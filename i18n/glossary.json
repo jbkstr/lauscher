@@ -298,6 +298,23 @@
       "allow": ["\\b(dítěte|děvčete|zvířete|knížete|světe|květe)\\b", "l</strong>vy"],
       "brand": "Lauscher / Lauschebär",
       "notes": "Begriffe nach tschechischer Musiklehre (ZUŠ, Konservatorium). Klang: tón, Notenbild: nota. Intervalle velká/malá/čistá, Kürzel v/m/č (v3, m3, č5). Tongeschlecht dur/moll, Adjektiv durový/mollový. Kvintakord für den Dreiklang, seine Umkehrungen sextakord und kvartsextakord. Schlussarten heißen závěr, die Akkordfolge kadence. Úroveň für Schwierigkeit, stupeň für die Tonleiterstufe. Anführungszeichen „…“, Gedankenstrich mit Leerzeichen, geschütztes Leerzeichen vor % und Einheiten, Dezimalkomma. Zahlformen über tf() mit 3 Formen (1 | 2–4 | 0 und 5+): {n} {n|půltón|půltóny|půltónů}. Platzhalter {key} (C dur, a moll) und {interval} (velká tercie) nie beugen: mit Doppelpunkt, Klammer oder „v tónině {key}“ anschließen. Eigennamen werden gebeugt: Lauscher (v Lauscheru), Lauschebär (Lauschebära, Lauschebärem). Keine Vergangenheitsformen, die das Geschlecht der Person zeigen (cvičil), sondern Präsens oder unpersönlich."
+    },
+    "ko": {
+      "name": "한국어",
+      "status": "active",
+      "htmlLang": "ko",
+      "dir": "ltr",
+      "defaultNotation": "intl",
+      "noteNames": {
+        "chords": "Buchstaben (C, F♯, B♭, B), Partikeln direkt angehängt: C는, G7으로",
+        "keys": "다라마바사가나 mit 올림/내림 und 장조/단조 wie in koreanischen Schulbüchern: 다장조, 올림바단조",
+        "singing": "Bewegliches Do (이동도법) in Hangul: 도 레 미 파 솔 라 시. In Moll liegt der Grundton wie im koreanischen Schulunterricht auf 라 (라 시 도 레 미 파 솔, harmonisch 솔♯)",
+        "examples": ["다장조", "내림나장조", "올림바단조", "가단조"]
+      },
+      "tone": "해요체: ruhig, freundlich, ermutigend. Ohne direkte Anrede (kein 당신, 너, 여러분), Name mit 님. Knöpfe kurz als Nomen oder mit -기 (재생, 다음, 시작하기)",
+      "avoid": ["당신", "여러분", "하십시오", "입니까"],
+      "brand": "Lauscher / Lauschebär",
+      "notes": "Wortabstände nach koreanischer Rechtschreibung, Partikeln ohne Abstand. Zählwörter direkt an die Ziffer (3개, 2마디), 440 Hz mit geschütztem Leerzeichen, 100% ohne. Begriffe in ‘ ’, Zitate und Liedtitel in “ ”, Bereiche mit ~. Partikel nach Platzhaltern in Doppelform schreiben: {note}은(는), {key}(으)로, {x}을(를), {x}이(가), {x}과(와), {x}이에요(예요). tf()/tr() wählt die passende Form. 음정 heißt nur Intervall, nie Tonhöhe (음높이) oder Intonation (인토네이션). Akkordtöne heißen 근음, 3음, 5음, 7음, Intervalle 3도, 5도, 7도. Akkorde: 코드 in Pop und bei Akkordsymbolen (메이저 코드), 화음 in der Harmonielehre (3화음, 딸림7화음, 장3화음). Grundton eines Akkords 근음, einer Tonart, Leiter oder eines Borduns 으뜸음. 나란한조 = Paralleltonart (engl. relative key), 같은으뜸음조 = gleicher Grundton (engl. parallel key). Rhythmussilben 타, 티티, 티카티카. Reihenfolge der Vorzeichen: 파도솔레라미시 und 시미라레솔도파."
     }
   },
   "terms": {
@@ -323,6 +340,7 @@
         "fi": "Etusivu",
         "pt": "Início",
         "ja": "ホーム",
+        "ko": "홈",
         "cs": "Domů"
       },
       "avoid": {
@@ -353,6 +371,7 @@
         "fi": "Oma profiili",
         "pt": "Minha conta",
         "ja": "マイページ",
+        "ko": "마이페이지",
         "cs": "Můj profil"
       },
       "avoid": {
@@ -384,6 +403,7 @@
         "fi": "Työkalut",
         "pt": "Ferramentas",
         "ja": "ツール",
+        "ko": "도구",
         "cs": "Nástroje"
       }
     },
@@ -409,6 +429,7 @@
         "fi": "Tietopankki",
         "pt": "Conhecimento",
         "ja": "解説",
+        "ko": "지식",
         "cs": "Znalosti"
       },
       "variants": {
@@ -438,6 +459,7 @@
         "fi": "Asetukset",
         "pt": "Ajustes",
         "ja": "設定",
+        "ko": "설정",
         "cs": "Nastavení"
       },
       "variants": {
@@ -470,6 +492,7 @@
         "fi": "Harjoitus",
         "pt": "Exercício",
         "ja": "練習",
+        "ko": "연습",
         "cs": "Cvičení"
       },
       "avoid": {
@@ -487,7 +510,8 @@
         "fi": ["moduuli*"],
         "pt": ["módulo* de exercício*"],
         "ja": ["モジュール"],
-        "cs": ["cvičební modul*"]
+        "cs": ["cvičební modul*"],
+        "ko": ["모듈"]
       },
       "allow": {
         "de": ["Modul ‚Physik & Klang‘"]
@@ -518,6 +542,7 @@
         "fi": "Taso",
         "pt": "Nível",
         "ja": "レベル",
+        "ko": "레벨",
         "cs": "Úroveň"
       },
       "avoid": {
@@ -552,6 +577,7 @@
         "fi": "Päivän kierros",
         "pt": "Rodada do dia",
         "ja": "今日の練習",
+        "ko": "오늘의 연습",
         "cs": "Denní kolo"
       },
       "avoid": {
@@ -580,6 +606,7 @@
         "fi": "Oppimispolku",
         "pt": "Trilha de aprendizagem",
         "ja": "学習コース",
+        "ko": "학습 코스",
         "cs": "Výuková cesta"
       },
       "variants": {
@@ -612,6 +639,7 @@
         "fi": "Koe",
         "pt": "Prova",
         "ja": "テスト",
+        "ko": "테스트",
         "cs": "Zkouška"
       },
       "avoid": {
@@ -640,6 +668,7 @@
         "fi": "Kotitehtävät",
         "pt": "Tarefas",
         "ja": "宿題",
+        "ko": "숙제",
         "cs": "Domácí úkoly"
       },
       "variants": {
@@ -674,6 +703,7 @@
         "fi": "Saavutukset",
         "pt": "Conquistas",
         "ja": "実績",
+        "ko": "업적",
         "cs": "Milníky"
       },
       "avoid": {
@@ -707,6 +737,7 @@
         "fi": "Löytöretkitila",
         "pt": "Modo Explorador",
         "ja": "探検モード",
+        "ko": "탐험 모드",
         "cs": "Režim průzkumníka"
       },
       "variants": {
@@ -737,6 +768,7 @@
         "fi": "Vain kuuntelu",
         "pt": "Só ouvir",
         "ja": "聴くだけ",
+        "ko": "듣기만",
         "cs": "Jen poslech"
       }
     },
@@ -762,6 +794,7 @@
         "fi": "Kuunteluvertailu",
         "pt": "Comparação auditiva",
         "ja": "耳の成長チェック",
+        "ko": "귀 성장 체크",
         "cs": "Poslechové srovnání"
       },
       "avoid": {
@@ -790,6 +823,7 @@
         "fi": "Kierros",
         "pt": "Rodada",
         "ja": "チェック",
+        "ko": "체크",
         "cs": "Kolo"
       }
     },
@@ -815,6 +849,7 @@
         "fi": "Soita",
         "pt": "Ouvir",
         "ja": "再生",
+        "ko": "재생",
         "cs": "Předehrát"
       },
       "variants": {
@@ -822,7 +857,8 @@
         "pl": ["posłuchaj"],
         "uk": ["послухати"],
         "ar": ["سماع"],
-        "pt": ["tocar"]
+        "pt": ["tocar"],
+        "ko": ["들려주기"]
       }
     },
     "ui.listen": {
@@ -847,6 +883,7 @@
         "fi": "Kuuntele",
         "pt": "Ouvir",
         "ja": "聴く",
+        "ko": "듣기",
         "cs": "Poslechnout"
       },
       "sharedWith": {
@@ -881,6 +918,7 @@
         "fi": "Uudelleen",
         "pt": "Repetir",
         "ja": "もう一度",
+        "ko": "다시 듣기",
         "cs": "Znovu"
       },
       "variants": {
@@ -895,7 +933,8 @@
         "uk": ["ще раз"],
         "ar": ["مرة أخرى"],
         "pt": ["ouvir de novo", "de novo"],
-        "cs": ["ještě jednou"]
+        "cs": ["ještě jednou"],
+        "ko": ["다시"]
       }
     },
     "ui.next": {
@@ -920,6 +959,7 @@
         "fi": "Seuraava",
         "pt": "Próximo",
         "ja": "次へ",
+        "ko": "다음",
         "cs": "Dál"
       },
       "variants": {
@@ -948,6 +988,7 @@
         "fi": "Ohita",
         "pt": "Pular",
         "ja": "スキップ",
+        "ko": "건너뛰기",
         "cs": "Přeskočit"
       },
       "variants": {
@@ -976,6 +1017,7 @@
         "fi": "Oikein!",
         "pt": "Correto!",
         "ja": "正解！",
+        "ko": "정답이에요!",
         "cs": "Správně!"
       },
       "variants": {
@@ -986,7 +1028,8 @@
         "nl": ["goed"],
         "pl": ["poprawnie"],
         "pt": ["certo"],
-        "cs": ["správně"]
+        "cs": ["správně"],
+        "ko": ["정답"]
       },
       "exceptions": {
         "de": "„Richtig:“ vor der gesuchten Lösung heißt „Lösung:“ (Target, Solution, Solución, Soluzione)."
@@ -1014,6 +1057,7 @@
         "fi": "Ei aivan",
         "pt": "Ainda não",
         "ja": "もう少し",
+        "ko": "조금 아쉬워요",
         "cs": "Ne tak docela"
       },
       "variants": {
@@ -1045,6 +1089,7 @@
         "fi": "Neutraali",
         "pt": "Neutro",
         "ja": "原音",
+        "ko": "원음",
         "cs": "Neutrální"
       }
     },
@@ -1070,6 +1115,7 @@
         "fi": "Jaa asetukset",
         "pt": "Compartilhar ajustes",
         "ja": "設定を共有",
+        "ko": "설정 공유",
         "cs": "Sdílet nastavení"
       },
       "avoid": {
@@ -1098,6 +1144,7 @@
         "fi": "Viritysmittari",
         "pt": "Afinador",
         "ja": "チューナー",
+        "ko": "튜너",
         "cs": "Ladička"
       },
       "variants": {
@@ -1126,6 +1173,7 @@
         "fi": "Vapaa soitto",
         "pt": "Tocar livremente",
         "ja": "自由演奏",
+        "ko": "자유 연주",
         "cs": "Volné hraní"
       }
     },
@@ -1151,6 +1199,7 @@
         "fi": "Äänenavaus",
         "pt": "Aquecimento vocal",
         "ja": "発声練習",
+        "ko": "목 풀기",
         "cs": "Rozezpívání"
       },
       "avoid": {
@@ -1180,10 +1229,14 @@
         "fi": "Lähtösävel",
         "pt": "Nota de partida",
         "ja": "最初の音",
+        "ko": "첫 음",
         "cs": "Výchozí tón"
       },
       "variants": {
         "sv": ["utgångston"]
+      },
+      "sharedWith": {
+        "ko": ["music.starting_note_melody"]
       },
       "avoid": {
         "cs": ["startovní tón*"]
@@ -1211,6 +1264,7 @@
         "fi": "Aloitussävel",
         "pt": "Nota inicial",
         "ja": "最初の音",
+        "ko": "첫 음",
         "cs": "Počáteční tón"
       },
       "sharedWith": {
@@ -1223,7 +1277,8 @@
         "ur": ["music.starting_note_interval"],
         "ar": ["music.starting_note_interval"],
         "ja": ["music.starting_note_interval"],
-        "el": ["music.starting_note_interval"]
+        "el": ["music.starting_note_interval"],
+        "ko": ["music.starting_note_interval"]
       },
       "variants": {
         "cs": ["první tón"]
@@ -1254,6 +1309,7 @@
         "fi": "Perussävel",
         "pt": "Fundamental",
         "ja": "根音",
+        "ko": "근음",
         "cs": "Základní tón"
       },
       "variants": {
@@ -1268,7 +1324,8 @@
         "fi": ["pohjasävel"],
         "pt": ["tônica"],
         "ja": ["主音", "ルート"],
-        "cs": ["tónika"]
+        "cs": ["tónika"],
+        "ko": ["으뜸음"]
       },
       "avoid": {
         "es": ["nota raíz"],
@@ -1305,6 +1362,7 @@
         "fi": "Puolisävelaskel",
         "pt": "Semitom",
         "ja": "半音",
+        "ko": "반음",
         "cs": "půltón"
       },
       "variants": {
@@ -1325,7 +1383,8 @@
         "el": ["μισό βήμα", "μισά βήματα"],
         "fi": ["puolisointu*", "semitoni*"],
         "pt": ["meio passo", "meios passos", "semítono*"],
-        "cs": ["polotón*", "semitón*", "půlkrok*"]
+        "cs": ["polotón*", "semitón*", "půlkrok*"],
+        "ko": ["세미톤"]
       },
       "allow": {
         "en": ["\\bhalf[- ]step\\s+down\\b", "\\bwhole\\s+and\\s+half\\s+steps?\\b", "\\bhalf[- ]step\\s+bends?\\b", "\\bbend up by a half step\\b"]
@@ -1356,6 +1415,7 @@
         "fi": "Kokosävelaskel",
         "pt": "Tom",
         "ja": "全音",
+        "ko": "온음",
         "cs": "celý tón"
       },
       "variants": {
@@ -1398,11 +1458,15 @@
         "fi": "Intervalli",
         "pt": "Intervalo",
         "ja": "音程",
+        "ko": "음정",
         "cs": "Interval"
       },
       "variants": {
         "ur": ["وقفہ"],
         "ar": ["فاصلة"]
+      },
+      "avoid": {
+        "ko": ["인터벌"]
       }
     },
     "music.octave": {
@@ -1427,6 +1491,7 @@
         "fi": "Oktaavi",
         "pt": "Oitava",
         "ja": "オクターブ",
+        "ko": "옥타브",
         "cs": "Oktáva"
       },
       "variants": {
@@ -1455,6 +1520,7 @@
         "fi": "Sointu",
         "pt": "Acorde",
         "ja": "コード",
+        "ko": "코드",
         "cs": "Akord"
       },
       "avoid": {
@@ -1469,7 +1535,8 @@
         "ur": "کارڈ heißt „Karte“ und steht nur für Karten in der Oberfläche."
       },
       "variants": {
-        "ja": ["和音"]
+        "ja": ["和音"],
+        "ko": ["화음"]
       }
     },
     "music.triad": {
@@ -1494,6 +1561,7 @@
         "fi": "Kolmisointu",
         "pt": "Tríade",
         "ja": "三和音",
+        "ko": "3화음",
         "cs": "Kvintakord"
       },
       "avoid": {
@@ -1529,13 +1597,15 @@
         "fi": "Septimisointu",
         "pt": "Acorde de sétima",
         "ja": "七の和音",
+        "ko": "7화음",
         "cs": "Septakord"
       },
       "variants": {
         "el": ["συγχορδία εβδόμης"],
         "fi": ["nelisointu"],
         "pt": ["tétrade"],
-        "ja": ["セブンスコード"]
+        "ja": ["セブンスコード"],
+        "ko": ["세븐스 코드"]
       },
       "avoid": {
         "fi": ["seitsemännen sointu*"],
@@ -1564,6 +1634,7 @@
         "fi": "Käännös",
         "pt": "Inversão",
         "ja": "転回形",
+        "ko": "자리바꿈",
         "cs": "Obrat"
       },
       "variants": {
@@ -1597,6 +1668,7 @@
         "fi": "Duuri",
         "pt": "Maior",
         "ja": "長調",
+        "ko": "장조",
         "cs": "Dur"
       },
       "avoid": {
@@ -1607,7 +1679,8 @@
       "variants": {
         "el": ["μείζονας", "μείζον"],
         "ja": ["メジャー", "長"],
-        "cs": ["durový"]
+        "cs": ["durový"],
+        "ko": ["메이저", "장"]
       }
     },
     "music.minor": {
@@ -1632,6 +1705,7 @@
         "fi": "Molli",
         "pt": "Menor",
         "ja": "短調",
+        "ko": "단조",
         "cs": "Moll"
       },
       "avoid": {
@@ -1642,7 +1716,8 @@
       "variants": {
         "el": ["ελάσσονας", "έλασσον"],
         "ja": ["マイナー", "短"],
-        "cs": ["mollový"]
+        "cs": ["mollový"],
+        "ko": ["마이너", "단"]
       }
     },
     "music.key": {
@@ -1667,6 +1742,7 @@
         "fi": "Sävellaji",
         "pt": "Tonalidade",
         "ja": "調",
+        "ko": "조성",
         "cs": "Tónina"
       },
       "variants": {
@@ -1675,7 +1751,8 @@
         "ur": ["کی"],
         "pt": ["tom"],
         "ja": ["キー"],
-        "cs": ["předznamenání"]
+        "cs": ["předznamenání"],
+        "ko": ["조", "키"]
       },
       "avoid": {
         "fr": ["clé majeure", "clé mineure"],
@@ -1710,13 +1787,15 @@
         "fi": "Asteikko",
         "pt": "Escala",
         "ja": "音階",
+        "ko": "음계",
         "cs": "Stupnice"
       },
       "variants": {
         "pl": ["gama"],
         "tr": ["dizi"],
         "fi": ["sävelasteikko"],
-        "ja": ["スケール"]
+        "ja": ["スケール"],
+        "ko": ["스케일"]
       },
       "avoid": {
         "el": ["σκάλα"],
@@ -1749,6 +1828,7 @@
         "fi": "Moodit",
         "pt": "Modos",
         "ja": "モード",
+        "ko": "선법",
         "cs": "Mody"
       },
       "avoid": {
@@ -1760,7 +1840,8 @@
         "fi": ["kirkkosävellajit", "moodi"],
         "pt": ["modos gregos"],
         "ja": ["旋法"],
-        "cs": ["církevní stupnice", "modus"]
+        "cs": ["církevní stupnice", "modus"],
+        "ko": ["모드"]
       }
     },
     "music.circle_of_fifths": {
@@ -1785,6 +1866,7 @@
         "fi": "Kvinttiympyrä",
         "pt": "Círculo das quintas",
         "ja": "五度圏",
+        "ko": "5도권",
         "cs": "Kvintový kruh"
       },
       "avoid": {
@@ -1819,11 +1901,13 @@
         "fi": "Toonika",
         "pt": "Tônica",
         "ja": "トニック",
+        "ko": "으뜸화음",
         "cs": "Tónika"
       },
       "variants": {
         "ar": ["التونيك", "القرار"],
-        "ja": ["主和音", "主音"]
+        "ja": ["主和音", "主音"],
+        "ko": ["으뜸음", "토닉"]
       },
       "avoid": {
         "fi": ["tonikki*"],
@@ -1853,11 +1937,13 @@
         "fi": "Dominantti",
         "pt": "Dominante",
         "ja": "ドミナント",
+        "ko": "딸림화음",
         "cs": "Dominanta"
       },
       "variants": {
         "ar": ["المسيطر"],
-        "ja": ["属和音", "属音"]
+        "ja": ["属和音", "属音"],
+        "ko": ["딸림음", "도미넌트"]
       },
       "avoid": {
         "el": ["κυρίαρχη συγχορδία"]
@@ -1885,11 +1971,13 @@
         "fi": "Subdominantti",
         "pt": "Subdominante",
         "ja": "サブドミナント",
+        "ko": "버금딸림화음",
         "cs": "Subdominanta"
       },
       "variants": {
         "ar": ["تحت المسيطر"],
-        "ja": ["下属和音", "下属音"]
+        "ja": ["下属和音", "下属音"],
+        "ko": ["버금딸림음", "서브도미넌트"]
       },
       "avoid": {
         "fi": ["alidominantti*"]
@@ -1917,6 +2005,7 @@
         "fi": "Johtosävel",
         "pt": "Sensível",
         "ja": "導音",
+        "ko": "이끎음",
         "cs": "Citlivý tón"
       },
       "avoid": {
@@ -1956,6 +2045,7 @@
         "fi": "Kadenssi",
         "pt": "Cadência",
         "ja": "カデンツ",
+        "ko": "종지",
         "cs": "Kadence"
       },
       "variants": {
@@ -1963,7 +2053,8 @@
         "en": ["chord loop"],
         "fi": ["lopuke"],
         "ja": ["終止"],
-        "cs": ["akordový postup"]
+        "cs": ["akordový postup"],
+        "ko": ["종지 진행", "코드 루프"]
       },
       "avoid": {
         "ur": ["کیڈینس*"],
@@ -1995,10 +2086,12 @@
         "fi": "Lopukkeet",
         "pt": "Tipos de cadência",
         "ja": "終止形",
+        "ko": "종지의 종류",
         "cs": "Druhy závěrů"
       },
       "variants": {
-        "cs": ["závěry"]
+        "cs": ["závěry"],
+        "ko": ["종지"]
       }
     },
     "music.modulation": {
@@ -2023,10 +2116,12 @@
         "fi": "Modulaatio",
         "pt": "Modulação",
         "ja": "転調",
+        "ko": "조바꿈",
         "cs": "Modulace"
       },
       "variants": {
-        "ar": ["الانتقال النغمي"]
+        "ar": ["الانتقال النغمي"],
+        "ko": ["전조"]
       },
       "avoid": {
         "el": ["διαμόρφωση τονικότητας"]
@@ -2054,12 +2149,14 @@
         "fi": "Solmisaatio",
         "pt": "Solfejo",
         "ja": "階名",
+        "ko": "계이름",
         "cs": "Solmizace"
       },
       "variants": {
         "fi": ["laulunimet"],
         "ja": ["移動ド", "ソルフェージュ"],
-        "cs": ["solfège"]
+        "cs": ["solfège"],
+        "ko": ["이동도법", "솔페지오"]
       },
       "avoid": {
         "cs": ["solfeggi*"]
@@ -2087,6 +2184,7 @@
         "fi": "Tahtilaji",
         "pt": "Fórmula de compasso",
         "ja": "拍子",
+        "ko": "박자",
         "cs": "Druh taktu"
       },
       "variants": {
@@ -2128,6 +2226,7 @@
         "fi": "Sidekaari",
         "pt": "Ligadura de prolongamento",
         "ja": "タイ",
+        "ko": "붙임줄",
         "cs": "Ligatura"
       },
       "variants": {
@@ -2172,6 +2271,7 @@
         "fi": "Tilapäinen etumerkki",
         "pt": "Acidente",
         "ja": "臨時記号",
+        "ko": "임시표",
         "cs": "Posuvka"
       },
       "variants": {
@@ -2211,6 +2311,7 @@
         "fi": "G-avain",
         "pt": "Clave de sol",
         "ja": "ト音記号",
+        "ko": "높은음자리표",
         "cs": "Houslový klíč"
       },
       "variants": {
@@ -2242,6 +2343,7 @@
         "fi": "F-avain",
         "pt": "Clave de fá",
         "ja": "ヘ音記号",
+        "ko": "낮은음자리표",
         "cs": "Basový klíč"
       },
       "variants": {
@@ -2274,6 +2376,7 @@
         "fi": "Borduna",
         "pt": "Bordão",
         "ja": "ドローン",
+        "ko": "지속음",
         "cs": "Bordun"
       },
       "avoid": {
@@ -2286,7 +2389,8 @@
       "variants": {
         "el": ["ίσο"],
         "fi": ["bordunasävel"],
-        "pt": ["nota pedal"]
+        "pt": ["nota pedal"],
+        "ko": ["드론"]
       },
       "allow": {
         "cs": ["sp-drone"]
@@ -2314,6 +2418,7 @@
         "fi": "Viritystaajuus",
         "pt": "Diapasão",
         "ja": "基準ピッチ",
+        "ko": "기준음",
         "cs": "Komorní a"
       },
       "variants": {
@@ -2323,7 +2428,8 @@
         "ar": ["تردد الدوزنة"],
         "el": ["διαπασών"],
         "fi": ["viritysääni"],
-        "pt": ["afinação de referência"]
+        "pt": ["afinação de referência"],
+        "ko": ["기준 음높이"]
       },
       "avoid": {
         "fi": ["konserttikorkeu*"],
@@ -2353,6 +2459,7 @@
         "fi": "Äänenväri",
         "pt": "Timbre",
         "ja": "音色",
+        "ko": "음색",
         "cs": "Barva zvuku"
       },
       "variants": {
@@ -2388,13 +2495,15 @@
         "fi": "Intonaatio",
         "pt": "Afinação",
         "ja": "イントネーション",
+        "ko": "인토네이션",
         "cs": "Intonace"
       },
       "variants": {
         "ar": ["الضبط الصوتي"],
         "el": ["ιντονάτσιο"],
         "fi": ["sävelpuhtaus"],
-        "ja": ["ピッチの正確さ"]
+        "ja": ["ピッチの正確さ"],
+        "ko": ["음높이 맞추기"]
       },
       "avoid": {
         "pt": ["entonação"]
@@ -2422,7 +2531,11 @@
         "fi": "Tabulatuuri",
         "pt": "Tablatura",
         "ja": "タブ譜",
+        "ko": "타브 악보",
         "cs": "Tabulatura"
+      },
+      "variants": {
+        "ko": ["타브"]
       }
     },
     "music.tab_symbols": {
@@ -2447,6 +2560,7 @@
         "fi": "merkit",
         "pt": "sinais da tablatura",
         "ja": "タブ譜の記号",
+        "ko": "타브 기호",
         "cs": "Značky technik"
       },
       "variants": {
@@ -2478,6 +2592,7 @@
         "fi": "Otelauta",
         "pt": "Braço",
         "ja": "指板",
+        "ko": "지판",
         "cs": "Hmatník"
       },
       "variants": {
@@ -2487,7 +2602,8 @@
       },
       "avoid": {
         "fi": ["sormilauta*"],
-        "pt": ["escala da guitarra", "trasteira*"]
+        "pt": ["escala da guitarra", "trasteira*"],
+        "ko": ["핑거보드"]
       }
     },
     "music.fret": {
@@ -2512,6 +2628,7 @@
         "fi": "Nauha",
         "pt": "Casa",
         "ja": "フレット",
+        "ko": "프렛",
         "cs": "Pražec"
       },
       "variants": {
@@ -2541,7 +2658,11 @@
         "fi": "Kieli",
         "pt": "Corda",
         "ja": "弦",
+        "ko": "줄",
         "cs": "Struna"
+      },
+      "variants": {
+        "ko": ["현"]
       }
     },
     "music.tone": {
@@ -2566,6 +2687,7 @@
         "fi": "Sävel",
         "pt": "Nota",
         "ja": "音",
+        "ko": "음",
         "cs": "Tón"
       },
       "variants": {
@@ -2601,6 +2723,7 @@
         "fi": "Nuotti",
         "pt": "Nota",
         "ja": "音符",
+        "ko": "음표",
         "cs": "Nota"
       },
       "variants": {
@@ -2639,6 +2762,7 @@
         "fi": "Sävelkorkeus",
         "pt": "Altura",
         "ja": "音の高さ",
+        "ko": "음높이",
         "cs": "Výška tónu"
       },
       "variants": {
@@ -2673,13 +2797,15 @@
         "fi": "Sävelaste",
         "pt": "Grau",
         "ja": "音度",
+        "ko": "음도",
         "cs": "Stupeň"
       },
       "variants": {
         "de": ["Stufe"],
         "nl": ["toontrap"],
         "fi": ["aste"],
-        "ja": ["度数"]
+        "ja": ["度数"],
+        "ko": ["음계음"]
       }
     },
     "music.staff": {
@@ -2704,6 +2830,7 @@
         "fi": "Nuottiviivasto",
         "pt": "Pentagrama",
         "ja": "五線",
+        "ko": "오선",
         "cs": "Notová osnova"
       },
       "variants": {
@@ -2724,7 +2851,8 @@
         "fi": ["sävelnimet", "sävelten nimet"],
         "pt": ["pauta", "nomes das notas"],
         "ja": ["五線譜", "譜表", "音名"],
-        "cs": ["názvy tónů"]
+        "cs": ["názvy tónů"],
+        "ko": ["음이름"]
       },
       "exceptions": {
         "de": "In den Einstellungen steht „Notensystem“ für die Schreibweise der Tonnamen, daher die abweichenden Übersetzungen dort."
@@ -2755,6 +2883,7 @@
         "fi": "Etumerkintä",
         "pt": "Armadura de clave",
         "ja": "調号",
+        "ko": "조표",
         "cs": "Předznamenání"
       },
       "avoid": {
@@ -2790,7 +2919,11 @@
         "fi": "Ylennysmerkki",
         "pt": "Sustenido",
         "ja": "シャープ",
+        "ko": "올림표",
         "cs": "Křížek"
+      },
+      "variants": {
+        "ko": ["샵", "샤프"]
       },
       "avoid": {
         "fi": ["terävä nuotti*", "terävä sävel*"],
@@ -2819,11 +2952,13 @@
         "fi": "Alennusmerkki",
         "pt": "Bemol",
         "ja": "フラット",
+        "ko": "내림표",
         "cs": "Béčko"
       },
       "variants": {
         "sv": ["♭-förtecken"],
-        "no": ["b-fortegn"]
+        "no": ["b-fortegn"],
+        "ko": ["플랫"]
       },
       "avoid": {
         "cs": ["bemol*"]
@@ -2851,6 +2986,7 @@
         "fi": "Palautusmerkki",
         "pt": "Bequadro",
         "ja": "ナチュラル",
+        "ko": "제자리표",
         "cs": "Odrážka"
       }
     },
@@ -2876,6 +3012,7 @@
         "fi": "Tahti",
         "pt": "Compasso",
         "ja": "小節",
+        "ko": "마디",
         "cs": "Takt"
       },
       "variants": {
@@ -2908,13 +3045,15 @@
         "fi": "Isku",
         "pt": "Tempo",
         "ja": "拍",
+        "ko": "박",
         "cs": "Doba"
       },
       "variants": {
         "de": ["Schlag"],
         "no": ["slag"],
         "sv": ["slag"],
-        "el": ["χρόνος"]
+        "el": ["χρόνος"],
+        "ko": ["박자"]
       },
       "avoid": {
         "pt": ["batimento do compasso"],
@@ -2943,12 +3082,14 @@
         "fi": "Perussyke",
         "pt": "Pulso",
         "ja": "ビート",
+        "ko": "기본 박",
         "cs": "Puls"
       },
       "variants": {
         "fi": ["syke", "pulssi"],
         "pt": ["pulsação"],
-        "ja": ["拍", "パルス"]
+        "ja": ["拍", "パルス"],
+        "ko": ["펄스", "박"]
       },
       "avoid": {
         "cs": ["pulz*"]
@@ -2976,6 +3117,7 @@
         "fi": "Rytmi",
         "pt": "Ritmo",
         "ja": "リズム",
+        "ko": "리듬",
         "cs": "Rytmus"
       }
     },
@@ -3001,11 +3143,13 @@
         "fi": "Melodia",
         "pt": "Melodia",
         "ja": "メロディ",
+        "ko": "멜로디",
         "cs": "Melodie"
       },
       "variants": {
         "ur": ["دُھن"],
-        "ja": ["旋律"]
+        "ja": ["旋律"],
+        "ko": ["가락", "선율"]
       },
       "avoid": {
         "ja": ["メロディー"]
@@ -3033,6 +3177,7 @@
         "fi": "Puolinuotti",
         "pt": "Mínima",
         "ja": "2分音符",
+        "ko": "2분음표",
         "cs": "Půlová nota"
       },
       "avoid": {
@@ -3063,6 +3208,7 @@
         "fi": "Neljäsosanuotti",
         "pt": "Semínima",
         "ja": "4分音符",
+        "ko": "4분음표",
         "cs": "Čtvrťová nota"
       },
       "avoid": {
@@ -3098,6 +3244,7 @@
         "fi": "Kahdeksasosanuotti",
         "pt": "Colcheia",
         "ja": "8分音符",
+        "ko": "8분음표",
         "cs": "Osminová nota"
       },
       "avoid": {
@@ -3132,6 +3279,7 @@
         "fi": "Pisteellinen",
         "pt": "Pontuada",
         "ja": "付点",
+        "ko": "점음표",
         "cs": "S tečkou"
       },
       "variants": {
@@ -3139,7 +3287,8 @@
         "it": ["puntat"],
         "el": ["παρεστιγμένη", "παρεστιγμένος"],
         "pt": ["pontuado", "com ponto de aumento"],
-        "cs": ["tečkovaný"]
+        "cs": ["tečkovaný"],
+        "ko": ["점"]
       },
       "avoid": {
         "fi": ["pisteytetty*", "pisteytetyn*"],
@@ -3168,6 +3317,7 @@
         "fi": "Tauko",
         "pt": "Pausa",
         "ja": "休符",
+        "ko": "쉼표",
         "cs": "Pomlka"
       },
       "exceptions": {
@@ -3196,6 +3346,7 @@
         "fi": "Trioli",
         "pt": "Tercina",
         "ja": "3連符",
+        "ko": "셋잇단음표",
         "cs": "Triola"
       },
       "avoid": {
@@ -3233,7 +3384,11 @@
         "fi": "Synkooppi",
         "pt": "Síncope",
         "ja": "シンコペーション",
+        "ko": "당김음",
         "cs": "Synkopa"
+      },
+      "variants": {
+        "ko": ["싱코페이션"]
       },
       "avoid": {
         "fi": ["synkopaatio*"],
@@ -3263,6 +3418,7 @@
         "fi": "Legatokaari",
         "pt": "Ligadura de expressão",
         "ja": "スラー",
+        "ko": "이음줄",
         "cs": "Legatový oblouk"
       },
       "variants": {
@@ -3293,11 +3449,13 @@
         "fi": "Priimi",
         "pt": "Uníssono",
         "ja": "完全1度",
+        "ko": "완전1도",
         "cs": "Prima"
       },
       "variants": {
         "el": ["πρώτη"],
-        "ja": ["同音", "ユニゾン"]
+        "ja": ["同音", "ユニゾン"],
+        "ko": ["유니즌"]
       },
       "avoid": {
         "cs": ["unison interval"]
@@ -3325,6 +3483,7 @@
         "fi": "Sekunti",
         "pt": "Segunda",
         "ja": "2度",
+        "ko": "2도",
         "cs": "Sekunda"
       },
       "exceptions": {
@@ -3356,6 +3515,7 @@
         "fi": "Terssi",
         "pt": "Terça",
         "ja": "3度",
+        "ko": "3도",
         "cs": "Tercie"
       },
       "variants": {
@@ -3387,6 +3547,7 @@
         "fi": "Kvartti",
         "pt": "Quarta",
         "ja": "4度",
+        "ko": "4도",
         "cs": "Kvarta"
       }
     },
@@ -3412,6 +3573,7 @@
         "fi": "Kvintti",
         "pt": "Quinta",
         "ja": "5度",
+        "ko": "5도",
         "cs": "Kvinta"
       },
       "variants": {
@@ -3440,6 +3602,7 @@
         "fi": "Seksti",
         "pt": "Sexta",
         "ja": "6度",
+        "ko": "6도",
         "cs": "Sexta"
       }
     },
@@ -3465,6 +3628,7 @@
         "fi": "Septimi",
         "pt": "Sétima",
         "ja": "7度",
+        "ko": "7도",
         "cs": "Septima"
       },
       "variants": {
@@ -3496,6 +3660,7 @@
         "fi": "Tritonus",
         "pt": "Trítono",
         "ja": "トライトーン",
+        "ko": "트라이톤",
         "cs": "Tritón"
       },
       "variants": {
@@ -3531,6 +3696,7 @@
         "fi": "suuri",
         "pt": "maior",
         "ja": "長",
+        "ko": "장",
         "cs": "velká"
       },
       "variants": {
@@ -3571,6 +3737,7 @@
         "fi": "pieni",
         "pt": "menor",
         "ja": "短",
+        "ko": "단",
         "cs": "malá"
       },
       "variants": {
@@ -3611,6 +3778,7 @@
         "fi": "puhdas",
         "pt": "justa",
         "ja": "完全",
+        "ko": "완전",
         "cs": "čistá"
       },
       "variants": {
@@ -3648,12 +3816,14 @@
         "fi": "ylinouseva",
         "pt": "aumentado",
         "ja": "増",
+        "ko": "증",
         "cs": "zvětšený"
       },
       "variants": {
         "el": ["αυξημένο"],
         "pt": ["aumentada"],
-        "ja": ["オーギュメント"]
+        "ja": ["オーギュメント"],
+        "ko": ["오그먼티드"]
       },
       "avoid": {
         "fi": ["lisätty kvint*", "lisätty kolmisoin*"],
@@ -3682,6 +3852,7 @@
         "fi": "vähennetty",
         "pt": "diminuto",
         "ja": "減",
+        "ko": "감",
         "cs": "zmenšený"
       },
       "variants": {
@@ -3719,6 +3890,7 @@
         "fi": "Dominanttiseptimisointu",
         "pt": "Acorde de sétima da dominante",
         "ja": "属七の和音",
+        "ko": "딸림7화음",
         "cs": "Dominantní septakord"
       },
       "variants": {
@@ -3732,7 +3904,8 @@
         "el": ["συγχορδία εβδόμης της δεσπόζουσας"],
         "fi": ["dominanttiseptimi"],
         "pt": ["sétima da dominante", "dominante com sétima"],
-        "ja": ["ドミナントセブンス", "セブンス"]
+        "ja": ["ドミナントセブンス", "セブンス"],
+        "ko": ["도미넌트 7"]
       },
       "avoid": {
         "pt": ["sétima dominante"]
@@ -3760,6 +3933,7 @@
         "fi": "Voimasointu",
         "pt": "Power chord",
         "ja": "パワーコード",
+        "ko": "파워 코드",
         "cs": "Power chord"
       },
       "avoid": {
@@ -3790,6 +3964,7 @@
         "fi": "Pidätys",
         "pt": "Retardo",
         "ja": "掛留",
+        "ko": "걸림음",
         "cs": "Průtah"
       },
       "exceptions": {
@@ -3801,7 +3976,8 @@
       },
       "variants": {
         "pt": ["suspensão"],
-        "ja": ["掛留音", "サスフォー"]
+        "ja": ["掛留音", "サスフォー"],
+        "ko": ["sus"]
       }
     },
     "music.chord_progression": {
@@ -3826,6 +4002,7 @@
         "fi": "Sointukulku",
         "pt": "Progressão de acordes",
         "ja": "コード進行",
+        "ko": "코드 진행",
         "cs": "Akordový postup"
       },
       "variants": {
@@ -3835,7 +4012,8 @@
         "el": ["ακολουθία συγχορδιών"],
         "pt": ["sequência de acordes", "progressão harmônica"],
         "ja": ["和音進行"],
-        "cs": ["sled akordů"]
+        "cs": ["sled akordů"],
+        "ko": ["화음 진행"]
       },
       "avoid": {
         "el": ["εξέλιξη συγχορδιών", "πρόοδος συγχορδιών"],
@@ -3865,6 +4043,7 @@
         "fi": "Perusmuoto",
         "pt": "Estado fundamental",
         "ja": "基本形",
+        "ko": "기본위치",
         "cs": "Základní tvar"
       },
       "avoid": {
@@ -3899,11 +4078,13 @@
         "fi": "Ahdas asettelu",
         "pt": "Posição fechada",
         "ja": "密集配置",
+        "ko": "밀집배치",
         "cs": "Úzká harmonie"
       },
       "variants": {
         "en": ["close voicing"],
-        "el": ["συνεπτυγμένη"]
+        "el": ["συνεπτυγμένη"],
+        "ko": ["밀집위치"]
       },
       "avoid": {
         "no": ["trangt leie", "lukket leie", "nært leie"],
@@ -3937,11 +4118,13 @@
         "fi": "Hajallinen asettelu",
         "pt": "Posição aberta",
         "ja": "開離配置",
+        "ko": "개리배치",
         "cs": "Široká harmonie"
       },
       "variants": {
         "en": ["open voicing"],
-        "el": ["ανεπτυγμένη"]
+        "el": ["ανεπτυγμένη"],
+        "ko": ["개리위치"]
       },
       "avoid": {
         "no": ["bredt leie", "åpent leie"],
@@ -3974,6 +4157,7 @@
         "fi": "Sointuhajotus",
         "pt": "Voicing",
         "ja": "ヴォイシング",
+        "ko": "보이싱",
         "cs": "Voicing"
       },
       "variants": {
@@ -4008,6 +4192,7 @@
         "fi": "Äänenkuljetus",
         "pt": "Condução de vozes",
         "ja": "声部進行",
+        "ko": "성부 진행",
         "cs": "Vedení hlasů"
       },
       "variants": {
@@ -4041,6 +4226,7 @@
         "fi": "Murtosointu",
         "pt": "Arpejo",
         "ja": "アルペジオ",
+        "ko": "아르페지오",
         "cs": "Arpeggio"
       },
       "variants": {
@@ -4054,7 +4240,8 @@
         "fi": ["arpeggio"],
         "pt": ["arpeggio"],
         "ja": ["分散和音"],
-        "cs": ["rozklad", "rozložený akord"]
+        "cs": ["rozklad", "rozložený akord"],
+        "ko": ["펼침화음"]
       },
       "exceptions": {
         "de": "„arpeggio“ klein geschrieben ist auch ein interner Wert und bleibt dann unübersetzt."
@@ -4082,6 +4269,7 @@
         "fi": "Kokolopuke",
         "pt": "Cadência autêntica",
         "ja": "全終止",
+        "ko": "정격종지",
         "cs": "Autentický závěr"
       },
       "variants": {
@@ -4122,6 +4310,7 @@
         "fi": "Puolilopuke",
         "pt": "Semicadência",
         "ja": "半終止",
+        "ko": "반종지",
         "cs": "Poloviční závěr"
       },
       "avoid": {
@@ -4157,6 +4346,7 @@
         "fi": "Harhalopuke",
         "pt": "Cadência de engano",
         "ja": "偽終止",
+        "ko": "거짓종지",
         "cs": "Klamný závěr"
       },
       "variants": {
@@ -4174,7 +4364,8 @@
         "el": ["παραπλανητική πτώση", "διακοπτόμενη πτώση"],
         "fi": ["petollinen kadenssi", "harhakadenssi*"],
         "pt": ["cadência enganosa", "cadência deceptiva", "cadência rota"],
-        "cs": ["klamná kadenc*"]
+        "cs": ["klamná kadenc*"],
+        "ko": ["허위종지"]
       }
     },
     "music.plagal_cadence": {
@@ -4199,6 +4390,7 @@
         "fi": "Plagaalinen lopuke",
         "pt": "Cadência plagal",
         "ja": "変終止",
+        "ko": "변격종지",
         "cs": "Plagální závěr"
       },
       "variants": {
@@ -4234,6 +4426,7 @@
         "fi": "Rinnakkaissävellaji",
         "pt": "Tonalidade relativa",
         "ja": "平行調",
+        "ko": "나란한조",
         "cs": "Paralelní tónina"
       },
       "avoid": {
@@ -4243,7 +4436,8 @@
         "el": ["παράλληλη τονικότητα", "παράλληλες τονικότητες"],
         "fi": ["suhteellinen sävellaji", "suhteellinen molli", "suhteellinen duuri"],
         "pt": ["tonalidade paralela", "tom paralelo"],
-        "cs": ["relativní tónin*", "relativní moll", "relativní dur"]
+        "cs": ["relativní tónin*", "relativní moll", "relativní dur"],
+        "ko": ["평행조", "병행조"]
       },
       "variants": {
         "pt": ["tom relativo", "relativa"]
@@ -4271,6 +4465,7 @@
         "fi": "Huojunta",
         "pt": "Batimento",
         "ja": "うなり",
+        "ko": "맥놀이",
         "cs": "Rázy"
       },
       "avoid": {
@@ -4305,6 +4500,7 @@
         "fi": "Yläsävel",
         "pt": "Harmônico",
         "ja": "倍音",
+        "ko": "배음",
         "cs": "Alikvótní tón"
       },
       "variants": {
@@ -4343,6 +4539,7 @@
         "fi": "Tunnussävel",
         "pt": "Nota característica",
         "ja": "特性音",
+        "ko": "특징음",
         "cs": "Charakteristický tón"
       },
       "variants": {
@@ -4377,6 +4574,7 @@
         "fi": "Sävelkorvan harjoittelu",
         "pt": "Percepção musical",
         "ja": "音感トレーニング",
+        "ko": "음감 훈련",
         "cs": "Sluchová výchova"
       },
       "variants": {
@@ -4386,7 +4584,8 @@
         "fi": ["säveltapailu"],
         "pt": ["treino auditivo", "treino do ouvido"],
         "ja": ["イヤートレーニング"],
-        "cs": ["trénink sluchu", "sluchový trénink"]
+        "cs": ["trénink sluchu", "sluchový trénink"],
+        "ko": ["청음 훈련"]
       },
       "avoid": {
         "el": ["εκπαίδευση αυτιών"],
@@ -4417,11 +4616,13 @@
         "fi": "Diktaatti",
         "pt": "Ditado",
         "ja": "聴音",
+        "ko": "받아쓰기",
         "cs": "Diktát"
       },
       "variants": {
         "ur": ["املا"],
-        "el": ["ντικτέ"]
+        "el": ["ντικτέ"],
+        "ko": ["청음 받아쓰기"]
       },
       "avoid": {
         "fi": ["sanelu*"],
@@ -4450,6 +4651,7 @@
         "fi": "Prima vista -laulu",
         "pt": "Cantar à primeira vista",
         "ja": "視唱",
+        "ko": "시창",
         "cs": "Zpěv z listu"
       },
       "variants": {
@@ -4485,6 +4687,7 @@
         "fi": "Capo",
         "pt": "Capotraste",
         "ja": "カポ",
+        "ko": "카포",
         "cs": "Kapodastr"
       },
       "avoid": {
@@ -4517,6 +4720,7 @@
         "fi": "Vapaa kieli",
         "pt": "Corda solta",
         "ja": "開放弦",
+        "ko": "개방현",
         "cs": "Prázdná struna"
       },
       "avoid": {
@@ -4547,6 +4751,7 @@
         "fi": "Barré",
         "pt": "Pestana",
         "ja": "バレー",
+        "ko": "바레",
         "cs": "Barré"
       },
       "sharedWith": {
@@ -4582,13 +4787,15 @@
         "fi": "Viritys",
         "pt": "Afinação",
         "ja": "チューニング",
+        "ko": "조율",
         "cs": "Ladění"
       },
       "variants": {
         "ar": ["الضبط"],
         "tr": ["akort"],
         "fi": ["vire"],
-        "ja": ["調弦", "音律"]
+        "ja": ["調弦", "音律"],
+        "ko": ["튜닝"]
       },
       "avoid": {
         "pt": ["sintonia", "sintonizar"]
@@ -4619,6 +4826,7 @@
         "fi": "Metronomi",
         "pt": "Metrônomo",
         "ja": "メトロノーム",
+        "ko": "메트로놈",
         "cs": "Metronom"
       },
       "avoid": {

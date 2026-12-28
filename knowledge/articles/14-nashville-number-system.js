@@ -24,7 +24,8 @@ registerArticle({
     el: "Το σύστημα αριθμών του Νάσβιλ",
     fi: "Nashvillen numerojärjestelmä",
     pt: "O sistema numérico de Nashville",
-    ja: "ナッシュビル・ナンバー・システム"
+    ja: "ナッシュビル・ナンバー・システム",
+    ko: "내슈빌 넘버 시스템"
   }),
   subtitle: text({
     "de": "Wie Ziffern statt Akkordnamen ganze Bands sekundenschnell transponieren lassen",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Πώς οι αριθμοί των βαθμίδων επιτρέπουν σε μια ολόκληρη μπάντα στούντιο να αλλάξει τονικότητα σε δευτερόλεπτα",
     fi: "Miten asteiden numerot auttavat koko studiobändiä transponoimaan sekunneissa",
     pt: "Como números para os graus permitem que uma banda de estúdio inteira transponha em segundos",
-    ja: "度数の数字だけで、スタジオのバンド全員が数秒で移調できるわけ"
+    ja: "度数の数字だけで、スタジオのバンド全員が数秒で移調できるわけ",
+    ko: "코드 이름 대신 숫자를 쓰면 밴드 전체가 몇 초 만에 조를 옮길 수 있는 까닭"
   }),
   tag: text({
     "de": "Praxis & Studio",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Πράξη και στούντιο",
     fi: "Studio ja käytäntö",
     pt: "Estúdio e prática",
-    ja: "スタジオと実践"
+    ja: "スタジオと実践",
+    ko: "스튜디오와 실전"
   }),
   render: articleBody(html({
     de: `
@@ -2642,6 +2645,156 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ ナッシュビルの図を開く</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ カポ早見を開く</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">스튜디오 실전과 화성</span>
+        <h2>내슈빌 넘버 시스템 (Nashville Number System)</h2>
+        <p class="article-lead">
+          녹음 현장을 떠올려 보세요. 연주자 다섯 명이 새 노래를 처음 듣고 3분 만에 <strong>1 – 5 – 6- – 4</strong> 같은 숫자를 종이에 적어요. 그때 가수가 갑자기 <em>“온음 하나 낮춰서 해 볼까요!”</em> 하고 말해도 숫자는 하나도 고칠 필요가 없어요. 바로 이런 때를 위해 <strong>내슈빌 넘버 시스템</strong>이 태어났어요.
+        </p>
+
+        <h3>1. 어떻게 생겨났을까요?</h3>
+        <p>
+          이 시스템의 뿌리는 <strong>1950년대 후반의 내슈빌</strong>, 전설적인 <em>뮤직 로</em> 거리에 있어요:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>닐 매슈스 주니어와 더 조더네어스 (1950년대 후반):</strong> 엘비스 프레슬리와 수많은 컨트리 스타의 코러스를 맡은 조더네어스는 날마다 다른 가수, 자꾸 바뀌는 키를 만났어요. 4성부 코러스 편곡을 번개처럼 맞추려고 닐 매슈스는 화음을 고정된 알파벳이 아니라 음계의 숫자로 적기 시작했어요.
+          </li>
+          <li>
+            <strong>찰리 매코이와 스튜디오의 기술 (1960년대):</strong> 하모니카 명인이자 여러 악기를 다루는 <strong>찰리 매코이</strong>가 1960년대 초에 이 원리를 받아들여 리듬 섹션 전체(기타, 베이스, 피아노, 페달 스틸, 드럼)에 맞게 발전시켰어요. 스튜디오 정예 연주자들(<em>내슈빌 A팀</em>)의 빽빽한 3시간 세션에서는 미리 만든 악보도 없이 한 번에 서너 곡을 녹음해야 할 때가 많았어요.
+          </li>
+          <li>
+            <strong>비밀 암호에서 세계 표준으로:</strong> 숫자 악보 한 장이 어떤 조에서든 바로 통하기 때문에, 이제는 컨트리 스튜디오만이 아니라 전 세계의 팝, 록, 가스펠, 워십, 라이브 밴드에서 널리 쓰여요.
+          </li>
+        </ul>
+
+        <h3>2. 어떻게 쓸까요?</h3>
+        <p>
+          기본 생각은 놀랄 만큼 단순해요. 정해진 코드 이름(<em>G, C, D, Em</em> 등) 대신 <strong>장음계의 음도</strong>를 <strong>1부터 7까지</strong> 아라비아 숫자로 적어요. 원하는 키는 종이 맨 위에 한 번만 적어요(예: <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 — 메이저 코드 세 개 (으뜸화음, 버금딸림화음, 딸림화음)</strong>
+              <span>기본형에는 덧붙는 표시가 없어요. 다장조에서는 <strong>C (1)</strong>, <strong>F (4)</strong>, <strong>G (5)</strong>예요.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- — 마이너 코드 세 개</strong>
+              <span>작은 빼기 표시(<strong>-</strong>)나 <strong>m</strong>이 마이너를 나타내요. 다장조에서는 <strong>Dm (2-)</strong>, <strong>Em (3-)</strong>, <strong>Am (6-)</strong>이에요.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° — 디미니쉬드 코드 (또는 5/7)</strong>
+              <span>7도 화음은 본래 디미니쉬드예요(다장조에서는 <strong>B°</strong>). 팝과 컨트리에서는 그 대신 자리바꿈한 <strong>5/7</strong>(베이스 B 위의 G)이 아주 자주 나와요!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>로마 숫자(I – V – vi – IV)와 다른 점</h4>
+          <p>
+            음악으로는 <strong>I – V – vi – IV</strong>와 <strong>1 – 5 – 6- – 4</strong>가 똑같은 뜻이에요. 로마 숫자는 고전 화성학에서 왔어요. 하지만 바쁜 스튜디오에서는 아라비아 숫자가 훨씬 빨리 써지고, 2미터 떨어진 보면대에서도 바로 구별돼요(<code>4</code>와 <code>6-</code>는 아무도 헷갈리지 않지만, <code>iv</code>와 <code>vi</code>는 어두운 데서 비슷해 보여요!).
+          </p>
+        </div>
+
+        <h3>3. 가장 중요한 차트 기호 (스튜디오 약어)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">빼기 표시(또는 m) = 마이너 코드</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">슬래시 = 베이스음이 다른 코드</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">밑줄 = 한 마디에 코드 2개 (스플릿 바)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">다이아몬드 = 한 번 치고 울리게 두기</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">동그라미 = 감3화음</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">푸시 = 앞당겨 들어가기 (당김음)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>숫자 1개 = 1마디:</strong> <code>1  4  5  1</code>이라고 적혀 있으면 코드마다 한 마디(대개 4박)씩이에요.
+          </li>
+          <li>
+            <strong>밑줄 = 스플릿 바 (나눈 마디):</strong> 두 숫자에 함께 밑줄이 있으면(<u>4 &nbsp; 5</u>) 한 마디를 나눠 써요(각각 2박).
+          </li>
+          <li>
+            <strong>스튜디오의 단조 노래:</strong> 많은 내슈빌 연주자는 단조 노래도 <em>나란한조인 장음계</em>로 생각해요. 가단조 노래는 흔히 ‘Key: C’ 아래에 <strong>6- – 4 – 1 – 5</strong>로 적어요. 그래서 익숙한 숫자 무늬를 언제나 바로 쓸 수 있어요. 단조의 으뜸음을 ‘라’로 부르는 계이름과 같은 생각이에요.
+          </li>
+        </ul>
+
+        <h3>4. 스튜디오의 대표적인 색과 슬래시 코드</h3>
+        <p>
+          기본 화음 7개 말고도, 요즘 컨트리·팝·가스펠 차트에는 거의 언제나 이 여섯 가지 단골이 나와요(예: <strong>C 키</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) — 3음이 베이스인 첫째자리바꿈</strong>
+              <span><strong>1 → 1/3 → 4</strong>(C → C/E → F)를 아름답게 흐르는 베이스 라인(C → E → F)으로 이어 줘요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) — 가스펠과 팝의 걸림음 (9sus4 소리)</strong>
+              <span>마지막 코드 앞에서 따뜻하고 떠 있는 듯 고급스럽게 들려요. 수많은 80~90년대 발라드의 상징이에요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/B) — 지나가는 베이스 (B)</strong>
+              <span>스튜디오에서 디미니쉬드 7° 대신 아주 자주 쓰고, 내려가는 베이스 <strong>1 → 5/7 → 6-</strong>로 부드럽게 이끌어요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B♭) — 록과 서던 컨트리의 색</strong>
+              <span>믹솔리디안에서 빌려왔어요(예: <em>Sweet Home Alabama</em>나 수많은 록 찬가의 <strong>1 – ♭7 – 4 – 1</strong>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) — 마이너 버금딸림화음</strong>
+              <span><strong>4 → 4- → 1</strong>(F → Fm → C)로 짧게 바꾸면 후렴에 바로 애틋한 영화 같은 감정이 생겨요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (Dm 대신 D) — 5도로 가는 부속딸림화음</strong>
+              <span>2에 빼기 표시가 없으면 메이저 코드예요. 힘차게 <strong>5</strong>로 바로 이끌어요(D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>표에서 바로 찾아보기</h4>
+          <p>
+            <strong>내슈빌 넘버 시스템 도구</strong>에서는 12개 키를 눌러 모든 코드를 바로 들을 수 있어요. 따로 있는 <strong>카포 변환기</strong>에서는 실제로 울리는 키, 프렛, 잡는 코드 폼을 바로 바꿔 계산해요:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ 내슈빌 표 도구 열기</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ 카포 변환기 열기</button>
         </div>
       </div>
     `

@@ -24,7 +24,8 @@ registerArticle({
     el: "Γιατί ο δώριος θυμίζει Santana;",
     fi: "Miksi doorinen kuulostaa Santanalta?",
     pt: "Por que o dórico lembra Santana?",
-    ja: "ドリアは、なぜサンタナのように聞こえる？"
+    ja: "ドリアは、なぜサンタナのように聞こえる？",
+    ko: "도리안은 왜 산타나처럼 들릴까요?"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Μία μόνο νότα κάνει τη διαφορά: έτσι αναγνωρίζεις τους τρόπους από τη χαρακτηριστική τους νότα",
     fi: "Yksi ainoa sävel ratkaisee: näin tunnistat moodit niiden tunnussävelestä",
     pt: "Uma única nota faz a diferença: como reconhecer os modos pela nota característica",
-    ja: "違いはたった1音。特性音でモードを聴き分ける方法"
+    ja: "違いはたった1音。特性音でモードを聴き分ける方法",
+    ko: "단 한 음이 차이를 만들어요. 특징음으로 선법을 알아보는 방법"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Τρόποι και ηχόχρωμα",
     fi: "Moodit ja sointiväri",
     pt: "Modos e cor sonora",
-    ja: "モードと色"
+    ja: "モードと色",
+    ko: "선법과 색깔"
   }),
   render: articleBody(html({
     de: `
@@ -1756,6 +1759,95 @@ registerArticle({
             <li><strong>まず長調系か短調系かを決める：</strong>主音の上の3度で、選択肢がすぐに半分になります。</li>
             <li><strong>主音パッドをオンに：</strong>主音が鳴り続けていると、特性音のこすれ合いがずっとはっきり聞こえます。</li>
             <li><strong>主音をいっしょにハミングする：</strong>「よそから来たのに、美しい」と感じる音に注目しましょう。それがほとんどの場合、特性音です。</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">선법 듣기</span>
+        <h2>같은 일곱 음에서 나오는 일곱 가지 색깔</h2>
+        <p class="article-lead">
+          피아노에서 흰건반만 쳐 보세요. 한 번은 C에서 C까지, 한 번은 D에서 D까지요. 음은 똑같은데 하나는 동요처럼, 다른 하나는 산타나의 <em>“Oye Como Va”</em>처럼 들려요. 으뜸음이 바뀌면 집이 옮겨 가고, 그래서 반음의 자리도 달라지기 때문이에요. 바로 그것이 선법마다 고유한 색깔을 줘요.
+        </p>
+
+        <h3>요령: 언제나 장조나 단조와 견주기</h3>
+        <p>
+          음계 일곱 개를 통째로 외워서 듣는 사람은 없어요. 훈련된 귀는 두 가지를 물어요. <strong>으뜸화음이 장조처럼 들리나요, 단조처럼 들리나요?</strong> 그다음 <strong>보통의 장조나 단조와 다른 음 하나는 무엇인가요?</strong> 그 음이 <strong>특징음</strong>이고, 선법의 성격을 통째로 담고 있어요.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>리디안 = 장조 + ♯4</h5>
+            <p>높은 4음이 장조를 땅에서 띄워 올려요. 떠 있고, 놀랍고, 영화 같아요. 존 윌리엄스의 영화 음악, <em>심슨 가족</em> 주제곡, 조 새트리아니의 음악이 대표적이에요.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ 특징 가락</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ I – II 오가기</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>믹솔리디안 = 장조 + ♭7</h5>
+            <p>낮은 7음은 장조를 흙냄새 나고 느긋하고 록답게 만들어요. 밀어붙이는 이끎음이 없어요. <em>“Sweet Home Alabama”</em>, <em>“Norwegian Wood”</em>, 수많은 록과 포크 리프에서 들을 수 있어요.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ 특징 가락</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ I – ♭VII 오가기</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>도리안 = 단조 + ♮6</h5>
+            <p>장6도 음이 단조를 밝혀 줘요. 멋스럽고 그루브가 있고 조금은 희망차요. <em>“Oye Como Va”</em>, 마일스 데이비스의 <em>“So What”</em>, <em>“Scarborough Fair”</em>가 이 색으로 살아 있어요.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ 특징 가락</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ i – IV 오가기</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>프리지안 = 단조 + ♭2</h5>
+            <p>으뜸음 바로 위의 낮은 2음은 어둡고 스페인 같고 위협적으로 들려요. 플라멩코와 메탈 리프가 아주 좋아해요.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ 특징 가락</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ i – ♭II 오가기</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>한 음만 다른 이웃</h3>
+        <p>가장 많이 헷갈리는 것은 딱 한 음만 다른 두 선법이에요. 으뜸음 C에서 시작하는 짝을 바로 이어서 들어 보세요:</p>
+        <p><strong>아이오니안 ↔ 리디안:</strong> 4음만 달라요 (F 또는 F♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C 아이오니안</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C 리디안</button>
+        </div>
+        <p><strong>아이오니안 ↔ 믹솔리디안:</strong> 7음만 달라요 (B 또는 B♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C 아이오니안</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C 믹솔리디안</button>
+        </div>
+        <p><strong>에올리안 ↔ 도리안:</strong> 6음만 달라요 (A♭ 또는 A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C 에올리안</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C 도리안</button>
+        </div>
+        <p><strong>에올리안 ↔ 프리지안:</strong> 2음만 달라요 (D 또는 D♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C 에올리안</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C 프리지안</button>
+        </div>
+
+        <h3>밝은 쪽에서 어두운 쪽으로</h3>
+        <p>
+          리디안보다 몇 음이 낮아졌는지에 따라 일곱 선법을 늘어놓으면 가장 밝은 소리에서 가장 어두운 소리까지 사다리가 생겨요: <strong>리디안 → 아이오니안 → 믹솔리디안 → 도리안 → 에올리안 → 프리지안 → 로크리안</strong>. 오른쪽으로 한 걸음 갈 때마다 꼭 한 음이 낮아져요. 로크리안은 맨 끝이에요. 감5도 때문에 안정된 으뜸화음이 없어서 거의 메탈과 재즈에서만 나와요.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">선법 자료로 가기 →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>선법 연습 도움말</h4>
+          <ul class="article-steps-list">
+            <li><strong>장조인지 단조인지 먼저 정하기:</strong> 으뜸음 위의 3음만 들어도 고를 것이 바로 절반으로 줄어요.</li>
+            <li><strong>으뜸음 지속음 켜기:</strong> 계속 울리는 으뜸음 위에서는 특징음의 부딪침이 훨씬 또렷하게 들려요.</li>
+            <li><strong>으뜸음을 함께 흥얼거리기:</strong> 어느 음이 ‘낯설지만 아름답게’ 느껴지는지 살펴보세요. 거의 언제나 그것이 특징음이에요.</li>
           </ul>
         </div>
       </div>

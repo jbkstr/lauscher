@@ -18,13 +18,12 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Koreanisch**, Claude 2, Zweig `claude/project-thread-9otlzu`: Alle App- und Wissenstexte, Glossar, Tonsilben, Partikeln und Schrift sind drin. Es fehlen zweites Lesen, Layoutprüfung im Browser und Abschlussprüfung.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
-- [ ] Android, davor Sync: App 30 Minuten oder länger im Hintergrund lassen und über Symbol, letzte Apps und Widget zurückkehren, auch nach Bildschirm aus. Die App muss ohne Berührung erscheinen, hell und dunkel.
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch und Tschechisch: Sprachwahl und Widgets auf iPhone und Android ansehen. Für Portugiesisch, Japanisch und Tschechisch vorher Sync.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.

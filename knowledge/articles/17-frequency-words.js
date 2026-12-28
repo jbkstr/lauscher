@@ -24,7 +24,8 @@ registerArticle({
     el: "Σώμα, κόψη και αέρας",
     fi: "Vatsa, reuna ja ilma",
     pt: "Corpo, mordida e ar",
-    ja: "芯、エッジ、空気感"
+    ja: "芯、エッジ、空気感",
+    ko: "배, 엣지, 에어"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Πώς μιλούν οι ηχολήπτες για συχνότητες και τι σημαίνουν οι ζώνες στις ασκήσεις παραγωγής",
     fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat",
     pt: "Como engenheiros de som falam sobre frequências, e o que significam as faixas dos exercícios de produção",
-    ja: "エンジニアは周波数をどう話す？ 音楽制作の練習に出てくる帯域の意味"
+    ja: "エンジニアは周波数をどう話す？ 音楽制作の練習に出てくる帯域の意味",
+    ko: "음향 엔지니어는 주파수를 어떻게 말할까요. 그리고 프로덕션 연습의 대역이 뜻하는 것"
   }),
   tag: text({
     "de": "Produktion & Mixing",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Παραγωγή και μίξη",
     fi: "Tuotanto ja miksaus",
     pt: "Produção e mixagem",
-    ja: "音楽制作とミックス"
+    ja: "音楽制作とミックス",
+    ko: "프로덕션과 믹싱"
   }),
   render: variants({
     de: () => `
@@ -1320,6 +1323,72 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">音楽制作の図鑑へ →</button>
+        </div>
+      </div>
+    `,
+    ko: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">주파수 듣기</span>
+        <h2>20 Hz에서 20 kHz까지의 지도</h2>
+        <p class="article-lead">
+          스튜디오에서 “2.5 kHz를 3 dB 올려 주세요”라고 말하는 사람은 거의 없어요. 대신 “기타가 좀 더 날카로웠으면”, “믹스가 먹먹해요”, “목소리에 공기감을 주세요”라고 해요. 이런 말 뒤에는 꽤 정확한 주파수 범위가 있어요. 그 범위를 알면 믹싱 조언을 바로 이해하고, 프로덕션 연습에서도 대역을 더 빨리 알아맞혀요.
+        </p>
+
+        <p>
+          우리 귀는 대략 20 Hz에서 20 kHz까지 듣고, 위쪽 한계는 나이가 들수록 낮아져요. 음높이는 차이가 아니라 비율로 느껴서, 주파수가 두 배가 될 때마다 한 옥타브예요. 63 → 125 → 250 → 500 Hz는 숫자의 간격이 점점 커지지만 귀에는 똑같은 걸음이에요.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>듣기 확인: 스펙트럼을 한 번에 가로지르기</h4>
+          <p>사인파가 63 Hz에서 12 kHz까지 옥타브씩 올라가요. 가장 낮은 소리와 가장 높은 소리는 좋은 헤드폰이 있어야 들려요. 휴대폰 스피커는 양끝을 거의 내지 못해요. 작은 소리로 시작하세요!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ 사인파 여행 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>주파수 대역과 별명</h3>
+        <p>버튼마다 핑크 노이즈를 먼저 원음으로, 그다음 그 대역을 크게 올려서 들려줘요. EQ 연습과 똑같아요. 무엇이 달라지는지 듣고, 나만의 낱말을 찾아보세요.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>저음: 바탕과 압력</h5>
+            <p>킥 드럼, 베이스, 낮은 악기의 바탕음이 여기 있어요. 서브 베이스는 귀로 듣기보다 몸으로 느껴져요. 너무 많으면 웅웅거리고 쿵쿵대요. 너무 적으면 얇고 힘이 없어요.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>중저음: 따뜻함 아니면 먹먹함</h5>
+            <p>거의 모든 악기의 에너지가 여기 있어서 금방 쌓여요. 조금이면 따뜻하고 꽉 차고, 너무 많으면 먹먹하거나 종이 상자 속 소리 같아요. 믹스에서 가장 자주 줄이는 곳이에요.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>중음: 몸통과 심지</h5>
+            <p>기타, 피아노, 목소리의 중심이에요. 너무 많으면 콧소리나 양철, 전화 소리 같고, 너무 적으면 속이 비어요. 악기를 알아들을 수 있는지가 여기서 정해져요.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>존재감: 날카로움과 또렷함</h5>
+            <p>우리 귀가 가장 민감한 곳이에요. 조금 올리면 목소리와 기타가 앞으로 나오고 자음이 또렷해져요. 너무 많으면 금방 딱딱하고 공격적이고 귀가 지쳐요.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>고음: 반짝임과 공기감</h5>
+            <p>6–8 kHz 부근에는 ‘ㅅ’ 소리와 심벌이 있어요(너무 많으면 날카롭고 쉭쉭거려요). 그 위에는 선명함과, 믹스를 열려 있고 고급스럽게 들리게 하는 ‘공기감’이 있어요.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>왜 숫자 대신 낱말일까요?</h3>
+        <p>
+          숫자는 정확하고, 낱말은 들리는 것을 나타내요. 게다가 어떤 주파수든 사실은 하나의 범위예요. 넓은 EQ(EQ 연습 레벨 1처럼)는 거의 한 옥타브에 걸쳐 작용하고, 정밀한 EQ(레벨 3)는 좁은 띠에만 작용해요. 그래서 ‘날카로움’ 같은 낱말은 정확한 한 점이 아니라 한 동네를 뜻해요.
+        </p>
+        <div class="k-song-ref">
+          <strong>전문가의 요령 ‘부스트 &amp; 스위프’:</strong> 음향 엔지니어는 좁은 대역을 크게 올린 채 거슬리는 소리가 커질 때까지 스펙트럼을 천천히 훑어요. 바로 그 자리를 줄여요. EQ 연습이 이렇게 듣는 귀를 길러 줘요.
+        </div>
+
+        <h3>귀를 지켜 주세요</h3>
+        <p>
+          주파수 연습은 작은 소리로 할 때 가장 잘돼요. 소리가 크면 저음과 고음이 실제보다 크게 느껴지고 귀가 금방 지쳐요. 옆에서 평소처럼 이야기할 수 있을 만큼으로 맞추고, 20–30분마다 쉬세요.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">‘프로덕션’ 자료 보기 →</button>
         </div>
       </div>
     `

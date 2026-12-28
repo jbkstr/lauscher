@@ -24,7 +24,8 @@ registerArticle({
     el: "Μνημονικοί κανόνες",
     fi: "Musiikin muistisäännöt ja muistikikat",
     pt: "Truques de memória para a música",
-    ja: "音楽の覚え方と記憶のコツ"
+    ja: "音楽の覚え方と記憶のコツ",
+    ko: "음악 공부 암기법"
   }),
   subtitle: text({
     "de": "Die besten Merksprüche für Quintenzirkel, Notenschlüssel, Saiten, Intervalle & Rhythmus",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Κλασικές φράσεις για τον κύκλο των πεμπτών, το πεντάγραμμο, τις χορδές, τα διαστήματα και τον ρυθμό",
     fi: "Tuttuja muistilauseita kvinttiympyrään, nuotinlukuun, vapaisiin kieliin, intervalleihin ja rytmiin",
     pt: "Frases para lembrar o círculo das quintas, o pentagrama, as cordas soltas, os intervalos e o ritmo",
-    ja: "五度圏、五線の読み方、開放弦、音程、リズムの、昔からの覚え方"
+    ja: "五度圏、五線の読み方、開放弦、音程、リズムの、昔からの覚え方",
+    ko: "5도권, 음자리표, 줄, 음정, 리듬을 쉽게 외우는 방법"
   }),
   tag: text({
     "de": "Merkhilfen & Praxis",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Μνήμη και πράξη",
     fi: "Muistin tuki ja harjoittelu",
     pt: "Memória e prática",
-    ja: "覚え方と練習"
+    ja: "覚え方と練習",
+    ko: "암기법과 실전"
   }),
   render: articleBody(html({
     de: `
@@ -2837,6 +2840,163 @@ registerArticle({
             <p>
               <strong>拍の分け方を声に出す：</strong><br> • 4分音符（♩）：<em>「ター」</em>／<em>「パン」</em><br> • 8分音符2つ（♪♪）：<em>「タタ」</em>／<em>「モモ」</em><br> • 8分3連符（1拍に3つ）：<em>「タタタ」</em>／<em>「バナナ」</em><br> • 16分音符4つ（1拍に4つ）：<em>「タカタカ」</em>／<em>「くだもの」</em><br>
               <strong>三和音の半音の公式：</strong><br> • <strong>長三和音＝4 + 3</strong> • <strong>短三和音＝3 + 4</strong><br> • <strong>減三和音＝3 + 3</strong> • <strong>増三和音＝4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">암기법과 실전</span>
+        <h2>음악 공부 암기법: 바로 머리에 남는 음악 지식</h2>
+        <p class="article-lead">
+          재미있는 말이나 노래는 10초면 외워지는데, 딱딱한 글자 줄은 왜 5분 뒤에 사라질까요? 뇌는 <strong>그림, 이야기, 운율, 리듬</strong>을 좋아해요. 한국의 음악 수업에서 많이 쓰는 쓸모 있는 암기법을 한눈에 모았어요.
+        </p>
+
+        <h3>1. 5도권과 조표</h3>
+        <p>
+          5도권에서는 시계 방향으로 완전5도씩 올라가며(걸음마다 <strong>♯</strong>이 하나씩 늘어요), 시계 반대 방향으로 완전5도씩 내려가요(걸음마다 <strong>♭</strong>이 하나씩 늘어요):
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>올림표 조 (♯ 1개~6개): G – D – A – E – B – F♯</h5>
+            <p>
+              <strong>“<u>사</u> <u>라</u> <u>가</u> <u>마</u> <u>나</u> <u>바</u>”</strong> (사장조, 라장조, 가장조, 마장조, 나장조, 올림바장조)<br>
+              <em>♯이 붙는 순서:</em> “<strong>파 도 솔 레 라 미 시</strong>”.<br>
+              다장조(조표 없음)에서 시작 → 1♯ = 사장조, 2♯ = 라장조, 3♯ = 가장조, 4♯ = 마장조, 5♯ = 나장조, 6♯ = 올림바장조.
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>내림표 조 (♭ 1개~6개): F – B♭ – E♭ – A♭ – D♭ – G♭</h5>
+            <p>
+              <strong>“<u>바</u> <u>나</u> <u>마</u> <u>가</u> <u>라</u> <u>사</u>”</strong> (바장조 다음부터는 모두 ‘내림’이 붙어요)<br>
+              <em>♭이 붙는 순서:</em> “<strong>시 미 라 레 솔 도 파</strong>”. ♯의 순서를 거꾸로 읽으면 돼요.<br>
+              1♭ = 바장조, 2♭ = 내림나장조, 3♭ = 내림마장조, 4♭ = 내림가장조, 5♭ = 내림라장조, 6♭ = 내림사장조.
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>조표를 보고 조성을 읽는 빠른 요령</h4>
+          <ul class="article-steps-list">
+            <li><strong>올림표(♯):</strong> <em>맨 오른쪽 ♯</em>의 자리가 언제나 계이름 <strong>‘시’(이끎음, 7음)</strong>예요. 거기서 <strong>반음 위</strong>가 ‘도’, 곧 장조의 으뜸음이에요! (예: 마지막 ♯이 <em>C♯</em> → 반음 위 = <strong>라장조, D</strong>).</li>
+            <li><strong>내림표(♭):</strong> <em>맨 오른쪽 ♭</em>의 자리가 계이름 <strong>‘파’</strong>예요. 그리고 <em>끝에서 두 번째 ♭</em>이 바로 장조의 으뜸음이에요! (예: ♭ 3개 = B♭, <strong>E♭</strong>, A♭ → <strong>내림마장조</strong>. ♭ 1개 = <strong>바장조</strong>는 따로 외워요).</li>
+            <li><strong>나란한조인 단조 찾기:</strong> 장조의 으뜸음에서 <strong>반음 3개(단3도) 아래</strong>로 내려가면 돼요. 계이름 ‘라’의 자리예요(다장조 → 가단조, 사장조 → 마단조).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ 5도권 바로 써 보기</button>
+        </div>
+
+        <h3>2. 높은음·낮은음·알토표의 줄과 칸</h3>
+        <p>
+          악보를 읽을 때 줄을 하나하나 셀 필요가 없어요. <strong>아래에서 위로</strong> 읽는 이 말들을 외우면 바로 기준이 생겨요:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>높은음자리표 • 네 칸: F – A – C – E</strong>
+              <span>아래에서 위로 <strong>“파 라 도 미”</strong>예요. 영어 음이름으로는 <strong>“FACE”</strong>(얼굴)라는 낱말이 돼요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>높은음자리표 • 다섯 줄: E – G – B – D – F</strong>
+              <span><em>“<strong>미 솔 시 레 파</strong>”</em>. 한 음씩 건너뛰며 소리 내어 읽어 보세요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>낮은음자리표 • 다섯 줄: G – B – D – F – A</strong>
+              <span><em>“<strong>솔 시 레 파 라</strong>”</em>. 높은음자리표의 줄 이름에서 맨 앞 ‘미’를 빼고 끝에 ‘라’를 붙인 것과 같아요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>낮은음자리표 • 네 칸: A – C – E – G</strong>
+              <span><em>“<strong>라 도 미 솔</strong>”</em>. 가운데 ‘도 미 솔’은 익숙한 으뜸화음이에요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>세 음자리표의 기준점 (사·바·다음자리표)</strong>
+              <span>• <strong>높은음자리표 = 사음자리표(G):</strong> 달팽이 모양이 둘째 줄(<strong>G4</strong>)을 감아요.<br>• <strong>낮은음자리표 = 바음자리표(F):</strong> 두 점이 넷째 줄(<strong>F3</strong>)을 사이에 둬요. <em>바꿔 읽는 요령:</em> 낮은음자리표의 음은 높은음자리표의 같은 자리보다 이름이 <strong>두 음(3도) 위</strong>예요(맨 아랫줄: <strong>E</strong> → <strong>G</strong>)!<br>• <strong>알토표 = 다음자리표(C):</strong> 가운데 오목한 곳이 꼭 셋째 줄, <strong>가온다(C4)</strong>를 가리켜요!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. 기타, 베이스, 현악기, 우쿨렐레의 개방현</h3>
+        <p>
+          줄 이름은 보통 <strong>가장 낮은(굵은) 줄에서 가장 높은(가는) 줄로</strong> 외워요:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>기타 (6줄: E – A – D – G – B – E):</strong> <em>“<strong>미 라 레 솔 시 미</strong>”</em>. 맨 굵은 줄과 맨 가는 줄이 모두 ‘미’예요.</li>
+          <li><strong>베이스 기타와 콘트라베이스 (4줄: E – A – D – G):</strong> <em>“<strong>미 라 레 솔</strong>”</em>. 기타의 낮은 네 줄과 똑같아요(모두 완전4도씩 위로).</li>
+          <li><strong>바이올린 (4줄: G – D – A – E):</strong> <em>“<strong>솔 레 라 미</strong>”</em>. ‘파도<strong>솔레라미</strong>시’ 안에 그대로 들어 있어요. 완전5도씩 위로 올라가요!</li>
+          <li><strong>비올라와 첼로 (4줄: C – G – D – A):</strong> <em>“<strong>도 솔 레 라</strong>”</em>. 이것도 ‘파<strong>도솔레라</strong>미시’ 안에 있어요(C부터 완전5도씩 위로).</li>
+          <li><strong>우쿨렐레 (4줄, C 조율: G – C – E – A):</strong> <em>“<strong>솔 도 미 라</strong>”</em>. 영어권에서는 <em>“My Dog Has Fleas”</em>라는 짧은 가락으로 조율을 확인해요!</li>
+        </ul>
+
+        <h3>4. 노래 첫머리로 음정 바로 알아듣기</h3>
+        <p>
+          귀에 가장 좋은 암기법은 첫 두 음이 바로 그 음정인 익숙한 멜로디예요. 음정을 눌러 바로 들어 보세요:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>단2도 (반음 1개)와 장2도 (반음 2개)</strong>
+              <span>• <strong>단2도:</strong> <em>“죠스”</em>(위로) / <em>“엘리제를 위하여”</em>(아래로).<br>• <strong>장2도:</strong> <em>“학교종”</em>(솔→라) 또는 <em>“생일 축하합니다”</em>(같은 음을 되풀이한 다음).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ 단2도</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>단3도 (반음 3개)와 장3도 (반음 4개)</strong>
+              <span>• <strong>단3도:</strong> <em>브람스의 “자장가”</em>(위로) / <em>“나비야”</em> 또는 <em>“산토끼”</em>(아래로, 솔→미).<br>• <strong>장3도:</strong> <em>“성자의 행진”</em>(위로), <em>베토벤 “운명” 교향곡의 첫머리</em>(아래로).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ 장3도</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>완전4도 (반음 5개)와 트라이톤 (반음 6개)</strong>
+              <span>• <strong>완전4도:</strong> <em>“애국가”</em>(‘동해’, 솔→도) 또는 <em>바그너의 “결혼 행진곡”</em>.<br>• <strong>트라이톤(증4도 / 감5도):</strong> <em>“심슨 가족”</em> 또는 <em>“마리아”(웨스트 사이드 스토리)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ 트라이톤</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>완전5도 (반음 7개), 장6도 (반음 9개), 옥타브 (반음 12개)</strong>
+              <span>• <strong>완전5도:</strong> <em>“스타워즈” 메인 테마</em> 또는 <em>“작은 별”</em>.<br>• <strong>장6도:</strong> <em>“My Bonnie”</em>.<br>• <strong>옥타브:</strong> <em>“Over the Rainbow”</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ 완전5도</button>
+          </div>
+        </div>
+
+        <h3>5. 교회선법, 3화음, 리듬 말</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>교회선법 7개를 순서대로</h5>
+            <p>
+              흰건반 <strong>C – D – E – F – G – A – B</strong>에서 차례로 시작해요:<br>
+              <strong><u>아</u>이오니안 – <u>도</u>리안 – <u>프</u>리지안 – <u>리</u>디안 – <u>믹</u>솔리디안 – <u>에</u>올리안 – <u>로</u>크리안</strong><br>
+              첫 글자만 이어서: <em>“<strong>아 도 프 리 믹 에 로</strong>”</em>.<br>
+              <strong>특징음으로 빨리 알아듣기:</strong><br>
+              • 장조 + 높은 <strong>♯4</strong>(떠 있는 듯) = <strong>리디안</strong><br>
+              • 장조 + 낮은 <strong>♭7</strong>(블루스와 록 느낌) = <strong>믹솔리디안</strong><br>
+              • 단조 + 밝은 <strong>♮6</strong> = <strong>도리안</strong><br>
+              • 단조 + 어두운 <strong>♭2</strong>(플라멩코) = <strong>프리지안</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>리듬 말과 3화음 공식</h5>
+            <p>
+              <strong>계산하지 말고 말로 하는 리듬:</strong><br>
+              • 4분음표 (♩): <em>“타”</em> / <em>“빵”</em><br>
+              • 8분음표 두 개 (♪♪): <em>“티티”</em> / <em>“사과”</em><br>
+              • 8분 셋잇단음표 (한 박에 3개): <em>“바나나”</em> / <em>“옥수수”</em><br>
+              • 16분음표 네 개 (한 박에 4개): <em>“티리티리”</em> / <em>“해바라기”</em><br>
+              <strong>3화음의 간격 (반음 수):</strong><br>
+              • <strong>장3화음 = 4 + 3</strong> (먼저 장3도, 그다음 단3도)<br>
+              • <strong>단3화음 = 3 + 4</strong> (먼저 단3도, 그다음 장3도)<br>
+              • <strong>감3화음 = 3 + 3</strong> • <strong>증3화음 = 4 + 4</strong>
             </p>
           </div>
         </div>

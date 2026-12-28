@@ -24,7 +24,8 @@ registerArticle({
     el: "Μουσικά συστήματα του κόσμου: 12 νότες, μικροτονικότητα και πολιτισμός",
     fi: "Maailman säveljärjestelmät: 12 säveltä, mikrotonaalisuus ja kulttuuri",
     pt: "Sistemas musicais do mundo: 12 notas, microtons e cultura",
-    ja: "世界の音階と音律：12の音、微分音、文化"
+    ja: "世界の音階と音律：12の音、微分音、文化",
+    ko: "세계의 음악 체계: 12음, 미분음, 문화"
   }),
   subtitle: text({
     "de": "Warum das westliche Klavier nur eine von vielen Klangwelten ist",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Γιατί το δυτικό πιάνο είναι μόνο ένας από τους ηχητικούς κόσμους της ανθρωπότητας",
     fi: "Miksi länsimainen piano on vain yksi ihmiskunnan monista sävelmaailmoista",
     pt: "Por que o piano ocidental é só um dos universos sonoros da humanidade",
-    ja: "西洋のピアノは、たくさんある音の宇宙の1つにすぎない"
+    ja: "西洋のピアノは、たくさんある音の宇宙の1つにすぎない",
+    ko: "서양 피아노가 수많은 소리 세계 가운데 하나일 뿐인 까닭"
   }),
   tag: text({
     "de": "Weltmusik & Akustik",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Μουσικές του κόσμου και ακουστική",
     fi: "Maailmanmusiikki ja akustiikka",
     pt: "Música do mundo e acústica",
-    ja: "世界の音楽と音響"
+    ja: "世界の音楽と音響",
+    ko: "세계 음악과 음향"
   }),
   render: articleBody(html({
     de: `
@@ -3059,6 +3062,165 @@ registerArticle({
 
         <div class="k-song-ref">
           <strong>耳は何を得る？</strong> どの伝統も、それぞれ違う力を育てます。西洋の和声は、コードの働きや転調を聴く力を、マカームとラーガは<strong>微分音のレーダー</strong>と、歌や弦楽器の音程を、ガムランとアフリカのポリリズムは、小節線を数える癖を破り、グルーヴを体全体に根づかせます。Lauscherで音程を練習するとき、聴いているのは<em>名札ではなく、音の関係</em>です。その好奇心が、地球のすべての音楽文化への扉を開きます。
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">문화, 조율, 미분음</span>
+        <h2>12음 격자는 자연법칙이 아니라 발명품이에요</h2>
+        <p class="article-lead">
+          피아노, 기타, 서양 팝 음악과 함께 자라면 옥타브를 고정된 반음 12개로 나누는 것이 모든 음악의 자연스러운 바탕이라고 생각하기 쉬워요. 하지만 지구를 한 바퀴 둘러보면 그렇지 않아요. 음계를 22개나 53개가 넘는 단계로 섬세하게 나누기도 하고, 음을 건반 사이로 일부러 구부리기도 하고, 악단 전체를 맥놀이가 생기게 조율하기도 해요. 서양식 화음 진행 없이 몇 시간씩 이야기를 풀어 가는 음악도 있어요.
+        </p>
+
+        <h3>1. 서양의 고민: 피아노를 왜 ‘살짝 어긋나게’ 조율했을까요?</h3>
+        <p>
+          자연의 물리에서 음정은 깔끔한 정수비로 진동해요(<em>순정률</em>). 순정 완전5도는 정확히 <code>3:2</code>(약 701.96센트), 순정 장3도는 <code>5:4</code>(386.31센트)예요. 그런데 순정 완전5도를 열두 번 쌓으면 일곱 옥타브 위에 꼭 맞게 닿지 않고 약 <strong>23.5센트</strong>가 남아요(<em>피타고라스 콤마</em>). 음이 고정된 건반 악기에서는 한 조를 수정처럼 맑게 맞추면 먼 조가 끔찍하게 어긋나 버려요.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>서양의 해결책 (19세기부터 오늘까지)</h5>
+            <p>조마다 고유한 색이 남아 있던 여러 <em>웰 템퍼라먼트</em>(바흐의 시대)가 수백 년 이어진 다음, <strong>12평균율(12-TET)</strong>이 자리 잡았어요. 반음 12개가 모두 수학적으로 정확히 <code>100센트</code>예요. 그 대신 귀는 작은 값을 치러요. 장3도는 모두 약 <strong>+14센트</strong> 높고, 완전5도는 모두 <strong>−2센트</strong> 좁아요. 대신 12개 조를 자유롭게 옮겨 다니고, 오케스트라 전체로 화음을 <em>세로로</em> 쌓을 수 있어요.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>세계 여러 문화의 길</h5>
+            <p>정교한 한 줄기 멜로디(<em>가로</em>)나 계속 울리는 으뜸음(<em>드론, 지속음</em>)에 집중하는 전통에서는 5도권을 가로지르는 조바꿈이 필요 없어요. 크기가 똑같은 반음을 일부러 쓰지 않고, 그 대신 종소리처럼 맑은 배음, 건반 사이의 섬세한 감정, 셀 수 없이 많은 음계의 색(<em>마캄</em>, <em>라가</em>, <em>다스트가</em>)을 얻어요.</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>비교 듣기: 순정 3화음과 서양의 12평균율 피아노</h4>
+          <p>먼저 물리적으로 순수한 장3화음(<code>4:5:6</code>, 완전5도 <code>3:2</code>, 장3도 <code>5:4</code>)을 듣고, 바로 이어서 12평균율로 조율한 같은 C 메이저 코드를 들어 보세요. 12평균율의 3도에서 살짝 일렁이는 소리에 귀 기울여 보세요!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ 순정 장3화음 (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ 12평균율 (피아노)</button>
+          </div>
+        </div>
+
+        <h3>2. ‘미분음’은 무슨 뜻일까요? (센트와 콤마)</h3>
+        <p>
+          피아노 격자 밖의 음높이를 정확히 재려고 음향학자는 옥타브를 정확히 <strong>1,200센트</strong>로 나눠요. 서양의 반음 하나가 꼭 <code>100센트</code>예요. 그 사이에 엄청난 우주가 펼쳐져 있어요:
+        </p>
+
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>귀가 구별할 수 있는 한계</strong>
+            잘 들리는 음역에서는 훈련된 귀가 <strong>3–6센트</strong> 차이부터 알아차려요. 길게 끄는 음에서는 미세한 맥놀이나 음색 변화 덕분에 더 잘 들려요.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4분음과 4분의 3음</strong>
+            <strong>4분음</strong>은 <code>50센트</code>, 중립적인 <strong>4분의 3음</strong>은 <code>150센트</code>예요. 뒤의 것은 장조도 단조도 아닌, 전혀 다른 세계처럼 들려요.
+          </div>
+          <div class="physics-fact-item">
+            <strong>콤마 (약 22–24센트)</strong>
+            튀르키예의 마캄 이론에서는 온음을 <strong>홀더 콤마 9개</strong>(하나에 약 22.6센트)로 나눠요. 그러면 <strong>옥타브마다 53단계</strong>의 촘촘한 격자가 생겨요!
+          </div>
+          <div class="physics-fact-item">
+            <strong>음은 점이 아니라 움직임</strong>
+            많은 문화에서 음은 건반 위의 고정된 점이 아니에요. 중심을 향해 밀어 올리고, 떨고, 여운을 남기는 살아 있는 곡선이에요. 가야금의 농현과 판소리의 시김새도 그래요.
+          </div>
+        </div>
+
+        <h3>3. 아랍, 페르시아, 튀르키예: 마캄과 다스트가</h3>
+        <p>
+          대서양에서 카이로, 바그다드, 테헤란을 지나 이스탄불까지, 예술 음악의 심장은 화음 진행이 아니라 섬세하게 조율된 멜로디의 길에서 뛰어요. 아랍의 <strong>마캄(Maqam)</strong>, 튀르키예의 <strong>마캄(Makam)</strong>, 페르시아의 <strong>다스트가(Dastgāh)</strong>(4분음 기호 <em>코론</em>과 <em>소리</em>를 써요)예요. 일곱 음 음계 전체를 재료로 보기보다 <strong>진스(Jins)</strong>(복수형 <em>아즈나스</em>)라는 3~5음짜리 작은 세포로 생각해요. 마캄은 음계인 동시에 멜로디가 나아가는 길(<em>사이르</em>: 어디서 시작하고, 어디서 쉬고, 어디로 풀리는지)이며 마음의 상태예요.
+        </p>
+        <p>
+          이 세계의 가장 유명한 특징은 <strong>중립 음정</strong>이에요. 예를 들어 <em>중립 3도</em>는 약 <strong>350센트</strong>예요. 서양의 단3도(300센트)와 장3도(400센트)의 꼭 가운데예요! 서양 피아노에는 이 음이 아예 없어요. 프렛 없는 현악기 <em>우드</em>나 세로로 부는 피리 <em>네이</em>에서는 이 음이 환하면서도 부드러운 중심이 돼요.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>미분음 실험: 세 가지 3도 바로 비교하기 (마캄 라스트와 바야티)</h4>
+          <p>같은 근음 위에서 서양의 장3도(<code>400 ct</code>), 아랍의 중립 3도(<code>350 ct</code>), 서양의 단3도(<code>300 ct</code>)를 들어 보세요. 그다음에는 <strong>마캄 라스트</strong>의 진짜 가락(3음과 7음이 중립)과 <strong>마캄 바야티</strong>의 특징적인 4분음 흔들림이 나와요:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ 장3도, 중립 3도, 단3도</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ 마캄 라스트 (350, 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ 마캄 바야티 (150 ct 음도)</button>
+          </div>
+        </div>
+
+        <h3>4. 남아시아 (파키스탄, 인도): 라가, 22슈루티, 탄푸라, 탈라</h3>
+        <p>
+          북인도와 파키스탄에 깊이 뿌리내린 힌두스탄 고전 음악(<em>카얄</em> 노래, 영적인 <em>카왈리</em>, 시타르·사랑기·반수리 연주)에서는 모든 것이 끊임없이 울리는 하나의 소리 위에 놓여요. 배음이 풍부한 <strong>탄푸라</strong>의 지속음이에요(대개 으뜸음 <code>Sa</code>와 완전5도 <code>Pa</code>). 화성이 자꾸 으뜸음을 바꾸지 않으니 평균율로 타협할 필요가 없어요.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>22슈루티 (아주 작은 음 단계):</strong> <em>라가</em>는 대개 5~7개의 주요 음(<em>스바라</em>)을 쓰지만, 옥타브마다 <strong>22개의 섬세한 미분음 자리(슈루티)</strong>에서 골라요. 라가 바이라브의 아주 낮은 <code>Ati-Komal Re</code>는 약 90센트예요. 서양의 단2도(100센트)보다 으뜸음에 조금 더 가까워서 새벽 같은 엄숙한 무게가 생겨요.</li>
+          <li><strong>음과 음 사이의 공간 (민드, 안돌란, 가막):</strong> 시타르나 노래에서 곧고 움직이지 않는 음은 거의 벌거벗은 것처럼 여겨요. 진짜 아름다움은 <em>민드</em>(한 음에서 다른 음으로 매끄럽게 끌기), <em>안돌란</em>(미분음 둘레를 천천히 부드럽게 돌기), <em>가막</em>(힘찬 꾸밈)에 있어요. 점 하나가 음이 아니라, 그 사이의 휘어진 다리가 이야기를 들려줘요.</li>
+          <li><strong>라가와 하루의 시간:</strong> 라가는 올라가는 길(<em>아로하</em>)과 내려오는 길(<em>아바로하</em>), 중심이 되는 음(<em>바디</em>), 고유한 시간을 가진 음악의 인물이에요. 아침 라가 <em>바이라브</em>, 밤 라가 <em>다르바리 카나다</em>처럼요.</li>
+          <li><strong>탈라 (돌고 도는 시간):</strong> 마디를 따라 앞으로만 나아가지 않고, <em>타블라</em>의 리듬은 닫힌 주기를 돌아요. 16박(<em>틴탈</em>), 10박(<em>잡탈</em>), 7박(<em>루팍</em>) 같은 주기마다 늘 황금 같은 첫 박 <strong>삼(Sam)</strong>으로 돌아와요. 국악의 장단도 이렇게 돌고 돌아요.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>들어 볼 예: 울리는 탄푸라 지속음(Sa–Pa) 위의 라가 바이라브</h4>
+          <p>아주 낮게 잡은 2음(<code>Ati-Komal Re</code>)과 똑같이 낮춘 6음(<code>Komal Dha</code>)의 긴장에 귀 기울여 보세요. 이 긴장은 천천히 편안한 <code>Sa</code>로 내려앉아요:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ 라가 바이라브 (탄푸라 + 22슈루티 조율)</button>
+          </div>
+        </div>
+
+        <h3>5. 인도네시아 (자바, 발리): 가믈란, 슬렌드로, 펠로그, 바다의 물결</h3>
+        <p>
+          서양 학교 음악의 상식을 자바와 발리의 <strong>가믈란</strong>만큼 시원하게 깨는 전통도 드물어요. 모두에게 통하는 기준음 <code>A = 440 Hz</code>가 없어요. <strong>이름난 가믈란 악단은 저마다 세상에 하나뿐인 조율을 가지고 있어요!</strong> 그래서 두 악단이 그냥 함께 연주할 수 없어요. 악단마다 자기만의 소리를 지켜요.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>슬렌드로: 거의 같은 크기의 다섯 걸음</h5>
+            <p>옥타브를 반음 12개로 나누지 않고 약 <code>240센트</code>씩 <strong>비슷한 간격 5개</strong>로 나눠요. 재미있게도 이상적인 슬렌드로 조율에는 정확한 서양식 장3도도, 순정 완전5도나 완전4도도 없어요. 귀가 서양 화음에 대한 기대를 그냥 내려놓게 돼요!</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>펠로그와 옴박 (‘바다의 물결’)</h5>
+            <p><strong>펠로그</strong>에는 간격이 고르지 않은 음 7개(좁은 반음도 있고 아주 큰 도약도 있어요)가 있고, 거기서 다섯 음을 골라 선법을 만들어요. 발리에서는 금속 건반 악기를 둘씩 짝지어 연주해요. 하나는 <em>픙움방</em>(조금 낮게), 짝은 <em>픙이습</em>(약 <strong>5–8 Hz 높게</strong>)이에요. 함께 치면 틀린 소리가 아니라, 숨 쉬듯 일렁이는 <strong>옴박</strong>(‘물결’)이 생겨요.</p>
+          </div>
+        </div>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ 슬렌드로 음계 (~240 ct 고른 간격)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ 발리의 옴박 일렁임 (~7 Hz)</button>
+        </div>
+
+        <h3>6. 사하라 이남 아프리카와 동아시아: 폴리리듬, 블루 노트, 고요의 예술</h3>
+        <ul class="article-steps-list">
+          <li><strong>사하라 이남 아프리카 – 맞물린 주기와 비대칭:</strong> 서양 음악이 복잡한 화음 변화로 긴장을 만들 때, 서아프리카와 중앙아프리카의 전통 합주는 숨 막히게 정교한 리듬의 그물을 짜요. 여러 연주자가 서로 다른 기본 박(<strong>3 대 4</strong>나 <strong>3 대 2</strong>, 곧 진짜 <em>폴리리듬</em>)을 동시에 연주하고, <strong>벨 타임라인</strong>이라는 비대칭의 금속 소리 무늬(예: 12/8의 표준형 <code>x . x . x x . x . x . x</code>)가 모두를 묶어 줘요. 잘 들어 보면 어느 한 파트도 혼자 앞서지 않아요. 서로 맞물리고(<em>인터로킹</em>) 부르고 답할 때(<em>콜 앤드 리스폰스</em>) 비로소 전체 멜로디가 나타나요.</li>
+          <li><strong>서아프리카에서 블루스, 재즈, 팝으로 (블루 노트!):</strong> 노예로 끌려온 아프리카 음악가들이 북아메리카에서 서양의 기타, 피아노, 금관악기를 만났을 때, 목소리처럼 살짝 낮게 구부린 3음, 5음, 7음은 고정된 건반에 맞지 않았어요. 이 만남에서 유명한 미분음 <strong>블루 노트</strong>가 태어났어요. 오늘까지 블루스, 가스펠, 재즈, 소울, 록에서 감정이 가장 짙은 ‘사이의 음’이에요!</li>
+          <li><strong>동아시아 – 음색, 손가락의 힘, 그리고 여백:</strong> 중국의 <em>구친</em>(5음 음계에 100가지가 넘는 뜯기와 끌기 주법), 일본의 대나무 피리 <em>샤쿠하치</em>, 한국의 <em>대금</em>과 <em>가야금</em>은 흔히 다섯 음을 바탕으로 해요. 그 예술은 미분음의 휨, 숨소리, 떨림(한국의 <em>농현</em>과 <em>시김새</em>), 그리고 <strong>여백</strong>에 있어요. 일본에서는 ‘마’라고 불러요. 두 소리 <em>사이</em>의 팽팽한 고요가 연주한 음만큼이나 무게를 지녀요.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8 벨 타임라인 + 4 대 3 폴리리듬</button>
+        </div>
+
+        <h3>7. 세계를 견주는 네 가지 축, 그리고 귀에 주는 의미</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1. 쓰는 음과 조율</strong>
+              <span>서양: 100센트씩 고정된 12단계(12-TET). 세계: 5음 슬렌드로(~240 ct), 22슈루티, 53콤마 마캄, 미끄러지는 음의 중심.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2. 세로와 가로</strong>
+              <span>서양 클래식과 팝은 여러 성부의 화음 진행으로 이야기해요. 마캄과 라가는 하나의 으뜸음 위에서 미분음의 선과 꾸밈으로 이야기해요.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3. 바라는 소리</strong>
+              <span>‘깨끗하고 고요하게’ 섞이려는 서양의 소리와, 발리의 <em>옴박</em> 일렁임, 시타르의 윙윙거리는 줄받침(<em>자와리</em>), 바람 소리가 섞인 피리의 배음.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4. 시간 감각</strong>
+              <span>앞으로 나아가는 3/4박자와 4/4박자, 그리고 닫힌 주기(<em>탈라</em>, <em>장단</em>), 맞물린 폴리리듬(12/8 타임라인), 숨 쉬는 여백의 아름다움.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="k-song-ref">
+          <strong>귀는 여기서 무엇을 얻을까요?</strong> 음악 전통마다 특별한 듣기 능력을 갈고닦아요. 서양 체계는 화음의 기능과 조바꿈을 길러 줘요. 마캄과 라가는 노래하거나 현악기를 연주할 때 필요한 <strong>미분음 레이더</strong>와 섬세한 인토네이션을 길러 줘요. 가믈란과 아프리카 폴리리듬은 딱딱한 박 세기를 풀어 주고 리듬 감각을 몸 깊이 심어 줘요. Lauscher에서 음정을 들을 때도 언제나 <em>이름표가 아니라 관계</em>를 찾는 거예요. 바로 그 호기심이 세상의 모든 소리 문화를 열어 줘요.
         </div>
       </div>
     `

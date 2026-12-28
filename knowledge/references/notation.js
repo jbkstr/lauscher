@@ -4089,5 +4089,219 @@ registerRenderers("notation", {
       </div>
     </article>
   `;
+},
+  ko: function renderNotationReferenceHTML_KO() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 다섯 줄, 오선</span>
+        <span class="k-ratio-chip">줄과 칸</span>
+      </div>
+      <h4>음의 높이와 시간은 종이 위에 어떻게 나타날까요?</h4>
+      <p>
+        악보는 음악의 그래프 같은 것이에요. <strong>세로축</strong>은 음의 높이(위로 갈수록 높고, 아래로 갈수록 낮아요), <strong>가로축</strong>은 왼쪽에서 오른쪽으로 흐르는 시간을 나타내요.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>언제나 아래에서부터 세기:</strong> 오선에는 <strong>줄 5개</strong>(맨 아래가 첫째 줄, 맨 위가 다섯째 줄)와 그 사이의 <strong>칸 4개</strong>가 있어요.</li>
+        <li><strong>줄 – 칸 – 줄 번갈아:</strong> 줄에서 바로 옆 칸으로 가면 음이름이 꼭 <strong>하나</strong> 올라가거나 내려가요(<code>C → D → E → F → G → A → B</code>, 다 → 라 → 마 → 바 → 사 → 가 → 나).</li>
+        <li><strong>음자리표가 있는 까닭:</strong> 줄 다섯 개만으로는 음의 높이가 정해지지 않아요. <strong>음자리표</strong>가 어떤 줄에 기준음 하나를 정해 줘서 다른 음도 모두 정해져요.</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. 음이름과 옥타브</span>
+        <span class="k-ratio-chip" dir="ltr">C2 • C3 • C4 • C5</span>
+      </div>
+      <h4>어느 C일까요? 옥타브 번호와 가운데 도</h4>
+      <p>
+        일곱 음이름 <code>C D E F G A B</code>는 건반 전체에서 되풀이돼요. 그래서 글자만으로는 <em>어떤</em> 건반인지는 알아도 <em>어디</em>에 있는지는 알 수 없어요. 옥타브를 붙이면 건반이 하나로 정해져요. <code>C4</code>는 그냥 C가 아니라 가운데 도예요.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>옥타브는 언제나 C에서 시작해요:</strong> 옥타브 번호는 <code>C</code>부터 <code>B</code>까지 같고 다음 C에서 바뀌어요. 그래서 <code>B3</code>은 <code>C4</code>보다 위가 아니라 바로 <em>아래</em> 음이에요.</li>
+        <li><strong>국제 표기:</strong> 가운데 도는 <code>C4</code>, 조율하는 라는 <code>A4</code> = 440 Hz예요. 한 옥타브 위는 <code>C5</code>, 한 옥타브 아래는 <code>C3</code>이에요. 피아노는 <code>A0</code>부터 <code>C8</code>까지 있어요.</li>
+        <li><strong>헬름홀츠식 (독일)과 한국 음이름:</strong> 독일식은 대문자와 소문자, 그리고 부호를 써요. <code>C</code> = C2, <code>c</code> = C3, <code>c'</code> = C4, <code>c''</code> = C5, <code>c'''</code> = C6이에요. 더 낮은 음은 <code>C₁</code> = C1, <code>C₂</code> = C0이에요. 한국 음이름은 <em>다 라 마 바 사 가 나</em>이고, C4를 ‘가온다’라고 불러요.</li>
+        <li><strong>왜 대문자와 소문자일까요?</strong> 옛 독일의 오르간 기보법에서 왔어요. 낮은 음은 대문자, 높은 음은 소문자로 쓰고, 옥타브가 올라갈 때마다 글자 위에 줄을 더했어요. 소문자의 요령: 부호의 수 + 3 = 옥타브 번호.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>낮은음자리표: C2, C3, C4</h5>
+          <p>한 옥타브씩 떨어진 C 세 개예요. <code>C2</code>는 아래 둘째 덧줄, <code>C3</code>은 둘째 칸, <code>C4</code>는 위 첫째 덧줄에 있어요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>높은음자리표: C4, C5, C6</h5>
+          <p>이어지는 음은 높은음자리표에 있어요. <code>C4</code>는 아래 첫째 덧줄, <code>C5</code>는 셋째 칸, <code>C6</code>은 위 둘째 덧줄에 있어요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>피아노의 모든 옥타브를 한눈에:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>옥타브 0</strong>(<code>C₂ – B₂</code>): 피아노의 가장 낮은 건반 세 개뿐이에요. <code>A0</code>(27.5 Hz)에서 시작해요.</li>
+        <li><strong>옥타브 1</strong>(<code>C₁ – B₁</code>): 아주 낮은 음. 더블베이스와 일렉트릭 베이스의 가장 낮은 <code>E1</code>(41 Hz) 등.</li>
+        <li><strong>옥타브 2</strong>(<code>C – B</code>): 첼로의 C줄, 기타의 가장 낮은 <code>E2</code> 등.</li>
+        <li><strong>옥타브 3</strong>(<code>c – b</code>): 남성 목소리의 중심 음역. 바이올린의 가장 낮은 음은 <code>G3</code>이에요.</li>
+        <li><strong>옥타브 4</strong>(<code>c' – b'</code>): 가운데 도와 조율음 <code>A4</code> = 440 Hz.</li>
+        <li><strong>옥타브 5</strong>(<code>c'' – b''</code>): 높은 여성 목소리, 플루트, 바이올린.</li>
+        <li><strong>옥타브 6</strong>(<code>c''' – b'''</code>): 피콜로와 소프라노의 가장 높은 음. “밤의 여왕 아리아”는 <code>F6</code>까지 올라가요.</li>
+        <li><strong>옥타브 7</strong>(<code>c'''' – b''''</code>): 이보다 위에는 피아노의 가장 높은 건반 <code>C8</code>만 있어요.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Lauscher에서는:</strong> 음표 아래의 표시는 설정의 ‘음이름’을 따라요. ‘국제식’에서는 <code>C4</code>, <code>F♯5</code>, <code>B2</code>, ‘독일식’에서는 <code>c'</code>, <code>fis''</code>, <code>H</code>로 보여요.</div>
+        <div><strong>키보드와 DAW에서는 조심하세요:</strong> 가운데 도를 <code>C4</code>가 아니라 <code>C3</code>이라고 부르는 프로그램과 악기가 있어요(에이블톤 라이브, 야마하 키보드 등). MIDI 번호라면 헷갈리지 않아요. 가운데 도는 언제나 60번이에요.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. 주요 음자리표 3가지 (와 특별한 음자리표)</span>
+        <span class="k-ratio-chip">높은음 • 낮은음 • 알토</span>
+      </div>
+      <h4>같은 건반을 들여다보는 세 개의 창</h4>
+      <p>
+        빛나는 주황색 줄은 음자리표마다의 <strong>기준음</strong>을 나타내요. 그 표지 하나만 외우면 다른 줄과 칸도 금방 읽을 수 있어요.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>높은음자리표 (G)</h5>
+          <p>가운데의 소용돌이가 <strong>아래에서 둘째 줄 = G4 (솔)</strong>을 감싸요. 노래(소프라노/알토), 바이올린, 플루트, 트럼펫, 기타, 피아노의 오른손에 써요.</p>
+          <p><strong>외우는 방법 (아래에서 위로):</strong> 줄은 <em>E4 – G4 – B4 – D5 – F5</em>(‘미·솔·시·레·파’), 칸은 <em>F4 – A4 – C5 – E5</em>(‘파·라·도·미’).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ 기준음 G4 듣기</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>낮은음자리표 (F)</h5>
+          <p>점 두 개가 <strong>아래에서 넷째 줄 = F3 (파)</strong>을 사이에 두고 있어요. 피아노의 왼손, 첼로, 더블베이스, 일렉트릭 베이스, 트롬본, 바순, 낮은 목소리에 써요.</p>
+          <p><strong>외우는 방법 (아래에서 위로):</strong> 줄은 <em>G2 – B2 – D3 – F3 – A3</em>(‘솔·시·레·파·라’), 칸은 <em>A2 – C3 – E3 – G3</em>(‘라·도·미·솔’).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ 기준음 F3 듣기</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>알토표 (가온음자리표)</h5>
+          <p>가운데의 오목한 곳이 <strong>셋째 줄 (꼭 한가운데) = 가운데 도 (C4)</strong>를 똑바로 가리켜요. 비올라가 늘 쓰는 음자리표이고, 옛 성악 악보에도 나와요.</p>
+          <p><strong>대칭의 요령:</strong> <code>C4</code>가 꼭 한가운데 있어서 위로는 <em>E4</em>(넷째 줄)와 <em>G4</em>(다섯째 줄), 아래로는 <em>A3</em>(둘째 줄)과 <em>F3</em>(첫째 줄)으로 읽을 수 있어요.</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ 기준음 C4 듣기</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>같은 가운데 도 (C4)가 세 음자리표를 이어 줘요:</strong> <strong>높은음자리표</strong>에서 C4는 <em>아래</em> 첫째 덧줄, <strong>알토표</strong>에서는 <em>꼭 한가운데(셋째 줄)</em>, <strong>낮은음자리표</strong>에서는 <em>위</em> 첫째 덧줄에 있어요!</div>
+        <div><strong>특별한 음자리표:</strong> <strong>테너표</strong>는 똑같은 가온음자리표를 넷째 줄에 놓은 것이고, 첼로, 바순, 트롬본의 높은 음역에 써요. 위나 아래에 작은 8이 붙은 높은음자리표는 피콜로나 기타의 음을 한 옥타브 옮겨 적어서 덧줄이 늘지 않아요.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 덧줄 3개까지 읽기</span>
+        <span class="k-ratio-chip">덧줄 ±3개</span>
+      </div>
+      <h4>천천히 세지 않고 오선 밖을 읽기</h4>
+      <p>
+        음표가 다섯째 줄보다 위나 첫째 줄보다 아래로 나가면, <strong>덧줄</strong>이라는 짧은 선이 그 음표가 있는 곳만 오선을 늘려 줘요. 이 연습에서는 <strong>위아래로 각각 3개까지</strong>의 덧줄을 다뤄요. 오케스트라, 밴드, 피아노 악보에 필요한 범위예요.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>높은음자리표: 덧줄 ±3개</h5>
+          <p>왼쪽: 아래 셋째, 둘째, 첫째 덧줄(<code>F3 – A3 – C4</code>), 가운데: 셋째 줄 <code>B4</code>, 오른쪽: 위 첫째, 둘째, 셋째 덧줄(<code>A5 – C6 – E6</code>).</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>낮은음자리표: 낮은 음역과 높은 프레이즈</h5>
+          <p>오선 아래: 덧줄 3개로 <code>E2 – C2</code>에서 낮은 <code>A1</code>까지. 오선 위: 가운데 도(<code>C4</code>)를 넘어 <code>E4</code>와 <code>G4</code>까지.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>오선 밖의 표지 두 개 외우기:</strong> 매번 줄을 세지 말고 첫째와 둘째 덧줄을 외우세요(높은음자리표의 아래는 <code>C4</code>와 <code>A3</code>, 위는 <code>A5</code>와 <code>C6</code>). 거기서 바로 위나 아래의 음을 읽어요.</li>
+        <li><strong>줄에서 줄로, 칸에서 칸으로 뛰기:</strong> 덧줄 하나에서 다음 덧줄로 가면 언제나 <strong>3도</strong>예요(3화음을 쌓는 것과 똑같아요!).</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. 임시표와 음이름 표기</span>
+        <span class="k-ratio-chip">♯ • ♭ • B와 H</span>
+      </div>
+      <h4>검은건반, 딴이름한소리, 국제식과 독일식 표기</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>올림표 (<code>♯</code>, 샤프):</strong> 음을 <strong>반음 하나</strong> 올려요(건반 하나 오른쪽). <code>F</code>가 <code>F♯</code>이 돼요.</li>
+            <li><strong>내림표 (<code>♭</code>, 플랫):</strong> 음을 <strong>반음 하나</strong> 내려요(건반 하나 왼쪽). <code>G</code>가 <code>G♭</code>이 돼요.</li>
+            <li><strong>딴이름한소리:</strong> 피아노에서 <code>F♯</code>과 <code>G♭</code>은 똑같은 건반이에요. 악보에 어떻게 적는지를 보면 화성이 어디로 가는지 알 수 있어요.</li>
+            <li><strong>독일식과 국제식:</strong> 독일식에서는 B를 <strong>H</strong>, B♭을 <strong>B</strong>라고 써요! 한국에서는 국제식을 주로 써요. <em>설정</em>에서 언제든지 바꿀 수 있어요.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. 조표와 초견</span>
+        <span class="k-ratio-chip">전체의 ♯/♭ + ♮</span>
+      </div>
+      <h4>기호가 오선 전체에 적용될 때</h4>
+      <p>
+        마디마다 <code>♯</code>이나 <code>♭</code>을 적는 대신, 조표를 <strong>음자리표 바로 오른쪽</strong>에 적어요. 이름이 같은 모든 음에 <strong>어느 옥타브에서나</strong> 저절로 적용돼요. 제자리표(<code>♮</code>)만이 이것을 취소할 수 있어요.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>♯이 있는 조 (순서: F♯ – C♯ – G♯ – D♯ – A♯ – E♯)</h5>
+          <p><strong>라장조 (♯ 2개)</strong>에서는 적힌 <code>F</code>는 모두 <code>F♯</code>, <code>C</code>는 모두 <code>C♯</code>으로 연주해요. 셋째 음표 앞의 <code>♮</code>만이 흰건반 <code>F</code>로 되돌려요.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>♭이 있는 조 (순서: B♭ – E♭ – A♭ – D♭ – G♭ – C♭)</h5>
+          <p><strong>내림마장조 (♭ 3개)</strong>에서는 <code>B♭</code>, <code>E♭</code>, <code>A♭</code>이 처음부터 오선 전체에 적용돼요. 제자리표(<code>♮</code>)로 취소할 때까지 그 줄이나 칸의 음은 모두 내려가요.</p>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

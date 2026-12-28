@@ -23,7 +23,8 @@ registerData("SOLFEGE_STEPS", [
       el: "1η βαθμίδα (τονική)",
       fi: "1. aste (perussävel)",
       pt: "1º grau (tônica)",
-      ja: "第1音（主音）"
+      ja: "第1音（主音）",
+      ko: "제1음 (으뜸음)"
     }),
     semitones: 0,
     resolvePath: [0],
@@ -46,7 +47,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Ήδη ηρεμεί στο σπίτι, στην τονική (το Do επαναλαμβάνεται για σιγουριά)",
       fi: "On jo kotona toonikalla (Do toistuu ja vahvistaa vakauden)",
       pt: "Já repousa em casa, na tônica (Do se repete para confirmar a estabilidade)",
-      ja: "主音ドに落ち着いています（安定を確かめるため、ドをもう一度鳴らします）"
+      ja: "主音ドに落ち着いています（安定を確かめるため、ドをもう一度鳴らします）",
+      ko: "벌써 으뜸음 도에 편안히 있어요 (확인하도록 도를 한 번 더 울려요)"
     }),
     color: "sage",
     character: text({
@@ -68,7 +70,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Σταθερή σαν βράχος, γαλήνια, άφιξη στο σπίτι",
       fi: "Kivenluja, levollinen, kotona",
       pt: "Firme como rocha, em paz, chegada em casa",
-      ja: "どっしりと安定、穏やか、家に着いた"
+      ja: "どっしりと安定、穏やか、家に着いた",
+      ko: "흔들리지 않는 바위, 쉼터, 집"
     }),
     desc: text({
       "de": "Alle anderen Töne beziehen ihre Spannung nur aus ihrem Verhältnis zu Do. Wenn eine Melodie auf Do endet, atmet das Ohr aus.",
@@ -89,7 +92,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Κάθε άλλη βαθμίδα παίρνει την έντασή της μόνο από τη σχέση της με το Do. Όταν μια μελωδία κάθεται στο Do, το αυτί σου ανασαίνει με ανακούφιση.",
       fi: "Kaikkien muiden asteiden jännite syntyy vain niiden suhteesta Do:hon. Kun melodia laskeutuu Do:lle, korvasi hengähtää.",
       pt: "Todos os outros graus tiram sua tensão apenas da relação com Do. Quando a melodia pousa em Do, o ouvido solta o ar.",
-      ja: "ほかのすべての音の緊張は、ドとの関係だけから生まれます。メロディがドに落ち着くと、耳もほっと息をつきます。"
+      ja: "ほかのすべての音の緊張は、ドとの関係だけから生まれます。メロディがドに落ち着くと、耳もほっと息をつきます。",
+      ko: "다른 모든 음의 긴장은 도와의 관계에서만 생겨요. 멜로디가 도에서 끝나면 귀가 숨을 내쉬어요."
     })
   },
   {
@@ -113,7 +117,8 @@ registerData("SOLFEGE_STEPS", [
       el: "2η βαθμίδα (επιτονική)",
       fi: "2. aste",
       pt: "2º grau (supertônica)",
-      ja: "第2音（上主音）"
+      ja: "第2音（上主音）",
+      ko: "제2음"
     }),
     semitones: 2,
     resolvePath: [2, 0],
@@ -136,7 +141,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Λύνεται προς τα κάτω στην τονική: Re → Do",
       fi: "Purkautuu alas toonikalle: Re → Do",
       pt: "Resolve descendo até a tônica: Re → Do",
-      ja: "主音へ下行して解決：レ → ド"
+      ja: "主音へ下行して解決：レ → ド",
+      ko: "으뜸음으로 내려가며 해결: 레 → 도"
     }),
     color: "peach",
     character: text({
@@ -158,7 +164,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Αιωρούμενη, ερωτηματική, σε κίνηση",
       fi: "Leijuva, kysyvä, matkalla",
       pt: "Flutuante, curioso, em movimento",
-      ja: "漂うよう、問いかけるよう、動きの途中"
+      ja: "漂うよう、問いかけるよう、動きの途中",
+      ko: "떠 있는 듯, 묻는 듯, 길을 가는 중"
     }),
     desc: text({
       "de": "Re steht zwischen Do und Mi. Bleibt eine Melodie auf Re stehen, klingt sie offen – sie zieht sanft einen Schritt zurück nach unten in die Tonika (Re → Do).",
@@ -179,7 +186,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Το Re βρίσκεται άνετα ανάμεσα στο Do και στο Mi. Αν μια φράση σταματήσει στο Re, ακούγεται ανοιχτή, σαν ερώτηση. Γέρνει φυσικά ένα βήμα κάτω, στο Do.",
       fi: "Re on sopivasti Do:n ja Mi:n välissä. Kun fraasi pysähtyy Re:hen, se kuulostaa avoimelta ja kysyvältä – Re nojaa luonnostaan askeleen alas Do:hon.",
       pt: "Re fica confortável entre Do e Mi. Uma frase que para em Re soa aberta, como uma pergunta, e se inclina naturalmente um grau abaixo, para Do.",
-      ja: "レは、ドとミの間でゆったりしています。フレーズがレで止まると、開いたまま問いかけるように聞こえます。自然に、一歩下のドへ向かいます。"
+      ja: "レは、ドとミの間でゆったりしています。フレーズがレで止まると、開いたまま問いかけるように聞こえます。自然に、一歩下のドへ向かいます。",
+      ko: "레는 도와 미 사이에 있어요. 멜로디가 레에서 멈추면 열려 있는 듯 들려요. 살며시 한 걸음 아래 으뜸음으로 끌려요(레 → 도)."
     })
   },
   {
@@ -203,7 +211,8 @@ registerData("SOLFEGE_STEPS", [
       el: "3η βαθμίδα (μεγάλη τρίτη)",
       fi: "3. aste (suuri terssi)",
       pt: "3º grau (terça maior)",
-      ja: "第3音（長3度）"
+      ja: "第3音（長3度）",
+      ko: "제3음 (장3도)"
     }),
     semitones: 4,
     resolvePath: [4, 2, 0],
@@ -226,7 +235,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Κατεβαίνει απαλά την κλίμακα: Mi → Re → Do",
       fi: "Astelee lempeästi asteikkoa alas: Mi → Re → Do",
       pt: "Desce suavemente pela escala: Mi → Re → Do",
-      ja: "音階をやさしく下行：ミ → レ → ド"
+      ja: "音階をやさしく下行：ミ → レ → ド",
+      ko: "음계를 따라 내려가며 해결: 미 → 레 → 도"
     }),
     color: "sage",
     character: text({
@@ -248,7 +258,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Ζεστή, φωτεινή, παρηγορητική, σταθερή",
       fi: "Lämmin, valoisa, lohduttava, vakaa",
       pt: "Quente, luminoso, consolador, estável",
-      ja: "温かい、明るい、心地よい、安定した"
+      ja: "温かい、明るい、心地よい、安定した",
+      ko: "따뜻하고, 빛나고, 위로하는 듯하고, 안정됨"
     }),
     desc: text({
       "de": "Mi entscheidet über das Geschlecht der Tonart (Dur). Auf dem Weg nach Hause wandert er über Re sanft hinab zum Grundton Do.",
@@ -269,7 +280,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Το Mi καθορίζει τον χαρακτήρα της μείζονας. Στον δρόμο για το σπίτι γλιστρά ήρεμα μέσα από το Re ως την τονική Do.",
       fi: "Mi tekee sävellajista duurin. Kotimatkalla se liukuu rauhassa Re:n kautta toonikan Do:hon.",
       pt: "Mi define o caráter maior da tonalidade. No caminho de casa, desliza em paz por Re até a tônica Do.",
-      ja: "ミは、この調が長調であることを決める音です。家へ帰るときは、レを通って、主音ドへ静かに滑りこみます。"
+      ja: "ミは、この調が長調であることを決める音です。家へ帰るときは、レを通って、主音ドへ静かに滑りこみます。",
+      ko: "미는 이 조가 장조라는 것을 정하는 음이에요. 집으로 돌아갈 때는 레를 지나 으뜸음 도로 살며시 내려가요."
     })
   },
   {
@@ -293,7 +305,8 @@ registerData("SOLFEGE_STEPS", [
       el: "4η βαθμίδα (υποδεσπόζουσα)",
       fi: "4. aste (subdominantti)",
       pt: "4º grau (subdominante)",
-      ja: "第4音（下属音）"
+      ja: "第4音（下属音）",
+      ko: "제4음 (완전4도)"
     }),
     semitones: 5,
     resolvePath: [5, 4, 2, 0],
@@ -316,7 +329,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Λύνεται προς τα κάτω στην τονική: Fa → Mi → Re → Do",
       fi: "Purkautuu alas toonikalle: Fa → Mi → Re → Do",
       pt: "Resolve descendo até a tônica: Fa → Mi → Re → Do",
-      ja: "主音へ下行して解決：ファ → ミ → レ → ド"
+      ja: "主音へ下行して解決：ファ → ミ → レ → ド",
+      ko: "으뜸음으로 내려가며 해결: 파 → 미 → 레 → 도"
     }),
     color: "peach",
     character: text({
@@ -338,7 +352,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Βαριά, σοβαρή, τραβά προς τα κάτω",
       fi: "Painava, vakava, alaspäin vetävä",
       pt: "Pesado, sério, puxado para baixo",
-      ja: "重みのある、まじめ、下へ引かれる"
+      ja: "重みのある、まじめ、下へ引かれる",
+      ko: "묵직하고, 진지하고, 아래로 끌림"
     }),
     desc: text({
       "de": "Fa liegt nur einen Halbton über Mi! Dadurch wirkt auf Fa eine spürbare Schwerkraft nach unten: Er fällt zunächst nach Mi und wandert weiter über Re nach Do.",
@@ -359,7 +374,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Το Fa βρίσκεται μόλις ένα ημιτόνιο πάνω από το Mi! Αυτό το στενό βήμα δημιουργεί δυνατή έλξη προς τα κάτω: το Fa πέφτει πρώτα στο Mi και μετά γυρίζει στο σπίτι από το Re στο Do.",
       fi: "Fa on vain puolisävelaskeleen Mi:n yläpuolella! Tämä pieni askel luo voimakkaan vedon alaspäin: Fa putoaa ensin Mi:hin ja kulkee Re:n kautta kotiin Do:hon.",
       pt: "Fa fica só um semitom acima de Mi! Esse passo estreito cria uma forte gravidade para baixo: Fa cai primeiro em Mi e volta para casa por Re até Do.",
-      ja: "ファは、ミのわずか半音上にあります！ この狭い一歩が、下への強い引力を生みます。ファはまずミへ下り、レを通ってドへ帰ります。"
+      ja: "ファは、ミのわずか半音上にあります！ この狭い一歩が、下への強い引力を生みます。ファはまずミへ下り、レを通ってドへ帰ります。",
+      ko: "파는 미보다 반음 하나만 높아요! 그래서 아래로 끌어당기는 힘이 뚜렷이 느껴져요. 먼저 미로 떨어지고, 레를 지나 도로 가요."
     })
   },
   {
@@ -383,7 +399,8 @@ registerData("SOLFEGE_STEPS", [
       el: "5η βαθμίδα (δεσπόζουσα)",
       fi: "5. aste (dominantti)",
       pt: "5º grau (dominante)",
-      ja: "第5音（属音）"
+      ja: "第5音（属音）",
+      ko: "제5음 (완전5도)"
     }),
     semitones: 7,
     resolvePath: [7, 9, 11, 12],
@@ -406,7 +423,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Ανεβαίνει στην πάνω τονική: Sol → La → Ti → Do",
       fi: "Nousee ylös ylemmälle toonikalle: Sol → La → Ti → Do",
       pt: "Sobe até a tônica aguda: Sol → La → Ti → Do",
-      ja: "上の主音へ上行：ソ → ラ → シ → ド"
+      ja: "上の主音へ上行：ソ → ラ → シ → ド",
+      ko: "위의 으뜸음으로 올라가며 해결: 솔 → 라 → 시 → 도"
     }),
     color: "sage",
     character: text({
@@ -428,7 +446,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Λαμπερή, ανοιχτή, δυνατή, δεύτερη άγκυρα",
       fi: "Säteilevä, avoin, vahva, toinen ankkuri",
       pt: "Radiante, aberto, forte, segunda âncora",
-      ja: "輝かしい、開けた、力強い、第2のよりどころ"
+      ja: "輝かしい、開けた、力強い、第2のよりどころ",
+      ko: "눈부시고, 열려 있고, 힘참. 두 번째 닻"
     }),
     desc: text({
       "de": "Ab Sol zieht die melodische Linie in der oberen Hälfte der Oktave nach oben zum hohen Do (Sol → La → Ti → Do).",
@@ -449,7 +468,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Από το Sol και πάνω, το πάνω μισό της οκτάβας ανεβαίνει προς το ψηλό Do (Sol → La → Ti → Do).",
       fi: "Sol:sta ylöspäin oktaavin yläosa nousee kohti korkeaa Do:ta (Sol → La → Ti → Do).",
       pt: "A partir de Sol, a metade superior da oitava sobe até o Do agudo (Sol → La → Ti → Do).",
-      ja: "ソからは、オクターブの上半分が高いドへ向かって上がります（ソ → ラ → シ → ド）。"
+      ja: "ソからは、オクターブの上半分が高いドへ向かって上がります（ソ → ラ → シ → ド）。",
+      ko: "솔부터는 가락의 선이 옥타브의 위쪽 절반을 지나 높은 도까지 올라가요(솔 → 라 → 시 → 도)."
     })
   },
   {
@@ -473,7 +493,8 @@ registerData("SOLFEGE_STEPS", [
       el: "6η βαθμίδα (έκτη / σχετική ελάσσονα)",
       fi: "6. aste (rinnakkaismollin perussävel)",
       pt: "6º grau (tônica da relativa menor)",
-      ja: "第6音（平行短調の主音）"
+      ja: "第6音（平行短調の主音）",
+      ko: "제6음 (장6도 / 나란한단조의 으뜸음)"
     }),
     semitones: 9,
     resolvePath: [9, 11, 12],
@@ -496,7 +517,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Ανεβαίνει στην πάνω τονική: La → Ti → Do",
       fi: "Nousee ylös ylemmälle toonikalle: La → Ti → Do",
       pt: "Sobe até a tônica aguda: La → Ti → Do",
-      ja: "上の主音へ上行：ラ → シ → ド"
+      ja: "上の主音へ上行：ラ → シ → ド",
+      ko: "위의 으뜸음으로 올라가며 해결: 라 → 시 → 도"
     }),
     color: "lilac",
     character: text({
@@ -518,7 +540,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Λυρική, τρυφερή, λίγο γλυκόπικρη",
       fi: "Lyyrinen, hellä, hieman haikea",
       pt: "Lírico, terno, levemente agridoce",
-      ja: "歌うよう、やさしい、少しほろ苦い"
+      ja: "歌うよう、やさしい、少しほろ苦い",
+      ko: "서정적이고, 부드럽고, 살짝 쓸쓸함"
     }),
     desc: text({
       "de": "La ist gleichzeitig der Grundton der parallelen Moll-Tonart. Im funktionalen Hören strebt La über den Leitton Ti nach oben in das helle Do.",
@@ -539,7 +562,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Το La είναι και η τονική της σχετικής ελάσσονας. Όταν ακούς σε μείζονα, το La ανεβαίνει μέσα από τον προσαγωγέα Ti στο φωτεινό πάνω Do.",
       fi: "La on myös rinnakkaismollin perussävel. Duurissa kuunneltuna La nousee johtosävelen Ti kautta kirkkaaseen ylempään Do:hon.",
       pt: "La é também a tônica da relativa menor. Na escuta funcional em maior, La sobe pela sensível Ti até o luminoso Do agudo.",
-      ja: "ラは、平行短調の主音でもあります。長調の中では、導音シを通って、明るい高いドへ上がります。"
+      ja: "ラは、平行短調の主音でもあります。長調の中では、導音シを通って、明るい高いドへ上がります。",
+      ko: "라는 나란한단조의 으뜸음이기도 해요. 장조 안에서는 이끎음 시를 지나 밝은 높은 도로 올라가요."
     })
   },
   {
@@ -563,7 +587,8 @@ registerData("SOLFEGE_STEPS", [
       el: "7η βαθμίδα (προσαγωγέας)",
       fi: "7. aste (johtosävel)",
       pt: "7º grau (sensível)",
-      ja: "第7音（導音）"
+      ja: "第7音（導音）",
+      ko: "제7음 (이끎음)"
     }),
     semitones: 11,
     resolvePath: [11, 12],
@@ -586,7 +611,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Άμεση λύση του προσαγωγέα προς τα πάνω: Ti → Do",
       fi: "Johtosävelen suora purkaus ylös: Ti → Do",
       pt: "Resolução direta da sensível para cima: Ti → Do",
-      ja: "導音がそのまま上へ解決：シ → ド"
+      ja: "導音がそのまま上へ解決：シ → ド",
+      ko: "이끎음이 바로 위로 해결: 시 → 도"
     }),
     color: "peach",
     character: text({
@@ -608,7 +634,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Μαγνητική, επίμονη, λαχταρά να ανέβει",
       fi: "Magneettinen, kiirehtivä, ylös kaipaava",
       pt: "Magnético, urgente, ansiando por subir",
-      ja: "磁石のよう、差し迫った、上へあこがれる"
+      ja: "磁石のよう、差し迫った、上へあこがれる",
+      ko: "자석 같고, 뾰족하고, 위로 재촉함"
     }),
     desc: text({
       "de": "Ti liegt nur einen einzigen Halbton unter dem oberen Do. Kein anderer Ton hat einen so starken Drang nach Auflösung wie Ti → Do!",
@@ -629,7 +656,8 @@ registerData("SOLFEGE_STEPS", [
       el: "Το Ti βρίσκεται μόλις ένα ημιτόνιο κάτω από το πάνω Do. Καμία άλλη νότα της κλίμακας δεν λαχταρά τόσο τη λύση όσο το Ti → Do!",
       fi: "Ti on vain puolisävelaskeleen ylemmän Do:n alapuolella. Mikään muu asteikon sävel ei kaipaa purkausta yhtä voimakkaasti kuin Ti → Do!",
       pt: "Ti se inclina só um semitom abaixo do Do agudo. Nenhuma outra nota da escala pede resolução com tanta intensidade quanto Ti → Do!",
-      ja: "シは、高いドのわずか半音下にあります。音階の中で、シ → ドほど強く解決を求める音はありません！"
+      ja: "シは、高いドのわずか半音下にあります。音階の中で、シ → ドほど強く解決を求める音はありません！",
+      ko: "시는 높은 도보다 딱 반음 아래에 있어요. 시 → 도만큼 해결을 세게 바라는 음은 또 없어요!"
     })
   }
 ]);

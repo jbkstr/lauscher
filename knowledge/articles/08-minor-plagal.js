@@ -24,7 +24,8 @@ registerArticle({
     el: "Η κίνηση που φέρνει ανατριχίλα: iv → I",
     fi: "Kylmien väreiden sointukulku: molli-iv → I",
     pt: "O acorde do arrepio: iv menor → I",
-    ja: "鳥肌の立つ進行：短調のivからIへ"
+    ja: "鳥肌の立つ進行：短調のivからIへ",
+    ko: "소름 돋는 비결: 단조의 버금딸림화음 (iv → I)"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη",
     fi: "Beatlesista Radioheadiin ja Disneyyn: duuri muuttuu haikeaksi",
     pt: "Dos Beatles a Radiohead e Disney: a harmonia maior fica agridoce",
-    ja: "ビートルズからレディオヘッド、ディズニーまで：長調がほろ苦くなる瞬間"
+    ja: "ビートルズからレディオヘッド、ディズニーまで：長調がほろ苦くなる瞬間",
+    ko: "비틀스부터 라디오헤드, 디즈니까지: 장조가 잠깐 애틋해질 때"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Μυστικό τραγουδοποιίας",
     fi: "Laulunteon salaisuus",
     pt: "Segredo de compositor",
-    ja: "作曲の秘密"
+    ja: "作曲の秘密",
+    ko: "곡 쓰기의 비밀"
   }),
   render: articleBody(html({
     de: `
@@ -652,6 +655,36 @@ registerArticle({
           <li><strong>オアシス「ドント・ルック・バック・イン・アンガー」</strong>（サビの直前）</li>
           <li><strong>グリーン・デイ「ウェイク・ミー・アップ・ホエン・セプテンバー・エンズ」</strong></li>
           <li>数えきれない<strong>ディズニーやピクサーのフィナーレ</strong></li>
+        </ul>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">화성의 색</span>
+        <h2>팝 음악에서 가장 아름다운 코드 바꿈?</h2>
+        <p class="article-lead">
+          따뜻한 여름날(장조의 으뜸화음 <strong>I</strong>)을 떠올려 보세요. 밝은 구름이 다가오고(버금딸림화음 <strong>IV</strong>), 갑자기 하늘이 잠깐 금빛으로 애틋하게 물들었다가 다시 해가 비쳐요.
+        </p>
+
+        <h3>IV → iv → I에서는 무슨 일이 일어날까요?</h3>
+        <p>
+          다장조의 버금딸림화음은 <strong>F 메이저 코드(F – A – C)</strong>예요. 가운데 음 <strong>A</strong>를 반음 내려 <strong>A♭</strong>으로 바꾸면 <strong>F 마이너 코드(iv)</strong>가 돼요. 이 <strong>A♭</strong>은 같은으뜸음조인 다단조에서 ‘빌려온’ 음이고, 이어서 C 메이저 코드의 <strong>G</strong>로 부드럽게 미끄러져 내려가요(<strong>A → A♭ → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>바로 견주어 들어 보세요:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ 보통: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ 마이너를 넣어서: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>바로 이 효과가 나오는 유명한 노래</h3>
+        <ul class="article-steps-list">
+          <li><strong>비틀스 – “In My Life”</strong></li>
+          <li><strong>라디오헤드 – “Creep”</strong> (벌스와 후렴 내내: G – B – C – Cm)</li>
+          <li><strong>오아시스 – “Don’t Look Back in Anger”</strong> (후렴이 끝나기 전)</li>
+          <li><strong>그린 데이 – “Wake Me Up When September Ends”</strong></li>
         </ul>
       </div>
     `

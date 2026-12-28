@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     el: "Οδηγός • Τραγούδι",
     fi: "Näin se toimii: Laulaminen",
     pt: "Como funciona • Aquecimento vocal",
-    ja: "仕組み • 発声練習"
+    ja: "仕組み • 発声練習",
+    ko: "안내 • 노래"
   }),
   title: text({
     "de": "So funktioniert das Singen- & Stimmtraining",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     el: "Πώς λειτουργεί το καθοδηγούμενο ζέσταμα φωνής",
     fi: "Näin ohjattu äänenavaus toimii",
     pt: "Como funciona o aquecimento vocal guiado",
-    ja: "発声ウォーミングアップの仕組み"
+    ja: "発声ウォーミングアップの仕組み",
+    ko: "노래와 발성 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     el: "Φτιαγμένο για πρόβες χορωδίας, μαθήματα φωνητικής και εξάσκηση στο σπίτι: διάλεξε μία από τις 5 εκτάσεις φωνής (SATB) και ξεκίνα ένα από τα 7 δομημένα προγράμματα, με κύκλο αναπνοής, ζωντανά πλήκτρα και άμεση αλλαγή τονικότητας.",
     fi: "Tehty kuoroharjoituksiin, laulutunneille ja kotiharjoitteluun: valitse yksi 5 äänialasta (SATB) ja käynnistä yksi 7 ohjelmasta – mukana hengityksen tahdittava pallo, elävä koskettimisto ja sävellajin säätö lennossa.",
     pt: "Feito para ensaio de coro, aula de canto e estudo em casa: escolha uma das 5 extensões vocais (SATB) e comece uma das 7 rotinas estruturadas, com guia de respiração, teclado ao vivo e controle imediato da tonalidade.",
-    ja: "合唱の練習、歌のレッスン、家での練習のために作られています。5つの声域（混声四部など）から選び、7つのメニューのどれかを始めます。呼吸を導く円、鍵盤の表示、すぐに変えられる調の操作つきです。"
+    ja: "合唱の練習、歌のレッスン、家での練習のために作られています。5つの声域（混声四部など）から選び、7つのメニューのどれかを始めます。呼吸を導く円、鍵盤の表示、すぐに変えられる調の操作つきです。",
+    ko: "합창 연습, 개인 레슨, 연습 전 준비에 딱 맞아요. 먼저 5가지 음역(SATB) 가운데 하나를 고르고, 짜임새 있는 7가지 프로그램 가운데 하나를 시작하세요. 집중 호흡 연습과 끊김 없는 사이렌부터 음계, 아르페지오, 합창 소리까지 있어요."
   }),
   sections: html({
     de: `
@@ -331,6 +334,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       <div class="article-highlight-box">
         <h4>レッスン中の操作と鍵盤</h4>
         <p>上の表示で、<strong>声域（混声四部）</strong>、<strong>音</strong>（ピアノ、ピアノ＋声、声）、<strong>テンポ</strong>をいつでも切り替えられます。<strong>段階のボタン</strong>で、好きな段階へ直接進めます。練習中に<strong>「−1 / +1 半音」</strong>や<strong>「もう一度」</strong>をタップしたり、下の<strong>鍵盤</strong>で基準の音を直接鳴らしたりできます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>프로그램 7가지 &amp; 단계 4가지</h3>
+      <ul class="article-steps-list">
+        <li><strong>고를 수 있는 프로그램 7가지:</strong> 시간과 목표에 맞춰 시작하세요. <strong>아르페지오와 성구 훈련</strong>, <strong>음계 (장조 &amp; 단조)</strong>, <strong>호흡과 지지</strong>(4–7–8 이완 호흡, 파리넬리 호흡 계단 4–10초, 최대 20초 길게 스 내쉬기 &amp; 스타카토 지지), <strong>사이렌과 성구 흐름</strong>(실시간 곡선을 보며 끊김 없이 미끄러지기), <strong>짧은 목 풀기 (약 3분)</strong>, <strong>5분 전체 목 풀기</strong>, <strong>합창 호흡과 인토네이션</strong>이 있어요.</li>
+        <li><strong>1단계 – 호흡과 몸:</strong> 움직이는 호흡 공과 실시간 초 세기가 복식 호흡, 4–7–8, 파리넬리 늘리기, 스 소리 오래 내기, 횡격막 자극까지 안전하게 이끌어 줘요.</li>
+        <li><strong>2단계 – 공명과 사이렌:</strong> 부드러운 허밍 / 입술 떨기(<code>Mmm / Brrr</code>), 성구를 유연하게 넘어가는(파사지오) 끊김 없는 <strong>사이렌 곡선</strong>(5도, 옥타브, 롤러코스터 물결), 한숨처럼 내려오기가 공명 공간을 부드럽게 열어 줘요.</li>
+        <li><strong>3 &amp; 4단계 – 음계, 아르페지오 &amp; 합창 소리:</strong> <strong>장조와 자연·화성·가락단음계</strong>의 옥타브 음계 전체, 3화음과 옥타브 아르페지오가 <strong>합창 중간 음역, 소프라노, 알토, 테너, 베이스</strong>에 맞춰 반음씩 옮겨 가요. 이어서 모음 바꾸기(<code>U → O → A → E → I</code>)와 한 층씩 쌓는 SATB 마지막 화음이 나와요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>실시간 조절 &amp; 건반</h4>
+        <p>위쪽에서 언제든지 <strong>음역(SATB)</strong>, <strong>소리</strong>(피아노, 피아노 + 목소리, 목소리), <strong>템포</strong>를 바꿔요. <strong>단계 버튼</strong>으로 원하는 부분으로 바로 건너뛰어요. 아래쪽에서는 연습마다 <strong>‘−1 / +1 반음’</strong>과 <strong>‘다시’</strong>로 바로 맞출 수 있어요. <strong>실시간 건반</strong>에서 기준음을 하나씩 직접 눌러도 돼요.</p>
       </div>
     `
   })

@@ -650,5 +650,37 @@ registerRenderers("intervalNamingGuide", {
       </div>
     </details>
   `;
+},
+  ko: function getIntervalNamingGuideHTML_KO() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "지금: P / G / k" : "지금: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">이름과 기호</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>음정 기호의 원리 (글자 + 숫자)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>음정 기호는 두 가지 정보를 한데 모은 것이에요. <strong>숫자</strong>(도수)는 음이름을 몇 개 세는지를, <strong>앞의 글자</strong>는 반음이 몇 개인지, 곧 정확한 크기를 나타내요.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. 숫자(<code>1</code>~<code>9</code>)는 도수:</strong> <code>1</code> = 1도(같은 음), <code>2</code> = 2도, <code>3</code> = 3도, <code>4</code> = 4도, <code>5</code> = 5도, <code>6</code> = 6도, <code>7</code> = 7도, <code>8</code> = 8도(옥타브), <code>9</code> = 9도.</li>
+          <li><strong>2. 완전음정(<code>P</code>):</strong> <code>P1</code>(완전1도), <code>P4</code>(완전4도), <code>P5</code>(완전5도), <code>P8</code>(완전8도)에는 맑은 모양이 하나뿐이에요. 열려 있고 안정된 진동 비율이고, 장·단의 구별이 없어요.</li>
+          <li><strong>3. 장음정과 단음정의 짝(<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> 이 다섯 도수에는 <strong>반음 하나</strong> 차이인 두 종류가 있어요.<br> – <strong>국제식(<code>P / M / m</code>):</strong> 대문자 <strong><code>M</code></strong>(<em>major</em> = 장)은 더 넓고 밝은 쪽이에요. 소문자 <strong><code>m</code></strong>(<em>minor</em> = 단)은 반음 하나 좁은 쪽이에요(예: <code>M3</code> = 장3도, <code>m3</code> = 단3도). 대문자와 소문자의 차이가 아주 중요해요!<br> – <strong>독일식(<code>P / G / k</code>):</strong> 대문자 <strong><code>G</code></strong>(<em>groß</em> = 장)와 소문자 <strong><code>k</code></strong>(<em>klein</em> = 단)로 써요(예: <code>G3</code>과 <code>k3</code>).</li>
+          <li><strong>4. 트라이톤(<code>TT</code>):</strong> 옥타브를 <strong>반음 6개</strong>씩 꼭 절반으로 나눠요. <code>P4</code>와 <code>P5</code> 사이에 있어요(증4도 / 감5도).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>지금 기호:</strong> 2도: <code>${sym("m2")}</code>(반음 1개)와 <code>${sym("M2")}</code>(반음 2개) • 3도: <code>${sym("m3")}</code>(반음 3개)와 <code>${sym("M3")}</code>(반음 4개)</div>
+          <div><strong>바꾸기:</strong> <strong>국제식 (P / M / m)</strong>과 <strong>독일식 (P / G / k)</strong>은 <strong>설정 → 음악 표기법 → 음정 표기</strong>에서 언제든지 바꿀 수 있어요.</div>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

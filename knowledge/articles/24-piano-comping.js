@@ -25,7 +25,8 @@ registerArticle({
     el: "Πιάνο: από τις συγχορδίες στο τραγούδι",
     fi: "Piano: sointulapusta lauluksi",
     pt: "Piano: da folha de cifras à música",
-    ja: "ピアノ：コード譜から、曲らしい伴奏へ"
+    ja: "ピアノ：コード譜から、曲らしい伴奏へ",
+    ko: "피아노: 코드 악보에서 노래로"
   }),
   subtitle: text({
     "de": "Warum Bass links und Dreiklang rechts noch nicht nach dem Song klingen",
@@ -46,7 +47,8 @@ registerArticle({
     el: "Γιατί το μπάσο αριστερά και οι τρίφωνες δεξιά δεν ακούγονται ακόμη σαν το τραγούδι",
     fi: "Miksi basso vasemmalla ja kolmisoinnut oikealla eivät vielä kuulosta laululta",
     pt: "Por que baixo na esquerda e tríades na direita ainda não soam como a música",
-    ja: "左手にベース、右手に三和音。それだけでは、まだあの曲に聞こえないわけ"
+    ja: "左手にベース、右手に三和音。それだけでは、まだあの曲に聞こえないわけ",
+    ko: "왼손 베이스와 오른손 3화음만으로는 아직 그 노래처럼 들리지 않는 까닭"
   }),
   tag: text({
     "de": "Klavierpraxis",
@@ -67,7 +69,8 @@ registerArticle({
     el: "Πιάνο στην πράξη",
     fi: "Pianonsoiton käytäntö",
     pt: "Prática de piano",
-    ja: "ピアノの実践"
+    ja: "ピアノの実践",
+    ko: "피아노 실전"
   }),
   render: articleBody(html({
     de: `
@@ -3259,6 +3262,174 @@ registerArticle({
           <button type="button" class="btn-tool" data-open-tool="piano-guide">ツール：ピアノガイド →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">解説：弾きながら歌う →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">記事：4つのコードの不思議 →</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">실전</span>
+        <h2>코드 악보에서 노래로</h2>
+        <p class="article-lead">코드는 칠 수 있어요. 왼손은 베이스, 오른손은 3화음. 그런데도 그 노래처럼 들리지 않아요. 손 모양 탓이 아니에요. 음원에서 들리는 것의 대부분이 코드 악보에는 적혀 있지 않기 때문이에요.</p>
+        <p>베이스가 가는 길, 음의 배치, 리듬, 필인, 곡의 구성이 빠져 있어요. 여기서는 언제나 같은 네 코드로 한 층씩 차례로 더해 가요.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>두 번 다 악보에는 C, G, Am, F라고 적혀 있어요</h4>
+          <p>먼저 두 가지를 들어 보세요. 그림에서는 한 줄이 건반 하나이고, 위가 높고 아래가 낮아요. 네모 칸은 그 음이 언제 울리는지 보여 줘요. 코드를 누르면 그 마디만 들려요.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">악보대로</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">노래처럼</span></button>
+          </div>
+        </div>
+        <h3>1. 먼저 듣기: 누가 무엇을 연주하나요?</h3>
+        <p>음원에서는 대개 밴드 전체가 연주하는데 손은 두 개뿐이에요. 그러니 전부 따라 치지 말고 가장 중요한 것을 옮겨 오세요.</p>
+        <ul class="article-steps-list">
+          <li><strong>베이스와 킥 드럼</strong>은 왼손이 돼요.</li>
+          <li><strong>스네어나 박수</strong>는 오른손의 악센트가 돼요. 대개 2박과 4박이에요.</li>
+          <li><strong>하이햇이나 기타</strong>는 그 사이의 작은 음이 돼요. 흔히 엄지로 쳐요.</li>
+          <li><strong>현악기와 패드</strong>는 길게 누르는 음과 페달이 돼요.</li>
+          <li><strong>누구나 아는 리프</strong>는 오른손 맨 위로 가요.</li>
+          <li><strong>노래</strong>는 함께 치지 않아요. 자리를 비워 두세요.</li>
+        </ul>
+        <p>후렴을 세 번 들어 보세요. 한 번은 베이스만, 한 번은 드럼만, 한 번은 따라 흥얼거리게 되는 것만 들어요. 거기서 <strong>베이스 라인 하나, 리듬 하나, 이 노래만의 특징 하나</strong>를 골라요. 그 이상 필요한 때는 드물어요.</p>
+        <h3>2. 왼손: 베이스는 어딘가로 가고 싶어 해요</h3>
+        <p>첫 박에 근음만 놓으면 네 코드가 그저 나란히 서 있어요. 노래에서는 베이스가 코드를 이어 주는 선을 연주해요. 세 가지 방법이 있어요:</p>
+        <ul class="article-steps-list">
+          <li><strong>킥 드럼의 리듬 가져오기.</strong> 1, ‘2 앤드’, 3이 아주 흔해요.</li>
+          <li><strong>뛰지 말고 차례로 걷기.</strong> G 코드에서 B를 베이스에 두면 C, B, A로 걸어가요. 악보에는 G/B라고 적어요.</li>
+          <li><strong>코드가 바뀌기 직전에 이어 주는 음 넣기.</strong> 여기서는 G가 A에서 F로, 나중에는 F에서 다시 C로 이어 줘요.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>근음에서 선으로</h4>
+          <p>오른손은 그대로이고 왼손만 달라져요.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">근음만</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">베이스 라인</span></button>
+          </div>
+        </div>
+        <h3>3. 오른손: 3화음 대신 울림</h3>
+        <p>팝에서는 악보로 짐작하는 것보다 3화음 그대로를 들을 일이 드물어요. 세 가지가 차이를 만들어요:</p>
+        <ul class="article-steps-list">
+          <li><strong>한 음은 그대로 둬요.</strong> 여기서는 G가 네 코드 모두에 어울려요. 그러면 Am은 Am7이 되고, F는 3음 A 없이 열리고 넓게 들려요(Fsus2).</li>
+          <li><strong>겹치는 음은 빼요.</strong> B가 벌써 베이스에 있으면 오른손에는 또 필요 없어요.</li>
+          <li><strong>맨 위 음이 가장 중요해요.</strong> 작은 멜로디로 들려요. 여기서는 C, D, C, C예요. 노래와 부딪치면 다른 배치를 찾아보세요.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>3화음일까요, 열린 울림일까요?</h4>
+          <p>베이스 라인은 똑같아요. 오른손에서는 움직여야 할 음만 움직여요.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">3화음</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">열린 울림</span></button>
+          </div>
+        </div>
+        <h3>4. 두 손이 하나의 그루브를 연주해요</h3>
+        <p>여기서 가장 많이 막혀요. 많은 사람이 오른손과 왼손을 따로 연습한 다음 합쳐요. 하지만 그루브는 두 손 <strong>사이</strong>에서 태어나요. 그러려면 오른손을 나누세요. 위쪽 음은 박 위에, 엄지는 그 사이에 여리게 쳐요. 베이스와 합치면 하이햇처럼 끊임없는 8분음표가 돼요.</p>
+        <p>먼저 책상을 두드리면서 말해 보세요. “둘 다, 엄지, 위, 둘 다, 둘 다, 엄지, 위, 엄지”. 매끄럽게 돌아갈 때 건반으로 옮기세요.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>길게 누르기와 그루브</h4>
+          <p>같은 음인데 마디 안에 다르게 나누어 놓았어요.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">코드 길게</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">그루브로</span></button>
+          </div>
+        </div>
+        <h3>5. 코드는 생각보다 일찍 와요</h3>
+        <p>많은 팝에서 코드는 첫 박이 아니라 벌써 ‘4 앤드’에서 바뀌어요. 그래도 베이스는 첫 박에 와요. 이 작은 엇갈림이 추진력을 주고, 이것이 없으면 노래가 금방 얌전하게 들려요. 그림에서 점선 테두리는 앞 마디에서 이어지는 음을 보여 줘요.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>첫 박에, 아니면 앞당겨서?</h4>
+          <p>마디에서 마디로 넘어가는 곳에 귀 기울여 보세요. 앞당기기는 처음에 한 군데에서만 연습하세요. 예를 들면 F 앞에서요.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">첫 박에 바꾸기</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">앞당겨서</span></button>
+          </div>
+        </div>
+        <h3>6. 빈 곳에 연주하기</h3>
+        <p>아무도 노래하지 않을 때는 피아노가 대답해도 돼요. 음 세 개에서 다섯 개면 충분하고, 마지막 음이 다음 코드로 이끌어요. 다장조에서는 <strong>C, D, E, G, A</strong>가 네 코드 모두에 어울려요. 노래에 유명한 리프가 있으면 직접 만든 필인 대신 그것을 쓰세요. 어떤 멋진 코드보다 빨리 무슨 노래인지 알려 줘요.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>넷째 마디가 대답해요</h4>
+          <p>그림에 필인이 있는 마디가 보여요.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">필인 없이</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">필인 넣어서</span></button>
+          </div>
+        </div>
+        <h3>7. 벌스와 후렴은 같지 않아요</h3>
+        <p>노래 전체에서 대개 같은 코드 몇 개가 되풀이돼요. 그래도 흐름이 생기는 것은 조절할 것이 네 가지 있기 때문이에요. 음을 몇 개 쓰는지, 얼마나 높은지, 얼마나 큰지, 베이스가 얼마나 움직이는지예요.</p>
+        <ul class="article-steps-list">
+          <li><strong>인트로:</strong> 리프나 위쪽 음만.</li>
+          <li><strong>벌스:</strong> 긴 베이스, 적은 음, 가사를 위한 넓은 자리.</li>
+          <li><strong>후렴 직전:</strong> 그루브가 들어오고 점점 커져요. 아니면 한 박을 고요하게 비워 두세요.</li>
+          <li><strong>후렴:</strong> 왼손은 옥타브(손이 작으면 베이스 한 음), 오른손은 꽉 찬 코드, 2박과 4박에 악센트.</li>
+          <li><strong>마지막 벌스나 브리지:</strong> 다시 거의 아무것도 치지 않아요. 그래야 마지막 후렴이 살아나요.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>벌스 네 마디, 후렴 네 마디</h4>
+          <p>두 부분은 코드도 빠르기도 똑같아요.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">벌스, 그다음 후렴</span></button>
+          </div>
+        </div>
+        <h3>8. 내 노래는 어떤 유형일까요?</h3>
+        <p>모든 노래가 8분음표로 흔들리지는 않아요. 베이스 라인과 배치는 그대로 가져가고 리듬만 바꿔요. 여기 나온 노래는 연주 방식을 보여 주는 예이고, 들리는 소리는 직접 만든 짧은 패턴이에요.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>펼친 16분음표</h4>
+          <p>아델의 “Someone Like You”처럼 고르게 구슬이 구르는 소리가 들려요. 오른손은 아래, 위, 가운데, 위를 오가고, 왼손은 긴 베이스예요. 네 음씩 묶음에서 첫 음만 강조해요.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">펼친 16분음표</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>셋, 셋, 둘</h4>
+          <p>콜드플레이의 “Clocks”처럼 박자를 거스르며 빙글빙글 도는 무늬가 들려요. 8분음표 여덟 개를 3 + 3 + 2로 나누고 묶음마다 맨 위 음을 강조하세요. 발은 그동안 고르게 4분음표를 두드려요.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">셋, 셋, 둘</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>8분의 6박자 발라드</h4>
+          <p>레너드 코언의 “Hallelujah”처럼 “하나 둘 셋 넷 다섯 여섯”을 셀 수 있고, 1과 4에서 몸이 흔들려요. 왼손은 1과 4에 베이스를 치고, 오른손은 코드를 올라갔다가 다시 내려와요.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">8분의 6박자 발라드</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>기타 노래</h4>
+          <p>원곡에서는 주로 기타가 연주해요. 3화음을 길게 누르는 대신 기타의 스트로크 무늬를 옮겨 오세요. “다운, 다운 업, 업 다운 업”이 아주 흔해요. 오른손은 1, 2, ‘2 앤드’, ‘3 앤드’, 4, ‘4 앤드’에 와요. 3박에는 스트로크가 없어서 왼손이 채워 줘요.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">기타 노래</span></button>
+          </div>
+        </div>
+        <h3>새 노래를 익히는 순서</h3>
+        <ol class="article-steps-list">
+          <li><strong>듣기:</strong> 위에서처럼 후렴을 세 번. 베이스가 어디에서 치는지, 코드가 첫 박에 바뀌는지 더 일찍 바뀌는지 악보에 적어 두세요.</li>
+          <li><strong>베이스:</strong> 베이스 라인만 치면서 멜로디를 흥얼거려요.</li>
+          <li><strong>배치:</strong> 그대로 둘 수 있는 음을 찾고, 맨 위 음들을 적어 두세요.</li>
+          <li><strong>그루브:</strong> 코드 두 개만 돌리면서, 치는 동안 말을 할 수 있을 때까지 천천히 연습하세요.</li>
+          <li><strong>노래:</strong> 처음부터 끝까지 한 번에 쳐 보세요. 그다음 벌스를 덜어 내고, 마지막에 리프와 필인을 더해요.</li>
+        </ol>
+        <h3>잘 안될 때</h3>
+        <ul class="article-steps-list">
+          <li><strong>한꺼번에 너무 많아요:</strong> 층을 이 순서로 빼세요. 필인, 앞당기기, 엄지. 베이스는 남겨 둬요.</li>
+          <li><strong>코드가 바뀔 때 그루브가 끊겨요:</strong> 이어지는 곳만 연습하세요. 한 마디의 마지막 박과 다음 마디의 첫 박이에요.</li>
+          <li><strong>딱딱하게 들려요:</strong> 소리 크기를 확인하세요. 베이스와 위쪽 음이 받쳐 주고, 엄지는 들릴 듯 말 듯해요.</li>
+          <li><strong>뭉개져 들려요:</strong> 베이스음이 바뀔 때마다 페달을 잠깐 뗐다가 바로 다시 밟으세요. 왼손 낮은 음역에서는 좁은 3화음 대신 한 음, 완전5도, 옥타브를 치세요.</li>
+          <li><strong>노래하면 다 무너져요:</strong> 둘이 함께 될 때까지 한 층 뒤로 돌아가세요.</li>
+          <li><strong>노래하는 사람이 없어요:</strong> 그러면 오른손 위쪽이 멜로디를 치고, 그 아래 코드톤 한두 개를 박 위에 놓아요. 사이의 음은 왼손이 맡아요.</li>
+          <li><strong>그래도 틀리게 들려요:</strong> 악보보다 귀를 더 믿으세요. 인터넷의 코드 악보에는 베이스음과 빠른 코드 바꿈이 빠져 있을 때가 많아요.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">도구: 건반 →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">지식: 노래하며 연주하기 →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">글: 네 코드 현상 →</button>
         </div>
       </div>
     `

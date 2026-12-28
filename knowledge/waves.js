@@ -21,7 +21,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Οκτάβα (2 : 1):</strong> Σε δύο μακριά πράσινα κύματα της θεμελίου χωρούν ακριβώς <strong>4 πορτοκαλί κύματα με το μισό μήκος</strong>. Στο ίχνος 3 το κοινό σχήμα επαναλαμβάνεται ίδιο σε κάθε διακεκομμένη κάθετη γραμμή. Γι’ αυτό οι οκτάβες ακούγονται σχεδόν σαν μία νότα.",
     fi: "<strong>Oktaavi (2 : 1):</strong> Kahteen pitkään vihreään perusaaltoon mahtuu täsmälleen <strong>4 puolet lyhyempää oranssia aaltoa</strong>. 3. raidalla yhdistetty muoto toistuu samanlaisena jokaisen katkoviivan kohdalla – siksi oktaavi sulautuu lähes yhdeksi säveleksi.",
     pt: "<strong>Oitava (2 : 1):</strong> em duas longas ondas verdes da nota de baixo cabem exatamente <strong>4 ondas laranja com metade do comprimento</strong>. Na faixa 3, a forma somada se repete idêntica em cada linha vertical tracejada. Por isso, oitavas quase se fundem em uma só nota.",
-    ja: "<strong>オクターブ（2 : 1）：</strong>根音の長い緑の波2つに、<strong>半分の長さのオレンジの波4つ</strong>がぴったり収まります。3段目では、破線のところで毎回まったく同じ形が繰り返されます。だからオクターブは、ほとんど1つの音に溶け合うのです。"
+    ja: "<strong>オクターブ（2 : 1）：</strong>根音の長い緑の波2つに、<strong>半分の長さのオレンジの波4つ</strong>がぴったり収まります。3段目では、破線のところで毎回まったく同じ形が繰り返されます。だからオクターブは、ほとんど1つの音に溶け合うのです。",
+    ko: "<strong>옥타브 (2 : 1):</strong> 긴 초록 물결 2개에 <strong>길이가 절반인 주황 물결 4개</strong>가 꼭 들어맞아요. 3번 트랙에서는 점선마다 전체 모양이 똑같이 되풀이돼요. 그래서 두 음이 거의 하나로 섞여요."
   }),
   "3,2": text({
     "de": "<strong>Reine Quinte (3 : 2):</strong> Während der Grundton 2 lange grüne Wellen macht, schafft der höhere Ton exakt <strong>3 orange Wellen</strong>. Am Start und nach jedem 2er-Block treffen sie sauber zusammen – stabil, offen und voller Power.",
@@ -42,7 +43,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Καθαρή πέμπτη (3 : 2):</strong> Όσο η θεμέλιος κάνει 2 μακριά πράσινα κύματα, η πάνω νότα σχεδιάζει ακριβώς <strong>3 πορτοκαλί κύματα</strong>. Κάθε 2 κύκλους κλειδώνουν ξανά καθαρά: σταθερά, ανοιχτά και γεμάτα δύναμη.",
     fi: "<strong>Puhdas kvintti (3 : 2):</strong> Kun perussävel tekee 2 pitkää vihreää aaltoa, ylempi sävel piirtää täsmälleen <strong>3 oranssia aaltoa</strong>. Ne lukittuvat taas yhteen joka 2. aallolla – vakaata, avointa ja voimakasta.",
     pt: "<strong>5ª justa (3 : 2):</strong> enquanto a nota de baixo completa 2 longas ondas verdes, a de cima desenha exatamente <strong>3 ondas laranja</strong>. Elas voltam a coincidir com precisão a cada 2 ciclos: firme, aberta e cheia de força.",
-    ja: "<strong>完全5度（3 : 2）：</strong>根音が長い緑の波を2つ描く間に、上の音はちょうど<strong>オレンジの波を3つ</strong>描きます。2回の振動ごとに、またぴったりそろいます。安定し、開けて、力に満ちた響きです。"
+    ja: "<strong>完全5度（3 : 2）：</strong>根音が長い緑の波を2つ描く間に、上の音はちょうど<strong>オレンジの波を3つ</strong>描きます。2回の振動ごとに、またぴったりそろいます。安定し、開けて、力に満ちた響きです。",
+    ko: "<strong>완전5도 (3 : 2):</strong> 바탕음이 긴 초록 물결 2개를 그리는 동안 높은 음은 꼭 <strong>주황 물결 3개</strong>를 그려요. 처음과 2개 묶음마다 깔끔하게 만나서 안정되고 열려 있고 힘이 넘쳐요."
   }),
   "4,3": text({
     "de": "<strong>Reine Quarte (4 : 3):</strong> 3 grüne Wellen treffen genau auf 4 orange Wellen. Danach läuft das ganze Muster komplett synchron wieder von vorn.",
@@ -63,7 +65,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Καθαρή τετάρτη (4 : 3):</strong> 3 πράσινοι κύκλοι ταιριάζουν ακριβώς με 4 πορτοκαλί και μετά όλο το σχέδιο ξεκινά πάλι από την αρχή.",
     fi: "<strong>Puhdas kvartti (4 : 3):</strong> 3 vihreää aaltoa vastaa tarkasti 4 oranssia, sitten koko kuvio alkaa taas samassa tahdissa.",
     pt: "<strong>4ª justa (4 : 3):</strong> 3 ciclos verdes se alinham direitinho com 4 ciclos laranja, e o padrão todo recomeça em sincronia.",
-    ja: "<strong>完全4度（4 : 3）：</strong>緑の波3つとオレンジの波4つがきれいにそろい、そこから全体の形がまた始まります。"
+    ja: "<strong>完全4度（4 : 3）：</strong>緑の波3つとオレンジの波4つがきれいにそろい、そこから全体の形がまた始まります。",
+    ko: "<strong>완전4도 (4 : 3):</strong> 초록 물결 3개가 주황 물결 4개와 꼭 만나요. 그다음에는 전체 무늬가 처음부터 똑같이 다시 시작돼요."
   }),
   "5,4": text({
     "de": "<strong>Große Terz (5 : 4):</strong> 4 grüne auf 5 orange Wellen. In Spur 3 entsteht eine weiche, runde Mischwelle – genau das ist der warme Sound unserer Dur-Akkorde.",
@@ -84,7 +87,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Μεγάλη τρίτη (5 : 4):</strong> 4 πράσινοι κύκλοι συναντούν 5 πορτοκαλί. Το ίχνος 3 σχεδιάζει ένα ομαλό, κυλιστό κύμα, τον ζεστό ήχο πίσω από τις μείζονες συγχορδίες.",
     fi: "<strong>Suuri terssi (5 : 4):</strong> 4 vihreää aaltoa kohtaa 5 oranssia. 3. raita piirtää sulavan, vyöryvän aallon – duurisointujen lämpimän äänen.",
     pt: "<strong>3ª maior (5 : 4):</strong> 4 ciclos verdes encontram 5 ciclos laranja. A faixa 3 desenha uma onda macia e ondulante: o som quente por trás dos acordes maiores.",
-    ja: "<strong>長3度（5 : 4）：</strong>緑の波4つとオレンジの波5つが出会います。3段目には、なめらかにうねる波が描かれます。長三和音の温かい響きの正体です。"
+    ja: "<strong>長3度（5 : 4）：</strong>緑の波4つとオレンジの波5つが出会います。3段目には、なめらかにうねる波が描かれます。長三和音の温かい響きの正体です。",
+    ko: "<strong>장3도 (5 : 4):</strong> 초록 물결 4개에 주황 물결 5개예요. 3번 트랙에 부드럽고 둥근 혼합 물결이 생겨요. 바로 장화음의 따뜻한 소리예요."
   }),
   "6,5": text({
     "de": "<strong>Kleine Terz (6 : 5):</strong> 5 grüne auf 6 orange Wellen: etwas dichter gepackt als die große Terz – genau diese feine Wellenbewegung gibt Moll seine gefühlvolle Farbe.",
@@ -105,7 +109,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Μικρή τρίτη (6 : 5):</strong> 5 πράσινοι κύκλοι απέναντι σε 6 πορτοκαλί. Λίγο πιο στενή επικάλυψη από τη μεγάλη τρίτη, που δίνει στην ελάσσονα το γεμάτο ψυχή χρώμα της.",
     fi: "<strong>Pieni terssi (6 : 5):</strong> 5 vihreää aaltoa ja 6 oranssia – hieman tiiviimpi limitys kuin suuressa terssissä, ja siitä molli saa sielukkaan värinsä.",
     pt: "<strong>3ª menor (6 : 5):</strong> 5 ciclos verdes contra 6 laranja. A sobreposição é um pouco mais apertada que na 3ª maior e dá à harmonia menor sua cor cheia de alma.",
-    ja: "<strong>短3度（6 : 5）：</strong>緑の波5つに対してオレンジの波6つ。長3度より少し細かく重なり、短調の情感のある色合いを生みます。"
+    ja: "<strong>短3度（6 : 5）：</strong>緑の波5つに対してオレンジの波6つ。長3度より少し細かく重なり、短調の情感のある色合いを生みます。",
+    ko: "<strong>단3도 (6 : 5):</strong> 초록 물결 5개에 주황 물결 6개예요. 장3도보다 조금 촘촘해요. 바로 이 섬세한 물결이 단조에 감정 어린 색을 줘요."
   }),
   "5,3": text({
     "de": "<strong>Große Sexte (5 : 3):</strong> Verhältnis 1,67 : 1 – die Umkehrung der kleinen Terz. Klingt weit, gesanglich und angenehm aufgeräumt.",
@@ -126,7 +131,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Μεγάλη έκτη (5 : 3):</strong> Αναλογία 1,67 : 1, η αναστροφή της μικρής τρίτης. Πλατιά, τραγουδιστή και ήρεμη.",
     fi: "<strong>Suuri seksti (5 : 3):</strong> Suhde 1,67 : 1 – pienen terssin käännös. Avara, laulava ja levollinen.",
     pt: "<strong>6ª maior (5 : 3):</strong> proporção 1,67 : 1, a inversão da 3ª menor. Ampla, cantante e agradavelmente equilibrada.",
-    ja: "<strong>長6度（5 : 3）：</strong>比は1.67 : 1、短3度の転回です。広く、歌うようで、落ち着いた響きです。"
+    ja: "<strong>長6度（5 : 3）：</strong>比は1.67 : 1、短3度の転回です。広く、歌うようで、落ち着いた響きです。",
+    ko: "<strong>장6도 (5 : 3):</strong> 비율은 1.67 : 1이고 단3도를 자리바꿈한 음정이에요. 넓고 노래하는 듯하고 산뜻하게 정돈되어 들려요."
   }),
   "45,32": text({
     "de": "<strong>Tritonus (45 : 32):</strong> Die orangen Wellenberge passen fast nirgends ins Raster der grünen Welle – schau auf Spur 3: eine zackige, unruhig kippende Welle voller Spannung.",
@@ -147,7 +153,8 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Τρίτονο (45 : 32):</strong> Οι κορυφές των πορτοκαλί κυμάτων αρνούνται να ταιριάξουν με το πράσινο πλέγμα. Δες πώς το ίχνος 3 γίνεται αιχμηρό και ανήσυχο από την ένταση!",
     fi: "<strong>Tritonus (45 : 32):</strong> Oranssin aallon huiput eivät suostu osumaan vihreään rytmiin – katso, miten 3. raidasta tulee piikikäs ja levoton!",
     pt: "<strong>Trítono (45 : 32):</strong> as cristas laranja se recusam a coincidir com a grade verde. Veja como a faixa 3 fica pontuda e inquieta de tensão!",
-    ja: "<strong>トライトーン（45 : 32）：</strong>オレンジの波の山は、緑の波となかなかそろいません。3段目の波が、緊張でとがり、落ち着かなくなる様子を見てみましょう！"
+    ja: "<strong>トライトーン（45 : 32）：</strong>オレンジの波の山は、緑の波となかなかそろいません。3段目の波が、緊張でとがり、落ち着かなくなる様子を見てみましょう！",
+    ko: "<strong>트라이톤 (45 : 32):</strong> 주황 물결의 꼭대기가 초록 물결의 눈금에 거의 맞지 않아요. 3번 트랙을 보세요. 들쭉날쭉하고 불안하게 기우뚱거리는, 긴장 가득한 물결이에요."
   }),
   "16,15": text({
     "de": "<strong>Kleine Sekunde (16 : 15):</strong> Beide Wellen sind fast gleich schnell, driften aber Stück für Stück auseinander – das erzeugt die dicken und dünnen „Bäuche“ in Spur 3 (Schwebung).",
@@ -168,6 +175,7 @@ registerData("PHYSICS_WAVE_EXPLANATIONS", {
     el: "<strong>Μικρή δευτέρα (16 : 15):</strong> Τα δύο κύματα κινούνται σχεδόν με την ίδια ταχύτητα και αργά βγαίνουν και ξαναμπαίνουν σε συγχρονισμό. Στο ίχνος 3 βλέπεις το φούσκωμα και το ξεφούσκωμα που πάλλεται (διακρότημα).",
     fi: "<strong>Pieni sekunti (16 : 15):</strong> Molemmat aallot liikkuvat lähes samalla nopeudella ja ajautuvat hitaasti samaan ja eri tahtiin – 3. raidalla näet siitä syntyvän sykkivän paksunemisen ja ohenemisen (huojunta).",
     pt: "<strong>2ª menor (16 : 15):</strong> as duas ondas andam quase na mesma velocidade e entram e saem de sincronia devagar. É isso que cria as ondulações pulsantes, ora fortes, ora fracas, na faixa 3 (batimentos).",
-    ja: "<strong>短2度（16 : 15）：</strong>2つの波はほとんど同じ速さなので、ゆっくりとそろったりずれたりします。3段目の波が太くなったり細くなったりするのが、うなりです。"
+    ja: "<strong>短2度（16 : 15）：</strong>2つの波はほとんど同じ速さなので、ゆっくりとそろったりずれたりします。3段目の波が太くなったり細くなったりするのが、うなりです。",
+    ko: "<strong>단2도 (16 : 15):</strong> 두 물결의 빠르기가 거의 같지만 조금씩 어긋나요. 그래서 3번 트랙에 굵고 가는 ‘배’가 생겨요(맥놀이)."
   })
 });

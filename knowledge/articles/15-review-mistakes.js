@@ -24,7 +24,8 @@ registerArticle({
     el: "Γιατί επιστρέφουν τα λάθη μου;",
     fi: "Miksi virheeni palaavat?",
     pt: "Por que meus erros voltam?",
-    ja: "同じ間違いが、なぜ戻ってくる？"
+    ja: "同じ間違いが、なぜ戻ってくる？",
+    ko: "틀린 문제가 왜 다시 나올까요?"
   }),
   subtitle: text({
     "de": "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Πώς ο Lauscher φέρνει πίσω ό,τι μπερδεύεις και γιατί η εξάσκηση με διαλείμματα λειτουργεί τόσο καλά",
     fi: "Miten Lauscher tuo takaisin sen, minkä sekoitat – ja miksi välein kertaaminen toimii niin hyvin",
     pt: "Como o Lauscher traz de volta o que você confunde, e por que praticar com intervalos de tempo funciona tão bem",
-    ja: "間違えやすいものをLauscherがもう一度出す仕組みと、間隔をあけた練習が効くわけ"
+    ja: "間違えやすいものをLauscherがもう一度出す仕組みと、間隔をあけた練習が効くわけ",
+    ko: "Lauscher가 헷갈린 것을 골라 되풀이하는 방법, 그리고 나누어 연습하면 효과가 좋은 까닭"
   }),
   tag: text({
     "de": "Lernen & Methode",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Μάθηση και μέθοδος",
     fi: "Oppiminen ja menetelmä",
     pt: "Aprendizagem e método",
-    ja: "学び方"
+    ja: "学び方",
+    ko: "배움과 방법"
   }),
   render: articleBody(html({
     de: `
@@ -1339,6 +1342,73 @@ registerArticle({
           <li><strong>間違いを飛ばさない：</strong>間違えたら、A/B比較のボタンで、2つの響きをじっくり聴き比べましょう。</li>
           <li><strong>短く、こまめに：</strong>1週間に分けた短い練習は、広がっていく間隔にぴったりです。</li>
           <li><strong>当てずっぽうより、聴く：</strong>正直な間違いは、まぐれ当たりより役に立ちます。耳にまだ何が必要かを、はっきり示してくれるからです。</li>
+        </ul>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">체계적으로 배우기</span>
+        <h2>틀린 문제가 바로 나만의 연습 계획이에요</h2>
+        <p class="article-lead">
+          벌써 눈치챘을지도 몰라요. 방금 단6도를 장6도로 잘못 들었다면, 바로 그 단6도가 몇 문제 뒤에 다시 나와요. 우연이 아니에요. Lauscher는 헷갈린 것을 기억해 두고 확실히 익힐 때까지 다시 가져와요. 점수도, 알림도 없이 조용히 해요.
+        </p>
+
+        <h3>뒤에서 일어나는 일</h3>
+        <ul class="article-steps-list">
+          <li><strong>먼저 짧은 쉼:</strong> 헷갈린 것은 바로 나오지 않고 빨라야 2–3문제 뒤에 나와요. 그래야 마지막 답을 떠올리는 것이 아니라 진짜로 알아들어야 해요.</li>
+          <li><strong>그다음은 점점 넓게:</strong> 처음 맞히면 5–8문제, 그다음에는 8–11문제를 기다려요. 간격이 조금씩 넓어져요. 지식은 바로 이렇게 장기 기억으로 옮겨 가요.</li>
+          <li><strong>확실히 익힐 때까지:</strong> 두 번을 한 번에 맞혀야 배운 것으로 쳐요. 여러 번 헷갈렸다면 세 번이 필요해요.</li>
+          <li><strong>상대편도 함께:</strong> 잘못 고른 답도 한 번 나와요. 헷갈림에는 언제나 두 쪽이 있으니 둘 다 연습해요.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>연습에서는 이렇게 나올 수 있어요:</strong></div>
+          <div>4번 문제: 단6도를 장6도로 들었어요. ✗</div>
+          <div>7번 문제: 단6도가 다시 나와요. 이번에는 맞혔어요. ✓</div>
+          <div>8번 문제: 견주어 보라고 장6도가 한 번 울려요.</div>
+          <div>14번 문제: 또 단6도예요. 다시 맞혔어요. ✓ 익혔어요!</div>
+        </div>
+
+        <h3>며칠에 걸쳐: 약한 곳의 가중치</h3>
+        <p>
+          이번 연습의 기억은 앱이 열려 있는 동안만 남아요. 다시 시작했을 때 어려운 것이 그냥 사라지지 않도록, Lauscher는 작은 <strong>약점 가중치</strong>도 저장해요. 틀릴 때마다 그 항목의 가중치가 올라가고, 한 번에 맞힐 때마다 내려가요. 그래서 보통의 무작위 출제에서 어려운 것이 최대 네 배까지 자주 뽑혀요.
+        </p>
+        <p>
+          그리고 실력은 정말로 느니까 가중치는 저절로 옅어져요. 나흘이 지나면 오래된 실수는 절반만 계산돼요. 이제 할 수 있게 된 것은 저절로 보통 빈도로 돌아가요.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>이런 곳에서 작동해요</h5>
+            <p>답이 정해진 모든 연습: 음정, 화음, 화음 진행의 음도, 선법, 계이름, 악보 읽기, 박자, 주파수 대역.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>일부러 쓰지 않는 곳</h5>
+            <p>테스트에서는 모두 공평하게 무작위이고, 듣기만 모드에서는 아무것도 평가하지 않아요. 가중치는 기기 안에만 있고, 프로필을 백업하면 함께 옮겨져요.</p>
+          </div>
+        </div>
+
+        <h3>왜 이렇게 효과가 좋을까요?</h3>
+        <ul class="article-steps-list">
+          <li><strong>나누어 되풀이하기:</strong> 헤르만 에빙하우스는 19세기에 벌써 망각 곡선을 설명했어요. 그 뒤로 기억 연구는 거듭 확인하고 있어요. 점점 넓은 간격으로 되풀이한 것은 한꺼번에 몰아서 외운 것보다 훨씬 오래 남아요.</li>
+          <li><strong>듣기만 하지 말고 떠올리기:</strong> 되풀이할 때마다 작은 테스트가 돼요. 스스로 떠올리면 그냥 다시 듣는 것보다 기억의 자국이 더 단단해져요.</li>
+          <li><strong>대비가 귀를 날카롭게:</strong> 비슷한 소리를 바로 견주어 들으면 귀가 꼭 필요한 차이를 배워요.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>듣기 체크: 흔히 헷갈리는 것</h4>
+          <p>단6도와 장6도는 겨우 반음 차이예요. 둘을 차례로 듣고 색깔에 귀 기울여 보세요. 부드럽고 애틋한가요, 아니면 열려 있고 환한가요?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ 단6도</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ 장6도</button>
+          </div>
+        </div>
+
+        <h3>이렇게 하면 효과가 가장 커요</h3>
+        <ul class="article-steps-list">
+          <li><strong>틀린 문제를 그냥 넘기지 않기:</strong> 틀린 다음에는 A/B 비교 버튼으로 두 소리를 천천히 들어 보세요.</li>
+          <li><strong>짧게 자주:</strong> 일주일에 여러 번 나누어 짧게 하면 넓어지는 간격과 딱 맞아요.</li>
+          <li><strong>찍지 말고 듣기:</strong> 솔직하게 틀린 것이 운 좋게 맞힌 것보다 도움이 돼요. 귀에 무엇이 더 필요한지 정확히 보여 주니까요.</li>
         </ul>
       </div>
     `

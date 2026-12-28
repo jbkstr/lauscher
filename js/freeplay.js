@@ -329,7 +329,7 @@ function analyzeFreeplayMidis(rawMidis) {
     const letters = FREEPLAY_ROOT_LETTERS;
     const label = formatFreeplayNote(m, letters, true);
     const freqNum = midiToFreq(m);
-    const freqStr = (typeof getAppLanguage === "function" && ["en", "ur", "ar", "ja"].includes(getAppLanguage()))
+    const freqStr = (typeof getAppLanguage === "function" && ["en", "ur", "ar", "ja", "ko"].includes(getAppLanguage()))
       ? freqNum.toFixed(1)
       : freqNum.toFixed(1).replace(".", ",");
     return {
@@ -954,7 +954,7 @@ function renderFreeplayKeyboard() {
     fr: "Clavier de Do2 à Do7", es: "Teclado de Do2 a Do7", it: "Tastiera da Do2 a Do7", nl: "Klavier C2 tot C7", da: "Klaviatur C2 til C7", no: "Klaviatur C2 til C7",
     pl: "Klawiatura od C2 do C7",
     cs: "Klaviatura C2 až C7", tr: "C2 – C7 Piyano Klavyesi", uk: "Клавіатура від C2 до C7",
-    ur: "پیانو کی بورڈ C2 سے C7", ar: "لوحة مفاتيح البيانو من C2 إلى C7", sv: "Klaviatur C2 till C7", el: "Πλήκτρα πιάνου C2 έως C7", fi: "Koskettimisto C2–C7", pt: "Teclado de C2 a C7", ja: "ピアノの鍵盤 C2〜C7"
+    ur: "پیانو کی بورڈ C2 سے C7", ar: "لوحة مفاتيح البيانو من C2 إلى C7", sv: "Klaviatur C2 till C7", el: "Πλήκτρα πιάνου C2 έως C7", fi: "Koskettimisto C2–C7", pt: "Teclado de C2 a C7", ja: "ピアノの鍵盤 C2〜C7", ko: "건반 C2~C7"
   }));
 
   const blacks = [];
@@ -1222,7 +1222,7 @@ function renderFreeplayInstrumentGrid() {
     strings: typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.strings") : tr("Streicher", "Strings"),
     brass:   typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.brass")   : tr("Bläser", "Brass"),
     voice:   typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.voice")   : tr("Stimme", "Voice"),
-    bass:    typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.bass")    : tr("Bass", "Bass", { ja: "ベース" })
+    bass:    typeof getStaticI18nText === "function" ? getStaticI18nText("mixer.bass")    : tr("Bass", "Bass", { ja: "ベース", ko: "베이스" })
   };
 
   grid.innerHTML = FREEPLAY_INSTRUMENT_KEYS.map(key => {

@@ -24,7 +24,8 @@ registerArticle({
     el: "Γιατί εξάσκηση της ακοής;",
     fi: "Miksi sävelkorvaa kannattaa harjoittaa?",
     pt: "Por que treinar a percepção musical?",
-    ja: "なぜ耳を育てるの？"
+    ja: "なぜ耳を育てるの？",
+    ko: "음감 훈련은 왜 필요할까요?"
   }),
   subtitle: text({
     "de": "Was trainierte Ohren dir bringen, für wen sie geeignet sind und wie du startest",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Τι σου ανοίγει ένα εξασκημένο αυτί, ποιους βοηθά περισσότερο και πώς ξεκινάς",
     fi: "Mitä harjoitettu korva mahdollistaa, ketä se auttaa eniten ja miten pääset alkuun",
     pt: "O que o ouvido treinado proporciona, para quem é e como começar",
-    ja: "よく聴ける耳が開く扉、向いている人、始め方"
+    ja: "よく聴ける耳が開く扉、向いている人、始め方",
+    ko: "훈련된 귀가 주는 것, 어떤 사람에게 맞는지, 어떻게 시작하는지"
   }),
   tag: text({
     "de": "Grundlagen & Motivation",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Βάσεις και κίνητρο",
     fi: "Perusteet ja motivaatio",
     pt: "Fundamentos e motivação",
-    ja: "基礎とモチベーション"
+    ja: "基礎とモチベーション",
+    ko: "기초와 동기"
   }),
   render: articleBody(html({
     de: `
@@ -1111,6 +1114,61 @@ registerArticle({
           <li><strong>短く、こまめに：</strong>集中した5〜10分を週4回のほうが、日曜日の2時間より、ずっと効果があります。</li>
           <li><strong>体を使う：</strong>問題の音を小さくハミングし、足で拍を取り、間違えたら<strong>自分の答え</strong>と<strong>正解</strong>を聴き比べましょう。</li>
           <li><strong>プレッシャーより好奇心：</strong>間違いからも、正解と同じだけ学べます。耳を育てるのは、並べて聴き比べることです。</li>
+        </ul>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">음감 훈련은 왜 필요할까요?</span>
+        <h2>머릿속과 음악을 잇는 다리</h2>
+        <p class="article-lead">
+          이런 적이 있을 거예요. 머릿속에 멜로디가 떠오르거나 좋아하는 노래가 들리는데, 악기를 잡으면 맞는 음을 찾을 때까지 한참을 더듬어요. <strong>음감 훈련</strong>은 바로 그 연결을 길러요. 귀에 들어온 소리를 무늬, 긴장, 리듬으로 바로 알아듣게 돼요.
+        </p>
+
+        <h3>음감 훈련을 하면 무엇이 좋아질까요?</h3>
+        <ul class="article-steps-list">
+          <li><strong>멜로디와 노래를 더 빨리 따요:</strong> 음을 하나하나 어림짐작하지 않아도 도약(<em>“완전5도 위로 갔네!”</em>)과 자주 나오는 코드 진행(<em>“I–V–vi–IV다!”</em>)을 바로 알아들어요.</li>
+          <li><strong>더 자유롭게 연주하고, 즉흥 연주하고, 곡을 써요:</strong> 버금딸림화음, 이끎음, 당김음이 어떤 느낌인지 알면 잼을 할 때도, 곡을 쓸 때도, DAW에서 작업할 때도 다음에 어울리는 소리를 자신 있게 찾아요.</li>
+          <li><strong>더 정확하게 노래하고 더 안정감 있게 합주해요:</strong> 음이 정말 맞는지, 두 성부가 어떻게 섞이는지, 밴드에서 함께 느끼는 박이 어디인지 귀가 더 빨리 알아차려요.</li>
+          <li><strong>음표와 코드 기호를 마음속으로 들어요:</strong> 코드 악보나 멜로디가 더는 소리 없는 글자가 아니에요. 읽으면서 곧 무슨 일이 일어날지 마음속으로 함께 들려요.</li>
+        </ul>
+
+        <h3>이 훈련은 누구에게 맞을까요?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>처음 시작하는 사람과 궁금한 사람 (약 8세부터)</h5>
+            <p>오래 레슨을 받지 않았어도, 악보를 잘 읽지 못해도 괜찮아요. 듣고 견주고 놀라면서 놀이처럼 배우고, 처음부터 소리를 진짜로 이해하게 돼요.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>악기를 연주하거나 노래하는 사람</h5>
+            <p>기타, 피아노, 관악기를 연주하거나 노래하면서 악보에 덜 기대고 싶고, 밴드나 합창에서 화성의 흐름을 바로 느끼고 싶다면 딱 맞아요.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>송라이터, 비트메이커, 프로듀서</h5>
+            <p>DAW에서 작업할 때 훈련된 귀는 코드 진행, 베이스 라인, 그루브, 그리고 킥·스네어·퍼커션의 주파수 역할을 알아듣는 데 도움이 돼요.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>실력을 더 높이려는 사람과 시험을 준비하는 사람</h5>
+            <p>트라이톤 대리, 모든 반음계 음정, 시창에서 조를 자유롭게 바꾸는 단계까지 있어서 어려운 내용도 골라서 연습할 수 있어요.</p>
+          </div>
+        </div>
+
+        <h3>가장 큰 오해: ‘절대음감’이 있어야 할까요?</h3>
+        <p>
+          <strong>아니에요!</strong> 비교할 소리 없이 음 하나만 듣고 이름을 말하는 절대음감은 아주 적은 사람만 가지고 있어요. 그리고 평소 음악을 하는 데는 거의 필요 없어요. 음악은 거의 모두 <strong>상대음감(기능으로 듣기)</strong>으로 살아 움직여요. 음과 화음이 <em>서로</em> 어떤 관계인가 하는 거예요.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>바로 확인: 귀는 저절로 관계를 알아들어요</h4>
+          <p>다장조든 바장조든 똑같아요. 앞뒤 흐름이 들리는 순간 귀는 딸림화음(<strong>V</strong>)의 긴장과 으뜸화음(<strong>I</strong>)으로 돌아오는 편안함을 느껴요:</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ 기본 화음 진행 (I – IV – V7 – I) 듣기</button>
+        </div>
+
+        <h3>이렇게 하면 느는 게 느껴져요 (10분 규칙)</h3>
+        <ul class="article-steps-list">
+          <li><strong>가끔 길게보다 짧게 자주:</strong> 일주일에 나흘, 5분에서 10분씩 하는 쪽이 일요일에 두 시간 몰아서 하는 것보다 훨씬 나아요.</li>
+          <li><strong>적극적으로 함께하기:</strong> 찾는 음을 작게 흥얼거리고, 발로 박을 두드리고, 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>를 견주어 들어 보세요.</li>
+          <li><strong>부담 대신 호기심:</strong> 틀려도 맞힌 것만큼 뇌가 훈련돼요. 바로 견주어 들어야 귀가 작은 차이를 배워요.</li>
         </ul>
       </div>
     `

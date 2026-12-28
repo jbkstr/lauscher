@@ -1987,5 +1987,107 @@ registerRenderers("circleOfFifthsTheory", {
       </div>
     </details>
   `;
+},
+  ko: function renderCircleOfFifthsTheoryHTML_KO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. 기본 생각</span>
+        <span class="k-ratio-chip">3:2 • 12개의 조</span>
+      </div>
+      <h4>5도권이란? 왜 원이 될까요?</h4>
+      <p>
+        옥타브(<code>2:1</code>) 다음으로 음을 가장 세게 묶어 주는 것이 <strong>완전5도 (3:2)</strong>예요. <strong>C</strong>에서 5도씩 올라가면(<code>C → G → D → A → E → B → F♯…</code>) 한 걸음마다 음계의 음 하나만 올라가고, 그 음이 새 조의 이끎음이 돼요. 곧 시계 방향으로 <strong>♯이 하나씩</strong> 늘어요. 반대로 5도씩 내려가면(<strong>4도</strong>씩 올라가는 것과 같아요: <code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code>) 긴장이 조금씩 풀리고, 한 걸음마다 <strong>♭이 하나씩</strong> 늘어요.
+      </p>
+      <p>
+        어느 쪽으로든 여섯 걸음 가면 ♯ 쪽과 ♭ 쪽이 <strong>6시 자리 (F♯ / G♭)</strong>에서 만나요. 평균율에서는 ♯ 6개와 ♭ 6개가 똑같은 건반이에요. 5도를 열두 번 가면 C로 돌아와요(<strong>딴이름한소리</strong>). 음계 12개를 따로따로 외우는 대신 나침반 하나가 생겨요!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>시계 방향 (♯이 하나씩 늘어요) • 5도 위로</h5>
+          <p><code>C → G → D → A → E → B → F♯</code><br>한 걸음마다 밝아져요. ♯이 붙는 순서: <code>F♯ – C♯ – G♯ – D♯ – A♯ – E♯</code> (외우기: <em>파·도·솔·레·라·미·시</em>).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>시계 반대 방향 (♭이 하나씩 늘어요) • 4도 위로</h5>
+          <p><code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code><br>따뜻하고 차분한 색이 돼요. ♭이 붙는 순서는 그 반대: <code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code> (<em>시·미·라·레·솔·도·파</em>).</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. 읽는 방법</span>
+            <span class="k-ratio-chip">시계처럼</span>
+          </div>
+          <h4>20초 만에 아는 5도권 읽기와 쓰기</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>바깥쪽 원은 장조, 안쪽 원은 나란한단조:</strong> 칸마다 장조 바로 안쪽에 <strong>나란한단조</strong>가 있어요(<code>C / Am</code>, <code>G / Em</code>, <code>D / Bm</code>…). 둘은 <em>똑같은 일곱 음과 조표</em>를 쓰고, 단조는 반음 세 개 아래(제6음, <em>라</em>)가 중심일 뿐이에요.</li>
+          <li><strong>♯이 있는 조를 1초 만에 맞히는 요령:</strong> 조표의 <em>마지막 ♯</em>을 보고 <strong>반음 하나</strong> 올라가요. 그것이 장조의 으뜸음이에요! (예: ♯이 2개, <code>F♯, C♯</code>이면 <code>C♯</code>의 반음 위인 <strong>라장조 (D)</strong>)</li>
+          <li><strong>♭이 있는 조를 1초 만에 맞히는 요령:</strong> 조표의 <em>끝에서 두 번째 ♭</em>이 바로 장조의 으뜸음이에요! (예: ♭이 3개, <code>B♭, E♭, A♭</code>이면 끝에서 두 번째인 <strong>내림마장조 (E♭)</strong>. <code>♭ 1개 = 바장조 (F)</code>만 외워 두세요)</li>
+          <li><strong>왼쪽, 가운데, 오른쪽을 지도처럼 읽기:</strong> 고른 칸이 <code>I</code>(집)예요. 왼쪽 옆은 언제나 <strong>버금딸림 (IV)</strong>, 오른쪽 옆은 언제나 <strong>딸림 (V)</strong>이에요!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. 왜 힘이 될까요?</span>
+            <span class="k-ratio-chip">음악에서의 실제 효과</span>
+          </div>
+          <h4>5도권을 알면 무엇이 좋아질까요?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. 작곡과 잼을 위한 코드 지도</strong> 위 그림에서 빛나는 세 칸을 보세요. 으뜸음과 바로 양옆만으로 그 조의 <strong>주요 코드 6개 모두</strong>(바깥쪽 <code>IV – I – V</code>, 안쪽 <code>ii – vi – iii</code>)가 모여요! 팝, 록, 포크의 수많은 히트곡이 이 한 조각만으로 만들어졌어요.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. 쉬운 조옮김과 카포 계산</strong> 노래하기에 너무 높은가요? 세 칸 묶음을 원을 따라 시계 방향이나 반대 방향으로 옮기세요. 관계는 그대로예요(다장조의 <code>I–V–vi–IV</code>는 <code>G–D–Em–C</code>나 <code>F–C–Dm–B♭</code>이 돼요).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. 자연스러운 조바꿈</strong> 바로 옆의 조끼리는 <strong>음이 하나만</strong> 달라요(일곱 음 가운데 여섯이 같아요!). 그래서 브리지로 가는 조바꿈이 매끄럽게 들려요. 원의 반대쪽(여섯 걸음, 트라이톤 거리)으로 뛰면 거의 모든 음이 바뀌어 영화처럼 강렬해요.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. 듣기와 악보 읽기가 빨라져요</strong> 재즈와 팝의 유명한 진행(<code>iii – vi – ii – V – I</code>)은 원 위를 한 칸씩 <em>시계 반대 방향</em>으로 걸어요! 귀가 짐작하지 않고 코드의 근음을 그림으로 미리 내다보게 돼요.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. 연습 방법</span>
+            <span class="k-ratio-chip">연주하고 듣기</span>
+          </div>
+          <h4>5도권으로 하는 효과 좋은 연습 4가지</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>‘C와 G만’ 하는 버릇 깨기:</strong> 새 프레이즈, 음계, 화음 진행을 하루에 한 걸음씩 시계 방향(<code>C → G → D → A</code>)으로, 또는 관악기에 어울리는 ♭ 조를 따라 반대 방향(<code>F → B♭ → E♭ → A♭</code>)으로 옮겨 보세요. 12일이면 건반이나 지판을 한 바퀴 돌아요.</li>
+          <li><strong>5도의 사슬 듣기 (<code>vi–ii–V–I</code>):</strong> 12시를 향해 돌아가요. 코드마다 작은 딸림화음처럼 다음 칸으로 끌려요! 아래 버튼으로 그 끌림을 다장조로 들어 보세요.</li>
+          <li><strong>옆 칸의 색 하나 빌리기 (부속딸림화음):</strong> 다장조에서 <code>G (V)</code> 앞에 힘을 더 주고 싶다면? 시계 방향으로 한 걸음 가서 <code>F♯</code>을 빌리세요. 마이너 <code>ii (Dm)</code>가 G를 똑바로 가리키는 밝은 <strong>D7 (V/V)</strong>로 바뀌어요!</li>
+          <li><strong>노래에서 따뜻한 끌림과 밝은 끌림 비교하기:</strong> 원을 왼쪽으로 가면(<code>I → IV → ♭VII</code>) 느긋하고 소울풀하게, 오른쪽으로 가면(<code>I → V → V/V</code>) 설레고 밝게 들려요.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ 5도권의 끌림 듣기 (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ 시계 방향의 고조 듣기 (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

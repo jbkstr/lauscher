@@ -451,6 +451,7 @@ const WARMUP_STEP_CATALOG = {
     vowelsNl: ["Oeoe…", "Oooo…", "Aaaa…", "Eeee…", "Ieie…"],
     vowelsEl: ["Ουουου…", "Οοοο…", "Αααα…", "Εεεε…", "Ιιιι…"],
     vowelsJa: ["ウー…", "オー…", "アー…", "エー…", "イー…"],
+    vowelsKo: ["우…", "오…", "아…", "에…", "이…"],
     vowelsNo: ["Oooo…", "Åååå…", "Aaaa…", "Eeee…", "Iiii…"],
     keyOffsets: [0, 2, 4, 5],
     cueChordBeats: 1.35,
@@ -1695,6 +1696,8 @@ function runCurrentWarmupRound() {
     const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
     const vowels = lang === "ja"
       ? step.vowelsJa
+      : lang === "ko"
+      ? step.vowelsKo
       : lang === "ar"
       ? (step.vowelsAr || step.vowelsEn)
       : lang === "ur"

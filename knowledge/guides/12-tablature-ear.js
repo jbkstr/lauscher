@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
-    ja: "仕組み • タブ譜"
+    ja: "仕組み • タブ譜",
+    ko: "안내 • 타브 악보"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     el: "Πώς λειτουργεί η «Ταμπλατούρα με το αυτί»",
     fi: "Näin ”Tabulatuuri korvakuulolta” toimii",
     pt: "Como funciona “Tablatura de ouvido”",
-    ja: "「耳で選ぶタブ譜」の仕組み"
+    ja: "「耳で選ぶタブ譜」の仕組み",
+    ko: "‘귀로 찾는 타브’는 이렇게 해요"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     el: "Ακούς μια σύντομη φράση και ελέγχεις ποια ταμπλατούρα ταιριάζει. Έτσι καταλαβαίνεις και πότε ένας αριθμός σε μια ταμπλατούρα από το διαδίκτυο είναι λάθος.",
     fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku.",
     pt: "Você ouve uma frase curta e verifica qual tablatura combina com ela. É assim também que se percebe quando um número em uma tablatura da internet está errado.",
-    ja: "短いフレーズを聴き、合うタブ譜を確かめます。インターネットのタブ譜の数字が間違っていることにも、気づけるようになります。"
+    ja: "短いフレーズを聴き、合うタブ譜を確かめます。インターネットのタブ譜の数字が間違っていることにも、気づけるようになります。",
+    ko: "짧은 프레이즈를 듣고 어느 타브가 맞는지 확인해요. 그러면 인터넷 타브에서도 틀린 숫자를 알아차릴 수 있어요."
   }),
   sections: html({
     de: `
@@ -578,6 +581,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>低い音を聴く</h4>
         <p>ここではヘッドホンがおすすめです。スマートフォンのスピーカーでは、低いベース音がほとんど聞こえません。</p>
+      </div>
+    `,
+    ko: `
+      <h3>한 번의 연습은 이렇게 진행돼요</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 듣기:</strong> <strong>재생</strong>을 누르세요. 타브 세 개가 모두 같은 자리에서 시작해요. <strong>첫 음</strong>은 첫 음만, <strong>프레이즈</strong>는 전부를 다시 들려줘요.</li>
+        <li><strong>2. 비교하기:</strong> 타브가 서로 다른 자리를 찾고, 바로 거기에 귀 기울이세요.</li>
+        <li><strong>3. 답하기:</strong> 맞는 타브를 누르세요. 그러면 프레이즈가 한 번 더 울리고 표시가 함께 움직여요. 누르면 바로 넘어가요.</li>
+        <li><strong>4. 틀렸을 때:</strong> 다른 숫자에 테두리가 생겨요. <strong>고른 답</strong>과 <strong>문제</strong>로 둘을 견주어 들어 보세요. 같은 프레이즈가 나중에 한 번 더 나와요.</li>
+      </ul>
+
+      <h3>네 가지 레벨</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1, 위로 아니면 아래로:</strong> 음 서너 개예요. 멜로디가 어디서 올라가고 내려가는지가 중요해요.</li>
+        <li><strong>레벨 2, 프렛까지 정확히:</strong> 음 다섯 개예요. 숫자 하나가 한두 프렛 빗나갔거나 두 음이 바뀌어 있어요.</li>
+        <li><strong>레벨 3, 리듬이 있는 리프:</strong> 조용한 예비 박 네 번과 한 마디예요. 기둥과 꼬리가 어느 음이 짧은지 보여 줘요.</li>
+        <li><strong>레벨 4, 틀린 곳 찾기:</strong> 이제 타브가 하나뿐이고 숫자 하나가 틀렸어요. 다르게 들리는 음을 찾으세요. 첫 음은 언제나 맞아요. 틀린 다음에는 <strong>타브대로</strong>와 <strong>연주대로</strong>를 비교해요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>너무 빠른가요?</h4>
+        <p>템포를 낮추세요. 함께 흥얼거리면 도움이 돼요. 음을 직접 부르면 다음 음이 더 높은지 낮은지 알아차리기 쉬워요.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>낮은 음을 잘 들으려면</h4>
+        <p>헤드폰을 쓰는 것이 가장 좋아요. 휴대폰 스피커에서는 낮은 베이스음이 작게만 나와요.</p>
       </div>
     `
   })

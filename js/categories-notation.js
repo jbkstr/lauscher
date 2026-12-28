@@ -83,7 +83,7 @@ function renderTabInstrumentSwitchHtml(mode = "") {
   const instrument = getTabInstrument();
   const hasChoice = !mode || TAB_INSTRUMENT_MODES.includes(mode);
   if (!hasChoice && instrument !== "bass") return "";
-  const choices = [["guitar", tr("Gitarre", "Guitar")], ["bass", tr("Bass", "Bass", { ja: "ベース" })]];
+  const choices = [["guitar", tr("Gitarre", "Guitar")], ["bass", tr("Bass", "Bass", { ja: "ベース", ko: "베이스" })]];
   return `
       <div class="notation-key-quick-group tab-instrument-group">
         ${hasChoice ? `<div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Instrument wählen", "Choose an instrument"))}">

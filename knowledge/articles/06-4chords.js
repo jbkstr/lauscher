@@ -24,7 +24,8 @@ registerArticle({
     el: "Το φαινόμενο των 4 συγχορδιών",
     fi: "Neljän soinnun ilmiö",
     pt: "O fenômeno dos 4 acordes",
-    ja: "4つのコードの不思議"
+    ja: "4つのコードの不思議",
+    ko: "네 코드 현상"
   }),
   subtitle: text({
     "de": "Warum hunderte Welthits mit denselben vier Stufen auskommen",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Γιατί εκατοντάδες επιτυχίες πατούν στις ίδιες ακριβώς τέσσερις συγχορδίες",
     fi: "Miksi sadat hitit rakentuvat täsmälleen samoista neljästä soinnusta",
     pt: "Por que centenas de sucessos se apoiam exatamente nos mesmos quatro acordes",
-    ja: "何百ものヒット曲が、まったく同じ4つのコードでできているわけ"
+    ja: "何百ものヒット曲が、まったく同じ4つのコードでできているわけ",
+    ko: "수많은 세계적 히트곡이 같은 네 코드로 충분한 까닭"
   }),
   tag: text({
     "de": "Kadenzen & Pop",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Πτώσεις και ποπ",
     fi: "Kadenssit ja pop",
     pt: "Cadências e pop",
-    ja: "カデンツとポップス"
+    ja: "カデンツとポップス",
+    ko: "코드 진행과 팝"
   }),
   render: articleBody(html({
     de: `
@@ -797,6 +800,45 @@ registerArticle({
             同じ4つのコードのまま、3つ目のコード（平行短調）からループを始める作り手も多くいます（<strong>vi – IV – I – V</strong>）。すると響きがすぐに暗く、物憂げに、劇的になります（リンキン・パークの<em>「ナム」</em>や、イーグル・アイ・チェリーの<em>「セイヴ・トゥナイト」</em>のように）。ちなみにJ-POPでは、IV – V – iii – vi（王道進行）もとてもよく使われます。
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ マイナーから始まるループと比べる（vi – IV – I – V）</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">팝 음악의 코드 진행</span>
+        <h2>네 코드만으로 어떻게 히트곡 1,000개가 나올까요?</h2>
+        <p class="article-lead">
+          비틀스(<em>Let It Be</em>)부터 토토(<em>Africa</em>), 아델(<em>Someone Like You</em>), 그린 데이와 테일러 스위프트까지, 똑같은 공식을 자꾸 만나요: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>공식을 바로 들어 보세요 (다장조: C – G – Am – F):</h4>
+          <p>마디마다 분위기가 어떻게 바뀌는지 귀 기울여 보세요:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 팝 코드 진행 (I – V – vi – IV) 재생</button>
+        </div>
+
+        <h3>네 마디에 담긴 심리</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>1마디 – 으뜸화음 (I):</strong> 모든 것이 안정되고 또렷하고 익숙하게 시작돼요. 집이 어디인지 바로 알 수 있어요.
+          </li>
+          <li>
+            <strong>2마디 – 딸림화음 (V):</strong> 공간이 넓어지고 처음으로 앞으로 나아가려는 힘이 생겨요.
+          </li>
+          <li>
+            <strong>3마디 – 버금가온화음 (vi):</strong> 여기서 마법이 일어나요! 으뜸화음으로 돌아가는 대신 <em>거짓종지</em>처럼 옆길로 빠져요. 갑자기 따뜻하고 살짝 애틋한 감정이 노래에 섞여요.
+          </li>
+          <li>
+            <strong>4마디 – 버금딸림화음 (IV):</strong> 네 번째 마디는 물음을 아직 다 풀지 않고, 숨을 들이쉰 채 열어 둬요. 그래서 1마디로 매끄럽게 되돌아가기에 딱 좋아요!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>시작하는 곳을 바꾸는 요령</h4>
+          <p>
+            많은 프로듀서가 똑같은 네 코드를 쓰면서 루프를 세 번째 코드, 곧 마이너 코드인 vi에서 시작해요(<strong>vi – IV – I – V</strong>). 그러면 같은 루프가 바로 더 극적이고 진지하게 들려요. 린킨 파크의 <em>Numb</em>나 이글아이 체리의 <em>Save Tonight</em>이 그래요:
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ 마이너로 시작하는 버전 (vi – IV – I – V) 비교하기</button>
         </div>
       </div>
     `

@@ -266,6 +266,138 @@
   unicode-range: U+65E5, U+672C, U+8A9E;
 }
 
+/* Koreanische Zeichen für Lauscher Sans (aus NanumSquareRound, SIL OFL 1.1, fonts/LauscherSansKR/OFL.txt, gebaut mit
+   scripts/build-korean-font.py). Lädt nur bei koreanischem Text. Gewichtsbereiche wie oben, ab 500 gilt der fette
+   Schnitt, weil die Vorlage keinen mittleren hat. Kursiv und Name-Dateien (한국어) wie bei Japanisch. */
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Regular.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Bold.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Regular.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Bold.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3130-318F, U+AC00-D7A3;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+D55C, U+AD6D, U+C5B4;
+}
+
 /* =====================================================
    ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
    Angepasster Fork von Ysabeau (wght=700, Versalziffern lnum, 1,08× optisch an

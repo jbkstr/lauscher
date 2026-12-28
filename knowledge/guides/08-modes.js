@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     el: "Οδηγός • Κλίμακες και τρόποι",
     fi: "Näin se toimii: Asteikot ja moodit",
     pt: "Como funciona • Escalas e modos",
-    ja: "仕組み • 音階とモード"
+    ja: "仕組み • 音階とモード",
+    ko: "안내 • 음계와 선법"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     el: "Πώς λειτουργεί η εξάσκηση στις κλίμακες και τους τρόπους",
     fi: "Näin asteikko- ja moodiharjoitus toimii",
     pt: "Como funciona o treino de escalas e modos",
-    ja: "音階とモードの練習の仕組み"
+    ja: "音階とモードの練習の仕組み",
+    ko: "음계와 선법 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     el: "Χωρίς ξερή αποστήθιση δακτυλισμών: ακούς κάθε τρόπο με ζωντανό μουσικό χρώμα, πάνω από μία θεμέλιο ή σε διαφορετικές τονικότητες, και αν θέλεις με ένα κρατημένο χαλί εγχόρδων από κάτω.",
     fi: "Älä pänttää otteita ulkoa: kuule jokainen moodi elävänä sointivärinä – saman perussävelen päällä tai eri sävellajeihin siirrettynä, halutessasi pitkän jousimaton kannattelemana.",
     pt: "Nada de decorar digitações a seco: ouça cada modo grego com sua cor musical viva, sobre uma tônica fixa ou em tonalidades variadas, com uma base de cordas contínua opcional por baixo.",
-    ja: "指板の形を丸暗記するのではなく、教会旋法の色合いを音で感じます。1つの主音の上でも、いろいろな調でも練習でき、必要ならストリングスの主音パッドを下に敷けます。"
+    ja: "指板の形を丸暗記するのではなく、教会旋法の色合いを音で感じます。1つの主音の上でも、いろいろな調でも練習でき、必要ならストリングスの主音パッドを下に敷けます。",
+    ko: "메마른 음정 표 대신 교회선법마다 진짜 색깔을 들어요. 같은 으뜸음 위에서 또는 으뜸음을 옮겨서 듣고, 원하면 으뜸음을 현악기 지속음으로 켤 수 있어요."
   }),
   sections: html({
     de: `
@@ -331,6 +334,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>主音パッド、基準の5度、聴き比べ</h4>
         <p>同じ主音で比べるのがコツです。<strong>同じ主音</strong>から始まるモード（<strong>Cイオニア</strong>と<strong>Cミクソリディア</strong>など）を聴き比べましょう。ステージの上の<strong>「主音パッド：オン／オフ」</strong>で、どの問題にも温かいストリングスの持続音を敷けます。<strong>「基準の5度」</strong>（または左のカード）はいつでもタップでき、間違えたときは<strong>自分の答え</strong>と<strong>正解</strong>で、同じ主音の上の両方のモードを聴き比べられます。<strong>ループ</strong>、<strong>聴くだけ</strong>、<strong>分野テスト</strong>もあります。</p>
+      </div>
+    `,
+    ko: `
+      <h3>연습 한눈에 보기</h3>
+      <ul class="article-steps-list">
+        <li><strong>선법과 음계 알아맞히기:</strong> 중립적인 <strong>기준 5도</strong>(으뜸음 + 5음, 3음 없음) 다음에 8음 음계가 위로 울려요. 레벨 1은 기본 선법 4개(<code>아이오니안, 에올리안, 도리안, 믹솔리디안</code>), 레벨 2는 <code>C</code>의 교회선법 7개, 레벨 3은 으뜸음을 바꿔 가며 7개 모두예요.</li>
+        <li><strong>특징음과 색깔:</strong> 기준 5도 다음에 짧은 가락이 특징음(<code>♯4</code> 리디안, <code>♭7</code> 믹솔리디안, <code>♮6</code> 도리안, <code>♭2</code> 프리지안, <strong>화성단음계</strong>의 이끎음 <code>♯7</code>)을 또렷이 보여 줘요. 레벨 1(장조 계열 선법), 레벨 2(단조 계열 선법), 레벨 3(7개 모두 + 화성단음계, 자유로운 으뜸음)으로 나뉘어요.</li>
+        <li><strong>선법 종지와 코드 루프:</strong> 두 마디짜리 코드 루프(예: <code>i – IV</code> 도리안, <code>I – ♭VII</code> 믹솔리디안, <code>I – II</code> 리디안, <code>i – ♭II</code> 프리지안)예요. 먼저 <code>C</code>의 기본 루프 4가지(레벨 1), 그다음 으뜸음을 옮긴 선법 루프 6가지 모두(레벨 2)가 나와요. 여기서 코드 루프는 두 코드가 번갈아 되풀이되는 것이에요. 그래서 선법의 색이 들려요.</li>
+        <li><strong>음계와 선법 연주하기:</strong> 화면에 나온 음계를 키보드나 화면 건반으로 한 음씩 위로 연주하세요. 장조와 단조 다음에 교회선법, 그다음 화성단음계와 가락단음계, 펜타토닉이 나와요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>으뜸음 지속음, 기준 5도 &amp; 비교</h4>
+        <p>처음에는 <strong>같은 으뜸음</strong>에서 선법을 견주어 보세요(예: <strong>C 아이오니안</strong>과 <strong>C 믹솔리디안</strong>). <strong>‘으뜸음 지속음: 켜짐/꺼짐’</strong> 버튼으로 문제마다 끊이지 않는 현악기 소리를 깔 수 있어요. <strong>‘기준 5도’</strong>(또는 왼쪽 카드)를 누르면 중립적인 5도 틀이 울려요. 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>로 두 선법을 같은 으뜸음 위에서 들을 수 있어요. <strong>반복 재생</strong>, <strong>듣기만</strong>, <strong>분야별 테스트</strong>도 있어요.</p>
       </div>
     `
   })

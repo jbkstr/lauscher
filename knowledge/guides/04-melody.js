@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     el: "Οδηγός • Μελωδίες",
     fi: "Näin se toimii: Melodiat",
     pt: "Como funciona • Melodias",
-    ja: "仕組み • メロディ"
+    ja: "仕組み • メロディ",
+    ko: "안내 • 멜로디"
   }),
   title: text({
     "de": "So funktioniert das Melodie-Training",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     el: "Πώς λειτουργεί η εξάσκηση στις μελωδίες",
     fi: "Näin melodiaharjoitus toimii",
     pt: "Como funciona o treino de melodias",
-    ja: "メロディの練習の仕組み"
+    ja: "メロディの練習の仕組み",
+    ko: "멜로디 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     el: "Συνδύασε το αυτί του σολφέζ με αληθινές μουσικές φράσεις, κατευθείαν στο πεντάγραμμο: μετά από μια σύντομη πτώση και ένα μέτρο προμέτρημα ακούς μια φράση και τη λύνεις νότα νότα. Σε άλλες ασκήσεις συγκρίνεις φράσεις, ακολουθείς μία φωνή και τραγουδάς.",
     fi: "Yhdistät solmisaatiokorvasi oikeisiin musiikillisiin fraaseihin suoraan viiden viivan nuottiviivastolla: lyhyen kadenssin ja yhden tahdin sisäänlaskun jälkeen kuulet fraasin ja ratkaiset sen sävel kerrallaan. Muissa harjoituksissa vertaat fraaseja, seuraat yksittäisiä stemmoja ja laulat.",
     pt: "Junte o ouvido de solfejo com frases musicais de verdade, direto na pauta de 5 linhas: depois de uma cadência curta e um compasso de contagem, você ouve uma frase e a resolve nota por nota. Outros exercícios são para comparar frases, seguir uma voz e cantar.",
-    ja: "階名を聴き取る耳を、本物のフレーズと五線に結びつけます。短いカデンツと1小節のカウントのあとにフレーズが流れ、1音ずつ解いていきます。ほかの練習では、フレーズを比べたり、1つの声部を追ったり、歌ったりします。"
+    ja: "階名を聴き取る耳を、本物のフレーズと五線に結びつけます。短いカデンツと1小節のカウントのあとにフレーズが流れ、1音ずつ解いていきます。ほかの練習では、フレーズを比べたり、1つの声部を追ったり、歌ったりします。",
+    ko: "계이름을 듣는 귀와 진짜 박자 감각을 오선 위에서 하나로 이어요. 짧은 화음 진행과 예비 박 한 마디 다음에 프레이즈가 들리고, 한 음씩 풀어 가요. 비교하기, 한 성부 골라 듣기, 노래하기 연습도 있어요."
   }),
   sections: html({
     de: `
@@ -692,6 +695,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>ジャズのフレーズ：</strong>短いジャズの動機を、聴き分け、続きを補い、最後はスウィングを書き取ります。</li>
         <li><strong>声部を歌って返す：</strong>いくつかの声部を聴き、指定された声部だけを歌います。確かめるのは音の順番と高さだけです。</li>
         <li><strong>メロディを歌う：</strong>Lauscherが鳴らす短いメロディを、歌って返します。マイクが1音ずつ確かめます。</li>
+      </ul>
+    `,
+    ko: `
+      <h3>귀로 멜로디 풀기</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 화음 진행, 예비 박, 진짜 오선:</strong> 기준이 되는 화음 진행(<code>I – vi – IV – V</code>)이 귀를 조성에 맞춰 줘요. 예비 박 한 마디 다음에 짧은 프레이즈가 울리고, 오선에 음표로 나타나요.</li>
+        <li><strong>2. 고를 수 있는 멜로디 유형:</strong> 선택 화면에서 골라요. <strong>리듬 있는 멜로디</strong>는 음길이가 벌써 오선에 적혀 있어서 음높이에 집중해요. <strong>종합 받아쓰기</strong>는 건반에서 음높이를, 그 아래에서 음길이 <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code>를 아무 순서로나 <em>함께</em> 풀어요. <strong>고르게 (기초)</strong>는 차분한 2분음표로 시작해요.</li>
+        <li><strong>3. 악보에서 한 음씩 풀기:</strong> 음을 맞히면 음표 바로 아래에 계이름(또는 음도 숫자 <code>1–7</code>)이 나타나고, 다음 물음표로 넘어가요.</li>
+        <li><strong>4. 다시 듣기와 음 누르기:</strong> <strong>▶ 재생</strong>을 누르면 진도를 잃지 않고 프레이즈 전체를 다시 들어요. <strong>음 다시 듣기</strong>(또는 벌써 푼 음표나 지금 음표 누르기)는 짧은 예비 박과 함께 그 음만 들려줘요.</li>
+      </ul>
+
+      <h3>레벨, 조 &amp; 조절</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1 – 도~파:</strong> 음계 아래쪽 절반의 짧은 프레이즈(<code>도, 레, 미, 파</code>).</li>
+        <li><strong>레벨 2 – 솔~도:</strong> 옥타브까지 위쪽 절반의 짧은 프레이즈(<code>솔, 라, 시, 도</code>).</li>
+        <li><strong>레벨 3 – 음계 전체:</strong> 계이름 일곱 개 모두(<code>도</code>~<code>도</code>).</li>
+        <li><strong>레벨 4 – 화성단음계:</strong> 이끎음을 올린 단조의 음계(<code>솔♯</code>).</li>
+        <li><strong>레벨 5 &amp; 6 – 긴 프레이즈:</strong> 음이 더 많고 화음을 따라 뛰어요. 먼저 장조, 그다음 화성단음계예요.</li>
+        <li><strong>조와 음역:</strong> 레벨 목록 위에서 <strong>다장조 / 다단조</strong>나 <strong>무작위 조성</strong>, <strong>1옥타브</strong>나 <strong>여러 옥타브</strong>를 골라요. 진도는 조합마다 따로 쌓여요. 레벨마다 ‘함께 연습한 것’에 벌써 해 본 다른 조합이 나와요.</li>
+        <li><strong>도움 기능:</strong> 위쪽에서 <strong>조</strong>, <strong>박 소리: 켜짐/꺼짐</strong>, <strong>템포(BPM)</strong>를 조절해요. 아래쪽에는 <strong>으뜸음</strong>, <strong>자동으로 다음</strong>(왼쪽), <strong>듣기만</strong>, <strong>분야별 테스트</strong>가 있어요.</li>
+      </ul>
+
+      <h3>멜로디를 비교하고 설명하기</h3>
+      <p><strong>틀린 음 찾기:</strong> A와 B를 견주어 들으세요. 레벨 3에서는 두 박이 한 마디예요. 레벨 5에서는 한 번만 들려줘요. 왼쪽부터 음표를 세어 틀린 음을 찾으세요.</p>
+      <p><strong>음악의 특징:</strong> 프레이즈가 커지나요, 여려지나요? 아티큘레이션은 음 사이의 틈에, 빠르기는 음이 시작되는 간격에 귀 기울여 보세요. 끝 음 위의 3도가 장조와 단조를 구별하게 도와줘요.</p>
+
+      <h3>여러 성부, 재즈, 노래하기</h3>
+      <ul class="article-steps-list">
+        <li><strong>성부 찾아 듣기:</strong> 여러 성부가 함께 울려요. 문제에 나온 성부의 악보를 고르세요.</li>
+        <li><strong>듣기 질문 두 가지:</strong> 프레이즈를 듣고, 두 질문에 모두 답한 다음 확인하세요.</li>
+        <li><strong>재즈 프레이즈:</strong> 짧은 재즈 동기를 알아듣기부터 채우기, 스윙 받아쓰기까지 해요.</li>
+        <li><strong>한 성부 따라 부르기:</strong> 여러 성부를 듣고, 문제에 나온 성부만 불러요. 음의 순서만 채점해요.</li>
+        <li><strong>멜로디 맞혀 부르기:</strong> Lauscher가 짧은 멜로디를 들려주면 따라 불러요. 마이크로 음마다 결과를 알려 줘요.</li>
       </ul>
     `
   })

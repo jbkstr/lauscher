@@ -24,7 +24,8 @@ registerArticle({
     el: "Άκου διαδοχές της τζαζ",
     fi: "Jazzin sointukulkujen kuuleminen",
     pt: "Ouvir progressões de jazz",
-    ja: "ジャズのコード進行を聴く"
+    ja: "ジャズのコード進行を聴く",
+    ko: "재즈 코드 연결 듣기"
   }),
   subtitle: text({
     "de": "Vom ii–V–I zum Turnaround und zur Tritonussubstitution",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Από το ii–V–I ως τα turnaround και την αντικατάσταση τριτόνου",
     fi: "Kulusta ii–V–I turnaroundeihin ja tritonuskorvaukseen",
     pt: "Do ii–V–I ao turnaround e à substituição tritonal",
-    ja: "ii–V–Iから、ターンアラウンドと裏コードまで"
+    ja: "ii–V–Iから、ターンアラウンドと裏コードまで",
+    ko: "ii–V–I에서 턴어라운드와 트라이톤 대리까지"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Αρμονία της τζαζ",
     fi: "Jazzharmonia",
     pt: "Harmonia do jazz",
-    ja: "ジャズの和声"
+    ja: "ジャズの和声",
+    ko: "재즈 화성"
   }),
   render: articleBody(html({
     de: `
@@ -485,6 +488,28 @@ registerArticle({
         <h3>裏コード</h3>
         <p>G7をD♭7（♭II7）に置き換えます（裏コード）。根音のGとD♭は、トライトーンの関係です。G7の2つのガイドトーン、BとFは、そのまま鳴ります。D♭7では、BをC♭と書きます。3度と7度の役割が入れ替わるのです。バスは、DからD♭を通ってCへ、半音ずつ2回下がります。</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    ko: `
+      <div class="article-body">
+        <h2>C 메이저로 가는 두 가지 길</h2>
+        <p class="article-lead">베이스를 들어 보세요. D에서 시작하나요, F에서 시작하나요? 두 진행 모두 G7을 지나 으뜸화음 Cmaj7로 돌아가요. 여기서는 진행이 바로 나와요. 연습에서는 기준이 되도록 으뜸화음이 먼저 울려요.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7은 2도 화음이에요. ii7–V7–Imaj7 연결을 짧게 ii–V–I(투-파이브-원)라고 해요. Dm7의 F는 G7에서도 그대로 남아 있다가 반음 내려가 E가 돼요. 두 번째 예에서는 베이스가 4도에서 시작해요.</p>
+        </div>
+        <h3>단조에서는</h3>
+        <p>이번에는 D 위에서 F, A♭, C가 들려요. 감5도 A♭이 Dm7을 하프 디미니쉬드 코드(iiø7)로 만들어요. Fm7(iv7)과 견주어 보세요. G7은 여기서 단순한 C 마이너 3화음으로 풀려요.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>턴어라운드는 처음으로 되돌려 줘요</h3>
+        <p>진행을 두 번 이어서 들어 보세요. G7에서 열린 끝이 다시 Cmaj7로 끌어당겨요. 두 번째 예에서는 Am7의 3음이 C에서 C♯으로 올라가요. 그래서 vi7이 부속딸림화음 A7(VI7)로 바뀌고, Dm7로 밀고 가요.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>트라이톤 대리</h3>
+        <p>G7을 D♭7(♭II7)로 바꿔 보세요. 근음 G와 D♭은 트라이톤만큼 떨어져 있어요. G7에서 긴장을 만드는 두 음 B와 F는 소리에 그대로 남아요. D♭7에서는 B를 C♭이라고 적어요. 3음과 7음이 서로 역할을 바꿔요. 베이스는 D에서 D♭을 거쳐 C까지 반음 두 걸음으로 내려가요.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`
   }))

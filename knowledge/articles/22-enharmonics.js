@@ -24,7 +24,8 @@ registerArticle({
     el: "Εναρμόνιες νότες: είναι η φα♯ ίδια με τη σολ♭;",
     fi: "Enharmonia: onko Fis sama kuin Ges?",
     pt: "Enarmonia: Fá♯ é igual a Sol♭?",
-    ja: "異名同音：F♯とG♭は同じ音？"
+    ja: "異名同音：F♯とG♭は同じ音？",
+    ko: "딴이름한소리: F♯과 G♭은 같은 음일까요?"
   }),
   subtitle: text({
     "de": "Eine Taste, zwei Namen: warum die Schreibweise verrät, wohin ein Ton will",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Ένα πλήκτρο, δύο ονόματα: γιατί η γραφή δείχνει πού θέλει να πάει μια νότα",
     fi: "Yksi kosketin, kaksi nimeä: miksi kirjoitusasu kertoo, minne sävel haluaa",
     pt: "Uma tecla, dois nomes: por que a escrita mostra para onde a nota quer ir",
-    ja: "1つの鍵盤、2つの名前。書き方で、音の行き先がわかる"
+    ja: "1つの鍵盤、2つの名前。書き方で、音の行き先がわかる",
+    ko: "건반은 하나, 이름은 둘. 적는 방법이 음이 가려는 곳을 알려 주는 까닭"
   }),
   tag: text({
     "de": "Harmonie & Notation",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Αρμονία και σημειογραφία",
     fi: "Harmonia ja nuottikirjoitus",
     pt: "Harmonia e notação",
-    ja: "和声と記譜"
+    ja: "和声と記譜",
+    ko: "화성과 기보"
   }),
   render: articleBody(html({
     de: `
@@ -1966,6 +1969,106 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="notation">五線の上の臨時記号を見る →</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">화성과 기보</span>
+        <h2>건반은 하나, 이름은 둘</h2>
+        <p class="article-lead">
+          피아노에서 F와 G 사이에는 검은건반이 딱 하나 있어요. 어떤 때는 F♯, 어떤 때는 G♭이라고 불러요. 소리는 같은데 다르게 적는 음을 <strong>딴이름한소리(이명동음)</strong>라고 해요. 한 이름을 다른 이름으로 바꿔 적는 것을 <strong>딴이름한소리 바꾸기</strong>라고 해요.
+        </p>
+
+        <h3>건반 하나를 나눠 쓰는 음</h3>
+        <ul class="article-steps-list">
+          <li><strong>검은건반:</strong> C♯ = D♭, D♯ = E♭, F♯ = G♭, G♯ = A♭, A♯ = B♭.</li>
+          <li><strong>흰건반:</strong> E♯ = F, F♭ = E, B♯ = C, C♭ = B. 흰건반의 음에도 올림표나 내림표가 붙을 수 있어요.</li>
+          <li><strong>겹올림표와 겹내림표:</strong> F𝄪(겹올림 바) = G, B𝄫(겹내림 나) = A.</li>
+        </ul>
+
+        <h3>이름 하나로는 왜 부족할까요?</h3>
+        <p>
+          장음계와 단음계는 알파벳 일곱 개를 꼭 한 번씩 써요. 그래서 라장조는 D – E – <strong>F♯</strong> – G – A – B – C♯이에요. G♭으로 적으면 음계에 서로 다른 G가 두 개 있고 F는 하나도 없게 돼요. 내림라장조에서는 거꾸로예요. D♭ – E♭ – F – <strong>G♭</strong> – A♭ – B♭ – C. 여기서는 F♯이 질서를 깨뜨려요.
+        </p>
+        <p>
+          화음도 마찬가지예요. 3화음은 3도를 쌓아서, 곧 알파벳을 하나씩 건너뛰어 만들어요. C 마이너는 C – E♭ – G로 적어요. C – D♯ – G는 피아노에서 똑같이 들리지만 더는 3화음처럼 보이지 않아요.
+        </p>
+
+        <h3>적는 방법이 방향을 알려 줘요</h3>
+        <p>
+          ♯은 흔히 위를, ♭은 흔히 아래를 가리켜요. G♯은 A로, A♭은 G로 가려고 해요. 먼저 이 건반만 듣고, 그다음 두 가지 흐름 속에서 들어 보세요.
+        </p>
+        <div class="article-highlight-box">
+          <h4>듣기 체크: G♯일까요, A♭일까요?</h4>
+          <p>가운데 화음에는 두 번 다 같은 건반이 들어 있어요. 가단조에서는 E7의 3음이고, 이끎음으로서 A로 올라가요. 다장조에서는 F 마이너 코드의 3음이고 G로 내려가요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ 음만</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ G♯으로: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ A♭으로: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          음정의 이름도 달라져요. F – A♭은 <strong>단3도</strong>, F – G♯은 <strong>증2도</strong>예요. 둘 다 반음 세 개예요. 귀는 앞뒤 흐름으로 정하고, 악보는 그 결정을 적어 둬요.
+        </p>
+
+        <h3>트라이톤 하나, 목적지 둘</h3>
+        <p>
+          트라이톤에서는 더 재미있어요. 건반 B와 F는 G7 안에 있고, C♭과 F로 적으면 D♭7 안에도 있어요. 두 코드는 긴장이 가장 큰 알맹이를 나눠 가졌는데, 전혀 다른 조로 풀려요.
+        </p>
+        <div class="article-highlight-box">
+          <h4>듣기 체크: 같은 긴장, 두 가지 해결</h4>
+          <p>B – F는 감5도이고 C – E로 오므라들어요. C♭ – F는 증4도이고 B♭ – G♭으로 벌어져요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ 트라이톤만</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭7 → G♭</button>
+          </div>
+        </div>
+        <p>
+          작곡가는 이런 두 가지 뜻을 이용해 뜻밖에 먼 조로 옮겨 가요. 이것을 <strong>딴이름한소리 조바꿈</strong>이라고 해요. 재즈에서는 G7을 바로 D♭7로 바꾸기도 해요. <strong>트라이톤 대리</strong>예요.
+        </p>
+
+        <h3>조에도 똑같이 들리는 짝이 있어요</h3>
+        <p>
+          올림바장조(♯ 6개)와 내림사장조(♭ 6개)는 같은 건반을 쓰고 5도권의 맨 아래에서 만나요. 다른 짝은 대개 조표가 적은 쪽을 써요. 올림다장조(♯ 7개) 대신 내림라장조(♭ 5개), 내림다장조(♭ 7개) 대신 나장조(♯ 5개)예요.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">5도권으로 가기 →</button>
+        </div>
+
+        <h3>정말 언제나 똑같이 들릴까요?</h3>
+        <p>
+          피아노와 키보드에서는 그래요. 평균율이 모든 반음을 똑같은 크기로 만들기 때문이에요. 순정률에서는 달라요. C에서 순정 장3도 두 개를 위로 쌓으면 G♯에 닿아요. A♭은 위쪽 C에서 순정 장3도 아래에 있고 약 41센트 더 높아요. 거의 반음의 절반이에요.
+        </p>
+        <div class="article-highlight-box">
+          <h4>듣기 체크: 순정 G♯과 순정 A♭</h4>
+          <p>먼저 한 음씩 견주어 보세요. 함께 울리면 또렷하게 부딪쳐요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ 순정 G♯</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ 순정 A♭</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ 둘 다 함께</button>
+          </div>
+        </div>
+        <p>
+          그래서 르네상스와 바로크 시대의 몇몇 오르간과 하프시코드에는 둘로 나뉜 검은건반이 있었어요. 노래하거나 현악기를 연주하는 사람은 오늘날에도 앞뒤 흐름에 맞춰 음높이를 조절해요. 멜로디에서는 G♯ 같은 이끎음이 목표 음에 더 가까이 붙어서 A♭보다 높아질 때도 많아요.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">조율에 관한 글로 가기 →</button>
+        </div>
+
+        <h3>맞는 표기 찾는 방법</h3>
+        <ul class="article-steps-list">
+          <li><strong>조성 확인하기:</strong> 음계에 있는 음이면 그 조의 조표를 따라요.</li>
+          <li><strong>화음 확인하기:</strong> 3화음과 7화음은 3도로 쌓이도록 적어요.</li>
+          <li><strong>방향 확인하기:</strong> 반음계로 지나갈 때는 올라가면 대개 ♯(F – F♯ – G), 내려가면 대개 ♭(G – G♭ – F)으로 적어요.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">오선 위의 임시표 보기 →</button>
         </div>
       </div>
     `

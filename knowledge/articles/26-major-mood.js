@@ -24,7 +24,8 @@ registerArticle({
     "el": "Γιατί η μείζονα ακούγεται κάποιες φορές λυπητερή;",
     fi: "Miksi duuri voi kuulostaa surulliselta?",
     pt: "Por que uma música em maior pode soar triste?",
-    ja: "長調なのに、なぜ悲しく聞こえる？"
+    ja: "長調なのに、なぜ悲しく聞こえる？",
+    ko: "장조는 왜 가끔 슬프게 들릴까요?"
   }),
   subtitle: text({
     "de": "Vier Akkorde, drei Fassungen. Was machen Tempo und Melodie mit der Stimmung?",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Τέσσερις συγχορδίες, τρεις εκδοχές. Πώς αλλάζουν το τέμπο και η μελωδία τη διάθεση;",
     fi: "Neljä sointua, kolme versiota. Miten tempo ja melodia muuttavat tunnelmaa?",
     pt: "Quatro acordes, três versões. Como andamento e melodia mudam o clima?",
-    ja: "4つのコード、3つのバージョン。テンポとメロディで気分はどう変わる？"
+    ja: "4つのコード、3つのバージョン。テンポとメロディで気分はどう変わる？",
+    ko: "네 코드, 세 가지 버전. 빠르기와 멜로디는 분위기를 어떻게 바꿀까요?"
   }),
   tag: text({
     "de": "Dur & Gefühl",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Μείζονα και συναίσθημα",
     fi: "Duuri ja tunne",
     pt: "Maior e emoção",
-    ja: "長調と気分"
+    ja: "長調と気分",
+    ko: "장조와 감정"
   }),
   render: articleBody(html({
     de: `
@@ -732,6 +735,41 @@ registerArticle({
         <h3>もう一度、駅で</h3>
         <p>Cをもう一度鳴らして、待っていた人がやっと電車から降りてくるところを思い浮かべてください。次に、電車が出ていくところを思い浮かべながら、同じバージョンを聴きます。違って感じますか？ 頭の中の物語も、感じ方を変えます。</p>
         <p><strong>次に曲を聴くときは、</strong>まず気分を言葉にしてみましょう。それからテンポに耳をすませ、メロディをいっしょに歌います。最後のコードがメジャーかマイナーかを確かめるのは、そのあとです。そうすれば、別れの歌が長調でも、2つの問いを分けて考えられます。</p>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">듣기 실험</span>
+        <h2>만남일까요, 헤어짐일까요?</h2>
+        <p class="article-lead">기차역 승강장에서 두 사람이 손을 흔들어요. 기차가 막 들어오는 걸까요, 떠나는 걸까요? 두 버전을 들어 보세요. 어느 쪽이 어느 장면에 어울리나요?</p>
+
+        <div class="article-highlight-box">
+          <h3>두 번째에는 무엇이 달라지나요?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · 빠르게</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · 느리게</button>
+          </div>
+        </div>
+
+        <p>두 버전 모두 <strong>C 메이저, F 메이저, G 메이저, 다시 C 메이저</strong> 코드예요. 가장 높은 음도 똑같이 올라가요. 하지만 B에서는 다음 코드가 올 때까지 두 배 반이나 걸려요. 가장 높은 음을 함께 불러 보세요. 세 번째 코드에서 마지막 음을 얼마나 오래 기다리는지 느껴지나요?</p>
+
+        <h3>‘장조’라는 말은 무엇을 알려 줄까요?</h3>
+        <p>C, E, G를 함께 연주하면 C 장3화음이 들려요. E는 C보다 장3도 위에 있어요. 그래서 장조의 소리인 것을 알 수 있어요. 음악이 기쁜지 차분한지 애틋한지는 <strong>음이 어떻게 움직이는지</strong>에도 달려 있어요.</p>
+
+        <div class="article-highlight-box">
+          <h3>이제 가장 높은 음을 따라가 보세요</h3>
+          <p>B와 C를 견주어 보세요. 둘 다 똑같이 느려요. 먼저 한 선을, 그다음 다른 선을 흥얼거려 보세요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · 위로</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · 아래로</button>
+          </div>
+        </div>
+
+        <p>B에서는 맨 위 성부가 한 걸음씩 으뜸음으로 올라가요<strong>(G – A – B – C)</strong>. C에서는 내려가요<strong>(C – A – G – E)</strong>. 나머지 성부는 모두 그대로예요. 내려가는 선은 한숨처럼 들릴 수 있어요. 어쩌면 안도감이 들릴지도 몰라요.</p>
+        <p>목소리로 해 보세요. “또 봐요”를 두 번 말하는데, 한 번은 빠르고 끝을 올려서, 한 번은 느리고 끝을 내려서 말해요. 두 번째에는 벌써 헤어지는 느낌이 조금 묻어날지도 몰라요. 이렇게 익숙한 움직임을 멜로디에서도 들을 수 있어요.</p>
+        <h3>다시 승강장으로</h3>
+        <p>C를 한 번 더 재생하고, 누군가 드디어 기차에서 내리는 모습을 떠올려 보세요. 그다음 같은 버전을 떠나는 기차의 모습과 함께 들어 보세요. 느낌이 달라지나요? 머릿속의 이야기도 느낌을 만들어요.</p>
+        <p><strong>다음에 노래를 들을 때는</strong> 먼저 분위기를 말로 그려 보세요. 그다음 빠르기를 듣고 멜로디를 따라 불러 보세요. 마지막에야 끝 화음이 장화음인지 단화음인지 확인하세요. 그러면 헤어짐이 장조로 들려도 둘을 나누어 들을 수 있어요.</p>
       </div>
     `
   }))

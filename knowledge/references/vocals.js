@@ -2353,5 +2353,119 @@ registerRenderers("vocals", {
       </div>
     </article>
   `;
+},
+  ko: function renderVocalsReferenceHTML_KO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">사람의 목소리</span>
+        <span class="k-ratio-chip">최초의 악기</span>
+      </div>
+      <h4>목소리는 어떻게 생길까요?</h4>
+      <p>목소리는 세 가지 장치가 하나로 된 살아 있는 악기예요. 기타나 플루트와 달리 ‘몸통’의 모양을 순식간에 바꿀 수 있어요. 높이, 크기, 배음의 반짝임, 모음과 자음을 동시에 만들어요.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. 힘의 근원 (호흡과 지지)</strong> 숨을 들이마시면 <em>횡격막</em>이 내려가고 폐가 넓어져요. 노래할 때는 목을 조이는 대신 배와 갈비뼈 사이의 근육이 고른 <em>성문하압</em>을 지켜요(‘호흡 지지’).
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. 떨리는 곳 (후두와 성대)</strong> 후두에는 탄력 있는 <em>성대</em> 두 개가 있어요. 흐르는 숨이 성대를 부드럽게 닫았다 열어서(<em>베르누이 효과</em>도 도와줘요, 1초에 100–1,000번) 배음이 풍부한 바탕 소리를 만들어요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. 울리는 곳 (성도와 포먼트)</strong> 목, 입, 코의 공간이 그 소리를 걸러요. 혀, 턱, 입술, 물렁입천장을 움직이면 <em>포먼트</em>라는 공명의 봉우리가 옮겨 가서 따뜻한 ‘우’가 밝은 ‘이’로 바뀌어요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. 가수 포먼트 (약 3,000 Hz)</strong> 훈련받은 성악가는 목 아래쪽을 넓혀 2.8–3.2 kHz 부근에 힘을 모아요. 오케스트라 소리가 마침 약해지는 곳이라서, 마이크 없는 한 사람의 목소리가 악기 80대를 넘어 들려요!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ 합창의 모음 화음 듣기</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">성구와 창법</span>
+        <span class="k-ratio-chip">목소리의 색</span>
+      </div>
+      <h4>성구와 노래하는 기법</h4>
+      <p>목의 어느 근육이 일하는지, 성대 전체가 떨리는지 얇은 가장자리만 떨리는지에 따라 목소리가 완전히 달라져요.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>흉성 (모달, M1)</strong> 성대 근육 전체가 함께 떨려요. 따뜻하고 단단하고 배음이 풍부해요. 평소 말하는 목소리이고 저음과 중음의 힘이 되는 바탕이에요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>두성과 가성 (팔세토, M2)</strong> 성대가 길고 얇아지고 주로 얇은 가장자리만 떨려요. 가볍고 플루트처럼 떠 있는 소리예요(매끄러운 두성, 또는 숨이 많은 <em>팔세토</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>믹스 보이스</strong> 성구가 바뀌는 곳(<em>파사지오</em>)을 매끄럽게 이어 줘요. 근육의 균형을 지켜서 갑자기 뒤집히지 않고 낮은 음부터 높은 음까지 음색이 이어져요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>벨팅 (팝, 뮤지컬, 가스펠)</strong> 든든한 호흡 지지와 밝은 모음으로 흉성의 힘을 높은 음역까지 가져가요. 힘 있고 곧은 소리예요. 대개 여성은 D5–F5, 남성은 A4–C5 부근까지예요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>비브라토</strong> 힘을 뺀, 자연스럽고 규칙적인 흔들림이에요(높이와 크기가 1초에 약 5–7번). 긴 음에 따뜻함을 더하고 앙상블 속에서도 독창이 또렷이 들리게 해요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>스캣과 배음 창법</strong> 재즈의 <em>스캣</em>은 리듬 있는 음절(‘슈비두’)로 관악기 솔로를 흉내 내요. <em>배음 창법 (흐미 등)</em>은 혀의 모양을 섬세하게 맞춰 지속음 위의 배음 하나를 키워서 두 음이 동시에 들리게 해요!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">합창 편성 (혼성 4부)</span>
+        <span class="k-ratio-chip">성부와 음역</span>
+      </div>
+      <h4>합창 속으로: 혼성 4부의 성부와 음역</h4>
+      <p>혼성 합창은 세계 어디서나 <strong>SATB</strong>(혼성 4부)로 나뉘어요. 중요한 네 성부를 위에서부터 차례로 늘어놓은 이름이에요. 큰 합창단에서는 성부마다 다시 위(I)와 아래(II)로 나눠 8성부가 되기도 해요: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>소프라노 (S) • 음역 약 C4–C6</strong> 가장 높은 여성·어린이 목소리예요. 주로 주선율과 화음의 맨 위 반짝임을 맡아요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>알토 (A) • 음역 약 F3–E5</strong> 낮은 여성 목소리(또는 카운터테너)예요. 주선율 바로 아래에서 화음 안쪽의 따뜻함(3음, 7음, 풍성한 걸림음)을 더해요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>테너 (T) • 음역 약 C3–A4</strong> 높은 남성 목소리예요(높은음자리표로 적고 한 옥타브 낮게 부를 때가 많아요!). 노래하는 대선율과 빛나는 고음으로 위아래를 이어 줘요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>베이스 (B) • 음역 약 E2–E4</strong> 가장 낮은 남성 목소리이고 합창을 받치는 바탕이에요. 베이스가 화음의 밑바탕을 정해요. 베이스의 음높이가 안정되면 나머지 화음도 딱 맞아떨어져요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>메조소프라노, 바리톤, 카운터테너</strong> 중요한 중간 목소리가 세 가지 있어요. <em>메조소프라노</em>(A3–A5, 소프라노와 알토를 잇는 풍성한 목소리), <em>바리톤</em>(G2–G4, 남성에게 가장 흔한 목소리), <em>카운터테너</em>(훈련한 팔세토나 두성으로 알토 음역을 부르는 남성)예요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>그 밖의 편성</strong>
+          <em>여성 합창 (SSAA)</em>과 <em>남성 합창 (TTBB / 바버숍)</em>은 목소리를 가까이 모아 잘 울리는 화음을 만들어요. 오늘날의 <em>아카펠라</em> 그룹은 드럼 대신 보컬 퍼커션을 더해요.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ 소프라노 음역</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ 알토 음역</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ 테너 음역</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ 베이스의 바탕</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">인토네이션과 서로 듣기</span>
+        <span class="k-ratio-chip">순정률</span>
+      </div>
+      <h4>아카펠라 합창이 피아노보다 맑게 울리기도 하는 까닭</h4>
+      <p>피아노는 <strong>12평균율</strong>로 조율해요. 12개 조를 모두 쓸 수 있도록 장3도가 약 14센트(반음의 7분의 1쯤) 높아요. 하지만 노래하는 사람은 프렛이나 건반에 매이지 않아요.</p>
+      <p>반주 없이 부를 때 귀가 좋은 합창단은 저절로 <strong>순정한 진동 비율</strong>(옥타브 2:1, 5도 3:2, 장3도 5:4)에 맞춰요. 장3도가 맥놀이 없이 딱 맞는 순간, 함께 지닌 배음이 서로를 키워서 화음 전체가 갑자기 풍성하고 밝게 피어나요.</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ 한 성부씩 쌓기 (베이스 → 소프라노)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ 혼성 4부 화음</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5분 목 풀기 열기</button>
+      </div>
+    </article>
+  `;
 }
 });

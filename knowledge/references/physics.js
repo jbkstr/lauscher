@@ -4321,5 +4321,232 @@ registerRenderers("physics", {
       </div>
     </article>
   `;
+},
+  ko: function renderPhysicsReferenceHTML_KO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. 소리가 생기는 원리</span>
+        <span class="k-ratio-chip">약 343 m/s</span>
+      </div>
+      <h4>떨리는 공기에서 사인파까지</h4>
+      <p>
+        기타 줄을 뜯거나 흥얼거리기 시작하면 무언가가 재빨리 오가요. 그 작은 진동이 가까운 공기 분자를 밀어서, 압력의 물결이 <strong>1초에 약 343 m</strong>의 빠르기로 방 안에 퍼져요. 물결이 귀에 닿으면 고막이 똑같은 리듬으로 떨리고, 뇌가 그것을 음악으로 바꿔요.
+      </p>
+      <p>
+        놀이터의 그네가 매끄럽게 흔들리는 모습을 떠올려 보세요. 그 부드러운 움직임을 시간을 따라 그리면 <strong>사인파</strong>(<em>정현파</em>)가 돼요. 자연에서 가장 순수한 부품이고 <strong>주파수 하나</strong>로만 되어 있어요. 하지만 진짜 악기는 많은 물결이 동시에 섞여서 더 복잡한 모양으로 떨려요.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>순수한 사인파 (주파수 하나)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>모난 곳 없이 매끄러운 S자 곡선이에요. 소리굽쇠나 부드러운 휘파람처럼 맑고 꾸밈없이 들려요.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>진짜 소리 (바탕음 + 배음)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>여러 사인파가 겹쳐요. 그 꼭대기와 골짜기가 악기마다의 목소리를 만들어요.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>헤르츠 (Hz) = 빠르기</strong>
+          <span><code>65 Hz</code>(낮은 <code>C2</code>)는 1초에 65번 떨려요. 실제 공기 물결의 길이는 <strong>5.24 m</strong>예요! <code>440 Hz</code>(<code>A4</code>)에서는 겨우 <strong>78 cm</strong>가 돼요.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>옥타브 = 두 배의 빠르기</strong>
+          <span>귀가 느끼는 것은 Hz의 차이가 아니라 비율이에요. <code>220 → 440 Hz</code>(+220 Hz)와 <code>440 → 880 Hz</code>(+440 Hz)는 똑같은 간격으로 들려요. 둘 다 2:1이에요!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>진폭 = 크기</strong>
+          <span>물결이 얼마나 세게 흔들리는지(데시벨, dB)가 소리의 크기를 정해요. 음의 높이는 바뀌지 않아요.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>물결의 모양 = 음색</strong>
+          <span>매끄러운 물결은 플루트처럼 부드러운 소리예요. 들쭉날쭉한 물결은 트럼펫이나 디스토션 기타처럼 날카롭고 밝은 소리예요.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>들어 보기 – 옥타브 도약과 C4 (261.6 Hz)의 물결 모양:</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ 순수한 사인파</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ 삼각파 (조금 부드럽게)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ 톱니파 (날카롭게)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. 주파수 스펙트럼</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>소리의 지문: 한 음 안에는 무엇이 있을까요?</h4>
+      <p>
+        피아노와 기타가 똑같은 <code>C4</code>를 연주해도 단번에 구별할 수 있어요. 중심 높이는 같은데도요! 비밀은 <strong>주파수 스펙트럼</strong>에 있어요. 진짜 음은 동시에 울리는 많은 사인파의 팀이거든요.
+      </p>
+      <p>
+        스펙트럼(음악 앱의 이퀄라이저 화면 같은 것)은 소리의 엑스레이 사진이에요. 맨 왼쪽이 바탕음(<code>1×</code>)이고, 오른쪽으로 갈수록 더 빠른 배음(<code>2×</code>–<code>10×</code>)이 이어져요. 아래에서 소리를 골라 그 성분을 보고 들어 보세요.
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>순수한 사인파:</strong> 1× 자리에 막대가 하나뿐이에요. 배음이 없어요. 색을 입히는 높은 성분이 없어서 아주 맑고 조금 밋밋하게 들려요.">▶ 사인파 (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>피아노 (샘플):</strong> 든든한 바탕음을 둥글고 낮은 배음이 받치고, 높아질수록 서서히 줄어요. 피아노의 풍성하고 따뜻한 울림이 여기서 나와요.">▶ 피아노 샘플 (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>기타 (샘플):</strong> 뜯은 줄은 가운데와 위쪽 막대에 훨씬 많은 에너지를 지녀요. 밝은 느낌과 뜯는 순간의 날카로움이 여기 있어요.">▶ 기타 샘플 (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>스트링 (샘플):</strong> 활은 높은 배음(6×–10×)에도 에너지를 계속 보내요. 믹스 속에서도 잘 들리는 비단 같은 반짝임이 생겨요.">▶ 스트링 샘플 (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>순수한 사인파:</strong> 1× 자리에 막대가 하나뿐이에요. 배음이 없어요. 색을 입히는 높은 성분이 없어서 아주 맑고 조금 밋밋하게 들려요.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>저음 (20–250 Hz)</strong>
+          <span>킥 드럼, 베이스 라인, 낮은 바탕이에요. 머리로 생각하기 전에 가슴으로 먼저 느낄 때가 많은 긴 물결이에요.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>중음과 따뜻함 (250 Hz – 2 kHz)</strong>
+          <span>노래, 피아노의 울림, 기타 코드예요. 소리의 두께를 만들지만 너무 많으면 상자 속 소리처럼 돼요.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>윤곽과 날카로움 (2–6 kHz)</strong>
+          <span>자음(‘ㅌ’, ‘ㅋ’), 피크 소리, 스네어의 또렷함이에요. 사람의 귀가 특히 민감한 곳이에요.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>공기감과 반짝임 (6–20 kHz)</strong>
+          <span>심벌의 울림, 노래의 숨소리, 사람이 들을 수 있는 한계까지 이어지는 섬세한 반짝임이에요.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. 물결 실험실</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ 물결 멈추기</button>
+      </div>
+      <h4>두 물결이 겹치는 모습 보기</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        점선은 <strong>근음 (초록)의 한 주기</strong>를 나타내요. 그 아래가 <strong>두 번째 음 (주황)</strong>, 맨 아래가 고막에 닿는 <strong>합쳐진 물결</strong>이에요.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_KO["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">옥타브 (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">5도 (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">4도 (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">장3도 (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">단3도 (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">장6도 (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">트라이톤 (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">단2도 (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. 자연 속의 음계</span>
+        <span class="k-ratio-chip">바탕음의 1배~12배</span>
+      </div>
+      <h4>정상파와 자연배음열 (제1~제12배음)</h4>
+      <p>
+        기타 줄의 양 끝을 고정하고 뜯으면 끝은 움직일 수 없어요. 그래서 줄은 전체가 활 모양 하나로 떨리면서 동시에 둘로 나뉘고(2배 빠르기), 셋으로 나뉘고(3배 빠르기), 넷으로 나뉘어(4배)… 떨려요. 곧 음 하나 안에 배음의 사다리가 통째로 숨어 있어요!
+      </p>
+      <p>
+        아래 타일을 눌러 보세요! 보라색으로 표시한 <strong>7</strong>과 <strong>11</strong>(‘알프호른의 파’)을 살펴보세요. 피아노 건반의 <em>꼭 사이</em>에 있는, 자연 그대로의 배음이에요.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_KO.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">제${ot.num}배음</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>장3화음이 안정되게 들리는 까닭:</strong> 배음 <strong>4 : 5 : 6</strong>은 낮은 쪽에서 저절로 밝은 장3화음을 이뤄요. 순정한 단3화음은 훨씬 위의 <strong>10 : 12 : 15</strong>에 숨어 있어요!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_KO.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ 자연배음열 전체 (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ 장3화음의 핵심 (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ 단3화음의 핵심 (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. 맥놀이</span>
+        <span class="k-ratio-chip">Hz의 차이 = 1초에 울리는 횟수</span>
+      </div>
+      <h4>일렁이는 물결: 귀로 줄 맞추기</h4>
+      <p>
+        높이가 거의 같은 줄 두 개를 울리면 물결의 꼭대기가 겹쳤다가(두 배로 세짐) 거꾸로 부딪쳐요(잠깐 작아짐). 이렇게 천천히 ‘와우, 와우, 와우’ 하고 일렁이는 것이 <strong>맥놀이</strong>예요. 1초에 들리는 횟수는 두 음의 <strong>Hz 차이</strong>와 꼭 같아요. 높이가 맞으면 맥놀이가 사라져요!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · 일렁임 없음)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 1초에 2번)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · 빠른 떨림)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · 거친 부딪침)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. 조율과 피아노의 타협</span>
+        <span class="k-ratio-chip">+23.5센트 차이</span>
+      </div>
+      <h4>‘완전히 순정한’ 피아노가 세상에 하나도 없는 까닭</h4>
+      <p>
+        수학의 신기한 점이에요. 순정한 5도(3:2)를 열두 번 쌓으면 순정한 일곱 옥타브를 약 <strong>23.5센트</strong> 넘어 버려요! 피아노를 다장조에 맞춰 순정하게 조율하면 올림바장조처럼 먼 조는 심하게 어긋나 들려요.
+      </p>
+      <p>
+        오늘날의 음악을 받치는 슬기로운 해결책이 <strong>평균율</strong>이에요. 옥타브를 똑같은 크기의 작은 걸음 12개로 나눠요. 어떤 곡도 어떤 조로든 연주할 수 있지만, 피아노의 장3도(C–E)는 순정한 3도보다 <strong>14센트 높아져요</strong>. 이론의 순정률과 진짜 피아노 샘플을 견주어 들어 보세요.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>순정률 (5:4)</h5>
+          <p>맥놀이 없이 매끄럽게 섞여요. 하지만 모든 조에서 깨끗하게 맞지는 않아요.</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ 순정한 3도 (5:4 · 일렁임 없음)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ 순정한 다장조 3화음</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>피아노 / 평균율 (+14센트)</h5>
+          <p>진짜 피아노 샘플이에요. 살짝 일렁이지만 12개 조 모두에서 깨끗하게 연주할 수 있어요.</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ 피아노의 3도 (샘플 C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ 피아노의 다장조 3화음 (샘플)</button>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

@@ -24,7 +24,8 @@ registerArticle({
     "el": "Γιατί ακούω τη νότα αλλά δεν την πετυχαίνω όταν τραγουδάω;",
     fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?",
     pt: "Por que ouço a nota, mas não acerto ao cantar?",
-    ja: "聴こえているのに、なぜ歌うとずれる？"
+    ja: "聴こえているのに、なぜ歌うとずれる？",
+    ko: "들리는데 왜 부르면 그 음이 안 나올까요?"
   }),
   subtitle: text({
     "de": "Einen Ton im Kopf behalten und nachsummen, ganz ohne Mikrofon",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Κράτησε μια νότα στο μυαλό σου και σιγοτραγούδησέ τη χωρίς μικρόφωνο",
     fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia",
     pt: "Guarde uma nota na mente e murmure-a sem microfone",
-    ja: "音を頭の中に保って、マイクなしでハミングで返す"
+    ja: "音を頭の中に保って、マイクなしでハミングで返す",
+    ko: "음 하나를 머릿속에 간직했다가 따라 흥얼거리기. 마이크는 전혀 필요 없어요"
   }),
   tag: text({
     "de": "Töne treffen",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Πώς να πετύχεις τη νότα",
     fi: "Säveleen osuminen",
     pt: "Acertar as notas",
-    ja: "音の高さを合わせる"
+    ja: "音の高さを合わせる",
+    ko: "음 맞추기"
   }),
   render: articleBody(html({
     de: `
@@ -923,6 +926,51 @@ registerArticle({
         <h3>サビの出だしに合わせて</h3>
         <p>知っている曲のサビの出だしを鳴らして、最初の音のすぐあとで止めます。数秒戻って、歌が始まる前に、その音を小さくハミングします。もう一度、今度は最初の言葉からすぐに歌うと、どこに着きますか？</p>
         <p>マイクで確かめたいときは、<strong>音階の音を歌う</strong>の練習を試してみましょう。</p>
+      </div>`,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">듣기 실험</span>
+        <h2>조용해져도 음이 아직 들리나요?</h2>
+        <p class="article-lead">편하게 흥얼거릴 수 있는 음을 고르세요. 소리가 사라질 때까지 들으세요. 머릿속으로 한 번 더 재생하고, 그다음에야 “음–” 하고 흥얼거리세요. 이 실험에는 마이크가 필요 없어요.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ 낮은 음</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ 가운데 음</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ 높은 음</button>
+        </div>
+        <p>계속 흥얼거리면서 같은 버튼을 한 번 더 누르세요. 내 목소리가 그 음보다 위인가요, 아래인가요, 꼭 맞나요? 잘 모르겠으면 흥얼거리면서 조금 위로 미끄러져 보세요. 간격이 더 벌어지면 아래로 가 보세요.</p>
+
+        <div class="article-highlight-box">
+          <h3>두 번째 음은 더 높은가요, 더 낮은가요?</h3>
+          <p>처음에는 듣기만 하고, 두 음마다 위로 가는지 아래로 가는지 정하세요. 그다음 한 쌍씩 다시 재생하고 두 번째 음만 따라 흥얼거리세요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 두 음 A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 두 음 B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>두 쌍은 어디로 가나요?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>A</strong>는 위로, <strong>B</strong>는 아래로 가요. 둘 다 같은 음에 닿아요. A의 두 번째 음을 계속 흥얼거리면서 B를 재생하세요. B의 첫 음은 내 목소리보다 위에 있어요. 높이를 지켰다면 두 번째 음이 흥얼거리는 음과 꼭 맞아요.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ 비교할 목표 음</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>왜 부르기보다 듣기가 먼저 될까요?</h3>
+        <p>‘더 높다’를 알려면 두 음을 <strong>견주기</strong>만 하면 돼요. 따라 부르려면 고요 속에서도 음높이를 <strong>떠올려야</strong> 해요. 게다가 목소리가 첫 “음–”부터 바로 그 높이에서 <strong>시작해야</strong> 해요. 그래서 너무 낮게 시작한 것은 바로 들리는데도, 그 음에 닿기까지 잠깐 시간이 걸릴 수 있어요.</p>
+        <p>한 번 더 해 보세요. 이번에는 음이 울리는 동안 벌써 함께 흥얼거리세요. 잠깐 멈췄다가 고요 속에서 새로 시작하세요. 잘되면 다음에는 숨 한 번만큼 더 기다렸다가 시작하세요.</p>
+
+        <h3>살짝 빗나갔나요, 한 옥타브 위인가요?</h3>
+        <p>두 예 모두 위의 낮은 음으로 시작해요. 목소리를 각각 얼마나 위로 움직여야 할까요?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 작은 간격</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 한 옥타브</button>
+        </div>
+        <p>첫 번째 예에서는 두 번째 음이 반음도 안 되게 높아요. 조금만 고치면 돼요. 두 번째에서는 <strong>D</strong>가 두 번 들려요. 높은 D는 두 배 빠르게 떨려요. 두 음이 아주 잘 어울려서, 따라 부르다가 자기도 모르게 한 옥타브 위로 가기 쉬워요.</p>
+        <p>낮은 D가 너무 낮으면 높은 D를 목표 음으로 삼으세요. 이제 내 음역에서 조금 더 높여야 할지 낮춰야 할지 들을 수 있어요.</p>
+
+        <h3>후렴에서 들어가기</h3>
+        <p>익숙한 후렴의 처음을 재생하고 첫 음 바로 다음에 멈추세요. 몇 초 앞으로 되감으세요. 노래가 들어오기 전에 그 음을 미리 작게 흥얼거리세요. 그다음 바로 첫 낱말로 불러 보면 어디에 닿나요?</p>
+        <p>마이크로 확인하고 싶다면 <strong>음도 맞혀 부르기</strong>를 해 보세요.</p>
       </div>`
   }))
 });

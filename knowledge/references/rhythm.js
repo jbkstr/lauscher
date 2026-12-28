@@ -2358,5 +2358,129 @@ registerRenderers("rhythm", {
       </div>
     </article>
   `;
+},
+  ko: function renderRhythmReferenceHTML_KO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 박과 박자</span>
+        <span class="k-ratio-chip">박자</span>
+      </div>
+      <h4>모든 곡을 시간 속에서 묶어 주는 것</h4>
+      <p>
+        거의 모든 음악은 <strong>박 (비트)</strong>이라는 고른 맥박과 함께 숨 쉬어요. 박의 빠르기는 <strong>BPM</strong>(<em>beats per minute</em>, 1분 동안의 박의 수)으로 나타내요. <strong>박자</strong>는 박을 되풀이되는 마디로 묶어요. 가장 뚜렷이 느껴지는 것은 강세가 있는 <strong>첫 박 (센박)</strong>이에요.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>4/4박자</strong>
+          <span>한 마디에 4분음표 네 박(<strong>1</strong>–2–3–4)이에요. 팝, 록, 힙합, 펑크의 대부분을 받쳐요.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>3/4박자 (왈츠)</strong>
+          <span>한 마디에 4분음표 세 박(<strong>1</strong>–2–3)이에요. 빙글빙글 도는 느낌이에요(<em>“아름답고 푸른 도나우”</em>, <em>“Piano Man”</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>6/8박자 (겹박자)</strong>
+          <span>8분음표 여섯 개를 세 개씩 두 물결로 묶어요(<strong>1</strong>-2-3-<strong>4</strong>-5-6). 크게 흔들리는 발라드에 자주 나와요(<em>“Nothing Else Matters”</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>5/4박자 (홀수 박자)</strong>
+          <span>3 + 2(또는 2 + 3)의 고르지 않은 묶음이에요. 데이브 브루벡의 재즈 명곡 <em>“Take Five”</em>와 <em>“미션 임파서블”</em> 주제곡으로 유명해요.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4박자</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 왈츠</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 흔들리는 박자</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 홀수 박자 (3+2)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 음길이와 박 나누기</span>
+        <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>맥박 하나를 어떻게 나눌까요?</h4>
+      <p>
+        베이스드럼이 고른 박을 받치는 동안 연주자는 박을 더 잘게 나눠요(<strong>분할</strong>). 음표 바로 오른쪽에 <strong>점</strong>을 찍으면 길이가 절반만큼 늘어나서 ‘긴–짧은’ 하고 튀는 리듬이 돼요.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>온음표와 2분음표:</strong> 네 박이나 두 박 동안 이어지는 긴 음.</li>
+        <li><strong>4분음표:</strong> 한 박에 하나씩 (<em>1 – 2 – 3 – 4</em>, 타).</li>
+        <li><strong>8분음표:</strong> 한 박에 고르게 둘 (<em>1& – 2&</em>, 티티).</li>
+        <li><strong>셋잇단음표:</strong> 한 박에 고르게 셋 (<em>트리올라 – 트리올라</em>).</li>
+        <li><strong>16분음표:</strong> 한 박에 넷 (<em>티리티리</em>). 펑크 그루브와 트랩 하이햇의 원동력이에요.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ 4분음표 (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ 8분음표 (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ 셋잇단음표 (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ 16분음표 (4×)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. 리듬 바퀴</span>
+        <span class="k-ratio-chip">9가지 모양 · 한 박</span>
+      </div>
+      <h4>같은 박 위에서 모든 분할 듣기</h4>
+      <p>
+        가운데에서 4분음표 박이 이어져요. 바깥쪽 모양을 누르면 다음 박부터 매끄럽게 바뀌어요. <strong>자동으로 돌기</strong>를 켜면 시계 방향으로 차례차례 넘어가요.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. 그루브, 백비트, 스윙</span>
+        <span class="k-ratio-chip">정박과 엇박</span>
+      </div>
+      <h4>같은 4/4박자인데도 느낌이 전혀 다른 까닭</h4>
+      <p>
+        리듬이 똑바로 행진할지 저절로 몸이 흔들릴지는 강세의 자리로 정해져요.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>행진곡과 백비트 (2와 4)</h5>
+          <p><strong>1박과 3박</strong>을 세게 하면 행진곡 같아요. 스네어를 <strong>2박과 4박</strong>으로 옮기면(<em>백비트</em>) 팝, 록, 소울이 시작돼요!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ 행진곡 (1과 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ 백비트 (2와 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>당김음과 스윙 / 셔플</h5>
+          <p><strong>당김음</strong>은 강세를 여린 엇박(‘&’)으로 옮겨요. <strong>스윙</strong>에서는 8분음표가 고르지 않게 굴러가요(1:1이 아니라 셋잇단음표처럼 대략 2:1).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ 당김음 그루브</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ 스윙 느낌</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. 폴리리듬, 그리고 노래로 외우기</span>
+        <span class="k-ratio-chip">3 대 2</span>
+      </div>
+      <h4>동시에 가는 시계 두 개와 익숙한 노래</h4>
+      <p>
+        <strong>폴리리듬</strong>은 서로 다른 박의 나눔 두 가지를 동시에 겹쳐요. 가장 유명한 것이 <strong>3 대 2</strong>예요(우드블록은 마디를 셋으로, 베이스드럼은 같은 길이를 고르게 둘로 나눠요). ‘물리와 소리’를 떠올려 보세요. 음높이에서는 똑같은 <code>3:2</code> 비율이 완전5도예요!
+      </p>
+      <div class="k-meta-box">
+        <strong>잊을 수 없는 노래로 박자 외우기:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>4/4박자:</strong> “We Will Rock You” (퀸) • “Billie Jean” (마이클 잭슨)</li>
+          <li><strong>3/4박자:</strong> “Piano Man” (빌리 조엘) • 빈 왈츠</li>
+          <li><strong>6/8박자:</strong> “Nothing Else Matters” (메탈리카) • “We Are the Champions” (퀸)</li>
+          <li><strong>5/4박자:</strong> “Take Five” (데이브 브루벡) • “미션 임파서블” 주제곡</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ ‘3 대 2’ 폴리리듬 듣기</button>
+      </div>
+    </article>
+  `;
 }
 });

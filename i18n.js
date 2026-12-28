@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 19 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja, cs)
+ * Standardsprache ist Deutsch ("de"); alle 20 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja, cs, ko)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -166,6 +166,16 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "intl",
     tagline: "もう少し、耳をすませて。",
     htmlLang: "ja",
+    available: true,
+    placeholder: false
+  },
+  ko: {
+    code: "ko",
+    nativeName: "한국어",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "intl",
+    tagline: "조금 더 귀 기울여 들어요.",
+    htmlLang: "ko",
     available: true,
     placeholder: false
   },
@@ -633,15 +643,54 @@ function pickPluralForm(count, forms) {
  */
 function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   const tpl = tr(deTemplate, enTemplate, extraMap);
-  return String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
+  return resolveKoreanParticles(String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
     if (!Object.prototype.hasOwnProperty.call(vars, k)) return "";
     return forms ? pickPluralForm(vars[k], forms.split("|")).replace("#", String(vars[k])) : String(vars[k]);
+  }));
+}
+
+const KOREAN_PARTICLE_PATTERN = /([^\s])(은\(는\)|이\(가\)|을\(를\)|과\(와\)|\(으\)로|이에요\(예요\)|이었어요\(였어요\)|이어야\(여야\))/g;
+const KOREAN_PARTICLE_FORMS = {
+  "은(는)": ["은", "는"], "이(가)": ["이", "가"], "을(를)": ["을", "를"], "과(와)": ["과", "와"], "(으)로": ["으로", "로"],
+  "이에요(예요)": ["이에요", "예요"], "이었어요(였어요)": ["이었어요", "였어요"], "이어야(여야)": ["이어야", "여야"]
+};
+
+/**
+ * Endlaut eines gesprochenen koreanischen Worts: "" für Vokal, "l" für ㄹ, "c" für andere Konsonanten, null wenn unklar.
+ * Tonnamen (C, F♯, B♭3), Akkordkürzel (Am7) und Zahlen zählen so, wie man sie auf Koreanisch spricht.
+ */
+function getKoreanFinalSound(text) {
+  const plain = String(text).replace(/<[^>]*>/g, "").replace(/[\u200B\u2066-\u2069]/g, "");
+  // Ein Klammerzusatz wird nicht mitgesprochen: „장3도 (M3)“ endet auf 도.
+  const word = plain.replace(/[\s’”'"]+$/, "").replace(/\s*\([^()]*\)$/, "").replace(/[\s’”'")\]]+$/, "");
+  const last = word.slice(-1);
+  const code = last.charCodeAt(0) - 0xAC00;
+  if (code >= 0 && code < 11172) return code % 28 === 0 ? "" : code % 28 === 8 ? "l" : "c";
+  if (/(?:^|[^A-Za-z])dB$/.test(word)) return "l";
+  if (/(?:Hz|ms|%)$/.test(word)) return "";
+  if (/[178]/.test(last)) return "l";
+  if (/[036♯#♭]/.test(last)) return "c";
+  if (/[2459°]/.test(last)) return "";
+  if (/(?:^|[^A-Za-z])[A-KO-QS-Z]m?$/.test(word) || /[♯♭]m$/.test(word)) return "";
+  if (/(?:^|[^a-z])[LR]$/.test(word)) return "l";
+  if (/(?:^|[^a-z])[MN]$/.test(word)) return "c";
+  return null;
+}
+
+/** Koreanisch: „{note}은(는)“ nach dem Einsetzen auf die Partikel kürzen, die zum Endlaut passt. */
+function resolveKoreanParticles(text) {
+  if (getAppLanguage() !== "ko" || !text.includes("(")) return text;
+  return text.replace(KOREAN_PARTICLE_PATTERN, (match, prev, particle, offset) => {
+    const sound = getKoreanFinalSound(text.slice(0, offset) + prev);
+    if (sound === null) return match;
+    const closed = sound === "c" || (sound === "l" && particle !== "(으)로");
+    return prev + KOREAN_PARTICLE_FORMS[particle][closed ? 0 : 1];
   });
 }
 
-/** Grundton eines Akkords. Finnisch, Portugiesisch und Japanisch unterscheiden ihn (pohjasävel, fundamental, 根音) vom Grundton einer Tonleiter (perussävel, tônica, 主音). */
+/** Grundton eines Akkords. Finnisch, Portugiesisch, Japanisch und Koreanisch unterscheiden ihn (pohjasävel, fundamental, 根音, 근음) vom Grundton einer Tonleiter (perussävel, tônica, 主音, 으뜸음). */
 function getChordRootLabel(enText = "Root") {
-  const own = { fi: "Pohjasävel", pt: "Fundamental", ja: "根音" };
+  const own = { fi: "Pohjasävel", pt: "Fundamental", ja: "根音", ko: "근음" };
   return enText === "Chord Root" ? tr("Grundton", "Chord Root", own) : tr("Grundton", "Root", own);
 }
 

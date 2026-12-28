@@ -24,7 +24,8 @@ registerArticle({
     el: "Σχετική και απόλυτη ακοή",
     fi: "Suhteellinen vai absoluuttinen sävelkorva",
     pt: "Ouvido relativo e ouvido absoluto",
-    ja: "相対音感と絶対音感"
+    ja: "相対音感と絶対音感",
+    ko: "상대음감과 절대음감"
   }),
   subtitle: text({
     "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Γιατί στην πράξη οι αρμονικοί ρόλοι βοηθούν περισσότερο από τα σκέτα ονόματα νοτών",
     fi: "Miksi sointujen tehtävien kuuleminen on arjessa hyödyllisempää kuin pelkkien sävelten nimeäminen",
     pt: "Por que ouvir as funções ajuda mais no dia a dia do que dar nome às notas",
-    ja: "ふだんの音楽で、音名よりも「役割」を聴くほうが役立つわけ"
+    ja: "ふだんの音楽で、音名よりも「役割」を聴くほうが役立つわけ",
+    ko: "음의 역할을 듣는 것이 음이름 맞히기보다 훨씬 음악적인 까닭"
   }),
   tag: text({
     "de": "Methode",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Μέθοδος",
     fi: "Menetelmä",
     pt: "Método",
-    ja: "方法"
+    ja: "方法",
+    ko: "방법"
   }),
   render: articleBody(html({
     de: `
@@ -579,6 +582,33 @@ registerArticle({
 
         <p>
           だからLauscherは、<strong>相対音感（音の働きを聴く力）</strong>を育てます。調の中で音やコードがどんな<em>役割</em>をもつかがわかれば、その力を12の調すべてで、すぐに使えます！
+        </p>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">배경과 교육 방법</span>
+        <h2>왜 주파수보다 관계가 더 중요할까요?</h2>
+        <p class="article-lead">
+          ‘귀가 좋다’는 말을, 커피잔이 달그락거리는 소리를 듣고 바로 “방금 F♯이었어!” 하고 말하는 것(이른바 <em>절대음감</em>)으로 생각하는 사람이 많아요. 하지만 음악은 사실 전혀 다르게 움직여요.
+        </p>
+
+        <h3>음 하나만으로는 아직 느낌이 없어요</h3>
+        <p>
+          같은 음 <strong>E</strong>도 <strong>다장조</strong>에서는 따뜻하고 환하고 편안해요. 거기서는 3음 <em>미</em>이기 때문이에요. 그런데 똑같은 <strong>E</strong>를 <strong>바장조</strong>에서 연주하면 갑자기 팽팽하게 앞으로 끌려요. 거기서는 이끎음 <em>시</em>이기 때문이에요!
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>아하! 실험: 같은 음 E4의 두 가지 역할</h4>
+          <p>똑같은 목표 음 <strong>E4</strong>를 두 번 들어 보세요. 한 번은 C 메이저 코드 다음에(편안함), 한 번은 F 메이저 코드 다음에(긴장):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ 다장조의 E4 (편안한 미)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ 바장조의 E4 (팽팽한 시)</button>
+          </div>
+        </div>
+
+        <p>
+          그래서 여기서는 <strong>기능으로 듣는 상대음감</strong>을 연습해요. 음이나 화음이 전체에서 어떤 <em>역할</em>을 하는지 귀가 배워요. 이 힘은 바로 12개 조 모두에서 통해요. 한국의 음악 수업에서 계이름(이동도법)으로 노래하는 것도 같은 생각이에요!
         </p>
       </div>
     `

@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
-    ja: "仕組み • タブ譜"
+    ja: "仕組み • タブ譜",
+    ko: "안내 • 타브 악보"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     el: "Πώς λειτουργεί το «Βρες τα τάστα»",
     fi: "Näin ”Etsi otteet” toimii",
     pt: "Como funciona “Marcar as casas”",
-    ja: "「フレットを探す」の仕組み"
+    ja: "「フレットを探す」の仕組み",
+    ko: "‘운지 놓기’는 이렇게 해요"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     el: "Εδώ τοποθετείς εσύ: διαβάζεις μια νότα ή μια συγχορδία και πατάς χορδή και τάστο στην ταστιέρα.",
     fi: "Täällä asetat sormet itse: luet sävelen tai soinnun ja napautat kieltä ja nauhaa otelaudalla.",
     pt: "Aqui é você quem marca: leia uma nota ou um acorde e toque na corda e na casa certas no braço.",
-    ja: "ここでは、自分で場所を決めます。音やコードを読んで、指板の弦とフレットをタップしましょう。"
+    ja: "ここでは、自分で場所を決めます。音やコードを読んで、指板の弦とフレットをタップしましょう。",
+    ko: "여기서는 직접 놓아요. 음이나 코드를 읽고 지판에서 줄과 프렛을 눌러요."
   }),
   sections: html({
     de: `
@@ -673,6 +676,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>キーボードで操作する</h4>
         <p>矢印キーで指板の上を移動し、Enterかスペースでその場所をタップ、Deleteでその弦を消します。キーボードショートカットをオンにすると、数字キーで今の弦のそのフレットに置けます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>한 번의 연습은 이렇게 진행돼요</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 읽기:</strong> 화면에 음이나 코드 이름이 나와요. 지판은 타브처럼 높은 줄이 위에 있어요.</li>
+        <li><strong>2. 놓기:</strong> 줄과 프렛을 누르세요. 누를 때마다 음이 울려요. 코드에서는 한 번 더 누르면 <strong>X</strong>가 돼요. 그 줄은 치지 않는다는 뜻이에요. 세 번째 누르면 다시 비워져요. 같은 줄의 다른 프렛을 누르면 손가락이 옮겨 가요.</li>
+        <li><strong>3. 채점:</strong> 음 하나는 바로 채점해요. 코드는 다 놓은 다음 <strong>확인</strong>을 누르세요.</li>
+        <li><strong>4. 틀렸을 때:</strong> 맞지 않는 곳만 표시해요. <strong>문제</strong>를 누르면 코드가 어떻게 울려야 하는지 들을 수 있어요. <strong>다음</strong>을 누르면 정답이 나와요.</li>
+      </ul>
+
+      <h3>다섯 가지 레벨</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1, 음 하나:</strong> 4프렛까지의 ♯이나 ♭이 없는 음이에요. 맞는 자리 하나면 되고, 나머지 자리는 나중에 동그라미로 보여 줘요.</li>
+        <li><strong>레벨 2, 모든 자리:</strong> 12프렛까지 나눈 구간에서 열두 음 모두가 나와요. 그 음이 있는 자리를 모두 찾아요.</li>
+        <li><strong>레벨 3, 오픈 코드:</strong> 개방현이 있는 코드 여덟 개.</li>
+        <li><strong>레벨 4, 7 코드:</strong> 7음이 있는 오픈 코드 여덟 개.</li>
+        <li><strong>레벨 5, 바레와 파워 코드:</strong> 9프렛까지 옮길 수 있는 폼, 개방현 없음.</li>
+      </ul>
+      <p>레벨 1과 2는 베이스에도 있고, 코드 레벨은 기타에만 있어요.</p>
+
+      <h3>이런 폼이면 정답이에요</h3>
+      <ul class="article-steps-list">
+        <li><strong>코드톤만:</strong> 다른 음이 섞이지 않고 빠진 음도 없어요. 7 코드에서는 흔히 쓰는 C7처럼 5음이 없어도 돼요.</li>
+        <li><strong>근음이 맨 아래:</strong> 가장 낮은 음이 근음이에요.</li>
+        <li><strong>연주할 수 있게:</strong> 손가락 네 개로 충분해요. 가장 유명한 폼이 아니어도 되고, 줄 세 개로 충분할 때도 많아요.</li>
+        <li><strong>치지 않는 줄:</strong> X가 있는 줄과 건드리지 않은 줄은 똑같이 봐요. 둘 다 울리지 않아요. X는 생각을 정리하는 데 도움이 될 뿐 꼭 넣지 않아도 돼요. 함께 울리는 개방현에는 0을 놓아요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>키보드로</h4>
+        <p>화살표 키로 지판 위를 움직이고, Enter나 스페이스 바로 칸을 누르고, Del로 줄을 비워요. 키보드 단축키가 켜져 있으면 숫자를 눌러 지금 줄의 프렛을 바로 놓을 수 있어요.</p>
       </div>
     `
   })

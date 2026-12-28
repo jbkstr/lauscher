@@ -24,7 +24,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η κλασική τέλεια πτώση",
       fi: "Klassinen kadenssi",
       pt: "A cadência completa clássica",
-      ja: "古典的な全終止"
+      ja: "古典的な全終止",
+      ko: "기본 화음 진행 (정격종지)"
     }),
     formula: "I – IV – V – I",
     tag: text({
@@ -46,7 +47,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Βάση και άγκυρα",
       fi: "Perusta ja koti",
       pt: "Base e âncora",
-      ja: "土台と家"
+      ja: "土台と家",
+      ko: "바탕과 집"
     }),
     tagClass: "tag-sage",
     bars: ["I", "IV", "V", "I"],
@@ -69,7 +71,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Λέει μια ολόκληρη ιστορία σε τέσσερα μέτρα: η **I (τονική)** δείχνει το σπίτι. Η **IV (υποδεσπόζουσα)** ανοίγει την πόρτα και βγαίνει έξω. Η **V (δεσπόζουσα)** χτίζει με τον προσαγωγέα της τη μεγαλύτερη ένταση και η **I** φέρνει τα πάντα σε ηρεμία.",
       fi: "Kertoo kokonaisen tarinan neljässä tahdissa: **I (toonika)** esittelee kodin. **IV (subdominantti)** avaa oven ja lähtee matkaan. **V (dominantti)** luo johtosävelellään suurimman jännitteen, ja **I** tuo kaiken levollisesti perille.",
       pt: "Conta uma história completa em quatro compassos: **I (tônica)** apresenta a casa. **IV (subdominante)** abre a porta e sai. **V (dominante)**, com a sensível, cria a maior tensão, e **I** leva tudo de volta ao repouso.",
-      ja: "4小節で1つの物語が完結します。**I（トニック）**が家を紹介し、**IV（サブドミナント）**が扉を開けて外へ出ます。**V（ドミナント）**は導音によって緊張を最高まで高め、**I**がすべてをきれいに落ち着かせます。"
+      ja: "4小節で1つの物語が完結します。**I（トニック）**が家を紹介し、**IV（サブドミナント）**が扉を開けて外へ出ます。**V（ドミナント）**は導音によって緊張を最高まで高め、**I**がすべてをきれいに落ち着かせます。",
+      ko: "네 마디로 짧은 이야기 하나를 다 들려줘요. **I(으뜸화음)**은 집을 소개해요. **IV(버금딸림화음)**는 문을 열고 길을 떠나요. **V(딸림화음)**는 이끎음으로 가장 큰 긴장을 만들고, **I**이 그 긴장을 시원하게 풀어 줘요."
     }),
     songs: [
       text({
@@ -91,7 +94,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Twist and Shout» – The Beatles (I – IV – V)",
         fi: "”Twist and Shout” – The Beatles (I – IV – V)",
         pt: "“Twist and Shout”, The Beatles (I – IV – V)",
-        ja: "「ツイスト・アンド・シャウト」– ザ・ビートルズ（I – IV – V）"
+        ja: "「ツイスト・アンド・シャウト」– ザ・ビートルズ（I – IV – V）",
+        ko: "“Twist and Shout” – 비틀스 (I – IV – V)"
       }),
       text({
         "de": "„La Bamba“ – Ritchie Valens",
@@ -112,7 +116,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«La Bamba» – Ritchie Valens",
         fi: "”La Bamba” – Ritchie Valens",
         pt: "“La Bamba”, Ritchie Valens",
-        ja: "「ラ・バンバ」– リッチー・ヴァレンス"
+        ja: "「ラ・バンバ」– リッチー・ヴァレンス",
+        ko: "“La Bamba” – 리치 밸런스"
       }),
       text({
         "de": "„Three Little Birds“ – Bob Marley",
@@ -133,7 +138,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Three Little Birds» – Bob Marley",
         fi: "”Three Little Birds” – Bob Marley",
         pt: "“Three Little Birds”, Bob Marley",
-        ja: "「スリー・リトル・バーズ」– ボブ・マーリー"
+        ja: "「スリー・リトル・バーズ」– ボブ・マーリー",
+        ko: "“Three Little Birds” – 밥 말리"
       }),
       text({
         "de": "Fast jedes klassische Kinder- und Volkslied",
@@ -154,7 +160,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Αμέτρητα παραδοσιακά τραγούδια και διαχρονικά στάνταρ",
         fi: "Lukemattomat kansanlaulut ja ikivihreät",
         pt: "Inúmeras canções populares e clássicos de todos os tempos",
-        ja: "数えきれない民謡や、時代をこえる名曲"
+        ja: "数えきれない民謡や、時代をこえる名曲",
+        ko: "거의 모든 동요와 민요"
       })
     ]
   },
@@ -180,7 +187,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η πλάγια πτώση (κατάληξη του «Αμήν»)",
       fi: "Plagaalinen lopuke (”aamen-lopuke”)",
       pt: "A cadência plagal (final de “amém”)",
-      ja: "変終止（「アーメン」の終わり方）"
+      ja: "変終止（「アーメン」の終わり方）",
+      ko: "변격종지 (‘아멘 종지’)"
     }),
     formula: "I – IV – I",
     tag: text({
@@ -202,7 +210,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Ζεστή και επίσημη",
       fi: "Lämmin ja juhlava",
       pt: "Quente e solene",
-      ja: "温かく厳か"
+      ja: "温かく厳か",
+      ko: "따뜻하고 엄숙하게"
     }),
     tagClass: "tag-sage",
     bars: ["I", "IV", "I"],
@@ -225,7 +234,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Σε αντίθεση με τη δεσπόζουσα (**V**), η **IV** δεν έχει προσαγωγέα που να τραβά προς τη θεμέλιο. Έτσι η κίνηση **IV → I** δεν λύνεται δραματικά, αλλά κατακάθεται ζεστά και απαλά, όπως το «Αμήν» στο τέλος πολλών ύμνων.",
       fi: "Toisin kuin jännitteisessä dominantissa (**V**), **IV** asteen soinnussa ei ole terävää johtosäveltä, joka vetäisi perussäveleen. Siksi kulku **IV → I** ei palaa kotiin dramaattisesti, vaan laskeutuu lämpimästi ja pehmeästi. Se tunnetaan virsien lopun laulettuna ”aamenena”.",
       pt: "Diferente da dominante (**V**), cheia de tensão, o acorde de **IV** não tem a sensível que puxa para a tônica. Por isso, o passo **IV → I** não volta para casa com drama, mas de forma quente e suave. É conhecido como o “amém” no fim de hinos.",
-      ja: "張りつめたドミナント（**V**）と違い、**IV**には、主音へ鋭く引っぱる導音がありません。そのため**IV → I**は、劇的に戻るのではなく、温かくやさしく落ち着きます。賛美歌の終わりの「アーメン」でおなじみです。"
+      ja: "張りつめたドミナント（**V**）と違い、**IV**には、主音へ鋭く引っぱる導音がありません。そのため**IV → I**は、劇的に戻るのではなく、温かくやさしく落ち着きます。賛美歌の終わりの「アーメン」でおなじみです。",
+      ko: "긴장이 큰 딸림화음(**V**)과 달리 **IV**에는 으뜸음으로 끌려가는 날카로운 이끎음이 없어요. 그래서 **IV → I**은 극적으로 치닫지 않고 부드럽고 위로가 되며 엄숙하기까지 해요. 찬송가 끝의 ‘아멘’으로 잘 알려져 있어요."
     }),
     songs: [
       text({
@@ -247,7 +257,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Hey Jude» – The Beatles (μεγάλο φινάλε «Na-na-na» με ♭VII–IV–I)",
         fi: "”Hey Jude” – The Beatles (lopun pitkä ”Na-na-na”, ♭VII–IV–I)",
         pt: "“Hey Jude”, The Beatles (o longo “Na-na-na” final com ♭VII–IV–I)",
-        ja: "「ヘイ・ジュード」– ザ・ビートルズ（♭VII–IV–Iの長い終わりの部分）"
+        ja: "「ヘイ・ジュード」– ザ・ビートルズ（♭VII–IV–Iの長い終わりの部分）",
+        ko: "“Hey Jude” – 비틀스 (긴 ‘나나나’ 끝부분, ♭VII–IV–I)"
       }),
       text({
         "de": "„Let It Be“ – The Beatles (Zwischenspiel F–C)",
@@ -268,7 +279,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Let It Be» – The Beatles (ιντερλούδιο F–C)",
         fi: "”Let It Be” – The Beatles (välisoitto F–C)",
         pt: "“Let It Be”, The Beatles (interlúdio F–C)",
-        ja: "「レット・イット・ビー」– ザ・ビートルズ（間奏のF–C）"
+        ja: "「レット・イット・ビー」– ザ・ビートルズ（間奏のF–C）",
+        ko: "“Let It Be” – 비틀스 (간주 F–C)"
       }),
       text({
         "de": "Traditionelle Gospel- und Kirchenschlüsse („Amen“)",
@@ -289,7 +301,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Καταλήξεις γκόσπελ και εκκλησιαστικών ύμνων («Αμήν»)",
         fi: "Perinteiset gospelin ja virsien loput (”aamen”)",
         pt: "Finais tradicionais de gospel e de hinos (“amém”)",
-        ja: "ゴスペルや賛美歌の伝統的な終わり（「アーメン」）"
+        ja: "ゴスペルや賛美歌の伝統的な終わり（「アーメン」）",
+        ko: "전통적인 가스펠과 찬송가의 끝 (‘아멘’)"
       })
     ]
   },
@@ -315,7 +328,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η μισή πτώση (ανοιχτή ερώτηση)",
       fi: "Puolilopuke (avoin kysymys)",
       pt: "A semicadência (pergunta em aberto)",
-      ja: "半終止（開いたままの問い）"
+      ja: "半終止（開いたままの問い）",
+      ko: "반종지 (열린 질문)"
     }),
     formula: "I – IV – ii – V",
     tag: text({
@@ -337,7 +351,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Ένταση στον αέρα",
       fi: "Ilmaan jäävä jännite",
       pt: "Tensão suspensa",
-      ja: "宙に浮いた緊張"
+      ja: "宙に浮いた緊張",
+      ko: "이어지는 긴장"
     }),
     tagClass: "tag-peach",
     bars: ["I", "IV", "ii", "V"],
@@ -360,7 +375,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Όταν μια φράση σταματά ακριβώς στη **δεσπόζουσα (V)**, λειτουργεί σαν μουσική άνω και κάτω τελεία: «…⁠περίμενε, έρχεται!» Σε ένα κουπλέ ή προ-ρεφρέν, η μισή πτώση κάνει την είσοδο του ρεφρέν στην **I** να μοιάζει απελευθερωτική.",
       fi: "Kun fraasi pysähtyy **dominantille (V)**, se toimii kuin kaksoispiste: ”…⁠odota, nyt se tulee!” Säkeistön tai esikertosäkeen lopussa puolilopuke saa kertosäkeen alun **I** asteella tuntumaan vapauttavalta.",
       pt: "Parar no meio da frase, bem na **dominante (V)**, funciona como dois-pontos musicais: “…⁠atenção, já vem!” Na estrofe ou no pré-refrão, a semicadência faz a entrada do refrão no **I** soar eletrizante.",
-      ja: "フレーズの途中、**ドミナント（V）**の上で止まると、音楽の「コロン」のような働きをします。「…⁠さあ、来るぞ！」という感じです。Aメロやサビ前を半終止で終えると、**I**から始まるサビが晴れやかに響きます。"
+      ja: "フレーズの途中、**ドミナント（V）**の上で止まると、音楽の「コロン」のような働きをします。「…⁠さあ、来るぞ！」という感じです。Aメロやサビ前を半終止で終えると、**I**から始まるサビが晴れやかに響きます。",
+      ko: "**딸림화음(V)**에서 멈춘 프레이즈는 문장 속의 쌍점 같아요. “…자, 이제 나와요!” 벌스나 프리코러스에서 반종지를 쓰면 **I**로 시작하는 후렴이 해방처럼 터져 나와요."
     }),
     songs: [
       text({
@@ -382,7 +398,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Θέματα από κλασικές σονάτες (Μότσαρτ, Χάυντν)",
         fi: "Klassisten sonaattien teemat (Mozart, Haydn)",
         pt: "Temas de sonatas clássicas (Mozart, Haydn)",
-        ja: "古典派ソナタの主題（モーツァルト、ハイドン）"
+        ja: "古典派ソナタの主題（モーツァルト、ハイドン）",
+        ko: "고전 소나타의 1악장 (모차르트, 하이든)"
       }),
       text({
         "de": "Fast jeder Pop-Pre-Chorus vor dem großen Refrain-Drop",
@@ -403,7 +420,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Σχεδόν κάθε προ-ρεφρέν της ποπ λίγο πριν από το ρεφρέν",
         fi: "Lähes jokainen popin esikertosäe juuri ennen kertosäettä",
         pt: "Quase todo pré-refrão do pop, logo antes do refrão",
-        ja: "ポップスのほとんどすべての「サビ前」"
+        ja: "ポップスのほとんどすべての「サビ前」",
+        ko: "큰 후렴이 터지기 전 거의 모든 팝의 프리코러스"
       }),
       text({
         "de": "„Yesterday“ – The Beatles (Phrasenende auf der Dominante)",
@@ -424,7 +442,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Yesterday» – The Beatles (τέλος φράσης στη δεσπόζουσα)",
         fi: "”Yesterday” – The Beatles (fraasin loppu jää dominantille)",
         pt: "“Yesterday”, The Beatles (fim de frase em aberto na dominante)",
-        ja: "「イエスタデイ」– ザ・ビートルズ（ドミナントで開いたままのフレーズの終わり）"
+        ja: "「イエスタデイ」– ザ・ビートルズ（ドミナントで開いたままのフレーズの終わり）",
+        ko: "“Yesterday” – 비틀스 (딸림화음에서 끝나는 프레이즈)"
       })
     ]
   },
@@ -450,7 +469,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η διαδοχή του Πάχελμπελ",
       fi: "Pachelbelin sointukulku",
       pt: "A sequência de Pachelbel",
-      ja: "カノン進行"
+      ja: "カノン進行",
+      ko: "파헬벨 진행 (캐논 코드)"
     }),
     formula: "I – V – vi – iii – IV – I – IV – V",
     tag: text({
@@ -472,7 +492,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Από το μπαρόκ στην ποπ",
       fi: "Barokista poppiin",
       pt: "Do barroco ao pop",
-      ja: "バロックからポップスまで"
+      ja: "バロックからポップスまで",
+      ko: "바로크에서 팝까지"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "V", "vi", "iii", "IV", "I", "IV", "V"],
@@ -497,7 +518,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Μια ιδιοφυής γραμμή μπάσου από το 1700 περίπου: το μπάσο κατεβαίνει με καθαρά βήματα και πηδήματα (**C → G → A → E → F → C → F → G**). Κάθε κρίκος δένει με τον επόμενο και φτιάχνει μια λούπα οκτώ μέτρων που ακούγεται γαλήνια και ταυτόχρονα προχωρά ασταμάτητα.",
       fi: "Nerokas bassolinja noin vuodelta 1700: basso laskeutuu ja hyppää säännöllisesti (**C → G → A → E → F → C → F → G**). Jokainen lenkki lukittuu saumattomasti seuraavaan, ja syntyy kahdeksan soinnun kierto, joka kuulostaa yhtä aikaa levolliselta ja loputtomasti eteenpäin kulkevalta.",
       pt: "Um golpe de gênio da linha do baixo, de cerca de 1700: o baixo caminha e salta com clareza (**Dó → Sol → Lá → Mi → Fá → Dó → Fá → Sol**). Cada elo se encaixa no outro e forma um ciclo de oito compassos que soa sereno e, ao mesmo tempo, sempre em movimento.",
-      ja: "1700年ごろに生まれた、バスの動きの傑作です。バスが下がっては跳び、きれいに進みます（**C → G → A → E → F → C → F → G**）。1つ1つがなめらかにつながり、静かでありながら、どこまでも前へ進む8小節のループになります。"
+      ja: "1700年ごろに生まれた、バスの動きの傑作です。バスが下がっては跳び、きれいに進みます（**C → G → A → E → F → C → F → G**）。1つ1つがなめらかにつながり、静かでありながら、どこまでも前へ進む8小節のループになります。",
+      ko: "1700년 무렵의 기막힌 베이스 라인이에요. 베이스가 완전4도 내려가고 2도 올라가기를 번갈아 해요(**C → G → A → E → F → C**). 그다음 **F → G**가 으뜸화음으로 돌려보내요. 걸음마다 다음 걸음과 매끄럽게 맞물려서, 여덟 마디 사슬 전체가 편안하면서도 끝없이 나아가는 듯해요. 한국에서는 ‘캐논 코드’라고 불러요."
     }),
     songs: [
       text({
@@ -519,7 +541,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Κανόνας σε Ρε» – Γιόχαν Πάχελμπελ",
         fi: "”Kaanon D-duuri” – Johann Pachelbel",
         pt: "“Cânone em Ré”, Johann Pachelbel",
-        ja: "「カノン ニ長調」– ヨハン・パッヘルベル"
+        ja: "「カノン ニ長調」– ヨハン・パッヘルベル",
+        ko: "“캐논 D장조” – 요한 파헬벨"
       }),
       text({
         "de": "„Basket Case“ – Green Day",
@@ -540,7 +563,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Basket Case» – Green Day",
         fi: "”Basket Case” – Green Day",
         pt: "“Basket Case”, Green Day",
-        ja: "「バスケット・ケース」– グリーン・デイ"
+        ja: "「バスケット・ケース」– グリーン・デイ",
+        ko: "“Basket Case” – 그린 데이"
       }),
       text({
         "de": "„Memories“ – Maroon 5",
@@ -561,7 +585,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Memories» – Maroon 5",
         fi: "”Memories” – Maroon 5",
         pt: "“Memories”, Maroon 5",
-        ja: "「メモリーズ」– マルーン5"
+        ja: "「メモリーズ」– マルーン5",
+        ko: "“Memories” – 마룬 5"
       }),
       text({
         "de": "„Go West“ – Village People / Pet Shop Boys",
@@ -582,7 +607,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Go West» – Village People / Pet Shop Boys",
         fi: "”Go West” – Village People / Pet Shop Boys",
         pt: "“Go West”, Village People / Pet Shop Boys",
-        ja: "「クリスマス・イブ」– 山下達郎"
+        ja: "「クリスマス・イブ」– 山下達郎",
+        ko: "“Go West” – 빌리지 피플 / 펫 숍 보이스"
       })
     ]
   },
@@ -608,7 +634,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Ο ποπ ύμνος των 4 συγχορδιών",
       fi: "Neljän soinnun pophymni",
       pt: "O hino pop dos “4 acordes”",
-      ja: "ポップスの「4コード」"
+      ja: "ポップスの「4コード」",
+      ko: "‘네 코드’ 팝 진행 (머니 코드)"
     }),
     formula: "I – V – vi – IV",
     tag: text({
@@ -630,7 +657,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Κλασικό της ποπ",
       fi: "Popklassikko",
       pt: "Clássico do pop",
-      ja: "ポップスの定番"
+      ja: "ポップスの定番",
+      ko: "팝의 고전"
     }),
     tagClass: "tag-peach",
     bars: ["I", "V", "vi", "IV"],
@@ -653,7 +681,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Ίσως η πιο πετυχημένη διαδοχή των τελευταίων 50 χρόνων! Το μυστικό της: στη μέση κρύβεται μια **απατηλή πτώση (V → vi)** που συγκινεί αμέσως. Και επειδή τελειώνει στην ανοιχτή **IV**, το ρεφρέν γυρίζει σαν λούπα χωρίς να κουράζει.",
       fi: "Todennäköisesti viimeisten 50 vuoden menestynein sointukulku! Sen salaisuus on keskellä piilevä **harhalopuke (V → vi)**, joka koskettaa heti. Ja koska loppu jää avoimelle **IV** asteelle, kaikki pysyy purkautumatta ja kierto voi jatkua loputtomiin.",
       pt: "Talvez a progressão de maior sucesso dos últimos 50 anos! O segredo: bem no meio há uma **cadência de engano (V → vi)** que emociona na hora. E o final aberto no **IV** pede sempre uma nova volta, até o infinito.",
-      ja: "ここ50年で、おそらく最も成功した進行です！ 秘密は、まん中に隠れた**偽終止（V → vi）**。すぐに胸を締めつけるような感情が生まれます。最後は開いた**IV**で終わるので解決せず、サビをいつまでも繰り返せます。"
+      ja: "ここ50年で、おそらく最も成功した進行です！ 秘密は、まん中に隠れた**偽終止（V → vi）**。すぐに胸を締めつけるような感情が生まれます。最後は開いた**IV**で終わるので解決せず、サビをいつまでも繰り返せます。",
+      ko: "아마 지난 50년 동안 가장 성공한 코드 진행일 거예요! 비결은 한가운데의 **거짓종지(V → vi)**예요. 여기서 가슴 저린 감정이 생겨요. 그리고 **I**이 아니라 열린 **IV**에서 끝나기 때문에 완전히 쉬지 않아요. 후렴을 끝없이 되풀이해서 듣고 싶어져요."
     }),
     songs: [
       text({
@@ -675,7 +704,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Let It Be» – The Beatles (κουπλέ)",
         fi: "”Let It Be” – The Beatles (säkeistö)",
         pt: "“Let It Be”, The Beatles (estrofe)",
-        ja: "「レット・イット・ビー」– ザ・ビートルズ（Aメロ）"
+        ja: "「レット・イット・ビー」– ザ・ビートルズ（Aメロ）",
+        ko: "“Let It Be” – 비틀스 (벌스)"
       }),
       text({
         "de": "„Someone Like You“ – Adele (Refrain)",
@@ -696,7 +726,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Someone Like You» – Adele (ρεφρέν)",
         fi: "”Someone Like You” – Adele (kertosäe)",
         pt: "“Someone Like You”, Adele (refrão)",
-        ja: "「サムワン・ライク・ユー」– アデル（サビ）"
+        ja: "「サムワン・ライク・ユー」– アデル（サビ）",
+        ko: "“Someone Like You” – 아델 (후렴)"
       }),
       text({
         "de": "„With or Without You“ – U2",
@@ -717,7 +748,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«With or Without You» – U2",
         fi: "”With or Without You” – U2",
         pt: "“With or Without You”, U2",
-        ja: "「ウィズ・オア・ウィズアウト・ユー」– U2"
+        ja: "「ウィズ・オア・ウィズアウト・ユー」– U2",
+        ko: "“With or Without You” – U2"
       }),
       text({
         "de": "„No Woman, No Cry“ – Bob Marley",
@@ -738,7 +770,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«No Woman, No Cry» – Bob Marley",
         fi: "”No Woman, No Cry” – Bob Marley",
         pt: "“No Woman, No Cry”, Bob Marley",
-        ja: "「ノー・ウーマン、ノー・クライ」– ボブ・マーリー"
+        ja: "「ノー・ウーマン、ノー・クライ」– ボブ・マーリー",
+        ko: "“No Woman, No Cry” – 밥 말리"
       }),
       text({
         "de": "„Don’t Stop Believin’“ – Journey",
@@ -759,7 +792,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Don’t Stop Believin’» – Journey",
         fi: "”Don’t Stop Believin’” – Journey",
         pt: "“Don’t Stop Believin’”, Journey",
-        ja: "「ドント・ストップ・ビリーヴィン」– ジャーニー"
+        ja: "「ドント・ストップ・ビリーヴィン」– ジャーニー",
+        ko: "“Don’t Stop Believin’” – 저니"
       })
     ]
   },
@@ -785,7 +819,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η διαδοχή των ’50s / Doo-Wop",
       fi: "50-luvun / doo-wopin sointukulku",
       pt: "A progressão dos anos 50 / doo-wop",
-      ja: "50年代ドゥーワップの進行"
+      ja: "50年代ドゥーワップの進行",
+      ko: "50년대 / 두왑 진행"
     }),
     formula: "I – vi – IV – V",
     tag: text({
@@ -807,7 +842,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Soul και ρετρό",
       fi: "Soul ja retro",
       pt: "Soul e retrô",
-      ja: "ソウルとレトロ"
+      ja: "ソウルとレトロ",
+      ko: "소울과 복고"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "vi", "IV", "V"],
@@ -830,7 +866,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Από τη φωτεινή τονική (**I**) η αρμονία γλιστρά τρυφερά στη **σχετική ελάσσονα (vi)**, που μοιράζεται δύο ίδιες νότες! Από εκεί η **IV** και η **V** χτίζουν μια ακαταμάχητη νοσταλγική έλξη πίσω στο πρώτο μέτρο.",
       fi: "Kirkkaasta toonikasta (**I**) harmonia liukuu hellästi **rinnakkaismolliin (vi)**, jonka kanssa sillä on kaksi yhteistä säveltä! Siitä **IV** ja **V** rakentavat vastustamattoman nostalgisen vedon takaisin alkuun.",
       pt: "Da tônica clara (**I**), a harmonia desliza com delicadeza para a **relativa menor (vi)**. As duas têm duas notas em comum! Depois, **IV** e **V** criam uma atração irresistível e nostálgica de volta ao começo.",
-      ja: "明るいトニック（**I**）から、2つの音を共有する**平行短調のコード（vi）**へ、やさしく滑りこみます！ そこから**IV**と**V**が、最初の小節へ戻る、懐かしさに満ちた引力を生みます。"
+      ja: "明るいトニック（**I**）から、2つの音を共有する**平行短調のコード（vi）**へ、やさしく滑りこみます！ そこから**IV**と**V**が、最初の小節へ戻る、懐かしさに満ちた引力を生みます。",
+      ko: "환한 으뜸화음(**I**)에서 가까운 버금가온화음(**vi**)으로 부드럽게 미끄러져요. 두 화음은 세 음 가운데 두 음이 같아요! 그다음 **IV**와 **V**를 거치며 처음으로 돌아가는 거부할 수 없는 힘이 쌓여요."
     }),
     songs: [
       text({
@@ -852,7 +889,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Stand By Me» – Ben E. King",
         fi: "”Stand By Me” – Ben E. King",
         pt: "“Stand By Me”, Ben E. King",
-        ja: "「スタンド・バイ・ミー」– ベン・E・キング"
+        ja: "「スタンド・バイ・ミー」– ベン・E・キング",
+        ko: "“Stand By Me” – 벤 E. 킹"
       }),
       text({
         "de": "„Every Breath You Take“ – The Police",
@@ -873,7 +911,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Every Breath You Take» – The Police",
         fi: "”Every Breath You Take” – The Police",
         pt: "“Every Breath You Take”, The Police",
-        ja: "「見つめていたい」– ザ・ポリス"
+        ja: "「見つめていたい」– ザ・ポリス",
+        ko: "“Every Breath You Take” – 더 폴리스"
       }),
       text({
         "de": "„Unchained Melody“ – The Righteous Brothers",
@@ -894,7 +933,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Unchained Melody» – The Righteous Brothers",
         fi: "”Unchained Melody” – The Righteous Brothers",
         pt: "“Unchained Melody”, The Righteous Brothers",
-        ja: "「アンチェインド・メロディ」– ライチャス・ブラザーズ"
+        ja: "「アンチェインド・メロディ」– ライチャス・ブラザーズ",
+        ko: "“Unchained Melody” – 라이처스 브라더스"
       }),
       text({
         "de": "„Happiness Is a Warm Gun“ – The Beatles (Outro)",
@@ -915,7 +955,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Happiness Is a Warm Gun» – The Beatles (φινάλε)",
         fi: "”Happiness Is a Warm Gun” – The Beatles (loppu)",
         pt: "“Happiness Is a Warm Gun”, The Beatles (final)",
-        ja: "「ハッピネス・イズ・ア・ウォーム・ガン」– ザ・ビートルズ（終わりの部分）"
+        ja: "「ハッピネス・イズ・ア・ウォーム・ガン」– ザ・ビートルズ（終わりの部分）",
+        ko: "“Happiness Is a Warm Gun” – 비틀스 (아웃트로)"
       })
     ]
   },
@@ -941,7 +982,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η συναισθηματική λούπα με αρχή σε ελάσσονα",
       fi: "Tunteikas mollista alkava kierto",
       pt: "A sequência emotiva que começa em menor",
-      ja: "マイナーから始まる感情的なループ"
+      ja: "マイナーから始まる感情的なループ",
+      ko: "마이너로 시작하는 애틋한 진행"
     }),
     formula: "vi – IV – I – V",
     tag: text({
@@ -963,7 +1005,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Μελαγχολία και δύναμη",
       fi: "Kaiho ja voima",
       pt: "Melancolia e força",
-      ja: "哀愁と推進力"
+      ja: "哀愁と推進力",
+      ko: "애수와 힘"
     }),
     tagClass: "tag-lilac",
     bars: ["vi", "IV", "I", "V"],
@@ -986,7 +1029,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Το ωραίο είναι ότι πρόκειται για τις ίδιες ακριβώς τέσσερις συγχορδίες με το «I – V – vi – IV», απλώς με αρχή στη **σχετική ελάσσονα (vi)**! Το ξεκίνημα σε ελάσσονα αλλάζει τη διάθεση από φωτεινή αισιοδοξία σε στοχαστική ένταση, που όμως προχωρά με δύναμη μέσα από την **I** και τη **V**.",
       fi: "Tässä on juju: nämä ovat täsmälleen samat neljä sointua kuin kulussa ”I – V – vi – IV”, mutta kierto alkaa **rinnakkaismollista (vi)**! Mollialku muuttaa koko tunnelman aurinkoisesta optimismista synkän intensiiviseksi, ja silti **I** ja **V** vievät voimalla eteenpäin.",
       pt: "O segredo: são exatamente os mesmos quatro acordes de “I – V – vi – IV”, só que começando na **relativa menor (vi)**! O começo em menor muda todo o clima, do otimismo ensolarado para uma intensidade pensativa, e mesmo assim a sequência avança com força por **I** e **V**.",
-      ja: "実は、「I – V – vi – IV」とまったく同じ4つのコードです。始まりを**平行短調のコード（vi）**に回しただけ！ マイナーから始めると、晴れやかな明るさが、内に秘めた激しさに変わり、それでも**I**と**V**を通って力強く前へ進みます。"
+      ja: "実は、「I – V – vi – IV」とまったく同じ4つのコードです。始まりを**平行短調のコード（vi）**に回しただけ！ マイナーから始めると、晴れやかな明るさが、内に秘めた激しさに変わり、それでも**I**と**V**を通って力強く前へ進みます。",
+      ko: "재미있게도 ‘I – V – vi – IV’와 똑같은 네 코드예요. 다만 루프가 **마이너 코드 vi**에서 시작해요. 그래서 바탕 분위기가 환한 낙관에서 생각에 잠긴 그리움으로 바로 바뀌어요. 그래도 **I**과 **V**에서는 다시 큰 에너지가 쌓여요."
     }),
     songs: [
       text({
@@ -1008,7 +1052,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Zombie» – The Cranberries (Em – C – G – D)",
         fi: "”Zombie” – The Cranberries (Em – C – G – D)",
         pt: "“Zombie”, The Cranberries (Em – C – G – D)",
-        ja: "「ゾンビ」– ザ・クランベリーズ（Em – C – G – D）"
+        ja: "「ゾンビ」– ザ・クランベリーズ（Em – C – G – D）",
+        ko: "“Zombie” – 크랜베리스 (Em – C – G – D)"
       }),
       text({
         "de": "„Save Tonight“ – Eagle-Eye Cherry",
@@ -1029,7 +1074,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Save Tonight» – Eagle-Eye Cherry",
         fi: "”Save Tonight” – Eagle-Eye Cherry",
         pt: "“Save Tonight”, Eagle-Eye Cherry",
-        ja: "「セイヴ・トゥナイト」– イーグル・アイ・チェリー"
+        ja: "「セイヴ・トゥナイト」– イーグル・アイ・チェリー",
+        ko: "“Save Tonight” – 이글아이 체리"
       }),
       text({
         "de": "„Numb“ – Linkin Park",
@@ -1050,7 +1096,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Numb» – Linkin Park",
         fi: "”Numb” – Linkin Park",
         pt: "“Numb”, Linkin Park",
-        ja: "「ナム」– リンキン・パーク"
+        ja: "「ナム」– リンキン・パーク",
+        ko: "“Numb” – 린킨 파크"
       }),
       text({
         "de": "„Despacito“ – Luis Fonsi",
@@ -1071,7 +1118,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Despacito» – Luis Fonsi",
         fi: "”Despacito” – Luis Fonsi",
         pt: "“Despacito”, Luis Fonsi",
-        ja: "「デスパシート」– ルイス・フォンシ"
+        ja: "「デスパシート」– ルイス・フォンシ",
+        ko: "“Despacito” – 루이스 폰시"
       })
     ]
   },
@@ -1097,7 +1145,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η γλυκόπικρη ελάσσονα υποδεσπόζουσα",
       fi: "Haikea mollisubdominantti",
       pt: "A subdominante menor agridoce",
-      ja: "ほろ苦いサブドミナントマイナー"
+      ja: "ほろ苦いサブドミナントマイナー",
+      ko: "추억에 젖은 마이너 버금딸림화음"
     }),
     formula: "I – IV – iv – I",
     tag: text({
@@ -1119,7 +1168,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Σινεμά και νοσταλγία",
       fi: "Elokuva ja nostalgia",
       pt: "Cinema e nostalgia",
-      ja: "映画とノスタルジー"
+      ja: "映画とノスタルジー",
+      ko: "달콤쌉싸름한 영화의 느낌"
     }),
     tagClass: "tag-peach",
     bars: ["I", "IV", "iv", "I"],
@@ -1142,7 +1192,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Μία από τις πιο συγκινητικές κινήσεις της αρμονίας: πρώτα πάμε αισιόδοξα στη **IV (F)** και μετά η ίδια συγχορδία γίνεται **iv (Fm)**. Αυτό λέγεται *τροπική ανταλλαγή* (δάνειο από την Ντο ελάσσονα). Μέσα στη συγχορδία η **λα** γλιστρά ένα ημιτόνιο κάτω στη **λα♭** και λιώνει στη **σολ** της τονικής.",
       fi: "Yksi harmonian koskettavimmista käänteistä: ensin mennään toiveikkaasti **IV asteelle (F-duuri)**, mutta sitten juuri tämä sointu tummuu **iv asteeksi (f-molli)**. Ilmiön nimi on *modal interchange* (laina c-mollista). Samalla sävel **A** laskee puolisävelaskeleen **As**:ksi ja sulaa toonikan **G**:hen.",
       pt: "Um dos movimentos mais comoventes da harmonia: primeiro vamos, otimistas, para o **IV (Fá maior)**, e então esse mesmo acorde se transforma em **iv (Fá menor)**. É um *empréstimo modal* (de Dó menor). Dentro do acorde, o **Lá** desce um semitom para o **Lá♭** e se resolve no **Sol** da tônica.",
-      ja: "ハーモニーの中でも、とりわけ胸を打つ動きです。まず明るく**IV（F）**へ進み、同じコードがそのまま**iv（Fm）**に溶けていきます。*モーダルインターチェンジ*（ハ短調からの借用和音）と呼ばれる手法です。コードの中の**A**が半音下の**Ab**へ下がり、トニックの**G**に溶けこみます。"
+      ja: "ハーモニーの中でも、とりわけ胸を打つ動きです。まず明るく**IV（F）**へ進み、同じコードがそのまま**iv（Fm）**に溶けていきます。*モーダルインターチェンジ*（ハ短調からの借用和音）と呼ばれる手法です。コードの中の**A**が半音下の**Ab**へ下がり、トニックの**G**に溶けこみます。",
+      ko: "화성학에서 가장 뭉클한 비결 가운데 하나예요. 먼저 밝게 **IV(F 메이저)**로 가는데, 바로 이 코드가 뜻밖에 **iv(F 마이너)**로 물들어요. 다단조에서 빌려오는 이런 방법을 *모달 인터체인지*라고 해요. 이때 **A**가 반음 내려가 **A♭**이 되고, 으뜸화음의 **G**로 다정하게 돌아가요."
     }),
     songs: [
       text({
@@ -1164,7 +1215,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«In My Life» – The Beatles",
         fi: "”In My Life” – The Beatles",
         pt: "“In My Life”, The Beatles",
-        ja: "「イン・マイ・ライフ」– ザ・ビートルズ"
+        ja: "「イン・マイ・ライフ」– ザ・ビートルズ",
+        ko: "“In My Life” – 비틀스"
       }),
       text({
         "de": "„Don’t Look Back in Anger“ – Oasis (Pre-Chorus F → Fm → C)",
@@ -1185,7 +1237,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Don’t Look Back in Anger» – Oasis (προ-ρεφρέν F → Fm → C)",
         fi: "”Don’t Look Back in Anger” – Oasis (esikertosäe F → Fm → C)",
         pt: "“Don’t Look Back in Anger”, Oasis (pré-refrão F → Fm → C)",
-        ja: "「ドント・ルック・バック・イン・アンガー」– オアシス（サビ前のF → Fm → C）"
+        ja: "「ドント・ルック・バック・イン・アンガー」– オアシス（サビ前のF → Fm → C）",
+        ko: "“Don’t Look Back in Anger” – 오아시스 (프리코러스 F → Fm → C)"
       }),
       text({
         "de": "„Wake Me Up When September Ends“ – Green Day",
@@ -1206,7 +1259,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Wake Me Up When September Ends» – Green Day",
         fi: "”Wake Me Up When September Ends” – Green Day",
         pt: "“Wake Me Up When September Ends”, Green Day",
-        ja: "「ウェイク・ミー・アップ・ホエン・セプテンバー・エンズ」– グリーン・デイ"
+        ja: "「ウェイク・ミー・アップ・ホエン・セプテンバー・エンズ」– グリーン・デイ",
+        ko: "“Wake Me Up When September Ends” – 그린 데이"
       }),
       text({
         "de": "Klassische Disney-Balladen & alte Filmabspänne",
@@ -1227,7 +1281,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Κλασικές μπαλάντες της Disney και φινάλε παλιών ταινιών",
         fi: "Disneyn klassiset balladit ja Hollywoodin kulta-ajan elokuvien loput",
         pt: "Baladas clássicas da Disney e finais de filmes da era de ouro",
-        ja: "ディズニーの名バラードや、黄金時代の映画の終わり"
+        ja: "ディズニーの名バラードや、黄金時代の映画の終わり",
+        ko: "디즈니의 고전 발라드와 옛 영화의 엔딩 크레디트"
       })
     ]
   },
@@ -1253,7 +1308,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η χρωματική ανάβαση («Creep»)",
       fi: "Kromaattisesti nouseva linja (”Creep”)",
       pt: "A subida cromática (“Creep”)",
-      ja: "半音ずつ上がる内声（「クリープ」）"
+      ja: "半音ずつ上がる内声（「クリープ」）",
+      ko: "반음씩 올라가는 진행 (“Creep”)"
     }),
     formula: "I – III7 – IV – iv",
     tag: text({
@@ -1275,7 +1331,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Κλασικό για ραγισμένες καρδιές",
       fi: "Sydänsurujen klassikko",
       pt: "Clássico da dor de amor",
-      ja: "切なさの定番"
+      ja: "切なさの定番",
+      ko: "가슴 저린 고전"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "III7", "IV", "iv"],
@@ -1298,7 +1355,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Πρόσεξε την κρυμμένη εσωτερική φωνή: η **C (I)** κρατά τη **σολ**, η αναπάντεχη μείζονα **E7 (III7)** την ανεβάζει στη **σολ♯**, η **F (IV)** ανεβαίνει στη **λα** και η **Fm (iv)** πέφτει με συγκίνηση στη **λα♭**. Αυτό το λεπτό χρωματικό νήμα (**σολ → σολ♯ → λα → λα♭**) κρατά ενωμένη όλη τη διαδοχή.",
       fi: "Kuuntele kätkettyä sisä-ääntä: **C-duurissa (I)** soi **G**, yllättävä duurisointu **E7 (III7)** nostaa sen **Gis**:ksi, **F-duuri (IV)** nousee edelleen **A**:han ja **f-molli (iv)** laskee sen kaihoisasti **As**:ään. Tämä huomaamaton melodialinja (**G → Gis → A → As**) pitää koko sointukulun koossa.",
       pt: "Ouça a voz interna escondida: **C (I)** mantém o **Sol**; o inesperado **E7 (III7)** maior o eleva a **Sol♯**; **F (IV)** sobe para o **Lá**; e **Fm (iv)** cai com emoção para o **Lá♭**. Esse fio cromático sutil (**Sol → Sol♯ → Lá → Lá♭**) une a progressão inteira.",
-      ja: "隠れた内声に耳をすませましょう。**C（I）**には**G**があり、意外なメジャーの**E7（III7）**がそれを**G#**へ持ち上げます。**F（IV）**で**A**まで上がり、**Fm（iv）**で切なく**Ab**へ下がります。この細い半音の糸（**G → G# → A → Ab**）が、進行全体を1つに結びつけています。"
+      ja: "隠れた内声に耳をすませましょう。**C（I）**には**G**があり、意外なメジャーの**E7（III7）**がそれを**G#**へ持ち上げます。**F（IV）**で**A**まで上がり、**Fm（iv）**で切なく**Ab**へ下がります。この細い半音の糸（**G → G# → A → Ab**）が、進行全体を1つに結びつけています。",
+      ko: "숨어 있는 안쪽 성부를 들어 보세요. C 메이저(**I**)에는 **G**가 있고, 뜻밖의 메이저 코드 **E7(III7)**이 그것을 **G♯**으로 올려요. **F 메이저(IV)**는 **A**로 더 올라가고, **F 마이너(iv)**는 애틋하게 **A♭**으로 내려요. 눈에 띄지 않는 이 멜로디 선(**G → G♯ → A → A♭**)이 노래 전체의 감정을 하나로 묶어 줘요."
     }),
     songs: [
       text({
@@ -1320,7 +1378,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Creep» – Radiohead",
         fi: "”Creep” – Radiohead",
         pt: "“Creep”, Radiohead",
-        ja: "「クリープ」– レディオヘッド"
+        ja: "「クリープ」– レディオヘッド",
+        ko: "“Creep” – 라디오헤드"
       }),
       text({
         "de": "„The Air That I Breathe“ – The Hollies",
@@ -1341,7 +1400,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«The Air That I Breathe» – The Hollies",
         fi: "”The Air That I Breathe” – The Hollies",
         pt: "“The Air That I Breathe”, The Hollies",
-        ja: "「安らぎの世界へ」（The Air That I Breathe）– ザ・ホリーズ"
+        ja: "「安らぎの世界へ」（The Air That I Breathe）– ザ・ホリーズ",
+        ko: "“The Air That I Breathe” – 더 홀리스"
       }),
       text({
         "de": "„Get Free“ – Lana Del Rey",
@@ -1362,7 +1422,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Get Free» – Lana Del Rey",
         fi: "”Get Free” – Lana Del Rey",
         pt: "“Get Free”, Lana Del Rey",
-        ja: "「ゲット・フリー」– ラナ・デル・レイ"
+        ja: "「ゲット・フリー」– ラナ・デル・レイ",
+        ko: "“Get Free” – 라나 델 레이"
       })
     ]
   },
@@ -1388,7 +1449,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Ο «βασιλικός δρόμος» (Ōdō Shinkō)",
       fi: "”Royal Road” eli kuninkaantie (Ōdō shinkō)",
       pt: "A “estrada real” (Ōdō Shinkō)",
-      ja: "王道進行"
+      ja: "王道進行",
+      ko: "‘왕도 진행’ (오도 신코)"
     }),
     formula: "IV – V – iii – vi",
     tag: text({
@@ -1410,7 +1472,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Ύμνος της J-Pop και των anime",
       fi: "J-popin ja animen hymni",
       pt: "Hino do J-pop e dos animes",
-      ja: "J-POPとアニメの定番"
+      ja: "J-POPとアニメの定番",
+      ko: "J-POP과 애니메이션 주제가"
     }),
     tagClass: "tag-sage",
     bars: ["IV", "V", "iii", "vi"],
@@ -1433,7 +1496,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Στην ιαπωνική ποπ θεωρείται ο βασιλικός δρόμος των διαδοχών: ξεκινά κατευθείαν με κίνηση στη **IV**, περνά με φόρα από τη **V** και αντί για την **I** γλιστρά στη **iii** και τη **vi**. Επειδή αποφεύγει την πλήρη λύση, αποκτά την ορμή που κόβει την ανάσα, σαν σε σάουντρακ.",
       fi: "Japanilaisessa popissa sitä kunnioitetaan sointukulkujen kuninkaantienä: se lähtee suoraan liikkeelle **IV** asteelta, kiihdyttää **V** asteen kautta, väistää sitten kokonaan **I** asteen ja liukuu **iii** ja **vi** asteelle. Koska täyttä purkausta ei tule, syntyy hengästyttävä, kohoava tunne.",
       pt: "No pop japonês, ela é considerada a estrada real das progressões: já começa em movimento no **IV**, passa pelo **V** e desvia por completo do **I**, deslizando por **iii** e **vi**. Como a resolução nunca chega de vez, surge aquele impulso de trilha sonora que tira o fôlego.",
-      ja: "J-POPで「王道」と呼ばれる進行です。いきなり動きのある**IV**から始まり、**V**を駆け抜け、**I**には落ち着かずに**iii**から**vi**へ滑りこみます。完全には解決しないので、息をのむような、舞い上がる勢いが生まれます。"
+      ja: "J-POPで「王道」と呼ばれる進行です。いきなり動きのある**IV**から始まり、**V**を駆け抜け、**I**には落ち着かずに**iii**から**vi**へ滑りこみます。完全には解決しないので、息をのむような、舞い上がる勢いが生まれます。",
+      ko: "일본에서는 코드 진행의 왕도로 통해요. 바로 힘차게 **IV**에서 시작해 **V**로 달려가지만, 안전한 **I**에 닿지 않고 **iii**와 **vi**를 떠다니듯 지나가요. 그래서 완전히 쉬지 못하고, 요즘 사운드트랙 특유의 벅차고 그리운 느낌이 생겨요."
     }),
     songs: [
       text({
@@ -1455,7 +1519,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Stay With Me» – Miki Matsubara (City Pop)",
         fi: "”Stay With Me” – Miki Matsubara (city pop)",
         pt: "“Stay With Me”, Miki Matsubara (city pop)",
-        ja: "「真夜中のドア〜Stay With Me」– 松原みき（シティポップ）"
+        ja: "「真夜中のドア〜Stay With Me」– 松原みき（シティポップ）",
+        ko: "“Stay With Me” – 마쓰바라 미키 (시티 팝)"
       }),
       text({
         "de": "„Never Gonna Give You Up“ – Rick Astley (Refrain)",
@@ -1476,7 +1541,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Never Gonna Give You Up» – Rick Astley (ρεφρέν)",
         fi: "”Never Gonna Give You Up” – Rick Astley (kertosäe)",
         pt: "“Never Gonna Give You Up”, Rick Astley (refrão)",
-        ja: "「ギヴ・ユー・アップ」– リック・アストリー（サビ）"
+        ja: "「ギヴ・ユー・アップ」– リック・アストリー（サビ）",
+        ko: "“Never Gonna Give You Up” – 릭 애스틀리 (후렴)"
       }),
       text({
         "de": "Unzählige Anime-Openings & Nintendo-Soundtracks (z. B. Mario Kart / Zelda)",
@@ -1497,7 +1563,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Αμέτρητα τραγούδια έναρξης anime και θέματα της Nintendo (π.χ. Mario Kart / Zelda)",
         fi: "Lukemattomat animetunnarit ja Nintendon teemat (esim. Mario Kart / Zelda)",
         pt: "Inúmeras aberturas de anime e temas da Nintendo (por exemplo, Mario Kart / Zelda)",
-        ja: "数えきれないアニメの主題歌や、ゲーム音楽"
+        ja: "数えきれないアニメの主題歌や、ゲーム音楽",
+        ko: "수많은 애니메이션 오프닝과 닌텐도 사운드트랙 (예: 마리오 카트 / 젤다)"
       })
     ]
   },
@@ -1523,7 +1590,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η λύση της καθυστέρησης (sus4)",
       fi: "Dominantin pidätys ja purkaus (sus4)",
       pt: "A resolução da dominante suspensa (sus4)",
-      ja: "サスペンデッドからドミナントへの解決（sus4）"
+      ja: "サスペンデッドからドミナントへの解決（sus4）",
+      ko: "걸림음의 해결 (sus4)"
     }),
     formula: "I – IV – Vsus4 – V – I",
     tag: text({
@@ -1545,7 +1613,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Κομψή ένταση",
       fi: "Tyylikäs jännite",
       pt: "Suspensão elegante",
-      ja: "上品な掛留"
+      ja: "上品な掛留",
+      ko: "우아한 긴장"
     }),
     tagClass: "tag-sage",
     bars: ["I", "IV", "Vsus4", "V", "I"],
@@ -1568,7 +1637,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Στη **Vsus4** η μεγάλη τρίτη της δεσπόζουσας (η **σι** σε μια συγχορδία G) κρατιέται πίσω και τη θέση της παίρνει η τετάρτη (**ντο**). Αυτή η λαμπερή, σχεδόν μεταλλική καθυστέρηση κατεβαίνει ένα ημιτόνιο (**ντο → σι**), γίνεται καθαρή **V** και μετά λύνεται στην **I**.",
       fi: "Soinnussa **Vsus4** dominanttisoinnun suurta terssiä (G-duurissa **H**) pidätetään, ja sen paikalla on kvartti (**C**). Tämä leijuva, metallinen jännite sulaa puolisävelaskeleen (**C → H**) alaspäin puhtaaseen **V** asteeseen ja purkautuu sitten **I** asteelle.",
       pt: "No **Vsus4**, a terça maior da dominante (**Si** no acorde de G) fica retida e dá lugar à quarta (**Dó**). Essa tensão cintilante desce um semitom (**Dó → Si**) até o **V** puro, que então resolve no **I**.",
-      ja: "**Vsus4**では、ドミナントの長3度（Gのコードなら**B**）がおあずけになり、4度（**C**）に置き換わります。このきらめく金属的な緊張が、半音下がって（**C → B**）本来の**V**に溶け、それから**I**へ解決します。"
+      ja: "**Vsus4**では、ドミナントの長3度（Gのコードなら**B**）がおあずけになり、4度（**C**）に置き換わります。このきらめく金属的な緊張が、半音下がって（**C → B**）本来の**V**に溶け、それから**I**へ解決します。",
+      ko: "**Vsus4**에서는 딸림화음의 장3도 음(G 코드의 **B**)을 잠깐 미루고 4음(**C**)을 대신 넣어요. 그러면 떠 있는 듯한 금속성 긴장이 생기고, 다음 박에서 작은 걸음 **C → B**로 진짜 딸림화음 **V**가 되었다가 **I**로 시원하게 풀려요."
     }),
     songs: [
       text({
@@ -1590,7 +1660,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Crazy Little Thing Called Love» – Queen",
         fi: "”Crazy Little Thing Called Love” – Queen",
         pt: "“Crazy Little Thing Called Love”, Queen",
-        ja: "「愛という名の欲望」– クイーン"
+        ja: "「愛という名の欲望」– クイーン",
+        ko: "“Crazy Little Thing Called Love” – 퀸"
       }),
       text({
         "de": "„Pinball Wizard“ – The Who",
@@ -1611,7 +1682,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Pinball Wizard» – The Who",
         fi: "”Pinball Wizard” – The Who",
         pt: "“Pinball Wizard”, The Who",
-        ja: "「ピンボールの魔術師」– ザ・フー"
+        ja: "「ピンボールの魔術師」– ザ・フー",
+        ko: "“Pinball Wizard” – 더 후"
       }),
       text({
         "de": "„The Scientist“ / Piano-Hymnen von Coldplay",
@@ -1632,7 +1704,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«The Scientist» / ύμνοι των Coldplay στο πιάνο",
         fi: "”The Scientist” / Coldplayn pianohymnit",
         pt: "“The Scientist” e hinos de piano do Coldplay",
-        ja: "「ザ・サイエンティスト」など、コールドプレイのピアノ曲"
+        ja: "「ザ・サイエンティスト」など、コールドプレイのピアノ曲",
+        ko: "“The Scientist” / 콜드플레이의 피아노 노래들"
       })
     ]
   },
@@ -1658,7 +1731,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η απατηλή πτώση",
       fi: "Harhalopuke",
       pt: "A cadência de engano",
-      ja: "偽終止"
+      ja: "偽終止",
+      ko: "거짓종지"
     }),
     formula: "I – IV – V – vi",
     tag: text({
@@ -1680,7 +1754,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Συναισθηματική ανατροπή",
       fi: "Tunteikas käänne",
       pt: "Virada emocional",
-      ja: "感情のどんでん返し"
+      ja: "感情のどんでん返し",
+      ko: "감정의 반전"
     }),
     tagClass: "tag-lilac",
     bars: ["I", "IV", "V", "vi"],
@@ -1703,7 +1778,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Μετά το **I – IV – V** το μυαλό σου περιμένει με σιγουριά μια θριαμβευτική **I** σε μείζονα. Ο προσαγωγέας λύνεται πράγματι στη ντο, αλλά από κάτω το μπάσο παίζει **λα** αντί για ντο (και βγαίνει **Am**). Μια έκπληξη που φέρνει ανατριχίλα!",
       fi: "Kulun **I – IV – V** jälkeen aivosi odottavat täydellä varmuudella vapauttavaa **I** asteen duurisointua. Johtosävel purkautuukin C:hen, mutta alla basso soittaa **A**:n eikä C:tä (tuloksena **a-molli**). Yllätys, joka nostaa kylmät väreet!",
       pt: "Depois de **I – IV – V**, seu cérebro espera com toda a certeza a chegada triunfal do **I** maior. A sensível até resolve no Dó, mas o baixo toca um **Lá** em vez de Dó (o acorde é **Lá menor**). Uma surpresa que arrepia na hora!",
-      ja: "**I – IV – V**のあと、耳は晴れやかな**I**が来るものと信じきっています。導音は予想どおりCへ解決しますが、その下でバスはCではなく**A**を鳴らし、**Aマイナー**になります。一瞬で鳥肌が立つような驚きです！"
+      ja: "**I – IV – V**のあと、耳は晴れやかな**I**が来るものと信じきっています。導音は予想どおりCへ解決しますが、その下でバスはCではなく**A**を鳴らし、**Aマイナー**になります。一瞬で鳥肌が立つような驚きです！",
+      ko: "**I – IV – V** 다음에 뇌는 풀어 주는 화음(**I**)이 나올 것을 100% 기대해요. 이끎음은 정말로 으뜸음 C로 풀려요. 그런데 그 아래에서 베이스가 **C**가 아니라 **A**를 놓아요(C 메이저 대신 A 마이너). 그래서 뜻밖에 생각에 잠기게 하는, 소름 돋는 순간이 생겨요."
     }),
     songs: [
       text({
@@ -1725,7 +1801,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Hallelujah» – Leonard Cohen (ακριβώς στο «the minor fall, the major lift…»)",
         fi: "”Hallelujah” – Leonard Cohen (juuri kohdassa ”the minor fall, the major lift…”)",
         pt: "“Hallelujah”, Leonard Cohen (bem em “the minor fall, the major lift…”)",
-        ja: "「ハレルヤ」– レナード・コーエン（歌詞が「the minor fall, the major lift…」と歌う、まさにその箇所）"
+        ja: "「ハレルヤ」– レナード・コーエン（歌詞が「the minor fall, the major lift…」と歌う、まさにその箇所）",
+        ko: "“Hallelujah” – 레너드 코언 (‘the minor fall, the major lift…’ 부분)"
       }),
       text({
         "de": "„Livin’ on a Prayer“ – Bon Jovi",
@@ -1746,7 +1823,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Livin’ on a Prayer» – Bon Jovi",
         fi: "”Livin’ on a Prayer” – Bon Jovi",
         pt: "“Livin’ on a Prayer”, Bon Jovi",
-        ja: "「リヴィン・オン・ア・プレイヤー」– ボン・ジョヴィ"
+        ja: "「リヴィン・オン・ア・プレイヤー」– ボン・ジョヴィ",
+        ko: "“Livin’ on a Prayer” – 본 조비"
       }),
       text({
         "de": "Zahlreiche Filmmusik-Höhepunkte (Hans Zimmer, John Williams)",
@@ -1767,7 +1845,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Μεγάλες κορυφώσεις κινηματογραφικής μουσικής (Hans Zimmer, John Williams)",
         fi: "Elokuvamusiikin suuret huipennukset (Hans Zimmer, John Williams)",
         pt: "Grandes clímax de trilhas de filmes (Hans Zimmer, John Williams)",
-        ja: "映画音楽の大きな山場（ハンス・ジマー、ジョン・ウィリアムズ）"
+        ja: "映画音楽の大きな山場（ハンス・ジマー、ジョン・ウィリアムズ）",
+        ko: "수많은 영화 음악의 절정 (한스 짐머, 존 윌리엄스)"
       })
     ]
   },
@@ -1793,7 +1872,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η «πτώση του Mario» (φανφάρα της νίκης)",
       fi: "”Mario-kadenssi” (voitonfanfaari)",
       pt: "A “cadência do Mario” (fanfarra da vitória)",
-      ja: "「マリオ終止」（勝利のファンファーレ）"
+      ja: "「マリオ終止」（勝利のファンファーレ）",
+      ko: "‘마리오 종지’ (승리의 팡파르)"
     }),
     formula: "I – ♭VI – ♭VII – I",
     tag: text({
@@ -1815,7 +1895,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Βιντεοπαιχνίδι και φανφάρα",
       fi: "Videopelit ja fanfaarit",
       pt: "Fanfarra de videogame",
-      ja: "ゲームのファンファーレ"
+      ja: "ゲームのファンファーレ",
+      ko: "비디오 게임과 팡파르"
     }),
     tagClass: "tag-peach",
     bars: ["I", "bVI", "bVII", "I"],
@@ -1838,7 +1919,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Δύο δυνατές μείζονες συγχορδίες δανεισμένες από την ομώνυμη ελάσσονα, η **♭VI (A♭)** και η **♭VII (B♭)**, ανεβαίνουν με βήματα ενός τόνου (**A♭ → B♭ → C**) και φέρνουν αμέσως την αίσθηση της νίκης, της περιπέτειας και της πίστας που ολοκληρώθηκε!",
       fi: "Kaksi uljasta duurisointua on lainattu suoraan muunnosmollista – **♭VI (As-duuri)** ja **♭VII (B-duuri)**. Kun basso marssii kokosävelaskelin ylös (**As → B → C**), syntyy heti voiton, seikkailun ja läpäistyn kentän riemu!",
       pt: "Dois acordes maiores ousados, emprestados da tonalidade homônima menor, **♭VI (Lá♭ maior)** e **♭VII (Si♭ maior)**, sobem por tons inteiros (**A♭ → B♭ → C**) e trazem na hora uma sensação de vitória, aventura e fase concluída!",
-      ja: "同主短調からそのまま借りてきた、2つの力強いメジャーコード、**♭VI（Ab）**と**♭VII（Bb）**が、全音ずつ上へ進みます（**Ab → Bb → C**）。勝利、冒険、ステージクリアの高揚感が一気にわき上がります！"
+      ja: "同主短調からそのまま借りてきた、2つの力強いメジャーコード、**♭VI（Ab）**と**♭VII（Bb）**が、全音ずつ上へ進みます（**Ab → Bb → C**）。勝利、冒険、ステージクリアの高揚感が一気にわき上がります！",
+      ko: "여기서는 **♭VI(A♭ 메이저)**와 **♭VII(B♭ 메이저)**, 단조 세계의 힘찬 메이저 코드 두 개가 갑자기 나타나요. 베이스가 온음씩 씩씩하게 올라가면(**A♭ → B♭ → C**) 승리와 모험, 스테이지 클리어의 벅찬 느낌이 바로 생겨요!"
     }),
     songs: [
       text({
@@ -1860,7 +1942,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Super Mario Bros.» – φανφάρα τέλους πίστας (Nintendo)",
         fi: "”Super Mario Bros.” – kentän läpäisyn fanfaari (Nintendo)",
         pt: "“Super Mario Bros.”, fanfarra de fase concluída (Nintendo)",
-        ja: "「スーパーマリオブラザーズ」– コースクリアのファンファーレ（任天堂）"
+        ja: "「スーパーマリオブラザーズ」– コースクリアのファンファーレ（任天堂）",
+        ko: "“슈퍼 마리오브라더스” – 스테이지 클리어 팡파르 (닌텐도)"
       }),
       text({
         "de": "„With a Little Help from My Friends“ – The Beatles / Joe Cocker (Schluss)",
@@ -1881,7 +1964,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«With a Little Help from My Friends» – The Beatles / Joe Cocker (φινάλε)",
         fi: "”With a Little Help from My Friends” – The Beatles / Joe Cocker (loppu)",
         pt: "“With a Little Help from My Friends”, The Beatles / Joe Cocker (final)",
-        ja: "「ウィズ・ア・リトル・ヘルプ・フロム・マイ・フレンズ」– ザ・ビートルズ／ジョー・コッカー（終わりの部分）"
+        ja: "「ウィズ・ア・リトル・ヘルプ・フロム・マイ・フレンズ」– ザ・ビートルズ／ジョー・コッカー（終わりの部分）",
+        ko: "“With a Little Help from My Friends” – 비틀스 / 조 코커 (끝부분)"
       }),
       text({
         "de": "„P.S. I Love You“ – The Beatles & klassische Rock-Outros",
@@ -1902,7 +1986,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«P.S. I Love You» – The Beatles και κλασικά φινάλε ροκ συναυλιών",
         fi: "”P.S. I Love You” – The Beatles ja areenarockin klassiset loput",
         pt: "“P.S. I Love You”, The Beatles, e finais clássicos de rock de arena",
-        ja: "「P.S.アイ・ラヴ・ユー」– ザ・ビートルズ、アリーナロックの定番の終わり方"
+        ja: "「P.S.アイ・ラヴ・ユー」– ザ・ビートルズ、アリーナロックの定番の終わり方",
+        ko: "“P.S. I Love You” – 비틀스, 고전적인 록 아웃트로"
       })
     ]
   },
@@ -1928,7 +2013,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η πτώση των σταδίων (μιξολύδια)",
       fi: "Stadionrockin kadenssi (miksolyydinen)",
       pt: "A cadência do rock de estádio (mixolídia)",
-      ja: "スタジアムロックの終止（ミクソリディア）"
+      ja: "スタジアムロックの終止（ミクソリディア）",
+      ko: "스타디움 록 진행 (믹솔리디안)"
     }),
     formula: "I – ♭VII – IV – I",
     tag: text({
@@ -1950,7 +2036,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Ροκ και γκρουβ",
       fi: "Rock ja asenne",
       pt: "Rock e atitude",
-      ja: "ロックと堂々たるノリ"
+      ja: "ロックと堂々たるノリ",
+      ko: "록과 그루브"
     }),
     tagClass: "tag-sage",
     bars: ["I", "bVII", "IV", "I"],
@@ -1973,7 +2060,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Χωρίς κλασικό προσαγωγέα και χωρίς ακαδημαϊκή αυστηρότητα: όταν τη θέση της V παίρνει η **♭VII (B♭ σε Ντο μείζονα)**, η τονική αποκτά έναν γήινο, επαναστατικό μιξολύδιο χαρακτήρα. Πέφτεις άνετα έναν τόνο από την **I** στη **♭VII** και γυρίζεις με δύναμη στο σπίτι μέσα από την **IV**.",
       fi: "Ei terävää johtosäveltä, ei koulukirjan jäykkyyttä: kun V asteen tilalla on **♭VII (C-duurissa B-duuri, jossa on B eikä johtosävel H)**, toonika saa maanläheisen, kapinallisen rocksoinnin (miksolyydinen). **I** asteelta pudotaan rennosti kokosävelaskel **♭VII** asteelle ja vyörytään **IV** asteen kautta voimalla kotiin.",
       pt: "Sem sensível clássica e sem rigidez de manual: trocar o V por **♭VII (Si♭ maior em Dó)** dá à tônica um andar mixolídio, terroso e rebelde. Você desce um tom de **I** para **♭VII** e volta para casa com força pelo **IV**.",
-      ja: "古典的な導音も、教科書のような堅さもありません。Vの代わりに**♭VII（ハ長調ならBb）**を使うと、トニックに土の香りのする、反抗的なミクソリディアのロックのノリが生まれます。**I**から**♭VII**へ全音気楽に下がり、**IV**を通って力強く家へ戻ります。"
+      ja: "古典的な導音も、教科書のような堅さもありません。Vの代わりに**♭VII（ハ長調ならBb）**を使うと、トニックに土の香りのする、反抗的なミクソリディアのロックのノリが生まれます。**I**から**♭VII**へ全音気楽に下がり、**IV**を通って力強く家へ戻ります。",
+      ko: "뾰족한 이끎음도, 뻣뻣한 교과서식 끝맺음도 없어요. **♭VII(B♭ 메이저, 이끎음 B 대신 B♭)** 덕분에 C 메이저가 흙냄새 나는 반항적인 록의 성격을 얻어요(믹솔리디안 음계). **I**에서 느긋하게 온음 아래 **♭VII**로 떨어지고, **IV**를 거쳐 묵직하게 집으로 굴러가요."
     }),
     songs: [
       text({
@@ -1995,7 +2083,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Sweet Child o’ Mine» – Guns N’ Roses",
         fi: "”Sweet Child o’ Mine” – Guns N’ Roses",
         pt: "“Sweet Child o’ Mine”, Guns N’ Roses",
-        ja: "「スウィート・チャイルド・オブ・マイン」– ガンズ・アンド・ローゼズ"
+        ja: "「スウィート・チャイルド・オブ・マイン」– ガンズ・アンド・ローゼズ",
+        ko: "“Sweet Child o’ Mine” – 건스 앤 로지스"
       }),
       text({
         "de": "„Sympathy for the Devil“ – The Rolling Stones",
@@ -2016,7 +2105,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Sympathy for the Devil» – The Rolling Stones",
         fi: "”Sympathy for the Devil” – The Rolling Stones",
         pt: "“Sympathy for the Devil”, The Rolling Stones",
-        ja: "「悪魔を憐れむ歌」– ザ・ローリング・ストーンズ"
+        ja: "「悪魔を憐れむ歌」– ザ・ローリング・ストーンズ",
+        ko: "“Sympathy for the Devil” – 롤링 스톤스"
       }),
       text({
         "de": "„Hey Jude“ – The Beatles (Refrain-Outro)",
@@ -2037,7 +2127,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Hey Jude» – The Beatles (λούπα του φινάλε)",
         fi: "”Hey Jude” – The Beatles (kertosäkeen kierto)",
         pt: "“Hey Jude”, The Beatles (coro final)",
-        ja: "「ヘイ・ジュード」– ザ・ビートルズ（終わりのコーラス）"
+        ja: "「ヘイ・ジュード」– ザ・ビートルズ（終わりのコーラス）",
+        ko: "“Hey Jude” – 비틀스 (후렴 아웃트로)"
       }),
       text({
         "de": "„Royals“ – Lorde",
@@ -2058,7 +2149,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Royals» – Lorde",
         fi: "”Royals” – Lorde",
         pt: "“Royals”, Lorde",
-        ja: "「ロイヤルズ」– ロード"
+        ja: "「ロイヤルズ」– ロード",
+        ko: "“Royals” – 로드"
       })
     ]
   },
@@ -2084,7 +2176,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η ανδαλουσιανή πτώση",
       fi: "Andalusialainen kadenssi",
       pt: "A cadência andaluza",
-      ja: "アンダルシア終止"
+      ja: "アンダルシア終止",
+      ko: "안달루시아 종지"
     }),
     formula: "vi – V – IV – III7",
     tag: text({
@@ -2106,7 +2199,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Φλαμένκο και δράμα",
       fi: "Flamenco ja draama",
       pt: "Flamenco e drama",
-      ja: "フラメンコと情熱"
+      ja: "フラメンコと情熱",
+      ko: "플라멩코와 극적인 감정"
     }),
     tagClass: "tag-peach",
     bars: ["vi", "V", "IV", "III7"],
@@ -2129,7 +2223,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Αιώνες πάθους σε τέσσερις συγχορδίες: το μπάσο κατεβαίνει ασταμάτητα βήμα βήμα (**A → G → F → E**) και φτάνει στη φλογερή μείζονα δεσπόζουσα **E7 (III7)**, που τραβά αμέσως πίσω στην αρχή του κύκλου.",
       fi: "Vuosisatojen intohimo neljässä soinnussa: basso astelee vääjäämättä alas (**A → G → F → E**), kunnes tulinen duuridominantti **E7 (III7)** leimahtaa ja kääntää kierron taas alkuun.",
       pt: "Séculos de paixão em quatro acordes: o baixo desce sem parar, grau por grau (**Lá → Sol → Fá → Mi**), até acender a ardente dominante maior **E7 (III7)**, que chama de volta para mais uma volta do ciclo.",
-      ja: "4つのコードに込められた、何世紀もの情熱。バスが一歩ずつ容赦なく下がり（**A → G → F → E**）、燃えるようなメジャーのドミナント**E7（III7）**で輝いて、また始めへと引き戻します。"
+      ja: "4つのコードに込められた、何世紀もの情熱。バスが一歩ずつ容赦なく下がり（**A → G → F → E**）、燃えるようなメジャーのドミナント**E7（III7）**で輝いて、また始めへと引き戻します。",
+      ko: "수백 년 동안 열정과 극적인 감정의 상징이었어요. 베이스가 멈추지 않고 한 음씩 내려가요(**A → G → F → E**). 그러다 불같은 메이저 코드 **E7(III7)**이 고개를 확 들게 하고 처음부터 다시 돌게 해요."
     }),
     songs: [
       text({
@@ -2151,7 +2246,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Hit the Road Jack» – Ray Charles",
         fi: "”Hit the Road Jack” – Ray Charles",
         pt: "“Hit the Road Jack”, Ray Charles",
-        ja: "「旅立てジャック」– レイ・チャールズ"
+        ja: "「旅立てジャック」– レイ・チャールズ",
+        ko: "“Hit the Road Jack” – 레이 찰스"
       }),
       text({
         "de": "„Smooth Criminal“ – Michael Jackson",
@@ -2172,7 +2268,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Smooth Criminal» – Michael Jackson",
         fi: "”Smooth Criminal” – Michael Jackson",
         pt: "“Smooth Criminal”, Michael Jackson",
-        ja: "「スムーズ・クリミナル」– マイケル・ジャクソン"
+        ja: "「スムーズ・クリミナル」– マイケル・ジャクソン",
+        ko: "“Smooth Criminal” – 마이클 잭슨"
       }),
       text({
         "de": "„Sultans of Swing“ – Dire Straits (Ende des Verses)",
@@ -2193,7 +2290,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Sultans of Swing» – Dire Straits (τέλος του κουπλέ)",
         fi: "”Sultans of Swing” – Dire Straits (säkeistön loppu)",
         pt: "“Sultans of Swing”, Dire Straits (fim da estrofe)",
-        ja: "「悲しきサルタン」– ダイアー・ストレイツ（Aメロの終わり）"
+        ja: "「悲しきサルタン」– ダイアー・ストレイツ（Aメロの終わり）",
+        ko: "“Sultans of Swing” – 다이어 스트레이츠 (벌스의 끝)"
       }),
       text({
         "de": "„Stairway to Heaven“ – Led Zeppelin (Rock-Finale)",
@@ -2214,7 +2312,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Stairway to Heaven» – Led Zeppelin (ροκ φινάλε)",
         fi: "”Stairway to Heaven” – Led Zeppelin (rockfinaali)",
         pt: "“Stairway to Heaven”, Led Zeppelin (final roqueiro)",
-        ja: "「天国への階段」– レッド・ツェッペリン（ロックの終結部）"
+        ja: "「天国への階段」– レッド・ツェッペリン（ロックの終結部）",
+        ko: "“Stairway to Heaven” – 레드 제플린 (록 피날레)"
       })
     ]
   },
@@ -2240,7 +2339,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Το turnaround της τζαζ: ii–V–I",
       fi: "Jazzin ii–V–I-turnaround",
       pt: "O ii–V–I do jazz",
-      ja: "ジャズのツーファイブワン（ii–V–I）"
+      ja: "ジャズのツーファイブワン（ii–V–I）",
+      ko: "재즈 턴어라운드 (ii–V–I, 투-파이브-원)"
     }),
     formula: "ii – V7 – I – I",
     tag: text({
@@ -2262,7 +2362,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Τζαζ και γκρουβ",
       fi: "Jazz ja soul",
       pt: "Jazz e soul",
-      ja: "ジャズとソウル"
+      ja: "ジャズとソウル",
+      ko: "재즈와 그루브"
     }),
     tagClass: "tag-sage",
     bars: ["ii", "V7", "I", "I"],
@@ -2285,7 +2386,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Στην τζαζ και στη soul η ζεστή ελάσσονα συγχορδία της δεύτερης βαθμίδας (**ii**, Dm σε Ντο μείζονα) παίρνει τη θέση της IV. Στο **ii → V7 → I** το μπάσο κατεβαίνει σε κάθε αλλαγή κατά μια καθαρή πέμπτη (ρε → σολ → ντο), την πιο δυνατή φυσική κίνηση θεμελίων στη δυτική αρμονία.",
       fi: "Jazzissa ja soulissa IV asteen paikalla on lämmin toisen asteen mollisointu (**ii**, C-duurissa Dm). Kulussa **ii → V7 → I** basso laskee jokaisessa soinnunvaihdossa puhtaan kvintin (D → G → C) – se on länsimaisen harmonian vahvin luonnollinen pohjasävelten liike.",
       pt: "No jazz e no soul, o caloroso acorde menor do segundo grau (**ii**, Dm em Dó) entra no lugar do IV. Em **ii → V7 → I**, o baixo desce uma quinta justa a cada troca de acorde (Ré → Sol → Dó): o movimento de fundamentais mais forte da harmonia ocidental.",
-      ja: "ジャズやソウルでは、IVの代わりに温かいマイナーの2番目のコード（**ii**、ハ長調ではDm）が入ります。**ii → V7 → I**では、コードが変わるたびにバスが完全5度下がります（D → G → C）。西洋のハーモニーで、最も自然で力強い根音の動きです。"
+      ja: "ジャズやソウルでは、IVの代わりに温かいマイナーの2番目のコード（**ii**、ハ長調ではDm）が入ります。**ii → V7 → I**では、コードが変わるたびにバスが完全5度下がります（D → G → C）。西洋のハーモニーで、最も自然で力強い根音の動きです。",
+      ko: "재즈와 소울에서는 부드러운 2도 화음(**ii**, 다장조에서는 Dm)이 보통의 IV를 자주 대신해요. **ii**에서 **V7**, **I**으로 갈 때마다 베이스가 완전5도씩 내려가요(D → G → C). 서양 음악에서 가장 자연스러운 중력의 움직임이에요."
     }),
     songs: [
       text({
@@ -2307,7 +2409,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Sunday Morning» – Maroon 5 (σχεδόν όλο το τραγούδι είναι ii – V7 – I!)",
         fi: "”Sunday Morning” – Maroon 5 (lähes koko kappale on ii – V7 – I!)",
         pt: "“Sunday Morning”, Maroon 5 (quase a música inteira é ii – V7 – I!)",
-        ja: "「サンデイ・モーニング」– マルーン5（ほぼ全曲がii – V7 – I！）"
+        ja: "「サンデイ・モーニング」– マルーン5（ほぼ全曲がii – V7 – I！）",
+        ko: "“Sunday Morning” – 마룬 5 (노래 전체가 거의 ii – V7 – I뿐이에요!)"
       }),
       text({
         "de": "„Autumn Leaves“ – Jazz-Standard",
@@ -2328,7 +2431,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Autumn Leaves» – στάνταρ της τζαζ",
         fi: "”Autumn Leaves” – jazzstandardi",
         pt: "“Autumn Leaves”, standard de jazz",
-        ja: "「枯葉」– ジャズスタンダード"
+        ja: "「枯葉」– ジャズスタンダード",
+        ko: "“Autumn Leaves” (고엽) – 재즈 스탠더드"
       }),
       text({
         "de": "„Fly Me to the Moon“ – Frank Sinatra",
@@ -2349,7 +2453,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Fly Me to the Moon» – Frank Sinatra",
         fi: "”Fly Me to the Moon” – Frank Sinatra",
         pt: "“Fly Me to the Moon”, Frank Sinatra",
-        ja: "「フライ・ミー・トゥ・ザ・ムーン」– フランク・シナトラ"
+        ja: "「フライ・ミー・トゥ・ザ・ムーン」– フランク・シナトラ",
+        ko: "“Fly Me to the Moon” – 프랭크 시나트라"
       })
     ]
   },
@@ -2375,7 +2480,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Το στάνταρ του swing (I–vi–ii–V)",
       fi: "Swingstandardi (I–vi–ii–V)",
       pt: "O standard de swing (I–vi–ii–V)",
-      ja: "スウィングの定番（I–vi–ii–V）"
+      ja: "スウィングの定番（I–vi–ii–V）",
+      ko: "스윙의 표준 (I–vi–ii–V)"
     }),
     formula: "Imaj7 – vi – ii – V7 – Imaj7",
     tag: text({
@@ -2397,7 +2503,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Swing και στάνταρ",
       fi: "Swing ja standardit",
       pt: "Swing e standards",
-      ja: "スウィングとスタンダード"
+      ja: "スウィングとスタンダード",
+      ko: "스윙과 스탠더드"
     }),
     tagClass: "tag-lilac",
     bars: ["Imaj7", "vi", "ii", "V7", "Imaj7"],
@@ -2420,7 +2527,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η ώριμη εκδοχή του doo-wop των ’50s στην τζαζ: με τη μεγάλη εβδόμη στην **Imaj7 (Cmaj7)** το σπίτι αποκτά βελούδινη λάμψη και μετά το **vi → ii → V7** γλιστρά ομαλά στον κύκλο των πεμπτών.",
       fi: "50-luvun doo-wopin aikuinen jazzserkku: suuri septimi soinnussa **Imaj7 (Cmaj7)** antaa kodille samettisen hohteen, minkä jälkeen **vi → ii → V7** liukuu pehmeästi pitkin kvinttiympyrää.",
       pt: "O primo jazzístico e elegante do doo-wop dos anos 50: com a sétima maior, o **Imaj7 (Cmaj7)** dá à casa um brilho aveludado, e **vi → ii → V7** desliza com suavidade pelo círculo das quintas.",
-      ja: "50年代ドゥーワップの、大人びたジャズの親戚です。**Imaj7（Cmaj7）**の長7度が家にビロードのようなきらめきを添え、そこから**vi → ii → V7**が五度圏をなめらかに進みます。"
+      ja: "50年代ドゥーワップの、大人びたジャズの親戚です。**Imaj7（Cmaj7）**の長7度が家にビロードのようなきらめきを添え、そこから**vi → ii → V7**が五度圏をなめらかに進みます。",
+      ko: "50년대 진행의 어른스러운 재즈 자매예요. **Imaj7(Cmaj7)**의 장7도 음이 집을 은은한 윤기로 꾸며 주고, 그다음 **vi → ii → V7**이 5도권을 따라 매끄럽게 마디를 넘어가요."
     }),
     songs: [
       text({
@@ -2442,7 +2550,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«I Got Rhythm» – George Gershwin (Rhythm Changes)",
         fi: "”I Got Rhythm” – George Gershwin (Rhythm Changes)",
         pt: "“I Got Rhythm”, George Gershwin (Rhythm Changes)",
-        ja: "「アイ・ガット・リズム」– ジョージ・ガーシュウィン（循環コード）"
+        ja: "「アイ・ガット・リズム」– ジョージ・ガーシュウィン（循環コード）",
+        ko: "“I Got Rhythm” – 조지 거슈윈 (리듬 체인지)"
       }),
       text({
         "de": "„Blue Moon“ – Richard Rodgers",
@@ -2463,7 +2572,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Blue Moon» – Richard Rodgers",
         fi: "”Blue Moon” – Richard Rodgers",
         pt: "“Blue Moon”, Richard Rodgers",
-        ja: "「ブルー・ムーン」– リチャード・ロジャース"
+        ja: "「ブルー・ムーン」– リチャード・ロジャース",
+        ko: "“Blue Moon” – 리처드 로저스"
       }),
       text({
         "de": "„Heart and Soul“ – Hoagy Carmichael",
@@ -2484,7 +2594,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Heart and Soul» – Hoagy Carmichael",
         fi: "”Heart and Soul” – Hoagy Carmichael",
         pt: "“Heart and Soul”, Hoagy Carmichael",
-        ja: "「ハート・アンド・ソウル」– ホーギー・カーマイケル"
+        ja: "「ハート・アンド・ソウル」– ホーギー・カーマイケル",
+        ko: "“Heart and Soul” – 호기 카마이클"
       })
     ]
   },
@@ -2510,7 +2621,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η αντικατάσταση τριτόνου",
       fi: "Tritonuskorvaus",
       pt: "A substituição tritonal",
-      ja: "裏コード（トライトーン代理）"
+      ja: "裏コード（トライトーン代理）",
+      ko: "트라이톤 대리"
     }),
     formula: "ii – ♭II7 – I – I",
     tag: text({
@@ -2532,7 +2644,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Μυστικό όπλο της τζαζ",
       fi: "Jazzin salainen ase",
       pt: "Arma secreta do jazz",
-      ja: "ジャズの秘密兵器"
+      ja: "ジャズの秘密兵器",
+      ko: "재즈의 비밀 무기"
     }),
     tagClass: "tag-peach",
     bars: ["ii", "bII7", "I", "I"],
@@ -2555,7 +2668,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Πώς μπορεί η **D♭7 (♭II7)** να αντικαταστήσει τη **G7 (V7)** σε Ντο μείζονα; Γιατί και οι δύο συγχορδίες έχουν τις ίδιες νότες-οδηγούς σε **τρίτονο** (**φα και σι/ντο♭**)! Ταυτόχρονα το μπάσο γλιστρά χρωματικά κατευθείαν στο σπίτι: **ρε → ρε♭ → ντο**.",
       fi: "Miten **Des7 (♭II7)** voi korvata C-duurissa soinnun **G7 (V7)**? Siten, että molemmissa on täsmälleen sama **tritonus** (**F ja H / Ces**)! Samalla basso liukuu puolisävelaskelin suoraan alas kotiin: **D → Des → C**.",
       pt: "Como o **D♭7 (♭II7)** pode substituir o **G7 (V7)** em Dó maior? Porque os dois acordes têm o mesmo **trítono** nas notas-guia (**Fá e Si/Dó♭**)! Enquanto isso, o baixo desliza cromaticamente direto para casa: **Ré → Ré♭ → Dó**.",
-      ja: "なぜハ長調で、**Db7（♭II7）**が**G7（V7）**の代わりになれるのでしょう？ 2つのコードが、同じ**トライトーン**（**FとB/Cb**）を共有しているからです！ そのうえバスは、半音ずつまっすぐ家へ下ります：**D → Db → C**。"
+      ja: "なぜハ長調で、**Db7（♭II7）**が**G7（V7）**の代わりになれるのでしょう？ 2つのコードが、同じ**トライトーン**（**FとB/Cb**）を共有しているからです！ そのうえバスは、半音ずつまっすぐ家へ下ります：**D → Db → C**。",
+      ko: "C 키에서 **G7(V7)** 대신 왜 **D♭7(♭II7)**을 써도 될까요? 두 코드 안에 똑같은 **트라이톤(F와 B / C♭)**이 들어 있기 때문이에요! 게다가 베이스가 반음씩 매끄럽게 내려가요: **D → D♭ → C**."
     }),
     songs: [
       text({
@@ -2577,7 +2691,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«The Girl from Ipanema» – Antônio Carlos Jobim",
         fi: "”The Girl from Ipanema” – Antônio Carlos Jobim",
         pt: "“Garota de Ipanema”, Antônio Carlos Jobim",
-        ja: "「イパネマの娘」– アントニオ・カルロス・ジョビン"
+        ja: "「イパネマの娘」– アントニオ・カルロス・ジョビン",
+        ko: "“The Girl from Ipanema” – 안토니우 카를루스 조빙"
       }),
       text({
         "de": "Typische Schlusswendungen in Lo-Fi Hip-Hop, Neo-Soul und Gospel",
@@ -2598,7 +2713,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "Χαρακτηριστικά κλεισίματα στο lo-fi hip-hop, στη neo-soul και στο γκόσπελ",
         fi: "Lo-fi-hiphopin, neosoulin ja gospelin tunnusomaiset lopetukset",
         pt: "Finais típicos de lo-fi hip-hop, neo soul e gospel",
-        ja: "ローファイ・ヒップホップ、ネオソウル、ゴスペルでおなじみの終わり方"
+        ja: "ローファイ・ヒップホップ、ネオソウル、ゴスペルでおなじみの終わり方",
+        ko: "로파이 힙합, 네오 소울, 가스펠의 전형적인 끝맺음"
       })
     ]
   },
@@ -2624,7 +2740,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η πτώση του μπλουζ (με συγχορδίες 7)",
       fi: "Blueskadenssi (dominanttiblues)",
       pt: "A cadência do blues (acordes de dominante)",
-      ja: "ブルースの終止"
+      ja: "ブルースの終止",
+      ko: "블루스 진행 (도미넌트 블루스)"
     }),
     formula: "I7 – IV7 – I7 – V7 – IV7 – I7",
     tag: text({
@@ -2646,7 +2763,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Μπλουζ και rock’n’roll",
       fi: "Blues ja rock’n’roll",
       pt: "Blues e rock’n’roll",
-      ja: "ブルースとロックンロール"
+      ja: "ブルースとロックンロール",
+      ko: "블루스와 로큰롤"
     }),
     tagClass: "tag-peach",
     bars: ["I7", "IV7", "I7", "V7", "IV7", "I7"],
@@ -2669,7 +2787,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
       el: "Η κλασική αρμονία κρατά τις συγχορδίες με μικρή εβδόμη τύπου δεσπόζουσας μόνο για τη V. Το μπλουζ πετά αυτόν τον κανόνα από το παράθυρο και δίνει σε κάθε κύρια συγχορδία (**I7, IV7, V7**) την τραχιά τριβή ανάμεσα σε μεγάλη τρίτη και μικρή εβδόμη. Καθαρό μπλουζ!",
       fi: "Klassisessa harmoniassa dominanttiseptimisointu kuuluu vain V asteelle. Blues heittää säännön menemään ja maustaa jokaisen pääsoinnun (**I7, IV7, V7**) suuren terssin ja pienen septimin karhealla kitkalla – pelkkää bluesasennetta.",
       pt: "A harmonia clássica reserva a sétima da dominante para o V. O blues joga essa regra pela janela e tempera todos os acordes principais (**I7, IV7, V7**) com o atrito entre a terça maior e a sétima menor. Pura atitude de blues.",
-      ja: "古典的な和声では、属七の和音はVだけのものです。ブルースはこの決まりを放り出し、3つの主要コードすべて（**I7、IV7、V7**）に、長3度と短7度の荒々しいぶつかりで味を付けます。これこそブルースです。"
+      ja: "古典的な和声では、属七の和音はVだけのものです。ブルースはこの決まりを放り出し、3つの主要コードすべて（**I7、IV7、V7**）に、長3度と短7度の荒々しいぶつかりで味を付けます。これこそブルースです。",
+      ko: "고전 화성학에서는 주로 V에 단7도 음이 붙어요(**V7**). 블루스는 이 규칙을 던져 버리고 기본 화음 세 개 모두(**I7, IV7, V7**)에 장3도와 단7도의 거칠고 흙냄새 나는 부딪침을 줘요. 바로 거기서 흉내 낼 수 없는 블루스의 느낌이 태어나요."
     }),
     songs: [
       text({
@@ -2691,7 +2810,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Johnny B. Goode» – Chuck Berry",
         fi: "”Johnny B. Goode” – Chuck Berry",
         pt: "“Johnny B. Goode”, Chuck Berry",
-        ja: "「ジョニー・B.グッド」– チャック・ベリー"
+        ja: "「ジョニー・B.グッド」– チャック・ベリー",
+        ko: "“Johnny B. Goode” – 척 베리"
       }),
       text({
         "de": "„Hound Dog“ – Elvis Presley",
@@ -2712,7 +2832,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Hound Dog» – Elvis Presley",
         fi: "”Hound Dog” – Elvis Presley",
         pt: "“Hound Dog”, Elvis Presley",
-        ja: "「ハウンド・ドッグ」– エルヴィス・プレスリー"
+        ja: "「ハウンド・ドッグ」– エルヴィス・プレスリー",
+        ko: "“Hound Dog” – 엘비스 프레슬리"
       }),
       text({
         "de": "„Sweet Home Chicago“ – Robert Johnson / Blues Brothers",
@@ -2733,7 +2854,8 @@ registerData("CADENCE_ENCYCLOPEDIA", [
         el: "«Sweet Home Chicago» – Robert Johnson / The Blues Brothers",
         fi: "”Sweet Home Chicago” – Robert Johnson / The Blues Brothers",
         pt: "“Sweet Home Chicago”, Robert Johnson / The Blues Brothers",
-        ja: "「スウィート・ホーム・シカゴ」– ロバート・ジョンソン／ブルース・ブラザース"
+        ja: "「スウィート・ホーム・シカゴ」– ロバート・ジョンソン／ブルース・ブラザース",
+        ko: "“Sweet Home Chicago” – 로버트 존슨 / 블루스 브라더스"
       })
     ]
   }

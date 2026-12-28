@@ -1032,6 +1032,17 @@
   line-height: 1.75;
 }
 
+/* KOREANISCH: Umbruch nur zwischen Wörtern, sonst trennt der Browser mitten im Wort. Nur was allein zu lang ist, bricht. */
+:root[data-lang="ko"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Silbenblöcke sind höher als lateinische Kleinbuchstaben, lange Wissenstexte brauchen etwas mehr Zeilenabstand */
+[data-lang="ko"] :is(#knowledgeDetailContent, #categoryHelpContent) :is(p, li, dd) {
+  line-height: 1.7;
+}
+
 /* Musikalische Inseln bleiben strikt links-nach-rechts */
 [dir="rtl"] .piano-keyboard,
 [dir="rtl"] .solfege-keyboard-wrap,

@@ -24,7 +24,8 @@ registerArticle({
     el: "Γιατί το πιάνο είναι επίτηδες ξεκούρδιστο;",
     fi: "Miksi piano on tarkoituksella epävireessä?",
     pt: "Por que o piano é desafinado de propósito?",
-    ja: "ピアノは、なぜわざとずらして調律する？"
+    ja: "ピアノは、なぜわざとずらして調律する？",
+    ko: "피아노는 왜 일부러 어긋나게 조율할까요?"
   }),
   subtitle: text({
     "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Φυσικό και συγκερασμένο κούρδισμα, το πυθαγόρειο κόμμα και τι σημαίνει «Sweetened» στο κουρδιστήρι",
     fi: "Puhdas ja tasavireinen viritys, pythagoralainen komma ja mitä ”Sweetened” tarkoittaa viritysmittarissa",
     pt: "Afinação pura e temperamento igual, a coma pitagórica e o que “Sweetened” significa no afinador",
-    ja: "純正律と平均律、ピタゴラスコンマ、そしてチューナーの「スウィートン」の意味"
+    ja: "純正律と平均律、ピタゴラスコンマ、そしてチューナーの「スウィートン」の意味",
+    ko: "순정률과 평균율, 피타고라스 콤마, 그리고 튜너의 ‘Sweetened’가 뜻하는 것"
   }),
   tag: text({
     "de": "Stimmung & Akustik",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Κούρδισμα και ακουστική",
     fi: "Viritys ja akustiikka",
     pt: "Afinação e acústica",
-    ja: "音律と音響"
+    ja: "音律と音響",
+    ko: "조율과 음향"
   }),
   render: articleBody(html({
     de: `
@@ -1529,6 +1532,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>チューナーを開く →</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">조율과 음향</span>
+        <h2>날마다 듣고 있는 타협</h2>
+        <p class="article-lead">
+          막 조율한 피아노도 엄밀히 말하면 거의 모든 음정이 아주 조금 어긋나 있어요. 완전히 일부러 그렇게 해요. 그래야 같은 건반에서 장조와 단조 24개를 모두 연주할 수 있거든요. 그 뒤에는 음악가들이 2,000년 넘게 씨름해 온 계산 문제가 있어요.
+        </p>
+
+        <h3>순정 음정: 간단한 정수비</h3>
+        <p>
+          두 음이 유난히 고요하게 함께 울리면 주파수가 간단한 비를 이뤄요. 옥타브 <strong>2 : 1</strong>, 완전5도 <strong>3 : 2</strong>, 장3도 <strong>5 : 4</strong>예요. 그러면 배음이 꼭 겹쳐서 맥놀이가 생기지 않아요.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">‘협화와 불협화’ 글로 가기 →</button>
+        </div>
+
+        <h3>문제: 완전5도 열두 개는 딱 맞아떨어지지 않아요</h3>
+        <p>
+          순정 완전5도를 열두 번 쌓으면(C – G – D – A – E – …) 일곱 옥타브 위의 C로 돌아와야 해요. 그런데 실제로는 5도 탑이 조금 더 높아요. (3/2)¹²는 약 129.75인데, 일곱 옥타브는 꼭 2⁷ = 128이에요. 이 약 23.5센트의 틈, 반음의 거의 4분의 1이 <strong>피타고라스 콤마</strong>예요.
+        </p>
+        <div class="article-highlight-box">
+          <h4>듣기 체크: 콤마</h4>
+          <p>먼저 보통의 C, 그다음 둘을 동시에 들어요. 순정 완전5도 열두 개 끝에 있는 C(처음 옥타브로 옮긴 것)와 원래 C예요. 일렁이는 소리가 바로 어딘가에 숨겨야 하는 그 틈이에요.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ 원래 C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ 5도를 쌓은 C + 원래 C</button>
+          </div>
+        </div>
+
+        <h3>해결책: 모든 반음을 똑같은 크기로</h3>
+        <p><strong>평균율</strong>은 콤마를 완전5도 열두 개에 공평하게 나눠요. 반음이 모두 정확히 같은 크기(100센트)예요. 그 결과:</p>
+        <ul class="article-steps-list">
+          <li><strong>완전5도:</strong> 겨우 2센트쯤 좁아서 거의 순정이에요. 들려도 느린 맥놀이 정도예요.</li>
+          <li><strong>장3도:</strong> 약 14센트 넓어요. 잘 들으면 빠르게 떨리는 소리를 알아차릴 수 있어요.</li>
+          <li><strong>그 대신:</strong> 모든 조가 똑같이 좋게 들리고, 조바꿈과 조옮김이 끝없이 가능해요.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>듣기 체크: 순정률과 평균율</h4>
+          <p>평균율 장3도의 빠른 떨림에 귀 기울여 보세요. 순정 장3도에서는 소리가 가만히 서 있어요. 완전5도에서는 차이가 훨씬 작아요.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ 순정 장3도 (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ 평균율 장3도</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ 순정 완전5도 (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ 평균율 완전5도</button>
+          </div>
+        </div>
+
+        <h3>역사 들여다보기</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>피타고라스 음률 (중세)</h5>
+            <p>완전5도는 순정이지만 장3도가 아주 날카로워요. 주로 완전5도와 옥타브로 이루어진 음악에 어울려요.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>가온음률 (르네상스와 초기 바로크)</h5>
+            <p>장3도는 순정이지만 쓸 수 없는 ‘늑대 5도’가 생겨요. 먼 조는 어긋나게 들려서 피했어요.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>웰 템퍼라먼트와 평균율</h5>
+            <p>바흐의 <em>평균율 클라비어 곡집</em>(1722)은 24개 조를 모두 연주할 수 있음을 보여 줬어요. 다만 그때는 조마다 색이 조금씩 달랐어요. 완전히 고른 평균율은 19세기에 자리 잡아 오늘의 표준이 됐어요.</p>
+          </div>
+        </div>
+
+        <h3>튜너와는 무슨 상관일까요?</h3>
+        <ul class="article-steps-list">
+          <li><strong>평균율:</strong> 기본 설정이에요. 모든 줄을 평균율 음높이에 맞춰요.</li>
+          <li><strong>Sweetened (기타, ‘인토네이션’ 항목):</strong> 프렛은 평균율로 박혀 있지만, 줄을 누르면 장력과 손가락 힘 때문에 많은 음이 살짝 올라가요. 그래서 Sweetened 조율은 대부분의 줄을 0.5~2센트 남짓 낮게 맞추고 B줄을 기준으로 그대로 둬요. 첫 포지션의 오픈 코드가 더 둥글게 들려요.</li>
+          <li><strong>레일스백 (피아노, ‘스트레치’ 항목):</strong> 피아노 줄은 뻣뻣해서 배음이 조금 높게 나와요. 그래서 조율사는 옥타브를 넓혀요. 저음은 더 낮게, 고음은 더 높게, 양 끝에서는 최대 30센트까지요. 이 곡선의 이름은 물리학자 O. L. 레일스백에서 왔어요.</li>
+          <li><strong>기준음:</strong> A = 440 Hz가 국제 표준이에요. 많은 오케스트라는 조금 높은 442나 443 Hz로, 바로크 합주단은 흔히 더 낮은 415 Hz로 맞춰요. 튜너에서는 A 조절기로 값을 정해요.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>튜너 열기 →</button>
         </div>
       </div>
     `

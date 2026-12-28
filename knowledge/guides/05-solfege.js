@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     el: "Οδηγός • Σολφέζ",
     fi: "Näin se toimii: Solmisaatio",
     pt: "Como funciona • Solfejo",
-    ja: "仕組み • 階名"
+    ja: "仕組み • 階名",
+    ko: "안내 • 계이름"
   }),
   title: text({
     "de": "So funktioniert das Solfège-Training",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     el: "Πώς λειτουργεί το λειτουργικό σολφέζ",
     fi: "Näin funktionaalinen solmisaatio toimii",
     pt: "Como funciona o solfejo relativo",
-    ja: "階名の練習の仕組み"
+    ja: "階名の練習の仕組み",
+    ko: "계이름 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     el: "Το σχετικό σολφέζ (κινητό Do) χτίζει τη σχετική σου ακοή σε μείζονα και ελάσσονα: μαθαίνεις να αναγνωρίζεις κάθε βαθμίδα (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ή αριθμούς) από τη χαρακτηριστική της ένταση και έλξη μέσα στην τονικότητα.",
     fi: "Liikkuvan do:n solmisaatio rakentaa suhteellista sävelkorvaa duurissa ja mollissa: opit tunnistamaan jokaisen sävelasteen (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te tai asteiden numerot) sille ominaisesta jännitteestä ja vedosta sävellajissa.",
     pt: "O solfejo relativo (dó móvel) desenvolve o ouvido relativo em maior e menor: você aprende a reconhecer cada grau da escala (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou números) pela tensão e pela atração próprias dele dentro da tonalidade.",
-    ja: "移動ドの階名は、長調でも短調でも、相対的な音感を育てます。調の中のそれぞれの音（長調はド〜シ、短調はラ〜ソ、または音階の番号）を、その音ならではの緊張と引力で聴き分けられるようになります。"
+    ja: "移動ドの階名は、長調でも短調でも、相対的な音感を育てます。調の中のそれぞれの音（長調はド〜シ、短調はラ〜ソ、または音階の番号）を、その音ならではの緊張と引力で聴き分けられるようになります。",
+    ko: "계이름(이동도법)은 장조와 단조의 상대음감을 길러 줘요. 조 안에서 음마다 지닌 긴장과 돌아가려는 힘으로 그 음을 알아듣는 법을 배워요. 장조는 도~시, 단조는 라~솔이에요. 음도 숫자로 바꿔도 돼요."
   }),
   sections: html({
     de: `
@@ -578,6 +581,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>補助、いっしょに歌う、表示、テスト</h4>
         <p>上の<strong>いっしょに歌う</strong>（ハミングの間も選べます）は、主音まで歌って戻るための誘いです。その横で<strong>BPM</strong>を変えられます。鍵盤の上には、<strong>調の表示</strong>（タップで主和音）、<strong>主音</strong>、<strong>音をもう一度</strong>があります。下の<strong>ループ</strong>は問題の音を3秒ごとに繰り返し、<strong>聴くだけ</strong>は自動で答えを表示して解決します。<strong>階名</strong>と<strong>番号</strong>（<code>1〜7</code>／<code>♭3、♭6、♭7</code>）、<strong>自動で次へ</strong>は、<strong>設定</strong>でいつでも切り替えられます。<strong>分野テスト</strong>では、長調、短調、音階の半分、長短の混合、自分で選んだ調を確かめられます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>한 문제가 진행되는 순서</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 조성을 알려 주는 화음 진행:</strong> 처음에 고른 빠르기로 기준 진행이 울려요. 장조는 <code>I – vi – IV – V</code>, 단조는 <code>i – VI – iv – V</code>예요. 귀가 조성에 단단히 자리 잡아요.</li>
+        <li><strong>2. 문제 음 하나:</strong> 뚜렷한 쉼 다음에 연습 범위 안의 음 하나가 들려요.</li>
+        <li><strong>3. 건반으로 답하기:</strong> 연습에 나오는 음에만 이름이 있어요(장조: <em>도–레–미–파–솔–라–시–도</em>, 단조: <em>라–시–도–레–미–파–솔–라</em>, 원하면 <em>음도 숫자</em>). 양옆에 건반이 하나씩 더 보이고, 쓰지 않는 건반은 어두워요.</li>
+        <li><strong>4. 결과와 해결:</strong> 틀린 건반은 소리 없이 틀렸다고만 표시해서 머릿속의 음이 흔들리지 않아요. 맞는 건반은 빛나고, 으뜸음으로 돌아가는 해결을 자동으로 들려줘요(음계의 아래쪽 절반은 아래로, 위쪽 절반은 위로).</li>
+      </ul>
+
+      <h3>음도 맞혀 부르기</h3>
+      <p>여기서는 직접 노래해요. 화음 진행 다음에 음도가 나오면 목소리로 맞혀요. Lauscher가 마이크로 들어요.</p>
+
+      <h3>장조, 단조 &amp; 직접 고른 조 (레벨 구성)</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1 &amp; 2 – 음계의 절반 (음 4개씩):</strong> 건반 네 개만으로 부드럽게 시작해요. 먼저 아래 절반(장조 <code>도~파</code>, 단조 <code>라~레</code>), 그다음 위 절반(장조 <code>솔~도</code>, 단조 <code>미~라</code>)이에요. 조는 <code>다장조</code>나 <code>다단조</code>로 고정돼요.</li>
+        <li><strong>레벨 3 &amp; 4 – 음계 전체 (1옥타브):</strong> <code>다장조</code> / <code>다단조</code>의 일곱 음 모두(레벨 3), 또는 연습하는 동안 바뀌지 않는 무작위 조에서(레벨 4).</li>
+        <li><strong>레벨 5 &amp; 6 – 여러 옥타브:</strong> 문제 음이 더 낮거나 높은 옥타브로도 뛰어요. <code>다장조</code> / <code>다단조</code> 고정(레벨 5), 또는 고정된 무작위 조(레벨 6)예요.</li>
+        <li><strong>레벨 7 &amp; 8 – 조 바꾸기:</strong> 맞힐 때마다 조가 바뀌어요. 먼저 한 옥타브 안에서(레벨 7), 그다음 여러 옥타브에서(레벨 8)예요.</li>
+        <li><strong>장조 &amp; 단조 모두:</strong> 모든 레벨이 장조와 자연단음계에 똑같이 준비되어 있어요.</li>
+        <li><strong>직접 고른 조 (장조 &amp; 단조):</strong> 장조/단조, 조(12개 전체나 무작위), 음 범위(<code>아래 절반</code>, <code>위 절반</code>, <code>음계 전체</code>), 옥타브를 자유롭게 고르세요. 시작하기 전에도, 연습 중에 오른쪽 위 배지를 눌러서도 바꿀 수 있어요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>도움 기능, 따라 부르기, 표기 &amp; 테스트</h4>
+        <p>위쪽의 <strong>따라 부르기</strong>(원하면 허밍할 틈도)는 으뜸음까지 따라 부르게 이끌어 줘요. 그 오른쪽에서 <strong>템포(BPM)</strong>를 조절해요. 건반 위에는 <strong>조 버튼</strong>(장조나 단조의 으뜸화음을 들려줘요), <strong>으뜸음</strong>, <strong>음 다시 듣기</strong>가 있어요. 아래쪽의 <strong>반복 재생 버튼</strong>은 문제 음을 3초마다 되풀이하고, <strong>듣기만</strong>은 해결까지 자동으로 들려줘요. <strong>계이름</strong>과 <strong>숫자</strong>(<code>1–7</code>, 단조는 <code>♭3, ♭6, ♭7</code>), <strong>자동으로 다음</strong>은 <strong>앱 설정</strong>에서 바꿔요. <strong>분야별 테스트</strong>는 장조, 단조, 절반씩, 장조와 단조 번갈아, 직접 고른 조에 있어요.</p>
       </div>
     `
   })

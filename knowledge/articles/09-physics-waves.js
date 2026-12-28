@@ -24,7 +24,8 @@ registerArticle({
     el: "Συμφωνία και διαφωνία: ηχητικά κύματα που χορεύουν",
     fi: "Konsonanssi ja dissonanssi: tanssivat ääniaallot",
     pt: "Consonância e dissonância: ondas sonoras que dançam",
-    ja: "協和と不協和：踊る音の波"
+    ja: "協和と不協和：踊る音の波",
+    ko: "협화와 불협화: 공기의 물결이 춤출 때"
   }),
   subtitle: text({
     "de": "Vom Spektrum über die kritische Bandbreite bis zur Magie des Kontexts",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Από τις απλές αναλογίες ως το κρίσιμο εύρος ζώνης και τα μουσικά συμφραζόμενα",
     fi: "Yksinkertaisista lukusuhteista kriittiseen kaistaan ja musiikilliseen yhteyteen",
     pt: "Das proporções simples à banda crítica e ao contexto musical",
-    ja: "比率の単純さから、臨界帯域、音楽の前後関係まで"
+    ja: "比率の単純さから、臨界帯域、音楽の前後関係まで",
+    ko: "협화의 스펙트럼부터 임계 대역, 맥락의 마법까지"
   }),
   tag: text({
     "de": "Physik & Akustik",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Φυσική και ακουστική",
     fi: "Fysiikka ja akustiikka",
     pt: "Física e acústica",
-    ja: "物理と音響"
+    ja: "物理と音響",
+    ko: "물리와 음향"
   }),
   render: articleBody(html({
     de: `
@@ -2265,6 +2268,122 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ 2つの音だけ：C4 + B4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ 和音の中で：Cmaj7（C–E–G–B）</button>
+          </div>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">물리와 심리 음향</span>
+        <h2>불협화는 ‘틀린 소리’가 아니라 긴장이에요!</h2>
+        <p class="article-lead">
+          <strong>협화</strong>라고 하면 ‘예쁘다’, <strong>불협화</strong>라고 하면 ‘틀렸다’를 떠올리기 쉬워요. 사실 둘은 음악이 이야기를 할 수 있게 해 주는 두 극이에요. 협화는 <em>도착과 쉼</em>, 불협화는 다음 소리로 가는 <em>출발, 자극, 힘</em>이에요.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>간단한 테스트: 긴장은 풀림을 바라요</h4>
+          <p>가만히 쉬기만 하는 코드 진행을 먼저 듣고, 바로 이어서 걸림음의 부딪침이 시원하게 풀리는 진행을 들어 보세요:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ 협화만 (움직임 없음)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ 부딪침 → 해결</button>
+          </div>
+        </div>
+
+        <h3>1. 흑백이 아니에요: 네 단계 스펙트럼</h3>
+        <p>
+          피타고라스는 벌써 줄을 나누면서 알아냈어요. 진동수 비를 이루는 정수가 작을수록 두 음은 하나처럼 더 잘 섞여요. 음악 이론에서는 섬세하게 네 단계로 나눠요:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. 완전 협화 (가장 잘 섞임)</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">옥타브(2:1), 완전5도(3:2), 완전4도(4:3): 매끄럽고 안정돼서 두 소리로 나뉘어 들리지 않을 정도예요. 파워 코드, 열린 지속음, 마지막 화음에 딱 맞아요.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ 옥타브 (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ 완전5도 (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ 완전4도 (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. 불완전 협화 (따뜻하고 색깔 있음)</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">장·단3도와 장·단6도: 저마다의 개성이 넉넉해서 장화음과 단화음의 색을 살려 줘요. 재미있는 사실: 중세 초기에는 3도도 불협화로 여겼어요. 르네상스에 와서야 협화의 중심이 됐어요!</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ 장3도 (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ 단3도 (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ 장6도 (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. 부드러운 불협화 (은근한 자극과 흐름)</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">장2도와 단7도는 기분 좋게 움직이는 부딪침을 만들어요. 재즈의 7화음, 블루스, 요즘 발라드에 빠질 수 없어요.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ 장2도 (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ 단7도 (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. 날카로운 불협화 (큰 에너지와 거칠기)</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">단2도, 장7도, 트라이톤은 빠른 맥놀이와 함께 부딪쳐요. 물속에서 다가오는 “죠스”처럼, 풀리기 직전의 이끎음처럼요.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ 트라이톤 (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ 장7도 (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ 단2도 (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. 그때 속귀에서는 무슨 일이 일어날까요?</h3>
+        <ul class="article-steps-list">
+          <li><strong>임계 대역 (달팽이관):</strong> 달팽이관의 바닥막에는 주파수마다 담당하는 자리가 나란히 있어요. 두 음이 너무 가까우면(주파수 차이가 약 15–20%보다 작으면) 같은 털세포가 동시에 자극을 받아서 거칠게 떨리는 소리(‘거칠기’)로 느껴져요.</li>
+          <li><strong>저음의 효과 (Lower Interval Limit):</strong> 낮은 베이스 음역에서는 헤르츠 간격이 아주 좁아져요! <code>C2</code>(65 Hz)와 <code>E2</code>(82 Hz)는 겨우 17 Hz 차이예요. 본래 ‘다정한’ 장3도도 거기서는 같은 임계 대역에 들어가서 뭉개지기 시작해요. 가운데 음역(<code>C4 + E4</code>, 67 Hz 넘게 차이)에서는 똑같은 음정이 환하고 또렷하게 들려요.</li>
+          <li><strong>부딪치는 배음 (헬름홀츠 효과):</strong> 자연스러운 음에는 언제나 작은 배음이 함께 울려요. <code>C4 + B4</code>(장7도)에서는 C4의 첫 배음이 <code>C5</code>예요. 이 음이 <code>B4</code>와 겨우 반음 차이로 부딪쳐요!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>좁고 거칠게 (낮은 음역)</h5>
+            <p>두 음이 속귀의 같은 임계 대역에 몰려요:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ 베이스의 장3도 (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ 베이스의 단2도 (C2+D♭2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>맑고 또렷하게 (가운데 / 넓게)</h5>
+            <p>같은 음정도 더 높거나 넓게 벌리면 깨끗하게 나뉘어 들려요:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ 가운데의 장3도 (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ 넓게 벌려서 (C3+D♭5)</button>
+          </div>
+        </div>
+
+        <h3>3. 맥락의 마법: 화음이 부딪침을 빛으로 바꾸는 방법</h3>
+        <p>
+          음이 날카로운지 황홀한지는 물리만이 아니라 음악 기억과 함께 울리는 음도 정해요. 두 음을 따로 들은 다음, 똑같은 음정이 풍성한 화음 안에 들어 있을 때를 들어 보세요:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>실험: 장7도 C + B (15 : 8)</h4>
+          <p><strong>C4 + B4</strong>만 연주하면 귀에 뾰족하게 부딪쳐요. 그 사이에 E4와 G4를 넣으면(<strong>Cmaj7</strong>) 뇌는 따뜻하고 잘 어울리는 코드로 들어요. 날카로움이 금빛 재즈의 윤기로 바뀌어요!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ 따로: C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ 코드 안에서: Cmaj7 (C–E–G–B)</button>
           </div>
         </div>
       </div>
