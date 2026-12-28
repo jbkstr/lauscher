@@ -216,8 +216,8 @@ function filterExplorerExamPresets(categoryKey, presets) {
   return filtered.length > 0 ? filtered : presets.slice(0, 1);
 }
 
-function isThemeAllowedInExplorer(themeId) {
-  if (!isExplorerModeEnabled()) return true;
+function isThemeAllowedInExplorer(themeId, forceExplorer = false) {
+  if (!forceExplorer && !isExplorerModeEnabled()) return true;
   return !EXPLORER_MODE_POLICY.hiddenThemes.includes(themeId);
 }
 

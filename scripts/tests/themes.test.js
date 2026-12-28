@@ -205,4 +205,71 @@ module.exports = (t) => {
     sb.setThemePreference("morgentau");
     assert.deepEqual([active, sub, row].map((el, i) => el.classList.contains(i === 2 ? "is-theme-active" : "hidden")), [true, false, false]);
   });
+
+  t.test("custom-theme-editor.js: Startvorlage, Kontrastformat, Entdecker-Filter & Slot-/Farb-Logik", { tier: "fast", lex: ["_customThemeTemplateKey"] }, (ctx) => {
+    ctx.resetAppState();
+    const dom = ctx.dom();
+
+    // 1) getCustomThemeStartTemplateKey: passend zu Theme & Hell/Dunkel (inkl. dunkle Bonus- & eigene Themes)
+    appState.settings.appearance = "light";
+    appState.settings.theme = "metal";
+    assert.equal(sb.getCustomThemeStartTemplateKey(), "metal-dark");
+    appState.settings.theme = "mitternacht";
+    assert.equal(sb.getCustomThemeStartTemplateKey(), "waldlichtung-dark");
+    appState.settings.theme = "morgentau";
+    assert.equal(sb.getCustomThemeStartTemplateKey(), "morgentau-light");
+    appState.settings.appearance = "dark";
+    assert.equal(sb.getCustomThemeStartTemplateKey(), "morgentau-dark");
+
+    // 2) formatContrastRatioLabel: abgerundet auf 1 Nachkommastelle, Komma (DE) vs. Punkt (EN/JA), Minimum 1:1
+    appState.settings.language = "de";
+    assert.equal(sb.formatContrastRatioLabel(4.59), "4,5:1");
+    assert.equal(sb.formatContrastRatioLabel(0.2), "1,0:1");
+    appState.settings.language = "en";
+    assert.equal(sb.formatContrastRatioLabel(7.18), "7.1:1");
+    appState.settings.language = "ja";
+    assert.equal(sb.formatContrastRatioLabel(4.52), "4.5:1");
+    appState.settings.language = "de";
+
+    // 3) Entdecker-Modus blendet metal-dark aus und korrigiert die ausgewählte Vorlage
+    appState.settings.explorerMode = false;
+    assert.ok(sb.getCustomThemeTemplateOptions().some(o => o.key === "metal-dark"));
+    appState.settings.explorerMode = true;
+    assert.equal(sb.getCustomThemeTemplateOptions().some(o => o.key === "metal-dark"), false);
+    assert.notEqual(sb.getSelectedCustomThemeTemplateKey(), "metal-dark");
+    appState.settings.explorerMode = false;
+
+    // 4) Slot-Auswahl (Klemmung 0..2), Rollen-Toggle, RGB/Alpha-Klemmung & Speichern
+    sb.selectCustomThemeEditorSlot(99);
+    assert.equal(appState.customThemeEditor.slotIndex, 2);
+    sb.selectCustomThemeEditorSlot(-5);
+    assert.equal(appState.customThemeEditor.slotIndex, 0);
+
+    sb.toggleCustomThemeRole("nonexistentRole");
+    assert.equal(appState.customThemeEditor.activeRole, null);
+    sb.toggleCustomThemeRole("bgBase");
+    assert.equal(appState.customThemeEditor.activeRole, "bgBase");
+    // Grauton behält bestehenden Hue bei, Kanalwerte werden sauber geklemmt
+    appState.customThemeEditor.pickerHsv = { h: 210, s: 0.5, v: 0.5 };
+    sb.setCustomThemeRoleColorFromRgba({ r: 128, g: 128, b: 128, a: 2.5 }, true);
+    assert.equal(appState.customThemeEditor.pickerHsv.h, 210);
+    assert.ok(typeof appState.customThemeEditor.colors.bgBase === "string" && appState.customThemeEditor.colors.bgBase.length > 0);
+    sb.toggleCustomThemeRole("bgBase");
+    assert.equal(appState.customThemeEditor.activeRole, null);
+
+    // Speichern belegt Platz 0, aktiviert custom_1 und nutzt den Eingabenamen (leer → Standardname)
+    const nameInput = dom.el("customThemeNameInput");
+    nameInput.value = "  Mein Wald  ";
+    const saved = sb.saveCustomThemeSlot();
+    assert.equal(saved.id, "custom_1");
+    assert.equal(saved.name, "Mein Wald");
+    assert.equal(appState.profile.customThemes[0].id, "custom_1");
+    assert.equal(appState.settings.theme, "custom_1");
+
+    sb.selectCustomThemeEditorSlot(1);
+    nameInput.value = "   ";
+    const savedFallback = sb.saveCustomThemeSlot();
+    assert.equal(savedFallback.id, "custom_2");
+    assert.equal(savedFallback.name, "Eigenes Theme 2");
+  });
 };

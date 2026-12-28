@@ -993,4 +993,83 @@ module.exports = (t) => {
     assert.strictEqual(state.master.muted, false);
     assert.strictEqual(getLex("new AppState()").master.volume, 0.85);
   });
+
+  t.test("profile-backup.js: Import-Randfälle (Kandidaten, Größenlimit, Display-Schutz & atomarer Rollback)", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+
+    // 1) getProfileBackupCandidate: Ablehnung fremder Apps, Primitiven, Arrays & einzelner Schlüssel
+    for (const bad of [null, undefined, 42, "str", [], { app: "OtherApp", profile: {} }, { app: "Lauschebaer", profile: [] }, { name: "Solo" }]) {
+      assert.strictEqual(sb.getProfileBackupCandidate(bad), null, `Muss abgelehnt werden: ${JSON.stringify(bad)}`);
+    }
+    assert.ok(sb.getProfileBackupCandidate({ name: "Mila", role: "learner" }) !== null, "Direktes Profil mit >= 2 bekannten Schlüsseln akzeptieren");
+
+    // 2) prepareProfileImport: leer / nur BOM, > 5 MB, kaputtes JSON, Teilsicherung behält lokale Maps
+    assert.deepEqual({ ...sb.prepareProfileImport("   ") }, { ok: false, error: "empty" });
+    assert.deepEqual({ ...sb.prepareProfileImport("\uFEFF  \n") }, { ok: false, error: "empty" });
+    assert.deepEqual({ ...sb.prepareProfileImport("{broken") }, { ok: false, error: "invalid" });
+    const overLimit = "a".repeat(getLex("PROFILE_IMPORT_MAX_CHARS") + 1);
+    assert.deepEqual({ ...sb.prepareProfileImport(overLimit) }, { ok: false, error: "too-large" });
+
+    const todayDay = Math.floor(ctx.clock.now() / 86400000);
+    state.profile.reviewWeights = { interval: { M3: [2.4, todayDay] } };
+    const partialOld = JSON.stringify({ app: "Lauschebaer", version: 2, profile: { name: "Alt", role: "learner", schemaVersion: 10 } });
+    const prepPartial = sb.prepareProfileImport(partialOld);
+    assert.strictEqual(prepPartial.ok, true);
+    assert.strictEqual(prepPartial.profile.name, "Alt");
+    assert.strictEqual(prepPartial.profile.reviewWeights.interval?.M3?.[0], 2.4, "Fehlende reviewWeights in Altsicherung bleiben erhalten");
+
+    // 3) resolveImportedDisplayPrefs: PIN-gesperrter Entdecker-Modus, gesperrtes Bonus-Theme & fehlendes Custom-Theme
+    state.settings.theme = "metal";
+    state.settings.explorerMode = false;
+    state.settings.explorerPinHash = "";
+    const toExplorer = sb.resolveImportedDisplayPrefs({ explorerMode: true, theme: "metal" });
+    assert.strictEqual(toExplorer.explorerMode, true);
+    assert.strictEqual(toExplorer.theme, "waldlichtung", "Im Entdecker-Modus verbotenes Theme fällt auf waldlichtung zurück");
+
+    // Gesperrter Bonus-Theme-Wunsch oder leerer Custom-Slot wird ignoriert
+    state.settings.theme = "morgentau";
+    state.settings.explorerMode = false;
+    const lockedRes = sb.resolveImportedDisplayPrefs({ theme: "custom_2", appearance: "invalid-app" });
+    assert.strictEqual(lockedRes.theme, "morgentau");
+    assert.strictEqual(lockedRes.appearance, state.settings.appearance);
+
+    // PIN-Sperre verhindert Abschalten des Entdecker-Modus per Sicherung
+    state.settings.explorerMode = true;
+    state.settings.explorerPinHash = sb.hashExplorerPin("1234");
+    const pinProtected = sb.resolveImportedDisplayPrefs({ explorerMode: false });
+    assert.strictEqual(pinProtected.explorerMode, true, "PIN-gesperrter Entdecker-Modus darf per Import nicht abgeschaltet werden");
+    state.settings.explorerPinHash = "";
+    state.settings.explorerMode = false;
+
+    // 4) commitProfileImport: atomarer Rollback bei Speicherfehler mitten im Schreibvorgang
+    state.profile.name = "Vorher";
+    sb.saveUserProfile(state.profile);
+    const profileBeforeRaw = sb.localStorage.getItem(PROFILE_KEY);
+    const backupText = JSON.stringify({
+      app: "Lauschebaer",
+      version: 2,
+      profile: { ...sb.createDefaultProfile(), name: "Nachher" },
+      display: { theme: "abenddaemmerung", appearance: "dark" }
+    });
+    const prepValid = sb.prepareProfileImport(backupText);
+    assert.strictEqual(prepValid.ok, true);
+
+    const origSetItem = sb.localStorage.setItem;
+    let writeCount = 0;
+    try {
+      sb.localStorage.setItem = function (k, v) {
+        writeCount++;
+        if (writeCount === 2) throw new Error("QuotaExceededError");
+        return origSetItem.call(this, k, v);
+      };
+      const res = sb.commitProfileImport(prepValid);
+      assert.strictEqual(res.ok, false);
+      assert.strictEqual(res.error, "storage");
+    } finally {
+      sb.localStorage.setItem = origSetItem;
+    }
+    assert.strictEqual(state.profile.name, "Vorher", "In-Memory-Profil muss nach Rollback unverändert sein");
+    assert.strictEqual(sb.localStorage.getItem(PROFILE_KEY), profileBeforeRaw, "Gespeichertes Profil muss nach Rollback unverändert sein");
+  });
 };

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-2d7cca168fdb";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-aab09bf979d3";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -279,7 +279,7 @@ const PRECACHE_KEYS = {
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=aa01ac869900",
   "./js/profile.js": "./js/profile.js?h=fac3a6a27eec",
   "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=eee284a72ad5",
-  "./js/profile-backup.js": "./js/profile-backup.js?h=375520cffb91",
+  "./js/profile-backup.js": "./js/profile-backup.js?h=bce174faa112",
   "./app.js": "./app.js?h=5ba687cf70ed",
   "./js/warmup.js": "./js/warmup.js?h=5bcff74f3598",
   "./js/metronome.js": "./js/metronome.js?h=abef6754cca4",
@@ -330,7 +330,7 @@ const PRECACHE_KEYS = {
   "./js/reminders.js": "./js/reminders.js?h=e813b89d0049",
   "./js/android-widgets.js": "./js/android-widgets.js?h=b9faca8dfab2",
   "./js/homework.js": "./js/homework.js?h=8769cc49036c",
-  "./js/explorer.js": "./js/explorer.js?h=c045e002a6ce",
+  "./js/explorer.js": "./js/explorer.js?h=1f9f3970232f",
   "./js/settings-share.js": "./js/settings-share.js?h=5f293575d098",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=11edffba508f",
   "./js/why-sound.js": "./js/why-sound.js?h=ce8a8a8ab7ba",
