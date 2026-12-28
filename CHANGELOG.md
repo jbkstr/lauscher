@@ -8,6 +8,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Faster startup and lower initial memory footprint: walkthrough tutorial recipes, standalone tools (tuner, metronome, free play, piano guide, drone, capo, transpose, Nashville numbers, rhythm wheel), vocal warmups, the knowledge hub, the custom theme editor and exam results/history now load lazily on first use instead of at cold start, while remaining cached offline via the service worker and fully inlined in the standalone mobile bundle.
 - Internal architecture: audio, timer, and microphone sessions now register themselves in a central session registry (`js/session-registry.js`) that feeds both background/interruption cleanup and PWA update blocking; outside-click and Escape dismissal for menus and popovers now shares a common helper (`bindOutsideDismiss`).
 
+**Fixed**
+- Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
+- MIDI scale step and notation match evaluation no longer treats an explicit `null` anchor or target field as MIDI note `0`.
+
 ## 0.67.0-beta (Build 86) – 2026-12-28
 
 **Added**

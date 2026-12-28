@@ -100,7 +100,9 @@ function evaluateMidiScaleStep(task, stepIdx, playedMidi, anchorMidi = null, opt
     return { ok: false, status: "wrong", nextAnchorMidi: null, expectedMidi: task.rootMidi, expectedPc: rootPc, playedMidi: pMidi };
   }
 
-  const baseAnchor = Number.isFinite(Number(anchorMidi)) ? Math.round(Number(anchorMidi)) : Math.round(Number(task.rootMidi));
+  const baseAnchor = anchorMidi !== null && anchorMidi !== undefined && Number.isFinite(Number(anchorMidi))
+    ? Math.round(Number(anchorMidi))
+    : Math.round(Number(task.rootMidi));
   const expectedMidi = baseAnchor + interval;
 
   if (pMidi === expectedMidi) {

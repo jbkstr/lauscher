@@ -79,7 +79,7 @@ function resolveImportedDisplayPrefs(display) {
   const bonusInfo = typeof getBonusThemeLockInfo === "function" ? getBonusThemeLockInfo(theme) : { isBonus: false };
   const allowedInExplorer = !nextExplorerMode
     || typeof isThemeAllowedInExplorer !== "function"
-    || isThemeAllowedInExplorer(theme);
+    || isThemeAllowedInExplorer(theme, true);
   const themeOk = ALL_VALID_THEMES.includes(theme)
     && allowedInExplorer
     && !(bonusInfo.isBonus && !bonusInfo.unlocked)
@@ -87,7 +87,7 @@ function resolveImportedDisplayPrefs(display) {
   let nextTheme = s.theme;
   if (themeOk) {
     nextTheme = theme;
-  } else if (nextExplorerMode && typeof isThemeAllowedInExplorer === "function" && !isThemeAllowedInExplorer(s.theme)) {
+  } else if (nextExplorerMode && typeof isThemeAllowedInExplorer === "function" && !isThemeAllowedInExplorer(s.theme, true)) {
     nextTheme = "waldlichtung";
   }
   const normalizedLang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(display?.language) : null;

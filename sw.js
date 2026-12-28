@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-2eae5212e433";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-7d915627ca7f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -263,7 +263,7 @@ const PRECACHE_KEYS = {
   "./js/tutorial.js": "./js/tutorial.js?h=ce8d42784d5f",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
   "./js/profile.js": "./js/profile.js?h=f55cd361b6c1",
-  "./js/profile-backup.js": "./js/profile-backup.js?h=375520cffb91",
+  "./js/profile-backup.js": "./js/profile-backup.js?h=bce174faa112",
   "./app.js": "./app.js?h=a2e27f4fbf61",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
   "./js/sing-match.js": "./js/sing-match.js?h=09e34f22387c",
@@ -277,8 +277,8 @@ const PRECACHE_KEYS = {
   "./js/studio-balance.js": "./js/studio-balance.js?h=bb821b083816",
   "./js/studio-reverb.js": "./js/studio-reverb.js?h=e5a9f5c90c12",
   "./js/studio-comp.js": "./js/studio-comp.js?h=2d855202977a",
-  "./js/midi.js": "./js/midi.js?h=f3e0c3d085b2",
-  "./js/midi-play.js": "./js/midi-play.js?h=88a7927a59fb",
+  "./js/midi.js": "./js/midi.js?h=e738801cbb17",
+  "./js/midi-play.js": "./js/midi-play.js?h=c1d6396dcd11",
   "./js/haptics.js": "./js/haptics.js?h=25b192306914",
   "./js/tablature.js": "./js/tablature.js?h=2a0b5aa5552e",
   "./js/fretboard.js": "./js/fretboard.js?h=33e4cc8b9fe3",
@@ -304,7 +304,7 @@ const PRECACHE_KEYS = {
   "./js/reminders.js": "./js/reminders.js?h=e813b89d0049",
   "./js/android-widgets.js": "./js/android-widgets.js?h=b9faca8dfab2",
   "./js/homework.js": "./js/homework.js?h=8769cc49036c",
-  "./js/explorer.js": "./js/explorer.js?h=c045e002a6ce",
+  "./js/explorer.js": "./js/explorer.js?h=1f9f3970232f",
   "./js/settings-share.js": "./js/settings-share.js?h=5f293575d098",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=247ae38f24b8",
   "./js/why-sound.js": "./js/why-sound.js?h=ce8a8a8ab7ba",
