@@ -333,7 +333,10 @@ function formatMidiNoteDisplay(midi) {
   if (!Number.isFinite(m) || m < 0 || m > 127) return "?";
   const oct = Math.floor(m / 12) - 1;
   // Deutsche H/B-Schreibweise wie im Nashville-Werkzeug (Sprache Deutsch, Notenschrift nicht international)
-  const useGerman = typeof nnsUseGermanH === "function" ? nnsUseGermanH() : false;
+  const useGerman = typeof nnsUseGermanH === "function"
+    ? nnsUseGermanH()
+    : (["de", "da", "sv", "no", "fi", "cs", "hu"].includes(typeof getAppLanguage === "function" ? getAppLanguage() : "de")
+      && !(typeof state !== "undefined" && state?.profile?.notation === "intl"));
   return `${formatPitchClassDisplay(m, { german: useGerman, style: "unicode" })}${oct}`;
 }
 

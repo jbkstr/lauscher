@@ -3,19 +3,6 @@
 // =====================================================
 "use strict";
 
-const WARMUP_KEY_CODES_BY_PC = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
-const WARMUP_FLAT_PITCH_CLASSES = new Set([1, 3, 5, 8, 10]);
-// Enharmonische Zuordnung passend zu MINOR_KEY_NAMES_DE/_INTL (cis/fis/gis mit #, es/b mit b)
-const WARMUP_MINOR_FLAT_PITCH_CLASSES = new Set([0, 2, 3, 5, 7, 10]);
-
-const WARMUP_VOICE_RANGES = {
-  mixed:   { id: "mixed",   baseMidi: 60, de: "Chor-Mitte", en: "Choir Mid", subDe: "c¹–e² (C4–E5)", subEn: "C4–E5" },
-  soprano: { id: "soprano", baseMidi: 62, de: "Sopran",     en: "Soprano",   subDe: "d¹–a² (D4–A5)", subEn: "D4–A5" },
-  alto:    { id: "alto",    baseMidi: 57, de: "Alt",        en: "Alto",      subDe: "a–d² (A3–D5)", subEn: "A3–D5" },
-  tenor:   { id: "tenor",   baseMidi: 48, de: "Tenor",      en: "Tenor",     subDe: "c–g¹ (C3–G4)", subEn: "C3–G4" },
-  bass:    { id: "bass",    baseMidi: 43, de: "Bass",       en: "Bass",      subDe: "G–d¹ (G2–D4)", subEn: "G2–D4" }
-};
-
 const WARMUP_SOUND_MODES = {
   piano:         { id: "piano",       de: "Klavier",         en: "Piano" },
   "piano-voice": { id: "piano-voice", de: "Klavier + Stimme",en: "Piano + Voice" },
@@ -610,15 +597,6 @@ function getLocalizedWarmupPreset(presetId = state?.warmup?.presetId) {
   };
 }
 
-function getLocalizedWarmupVoiceRange(voiceId = state?.warmup?.voiceRange) {
-  const raw = WARMUP_VOICE_RANGES[voiceId] || WARMUP_VOICE_RANGES.mixed;
-  return {
-    ...raw,
-    label: tr(raw.de, raw.en),
-    sub: tr(raw.subDe, raw.subEn)
-  };
-}
-
 function getLocalizedWarmupSoundMode(soundId = state?.warmup?.soundMode) {
   const raw = WARMUP_SOUND_MODES[soundId] || WARMUP_SOUND_MODES["piano-voice"];
   return { ...raw, label: tr(raw.de, raw.en) };
@@ -666,17 +644,6 @@ function getWarmupStagePhaseLabel(step, phaseInfo) {
     return tr("PHASE 3 • TONLEITERN (DUR & MOLL)", "PHASE 3 • SCALES (MAJOR & MINOR)");
   }
   return phaseInfo.label;
-}
-
-function getWarmupKeyNameFromMidi(midi, tonality = "major") {
-  const pc = ((midi % 12) + 12) % 12;
-  const keyCode = WARMUP_KEY_CODES_BY_PC[pc] || "C";
-  const isMinor = tonality === "minor";
-  return {
-    keyCode,
-    keyName: getKeyDisplayName(keyCode, isMinor ? "minor" : "major"),
-    preferFlat: isMinor ? WARMUP_MINOR_FLAT_PITCH_CLASSES.has(pc) : WARMUP_FLAT_PITCH_CLASSES.has(pc)
-  };
 }
 
 function getWarmupStepRoundCount(step) {
@@ -1998,18 +1965,51 @@ function setWarmupBpm(bpm) {
   renderWarmupView();
 }
 
-function openWarmupView(presetId = "full-5min", options = {}) {
-  clearWarmupTimers();
-  stopPlayback();
-  const validPreset = WARMUP_PRESETS.some(p => p.id === presetId) ? presetId : "full-5min";
-  state.warmupReturnView = options.returnView || "category";
-  state.warmup.presetId = validPreset;
-  state.warmup.status = "idle";
-  state.warmup.stepIndex = 0;
-  state.warmup.keyOffsetIndex = 0;
-  state.warmup.transposeShift = 0;
-  resetWarmupCues(state.warmup);
-  switchView("warmup");
+let _warmupEventsBound = false;
+
+function initWarmupEventListeners() {
+  if (_warmupEventsBound) return;
+  _warmupEventsBound = true;
+  document.getElementById("warmupVoiceBtn")?.addEventListener("click", () => {
+    toggleWarmupPopover("warmupVoicePopover", "warmupVoiceBtn");
+  });
+  document.getElementById("warmupSoundBtn")?.addEventListener("click", () => {
+    toggleWarmupPopover("warmupSoundPopover", "warmupSoundBtn");
+  });
+  document.getElementById("warmupBpmBtn")?.addEventListener("click", () => {
+    toggleWarmupPopover("warmupBpmPopover", "warmupBpmBtn");
+  });
+  document.querySelectorAll("[data-warmup-voice]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setWarmupVoiceRange(btn.dataset.warmupVoice);
+    });
+  });
+  document.querySelectorAll("[data-warmup-sound]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setWarmupSoundMode(btn.dataset.warmupSound);
+    });
+  });
+  document.getElementById("warmupBpmSlider")?.addEventListener("input", (e) => {
+    setWarmupBpm(parseInt(e.target.value, 10) || WARMUP_DEFAULT_BPM);
+  });
+  document.getElementById("warmupKeyDownBtn")?.addEventListener("click", () => {
+    shiftWarmupTranspose(-1);
+  });
+  document.getElementById("warmupReplayStepBtn")?.addEventListener("click", () => {
+    replayWarmupRound();
+  });
+  document.getElementById("warmupKeyUpBtn")?.addEventListener("click", () => {
+    shiftWarmupTranspose(1);
+  });
+  document.getElementById("warmupPrevBtn")?.addEventListener("click", () => {
+    stepWarmupIndex(-1);
+  });
+  document.getElementById("warmupPlayBtn")?.addEventListener("click", () => {
+    toggleWarmupPlayPause();
+  });
+  document.getElementById("warmupNextBtn")?.addEventListener("click", () => {
+    stepWarmupIndex(1);
+  });
 }
 
 if (typeof registerAudioSession === "function") {

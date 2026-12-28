@@ -267,9 +267,3 @@ function bindCapoViewEvents(container) {
     });
   });
 }
-
-function openCapoView(returnView = "tools") {
-  _capoOpenDropdown = null;
-  state.capoReturnView = returnView;
-  switchView("capo");
-}

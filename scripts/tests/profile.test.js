@@ -609,10 +609,11 @@ module.exports = (t) => {
         st.metronome = backupMetronome;
       }
 
-      // 4. Konto-Namensfeld & Theme-Editor (app.js, im DOMContentLoaded-Block, hier nicht ausführbar): Quelle prüfen
+      // 4. Konto-Namensfeld (app.js) & Theme-Editor (js/custom-theme-editor.js): Quelle prüfen
       const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+      const themeEditorSrc = fs.readFileSync(path.join(ROOT, "js/custom-theme-editor.js"), "utf8");
       assert.ok(/state\.profile\.name = truncateUserText\(e\.target\.value \|\| "", 24\)/.test(appSrc), "Konto-Namensfeld kürzt nicht über truncateUserText");
-      assert.ok(/state\.customThemeEditor\.name = truncateUserText\(e\.target\.value \|\| "", 28, \{ trim: false \}\)/.test(appSrc), "Theme-Editor kürzt nicht über truncateUserText");
+      assert.ok(/state\.customThemeEditor\.name = truncateUserText\(e\.target\.value \|\| "", 28, \{ trim: false \}\)/.test(themeEditorSrc), "Theme-Editor kürzt nicht über truncateUserText");
     });
 
   // Lokale Kalendertage in echten Zeitzonen: die Sandbox läuft in Kindprozessen mit TZ=… (Node liest TZ beim Start)

@@ -102,19 +102,6 @@ const _freeplay = {
   bound: false
 };
 
-function formatFreeplayPitchClass(pc, preferFlat = false) {
-  const norm = ((pc % 12) + 12) % 12;
-  const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-  if (useIntl) {
-    const sharp = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-    const flat  = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
-    return (preferFlat ? flat : sharp)[norm];
-  }
-  const sharpDe = ["C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "B", "H"];
-  const flatDe  = ["C", "Des", "D", "Es",  "E", "F", "Ges", "G", "As",  "A", "B", "H"];
-  return localizeGermanNoteName((preferFlat ? flatDe : sharpDe)[norm]);
-}
-
 function formatFreeplayBlackKeyLabel(pc) {
   const norm = ((pc % 12) + 12) % 12;
   const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
@@ -201,14 +188,6 @@ function getFreeplayDegreeRole(semitoneOffset, tplId = "") {
   if (off === 10) return "♭7";
   if (off === 11) return "7";
   return "";
-}
-
-function getFreeplayPreferFlatForRoot(rootPc, tplId = "") {
-  if ([5, 10, 3, 8, 1].includes(rootPc)) return true;
-  if (tplId === "min" || tplId === "m7" || tplId === "dim" || tplId === "dim7" || tplId === "m7b5") {
-    return [0, 5, 7, 10, 3, 8].includes(rootPc);
-  }
-  return false;
 }
 
 function matchAllFreeplayChordTemplates(pcs, bassPc) {
@@ -1413,17 +1392,6 @@ function stopFreeplaySession() {
   stopPlayback();
 }
 
-function openTunerView(returnView = "tools") {
-  state.tunerReturnView = returnView;
-  switchView("tuner");
-}
-
-function openFreeplayView(returnView = "tools") {
-  state.freeplayReturnView = returnView;
-  switchView("freeplay");
-  if (typeof syncMidiStatusChips === "function") syncMidiStatusChips();
-}
-
 if (typeof registerAudioSession === "function") {
   registerAudioSession("freeplay", {
     order: 190,
@@ -1431,4 +1399,3 @@ if (typeof registerAudioSession === "function") {
     blocksPwaUpdate: false
   });
 }
-
