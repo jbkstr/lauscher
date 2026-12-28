@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 28.12.2026 | Gemini | Generisches Lazy-Loading (`ensureLazyModuleLoaded` in `js/navigation.js`) für 14 große Module (~939 KB JS: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`), SW-Runtime-Vorwärmung, Mobile-Bundle & Native-Sync. | [PR](https://github.com/jbkstr/lauscher/pulls) |
+| 28.12.2026 | Gemini | Generisches Lazy-Loading (`ensureLazyModuleLoaded` in `js/navigation.js`) für 14 große Module (~939 KB JS: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`), SW-Runtime-Vorwärmung, Mobile-Bundle & Native-Sync. | [180](https://github.com/jbkstr/lauscher/pull/180) |
 | 28.12.2026 | Gemini | Vier große Kern-Dateien modularisiert: `audio.js`, `js/categories.js`, `js/exam.js` und `js/profile.js` verhaltenskompatibel in 15 fokussierte Module aufgeteilt (inkl. Suite-Katalog, Regel-Dateikarte & Native-Sync). | [178](https://github.com/jbkstr/lauscher/pull/178) |
 | 28.12.2026 | Claude 1 | Release 0.67.0-beta (Build 86) mit allem seit Build 85, iPhone- und Android-Projekte abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.67.0-beta) |
 | 28.12.2026 | Codex | „Wechselndes Instrument“ gleicht die Lautheit nach Tonlage und Spielweise an, auch bei klingenden Antworten. Die Gitarre behält alle vorgegebenen Akkordtöne und Lagen. | [176](https://github.com/jbkstr/lauscher/pull/176) |
