@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Claude 2 | „Heute nur hören“ und Hörpausen: Name des Klangs fast doppelt so groß, Lauschebär kleiner. In 21 Sprachen gemessen. | [168](https://github.com/jbkstr/lauscher/pull/168) |
 | 28.12.2026 | Claude 2 | Kurztest „Kannst du das schon?“ je Lernpfad-Etappe: prüft offene Übungen mit wenigen Aufgaben und hakt ab, was sitzt (`js/path-check.js`, Profilfeld `pathChecks`, Schema 28). Der Linktext wechselt je Etappe. In allen 21 Sprachen. | [166](https://github.com/jbkstr/lauscher/pull/166), [167](https://github.com/jbkstr/lauscher/pull/167) |
 | 28.12.2026 | Codex | Übungsköpfe in allen 16 Studio-Stufen korrigiert, Hinweise in allen 21 Sprachen. Screenshot-Bibliothek 3.2 mit 40 Motiven und 320 Aufnahmen (DE/EN). Die Store-Gestaltung folgt separat. | [165](https://github.com/jbkstr/lauscher/pull/165) |
 | 28.12.2026 | Claude 2 | Lernpfade erkennen Vorkenntnisse an: Eine sichere höhere Stufe erledigt niedrigere Stufen derselben Übung, wenn sie deren Stoff vollständig enthält (`LEARNING_PATH_INCLUDED_LEVELS`). In allen 21 Sprachen. | [164](https://github.com/jbkstr/lauscher/pull/164) |
 | 28.12.2026 | Claude 2 | Release 0.66.0-beta (Build 85) mit sieben neuen Sprachen. Vor dem Release überlaufende Beschriftungen auf Niederländisch, Arabisch und Japanisch behoben. 990 Logiktests, Audio-Audit, alle Übungen und das Textlayout in 21 Sprachen geprüft. | [163](https://github.com/jbkstr/lauscher/pull/163) |
-| 28.12.2026 | Claude 2 | Ungarisch für App, Wissen und Android-Widgets nach der Kodály-Didaktik: Silben mit lá als Moll-Grundton, Rhythmussilben tá und ti-ti, Tonnamen Cisz/Esz/H, Kürzel T5/N3/k3, eigene Merksprüche und Artikel a/az nach dem eingesetzten Wort. Alle Ansichten und Übungen auf Ungarisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [162](https://github.com/jbkstr/lauscher/pull/162) |
 
 ## Gerade in Arbeit
 
-- **„Heute nur hören“ besser gewichten** (Claude 2, Zweig `claude/project-thread-l2w0jn`): Lauschebär kleiner, Name des Klangs doppelt so groß, auch in den Hörpausen der Tagesrunde. Umgesetzt und in 21 Sprachen gemessen. Es fehlt die Freigabe des Nutzers für den Pull Request.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
