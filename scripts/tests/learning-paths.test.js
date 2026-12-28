@@ -786,6 +786,148 @@ module.exports = t => {
     }
   });
 
+  t.test("Höhere Stufe zählt mit: nur sicher, nur bei vollständig enthaltenem Stoff, ohne etwas zu speichern", ctx => {
+    const { profile } = ctx.resetAppState();
+    const status = (mode, level, extra) => sb.getLearningPathStepStatus(practice(mode, level, extra));
+    const only = (...list) => {
+      profile.levelStats = {};
+      list.forEach(step => seedStep(profile, step));
+    };
+    only(practice("modulation", 4));
+    assert.deepEqual([1, 2, 3].map(level => status("modulation", level)), ["done", "done", "done"]);
+    assert.deepEqual(Object.keys(profile.levelStats), ["modulation:4"], "niedrigere Stufen bekommen keinen eigenen Stand");
+    assert.equal(sb.getPracticeNodeStatus("modulation:1"), null, "„sitzt sicher“ gibt es nur für Geübtes");
+    profile.levelStats = { "modulation:4": [19, 0x7FFFF, sb.getLevelStatsDay(), 2, 0, 0, 0, 0] };
+    assert.equal(status("modulation", 1), null, "nur geübt reicht nicht");
+
+    // Andere Frage oder anderer Stoff: „höher“ allein genügt nicht, auch wenn das Auffrischen es gelten lässt
+    for (const [mode, high, low] of [
+      ["notation-symbols", 2, 1], ["phrase-errors", 5, 1], ["rhythm-dictation", 6, 5], ["jazz-voicings", 2, 1],
+      ["tab-ear", 4, 3], ["notation-chord-build", 3, 1], ["chord-inversions", 3, 2], ["modulation", 3, 2]
+    ]) {
+      only(practice(mode, high));
+      assert.equal(sb.doesPracticeNodeCover(`${mode}:${high}`, `${mode}:${low}`), true);
+      assert.equal(status(mode, low), null, `${mode} ${high} → ${low}`);
+    }
+    only(practice("solfege", 7));
+    assert.equal(status("solfege", 4), "done");
+    assert.equal(status("solfege", 5), null, "eine Oktave enthält nicht mehrere");
+    assert.equal(status("solfege", 9), null, "Dur enthält Moll nicht");
+
+    // Zusätze im Schlüssel: Position der Kadenz, Generalvorzeichen, Klopfen nach Noten
+    only(practice("cadence", 2));
+    assert.equal(status("cadence", 1), "done");
+    assert.equal(status("cadence", 1, { options: { cadencePos: "random" } }), null);
+    only(practice("cadence", 2, { options: { cadencePos: "random" } }));
+    assert.equal(status("cadence", 2), "done");
+    const easy = { options: { notationKeyMode: "easy" } };
+    only(practice("notation-treble", 3));
+    assert.equal(status("notation-treble", 2), "done");
+    assert.equal(status("notation-treble", 2, easy), null);
+    only(practice("notation-treble", 3, easy));
+    assert.equal(status("notation-treble", 2), "done");
+    only(practice("rhythm-tap", 3));
+    assert.equal(status("rhythm-tap", 1), "done");
+    assert.equal(status("rhythm-tap", 1, { options: { rhythmTapReadMode: true } }), null);
+  });
+
+  t.test("Höhere Stufe zählt mit: Die Tabelle passt zu Registry und Aufgabenmengen", ctx => {
+    ctx.resetAppState();
+    const table = getLex("LEARNING_PATH_INCLUDED_LEVELS");
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const chordPools = getLex("CHORD_LEVEL_POOLS");
+    const inversions = getLex("CHORD_INVERSION_LEVELS");
+    const typeInversions = getLex("CHORD_TYPE_INVERSION_LEVELS");
+    const readChords = getLex("NOTATION_CHORD_LEVELS");
+    const tap = getLex("RHYTHM_TAP_LEVELS");
+    const staff = getLex("NOTATION_LEVELS");
+    const pools = {
+      "chord-arp-up": l => chordPools[l],
+      "interval-chords": l => chordPools[l],
+      "chord-inversions": l => inversions[l].chordKeys.map(k => `${inversions[l].voicing || ""}|${k}`),
+      "chord-type-inversion": l => typeInversions[l].voicings.flatMap(v => typeInversions[l].choices.map(c => `${v}|${c}`)),
+      "cadence": l => sb.getCadencePoolForLevel(l),
+      "cadence-minor": l => sb.getCadencePoolForLevel(l, true),
+      "cadence-endings": l => sb.getCadenceEndingPoolForLevel(l),
+      "cadence-endings-minor": l => sb.getCadenceEndingPoolForLevel(l),
+      "phrase-features": l => sb.phrasePool("phrase-features", l),
+      "aural-pulse": l => sb.auralPool("aural-pulse", l),
+      "rhythm-meter": l => getLex("RHYTHM_METER_LEVELS")[l],
+      "rhythm-dictation": l => getLex("RHYTHM_DICTATION_LEVELS")[l],
+      "rhythm-tap": l => tap[l].meters.flatMap(m => tap[l].cells.map(c => `${m}|${c}`)),
+      "intonation": l => getLex("INTONATION_LEVELS")[l].intervals,
+      "notation-chords": l => readChords[l].clefs.flatMap(c => readChords[l].qualities.map(q => `${c}|${q}`)),
+      "notation-key-id": l => sb.getNotationTheoryPool("notation-key-id", l),
+      "notation-scales": l => sb.getNotationTheoryPool("notation-scales", l),
+      "notation-meter": l => sb.getNotationTheoryPool("notation-meter", l),
+      "tab-read": l => sb.getTabReadPlaces(l).map(p => `${p.s}|${p.f}`)
+    };
+    for (const mode of ["interval-melodic", "interval-melodic-down", "interval-harmonic"]) pools[mode] = l => sb.getIntervalPoolForLevel(l);
+    for (const mode of ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-mixed"]) {
+      pools[mode] = l => Array.from({ length: staff[l].maxStep - staff[l].minStep + 1 }, (_, i) => staff[l].minStep + i);
+    }
+    let compared = 0;
+    for (const [mode, rows] of Object.entries(table)) {
+      const levels = registry[mode]?.levels.map(Number);
+      assert.ok(levels, `${mode} fehlt in der Registry`);
+      for (const [high, lows] of Object.entries(rows)) {
+        for (const low of lows) {
+          assert.ok(levels.includes(Number(high)) && levels.includes(low) && Number(high) !== low, `${mode} ${high} → ${low}`);
+          assert.equal(rows[low]?.includes(Number(high)) || false, false, `${mode}: ${high} und ${low} enthalten sich gegenseitig`);
+          for (const deeper of rows[low] || []) assert.ok(lows.includes(deeper), `${mode} ${high} → ${low} → ${deeper} fehlt`);
+          // Tabs lesen 4 → 1: andere Bünde, aber ohne die Saite zu kennen, lässt sich dort kein Ton benennen
+          if (!pools[mode] || (mode === "tab-read" && low === 1)) continue;
+          const pool = new Set(pools[mode](Number(high)));
+          const missing = Array.from(pools[mode](low)).filter(item => !pool.has(item));
+          assert.deepEqual(missing, [], `${mode} ${high} enthält nicht alles aus ${low}`);
+          compared += 1;
+        }
+      }
+    }
+    assert.ok(compared > 100, `zu wenig verglichen (${compared})`);
+  });
+
+  t.test("Höhere Stufe zählt mit: „Lernpfad geschafft“ genau beim Abschluss, Anzeige „Erledigt“ statt „Sitzt sicher“", ctx => {
+    const { profile } = ctx.resetAppState();
+    const toasts = [];
+    const { showAppToast } = sb;
+    sb.showAppToast = text => toasts.push(text);
+    try {
+      const path = activePath([practice("modulation", 1)], [practice("modulation", 2, { optional: true })]);
+      const getById = sb.getLearningPathById;
+      sb.getLearningPathById = () => path;
+      try {
+        const run = level => {
+          Object.assign(getLex("state").settings, sb.getLearningPathStepSettings(practice("modulation", level)));
+          getLex("state").learningPathRun = { pathId: "test-path", stepKey: `modulation:${level}` };
+          seedStep(profile, practice("modulation", level));
+          sb.noteLearningPathNodeResult(`modulation:${level}`, false, true);
+          return toasts.pop();
+        };
+        path.title = () => "Test";
+        assert.match(run(2), /geschafft!/, "Der freiwillige Schritt enthält den letzten Pflichtschritt");
+        assert.doesNotMatch(run(1), /Lernpfad/, "Der Pfad war schon fertig");
+      } finally {
+        sb.getLearningPathById = getById;
+      }
+
+      profile.levelStats = {};
+      seedStep(profile, practice("solfege", 3));
+      const dom = ctx.dom();
+      sb.state = getLex("state");
+      getLex("state").learningPathViewId = "choir-fit";
+      sb.renderLearningPathDetailView();
+      const html = dom.el("pathDetailContent").innerHTML;
+      const row = key => html.split('data-lp-step="').find(part => part.startsWith(`${key}"`));
+      assert.match(row("solfege:1"), /, Erledigt</);
+      assert.match(row("solfege:3"), /, Sitzt sicher</);
+      assert.match(html, /ist die niedrigere mit erledigt/);
+    } finally {
+      sb.showAppToast = showAppToast;
+      getLex("state").learningPathRun = null;
+    }
+  });
+
   t.test("Erstes Instrumentenjahr: Bassschlüssel samt Prüfung nur für Klavier und Bass Pflicht", ctx => {
     const state = ctx.resetAppState();
     const { profile } = state;

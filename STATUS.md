@@ -18,7 +18,10 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+**Vorkenntnisse in Lernpfaden** · Claude 2 · Zweig `claude/project-thread-0rcdl5`
+
+- Fertig: Eine sichere höhere Stufe erledigt niedrigere Stufen derselben Übung im Pfad, wenn sie deren Stoff vollständig enthält (`LEARNING_PATH_INCLUDED_LEVELS` in js/learning-paths.js, mit Tests).
+- Fehlt: ein neuer Satz unter „So zählt der Fortschritt“ in 19 Sprachen (DE und EN stehen), Pull Request nach Ja des Nutzers. Danach Entwurf für einen kurzen Hörtest „Kann ich schon“ je Etappe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
