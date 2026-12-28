@@ -422,6 +422,24 @@ module.exports = (t) => {
     assert.deepStrictEqual(issues, [], "Sprachpakete weichen ab (python3 scripts/build-i18n.py vergessen?):\n  " + issues.slice(0, 20).join("\n  "));
   });
 
+  // „7“ und „6“ rutschen in JS-Objekten nach vorn: Nach Schlüsseln sortiert übersetzt, verschieben sich alle Namen.
+  t.test("Akkordnamen: Die Tonformel in Klammern ist in jeder Sprache dieselbe", { tier: "fast", isolate: false }, () => {
+    const chords = loadI18nSources().filter(e => e.kind === "tables").map(e => e.data.chords).find(Boolean);
+    const formula = (entry) => (/[(（](1–[^()（）]*)[)）]/.exec(entry.label.replace(/[\u2066-\u2069\u200e\u200f]/g, "")) || [])[1];
+    const issues = [];
+    let checked = 0;
+    for (const [key, byLang] of Object.entries(chords)) {
+      const expected = formula(byLang.en);
+      assert.ok(expected, `${key}: englischer Name ohne Tonformel`);
+      for (const [lang, entry] of Object.entries(byLang)) {
+        checked++;
+        if (formula(entry) !== expected) issues.push(`chords.${key} [${lang}] „${entry.label}“ statt (${expected})`);
+      }
+    }
+    assert.ok(checked >= 17 * 17, `zu wenige Akkordnamen geprüft (${checked})`);
+    assert.deepStrictEqual(issues, [], "Akkordname passt nicht zum Akkord:\n  " + issues.join("\n  "));
+  });
+
   // Urdu und Arabisch laufen von rechts nach links: „weiter“ zeigt nach links (… ←), „zurück“ nach rechts (→ …).
   t.test("i18n-Wächter: Pfeile an Knöpfen zeigen in Urdu und Arabisch in Leserichtung", { tier: "fast" }, () => {
     const listJs = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap(e =>

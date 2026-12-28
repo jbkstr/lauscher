@@ -427,8 +427,8 @@ function renderKeysReferenceHTML_EL(circleFilter = "all") {
           <p><strong>Διατονικές τρίφωνες:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="μείζονα">▶ ${k.majorName}, πτώση</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="ελάσσονα">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName}, πτώση</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -2768,18 +2768,18 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h2>Μία συγχορδία, δύο voicings</h2>
         <p class="article-lead">Voicing είναι ο τρόπος που μοιράζονται οι νότες της συγχορδίας στις φωνές. Άκου τη C7 δύο φορές. Η θεμέλιος ντο μένει στο μπάσο. Ποια νότα ανεβαίνει;</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ C7 σε κλειστή θέση</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ C7 σε ανοιχτή θέση</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 σε κλειστή θέση</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 σε ανοιχτή θέση</button>
           <p>Η τρίτη, η μι, πηδά μία οκτάβα πιο πάνω. Η μικρή εβδόμη, η σι♭, βρίσκεται τώρα κάτω από την τρίτη. Στα σύμβολα συγχορδιών αυτή η νότα γράφεται B♭.</p>
         </div>
         <h3>Τι μπορείς να αφήσεις έξω</h3>
         <p>Και στα δύο παραδείγματα λείπει η πέμπτη, η σολ. Πάνω από τη ντο, η μεγάλη τρίτη και η μικρή εβδόμη αρκούν για να αναγνωρίσεις τη C7. Αν ανεβάσεις την εβδόμη ένα ημιτόνιο, έχεις Cmaj7. Αν προσθέσεις τη ρε, τη μεγάλη ενάτη, γίνεται Cmaj9.</p>
-        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ Cmaj9 χωρίς την πέμπτη</button>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 χωρίς την πέμπτη</button>
         <h3>Όταν μετρά ένα ημιτόνιο</h3>
         <p>Οι επόμενες δύο συγχορδίες έχουν την ίδια θεμέλιο, την ίδια μικρή τρίτη και την ίδια μικρή εβδόμη. Πρόσεξε την πέμπτη, τη σολ, ανάμεσα στις άλλες νότες. Στο δεύτερο παράδειγμα κατεβαίνει ένα ημιτόνιο.</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ Cm7</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="ακριβές">▶ Cm7♭5</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
           <p>Από αυτή την ελαττωμένη πέμπτη αναγνωρίζεις την ημιελαττωμένη συγχορδία.</p>
         </div>
         <p>Για περισσότερη εξάσκηση με maj9, 7♭9 και 7♯9 δοκίμασε το επίπεδο 4 στις «Συγχορδίες (ταυτόχρονες)».</p>

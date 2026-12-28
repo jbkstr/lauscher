@@ -16,6 +16,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The privacy policy no longer contains the note about the old Android version 0.59.0-beta (Build 78), which is being removed from the downloads.
 
 **Fixed**
+- Dutch: chord names now match the chords. Sixteen of the seventeen names were shifted by one, so a minor triad was labeled “Majeurdrieklank”.
+- Finnish, Portuguese and Greek: the minor buttons in the key atlas now play the minor cadence instead of the major one.
+- Finnish and Greek: the examples in “Hearing jazz voicings” now play the exact voicing described in the text.
 - Android: returning to the app after a while no longer leaves an empty gray screen until you touch it. The app now redraws itself, and the background behind it uses Lauscher’s own light or dark color instead of gray.
 
 ## 0.65.0-beta (Build 84) – 2026-12-27
