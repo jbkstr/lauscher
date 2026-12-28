@@ -3596,7 +3596,8 @@ function formatProfileBackupDate(ts) {
     const lang = state.settings?.language || "de";
     return new Date(ts).toLocaleDateString(lang === "de" ? "de-DE" : lang, {
       day: "numeric",
-      month: "short",
+      // Portugiesisch: 27/12/2026 statt „27 de dez. de 2026“, sonst bricht das Datum auf dem Handy um
+      month: lang === "pt" ? "2-digit" : "short",
       // Finnisch kürzt den Monat nicht ab: 27.12.26 statt 27.12.2026, sonst bricht das Datum auf dem Handy um
       year: lang === "fi" ? "2-digit" : "numeric"
     });

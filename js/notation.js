@@ -2740,6 +2740,17 @@ const DEGREE_FUNCTION_SYMBOLS = Object.freeze({
   "i6": "t₃", "i64": "D⁶₄", "iio6": "s⁶", "ii7b5_65": "s⁶₅"
 });
 
+// In Brasilien (Koellreutter) heißen die Parallelen „relativa“ und die Gegenklänge „antirrelativa“: Tr, Sr, Dr, Ta, in Moll tR, tA.
+const FUNCTION_SYMBOLS_BRAZILIAN = Object.freeze({
+  "Tp": "Tr", "Sp": "Sr", "Dp": "Dr", "Tg": "Ta", "tP": "tR", "sP": "sR", "dP": "dR", "tG": "tA"
+});
+
+/** Funktionssymbol in der Schreibweise der App-Sprache; auch für Doppelnamen wie „Dp / Tg“. */
+function localizeFunctionSymbol(symbol) {
+  if (getAppLanguage() !== "pt") return symbol;
+  return String(symbol || "").split(" / ").map(part => FUNCTION_SYMBOLS_BRAZILIAN[part] || part).join(" / ");
+}
+
 /**
  * Zweite Zeile unter dem Symbol einer Kadenz-Stufe: Sie erklärt es, statt es zu wiederholen („V/V“ → „Doppeldominante“).
  * Dur und Moll getrennt: Die Tonika-Parallele ist in Dur vi (Tp), in Moll III (tP). Namen wie im Nashville-Werkzeug und
@@ -2784,7 +2795,7 @@ function isHarmonyFunctionLabelsActive() {
 /** Anzeige-Symbol einer Kadenz-Stufe gemäß Einstellung (römisch oder Funktion); Schlüssel bleibt intern. */
 function formatDegreeDisplaySymbol(degKey, romanFallback = null) {
   const roman = romanFallback || HARMONIC_DATA.degrees[degKey]?.roman || String(degKey || "");
-  if (isHarmonyFunctionLabelsActive() && DEGREE_FUNCTION_SYMBOLS[degKey]) return DEGREE_FUNCTION_SYMBOLS[degKey];
+  if (isHarmonyFunctionLabelsActive() && DEGREE_FUNCTION_SYMBOLS[degKey]) return localizeFunctionSymbol(DEGREE_FUNCTION_SYMBOLS[degKey]);
   // In Urdu/Arabisch rückte ein führendes ♭ sonst hinter die Stufe
   return roman.startsWith("♭") && ["ur", "ar"].includes(getAppLanguage()) ? `\u2066${roman}\u2069` : roman;
 }

@@ -267,7 +267,9 @@ function computePianoScaleNotes(rootPc, scaleId, rootLetter = null) {
   const fullSteps = [...scale.intervals, 12];
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   // Schwedisch und Norwegisch: Halb- und Ganzton beginnen beide mit H (halvton/halvtone, helton/heltone), deshalb stehen dort Zahlen
-  const [halfToken, wholeToken] = ["da", "sv", "no", "fi"].includes(lang) ? ["½", "1"] : ["H", lang === "de" ? "G" : "W"];
+  const [halfToken, wholeToken] = ["da", "sv", "no", "fi"].includes(lang) ? ["½", "1"]
+    : lang === "pt" ? ["st", "T"] // semitom, tom
+      : ["H", lang === "de" ? "G" : "W"];
   for (let i = 0; i < fullSteps.length - 1; i++) {
     const diff = fullSteps[i + 1] - fullSteps[i];
     if (diff === 1) stepTokens.push(halfToken);

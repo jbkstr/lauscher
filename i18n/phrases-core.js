@@ -2347,7 +2347,7 @@ registerColocatedPhrases({
     no: "Grunntone",
     el: "Θεμέλιος",
     fi: "Perussävel",
-    pt: "Fundamental"
+    pt: "Tônica"
   },
   "Hallo {name}!{inst}": {
     fr: "Bonjour {name} !{inst}",
@@ -12267,14 +12267,14 @@ registerColocatedPhrases({
     uk: "Основний тон: випадковий", ur: "بنیادی سر: بے ترتیب", tr: "Kök ses: Rastgele", ar: "النغمة الأساسية: عشوائية",
     nl: "Grondtoon: Willekeurig", sv: "Grundton: slump",
     da: "Grundtone: Tilfældig",
-    no: "Grunntone: Tilfeldig", el: "Θεμέλιος: Τυχαία", fi: "Perussävel: satunnainen", pt: "Fundamental: aleatória"
+    no: "Grunntone: Tilfeldig", el: "Θεμέλιος: Τυχαία", fi: "Perussävel: satunnainen", pt: "Tônica: aleatória"
   },
   "Grundton: {n}": {
     fr: "Fondamentale : {n}", es: "Tónica: {n}", it: "Tonica: {n}", pl: "Pryma: {n}",
     uk: "Основний тон: {n}", ur: "بنیادی سر: {n}", tr: "Kök ses: {n}", ar: "النغمة الأساسية: {n}",
     nl: "Grondtoon: {n}", sv: "Grundton: {n}",
     da: "Grundtone: {n}",
-    no: "Grunntone: {n}", el: "Θεμέλιος: {n}", fi: "Perussävel: {n}", pt: "Fundamental: {n}"
+    no: "Grunntone: {n}", el: "Θεμέλιος: {n}", fi: "Perussävel: {n}", pt: "Tônica: {n}"
   },
   "Gemischt (↗/↘)": {
     fr: "Mixte (↗/↘)", es: "Mixto (↗/↘)", it: "Misto (↗/↘)", pl: "Mieszane (↗/↘)",

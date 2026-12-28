@@ -250,6 +250,38 @@ runTest("Dansk: H/B, einfache Endungen, Tonarten und Intervallqualitäten", () =
   }
 });
 
+runTest("Português (Brasil): Tonnamen, Tonarten, Kürzel 3m/3M/5J und Funktionssymbole Tr/Ta", () => {
+  const { language } = appState.settings;
+  const { intervalNotation, harmonyLabels } = appState.profile;
+  try {
+    appState.settings.language = "pt";
+    appState.profile.intervalNotation = "de";
+    assert.equal(sb.getLanguageConfig().htmlLang, "pt-BR");
+    assert.equal(sb.getKeyDisplayName("Bb"), "Si♭ maior");
+    assert.equal(sb.getKeyDisplayName("F#", "minor"), "Fá♯ menor");
+    assert.equal(sb.getLocalizedIntervalDef("m3").label, "Terça menor");
+    const symbols = ["P1", "m2", "M3", "P4", "TT", "P5", "P8", "M10"].map(key => sb.formatIntervalSymbol(key));
+    assert.deepEqual([...symbols], ["1J", "2m", "3M", "4J", "TT", "5J", "8J", "10M"]);
+    assert.equal(sb.getNotationIntervalChoice("A4").symbol, "4A");
+    assert.equal(sb.getNotationIntervalChoice("d5").symbol, "5d");
+    appState.profile.intervalNotation = "intl";
+    assert.equal(sb.formatIntervalSymbol("m3"), "m3");
+    assert.equal(sb.getNotationIntervalChoice("A4").symbol, "A4");
+    // Akkord: fundamental, Tonleiter: tônica
+    assert.equal(sb.getChordRootLabel(), "Fundamental");
+    assert.equal(sb.tr("Grundton", "Root"), "Tônica");
+    // Koellreutter: relativa und antirrelativa statt Parallele und Gegenklang
+    appState.profile.harmonyLabels = "functions";
+    assert.deepEqual(["vi", "ii", "III", "VI", "V/V"].map(key => sb.formatDegreeDisplaySymbol(key)), ["Tr", "Sr", "tR", "tA", "DD"]);
+    assert.equal(sb.localizeFunctionSymbol("Dp / Tg"), "Dr / Ta");
+    appState.settings.language = "de";
+    assert.equal(sb.formatDegreeDisplaySymbol("vi"), "Tp");
+  } finally {
+    appState.settings.language = language;
+    Object.assign(appState.profile, { intervalNotation, harmonyLabels });
+  }
+});
+
 runTest("Suomi: H/B, einfache Endungen, Tonarten und Intervallkürzel p/s", () => {
   const language = appState.settings.language;
   try {

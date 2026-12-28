@@ -1119,6 +1119,8 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, inputEven
       subEl.textContent = session.tapsMs.length === 1 ? "Καταγράφηκε 1 χτύπημα" : `Καταγράφηκαν ${session.tapsMs.length} χτυπήματα`;
     } else if (lang === "fi") {
       subEl.textContent = session.tapsMs.length === 1 ? "1 lyönti tallennettu" : `${session.tapsMs.length} lyöntiä tallennettu`;
+    } else if (lang === "pt") {
+      subEl.textContent = `${session.tapsMs.length} ${session.tapsMs.length === 1 ? "batida registrada" : "batidas registradas"}`;
     } else if (lang === "sv") {
       subEl.textContent = `${session.tapsMs.length} ${session.tapsMs.length === 1 ? "tryck registrerat" : "tryck registrerade"}`;
     } else if (lang === "en") {

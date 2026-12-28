@@ -265,7 +265,7 @@ function buildWhySoundCadenceCard(key, ex) {
       }, {
         fr: "Fondamentale sur {syl} : {txt}", es: "Fundamental en {syl}: {txt}", it: "Fondamentale su {syl}: {txt}", nl: "Grondtoon op {syl}: {txt}", da: "Grundtone på {syl}: {txt}", no: "Grunntone på {syl}: {txt}",
         pl: "Pryma na {syl}: {txt}", tr: "Kök ses {syl}: {txt}", uk: "Основний тон на {syl}: {txt}",
-        ur: "بنیادی سُر {syl} پر: {txt}", ar: "الأساس على {syl}: {txt}", sv: "Grundton på {syl}: {txt}", el: "Θεμέλιος στο {syl}: {txt}", fi: "Perussävelenä {syl}: {txt}", pt: "Tônica em {syl}: {txt}"
+        ur: "بنیادی سُر {syl} پر: {txt}", ar: "الأساس على {syl}: {txt}", sv: "Grundton på {syl}: {txt}", el: "Θεμέλιος στο {syl}: {txt}", fi: "Perussävelenä {syl}: {txt}", pt: "Fundamental em {syl}: {txt}"
       })}</p>`
     : "";
   const tonicMidi = HARMONIC_DATA?.roots?.[state.currentKey]?.midi ?? 60;

@@ -2020,7 +2020,7 @@ function getChordRootBadgeText(ex) {
   const rootName = getChordRootKeyDisplayName(ex?.rootKey || state.currentKey);
   return getChordRootSetting() === "random"
     ? `${tr("Zufall", "Random")} • ${rootName} ▾`
-    : `${tf("Grundton {root}", "Root {root}", { root: rootName }, { fi: "Pohjasävel {root}" })} ▾`;
+    : `${tf("Grundton {root}", "Root {root}", { root: rootName }, { fi: "Pohjasävel {root}", pt: "Fundamental {root}" })} ▾`;
 }
 
 function renderModesRootPopover() {
@@ -2202,7 +2202,7 @@ function renderModesRootPopover() {
   }
   const current = getModesRootSetting();
   const options = ["auto", ...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
-  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:", pt: "Fundamental:" });
+  const label = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:", pt: "Tônica:" });
   const hint = tr(
     "„Automatisch“: C auf den Stufen 1–2, wechselnd auf Stufe 3.",
     "“Automatic”: C on levels 1–2, changing on level 3.",

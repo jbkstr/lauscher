@@ -4412,7 +4412,7 @@ registerColocatedPhrases({
     no: "5 på rad – øret ditt er helt skjerpet!",
     el: "5 στη σειρά, το αυτί σου συντονίστηκε!",
     fi: "5 peräkkäin – korvasi on vireessä!",
-    pt: "5 seguidas: seu ouvido está em sintonia!"
+    pt: "5 seguidas: seu ouvido está afinado!"
   },
   "8 in Folge – eine ganze Oktave!": {
     fr: "8 de suite — toute une octave !",
@@ -5365,7 +5365,7 @@ registerColocatedPhrases({
     no: "Grunntone {root}",
     el: "Θεμέλιος {root}",
     fi: "Perussävel {root}",
-    pt: "Fundamental {root}"
+    pt: "Tônica {root}"
   },
   "Halbe Note ({bpm} BPM) • Höre genau hin": {
     fr: "Blanche ({bpm} BPM) • Écoute bien",
@@ -12425,7 +12425,7 @@ registerColocatedPhrases({
     no: "Grunntone:",
     el: "Θεμέλιος:",
     fi: "Perussävel:",
-    pt: "Fundamental:"
+    pt: "Tônica:"
   },
   "1. Tongeschlecht:": {
     fr: "1. Mode (majeur/mineur) :",
