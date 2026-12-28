@@ -2025,10 +2025,34 @@ const SING_MATCH_TUTORIAL_RECIPE = {
     }
   };
 
+function syncSingMatchExerciseHeader({ ex }) {
+  const isSingSeq = typeof isSingSequenceTask === "function" && isSingSequenceTask(ex.singTask);
+  let barsGridClass = "cols-2";
+  if (isSingSeq) {
+    const len = ex.bars?.length || ex.singTask.targetMidis.length;
+    barsGridClass = len === 3 ? "cols-3" : (len >= 5 ? "cols-5" : "");
+  }
+  return {
+    barsGridClass,
+    title: getSingMatchModeTitle(ex.type),
+    badge: ex.type === "sing-degree"
+      ? (ex.keyName || "")
+      : (isSingSequenceTask(ex.singTask)
+          ? formatLevelName(ex.level || state.settings.singMelodyDifficulty || 1)
+          : formatLevelName(state.settings.singIntervalDifficulty || 1)),
+    prompt: ex.singTask.ensemble ? singVoiceLevelLabel(ex.level) : ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSingSeq
+      ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
+      : (ex.type === "sing-degree"
+          ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })
+          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the starting note:", { target: ex.singTask.taskLabel }))
+  };
+}
+
 registerExerciseMode("sing-interval", {
   levelLabel: getSingIntervalLevelLabel,
   generate: () => generateSingIntervalExercise(),
   play: () => startSingMatchRound({ withPrompt: true }),
+  syncHeader: syncSingMatchExerciseHeader,
   tutorialGroup: "sing-match",
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });
@@ -2037,6 +2061,7 @@ registerExerciseMode("sing-degree", {
   levelLabel: getSingDegreeLevelLabel,
   generate: () => generateSingDegreeExercise(),
   play: () => startSingMatchRound({ withPrompt: true }),
+  syncHeader: syncSingMatchExerciseHeader,
   tutorialGroup: "sing-match",
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });

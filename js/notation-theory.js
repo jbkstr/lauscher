@@ -184,6 +184,7 @@ function buildNotationTheorySVG(ex) {
 registerExerciseMode(["notation-key-id", "notation-scales", "notation-meter"], {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationTheorySequence(ctx),
+  syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
   refreshLabels: (ex) => { ex.targetItem = getNotationTheoryChoice(ex.type, ex.reviewKey); },
   tutorialGroup: (ex) => ex?.type || "notation-key-id"
 });

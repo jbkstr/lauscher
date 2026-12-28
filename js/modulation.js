@@ -83,6 +83,7 @@ function playModulationExample(ex, key) {
 registerExerciseMode("modulation", {
   generate: () => generatePhraseListening("modulation"),
   play: ctx => playPhraseSequence(ctx),
+  syncHeader: ({ ex, barsGrid }) => { barsGrid.classList.add("is-notation"); syncPhraseHeader(ex); },
   levelLabel: (level, mode) => phraseLevelLabel(mode, level),
   focusScope: mode => ({
     mode,

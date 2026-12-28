@@ -1789,9 +1789,19 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
     }
   };
 
+function syncMidiPlayExerciseHeader({ ex }) {
+  return {
+    barsGridClass: ex.type === "midi-interval" ? "cols-2" : "cols-1",
+    title: getMidiPlayModeTitle(ex.type),
+    badge: formatLevelName(ex.level || 1),
+    prompt: getMidiPlayInputPrompt(ex.type)
+  };
+}
+
 registerExerciseMode("midi-interval", {
   generate: () => generateMidiIntervalExercise(),
   play: ({ ex }) => playMidiPlayPrompt(ex),
+  syncHeader: syncMidiPlayExerciseHeader,
   tutorialGroup: "midi-play",
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });
@@ -1799,6 +1809,7 @@ registerExerciseMode("midi-interval", {
 registerExerciseMode("midi-chord", {
   generate: () => generateMidiChordExercise(),
   play: ({ ex }) => playMidiPlayPrompt(ex),
+  syncHeader: syncMidiPlayExerciseHeader,
   tutorialGroup: "midi-play",
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });
@@ -1806,6 +1817,7 @@ registerExerciseMode("midi-chord", {
 registerExerciseMode("midi-scale", {
   generate: () => generateMidiScaleExercise(),
   play: ({ ex }) => playMidiPlayPrompt(ex),
+  syncHeader: syncMidiPlayExerciseHeader,
   tutorialGroup: "midi-play",
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });

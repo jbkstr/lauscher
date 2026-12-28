@@ -2614,6 +2614,7 @@ function melodyDictationDemo(base = {}) {
 registerExerciseMode(MELODY_DICT_MODE_ID, {
   generate: generateMelodyDictationExercise,
   play: playMelodyDictation,
+  syncHeader: syncNotationExerciseHeader,
   render: renderMelodyDictationView,
   renderAnswer: renderMelodyDictationControls,
   usesMinorKeySignature: isMelodyDictationMinorLevel,

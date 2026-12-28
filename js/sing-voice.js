@@ -106,5 +106,6 @@ const SING_VOICE_TUTORIAL = {
 registerExerciseMode("sing-voice", {
   generate: generateSingVoice, levelLabel: singVoiceLevelLabel,
   play: () => startSingMatchRound({ withPrompt: true }),
+  syncHeader: syncSingMatchExerciseHeader,
   tutorialGroup: "sing-voice", tutorialRecipe: SING_VOICE_TUTORIAL
 });

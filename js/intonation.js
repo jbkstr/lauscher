@@ -535,6 +535,14 @@ registerExerciseMode("intonation", {
   generate: () => generateIntonationExercise(),
   play: ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
   playCompare: (ex, diag, side) => playIntonationComparisonSide(ex, diag.chosen?.key, side),
+  syncHeader({ ex }) {
+    return {
+      barsGridClass: "cols-2",
+      title: tr("Intonation", "Intonation"),
+      badge: getIntonationModuleBadgeText(ex),
+      prompt: tr("Ist der Zielton zu tief, sauber oder zu hoch?", "Is the target tone too low, in tune or too high?")
+    };
+  },
   referenceButtonLabel: () => tr("Bezug hören", "Hear Reference"),
   focusScope: () => ({
     mode: "intonation",

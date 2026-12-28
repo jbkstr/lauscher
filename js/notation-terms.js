@@ -1348,6 +1348,7 @@ function buildNotationSymbolReviewHTML(snap) {
 registerExerciseMode("notation-symbols", {
   generate: () => generateNotationSymbolsExercise(),
   play: ({ ex }) => showNotationSymbolHint(ex),
+  syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
   refreshLabels: (ex) => refreshNotationSymbolExerciseLocalization(ex),
   tutorialGroup: "notation-symbols"
 });

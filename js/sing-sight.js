@@ -150,6 +150,7 @@ registerExerciseMode("sing-sight", {
     if (state.currentExercise?.isSolved) generateExercise();
     startSingMatchRound({ withPrompt: true });
   },
+  syncHeader: syncSingMatchExerciseHeader,
   levelLabel: getSingSightLevelLabel,
   tutorialGroup: "sing-sight", tutorialRecipe: SING_SIGHT_TUTORIAL_RECIPE
 });

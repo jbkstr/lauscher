@@ -102,6 +102,7 @@ function evaluateChordEntry(tones, slots) {
 registerExerciseMode("notation-chord-build", {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
+  syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
   refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-chord-build"
 });

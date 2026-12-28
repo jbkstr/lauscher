@@ -982,6 +982,7 @@ function renderProdReverbStage(ex, phase = null) {
 registerExerciseMode("prod-reverb", {
   generate: () => generateProdReverbExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playProdReverbExercise(ex, currentId, listenOnlyCycleToken),
+  syncHeader: syncStudioBandExerciseHeader,
   render: ({ ex, phase }) => renderProdReverbStage(ex, phase),
   renderAnswer: ({ ex }) => renderProdReverbAnswerUI(ex),
   playReference: ({ ex }) => toggleProdReverbDry(ex),

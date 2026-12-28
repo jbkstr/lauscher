@@ -2330,6 +2330,7 @@ registerExerciseMode(TWO_VOICE_MODE_ID, {
   play: ({ ex }) => {
     playTwoVoicePassage(ex, { mode: "full" });
   },
+  syncHeader: syncNotationExerciseHeader,
   render: renderTwoVoiceDictationView,
   renderAnswer: renderTwoVoiceDictationControls,
   levelLabel: twoVoiceDictationLevelLabel,

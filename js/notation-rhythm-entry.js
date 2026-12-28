@@ -1830,6 +1830,7 @@ function rhythmEntryDemo(base = {}) {
 registerExerciseMode(RHYTHM_ENTRY_MODE_ID, {
   generate: generateRhythmEntryExercise,
   play: playRhythmEntry,
+  syncHeader: syncNotationExerciseHeader,
   render: renderRhythmEntryView,
   renderAnswer: renderRhythmEntryControls,
   levelLabel: rhythmEntryLevelLabel,

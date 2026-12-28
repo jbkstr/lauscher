@@ -548,6 +548,7 @@ registerExerciseMode("sing-melody", {
     if (state.currentExercise?.isSolved) generateExercise();
     startSingMatchRound({ withPrompt: true });
   },
+  syncHeader: syncSingMatchExerciseHeader,
   levelLabel: getSingMelodyLevelLabel,
   tutorialGroup: "sing-melody",
   tutorialRecipe: SING_MELODY_TUTORIAL_RECIPE

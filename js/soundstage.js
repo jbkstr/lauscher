@@ -1475,6 +1475,18 @@ const SOUNDSTAGE_TUTORIAL_RECIPE = {
 registerExerciseMode("prod-soundstage", {
   generate: () => generateProdSoundstageExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playSoundstageExercise(ex, currentId, listenOnlyCycleToken),
+  syncHeader({ ex }) {
+    return {
+      barsGridClass: "hidden",
+      title: getLocalizedExamModeName(ex.type),
+      badge: `${ex.keyName} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`,
+      prompt: ex.level === 4
+        ? tr("Ordne die 3 Instrumente im Panorama ein:", "Place the 3 instruments in the stereo field:")
+        : (ex.level === 3
+            ? tr("Schiebe den Regler auf die gehörte Position:", "Slide to the position you hear:")
+            : tr("Wo sitzt das gesuchte Instrument im Stereobild?", "Where does the target instrument sit in the stereo field?"))
+    };
+  },
   referenceButtonLabel: () => tr("L / R Test", "L / R Check"),
   tutorialGroup: "soundstage",
   tutorialRecipe: SOUNDSTAGE_TUTORIAL_RECIPE,

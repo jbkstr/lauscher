@@ -1781,90 +1781,99 @@ function syncExerciseTransportButtons(ex, flags) {
 
 }
 
-function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
-  const {
-    isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
-    isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
-    isProdTone, isProdEqNoise, isProdSoundstage, isProd, isIntonation, isModes,
-    isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
-  } = flags;
-  barsGrid.className = "bars-grid";
-  barsGrid.style.gridTemplateColumns = "";
+function applyExerciseHeaderMeta(meta, { barsGrid, moduleTitleEl, targetBadgeEl, promptEl }) {
+  if (!meta || typeof meta !== "object") return;
+  if (meta.barsGridClass) barsGrid.classList.add(meta.barsGridClass);
+  if (meta.gridTemplateColumns) barsGrid.style.gridTemplateColumns = meta.gridTemplateColumns;
+  if (moduleTitleEl && meta.title !== undefined) moduleTitleEl.textContent = meta.title;
+  if (targetBadgeEl && meta.badge !== undefined) targetBadgeEl.textContent = meta.badge;
+  if (promptEl && meta.prompt !== undefined) promptEl.textContent = meta.prompt;
+}
 
-  const moduleTitleEl = document.getElementById("moduleTitleText");
-  const targetBadgeEl = document.getElementById("targetBarBadge");
-  moduleTitleEl?.classList.remove("hidden");
+function syncNotationExerciseHeader({ ex, barsGrid }) {
+  barsGrid.classList.add("is-notation");
+  syncNotationHeaderUI(ex);
+}
 
-  if (ex.type === "cadence") {
-    const barNum = ex.targetIndex + 1;
-    const isRandomPos = state.settings.cadencePos === "random";
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Kadenz (Takt 1–4)", "Cadence (Bars 1–4)");
-    if (targetBadgeEl) {
-      targetBadgeEl.textContent = isRandomPos
-        ? tf("Zufall • Takt {bar}", "Random • Bar {bar}", { bar: barNum })
-        : tr("Gesucht: Takt 4", "Target: Bar 4");
-    }
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
+function syncCadenceExerciseHeader({ ex }) {
+  const barNum = ex.targetIndex + 1;
+  const isRandomPos = state.settings.cadencePos === "random";
+  return {
+    title: tr("Kadenz (Takt 1–4)", "Cadence (Bars 1–4)"),
+    badge: isRandomPos
+      ? tf("Zufall • Takt {bar}", "Random • Bar {bar}", { bar: barNum })
+      : tr("Gesucht: Takt 4", "Target: Bar 4"),
+    prompt: (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
-      : tf("Welcher Akkord steht in Takt {bar}?", "Which chord is in bar {bar}?", { bar: barNum });
-  } else if (ex.type === "cadence-ending") {
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Kadenz (Takt 1–4)", "Cadence (Bars 1–4)");
-    if (targetBadgeEl) targetBadgeEl.textContent = tr("Gesucht: Schlussart", "Target: Cadence Type");
-    document.getElementById("inputPromptText").textContent = tr("Wie endet die Phrase? Wähle die Schlussart:", "How does the phrase end? Choose the cadence:");
-  } else if (ex.type === "solfege") {
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Kontext Kadenz", "Context Cadence");
-    if (targetBadgeEl) {
-      if (isCustomSolfegeEx) {
-        targetBadgeEl.textContent = getSolfegeCustomBadgeLabel();
-      } else if (ex.solfegeRange === "do-fa") {
-        targetBadgeEl.textContent = ex.isMultiOctave
-          ? adaptSolfegeRangeText(tr("Do–Fa (Mehrere Okt.)", "Do–Fa (Multi-Oct.)"), ex.tonality)
-          : tr("Untere Hälfte (Do–Fa)", "Lower Half (Do–Fa)");
-      } else if (ex.solfegeRange === "sol-do") {
-        targetBadgeEl.textContent = ex.isMultiOctave
-          ? adaptSolfegeRangeText(tr("Sol–Do (Mehrere Okt.)", "Sol–Do (Multi-Oct.)"), ex.tonality)
-          : tr("Obere Hälfte (Sol–Do)", "Upper Half (Sol–Do)");
-      } else {
-        targetBadgeEl.textContent = ex.isMultiOctave
-          ? tr("Einzelton (Mehrere Okt.)", "Single Note (Multi-Oct.)")
-          : tr("Danach: Einzelton", "Then: Single Note");
-      }
-    }
-    document.getElementById("inputPromptText").textContent = (
+      : tf("Welcher Akkord steht in Takt {bar}?", "Which chord is in bar {bar}?", { bar: barNum })
+  };
+}
+
+function syncCadenceEndingExerciseHeader() {
+  return {
+    title: tr("Kadenz (Takt 1–4)", "Cadence (Bars 1–4)"),
+    badge: tr("Gesucht: Schlussart", "Target: Cadence Type"),
+    prompt: tr("Wie endet die Phrase? Wähle die Schlussart:", "How does the phrase end? Choose the cadence:")
+  };
+}
+
+function syncSolfegeExerciseHeader({ ex, flags }) {
+  let badge;
+  if (flags.isCustomSolfegeEx) {
+    badge = getSolfegeCustomBadgeLabel();
+  } else if (ex.solfegeRange === "do-fa") {
+    badge = ex.isMultiOctave
+      ? adaptSolfegeRangeText(tr("Do–Fa (Mehrere Okt.)", "Do–Fa (Multi-Oct.)"), ex.tonality)
+      : tr("Untere Hälfte (Do–Fa)", "Lower Half (Do–Fa)");
+  } else if (ex.solfegeRange === "sol-do") {
+    badge = ex.isMultiOctave
+      ? adaptSolfegeRangeText(tr("Sol–Do (Mehrere Okt.)", "Sol–Do (Multi-Oct.)"), ex.tonality)
+      : tr("Obere Hälfte (Sol–Do)", "Upper Half (Sol–Do)");
+  } else {
+    badge = ex.isMultiOctave
+      ? tr("Einzelton (Mehrere Okt.)", "Single Note (Multi-Oct.)")
+      : tr("Danach: Einzelton", "Then: Single Note");
+  }
+  return {
+    title: tr("Kontext Kadenz", "Context Cadence"),
+    badge,
+    prompt: (
       ((typeof isExerciseHintsActive === "function" && isExerciseHintsActive())
         || (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive()))
       && typeof getPlainExercisePromptText === "function"
     )
       ? getPlainExercisePromptText(ex)
-      : tr("Tippe die gehörte Stufe auf der Klaviatur:", "Tap the heard scale degree on the keyboard:");
-  } else if (ex.type === "melody") {
-    syncMelodyHeaderAndPromptUI(ex);
-  } else if (isNotation) {
-    barsGrid.classList.add("is-notation");
-    if (isPhraseListeningMode(ex.type)) syncPhraseHeader(ex);
-    else syncNotationHeaderUI(ex);
-  } else if (isRhythmMeter) {
-    barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("2-Takt-Puls", "2-Bar Pulse");
-    if (targetBadgeEl) targetBadgeEl.textContent = tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level });
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
+      : tr("Tippe die gehörte Stufe auf der Klaviatur:", "Tap the heard scale degree on the keyboard:")
+  };
+}
+
+function syncRhythmMeterExerciseHeader({ ex }) {
+  return {
+    barsGridClass: "cols-2",
+    title: tr("2-Takt-Puls", "2-Bar Pulse"),
+    badge: tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level }),
+    prompt: (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
-      : tr("Welche Taktart hörst du?", "Which meter do you hear?");
-  } else if (isRhythmDict) {
-    if (moduleTitleEl) moduleTitleEl.textContent = ex.byBar
+      : tr("Welche Taktart hörst du?", "Which meter do you hear?")
+  };
+}
+
+function syncRhythmDictationExerciseHeader({ ex, moduleTitleEl }) {
+  if (moduleTitleEl) {
+    moduleTitleEl.textContent = ex.byBar
       ? tr("Rhythmus-Diktat", "Rhythm Dictation") : tr("4-Schlag-Raster", "4-Beat Grid");
-    updateRhythmDictationPrompt(ex, state.rhythmDictationCompleted);
-  } else if (isRhythmTap) {
-    if (ex.beatsPerBar === 3) {
-      barsGrid.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
-    }
-    if (moduleTitleEl) moduleTitleEl.textContent = ex.readMode ? tr("Vom Blatt tappen", "Tap from Notation") : tr("Klopf-Raster", "Tap Grid");
-    if (targetBadgeEl) {
-      targetBadgeEl.textContent = ex.tapEvaluated
-        ? (ex.lastEvaluation?.passed ? tr("Treffer ✓", "Hit ✓") : tr("Nochmal!", "Try Again!"))
-        : getRhythmTapHeaderBadge(ex);
-    }
-    document.getElementById("inputPromptText").textContent = ex.readMode
+  }
+  updateRhythmDictationPrompt(ex, state.rhythmDictationCompleted);
+}
+
+function syncRhythmTapExerciseHeader({ ex }) {
+  return {
+    gridTemplateColumns: ex.beatsPerBar === 3 ? "repeat(3, minmax(0, 1fr))" : "",
+    title: ex.readMode ? tr("Vom Blatt tappen", "Tap from Notation") : tr("Klopf-Raster", "Tap Grid"),
+    badge: ex.tapEvaluated
+      ? (ex.lastEvaluation?.passed ? tr("Treffer ✓", "Hit ✓") : tr("Nochmal!", "Try Again!"))
+      : getRhythmTapHeaderBadge(ex),
+    prompt: ex.readMode
       ? (ex.blind
           ? tr("Vom Blatt tappen (ohne Klick):", "Tap from notation (no click):", {
               fr: "Frapper à vue (sans clic) :",
@@ -1946,19 +1955,26 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
               ja: "リズムを叩いて返す：",
               ko: "리듬 그대로 따라 치기:",
               hu: "Kopogd vissza a ritmust:"
-            }));
-  } else if (isRhythmGroove) {
-    if (ex.bars.length === 1) barsGrid.classList.add("cols-1");
-    else if (ex.bars.length === 2) barsGrid.classList.add("cols-2");
+            }))
+  };
+}
 
-    if (ex.grooveKind === "style") {
-      if (moduleTitleEl) moduleTitleEl.textContent = tr("Pattern-Analyse", "Pattern Check");
-      if (targetBadgeEl) targetBadgeEl.textContent = tr("4/4 Groove", "4/4 Groove");
-      document.getElementById("inputPromptText").textContent = tr("Welchen Groove hörst du?", "Which groove do you hear?");
-    } else if (ex.grooveKind === "offbeat") {
-      if (moduleTitleEl) moduleTitleEl.textContent = tr("2-Takt-Groove", "2-Bar Groove");
-      if (targetBadgeEl) targetBadgeEl.textContent = tr("Gesucht: Takt 2", "Target: Bar 2");
-      document.getElementById("inputPromptText").textContent = tr("Wo liegt der Cowbell-Akzent?", "Where is the cowbell accent?", {
+function syncRhythmGrooveExerciseHeader({ ex }) {
+  const barsGridClass = ex.bars.length === 1 ? "cols-1" : (ex.bars.length === 2 ? "cols-2" : "");
+  if (ex.grooveKind === "style") {
+    return {
+      barsGridClass,
+      title: tr("Pattern-Analyse", "Pattern Check"),
+      badge: tr("4/4 Groove", "4/4 Groove"),
+      prompt: tr("Welchen Groove hörst du?", "Which groove do you hear?")
+    };
+  }
+  if (ex.grooveKind === "offbeat") {
+    return {
+      barsGridClass,
+      title: tr("2-Takt-Groove", "2-Bar Groove"),
+      badge: tr("Gesucht: Takt 2", "Target: Bar 2"),
+      prompt: tr("Wo liegt der Cowbell-Akzent?", "Where is the cowbell accent?", {
         fr: "Où est l’accent de cloche ?",
         es: "¿Dónde cae el acento de cencerro?",
         it: "Dove cade l’accento di campanaccio?", nl: "Waar ligt het cowbell-accent?",
@@ -1977,186 +1993,177 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
         ja: "カウベルのアクセントはどこですか？",
         ko: "카우벨의 강세는 어디에 있나요?",
         hu: "Hol szól a kolomp hangsúlya?"
-      });
-    } else {
-      if (moduleTitleEl) moduleTitleEl.textContent = tr("Snare-Timing (2 & 4)", "Snare Timing (2 & 4)");
-      if (targetBadgeEl) targetBadgeEl.textContent = ex.keyName;
-      document.getElementById("inputPromptText").textContent = tr("Snare: früh, exakt oder spät?", "Snare: early, on beat, or late?", {
-        fr: "Caisse claire : tôt, juste ou tard ?",
-        es: "Caja: ¿pronto, exacta o tarde?",
-        it: "Rullante: anticipato, esatto o ritardato?", nl: "Snare: vroeg, precies of laat?",
-        da: "Lilletromme: tidlig, på slaget eller sen?",
-        no: "Skarptromme: tidlig, på slaget eller sen?",
-        pl: "Werbel: za wcześnie, równo czy za późno?",
-        cs: "Malý buben: dřív, přesně, nebo později?",
-        tr: "Trampet: erken, tam vuruşta mı yoksa geç mi?",
-        uk: "Малий барабан: рано, точно чи пізно?",
-        ur: "سنیئر: جلدی، عین وقت پر یا دیر سے؟",
-        ar: "الطبل الجانبي (Snare): مبكر أم في الوقت تماماً أم متأخر؟",
-        sv: "Virvel: tidigt, exakt eller sent?",
-        el: "Snare: νωρίς, στον παλμό ή αργά;",
-        fi: "Virveli: edellä, tarkalleen vai jäljessä?",
-        pt: "Caixa: adiantada, no tempo ou atrasada?",
-        ja: "スネアは早い？ ぴったり？ 遅い？",
-        ko: "스네어가 이른가요, 정확한가요, 늦은가요?",
-        hu: "Pergődob: korán, pontosan vagy későn?"
-      });
-    }
-  } else if (isProdTone) {
-    barsGrid.classList.add("cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Sinus-Spektrum", "Sine Spectrum");
-    if (targetBadgeEl) targetBadgeEl.textContent = tf("Stufe {lvl} • {lbl}", "Level {lvl} • {lbl}", { lvl: ex.level, lbl: ex.levelLabel });
-    document.getElementById("inputPromptText").textContent = tr("Welcher Frequenzbereich erklingt?", "Which frequency band is playing?");
-  } else if (isIntonation) {
-    barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Intonation", "Intonation");
-    if (targetBadgeEl) targetBadgeEl.textContent = getIntonationModuleBadgeText(ex);
-    document.getElementById("inputPromptText").textContent = tr("Ist der Zielton zu tief, sauber oder zu hoch?", "Is the target tone too low, in tune or too high?");
-  } else if (isProdEqNoise) {
-    barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("A/B-Referenz (Noise)", "A/B Reference (Noise)");
-    if (targetBadgeEl) targetBadgeEl.textContent = ex.keyName;
-    document.getElementById("inputPromptText").textContent = tr("Welche Frequenz wird per EQ angehoben?", "Which frequency is boosted by the EQ?");
-  } else if (flags.isBandProd) {
-    barsGrid.classList.add("hidden");
-    if (moduleTitleEl) moduleTitleEl.textContent = getLocalizedExamModeName(ex.type);
-    if (targetBadgeEl) targetBadgeEl.textContent = `${ex.keyName} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`;
-    if (flags.isStudioBand) {
-      document.getElementById("inputPromptText").textContent = getStudioBandPrompt(ex);
-      return;
-    }
-    document.getElementById("inputPromptText").textContent = ex.level === 4
-      ? tr("Ordne die 3 Instrumente im Panorama ein:", "Place the 3 instruments in the stereo field:")
-      : (ex.level === 3
-          ? tr("Schiebe den Regler auf die gehörte Position:", "Slide to the position you hear:")
-          : tr("Wo sitzt das gesuchte Instrument im Stereobild?", "Where does the target instrument sit in the stereo field?"));
-  } else if (isSingMatch) {
-    const isSingSeq = typeof isSingSequenceTask === "function" && isSingSequenceTask(ex.singTask);
-    if (isSingSeq) {
-      const len = ex.bars?.length || ex.singTask.targetMidis.length;
-      if (len === 3) barsGrid.classList.add("cols-3");
-      else if (len >= 5) barsGrid.classList.add("cols-5");
-    } else {
-      barsGrid.classList.add("cols-2");
-    }
-    if (moduleTitleEl) moduleTitleEl.textContent = getSingMatchModeTitle(ex.type);
-    if (targetBadgeEl) {
-      targetBadgeEl.textContent = ex.type === "sing-degree"
-        ? (ex.keyName || "")
-        : (isSingSequenceTask(ex.singTask)
-            ? formatLevelName(ex.level || state.settings.singMelodyDifficulty || 1)
-            : formatLevelName(state.settings.singIntervalDifficulty || 1));
-    }
-    document.getElementById("inputPromptText").textContent = ex.singTask.ensemble ? singVoiceLevelLabel(ex.level) : ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSingSeq
-      ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
-      : (ex.type === "sing-degree"
-          ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })
-          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the starting note:", { target: ex.singTask.taskLabel }));
-  } else if (isMidiPlay) {
-    barsGrid.classList.add(ex.type === "midi-interval" ? "cols-2" : "cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = getMidiPlayModeTitle(ex.type);
-    if (targetBadgeEl) {
-      targetBadgeEl.textContent = formatLevelName(ex.level || 1);
-    }
-    document.getElementById("inputPromptText").textContent = getMidiPlayInputPrompt(ex.type);
-  } else if (ex.type === "interval-melodic") {
-    barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) {
-      moduleTitleEl.textContent = ex.playHarmonicAfter
-        ? tr("Nacheinander + zusammen", "Melodic + harmonic")
-        : tr("Tonfolge (2 Töne)", "2-Note Sequence");
-    }
-    if (targetBadgeEl) {
-      targetBadgeEl.textContent = isCustomIntervalEx
-        ? `${getIntervalCustomBadgeLabel()} ▾`
-        : (ex.playHarmonicAfter ? tr("↗ dann zusammen", "↗ then together") : tr("Ziel: Ton 2 ↗", "Target: Note 2 ↗"));
-    }
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
-      ? getIntervalPlainPromptText(ex.type)
-      : (ex.playHarmonicAfter
-          ? tr("Welches Intervall erklingt aufwärts & zusammen?", "Which interval plays ascending & together?")
-          : tr("Welches Intervall erklingt aufwärts?", "Which ascending interval do you hear?"));
-  } else if (ex.type === "interval-melodic-down") {
-    barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) {
-      moduleTitleEl.textContent = ex.playHarmonicAfter
-        ? tr("Nacheinander + zusammen", "Melodic + harmonic")
-        : tr("Tonfolge (2 Töne)", "2-Note Sequence");
-    }
-    if (targetBadgeEl) {
-      targetBadgeEl.textContent = isCustomIntervalEx
-        ? `${getIntervalCustomBadgeLabel()} ▾`
-        : (ex.playHarmonicAfter ? tr("↘ dann zusammen", "↘ then together") : tr("Ziel: Ton 2 ↘", "Target: Note 2 ↘"));
-    }
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
-      ? getIntervalPlainPromptText(ex.type)
-      : (ex.playHarmonicAfter
-          ? tr("Welches Intervall erklingt abwärts & zusammen?", "Which interval plays descending & together?")
-          : tr("Welches Intervall erklingt abwärts?", "Which descending interval do you hear?"));
-  } else if (ex.type === "interval-drone") {
-    barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Fläche + Intervall", "Pad + Interval");
-    if (targetBadgeEl) targetBadgeEl.textContent = isCustomIntervalEx ? `${getIntervalCustomBadgeLabel()} ▾` : tr("Streicher ➔ Klavier", "Strings ➔ Piano");
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
-      ? getIntervalPlainPromptText(ex.type)
-      : tr("Welches Intervall hörst du über der Fläche?", "Which interval do you hear over the pad?");
-  } else if (ex.type === "chord-arp-up") {
-    barsGrid.classList.add("cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Akkord-Töne", "Chord Notes");
-    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Arpeggio ↗", "Arpeggio ↗") : getChordRootBadgeText(ex);
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
-      ? getPlainExercisePromptText(ex)
-      : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?");
-  } else if (ex.type === "chord-arp-down") {
-    barsGrid.classList.add("cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Akkord-Töne", "Chord Notes");
-    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Arpeggio ↘", "Arpeggio ↘") : getChordRootBadgeText(ex);
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
-      ? getPlainExercisePromptText(ex)
-      : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?");
-  } else if (ex.type === "interval-chords") {
-    barsGrid.classList.add("cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Akkord-Klang", "Chord Voicing");
-    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Mehrklang", "Chord") : getChordRootBadgeText(ex);
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
-      ? getPlainExercisePromptText(ex)
-      : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?");
-  } else if (ex.type === "chord-inversions") {
-    barsGrid.classList.add("cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Basston-Analyse", "Bass Note Check");
-    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Umkehrung", "Inversion") : getChordRootBadgeText(ex);
-    document.getElementById("inputPromptText").textContent = ex.voicing === "close" || ex.voicing === "open"
-      ? tf("Welcher Akkordton liegt im Bass? ({lage})", "Which chord tone is in the bass? ({lage})", { lage: getChordVoicingSpacingLabel(ex.voicing) })
-      : tr("Welcher Akkordton liegt ganz unten im Bass?", "Which chord tone sits lowest in the bass?");
-  } else if (ex.type === "chord-type-inversion") {
-    barsGrid.classList.add("cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Typ + Stellung", "Quality + Inversion");
-    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Typ + Stellung", "Quality + Inversion") : getChordRootBadgeText(ex);
-    document.getElementById("inputPromptText").textContent = tr("Welcher Akkord – und in welcher Stellung?", "Which chord quality – and which inversion?");
-  } else if (isModes) {
-    barsGrid.classList.add("cols-2");
-    if (ex.type === "modes-char") {
-      if (moduleTitleEl) moduleTitleEl.textContent = tr("Quinte → Tonfarbe", "Fifth → Color");
-      if (targetBadgeEl) targetBadgeEl.textContent = `${tf("Grundton {root}", "Root {root}", { root: ex.rootLabel })} ▾`;
-      document.getElementById("inputPromptText").textContent = tr("Welcher Modus steckt in diesem Charakterton?", "Which mode matches this characteristic tone?");
-    } else if (ex.type === "modes-cadence") {
-      if (moduleTitleEl) moduleTitleEl.textContent = tr("Quinte → Akkordfolge", "Fifth → Progression");
-      if (targetBadgeEl) targetBadgeEl.textContent = `${tf("Grundton {root}", "Root {root}", { root: ex.rootLabel })} ▾`;
-      document.getElementById("inputPromptText").textContent = tr("Welcher Modus prägt diese Akkordfolge?", "Which mode shapes this chord loop?");
-    } else {
-      if (moduleTitleEl) moduleTitleEl.textContent = tr("Quinte → Klangfolge", "Fifth → Sequence");
-      if (targetBadgeEl) targetBadgeEl.textContent = `${tf("Grundton {root}", "Root {root}", { root: ex.rootLabel })} ▾`;
-      document.getElementById("inputPromptText").textContent = tr("Welche Kirchentonart erklingt aufwärts?", "Which ascending mode do you hear?");
-    }
-  } else {
-    barsGrid.classList.add("cols-1");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Tonpaar (Gleichzeitig)", "2-Note Dyad");
-    if (targetBadgeEl) targetBadgeEl.textContent = isCustomIntervalEx ? `${getIntervalCustomBadgeLabel()} ▾` : tr("Zusammenklang", "Dyad");
-    document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
-      ? getIntervalPlainPromptText("interval-harmonic")
-      : tr("Welches Intervall erklingt?", "Which harmonic interval do you hear?");
+      })
+    };
   }
+  return {
+    barsGridClass,
+    title: tr("Snare-Timing (2 & 4)", "Snare Timing (2 & 4)"),
+    badge: ex.keyName,
+    prompt: tr("Snare: früh, exakt oder spät?", "Snare: early, on beat, or late?", {
+      fr: "Caisse claire : tôt, juste ou tard ?",
+      es: "Caja: ¿pronto, exacta o tarde?",
+      it: "Rullante: anticipato, esatto o ritardato?", nl: "Snare: vroeg, precies of laat?",
+      da: "Lilletromme: tidlig, på slaget eller sen?",
+      no: "Skarptromme: tidlig, på slaget eller sen?",
+      pl: "Werbel: za wcześnie, równo czy za późno?",
+      cs: "Malý buben: dřív, přesně, nebo později?",
+      tr: "Trampet: erken, tam vuruşta mı yoksa geç mi?",
+      uk: "Малий барабан: рано, точно чи пізно?",
+      ur: "سنیئر: جلدی، عین وقت پر یا دیر سے؟",
+      ar: "الطبل الجانبي (Snare): مبكر أم في الوقت تماماً أم متأخر؟",
+      sv: "Virvel: tidigt, exakt eller sent?",
+      el: "Snare: νωρίς, στον παλμό ή αργά;",
+      fi: "Virveli: edellä, tarkalleen vai jäljessä?",
+      pt: "Caixa: adiantada, no tempo ou atrasada?",
+      ja: "スネアは早い？ ぴったり？ 遅い？",
+      ko: "스네어가 이른가요, 정확한가요, 늦은가요?",
+      hu: "Pergődob: korán, pontosan vagy későn?"
+    })
+  };
+}
 
+function syncProdToneExerciseHeader({ ex }) {
+  return {
+    barsGridClass: "cols-1",
+    title: tr("Sinus-Spektrum", "Sine Spectrum"),
+    badge: tf("Stufe {lvl} • {lbl}", "Level {lvl} • {lbl}", { lvl: ex.level, lbl: ex.levelLabel }),
+    prompt: tr("Welcher Frequenzbereich erklingt?", "Which frequency band is playing?")
+  };
+}
+
+function syncProdEqNoiseExerciseHeader({ ex }) {
+  return {
+    barsGridClass: "cols-2",
+    title: tr("A/B-Referenz (Noise)", "A/B Reference (Noise)"),
+    badge: ex.keyName,
+    prompt: tr("Welche Frequenz wird per EQ angehoben?", "Which frequency is boosted by the EQ?")
+  };
+}
+
+function syncIntervalMelodicExerciseHeader({ ex, flags }) {
+  const isDown = ex.type === "interval-melodic-down";
+  return {
+    barsGridClass: "cols-2",
+    title: ex.playHarmonicAfter
+      ? tr("Nacheinander + zusammen", "Melodic + harmonic")
+      : tr("Tonfolge (2 Töne)", "2-Note Sequence"),
+    badge: flags.isCustomIntervalEx
+      ? `${getIntervalCustomBadgeLabel()} ▾`
+      : isDown
+        ? (ex.playHarmonicAfter ? tr("↘ dann zusammen", "↘ then together") : tr("Ziel: Ton 2 ↘", "Target: Note 2 ↘"))
+        : (ex.playHarmonicAfter ? tr("↗ dann zusammen", "↗ then together") : tr("Ziel: Ton 2 ↗", "Target: Note 2 ↗")),
+    prompt: (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
+      ? getIntervalPlainPromptText(ex.type)
+      : isDown
+        ? (ex.playHarmonicAfter
+            ? tr("Welches Intervall erklingt abwärts & zusammen?", "Which interval plays descending & together?")
+            : tr("Welches Intervall erklingt abwärts?", "Which descending interval do you hear?"))
+        : (ex.playHarmonicAfter
+            ? tr("Welches Intervall erklingt aufwärts & zusammen?", "Which interval plays ascending & together?")
+            : tr("Welches Intervall erklingt aufwärts?", "Which ascending interval do you hear?"))
+  };
+}
+
+function syncIntervalDroneExerciseHeader({ ex, flags }) {
+  return {
+    barsGridClass: "cols-2",
+    title: tr("Fläche + Intervall", "Pad + Interval"),
+    badge: flags.isCustomIntervalEx ? `${getIntervalCustomBadgeLabel()} ▾` : tr("Streicher ➔ Klavier", "Strings ➔ Piano"),
+    prompt: (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
+      ? getIntervalPlainPromptText(ex.type)
+      : tr("Welches Intervall hörst du über der Fläche?", "Which interval do you hear over the pad?")
+  };
+}
+
+function syncIntervalHarmonicExerciseHeader({ flags }) {
+  return {
+    barsGridClass: "cols-1",
+    title: tr("Tonpaar (Gleichzeitig)", "2-Note Dyad"),
+    badge: flags.isCustomIntervalEx ? `${getIntervalCustomBadgeLabel()} ▾` : tr("Zusammenklang", "Dyad"),
+    prompt: (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
+      ? getIntervalPlainPromptText("interval-harmonic")
+      : tr("Welches Intervall erklingt?", "Which harmonic interval do you hear?")
+  };
+}
+
+function syncChordQualityExerciseHeader({ ex }) {
+  const isUp = ex.type === "chord-arp-up";
+  const isDown = ex.type === "chord-arp-down";
+  return {
+    barsGridClass: "cols-1",
+    title: (isUp || isDown) ? tr("Akkord-Töne", "Chord Notes") : tr("Akkord-Klang", "Chord Voicing"),
+    badge: state.exam?.active
+      ? (isUp ? tr("Arpeggio ↗", "Arpeggio ↗") : isDown ? tr("Arpeggio ↘", "Arpeggio ↘") : tr("Mehrklang", "Chord"))
+      : getChordRootBadgeText(ex),
+    prompt: (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
+      ? getPlainExercisePromptText(ex)
+      : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?")
+  };
+}
+
+function syncChordInversionsExerciseHeader({ ex }) {
+  return {
+    barsGridClass: "cols-1",
+    title: tr("Basston-Analyse", "Bass Note Check"),
+    badge: state.exam?.active ? tr("Umkehrung", "Inversion") : getChordRootBadgeText(ex),
+    prompt: ex.voicing === "close" || ex.voicing === "open"
+      ? tf("Welcher Akkordton liegt im Bass? ({lage})", "Which chord tone is in the bass? ({lage})", { lage: getChordVoicingSpacingLabel(ex.voicing) })
+      : tr("Welcher Akkordton liegt ganz unten im Bass?", "Which chord tone sits lowest in the bass?")
+  };
+}
+
+function syncChordTypeInversionExerciseHeader({ ex }) {
+  return {
+    barsGridClass: "cols-1",
+    title: tr("Typ + Stellung", "Quality + Inversion"),
+    badge: state.exam?.active ? tr("Typ + Stellung", "Quality + Inversion") : getChordRootBadgeText(ex),
+    prompt: tr("Welcher Akkord – und in welcher Stellung?", "Which chord quality – and which inversion?")
+  };
+}
+
+function syncModesExerciseHeader({ ex }) {
+  const badge = `${tf("Grundton {root}", "Root {root}", { root: ex.rootLabel })} ▾`;
+  if (ex.type === "modes-char") {
+    return {
+      barsGridClass: "cols-2",
+      title: tr("Quinte → Tonfarbe", "Fifth → Color"),
+      badge,
+      prompt: tr("Welcher Modus steckt in diesem Charakterton?", "Which mode matches this characteristic tone?")
+    };
+  }
+  if (ex.type === "modes-cadence") {
+    return {
+      barsGridClass: "cols-2",
+      title: tr("Quinte → Akkordfolge", "Fifth → Progression"),
+      badge,
+      prompt: tr("Welcher Modus prägt diese Akkordfolge?", "Which mode shapes this chord loop?")
+    };
+  }
+  return {
+    barsGridClass: "cols-2",
+    title: tr("Quinte → Klangfolge", "Fifth → Sequence"),
+    badge,
+    prompt: tr("Welche Kirchentonart erklingt aufwärts?", "Which ascending mode do you hear?")
+  };
+}
+
+function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
+  barsGrid.className = "bars-grid";
+  barsGrid.style.gridTemplateColumns = "";
+
+  const moduleTitleEl = document.getElementById("moduleTitleText");
+  const targetBadgeEl = document.getElementById("targetBarBadge");
+  const promptEl = document.getElementById("inputPromptText");
+  moduleTitleEl?.classList.remove("hidden");
+
+  const registeredSyncHeader = getExerciseModeHandler(ex.type, "syncHeader");
+  if (typeof registeredSyncHeader === "function") {
+    const meta = registeredSyncHeader({ ex, flags, barsGrid, moduleTitleEl, targetBadgeEl, promptEl });
+    if (meta && typeof meta === "object") {
+      applyExerciseHeaderMeta(meta, { barsGrid, moduleTitleEl, targetBadgeEl, promptEl });
+    }
+  }
 }
 
 function renderExerciseBarsGridContent(ex, flags, barsGrid) {
