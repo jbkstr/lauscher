@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **„Heute nur hören“ besser gewichten** (Claude 2, Zweig `claude/project-thread-l2w0jn`): Lauschebär kleiner, Name des Klangs doppelt so groß, auch in den Hörpausen der Tagesrunde. Umgesetzt und in 21 Sprachen gemessen. Es fehlt die Freigabe des Nutzers für den Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -431,6 +431,7 @@ function renderListeningPause() {
     if (el.textContent !== text) el.textContent = text;
   });
   document.getElementById("listeningPauseKicker").classList.toggle("hidden", listeningPause.kind === "round");
+  document.getElementById("listeningPauseName").classList.toggle("is-sounding", listeningPause.phase === "playing" && Boolean(listeningPause.cell));
   [["listeningPausePrimaryBtn", view.primary], ["listeningPauseSecondaryBtn", view.secondary]].forEach(([id, action]) => {
     const btn = document.getElementById(id);
     if (!action && document.activeElement === btn) document.getElementById("listeningPausePrimaryBtn").focus({ preventScroll: true });
