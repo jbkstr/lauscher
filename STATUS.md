@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Vergleich nach Fehlern abspielen** (Claude 2, Zweig `claude/project-thread-18twjm`): Schalter in den Einstellungen, anfangs aus. Ablauf, Texte (DE + EN), Sicherung und „Einstellungen teilen“ fertig. Offen: Übersetzungen, Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

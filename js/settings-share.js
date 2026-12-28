@@ -38,7 +38,8 @@ const SHARED_SETTINGS_FIELDS = Object.freeze([
   { id: "harmony", code: "y", codes: { r: "roman", f: "functions" }, label: "space.harmonyLabelSystem",
     options: { roman: "space.harmonyRoman", functions: "space.harmonyFunctions" } },
   // 0 = aus, sonst Minuten (5–30) als eine Stelle zur Basis 36
-  { id: "breakMinutes", code: "z", label: "settings.breakReminderShort", hint: "settings.breakReminderHint" }
+  { id: "breakMinutes", code: "z", label: "settings.breakReminderShort", hint: "settings.breakReminderHint" },
+  { id: "wrongCompare", code: "w", codes: SHARED_SWITCH_CODES, label: "settings.wrongCompareShort", hint: "settings.wrongCompareHint" }
 ].map(field => Object.freeze(field)));
 
 const SHARED_INSTRUMENT_CODES = Object.freeze({
@@ -210,6 +211,7 @@ function readCurrentSharedSettings() {
     singPause: Boolean(p.singAlongPause),
     autoNext: state.settings.autoNextAfterCorrect !== false,
     answerSound: shouldPlayCorrectAnswerAudio(),
+    wrongCompare: shouldPlayWrongAnswerCompare(),
     tempoBpm: isTempoBpmDisplayEnabled(),
     hints: isExerciseHintsActive({ ignoreExam: true }),
     progress: isProgressHintsEnabled(),
@@ -247,7 +249,7 @@ const SHARED_PROFILE_KEYS = Object.freeze([
   "solfegeLabels", "harmonyLabels", "breakReminderEnabled", "breakReminderMinutes"
 ]);
 const SHARED_APP_SETTING_KEYS = Object.freeze([
-  "theme", "playCorrectAnswerAudio", "autoNextAfterCorrect", "solfegeAutoNext", "melodyAutoNext",
+  "theme", "playCorrectAnswerAudio", "playWrongAnswerCompare", "autoNextAfterCorrect", "solfegeAutoNext", "melodyAutoNext",
   "rhythmDictationAutoNext", "rhythmTapAutoNext", "singMatchAutoNext"
 ]);
 
@@ -266,6 +268,7 @@ function refreshAfterSharedSettings() {
   resetBreakReminderTimer();
   syncExplorerModeUI();
   syncAutoNextControls();
+  syncAnswerSoundToggleUI();
   syncIntervalHelpSettingsUI();
   syncExerciseHintsSettingsUI();
   syncProgressHintsSettingsUI();
@@ -318,6 +321,7 @@ function applySharedSettings(values) {
     if (v > 0) p.breakReminderMinutes = v;
   });
   set("answerSound", v => { state.settings.playCorrectAnswerAudio = v; });
+  set("wrongCompare", v => { state.settings.playWrongAnswerCompare = v; });
   set("autoNext", v => setAutoNextPreference(v));
   refreshAfterSharedSettings();
   // Erst jetzt: Wer noch nicht geübt hat, bekommt mit neuen Instrumenten auch einen anderen Einstieg vorgeschlagen
@@ -531,7 +535,7 @@ function renderSettingsShareForm() {
       segment("round")
     ].join(""), " has-dropdown"),
     buildShareGroup("settings.groupPracticeHelp", "",
-      switches(["tutorials", "singTips", "singPause", "autoNext", "answerSound", "tempoBpm", "hints", "progress", "details"]) + segment("distance")),
+      switches(["tutorials", "singTips", "singPause", "autoNext", "answerSound", "wrongCompare", "tempoBpm", "hints", "progress", "details"]) + segment("distance")),
     buildShareGroup(null, tr("Noten & Namen", "Notes & names"), ["notation", "intervalNotation", "solfege", "harmony"].map(segment).join("")),
     buildShareGroup("settings.groupBreaks", "",
       switches(["breakMinutes"]) + buildShareSegment("breakPreset", SHARED_BREAK_PRESETS.map(n => [n, String(n)]), tr("Erinnerung nach (Minuten)", "Remind after (minutes)")))

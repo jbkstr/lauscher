@@ -1896,6 +1896,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  document.getElementById("wrongCompareSwitch")?.addEventListener("click", () => {
+    setWrongAnswerComparePreference(!shouldPlayWrongAnswerCompare());
+  });
+
   document.querySelectorAll("button[data-appearance]").forEach(btn => {
     btn.addEventListener("click", () => {
       setAppearancePreference(btn.dataset.appearance);

@@ -788,6 +788,12 @@
   flex: 0 0 auto;
 }
 
+/* Diese Seite erklingt gerade von selbst („Vergleich nach Fehlern abspielen“) */
+.feedback-pair-btn.is-sounding {
+  outline: 2.5px solid currentColor;
+  outline-offset: -1px;
+}
+
 .feedback-pair-text {
   display: flex;
   flex-direction: column;

@@ -138,8 +138,9 @@ function jazzMixReady(ex) {
   return false;
 }
 
+/** Liefert die Klangdauer in ms, 0 wenn nichts erklingt */
 function playJazzVoicing(ex, voicing, { help = false, prompt = false } = {}) {
-  if (!jazzMixReady(ex)) return;
+  if (!jazzMixReady(ex)) return 0;
   if (help && !ex.isSolved && !isExerciseTutorialActive()) {
     if (state.listenOnly?.active) setListenOnlyMode(false, { keepPlayback: true });
     resetExerciseStreakOnAttempt(ex);
@@ -148,7 +149,8 @@ function playJazzVoicing(ex, voicing, { help = false, prompt = false } = {}) {
     document.getElementById("stageFunctionText").textContent = tr("Hilfe genutzt – höre von unten nach oben.", "Help used – listen from low to high.");
   }
   const score = jazzVoicingScore(voicing, help);
-  playVoiceDictation(score, help ? 122 : 48, {
+  const bpm = help ? 122 : 48;
+  const status = playVoiceDictation(score, bpm, {
     onEnded() {
       if (!prompt || ex.isSolved || state.currentExercise !== ex) return;
       if (isExerciseTutorialRunning()) return onExerciseTutorialPlaybackEnded(ex);
@@ -160,6 +162,7 @@ function playJazzVoicing(ex, voicing, { help = false, prompt = false } = {}) {
       }
     }
   });
+  return status === "playing" ? Math.round(score.barCount * score.barTicks / score.ticksPerBeat * 60000 / bpm) + 150 : 0;
 }
 
 function evaluateJazzAnswer(ex, key, button, options) {

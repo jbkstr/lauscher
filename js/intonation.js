@@ -336,12 +336,12 @@ function playIntonationCleanReveal(ex) {
  * „target“ noch einmal die Aufgabe. Die Lösung bleibt dabei verdeckt.
  */
 function playIntonationComparisonSide(ex, chosenKey, side) {
-  if (!ex || ex.type !== "intonation") return;
+  if (!ex || ex.type !== "intonation") return 0;
   if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
   const mag = ex.compareMagnitude || Math.abs(ex.cents) || 15;
   const chosenCents = chosenKey === "sharp" ? mag : (chosenKey === "flat" ? -mag : 0);
   const cents = side === "chosen" ? chosenCents : ex.cents;
-  playIntonationCueForExercise(ex, cents, { targetDelaySec: 0.6, targetDurSec: 1.7 });
+  return playIntonationCueForExercise(ex, cents, { targetDelaySec: 0.6, targetDurSec: 1.7 });
 }
 
 

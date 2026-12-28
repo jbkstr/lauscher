@@ -12194,6 +12194,14 @@ registerColocatedStatic({
     ko: "음정, 화음 진행, 선법, 멜로디, 리듬은 짧게 다시 울리고, 악보 읽기에서는 그 음이 울려요.",
     hu: "A hangközök, kadenciák, móduszok, dallamok és ritmusok röviden utánacsengenek, kottaolvasásnál pedig megszólal a hang."
   },
+  "settings.wrongCompareShort": {
+    de: "Vergleich nach Fehlern abspielen",
+    en: "Play comparison after mistakes"
+  },
+  "settings.wrongCompareHint": {
+    de: "Erst klingt deine Wahl, dann der gesuchte Klang. In allen Übungen mit den Knöpfen „Deine Wahl“ und „Gesucht“, nie in Prüfungen.",
+    en: "First you hear your pick, then the target sound. Works in all exercises with the “Your pick” and “Target” buttons, never in exams."
+  },
   "settings.keyShortcuts": {
     de: "Tastenkürzel",
     en: "Keyboard shortcuts",

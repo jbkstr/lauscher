@@ -107,6 +107,7 @@ class AppState {
       loop: false,
       autoNextAfterCorrect: initialVisual.autoNextAfterCorrect,
       playCorrectAnswerAudio: initialVisual.playCorrectAnswerAudio !== false,
+      playWrongAnswerCompare: initialVisual.playWrongAnswerCompare === true,
       solfegeAutoNext: initialVisual.autoNextAfterCorrect,
       melodyAutoNext: initialVisual.autoNextAfterCorrect,
       appearance: initialVisual.appearance,
@@ -1367,6 +1368,7 @@ function syncAnswerSoundToggleUI() {
   document.querySelectorAll("[data-answer-sound-switch]").forEach(sw => {
     sw.setAttribute?.("aria-checked", String(enabled));
   });
+  document.getElementById("wrongCompareSwitch")?.setAttribute("aria-checked", String(shouldPlayWrongAnswerCompare()));
 }
 
 function setPlayCorrectAnswerAudioPreference(nextEnabled) {
@@ -1379,6 +1381,17 @@ function setPlayCorrectAnswerAudioPreference(nextEnabled) {
     state.settings.autoNextAfterCorrect,
     enabled
   );
+  syncAnswerSoundToggleUI();
+}
+
+/** „Vergleich nach Fehlern abspielen“ (autoPlayWrongAnswerCompare in js/playback.js), anfangs aus */
+function shouldPlayWrongAnswerCompare() {
+  return state?.settings?.playWrongAnswerCompare === true;
+}
+
+function setWrongAnswerComparePreference(enabled) {
+  state.settings.playWrongAnswerCompare = enabled === true;
+  saveVisualPrefs(state.settings.appearance, state.settings.theme, state.settings.language);
   syncAnswerSoundToggleUI();
 }
 

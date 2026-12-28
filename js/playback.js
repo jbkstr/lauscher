@@ -59,6 +59,7 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
     // Lädt der Klang der Aufgabe noch, darf er nach der Antwort nicht verspätet starten (er bräche das Weiterschalten ab)
     ++_playRequestGen;
     audioEngine.stopPlayback();
+    markWrongCompareSide(null);
     state.isPlaying = false;
     updatePlayButtonUI(false);
 
@@ -275,6 +276,7 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
       || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "wrong", chosenDef }));
     void showedWrongVisual;
     renderWrongChoiceFeedbackCard(ex, chosenDef, selectedKey, true);
+    if (!isListenOnly) autoPlayWrongAnswerCompare(ex);
   }
 }
 
@@ -313,15 +315,16 @@ function playMelodicIntervalPair(refNote, secondNote, options = {}) {
  * Hörpaar der Fehler-Karte (#btnDiagChosen / #btnDiagTarget): spielt nur die eigene Wahl („chosen“)
  * oder nur die gesuchte Lösung („target“). Nacheinander angetippt ergibt das den A/B-Vergleich.
  * Die Bühne zeigt dazu „Dein Tipp“ bzw. „Gesucht (?)“; die Lösung bleibt verdeckt.
+ * Liefert die Klangdauer in ms (0 = nichts gespielt), danach richtet sich autoPlayWrongAnswerCompare.
  */
 function playWrongAnswerCompareSide(side) {
   // Fester Bezug: „Weiter“ setzt state.wrongAnswerData auf null, während Timer noch laufen
   const diag = state.wrongAnswerData;
   const ex = state.currentExercise;
-  if (!diag || !ex) return;
+  if (!diag || !ex) return 0;
   const isChosen = side === "chosen";
   const def = isChosen ? diag.chosen : diag.target;
-  if (!def) return;
+  if (!def) return 0;
   prepareAudioNonBlocking();
   const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
   const visualOptions = isChosen ? { mode: "compare-a", chosenDef: diag.chosen } : { mode: "compare-b" };
@@ -334,51 +337,47 @@ function playWrongAnswerCompareSide(side) {
 
   const registeredCompare = getExerciseModeHandler(ex.type, "playCompare");
   if (typeof registeredCompare === "function") {
-    registeredCompare(ex, diag, side);
-    return;
+    return Number(registeredCompare(ex, diag, side)) || 0;
   }
   if (ex.type === "prod-tone") {
     stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
     audioEngine.playProductionTone(def.freqHz, 1.0);
-    return;
+    return 1250;
   }
   if (ex.type === "prod-eq-noise") {
     stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
     audioEngine.playProductionNoiseEQ({ mode: "boost-only", freqHz: def.freqHz, q: ex.q, gainDb: ex.boostDb, durationSec: 1.2 });
-    return;
+    return 1250;
   }
   if (ex.type.startsWith("modes-")) {
     stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
-    playModeExercisePattern(ex, def, 0);
-    return;
+    return playModeExercisePattern(ex, def, 0);
   }
   if (ex.type === "rhythm-meter") {
     const bar = buildRhythmMeterEvents(def.key, state.activeBpm || 90, 1, false);
     audioEngine.stopPlayback();
     audioEngine.playRhythmSequence(bar.events, getAudioClockSec() + 0.04);
-    return;
+    return bar.totalMs;
   }
   if (ex.type === "rhythm-groove") {
+    const events = buildRhythmGrooveCompareEvents(ex, def.key, state.activeBpm || 90);
     audioEngine.stopPlayback();
-    audioEngine.playRhythmSequence(buildRhythmGrooveCompareEvents(ex, def.key, state.activeBpm || 90));
-    return;
+    audioEngine.playRhythmSequence(events);
+    return Math.max(0, ...events.map(([atMs]) => atMs)) + 450;
   }
 
   stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
   const cmpId = audioEngine.playbackId;
   if (isPhraseListeningMode(ex.type)) {
-    playPhraseExample(ex, def.key);
-    return;
+    return playPhraseExample(ex, def.key);
   }
   if (isNotationTheoryMode(ex.type)) {
-    playNotationTheoryExample(ex, def.key);
-    return;
+    return playNotationTheoryExample(ex, def.key);
   }
   if (ex.type === "cadence-ending") {
     // Ganze Phrase: gleicher Kontext (Takt 1–2), Schluss der gewählten bzw. gesuchten Schlussart
     const bars = isChosen ? buildCadenceEndingCompareBars(ex, def.key) : ex.bars;
-    if (bars) playCadenceBarsOnce(bars, { playbackId: cmpId });
-    return;
+    return bars ? playCadenceBarsOnce(bars, { playbackId: cmpId }) : 0;
   }
   if (ex.type === "cadence" && ex.voiceLed && isChosen && def.key && Number.isInteger(ex.targetIndex)) {
     // Stufe 5: eigene Wahl im selben Satz-Kontext (gleiche Lage, geführter Bass) statt Grundstellung
@@ -386,7 +385,7 @@ function playWrongAnswerCompareSide(side) {
     keys[ex.targetIndex] = def.key;
     const voiced = voiceCadenceProgression(keys, ex.rootMidi || rootMidi)[ex.targetIndex];
     audioEngine.playStep(voiced.notes, 1.1, voiced.bass, "cadence");
-    return;
+    return 1300;
   }
   if (ex.type === "cadence") {
     if (isChosen) {
@@ -395,7 +394,7 @@ function playWrongAnswerCompareSide(side) {
     } else if (def.notes) {
       audioEngine.playStep(def.notes, 1.2, def.bass, "cadence");
     }
-    return;
+    return 1300;
   }
   if (ex.type === "interval-melodic" || ex.type === "interval-melodic-down") {
     const baseRootMidi = ex.targetItem.rootMidi ?? rootMidi;
@@ -403,13 +402,12 @@ function playWrongAnswerCompareSide(side) {
     const refNote = ex.targetItem.refNote || midiToNote(baseRootMidi);
     const secondNote = isChosen ? midiToNote(baseRootMidi + dirSign * def.semitones) : diag.target.targetNote;
     showIntervalVisual();
-    playMelodicIntervalPair(refNote, secondNote, {
+    return playMelodicIntervalPair(refNote, secondNote, {
       bpm: state.activeBpm,
       playHarmonicAfter: Boolean(ex.playHarmonicAfter),
       playbackId: cmpId,
       stepMode: "cadence"
     });
-    return;
   }
   if (isChordQualityMode(ex.type)) {
     const baseRoot = ex.targetItem.rootMidi || rootMidi;
@@ -433,10 +431,10 @@ function playWrongAnswerCompareSide(side) {
           audioEngine.playStep([note], dur, null, "cadence", { phrase: sequencePhrasing("arpeggio", idx, seq.length) });
         }, idx * timing.stepMs);
       });
-    } else {
-      audioEngine.playStep(notes, 1.2, null, "cadence");
+      return timing.cycleMs;
     }
-    return;
+    audioEngine.playStep(notes, 1.2, null, "cadence");
+    return 1300;
   }
   if (ex.type === "chord-inversions") {
     const baseRoot = ex.targetItem.rootMidi ?? rootMidi;
@@ -444,7 +442,7 @@ function playWrongAnswerCompareSide(side) {
       ? buildChordVoicingForSpacing(baseRoot, ex.chordKey, def.stepIndex ?? 0, ex.voicing || "triad", ex.rootKey || state.currentKey).notes
       : def.notes;
     audioEngine.playStep(notes, 1.2, null, "cadence");
-    return;
+    return 1300;
   }
   if (ex.type === "chord-type-inversion") {
     // Eigene Wahl in derselben Lage (dreistimmig / eng / weit) über demselben Grundton
@@ -454,7 +452,7 @@ function playWrongAnswerCompareSide(side) {
       ? buildChordVoicingForSpacing(baseRoot, parsed.chordKey, parsed.stepIndex, ex.voicing || "triad", ex.rootKey || state.currentKey).notes
       : def.notes;
     if (Array.isArray(notes) && notes.length) audioEngine.playStep(notes, 1.2, null, "cadence");
-    return;
+    return 1300;
   }
   if (ex.type === "interval-drone") {
     const baseRootMidi = ex.targetItem.rootMidi ?? rootMidi;
@@ -462,7 +460,7 @@ function playWrongAnswerCompareSide(side) {
     const note = isChosen ? midiToNote(baseRootMidi + def.semitones) : diag.target.targetNote;
     showIntervalVisual();
     audioEngine.playDroneIntervalCue(padNotes, [note], { delayMs: 650, padDurSec: 1.8, pianoDurSec: 1.0 });
-    return;
+    return 2000;
   }
   // Harmonische Intervalle & übrige Intervall-Modi
   const baseRootMidi = ex.targetItem.rootMidi ?? rootMidi;
@@ -471,6 +469,53 @@ function playWrongAnswerCompareSide(side) {
   const notes = isChosen ? [refNote, midiToNote(baseRootMidi + def.semitones)] : diag.target.notes;
   showIntervalVisual();
   audioEngine.playStep(notes, 1.25, null, stepMode);
+  return 1350;
+}
+
+// ---------- „Vergleich nach Fehlern abspielen“ (Einstellungen, anfangs aus) ----------
+
+// Kurze Stille vor dem Vergleich und zwischen beiden Seiten, damit die Klänge nicht ineinanderlaufen
+const WRONG_COMPARE_LEAD_MS = 280;
+const WRONG_COMPARE_GAP_MS = 350;
+
+/** Hebt im Hörpaar die Seite hervor, die gerade von selbst erklingt; null räumt auf. */
+function markWrongCompareSide(side) {
+  document.getElementById("btnDiagChosen")?.classList.toggle("is-sounding", side === "chosen");
+  document.getElementById("btnDiagTarget")?.classList.toggle("is-sounding", side === "target");
+}
+
+/**
+ * Spielt nach einer falschen Antwort das Hörpaar von selbst: erst die eigene Wahl, dann den gesuchten Klang.
+ * Jede neue Antwort, Wiedergabe oder Hilfe bricht ab (playbackId bzw. _playRequestGen ändern sich).
+ * Lief die Aufgabe mit „Wiederholen“ in Schleife, geht die Schleife danach weiter.
+ */
+function autoPlayWrongAnswerCompare(ex) {
+  if (!shouldPlayWrongAnswerCompare() || state.exam?.active || state.master.muted || !(state.master.volume > 0)) return;
+  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return;
+  const diag = state.wrongAnswerData;
+  if (!diag?.chosen || !diag.target) return;
+  const resumeLoop = state.isPlaying && state.settings.loop;
+  prepareAudioNonBlocking(); // iPhone: direkt beim Tipp
+  stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
+
+  const next = (delayMs, run) => {
+    const playbackId = audioEngine.playbackId;
+    const requestGen = _playRequestGen;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== playbackId) return;
+      markWrongCompareSide(null);
+      if (_playRequestGen !== requestGen || state.currentView !== "exercise"
+        || state.currentExercise !== ex || state.wrongAnswerData !== diag) return;
+      run();
+    }, delayMs);
+  };
+  const playSide = (side, then) => {
+    const durationMs = playWrongAnswerCompareSide(side);
+    if (!(durationMs > 0)) return;
+    markWrongCompareSide(side);
+    next(durationMs + (then ? WRONG_COMPARE_GAP_MS : 0), then || (() => {}));
+  };
+  next(WRONG_COMPARE_LEAD_MS, () => playSide("chosen", () => playSide("target", resumeLoop ? () => playSequence() : null)));
 }
 
 /**
@@ -3603,6 +3648,7 @@ async function playSequence(options = {}) {
     return;
   }
   audioEngine.stopPlayback();
+  markWrongCompareSide(null);
   state.rhythmTapSession = null;
   state.isPlaying = true;
   updatePlayButtonUI(true);
@@ -3627,6 +3673,7 @@ function stopPlayback(options = {}) {
   if (typeof abortSingMatchRound === "function") abortSingMatchRound();
   if (!options?.keepRhythmWheel && typeof stopRhythmWheel === "function") stopRhythmWheel();
   audioEngine.stopPlayback();
+  markWrongCompareSide(null);
   updatePlayButtonUI(false);
 
   if (state.currentExercise?.type === "prod-eq-noise") {
