@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Claude 2 | Übungsnamen: Übe-Überblick, Mixe, Hausaufgaben und Prüfungen nennen jede Übung wie ihre Übungsseite, in allen 21 Sprachen. Quelle sind `label` in `js/catalogs.js` und `mixModes` in `i18n/tables.js`, ein Test vergleicht alles. A11y-Prüfung: Fehlalarm beim Kontrast im Konto behoben. | [174](https://github.com/jbkstr/lauscher/pull/174) |
 | 28.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“: neuer Schalter, anfangs aus. Nach einem Fehler klingt erst die eigene Wahl, dann der gesuchte Klang (`autoPlayWrongAnswerCompare` in `js/playback.js`). In allen 21 Sprachen. | [171](https://github.com/jbkstr/lauscher/pull/171) |
 | 28.12.2026 | Claude 2 | Erklärung zur Barrierefreiheit (`ACCESSIBILITY.md`, EN + DE): Ziel, Prüfstand, bekannte Einschränkungen, Meldewege. Bei neuen oder behobenen Barrieren mitpflegen. | [170](https://github.com/jbkstr/lauscher/pull/170) |
 | 28.12.2026 | Gemini | Wissensartikel „Die Kodály-Methode“ (`34-kodaly-method.js`) mit Hörbeispielen (So–Mi, Pentatonik, Transposition, Rhythmussilben), Einbindung in Wissens-Hub und Solfège-CTA. In allen 21 Sprachen übersetzt und im Browser gemessen. | [169](https://github.com/jbkstr/lauscher/pull/169) |
 | 28.12.2026 | Claude 2 | „Heute nur hören“ und Hörpausen: Name des Klangs fast doppelt so groß, Lauschebär kleiner. In 21 Sprachen gemessen. | [168](https://github.com/jbkstr/lauscher/pull/168) |
-| 28.12.2026 | Claude 2 | Kurztest „Kannst du das schon?“ je Lernpfad-Etappe: prüft offene Übungen mit wenigen Aufgaben und hakt ab, was sitzt (`js/path-check.js`, Profilfeld `pathChecks`, Schema 28). Der Linktext wechselt je Etappe. In allen 21 Sprachen. | [166](https://github.com/jbkstr/lauscher/pull/166), [167](https://github.com/jbkstr/lauscher/pull/167) |
 
 ## Gerade in Arbeit
 
-- **Übe-Überblick prüfen** (Claude 2, Zweig `claude/project-thread-376jq1`): Namen und Bereiche im Tages-Überblick berichtigt (vorher teils interne Schlüssel wie „aural-features“, Schlussarten unter Intervallen), Test für alle Übungen ergänzt. Fertig, es fehlt nur der Pull Request.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
