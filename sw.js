@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-c9d8a2183ad7";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-2d7cca168fdb";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -296,8 +296,8 @@ const PRECACHE_KEYS = {
   "./js/studio-balance.js": "./js/studio-balance.js?h=bb821b083816",
   "./js/studio-reverb.js": "./js/studio-reverb.js?h=e5a9f5c90c12",
   "./js/studio-comp.js": "./js/studio-comp.js?h=9ed17720aba1",
-  "./js/midi.js": "./js/midi.js?h=7a7191a500e5",
-  "./js/midi-play.js": "./js/midi-play.js?h=f9ef2873bad3",
+  "./js/midi.js": "./js/midi.js?h=c8a6637baac4",
+  "./js/midi-play.js": "./js/midi-play.js?h=0f4955e25cf0",
   "./js/haptics.js": "./js/haptics.js?h=d496b8fae876",
   "./js/freeplay.js": "./js/freeplay.js?h=b3573dbcc023",
   "./js/tablature.js": "./js/tablature.js?h=2a0b5aa5552e",
