@@ -3308,3 +3308,13 @@ function initExerciseTutorialUI() {
   });
   syncTutorialSettingsControls();
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("tutorial", {
+    order: 240,
+    stop: () => {
+      if (isExerciseTutorialRunning()) stopExerciseTutorial();
+    },
+    isActive: () => Boolean(isExerciseTutorialActive() || isExerciseTutorialRunning())
+  });
+}

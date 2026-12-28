@@ -1811,3 +1811,11 @@ registerExerciseMode("midi-scale", {
   tutorialGroup: "midi-play",
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("midi-play", {
+    order: 170,
+    stop: () => cancelMidiPlayTimers(),
+    blocksPwaUpdate: false
+  });
+}
