@@ -5258,7 +5258,6 @@ button.account-row:focus-visible {
   flex: 1 1 max-content;
   white-space: normal;
   min-width: 0;
-  min-height: 44px;
 }
 
 /* Reiter nach Inhalt verteilen („Akkord finden“, uk „Знайти акорд“ sind länger als die beiden anderen) */
@@ -5305,6 +5304,15 @@ button.account-row:focus-visible {
   min-height: 36px;
   font-size: 0.84rem;
   padding-inline: 0.36rem;
+}
+
+/* Transposition ist eine scrollbare Werkzeugseite. Ton- und Richtungstasten
+   können ihre volle Bedienhöhe auch bei langen Beschriftungen einnehmen. */
+@media (pointer: coarse) {
+  #viewTranspose .transpose-dir-group .k-filter-pill,
+  #viewTranspose .fb-root-btn {
+    min-height: 44px;
+  }
 }
 
 #viewTuner .tuner-view-btn,

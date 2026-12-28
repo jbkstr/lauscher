@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.65.0-beta-b84-3a9307ca9411";
+const CACHE_NAME = "lauscher-0.65.0-beta-b84-53586057adbe";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -180,7 +180,7 @@ const PRECACHE_KEYS = {
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=604be02602c6",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=b1eabc1f95f9",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=4209c0fe19d4",
-  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=f145d169dc65",
+  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=76091e9dd8e0",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=bafc6babbae7",

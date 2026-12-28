@@ -20,7 +20,7 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
-- Codex · `codex/touch-layout-fixes` · Drei Umbruch- und 18 Tippflächenwarnungen aus PR 155 behoben. Transponieren, Rhythmuseingabe, Intervall- und Tabulaturansichten geprüft (18 Sprachen); Build mit 978 Logiktests und Native-Sync bestanden. Offen: PR-Freigabe und Gerätetests.
+- Codex · `codex/touch-layout-fixes` · Drei Umbruch- und 18 Tippflächenwarnungen aus PR 155 sowie drei zusätzliche Tippflächenwarnungen beim Transponieren behoben. Transponieren, Rhythmuseingabe, Intervall- und Tabulaturansichten geprüft (18 Sprachen); Build mit 978 Logiktests und Native-Sync bestanden. Offen: PR-Freigabe und Gerätetests.
 
 ## Offen am Mac
 
