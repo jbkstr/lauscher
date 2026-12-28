@@ -278,6 +278,61 @@ module.exports = (t) => {
     );
   });
 
+  t.test("Mode-Hooks: keine toten/unbekannten Hooks, vollständige Header-/Key-Abdeckung & entkoppelte Kern-Dispatcher", { tier: "fast", isolate: false }, () => {
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const handlers = getLex("EXERCISE_MODE_HANDLERS");
+    const hookNames = [...getLex("EXERCISE_MODE_HOOK_NAMES")];
+    const aliases = getLex("EXERCISE_TYPE_MODE_ALIASES");
+    const chordRootModes = [...getLex("CHORD_ROOT_MODES")];
+    const allowedSet = new Set(hookNames);
+
+    // 1) Jeder registrierte Hook steht in EXERCISE_MODE_HOOK_NAMES; jeder erlaubte Hook wird mindestens einmal registriert & gelesen
+    const unknownHooks = [];
+    const usedHooks = new Set();
+    for (const [mode, entry] of Object.entries(handlers)) {
+      for (const hook of Object.keys(entry)) {
+        if (!allowedSet.has(hook)) unknownHooks.push(`${mode}.${hook}`);
+        usedHooks.add(hook);
+      }
+    }
+    assert.deepStrictEqual(unknownHooks, [], `Unbekannte Hooks in EXERCISE_MODE_HANDLERS: ${unknownHooks.join(", ")}`);
+    const unregHooks = hookNames.filter(h => !usedHooks.has(h));
+    assert.deepStrictEqual(unregHooks, [], `Unbenutzte Hook-Namen in EXERCISE_MODE_HOOK_NAMES: ${unregHooks.join(", ")}`);
+
+    const allSrc = ["app.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)]
+      .map(read).join("\n");
+    const unreadHooks = hookNames.filter(h =>
+      !allSrc.includes(`"${h}"`)
+      && !new RegExp(`\\.${h}\\b`).test(allSrc)
+    );
+    assert.deepStrictEqual(unreadHooks, [], `Hook-Namen ohne Lesezugriff im Code: ${unreadHooks.join(", ")}`);
+
+    // 2) Alle Alias-Ziele existieren in Registry & Handlern
+    for (const [alias, target] of Object.entries(aliases)) {
+      assert.ok(Object.prototype.hasOwnProperty.call(registry, target), `EXERCISE_TYPE_MODE_ALIASES["${alias}"] zeigt auf unbekannten Modus "${target}"`);
+      assert.ok(Boolean(handlers[target]), `EXERCISE_TYPE_MODE_ALIASES["${alias}"] Ziel "${target}" hat keine Handler`);
+    }
+
+    // 3) Jeder Modus synchronisiert seinen Header (über syncHeader oder eigenen render-Hook); Akkord-Grundton-Modi nutzen resolveKey
+    const missingHeader = Object.keys(registry).filter(mode => !handlers[mode]?.syncHeader && !handlers[mode]?.render);
+    assert.deepStrictEqual(missingHeader, [], `Modi ohne syncHeader- oder render-Hook: ${missingHeader.join(", ")}`);
+    const missingChordKey = chordRootModes.filter(mode => typeof handlers[mode]?.resolveKey !== "function");
+    assert.deepStrictEqual(missingChordKey, [], `CHORD_ROOT_MODES ohne resolveKey-Hook: ${missingChordKey.join(", ")}`);
+
+    // 4) Die entkoppelten Kern-Dispatcher bleiben schlank und delegieren an die Registry-Hooks
+    const refreshBody = functionBody(read("js/generators.js"), "refreshExerciseLocalization");
+    assert.ok(refreshBody && refreshBody.includes('getExerciseModeHandler(ex.type, "refreshLabels")'), "refreshExerciseLocalization nutzt refreshLabels nicht");
+    assert.ok(!/if\s*\(\s*ex\.type\s*===/.test(refreshBody), "refreshExerciseLocalization enthält wieder hartcodierte ex.type-Ketten");
+
+    const syncHeaderBody = functionBody(read("js/exercises.js"), "syncExerciseModuleTitlesAndPrompts");
+    assert.ok(syncHeaderBody && syncHeaderBody.includes('getExerciseModeHandler(ex.type, "syncHeader")'), "syncExerciseModuleTitlesAndPrompts nutzt syncHeader nicht");
+    assert.ok(!/if\s*\(\s*ex\.type\s*===/.test(syncHeaderBody), "syncExerciseModuleTitlesAndPrompts enthält wieder hartcodierte ex.type-Ketten");
+
+    const tutorialMetaBody = functionBody(read("js/tutorial.js"), "getTutorialMeta");
+    assert.ok(tutorialMetaBody && tutorialMetaBody.includes("findRegisteredTutorialMeta"), "getTutorialMeta nutzt findRegisteredTutorialMeta nicht");
+    assert.ok(!/\bswitch\s*\(/.test(tutorialMetaBody), "getTutorialMeta enthält wieder eine switch-Weiche");
+  });
+
   t.test("Audio-Wartefenster: neue Klick-/Abspielpfade nutzen ensureAudioReadyFor() statt rohem ensureAudioReady()", { tier: "fast", isolate: false }, () => {
     const files = ["app.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)];
     const unexpected = [];
