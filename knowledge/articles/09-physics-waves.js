@@ -1156,9 +1156,9 @@ registerArticle({
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Velká a malá tercie a také sexty: dost samostatné na to, aby durové a mollové barvy ožily. Zajímavost: v raném středověku se tercie ještě považovaly za disonanci – srdcem souzvuku se staly až v renesanci!</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M3">▶ V. tercie (5:4)</button>
-              <button class="btn-tool" data-play-interval-harm="m3">▶ M. tercie (6:5)</button>
-              <button class="btn-tool" data-play-interval-harm="M6">▶ V. sexta (5:3)</button>
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Velká tercie (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Malá tercie (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Velká sexta (5:3)</button>
             </div>
           </div>
 
@@ -1169,8 +1169,8 @@ registerArticle({
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
             <div class="spectrum-sub">Velká sekunda a malá septima vytvářejí příjemné, pohyblivé tření – nepostradatelné pro jazzové septakordy, blues a moderní balady.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M2">▶ V. sekunda (9:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m7">▶ M. septima (16:9)</button>
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Velká sekunda (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Malá septima (16:9)</button>
             </div>
           </div>
 
@@ -1182,8 +1182,8 @@ registerArticle({
             <div class="spectrum-sub">Malá sekunda, velká septima a tritón do sebe narážejí s rychlými rázy – jako žralok z Čelistí nebo citlivý tón těsně před uvolněním.</div>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-interval-harm="TT">▶ Tritón (45:32)</button>
-              <button class="btn-tool" data-play-interval-harm="M7">▶ V. septima (15:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m2">▶ M. sekunda (16:15)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Velká septima (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Malá sekunda (16:15)</button>
             </div>
           </div>
         </div>
@@ -1199,13 +1199,13 @@ registerArticle({
           <div class="k-compare-box is-peach">
             <h5>Těsné a drsné (hluboký rejstřík)</h5>
             <p>Dva tóny se ve vnitřním uchu tlačí do stejného kritického pásma:</p>
-            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ V. tercie v base (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ M. sekunda v base (C2+Des2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Velká tercie v base (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Malá sekunda v base (C2+Des2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Jasné a oddělené (střed / široko)</h5>
             <p>Tentýž interval ve vyšší nebo širší poloze se čistě rozdělí:</p>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ V. tercie uprostřed (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Velká tercie uprostřed (C4+E4)</button>
             <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Široce rozložené (C3+Des5)</button>
           </div>
         </div>

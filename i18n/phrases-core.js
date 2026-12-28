@@ -2105,7 +2105,7 @@ registerColocatedPhrases({
     es: "Primero oyes una quinta de anclaje neutra (sin tercera) y después la escala ascendente de 8 notas",
     it: "Prima ascolti la quinta d’ancoraggio neutra (senza terza), poi la scala ascendente di 8 note",
     pl: "Najpierw słyszysz neutralną kwintę oparcia (bez tercji), a następnie 8-dźwiękową skalę w górę",
-    cs: "Nejdřív uslyšíš neutrální kvintu (bez tercie) jako oporu, potom osmitónovou stupnici vzestupně",
+    cs: "Nejdřív uslyšíš neutrální kvintu (bez tercie) jako oporu, potom stupnici vzestupně přes celou oktávu",
     uk: "Спочатку звучить нейтральна опорна квінта (без терції), а потім висхідна 8-нотна гама",
     ur: "پہلے غیر جانبدار کھلی ففتھ (تھرڈ کے بغیر) سنیں، پھر 8 سُروں کا چڑھتا اسکیل",
     tr: "Önce nötr dayanak beşlisini (üçlüsüz), ardından çıkıcı 8 sesli gamı duyarsın",

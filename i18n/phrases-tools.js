@@ -10219,7 +10219,7 @@ registerColocatedPhrases({
     es: "Iniciar la rueda rítmica",
     it: "Avvia la ruota del ritmo",
     pl: "Uruchom koło rytmiczne",
-    cs: "Spustit rytmické kolo",
+    cs: "Start rytmického kola",
     uk: "Запустити ритмічне колесо",
     ur: "ردھم وہیل شروع کریں",
     tr: "Ritim çarkını başlat",

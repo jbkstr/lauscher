@@ -702,7 +702,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Prezence: hrana a srozumitelnost</h5>
-            <p>Tady je naše ucho nejcitlivější. Trocha zesílení posune hlas a kytaru dopředu a zřetelní souhlásky. Příliš mnoho je rychle tvrdé, agresivní a únavné.</p>
+            <p>Tady je naše ucho nejcitlivější. Trocha zesílení posune hlas a kytaru dopředu a zvýrazní souhlásky. Příliš mnoho je rychle tvrdé, agresivní a únavné.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
           </div>
           <div class="k-compare-box is-peach">

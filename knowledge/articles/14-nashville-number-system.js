@@ -1288,7 +1288,7 @@ registerArticle({
             <strong>Neal Matthews Jr. a The Jordanaires (konec 50. let):</strong> Jako doprovodní zpěváci Elvise Presleyho a bezpočtu country hvězd čelili Jordanaires každý den jiným zpěvákům a stále se měnícím tóninám. Aby čtyřhlasá pěvecká aranžmá bleskově přizpůsobil, začal Neal Matthews zapisovat harmonie ne pevnými písmeny, ale jednoduchými čísly stupňů stupnice.
           </li>
           <li>
-            <strong>Charlie McCoy a studiové řemeslo (60. léta):</strong> Virtuos na foukací harmoniku a multiinstrumentalista <strong>Charlie McCoy</strong> princip na začátku 60. let převzal a rozvinul ho pro celé rytmické sekce (kytara, basa, klavír, pedal steel, bicí). V nabitých tříhodinových frekvencích studiové elity (známé jako <em>Nashville A-Team</em>) se často musely natočit tři až čtyři písně za termín – bez hotových partitur.
+            <strong>Charlie McCoy a studiové řemeslo (60. léta):</strong> Virtuos na foukací harmoniku a multiinstrumentalista <strong>Charlie McCoy</strong> princip na začátku 60. let převzal a rozvinul ho pro celé rytmické sekce (kytara, basa, klavír, pedal steel, bicí). V nabitých tříhodinových nahrávacích frekvencích studiové elity (známé jako <em>Nashville A-Team</em>) se často musely natočit tři až čtyři písně za termín – bez hotových partitur.
           </li>
           <li>
             <strong>Od tajného kódu ke světovému standardu:</strong> Protože jediný list s čísly funguje hned v libovolné tónině, dobyl systém už dávno nejen countryová studia, ale i popové, rockové, gospelové, chválové a koncertní kapely po celém světě.
@@ -1376,7 +1376,7 @@ registerArticle({
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>5/7 (G/H) — Průchodný bas (h)</strong> <span>Ve studiu velmi často nahrazuje zmenšený 7° a přes klesající bas <strong>1 → 5/7 → 6-</strong> vede jemně dolů.</span>
+              <strong>5/7 (G/H) — Průchodný bas (H)</strong> <span>Ve studiu velmi často nahrazuje zmenšený 7° a přes klesající bas <strong>1 → 5/7 → 6-</strong> vede jemně dolů.</span>
             </div>
           </div>
           <div class="song-cheat-row">

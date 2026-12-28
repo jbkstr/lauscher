@@ -329,7 +329,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
         <li><strong>Úrovně 5 a 6 – Více oktáv:</strong> Cílový tón skáče i do nižších nebo vyšších oktáv – pevně v <code>C dur</code> / <code>c moll</code> (úroveň 5) nebo v jedné pevné náhodné tónině (úroveň 6).</li>
         <li><strong>Úrovně 7 a 8 – Změna tóniny:</strong> Po každé správné odpovědi se tónina změní – nejdřív v rámci jedné oktávy (úroveň 7), potom přes více oktáv (úroveň 8).</li>
         <li><strong>Kompletně v dur i moll:</strong> Všechny úrovně jsou k dispozici zrcadlově pro dur i přirozenou moll.</li>
-        <li><strong>Vlastní tónina (dur a moll):</strong> Tónorod (dur/moll), libovolnou tóninu (všech 12 nebo náhodně), tónový prostor (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Celá tónina</code>) i polohu oktávy zvolíš volně – před začátkem nebo kdykoli přímo přes klikací štítek vpravo nahoře ve cvičení.</li>
+        <li><strong>Vlastní tónina (dur a moll):</strong> Tónorod (dur/moll), libovolnou tóninu (všech 12 nebo náhodně), tónový prostor (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Celá tónina</code>) i polohu oktávy zvolíš volně – před začátkem nebo kdykoli přímo přes štítek vpravo nahoře ve cvičení.</li>
       </ul>
 
       <div class="article-highlight-box">

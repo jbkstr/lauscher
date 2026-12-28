@@ -285,7 +285,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritónová substituce</h3>
-        <p>Nahraď G7 akordem Des7 (♭II7). Základní tóny G a Des jsou od sebe vzdálené tritón. Oba citlivé tóny H a F z G7 ve zvuku zůstanou. V Des7 se H jmenuje Ces. Tercie a septima si vymění role. Bas jde dvěma půltónovými kroky z D přes Des na C.</p>
+        <p>Nahraď G7 akordem Des7 (♭II7). Základní tóny G a Des jsou od sebe vzdálené tritón. Oba vodicí tóny H a F z G7 ve zvuku zůstanou. V Des7 se H jmenuje Ces. Tercie a septima si vymění role. Bas jde dvěma půltónovými kroky z D přes Des na C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`,

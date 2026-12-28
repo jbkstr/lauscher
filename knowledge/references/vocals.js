@@ -1204,7 +1204,7 @@ registerRenderers("vocals", {
           <strong>Hrudní hlas (modální rejstřík, M1)</strong> Naplno kmitá celá hmota hlasivek. Výsledek: teplý, uzemněný zvuk bohatý na vyšší harmonické tóny – náš běžný mluvní hlas a základ síly v hlubokých a středních polohách.
         </div>
         <div class="physics-fact-item">
-          <strong>Hlavový hlas a falzet (M2)</strong> Hlasivky se prodlouží a ztenčí; kmitají hlavně jejich jemné okraje. Zní to lehčeji, vznášivěji a podobně flétně (u mužů oddělený jako <em>falzet</em>, u žen plynulý jako lyrický hlavový hlas).
+          <strong>Hlavový hlas a falzet (M2)</strong> Hlasivky se prodlouží a ztenčí; kmitají hlavně jejich jemné okraje. Zní to lehčeji, vznášivěji, skoro jako flétna (u mužů oddělený jako <em>falzet</em>, u žen plynulý jako lyrický hlavový hlas).
         </div>
         <div class="physics-fact-item">
           <strong>Smíšený hlas (mix / voix mixte)</strong> Překlenuje <em>passaggio</em> (přechod mezi hrudním a hlavovým rejstříkem). Díky vyváženému svalovému napětí zní přechod celou dobu stabilně, bez náhlého přeskočení.

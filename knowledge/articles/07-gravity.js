@@ -384,7 +384,7 @@ registerArticle({
         </ul>
         <div class="article-highlight-box">
           <h4>Poslechni si jen tyto dva tóny, jak se sevřou dovnitř:</h4>
-          <p>Nejdřív zní F a H společně (napětí), potom klesnou dovnitř na E a C (uvolnění):</p>
+          <p>Nejdřív zní F a H společně (napětí), potom se rozvedou na E a C: F klesne, H stoupne (uvolnění):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Poslechnout sevření tritónu (F+H → E+C)</button>
         </div>
       </div>

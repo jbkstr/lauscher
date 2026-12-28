@@ -666,7 +666,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Akordové arpeggio (vzestupně ↗)</h5>
-          <p>Akordické tóny zazní po sobě zdola nahoru. Tercie, kvinty a septimy tak vyslechneš křišťálově jasně – po správné odpovědi aplikace akord krátce shrne do plného souzvuku.</p>
+          <p>Akordické tóny zazní po sobě zdola nahoru. Tercie, kvinty a septimy tak uslyšíš křišťálově jasně – po správné odpovědi aplikace akord krátce shrne do plného souzvuku.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Akordové arpeggio (sestupně ↘)</h5>
@@ -724,7 +724,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
 
       <div class="article-highlight-box">
         <h4>Tipy pro tvé cvičné kolo</h4>
-        <p>Tlačítko <strong>Základní tón</strong> zahraje kdykoli základní tón aktuální úlohy; po neúspěšném pokusu uslyšíš přes <strong>Tvoje volba</strong> a <strong>Hledá se</strong> oba akordy na stejném základu a u obratů <strong>Poslechnout basový tón</strong> navíc oddělí nejhlubší hlas. Využij také <strong>Smyčku</strong>, <strong>Jen poslech</strong> a <strong>zkoušku kategorie</strong>.</p>
+        <p>Tlačítko <strong>Základní tón</strong> zahraje kdykoli základní tón aktuální úlohy; po neúspěšném pokusu uslyšíš přes <strong>Tvoje volba</strong> a <strong>Hledá se</strong> oba akordy od stejného základního tónu a u obratů <strong>Poslechnout basový tón</strong> navíc oddělí nejhlubší hlas. Využij také <strong>Smyčku</strong>, <strong>Jen poslech</strong> a <strong>zkoušku kategorie</strong>.</p>
       </div>
     `,
     tr: `

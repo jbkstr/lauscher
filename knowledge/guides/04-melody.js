@@ -55,7 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "da": "Her kobler du solfège-dit øre med ægte taktfølelse lige i nodesystemet: Efter en kort kadence og én takt indtælling hører du en frase og løser den tone for tone. I tillæg kommer øvelser i at sammenligne fraser, lytte ud enkeltstemmer og synge.",
     "no": "Her kobler du solfège-øret ditt med ekte taktfølelse rett i notesystemet: Etter en kort kadens og én takt opptelling hører du en frase og løser den tone for tone. I tillegg kommer øvelser i å sammenligne fraser, lytte ut enkeltstemmer og synge.",
     "pl": "Połącz słyszenie stopni w tonacji z pulsem rytmicznym prosto na pięciolinii: po krótkiej kadencji i takcie odliczania słyszysz frazę i rozwiązujesz ją nuta po nucie. Inne ćwiczenia uczą porównywać, śledzić pojedyncze głosy i śpiewać.",
-    "cs": "Tady spojuješ svůj sluch ze solmizace se skutečným citem pro takt přímo v notové osnově: po krátké kadenci a jednom taktu odpočítání slyšíš frázi a řešíš ji tón po tónu. K tomu patří cvičení na porovnávání, vyslechnutí jednotlivých hlasů a zpěv.",
+    "cs": "Tady spojuješ svůj sluch ze solmizace se skutečným citem pro takt přímo v notové osnově: po krátké kadenci a jednom taktu odpočítání slyšíš frázi a řešíš ji tón po tónu. K tomu patří cvičení na porovnávání, rozlišování jednotlivých hlasů a zpěv.",
     "tr": "Solfej kulağını ritim duygunla doğrudan dizekte birleştir: kısa bir kadans ve bir ölçülük ön sayımdan sonra bir cümle duyar ve onu nota nota çözersin. Diğer alıştırmalarda karşılaştırır, tek sesleri takip eder ve şarkı söylersin.",
     "uk": "Поєднай ладовий слух із ритмом просто на нотному стані: після короткого кадансу й такту відліку ти чуєш фразу та розв’язуєш її нота за нотою. Інші вправи вчать порівнювати, стежити за окремими голосами й співати.",
     "ur": "اپنی سولفیج سماعت کو ردھم کے ساتھ براہِ راست اسٹاف پر جوڑیں: ایک مختصر کیڈنس اور ایک بار گنتی کے بعد آپ ایک فقرہ سنتے اور اسے سُر بہ سُر حل کرتے ہیں۔ دوسری مشقیں موازنہ کرنا، ایک آواز کا پیچھا کرنا اور گانا سکھاتی ہیں۔",
@@ -390,7 +390,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
 
       <h3>Vícehlas, jazz a zpěv</h3>
       <ul class="article-steps-list">
-        <li><strong>Vyslechnutí hlasů:</strong> Několik hlasů zní společně. Zvol zápis hlasu, na který se úloha ptá.</li>
+        <li><strong>Rozlišuj hlasy:</strong> Několik hlasů zní společně. Zvol zápis hlasu, na který se úloha ptá.</li>
         <li><strong>Dvě poslechové otázky:</strong> Poslechni si frázi a odpověz na obě otázky, než si odpovědi zkontroluješ.</li>
         <li><strong>Jazzové fráze:</strong> Krátké jazzové motivy, od poznávání přes doplňování až po swingový diktát.</li>
         <li><strong>Zazpívat jeden hlas:</strong> Poslechni si několik hlasů a potom zazpívej jen ten hledaný. Počítá se pouze sled tónů.</li>

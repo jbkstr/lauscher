@@ -1223,7 +1223,7 @@ registerRenderers("singAndPlay", {
           <strong>Zvolit správnou tóninu</strong> Když musíš bojovat o vysoké tóny, koordinace rukou se hned rozpadne. Nikdy se neboj <strong>kapodastru</strong> nebo transpozice o ±2 půltóny, aby hlas zněl uvolněně.
         </div>
         <div class="physics-fact-item">
-          <strong>Pevně zakomponovat nádechy</strong> Často se neklopýtá v taktu <em>uvnitř</em> řádku, ale před nástupem dalšího. Naplánuj si před refrénem vědomou čtvrťovou pauzu na nádech, zatímco nástroj jistě pokračuje.
+          <strong>Pevně zakomponovat nádechy</strong> Často se neklopýtá v taktu <em>uvnitř</em> řádku, ale před nástupem dalšího. Naplánuj si před refrénem vědomou čtvrťovou pomlku na nádech, zatímco nástroj jistě pokračuje.
         </div>
       </div>
       <p class="k-tip"><strong>Tip Lauscheru na mezičas:</strong> V částech <strong>Solmizace</strong> nebo <strong>Melodie</strong> si hledaný tón vždy nejdřív nahlas zazpívej a teprve potom klepni – ucho, hlas a hmat se tak propojí přímo při každodenním cvičení.</p>

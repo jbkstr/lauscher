@@ -515,7 +515,7 @@ registerArticle({
           </div>
         </div>
 
-        <p>Možná podruhé slyšíš tenčí, jasnější zvuk, a přesto můžeš broukat dál ve stejné výšce. Potom se pro tebe změnila hlavně <strong>barva zvuku</strong>. Jestli vyslechneš jednotlivé vysoké tóny, zkus srovnání hned ještě jednou s hlubokým tónem jako orientací.</p>
+        <p>Možná podruhé slyšíš tenčí, jasnější zvuk, a přesto můžeš broukat dál ve stejné výšce. Potom se pro tebe změnila hlavně <strong>barva zvuku</strong>. Jestli rozlišíš jednotlivé vysoké tóny, zkus srovnání hned ještě jednou s hlubokým tónem jako orientací.</p>
 
         <h3>Který tón chybí?</h3>
         <p>Ve zvuku 1 kmitá nejhlubší tón 220krát za sekundu. To je <strong>základní tón</strong>, A s 220 Hz. Nad ním leží čtyři <strong>vyšší harmonické tóny</strong> se 440, 660, 880 a 1100 Hz. Ve zvuku 2 hraje Lauschebär jen tyto čtyři.</p>
