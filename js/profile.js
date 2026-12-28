@@ -3361,6 +3361,9 @@ function prepareProfileImport(rawText) {
   if (isMissingMap(candidate.levelStats)) {
     profile.levelStats = sanitizeLevelStats(current.levelStats || {});
   }
+  if (isMissingMap(candidate.pathChecks)) {
+    profile.pathChecks = sanitizePathChecks(current.pathChecks);
+  }
   const isBackupFile = parsed.app === "Lauschebaer";
   const display = isBackupFile && parsed.display && typeof parsed.display === "object" && !Array.isArray(parsed.display)
     ? parsed.display

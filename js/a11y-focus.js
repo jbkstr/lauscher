@@ -37,7 +37,7 @@ function getPageKey() {
     category: [state.activeCategory, state.activeCategorySection],
     "category-help": [state.activeCategory],
     "exam-setup": [state.examSetupCategory],
-    "path-detail": [state.learningPathViewId],
+    "path-detail": [state.learningPathViewId, getShownPathCheckResult() ? "check" : ""],
     "knowledge-detail": [detail?.kind, detail?.id || detail?.key]
   }[view] || [];
   return [view, ...content].join("|");

@@ -28,7 +28,7 @@ function getDefaultExplorerIntervalDistanceHelp() {
 }
 
 function getEffectiveIntervalDistanceHelp(options = {}) {
-  if (!options.ignoreExam && typeof state !== "undefined" && state?.exam?.active) {
+  if (!options.ignoreExam && typeof state !== "undefined" && (state?.exam?.active || isPathCheckActive())) {
     return "off";
   }
   const p = typeof state !== "undefined" ? state?.profile : null;
@@ -258,7 +258,7 @@ function getIntervalHelpChipLabel(helpMode) {
 function syncIntervalHelpChipUI(ex) {
   const chipBtn = document.getElementById("intervalHelpChipBtn");
   const popover = document.getElementById("inlineIntervalHelpPopover");
-  const isApplicable = Boolean(ex && isIntervalRecognitionType(ex.type) && !state?.exam?.active);
+  const isApplicable = Boolean(ex && isIntervalRecognitionType(ex.type) && !state?.exam?.active && !isPathCheckActive());
   if (chipBtn) {
     chipBtn.classList.toggle("hidden", !isApplicable);
     if (isApplicable) {
@@ -761,7 +761,7 @@ function isExerciseHintsSupportedType(exType) {
 }
 
 function isExerciseHintsActive(options = {}) {
-  if (!options.ignoreExam && typeof state !== "undefined" && state?.exam?.active) {
+  if (!options.ignoreExam && typeof state !== "undefined" && (state?.exam?.active || isPathCheckActive())) {
     return false;
   }
   const p = typeof state !== "undefined" ? state?.profile : null;
@@ -809,7 +809,7 @@ function syncExerciseHintsSettingsUI() {
 
 function syncExerciseHintsChipUI(ex) {
   const chipBtn = document.getElementById("exerciseHintsChipBtn");
-  const isApplicable = Boolean(ex && isExerciseHintsSupportedType(ex.type) && !state?.exam?.active);
+  const isApplicable = Boolean(ex && isExerciseHintsSupportedType(ex.type) && !state?.exam?.active && !isPathCheckActive());
   if (!chipBtn) return;
   chipBtn.classList.toggle("hidden", !isApplicable);
   if (isApplicable) {

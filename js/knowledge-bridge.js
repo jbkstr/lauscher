@@ -387,7 +387,7 @@ function buildWhySoundCard(kind, rawKey, ex) {
 
 /** Gibt es zur aktuellen falschen Antwort einen Vergleich? (Knopf „Warum?“ nur dann zeigen) */
 function canShowWhySound(ex) {
-  if (!ex || state?.exam?.active || state?.listenOnly?.active) return false;
+  if (!ex || state?.exam?.active || isPathCheckActive() || state?.listenOnly?.active) return false;
   return Boolean(getWhySoundPick(ex));
 }
 

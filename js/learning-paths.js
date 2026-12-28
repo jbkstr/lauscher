@@ -791,6 +791,13 @@ function getLearningPathStepConfig(step) {
   return typeof sanitizeExerciseConfig === "function" ? sanitizeExerciseConfig(raw) : raw;
 }
 
+/** Konfiguration zum Starten: Schritte gelten für beide Tab-Instrumente, gespielt wird das gewählte */
+function getLearningPathRunConfig(step) {
+  const cfg = getLearningPathStepConfig(step);
+  if (hasTabInstrumentChoice(step.mode, step.level)) cfg.tabInstrument = getTabInstrument();
+  return cfg;
+}
+
 /** Einstellungen, die eine Übungsstufe beim Start bekommt (Grundlage für Start & Fortschritts-Schlüssel) */
 function getLearningPathStepSettings(step) {
   const cfg = getLearningPathStepConfig(step);
@@ -924,10 +931,11 @@ function doesPathLevelInclude(higherKey, lowerKey) {
   return higherVariant === "random" || higherVariant === "all" || (mode.startsWith("notation-") && !lowerVariant);
 }
 
-/** Ist eine Stufe sicher, die alles aus dieser Stufe enthält? ignoreKey: diese Stufe nicht mitzählen */
+/** Ist eine Stufe sicher oder im Kurztest bestanden, die alles aus dieser Stufe enthält? ignoreKey: diese Stufe nicht mitzählen */
 function isPathLevelIncludedInMastered(nodeKey, ignoreKey = null) {
   return Object.keys(state?.profile?.levelStats || {}).some(key =>
-    key !== ignoreKey && doesPathLevelInclude(key, nodeKey) && getPracticeNodeStatus(key) === "mastered");
+    key !== ignoreKey && doesPathLevelInclude(key, nodeKey) && getPracticeNodeStatus(key) === "mastered")
+    || Object.keys(getPathChecks()).some(key => isPathCheckPassed(key) && doesPathLevelInclude(key, nodeKey));
 }
 
 /** Stand eines Schritts: "done", "started" oder null. ignoreKey: so tun, als wäre diese Stufe nicht sicher */
@@ -936,7 +944,7 @@ function getLearningPathStepStatus(step, ignoreKey = null) {
   if (step.kind === "practice") {
     const key = getLearningPathStepKey(step);
     const status = getPracticeNodeStatus(key);
-    if (status === "mastered" && key !== ignoreKey) return "done";
+    if ((status === "mastered" && key !== ignoreKey) || isPathCheckPassed(key)) return "done";
     // Wer eine Stufe sicher kann, muss die darin enthaltenen niedrigeren nicht nachholen
     if (isPathLevelIncludedInMastered(key, ignoreKey)) return "done";
     return status === "mastered" ? "started" : status;
@@ -1193,9 +1201,7 @@ function launchLearningPathStep(pathId, stepKey, { returnView = "path-detail" } 
   if (state.dailyRound?.active && typeof endDailyRound === "function") endDailyRound({ reason: "replaced" });
   if (state.practiceMix?.active && typeof endPracticeMix === "function") endPracticeMix({ reason: "replaced" });
 
-  const cfg = getLearningPathStepConfig(step);
-  if (hasTabInstrumentChoice(step.mode, step.level)) cfg.tabInstrument = getTabInstrument(); // Schritte gelten für beide Instrumente
-  const { applied, hasCustomBpm } = applyFullExerciseConfigToState(cfg);
+  const { applied, hasCustomBpm } = applyFullExerciseConfigToState(getLearningPathRunConfig(step));
   if (!applied) return false;
   if (typeof markSessionActivity === "function") markSessionActivity();
   state.learningPathRun = { pathId: path.id, stepKey };
@@ -1369,6 +1375,7 @@ function openLearningPathsOverview() {
 
 function openLearningPathDetail(pathId, { focusStageIdx } = {}) {
   if (!getLearningPathById(pathId)) return;
+  clearPathCheckResult();
   state.learningPathViewId = pathId;
   if (state.currentView === "path-detail") {
     renderLearningPathDetailView();
@@ -1446,6 +1453,11 @@ function renderLearningPathDetailView() {
   if (!container) return;
   const path = getLearningPathById(state.learningPathViewId) || getActiveLearningPath() || LEARNING_PATHS[0];
   state.learningPathViewId = path.id;
+  const checkResult = getShownPathCheckResult();
+  if (checkResult) {
+    renderPathCheckResult(container, path, checkResult);
+    return;
+  }
   const progress = getLearningPathProgress(path);
   const isActive = getActiveLearningPath()?.id === path.id;
   const nextKey = progress.next ? getLearningPathStepKey(progress.next.step) : null;
@@ -1523,6 +1535,7 @@ function renderLearningPathDetailView() {
         ${path.id === "theory-ear-1" && stageIdx === 1 && typeof buildLearningPathHearingComparisonHtml === "function"
           ? buildLearningPathHearingComparisonHtml("minorMajorThird") : ""}
         <div class="subpage-nodes-grid">${rows}</div>
+        ${buildPathCheckEntryHtml(path, stageIdx, progress)}
         ${path.id === "aural-skills" && stageIdx === 5 ? auralSelfComparisonHtml() : ""}
         ${MUSICAL_ENCORE_ENABLED && path.id === "songs-by-ear" && stageIdx === 0
           ? `<button type="button" class="btn-secondary-action lp-encore" data-encore-topic="majorMinor">${escapeHtml(getEncoreLabel("majorMinor"))}</button>` : ""}
@@ -1585,7 +1598,10 @@ function renderLearningPathDetailView() {
       ))} ${escapeHtml(tr(
         "Sitzt eine höhere Stufe, die alles aus einer niedrigeren enthält, ist die niedrigere mit erledigt.",
         "Once you’ve mastered a higher level that includes everything from a lower one, the lower one counts as done too."
-      ))}</p>
+      ))} ${PATH_CHECK_ENABLED && !isExplorerModeEnabled() ? escapeHtml(tr(
+        "Im Kurztest unter einer Etappe kannst du abhaken, was du schon kannst. Dafür muss fast jede Aufgabe auf Anhieb stimmen.",
+        "Use the quick test below a stage to check off what you already know. For that, almost every task has to be right first time."
+      )) : ""}</p>
     </div>`;
 
   finishLearningPathRows(container);
@@ -1609,6 +1625,9 @@ function renderLearningPathDetailView() {
   });
   container.querySelectorAll("[data-lp-step]").forEach(btn => {
     btn.addEventListener("click", () => launchLearningPathStep(path.id, btn.dataset.lpStep));
+  });
+  container.querySelectorAll("[data-lp-check]").forEach(btn => {
+    btn.addEventListener("click", () => startPathCheck(path.id, Number(btn.dataset.lpCheck)));
   });
   container.querySelector("[data-lp-stop]")?.addEventListener("click", () => stopActiveLearningPath());
   container.querySelector("[data-lp-overview]")?.addEventListener("click", () => openLearningPathsOverview());

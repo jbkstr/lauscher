@@ -1161,6 +1161,7 @@ function captureHistorySnapshot(modalName = getOpenModalName()) {
     activeCategory: state.activeCategory,
     activeCategorySection: state.activeCategorySection || null,
     learningPathViewId: state.learningPathViewId || null,
+    pathCheckResult: Boolean(getShownPathCheckResult()),
     examSetupCategory: state.examSetupCategory,
     examSetupReturnCategory: state.examSetupReturnCategory || null,
     examResultReturnView: state.examResultReturnView,
@@ -1290,7 +1291,9 @@ function applyHistorySnapshot(snapshot) {
     const swipeDir = pendingSwipeDir;
     pendingSwipeDir = null;
 
-    if (viewChanged || categoryStateChanged) {
+    if (!viewChanged && getShownPathCheckResult() && !snapshot.pathCheckResult) {
+      closePathCheckResult();
+    } else if (viewChanged || categoryStateChanged) {
       if (targetView === "category" && snapshot.activeCategory) {
         openCategoryPage(snapshot.activeCategory, { sectionId: targetSection, skipHistoryPush: true });
       } else if (targetView === "category-help" && snapshot.activeCategory) {
@@ -1401,6 +1404,8 @@ function navigateBackFromUI() {
     openCategoryPage(state.activeCategory, { sectionId: state.activeCategorySection || null, skipHistoryPush: true });
   } else if (state.currentView === "category" && state.activeCategorySection) {
     openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
+  } else if (state.currentView === "path-detail" && getShownPathCheckResult()) {
+    closePathCheckResult();
   } else if (state.currentView === "path-detail") {
     switchView("paths", { skipHistoryPush: true });
   } else {
@@ -2368,6 +2373,7 @@ function switchView(targetView, options = {}) {
   if (prevView === "exercise" && targetView !== "exercise" && state.practiceMix?.active && typeof endPracticeMix === "function") {
     endPracticeMix({ reason: "left" });
   }
+  if (prevView === "path-detail" && targetView !== "path-detail") clearPathCheckResult();
   // Lernpfad-Schritt endet mit der Übung („Warum?“ führt kurz ins Wissen und zurück – dort bleibt er)
   if (prevView === "exercise" && targetView !== "exercise" && targetView !== "knowledge-detail" && typeof clearLearningPathRun === "function") {
     clearLearningPathRun();
