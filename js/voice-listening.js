@@ -1440,33 +1440,35 @@ function buildVoiceListeningTutorialDemo() {
 const VOICE_LISTENING_TUTORIAL_RECIPE = {
   groupId: VOICE_LISTENING_MODE_ID,
   title: () => getLocalizedMixModeLabel(VOICE_LISTENING_MODE_ID),
-  lens: {
-    ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.melody?.lens) || {}),
-    ideaTitle: () => tr("Eine Stimme im Satz verfolgen", "Follow one voice in a texture"),
-    ideaText: () => tr(
-      "Hier erklingen zwei oder drei Stimmen gleichzeitig. Merke dir oben zuerst die Zielstimme und vergleiche sie mit den drei Notenzeilen.",
-      "Two or three voices play together. Check the target voice at the top first, then compare it with the three notated lines."
-    ),
-    ideaMascotNote: () => tr(
-      "Erst den ganzen Satz hören – die Hilfe isoliert bei Bedarf die Zielstimme.",
-      "Listen to the full texture first — help isolates the target voice if needed."
-    ),
-    ideaSvg: () => {
-      const demo = buildVoiceListeningTutorialDemo();
-      return buildVoiceListeningChoiceSVG(demo.options[0], demo.score, tr("Beispiel einer Zielstimme", "Sample target voice"));
-    },
-    trickTitle: () => tr("So findest du die richtige Zeile", "How to spot the matching line"),
-    tricks: () => [
-      tr(
-        "Achte auf Richtung und Sprünge – alle drei Vorschläge haben denselben Rhythmus.",
-        "Focus on melodic direction and leaps — all three choices share the same rhythm."
+  get lens() {
+    return {
+      ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.melody?.lens) || {}),
+      ideaTitle: () => tr("Eine Stimme im Satz verfolgen", "Follow one voice in a texture"),
+      ideaText: () => tr(
+        "Hier erklingen zwei oder drei Stimmen gleichzeitig. Merke dir oben zuerst die Zielstimme und vergleiche sie mit den drei Notenzeilen.",
+        "Two or three voices play together. Check the target voice at the top first, then compare it with the three notated lines."
       ),
-      tr(
-        "Nach der Lösung kannst du direkt zwischen ganzem Satz und isolierter Zielstimme wechseln.",
-        "After solving, switch directly between the full texture and the isolated target voice."
-      )
-    ],
-    startCta: () => tr("Gemeinsam üben", "Practice together")
+      ideaMascotNote: () => tr(
+        "Erst den ganzen Satz hören – die Hilfe isoliert bei Bedarf die Zielstimme.",
+        "Listen to the full texture first — help isolates the target voice if needed."
+      ),
+      ideaSvg: () => {
+        const demo = buildVoiceListeningTutorialDemo();
+        return buildVoiceListeningChoiceSVG(demo.options[0], demo.score, tr("Beispiel einer Zielstimme", "Sample target voice"));
+      },
+      trickTitle: () => tr("So findest du die richtige Zeile", "How to spot the matching line"),
+      tricks: () => [
+        tr(
+          "Achte auf Richtung und Sprünge – alle drei Vorschläge haben denselben Rhythmus.",
+          "Focus on melodic direction and leaps — all three choices share the same rhythm."
+        ),
+        tr(
+          "Nach der Lösung kannst du direkt zwischen ganzem Satz und isolierter Zielstimme wechseln.",
+          "After solving, switch directly between the full texture and the isolated target voice."
+        )
+      ],
+      startCta: () => tr("Gemeinsam üben", "Practice together")
+    };
   },
   buildCuratedExample: () => buildVoiceListeningTutorialDemo(),
   guided: {
@@ -1504,6 +1506,12 @@ registerExerciseMode(VOICE_LISTENING_MODE_ID, {
   referenceButtonLabel: () => tr("Hilfe: Stimme", "Help: Voice"),
   levelLabel: level => getVoiceListeningLevelLabel(level),
   tutorialGroup: VOICE_LISTENING_MODE_ID,
+  tutorialMeta: (ex) => ({
+    title: getLocalizedMixModeLabel(VOICE_LISTENING_MODE_ID),
+    intro: tr("Höre zuerst den ganzen Satz und wähle dann die passende Notenzeile.", "Listen to the full texture first, then pick the matching notation line."),
+    listen: getVoiceListeningPromptText(ex?.targetVoiceId || "upper"),
+    answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
+  }),
   tutorialRecipe: VOICE_LISTENING_TUTORIAL_RECIPE,
   focusScope: () => ({
     mode: VOICE_LISTENING_MODE_ID,

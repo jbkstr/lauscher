@@ -585,6 +585,7 @@ registerExerciseMode(TAB_EAR, {
   generate: generateTabEarExercise,
   play: playTabEarExercise,
   playReference: ex => playTabEarButton(ex, false),
+  syncHeader: syncNotationExerciseHeader,
   render: renderTabEarExercise,
   renderAnswer: renderTabEarAnswer,
   evaluate: evaluateTabEarAnswer,

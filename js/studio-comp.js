@@ -793,6 +793,7 @@ function renderProdCompStage(ex, phase = null) {
 registerExerciseMode("prod-comp", {
   generate: () => generateProdCompExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playProdCompExercise(ex, currentId, listenOnlyCycleToken),
+  syncHeader: syncStudioBandExerciseHeader,
   render: ({ ex, phase }) => renderProdCompStage(ex, phase),
   renderAnswer: ({ ex }) => renderProdCompAnswerUI(ex),
   playReference: ({ ex }) => toggleProdCompReference(ex),
@@ -818,3 +819,11 @@ registerExerciseMode("prod-comp", {
     if (ex.bars?.[0]) ex.bars[0].symbol = tr("Band-Mix", "Band Mix");
   }
 });
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("studio-comp-meter", {
+    order: 60,
+    stop: () => stopStudioCompGrMeterLoop(),
+    blocksPwaUpdate: false
+  });
+}

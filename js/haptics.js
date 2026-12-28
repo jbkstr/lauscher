@@ -64,3 +64,11 @@ function playExerciseHaptics(ex, correct) {
     if (canPlayExerciseHaptics(ex) && ex.targetItem === target) playLightImpact();
   }, 110);
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("exercise-haptics", {
+    order: 50,
+    stop: () => cancelExerciseHaptics(),
+    blocksPwaUpdate: false
+  });
+}

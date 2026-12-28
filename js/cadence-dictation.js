@@ -2065,30 +2065,33 @@ registerExerciseMode(CADENCE_DICT_MODE_ID, {
   refreshLabels: refreshCadenceDictationLabels,
   streakScope: (mode, settings) => `${mode}:${clampCadenceDictationLevel(settings.cadenceDictationLevel)}`,
   tutorialGroup: CADENCE_DICT_MODE_ID,
+  tutorialMeta: () => ({ title: cadenceDictationTitle(), intro: cadenceDictationHint(), listen: cadenceDictationTitle(), answerPrompt: cadenceDictationHint }),
   tutorialRecipe: {
     groupId: CADENCE_DICT_MODE_ID,
     title: cadenceDictationTitle,
-    lens: {
-      ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.cadence?.lens) || {}),
-      ideaTitle: () => tr("Akkordfolgen mit Stellung & Außenstimmen notieren", "Notate progressions with inversions & outer voices"),
-      ideaText: cadenceDictationHint,
-      ideaMascotNote: () => tr(
-        "Höre erst die Tonika und die ganze Folge. Danach arbeitest du Position für Position ab.",
-        "Listen to the tonic and full progression first, then work through position by position."
-      ),
-      ideaSvg: buildCadenceDictationTutorialSvg,
-      trickTitle: () => tr("So löst du Akkordfolgen sicher", "How to solve chord progressions reliably"),
-      tricks: () => [
-        tr(
-          "Höre zuerst die Basslinie: Sie verrät Grundstellung, Umkehrung und Quartsextvorhalt. Prüfe danach Akkord und Oberstimme.",
-          "Follow the bass line first: it reveals root position, inversions and six-four chords. Then verify chord and soprano."
+    get lens() {
+      return {
+        ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.cadence?.lens) || {}),
+        ideaTitle: () => tr("Akkordfolgen mit Stellung & Außenstimmen notieren", "Notate progressions with inversions & outer voices"),
+        ideaText: cadenceDictationHint,
+        ideaMascotNote: () => tr(
+          "Höre erst die Tonika und die ganze Folge. Danach arbeitest du Position für Position ab.",
+          "Listen to the tonic and full progression first, then work through position by position."
         ),
-        tr(
-          "Bei zwölf Akkorden bleiben Nummern 1–12, Eingaben und Hinweise über alle drei Abschnitte erhalten. Korrekte Felder bleiben stehen.",
-          "With twelve chords, numbers 1–12, drafts and feedback stay intact across all three sections. Correct fields stay saved."
-        )
-      ],
-      startCta: () => tr("Gemeinsam üben", "Practice together")
+        ideaSvg: buildCadenceDictationTutorialSvg,
+        trickTitle: () => tr("So löst du Akkordfolgen sicher", "How to solve chord progressions reliably"),
+        tricks: () => [
+          tr(
+            "Höre zuerst die Basslinie: Sie verrät Grundstellung, Umkehrung und Quartsextvorhalt. Prüfe danach Akkord und Oberstimme.",
+            "Follow the bass line first: it reveals root position, inversions and six-four chords. Then verify chord and soprano."
+          ),
+          tr(
+            "Bei zwölf Akkorden bleiben Nummern 1–12, Eingaben und Hinweise über alle drei Abschnitte erhalten. Korrekte Felder bleiben stehen.",
+            "With twelve chords, numbers 1–12, drafts and feedback stay intact across all three sections. Correct fields stay saved."
+          )
+        ],
+        startCta: () => tr("Gemeinsam üben", "Practice together")
+      };
     },
     buildCuratedExample: cadenceDictationDemo,
     guided: {

@@ -221,3 +221,59 @@ function truncateUserText(value, maxLength, options = null) {
   text = text.slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
   return trim ? text.trim() : text;
 }
+
+// ---------- Gemeinsame Tonklassen-/Tonart-Helfer für Übungen & Lazy-Werkzeuge ----------
+
+function formatFreeplayPitchClass(pc, preferFlat = false) {
+  const norm = ((pc % 12) + 12) % 12;
+  const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
+  if (useIntl) {
+    const sharp = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+    const flat  = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
+    return (preferFlat ? flat : sharp)[norm];
+  }
+  const sharpDe = ["C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "B", "H"];
+  const flatDe  = ["C", "Des", "D", "Es",  "E", "F", "Ges", "G", "As",  "A", "B", "H"];
+  return localizeGermanNoteName((preferFlat ? flatDe : sharpDe)[norm]);
+}
+
+function getFreeplayPreferFlatForRoot(rootPc, tplId = "") {
+  if ([5, 10, 3, 8, 1].includes(rootPc)) return true;
+  if (tplId === "min" || tplId === "m7" || tplId === "dim" || tplId === "dim7" || tplId === "m7b5") {
+    return [0, 5, 7, 10, 3, 8].includes(rootPc);
+  }
+  return false;
+}
+
+const WARMUP_KEY_CODES_BY_PC = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+const WARMUP_FLAT_PITCH_CLASSES = new Set([1, 3, 5, 8, 10]);
+// Enharmonische Zuordnung passend zu MINOR_KEY_NAMES_DE/_INTL (cis/fis/gis mit #, es/b mit b)
+const WARMUP_MINOR_FLAT_PITCH_CLASSES = new Set([0, 2, 3, 5, 7, 10]);
+
+const WARMUP_VOICE_RANGES = {
+  mixed:   { id: "mixed",   baseMidi: 60, de: "Chor-Mitte", en: "Choir Mid", subDe: "c¹–e² (C4–E5)", subEn: "C4–E5" },
+  soprano: { id: "soprano", baseMidi: 62, de: "Sopran",     en: "Soprano",   subDe: "d¹–a² (D4–A5)", subEn: "D4–A5" },
+  alto:    { id: "alto",    baseMidi: 57, de: "Alt",        en: "Alto",      subDe: "a–d² (A3–D5)", subEn: "A3–D5" },
+  tenor:   { id: "tenor",   baseMidi: 48, de: "Tenor",      en: "Tenor",     subDe: "c–g¹ (C3–G4)", subEn: "C3–G4" },
+  bass:    { id: "bass",    baseMidi: 43, de: "Bass",       en: "Bass",      subDe: "G–d¹ (G2–D4)", subEn: "G2–D4" }
+};
+
+function getLocalizedWarmupVoiceRange(voiceId = state?.warmup?.voiceRange) {
+  const raw = WARMUP_VOICE_RANGES[voiceId] || WARMUP_VOICE_RANGES.mixed;
+  return {
+    ...raw,
+    label: tr(raw.de, raw.en),
+    sub: tr(raw.subDe, raw.subEn)
+  };
+}
+
+function getWarmupKeyNameFromMidi(midi, tonality = "major") {
+  const pc = ((midi % 12) + 12) % 12;
+  const keyCode = WARMUP_KEY_CODES_BY_PC[pc] || "C";
+  const isMinor = tonality === "minor";
+  return {
+    keyCode,
+    keyName: getKeyDisplayName(keyCode, isMinor ? "minor" : "major"),
+    preferFlat: isMinor ? WARMUP_MINOR_FLAT_PITCH_CLASSES.has(pc) : WARMUP_FLAT_PITCH_CLASSES.has(pc)
+  };
+}

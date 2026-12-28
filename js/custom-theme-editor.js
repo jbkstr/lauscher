@@ -692,3 +692,140 @@ function renderCustomThemeSection() {
     renderCustomThemeEditor();
   }
 }
+
+let _customThemeEditorEventsBound = false;
+
+function initCustomThemeEditorEventListeners() {
+  if (_customThemeEditorEventsBound) return;
+  _customThemeEditorEventsBound = true;
+
+  // Nutzer-Reiter: Eigene Themes (3 Speicherplätze) & RGBA Color-Picker
+  document.querySelectorAll("[data-editor-slot]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = parseInt(btn.dataset.editorSlot, 10) || 0;
+      selectCustomThemeEditorSlot(idx);
+      renderCustomThemeEditor();
+    });
+  });
+
+  document.getElementById("customThemeNameInput")?.addEventListener("input", (e) => {
+    state.customThemeEditor.name = truncateUserText(e.target.value || "", 28, { trim: false });
+    renderCustomThemeMiniPreview();
+  });
+
+  document.getElementById("customThemeLoadTemplateBtn")?.addEventListener("click", () => {
+    state.customThemeEditor.colors = getThemeEditorTemplateColors(getSelectedCustomThemeTemplateKey());
+    if (state.customThemeEditor.activeRole) {
+      const activeRgba = parseCssColorToRgba(state.customThemeEditor.colors[state.customThemeEditor.activeRole]);
+      state.customThemeEditor.pickerHsv = rgbToHsv(activeRgba);
+    }
+    syncColorPickerUI();
+    if (state.customThemeEditor.open && state.customThemeEditor.livePreview) {
+      applyCustomThemeDraftPreview();
+    }
+  });
+
+  const bindRgbaChannelControl = (channelKey, rangeId, numId) => {
+    const onChannelInput = (rawVal) => {
+      const ed = state.customThemeEditor;
+      if (!ed.activeRole) return;
+      const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
+      if (channelKey === "a") {
+        cur.a = rangeId === numId ? clampAlpha(rawVal) : clampAlpha(parseFloat(rawVal));
+      } else {
+        cur[channelKey] = clampByte(rawVal);
+      }
+      setCustomThemeRoleColorFromRgba(cur, channelKey !== "a");
+    };
+    document.getElementById(rangeId)?.addEventListener("input", (e) => {
+      const val = channelKey === "a" ? (parseFloat(e.target.value) / 100) : e.target.value;
+      onChannelInput(val);
+    });
+    document.getElementById(numId)?.addEventListener("input", (e) => {
+      onChannelInput(e.target.value);
+    });
+  };
+  bindRgbaChannelControl("r", "cpRangeR", "cpNumR");
+  bindRgbaChannelControl("g", "cpRangeG", "cpNumG");
+  bindRgbaChannelControl("b", "cpRangeB", "cpNumB");
+  bindRgbaChannelControl("a", "cpRangeA", "cpNumA");
+
+  document.getElementById("cpHueSlider")?.addEventListener("input", (e) => {
+    const ed = state.customThemeEditor;
+    if (!ed.activeRole) return;
+    const h = Math.max(0, Math.min(360, parseInt(e.target.value, 10) || 0));
+    ed.pickerHsv = { ...(ed.pickerHsv || { h: 0, s: 100, v: 100 }), h };
+    const rgb = hsvToRgb(ed.pickerHsv);
+    const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
+    setCustomThemeRoleColorFromRgba({ ...rgb, a: cur.a }, false);
+  });
+
+  document.getElementById("cpNativeColorInput")?.addEventListener("input", (e) => {
+    const ed = state.customThemeEditor;
+    if (!ed.activeRole) return;
+    const parsed = parseCssColorToRgba(e.target.value);
+    const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
+    setCustomThemeRoleColorFromRgba({ r: parsed.r, g: parsed.g, b: parsed.b, a: cur.a }, true);
+  });
+
+  const svPad = document.getElementById("cpSvPad");
+  if (svPad) {
+    let svDragging = false;
+    const setPadSv = (s, v) => {
+      const ed = state.customThemeEditor;
+      if (!ed.activeRole) return;
+      const clampPct = value => Math.max(0, Math.min(100, Math.round(value)));
+      ed.pickerHsv = { h: ed.pickerHsv?.h || 0, s: clampPct(s), v: clampPct(v) };
+      const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
+      setCustomThemeRoleColorFromRgba({ ...hsvToRgb(ed.pickerHsv), a: cur.a }, false);
+    };
+    const updateSvFromPointer = (clientX, clientY) => {
+      const rect = svPad.getBoundingClientRect?.();
+      if (!rect || !rect.width || !rect.height) return;
+      setPadSv((clientX - rect.left) / rect.width * 100, (1 - (clientY - rect.top) / rect.height) * 100);
+    };
+    // ←/→ ändert die Sättigung, ↑/↓ die Helligkeit; mit Umschalt in Zehnerschritten
+    svPad.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const { s = 0, v = 0 } = state.customThemeEditor.pickerHsv || {};
+      const step = e.shiftKey ? 10 : 1;
+      const next = {
+        ArrowLeft: [s - step, v], ArrowRight: [s + step, v], ArrowDown: [s, v - step], ArrowUp: [s, v + step],
+        PageDown: [s, v - 10], PageUp: [s, v + 10], Home: [0, v], End: [100, v]
+      }[e.key];
+      if (!next) return;
+      e.preventDefault();
+      setPadSv(...next);
+    });
+    svPad.addEventListener("pointerdown", (e) => {
+      svDragging = true;
+      svPad.setPointerCapture?.(e.pointerId);
+      updateSvFromPointer(e.clientX, e.clientY);
+    });
+    svPad.addEventListener("pointermove", (e) => {
+      if (svDragging) updateSvFromPointer(e.clientX, e.clientY);
+    });
+    const endSvDrag = () => { svDragging = false; };
+    svPad.addEventListener("pointerup", endSvDrag);
+    svPad.addEventListener("pointercancel", endSvDrag);
+  }
+
+  document.getElementById("customThemeLivePreviewChk")?.addEventListener("change", (e) => {
+    state.customThemeEditor.livePreview = Boolean(e.target.checked);
+    if (state.customThemeEditor.livePreview) {
+      applyCustomThemeDraftPreview();
+    } else {
+      applyThemeAndAppearance();
+    }
+  });
+
+  document.getElementById("customThemeSaveBtn")?.addEventListener("click", () => {
+    saveCustomThemeSlot();
+  });
+
+  document.getElementById("customThemeDeleteBtn")?.addEventListener("click", () => {
+    const idx = state.customThemeEditor.slotIndex;
+    closeCustomThemeEditor(true);
+    deleteCustomThemeSlot(idx);
+  });
+}

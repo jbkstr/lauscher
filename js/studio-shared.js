@@ -23,6 +23,15 @@ function isBandProductionMode(mode) {
   return m === "prod-soundstage" || STUDIO_BAND_MODES.includes(m);
 }
 
+function syncStudioBandExerciseHeader({ ex }) {
+  return {
+    barsGridClass: "hidden",
+    title: getLocalizedExamModeName(ex.type),
+    badge: `${ex.keyName} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`,
+    prompt: getStudioBandPrompt(ex)
+  };
+}
+
 // Kurze Aufgabe bei den Antwortknöpfen. Die Bühne darüber wechselt beim Hören und Auflösen.
 function getStudioBandPrompt(ex) {
   switch (ex.type) {

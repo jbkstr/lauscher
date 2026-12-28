@@ -641,22 +641,30 @@ function getExerciseModeSpec(mode) {
  */
 const EXERCISE_MODE_HOOK_NAMES = Object.freeze([
   "generate",
+  "resolveKey",
   "play",
   "playCompare",
   "successEcho",
   "render",
   "renderAnswer",
+  "syncHeader",
   "evaluate",
   "playReference",
   "referenceButtonLabel",
   "focusScope",
   "tutorialGroup",
+  "tutorialMeta",
   "tutorialRecipe",
   "streakScope",
   "refreshLabels",
   "usesMinorKeySignature",
   "levelLabel"
 ]);
+
+// Historischer Aufgabentyp-Alias: „cadence-endings“ und „cadence-endings-minor“ erzeugen ex.type === "cadence-ending"
+const EXERCISE_TYPE_MODE_ALIASES = Object.freeze({
+  "cadence-ending": "cadence-endings"
+});
 
 const EXERCISE_MODE_HANDLERS = Object.create(null);
 
@@ -688,7 +696,10 @@ function registerExerciseMode(modeOrModes, handlers) {
 }
 
 function getExerciseModeHandlers(mode) {
-  const key = String(mode || "");
+  const rawKey = String(mode || "");
+  const key = Object.prototype.hasOwnProperty.call(EXERCISE_TYPE_MODE_ALIASES, rawKey)
+    ? EXERCISE_TYPE_MODE_ALIASES[rawKey]
+    : rawKey;
   return Object.prototype.hasOwnProperty.call(EXERCISE_MODE_HANDLERS, key)
     ? EXERCISE_MODE_HANDLERS[key]
     : null;
@@ -711,6 +722,26 @@ function isAuralMode(mode) {
 function getExerciseModeLevelLabel(mode, level) {
   const fn = getExerciseModeHandler(mode, "levelLabel");
   return typeof fn === "function" ? fn(level, mode) : "";
+}
+
+function findRegisteredTutorialMeta(groupId, ex) {
+  if (ex?.type) {
+    const direct = getExerciseModeHandler(ex.type, "tutorialMeta");
+    if (typeof direct === "function") return direct(ex, groupId || ex.type);
+    if (direct && typeof direct === "object") return direct;
+  }
+  if (!groupId) return null;
+  for (const mode of Object.keys(EXERCISE_MODE_HANDLERS)) {
+    const entry = EXERCISE_MODE_HANDLERS[mode];
+    if (!entry || !entry.tutorialMeta) continue;
+    const grp = typeof entry.tutorialGroup === "string"
+      ? entry.tutorialGroup
+      : (typeof entry.tutorialGroup === "function" ? entry.tutorialGroup(ex || { type: mode }) : mode);
+    if (grp === groupId) {
+      return typeof entry.tutorialMeta === "function" ? entry.tutorialMeta(ex, groupId) : entry.tutorialMeta;
+    }
+  }
+  return null;
 }
 
 function findRegisteredTutorialRecipe(groupId) {

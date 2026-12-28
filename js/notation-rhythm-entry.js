@@ -1830,37 +1830,41 @@ function rhythmEntryDemo(base = {}) {
 registerExerciseMode(RHYTHM_ENTRY_MODE_ID, {
   generate: generateRhythmEntryExercise,
   play: playRhythmEntry,
+  syncHeader: syncNotationExerciseHeader,
   render: renderRhythmEntryView,
   renderAnswer: renderRhythmEntryControls,
   levelLabel: rhythmEntryLevelLabel,
   refreshLabels: refreshRhythmEntryLabels,
   streakScope: (mode, settings) => `${mode}:${getExerciseModeCurrentLevel(mode, settings)}`,
   tutorialGroup: RHYTHM_ENTRY_MODE_ID,
+  tutorialMeta: () => ({ title: rhythmEntryTitle(), intro: rhythmEntryHint(), listen: rhythmEntryPrompt(), answerPrompt: rhythmEntryHint }),
   tutorialRecipe: {
     groupId: RHYTHM_ENTRY_MODE_ID,
     title: rhythmEntryTitle,
-    lens: {
-      ...TUTORIAL_RECIPES["rhythm-dictation"].lens,
-      ideaTitle: rhythmEntryTitle,
-      ideaText: rhythmEntryHint,
-      ideaMascotNote: rhythmEntryPrompt,
-      ideaSvg: () => {
-        const sample = rhythmEntryDemo();
-        sample.entryResult = "correct";
-        return buildRhythmLineSVG(sample);
-      },
-      trickTitle: rhythmEntryTitle,
-      tricks: () => [
-        tr(
-          "Notiere jeden Takt einzeln. Ein zu kurzer oder zu langer Takt verschiebt die anderen Takte nicht.",
-          "Notate each bar on its own. An incomplete bar never shifts the other bars."
-        ),
-        tr(
-          "Klanglich gleichwertige Schreibweisen (z. B. punktierte Viertel oder Viertel mit Haltebogen zur Achtel) zählen als Treffer.",
-          "Equivalent sounding spellings (e.g. a dotted quarter or a quarter tied to an eighth) count as correct."
-        )
-      ],
-      startCta: () => tr("Gemeinsam üben", "Practice together")
+    get lens() {
+      return {
+        ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES["rhythm-dictation"]?.lens) || {}),
+        ideaTitle: rhythmEntryTitle,
+        ideaText: rhythmEntryHint,
+        ideaMascotNote: rhythmEntryPrompt,
+        ideaSvg: () => {
+          const sample = rhythmEntryDemo();
+          sample.entryResult = "correct";
+          return buildRhythmLineSVG(sample);
+        },
+        trickTitle: rhythmEntryTitle,
+        tricks: () => [
+          tr(
+            "Notiere jeden Takt einzeln. Ein zu kurzer oder zu langer Takt verschiebt die anderen Takte nicht.",
+            "Notate each bar on its own. An incomplete bar never shifts the other bars."
+          ),
+          tr(
+            "Klanglich gleichwertige Schreibweisen (z. B. punktierte Viertel oder Viertel mit Haltebogen zur Achtel) zählen als Treffer.",
+            "Equivalent sounding spellings (e.g. a dotted quarter or a quarter tied to an eighth) count as correct."
+          )
+        ],
+        startCta: () => tr("Gemeinsam üben", "Practice together")
+      };
     },
     buildCuratedExample: rhythmEntryDemo,
     guided: {

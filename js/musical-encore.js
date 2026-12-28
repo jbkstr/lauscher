@@ -194,3 +194,11 @@ function initMusicalEncore() {
     playMusicalEncore(choice === "next" ? "both" : choice);
   }));
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("musical-encore", {
+    order: 20,
+    stop: () => stopMusicalEncore(),
+    isActive: () => isMusicalEncorePlaying()
+  });
+}

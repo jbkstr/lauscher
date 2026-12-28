@@ -847,6 +847,7 @@ function renderProdEqMixStage(ex, phase = null) {
 registerExerciseMode("prod-eq-mix", {
   generate: () => generateProdEqMixExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playProdEqMixExercise(ex, currentId, listenOnlyCycleToken),
+  syncHeader: syncStudioBandExerciseHeader,
   render: ({ ex, phase }) => renderProdEqMixStage(ex, phase),
   renderAnswer: ({ ex }) => renderProdEqMixAnswerUI(ex),
   playReference: ({ ex }) => toggleProdEqMixNeutral(ex),

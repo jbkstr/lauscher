@@ -734,6 +734,7 @@ const TAB_PLACE_CHORDS_TUTORIAL = {
 registerExerciseMode(TAB_PLACE, {
   generate: generateTabPlaceExercise,
   play: playTabPlaceExercise,
+  syncHeader: syncNotationExerciseHeader,
   render: renderTabPlaceExercise,
   renderAnswer: renderTabPlaceAnswer,
   evaluate: evaluateTabPlaceAnswer,

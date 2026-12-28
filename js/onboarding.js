@@ -841,3 +841,11 @@ function initStartupSplash() {
   continueAfterRestoreCheck();
 }
 
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("welcome-onboarding", {
+    order: 250,
+    stop: () => pauseWelcomeOnboardingForBackground(),
+    blocksPwaUpdate: false
+  });
+}
+

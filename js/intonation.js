@@ -92,7 +92,9 @@ function formatIntonationCents(cents) {
 }
 
 function getIntonationA4Hz() {
-  return typeof getDroneA4Hz === "function" ? getDroneA4Hz() : 440;
+  if (typeof getDroneA4Hz === "function") return getDroneA4Hz();
+  const a4 = typeof state !== "undefined" ? Number(state?.profile?.tuner?.a4) : NaN;
+  return Number.isFinite(a4) && a4 > 200 ? a4 : 440;
 }
 
 function intonationMidiToHz(midi, a4Hz = getIntonationA4Hz()) {
@@ -101,6 +103,9 @@ function intonationMidiToHz(midi, a4Hz = getIntonationA4Hz()) {
 
 function formatIntonationRootName(pc) {
   if (typeof formatDronePitchClass === "function") return formatDronePitchClass(pc);
+  if (typeof formatFreeplayPitchClass === "function") {
+    return formatFreeplayPitchClass(pc, [3, 8, 10].includes(((pc % 12) + 12) % 12));
+  }
   return ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][((pc % 12) + 12) % 12];
 }
 
@@ -535,6 +540,14 @@ registerExerciseMode("intonation", {
   generate: () => generateIntonationExercise(),
   play: ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
   playCompare: (ex, diag, side) => playIntonationComparisonSide(ex, diag.chosen?.key, side),
+  syncHeader({ ex }) {
+    return {
+      barsGridClass: "cols-2",
+      title: tr("Intonation", "Intonation"),
+      badge: getIntonationModuleBadgeText(ex),
+      prompt: tr("Ist der Zielton zu tief, sauber oder zu hoch?", "Is the target tone too low, in tune or too high?")
+    };
+  },
   referenceButtonLabel: () => tr("Bezug hören", "Hear Reference"),
   focusScope: () => ({
     mode: "intonation",
@@ -544,6 +557,22 @@ registerExerciseMode("intonation", {
     label: key => getIntonationChoiceItem(key)?.short || key
   }),
   tutorialGroup: "intonation",
+  tutorialMeta: () => ({
+    title: tr("So funktioniert: Intonation", "How it works: Intonation"),
+    intro: tr(
+      "Höre den Zielton über dem Bezug und entscheide, ob er zu tief, sauber oder zu hoch klingt.",
+      "Listen to the target pitch over the reference and decide if it is too low, in tune, or too high."
+    ),
+    listen: tr(
+      "Hör auf Schwebung („Wabern“) – ruhig bedeutet sauber.",
+      "Listen for beating (“wobbling”) — smooth means in tune."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Die passende Antwort ist {lbl} – tippe unten auf die hervorgehobene Kachel.",
+      "The matching answer is {lbl} — tap the highlighted tile below.",
+      { lbl }
+    )
+  }),
   tutorialRecipe: INTONATION_TUTORIAL_RECIPE,
   streakScope: (mode, s) => `intonation:${s.intonationDifficulty}`,
   refreshLabels: ex => refreshIntonationExerciseLabels(ex)

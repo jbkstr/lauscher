@@ -2614,6 +2614,7 @@ function melodyDictationDemo(base = {}) {
 registerExerciseMode(MELODY_DICT_MODE_ID, {
   generate: generateMelodyDictationExercise,
   play: playMelodyDictation,
+  syncHeader: syncNotationExerciseHeader,
   render: renderMelodyDictationView,
   renderAnswer: renderMelodyDictationControls,
   usesMinorKeySignature: isMelodyDictationMinorLevel,
@@ -2621,35 +2622,38 @@ registerExerciseMode(MELODY_DICT_MODE_ID, {
   refreshLabels: refreshMelodyDictationLabels,
   streakScope: (mode, settings) => getNotationProgressNodeKey(mode, getExerciseModeCurrentLevel(mode, settings), settings.notationKeyMode),
   tutorialGroup: MELODY_DICT_MODE_ID,
+  tutorialMeta: () => ({ title: melodyDictationTitle(), intro: melodyDictationHint(), listen: melodyDictationPrompt(), answerPrompt: melodyDictationHint }),
   tutorialRecipe: {
     groupId: MELODY_DICT_MODE_ID,
     title: melodyDictationTitle,
-    lens: {
-      ...TUTORIAL_RECIPES.melody.lens,
-      ideaTitle: melodyDictationTitle,
-      ideaText: melodyDictationHint,
-      ideaMascotNote: melodyDictationPrompt,
-      ideaSvg: () => {
-        const sample = melodyDictationDemo();
-        sample.entryResult = "correct";
-        return buildMelodyDictationSVG(sample);
-      },
-      trickTitle: melodyDictationTitle,
-      tricks: () => [
-        tr(
-          "Wähle den Notenwert und tippe auf + oder direkt ins Notensystem. Tippe eine gesetzte Note an, um sie mit ↑/↓ und ♯/♭/♮ zu korrigieren.",
-          "Pick a note value and tap + or directly on the staff. Tap any placed note to adjust it with ↑/↓ and ♯/♭/♮."
-        ),
-        tr(
-          "Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich. Fehler werden getrennt nach Rhythmus und Tonhöhe je Takt angezeigt.",
-          "An accidental applies to the same note in the same octave until the bar line. Errors are reported per bar for rhythm and pitch."
-        ),
-        tr(
-          "Klingt ein Ton über den Taktstrich weiter, notiere ihn in beiden Takten mit Haltebogen. Das Vorzeichen gilt dabei weiter.",
-          "If a note keeps sounding across the bar line, write it in both bars with a tie. The accidental carries over."
-        )
-      ],
-      startCta: () => tr("Gemeinsam üben", "Practice together")
+    get lens() {
+      return {
+        ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.melody?.lens) || {}),
+        ideaTitle: melodyDictationTitle,
+        ideaText: melodyDictationHint,
+        ideaMascotNote: melodyDictationPrompt,
+        ideaSvg: () => {
+          const sample = melodyDictationDemo();
+          sample.entryResult = "correct";
+          return buildMelodyDictationSVG(sample);
+        },
+        trickTitle: melodyDictationTitle,
+        tricks: () => [
+          tr(
+            "Wähle den Notenwert und tippe auf + oder direkt ins Notensystem. Tippe eine gesetzte Note an, um sie mit ↑/↓ und ♯/♭/♮ zu korrigieren.",
+            "Pick a note value and tap + or directly on the staff. Tap any placed note to adjust it with ↑/↓ and ♯/♭/♮."
+          ),
+          tr(
+            "Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich. Fehler werden getrennt nach Rhythmus und Tonhöhe je Takt angezeigt.",
+            "An accidental applies to the same note in the same octave until the bar line. Errors are reported per bar for rhythm and pitch."
+          ),
+          tr(
+            "Klingt ein Ton über den Taktstrich weiter, notiere ihn in beiden Takten mit Haltebogen. Das Vorzeichen gilt dabei weiter.",
+            "If a note keeps sounding across the bar line, write it in both bars with a tie. The accidental carries over."
+          )
+        ],
+        startCta: () => tr("Gemeinsam üben", "Practice together")
+      };
     },
     buildCuratedExample: melodyDictationDemo,
     guided: {

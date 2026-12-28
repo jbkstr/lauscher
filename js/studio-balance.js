@@ -921,6 +921,7 @@ function renderProdBalanceStage(ex, phase = null) {
 registerExerciseMode("prod-balance", {
   generate: () => generateProdBalanceExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playProdBalanceExercise(ex, currentId, listenOnlyCycleToken),
+  syncHeader: syncStudioBandExerciseHeader,
   render: ({ ex, phase }) => renderProdBalanceStage(ex, phase),
   renderAnswer: ({ ex }) => renderProdBalanceAnswerUI(ex),
   playReference: ({ ex }) => toggleProdBalanceReference(ex),

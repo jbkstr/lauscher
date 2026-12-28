@@ -1472,11 +1472,75 @@ const SOUNDSTAGE_TUTORIAL_RECIPE = {
     }
   };
 
+function buildSoundstageTutorialMeta(ex) {
+  const instName = typeof getSoundstageInstrumentLabel === "function"
+    ? getSoundstageInstrumentLabel(ex?.targetInstrumentId)
+    : "";
+  const lvl = ex?.level || 1;
+  return {
+    title: tr("So funktioniert: Stereobild & Panorama", "How it works: Soundstage & Panorama"),
+    intro: lvl === 4
+      ? tr(
+          "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und ordne alle 3 gesuchten Instrumente ihrer Position zwischen Links und Rechts zu.",
+          "Headphones work best here. Listen to the multi-track mix and place all 3 target instruments across Left to Right."
+        )
+      : (lvl === 3
+          ? tr(
+              "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und schiebe den Regler unten auf die gehörte Stereo-Position des gesuchten Instruments.",
+              "Headphones work best here. Listen to the multi-track mix and move the slider below to the target instrument’s stereo position."
+            )
+          : tr(
+              "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix, achte auf das gesuchte Instrument und tippe unten seine Position zwischen Links und Rechts.",
+              "Headphones work best here. Listen to the multi-track mix, focus on the target instrument, and tap its position from Left to Right below."
+            )),
+    listen: lvl === 4
+      ? tr(
+          "Hör in den gesamten Mix hinein und achte auf die Positionen der 3 gesuchten Instrumente im Stereobild.",
+          "Listen across the whole mix and notice where the 3 target instruments sit in the stereo field."
+        )
+      : tf(
+          "Hör genau auf „{inst}“ im Mix – kommt es eher von links, aus der Mitte oder von rechts?",
+          "Listen closely for “{inst}” in the mix — does it come from the left, center, or right?",
+          { inst: instName }
+        ),
+    answerPrompt: (lbl) => lvl === 4
+      ? tf(
+          "So verteilen sich die 3 Instrumente: {lbl}. Wähle oben jedes Instrument und tippe seine Zone.",
+          "Here is where the 3 instruments sit: {lbl}. Pick each instrument above and tap its zone.",
+          { lbl }
+        )
+      : (lvl === 3
+          ? tf(
+              "„{inst}“ sitzt bei {lbl} – schiebe den Regler auf diese Position und bestätige. Gleich hörst du es noch einmal solo.",
+              "“{inst}” sits at {lbl} — move the slider there and confirm. Next you’ll hear it solo once.",
+              { inst: instName, lbl }
+            )
+          : tf(
+              "„{inst}“ sitzt {lbl} – tippe unten auf die hervorgehobene Kachel. Gleich hörst du es noch einmal solo.",
+              "“{inst}” sits at {lbl} — tap the highlighted tile below. Next you’ll hear it solo once.",
+              { inst: instName, lbl }
+            ))
+  };
+}
+
 registerExerciseMode("prod-soundstage", {
   generate: () => generateProdSoundstageExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playSoundstageExercise(ex, currentId, listenOnlyCycleToken),
+  syncHeader({ ex }) {
+    return {
+      barsGridClass: "hidden",
+      title: getLocalizedExamModeName(ex.type),
+      badge: `${ex.keyName} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`,
+      prompt: ex.level === 4
+        ? tr("Ordne die 3 Instrumente im Panorama ein:", "Place the 3 instruments in the stereo field:")
+        : (ex.level === 3
+            ? tr("Schiebe den Regler auf die gehörte Position:", "Slide to the position you hear:")
+            : tr("Wo sitzt das gesuchte Instrument im Stereobild?", "Where does the target instrument sit in the stereo field?"))
+    };
+  },
   referenceButtonLabel: () => tr("L / R Test", "L / R Check"),
   tutorialGroup: "soundstage",
+  tutorialMeta: buildSoundstageTutorialMeta,
   tutorialRecipe: SOUNDSTAGE_TUTORIAL_RECIPE,
   refreshLabels(ex) {
     ex.keyName = getSoundstageStyleLabel(ex.styleId);

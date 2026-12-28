@@ -1927,3 +1927,11 @@ function openFretboardView(returnView = "tools") {
   switchView("fretboard");
 }
 
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("fretboard", {
+    order: 200,
+    stop: () => stopFretboardSession(),
+    blocksPwaUpdate: false
+  });
+}
+

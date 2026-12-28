@@ -55,7 +55,8 @@ function hearingComparisonBlocked() {
   return !["home", "space", "path-detail"].includes(state.currentView)
     || state.exam?.active || isDailyRoundActive() || isPracticeMixActive()
     || state.listenOnly?.active || state.isPlaying || state.metronome?.running
-    || _tuner.running || _tuner.starting || _rwState.running
+    || (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting))
+    || (typeof _rwState === "object" && _rwState && _rwState.running)
     || audioEngine.captureSessionActive || audioEngine.isDroneGeneratorRunning()
     || Boolean(audioEngine.activeNoiseSession)
     || isMusicalEncorePlaying() || document.hidden;
@@ -1272,5 +1273,13 @@ function initHearingComparison() {
   window.addEventListener("pagehide", () => {
     clearHearingComparisonMidnightTimer();
     interruptHearingComparison();
+  });
+}
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("hearing-comparison", {
+    order: 10,
+    stop: () => interruptHearingComparison(),
+    isActive: () => isHearingComparisonActive()
   });
 }

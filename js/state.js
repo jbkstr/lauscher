@@ -1121,7 +1121,7 @@ function syncLanguageControls(lang = state?.settings?.language || "de") {
  */
 function refreshKnowledgeDependentViews(loadedLang) {
   if (loadedLang && state.settings.language !== loadedLang) return;
-  renderKnowledgeHub();
+  if (typeof renderKnowledgeHub === "function") renderKnowledgeHub();
   if (state.currentView === "category-help") {
     openCategoryHelpPage(state.activeCategory, { refreshOnly: true });
   } else if (state.currentView === "path-detail" && typeof renderLearningPathDetailView === "function") {
@@ -1193,7 +1193,7 @@ function refreshLanguageDependentUI(lang) {
   refreshSharedSettingsUI();
   renderHomeQuickMixBar();
   state.updateQuickStartLabel();
-  renderKnowledgeHub();
+  if (typeof renderKnowledgeHub === "function") renderKnowledgeHub();
   renderProfileAccountView();
   populateMixCreatorControls({ forceRepopulate: true });
 
@@ -1205,7 +1205,7 @@ function refreshLanguageDependentUI(lang) {
     refreshLearningPathSurfaces();
   } else if (state.currentView === "exam-setup") {
     openExamSetupPage(state.examSetupCategory, { refreshOnly: true });
-  } else if (state.currentView === "exam-result") {
+  } else if (state.currentView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();
   } else if (state.currentView === "circle" && typeof renderCircleOfFifthsView === "function") {
     renderCircleOfFifthsView();
