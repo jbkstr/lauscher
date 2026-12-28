@@ -6982,7 +6982,7 @@ registerColocatedPhrases({
     no: "▶ Spill av",
     el: "▶ Αναπαραγωγή",
     fi: "▶ Soita",
-    pt: "▶ Tocar"
+    pt: "▶ Ouvir"
   },
   "▶ Einsingen starten": {
     fr: "▶ Démarrer l’échauffement",

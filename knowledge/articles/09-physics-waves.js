@@ -2001,7 +2001,7 @@ registerArticle({
         <h3>2. O que acontece biologicamente no seu ouvido?</h3>
         <ul class="article-steps-list">
           <li><strong>Banda crítica (cóclea):</strong> ao longo da membrana basilar do ouvido interno, os sensores de frequência ficam lado a lado. Quando duas notas estão a menos de cerca de 15–20% uma da outra em Hz, excitam ao mesmo tempo as mesmas células ciliadas, e surge a sensação de “aspereza”.</li>
-          <li><strong>A armadilha do grave embolado (limite inferior dos intervalos):</strong> no grave profundo, as frequências ficam muito mais próximas em Hertz! Entre <code>C2</code> (65 Hz) e <code>E2</code> (82 Hz) há só 17 Hz. Por isso, uma 3ª maior normalmente “doce” cai na mesma banda crítica e soa embolada. No registro médio (<code>C4 + E4</code>, 67 Hz de distância), ela floresce com clareza.</li>
+          <li><strong>A armadilha do grave embolado (limite inferior dos intervalos):</strong> no grave profundo, as frequências ficam muito mais próximas em Hertz! Entre <code>C2</code> (65 Hz) e <code>E2</code> (82 Hz) há só 17 Hz. Por isso, uma 3ª maior normalmente “doce” cai na mesma banda crítica e soa embolada. No registro médio (<code>C4 + E4</code>, 67 Hz de distância), ela floresce com clareza.</li>
           <li><strong>Choque de harmônicos (efeito Helmholtz):</strong> toda nota natural traz harmônicos mais fracos. Em <code>C4 + B4</code> (7ª maior), o segundo harmônico de C4 é <code>C5</code>, que fricciona a apenas um semitom acima de <code>B4</code>!</li>
         </ul>
 

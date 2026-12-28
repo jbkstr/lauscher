@@ -3169,7 +3169,7 @@ registerColocatedTables({
     "aug": {
       en: { symbol: "aug", label: "Augmented Triad (1–3–♯5)", short: "Augmented" },
       fr: { symbol: "aug", label: "Triade augmentée (1–3–♯5)", short: "Augmenté" },
-      es: { symbol: "aug", label: "Tríada aumentada (1–3–♯5)", short: "Aumentado" },
+      es: { symbol: "aug", label: "Tríada aumentada (1–3–♯5)", short: "Aument." },
       it: { symbol: "aug", label: "Triade aumentata (1–3–♯5)", short: "Aumentato" },
       nl: {"symbol":"dim","label":"Verminderde drieklank (1–♭3–♭5)","short":"Verminderd"},
       da: { symbol: "aug", label: "Forstørret treklang (1–3–♯5)", short: "Forstørret" },
@@ -3182,7 +3182,7 @@ registerColocatedTables({
       sv: { symbol: "aug", label: "Överstigande treklang (1–3–♯5)", short: "Överstigande" },
       el: { symbol: "aug", label: "Αυξημένη τρίφωνη (1–3–♯5)", short: "Αυξημένη" },
       fi: { symbol: "aug", label: "Ylinouseva kolmisointu (1–3–♯5)", short: "Ylinous." },
-      pt: { symbol: "aug", label: "Tríade aumentada (1–3–♯5)", short: "Aumentado" }
+      pt: { symbol: "aug", label: "Tríade aumentada (1–3–♯5)", short: "Aument." }
     },
     "sus4": {
       en: { symbol: "sus4", label: "Suspended 4th (1–4–5)", short: "Sus 4" },
@@ -3236,7 +3236,7 @@ registerColocatedTables({
       sv: { symbol: "m7", label: "Mollseptimackord (1–♭3–5–♭7)", short: "Moll 7" },
       el: { symbol: "m7", label: "Ελάσσονα με εβδόμη (1–♭3–5–♭7)", short: "m7" },
       fi: { symbol: "m7", label: "Molliseptimisointu (1–♭3–5–♭7)", short: "Molli 7" },
-      pt: { symbol: "m7", label: "Menor com sétima (1–♭3–5–♭7)", short: "Menor com 7ª" }
+      pt: { symbol: "m7", label: "Menor com sétima (1–♭3–5–♭7)", short: "Menor 7" }
     },
     "sus2": {
       en: { symbol: "sus2", label: "Suspended 2nd (1–2–5)", short: "Sus 2" },
@@ -3308,7 +3308,7 @@ registerColocatedTables({
       sv: { symbol: "m(maj7)", label: "Moll med stor septima (1–♭3–5–7)", short: "Moll-maj7" },
       el: { symbol: "m(maj7)", label: "Ελάσσονα με μεγάλη εβδόμη (1–♭3–5–7)", short: "m(maj7)" },
       fi: { symbol: "m(maj7)", label: "Molli ja suuri septimi (1–♭3–5–7)", short: "Molli M7" },
-      pt: { symbol: "m(maj7)", label: "Menor com sétima maior (1–♭3–5–7)", short: "Menor 7M" }
+      pt: { symbol: "m(maj7)", label: "Menor com sétima maior (1–♭3–5–7)", short: "Men. 7M" }
     },
     "maj9": {
       en: { symbol: "maj9", label: "Major 9th (1–3–5–7–9)", short: "Major 9" },
@@ -3418,7 +3418,7 @@ registerColocatedTables({
       sv: { symbol: "Bas: 1", label: "Grundläge (bas: grundton)", short: "Grundläge" },
       el: { symbol: "Μπάσο: 1", label: "Ευθεία κατάσταση (μπάσο: θεμέλιος)", short: "Ευθεία κατάσταση" },
       fi: { symbol: "Basso: 1", label: "Perusmuoto (basso: pohjasävel)", short: "Perusmuoto" },
-      pt: { symbol: "Baixo: 1", label: "Estado fundamental (baixo: fundamental)", short: "Estado fundamental" }
+      pt: { symbol: "Baixo: 1", label: "Estado fundamental (baixo: fundamental)", short: "Estado fund." }
     },
     "inv1": {
       en: { symbol: "Bass: 3", label: "1st Inversion (Bass: 3rd)", short: "1st Inversion" },
@@ -3802,7 +3802,7 @@ registerColocatedTables({
       sv: { short: "6/8 gungande", label: "6/8-takt (sammansatt 2×3)" },
       el: { short: "6/8 με λίκνισμα", label: "Μέτρο 6/8 (σύνθετο 2×3)" },
       fi: { short: "6/8 Keinuva", label: "6/8-tahti (yhdistetty 2×3)" },
-      pt: { short: "6/8 balançado", label: "Compasso 6/8 (composto, 2×3)" }
+      pt: { short: "6/8 balanço", label: "Compasso 6/8 (composto, 2×3)" }
     },
     "5/4": {
       en: { short: "Odd 3 + 2", label: "5/4 Time (Odd Meter 3+2)" },
@@ -3948,7 +3948,7 @@ registerColocatedTables({
       sv: { symbol: "♪♬", short: "8-del + två 16-delar", label: "Åttondel + två sextondelar" },
       el: { symbol: "♪♬", short: "Όγδοο + δύο 16α", label: "Όγδοο + δύο δέκατα έκτα" },
       fi: { symbol: "♪♬", short: "8 + 16 + 16", label: "Kahdeksasosa + kaksi kuudestoistaosaa" },
-      pt: { symbol: "♪♬", short: "Colch. + 2 semic.", label: "Colcheia + duas semicolcheias" }
+      pt: { symbol: "♪♬", short: "Colch. + 2", label: "Colcheia + duas semicolcheias" }
     },
     "sixteenths8": {
       en: { symbol: "♬♪", short: "Two 16s + 8th", label: "Two 16ths + Eighth" },
@@ -3966,7 +3966,7 @@ registerColocatedTables({
       sv: { symbol: "♬♪", short: "Två 16-delar + 8-del", label: "Två sextondelar + åttondel" },
       el: { symbol: "♬♪", short: "Δύο 16α + όγδοο", label: "Δύο δέκατα έκτα + όγδοο" },
       fi: { symbol: "♬♪", short: "16 + 16 + 8", label: "Kaksi kuudestoistaosaa + kahdeksasosa" },
-      pt: { symbol: "♬♪", short: "2 semic. + colch.", label: "Duas semicolcheias + colcheia" }
+      pt: { symbol: "♬♪", short: "2 + colch.", label: "Duas semicolcheias + colcheia" }
     },
     "sixteenth4": {
       en: { symbol: "♬", short: "4× 16ths", label: "Four 16th Notes" },
@@ -3984,7 +3984,7 @@ registerColocatedTables({
       sv: { symbol: "♬", short: "4× 16-delar", label: "Fyra sextondelar" },
       el: { symbol: "♬", short: "4× 16α", label: "Τέσσερα δέκατα έκτα" },
       fi: { symbol: "♬", short: "4× 16-osa", label: "Neljä kuudestoistaosaa" },
-      pt: { symbol: "♬", short: "4 semicolcheias", label: "Quatro semicolcheias" }
+      pt: { symbol: "♬", short: "4 semic.", label: "Quatro semicolcheias" }
     },
     "dotEighth16": {
       en: { symbol: "♩.♬", short: "Long–Short", label: "Dotted Eighth + 16th" },
@@ -4038,7 +4038,7 @@ registerColocatedTables({
       sv: { symbol: "Synk.", short: "16-delssynkop", label: "Sextondelspaus + sextondelssynkop" },
       el: { symbol: "Συγκ.", short: "Συγκοπή 16ων", label: "Παύση 16ου + συγκοπή 16ων" },
       fi: { symbol: "Synk.", short: "16-synkooppi", label: "Kuudestoistaosatauko + kuudestoistaosasynkooppi" },
-      pt: { symbol: "Sínc.", short: "Sínc. de semic.", label: "Pausa de semicolcheia + síncope de semicolcheias" }
+      pt: { symbol: "Sínc.", short: "Síncope", label: "Pausa de semicolcheia + síncope de semicolcheias" }
     }
   },
   rhythmTapLevels: {
@@ -4508,7 +4508,7 @@ registerColocatedTables({
       sv: { symbol: "800 Hz", roman: "800 Hz", short: "Kärnmellan", label: "800 Hz – Nasalt mellanregister och trä" },
       el: { symbol: "800 Hz", roman: "800 Hz", short: "Κεντρικές μεσαίες", label: "800 Hz – Ένρινες μεσαίες και ξύλο" },
       fi: { symbol: "800 Hz", roman: "800 Hz", short: "Keskialue", label: "800 Hz – nasaalit keskiäänet ja puumaisuus" },
-      pt: { symbol: "800 Hz", roman: "800 Hz", short: "Médios centrais", label: "800 Hz – Médios nasais e madeira" }
+      pt: { symbol: "800 Hz", roman: "800 Hz", short: "Méd. centrais", label: "800 Hz – Médios nasais e madeira" }
     },
     "1000": {
       en: { symbol: "1 kHz", roman: "1 kHz", short: "Core", label: "1 kHz – Center Midrange" },
@@ -4728,7 +4728,7 @@ registerColocatedTables({
       sv: { roman: "Dorisk", short: "Moll med ♮6", label: "Dorisk (1 2 ♭3 4 5 6 ♭7)" },
       el: { roman: "Δώριος", short: "Ελάσσονα με ♮6", label: "Δώριος (1 2 ♭3 4 5 6 ♭7)" },
       fi: { roman: "Doorinen", short: "Molli (♮6)", label: "Doorinen (1 2 ♭3 4 5 6 ♭7)" },
-      pt: { roman: "Dórico", short: "Menor com ♮6", label: "Dórico (1 2 ♭3 4 5 6 ♭7)" }
+      pt: { roman: "Dórico", short: "Menor c/ ♮6", label: "Dórico (1 2 ♭3 4 5 6 ♭7)" }
     },
     "phrygian": {
       en: { roman: "Phrygian", short: "Minor w/ ♭2", label: "Phrygian (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
@@ -4746,7 +4746,7 @@ registerColocatedTables({
       sv: { roman: "Frygisk", short: "Moll med ♭2", label: "Frygisk (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
       el: { roman: "Φρύγιος", short: "Ελάσσονα με ♭2", label: "Φρύγιος (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
       fi: { roman: "Fryyginen", short: "Molli (♭2)", label: "Fryyginen (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
-      pt: { roman: "Frígio", short: "Menor com ♭2", label: "Frígio (1 ♭2 ♭3 4 5 ♭6 ♭7)" }
+      pt: { roman: "Frígio", short: "Menor c/ ♭2", label: "Frígio (1 ♭2 ♭3 4 5 ♭6 ♭7)" }
     },
     "lydian": {
       en: { roman: "Lydian", short: "Major w/ ♯4", label: "Lydian (1 2 3 ♯4 5 6 7)" },
@@ -4764,7 +4764,7 @@ registerColocatedTables({
       sv: { roman: "Lydisk", short: "Dur med ♯4", label: "Lydisk (1 2 3 ♯4 5 6 7)" },
       el: { roman: "Λύδιος", short: "Μείζονα με ♯4", label: "Λύδιος (1 2 3 ♯4 5 6 7)" },
       fi: { roman: "Lyydinen", short: "Duuri (♯4)", label: "Lyydinen (1 2 3 ♯4 5 6 7)" },
-      pt: { roman: "Lídio", short: "Maior com ♯4", label: "Lídio (1 2 3 ♯4 5 6 7)" }
+      pt: { roman: "Lídio", short: "Maior c/ ♯4", label: "Lídio (1 2 3 ♯4 5 6 7)" }
     },
     "mixolydian": {
       en: { roman: "Mixolydian", short: "Major w/ ♭7", label: "Mixolydian (1 2 3 4 5 6 ♭7)" },
@@ -4782,7 +4782,7 @@ registerColocatedTables({
       sv: { roman: "Mixolydisk", short: "Dur med ♭7", label: "Mixolydisk (1 2 3 4 5 6 ♭7)" },
       el: { roman: "Μιξολύδιος", short: "Μείζονα με ♭7", label: "Μιξολύδιος (1 2 3 4 5 6 ♭7)" },
       fi: { roman: "Miksolyydinen", short: "Duuri (♭7)", label: "Miksolyydinen (1 2 3 4 5 6 ♭7)" },
-      pt: { roman: "Mixolídio", short: "Maior com ♭7", label: "Mixolídio (1 2 3 4 5 6 ♭7)" }
+      pt: { roman: "Mixolídio", short: "Maior c/ ♭7", label: "Mixolídio (1 2 3 4 5 6 ♭7)" }
     },
     "aeolian": {
       en: { roman: "Aeolian", short: "Natural Minor (♭6, ♭7)", label: "Aeolian (1 2 ♭3 4 5 ♭6 ♭7)" },
@@ -4818,7 +4818,7 @@ registerColocatedTables({
       sv: { roman: "Lokrisk", short: "Moll med ♭2 och ♭5", label: "Lokrisk (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
       el: { roman: "Λόκριος", short: "Ελάσσονα με ♭2 και ♭5", label: "Λόκριος (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
       fi: { roman: "Lokrinen", short: "Molli (♭2, ♭5)", label: "Lokrinen (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
-      pt: { roman: "Lócrio", short: "Menor com ♭2 e ♭5", label: "Lócrio (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" }
+      pt: { roman: "Lócrio", short: "Menor c/ ♭2, ♭5", label: "Lócrio (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" }
     },
     "harm_minor": {
       en: { roman: "Harm. Minor", short: "Minor w/ ♯7", label: "Harmonic Minor (♭6 & leading 7)" },
@@ -4836,7 +4836,7 @@ registerColocatedTables({
       sv: { roman: "Harm. moll", short: "Moll med ♯7", label: "Harmonisk moll (♭6 och ledton 7)" },
       el: { roman: "Αρμ. ελάσσονα", short: "Ελάσσονα με ♮7", label: "Αρμονική ελάσσονα (♭6 και προσαγωγέας 7)" },
       fi: { roman: "Harm. molli", short: "Molli (♯7)", label: "Harmoninen molli (♭6 ja johtosävel 7)" },
-      pt: { roman: "Menor harm.", short: "Menor com ♮7", label: "Menor harmônica (♭6 e sensível 7)" }
+      pt: { roman: "Menor harm.", short: "Menor c/ ♮7", label: "Menor harmônica (♭6 e sensível 7)" }
     }
   },
   modeLevelLabels: {

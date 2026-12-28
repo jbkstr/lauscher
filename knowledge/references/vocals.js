@@ -2039,7 +2039,7 @@ registerRenderers("vocals", {
           <strong>3. O ressonador (trato vocal &amp; formantes)</strong> A garganta, a boca e a cavidade nasal filtram esse zumbido. A posição da língua, da mandíbula, dos lábios e do palato mole desloca picos de ressonância chamados <em>formantes</em> e transforma um “U” quente em um “I” brilhante.
         </div>
         <div class="physics-fact-item">
-          <strong>4. O formante do cantor ( 3.000 Hz)</strong> Ao alargar a parte baixa da faringe, vozes líricas treinadas concentram energia em torno de 2,8–3,2 kHz, bem onde o espectro da orquestra enfraquece. Assim, uma única voz de ópera, sem microfone, atravessa com clareza 80 instrumentos!
+          <strong>4. O formante do cantor ( 3.000 Hz)</strong> Ao alargar a parte baixa da faringe, vozes líricas treinadas concentram energia em torno de 2,8–3,2 kHz, bem onde o espectro da orquestra enfraquece. Assim, uma única voz de ópera, sem microfone, atravessa com clareza 80 instrumentos!
         </div>
       </div>
 
@@ -2121,7 +2121,7 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Afinação pura</span>
       </div>
       <h4>Por que um coro a cappella pode soar mais puro que um piano</h4>
-      <p>O piano é afinado no <strong>temperamento igual de 12 notas</strong>: suas terças maiores ficam cerca de 14 cents altas (quase um sétimo de semitom), para que as doze tonalidades funcionem. Quem canta não está preso a trastes ou martelos fixos.</p>
+      <p>O piano é afinado no <strong>temperamento igual de 12 notas</strong>: suas terças maiores ficam cerca de 14 cents altas (quase um sétimo de semitom), para que as doze tonalidades funcionem. Quem canta não está preso a trastes ou martelos fixos.</p>
       <p>Sem acompanhamento, bons coros se ajustam por instinto às <strong>proporções da afinação pura</strong> (oitava 2:1, quinta 3:2, terça maior 5:4). Assim que a terça maior se encaixa sem batimentos, os harmônicos em comum se reforçam, e o acorde inteiro de repente soa mais cheio e brilhante (o “ring” do barbershop).</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Montar voz por voz (baixo → soprano)</button>

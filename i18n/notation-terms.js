@@ -3797,7 +3797,7 @@ const NOTATION_TERMS_I18N = {
       sv: "Repristecken (taktstreck med två punkter |: … :|): vid :| går du tillbaka till |: (eller till början om det saknas).",
       el: "Σημεία επανάληψης (διαστολή με δύο τελείες |: … :|): όταν φτάσεις στο :|, γύρισε στο |: που άνοιξε (ή στην αρχή, αν δεν υπάρχει).",
       fi: "Kertausmerkit (tahtiviiva ja kaksi pistettä |: … :|): kun tulet merkkiin :|, palaa alkumerkkiin |: (tai aivan alkuun, jos sitä ei ole).",
-      pt: "Ritornelo (barra dupla com dois pontos |: … :|): ao chegar em :|, volte ao |: de abertura (ou ao início da peça, se não houver nenhum)."
+      pt: "Ritornelo (barra dupla com dois pontos |:\u00a0…\u00a0:|): ao chegar em :|, volte ao |: de abertura (ou ao início da peça, se não houver nenhum)."
     },
     tip: {
       de: "Die Punkte zeigen immer in Richtung des zu wiederholenden Abschnitts!",

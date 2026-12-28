@@ -2501,7 +2501,7 @@ registerRenderers("keys", {
           <p><strong>Ordem das tonalidades:</strong> <em>Fá, Si♭, Mi♭, Lá♭, Ré♭, Sol♭</em>.<br><strong>Ordem dos bemóis:</strong> <code>Si♭ – Mi♭ – Lá♭ – Ré♭ – Sol♭ – Dó♭</code> (“<em>Siri mistura laranja, recheio, sorvete, doce…</em>”). Atalho: o <strong>penúltimo bemol</strong> é o nome da tônica maior!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonia:</strong> empilhar 12 quintas puras de 3:2 passa de 7 oitavas em  23,5 cents (a <em>coma pitagórica</em>). O <strong>temperamento igual de 12 notas</strong> distribui essa sobra por igual entre os 12 passos, para que <code>Fá♯ maior</code> (6♯) e <code>Sol♭ maior</code> (6♭) se encontrem exatamente nas mesmas teclas do piano.</p>
+      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonia:</strong> empilhar 12 quintas puras de 3:2 passa de 7 oitavas em  23,5 cents (a <em>coma pitagórica</em>). O <strong>temperamento igual de 12 notas</strong> distribui essa sobra por igual entre os 12 passos, para que <code>Fá♯ maior</code> (6♯) e <code>Sol♭ maior</code> (6♭) se encontrem exatamente nas mesmas teclas do piano.</p>
     </article>
 
     <div class="section-heading-row">
@@ -2545,7 +2545,7 @@ registerRenderers("keys", {
       </p>
       <ul class="k-physics-list">
         <li><strong>Menor natural (eólio):</strong> usa exatamente a armadura da relativa maior (<code>Lá–Si–Dó–Ré–Mi–Fá–Sol–Lá</code>). Folk, natural, terrosa.</li>
-        <li><strong>Menor harmônica:</strong> eleva o 7º grau (<code>Sol → Sol♯</code>), e o acorde V vira uma <strong>dominante maior (E7)</strong> cheia de impulso. Deixa um salto exótico de 3 semitons entre <code>Fá</code> e <code>Sol♯</code>.</li>
+        <li><strong>Menor harmônica:</strong> eleva o 7º grau (<code>Sol → Sol♯</code>), e o acorde V vira uma <strong>dominante maior (E7)</strong> cheia de impulso. Deixa um salto exótico de 3 semitons entre <code>Fá</code> e <code>Sol♯</code>.</li>
         <li><strong>Menor melódica:</strong> suaviza esse salto para linhas fluidas de voz e baixo, elevando também o 6º grau na subida (<code>Fá → Fá♯, Sol → Sol♯</code>). Na descida, a música clássica costuma voltar à menor natural; o jazz toca a escala elevada nos dois sentidos.</li>
       </ul>
       <div class="k-btn-row">
@@ -2563,7 +2563,7 @@ registerRenderers("keys", {
       <h4>Como as tonalidades se relacionam &amp; passam suavemente de uma a outra</h4>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
-          <strong>Relativas menor / maior (a 3 semitons de distância)</strong> Têm exatamente as mesmas notas e a mesma armadura: <code>Dó maior ↔ Lá menor</code>, <code>Sol maior ↔ Mi menor</code>. Mudar o centro soa natural e sem esforço.
+          <strong>Relativas menor / maior (a 3 semitons de distância)</strong> Têm exatamente as mesmas notas e a mesma armadura: <code>Dó maior ↔ Lá menor</code>, <code>Sol maior ↔ Mi menor</code>. Mudar o centro soa natural e sem esforço.
         </div>
         <div class="physics-fact-item">
           <strong>Homônimas maior / menor (mesma tônica)</strong> Mantêm a mesma tônica e trocam a cor entre maior e menor: <code>Dó maior ↔ Dó menor</code> (3 bemóis de diferença!). Trazem mudanças de clima dramáticas, como a clara “terça de Picardia”.

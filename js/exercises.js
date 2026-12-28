@@ -872,7 +872,7 @@ function maybeShowModesRootHint(badgeEl, flagKey = "modesRootHintSeen") {
     sv: "Grundtonen kan väljas",
     el: "Πάτησε για επιλογή θεμέλιου",
     fi: flagKey === "chordRootHintSeen" ? "Valitse pohjasävel napauttamalla" : "Valitse perussävel napauttamalla",
-    pt: "Toque para escolher a tônica"
+    pt: flagKey === "chordRootHintSeen" ? "Toque para escolher a fundamental" : "Toque para escolher a tônica"
   });
   bubble.addEventListener("click", (e) => {
     e.stopPropagation();

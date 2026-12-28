@@ -1313,7 +1313,7 @@ registerArticle({
 
         <h3>O problema: doze quintas não fecham a conta</h3>
         <p>
-          Empilhe doze quintas puras (Dó – Sol – Ré – Lá – Mi – …) e você volta ao Dó, sete oitavas acima. Em teoria. Na realidade, a torre de quintas fica um pouquinho alta demais: (3/2)¹² dá cerca de 129,75, mas sete oitavas são exatamente 2⁷ = 128. Essa diferença de cerca de 23,5 cents, quase um quarto de semitom, chama-se <strong>coma pitagórica</strong>.
+          Empilhe doze quintas puras (Dó – Sol – Ré – Lá – Mi – …) e você volta ao Dó, sete oitavas acima. Em teoria. Na realidade, a torre de quintas fica um pouquinho alta demais: (3/2)¹² dá cerca de 129,75, mas sete oitavas são exatamente 2⁷ = 128. Essa diferença de cerca de 23,5 cents, quase um quarto de semitom, chama-se <strong>coma pitagórica</strong>.
         </p>
         <div class="article-highlight-box">
           <h4>Teste de escuta: a coma</h4>
@@ -1325,10 +1325,10 @@ registerArticle({
         </div>
 
         <h3>A solução: todos os semitons do mesmo tamanho</h3>
-        <p>O <strong>temperamento igual</strong> divide a coma por igual entre as doze quintas. Cada semitom tem exatamente o mesmo tamanho (100 cents). As consequências:</p>
+        <p>O <strong>temperamento igual</strong> divide a coma por igual entre as doze quintas. Cada semitom tem exatamente o mesmo tamanho (100 cents). As consequências:</p>
         <ul class="article-steps-list">
-          <li><strong>Quintas:</strong> quase 2 cents menores, praticamente puras. No máximo, ouve-se um batimento lento.</li>
-          <li><strong>Terças maiores:</strong> cerca de 14 cents maiores que as puras. Com atenção, você percebe um cintilar rápido no som.</li>
+          <li><strong>Quintas:</strong> quase 2 cents menores, praticamente puras. No máximo, ouve-se um batimento lento.</li>
+          <li><strong>Terças maiores:</strong> cerca de 14 cents maiores que as puras. Com atenção, você percebe um cintilar rápido no som.</li>
           <li><strong>Em troca:</strong> todas as tonalidades soam igualmente boas, e modular ou transpor não tem limites.</li>
         </ul>
         <div class="article-highlight-box">
@@ -1363,9 +1363,9 @@ registerArticle({
         <h3>O que o afinador tem a ver com isso</h3>
         <ul class="article-steps-list">
           <li><strong>Igual:</strong> o ajuste padrão. Cada corda é afinada na altura do temperamento igual.</li>
-          <li><strong>Sweetened (violão e guitarra, em “Afinação”):</strong> os trastes seguem o temperamento igual, mas, ao pressionar, a tensão da corda e a força do dedo puxam muitas notas um pouco para cima. Por isso, a afinação sweetened abaixa a maioria das cordas em 0,5 a pouco mais de 2 cents, com a corda Si como referência. Acordes abertos nas primeiras casas soam mais redondos.</li>
-          <li><strong>Railsback (piano, em “Alongamento”):</strong> as cordas do piano são rígidas, e por isso seus harmônicos ficam um pouco altos. Quem afina pianos estica então as oitavas: graves mais baixos, agudos mais altos, com até 30 cents nos extremos. A curva leva o nome do físico O. L. Railsback.</li>
-          <li><strong>Diapasão:</strong> 440 Hz para o Lá é o padrão internacional. Muitas orquestras afinam um pouco mais alto, em 442 ou 443 Hz; grupos barrocos, muitas vezes mais baixo, em 415 Hz. No afinador, você ajusta o valor no controle do Lá.</li>
+          <li><strong>Sweetened (violão e guitarra, em “Afinação”):</strong> os trastes seguem o temperamento igual, mas, ao pressionar, a tensão da corda e a força do dedo puxam muitas notas um pouco para cima. Por isso, a afinação sweetened abaixa a maioria das cordas em 0,5 a pouco mais de 2 cents, com a corda Si como referência. Acordes abertos nas primeiras casas soam mais redondos.</li>
+          <li><strong>Railsback (piano, em “Alongamento”):</strong> as cordas do piano são rígidas, e por isso seus harmônicos ficam um pouco altos. Quem afina pianos estica então as oitavas: graves mais baixos, agudos mais altos, com até 30 cents nos extremos. A curva leva o nome do físico O. L. Railsback.</li>
+          <li><strong>Diapasão:</strong> 440 Hz para o Lá é o padrão internacional. Muitas orquestras afinam um pouco mais alto, em 442 ou 443 Hz; grupos barrocos, muitas vezes mais baixo, em 415 Hz. No afinador, você ajusta o valor no controle do Lá.</li>
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Abrir o afinador →</button>

@@ -942,7 +942,7 @@ registerColocatedPhrases({
     no: "Hvilken taktart?",
     el: "Ποιο μέτρο;",
     fi: "Mikä tahtilaji?",
-    pt: "Qual fórmula de compasso?"
+    pt: "Qual compasso?"
   },
   "Kirchentonarten und Chromatik": {
     fr: "Modes et gamme chromatique",
@@ -27309,7 +27309,7 @@ registerColocatedPhrases({
     no: "Sett faste fortegn for tonearten, lytt til kadensen og noter 4 takter.",
     el: "Ρύθμισε τον οπλισμό, άκου την πτώση και γράψε 4 μέτρα.",
     fi: "Aseta etumerkintä, kuuntele kadenssi ja kirjoita 4 tahtia.",
-    pt: "Ajuste a armadura, ouça a cadência e escreva 4 compassos."
+    pt: "Ajuste a armadura, ouça a cadência, escreva 4 compassos."
   },
   "Generalvorzeichen einstellen": {
     fr: "Régler l’armure",

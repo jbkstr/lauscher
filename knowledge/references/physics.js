@@ -3721,7 +3721,7 @@ registerRenderers("physics", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">2. O espectro de frequências</span>
-        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>Impressão digital do som: o que há dentro de uma nota?</h4>
       <p>
@@ -3763,15 +3763,15 @@ registerRenderers("physics", {
           <span>Bumbo, linhas de baixo, fundação grave. Ondas longas que você muitas vezes sente no peito antes de analisar.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Médios &amp; calor (250 Hz – 2 kHz)</strong>
+          <strong>Médios &amp; calor (250 Hz – 2 kHz)</strong>
           <span>Vozes, corpo do piano, acordes de violão. Esta zona dá plenitude; em excesso, o som fica “de caixa”.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Presença &amp; mordida (2 – 6 kHz)</strong>
+          <strong>Presença &amp; mordida (2 – 6 kHz)</strong>
           <span>Consoantes (“T”, “K”), cliques de palheta, estalo da caixa. O ouvido humano é especialmente sensível bem aqui.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Ar &amp; brilho (6 – 20 kHz)</strong>
+          <strong>Ar &amp; brilho (6 – 20 kHz)</strong>
           <span>Chiado dos pratos, respiração na voz, brilho fino até o limite da audição humana.</span>
         </div>
       </div>
@@ -3855,14 +3855,14 @@ registerRenderers("physics", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">6. Afinação &amp; o compromisso do piano</span>
-        <span class="k-ratio-chip">sobra de +23,5 cents</span>
+        <span class="k-ratio-chip">sobra de +23,5 cents</span>
       </div>
       <h4>Por que nenhum piano do mundo é “totalmente puro”</h4>
       <p>
-        Uma curiosidade da matemática: empilhe 12 quintas puras (3:2), e você passa de 7 oitavas puras em cerca de <strong>23,5 cents</strong>! Afine um piano estritamente puro para Dó maior, e tonalidades distantes, como Fá♯ maior, soam dolorosamente desafinadas.
+        Uma curiosidade da matemática: empilhe 12 quintas puras (3:2), e você passa de 7 oitavas puras em cerca de <strong>23,5 cents</strong>! Afine um piano estritamente puro para Dó maior, e tonalidades distantes, como Fá♯ maior, soam dolorosamente desafinadas.
       </p>
       <p>
-        A solução engenhosa da música moderna é o <strong>temperamento igual</strong>: a oitava é dividida em 12 passos exatamente iguais. Agora toda música funciona em qualquer tonalidade, mas a 3ª maior do piano (Dó–Mi) fica <strong>14 cents mais alta</strong> que a pura. Compare a afinação pura teórica com samples reais de piano de estúdio:
+        A solução engenhosa da música moderna é o <strong>temperamento igual</strong>: a oitava é dividida em 12 passos exatamente iguais. Agora toda música funciona em qualquer tonalidade, mas a 3ª maior do piano (Dó–Mi) fica <strong>14 cents mais alta</strong> que a pura. Compare a afinação pura teórica com samples reais de piano de estúdio:
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
@@ -3872,7 +3872,7 @@ registerRenderers("physics", {
           <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Tríade pura de Dó maior</button>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>Piano / temperamento igual (+14 ct)</h5>
+          <h5>Piano / temperamento igual (+14 ct)</h5>
           <p>Samples reais de piano de estúdio: ondulação suave, mas tocável nas 12 tonalidades:</p>
           <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ 3ª do piano (sample C4 + E4)</button>
           <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Dó maior no piano (sample)</button>

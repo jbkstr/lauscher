@@ -342,12 +342,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
         <li><strong>Bater o ritmo:</strong> o Lauscher conta e toca o padrão, e você o repete batendo na <strong>área</strong> (ou na <code>barra de espaço</code>). <strong>Clique: ligado/desligado</strong> e <strong>Ouvir o padrão</strong> ajudam; no nível 4 (<em>às cegas</em>), o clique some durante a sua vez.</li>
         <li><strong>Ritmo: bater pela partitura:</strong> aqui não há exemplo sonoro. Leia o ritmo direto da pauta e bata com o metrônomo depois de 1 compasso de contagem (nível 4: <em>sem metrônomo</em>).</li>
         <li><strong>Linha do tempo:</strong> depois de bater, você vê em cada batida se ela foi <code>exata</code>, <code>próxima</code>, <code>perdida</code> ou <code>a mais</code>.</li>
-        <li><strong>Groove, acentos &amp; microtempo:</strong> o nível 1 reconhece <em>estilos de groove</em> (marcha, backbeat, síncope, swing, 3 contra 2), o nível 2 localiza o <em>acento do cowbell no contratempo</em> (<code>1</code>–<code>4e</code>), o nível 3 treina <em>microtempo (±55 ms)</em> e o nível 4 <em>microtempo profissional (±28 ms)</em> (adiantado, no tempo ou atrasado / laid back).</li>
+        <li><strong>Groove, acentos &amp; microtempo:</strong> o nível 1 reconhece <em>estilos de groove</em> (marcha, backbeat, síncope, swing, 3 contra 2), o nível 2 localiza o <em>acento do cowbell no contratempo</em> (<code>1</code>–<code>4e</code>), o nível 3 treina <em>microtempo (±55 ms)</em> e o nível 4 <em>microtempo profissional (±28 ms)</em> (adiantado, no tempo ou atrasado / laid back).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Dicas de prática &amp; prova de categoria</h4>
-        <p>Comece <strong>Bater o ritmo</strong> com o <strong>clique ligado</strong>, em torno de 80–95 BPM, e ative <strong>Avançar automaticamente</strong> embaixo, à esquerda, se quiser. Quando seu pulso interno estiver firme, experimente o modo <strong>às cegas</strong>, <strong>bater pela partitura sem metrônomo</strong>, <strong>Só ouvir</strong> ou a <strong>prova de categoria</strong>.</p>
+        <p>Comece <strong>Bater o ritmo</strong> com o <strong>clique ligado</strong>, em torno de 80–95 BPM, e ative <strong>Avançar automaticamente</strong> embaixo, à esquerda, se quiser. Quando seu pulso interno estiver firme, experimente o modo <strong>às cegas</strong>, <strong>bater pela partitura sem metrônomo</strong>, <strong>Só ouvir</strong> ou a <strong>prova de categoria</strong>.</p>
       </div>
     `
   })

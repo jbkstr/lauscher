@@ -2600,18 +2600,18 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Culturas, afinação &amp; microtonalidade</span>
         <h2>A grade de 12 notas é uma invenção, não uma lei da natureza</h2>
         <p class="article-lead">
-          Para quem cresce com piano, violão e pop ocidental, 12 semitons fixos por oitava parecem a arquitetura natural de toda música. Mas, olhando para o mundo, o quadro é muito mais rico: há tradições que dividem a oitava em 22 ou 53 passos sutis, curvam notas pelas frestas entre as teclas do piano, afinam instrumentos em pares com batimentos propositais ou desenvolvem dramas de uma hora sem nenhuma progressão de acordes ocidental.
+          Para quem cresce com piano, violão e pop ocidental, 12 semitons fixos por oitava parecem a arquitetura natural de toda música. Mas, olhando para o mundo, o quadro é muito mais rico: há tradições que dividem a oitava em 22 ou 53 passos sutis, curvam notas pelas frestas entre as teclas do piano, afinam instrumentos em pares com batimentos propositais ou desenvolvem dramas de uma hora sem nenhuma progressão de acordes ocidental.
         </p>
 
         <h3>1. O acordo ocidental: por que “desafinamos” um pouco o piano</h3>
         <p>
-          Na física pura, os intervalos mais puros vibram em proporções simples de números inteiros (<em>afinação pura</em>): a quinta pura em <code>3:2</code> ( 701,96 cents) e a terça maior pura em <code>5:4</code> (386,31 cents). Mas, empilhando doze quintas puras, não se chega exatamente sete oitavas acima: passa-se do ponto em cerca de <strong>23,5 cents</strong> (a <em>coma pitagórica</em>). Em um instrumento de teclas fixas, afinar uma tonalidade em proporções puras faz tonalidades distantes soarem dolorosamente desafinadas.
+          Na física pura, os intervalos mais puros vibram em proporções simples de números inteiros (<em>afinação pura</em>): a quinta pura em <code>3:2</code> ( 701,96 cents) e a terça maior pura em <code>5:4</code> (386,31 cents). Mas, empilhando doze quintas puras, não se chega exatamente sete oitavas acima: passa-se do ponto em cerca de <strong>23,5 cents</strong> (a <em>coma pitagórica</em>). Em um instrumento de teclas fixas, afinar uma tonalidade em proporções puras faz tonalidades distantes soarem dolorosamente desafinadas.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>A escolha do Ocidente (séc. XIX → hoje)</h5>
-            <p>Depois de séculos de afinações desiguais <em>bem temperadas</em> (como em Bach, onde cada tonalidade tinha personalidade própria), o Ocidente padronizou o <strong>temperamento igual de 12 notas (12-TET)</strong>: cada semitom tem matematicamente <code>100 cents</code>. O ouvido paga um preço acústico sutil (toda terça maior fica cerca de <strong>+14 cents</strong> alta, e toda quinta, <strong>−2 cents</strong> estreita) em troca de modulação ilimitada pelas 12 tonalidades e de uma harmonia a várias vozes grandiosa (arquitetura <em>vertical</em>).</p>
+            <p>Depois de séculos de afinações desiguais <em>bem temperadas</em> (como em Bach, onde cada tonalidade tinha personalidade própria), o Ocidente padronizou o <strong>temperamento igual de 12 notas (12-TET)</strong>: cada semitom tem matematicamente <code>100 cents</code>. O ouvido paga um preço acústico sutil (toda terça maior fica cerca de <strong>+14 cents</strong> alta, e toda quinta, <strong>−2 cents</strong> estreita) em troca de modulação ilimitada pelas 12 tonalidades e de uma harmonia a várias vozes grandiosa (arquitetura <em>vertical</em>).</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>O caminho de muitas tradições do mundo</h5>
@@ -2630,18 +2630,18 @@ registerArticle({
 
         <h3>2. O que “microtonalidade” significa de verdade? (cents &amp; comas)</h3>
         <p>
-          Para medir alturas fora da grade do teclado ocidental, a acústica divide cada oitava em exatamente <strong>1.200 cents</strong>. Cada semitom do piano tem <code>100 cents</code>, mas entre essas marcas existe um universo expressivo enorme:
+          Para medir alturas fora da grade do teclado ocidental, a acústica divide cada oitava em exatamente <strong>1.200 cents</strong>. Cada semitom do piano tem <code>100 cents</code>, mas entre essas marcas existe um universo expressivo enorme:
         </p>
 
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
-            <strong>O que o ouvido humano percebe</strong> No registro médio, ouvintes treinados percebem com segurança diferenças de apenas <strong>3 a 6 cents</strong>, sobretudo sobre um bordão contínuo, por batimentos sutis ou mudanças de cor.
+            <strong>O que o ouvido humano percebe</strong> No registro médio, ouvintes treinados percebem com segurança diferenças de apenas <strong>3 a 6 cents</strong>, sobretudo sobre um bordão contínuo, por batimentos sutis ou mudanças de cor.
           </div>
           <div class="physics-fact-item">
-            <strong>Quartos de tom &amp; passos neutros</strong> Um verdadeiro <strong>quarto de tom</strong> tem <code>50 cents</code>, e um passo neutro de <strong>três quartos de tom</strong> tem <code>150 cents</code>. Surgem melodias que não soam nem claras como maior nem tristes como menor, mas profundamente equilibradas.
+            <strong>Quartos de tom &amp; passos neutros</strong> Um verdadeiro <strong>quarto de tom</strong> tem <code>50 cents</code>, e um passo neutro de <strong>três quartos de tom</strong> tem <code>150 cents</code>. Surgem melodias que não soam nem claras como maior nem tristes como menor, mas profundamente equilibradas.
           </div>
           <div class="physics-fact-item">
-            <strong>A coma ( 22–24 cents)</strong> A teoria turca do makam divide um tom inteiro em <strong>9 comas de Holder</strong> ( 22,6 cents cada), formando uma grade finíssima de <strong>53 notas por oitava</strong>!
+            <strong>A coma ( 22–24 cents)</strong> A teoria turca do makam divide um tom inteiro em <strong>9 comas de Holder</strong> ( 22,6 cents cada), formando uma grade finíssima de <strong>53 notas por oitava</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>A nota como movimento, não como ponto</strong> Em grande parte do mundo, uma nota não é uma tecla estática, mas um gesto vivo de glissandos, vibratos e atrações em torno de um centro.
@@ -2653,16 +2653,16 @@ registerArticle({
           Do Marrocos a Istambul, passando por Cairo, Bagdá e Teerã, a música clássica não vive de progressões de acordes, mas de caminhos melódicos muito expressivos: <strong>maqamat</strong> (árabe), <strong>makamlar</strong> (turco) e <strong>dastgāh-hā</strong> (persa, com sinais microtonais como <em>koron</em> e <em>sori</em>). Em vez de tratar uma escala de sete notas como matéria-prima estática, os músicos trabalham com pequenos blocos de 3 a 5 notas chamados <strong>jins</strong> (plural <em>ajnas</em>). Um maqam define ao mesmo tempo as nuances de afinação, o percurso melódico preferido (<em>sayr</em>: onde a frase começa, vira e se resolve) e o caráter emocional.
         </p>
         <p>
-          Sua marca sonora mais típica é o <strong>intervalo neutro</strong>, sobretudo a <em>terça neutra</em>, em torno de <strong>350 cents</strong> (bem no meio entre a terça menor de 300 cents e a maior de 400!). No piano ocidental, essa nota simplesmente não existe; em instrumentos sem trastes, como o <em>oud</em>, ou na flauta <em>ney</em>, ela irradia um calor luminoso e agridoce que está no coração de séculos de repertório.
+          Sua marca sonora mais típica é o <strong>intervalo neutro</strong>, sobretudo a <em>terça neutra</em>, em torno de <strong>350 cents</strong> (bem no meio entre a terça menor de 300 cents e a maior de 400!). No piano ocidental, essa nota simplesmente não existe; em instrumentos sem trastes, como o <em>oud</em>, ou na flauta <em>ney</em>, ela irradia um calor luminoso e agridoce que está no coração de séculos de repertório.
         </p>
 
         <div class="article-highlight-box">
           <h4>Laboratório microtonal: três terças lado a lado (maqam rast &amp; bayati)</h4>
-          <p>Compare, sobre a mesma tônica, a terça maior ocidental (<code>400 ct</code>), a terça neutra árabe (<code>350 ct</code>) e a terça menor ocidental (<code>300 ct</code>). Depois explore o <strong>maqam rast</strong> (com 3º e 7º graus neutros) e a inflexão típica de três quartos de tom do <strong>maqam bayati</strong>:</p>
+          <p>Compare, sobre a mesma tônica, a terça maior ocidental (<code>400 ct</code>), a terça neutra árabe (<code>350 ct</code>) e a terça menor ocidental (<code>300 ct</code>). Depois explore o <strong>maqam rast</strong> (com 3º e 7º graus neutros) e a inflexão típica de três quartos de tom do <strong>maqam bayati</strong>:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ 3ª maior, neutra e menor</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam rast (350 &amp; 1050 ct)</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam bayati (passo de 150 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam rast (350 &amp; 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam bayati (passo de 150 ct)</button>
           </div>
         </div>
 
@@ -2671,7 +2671,7 @@ registerArticle({
           Nas tradições clássicas do norte da Índia e do Paquistão (a arte vocal do <em>khyal</em>, o <em>qawwali</em> devocional, sitar, sarangi e bansuri), toda a música repousa sobre uma referência contínua e cheia de harmônicos: o bordão cintilante da <strong>tanpura</strong> (geralmente tônica <code>Sa</code> e quinta <code>Pa</code>). Como a harmonia não salta de fundamental em fundamental, ninguém precisa de concessões do temperamento.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 shrutis (âncoras microtonais):</strong> um <em>raga</em> usa 5, 6 ou 7 graus principais (<em>svara</em>), mas a afinação se serve de <strong>22 posições microtonais delicadas (shrutis)</strong> na oitava. Por exemplo, o <code>ati-komal Re</code>, bem abaixado, do raga bhairav fica cerca de 90 cents acima da tônica <code>Sa</code>, um pouco mais perto dela que a segunda menor do piano (100 cents), e cria sua gravidade solene de amanhecer.</li>
+          <li><strong>22 shrutis (âncoras microtonais):</strong> um <em>raga</em> usa 5, 6 ou 7 graus principais (<em>svara</em>), mas a afinação se serve de <strong>22 posições microtonais delicadas (shrutis)</strong> na oitava. Por exemplo, o <code>ati-komal Re</code>, bem abaixado, do raga bhairav fica cerca de 90 cents acima da tônica <code>Sa</code>, um pouco mais perto dela que a segunda menor do piano (100 cents), e cria sua gravidade solene de amanhecer.</li>
           <li><strong>O espaço vivo entre as notas (meend, andolan &amp; gamak):</strong> no sitar ou na voz, uma nota rígida, sem ornamento, muitas vezes parece vazia. A verdadeira arte está no <em>meend</em> (curvas deslizantes sem emenda entre as notas), no <em>andolan</em> (oscilação lenta e meditativa em torno de um microtom) e no <em>gamak</em> (arcos ornamentais vigorosos). A música vive tanto nas pontes curvas entre as notas quanto nos destinos.</li>
           <li><strong>Raga &amp; hora do dia:</strong> um raga é uma personalidade melódica completa, com regras para subir (<em>aroha</em>) e descer (<em>avaroha</em>), uma nota principal (<em>vadi</em>) e até uma hora ideal (ragas da manhã, como <em>bhairav</em>, e da meia-noite, como <em>darbari kanada</em>).</li>
           <li><strong>Tala (tempo cíclico):</strong> em vez de marchar de compasso em compasso, o ritmo da <em>tabla</em> gira em ciclos fechados, como 16 tempos (<em>teental</em>), 10 tempos (<em>jhaptal</em>) ou 7 tempos (<em>rupak</em>), e sempre volta ao primeiro tempo, o magnético <strong>sam</strong>.</li>
@@ -2687,23 +2687,23 @@ registerArticle({
 
         <h3>5. Indonésia (Java &amp; Bali): gamelão, sléndro, pélog &amp; ondas do mar</h3>
         <p>
-          Poucas tradições desafiam tanto as certezas ocidentais quanto os conjuntos de bronze de Java e Bali, os <strong>gamelões</strong>. Não existe um diapasão universal como <code>A = 440 Hz</code>: <strong>cada gamelão importante tem sua própria afinação exclusiva, bem guardada!</strong> Em geral, dois conjuntos diferentes nem podem tocar juntos, como se cada um tivesse uma voz própria e viva.
+          Poucas tradições desafiam tanto as certezas ocidentais quanto os conjuntos de bronze de Java e Bali, os <strong>gamelões</strong>. Não existe um diapasão universal como <code>A = 440 Hz</code>: <strong>cada gamelão importante tem sua própria afinação exclusiva, bem guardada!</strong> Em geral, dois conjuntos diferentes nem podem tocar juntos, como se cada um tivesse uma voz própria e viva.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Sléndro: cinco passos quase iguais</h5>
-            <p>Divide a oitava não em 12 partes, mas em cerca de <strong>5 passos largos</strong>, com média de <code>240 cents</code> cada. Um sléndro ideal não contém nem a terça maior ocidental padrão nem quinta ou quarta pura. O ouvido aprende a se soltar dos hábitos da tríade ocidental.</p>
+            <p>Divide a oitava não em 12 partes, mas em cerca de <strong>5 passos largos</strong>, com média de <code>240 cents</code> cada. Um sléndro ideal não contém nem a terça maior ocidental padrão nem quinta ou quarta pura. O ouvido aprende a se soltar dos hábitos da tríade ocidental.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Pélog &amp; ombak (a “onda” cintilante)</h5>
-            <p>O <strong>pélog</strong> tem 7 notas assimétricas (passos estreitos misturados a saltos largos), das quais se formam modos de 5 notas. No gamelão balinês, os metalofones de bronze são afinados em pares: um <em>pengumbang</em> (um pouco mais grave) e seu gêmeo <em>pengisep</em> ( <strong>5–8 Hz mais agudo</strong>). Tocados juntos, produzem o <strong>ombak</strong> (“onda do mar”), uma pulsação acústica proposital, em que a leve diferença de afinação é apreciada como a alma do som do conjunto.</p>
+            <p>O <strong>pélog</strong> tem 7 notas assimétricas (passos estreitos misturados a saltos largos), das quais se formam modos de 5 notas. No gamelão balinês, os metalofones de bronze são afinados em pares: um <em>pengumbang</em> (um pouco mais grave) e seu gêmeo <em>pengisep</em> ( <strong>5–8 Hz mais agudo</strong>). Tocados juntos, produzem o <strong>ombak</strong> (“onda do mar”), uma pulsação acústica proposital, em que a leve diferença de afinação é apreciada como a alma do som do conjunto.</p>
           </div>
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Escala sléndro (passos iguais de  240 ct)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Batimento ombak balinês ( 7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Escala sléndro (passos iguais de  240 ct)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Batimento ombak balinês ( 7 Hz)</button>
         </div>
 
         <h3>6. África Subsaariana &amp; Leste Asiático: polirritmia, blue notes &amp; a arte do silêncio</h3>
@@ -2722,7 +2722,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>1. Material sonoro &amp; afinação</strong>
-              <span>Ocidente: 12 passos fixos de 100 cents (12-TET). No mundo: sléndro de 5 notas ( 240 ct), 22 shrutis, makam de 53 comas ou centros vocais fluidos.</span>
+              <span>Ocidente: 12 passos fixos de 100 cents (12-TET). No mundo: sléndro de 5 notas ( 240 ct), 22 shrutis, makam de 53 comas ou centros vocais fluidos.</span>
             </div>
           </div>
           <div class="song-cheat-row">

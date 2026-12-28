@@ -2054,7 +2054,7 @@ registerColocatedStatic({
     no: "Arpeggioer, samklanger, omvendinger",
     el: "Αρπισμοί, συνηχήσεις, αναστροφές",
     fi: "Murrettuina, yhtä aikaa ja käännöksinä",
-    pt: "Arpejos, acordes em bloco, inversões"
+    pt: "Arpejos, blocos, inversões"
   },
   "home.catChordsDescExplorer": {
     de: "Arpeggios & Vollklänge",
@@ -8552,7 +8552,7 @@ registerColocatedStatic({
     no: "▶ Spill av",
     el: "▶\u00a0Αναπαραγωγή",
     fi: "▶\u00a0Soita",
-    pt: "▶\u00a0Tocar"
+    pt: "▶\u00a0Ouvir"
   },
   "ex.skipTitle": {
     de: "Nächste Abfrage",
@@ -9901,7 +9901,7 @@ registerColocatedStatic({
     no: "Konsertsal",
     el: "Αίθουσα συναυλιών",
     fi: "Sali",
-    pt: "Sala de concerto"
+    pt: "Concerto"
   },
   "settings.reverbPerInstHeading": {
     de: "Hall pro Instrument",

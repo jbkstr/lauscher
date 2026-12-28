@@ -1734,7 +1734,7 @@ registerArticle({
 
         <h3>Elas soam mesmo sempre iguais?</h3>
         <p>
-          No piano e no teclado, sim, porque no temperamento igual todos os semitons têm o mesmo tamanho. Na afinação pura, não: subindo duas terças maiores puras a partir de Dó, chega-se a um Sol♯. O Lá♭ fica uma terça maior pura abaixo do Dó agudo e é cerca de 41 cents mais alto, quase meio semitom.
+          No piano e no teclado, sim, porque no temperamento igual todos os semitons têm o mesmo tamanho. Na afinação pura, não: subindo duas terças maiores puras a partir de Dó, chega-se a um Sol♯. O Lá♭ fica uma terça maior pura abaixo do Dó agudo e é cerca de 41 cents mais alto, quase meio semitom.
         </p>
         <div class="article-highlight-box">
           <h4>Teste de escuta: Sol♯ puro contra Lá♭ puro</h4>

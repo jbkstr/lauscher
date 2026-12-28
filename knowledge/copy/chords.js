@@ -95,7 +95,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     sv: "Durtreklang (4 + 3 halvtoner)",
     el: "Μείζονα τρίφωνη (4 + 3 ημιτόνια)",
     fi: "Duurikolmisointu (4 + 3 puolisävelaskelta)",
-    pt: "Tríade maior (4 + 3 semitons)"
+    pt: "Tríade maior (4 + 3 semitons)"
   }),
   sec1MajorText: text({
     "de": "Unten liegt eine <strong>große Terz</strong> (4 HT, z. B. <code>C → E</code>), oben drauf eine <strong>kleine Terz</strong> (3 HT, <code>E → G</code>). Zusammen spannen sie eine reine Quinte (7 HT) auf – hell, klar und stabil.",
@@ -133,7 +133,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     sv: "Molltreklang (3 + 4 halvtoner)",
     el: "Ελάσσονα τρίφωνη (3 + 4 ημιτόνια)",
     fi: "Mollikolmisointu (3 + 4 puolisävelaskelta)",
-    pt: "Tríade menor (3 + 4 semitons)"
+    pt: "Tríade menor (3 + 4 semitons)"
   }),
   sec1MinorText: text({
     "de": "Unten liegt die <strong>kleine Terz</strong> (3 HT, <code>C → Es</code>), oben die <strong>große Terz</strong> (4 HT, <code>Es → G</code>). Dieselbe reine Quinte außen, aber ein Halbton tiefer in der Mitte färbt den Klang warm und nachdenklich.",
@@ -1692,7 +1692,7 @@ registerData("CHORDS_REFERENCE_COPY", {
       sv: "<strong>Stämföring (voice leading):</strong> Hoppa inte med hela handen från grundläge till grundläge vid varje ackordbyte. <strong>Låt gemensamma toner ligga kvar</strong> och flytta de andra stämmorna bara 1–2 halvtoner. Då låter även en enkel popslinga med fyra ackord genast mjuk och sångbar.",
       el: "<strong>Κίνηση των φωνών:</strong> Αντί να πηδά όλο το χέρι σε κάθε αλλαγή από ευθεία σε ευθεία κατάσταση, <strong>κράτα τις κοινές νότες στη θέση τους</strong> και μετακίνησε τις υπόλοιπες φωνές μόνο 1–2 ημιτόνια. Ακόμη και μια απλή ποπ λούπα 4 συγχορδιών ακούγεται αμέσως ομαλή και τραγουδιστή.",
       fi: "<strong>Äänenkuljetus:</strong> Älä hypi koko kädellä perusmuodosta toiseen jokaisessa soinnunvaihdossa, vaan <strong>pidä yhteiset sävelet paikallaan</strong> ja siirrä muita ääniä vain 1–2 puolisävelaskelta. Silloin jo yksinkertainen neljän soinnun popkierto kuulostaa heti sulavalta ja laulavalta.",
-      pt: "<strong>Condução de vozes:</strong> em vez de saltar com a mão inteira de um estado fundamental a outro a cada troca, <strong>mantenha paradas as notas em comum</strong> e mova as outras vozes só 1 ou 2 semitons. Até um simples loop pop de 4 acordes soa na hora fluido e cantável."
+      pt: "<strong>Condução de vozes:</strong> em vez de saltar com a mão inteira de um estado fundamental a outro a cada troca, <strong>mantenha paradas as notas em comum</strong> e mova as outras vozes só 1 ou 2 semitons. Até um simples loop pop de 4 acordes soa na hora fluido e cantável."
     })
   ],
   sec5BtnCompare9: text({

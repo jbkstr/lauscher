@@ -1506,7 +1506,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Stor septima som ledton (7) + överstigande sekund (♭6 → 7, 3 halvtoner!)",
       el: "Προσαγωγέας της μείζονας (7) + αυξημένη δευτέρα (♭6 → 7, 3 ημιτόνια!)",
       fi: "Johtosävel (7) + ylinousevan sekunnin väli (♭6 → 7, 3 puolisävelaskelta!)",
-      pt: "Sensível (7) + salto de 2ª aumentada (♭6 → 7, 3 semitons!)"
+      pt: "Sensível (7) + salto de 2ª aumentada (♭6 → 7, 3 semitons!)"
     }),
     vamp: text({
       "de": "i – V7 (Cm – G7)",
@@ -1544,7 +1544,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Förenar eoliskans mörka ♭6 med durens ljusa ledton (7). Mellan dem öppnas ett uttrycksfullt språng på 3 halvtoner (♭6 till 7), som direkt för tankarna till barockdramatik, tango eller orientaliska utsmyckningar.",
       el: "Ενώνει τη σκοτεινή ♭6 του αιολικού με τον φωτεινό προσαγωγέα της μείζονας (7). Ανάμεσά τους ανοίγει ένα εκφραστικό πήδημα 3 ημιτονίων (♭6 προς 7), που θυμίζει αμέσως μπαρόκ δράμα, τάνγκο ή ανατολίτικα στολίδια.",
       fi: "Yhdistää aiolisen synkän ♭6:n ja duurin kirkkaan johtosävelen (7). Niiden väliin avautuu ilmeikäs 3 puolisävelaskeleen hyppy (♭6:sta 7:ään), joka tuo heti mieleen barokin draaman, tangon tai itämaisen koristelun.",
-      pt: "Combina a ♭6 melancólica do eólio com uma sensível maior e clara (7). Entre elas se abre um salto expressivo de 3 semitons (♭6 a 7), que lembra na hora drama barroco, tango ou ornamentos orientais."
+      pt: "Combina a ♭6 melancólica do eólio com uma sensível maior e clara (7). Entre elas se abre um salto expressivo de 3 semitons (♭6 a 7), que lembra na hora drama barroco, tango ou ornamentos orientais."
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Schafft erst die echte Dur-Dominante V7 in Moll-Tonarten (Bach, Mozart, Tango, Neo-Classical Shredding wie Yngwie Malmsteen). Ihre 5. Stufe ergibt <em>Phrygisch-Dominant</em>.",

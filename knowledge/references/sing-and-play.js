@@ -2043,7 +2043,7 @@ registerRenderers("singAndPlay", {
           <strong>Piano: um ritmo de cada vez</strong> Comece só com <em>fundamentais da mão esquerda no tempo 1 + canto</em>. Depois acrescente tríades calmas na mão direita, no 1 e no 3. Acompanhamento em colcheias ou contracantos entram só no final.
         </div>
         <div class="physics-fact-item">
-          <strong>Transponha para uma região confortável</strong> Forçar notas agudas desconfortáveis destrói na hora a coordenação das mãos. Não hesite em usar um <strong>capotraste</strong> ou transpor ±2 semitons, para a voz soar sem esforço.
+          <strong>Transponha para uma região confortável</strong> Forçar notas agudas desconfortáveis destrói na hora a coordenação das mãos. Não hesite em usar um <strong>capotraste</strong> ou transpor ±2 semitons, para a voz soar sem esforço.
         </div>
         <div class="physics-fact-item">
           <strong>Planeje a respiração como se fosse nota</strong> Muitos tropeços acontecem entre duas frases, e não no meio do compasso! Reserve de propósito um tempo de semínima para respirar antes do refrão, enquanto o instrumento segue firme por baixo.

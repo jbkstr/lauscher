@@ -826,7 +826,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       sv: "Delar oktaven exakt på mitten (6 halvtoner). Eftersom vågorna saknar en enkel gemensam nämnare uppstår en omisskännlig harmonisk friktion. Den är motorn i dominantseptimackordet (V7).",
       el: "Χωρίζει την οκτάβα ακριβώς στη μέση (6 ημιτόνια). Επειδή τα κύματα δεν έχουν απλό κοινό πολλαπλάσιο, γεννιέται αλάνθαστη αρμονική τριβή. Είναι ο κινητήρας μέσα στις συγχορδίες της δεσπόζουσας με εβδόμη (V7).",
       fi: "Jakaa oktaavin täsmälleen kahtia (6 puolisävelaskelta). Koska aaltomuodoilla ei ole yksinkertaista yhteistä jaksoa, syntyy selvä harmoninen kitka – se on dominanttiseptimisoinnun (V7) moottori.",
-      pt: "Divide a oitava exatamente ao meio (6 semitons). Como as ondas não têm um múltiplo comum simples, surge um atrito harmônico inconfundível: o motor dentro dos acordes de sétima da dominante (V7)."
+      pt: "Divide a oitava exatamente ao meio (6 semitons). Como as ondas não têm um múltiplo comum simples, surge um atrito harmônico inconfundível: o motor dentro dos acordes de sétima da dominante (V7)."
     }),
     songsAsc: text({
       "de": "„Die Simpsons“ (Titelmelodie: „The Simp-sons“), „Maria“ (West Side Story)",

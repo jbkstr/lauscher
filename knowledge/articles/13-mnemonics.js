@@ -2433,7 +2433,7 @@ registerArticle({
           <ul class="article-steps-list">
             <li><strong>Com sustenidos (♯):</strong> o <em>último sustenido à direita</em> é sempre a <strong>sensível (Ti / 7º grau)</strong>. Suba <strong>um semitom</strong> e você tem a tonalidade maior! (Exemplo: o último sustenido é <em>Dó♯</em> → um semitom acima = <strong>Ré maior</strong>).</li>
             <li><strong>Com bemóis (♭):</strong> o <em>penúltimo bemol</em> já é o nome da tonalidade maior! (Exemplo: 3 bemóis = Si♭, <strong>Mi♭</strong>, Lá♭ → <strong>Mi♭ maior</strong>. Só o caso de 1♭ = <strong>Fá maior</strong> precisa ser decorado).</li>
-            <li><strong>Relativa menor:</strong> desça <strong>3 semitons (uma 3ª menor)</strong> a partir da tônica maior (Dó maior → Lá menor, Sol maior → Mi menor).</li>
+            <li><strong>Relativa menor:</strong> desça <strong>3 semitons (uma 3ª menor)</strong> a partir da tônica maior (Dó maior → Lá menor, Sol maior → Mi menor).</li>
           </ul>
           <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Abrir o círculo das quintas interativo</button>
         </div>

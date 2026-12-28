@@ -179,7 +179,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Kontrabas till piccolahöjd (ca 28 Hz – > 4 kHz)",
         el: "Από τα χαμηλά του κοντραμπάσου ως τη λάμψη του πίκολο (~28 Hz – > 4 kHz)",
         fi: "Kontrabasson syvyyksistä pikkolon loistoon ( 28 Hz – > 4 kHz)",
-        pt: "Do subgrave do contrabaixo ao brilho do piccolo ( 28 Hz – > 4 kHz)"
+        pt: "Do subgrave do contrabaixo ao brilho do piccolo ( 28 Hz – > 4 kHz)"
       }),
       tuning: text({
         "de": "Einheits-Kammerton a¹ = 440 bis 443 Hz",
