@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-10b5eee51d32";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-e72f3f54d39d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -173,17 +173,17 @@ const PRECACHE_KEYS = {
   "./terms.html": "./terms.html?h=db038c85757f",
   "./licenses.html": "./licenses.html?h=564777bd7874",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=429dcdb09f95",
-  "./css/base-nav-views.css": "./css/base-nav-views.css?h=6776765d746e",
-  "./css/exercise-stage.css": "./css/exercise-stage.css?h=8736174b4dac",
-  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=9bdd133a2725",
-  "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=efc1e7e5f42d",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=667f32fcef3f",
-  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=b1eabc1f95f9",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=c65cdd8b5850",
-  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=f005e140cf92",
+  "./css/base-nav-views.css": "./css/base-nav-views.css?h=db5acf3a7461",
+  "./css/exercise-stage.css": "./css/exercise-stage.css?h=dbb7519c0063",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=0183f489b955",
+  "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1e336f8f89cd",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=0a87ccd54645",
+  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=72febc2620a6",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=f5c782572e45",
+  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=0213d6912bfc",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=07ba85cb8049",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=0d09da786856",
   "./css/forced-colors.css": "./css/forced-colors.css?h=f9f4347f8052",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=737af1aa9d10",

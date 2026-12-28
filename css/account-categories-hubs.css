@@ -143,7 +143,27 @@
 }
 
 /* ---------- Hero: Sprechblase links, Lauschebär frei rechts ---------- */
+.account-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 0.85rem 0.95rem;
+  margin-bottom: 0;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+#viewSpace .account-sec-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+  white-space: nowrap;
+}
+
 #viewSpace .account-hero-head {
+  display: flex;
   align-items: flex-end;
   gap: 0.75rem;
   margin-top: 0.75rem;
@@ -156,26 +176,74 @@
 }
 
 #viewSpace .account-hero-mascot {
+  position: relative;
+  width: 92px;
+  height: 92px;
   margin-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* weicher Bodenschatten unter den Pfoten (wie .hero-mascot-btn::after) */
+#viewSpace .account-hero-mascot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 66px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(40, 60, 48, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+:root[data-appearance="dark"] #viewSpace .account-hero-mascot::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), transparent 70%);
+}
+
+#viewSpace .account-hero-mascot svg {
+  position: relative;
+  z-index: 1;
+  width: 92px;
+  height: 92px;
+  display: block;
 }
 
 #viewSpace .account-hero-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0;
+  position: relative;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
   padding: 1rem;
   margin-bottom: 0.85rem;
-  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
+}
+
+/* Dunkel: Blase eine Stufe heller als die Karte (wie .hero-bubble) */
+:root[data-appearance="dark"] #viewSpace .account-hero-copy {
+  background: var(--surface-warm);
 }
 
 /* Zipfel wie auf der Startseite (gedrehtes Quadrat), nur gespiegelt zum Bären rechts */
 #viewSpace .account-hero-copy::before {
+  content: "";
+  position: absolute;
   inset-inline-end: -6px;
   bottom: 22px;
   width: 14px;
   height: 14px;
+  background: inherit;
   border-start-end-radius: 3px;
   clip-path: none;
   transform: rotate(45deg);
+  pointer-events: none;
 }
 
 [dir="rtl"] #viewSpace .account-hero-copy::before {
@@ -192,15 +260,33 @@
   letter-spacing: 0.08em;
 }
 
+#viewSpace .account-hero-copy .k-card-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.63rem;
+  font-weight: 800;
+  padding: 0.16rem 0.62rem;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
 #viewSpace .account-hero-copy h2 {
   margin-top: 0.5rem;
   font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
   line-height: 1.2;
 }
 
 #viewSpace .account-hero-copy p {
   margin-top: 0.25rem;
   font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
   line-height: 1.35;
 }
 
@@ -465,14 +551,18 @@ button.account-row:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- Übe-Überblick: Kalender & Wochenziel ---------- */
+/* ---------- Übe-Überblick: Kalender, Tages-Blatt & Wochenziel ---------- */
 #viewSpace .practice-cal {
+  display: flex;
+  flex-direction: column;
   max-width: none;
   padding: 1rem;
   gap: 0.75rem;
 }
 
 #viewSpace .practice-cal-nav {
+  display: flex;
+  align-items: center;
   justify-content: flex-start;
   gap: 0.5rem;
 }
@@ -504,8 +594,29 @@ button.account-row:focus-visible {
   flex: none;
   width: 32px;
   height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
   background: var(--surface-white);
-  border-color: var(--border-soft);
+  color: var(--raccoon-dark);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#viewSpace .practice-cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  #viewSpace .practice-cal-nav-btn:not(:disabled):hover {
+    border-color: var(--sage-strong);
+  }
 }
 
 .practice-cal-nav-btn svg {
@@ -516,10 +627,100 @@ button.account-row:focus-visible {
   transform: scaleX(-1);
 }
 
+[dir="rtl"] .practice-cal-nav-btn span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.practice-cal-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.practice-cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.15rem 0.2rem;
+}
+
+.practice-cal-head {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--raccoon-muted);
+  text-align: center;
+}
+
 #viewSpace .practice-cal-day {
+  position: relative;
+  justify-self: center;
   width: 32px;
   height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
   font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+}
+
+/* Tage ohne Übung: Themenfläche statt grauer Browser-Knopffarbe (Stufen .lvl-* überschreiben das) */
+#viewSpace button.practice-cal-day {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background-color: var(--surface-warm);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#viewSpace button.practice-cal-day:disabled {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  #viewSpace button.practice-cal-day:not(:disabled):hover {
+    transform: scale(1.06);
+  }
+}
+
+#viewSpace button.practice-cal-day:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+#viewSpace button.practice-cal-day:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+#viewSpace .practice-cal-day.is-future {
+  opacity: 0.4;
+}
+
+/* Geübte Tage tragen zusätzlich eine Kontur: Die zarten Flächen allein sind in vielen Themes kaum zu unterscheiden */
+#viewSpace .practice-cal-day.is-practiced {
+  color: var(--raccoon-dark);
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+}
+
+#viewSpace .practice-cal-day.lvl-1 {
+  background: var(--sage-soft);
+}
+
+#viewSpace .practice-cal-day.lvl-2 {
+  background: var(--sage);
+}
+
+#viewSpace .practice-cal-day.lvl-3 {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
 }
 
 /* Heute: kräftiger und in Schriftfarbe, damit es sich von der Kontur geübter Tage abhebt */
@@ -531,12 +732,75 @@ button.account-row:focus-visible {
   box-shadow: inset 0 0 0 2px var(--sage-strong), inset 0 0 0 4px var(--on-strong-accent);
 }
 
+#viewSpace .practice-cal-exam-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-strong);
+  pointer-events: none;
+}
+
+#viewSpace .practice-cal-day.lvl-3 .practice-cal-exam-dot {
+  background: var(--on-strong-accent);
+  opacity: 0.92;
+}
+
+#viewSpace .practice-cal-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+}
+
+#viewSpace .practice-cal-legend-exam,
+#viewSpace .practice-cal-legend-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#viewSpace .practice-cal-legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-strong);
+}
+
+#viewSpace .practice-cal-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--sage-strong);
+}
+
+#viewSpace .practice-cal-swatch.lvl-1 {
+  background: var(--sage-soft);
+}
+
+#viewSpace .practice-cal-swatch.lvl-2 {
+  background: var(--sage);
+}
+
+#viewSpace .practice-cal-swatch.lvl-3 {
+  background: var(--sage-strong);
+}
+
 #viewSpace .space-weekly-goal {
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
   padding: 1rem;
+  border-top: 1px solid var(--border-soft);
 }
 
 #viewSpace .space-weekly-goal-head {
+  display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -556,6 +820,7 @@ button.account-row:focus-visible {
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.25;
+  color: var(--raccoon-dark);
 }
 
 #viewSpace .weekly-goal-status {
@@ -574,14 +839,19 @@ button.account-row:focus-visible {
   background: var(--sage-soft);
   color: var(--status-ok-text);
   font-size: 0.7rem;
+  font-weight: 800;
   line-height: 1;
   white-space: nowrap;
 }
 
 #viewSpace .weekly-goal-progress,
 #viewSpace .weekly-goal-progress.is-reached {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-md);
   background: none;
 }
 
@@ -607,6 +877,7 @@ button.account-row:focus-visible {
 
 /* Segment-Leiste: außen 12 px, innen 8 px Radius */
 #viewSpace .btn-group.account-segmented {
+  display: grid;
   /* Erste Spalte („Aus“, fr „Désactivée“) mindestens so breit wie ihr Text */
   grid-template-columns: minmax(max-content, 1.3fr) repeat(5, minmax(0, 1fr));
   gap: 2px;
@@ -616,6 +887,7 @@ button.account-row:focus-visible {
 }
 
 #viewSpace .account-segmented .opt-btn {
+  min-width: 0;
   min-height: 32px;
   padding: 0.3rem 0.25rem;
   border: 0;
@@ -1419,6 +1691,7 @@ button.account-row:focus-visible {
 .custom-theme-tile-swatches .swatch-dot {
   width: 20px;
   height: 20px;
+  border-radius: 50%;
   border: 0;
   box-shadow: 0 0 0 2px var(--bg-base), inset 0 0 0 1px rgba(61, 64, 91, 0.18);
 }
@@ -1453,18 +1726,118 @@ button.account-row:focus-visible {
   font-weight: 700;
 }
 
-/* ---------- Lokal & Privat ---------- */
+/* ---------- Lokal & Privat & Konto zurücksetzen ---------- */
+.account-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.account-action-main {
+  flex: 1 1 160px;
+  padding: 0.52rem 0.85rem;
+  align-items: center;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
 #viewSpace .account-export-chooser {
   margin: 0;
   padding: 0.75rem 1rem 1rem;
   border: 0;
   border-radius: 0;
   background: var(--tint-subtle-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
 }
 
-#viewSpace .account-storage-hint,
-#viewSpace .account-status-msg {
+.account-export-chooser-hint {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  line-height: 1.3;
+}
+
+#viewSpace .btn-tool.account-export-local-btn,
+[data-appearance="dark"] #viewSpace .btn-tool.account-export-local-btn {
+  background-color: var(--sage);
+  border-color: var(--sage-strong);
+  color: var(--raccoon-dark);
+  font-weight: 800;
+}
+
+#viewSpace .account-storage-hint {
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--raccoon-dark);
+  background-color: var(--surface-warm);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.52rem 0.74rem;
   margin: 0;
+}
+
+#viewSpace .account-status-msg {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--sage-strong);
+  background-color: var(--sage-soft);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius-md);
+  padding: 0.52rem 0.74rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#viewSpace .account-status-msg.is-error {
+  color: var(--status-err-text);
+  background-color: rgba(217, 107, 107, 0.08);
+  border-color: rgba(217, 107, 107, 0.45);
+}
+
+/* Konto zurücksetzen: zweistufige Bestätigung analog App-Einstellungen */
+#viewSpace .account-row-action.is-cancel-mode .account-row-title {
+  color: var(--raccoon-dark);
+}
+
+#viewSpace .account-reset-confirm {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  border-radius: 0;
+  border: 0;
+  background: rgba(217, 107, 107, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+:root[data-appearance="dark"] #viewSpace .account-reset-confirm {
+  background: rgba(230, 126, 126, 0.12);
+}
+
+#viewSpace .account-reset-confirm.hidden {
+  display: none;
+}
+
+#viewSpace .account-reset-confirm .settings-reset-confirm-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: var(--raccoon-dark);
+}
+
+#viewSpace .account-reset-confirm .settings-reset-confirm-btn {
+  min-height: 42px;
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-weight: 800;
+  transform: none;
 }
 
 /* Kopie eines beschädigten Profils: Erklärung und darunter zwei Knöpfe */
@@ -1764,6 +2137,10 @@ button.account-row:focus-visible {
 
 #accountSheetBackdrop .account-focus-suggestion {
   margin-top: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   padding: 0.65rem 0.78rem;
   border: 0;
   border-radius: var(--radius-md);
@@ -1776,6 +2153,9 @@ button.account-row:focus-visible {
 }
 
 #accountSheetBackdrop .account-focus-suggestion .account-focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.38rem;
 }
 
@@ -1808,16 +2188,350 @@ button.account-row:focus-visible {
 }
 
 #accountSheetBackdrop .account-mix-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-md);
   background: none;
   box-shadow: none;
+}
+
+.account-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.5rem;
+}
+
+@media (max-width: 440px) {
+  .account-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tages-Überblick-Blatt (#accountSheetBackdrop[data-sheet="day"]) */
+#accountSheetBackdrop .practice-day-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+/* Tagesinhalt lässt sich seitlich wischen (js/practice-insights.js, bindPracticeDaySheetSwipe);
+   senkrecht scrollt das Blatt weiter normal */
+#accountSheetBackdrop .practice-day-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+#accountSheetBackdrop .practice-day-sheet,
+#accountSheetBackdrop .practice-day-body {
+  touch-action: pan-y;
+}
+
+/* Beim Hinausgleiten entsteht kein seitlicher Scrollbalken (Clip am Innenabstand, Schatten bleiben) */
+#accountSheetBackdrop[data-sheet="day"] .account-sheet-body {
+  overflow-x: hidden;
+}
+
+#accountSheetBackdrop .practice-day-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--surface-white);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+#accountSheetBackdrop .practice-day-step-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+#accountSheetBackdrop .practice-day-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .practice-day-step-btn:not(:disabled):hover {
+    background: var(--surface-hover);
+  }
+}
+
+#accountSheetBackdrop .practice-day-step-btn:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+#accountSheetBackdrop .practice-day-step-date {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+
+#accountSheetBackdrop .practice-day-metrics {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 0.8rem 0.25rem;
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-ok {
+  color: var(--status-ok-text);
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-mid {
+  color: var(--status-warn-text);
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-low {
+  color: var(--status-err-text);
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-muted {
+  color: var(--raccoon-muted);
+}
+
+#accountSheetBackdrop .practice-day-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: -0.25rem;
+}
+
+#accountSheetBackdrop .practice-day-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#accountSheetBackdrop .practice-day-pill.t-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#accountSheetBackdrop .practice-day-pill.t-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#accountSheetBackdrop .practice-day-pill.t-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+#accountSheetBackdrop .practice-day-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#accountSheetBackdrop .practice-day-section .exam-sec-head {
+  margin-bottom: 0.45rem;
+}
+
+#accountSheetBackdrop .practice-day-section .exam-sec-title {
+  font-size: 0.92rem;
+}
+
+#accountSheetBackdrop .practice-day-row {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.72rem;
+  padding: 0.7rem 0.9rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: start;
+  font-family: inherit;
+  color: var(--raccoon-dark);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .practice-day-row:not(.is-static):hover {
+    background: var(--surface-warm);
+    background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
+  }
+}
+
+#accountSheetBackdrop .practice-day-row:not(.is-static):active {
+  background: var(--surface-warm);
+}
+
+#accountSheetBackdrop .practice-day-row.is-static {
+  cursor: default;
+}
+
+#accountSheetBackdrop .practice-day-row:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+#accountSheetBackdrop .practice-day-row .account-row-tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: var(--radius-md);
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+#accountSheetBackdrop .practice-day-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+#accountSheetBackdrop .practice-day-row-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+}
+
+#accountSheetBackdrop .practice-day-row-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--raccoon-mid);
+}
+
+#accountSheetBackdrop .practice-day-row-stat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.12rem;
+  line-height: 1.05;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+#accountSheetBackdrop .practice-day-row-stat b {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+#accountSheetBackdrop .practice-day-row-stat b.is-ok {
+  color: var(--status-ok-text);
+}
+
+#accountSheetBackdrop .practice-day-row-stat b.is-mid {
+  color: var(--status-warn-text);
+}
+
+#accountSheetBackdrop .practice-day-row-stat b.is-low {
+  color: var(--status-err-text);
+}
+
+#accountSheetBackdrop .practice-day-row-stat small {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+}
+
+#accountSheetBackdrop .practice-day-chev {
+  flex: none;
+  color: var(--raccoon-muted);
+}
+
+[dir="rtl"] #accountSheetBackdrop .practice-day-chev {
+  transform: scaleX(-1);
+}
+
+#accountSheetBackdrop .practice-day-info-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#accountSheetBackdrop .practice-day-cta-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .practice-day-cta-btn:hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
 }
 
 /* ==========================================
    APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
    ========================================== */
+#settingsBackdrop {
+  --settings-group-gap: 1.75rem;
+  --settings-section-gap: 1.3rem;
+  --settings-field-gap: 1.1rem;
+  --settings-label-gap: 0.5rem;
+}
+
+@media (max-height: 540px) {
+  #settingsBackdrop {
+    --settings-group-gap: 1.35rem;
+    --settings-section-gap: 1rem;
+    --settings-field-gap: 0.9rem;
+  }
+}
+
 #settingsBackdrop .settings-dialog {
   max-width: 500px;
 }
@@ -2361,6 +3075,11 @@ button.account-row:focus-visible {
   box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
 }
 
+:root[data-appearance="dark"]:not([data-theme="analogstudio"]) #settingsBackdrop .settings-seg-btn.active {
+  background-color: var(--surface-hover);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
 #settingsBackdrop .settings-seg-btn:focus-visible,
 #settingsBackdrop .settings-row-btn:focus-visible,
 #settingsBackdrop .settings-theme-card:focus-visible {
@@ -2407,9 +3126,19 @@ button.account-row:focus-visible {
   background: var(--bg-base);
   background-image: none;
   box-shadow: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--raccoon-dark);
   text-align: start;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+@media (hover: hover) {
+  #settingsBackdrop .theme-preview-item.settings-theme-card:hover:not(.active) {
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
 }
 
 #settingsBackdrop .theme-preview-item.settings-theme-card::before,
@@ -2712,7 +3441,26 @@ button.account-row:focus-visible {
   display: none;
 }
 
+.settings-reset-confirm-text {
+  margin: 0 0 0.7rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--raccoon-dark);
+}
+
+.settings-reset-confirm-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.settings-reset-confirm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 #settingsBackdrop .settings-reset-status {
+  color: var(--status-err-text) !important;
+  font-weight: 700;
   margin: 0;
   padding: 0.65rem 1rem;
 }
@@ -2740,15 +3488,86 @@ button.account-row:focus-visible {
   margin-top: 1px;
 }
 
+/* Sprache, Erinnerungen, Tap-Latenz & MIDI in #settingsBackdrop */
+#settingsBackdrop .settings-language-select {
+  margin-top: 0.15rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+#settingsBackdrop .settings-hint {
+  line-height: 1.45;
+  margin-bottom: 0.8rem;
+}
+
+#settingsBackdrop .settings-hint:last-child {
+  margin-bottom: 0;
+}
+
+#settingsBackdrop .settings-sub-field,
+#settingsBackdrop .tap-latency-calib,
+#settingsBackdrop .midi-live-tester:not(:empty) {
+  margin-top: var(--settings-field-gap);
+}
+
+#settingsBackdrop .reminder-time-heading {
+  margin-top: var(--settings-field-gap);
+}
+
+/* Zeit-Vorgaben gleichmäßig in einer Reihe statt einzelner Nachzügler in Zeile 2 */
+#settingsBackdrop .reminder-time-presets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+#settingsBackdrop .reminder-time-presets .k-filter-pill {
+  min-width: 0;
+  min-height: 34px;
+  padding-inline: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Unter 360 px sind fünf Spalten schmaler als „18:30“: zwei volle Reihen (3 + 2) */
+@media (max-width: 359px) {
+  #settingsBackdrop .reminder-time-presets {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  #settingsBackdrop .reminder-time-presets .k-filter-pill {
+    grid-column: span 2;
+  }
+
+  #settingsBackdrop .reminder-time-presets .k-filter-pill:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+#settingsBackdrop .tap-latency-val {
+  font-size: 0.95rem;
+}
+
 /* MIDI-Unter-Ansicht: Live-Tester & Options-Abstand */
 #settingsBackdrop .midi-options-wrap {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  margin-top: 0;
 }
 
 #settingsBackdrop .midi-options-wrap.hidden {
   display: none;
+}
+
+#settingsBackdrop .midi-device-head {
+  margin-bottom: var(--settings-label-gap);
+}
+
+#settingsBackdrop .midi-device-head .account-label {
+  margin-bottom: 0;
 }
 
 #settingsBackdrop .midi-status-text.is-connected {
@@ -2760,6 +3579,13 @@ button.account-row:focus-visible {
   border: 0;
   background: none;
   font-size: 0.8rem;
+}
+
+@media (pointer: coarse) {
+  #settingsBackdrop :is(#settingsMasterVolSlider, #breakReminderSlider) {
+    height: 44px;
+    margin-block: 0 !important;
+  }
 }
 
 /* ==========================================
@@ -2774,7 +3600,7 @@ button.account-row:focus-visible {
   width: 100%;
   max-width: 720px;
   margin-inline: auto;
-  padding-top: 0.35rem;
+  padding: 0.35rem 0 1rem;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .cat-group,
@@ -2865,6 +3691,7 @@ button.account-row:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0;
+  width: 100%;
   background: var(--surface-white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -2890,6 +3717,7 @@ button.account-row:focus-visible {
   justify-content: flex-start;
   gap: 0.75rem;
   width: 100%;
+  min-width: 0;
   min-height: 64px;
   padding: 0.78rem 1rem;
   margin: 0;
@@ -2948,6 +3776,7 @@ button.account-row:focus-visible {
 /* 40×40-px-Kacheln (Radius 12) statt 56/64-px-Kreise mit Rand */
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle,
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile {
+  position: relative;
   flex: none;
   width: 40px;
   height: 40px;
@@ -2957,6 +3786,7 @@ button.account-row:focus-visible {
   box-shadow: none;
   margin: 0;
   padding: 0 2px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2965,22 +3795,20 @@ button.account-row:focus-visible {
   font-weight: 800;
   line-height: 1.05;
   text-align: center;
+  color: var(--raccoon-dark);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-sage,
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-sage {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-sage {
   background: var(--sage-soft);
   color: var(--sage-strong);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-peach,
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-peach {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-peach {
   background: var(--peach-soft);
   color: var(--peach-strong);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-lilac,
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-lilac {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-lilac {
   background: var(--lilac-soft);
   color: var(--lilac-strong);
 }
@@ -3056,11 +3884,13 @@ button.account-row:focus-visible {
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-title,
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-title {
   margin: 0;
+  max-width: 100%;
   font-size: 0.93rem;
   font-weight: 700;
   line-height: 1.24;
   color: var(--raccoon-dark);
   text-align: start;
+  overflow-wrap: break-word;
 }
 
 /* Bei langen Übersetzungen im Vorzeichentrainer ganze Schaltflächen umbrechen. */
@@ -3134,11 +3964,14 @@ button.account-row:focus-visible {
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-desc,
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-sub {
   margin: 0;
+  max-width: 100%;
   font-size: 0.77rem;
   font-weight: 600;
   line-height: 1.34;
   color: var(--raccoon-mid);
   text-align: start;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-meta {
@@ -3191,9 +4024,14 @@ button.account-row:focus-visible {
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-exam-refresh {
+  align-self: flex-start;
   margin-top: 0.18rem;
+  padding: 2px 9px;
+  border: 1px dashed var(--sage-strong);
+  border-radius: var(--radius-sm);
   font-size: 0.72rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--status-warn-text);
 }
 
@@ -3260,6 +4098,10 @@ button.account-row:focus-visible {
   position: static;
   margin: 0;
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered {
@@ -3272,6 +4114,14 @@ button.account-row:focus-visible {
   place-items: center;
   border: 0;
   box-shadow: none;
+}
+
+/* Auffrischen fällig (Wiederholen mit wachsenden Abständen): Häkchen bleibt, wird nur hohl & blasser */
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered.is-refresh {
+  background-color: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: inset 0 0 0 2px var(--sage-strong);
+  opacity: 0.8;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered svg {
@@ -3331,10 +4181,65 @@ button.account-row:focus-visible {
   box-shadow: var(--shadow-card);
   border: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
   font-size: 0.78rem;
+}
+
+.node-refresh-hint-text {
+  flex: 1 1 12rem;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--raccoon-dark);
+}
+
+.node-refresh-hint-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.node-refresh-hint-snooze {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--raccoon-mid);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.node-refresh-hint-btn {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--sage-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .node-refresh-hint-snooze:hover {
+    background-color: var(--surface-warm);
+    color: var(--raccoon-dark);
+  }
+  .node-refresh-hint-btn:hover {
+    background-color: var(--sage);
+  }
 }
 
 /* Kompakt-/Detail-Umschalter inline in der ersten Abschnitts-Überschrift (#viewCategory) */
@@ -4029,36 +4934,23 @@ button.account-row:focus-visible {
   }
 }
 
-#viewKnowledge .knowledge-search-icon {
-  inset-inline-start: 0.9rem;
-}
-
-#viewKnowledge .knowledge-search-input {
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-white);
-  box-shadow: var(--shadow-card);
-  padding: 0.66rem 2.5rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-#viewKnowledge .knowledge-search-input::placeholder {
-  font-size: 0.86rem;
-  font-weight: 500;
-}
-
-#viewKnowledge .knowledge-search-input:focus {
-  box-shadow: 0 0 0 2px var(--sage-strong), var(--shadow-card);
-}
-
-#viewKnowledge .knowledge-search-clear {
-  inset-inline-end: 0.5rem;
-  width: 28px;
-  height: 28px;
-}
-
 /* Segment-Leiste Theorie | Artikel | Instrumente (wie .settings-seg & .account-segmented) */
+.knowledge-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.knowledge-tab-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
 #viewKnowledge .knowledge-tabs {
   background: var(--surface-warm);
   border-radius: var(--radius-md);
@@ -4100,6 +4992,8 @@ button.account-row:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+  min-width: 0;
+  width: 100%;
 }
 
 #viewKnowledge .k-tab-intro {
@@ -4161,6 +5055,7 @@ button.account-row:focus-visible {
   justify-content: flex-start;
   gap: 0.75rem;
   width: 100%;
+  min-width: 0;
   min-height: 64px;
   padding: 0.78rem 1rem;
   margin: 0;
@@ -4169,6 +5064,7 @@ button.account-row:focus-visible {
   background: transparent;
   background-image: none;
   box-shadow: none;
+  overflow: hidden;
   text-align: start;
   font-family: inherit;
   color: var(--raccoon-dark);
@@ -4210,6 +5106,10 @@ button.account-row:focus-visible {
   border: 0;
   box-shadow: none;
   margin: 0;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--icon-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4266,6 +5166,7 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
   width: auto;
   max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 /* Kompaktansicht wie in der Übungsauswahl (Details-Schalter aus, profile.showCategoryDetails):
@@ -4367,8 +5268,16 @@ button.account-row:focus-visible {
 }
 
 /* ---------- Detail-Unterseiten (#viewKnowledgeDetail & #viewCategoryHelp) ---------- */
+.knowledge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
 #viewKnowledgeDetail .knowledge-detail-content,
 #viewCategoryHelp .knowledge-detail-content {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 720px;
   margin-inline: auto;
@@ -4387,6 +5296,10 @@ button.account-row:focus-visible {
 #viewKnowledgeDetail .article-body,
 #viewCategoryHelp .knowledge-card,
 #viewCategoryHelp .article-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
   background: var(--surface-white);
   background-image: none;
   border: 0;
@@ -4394,6 +5307,46 @@ button.account-row:focus-visible {
   box-shadow: var(--shadow-card);
   padding: 1.1rem;
   gap: 0.65rem;
+}
+
+.k-card-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+/* Modi & Tonleitern: Schrittfolge steht immer komplett in einer Zeile unter ihrer Überschrift */
+.knowledge-card .k-step-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08rem;
+}
+
+.k-step-formula {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: min(0.84rem, 3.8vw);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--raccoon-dark);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.k-nowrap {
+  white-space: nowrap;
+}
+
+.k-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
 }
 
 #viewKnowledgeDetail .article-body,
@@ -4431,12 +5384,14 @@ button.account-row:focus-visible {
   font-size: 1.18rem;
   font-weight: 800;
   line-height: 1.25;
+  color: var(--raccoon-dark);
 }
 
 #viewKnowledgeDetail .article-body h3,
 #viewCategoryHelp .article-body h3 {
   font-size: 0.96rem;
   font-weight: 800;
+  color: var(--raccoon-dark);
   margin-top: 0.35rem;
 }
 
@@ -4456,8 +5411,12 @@ button.account-row:focus-visible {
 #viewKnowledgeDetail .article-steps-list,
 #viewKnowledgeDetail .k-physics-list,
 #viewCategoryHelp .article-steps-list {
+  padding-inline-start: 1.15rem;
+  display: flex;
+  flex-direction: column;
   font-size: 0.83rem;
   line-height: 1.48;
+  color: var(--raccoon-mid);
   gap: 0.45rem;
 }
 
@@ -4494,6 +5453,20 @@ button.account-row:focus-visible {
   color: var(--lilac-strong);
 }
 
+.k-ratio-chip {
+  background-color: var(--surface-warm);
+  color: var(--raccoon-dark);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
 #viewKnowledgeDetail .k-ratio-chip {
   background: var(--surface-warm);
   color: var(--raccoon-dark);
@@ -4503,12 +5476,19 @@ button.account-row:focus-visible {
 }
 
 #viewKnowledgeDetail .k-ratio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   background: var(--sage-soft);
   color: var(--sage-strong);
   border: 0;
+  border-radius: var(--radius-pill);
   padding: 0.24rem 0.65rem;
   font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
   box-shadow: none;
+  transition: transform 0.1s, background-color 0.15s;
 }
 
 #viewKnowledgeDetail .k-ratio-btn.active {
@@ -4656,6 +5636,34 @@ button.account-row:focus-visible {
   background: var(--bg-base);
 }
 
+#viewKnowledgeDetail .k-ratio-explain-box {
+  font-size: 0.76rem;
+  color: var(--raccoon-dark);
+  line-height: 1.4;
+}
+
+#viewKnowledgeDetail .k-meta-box,
+#viewCategoryHelp .k-meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--raccoon-dark);
+  line-height: 1.38;
+}
+
+/* Fließtext in der Flex-Spalte als ein Absatz (sonst würde jedes <strong> eine eigene Zeile) */
+.k-meta-box > .k-meta-text {
+  margin: 0;
+}
+
+#viewKnowledgeDetail .article-highlight-box,
+#viewCategoryHelp .article-highlight-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
 #viewKnowledgeDetail .article-highlight-box,
 #viewKnowledgeDetail .k-ratio-explain-box,
 #viewCategoryHelp .article-highlight-box {
@@ -4666,6 +5674,7 @@ button.account-row:focus-visible {
 #viewCategoryHelp .article-highlight-box h4 {
   color: var(--sage-strong);
   font-size: 0.86rem;
+  font-weight: 800;
 }
 
 #viewKnowledgeDetail .k-compare-box.is-sage h5 { color: var(--sage-strong); }
@@ -4678,25 +5687,248 @@ button.account-row:focus-visible {
   border-radius: var(--radius-sm);
   padding: 0.6rem 0.78rem;
   font-size: 0.8rem;
+  color: var(--raccoon-dark);
   line-height: 1.44;
+}
+
+/* Interaktives Physik-Wellenlabor, Frequenzspektrum, Obertöne & Song-Spickzettel */
+.wave-canvas-wrap {
+  background-color: var(--bg-base);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.wave-canvas {
+  width: 100%;
+  height: 195px;
+  display: block;
+}
+
+.wave-explain-banner {
+  width: 100%;
+  background-color: var(--surface-white);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--raccoon-dark);
+  line-height: 1.35;
+}
+
+.wave-compare-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.wave-compare-card {
+  background-color: var(--bg-base);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wave-compare-svg {
+  width: 100%;
+  height: 58px;
+  display: block;
+}
+
+.wave-compare-card strong {
+  font-size: 0.75rem;
+  color: var(--raccoon-dark);
+}
+
+.wave-compare-card span {
+  font-size: 0.69rem;
+  line-height: 1.34;
+  color: var(--raccoon-mid);
+}
+
+@media (max-width: 440px) {
+  .wave-compare-visual {
+    grid-template-columns: 1fr;
+  }
+}
+
+.freq-spec-box {
+  background-color: var(--bg-base);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.72rem 0.62rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.freq-spec-bars {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.32rem;
+  align-items: end;
+  height: 112px;
+  padding: 0.35rem 0.25rem 0.2rem;
+  background-color: var(--surface-white);
+  border-radius: var(--radius-sm);
+}
+
+.freq-spec-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.22rem;
+  height: 100%;
+  min-width: 0;
+}
+
+.freq-spec-track {
+  width: 100%;
+  max-width: 24px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.freq-spec-fill {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+
+.freq-spec-col:first-child .freq-spec-fill {
+  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+}
+
+.freq-spec-fill.is-zero {
+  opacity: 0.22;
+}
+
+.freq-spec-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--raccoon-muted);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.freq-spec-caption {
+  font-size: 0.73rem;
+  line-height: 1.38;
+  color: var(--raccoon-dark);
+  background-color: var(--surface-white);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+}
+
+.overtone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.overtone-btn {
+  background-color: var(--bg-base);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.15s;
+}
+
+.overtone-btn:active {
+  transform: scale(0.95);
+  background-color: var(--sage);
+}
+
+.overtone-num {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--raccoon-muted);
+}
+
+.overtone-note {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.overtone-ratio {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+}
+
+.song-cheat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.song-cheat-row {
+  background-color: var(--bg-base);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Text nimmt den Platz, der Abspiel-Knopf bleibt einzeilig und rutscht bei Bedarf unter den Text */
+.song-cheat-row > div {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.song-cheat-row > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.song-cheat-row > div > strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--raccoon-dark);
+  margin-bottom: 0.2rem;
+}
+
+.song-cheat-row span {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.46;
+  color: var(--raccoon-mid);
+}
+
+.song-cheat-row span strong {
+  display: inline;
+  font-size: inherit;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.song-cheat-row span em {
+  word-spacing: 0.1em;
 }
 
 #viewKnowledgeDetail .prod-band-range {
   border: 0;
   background: var(--surface-white);
   color: var(--raccoon-mid);
-}
-
-#viewKnowledgeDetail .nts-search-input {
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-white);
-  box-shadow: var(--shadow-card);
-  padding: 0.64rem 0.88rem;
-}
-
-#viewKnowledgeDetail .nts-search-input:focus {
-  box-shadow: 0 0 0 2px var(--sage-strong), var(--shadow-card);
 }
 
 /* Akkordeon-Karten */
@@ -4994,6 +6226,9 @@ button.account-row:focus-visible {
 }
 
 #viewCategoryHelp .category-help-footer .category-help-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   width: 100%;
   min-height: 54px;
   padding: 0.75rem 1rem;
@@ -5007,7 +6242,13 @@ button.account-row:focus-visible {
   font-weight: 700;
   text-align: start;
   justify-content: flex-start;
+  cursor: pointer;
   transform: none;
+  transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
+}
+
+#viewCategoryHelp .category-help-footer .category-help-btn:active {
+  background-color: var(--surface-warm);
 }
 
 @media (hover: hover) {
@@ -5015,6 +6256,365 @@ button.account-row:focus-visible {
     background: var(--tint-subtle-soft);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
     transform: none;
+  }
+}
+
+/* ---------- Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3) ---------- */
+.rhythm-wheel-mount {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.rw-seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.6rem;
+}
+
+.rw-seg-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.rw-seg-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-warm);
+}
+
+.rw-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--raccoon-mid);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+@media (hover: hover) {
+  .rw-seg-btn:not(.is-active):hover {
+    color: var(--raccoon-dark);
+  }
+}
+
+.rw-seg-btn.is-active {
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 3px rgba(61, 64, 91, 0.12);
+}
+
+:root[data-appearance="dark"] .rw-seg-btn.is-active {
+  background-color: var(--surface-hover);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.rw-stage-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.15rem 0;
+}
+
+.rw-wheel-svg {
+  width: 100%;
+  max-width: 470px;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.rw-wheel-svg text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rw-node-hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.rw-node-hit:focus-visible .rw-node-bg,
+.rw-hub-hit:focus-visible circle {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+.rw-node-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.14s ease;
+}
+
+@media (hover: hover) {
+  .rw-node-hit:hover .rw-node-inner {
+    transform: scale(1.045);
+  }
+  .rw-node-hit:hover .rw-node-bg {
+    stroke: var(--sage-strong);
+  }
+  .rw-hub-hit:hover .rw-hub-inner {
+    transform: scale(1.04);
+  }
+}
+
+.rw-node-hit:active .rw-node-inner {
+  transform: scale(0.97);
+}
+
+.rw-node-bg {
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.rw-note-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.06s ease;
+}
+
+.rw-note-pop.is-lit {
+  transform: scale(1.3);
+}
+
+.rw-note-ellipse {
+  transition: fill 0.06s ease;
+}
+
+.rw-note-pop.is-lit .rw-note-ellipse {
+  fill: var(--peach-strong);
+}
+
+.rw-note-ring {
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}
+
+.rw-note-ring.is-lit {
+  opacity: 0.48;
+}
+
+.rw-hub-hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.rw-hub-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.09s ease;
+}
+
+.rw-hub-inner.is-pulsing {
+  transform: scale(1.09);
+}
+
+@keyframes rwHubRipple {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.52); opacity: 0; }
+}
+
+.rw-hub-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.rw-hub-wave.animate {
+  animation: rwHubRipple 0.38s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-note-pop.is-lit,
+  .rw-hub-inner.is-pulsing {
+    transform: none;
+  }
+  .rw-hub-wave.animate {
+    animation: none;
+  }
+  .rw-node-inner,
+  .rw-hub-inner,
+  .rw-note-pop {
+    transition: none;
+  }
+}
+
+.rw-spoke {
+  transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+}
+
+.rw-info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  background-color: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 0.58rem 0.78rem;
+}
+
+.rw-info-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.rw-info-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+}
+
+.rw-info-desc {
+  font-size: 0.75rem;
+  color: var(--raccoon-mid);
+  line-height: 1.4;
+}
+
+.rw-info-ratio {
+  font-size: 0.71rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--sage-strong);
+  background-color: var(--sage-soft);
+  border-radius: var(--radius-pill);
+  padding: 0.16rem 0.56rem;
+  flex-shrink: 0;
+}
+
+.rw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.75rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.rw-controls-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+#viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-radius: var(--radius-md);
+  min-height: 36px;
+  padding: 0.42rem 0.92rem;
+}
+
+#viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn.is-running {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+@media (hover: hover) {
+  #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn:not(.is-running):hover {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+  }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn:not(.is-running):hover {
+      background: var(--btn-primary-bg);
+      background: color-mix(in srgb, var(--btn-primary-bg) 95%, var(--surface-card));
+    }
+  }
+  #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn.is-running:hover {
+    background: var(--peach);
+    color: var(--raccoon-dark);
+  }
+}
+
+.rw-toggle-pill {
+  background-color: var(--surface-warm);
+  color: var(--raccoon-mid);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  min-height: 36px;
+  padding: 0.38rem 0.74rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+@media (hover: hover) {
+  .rw-toggle-pill:hover {
+    background-color: var(--surface-hover);
+    color: var(--raccoon-dark);
+  }
+}
+
+.rw-toggle-pill.is-on {
+  background-color: var(--sage-soft);
+  border-color: var(--sage-strong);
+  color: var(--sage-strong);
+}
+
+.rw-toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--dot-idle-bg);
+  flex-shrink: 0;
+}
+
+.rw-toggle-pill.is-on .rw-toggle-dot {
+  background-color: var(--sage-strong);
+}
+
+.rw-tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.rw-tempo-slider {
+  width: 104px;
+  --range-accent: var(--sage-strong);
+  cursor: pointer;
+}
+
+.rw-tempo-val {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  min-width: 54px;
+  text-align: end;
+}
+
+@media (max-width: 420px) {
+  .rw-tempo {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .rw-tempo-slider {
+    flex: 1 1 auto;
+    width: auto;
   }
 }
 
@@ -5294,7 +6894,6 @@ button.account-row:focus-visible {
 :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs,
 #viewTuner .tuner-mode-toggle,
 #viewFreeplay .freeplay-mode-group,
-#viewTranspose .transpose-dir-group,
 #viewCircle .k-filter-row {
   display: grid;
   grid-auto-flow: column;

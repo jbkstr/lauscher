@@ -25,6 +25,15 @@
   position: relative;
 }
 
+/* :where() bewahrt die Bonus-Themes (Konzertsaal, Analogstudio, Klangkosmos, Mitternacht) */
+:where(#viewExercise, #viewWarmup) .module-card {
+  background: var(--surface-white);
+  background-image: none;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
 /* Oberes Modul in Solfège bei Takten 15% kompakter (Übungsname & Chips bleiben einheitlich) */
 .module-card.is-solfege {
   padding: 0.58rem 0.7rem;
@@ -106,7 +115,7 @@
 .module-title {
   font-size: 0.84rem;
   font-weight: 800;
-  color: var(--raccoon-mid);
+  color: var(--raccoon-dark);
 }
 
 .module-inline-controls {
@@ -116,13 +125,18 @@
   flex-wrap: wrap;
 }
 
+/* Parameter-Chips: 8 px Radius, rahmenlos, ruhige Pastell-Flächen */
 .module-chip-btn {
-  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  border-radius: var(--radius-sm);
   padding: 0.2rem 0.65rem;
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 0;
+  box-shadow: none;
   transition: transform 0.1s, background-color 0.15s, box-shadow 0.15s;
 }
 
@@ -132,44 +146,76 @@
 
 /* Salbeigrün für Tonart im Kadenzmodus */
 .module-chip-btn.chip-sage {
-  background-color: var(--sage-soft);
+  background: var(--sage-soft);
   color: var(--sage-strong);
-  border-color: var(--sage);
 }
 
 .module-chip-btn.chip-sage.chip-open,
 .module-chip-btn.chip-sage:active {
-  background-color: var(--sage);
+  background: var(--sage);
+  color: var(--raccoon-dark);
 }
 
 /* Pfirsich für Taktart im Kadenzmodus */
 .module-chip-btn.chip-peach {
-  background-color: var(--peach-soft);
+  background: var(--peach-soft);
   color: var(--peach-strong);
-  border-color: var(--peach);
 }
 
 .module-chip-btn.chip-peach.chip-open,
 .module-chip-btn.chip-peach:active {
-  background-color: var(--peach);
+  background: var(--peach);
+  color: var(--raccoon-dark);
 }
 
 /* Flieder-Lila für Tempo (BPM) in allen Modulen */
 .module-chip-btn.chip-lilac {
-  background-color: var(--lilac-soft);
+  background: var(--lilac-soft);
   color: var(--lilac-strong);
-  border-color: var(--lilac);
 }
 
 .module-chip-btn.chip-lilac.chip-open,
 .module-chip-btn.chip-lilac:active {
-  background-color: var(--lilac);
+  background: var(--lilac);
+  color: var(--raccoon-dark);
+}
+
+@media (hover: hover) {
+  .module-chip-btn.chip-sage:not(.exam-locked):hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+  .module-chip-btn.chip-peach:not(.exam-locked):hover {
+    background: var(--peach);
+    color: var(--raccoon-dark);
+  }
+  .module-chip-btn.chip-lilac:not(.exam-locked):hover {
+    background: var(--lilac);
+    color: var(--raccoon-dark);
+  }
+}
+
+/* Dezenter Ausklapp-Pfeil (::after, kollidiert nicht mit ::before-44px-Touchfläche) */
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 0.78;
+  transition: transform 0.16s ease;
+}
+
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
+  transform: translateY(1.5px) rotate(-135deg);
 }
 
 .module-badge {
-  background-color: var(--surface-warm);
-  color: var(--raccoon-dark);
-  border: 1px solid var(--border-strong);
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  border: 0;
   font-size: 0.72rem;
   font-weight: 800;
   padding: 0.2rem 0.62rem;
@@ -178,12 +224,47 @@
   white-space: nowrap;
 }
 
+.module-badge.module-badge-btn {
+  cursor: pointer;
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.module-badge.module-badge-btn.chip-open {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
+@media (hover: hover) {
+  .module-badge.module-badge-btn:hover {
+    background: var(--sage-strong);
+    color: var(--on-strong-accent);
+  }
+}
+
+.module-badge.module-badge-btn:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
 /* Direkt im oberen Modul aufklappbarer Schieberegler / Auswahlleiste */
 /* Auswahlfenster übernehmen die Farbe der Pille, die sie öffnet (pop-accent-*, in index.html fest
    zugeordnet; ein Logik-Test prüft die Zuordnung). Regler & gewählte Option nutzen --pop-accent. */
 .module-inline-popover {
   --pop-accent: var(--sage-strong);
   --pop-accent-soft: var(--sage-soft);
+  background: var(--surface-white);
+  border: 0;
+  border-radius: var(--radius-lg);
+  padding: 0.48rem 0.7rem;
+  margin-bottom: 0.52rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-float);
+  animation: fadeSlideDown 0.14s ease-out;
 }
 
 .module-inline-popover.pop-accent-peach {
@@ -196,18 +277,9 @@
   --pop-accent-soft: var(--lilac-soft);
 }
 
-.module-inline-popover {
-  background-color: var(--bg-base);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 0.48rem 0.7rem;
-  margin-bottom: 0.52rem;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow-card);
-  animation: fadeSlideDown 0.14s ease-out;
+/* Zwischenüberschriften in mehrreihigen Auswahlfenstern (ohne Doppelpunkt) */
+.module-inline-popover .popover-section-label:not(:first-child) {
+  margin-top: 0.35rem;
 }
 
 /* Temporäre Einstellungs-Popovers im Übungsmodul schweben als Overlay unter dem Kopf,
@@ -248,7 +320,7 @@
 .popover-val {
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--lilac-strong);
+  color: var(--raccoon-dark);
   min-width: 56px;
   text-align: end;
 }
@@ -291,26 +363,62 @@
   flex-wrap: wrap;
 }
 
+/* 5+-Optionen-Popovers (z. B. 12 Grundtöne, 5 Taktarten, 15 Generalvorzeichen): rahmenlose 8-px-Chips */
 .popover-pill-btn {
-  background-color: var(--surface-white);
+  background: var(--surface-warm);
   color: var(--raccoon-dark);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-pill);
+  border: 0;
+  border-radius: var(--radius-sm);
   padding: 0.22rem 0.62rem;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 700;
+  box-shadow: none;
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
 }
 
 .popover-pill-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
+  box-shadow: none;
 }
 
 .popover-pill-btn.active {
-  background-color: var(--sage);
-  border-color: var(--sage-strong);
-  color: var(--raccoon-dark);
+  background: var(--sage-soft);
+  background: var(--pop-accent-soft, var(--sage-soft));
+  color: var(--sage-strong);
+  color: var(--pop-accent, var(--sage-strong));
+  box-shadow: inset 0 0 0 1.5px var(--pop-accent, var(--sage-strong));
+}
+
+/* 2er–4er Popover-Auswahlen automatisch als Segment-Leiste (12 / 8 px) */
+:is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) {
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 2px;
+}
+
+:is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-weight: 700;
+  padding: 0.28rem 0.56rem;
+  transform: none;
+}
+
+:is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn.active {
+  background: var(--surface-white);
+  /* neutrale Segment-Fläche, gewählte Option in der Pillenfarbe */
+  color: var(--pop-accent, var(--raccoon-dark));
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn.active {
+  background: var(--surface-hover);
+  color: var(--pop-accent, var(--raccoon-dark));
 }
 
 .bars-grid {
@@ -329,8 +437,9 @@
 
 .bar-card {
   background-color: var(--bg-base);
-  border: 1px solid var(--border-soft);
+  border: 0;
   border-radius: var(--radius-md);
+  box-shadow: none;
   padding: 0.48rem 0.24rem;
   min-height: 72px;
   display: flex;
@@ -368,17 +477,29 @@
 }
 
 .bar-target {
-  border-color: var(--peach-strong);
   background-color: var(--peach-soft);
+  box-shadow: inset 0 0 0 1.5px var(--peach);
+}
+
+.bar-card.bar-target .bar-tag,
+.bar-card.bar-target .bar-roman,
+.bar-card.bar-target .bar-label {
+  color: var(--peach-strong);
 }
 
 .bar-active {
-  border-color: var(--raccoon-dark) !important;
-  background-color: var(--sage) !important;
+  border-color: transparent !important;
+  background-color: var(--sage-soft) !important;
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
   transform: translateY(-2px);
 }
 
-/* Zentraler Visualizer */
+.bar-card.bar-active .bar-roman,
+.bar-card.bar-active .bar-label {
+  color: var(--sage-strong);
+}
+
+/* Zentraler Visualizer (100 % Spaltenbreite auf allen Geräten, rahmenlos) */
 .stage-wrapper {
   display: flex;
   align-items: center;
@@ -387,11 +508,12 @@
 }
 
 .central-stage {
-  width: 94%;
-  max-width: 400px;
+  width: 100%;
+  max-width: 100%;
   min-height: 92px;
   background-color: var(--surface-white);
-  border: 2px solid var(--border-soft);
+  background-image: none;
+  border: 0;
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
@@ -709,23 +831,30 @@
 }
 
 .stage-playing {
-  border-color: var(--sage-strong);
   background-color: var(--sage-soft);
 }
 
-.stage-target {
-  border-color: var(--peach-strong);
+:where(#viewExercise) .central-stage.stage-playing .stage-sub,
+:where(#viewExercise) .central-stage.stage-celebrate .stage-sub {
+  color: var(--sage-strong);
+}
+
+.stage-target,
+.stage-awaiting {
   background-color: var(--peach-soft);
 }
 
-.stage-awaiting {
-  border-color: var(--peach-strong);
-  background-color: var(--peach-soft);
+:where(#viewExercise) .central-stage.stage-target .stage-sub,
+:where(#viewExercise) .central-stage.stage-awaiting .stage-sub {
+  color: var(--peach-strong);
 }
 
 .stage-wrong {
-  border-color: var(--lilac-strong);
   background-color: var(--lilac-soft);
+}
+
+:where(#viewExercise) .central-stage.stage-wrong .stage-sub {
+  color: var(--lilac-strong);
 }
 
 /* Unterer Dock-Bereich in der Übung (Antwortmodule & Klaviatur +15% größer) */
@@ -737,10 +866,11 @@
 }
 
 .feedback-card {
-  background-color: var(--lilac-soft);
-  border: 1px solid var(--lilac);
-  border-radius: var(--radius-md);
-  padding: 0.52rem 0.8rem;
+  background: var(--surface-white);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 0.5rem;
   max-width: 100%;
   overflow: hidden;
 }
@@ -841,53 +971,64 @@
   overflow-wrap: break-word;
 }
 
-.feedback-tools {
+#viewExercise #feedbackContainer .feedback-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.2rem;
   flex: 0 1 auto;
+  width: 100%;
   max-width: 100%;
   min-width: 0;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
-.feedback-tools .btn-tool {
+#viewExercise #feedbackContainer .feedback-tools .btn-tool {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 30px;
+  padding: 0.22rem 0.72rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--sage-strong);
+  box-shadow: none;
+  font-weight: 700;
   align-self: stretch;
   max-width: 100%;
   white-space: normal;
   text-align: center;
   line-height: 1.18;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#viewExercise #feedbackContainer .feedback-tools .btn-why-sound {
+  color: var(--lilac-strong);
+}
+
+@media (hover: hover) {
+  #viewExercise #feedbackContainer .feedback-tools .btn-tool:hover {
+    background: var(--sage-soft);
+  }
+  #viewExercise #feedbackContainer .feedback-tools .btn-why-sound:hover {
+    background: var(--lilac-soft);
+  }
+}
+
+#viewExercise #feedbackContainer .feedback-tools .btn-tool:active {
+  transform: scale(0.97);
+  box-shadow: none;
+  opacity: 1;
 }
 
 @media (max-width: 540px) {
-  .feedback-card {
-    padding: 0.48rem 0.66rem;
-  }
-
-  .feedback-content {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.38rem;
-  }
-
   .feedback-text {
-    flex: 0 0 auto;
     width: 100%;
-  }
-
-  .feedback-tools {
-    width: 100%;
-    justify-content: stretch;
   }
 
   .feedback-tools .btn-tool {
-    flex: 1 1 calc(50% - 0.2rem);
-    min-width: 112px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    padding: 0.36rem 0.56rem;
   }
 }
 
@@ -935,11 +1076,12 @@
 .tonic-btn {
   background-color: var(--sage-soft);
   color: var(--sage-strong);
-  border: 1px solid var(--sage);
+  border: 0;
+  box-shadow: none;
   padding: 0.29rem 0.76rem;
   border-radius: var(--radius-pill);
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -954,13 +1096,18 @@
 
 .tonic-btn:active {
   transform: scale(0.96);
+  box-shadow: none;
   background-color: var(--sage);
+}
+
+.tonic-btn.click-muted {
+  background: var(--surface-warm);
+  color: var(--raccoon-muted);
 }
 
 .key-ref-btn {
   background-color: var(--lilac-soft);
   color: var(--lilac-strong);
-  border-color: var(--lilac);
 }
 
 .key-ref-btn:active {
@@ -970,7 +1117,6 @@
 .why-sound-ref-btn {
   background-color: var(--lilac-soft);
   color: var(--lilac-strong);
-  border-color: var(--lilac);
 }
 
 .why-sound-ref-btn:active {
@@ -980,7 +1126,6 @@
 .repeat-tone-btn {
   background-color: var(--peach-soft);
   color: var(--peach-strong);
-  border-color: var(--peach);
 }
 
 .repeat-tone-btn:active {
@@ -992,11 +1137,20 @@
    ========================================== */
 .solfege-keyboard-wrap {
   width: 100%;
-  padding: 0.28rem 0 0.18rem 0;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  padding: 0.28rem;
+  box-shadow: var(--shadow-card);
   direction: ltr;
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-x pan-y; /* kein Pinch-Zoom beim Akkordgreifen */
+}
+
+#viewExercise.fit-1 .solfege-keyboard-wrap,
+#viewExercise.fit-2 .solfege-keyboard-wrap,
+#viewExercise.fit-3 .solfege-keyboard-wrap {
+  padding: 0.16rem;
 }
 
 .piano-keyboard {
@@ -1006,9 +1160,9 @@
   display: flex;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-soft);
   background-color: var(--surface-warm);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
   user-select: none;
   direction: ltr;
 }
@@ -1104,7 +1258,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   background-color: var(--bg-base);
-  border: 1px solid var(--border-strong);
+  border: 0;
   border-radius: var(--radius-sm);
   padding: 0.18rem 0.08rem;
   width: min(76%, 2.45rem);
@@ -1115,7 +1269,7 @@
   line-height: 1.15;
   white-space: nowrap;
   color: var(--raccoon-dark);
-  box-shadow: 0 2px 4px rgba(61, 64, 91, 0.08);
+  box-shadow: 0 1px 3px rgba(61, 64, 91, 0.14);
   transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
   pointer-events: none;
 }
@@ -1233,18 +1387,13 @@
 .piano-black-key.key-wrong[data-wrong-dir]::after {
   content: attr(data-wrong-dir);
   position: absolute;
-  top: 0.28rem;
   left: 50%;
   transform: translateX(-50%);
-  min-width: 1.25rem;
-  height: 1.15rem;
   padding: 0 0.2rem;
   border-radius: var(--radius-pill);
   background-color: var(--status-err-text);
   color: var(--on-error-accent, var(--on-strong-accent));
-  font-size: 0.72rem;
   font-weight: 900;
-  line-height: 1.15rem;
   text-align: center;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
   pointer-events: none;
@@ -1253,6 +1402,10 @@
 
 .piano-white-key.key-wrong[data-wrong-dir]::after {
   top: 40%;
+  min-width: 1.25rem;
+  height: 1.15rem;
+  font-size: 0.72rem;
+  line-height: 1.15rem;
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
@@ -1393,20 +1546,20 @@
 .answer-sound-btn,
 .exercise-demo-btn,
 .listen-only-btn {
-  background-color: var(--surface-white);
+  background: var(--surface-warm);
   color: var(--raccoon-mid);
-  border: 1px solid var(--border-strong);
+  border: 0;
   padding: 0.24rem 0.56rem;
   border-radius: var(--radius-pill);
   font-size: 0.69rem;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
   flex-shrink: 0;
   white-space: nowrap;
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
 }
 
 .answer-sound-btn svg,
@@ -1422,9 +1575,13 @@
 }
 
 .exercise-demo-btn.is-active {
-  background-color: var(--peach-soft);
-  border-color: var(--peach-strong);
+  background: var(--peach-soft);
   color: var(--peach-strong);
+}
+
+.answer-sound-btn:not(.is-muted) {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
 }
 
 .answer-sound-btn .answer-sound-icon {
@@ -1468,9 +1625,8 @@
 }
 
 .listen-only-btn.btn-active {
-  background-color: var(--sage);
-  color: var(--raccoon-dark);
-  border-color: var(--sage-strong);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
 }
 
 .listen-only-btn.btn-active .listen-only-dot {
@@ -1498,10 +1654,12 @@
 }
 
 .degree-btn {
+  position: relative;
   width: calc((100% - (var(--max-cols, 4) - 1) * 0.48rem) / var(--max-cols, 4));
   background-color: var(--surface-white);
-  border: 1px solid var(--border-soft);
+  border: 0;
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
   padding: 0.58rem 0.32rem;
   min-height: 74px;
   display: flex;
@@ -1510,7 +1668,19 @@
   justify-content: center;
   cursor: pointer;
   min-width: 0;
-  transition: transform 0.1s, background-color 0.15s, border-color 0.15s;
+  transition: transform 95ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 150ms ease,
+              border-color 150ms ease,
+              box-shadow 95ms ease,
+              color 150ms ease,
+              opacity 140ms ease;
+}
+
+@media (hover: hover) {
+  .degree-btn:not(:disabled):not(.btn-correct):not(.btn-wrong):not(.exam-choice-recorded):not(.is-selected):hover {
+    background-color: var(--surface-warm);
+    background-color: color-mix(in srgb, var(--surface-warm) 55%, var(--surface-white));
+  }
 }
 
 @media (min-width: 640px) {
@@ -1531,7 +1701,9 @@
 }
 
 .degree-btn:active {
+  transform: scale(0.97);
   background-color: var(--surface-warm);
+  box-shadow: var(--shadow-card);
 }
 
 .degree-roman {
@@ -1620,10 +1792,28 @@
   animation: choiceCorrectPop 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+#viewExercise .degree-btn.btn-correct {
+  background-color: var(--sage-soft) !important;
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card) !important;
+}
+
+#viewExercise .degree-btn.btn-correct :is(.degree-roman, .degree-label, .degree-step, .ss-zone-short, .ss-zone-sub, .nts-choice-svg-wrap, .nts-choice-meaning-text, .nts-choice-flow-text) {
+  color: var(--sage-strong);
+}
+
 .btn-wrong {
   background-color: var(--peach) !important;
   border-color: var(--peach-strong) !important;
   animation: choiceWrongNudge 260ms ease;
+}
+
+#viewExercise .degree-btn.btn-wrong {
+  background-color: var(--peach-soft) !important;
+  box-shadow: inset 0 0 0 1.5px var(--peach-strong), var(--shadow-card) !important;
+}
+
+#viewExercise .degree-btn.btn-wrong :is(.degree-roman, .degree-label, .degree-step, .ss-zone-short, .ss-zone-sub, .nts-choice-svg-wrap, .nts-choice-meaning-text, .nts-choice-flow-text) {
+  color: var(--peach-strong);
 }
 
 /* Untere Navigations-/Transportleiste (überall identische Dimension wie .bottom-nav) */
