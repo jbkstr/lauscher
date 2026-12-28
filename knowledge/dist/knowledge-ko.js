@@ -3633,150 +3633,150 @@ const KNOWLEDGE_ARTICLES_KO = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>후렴에서 들어가기</h3>
         <p>익숙한 후렴의 처음을 재생하고 첫 음 바로 다음에 멈추세요. 몇 초 앞으로 되감으세요. 노래가 들어오기 전에 그 음을 미리 작게 흥얼거리세요. 그다음 바로 첫 낱말로 불러 보면 어디에 닿나요?</p>
         <p>마이크로 확인하고 싶다면 <strong>음도 맞혀 부르기</strong>를 해 보세요.</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"코다이 교수법","subtitle":"목소리, 계이름, 손기호로 기르는 내청 능력","tag":"교수법","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">음악 교육과 시창·청음</span>
+        <h2>음악은 모두의 것 — 내 목소리에서 시작해요</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>“음악은 모두의 것이다.”</em> 헝가리의 작곡가이자 음악 교육자인 <strong>졸탄 코다이 (Zoltán Kodály)</strong>(1882~1967)의 평생 신념을 한 줄로 줄이면 이 말이에요. 코다이 교수법은 악기나 딱딱한 이론 규칙이 아니라, 누구나 이미 지니고 있는 악기인 <strong>사람의 목소리</strong>에서 출발해요. 먼저 노래하고 들은 뒤, 이름을 붙이고 읽어요. 이렇게 <strong>내청(머릿속으로 듣는 힘)</strong>이 자라나요.
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>듣기 실험: ‘소–미’ 부름에서 온음계까지</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            코다이는 열두 반음을 한꺼번에 시작하지 않아요. 출발점은 전 세계 어린이 노래에서 가장 자연스러운 음정, 내려가는 단3도 <strong>소–미</strong>(코다이 표기로는 So–Mi, Lauscher 연습에서는 <strong>솔–미</strong>라고도 해요)예요. 마치 장난스럽게 <em>“뻐꾹!”</em> 하고 부르는 소리 같아요. 그다음 <strong>라</strong>가 들어오고, 이어서 <strong>도</strong>와 <strong>레</strong>가 더해져 반음이 없는 <strong>5음 음계(펜타토닉)</strong>가 완성돼요. 이 다섯 음이 편하게 자리 잡은 뒤에야 반음의 이끌림을 지닌 <strong>파</strong>와 <strong>티</strong>(한국에서는 시)가 들어와요.
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ 소–미 (단3도)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ 소–라–소–미</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ 5음 음계 (도–레–미–소–라)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ 파와 티 넣기 (장음계)</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            먼저 <strong>소–미</strong>를 작게 흥얼거려 보세요. 그다음 5음 음계가 얼마나 트이고 편안하게 들리는지, 그리고 네 번째 예에서 <strong>파</strong>와 <strong>티</strong>가 미와 도를 향해 끌어당기는 긴장을 어떻게 단숨에 만들어 내는지 들어 보세요.
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>서로 맞물려 돌아가는 네 가지 도구</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          코다이는 교수법의 모든 조각을 혼자 처음부터 만들지 않았어요. 헝가리의 교사들과 동료들과 함께 유럽 곳곳에서 검증된 아이디어를 모아, 첫 노래부터 막힘없는 시창까지 이어지는 하나의 체계로 엮어 냈어요.
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. 이동도법 계이름 (도–레–미–파–소–라–티)</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          뿌리는 <em>귀도 다레초</em>와 영국의 <em>토닉 솔파</em>(세라 글로버, 존 커웬)까지 거슬러 올라가요. 이동도법에서는 곡이 다장조이든, 바장조이든, 내림마장조이든 상관없이 장조의 으뜸음은 언제나 <strong>도</strong>예요. 귀는 낱낱의 고정된 음이름이 아니라 조 안에서 각 음이 맡은 <strong>역할</strong>을 익혀요.
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>비교해서 듣기: 조는 달라도 계이름은 같아요</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            두 예는 똑같은 짧은 가락 <strong>도–미–소–라–소–미–도</strong>를 들려줘요. 한 번은 C를 도로, 다음엔 F를 도로 삼아 연주해요. 음이름 글자보다 음도가 주는 느낌에 귀를 기울여 보세요:
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ 다장조 모티브 (도 = C)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ 바장조 모티브 (도 = F)</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>단조는 어떻게 될까요?</strong> 헝가리 코다이 교육에서는 나란한단조가 <strong>라</strong>에서 시작해요(<em>라–티–도–레–미–파–소</em>, 한국 학교에서는 제7음을 ‘시’라고 불러요). 그래서 나란한 장조와 단조가 같은 계이름을 그대로 써요. Lauscher에서 영어와 독일어 계이름은 기본으로 <strong>도 기준 단조</strong>(♭3, ♭6, ♭7이 들어간 <em>Do–Re–Me–Fa–Sol–Le–Te</em>)를 쓰지만, 한국어·일본어·헝가리어에서는 <strong>라 기준 단조</strong>를 써요. 두 길 모두 같은 기능적 듣기 능력을 길러 줘요.
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. 커웬 손기호</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          19세기에 존 커웬이 고안하고 코다이 교육을 통해 세계에 널리 알려진 손기호는 각 계이름에 맞는 손 모양과 몸 앞의 높이를 짝지어 줘요. 음의 긴장과 방향을 눈과 몸으로 직접 느낄 수 있어요. <strong>파</strong>에서는 엄지가 아래쪽 미를 가리키고, <strong>티</strong>에서는 검지가 위쪽 높은 도를 가리켜요.
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-sym">도</span>
+            <span class="nns-legend-desc">허리 높이에서 쥔 주먹 — 고요한 닻</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-sym">레</span>
+            <span class="nns-legend-desc">위쪽으로 비스듬히 편 손 — 가벼운 오름</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-sym">미</span>
+            <span class="nns-legend-desc">수평으로 편 손 — 따뜻하고 안정된 느낌</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-sym">파</span>
+            <span class="nns-legend-desc">엄지가 아래를 가리킴 — 미로 끌리는 힘</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-sym">소</span>
+            <span class="nns-legend-desc">손바닥이 몸 쪽을 향함 — 트이고 환함</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-sym">라</span>
+            <span class="nns-legend-desc">힘을 빼고 둥글게 구부린 손 — 부드럽고 떠 있는 듯함</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-sym">티</span>
+            <span class="nns-legend-desc">검지가 위를 가리킴 — 높은 도로 이끌림 (한국에서는 ‘시’)</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. 리듬 음절 (Ta, Ti-ti, Tiri-tiri)</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          프랑스의 에메 파리스와 에밀 슈베의 체계를 바탕으로 한 리듬 음절 덕분에, 분수 계산을 하기 전에 리듬을 입으로 말하며 익힐 수 있어요. 길이마다 고유한 입의 감각이 있어서, 헝가리 교실에서는 4분음표를 <em>tá</em>라고 읽고, 2분음표는 길게 늘이며(<em>ta-a</em>), 쉼표는 조용한 <em>‘쉬’</em>나 손을 펴는 동작으로 느껴요(우리말 리듬 말 ‘타, 티티, 티카티카’와 같은 원리예요).
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Ta — 4분음표 (1박)</strong>
+              <span>박 위에 고르게 내딛는 차분한 한 걸음이에요.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (4분음표)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — 8분음표 둘 (한 박에 2개)</strong>
+              <span>한 박 안에 가볍고 고르게 들어가는 두 음절이에요.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (8분음표)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — 16분음표 넷 (한 박에 4개)</strong>
+              <span>한 박을 고르게 넷으로 나누는 재빠른 음절이에요.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (16분음표)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>모음 패턴: Ta · Ti-ti · Tiri-tiri · Ta</strong>
+              <span>일정한 박에 맞춰 음절을 두 번 소리 내어 말해 보세요.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ 패턴 재생</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. 경험이 먼저, 악보는 나중</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          코다이 교육의 핵심은 뚜렷한 세 단계로 이어져요:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>준비하기:</strong> 이름을 배우기 한참 전부터 쉬운 노래 속에서 새로운 음악 요소를 부르고, 손뼉 치고, 들어요.</li>
+          <li><strong>인식하기:</strong> 귀가 이미 그 소리를 익숙하게 알아들을 때 비로소 이름, 손기호, 기호를 만나요.</li>
+          <li><strong>익히고 옮기기:</strong> 새로운 멜로디에서 같은 패턴을 찾아내고, 읽고, 직접 불러요. 오선보로 가기 전 징검다리로 <strong>막대 기보법</strong>(리듬 기둥 아래에 계이름 첫 글자 <code>d r m s l</code>만 적는 방식)을 자주 써요.</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>민요와 최종 목표: 내청</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          코다이는 <strong>벨라 바르톡 (Béla Bartók)</strong>과 함께 수천 곡의 민요를 채집했어요. 세대를 거쳐 다듬어진 소박한 멜로디야말로 음악의 ‘모국어’이며, 합창과 예술 음악, 화성으로 자연스럽게 자라나는 가장 탄탄한 뿌리라고 믿었기 때문이에요. 반주 없이 부르는 2부 합창 연습도 피아노에 기대지 않고 맑고 정확한 음정을 세우는 힘을 길러 줘요.
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          이 모든 과정은 단 하나의 목표, <strong>내청</strong>을 향해요. 악보를 보면 머릿속에서 소리가 울리고, 음악을 들으면 음도와 리듬이 곧장 눈앞에 그려지는 힘이에요.
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Lauscher에서 코다이 방식을 바로 쓰는 방법</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>계이름과 음도 맞혀 부르기:</strong> 답을 누르기 전에 들린 음을 먼저 낮은 목소리로 계이름에 맞춰 흥얼거려 보세요.</li>
+          <li><strong>코다이 음절로 쓰는 리듬 바퀴:</strong> 참고 자료의 <strong>리듬과 박자</strong>를 열고 <strong>리듬 바퀴</strong>를 <strong>Kodály</strong>로 바꾼 뒤, 일정한 박에 맞춰 <em>Ta</em>, <em>Ti-ti</em> 등 아홉 가지 모양을 모두 말해 보세요.</li>
+          <li><strong>짧은 악구를 통째로 부르기:</strong> 멜로디와 리듬 연습에서는 작은 가락 한 덩어리를 전체로 받아들이세요. 음을 입력하기 전에 먼저 속으로 부르거나 손뼉 쳐 보세요.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">계이름 참고 자료로 가기 →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">리듬 바퀴 (코다이 음절)로 가기 →</button>
         </div>
       </div>
     `}];

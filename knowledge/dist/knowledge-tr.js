@@ -3582,150 +3582,150 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Nakarata girerken</h3>
         <p>İyi bildiğin bir nakaratın başını çal ve ilk notadan hemen sonra durdur. Birkaç saniye geri sar. Şarkıcı söze girmeden önce o notayı hafifçe mırıldan. Bir daha deneyip bu kez doğrudan ilk kelimeyi söylediğinde hangi sesten başlıyorsun?</p>
         <p>Mikrofonla geri bildirim almak istersen “<strong>Dereceleri tuttur</strong>” alıştırmasını dene.</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"Kodály Yöntemi","subtitle":"Şarkı söyleme, heceler ve el işaretleriyle içsel duyumu geliştirme","tag":"Yöntem","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">Müzik Pedagojisi ve Kulak Eğitimi</span>
+        <h2>Müzik herkesindir — kendi sesinle başlayarak</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>“Müzik herkesindir”</em> — Macar besteci ve eğitimci <strong>Zoltán Kodály</strong>’ın (1882–1967) yaşam boyu benimsediği ilke buydu. Yaklaşımı bir çalgı ya da kuru teori kurallarıyla değil, herkesin yanında taşıdığı enstrümanla başlar: <strong>insan sesi</strong>. Önce söyle ve duy, sonra adlandır ve oku — <strong>içsel duyum</strong> böyle gelişir.
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>Dinleme deneyi: So–Mi seslenişinden tam diziye</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            Kodály on iki yarım tonun tamamıyla başlamaz. Başlangıç noktası, dünya genelindeki çocuk şarkılarının en doğal aralığıdır: inen küçük üçlü <strong>So–Mi</strong> (Lauscher alıştırmalarında <strong>Sol–Mi</strong> olarak da adlandırılır) — tıpkı neşeli bir <em>“guguk!”</em> seslenişi gibi. Ardından <strong>La</strong>, sonra <strong>Do</strong> ve <strong>Re</strong> gelir; böylece yarım tonsuz <strong>pentatonik dizi</strong> ortaya çıkar. Ancak bu beş ses zahmetsizce oturduktan sonra <strong>Fa</strong> ve <strong>Ti</strong> yarım ton çekimleriyle devreye girer.
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (küçük üçlü)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonik (Do–Re–Mi–So–La)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ Fa ve Ti ile (majör dizi)</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            Önce <strong>So–Mi</strong>’yi alçak sesle mırıldan. Sonra pentatonik dizinin ne kadar açık ve dingin tınladığını — dördüncü örnekte ise <strong>Fa</strong> ve <strong>Ti</strong>’nin Mi ile Do’ya doğru nasıl güçlü bir çekim getirdiğini dinle.
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>Birbirini güçlendiren dört araç</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          Kodály yönteminin her parçasını sıfırdan icat etmedi. Macar öğretmenler ve meslektaşlarıyla birlikte Avrupa’nın dört bir yanından kendini kanıtlamış fikirleri derledi ve bunları ilk şarkılardan akıcı deşifre şarkı söylemeye uzanan tutarlı bir yolda birleştirdi.
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. Göreceli solfej (Do–Re–Mi–Fa–So–La–Ti)</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          Kökleri <em>Arezzolu Guido</em>’ya ve İngiliz <em>Tonic Sol-fa</em> sistemine (Sarah Glover ve John Curwen) uzanan göreceli solfej, <strong>Do</strong> hecesini her zaman majör tonalitenin toniğine yerleştirir — parça ister Do majör, ister Fa majör, ister Mi♭ majör olsun. Kulağın, tekil nota harfleri yerine her sesin tonalitedeki <strong>işlevini</strong> öğrenir.
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>Dinleme karşılaştırması: Farklı tonalite, aynı heceler</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            Her iki örnek de birebir aynı <strong>Do–Mi–So–La–So–Mi–Do</strong> motifini çalar — önce Do sesi olarak C ile, sonra Do sesi olarak F ile. Nota harflerinden çok dizi derecelerinin hissiyatına odaklan:
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Do majörde motif (Do = C)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Fa majörde motif (Do = F)</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>Peki minör tonalitelerde nasıl işler?</strong> Macar Kodály geleneğinde ilgili minör <strong>La</strong> ile başlar (<em>La–Ti–Do–Re–Mi–Fa–So</em>); böylece ilgili majör ve minör arasında heceler aynı kalır. Lauscher’da İngilizce, Almanca ve Türkçe solfej varsayılan olarak <strong>Do tabanlı minör</strong> (♭3, ♭6, ♭7 ile <em>Do–Re–Me–Fa–Sol–Le–Te</em>) kullanırken; Macarca, Japonca ve Korece <strong>La tabanlı minör</strong> kullanır. Her iki yol da aynı işlevsel kulağı eğitir.
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. Curwen el işaretleri</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          19. yüzyılda John Curwen tarafından geliştirilen ve Kodály eğitimiyle dünyaya yayılan el işaretleri, her heceyi bedenin önünde uygun yükseklikteki belirgin bir el şekliyle eşleştirir. Ezgisel çekimi kelimenin tam anlamıyla görür ve hissedersin: <strong>Fa</strong>’da başparmak aşağıya, Mi’ye doğru uzanır; <strong>Ti</strong>’de ise işaret parmağı yukarıdaki Do’ya yönelir.
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-desc">Bel hizasında kapalı yumruk — sakin dayanak</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-desc">Yukarı açılı düz el — hafif yükseliş</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-desc">Yatay düz el — sıcak ve dengeli</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-desc">Aşağı bakan başparmak — Mi’ye net çekim</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-desc">İçe dönük avuç — açık ve parlak</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-desc">Yumuşakça kavisli el — nazik ve süzülen</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-desc">Yukarı bakan işaret parmağı — tiz Do’ya yöneltir</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. Ritim heceleri (Ta, Ti-ti, Tiri-tiri)</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          Aimé Paris ve Émile Chevé’nin Fransız sisteminden uyarlanan ritim heceleri, kesir hesabına girmeden önce ritimleri sesli söylemeni sağlar. Her nota değerinin kendine özgü bir telaffuz hissi vardır — Macar sınıflarında dörtlük nota <em>tá</em> diye söylenir, ikilik nota uzatılır (<em>ta-a</em>), sus ise hafif bir <em>ş</em> ya da elleri açma hareketiyle hissedilir.
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Ta — Dörtlük nota (1 vuruş)</strong>
+              <span>Tam nabız üzerinde atılan tek ve dengeli bir adım.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (dörtlük)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — İki sekizlik nota (vuruş başına 2)</strong>
+              <span>Tek bir vuruşa sığan iki net ve eşit hece.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (sekizlik)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — Dört onaltılık nota (vuruş başına 4)</strong>
+              <span>Tek nabız vuruşuna yayılan dört hızlı ve eşit hece.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (onaltılık)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>Birleşik kalıp: Ta · Ti-ti · Tiri-tiri · Ta</strong>
+              <span>Sabit nabız üzerinde heceleri iki kez yüksek sesle söyle.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Kalıbı çal</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. Önce deneyim, sonra nota yazısı</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          Kodály pedagojisinin merkezinde üç adımlı bir sıra yer alır:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>Hazırlama:</strong> Yeni bir müzik ögesini adlandırmadan çok önce basit şarkıların içinde söyler, alkışlar ve duyarsın.</li>
+          <li><strong>Sunma:</strong> Kulağın sesi zaten tanıdığında, o öge adını, el işaretini ve yazılı simgesini alır.</li>
+          <li><strong>Pekiştirme:</strong> Kalıbı yeni ezgilerde tanır, okur ve söylersin — tam beş çizgili dizeğe geçmeden önce köprü olarak çoğu zaman <strong>çubuk notasyon</strong> (altında yalnızca hece baş harfleri <code>d r m s l</code> bulunan ritim sapları) ile başlarsın.</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>Halk şarkıları ve amaç: içsel duyum</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          <strong>Béla Bartók</strong> ile birlikte Kodály binlerce halk şarkısı derledi. Kuşaklar boyunca şekillenmiş yalın ezgilerin müzikal bir “ana dil” oluşturduğuna inanıyordu — koro şarkıcılığı, sanat müziği ve armoni için en doğal temel. Eşliksiz iki sesli şan alıştırmaları da piyanoya yaslanmadan temiz ve dikkatli entonasyonu geliştirir.
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          Her adım tek bir amaca hizmet eder: <strong>içsel duyuma</strong>. Yazılı bir cümleye bakıp onu zihninde duyarsın — müzik duyduğunda da dereceleri ve ritimleri hemen zihninde şekillenir.
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Lauscher’da Kodály yaklaşımını nasıl kullanırsın</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>Solfej ve Dereceleri tuttur:</strong> Yanıtına dokunmadan önce notayı kendi hecesiyle alçak sesle mırıldan.</li>
+          <li><strong>Kodály heceli Ritim Çarkı:</strong> <strong>Ritim ve Ölçüler</strong> rehberini aç, <strong>Ritim Çarkı</strong>’nı <strong>Kodály</strong> moduna geçir ve sabit vuruşla birlikte <em>Ta</em>, <em>Ti-ti</em> ve dokuz kalıbın tamamını seslendir.</li>
+          <li><strong>Kısa cümleleri bütün olarak söyle:</strong> Ezgi ve ritim alıştırmalarında küçük cümleyi bir bütün olarak algıla — notaları girmeden önce içinden söyle veya alkışla.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">Solfej başvuru rehberine git →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">Ritim Çarkı’na git (Kodály heceleri) →</button>
         </div>
       </div>
     `}];

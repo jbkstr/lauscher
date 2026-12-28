@@ -3613,150 +3613,150 @@ const KNOWLEDGE_ARTICLES_JA = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>サビの出だしに合わせて</h3>
         <p>知っている曲のサビの出だしを鳴らして、最初の音のすぐあとで止めます。数秒戻って、歌が始まる前に、その音を小さくハミングします。もう一度、今度は最初の言葉からすぐに歌うと、どこに着きますか？</p>
         <p>マイクで確かめたいときは、<strong>音階の音を歌う</strong>の練習を試してみましょう。</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"コダーイ・メソッド","subtitle":"歌声・階名・ハンドサインで育てる「頭の中で聴く力」","tag":"指導法","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">音楽教育とソルフェージュ</span>
+        <h2>音楽はすべての人のもの — 自分の声から始める耳づくり</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>「音楽はすべての人のもの」</em>——この言葉は、ハンガリーの作曲家・音楽教育家<strong>ゾルターン・コダーイ（Zoltán Kodály）</strong>（1882–1967）の生涯の信念を表しています。彼の指導法は、楽器や難しい理論の規則からではなく、誰もがすでに持っている楽器、すなわち<strong>自分の声</strong>から始まります。まず歌って聴き、そのあとで名前をつけ、読む——こうして<strong>内なる聴覚（頭の中で音を鳴らす力）</strong>が育ちます。
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>聴く実験：ソ–ミの呼びかけから全音階へ</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            コダーイ法は、12の半音すべてから始めるわけではありません。出発点は、世界中の子どもの歌に現れる最も自然な音程、下行する短3度<strong>ソ–ミ</strong>（英語のコダーイ表記では So–Mi、Lauscherの練習では<strong>ソ–ミ</strong>）——まるで<em>「カッコー！」</em>と遊びで呼び合うような響きです。次に<strong>ラ</strong>が加わり、続いて<strong>ド</strong>と<strong>レ</strong>が入ると、半音のない<strong>ペンタトニック（五音音階）</strong>が完成します。この5つの音が無理なく体に染みこんでから、半音の引力をもつ<strong>ファ</strong>と<strong>ティ</strong>（日本ではシ）が登場します。
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ ソ–ミ（短3度）</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ ソ–ラ–ソ–ミ</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ ペンタトニック（ド–レ–ミ–ソ–ラ）</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ ファとティを加える（長音階）</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            まず<strong>ソ–ミ</strong>を小さな声でハミングしてみましょう。次に、ペンタトニックがどれほど開けて落ち着いた響きに聞こえるか、そして4つ目の例で<strong>ファ</strong>と<strong>ティ</strong>が加わると、ミとドへ向かう強い引力が一気に生まれるのを聴き取ってみましょう。
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>響き合う4つの道具</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          コダーイは指導法の部品をすべてゼロから発明したわけではありません。ハンガリーの教師や仲間たちとともに、ヨーロッパ各地の実践で確かめられたアイデアを集め、最初のわらべうたから楽譜をすらすら歌う視唱までを一本の道にまとめました。
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. 移動ド唱法（ド–レ–ミ–ファ–ソ–ラ–ティ）</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          ルーツは<em>グイード・ダレッツォ</em>からイギリスの<em>トニック・ソルファ</em>（サラ・グローヴァーとジョン・カーウェン）にさかのぼります。移動ドでは、曲がハ長調でもヘ長調でも変ホ長調でも、長調の主音はいつでも<strong>ド</strong>です。ばらばらの絶対音名ではなく、調の中での音それぞれの<strong>役割</strong>を耳が覚えます。
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>聴き比べ：調が違っても、階名は同じ</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            2つの例はまったく同じ動機<strong>ド–ミ–ソ–ラ–ソ–ミ–ド</strong>を鳴らします——最初はCをドとして、次はFをドとして。音名（文字）ではなく、音度の感覚に注目して聴いてみましょう：
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ ハ長調の動機（ド = C）</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ ヘ長調の動機（ド = F）</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>短調はどうなるでしょう？</strong> ハンガリーのコダーイ教育では、平行調の短調は<strong>ラ</strong>から始まります（<em>ラ–ティ–ド–レ–ミ–ファ–ソ</em>。日本の学校では第7音をシと呼びます）。そのため、平行する長調と短調で同じ階名をそのまま使えます。Lauscherでは、英語とドイツ語の階名は標準で<strong>ド基準の短調</strong>（♭3・♭6・♭7を含む<em>Do–Re–Me–Fa–Sol–Le–Te</em>）を使いますが、日本語・韓国語・ハンガリー語では<strong>ラ基準の短調</strong>を採用しています。どちらの道も、同じ機能的な耳を育てます。
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. カーウェンのハンドサイン</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          19世紀にジョン・カーウェンが考案し、コダーイ教育によって世界中に広まったハンドサインは、それぞれの階名に固有の手の形と体の前の高さを結びつけます。音の向かう先を目と体で感じ取れるのが特徴です——<strong>ファ</strong>では親指が下のミを指し、<strong>ティ</strong>では人差し指が上の高いドを指します。
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-sym">ド</span>
+            <span class="nns-legend-desc">お腹の高さで握りこぶし — 穏やかなよりどころ</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-sym">レ</span>
+            <span class="nns-legend-desc">平らな手を斜め上へ — 軽い上昇感</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-sym">ミ</span>
+            <span class="nns-legend-desc">水平な平手 — 温かく落ち着いた響き</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-sym">ファ</span>
+            <span class="nns-legend-desc">親指を下に向ける — ミへ引かれる感覚</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-sym">ソ</span>
+            <span class="nns-legend-desc">手のひらを体側へ — 開けて明るい響き</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-sym">ラ</span>
+            <span class="nns-legend-desc">力を抜いて丸めた手 — やわらかく浮かぶ</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-sym">ティ</span>
+            <span class="nns-legend-desc">人差し指を上に向ける — 高いドへ導く（日本ではシ）</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. リズム言葉（Ta、Ti-ti、Tiri-tiri）</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          フランスのエメ・パリスとエミール・シュヴェの方法をもとにしたリズム言葉を使うと、分数の計算をする前にリズムを声に出して感じ取れます。音の長さごとに口の感覚があり、ハンガリーの音楽教室では4分音符を<em>tá</em>、2分音符を伸ばして<em>ta-a</em>と発音し、休符は小さな<em>「シッ」</em>や静かに手を開く動きで感じます（日本のタン・タタ・タカタカに相当します）。
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Ta — 4分音符（1拍）</strong>
+              <span>拍のちょうど真上に乗る、落ち着いた一歩。</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta（4分音符）</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — 8分音符2つ（1拍に2つ）</strong>
+              <span>1拍の中にきびきびと均等に入る2つの音節。</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti（8分音符）</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — 16分音符4つ（1拍に4つ）</strong>
+              <span>1つの拍を均等に4つに分ける軽快な音節。</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri（16分音符）</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>組み合わせパターン：Ta · Ti-ti · Tiri-tiri · Ta</strong>
+              <span>一定の拍に合わせて、リズム言葉を2回声に出して唱えてみましょう。</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ パターンを再生</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. 体験が先、記譜はあと</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          コダーイの指導法の中核には、次の3つの明確な段階があります：
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>準備（Prepare）：</strong>名前を知るずっと前に、やさしい歌の中で新しい音のしくみを歌い、手拍子し、聴き慣れます。</li>
+          <li><strong>意識化（Present）：</strong>耳がその響きをすでに知っている段階で、名前、ハンドサイン、楽譜の記号と結びつけます。</li>
+          <li><strong>練習と応用（Practice）：</strong>新しいメロディの中でその型を見分け、読み、歌います——五線譜に入る前の橋渡しとして、<strong>棒記譜法</strong>（リズムの符尾の下に階名の頭文字<code>d r m s l</code>だけを記す方法）がよく使われます。</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>民謡と究極の目的：内なる聴覚</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          コダーイは<strong>バルトーク・ベーラ（Béla Bartók）</strong>とともに何千もの民謡を収集しました。何世代にもわたって歌い継がれた素朴なメロディこそ音楽の「母語」であり、合唱、芸術音楽、和声へと自然に進む最良の土台だと考えたのです。伴奏なしの二部合唱の練習は、ピアノに頼らずに澄んだ音程を保つ力も育てます。
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          すべての積み重ねが目指すのは、ただひとつ<strong>内なる聴覚</strong>です。楽譜を見れば頭の中に音楽が鳴り、音楽を聴けば音度やリズムがすぐに浮かび上がる力です。
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Lauscherでコダーイの考え方を活かすには</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>階名（ドレミ）と音階の音を歌う：</strong>答えをタップする前に、聴こえた音をまず小声で階名（ドレミ）にして歌い返してみましょう。</li>
+          <li><strong>コダーイ音節のリズムの輪：</strong>リファレンスの<strong>リズムと拍子</strong>を開き、<strong>リズムの輪</strong>の表示を<strong>Kodály</strong>に切り替えて、一定の拍に合わせて<em>Ta</em>や<em>Ti-ti</em>など9つの形すべてを声に出してみましょう。</li>
+          <li><strong>短いフレーズをひとまとまりで歌う：</strong>メロディやリズムの練習では、小さなまとまりを全体として捉え、入力する前に頭の中で歌ったり手拍子したりしてみましょう。</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">階名と音度のリファレンスへ →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">リズムの輪（コダーイ音節）へ →</button>
         </div>
       </div>
     `}];

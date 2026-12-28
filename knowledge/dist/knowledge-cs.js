@@ -3535,150 +3535,150 @@ const KNOWLEDGE_ARTICLES_CS = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Tvůj nástup v refrénu</h3>
         <p>Přehraj začátek známého refrénu a hned po prvním tónu zastav. Přetoč o pár sekund zpátky. Zabroukej tón potichu ještě dřív, než hlas nastoupí. Kde přistaneš, když to potom zkusíš hned s prvním slovem?</p>
         <p>Jestli chceš zpětnou vazbu přes mikrofon, vyzkoušej <strong>Zpívání stupňů</strong>.</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"Kodályova metoda","subtitle":"Zpěvem, slabikami a ručními znaky k vnitřnímu sluchu","tag":"Metoda","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">Hudební pedagogika &amp; sluchová výchova</span>
+        <h2>Hudba patří všem – počínaje tvým vlastním hlasem</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>„Hudba patří všem“</em> – toto přesvědčení provázelo celoživotní dílo maďarského skladatele a hudebního pedagoga <strong>Zoltána Kodályho</strong> (1882–1967). Jeho metoda nezačíná nástrojem ani suchými pravidly teorie, ale nástrojem, který má každý už v sobě: <strong>lidským hlasem</strong>. Nejprve zpívat a poslouchat, potom pojmenovat a číst – tak roste <strong>vnitřní sluch</strong>.
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>Poslechový pokus: Od volání So–Mi k celé stupnici</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            Kodály nezačíná všemi dvanácti půltóny. Výchozím bodem je nejpřirozenější interval dětských písní po celém světě: klesající malá tercie <strong>So–Mi</strong> (ve cvičeních v Lauscheru nazývaná <strong>Sol–Mi</strong>), jako hravé <em>„ku-ku!“</em>. Pak přibude <strong>La</strong>, potom <strong>Do</strong> a <strong>Re</strong> – a vznikne bezpůltónová <strong>pentatonická stupnice</strong>. Teprve když těchto pět tónů zní zcela přirozeně, vstupují do hry <strong>Fa</strong> a <strong>Ti</strong> se svým půltónovým pnutím.
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (malá tercie)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonika (Do–Re–Mi–So–La)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ S Fa &amp; Ti (durová stupnice)</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            Nejprve si tiše zazpívej nebo zabroukej <strong>So–Mi</strong>. Potom poslouchej, jak otevřeně a klidně pentatonická stupnice působí – a jak <strong>Fa</strong> a <strong>Ti</strong> ve čtvrté ukázce najednou vnášejí silný tah směrem k Mi a Do.
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>Čtyři nástroje, které se navzájem posilují</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          Kodály nevymyslel každou část své metody z ničeho. Spolu s maďarskými učiteli a kolegy shromáždil osvědčené postupy z celé Evropy a spojil je v ucelenou cestu od prvních písniček k jistému zpěvu z listu.
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. Relativní solmizace (Do–Re–Mi–Fa–So–La–Ti)</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          Myšlenka sahá od <em>Guida z Arezza</em> k anglické metodě <em>Tonic Sol-fa</em> (Sarah Gloverová a John Curwen): v relativní solmizaci je <strong>Do</strong> vždy základním tónem durové tóniny – ať je skladba v C dur, F dur nebo Es dur. Ucho se tak učí vnímat <strong>roli</strong> každého tónu v tónině místo izolovaných písmenných názvů.
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>Poslechové srovnání: Jiná tónina, stejné slabiky</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            Obě ukázky hrají přesně tentýž motiv <strong>Do–Mi–So–La–So–Mi–Do</strong> – nejprve s C jako Do, potom s F jako Do. Zaměř se na charakter jednotlivých stupňů stupnice spíš než na názvy not:
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motiv v tónině C dur (Do = C)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motiv v tónině F dur (Do = F)</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>A jak je to s moll?</strong> V maďarské kodályovské výuce začíná paralelní moll na slabice <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), takže slabiky zůstávají mezi paralelní dur a moll stejné. V Lauscheru používá solmizace v češtině, němčině a angličtině jako výchozí <strong>moll vycházející z Do</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> s ♭3, ♭6, ♭7), zatímco maďarština, japonština a korejština používají <strong>moll vycházející z La</strong>. Obě cesty cvičí týž funkční sluch.
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. Curwenovy ruční znaky</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          Ruční znaky, které v 19. století vytvořil John Curwen a Kodályho výuka je proslavila po celém světě, přiřazují každé slabice vlastní tvar ruky v odpovídající výšce před tělem. Melodické napětí tak doslova vidíš a cítíš: u <strong>Fa</strong> směřuje palec dolů k Mi, zatímco u <strong>Ti</strong> míří ukazováček vzhůru k vysokému Do.
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-desc">Zavřená pěst ve výšce pasu – klidná kotva</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-desc">Plochá ruka šikmo vzhůru – lehký vzlet</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-desc">Vodorovná plochá ruka – vřelá a vyrovnaná</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-desc">Palec ukazuje dolů – zřetelný tah k Mi</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-desc">Dlaň obrácená k tělu – otevřená a jasná</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-desc">Měkce klenutá ruka – jemná a vznášivá</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-desc">Ukazováček směřuje vzhůru – vede k vysokému Do</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. Rytmické slabiky (Ta, Ti-ti, Tiri-tiri)</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          Rytmické slabiky, převzaté z francouzského systému Aimého Parise a Émila Chevého, umožňují vyslovovat rytmy nahlas dřív, než začneš počítat zlomky. Každá délka má v ústech svůj vlastní pocit – v maďarských třídách se čtvrťová nota říká <em>tá</em>, půlová se protáhne (<em>ta-a</em>) a pomlka se prožije tichým <em>š</em> nebo rozevřením dlaní.
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Ta — Čtvrťová nota (1 doba)</strong>
+              <span>Jeden klidný, rovnoměrný krok přesně na puls.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (čtvrťová)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — Dvě osminové noty (2 na dobu)</strong>
+              <span>Dvě svižné, stejnoměrné slabiky v rámci jedné doby.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (osminové)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — Čtyři šestnáctinové noty (4 na dobu)</strong>
+              <span>Čtyři rychlé, rovnoměrné slabiky na jeden základní puls.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (šestnáctinové)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>Spojený vzor: Ta · Ti-ti · Tiri-tiri · Ta</strong>
+              <span>Říkej slabiky nahlas dvakrát do stálého pulsu.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Přehrát vzor</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. Nejprve prožitek, potom notový zápis</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          Jádro Kodályho pedagogiky stojí na jasném tříkrokovém postupu:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>Příprava:</strong> Nový hudební prvek zpíváš, tleskáš a slyšíš v jednoduchých písních dávno předtím, než ho pojmenuješ.</li>
+          <li><strong>Uvědomění:</strong> Jakmile tvé ucho zvuk už bezpečně zná, dostane své jméno, ruční znak a psanou značku.</li>
+          <li><strong>Procvičování:</strong> Vzor poznáváš, čteš a zpíváš v nových melodiích – často nejprve ve zkrácené <strong>tyčinkové notaci</strong> (nožičky not pro rytmus a pod nimi jen počáteční písmena slabik <code>d r m s l</code>) jako mostu k plné pětilinkové notové osnově.</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>Lidové písně a cíl: vnitřní sluch</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          Společně s <strong>Bélou Bartókem</strong> nasbíral Kodály tisíce lidových písní. Věřil, že prosté melodie formované po generace tvoří hudební „mateřštinu“ – nejpřirozenější základ pro sborový zpěv, umělou hudbu a vícehlas. Jeho dvojhlasá pěvecká cvičení bez doprovodu navíc cvičí čistou, soustředěnou intonaci bez opory o klavír.
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          Každý krok slouží jedinému cíli: <strong>vnitřnímu sluchu</strong>. Podíváš se na zapsanou frázi a slyšíš ji v duchu – a když slyšíš hudbu, její stupně a rytmy před tebou okamžitě dostávají jasný tvar.
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Jak využít Kodályho přístup v Lauscheru</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>Solmizace a Zpívání stupňů:</strong> Hledaný tón si nejprve tiše zabroukej na jeho slabiku, než klepneš na odpověď.</li>
+          <li><strong>Rytmické kolo s Kodályho slabikami:</strong> Otevři <strong>Rytmus a takty</strong>, přepni <strong>Rytmické kolo</strong> na <strong>Kodály</strong> a odříkávej <em>Ta</em>, <em>Ti-ti</em> i všech devět figur do stejného pulsu.</li>
+          <li><strong>Zpívej krátké fráze vcelku:</strong> V melodických a rytmických cvičeních vnímej krátký obrat jako celek – nejprve si ho v duchu zazpívej nebo vytleskej, pak teprve zadávej noty.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">Otevřít přehled Solmizace →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">Přejít na Rytmické kolo (Kodályho slabiky) →</button>
         </div>
       </div>
     `}];

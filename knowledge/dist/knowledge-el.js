@@ -3610,150 +3610,150 @@ const KNOWLEDGE_ARTICLES_EL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Η είσοδός σου στο ρεφρέν</h3>
         <p>Βάλε να παίξει η αρχή ενός γνωστού σου ρεφρέν και πάτησε παύση αμέσως μετά την πρώτη νότα. Γύρισε λίγα δευτερόλεπτα πίσω. Σιγοτραγούδησε τη νότα πριν μπει η φωνή. Σε ποια νότα πέφτεις αν δοκιμάσεις ξανά τραγουδώντας κατευθείαν την πρώτη λέξη;</p>
         <p>Αν θέλεις να ελέγξεις με το μικρόφωνο πόσο κοντά έφτασες στη νότα, δοκίμασε την άσκηση «<strong>Τραγούδησε βαθμίδες</strong>».</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"Η μέθοδος Kodály","subtitle":"Με τραγούδι, συλλαβές και χειρονομίες προς την εσωτερική ακοή","tag":"Μέθοδος","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">Μουσική παιδαγωγική και εξάσκηση ακοής</span>
+        <h2>Η μουσική ανήκει σε όλους — ξεκινώντας από τη δική σου φωνή</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>«Η μουσική ανήκει σε όλους»</em> — αυτή η πεποίθηση καθοδήγησε τον Ούγγρο συνθέτη και παιδαγωγό <strong>Zoltán Kodály</strong> (1882–1967). Αντί να ξεκινά από ένα όργανο ή από στεγνούς κανόνες θεωρίας, η προσέγγισή του αρχίζει από το όργανο που κουβαλά καθένας μαζί του: <strong>την ανθρώπινη φωνή</strong>. Πρώτα τραγούδα και άκου, έπειτα ονόμασε και διάβασε — έτσι αναπτύσσεται η <strong>εσωτερική ακοή</strong>.
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>Πείραμα ακρόασης: Από το κάλεσμα So–Mi στην πλήρη κλίμακα</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            Ο Kodály δεν ξεκινά με και τα δώδεκα ημιτόνια. Η αφετηρία είναι το πιο φυσικό διάστημα στα παιδικά τραγούδια όλου του κόσμου: η κατιούσα μικρή τρίτη <strong>So–Mi</strong> (στις ασκήσεις του Lauscher λέγεται και <strong>Sol–Mi</strong>), σαν το παιχνιδιάρικο κάλεσμα <em>«κούκου!»</em>. Έπειτα έρχεται το <strong>La</strong>, μετά το <strong>Do</strong> και το <strong>Re</strong> — και έχεις την <strong>πεντατονική κλίμακα</strong> χωρίς ημιτόνια. Μόνο όταν αυτοί οι πέντε φθόγγοι βγαίνουν αβίαστα, μπαίνουν το <strong>Fa</strong> και το <strong>Ti</strong> με την ημιτονιακή τους έλξη.
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (μικρή τρίτη)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Πεντατονική (Do–Re–Mi–So–La)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ Με Fa και Ti (μείζονα κλίμακα)</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            Μουρμούρισε πρώτα απαλά το <strong>So–Mi</strong>. Έπειτα άκου πόσο ανοιχτή και ήρεμη ακούγεται η πεντατονική κλίμακα — και πώς στο τέταρτο παράδειγμα το <strong>Fa</strong> και το <strong>Ti</strong> φέρνουν ξαφνικά τάση που τραβά προς το Mi και το Do.
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>Τέσσερα εργαλεία που ενισχύουν το ένα το άλλο</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          Ο Kodály δεν επινόησε κάθε κομμάτι της μεθόδου του από το μηδέν. Μαζί με Ούγγρους δασκάλους και συνεργάτες συγκέντρωσε δοκιμασμένες ιδέες από όλη την Ευρώπη και τις ένωσε σε μια ενιαία διαδρομή από τα πρώτα τραγούδια ως την άνετη ανάγνωση παρτιτούρας εκ πρώτης όψεως.
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. Σχετικό σολφέζ (Do–Re–Mi–Fa–So–La–Ti)</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          Με ρίζες στον <em>Guido d’Arezzo</em> και το αγγλικό σύστημα <em>Tonic Sol-fa</em> (Sarah Glover και John Curwen), το σχετικό σολφέζ τοποθετεί πάντα το <strong>Do</strong> στην τονική μιας μείζονας τονικότητας — αν το κομμάτι βρίσκεται σε Ντο μείζονα, Φα μείζονα ή Μι♭ μείζονα. Το αυτί σου μαθαίνει τον <strong>ρόλο</strong> κάθε φθόγγου στην τονικότητα αντί για μεμονωμένα ονόματα νοτών.
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>Σύγκριση ακρόασης: Άλλη τονικότητα, ίδιες συλλαβές</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            Και τα δύο παραδείγματα παίζουν ακριβώς το ίδιο μοτίβο <strong>Do–Mi–So–La–So–Mi–Do</strong> — πρώτα με το Ντο ως Do και έπειτα με το Φα ως Do. Εστίασε στην αίσθηση των βαθμίδων της κλίμακας και όχι στα ονόματα των νοτών:
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Μοτίβο σε Ντο μείζονα (Do = C)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Μοτίβο σε Φα μείζονα (Do = F)</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>Τι γίνεται στις ελάσσονες τονικότητες;</strong> Στην ουγγρική παράδοση Kodály, η σχετική ελάσσονα ξεκινά από το <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), κρατώντας τις ίδιες συλλαβές ανάμεσα στη σχετική μείζονα και ελάσσονα. Στο Lauscher, το αγγλικό, το γερμανικό και το ελληνικό σολφέζ χρησιμοποιούν από προεπιλογή <strong>ελάσσονα με βάση το Do</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> με ♭3, ♭6, ♭7), ενώ τα ουγγρικά, τα ιαπωνικά και τα κορεατικά χρησιμοποιούν <strong>ελάσσονα με βάση το La</strong>. Και οι δύο δρόμοι εξασκούν την ίδια λειτουργική ακοή.
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. Χειρονομίες Curwen</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          Αναπτύχθηκαν από τον John Curwen τον 19ο αιώνα και έγιναν παγκοσμίως γνωστές μέσα από τη διδασκαλία Kodály: οι χειρονομίες συνδυάζουν κάθε συλλαβή με ένα ξεχωριστό σχήμα χεριού στο αντίστοιχο ύψος μπροστά από το σώμα. Μπορείς κυριολεκτικά να δεις και να νιώσεις τη μελωδική τάση: στο <strong>Fa</strong> ο αντίχειρας δείχνει προς τα κάτω προς το Mi, ενώ στο <strong>Ti</strong> ο δείκτης δείχνει προς τα πάνω προς το ψηλό Do.
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-desc">Κλειστή γροθιά στο ύψος της μέσης — ήρεμη άγκυρα</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-desc">Επίπεδη παλάμη με κλίση προς τα πάνω — απαλή ανύψωση</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-desc">Οριζόντια επίπεδη παλάμη — ζεστή και ισορροπημένη</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-desc">Αντίχειρας προς τα κάτω — καθαρή έλξη προς το Mi</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-desc">Παλάμη στραμμένη προς τα μέσα — ανοιχτή και φωτεινή</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-desc">Χαλαρά κυρτωμένο χέρι — απαλό και αιωρούμενο</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-desc">Δείκτης προς τα πάνω — οδηγεί στο ψηλό Do</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. Ρυθμικές συλλαβές (Ta, Ti-ti, Tiri-tiri)</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          Προσαρμοσμένες από το γαλλικό σύστημα των Aimé Paris και Émile Chevé, οι ρυθμικές συλλαβές σού επιτρέπουν να λες ρυθμούς δυνατά πριν από κάθε υπολογισμό με κλάσματα. Κάθε αξία έχει τη δική της αίσθηση στην ομιλία — στις ουγγρικές τάξεις το τέταρτο λέγεται <em>tá</em>, το μισό κρατιέται (<em>ta-a</em>) και η παύση αποδίδεται με ένα σιγανό <em>ς</em> ή άνοιγμα των χεριών.
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Ta — Τέταρτο (1 χτύπος)</strong>
+              <span>Ένα σταθερό βήμα ακριβώς πάνω στον παλμό.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (τέταρτο)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — Δύο όγδοα (2 ανά χτύπο)</strong>
+              <span>Δύο καθαρές, ισόχρονες συλλαβές μέσα σε έναν χτύπο.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (όγδοα)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — Τέσσερα δέκατα έκτα (4 ανά χτύπο)</strong>
+              <span>Τέσσερις γρήγορες, ισόχρονες συλλαβές σε έναν παλμό.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (δέκατα έκτα)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>Συνδυασμένο μοτίβο: Ta · Ti-ti · Tiri-tiri · Ta</strong>
+              <span>Πες τις συλλαβές δυνατά δύο φορές πάνω στον σταθερό παλμό.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Αναπαραγωγή μοτίβου</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. Πρώτα βίωμα, έπειτα γραφή</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          Στην καρδιά της παιδαγωγικής Kodály βρίσκεται μια ακολουθία τριών βημάτων:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>Προετοιμασία:</strong> Τραγουδάς, χτυπάς παλαμάκια και ακούς ένα νέο μουσικό στοιχείο μέσα σε απλά τραγούδια, πολύ πριν το ονομάσεις.</li>
+          <li><strong>Συνειδητοποίηση:</strong> Μόλις το αυτί σου αναγνωρίζει ήδη τον ήχο, παίρνει το όνομα, τη χειρονομία και το γραπτό του σύμβολο.</li>
+          <li><strong>Εξάσκηση:</strong> Αναγνωρίζεις, διαβάζεις και τραγουδάς το μοτίβο σε νέες μελωδίες — συχνά ξεκινώντας από <strong>ραβδοσημειογραφία</strong> (ουρές ρυθμού με μόνο τα αρχικά των συλλαβών <code>d r m s l</code> από κάτω) ως γέφυρα προς το πλήρες πεντάγραμμο.</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>Δημοτικά τραγούδια και ο στόχος: εσωτερική ακοή</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          Μαζί με τον <strong>Béla Bartók</strong>, ο Kodály συνέλεξε χιλιάδες δημοτικά τραγούδια. Πίστευε ότι οι απλές μελωδίες που διαμορφώθηκαν μέσα από γενιές αποτελούν μια μουσική «μητρική γλώσσα» — το πιο φυσικό θεμέλιο για χορωδιακό τραγούδι, έντεχνη μουσική και αρμονία. Οι δίφωνες φωνητικές ασκήσεις του χωρίς συνοδεία εξασκούν επίσης καθαρό, προσεκτικό τονισμό χωρίς στήριγμα σε πιάνο.
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          Κάθε βήμα υπηρετεί έναν στόχο: την <strong>εσωτερική ακοή</strong>. Κοιτάζεις μια γραμμένη φράση και την ακούς στο μυαλό σου — και όταν ακούς μουσική, οι βαθμίδες και οι ρυθμοί της παίρνουν αμέσως μορφή.
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Πώς να αξιοποιήσεις την προσέγγιση Kodály στο Lauscher</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>Σολφέζ και Τραγούδησε βαθμίδες:</strong> Μουρμούρισε απαλά τη νότα στη συλλαβή της πριν πατήσεις την απάντησή σου.</li>
+          <li><strong>Τροχός ρυθμού με συλλαβές Kodály:</strong> Άνοιξε το τμήμα <strong>Ρυθμός και μέτρα</strong>, γύρισε τον <strong>Τροχό ρυθμού</strong> στο <strong>Kodály</strong> και πες <em>Ta</em>, <em>Ti-ti</em> και και τα εννέα σχήματα πάνω στον σταθερό χτύπο.</li>
+          <li><strong>Τραγούδησε σύντομες φράσεις ολόκληρες:</strong> Στις ασκήσεις μελωδίας και ρυθμού, πιάσε τη μικρή φράση σαν σύνολο — τραγούδησε ή χτύπησέ τη εσωτερικά πριν περάσεις τις νότες.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">Στο υλικό αναφοράς Σολφέζ →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">Στον Τροχό ρυθμού (συλλαβές Kodály) →</button>
         </div>
       </div>
     `}];

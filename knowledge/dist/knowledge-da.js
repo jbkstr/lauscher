@@ -3671,150 +3671,150 @@ const KNOWLEDGE_ARTICLES_DA = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Når du kommer ind i omkvædet</h3>
         <p>Spil starten af et omkvæd du kender godt, og sæt på pause lige efter første tone. Spol nogle sekunder tilbage. Nyn tonen svagt før sangstemmen kommer ind. Hvor havner du hvis du prøver igen og synger det første ordet med det samme?</p>
         <p>Vil du ha tilbagemelding via mikrofonen, kan du prøve »<strong>Syng trin</strong>«.</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"Kodály-metoden","subtitle":"Opbyg indre hørelse med sang, stavelser og håndtegn","tag":"Metode","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">Musikpædagogik &amp; hørelære</span>
+        <h2>Musik tilhører alle – med din egen stemme som første instrument</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>»Musik tilhører alle«</em> – den sætning opsummerer den ungarske komponist og musikpædagog <strong>Zoltán Kodálys</strong> (1882–1967) livsværk. Hans tilgang begynder ikke med et instrument eller tørre teoriregler, men med det instrument, du altid har med dig: <strong>din egen stemme</strong>. Først synge og lytte, derefter navngive og læse – sådan vokser den <strong>indre hørelse</strong>.
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>Lytteforsøg: Fra kaldet So–Mi til hele skalaen</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            Kodály begynder ikke med alle tolv halvtoner. Udgangspunktet er det mest naturlige interval i børnesange verden over: den faldende lille terts <strong>So–Mi</strong> (i Lauschers øvelser kaldes 5. trin også <strong>Sol–Mi</strong>) – som når man råber <em>»Kuk-kuk!«</em>. Derefter kommer <strong>La</strong> til, så <strong>Do</strong> og <strong>Re</strong>: nu har du den halvtonefri <strong>pentatone skala</strong>. Først når de fem toner sidder sikkert, følger <strong>Fa</strong> og <strong>Ti</strong> med deres halvtonespænding.
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (lille terts)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentaton (Do–Re–Mi–So–La)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ Med Fa &amp; Ti (durskala)</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            Nyn <strong>So–Mi</strong> stille efter først. Lyt derefter til, hvor åben og rolig den pentatone skala stadig lyder – og hvordan <strong>Fa</strong> og <strong>Ti</strong> i det fjerde eksempel pludselig giver et tydeligt træk mod Mi og Do.
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>Fire redskaber, der griber ind i hinanden</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          Kodály opfandt ikke alle dele af sin metode fra bunden. Sammen med ungarske lærere og kolleger samlede han gennemprøvede ideer fra hele Europa og flettede dem sammen til én sammenhængende vej fra de første sange til sikker bladlæsning.
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. Relativ solmisation (Do–Re–Mi–Fa–So–La–Ti)</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          Ideen går tilbage til <em>Guido af Arezzo</em> og engelske <em>Tonic Sol-fa</em> (Sarah Glover og John Curwen): <strong>Do</strong> er altid grundtonen i durtonearten – uanset om et stykke står i c-dur, f-dur eller es-dur. Dit øre lærer hvert trins <strong>rolle</strong> i klangrummet i stedet for isolerede bogstavnavne.
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>Lyttesammenligning: Ny toneart, samme stavelser</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            Begge eksempler spiller præcis det samme motiv <strong>Do–Mi–So–La–So–Mi–Do</strong> – først med C som Do, derefter med F som Do. Lyt efter fornemmelsen af skalatrinnene i stedet for nodebogstaverne:
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motiv i c-dur (Do = C)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motiv i f-dur (Do = F)</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>Hvad med mol?</strong> I ungarsk Kodály-undervisning begynder parallelt mol på <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), så stavelserne forbliver de samme mellem parallel dur og mol. I Lauscher bruger solfège som standard <strong>Do-baseret mol</strong> på dansk, tysk og engelsk (<em>Do–Re–Me–Fa–Sol–Le–Te</em> med ♭3, ♭6, ♭7), mens ungarsk, japansk og koreansk bruger <strong>La-baseret mol</strong>. Begge veje træner det samme funktionelle gehør.
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. Curwens håndtegn</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          Udviklet af John Curwen i 1800-tallet og gjort verdenskendt gennem Kodály-undervisningen: Hver stavelse får sin egen håndform i en passende højde foran kroppen. Du ser og mærker direkte, hvor en tone vil hen – ved <strong>Fa</strong> peger tommelfingeren nedad mod Mi, mens pegefingeren ved <strong>Ti</strong> peger opad mod det høje Do.
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-desc">Lukket knytnæve i taljehøjde – roligt anker</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-desc">Flad hånd skråt opad – let løft</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-desc">Vandret flad hånd – varm og afklaret</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-desc">Tommelfinger peger nedad – tydeligt træk mod Mi</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-desc">Håndfladen ind mod kroppen – åben og lys</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-desc">Blødt hvælvet hånd – mild og svævende</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-desc">Pegefinger peger opad – fører mod høje Do</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. Rytmestavelser (Ta, Ti-ti, Tiri-tiri)</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          Bygget på det franske system af Aimé Paris og Émile Chevé giver rytmestavelser dig mulighed for at sige rytmer højt, før du regner brøker. Hver varighed får sin egen mundfornemmelse – i ungarsk undervisning siges fjerdedelsnoden <em>tá</em>, en halvnode trækkes ud (<em>ta-a</em>), og en pause mærkes som et stille <em>sh</em> eller åbne hænder.
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Ta — Fjerdedelsnode (1 slag)</strong>
+              <span>Et roligt, jævnt skridt præcis på pulsen.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (fjerdedel)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — To ottendedelsnoder (2 pr. slag)</strong>
+              <span>To friske, lige stavelser inden for ét enkelt pulsslag.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (ottendedele)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — Fire sekstendedelsnoder (4 pr. slag)</strong>
+              <span>Fire hurtige, jævne stavelser hen over ét grundslag.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sekstendedele)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>Samlet mønster: Ta · Ti-ti · Tiri-tiri · Ta</strong>
+              <span>Sig stavelserne højt to gange over den faste puls.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Afspil mønster</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. Oplev først, læs noder bagefter</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          Kernen i Kodály-pædagogikken følger en klar tretrinsrække:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>Forbered:</strong> Du synger, klapper og hører et nyt mønster i enkle sange, længe før det får et fagudtryk.</li>
+          <li><strong>Gør bevidst:</strong> Først når dit øre allerede kender klangen, får den sit navn, sit håndtegn og sit skrifttegn.</li>
+          <li><strong>Øv og overfør:</strong> Du genkender, læser og synger mønstret i nye melodier – ofte først i forenklet <strong>stavnotation</strong> (nodehalse til rytmen med kun begyndelsesbogstaverne <code>d r m s l</code> nedenunder), før det fulde femlinjede nodesystem kommer til.</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>Folkesange og målet: indre hørelse</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          Sammen med <strong>Béla Bartók</strong> indsamlede Kodály tusindvis af folkesange. Han var overbevist om, at enkle melodier formet gennem generationer udgør et musikalsk »modersmål« – det mest naturlige grundlag for korsang, kunstmusik og flerstemmighed. Hans tostemmige sangøvelser uden akkompagnement træner samtidig ren, opmærksom intonation uden støtte fra et klaver.
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          Alt sammen tjener ét mål: <strong>indre hørelse</strong>. Du ser på en melodi og hører den i hovedet – og når musik lyder, tager dens skalatrin og rytmer straks form for dit indre blik.
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Sådan bruger du Kodály-ideen direkte i Lauscher</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>Solfège &amp; Syng trin:</strong> Nyn den søgte tone stille på dens stavelse, før du trykker på dit svar.</li>
+          <li><strong>Rytmehjul med Kodály-stavelser:</strong> Åbn <strong>Rytme &amp; takter</strong>, skift <strong>Rytmehjulet</strong> til <strong>Kodály</strong>, og tal <em>Ta</em>, <em>Ti-ti</em> og alle ni figurer med på den samme faste puls.</li>
+          <li><strong>Syng korte vendinger som helhed:</strong> Lyt i melodi- og rytmeøvelser først til hele den lille vending – syng eller klap den indvendigt, før du taster noderne ind.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">Til opslagsværket Solfège →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">Til Rytmehjulet (Kodály-stavelser) →</button>
         </div>
       </div>
     `}];

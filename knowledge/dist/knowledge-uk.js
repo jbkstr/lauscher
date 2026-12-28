@@ -3574,150 +3574,150 @@ const KNOWLEDGE_ARTICLES_UK = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>Твій вступ у приспіві</h3>
         <p>Увімкни початок знайомого приспіву й постав запис на паузу одразу після першої ноти. Повернися на кілька секунд назад. Тихенько наспівай ноту, перш ніж почуєш спів. На яку ноту ти потрапиш, якщо спробуєш ще раз і відразу заспіваєш перше слово?</p>
         <p>Якщо хочеш отримати відгук за допомогою мікрофона, спробуй вправу «<strong>Влучай у ступені</strong>».</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"Метод Кодая","subtitle":"Голосом, складами та ручними знаками до внутрішнього слуху","tag":"Метод","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">Музична педагогіка та розвиток слуху</span>
+        <h2>Музика належить усім — почни з власного голосу</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>«Музика належить усім»</em> — це переконання вело угорського композитора й педагога <strong>Золтана Кодая</strong> (1882–1967). Замість починати з інструмента чи сухих правил теорії, його підхід відштовхується від інструмента, який завжди з тобою: <strong>людського голосу</strong>. Спочатку співай і слухай, а вже потім називай і читай — так виростає <strong>внутрішній слух</strong>.
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>Слуховий експеримент: від поклику So–Mi до повної гами</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            Кодай не починає з усіх дванадцяти півтонів. Відправна точка — найприродніший інтервал у дитячих піснях по всьому світу: низхідна мала терція <strong>So–Mi</strong> (у вправах Lauscher також називається <strong>Sol–Mi</strong>), немов грайливий поклик <em>«ку-ку!»</em>. Далі приходить <strong>La</strong>, потім <strong>Do</strong> і <strong>Re</strong> — і ти отримуєш безпівтонову <strong>пентатоніку</strong>. Лише коли ці п’ять звуків звучать вільно, входять <strong>Fa</strong> і <strong>Ti</strong> зі своїм півтоновим тяжінням.
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (мала терція)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Пентатоніка (Do–Re–Mi–So–La)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ Із Fa і Ti (мажорна гама)</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            Спершу тихенько проспівай <strong>So–Mi</strong>. Потім послухай, наскільки відкрито та спокійно звучить пентатоніка — і як у четвертому прикладі <strong>Fa</strong> та <strong>Ti</strong> раптом створюють напругу, що тягне до Mi й Do.
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>Чотири інструменти, які підсилюють один одного</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          Кодай не вигадував кожну деталь свого методу з нуля. Разом з угорськими вчителями й колегами він зібрав перевірені ідеї з усієї Європи та поєднав їх в один цілісний шлях від перших пісень до впевненого співу з аркуша.
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. Відносне сольфеджіо (Do–Re–Mi–Fa–So–La–Ti)</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          Беручи початок від <em>Гвідо д’Ареццо</em> й англійської системи <em>Tonic Sol-fa</em> (Сари Ґловер та Джона Кервена), відносне сольфеджіо завжди ставить <strong>Do</strong> на тоніку мажорної тональності — незалежно від того, звучить твір у До мажорі, Фа мажорі чи Мі♭ мажорі. Твій слух вивчає <strong>роль</strong> кожного звука в тональності замість окремих буквених назв.
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>Слухове порівняння: інша тональність, ті самі склади</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            Обидва приклади грають точно той самий мотив <strong>Do–Mi–So–La–So–Mi–Do</strong> — спершу з До як Do, а потім із Фа як Do. Зосередься на відчутті ступенів гами, а не на назвах нот:
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Мотив у До мажор (Do = C)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Мотив у Фа мажор (Do = F)</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>А що з мінором?</strong> В угорській традиції Кодая паралельний мінор починається з <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), зберігаючи однакові склади для паралельних мажору й мінору. У Lauscher для англійської, німецької та української мов сольфеджіо за замовчуванням використовує <strong>мінор на основі Do</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> з ♭3, ♭6, ♭7), тоді як угорська, японська та корейська послуговуються <strong>мінором на основі La</strong>. Обидва підходи тренують той самий функціональний слух.
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. Ручні знаки Кервена</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          Розроблені Джоном Кервеном у XIX столітті й популяризовані у світі через навчання за Кодаєм, ручні знаки поєднують кожен склад з окремою формою руки на відповідній висоті перед корпусом. Ти буквально бачиш і відчуваєш мелодичне тяжіння: у <strong>Fa</strong> великий палець показує вниз до Mi, а в <strong>Ti</strong> вказівний палець спрямований угору до високого Do.
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-desc">Стиснутий кулак на рівні пояса — спокійна опора</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-desc">Рівна долоня під кутом угору — м’який підйом</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-desc">Горизонтальна плоска долоня — тепло й рівновага</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-desc">Великий палець вниз — виразне тяжіння до Mi</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-desc">Долоня повернена до себе — відкрито і ясно</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-desc">М’яко заокруглена кисть — ніжно й невагомо</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-desc">Вказівний палець угору — веде до високого Do</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. Ритмічні склади (Ta, Ti-ti, Tiri-tiri)</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          Адаптовані з французької системи Еме Парі та Еміля Шеве, ритмічні склади дозволяють промовляти ритми вголос ще до будь-якої арифметики з дробами. Кожна тривалість має власне відчуття у вимові — на угорських уроках чверть промовляють як <em>tá</em>, половинну тягнуть (<em>ta-a</em>), а паузу відчувають тихим <em>ш</em> або розведенням долонь.
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Ta — Чвертна нота (1 доля)</strong>
+              <span>Один рівний, упевнений крок точно на пульсі.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (чверть)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — Дві восьмі (2 на долю)</strong>
+              <span>Два чіткі, рівні склади, що вкладаються в одну долю.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (восьмі)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — Чотири шістнадцяті (4 на долю)</strong>
+              <span>Чотири швидкі, рівні склади на один удар пульсу.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (шістнадцяті)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>Комбінований малюнок: Ta · Ti-ti · Tiri-tiri · Ta</strong>
+              <span>Промов склади вголос двічі поверх рівного пульсу.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Відтворити малюнок</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. Спочатку досвід, потім нотація</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          В основі педагогіки Кодая лежить трикрокова послідовність:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>Підготовка:</strong> Ти співаєш, плескаєш і чуєш новий музичний елемент у простих піснях задовго до того, як назвати його.</li>
+          <li><strong>Усвідомлення:</strong> Коли твій слух уже знає це звучання, воно отримує назву, ручний знак і письмовий символ.</li>
+          <li><strong>Практика:</strong> Ти впізнаєш, читаєш і співаєш цей зворот у нових мелодіях — часто починаючи зі <strong>штильової нотації</strong> (ритмічні штилі з першими літерами складів <code>d r m s l</code> під ними) як містка до повного п’ятилінійного нотного стану.</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>Народні пісні та мета: внутрішній слух</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          Разом із <strong>Белою Бартоком</strong> Кодай зібрав тисячі народних пісень. Він вірив, що прості мелодії, відшліфовані поколіннями, утворюють музичну «рідну мову» — найприроднішу основу для хорового співу, академічної музики й багатоголосся. Його двоголосі вокальні вправи без супроводу також тренують чисту, уважну інтонацію без опори на фортепіано.
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          Кожен крок служить одній меті: <strong>внутрішньому слуху</strong>. Ти дивишся на записану фразу й чуєш її подумки — а коли чуєш музику, її ступені та ритми одразу складаються в уяві.
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Як застосувати підхід Кодая в Lauscher</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>Сольфеджіо та Влучай у ступені:</strong> Тихенько проспівай ноту її складом, перш ніж торкнутися відповіді.</li>
+          <li><strong>Ритмічне колесо зі складами Кодая:</strong> Відкрий довідник <strong>Ритм і розмір</strong>, перемкни <strong>Ритмічне колесо</strong> на режим <strong>Kodály</strong> і промовляй <em>Ta</em>, <em>Ti-ti</em> та всі дев’ять фігур разом зі сталим пульсом.</li>
+          <li><strong>Співай короткі фрази цілком:</strong> У мелодичних і ритмічних вправах охоплюй невелику фразу повністю — проспівай або проплескай її подумки перед введенням нот.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">До довідника Сольфеджіо →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">До Ритмічного колеса (склади Кодая) →</button>
         </div>
       </div>
     `}];

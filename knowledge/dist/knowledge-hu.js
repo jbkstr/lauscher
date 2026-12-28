@@ -3693,150 +3693,150 @@ const KNOWLEDGE_ARTICLES_HU = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h3>A belépésed a refrénben</h3>
         <p>Játszd le egy ismerős refrén elejét, és állj meg rögtön az első hang után. Tekerj vissza néhány másodpercet. Dúdold el halkan a hangot, még mielőtt belép az ének. Hová érkezel, ha utána rögtön az első szóval próbálod?</p>
         <p>Ha a mikrofonon keresztül szeretnél visszajelzést, próbáld ki a <strong>Fokok eltalálása</strong> gyakorlatot.</p>
-      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"The Kodály Method","subtitle":"Building inner hearing with singing, syllables, and hand signs","tag":"Method","render":() => `
+      </div>`},{"id":"art-kodaly-method","icon":typeof getLauscherIconSVG==="function"?getLauscherIconSVG("cat-degrees",{size:24}):"","badgeClass":"badge-lilac","title":"A Kodály-módszer","subtitle":"Énekkel, szótagokkal és kézjelekkel a belső hallásig","tag":"Módszer","render":() => `
       <div class="article-body">
-        <span class="k-card-tag tag-lilac">Music Pedagogy &amp; Ear Training</span>
-        <h2>Music belongs to everyone — starting with your own voice</h2>
+        <span class="k-card-tag tag-lilac">Zenepedagógia és hallásfejlesztés</span>
+        <h2>A zene mindenkié – a saját énekhangodtól indulva</h2>
         <p class="article-lead">
-          <em>“Music belongs to everyone”</em> — that conviction guided the Hungarian composer and educator <strong>Zoltán Kodály</strong> (1882–1967). Rather than starting with an instrument or dry theory rules, his approach begins with the instrument everyone already carries: <strong>the human voice</strong>. Sing and hear first, name and read second — that is how <strong>inner hearing</strong> grows.
+          <em>„A zene mindenkié”</em> – ez a hitvallás vezette <strong>Kodály Zoltán</strong> (1882–1967) magyar zeneszerzőt és zenepedagógust. Módszere nem hangszerrel és nem száraz elméleti szabályokkal kezd, hanem azzal a hangszerrel, amelyet mindenki magában hordoz: az <strong>emberi énekhanggal</strong>. Előbb énekelj és hallgass, csak azután nevezd meg és olvasd a hangokat – így fejlődik ki a <strong>belső hallás</strong>.
         </p>
 
         <div class="article-highlight-box">
-          <h3>Listening experiment: From the So–Mi call to a full scale</h3>
+          <h3>Halláskísérlet: A Szó–Mi hívástól a teljes hangsorig</h3>
           <p>
-            Kodály does not begin with all twelve semitones. The starting point is the most natural interval in childhood songs worldwide: the falling minor third <strong>So–Mi</strong> (called <strong>Sol–Mi</strong> in Lauscher’s exercises), like a playful <em>“cuckoo!”</em> call. Next comes <strong>La</strong>, then <strong>Do</strong> and <strong>Re</strong> — giving you the semitone-free <strong>pentatonic scale</strong>. Only once those five pitches feel effortless do <strong>Fa</strong> and <strong>Ti</strong> enter with their semitone pull.
+            Kodály nem mind a tizenkét félhanggal indít. A kiindulópont a világ gyermekdalaiban legtermészetesebb hangköz: a lefelé lépő kis terc, a <strong>Szó–Mi</strong> (a nemzetközi angolszász anyagokban gyakran <strong>Sol–Mi</strong>) – mint a játékos <em>„kakukk!”</em> kiáltás. Ezután csatlakozik a <strong>Lá</strong>, majd a <strong>Dó</strong> és a <strong>Ré</strong>: máris kész a félhang nélküli <strong>pentaton hangsor</strong>. Csak akkor lép be a <strong>Fá</strong> és a <strong>Ti</strong> a maga félhangos vonzásával, ha ez az öt hang már biztosan él a füledben.
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ So–Mi (minor third)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ So–La–So–Mi</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentatonic (Do–Re–Mi–So–La)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ With Fa &amp; Ti (major scale)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-somi">▶ Szó–Mi (kis terc)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-solasomi">▶ Szó–Lá–Szó–Mi</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-pentatonic">▶ Pentaton (Dó–Ré–Mi–Szó–Lá)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-major">▶ Fá és Ti hanggal (dúr skála)</button>
           </div>
           <p>
-            Hum <strong>So–Mi</strong> back softly first. Then listen to how open and settled the pentatonic scale feels — and how <strong>Fa</strong> and <strong>Ti</strong> in the fourth example suddenly introduce tension pulling toward Mi and Do.
+            Először halkan dúdold vissza a <strong>Szó–Mi</strong> hangközt. Utána figyeld meg, milyen nyitottnak és nyugodtnak hat a pentaton sor – és hogyan hoz a negyedik példában a <strong>Fá</strong> és a <strong>Ti</strong> hirtelen erős feszültséget a mi és a dó felé.
           </p>
         </div>
 
-        <h3>Four tools that reinforce each other</h3>
+        <h3>Négy eszköz, amelyek egymásra épülnek</h3>
         <p>
-          Kodály did not invent every piece of his method from scratch. Together with Hungarian teachers and colleagues, he gathered proven ideas from across Europe and wove them into one coherent path from first songs to fluent sight-singing.
+          Kodály nem a semmiből találta ki módszere minden elemét. Magyar zenetanárokkal és munkatársakkal közösen összegyűjtötte Európa bevált pedagógiai megoldásait, és egyetlen összefüggő úttá fűzte őket az első daloktól a biztos lapról éneklésig.
         </p>
 
-        <h3>1. Movable-do solfège (Do–Re–Mi–Fa–So–La–Ti)</h3>
+        <h3>1. Relatív szolmizáció (Dó–Ré–Mi–Fá–Szó–Lá–Ti)</h3>
         <p>
-          Tracing back to <em>Guido of Arezzo</em> and English <em>Tonic Sol-fa</em> (Sarah Glover and John Curwen), movable-do always places <strong>Do</strong> on the tonic of a major key — whether a song is in C major, F major, or E♭ major. Your ear learns each pitch’s <strong>role</strong> in the key instead of isolated letter names.
+          Az alapgondolat <em>Arezzói Guidótól</em> és az angol <em>Tonic Sol-fa</em> rendszertől (Sarah Glover és John Curwen) ered: a relatív szolmizációban a <strong>Dó</strong> mindig a dúr hangnem alaphangja – mindegy, hogy a dallam C-dúrban, F-dúrban vagy Esz-dúrban szól. A füled elszigetelt hangnevek helyett minden fok <strong>szerepét</strong> tanulja meg a hangnemben.
         </p>
         <div class="article-highlight-box">
-          <h4>Listening comparison: Different key, same syllables</h4>
+          <h4>Hallás-összehasonlítás: Más hangnem, ugyanazok a szótagok</h4>
           <p>
-            Both examples play the exact same motif <strong>Do–Mi–So–La–So–Mi–Do</strong> — first with C as Do, then with F as Do. Focus on the feeling of the scale degrees rather than the note letters:
+            Mindkét példa pontosan ugyanazt a <strong>Dó–Mi–Szó–Lá–Szó–Mi–Dó</strong> motívumot játssza – először C-vel mint dóval, majd F-fel mint dóval. Figyelj a fokok karakterére, ne a betűnevekre:
           </p>
           <div class="k-btn-row">
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motif in C major (Do = C)</button>
-            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motif in F major (Do = F)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-c">▶ Motívum C-dúrban (Dó = C)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="kodaly-rel-f">▶ Motívum F-dúrban (Dó = F)</button>
           </div>
         </div>
         <p>
-          <strong>What about minor keys?</strong> In Hungarian Kodály teaching, the relative minor starts on <strong>La</strong> (<em>La–Ti–Do–Re–Mi–Fa–So</em>), keeping the same syllables across relative major and minor keys. In Lauscher, English and German solfège default to <strong>Do-based minor</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em> with ♭3, ♭6, ♭7), while Hungarian, Japanese, and Korean use <strong>La-based minor</strong>. Both train the same functional ear.
+          <strong>És mi a helyzet a mollal?</strong> A magyar Kodály-hagyományban – ahogy a hazai zeneiskolai oktatásban is – a párhuzamos moll a <strong>Lá</strong> hangról indul (<em>Lá–Ti–Dó–Ré–Mi–Fá–Szó</em>), így a szótagok ugyanazok maradnak a párhuzamos dúrban és mollban. Míg az angol és a német beállítás alapértelmezése a <strong>Do-alapú moll</strong> (<em>Do–Re–Me–Fa–Sol–Le–Te</em>, ♭3, ♭6 és ♭7 fokokkal), addig a Lauscher magyar felülete – a japánnal és a koreaival együtt – ezt a hazai <strong>lá-alapú mollt</strong> használja. Mindkét út ugyanazt a funkcionális hallást fejleszti.
         </p>
 
-        <h3>2. Curwen hand signs</h3>
+        <h3>2. Curwen-féle kézjelek</h3>
         <p>
-          Developed by John Curwen in the 19th century and popularized worldwide through Kodály teaching, hand signs pair every syllable with a distinct shape at a matching height in front of your body. You can literally see and feel melodic tension: <strong>Fa</strong> points its thumb downward toward Mi, while <strong>Ti</strong> points its index finger upward toward high Do.
+          John Curwen dolgozta ki a 19. században, majd a Kodály-oktatás tette világszerte ismertté: a kézjelek minden szolmizációs szótagot saját kézformához kötnek a test előtti, megfelelő magasságban. Szinte látod és érzed a dallam irányát: a <strong>Fá</strong> hüvelykujja lefelé mutat a mi felé, míg a <strong>Ti</strong> mutatóujja felfelé tör a felső dó irányába.
         </p>
         <div class="nns-legend-grid">
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Do</span>
-            <span class="nns-legend-desc">Closed fist at waist height — calm anchor</span>
+            <span class="nns-legend-sym">Dó</span>
+            <span class="nns-legend-desc">Zárt ököl derékmagasságban – nyugodt támpont</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Re</span>
-            <span class="nns-legend-desc">Flat hand angled upward — gentle lift</span>
+            <span class="nns-legend-sym">Ré</span>
+            <span class="nns-legend-desc">Lapos kéz rézsút felfelé – könnyed emelkedés</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Mi</span>
-            <span class="nns-legend-desc">Horizontal flat hand — warm and settled</span>
+            <span class="nns-legend-desc">Vízszintes, lapos kéz – meleg és kiegyensúlyozott</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">Fa</span>
-            <span class="nns-legend-desc">Thumb pointing down — clear pull toward Mi</span>
+            <span class="nns-legend-sym">Fá</span>
+            <span class="nns-legend-desc">Lefelé mutató hüvelykujj – határozott vonzás a mi felé</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">So</span>
-            <span class="nns-legend-desc">Palm facing inward — open and bright</span>
+            <span class="nns-legend-sym">Szó</span>
+            <span class="nns-legend-desc">Test felé forduló tenyér – nyitott és ragyogó</span>
           </div>
           <div class="nns-legend-item">
-            <span class="nns-legend-sym">La</span>
-            <span class="nns-legend-desc">Softly arched hand — gentle and floating</span>
+            <span class="nns-legend-sym">Lá</span>
+            <span class="nns-legend-desc">Lágyan domborított kéz – szelíd és lebegő</span>
           </div>
           <div class="nns-legend-item">
             <span class="nns-legend-sym">Ti</span>
-            <span class="nns-legend-desc">Index finger pointing up — leads to high Do</span>
+            <span class="nns-legend-desc">Felfelé mutató mutatóujj – a felső dó felé vezet</span>
           </div>
         </div>
 
-        <h3>3. Rhythm syllables (Ta, Ti-ti, Tiri-tiri)</h3>
+        <h3>3. Ritmusnevek (tá, ti-ti, tiri-tiri)</h3>
         <p>
-          Adapted from the French system of Aimé Paris and Émile Chevé, rhythm syllables let you speak rhythms out loud before doing any fraction math. Each duration has its own spoken feel — in Hungarian classrooms the quarter note is spoken <em>tá</em>, a half note is sustained (<em>ta-a</em>), and a rest is felt with a quiet <em>sh</em> or open hands.
+          Aimé Paris és Émile Chevé francia rendszeréből átültetve a ritmusnevek lehetővé teszik, hogy a ritmusokat hangosan kimondd, mielőtt törtszámokkal számolnál. Minden hangértéknek saját szájérzete van: a magyar órákon a negyed <em>tá</em>, a fél hang nyújtva szól (<em>tá-á</em>), a szünetet pedig halk <em>szün</em> szótaggal vagy a kezek néma szétnyitásával érezzük meg.
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
             <div>
-              <strong>Ta — Quarter note (1 beat)</strong>
-              <span>One steady step landing right on the pulse.</span>
+              <strong>Tá — Negyed (1 ütés)</strong>
+              <span>Egy egyenletes, nyugodt lépés pontosan a lüktetésre.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Ta (quarter)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-quarter">▶ Tá (negyed)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Two eighth notes (2 per beat)</strong>
-              <span>Two crisp, even syllables fitting inside a single beat.</span>
+              <strong>Ti-ti — Két nyolcad (2 egy ütésre)</strong>
+              <span>Két fürge, egyforma szótag egyetlen ütésen belül.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (eighths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (nyolcadok)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Four sixteenth notes (4 per beat)</strong>
-              <span>Four quick, even syllables across one pulse beat.</span>
+              <strong>Tiri-tiri — Négy tizenhatod (4 egy ütésre)</strong>
+              <span>Négy gyors, egyenletes szótag egyetlen alapütésre.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (sixteenths)</button>
+            <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (tizenhatodok)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Combined pattern: Ta · Ti-ti · Tiri-tiri · Ta</strong>
-              <span>Speak the syllables aloud twice over the steady pulse.</span>
+              <strong>Összetett minta: Tá · Ti-ti · Tiri-tiri · Tá</strong>
+              <span>Mondd ki hangosan kétszer a szótagokat a folyamatos lüktetés fölött.</span>
             </div>
-            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Play pattern</button>
+            <button type="button" class="btn-tool" data-play-rhythm="kodaly-phrase">▶ Minta lejátszása</button>
           </div>
         </div>
 
-        <h3>4. Experience first, notation second</h3>
+        <h3>4. Előbb átélni, aztán kottázni</h3>
         <p>
-          At the heart of Kodály pedagogy sits a three-step sequence:
+          A Kodály-pedagógia szívében egy háromlépcsős folyamat áll:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Prepare:</strong> You sing, clap, and hear a new musical element inside simple songs long before naming it.</li>
-          <li><strong>Present:</strong> Once your ear already knows the sound, it receives its name, hand sign, and written symbol.</li>
-          <li><strong>Practice:</strong> You recognize, read, and sing the pattern in fresh melodies — often starting with <strong>stick notation</strong> (rhythm stems with just the syllable initials <code>d r m s l</code> underneath) as a bridge to the full five-line staff.</li>
+          <li><strong>Előkészítés:</strong> Egyszerű dalokon keresztül énekelsz, tapsolsz és hallasz egy új zenei elemet, jóval azelőtt, hogy nevet adnál neki.</li>
+          <li><strong>Tudatosítás:</strong> Amikor a füled már biztosan felismeri a hangzást, megkapja a nevét, a kézjelét és az írott jelét.</li>
+          <li><strong>Gyakorlás:</strong> Új dallamokban is felismered, olvasod és elénekled a fordulatot – az ötvonalas kottasor előtti hídként gyakran először <strong>ritmus- és betűkottával</strong> (kottaszárak, alattuk csak a szolmizációs kezdőbetűkkel: <code>d r m s l</code>).</li>
         </ul>
 
-        <h3>Folk songs and the goal: inner hearing</h3>
+        <h3>Népdalok és a cél: a belső hallás</h3>
         <p>
-          Alongside <strong>Béla Bartók</strong>, Kodály collected thousands of folk songs. He believed that simple melodies shaped over generations form a musical “mother tongue” — the most natural foundation for choir singing, art music, and harmony. His unaccompanied two-part singing exercises also train clean, attentive intonation without leaning on a piano.
+          <strong>Bartók Bélával</strong> közösen Kodály több ezer népdalt gyűjtött össze. Meggyőződése volt, hogy a nemzedékeken át csiszolódott egyszerű dallamok alkotják a zenei „anyanyelvet” – a legtermészetesebb alapot a kórusénekléshez, a műzenéhez és a harmóniák világához. Kíséret nélküli kétszólamú énekgyakorlatai zongoratámasz nélkül is tiszta, figyelmes intonációra nevelnek.
         </p>
         <p>
-          Every step serves one goal: <strong>inner hearing</strong> (audiation). You look at a written phrase and hear it in your mind — and when you hear music, its scale degrees and rhythms immediately take shape.
+          Minden lépés egyetlen célt szolgál: a <strong>belső hallást</strong>. Ránézel egy leírt frázisra, és a fejedben hallod – amikor pedig zenét hallgatsz, a fokai és ritmusai azonnal alakot öltenek benned.
         </p>
 
-        <h3>How to use the Kodály approach in Lauscher</h3>
+        <h3>Így használhatod a Kodály-módszert a Lauscherben</h3>
         <ul class="article-steps-list">
-          <li><strong>Solfège &amp; Sing Degrees:</strong> Hum the note back softly on its syllable before tapping your answer.</li>
-          <li><strong>Rhythm Wheel with Kodály syllables:</strong> Open <strong>Rhythm &amp; Meter</strong>, switch the <strong>Rhythm Wheel</strong> to <strong>Kodály</strong>, and speak <em>Ta</em>, <em>Ti-ti</em>, and all nine figures along with the steady beat.</li>
-          <li><strong>Sing short phrases whole:</strong> In melody and rhythm exercises, take in the little phrase as a whole — sing or clap it internally before entering the notes.</li>
+          <li><strong>Szolmizáció és Fokok eltalálása:</strong> Mielőtt rákoppintanál a válaszra, dúdold el halkan a hangot a saját szolmizációs szótagjával.</li>
+          <li><strong>Ritmuskerék Kodály-szótagokkal:</strong> Nyisd meg a <strong>Ritmus és ütem</strong> segédanyagot, váltsd át a <strong>Ritmuskereket</strong> <strong>Kodály</strong> módra, és mondd végig a <em>tá</em>, <em>ti-ti</em> és a többi kilenc figura szótagját az egyenletes lüktetésre.</li>
+          <li><strong>Énekelj rövid frázisokat egyben:</strong> A dallam- és ritmusfeladatokban egyben fogd át a kis zenei fordulatot – énekeld vagy tapsold el magadban, mielőtt beírod a hangjegyeket.</li>
         </ul>
         <div class="k-btn-row">
-          <button type="button" class="btn-tool" data-jump-ref="solfege">Go to the Solfège reference →</button>
-          <button type="button" class="btn-tool" data-jump-ref="rhythm">Go to the Rhythm Wheel (Kodály syllables) →</button>
+          <button type="button" class="btn-tool" data-jump-ref="solfege">Tovább a Szolmizáció és fokok segédlethez →</button>
+          <button type="button" class="btn-tool" data-jump-ref="rhythm">Tovább a Ritmuskerékhez (Kodály-szótagok) →</button>
         </div>
       </div>
     `}];

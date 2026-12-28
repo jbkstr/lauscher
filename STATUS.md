@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Artikel zur Kodály-Methode** (`kodaly_method_article`): Artikel `34-kodaly-method.js` (DE+EN) mit Hörbeispielen (So–Mi, Pentatonik, Transposition, Rhythmussilben), Einbindung in Wissens-Hub und Solfège-CTA sowie Pakete, Tests und Browser-/A11y-Check sind fertig. Offen: Batch-Übersetzung der 19 weiteren Sprachen (nach Rückfrage), ggf. Native Sync und PR.
+- **Artikel zur Kodály-Methode** (`kodaly_method_article`): Artikel `34-kodaly-method.js` in allen 21 Sprachen mit Hörbeispielen, Einbindung in Wissens-Hub und Solfège-CTA, `finish.py` (0 Fehler/Hinweise), A11y-Prüfung (DE/EN) und Browser-Layout-Prüfung (alle 21 Sprachen) sind fertig. Offen: ggf. Native Sync und PR nach Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
