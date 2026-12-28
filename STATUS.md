@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 28.12.2026, Claude 2 · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 28.12.2026, Gemini · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Artikel zur Kodály-Methode** (`kodaly_method_article`): Artikel `34-kodaly-method.js` (DE+EN) mit Hörbeispielen (So–Mi, Pentatonik, Transposition, Rhythmussilben), Einbindung in Wissens-Hub und Solfège-CTA sowie Pakete, Tests und Browser-/A11y-Check sind fertig. Offen: Batch-Übersetzung der 19 weiteren Sprachen (nach Rückfrage), ggf. Native Sync und PR.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

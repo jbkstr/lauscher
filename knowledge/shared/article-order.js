@@ -4,6 +4,7 @@
 registerShared("KNOWLEDGE_ARTICLE_ORDER", [
   "art-why-ear-training",
   "art-functional",
+  "art-kodaly-method",
   "art-finding-key",
   "art-matching-pitch",
   "art-review-mistakes",

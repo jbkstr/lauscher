@@ -408,5 +408,31 @@ registerShared("RHYTHM_KNOWLEDGE_PATTERNS", {
     [2600, "shaker"],
     [2860, "hat"],
     [2860, "shaker"]
+  ],
+  "kodaly-phrase": [
+    [0, "kick"],
+    [0, "clave"],
+    [600, "kick"],
+    [600, "clave"],
+    [900, "clave"],
+    [1200, "kick"],
+    [1200, "clave"],
+    [1350, "clave"],
+    [1500, "clave"],
+    [1650, "clave"],
+    [1800, "kick"],
+    [1800, "clave"],
+    [2400, "kick"],
+    [2400, "clave"],
+    [3000, "kick"],
+    [3000, "clave"],
+    [3300, "clave"],
+    [3600, "kick"],
+    [3600, "clave"],
+    [3750, "clave"],
+    [3900, "clave"],
+    [4050, "clave"],
+    [4200, "kick"],
+    [4200, "clave"]
   ]
 });
