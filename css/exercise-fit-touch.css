@@ -8136,6 +8136,30 @@ input[type="range"].metro-mix-slider {
   }
 }
 
+/* Im Hochformat brauchen lange Instrumentennamen samt Häkchen die volle
+   Breite. Symbol und Raumposition teilen sich die zweite Zeile. */
+@media (orientation: portrait) and (max-width: 540px) {
+  #viewExercise .ss-multi-inst-btn[data-rev-inst] {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px 4px;
+    padding: 4px;
+    min-height: 44px;
+  }
+  #viewExercise [data-rev-inst] .ss-multi-inst-name {
+    grid-area: 1 / 1 / 2 / -1;
+    line-height: 1.35;
+  }
+  #viewExercise [data-rev-inst] .ss-multi-inst-icon {
+    justify-self: end;
+  }
+  #viewExercise [data-rev-inst] .ss-multi-inst-pos {
+    justify-self: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Flache Studioansicht: Nach dem Lösen enthält die Vergleichsleiste bereits
    die Referenz. Für die drei Tiefenstufen nur die Zwischenräume verdichten. */
 @media (orientation: landscape) and (max-height: 540px) {

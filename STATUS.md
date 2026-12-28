@@ -19,7 +19,7 @@
 ## Gerade in Arbeit
 
 Codex · `codex/store-grafiken-build85` · Screenshot-Bibliothek und Band-Mix-Übungen.
-288 Aufnahmen geprüft. Übungsköpfe in allen 16 Studio-Stufen korrigiert und Hinweise für alle 21 Sprachen ergänzt. Offen sind die vier Einzelaufnahmen.
+288 Aufnahmen geprüft. Übungsköpfe in allen 16 Studio-Stufen korrigiert und Hinweise für alle 21 Sprachen ergänzt. Hall-Stufe 4 zeigt Instrument und Position im Hochformat untereinander. Offen ist die abschließende Galerieprüfung.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
