@@ -199,11 +199,11 @@ registerArticle({
         <p>Begge eksempler klarer sig uden kvinten G. Over C hører du allerede på den store terts og den lille septim at det er C7. Hæver du septimen med én halvtone, opstår Cmaj7. Med den store nonen D bliver det Cmaj9.</p>
         <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 uden kvint</button>
         <h3>Når én halvtone afgør</h3>
-        <p>I de to næste klangene forbliver grundtone, lille terts og lille septim lige. Følg kvinten G mellem de andre toner. I det andet eksemplet synker den med én halvtone.</p>
+        <p>I de to næste klange forbliver grundtone, lille terts og lille septim lige. Følg kvinten G mellem de andre toner. I det andet eksemplet synker den med én halvtone.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
-          <p>Først den formindskede kvinten gør den halvformindskede akkord hørbar.</p>
+          <p>Først den formindskede kvint gør den halvformindskede akkord hørbar.</p>
         </div>
         <p>Øv også på maj9, 7♭9 og 7♯9 under »Akkorder (samklang)« på niveau 4.</p>
       </div>`,

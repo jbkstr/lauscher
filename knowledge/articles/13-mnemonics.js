@@ -1033,7 +1033,7 @@ registerArticle({
 
         <h3>4. Sangankre for intervaller (med lyd)</h3>
         <p>
-          Forbind hvert intervallspring til de to første toner i en melodi du allerede kan udenad:
+          Forbind hvert intervalspring til de to første toner i en melodi du allerede kan udenad:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">

@@ -773,7 +773,7 @@ registerArticle({
           </div>
         </div>
 
-        <h3>1. Ikke svart-hvit: Spekteret i 4 trin</h3>
+        <h3>1. Fire grader af samklang og spænding</h3>
         <p>
           Allerede Pythagoras opdaget på den delte streng: Jo mindre heltallene i et frekvensforhold er, desto stærkere smelter to toner sammen til én enhed. Musikteorien skiller her mellem fire fine nuancer:
         </p>
@@ -785,7 +785,7 @@ registerArticle({
               <span>1:1 · 2:1 · 3:2 · 4:3</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
-            <div class="spectrum-sub">Oktav (2:1), ren kvint (3:2) og ren kvart (4:3): Så glat og stabilt at man knapt hører to adskilte stemmer – ideelt for powerakkorder, åbn bordunklange eller slutakkorder.</div>
+            <div class="spectrum-sub">Oktav (2:1), ren kvint (3:2) og ren kvart (4:3): Så glat og stabilt at man knapt hører to adskilte stemmer – ideelt for powerakkorder, åbne bordunklange eller slutakkorder.</div>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-interval-harm="P8">▶ Oktav (2:1)</button>
               <button class="btn-tool" data-play-interval-harm="P5">▶ Kvint (3:2)</button>
@@ -837,9 +837,9 @@ registerArticle({
 
         <h3>2. Hvad sker biologisk i det indre øret?</h3>
         <ul class="article-steps-list">
-          <li><strong>Kritisk båndbredde (sneglehuset):</strong> Langs basilarmembranen i det indre øret ligger sansecellerne for forskellige frekvenser side om side. Ligger to toner for tæt sammen (under ca. 15–20 % frekvensafstand), bliver præcis de samme hårcellerne overbelastet samtidig – vi oplever en ru dirren (»ruhed«).</li>
-          <li><strong>Baseffekten (Lower Interval Limit):</strong> I den dybe bas kommer hertz-afstanderne ekstremt tæt! Mellem <code>C2</code> (65 Hz) og <code>E2</code> (82 Hz) er det kun 17 Hz – den ellers »venlige« store tertsen havner der i det samme kritiske båndet og begynder at grøde sig til. I mellemlejet (<code>C4 + E4</code>, over 67 Hz afstand) klinger det samme interval strålende klart.</li>
-          <li><strong>Skurrende overtoner (Helmholtz-effekten):</strong> Hver naturlig tone har svage overtoner med sig. Ved <code>C4 + H4</code> (stor septim) er 1. overtone af C4 nemlig <code>C5</code> – og den gnider kun én eneste halvtone over <code>H4</code>!</li>
+          <li><strong>Kritisk båndbredde (sneglehuset):</strong> Langs basilarmembranen i det indre øret ligger sansecellerne for forskellige frekvenser side om side. Ligger to toner for tæt sammen (under ca. 15–20 % frekvensafstand), bliver præcis de samme hårceller overbelastet samtidig – vi oplever en ru dirren (»ruhed«).</li>
+          <li><strong>Intervaller i bassen</strong> Prøv at spille en stor terts dybt på klaveret. Mellem <code>C2</code> (65 Hz) og <code>E2</code> (82 Hz) er der kun ca. 17 Hz. Tonerne kan være svære at skelne. Spil nu samme interval to oktaver højere (<code>C4 + E4</code>). Her er forskellen ca. 68 Hz. Hvilken klang oplever du som den klareste?</li>
+          <li><strong>Når overtonerne ligger tæt</strong> Spil en stor septim, f.eks. <code>C4 + H4</code>. Første overtone over C4 er <code>C5</code>. Den ligger kun en halvtone over <code>H4</code>. Det kan være med til at give intervallet en ru klang.</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -859,7 +859,7 @@ registerArticle({
 
         <h3>3. Kontekstens magi: Hvordan en akkord forvandler friktion til glans</h3>
         <p>
-          Om en tone virker skarp eller fortryllende afgøres ikke kun af fysik, men også af din musikalske hukommelse og støttetone­ne rundt. Spil to toner isoleret – og hør derefter præcis det samme interval indsat i en fuld akkord:
+          Din musikalske erfaring og de toner, du lige har hørt, præger også din oplevelse. Lyt først til to toner alene og derefter til det samme interval i en akkord. Ændrer klangen sig for dig?
         </p>
 
         <div class="article-highlight-box">

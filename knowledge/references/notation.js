@@ -708,7 +708,7 @@ registerRenderers("notation", {
       </p>
       <ul class="k-physics-list">
         <li><strong>Hver oktav starter på C:</strong> Hvert oktavnummer går fra <code>C</code> til og med <code>H</code> (internationalt <code>B</code>) og hopper først op ved næste C. Derfor ligger <code>H3</code> lige <em>under</em> <code>C4</code>, ikke over.</li>
-        <li><strong>Videnskabelig tonenotation:</strong> Enstreget C er <code>C4</code> og kammertonen A er <code>A4</code> = 440 Hz. Én oktav højere er <code>C5</code>, én oktav lavere <code>C3</code>. Pianoet går fra <code>A0</code> til <code>C8</code>.</li>
+        <li><strong>Videnskabelig tonenotation:</strong> Enstreget C er <code>C4</code> og kammertonen A er <code>A4</code> = 440 Hz. Én oktav højere er <code>C5</code>, én oktav lavere <code>C3</code>. Klaveret går fra <code>A0</code> til <code>C8</code>.</li>
         <li><strong>Helmholtz-notation (dansk/tysk og ældre fagbøger):</strong> Store bogstaver mod små bogstaver med strøgtegn. <code>C</code> (stor oktav) = C2, <code>c</code> (lille oktav) = C3, <code>c'</code> (enstreget oktav) = C4, <code>c''</code> (tostreget) = C5, <code>c'''</code> (trestreget) = C6. Under stor oktav kommer <code>C₁</code> (kontra, = C1) og <code>C₂</code> (subkontra, = C0).</li>
         <li><strong>Hvorfor store og små bogstaver?</strong> Navnene stammer fra gammel tysk orgeltabulatur: dybe toner blev skrevet med store bogstaver, lysere med små, og hver nye oktav fik et strøg over bogstaven – deraf »enstreget«, »tostreget« osv. Huskeregel for små bogstaver: antal strøg + 3 = oktavnummer.</li>
       </ul>
@@ -716,7 +716,7 @@ registerRenderers("notation", {
         <div class="notation-knowledge-card">
           ${octaveBassSvg}
           <h5>F-nøgle: C2, C3, C4</h5>
-          <p>Tre C-er med én oktavs afstand: <code>C2</code> på 2. hjælpelinje under, <code>C3</code> i 2. mellemrum og <code>C4</code> på 1. hjælpelinje over.</p>
+          <p>Tre C’er med én oktavs afstand: <code>C2</code> på 2. hjælpelinje under, <code>C3</code> i 2. mellemrum og <code>C4</code> på 1. hjælpelinje over.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
             <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
@@ -734,7 +734,7 @@ registerRenderers("notation", {
           </div>
         </div>
       </div>
-      <p><strong>Alle oktaverne på pianoet samlet:</strong></p>
+      <p><strong>Alle oktaver på klaveret samlet:</strong></p>
       <ul class="k-physics-list">
         <li><strong>Oktav 0</strong> (subkontra, <code>C₂ – H₂</code>): kun de tre dybeste klavertangenter, fra <code>A0</code> (27,5 Hz).</li>
         <li><strong>Oktav 1</strong> (kontra, <code>C₁ – H₁</code>): de dybeste bastoner, f.eks. dybe <code>E1</code> på kontrabas og elbas (41 Hz).</li>
@@ -743,7 +743,7 @@ registerRenderers("notation", {
         <li><strong>Oktav 4</strong> (enstreget, <code>c' – h'</code>): enstreget C og kammertonen <code>A4</code> = 440 Hz.</li>
         <li><strong>Oktav 5</strong> (tostreget, <code>c'' – h''</code>): lyse kvindestemmer, tværfløjte og violin.</li>
         <li><strong>Oktav 6</strong> (trestreget, <code>c''' – h'''</code>): piccolo og højeste soprantoner – Nattens dronning synger op til <code>F6</code>.</li>
-        <li><strong>Oktav 7</strong> (firstreget, <code>c'''' – h''''</code>), efterfulgt af kun <code>C8</code>, den lyseste pianotangenten.</li>
+        <li><strong>Oktav 7</strong> (firstreget, <code>c'''' – h''''</code>), efterfulgt af kun <code>C8</code>, den lyseste klavertangent.</li>
       </ul>
       <div class="k-meta-box">
         <div><strong>I denne app:</strong> Etiketterne under noderne følger dit valg for »Tonenavne« i indstillingerne: »Dansk« viser <code>c'</code>, <code>fis''</code>, <code>H</code>; »Internationalt« viser <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
@@ -758,20 +758,20 @@ registerRenderers("notation", {
       </div>
       <h4>Tre vinduer mod det samme klaviatur</h4>
       <p>
-        Den glødende orange linje markerer <strong>ankertonen</strong> til hver nøgle. Fest det ene holdepunktet i hukommelsen, så læser du hurtigt alle andre linjer og mellemrum.
+        Den glødende orange linje markerer <strong>ankertonen</strong> til hver nøgle. Fest det ene holdepunkt i hukommelsen, så læser du hurtigt alle andre linjer og mellemrum.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
           ${trebleAnchorSvg}
           <h5>G-nøgle (G-nøgle)</h5>
-          <p>Midtspiralen slynger sig rundt <strong>2. linje nedenfra = g' (G4)</strong>. Standard for sang (sopran/alt), violin, fløjte, trompet, guitar og højre hånd på piano.</p>
+          <p>Midtspiralen slynger sig rundt <strong>2. linje nedenfra = g' (G4)</strong>. Standard for sang (sopran/alt), violin, fløjte, trompet, guitar og højre hånd på klaver.</p>
           <p><strong>Huskeregler (nedenfra → op):</strong> Linjer <em>E4 – G4 – H4 – D5 – F5</em> (»En Glad Hund Danser Foxtrot«); mellemrum danner <em>F4 – A4 – C5 – E5</em> (»FACE«).</p>
           <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Hør ankertone G4</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>F-nøgle (F-nøgle)</h5>
-          <p>De to prikker rammer ind <strong>4. linje nedenfra = f (F3)</strong>. Uundværlig for venstre hånd på piano, cello, kontrabas, elbas, trombone, fagot og dybe stemmer.</p>
+          <p>De to prikker rammer ind <strong>4. linje nedenfra = f (F3)</strong>. Uundværlig for venstre hånd på klaver, cello, kontrabas, elbas, trombone, fagot og dybe stemmer.</p>
           <p><strong>Huskeregler (nedenfra → op):</strong> Linjer <em>G2 – H2 – D3 – F3 – A3</em> (»Glade Hunde Danser For Alle«); mellemrum <em>A2 – C3 – E3 – G3</em> (»Alle Cellister Elsker Grød«).</p>
           <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Hør ankertone F3</button>
         </div>
@@ -785,8 +785,8 @@ registerRenderers("notation", {
       </div>
 
       <div class="k-meta-box">
-        <div><strong>Den samme enstreget C (C4) binder alle tre nøglerne sammen:</strong> I <strong>G-nøgle</strong> hviler C4 på 1. hjælpelinje <em>under</em>; i <strong>altnøgle</strong> sidder den midt på <em>(linje 3)</em>; og i <strong>F-nøgle</strong> svæver den på 1. hjælpelinje <em>over</em>!</div>
-        <div><strong>Specialnøgler (blik fremover):</strong> <strong>Tenornøglen</strong> flytter den samme C-nøglen op til 4. linje for høje cello-, fagot- og trombonepartier, mens oktavnøgler (G-nøgle med et lille 8-tal under eller over) transponerer guitar eller piccolo én oktav uden virvar af hjælpelinjer.</div>
+        <div><strong>Den samme enstreget C (C4) binder alle tre nøgler sammen:</strong> I <strong>G-nøgle</strong> hviler C4 på 1. hjælpelinje <em>under</em>; i <strong>altnøgle</strong> sidder den midt på <em>(linje 3)</em>; og i <strong>F-nøgle</strong> svæver den på 1. hjælpelinje <em>over</em>!</div>
+        <div><strong>Specialnøgler (blik fremover):</strong> <strong>Tenornøglen</strong> flytter den samme C-nøgle op til 4. linje for høje cello-, fagot- og trombonepartier, mens oktavnøgler (G-nøgle med et lille 8-tal under eller over) transponerer guitar eller piccolo én oktav uden virvar af hjælpelinjer.</div>
       </div>
     </article>
 
@@ -797,7 +797,7 @@ registerRenderers("notation", {
       </div>
       <h4>Læse over og under systemet uden at tælle langsomt</h4>
       <p>
-        Når toner stiger over linje 5 eller dykker under linje 1, forlænger korte vandrette streger – kaldt <strong>hjælpelinjer</strong> – nodesystemet kun for disse toner. Denne træneren dekker op til <strong>3 hjælpelinjer i begge retninger</strong> – kerneområdet du møder i ægte orkester-, band- og pianonoter.
+        Når toner stiger over linje 5 eller dykker under linje 1, forlænger korte vandrette streger – kaldt <strong>hjælpelinjer</strong> – nodesystemet kun for disse toner. Denne øvelse dækker op til <strong>3 hjælpelinjer i begge retninger</strong> – kerneområdet du møder i ægte orkester-, band- og klavernoder.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -836,8 +836,8 @@ registerRenderers("notation", {
           <ul class="k-physics-list">
             <li><strong>Kryds (<code>♯</code>):</strong> Hæver tonen med <strong>1 halvtone</strong> (én tangent mod højre). <code>F</code> bliver <code>F♯</code> (Fis).</li>
             <li><strong>B-fortegn (<code>♭</code>):</strong> Sænker tonen med <strong>1 halvtone</strong> (én tangent mod venstre). <code>G</code> bliver <code>G♭</code> (Ges).</li>
-            <li><strong>Enharmonisk forveksling:</strong> På pianoet klinger <code>F♯</code> og <code>G♭</code> på præcis samme tangent – skrivemåden på papiret viser hvilken retning harmonien løser sig op i.</li>
-            <li><strong>Nordisk/tysk vs. internationalt:</strong> I dansk og tysk tradition hedder stamtonen <strong>H</strong>, mens sænket H hedder <strong>B</strong> (internationalt kaldes disse <code>B</code> og <code>B♭</code>)! Du kan bytte mellem begge systemer når som helst under <em>Indstillinger</em>.</li>
+            <li><strong>Enharmonisk forveksling:</strong> På klaveret klinger <code>F♯</code> og <code>G♭</code> på præcis samme tangent – skrivemåden på papiret viser hvilken retning harmonien løser sig op i.</li>
+            <li><strong>H eller B?</strong> I traditionel dansk notation hedder stamtonen <strong>H</strong>. Sænker du den en halvtone, får du <strong>B</strong>. Internationalt skrives de to toner <code>B</code> og <code>B♭</code>. Du kan skifte mellem systemerne under <em>Indstillinger</em>.</li>
           </ul>
         </div>
       </div>

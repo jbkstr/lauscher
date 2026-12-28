@@ -245,7 +245,7 @@ registerArticle({
         </div>
 
         <p>
-          Lige derfor træner Lauscher op det <strong>funktionele (relative) gehøret</strong>: Når dit øre lærer hvilken <em>rolle</em> en tone eller akkord spiller i helheden, kan du tage med dig denne færdigheden lige over i alle 12 tonearter!
+          Lige derfor træner Lauscher op det <strong>funktionelle (relative) gehøret</strong>: Når dit øre lærer hvilken <em>rolle</em> en tone eller akkord spiller i helheden, kan du tage med dig denne færdighed lige over i alle 12 tonearter!
         </p>
       </div>
     `,

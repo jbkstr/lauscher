@@ -339,47 +339,47 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Lytteforsøg</span>
-        <h2>Foden går allerede i takt. Når siger du »én«?</h2>
-        <p class="article-lead">Du slår i trækioen. Bandet er i fuld gang, og efter nogle sekunder tramper du takten. Prøv at si »én« på rigtigt tidspunkt. Hvad fortæller dig at en ny takt begynder?</p>
+        <h2>Foden følger pulsen. Hvornår siger du »én«?</h2>
+        <p class="article-lead">Du tænder for radioen midt i en sang. Efter få sekunder følger din fod allerede musikkens puls. Prøv at sige »én« på første slag i takten. Hvordan ved du, hvor en ny takt begynder?</p>
         <div class="article-highlight-box">
           <h3>Start midt i takten</h3>
-          <p>Følg de lyse, jævne slagene på hi-haten med foden. Hold foden i gang og klap med hånden kun der du tror eneren er. For hvert fjerde slag med foden slår du én gang med hånden.</p>
+          <p>Følg de lyse, jævne slag på hi-hatten med foden. Klap på det slag, du tror er det første i takten. Du skal klappe på hvert fjerde slag med foden.</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Afspil</span></button>
-          <p>Begynder klippet på første, andre, tredje eller fjerde slag? Lyt gerne en gang til før du tjekker.</p>
+          <p>Begynder klippet på første, andet, tredje eller fjerde slag? Lyt gerne igen, før du tjekker dit svar.</p>
         </div>
 
         <h3>Hvad instrumenterne fortæller dig</h3>
-        <p>Her giver <strong>hi-haten</strong> dig pulsen. Det er lige lang tid mellem slagene. I <strong>4/4-takt</strong> samler du fire og fire slag. Første slag i hver gruppe er eneren.</p>
-        <p>Lyden af <strong>lilletrommen</strong> ligner et kraftig håndklap. I dette groove kommer den på to og fire. Sig »to« og »fire« hver anden gang du hører klappet. Skifter du om på dem, passer det stadig med lilletrommen.</p>
-        <p>Lyt nu til den dybe <strong>stortrommen</strong>. Den veksler mellem et enkelt slag og to slag tæt efter hinanden. Hvad falder sammen med pianoet?</p>
+        <p>Lad <strong>hi-hatten</strong> vise dig pulsen. Der er lige lang tid mellem slagene. I <strong>4/4-takt</strong> tæller du fire slag i hver takt. Vi kalder det første slag for ét-slaget.</p>
+        <p>Lyden af <strong>lilletrommen</strong> minder om et kraftigt håndklap. I dette groove spiller den på to og fire. Sig skiftevis »to« og »fire«, hver gang du hører den. Prøv at bytte om på tallene. Begge måder passer til lilletrommen, så du har brug for et holdepunkt mere.</p>
+        <p>Lyt nu til den dybe <strong>stortromme</strong>. Den veksler mellem et enkelt slag og to hurtige slag efter hinanden. Hvornår spiller klaveret samtidig med stortrommen?</p>
 
         <details class="knowledge-card k-accordion">
           <summary class="k-accordion-summary"><strong>Tjek groove A og tæl med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>Du kommer ind på <strong>andre slag</strong>. Tæl »to – tre og – fire – <strong>én</strong>«. Det andet dybe slag kommer på »og«. Hold samme tempo med foden. Først på det fjerde slag med foden hører du pianoet sammen med enkeltslaget på stortrommen.</p>
-            <p>Nu markerer et lyst slag på en træblok hver ener. Tallene viser hvor du er i takten.</p>
+            <p>Klippet begynder på <strong>andet slag</strong>. Tæl »to – tre og – fire – <strong>én</strong>«. Det andet slag i dobbeltslaget falder på »og« efter tre. Hold pulsen med foden. Først fjerde gang foden rammer gulvet, hører du klaveret sammen med det enkelte slag på stortrommen.</p>
+            <p>Nu markerer et lyst slag på en træblok første slag i hver takt. Følg med i tallene, mens du lytter.</p>
             <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Tæl med i groove A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Afspil</span></button>
           </div>
         </details>
 
-        <h3>Må eneren være det stærkeste slag?</h3>
-        <p>Nej. Eneren er en plads i takten. Bandet kan spille svagt der eller til og med tag en pause. Tæl »én, to, tre, fire« højt. Næste gang tænker du »én« inde i dig og begynder at tælle højt igen på »to«. Foden holder af pladsen til eneren.</p>
+        <h3>Er første slag altid det kraftigste?</h3>
+        <p>Nej. Ét-slaget har en fast plads i takten, selv når ingen spiller på det. Tæl »én, to, tre, fire« højt. Næste gang siger du kun »én« inde i hovedet og tæller højt igen fra »to«. Hold pulsen med foden hele tiden.</p>
 
         <div class="article-highlight-box">
-          <h3>Prøv uden stortromme på eneren</h3>
-          <p>Det andet klip begynder et andet sted. Stortrommen spiller kun dobbeltslaget. Slå igen med hånden på eneren. Hvilket slag starter klippet på?</p>
+          <h3>Prøv uden stortromme på første slag</h3>
+          <p>Det næste klip begynder et andet sted i takten. Nu spiller stortrommen kun dobbeltslaget. Klap igen på første slag i hver takt. Hvilket slag begynder klippet på?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Afspil</span></button>
         </div>
         <details class="knowledge-card k-accordion">
           <summary class="k-accordion-summary"><strong>Tjek groove B og tæl med</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>Dobbeltslaget afslører <strong>tredje slag</strong>. Tæl »tre og – fire – <strong>én</strong>«. Pianoet kommer ind allerede på det tredje slag med foden. Der begynder den nye takt selv om stortrommen er stille.</p>
+            <p>Dobbeltslaget afslører <strong>tredje slag</strong>. Tæl »tre og – fire – <strong>én</strong>«. Allerede tredje gang foden rammer gulvet, hører du klaveret. Her begynder den nye takt, selv om stortrommen holder pause.</p>
             <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Tæl med i groove B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Afspil</span></button>
           </div>
         </details>
 
         <h3>Hvad med næste sang?</h3>
-        <p>Følg pulsen med foden uden at tælle først. Lyt efter når et basmønster begynder igen eller en akkord skifter. Prøv at lægge eneren der og tæl videre i nogle takter. Passer det næste gang også? Hvis du kun hører en jævn puls, kan flere måder at tælle på passe. Vent til en ny stemme kommer ind.</p>
+        <p>Følg pulsen med foden, før du begynder at tælle. Lyt efter, hvornår et basmønster gentages, eller en akkord skifter. Prøv at tælle fra én dér. Passer det også næste gang? En jævn puls alene kan passe til flere inddelinger. Lyt efter, hvornår endnu en stemme kommer ind.</p>
       </div>
     `,
     no: `

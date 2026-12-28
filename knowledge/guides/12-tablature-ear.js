@@ -46,7 +46,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "es": "Oyes una frase corta y compruebas qué tablatura coincide con ella. Así también notas si un número está mal en una tablatura de internet.",
     "it": "Senti una breve frase e controlli quale tablatura le corrisponde. Così ti accorgi anche nelle tablature in internet se un numero è sbagliato.",
     "nl": "Je hoort een korte frase en kijkt welke tab daarbij past. Zo merk je ook bij tabs van internet meteen of een cijfer niet klopt.",
-    "da": "Du hører en kort frase og tjekker hvilken tab som passer. Sådan mærker du også om et tal i en tab fra internet ikke stemmer.",
+    "da": "Lyt til en kort frase, og vælg den tabulatur, der passer til det, du hører. På samme måde kan du finde fejl i tabs på nettet.",
     "no": "Du hører en kort frase og sjekker hvilken tab som passer. Slik merker du også om et tall i en tab fra internett ikke stemmer.",
     "pl": "Słyszysz krótką frazę i sprawdzasz, która tabulatura do niej pasuje. Dzięki temu także w tabulaturach z internetu zauważysz, że jakaś liczba się nie zgadza.",
     "tr": "Kısa bir cümle duyar ve hangi tabın ona uyduğunu bulursun. Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
@@ -223,9 +223,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     da: `
       <h3>Sådan går en runde</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lytte:</strong> Tryk på <strong>Afspil</strong>. Alle tre tabene starter på samme sted. <strong>Starttone</strong> spiller kun den første tone, <strong>Frase</strong> spiller alt én gang til.</li>
-        <li><strong>2. Sammenligne:</strong> Find stederne der tabene skiller sig fra hinanden, og lyt ekstra nøje præcis der.</li>
-        <li><strong>3. Svare:</strong> Tryk på taben som passer. Bagefter klinger frasen én gang til, og markeringen følger med. Ét tryk går straks videre.</li>
+        <li><strong>1. Lyt:</strong> Tryk på <strong>Afspil</strong>. Alle tre tabulaturer begynder med samme tone. Med <strong>Starttone</strong> hører du kun den første tone. Med <strong>Frase</strong> hører du hele frasen igen.</li>
+        <li><strong>2. Sammenlign:</strong> Find de steder, hvor tabulaturerne er forskellige. Lyt ekstra godt efter netop dér.</li>
+        <li><strong>3. Svar:</strong> Tryk på den tabulatur, der passer. Nu hører du frasen igen, mens markeringen følger tonerne. Tryk igen for at gå videre.</li>
         <li><strong>4. Fejl:</strong> Tallet som afviger bliver rammet ind. Med <strong>Dit valg</strong> og <strong>Facit</strong> hører du begge i sammenligning. Den samme frase kommer tilbage senere.</li>
       </ul>
 
@@ -233,8 +233,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <ul class="article-steps-list">
         <li><strong>Niveau 1, op eller ned:</strong> Tre eller fire toner. Det afgørende er hvor melodien stiger og hvor den falder.</li>
         <li><strong>Niveau 2, på båndet præcis:</strong> Fem toner. Ét tal ligger ét til to bånd fejl, eller to toner er byttet om.</li>
-        <li><strong>Niveau 3, riff med rytme:</strong> Én takt efter fire stille optælingsslag. Haler og bjælker viser hvilke toner som er korte.</li>
-        <li><strong>Niveau 4, finde fejlen:</strong> Nu findes det kun én tab, og ét tal i den er fejl. Find tonen som lyder anderledes. Den første stemmer altid. Efter en fejl sammenligner du <strong>Som i taben</strong> med <strong>Spillet</strong>.</li>
+        <li><strong>Niveau 3, riff med rytme:</strong> Én takt efter fire stille indtællingsslag. Haler og bjælker viser hvilke toner som er korte.</li>
+        <li><strong>Niveau 4, finde fejlen:</strong> Nu er der kun én tab, og ét tal i den er fejl. Find tonen som lyder anderledes. Den første stemmer altid. Efter en fejl sammenligner du <strong>Som skrevet</strong> med <strong>Spillet</strong>.</li>
       </ul>
 
       <div class="article-highlight-box">

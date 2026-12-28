@@ -482,12 +482,12 @@ registerRenderers("keys", {
       </div>
       <h4>Skala vs. toneart: hvad gør egentlig en toneart?</h4>
       <p>
-        En <strong>skala</strong> er simpelthen en række toner ordnet efter tonehøjde (f.eks. C–D–E–F–G–A–H–C). En <strong>toneart</strong> beskriver hele det <em>magnetiske tyngdekraftsystemet</em> rundt en hjemtone: den bestemmer hvilepunktet dit (<strong>tonika / grundtone</strong>), karakteren (lys <strong>dur</strong> vs. dyb <strong>mol</strong>) og hvilke toner som holdes fast hævet (♯) eller sænket (♭) gennem de <strong>faste fortegnene</strong>.
+        En <strong>skala</strong> er simpelthen en række toner ordnet efter tonehøjde (f.eks. C–D–E–F–G–A–H–C). En <strong>toneart</strong> beskriver hele det <em>magnetiske tyngdekraftsystemet</em> rundt en hjemtone: den bestemmer dit hvilepunkt (<strong>tonika / grundtone</strong>), karakteren (lys <strong>dur</strong> vs. dyb <strong>mol</strong>) og hvilke toner som holdes fast hævet (♯) eller sænket (♭) gennem de <strong>faste fortegnene</strong>.
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Hvorfor findes fortegn?</strong>
-          Hver durskala kræver præcis samme trinformel: <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code> (halvtone mellem 3–4 og 7–8). Flytter du fra C op til <code>G</code>, ligger 7. trin (<code>F</code>) for lavt – ved at hæve den til <code>Fis</code> gendanter du den ægte ledetone.
+          I alle durskalaer er afstanden mellem trinnene <code>1 – 1 – ½ – 1 – 1 – 1 – ½</code>. Der er en halvtone mellem trin 3 og 4 og mellem trin 7 og 8. Spil på de hvide tangenter fra <code>G</code> til G. Hæv nu det syvende trin fra <code>F</code> til <code>Fis</code>. Kan du høre, hvordan den nye ledetone leder op til G?
         </div>
         <div class="physics-fact-item">
           <strong>Faste fortegn vs. tilfældige fortegn</strong>
@@ -513,14 +513,14 @@ registerRenderers("keys", {
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Med klokken: krysstonearter (♯)</h5>
-          <p><strong>Rækkefølge på krysstonearter:</strong> <em>G, D, A, E, H, Fis</em>.<br><strong>Rækkefølge på kryssene:</strong> <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: »<em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>« – det nyeste krydset er altid 7. trin / ledetonen!).</p>
+          <p><strong>Rækkefølge på krysstonearter:</strong> <em>G, D, A, E, H, Fis</em>.<br><strong>Rækkefølge på krydserne:</strong> <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: »<em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>« – det nyeste kryds er altid 7. trin / ledetonen!).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mod klokken: b-tonearter (♭)</h5>
           <p><strong>Rækkefølge på b-tonearter:</strong> <em>F, B, Es, As, Des, Ges</em>.<br><strong>Rækkefølge på b-ene:</strong> <code>B – Es – As – Des – Ges – Ces</code> (huskeregel: »<em>Kun En Abe Danser Gerne Cha-cha</em>«). Tommelfingerregel: den <strong>næst sidste b-en</strong> giver dig durtonika!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskellen jævnt over alle 12 trin, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme klavertangenterne.</p>
+      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskel jævnt over alle 12 trin, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme klavertangenter.</p>
     </article>
 
     <div class="section-heading-row">
@@ -609,9 +609,9 @@ registerRenderers("keys", {
         <span class="k-card-tag tag-sage">6. Transponerende instrumenter &amp; toneartsfarve</span>
         <span class="k-ratio-chip">Ensemblepraksis</span>
       </div>
-      <h4>Hvorfor blæseinstrumenter læser andre fortegn end pianoet</h4>
+      <h4>Hvorfor blæseinstrumenter læser andre fortegn end klaveret</h4>
       <p>
-        Mens piano, strygere og tværfløjte læser i <strong>klingende tonehøjde (i C)</strong>, transponerer mange blæseinstrumenter så de samme noterede grebene fungerer ens på store og små størrelser:
+        Mens klaver, strygere og tværfløjte læser i <strong>klingende tonehøjde (i C)</strong>, transponerer mange blæseinstrumenter så de samme noterede grebene fungerer ens på store og små størrelser:
       </p>
       <ul class="k-physics-list">
         <li><strong>B-instrumenter (trompet, klarinet, tenorsaxofon):</strong> En noteret <code>C</code> klinger som klingende <code>B</code> (en stor sekund lavere på trompet og klarinet; tenorsaxofon klinger endnu én oktav lavere, en stor none). Når bandet spiller i <code>b-dur (2♭)</code>, læser trompeten kun <code>c-dur (0 fort.)</code>!</li>

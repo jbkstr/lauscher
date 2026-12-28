@@ -2609,7 +2609,7 @@ registerColocatedStatic({
     ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي",
     nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
     sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning",
-    da: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøgning",
+    da: "Klaverakkorder, omvendinger, skalaer og omvendt akkordsøgning",
     no: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøk",
     el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση",
     fi: "Pianosoinnut, käännökset, asteikot ja sointujen tunnistus"
@@ -3329,7 +3329,7 @@ registerColocatedStatic({
     ar: "كشف مباشر لطبقة الصوت ونغمة مرجعية للدوزنة عبر ميكروفون جهازك.",
     nl: "Live toonhoogteherkenning en stemtoonreferentie rechtstreeks via de microfoon van je apparaat.",
     sv: "Direkt tonhöjdsavkänning och stämton via enhetens mikrofon.",
-    da: "Realtids tonehøjdegenkending og kammertone-reference direkte via mikrofonen på din enhed.",
+    da: "Realtids genkendelse af tonehøjde og kammertone-reference direkte via mikrofonen på din enhed.",
     no: "Sanntids tonehøydegjenkjenning og kammertone-referanse direkte via mikrofonen på enheten din.",
     el: "Ζωντανή αναγνώριση ύψους και αναφορά κουρδίσματος απευθείας από το μικρόφωνο της συσκευής.",
     fi: "Sävelkorkeuden tunnistus reaaliajassa ja viritysääni suoraan laitteesi mikrofonin avulla."
@@ -3383,7 +3383,7 @@ registerColocatedStatic({
     ar: "وضع الكشف",
     nl: "Detectie",
     sv: "Avkänning",
-    da: "Genkending",
+    da: "Genkendelse",
     no: "Gjenkjenning",
     el: "Αναγνώριση",
     fi: "Tunnistus"
@@ -3509,7 +3509,7 @@ registerColocatedStatic({
     ar: "طيف الترددات المباشر",
     nl: "Live frequentiespectrum",
     sv: "Frekvensspektrum i realtid",
-    da: "Realtids frekvensspektrum",
+    da: "Frekvensspektrum i realtid",
     no: "Sanntids frekvensspektrum",
     el: "Ζωντανό φάσμα συχνοτήτων",
     fi: "Taajuusspektri reaaliajassa"
@@ -3869,7 +3869,7 @@ registerColocatedStatic({
     ar: "بيانو منفرد",
     nl: "Solopiano",
     sv: "Solopiano",
-    da: "Solo piano",
+    da: "Solo klaver",
     no: "Solo piano",
     el: "Σόλο πιάνο",
     fi: "Soolopiano"
@@ -4895,7 +4895,7 @@ registerColocatedStatic({
     ar: "الطابع، أمثلة الأغاني ونسب الترددات",
     nl: "Sfeer, liedjes & frequenties",
     sv: "Karaktär, låtar och frekvensförhållanden",
-    da: "Stemninger, sanger og frekvensforhold",
+    da: "Stemninger, sange og frekvensforhold",
     no: "Stemninger, sanger og frekvensforhold",
     el: "Χαρακτήρας, τραγούδια και λόγοι συχνοτήτων",
     fi: "Luonne, muistilaulut ja taajuussuhteet"
@@ -5723,7 +5723,7 @@ registerColocatedStatic({
     ar: "آلات النفخ الخشبية",
     nl: "Houtblaasinstrumenten",
     sv: "Träblåsinstrument",
-    da: "Treblæseinstrumenter",
+    da: "Træblæsere",
     no: "Treblåseinstrumenter",
     el: "Ξύλινα πνευστά",
     fi: "Puupuhaltimet"
@@ -5813,7 +5813,7 @@ registerColocatedStatic({
     ar: "البيانو، الهاربسيكورد، الأورغن والبيانو الكهربائي",
     nl: "Piano, klavecimbel, orgel & e-piano",
     sv: "Piano, cembalo, orgel och elpiano",
-    da: "Piano, cembalo, orgel og elpiano",
+    da: "Klaver, cembalo, orgel og elklaver",
     no: "Piano, cembalo, orgel og elpiano",
     el: "Πιάνο, τσέμπαλο, εκκλησιαστικό όργανο και ηλεκτρικό πιάνο",
     fi: "Piano, cembalo, urut ja sähköpiano"
@@ -7811,7 +7811,7 @@ registerColocatedStatic({
     ar: "المقام الحالي (اضغط لسماع تآلف القرار)",
     nl: "Huidige toonsoort (tik voor tonica-akkoord)",
     sv: "Aktuell tonart (tryck för tonikaackord)",
-    da: "Aktuelle toneart (tryk for tonikaakkord)",
+    da: "Valgt toneart (tryk for at høre tonika)",
     no: "Gjeldende toneart (trykk for tonikaakkord)",
     el: "Τρέχουσα τονικότητα (πάτησε για τη συγχορδία της τονικής)",
     fi: "Nykyinen sävellaji (napauta, niin kuulet toonikasoinnun)"
@@ -8189,7 +8189,7 @@ registerColocatedStatic({
     ar: "لن يُحفظ تقدّمك في هذا الاختبار داخل السجلّ.",
     nl: "Je huidige toetsvoortgang wordt niet opgeslagen in de geschiedenis.",
     sv: "Ditt pågående prov sparas inte i historiken.",
-    da: "Den insisterende prøven gemmes ikke i historikken.",
+    da: "Den igangværende prøve bliver ikke gemt i historikken.",
     no: "Den pågående prøven lagres ikke i historikken.",
     el: "Η τωρινή πρόοδος στην εξέταση δεν θα αποθηκευτεί στο ιστορικό.",
     fi: "Kesken jäävää koetta ei tallenneta koehistoriaan."
@@ -8423,7 +8423,7 @@ registerColocatedStatic({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
-    da: "Piano",
+    da: "Klaver",
     no: "Piano",
     el: "Πιάνο",
     fi: "Piano"
@@ -8441,7 +8441,7 @@ registerColocatedStatic({
     ar: "بيانو + صوت",
     nl: "Piano + stem",
     sv: "Piano + röst",
-    da: "Piano + stemme",
+    da: "Klaver + stemme",
     no: "Piano + stemme",
     el: "Πιάνο + φωνή",
     fi: "Piano + ääni"
@@ -8801,7 +8801,7 @@ registerColocatedStatic({
     ar: "نبرة البيانو",
     nl: "Pianoklank",
     sv: "Pianoklang",
-    da: "Pianoklang",
+    da: "Klaverklang",
     no: "Pianoklang",
     el: "Ήχος πιάνου",
     fi: "Pianon sointi"
@@ -8855,7 +8855,7 @@ registerColocatedStatic({
     ar: "بداية واضحة وتلاشٍ سريع يساعدانك على تمييز كل نغمة.",
     nl: "Heldere aanslag en korte uitklank. Zo hoor je afzonderlijke tonen makkelijker apart.",
     sv: "Tydligt anslag och kort utklang gör det lättare att höra enskilda toner.",
-    da: "Tydelig anslag og kort udklang. Sådan hører du enkelttoner lettere.",
+    da: "Et tydeligt anslag og en kort udklang gør det lettere at høre de enkelte toner.",
     no: "Tydelig anslag og kort utklinging. Slik hører du enkelttoner lettere.",
     el: "Καθαρή κρούση και σύντομο σβήσιμο. Έτσι ξεχωρίζεις πιο εύκολα μεμονωμένες νότες.",
     fi: "Selkeä aluke ja lyhyt sointi auttavat erottamaan yksittäiset sävelet."
@@ -8891,7 +8891,7 @@ registerColocatedStatic({
     ar: "طبقات عليا ناعمة وتلاشٍ أطول لمرافقة هادئة.",
     nl: "Zachte hoge tonen en een langere uitklank voor rustige begeleiding.",
     sv: "Mjuk diskant och längre utklang för lugnt ackompanjemang.",
-    da: "Blød diskant og længere udklang for rolig akkompagnement.",
+    da: "Blød diskant og længere udklang til roligt akkompagnement.",
     no: "Myk diskant og lengre utklinging for rolig akkompagnement.",
     el: "Απαλά πρίμα και πιο μακρύ σβήσιμο για ήρεμη συνοδεία.",
     fi: "Pehmeä diskantti ja pidempi sointi rauhalliseen säestykseen."
@@ -8945,7 +8945,7 @@ registerColocatedStatic({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
-    da: "Piano",
+    da: "Klaver",
     no: "Piano",
     el: "Πιάνο",
     fi: "Piano"
@@ -9071,7 +9071,7 @@ registerColocatedStatic({
     ar: "ثنائي (بيانو وجيتار)",
     nl: "Duo (Piano & Gitaar)",
     sv: "Duo (piano och gitarr)",
-    da: "Duo (piano og guitar)",
+    da: "Duo (klaver og guitar)",
     no: "Duo (piano og gitar)",
     el: "Ντουέτο (πιάνο και κιθάρα)",
     fi: "Duo (piano ja kitara)"
@@ -9125,7 +9125,7 @@ registerColocatedStatic({
     ar: "بيانو منفرد (افتراضي)",
     nl: "Solo piano (standaard)",
     sv: "Solopiano (standard)",
-    da: "Solo piano (standard)",
+    da: "Solo klaver (standard)",
     no: "Solo piano (standard)",
     el: "Σόλο πιάνο (τυπικό)",
     fi: "Soolopiano (oletus)"
@@ -9611,7 +9611,7 @@ registerColocatedStatic({
     ar: "اهتزاز واحد للإجابة الصحيحة واهتزازان للإجابة الخاطئة. لا اهتزاز عند استخدام إدخال MIDI.",
     nl: "Eén puls bij een juist antwoord, twee bij een fout antwoord. Geen trilling bij MIDI-invoer.",
     sv: "En puls för rätt svar, två för fel. Ingen vibration vid MIDI-inmatning.",
-    da: "Ét støt ved rigtigt svar, to ved galt. Ingen vibration ved MIDI-inddata.",
+    da: "Ét kort signal ved rigtigt svar, to ved forkert svar. Ingen vibration ved MIDI-input.",
     no: "Ett støt ved riktig svar, to ved galt. Ingen vibrasjon ved MIDI-inndata.",
     el: "Μία δόνηση για σωστό, δύο για λάθος. Χωρίς δόνηση με είσοδο MIDI.",
     fi: "Yksi värähdys oikeasta vastauksesta, kaksi väärästä. MIDI-syötössä ei värinää."
@@ -10763,7 +10763,7 @@ registerColocatedStatic({
     ar: "القالب الأساسي",
     nl: "Basissjabloon",
     sv: "Grundmall",
-    da: "Grundmal",
+    da: "Grundskabelon",
     no: "Grunnmal",
     el: "Βασικό πρότυπο",
     fi: "Pohjateema"
@@ -12401,7 +12401,7 @@ registerColocatedStatic({
     ar: "صُمّم Lauscher لتتمكن من البدء فوراً دون خبرة سابقة. إليك الأساسيات في نظرة واحدة.",
     nl: "Lauscher is zo opgebouwd dat je zonder voorkennis meteen aan de slag kunt. Hier vind je de basis in één oogopslag.",
     sv: "Lauscher är gjord så att du kan komma igång direkt utan förkunskaper. Här är det viktigaste i korthet.",
-    da: "Lauscher er bygget op så du kan sette i gang med det samme uden forkundskaber. Her finder du det vigtigste på ét sted.",
+    da: "Lauscher er bygget op så du kan sætte i gang med det samme uden forkundskaber. Her finder du det vigtigste på ét sted.",
     no: "Lauscher er bygget opp slik at du kan sette i gang med én gang uten forkunnskaper. Her finner du det viktigste på ett sted.",
     el: "Ο Lauscher είναι φτιαγμένος ώστε να ξεκινάς αμέσως, χωρίς προηγούμενες γνώσεις. Εδώ είναι τα βασικά με μια ματιά.",
     fi: "Lauscher on tehty niin, että voit aloittaa heti ilman aiempaa kokemusta. Tässä tärkeimmät asiat yhdellä silmäyksellä."
@@ -12761,7 +12761,7 @@ registerColocatedStatic({
     ar: "الآلات، نغمة البيانو وصدى الغرفة",
     nl: "Instrumenten, pianoklank & ruimtegalm",
     sv: "Instrument, pianoklang och\u00a0rumsklang",
-    da: "Instrumenter, pianoklang og rumklang",
+    da: "Instrumenter, klaverklang og rumklang",
     no: "Instrumenter, pianoklang og romklang",
     el: "Όργανα, ήχος πιάνου και\u00a0αντήχηση χώρου",
     fi: "Soittimet, pianon sointi ja\u00a0kaiku"
@@ -12797,7 +12797,7 @@ registerColocatedStatic({
     ar: "لا يحتاج Lauscher إلى تسجيل دخول، ويعمل أيضًا دون اتصال بعد التحميل الأول. ملفك الشخصي ونتائجك محفوظة على جهازك ولا تُرسَل إلى المطوّر. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر.",
     nl: "Lauscher vereist geen aanmelding en werkt na de eerste keer laden ook offline. Je profiel en resultaten blijven op jouw apparaat staan en worden niet naar de ontwikkelaar gestuurd. In Mijn account kun je je profiel op elk moment als bestand opslaan en op een ander apparaat weer laden.",
     sv: "Lauscher kräver ingen inloggning och fungerar även offline när appen väl har laddats. Din profil och dina resultat sparas på din enhet och skickas inte till utvecklaren. Under Mitt konto kan du när som helst exportera din profil som en fil och läsa in den på en annan enhet.",
-    da: "Lauscher kræver intet login og fungerer også uden net efter første indlæsning. Profilen og dine resultater ligger lokalt på din enhed og sendes ikke til udvikleren. Under Min konto kan du når som helst eksportere din profil som en fil og laste den ind på en anden enhed.",
+    da: "Du kan bruge Lauscher uden login og uden internet, når appen er indlæst første gang. Din profil og dine resultater gemmes på din enhed og sendes ikke til udvikleren. Under Min konto kan du eksportere profilen som en fil og indlæse den på en anden enhed.",
     no: "Lauscher trenger ingen innlogging og fungerer også uten nett etter første innlasting. Profilen og resultatene dine ligger lokalt på enheten din og sendes ikke til utvikleren. Under Min konto kan du når som helst eksportere profilen din som en fil og laste den inn på en annen enhet.",
     el: "Ο Lauscher δεν χρειάζεται σύνδεση με λογαριασμό και, αφού φορτώσει, λειτουργεί και εκτός σύνδεσης. Το προφίλ και τα αποτελέσματά σου αποθηκεύονται στη συσκευή σου και δεν στέλνονται στον δημιουργό. Στον λογαριασμό σου μπορείς ανά πάσα στιγμή να αποθηκεύσεις το προφίλ ως αρχείο και να το φορτώσεις σε άλλη συσκευή.",
     fi: "Lauscher ei vaadi kirjautumista ja toimii kerran ladattuna myös ilman verkkoyhteyttä. Profiilisi ja tuloksesi tallennetaan laitteellesi, eikä niitä lähetetä kehittäjälle. Oma profiili -osiossa voit milloin tahansa viedä profiilisi tiedostoon ja ladata sen toisella laitteella."
@@ -12833,7 +12833,7 @@ registerColocatedStatic({
     ar: "حتى 5–10\u00a0دقائق هادئة بضع مرات في الأسبوع تصقل أذنك بشكل ملحوظ. استخدم Lauscher رفيقاً بجانب آلتك أو دروسك.",
     nl: "Al 5–10 minuten in alle rust een paar keer per week scherpen je gehoor merkbaar aan. Gebruik Lauscher als metgezel naast je instrument of muziekles.",
     sv: "Redan 5–10\u00a0lugna minuter några gånger i veckan skärper gehöret märkbart. Använd Lauscher som komplement till ditt instrument eller dina lektioner.",
-    da: "Kun 5–10 minutter i ro og fred et par gange i ugen skærper øret mærkbart. Brug Lauscher som følge ved siden af instrumentet eller undervisningen.",
+    da: "Kun 5–10 minutter i fred og ro et par gange i ugen skærper øret mærkbart. Brug Lauscher som følge ved siden af instrumentet eller undervisningen.",
     no: "Bare 5–10 minutter i ro og fred et par ganger i uken skjerper øret merkbart. Bruk Lauscher som følge ved siden av instrumentet eller undervisningen.",
     el: "Ακόμη και 5–10\u00a0ήρεμα λεπτά λίγες φορές την εβδομάδα ακονίζουν αισθητά την ακοή σου. Ο Lauscher είναι ένας σύντροφος δίπλα στο όργανο ή στα μαθήματά σου.",
     fi: "Jo 5–10\u00a0rauhallista minuuttia muutaman kerran viikossa terävöittää korvaasi selvästi. Käytä Lauscheria soittoharrastuksen tai soittotuntien rinnalla."
@@ -12977,7 +12977,7 @@ registerColocatedStatic({
     ar: "الكيبورد والبيانو الرقمي (USB وبلوتوث)",
     nl: "Keyboard & digitale piano (USB & Bluetooth)",
     sv: "Keyboard och digitalpiano (USB och Bluetooth)",
-    da: "Keyboard og digitalpiano (USB og Bluetooth)",
+    da: "Keyboard og digitalklaver (USB og Bluetooth)",
     no: "Keyboard og digitalpiano (USB og Bluetooth)",
     el: "Keyboard και ψηφιακό πιάνο (USB και Bluetooth)",
     fi: "Kosketinsoitin ja sähköpiano (USB ja Bluetooth)"
@@ -12995,7 +12995,7 @@ registerColocatedStatic({
     ar: "وصّل البيانو الرقمي أو لوحة المفاتيح للعزف مباشرة داخل التمارين.",
     nl: "Verbind je digitale piano of keyboard om direct in de oefeningen mee te spelen.",
     sv: "Anslut ditt digitalpiano eller keyboard för att spela direkt i övningarna.",
-    da: "Forbind til el-pianoet eller dit keyboard for at spille med direkte i øvelserne.",
+    da: "Forbind til el-klaveret eller dit keyboard for at spille med direkte i øvelserne.",
     no: "Koble til el-pianoet eller keyboardet ditt for å spille med direkte i øvelsene.",
     el: "Σύνδεσε το ψηφιακό πιάνο ή το keyboard σου για να παίζεις απευθείας στις ασκήσεις.",
     fi: "Yhdistä sähköpianosi tai koskettimistosi ja soita suoraan harjoituksissa."
@@ -13157,7 +13157,7 @@ registerColocatedStatic({
     ar: "كتم الصوت المدمج للآلة",
     nl: "Eigen geluid van instrument dempen",
     sv: "Tysta instrumentets eget ljud",
-    da: "Dæmp instrumentets indebygde lyd",
+    da: "Dæmp instrumentets indbyggede lyd",
     no: "Demp instrumentets innebygde lyd",
     el: "Σίγαση του ήχου του οργάνου",
     fi: "Mykistä soittimen oma ääni"
@@ -13751,7 +13751,7 @@ registerColocatedStatic({
     ar: "أنصاف نغمات أو مفاتيح أو خانات",
     nl: "Halve tonen, pianotoetsen of frets",
     sv: "Halvtoner, pianotangenter eller band",
-    da: "Halvtoner, pianotangenter eller bånd",
+    da: "Halvtoner, klavertangenter eller bånd",
     no: "Halvtoner, pianotangenter eller bånd",
     el: "Ημιτόνια, πλήκτρα πιάνου ή τάστα",
     fi: "Puolisävelaskelet, koskettimet tai nauhavälit"
@@ -13823,7 +13823,7 @@ registerColocatedStatic({
     ar: "لوحة المفاتيح والبيانو الرقمي",
     nl: "Keyboard & digitale piano",
     sv: "Keyboard och digitalpiano",
-    da: "Keyboard og el-piano",
+    da: "Keyboard og elklaver",
     no: "Keyboard og el-piano",
     el: "Keyboard και ηλεκτρικό πιάνο",
     fi: "Koskettimisto ja sähköpiano"
@@ -14075,7 +14075,7 @@ registerColocatedStatic({
     ar: "تميّز كل سمة بين الصحيح والخطأ باللون والسطوع معًا. وتحصل الأخطاء أيضًا على إطار متقطع.",
     nl: "Elk thema scheidt goed en fout via kleur én helderheid. Fouten krijgen bovendien een stippellijn.",
     sv: "Varje tema skiljer rätt från fel med både färg och ljushet. Fel får dessutom en streckad kant.",
-    da: "Hvert tema skiller rigtigt og galt med både farve og lysstyrke. Fejl får i tillæg en stiplet kant.",
+    da: "I alle temaer kan du kende forskel på rigtige og forkerte svar på både farve og lysstyrke. Forkerte svar har også en stiplet kant.",
     no: "Hvert tema skiller riktig og galt med både farge og lysstyrke. Feil får i tillegg en stiplet kant.",
     el: "Κάθε θέμα ξεχωρίζει το σωστό από το λάθος και με το χρώμα και με τη φωτεινότητα. Τα λάθη έχουν επιπλέον διακεκομμένο περίγραμμα.",
     fi: "Jokainen teema erottaa oikean ja väärän sekä värillä että kirkkaudella. Virheet saavat lisäksi katkoviivareunuksen."
@@ -14291,7 +14291,7 @@ registerColocatedStatic({
     ar: "لست متأكدًا أيها يناسبك؟ جرّبها كلها واختر السمة التي تميّز فيها بين الخانتين بأكبر سهولة.",
     nl: "Niet zeker welk thema past? Tik ze allemaal aan en kies het thema waarbij je de twee vlakken het makkelijkst uit elkaar houdt.",
     sv: "Osäker på vilket som passar? Tryck på alla i tur och ordning och behåll det där rutorna är lättast att skilja åt.",
-    da: "Usikker på hvad som passer? Tryk på alle og vælg det temaet der du lettest skiller de to felter.",
+    da: "Usikker på hvad der passer? Tryk på alle og vælg det tema der du lettest skiller de to felter.",
     no: "Usikker på hva som passer? Trykk på alle og velg det temaet der du lettest skiller de to feltene.",
     el: "Δεν ξέρεις ποιο σου ταιριάζει; Πάτησε καθένα με τη σειρά και κράτησε εκείνο όπου ξεχωρίζεις πιο εύκολα τα δύο πλακίδια.",
     fi: "Etkö ole varma, mikä sopii? Napauta jokaista ja pidä se teema, jolla erotat kaksi ruutua helpoimmin toisistaan."
@@ -14471,7 +14471,7 @@ registerColocatedStatic({
     ar: "المطلوب واختيارك جنبًا إلى جنب. استمع إلى كليهما بهدوء:",
     nl: "Doel en jouw keuze direct naast elkaar. Luister rustig naar beide:",
     sv: "Rätt svar och ditt val sida vid sida. Ta god tid på dig och lyssna på båda:",
-    da: "Facit og dit valg side om side. Lyt til begge i ro og mak:",
+    da: "Facit og dit valg side om side. Lyt til begge i ro og mag:",
     no: "Fasit og ditt valg side om side. Lytt til begge i ro og mak:",
     el: "Στόχος και επιλογή σου, δίπλα δίπλα. Πάρε τον χρόνο σου και άκου και τα δύο:",
     fi: "Ratkaisu ja oma valintasi rinnakkain. Ota aikasi ja kuuntele molemmat:"
@@ -14687,7 +14687,7 @@ registerColocatedStatic({
     ar: "حفظ التمرين (محليًا على جهازك): يحفظ هذا التمرين بالضبط على جهازك. في الحساب ← البدء السريع والخلطات يمكنك تشغيله بمفرده أو دمجه مع تمارين أخرى في سلسلة تدريب خاصة بك.",
     nl: "Oefening opslaan (lokaal bewaren): bewaart precies deze oefening op je apparaat. Onder Account → Snelstart & mixen kun je hem altijd los starten of met andere opgeslagen oefeningen combineren tot een eigen oefenreeks.",
     sv: "Spara övning (sparas lokalt): Sparar just den här övningen på din enhet. Under Konto → Snabbstart och mixar kan du starta den separat när som helst eller kombinera den med andra sparade övningar till en egen övningskedja.",
-    da: "Gem øvelse (gemmes lokalt): Gemr præcis denne øvelse på din enhed. Under Min konto → Hurtigstart og mixer kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øverække.",
+    da: "Gem øvelsen på din enhed. Under Min konto → Hurtigstart og mixer kan du starte den for sig eller sætte den sammen med andre øvelser.",
     no: "Lagre øvelse (lagres lokalt): Lagrer akkurat denne øvelsen på enheten din. Under Min konto → Hurtigstart og mikser kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øvingsrekke.",
     el: "Αποθήκευση άσκησης (τοπικά): αποθηκεύει ακριβώς αυτή την άσκηση στη συσκευή σου. Στον λογαριασμό → «Γρήγορη έναρξη και μιξ» μπορείς να την ξεκινήσεις όποτε θέλεις ή να τη συνδυάσεις με άλλες αποθηκευμένες ασκήσεις σε μια δική σου σειρά εξάσκησης.",
     fi: "Tallenna harjoitus (paikallisesti): Tallentaa juuri tämän harjoituksen laitteellesi. Kohdassa Oma profiili → Pika-aloitus ja yhdistelmät voit käynnistää sen milloin tahansa yksinään tai yhdistää sen muihin tallennettuihin harjoituksiin omaksi harjoitussarjaksi."
@@ -14897,7 +14897,7 @@ registerColocatedStatic({
     es: "Elige cómo debe estar configurado Lauscher para la otra persona. Tu propia app se queda como está.",
     it: "Scegli come deve essere impostato Lauscher per l’altra persona. La tua app resta com’è.",
     nl: "Kies hoe Lauscher bij de ander ingesteld moet zijn. Je eigen app blijft zoals hij is.",
-    da: "Vælg hvordan Lauscher skal være indstillet ind hos den anden personen. Din egen app forbliver som den er.",
+    da: "Vælg hvordan Lauscher skal være indstillet ind hos den anden person. Din egen app forbliver som den er.",
     no: "Velg hvordan Lauscher skal være stilt inn hos den andre personen. Din egen app forblir som den er.",
     pl: "Wybierz, jak Lauscher ma być ustawiony u drugiej osoby. Twoja aplikacja pozostanie bez zmian.",
     uk: "Вибери, як має бути налаштований Lauscher в іншої людини. Твій застосунок залишиться без змін.",
@@ -15203,7 +15203,7 @@ registerColocatedStatic({
     es: "Configurarlo yo",
     it: "Imposto da me",
     nl: "Zelf instellen",
-    da: "Still ind selv",
+    da: "Vælg selv",
     no: "Still inn selv",
     pl: "Ustawię samodzielnie",
     uk: "Налаштую самостійно",
@@ -15497,7 +15497,7 @@ registerColocatedStatic({
     ar: "يرجى تدوين هذا الرمز — بما أن Lauscher يعمل بدون حساب أو خادم، فلا توجد استعادة للرمز عبر البريد الإلكتروني.",
     nl: "Schrijf deze pincode op — omdat Lauscher zonder account of server werkt, kun je je pincode niet via e-mail herstellen.",
     sv: "Skriv gärna upp PIN-koden. Lauscher fungerar utan konto och server, så den kan inte återställas via e-post.",
-    da: "Skriv ned denne PIN-en – siden Lauscher kører uden konto og server, findes det ingen »Glemt PIN« på e-post.",
+    da: "Skriv pinkoden ned. Lauscher gemmer den lokalt på din enhed. Du kan derfor ikke få tilsendt en ny kode via e-mail.",
     no: "Skriv ned denne PIN-en – siden Lauscher kjører uten konto og server, finnes det ingen «Glemt PIN» på e-post.",
     el: "Σημείωσε κάπου αυτό το PIN. Ο Lauscher λειτουργεί χωρίς λογαριασμό και διακομιστή, γι’ αυτό δεν υπάρχει ανάκτηση με email.",
     fi: "Kirjoita PIN-koodi muistiin – koska Lauscher toimii ilman tiliä ja palvelinta, koodia ei voi palauttaa sähköpostilla."
@@ -15551,7 +15551,7 @@ registerColocatedStatic({
     ar: "مساعدة المسافة (أنصاف نغمات أو مفاتيح البيانو أو عتبات الجيتار)",
     nl: "Afstandshulp (halve tonen, pianotoetsen of gitaarfrets)",
     sv: "Avståndshjälp (halvtoner, pianotangenter eller gitarrband)",
-    da: "Afstandshjælp (halvtoner, pianotangenter eller guitarbånd)",
+    da: "Afstandshjælp (halvtoner, klavertangenter eller guitarbånd)",
     no: "Avstandshjelp (halvtoner, pianotangenter eller gitarbånd)",
     el: "Βοήθημα απόστασης (ημιτόνια, πλήκτρα πιάνου ή τάστα κιθάρας)",
     fi: "Etäisyysapu (puolisävelaskelet, koskettimet tai kitaran nauhavälit)"
@@ -15659,7 +15659,7 @@ registerColocatedStatic({
     ar: "مفاتيح البيانو",
     nl: "Pianotoetsen",
     sv: "Pianotangenter",
-    da: "Pianotangenter",
+    da: "Klavertangenter",
     no: "Pianotangenter",
     el: "Πλήκτρα πιάνου",
     fi: "Koskettimet"
@@ -16038,7 +16038,7 @@ registerColocatedStatic({
     ar: "أجزاء قصيرة تناسب مستواك. بعد كل إجابة صحيحة تنتقل تلقائيًا.",
     nl: "Korte onderdelen die passen bij jouw niveau. Na elk goed antwoord gaat het automatisch verder.",
     sv: "Korta delar som passar din nivå. Efter varje rätt svar går det vidare automatiskt.",
-    da: "Korte deler som passer dit niveau. Efter hvert rigtigt svar går det automatisk videre.",
+    da: "Korte dele, der passer til dit niveau. Efter hvert rigtigt svar går du automatisk videre.",
     no: "Korte deler som passer ditt nivå. Etter hvert riktig svar går det automatisk videre.",
     el: "Σύντομα μέρη που ταιριάζουν στο επίπεδό σου. Μετά από κάθε σωστή απάντηση συνεχίζει αυτόματα.",
     fi: "Lyhyitä osioita, jotka sopivat tasoosi. Oikean vastauksen jälkeen kierros jatkuu automaattisesti."
@@ -16272,7 +16272,7 @@ registerColocatedStatic({
     ar: "تذكير لطيف مباشرة على جهازك — محلي 100%، دون سحابة، ويمكن إيقافه في أي وقت.",
     nl: "Een vriendelijke herinnering direct op je apparaat – 100 % lokaal, zonder cloud en altijd uit te schakelen.",
     sv: "En vänlig påminnelse direkt på din enhet. Helt lokalt, utan moln, och lätt att stänga av när som helst.",
-    da: "En venlig påmindelse direkte på din enhed – 100 % lokal, uden sky og enkel at slå af når som helst.",
+    da: "Få en venlig påmindelse direkte på din enhed. Den fungerer lokalt, og du kan altid slå den fra.",
     no: "En vennlig påminnelse direkte på enheten din – 100 % lokal, uten sky og enkel å slå av når som helst.",
     el: "Μια διακριτική υπενθύμιση απευθείας από τη συσκευή σου, 100 % τοπικά, χωρίς cloud, και κλείνει εύκολα όποτε θέλεις.",
     fi: "Lempeä muistutus suoraan laitteellasi – 100\u00a0% paikallisesti, ilman pilveä ja milloin tahansa helposti pois kytkettävissä."
@@ -16812,7 +16812,7 @@ registerColocatedStatic({
     ar: "تتضمن النسخة الاحتياطية أيام التمرّن وأوقاته. يحمّلها هذا المفتاح أيضًا. ومع ذلك لا يحفظ Lauscher أيام تمرّن جديدة إلا عند تفعيل الإحصاءات في الإعدادات.",
     nl: "De back-up bevat oefendagen en oefentijden. Met de schakelaar laad je die ook mee. Nieuwe oefendagen slaat Lauscher toch pas op zodra je de statistieken in de instellingen inschakelt.",
     sv: "Säkerhetskopian innehåller övningsdagar och övningstider. Med reglaget läses de också in. Lauscher sparar nya övningsdagar först när du slår på statistiken i inställningarna.",
-    da: "Sikkerhedskopien indeholder øvedage og øvningstider. Med kontakten laster du dem ind samtidig. Lauscher gemmer alligevel nye øvedage først når du slår på statistikken i indstillingerne.",
+    da: "Sikkerhedskopien indeholder øvedage og øvetider. Slå kontakten til, hvis du vil indlæse dem. Lauscher gemmer først nye øvedage, når du slår statistik til i indstillingerne.",
     no: "Sikkerhetskopien inneholder øvingsdager og øvingstider. Med bryteren laster du dem inn samtidig. Lauscher lagrer likevel nye øvingsdager først når du slår på statistikken i innstillingene.",
     el: "Το αντίγραφο περιέχει μέρες και χρόνους εξάσκησης. Με τον διακόπτη φορτώνονται κι αυτά. Νέες μέρες εξάσκησης αποθηκεύονται μόνο αφού ενεργοποιήσεις τα στατιστικά στις ρυθμίσεις.",
     fi: "Varmuuskopiossa on harjoituspäiviä ja harjoitusaikoja. Tällä kytkimellä myös ne ladataan. Uusia harjoituspäiviä Lauscher tallentaa silti vasta, kun kytket tilastot päälle asetuksissa."

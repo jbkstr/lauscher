@@ -202,11 +202,11 @@ registerArticle({
           <p>Dm7 står på det andet trin. Forbindelsen ii7–V7–Imaj7 kaldes kort ii–V–I. F-en fra Dm7 bliver liggende i G7 og synker så én halvtone til E. I det andet eksemplet starter bassen på det fjerde trin.</p>
         </div>
         <h3>I mol</h3>
-        <p>Over D hører du nu F, As og C. Den formindskede kvinten As gør Dm7 om til en halvformindsket akkord (iiø7). Sammenlign den med Fm7 (iv7). G7 løser sig her op i en enkel c-mol-treklang.</p>
+        <p>Over D hører du nu F, As og C. Den formindskede kvint As gør Dm7 om til en halvformindsket akkord (iiø7). Sammenlign den med Fm7 (iv7). G7 løser sig her op i en enkel c-mol-treklang.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
         <h3>En turnaround leder tilbage til starten</h3>
-        <p>Hør progressionen to gange efter hinanden. Den åbn slutningen på G7 trækker tilbage til Cmaj7. I det andet eksemplet stiger tertsen i Am7 fra C til Cis. Sådan bliver vi7 til bidominanten A7 (VI7), som presser mod Dm7.</p>
+        <p>Hør progressionen to gange efter hinanden. Den åbne slutning på G7 trækker tilbage til Cmaj7. I det andet eksemplet stiger tertsen i Am7 fra C til Cis. Sådan bliver vi7 til bidominanten A7 (VI7), som presser mod Dm7.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitution</h3>

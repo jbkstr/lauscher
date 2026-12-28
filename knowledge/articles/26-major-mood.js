@@ -287,22 +287,22 @@ registerArticle({
         <p>I begge versioner hører du <strong>c-dur, f-dur, g-dur og c-dur igen</strong>. Selv de højeste toner stiger helt ens. Men i B tager det to og en halv gang så lang tid før næste akkord kommer. Syng med på den højeste tone i hver akkord. Mærker du ved den tredje akkord hvor længe du venter på den sidste tone?</p>
 
         <h3>Hvad fortæller ordet »dur« dig?</h3>
-        <p>Spiller du C, E og G samtidig, hører du en C-durtreklang. E ligger en stor terts over C. Det er sådan du kender igen dur her. Om musikken virker glad, rolig eller vemodig, afhænger også af <strong>hvordan tonerne bevæger sig</strong>.</p>
+        <p>Spiller du C, E og G samtidig, hører du en C-durtreklang. E ligger en stor terts over C. Det er sådan du genkender dur her. Om musikken virker glad, rolig eller vemodig, afhænger også af <strong>hvordan tonerne bevæger sig</strong>.</p>
 
         <div class="article-highlight-box">
           <h3>Følg den højeste tone</h3>
-          <p>Sammenlign B og C. Begge går lige langsomt. Nyn først den ene linje, så den andre.</p>
+          <p>Sammenlign B og C. Begge går lige langsomt. Nyn først den ene linje, så den anden.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Opad</button>
             <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Nedad</button>
           </div>
         </div>
 
-        <p>I B stiger overstemmen trin for trin op til grundtonen <strong>(G – A – H – C)</strong>. I C synker den <strong>(C – A – G – E)</strong>. Alle de andre stemmer er uændret. Den faldende linje kan høres ud som et suk. Måske hører du også lettelse.</p>
+        <p>I B stiger overstemmen trinvist op til grundtonen <strong>(G – A – H – C)</strong>. I C falder den <strong>(C – A – G – E)</strong>. De andre stemmer er uændrede. Lyder den faldende linje som et suk? Eller hører du en lettelse?</p>
         <p>Prøv med din egen stemme. Sig »Vi ses« to gange, først hurtigt med stigende tonefald, så langsomt med faldende tonefald. Anden gang hører du måske lidt af vemodet ved at tage farvel. Sådanne kendte tonefald kan vi også høre i en melodi.</p>
         <h3>Tilbage på perronen</h3>
-        <p>Spil C igen og se for dig at den du venter på, endelig går af toget. Lyt så til samme version mens du ser for dig at toget kører af gårde. Ændrer indtryket sig? Historien du ser for dig, påvirker også hvad du føler.</p>
-        <p><strong>Næste gang du hører en sang,</strong> kan du først beskrive stemningen. Lyt så til tempoet og syng med på melodien. Først bagefter tjekker du om slutakkorden er dur eller mol. Sådan kan du skille de to tingene fra hinanden, selv når en afsked går i dur.</p>
+        <p>Spil C igen og forestil dig at den du venter på, endelig går af toget. Lyt så til samme version mens du ser for dig at toget kører af gårde. Ændrer indtrykket sig? Historien du ser for dig, påvirker også hvad du føler.</p>
+        <p><strong>Næste gang du hører en sang,</strong> kan du først beskrive stemningen. Lyt så til tempoet og syng med på melodien. Først bagefter tjekker du om slutakkorden er dur eller mol. Sådan kan du skille de to ting fra hinanden, selv når en afsked går i dur.</p>
       </div>
     `,
     no: `

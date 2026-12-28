@@ -30,7 +30,7 @@ registerArticle({
     "es": "¿Qué oyes cuando Lauschebär quita el tono más grave?",
     "it": "Che cosa senti quando Lauschebär toglie il suono più grave?",
     "nl": "Wat hoor je als Lauschebär de laagste toon weglaat?",
-    "da": "Hvad hører du når Lauschebär tager bort den dybeste tone?",
+    "da": "Hvad hører du, hvornår Lauschebär tager bort den dybeste tone?",
     "no": "Hva hører du når Lauschebär tar bort den dypeste tonen?",
     "pl": "Co słyszysz, gdy Lauschebär usuwa najniższy ton?",
     "tr": "Lauschebär en pes sesi çıkarınca ne duyuyorsun?",
@@ -351,7 +351,7 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Lytteforsøg</span>
-        <h2>Kan du fortsette at nynne på samme tone?</h2>
+        <h2>Kan du blive ved med at nynne den samme tone?</h2>
         <p class="article-lead">Lauschebär har blandet fem rene toner til én klang. Anden gang tager han bort den dybeste. Lyt med moderat lydstyrke. Brug gerne hovedtelefoner.</p>
         <div class="article-highlight-box fundamental-demo">
           <h3>Lyt først, så nyn</h3>
@@ -362,7 +362,7 @@ registerArticle({
           </div>
         </div>
 
-        <p>Måske den anden klang virker tyndere eller lysere, men du kan fortsette at nynne i samme tonehøjde. Da er det først og fremst <strong>klangfarven</strong> som ændrer sig for dig. Hører du flere høje toner hver for sig, kan du lytte til den dybe tone alene og prøve igen.</p>
+        <p>Hvis du kan blive ved med at nynne den samme tone, selv om den anden klang virker tyndere eller lysere, er det især <strong>klangfarven</strong>, der ændrer sig. Hører du flere høje toner på én gang, så lyt til den dybe tone alene, og prøv igen.</p>
 
         <h3>Hvilken tone mangler?</h3>
         <p>Den dybeste tone i klang 1 svinger 220 gange i sekundet. Det er <strong>grundtonen</strong>, en A på 220 Hz. Over den ligger fire <strong>overtoner</strong> på 440, 660, 880 og 1100 Hz. I klang 2 spiller Lauschebär kun disse fire.</p>
@@ -371,14 +371,14 @@ registerArticle({
           <p>Lyt først til tonen som mangler. Læg mærke til hvor høje de fire overtoner er hver for sig. Hører du den dybe A-en igen når alle fire klinger sammen?</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz alene</button>
-            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtoner én om gangen</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Overtoner én ad gangen</button>
             <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Overtoner sammen</button>
           </div>
         </div>
 
         <h3>Hvor kommer den dybe A-en fra?</h3>
-        <p>Se for dig fire hjul med en rød prik på kanten af hvert hjul. Alle prikkene starter øverst. Mens det første hjulet går to runder, går de andre præcis tre, fire og fem runder. Nu er alle prikkene øverst igen.</p>
-        <p>De fire overtoner svinger to, tre, fire og fem gange så hurtigt som grundtonen som mangler. Mønsteret de danner sammen, gentager sig <strong>220 gange i sekundet</strong>. Du kan høre en tonehøjde på 220 Hz selv om appen ikke spiller nogle sinustone med den frekvens. Dette fænomenet kaldes <strong>den manglende grundtone</strong>.</p>
+        <p>Forestil dig fire hjul med en rød prik på kanten af hvert hjul. Alle prikker starter øverst. Mens det første hjul går to runder, går de andre præcis tre, fire og fem runder. Nu er alle prikker øverst igen.</p>
+        <p>De fire overtoner svinger to, tre, fire og fem gange så hurtigt som grundtonen som mangler. Mønsteret de danner sammen, gentager sig <strong>220 gange i sekundet</strong>. Du kan høre en tonehøjde på 220 Hz selv om appen ikke spiller nogle sinustone med den frekvens. Dette fænomen kaldes <strong>den manglende grundtone</strong>.</p>
 
         <div class="article-highlight-box fundamental-demo">
           <h3>Er A-en lige dyb nu?</h3>
@@ -391,7 +391,7 @@ registerArticle({
           </button>
         </div>
 
-        <p>Tager du bort 660 og 1100 Hz, står du igen med to hjul. Når det ene har gået én runde, har det andet gået to. Prikkene er tilbage på toppen på halve tiden. Nu gentager mønsteret sig 440 gange i sekundet. Hvis du hørte den dybe A-en i sted, hører du måske et spring <strong>en oktav op</strong>.</p>
+        <p>Tager du bort 660 og 1100 Hz, står du igen med to hjul. Når det ene er gået én runde, har det andet gået to. Prikkene er tilbage på toppen på halve tiden. Nu gentager mønsteret sig 440 gange i sekundet. Hvis du hørte den dybe A-en i sted, hører du måske et spring <strong>en oktav op</strong>.</p>
         <h3>Bassen fra mobilhøjttaleren</h3>
         <p>Måske du har lagt mærke til det med en lille højttaler. Den gengiver knapt de dybeste toner i en baslinje, men du kan alligevel nynne med. Ofte er overtonerne nok til at du kan følge bassen.</p>
       </div>

@@ -467,10 +467,10 @@ registerArticle({
         <span class="k-card-tag tag-sage">Systematisk læring</span>
         <h2>Dine fejl er din personlige øvningsplan</h2>
         <p class="article-lead">
-          Måske du allerede har lagt mærke til det: Tog du lige en lille sekst for at være en stor, dukker præcis den lille sekst op igen nogle opgaver senere. Det er ingen tilfældighed. Lauscher husker hvad du forveksler, og henter det tilbage helt til det sidder – uden point, uden tællere, helt ubemærket i baggrunden.
+          Forvekslede du en lille og en stor sekst? Så kan den lille sekst dukke op igen efter nogle få opgaver. Lauscher husker, hvilke intervaller du forveksler, og lader dig prøve igen. Når du får lidt afstand til dit første svar, kan du lytte til intervallet med friske ører.
         </p>
 
-        <h3>Hvad som sker i baggrunden</h3>
+        <h3>Hvad der sker i baggrunden</h3>
         <ul class="article-steps-list">
           <li><strong>Først en kort pause:</strong> Et forvekslet element kommer aldrig umiddelbart tilbage, men tidligst 2–3 opgaver senere. Sådan må du faktisk kende det igen i stedet for kun at huske det forrige svar.</li>
           <li><strong>Derefter med stigende afstand:</strong> Efter første træf venter det 5–8 opgaver, derefter 8–11. Hvert mellemrum bliver lidt større – præcis sådan flyttes viden over i langtidshukommelsen.</li>
@@ -488,7 +488,7 @@ registerArticle({
 
         <h3>Over flere dage: dine sværvægter</h3>
         <p>
-          Hukommelsen for den insisterende øvningsrunden varer kun så længe appen er åben. For at vanskelige elementer ikke kun skal forsvinde efter en omstart, lægger Lauscher i tillæg ind små <strong>sværvægter</strong>: Hver fejl øger vægten til et element, hvert træf på første forsøg sænker den. Ved helt almindelig tilfældig udvalg bliver vanskelige kandidater dermed trukket op til fire gange så ofte.
+          Appen husker kun den aktuelle øverunde, så længe den er åben. Derfor gemmer Lauscher også en <strong>vægt</strong> for hver opgave. Svarer du forkert, stiger vægten. Svarer du rigtigt i første forsøg, falder den. På den måde kan du få en svær opgave op til fire gange så ofte som en let, selv når opgaverne vælges tilfældigt.
         </p>
         <p>
           Og fordi fremgang er ægte, falmer vægterne af sig selv: Efter fire dage tæller en gammel fejl kun halvparten så meget. Det du har lært i mellemtiden, glider altså automatisk tilbage til det normale midtfelt.
@@ -507,9 +507,9 @@ registerArticle({
 
         <h3>Hvorfor dette fungerer så godt</h3>
         <ul class="article-steps-list">
-          <li><strong>Fordelt repetition:</strong> Allerede Herman Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden den gang har hukommelsesforskning bekræftet det igen og igen: Det vi repeterer med stigende pauser, husker vi meget længere end det vi terper i ét stræk.</li>
+          <li><strong>Fordelt repetition:</strong> Allerede Herman Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden da har hukommelsesforskning bekræftet det igen og igen: Det vi repeterer med stigende pauser, husker vi meget længere end det vi terper i ét stræk.</li>
           <li><strong>Hente frem i stedet for kun at lytte:</strong> Hver repetition er en lille test. Aktiv genkaldelse styrker hukommelsessporet mere end kun at høre noget igen.</li>
-          <li><strong>Kontrast skærper øret:</strong> At høre lignende klange lige op mod hinanden lærer dit øre præcis den forskellen som betyder noget.</li>
+          <li><strong>Kontrast skærper øret:</strong> At høre lignende klange lige op mod hinanden lærer dit øre præcis den forskel som betyder noget.</li>
         </ul>
 
         <div class="article-highlight-box">
@@ -524,7 +524,7 @@ registerArticle({
         <h3>Sådan får du mest mulig ud af det</h3>
         <ul class="article-steps-list">
           <li><strong>Ikke klik dig forbi fejl:</strong> Brug A/B-sammenligningsknapperne efter et galt svar, og lyt bevidst til begge klange.</li>
-          <li><strong>Hellere kort og ofte:</strong> Flere korte øvepas spredt udover ugen passer perfekt til de stigende mellemrummene.</li>
+          <li><strong>Hellere kort og ofte:</strong> Flere korte øvepas spredt udover ugen passer perfekt til de stigende mellemrum.</li>
           <li><strong>Lyt i stedet for at gætte:</strong> En ærlig fejl hjælper mere end et lykketræf – den viser præcis hvor dit øre stadig behøver næring.</li>
         </ul>
       </div>

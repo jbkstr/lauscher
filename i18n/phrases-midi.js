@@ -15,7 +15,7 @@ registerColocatedPhrases({
     ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …",
     nl: "Zoeken naar keyboards en digitale piano's via Bluetooth …",
     sv: "Söker efter Bluetooth-keyboard och digitalpianon …",
-    da: "Søger efter keyboard og digitalpianoer via Bluetooth …",
+    da: "Søger efter keyboard og digitalklaverer via Bluetooth …",
     no: "Søker etter keyboard og digitalpianoer via Bluetooth …",
     el: "Αναζήτηση για keyboard και ψηφιακά πιάνα Bluetooth …",
     fi: "Etsitään Bluetooth-kosketinsoittimia ja sähköpianoja …"
@@ -383,7 +383,7 @@ registerColocatedPhrases({
     ar: "تم رفض الوصول إلى MIDI. يحتاج Firefox إلى إضافة مساعدة (إذن الموقع) ولا يتعرّف إلا على الأجهزة الموصولة عند تشغيله: صِل لوحة المفاتيح، وأعد تشغيل Firefox بالكامل، وفعّل MIDI، واسمح بالتثبيت. هل رفضت ذلك سابقًا؟ تحقق من الإضافات ← أذونات المواقع.",
     nl: "MIDI-toegang is geweigerd. Firefox heeft een hulpprogramma (websitetoestemming) nodig en herkent alleen apparaten die bij het opstarten al waren aangesloten: sluit je keyboard aan, start Firefox helemaal opnieuw op, zet MIDI aan en sta de installatie toe. Al geweigerd? Controleer dit bij Add-ons → Websitetoestemmingen.",
     sv: "MIDI-åtkomst nekades. Firefox behöver ett hjälptillägg (webbplatsbehörighet) och hittar bara enheter som är anslutna när den startar: anslut keyboardet, starta om Firefox helt, slå på MIDI och tillåt installationen. Har du redan nekat? Kontrollera Tillägg → Webbplatsbehörigheter.",
-    da: "MIDI-adgang blev slået fra. Firefox behøver et tillæg (webstedstilladelse) og genkender kun enheder som allerede var tilsluttet ved opstart: forbind til keyboardet, start Firefox helt igen, slå på MIDI og tillad installationen. Allerede slået fra? Tjek under Udvidelser → Webstedstilladelser.",
+    da: "MIDI-adgang er slået fra. Firefox kræver en udvidelse til webstedstilladelser. Tilslut dit keyboard, genstart Firefox, slå MIDI til, og tillad installationen. Har du tidligere afvist adgangen? Se under Udvidelser → Webstedstilladelser.",
     no: "MIDI-tilgang ble avslått. Firefox trenger et tillegg (nettstedstillatelse) og gjenkjenner bare enheter som allerede var tilkoblet ved oppstart: koble til keyboardet, start Firefox helt på nytt, slå på MIDI og tillat installasjonen. Allerede avslått? Sjekk under Utvidelser → Nettstedstillatelser.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Ο Firefox χρειάζεται ένα βοηθητικό πρόσθετο (άδεια ιστοτόπου) και αναγνωρίζει μόνο συσκευές που είναι συνδεδεμένες όταν ξεκινά: σύνδεσε το keyboard, κλείσε τελείως και ξανάνοιξε τον Firefox, ενεργοποίησε το MIDI και επίτρεψε την εγκατάσταση. Το απέρριψες ήδη; Δες Πρόσθετα → Άδειες ιστοτόπων.",
     fi: "MIDI-käyttö evättiin. Firefox tarvitsee apulisäosan (sivustolupa) ja tunnistaa vain laitteet, jotka on yhdistetty ennen käynnistystä: kytke kosketinsoitin, käynnistä Firefox kokonaan uudelleen, ota MIDI käyttöön ja salli asennus. Hylkäsitkö jo pyynnön? Tarkista Lisäosat → Sivustoluvat."
@@ -751,7 +751,7 @@ registerColocatedPhrases({
     ar: "اعزف الفواصل",
     nl: "Intervallen spelen",
     sv: "Spela intervall",
-    da: "Spille intervaller",
+    da: "Spil intervaller",
     no: "Spille intervaller",
     el: "Παίξε διαστήματα",
     fi: "Soita intervalleja"
@@ -927,7 +927,7 @@ registerColocatedPhrases({
     ar: "النغمات صحيحة، لكن في {inv} يجب أن تكون {bass} هي الأخفض!",
     nl: "Juiste tonen, maar voor {inv} moet {bass} helemaal onderaan liggen!",
     sv: "Rätt toner, men för {inv} måste den lägsta tonen vara {bass}!",
-    da: "Rigtige toner, men for {inv} må {bass} ligge nederst!",
+    da: "Tonerne er rigtige. I {inv} skal {bass} ligge nederst.",
     no: "Riktige toner, men for {inv} må {bass} ligge nederst!",
     el: "Σωστές νότες, αλλά για {inv} η πιο χαμηλή νότα πρέπει να είναι {bass}!",
     fi: "Oikeat sävelet, mutta muodossa {inv} alimman sävelen on oltava {bass}!"
@@ -1641,7 +1641,7 @@ registerColocatedPhrases({
     ar: "المس جميع نغمات الوتر – المس مرة أخرى لإلغاء التحديد.",
     nl: "Tik alle akkoordtonen aan – nog eens tikken maakt de selectie ongedaan.",
     sv: "Tryck på alla ackordtoner – tryck igen för att avmarkera.",
-    da: "Tryk på alle akkordtonerne – tryk igen for at fjerne valget.",
+    da: "Tryk på alle akkordtoner – tryk igen for at fjerne valget.",
     no: "Trykk på alle akkordtonene – trykk igjen for å fjerne valget.",
     el: "Πάτησε όλες τις νότες της συγχορδίας, πάτησε ξανά για αποεπιλογή.",
     fi: "Napauta kaikkia soinnun säveliä – uusi napautus poistaa valinnan."
@@ -1705,7 +1705,7 @@ registerColocatedPhrases({
     ar: "المس جميع نغمات الوتر.",
     nl: "Tik alle akkoordtonen aan.",
     sv: "Tryck på alla ackordtoner.",
-    da: "Tryk på alle akkordtonerne.",
+    da: "Tryk på alle akkordtoner.",
     no: "Trykk på alle akkordtonene.",
     el: "Πάτησε όλες τις νότες της συγχορδίας.",
     fi: "Napauta kaikkia soinnun säveliä."
@@ -1785,7 +1785,7 @@ registerColocatedPhrases({
     ar: "اعزف الوتر المعروض (مع الانقلابات والأوتار الرباعية) على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة.",
     nl: "Speel het getoonde akkoord (incl. omkeringen & vierklanken) op je keyboard of digitale piano – of zonder instrument op het schermklavier.",
     sv: "Spela det visade ackordet (inklusive omvändningar och septimackord) på ditt keyboard eller digitalpiano – eller på skärmens klaviatur om du inte har något.",
-    da: "Tag den viste akkord (inkl. omvendinger & firklange) på keyboard eller digitalpiano – uden instrument på skærmklaviaturet.",
+    da: "Tag den viste akkord (inkl. omvendinger & firklange) på keyboard eller digitalklaver – uden instrument på skærmklaviaturet.",
     no: "Ta den viste akkorden (inkl. omvendinger & firklanger) på keyboard eller digitalpiano – uten instrument på skjermklaviaturet.",
     el: "Παίξε τη συγχορδία που εμφανίζεται (μαζί με αναστροφές και εβδόμες) στο keyboard ή στο ψηφιακό πιάνο σου, ή στα πλήκτρα της οθόνης.",
     fi: "Soita näytetty sointu (myös käännökset ja septimisoinnut) kosketinsoittimellasi tai sähköpianollasi – tai ilman niitä näytön koskettimilla."
@@ -1817,7 +1817,7 @@ registerColocatedPhrases({
     ar: "اعزف السلم أو المقام المعروض خطوة بخطوة صعودًا – على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
     nl: "Speel de getoonde toonladder of kerktoonladder stap voor stap omhoog – op je keyboard, digitale piano of het schermklavier.",
     sv: "Spela den visade skalan eller kyrkotonarten ton för ton uppåt – på ditt keyboard, digitalpiano eller skärmens klaviatur.",
-    da: "Spil den viste skala eller kirketonearten trin for trin opad – på dit keyboard, dit digitalklaver eller skærmklaviaturet.",
+    da: "Spil skalaen eller kirketonearten opad, ét trin ad gangen. Brug dit MIDI-keyboard, dit digitalklaver eller klaviaturet på skærmen.",
     no: "Spill den viste skalaen eller kirketonearten trinn for trinn oppover – på keyboardet ditt, digitalpianoet eller skjermklaviaturet.",
     el: "Παίξε βήμα βήμα προς τα πάνω την κλίμακα ή τον τρόπο που εμφανίζεται, στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης.",
     fi: "Soita näytetty asteikko tai moodi sävel kerrallaan ylöspäin – kosketinsoittimellasi, sähköpianollasi tai näytön koskettimilla."
@@ -1961,7 +1961,7 @@ registerColocatedPhrases({
     ar: "لا يوفّر Firefox ميزة Web MIDI في هذه النافذة (مثل التصفح الخاص أو تعطيل dom.webmidi.enabled). افتح Lauscher في نافذة Firefox عادية أو في Chrome/Edge.",
     nl: "Firefox biedt Web MIDI niet aan in dit venster (bijv. Privévenster of uitgeschakeld dom.webmidi.enabled). Open Lauscher in een normaal Firefox-venster of in Chrome/Edge.",
     sv: "Firefox erbjuder inte Web MIDI i det här fönstret (t.ex. privat läge eller avstängd dom.webmidi.enabled). Öppna Lauscher i ett vanligt Firefox-fönster eller i Chrome/Edge.",
-    da: "Firefox giver ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindue eller deaktiveret dom.webmidi.enabled). Åbn Lauscher i et almindelig Firefox-vindue eller i Chrome/Edge.",
+    da: "Firefox giver ikke tilgang til Web MIDI i dette vindue (f.eks. privat vindue eller deaktiveret dom.webmidi.enabled). Åbn Lauscher i et almindelig Firefox-vindue eller i Chrome/Edge.",
     no: "Firefox gir ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindu eller deaktivert dom.webmidi.enabled). Åpne Lauscher i et vanlig Firefox-vindu eller i Chrome/Edge.",
     el: "Ο Firefox δεν δίνει Web MIDI σε αυτό το παράθυρο (π.χ. ιδιωτική περιήγηση ή απενεργοποιημένο dom.webmidi.enabled). Άνοιξε τον Lauscher σε κανονικό παράθυρο του Firefox ή σε Chrome/Edge.",
     fi: "Firefox ei anna Web MIDIä käyttöön tässä ikkunassa (esim. yksityinen selaus tai dom.webmidi.enabled pois käytöstä). Avaa Lauscher tavallisessa Firefox-ikkunassa tai Chromessa tai Edgessä."
@@ -1977,7 +1977,7 @@ registerColocatedPhrases({
     ar: "الاستماع والتمييز",
     nl: "Luisteren & Herkennen",
     sv: "Lyssna och känna igen",
-    da: "Lytning og genkending",
+    da: "Lytning og genkendelse",
     no: "Lytting og gjenkjenning",
     el: "Ακρόαση και αναγνώριση",
     fi: "Kuuntelu ja tunnistus"
@@ -2009,7 +2009,7 @@ registerColocatedPhrases({
     ar: "اعزف إجاباتك مباشرة على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
     nl: "Speel je antwoorden direct op je keyboard, digitale piano of het schermklavier.",
     sv: "Spela dina svar direkt på ditt keyboard, digitalpiano eller skärmens klaviatur.",
-    da: "Spil dine svar direkte på keyboard, digitalpiano eller skærmklaviaturet.",
+    da: "Spil dine svar direkte på keyboard, digitalklaver eller skærmklaviaturet.",
     no: "Spill svarene dine direkte på keyboard, digitalpiano eller skjermklaviaturet.",
     el: "Παίξε τις απαντήσεις σου απευθείας στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης.",
     fi: "Soita vastauksesi suoraan kosketinsoittimellasi, sähköpianollasi tai näytön koskettimilla."
@@ -2088,7 +2088,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Temeller",
     ar: "عزف المسافات • الأساسيات",
     sv: "Spela intervall • Grunder",
-    da: "Spille intervaller • Grundlag",
+    da: "Spil intervaller • Grundøvelser",
     no: "Spille intervaller • Grunnlag",
     nl: "Intervallen spelen • Basis",
     el: "Παίξε διαστήματα • Βάσεις",
@@ -2120,7 +2120,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Tam Oktav",
     ar: "عزف المسافات • أوكتاف كامل",
     sv: "Spela intervall • Alla intervall inom oktaven",
-    da: "Spille intervaller • Alle op til oktaven",
+    da: "Spil intervaller • Op til oktaven",
     no: "Spille intervaller • Alle opp til oktaven",
     nl: "Intervallen spelen • Alle tot het octaaf",
     el: "Παίξε διαστήματα • Όλα έως την οκτάβα",
@@ -2152,7 +2152,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Pro (Dokuzlular dahil)",
     ar: "عزف المسافات • محترف (مع التاسعة)",
     sv: "Spela intervall • Proffs (inkl. nonor)",
-    da: "Spille intervaller • Professionel (inkl. noner)",
+    da: "Spil intervaller • Med noner",
     no: "Spille intervaller • Proff (inkl. noner)",
     nl: "Intervallen spelen • Pro (incl. nonen)",
     el: "Παίξε διαστήματα • Για προχωρημένους (με ενάτες)",
@@ -2633,7 +2633,7 @@ registerColocatedPhrases({
     ar: "مدرّج البيانو المزدوج بالمفتاحين معًا: من النغمات المفردة إلى الثنائيات بكلتا اليدين والكوردات الموزّعة على اليدين.",
     nl: "Pianosysteem met beide sleutels tegelijk: van losse noten via tweehandige tweeklanken tot akkoorden verdeeld over beide handen.",
     sv: "Pianosystem med båda klaverna samtidigt: från enskilda noter till tvåhandsklanger och ackord fördelade på båda händerna.",
-    da: "Pianosystem med begge nøgler samtidig: fra enkeltoner via tohånds toklange til akkorder fordelt på begge hænder.",
+    da: "Klaversystem med begge nøgler samtidig: fra enkeltoner via tohånds toklange til akkorder fordelt på begge hænder.",
     no: "Pianosystem med begge nøklene samtidig: fra enkeltoner via tohendige toklanger til akkorder fordelt på begge hender.",
     el: "Διπλό πεντάγραμμο πιάνου με τα δύο κλειδιά μαζί: από μεμονωμένες νότες ως διφωνίες με δύο χέρια και συγχορδίες μοιρασμένες στα δύο χέρια.",
     fi: "Pianon kaksoisviivasto, molemmat avaimet yhtä aikaa: yksittäisistä nuoteista kahden käden kaksisoinnuiksi ja molemmille käsille jaetuiksi soinnuiksi."
@@ -2857,7 +2857,7 @@ registerColocatedPhrases({
     ar: "نغمات مفردة • ±2 خط + ♯/♭",
     nl: "Losse noten • ±2 hulpl. + ♯/♭",
     sv: "Enskilda noter • ±2 hjälpl. + ♯/♭",
-    da: "Enkeltnoter • ±2 hjælpel. + ♯/♭",
+    da: "Enkeltnoder • ±2 hjælpel. + ♯/♭",
     no: "Enkeltnoter • ±2 hjelpel. + ♯/♭",
     el: "Μεμονωμένες νότες • ±2 βοηθ. + ♯/♭",
     fi: "Yksittäiset nuotit • ±2 apuv. + ♯/♭"

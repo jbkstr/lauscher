@@ -8,8 +8,8 @@ registerCircle({
       "major": "c-dur",
       "minor": "a-mol",
       "enharmonic": "",
-      "acc": "Ingen kryds eller b-er (kun hvide tangenter på pianoet)",
-      "trick": "Nullpunktet kl. 12 i kvintcirklen: alle stamtonerne som reference.",
+      "acc": "Ingen kryds eller b-er (kun hvide tangenter på klaveret)",
+      "trick": "Nulpunktet kl. 12 i kvintcirklen: alle stamtoner som reference.",
       "vibe": "Åben og neutral: ideel at starte med, for kor og bladlæsning."
     },
     "G": {
@@ -19,7 +19,7 @@ registerCircle({
       "enharmonic": "",
       "acc": "1♯: Fis (ledetone til G)",
       "trick": "Sidste kryds (Fis) + 1 halvtone op = g-dur.",
-      "vibe": "Åben og klangrik på akustisk guitar, strygere og i folk/pop."
+      "vibe": "Åben og klangrig på akustisk guitar, strygere og i folk/pop."
     },
     "D": {
       "sig": "2 kryds (♯)",
@@ -55,7 +55,7 @@ registerCircle({
       "enharmonic": "Enharmonisk: ces-dur (7♭) / as-mol",
       "acc": "5♯: Fis, Cis, Gis, Dis, Ais",
       "trick": "Sidste kryds = Ais → 1 halvtone op = h-dur.",
-      "vibe": "Ligger overraskende godt under fingrene på piano (bruger alle 5 sorte tangenter)."
+      "vibe": "Ligger overraskende godt under fingrene på klaver (bruger alle 5 sorte tangenter)."
     },
     "F#": {
       "sig": "6 kryds / 6 b-er",
@@ -64,7 +64,7 @@ registerCircle({
       "enharmonic": "Enharmonisk bro kl. 6: fis-dur (6♯) klinger præcis ens som ges-dur (6♭: Ges–As–B–Ces–Des–Es–F).",
       "acc": "6♯: Fis, Cis, Gis, Dis, Ais, Eis  (eller 6♭: B, Es, As, Des, Ges, Ces)",
       "trick": "Lige overfor c-dur (tritonuspol!): herfra er b-er ofte lettere at læse.",
-      "vibe": "Rik, glitrende klangfarve, elsket i gospel, R&B og impretionisme."
+      "vibe": "Rik, glitrende klangfarve, elsket i gospel, R&B og impressionisme."
     },
     "Db": {
       "sig": "5 b-er (♭) / 7♯",
@@ -81,7 +81,7 @@ registerCircle({
       "minor": "f-mol",
       "enharmonic": "",
       "acc": "4♭: B, Es, As, Des",
-      "trick": "Næst sidste b = As → as-dur.",
+      "trick": "Næstsidste b = As → as-dur.",
       "vibe": "Blød og bred: en ægte klassiker for jazzstandarder, soul og blæsere."
     },
     "Eb": {
@@ -90,7 +90,7 @@ registerCircle({
       "minor": "c-mol",
       "enharmonic": "",
       "acc": "3♭: B, Es, As",
-      "trick": "Næst sidste b = Es → es-dur.",
+      "trick": "Næstsidste b = Es → es-dur.",
       "vibe": "Edel og kraftfuld for messingblæsere, altsaxofon og symfoniorkester."
     },
     "Bb": {
@@ -99,7 +99,7 @@ registerCircle({
       "minor": "g-mol",
       "enharmonic": "",
       "acc": "2♭: B, Es",
-      "trick": "Næst sidste b = B → b-dur.",
+      "trick": "Næstsidste b = B → b-dur.",
       "vibe": "Hovedtonearten i storband, trompet, klarinet og moderne jazz."
     },
     "F": {
@@ -108,7 +108,7 @@ registerCircle({
       "minor": "d-mol",
       "enharmonic": "",
       "acc": "1♭: B (H sænkes til B)",
-      "trick": "Den eneste du lærer udenad: én b ved nøglen er altid f-dur.",
+      "trick": "Husk, at ét fast b kan betyde f-dur eller d-mol. Lyt efter grundtonen for at afgøre, hvilken toneart du hører.",
       "vibe": "Varm og pastoral, elsket af kor, horn og viseballader."
     }
   },

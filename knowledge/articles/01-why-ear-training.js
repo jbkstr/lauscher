@@ -393,20 +393,20 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Hvorfor hørelære?</span>
-        <h2>Broen mellem dit hoved og musikken</h2>
+        <h2>Fra at høre en melodi til selv at spille den</h2>
         <p class="article-lead">
-          Måske kender du dig igen: Du har en melodi i hovedet eller hører en yndlingssang – men på instrumentet må du lete længe før du rammer de rigtige toner. <strong>Hørelære</strong> træner op præcis denne forbindelsen: Det øret opfatter, forstår du umiddelbart som mønstre, spænding og rytme.
+          Du kan nynne en melodi, men må lede efter tonerne på dit instrument. Kender du det? Med <strong>hørelære</strong> øver du dig i at genkende det, du hører. Du kan f.eks. lytte efter, hvor melodien tager et spring, og hvor rytmen gentager sig.
         </p>
 
         <h3>Hvad giver hørelære dig helt konkret?</h3>
         <ul class="article-steps-list">
-          <li><strong>Plukke melodier og lyder hurtigere på gehør:</strong> I stedet for at gætte én og én tone genkender du straks spring (<em>»Det er en ren kvint op!«</em>) og typiske akkordfølger (<em>»Det er I–V–vi–IV!«</em>).</li>
-          <li><strong>Spille friere, improvisere og komponere:</strong> Når du ved hvordan en subdominant, en ledetone eller en synkope føles, finder du træfsikkert næste rigtige klang når du jammer, skriver lyder eller arbejder i DAW-en.</li>
-          <li><strong>Synge renere og spille tryggere sammen med andre:</strong> Dit øre mærker tidligere om en tone faktisk stemmer, hvordan to stemmer klinger sammen, og hvor den fælles pulsen ligger i et band.</li>
-          <li><strong>Høre noder og akkordskemaer inde i dig:</strong> Et nodeark eller et akkordskema er ikke længere taus tekst – du hører i hovedet hvad som kommer før du slår an en eneste tone.</li>
+          <li><strong>Spil melodier og sange efter gehør.</strong> Lyt efter et spring, du kender (<em>»Det er en ren kvint op!«</em>), eller en velkendt akkordfølge (<em>»Det er I–V–vi–IV!«</em>).</li>
+          <li><strong>Improvisér og skriv musik.</strong> Når du kan høre, hvordan en ledetone søger mod grundtonen, kan du selv vælge, hvornår du vil lade den falde til ro. Prøv det i en melodi på dit instrument eller i dit musikprogram.</li>
+          <li><strong>Syng rent og spil sammen.</strong> Lyt efter, hvordan din tone passer til de andre stemmer. Hold samtidig øje med, om du følger gruppens puls.</li>
+          <li><strong>Hør musikken for dig, når du læser noder.</strong> Se på de første takter, og prøv at nynne melodien, før du spiller den. Brug også akkordsymbolerne til at forestille dig, hvor harmonien bevæger sig hen.</li>
         </ul>
 
-        <h3>Hvem passer denne træningen for?</h3>
+        <h3>Hvem passer denne træning for?</h3>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Begyndere og nysgerrige (fra ca. 8 år)</h5>
@@ -414,7 +414,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Instrumentalister og sangere</h5>
-            <p>Ideelt hvis du spiller guitar, piano, blæseinstrumenter eller synger, vil blive mindre afhængig af noder og kende harmoniske sammenhænge tydeligere i band eller kor.</p>
+            <p>Spiller du guitar, klaver eller et blæseinstrument, eller synger du i kor? Når du genkender akkorderne på gehøret, kan du lettere følge med i musikken uden at kigge på noderne hele tiden.</p>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Sangskrivere, beatmakere og producenter</h5>
@@ -441,7 +441,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Hellere ofte og kort end sjældent og længe:</strong> 5 til 10 fokuserede minutter fire dage i ugen slår altid én to timers maratonøvelse på søndag.</li>
           <li><strong>Vær aktivt med:</strong> Nyn tonen du leder efter stille for dig selv, tramp pulsen med foden, og sammenlign <strong>Dit valg</strong> med <strong>Facit</strong> efter en fejl.</li>
-          <li><strong>Nysgerrighed fremfor pres:</strong> Hver fejl lærer din hjerne lige meget som et træf – det er lige gennem direkte sammenligning øret lærer fine nuancer.</li>
+          <li><strong>Vær nysgerrig, når du rammer forkert.</strong> Lyt først til dit svar og så til den rigtige tone. Hvor er det, klangen ændrer sig?</li>
         </ul>
       </div>
     `,

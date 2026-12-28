@@ -253,18 +253,18 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     da: `
       <h3>Sådan går en runde</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Læse:</strong> Scenen angiver en tone eller akkord. Gribebrættet ligger som i taben, med den lyse streng øverst.</li>
-        <li><strong>2. Sette ind:</strong> Tryk på streng og bånd. Hver tone klinger. Ved akkorder gør et andre tryk tonen om til en <strong>X</strong>: denne streng spiller du ikke. Det tredje trykket tømmer feltet igen. Et andet bånd på samme streng flytter fingeren.</li>
-        <li><strong>3. Vurdere:</strong> Toner tæller med det samme. Ved akkorder trykker du på <strong>Tjek</strong> så snart grebet dit er klart.</li>
+        <li><strong>1. Læse:</strong> Scenen angiver en tone eller akkord. Gribebrættet ligger som i tabulaturen, med den lyse streng øverst.</li>
+        <li><strong>2. Sætte ind:</strong> Tryk på streng og bånd. Hver tone klinger. Ved akkorder gør endnu et tryk tonen om til en <strong>X</strong>: denne streng spiller du ikke. Det tredje tryk tømmer feltet igen. Et andet bånd på samme streng flytter fingeren.</li>
+        <li><strong>3. Vurdere:</strong> Toner tæller med det samme. Ved akkorder trykker du på <strong>Tjek</strong> så snart dit greb er klart.</li>
         <li><strong>4. Fejl:</strong> Kun det som ikke passer bliver markeret. Med <strong>Facit</strong> hører du hvordan akkorden skal lyde. Med <strong>Næste</strong> får du se løsningen.</li>
       </ul>
 
-      <h3>De fem niveauerne</h3>
+      <h3>De fem niveauer</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1, én tone:</strong> Stamtoner op til 4. bånd. Ét rigtigt sted er nok, ringene viser derefter de øvrige.</li>
         <li><strong>Niveau 2, alle steder:</strong> Alle tolv toner i udsnit op til 12. bånd. Her leder du op hvert sted der tonen ligger.</li>
-        <li><strong>Niveau 3, åbn greb:</strong> Otte akkorder med løse strenge.</li>
-        <li><strong>Niveau 4, septimakkorder:</strong> Otte åbn greb med septim.</li>
+        <li><strong>Niveau 3, åbne greb:</strong> Otte akkorder med løse strenge.</li>
+        <li><strong>Niveau 4, septimakkorder:</strong> Otte åbne greb med septim.</li>
         <li><strong>Niveau 5, barré og powerchords:</strong> Flytbare former op til 9. bånd, uden løse strenge.</li>
       </ul>
       <p>Niveau 1 og 2 findes også for bas, akkordniveauerne kun for guitar.</p>
@@ -279,7 +279,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
 
       <div class="article-highlight-box">
         <h4>Med tastaturet</h4>
-        <p>Piltasterne flytter dig over gribebrættet, Enter eller mellemrumstasten trykker på feltet, Delete tømmer strengen. Når hurtigtaster er slået på, sætter et ciffer direkte ind båndet på den aktuelle streng.</p>
+        <p>Piletasterne flytter dig over gribebrættet, Enter eller mellemrumstasten trykker på feltet, Delete tømmer strengen. Når hurtigtaster er slået på, sætter et ciffer direkte ind båndet på den aktuelle streng.</p>
       </div>
     `,
     no: `
