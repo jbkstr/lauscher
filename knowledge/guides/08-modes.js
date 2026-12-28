@@ -20,6 +20,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     sv: "Guide • Skalor & modus",
     el: "Οδηγός • Κλίμακες και τρόποι",
     fi: "Näin se toimii: Asteikot ja moodit",
+    pt: "Como funciona • Escalas e modos",
     ja: "仕組み • 音階とモード"
   }),
   title: text({
@@ -39,6 +40,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     sv: "Så fungerar skal- & modusträningen",
     el: "Πώς λειτουργεί η εξάσκηση στις κλίμακες και τους τρόπους",
     fi: "Näin asteikko- ja moodiharjoitus toimii",
+    pt: "Como funciona o treino de escalas e modos",
     ja: "音階とモードの練習の仕組み"
   }),
   lead: text({
@@ -58,6 +60,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under.",
     el: "Χωρίς ξερή αποστήθιση δακτυλισμών: ακούς κάθε τρόπο με ζωντανό μουσικό χρώμα, πάνω από μία θεμέλιο ή σε διαφορετικές τονικότητες, και αν θέλεις με ένα κρατημένο χαλί εγχόρδων από κάτω.",
     fi: "Älä pänttää otteita ulkoa: kuule jokainen moodi elävänä sointivärinä – saman perussävelen päällä tai eri sävellajeihin siirrettynä, halutessasi pitkän jousimaton kannattelemana.",
+    pt: "Nada de decorar digitações a seco: ouça cada modo grego com sua cor musical viva, sobre uma tônica fixa ou em tonalidades variadas, com uma base de cordas contínua opcional por baixo.",
     ja: "指板の形を丸暗記するのではなく、教会旋法の色合いを音で感じます。1つの主音の上でも、いろいろな調でも練習でき、必要ならストリングスの主音パッドを下に敷けます。"
   }),
   sections: html({
@@ -148,7 +151,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     da: `
       <h3>Øvelserne i oversigt</h3>
       <ul class="article-steps-list">
-        <li><strong>Genkend kirketoneart / skala:</strong> Efter den neutrale <strong>ankerkvinten</strong> (grundtone + kvint uden terts) klinger den 8-toners skalaen opad: Niveau 1 prøver de 4 grundmodier (<code>Jonisk, Æolisk, Dorisk, Mixolydisk</code>), niveau 2 alle de 7 kirketonearter i <code>C</code> og niveau 3 alle 7 med vekslende grundtone.</li>
+        <li><strong>Genkend kirketoneart / skala:</strong> Efter den neutrale <strong>ankerkvinten</strong> (grundtone + kvint uden terts) klinger den 8-toners skalaen opad: Niveau 1 prøver de 4 grundformer (<code>Jonisk, Æolisk, Dorisk, Mixolydisk</code>), niveau 2 alle de 7 kirketonearter i <code>C</code> og niveau 3 alle 7 med vekslende grundtone.</li>
         <li><strong>Karaktertone og klangfarve:</strong> Efter ankerkvinten fokuserer en kort vending på karaktertonen (<code>♯4</code> lydisk, <code>♭7</code> mixolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller ledetonen <code>♯7</code> i <strong>harmonisk mol</strong>) – delt ind i niveau 1 (dur-kirketonearter), niveau 2 (mol-kirketonearter) og niveau 3 (alle 7 + harmonisk mol på frie grundtoner).</li>
         <li><strong>Modale kadencer og akkordpendler:</strong> Totakters pendelakkorder (f.eks. <code>i – IV</code> dorisk, <code>I – ♭VII</code> mixolydisk, <code>I – II</code> lydisk, <code>i – ♭II</code> frygisk) først over 4 standard akkordpendler i <code>C</code> (niveau 1) og derefter som alle 6 modale akkordpendler transponeret (niveau 2). En akkordpendel er to akkorder som veksler om og om igen, så farven til modus bliver hørbar.</li>
         <li><strong>Spil skalaer og kirketonearter:</strong> Spil den viste skala trin for trin opad, på dit keyboard eller på skærmklaviaturet. Efter dur og mol kommer kirketonearterne, derefter harmonisk og melodisk mol og pentatonik.</li>
@@ -156,7 +159,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
 
       <div class="article-highlight-box">
         <h4>Bordun, ankerkvint og sammenligning</h4>
-        <p>Sammenlign kirketonearter i starten parallelt fra <strong>samme grundtone</strong> (f.eks. <strong>C-jonisk</strong> mod <strong>C-mixolydisk</strong>). Med knappen <strong>»Bordun: På/Af«</strong> lægger du en gennemgående strygerklang under hver opgave; et tryk på <strong>»Ankerkvint«</strong> (eller det venstre kort) henter frem den neutrale kvintrammen, og efter en fejl hører du med <strong>Dit valg</strong> og <strong>Facit</strong> begge kirketonearter over den samme grundtone. Også <strong>Løkke</strong>, <strong>Lyt kun</strong> og <strong>kategoriprøven</strong> står klare.</p>
+        <p>Sammenlign kirketonearter i starten parallelt fra <strong>samme grundtone</strong> (f.eks. <strong>C-jonisk</strong> mod <strong>C-mixolydisk</strong>). Med knappen <strong>»Bordun: Til/Fra«</strong> lægger du en gennemgående strygerklang under hver opgave; et tryk på <strong>»Ankerkvint«</strong> (eller det venstre kort) henter frem den neutrale kvintramme, og efter en fejl hører du med <strong>Dit valg</strong> og <strong>Facit</strong> begge kirketonearter over den samme grundtone. Også <strong>Løkke</strong>, <strong>Lyt kun</strong> og <strong>kategoriprøven</strong> står klare.</p>
       </div>
     `,
     no: `
@@ -283,6 +286,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Perussävelmatto, ankkurikvintti ja vertailu</h4>
         <p>Vertaa moodeja <strong>samalta perussäveleltä</strong> (esim. <strong>C-jooninen</strong> ja <strong>C-miksolyydinen</strong>), älä samojen valkoisten koskettimien kautta. Kytke näyttämön yläosasta <strong>”Perussävelmatto: päällä/pois”</strong>, niin lämmin jousiborduna soi tehtävän alla; napauta <strong>”Ankkurikvintti”</strong> (tai vasenta korttia) milloin tahansa, ja kuuntele virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> samalta perussäveleltä. Käytössäsi ovat myös <strong>Jatkuva toisto</strong>, <strong>Vain kuuntelu</strong> ja <strong>kategoriakoe</strong>.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Os exercícios em resumo</h3>
+      <ul class="article-steps-list">
+        <li><strong>Reconhecer modos e escalas:</strong> primeiro soa uma <strong>quinta vazia</strong> neutra (tônica + 5ª, de propósito sem terça), depois a escala ascendente de 8 notas: o nível 1 ensina os 4 modos principais (<code>jônio, eólio, dórico, mixolídio</code>), o nível 2 traz os 7 em <code>Dó</code>, e o nível 3 muda a tônica.</li>
+        <li><strong>Nota característica &amp; cor:</strong> depois da quinta vazia, uma frase melódica destaca a nota típica de cada modo (<code>♯4</code> lídio, <code>♭7</code> mixolídio, <code>♮6</code> dórico, <code>♭2</code> frígio ou a sensível <code>♯7</code> na <strong>menor harmônica</strong>): modos maiores (nível 1), modos menores (nível 2) e os 7 modos + menor harmônica com tônica aleatória (nível 3).</li>
+        <li><strong>Cadências modais &amp; loops de acordes:</strong> ouça loops modais típicos de dois acordes (<code>i – IV</code> dórico, <code>I – ♭VII</code> mixolídio, <code>I – II</code> lídio, <code>i – ♭II</code> frígio), de 4 loops básicos em <code>Dó</code> (nível 1) até os 6 loops modais transpostos (nível 2). Um loop de acordes são dois acordes que se alternam sem parar e revelam a cor do modo.</li>
+        <li><strong>Tocar escalas e modos:</strong> toque a escala indicada, nota por nota, subindo, no seu teclado ou no teclado da tela. Primeiro vêm maior e menor, depois os modos gregos e então menor harmônica, menor melódica e as pentatônicas.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Base da tônica, quinta vazia &amp; comparação</h4>
+        <p>Pense em paralelo, não em relativo: compare modos a partir da <strong>mesma tônica</strong> (por exemplo, <strong>Dó jônio</strong> e <strong>Dó mixolídio</strong>). Use <strong>“Base da tônica: ligada/desligada”</strong>, no alto, para sustentar um tapete quente de cordas em qualquer exercício; toque em <strong>“Quinta vazia”</strong> (ou no cartão da esquerda) quando quiser e, depois de um erro, use <strong>Sua escolha</strong> e <strong>Solução</strong> para ouvir os dois modos sobre a mesma tônica. A <strong>repetição</strong>, <strong>Só ouvir</strong> e a <strong>prova de categoria</strong> também estão disponíveis.</p>
       </div>
     `,
     ja: `

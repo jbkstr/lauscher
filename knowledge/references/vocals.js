@@ -396,25 +396,25 @@ registerRenderers("vocals", {
         <span class="k-card-tag tag-lilac">Menneskestemmen</span>
         <span class="k-ratio-chip">Det første instrument</span>
       </div>
-      <h4>Hvordan menneskestemmen lager lyd</h4>
-      <p>Din stemme samler tre mekanisk-akustiske systemer i ét levende instrument. I modsætning til en guitar eller fløjte ændrer »resonanskassen« form på millisekunder – og former samtidig tonehøjde, lydstyrke, overtonerikdom samt vokaler og konsonanter.</p>
+      <h4>Sådan opstår lyden i din stemme</h4>
+      <p>Syng en lang tone på »o«, og skift så til »i« uden at ændre tonehøjden. Hør, hvordan klangen ændrer sig. Luftstrømmen, stemmelæberne og formen på dit svælg og din mund arbejder sammen, når du synger.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
-          <strong>1. Kraftkilden (pust &amp; pustestøtte)</strong>
-          Når du trækker vejret ind, sænker <em>mellemgulvet</em> sig blødt for at give plads til lungerne. Under sang styrer mage- og ribbensmusklerne et jævnt <em>subglottisk lufttryk</em> (»pustestøtte«) i stedet for at klemme igen halsen.
+          <strong>1. Åndedræt og støtte</strong>
+          Når du trækker vejret ind, sænker <em>mellemgulvet</em> sig, og brystkassen udvider sig. Når du synger, hjælper musklerne i maven og mellem ribbenene dig med at regulere trykket under stemmelæberne. Det kaldes det <em>subglottiske tryk</em>.
         </div>
         <div class="physics-fact-item">
           <strong>2. Svingningskilden (strubehoved &amp; stemmebånd)</strong>
-          Inde i strubehovedet spændes to elastiske <em>stemmebånd</em>. Luftstrømmen trækker dem blødt sammen og åbner dem i pulser (100–1 000 gange i sekundet via <em>Bernoulli-effekten</em>), noget som skaber en rå, overtonerik grundklang.
+          I strubehovedet sidder to elastiske <em>stemmelæber</em>, også kaldet stemmebånd. Når du synger, svinger de i samspil med luftstrømmen. Bl.a. vævets elasticitet og ændringer i lufttrykket, herunder <em>Bernoulli-effekten</em>, spiller en rolle. Jo hurtigere stemmelæberne svinger, jo højere bliver tonen.
         </div>
         <div class="physics-fact-item">
           <strong>3. Resonatoren (ansatsrør &amp; formanter)</strong>
-          Svælg, mund- og næsehule filtrerer denne grundklangen. Ved at flytte tunge, kæbe, læber og blød gane forskyves akustiske resonanstopper kaldt <em>formanter</em> – sådan bliver en varm »O« til en lys »I«.
+          Svælget og munden fungerer som et filter, der fremhæver bestemte frekvensområder. De kaldes <em>formanter</em>. Når du skifter fra »o« til »i«, flytter du tungen og ændrer læbernes form. Det ændrer formanterne, selv om du holder den samme tone.
         </div>
         <div class="physics-fact-item">
           <strong>4. Sangerformanten (~3 000 Hz)</strong>
-          Ved at udvide nedre del af svælget samler skolerede klassiske sangere ekstra akustisk energi rundt 2,8–3,2 kHz – præcis der et orkesters spekter falder – så én uforstærket operastemme bærer uanstrengt over 80 instrumenter!
+          I mange klassisk skolede sangstemmer er klangen særlig kraftig omkring 3 kHz. Det kan gøre det lettere at høre stemmen gennem orkestret, selv uden mikrofon.
         </div>
       </div>
 
@@ -425,32 +425,32 @@ registerRenderers("vocals", {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">Registre &amp; tekniker</span>
+        <span class="k-card-tag tag-peach">Registre &amp; teknikker</span>
         <span class="k-ratio-chip">Stemmefarver</span>
       </div>
-      <h4>Stemmeregistre &amp; sangtekniker</h4>
-      <p>Afhængig af hvilke muskler i strubehovedet som arbejder, og om hele stemmebåndsmassen svinger eller kun de tynde yderkanter, forvandler stemmen sig fuldstændig:</p>
+      <h4>Stemmeregistre og sangteknikker</h4>
+      <p>Når stemmelæberne ændrer den måde, de svinger på, ændrer klangen sig også. Lyt efter forskellen mellem en fyldig talestemme og en let, luftig sangtone.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Bryststemme (modalt register, M1)</strong>
-          Hele muskelmassen i stemmebåndene svinger med. Det giver en varm, kraftfuld, overtonerik klang – vores naturlige taleregister og den stabile basen i dybt og midterste beliggenhed.
+          Bryststemmen har ofte en fyldig klang, som du kan genkende fra din talestemme. Lyt efter den i det dybe og det mellemste register.
         </div>
         <div class="physics-fact-item">
           <strong>Hovedstemme &amp; falset (M2)</strong>
-          Stemmebåndene strækkes og bliver tyndere, så mest de fine yderkanter svinger. Det giver en lettere, fløjteagtig, svævende klang (en sammenhængende lyrisk hovedstemme eller en tydelig luftig <em>falset</em>).
+          Her svinger stemmelæberne med mindre masse. Lyt efter en lettere klang. En luftig <em>falset</em> kan lyde anderledes end en mere samlet hovedstemme.
         </div>
         <div class="physics-fact-item">
           <strong>Blandingsstemme (Mix / Voix mixte)</strong>
-          Bygger en smidig bro over den vokale <em>passaggio</em> (registerovergangen). Afbalanceret muskelbrug holder klangfarven sammenhængende fra bund til top uden brat knek.
+          Når du synger med blandingsstemme, kan overgangen mellem registrene lyde mere jævn. Lyt efter, om klangen skifter brat eller gradvist omkring registerovergangen, også kaldet <em>passaggio</em>.
         </div>
         <div class="physics-fact-item">
           <strong>Belting (pop, musical, gospel)</strong>
-          Tager med sig bryststemmens kraftfulde fylde op i højden med energisk pustestøtte og klar vokalforming – en direkte, stærk klang, almindeligvis op til rundt D5–F5 (kvinder) eller A4–C5 (men).
+          Belting er en kraftig, talelignende klang på høje toner. Lyt efter den i pop, musicals og gospel. Læg mærke til, hvor tydeligt ordene træder frem.
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
-          En afslappet, naturlig periodisk svingning i tonehøjde og lydstyrke rundt 5–7 Hz. Giver varme til lange toner og hjælper en solostemme at skille sig klart ud i et ensemble.
+          Ved vibrato svinger tonehøjden regelmæssigt omkring en tone, ofte fem til syv gange i sekundet. Lyt efter forskellen mellem en helt lige tone og en tone med vibrato.
         </div>
         <div class="physics-fact-item">
           <strong>Scat &amp; overtonesang</strong>
@@ -465,7 +465,7 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Stemmegrupper &amp; stemmeomfang</span>
       </div>
       <h4>I koret: SATB-stemmegrupper &amp; stemmeomfang</h4>
-      <p>Blandede kor verden over følger <strong>SATB</strong>-inddelingen – opkaldt ovenfra og ned efter de fire hovedstemmene. Store symfoniske kor deler ofte hver stemme videre i Divisi I (højere) og II (lavere), som giver otte stemmer: <em>SSAATTBB</em>.</p>
+      <p>Blandede kor verden over følger <strong>SATB</strong>-inddelingen – opkaldt ovenfra og ned efter de fire hovedstemmer. Store symfoniske kor deler ofte hver stemme videre i Divisi I (højere) og II (lavere), som giver otte stemmer: <em>SSAATTBB</em>.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -507,8 +507,8 @@ registerRenderers("vocals", {
         <span class="k-card-tag tag-lilac">Intonation &amp; lytning</span>
         <span class="k-ratio-chip">Ren stemning</span>
       </div>
-      <h4>Hvorfor et a cappella-kor kan lyde renere end et piano</h4>
-      <p>Pianoer er stemt i <strong>12-toners ligesvævende stemning</strong>: de store tertser ligger omtrent 14 cent for højt (næsten en syvendedels halvtone) for at alle tolv tonearter skal fungere. Sangere er ikke låst til faste bånd eller hammere.</p>
+      <h4>Hvorfor et a cappella-kor kan lyde renere end et klaver</h4>
+      <p>Klaverer er stemt i <strong>12-toners ligesvævende stemning</strong>: de store tertser ligger omtrent 14 cent for højt (næsten en syvendedels halvtone) for at alle tolv tonearter skal fungere. Sangere er ikke låst til faste bånd eller hammere.</p>
       <p>Uden akkompagnement tilpasser gode korstemmer sig intuitivt til rene <strong>naturstemte frekvensforhold</strong> (2:1 ren oktav, 3:2 ren kvint, 5:4 stor terts). Så snart en stor terts klikker på plads uden svævning, forstærker fælles overtoner hinanden – og hele akkorden blomstrer pludselig fyldigere og klarere op (»barbershop ring«).</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Byg op stemme for stemme (bas → sop)</button>
@@ -2014,6 +2014,119 @@ registerRenderers("vocals", {
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Rakenna ääni kerrallaan (basso → sopraano)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Täysi SATB-kuorosointu</button>
         <button class="btn-tool" data-open-warmup="true">▶ Avaa 5 minuutin äänenavaus</button>
+      </div>
+    </article>
+  `;
+},
+  pt: function renderVocalsReferenceHTML_PT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">A voz humana</span>
+        <span class="k-ratio-chip">O primeiro instrumento</span>
+      </div>
+      <h4>Como a voz humana produz som</h4>
+      <p>A voz reúne três sistemas mecânicos e acústicos em um só instrumento vivo. Ao contrário do violão ou da flauta, o seu “corpo” muda de forma em milissegundos e molda ao mesmo tempo altura, volume, harmônicos, vogais e consoantes.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. A fonte de energia (respiração &amp; apoio)</strong> Na inspiração, o <em>diafragma</em> desce e abre espaço para os pulmões. No canto, os músculos do abdômen e entre as costelas regulam uma <em>pressão de ar</em> constante abaixo das pregas vocais (“apoio”), em vez de apertar a garganta.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. O vibrador (laringe &amp; pregas vocais)</strong> Na laringe há duas <em>pregas vocais</em> elásticas. O ar que passa as aproxima suavemente e as abre em pulsos (100 a 1.000 vezes por segundo, com ajuda do <em>efeito Bernoulli</em>), e surge um zumbido cru, rico em harmônicos.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. O ressonador (trato vocal &amp; formantes)</strong> A garganta, a boca e a cavidade nasal filtram esse zumbido. A posição da língua, da mandíbula, dos lábios e do palato mole desloca picos de ressonância chamados <em>formantes</em> e transforma um “U” quente em um “I” brilhante.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. O formante do cantor ( 3.000 Hz)</strong> Ao alargar a parte baixa da faringe, vozes líricas treinadas concentram energia em torno de 2,8–3,2 kHz, bem onde o espectro da orquestra enfraquece. Assim, uma única voz de ópera, sem microfone, atravessa com clareza 80 instrumentos!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Ouvir um acorde de coro em vogal</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registros &amp; técnicas</span>
+        <span class="k-ratio-chip">Cores da voz</span>
+      </div>
+      <h4>Registros vocais &amp; técnicas de canto</h4>
+      <p>A voz muda por completo conforme os músculos da laringe que trabalham e conforme vibra a massa inteira das pregas vocais ou só a borda fina:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Voz de peito (registro modal, M1)</strong> A massa inteira das pregas vocais vibra. O som é quente, firme e rico em harmônicos: é o registro natural da fala e a base de força do grave e do médio.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voz de cabeça &amp; falsete (M2)</strong> As pregas vocais se alongam e afinam, e vibram sobretudo as bordas delicadas. O som é mais leve e flutuante, como uma flauta (voz de cabeça lírica e ligada, ou <em>falsete</em>, mais soproso).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voz mista (mix / voix mixte)</strong> Faz a ponte sobre a <em>passagem</em> (a quebra de registro). O trabalho equilibrado dos músculos mantém o timbre ligado do grave ao agudo, sem salto repentino.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, teatro musical, gospel)</strong> Leva para o agudo o som cheio da voz de peito, com apoio forte e vogais claras: presença ousada e direta, em geral até cerca de D5–F5 (mulheres) ou A4–C5 (homens).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong> Uma oscilação natural e relaxada da altura e da intensidade, em torno de 5–7 Hz. Aquece notas longas e ajuda a voz solista a se destacar no conjunto.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; canto harmônico</strong> No jazz, o <em>scat</em> imita solos de sopro com sílabas rítmicas (“shoo-be-doo”). No <em>canto harmônico (difônico)</em>, a língua amplifica com precisão um harmônico sobre um bordão, até soarem duas notas ao mesmo tempo!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Escrita coral (SATB)</span>
+        <span class="k-ratio-chip">Vozes &amp; extensões</span>
+      </div>
+      <h4>Dentro do coro: naipes SATB &amp; extensões vocais</h4>
+      <p>Coros mistos do mundo inteiro seguem a formação <strong>SATB</strong>, com o nome dos quatro naipes de cima para baixo. No Brasil, também se escreve SCTB. Grandes coros sinfônicos costumam dividir cada naipe em primeiros (mais agudos) e segundos (mais graves), o que dá oito vozes: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprano (S) • extensão típica C4–C6</strong> A voz mais aguda, de mulheres ou crianças. Em geral leva a melodia, as notas de cima e o brilho cristalino dos acordes.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Contralto (A) • extensão típica F3–E5</strong> A voz feminina grave (ou a de um contratenor). Dá calor ao interior do acorde (3ªs, 7ªs, retardos ricos), bem perto da melodia.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • extensão típica C3–A4</strong> A voz masculina aguda (muitas vezes escrita em clave de sol, soando uma oitava abaixo!). Liga as metades de cima e de baixo com contracantos líricos ou agudos brilhantes.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Baixo (B) • extensão típica E2–E4</strong> O naipe masculino mais grave e a âncora acústica do coro. Muitas vezes canta a fundamental do acorde. Quando os baixos afinam bem, o resto do acorde se encaixa.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosoprano, barítono &amp; contratenor</strong> Três vozes intermediárias importantes: <em>mezzo</em> (A3–A5, ponte rica entre soprano e contralto), <em>barítono</em> (G2–G4, a voz masculina mais comum) e <em>contratenor</em> (homem na região do contralto, com falsete ou voz de cabeça bem trabalhados).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Outras formações</strong> <em>Coros femininos ou infantis (SSAA)</em> e <em>coros masculinos (TTBB / barbershop)</em> cantam em harmonias fechadas e cheias de brilho. Grupos modernos <em>a cappella</em> somam percussão vocal (beatbox) no lugar da bateria.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Extensão do soprano</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Extensão do contralto</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Extensão do tenor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundação do baixo</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Afinação &amp; escuta</span>
+        <span class="k-ratio-chip">Afinação pura</span>
+      </div>
+      <h4>Por que um coro a cappella pode soar mais puro que um piano</h4>
+      <p>O piano é afinado no <strong>temperamento igual de 12 notas</strong>: suas terças maiores ficam cerca de 14 cents altas (quase um sétimo de semitom), para que as doze tonalidades funcionem. Quem canta não está preso a trastes ou martelos fixos.</p>
+      <p>Sem acompanhamento, bons coros se ajustam por instinto às <strong>proporções da afinação pura</strong> (oitava 2:1, quinta 3:2, terça maior 5:4). Assim que a terça maior se encaixa sem batimentos, os harmônicos em comum se reforçam, e o acorde inteiro de repente soa mais cheio e brilhante (o “ring” do barbershop).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Montar voz por voz (baixo → soprano)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Acorde completo de coro SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Abrir o aquecimento vocal de 5 minutos</button>
       </div>
     </article>
   `;

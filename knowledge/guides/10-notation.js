@@ -20,6 +20,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     sv: "Guide • Notation & notläsning",
     el: "Οδηγός • Σημειογραφία και ανάγνωση",
     fi: "Näin se toimii: Nuotit ja nuotinluku",
+    pt: "Como funciona • Notação e leitura",
     ja: "仕組み • 楽譜と初見読譜"
   }),
   title: text({
@@ -39,6 +40,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     sv: "Så fungerar notläsningsträningen",
     el: "Πώς λειτουργεί η εξάσκηση στην ανάγνωση",
     fi: "Näin nuotinlukuharjoitus toimii",
+    pt: "Como funciona o treino de leitura",
     ja: "初見読譜の練習の仕組み"
   }),
   lead: text({
@@ -58,6 +60,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     sv: "Läs toner, intervall och ackord i olika klaver, skriv dem själv och notera det du hör.",
     el: "Διάβασε νότες, διαστήματα και συγχορδίες σε διάφορα κλειδιά, γράψε τα κι εσύ και σημείωσε αυτό που ακούς.",
     fi: "Lue nuotteja, intervalleja ja sointuja eri avaimilla, kirjoita niitä itse ja nuotinna kuulemasi.",
+    pt: "Leia notas, intervalos e acordes em várias claves, escreva-os você mesmo e anote o que ouve.",
     ja: "いろいろな音部記号で音符、音程、コードを読み、自分でも書き、聴いた音楽を書き取ります。"
   }),
   sections: html({
@@ -361,7 +364,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
         <li><strong>Bestemme toneart:</strong> Læs tonearten ud fra fortegnene. Samme fortegn kan stå for dur eller mol.</li>
         <li><strong>Genkende skala:</strong> Halvtonetrinene afslører typen.</li>
         <li><strong>Læse taktart:</strong> Hver klamme markerer ét slag. Sådan genkender du for eksempel to halvnodeslag i 2/2-takt (alla breve) og fire fjerdedelsslag i 4/4-takt.</li>
-        <li><strong>Symboler &amp; spilleanvisninger:</strong> Dynamik, tempo, artikulation, forsiringer og forløbstegn som <strong>Segno</strong> og <strong>Coda</strong>. Som opslagsværk finder du <strong>Foredragstegn og symboler</strong> med lydeksempler i videnshubben.</li>
+        <li><strong>Symboler &amp; spilleanvisninger:</strong> Dynamik, tempo, artikulation, udsmykninger og forløbstegn som <strong>Segno</strong> og <strong>Coda</strong>. Som opslagsværk finder du <strong>Foredragstegn og symboler</strong> med lydeksempler i videnshubben.</li>
         <li><strong>Tabulatur:</strong> Læs tal og akkorder for guitar og bas, placer greb og skriv ned fraser efter gehør. Dette har egne vejledninger.</li>
       </ul>
 
@@ -373,7 +376,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
 
       <div class="article-highlight-box">
         <h4>Lydstyring, Kun lyt &amp; prøve</h4>
-        <p>Over indtastningen slår <strong>Nodelyd: På/Af</strong> lyden helt af når du vil øve på stille bladlæsning. Nedenfor spiller <strong>▶ Hør tone</strong> eller <strong>▶ Hør akkord</strong> af måltonen til venstre som valgfri lyttehjælp – i <strong>kategoriprøven</strong> ændres knappen til <strong>▶ Ankertone</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>) for ikke at afsløre løsningen. Til højre starter <strong>Lyt kun</strong> automatisk bladlæsning i det valgte <strong>tempoet</strong> (<em>Meget langsomt</em> til <em>Meget hurtig</em>).</p>
+        <p>Med <strong>Nodelyd: Til/Fra</strong> kan du slå lyden fra, når du øver dig i at læse noder. Tryk på <strong>▶ Hør tone</strong> eller <strong>▶ Hør akkord</strong>, hvis du vil høre opgaven. I <strong>kategoriprøven</strong> får du i stedet en <strong>▶ Ankertone</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>), så du selv kan finde svaret. Med <strong>Lyt kun</strong> afspilles noderne automatisk i det valgte <strong>tempo</strong> fra <em>Meget langsomt</em> til <em>Meget hurtigt</em>.</p>
       </div>
     `,
     no: `
@@ -779,6 +782,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>Äänen säätö, Vain kuuntelu ja koe</h4>
         <p>Syöttöalueen yläpuolella <strong>Nuotin ääni: päällä/pois</strong> mykistää äänen kokonaan, kun haluat lukea nuotteja hiljaa. Alla <strong>▶ Kuuntele sävel</strong> / <strong>▶ Kuuntele sointu</strong> antaa vapaassa harjoittelussa kuunteluvihjeen – <strong>kategoriakokeessa</strong> sen tilalla on <strong>▶ Vertailusävel</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), jotta vastaus ei paljastu. Oikealla <strong>Vain kuuntelu</strong> vie nuotinlukua eteenpäin itsestään valitsemallasi <strong>tempolla</strong> (<em>hyvin hidas</em> – <em>hyvin nopea</em>).</p>
+      </div>
+    `,
+    pt: `
+      <h3>Ler notas</h3>
+      <ul class="article-steps-list">
+        <li><strong>Notas isoladas:</strong> na <strong>clave de sol</strong>, de <strong>fá</strong>, de <strong>dó na 3ª linha</strong>, de <strong>dó na 4ª linha</strong>, em <strong>claves misturadas</strong> (muda a cada 3 notas, com uma pequena prévia da clave) e no <strong>sistema de piano</strong> de duas pautas (sol + fá unidas por uma chave), a faixa mais à esquerda marca a nota pedida. Toque-a no teclado abaixo para ouvi-la na oitava real e seguir em frente.</li>
+        <li><strong>Ler acordes:</strong> tríades e acordes de sétima empilhados aparecem na pauta. Em vez de teclas, escolha o <strong>cartão com a cifra</strong> certa (por exemplo, <code>E, Em, E7, Esus4</code>): nível 1 (tríades na clave de sol), nível 2 (tríades na clave de fá), nível 3 (inversões nas duas claves) e nível 4 (todos os tipos &amp; acordes de sétima).</li>
+        <li><strong>Ler intervalos:</strong> notas melódicas aparecem lado a lado, e harmônicas, uma sobre a outra. Conte as duas notas. A partir do nível 3, diga também a qualidade. Tonalidades aleatórias mudam a cada oito pares.</li>
+        <li><strong>Leitura com armadura de clave:</strong> leia frases inteiras com sustenidos ou bemóis no começo da pauta.</li>
+        <li><strong>Cantar à primeira vista:</strong> você ouve a primeira nota e canta as notas no seu ritmo. O microfone confere as alturas.</li>
+        <li><strong>Respostas erradas &amp; pular:</strong> teclas ou cartões errados são marcados e pausam a fila, para você conferir com calma a posição na pauta, a clave ou a inversão. Toque em <strong>Pular</strong> para ver a solução e continuar.</li>
+      </ul>
+
+      <h3>Escrever notas</h3>
+      <ul class="article-steps-list">
+        <li><strong>Formar intervalos:</strong> toque na pauta para colocar a segunda nota, escolha o acidente e confira.</li>
+        <li><strong>Formar acordes:</strong> complete as notas que faltam em posição fechada acima do baixo. Para mudar uma nota, selecione-a embaixo.</li>
+      </ul>
+
+      <h3>Ditado</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lacunas na melodia:</strong> ouça a melodia inteira, selecione uma lacuna e toque a altura na pauta. O ritmo já está dado.</li>
+        <li><strong>Escrever ritmos:</strong> escreva cada compasso livremente na linha rítmica, com figuras, pausas, pontos, ligaduras e tercinas.</li>
+        <li><strong>Ditado melódico livre:</strong> escolha uma figura e toque a altura na pauta. Aqui você mesmo escreve ritmo e notas.</li>
+        <li><strong>Ditado a duas vozes:</strong> duas vozes soam juntas. No começo, você escreve uma delas; depois, as duas.</li>
+      </ul>
+
+      <h3>Teoria musical e tablatura</h3>
+      <ul class="article-steps-list">
+        <li><strong>Identificar a tonalidade:</strong> leia a tonalidade pela armadura. A mesma armadura pode indicar maior ou menor.</li>
+        <li><strong>Identificar a escala:</strong> os semitons revelam o tipo.</li>
+        <li><strong>Ler a fórmula de compasso:</strong> cada colchete marca um tempo. Por exemplo, 2/2 (alla breve) tem dois tempos de mínima, e 4/4 tem quatro tempos de semínima.</li>
+        <li><strong>Símbolos e termos:</strong> dinâmica, andamento, articulação, ornamentos e sinais de roteiro, como <strong>Segno</strong> e <strong>coda</strong>. Para consultar, abra <strong>Sinais de expressão e símbolos</strong> em Conhecimento, com exemplos sonoros.</li>
+        <li><strong>Tablatura:</strong> leia números e acordes para violão, guitarra e baixo, marque as casas e escreva frases de ouvido. Ela tem guias próprios.</li>
+      </ul>
+
+      <h3>Níveis de dificuldade &amp; armaduras</h3>
+      <ul class="article-steps-list">
+        <li><strong>Notas isoladas:</strong> nível 1 (5 linhas &amp; 4 espaços da pauta), nível 2 (<code>±2 linhas suplementares</code>), nível 3 (<code>±3 linhas suplementares</code>) e nível 4 com sustenidos/bemóis avulsos (<code>♯</code>/<code>♭</code>) ou <strong>bequadros (<code>♮</code>)</strong>, quando há armadura, na escrita internacional (<code>B / B♭ / F♯</code>) ou alemã (<code>H / B / Fis</code>).</li>
+        <li><strong>Armaduras (1–6 ♯/♭):</strong> escolha uma tonalidade específica ou um grupo variado (fácil, médio, todas as 12) na página de Notação ou pelo botão <strong>Tonalidade</strong>, no alto. Sustenidos e bemóis aparecem só junto à clave, como em uma partitura de verdade.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Controles de som, Só ouvir &amp; prova</h4>
+        <p>Acima da área de resposta, <strong>Som da nota: ligado/desligado</strong> silencia o som para praticar só a leitura. Abaixo, <strong>▶ Ouvir a nota</strong> / <strong>▶ Ouvir o acorde</strong> dá uma dica sonora opcional na prática livre; na <strong>prova de categoria</strong>, vira <strong>▶ Nota de referência</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), para não revelar as respostas. À direita, <strong>Só ouvir</strong> conduz uma leitura automática na <strong>velocidade</strong> escolhida (de <em>muito lento</em> a <em>muito rápido</em>).</p>
       </div>
     `,
     ja: `

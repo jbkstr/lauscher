@@ -22,6 +22,7 @@ registerArticle({
     sv: "Fenomenet med de fyra ackorden",
     el: "Το φαινόμενο των 4 συγχορδιών",
     fi: "Neljän soinnun ilmiö",
+    pt: "O fenômeno dos 4 acordes",
     ja: "4つのコードの不思議"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Varför hundratals hits bygger på exakt samma fyra ackord",
     el: "Γιατί εκατοντάδες επιτυχίες πατούν στις ίδιες ακριβώς τέσσερις συγχορδίες",
     fi: "Miksi sadat hitit rakentuvat täsmälleen samoista neljästä soinnusta",
+    pt: "Por que centenas de sucessos se apoiam exatamente nos mesmos quatro acordes",
     ja: "何百ものヒット曲が、まったく同じ4つのコードでできているわけ"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Kadenser & pop",
     el: "Πτώσεις και ποπ",
     fi: "Kadenssit ja pop",
+    pt: "Cadências e pop",
     ja: "カデンツとポップス"
   }),
   render: articleBody(html({
@@ -302,7 +305,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadencer i popmusik</span>
         <h2>Hvorfor holder 4 akkorder til 1 000 verdenshits?</h2>
         <p class="article-lead">
-          Fra The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) og Adele (<em>Someone Lige You</em>) til Green Day og Taylor Swift: Igen og igen møder vi præcis den samme formelen: <strong>I – V – vi – IV</strong>.
+          Fra The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) og Adele (<em>Someone Lige You</em>) til Green Day og Taylor Swift: Igen og igen møder vi præcis den samme formel: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -323,14 +326,14 @@ registerArticle({
             <strong>Takt 3 – Molparallel (vi):</strong> Her sker magien! I stedet for at gå tilbage til tonika svinger musikken af i en <em>skuffende slutning</em>. Pludselig blander en varm, lidt vemodig følelse sig ind i sangen.
           </li>
           <li>
-            <strong>Takt 4 – Subdominant (IV):</strong> Den fjerde takt løser ikke spørgsmålet helt, men virker som et åbent indånding – perfekt for at hoppe sømløst lige tilbage til takt 1!
+            <strong>Takt 4 – Subdominant (IV):</strong> Lyt til overgangen fra fjerde takt tilbage til første takt. Subdominanten holder slutningen åben, så du får lyst til at høre forløbet igen.
           </li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>Tricket med startpunktet</h4>
           <p>
-            Mange producenter bruger præcis de samme fire akkorder, men starter kun runden på den 3. akkorden (altså på molparallelen: <strong>vi – IV – I – V</strong>). Straks lyder den samme loopen mere dramatisk og alvorlig (som i <em>Numb</em> af Linkin Park eller <em>Save Tonight</em> af Eagle-Eye Cherry):
+            Mange producenter bruger præcis de samme fire akkorder, men starter kun runden på den tredje akkord (altså på molparallelen: <strong>vi – IV – I – V</strong>). Straks lyder den samme gentagelse mere dramatisk og alvorlig (som i <em>Numb</em> af Linkin Park eller <em>Save Tonight</em> af Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Sammenlign molvariant (vi – IV – I – V)</button>
         </div>
@@ -674,6 +677,45 @@ registerArticle({
             Monet tuottajat säilyttävät täsmälleen samat neljä sointua mutta aloittavat kierron 3. soinnusta (rinnakkaismollista: <strong>vi – IV – I – V</strong>). Kierrosta tulee heti tummempi, tunnelmallisempi ja dramaattisempi (kuten Linkin Parkin <em>Numb</em> tai Eagle-Eye Cherryn <em>Save Tonight</em>):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Vertaa mollista alkavaa kiertoa (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Harmonia na música pop</span>
+        <h2>Por que 4 acordes movem mil sucessos mundiais?</h2>
+        <p class="article-lead">
+          Dos Beatles (<em>Let It Be</em>) a Toto (<em>Africa</em>), Adele (<em>Someone Like You</em>), Green Day e Taylor Swift, uma fórmula aparece por toda parte: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Ouça a fórmula agora (em Dó maior: C – G – Am – F):</h4>
+          <p>Ouça como a cor emocional muda de compasso em compasso:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Tocar a progressão pop (I – V – vi – IV)</button>
+        </div>
+
+        <h3>A psicologia desses quatro compassos</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Compasso 1 – tônica (I):</strong> tudo começa claro, firme e inconfundível. Sabemos na hora onde é a casa.
+          </li>
+          <li>
+            <strong>Compasso 2 – dominante (V):</strong> abre o horizonte e dá um impulso nítido para a frente.
+          </li>
+          <li>
+            <strong>Compasso 3 – relativa menor (vi):</strong> aqui está a virada emocional! Em vez de voltar direto para casa, a harmonia desvia por uma <em>cadência de engano</em> e mistura uma nostalgia quente ao refrão.
+          </li>
+          <li>
+            <strong>Compasso 4 – subdominante (IV):</strong> em vez de fechar a porta, o compasso 4 fica aberto como uma respiração funda e emenda direto no compasso 1!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Mudar o ponto de partida</h4>
+          <p>
+            Muita gente que produz mantém exatamente esses quatro acordes, mas começa o loop no 3º acorde (a relativa menor: <strong>vi – IV – I – V</strong>). Na hora, o loop fica mais escuro, pensativo e dramático (como em <em>Numb</em>, do Linkin Park, ou <em>Save Tonight</em>, de Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Comparar loop com começo menor (vi – IV – I – V)</button>
         </div>
       </div>
     `,

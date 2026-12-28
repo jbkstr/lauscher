@@ -324,20 +324,20 @@ registerRenderers("circleOfFifthsTheory", {
   return `
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">1. Den store ideen</span>
+        <span class="k-card-tag tag-sage">1. Grundideen</span>
         <span class="k-ratio-chip">3:2 • 12 tonearter</span>
       </div>
       <h4>Hvad er kvintcirklen – og hvorfor er den en cirkel?</h4>
       <p>
-        Lige efter oktaven (<code>2:1</code>) er den <strong>rene kvinten (3:2)</strong> det stærkeste akustiske slægtskabet i musikken. Klatrer du stadig én kvint opad fra <strong>C</strong> (<code>C → G → D → A → E → H → Fis…</code>), heves præcis én tone i skalaen på hvert trin for at danne den nye ledetone til næste toneart – sådan kommer det <strong>ét kryds (♯)</strong> til med klokken. Går du mod klokken i kvinter nedad (det samme som opad i <strong>kvarter</strong>: <code>C → F → B → Es → As → Des → Ges</code>), bliver klangen blødere trin for trin og det kommer <strong>én b (♭)</strong> til på hvert trin.
+        Lige efter oktaven (<code>2:1</code>) er den <strong>rene kvinten (3:2)</strong> det stærkeste akustiske slægtskabet i musikken. Klatrer du stadig én kvint opad fra <strong>C</strong> (<code>C → G → D → A → E → H → Fis…</code>), heves præcis én tone i skalaen på hvert trin for at danne den nye ledetone til næste toneart – sådan kommer det <strong>ét kryds (♯)</strong> til med klokken. Går du mod klokken i kvinter nedad (det samme som opad i <strong>kvarter</strong>: <code>C → F → B → Es → As → Des → Ges</code>), bliver klangen blødere trin for trin og det kommer <strong>ét b (♭)</strong> til på hvert trin.
       </p>
       <p>
-        Efter 6 trin i begge retninger mødes kryds- og b-siden kl. <strong>6 (Fis / Ges)</strong>, der 6 kryds og 6 b-er i ligesvævende stemning klinger på præcis de samme klavertangenterne. Efter 12 kvinter er du tilbage på C (<strong>enharmonisk lighed</strong>). I stedet for at terpe 12 løse skalaer får du ét eneste musikalsk kompas!
+        Efter 6 trin i begge retninger mødes kryds- og b-siden kl. <strong>6 (Fis / Ges)</strong>, der 6 kryds og 6 b-er i ligesvævende stemning klinger på præcis de samme klavertangenter. Efter 12 kvinter er du tilbage på C (<strong>enharmonisk lighed</strong>). I stedet for at terpe 12 løse skalaer får du ét eneste musikalsk kompas!
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
           <h5>Med klokken (+1 ♯) • Kvinter opad</h5>
-          <p><code>C → G → D → A → E → H → Fis</code><br>Klangen bliver lysere trin for trin. Rækkefølge på kryssene: <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: <em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>).</p>
+          <p><code>C → G → D → A → E → H → Fis</code><br>Klangen bliver lysere trin for trin. Rækkefølge på krydserne: <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (huskeregel: <em>Ferske Citroner Giver Dejlig Aroma Efter Hinanden</em>).</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Mod klokken (+1 ♭) • Kvarter opad</h5>
@@ -382,7 +382,7 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>1. Direkte akkordkart for sangskrivning &amp; jamming</strong>
-            Se på blokken med 3 felt i cirklen over: tonika din plus venstre og højre nabo giver dig <strong>alle 6 vigtigste diatoniske akkorder</strong> i tonearten (<code>IV – I – V</code> yderst + <code>ii – vi – iii</code> inderst)! Tusindvis af pop-, rock-, vise- og gospelhits bruger ingenting udenfor denne kompakte blokken.
+            Se på blokken med 3 felt i cirklen over: tonika din plus venstre og højre nabo giver dig <strong>alle 6 vigtigste diatoniske akkorder</strong> i tonearten (<code>IV – I – V</code> yderst + <code>ii – vi – iii</code> inderst)! Tusindvis af pop-, rock-, vise- og gospelhits bruger ingenting udenfor denne kompakte blok.
           </div>
           <div class="physics-fact-item">
             <strong>2. Uanstrengt transponering &amp; capobrug</strong>
@@ -390,7 +390,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>3. Naturlige toneartskifter (modulationer)</strong>
-            Nabofelt skiller sig kun med <strong>én enkelt tone</strong> (6 af 7 toner er lige!), så overganger fra vers til bro lyder silkebløde. At hoppe lige over cirklen (6 trin / tritonuspol) ændrer næsten hver tone for maksimal filmisk kontrast.
+            To nabotonearter i kvintcirklen har seks af syv toner til fælles. Kun <strong>én tone</strong> ændrer sig. Prøv først at skifte fra c-dur til g-dur. Sammenlign så med et spring tværs over cirklen fra c-dur til fis-dur. Hvor hører du den største kontrast?
           </div>
           <div class="physics-fact-item">
             <strong>4. Hurtigere hørelære &amp; nodelæsning</strong>
@@ -413,9 +413,9 @@ registerRenderers("circleOfFifthsTheory", {
       </summary>
       <div class="k-accordion-body">
         <ul class="k-physics-list">
-          <li><strong>Bryd »kun C &amp; G«-vanen:</strong> Tag en ny frase, skala eller akkordkadence og flyt ét trin med klokken hver dag (<code>C → G → D → A</code>) eller mod klokken gennem de blæserevenlige b-tonearterne (<code>F → B → Es → As</code>). På 12 dage har du udforsket hele klaviaturet eller halsen.</li>
-          <li><strong>Lyt til kvintcirkelsekvenser (<code>vi–ii–V–I</code>):</strong> Tæl bagud mod kl. 12: hver akkord virker som en lille dominant som trækker mod næste felt! Tryk på afspil under for at høre denne magnetiske tiltrækningen i c-dur.</li>
-          <li><strong>Lån én nabofarve (bidominanter):</strong> Spiller du i c-dur og vil ha ekstra driv ind mod <code>G (V)</code>? Gå ét trin med klokken for at hente <code>Fis</code> og forvandle mol-<code>ii (Dm)</code> til en lys <strong>D7 (V/V)</strong> som peger lige mod G!</li>
+          <li><strong>Bryd »kun C &amp; G«-vanen:</strong> Tag en ny frase, skala eller akkordkadence og flyt ét trin med klokken hver dag (<code>C → G → D → A</code>) eller mod klokken gennem de blæserevenlige b-tonearter (<code>F → B → Es → As</code>). På 12 dage har du udforsket hele klaviaturet eller halsen.</li>
+          <li><strong>Lyt til kvintcirkelsekvenser (<code>vi–ii–V–I</code>):</strong> Tæl bagud mod kl. 12: hver akkord virker som en lille dominant som trækker mod næste felt! Tryk på afspil under for at høre denne magnetiske tiltrækning i c-dur.</li>
+          <li><strong>Lån én nabofarve (bidominanter):</strong> Spiller du i c-dur og vil have ekstra driv ind mod <code>G (V)</code>? Gå ét trin med klokken for at hente <code>Fis</code> og forvandle mol-<code>ii (Dm)</code> til en lys <strong>D7 (V/V)</strong> som peger lige mod G!</li>
           <li><strong>Kontraster varme og lyse retninger i lyder:</strong> At gå mod venstre i cirklen (<code>I → IV → ♭VII</code>) lyder jordnært, sjælfuldt og afslappet; at klatre mod højre (<code>I → V → V/V</code>) driver spænding og lyshed fremover.</li>
         </ul>
         <div class="k-btn-row">
@@ -1681,6 +1681,108 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="k-btn-row">
           <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Kuuntele ympyrän vetovoima (Am–Dm–G7–C)</button>
           <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Kuuntele nousu myötäpäivään (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  pt: function renderCircleOfFifthsTheoryHTML_PT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. A grande ideia</span>
+        <span class="k-ratio-chip">3:2 • 12 tonalidades</span>
+      </div>
+      <h4>O que é o círculo das quintas, e por que um círculo?</h4>
+      <p>
+        Logo depois da oitava (<code>2:1</code>), a <strong>quinta justa (3:2)</strong> é o laço acústico mais forte da música. Se você sobe sempre por quintas a partir de <strong>Dó</strong> (<code>Dó → Sol → Ré → Lá → Mi → Si → Fá♯…</code>), cada passo eleva só uma nota da escala, que vira a nova sensível, e acrescenta <strong>um sustenido (♯)</strong> no sentido horário. No sentido anti-horário, por quintas descendentes (o mesmo que subir por <strong>quartas</strong>: <code>Dó → Fá → Si♭ → Mi♭ → Lá♭ → Ré♭ → Sol♭</code>), a tensão cede passo a passo, e cada movimento acrescenta <strong>um bemol (♭)</strong>.
+      </p>
+      <p>
+        Depois de 6 passos em cada direção, os lados dos sustenidos e dos bemóis se encontram na posição de <strong>6 horas (Fá♯ / Sol♭)</strong>, onde, no temperamento igual, 6 sustenidos e 6 bemóis soam exatamente nas mesmas teclas do piano. Depois de 12 quintas, você está de volta ao Dó (<strong>enarmonia</strong>). Em vez de decorar 12 escalas isoladas, você ganha uma única bússola musical!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Sentido horário (+1 ♯) • quintas ascendentes</h5>
+          <p><code>Dó → Sol → Ré → Lá → Mi → Si → Fá♯</code><br>A energia clareia passo a passo. Ordem dos sustenidos: <code>Fá♯ – Dó♯ – Sol♯ – Ré♯ – Lá♯ – Mi♯</code> (frase: <em>Fada doce sorri, recebe laranja, milho…</em>).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Sentido anti-horário (+1 ♭) • quartas ascendentes</h5>
+          <p><code>Dó → Fá → Si♭ → Mi♭ → Lá♭ → Ré♭ → Sol♭</code><br>A cor fica mais quente e relaxada. A ordem dos bemóis é a inversa: <code>Si♭ – Mi♭ – Lá♭ – Ré♭ – Sol♭ – Dó♭</code> (<em>Siri mistura laranja, recheio, sorvete, doce…</em>).</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. Como ler</span>
+            <span class="k-ratio-chip">Lógica do relógio</span>
+          </div>
+          <h4>Como ler &amp; usar o círculo em 20 segundos</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Anel externo = tonalidades maiores, anel interno = relativas menores:</strong> cada fatia junta uma tonalidade maior com a sua <strong>relativa menor</strong>, logo abaixo (<code>C / Am</code>, <code>G / Em</code>, <code>D / Bm</code>…). As duas têm <em>exatamente as mesmas 7 notas e a mesma armadura</em>; a tônica menor só fica 3 semitons abaixo (6º grau / <em>La</em>).</li>
+          <li><strong>O truque de 1 segundo para sustenidos:</strong> olhe o <em>último sustenido</em> da armadura e suba <strong>um semitom</strong>: essa é a tônica maior! (Por exemplo, 2 sustenidos <code>Fá♯, Dó♯</code> → um semitom acima de <code>Dó♯</code> = <strong>Ré maior</strong>).</li>
+          <li><strong>O truque de 1 segundo para bemóis:</strong> o <em>penúltimo bemol</em> da armadura já é o nome da tonalidade maior! (Por exemplo, 3 bemóis <code>Si♭, Mi♭, Lá♭</code> → o penúltimo é <strong>Mi♭ maior</strong>; só <code>1♭ = Fá maior</code> se decora à parte).</li>
+          <li><strong>Leia esquerda, centro &amp; direita como um mapa:</strong> a fatia escolhida é sempre <code>I</code> (casa). A vizinha da esquerda é sempre a <strong>subdominante (IV)</strong>, e a da direita, sempre a <strong>dominante (V)</strong>!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. Por que é um superpoder</span>
+            <span class="k-ratio-chip">Ganho musical de verdade</span>
+          </div>
+          <h4>O que melhora quando você entende o círculo?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. Mapa instantâneo de acordes para compor &amp; tocar</strong> Veja as 3 fatias destacadas no círculo acima: a tônica com as vizinhas da esquerda e da direita dá <strong>os 6 acordes diatônicos principais</strong> da tonalidade (<code>IV – I – V</code> por fora + <code>ii – vi – iii</code> por dentro)! Milhares de sucessos de pop, rock, folk e louvor usam só essa fatia compacta.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. Transpor &amp; calcular o capotraste sem esforço</strong> Agudo demais para cantar? Deslize o bloco de 3 fatias pelo círculo, em qualquer sentido. As relações continuam iguais (<code>I–V–vi–IV</code> em Dó vira direto <code>G–D–Em–C</code> ou <code>F–C–Dm–B♭</code>).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. Mudanças de tonalidade naturais (modulações)</strong> Fatias vizinhas diferem em <strong>uma única nota</strong> (6 das 7 são iguais!), e por isso modulações da estrofe à ponte soam sem emendas. Saltar direto para o lado oposto do círculo (6 passos / polo do trítono) muda quase todas as notas, com o máximo choque de cinema.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. Treino auditivo &amp; leitura mais rápidos</strong> Repare como as famosas progressões de quintas do jazz e do pop (<code>iii – vi – ii – V – I</code>) andam <em>no sentido anti-horário</em>, fatia por fatia! O ouvido passa a prever as fundamentais geometricamente, em vez de chutar.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. Dicas de prática</span>
+            <span class="k-ratio-chip">Tocar &amp; ouvir</span>
+          </div>
+          <h4>4 jeitos eficazes de praticar com o círculo</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Saia do hábito “só Dó &amp; Sol”:</strong> leve cada lick, escala ou progressão nova um passo por dia no sentido horário (<code>Dó → Sol → Ré → Lá</code>) ou anti-horário, pelas tonalidades com bemóis, boas para sopros (<code>Fá → Si♭ → Mi♭ → Lá♭</code>). Em 12 dias, você passou pelo teclado ou braço inteiro.</li>
+          <li><strong>Ouça sequências de quintas (<code>vi–ii–V–I</code>):</strong> conte para trás até as 12 horas: cada acorde age como uma pequena dominante que puxa para a próxima fatia! Toque abaixo para ouvir essa gravidade magnética em Dó maior.</li>
+          <li><strong>Pegue emprestada uma cor vizinha (dominantes secundárias):</strong> você toca em Dó maior e quer mais impulso antes do <code>G (V)</code>? Dê um passo no sentido horário e pegue o <code>Fá♯</code>: o <code>ii (Dm)</code> menor vira um <strong>D7 (V/V)</strong> luminoso, que aponta direto para o G!</li>
+          <li><strong>Compare atrações quentes &amp; claras nas músicas:</strong> andar para a esquerda no círculo (<code>I → IV → ♭VII</code>) soa firme, cheio de soul e relaxado; subir para a direita (<code>I → V → V/V</code>) traz empolgação e brilho.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Ouvir a gravidade do círculo (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Ouvir o impulso horário (C–D (V/V)–G–C)</button>
         </div>
       </div>
     </details>

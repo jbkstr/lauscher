@@ -22,6 +22,7 @@ registerArticle({
     sv: "Musikhistoria & epoker",
     el: "Ιστορία και εποχές της μουσικής",
     fi: "Musiikin historia ja aikakaudet",
+    pt: "História da música e períodos",
     ja: "音楽史と時代"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Sju stationer från medeltiden till i dag, med lyssningsexempel och verk att upptäcka",
     el: "Επτά σταθμοί από τον Μεσαίωνα ως σήμερα, με ηχητικά παραδείγματα και έργα για να συνεχίσεις την ακρόαση",
     fi: "Seitsemän pysähdystä keskiajalta nykypäivään, mukana kuuntelunäytteitä ja teoksia, joihin tutustua",
+    pt: "Sete paradas da Idade Média até hoje, com exemplos para ouvir e obras para descobrir",
     ja: "中世から今日までの7つの駅。聴く例と、おすすめの作品つき"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Lyssna och lära",
     el: "Ακρόαση και μάθηση",
     fi: "Kuuntelu ja oppiminen",
+    pt: "Ouvir e aprender",
     ja: "聴く・学ぶ"
   }),
   render: variants({
@@ -120,15 +123,15 @@ registerArticle({
       examples: "Årstallene giver en grov fingerpeg for vestlig kunstmusik. Stiler overlapper hinanden. Knapperne spiller korte eksempler skrevet specielt for denne artikel. Værkerne som nævnes er forslag til videre lytning.",
       since: "Siden 1945",
       listen: "Lyt for eksempel til",
-      medieval: ["Middelalderen", "Hildegard von Bingen skrev sange til gudstjenesten i sit kloster. Selv når mange synger den samme melodi sammen, hører du én enkelt melodilinje. Det kaldes monofoni. I middelalderen voksede også musik med flere selvstendige stemmer frem.", "Én melodi"],
+      medieval: ["Middelalderen", "Hildegard von Bingen skrev sange til gudstjenesten i sit kloster. Selv når mange synger den samme melodi sammen, hører du én enkelt melodilinje. Det kaldes monofoni. I middelalderen voksede også musik med flere selvstændige stemmer frem.", "Én melodi"],
       renaissance: ["Renessansen", "Trykte noder hjalp musikstykker med at spred sig vidt og bredt. I motettene til Josquin des Prez tager stemmerne op musikalske ideer fra hinanden. Lyt til hvordan den dybere stemme efterligner starten til den lysere. Det kaldes imitation.", "To stemmer"],
-      baroque: ["Barokken", "De første offentlige operahusene åbnet i Venezia. Fra Vivaldi til Bach brugte komponister ofte basso continuo. Instrumenter som cembalo eller lut spillede akkorder over en baslinje. Her flytter et kort motiv sig trinvis nedad over bassen. Det kaldes en sekvens.", "Sekvens"],
-      classical: ["Wienerklassicismen", "Haydn, Mozart og Beethoven formet koncertlivet i Wien. Lyt til de brudte akkorder i akkompagnementet. Melodien over starter to gange på samme måte. Hvilken afslutning lyder som et spørgsmål, og hvilken som et svar?", "Spørgsmål og svar"],
+      baroque: ["Barokken", "I Venedig åbnede de første offentlige operahuse. I barokmusikken kan du ofte høre en baslinje med akkorder på f.eks. cembalo eller lut. Det kaldes basso continuo. Lyt til det korte motiv over bassen. Det gentages et trin længere nede hver gang. Det kaldes en sekvens.", "Sekvens"],
+      classical: ["Wienerklassicismen", "Haydn, Mozart og Beethoven prægede koncertlivet i Wien. Lyt til de brudte akkorder i akkompagnementet. Melodien begynder på samme måde to gange. Hvilken slutning lyder som et spørgsmål, og hvilken lyder som et svar?", "Spørgsmål og svar"],
       romantic: ["Romantikken", "I saloner og koncertsaler fik pianister melodierne til at synge. Clara Schuman og Frédéric Chopin optrådte begge som pianister. Følg overstemmen mens den synker i halvtoner før den stiger igen til slut.", "Kromatisk linje"],
-      modern: ["Tidlig modernisme", "Komponister i Paris eksperimenterede med klangfarve og rytme. Stravinskijs ballet Forårsofferet er fuld af uventede accenter. Tæl otte jævne slag her. Accentene deler dem i to grupper på tre og én gruppe på to.", "Accenter 3 + 3 + 2"],
-      contemporary: ["Efterkrigstiden til i dag", "Elektronisk musik, minimalisme og mange andre retninger lever side om side. Steve Reich arbejder med gentoge mønstre. Caroline Shaw kombinerer sang, tale og hvisking i Partita for 8 Voices. I dette eksemplet får mønsteret én ny tone for hver gentagelse.", "Voksende mønster"],
+      modern: ["Tidlig modernisme", "Komponister i Paris eksperimenterede med klangfarve og rytme. Stravinskijs ballet Forårsofferet er fuld af uventede accenter. Tæl otte jævne slag her. Accenterne deler dem i to grupper på tre og én gruppe på to.", "Accenter 3 + 3 + 2"],
+      contemporary: ["Efterkrigstiden til i dag", "Elektronisk musik, minimalisme og mange andre retninger lever side om side. Steve Reich arbejder med gentagne mønstre. Caroline Shaw kombinerer sang, tale og hvisking i Partita for 8 Voices. I dette eksempel får mønsteret én ny tone for hver gentagelse.", "Voksende mønster"],
       tipTitle: "Ét spor er sjældent nok",
-      tip: "Sammenlign barokeksemplet med det minimalistiske eksemplet. Begge bruger gentagelse. Flytter motivet sig til en anden tonehøjde, eller bliver det længere? Beskriv det du hører før du prøver at placere musikken i en epoke.",
+      tip: "Sammenlign barokeksemplet med det minimalistiske eksempel. Begge bruger gentagelse. Flytter motivet sig til en anden tonehøjde, eller bliver det længere? Beskriv det du hører før du prøver at placere musikken i en epoke.",
       world: "Verdens musiksystemer"
     }),
     no: () => renderMusicHistoryArticle({
@@ -334,6 +337,23 @@ registerArticle({
       tipTitle: "Yksi vihje riittää harvoin",
       tip: "Vertaa barokin ja minimalismin esimerkkejä. Molemmissa käytetään toistoa. Siirtyykö kuvio uudelle korkeudelle vai kasvaako se pidemmäksi? Kuvaile kuulemaasi, ennen kuin sijoitat musiikin aikakauteen.",
       world: "Maailman säveljärjestelmät"
+    }),
+    pt: () => renderMusicHistoryArticle({
+      heading: "Quantas vozes você ouve?",
+      lead: "Toque os dois primeiros exemplos em seguida. A melodia é a mesma. O que muda quando entra uma segunda voz?",
+      examples: "As datas são uma orientação aproximada para a música de concerto ocidental. Os estilos se sobrepõem. Os botões tocam exemplos curtos escritos para este artigo. As obras listadas são sugestões para continuar ouvindo.",
+      since: "Desde 1945",
+      listen: "Para ouvir",
+      medieval: ["Idade Média", "Hildegard de Bingen escreveu cantos para o culto em seu mosteiro. Mesmo quando muitas pessoas cantam juntas, ouve-se uma única linha melódica. Isso é monofonia. Na Idade Média também surgiu música com várias vozes independentes.", "Uma melodia"],
+      renaissance: ["Renascimento", "A impressão de partituras fez as obras viajarem longe. Nos motetos de Josquin des Prez, as vozes retomam ideias umas das outras. Ouça como a voz grave ecoa o começo da aguda. Isso é imitação.", "Duas vozes"],
+      baroque: ["Barroco", "Em Veneza abriram as primeiras casas de ópera públicas. De Vivaldi a Bach, era comum compor com baixo contínuo: instrumentos como o cravo ou o alaúde tocavam acordes sobre uma linha de baixo. Aqui, uma figura curta desce grau por grau sobre o baixo. Isso é uma sequência.", "Sequência"],
+      classical: ["Classicismo vienense", "Haydn, Mozart e Beethoven marcaram a vida musical de Viena. Ouça os acordes quebrados no acompanhamento. Acima deles, a melodia começa duas vezes do mesmo jeito. Qual final soa como pergunta e qual como resposta?", "Pergunta e resposta"],
+      romantic: ["Romantismo", "Em salões e salas de concerto, pianistas faziam a melodia cantar. Clara Schumann e Frédéric Chopin se apresentavam ao piano. Siga a voz superior: ela desce por semitons e volta a subir no fim.", "Linha cromática"],
+      modern: ["Início do modernismo", "Em Paris, a composição experimentava com timbre e ritmo. O balé A sagração da primavera, de Stravinsky, é cheio de acentos inesperados. Conte aqui oito colcheias iguais. Os acentos as agrupam em dois grupos de três e um de dois.", "Acentos 3 + 3 + 2"],
+      contemporary: ["Do pós-guerra até hoje", "Música eletrônica, minimalismo e muitos outros estilos convivem. Steve Reich trabalha com padrões repetidos. Caroline Shaw mistura canto, fala e sussurros em Partita for 8 Voices. Neste exemplo, o padrão ganha uma nota a cada repetição.", "Padrão que cresce"],
+      tipTitle: "Uma pista raramente basta",
+      tip: "Compare o exemplo barroco com o minimalista. Os dois usam repetição. A figura passa para outra altura ou fica mais longa? Descreva o que você ouve antes de tentar situar a música em um período.",
+      world: "Sistemas musicais do mundo"
     }),
     ja: () => renderMusicHistoryArticle({
       heading: "いくつの声が聞こえますか？",

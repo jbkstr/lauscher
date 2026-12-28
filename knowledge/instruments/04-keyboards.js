@@ -19,6 +19,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
     sv: "Klaverinstrument",
     el: "Πληκτροφόρα",
     fi: "Kosketinsoittimet",
+    pt: "Instrumentos de teclado",
     ja: "鍵盤楽器"
   }),
   subtitle: text({
@@ -38,6 +39,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
     sv: "Hammare, plektrum, orgelpipor, elektromekanik & bälg",
     el: "Σφυράκια, πένες, αυλοί, ηλεκτρομηχανική και φυσούνα",
     fi: "Vasarat, näpätyt kielet, urkupillit, sähkömekaniikka ja palkeet",
+    pt: "Martelos, plectros, tubos de órgão, eletromecânica e fole",
     ja: "ハンマー、弦をはじく爪、オルガンのパイプ、電気機械式、ふいご"
   }),
   icon: variants({de: "tool-keyboard"}),
@@ -60,6 +62,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
       sv: "Flerstämmiga mångsysslare",
       el: "Πολυφωνικά όργανα για όλα",
       fi: "Moniääniset yleissoittimet",
+      pt: "Polifônicos e versáteis",
       ja: "たくさんの音を同時に"
     }),
     tagClass: "tag-peach",
@@ -80,6 +83,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
       sv: "Styrs med tangenter",
       el: "Κοινός χειρισμός με πλήκτρα",
       fi: "Yhteinen koskettimisto",
+      pt: "O mesmo teclado",
       ja: "共通の鍵盤"
     }),
     heading: text({
@@ -99,6 +103,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
       sv: "Samma klaviatur, helt olika ljudvärldar",
       el: "Ίδια πλήκτρα, εντελώς διαφορετικοί κόσμοι ήχου",
       fi: "Yksi koskettimisto – täysin erilaiset äänimaailmat",
+      pt: "Um teclado, mundos sonoros totalmente diferentes",
       ja: "1つの鍵盤、まったく違う音の世界"
     }),
     body: text({
@@ -108,7 +113,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
       "es": "El piano, el clave, el órgano de tubos, el Fender Rhodes y el acordeón comparten la misma geometría intuitiva de 12 teclas por octava (7 blancas, 5 negras), que permite a una sola persona tocar a la vez bajo, acordes completos y melodía. Pero lo que ocurre detrás de la tecla responde a principios físicos opuestos.",
       "it": "Pianoforte, clavicembalo, organo a canne, Fender Rhodes e fisarmonica condividono la stessa geometria intuitiva di 12 tasti per ottava (7 bianchi, 5 neri), che permette a due mani di suonare insieme basso, accordi e melodia. Ma ciò che accade dietro al tasto risponde a meccanismi fisici opposti.",
       "nl": "Piano, klavecimbel, pijporgel, Fender Rhodes en accordeon delen allemaal dezelfde intuïtieve indeling van 12 toetsen per octaaf (7 witte, 5 zwarte), zodat één speler tegelijk bas, volledige akkoorden en melodie kan spelen. Maar wat er onder de motorkap gebeurt zodra je een toets indrukt, verschilt natuurkundig als dag en nacht.",
-      "da": "Piano, cembalo, pipeorgel, Fender Rhoveds og harmonika deler alle det samme intuitive 12-tangentlayoutet per oktav (7 hvide, 5 sorte), så én udøver kan dække bas, fulde akkorder og melodi samtidig. Men det som sker inde i instrumentet når du trykker ned en tangent, er fysisk som nat og dag.",
+      "da": "Klaver, cembalo, pibeorgel, Fender Rhodes og harmonika deler alle det samme intuitive 12-tangentlayoutet per oktav (7 hvide, 5 sorte), så én udøver kan dække bas, fulde akkorder og melodi samtidig. Men det som sker inde i instrumentet når du trykker ned en tangent, er fysisk som nat og dag.",
       "no": "Piano, cembalo, pipeorgel, Fender Rhodes og trekkspill deler alle det samme intuitive 12-tangentoppsettet per oktav (7 hvite, 5 svarte), slik at én utøver kan dekke bass, fulle akkorder og melodi samtidig. Men det som skjer inni instrumentet når du trykker ned en tangent, er fysisk som natt og dag.",
       "pl": "Fortepian, klawesyn, organy, Fender Rhodes i akordeon dzielą tę samą intuicyjną klawiaturę 12 klawiszy na oktawę (7 białych, 5 czarnych), aby dwie ręce naraz mogły grać bas, harmonię i melodię. Jednak to, co kryje się za klawiszem, wytwarza dźwięk zupełnie inaczej.",
       "tr": "Piyano, klavsen, borulu org, Fender Rhodes ve akordeon aynı sezgisel 12 tuşlu (7 beyaz, 5 siyah) geometriyi paylaşır; bu sayede iki el aynı anda bas, akor ve melodi çalabilir. Ancak tuşun arkasında olup bitenler birbirinden tamamen farklı fiziksel mekanizmalara dayanır.",
@@ -118,6 +123,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
       sv: "Det enda som piano, cembalo, piporgel, Fender Rhodes och dragspel har gemensamt är klaviaturen: 12 tangenter per oktav (7 vita, 5 svarta) låter en enda människa spela bas, hela ackord och melodi samtidigt. Vad som händer under huven när du trycker ner en tangent är fysikaliskt som natt och dag.",
       el: "Πιάνο, τσέμπαλο, εκκλησιαστικό όργανο, Fender Rhodes και ακορντεόν μοιράζονται την ίδια διάταξη των 12 πλήκτρων ανά οκτάβα (7 λευκά, 5 μαύρα). Έτσι ένα μόνο άτομο παίζει μαζί μπάσο, συγχορδίες και μελωδία. Αυτό που συμβαίνει στο εσωτερικό όταν πατάς ένα πλήκτρο διαφέρει όμως σαν τη μέρα με τη νύχτα.",
       fi: "Pianossa, cembalossa, uruissa, Fender Rhodesissa ja harmonikassa on sama selkeä 12 koskettimen oktaavi (7 valkoista, 5 mustaa), joten yksi soittaja hallitsee yhtä aikaa basson, soinnut ja melodian. Mutta se, mitä sisällä tapahtuu kosketinta painettaessa, on fysikaalisesti kuin yö ja päivä.",
+      pt: "Piano, cravo, órgão de tubos, Fender Rhodes e acordeão têm em comum o prático teclado de 12 teclas por oitava (7 brancas, 5 pretas), que permite tocar baixo, acordes cheios e melodia ao mesmo tempo. Mas o que acontece lá dentro quando você aperta uma tecla é fisicamente tão diferente quanto dia e noite.",
       ja: "ピアノ、チェンバロ、パイプオルガン、フェンダー・ローズ、アコーディオンは、どれも同じ、1オクターブ12鍵（白鍵7、黒鍵5）の配列です。1人で低音、和音、旋律を同時に弾けます。でも、鍵盤を押したときに中で起きることは、物理的にまったく違います。"
     })
   },
@@ -130,7 +136,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Piano vertical & piano de cola de concierto",
         "it": "Pianoforte verticale & pianoforte a coda da concerto",
         "nl": "Akoestische piano & concertvleugel",
-        "da": "Akustisk piano & koncertflygel",
+        "da": "Akustisk klaver & koncertflygel",
         "no": "Akustisk piano & konsertflygel",
         "pl": "Pianino i fortepian koncertowy",
         "tr": "Duvar piyanosu & konser kuyruklu piyano",
@@ -140,6 +146,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Piano & konsertflygel",
         el: "Όρθιο πιάνο και πιάνο με ουρά",
         fi: "Piano ja konserttiflyygeli",
+        pt: "Piano de armário e piano de cauda",
         ja: "アップライトピアノとグランドピアノ"
       }),
       icon: variants({de: "inst-grand-piano"}),
@@ -160,6 +167,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Anslagna strängar (hammarmekanik)",
         el: "Χορδές που χτυπιούνται (σφυράκια)",
         fi: "Lyödyt kielet (vasarakoneisto)",
+        pt: "Cordas percutidas (martelos)",
         ja: "弦を打つ（ハンマーアクション）"
       }),
       tagClass: "tag-peach",
@@ -180,6 +188,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "A₂ – c⁵ (88 tangenter • 27,5 – 4 186 Hz)",
         el: "Λα0 – Ντο8 (88 πλήκτρα • 27,5 – 4.186 Hz)",
         fi: "A₂ – c⁵ (88 kosketinta • 27,5 – 4 186 Hz)",
+        pt: "A0 – C8 (88 teclas • 27,5 – 4.186 Hz)",
         ja: "A0〜C8（88鍵 • 27.5〜4,186 Hz）"
       }),
       rangeMidi: variants({de: [21, 108]}),
@@ -200,6 +209,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Liksvävande med stretchstämning (~230 strängar)",
         el: "Συγκερασμένο με άνοιγμα στις άκρες (~230 χορδές)",
         fi: "Tasavireinen, venytetty viritys ( 230 kieltä)",
+        pt: "Temperamento igual com oitavas esticadas ( 230 cordas)",
         ja: "12平均律、ストレッチ調律（弦は約230本）"
       }),
       role: text({
@@ -219,6 +229,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Universalinstrument i klassiskt, jazz, pop & låtskrivande",
         el: "Όργανο για όλα: κλασική, τζαζ, ποπ και τραγουδοποιία",
         fi: "Klassisen, jazzin, popin ja laulunteon yleissoitin",
+        pt: "Instrumento universal para clássico, jazz, pop e composição",
         ja: "クラシック、ジャズ、ポップス、作曲に使われる万能の楽器"
       }),
       earTip: text({
@@ -238,6 +249,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Tydligt, dynamiskt hammaranslag och sedan en lång, naturlig utklingning. Uttrycksfullt från viskande svagt till dånande.",
         el: "Καθαρό, δυναμικό χτύπημα και μετά μακρύ, φυσικό σβήσιμο. Απίστευτα εκφραστικό, από ψίθυρο ως βροντή.",
         fi: "Selkeä, dynaaminen vasaran isku ja pitkä, luonnollinen vaimeneminen – valtavan ilmeikäs kuiskauksesta jylinään.",
+        pt: "Ataque claro e dinâmico do martelo, seguido de um decaimento longo e natural. Expressivo do sussurro ao trovão.",
         ja: "はっきりした、強弱の幅の広いハンマーの音と、長く自然な余韻。ささやきから雷鳴まで、とても表情豊かです。"
       }),
       desc: text({
@@ -247,7 +259,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Unos martillos forrados de fieltro <strong>golpean</strong> cuerdas de acero muy tensas (¡hasta 3 cuerdas al unísono por nota!) y rebotan enseguida para dejarlas vibrar libremente. El <em>pedal de resonancia</em> levanta todos los apagadores a la vez y hace brillar por simpatía las cuerdas que no se tocan.",
         "it": "Martelletti rivestiti di feltro <strong>percuotono</strong> corde d’acciaio ad alta tensione (fino a 3 corde all’unisono per nota!) e rimbalzano subito per lasciarle vibrare liberamente. Il <em>pedale di risonanza</em> solleva tutti gli smorzatori insieme facendo vibrare per simpatia anche le corde non percosse.",
         "nl": "Met vilt beklede hamers <strong>slaan</strong> tegen strak gespannen stalen snaren (tot 3 eenstemmige snaren per noot!) en veren direct terug zodat de snaren vrij kunnen trillen. Als je het rechter <em>sustainpedaal</em> indrukt, gaan alle dempers tegelijk omhoog, waardoor ongespeelde snaren door boventonen sympathisch meetrillen.",
-        "da": "Filtbeklædte hammere <strong>slår an</strong> stramt spændte stålstrenger (op til 3 samstemte strenge per tone!) og hopper straks tilbage så strengene får klinge frit. Når du trykker ned højre <em>sustainpedal</em>, løftes alle dæmpere samtidig, så uanslåede strenge klinger med i sympatisk resonans.",
+        "da": "Filtbeklædte hammere <strong>slår an</strong> stramt spændte stålstrenge (op til 3 samstemte strenge per tone!) og hopper straks tilbage så strengene får klinge frit. Når du trykker ned højre <em>sustainpedal</em>, løftes alle dæmpere samtidig, så uanslåede strenge klinger med i sympatisk resonans.",
         "no": "Filtkledde hammere <strong>slår an</strong> stramt spente stålstrenger (opptil 3 samstemte strenger per tone!) og spretter straks tilbake så strengene får klinge fritt. Når du trykker ned høyre <em>sustainpedal</em>, løftes alle dempere samtidig, slik at uanslåtte strenger klinger med i sympatisk resonans.",
         "pl": "Filcowe młoteczki <strong>uderzają</strong> w mocno napięte stalowe struny (nawet 3 na jedną nutę!) i natychmiast odskakują, pozwalając im swobodnie drgać. Prawy <em>pedał sustain</em> podnosi wszystkie tłumiki naraz, wzbudzając bogaty rezonans sąsiednich strun.",
         "tr": "Keçe kaplı çekiçler yüksek gerilimli çelik tellere (nota başına 3 ünison tele kadar!) <strong>vurur</strong> ve serbestçe titreşmeleri için hemen geri seker. <em>Sustain (uzatma) pedalı</em> tüm susturucuları aynı anda kaldırarak vurulmayan tellerin de sempatik titreşimle tınlamasını sağlar.",
@@ -257,6 +269,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Filtklädda hammare <strong>slår an</strong> hårt spända stålsträngar (upp till 3 per ton!) och studsar genast tillbaka så att strängen klingar fritt. Med högerpedalen (<em>sustainpedalen</em>) lyfts alla dämmare samtidigt, och då skimrar även strängar som inte spelas med i resonans.",
         el: "Σφυράκια με τσόχα <strong>χτυπούν</strong> ατσάλινες χορδές με μεγάλη τάση (ως 3 χορδές για κάθε νότα!) και αναπηδούν αμέσως, ώστε η χορδή να ηχεί ελεύθερα. Το δεξί <em>πεντάλ</em> σηκώνει όλους τους σιωπητήρες μαζί και τότε οι χορδές που δεν παίζονται λάμπουν κι αυτές από συντονισμό.",
         fi: "Huovalla päällystetyt vasarat <strong>lyövät</strong> kireitä teräskieliä (jopa 3 samaan vireeseen viritettyä kieltä säveltä kohti!) ja ponnahtavat heti takaisin, jotta kielet soivat vapaasti. Oikea <em>kaikupedaali</em> nostaa kaikki sammuttajat yhtä aikaa, jolloin myös soittamattomat kielet alkavat soida mukana.",
+        pt: "Martelos forrados de feltro <strong>batem</strong> nas cordas de aço esticadas (até 3 cordas em uníssono por nota!) e recuam na hora para que elas vibrem livres. O <em>pedal de sustentação</em>, à direita, levanta todos os abafadores de uma vez, e até as cordas não tocadas brilham por ressonância simpática.",
         ja: "フェルトのハンマーが、強く張られた鋼の弦（1音に最大3本！）を<strong>打ち</strong>、すぐに跳ね返るので、弦は自由に響きます。右の<em>ダンパーペダル</em>を踏むと、すべてのダンパーが同時に上がり、弾いていない弦も共鳴してきらめきます。"
       }),
       demos: [
@@ -278,6 +291,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             sv: "Flygelklang (pedalarpeggio)",
             el: "Πιάνο με ουρά (αρπισμός με πεντάλ)",
             fi: "Flyygeli (murtosointu pedaalilla)",
+            pt: "Som de piano de cauda (arpejo com pedal)",
             ja: "グランドピアノ（ペダルつきのアルペジオ）"
           }),
           style: "piano",
@@ -306,6 +320,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Cembalo",
         el: "Τσέμπαλο",
         fi: "Cembalo",
+        pt: "Cravo",
         ja: "チェンバロ"
       }),
       icon: variants({de: "inst-harpsichord"}),
@@ -326,6 +341,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Knäppta strängar (plektrum)",
         el: "Χορδές που τσιμπιούνται (πένες)",
         fi: "Näpätyt kielet (sulkakynnet / plektrat)",
+        pt: "Cordas beliscadas (penas / plectros)",
         ja: "弦をはじく（プレクトラム／爪）"
       }),
       tagClass: "tag-sage",
@@ -346,6 +362,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "F₁ – f³",
         el: "Φα1 – Φα6",
         fi: "F₁ – f³",
+        pt: "F1 – F6",
         ja: "F1〜F6"
       }),
       rangeMidi: variants({de: [29, 89]}),
@@ -366,6 +383,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Ofta historiska stämningar (Werckmeister / Vallotti)",
         el: "Συχνά ιστορικά κουρδίσματα (Werckmeister / Vallotti)",
         fi: "Usein historiallisia virityksiä (Werckmeister / Vallotti)",
+        pt: "Muitas vezes em temperamentos históricos (Werckmeister / Vallotti)",
         ja: "歴史的な音律も多い（ヴェルクマイスター／ヴァロッティ）"
       }),
       role: text({
@@ -375,7 +393,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Bajo continuo barroco y ataque claro y plateado",
         "it": "Basso continuo barocco e attacco nitido e argenteo",
         "nl": "Barokke basso continuo & heldere, zilverachtige aanslag",
-        "da": "Barok basso continuo & sprøt sølvagtig anslag",
+        "da": "Barok basso continuo & sprødt sølvagtig anslag",
         "no": "Barokk basso continuo & sprøtt sølvaktig anslag",
         "pl": "Barokowe basso continuo i srebrzysty atak",
         "tr": "Barok sürekli bas ve gümüşi, keskin atak",
@@ -385,6 +403,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Generalbas i barocken & klar, silvrig ansats",
         el: "Basso continuo του μπαρόκ και κοφτός ασημένιος ήχος",
         fi: "Barokin basso continuo ja napakka, hopeinen aluke",
+        pt: "Baixo contínuo barroco e ataque prateado e nítido",
         ja: "バロックの通奏低音と、くっきりした銀色の響き"
       }),
       earTip: text({
@@ -394,7 +413,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Pulsación metálica, plateada y ágil con cola corta y apenas variación de volumen: al instante suena barroco.",
         "it": "Pizzico rapido, metallico e argenteo con coda breve e volume quasi uniforme: inconfondibilmente barocco.",
         "nl": "Metaalachtig, zilverig, snel getokkel met een korte uitklank en nauwelijks volumeverschil — onmiskenbaar barok.",
-        "da": "Metallisk, sølvagtig, hurtigt knips med kort udklang og knapt nogle lydstyrkeforskel – umiskendelig barok.",
+        "da": "Lyt efter det lyse, korte anslag. På et cembalo knipses strengen, og anslagets styrke gør kun en lille forskel for lydstyrken.",
         "no": "Metallisk, sølvaktig, raskt knips med kort utklinging og knapt noen volumforskjell – umiskjennelig barokk.",
         "pl": "Metalicznie srebrzyste, szybkie szarpnięcie z krótkim wybrzmieniem i niemal stałą głośnością — natychmiast barokowe.",
         "tr": "Kısa sönümlü, neredeyse sabit ses şiddetinde hızlı, metalik ve gümüşi tel çekişi — anında Barok havası.",
@@ -404,6 +423,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Metalliskt, silvrigt och snabbt knäppt med kort utklingning och nästan inga styrkeskillnader. Omisskännligt barock.",
         el: "Μεταλλικό, ασημένιο, γρήγορο τσίμπημα που σβήνει σύντομα και σχεδόν δεν αλλάζει ένταση. Αλάνθαστο μπαρόκ.",
         fi: "Metallinen, hopeinen ja nopea näppäys, lyhyt sointi ja tuskin lainkaan voimakkuuseroja – erehtymättä barokkia.",
+        pt: "Metálico, prateado e rápido no toque, com decaimento curto e quase nenhuma variação de volume: inconfundivelmente barroco.",
         ja: "金属的な銀色の音で、すばやくはじかれ、短く消えます。強弱はほとんど変わりません。まぎれもないバロックの響きです。"
       }),
       desc: text({
@@ -413,7 +433,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "En lugar de un martillo, una diminuta púa (antes de pluma de cuervo, hoy de Delrin) <strong>pulsa</strong> la cuerda al bajar la tecla. La fuerza del dedo apenas cambia el volumen: los contrastes vienen de los registros (4', 8', acoplamiento) y de la densidad de la escritura. Muy rico en armónicos agudos.",
         "it": "Invece di un martelletto, un minuscolo plettro (un tempo di penna di corvo, oggi in Delrin) <strong>pizzica</strong> la corda quando abbassi il tasto. La forza del dito cambia pochissimo il volume: i contrasti nascono dai registri (4', 8', unione) e dalla densità della scrittura. Ricchissimo di armonici acuti.",
         "nl": "In plaats van hamers <strong>tokkelt</strong> een klein plectrum (vroeger een kraaienveer, nu Delrin) de snaar aan bij een toetsaanslag. Vingerkracht verandert het volume nauwelijks — contrast ontstaat door registers uit te trekken (4', 8', koppels) en akkoorden dunner of voller te spelen. Rijk aan heldere boventonen.",
-        "da": "I stedet for hammere <strong>knipser</strong> et lille plekter (traditionelt ravnefjer, nu Delrin) på strengen når tangenten trykkes ned. Fingerkraften ændrer knapt lydstyrken – kontraster skabes ved at træke registre (4', 8', koblinger) og gøre akkorderne tyndere eller tættere. Rigt på lyse overtoner.",
+        "da": "I stedet for hammere <strong>knipser</strong> et lille plekter (traditionelt ravnefjer, nu Delrin) på strengen når tangenten trykkes ned. Fingerkraften ændrer knapt lydstyrken – kontraster skabes ved at trække registre (4', 8', koblinger) og gøre akkorderne tyndere eller tættere. Rigt på lyse overtoner.",
         "no": "I stedet for hammere <strong>knipser</strong> et lite plekter (tradisjonelt ravnefjær, nå Delrin) på strengen når tangenten trykkes ned. Fingerkraften endrer knapt lydstyrken – kontraster skapes ved å trekke registre (4', 8', koplinger) og gjøre akkordene tynnere eller tettere. Rikt på lyse overtoner.",
         "pl": "Zamiast młoteczków malutkie piórko (dawniej krucze, dziś z delrynu) <strong>szarpie</strong> strunę podczas nacisku. Siła uderzenia niemal nie zmienia głośności — dynamikę buduje się rejestrami (4′, 8′, sprzęganiem manuałów) i gęstością faktury. Niezwykle bogaty w jasne alikwoty.",
         "tr": "Çekiç yerine minik bir mızrap (eskiden kuzgun tüyü, bugün Delrin) tuşa bastığında teli <strong>çeker</strong>. Parmak gücü ses şiddetini neredeyse hiç değiştirmez: zıtlıklar register'lardan (4', 8', birleştirme) ve yazım yoğunluğundan doğar. Tiz doğuşkanlarca çok zengindir.",
@@ -423,6 +443,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "I stället för en hammare <strong>knäpper</strong> ett litet plektrum (förr korpfjäder, i dag Delrin) på strängen när du trycker ner tangenten. Fingerkraften ändrar knappt styrkan. Kontraster skapas med register (4', 8', koppel) och tunnare eller tätare ackord. Rikt på ljusa, höga övertoner.",
         el: "Αντί για σφυράκι, μια μικροσκοπική πένα (παλιά από φτερό κορακιού, σήμερα από Delrin) <strong>τσιμπά</strong> τη χορδή όταν πατάς το πλήκτρο. Η δύναμη του δαχτύλου σχεδόν δεν αλλάζει την ένταση. Η αντίθεση έρχεται από τα ρεγκίστρα (4', 8', συζεύξεις) και από πιο λεπτές ή πιο γεμάτες συγχορδίες. Πλούσιο σε φωτεινούς αρμονικούς.",
         fi: "Vasaran sijaan pieni plektra (perinteisesti korpinsulasta, nykyisin Delrinistä) <strong>näppää</strong> kieltä, kun kosketinta painetaan. Sormen voima tuskin vaikuttaa voimakkuuteen – vaihtelu syntyy äänikerroista (4', 8', yhdistimet) ja sointujen ohentamisesta tai täyttämisestä. Runsaasti kirkkaita yläsäveliä.",
+        pt: "Em vez de martelos, um pequeno plectro (antigamente pena de corvo, hoje Delrin) <strong>belisca</strong> a corda quando a tecla desce. A força do dedo quase não muda o volume; o contraste vem dos registros (4', 8', acoplamento) e de acordes mais ou menos cheios. Muito rico em harmônicos agudos e claros.",
         ja: "ハンマーではなく、小さな爪（昔はカラスの羽の軸、今はデルリン）が、鍵盤を押すと弦を<strong>はじきます</strong>。指の力では、音量はほとんど変わりません。変化は、ストップ（4'、8'、カプラー）の切り替えや、和音の厚さで作ります。明るい高次倍音が豊かです。"
       }),
       demos: [
@@ -444,6 +465,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             sv: "Cembalons silverklang",
             el: "Ασημένιο τσίμπημα του τσέμπαλου",
             fi: "Cembalon hopeinen sointi",
+            pt: "Som prateado do cravo",
             ja: "チェンバロの銀色の音"
           }),
           style: "cembalo",
@@ -462,7 +484,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Órgano de tubos & armonio",
         "it": "Organo a canne & armonium",
         "nl": "Pijporgel & harmonium",
-        "da": "Pipeorgel & harmonium",
+        "da": "Pibeorgel & harmonium",
         "no": "Pipeorgel & harmonium",
         "pl": "Organy piszczałkowe i fisharmonia",
         "tr": "Borulu org & armonyum",
@@ -472,6 +494,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Piporgel & harmonium",
         el: "Εκκλησιαστικό όργανο και αρμόνιο",
         fi: "Urut ja harmoni",
+        pt: "Órgão de tubos e harmônio",
         ja: "パイプオルガンとハーモニウム"
       }),
       icon: variants({de: "inst-pipe-organ"}),
@@ -492,6 +515,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Aerofon (väderlådor & register)",
         el: "Αερόφωνο (αεροθάλαμος και ρεγκίστρα)",
         fi: "Aerofoni (ilmalaatikot ja äänikerrat)",
+        pt: "Aerofone (someiro e registros)",
         ja: "気鳴楽器（風箱とストップ）"
       }),
       tagClass: "tag-lilac",
@@ -512,6 +536,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Pedal ner till 32' (C₂ ≈ 16,4 Hz) upp till 1'-mixturer",
         el: "Πεντάλ από 32' (Ντο0 ≈ 16,4 Hz) ως μίξτουρες 1'",
         fi: "Jalkio alas 32':een (C₂ ≈ 16,4 Hz), mikstuurat 1':een asti",
+        pt: "Do pedal de 32' (C0 ≈ 16,4 Hz) às misturas de 1'",
         ja: "ペダルの32'（C0 ≈ 16.4 Hz）から1'のミクスチュアまで"
       }),
       rangeMidi: variants({de: [21, 108]}),
@@ -532,6 +557,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Labial- & lingualpipor i olika fottal",
         el: "Αυλοί με χείλος και με γλωσσίδα, μετρημένοι σε πόδια",
         fi: "Huuli- ja kielipillit jalkamitoittain",
+        pt: "Tubos labiais e palhetados por comprimento em pés",
         ja: "フィート数で分けるフルー管とリード管"
       }),
       role: text({
@@ -551,6 +577,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Monumental flerstämmighet med oändlig ton",
         el: "Μνημειακή πολυφωνία με ατέλειωτη διάρκεια",
         fi: "Mahtava moniäänisyys, joka soi loputtomasti",
+        pt: "Polifonia monumental com sustentação infinita",
         ja: "終わりのない持続音をもつ、壮大なポリフォニー"
       }),
       earTip: text({
@@ -570,6 +597,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Tonen klingar inte av efter ansatsen. Den fyller rummet med samma styrka tills du släpper tangenten.",
         el: "Η νότα δεν σβήνει μετά την αρχή. Γεμίζει τον χώρο με σταθερή δύναμη ώσπου να αφήσεις το πλήκτρο.",
         fi: "Sävel ei vaimene alukkeen jälkeen, vaan täyttää tilan tasaisella voimalla, kunnes nostat koskettimen.",
+        pt: "A nota não decai depois do ataque: enche o espaço com força constante até você soltar a tecla.",
         ja: "弾き始めたあとも、音は消えません。鍵盤を離すまで、同じ強さで空間を満たします。"
       }),
       desc: text({
@@ -579,7 +607,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Teclas y pedalero abren válvulas que envían aire a presión a cientos o miles de tubos de estaño y madera. Los <em>registros labiales</em> silban como inmensas flautas; los <em>registros de lengüeta</em> estallan como trompetas. ¡Cada nota se mantiene a plena intensidad mientras el dedo siga apoyado! El <strong>armonio</strong>, en cambio, suena con lengüetas libres de metal, parientes del acordeón y la armónica.",
         "it": "Tastiere e pedaliera aprono valvole che inviano aria in pressione a centinaia o migliaia di canne di stagno e legno. I <em>registri ad anima</em> cantano come immensi flauti; i <em>registri ad ancia</em> squillano come trombe. Ogni nota resta a piena intensità finché il dito rimane abbassato! L’<strong>armonium</strong> invece suona con ance libere di metallo, parenti di quelle di fisarmonica e armonica a bocca.",
         "nl": "Door toetsen en pedalen in te drukken openen kleppen die lucht onder druk naar honderden of duizenden metalen en houten pijpen sturen. <em>Labiaalpijpen</em> fluiten als reusachtige blokfluiten; <em>tongwerkpijpen</em> knorren als klarinetten of trompetten. Een noot klinkt op constant vol volume door tot het moment dat je je vinger optilt! Het <strong>harmonium</strong> klinkt daarentegen door vrij doorslaande metalen tongen — familie van de accordeon en mondharmonica.",
-        "da": "Når tangenter og pedaler trykkes ned, åbnes ventiler som slipper trykluft ind i hundredvis eller tusindvis af metall- og træpiber. <em>Labialpiber</em> fløjter som digre blokfløjter; <em>orgelpiber</em> knurrer som klarinetter eller trompeter. En tone holder jævn fuld styrke helt til fingeren løftes! <strong>Harmoniet</strong> klinger derimod gennem fritsvingende metalltunger – en slægtning af harmonika og mundharmonika.",
+        "da": "Når organisten trykker på en tangent eller pedal, strømmer der luft ind i en eller flere piber. I <em>labialpiber</em> rammer luften en kant som i en blokfløjte. I <em>tungepiber</em> sætter den en metaltunge i svingninger. Lyt til en lang orgeltone. Den holder styrken, indtil tangenten slippes. I <strong>harmoniet</strong> skabes lyden af frit svingende metaltunger.",
         "no": "Når tangenter og pedaler trykkes ned, åpnes ventiler som slipper trykkluft inn i hundrevis eller tusenvis av metall- og trepiper. <em>Labialpiper</em> fløyter som digre blokkfløyter; <em>rørpiper</em> knurrer som klarinetter eller trompeter. En tone holder jevn full styrke helt til fingeren løftes! <strong>Harmoniet</strong> klinger derimot gjennom frittsvingende metalltunger – en slektning av trekkspill og munnspill.",
         "pl": "Klawisze manuałów i klawiatury nożnej otwierają wentyle, kierując sprężone powietrze do setek lub tysięcy piszczałek. <em>Piszczałki wargowe</em> brzmią jak flety, a <em>języczkowe</em> jak trąbki czy oboje. Dźwięk trwa z pełną mocą tak długo, jak długo trzymasz klawisz! <strong>Fisharmonia</strong> brzmi natomiast dzięki przelotowym metalowym stroikom – jak akordeon i harmonijka ustna.",
         "tr": "El klavyeleri ve ayak pedalları, basınçlı havayı yüzlerce veya binlerce kalay ve ahşap boruya gönderen valfleri açar. <em>Dudaklı register'lar</em> dev flütler gibi, <em>dilli register'lar</em> trompetler gibi tınlar. Parmak basılı kaldığı sürece her nota tam güçle sürer! <strong>Armonyum</strong> ise akordeon ve mızıkadaki gibi serbest titreşen metal dillerle ses verir.",
@@ -589,6 +617,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Organisten styr med händer (manualer) och fötter (pedal) ventiler under hundratals till tusentals pipor av metall och trä. <em>Labialpipor</em> fungerar som blockflöjter, <em>lingualpipor</em> (rörverk) surrar som klarinetter och trumpeter. En ton hålls i full styrka precis tills du lyfter fingret! <strong>Harmoniet</strong> bildar däremot tonen med fritt svängande metalltungor och är släkt med dragspel och munspel.",
         el: "Τα πλήκτρα και τα πεντάλ ανοίγουν βαλβίδες και στέλνουν αέρα με πίεση σε εκατοντάδες ή χιλιάδες μεταλλικούς και ξύλινους αυλούς. Οι <em>αυλοί με χείλος</em> σφυρίζουν σαν γιγάντιες φλογέρες, οι <em>αυλοί με γλωσσίδα</em> βουίζουν σαν κλαρινέτα ή τρομπέτες. Η νότα κρατά με σταθερή ένταση ώσπου να σηκωθεί το δάχτυλο! Το <strong>αρμόνιο</strong>, αντίθετα, ηχεί με ελεύθερες μεταλλικές γλωσσίδες, συγγενικό με το ακορντεόν και τη φυσαρμόνικα.",
         fi: "Koskettimet ja jalkio avaavat venttiilejä, joista paineilma virtaa satoihin tai tuhansiin metalli- ja puupilleihin. <em>Huulipillit</em> viheltävät kuin jättiläisnokkahuilut; <em>kielipillit</em> särisevät kuin klarinetit tai trumpetit. Sävel soi tasaisella täydellä voimalla siihen hetkeen asti, kun sormesi nousee! <strong>Harmoni</strong> taas soi vapaasti värähtelevillä metallikielillä – se on harmonikan ja huuliharpun sukulainen.",
+        pt: "Teclas e pedais abrem válvulas que levam ar sob pressão a centenas ou milhares de tubos de metal e madeira. Os <em>tubos labiais</em> assobiam como flautas doces gigantes; os <em>palhetados</em> rosnam como clarinetes ou trompetes. A nota fica com o mesmo volume até o instante em que o dedo se levanta! Já o <strong>harmônio</strong> soa com palhetas livres de metal e é parente do acordeão e da gaita.",
         ja: "鍵盤やペダルを押すと弁が開き、何百、何千もの金属や木のパイプに風が送られます。<em>フルー管</em>は大きなリコーダーのように、<em>リード管</em>はクラリネットやトランペットのように鳴ります。音は、指を離す瞬間まで同じ強さで続きます。一方<strong>ハーモニウム</strong>は、金属のフリーリードで鳴る、アコーディオンやハーモニカの仲間です。"
       }),
       demos: [
@@ -600,7 +629,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             "es": "Órgano de tubos (lleno)",
             "it": "Organo a canne (ripieno)",
             "nl": "Pijporgel (volle registratie)",
-            "da": "Pipeorgel (fuld registrering)",
+            "da": "Pibeorgel (fuld registrering)",
             "no": "Pipeorgel (full registrering)",
             "pl": "Organy piszczałkowe (pełna registracja)",
             "tr": "Borulu org (dolgun plenum)",
@@ -610,6 +639,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             sv: "Piporgel (full klang)",
             el: "Εκκλησιαστικό όργανο (πλήρης ήχος)",
             fi: "Urut (täysi rekisteröinti)",
+            pt: "Órgão de tubos (som pleno)",
             ja: "パイプオルガン（フルオルガン）"
           }),
           style: "organ",
@@ -627,7 +657,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Fender Rhodes & piano de escenario",
         "it": "Fender Rhodes & stage piano",
         "nl": "Fender Rhodes & stagepiano",
-        "da": "Fender Rhoveds & stagepiano",
+        "da": "Fender Rhodes & stagepiano",
         "no": "Fender Rhodes & stagepiano",
         "pl": "Fender Rhodes i stage piano",
         "tr": "Fender Rhodes & sahne piyanosu (stage piano)",
@@ -637,6 +667,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Fender Rhodes & stagepiano",
         el: "Fender Rhodes και stage piano",
         fi: "Fender Rhodes ja stagepiano",
+        pt: "Fender Rhodes e stage piano",
         ja: "フェンダー・ローズとステージピアノ"
       }),
       icon: variants({de: "inst-epiano"}),
@@ -647,7 +678,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Varillas metálicas electromecánicas",
         "it": "Astine metalliche elettromeccaniche",
         "nl": "Elektromechanische metalen klankstaven (tines)",
-        "da": "Elektromekaniske metallstaver",
+        "da": "Elklaver med metalstave",
         "no": "Elektromekaniske metallstaver",
         "pl": "Elektromechaniczne kamertony",
         "tr": "Elektromekanik metal çubuklar",
@@ -657,6 +688,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Elektromekaniska klangstavar",
         el: "Ηλεκτρομηχανικά μεταλλικά ελάσματα",
         fi: "Sähkömekaaniset metallikielekkeet",
+        pt: "Lâminas metálicas eletromecânicas",
         ja: "電気機械式の金属棒（タイン）"
       }),
       tagClass: "tag-peach",
@@ -677,6 +709,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "73 till 88 tangenter (E₁ – e⁴)",
         el: "73 έως 88 πλήκτρα (Μι1 – Μι7)",
         fi: "73–88 kosketinta (E₁ – e⁴)",
+        pt: "73 a 88 teclas (E1 – E7)",
         ja: "73〜88鍵（E1〜E7）"
       }),
       rangeMidi: variants({de: [28, 100]}),
@@ -687,7 +720,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Varillas metálicas (tines) sobre pastillas magnéticas",
         "it": "Astine metalliche (tines) sopra pickup magnetici",
         "nl": "Metalen tines boven magnetische elementen",
-        "da": "Metallstaver over magnetiske mikrofoner",
+        "da": "Metalstave og magnetiske pickupper",
         "no": "Metallstaver over magnetiske mikrofoner",
         "pl": "Metalowe pręciki (tines) nad przetwornikami",
         "tr": "Manyetik alıcılar üzerinde metal çubuklar (tines)",
@@ -697,6 +730,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Metallstavar (tines) över pickuper",
         el: "Μεταλλικά ελάσματα πάνω από μαγνήτες",
         fi: "Metallikielekkeet mikrofonien yllä",
+        pt: "Lâminas de metal (tines) sobre captadores",
         ja: "磁気ピックアップの上の金属棒"
       }),
       role: text({
@@ -716,6 +750,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Jazz, neosoul, popballader & lo-fi",
         el: "Τζαζ, neo-soul, ποπ μπαλάντες και lo-fi",
         fi: "Jazz, neosoul, popballadit ja lo-fi",
+        pt: "Jazz, neo soul, baladas pop e lo-fi",
         ja: "ジャズ、ネオソウル、ポップスのバラード、ローファイ"
       }),
       earTip: text({
@@ -735,6 +770,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Klockliknande, varm ansats (som ett sprött klockspel av metall) över en mjuk grundton, ofta med ett mjukt tremolo.",
         el: "Καμπανιστή, ζεστή αρχή (σαν λεπτό μεταλλικό καμπανάκι) πάνω από απαλή βάση, συχνά με ήπιο tremolo.",
         fi: "Kellomainen, lämmin aluke (kuin hento metallinen kello) pehmeän perusäänen yllä, usein kevyessä tremolossa.",
+        pt: "Ataque quente, como um sininho delicado de metal, sobre uma fundamental macia, muitas vezes com tremolo suave.",
         ja: "やわらかい基音の上に、小さな鐘のような温かい音が重なり、ゆるやかなトレモロで揺れることもよくあります。"
       }),
       desc: text({
@@ -744,7 +780,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "El legendario <strong>Fender Rhodes</strong> golpea auténticas varillas metálicas (<em>tines</em>) con martillos de fieltro o goma frente a pastillas electromagnéticas como las de una guitarra eléctrica. Tocado suave suena cristalino y aterciopelado; golpeado fuerte saca su característico mordiente cálido («bark»). Los pianos de escenario modernos recrean Rhodes, Wurlitzer y pianos de cola.",
         "it": "Il leggendario <strong>Fender Rhodes</strong> percuote vere astine metalliche (<em>tines</em>) con martelletti in feltro e gomma, captate elettromagneticamente come in una chitarra elettrica. Suonato piano è cristallino e vellutato; colpito con forza sprigiona il tipico «bark» caldo e graffiante. Gli stage piano moderni riuniscono Rhodes, Wurlitzer e coda in un formato da palco.",
         "nl": "De legendarische <strong>Fender Rhodes</strong> slaat echte metalen klankstaven (tines) aan met vilt- of rubberhamers vlak boven magnetische gitaarelementen. Zacht gespeeld klinkt hij kristalhelder en fluweelzacht; harder aangeslagen komt die klassieke warme “bark” tevoorschijn. Moderne stagepiano's bootsen Rhodes, Wurlitzer en concertvleugels draagbaar na.",
-        "da": "Den legendariske <strong>Fender Rhoveds</strong> slår an ægte metallstaver med filt-/gummihammere lige over magnetiske guitarlignende pickupper. Spillet svagt gløder den krystalblødt; slået hårdere åbner den det klassiske varme »gøen«. Moderne stagepianoer genskaper Rhoveds, Wurlitzer og koncertflygler i bærbart format.",
+        "da": "I et <strong>Fender Rhodes</strong> slår små hamre på metalstave. Magnetiske pickupper opfanger svingningerne. Lyt til forskellen mellem et let og et kraftigt anslag. Den bløde, klokkeagtige tone får en tydeligere kant, når du spiller kraftigere.",
         "no": "Den legendariske <strong>Fender Rhodes</strong> slår an ekte metallstaver med filt-/gummihammere rett over magnetiske gitarlignende pickuper. Spilt svakt gløder den krystallmykt; slått hardere åpner den det klassiske varme «bjeffet». Moderne stagepianoer gjenskaper Rhodes, Wurlitzer og konsertflygler i bærbart format.",
         "pl": "Legendarny <strong>Fender Rhodes</strong> uderza filcowo-gumowymi młoteczkami w metalowe kamertony (<em>tines</em>), zbierane elektromagnetycznie jak w gitarze elektrycznej. Grany cicho jest krystaliczny i aksamitny; mocniejszy atak wywołuje słynny ciepły „bark”. Nowoczesne stage piana odwzorowują Rhodesa, Wurlitzera i fortepian na scenie.",
         "tr": "Efsanevi <strong>Fender Rhodes</strong>, elektro gitardaki gibi manyetik alıcılarla toplanan gerçek metal çubuklara (<em>tines</em>) keçe/kauçuk çekiçlerle vurur. Yumuşak çalındığında kristal ve kadifemsi, sert basıldığında ise sıcak «bark» ısırığını verir. Modern sahne piyanoları Rhodes, Wurlitzer ve kuyruklu piyanoyu sahneye taşır.",
@@ -754,6 +790,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Legendariska <strong>Fender Rhodes</strong> slår med filt- eller gummihammare på riktiga metallstavar (<em>tines</em>), och ljudet fångas elektromagnetiskt som på en elgitarr. Svagt spelat låter det kristallklart och sammetslent, hårt anslaget kommer det typiska varma bettet, ”bark”. Moderna stagepianon återger Rhodes, Wurlitzer och konsertflygel i ett format som går att ta med till scenen.",
         el: "Στο θρυλικό <strong>Fender Rhodes</strong> σφυράκια με τσόχα ή λάστιχο χτυπούν αληθινά μεταλλικά ελάσματα πάνω από μαγνήτες, όπως στην ηλεκτρική κιθάρα. Σιγά λάμπει κρυστάλλινο και βελούδινο, πιο δυνατά βγάζει το κλασικό ζεστό «γάβγισμα» (bark). Τα σύγχρονα stage piano αναπαράγουν Rhodes, Wurlitzer και πιάνο με ουρά σε φορητή μορφή.",
         fi: "Legendaarisessa <strong>Fender Rhodesissa</strong> huopa- tai kumivasarat lyövät oikeita metallikielekkeitä aivan kitaramaisten magneettimikrofonien edessä. Hiljaa soitettuna se hohtaa kristallinpehmeänä; kovempaa soitettuna siitä irtoaa klassinen lämmin ”haukahdus”. Nykyiset stagepianot jäljittelevät Rhodesia, Wurlitzeria ja flyygeliä kannettavassa muodossa.",
+        pt: "O lendário <strong>Fender Rhodes</strong> bate com martelos de borracha em lâminas de metal de verdade, bem em frente a captadores magnéticos como os da guitarra. Tocado de leve, soa cristalino e aveludado; com força, surge o famoso “bark” quente. Stage pianos modernos trazem Rhodes, Wurlitzer e pianos de cauda em formato portátil.",
         ja: "伝説の<strong>フェンダー・ローズ</strong>は、フェルトやゴムのハンマーが、ギターのような磁気ピックアップの前で、本物の金属棒を打ちます。やさしく弾くと、澄んでビロードのように輝き、強く弾くと、あの温かく歪んだ音になります。今のステージピアノは、ローズ、ウーリッツァー、グランドピアノの音を、持ち運べる形で再現します。"
       }),
       demos: [
@@ -765,7 +802,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             "es": "Fender Rhodes (voicing neo-soul)",
             "it": "Fender Rhodes (voicing neo-soul)",
             "nl": "Fender Rhodes (neo-soul-voicing)",
-            "da": "Fender Rhoveds (neo-soul-voicing)",
+            "da": "Fender Rhodes (neo-soul-voicing)",
             "no": "Fender Rhodes (neo-soul-voicing)",
             "pl": "Fender Rhodes (akord neo-soul)",
             "tr": "Fender Rhodes (neo-soul akoru)",
@@ -775,6 +812,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             sv: "Fender Rhodes (neosoulvoicing)",
             el: "Fender Rhodes (voicing neo-soul)",
             fi: "Fender Rhodes (neosoul-hajotus)",
+            pt: "Fender Rhodes (voicing de neo soul)",
             ja: "フェンダー・ローズ（ネオソウルのヴォイシング）"
           }),
           style: "rhodes",
@@ -803,6 +841,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Hammond B3 & Clavinet",
         el: "Hammond B3 και Clavinet",
         fi: "Hammond B3 ja Clavinet",
+        pt: "Hammond B3 e Clavinet",
         ja: "ハモンドB3とクラビネット"
       }),
       icon: variants({de: "inst-hammond"}),
@@ -823,6 +862,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Tonhjul, dragreglar & funkkult",
         el: "Τροχοί ήχου, drawbars και θρύλοι της funk",
         fi: "Äänipyörät, vetotangot ja funkin ikonit",
+        pt: "Rodas fônicas, drawbars e ícones do funk",
         ja: "トーンホイール、ドローバー、ファンクの名器"
       }),
       tagClass: "tag-sage",
@@ -843,6 +883,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "2 manualer + baspedal (C – c⁴)",
         el: "2 κλαβιέ + πεντάλ μπάσου (Ντο2 – Ντο7)",
         fi: "2 sormiota + bassojalkio (C – c⁴)",
+        pt: "2 manuais + pedaleira (C2 – C7)",
         ja: "2段の鍵盤＋ペダル鍵盤（C2〜C7）"
       }),
       rangeMidi: variants({de: [36, 96]}),
@@ -863,6 +904,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "9 dragreglar + roterande Leslie-högtalare",
         el: "9 drawbars + περιστρεφόμενο ηχείο Leslie",
         fi: "9 vetotankoa + pyörivä Leslie-kaiutin",
+        pt: "9 drawbars + caixa Leslie giratória",
         ja: "ドローバー9本＋回転式のレスリースピーカー"
       }),
       role: text({
@@ -882,6 +924,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Gospel, soul, jazztrio, funk & klassisk rock",
         el: "Γκόσπελ, soul, τρίο της τζαζ, funk και κλασικό ροκ",
         fi: "Gospel, soul, jazztrio, funk ja klassinen rock",
+        pt: "Gospel, soul, trio de jazz, funk e rock clássico",
         ja: "ゴスペル、ソウル、ジャズトリオ、ファンク、クラシックロック"
       }),
       earTip: text({
@@ -891,7 +934,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Breve clic percusivo al pulsar la tecla, armónicos cremosos de órgano y destello giratorio del altavoz Leslie.",
         "it": "Breve clic percussivo all’attacco del tasto, armonici d’organo cremosi e scintillio rotante del Leslie.",
         "nl": "Korte, percussieve toetsklik bij elke aanslag, romige orgelboventonen en wervelende Leslie-glans.",
-        "da": "Sprøt perkussivt tangentklik ved anslag, cremet orgelklang og hvirvlende Leslie-glød.",
+        "da": "Sprødt perkussivt tangentklik ved anslag, cremet orgelklang og hvirvlende Leslie-glød.",
         "no": "Sprøtt perkussivt tangentklikk ved anslag, kremet orgelklang og virvlende Leslie-glød.",
         "pl": "Krótki perkusyjny klik klawisza przy starcie, kremowe alikwoty organowe i wirujący blask głośnika Leslie.",
         "tr": "Tuşa basarken duyulan kısa vurmalı tık sesi, kremsi org doğuşkanları ve dönen Leslie parıltısı.",
@@ -901,6 +944,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Tydligt perkussivt klick i ansatsen, krämiga orgelövertoner och virvlande Leslie-skimmer.",
         el: "Κοφτό, κρουστό κλικ στην αρχή, κρεμώδεις αρμονικοί και η στροβιλιζόμενη λάμψη του Leslie.",
         fi: "Terävä, iskevä kosketinnaksahdus alussa, kermaiset urkujen yläsävelet ja Leslie-kaiuttimen pyörivä hohde.",
+        pt: "Clique percussivo no ataque, harmônicos cremosos de órgão e o cintilar giratório da caixa Leslie.",
         ja: "鳴り始めの、打楽器のようなキークリック。クリームのようなオルガンの倍音と、渦を巻くレスリースピーカーの揺らぎ。"
       }),
       desc: text({
@@ -920,6 +964,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "<strong>Hammond B3</strong> blandar med 9 <em>dragreglar (drawbars)</em> sinustoner som skapas elektromagnetiskt av roterande tonhjul (i orgelns fottal!) och skickar dem genom en roterande <em>Leslie-högtalare</em>. Elektromekaniska <strong>Clavinet</strong> slår riktiga strängar mot ett metallstäd med gummistämplar. Det är Stevie Wonders smattrande funkklassiker.",
         el: "Το <strong>Hammond B3</strong> ανακατεύει με 9 <em>drawbars</em> (μετρημένα σε πόδια, όπως στο εκκλησιαστικό όργανο!) ημίτονα που γεννιούνται ηλεκτρομαγνητικά από περιστρεφόμενους τροχούς και τα στέλνει σε ένα περιστρεφόμενο <em>ηχείο Leslie</em>. Το ηλεκτρομηχανικό <strong>Clavinet</strong> χτυπά αληθινές χορδές με λαστιχένια μαξιλαράκια: το αλάνθαστο όπλο του Stevie Wonder στη funk.",
         fi: "<strong>Hammond B3</strong> sekoittaa pyörivien äänipyörien sähkömagneettisesti tuottamia siniääniä 9 <em>vetotangolla</em> (urkujen jalkamitoin!) ja lähettää ne pyörivään <em>Leslie-kaiuttimeen</em>. Sähkömekaaninen <strong>Clavinet</strong> lyö oikeita kieliä kumityynyillä – Stevie Wonderin erehtymätön funk-ase.",
+        pt: "O <strong>Hammond B3</strong> mistura ondas senoidais, geradas eletromagneticamente por rodas fônicas giratórias, com 9 <em>drawbars</em> (em pés, como no órgão!) e as envia por um <em>alto-falante Leslie</em> giratório. O <strong>Clavinet</strong> eletromecânico percute cordas de verdade com pontas de borracha: a arma funk inconfundível de Stevie Wonder.",
         ja: "<strong>ハモンドB3</strong>は、回転するトーンホイールが電磁気で生み出すサイン波を、9本の<em>ドローバー</em>（オルガンのフィート数と同じ！）で混ぜ、回転する<em>レスリースピーカー</em>から鳴らします。電気機械式の<strong>クラビネット</strong>は、ゴムのパッドで本物の弦を打ちます。スティーヴィー・ワンダーのファンクでおなじみの音です。"
       }),
       demos: [
@@ -941,6 +986,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             sv: "Hammondorgel (jazzvoicing)",
             el: "Drawbars του Hammond (voicing της τζαζ)",
             fi: "Hammondin vetotangot (jazzhajotus)",
+            pt: "Drawbars do Hammond (voicing de jazz)",
             ja: "ハモンドのドローバー（ジャズのヴォイシング）"
           }),
           style: "hammond",
@@ -968,6 +1014,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Dragspel & bandoneon",
         el: "Ακορντεόν και μπαντονεόν",
         fi: "Harmonikka ja bandoneon",
+        pt: "Acordeão e bandoneón",
         ja: "アコーディオンとバンドネオン"
       }),
       icon: variants({de: "inst-accordion"}),
@@ -988,6 +1035,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Fria tungor + bälg",
         el: "Ελεύθερες γλωσσίδες + φυσούνα",
         fi: "Vapaat kielet + palje",
+        pt: "Palhetas livres + fole",
         ja: "フリーリード＋ふいご"
       }),
       tagClass: "tag-lilac",
@@ -1008,6 +1056,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "f – a³ (diskant; basarna klingar lägre)",
         el: "Φα3 – Λα6 (πλήκτρα της μελωδίας, τα μπάσα πιο χαμηλά)",
         fi: "f – a³ (diskanttikoskettimisto; bassot soivat matalammalta)",
+        pt: "F3 – A6 (teclado da mão direita; baixos soam mais graves)",
         ja: "F3〜A6（右手側。左手の低音はさらに低い）"
       }),
       rangeMidi: variants({de: [53, 93]}),
@@ -1028,6 +1077,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Körer av tungor (ofta med svävning/musette)",
         el: "Σειρές από γλωσσίδες (συχνά ελαφρά ξεκούρδιστες, για ήχο musette)",
         fi: "Vapaakieliset äänikerrat (musettessa usein hieman eri vireessä)",
+        pt: "Fileiras de palhetas (muitas vezes desafinadas de leve para o brilho musette)",
         ja: "フリーリードの列（少しずらして調律し、ミュゼットの揺らぎを出すことも多い）"
       }),
       role: text({
@@ -1047,6 +1097,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Tango, chanson, världsmusik, folk & nutida konstmusik",
         el: "Τάνγκο, γαλλικό τραγούδι, μουσικές του κόσμου, φολκ και σύγχρονη κλασική",
         fi: "Tango, chanson, maailmanmusiikki, kansanmusiikki ja nykymusiikki",
+        pt: "Forró, tango, chanson, músicas do mundo e música contemporânea",
         ja: "タンゴ、シャンソン、ワールドミュージック、民俗音楽、現代音楽"
       }),
       earTip: text({
@@ -1056,7 +1107,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Timbre cálido y respirante del fuelle con un fino batimiento (trémolo) entre lengüetas ligeramente desafinadas.",
         "it": "Suono caldo e respirante del mantice con un leggero battimento (tremolo) tra ance lievemente scordate.",
         "nl": "Warme, ademende balgklank met een subtiele zweving (tremolo) tussen licht ontstemde tongenkoren.",
-        "da": "Varm, pustende belgklang med sart svævning (tremolo) mellem let forskellig stemte tungerækker.",
+        "da": "Lyt til den varme klang. Når to rækker af tunger er stemt en anelse forskelligt, hører du en let pulseren i tonen.",
         "no": "Varm, pustende belgklang med sart svevning (tremolo) mellom lett forskjellig stemte tungerekker.",
         "pl": "Ciepły, oddychający dźwięk miecha z drobnym falowaniem (tremolem) lekko rozstrojonych chórów stroików.",
         "tr": "Hafifçe farklı akortlu dillerin tatlı dalgalanmasıyla (tremolo) sıcak, nefes alan bir körük tınısı.",
@@ -1066,6 +1117,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "Varm, andande bälgton med ett fint svävande skimmer (tremolo) mellan lätt förstämda tungkörer.",
         el: "Ζεστός ήχος που ανασαίνει με τη φυσούνα, με λεπτό λαμπερό διακρότημα (tremolo) ανάμεσα σε ελαφρά ξεκούρδιστες σειρές γλωσσίδων.",
         fi: "Lämmin, hengittävä palkeen ääni, jossa hieman eri vireessä olevat äänikerrat luovat herkän huojunnan (tremolon).",
+        pt: "Som quente, que respira com o fole, com um batimento delicado (tremolo) entre palhetas levemente desafinadas entre si.",
         ja: "温かく呼吸するような蛇腹の音。少しずつ高さの違うリードの間に、繊細なうなり（トレモロ）が生まれます。"
       }),
       desc: text({
@@ -1075,7 +1127,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "es": "Al abrir y cerrar el <em>fuelle</em>, el aire hace vibrar decenas de finas lengüetas metálicas. Igual que con las cuerdas frotadas, el intérprete puede hacer crecer una nota mantenida (¡crescendo sobre un sonido sostenido!). El <em>bandoneón</em>, inventado en Alemania, encarna la voz nostálgica del tango.",
         "it": "Aprendo e chiudendo il <em>mantice</em> l’aria fa vibrare decine di sottili ance metalliche. Come sugli archi, si può gonfiare il volume durante una nota tenuta (crescendo su un solo suono!). Il <em>bandoneon</em>, nato in Germania, incarna l’anima malinconica del tango.",
         "nl": "Door aan de <em>balg</em> te trekken en te duwen stroomt er lucht langs tientallen kleine metalen doorslaande tongen. Net als bij strijkers kan de speler een toon laten aanzwellen terwijl deze wordt aangehouden (crescendo op een aangehouden noot!). De in Duitsland uitgevonden <em>bandoneon</em> draagt het weemoedige geluid van de tango.",
-        "da": "At træk og skubbe <em>bælgen</em> sender luft forbi dusinvis af små metalltunger. Præcis som på strygeinstrumenter kan udøveren la en tone svulme mens den holdes (crescendo på liggende tone!). <em>Bandoneonet</em>, opfundet i Tyskland, bærer tangoens gribende stemme.",
+        "da": "Når du trækker eller skubber <em>bælgen</em>, strømmer der luft forbi små metaltunger. Prøv at lytte til en lang tone. Den kan vokse i styrke, mens den klinger. <em>Bandoneonet</em> har en særlig plads i argentinsk tango.",
         "no": "Å dra og skyve <em>belgen</em> sender luft forbi dusinvis av små metalltunger. Akkurat som på strykeinstrumenter kan utøveren la en tone svulme mens den holdes (crescendo på liggende tone!). <em>Bandoneonet</em>, oppfunnet i Tyskland, bærer tangoens gripende stemme.",
         "pl": "Rozciąganie i ściskanie <em>miecha</em> kieruje powietrze przez dziesiątki metalowych stroików. Podobnie jak na smyczkach, grający może wzmacniać dźwięk w trakcie jego trwania (crescendo na jednej nucie!). Wynaleziony w Niemczech <em>bandoneon</em> niesie tęskną duszę tanga.",
         "tr": "<em>Körüğü</em> açıp kapatmak havayı onlarca ince metal dilden geçirir. Yaylılar gibi, tutulan tek bir nota üzerinde sesi büyütmek (crescendo) mümkündür! Almanya'da icat edilen <em>bandoneon</em>, tangonun hasret dolu ruhunu taşır.",
@@ -1085,6 +1137,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         sv: "När du drar och trycker på <em>bälgen</em> strömmar luft förbi dussintals små metalltungor. Precis som på stråkinstrument kan du ändra styrkan medan tonen klingar (crescendo på en liggande ton!). <em>Bandoneon</em>, uppfunnet i Tyskland, är tangons gripande röst.",
         el: "Το άνοιγμα και το κλείσιμο της <em>φυσούνας</em> περνά αέρα από δεκάδες μικρές μεταλλικές γλωσσίδες. Όπως στα έγχορδα με δοξάρι, μια νότα μπορεί να δυναμώσει ενώ κρατιέται (crescendo πάνω στην ίδια νότα!). Το <em>μπαντονεόν</em>, που εφευρέθηκε στη Γερμανία, είναι η συγκινητική φωνή του τάνγκο.",
         fi: "Kun <em>paljetta</em> vedetään ja työnnetään, ilma virtaa kymmenien pienten vapaasti värähtelevien metallikielten ohi. Kuten jousisoittaja, myös harmonikansoittaja voi voimistaa säveltä sen soidessa (crescendo pidetyllä sävelellä!). Saksassa keksitty <em>bandoneon</em> on tangon koskettava ääni.",
+        pt: "Abrir e fechar o <em>fole</em> empurra ar por dezenas de pequenas palhetas livres de metal. Como nas cordas com arco, dá para fazer a nota crescer enquanto ela soa (crescendo em uma nota sustentada!). No Brasil, o acordeão se chama também sanfona ou gaita. O <em>bandoneón</em>, inventado na Alemanha, é a voz comovente do tango.",
         ja: "<em>蛇腹</em>を引いたり押したりすると、何十枚もの小さな金属のフリーリードに空気が流れます。弓で弾く弦楽器のように、音を伸ばしたまま大きくすることもできます（持続音のクレッシェンド！）。ドイツで生まれた<em>バンドネオン</em>は、タンゴの切ない声を担っています。"
       }),
       demos: [
@@ -1106,6 +1159,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
             sv: "Dragspel (musettemelodi)",
             el: "Ακορντεόν (μελωδία musette)",
             fi: "Harmonikka (musettemelodia)",
+            pt: "Acordeão (melodia musette)",
             ja: "アコーディオン（ミュゼットの旋律）"
           }),
           style: "accordion",
@@ -1135,6 +1189,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
       sv: "Samma tangent, fyra fysiska världar i direkt jämförelse",
       el: "Ένα πλήκτρο, τέσσερις φυσικοί κόσμοι σε άμεση σύγκριση",
       fi: "Yksi kosketin, neljä fysikaalista maailmaa vertailussa",
+      pt: "Uma tecla, quatro mundos físicos em comparação direta",
       ja: "1つの鍵盤、4つの物理の世界を聴き比べる"
     }),
     facts: [
@@ -1156,6 +1211,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "Envelopen gör skillnaden",
           el: "Η περιβάλλουσα κάνει τη διαφορά",
           fi: "Verhokäyrä ratkaisee",
+          pt: "O envelope faz toda a diferença",
           ja: "決め手はエンベロープ（音の時間変化）"
         }),
         text: text({
@@ -1165,7 +1221,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           "es": "Escucha el mismo acorde de Do mayor en los cuatro instrumentos de abajo: el <em>piano</em> golpea y decae despacio, el <em>clave</em> pulsa brillante y corto, el <em>órgano</em> sostiene sin fin y el <em>Rhodes</em> canta suave como una campana.",
           "it": "Ascolta lo stesso accordo di Do maggiore sui quattro strumenti qui sotto: il <em>pianoforte</em> percuote e sfuma dolcemente, il <em>clavicembalo</em> pizzica brillante e breve, l’<em>organo</em> tiene senza fine, il <em>Rhodes</em> canta morbido e campanellato.",
           "nl": "Beluister precies hetzelfde C-majeurakkoord op alle vier de instrumenten hieronder: <em>piano</em> slaat aan en klinkt langzaam uit, <em>klavecimbel</em> tokkelt helder en kort, <em>orgel</em> houdt eindeloos aan en <em>Rhodes</em> klinkt klokachtig zacht.",
-          "da": "Hør præcis den samme C-durakkorden på alle fire instrumenterne under: <em>piano</em> slår an og klinger langsomt ud, <em>cembalo</em> knipser lyst og kort, <em>orgel</em> holder uendelig, og <em>Rhoveds</em> klinger klokkeagtig blødt.",
+          "da": "Hør præcis den samme C-durakkord på alle fire instrumenter under: <em>klaver</em> slår an og klinger langsomt ud, <em>cembalo</em> knipser lyst og kort, <em>orgel</em> holder uendelig, og <em>Rhodes</em> klinger klokkeagtig blødt.",
           "no": "Hør nøyaktig den samme C-durakkorden på alle fire instrumentene under: <em>piano</em> slår an og klinger sakte ut, <em>cembalo</em> knipser lyst og kort, <em>orgel</em> holder uendelig, og <em>Rhodes</em> klinger klokkeaktig mykt.",
           "pl": "Posłuchaj tego samego akordu C-dur na czterech instrumentach poniżej: <em>fortepian</em> uderza i powoli gaśnie, <em>klawesyn</em> szarpie jasno i krótko, <em>organy</em> trzymają bez końca, a <em>Rhodes</em> śpiewa miękko i dzwoneczkowo.",
           "tr": "Aşağıdaki dört çalgıda aynı Do majör akorunu dinle: <em>piyano</em> vurup yavaşça söner, <em>klavsen</em> parlak ve kısa çeker, <em>org</em> sonsuza dek gür tutar, <em>Rhodes</em> ise çansı ve yumuşak şarkı söyler.",
@@ -1175,6 +1231,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "Hör här exakt samma C-durackord på alla fyra instrumenten: <em>pianot</em> slås an och klingar sakta av, <em>cembalon</em> knäpps ljust och kort, <em>orgeln</em> håller tonen i all oändlighet och <em>Rhodes</em> klingar klockmjukt.",
           el: "Άκου από κάτω ακριβώς την ίδια συγχορδία C και στα τέσσερα όργανα: το <em>πιάνο</em> χτυπά και σβήνει αργά, το <em>τσέμπαλο</em> τσιμπά φωτεινά και κοφτά, το <em>εκκλησιαστικό όργανο</em> κρατά ατέλειωτα και το <em>Rhodes</em> ηχεί απαλά σαν καμπανάκι.",
           fi: "Kuuntele täsmälleen sama C-duurisointu kaikilla neljällä soittimella: <em>piano</em> lyö ja vaimenee hitaasti, <em>cembalo</em> näppää kirkkaasti ja lyhyesti, <em>urut</em> soivat loputtomasti ja <em>Rhodes</em> soi kellomaisen pehmeästi.",
+          pt: "Ouça abaixo o mesmo acorde de Dó maior nos quatro instrumentos: o <em>piano</em> percute e decai devagar, o <em>cravo</em> belisca claro e curto, o <em>órgão</em> sustenta sem fim, e o <em>Rhodes</em> soa macio como um sino.",
           ja: "まったく同じCメジャーのコードを、4つの楽器で聴き比べましょう。<em>ピアノ</em>は打たれてゆっくり消え、<em>チェンバロ</em>は明るく短くはじかれ、<em>オルガン</em>はいつまでも続き、<em>ローズ</em>は鐘のようにやわらかく響きます。"
         })
       },
@@ -1196,6 +1253,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "Dynamik med fingrarna eller med luft",
           el: "Δυναμική με τα δάχτυλα ή με τον αέρα",
           fi: "Dynamiikka sormista vai ilmasta",
+          pt: "Dinâmica com os dedos ou com o ar",
           ja: "強弱は指で？ 空気で？"
         }),
         text: text({
@@ -1205,7 +1263,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           "es": "En el piano y el Rhodes la velocidad al pulsar decide el volumen. En el clave y el órgano de tubos cambian la plenitud los registros, y en el acordeón la presión del fuelle.",
           "it": "Su pianoforte e Rhodes la velocità del tasto controlla il volume. Su clavicembalo e organo a canne sono i registri a variare la pienezza, mentre nella fisarmonica decide la pressione del mantice.",
           "nl": "Op piano en Rhodes bepaalt de aanslagsnelheid direct het volume. Op klavecimbel en pijporgel veranderen registers de klankrijkdom, terwijl bij de accordeon de balgdruk elke frase vormgeeft.",
-          "da": "På piano og Rhoveds styrer anslagshastigheden lydstyrken direkte. På cembalo og pipeorgel ændrer registræne fylden, mens belgtrykket former hver frase på harmonika.",
+          "da": "På klaver og Rhodes styrer anslagshastigheden lydstyrken direkte. På cembalo og pibeorgel ændrer registræne fylden, mens belgtrykket former hver frase på harmonika.",
           "no": "På piano og Rhodes styrer anslagshastigheten volumet direkte. På cembalo og pipeorgel endrer registrene fylden, mens belgtrykket former hver frase på trekkspill.",
           "pl": "W fortepianie i Rhodesie głośność zależy od szybkości uderzenia w klawisz. W klawesynie i organach pełnię zmieniają rejestry, a w akordeonie — nacisk miecha.",
           "tr": "Piyano ve Rhodes'ta ses şiddetini tuşa basma hızı belirler. Klavsen ve borulu orgda dolgunluğu register'lar, akordeonda ise körük basıncı değiştirir.",
@@ -1215,6 +1273,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "På piano och Rhodes styr anslagshastigheten volymen direkt. På cembalo och piporgel ändrar registren fylligheten, medan bälgtrycket formar varje fras på dragspel.",
           el: "Στο πιάνο και στο Rhodes η δύναμη του χτυπήματος ελέγχει άμεσα την ένταση. Στο τσέμπαλο και στο εκκλησιαστικό όργανο τα ρεγκίστρα αλλάζουν τον όγκο, ενώ στο ακορντεόν η πίεση της φυσούνας πλάθει κάθε φράση.",
           fi: "Pianossa ja Rhodesissa kosketusnopeus säätää suoraan voimakkuutta. Cembalossa ja uruissa äänikerrat muuttavat täyteläisyyttä, ja harmonikassa palkeen paine muovaa jokaista fraasia.",
+          pt: "No piano e no Rhodes, a velocidade do toque controla o volume. No cravo e no órgão, os registros mudam a massa sonora. No acordeão, a pressão do fole molda cada frase.",
           ja: "ピアノとローズでは、鍵盤を押す速さがそのまま音量になります。チェンバロとパイプオルガンではストップで厚みを変え、アコーディオンでは蛇腹の圧力がフレーズの表情を作ります。"
         })
       }
@@ -1228,7 +1287,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           "es": "Piano (Do mayor)",
           "it": "Pianoforte (Do maggiore)",
           "nl": "Piano (C majeur)",
-          "da": "Piano (c-dur)",
+          "da": "Klaver (c-dur)",
           "no": "Piano (C-dur)",
           "pl": "Fortepian (C-dur)",
           "tr": "Piyano (Do majör)",
@@ -1238,6 +1297,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "Piano (C-dur)",
           el: "Πιάνο (C)",
           fi: "Piano (C-duuri)",
+          pt: "Piano (Dó maior)",
           ja: "ピアノ（Cメジャー）"
         }),
         style: "piano",
@@ -1263,6 +1323,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "Cembalo (C-dur)",
           el: "Τσέμπαλο (C)",
           fi: "Cembalo (C-duuri)",
+          pt: "Cravo (Dó maior)",
           ja: "チェンバロ（Cメジャー）"
         }),
         style: "cembalo",
@@ -1288,6 +1349,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "Orgel (C-dur)",
           el: "Εκκλησιαστικό όργανο (C)",
           fi: "Urut (C-duuri)",
+          pt: "Órgão (Dó maior)",
           ja: "オルガン（Cメジャー）"
         }),
         style: "organ",
@@ -1303,7 +1365,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           "es": "Rhodes (Do mayor)",
           "it": "Rhodes (Do maggiore)",
           "nl": "Rhodes (C majeur)",
-          "da": "Rhoveds (c-dur)",
+          "da": "Rhodes (c-dur)",
           "no": "Rhodes (C-dur)",
           "pl": "Rhodes (C-dur)",
           "tr": "Rhodes (Do majör)",
@@ -1313,6 +1375,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
           sv: "Rhodes (C-dur)",
           el: "Rhodes (C)",
           fi: "Rhodes (C-duuri)",
+          pt: "Rhodes (Dó maior)",
           ja: "ローズ（Cメジャー）"
         }),
         style: "rhodes",

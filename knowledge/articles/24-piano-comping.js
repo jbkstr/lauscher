@@ -13,7 +13,7 @@ registerArticle({
     "es": "Piano: de la hoja de acordes a la canción",
     "it": "Pianoforte: dal foglio degli accordi alla canzone",
     "nl": "Piano: van akkoordenblad naar song",
-    "da": "Piano: fra akkordark til sang",
+    "da": "Klaver: fra akkordark til sang",
     "no": "Piano: fra akkordark til låt",
     "pl": "Fortepian: od kartki z akordami do piosenki",
     "tr": "Piyano: akor kâğıdından şarkıya",
@@ -23,6 +23,7 @@ registerArticle({
     "sv": "Piano: från ackordblad till låt",
     el: "Πιάνο: από τις συγχορδίες στο τραγούδι",
     fi: "Piano: sointulapusta lauluksi",
+    pt: "Piano: da folha de cifras à música",
     ja: "ピアノ：コード譜から、曲らしい伴奏へ"
   }),
   subtitle: text({
@@ -42,6 +43,7 @@ registerArticle({
     "sv": "Varför bas till vänster och treklang till höger ännu inte låter som låten",
     el: "Γιατί το μπάσο αριστερά και οι τρίφωνες δεξιά δεν ακούγονται ακόμη σαν το τραγούδι",
     fi: "Miksi basso vasemmalla ja kolmisoinnut oikealla eivät vielä kuulosta laululta",
+    pt: "Por que baixo na esquerda e tríades na direita ainda não soam como a música",
     ja: "左手にベース、右手に三和音。それだけでは、まだあの曲に聞こえないわけ"
   }),
   tag: text({
@@ -51,7 +53,7 @@ registerArticle({
     "es": "Práctica de piano",
     "it": "Pratica al pianoforte",
     "nl": "Pianopraktijk",
-    "da": "Pianopraksis",
+    "da": "Klaverspil",
     "no": "Pianopraksis",
     "pl": "Praktyka fortepianowa",
     "tr": "Piyano uygulaması",
@@ -61,6 +63,7 @@ registerArticle({
     "sv": "Pianopraktik",
     el: "Πιάνο στην πράξη",
     fi: "Pianonsoiton käytäntö",
+    pt: "Prática de piano",
     ja: "ピアノの実践"
   }),
   render: articleBody(html({
@@ -1076,11 +1079,11 @@ registerArticle({
       <div class="article-body">
         <span class="k-card-tag tag-peach">Praksis</span>
         <h2>Fra akkordark til sang</h2>
-        <p class="article-lead">Du kan akkorderne. Du spiller bas i venstre hånd og treklang i højre, og alligevel lyder det ikke helt som sangen. Grebene dine er ikke problemet. Akkordarket udelader det meste af det du hører på indspillingen.</p>
+        <p class="article-lead">Du kender akkorderne og spiller bas med venstre hånd og treklange med højre. Hvorfor lyder det stadig anderledes end på indspilningen? Et akkordskema fortæller kun en del af det, musikerne spiller.</p>
         <p>Det som mangler, er hvor bassen er på vej, hvordan tonerne fordeles, rytmen, fyldet og opbygningen. Her kommer de én efter én, lag for lag, hele tiden over de samme fire akkorder.</p>
         <div class="article-highlight-box comping-example">
           <h4>Begge gange står det C, G, Am, F på arket</h4>
-          <p>Lyt til begge versioner først. I figuren er hver rad én tangent, fra lyst til dybt, og boksene viser når den klinger. Tryk på en akkord for at høre kun den takt.</p>
+          <p>Lyt først til begge versioner. I figuren svarer hver række til én tangent. De høje toner står øverst. Felterne viser, hvornår tonerne klinger. Tryk på en akkord for at høre takten alene.</p>
           <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Som på arket</span></button>
@@ -1088,13 +1091,13 @@ registerArticle({
           </div>
         </div>
         <h3>1. Lyt først: hvem spiller hvad?</h3>
-        <p>På indspillingen er det som regel et helt band. Du har to hænder. Ikke prøv at kopiere alt. Overset det vigtigste.</p>
+        <p>På indspilningen hører du som regel et helt band. Du har to hænder. Lyt efter det, der kendetegner akkompagnementet, og vælg, hvilke stemmer du selv vil spille.</p>
         <ul class="article-steps-list">
           <li><strong>Bas og stortromme</strong> bliver venstre hånd.</li>
           <li><strong>Lilletromme eller klap</strong> bliver accenter i højre hånd, almindeligvis på 2 og 4.</li>
           <li><strong>Hi-hat eller guitar</strong> bliver bløde toner imellem, ofte spillet med tommelen.</li>
           <li><strong>Strygere og pads</strong> bliver liggende toner og pedal.</li>
-          <li><strong>Riffet alle kender igen</strong> ligger øverst i højre hånd.</li>
+          <li><strong>Riffet alle genkender</strong> ligger øverst i højre hånd.</li>
           <li><strong>Vokalen</strong> er ikke din at spille. Du giver den plads.</li>
         </ul>
         <p>Lyt til omkvædet tre gange: én gang kun for bassen, én gang kun for trommerne, og én gang for det du ville nynnet med på. Vælg derfra <strong>én baslinje, én rytme og ét genkendelig kendetegn</strong>. Du behøver sjældent mere.</p>
@@ -1117,7 +1120,7 @@ registerArticle({
         <h3>3. Højre hånd: klang, ikke kun treklange</h3>
         <p>I popsange hører du rene treklange sjældnere end arket giver indtryk af. Tre ting gør forskellen:</p>
         <ul class="article-steps-list">
-          <li><strong>Én tone bliver liggende.</strong> Her passer G til alle fire akkorderne. Den gør Am til Am7, og uden tertsen A lyder F åbent og vidt (Fsus2).</li>
+          <li><strong>Én tone bliver liggende.</strong> Her passer G til alle fire akkorder. Den gør Am til Am7, og uden tertsen A lyder F åbent og vidt (Fsus2).</li>
           <li><strong>Doblede toner udelades.</strong> Hvis H allerede ligger i bassen, behøver du den ikke én gang til i højre hånd.</li>
           <li><strong>Toptonen betyder mest.</strong> Folk hører den som en lille melodi, her C, D, C, C. Hvis den kolliderer med vokalen, find et andet beliggenhed.</li>
         </ul>
@@ -1131,10 +1134,10 @@ registerArticle({
           </div>
         </div>
         <h3>4. Begge hænder spiller én groove</h3>
-        <p>Dette er ofte den vanskeligste delen. Mange øver højre og venstre hver for sig og sætter dem sammen bagefter. Men groovet opstår først <strong>mellem</strong> hænderne. Del derfor højre hånd: toptonerne falder på slagene, og tommelen spiller blødt imellem. Sammen med bassen giver det jævne ottendedele, som en hi-hat.</p>
+        <p>Dette er ofte den vanskeligste delen. Mange øver højre og venstre hver for sig og sætter dem sammen bagefter. Met groovet opstår først <strong>mellem</strong> hænderne. Del derfor højre hånd: toptonerne falder på slagene, og tommelen spiller blødt imellem. Sammen med bassen giver det jævne ottendedele, som en hi-hat.</p>
         <p>Klap det på et bord først og si: »begge, tommel, top, begge, begge, tommel, top, tommel.« Gå først til tangenterne når det glider af sig selv.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Holdt eller i grooven?</h4>
+          <h4>Holdt eller i groovet?</h4>
           <p>De samme toner, kun fordelt anderledes udover takten.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
@@ -1143,7 +1146,7 @@ registerArticle({
           </div>
         </div>
         <h3>5. Akkorden kommer tidligere end du tror</h3>
-        <p>I mange popsange skifter ikke akkorden på slag 1, men allerede på »og« efter 4. Bassen lander stadig på 1. Denne lille forskydningen driver musikken fremover, og uden den kan en sang virke stiv. I figuren viser en stiplet ramme en tone som stadig klinger fra takten før.</p>
+        <p>I mange popsange skifter ikke akkorden på slag 1, men allerede på »og« efter 4. Bassen lander stadig på 1. Denne lille forskydning driver musikken fremover, og uden den kan en sang virke stiv. I figuren viser en stiplet ramme en tone som stadig klinger fra takten før.</p>
         <div class="article-highlight-box comping-example">
           <h4>På slag 1 eller tidlig?</h4>
           <p>Lyt til øjeblikket mellem to takter. Øv det tidlige skift kun ét sted i starten, for eksempel før F.</p>
@@ -1154,7 +1157,7 @@ registerArticle({
           </div>
         </div>
         <h3>6. Spil ind i pauserne</h3>
-        <p>Når ingen synger, kan pianoet svare. Tre til fem toner er nok, og den sidste leder ind i næste akkord. I c-dur passer <strong>C, D, E, G og A</strong> over alle fire akkorderne. Hvis sangen har et kendt riff, brug det i stedet for et eget fill. Det fortæller folk hvilken sang det er hurtigere end nogle pen akkord.</p>
+        <p>Når ingen synger, kan klaveret svare. Tre til fem toner er nok, og den sidste leder ind i næste akkord. I c-dur passer <strong>C, D, E, G og A</strong> over alle fire akkorder. Hvis sangen har et kendt riff, brug det i stedet for et eget fill. Det fortæller folk hvilken sang det er hurtigere end nogle pen akkord.</p>
         <div class="article-highlight-box comping-example">
           <h4>Den fjerde takt svarer</h4>
           <p>Figuren viser takten med filen.</p>
@@ -1182,7 +1185,7 @@ registerArticle({
           </div>
         </div>
         <h3>8. Hvilken type sang spiller du?</h3>
-        <p>Ikke alle lyder vugger i ottendedele. Behold baslinjen og akkordlægningen, og skift kun rytme. Sangene som nævnes her står for en spillemåde. Eksemplerne er små mønstre vi har laget selv.</p>
+        <p>Ikke alle sange har den samme rytme. Behold baslinjen og akkordernes beliggenhed, og variér rytmen. Sangtitlerne giver dig et eksempel på hver spillemåde. Lyttemønstrene er lavet til denne øvelse.</p>
         <div class="article-highlight-box comping-example">
           <h4>Brudte sekstendedele</h4>
           <p>Du hører en jævn rislen, som i »Someone Like You« af Adele. Højre hånd veksler bund, top, midt, top over en lang bastone. Kun den første tone i hver gruppe på fire betones.</p>
@@ -1225,13 +1228,13 @@ registerArticle({
         </ol>
         <h3>Når du står fast</h3>
         <ul class="article-steps-list">
-          <li><strong>Det bliver for meget på én gang:</strong> tag bort lag i denne rækkefølgen: fills, tidlige skifter, tommel. Bassen bliver stående.</li>
+          <li><strong>Det bliver for meget på én gang:</strong> tag bort lag i denne rækkefølge: fills, tidlige skifter, tommel. Bassen bliver stående.</li>
           <li><strong>Groovet snubler i skiftet:</strong> øv kun overgangen – sidste slag i én takt og første slag i den næste.</li>
           <li><strong>Det lyder stift:</strong> tjek balancen i lydstyrke. Bassen og toptonerne bærer klangen, mens tommelen knapt skal høres.</li>
           <li><strong>Det lyder mudret:</strong> løft pedalen på hver nye bastone og tryk den ned lige efterpå. Og lavt i venstre hånd spiller du enkeltoner, kvinter eller oktaver i stedet for tætte treklange.</li>
           <li><strong>Alt falder fra hinanden når du synger:</strong> gå ét lag tilbage til begge fungerer sammen.</li>
           <li><strong>Ingen synger:</strong> spil melodien øverst i højre hånd, med én eller to akkordtoner under på slagene. Venstre hånd tager tonerne imellem.</li>
-          <li><strong>Det lyder stadig fejl:</strong> stol mere på øret end på arket. Akkordark fra nettet udelader ofte bastoner og hurtige skifter.</li>
+          <li><strong>Det lyder stadig forkert:</strong> stol mere på øret end på arket. Akkordark fra nettet udelader ofte bastoner og hurtige skifter.</li>
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Værktøjer: Klaviaturopslag →</button>
@@ -2749,6 +2752,174 @@ registerArticle({
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Työkalu: Piano-opas →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Tietopankki: Laula ja soita →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikkeli: Neljän soinnun ilmiö →</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Prática</span>
+        <h2>Da cifra à música</h2>
+        <p class="article-lead">Você conhece os acordes. Toca o baixo na esquerda e a tríade na direita, e mesmo assim não soa como a música. O problema não são as suas posições. É que a cifra deixa de fora a maior parte do que se ouve na gravação.</p>
+        <p>Falta saber para onde o baixo vai, como as notas se distribuem, o ritmo, as viradas e a construção da intensidade. Aqui, tudo isso entra aos poucos, camada por camada, sempre sobre os mesmos quatro acordes.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Nas duas vezes, a cifra diz C, G, Am, F</h4>
+          <p>Ouça primeiro as duas versões. No gráfico, cada linha é uma tecla, do agudo ao grave, e os blocos mostram quando ela soa. Toque em um acorde para ouvir só aquele compasso.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Como na cifra</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Como na música</span></button>
+          </div>
+        </div>
+        <h3>1. Primeiro ouvir: quem toca o quê?</h3>
+        <p>Na gravação, geralmente toca uma banda inteira. Você tem duas mãos. Por isso, não tente copiar tudo. Traduza o que mais importa.</p>
+        <ul class="article-steps-list">
+          <li><strong>Baixo e bumbo</strong> viram a sua mão esquerda.</li>
+          <li><strong>Caixa ou palmas</strong> viram acentos na direita, geralmente em 2 e 4.</li>
+          <li><strong>Chimbal ou guitarra</strong> viram notas suaves no meio, muitas vezes com o polegar.</li>
+          <li><strong>Cordas e pads</strong> viram notas sustentadas e pedal.</li>
+          <li><strong>O riff que todo mundo reconhece</strong> vai no topo da mão direita.</li>
+          <li><strong>A voz</strong> não é você quem toca. Deixe espaço para ela.</li>
+        </ul>
+        <p>Ouça o refrão três vezes: uma só pelo baixo, uma só pela bateria e uma pelo que você cantarolaria junto. A partir disso, escolha <strong>uma linha de baixo, um ritmo e um elemento marcante</strong>. Raramente é preciso mais.</p>
+        <h3>2. Mão esquerda: o baixo tem um destino</h3>
+        <p>Se você só coloca a fundamental no tempo 1, saem quatro acordes separados. Na música, o baixo toca uma linha que os liga. Há três caminhos para isso:</p>
+        <ul class="article-steps-list">
+          <li><strong>Pegue emprestado o ritmo do bumbo.</strong> Muito comum: 1, o “e” do 2 e 3.</li>
+          <li><strong>Caminhe em vez de saltar.</strong> Coloque Si no baixo do acorde de Sol, e a linha fica Dó, Si, Lá. Na cifra, isso se escreve G/B.</li>
+          <li><strong>Toque uma nota de ligação logo antes da troca.</strong> Aqui, um Sol leva de Lá a Fá e, depois, de Fá de volta a Dó.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Das fundamentais à linha</h4>
+          <p>A mão direita continua igual. Só a esquerda muda.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Só fundamentais</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Linha de baixo</span></button>
+          </div>
+        </div>
+        <h3>3. Mão direita: som, não tríades</h3>
+        <p>No pop, tríades simples aparecem menos do que a cifra sugere. Três coisas fazem a diferença:</p>
+        <ul class="article-steps-list">
+          <li><strong>Uma nota fica parada.</strong> Aqui, o Sol combina com os quatro acordes. Ele transforma o Am em Am7, e, sem a terça, Lá, o F soa aberto e amplo (Fsus2).</li>
+          <li><strong>Notas dobradas saem.</strong> Se o Si já está no baixo, você não precisa dele de novo na direita.</li>
+          <li><strong>A nota de cima é a que mais conta.</strong> Ela é ouvida como uma pequena melodia, aqui Dó, Ré, Dó, Dó. Se bater com a voz, procure outra posição.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Tríades ou som aberto?</h4>
+          <p>A linha de baixo é a mesma. Na direita, só se movem as notas que precisam se mover.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Tríades</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Som aberto</span></button>
+          </div>
+        </div>
+        <h3>4. As duas mãos tocam um só groove</h3>
+        <p>Esta costuma ser a parte mais difícil. Muita gente pratica direita e esquerda separadas e depois junta. Mas o groove só nasce <strong>entre</strong> as mãos. Por isso, divida a mão direita: as notas de cima ficam nos tempos, e o polegar toca baixinho no meio. Com o baixo, isso dá colcheias constantes, como um chimbal.</p>
+        <p>Bata primeiro na mesa e fale: “juntas, polegar, cima, juntas, juntas, polegar, cima, polegar.” Só vá para as teclas quando isso fluir.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Sustentado ou com groove?</h4>
+          <p>As mesmas notas, só distribuídas de outro jeito no compasso.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Acordes sustentados</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Com groove</span></button>
+          </div>
+        </div>
+        <h3>5. O acorde chega antes do que você pensa</h3>
+        <p>Em muitas músicas pop, o acorde não muda no tempo 1, mas já no “e” do 4. O baixo continua caindo no 1. Esse pequeno deslocamento empurra a música para a frente; sem ele, ela pode soar dura. No gráfico, um contorno tracejado marca uma nota que ainda soa do compasso anterior.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>No tempo 1 ou antes?</h4>
+          <p>Preste atenção no momento entre dois compassos. Pratique a troca antecipada primeiro em um só ponto, por exemplo, antes do F.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Troca no tempo 1</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Troca antecipada</span></button>
+          </div>
+        </div>
+        <h3>6. Toque nos espaços</h3>
+        <p>Quando ninguém está cantando, o piano pode responder. Três a cinco notas bastam, e a última leva ao próximo acorde. Em Dó maior, <strong>Dó, Ré, Mi, Sol e Lá</strong> combinam com os quatro acordes. Se a música tem um riff conhecido, use-o em vez de uma virada sua. Ele revela qual é a música mais rápido que qualquer acorde bonito.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>O quarto compasso responde</h4>
+          <p>O gráfico mostra o compasso com a virada.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Sem virada</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Com virada</span></button>
+          </div>
+        </div>
+        <h3>7. Estrofe e refrão não são iguais</h3>
+        <p>Muitas vezes, os mesmos poucos acordes giram pela música inteira. Mesmo assim, ela vai a algum lugar, por causa de quatro controles: quantas notas, em que altura, com que volume e quanto o baixo se move.</p>
+        <ul class="article-steps-list">
+          <li><strong>Introdução:</strong> o riff ou só as notas de cima.</li>
+          <li><strong>Estrofe:</strong> notas longas no baixo, poucas notas em cima, muito espaço para a letra.</li>
+          <li><strong>Antes do refrão:</strong> o groove entra e cresce. Ou você deixa um tempo de silêncio.</li>
+          <li><strong>Refrão:</strong> oitavas na esquerda (notas simples no baixo, se sua mão for pequena), acordes cheios na direita, acentos em 2 e 4.</li>
+          <li><strong>Última estrofe ou ponte:</strong> quase nada outra vez. Assim, o refrão final ganha força.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Quatro compassos de estrofe, quatro de refrão</h4>
+          <p>As duas partes usam os mesmos acordes e o mesmo andamento.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Estrofe, depois refrão</span></button>
+          </div>
+        </div>
+        <h3>8. De que tipo é a sua música?</h3>
+        <p>Nem toda música balança em colcheias. Mantenha a linha de baixo e o voicing e mude só o ritmo. As músicas citadas representam um jeito de tocar. Os exemplos são pequenos padrões nossos.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Semicolcheias dedilhadas</h4>
+          <p>Você ouve uma ondulação uniforme, como em “Someone Like You”, de Adele. A mão direita alterna baixo, cima, meio, cima sobre uma nota longa no baixo. Só a primeira nota de cada grupo de quatro é acentuada.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Semicolcheias dedilhadas</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Três, três, dois</h4>
+          <p>Você ouve um padrão circular que se atrita com o pulso, como em “Clocks”, do Coldplay. Divida oito colcheias em 3 + 3 + 2 e acentue sempre a nota de cima. O pé continua marcando semínimas constantes.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Três, três, dois</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Balada em seis por oito</h4>
+          <p>Dá para contar “1 2 3 4 5 6” e balançar em 1 e 4, como em “Hallelujah”, de Leonard Cohen. O baixo vem em 1 e 4, e a direita sobe e desce pelo acorde.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Balada em seis por oito</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Música de violão</h4>
+          <p>O original é sobretudo um violão. Transfira a batida dele em vez de segurar tríades. Uma muito comum é “baixo, baixo cima, cima baixo cima”: mão direita em 1, 2, no “e” do 2, no “e” do 3, em 4 e no “e” do 4. No 3 não há batida, então a esquerda preenche.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Música de violão</span></button>
+          </div>
+        </div>
+        <h3>Como abordar uma música nova</h3>
+        <ol class="article-steps-list">
+          <li><strong>Ouvir:</strong> o refrão três vezes, como acima. Marque na cifra onde o baixo toca e se o acorde muda no tempo 1 ou antes.</li>
+          <li><strong>Baixo:</strong> toque só a linha de baixo e cantarole a melodia.</li>
+          <li><strong>Voicing:</strong> procure a nota que pode ficar parada e anote as notas de cima.</li>
+          <li><strong>Groove:</strong> repita em loop com só dois acordes, devagar, até conseguir falar enquanto toca.</li>
+          <li><strong>Música:</strong> toque do começo ao fim. Depois, deixe a estrofe mais leve e, por último, acrescente o riff e as viradas.</li>
+        </ol>
+        <h3>Quando você travar</h3>
+        <ul class="article-steps-list">
+          <li><strong>É coisa demais ao mesmo tempo:</strong> tire camadas nesta ordem: viradas, trocas antecipadas, polegar. O baixo fica.</li>
+          <li><strong>O groove tropeça na troca:</strong> pratique só a emenda, o último tempo de um compasso e o primeiro do seguinte.</li>
+          <li><strong>Soa duro:</strong> confira os volumes. O baixo e as notas de cima sustentam o som, e o polegar quase não aparece.</li>
+          <li><strong>Soa embolado:</strong> levante o pedal a cada nova nota do baixo e pise de novo logo depois. E, no grave da mão esquerda, toque notas simples, quintas ou oitavas em vez de tríades fechadas.</li>
+          <li><strong>Tudo desmonta quando você canta:</strong> volte uma camada até as duas coisas funcionarem juntas.</li>
+          <li><strong>Ninguém canta:</strong> toque a melodia no topo da mão direita, com uma ou duas notas do acorde abaixo dela nos tempos. A esquerda assume as notas do meio.</li>
+          <li><strong>Mesmo assim soa errado:</strong> confie mais no ouvido que na cifra. Cifras da internet muitas vezes omitem notas do baixo e trocas rápidas.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Ferramenta: Guia de piano →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Conhecimento: Cantar &amp; tocar →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artigo: O fenômeno dos 4 acordes →</button>
         </div>
       </div>
     `,

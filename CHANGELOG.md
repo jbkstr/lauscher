@@ -7,9 +7,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Danish for the interface, ear training, theory articles and Android widgets, with H/B note names, Danish key names and movable-do solfège.
 - Finnish for the interface, ear training, theory articles and Android widgets, with H/B note names, Finnish key names (C-duuri, a-molli), interval symbols such as p3 and s3, and mnemonics written for Finnish.
+- Brazilian Portuguese for the interface, ear training, theory articles and Android widgets, with Brazilian music terms, note names (Dó, Ré, Mi), interval symbols such as 3m, 3M and 5J, function symbols Tr and Ta, song examples from Brazil and mnemonics written for Portuguese.
 - Japanese (`ja`, 日本語) for the interface, ear training, theory articles and Android widgets. Solfège uses movable do in katakana with ラ as the minor tonic, keys are named as in Japanese schools (ハ長調, 嬰ヘ短調), rhythms are counted タン and タタ, and mnemonics are the ones used in Japan. A rounded Japanese typeface (Lauscher Sans JP, based on Zen Maru Gothic) loads only when Japanese text is shown.
 
 **Improved**
+- Revised Danish ear training and theory texts, including cadence recognition, rhythmic grouping, intonation, singing, tablature and studio exercises. Corrected Norwegian wording and added Danish glossary checks.
 - The privacy policy no longer contains the note about the old Android version 0.59.0-beta (Build 78), which is being removed from the downloads.
 
 **Fixed**

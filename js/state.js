@@ -781,13 +781,13 @@ class AppState {
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
         fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", da: "Klaviatur", no: "Klaviatur", pl: "Klawiatura",
-        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου", fi: "Koskettimisto", ja: "ピアノガイド"
+        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου", fi: "Koskettimisto", pt: "Teclado", ja: "ピアノガイド"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
         es: "Acordes de piano, inversiones, escalas y buscador inverso",
         it: "Accordi al piano, rivolti, scale e ricerca inversa", nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
-        da: "Pianoakkorder, omvendinger, skalaer & omvendt søg",
+        da: "Klaverakkorder, omvendinger, skalaer & omvendt søg",
         no: "Pianoakkorder, omvendinger, skalaer & omvendt søk",
         pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
         tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
@@ -797,6 +797,7 @@ class AppState {
         sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning",
         el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση",
         fi: "Pianosoinnut, käännökset, asteikot ja sointujen tunnistus",
+        pt: "Acordes de piano, inversões, escalas e identificador de acordes",
         ja: "ピアノコード、転回形、音階、コードの逆引き"
       });
     } else if (this.currentView === "circle") {
@@ -809,7 +810,7 @@ class AppState {
       mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
         fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", da: "Bordun & referencetone", no: "Bordun & referansetone",
         pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
-        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς", fi: "Borduna ja viritysääni", ja: "ドローンと基準音"
+        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς", fi: "Borduna ja viritysääni", pt: "Bordão e nota de referência", ja: "ドローンと基準音"
       });
       el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
@@ -825,13 +826,14 @@ class AppState {
         sv: "Ihållande grundton, ren kvint och kammarton A4 för övning",
         el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση",
         fi: "Jatkuva perussävel, puhdas kvintti ja viritysääni A4 harjoittelun tueksi",
+        pt: "Tônica contínua, quinta justa e Lá (A4) de referência para praticar",
         ja: "主音のドローン、純正5度、A4の基準音で練習をサポート"
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
         fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", da: "Transponerende instrumenter", no: "Transponerende instrumenter",
         pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
-        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet", ja: "移調楽器"
+        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet", pt: "Instrumentos transpositores", ja: "移調楽器"
       });
       el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
@@ -847,6 +849,7 @@ class AppState {
         sv: "Klingande och noterad tonart för instrument i B♭, E♭, F, A och G",
         el: "Πραγματική και γραμμένη τονικότητα για όργανα σε Σι♭, Μι♭, Φα, Λα και Σολ",
         fi: "Soiva ja kirjoitettu sävellaji B-, Es-, F-, A- ja G-vireisille soittimille",
+        pt: "Tonalidade real e escrita para instrumentos em Si♭, Mi♭, Fá, Lá e Sol",
         ja: "B♭、E♭、F、A、G管の実音の調と記譜の調"
       });
     } else if (this.currentView === "nashville") {

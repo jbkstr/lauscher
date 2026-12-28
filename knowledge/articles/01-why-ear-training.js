@@ -22,6 +22,7 @@ registerArticle({
     sv: "Varför träna gehöret?",
     el: "Γιατί εξάσκηση της ακοής;",
     fi: "Miksi sävelkorvaa kannattaa harjoittaa?",
+    pt: "Por que treinar a percepção musical?",
     ja: "なぜ耳を育てるの？"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Vad ett tränat gehör öppnar för dig, vem som har mest nytta av det och hur du kommer igång",
     el: "Τι σου ανοίγει ένα εξασκημένο αυτί, ποιους βοηθά περισσότερο και πώς ξεκινάς",
     fi: "Mitä harjoitettu korva mahdollistaa, ketä se auttaa eniten ja miten pääset alkuun",
+    pt: "O que o ouvido treinado proporciona, para quem é e como começar",
     ja: "よく聴ける耳が開く扉、向いている人、始め方"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Grunder & motivation",
     el: "Βάσεις και κίνητρο",
     fi: "Perusteet ja motivaatio",
+    pt: "Fundamentos e motivação",
     ja: "基礎とモチベーション"
   }),
   render: articleBody(html({
@@ -396,20 +399,20 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Hvorfor hørelære?</span>
-        <h2>Broen mellem dit hoved og musikken</h2>
+        <h2>Fra at høre en melodi til selv at spille den</h2>
         <p class="article-lead">
-          Måske kender du dig igen: Du har en melodi i hovedet eller hører en yndlingssang – men på instrumentet må du lete længe før du rammer de rigtige toner. <strong>Hørelære</strong> træner op præcis denne forbindelsen: Det øret opfatter, forstår du umiddelbart som mønstre, spænding og rytme.
+          Du kan nynne en melodi, men må lede efter tonerne på dit instrument. Kender du det? Med <strong>hørelære</strong> øver du dig i at genkende det, du hører. Du kan f.eks. lytte efter, hvor melodien tager et spring, og hvor rytmen gentager sig.
         </p>
 
         <h3>Hvad giver hørelære dig helt konkret?</h3>
         <ul class="article-steps-list">
-          <li><strong>Plukke melodier og lyder hurtigere på gehør:</strong> I stedet for at gætte én og én tone genkender du straks spring (<em>»Det er en ren kvint op!«</em>) og typiske akkordfølger (<em>»Det er I–V–vi–IV!«</em>).</li>
-          <li><strong>Spille friere, improvisere og komponere:</strong> Når du ved hvordan en subdominant, en ledetone eller en synkope føles, finder du træfsikkert næste rigtige klang når du jammer, skriver lyder eller arbejder i DAW-en.</li>
-          <li><strong>Synge renere og spille tryggere sammen med andre:</strong> Dit øre mærker tidligere om en tone faktisk stemmer, hvordan to stemmer klinger sammen, og hvor den fælles pulsen ligger i et band.</li>
-          <li><strong>Høre noder og akkordskemaer inde i dig:</strong> Et nodeark eller et akkordskema er ikke længere taus tekst – du hører i hovedet hvad som kommer før du slår an en eneste tone.</li>
+          <li><strong>Spil melodier og sange efter gehør.</strong> Lyt efter et spring, du kender (<em>»Det er en ren kvint op!«</em>), eller en velkendt akkordfølge (<em>»Det er I–V–vi–IV!«</em>).</li>
+          <li><strong>Improvisér og skriv musik.</strong> Når du kan høre, hvordan en ledetone søger mod grundtonen, kan du selv vælge, hvornår du vil lade den falde til ro. Prøv det i en melodi på dit instrument eller i dit musikprogram.</li>
+          <li><strong>Syng rent og spil sammen.</strong> Lyt efter, hvordan din tone passer til de andre stemmer. Hold samtidig øje med, om du følger gruppens puls.</li>
+          <li><strong>Hør musikken for dig, når du læser noder.</strong> Se på de første takter, og prøv at nynne melodien, før du spiller den. Brug også akkordsymbolerne til at forestille dig, hvor harmonien bevæger sig hen.</li>
         </ul>
 
-        <h3>Hvem passer denne træningen for?</h3>
+        <h3>Hvem passer denne træning for?</h3>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Begyndere og nysgerrige (fra ca. 8 år)</h5>
@@ -417,7 +420,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Instrumentalister og sangere</h5>
-            <p>Ideelt hvis du spiller guitar, piano, blæseinstrumenter eller synger, vil blive mindre afhængig af noder og kende harmoniske sammenhænge tydeligere i band eller kor.</p>
+            <p>Spiller du guitar, klaver eller et blæseinstrument, eller synger du i kor? Når du genkender akkorderne på gehøret, kan du lettere følge med i musikken uden at kigge på noderne hele tiden.</p>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Sangskrivere, beatmakere og producenter</h5>
@@ -444,7 +447,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Hellere ofte og kort end sjældent og længe:</strong> 5 til 10 fokuserede minutter fire dage i ugen slår altid én to timers maratonøvelse på søndag.</li>
           <li><strong>Vær aktivt med:</strong> Nyn tonen du leder efter stille for dig selv, tramp pulsen med foden, og sammenlign <strong>Dit valg</strong> med <strong>Facit</strong> efter en fejl.</li>
-          <li><strong>Nysgerrighed fremfor pres:</strong> Hver fejl lærer din hjerne lige meget som et træf – det er lige gennem direkte sammenligning øret lærer fine nuancer.</li>
+          <li><strong>Vær nysgerrig, når du rammer forkert.</strong> Lyt først til dit svar og så til den rigtige tone. Hvor er det, klangen ændrer sig?</li>
         </ul>
       </div>
     `,
@@ -940,6 +943,61 @@ registerArticle({
           <li><strong>Vähän ja usein voittaa:</strong> 5–10 keskittynyttä minuuttia neljä kertaa viikossa voittaa aina yhden kahden tunnin sunnuntaimaratonin.</li>
           <li><strong>Ota keho mukaan:</strong> Hyräile haettua säveltä hiljaa, taputa perussykettä jalalla ja vertaa virheen jälkeen kohtia <strong>Valintasi</strong> ja <strong>Haettu</strong>.</li>
           <li><strong>Uteliaisuutta, ei painetta:</strong> Jokainen väärä vastaus opettaa yhtä paljon kuin osuma – suora vertailu on se, joka kehittää korvaasi.</li>
+        </ul>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Por que treinar o ouvido?</span>
+        <h2>A ponte entre a sua imaginação e a sua música</h2>
+        <p class="article-lead">
+          Você talvez conheça a sensação: tem uma melodia marcante na cabeça ou ouve sua música favorita, mas no instrumento procura as notas certas às cegas. O <strong>treino auditivo</strong> liga esses dois mundos, para que padrões, tensão harmônica e groove façam sentido na hora, só pelo som.
+        </p>
+
+        <h3>Que habilidades concretas o treino auditivo dá?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tirar melodias &amp; músicas de ouvido mais rápido:</strong> em vez de adivinhar nota por nota, você reconhece saltos (<em>“É uma quinta justa para cima!”</em>) e progressões conhecidas (<em>“É I–V–vi–IV!”</em>).</li>
+          <li><strong>Tocar com mais liberdade, improvisar &amp; compor:</strong> quando você reconhece como soa uma subdominante, uma sensível ou uma síncope, tocar em grupo, compor e arranjar na DAW flui direto das suas ideias.</li>
+          <li><strong>Mais afinação &amp; mais entrosamento:</strong> você percebe mais cedo se está mesmo afinado, como duas vozes se misturam e onde está o pocket da banda.</li>
+          <li><strong>Ouvir partituras &amp; cifras por dentro:</strong> cifras deixam de ser só tinta no papel, e você ouve o que vem antes de tocar uma única tecla.</li>
+        </ul>
+
+        <h3>Para quem é este treino?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Iniciantes &amp; curiosos (a partir de 8 anos)</h5>
+            <p>Não é preciso ter anos de aula nem ler partitura com fluência. Você aprende ouvindo com curiosidade e comparando direto, e desenvolve intuição musical de verdade desde o primeiro dia.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Quem toca &amp; quem canta</h5>
+            <p>Ideal para quem toca violão, piano ou sopro, ou canta, e quer depender menos da partitura e se integrar melhor à harmonia da banda ou do coro.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Compositores, beatmakers &amp; produtores</h5>
+            <p>Afia o ouvido na DAW para loops de acordes, movimento do baixo, grooves de bateria e equilíbrio de frequências entre bumbo, caixa e percussão.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Nível avançado &amp; preparação para provas</h5>
+            <p>Avance até substituições tritonais, todos os intervalos cromáticos, compassos irregulares, faixas de EQ precisas em ruído rosa e mudanças de tonalidade no solfejo.</p>
+          </div>
+        </div>
+
+        <h3>O maior mito: é preciso ter “ouvido absoluto”?</h3>
+        <p>
+          <strong>De jeito nenhum!</strong> O ouvido absoluto (dar nome a uma nota isolada, sem contexto) é raro e quase não faz falta no dia a dia musical. Quase toda música de verdade vive do <strong>ouvido relativo</strong>: como notas e acordes se comportam <em>uns em relação aos outros</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Prova imediata: seu ouvido já entende o contexto</h4>
+          <p>Em Dó maior ou em Fá maior, assim que a tonalidade está clara, o ouvido sente naturalmente o impulso da dominante (<strong>V</strong>) e o alívio de voltar para casa, na tônica (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Ouvir a cadência autêntica (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Como melhorar sempre (o hábito de 10 minutos)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Pouco e com frequência:</strong> 5 a 10 minutos concentrados quatro vezes por semana valem mais que uma maratona de duas horas no domingo.</li>
+          <li><strong>Use o corpo:</strong> murmure baixinho a nota procurada, marque o pulso com o pé e, depois de um erro, compare <strong>Sua resposta</strong> com <strong>Solução</strong>.</li>
+          <li><strong>Curiosidade em vez de pressão:</strong> cada resposta errada ensina tanto quanto um acerto. É a comparação direta que treina o ouvido.</li>
         </ul>
       </div>
     `,

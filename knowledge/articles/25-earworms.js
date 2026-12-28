@@ -22,6 +22,7 @@ registerArticle({
     "sv": "Varför får vi en öronmask?",
     "el": "Γιατί μας κολλάει μια μελωδία;",
     fi: "Miksi saamme korvamatoja?",
+    pt: "Por que uma música gruda na cabeça?",
     ja: "なぜ曲が頭から離れない？"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     "sv": "Hur upprepning, förväntan och musikaliskt minne får en melodi att snurra i huvudet",
     "el": "Πώς η επανάληψη, η προσδοκία και η μουσική μνήμη κάνουν μια μελωδία να γυρίζει στο μυαλό",
     fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi",
+    pt: "Como repetição, expectativa e memória musical fazem uma melodia girar na cabeça",
     ja: "繰り返し、予想、音楽の記憶が、頭の中でメロディをめぐらせる仕組み"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     "sv": "Lyssning & minne",
     "el": "Ακρόαση και μνήμη",
     fi: "Kuuntelu ja muisti",
+    pt: "Escuta e memória",
     ja: "聴くことと記憶"
   }),
   render: articleBody(html({
@@ -578,7 +581,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Lytning og hukommelse</span>
         <h2>En evig løkke som din hjerne bygger selv</h2>
         <p class="article-lead">
-          Du hører nogle få takter af en sang i forbifarten – og timer senere går præcis den linje stadig i ring i dit hoved. Inden musikpsykologi kaldes dette <strong>ufrivillig musikalsk forestilling</strong>, og i hverdagen simpelthen en <strong>ørehænger</strong>. At en melodi fester sig så godt, er ingen fejl i systemet, men samspillet mellem <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong>.
+          Du hører et par takter af en sang i forbifarten. Flere timer senere kører den samme lille stump stadig rundt i hovedet. Musikpsykologer kalder det en <strong>ufrivillig musikalsk forestilling</strong>. Til daglig taler vi om en <strong>ørehænger</strong>. Lyt efter, hvordan <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong> spiller sammen.
         </p>
 
         <h3>1. Gentagelse: hvorfor hjernen elsker mønstre</h3>
@@ -588,7 +591,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Kort, sangbar kontur:</strong> typiske ørehængere bevæger sig mest i små, lette trin (sekunder og tertser). Øret følger linjen lige uanstrengt som en talt sætning.</li>
           <li><strong>Én tydelig krog:</strong> bliver det for glat, mister vi interessen; bliver det for hoppende, er det svært at huske. En melodi sætter sig bedst når en rolig trinvis linje har <em>ét</em> tydelig spring eller en lille rytmisk forskydning.</li>
-          <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med en gang – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
+          <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med det samme – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
         </ul>
 
         <div class="article-highlight-box">
@@ -602,16 +605,16 @@ registerArticle({
 
         <h3>2. Forventning: dragsuget i en åben løkke</h3>
         <p>
-          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsningen tilbage til grundtonen (<strong>tonika</strong>).
+          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsning tilbage til grundtonen (<strong>tonika</strong>).
         </p>
         <ul class="article-steps-list">
-          <li><strong>Det ufuldstændige bliver hængende igen:</strong> stanser en kendt frase på et spændt trin – som dominant eller ledetone –, savner øret hvilepunktet. I slægt med <strong>Zeigarnik-effekten</strong> for ufærdige opgaver holder hjernen åbn musikalske tanker mere vågne end de som er overskuelig afsluttet.</li>
+          <li><strong>En uafsluttet frase kan blive hængende:</strong> Syng en kendt melodi, og stop på ledetonen lige før grundtonen. Kan du høre den sidste tone for dit indre øre? Det minder om <strong>Zeigarnik-effekten</strong>, hvor uafsluttede opgaver bliver ved med at optage os.</li>
           <li><strong>Bygget for at rulle videre:</strong> mange popomkvæd og 4-akkordsløkker lander aldrig helt til ro på en slut-tonika, men leder harmonisk og rytmisk lige tilbage til første takt. Slutningen forbereder starten – en færdig evighedsløkke.</li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>Mærk draget: åben eller færdig?</h4>
-          <p>Lyt først til den åbn versionen: den stopper på ledetonen <strong>H</strong> over dominanten, så dit hoved næsten lægger til den manglende <strong>C</strong>-en selv. Lyt derefter til den samme frase med en rolig afslutning:</p>
+          <p>Lyt først til den åbne version: den stopper på ledetonen <strong>H</strong> over dominanten, så dit hoved næsten lægger til den manglende <strong>C</strong>-en selv. Lyt derefter til den samme frase med en rolig afslutning:</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Åben slut (trækker videre)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Lukket slut (kommer til ro)</button>
@@ -620,16 +623,16 @@ registerArticle({
 
         <h3>3. Musikalsk hukommelse: den indre lytteløkke</h3>
         <p>
-          Grunden til at du kan høre en melodi i hovedet uden højttalere, er den <strong>fonologiske løkken</strong> i arbejdshukommelsen. Det er den samme korte huskelappen du bruger for at huske et telefonnummer ved at gentage det inde i dig – kun for tonehøjder, klangfarver og rytmer.
+          Når du gentager et telefonnummer for dig selv, bruger du en del af arbejdshukommelsen, der kaldes den <strong>fonologiske løkke</strong>. Prøv noget lignende med en kort melodi. Kan du høre rytmen og tonerne for dit indre øre, når musikken er holdt op?
         </p>
         <p>
-          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, pust og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
+          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, åndedræt og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Almindelige udløsere i hverdagen</h5>
-            <p>Et enkelt ord fra sangteksten, en lignende rytme som fodtrin eller blinklys, et kendt sted eller simpelthen rolige rutiner uden meget tankearbeid.</p>
+            <p>Et enkelt ord fra sangteksten, en lignende rytme som fodtrin eller blinklys, et kendt sted eller simpelthen rolige rutiner uden meget tankearbejde.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Din fordel i hørelæren</h5>
@@ -646,7 +649,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Hør sangen helt til en ægte slut:</strong> giv hjernen opløsningen den venter på. Når sangen afsluttes ordentlig, falder ofte den åben forventningen til ro.</li>
-          <li><strong>Giv arbejdshukommelsen en anden opgave:</strong> en kort ordgåde, højtlæsning eller lidt hovedregning bruger den samme indre løkken og dytter melodien til side.</li>
+          <li><strong>Giv arbejdshukommelsen en anden opgave:</strong> Læs højt, løs en ordgåde, eller prøv lidt hovedregning. Det kan hjælpe dig med at flytte opmærksomheden væk fra melodien.</li>
           <li><strong>Spil en kort, afrundet melodi:</strong> et enkelt motiv med en tydelig slutkadence kan overskrive det fastlåste klip.</li>
           <li><strong>Ikke tving den bort:</strong> prøver du hårdt at <em>ikke</em> tænke på sangen, tjekker du hele tiden om den stadig er der – og starter løkken igen.</li>
         </ul>
@@ -1420,6 +1423,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">Siirry melodian tietosivulle →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artikkeli: Musiikillinen magnetismi →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artikkeli: Miksi virheeni palaavat yhä uudelleen? →</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Escuta &amp; memória</span>
+        <h2>Um loop que o cérebro monta sozinho</h2>
+        <p class="article-lead">
+          Você ouve de passagem alguns compassos de uma música, e horas depois aquele trecho continua girando na cabeça. A psicologia da música chama isso de <strong>imagem musical involuntária</strong>; no dia a dia, é a famosa <strong>música chiclete</strong>. Uma melodia que gruda assim não é defeito do sistema, mas o resultado de <strong>repetição</strong>, <strong>expectativa</strong> e <strong>memória musical</strong> trabalhando juntas.
+        </p>
+
+        <h3>1. Repetição: por que o cérebro adora padrões</h3>
+        <p>
+          O que gruda quase nunca é a música inteira. Geralmente é um trecho compacto: o gancho do refrão ou um motivo curto de dois a quatro compassos. Pedaços desse tamanho cabem bem na memória de trabalho e se repetem sem esforço:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Contorno curto e cantável:</strong> melodias marcantes andam sobretudo em passos pequenos e fáceis de cantar (segundas e terças). O ouvido segue a linha com a naturalidade de uma frase falada.</li>
+          <li><strong>Um gancho marcante:</strong> liso demais fica previsível; saltado demais é difícil de guardar. Uma melodia gruda melhor quando uma linha calma por graus conjuntos se junta a <em>um</em> salto ou toque rítmico diferente.</li>
+          <li><strong>Repetição com uma pequena virada:</strong> quando o mesmo motivo volta logo, um pouco deslocado ou terminando em outra nota, ele parece familiar na hora e continua interessante.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Ouça &amp; compare: o que gruda mais?</h4>
+          <p>Os dois exemplos têm a mesma tonalidade e o mesmo andamento. O primeiro usa um motivo repetido com um gancho claro para cima; o segundo passeia por saltos amplos sem repetição:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Loop que gruda (motivo + gancho)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Contraste: sem repetição</button>
+          </div>
+        </div>
+
+        <h3>2. Expectativa: a atração de um loop aberto</h3>
+        <p>
+          O cérebro nunca ouve música de forma passiva: está sempre prevendo o próximo passo. Ele antecipa o próximo tempo, o próximo grau e, acima de tudo, o alívio harmônico de voltar para a nota de casa (a <strong>tônica</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Pensamentos inacabados continuam ativos:</strong> quando uma frase conhecida para em um grau tenso, como a dominante ou a sensível, o ouvido percebe que falta a chegada. Como no <strong>efeito Zeigarnik</strong> das tarefas inacabadas, o cérebro mantém ideias musicais abertas mais perto da superfície do que as bem resolvidas.</li>
+          <li><strong>Feito para dar a volta:</strong> muitos refrões pop e loops de 4 acordes nunca repousam em uma tônica final. O último acorde e a anacruse se inclinam direto para o compasso 1: um loop infinito de propósito.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Sinta a atração: aberto ou resolvido?</h4>
+          <p>Ouça primeiro a versão aberta: ela para na sensível, <strong>Si</strong>, sobre a dominante, e a mente quase completa sozinha o <strong>Dó</strong> que falta. Depois ouça a mesma frase chegar em paz ao repouso:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Final aberto (puxa para a frente)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Final fechado (repousa)</button>
+          </div>
+        </div>
+
+        <h3>3. Memória musical: o loop da escuta interna</h3>
+        <p>
+          Você consegue ouvir uma melodia na cabeça sem caixa de som graças à <strong>alça fonológica</strong> da memória de trabalho. É o mesmo bloquinho mental que guarda um número de telefone enquanto você o repete em silêncio; só que aqui ele guarda altura, timbre e ritmo.
+        </p>
+        <p>
+          Nesse loop, escuta e movimento estão muito ligados: até cantar em silêncio, só na cabeça, ativa áreas motoras da voz, da respiração e do pulso. Quando uma melodia já está bem gravada na memória de longo prazo, ela costuma aparecer sempre que a atenção está só levemente ocupada: escovando os dentes, caminhando, no banho ou pegando no sono.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Gatilhos comuns do dia a dia</h5>
+            <p>Uma palavra solta da letra, um ritmo parecido, como passos ou a seta do carro, um lugar conhecido ou simplesmente uma rotina tranquila, com a mente em ponto morto.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Por que isso ajuda no treino auditivo</h5>
+            <p>É exatamente esse loop interno que move a <strong>audiação</strong>: ouvir por dentro, em silêncio, intervalos, graus da escala e melodias. Se músicas grudam na sua cabeça, sua memória musical já está bem acordada.</p>
+          </div>
+        </div>
+
+        <h3>4. Transformar em treino e deixar ir</h3>
+        <p>
+          Em vez de brigar com uma melodia teimosa, trate-a como um pequeno exercício de escuta: qual salto cria o gancho? A frase termina suspensa ou repousa com calma na tônica? Muitas vezes, essa mudança para a escuta curiosa já basta para desfazer o loop.
+        </p>
+        <p>
+          Se a música ainda se recusar a ir embora, quatro passos simples costumam ajudar:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Ouça até um final de verdade:</strong> dê ao cérebro a resolução que ele procura. Ouvir a música terminar com clareza muitas vezes fecha a expectativa aberta.</li>
+          <li><strong>Dê outra tarefa à memória de trabalho:</strong> uma palavra cruzada rápida, ler em voz alta ou fazer contas de cabeça usam o mesmo loop interno e empurram a melodia de lado com suavidade.</li>
+          <li><strong>Ouça uma melodia curta e resolvida:</strong> uma melodia simples com cadência final clara pode substituir o trecho preso na memória de trabalho.</li>
+          <li><strong>Não force:</strong> quem tenta com todas as forças <em>não</em> pensar em uma melodia fica conferindo se ela ainda está lá, e o loop recomeça a cada vez.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Ir para a referência de Melodia →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Artigo: Magnetismo musical →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Artigo: Por que meus erros voltam? →</button>
         </div>
       </div>
     `,

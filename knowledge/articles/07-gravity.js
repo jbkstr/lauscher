@@ -12,7 +12,7 @@ registerArticle({
     "es": "Magnetismo musical: nota sensible y tritono",
     "it": "Magnetismo musicale: sensibile e tritono",
     "nl": "Magnetisme in het oor: leidtoon & tritonus",
-    "da": "Magnetisme i øret: Ledetone og tritonus",
+    "da": "Ledetonen og spændingen i en tritonus",
     "no": "Magnetisme i øret: Ledetone og tritonus",
     "pl": "Muzyczny magnetyzm: dźwięk prowadzący i tryton",
     "tr": "Müzikal mıknatıs: yeden ses ve triton",
@@ -22,6 +22,7 @@ registerArticle({
     sv: "Magnetism i örat: ledton & tritonus",
     el: "Μουσικός μαγνητισμός: προσαγωγέας και τρίτονο",
     fi: "Musiikin vetovoima: johtosävel ja tritonus",
+    pt: "Magnetismo musical: sensível e trítono",
     ja: "音楽の引力：導音とトライトーン"
   }),
   subtitle: text({
@@ -31,7 +32,7 @@ registerArticle({
     "es": "Cómo dos semitonos hacen que tu cerebro quiera resolver",
     "it": "Come due semitoni fanno venire al cervello la voglia di risolvere",
     "nl": "Hoe twee halve tonen je brein laten verlangen naar oplossing",
-    "da": "Hvordan to halvtoner får vores hjerne til at længes efter opløsning",
+    "da": "Lyt efter to halvtonetrin, når dominanten går til tonika",
     "no": "Hvordan to halvtoner får hjernen vår til å lengte etter oppløsning",
     "pl": "Jak dwa kroki półtonowe zmuszają mózg do wyczekiwania rozwiązania",
     "tr": "İki yarım tonun beynimizde nasıl güçlü bir çözülme isteği yarattığı",
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Så får två halvtoner hjärnan att längta efter upplösning",
     el: "Πώς δύο ημιτόνια κάνουν το μυαλό σου να λαχταρά τη λύση",
     fi: "Miten kaksi puolisävelaskelta saa aivosi kaipaamaan purkausta",
+    pt: "Como dois semitons fazem seu cérebro pedir resolução",
     ja: "2つの半音が、解決を求めさせるわけ"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Spänning & upplösning",
     el: "Ένταση και λύση",
     fi: "Jännite ja purkaus",
+    pt: "Tensão e resolução",
     ja: "緊張と解放"
   }),
   render: articleBody(html({
@@ -260,25 +263,25 @@ registerArticle({
         <span class="k-card-tag tag-sage">Harmonisk tyngdekraft</span>
         <h2>Hvorfor trækker musik os mod sig som en magnet?</h2>
         <p class="article-lead">
-          Når vi lytter til tonal musik, opfatter vi ikke toner isoleret, men kender kræfter mellem dem – næsten som tyngdekraft eller magnetisme. To fænomener står for det meste af denne kraften.
+          Forestil dig, at en melodi standser lige før den sidste tone. Hvilken tone får du lyst til at synge? I dur og mol kan du ofte høre, hvor en tone er på vej hen. Her prøver vi det først med en enkelt tone og dernæst med to stemmer i en akkord.
         </p>
 
         <h3>1. Ledetonen (7 → 1)</h3>
         <p>
-          I en durskala ligger det kun ét eneste halvtonetrin mellem den 7. tonen (i c-dur er det <strong>H</strong>) og den øvre grundtone (<strong>C</strong>). Spiller du en skala fra C op til H og stopper brat, protesterer øret nærmest af sig selv:
+          Fra 7. trin i durskalaen til grundtonen i næste oktav er der kun en halvtone. I c-dur går du fra <strong>H</strong> til <strong>C</strong>. Syng skalaen fra C op til H, og hold en pause. Kan du høre den sidste tone for dig?
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala til H (uopløst!)</button>
           <button class="btn-tool" data-play-custom="leading-tone">▶ Hør opløsning H → C</button>
         </div>
 
-        <h3>2. Tritonuskollapsen (V7 → I)</h3>
+        <h3>2. Sådan opløses en tritonus (V7 → I)</h3>
         <p>
-          Enda stærkere bliver dragningen når vi lægger til den lille septim (<strong>F</strong>) på dominanten (g-dur). Nu mødes to tangenter i akkorden <strong>G7</strong> som gnider mod hinanden i afstanden til en <strong>tritonus</strong>:
+          Tilføj tonen <strong>F</strong> til dominantakkorden i c-dur. Nu hører du <strong>G7</strong>. Mellem H og F er der seks halvtoner, en <strong>tritonus</strong>. Følg én stemme ad gangen, når G7 går til C.
         </p>
         <ul class="article-steps-list">
-          <li><strong>H</strong> (7. trin) vil en halvtone op til <strong>C</strong>.</li>
-          <li><strong>F</strong> (4. trin) vil en halvtone ned til <strong>E</strong>.</li>
+          <li>Syng <strong>H</strong> en halvtone op til <strong>C</strong>.</li>
+          <li>Syng derefter <strong>F</strong> en halvtone ned til <strong>E</strong>.</li>
         </ul>
         <div class="article-highlight-box">
           <h4>Hør begge toner isoleret idet de falder indover:</h4>
@@ -572,6 +575,38 @@ registerArticle({
           <h4>Kuuntele, miten molemmat johtavat sävelet painuvat sisäänpäin:</h4>
           <p>Ensin F ja H soivat yhdessä terävässä jännitteessä, sitten ne puristuvat sisäänpäin E:ksi ja C:ksi (pelkkä vapautus):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Kuuntele tritonuksen purkaus (F+H → E+C)</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Gravidade harmônica</span>
+        <h2>Por que a música nos puxa para casa como a gravidade?</h2>
+        <p class="article-lead">
+          Na música tonal, não ouvimos notas como pontos isolados: sentimos forças magnéticas entre elas. Dois pequenos mecanismos de semitom fazem quase todo o trabalho.
+        </p>
+
+        <h3>1. A sensível (7 → 1)</h3>
+        <p>
+          Na escala maior, só um semitom separa o 7º grau (<strong>Si</strong> em Dó maior) da tônica aguda (<strong>Dó</strong>). Toque a escala de Dó até Si, pare bem ali, e o ouvido praticamente exige a última nota:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Escala que para no Si (sem resolução!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Ouvir a resolução Si → Dó</button>
+        </div>
+
+        <h3>2. A resolução do trítono (V7 → I)</h3>
+        <p>
+          Acrescente a 7ª menor (<strong>Fá</strong>) ao acorde de dominante (Sol maior), formando <strong>G7</strong>, e de repente duas notas se chocam em um <strong>trítono</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Si</strong> (7º grau) quer subir um semitom até <strong>Dó</strong>.</li>
+          <li><strong>Fá</strong> (4º grau) quer descer um semitom até <strong>Mi</strong>.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Ouça as duas notas-guia fecharem para dentro:</h4>
+          <p>Primeiro, Fá e Si soam juntas em forte tensão; depois, fecham-se sobre Mi e Dó (puro alívio):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Ouvir a resolução do trítono (Fá+Si → Mi+Dó)</button>
         </div>
       </div>
     `,

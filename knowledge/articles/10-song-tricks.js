@@ -12,7 +12,7 @@ registerArticle({
     "es": "Las mejores canciones de referencia para los intervalos",
     "it": "Le migliori canzoni di riferimento per gli intervalli",
     "nl": "De beste nummers als ezelsbruggetje voor het herkennen van intervallen",
-    "da": "De bedste sang-huskereglerne for intervaller",
+    "da": "De bedste huskeregler for intervaller",
     "no": "De beste låt-huskereglene for intervaller",
     "pl": "Ściągawka melodii do interwałów",
     "tr": "Aralıklar için en iyi referans şarkılar",
@@ -22,6 +22,7 @@ registerArticle({
     sv: "De bästa låtarna att känna igen intervall med",
     el: "Τα καλύτερα τραγούδια για να αναγνωρίζεις διαστήματα",
     fi: "Parhaat laulut intervallien tunnistamiseen",
+    pt: "As melhores músicas para reconhecer intervalos",
     ja: "音程を覚える、おすすめの曲"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Från hajmotivet till Star Wars och Simpsons",
     el: "Από το μοτίβο του «Jaws» ως το Star Wars και τους Simpsons",
     fi: "Tappajahain motiivista Tähtien sotaan ja Simpsoneihin",
+    pt: "Do motivo de Tubarão a Star Wars e Os Simpsons",
     ja: "「ジョーズ」から「スター・ウォーズ」「ザ・シンプソンズ」まで"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Praktisk guide",
     el: "Πρακτικός οδηγός",
     fi: "Käytännön opas",
+    pt: "Guia prático",
     ja: "練習のヒント"
   }),
   render: variants({
@@ -291,9 +294,9 @@ registerArticle({
     da: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Huskeregler</span>
-        <h2>Genkend intervaller straks på kendte sangåpninger</h2>
+        <h2>Genkend intervaller straks på kendte sangindledninger</h2>
         <p class="article-lead">
-          Den raskeste mentale genvejen for at genkende ethvert tonespring er at forbind det til de to første toner i en uforglemmelig melodi. Her er snydesedlen din for opadgående intervaller:
+          Tænk på begyndelsen af en melodi, du kender. Syng kun det første spring. Prøv så at synge det fra en anden begyndelsestone. Her er nogle melodier, der kan hjælpe dig med at huske intervaller opad.
         </p>
 
         <div class="song-cheat-grid">
@@ -342,7 +345,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Ren kvint (P5)</strong>
-              <span>Star Wars / Blinke, blinke stjernelill</span>
+              <span>Star Wars / Blinke, blinke, stjernelille</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P5">▶ Lyt</button>
           </div>
@@ -1259,6 +1262,81 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ Kuuntele</button>
+          </div>
+        </div>
+      </div>
+    `,
+    pt: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Âncoras de memória</span>
+        <h2>Reconheça intervalos na hora com começos famosos</h2>
+        <p class="article-lead">
+          O atalho mental mais rápido para reconhecer um salto é ligá-lo às duas primeiras notas de uma melodia inesquecível. Aqui está a sua cola para intervalos ascendentes:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>2ª menor (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Tema de Tubarão / A Pantera Cor-de-Rosa</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2ª maior (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Parabéns pra você (2ª → 3ª nota) / Noite feliz</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3ª menor (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3ª maior (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4ª justa (4J)</strong>
+              <span>Hino Nacional Brasileiro / Harry Potter</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Trítono (TT)</strong>
+              <span>Os Simpsons (“The Simp-sons”) / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5ª justa (5J)</strong>
+              <span>Star Wars / Brilha, brilha, estrelinha</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>6ª maior (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Ouvir</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>8ª justa (8J)</strong>
+              <span>Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Ouvir</button>
           </div>
         </div>
       </div>

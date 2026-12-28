@@ -22,6 +22,7 @@ registerArticle({
     "sv": "Varför hör jag tonen men missar den när jag sjunger?",
     "el": "Γιατί ακούω τη νότα αλλά δεν την πετυχαίνω όταν τραγουδάω;",
     fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?",
+    pt: "Por que ouço a nota, mas não acerto ao cantar?",
     ja: "聴こえているのに、なぜ歌うとずれる？"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     "sv": "Håll kvar en ton i huvudet och nynna den utan mikrofon",
     "el": "Κράτησε μια νότα στο μυαλό σου και σιγοτραγούδησέ τη χωρίς μικρόφωνο",
     fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia",
+    pt: "Guarde uma nota na mente e murmure-a sem microfone",
     ja: "音を頭の中に保って、マイクなしでハミングで返す"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     "sv": "Träffa tonen",
     "el": "Πώς να πετύχεις τη νότα",
     fi: "Säveleen osuminen",
+    pt: "Acertar as notas",
     ja: "音の高さを合わせる"
   }),
   render: articleBody(html({
@@ -337,32 +340,32 @@ registerArticle({
       <div class="article-body">
         <span class="k-card-tag tag-sage">Lytteforsøg</span>
         <h2>Hører du stadig tonen når det bliver stille?</h2>
-        <p class="article-lead">Vælg en tone som er behagelig at nynne. Lad den klinge ud. Spil den en gang til i hovedet før du nynner den på »mmm«. Du behøver ingen mikrofon til dette forsøget.</p>
+        <p class="article-lead">Vælg en tone som er behagelig at nynne. Lad den klinge ud. Spil den en gang til i hovedet før du nynner den på »mmm«. Du behøver ingen mikrofon til dette forsøg.</p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Lav tone</button>
           <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Midterste tone</button>
           <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Høj tone</button>
         </div>
-        <p>Fortsæt at nynne og tryk på den samme knap en gang til. Ligger din stemme over tonen, under den eller præcis på den? Hvis du er usikker, kan du la stemmen glid lidt opad. Bliver afstanden større, prøver du nedad.</p>
+        <p>Bliv ved med at nynne, og tryk på den samme knap igen. Ligger din stemme over eller under tonen, eller rammer du den præcist? Er du i tvivl, så lad stemmen glide lidt opad. Bliver afstanden større, så prøv nedad i stedet.</p>
 
         <div class="article-highlight-box">
           <h3>Er den anden tone højere eller lavere?</h3>
-          <p>Lyt til begge toneparrene og afgør om det går op eller ned i hvert par. Kun lyt i første omgang. Spil så hvert par igen og nyn kun den anden tone.</p>
+          <p>Lyt til begge tonepar og afgør om det går op eller ned i hvert par. Kun lyt i første omgang. Spil så hvert par igen og nyn kun den anden tone.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonepar A</button>
             <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonepar B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Hvor ender de to toneparrene?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Hvor ender de to tonepar?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>I par <strong>A</strong> går det opad, og i par <strong>B</strong> går det nedad. Begge ender på samme tone. Fortsæt at nynne den anden tone i A mens du spiller af B. Den første tone i B ligger over din stemme. Har du holdt tonehøjden, rammer den anden tone din stemme præcis.</p>
+              <p>I par <strong>A</strong> går det opad, og i par <strong>B</strong> går det nedad. Begge ender på samme tone. Fortsæt med at nynne den anden tone i A mens du spiller af B. Den første tone i B ligger over din stemme. Har du holdt tonehøjden, rammer den anden tone din stemme præcis.</p>
               <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Sammenlign med måltonen</button>
             </div>
           </details>
         </div>
 
         <h3>Hvorfor får du til at høre tonen før du klarer at synge den?</h3>
-        <p>For at si »højere« behøver du kun at <strong>sammenligne</strong> to toner. For at synge en tone du har hørt, må du også kunne <strong>forestille dig</strong> tonehøjden når det er stille. Så må stemmen <strong>sette ind</strong> i præcis den højden fra første »mmm«. Du kan høre med en gang at du startet for lavt, og alligevel behøve lidt tid til at finde tonen.</p>
+        <p>For at afgøre, hvilken tone der er højest, skal du kunne <strong>sammenligne</strong> to toner. Når du synger efter, skal du også kunne <strong>forestille dig</strong> tonen i stilheden og <strong>sætte ind</strong> i den rigtige tonehøjde. Måske hører du straks, at du begynder for dybt, selv om det tager lidt tid at finde tonen med stemmen.</p>
         <p>Prøv igen. Denne gang nynner du med mens tonen stadig klinger. Tag en kort pause og sæt ind igen når det er stille. Når det går let, kan du vente et ekstra åndedrag før du begynder.</p>
 
         <h3>Lidt for højt eller en hel oktav op?</h3>
@@ -371,11 +374,11 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Lille afstand</button>
           <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ En oktav</button>
         </div>
-        <p>I det første eksemplet ligger den anden tone mindre end en halvtone højere. Det holder med en lille justering. I det andet hører du tonen <strong>D</strong> to gange. Den høje D-en svinger dobbelt så fort. Tonerne klinger så godt sammen at du kan synge med en hel oktav højere uden at mærke det med en gang.</p>
+        <p>I det første eksempel ligger den anden tone mindre end en halvtone højere. Det holder med en lille justering. I det andet hører du tonen <strong>D</strong> to gange. Den høje D-en svinger dobbelt så fort. Tonerne klinger så godt sammen at du kan synge med en hel oktav højere uden at mærke det med det samme.</p>
         <p>Er den lave D-en for lav for dig, kan du bruge den høje D-en som måltone. Nu kan du lytte efter om du må lidt op eller ned, i et beliggenhed som er behagelig for stemmen.</p>
 
         <h3>Når du kommer ind i omkvædet</h3>
-        <p>Spil starten af et omkvæd du kender godt, og sæt på pause lige efter første tone. Spol nogle sekunder tilbage. Nyn tonen svagt før sangstemmen kommer ind. Hvor havner du hvis du prøver igen og synger det første ordet med en gang?</p>
+        <p>Spil starten af et omkvæd du kender godt, og sæt på pause lige efter første tone. Spol nogle sekunder tilbage. Nyn tonen svagt før sangstemmen kommer ind. Hvor havner du hvis du prøver igen og synger det første ordet med det samme?</p>
         <p>Vil du ha tilbagemelding via mikrofonen, kan du prøve »<strong>Syng trin</strong>«.</p>
       </div>`,
     no: `
@@ -782,6 +785,51 @@ registerArticle({
         <h3>Mukaan kertosäkeeseen</h3>
         <p>Soita tutun kertosäkeen alku ja pysäytä heti ensimmäisen sävelen jälkeen. Palaa muutama sekunti taaksepäin. Hyräile sävel hiljaa ennen kuin laulu alkaa. Mihin osut, kun yrität uudelleen ja laulat ensimmäisen sanan suoraan?</p>
         <p>Jos haluat palautetta mikrofonin kautta, kokeile harjoitusta <strong>Laula sävelasteita</strong>.</p>
+      </div>`,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>Você ainda ouve a nota quando ela se cala?</h2>
+        <p class="article-lead">Escolha uma nota confortável para murmurar. Deixe-a sumir. Ouça-a de novo na cabeça e então murmure em “mmm”. Este experimento não precisa de microfone.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Nota grave</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Nota média</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Nota aguda</button>
+        </div>
+        <p>Continue murmurando e toque no mesmo botão outra vez. Sua voz está acima da nota, abaixo ou exatamente nela? Na dúvida, deslize um pouco para cima. Se a distância aumentar, tente deslizar para baixo.</p>
+
+        <div class="article-highlight-box">
+          <h3>A segunda nota é mais aguda ou mais grave?</h3>
+          <p>Ouça os dois pares e decida para que lado cada um vai. Por enquanto, só ouça. Depois toque cada par de novo e repita murmurando só a segunda nota.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par de notas A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par de notas B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Onde os dois pares chegam?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>O par <strong>A</strong> sobe e o par <strong>B</strong> desce. Os dois chegam à mesma nota. Continue murmurando a segunda nota de A enquanto toca B. A primeira nota soa acima da sua voz. Se você manteve a altura, a segunda coincide com ela.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Conferir a nota-alvo</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Por que você ouve antes de conseguir cantar?</h3>
+        <p>Para dizer “mais aguda”, basta <strong>comparar</strong> duas notas. Para repetir uma delas cantando, também é preciso <strong>imaginar</strong> a altura no silêncio. Depois, a voz precisa <strong>começar</strong> exatamente nessa altura, desde o primeiro “mmm”. Dá para ouvir na hora que você começou baixo demais e mesmo assim precisar de um momento para achar a nota.</p>
+        <p>Tente de novo. Desta vez, murmure junto enquanto a nota ainda soa. Pare por um momento e volte no silêncio. Quando isso ficar fácil, espere mais uma respiração antes de começar.</p>
+
+        <h3>Um pouquinho alto ou uma oitava inteira acima?</h3>
+        <p>Os dois exemplos começam na nota grave de antes. Quanto a sua voz precisaria subir em cada um?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Pequena diferença</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Uma oitava</button>
+        </div>
+        <p>No primeiro exemplo, a segunda nota está menos de um semitom acima. Uma pequena correção basta. No segundo, as duas notas são <strong>Ré</strong>. O Ré agudo vibra duas vezes mais rápido. As duas notas se fundem tão bem que talvez você cante uma oitava inteira acima sem perceber de início.</p>
+        <p>Se o Ré grave for grave demais para você, use o Ré agudo como alvo. Agora você pode prestar atenção em pequenas correções para cima ou para baixo em uma região confortável.</p>
+
+        <h3>Entrar no refrão</h3>
+        <p>Toque o começo de um refrão conhecido e pause logo depois da primeira nota. Volte alguns segundos. Murmure a nota baixinho antes de a voz entrar. Onde você chega quando tenta de novo, desta vez cantando logo a primeira palavra?</p>
+        <p>Se quiser um retorno pelo microfone, experimente <strong>Cantar graus</strong>.</p>
       </div>`,
     ja: `
       <div class="article-body">

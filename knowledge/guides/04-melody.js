@@ -20,6 +20,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     sv: "Guide • Melodier",
     el: "Οδηγός • Μελωδίες",
     fi: "Näin se toimii: Melodiat",
+    pt: "Como funciona • Melodias",
     ja: "仕組み • メロディ"
   }),
   title: text({
@@ -39,6 +40,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     sv: "Så fungerar meloditräningen",
     el: "Πώς λειτουργεί η εξάσκηση στις μελωδίες",
     fi: "Näin melodiaharjoitus toimii",
+    pt: "Como funciona o treino de melodias",
     ja: "メロディの練習の仕組み"
   }),
   lead: text({
@@ -48,7 +50,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "es": "Une tu oído de solfeo al sentido del ritmo directamente en el pentagrama: tras una cadencia breve y un compás de cuenta previa oyes una frase y la resuelves nota a nota. Otros ejercicios sirven para comparar, seguir una voz y cantar.",
     "it": "Unisci l’orecchio del solfeggio al senso del ritmo direttamente sul pentagramma: dopo una breve cadenza e una battuta di conteggio senti una frase e la risolvi nota per nota. Altri esercizi servono a confrontare, seguire una voce e cantare.",
     "nl": "Hier combineer je je solfège-gehoor met echt maatgevoel rechtstreeks op de notenbalk: na een korte cadens en één maat aftellen hoor je een frase en los je die noot voor noot op. Daarnaast zijn er oefeningen om frasen te vergelijken, afzonderlijke stemmen eruit te pikken en te zingen.",
-    "da": "Her kobler du solfège-dit øre med ægte taktfølelse lige i nodesystemet: Efter en kort kadence og én takt optælling hører du en frase og løser den tone for tone. I tillæg kommer øvelser i at sammenligne fraser, lytte ud enkeltstemmer og synge.",
+    "da": "Her kobler du solfège-dit øre med ægte taktfølelse lige i nodesystemet: Efter en kort kadence og én takt indtælling hører du en frase og løser den tone for tone. I tillæg kommer øvelser i at sammenligne fraser, lytte ud enkeltstemmer og synge.",
     "no": "Her kobler du solfège-øret ditt med ekte taktfølelse rett i notesystemet: Etter en kort kadens og én takt opptelling hører du en frase og løser den tone for tone. I tillegg kommer øvelser i å sammenligne fraser, lytte ut enkeltstemmer og synge.",
     "pl": "Połącz słyszenie stopni w tonacji z pulsem rytmicznym prosto na pięciolinii: po krótkiej kadencji i takcie odliczania słyszysz frazę i rozwiązujesz ją nuta po nucie. Inne ćwiczenia uczą porównywać, śledzić pojedyncze głosy i śpiewać.",
     "tr": "Solfej kulağını ritim duygunla doğrudan dizekte birleştir: kısa bir kadans ve bir ölçülük ön sayımdan sonra bir cümle duyar ve onu nota nota çözersin. Diğer alıştırmalarda karşılaştırır, tek sesleri takip eder ve şarkı söylersin.",
@@ -58,6 +60,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     sv: "Kombinera ditt solfègeöra med riktig musikalisk frasering direkt i ett notsystem med fem linjer: efter en kort kadens och en takts inräkning hör du en fras och löser den ton för ton. I andra övningar jämför du fraser, följer enskilda stämmor och sjunger.",
     el: "Συνδύασε το αυτί του σολφέζ με αληθινές μουσικές φράσεις, κατευθείαν στο πεντάγραμμο: μετά από μια σύντομη πτώση και ένα μέτρο προμέτρημα ακούς μια φράση και τη λύνεις νότα νότα. Σε άλλες ασκήσεις συγκρίνεις φράσεις, ακολουθείς μία φωνή και τραγουδάς.",
     fi: "Yhdistät solmisaatiokorvasi oikeisiin musiikillisiin fraaseihin suoraan viiden viivan nuottiviivastolla: lyhyen kadenssin ja yhden tahdin sisäänlaskun jälkeen kuulet fraasin ja ratkaiset sen sävel kerrallaan. Muissa harjoituksissa vertaat fraaseja, seuraat yksittäisiä stemmoja ja laulat.",
+    pt: "Junte o ouvido de solfejo com frases musicais de verdade, direto na pauta de 5 linhas: depois de uma cadência curta e um compasso de contagem, você ouve uma frase e a resolve nota por nota. Outros exercícios são para comparar frases, seguir uma voz e cantar.",
     ja: "階名を聴き取る耳を、本物のフレーズと五線に結びつけます。短いカデンツと1小節のカウントのあとにフレーズが流れ、1音ずつ解いていきます。ほかの練習では、フレーズを比べたり、1つの声部を追ったり、歌ったりします。"
   }),
   sections: html({
@@ -262,9 +265,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     da: `
       <h3>Løse melodier efter øret</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadence, optælling og ægte nodesystem:</strong> En referencekadence (<code>I – vi – IV – V</code>) stiller øret ind på tonearten. Efter 1 takt optælling klinger en kort frase, synlig som nodebillede i det 5-linjers nodesystemet.</li>
+        <li><strong>1. Kadence, indtælling og ægte nodesystem:</strong> En referencekadence (<code>I – vi – IV – V</code>) stiller øret ind på tonearten. Efter 1 takt indtælling klinger en kort frase, synlig som nodebillede i det 5-linjers nodesystemet.</li>
         <li><strong>2. Valgbare melodistiler:</strong> På valgskærmen vælger du mellem <strong>Rytmisk melodi</strong> (nodeværdierne står allerede i systemet, fokus på tonehøjde), <strong>Kombidiktat</strong> (løs både tonehøjde på klaviaturet <em>og</em> nodeværdi <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> nedenfor i valgfri rækkefølge) og <strong>Jævn (basis)</strong> (rolige halvnoder til at begynde med).</li>
-        <li><strong>3. Løs trin for trin i nodebilledet:</strong> Så snart en tone er løst, dukker <strong>solfège-stavelsen</strong> (eller trintalet <code>1–7</code>) op lige under noden, og fokus flytter sig videre til næste spørgsmålstegn.</li>
+        <li><strong>3. Løs trin for trin i nodebilledet:</strong> Så snart en tone er løst, dukker <strong>solfège-stavelsen</strong> (eller trinnummeret <code>1–7</code>) op lige under noden, og fokus flytter sig videre til næste spørgsmålstegn.</li>
         <li><strong>4. Gentag og tryk på enkelttoner:</strong> Med <strong>▶ Afspil</strong> hører du hele frasen igen uden at miste fremgang. <strong>Tone igen</strong> (eller at trykke på en allerede løst/aktiv node i systemet) spiller kun denne tone med en kort forhåndspuls.</li>
       </ul>
 
@@ -276,7 +279,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Niveau 4 – Harmonisk mol:</strong> Molskalaen med forhøjet ledetone (<code>Ti</code>).</li>
         <li><strong>Niveau 5 og 6 – Lange fraser:</strong> Flere toner og treklangsspring, først i dur, så i harmonisk mol.</li>
         <li><strong>Toneart og omfang:</strong> Over niveaulisten vælger du <strong>c-dur / c-mol</strong> eller <strong>Tilfældige tonearter</strong>, og <strong>1 oktav</strong> eller <strong>Flere oktaver</strong>. Fremgangen tælles separat for hver kombination. »Også øvet« nævner ved hvert niveau de andre kombinationer du allerede kan.</li>
-        <li><strong>Hjælpere:</strong> Øverst styrer du <strong>Toneart</strong>, <strong>Puls: På/Af</strong> og <strong>Tempo (BPM)</strong>; nederst ligger <strong>Tonika (Do)</strong>, <strong>Auto-næste</strong> (til venstre), <strong>Lyt kun</strong> og <strong>kategoriprøven</strong>.</li>
+        <li><strong>Hjælpere:</strong> Øverst styrer du <strong>Toneart</strong>, <strong>Puls: Til/Fra</strong> og <strong>Tempo (BPM)</strong>; nederst ligger <strong>Tonika (Do)</strong>, <strong>Auto-næste</strong> (til venstre), <strong>Lyt kun</strong> og <strong>kategoriprøven</strong>.</li>
       </ul>
 
       <h3>Sammenligne og beskrive melodier</h3>
@@ -286,8 +289,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
       <h3>Flerstemmig, jazz og sang</h3>
       <ul class="article-steps-list">
         <li><strong>Genkend stemmer:</strong> Flere stemmer klinger sammen. Vælg nodebilledet for den angivne stemme.</li>
-        <li><strong>To lyttespørgsmål:</strong> Hør en frase og svar på begge spørgsmåler før du tjekker.</li>
-        <li><strong>Jazzfraser:</strong> Korte jazzmotiver, fra genkending og udfylding til swingdiktat.</li>
+        <li><strong>To lyttespørgsmål:</strong> Lyt til en frase, og besvar begge spørgsmål, før du tjekker dine svar.</li>
+        <li><strong>Jazzfraser:</strong> Korte jazzmotiver, fra genkendelse og udfyldning til swingdiktat.</li>
         <li><strong>Synge efter én stemme:</strong> Hør flere stemmer og syng den søgte alene bagefter. Kun tonefølgen tæller.</li>
         <li><strong>Syng melodier:</strong> Lauscher spiller en kort melodi, og du synger den efter. Via mikrofonen får du tilbagemelding på hver tone.</li>
       </ul>
@@ -587,6 +590,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Jazzfraasit:</strong> Lyhyitä jazzaiheita, tunnistamisesta ja täydentämisestä swingdiktaattiin.</li>
         <li><strong>Laula stemma perässä:</strong> Kuuntele useita ääniä ja laula sitten kysytty stemma yksin. Vain sävelten järjestys ratkaisee.</li>
         <li><strong>Laula melodioita:</strong> Lauscher soittaa lyhyen melodian, ja sinä laulat sen perässä. Mikrofonin kautta saat palautetta jokaisesta sävelestä.</li>
+      </ul>
+    `,
+    pt: `
+      <h3>Resolver melodias de ouvido</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Cadência, contagem &amp; pauta:</strong> uma sequência fixa de 4 acordes (<code>I – vi – IV – V</code>) firma a tonalidade no ouvido; depois vêm um compasso de contagem e uma frase curta, mostrada direto na pauta.</li>
+        <li><strong>2. Estilos à escolha:</strong> na tela da categoria, escolha <strong>Melodia rítmica</strong> (as durações já aparecem na pauta, e você resolve as alturas), <strong>Ditado completo</strong> (resolva a altura no teclado <em>e</em> a figura abaixo, <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code>, em qualquer ordem) ou <strong>Regular (básico)</strong> (mínimas iguais, para um começo tranquilo).</li>
+        <li><strong>3. Descobrir a pauta passo a passo:</strong> quando uma nota está totalmente resolvida, sua <strong>sílaba de solfejo</strong> (ou o número do grau <code>1–7</code>) aparece abaixo da pauta, e o foco passa ao próximo ponto de interrogação.</li>
+        <li><strong>4. Ouvir de novo &amp; tocar nas notas:</strong> toque em <strong>▶ Ouvir</strong> quando quiser, para repetir a frase inteira; as notas resolvidas continuam visíveis. <strong>Repetir a nota</strong> (ou um toque em uma nota resolvida ou atual na pauta) isola só essa nota, com um pulso curto de referência.</li>
+      </ul>
+
+      <h3>Níveis, tonalidades &amp; controles</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1 – Do–Fa:</strong> frases curtas com o tetracorde inferior (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Nível 2 – Sol–Do:</strong> frases curtas na região superior, com mais tensão (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Nível 3 – Tonalidade completa:</strong> os sete graus do solfejo (<code>Do</code> a <code>Do</code>).</li>
+        <li><strong>Nível 4 – Menor harmônica:</strong> a escala menor com a sensível elevada (<code>Ti</code>).</li>
+        <li><strong>Níveis 5 &amp; 6 – Frases longas:</strong> mais notas e saltos de tríade, primeiro em maior, depois em menor harmônica.</li>
+        <li><strong>Tonalidade e extensão:</strong> acima da lista de níveis, escolha <strong>Dó maior / Dó menor</strong> ou <strong>Tonalidades aleatórias</strong>, e <strong>1 oitava</strong> ou <strong>Várias oitavas</strong>. O progresso conta em separado para cada combinação. “Também praticado”, em um nível, mostra as outras combinações que você já conhece.</li>
+        <li><strong>Ajudas:</strong> acima da pauta, ajuste <strong>Tonalidade</strong>, <strong>Pulso: ligado/desligado</strong> e <strong>Andamento (BPM)</strong>; abaixo estão <strong>Tônica (Do)</strong>, <strong>Avançar automaticamente</strong> (embaixo, à esquerda), <strong>Só ouvir</strong> e a <strong>prova de categoria</strong>.</li>
+      </ul>
+
+      <h3>Comparar frases e reconhecer características</h3>
+      <p><strong>Achar a mudança:</strong> compare A com B. No nível 3, dois tempos formam um compasso. No nível 5, você ouve só uma versão. Conte a partir da esquerda para achar a nota errada na partitura.</p>
+      <p><strong>Características musicais:</strong> a frase fica mais forte ou mais suave? Preste atenção nos espaços entre as notas para julgar a articulação e no tempo entre os ataques para julgar o andamento. A terça acima da nota final ajuda a distinguir maior de menor.</p>
+
+      <h3>Várias vozes, jazz e canto</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ouvir vozes:</strong> várias vozes soam juntas. Escolha a notação da voz pedida.</li>
+        <li><strong>Duas perguntas de escuta:</strong> ouça uma frase e responda às duas perguntas antes de conferir.</li>
+        <li><strong>Frases de jazz:</strong> motivos curtos de jazz, de reconhecer e completar até o ditado em swing.</li>
+        <li><strong>Cantar uma das vozes:</strong> ouça várias vozes e depois cante sozinho a que foi pedida. Só conta a ordem das alturas.</li>
+        <li><strong>Cantar melodias:</strong> o Lauscher toca uma melodia curta, e você a repete cantando. O microfone dá retorno sobre cada nota.</li>
       </ul>
     `,
     ja: `

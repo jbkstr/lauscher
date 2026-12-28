@@ -22,6 +22,7 @@ registerArticle({
     sv: "Enharmonik: Är Fiss samma sak som Gess?",
     el: "Εναρμόνιες νότες: είναι η φα♯ ίδια με τη σολ♭;",
     fi: "Enharmonia: onko Fis sama kuin Ges?",
+    pt: "Enarmonia: Fá♯ é igual a Sol♭?",
     ja: "異名同音：F♯とG♭は同じ音？"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "En tangent, två namn: därför visar stavningen vart en ton vill",
     el: "Ένα πλήκτρο, δύο ονόματα: γιατί η γραφή δείχνει πού θέλει να πάει μια νότα",
     fi: "Yksi kosketin, kaksi nimeä: miksi kirjoitusasu kertoo, minne sävel haluaa",
+    pt: "Uma tecla, dois nomes: por que a escrita mostra para onde a nota quer ir",
     ja: "1つの鍵盤、2つの名前。書き方で、音の行き先がわかる"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Harmonik & notation",
     el: "Αρμονία και σημειογραφία",
     fi: "Harmonia ja nuottikirjoitus",
+    pt: "Harmonia e notação",
     ja: "和声と記譜"
   }),
   render: articleBody(html({
@@ -668,22 +671,22 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoni &amp; notation</span>
         <h2>Én tangent, to navn</h2>
         <p class="article-lead">
-          Mellem F og G på pianoet ligger det én enkelt svart tangent. Nogle gange hedder den Fis, anden gange Ges. Toner som klinger ens, men skrives forskellig, kaldes <strong>enharmonisk lige</strong>. At bytte ud det ene navnet med det andet kaldes <strong>enharmonisk forveksling</strong>.
+          Mellem F og G er der én sort tangent. Tonen kan hedde Fis eller Ges. På et ligesvævende klaver er de to toner <strong>enharmonisk ens</strong>. Når du skriver den samme klang med et andet tonenavn, kaldes det en <strong>enharmonisk omtydning</strong>.
         </p>
 
         <h3>Disse toner deler samme tangent</h3>
         <ul class="article-steps-list">
           <li><strong>Sorte tangenter:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = B. Det dansk-tyske B hedder internationalt B♭.</li>
-          <li><strong>Hvide tangenter:</strong> Eis = F, Fes = E, His = C, Ces = H. Også hvide tangenter kan altså ha fortegn.</li>
+          <li><strong>Hvide tangenter</strong> Eis = F, Fes = E, His = C, Ces = H. Et fortegn kan altså også føre til en hvid tangent.</li>
           <li><strong>Dobbelte fortegn:</strong> Fisis (F med dobbeltkryds) = G, Hesses (H med dobbelt-b) = A.</li>
         </ul>
 
         <h3>Hvorfor ét navn ikke er nok</h3>
         <p>
-          Dur- og molskalaer bruger hvert stamtonenavne præcis én gang. d-dur hedder derfor D – E – <strong>Fis</strong> – G – A – H – Cis. Med Ges ville det stået to forskellige G-er i skalaen og ingen F i det hele taget. I des-dur er det omvendt: Des – Es – F – <strong>Ges</strong> – As – B – C. Her ville Fis ødelagt mønsteret.
+          Dur- og molskalaer bruger hvert stamtonenavne præcis én gang. d-dur hedder derfor D – E – <strong>Fis</strong> – G – A – H – Cis. Med Ges ville det stået to forskellige G’er i skalaen og ingen F i det hele taget. I des-dur er det omvendt: Des – Es – F – <strong>Ges</strong> – As – B – C. Her ville Fis ødelagt mønsteret.
         </p>
         <p>
-          Det samme gælder for akkorder. Treklange bygges af tertser, altså af hver anden stamtone. c-mol skrives C – Es – G. C – Dis – G klinger ens på pianoet, men ser ikke længere ud som en treklang.
+          Det samme gælder for akkorder. Treklange bygges af tertser, altså af hver anden stamtone. c-mol skrives C – Es – G. C – Dis – G klinger ens på klaveret, men ser ikke længere ud som en treklang.
         </p>
 
         <h3>Skrivemåden viser retningen</h3>
@@ -692,7 +695,7 @@ registerArticle({
         </p>
         <div class="article-highlight-box">
           <h4>Lyttetjek: Gis eller As?</h4>
-          <p>Den midterste akkord indeholder den samme tangent begge gangene. I a-mol er den terts i E7 og trækker som ledetone opad mod A. I c-dur er den terts i f-mol og synker nedad mod G.</p>
+          <p>Den midterste akkord indeholder den samme tangent begge gange. I a-mol er den terts i E7 og trækker som ledetone opad mod A. I c-dur er den terts i f-mol og synker nedad mod G.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Kun tonen</button>
           </div>
@@ -702,7 +705,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Også intervaller skifter navn på denne måden. F – As er en <strong>lille terts</strong>, F – Gis en <strong>forstørret sekund</strong>. Begge spænder over tre halvtoner. Øret afgør ud fra sammenhængen, og notationen holder fast på denne afgørelsen.
+          Tæl først tonenavnene. Fra F til As er der tre navne, F, G og A. Derfor er F–As en <strong>lille terts</strong>. Fra F til Gis er der kun to navne, F og G. Derfor er F–Gis en <strong>forstørret sekund</strong>. Begge intervaller spænder over tre halvtoner og lyder ens i ligesvævende stemning.
         </p>
 
         <h3>Én tritonus, to mål</h3>
@@ -721,7 +724,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Komponister udnyder sådan dobbelttydighed til at glide overraskende ind i fjerne tonearter. Dette kaldes <strong>enharmonisk modulation</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitution</strong>.
+          Komponister udnytter sådan dobbelttydighed til at glide overraskende ind i fjerne tonearter. Dette kaldes <strong>enharmonisk modulation</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitution</strong>.
         </p>
 
         <h3>Også tonearter har dobbeltgængere</h3>
@@ -734,7 +737,7 @@ registerArticle({
 
         <h3>Klinger det virkelig altid ens?</h3>
         <p>
-          På piano og keyboard gør det det, for ligesvævende temperatur gør alle halvtoner lige store. I ren stemning derimod: Går man op to rene store tertser fra C, havner man på en Gis. As ligger én ren stor terts under den øvre C-en og er rundt 41 cent højere, altså næsten en halv halvtone.
+          På et ligesvævende klaver er Gis og As den samme tangent. Prøv nu at tænke i rene tertser. Går du to rene store tertser op fra C, får du Gis. Går du en ren stor terts ned fra det høje C, får du As. I denne stemning ligger As ca. 41 cent højere end Gis, næsten en halv halvtone.
         </p>
         <div class="article-highlight-box">
           <h4>Lyttetjek: ren Gis mod ren As</h4>
@@ -746,7 +749,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte endnu nærmere målet sit og bliver højere end As.
+          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte endnu nærmere sit mål og bliver højere end As.
         </p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-article-link="art-temperament">Til artiklen om stemning →</button>
@@ -1660,6 +1663,106 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="notation">Katso etumerkit nuottiviivastolla →</button>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonia &amp; notação</span>
+        <h2>Uma tecla, dois nomes</h2>
+        <p class="article-lead">
+          Entre Fá e Sol, o piano tem uma única tecla preta. Às vezes ela se chama Fá♯, às vezes Sol♭. Notas que soam iguais, mas se escrevem de forma diferente, são <strong>enarmônicas</strong>. Trocar um nome pelo outro se chama <strong>troca enarmônica</strong>.
+        </p>
+
+        <h3>Estas notas dividem a mesma tecla</h3>
+        <ul class="article-steps-list">
+          <li><strong>Teclas pretas:</strong> Dó♯ = Ré♭, Ré♯ = Mi♭, Fá♯ = Sol♭, Sol♯ = Lá♭, Lá♯ = Si♭.</li>
+          <li><strong>Teclas brancas:</strong> Mi♯ = Fá, Fá♭ = Mi, Si♯ = Dó, Dó♭ = Si. Ou seja, teclas brancas também podem ter acidente.</li>
+          <li><strong>Acidentes dobrados:</strong> Fá dobrado sustenido = Sol, Si dobrado bemol = Lá.</li>
+        </ul>
+
+        <h3>Por que um nome só não basta</h3>
+        <p>
+          Escalas maiores e menores usam cada nome de nota exatamente uma vez. Por isso, Ré maior se escreve Ré – Mi – <strong>Fá♯</strong> – Sol – Lá – Si – Dó♯. Com Sol♭, a escala teria dois tipos de Sol e nenhum Fá. Em Ré♭ maior é o contrário: Ré♭ – Mi♭ – Fá – <strong>Sol♭</strong> – Lá♭ – Si♭ – Dó. Aqui, Fá♯ quebraria o padrão.
+        </p>
+        <p>
+          O mesmo vale para acordes. Tríades são feitas de terças, ou seja, pulam sempre um nome de nota. Dó menor se escreve Dó – Mi♭ – Sol. Dó – Ré♯ – Sol soa igual no piano, mas já não parece uma tríade.
+        </p>
+
+        <h3>A escrita mostra a direção</h3>
+        <p>
+          Um sustenido costuma apontar para cima, um bemol para baixo: Sol♯ se inclina para Lá, e Lá♭ para Sol. Ouça primeiro a tecla sozinha e depois em dois contextos diferentes.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: Sol♯ ou Lá♭?</h4>
+          <p>O acorde do meio contém a mesma tecla nas duas vezes. Em Lá menor, ela é a terça do E7 e sobe para Lá, como sensível. Em Dó maior, é a terça do Fá menor e desce para Sol.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Só a nota</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Como Sol♯: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ Como Lá♭: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Os intervalos também mudam de nome assim. Fá – Lá♭ é uma <strong>terça menor</strong>, e Fá – Sol♯, uma <strong>segunda aumentada</strong>. Os dois têm três semitons. O ouvido decide pelo contexto, e a notação registra essa decisão.
+        </p>
+
+        <h3>Um trítono, dois destinos</h3>
+        <p>
+          Com o trítono, isso fica ainda mais interessante. As teclas Si e Fá pertencem ao G7 e, escritas como Dó♭ e Fá, também ao D♭7. Os dois acordes têm em comum o núcleo mais tenso, mas se resolvem em tonalidades completamente diferentes.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: mesma tensão, duas resoluções</h4>
+          <p>Si – Fá é uma quinta diminuta e se fecha em Dó – Mi. Dó♭ – Fá é uma quarta aumentada e se abre em Si♭ – Sol♭.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Só o trítono</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ D♭7 → G♭</button>
+          </div>
+        </div>
+        <p>
+          Na composição, essa ambiguidade permite chegar de surpresa a tonalidades distantes. Isso se chama <strong>modulação enarmônica</strong>. No jazz, é comum trocar o G7 diretamente por D♭7, o que se chama <strong>substituição tritonal</strong>.
+        </p>
+
+        <h3>Tonalidades também têm duplos</h3>
+        <p>
+          Fá♯ maior (6 ♯) e Sol♭ maior (6 ♭) usam as mesmas teclas do piano e se encontram embaixo, no círculo das quintas. Em outros pares, costuma vencer a escrita com menos acidentes: Ré♭ maior (5 ♭) em vez de Dó♯ maior (7 ♯), Si maior (5 ♯) em vez de Dó♭ maior (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Ir para o círculo das quintas →</button>
+        </div>
+
+        <h3>Elas soam mesmo sempre iguais?</h3>
+        <p>
+          No piano e no teclado, sim, porque no temperamento igual todos os semitons têm o mesmo tamanho. Na afinação pura, não: subindo duas terças maiores puras a partir de Dó, chega-se a um Sol♯. O Lá♭ fica uma terça maior pura abaixo do Dó agudo e é cerca de 41 cents mais alto, quase meio semitom.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: Sol♯ puro contra Lá♭ puro</h4>
+          <p>Compare primeiro as notas sozinhas. Juntas, elas se chocam claramente.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Sol♯ puro</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Lá♭ puro</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Os dois juntos</button>
+          </div>
+        </div>
+        <p>
+          Por isso, alguns órgãos e cravos do Renascimento e do Barroco tinham teclas pretas divididas. Quem canta ou toca cordas ajusta a altura ao contexto até hoje. Em melodias, uma sensível como Sol♯ muitas vezes se aproxima ainda mais da nota de chegada e fica mais alta que o Lá♭.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Ir para o artigo sobre afinação →</button>
+        </div>
+
+        <h3>Como encontrar a escrita certa</h3>
+        <ul class="article-steps-list">
+          <li><strong>Confira a tonalidade:</strong> se a nota pertence à escala, use o acidente da escala.</li>
+          <li><strong>Confira o acorde:</strong> escreva tríades e acordes de sétima de modo que se empilhem em terças.</li>
+          <li><strong>Confira a direção:</strong> notas de passagem cromáticas costumam ser escritas com ♯ subindo (Fá – Fá♯ – Sol) e com ♭ descendo (Sol – Sol♭ – Fá).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Ver acidentes na pauta →</button>
         </div>
       </div>
     `,

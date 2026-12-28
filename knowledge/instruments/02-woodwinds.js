@@ -9,7 +9,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
     "es": "Viento madera",
     "it": "Legni",
     "nl": "Houtblazers",
-    "da": "Treblæseinstrumenter",
+    "da": "Træblæsere",
     "no": "Treblåseinstrumenter",
     "pl": "Dęte drewniane",
     "tr": "Tahta üflemeliler",
@@ -19,6 +19,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
     sv: "Träblåsinstrument",
     el: "Ξύλινα πνευστά",
     fi: "Puupuhaltimet",
+    pt: "Madeiras",
     ja: "木管楽器"
   }),
   subtitle: text({
@@ -38,6 +39,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
     sv: "Luftström, enkelt & dubbelt rörblad, klangfärger & saxofon",
     el: "Φλάουτα, μονό και διπλό καλάμι, ηχοχρώματα και σαξόφωνο",
     fi: "Ilmasuihku, yksi- ja kaksiruokolehtiset, sointivärit ja saksofoni",
+    pt: "Sopro sem palheta, palheta simples e dupla, timbres e saxofone",
     ja: "エアリード、シングルリードとダブルリード、音色、サクソフォン"
   }),
   icon: variants({de: "inst-woodwinds"}),
@@ -60,6 +62,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       sv: "Luftpelarens akustik",
       el: "Ακουστική της στήλης αέρα",
       fi: "Ilmapatsaan akustiikka",
+      pt: "Acústica da coluna de ar",
       ja: "空気の柱の音響"
     }),
     tagClass: "tag-sage",
@@ -80,6 +83,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       sv: "3 sätt att skapa ton",
       el: "3 τρόποι παραγωγής ήχου",
       fi: "3 tapaa synnyttää ääni",
+      pt: "3 formas de produzir o som",
       ja: "3つの発音の仕組み"
     }),
     heading: text({
@@ -89,7 +93,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       "es": "Del soplo puro a las lengüetas vibrantes",
       "it": "Perché il sassofono di metallo appartiene ai legni",
       "nl": "Waarom de metalen saxofoon bij de houtblazers hoort",
-      "da": "Hvorfor saxofonen af metall regnes som treblæseinstrument",
+      "da": "Hvorfor hører saxofonen til træblæserne, når den er lavet af metal?",
       "no": "Hvorfor saksofonen av metall regnes som treblåseinstrument",
       "pl": "Dlaczego mosiężny saksofon należy do instrumentów dętych drewnianych",
       "tr": "Metal saksafon neden tahta üflemelilere girer?",
@@ -99,6 +103,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       sv: "Varför en saxofon av metall räknas som träblås",
       el: "Γιατί το μεταλλικό σαξόφωνο είναι ξύλινο πνευστό",
       fi: "Miksi metallinen saksofoni on puupuhallin",
+      pt: "Por que um saxofone de metal é um instrumento de madeira",
       ja: "金属のサクソフォンが木管楽器なのはなぜ？"
     }),
     body: text({
@@ -108,7 +113,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       "es": "A diferencia de las cuerdas, homogéneas, la madera reúne tres mecanismos sonoros muy contrastados: la flauta corta un chorro de aire contra un bisel afilado, el clarinete y el saxofón hacen batir una lámina de caña (<em>lengüeta simple</em>) sobre una boquilla, y el oboe y el fagot aprietan dos finas láminas una contra otra (<em>lengüeta doble</em>), lo que da a cada instrumento su color insustituible.",
       "it": "Ciò che definisce un legno non è il materiale (i flauti traversi oggi sono in argento o oro, i sassofoni in ottone), bensì <strong>la produzione del suono e i fori lungo il tubo</strong>: il flusso d’aria si spezza su uno spigolo (flauti), oppure una o due ance elastiche di canna mettono in vibrazione la colonna d’aria interna.",
       "nl": "Of een instrument bij de houtblazers hoort, hangt niet af van het materiaal (moderne dwarsfluiten zijn van zilver of goud, saxofoons van messing), maar van de <strong>klankopwekking en toongaten</strong>: óf een luchtstraal breekt tegen een scherpe rand (fluiten), óf één of twee veerkrachtige rietbladen brengen de luchtkolom van binnenuit in trilling.",
-      "da": "Det afgørende for placeringen blandt treblæseinstrumenterne er i dag ikke materialet (tværfløjter lages som regel af sølv/guld, saxofoner af messing), men <strong>lydproduktionen og overblæsningsteknikken via tonehull</strong>: Enten brydes en luftstråle mod en skarp kant (fløjter), eller så sætter ét eller to elastiske rørblade af siv luftsøjlen på indsiden i svingning.",
+      "da": "Hvorfor er en saxofon af messing en træblæser? Læg mærke til, <strong>hvordan lyden opstår</strong>. I en fløjte rammer luftstrømmen en kant. I en klarinet eller saxofon svinger et enkelt rørblad, mens oboen og fagotten har et dobbelt rørblad. I alle tilfælde sættes luften i røret i svingninger.",
       "no": "Det avgjørende for plasseringen blant treblåseinstrumentene er i dag ikke materialet (tverrfløyter lages som regel av sølv/gull, saksofoner av messing), men <strong>lydproduksjonen og overblåsingsteknikken via tonehull</strong>: Enten brytes en luftstråle mot en skarp kant (fløyter), eller så setter ett eller to elastiske rørblader av siv luftsøylen på innsiden i svingning.",
       "pl": "O przynależności nie decyduje materiał korpusu (współczesne flety bywają srebrne lub złote, a saksofony mosiężne), lecz <strong>sposób wzbudzania fali dźwiękowej i system klap</strong>: powietrze rozcina się o ostrą krawędź wargową (flety) albo wprawia w drganie jeden lub dwa elastyczne stroiki trzcinowe.",
       "tr": "Bir çalgının tahta üflemeli sayılmasını belirleyen şey gövde malzemesi (yan flütler gümüş/altın, saksafonlar pirinçtir) değil, <strong>ses üretme biçimi ve perde delikleridir</strong>: hava akımı keskin bir kenarda kırılır (flütler) ya da bir veya iki esnek kamış içerideki hava sütununu titreştirir.",
@@ -118,6 +123,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       sv: "Det är inte materialet som avgör (moderna flöjter är av silver eller guld, saxofoner av mässing) utan <strong>hur tonen bildas och tonhålen</strong>: antingen delas en luftström mot en vass kant (flöjter), eller så vibrerar ett eller två fjädrande rörblad i munstycket och sätter luftpelaren i svängning.",
       el: "Δεν κρίνει το υλικό (τα σύγχρονα φλάουτα είναι από ασήμι ή χρυσό, τα σαξόφωνα από ορείχαλκο), αλλά <strong>ο τρόπος που γεννιέται ο ήχος και οι οπές</strong>: ή ο αέρας σπάει πάνω σε μια κοφτερή ακμή (φλάουτα) ή ένα ή δύο ελαστικά καλάμια πάλλονται στο επιστόμιο και θέτουν σε κίνηση τη στήλη του αέρα.",
       fi: "Ratkaisevaa ei ole materiaali (nykyhuilut ovat hopeaa tai kultaa, saksofonit messinkiä), vaan <strong>äänen synty ja ääniaukot</strong>: joko ilmasuihku halkeaa terävään reunaan (huilut) tai yksi tai kaksi joustavaa ruokolehteä värähtelee suukappaleessa ja saa ilmapatsaan soimaan.",
+      pt: "O que decide não é o material (flautas modernas são de prata ou ouro, saxofones são de latão), mas a <strong>produção do som e os orifícios</strong>: ou um jato de ar se parte contra uma aresta (flautas), ou uma ou duas palhetas flexíveis de cana vibram na boquilha e colocam a coluna de ar em movimento.",
       ja: "分類を決めるのは材料ではありません（今のフルートは銀や金、サクソフォンは真ちゅうです）。決め手は<strong>音の出し方と音孔</strong>です。息が鋭い縁に当たって割れるか（フルート）、1枚または2枚の葦のリードがマウスピースで振動して、空気の柱を鳴らします。"
     })
   },
@@ -140,6 +146,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Tvärflöjt & piccolaflöjt",
         el: "Φλάουτο και πίκολο",
         fi: "Huilu ja pikkolo",
+        pt: "Flauta transversal e piccolo",
         ja: "フルートとピッコロ"
       }),
       icon: variants({de: "inst-flute"}),
@@ -160,6 +167,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Luftström (utan rörblad)",
         el: "Ρεύμα αέρα (χωρίς καλάμι)",
         fi: "Ilmasuihku (ei ruokolehteä)",
+        pt: "Jato de ar (sem palheta)",
         ja: "息を縁に当てる（リードなし）"
       }),
       tagClass: "tag-peach",
@@ -180,6 +188,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "c¹ – d⁴ (piccola d² – c⁵)",
         el: "Ντο4 – Ρε7 (πίκολο Ρε5 – Ντο8)",
         fi: "c¹ – d⁴ (pikkolo d² – c⁵)",
+        pt: "C4 – D7 (piccolo D5 – C8)",
         ja: "C4〜D7（ピッコロはD5〜C8）"
       }),
       rangeMidi: variants({de: [60, 108]}),
@@ -200,6 +209,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Klingar i C (piccola +1 oktav)",
         el: "Πραγματικός ήχος σε Ντο (πίκολο +1 οκτάβα)",
         fi: "Soi C-vireessä (pikkolo oktaavia ylempänä)",
+        pt: "Soa em Dó (piccolo +1 oitava)",
         ja: "C管・実音（ピッコロは1オクターブ上）"
       }),
       role: text({
@@ -219,6 +229,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Silvriga överstämmor, drillar & fågelsång",
         el: "Ασημένιες ψηλές γραμμές, τρίλιες και κελαηδίσματα",
         fi: "Hopeiset ylälinjat, trillit ja linnunlaulun väri",
+        pt: "Linhas agudas prateadas, trinados e canto de pássaros",
         ja: "銀色の高音、トリル、鳥の声の色彩"
       }),
       earTip: text({
@@ -228,7 +239,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "Sonido aireado, puro y plateado con un suave aliento y casi sin asperezas: más limpio que cualquier lengüeta.",
         "it": "Suono puro, arioso e argenteo con un soffio delicato e quasi privo di asperità: più limpido di qualsiasi strumento ad ancia.",
         "nl": "Luchtige, zuivere en zilverachtige toon met een zacht ademruisje en vrijwel zonder scherpe bijgeluiden – helderder dan elk rietinstrument.",
-        "da": "Luftig, ren og sølvagtig tone med et blødt åndedrætsstøj og næsten uden skarpe bilyder – klarere end noget rørblad.",
+        "da": "Lyt efter den lyse, klare tone og den svage susen fra luften, der rammer kanten af mundhullet.",
         "no": "Luftig, ren og sølvaktig tone med et mykt pustesus og nesten uten skarpe bilyder – klarere enn noe rørblad.",
         "pl": "Powietrzny, czysty, srebrzysty dźwięk z miękkim szmerem oddechu i bez ostrych przydźwięków — klarowniejszy niż jakikolwiek stroik.",
         "tr": "Hafif nefes buğusu taşıyan, sert yan seslerden arınmış, saf ve gümüşi tını — tüm kamışlılardan daha berrak.",
@@ -238,6 +249,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Luftig, klar, silvrig ton med ett lätt andningsbrus och nästan ingen skärpa. Renare än alla instrument med rörblad.",
         el: "Αέρινος, καθαρός, ασημένιος ήχος με απαλή ανάσα και σχεδόν καθόλου κόψη, πιο αγνός από κάθε όργανο με καλάμι.",
         fi: "Ilmava, puhdas ja hopeinen sointi, jossa on kevyt hengitys mukana ja tuskin lainkaan terävyyttä – puhtaampi kuin missään ruokolehtisoittimessa.",
+        pt: "Som arejado, puro e prateado, com um sopro suave e quase nenhuma aspereza. Mais límpido que qualquer instrumento de palheta.",
         ja: "息の気配をまとった、清らかな銀色の音です。角がほとんどなく、どのリード楽器よりも澄んでいます。"
       }),
       desc: text({
@@ -247,7 +259,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "El soplo se rompe contra el borde de la embocadura y oscila rápidamente hacia dentro y hacia fuera. El grave es suave y oscuro, mientras que la tercera octava atraviesa toda la orquesta con un brillo plateado. El diminuto flautín corona a menudo los tuttis.",
         "it": "Il soffio si spezza contro il bordo della boccola oscillando rapidamente verso l’interno e l’esterno. Il grave è morbido e scuro, mentre la terza ottava attraversa l’intera orchestra con uno splendore argenteo. Il piccolo ottavino corona spesso i tutti.",
         "nl": "Je luchtstroom botst tegen de rand van het mondgat en trilt razendsnel heen en weer. In de laagte klinkt de dwarsfluit zacht, omfloerst en donker; in het derde octaaf snijdt hij helder en stralend door. De kleine piccolo is vaak het hoogst klinkende instrument van het hele orkest.",
-        "da": "Luftstrømmen rammer kanten af mundhullet og svinger frem og tilbage. I det dybe lejet klinger tværfløjten pustende blødt og mørkt, i tredje oktav strålende og skarpt. Den bittelille piccolofløjten er ofte det lyseste instrument i hele orkesteret.",
+        "da": "I det dybe register har tværfløjten en blød og mørk klang. I tredje oktav bliver klangen lys og gennemtrængende. Piccolofløjten klinger en oktav højere end tværfløjten, når de spiller efter de samme noder.",
         "no": "Luftstrømmen treffer kanten av munningshullet og svinger frem og tilbake. I det dype leiet klinger tverrfløyten pustende mykt og mørkt, i tredje oktav strålende og skarpt. Den bittelille pikkolofløyten er ofte det lyseste instrumentet i hele orkesteret.",
         "pl": "Strumień powietrza rozbija się o krawędź otworu główki fletu, oscylując szybko do środka i na zewnątrz. Niskie dźwięki brzmią aksamitnie i ciemno, a trzecia oktawa świeci srebrem. Malutkie piccolo przebija nawet potężne tutti orkiestry.",
         "tr": "Nefes, ağızlık kenarında kırılarak hızla içe ve dışa salınır. Pes bölgesi yumuşak ve koyudur; üçüncü oktav ise gümüşi bir parlaklıkla tüm orkestrayı yarar. Küçük pikolo çoğu zaman tüm orkestranın zirvesini taçlandırır.",
@@ -257,6 +269,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Luften delas mot munhålets kant och svänger snabbt in och ut. Låga toner låter andningsnära och mörka, medan den tredje oktaven skär igenom med silvrig briljans. Den lilla piccolaflöjten når ofta högst av hela orkestern.",
         el: "Η ανάσα σπάει στην ακμή του επιστομίου και πάλλεται γρήγορα μέσα και έξω. Οι χαμηλές νότες ακούγονται αέρινες και σκούρες, ενώ η τρίτη οκτάβα διαπερνά τα πάντα με ασημένια λάμψη. Το μικρό πίκολο ακούγεται συχνά πάνω από όλη την ορχήστρα.",
         fi: "Hengitys halkeaa puhallusaukon reunaan ja värähtelee nopeasti sisään ja ulos. Matalat sävelet kuulostavat ilmavilta ja tummilta, kolmas oktaavi leikkaa läpi hopeisen kirkkaana. Pieni pikkolo soi usein koko orkesterin yläpuolella.",
+        pt: "O sopro se parte na borda do bocal e oscila rapidíssimo para dentro e para fora. O grave soa soprado e escuro, enquanto a terceira oitava corta com brilho prateado. O pequeno piccolo muitas vezes passa por cima da orquestra inteira.",
         ja: "息が歌口の縁に当たって割れ、すばやく内と外へ振れます。低い音は息まじりで暗く、第3オクターブは銀色に輝いてよく通ります。小さなピッコロは、オーケストラ全体のいちばん上で響くことも多い楽器です。"
       }),
       demos: [
@@ -278,6 +291,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             sv: "Tvärflöjt (lyriskt legato)",
             el: "Φλάουτο (λυρικό legato)",
             fi: "Huilu (lyyrinen legato)",
+            pt: "Flauta transversal (legato lírico)",
             ja: "フルート（歌うようなレガート）"
           }),
           style: "flute",
@@ -306,6 +320,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Blockflöjt & panflöjt",
         el: "Φλογέρα (ράμφους) και φλάουτο του Πανός",
         fi: "Nokkahuilu ja panhuilu",
+        pt: "Flauta doce e flauta de Pã",
         ja: "リコーダーとパンフルート"
       }),
       icon: variants({de: "inst-recorder"}),
@@ -326,6 +341,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Blockflöjter & rörflöjter",
         el: "Φλάουτα με ράμφος και με σωλήνες",
         fi: "Nokka- ja putkihuilut",
+        pt: "Flautas de bisel e de tubos",
         ja: "ブロックのある笛と、管を並べた笛"
       }),
       tagClass: "tag-sage",
@@ -346,6 +362,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "f – d⁴ (bas- till sopranblockflöjt, klingande)",
         el: "Φα3 – Ρε7 (πραγματικός ήχος, από μπάσα ως σοπράνο)",
         fi: "f – d⁴ soiva (basso- ja sopraanonokkahuilu)",
+        pt: "F3 – D7 em som real (da baixo à soprano)",
         ja: "実音F3〜D7（バスからソプラノのリコーダー）"
       }),
       rangeMidi: variants({de: [53, 98]}),
@@ -366,6 +383,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Oftast C (sopran/tenor) eller F (alt/bas)",
         el: "Συνήθως σε Ντο (σοπράνο/τενόρος) ή Φα (άλτο/μπάσα)",
         fi: "Yleensä C (sopraano/tenori) tai F (altto/basso)",
+        pt: "Geralmente em Dó (soprano/tenor) ou Fá (contralto/baixo)",
         ja: "ふつうC管（ソプラノ／テナー）かF管（アルト／バス）"
       }),
       role: text({
@@ -385,6 +403,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Barock kammarmusik, folkmusik & nybörjare",
         el: "Μουσική δωματίου του μπαρόκ, φολκ και πρώτα βήματα",
         fi: "Barokin kamarimusiikki, kansanmusiikki ja soitonopiskelun alku",
+        pt: "Música de câmara barroca, folk e iniciação musical",
         ja: "バロックの室内楽、民俗音楽、学校の音楽"
       }),
       earTip: text({
@@ -404,6 +423,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Direkt, rent träig och rak utan vibrato. Tydligare än en tvärflöjt, med en mjuk luftpuff i ansatsen.",
         el: "Άμεσος, καθαρά ξύλινος και ίσιος, χωρίς βιμπράτο. Πιο κοφτός από το πλάγιο φλάουτο, με ένα μικρό φύσημα στην αρχή της νότας.",
         fi: "Suora, puhtaan puumainen ja vibratoton – poikkihuilua täsmällisempi, ja alukkeessa on pehmeä puhallus.",
+        pt: "Som direto, puro e amadeirado, reto e sem vibrato. Mais nítido que a flauta transversal, com um pequeno sopro no ataque.",
         ja: "まっすぐで、木そのものの素朴な音です。ヴィブラートは少なく、フルートよりくっきりしていて、音の始まりに小さな息の音がします。"
       }),
       desc: text({
@@ -423,6 +443,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "I en <em>blockflöjt</em> leder ett fast träblock luften rakt mot en vass kant. En hel blockflöjtsfamilj räcker från pytteliten sopranino till manshög subbas. På en <em>panflöjt</em> har varje ton ett eget rör med sin egen längd.",
         el: "Στη <em>φλογέρα</em> ένα σταθερό ξύλινο κομμάτι οδηγεί τον αέρα κατευθείαν πάνω στην κοφτερή ακμή. Η οικογένεια φτάνει από το μικροσκοπικό σοπρανίνο ως το υπομπάσο σε ύψος ανθρώπου. Στο <em>φλάουτο του Πανός</em> κάθε νότα έχει τον δικό της σωλήνα με διαφορετικό μήκος.",
         fi: "<em>Nokkahuilussa</em> kiinteä puutappi ohjaa ilmavirran suoraan terävään reunaan. Koko nokkahuiluperhe ulottuu pienestä sopraniinosta ihmisen kokoiseen kontrabassoon. <em>Panhuilussa</em> jokaisella sävelellä on oma, eripituinen putkensa.",
+        pt: "Na <em>flauta doce</em>, um bloco de madeira fixo conduz o ar direto contra uma aresta afiada, o bisel. A família completa vai da minúscula sopranino à subcontrabaixo, do tamanho de uma pessoa. Na <em>flauta de Pã</em>, cada nota tem seu próprio tubo, com comprimento diferente.",
         ja: "<em>リコーダー</em>では、はめ込まれた木のブロックが、息を鋭い縁へまっすぐ導きます。リコーダーの合奏には、小さなソプラニーノから人の背丈ほどのコントラバスまであります。<em>パンフルート</em>では、1つの音ごとに長さの違う管があります。"
       }),
       demos: [
@@ -444,6 +465,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             sv: "Blockflöjt (klar träklang)",
             el: "Φλογέρα (καθαρός ξύλινος ήχος)",
             fi: "Nokkahuilu (kirkas puun sointi)",
+            pt: "Flauta doce (som claro de madeira)",
             ja: "リコーダー（澄んだ木の音）"
           }),
           style: "recorder",
@@ -472,6 +494,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Oboe & engelskt horn",
         el: "Όμποε και αγγλικό κόρνο",
         fi: "Oboe ja englannintorvi",
+        pt: "Oboé e corne inglês",
         ja: "オーボエとイングリッシュ・ホルン"
       }),
       icon: variants({de: "inst-oboe"}),
@@ -492,6 +515,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Dubbelt rörblad (koniskt)",
         el: "Διπλό καλάμι (στενό κωνικό)",
         fi: "Kaksiruokolehti (kapea kartio)",
+        pt: "Palheta dupla (tubo cônico)",
         ja: "ダブルリード（細い円すい管）"
       }),
       tagClass: "tag-lilac",
@@ -512,6 +536,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "bess – a³ (engelskt horn i F: klingande e – c³)",
         el: "Σι♭3 – Λα6 (αγγλικό κόρνο σε Φα: πραγματικός ήχος Μι3 – Ντο6)",
         fi: "b – a³ (englannintorvi F-vireessä: soi e – c³)",
+        pt: "B♭3 – A6 (corne inglês em Fá: som real E3 – C6)",
         ja: "B♭3〜A6（F管のイングリッシュ・ホルンは実音E3〜C6）"
       }),
       rangeMidi: variants({de: [58, 93]}),
@@ -532,6 +557,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Oboe i C • ger kammartonen a¹",
         el: "Όμποε σε Ντο • Δίνει το λα4 για το κούρδισμα",
         fi: "Oboe C-vireessä • Antaa viritysäänen a¹",
+        pt: "Oboé em Dó • Dá o A4 de afinação",
         ja: "オーボエはC管 • チューニングのA4を出す楽器"
       }),
       role: text({
@@ -551,6 +577,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Orkesterns stämton & gripande solon",
         el: "Άγκυρα κουρδίσματος της ορχήστρας και συγκινητικά σόλο",
         fi: "Orkesterin virityksen ankkuri ja koskettavat soolot",
+        pt: "Referência de afinação da orquestra e solos comoventes",
         ja: "オーケストラの音の基準、胸を打つソロ"
       }),
       earTip: text({
@@ -570,6 +597,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Känns igen direkt på sin samlade, lätt nasala och själfulla kärna, som skär tydligt genom hela orkestern.",
         el: "Αναγνωρίζεται αμέσως από τον συγκεντρωμένο, ελαφρά ένρινο, ψυχωμένο ήχο του, που διαπερνά καθαρά όλη την ορχήστρα.",
         fi: "Tunnistat sen heti keskittyneestä, hieman nasaalista ja sielukkaasta ytimestä, joka leikkaa puhtaasti koko orkesterin läpi.",
+        pt: "Reconhecível na hora pelo núcleo concentrado, levemente nasal e cheio de alma, que atravessa a orquestra inteira com clareza.",
         ja: "芯があって少し鼻にかかった、心のこもった音は、すぐにそれとわかり、オーケストラの中からくっきり浮かび上がります。"
       }),
       desc: text({
@@ -579,7 +607,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "Dos finísimas láminas de caña unidas vibran una contra otra en un tubo cónico estrecho, produciendo un canto penetrante, rico en armónicos y lleno de nostalgia. Como su afinación es muy estable, toda la orquesta afina con el <strong>La4 del oboe</strong>. Su hermano mayor, el corno inglés, tiene una campana en forma de pera hecha para los solos melancólicos.",
         "it": "Due sottilissime lamelle di canna legate vibrano l’una contro l’altra in un tubo conico stretto, producendo un canto penetrante, ricco di armonici e carico di nostalgia. Poiché la sua intonazione è molto stabile, tutta l’orchestra si accorda sul <strong>La4 dell’oboe</strong>. Il fratello maggiore, il corno inglese, ha una campana a forma di pera perfetta per gli assoli malinconici.",
         "nl": "Twee flinterdunne, op elkaar gebonden rietblaadjes trillen tegen elkaar in een smalle conische houten buis. Dat levert een intens, boventoonrijk, licht nasaal en zangerig timbre op. Omdat de toonhoogte nauwelijks verschuift bij ademvariaties, stemt het hele symfonieorkest af op de <strong>A4 van de hobo</strong>. De grotere alt-variant, de Engelse hoorn, heeft een peervormige beker die gemaakt is voor melancholische solo's.",
-        "da": "To bittesmå, sammenbundne rørblade vibrerer mod hinanden i et smalt, konisk trærør. Det giver en ekstremt overtonerik, let nasal og indtrængende klangfarve. Fordi tonen er så gennemtrængende og stemningen knapt lader sig justere spontant, stemmer hele symfoniorkesteret efter <strong>oboens a¹</strong>. Det engelske horn er den større altsøsteren med pæreformet klangstykke for vemodige soli.",
+        "da": "To bittesmå, sammenbundne rørblade vibrerer mod hinanden i et smalt, konisk trærør. Det giver en ekstremt overtonerig, let nasal og indtrængende klangfarve. Fordi tonen er så gennemtrængende og stemningen knapt lader sig justere spontant, stemmer hele symfoniorkesteret efter <strong>oboens a¹</strong>. Det engelske horn er den større altsøster med pæreformet klangstykke for vemodige soli.",
         "no": "To bittesmå, sammenbundne sivrørblader vibrerer mot hverandre i et smalt, konisk trerør. Det gir en ekstremt overtonerik, lett nasal og inntrengende klangfarge. Fordi tonen er så gjennomtrengende og stemmingen knapt lar seg justere spontant, stemmer hele symfoniorkesteret etter <strong>oboens a¹</strong>. Det engelske hornet er den større altsøsteren med pæreformet sjallstykke for vemodige soli.",
         "pl": "Dwie cienkie sklejone płytki trzciny drgają przeciwko sobie na szczycie wąskiego stożkowego korpusu, dając skupiony, bogaty w alikwoty ton. Ponieważ strój oboju jest stabilny, cała orkiestra stroi się do <strong>jego dźwięku a¹</strong>. Altowy rożek angielski z gruszkowatą czarą brzmi wyjątkowo nostalgicznie.",
         "tr": "Birbirine bağlı iki çok ince kamış dar konik bir boruda titreşerek delici, doğuşkanlarca zengin ve nostaljik bir tını üretir. Entonasyonu çok kararlı olduğundan tüm orkestra <strong>obuanın La4 sesine</strong> göre akortlanır. Büyük kardeşi korangle, armut biçimli kalak yapısıyla melankolik sololar için biçilmiş kaftandır.",
@@ -589,6 +617,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Två tunna rörblad som är bundna mot varandra vibrerar i ett smalt koniskt trärör. Det ger en övertonsrik, intensiv och lite nasalt klagande ton. Eftersom tonen är så genomträngande och knappt går att stämma om i stunden stämmer hela symfoniorkestern efter <strong>oboens a¹</strong>. Engelskt horn är den större altsystern med päronformat klockstycke, gjord för vemodiga solon.",
         el: "Δύο λεπτότατες, δεμένες γλωσσίδες πάλλονται η μία πάνω στην άλλη μέσα σε έναν στενό κωνικό σωλήνα. Ο ήχος είναι έντονος, γεμάτος αρμονικούς, σαν παράπονο που τραγουδά. Επειδή το ύψος του σχεδόν δεν αλλάζει με την αναπνοή, όλη η ορχήστρα κουρδίζει με το <strong>λα4 του όμποε</strong>. Το μεγαλύτερο ξαδερφάκι του, το αγγλικό κόρνο, έχει καμπάνα σε σχήμα αχλαδιού, ιδανική για μελαγχολικά σόλο.",
         fi: "Kaksi yhteen sidottua, ohuenohutta ruokolehteä värähtelee toisiaan vasten kapeassa kartiomaisessa putkessa. Tuloksena on intensiivinen, yläsävelrikas ja valittavan laulava sointi. Koska vire tuskin muuttuu puhalluksen mukana, koko orkesteri virittää <strong>oboen a¹:n</strong> mukaan. Suuremmassa alttoversiossa, englannintorvessa, on päärynänmuotoinen kellotorvi, joka sopii kaihoisiin sooloihin.",
+        pt: "Duas lâminas finíssimas de cana, amarradas uma à outra, vibram em um tubo cônico estreito e criam um canto intenso, rico em harmônicos e lamentoso. Como sua altura quase não oscila com o sopro, toda a orquestra afina pelo <strong>A4 (Lá) do oboé</strong>. Seu parente contralto, o corne inglês, tem uma campana em forma de pera, perfeita para solos melancólicos.",
         ja: "細い円すい管の中で、束ねたごく薄い2枚の葦が互いに振動し、倍音の多い、訴えるような歌声を生みます。息の強さで高さがほとんど変わらないため、オーケストラ全体が<strong>オーボエのA4</strong>に合わせます。大きめのアルトの仲間イングリッシュ・ホルンは、洋梨形のベルをもち、哀愁のあるソロにぴったりです。"
       }),
       demos: [
@@ -610,6 +639,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             sv: "Oboe (legato med dubbelt rörblad)",
             el: "Όμποε (legato με διπλό καλάμι)",
             fi: "Oboe (kaksiruokolehtinen legato)",
+            pt: "Oboé (legato com palheta dupla)",
             ja: "オーボエ（ダブルリードのレガート）"
           }),
           style: "oboe",
@@ -638,6 +668,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Klarinett & basklarinett",
         el: "Κλαρινέτο και μπάσο κλαρινέτο",
         fi: "Klarinetti ja bassoklarinetti",
+        pt: "Clarinete e clarone",
         ja: "クラリネットとバスクラリネット"
       }),
       icon: variants({de: "inst-clarinet"}),
@@ -648,7 +679,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "Lengüeta simple (tubo cilíndrico)",
         "it": "Ancia semplice (canneggio cilindrico)",
         "nl": "Enkelriet (cilindrisch)",
-        "da": "Enkelt rørblad (sylindrisk)",
+        "da": "Enkelt rørblad (cylindrisk)",
         "no": "Enkelt rørblad (sylindrisk)",
         "pl": "Pojedynczy stroik (cylinder)",
         "tr": "Tek kamış (silindirik boru)",
@@ -658,6 +689,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Enkelt rörblad (cylindriskt)",
         el: "Μονό καλάμι (κυλινδρικό)",
         fi: "Yksi ruokolehti (sylinteri)",
+        pt: "Palheta simples (tubo cilíndrico)",
         ja: "シングルリード（円筒管）"
       }),
       tagClass: "tag-sage",
@@ -678,6 +710,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "d – bess³ (klingande; basklarinett ner till Bess₁)",
         el: "Ρε3 – Σι♭6 πραγματικός ήχος (μπάσο κλαρινέτο ως Σι♭1)",
         fi: "d – b³ soiva (bassoklarinetti alas B₁:een)",
+        pt: "D3 – B♭6 em som real (clarone até B♭1)",
         ja: "実音D3〜B♭6（バスクラリネットはB♭1まで）"
       }),
       rangeMidi: variants({de: [50, 94]}),
@@ -698,6 +731,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Oftast i B♭ eller A (transponerande)",
         el: "Συνήθως σε Σι♭ ή Λα (μεταφερόμενο)",
         fi: "Yleensä B- tai A-vireinen (transponoiva)",
+        pt: "Geralmente em Si♭ ou Lá (transpositor)",
         ja: "ふつうB♭管かA管（移調楽器）"
       }),
       role: text({
@@ -717,6 +751,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Sammetslent djup till het jazz & klezmer",
         el: "Από βελούδινη ζεστασιά χαμηλά ως φλογερή τζαζ και κλέζμερ",
         fi: "Matalan samettisesta lämmöstä tuliseen jazziin ja klezmeriin",
+        pt: "Do calor aveludado no grave ao jazz e ao klezmer ardentes",
         ja: "ビロードの低音から、熱いジャズやクレズマーまで"
       }),
       earTip: text({
@@ -736,6 +771,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Sammetslen, ihålig och träig i det låga registret (mest udda övertoner), klar, rund och rörlig i höjden.",
         el: "Χαμηλά βελούδινο, κούφιο και ξύλινο (κυρίως περιττοί αρμονικοί), ψηλά καθαρό, στρογγυλό και ευκίνητο.",
         fi: "Matalalla samettinen, ontto ja puumainen (enimmäkseen parittomia osasäveliä), korkealla kirkas, pyöreä ja ketterä.",
+        pt: "Aveludado, oco e amadeirado no grave (sobretudo harmônicos ímpares); claro, redondo e ágil no agudo.",
         ja: "低い音はビロードのようにやわらかく、うつろな木の響き（主に奇数倍音）。高くなると、澄んで丸く、軽やかになります。"
       }),
       desc: text({
@@ -745,7 +781,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "Una lengüeta de caña bate contra una boquilla rígida sobre un tubo cilíndrico. Particularidad acústica: ¡reacciona como un tubo cerrado por un extremo! Su registro grave, el <em>chalumeau</em>, favorece los armónicos impares, y al cambiar de registro no salta a la octava sino a la <strong>duodécima (octava + quinta)</strong>.",
         "it": "Un’ancia di canna batte contro un bocchino rigido su un tubo cilindrico. Particolarità acustica: si comporta come una canna chiusa a un’estremità! Il registro grave, lo <em>chalumeau</em>, privilegia gli armonici dispari e, cambiando registro, lo strumento non salta all’ottava ma alla <strong>duodecima (ottava + quinta)</strong>.",
         "nl": "Eén enkel riet trilt tegen een vast mondstuk op een cilindrische buis. Akoestische bijzonderheid: het instrument gedraagt zich als een eenzijdig gesloten pijp! Daardoor klinken in het donkere, warme <em>chalumeau</em>-register vrijwel alleen oneven boventonen — en bij het overblazen springt de toon een <strong>duodeciem (octaaf + kwint)</strong> omhoog in plaats van een gewoon octaaf.",
-        "da": "Ét enkelt rørblad svinger mod et fast mundstykke på et sylindrisk rør. Akustisk særpræg: Den opfører sig som et rør som er lukket i én ende! Derfor klinger næsten kun odde overtoner i det mørke, varme <em>chalumeau-registeret</em>, og ved overblæsning hopper den ikke til oktaven, men lige op en <strong>duodecim</strong> (oktav + kvint).",
+        "da": "Ét enkelt rørblad svinger mod et fast mundstykke på et cylindrisk rør. Akustisk særpræg: Den opfører sig som et rør som er lukket i én ende! Derfor klinger næsten kun odde overtoner i det mørke, varme <em>chalumeau-registeret</em>, og ved overblæsning hopper den ikke til oktaven, men lige op en <strong>duodecim</strong> (oktav + kvint).",
         "no": "Ett enkelt rørblad svinger mot et fast munnstykke på et sylindrisk rør. Akustisk særpreg: Den oppfører seg som et rør som er lukket i én ende! Derfor klinger nesten bare odde overtoner i det mørke, varme <em>chalumeau-registeret</em>, og ved overblåsing hopper den ikke til oktaven, men rett opp en <strong>duodesim</strong> (oktav + kvint).",
         "pl": "Pojedynczy stroik drga przy płaskim ustniku na cylindrycznej rurze. Ciekawostka fizyczna: cylinder zachowuje się jak piszczałka zamknięta z jednej strony! Dlatego ciemny rejestr <em>chalumeau</em> wzmacnia nieparzyste alikwoty, a przy przedęciu klarnet przeskakuje nie o oktawę, lecz o <strong>duodecymę (oktawa + kwinta)</strong>.",
         "tr": "Tek bir kamış silindirik bir boru üzerindeki sert ağızlığa çarpar. Akustik özelliği: bir ucu kapalı boru gibi davranır! Pes bölgesi olan <em>chalumeau</em> tek sayılı doğuşkanları öne çıkarır ve register değiştirirken oktava değil <strong>onikiliye (oktav + beşli)</strong> atlar.",
@@ -755,6 +791,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Ett enda rörblad svänger mot ett fast munstycke på ett cylindriskt rör. Den akustiska egenheten: klarinetten beter sig som ett rör som är stängt i ena änden! Därför klingar nästan bara udda övertoner i det mörka <em>chalumeauregistret</em>, och vid överblåsning hoppar den inte en oktav utan en hel <strong>duodecima</strong> (oktav + kvint) uppåt.",
         el: "Ένα καλάμι χτυπά πάνω σε σκληρό επιστόμιο, σε κυλινδρικό σωλήνα. Η ακουστική ιδιοτροπία του: συμπεριφέρεται σαν σωλήνας κλειστός στη μία άκρη! Γι’ αυτό η σκούρα περιοχή <em>chalumeau</em> ευνοεί τους περιττούς αρμονικούς και με το υπερφύσημα πηδά μια <strong>δωδεκάτη (οκτάβα + πέμπτη)</strong> αντί για οκτάβα.",
         fi: "Yksi ruokolehti värähtelee kiinteää suukappaletta vasten sylinterimäisessä putkessa. Akustinen erikoisuus: se käyttäytyy kuin toisesta päästä suljettu putki! Siksi sen tumma <em>chalumeau-rekisteri</em> suosii vain parittomia osasäveliä – ja ylipuhallettaessa se hyppää <strong>duodesimin (oktaavi + kvintti)</strong> eikä tavallista oktaavia.",
+        pt: "Uma única palheta de cana bate contra a boquilha rígida em um tubo cilíndrico. Curiosidade acústica: ele se comporta como um tubo fechado! Por isso, o registro grave <em>chalumeau</em> favorece os harmônicos ímpares e, na mudança de registro, salta logo uma <strong>12ª (oitava + quinta)</strong> em vez de uma oitava.",
         ja: "円筒形の管で、1枚の葦のリードが固いマウスピースに当たって振動します。音響の面白いところは、片側が閉じた管のようにふるまうことです。そのため、暗い<em>シャリュモー</em>音域では奇数倍音が中心になり、息を強めると、ふつうのオクターブではなく<strong>12度（オクターブ＋5度）</strong>上へ跳びます。"
       }),
       demos: [
@@ -776,6 +813,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             sv: "Klarinett (chalumeau → ljust)",
             el: "Κλαρινέτο (chalumeau → φωτεινό)",
             fi: "Klarinetti (chalumeau → kirkas)",
+            pt: "Clarinete (chalumeau → claro)",
             ja: "クラリネット（シャリュモーから明るい音域へ）"
           }),
           style: "clarinet",
@@ -804,6 +842,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Fagott & kontrafagott",
         el: "Φαγκότο και κόντρα φαγκότο",
         fi: "Fagotti ja kontrafagotti",
+        pt: "Fagote e contrafagote",
         ja: "ファゴットとコントラファゴット"
       }),
       icon: variants({de: "inst-bassoon"}),
@@ -824,6 +863,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Dubbelt rörblad (bas)",
         el: "Διπλό καλάμι (μπάσο)",
         fi: "Kaksiruokolehti (basso)",
+        pt: "Palheta dupla (grave)",
         ja: "ダブルリード（低音）"
       }),
       tagClass: "tag-peach",
@@ -844,6 +884,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Bess₁ – e² (kontrafagott från Bess₂)",
         el: "Σι♭1 – Μι5 (κόντρα φαγκότο ως Σι♭0)",
         fi: "B₁ – e² (kontrafagotti alkaen B₂)",
+        pt: "B♭1 – E5 (contrafagote desde B♭0)",
         ja: "B♭1〜E5（コントラファゴットはB♭0まで）"
       }),
       rangeMidi: variants({de: [34, 76]}),
@@ -854,7 +895,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "En Do (tubo de madera doblado en U)",
         "it": "In Do (tubo di legno ripiegato a U)",
         "nl": "Klinkend in C (gevouwen U-buis)",
-        "da": "Klingende i C (brettet rør)",
+        "da": "Klingende i C (røret er bøjet i en U-form)",
         "no": "Klingende i C (brettet rør)",
         "pl": "Strój w C (rura złożona w literę U)",
         "tr": "Do tonunda (U biçiminde katlı ahşap boru)",
@@ -864,6 +905,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Klingar i C (vikt rör)",
         el: "Πραγματικός ήχος σε Ντο (διπλωμένος σωλήνας)",
         fi: "Soi C-vireessä (taitettu putki)",
+        pt: "Soa em Dó (tubo dobrado)",
         ja: "C管・実音（U字に折り曲げた管）"
       }),
       role: text({
@@ -883,6 +925,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Torr staccatobas & sjungande baryton",
         el: "Στεγνό staccato στο μπάσο και τραγουδιστός τενόρος",
         fi: "Kuiva staccatobasso ja laulava baritonitenori",
+        pt: "Baixo seco em staccato e tenor cantante",
         ja: "乾いたスタッカートの低音と、歌うテノール"
       }),
       earTip: text({
@@ -902,6 +945,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Torr, spänstig och skälmsk i korta toner, varm och träig som en melankolisk baryton i legato.",
         el: "Στεγνό, κοφτό και σκανταλιάρικο όταν παίζεται κοντά, ζεστό και ξύλινο σαν μελαγχολικός βαρύτονος όταν παίζεται legato.",
         fi: "Lyhyenä kuiva, napakka ja veijarimainen; legatossa lämmin ja puumainen kuin kaihoisa baritoni.",
+        pt: "Seco, nítido e travesso em notas curtas; quente e amadeirado como um barítono melancólico em legato.",
         ja: "短くタンギングすると、乾いて歯切れよく、いたずらっぽい音。レガートでは、哀愁のあるバリトンのように温かい木の響きになります。"
       }),
       desc: text({
@@ -911,7 +955,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "Casi 2,60 m de tubo cónico de madera doblado en U. En staccato seco en el grave tiene un mordiente lleno de ingenio; ligado en el registro medio canta con una calidez cercana al barítono humano. El contrafagot suena una octava más grave de lo escrito y desciende hasta el Si♭0.",
         "it": "Oltre 2,60 m di tubo conico di legno ripiegato a U. Nello staccato secco sul grave ha uno spirito arguto e incisivo; legato nel registro medio canta con un calore vicino al baritono umano. Il controfagotto suona un’ottava sotto lo scritto e scende fino al Si♭0.",
         "nl": "Bijna 2,60 m aan conische houten buis is via een U-bocht handzaam opgevouwen. Kort aangestoten in de laagte klinkt de fagot droog en gevat; legato in het middenregister zingt hij warm als een menselijke bariton. De contrafagot klinkt een octaaf lager dan genoteerd en daalt af tot subcontra-Bes (Bes0).",
-        "da": "Næsten 2,60 m konisk rør er brettet praktisk sammen gennem en U-bøj. Kort støt ud i dybden leverer fagoten tørre, humoristisk sprød staccatoer; bundet i mellemlejet synger den varmt som en menneskelig baryton. Kontrafagoten klinger én oktav dybere end noteret og rækker helt ned til subkontra-B (B₂).",
+        "da": "Fagottens lange, koniske rør er bøjet som et U. Lyt til forskellen mellem korte, tørre staccatotoner i dybden og en varm, syngende melodi i mellemregistret. Kontrafagotten klinger en oktav dybere end noteret.",
         "no": "Nesten 2,60 m konisk rør er brettet hendig sammen gjennom en U-bøy. Kort støtt ut i dybden leverer fagotten tørre, humoristisk sprø staccatoer; bundet i mellomleiet synger den varmt som en menneskelig baryton. Kontrafagotten klinger én oktav dypere enn notert og rekker helt ned til subkontra-B (B₂).",
         "pl": "Ponad 2,60 m stożkowej drewnianej rury złożonej w kształt litery U. W krótkim staccato brzmi dowcipnie i wyraziście, natomiast w górnym rejestrze kantylenowym śpiewa ciepło niczym baryton. Kontrafagot brzmi o oktawę niżej niż w zapisie i sięga aż do subkontra B₂.",
         "tr": "U biçiminde katlanmış 2,60 m'yi aşan konik ahşap boru. Peste kuru staccato'da nüktedan ve çevik; orta bölgede legato çalındığında insan baritonuna yakın bir sıcaklıkla şarkı söyler. Kontrfagot yazıldığından bir oktav pes tınlar ve Si♭0'a kadar iner.",
@@ -921,6 +965,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Nästan 2,60 m koniskt rör viks till ett handigt format med en U-böj. I djupet ger fagotten torra, humoristiskt spänstiga staccaton. Bundet i mellanläget sjunger den varmt som en mänsklig baryton. Kontrafagotten klingar en oktav lägre än noterat och når ner till subkontra-B (Bess₂).",
         el: "Σχεδόν 2,6 m κωνικός ξύλινος σωλήνας, διπλωμένος σε U. Χαμηλά με κοφτές νότες ακούγεται στεγνό και πνευματώδες, στη μεσαία περιοχή legato τραγουδά ζεστά σαν βαρύτονος. Το κόντρα φαγκότο ηχεί μία οκτάβα κάτω από ό,τι γράφεται και φτάνει ως το Σι♭0.",
         fi: "Lähes 2,6 m kartiomaista puuputkea U-muotoon taitettuna. Matalalla lyhyesti artikuloituna se kuulostaa napakalta ja hauskalta, keskialueen legatossa se laulaa lämpimästi kuin ihmisen baritoni. Kontrafagotti soi oktaavia matalammalta kuin on kirjoitettu ja ulottuu subkontraoktaavin B₂:een.",
+        pt: "Quase 2,6 m de tubo cônico de madeira dobrado em U. Em notas curtas no grave, soa nítido e espirituoso; em legato no registro médio, canta com o calor de um barítono humano. O contrafagote soa uma oitava abaixo do escrito e desce até o B♭0 (Si♭).",
         ja: "約2.6 mの円すい形の木の管が、U字に折り曲げられています。低音を短く吹くと歯切れよくユーモラスに、中音域をレガートで吹くと、人のバリトンのように温かく歌います。コントラファゴットは楽譜より1オクターブ低く響き、B♭0まで届きます。"
       }),
       demos: [
@@ -942,6 +987,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             sv: "Fagott staccato (torrt)",
             el: "Φαγκότο staccato (στεγνό)",
             fi: "Fagotti staccato (kuiva)",
+            pt: "Fagote staccato (seco)",
             ja: "ファゴットのスタッカート（乾いた音）"
           }),
           style: "bassoon",
@@ -968,6 +1014,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             sv: "Fagott legato (tenor)",
             el: "Φαγκότο legato (τενόρος)",
             fi: "Fagotti legato (tenori)",
+            pt: "Fagote legato (tenor)",
             ja: "ファゴットのレガート（テノール音域）"
           }),
           style: "bassoon",
@@ -996,6 +1043,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Saxofonfamiljen (sopran, alt, tenor, baryton)",
         el: "Οικογένεια σαξοφώνων (σοπράνο, άλτο, τενόρο, βαρύτονο)",
         fi: "Saksofoniperhe (sopraano, altto, tenori, baritoni)",
+        pt: "Família do saxofone (soprano, alto, tenor, barítono)",
         ja: "サクソフォン属（ソプラノ、アルト、テナー、バリトン）"
       }),
       icon: variants({de: "inst-saxophone"}),
@@ -1006,7 +1054,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "Puente moderno de la madera",
         "it": "Ponte moderno dei legni",
         "nl": "Moderne brug bij de houtblazers",
-        "da": "Moderne treblæser-bro",
+        "da": "Saxofonen som bindeled",
         "no": "Moderne treblåser-bro",
         "pl": "Nowoczesna hybryda",
         "tr": "Modern tahta üflemeli köprüsü",
@@ -1016,6 +1064,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Modern brygga mellan trä och bleck",
         el: "Σύγχρονη γέφυρα των ξύλινων πνευστών",
         fi: "Puupuhaltimien moderni silta",
+        pt: "A ponte moderna das madeiras",
         ja: "木管と金管をつなぐ現代の楽器"
       }),
       tagClass: "tag-lilac",
@@ -1036,6 +1085,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Beroende på typ ca Dess till ess³ (klingande)",
         el: "Ρε♭2 έως Μι♭6 πραγματικός ήχος (όλα τα μεγέθη)",
         fi: "des – es³ soiva (koon mukaan)",
+        pt: "D♭2 a E♭6 em som real (somando os tamanhos)",
         ja: "実音D♭2〜E♭6（全種類で）"
       }),
       rangeMidi: variants({de: [37, 87]}),
@@ -1056,6 +1106,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Oftast Ess (alt/baryton) eller Bess (sopran/tenor)",
         el: "Εναλλάξ σε Μι♭ (άλτο/βαρύτονο) και Σι♭ (σοπράνο/τενόρο)",
         fi: "Vuorotellen Es (altto/baritoni) ja B (sopraano/tenori)",
+        pt: "Alternam Mi♭ (alto/barítono) e Si♭ (soprano/tenor)",
         ja: "E♭管（アルト／バリトン）とB♭管（ソプラノ／テナー）が交互"
       }),
       role: text({
@@ -1075,6 +1126,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Jazz, storband, funk, soul & popsolon",
         el: "Τζαζ, big band, funk, soul και σόλο της ποπ",
         fi: "Jazzin, big bandin, funkin, soulin ja popin soolot",
+        pt: "Jazz, big band, funk, soul e solos de pop",
         ja: "ジャズ、ビッグバンド、ファンク、ソウル、ポップスのソロ"
       }),
       earTip: text({
@@ -1094,6 +1146,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Varmare och kraftigare än klarinetten, rundare än oboen, med ett omisskännligt röstlikt bett.",
         el: "Πιο ζεστό και πιο δυνατό από το κλαρινέτο, πιο στρογγυλό από το όμποε, με αλάνθαστο φωνητικό δάγκωμα.",
         fi: "Klarinettia lämpimämpi ja iskevämpi, oboeta pyöreämpi – ja mukana on selvästi ihmisäänen kaltainen purevuus.",
+        pt: "Mais quente e encorpado que o clarinete, mais redondo que o oboé, com uma mordida vocal inconfundível.",
         ja: "クラリネットより温かく力強く、オーボエより丸い音。声のような独特の鋭さがあります。"
       }),
       desc: text({
@@ -1103,7 +1156,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         "es": "Inventado hacia 1840 por Adolphe Sax como un híbrido genial: la lengüeta simple y flexible del clarinete unida a un amplio tubo cónico de latón. Salta a la octava con normalidad y proyecta casi como un metal, conservando la agilidad de la madera, del susurro subtone al growl rasposo.",
         "it": "Inventato intorno al 1840 da Adolphe Sax come geniale ibrido: l’ancia semplice e flessibile del clarinetto unita a un ampio tubo conico in ottone. Salta regolarmente all’ottava e proietta quasi come un ottone, conservando l’agilità dei legni, dal sussurro subtone al growl graffiante.",
         "nl": "Rond 1840 uitgevonden door Adolphe Sax als een akoestische hybride: het combineert het enkelriet van de klarinet met een wijde, conische messing buis zoals bij een hobo. Daardoor overblaast de saxofoon gewoon op het octaaf, koppelt hij de slagkracht van koper aan de wendbaarheid van hout en laat hij zich vloeiend buigen van fluisterende subtone tot rauwe growl.",
-        "da": "Opfundet rundt 1840 af Adolphe Sax som en akustisk hybrid: Den forener klarinettens enkle rørblad med en vid, konisk messingkrop. Dermed overblæser den normalt i oktaven, kombinerer blæserkraft med treblæser-smidighed og lader sig bøje ekstremt fra hviskende subtone til skrigende growl.",
+        "da": "Opfundet rundt 1840 af Adolphe Sax som en akustisk hybrid: Den forener klarinettens enkle rørblad med en vid, konisk messingkrop. Dermed overblæser den normalt i oktaven, kombinerer blæserkraft med træblæser-smidighed og lader sig bøje ekstremt fra hviskende subtone til skrigende growl.",
         "no": "Oppfunnet rundt 1840 av Adolphe Sax som en akustisk hybrid: Den forener klarinettens enkle rørblad med en vid, konisk messingkropp. Dermed overblåser den normalt i oktaven, kombinerer blåserkraft med treblåser-smidighet og lar seg bøye ekstremt fra hviskende subtone til skrikende growl.",
         "pl": "Skonstruowany około 1840 r. przez Adolpha Saxa jako pomost akustyczny: zwinny pojedynczy stroik klarnetu + szeroki stożkowy korpus z mosiądzu. Przedęwa klasycznie o oktawę, łącząc ruchliwość drewnianych z mocą blachy — od szeptanego subtone po rockowy pazur.",
         "tr": "1840 civarında Adolphe Sax tarafından dahiyane bir melez olarak icat edildi: klarnetin esnek tek kamışı, geniş konik pirinç bir boruyla birleşir. Düzenli olarak oktava atlar, neredeyse bir bakır üflemeli kadar güçlü ses verir ama fısıltılı subtone'dan pürüzlü growl'a kadar tahta üflemeli çevikliğini korur.",
@@ -1113,6 +1166,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
         sv: "Uppfanns runt 1840 av Adolphe Sax som en akustisk korsning: klarinettens lättspelade rörblad möter ett vidgat koniskt rör som hos oboen, men i mässing. Den överblåser vanligt till oktaven, har bleckets kraft och träblåsets rörlighet och glider fritt från viskande subtone till rått growl.",
         el: "Το εφηύρε γύρω στο 1840 ο Αντόλφ Σαξ ως ακουστικό υβρίδιο: το εύκολο μονό καλάμι του κλαρινέτου μαζί με έναν πλατύ ορειχάλκινο κωνικό σωλήνα, όπως στο όμποε. Με υπερφύσημα πηδά κανονικά οκτάβα, έχει τη δύναμη των χάλκινων και την ευκινησία των ξύλινων και περνά άνετα από το ψιθυριστό subtone στο τραχύ growl.",
         fi: "Adolphe Saxin noin vuonna 1840 keksimä akustinen risteytys: klarinetin helppo yksiruokolehti ja oboemainen leveä kartio messingistä. Se ylipuhaltaa tavalliseen tapaan oktaavin, soi läpi kuin vaskipuhallin, on ketterä kuin puupuhallin ja taipuu sulavasti kuiskaavasta subtonesta karheaan murinaan.",
+        pt: "Adolphe Sax o inventou por volta de 1840 como um híbrido acústico: a palheta simples do clarinete com um tubo cônico largo de latão, parecido com o do oboé. Muda de registro na oitava, corta como metal com a agilidade das madeiras e vai do subtone sussurrado ao growl áspero.",
         ja: "1840年ごろ、アドルフ・サックスが発明した音響のハイブリッドです。クラリネットのような鳴らしやすいシングルリードと、オーボエのように広がる円すい管を、真ちゅうで組み合わせました。息を強めるとふつうにオクターブ上がり、金管のようによく通り、木管のように軽快です。ささやくようなサブトーンから荒々しいグロウルまで、自在に変化します。"
       }),
       demos: [
@@ -1134,6 +1188,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
             sv: "Alt-/tenorsaxofon (bluesfras)",
             el: "Άλτο/τενόρο σαξόφωνο (μπλουζ φράση)",
             fi: "Altto-/tenorisaksofoni (bluesfraasi)",
+            pt: "Sax alto/tenor (frase de blues)",
             ja: "アルト／テナーサックス（ブルースのフレーズ）"
           }),
           style: "sax",
@@ -1163,6 +1218,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
       sv: "Klangjämförelse & transponerande blåsinstrument",
       el: "Σύγκριση ηχοχρωμάτων και μεταφερόμενα πνευστά",
       fi: "Sointivärien vertailu ja transponoivat puhaltimet",
+      pt: "Comparar timbres e entender os transpositores",
       ja: "音色の比較と移調楽器"
     }),
     facts: [
@@ -1184,6 +1240,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Samma ton a¹, fyra olika världar",
           el: "Ίδια νότα λα4, τέσσερις διαφορετικοί κόσμοι",
           fi: "Sama sävel a¹, neljä eri maailmaa",
+          pt: "A mesma nota A4 em quatro mundos diferentes",
           ja: "同じA4、4つの違う世界"
         }),
         text: text({
@@ -1203,6 +1260,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Hör här samma tonhöjd <strong>a¹ (440 Hz)</strong> direkt efter varandra: <em>flöjten</em> är luftig och ren, <em>oboen</em> samlad och nasal, <em>klarinetten</em> rund och ihålig och <em>saxofonen</em> varm och kraftig.",
           el: "Άκου από κάτω ακριβώς την ίδια νότα, <strong>λα4 (440 Hz)</strong>, τη μία μετά την άλλη: το <em>φλάουτο</em> αέρινο και καθαρό, το <em>όμποε</em> συγκεντρωμένο και ένρινο, το <em>κλαρινέτο</em> στρογγυλό και κούφιο, το <em>σαξόφωνο</em> ζεστό και δυνατό.",
           fi: "Kuuntele alla täsmälleen sama sävel <strong>a¹ (440 Hz)</strong> peräkkäin: <em>huilu</em> pysyy ilmavana ja puhtaana, <em>oboe</em> on keskittynyt ja nasaali, <em>klarinetti</em> pyöreä ja ontto ja <em>saksofoni</em> lämmin ja iskevä.",
+          pt: "Ouça abaixo a mesma nota <strong>A4 (Lá, 440 Hz)</strong> em sequência: a <em>flauta</em> é arejada e pura, o <em>oboé</em> é concentrado e nasal, o <em>clarinete</em> é redondo e oco, e o <em>saxofone</em> é quente e encorpado.",
           ja: "まったく同じ<strong>A4（440 Hz）</strong>を、続けて聴き比べましょう。<em>フルート</em>は軽く澄み、<em>オーボエ</em>は芯があって少し鼻にかかり、<em>クラリネット</em>は丸くうつろで、<em>サクソフォン</em>は温かく力強く響きます。"
         })
       },
@@ -1224,6 +1282,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Varför finns det Bess-, Ess- och F-instrument i noterna?",
           el: "Γιατί τα πνευστά γράφονται σε Σι♭, Μι♭ ή Φα;",
           fi: "Miksi puhaltimet kirjoitetaan B-, Es- tai F-vireeseen?",
+          pt: "Por que alguns sopros são escritos em Si♭, Mi♭ ou Fá?",
           ja: "管楽器の楽譜がB♭、E♭、Fで書かれるのはなぜ？"
         }),
         text: text({
@@ -1233,7 +1292,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "es": "¡Para que un saxofonista que pasa del alto al barítono, o un clarinetista que cambia de instrumento, conserve exactamente las mismas digitaciones! Tocar un <em>Do</em> escrito en una trompeta o un saxo tenor en Si♭ hace sonar un <em>Si♭</em> real (un tono más grave).",
           "it": "Così un sassofonista che passa dal contralto al baritono, o un clarinettista che cambia taglia, mantiene esattamente le stesse diteggiature! Suonare un <em>Do</em> scritto su uno strumento in Si♭ produce un <em>Si♭</em> reale (un tono più grave).",
           "nl": "Zodat een saxofonist die wisselt tussen alt en bariton — of een klarinettist die van instrument wisselt — exact dezelfde grepen behoudt! Speel je een genoteerde <em>C</em> op een Bes-trompet of tenorsaxofoon, dan klinkt er in werkelijkheid een <em>Bes</em> (een hele toon lager).",
-          "da": "For at musikere skal beholde præcis de samme grebene mellem forskellige størrelser (f. eks. alt- og barytonsaxofon)! Står det en skrevet <em>C</em> på et B-instrument, klinger en reel <em>B</em> (én heltone dybere).",
+          "da": "For at musikere skal beholde præcis de samme greb mellem forskellige størrelser (f. eks. alt- og barytonsaxofon)! Står der en skrevet <em>C</em> på et B-instrument, klinger en reel <em>B</em> (én heltone dybere).",
           "no": "For at musikere skal beholde nøyaktig de samme grepene mellom ulike størrelser (f. eks. alt- og barytonsaksofon)! Står det en skrevet <em>C</em> på et B-instrument, klinger en reell <em>B</em> (én heltone dypere).",
           "pl": "Aby saksofonista przechodzący z altu na baryton — lub klarnecista na inny klarnet — zachował identyczne chwyty palców! Zagranie zapisanego <em>C</em> na instrumencie w B daje w rzeczywistości dźwięk <em>B</em> (o sekundę wielką niżej).",
           "tr": "Böylece altodan baritona geçen bir saksafoncu ya da boyut değiştiren bir klarnetçi birebir aynı parmak düzenini kullanır! Si♭ bir çalgıda yazılı <em>Do</em> çalmak gerçekte <em>Si♭</em> (bir tam ton pes) üretir.",
@@ -1243,6 +1302,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "För att musiker ska kunna byta mellan olika storlekar (t.ex. alt- och barytonsaxofon) med exakt samma fingersättning! Står det ett skrivet <em>C</em> för ett B♭-instrument klingar ett riktigt <em>Bess</em> (en helton lägre).",
           el: "Για να μένουν ίδιοι οι δακτυλισμοί όταν αλλάζεις από άλτο σε βαρύτονο σαξόφωνο ή από ένα κλαρινέτο σε άλλο! Αν παίξεις ένα γραμμένο <em>ντο</em> σε τρομπέτα ή τενόρο σαξόφωνο σε Σι♭, ηχεί <em>σι♭</em> (έναν τόνο πιο χαμηλά).",
           fi: "Siksi, että alttosaksofonista baritoniin tai klarinetista toiseen vaihtava soittaja voi käyttää samoja sormituksia! Kun soitat kirjoitetun <em>C:n</em> B-trumpetilla, kuuluu soiva <em>B</em>, kokosävelaskelta matalampi. Tenorisaksofoni soi vielä oktaavia matalammalta.",
+          pt: "Para que saxofonistas possam trocar o alto pelo barítono, ou clarinetistas trocar de instrumento, e manter as mesmas digitações! Um <em>Dó</em> escrito no trompete em Si♭ ou no sax tenor soa como <em>Si♭</em> real (no trompete, um tom abaixo; no tenor, ainda uma oitava mais grave).",
           ja: "アルトとバリトンのサックスを持ち替えても、クラリネットの種類を替えても、同じ指づかいで吹けるようにするためです。B♭管のトランペットやテナーサックスで、書かれた<em>C</em>を吹くと、実音の<em>B♭</em>が鳴ります（全音1つ低い音。テナーサックスはさらに1オクターブ下）。"
         })
       },
@@ -1264,6 +1324,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Klangblandning i orkestern",
           el: "Μίξη χρωμάτων στην ορχήστρα",
           fi: "Sointien sekoittaminen orkesterissa",
+          pt: "Mistura de timbres na orquestra",
           ja: "オーケストラの色を混ぜる"
         }),
         text: text({
@@ -1273,7 +1334,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           "es": "A diferencia de las cuerdas, homogéneas, cada instrumento de madera tiene un perfil espectral marcado, y a los orquestadores les encanta combinarlos: flauta + oboe une brillo y núcleo; clarinete + trompa crea un terciopelo sedoso.",
           "it": "A differenza degli archi, omogenei, ogni legno ha un profilo spettrale marcato e gli orchestratori adorano combinarli: flauto + oboe unisce brillantezza e nucleo; clarinetto + corno crea un velluto setoso.",
           "nl": "Anders dan de uniforme strijkersfamilie heeft elk houtblaasinstrument een uitgesproken boventoonkleur — orkestrators mengen ze graag: fluit + hobo combineert zilverachtige glans met kern; klarinet + hoorn smelt samen tot warm fluweel.",
-          "da": "Siden hvert treblæseinstrument har sin egen særegne overtonefarve (i modsætning til den ensartede strygefamilien), blandes de ger: Fløjte + obo giver sølvglans med kerne; klarinet + horn smelter sammen til varm fløjel.",
+          "da": "Siden hvert træblæseinstrument har sin egen særegne overtonefarve (i modsætning til den ensartede strygefamilie), blandes de ger: Fløjte + obo giver sølvglans med kerne; klarinet + horn smelter sammen til varm fløjel.",
           "no": "Siden hvert treblåseinstrument har sin egen særegne overtonefarge (i motsetning til den ensartede strykefamilien), blandes de gjerne: Fløyte + obo gir sølvglans med kjerne; klarinett + horn smelter sammen til varm fløyel.",
           "pl": "W przeciwieństwie do jednolitej sekcji smyczkowej, każdy instrument drewniany ma odrębną osobowość — kompozytorzy kochają mieszanki: flet + obój łączą srebro ze skupieniem; klarnet + waltornia dają płynny aksamit.",
           "tr": "Homojen yaylıların aksine her tahta üflemelinin keskin bir spektral profili vardır ve orkestratörler bunları harmanlamayı sever: flüt + obua parlaklık ile çekirdeği; klarnet + korno ise ipeksi bir kadifeyi birleştirir.",
@@ -1283,6 +1344,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Till skillnad från den enhetliga stråkfamiljen har varje träblåsinstrument ett tydligt eget övertonsmönster. Orkestratorer älskar att blanda dem: flöjt + oboe förenar glans och kärna, klarinett + horn ger smält sammet.",
           el: "Σε αντίθεση με την ομοιογενή οικογένεια των εγχόρδων, κάθε ξύλινο πνευστό έχει δυνατό αρμονικό αποτύπωμα. Γι’ αυτό οι συνθέτες αγαπούν να τα συνδυάζουν: φλάουτο + όμποε ενώνουν λάμψη και πυρήνα, κλαρινέτο + κόρνο δίνουν λιωμένο βελούδο.",
           fi: "Toisin kuin yhtenäisessä jousiperheessä, jokaisella puupuhaltimella on vahva oma sointinsa – orkestroijat sekoittavat niitä mielellään: huilu + oboe yhdistää hohteen ja ytimen, klarinetti + käyrätorvi luo sulavaa samettia.",
+          pt: "Ao contrário da família homogênea das cordas, cada madeira tem uma assinatura harmônica própria, e quem orquestra adora misturá-las: flauta + oboé une brilho e núcleo; clarinete + trompa cria veludo derretido.",
           ja: "音色のそろった弦楽器と違い、木管楽器はどれも個性的な倍音をもっています。だから作曲家は好んで混ぜます。フルート＋オーボエは輝きに芯を、クラリネット＋ホルンはとろけるようなやわらかさを生みます。"
         })
       }
@@ -1306,6 +1368,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Flöjt på a¹",
           el: "Φλάουτο στο λα4",
           fi: "Huilu, sävel a¹",
+          pt: "Flauta em A4",
           ja: "フルートのA4"
         }),
         style: "flute",
@@ -1331,6 +1394,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Oboe på a¹ (stämton)",
           el: "Όμποε στο λα4 (νότα κουρδίσματος)",
           fi: "Oboe, sävel a¹ (viritysääni)",
+          pt: "Oboé em A4 (nota de afinação)",
           ja: "オーボエのA4（チューニングの音）"
         }),
         style: "oboe",
@@ -1356,6 +1420,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Klarinett på a¹",
           el: "Κλαρινέτο στο λα4",
           fi: "Klarinetti, sävel a¹",
+          pt: "Clarinete em A4",
           ja: "クラリネットのA4"
         }),
         style: "clarinet",
@@ -1381,6 +1446,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "woodwinds", {
           sv: "Saxofon på a¹",
           el: "Σαξόφωνο στο λα4",
           fi: "Saksofoni, sävel a¹",
+          pt: "Saxofone em A4",
           ja: "サクソフォンのA4"
         }),
         style: "sax",

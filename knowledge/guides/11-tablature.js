@@ -20,6 +20,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜"
   }),
   title: text({
@@ -39,6 +40,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     sv: "Så fungerar ”Läsa tabbar”",
     el: "Πώς λειτουργεί η «Ανάγνωση ταμπλατούρας»",
     fi: "Näin ”Tabulatuurin luku” toimii",
+    pt: "Como funciona “Ler tablaturas”",
     ja: "「タブ譜を読む」の仕組み"
   }),
   lead: text({
@@ -58,6 +60,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen.",
     el: "Η ταμπλατούρα δείχνει πού πιάνεις. Εδώ μαθαίνεις να λες τη χορδή και τη νότα.",
     fi: "Tabulatuuri näyttää, mistä kohdasta soitat. Täällä opit nimeämään kielen ja sävelen.",
+    pt: "A tablatura mostra onde tocar. Aqui você aprende a dizer o nome da corda e da nota.",
     ja: "タブ譜は、弾く場所を示します。ここでは、弦と音の名前を答えられるようになります。"
   }),
   sections: html({
@@ -216,8 +219,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>De fire niveauer</h3>
       <ul class="article-steps-list">
-        <li data-tab-instrument="guitar"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse e-strengen, nederst den dybe E-strengen. Streng 1 er den lyseste.</li>
-        <li data-tab-instrument="bass"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse G-strengen, nederst den dybe E-strengen. Streng 1 er den lyseste.</li>
+        <li data-tab-instrument="guitar"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse e-streng, nederst den dybe E-streng. Streng 1 er den lyseste.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse G-streng, nederst den dybe E-streng. Streng 1 er den lyseste.</li>
         <li><strong>Niveau 2, toner op til 3. bånd:</strong> Tæl opad fra den løse streng, hvert bånd er én halvtone.</li>
         <li><strong>Niveau 3, første position med ♯ og ♭:</strong> Nu kommer alle toner op til 4. bånd med.</li>
         <li data-tab-instrument="guitar"><strong>Niveau 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den næste lysere løse strengen, på G-strengen allerede det 4. båndet. I 12. bånd starter navnet på strengen igen.</li>
@@ -226,7 +229,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <div class="article-highlight-box">
         <h4>Øve uden lyd</h4>
-        <p>Med <strong>Nodelyd: På/Af</strong> over svarene slår du af tonen efter svaret. <strong>Lyt kun</strong> spiller tallene efter hinanden og fortæller dig løsningen.</p>
+        <p>Med <strong>Nodelyd: Til/Fra</strong> kan du vælge, om du vil høre tonen, når du har svaret. Med <strong>Lyt kun</strong> hører du tonerne én ad gangen og får vist løsningen.</p>
       </div>
     `,
     no: `
@@ -443,6 +446,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Harjoittelu ilman ääntä</h4>
         <p>Vastausten yläpuolella olevasta kohdasta <strong>Nuotin ääni: päällä/pois</strong> voit mykistää sävelen, joka soi vastauksen jälkeen. <strong>Vain kuuntelu</strong> soittaa luvut peräkkäin ja kertoo ratkaisun.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Olhe o primeiro número:</strong> a pergunta é sempre sobre o primeiro número, em destaque. Os números claros depois dele vêm em seguida.</li>
+        <li><strong>2. Responda:</strong> no nível 1, toque na corda; a partir do nível 2, na nota do teclado. A oitava não importa.</li>
+        <li><strong>3. Ouça:</strong> depois de um acerto, a nota soa, e a fila avança. Toque em <strong>Ouvir a nota</strong> para ouvi-la antes.</li>
+        <li><strong>4. Erros:</strong> o palco mostra como contar até a resposta. O mesmo ponto volta mais tarde.</li>
+      </ul>
+
+      <h3>Os quatro níveis</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Nível 1, linhas e cordas:</strong> a corda Mi aguda fica em cima, e a Mi grave, embaixo. A 1ª corda é a mais aguda.</li>
+        <li data-tab-instrument="bass"><strong>Nível 1, linhas e cordas:</strong> a corda Sol, aguda, fica em cima, e a Mi, grave, embaixo. A 1ª corda é a mais aguda.</li>
+        <li><strong>Nível 2, notas até a casa 3:</strong> conte a partir da corda solta; cada casa é um semitom.</li>
+        <li><strong>Nível 3, primeira posição com ♯ e ♭:</strong> agora entram todas as notas até a casa 4.</li>
+        <li data-tab-instrument="guitar"><strong>Nível 4, casas 5 a 12:</strong> a casa 5 soa como a próxima corda solta mais aguda; na corda Sol, é a casa 4. Na casa 12, o nome da própria corda se repete.</li>
+        <li data-tab-instrument="bass"><strong>Nível 4, casas 5 a 12:</strong> a casa 5 soa como a próxima corda solta mais aguda. Na casa 12, o nome da própria corda se repete.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Praticar sem som</h4>
+        <p>Use <strong>Som da nota: ligado/desligado</strong>, acima das respostas, para silenciar a nota depois de cada resposta. <strong>Só ouvir</strong> toca os números um depois do outro e diz a solução.</p>
       </div>
     `,
     ja: `

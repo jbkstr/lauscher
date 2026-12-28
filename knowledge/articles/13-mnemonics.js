@@ -22,6 +22,7 @@ registerArticle({
     sv: "Minnesregler för musiken",
     el: "Μνημονικοί κανόνες",
     fi: "Musiikin muistisäännöt ja muistikikat",
+    pt: "Truques de memória para a música",
     ja: "音楽の覚え方と記憶のコツ"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Klassiska ramsor för kvintcirkeln, notläsning, lösa strängar, intervall & rytm",
     el: "Κλασικές φράσεις για τον κύκλο των πεμπτών, το πεντάγραμμο, τις χορδές, τα διαστήματα και τον ρυθμό",
     fi: "Tuttuja muistilauseita kvinttiympyrään, nuotinlukuun, vapaisiin kieliin, intervalleihin ja rytmiin",
+    pt: "Frases para lembrar o círculo das quintas, o pentagrama, as cordas soltas, os intervalos e o ritmo",
     ja: "五度圏、五線の読み方、開放弦、音程、リズムの、昔からの覚え方"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Minnesknep & praktik",
     el: "Μνήμη και πράξη",
     fi: "Muistin tuki ja harjoittelu",
+    pt: "Memória e prática",
     ja: "覚え方と練習"
   }),
   render: articleBody(html({
@@ -1036,7 +1039,7 @@ registerArticle({
 
         <h3>4. Sangankre for intervaller (med lyd)</h3>
         <p>
-          Forbind hvert intervallspring til de to første toner i en melodi du allerede kan udenad:
+          Forbind hvert intervalspring til de to første toner i en melodi du allerede kan udenad:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -2396,6 +2399,144 @@ registerArticle({
             <h5>Rytmisanat ja kolmisointujen kaavat</h5>
             <p>
               <strong>Lausu rytmit ääneen:</strong><br> • Neljäsosanuotti (♩): <em>”Puu”</em> / <em>”Taa”</em><br> • Kaksi kahdeksasosaa (♪♪): <em>”Kis-sa”</em> / <em>”Ti-ti”</em><br> • Trioli (3 iskua kohti): <em>”Man-sik-ka”</em> / <em>”Tri-o-li”</em><br> • Neljä kuudestoistaosaa (4 iskua kohti): <em>”Li-mo-na-di”</em> / <em>”Ti-ri-ti-ri”</em><br> <strong>Kolmisoinnun resepti puolisävelaskelina:</strong><br> • <strong>Duuri = 4 + 3</strong> • <strong>Molli = 3 + 4</strong><br> • <strong>Vähennetty = 3 + 3</strong> • <strong>Ylinouseva = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Truques de memória &amp; prática</span>
+        <h2>Frases e truques de memória musicais que ficam para sempre</h2>
+        <p class="article-lead">
+          Por que guardamos em dez segundos uma frase maluca sobre uma fada, um siri e farofa, mas esquecemos em cinco minutos uma lista seca de notas? O cérebro humano adora <strong>imagens vivas, histórias, rimas e ritmo</strong>. Aqui estão frases feitas para os nomes das notas em português: a primeira sílaba de cada palavra é a nota (<strong>so</strong> vale Sol).
+        </p>
+
+        <h3>1. Círculo das quintas &amp; ordem dos sustenidos e bemóis</h3>
+        <p>
+          Sustenidos (<strong>♯</strong>) e bemóis (<strong>♭</strong>) aparecem sempre exatamente na mesma ordem na pauta, e uma ordem é o espelho da outra:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Ordem dos sustenidos (♯): Fá – Dó – Sol – Ré – Lá – Mi – Si</h5>
+            <p>
+              <strong>“<u>Fa</u>da <u>do</u>ce <u>so</u>rri, <u>re</u>cebe <u>la</u>ranja, <u>mi</u>lho e <u>si</u>ri”</strong><br> <em>Dica:</em> fale a frase batendo o pulso, uma nota por tempo.<br> Tonalidades maiores no sentido horário a partir de Dó (0): <strong>Sol</strong> (1♯), <strong>Ré</strong> (2♯), <strong>Lá</strong> (3♯), <strong>Mi</strong> (4♯), <strong>Si</strong> (5♯), <strong>Fá♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ordem dos bemóis (♭): Si – Mi – Lá – Ré – Sol – Dó – Fá</h5>
+            <p>
+              <strong>“<u>Si</u>ri <u>mi</u>stura <u>la</u>ranja, <u>re</u>cheio, <u>so</u>rvete, <u>do</u>ce e <u>fa</u>rofa”</strong><br> <em>Atalho:</em> é a ordem dos sustenidos de trás para a frente!<br> Tonalidades maiores no sentido anti-horário: <strong>Fá</strong> (1♭), <strong>Si♭</strong> (2♭), <strong>Mi♭</strong> (3♭), <strong>Lá♭</strong> (4♭), <strong>Ré♭</strong> (5♭), <strong>Sol♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Dois atalhos para ler armaduras de clave na hora</h4>
+          <ul class="article-steps-list">
+            <li><strong>Com sustenidos (♯):</strong> o <em>último sustenido à direita</em> é sempre a <strong>sensível (Ti / 7º grau)</strong>. Suba <strong>um semitom</strong> e você tem a tonalidade maior! (Exemplo: o último sustenido é <em>Dó♯</em> → um semitom acima = <strong>Ré maior</strong>).</li>
+            <li><strong>Com bemóis (♭):</strong> o <em>penúltimo bemol</em> já é o nome da tonalidade maior! (Exemplo: 3 bemóis = Si♭, <strong>Mi♭</strong>, Lá♭ → <strong>Mi♭ maior</strong>. Só o caso de 1♭ = <strong>Fá maior</strong> precisa ser decorado).</li>
+            <li><strong>Relativa menor:</strong> desça <strong>3 semitons (uma 3ª menor)</strong> a partir da tônica maior (Dó maior → Lá menor, Sol maior → Mi menor).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Abrir o círculo das quintas interativo</button>
+        </div>
+
+        <h3>2. Linhas &amp; espaços da pauta (claves de sol, fá &amp; dó)</h3>
+        <p>
+          Leia as frases sempre <strong>da linha ou do espaço de baixo para cima</strong>:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clave de sol • 4 espaços: Fá – Lá – Dó – Mi</strong>
+              <span><em>“<strong>Fa</strong>-<strong>la</strong>, <strong>do</strong>ce <strong>Mi</strong>la!”</em></span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clave de sol • 5 linhas: Mi – Sol – Si – Ré – Fá</strong>
+              <span><em>“<strong>Mi</strong>nha <strong>so</strong>brinha <strong>Si</strong>lvia <strong>re</strong>cebe <strong>fa</strong>mosos”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clave de fá • 5 linhas: Sol – Si – Ré – Fá – Lá</strong>
+              <span><em>“<strong>So</strong>brou <strong>si</strong>ri <strong>re</strong>cheado: <strong>fa</strong>le com <strong>La</strong>ura”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clave de fá • 4 espaços: Lá – Dó – Mi – Sol</strong>
+              <span><em>“<strong>La</strong>ura <strong>do</strong>rme <strong>mi</strong>l <strong>so</strong>necas”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>As 3 referências das claves (sol, fá &amp; dó)</strong>
+              <span>• <strong>Clave de sol:</strong> a espiral interna envolve a 2ª linha (<strong>G4 = Sol</strong>).<br>• <strong>Clave de fá:</strong> os dois pontos cercam a 4ª linha (<strong>F3 = Fá</strong>).<br>• <strong>Clave de dó (viola):</strong> o centro da clave aponta direto para a 3ª linha = <strong>Dó central (C4)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Cordas soltas de violão, baixo, cordas com arco &amp; ukulele</h3>
+        <p>
+          Leia as frases <strong>da corda mais grave (grossa) para a mais aguda (fina)</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Violão e guitarra (6 cordas: Mi – Lá – Ré – Sol – Si – Mi):</strong> <em>“<strong>Mi</strong>nha <strong>la</strong>sanha <strong>re</strong>cheada <strong>so</strong>brou, <strong>si</strong>m, <strong>Mi</strong>la!”</em></li>
+          <li><strong>Baixo &amp; contrabaixo (4 cordas: Mi – Lá – Ré – Sol):</strong> <em>“<strong>Mi</strong>nha <strong>la</strong>sanha <strong>re</strong>cheada <strong>so</strong>brou”</em>. São as mesmas quatro cordas mais graves do violão, afinadas em quartas justas.</li>
+          <li><strong>Violino (4 cordas: Sol – Ré – Lá – Mi):</strong> <em>“<strong>So</strong>fia <strong>re</strong>ga <strong>la</strong>ranjas e <strong>mi</strong>lho”</em>. Afinação em quintas justas ascendentes!</li>
+          <li><strong>Viola &amp; violoncelo (4 cordas: Dó – Sol – Ré – Lá):</strong> <em>“<strong>Do</strong>is <strong>so</strong>brinhos <strong>re</strong>partem <strong>la</strong>ranjas”</em>. Quintas justas ascendentes a partir de Dó.</li>
+          <li><strong>Ukulele (Sol – Dó – Mi – Lá):</strong> <em>“<strong>So</strong>rvete <strong>do</strong>ce <strong>mi</strong>stura <strong>la</strong>ranja”</em>. Nos Estados Unidos, confere-se a afinação de ouvido com a melodia <em>“My Dog Has Fleas”</em>!</li>
+        </ul>
+
+        <h3>4. Músicas-âncora para intervalos (com áudio)</h3>
+        <p>
+          Ligue cada intervalo às duas primeiras notas de uma música que você já sabe de cor:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>2ª menor (1 st) &amp; 2ª maior (2 st)</strong>
+              <span>• <strong>2ª menor:</strong> <em>Tubarão (tema)</em> subindo / <em>Für Elise</em> descendo.<br>• <strong>2ª maior:</strong> <em>Parabéns pra você</em> (notas 2→3) ou <em>Frère Jacques</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ 2m</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3ª menor (3 st) &amp; 3ª maior (4 st)</strong>
+              <span>• <strong>3ª menor:</strong> <em>Greensleeves</em> subindo / <em>Garota de Ipanema</em> descendo.<br>• <strong>3ª maior:</strong> <em>Oh When the Saints</em> subindo / <em>Summertime</em> descendo.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ 3M</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4ª justa (5 st) &amp; trítono (6 st)</strong>
+              <span>• <strong>4ª justa:</strong> <em>Hino Nacional Brasileiro (“Ou-vi-ram”)</em> ou <em>Amazing Grace</em>.<br>• <strong>Trítono (4ª aum. / 5ª dim.):</strong> <em>Os Simpsons (“The Simp-sons”)</em> ou <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Trítono</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5ª justa (7 st), 6ª maior (9 st) &amp; oitava (12 st)</strong>
+              <span>• <strong>5ª justa:</strong> <em>Star Wars (tema principal)</em> ou <em>Brilha, brilha, estrelinha</em>.<br>• <strong>6ª maior:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oitava:</strong> <em>Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ 5J</button>
+          </div>
+        </div>
+
+        <h3>5. Modos, tríades &amp; palavras rítmicas</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>Os 7 modos em ordem (teclas brancas de Dó a Si)</h5>
+            <p>
+              <strong><u>Jô</u>nio – <u>Dó</u>rico – <u>Frí</u>gio – <u>Lí</u>dio – <u>Mi</u>xolídio – <u>E</u>ólio – <u>Ló</u>crio</strong><br> Frase: <em>“<strong>Jo</strong>ão <strong>do</strong>rme, <strong>Fri</strong>da <strong>li</strong>mpa, <strong>Mi</strong>la <strong>e</strong>scuta <strong>Lo</strong>la”</em>.<br> <strong>Atalhos de escuta pela nota característica:</strong><br> • Maior + <strong>♯4</strong> clara = <strong>lídio</strong><br> • Maior + <strong>♭7</strong> blueseira = <strong>mixolídio</strong><br> • Menor + <strong>♮6</strong> clara = <strong>dórico</strong><br> • Menor + <strong>♭2</strong> exótica = <strong>frígio</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Palavras rítmicas &amp; fórmulas das tríades</h5>
+            <p>
+              <strong>Fale as subdivisões em voz alta:</strong><br> • Semínima (♩): <em>“Pão”</em> / <em>“Sol”</em><br> • Duas colcheias (♪♪): <em>“Bo-lo”</em> / <em>“U-va”</em><br> • Tercina de colcheias (3 por tempo): <em>“Pês-se-go”</em> / <em>“Mú-si-ca”</em><br> • Quatro semicolcheias (4 por tempo): <em>“Cho-co-la-te”</em> / <em>“A-ba-ca-xi”</em><br> <strong>Receita das tríades em semitons:</strong><br> • <strong>Maior = 4 + 3</strong> • <strong>Menor = 3 + 4</strong><br> • <strong>Diminuta = 3 + 3</strong> • <strong>Aumentada = 4 + 4</strong>
             </p>
           </div>
         </div>

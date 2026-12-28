@@ -22,6 +22,7 @@ registerArticle({
     sv: "Gåshudstricket: moll-iv → I",
     el: "Η κίνηση που φέρνει ανατριχίλα: iv → I",
     fi: "Kylmien väreiden sointukulku: molli-iv → I",
+    pt: "O acorde do arrepio: iv menor → I",
     ja: "鳥肌の立つ進行：短調のivからIへ"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt",
     el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη",
     fi: "Beatlesista Radioheadiin ja Disneyyn: duuri muuttuu haikeaksi",
+    pt: "Dos Beatles a Radiohead e Disney: a harmonia maior fica agridoce",
     ja: "ビートルズからレディオヘッド、ディズニーまで：長調がほろ苦くなる瞬間"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Låtskrivarhemlighet",
     el: "Μυστικό τραγουδοποιίας",
     fi: "Laulunteon salaisuus",
+    pt: "Segredo de compositor",
     ja: "作曲の秘密"
   }),
   render: articleBody(html({
@@ -253,7 +256,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoniske farver</span>
         <h2>Pophistoriens vakreste akkordskifte?</h2>
         <p class="article-lead">
-          Se for dig en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og pludselig farves himlen gylden og vemodig et lille øjeblik før solen skifter gennem igen.
+          Spil først tonika i dur (<strong>I</strong>) og derefter subdominanten (<strong>IV</strong>). Læg mærke til, hvad der sker, når du nu spiller subdominanten i mol. Kan du finde den ene tone, der er blevet sænket?
         </p>
 
         <h3>Hvad sker i IV → iv → I?</h3>
@@ -269,13 +272,13 @@ registerArticle({
           </div>
         </div>
 
-        <h3>Kendte lyder med præcis denne effekten</h3>
+        <h3>Sange, hvor du kan høre molsubdominanten</h3>
         <ul class="article-steps-list">
           <li><strong>The Beatles – »In My Life«</strong></li>
           <li><strong>Radiohead – »Creep«</strong> (hele verset og omkvædet: G – H – C – Cm)</li>
           <li><strong>Oasis – »Don’t Look Back in Anger«</strong> (lige før slutningen af før-omkvædet)</li>
           <li><strong>Green Day – »Wake Me Up When September Ends«</strong></li>
-          <li>Udallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
+          <li>Utallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
         </ul>
       </div>
     `,
@@ -554,6 +557,37 @@ registerArticle({
           <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (aivan esikertosäkeen lopussa)</li>
           <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
           <li>Lukemattomat <strong>Disneyn ja Pixarin loppukohtaukset</strong></li>
+        </ul>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Cor harmônica</span>
+        <h2>A troca de acordes mais comovente do pop?</h2>
+        <p class="article-lead">
+          Imagine uma tarde ensolarada de verão (tônica maior <strong>I</strong>), uma nuvem clara que passa (subdominante <strong>IV</strong>) e, por um instante comovente, a luz fica dourada e nostálgica antes de o sol voltar.
+        </p>
+
+        <h3>O que acontece em IV → iv → I?</h3>
+        <p>
+          Em Dó maior, a subdominante é a <strong>tríade de Fá maior (F – A – C)</strong>. Baixe a nota do meio, <strong>Lá</strong>, um semitom, até <strong>Lá♭</strong>, e ela vira <strong>Fá menor (iv)</strong>. Esse <strong>Lá♭</strong> emprestado vem de Dó menor, a tonalidade homônima, e desliza sem emendas até o <strong>Sol</strong> em Dó maior (criando uma linha cromática aveludada: <strong>Lá → Lá♭ → Sol</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Ouça a comparação direta:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Normal: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Truque menor: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Músicas famosas com esse movimento</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles, “In My Life”</strong></li>
+          <li><strong>Radiohead, “Creep”</strong> (o loop da estrofe e do refrão: G – B – C – Cm)</li>
+          <li><strong>Oasis, “Don’t Look Back in Anger”</strong> (bem no fim do pré-refrão)</li>
+          <li><strong>Green Day, “Wake Me Up When September Ends”</strong></li>
+          <li>Inúmeros <strong>finais da Disney &amp; Pixar</strong></li>
         </ul>
       </div>
     `,

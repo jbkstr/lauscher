@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 17 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, ja)
+ * Standardsprache ist Deutsch ("de"); alle 18 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -136,6 +136,16 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "de",
     tagline: "Kuuntele hieman tarkemmin.",
     htmlLang: "fi",
+    available: true,
+    placeholder: false
+  },
+  pt: {
+    code: "pt",
+    nativeName: "Português (Brasil)",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "de",
+    tagline: "Ouça com um pouco mais de atenção.",
+    htmlLang: "pt-BR",
     available: true,
     placeholder: false
   },
@@ -617,10 +627,10 @@ function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   });
 }
 
-/** Grundton eines Akkords. Finnisch unterscheidet ihn (pohjasävel) vom Grundton einer Tonleiter (perussävel). */
+/** Grundton eines Akkords. Finnisch, Portugiesisch und Japanisch unterscheiden ihn (pohjasävel, fundamental, 根音) vom Grundton einer Tonleiter (perussävel, tônica, 主音). */
 function getChordRootLabel(enText = "Root") {
-  const fi = { fi: "Pohjasävel" };
-  return enText === "Chord Root" ? tr("Grundton", "Chord Root", fi) : tr("Grundton", "Root", fi);
+  const own = { fi: "Pohjasävel", pt: "Fundamental", ja: "根音" };
+  return enText === "Chord Root" ? tr("Grundton", "Chord Root", own) : tr("Grundton", "Root", own);
 }
 
 function setElementLocalizedText(el, text) {
@@ -878,13 +888,20 @@ const INTERVAL_GERMAN_SYMBOLS = {
 // Finnisch schreibt pieni/suuri: p3, s3. Das große P steht wie in den anderen Sprachen für reine Intervalle.
 const INTERVAL_FINNISH_LETTERS = { k: "p", G: "s" };
 
+/** Brasilianische Kürzel: Zahl vorn, dann menor, maior oder justa (3m, 3M, 5J). TT bleibt. */
+function formatBrazilianIntervalSymbol(sym) {
+  const match = /^([mMP])(\d+)$/.exec(sym);
+  return match ? match[2] + (match[1] === "P" ? "J" : match[1]) : sym;
+}
+
 /**
  * Formats an interval symbol according to the user's interval notation preference
- * ('de' -> P / G / k, in Finnish P / s / p, 'intl' -> P / M / m).
+ * ('de' -> P / G / k, in Finnish P / s / p, in Portuguese 5J / 3M / 3m, 'intl' -> P / M / m).
  */
 function formatIntervalSymbol(keyOrSym) {
   const sym = String(keyOrSym || "");
   const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  if (useGerman && getAppLanguage() === "pt") return formatBrazilianIntervalSymbol(sym);
   const national = useGerman ? INTERVAL_GERMAN_SYMBOLS[sym] : null;
   if (!national) return sym;
   return getAppLanguage() === "fi" ? INTERVAL_FINNISH_LETTERS[national[0]] + national.slice(1) : national;

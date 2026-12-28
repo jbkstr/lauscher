@@ -21,6 +21,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Lydisk",
       el: "Λύδιος",
       fi: "Lyydinen",
+      pt: "Lídio",
       ja: "リディア"
     }),
     family: "major",
@@ -41,6 +42,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Durfamiljen",
       el: "Οικογένεια μείζονας",
       fi: "Duuriperhe",
+      pt: "Família maior",
       ja: "長調系"
     }),
     brightness: text({
@@ -60,6 +62,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 / 7 • Strålande & svävande",
       el: "1 / 7 • Λαμπερός και αιωρούμενος",
       fi: "1 / 7 • Säteilevä ja leijuva",
+      pt: "1 / 7 • Radiante e flutuante",
       ja: "1 / 7 • 輝かしく、漂うよう"
     }),
     badgeClass: "badge-peach",
@@ -80,6 +83,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -99,6 +103,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "4:e steget i stamtonsraden (som C-dur från F)",
       el: "4ος τρόπος της μείζονας κλίμακας (όπως Ντο μείζονα με αρχή από φα)",
       fi: "Duuriasteikon 4. moodi (kuin C-duuri alkaen sävelestä F)",
+      pt: "4º modo da escala maior (como Dó maior a partir do Fá)",
       ja: "長音階の第4音から始まるモード（ハ長調をFから始めた形）"
     }),
     formula: "1 · 2 · 3 · ♯4 · 5 · 6 · 7",
@@ -119,6 +124,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 – 1 – 1 – ½ – 1 – 1 – ½",
       el: "Τ – Τ – Τ – Η – Τ – Τ – Η",
       fi: "1 – 1 – 1 – ½ – 1 – 1 – ½",
+      pt: "T – T – T – st – T – T – st",
       ja: "全 – 全 – 全 – 半 – 全 – 全 – 半"
     }),
     charNote: text({
@@ -138,6 +144,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Överstigande kvart (♯4, t.ex. fiss över C)",
       el: "Αυξημένη τετάρτη (♯4, π.χ. φα♯ πάνω από ντο)",
       fi: "Ylinouseva kvartti (♯4, esim. Fis C:n päällä)",
+      pt: "4ª aumentada (♯4, por exemplo, Fá♯ sobre Dó)",
       ja: "増4度（♯4、Cの上のF#など）"
     }),
     vamp: text({
@@ -157,6 +164,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "I – II (C – D)",
       el: "I – II (C – D)",
       fi: "I – II (C – D)",
+      pt: "I – II (C – D)",
       ja: "I – II (C – D)"
     }),
     desc: text({
@@ -176,6 +184,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Den ljusaste av alla sju kyrkotonarter. När kvarten höjs till ♯4 försvinner den klassiska halvtonskrocken med den stora tersen. Därför svävar lydisk så tyngdlöst, drömskt och filmiskt.",
       el: "Ο πιο φωτεινός από τους επτά διατονικούς τρόπους. Με την τετάρτη ανεβασμένη στη ♯4 χάνεται η κλασική τριβή ημιτονίου με τη μεγάλη τρίτη. Έτσι ο λύδιος αποκτά την ανάλαφρη, ονειρική, κινηματογραφική του αιώρηση.",
       fi: "Seitsemästä diatonisesta moodista kirkkain. Kun kvartti nostetaan ♯4:ksi, klassinen puolisävelaskeleen kitka suureen terssiin katoaa – siitä lyydinen saa painottoman, unenomaisen ja elokuvallisen leijuntansa.",
+      pt: "O mais claro dos sete modos diatônicos. Elevar a 4ª a ♯4 elimina o atrito clássico de semitom com a terça maior e dá ao lídio sua flutuação leve, sonhadora e cinematográfica.",
       ja: "7つのモードの中で、いちばん明るいモードです。第4音を♯4に上げると、長3度との半音のぶつかりが消え、重さのない、夢のような、映画的な浮遊感が生まれます。"
     }),
     usage: text({
@@ -195,6 +204,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Stor favorit för förundran, science fiction &amp; filmmusik (John Williams <em>E.T.</em>, temat till <em>Simpsons</em>, Danny Elfman), uttrycksfull sologitarr (Joe Satriani, Steve Vai) och svävande maj7(♯11)-ackord i jazz.",
       el: "<strong>Μουσική χρήση:</strong> Πολύ αγαπημένος για θαυμασμό, επιστημονική φαντασία και μουσική ταινιών (John Williams <em>E.T.</em>, θέμα των <em>The Simpsons</em>, Danny Elfman), για εκφραστική κιθάρα (Joe Satriani, Steve Vai) και για αιωρούμενες συγχορδίες maj7(♯11) στην τζαζ.",
       fi: "<strong>Käyttö musiikissa:</strong> Ihmetyksen, scifin ja elokuvamusiikin suosikki (John Williams <em>E.T.</em>, <em>Simpsonit</em>-tunnari, Danny Elfman), ilmeikäs soolokitara (Joe Satriani, Steve Vai) ja jazzin leijuvat Maj7(♯11)-soinnut.",
+      pt: "<strong>Uso musical:</strong> um dos favoritos para encanto, ficção científica &amp; trilhas de cinema (<em>E.T.</em>, de John Williams, tema de <em>Os Simpsons</em>, Danny Elfman), guitarra solo expressiva (Joe Satriani, Steve Vai) e acordes maj7(♯11) flutuantes no jazz. Com ♭7, aparece muito no baião.",
       ja: "<strong>音楽での使われ方：</strong>驚き、SF、映画音楽に大人気です（ジョン・ウィリアムズの<em>「E.T.」</em>、<em>「ザ・シンプソンズ」</em>のテーマ、ダニー・エルフマン）。表情豊かなギターソロ（ジョー・サトリアーニ、スティーヴ・ヴァイ）や、ジャズで漂うMaj7(♯11)のコードにも使われます。"
     }),
     notes: "C4,D4,E4,F#4,G4,A4,B4,C5",
@@ -219,6 +229,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Jonisk (dur)",
       el: "Ιωνικός (μείζονα)",
       fi: "Jooninen (duuri)",
+      pt: "Jônio (maior)",
       ja: "イオニア（長調）"
     }),
     family: "major",
@@ -239,6 +250,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Durfamiljen",
       el: "Οικογένεια μείζονας",
       fi: "Duuriperhe",
+      pt: "Família maior",
       ja: "長調系"
     }),
     brightness: text({
@@ -258,6 +270,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "2 / 7 • Balanserad & öppen",
       el: "2 / 7 • Ισορροπημένος και ανοιχτός",
       fi: "2 / 7 • Tasapainoinen ja selkeä",
+      pt: "2 / 7 • Equilibrado e claro",
       ja: "2 / 7 • 釣り合いよく、澄んだ"
     }),
     badgeClass: "badge-sage",
@@ -278,6 +291,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -297,6 +311,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1:a steget i stamtonsraden (C-dur)",
       el: "1ος τρόπος, η γνωστή μας μείζονα κλίμακα (Ντο μείζονα)",
       fi: "1. moodi – tuttu duuriasteikkomme (C-duuri)",
+      pt: "1º modo: a nossa escala maior do dia a dia (Dó maior)",
       ja: "第1音から始まるモード。おなじみの長音階（ハ長調）"
     }),
     formula: "1 · 2 · 3 · 4 · 5 · 6 · 7",
@@ -317,6 +332,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 – 1 – ½ – 1 – 1 – 1 – ½",
       el: "Τ – Τ – Η – Τ – Τ – Τ – Η",
       fi: "1 – 1 – ½ – 1 – 1 – 1 – ½",
+      pt: "T – T – st – T – T – T – st",
       ja: "全 – 全 – 半 – 全 – 全 – 全 – 半"
     }),
     charNote: text({
@@ -336,6 +352,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Ren kvart (4) + skarp ledton (7 → 1)",
       el: "Φυσική τετάρτη (4) + κοφτερός προσαγωγέας (7 → 1)",
       fi: "Puhdas kvartti (4) + voimakas johtosävel (7 → 1)",
+      pt: "4ª justa (4) + sensível (7 → 1)",
       ja: "完全4度（4）＋鋭い導音（7 → 1）"
     }),
     vamp: "I – IV – V – I",
@@ -356,6 +373,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Klassisk dur. Tritonusen mellan steg 4 och 7 löses upp till grundton och ters. Det ger omisskännlig stabilitet, klarhet och upplösning.",
       el: "Η κλασική μείζονα. Το τρίτονο ανάμεσα στην 4η και την 7η βαθμίδα λύνεται καθαρά στη θεμέλιο και την τρίτη. Έτσι γεννιούνται αλάνθαστη σταθερότητα, καθαρότητα και λύση.",
       fi: "Klassinen duuri. Asteiden 4 ja 7 välinen tritonus purkautuu puhtaasti perussäveleen ja terssiin – tuloksena on erehtymätön vakaus, selkeys ja purkaus.",
+      pt: "O maior clássico. O trítono entre os graus 4 e 7 se resolve com clareza na tônica e na terça e cria estabilidade, clareza e resolução inconfundíveis.",
       ja: "おなじみの長音階です。4番目と7番目の音が作るトライトーンが、主音と第3音へきれいに解決し、揺るぎない安定、明快さ、落ち着きを生みます。"
     }),
     usage: text({
@@ -375,6 +393,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Grundpelaren i västerländsk funktionsharmonik, klassiska symfonier, lyftande poprefränger och folkmelodier där klarhet och glädje kommer först.",
       el: "<strong>Μουσική χρήση:</strong> Ο στύλος της δυτικής αρμονίας, κλασικές συμφωνίες, χαρούμενα ποπ ρεφρέν και παραδοσιακές μελωδίες, όπου πρώτα έρχονται η καθαρότητα και η χαρά.",
       fi: "<strong>Käyttö musiikissa:</strong> Länsimaisen funktionaalisen harmonian, klassisten sinfonioiden, nostattavien popkertosäkeiden ja kansansävelmien tukipilari aina, kun selkeys ja ilo ovat pääasia.",
+      pt: "<strong>Uso musical:</strong> pilar da harmonia funcional ocidental, das sinfonias clássicas, dos refrões pop animados e das canções populares, sempre que clareza e alegria estão em primeiro lugar.",
       ja: "<strong>音楽での使われ方：</strong>西洋の機能和声の柱です。クラシックの交響曲、明るいポップスのサビ、民謡など、明快さと喜びが中心になる音楽で使われます。"
     }),
     notes: "C4,D4,E4,F4,G4,A4,B4,C5",
@@ -399,6 +418,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Mixolydisk",
       el: "Μιξολύδιος",
       fi: "Miksolyydinen",
+      pt: "Mixolídio",
       ja: "ミクソリディア"
     }),
     family: "major",
@@ -419,6 +439,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Durfamiljen",
       el: "Οικογένεια μείζονας",
       fi: "Duuriperhe",
+      pt: "Família maior",
       ja: "長調系"
     }),
     brightness: text({
@@ -438,6 +459,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "3 / 7 • Jordig & drivande",
       el: "3 / 7 • Γήινος και ορμητικός",
       fi: "3 / 7 • Maanläheinen ja eteenpäin vievä",
+      pt: "3 / 7 • Terroso e impulsivo",
       ja: "3 / 7 • 土の香り、前へ進む"
     }),
     badgeClass: "badge-peach",
@@ -458,6 +480,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -477,6 +500,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "5:e steget i stamtonsraden (som C-dur från G)",
       el: "5ος τρόπος της μείζονας κλίμακας (όπως Ντο μείζονα με αρχή από σολ)",
       fi: "Duuriasteikon 5. moodi (kuin C-duuri alkaen sävelestä G)",
+      pt: "5º modo da escala maior (como Dó maior a partir do Sol)",
       ja: "長音階の第5音から始まるモード（ハ長調をGから始めた形）"
     }),
     formula: "1 · 2 · 3 · 4 · 5 · 6 · ♭7",
@@ -497,6 +521,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 – 1 – ½ – 1 – 1 – ½ – 1",
       el: "Τ – Τ – Η – Τ – Τ – Η – Τ",
       fi: "1 – 1 – ½ – 1 – 1 – ½ – 1",
+      pt: "T – T – st – T – T – st – T",
       ja: "全 – 全 – 半 – 全 – 全 – 半 – 全"
     }),
     charNote: text({
@@ -516,6 +541,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Liten septima (♭7, t.ex. bess över C)",
       el: "Μικρή εβδόμη (♭7, π.χ. σι♭ πάνω από ντο)",
       fi: "Pieni septimi (♭7, esim. B C:n päällä)",
+      pt: "7ª menor (♭7, por exemplo, Si♭ sobre Dó)",
       ja: "短7度（♭7、Cの上のBbなど）"
     }),
     vamp: text({
@@ -535,6 +561,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "I – ♭VII (C – Bb)",
       el: "I – ♭VII (C – B♭)",
       fi: "I – ♭VII (C – Bb)",
+      pt: "I – ♭VII (C – B♭)",
       ja: "I – ♭VII（C – Bb）"
     }),
     desc: text({
@@ -554,6 +581,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "En durskala som byter ut den stela klassiska ledtonen mot en avslappnad ♭7. Det ger genast ett bluesigt, coolt rockgroove.",
       el: "Ένας μείζων τρόπος που αλλάζει τον αυστηρό κλασικό προσαγωγέα με μια χαλαρή ♭7. Αμέσως γεννιέται ένα μπλουζ, σίγουρο ροκ γκρουβ.",
       fi: "Duurimoodi, joka vaihtaa jäykän klassisen johtosävelen rentoon ♭7:ään – heti syntyy bluesmainen, omapäinen rockgroove.",
+      pt: "Um modo maior que troca a sensível clássica por uma ♭7 relaxada e traz na hora um groove de rock blueseiro e cheio de ginga.",
       ja: "古典的な導音の堅さを、くつろいだ♭7に置き換えた長調系のモードです。すぐにブルージーで、堂々としたロックのノリが生まれます。"
     }),
     usage: text({
@@ -573,6 +601,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Den härskande skalan i klassisk rock, funk, keltisk folkmusik och reggae (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple), och förstahandsvalet i jazz över dominantseptimackord (V7).",
       el: "<strong>Μουσική χρήση:</strong> Κυρίαρχος στο κλασικό ροκ, στη funk, στην κέλτικη μουσική και στη ρέγκε (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) και η πρώτη επιλογή της τζαζ πάνω από συγχορδίες της δεσπόζουσας με εβδόμη (V7).",
       fi: "<strong>Käyttö musiikissa:</strong> Klassisen rockin, funkin, kelttiläisen kansanmusiikin ja reggaen hallitseva moodi (The Beatles <em>Norwegian Wood</em>, AC/DC, Deep Purple) ja jazzin perusasteikko dominanttiseptimisoinnuille (V7).",
+      pt: "<strong>Uso musical:</strong> modo dominante do rock clássico, do funk, do folk celta, do reggae e da música nordestina, como o baião (The Beatles, <em>Norwegian Wood</em>, AC/DC, Deep Purple), e a escala preferida do jazz sobre acordes de sétima da dominante (V7).",
       ja: "<strong>音楽での使われ方：</strong>クラシックロック、ファンク、ケルト音楽、レゲエの中心となるモードです（ザ・ビートルズ<em>「ノルウェイの森」</em>、AC/DC、ディープ・パープル）。ジャズでは、属七（V7）のコードに使う定番の音階です。"
     }),
     notes: "C4,D4,E4,F4,G4,A4,Bb4,C5",
@@ -597,6 +626,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Dorisk",
       el: "Δώριος",
       fi: "Doorinen",
+      pt: "Dórico",
       ja: "ドリア"
     }),
     family: "minor",
@@ -617,6 +647,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Mollfamiljen",
       el: "Οικογένεια ελάσσονας",
       fi: "Molliperhe",
+      pt: "Família menor",
       ja: "短調系"
     }),
     brightness: text({
@@ -636,6 +667,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "4 / 7 • Sammetslen & groovig",
       el: "4 / 7 • Βελούδινος και γκρουβάτος",
       fi: "4 / 7 • Samettinen ja groovaava",
+      pt: "4 / 7 • Aveludado e com groove",
       ja: "4 / 7 • なめらかで、グルーヴィー"
     }),
     badgeClass: "badge-lilac",
@@ -656,6 +688,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -675,6 +708,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "2:a steget i stamtonsraden (som C-dur från D)",
       el: "2ος τρόπος της μείζονας κλίμακας (όπως Ντο μείζονα με αρχή από ρε)",
       fi: "Duuriasteikon 2. moodi (kuin C-duuri alkaen sävelestä D)",
+      pt: "2º modo da escala maior (como Dó maior a partir do Ré)",
       ja: "長音階の第2音から始まるモード（ハ長調をDから始めた形）"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · 6 · ♭7",
@@ -695,6 +729,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 – ½ – 1 – 1 – 1 – ½ – 1",
       el: "Τ – Η – Τ – Τ – Τ – Η – Τ",
       fi: "1 – ½ – 1 – 1 – 1 – ½ – 1",
+      pt: "T – st – T – T – T – st – T",
       ja: "全 – 半 – 全 – 全 – 全 – 半 – 全"
     }),
     charNote: text({
@@ -714,6 +749,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Stor sext i mollskrud (♮6, t.ex. a över C)",
       el: "Μεγάλη έκτη μέσα σε ελάσσονα (♮6, π.χ. λα πάνω από ντο)",
       fi: "Suuri seksti mollissa (♮6, esim. A C:n päällä)",
+      pt: "6ª maior no menor (♮6, por exemplo, Lá sobre Dó)",
       ja: "短調の中の長6度（♮6、Cの上のAなど）"
     }),
     vamp: text({
@@ -733,6 +769,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "i – IV (Cm – F)",
       el: "i – IV (Cm – F)",
       fi: "i – IV (Cm – F)",
+      pt: "i – IV (Cm – F)",
       ja: "i – IV (Cm – F)"
     }),
     desc: text({
@@ -752,6 +789,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Precis mitt i ljusskalan: liten ters och liten septima som lyses upp av en själfull stor sext (♮6). Cool, stilren, aldrig för tragisk. Ren rörelse framåt.",
       el: "Ακριβώς στη μέση του φάσματος φωτεινότητας: μικρή τρίτη και μικρή εβδόμη, φωτισμένες από μια μεγάλη έκτη με ψυχή (♮6). Κουλ, κομψός, ποτέ υπερβολικά τραγικός, σκέτη κίνηση προς τα εμπρός.",
       fi: "Täsmälleen kirkkausjanan keskellä: pieni terssi ja pieni septimi, joita kirkastaa sielukas suuri seksti (♮6). Viileä, tyylikäs, ei koskaan liian surullinen – pelkkää liikettä eteenpäin.",
+      pt: "Bem no centro do espectro de brilho: uma 3ª menor e uma 7ª menor iluminadas por uma 6ª maior cheia de alma (♮6). Cool, elegante, nunca trágico demais: puro movimento para a frente.",
       ja: "明るさの順で、ちょうどまん中にあります。短3度と短7度を、情感のある長6度（♮6）が明るくします。クールで粋、決して悲劇的になりすぎず、前へ進みます。"
     }),
     usage: text({
@@ -771,6 +809,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Ohotad mästare i funk, soul, modal jazz och progrock (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) och i keltiska låtar.",
       el: "<strong>Μουσική χρήση:</strong> Αδιαμφισβήτητος πρωταθλητής στη funk, στη soul, στην τροπική τζαζ και στο progressive rock (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd), αλλά και σε κέλτικες μελωδίες.",
       fi: "<strong>Käyttö musiikissa:</strong> Funkin, soulin, modaalisen jazzin ja progen kiistaton suosikki (Miles Davis <em>So What</em>, Santana <em>Oye Como Va</em>, Daft Punk <em>Get Lucky</em>, Pink Floyd) sekä kelttiläiset kansansävelmät.",
+      pt: "<strong>Uso musical:</strong> campeão absoluto do funk, soul, jazz modal e rock progressivo (Miles Davis, <em>So What</em>; Santana, <em>Oye Como Va</em>; Daft Punk, <em>Get Lucky</em>; Pink Floyd), além de melodias folk celtas.",
       ja: "<strong>音楽での使われ方：</strong>ファンク、ソウル、モードジャズ、プログレッシブロックの王者です（マイルス・デイヴィス<em>「ソー・ホワット」</em>、サンタナ<em>「僕のリズムを聞いとくれ」</em>、ダフト・パンク<em>「ゲット・ラッキー」</em>、ピンク・フロイド）。ケルト民謡にもよく現れます。"
     }),
     notes: "C4,D4,Eb4,F4,G4,A4,Bb4,C5",
@@ -795,6 +834,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Eolisk (naturlig moll)",
       el: "Αιολικός (φυσική ελάσσονα)",
       fi: "Aiolinen (luonnollinen molli)",
+      pt: "Eólio (menor natural)",
       ja: "エオリア（自然短音階）"
     }),
     family: "minor",
@@ -815,6 +855,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Mollfamiljen",
       el: "Οικογένεια ελάσσονας",
       fi: "Molliperhe",
+      pt: "Família menor",
       ja: "短調系"
     }),
     brightness: text({
@@ -834,6 +875,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "5 / 7 • Allvarlig & melankolisk",
       el: "5 / 7 • Σοβαρός και μελαγχολικός",
       fi: "5 / 7 • Vakava ja kaihoisa",
+      pt: "5 / 7 • Sério e melancólico",
       ja: "5 / 7 • まじめで、哀愁のある"
     }),
     badgeClass: "badge-sage",
@@ -854,6 +896,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -873,6 +916,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "6:e steget i stamtonsraden (som C-dur från A)",
       el: "6ος τρόπος της μείζονας κλίμακας (όπως Ντο μείζονα με αρχή από λα)",
       fi: "Duuriasteikon 6. moodi (kuin C-duuri alkaen sävelestä A)",
+      pt: "6º modo da escala maior (como Dó maior a partir do Lá)",
       ja: "長音階の第6音から始まるモード（ハ長調をAから始めた形）"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · ♭6 · ♭7",
@@ -893,6 +937,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 – ½ – 1 – 1 – ½ – 1 – 1",
       el: "Τ – Η – Τ – Τ – Η – Τ – Τ",
       fi: "1 – ½ – 1 – 1 – ½ – 1 – 1",
+      pt: "T – st – T – T – st – T – T",
       ja: "全 – 半 – 全 – 全 – 半 – 全 – 全"
     }),
     charNote: text({
@@ -912,6 +957,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Liten sext (♭6, t.ex. ass) + liten septima (♭7)",
       el: "Μικρή έκτη (♭6, π.χ. λα♭) + μικρή εβδόμη (♭7)",
       fi: "Pieni seksti (♭6, esim. As) + pieni septimi (♭7)",
+      pt: "6ª menor (♭6, por exemplo, Lá♭) + 7ª menor (♭7)",
       ja: "短6度（♭6、Abなど）＋短7度（♭7）"
     }),
     vamp: text({
@@ -931,6 +977,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "i – ♭VI – ♭VII (Cm – Ab – Bb)",
       el: "i – ♭VI – ♭VII (Cm – A♭ – B♭)",
       fi: "i – ♭VI – ♭VII (Cm – Ab – Bb)",
+      pt: "i – ♭VI – ♭VII (Cm – A♭ – B♭)",
       ja: "i – ♭VI – ♭VII（Cm – Ab – Bb）"
     }),
     desc: text({
@@ -950,6 +997,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Naturlig moll. När sexten blir mörkare, till ♭6 bara en halvton över kvinten, uppstår stort patos, drama och öm längtan.",
       el: "Η φυσική ελάσσονα. Η έκτη σκουραίνει σε ♭6, μόλις ένα ημιτόνιο πάνω από την πέμπτη, και γεννά πάθος, δράμα και βαθιά, τρυφερή λαχτάρα.",
       fi: "Luonnollinen molli. Kun seksti tummuu ♭6:ksi vain puolisävelaskeleen päähän kvintistä, syntyy suurta paatosta, dramatiikkaa ja hyvin hellää kaipuuta.",
+      pt: "O menor natural. Baixar a 6ª para ♭6, só um semitom acima da quinta, cria grande emoção, drama e uma saudade profunda e terna.",
       ja: "自然短音階です。第6音を、5度の半音上の♭6まで暗くすることで、大きな哀感、劇的な響き、とてもやさしいあこがれが生まれます。"
     }),
     usage: text({
@@ -969,6 +1017,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Överallt i rockballader, popens mollhymner (Adele, <em>All Along the Watchtower</em>), R&amp;B och episka filmtrailrar. Till skillnad från doriskans ljusa ♮6 suckar ♭6 mjukt ner till kvinten.",
       el: "<strong>Μουσική χρήση:</strong> Παντού σε ροκ μπαλάντες, ποπ ύμνους σε ελάσσονα (Adele, <em>All Along the Watchtower</em>), στο R&amp;B και σε επικά τρέιλερ. Σε αντίθεση με τη φωτεινή ♮6 του δώριου, η ♭6 κατεβαίνει σαν αναστεναγμός στην πέμπτη.",
       fi: "<strong>Käyttö musiikissa:</strong> Kaikkialla rockballadeissa, popin mollihiteissä (Adele, <em>All Along the Watchtower</em>), R&amp;B:ssä ja mahtipontisissa elokuvatrailereissa. Toisin kuin doorisen kirkas ♮6, ♭6 huokaa pehmeästi alas kvinttiin.",
+      pt: "<strong>Uso musical:</strong> em toda parte: baladas de rock, hinos pop em menor (Adele, <em>All Along the Watchtower</em>), R&amp;B e trailers épicos. Diferente da ♮6 clara do dórico, a ♭6 suspira suavemente até a quinta.",
       ja: "<strong>音楽での使われ方：</strong>ロックバラード、短調のポップス（アデル、<em>「見張塔からずっと」</em>）、R&amp;B、壮大な映画の予告編など、いたるところで使われます。ドリアの明るい♮6と違い、♭6はため息のように5度へそっと沈みます。"
     }),
     notes: "C4,D4,Eb4,F4,G4,Ab4,Bb4,C5",
@@ -993,6 +1042,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Frygisk",
       el: "Φρύγιος",
       fi: "Fryyginen",
+      pt: "Frígio",
       ja: "フリジア"
     }),
     family: "minor",
@@ -1013,6 +1063,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Mollfamiljen",
       el: "Οικογένεια ελάσσονας",
       fi: "Molliperhe",
+      pt: "Família menor",
       ja: "短調系"
     }),
     brightness: text({
@@ -1032,6 +1083,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "6 / 7 • Dyster & exotisk",
       el: "6 / 7 • Σκοτεινός και εξωτικός",
       fi: "6 / 7 • Synkkä ja eksoottinen",
+      pt: "6 / 7 • Sombrio e exótico",
       ja: "6 / 7 • 暗く、異国風"
     }),
     badgeClass: "badge-lilac",
@@ -1052,6 +1104,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -1071,6 +1124,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "3:e steget i stamtonsraden (som C-dur från E)",
       el: "3ος τρόπος της μείζονας κλίμακας (όπως Ντο μείζονα με αρχή από μι)",
       fi: "Duuriasteikon 3. moodi (kuin C-duuri alkaen sävelestä E)",
+      pt: "3º modo da escala maior (como Dó maior a partir do Mi)",
       ja: "長音階の第3音から始まるモード（ハ長調をEから始めた形）"
     }),
     formula: "1 · ♭2 · ♭3 · 4 · 5 · ♭6 · ♭7",
@@ -1091,6 +1145,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "½ – 1 – 1 – 1 – ½ – 1 – 1",
       el: "Η – Τ – Τ – Τ – Η – Τ – Τ",
       fi: "½ – 1 – 1 – 1 – ½ – 1 – 1",
+      pt: "st – T – T – T – st – T – T",
       ja: "半 – 全 – 全 – 全 – 半 – 全 – 全"
     }),
     charNote: text({
@@ -1110,6 +1165,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Liten sekund direkt i början (♭2, t.ex. dess → c)",
       el: "Μικρή δευτέρα ακριβώς πάνω από τη θεμέλιο (♭2, π.χ. ρε♭ → ντο)",
       fi: "Pieni sekunti heti perussävelen yläpuolella (♭2, esim. Des → C)",
+      pt: "2ª menor logo acima da tônica (♭2, por exemplo, Ré♭ → Dó)",
       ja: "主音のすぐ上の短2度（♭2、Db → Cなど）"
     }),
     vamp: text({
@@ -1129,6 +1185,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "i – ♭II (Cm – Db)",
       el: "i – ♭II (Cm – D♭)",
       fi: "i – ♭II (Cm – Db)",
+      pt: "i – ♭II (Cm – D♭)",
       ja: "i – ♭II（Cm – Db）"
     }),
     desc: text({
@@ -1148,6 +1205,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "En skarp halvtonsfriktion precis ovanför tonikan ger genast mystik och spansk-orientalisk färg. ♭2 lutar sig rakt tillbaka ner mot grundtonen.",
       el: "Η κοφτερή τριβή ημιτονίου ακριβώς πάνω από την τονική φέρνει αμέσως μυστήριο και ισπανικό ή ανατολίτικο χρώμα. Η ♭2 γέρνει κατευθείαν πίσω στη θεμέλιο.",
       fi: "Terävä puolisävelaskeleen kitka heti toonikan yläpuolella luo salaperäisyyttä ja espanjalais-itämaista tunnelmaa. ♭2 nojaa suoraan takaisin perussäveleen.",
+      pt: "Um atrito de semitom logo acima da tônica cria na hora mistério e um toque hispano-oriental. Essa ♭2 se inclina direto de volta para a tônica.",
       ja: "主音のすぐ上にある鋭い半音が、たちまち謎めいた、スペインや中東を思わせる色合いを生みます。この♭2は、まっすぐ主音へ戻りたがります。"
     }),
     usage: text({
@@ -1167,6 +1225,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Själen i spansk flamenco (ofta med stor ters som <em>frygisk dominant</em>), heavy metal &amp; djent (Metallica), mörka trapbeats och spännande thrillermusik.",
       el: "<strong>Μουσική χρήση:</strong> Ψυχή του ισπανικού φλαμένκο (συχνά με μεγάλη τρίτη, ως <em>φρύγιος δεσπόζων</em>), heavy metal και djent (Metallica), σκοτεινή trap και μουσική για θρίλερ.",
       fi: "<strong>Käyttö musiikissa:</strong> Espanjalaisen flamencon sielu (usein suuren terssin kanssa, <em>fryyginen dominantti</em>), heavy metal ja djent (Metallica), synkät trap-biitit ja jännittävä trillerimusiikki.",
+      pt: "<strong>Uso musical:</strong> alma do flamenco espanhol (muitas vezes com terça maior, como <em>frígio dominante</em>), do heavy metal &amp; djent (Metallica), de beats sombrios de trap e de trilhas tensas de suspense.",
       ja: "<strong>音楽での使われ方：</strong>スペインのフラメンコの魂です（長3度と合わせて<em>フリジアドミナント</em>になることもよくあります）。ヘヴィメタルやジェント（メタリカ）、暗いトラップ、緊迫したスリラー音楽にも使われます。"
     }),
     notes: "C4,Db4,Eb4,F4,G4,Ab4,Bb4,C5",
@@ -1191,6 +1250,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Lokrisk",
       el: "Λόκριος",
       fi: "Lokrinen",
+      pt: "Lócrio",
       ja: "ロクリア"
     }),
     family: "minor",
@@ -1211,6 +1271,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Mollfamiljen",
       el: "Οικογένεια ελάσσονας",
       fi: "Molliperhe",
+      pt: "Família menor",
       ja: "短調系"
     }),
     brightness: text({
@@ -1230,6 +1291,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "7 / 7 • Förminskad & instabil",
       el: "7 / 7 • Ελαττωμένος και ασταθής",
       fi: "7 / 7 • Vähennetty ja epävakaa",
+      pt: "7 / 7 • Diminuto e instável",
       ja: "7 / 7 • 減5度をもち、不安定"
     }),
     badgeClass: "badge-lilac",
@@ -1250,6 +1312,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -1269,6 +1332,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "7:e steget i stamtonsraden (som C-dur från B)",
       el: "7ος τρόπος της μείζονας κλίμακας (όπως Ντο μείζονα με αρχή από σι)",
       fi: "Duuriasteikon 7. moodi (kuin C-duuri alkaen sävelestä H)",
+      pt: "7º modo da escala maior (como Dó maior a partir do Si)",
       ja: "長音階の第7音から始まるモード（ハ長調をBから始めた形）"
     }),
     formula: "1 · ♭2 · ♭3 · 4 · ♭5 · ♭6 · ♭7",
@@ -1289,6 +1353,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "½ – 1 – 1 – ½ – 1 – 1 – 1",
       el: "Η – Τ – Τ – Η – Τ – Τ – Τ",
       fi: "½ – 1 – 1 – ½ – 1 – 1 – 1",
+      pt: "st – T – T – st – T – T – T",
       ja: "半 – 全 – 全 – 半 – 全 – 全 – 全"
     }),
     charNote: text({
@@ -1308,6 +1373,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Förminskad kvint (♭5, t.ex. gess) + ♭2",
       el: "Ελαττωμένη πέμπτη (♭5, π.χ. σολ♭) + ♭2",
       fi: "Vähennetty kvintti (♭5, esim. Ges) + ♭2",
+      pt: "5ª diminuta (♭5, por exemplo, Sol♭) + ♭2",
       ja: "減5度（♭5、Gbなど）＋♭2"
     }),
     vamp: text({
@@ -1327,6 +1393,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "iø7 – ♭II (Cm7♭5 – Db)",
       el: "iø7 – ♭II (Cm7♭5 – D♭)",
       fi: "iø7 – ♭II (Cm7♭5 – Db)",
+      pt: "iø7 – ♭II (Cm7♭5 – D♭)",
       ja: "iø7 – ♭II（Cm7♭5 – Db）"
     }),
     desc: text({
@@ -1346,6 +1413,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Den enda diatoniska skalan utan en stabil ren kvint över grundtonen. I stället är själva tonikatreklangen förminskad / halvförminskad (m7♭5) och full av rastlöshet.",
       el: "Ο μόνος διατονικός τρόπος χωρίς σταθερή καθαρή πέμπτη πάνω από τη θεμέλιο. Η ίδια η τονική τρίφωνη είναι ελαττωμένη ή ημιελαττωμένη (m7♭5), γεμάτη ανησυχία.",
       fi: "Ainoa diatoninen moodi, jossa perussävelen yllä ei ole vakaata puhdasta kvinttiä. Toonikan sointu on itsessään vähennetty tai puolivähennetty (m7♭5) ja täynnä levottomuutta.",
+      pt: "O único modo diatônico sem uma quinta justa estável sobre a tônica. O próprio acorde da tônica é diminuto / meio-diminuto (m7♭5), cheio de inquietação.",
       ja: "7つのモードの中で唯一、主音の上に安定した完全5度をもちません。主和音そのものが減三和音／ハーフディミニッシュ（m7♭5）になり、落ち着かなさに満ちています。"
     }),
     usage: text({
@@ -1365,6 +1433,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Sällsynt som tonart för en hel låt (t.ex. känslan i Björks <em>Army of Me</em>, progmetal) men oumbärlig i jazz över halvförminskade ackord (iiø7 i ii–V–i i moll) och i spänningsmusik.",
       el: "<strong>Μουσική χρήση:</strong> Σπάνιος ως τονικότητα ενός ολόκληρου κομματιού (π.χ. στην αίσθηση του <em>Army of Me</em> της Björk ή στο prog metal), αλλά απαραίτητος στην τζαζ πάνω από ημιελαττωμένες συγχορδίες (iiø7 στο ii–V–i της ελάσσονας) και σε μουσική αγωνίας.",
       fi: "<strong>Käyttö musiikissa:</strong> Harvinainen koko kappaleen sävellajina (esim. Björkin <em>Army of Me</em> -tunnelma, progemetalli), mutta välttämätön jazzissa puolivähennettyjen sointujen päällä (iiø7 mollin kuluissa ii–V–i) ja jännitysmusiikissa.",
+      pt: "<strong>Uso musical:</strong> raro como tonalidade de uma música inteira (por exemplo, o clima de <em>Army of Me</em>, de Björk, ou o metal progressivo), mas indispensável no jazz sobre acordes meio-diminutos (iiø7 no ii–V–i menor) e em trilhas de suspense.",
       ja: "<strong>音楽での使われ方：</strong>曲全体の中心になることはまれです（ビョーク<em>「アーミー・オブ・ミー」</em>の雰囲気、プログレッシブメタル）。それでもジャズでは、ハーフディミニッシュのコード（短調のii–V–iのiiø7）に欠かせません。サスペンス音楽にも使われます。"
     }),
     notes: "C4,Db4,Eb4,F4,Gb4,Ab4,Bb4,C5",
@@ -1389,6 +1458,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Harmonisk moll (praktiskt tillägg)",
       el: "Αρμονική ελάσσονα (επιπλέον παραλλαγή)",
       fi: "Harmoninen molli (lisämuunnelma)",
+      pt: "Menor harmônica (variante bônus)",
       ja: "和声短音階（おまけの音階）"
     }),
     family: "variant",
@@ -1409,6 +1479,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Mollvariant",
       el: "Παραλλαγή ελάσσονας",
       fi: "Mollin muunnelma",
+      pt: "Variante menor",
       ja: "短音階の変化形"
     }),
     brightness: text({
@@ -1428,6 +1499,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Dramatisk • klassisk, neoklassisk & orientalisk",
       el: "Δραματική • Κλασική, νεοκλασική και ανατολίτικη",
       fi: "Dramaattinen • Klassinen, uusklassinen ja itämainen",
+      pt: "Dramática • clássica, neoclássica e oriental",
       ja: "劇的 • クラシック、ネオクラシカル、中東風"
     }),
     badgeClass: "badge-peach",
@@ -1448,6 +1520,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -1467,6 +1540,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Naturlig moll med höjt 7:e steg som ledton (♯7)",
       el: "Φυσική ελάσσονα με υψωμένη 7η βαθμίδα ως προσαγωγέα (♯7)",
       fi: "Luonnollinen molli, jossa 7. aste on korotettu johtosäveleksi (♯7)",
+      pt: "Menor natural com a 7ª elevada como sensível (♯7)",
       ja: "自然短音階の第7音を半音上げて導音にした形（♯7）"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · ♭6 · ♯7",
@@ -1487,6 +1561,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 – ½ – 1 – 1 – ½ – 1½ – ½",
       el: "Τ – Η – Τ – Τ – Η – 1½ – Η",
       fi: "1 – ½ – 1 – 1 – ½ – 1½ – ½",
+      pt: "T – st – T – T – st – 1½ – st",
       ja: "全 – 半 – 全 – 全 – 半 – 全半 – 半"
     }),
     charNote: text({
@@ -1506,6 +1581,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Stor septima som ledton (7) + överstigande sekund (♭6 → 7, 3 halvtoner!)",
       el: "Προσαγωγέας της μείζονας (7) + αυξημένη δευτέρα (♭6 → 7, 3 ημιτόνια!)",
       fi: "Johtosävel (7) + ylinousevan sekunnin väli (♭6 → 7, 3 puolisävelaskelta!)",
+      pt: "Sensível (7) + salto de 2ª aumentada (♭6 → 7, 3 semitons!)",
       ja: "導音（7）＋増2度のすき間（♭6 → 7、半音3つ！）"
     }),
     vamp: text({
@@ -1525,6 +1601,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "i – V7 (Cm – G7)",
       el: "i – V7 (Cm – G7)",
       fi: "i – V7 (Cm – G7)",
+      pt: "i – V7 (Cm – G7)",
       ja: "i – V7 (Cm – G7)"
     }),
     desc: text({
@@ -1544,6 +1621,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Förenar eoliskans mörka ♭6 med durens ljusa ledton (7). Mellan dem öppnas ett uttrycksfullt språng på 3 halvtoner (♭6 till 7), som direkt för tankarna till barockdramatik, tango eller orientaliska utsmyckningar.",
       el: "Ενώνει τη σκοτεινή ♭6 του αιολικού με τον φωτεινό προσαγωγέα της μείζονας (7). Ανάμεσά τους ανοίγει ένα εκφραστικό πήδημα 3 ημιτονίων (♭6 προς 7), που θυμίζει αμέσως μπαρόκ δράμα, τάνγκο ή ανατολίτικα στολίδια.",
       fi: "Yhdistää aiolisen synkän ♭6:n ja duurin kirkkaan johtosävelen (7). Niiden väliin avautuu ilmeikäs 3 puolisävelaskeleen hyppy (♭6:sta 7:ään), joka tuo heti mieleen barokin draaman, tangon tai itämaisen koristelun.",
+      pt: "Combina a ♭6 melancólica do eólio com uma sensível maior e clara (7). Entre elas se abre um salto expressivo de 3 semitons (♭6 a 7), que lembra na hora drama barroco, tango ou ornamentos orientais.",
       ja: "エオリアの暗い♭6と、明るい導音（7）を合わせもっています。その間に、半音3つ分の表情豊かな跳躍（♭6から7）があり、バロックの劇的な響き、タンゴ、中東の装飾をすぐに思わせます。"
     }),
     usage: text({
@@ -1563,6 +1641,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Ger molltonarter en riktig durdominant V7 (Bach, Mozart, flamenco, neoklassisk gitarr som hos Yngwie Malmsteen). Från 5:e steget får du <em>frygisk dominant</em>.",
       el: "<strong>Μουσική χρήση:</strong> Δίνει στις ελάσσονες τονικότητες μια αληθινή μείζονα δεσπόζουσα V7 (Μπαχ, Μότσαρτ, φλαμένκο, νεοκλασική κιθάρα όπως ο Yngwie Malmsteen). Ο 5ος τρόπος της είναι ο <em>φρύγιος δεσπόζων</em>.",
       fi: "<strong>Käyttö musiikissa:</strong> Antaa mollisävellajeille todellisen duurimuotoisen V7-dominantin (Bach, Mozart, flamenco, Yngwie Malmsteenin kaltainen uusklassinen kitara). Sen 5. moodi on <em>fryyginen dominantti</em>.",
+      pt: "<strong>Uso musical:</strong> dá às tonalidades menores uma verdadeira dominante maior V7 (Bach, Mozart, flamenco, guitarra neoclássica como a de Yngwie Malmsteen). Seu 5º modo é o <em>frígio dominante</em>.",
       ja: "<strong>音楽での使われ方：</strong>短調に、本物のメジャーのドミナントV7を与えます（バッハ、モーツァルト、フラメンコ、イングヴェイ・マルムスティーンのようなネオクラシカルメタル）。第5音から始めると<em>フリジアドミナント</em>になります。"
     }),
     notes: "C4,D4,Eb4,F4,G4,Ab4,B4,C5",
@@ -1587,6 +1666,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Melodisk moll (jazzmoll)",
       el: "Μελωδική ελάσσονα (ελάσσονα της τζαζ)",
       fi: "Melodinen molli (jazzmolli)",
+      pt: "Menor melódica (jazz minor)",
       ja: "旋律短音階（ジャズマイナー）"
     }),
     family: "variant",
@@ -1607,6 +1687,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Mollvariant",
       el: "Παραλλαγή ελάσσονας",
       fi: "Mollin muunnelma",
+      pt: "Variante menor",
       ja: "短音階の変化形"
     }),
     brightness: text({
@@ -1626,6 +1707,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Modern • film noir, jazz & fusion",
       el: "Μοντέρνα • Φιλμ νουάρ, σύγχρονη τζαζ και fusion",
       fi: "Moderni • Film noir, jazz ja fuusio",
+      pt: "Elegante • film noir, jazz moderno e fusion",
       ja: "洗練 • フィルム・ノワール、モダンジャズ、フュージョン"
     }),
     badgeClass: "badge-sage",
@@ -1646,6 +1728,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "C",
       el: "C",
       fi: "C",
+      pt: "C",
       ja: "C"
     }),
     stammton: text({
@@ -1665,6 +1748,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Precis som dur, bara med liten ters (♭3)",
       el: "Ακριβώς όπως η μείζονα, μόνο με μικρή τρίτη (♭3)",
       fi: "Kuin duuri, mutta pieni terssi (♭3)",
+      pt: "Igual à maior, só que com 3ª menor (♭3)",
       ja: "長音階とほとんど同じ、第3音だけが短3度（♭3）"
     }),
     formula: "1 · 2 · ♭3 · 4 · 5 · 6 · 7",
@@ -1685,6 +1769,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "1 – ½ – 1 – 1 – 1 – 1 – ½",
       el: "Τ – Η – Τ – Τ – Τ – Τ – Η",
       fi: "1 – ½ – 1 – 1 – 1 – 1 – ½",
+      pt: "T – st – T – T – T – T – st",
       ja: "全 – 半 – 全 – 全 – 全 – 全 – 半"
     }),
     charNote: text({
@@ -1704,6 +1789,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "♭3 tillsammans med höjd ♮6 och ledton 7",
       el: "♭3 μαζί με υψωμένη ♮6 και προσαγωγέα 7",
       fi: "♭3 sekä korotettu ♮6 ja johtosävel 7",
+      pt: "♭3 com ♮6 elevada e sensível 7",
       ja: "♭3と、高い♮6、導音7の組み合わせ"
     }),
     vamp: text({
@@ -1723,6 +1809,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "imMaj7 – IV7 (CmMaj7 – F7)",
       el: "imMaj7 – IV7 (CmMaj7 – F7)",
       fi: "imMaj7 – IV7 (CmMaj7 – F7)",
+      pt: "im(maj7) – IV7 (Cm(maj7) – F7)",
       ja: "imMaj7 – IV7 (CmMaj7 – F7)"
     }),
     desc: text({
@@ -1742,6 +1829,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "Användes från början uppåt för att jämna ut det stora språnget i harmonisk moll (och nedåt som naturlig moll). Modern jazz behåller den höjda formen åt båda hållen som ett eget harmoniskt universum.",
       el: "Αρχικά χρησιμοποιούνταν προς τα πάνω, για να μαλακώσει το μεγάλο πήδημα της αρμονικής ελάσσονας (και προς τα κάτω γύριζε στη φυσική). Η σύγχρονη τζαζ κρατά αυτή τη μορφή και στις δύο κατευθύνσεις, ως ανεξάρτητο αρμονικό κόσμο.",
       fi: "Alun perin nousevana muotona tasoittamassa harmonisen mollin suurta hyppyä (alaspäin palattiin luonnolliseen molliin). Moderni jazz käyttää tätä korotettua muotoa molempiin suuntiin itsenäisenä harmonisena maailmana.",
+      pt: "No uso tradicional, sobe assim para suavizar o salto amplo da menor harmônica e desce como menor natural. O jazz moderno mantém essa forma elevada nas duas direções (no Brasil, também chamada de menor bachiana), como um universo harmônico próprio.",
       ja: "もともとは、和声短音階の大きなすき間をなめらかにするため、上行で使われました（下行では自然短音階に戻ります）。現代のジャズでは、この高い形を上行でも下行でも使い、独立したハーモニーの世界として扱います。"
     }),
     usage: text({
@@ -1761,6 +1849,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       sv: "<strong>Så används den:</strong> Den grubblande deckarklangen från film noir (mMaj7) och grunden till jazzens stora skalor som lydisk dominant (4:e steget) och den altererade skalan (7:e steget).",
       el: "<strong>Μουσική χρήση:</strong> Ο σκοτεινός ήχος του φιλμ νουάρ και των ντετέκτιβ (mMaj7) και μητρική κλίμακα για δυνατά εργαλεία της τζαζ, όπως ο λύδιος δεσπόζων (4ος τρόπος) και η αλλοιωμένη κλίμακα (7ος τρόπος).",
       fi: "<strong>Käyttö musiikissa:</strong> Synkkä, etsiväelokuvien film noir -sointi (mMaj7) ja jazzin tärkeiden asteikkojen lähtökohta: lyydinen dominantti (4. moodi) ja altered-asteikko (7. moodi).",
+      pt: "<strong>Uso musical:</strong> o som misterioso de detetive do film noir (m(maj7)) e escala-mãe de estrelas do jazz como o lídio dominante (4º modo) e a escala alterada (7º modo).",
       ja: "<strong>音楽での使われ方：</strong>探偵映画のような、陰のあるフィルム・ノワールの響き（mMaj7）。リディアドミナント（第4音から）やオルタードスケール（第7音から）など、ジャズで強力な音階の源でもあります。"
     }),
     notes: "C4,D4,Eb4,F4,G4,A4,B4,C5",

@@ -20,6 +20,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜"
   }),
   title: text({
@@ -39,6 +40,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     sv: "Så fungerar ”Ackord i tabb”",
     el: "Πώς λειτουργούν οι «Συγχορδίες στην ταμπλατούρα»",
     fi: "Näin ”Soinnut tabulatuurina” toimii",
+    pt: "Como funciona “Acordes na tablatura”",
     ja: "「タブ譜のコード」の仕組み"
   }),
   lead: text({
@@ -48,7 +50,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "es": "En una tablatura, un acorde forma un dibujo de números. Aquí aprendes a reconocerlo de un vistazo, sin leer cada número por separado.",
     "it": "In una tablatura un accordo forma un disegno di numeri. Qui impari a riconoscerlo a colpo d’occhio, senza leggere ogni numero da solo.",
     "nl": "In een tab staat een akkoord als een cijferpatroon. Hier leer je dit patroon in één oogopslag te herkennen, in plaats van elk cijfer apart te lezen.",
-    "da": "En akkord står i taben som et talbillede. Her lærer du at kende igen dette billedet med ét blik i stedet for at læse hvert tal for sig.",
+    "da": "En akkord står i tabulaturen som et talbillede. Her lærer du at genkende dette billede med ét blik i stedet for at læse hvert tal for sig.",
     "no": "En akkord står i taben som et tallbilde. Her lærer du å kjenne igjen dette bildet med ett blikk i stedet for å lese hvert tall for seg.",
     "pl": "W tabulaturze akord tworzy układ liczb. Tutaj nauczysz się rozpoznawać go od razu, bez czytania każdej liczby z osobna.",
     "tr": "Tabda bir akor, sayılardan oluşan bir şekildir. Burada her sayıyı tek tek okumak yerine bu şekli bir bakışta tanımayı öğrenirsin.",
@@ -58,6 +60,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     sv: "I en tabb är ett ackord ett mönster av siffror. Här lär du dig känna igen mönstret med en enda blick i stället för att läsa varje siffra.",
     el: "Στην ταμπλατούρα μια συγχορδία είναι μια εικόνα από αριθμούς. Εδώ μαθαίνεις να την αναγνωρίζεις με μια ματιά, χωρίς να διαβάζεις κάθε αριθμό.",
     fi: "Tabulatuurissa sointu on lukujen kuvio. Täällä opit tunnistamaan sen yhdellä silmäyksellä etkä lue jokaista lukua erikseen.",
+    pt: "Na tablatura, um acorde é um desenho de números. Aqui você aprende a reconhecer esse desenho de relance, em vez de ler número por número.",
     ja: "タブ譜では、コードは数字の並びです。数字を1つずつ読むのではなく、並びを一目で見分けられるようになりましょう。"
   }),
   sections: html({
@@ -246,8 +249,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>De fire niveauer</h3>
       <ul class="article-steps-list">
-        <li><strong>Niveau 1, åbn greb:</strong> Otte greb med løse strenge, først sammen, så tone for tone.</li>
-        <li><strong>Niveau 2, septimakkorder:</strong> Otte åbn greb med septim. Den bringer spænding ind i klangen.</li>
+        <li><strong>Niveau 1, åbne greb:</strong> Otte greb med løse strenge, først sammen, så tone for tone.</li>
+        <li><strong>Niveau 2, septimakkorder:</strong> Otte åbne greb med septim. Den bringer spænding ind i klangen.</li>
         <li><strong>Niveau 3, brudt:</strong> Greb fra niveau 1 og 2 som plukkemønstre. Sæt tallene sammen igen til ét greb i hovedet.</li>
         <li><strong>Niveau 4, barré og powerchords:</strong> Her kan du flytte formen, og navnet følger med. En powerchord har kun grundtone og kvint, derfor er den hverken dur eller mol.</li>
       </ul>
@@ -261,7 +264,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <div class="article-highlight-box">
         <h4>Én akkord, mange greb</h4>
-        <p>Enhver akkord kan tages flere steder. I niveau 1 til 3 ser du altid det samme grebet, i niveau 4 nogle akkorder på to steder. Flere finder du i gribebrættet under »Værktøjer«.</p>
+        <p>Enhver akkord kan tages flere steder. I niveau 1 til 3 ser du altid det samme greb, i niveau 4 nogle akkorder på to steder. Flere finder du i gribebrættet under »Værktøjer«.</p>
       </div>
     `,
     no: `
@@ -523,6 +526,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>Yksi sointu, monta otetta</h4>
         <p>Jokaisen soinnun voi soittaa monessa paikassa. Tasoilla 1–3 näet aina saman otteen, tasolla 4 jotkin soinnut esiintyvät kahdessa paikassa. Lisää löydät otelaudalta kohdasta ”Työkalut”.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Olhe:</strong> números um sobre o outro são tocados juntos; números lado a lado, um depois do outro. Linha sem número significa que a corda fica em silêncio.</li>
+        <li><strong>2. Ouça, se quiser:</strong> <strong>Ouvir o acorde</strong> toca o acorde. Assim você também percebe se ele soa maior ou menor.</li>
+        <li><strong>3. Responda:</strong> toque no nome certo. O palco então mostra as notas do acorde.</li>
+        <li><strong>4. Erros:</strong> o palco mostra como reconhecer o acorde que você escolheu. Compare o som com <strong>Sua escolha</strong> e <strong>Solução</strong>.</li>
+      </ul>
+
+      <h3>Os quatro níveis</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1, acordes abertos:</strong> oito acordes com cordas soltas, primeiro juntos, depois nota por nota.</li>
+        <li><strong>Nível 2, acordes de sétima:</strong> oito acordes abertos com sétima, que acrescenta tensão ao som.</li>
+        <li><strong>Nível 3, acordes dedilhados:</strong> acordes dos níveis 1 e 2 como padrões de dedilhado. Junte mentalmente os números de volta em um só acorde.</li>
+        <li><strong>Nível 4, pestana e power chords:</strong> essas formas podem ser deslocadas, e o nome vai junto. Um power chord tem só a fundamental e a quinta, por isso não é maior nem menor.</li>
+      </ul>
+
+      <h3>O que observar</h3>
+      <ul class="article-steps-list">
+        <li><strong>O número mais grave:</strong> em todos os acordes deste exercício, a nota mais grave é a fundamental.</li>
+        <li><strong>Mesmos números, outras cordas:</strong> Mi maior e Lá menor têm quase o mesmo desenho. Em Lá menor, ele fica uma linha acima.</li>
+        <li><strong>Maior ou menor:</strong> a diferença é um único número, a uma casa de distância.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Um acorde, muitas formas</h4>
+        <p>Dá para tocar cada acorde em vários lugares. Nos níveis 1 a 3, você vê sempre a mesma forma; no nível 4, alguns acordes aparecem em dois lugares. Há mais formas no braço, em “Ferramentas”.</p>
       </div>
     `,
     ja: `

@@ -29,6 +29,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "B♭-trumpet",
     el: "Τρομπέτα σε Σι♭",
     fi: "B-trumpetti",
+    pt: "Trompete em Si♭",
     ja: "B♭トランペット"
   },
   {
@@ -52,6 +53,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "B♭-klarinett",
     el: "Κλαρινέτο σε Σι♭",
     fi: "B-klarinetti",
+    pt: "Clarinete em Si♭",
     ja: "B♭クラリネット"
   },
   {
@@ -75,6 +77,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "Tenorsaxofon i B♭",
     el: "Τενόρο σαξόφωνο σε Σι♭",
     fi: "B-tenorisaksofoni",
+    pt: "Sax tenor em Si♭",
     ja: "B♭テナーサックス"
   },
   {
@@ -98,6 +101,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "Altsaxofon i E♭",
     el: "Άλτο σαξόφωνο σε Μι♭",
     fi: "Es-alttosaksofoni",
+    pt: "Sax alto em Mi♭",
     ja: "E♭アルトサックス"
   },
   {
@@ -121,6 +125,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "Barytonsaxofon i E♭",
     el: "Βαρύτονο σαξόφωνο σε Μι♭",
     fi: "Es-baritonisaksofoni",
+    pt: "Sax barítono em Mi♭",
     ja: "E♭バリトンサックス"
   },
   {
@@ -144,6 +149,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "Valthorn i F",
     el: "Κόρνο σε Φα",
     fi: "F-käyrätorvi",
+    pt: "Trompa em Fá",
     ja: "F管ホルン"
   },
   {
@@ -167,6 +173,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "Engelskt horn i F",
     el: "Αγγλικό κόρνο σε Φα",
     fi: "Englannintorvi (F)",
+    pt: "Corne inglês em Fá",
     ja: "コーラングレ（F管）"
   },
   {
@@ -190,6 +197,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "A-klarinett",
     el: "Κλαρινέτο σε Λα",
     fi: "A-klarinetti",
+    pt: "Clarinete em Lá",
     ja: "A管クラリネット"
   },
   {
@@ -213,6 +221,7 @@ const TRANSPOSE_INSTRUMENTS = [
     sv: "Altflöjt i G",
     el: "Άλτο φλάουτο σε Σολ",
     fi: "G-alttohuilu",
+    pt: "Flauta contralto em Sol",
     ja: "アルトフルート（G管）"
   }
 ];
@@ -295,7 +304,7 @@ function formatTransposeSig(sig) {
   if (sig === "0") {
     return tr("ohne Vorzeichen", "no sharps or flats", {
       fr: "sans altération", es: "sin alteraciones", it: "senza alterazioni", nl: "zonder voortekens", da: "uden fortegn", no: "uten fortegn", pl: "bez znaków",
-      tr: "donanımsız", uk: "без знаків", ur: "بغیر علامات", ar: "بلا علامات تحويل", sv: "utan förtecken", el: "χωρίς διέσεις ή υφέσεις", fi: "ei etumerkkejä", ja: "♯も♭もなし"
+      tr: "donanımsız", uk: "без знаків", ur: "بغیر علامات", ar: "بلا علامات تحويل", sv: "utan förtecken", el: "χωρίς διέσεις ή υφέσεις", fi: "ei etumerkkejä", pt: "sem sustenidos nem bemóis", ja: "♯も♭もなし"
     });
   }
   return sig;
@@ -307,7 +316,7 @@ function getTransposeOctaveHint(inst) {
       fr: "sonne 1 octave + 2de maj. plus bas", es: "suena 1 octava + 2.ª M más grave",
       it: "suona 1 ottava + 2ª magg. sotto", nl: "klinkt 1 octaaf + gr. secunde lager", da: "klinger 1 oktav + stor sekund dybere", no: "klinger 1 oktav + stor sekund dypere", pl: "brzmi o oktawę + sekundę wielką niżej",
       tr: "1 oktav + büyük ikili pes tınlar", uk: "звучить на октаву + велику секунду нижче",
-      ur: "1 آکٹیو + میجر سیکنڈ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وثانية كبرى", sv: "klingar 1 oktav + stor sekund lägre", el: "ηχεί 1 οκτάβα + μεγάλη δευτέρα χαμηλότερα", fi: "soi oktaavin ja suuren sekunnin alempaa", ja: "実音は1オクターブ＋長2度下"
+      ur: "1 آکٹیو + میجر سیکنڈ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وثانية كبرى", sv: "klingar 1 oktav + stor sekund lägre", el: "ηχεί 1 οκτάβα + μεγάλη δευτέρα χαμηλότερα", fi: "soi oktaavin ja suuren sekunnin alempaa", pt: "soa 1 oitava + 2ª maior abaixo", ja: "実音は1オクターブ＋長2度下"
     });
   }
   if (inst.soundingSemitonesFromWritten === -21) {
@@ -315,14 +324,14 @@ function getTransposeOctaveHint(inst) {
       fr: "sonne 1 octave + 6te maj. plus bas", es: "suena 1 octava + 6.ª M más grave",
       it: "suona 1 ottava + 6ª magg. sotto", nl: "klinkt 1 octaaf + gr. sext lager", da: "klinger 1 oktav + stor sekst dybere", no: "klinger 1 oktav + stor sekst dypere", pl: "brzmi o oktawę + sekstę wielką niżej",
       tr: "1 oktav + büyük altılı pes tınlar", uk: "звучить на октаву + велику сексту нижче",
-      ur: "1 آکٹیو + میجر سکستھ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وسادسة كبرى", sv: "klingar 1 oktav + stor sext lägre", el: "ηχεί 1 οκτάβα + μεγάλη έκτη χαμηλότερα", fi: "soi oktaavin ja suuren sekstin alempaa", ja: "実音は1オクターブ＋長6度下"
+      ur: "1 آکٹیو + میجر سکستھ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وسادسة كبرى", sv: "klingar 1 oktav + stor sext lägre", el: "ηχεί 1 οκτάβα + μεγάλη έκτη χαμηλότερα", fi: "soi oktaavin ja suuren sekstin alempaa", pt: "soa 1 oitava + 6ª maior abaixo", ja: "実音は1オクターブ＋長6度下"
     });
   }
   return tf("notiertes C klingt wie {pitch}", "written C sounds as {pitch}", { pitch: formatTransposePcLabel(writtenToConcertPc(0, inst)) }, {
     fr: "un Do écrit sonne {pitch}", es: "un Do escrito suena como {pitch}",
     it: "un Do scritto suona {pitch}", nl: "genoteerde C klinkt als {pitch}", da: "noteret C klinger som {pitch}", no: "notert C klinger som {pitch}", pl: "zapisane C brzmi jak {pitch}",
     tr: "yazılan Do, {pitch} olarak tınlar", uk: "написане C звучить як {pitch}",
-    ur: "لکھا ہوا C سنائی دیتا ہے {pitch}", ar: "النغمة المكتوبة C تصدر كـ {pitch}", sv: "noterat C klingar som {pitch}", el: "το γραμμένο Ντο ηχεί ως {pitch}", fi: "kirjoitettu C soi sävelenä {pitch}", ja: "記譜のCは、実音{pitch}"
+    ur: "لکھا ہوا C سنائی دیتا ہے {pitch}", ar: "النغمة المكتوبة C تصدر كـ {pitch}", sv: "noterat C klingar som {pitch}", el: "το γραμμένο Ντο ηχεί ως {pitch}", fi: "kirjoitettu C soi sävelenä {pitch}", pt: "o C escrito soa como {pitch}", ja: "記譜のCは、実音{pitch}"
   });
 }
 
@@ -344,8 +353,8 @@ function playTransposeReferencePitch(concertPc, inst) {
 
 function renderTransposeModePills(mode) {
   const items = [
-    ["major", tr("Dur", "Major", { fr: "Majeur", es: "Mayor", it: "Maggiore", nl: "Majeur", da: "Dur", no: "Dur", pl: "Dur", tr: "Majör", uk: "Мажор", ur: "میجر", ar: "كبير", sv: "Dur", el: "Μείζονα", fi: "Duuri", ja: "メジャー" })],
-    ["minor", tr("Moll", "Minor", { fr: "Mineur", es: "Menor", it: "Minore", nl: "Mineur", da: "Mol", no: "Moll", pl: "Moll", tr: "Minör", uk: "Мінор", ur: "مائنر", ar: "صغير", sv: "Moll", el: "Ελάσσονα", fi: "Molli", ja: "短調" })]
+    ["major", tr("Dur", "Major", { fr: "Majeur", es: "Mayor", it: "Maggiore", nl: "Majeur", da: "Dur", no: "Dur", pl: "Dur", tr: "Majör", uk: "Мажор", ur: "میجر", ar: "كبير", sv: "Dur", el: "Μείζονα", fi: "Duuri", pt: "Maior", ja: "メジャー" })],
+    ["minor", tr("Moll", "Minor", { fr: "Mineur", es: "Menor", it: "Minore", nl: "Mineur", da: "Mol", no: "Moll", pl: "Moll", tr: "Minör", uk: "Мінор", ur: "مائنر", ar: "صغير", sv: "Moll", el: "Ελάσσονα", fi: "Molli", pt: "Menor", ja: "短調" })]
   ];
   return items.map(([id, label]) => `
     <button type="button" class="k-filter-pill${mode === id ? " active" : ""}" data-tr-mode="${id}" aria-pressed="${mode === id}">${escapeHtml(label)}</button>`).join("");
@@ -373,10 +382,10 @@ function renderTransposeView() {
   const writtenResolved = degrees.map(d => resolveNnsToken(d.token, writtenKey, mode));
 
   const lblConcert = tr("Klingend", "Concert", {
-    fr: "Son réel", es: "Real", it: "Reale", nl: "Klinkend", da: "Klingende", no: "Klingende", pl: "Brzmi", tr: "Gerçek", uk: "Звучить", ur: "اصل آواز", ar: "فعلي", sv: "Klingande", el: "Πραγματική", fi: "Soiva", ja: "実音"
+    fr: "Son réel", es: "Real", it: "Reale", nl: "Klinkend", da: "Klingende", no: "Klingende", pl: "Brzmi", tr: "Gerçek", uk: "Звучить", ur: "اصل آواز", ar: "فعلي", sv: "Klingande", el: "Πραγματική", fi: "Soiva", pt: "Som real", ja: "実音"
   });
   const lblWritten = tr("Notiert", "Written", {
-    fr: "Écrit", es: "Escrito", it: "Scritto", nl: "Genoteerd", da: "Noteret", no: "Notert", pl: "Zapis", tr: "Yazılı", uk: "В нотах", ur: "لکھا ہوا", ar: "مكتوب", sv: "Noterat", el: "Γραμμένη", fi: "Kirjoitettu", ja: "記譜"
+    fr: "Écrit", es: "Escrito", it: "Scritto", nl: "Genoteerd", da: "Noteret", no: "Notert", pl: "Zapis", tr: "Yazılı", uk: "В нотах", ur: "لکھا ہوا", ar: "مكتوب", sv: "Noterat", el: "Γραμμένη", fi: "Kirjoitettu", pt: "Escrito", ja: "記譜"
   });
 
   // Tonart-Raster: chromatisch sortiert, wählt je nach Umschalter klingende oder notierte Tonart
@@ -392,7 +401,7 @@ function renderTransposeView() {
   const dirArrow = document.documentElement.getAttribute("dir") === "rtl" ? "←" : "→";
   const hearLabel = tr("Klingend hören", "Hear concert pitch", {
     fr: "Écouter le son réel", es: "Oír el sonido real", it: "Ascolta il suono reale", nl: "Klinkend horen", da: "Hør klingende tone", no: "Hør klingende tone", pl: "Posłuchaj brzmienia",
-    tr: "Gerçek sesi dinle", uk: "Послухати звучання", ur: "اصل سُر سنیں", ar: "استمع للنغمة الفعلية", sv: "Lyssna klingande", el: "Άκου πώς ηχεί στην πραγματικότητα", fi: "Kuuntele soivana", ja: "実音を聴く"
+    tr: "Gerçek sesi dinle", uk: "Послухати звучання", ur: "اصل سُر سنیں", ar: "استمع للنغمة الفعلية", sv: "Lyssna klingande", el: "Άκου πώς ηχεί στην πραγματικότητα", fi: "Kuuntele soivana", pt: "Ouvir o som real", ja: "実音を聴く"
   });
 
   const concertBox = `
@@ -410,15 +419,15 @@ function renderTransposeView() {
 
   const lblInstrument = tr("Instrument", "Instrument", {
     fr: "Instrument", es: "Instrumento", it: "Strumento", nl: "Instrument", da: "Instrument", no: "Instrument", pl: "Instrument",
-    tr: "Enstrüman", uk: "Інструмент", ur: "ساز", ar: "الآلة", sv: "Instrument", el: "Όργανο", fi: "Soitin", ja: "楽器"
+    tr: "Enstrüman", uk: "Інструмент", ur: "ساز", ar: "الآلة", sv: "Instrument", el: "Όργανο", fi: "Soitin", pt: "Instrumento", ja: "楽器"
   });
   const lblKey = tr("Tonart", "Key", {
     fr: "Tonalité", es: "Tonalidad", it: "Tonalità", nl: "Toonsoort", da: "Toneart", no: "Toneart", pl: "Tonacja",
-    tr: "Ton", uk: "Тональність", ur: "اسکیل", ar: "المقام", sv: "Tonart", el: "Τονικότητα", fi: "Sävellaji", ja: "調"
+    tr: "Ton", uk: "Тональність", ur: "اسکیل", ar: "المقام", sv: "Tonart", el: "Τονικότητα", fi: "Sävellaji", pt: "Tonalidade", ja: "調"
   });
   const lblSingleNote = tr("Einzelton umrechnen", "Convert a single note", {
     fr: "Convertir une note", es: "Convertir una nota", it: "Converti una nota", nl: "Enkele noot omrekenen", da: "Regn om enkeltone", no: "Regn om enkeltone", pl: "Przelicz pojedynczy dźwięk",
-    tr: "Tek nota çevir", uk: "Перерахувати окрему ноту", ur: "ایک سُر بدلیں", ar: "حوّل نغمة واحدة", sv: "Räkna om en enskild ton", el: "Μετατροπή μεμονωμένης νότας", fi: "Muunna yksittäinen sävel", ja: "1つの音を移調する"
+    tr: "Tek nota çevir", uk: "Перерахувати окрему ноту", ur: "ایک سُر بدلیں", ar: "حوّل نغمة واحدة", sv: "Räkna om en enskild ton", el: "Μετατροπή μεμονωμένης νότας", fi: "Muunna yksittäinen sävel", pt: "Converter uma nota", ja: "1つの音を移調する"
   });
 
   container.innerHTML = `
@@ -445,7 +454,7 @@ function renderTransposeView() {
           fr: "Accords de la gamme : grand = écrit, petit = réel", es: "Acordes de la escala: grande = escrito, pequeño = real",
           it: "Accordi della scala: grande = scritto, piccolo = reale", nl: "Toonladderakkoorden: groot = genoteerd, klein = klinkend", da: "Trinakkorder: stor = noteret, lille = klingende", no: "Trinnakkorder: stor = notert, liten = klingende", pl: "Akordy skali: duże = zapis, małe = brzmienie",
           tr: "Dizi akorları: büyük = yazılı, küçük = gerçek", uk: "Акорди ступенів: великі – в нотах, малі – звучання",
-          ur: "اسکیل کورڈز: بڑا = لکھا ہوا، چھوٹا = اصل", ar: "تآلفات السلم: الكبير = المكتوب، الصغير = الفعلي", sv: "Stegackord: stort = noterat, litet = klingande", el: "Συγχορδίες της κλίμακας: μεγάλα = γραμμένες, μικρά = πραγματικές", fi: "Asteikon soinnut: isolla = kirjoitettu, pienellä = soiva", ja: "音階のコード：大きい字＝記譜、小さい字＝実音"
+          ur: "اسکیل کورڈز: بڑا = لکھا ہوا، چھوٹا = اصل", ar: "تآلفات السلم: الكبير = المكتوب، الصغير = الفعلي", sv: "Stegackord: stort = noterat, litet = klingande", el: "Συγχορδίες της κλίμακας: μεγάλα = γραμμένες, μικρά = πραγματικές", fi: "Asteikon soinnut: isolla = kirjoitettu, pienellä = soiva", pt: "Campo harmônico: grande = escrito, pequeno = som real", ja: "音階のコード：大きい字＝記譜、小さい字＝実音"
         }))}</span>
         <div class="nns-capo-grid transpose-chord-grid">
           ${writtenResolved.map((writtenItem, idx) => {
@@ -505,7 +514,7 @@ function renderTransposeView() {
             fr: "Touche une note – tu l’entends telle qu’elle sonne.", es: "Toca una nota: la oirás tal como suena.",
             it: "Tocca una nota: la senti come suona davvero.", nl: "Tik op een noot – je hoort hem zoals hij klinkt.", da: "Tryk på en tone – du hører den sådan den faktisk klinger.", no: "Trykk på en tone – du hører den slik den faktisk klinger.", pl: "Dotknij dźwięku – usłyszysz, jak naprawdę brzmi.",
             tr: "Bir notaya dokun – gerçekte nasıl tınladığını duyarsın.", uk: "Торкніться ноти – почуєте, як вона звучить насправді.",
-            ur: "کوئی سُر دبائیں – آپ سنیں گے کہ وہ اصل میں کیسا لگتا ہے۔", ar: "اضغط على نغمة – ستسمعها كما تبدو فعلاً.", sv: "Tryck på en ton – du hör hur den faktiskt klingar.", el: "Πάτησε μια νότα και θα ακούσεις πώς ηχεί στην πραγματικότητα.", fi: "Napauta nuottia – kuulet, miltä se todella kuulostaa.", ja: "音をタップすると、実際の響きを聴けます。"
+            ur: "کوئی سُر دبائیں – آپ سنیں گے کہ وہ اصل میں کیسا لگتا ہے۔", ar: "اضغط على نغمة – ستسمعها كما تبدو فعلاً.", sv: "Tryck på en ton – du hör hur den faktiskt klingar.", el: "Πάτησε μια νότα και θα ακούσεις πώς ηχεί στην πραγματικότητα.", fi: "Napauta nuottia – kuulet, miltä se todella kuulostaa.", pt: "Toque em uma nota: você ouve como ela realmente soa.", ja: "音をタップすると、実際の響きを聴けます。"
           }))}</p>
         </div>
       </div>
@@ -542,7 +551,7 @@ function renderTransposeView() {
         fr: "Pourquoi certains instruments transposent-ils ?", es: "¿Por qué transponen algunos instrumentos?",
         it: "Perché alcuni strumenti sono traspositori?", nl: "Waarom transponeren instrumenten eigenlijk?", da: "Hvorfor transponerer instrumenter egentlig?", no: "Hvorfor transponerer instrumenter egentlig?", pl: "Dlaczego instrumenty w ogóle transponują?",
         tr: "Enstrümanlar neden transpoze edilir?", uk: "Навіщо інструменти взагалі транспонують?",
-        ur: "ساز آخر ٹرانسپوز کیوں کرتے ہیں؟", ar: "لماذا تحوّل بعض الآلات المقام أصلاً؟", sv: "Varför transponerar instrument egentligen?", el: "Γιατί υπάρχουν μεταφερόμενα όργανα;", fi: "Miksi soittimet ylipäätään transponoivat?", ja: "移調楽器はなぜあるの？"
+        ur: "ساز آخر ٹرانسپوز کیوں کرتے ہیں؟", ar: "لماذا تحوّل بعض الآلات المقام أصلاً؟", sv: "Varför transponerar instrument egentligen?", el: "Γιατί υπάρχουν μεταφερόμενα όργανα;", fi: "Miksi soittimet ylipäätään transponoivat?", pt: "Por que existem instrumentos transpositores?", ja: "移調楽器はなぜあるの？"
       }))}</h3>
       <ul class="transpose-guide-list">
         <li>${tr(
@@ -562,6 +571,7 @@ function renderTransposeView() {
             sv: "<strong>Gyllene regel:</strong> När ett instrument spelar ett noterat <code>C</code> klingar alltid tonen i instrumentets namn – en B♭-trumpet klingar som <code>B♭</code>, en E♭-altsax som <code>E♭</code> och ett F-horn som <code>F</code>.",
             el: "<strong>Χρυσός κανόνας:</strong> όταν ένα όργανο παίζει το γραμμένο <code>Ντο</code>, ηχεί πάντα η νότα του ονόματός του: η τρομπέτα σε Σι♭ ηχεί <code>Σι♭</code>, το άλτο σαξόφωνο σε Μι♭ ηχεί <code>Μι♭</code> και το κόρνο σε Φα ηχεί <code>Φα</code>.",
             fi: "<strong>Kultainen sääntö:</strong> Kun soitin soittaa kirjoitetun <code>C</code>:n, se soi aina oman nimensä mukaisena – B-trumpetista kuuluu <code>B</code>, Es-alttosaksofonista <code>Es</code> ja F-käyrätorvesta <code>F</code>.",
+            pt: "<strong>Regra de ouro:</strong> quando um instrumento toca o <code>Dó</code> escrito, sempre soa a nota do seu nome: no trompete em Si♭ soa <code>Si♭</code>, no sax alto em Mi♭ soa <code>Mi♭</code> e na trompa em Fá soa <code>Fá</code>.",
             ja: "<strong>基本の決まり：</strong>楽譜の<code>C</code>を吹くと、その楽器の名前の音が鳴ります。B♭管トランペットなら実音<code>B♭</code>、E♭管アルトサックスなら実音<code>E♭</code>、F管ホルンなら実音<code>F</code>です。"
           }
         )}</li>
@@ -572,7 +582,7 @@ function renderTransposeView() {
             fr: "<strong>Mêmes doigtés pour toute la famille :</strong> Grâce à la transposition, les saxophones soprano, alto, ténor et baryton utilisent exactement les mêmes doigtés quelle que soit leur taille.",
             es: "<strong>Mismas digitaciones en toda la familia:</strong> Gracias a la transposición, los saxos soprano, alto, tenor y barítono usan exactamente las mismas digitaciones sin importar su tamaño.",
             it: "<strong>Stesse diteggiature per tutta la famiglia:</strong> Grazie alla trasposizione, i sax soprano, contralto, tenore e baritono usano le stesse identiche diteggiature indipendentemente dalla taglia.", nl: "<strong>Dezelfde vingerzettingen voor de hele familie:</strong> Dankzij het transponeren gebruiken sopraan-, alt-, tenor- en baritonsaxofoon precies dezelfde vingerzettingen, ongeacht hun grootte.",
-            da: "<strong>Samme greb i hele familien:</strong> Takket være transponering bruger sopran-, alt-, tenor- og barytonsaxofon præcis de samme grebene uanset størrelse.",
+            da: "<strong>Samme greb i hele familien:</strong> Takket være transponering bruger sopran-, alt-, tenor- og barytonsaxofon præcis de samme greb uanset størrelse.",
             no: "<strong>Samme grep i hele familien:</strong> Takket være transponering bruker sopran-, alt-, tenor- og barytonsaksofon nøyaktig de samme grepene uansett størrelse.",
             pl: "<strong>Te same chwyty w całej rodzinie:</strong> Dzięki transpozycji saksofony sopranowy, altowy, tenorowy i barytonowy mają identyczne palcowanie niezależnie od wielkości.",
             tr: "<strong>Tüm aile için aynı parmak düzeni:</strong> Transpozisyon sayesinde soprano, alto, tenor ve bariton saksofonlar boyutları farklı olsa da birebir aynı parmak pozisyonlarını kullanır.",
@@ -582,6 +592,7 @@ function renderTransposeView() {
             sv: "<strong>Samma grepp för hela familjen:</strong> Tack vare transponeringen använder sopran-, alt-, tenor- och barytonsaxofon exakt samma grepp oavsett instrumentets storlek.",
             el: "<strong>Μία δακτυλοθεσία για όλη την οικογένεια:</strong> χάρη σε αυτή τη γραφή, το σοπράνο, το άλτο, το τενόρο και το βαρύτονο σαξόφωνο έχουν ακριβώς τις ίδιες δακτυλοθεσίες, ανεξάρτητα από το μέγεθος.",
             fi: "<strong>Yhdet sormitukset koko perheelle:</strong> Transponoinnin ansiosta sopraano-, altto-, tenori- ja baritonisaksofonilla on samat sormitukset soittimen koosta riippumatta.",
+            pt: "<strong>Uma digitação para a família toda:</strong> graças à transposição, os saxofones soprano, alto, tenor e barítono usam a mesma digitação, qualquer que seja o tamanho do instrumento.",
             ja: "<strong>仲間の楽器は同じ指使い：</strong>移調のおかげで、ソプラノ、アルト、テナー、バリトンのサックスは、大きさが違ってもまったく同じ指使いで吹けます。"
           }
         )}</li>
@@ -602,6 +613,7 @@ function renderTransposeView() {
             sv: "<strong>Snabbknep för förtecken:</strong> Lägg till <strong>+2 kors</strong> (eller ta bort 2 b) för <code>B♭</code>-instrument, <strong>+3 kors</strong> för <code>E♭</code>-instrument och <strong>+1 kors</strong> för <code>F</code>-instrument.",
             el: "<strong>Γρήγορος κανόνας για τον οπλισμό:</strong> πρόσθεσε <strong>+2 διέσεις</strong> (ή αφαίρεσε 2 υφέσεις) για όργανα σε <code>Σι♭</code>, <strong>+3 διέσεις</strong> για όργανα σε <code>Μι♭</code> και <strong>+1 δίεση</strong> για όργανα σε <code>Φα</code>.",
             fi: "<strong>Pikasääntö etumerkintään:</strong> <code>B</code>-soittimille lisätään <strong>+2 ylennysmerkkiä</strong> (tai poistetaan 2 alennusmerkkiä), <code>Es</code>-soittimille <strong>+3 ylennysmerkkiä</strong> ja <code>F</code>-soittimille <strong>+1 ylennysmerkki</strong>.",
+            pt: "<strong>Atalho para a armadura de clave:</strong> some <strong>+2 sustenidos</strong> (ou tire 2 bemóis) para instrumentos em <code>Si♭</code>, <strong>+3 sustenidos</strong> para instrumentos em <code>Mi♭</code> e <strong>+1 sustenido</strong> para instrumentos em <code>Fá</code>.",
             ja: "<strong>調号の早見：</strong><code>B♭</code>管は<strong>♯を2つ増やす</strong>（または♭を2つ減らす）、<code>E♭</code>管は<strong>♯を3つ増やす</strong>、<code>F</code>管は<strong>♯を1つ増やす</strong>。"
           }
         )}</li>

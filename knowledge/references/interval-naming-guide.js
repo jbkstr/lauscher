@@ -125,7 +125,7 @@ registerRenderers("intervalNamingGuide", {
         <ul class="k-physics-list">
           <li><strong>1. Tallet (<code>1</code>–<code>9</code>) tæller skalatrin:</strong> Fra <code>1</code> = prim (samme tone), <code>2</code> = sekund, <code>3</code> = terts, <code>4</code> = kvart, <code>5</code> = kvint, <code>6</code> = sekst, <code>7</code> = septim, <code>8</code> = oktav til <code>9</code> = none.</li>
           <li><strong>2. Rene intervaller (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> og <code>P8</code> findes kun i én ren form – åbn, stabile frekvensforhold uden opdeling i stor og lille.</li>
-          <li><strong>3. Store &amp; små par (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Disse fem størrelserne findes i to varianter som skiller sig med <strong>1 halvtone</strong>:<br>
+          <li><strong>3. Store &amp; små par (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Disse fem størrelser findes i to varianter som skiller sig med <strong>1 halvtone</strong>:<br>
             – <strong>Internationalt (<code>P / M / m</code>):</strong> stor bogstav <strong><code>M</code></strong> (<em>Major</em> = stor) angiver det videre, lysere intervallet; lille bogstav <strong><code>m</code></strong> (<em>minor</em> = lille) ligger 1 halvtone tættere (f.eks. <code>M3</code> vs. <code>m3</code>). Store og små bogstaver er afgørende her!<br>
             – <strong>Tysk (<code>P / G / k</code>):</strong> stor bogstav <strong><code>G</code></strong> (<em>Groß</em> = stor) vs. lille bogstav <strong><code>k</code></strong> (<em>klein</em>, f.eks. <code>G3</code> vs. <code>k3</code>).</li>
           <li><strong>4. Tritonus (<code>TT</code>):</strong> Deler oktaven præcis på midten ved <strong>6 halvtoner</strong>, midt mellem <code>P4</code> og <code>P5</code> (forstørret kvart / formindsket kvint).</li>
@@ -550,6 +550,38 @@ registerRenderers("intervalNamingGuide", {
         <div class="k-meta-box">
           <div><strong>Käytössä olevat merkit:</strong> sekunnit: <code>${sym("m2")}</code> (1 ps) ja <code>${sym("M2")}</code> (2 ps) · terssit: <code>${sym("m3")}</code> (3 ps) ja <code>${sym("M3")}</code> (4 ps)</div>
           <div><strong>Muokkaa:</strong> Valitse milloin tahansa <strong>suomalainen (P / s / p)</strong> tai <strong>kansainvälinen (P / M / m)</strong> merkintä kohdassa <strong>Asetukset → Musiikin merkintätavat → Intervallien merkintä</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  pt: function getIntervalNamingGuideHTML_PT() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Ativo: 5J / 3M / 3m" : "Ativo: P5 / M3 / m3";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Nomes &amp; símbolos</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Como funcionam as abreviaturas dos intervalos (número + letra)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Cada abreviatura junta duas informações em dois caracteres: o <strong>número</strong> conta os nomes de notas da escala, e a <strong>letra</strong> define o tamanho exato em semitons.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. O número (<code>1</code>–<code>9</code>) conta os graus da escala:</strong> de <code>1</code> = uníssono (mesma nota), <code>2</code> = segunda, <code>3</code> = terça, <code>4</code> = quarta, <code>5</code> = quinta, <code>6</code> = sexta, <code>7</code> = sétima, <code>8</code> = oitava até <code>9</code> = nona.</li>
+          <li><strong>2. Intervalos justos (<code>J</code>, internacional <code>P</code>):</strong> <code>1J</code>, <code>4J</code>, <code>5J</code> e <code>8J</code> existem em uma só forma pura: proporções abertas e estáveis, sem divisão em maior e menor.</li>
+          <li><strong>3. Pares maior &amp; menor (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> esses cinco tamanhos têm duas cores, separadas por <strong>1 semitom</strong>:<br> – <strong><code>M</code> maiúsculo</strong> (<em>maior</em>) indica o intervalo mais amplo e claro; <strong><code>m</code> minúsculo</strong> (<em>menor</em>) fica 1 semitom mais estreito. Aqui, a diferença entre maiúscula e minúscula é decisiva!<br> – <strong>Brasileira:</strong> a letra vem depois do número (<code>3M</code> e <code>3m</code>, <code>5J</code>).<br> – <strong>Internacional:</strong> a letra vem antes (<code>M3</code> e <code>m3</code>, <code>P5</code>, de <em>perfect</em>).</li>
+          <li><strong>4. Trítono (<code>TT</code>):</strong> divide a oitava exatamente ao meio, com <strong>6 semitons</strong>, bem entre <code>4J</code> e <code>5J</code> (quarta aumentada / quinta diminuta).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Símbolos ativos:</strong> segundas: <code>${sym("m2")}</code> (1 st) e <code>${sym("M2")}</code> (2 st) · terças: <code>${sym("m3")}</code> (3 st) e <code>${sym("M3")}</code> (4 st)</div>
+          <div><strong>Personalizar:</strong> alterne quando quiser entre <strong>Brasileira (5J / 3M / 3m)</strong> e <strong>Internacional (P5 / M3 / m3)</strong> em <strong>Ajustes → Notação musical → Nomes dos intervalos</strong>.</div>
         </div>
       </div>
     </details>

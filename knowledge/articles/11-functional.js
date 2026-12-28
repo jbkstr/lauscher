@@ -22,6 +22,7 @@ registerArticle({
     sv: "Relativt eller absolut gehör",
     el: "Σχετική και απόλυτη ακοή",
     fi: "Suhteellinen vai absoluuttinen sävelkorva",
+    pt: "Ouvido relativo e ouvido absoluto",
     ja: "相対音感と絶対音感"
   }),
   subtitle: text({
@@ -41,6 +42,7 @@ registerArticle({
     sv: "Varför det i vardagen slår rena notnamn att höra tonernas roller",
     el: "Γιατί στην πράξη οι αρμονικοί ρόλοι βοηθούν περισσότερο από τα σκέτα ονόματα νοτών",
     fi: "Miksi sointujen tehtävien kuuleminen on arjessa hyödyllisempää kuin pelkkien sävelten nimeäminen",
+    pt: "Por que ouvir as funções ajuda mais no dia a dia do que dar nome às notas",
     ja: "ふだんの音楽で、音名よりも「役割」を聴くほうが役立つわけ"
   }),
   tag: text({
@@ -60,6 +62,7 @@ registerArticle({
     sv: "Metod",
     el: "Μέθοδος",
     fi: "Menetelmä",
+    pt: "Método",
     ja: "方法"
   }),
   render: articleBody(html({
@@ -248,7 +251,7 @@ registerArticle({
         </div>
 
         <p>
-          Lige derfor træner Lauscher op det <strong>funktionele (relative) gehøret</strong>: Når dit øre lærer hvilken <em>rolle</em> en tone eller akkord spiller i helheden, kan du tage med dig denne færdigheden lige over i alle 12 tonearter!
+          Lige derfor træner Lauscher op det <strong>funktionelle (relative) gehøret</strong>: Når dit øre lærer hvilken <em>rolle</em> en tone eller akkord spiller i helheden, kan du tage med dig denne færdighed lige over i alle 12 tonearter!
         </p>
       </div>
     `,
@@ -492,6 +495,33 @@ registerArticle({
 
         <p>
           Siksi Lauscher rakentaa <strong>funktionaalista (suhteellista) kuuntelua</strong>: kun korvasi tunnistaa, mikä <em>tehtävä</em> sävelellä tai soinnulla on sävellajissa, voit siirtää taidon heti kaikkiin 12 sävellajiin!
+        </p>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Filosofia da escuta</span>
+        <h2>Por que as relações importam mais que frequências isoladas</h2>
+        <p class="article-lead">
+          Muita gente acha que ter “bom ouvido” é ouvir uma xícara tilintar e gritar “Fá♯!” (o chamado <em>ouvido absoluto</em>). Na vida musical de verdade, a emoção vem da função harmônica.
+        </p>
+
+        <h3>Uma nota sozinha não tem emoção</h3>
+        <p>
+          A mesma nota <strong>Mi</strong> soa quente, clara e serena em <strong>Dó maior</strong> (porque ali é a terça maior relaxada, <em>Mi</em>). Toque exatamente o mesmo <strong>Mi</strong> em <strong>Fá maior</strong>, e de repente ele anseia por subir (porque agora é a sensível, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Experimento: exatamente o mesmo E4 em dois papéis</h4>
+          <p>Ouça a mesma nota <strong>E4</strong> duas vezes: primeiro depois de um acorde de Dó maior (chegada calma) e depois de um acorde de Fá maior (inclinação inquieta):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 em Dó maior (Mi relaxado)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 em Fá maior (Ti urgente)</button>
+          </div>
+        </div>
+
+        <p>
+          Por isso o Lauscher desenvolve a <strong>escuta funcional (relativa)</strong>: quando o ouvido reconhece o <em>papel</em> de uma nota ou de um acorde na tonalidade, você leva essa habilidade na hora para as 12 tonalidades!
         </p>
       </div>
     `,

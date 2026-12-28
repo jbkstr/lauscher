@@ -1121,6 +1121,7 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             sv: "{name}, lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
             el: "{name}, πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;",
             fi: "{name}, kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?",
+            pt: "{name}, preste atenção nas terças entre as notas. Que cor de acorde era?",
             ja: "{name}さん、音の間の3度に注目しましょう。どんな色合いのコードでしたか？"
           }
         )
@@ -1141,6 +1142,7 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             sv: "Lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
             el: "Πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;",
             fi: "Kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?",
+            pt: "Preste atenção nas terças entre as notas. Que cor de acorde era?",
             ja: "音の間の3度に注目しましょう。どんな色合いのコードでしたか？"
           }
         );
