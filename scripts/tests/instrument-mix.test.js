@@ -110,6 +110,69 @@ module.exports = (t) => {
     });
   });
 
+  t.test("Wechselnd: Gitarre behält enge und weite Lage, Quinte und Kadenzbass", { tier: "fast" }, () => {
+    const engine = getLex("new AudioEngine()");
+    engine.rawCtx = { currentTime: 0 };
+    engine.isInitialized = true;
+    const played = [];
+    engine.guitar = { triggerAttackRelease(notes) { played.push([...notes]); } };
+    const guitar = { ...PIANO, piano: 0, guitar: 0.9 };
+    engine.setMixerGains(guitar, getLex("INSTRUMENT_ROTATION_TRIMS"));
+    const c7 = ["C4", "E4", "G4", "A#4"];
+    const cases = [c7, ...["close", "open"].map(spacing =>
+      [...sb.buildChordVoicingForSpacing(60, "maj", 1, spacing, "C").notes])];
+    for (const notes of cases) {
+      engine.playStep(notes, 1.2, null, "cadence");
+      assert.deepEqual(played.pop(), notes);
+    }
+    engine.playStep(c7, 1, "E3", "cadence");
+    assert.deepEqual(played.pop(), ["E3", ...c7]);
+    engine.setMixerGains(guitar);
+    engine.playStep(c7, 1.2, null, "cadence");
+    assert.deepEqual(played.pop(), [...sb.getGuitarChordVoicing(c7)], "eigener Mix behält Gitarrengriffe");
+  });
+
+  t.test("Wechselnd: Pegel folgen der Tonlage, der erste Intervallton verrät keine Lösung", { tier: "fast" }, () => {
+    const gain = sb.rotationNoteGain;
+    for (const stem of STEMS) {
+      assert.equal(getLex("ROTATION_PITCH_DB10")[stem].length, 49);
+      for (let midi = 24; midi <= 96; midi++) {
+        const single = gain(stem, midi, "interval", null, 0.85);
+        const echo = gain(stem, midi, "success-echo", null, 0.25);
+        assert.ok(single > 0.3 && single < 2 && echo > 0.3 && echo < 2);
+        assert.notEqual(single, echo);
+      }
+      const up = sb.intervalPhrasing("F3", "C4", 0);
+      const down = sb.intervalPhrasing("F3", "C3", 0);
+      const first = gain(stem, 53, "interval", up, 0.7);
+      assert.equal(first, gain(stem, 53, "interval", down, 0.7));
+      assert.equal(first, gain(stem, 60, "interval", { ...up, index: 1 }, 0.9));
+    }
+    assert.ok(gain("strings", 65, "interval", null, 0.45) > gain("strings", 65, "interval", null, 0.85));
+    assert.ok(gain("guitar", 48, "interval", null, 0.85) < 1);
+    assert.ok(gain("guitar", 77, "interval", null, 0.85) > 1);
+    assert.ok(gain("strings", 60, "cadence", null, 2.4) < gain("strings", 60, "cadence", null, 0.8));
+  });
+
+  t.test("Wechselnd: klingende Antwort behält Anschlag und Dynamik, eigene Mischungen bleiben unverändert", { tier: "fast" }, () => {
+    const engine = getLex("new AudioEngine()");
+    engine.rawCtx = { currentTime: 0 };
+    engine.isInitialized = true;
+    const calls = [];
+    engine.piano = { triggerAttackRelease(notes, dur, at, vel, env) { calls.push({ vel, env }); } };
+    for (const trims of [getLex("INSTRUMENT_ROTATION_TRIMS"), null]) {
+      engine.setMixerGains(PIANO, trims);
+      engine.playStep(["C4", "G4"], 0.3, null, "success-echo", { velocity: 0.65, releaseSec: 0.2 });
+    }
+    const [rotating, plainPiano] = calls;
+    assert.equal(rotating.vel, plainPiano.vel);
+    assert.equal(rotating.env.dynamic, 0.65);
+    assert.equal(rotating.env.releaseSec, 0.2);
+    assert.equal(rotating.env.rotationGain(60), sb.rotationNoteGain("piano", 60, "success-echo", null, 0.3));
+    assert.notEqual(rotating.env.rotationGain(60), rotating.env.rotationGain(67));
+    assert.equal(plainPiano.env.rotationGain, undefined);
+  });
+
   t.test("Fehlende Aufnahmen laden einzeln, bis dahin wechselt nur, was bereit ist", { tier: "fast" }, ctx => {
     withRotation(ctx, ["piano"], () => {
       const asked = [];

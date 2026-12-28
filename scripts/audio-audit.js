@@ -121,6 +121,28 @@ window.audit = (() => {
         }
       }
       if (k !== "bass") {
+        // Identische Aufgaben pro Instrument, mit den echten Pegeln der Rotation.
+        // Für LUFS-Vergleiche mit analyze-audio.py nach Aufgabe und Abtastrate gruppieren.
+        const rotate = (name, seconds, run) => add("rotate-" + name + "-" + k, seconds, (e, later) => {
+          e.setMixerGains(mix, INSTRUMENT_ROTATION_TRIMS);
+          run(e, later);
+        }, { mix, master: .85, profile: "focus" });
+        rotate("melodic", 3, (e, later) => {
+          const timing = getMelodicIntervalTiming(90);
+          ["F3", "C4"].forEach((note, i) => {
+            const at = .12 + i * timing.stepMs / 1000;
+            later(at - .085, () => e.playStep([note], i ? timing.note2DurSec : timing.note1DurSec,
+              null, "interval", intervalNoteOptions("F3", "C4", i, at)));
+          });
+        });
+        rotate("harmonic", 3.8, e => e.playStep(["C4", "G4"], 2.4, null, "interval-harmonic", { atTime: .12 }));
+        rotate("high", 2.2, e => e.playStep(["F5"], .85, null, "interval", { atTime: .12 }));
+        rotate("open", 3.8, e => e.playStep(["E4", "G4", "E5", "C6"], 2.4, null, "cadence", { atTime: .12 }));
+        rotate("echo", 2.6, e => {
+          [["C4"], ["E4"], ["G4"], ["C3", "E4", "G4"]].forEach((notes, i) =>
+            e.playStep(notes, i === 3 ? .6 : .24, null, "success-echo",
+              { atTime: .12 + i * .24, velocity: .65, releaseSec: .3 }));
+        });
         // Gleiche vier Tonpaare wie im Hörvergleich. Die echten Aufnahmen
         // und den gesamten Signalweg einschließlich Raum und Limiter prüfen.
         add("interval-balance-" + k, 10.6, (e, later) => {

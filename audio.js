@@ -779,6 +779,8 @@ class EarLabSampledInstrument {
         ? Math.max(0.05, Math.min(1.5, envOverride.gainMult))
         : 1.0;
       voiceVel *= gainMult;
+      // Erst nach Anschlagsstufe und Akkordbalance anwenden, ohne den Mixer umzuschalten.
+      if (envOverride?.rotationGain) voiceVel *= envOverride.rotationGain(targetMidi);
 
       const envGain = this.rawCtx.createGain();
       const gainParam = envGain.gain;
@@ -4546,7 +4548,9 @@ class AudioEngine {
 
     // In Kadenzen greift die Gitarre echte Gitarren-Akkorde (eigener Griff über 4–6 Saiten, angeschlagen)
     // statt der Klavier-Lage; ohne passenden Griff spielt sie die übergebenen Töne
-    const guitarVoicing = !harmonicVoices && _mode === "cadence" && timingOpts?.guitarVoicing !== false
+    // Beim Instrumentenwechsel bleiben Lage, Stimmen und Bass der Aufgabe auch im Vergleich erhalten.
+    const rotating = typeof INSTRUMENT_ROTATION_TRIMS !== "undefined" && this.stemTrims === INSTRUMENT_ROTATION_TRIMS;
+    const guitarVoicing = !rotating && !harmonicVoices && _mode === "cadence" && timingOpts?.guitarVoicing !== false
       && uniqNotes.length >= 3 && activeChordStems.includes("guitar")
       ? getGuitarChordVoicing(uniqNotes, bassNote)
       : null;
@@ -4556,7 +4560,10 @@ class AudioEngine {
         const inst = this[stemKey];
         if (!inst) return;
         const stemOffset = sampleEnsembleOffsetSec(stemKey);
-        const env = phraseEnvelope(inst, stemKey, phrasing, envOverride, at + stemOffset, dur, timingOpts?.velocity, this);
+        let env = phraseEnvelope(inst, stemKey, phrasing, envOverride, at + stemOffset, dur, timingOpts?.velocity, this);
+        if (rotating) {
+          env = { ...env, rotationGain: midi => rotationNoteGain(stemKey, midi, _mode, timingOpts?.phrase, dur) };
+        }
         if (harmonicVoices) {
           const extra = phrasing && stemKey === "guitar" ? .006 : 0;
           harmonicVoices.forEach((v, i) => inst.triggerAttackRelease([v.note], v.dur - i * extra,

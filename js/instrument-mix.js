@@ -25,6 +25,80 @@ const INSTRUMENT_ROTATION_LEVEL = 0.90;
 // Einzeln gespielt sind die Instrumente verschieden laut. Gemessen in LUFS über Melodie, Kadenz, Akkord und
 // Zweiklang: Gitarre rund 7 dB, Streicher rund 1,5 dB leiser als das Klavier.
 const INSTRUMENT_ROTATION_TRIMS = Object.freeze({ piano: 1, guitar: 2.15, strings: 1.2, brass: 1, voice: 1.05 });
+// Korrektur in Zehntel-dB je Halbton C2–C6, zusätzlich zum Grundpegel. Gemessen mit den
+// Hauptsamples (0,85 s, Ziel −27 LUFS bei 67 %, trocken und mit natürlichem Raum, 44,1/48 kHz).
+// Ein Teil der natürlichen Pegelunterschiede bleibt stehen. Bei neuen Aufnahmen erneut messen.
+const ROTATION_PITCH_DB10 = Object.freeze({
+  piano: [
+     -2,  -1,   0,   1,  -1,   0,  -4,  -3,  -6,  -4,  -6,  -4,
+     -1,   1,  -4,  -3,  -3,  -1,  -7,  -4,  -7,  -6,  -9,  -4,
+    -10,  -6, -11,  -4,  -8,  -5,  -6,  -3, -11,  -1,  -7,  -8,
+     -9,  -9, -12,   1,  -1,  -4,  -3,   1,   2,  -3,   5,   2,
+     12
+  ],
+  guitar: [
+    -74, -73, -71, -70, -69, -59, -53, -49, -48, -49, -48, -46,
+    -40, -40, -46, -40, -31, -21, -18,  -9, -12, -15, -15,  -7,
+    -10,  -7,  -5,   3,  -2,   6,  11,  15,  17,  15,  21,  25,
+     31,  30,  28,  28,  23,  43,  39,  53,  54,  52,  53,  50,
+     55
+  ],
+  strings: [
+     19,  18,  14,  12,  11,  -4,  -4,  -4,   3,   4,   4,  10,
+     15,  12,   9,   6,   7,  17,  17,  16,  -4,  -7, -11,   7,
+      4,   6, -10,  -7, -11,   6,   0,   0, -10,  -8, -10,   1,
+     -5,  -3,  -8,  -7,  -6, -14, -14, -13,  -6,  -9,  -9,  -3,
+     -5
+  ],
+  brass: [
+     18,  17,  17,  17,  17,  12,  11,  11,  -3,  -3,  -4,  -4,
+     -4,  -5,   4,   2,  -1,  16,  16,  12,   5,   8,   6,   8,
+      5,   5, -10,  -6, -12,  -2,   0,  -6,  -1,  -3,  -3,   3,
+     -1,  -1,  -3,  -1,  -3,   0,  -1,  -7,  -8,  -9, -14, -14,
+    -11
+  ],
+  voice: [
+     30,  26,  23,  20,  17,  14,  13,  10,   7,   4,  -1,  -3,
+      1,  -2,  -8, -16,  -9,  -9,  -6,  -8,  -5,   6,  -5,   0,
+      5,  -2,   2,  14,   7,   6,   6,   6,   4,  -6,  -9,  -5,
+     14,   9,   5,  19,  20,  17,  19,  16,  17,  11,  10,   7,
+     -3
+  ]
+});
+
+// Für kurze Antworten gelten eigene Pegel, weil die gehaltenen Klänge langsamer einschwingen.
+const ROTATION_ANSWER_DB = Object.freeze({ piano: -1, guitar: -1.2, strings: 1.4, brass: 0.8, voice: 1.9 });
+
+function rotationNoteGain(stem, midi, mode, phrase, duration) {
+  const pitch = ROTATION_PITCH_DB10[stem];
+  if (!pitch || !Number.isFinite(midi)) return 1;
+  // Beide Intervalltöne teilen die Korrektur des Ausgangstons. intervalLevelDb gleicht den
+  // zweiten bereits relativ dazu an. Die erste Note darf die gesuchte Entfernung nie verraten.
+  const reference = phrase?.pair?.[0] ?? midi;
+  const index = Math.max(0, Math.min(pitch.length - 1, Math.round(reference) - 36));
+  let db = pitch[index] / 10;
+  const sustained = stem === "strings" || stem === "brass" || stem === "voice";
+  if (mode === "success-echo") {
+    db += ROTATION_ANSWER_DB[stem];
+  } else if (phrase?.pair) {
+    db += sustained ? (stem === "voice" ? 1.25 : 1) : -0.4;
+  } else if (mode === "interval" && !phrase) {
+    // Kurze Einzeltöne und freie Intervalle enden schon während des Anschwellens.
+    const short = Math.max(0, Math.min(1, (0.75 - duration) / 0.3));
+    db += short * (sustained ? 1.2 : -1);
+  } else if (mode === "interval-harmonic") {
+    db += sustained ? -1.8 : (stem === "guitar" ? 2.4 : 1.6);
+  } else if (mode === "cadence" && !phrase) {
+    // Bei langen Akkorden verklingen Klavier und Gitarre früher als das Ensemble.
+    const length = Math.max(0, Math.min(1, (duration - 0.85) / 1.55));
+    db += length * (sustained ? -1.8 : (stem === "guitar" ? 2.3 : 1.7));
+  } else if (phrase?.kind === "cadence") {
+    const length = Math.max(0, Math.min(1, (duration - 1) / 0.8));
+    db += length * (sustained ? -0.9 : 0.9);
+  }
+  return 10 ** (db / 20);
+}
+
 // Nicht dabei, obwohl in denselben Bereichen: Übungen mit festen Klängen (Bordun, Jazz, Singen, Keyboard),
 // mit mehreren Stimmen (Diktat, Stimmen heraushören) und Intonation, wo das Vibrato stören würde.
 const INSTRUMENT_ROTATION_MODES = Object.freeze([
