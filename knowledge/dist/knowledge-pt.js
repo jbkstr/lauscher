@@ -427,8 +427,8 @@ function renderKeysReferenceHTML_PT(circleFilter = "all") {
           <p><strong>Tríades diatônicas:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="maior">▶ Cadência em ${k.majorName}</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="menor">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Cadência em ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}

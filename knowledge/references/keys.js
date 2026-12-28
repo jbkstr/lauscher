@@ -2229,8 +2229,8 @@ registerRenderers("keys", {
           <p><strong>Διατονικές τρίφωνες:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="μείζονα">▶ ${k.majorName}, πτώση</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="ελάσσονα">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName}, πτώση</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -2378,8 +2378,8 @@ registerRenderers("keys", {
           <p><strong>Sävellajin omat kolmisoinnut:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="duuri">▶ Kadenssi: ${k.majorName}</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="molli">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadenssi: ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -2527,8 +2527,8 @@ registerRenderers("keys", {
           <p><strong>Tríades diatônicas:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="maior">▶ Cadência em ${k.majorName}</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="menor">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Cadência em ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
