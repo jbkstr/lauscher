@@ -15259,7 +15259,7 @@ registerColocatedStatic({
     no: "Hvorfor? (med løsning)",
     el: "Γιατί; (με λύση)",
     fi: "Miksi? (ratkaisu)",
-    pt: "Por quê? (com solução)"
+    pt: "Por quê? (resposta)"
   },
   "whySound.intro": {
     de: "Gesucht und gewählt im direkten Vergleich. Hör dir beide in Ruhe an:",

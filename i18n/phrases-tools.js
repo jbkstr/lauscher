@@ -4535,7 +4535,7 @@ registerColocatedPhrases({
     no: "Aksentuert",
     el: "Με τονισμό",
     fi: "Aksentti",
-    pt: "Acentuado"
+    pt: "Acento"
   },
   "Stumm geschaltet": {
     fr: "Rendu muet",

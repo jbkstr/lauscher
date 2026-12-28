@@ -10995,7 +10995,7 @@ registerColocatedPhrases({
     no: "Hvilket intervall hører du over flaten?",
     el: "Ποιο διάστημα ακούς πάνω από το χαλί;",
     fi: "Minkä intervallin kuulet maton päällä?",
-    pt: "Qual intervalo soa sobre a base?"
+    pt: "Qual é o intervalo?"
   },
   "Klavier-Intervall": {
     fr: "Intervalle au piano",

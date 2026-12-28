@@ -3594,12 +3594,14 @@ function formatProfileBackupDate(ts) {
   if (!Number.isFinite(ts)) return "";
   try {
     const lang = state.settings?.language || "de";
-    return new Date(ts).toLocaleDateString(lang === "de" ? "de-DE" : lang, {
+    const date = new Date(ts).toLocaleDateString(lang === "de" ? "de-DE" : lang, {
       day: "numeric",
-      // Sonst bricht das Datum auf dem Handy um: Finnisch 27.12.26 (kürzt den Monat nicht ab), Portugiesisch 27/12/26 statt „27 de dez. de 2026“
-      month: lang === "pt" ? "2-digit" : "short",
-      year: ["fi", "pt"].includes(lang) ? "2-digit" : "numeric"
+      month: "short",
+      // Finnisch kürzt den Monat nicht ab: 27.12.26 statt 27.12.2026, sonst bricht das Datum auf dem Handy um
+      year: lang === "fi" ? "2-digit" : "numeric"
     });
+    // Portugiesisch in der kurzen Form „27 dez. 2026“ statt „27 de dez. de 2026“
+    return lang === "pt" ? date.replace(/ de /g, " ") : date;
   } catch (_err) {
     return "";
   }
