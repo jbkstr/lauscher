@@ -2193,11 +2193,6 @@ html.is-pinch-zoomed .view-container {
     grid-template-columns: 1fr;
   }
 
-  /* Kategorie-Übungen: 3 Spalten */
-  .subpage-nodes-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   /* Wissens-Hub & Fließtext lesefreundlich begrenzen */
   .knowledge-detail-content,
   #viewCategoryHelp > * {
@@ -2336,10 +2331,6 @@ html.is-pinch-zoomed .view-container {
 }
 
 @media (orientation: landscape) and (min-width: 920px) {
-  .subpage-nodes-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .notation-knowledge-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -5825,13 +5816,6 @@ html.is-pinch-zoomed .view-container {
   gap: 0.3rem;
 }
 
-.transpose-dir-group .k-filter-pill {
-  justify-content: center;
-  text-align: center;
-  padding: 0.36rem 0.4rem;
-  font-size: 0.72rem;
-}
-
 .transpose-note-result {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
@@ -5968,14 +5952,9 @@ html.is-pinch-zoomed .view-container {
 
 .drone-hero-card {
   padding: 0.85rem 0.92rem;
-  background: linear-gradient(155deg, var(--surface-white) 0%, var(--sage-soft) 100%);
   display: flex;
   flex-direction: column;
   gap: 0.62rem;
-}
-
-.drone-hero-card.is-playing {
-  background: linear-gradient(155deg, var(--surface-white) 0%, var(--peach-soft) 100%);
 }
 
 .drone-hero-top {

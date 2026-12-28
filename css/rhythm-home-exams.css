@@ -4217,59 +4217,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   padding: 0 0.85rem 0.9rem;
 }
 
-.category-exam-entry-card {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 14px 16px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-white);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-card);
-  cursor: pointer;
-  text-align: start;
-  color: var(--raccoon-dark);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
-}
-
-@media (hover: hover) {
-  .category-exam-entry-card:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-float);
-  }
-}
-
-.category-exam-entry-card.accent-peach {
-  background: linear-gradient(135deg, var(--surface-white) 0%, var(--peach-soft) 100%);
-  border-color: var(--peach);
-}
-
-.category-exam-entry-card.accent-sage {
-  background: linear-gradient(135deg, var(--surface-white) 0%, var(--sage-soft) 100%);
-  border-color: var(--sage);
-}
-
-.category-exam-entry-card.accent-lilac {
-  background: linear-gradient(135deg, var(--surface-white) 0%, var(--lilac-soft) 100%);
-  border-color: var(--lilac);
-}
-
-/* Wiederholungsprüfung fällig (js/exam.js, getDueExamRefreshLevels) */
-.category-exam-refresh {
-  align-self: flex-start;
-  margin-top: 4px;
-  padding: 2px 9px;
-  border: 1px dashed var(--sage-strong);
-  border-radius: var(--radius-sm);
-  font-size: 0.72rem;
-  font-weight: 800;
-  line-height: 1.35;
-  color: var(--raccoon-dark);
-}
-
 /* Gemeinsame Bausteine für Prüfungsauswahl, Ergebnis & Verlauf */
 #viewExamSetup .category-page-content,
 #viewExamResult .exam-result-content {
