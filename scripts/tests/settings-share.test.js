@@ -40,7 +40,7 @@ module.exports = (t) => {
     const codes = Array.from(FIELDS, field => field.code);
     assert.strictEqual(new Set(codes).size, codes.length, "Kürzel doppelt vergeben");
     // Eingefroren: Diese Kürzel stehen in verschickten Links. Neue anhängen, bestehende nie ändern
-    assert.strictEqual(codes.join(""), "ertguakbhpdxnvsyz");
+    assert.strictEqual(codes.join(""), "ertguakbhpdxnvsyzw");
     FIELDS.filter(field => field.codes).forEach(field => {
       Object.keys(field.codes).forEach(code => assert.strictEqual(code.length, 1, `${field.id}/${code}`));
     });

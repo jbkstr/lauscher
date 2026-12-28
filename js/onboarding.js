@@ -709,6 +709,7 @@ function applyRestoredNativeAppState() {
   state.settings.language = restoredVisual.language;
   state.settings.autoNextAfterCorrect = restoredVisual.autoNextAfterCorrect;
   state.settings.playCorrectAnswerAudio = restoredVisual.playCorrectAnswerAudio;
+  state.settings.playWrongAnswerCompare = restoredVisual.playWrongAnswerCompare;
   state.settings.onboardingDone = restoredVisual.onboardingDone;
   state.settings.explorerMode = Boolean(restoredVisual.explorerMode);
   state.settings.explorerPinHash = restoredVisual.explorerPinHash || "";

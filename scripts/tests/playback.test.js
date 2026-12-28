@@ -64,6 +64,148 @@ module.exports = (t) => {
 
   t.suite("playback");
 
+  // ---------- „Vergleich nach Fehlern abspielen“ ----------
+
+  /** Aufgabe erzeugen, falsch antworten und die Klangaufrufe danach liefern */
+  function answerWrong(state, spy) {
+    const ex = state.currentExercise;
+    const wrongKey = (ex.choices || []).find(key => key !== ex.targetItem.key);
+    if (!wrongKey) return null;
+    spy.reset();
+    sb.handleAnswer(wrongKey, null);
+    return ex;
+  }
+  const stepNotes = (spy) => spy.soundCalls().filter(c => c.name === "playStep").map(c => [...c.args[0]]);
+
+  t.test("Vergleich nach Fehlern: anfangs aus, eingeschaltet erst die eigene Wahl, dann der gesuchte Klang", (ctx) => {
+    const { state, timers, engine, spy } = setup(ctx);
+    const dom = ctx.dom();
+    state.setMode("interval-harmonic");
+    assert.strictEqual(state.settings.playWrongAnswerCompare, false, "anfangs aus");
+    sb.generateExercise();
+    answerWrong(state, spy);
+    timers.advance(10000);
+    assert.deepStrictEqual(spy.soundCalls().map(c => c.name), [], "ausgeschaltet bleibt es still");
+
+    state.settings.playWrongAnswerCompare = true;
+    sb.generateExercise();
+    const ex = answerWrong(state, spy);
+    assert.strictEqual(spy.soundCalls().length, 0, "erst ein Moment Stille");
+    timers.advance(300);
+    assert.strictEqual(stepNotes(spy).length, 1);
+    assert.notDeepStrictEqual(stepNotes(spy)[0], [...ex.targetItem.notes], "zuerst die eigene Wahl");
+    assert.ok(dom.el("btnDiagChosen").classList.contains("is-sounding"));
+    timers.advance(1800);
+    assert.deepStrictEqual(stepNotes(spy)[1], [...ex.targetItem.notes], "danach der gesuchte Klang");
+    assert.ok(!dom.el("btnDiagChosen").classList.contains("is-sounding") && dom.el("btnDiagTarget").classList.contains("is-sounding"));
+    timers.advance(10000);
+    assert.strictEqual(stepNotes(spy).length, 2, "genau ein Durchgang");
+    assert.ok(!dom.el("btnDiagTarget").classList.contains("is-sounding"));
+    assert.ok(!ex.isSolved);
+  });
+
+  t.test("Vergleich nach Fehlern: neue Antwort, Stopp, Grundton-Hilfe und Hintergrund brechen ab", (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    const dom = ctx.dom();
+    state.setMode("interval-harmonic");
+    state.settings.playWrongAnswerCompare = true;
+    state.settings.playCorrectAnswerAudio = false;
+    state.settings.autoNextAfterCorrect = false;
+    const stops = {
+      "richtige Antwort": ex => sb.handleAnswer(ex.targetItem.key, null),
+      "Stopp": () => sb.stopPlayback(),
+      "Hintergrund": () => sb.stopAllAudioSessionsForBackground(),
+      "Grundton": ex => { void sb.ensureAudioReadyFor({ view: "exercise", exercise: ex, requireWrongAnswer: true }); }
+    };
+    for (const [name, stop] of Object.entries(stops)) {
+      sb.generateExercise();
+      const ex = answerWrong(state, spy);
+      timers.advance(400);
+      assert.strictEqual(stepNotes(spy).length, 1, name);
+      const target = JSON.stringify([...ex.targetItem.notes]);
+      spy.reset();
+      stop(ex);
+      timers.advance(900);
+      if (name !== "Grundton") assert.ok(!dom.el("btnDiagChosen").classList.contains("is-sounding"), `${name}: Markierung weg`);
+      timers.advance(1000);
+      assert.ok(!stepNotes(spy).some(notes => JSON.stringify(notes) === target), `${name}: gesuchter Klang folgt nicht mehr`);
+      assert.ok(!dom.el("btnDiagTarget").classList.contains("is-sounding"), name);
+      sb.stopPlayback();
+    }
+  });
+
+  t.test("Vergleich nach Fehlern: nie in Prüfungen und nicht, wenn stumm geschaltet ist", (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    state.setMode("interval-harmonic");
+    state.settings.playWrongAnswerCompare = true;
+    state.master.muted = true;
+    sb.generateExercise();
+    answerWrong(state, spy);
+    timers.advance(10000);
+    assert.strictEqual(spy.soundCalls().length, 0, "stumm");
+    state.master.muted = false;
+    sb.generateExercise();
+    const ex = state.currentExercise;
+    sb.handleAnswer(ex.choices.find(key => key !== ex.targetItem.key), null);
+    sb.stopPlayback();
+    state.exam = { active: true };
+    spy.reset();
+    sb.autoPlayWrongAnswerCompare(ex);
+    timers.advance(10000);
+    assert.strictEqual(spy.soundCalls().length, 0, "Prüfung");
+    state.exam = null;
+  });
+
+  t.test("Vergleich nach Fehlern: „Wiederholen“ läuft danach weiter", async (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    state.setMode("interval-harmonic");
+    state.settings.playWrongAnswerCompare = true;
+    state.settings.loop = true;
+    sb.generateExercise();
+    await sb.playSequence();
+    answerWrong(state, spy);
+    timers.advance(3700);
+    for (let i = 0; i < 8; i++) await Promise.resolve();
+    timers.advance(1500);
+
+    assert.ok(stepNotes(spy).length >= 3, "Wahl, Ziel und wieder die Aufgabe");
+    assert.strictEqual(state.isPlaying, true);
+    sb.stopPlayback();
+  });
+
+  t.test("Vergleich nach Fehlern: Jede Übung mit Hörpaar spielt beide Seiten und meldet ihre Dauer", { timeoutMs: 120000 }, (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    getLex("audioEngine").getVoiceDictationMixStatus = () => "ready";
+    state.settings.playWrongAnswerCompare = true;
+    const problems = [];
+    const checked = new Set();
+    for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
+      for (const level of sb.getExerciseModeSpec(mode).levels || [1]) {
+        setModeLevel(state, mode, level);
+        sb.generateExercise();
+        const ex = state.currentExercise;
+        state.wrongAnswerData = null;
+        if (!ex?.targetItem || !Array.isArray(ex.choices) || mode === "voice-listening"
+          || mode === "prod-soundstage" || sb.isStudioBandMode(mode) || sb.isMidiPlayMode(mode) // eigener Antwortweg ohne Hörpaar
+          || SKIP_PLAYBACK_KINDS.has(sb.getExerciseModeSpec(mode).kind)) continue;
+        try { if (!answerWrong(state, spy)) continue; } catch (err) { problems.push(`${mode}/${level}: ${err.message}`); continue; }
+        if (!state.wrongAnswerData || !state.lastAnswerWasWrong) continue; // eigener Antwortweg ohne Hörpaar
+        checked.add(mode);
+        const sides = [];
+        const real = sb.playWrongAnswerCompareSide;
+        sb.playWrongAnswerCompareSide = side => { const ms = real(side); sides.push([side, ms]); return ms; };
+        try { timers.advance(60000); } finally { sb.playWrongAnswerCompareSide = real; }
+        if (sides.map(([side]) => side).join() !== "chosen,target") problems.push(`${mode}/${level}: ${JSON.stringify(sides)}`);
+        if (sides.some(([, ms]) => !(ms >= 500 && ms <= 20000))) problems.push(`${mode}/${level}: Dauer ${JSON.stringify(sides)}`);
+        if (!spy.soundCalls().length) problems.push(`${mode}/${level}: kein Klang`);
+        sb.stopPlayback();
+      }
+    }
+    assert.deepStrictEqual(problems, []);
+    ["interval-harmonic", "interval-drone", "cadence", "cadence-endings", "interval-chords", "chord-inversions", "modes-scale", "rhythm-meter", "rhythm-groove", "prod-tone", "intonation", "jazz-voicings", "modulation"]
+      .forEach(mode => assert.ok(checked.has(mode), `${mode} fehlt`));
+  });
+
   t.test("Intervalle: erst nacheinander, dann zusammen (Timing, Abbruch, Fehlervergleich, Prüfung)", async (ctx) => {
     const { state, timers, engine, spy } = setup(ctx);
 
