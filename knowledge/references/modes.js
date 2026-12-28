@@ -790,6 +790,86 @@ registerRenderers("modes", {
     </div>
   `;
 },
+  cs: function renderModesReferenceHTML_CS(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_CS
+    : MODES_ENCYCLOPEDIA_CS.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Základní princip</span> <span class="k-ratio-chip">Stejné tóny vs. stejný základ</span>
+      </div>
+      <h4>Co přesně jsou mody (církevní stupnice)?</h4>
+      <p>
+        <strong>Modus</strong> vznikne, když použijeme stejnou zásobu tónů, ale za klidný <strong>základní tón (tonální centrum)</strong> prohlásíme jiný tón. Na bílých klávesách klavíru (tóny C dur) tak podle výchozího tónu vznikne úplně jiný sled celých tónů a půltónů: od <code>D</code> vznikne <em>dórský</em>, od <code>E</code> <em>frygický</em>, od <code>F</code> <em>lydický</em>, od <code>G</code> <em>mixolydický</em>, od <code>A</code> <em>aiolský</em> a od <code>H</code> <em>lokrický</em> modus.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Se stejnými tóny (stejné klávesy)</h5>
+          <p>Dobré pro teorii a hmaty: „D dórská používá přesně stejné tóny jako C dur.“ Pro sluch je to ale záludné, protože v uchu často ještě doznívá C.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Se stejným základním tónem!</h5>
+          <p><strong>Klíč pro sluch:</strong> Zahraj všech 7 modů od <code>C</code>! Změnu nálady pak hned ukáže jediný charakteristický tón (např. <code>C → fis</code> = lydický, <code>C → b</code> = mixolydický).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Zvukové spektrum</span> <span class="k-ratio-chip">Světlé → temné</span>
+      </div>
+      <h4>Pořadí podle jasu (v kvintovém kruhu)</h4>
+      <p>
+        Když 7 církevních modů neseřadíš podle stupňů (1–7), ale podle <strong>jasu</strong>, změní se od modu k modu vždy <strong>jediný tón o půltón dolů</strong> – přesně podél kvintového kruhu:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydický (♯4)</span> <span class="mode-spec-chip">2. Jónský</span> <span class="mode-spec-chip">3. Mixolydický (♭7)</span> <span class="mode-spec-chip">4. Dórský (♭3, ♭7)</span> <span class="mode-spec-chip">5. Aiolský (+♭6)</span> <span class="mode-spec-chip">6. Frygický (+♭2)</span> <span class="mode-spec-chip is-dark">7. Lokrický (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrovat mody">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Všechny (${MODES_ENCYCLOPEDIA_CS.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">Durová rodina (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">Mollová rodina (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mollové varianty (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (příklad od ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Charakteristický tón:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Sled kroků:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Stupnice (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Střídání akordů: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Skladatelská praxe</span> <span class="k-ratio-chip">Jak mody udržet stabilní</span>
+      </div>
+      <h4>Jak skládat modálně a nesklouznout do běžného dur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Vyhni se tritónové pasti:</strong> V klasickém C dur tvoří <code>F</code> a <code>H</code> dohromady tritón akordu G7, který silně táhne k C. V dórském modu (D) nebo mixolydickém (G) se vyhni dlouhým obratům V7→I základní durové tóniny, jinak tvůj modus ztratí vlastní domov.</li>
+        <li><strong>Používej modální střídání akordů:</strong> Místo složitých funkčních řetězů o 4 akordech se modální skladby většinou pohupují mezi základním akordem a právě tím sousedním akordem, který nese <strong>charakteristický tón</strong> (např. <code>Cm – F</code> v C dórském modu obsahuje světlé <code>A</code>).</li>
+        <li><strong>Prodleva (bordun):</strong> Držený základní tón + kvinta v base modus hned ukotví – ucho automaticky slyší každý stupeň stupnice jako napětí vůči tomuto centru.</li>
+      </ul>
+    </article>
+  `;
+},
   tr: function renderModesReferenceHTML_TR(familyFilter = "all") {
   const list = MODES_ENCYCLOPEDIA_TR.filter(m => familyFilter === "all" || m.family === familyFilter);
 

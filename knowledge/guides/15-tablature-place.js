@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
+    "cs": "Návod • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "da": "Sådan fungerer »Placer greb«",
     "no": "Slik fungerer «Plasser grep»",
     "pl": "Jak działa „Ustawianie palców”",
+    "cs": "Jak funguje „Hledání hmatů“",
     "tr": "“Parmak yerleştirme” nasıl işler?",
     "uk": "Як працює «Пошук ладів»",
     "ur": "«انگلیاں رکھنا» کیسے کام کرتا ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "da": "Her sætter du ind selv: Du læser en tone eller akkord og trykker på streng og bånd på gribebrættet.",
     "no": "Her setter du inn selv: Du leser en tone eller akkord og trykker på streng og bånd på gripebrettet.",
     "pl": "Tutaj ustawiasz samodzielnie: czytasz dźwięk lub akord i dotykasz struny i progu na gryfie.",
+    "cs": "Tady hmatáš ty: přečteš si tón nebo akord a na hmatníku klepneš na strunu a pražec.",
     "tr": "Burada yerleştiren sensin: Bir ses ya da akor okur, klavyede tele ve perdeye dokunursun.",
     "uk": "Тут ти ставиш усе самостійно: читаєш ноту або акорд і торкаєшся струни та ладу на грифі.",
     "ur": "یہاں آپ خود رکھتے ہیں: ایک سُر یا کورڈ پڑھیں اور فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔",
@@ -350,6 +353,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>Z klawiaturą</h4>
         <p>Strzałki przesuwają cię po gryfie, Enter lub spacja stuka w wybrane pole, a Delete czyści strunę. Gdy skróty klawiszowe są włączone, cyfra od razu ustawia ten próg na bieżącej strunie.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Jak probíhá kolo</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Čti:</strong> Obrazovka uvádí tón nebo akord. Hmatník je otočený jako tabulatura, vysoká struna je nahoře.</li>
+        <li><strong>2. Hmatej:</strong> Klepni na strunu a pražec. Každý tón zazní. U akordů změní druhé klepnutí tón na <strong>X</strong>: tuto strunu nehraješ. Třetí klepnutí políčko zase vyprázdní. Jiný pražec na stejné struně prst přesune.</li>
+        <li><strong>3. Vyhodnocení:</strong> Tóny se počítají hned. U akordů klepneš na <strong>Zkontrolovat</strong>, jakmile je hmat hotový.</li>
+        <li><strong>4. Chyba:</strong> Označí se jen to, co nesedí. Přes <strong>Hledá se</strong> potom uslyšíš, jak má akord znít. Tlačítkem <strong>Dál</strong> zobrazíš řešení.</li>
+      </ul>
+
+      <h3>Pět úrovní</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1, jeden tón:</strong> Tóny bez posuvek do 4. pražce. Stačí jedno správné místo, kroužky potom ukážou ostatní.</li>
+        <li><strong>Úroveň 2, všechna místa:</strong> Všech dvanáct tónů ve výřezech do 12. pražce. Tady hledáš každé místo, kde tón leží.</li>
+        <li><strong>Úroveň 3, otevřené hmaty:</strong> Osm akordů s prázdnými strunami.</li>
+        <li><strong>Úroveň 4, septakordy:</strong> Osm otevřených hmatů se septimou.</li>
+        <li><strong>Úroveň 5, barré a power chordy:</strong> Posuvné tvary do 9. pražce, bez prázdných strun.</li>
+      </ul>
+      <p>Úrovně 1 a 2 existují i pro basu, úrovně s akordy jen pro kytaru.</p>
+
+      <h3>Kdy se hmat počítá</h3>
+      <ul class="article-steps-list">
+        <li><strong>Jen akordické tóny:</strong> Žádný tón nepatří jinam a žádný nechybí. U septakordů smí chybět kvinta, jako v běžném C7.</li>
+        <li><strong>Základní tón dole:</strong> Nejhlubší tón je základní tón.</li>
+        <li><strong>Hratelně:</strong> Stačí čtyři prsty. Nemusí to být nejznámější hmat a často stačí tři struny.</li>
+        <li><strong>Němé struny:</strong> Struna s X a nedotčená struna se počítají stejně, obě nezní. X ti pomáhá při přemýšlení, povinné není. Prázdná struna, která zní, má 0.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>S klávesnicí</h4>
+        <p>Šipkami se pohybuješ po hmatníku, Enter nebo mezerník klepne na políčko, Delete strunu vyprázdní. Když jsou zapnuté klávesové zkratky, číslice umístí prst přímo na pražec aktuální struny.</p>
       </div>
     `,
     tr: `

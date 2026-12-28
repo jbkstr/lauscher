@@ -15,6 +15,7 @@ registerArticle({
     "da": "At høre jazzprogressioner",
     "no": "Å høre jazzprogresjoner",
     "pl": "Słyszenie progresji jazzowych",
+    "cs": "Jak slyšet jazzové postupy",
     "tr": "Caz akor yürüyüşlerini duymak",
     "uk": "Слухання джазових послідовностей",
     "ur": "جاز پروگریشنز سننا",
@@ -35,6 +36,7 @@ registerArticle({
     "da": "Fra ii–V–I til turnaround og tritonussubstitution",
     "no": "Fra ii–V–I til turnaround og tritonussubstitusjon",
     "pl": "Od ii–V–I do turnaroundów i substytucji trytonowej",
+    "cs": "Od ii–V–I k turnaroundu a tritónové substituci",
     "tr": "ii–V–I'dan turnaround'lara ve triton ikamesine",
     "uk": "Від ii–V–I до зворотів turnaround і тритонової заміни",
     "ur": "ii–V–I سے ٹرن اراؤنڈز اور ٹرائی ٹون متبادل تک",
@@ -55,6 +57,7 @@ registerArticle({
     "da": "Jazzharmonik",
     "no": "Jazzharmonikk",
     "pl": "Harmonia jazzowa",
+    "cs": "Jazzová harmonie",
     "tr": "Caz armonisi",
     "uk": "Джазова гармонія",
     "ur": "جاز ہارمنی",
@@ -263,6 +266,28 @@ registerArticle({
         <p>Zastąp G7 akordem D♭7 (♭II7). Ich prymy G i D♭ dzieli tryton. Oba dźwięki prowadzące z G7 — B i F — nadal brzmią w tym współbrzmieniu. W D♭7 dźwięk B zapisujemy jako C♭. Tercja i septyma zamieniają się rolami. Bas schodzi o dwa półtony z D przez D♭ do C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    cs: `
+      <div class="article-body">
+        <h2>Dvě cesty do C dur</h2>
+        <p class="article-lead">Poslouchej bas. Začíná na D, nebo na F? Oba postupy vedou přes G7 zpátky na tóniku Cmaj7. Tady slyšíš postupy rovnou. Ve cvičení zazní nejdřív pro orientaci tónika.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 stojí na druhém stupni. Postupu ii7–V7–Imaj7 se krátce říká ii–V–I. Tón F z Dm7 zůstává v G7 ležet a potom klesne o půltón na E. Ve druhé ukázce začíná bas na čtvrtém stupni.</p>
+        </div>
+        <h3>V moll</h3>
+        <p>Nad D teď slyšíš F, As a C. Zmenšená kvinta As udělá z Dm7 zmenšeně malý septakord (iiø7). Porovnej ho s Fm7 (iv7). G7 se tu rozvádí do prostého kvintakordu c moll.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Turnaround vede zpátky na začátek</h3>
+        <p>Poslechni si postup dvakrát za sebou. Otevřený konec na G7 táhne zase ke Cmaj7. Ve druhé ukázce stoupne tercie z Am7 z C na Cis. Z vi7 se tak stane mimotonální dominanta A7 (VI7), která se žene k Dm7.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Tritónová substituce</h3>
+        <p>Nahraď G7 akordem Des7 (♭II7). Základní tóny G a Des jsou od sebe vzdálené tritón. Oba vodicí tóny H a F z G7 ve zvuku zůstanou. V Des7 se H jmenuje Ces. Tercie a septima si vymění role. Bas jde dvěma půltónovými kroky z D přes Des na C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`,
     tr: `
       <div class="article-body">

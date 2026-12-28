@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
+    "cs": "Návod • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "da": "Sådan fungerer »Læs tabulatur«",
     "no": "Slik fungerer «Lese tabs»",
     "pl": "Jak działa „Czytanie tabulatury”",
+    "cs": "Jak funguje „Čtení tabulatur“",
     "tr": "“Tab okuma” nasıl işler?",
     "uk": "Як працює «Читання табулатури»",
     "ur": "«ٹیب پڑھنا» کیسے کام کرتا ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "da": "En tab viser dig hvor du skal tage greb. Her lærer du at navngiv streng og tone.",
     "no": "En tab viser deg hvor du skal ta grep. Her lærer du å navngi streng og tone.",
     "pl": "Tabulatura pokazuje, gdzie położyć palce. Tutaj uczysz się nazywać strunę i dźwięk.",
+    "cs": "Tabulatura ti ukáže, kam sáhnout. Tady se naučíš pojmenovat k tomu strunu a tón.",
     "tr": "Tab, parmaklarını nereye koyacağını gösterir. Burada teli ve notayı söylemeyi öğrenirsin.",
     "uk": "Табулатура показує, де притискати струни. Тут ти вчишся називати струну й ноту.",
     "ur": "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ یہاں آپ تار اور سُر کا نام بتانا سیکھتے ہیں۔",
@@ -278,6 +281,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Ćwiczenie bez dźwięku</h4>
         <p>Przyciskiem <strong>Dźwięk nuty: Wł./Wył.</strong> nad odpowiedziami wyłączysz dźwięk po odpowiedzi. <strong>Tylko słuchaj</strong> gra liczby po kolei i podaje rozwiązanie.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Jak probíhá kolo</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Podívej se na první číslo:</strong> Úloha se ptá vždy na první, výrazné číslo. Bledá čísla za ním přijdou na řadu potom.</li>
+        <li><strong>2. Odpověz:</strong> Na úrovni 1 klepneš na strunu, od úrovně 2 na tón na klaviatuře. Na oktávě nezáleží.</li>
+        <li><strong>3. Poslouchej:</strong> Po správné odpovědi tón zazní a řada se posune. Tlačítkem <strong>Poslechnout tón</strong> ho uslyšíš už předem.</li>
+        <li><strong>4. Chyba:</strong> Obrazovka ti ukáže, jak se k řešení dopočítat. Stejné místo se později objeví ještě jednou.</li>
+      </ul>
+
+      <h3>Čtyři úrovně</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Úroveň 1, linka a struna:</strong> Nahoře je vysoká struna e, dole hluboká struna E. Struna 1 je nejvyšší.</li>
+        <li data-tab-instrument="bass"><strong>Úroveň 1, linka a struna:</strong> Nahoře je vysoká struna G, dole hluboká struna E. Struna 1 je nejvyšší.</li>
+        <li><strong>Úroveň 2, tóny do 3. pražce:</strong> Počítej od prázdné struny nahoru, každý pražec je jeden půltón.</li>
+        <li><strong>Úroveň 3, první poloha s ♯ a ♭:</strong> Teď přibydou všechny tóny do 4. pražce.</li>
+        <li data-tab-instrument="guitar"><strong>Úroveň 4, pražce 5 až 12:</strong> 5. pražec zní jako nejbližší vyšší prázdná struna, na struně G už 4. pražec. Na 12. pražci začínají názvy znovu od názvu struny.</li>
+        <li data-tab-instrument="bass"><strong>Úroveň 4, pražce 5 až 12:</strong> 5. pražec zní jako nejbližší vyšší prázdná struna. Na 12. pražci začínají názvy znovu od názvu struny.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Cvičit bez zvuku</h4>
+        <p>Tlačítkem <strong>Zvuk not: zap./vyp.</strong> nad odpověďmi vypneš zvuk po odpovědi. <strong>Jen poslech</strong> přehraje čísla po sobě a řekne ti řešení.</p>
       </div>
     `,
     tr: `

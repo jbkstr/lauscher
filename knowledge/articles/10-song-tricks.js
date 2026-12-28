@@ -15,6 +15,7 @@ registerArticle({
     "da": "De bedste huskeregler for intervaller",
     "no": "De beste låt-huskereglene for intervaller",
     "pl": "Ściągawka melodii do interwałów",
+    "cs": "Nejlepší písničkové pomůcky pro intervaly",
     "tr": "Aralıklar için en iyi referans şarkılar",
     "uk": "Шпаргалка мелодій для інтервалів",
     "ur": "انٹرولز پہچاننے کے لیے مشہور دھنوں کے اشارے",
@@ -35,6 +36,7 @@ registerArticle({
     "da": "Fra gøgen og Dødens gab til Star Wars og The Simpsons",
     "no": "Fra gjøken og Haisommer til Star Wars og The Simpsons",
     "pl": "Znane początki utworów — skojarzenia w górę i w dół od pierwszej nuty",
+    "cs": "Od kukačky přes Hvězdné války až po Simpsonovy",
     "tr": "«Jaws»tan Star Wars'a, «Ali Baba'nın Çiftliği» ve The Simpsons'a",
     "uk": "Відомі початки пісень — висхідні й низхідні підказки з першого тону",
     "ur": "Jaws کے سسپنس سے لے کر Star Wars اور The Simpsons تک",
@@ -55,6 +57,7 @@ registerArticle({
     "da": "Praksisguide",
     "no": "Praksisguide",
     "pl": "Skojarzenia",
+    "cs": "Praktický průvodce",
     "tr": "Pratik yöntem",
     "uk": "Пам’ятки",
     "ur": "عملی رہنمائی",
@@ -737,6 +740,72 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ Odtwórz</button>
+          </div>
+        </div>
+      </div>
+    `,
+    cs: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Pomůcky pro trénink</span>
+        <h2>Poznávání intervalů podle začátků písní</h2>
+        <p class="article-lead">
+          Nejrychlejší cesta, jak interval hned poznat, je známá píseň v hlavě, která začíná právě tímto skokem. Tady je tahák na nejdůležitější intervaly směrem nahoru:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Malá sekunda (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong> <span>Čelisti</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Velká sekunda (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong> <span>Kočka leze dírou / Hodně štěstí, zdraví</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Malá tercie (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong> <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Velká tercie (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong> <span>Ovčáci, čtveráci / Oh When the Saints</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Čistá kvarta (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("P4") : "P4"})</strong> <span>Chodíme, chodíme / Svatební pochod (Wagner)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritón (TT)</strong> <span>Simpsonovi („The Simp-sons“)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Čistá kvinta (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("P5") : "P5"})</strong> <span>Hvězdné války / Twinkle, Twinkle, Little Star</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Velká sexta (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong> <span>U panského dvora / My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Poslechnout</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Čistá oktáva (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("P8") : "P8"})</strong> <span>Sil jsem proso / Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Poslechnout</button>
           </div>
         </div>
       </div>

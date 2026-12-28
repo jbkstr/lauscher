@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
+    "cs": "Návod • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "da": "Sådan fungerer »Akkorder i tab«",
     "no": "Slik fungerer «Akkorder i tab»",
     "pl": "Jak działają „Akordy w tabulaturze”",
+    "cs": "Jak fungují „Akordy v tabulatuře“",
     "tr": "“Tabda akorlar” nasıl işler?",
     "uk": "Як працюють «Акорди в табулатурі»",
     "ur": "«ٹیب میں کورڈز» کیسے کام کرتا ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "da": "En akkord står i tabulaturen som et talbillede. Her lærer du at genkende dette billede med ét blik i stedet for at læse hvert tal for sig.",
     "no": "En akkord står i taben som et tallbilde. Her lærer du å kjenne igjen dette bildet med ett blikk i stedet for å lese hvert tall for seg.",
     "pl": "W tabulaturze akord tworzy układ liczb. Tutaj nauczysz się rozpoznawać go od razu, bez czytania każdej liczby z osobna.",
+    "cs": "Akord vypadá v tabulatuře jako obrázek z čísel. Tady se naučíš tento obrázek poznat jedním pohledem, místo čtení čísla po čísle.",
     "tr": "Tabda bir akor, sayılardan oluşan bir şekildir. Burada her sayıyı tek tek okumak yerine bu şekli bir bakışta tanımayı öğrenirsin.",
     "uk": "У табулатурі акорд утворює малюнок із цифр. Тут ти вчишся впізнавати його з першого погляду, а не читати кожну цифру окремо.",
     "ur": "ٹیب میں کورڈ اعداد کی ایک شکل بناتا ہے۔ یہاں آپ ہر عدد الگ پڑھنے کے بجائے اس شکل کو ایک نظر میں پہچاننا سیکھتے ہیں۔",
@@ -323,6 +326,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>Jeden akord, wiele chwytów</h4>
         <p>Każdy akord można zagrać w kilku miejscach. Na poziomach 1–3 widzisz zawsze ten sam chwyt, a na poziomie 4 niektóre akordy pojawiają się w dwóch miejscach. Więcej znajdziesz na gryfie w sekcji „Narzędzia”.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Jak probíhá kolo</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Podívej se:</strong> Čísla nad sebou zahraješ společně, čísla vedle sebe po sobě. Na lince bez čísla struna nezní.</li>
+        <li><strong>2. Jestli chceš, poslechni si to:</strong> <strong>Poslechnout akord</strong> zahraje hmat. Uslyšíš tak i to, jestli zní durově, nebo mollově.</li>
+        <li><strong>3. Odpověz:</strong> Klepni na správný název. Potom se na obrazovce ukážou tóny hmatu.</li>
+        <li><strong>4. Chyba:</strong> Obrazovka ti řekne, podle čeho poznáš akord, který byl zvolen. Přes <strong>Tvoje volba</strong> a <strong>Hledá se</strong> porovnáš zvuk obou.</li>
+      </ul>
+
+      <h3>Čtyři úrovně</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1, otevřené hmaty:</strong> Osm hmatů s prázdnými strunami, nejdřív společně, potom tón po tónu.</li>
+        <li><strong>Úroveň 2, septakordy:</strong> Osm otevřených hmatů se septimou. Ta dodá zvuku napětí.</li>
+        <li><strong>Úroveň 3, rozloženě:</strong> Hmaty z úrovní 1 a 2 jako vybrnkávání. Slož si čísla v hlavě zase do hmatu.</li>
+        <li><strong>Úroveň 4, barré a power chordy:</strong> Tady můžeš tvar posouvat a název se posouvá s ním. Power chord má jen základní tón a kvintu, proto není ani dur, ani moll.</li>
+      </ul>
+
+      <h3>Čeho si můžeš všímat</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nejspodnější číslo:</strong> U všech hmatů v tomto cvičení je nejhlubší tón základním tónem.</li>
+        <li><strong>Stejná čísla, jiné struny:</strong> E dur a a moll mají skoro stejný číselný obrázek. U a moll leží o linku výš.</li>
+        <li><strong>Dur, nebo moll:</strong> Rozdíl je jediné číslo, posunuté o jeden pražec.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Jeden akord, mnoho hmatů</h4>
+        <p>Každý akord se dá zahrát na několika místech. Na úrovních 1 až 3 vidíš vždy stejný hmat, na úrovni 4 některé akordy na dvou místech. Další najdeš na hmatníku v části „Nástroje“.</p>
       </div>
     `,
     tr: `

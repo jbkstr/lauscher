@@ -1123,6 +1123,121 @@ registerRenderers("rhythm", {
     </article>
   `;
 },
+  cs: function renderRhythmReferenceHTML_CS() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Puls a druhy taktu</span> <span class="k-ratio-chip">Metrum</span>
+      </div>
+      <h4>Co drží skladbu uvnitř pohromadě</h4>
+      <p>
+        Skoro každá hudba má rovnoměrný tep, <strong>puls (beat)</strong>. Jak rychle bije, udává <strong>tempo v BPM</strong> (<em>beats per minute</em>, počet dob za minutu). <strong>Druh taktu</strong> spojuje tyto doby do opakujících se skupin – většinou je poznáš podle přízvučné <strong>jedničky</strong>.
+      </p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>4/4 takt (standard)</strong> <span>Čtyři čtvrťové doby v taktu (<strong>1</strong>–2–3–4). Domov skoro všech popových, rockových, hip-hopových a funkových písní.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>3/4 takt (valčíkový)</strong> <span>Tři čtvrťové doby v taktu (<strong>1</strong>–2–3). Rozmáchle krouživý (<em>Na krásném modrém Dunaji</em>, <em>Piano Man</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>6/8 takt (houpavý)</strong> <span>Šest osmin ve dvou rychlých skupinách po třech (<strong>1</strong>-2-3-<strong>4</strong>-5-6): ideální pro epické balady (<em>Nothing Else Matters</em>).</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>5/4 takt (liché metrum)</strong> <span>Kombinace 3 + 2 (nebo 2 + 3), známá z jazzové klasiky <em>Take Five</em> nebo z tématu <em>Mission: Impossible</em>.</span>
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 takt</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 valčík</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 houpavý takt</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 takt (3+2)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Délky not a dělení dob</span> <span class="k-ratio-chip">1 · 2 · 3 · 4</span>
+      </div>
+      <h4>Jak se dělí jediný tep</h4>
+      <p>
+        Zatímco hluboký basový buben drží stále tentýž základní puls, dají se doby mezi údery dělit čím dál jemněji (<strong>subdivision</strong>). <strong>Tečka</strong> za notou navíc prodlouží její hodnotu přesně o polovinu – tak vznikají typické motivy „dlouhá–krátká“.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Celé a půlové noty:</strong> Znějící plochy, které vydrží 4, respektive 2 doby.</li>
+        <li><strong>Čtvrťové noty:</strong> Přesně 1 tón na každou dobu (<em>1 – 2 – 3 – 4</em>).</li>
+        <li><strong>Osminové noty:</strong> 2 rovnoměrné údery na jednu dobu (<em>1 a – 2 a</em>).</li>
+        <li><strong>Trioly:</strong> 3 rovnoměrné údery za stejný čas (<em>tri-o-la – tri-o-la</em>).</li>
+        <li><strong>Šestnáctinové noty:</strong> 4 rychlé údery na jednu dobu (<em>1 e &amp; a</em>) – motor funku a rapových hi-hatů.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Čtvrťové (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Osminové (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Trioly (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Šestnáctinové (4×)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Rytmické kolo</span> <span class="k-ratio-chip">9 figur · 1 doba</span>
+      </div>
+      <h4>Zažij všechna dělení na stejném pulsu</h4>
+      <p>
+        Uprostřed běží stálý čtvrťový puls. Klepni venku na figuru a uslyšíš ji plynule nad týmž pulsem – nebo spusť <strong>automatickou prohlídku</strong> ve směru hodinových ručiček.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Groove a timing</span> <span class="k-ratio-chip">Onbeat vs. offbeat</span>
+      </div>
+      <h4>Proč může tentýž 4/4 takt mít úplně jiný groove</h4>
+      <p>
+        Jestli skladba strnule pochoduje, nebo hned zve k pokyvování hlavou, záleží na tom, kde leží akcenty:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Pochod vs. backbeat (2 a 4)</h5>
+          <p>Když malý buben zdůrazní <strong>1 a 3</strong>, vznikne těžký pochod. Jakmile se přesune na <strong>2 a 4</strong> (<em>backbeat</em>), je z toho moderní pop, rock a soul!</p>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Pochod (1 a 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 a 4)</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Synkopa a swing / shuffle</h5>
+          <p><strong>Synkopa</strong> přesouvá akcenty na nepřízvučné „a“ (offbeat). Ve <strong>swingu</strong> se osminy hrají nerovnoměrně, pružně (asi 2:1 místo 1:1).</p>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Groove se synkopami</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swingový pocit</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Polyrytmika a písňové opory</span> <span class="k-ratio-chip">3 proti 2</span>
+      </div>
+      <h4>Dvě časové vrstvy současně + známé písně jako příklady</h4>
+      <p>
+        V <strong>polyrytmice</strong> se současně překrývají dvě protikladné mřížky pulsu – nejčastěji <strong>3 proti 2</strong> (dřevěný blok počítá do 3, zatímco basový buben ve stejném taktu zahraje 2 rovnoměrné údery). Vzpomínáš si na fyziku zvuku? Přesně tentýž poměr <code>3:2</code> zní jako vzdálenost tónů jako čistá kvinta!
+      </p>
+      <div class="k-meta-box">
+        <strong>Jak si zapamatovat druhy taktu podle známých písní:</strong>
+        <ul class="k-physics-list" style="margin-top:0.25rem;">
+          <li><strong>4/4 takt:</strong> „We Will Rock You“ (Queen) • „Billie Jean“ (Michael Jackson)</li>
+          <li><strong>3/4 takt:</strong> „Piano Man“ (Billy Joel) • klasický vídeňský valčík</li>
+          <li><strong>6/8 takt:</strong> „Nothing Else Matters“ (Metallica) • „We Are the Champions“ (Queen)</li>
+          <li><strong>5/4 takt:</strong> „Take Five“ (Dave Brubeck) • „Mission: Impossible“</li>
+        </ul>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Poslechnout polyrytmus „3 proti 2“</button>
+      </div>
+    </article>
+  `;
+},
   tr: function renderRhythmReferenceHTML_TR() {
   return `
     <article class="knowledge-card">

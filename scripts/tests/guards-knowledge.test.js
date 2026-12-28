@@ -7,7 +7,7 @@
 //  • Hörknöpfe in Wissenstexten (data-notes, data-play-freqs …) enthalten gültige Töne/Frequenzen
 "use strict";
 
-const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"];
+const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"];
 
 module.exports = (t) => {
   const { assert, fs, path, ROOT, getLex } = t;
@@ -263,6 +263,11 @@ module.exports = (t) => {
     const problems = [];
     let checked = 0;
     const noteListAttrs = ["data-notes", "data-play-solo-note"];
+    // Feste Werte für den Code: Übersetzt fällt der Knopf still auf Dur bzw. den normalen Akkordsatz zurück.
+    const fixedValueAttrs = {
+      "data-key-mode": ["major", "minor"],
+      "data-chord-play-mode": ["block", "exact", "arp-up", "arp-down", "build"]
+    };
     const numberListAttrs = ["data-play-freqs", "data-wave-ratio", "data-wave-semi", "data-play-int-asc", "data-play-int-desc", "data-play-chord-offsets"];
     const intervalKeys = new Set(Object.keys(getLex("HARMONIC_DATA").intervals));
     // data-play-custom="name": jeder Name braucht einen Zweig in playKnowledgeHarmonicCustomDemo / playKnowledgeCultureCustomDemo
@@ -295,6 +300,12 @@ module.exports = (t) => {
       for (const m of text.matchAll(/data-play-interval-(?:harm|mel)="([^"$]*)"/g)) {
         checked++;
         if (!intervalKeys.has(m[1])) problems.push(`${rel}: Intervall „${m[1]}“ fehlt in HARMONIC_DATA.intervals`);
+      }
+      for (const [attr, allowed] of Object.entries(fixedValueAttrs)) {
+        for (const m of text.matchAll(new RegExp(`${attr}="([^"$]*)"`, "g"))) {
+          checked++;
+          if (!allowed.includes(m[1])) problems.push(`${rel}: ${attr}="${m[1]}" – erlaubt sind ${allowed.join(", ")}`);
+        }
       }
       for (const m of text.matchAll(/data-play-custom="([^"$]*)"/g)) {
         checked++;

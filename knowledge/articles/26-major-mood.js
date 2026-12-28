@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor kan dur høres trist ud?",
     "no": "Hvorfor kan dur høres trist ut?",
     "pl": "Dlaczego dur czasem brzmi smutno?",
+    "cs": "Proč dur někdy zní smutně?",
     "tr": "Majör bazen neden hüzünlü gelir?",
     "uk": "Чому мажор іноді звучить сумно?",
     "ur": "میجر کبھی کبھی اداس کیوں لگتا ہے؟",
@@ -35,6 +36,7 @@ registerArticle({
     "da": "Fire akkorder, tre versioner. Hvad gør tempo og melodi med stemningen?",
     "no": "Fire akkorder, tre versjoner. Hva gjør tempo og melodi med stemningen?",
     "pl": "Cztery akordy, trzy wersje. Jak tempo i melodia wpływają na nastrój?",
+    "cs": "Čtyři akordy, tři verze. Co udělá s náladou tempo a melodie?",
     "tr": "Dört akor, üç yorum. Tempo ve melodi müziğin havasını nasıl değiştirir?",
     "uk": "Чотири акорди, три версії. Як темп і мелодія змінюють настрій?",
     "ur": "چار کورڈ، تین انداز۔ رفتار اور دھن سے موسیقی کا تاثر کیسے بدلتا ہے؟",
@@ -55,6 +57,7 @@ registerArticle({
     "da": "Dur og følelser",
     "no": "Dur og følelser",
     "pl": "Dur i emocje",
+    "cs": "Dur a emoce",
     "tr": "Majör ve duygular",
     "uk": "Мажор і почуття",
     "ur": "میجر اور احساس",
@@ -379,6 +382,41 @@ registerArticle({
         <h3>Z powrotem na peronie</h3>
         <p>Włącz jeszcze raz wersję C i wyobraź sobie, że ktoś, na kogo czekasz, wreszcie wysiada z pociągu. Potem posłuchaj tej samej wersji i wyobraź sobie odjeżdżający pociąg. Czy zmienia się twoje wrażenie? Na to, co czujesz, wpływa też historia, którą sobie wyobrażasz.</p>
         <p><strong>Gdy następnym razem usłyszysz piosenkę,</strong> najpierw opisz jej nastrój. Potem wsłuchaj się w tempo i zaśpiewaj melodię. Dopiero wtedy sprawdź, czy ostatni akord jest durowy, czy molowy. To pomoże ci rozróżnić te dwie rzeczy, nawet gdy pożegnanie brzmi w tonacji durowej.</p>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Poslechový pokus</span>
+        <h2>Shledání, nebo loučení?</h2>
+        <p class="article-lead">Dva lidé si na nástupišti mávají. Vlak právě přijíždí, nebo odjíždí? Poslechni si obě verze. Která se ti hodí ke které scéně?</p>
+
+        <div class="article-highlight-box">
+          <h3>Co se podruhé změní?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Svižně</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Pomalu</button>
+          </div>
+        </div>
+
+        <p>V obou verzích slyšíš <strong>C dur, F dur, G dur a zase C dur</strong>. Dokonce i nejvyšší tóny stoupají přesně stejně. V B ale trvá dvaapůlkrát déle, než přijde další akord. Zpívej s nejvyšším tónem. Cítíš u třetího akordu, jak dlouho čekáš na poslední tón?</p>
+
+        <h3>Co ti prozradí slovo „dur“?</h3>
+        <p>Když zahraješ C, E a G společně, uslyšíš kvintakord C dur. E leží velkou tercii nad C. Podle toho tu poznáš dur. Jestli na tebe hudba působí vesele, klidně, nebo teskně, závisí také na tom, <strong>jak se tóny pohybují</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Teď sleduj nejvyšší tón</h3>
+          <p>Porovnej B a C. Obě verze jsou stejně pomalé. Broukej si nejdřív jednu linku, potom druhou.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Nahoru</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Dolů</button>
+          </div>
+        </div>
+
+        <p>V B stoupá vrchní hlas krok za krokem k základnímu tónu <strong>(G – A – H – C)</strong>. V C klesá <strong>(C – A – G – E)</strong>. Všechny ostatní hlasy zůstávají stejné. Klesající linka může znít jako povzdech. Možná v ní uslyšíš i úlevu.</p>
+        <p>Vyzkoušej to svým hlasem. Řekni dvakrát „Tak ahoj“, jednou rychle a se stoupajícím hlasem, potom pomalu a s klesajícím hlasem. Podruhé v tom možná zazní už trochu loučení. Takové známé pohyby můžeme slyšet i v melodii.</p>
+        <h3>Zpátky na nástupiště</h3>
+        <p>Přehraj si C ještě jednou a představ si, že někdo konečně vystupuje z vlaku. Potom si tutéž verzi poslechni k obrazu odjíždějícího vlaku. Mění se tvůj dojem? I příběh, který máš v hlavě, ovlivňuje to, co cítíš.</p>
+        <p><strong>U další písně</strong> nejdřív popiš náladu. Potom poslouchej tempo a zpívej s melodií. Teprve pak ověř, jestli je závěrečný akord dur, nebo moll. Obojí tak dokážeš rozlišit, i když loučení zní v dur.</p>
       </div>
     `,
     tr: `

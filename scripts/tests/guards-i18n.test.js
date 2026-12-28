@@ -8,7 +8,7 @@
 // Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
 "use strict";
 
-const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"];
+const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
 const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
@@ -253,7 +253,7 @@ module.exports = (t) => {
 
   t.suite("guards-i18n");
 
-  t.test("Zahlformen {n|…}: drei Formen für pl und uk, vier für ar, Variable im Schlüssel, Zahl geht nicht verloren", { tier: "fast", isolate: false }, () => {
+  t.test("Zahlformen {n|…}: drei Formen für pl, uk und cs, vier für ar, Variable im Schlüssel, Zahl geht nicht verloren", { tier: "fast", isolate: false }, () => {
     const problems = [];
     let found = 0;
     for (const { rel, kind, data } of loadI18nSources()) {
@@ -261,8 +261,8 @@ module.exports = (t) => {
         for (const [, name, forms] of text.matchAll(/\{([a-zA-Z0-9_]+)\|([^{}]*)\}/g)) {
           found++;
           const list = forms.split("|");
-          const lang = (at.match(/\.(pl|uk|ar)$/) || [])[1];
-          if (kind !== "phrases" || !lang) { problems.push(`${rel} ${at}: Zahlform nur in phrases-*.js für pl, uk und ar`); continue; }
+          const lang = (at.match(/\.(pl|uk|cs|ar)$/) || [])[1];
+          if (kind !== "phrases" || !lang) { problems.push(`${rel} ${at}: Zahlform nur in phrases-*.js für pl, uk, cs und ar`); continue; }
           if (list.some(f => !f.trim()) || list.length !== (lang === "ar" ? 4 : 3)) problems.push(`${rel} ${at}: ${lang === "ar" ? "vier" : "drei"} Formen nötig`);
           // Arabisch trägt die Zahl als # in den Formen, sonst steht {n} davor
           const numberShown = lang === "ar" ? list.slice(2).every(f => f.includes("#")) : text.includes(`{${name}}`);
@@ -275,13 +275,14 @@ module.exports = (t) => {
     assert.deepEqual(problems, []);
   });
 
-  t.test("Halbtöne und Bünde haben auf Polnisch und Ukrainisch die richtige Zahlform", { tier: "fast" }, ctx => {
+  t.test("Halbtöne und Bünde haben auf Polnisch, Ukrainisch und Tschechisch die richtige Zahlform", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     const words = {
       pl: { semi: { one: "półton", few: "półtony", many: "półtonów" }, fret: { one: "próg", few: "progi", many: "progów" } },
-      uk: { semi: { one: "півтон", few: "півтони", many: "півтонів" }, fret: { one: "лад", few: "лади", many: "ладів" } }
+      uk: { semi: { one: "півтон", few: "півтони", many: "півтонів" }, fret: { one: "лад", few: "лади", many: "ладів" } },
+      cs: { semi: { one: "půltón", few: "půltóny", other: "půltónů" }, fret: { one: "pražec", few: "pražce", other: "pražců" } }
     };
-    for (const lang of ["pl", "uk"]) {
+    for (const lang of ["pl", "uk", "cs"]) {
       state.settings.language = lang;
       const rules = new Intl.PluralRules(lang);
       for (let n = 1; n <= 125; n++) {
@@ -419,6 +420,24 @@ module.exports = (t) => {
     }
     assert.ok(compared > 20000, `zu wenige Einträge verglichen (${compared})`);
     assert.deepStrictEqual(issues, [], "Sprachpakete weichen ab (python3 scripts/build-i18n.py vergessen?):\n  " + issues.slice(0, 20).join("\n  "));
+  });
+
+  // „7“ und „6“ rutschen in JS-Objekten nach vorn: Nach Schlüsseln sortiert übersetzt, verschieben sich alle Namen.
+  t.test("Akkordnamen: Die Tonformel in Klammern ist in jeder Sprache dieselbe", { tier: "fast", isolate: false }, () => {
+    const chords = loadI18nSources().filter(e => e.kind === "tables").map(e => e.data.chords).find(Boolean);
+    const formula = (entry) => (/[(（](1–[^()（）]*)[)）]/.exec(entry.label.replace(/[\u2066-\u2069\u200e\u200f]/g, "")) || [])[1];
+    const issues = [];
+    let checked = 0;
+    for (const [key, byLang] of Object.entries(chords)) {
+      const expected = formula(byLang.en);
+      assert.ok(expected, `${key}: englischer Name ohne Tonformel`);
+      for (const [lang, entry] of Object.entries(byLang)) {
+        checked++;
+        if (formula(entry) !== expected) issues.push(`chords.${key} [${lang}] „${entry.label}“ statt (${expected})`);
+      }
+    }
+    assert.ok(checked >= 17 * 17, `zu wenige Akkordnamen geprüft (${checked})`);
+    assert.deepStrictEqual(issues, [], "Akkordname passt nicht zum Akkord:\n  " + issues.join("\n  "));
   });
 
   // Urdu und Arabisch laufen von rechts nach links: „weiter“ zeigt nach links (… ←), „zurück“ nach rechts (→ …).

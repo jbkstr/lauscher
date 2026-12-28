@@ -427,8 +427,8 @@ function renderKeysReferenceHTML_FI(circleFilter = "all") {
           <p><strong>Sävellajin omat kolmisoinnut:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="duuri">▶ Kadenssi: ${k.majorName}</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="molli">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadenssi: ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -2768,18 +2768,18 @@ const KNOWLEDGE_ARTICLES_FI = [{"id":"art-why-ear-training","icon":"<svg width=\
         <h2>Yksi sointu, kaksi hajotusta</h2>
         <p class="article-lead">Hajotus (engl. voicing) kertoo, miten soinnun sävelet jakautuvat eri äänille. Kuuntele C7 kahdesti. Pohjasävel C pysyy bassossa. Mikä sävel siirtyy ylemmäs?</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ C7, ahdas asettelu</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ C7, hajallinen asettelu</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7, ahdas asettelu</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7, hajallinen asettelu</button>
           <p>Terssi E hyppää oktaavin ylemmäs. Pieni septimi on nyt terssin alapuolella. Suomessa tämän sävelen nimi on B, kansainvälisesti B♭.</p>
         </div>
         <h3>Mitä voit jättää pois</h3>
         <p>Kummastakin esimerkistä puuttuu kvintti G. C:n päällä jo suuri terssi ja pieni septimi tekevät soinnusta C7:n. Kun nostat septimiä puolisävelaskelen, saat Cmaj7:n. Lisää suuri nooni D, niin syntyy Cmaj9.</p>
-        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ Cmaj9 ilman kvinttiä</button>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 ilman kvinttiä</button>
         <h3>Kun puolisävelaskel ratkaisee</h3>
         <p>Seuraavissa kahdessa soinnussa on sama pohjasävel, sama pieni terssi ja sama pieni septimi. Etsi muiden sävelten joukosta kvintti G. Toisessa esimerkissä se laskee puolisävelaskelen.</p>
         <div class="article-highlight-box">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ Cm7</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="täsmällinen">▶ Cm7♭5</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
           <p>Juuri tästä vähennetystä kvintistä puolivähennetyn soinnun tunnistaa.</p>
         </div>
         <p>Sointuja maj9, 7♭9 ja 7♯9 voit harjoitella lisää harjoituksen ”Soinnut (yhtä aikaa)” tasolla 4.</p>

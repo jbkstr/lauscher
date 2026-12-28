@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Finnish for the interface, ear training, theory articles and Android widgets, with H/B note names, Finnish key names (C-duuri, a-molli), interval symbols such as p3 and s3, and mnemonics written for Finnish.
 - Brazilian Portuguese for the interface, ear training, theory articles and Android widgets, with Brazilian music terms, note names (Dó, Ré, Mi), interval symbols such as 3m, 3M and 5J, function symbols Tr and Ta, song examples from Brazil and mnemonics written for Portuguese.
 - Japanese (`ja`, 日本語) for the interface, ear training, theory articles and Android widgets. Solfège uses movable do in katakana with ラ as the minor tonic, keys are named as in Japanese schools (ハ長調, 嬰ヘ短調), rhythms are counted タン and タタ, and mnemonics are the ones used in Japan. A rounded Japanese typeface (Lauscher Sans JP, based on Zen Maru Gothic) loads only when Japanese text is shown.
+- Czech for the interface, ear training, theory articles and Android widgets, with H/B note names, Czech key names (C dur, a moll), interval symbols such as v3, m3 and č5, Czech songs for recognizing intervals, and mnemonics written for Czech.
 
 **Improved**
 - Revised Danish ear training and theory texts, including cadence recognition, rhythmic grouping, intonation, singing, tablature and studio exercises. Corrected Norwegian wording and added Danish glossary checks.
@@ -16,6 +17,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - Improved touch targets in compact exercise layouts and volume settings. Drone interval volume controls open in a dedicated popover; long transposition labels wrap as complete buttons, and rhythm-entry titles avoid automatic hyphenation.
+- Dutch: chord names now match the chords. Sixteen of the seventeen names were shifted by one, so a minor triad was labeled “Majeurdrieklank”.
+- Finnish, Portuguese and Greek: the minor buttons in the key atlas now play the minor cadence instead of the major one.
+- Finnish and Greek: the examples in “Hearing jazz voicings” now play the exact voicing described in the text.
 - Android: returning to the app after a while no longer leaves an empty gray screen until you touch it. The app now redraws itself, and the background behind it uses Lauscher’s own light or dark color instead of gray.
 
 ## 0.65.0-beta (Build 84) – 2026-12-27
