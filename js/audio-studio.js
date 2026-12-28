@@ -1316,3 +1316,19 @@ Object.assign(AudioEngine.prototype, {
     }, Math.round((dur + 0.06) * 1000));
   }
 });
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("studio-mix", {
+    order: 105,
+    stop: () => {
+      if (typeof audioEngine !== "undefined" && audioEngine?.activeStudioMixSession) {
+        audioEngine.stopStudioMixSession(audioEngine.activeStudioMixSession);
+      }
+    },
+    isActive: () => Boolean(
+      typeof audioEngine !== "undefined" &&
+      audioEngine?.activeStudioMixSession &&
+      !audioEngine.activeStudioMixSession.stopped
+    )
+  });
+}

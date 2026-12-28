@@ -2453,13 +2453,11 @@ function bindTunerControls() {
     if (_tuner.running) stopTunerSession();
     else startTunerSession();
   });
-  document.addEventListener("click", (e) => {
-    if (!_tuner.openDropdown) return;
-    if (e.target?.closest?.("[data-tuner-dropdown]")) return;
-    closeTunerDropdowns();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && _tuner.openDropdown) closeTunerDropdowns();
+  bindOutsideDismiss({
+    isOpen: () => Boolean(_tuner.openDropdown),
+    isInside: (e) => Boolean(e.target?.closest?.("[data-tuner-dropdown]")),
+    onDismiss: () => closeTunerDropdowns(),
+    closeOnEscape: true
   });
   document.querySelectorAll("[data-tuner-view]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2565,5 +2563,13 @@ function bindTunerControls() {
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && (_tuner.running || _tuner.starting)) stopTunerSession();
+  });
+}
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("tuner", {
+    order: 140,
+    stop: () => stopTunerSession(),
+    isActive: () => Boolean(typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting))
   });
 }

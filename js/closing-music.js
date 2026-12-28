@@ -174,3 +174,11 @@ function skipClosingMusic({ guard = true } = {}) {
   if (guard && closingMusicSession && Date.now() - closingMusicSession.startedAt < CLOSING_MUSIC_SKIP_GUARD_MS) return;
   stopClosingMusic()?.();
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("closing-music", {
+    order: 30,
+    stop: () => { stopClosingMusic()?.(); },
+    isActive: () => isClosingMusicActive()
+  });
+}

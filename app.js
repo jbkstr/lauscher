@@ -30,26 +30,14 @@ const _pwaUpdateState = {
 };
 
 function canApplyPwaUpdateNow() {
-  if (isHearingComparisonActive()) return false;
-  if (typeof isMusicalEncorePlaying === "function" && isMusicalEncorePlaying()) return false;
-  if (typeof isClosingMusicActive === "function" && isClosingMusicActive()) return false;
-  if (typeof isListeningPauseActive === "function" && isListeningPauseActive()) return false;
-  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return false;
-  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) return false;
+  if (typeof hasActiveRegisteredSession === "function" && hasActiveRegisteredSession({ forPwaUpdate: true })) {
+    return false;
+  }
   if (typeof _openMixMenuId !== "undefined" && _openMixMenuId) return false;
   if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey) return false;
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
-    if (state.listenOnly?.active) return false;
-    if (state.isPlaying || state.currentExercise?.pulseSession || state.metronome?.running) return false;
-  }
-  if (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting)) return false;
-  if (typeof audioEngine !== "undefined" && typeof audioEngine?.isDroneGeneratorRunning === "function" && audioEngine.isDroneGeneratorRunning()) {
-    return false;
-  }
-  if (typeof audioEngine !== "undefined" && audioEngine?.activeStudioMixSession && !audioEngine.activeStudioMixSession.stopped) {
-    return false;
   }
   if (typeof document !== "undefined") {
     const onboarding = document.getElementById("welcomeOnboarding");
@@ -324,23 +312,11 @@ function handleAudioSessionInterrupted(ctxState) {
   if (ctxState === "interrupted") {
     if (typeof stopAllAudioSessionsForBackground === "function") {
       stopAllAudioSessionsForBackground({ reason: "interrupted" });
-    } else {
-      interruptHearingComparison();
-      if (typeof stopMusicalEncore === "function") stopMusicalEncore();
-      stopClosingMusic()?.();
-      interruptListeningPause();
-      cancelExerciseHaptics();
-      stopPlayback();
-      if (typeof stopMetronome === "function") stopMetronome();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
-      if (typeof stopTunerSession === "function") stopTunerSession();
-      if (typeof stopDroneSession === "function") stopDroneSession();
-      if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
-      if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
+    } else if (typeof stopRegisteredAudioSessions === "function") {
+      stopRegisteredAudioSessions({ reason: "interrupted" });
     }
   } else {
-    interruptHearingComparison();
+    if (typeof interruptHearingComparison === "function") interruptHearingComparison();
     if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   }
   if (document.visibilityState === "visible") armAudioUnlockListeners();

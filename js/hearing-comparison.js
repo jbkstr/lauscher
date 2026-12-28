@@ -1275,3 +1275,11 @@ function initHearingComparison() {
     interruptHearingComparison();
   });
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("hearing-comparison", {
+    order: 10,
+    stop: () => interruptHearingComparison(),
+    isActive: () => isHearingComparisonActive()
+  });
+}

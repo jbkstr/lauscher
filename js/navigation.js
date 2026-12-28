@@ -1433,6 +1433,38 @@ function closeTransientPopoversFromKeyboard() {
   if (focusBelongs) btn.focus?.({ preventScroll: true });
 }
 
+/**
+ * Gemeinsamer Helfer für Outside-Click- und optionalen Escape-Dismiss bei Popovern & Dropdown-Menüs.
+ * Gibt eine Aufräum-Funktion zurück; idempotentes Einmal-Binden bleibt beim aufrufenden Modul.
+ */
+function bindOutsideDismiss({ isOpen, isInside, onDismiss, onEscape = null, closeOnEscape = false } = {}) {
+  if (typeof document === "undefined" || typeof document.addEventListener !== "function") {
+    return () => {};
+  }
+  if (typeof isOpen !== "function" || typeof onDismiss !== "function") {
+    throw new Error("bindOutsideDismiss: isOpen und onDismiss müssen Funktionen sein.");
+  }
+  const onClick = (ev) => {
+    if (!isOpen()) return;
+    if (typeof isInside === "function" && isInside(ev)) return;
+    onDismiss(ev);
+  };
+  document.addEventListener("click", onClick);
+  let onKeydown = null;
+  if (closeOnEscape || typeof onEscape === "function") {
+    onKeydown = (ev) => {
+      if (ev.key !== "Escape" || !isOpen()) return;
+      if (typeof onEscape === "function") onEscape(ev);
+      else onDismiss(ev);
+    };
+    document.addEventListener("keydown", onKeydown);
+  }
+  return () => {
+    document.removeEventListener("click", onClick);
+    if (onKeydown) document.removeEventListener("keydown", onKeydown);
+  };
+}
+
 // Echte Bereichs-Reiter (role="tablist" mit role="tab", z. B. Wissen, Griffbrett, Klaviatur, Mixer): nur der gewählte
 // Reiter liegt in der Tab-Reihenfolge; ←/→ (in RTL gespiegelt), Pos1 & Ende wechseln und aktivieren den Reiter.
 // Filter- und Segment-Leisten sind dagegen role="group" mit aria-pressed.
@@ -1938,34 +1970,8 @@ function initCapacitorNativeBridge() {
  * Hintergrund ohnehin; ohne Stopp blieben Metronom & Co. als „läuft“ markiert, aber stumm.
  */
 function stopAllAudioSessionsForBackground(options = {}) {
-  const isInterrupted = options?.reason === "interrupted";
-  interruptHearingComparison();
-  if (typeof stopMusicalEncore === "function") stopMusicalEncore();
-  stopClosingMusic()?.();
-  interruptListeningPause();
-  cancelExerciseHaptics();
-  if (typeof stopStudioCompGrMeterLoop === "function") stopStudioCompGrMeterLoop();
-  stopPlayback();
-  if (typeof stopMetronome === "function") stopMetronome();
-  if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-  if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
-  if (typeof stopTunerSession === "function") stopTunerSession();
-  if (typeof stopDroneSession === "function") stopDroneSession();
-  if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
-  if (typeof cancelMidiPlayTimers === "function") cancelMidiPlayTimers();
-  if (!isInterrupted && typeof onMidiAppBackground === "function") onMidiAppBackground();
-  if (typeof stopFreeplaySession === "function") stopFreeplaySession();
-  if (typeof stopFretboardSession === "function") stopFretboardSession();
-  if (typeof stopPianoGuideSession === "function") stopPianoGuideSession();
-  // Nur-Hören-Modus stellt sonst per Timer weiter Aufgaben, Nashville/Kapodaster und Tutorial-Vorspiel laufen weiter
-  if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
-  if (typeof stopNashvillePlayback === "function") stopNashvillePlayback();
-  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning() &&
-      typeof stopExerciseTutorial === "function") {
-    stopExerciseTutorial();
-  }
-  if (typeof pauseWelcomeOnboardingForBackground === "function") {
-    pauseWelcomeOnboardingForBackground();
+  if (typeof stopRegisteredAudioSessions === "function") {
+    stopRegisteredAudioSessions(options);
   }
 }
 

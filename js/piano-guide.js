@@ -899,3 +899,10 @@ function initPianoGuideEventListeners() {
     }
   });
 }
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("piano-guide", {
+    order: 210,
+    stop: () => stopPianoGuideSession(),
+    blocksPwaUpdate: false
+  });
+}

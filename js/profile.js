@@ -780,17 +780,16 @@ function closeProfileMixMenu() {
 function bindProfileMixMenuCloser() {
   if (_mixMenuCloserBound) return;
   _mixMenuCloserBound = true;
-  document.addEventListener("click", (ev) => {
-    if (!_openMixMenuId) return;
-    if (ev.target?.closest?.(".account-mix-menu, [data-mix-menu], [data-saved-ex-menu]")) return;
-    closeProfileMixMenu();
-  });
-  document.addEventListener("keydown", (ev) => {
-    if (ev.key !== "Escape" || !_openMixMenuId) return;
-    const btnId = _openMixMenuId;
-    closeProfileMixMenu();
-    const esc = CSS.escape(btnId);
-    document.querySelector(`[data-mix-menu="${esc}"], [data-saved-ex-menu="${esc}"]`)?.focus();
+  bindOutsideDismiss({
+    isOpen: () => Boolean(_openMixMenuId),
+    isInside: (ev) => Boolean(ev.target?.closest?.(".account-mix-menu, [data-mix-menu], [data-saved-ex-menu]")),
+    onDismiss: () => closeProfileMixMenu(),
+    onEscape: () => {
+      const btnId = _openMixMenuId;
+      closeProfileMixMenu();
+      const esc = CSS.escape(btnId);
+      document.querySelector(`[data-mix-menu="${esc}"], [data-saved-ex-menu="${esc}"]`)?.focus();
+    }
   });
 }
 

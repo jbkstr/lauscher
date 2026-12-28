@@ -1392,3 +1392,10 @@ function stopFreeplaySession() {
   stopPlayback();
 }
 
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("freeplay", {
+    order: 190,
+    stop: () => stopFreeplaySession(),
+    blocksPwaUpdate: false
+  });
+}

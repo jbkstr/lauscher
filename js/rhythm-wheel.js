@@ -860,3 +860,11 @@ function mountRhythmWheel(rootContainer) {
   renderRhythmWheelInfoStrip();
   updateRhythmWheelControlsUI();
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("rhythm-wheel", {
+    order: 120,
+    stop: () => stopRhythmWheel(),
+    isActive: () => Boolean(_rwState.running)
+  });
+}

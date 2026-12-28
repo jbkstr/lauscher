@@ -449,3 +449,11 @@ function initListeningPause() {
     });
   });
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("listening-pause", {
+    order: 40,
+    stop: () => interruptListeningPause(),
+    isActive: () => isListeningPauseActive()
+  });
+}

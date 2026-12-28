@@ -400,3 +400,14 @@ function initDroneEventListeners() {
     if (isDroneRunning()) audioEngine.setDroneGeneratorVolume(ds.volume);
   });
 }
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("drone", {
+    order: 150,
+    stop: () => stopDroneSession(),
+    isActive: () => Boolean(
+      typeof audioEngine !== "undefined" &&
+      typeof audioEngine?.isDroneGeneratorRunning === "function" &&
+      audioEngine.isDroneGeneratorRunning()
+    )
+  });
+}

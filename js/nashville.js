@@ -582,3 +582,10 @@ function bindNashvilleViewEvents(container) {
     }
   });
 }
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("nashville", {
+    order: 230,
+    stop: () => stopNashvillePlayback(),
+    blocksPwaUpdate: false
+  });
+}
