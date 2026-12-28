@@ -10,15 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 28.12.2026 | Claude 1 | Brasilianisches Portugiesisch für App, Wissen und Android-Widgets mit Dó/Ré/Mi, Kürzeln 3m/3M/5J, Funktionssymbolen Tr/Ta, brasilianischen Liedbeispielen und eigenen Merksprüchen. Alle Ansichten und Übungen auf Portugiesisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | folgt |
+| 28.12.2026 | Claude 1 | Brasilianisches Portugiesisch für App, Wissen und Android-Widgets mit Dó/Ré/Mi, Kürzeln 3m/3M/5J, Funktionssymbolen Tr/Ta, brasilianischen Liedbeispielen und eigenen Merksprüchen. Alle Ansichten und Übungen auf Portugiesisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [156](https://github.com/jbkstr/lauscher/pull/156) |
 | 27.12.2026 | Claude 2 | Android: Die App zeichnet sich nach der Rückkehr selbst neu statt grau zu bleiben, Fensterhintergrund in App-Farbe. Gerätetest steht aus. | [154](https://github.com/jbkstr/lauscher/pull/154) |
 | 27.12.2026 | Claude 1 | Finnisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Kürzeln p3/s3 und eigenen Merksprüchen. Alle Ansichten und Übungen auf Finnisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [153](https://github.com/jbkstr/lauscher/pull/153) |
 | 27.12.2026 | Codex | Dänisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Hörbeispielen und Merksprüchen. Dänisches Fachlektorat und Gerätetests stehen aus. | [152](https://github.com/jbkstr/lauscher/pull/152) |
 | 27.12.2026 | Claude 1 | Datenschutzerklärung ohne den Hinweis zur alten APK 0.59.0-beta (Build 78), DE und EN | [151](https://github.com/jbkstr/lauscher/pull/151) |
 
 ## Gerade in Arbeit
-
-- Claude 1 · `claude/project-thread-8mswp2` · Brasilianisches Portugiesisch: fertig übersetzt und geprüft, wartet auf Ja zum Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
