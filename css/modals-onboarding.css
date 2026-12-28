@@ -729,6 +729,7 @@
 .inst-family-mini-icon.tone-lilac { background: var(--lilac-soft); color: var(--lilac-strong); }
 
 .inst-family-name {
+  min-width: 0;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--raccoon-dark);

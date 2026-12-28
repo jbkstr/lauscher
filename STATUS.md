@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 28.12.2026, Claude 2 · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 28.12.2026, Claude 2 · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Claude 2 | Release 0.66.0-beta (Build 85) mit sieben neuen Sprachen. Vor dem Release überlaufende Beschriftungen auf Niederländisch, Arabisch und Japanisch behoben. 990 Logiktests, Audio-Audit, alle Übungen und das Textlayout in 21 Sprachen geprüft. | [163](https://github.com/jbkstr/lauscher/pull/163) |
 | 28.12.2026 | Claude 2 | Ungarisch für App, Wissen und Android-Widgets nach der Kodály-Didaktik: Silben mit lá als Moll-Grundton, Rhythmussilben tá und ti-ti, Tonnamen Cisz/Esz/H, Kürzel T5/N3/k3, eigene Merksprüche und Artikel a/az nach dem eingesetzten Wort. Alle Ansichten und Übungen auf Ungarisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [162](https://github.com/jbkstr/lauscher/pull/162) |
 | 28.12.2026 | Claude 2 | Koreanisch für App, Wissen und Android-Widgets mit eigener Schrift (Lauscher Sans KR), Silben mit 라 als Moll-Grundton, 다장조 statt Buchstaben bei Tonarten und Partikeln (은/는, 이/가), die sich nach dem eingesetzten Wort richten. Alle Ansichten und Übungen auf Koreanisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [161](https://github.com/jbkstr/lauscher/pull/161) |
 | 28.12.2026 | Codex | Umbruch- und Tippflächenwarnungen aus PR 155 behoben, weitere Tippflächen beim Transponieren vergrößert. Kompakte Übungen und Texte mit 19 Sprachen geprüft, 980 Logiktests bestanden. | [160](https://github.com/jbkstr/lauscher/pull/160) |
 | 28.12.2026 | Claude 2 | Tschechisch für App, Wissen und Android-Widgets mit H/B, „C dur/a moll“, Kürzeln v3/m3/č5, tschechischen Liedbeispielen und eigenen Merksprüchen. Wissenstexte und längere App-Texte ein zweites Mal gelesen, alle Ansichten und Übungen auf Tschechisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [158](https://github.com/jbkstr/lauscher/pull/158) |
-| 28.12.2026 | Claude 2 | Niederländisch: 16 verschobene Akkordnamen berichtigt. Finnisch, Portugiesisch und Griechisch: Moll-Knöpfe im Tonarten-Atlas spielen Moll, Jazz-Beispiele auf Finnisch und Griechisch in der beschriebenen Lage. Zwei Tests melden solche Fehler künftig. | [159](https://github.com/jbkstr/lauscher/pull/159) |
 
 ## Gerade in Arbeit
 
@@ -24,7 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
-- [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen. Für Koreanisch und Ungarisch vorher Sync.
+- [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.

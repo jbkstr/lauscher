@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.66.0-beta (Build 85) – 2026-12-28
 
 **Added**
 - Danish for the interface, ear training, theory articles and Android widgets, with H/B note names, Danish key names and movable-do solfège.
@@ -20,6 +20,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Fixed**
 - Improved touch targets in compact exercise layouts and volume settings. Drone interval volume controls open in a dedicated popover; long transposition labels wrap as complete buttons, and rhythm-entry titles avoid automatic hyphenation.
 - Dutch: chord names now match the chords. Sixteen of the seventeen names were shifted by one, so a minor triad was labeled “Majeurdrieklank”.
+- Japanese: long instrument names in the range charts under “Knowledge” no longer run into the bars. Arabic: the answers in “Compression & Dynamics”, level 4, now fit their buttons.
+- Dutch: the question in “Identify the key” no longer touches the Demo button on narrow phones.
 - Finnish, Portuguese and Greek: the minor buttons in the key atlas now play the minor cadence instead of the major one.
 - Finnish and Greek: the examples in “Hearing jazz voicings” now play the exact voicing described in the text.
 - Android: returning to the app after a while no longer leaves an empty gray screen until you touch it. The app now redraws itself, and the background behind it uses Lauscher’s own light or dark color instead of gray.
