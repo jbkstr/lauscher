@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **CSS-Schichten konsolidieren** (`consolidate_css_layers`, Gemini): Paket A (Mixer & Prüfungen) erledigt (−532 Zeilen); offen: Paket B (Konto & Einstellungen), Paket C (Kategorien, Wissen & Werkzeuge), Paket D (Übungsbühne & Einsingen) sowie Abschluss-Aufräumen.
+- **CSS-Schichten konsolidieren** (`consolidate_css_layers`, Gemini): Pakete A (Mixer & Prüfungen) und B (Konto & Einstellungen) erledigt (−916 Zeilen); offen: Paket C (Kategorien, Wissen & Werkzeuge), Paket D (Übungsbühne & Einsingen) sowie Abschluss-Aufräumen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
