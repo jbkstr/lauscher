@@ -729,8 +729,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("openNashvilleBtn")?.addEventListener("click", () => {
     openNashvilleView("tools");
   });
-  initMetronomeEventListeners();
-  initFreeplayEventListeners();
   initFretboardEventListeners();
 
   // Wissens-Hub: Reiter (Theorie & Artikel / Instrumentenkunde) & Kacheln
@@ -1916,52 +1914,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tile) triggerTilePulse(tile);
   });
 
-  // Transport-Steuerung im Einsing-Helfer (#viewWarmup)
-  document.getElementById("warmupVoiceBtn")?.addEventListener("click", () => {
-    toggleWarmupPopover("warmupVoicePopover", "warmupVoiceBtn");
-  });
-  document.getElementById("warmupSoundBtn")?.addEventListener("click", () => {
-    toggleWarmupPopover("warmupSoundPopover", "warmupSoundBtn");
-  });
-  document.getElementById("warmupBpmBtn")?.addEventListener("click", () => {
-    toggleWarmupPopover("warmupBpmPopover", "warmupBpmBtn");
-  });
-
-  document.querySelectorAll("[data-warmup-voice]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setWarmupVoiceRange(btn.dataset.warmupVoice);
-    });
-  });
-
-  document.querySelectorAll("[data-warmup-sound]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setWarmupSoundMode(btn.dataset.warmupSound);
-    });
-  });
-
-  document.getElementById("warmupBpmSlider")?.addEventListener("input", (e) => {
-    setWarmupBpm(parseInt(e.target.value, 10) || WARMUP_DEFAULT_BPM);
-  });
-
-  document.getElementById("warmupKeyDownBtn")?.addEventListener("click", () => {
-    shiftWarmupTranspose(-1);
-  });
-  document.getElementById("warmupReplayStepBtn")?.addEventListener("click", () => {
-    replayWarmupRound();
-  });
-  document.getElementById("warmupKeyUpBtn")?.addEventListener("click", () => {
-    shiftWarmupTranspose(1);
-  });
-  document.getElementById("warmupPrevBtn")?.addEventListener("click", () => {
-    stepWarmupIndex(-1);
-  });
-  document.getElementById("warmupPlayBtn")?.addEventListener("click", () => {
-    toggleWarmupPlayPause();
-  });
-  document.getElementById("warmupNextBtn")?.addEventListener("click", () => {
-    stepWarmupIndex(1);
-  });
-
   // Leertaste als Takt-/Tap-Taste (Rhythmus) bzw. Start/Pause (Einsing-Helfer); Escape schließt Tutorial
   document.addEventListener("keydown", (e) => {
     const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
@@ -2012,13 +1964,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (state.currentView === "warmup") {
       e.preventDefault();
-      toggleWarmupPlayPause();
+      if (typeof toggleWarmupPlayPause === "function") toggleWarmupPlayPause();
       return;
     }
 
     if (state.currentView === "metronome") {
       e.preventDefault();
-      toggleMetronomePlayback();
+      if (typeof toggleMetronomePlayback === "function") toggleMetronomePlayback();
       return;
     }
 

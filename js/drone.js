@@ -400,11 +400,3 @@ function initDroneEventListeners() {
     if (isDroneRunning()) audioEngine.setDroneGeneratorVolume(ds.volume);
   });
 }
-
-function openDroneView(returnView = "tools") {
-  state.droneReturnView = returnView;
-  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
-    try { audioEngine.prefetchStem("piano"); } catch (_) {}
-  }
-  switchView("drone");
-}

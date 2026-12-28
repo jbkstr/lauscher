@@ -947,16 +947,17 @@ function renderMetronomeView() {
   syncMetronomeTransportUI();
 }
 
-function openMetronomeView(returnView = "tools") {
-  state.metronomeReturnView = returnView;
+function prepareMetronomeViewOpen() {
   _metroRuntime.tapTimestamps = [];
   const tapSub = document.getElementById("metroTapSub");
   if (tapSub) tapSub.textContent = tr("Tempo tippen", "Tap tempo");
-  switchView("metronome");
 }
 
+let _metroEventsBound = false;
 
 function initMetronomeEventListeners() {
+  if (_metroEventsBound) return;
+  _metroEventsBound = true;
   const tapCircle = document.getElementById("metroTapCircle");
   if (tapCircle && !tapCircle._metroBound) {
     tapCircle._metroBound = true;

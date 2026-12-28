@@ -582,8 +582,3 @@ function bindNashvilleViewEvents(container) {
     }
   });
 }
-
-function openNashvilleView(returnView = "tools") {
-  state.nashvilleReturnView = returnView;
-  switchView("nashville");
-}

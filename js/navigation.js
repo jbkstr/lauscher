@@ -150,20 +150,88 @@ const LAZY_MODULE_SPECS = {
   "tutorial-recipes": {
     check: () => typeof TUTORIAL_RECIPES !== "undefined",
     label: "Tutorial-Rezepte"
+  },
+  warmup: {
+    check: () => typeof renderWarmupView === "function",
+    init: () => { if (typeof initWarmupEventListeners === "function") initWarmupEventListeners(); },
+    label: "Einsingen"
+  },
+  metronome: {
+    check: () => typeof renderMetronomeView === "function",
+    init: () => { if (typeof initMetronomeEventListeners === "function") initMetronomeEventListeners(); },
+    label: "Metronom"
+  },
+  tuner: {
+    check: () => typeof renderTunerPreviewView === "function",
+    label: "Stimmgerät"
+  },
+  freeplay: {
+    check: () => typeof renderFreeplayView === "function",
+    init: () => { if (typeof initFreeplayEventListeners === "function") initFreeplayEventListeners(); },
+    label: "Freies Spiel"
+  },
+  "piano-guide": {
+    deps: ["freeplay"],
+    check: () => typeof renderPianoGuideView === "function",
+    label: "Klaviatur"
+  },
+  nashville: {
+    check: () => typeof renderNashvilleView === "function",
+    label: "Nashville"
+  },
+  capo: {
+    deps: ["nashville"],
+    check: () => typeof renderCapoView === "function",
+    label: "Kapodaster"
+  },
+  transpose: {
+    deps: ["nashville"],
+    check: () => typeof renderTransposeView === "function",
+    label: "Transponieren"
+  },
+  drone: {
+    deps: ["freeplay"],
+    check: () => typeof renderDroneView === "function",
+    init: () => { if (typeof initDroneEventListeners === "function") initDroneEventListeners(); },
+    label: "Bordun"
+  },
+  "rhythm-wheel": {
+    check: () => typeof mountRhythmWheel === "function",
+    label: "Rhythmus-Rad"
   }
 };
+
+const VIEW_LAZY_MODULE_MAP = {
+  warmup: "warmup",
+  metronome: "metronome",
+  tuner: "tuner",
+  freeplay: "freeplay",
+  fretboard: "freeplay",
+  "piano-guide": "piano-guide",
+  nashville: "nashville",
+  capo: "capo",
+  transpose: "transpose",
+  drone: "drone"
+};
+
+let _lazyViewLoadGen = 0;
 
 const _lazyModuleLoads = new Map();
 const _lazyModuleInited = new Set();
 
 function isLazyModuleLoaded(key) {
   const spec = LAZY_MODULE_SPECS[key];
-  return spec ? Boolean(spec.check()) : false;
+  if (!spec) return false;
+  if (Array.isArray(spec.deps) && spec.deps.some((dep) => !isLazyModuleLoaded(dep))) return false;
+  return Boolean(spec.check());
 }
 
 function runLazyModuleInitOnce(key) {
-  if (_lazyModuleInited.has(key)) return;
   const spec = LAZY_MODULE_SPECS[key];
+  if (spec && Array.isArray(spec.deps)) {
+    spec.deps.forEach((dep) => runLazyModuleInitOnce(dep));
+  }
+  if (_lazyModuleInited.has(key)) return;
   _lazyModuleInited.add(key);
   if (spec && typeof spec.init === "function") {
     try {
@@ -171,6 +239,103 @@ function runLazyModuleInitOnce(key) {
     } catch (err) {
       console.warn(`Lazy-Modul-Init (${spec.label || key}):`, err);
     }
+  }
+}
+
+function openTunerView(returnView = "tools") {
+  state.tunerReturnView = returnView;
+  switchView("tuner");
+}
+
+function openMetronomeView(returnView = "tools") {
+  state.metronomeReturnView = returnView;
+  if (typeof prepareMetronomeViewOpen === "function") prepareMetronomeViewOpen();
+  switchView("metronome");
+}
+
+function openFreeplayView(returnView = "tools") {
+  state.freeplayReturnView = returnView;
+  switchView("freeplay");
+  if (typeof syncMidiStatusChips === "function") syncMidiStatusChips();
+}
+
+function openPianoGuideView(returnView = "tools") {
+  state.pianoGuideReturnView = returnView;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    try { audioEngine.prefetchStem("piano"); } catch (_) {}
+  }
+  switchView("piano-guide");
+}
+
+function openDroneView(returnView = "tools") {
+  state.droneReturnView = returnView;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    try { audioEngine.prefetchStem("piano"); } catch (_) {}
+  }
+  switchView("drone");
+}
+
+function openCapoView(returnView = "tools") {
+  if (typeof closeCapoDropdowns === "function") closeCapoDropdowns();
+  state.capoReturnView = returnView;
+  switchView("capo");
+}
+
+function openTransposeView(returnView = "tools") {
+  state.transposeReturnView = returnView;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    try { audioEngine.prefetchStem("brass"); } catch (_) {}
+  }
+  switchView("transpose");
+}
+
+function openNashvilleView(returnView = "tools") {
+  state.nashvilleReturnView = returnView;
+  switchView("nashville");
+}
+
+function openWarmupView(presetId = "full-5min", options = {}) {
+  if (typeof clearWarmupTimers === "function") clearWarmupTimers();
+  stopPlayback();
+  const validPreset = typeof WARMUP_PRESETS !== "undefined"
+    ? (WARMUP_PRESETS.some(p => p.id === presetId) ? presetId : "full-5min")
+    : (presetId || "full-5min");
+  state.warmupReturnView = options.returnView || "category";
+  state.warmup.presetId = validPreset;
+  state.warmup.status = "idle";
+  state.warmup.stepIndex = 0;
+  state.warmup.keyOffsetIndex = 0;
+  state.warmup.transposeShift = 0;
+  if (typeof resetWarmupCues === "function") resetWarmupCues(state.warmup);
+  switchView("warmup");
+}
+
+function renderLazyViewAfterLoad(targetView) {
+  if (targetView === "warmup" && typeof renderWarmupView === "function") {
+    if (typeof WARMUP_PRESETS !== "undefined" && !WARMUP_PRESETS.some(p => p.id === state.warmup?.presetId)) {
+      state.warmup.presetId = "full-5min";
+    }
+    if (typeof resetWarmupCues === "function") resetWarmupCues(state.warmup);
+    renderWarmupView();
+  } else if (targetView === "metronome" && typeof renderMetronomeView === "function") {
+    if (typeof prepareMetronomeViewOpen === "function") prepareMetronomeViewOpen();
+    renderMetronomeView();
+  } else if (targetView === "tuner" && typeof renderTunerPreviewView === "function") {
+    renderTunerPreviewView();
+  } else if (targetView === "freeplay" && typeof renderFreeplayView === "function") {
+    renderFreeplayView();
+  } else if (targetView === "fretboard" && typeof renderFretboardView === "function") {
+    renderFretboardView();
+  } else if (targetView === "capo" && typeof renderCapoView === "function") {
+    renderCapoView();
+  } else if (targetView === "drone" && typeof renderDroneView === "function") {
+    renderDroneView();
+  } else if (targetView === "transpose" && typeof renderTransposeView === "function") {
+    renderTransposeView();
+  } else if (targetView === "piano-guide" && typeof renderPianoGuideView === "function") {
+    renderPianoGuideView();
+  } else if (targetView === "nashville" && typeof renderNashvilleView === "function") {
+    renderNashvilleView();
   }
 }
 
@@ -2429,6 +2594,7 @@ function getDefaultExerciseBpm(mode = state?.settings?.mode) {
 
 function switchView(targetView, options = {}) {
   const prevView = state.currentView;
+  const viewLoadGen = ++_lazyViewLoadGen;
   if (prevView !== targetView && isHearingComparisonActive()) setModalVisibility(null);
   // Aktive Übezeit (js/practice-insights.js): Übe-Phase beim Verlassen einer Übe-Ansicht abschließen
   if (prevView !== targetView && typeof endPracticeTimePhase === "function") {
@@ -2619,6 +2785,21 @@ function switchView(targetView, options = {}) {
     disarmProfileResetConfirm();
   }
 
+  const lazyViewMod = VIEW_LAZY_MODULE_MAP[targetView];
+  let lazyViewPending = false;
+  if (lazyViewMod) {
+    if (isLazyModuleLoaded(lazyViewMod)) {
+      runLazyModuleInitOnce(lazyViewMod);
+    } else {
+      lazyViewPending = true;
+      ensureLazyModuleLoaded(lazyViewMod).then((ok) => {
+        if (!ok || _lazyViewLoadGen !== viewLoadGen || state.currentView !== targetView) return;
+        state.updateHeaderSubtext();
+        renderLazyViewAfterLoad(targetView);
+      });
+    }
+  }
+
   if (targetView === "home") {
     renderHomeProfileGreeting();
     renderHomeQuickMixBar();
@@ -2644,27 +2825,27 @@ function switchView(targetView, options = {}) {
     renderLearningPathDetailView();
   } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();
-  } else if (targetView === "warmup" && typeof renderWarmupView === "function") {
+  } else if (!lazyViewPending && targetView === "warmup" && typeof renderWarmupView === "function") {
     renderWarmupView();
-  } else if (targetView === "metronome" && typeof renderMetronomeView === "function") {
+  } else if (!lazyViewPending && targetView === "metronome" && typeof renderMetronomeView === "function") {
     renderMetronomeView();
-  } else if (targetView === "tuner" && typeof renderTunerPreviewView === "function") {
+  } else if (!lazyViewPending && targetView === "tuner" && typeof renderTunerPreviewView === "function") {
     renderTunerPreviewView();
-  } else if (targetView === "freeplay" && typeof renderFreeplayView === "function") {
+  } else if (!lazyViewPending && targetView === "freeplay" && typeof renderFreeplayView === "function") {
     renderFreeplayView();
-  } else if (targetView === "fretboard" && typeof renderFretboardView === "function") {
+  } else if (!lazyViewPending && targetView === "fretboard" && typeof renderFretboardView === "function") {
     renderFretboardView();
   } else if (targetView === "circle" && typeof renderCircleOfFifthsView === "function") {
     renderCircleOfFifthsView();
-  } else if (targetView === "capo" && typeof renderCapoView === "function") {
+  } else if (!lazyViewPending && targetView === "capo" && typeof renderCapoView === "function") {
     renderCapoView();
-  } else if (targetView === "drone" && typeof renderDroneView === "function") {
+  } else if (!lazyViewPending && targetView === "drone" && typeof renderDroneView === "function") {
     renderDroneView();
-  } else if (targetView === "transpose" && typeof renderTransposeView === "function") {
+  } else if (!lazyViewPending && targetView === "transpose" && typeof renderTransposeView === "function") {
     renderTransposeView();
-  } else if (targetView === "piano-guide" && typeof renderPianoGuideView === "function") {
+  } else if (!lazyViewPending && targetView === "piano-guide" && typeof renderPianoGuideView === "function") {
     renderPianoGuideView();
-  } else if (targetView === "nashville" && typeof renderNashvilleView === "function") {
+  } else if (!lazyViewPending && targetView === "nashville" && typeof renderNashvilleView === "function") {
     renderNashvilleView();
   }
 

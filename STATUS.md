@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig: generischer `ensureLazyModuleLoaded`-Loader (`js/navigation.js`) + `js/tutorial-recipes.js` (191 KB) + SW-`WARM_RUNTIME`-Ausbau. Offen: Werkzeuge/`warmup.js`, Wissen/Farbdesigner/Prüfungen, Browser-Prüfung.
+- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig: Basis-Loader + `tutorial-recipes` (191 KB) + 10 Werkzeuge/Warmup (`warmup`, `metronome`, `tuner`, `freeplay`, `piano-guide`, `nashville`, `capo`, `transpose`, `drone`, `rhythm-wheel`, ~495 KB). Offen: `knowledge-ui`, `custom-theme-editor`, `exam-setup`/`exam-review`, Browser-Prüfung.
 
 ## Offen am Mac
 

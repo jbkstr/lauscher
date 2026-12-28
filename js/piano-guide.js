@@ -899,11 +899,3 @@ function initPianoGuideEventListeners() {
     }
   });
 }
-
-function openPianoGuideView(returnView = "tools") {
-  state.pianoGuideReturnView = returnView;
-  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
-    try { audioEngine.prefetchStem("piano"); } catch (_) {}
-  }
-  switchView("piano-guide");
-}

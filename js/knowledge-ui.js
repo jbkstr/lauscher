@@ -1058,7 +1058,15 @@ function renderKnowledgeRefRhythm(container) {
 
   container.innerHTML = `<div class="knowledge-list">${renderRhythmReferenceHTML()}</div>`;
   bindKnowledgeAudioButtons(container);
-  if (typeof mountRhythmWheel === "function") mountRhythmWheel(container);
+  if (typeof mountRhythmWheel === "function") {
+    mountRhythmWheel(container);
+  } else if (typeof ensureLazyModuleLoaded === "function") {
+    ensureLazyModuleLoaded("rhythm-wheel").then((ok) => {
+      if (ok && container.isConnected && typeof mountRhythmWheel === "function") {
+        mountRhythmWheel(container);
+      }
+    });
+  }
 }
 
 function renderKnowledgeRefRhythmInstruments(container) {
