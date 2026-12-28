@@ -27,12 +27,6 @@ const FREEPLAY_DEFAULT_MIX_LEVELS = {
   voice: 0.75,
   bass: 0.85
 };
-const FREEPLAY_MIX_PRESETS = {
-  piano:     { piano: 0.90, guitar: 0.00, strings: 0.00, brass: 0.00, voice: 0.00, bass: 0.00 },
-  duo:       { piano: 0.90, guitar: 0.85, strings: 0.00, brass: 0.00, voice: 0.00, bass: 0.00 },
-  ensemble:  { piano: 0.85, guitar: 0.70, strings: 0.45, brass: 0.00, voice: 0.00, bass: 0.80 },
-  orchestra: { piano: 0.35, guitar: 0.00, strings: 0.85, brass: 0.65, voice: 0.00, bass: 0.85 }
-};
 const FREEPLAY_CHORD_PADS = [
   { id: "pad-c",     rootPc: 0,  suffix: "",     qualityKey: "maj",  offsets: [0, 4, 7] },
   { id: "pad-dm",    rootPc: 2,  suffix: "m",    qualityKey: "min",  offsets: [2, 5, 9] },
@@ -1255,10 +1249,7 @@ function renderFreeplayInstrumentGrid() {
       } else {
         state.mixer[key] = _freeplay.lastNonZeroMix[key] || FREEPLAY_DEFAULT_MIX_LEVELS[key] || 0.8;
       }
-      state.customMixer = { ...state.mixer };
-      state.activePreset = "custom";
-      document.querySelectorAll("[data-preset]").forEach(b => setToggleActive(b, b.dataset.preset === "custom"));
-      syncMixerSliders();
+      adoptCustomInstrumentMix();
       const stillInFreeplay = await ensureAudioReadyFor({ view: "freeplay", trackGen: false });
       audioEngine.setMixerGains(state.mixer);
       if (!stillInFreeplay) return;
@@ -1270,7 +1261,9 @@ function renderFreeplayInstrumentGrid() {
   });
 
   document.querySelectorAll("#freeplayPresetRow [data-freeplay-preset]").forEach(btn => {
-    setToggleActive(btn, btn.dataset.freeplayPreset === state.activePreset);
+    // Beim wechselnden Instrument klingt hier das Klavier
+    const active = state.activePreset === "rotate" ? "piano" : state.activePreset;
+    setToggleActive(btn, btn.dataset.freeplayPreset === active);
   });
 }
 
@@ -1373,12 +1366,9 @@ function initFreeplayEventListeners() {
   document.querySelectorAll("#freeplayPresetRow [data-freeplay-preset]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const key = btn.dataset.freeplayPreset;
-      const preset = FREEPLAY_MIX_PRESETS[key];
-      if (!preset) return;
-      state.activePreset = key;
-      state.mixer = { voice: 0, ...preset };
-      document.querySelectorAll("[data-preset]").forEach(b => setToggleActive(b, b.dataset.preset === key));
-      syncMixerSliders();
+      // „Solo Klavier“ ist beim wechselnden Instrument schon zu hören und schaltet es für die Übungen nicht aus
+      const alreadyPiano = key === "piano" && state.activePreset === "rotate";
+      if (!alreadyPiano && !setInstrumentPreset(key)) return;
       const stillInFreeplay = await ensureAudioReadyFor({ view: "freeplay", trackGen: false });
       audioEngine.setMixerGains(state.mixer);
       if (!stillInFreeplay) return;

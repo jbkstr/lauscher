@@ -282,6 +282,10 @@ const SUITES = {
     title: "Audio-Engine (Voice-Budget, Klavierklang, Raumklang)",
     files: ["audio.js", "js/phrasing.js", "js/state.js"]
   },
+  "instrument-mix": {
+    title: "Klangwahl merken und wechselndes Instrument je Aufgabe",
+    files: ["js/instrument-mix.js", "js/state.js", "js/playback.js", "js/profile.js", "js/catalogs.js", "js/freeplay.js", "audio.js"]
+  },
   "tuner": {
     title: "Tuner-DSP & Pitch-Erkennung",
     files: ["js/tuner.js", "js/tuner-dsp.js", "scripts/check-audio-pitch.js"]

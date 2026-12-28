@@ -123,17 +123,6 @@ class AppState {
       muted: false
     };
 
-    this.mixer = {
-      piano: 0.90,
-      guitar: 0.00,
-      strings: 0.00,
-      brass: 0.00,
-      voice: 0.00,
-      bass: 0.00
-    };
-    this.customMixer = { ...this.mixer };
-    this.activePreset = "piano";
-
     this.currentKey = "C";
     this.solfegeSessionKey = "G";
     this.activeTimeSig = "4/4";
@@ -213,6 +202,8 @@ class AppState {
     this.wavePaused = false;
 
     this.profile = loadUserProfile();
+    // Klangwahl (mixer, customMixer, activePreset), siehe js/instrument-mix.js
+    Object.assign(this, readInstrumentMixState(this.profile));
     this.metronome.mix = sanitizeMetronomeMix(this.profile.metronomeMix);
     this.metronome.sound = normalizeMetronomeSoundProfile(this.profile.metronomeSound);
     const initLangCfg = typeof getLanguageConfig === "function" ? getLanguageConfig(this.settings.language) : null;

@@ -34,6 +34,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 - `music-utils.js`: einzige Quelle für Tonnamen (`NOTE_NAMES`, `GERMAN_*`, `INTL_*`), `normalizePitchClass`, `midiToFreq`/`freqToMidi`, `midiToNote`/`noteToMidi`, `midiToGermanNote`, `formatPitchClassDisplay` – neue Tonnamen-Logik hier statt eigener Arrays. HTML immer über `escapeHtml()` escapen.
 - `themes-mascot.js`: Maskottchen-Varianten/Bundles, Themes, Visual-Prefs & Custom-Theme-Kontrast.
 - `catalogs.js`: Profil-Defaults, Musik-Kataloge, **`EXERCISE_MODE_REGISTRY`**, Profil-Migration (`PROFILE_SCHEMA_VERSION`).
+- `instrument-mix.js`: Klangwahl (Mix-Presets im Profil) und wechselndes Instrument je Aufgabe (`getPlaybackMixer`).
 - `state.js`: `AppState`, `state`, `audioEngine`, Theme-/Sprach-/Settings-Sync, `applyPracticeProgressToSettings`.
 - `achievements.js`: Meilensteine, Titel & Bonus-Themes. Zum Testen: [dev/lauscher-dev-profile.json](../../dev/lauscher-dev-profile.json) über „Profil laden“ schaltet alles frei (nach neuen Meilensteinen `python3 scripts/build-dev-profile.py`).
 - `navigation.js`: Routing (`switchView`), History, Modals (`setModalVisibility`, `MODAL_BACKDROP_IDS`), Popovers (`PILL_POPOVER_PAIRS`, `hasOpenTransientPopover`), Capacitor-Brücke, Tab-Swipe, Über-/Rechts-Fenster, Startseiten-Zitate.

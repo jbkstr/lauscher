@@ -8,6 +8,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “The Kodály Method” introduces movable-do solfège, Curwen hand signs, rhythm syllables (Ta, Ti-ti, Tiri-tiri), and inner hearing, with audio examples for So–Mi, the pentatonic and major scales, transposition across keys, and spoken rhythm patterns.
 - Quick tests in learning paths: “Know this already? Take a quick test” below a stage checks its open exercises with a few tasks each and marks off what you get right almost every time. Exercises you don’t pass stay open and can be retested the next day. “Mastered” is still earned only by practicing. The wording of the link varies from stage to stage.
 - An accessibility statement in the GitHub repository ([ACCESSIBILITY.md](ACCESSIBILITY.md), English and German) says what works with keyboard, screen readers, color blindness and zoom, lists known limitations and explains how to report a barrier.
+- “Rotating Instrument” under Volume plays every task with a different instrument: piano, guitar, strings, brass or voice. Replays, comparisons after mistakes and the sound after a correct answer keep the instrument of the task. It applies to interval, chord, solfège, cadence and melody listening exercises. Exams and everything else use the piano. Piano stays the default.
 - “Play comparison after mistakes” in the settings: after a wrong answer, your pick and then the target sound play automatically, and the matching button is outlined while it sounds. Any new answer or playback stops it. Off by default, never in exams, and included in backups and shared settings.
 
 **Improved**
@@ -18,6 +19,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - German: the Tuner is now called “Stimmgerät” everywhere in the app, in the theory article on temperament and in the privacy policy.
 
 **Fixed**
+- Your choice of instruments under Volume now survives a restart. Until now, the app went back to solo piano every time. It is also part of your profile backup.
+- Cadences played by strings, brass or voice alone now include the bass note, as the piano already did.
 - The day overview in your practice calendar now shows the proper name for every exercise. 23 of them, such as “Two listening questions”, appeared under an internal key like “aural-features”. Cadence endings count toward Cadences instead of Intervals, also for days already saved, and minor cadences are listed separately from now on. In Explorer Mode, areas that are hidden can no longer be opened from there. The recap after a practice mix no longer shows internal IDs of jazz motifs. Combined exams no longer repeat their name in the day overview, the exam history and the result.
 - “Connect keyboard …” in exercises and the keyboard button in Free Play now open “Keyboard & digital piano” directly, where you can turn on MIDI, instead of the settings overview.
 - EQ, volume balance, reverb and compression now show their own task, mix style and level instead of a harmonic interval question. In portrait mode on phones, the depth label sits below the instrument name so both remain readable. Holding Enter after a correct answer no longer starts the comparison playback.

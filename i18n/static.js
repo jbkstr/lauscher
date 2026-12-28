@@ -11688,6 +11688,14 @@ registerColocatedStatic({
     ko: "사용자 설정",
     hu: "Egyéni"
   },
+  "mixer.presetRotate": {
+    de: "Wechselndes Instrument",
+    en: "Rotating Instrument"
+  },
+  "mixer.presetRotateHint": {
+    de: "Jede Aufgabe klingt anders: mit Klavier, Gitarre, Streichern, Bläsern oder Stimme. Das gilt beim Hören von Intervallen, Akkorden, Solfège, Kadenzen und Melodien. Sonst und in Prüfungen spielt das Klavier.",
+    en: "Every task sounds different: piano, guitar, strings, brass or voice. This applies when you listen for intervals, chords, solfège, cadences and melodies. Everywhere else and in exams, you hear the piano."
+  },
   "mixer.presetHint": {
     de: "Eigene Regler-Änderungen werden als „Benutzerdefiniert“ übernommen.",
     en: "Manual slider changes switch automatically to Custom.",
