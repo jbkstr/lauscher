@@ -232,16 +232,18 @@ registerExerciseMode("notation-melody-entry", {
   tutorialGroup: "notation-melody-entry",
   tutorialRecipe: {
     groupId: "notation-melody-entry", title: melodyEntryTitle,
-    lens: {
-      ...TUTORIAL_RECIPES.melody.lens,
-      ideaTitle: melodyEntryTitle, ideaText: melodyEntryHint, ideaMascotNote: melodyEntryPrompt,
-      ideaSvg: () => buildMelodyStaffSVG(melodyEntryDemo()),
-      trickTitle: melodyEntryTitle,
-      tricks: () => [tr("Links und rechts wechseln die Lücke. Hoch und runter ändern die Tonhöhe.",
-        "Left and right switch gaps. Up and down change the pitch."),
-        tr("Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich.",
-          "An accidental applies to the same note in the same octave until the bar line.")],
-      startCta: () => tr("Gemeinsam üben", "Practice together")
+    get lens() {
+      return {
+        ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.melody?.lens) || {}),
+        ideaTitle: melodyEntryTitle, ideaText: melodyEntryHint, ideaMascotNote: melodyEntryPrompt,
+        ideaSvg: () => buildMelodyStaffSVG(melodyEntryDemo()),
+        trickTitle: melodyEntryTitle,
+        tricks: () => [tr("Links und rechts wechseln die Lücke. Hoch und runter ändern die Tonhöhe.",
+          "Left and right switch gaps. Up and down change the pitch."),
+          tr("Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich.",
+            "An accidental applies to the same note in the same octave until the bar line.")],
+        startCta: () => tr("Gemeinsam üben", "Practice together")
+      };
     },
     buildCuratedExample: melodyEntryDemo,
     guided: {

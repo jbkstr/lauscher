@@ -2339,31 +2339,33 @@ registerExerciseMode(TWO_VOICE_MODE_ID, {
   tutorialRecipe: {
     groupId: TWO_VOICE_MODE_ID,
     title: twoVoiceDictationTitle,
-    lens: {
-      ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.melody?.lens) || {}),
-      ideaTitle: () => tr("Zwei Stimmen im selben Takt notieren", "Notate two voices on one timeline"),
-      ideaText: twoVoiceDictationHint,
-      ideaMascotNote: () => tr(
-        "Die aktive Stimme steht groß im Fokus, die zweite bleibt darunter als zeitgleiche Orientierung.",
-        "The active voice is shown large while the second stays aligned as a reference."
-      ),
-      ideaSvg: () => {
-        const sample = twoVoiceDictationDemo();
-        sample.entryResult = "correct";
-        return buildTwoVoiceDictationSVG(sample);
-      },
-      trickTitle: () => tr("So arbeitest du Stimme für Stimme", "How to work voice by voice"),
-      tricks: () => [
-        tr(
-          "In Stufe 1–2 ist eine Stimme vorgegeben. Ab Stufe 3 wechselst du direkt zwischen Oben und Unten – jeder Entwurf und jedes Rückgängig bleibt getrennt.",
-          "In levels 1–2 one voice is given. From level 3 you switch directly between upper and lower — each draft and undo history stays separate."
+    get lens() {
+      return {
+        ...((typeof TUTORIAL_RECIPES !== "undefined" && TUTORIAL_RECIPES.melody?.lens) || {}),
+        ideaTitle: () => tr("Zwei Stimmen im selben Takt notieren", "Notate two voices on one timeline"),
+        ideaText: twoVoiceDictationHint,
+        ideaMascotNote: () => tr(
+          "Die aktive Stimme steht groß im Fokus, die zweite bleibt darunter als zeitgleiche Orientierung.",
+          "The active voice is shown large while the second stays aligned as a reference."
         ),
-        tr(
-          "„Hilfe: Stimme“ spielt die aktive Stimme allein (ohne Ersttreffer). Nach der Lösung kannst du Satz, Ober- und Unterstimme direkt vergleichen.",
-          "“Help: Voice” plays the active voice alone (without first-try credit). After solving you can compare full texture, upper and lower voice."
-        )
-      ],
-      startCta: () => tr("Gemeinsam üben", "Practice together")
+        ideaSvg: () => {
+          const sample = twoVoiceDictationDemo();
+          sample.entryResult = "correct";
+          return buildTwoVoiceDictationSVG(sample);
+        },
+        trickTitle: () => tr("So arbeitest du Stimme für Stimme", "How to work voice by voice"),
+        tricks: () => [
+          tr(
+            "In Stufe 1–2 ist eine Stimme vorgegeben. Ab Stufe 3 wechselst du direkt zwischen Oben und Unten – jeder Entwurf und jedes Rückgängig bleibt getrennt.",
+            "In levels 1–2 one voice is given. From level 3 you switch directly between upper and lower — each draft and undo history stays separate."
+          ),
+          tr(
+            "„Hilfe: Stimme“ spielt die aktive Stimme allein (ohne Ersttreffer). Nach der Lösung kannst du Satz, Ober- und Unterstimme direkt vergleichen.",
+            "“Help: Voice” plays the active voice alone (without first-try credit). After solving you can compare full texture, upper and lower voice."
+          )
+        ],
+        startCta: () => tr("Gemeinsam üben", "Practice together")
+      };
     },
     buildCuratedExample: twoVoiceDictationDemo,
     guided: {

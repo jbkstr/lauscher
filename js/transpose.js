@@ -744,11 +744,3 @@ function initTransposeEventListeners(container) {
     }
   });
 }
-
-function openTransposeView(returnView = "tools") {
-  state.transposeReturnView = returnView;
-  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
-    audioEngine.prefetchStem("brass");
-  }
-  switchView("transpose");
-}

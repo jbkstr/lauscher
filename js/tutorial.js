@@ -9,6 +9,7 @@ const _exTutorial = {
   active: false,
   phase: "idle", // "idle" | "intro" | "lens" | "guided-listen" | "guided-act" | "guided-done" | "guided-lupe" | "listen" | "demo" | "done"
   token: 0,
+  loadGen: 0,
   groupId: null,
   timers: [],
   autoPlayTimer: null,
@@ -344,7 +345,8 @@ function getTutorialMeta(groupId, ex) {
     case "notation-intervals":
       return {
         title: getNotationIntervalTitle(), intro: getNotationIntervalHint(),
-        listen: getNotationIntervalPrompt(), answerPrompt: getNotationIntervalActText
+        listen: getNotationIntervalPrompt(),
+        answerPrompt: (lbl) => (typeof getNotationIntervalActText === "function" ? getNotationIntervalActText(lbl) : String(lbl || ""))
       };
     case "notation-chords":
       return {
@@ -812,6 +814,13 @@ function syncExerciseDemoButtonUI() {
   btn.classList.toggle("is-active", isExerciseTutorialActive());
 }
 
+function getTutorialRecipe(groupId) {
+  if (groupId && typeof TUTORIAL_RECIPES !== "undefined" && Object.prototype.hasOwnProperty.call(TUTORIAL_RECIPES, groupId)) {
+    return TUTORIAL_RECIPES[groupId];
+  }
+  return findRegisteredTutorialRecipe(groupId);
+}
+
 function stopExerciseTutorial(options = {}) {
   const restoreFocus = rememberTutorialFocus();
   const wasRunning = isExerciseTutorialRunning();
@@ -819,6 +828,7 @@ function stopExerciseTutorial(options = {}) {
   const wasCuratedDemo = Boolean(_exTutorial.demoEx?.isTutorialDemo || state.currentExercise?.isTutorialDemo);
   const wasSingDemo = Boolean(_exTutorial.active && getTutorialRecipe(_exTutorial.groupId)?.guided?.mode === "sing-demo");
   _exTutorial.token += 1;
+  _exTutorial.loadGen += 1;
   _exTutorial.active = false;
   _exTutorial.phase = "idle";
   _exTutorial.demoEx = null;
@@ -920,6 +930,17 @@ function openExerciseTutorialIntro(ex = state?.currentExercise, explicitGroupId 
   const groupId = explicitGroupId || getTutorialGroupId(ex);
   if (!groupId) return;
 
+  if (!options._afterLazyLoad && typeof TUTORIAL_RECIPES === "undefined" && typeof ensureLazyModuleLoaded === "function") {
+    const gen = ++_exTutorial.loadGen;
+    ensureLazyModuleLoaded("tutorial-recipes").then(() => {
+      if (_exTutorial.loadGen !== gen) return;
+      if (state.currentView !== "exercise" || state.exam?.active || state.currentExercise !== ex) return;
+      if (options.autoOffered && (state.listenOnly?.active || isPathCheckActive() || getSeenTutorialSet().has(groupId))) return;
+      openExerciseTutorialIntro(ex, groupId, { ...options, _afterLazyLoad: true });
+    });
+    return;
+  }
+
   // Für Übungsgruppen mit neuem 4-Stufen-Rezept startet Stufe 1 (Hör-Brille) direkt
   if (typeof getTutorialRecipe === "function" && getTutorialRecipe(groupId)) {
     openExerciseTutorialLens(ex, groupId, 0, { autoOffered: Boolean(options.autoOffered) });
@@ -981,8 +1002,13 @@ async function startExerciseTutorialManually() {
     return;
   }
   const groupId = getTutorialGroupId(ex);
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  if (groupId && typeof TUTORIAL_RECIPES === "undefined" && typeof ensureLazyModuleLoaded === "function") {
+    const gen = ++_exTutorial.loadGen;
+    await ensureLazyModuleLoaded("tutorial-recipes");
+    if (_exTutorial.loadGen !== gen || state.currentView !== "exercise" || state.exam?.active || state.currentExercise !== ex) return;
+  }
   if (groupId && typeof getTutorialRecipe === "function" && getTutorialRecipe(groupId)) {
-    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
     openExerciseTutorialLens(ex, groupId, 0, { autoOffered: false });
     return;
   }
