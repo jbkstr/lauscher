@@ -148,6 +148,7 @@ module.exports = (t) => {
       assert.equal(first, gain(stem, 53, "interval", down, 0.7));
       assert.equal(first, gain(stem, 60, "interval", { ...up, index: 1 }, 0.9));
     }
+    assert.ok(gain("strings", 65, "interval", null, 0.45) > gain("strings", 65, "interval", null, 0.85));
     assert.ok(gain("guitar", 48, "interval", null, 0.85) < 1);
     assert.ok(gain("guitar", 77, "interval", null, 0.85) > 1);
     assert.ok(gain("strings", 60, "cadence", null, 2.4) < gain("strings", 60, "cadence", null, 0.8));
