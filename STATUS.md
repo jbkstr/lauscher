@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 28.12.2026 | Claude 2 | Lernpfade erkennen Vorkenntnisse an: Eine sichere höhere Stufe erledigt niedrigere Stufen derselben Übung, wenn sie deren Stoff vollständig enthält (`LEARNING_PATH_INCLUDED_LEVELS`). In allen 21 Sprachen. | |
+| 28.12.2026 | Claude 2 | Lernpfade erkennen Vorkenntnisse an: Eine sichere höhere Stufe erledigt niedrigere Stufen derselben Übung, wenn sie deren Stoff vollständig enthält (`LEARNING_PATH_INCLUDED_LEVELS`). In allen 21 Sprachen. | [164](https://github.com/jbkstr/lauscher/pull/164) |
 | 28.12.2026 | Claude 2 | Release 0.66.0-beta (Build 85) mit sieben neuen Sprachen. Vor dem Release überlaufende Beschriftungen auf Niederländisch, Arabisch und Japanisch behoben. 990 Logiktests, Audio-Audit, alle Übungen und das Textlayout in 21 Sprachen geprüft. | [163](https://github.com/jbkstr/lauscher/pull/163) |
 | 28.12.2026 | Claude 2 | Ungarisch für App, Wissen und Android-Widgets nach der Kodály-Didaktik: Silben mit lá als Moll-Grundton, Rhythmussilben tá und ti-ti, Tonnamen Cisz/Esz/H, Kürzel T5/N3/k3, eigene Merksprüche und Artikel a/az nach dem eingesetzten Wort. Alle Ansichten und Übungen auf Ungarisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [162](https://github.com/jbkstr/lauscher/pull/162) |
 | 28.12.2026 | Claude 2 | Koreanisch für App, Wissen und Android-Widgets mit eigener Schrift (Lauscher Sans KR), Silben mit 라 als Moll-Grundton, 다장조 statt Buchstaben bei Tonarten und Partikeln (은/는, 이/가), die sich nach dem eingesetzten Wort richten. Alle Ansichten und Übungen auf Koreanisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [161](https://github.com/jbkstr/lauscher/pull/161) |
