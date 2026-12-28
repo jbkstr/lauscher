@@ -8101,24 +8101,27 @@ input[type="range"].metro-mix-slider {
     height: 44px;
     margin-block: 0 !important;
   }
-  #viewExercise #exerciseModuleCard .module-inline-controls > :is(#moduleBpmBtn, #moduleNotationKeyBtn, #singAlongChipBtn, #intervalHelpChipBtn, #exerciseHintsChipBtn, #droneMixBtn) {
+  #viewExercise.compact-touch-controls #exerciseModuleCard .module-inline-controls > :is(#moduleBpmBtn, #moduleNotationKeyBtn, #singAlongChipBtn, #intervalHelpChipBtn, #exerciseHintsChipBtn, #droneMixBtn) {
     min-height: 36px;
   }
-  #viewExercise #exerciseModuleCard .bar-card-clickable[role="button"] {
+  #viewExercise:has(.tab-dict-grid:not(.hidden)) #moduleBpmBtn {
     min-height: 36px;
   }
-  #viewExercise #feedbackContainer {
+  #viewExercise.compact-touch-controls #exerciseModuleCard .bar-card-clickable[role="button"] {
+    min-height: 36px;
+  }
+  #viewExercise.compact-touch-controls #feedbackContainer {
     overflow: visible;
     position: relative;
     z-index: 3;
   }
-  #viewExercise #btnDiagTarget {
+  #viewExercise.compact-touch-controls #btnDiagTarget {
     min-width: 44px;
   }
-  #viewExercise #exerciseDemoBtn,
-  #viewExercise #listenOnlyBtn,
-  #viewExercise #tonicRefBtn,
-  #viewExercise #soundstageControlWrap .ss-compare-btn {
+  #viewExercise.compact-touch-controls #exerciseDemoBtn,
+  #viewExercise.compact-touch-controls #listenOnlyBtn,
+  #viewExercise.compact-touch-controls #tonicRefBtn,
+  #viewExercise.compact-touch-controls #soundstageControlWrap .ss-compare-btn {
     min-height: 36px;
   }
 }
@@ -8155,7 +8158,7 @@ input[type="range"].metro-mix-slider {
 }
 
 @media (pointer: coarse) and (orientation: landscape) {
-  #viewExercise #feedbackContainer :is(.feedback-pair-btn, .feedback-tools .btn-tool)::before {
+  #viewExercise.compact-touch-controls #feedbackContainer :is(.feedback-pair-btn, .feedback-tools .btn-tool)::before {
     /* Die Karte kann am unteren Rand des Viewports stehen. Die zusätzliche
        Bedienfläche wächst zur Bühne hin und nicht unter die Transportleiste. */
     top: auto;
@@ -8167,20 +8170,52 @@ input[type="range"].metro-mix-slider {
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 360px) {
   /* Der Antwortbereich mit vielen Intervallen nutzt die letzten Pixel für die
      tatsächlich bedienbaren Zeilen, statt die Bühne oder das Dock zu verdecken. */
-  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) {
-    gap: 1px;
-    padding-block: 2px;
-  }
-  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) :is(#tonicRefBtn, #exerciseDemoBtn, #listenOnlyBtn) {
-    min-height: 34px;
-  }
-  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .tonic-ref-row {
-    margin-block: 0;
-  }
-  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .input-header {
+  #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) {
+    gap: 0;
     padding-block: 0;
   }
-  #viewExercise.fit-3.fit-4 #exerciseModuleCard.is-notation .module-header {
+  #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) :is(#tonicRefBtn, #exerciseDemoBtn, #listenOnlyBtn) {
+    min-height: 32px;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .tonic-ref-row {
+    margin-block: 0;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .input-header {
+    padding-block: 0;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 #exerciseModuleCard.is-notation .module-header {
     margin-bottom: 2px;
+  }
+}
+
+
+/* Im letzten Fit-Schritt die Abstände der Karten verdichten. Die Titel und
+   Bedienflächen behalten ihre Höhe, auch wenn lange Übersetzungen umbrechen. */
+@media (pointer: coarse) {
+  #viewExercise.compact-touch-controls.fit-3.fit-4 > #exerciseModuleCard {
+    padding-block: 2px;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 > #exerciseModuleCard .module-header {
+    margin-bottom: 1px;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 #feedbackContainer {
+    padding-block: 2px;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock {
+    gap: 1px;
+    padding-block: 1px;
+  }
+}
+@media (pointer: coarse) and (orientation: portrait) and (min-height: 600px) {
+  #viewExercise.compact-touch-controls #tonicRefBtn {
+    min-height: 44px;
+  }
+}
+@media (pointer: coarse) {
+  #viewExercise.fit-3.fit-4:has(.tab-dict-grid:not(.hidden)) > #exerciseModuleCard {
+    padding-block: 2px;
+  }
+  #viewExercise.fit-3.fit-4:has(.tab-dict-grid:not(.hidden)) > #exerciseModuleCard .module-header {
+    margin-bottom: 1px;
   }
 }

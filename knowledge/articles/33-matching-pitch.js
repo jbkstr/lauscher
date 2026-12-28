@@ -21,7 +21,9 @@ registerArticle({
     "ar": "لماذا أسمع النغمة ولا أصيبها حين أغنّي؟",
     "sv": "Varför hör jag tonen men missar den när jag sjunger?",
     "el": "Γιατί ακούω τη νότα αλλά δεν την πετυχαίνω όταν τραγουδάω;",
-    fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?"
+    fi: "Miksi kuulen sävelen, mutta en osu siihen laulaessani?",
+    pt: "Por que ouço a nota, mas não acerto ao cantar?",
+    ja: "聴こえているのに、なぜ歌うとずれる？"
   }),
   subtitle: text({
     "de": "Einen Ton im Kopf behalten und nachsummen, ganz ohne Mikrofon",
@@ -39,7 +41,9 @@ registerArticle({
     "ar": "احتفظ بنغمة في ذهنك ثم دندنها من دون ميكروفون",
     "sv": "Håll kvar en ton i huvudet och nynna den utan mikrofon",
     "el": "Κράτησε μια νότα στο μυαλό σου και σιγοτραγούδησέ τη χωρίς μικρόφωνο",
-    fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia"
+    fi: "Pidä sävel mielessäsi ja hyräile se perässä ilman mikrofonia",
+    pt: "Guarde uma nota na mente e murmure-a sem microfone",
+    ja: "音を頭の中に保って、マイクなしでハミングで返す"
   }),
   tag: text({
     "de": "Töne treffen",
@@ -57,7 +61,9 @@ registerArticle({
     "ar": "إصابة النغمة",
     "sv": "Träffa tonen",
     "el": "Πώς να πετύχεις τη νότα",
-    fi: "Säveleen osuminen"
+    fi: "Säveleen osuminen",
+    pt: "Acertar as notas",
+    ja: "音の高さを合わせる"
   }),
   render: articleBody(html({
     de: `
@@ -779,6 +785,96 @@ registerArticle({
         <h3>Mukaan kertosäkeeseen</h3>
         <p>Soita tutun kertosäkeen alku ja pysäytä heti ensimmäisen sävelen jälkeen. Palaa muutama sekunti taaksepäin. Hyräile sävel hiljaa ennen kuin laulu alkaa. Mihin osut, kun yrität uudelleen ja laulat ensimmäisen sanan suoraan?</p>
         <p>Jos haluat palautetta mikrofonin kautta, kokeile harjoitusta <strong>Laula sävelasteita</strong>.</p>
+      </div>`,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>Você ainda ouve a nota quando ela se cala?</h2>
+        <p class="article-lead">Escolha uma nota confortável para murmurar. Deixe-a sumir. Ouça-a de novo na cabeça e então murmure em “mmm”. Este experimento não precisa de microfone.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Nota grave</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Nota média</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Nota aguda</button>
+        </div>
+        <p>Continue murmurando e toque no mesmo botão outra vez. Sua voz está acima da nota, abaixo ou exatamente nela? Na dúvida, deslize um pouco para cima. Se a distância aumentar, tente deslizar para baixo.</p>
+
+        <div class="article-highlight-box">
+          <h3>A segunda nota é mais aguda ou mais grave?</h3>
+          <p>Ouça os dois pares e decida para que lado cada um vai. Por enquanto, só ouça. Depois toque cada par de novo e repita murmurando só a segunda nota.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par de notas A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Par de notas B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Onde os dois pares chegam?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>O par <strong>A</strong> sobe e o par <strong>B</strong> desce. Os dois chegam à mesma nota. Continue murmurando a segunda nota de A enquanto toca B. A primeira nota soa acima da sua voz. Se você manteve a altura, a segunda coincide com ela.</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Conferir a nota-alvo</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>Por que você ouve antes de conseguir cantar?</h3>
+        <p>Para dizer “mais aguda”, basta <strong>comparar</strong> duas notas. Para repetir uma delas cantando, também é preciso <strong>imaginar</strong> a altura no silêncio. Depois, a voz precisa <strong>começar</strong> exatamente nessa altura, desde o primeiro “mmm”. Dá para ouvir na hora que você começou baixo demais e mesmo assim precisar de um momento para achar a nota.</p>
+        <p>Tente de novo. Desta vez, murmure junto enquanto a nota ainda soa. Pare por um momento e volte no silêncio. Quando isso ficar fácil, espere mais uma respiração antes de começar.</p>
+
+        <h3>Um pouquinho alto ou uma oitava inteira acima?</h3>
+        <p>Os dois exemplos começam na nota grave de antes. Quanto a sua voz precisaria subir em cada um?</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Pequena diferença</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Uma oitava</button>
+        </div>
+        <p>No primeiro exemplo, a segunda nota está menos de um semitom acima. Uma pequena correção basta. No segundo, as duas notas são <strong>Ré</strong>. O Ré agudo vibra duas vezes mais rápido. As duas notas se fundem tão bem que talvez você cante uma oitava inteira acima sem perceber de início.</p>
+        <p>Se o Ré grave for grave demais para você, use o Ré agudo como alvo. Agora você pode prestar atenção em pequenas correções para cima ou para baixo em uma região confortável.</p>
+
+        <h3>Entrar no refrão</h3>
+        <p>Toque o começo de um refrão conhecido e pause logo depois da primeira nota. Volte alguns segundos. Murmure a nota baixinho antes de a voz entrar. Onde você chega quando tenta de novo, desta vez cantando logo a primeira palavra?</p>
+        <p>Se quiser um retorno pelo microfone, experimente <strong>Cantar graus</strong>.</p>
+      </div>`,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">聴く実験</span>
+        <h2>静かになっても、その音はまだ聞こえる？</h2>
+        <p class="article-lead">楽にハミングできる音を選びましょう。音が消えるまで待ちます。頭の中でもう一度鳴らしてから、「ンー」とハミングします。この実験にマイクはいりません。</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ 低い音</button>
+          <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ 真ん中の音</button>
+          <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ 高い音</button>
+        </div>
+        <p>ハミングを続けながら、同じボタンをもう一度タップします。声は、音より上ですか、下ですか、ぴったりですか？ わからないときは、ハミングしながら少し上へ滑らせてみましょう。差が広がるなら、下へ滑らせます。</p>
+
+        <div class="article-highlight-box">
+          <h3>2つ目の音は、高い？ 低い？</h3>
+          <p>2つの組を聴いて、それぞれどちらへ動くかを決めましょう。まずは聴くだけです。次に、もう一度鳴らして、2つ目の音だけをハミングで返します。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 2つの音 A</button>
+            <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 2つの音 B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>2つの組は、どこに着く？</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>A</strong>は上がり、<strong>B</strong>は下がります。でも、着くのは同じ音です。Aの2つ目の音をハミングしたまま、Bを鳴らしましょう。1つ目の音は、声より上に聞こえます。高さを保てていれば、2つ目の音はぴったり重なります。</p>
+              <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ 目標の音を確かめる</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>聴き分けられるのに、すぐに歌えないのはなぜ？</h3>
+        <p>「高い」と答えるには、2つの音を<strong>比べる</strong>だけで足ります。歌って返すには、静けさの中で高さを<strong>思い浮かべる</strong>必要もあります。そして声は、最初の「ンー」から、ちょうどその高さで<strong>始まらなければ</strong>なりません。低すぎたとすぐにわかっても、合わせるまでに少し時間がかかるのは、そのためです。</p>
+        <p>もう一度やってみましょう。今度は、音が鳴っている間からいっしょにハミングします。少しだけ止めて、静けさの中でまた入ります。楽にできるようになったら、始める前に、もう一息長く待ちましょう。</p>
+
+        <h3>少しだけ高い？ それとも1オクターブ上？</h3>
+        <p>どちらの例も、さっきの低い音から始まります。それぞれ、声をどのくらい上げればいいでしょう？</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 小さな差</button>
+          <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ 1オクターブ</button>
+        </div>
+        <p>1つ目の例では、2つ目の音は、半音より少ない差で高くなっています。少し直すだけで足ります。2つ目の例では、どちらも<strong>D</strong>です。高いDは、2倍の速さで振動します。2つの音はとてもよく溶け合うので、1オクターブ上で歌っていても、はじめは気づかないかもしれません。</p>
+        <p>低いDが低すぎるなら、高いDを目標にしましょう。楽な音域で、小さな上下の直しに集中できます。</p>
+
+        <h3>サビの出だしに合わせて</h3>
+        <p>知っている曲のサビの出だしを鳴らして、最初の音のすぐあとで止めます。数秒戻って、歌が始まる前に、その音を小さくハミングします。もう一度、今度は最初の言葉からすぐに歌うと、どこに着きますか？</p>
+        <p>マイクで確かめたいときは、<strong>音階の音を歌う</strong>の練習を試してみましょう。</p>
       </div>`
   }))
 });

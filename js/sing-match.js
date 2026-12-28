@@ -122,7 +122,7 @@ function getSingIntervalLevelLabel(lvl) {
 }
 
 function getSingDegreeLevelLabel(lvl) {
-  const lab = (syl) => getSolfegeDisplayLabel(syl);
+  const lab = (syl) => getSolfegeDisplayLabel(syl, "major");
   const names = {
     1: `${lab("Do")}, ${lab("Mi")}, ${lab("Sol")}`,
     2: `${lab("Do")}–${lab("Fa")}`,

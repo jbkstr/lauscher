@@ -1431,4 +1431,224 @@ registerCircle({
       "trick": "Ainoa, joka opetellaan ulkoa: yksi alennusmerkki avaimen vieressä on aina F-duuri.",
       "vibe": "Lämmin ja maanläheinen, kuorojen, käyrätorven ja folkballadien suosikki."
     }
+  },
+  pt: {
+    "C": {
+      "sig": "0 acidentes",
+      "major": "Dó maior",
+      "minor": "Lá menor",
+      "enharmonic": "",
+      "acc": "Nenhum sustenido ou bemol (só as teclas brancas do piano)",
+      "trick": "Ponto zero do círculo, às 12 horas: todas as notas naturais servem de referência.",
+      "vibe": "Aberta e neutra: ideal para começar, para coro e para leitura."
+    },
+    "G": {
+      "sig": "1 sustenido (♯)",
+      "major": "Sol maior",
+      "minor": "Mi menor",
+      "enharmonic": "",
+      "acc": "1♯: Fá♯ (sensível de Sol)",
+      "trick": "Último sustenido (Fá♯) + 1 semitom acima = Sol maior.",
+      "vibe": "Aberta e ressonante no violão, nas cordas e no folk/pop."
+    },
+    "D": {
+      "sig": "2 sustenidos (♯)",
+      "major": "Ré maior",
+      "minor": "Si menor",
+      "enharmonic": "",
+      "acc": "2♯: Fá♯, Dó♯",
+      "trick": "Último sustenido = Dó♯ → 1 semitom acima = Ré maior.",
+      "vibe": "Tonalidade radiante para cordas, rock e orquestra."
+    },
+    "A": {
+      "sig": "3 sustenidos (♯)",
+      "major": "Lá maior",
+      "minor": "Fá♯ menor",
+      "enharmonic": "",
+      "acc": "3♯: Fá♯, Dó♯, Sol♯",
+      "trick": "Último sustenido = Sol♯ → 1 semitom acima = Lá maior.",
+      "vibe": "Quente e brilhante no violão, no violino e na voz."
+    },
+    "E": {
+      "sig": "4 sustenidos (♯)",
+      "major": "Mi maior",
+      "minor": "Dó♯ menor",
+      "enharmonic": "",
+      "acc": "4♯: Fá♯, Dó♯, Sol♯, Ré♯",
+      "trick": "Último sustenido = Ré♯ → 1 semitom acima = Mi maior.",
+      "vibe": "A casa da guitarra, do blues e do rock clássico."
+    },
+    "B": {
+      "sig": "5 sustenidos (♯) / 7♭",
+      "major": "Si maior",
+      "minor": "Sol♯ menor",
+      "enharmonic": "Enarmônica: Dó♭ maior (7♭) / Lá♭ menor",
+      "acc": "5♯: Fá♯, Dó♯, Sol♯, Ré♯, Lá♯",
+      "trick": "Último sustenido = Lá♯ → 1 semitom acima = Si maior.",
+      "vibe": "Surpreendentemente confortável sob os dedos no piano (usa as 5 teclas pretas)."
+    },
+    "F#": {
+      "sig": "6 sustenidos / 6 bemóis",
+      "major": "Fá♯ maior",
+      "minor": "Ré♯ / Mi♭ menor",
+      "enharmonic": "Ponte enarmônica às 6 horas: Fá♯ maior (6♯) soa exatamente igual a Sol♭ maior (6♭: Sol♭–Lá♭–Si♭–Dó♭–Ré♭–Mi♭–Fá).",
+      "acc": "6♯: Fá♯, Dó♯, Sol♯, Ré♯, Lá♯, Mi♯  (ou 6♭: Si♭, Mi♭, Lá♭, Ré♭, Sol♭, Dó♭)",
+      "trick": "Bem em frente a Dó maior (polo do trítono!): daqui em diante, os bemóis costumam ser mais fáceis de ler.",
+      "vibe": "Cor rica e cintilante, querida no gospel, no R&B e no impressionismo."
+    },
+    "Db": {
+      "sig": "5 bemóis (♭) / 7♯",
+      "major": "Ré♭ maior",
+      "minor": "Si♭ menor",
+      "enharmonic": "Enarmônica: Dó♯ maior (7♯) / Lá♯ menor",
+      "acc": "5♭: Si♭, Mi♭, Lá♭, Ré♭, Sol♭",
+      "trick": "O penúltimo bemol é Ré♭ → Ré♭ maior!",
+      "vibe": "Aveludada e romântica, a favorita de pianistas de jazz e baladas."
+    },
+    "Ab": {
+      "sig": "4 bemóis (♭)",
+      "major": "Lá♭ maior",
+      "minor": "Fá menor",
+      "enharmonic": "",
+      "acc": "4♭: Si♭, Mi♭, Lá♭, Ré♭",
+      "trick": "Penúltimo bemol = Lá♭ → Lá♭ maior.",
+      "vibe": "Macia e ampla: um clássico para standards de jazz, soul e sopros."
+    },
+    "Eb": {
+      "sig": "3 bemóis (♭)",
+      "major": "Mi♭ maior",
+      "minor": "Dó menor",
+      "enharmonic": "",
+      "acc": "3♭: Si♭, Mi♭, Lá♭",
+      "trick": "Penúltimo bemol = Mi♭ → Mi♭ maior.",
+      "vibe": "Nobre e forte para metais, sax alto e orquestra sinfônica."
+    },
+    "Bb": {
+      "sig": "2 bemóis (♭)",
+      "major": "Si♭ maior",
+      "minor": "Sol menor",
+      "enharmonic": "",
+      "acc": "2♭: Si♭, Mi♭",
+      "trick": "Penúltimo bemol = Si♭ → Si♭ maior.",
+      "vibe": "A tonalidade de gala da big band, do trompete, do clarinete e do jazz moderno."
+    },
+    "F": {
+      "sig": "1 bemol (♭)",
+      "major": "Fá maior",
+      "minor": "Ré menor",
+      "enharmonic": "",
+      "acc": "1♭: Si♭ (o Si desce para Si♭)",
+      "trick": "A única que se decora: um só bemol ao lado da clave é sempre Fá maior.",
+      "vibe": "Quente e terrosa, querida em coros, na trompa e em baladas folk."
+    }
+  },
+  ja: {
+    "C": {
+      "sig": "調号なし",
+      "major": "ハ長調",
+      "minor": "イ短調",
+      "enharmonic": "",
+      "acc": "♯も♭もなし（ピアノの白鍵だけ）",
+      "trick": "五度圏の12時、出発点です。すべての幹音が基準になります。",
+      "vibe": "開いて素直な響き。はじめての練習、合唱、初見読譜にぴったりです。"
+    },
+    "G": {
+      "sig": "♯1つ",
+      "major": "ト長調",
+      "minor": "ホ短調",
+      "enharmonic": "",
+      "acc": "♯1つ：F♯（Gへの導音）",
+      "trick": "最後の♯（F♯）の半音上がト長調（G）。",
+      "vibe": "アコースティックギター、弦楽器、フォークやポップスで開放的に響きます。"
+    },
+    "D": {
+      "sig": "♯2つ",
+      "major": "ニ長調",
+      "minor": "ロ短調",
+      "enharmonic": "",
+      "acc": "♯2つ：F♯、C♯",
+      "trick": "最後の♯はC♯ → 半音上がニ長調（D）。",
+      "vibe": "弦楽器、ロック、オーケストラで輝かしく響く調です。"
+    },
+    "A": {
+      "sig": "♯3つ",
+      "major": "イ長調",
+      "minor": "嬰ヘ短調",
+      "enharmonic": "",
+      "acc": "♯3つ：F♯、C♯、G♯",
+      "trick": "最後の♯はG♯ → 半音上がイ長調（A）。",
+      "vibe": "ギター、ヴァイオリン、歌で、温かく明るく響きます。"
+    },
+    "E": {
+      "sig": "♯4つ",
+      "major": "ホ長調",
+      "minor": "嬰ハ短調",
+      "enharmonic": "",
+      "acc": "♯4つ：F♯、C♯、G♯、D♯",
+      "trick": "最後の♯はD♯ → 半音上がホ長調（E）。",
+      "vibe": "エレキギター、ブルース、クラシックロックの本場です。"
+    },
+    "B": {
+      "sig": "♯5つ／♭7つ",
+      "major": "ロ長調",
+      "minor": "嬰ト短調",
+      "enharmonic": "異名同音：変ハ長調（♭7つ）／変イ短調",
+      "acc": "♯5つ：F♯、C♯、G♯、D♯、A♯",
+      "trick": "最後の♯はA♯ → 半音上がロ長調（B）。",
+      "vibe": "ピアノでは意外なほど指になじみます（黒鍵5つをすべて使います）。"
+    },
+    "F#": {
+      "sig": "♯6つ／♭6つ",
+      "major": "嬰ヘ長調",
+      "minor": "嬰ニ短調／変ホ短調",
+      "enharmonic": "6時の位置の異名同音：嬰ヘ長調（♯6つ）は、変ト長調（♭6つ：G♭–A♭–B♭–C♭–D♭–E♭–F）とまったく同じ響きです。",
+      "acc": "♯6つ：F♯、C♯、G♯、D♯、A♯、E♯（♭6つなら：B♭、E♭、A♭、D♭、G♭、C♭）",
+      "trick": "ハ長調の真向かい（トライトーンの対極！）。ここからは♭で読むほうが楽なこともあります。",
+      "vibe": "豊かでつややかな音色。ゴスペル、R&B、印象派で好まれます。"
+    },
+    "Db": {
+      "sig": "♭5つ／♯7つ",
+      "major": "変ニ長調",
+      "minor": "変ロ短調",
+      "enharmonic": "異名同音：嬰ハ長調（♯7つ）／嬰イ短調",
+      "acc": "♭5つ：B♭、E♭、A♭、D♭、G♭",
+      "trick": "最後から2番目の♭がD♭ → 変ニ長調！",
+      "vibe": "ビロードのようにロマンチック。ジャズピアノやバラードで愛されます。"
+    },
+    "Ab": {
+      "sig": "♭4つ",
+      "major": "変イ長調",
+      "minor": "ヘ短調",
+      "enharmonic": "",
+      "acc": "♭4つ：B♭、E♭、A♭、D♭",
+      "trick": "最後から2番目の♭がA♭ → 変イ長調。",
+      "vibe": "やわらかく広がる響き。ジャズのスタンダード、ソウル、管楽器の定番です。"
+    },
+    "Eb": {
+      "sig": "♭3つ",
+      "major": "変ホ長調",
+      "minor": "ハ短調",
+      "enharmonic": "",
+      "acc": "♭3つ：B♭、E♭、A♭",
+      "trick": "最後から2番目の♭がE♭ → 変ホ長調。",
+      "vibe": "金管楽器、アルトサックス、オーケストラで気高く力強く響きます。"
+    },
+    "Bb": {
+      "sig": "♭2つ",
+      "major": "変ロ長調",
+      "minor": "ト短調",
+      "enharmonic": "",
+      "acc": "♭2つ：B♭、E♭",
+      "trick": "最後から2番目の♭がB♭ → 変ロ長調。",
+      "vibe": "ビッグバンド、トランペット、クラリネット、吹奏楽の中心になる調です。"
+    },
+    "F": {
+      "sig": "♭1つ",
+      "major": "ヘ長調",
+      "minor": "ニ短調",
+      "enharmonic": "",
+      "acc": "♭1つ：B♭（BがB♭に下がる）",
+      "trick": "これだけは覚えましょう。♭が1つなら、いつもヘ長調です。",
+      "vibe": "温かくのどかな響き。合唱、ホルン、フォークのバラードで好まれます。"
+    }
   }}, "circleData");

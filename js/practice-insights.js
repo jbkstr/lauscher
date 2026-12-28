@@ -158,7 +158,8 @@ function makeSolfegeFocusConfig(isMinor, scale) {
     label: key => {
       const step = getSolfegeScaleSteps(isMinor ? "minor" : "major", scale).find(st => st.key === key);
       if (!step) return key;
-      return key === "Do_high" ? `${step.syllable} ↑` : step.syllable;
+      const name = getSolfegeSyllableName(step.syllable, isMinor ? "minor" : "major");
+      return key === "Do_high" ? `${name} ↑` : name;
     }
   };
 }

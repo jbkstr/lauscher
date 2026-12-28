@@ -19,7 +19,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
-    fi: "Näin se toimii: Tabulatuuri"
+    fi: "Näin se toimii: Tabulatuuri",
+    pt: "Como funciona • Tablatura",
+    ja: "仕組み • タブ譜"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -37,7 +39,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ar": "كيف يعمل تمرين «وضع الأصابع»",
     sv: "Så fungerar ”Sätt greppen”",
     el: "Πώς λειτουργεί το «Βρες τα τάστα»",
-    fi: "Näin ”Etsi otteet” toimii"
+    fi: "Näin ”Etsi otteet” toimii",
+    pt: "Como funciona “Marcar as casas”",
+    ja: "「フレットを探す」の仕組み"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -55,7 +59,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار.",
     sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan.",
     el: "Εδώ τοποθετείς εσύ: διαβάζεις μια νότα ή μια συγχορδία και πατάς χορδή και τάστο στην ταστιέρα.",
-    fi: "Täällä asetat sormet itse: luet sävelen tai soinnun ja napautat kieltä ja nauhaa otelaudalla."
+    fi: "Täällä asetat sormet itse: luet sävelen tai soinnun ja napautat kieltä ja nauhaa otelaudalla.",
+    pt: "Aqui é você quem marca: leia uma nota ou um acorde e toque na corda e na casa certas no braço.",
+    ja: "ここでは、自分で場所を決めます。音やコードを読んで、指板の弦とフレットをタップしましょう。"
   }),
   sections: html({
     de: `
@@ -568,6 +574,70 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>Näppäimistöllä</h4>
         <p>Nuolinäppäimillä liikut otelaudalla, Enter tai välilyönti napauttaa kohtaa ja Delete tyhjentää kielen. Kun pikanäppäimet ovat käytössä, numeronäppäin asettaa kyseisen nauhan nykyiselle kielelle.</p>
+      </div>
+    `,
+    pt: `
+      <h3>Como funciona uma rodada</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Leia:</strong> o palco mostra o nome de uma nota ou de um acorde. O braço está disposto como na tablatura, com a corda aguda em cima.</li>
+        <li><strong>2. Marque:</strong> toque na corda e na casa. Cada nota soa. Nos acordes, um segundo toque transforma a nota em <strong>X</strong>: essa corda não é tocada. O terceiro toque limpa o lugar. Toque em outra casa da mesma corda para mover o dedo.</li>
+        <li><strong>3. Confira:</strong> notas contam na hora. Nos acordes, toque em <strong>Conferir</strong> quando a forma estiver pronta.</li>
+        <li><strong>4. Erros:</strong> só o que não serve é marcado. <strong>Solução</strong> mostra então como o acorde deveria soar. <strong>Próximo</strong> mostra a resposta.</li>
+      </ul>
+
+      <h3>Os cinco níveis</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nível 1, uma nota:</strong> notas naturais até a casa 4. Basta um lugar certo; depois, círculos mostram os outros.</li>
+        <li><strong>Nível 2, todos os lugares:</strong> as doze notas em trechos até a casa 12. Aqui você procura todos os lugares em que a nota está.</li>
+        <li><strong>Nível 3, acordes abertos:</strong> oito acordes com cordas soltas.</li>
+        <li><strong>Nível 4, acordes de sétima:</strong> oito acordes abertos com sétima.</li>
+        <li><strong>Nível 5, pestana e power chords:</strong> formas móveis até a casa 9, sem cordas soltas.</li>
+      </ul>
+      <p>Os níveis 1 e 2 também existem para baixo; os níveis de acordes são só para violão e guitarra.</p>
+
+      <h3>Quando uma forma vale</h3>
+      <ul class="article-steps-list">
+        <li><strong>Só notas do acorde:</strong> nenhuma nota sobra e nenhuma falta. Em acordes de sétima, a quinta pode ficar de fora, como no C7 comum.</li>
+        <li><strong>Fundamental embaixo:</strong> a nota mais grave é a fundamental.</li>
+        <li><strong>Tocável:</strong> quatro dedos bastam. Não precisa ser a forma mais conhecida, e muitas vezes três cordas já são suficientes.</li>
+        <li><strong>Cordas em silêncio:</strong> uma corda com X e uma corda sem marca valem o mesmo: nenhuma soa. O X ajuda a pensar, mas não é obrigatório. Uma corda solta que soa leva o 0.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Usar o teclado do computador</h4>
+        <p>As setas movem você pelo braço, Enter ou espaço marca o lugar, e Delete limpa a corda. Com os atalhos de teclado ativos, uma tecla numérica marca a casa correspondente na corda atual.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 読む：</strong>ステージに音名かコード名が表示されます。指板はタブ譜と同じ向きで、いちばん上が高い弦です。</li>
+        <li><strong>2. 置く：</strong>弦とフレットをタップします。どの音も鳴ります。コードでは、2回目のタップで音が<strong>X</strong>（弾かない弦）に変わり、3回目で消えます。同じ弦の別のフレットをタップすると、指が移ります。</li>
+        <li><strong>3. 確認する：</strong>単音はすぐに判定されます。コードは、形ができたら<strong>確認</strong>をタップします。</li>
+        <li><strong>4. 間違えたとき：</strong>合わないところだけに印が付きます。<strong>正解</strong>で、コードの本来の響きを聴けます。<strong>次へ</strong>で答えが表示されます。</li>
+      </ul>
+
+      <h3>5つのレベル</h3>
+      <ul class="article-steps-list">
+        <li><strong>レベル1、1つの音：</strong>4フレットまでの幹音。正しい場所を1か所見つければ十分で、ほかの場所は輪で示されます。</li>
+        <li><strong>レベル2、すべての場所：</strong>12フレットまでを区切って、12の音すべてを扱います。その音がある場所を、全部探しましょう。</li>
+        <li><strong>レベル3、オープンコード：</strong>開放弦を使う8つのコード。</li>
+        <li><strong>レベル4、七の和音：</strong>7thを加えた8つのオープンコード。</li>
+        <li><strong>レベル5、バレーコードとパワーコード：</strong>9フレットまでの、開放弦を使わないずらせる形。</li>
+      </ul>
+      <p>レベル1と2はベースでも練習できます。コードのレベルはギターだけです。</p>
+
+      <h3>正解になる形</h3>
+      <ul class="article-steps-list">
+        <li><strong>コードの音だけ：</strong>余分な音も、足りない音もないこと。七の和音では、よく使うC7のように、5度を省いてもかまいません。</li>
+        <li><strong>根音がいちばん下：</strong>いちばん低い音が根音です。</li>
+        <li><strong>弾ける形：</strong>指4本で押さえられること。いちばん有名な形でなくてもよく、弦が3本で足りることもよくあります。</li>
+        <li><strong>鳴らさない弦：</strong>Xの付いた弦も、触れていない弦も扱いは同じで、どちらも鳴りません。Xは考えを整理するためのもので、必須ではありません。鳴らす開放弦には0を付けます。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>キーボードで操作する</h4>
+        <p>矢印キーで指板の上を移動し、Enterかスペースでその場所をタップ、Deleteでその弦を消します。キーボードショートカットをオンにすると、数字キーで今の弦のそのフレットに置けます。</p>
       </div>
     `
   })

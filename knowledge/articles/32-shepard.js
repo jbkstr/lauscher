@@ -21,7 +21,9 @@ registerArticle({
     "ar": "السلم الموسيقي الذي لا ينتهي",
     "sv": "Skalan som aldrig tar slut",
     "el": "Η κλίμακα που δεν τελειώνει ποτέ",
-    fi: "Asteikko, joka ei lopu koskaan"
+    fi: "Asteikko, joka ei lopu koskaan",
+    pt: "A escala que nunca termina",
+    ja: "終わらない音階"
   }),
   subtitle: text({
     "de": "Hör die Shepard-Tonleiter und entdecke, wie drei Stimmen eine endlose Treppe bilden.",
@@ -39,7 +41,9 @@ registerArticle({
     "ar": "استمع إلى سلّم شيبرد واكتشف كيف تشكّل ثلاثة أصوات درجًا لا نهاية له.",
     "sv": "Lyssna på Shepard-skalan och upptäck hur tre stämmor bildar en oändlig trappa.",
     "el": "Άκου την κλίμακα του Σέπαρντ και ανακάλυψε πώς τρεις φωνές φτιάχνουν ατελείωτα σκαλοπάτια.",
-    fi: "Kuuntele Shepardin asteikko ja selvitä, miten kolme ääntä rakentaa loputtomat portaat."
+    fi: "Kuuntele Shepardin asteikko ja selvitä, miten kolme ääntä rakentaa loputtomat portaat.",
+    pt: "Ouça a escala de Shepard e descubra como três vozes constroem uma escada sem fim.",
+    ja: "シェパード・トーンを聴いて、3つの声が終わりのない階段を作る仕組みを見つける"
   }),
   tag: text({
     "de": "Hörillusion",
@@ -57,7 +61,9 @@ registerArticle({
     "ar": "خداع سمعي",
     "sv": "Ljudillusion",
     "el": "Ακουστική πλάνη",
-    fi: "Kuuloharha"
+    fi: "Kuuloharha",
+    pt: "Ilusão auditiva",
+    ja: "音の錯覚"
   }),
   render: articleBody(html({
     de: `
@@ -795,6 +801,98 @@ registerArticle({
         <h3>Kun seuraavan kerran kuuntelet musiikkia</h3>
         <p>Kiinnitä huomiota bassoon, kun musiikki seuraavan kerran nousee pitkään kohti kertosäettä. Nouseeko basso melodian mukana, pysyykö se yhdellä sävelellä vai alkaako se matkan varrella uudelleen alempaa? Soita kohta kahdesti ja seuraa joka kerta eri ääntä.</p>
         <p>Taajuusharjoituksissa voit harjoitella matalan, keskimmäisen ja korkean alueen erottamista yksittäisillä siniäänillä.</p>
+      </div>`,
+    pt: `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Experimento de escuta</span>
+        <h2>Até que altura vai a escada?</h2>
+        <p class="article-lead">O Lauschebär construiu uma escada de sons. Feche os olhos e mova a mão um pouco a cada passo. Onde está a sua mão quando a última nota some?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>A escada de sons</span><span class="demo-action">Tocar</span></button>
+        <p>Quanto a última nota soa mais aguda que a primeira? Dê um palpite. Um passo pequeno, uma oitava ou até várias oitavas?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Só a primeira e a última nota</span><span class="demo-action">Tocar</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Até onde você chegou?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Você está de volta ao começo. Depois de doze semitons, ouve-se exatamente o mesmo som do início. Neste exemplo, você deu três voltas. Se a sua mão está lá no alto, a ilusão funcionou.</p>
+          </div>
+        </details>
+
+        <h3>Quem dá o próximo passo?</h3>
+        <p>Imagine três pessoas cantando a mesma melodia. Uma voz canta no grave, a segunda uma oitava acima e a terceira mais uma oitava acima. As três sobem juntas, um semitom por vez.</p>
+        <p>Agora a voz mais aguda fica cada vez mais fraca. Ao mesmo tempo, uma voz suave lá embaixo aparece com mais clareza. Você consegue seguir a subida, embora o som como um todo continue na mesma região. Essa ilusão se chama <strong>escala de Shepard</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ouça as três camadas</h3>
+          <p>O Lauschebär usa tons senoidais puros como vozes. Cada barra representa um som do ciclo. A altura dela mostra o volume daquela camada na mistura. Comece por cima.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Camada aguda</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Tocar</span></button>
+          <p>As notas sobem e somem quase sem que se perceba. Quando você as perde?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Camada grave</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Tocar</span></button>
+          <p>Esta começa no silêncio. Você ouve as notas graves aparecendo aos poucos?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Camada média</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Tocar</span></button>
+          <p>Esta voz é mais forte no meio do ciclo. Ela liga as outras duas.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Um ciclo com todas</span><span class="demo-action">Tocar</span></button>
+          <p>No fim, a voz grave tem a mesma altura e o mesmo volume que a voz média tinha no começo. A voz média ocupou o lugar da aguda. Agora o próximo ciclo pode começar.</p>
+        </div>
+
+        <h3>Dá para descer também?</h3>
+        <p>Vire a escada. Qual ponta precisa sumir agora para a descida continuar?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Descer a escada</span><span class="demo-action">Tocar</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Conferir a direção</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Desta vez, é a voz mais grave que some. Uma nova entra em cima. Se você ouvir a passagem, preste atenção na próxima vez só na distância entre dois sons seguidos.</p>
+          </div>
+        </details>
+
+        <h3>Na próxima vez que ouvir música</h3>
+        <p>Quando ouvir uma longa subida até o refrão, preste atenção no baixo. Ele sobe com a melodia, fica em uma nota ou recomeça mais grave no caminho? Toque o trecho duas vezes e siga uma voz diferente em cada uma.</p>
+        <p>No treino de frequências, você pratica distinguir os registros grave, médio e agudo com tons senoidais isolados.</p>
+      </div>`,
+    ja: `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">聴く実験</span>
+        <h2>この音階は、どこまで上がる？</h2>
+        <p class="article-lead">Lauschebärが、音で階段を作りました。目を閉じて、1段ごとに手を少しずつ動かしましょう。最後の音が消えるとき、手はどこにありますか？</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>音の階段</span><span class="demo-action">再生</span></button>
+        <p>最後の音は、最初の音よりどのくらい高く聞こえますか？ 予想してみましょう。小さな1歩？ 1オクターブ？ それとも何オクターブも？</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>最初と最後の音だけ</span><span class="demo-action">再生</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>どこまで来た？</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>始めの場所に戻っています。半音を12回上がると、始まりとまったく同じ響きになります。この例では、3周しました。手がずっと上にあるなら、錯覚は大成功です。</p>
+          </div>
+        </details>
+
+        <h3>次の1段は、誰が上がる？</h3>
+        <p>同じメロディを歌う3人を思い浮かべてください。1人は低く、2人目は1オクターブ上、3人目はさらに1オクターブ上で歌います。3人いっしょに、半音ずつ上がっていきます。</p>
+        <p>いちばん高い声が、だんだん小さくなります。同時に、下から静かな声がはっきり聞こえてきます。響き全体は同じ音域にとどまっているのに、上がっていくように聞こえます。この錯覚を<strong>シェパード・トーン（無限音階）</strong>と呼びます。</p>
+
+        <div class="article-highlight-box">
+          <h3>3つの層を聴く</h3>
+          <p>Lauschebärは、声の代わりに純粋なサイン波を使います。どの棒も、1周の中の1つの響きを表します。高さは、混ぜたときのその層の大きさです。上から始めましょう。</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>高い層</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">再生</span></button>
+          <p>音は、ほとんど気づかないうちに、上がりながら消えていきます。どこで聞こえなくなりますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>低い層</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">再生</span></button>
+          <p>こちらは静けさの中から始まります。低い音が、少しずつ前に出てくるのが聞こえますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>真ん中の層</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">再生</span></button>
+          <p>この声は、途中の真ん中でいちばん強くなります。ほかの2つをつなぎます。</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>1周をいっしょに</span><span class="demo-action">再生</span></button>
+          <p>終わりでは、低い声が、始まりの真ん中の声と同じ高さ、同じ大きさになります。真ん中の声は、高い声の場所に来ています。これで、次の1周を始められます。</p>
+        </div>
+
+        <h3>下りもできる？</h3>
+        <p>階段を逆さまにしましょう。下り続けるには、今度はどちらの端が消えればいいでしょう？</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>階段を下りる</span><span class="demo-action">再生</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>方向を確かめる</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>今度は、いちばん低い声が消えていきます。上から、新しい声が入ってきます。入れ替わりに気づいたら、次は、隣り合う響きの間の幅だけを聴いてみましょう。</p>
+          </div>
+        </details>
+
+        <h3>次に音楽を聴くときに</h3>
+        <p>サビへ向かって長く上がっていくところで、ベースに耳をすませましょう。メロディといっしょに上がりますか？ 同じ音にとどまりますか？ それとも、途中でまた低いところから始まりますか？ その場面を2回鳴らして、毎回違う声を追いましょう。</p>
+        <p>周波数の練習では、1つずつのサイン波で、低音、中音、高音の聴き分けを練習できます。</p>
       </div>`
   }))
 });

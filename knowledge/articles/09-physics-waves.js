@@ -21,7 +21,9 @@ registerArticle({
     "ar": "الائتلاف والتنافر: رقص الموجات الصوتية",
     sv: "Konsonans & dissonans: ljudvågor som dansar",
     el: "Συμφωνία και διαφωνία: ηχητικά κύματα που χορεύουν",
-    fi: "Konsonanssi ja dissonanssi: tanssivat ääniaallot"
+    fi: "Konsonanssi ja dissonanssi: tanssivat ääniaallot",
+    pt: "Consonância e dissonância: ondas sonoras que dançam",
+    ja: "協和と不協和：踊る音の波"
   }),
   subtitle: text({
     "de": "Vom Spektrum über die kritische Bandbreite bis zur Magie des Kontexts",
@@ -39,7 +41,9 @@ registerArticle({
     "ar": "من بساطة النسب إلى عرض النطاق الحرج والسياق الموسيقي",
     sv: "Från enkla talförhållanden till kritisk bandbredd och musikaliskt sammanhang",
     el: "Από τις απλές αναλογίες ως το κρίσιμο εύρος ζώνης και τα μουσικά συμφραζόμενα",
-    fi: "Yksinkertaisista lukusuhteista kriittiseen kaistaan ja musiikilliseen yhteyteen"
+    fi: "Yksinkertaisista lukusuhteista kriittiseen kaistaan ja musiikilliseen yhteyteen",
+    pt: "Das proporções simples à banda crítica e ao contexto musical",
+    ja: "比率の単純さから、臨界帯域、音楽の前後関係まで"
   }),
   tag: text({
     "de": "Physik & Akustik",
@@ -57,7 +61,9 @@ registerArticle({
     "ar": "الفيزياء والصوتيات",
     sv: "Fysik & akustik",
     el: "Φυσική και ακουστική",
-    fi: "Fysiikka ja akustiikka"
+    fi: "Fysiikka ja akustiikka",
+    pt: "Física e acústica",
+    ja: "物理と音響"
   }),
   render: articleBody(html({
     de: `
@@ -1912,6 +1918,238 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Yksinään: C4 + H4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ Yhteydessä: Cmaj7 (C–E–G–H)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    pt: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Física &amp; psicoacústica</span>
+        <h2>Dissonância não é “errada”: é movimento para a frente!</h2>
+        <p class="article-lead">
+          No começo, muita gente acha que <strong>consonância</strong> é “bonita” e <strong>dissonância</strong> é “defeituosa”. Na verdade, elas são o yin e o yang da narrativa sonora: consonância é <em>repouso e chegada</em>, e dissonância é <em>impulso, tempero e desejo</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Teste rápido de escuta: a tensão pede alívio</h4>
+          <p>Ouça primeiro a pura consonância parada e depois um atrito suspenso que se resolve com clareza em casa:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Só consonância (parada)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Atrito → resolução</button>
+          </div>
+        </div>
+
+        <h3>1. Nada de preto &amp; branco: um espectro de 4 níveis</h3>
+        <p>
+          Pitágoras descobriu em uma corda dividida: quanto menores os números inteiros na proporção de frequências, mais perfeitamente duas notas se fundem. A teoria divide os intervalos em quatro cores vivas:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. Consonância perfeita (fusão completa)</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">Oitava (2:1), quinta justa (3:2) &amp; quarta justa (4:3): tão puras e encaixadas que quase se ouve um único som. Feitas para power chords, bordões e finais ressonantes.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Oitava (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ 5ª (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ 4ª (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. Consonância imperfeita (quente &amp; colorida)</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">Terças e sextas maiores &amp; menores: independência suficiente para brilhar com calor maior ou menor. Curiosidade: teóricos do início da Idade Média tratavam as terças como dissonâncias, antes de o Renascimento fazer delas o coração da harmonia!</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ 3ª maior (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ 3ª menor (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ 6ª maior (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. Dissonância suave (movimento &amp; soul)</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">A 2ª maior e a 7ª menor acrescentam um atrito leve e móvel, essencial no blues, no R&amp;B e nos ricos acordes de sétima do jazz.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ 2ª maior (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ 7ª menor (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. Dissonância forte (muita energia &amp; aspereza)</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">2ª menor, 7ª maior e trítono se chocam com batimentos rápidos, como o tubarão do filme à espreita ou uma sensível que se inclina com urgência para casa.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Trítono (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ 7ª maior (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ 2ª menor (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. O que acontece biologicamente no seu ouvido?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Banda crítica (cóclea):</strong> ao longo da membrana basilar do ouvido interno, os sensores de frequência ficam lado a lado. Quando duas notas estão a menos de cerca de 15–20% uma da outra em Hz, excitam ao mesmo tempo as mesmas células ciliadas, e surge a sensação de “aspereza”.</li>
+          <li><strong>A armadilha do grave embolado (limite inferior dos intervalos):</strong> no grave profundo, as frequências ficam muito mais próximas em Hertz! Entre <code>C2</code> (65 Hz) e <code>E2</code> (82 Hz) há só 17 Hz. Por isso, uma 3ª maior normalmente “doce” cai na mesma banda crítica e soa embolada. No registro médio (<code>C4 + E4</code>, 67 Hz de distância), ela floresce com clareza.</li>
+          <li><strong>Choque de harmônicos (efeito Helmholtz):</strong> toda nota natural traz harmônicos mais fracos. Em <code>C4 + B4</code> (7ª maior), o segundo harmônico de C4 é <code>C5</code>, que fricciona a apenas um semitom acima de <code>B4</code>!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Apertado &amp; áspero (registro grave)</h5>
+            <p>Duas notas se espremem na mesma banda crítica do ouvido interno:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ 3ª maior no grave (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ 2ª menor no grave (C2+D♭2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Aberto &amp; claro (médio / voicing amplo)</h5>
+            <p>O mesmo intervalo se separa com nitidez quando sobe ou se abre:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ 3ª maior no médio (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Intervalo composto amplo (C3+D♭5)</button>
+          </div>
+        </div>
+
+        <h3>3. A mágica do contexto: do atrito ao brilho</h3>
+        <p>
+          Uma nota soar cortante ou linda depende tanto do contexto harmônico quanto da física pura. Toque duas notas sozinhas e depois ouça o mesmo intervalo dentro de um acorde completo:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Experimento: a 7ª maior Dó + Si (15 : 8)</h4>
+          <p>Sozinhas, <strong>C4 + B4</strong> cortam com força. Coloque E4 e G4 entre elas (formando <strong>Cmaj7</strong>), e o ouvido percebe um apoio rico de harmônicos, que transforma a aresta em calor dourado de jazz!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Isoladas: C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ No contexto: Cmaj7 (C–E–G–B)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">物理と心理音響</span>
+        <h2>不協和は「間違い」ではなく、前へ進む力！</h2>
+        <p class="article-lead">
+          はじめは、<strong>協和</strong>を「きれい」、<strong>不協和</strong>を「壊れている」と思いがちです。でも本当は、音の物語の陰と陽です。協和は<em>休息と到着</em>、不協和は<em>推進力、スパイス、あこがれ</em>を表します。
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>簡単な聴き比べ：緊張には解放が必要</h4>
+          <p>まず動きのない協和だけを、次に、摩擦がきれいに解けて家へ帰るところを聴きましょう：</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ 協和だけ（動きなし）</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ 摩擦 → 解決</button>
+          </div>
+        </div>
+
+        <h3>1. 白か黒かではない：4つの段階</h3>
+        <p>
+          ピタゴラスは、分けた弦で発見しました。振動比の数が小さいほど、2つの音はよく溶け合います。音楽理論では、音程を4つの色合いに分けます：
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. 完全協和音程（完全に溶け合う）</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">オクターブ（2:1）、完全5度（3:2）、完全4度（4:3）。とても澄んで溶け合い、ほとんど1つの音に聞こえます。パワーコード、持続音、力強い終わりにぴったりです。</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ オクターブ（2:1）</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ 5度（3:2）</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ 4度（4:3）</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. 不完全協和音程（温かく、色彩豊か）</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">長・短3度と長・短6度。ほどよく独立していて、長調や短調の温かい感情を輝かせます。豆知識：中世のはじめの理論では、3度は不協和とされていました。ルネサンスになって、和声の中心になったのです！</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ 長3度（5:4）</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ 短3度（6:5）</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ 長6度（5:3）</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. おだやかな不協和（なめらかな動きとソウル）</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">長2度と短7度は、やわらかく動きのある摩擦を加えます。ブルース、ソウルフルなR&amp;B、豊かなジャズの七の和音に欠かせません。</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ 長2度（9:8）</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ 短7度（16:9）</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. 鋭い不協和（強い力とざらつき）</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">短2度、長7度、トライトーンは、速いうなりを伴ってぶつかります。「ジョーズ」で忍び寄るサメや、家へ急ぐ導音のようです。</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ トライトーン（45:32）</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ 長7度（15:8）</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ 短2度（16:15）</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. 耳の中では、何が起きている？</h3>
+        <ul class="article-steps-list">
+          <li><strong>臨界帯域（蝸牛）：</strong>内耳の基底膜には、周波数を感じるところが並んでいます。2つの音のHzの差がおよそ15〜20%より近いと、同じ有毛細胞を同時に刺激して、「ざらつき」が生まれます。</li>
+          <li><strong>低音の濁りの落とし穴（低音域での音程の限界）：</strong>低い音では、Hzの差がずっと小さくなります！ <code>C2</code>（65 Hz）と<code>E2</code>（82 Hz）の差は、わずか17 Hz。ふだんは「甘い」長3度が、同じ臨界帯域に入ってぼやけ、濁って聞こえます。中音域（<code>C4 + E4</code>、差は67 Hz）に上げると、きれいに花開きます。</li>
+          <li><strong>ぶつかる倍音（ヘルムホルツの考え方）：</strong>自然の音には、弱い倍音が重なっています。<code>C4 + B4</code>（長7度）では、C4のすぐ上の倍音が<code>C5</code>。<code>B4</code>のわずか半音上でこすれ合います！</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>狭くざらざら（低い音域）</h5>
+            <p>2つの音が、内耳の同じ臨界帯域に押し込まれます：</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ 低音の長3度（C2+E2）</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ 低音の短2度（C2+D♭2）</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>広く澄んだ響き（中音域／広い配置）</h5>
+            <p>まったく同じ音程でも、高くしたり広げたりすると、はっきり分かれます：</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ 中音域の長3度（C4+E4）</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ オクターブ広げた形（C3+D♭5）</button>
+          </div>
+        </div>
+
+        <h3>3. 前後関係の魔法：摩擦を輝きに変える</h3>
+        <p>
+          音が鋭く聞こえるか、美しく聞こえるかは、物理だけでなく、和音の中での役割にもよります。まず2つの音だけを、次に同じ音程を和音の中で聴きましょう：
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>実験：長7度 C + B（15 : 8）</h4>
+          <p><strong>C4 + B4</strong>だけでは、鋭く刺さります。間にE4とG4を入れる（<strong>Cmaj7</strong>になる）と、豊かな倍音に支えられ、とげとげしさが、金色のジャズの温かさに変わります！</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ 2つの音だけ：C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ 和音の中で：Cmaj7（C–E–G–B）</button>
           </div>
         </div>
       </div>

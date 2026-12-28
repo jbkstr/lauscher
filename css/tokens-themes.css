@@ -133,6 +133,139 @@
   unicode-range: U+0370-0393, U+0395-03FF;
 }
 
+/* Japanische Zeichen für Lauscher Sans (aus Zen Maru Gothic, SIL OFL 1.1, fonts/LauscherSansJP/OFL.txt, gebaut mit
+   scripts/build-japanese-font.py). Lädt nur bei japanischem Text. Gewichtsbereiche wie oben. Japanisch kennt keine
+   Kursive, deshalb stehen dieselben Dateien auch für kursiven Text, sonst stellt der Browser die Zeichen schräg.
+   Die Name-Dateien enthalten nur 日本語 für die Sprachauswahl und müssen zuletzt stehen, damit sie Vorrang haben. */
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Medium.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Medium.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Medium.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Medium.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+65E5, U+672C, U+8A9E;
+}
+
 /* =====================================================
    ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
    Angepasster Fork von Ysabeau (wght=700, Versalziffern lnum, 1,08× optisch an

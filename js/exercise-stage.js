@@ -490,10 +490,11 @@ function rememberControlFocus(container, { fallback = [] } = {}) {
 // buchstabieren; „✓“ und „•“ würden sie als Zeichen vorlesen.
 function announceFeedbackLines([headline, ...lines], options) {
   const head = String(headline || "");
+  const [comma, stop] = getAppLanguage() === "ja" ? ["、", "。"] : [", ", "."];
   const text = [head.charAt(0) + head.slice(1).toLocaleLowerCase(document.documentElement.lang || undefined), ...lines]
-    .map(line => String(line || "").replace(/✓/g, "").replace(/\s*•\s*/g, ", ").replace(/\s+/g, " ").trim())
+    .map(line => String(line || "").replace(/✓/g, "").replace(/\s*•\s*/g, comma).replace(/\s+/g, " ").trim())
     .filter(Boolean)
-    .map(line => (/[.!?…:؟۔]$/.test(line) ? line : `${line}.`))
+    .map(line => (/[.!?…:؟۔。！？：]$/.test(line) ? line : line + stop))
     .join(" ");
   announceForScreenReader(text, options);
 }
@@ -1119,7 +1120,9 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             ar: "{name}، انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
             sv: "{name}, lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
             el: "{name}, πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;",
-            fi: "{name}, kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?"
+            fi: "{name}, kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?",
+            pt: "{name}, preste atenção nas terças entre as notas. Que cor de acorde era?",
+            ja: "{name}さん、音の間の3度に注目しましょう。どんな色合いのコードでしたか？"
           }
         )
       : tr(
@@ -1138,7 +1141,9 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
             ar: "انتبه بشكل خاص للمسافات الثالثة بين النغمات — ما لون هذا التآلف؟",
             sv: "Lyssna särskilt efter terserna mellan tonerna – vilken ackordfärg var det?",
             el: "Πρόσεξε κυρίως τις τρίτες ανάμεσα στις νότες. Ποιο χρώμα συγχορδίας ήταν;",
-            fi: "Kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?"
+            fi: "Kuuntele erityisesti sävelten välisiä terssejä – mikä sointiväri se oli?",
+            pt: "Preste atenção nas terças entre as notas. Que cor de acorde era?",
+            ja: "音の間の3度に注目しましょう。どんな色合いのコードでしたか？"
           }
         );
   }

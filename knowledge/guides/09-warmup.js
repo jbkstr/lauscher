@@ -19,7 +19,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "ar": "كيف يعمل • الإحماء الصوتي",
     sv: "Guide • Sång",
     el: "Οδηγός • Τραγούδι",
-    fi: "Näin se toimii: Laulaminen"
+    fi: "Näin se toimii: Laulaminen",
+    pt: "Como funciona • Aquecimento vocal",
+    ja: "仕組み • 発声練習"
   }),
   title: text({
     "de": "So funktioniert das Singen- & Stimmtraining",
@@ -37,7 +39,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "ar": "كيف يعمل الإحماء الصوتي الموجَّه",
     sv: "Så fungerar sång- & rösträningen",
     el: "Πώς λειτουργεί το καθοδηγούμενο ζέσταμα φωνής",
-    fi: "Näin ohjattu äänenavaus toimii"
+    fi: "Näin ohjattu äänenavaus toimii",
+    pt: "Como funciona o aquecimento vocal guiado",
+    ja: "発声ウォーミングアップの仕組み"
   }),
   lead: text({
     "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
@@ -55,7 +59,9 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "ar": "مصمّم لبروفات الجوقات ودروس الغناء والتمرين المنزلي: اختر واحداً من 5 نطاقات صوتية (SATB) وابدأ أيّاً من 5 برامج منظّمة — مع كرة تنفّس إيقاعية ولوحة مفاتيح حيّة وتحكم فوري بالسلم.",
     sv: "Perfekt inför körrepetitionen, sånglektionen eller egen övning: välj ett av 5 röstomfång (SATB) och starta ett av 7 strukturerade program, från intensiva andningsövningar och steglösa sirener till skalor, arpeggion och körklang.",
     el: "Φτιαγμένο για πρόβες χορωδίας, μαθήματα φωνητικής και εξάσκηση στο σπίτι: διάλεξε μία από τις 5 εκτάσεις φωνής (SATB) και ξεκίνα ένα από τα 7 δομημένα προγράμματα, με κύκλο αναπνοής, ζωντανά πλήκτρα και άμεση αλλαγή τονικότητας.",
-    fi: "Tehty kuoroharjoituksiin, laulutunneille ja kotiharjoitteluun: valitse yksi 5 äänialasta (SATB) ja käynnistä yksi 7 ohjelmasta – mukana hengityksen tahdittava pallo, elävä koskettimisto ja sävellajin säätö lennossa."
+    fi: "Tehty kuoroharjoituksiin, laulutunneille ja kotiharjoitteluun: valitse yksi 5 äänialasta (SATB) ja käynnistä yksi 7 ohjelmasta – mukana hengityksen tahdittava pallo, elävä koskettimisto ja sävellajin säätö lennossa.",
+    pt: "Feito para ensaio de coro, aula de canto e estudo em casa: escolha uma das 5 extensões vocais (SATB) e comece uma das 7 rotinas estruturadas, com guia de respiração, teclado ao vivo e controle imediato da tonalidade.",
+    ja: "合唱の練習、歌のレッスン、家での練習のために作られています。5つの声域（混声四部など）から選び、7つのメニューのどれかを始めます。呼吸を導く円、鍵盤の表示、すぐに変えられる調の操作つきです。"
   }),
   sections: html({
     de: `
@@ -280,6 +286,34 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       <div class="article-highlight-box">
         <h4>Ohjaimet tunnin aikana ja koskettimet</h4>
         <p>Vaihda yläosan painikkeista milloin tahansa <strong>äänialue (SATB)</strong>, <strong>sointi</strong> (piano, piano + ääni tai ääni) ja <strong>tempo</strong>, tai hyppää osiosta toiseen <strong>vaihepainikkeilla</strong>. Napauta kesken harjoituksen <strong>”−1 / +1 puoliaskel”</strong> ja <strong>”Uudelleen”</strong>, tai soita yksittäisiä vertailusäveliä suoraan alla olevilla <strong>koskettimilla</strong>.</p>
+      </div>
+    `,
+    pt: `
+      <h3>7 rotinas à escolha &amp; 4 fases de aquecimento</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 rotinas à escolha:</strong> escolha <strong>Arpejos e registros</strong> para agilidade, <strong>Escalas (maior e menor)</strong>, <strong>Respiração e apoio</strong> (relaxamento 4–7–8, escala respiratória de Farinelli 4–10 s, expiração longa em S de até 20 s &amp; pulsos de apoio), <strong>Sirenes e fluxo de registros</strong> (deslizar suave com curva de altura ao vivo), <strong>Aquecimento compacto ( 3 min)</strong> para começar a aula, o <strong>Aquecimento completo de 5 min</strong> (as 4 fases, com escalas maiores &amp; menores) ou <strong>Respiração e afinação para coral</strong>.</li>
+        <li><strong>Fase 1 – Respiração &amp; corpo:</strong> um guia de respiração em <code>ffff / ssss</code> e pulsos rítmicos suaves de articulação (<code>P – T – K</code>) despertam o apoio sem apertar a garganta.</li>
+        <li><strong>Fase 2 – Ressonância &amp; colocação:</strong> bocca chiusa / vibração de lábios (<code>Mmm / Brrr</code>) e suspiros descendentes de quinta (<code>5–4–3–2–1</code>) unem com suavidade as ressonâncias de peito e de cabeça.</li>
+        <li><strong>Fases 3 &amp; 4 – Escalas, arpejos &amp; som de coral:</strong> escalas de uma oitava em <strong>maior e em menor natural, harmônica &amp; melódica</strong>, além de arpejos de tríade e de oitava, sobem automaticamente por semitons na região escolhida (<strong>vozes médias, soprano, contralto, tenor ou baixo</strong>); depois vêm a passagem entre vogais (<code>U → Ô → A → É → I</code>) e um acorde final SATB em camadas.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Controles ao vivo &amp; teclado</h4>
+        <p>Use os botões do alto quando quiser mudar <strong>extensão vocal (SATB)</strong>, <strong>som</strong> (piano, piano + voz ou voz) e <strong>andamento</strong>, ou salte entre as partes com os <strong>botões das fases</strong>. Toque em <strong>“−1 / +1 semitom”</strong> e <strong>“Repetir”</strong> durante o exercício ou toque notas de referência no <strong>teclado ao vivo</strong>, embaixo.</p>
+      </div>
+    `,
+    ja: `
+      <h3>選べる7つのメニューと、4つの段階</h3>
+      <ul class="article-steps-list">
+        <li><strong>7つのメニュー：</strong>声の軽やかさには<strong>アルペジオと声区の練習</strong>、ほかに<strong>音階（長調・短調）</strong>、<strong>呼吸と支え</strong>（4–7–8のリラックス呼吸、4〜10秒のファリネッリの呼吸階段、最長20秒の「スー」、短い息から長い息へ）、<strong>サイレンと声区の流れ</strong>（声の高さの曲線を見ながら、なめらかに滑らせる）、レッスン前にぴったりの<strong>短いウォーミングアップ（約3分）</strong>、<strong>5分間のフルウォーミングアップ</strong>（長調・短調の音階を含む4つの段階すべて）、<strong>合唱の呼吸とハーモニー</strong>があります。</li>
+        <li><strong>第1段階 – 呼吸と体：</strong><code>フー／スー</code>と息を吐きながら円に合わせて呼吸し、やさしいリズムの子音（<code>プ – トゥ – ク</code>）で、のどを締めつけずに息の支えを目覚めさせます。</li>
+        <li><strong>第2段階 – 共鳴と響きの位置：</strong>楽なハミングやリップロール（<code>ンー／ブルル</code>）と、5度下がるため息（<code>5–4–3–2–1</code>）で、胸声と頭声の響きをやさしくつなぎます。</li>
+        <li><strong>第3・第4段階 – 音階、アルペジオ、合唱の響き：</strong>1オクターブの<strong>長音階と、自然・和声・旋律短音階</strong>、三和音とオクターブのアルペジオが、選んだ声域（<strong>合唱の中音域、ソプラノ、アルト、テノール、バス</strong>）で、半音ずつ自動で移っていきます。続いて母音の移り変わり（<code>ウ → オ → ア → エ → イ</code>）、最後に混声四部を重ねた和音で終わります。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>レッスン中の操作と鍵盤</h4>
+        <p>上の表示で、<strong>声域（混声四部）</strong>、<strong>音</strong>（ピアノ、ピアノ＋声、声）、<strong>テンポ</strong>をいつでも切り替えられます。<strong>段階のボタン</strong>で、好きな段階へ直接進めます。練習中に<strong>「−1 / +1 半音」</strong>や<strong>「もう一度」</strong>をタップしたり、下の<strong>鍵盤</strong>で基準の音を直接鳴らしたりできます。</p>
       </div>
     `
   })

@@ -21,7 +21,9 @@ registerArticle({
     "ar": "القلب والحدّة والهواء",
     sv: "Kropp, kant & luft",
     el: "Σώμα, κόψη και αέρας",
-    fi: "Vatsa, reuna ja ilma"
+    fi: "Vatsa, reuna ja ilma",
+    pt: "Corpo, mordida e ar",
+    ja: "芯、エッジ、空気感"
   }),
   subtitle: text({
     "de": "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
@@ -39,7 +41,9 @@ registerArticle({
     "ar": "كيف يتحدّث مهندسو الصوت عن الترددات – وما معنى النطاقات في تمارين الإنتاج",
     sv: "Så pratar ljudtekniker om frekvenser – och det här betyder banden i produktionsövningarna",
     el: "Πώς μιλούν οι ηχολήπτες για συχνότητες και τι σημαίνουν οι ζώνες στις ασκήσεις παραγωγής",
-    fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat"
+    fi: "Miten äänitarkkailijat puhuvat taajuuksista – ja mitä tuotantoharjoitusten kaistat tarkoittavat",
+    pt: "Como engenheiros de som falam sobre frequências, e o que significam as faixas dos exercícios de produção",
+    ja: "エンジニアは周波数をどう話す？ 音楽制作の練習に出てくる帯域の意味"
   }),
   tag: text({
     "de": "Produktion & Mixing",
@@ -57,7 +61,9 @@ registerArticle({
     "ar": "الإنتاج والمزج",
     sv: "Produktion och mixning",
     el: "Παραγωγή και μίξη",
-    fi: "Tuotanto ja miksaus"
+    fi: "Tuotanto ja miksaus",
+    pt: "Produção e mixagem",
+    ja: "音楽制作とミックス"
   }),
   render: variants({
     de: () => `
@@ -1113,6 +1119,138 @@ registerArticle({
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Siirry tuotannon tietosivulle →</button>
+        </div>
+      </div>
+    `,
+    pt: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Ouvir frequências</span>
+        <h2>Um mapa de 20 Hz a 20 kHz</h2>
+        <p class="article-lead">
+          No estúdio, quase ninguém diz: “Mais 3 dB em 2,5 kHz, por favor.” O que se ouve é: “A guitarra precisa de mais mordida”, “A mix está embolada” ou “Dá um pouco de ar para a voz”. Por trás dessas imagens há faixas de frequência bem definidas. Quem as conhece entende dicas de mixagem na hora e localiza as faixas mais rápido nos exercícios de produção.
+        </p>
+
+        <p>
+          Ouvimos mais ou menos de 20 Hz a 20 kHz, e o limite superior cai com a idade. Como percebemos a altura em proporções, e não de forma linear, cada duplicação da frequência é uma oitava: 63 → 125 → 250 → 500 Hz são passos iguais para o ouvido, embora os números saltem cada vez mais.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Teste de escuta: uma volta pelo espectro</h4>
+          <p>Um tom senoidal sobe em oitavas de 63 Hz a 12 kHz. Para o extremo grave e o extremo agudo, você precisa de bons fones; o alto-falante do celular quase não reproduz essas pontas. Comece em volume baixo!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Subida senoidal 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>As faixas e seus apelidos</h3>
+        <p>Cada botão toca ruído rosa, primeiro neutro e depois com um forte reforço naquela faixa, exatamente como no exercício de EQ. Observe o que muda e encontre sua própria palavra para isso.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Graves: base &amp; punch</h5>
+            <p>Aqui moram o bumbo, o baixo e as fundamentais dos instrumentos graves. O subgrave se sente mais no corpo do que se ouve. Demais: retumbante, com ronco. De menos: fino e fraco.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Médios-graves: calor ou embolado</h5>
+            <p>Quase todo instrumento tem energia aqui, e por isso a faixa enche rápido. Um pouco soa quente e cheio; demais soa embolado ou encaixotado. É aqui que as mixes mais recebem cortes.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Médios: corpo &amp; núcleo</h5>
+            <p>O centro de guitarra, piano e voz. Demais soa nasal, como lata ou telefone; de menos, soa oco. Esta faixa decide se um instrumento continua reconhecível.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Presença: mordida &amp; clareza</h5>
+            <p>Aqui o ouvido é mais sensível. Um pequeno reforço traz voz e guitarra para a frente e deixa as consoantes claras. Demais logo fica áspero, agressivo e cansativo.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Agudos: brilho &amp; ar</h5>
+            <p>Em torno de 6–8 kHz moram os sons de S e os pratos (demais: cortante e chiado); acima disso, o brilho e o “ar” que fazem uma mix soar aberta e refinada.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Por que palavras em vez de números?</h3>
+        <p>
+          Números são precisos, palavras descrevem o que se ouve. E toda indicação de frequência é, na verdade, uma faixa: um EQ largo (como no nível 1 do exercício de EQ) age em quase uma oitava; um EQ cirúrgico (nível 3), só em uma tira estreita. Uma palavra como “mordida” indica, portanto, uma vizinhança, e não um ponto exato.
+        </p>
+        <div class="k-song-ref">
+          <strong>Truque profissional “reforçar &amp; varrer”:</strong> engenheiros de som reforçam bastante uma faixa estreita e a passeiam devagar pelo espectro, até o problema saltar aos ouvidos. É exatamente ali que cortam. O exercício de EQ treina esse tipo de escuta.
+        </div>
+
+        <h3>Proteja seus ouvidos</h3>
+        <p>
+          O treino de frequências funciona melhor em volume baixo. Com o som alto, graves e agudos parecem mais fortes do que são, e o ouvido cansa rápido. Ajuste o volume para ainda conseguir conversar normalmente e faça uma pausa depois de 20–30 minutos.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Ir para a referência de Produção →</button>
+        </div>
+      </div>
+    `,
+    ja: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">周波数を聴く</span>
+        <h2>20 Hzから20 kHzまでの地図</h2>
+        <p class="article-lead">
+          スタジオで「2.5 kHzを3 dB上げてください」と言う人は、ほとんどいません。代わりに「ギターにもっとエッジを」「ミックスがこもっている」「ボーカルに空気感を」と言います。こうした言葉の裏には、かなりはっきりした周波数の範囲があります。それを知ると、ミックスの助言がすぐにわかり、音楽制作の練習でも帯域を早く当てられます。
+        </p>
+
+        <p>
+          耳は、およそ20 Hzから20 kHzまで聞こえます。上の限界は、年齢とともに下がります。音の高さは、差ではなく比率で感じるので、周波数が2倍になるごとに1オクターブです。63 → 125 → 250 → 500 Hzは、数字の差がどんどん広がっても、耳には同じ幅の歩みです。
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>聴いて確かめる：スペクトルを横切る</h4>
+          <p>サイン波が、63 Hzから12 kHzまで、オクターブずつ上がります。いちばん下と上を聴くには、良いヘッドホンが必要です。スマートフォンのスピーカーでは、ほとんど聞こえません。小さな音から始めてください！</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ サイン波 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>帯域と、その呼び名</h3>
+        <p>どのボタンも、ピンクノイズを、まず加工なしで、次にその帯域を強く上げて鳴らします。EQの練習と同じです。何が変わるかに注目して、自分の言葉を見つけましょう。</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>低音：土台とパンチ</h5>
+            <p>キックドラム、ベース、低い楽器の基音がある場所です。サブベースは、耳で聴くより体で感じます。多すぎると、ぼわぼわ、ごろごろした音に。少なすぎると、薄く弱々しい音になります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>中低音：温かさか、こもりか</h5>
+            <p>ほとんどの楽器がここに力をもつので、すぐに重なりすぎます。少しなら温かく豊かに、多すぎるとこもったり、箱の中のように聞こえたりします。ミックスでいちばんよく削られる場所です。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>中音：ボディと芯</h5>
+            <p>ギター、ピアノ、声の中心です。多すぎると、鼻にかかった音、ブリキのような音、電話のような音に。少なすぎると、うつろになります。楽器がそれとわかるかどうかは、ここで決まります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>中高音：エッジと明瞭さ</h5>
+            <p>耳がいちばん敏感なところです。少し上げると、声やギターが前に出て、子音がはっきりします。多すぎると、すぐにきつく、攻撃的で、疲れる音になります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>高音：きらめきと空気感</h5>
+            <p>6〜8 kHzあたりには、サ行の音とシンバルがあります（多すぎると、鋭くシャリシャリした音に）。その上には、きらめきと、ミックスを広く上質に聞かせる「空気感」があります。</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>なぜ数字ではなく、言葉で？</h3>
+        <p>
+          数字は正確で、言葉は聞こえるものを表します。しかも、周波数の数字は、いつも範囲です。広いEQ（EQの練習のレベル1）はほぼ1オクターブに効き、狭いEQ（レベル3）は細い帯だけに効きます。だから「エッジ」という言葉も、1つの点ではなく、ご近所全体を指します。
+        </p>
+        <div class="k-song-ref">
+          <strong>プロの技「上げて探す」：</strong>エンジニアは、狭い帯域を強く上げ、問題の音が飛び出すまで、ゆっくりスペクトルの中を動かします。見つけたら、そこを削ります。EQの練習は、まさにこの聴き方を鍛えます。
+        </div>
+
+        <h3>耳を守る</h3>
+        <p>
+          周波数の練習は、小さな音量がいちばん効果的です。音が大きいと、低音と高音が実際より大きく聞こえ、耳もすぐに疲れます。隣でふつうに会話ができる音量にして、20〜30分ごとに休みましょう。
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">音楽制作の図鑑へ →</button>
         </div>
       </div>
     `
