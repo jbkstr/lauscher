@@ -194,6 +194,7 @@ registerExerciseMode(["notation-interval-melodic", "notation-interval-harmonic",
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
   syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
+  evaluate: (_ex, selectedKey, btnElement, options) => handleNotationTileChoice(selectedKey, btnElement, options),
   refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-intervals",
   tutorialMeta: () => ({

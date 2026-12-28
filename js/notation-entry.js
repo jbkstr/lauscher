@@ -429,6 +429,7 @@ registerExerciseMode(["notation-build-melodic", "notation-build-harmonic", "nota
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
   syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
+  evaluate: () => {},
   refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-build",
   tutorialMeta: (ex) => ({ title: notationBuildTitle(), intro: notationBuildHint(), listen: notationBuildPrompt(ex), answerPrompt: notationBuildHint })

@@ -223,6 +223,7 @@ registerExerciseMode("notation-melody-entry", {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: playMelodyEntry,
   syncHeader: syncNotationExerciseHeader,
+  evaluate: () => {},
   usesMinorKeySignature: isMelodyEntryMinorLevel,
   levelLabel: melodyEntryLevelLabel,
   refreshLabels(ex) {

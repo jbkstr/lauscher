@@ -103,6 +103,7 @@ registerExerciseMode("notation-chord-build", {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
   syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
+  evaluate: () => {},
   refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-chord-build",
   tutorialMeta: (ex) => ({ title: chordEntryTitle(), intro: chordEntryHint(), listen: notationBuildPrompt(ex), answerPrompt: chordEntryHint })
