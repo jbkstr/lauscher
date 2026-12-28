@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig: Basis-Loader + 14 Lazy-Module (~960 KB: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`; `fretboard`/`exam-setup` bleiben wegen breiter Kern-Kopplung im Core). Offen: vollständiger `finish.py`, Browser- & Kaltstart-Lazy-Prüfung.
+- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig & komplett verifiziert (`finish.py`, `browser-check.py`, Headless-Chrome-Kaltstart- & Mobile-Bundle-Check): generischer `ensureLazyModuleLoaded`-Loader + 14 neue Lazy-Module (~938 KB unkomprimiertes JS). Wartet auf Freigabe für Native-Sync & PR.
 
 ## Offen am Mac
 

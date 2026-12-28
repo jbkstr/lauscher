@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- Faster startup and lower initial memory footprint: walkthrough tutorial recipes, standalone tools (tuner, metronome, free play, piano guide, drone, capo, transpose, Nashville numbers, rhythm wheel), vocal warmups, the knowledge hub, the custom theme editor and exam results/history now load lazily on first use instead of at cold start, while remaining cached offline via the service worker and fully inlined in the standalone mobile bundle.
+
 ## 0.67.0-beta (Build 86) – 2026-12-28
 
 **Added**

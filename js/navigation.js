@@ -139,7 +139,7 @@ function closeAboutSubPane() {
 }
 
 // ---------- Generisches Lazy-Loading für nachladbare App-Module ----------
-// Platzhalter in index.html: <script type="text/plain" data-lazy-module="KEY" data-lazy-src="PFAD"></script>
+// Platzhalter in index.html: script[type="text/plain"][data-lazy-module="KEY"][data-lazy-src="PFAD"]
 // Im Mobile-Bundle (lauscher-mobile.html) sind alle Skripte inline eingebettet – check() liefert dann sofort true.
 
 const LAZY_MODULE_SPECS = {
