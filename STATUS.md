@@ -10,16 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Claude 2 | Koreanisch für App, Wissen und Android-Widgets mit eigener Schrift (Lauscher Sans KR), Silben mit 라 als Moll-Grundton, 다장조 statt Buchstaben bei Tonarten und Partikeln (은/는, 이/가), die sich nach dem eingesetzten Wort richten. Alle Ansichten und Übungen auf Koreanisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | offen, Zweig `claude/project-thread-9otlzu` |
 | 28.12.2026 | Codex | Umbruch- und Tippflächenwarnungen aus PR 155 behoben, weitere Tippflächen beim Transponieren vergrößert. Kompakte Übungen und Texte mit 19 Sprachen geprüft, 980 Logiktests bestanden. | [160](https://github.com/jbkstr/lauscher/pull/160) |
 | 28.12.2026 | Claude 2 | Tschechisch für App, Wissen und Android-Widgets mit H/B, „C dur/a moll“, Kürzeln v3/m3/č5, tschechischen Liedbeispielen und eigenen Merksprüchen. Wissenstexte und längere App-Texte ein zweites Mal gelesen, alle Ansichten und Übungen auf Tschechisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [158](https://github.com/jbkstr/lauscher/pull/158) |
 | 28.12.2026 | Claude 2 | Niederländisch: 16 verschobene Akkordnamen berichtigt. Finnisch, Portugiesisch und Griechisch: Moll-Knöpfe im Tonarten-Atlas spielen Moll, Jazz-Beispiele auf Finnisch und Griechisch in der beschriebenen Lage. Zwei Tests melden solche Fehler künftig. | [159](https://github.com/jbkstr/lauscher/pull/159) |
 | 28.12.2026 | Claude 2 | Japanisch für App, Wissen und Android-Widgets mit eigener Schrift (Lauscher Sans JP), Silben mit ラ als Moll-Grundton, ハ長調 statt Buchstaben bei Tonarten und in Japan üblichen Merksprüchen. Alle Ansichten und Übungen auf Japanisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [157](https://github.com/jbkstr/lauscher/pull/157) |
-| 28.12.2026 | Claude 1 | Brasilianisches Portugiesisch für App, Wissen und Android-Widgets mit Dó/Ré/Mi, Kürzeln 3m/3M/5J, Funktionssymbolen Tr/Ta, brasilianischen Liedbeispielen und eigenen Merksprüchen. Alle Ansichten und Übungen auf Portugiesisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [156](https://github.com/jbkstr/lauscher/pull/156) |
-| 28.12.2026 | Codex | Dänisches Lektorat für 1.044 Einträge in Übungen und Wissen. Glossar erweitert, Browser und Native-Sync geprüft. Umbruch- und Tippflächenwarnungen in PR 160 behoben. | [155](https://github.com/jbkstr/lauscher/pull/155) |
 
 ## Gerade in Arbeit
 
-- **Koreanisch**, Claude 2, Zweig `claude/project-thread-9otlzu`: Alle App- und Wissenstexte, Glossar, Tonsilben, Partikeln und Schrift sind drin. Es fehlen zweites Lesen, Layoutprüfung im Browser und Abschlussprüfung.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -51,6 +50,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
 - [ ] Japanisch: Durchsicht durch jemanden mit Japanisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
+- [ ] Koreanisch: Durchsicht durch jemanden mit Koreanisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 

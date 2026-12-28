@@ -1965,7 +1965,7 @@ registerColocatedPhrases({
     fi: "Kadenssi vahvistaa sävellajin – tunnista sen jälkeen kuuluva aste. Duurissa tai mollissa.",
     pt: "Uma cadência define a tonalidade; reconheça o grau que vem depois. Em maior ou menor.",
     ja: "カデンツで調を感じたあと、続く音が音階の何番目かを答えます。長調と短調があります。",
-    ko: "종지가 조성을 알려 줘요. 그다음에 울리는 음이 몇 번째 음인지 알아맞혀 보세요. 장조와 단조가 있어요."
+    ko: "화음 진행이 조성을 알려 줘요. 그다음에 울리는 음이 몇 번째 음인지 알아맞혀 보세요. 장조와 단조가 있어요."
   },
   "Dur, Moll, Vermindert &amp; Übermäßig": {
     fr: "Majeur, Mineur, Diminué &amp; Augmenté",
@@ -3356,7 +3356,7 @@ registerColocatedPhrases({
     fi: "Jokainen esimerkki alkaa kadenssilla (<strong>I – vi – IV – V</strong>), joka ankkuroi korvasi sävellajiin. Lyhyen tauon jälkeen kuulet sävelasteen ja sen luonnollisen <strong>purkautumisen takaisin Do:hon</strong> – alaspäin sävelistä <em>Do–Fa</em> ja ylöspäin sävelistä <em>Sol–Ti</em>!",
     pt: "Cada exemplo começa com uma cadência (<strong>I – vi – IV – V</strong>), que firma a tonalidade no ouvido. Depois de uma pequena pausa, você ouve o grau e em seguida sua <strong>resolução natural de volta ao Do</strong>: descendo de <em>Do–Fa</em> e subindo de <em>Sol–Ti</em>!",
     ja: "どの例も、まずカデンツ（<strong>I – vi – IV – V</strong>）で調の中心を耳になじませます。少し間をおいて音階の1音が鳴り、続いて<strong>ドへの自然な解決</strong>が聞こえます。<em>ド〜ファ</em>は下へ、<em>ソ〜シ</em>は上へ進みます。",
-    ko: "모든 예시는 먼저 종지(<strong>I – vi – IV – V</strong>)로 시작해서 귀에 ‘집’이 어디인지 알려 줘요. 잠깐 쉰 뒤 음계의 한 음이 울리고, 이어서 자연스럽게 <strong>으뜸음 도로 해결</strong>돼요. <em>도~파</em>에서는 아래로, <em>솔</em>부터는 위로 가요."
+    ko: "모든 예시는 먼저 화음 진행(<strong>I – vi – IV – V</strong>)로 시작해서 귀에 ‘집’이 어디인지 알려 줘요. 잠깐 쉰 뒤 음계의 한 음이 울리고, 이어서 자연스럽게 <strong>으뜸음 도로 해결</strong>돼요. <em>도~파</em>에서는 아래로, <em>솔</em>부터는 위로 가요."
   },
   "Jetzt gesucht: Ton {n} von 4": {
     fr: "Prochaine cible : Note {n} sur 4",
@@ -3407,7 +3407,7 @@ registerColocatedPhrases({
     fi: "Kadenssi (I–vi–IV–V) + sävelaste + purkaus toonikaan",
     pt: "Cadência (I–vi–IV–V) + grau + resolução na tônica",
     ja: "カデンツ（I–vi–IV–V）＋音階の1音＋主音への解決",
-    ko: "종지 (I–vi–IV–V) + 음도 + 으뜸음으로 해결"
+    ko: "화음 진행 (I–vi–IV–V) + 음도 + 으뜸음으로 해결"
   },
   "Kadenz + „{s}“ + Auflösung hören": {
     fr: "Cadence + « {s} » + Résolution",
@@ -3427,7 +3427,7 @@ registerColocatedPhrases({
     fi: "Kuuntele kadenssi + ”{s}” + purkaus",
     pt: "Ouvir cadência + “{s}” + resolução",
     ja: "カデンツ＋「{s}」＋解決",
-    ko: "종지 + ‘{s}’ + 해결 듣기"
+    ko: "화음 진행 + ‘{s}’ + 해결 듣기"
   },
   "Kadenzen": {
     fr: "Cadences",
@@ -3447,7 +3447,7 @@ registerColocatedPhrases({
     fi: "Kadenssit",
     pt: "Cadências",
     ja: "カデンツ",
-    ko: "종지"
+    ko: "화음 진행"
   },
   "Kadenzen & Harmonien": {
     fr: "Cadences & Harmonies",
@@ -3467,7 +3467,7 @@ registerColocatedPhrases({
     fi: "Kadenssit ja harmoniat",
     pt: "Cadências e harmonias",
     ja: "カデンツとハーモニー",
-    ko: "종지와 화성"
+    ko: "화음 진행과 화성"
   },
   "Kadenzen & Akkordpendel": {
     fr: "Boucles modales",
@@ -8088,7 +8088,7 @@ registerColocatedPhrases({
     fi: "Kadenssiharjoitukset • Satunnainen tahti",
     pt: "Exercícios de cadência • Compasso aleatório",
     ja: "カデンツの練習 • ランダムな小節",
-    ko: "종지 연습 • 무작위 마디"
+    ko: "화음 진행 연습 • 무작위 마디"
   },
   "← Zurück zur Übungsauswahl": {
     fr: "← Retour aux exercices",
@@ -8610,7 +8610,7 @@ registerColocatedPhrases({
     fi: "Kadenssi I–IV–V–I",
     pt: "Cadência I–IV–V–I",
     ja: "カデンツ I–IV–V–I",
-    ko: "종지 I–IV–V–I"
+    ko: "화음 진행 I–IV–V–I"
   },
   "Lese- & Merktrick:": {
     es: "Truco para recordar:",
@@ -13346,7 +13346,7 @@ registerColocatedPhrases({
     fi: "Mollikadenssit • Satunnainen tahti",
     pt: "Cadências em menor • Compasso aleatório",
     ja: "短調のカデンツ • ランダムな小節",
-    ko: "단조 종지 • 무작위 마디"
+    ko: "단조 화음 진행 • 무작위 마디"
   },
   "Der fehlende Moll-Akkord steht an einer zufälligen Stelle (Takt 1–4)": {
     fr: "L’accord mineur manquant se trouve à une position aléatoire (mesures 1–4)",
@@ -13386,7 +13386,7 @@ registerColocatedPhrases({
     fi: "Kadenssit (molli)",
     pt: "Cadências (menor)",
     ja: "カデンツ（短調）",
-    ko: "종지 (단조)"
+    ko: "화음 진행 (단조)"
   },
   "Moll • Grundfunktionen": {
     fr: "Mineur • Fonctions de base",
@@ -17187,7 +17187,7 @@ registerColocatedPhrases({
     fi: "Tunnista sointuja, sointukulkuja ja melodioita – niin poimit laulut nopeammin.",
     pt: "Reconheça acordes, progressões e melodias para tirar músicas mais rápido.",
     ja: "コード、進行、メロディを聴き取って、耳コピをもっと速く。",
-    ko: "코드, 종지, 멜로디를 알아들어서 노래를 더 빨리 딸 수 있게 돼요."
+    ko: "코드, 화음 진행, 멜로디를 알아들어서 노래를 더 빨리 딸 수 있게 돼요."
   },
   "Dur oder Moll?": {
     fr: "Majeur ou mineur ?",
@@ -17547,7 +17547,7 @@ registerColocatedPhrases({
     fi: "Kadenssit ja lopukkeet",
     pt: "Cadências e finais",
     ja: "カデンツと終止形",
-    ko: "종지와 종지의 종류"
+    ko: "화음 진행과 종지"
   },
   "Phrasen vergleichen": {
     fr: "Comparer des phrases",
@@ -26478,7 +26478,7 @@ registerColocatedPhrases({
     fi: "Kadenssisoinnut käännöksineen",
     pt: "Acordes da cadência com inversão",
     ja: "カデンツの和音と転回形",
-    ko: "위치까지 알아맞히는 종지 화음"
+    ko: "위치까지 알아맞히는 화음 진행"
   },
   "Akkord und Umkehrung bestimmen: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ u. a. an zufälliger Stelle, Dur und Moll": {
     fr: "Identifier l’accord et le renversement : I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅, etc. dans une mesure aléatoire, majeur et mineur",

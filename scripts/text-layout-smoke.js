@@ -177,6 +177,7 @@
   // Im Dänischen öffnen » und › ein Zitat. Am Zeilenanfang stören hier « und ‹.
   const PUNCT_START_DA_RE = /^(?:[?!:;«…‹)\]}]|%(?!\d))/u;
   const CJK_RE = /[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/;
+  const HANGUL_RE = /[\uac00-\ud7a3]/;
   const KATAKANA_RE = /[\u30a1-\u30fa\u30fc]/;
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
@@ -1245,6 +1246,8 @@
         // Japanisch bricht zwischen fast allen Zeichen um. Störend sind nur zerteilte Katakana-Wörter in Knöpfen und Überschriften.
         const after = m[0][breakAt];
         if ((CJK_RE.test(before) || CJK_RE.test(after)) && !(emphasized && KATAKANA_RE.test(before) && KATAKANA_RE.test(after))) continue;
+        // Koreanisch schreibt Klammern ohne Leerzeichen ans Wort. Davor umzubrechen ist üblich, das Wort bleibt ganz.
+        if (after === "(" && HANGUL_RE.test(m[0])) continue;
         const shown = `${m[0].slice(0, breakAt)}|${m[0].slice(breakAt)}`;
         if (ctx.style(n.parentElement).hyphens === "auto") {
           if (emphasized) add("hyphen-control", "warn", owner, sample, shown);

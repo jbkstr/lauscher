@@ -1038,6 +1038,12 @@
   overflow-wrap: break-word;
 }
 
+/* Diese Bauteile setzen word-break selbst zurück */
+[data-lang="ko"] :is(.nts-choice-meaning-text, .home-quick-mix-title),
+[data-lang="ko"] #viewSpace :is(.account-auto-mix-row, .account-mix-row) .account-row-title {
+  word-break: keep-all;
+}
+
 /* Silbenblöcke sind höher als lateinische Kleinbuchstaben, lange Wissenstexte brauchen etwas mehr Zeilenabstand */
 [data-lang="ko"] :is(#knowledgeDetailContent, #categoryHelpContent) :is(p, li, dd) {
   line-height: 1.7;

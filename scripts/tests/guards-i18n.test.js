@@ -310,9 +310,13 @@ module.exports = (t) => {
       ["Am", "는", "로"], ["M", "은", "으로"], ["7", "은", "로"], ["3", "은", "으로"], ["G2", "는", "로"], ["−6 dB", "은", "로"],
       ["440 Hz", "는", "로"], ["장3도 (M3)", "는", "로"], ["<strong>라</strong>", "는", "로"], ["‘솔♯’", "은", "으로"]
     ]) {
-      assert.equal(sb.resolveKoreanParticles(`${word}은(는)`), word + topic);
-      assert.equal(sb.resolveKoreanParticles(`${word}(으)로`), word + direction);
+      // Hinter ) und ’ hält ein Wortverbinder die Partikel fest, sonst stünde sie allein in der nächsten Zeile.
+      const joiner = /[)’]$/.test(word) || word.endsWith(">") && /[)’]</.test(word) ? "\u2060" : "";
+      assert.equal(sb.resolveKoreanParticles(`${word}은(는)`), word + joiner + topic);
+      assert.equal(sb.resolveKoreanParticles(`${word}(으)로`), word + joiner + direction);
     }
+    assert.equal(sb.resolveKoreanParticles("‘근음’\u2060(으)로"), "‘근음’\u2060으로");
+    assert.equal(sb.applyKoreanTypography("<b title=\"(a)는\">코드(화음)</b>라고, {x}(으)로"), "<b title=\"(a)는\">코드(화음)</b>\u2060라고, {x}(으)로");
     assert.equal(sb.resolveKoreanParticles("도이에요(예요)"), "도예요");
     assert.equal(sb.resolveKoreanParticles("Xyz은(는)"), "Xyz은(는)", "unklarer Endlaut: beide Formen behalten");
     assert.equal(sb.tf("{note} fehlt", "", { note: "C♯" }).includes("("), false);
@@ -326,7 +330,7 @@ module.exports = (t) => {
       .map(s => sb.getSolfegeSyllableName(s, tonality)).join(" ");
     for (const [lang, major, minor, range] of [
       ["ja", "ド レ ミ ファ ソ ラ シ", "ラ シ ド レ ミ ファ ソ♯", "ラ〜レ"],
-      ["ko", "도 레 미 파 솔 라 시", "라 시 도 레 미 파 솔♯", "라~레"],
+      ["ko", "도 레 미 파 솔 라 시", "라 시 도 레 미 파 솔♯", "라\u2060~\u2060레"],
       ["de", "Do Re Mi Fa Sol La Ti", "Do Re Me Fa Sol Le Ti", "Do–Fa"]
     ]) {
       state.settings.language = lang;

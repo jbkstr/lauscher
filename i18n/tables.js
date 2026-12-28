@@ -727,7 +727,7 @@ registerColocatedTables({
       fi: "Kadenssit",
       pt: "Cadências",
       ja: "カデンツ",
-      ko: "종지"
+      ko: "화음 진행"
     },
     "cadence-minor": {
       en: "Cadences (Minor)",
@@ -748,7 +748,7 @@ registerColocatedTables({
       fi: "Kadenssit (molli)",
       pt: "Cadências (menor)",
       ja: "カデンツ（短調）",
-      ko: "종지 (단조)"
+      ko: "화음 진행 (단조)"
     },
     "cadence-endings": {
       en: "Cadence Endings",
@@ -1168,7 +1168,7 @@ registerColocatedTables({
       fi: "Intonaatio (ylä- / alavireinen)",
       pt: "Afinação (alto / baixo)",
       ja: "イントネーション（高い・低い）",
-      ko: "인토네이션 (높음 / 낮음)"
+      ko: "인토네이션 (높낮이)"
     },
     "prod-eq-noise": {
       en: "Production • Pink Noise EQ",

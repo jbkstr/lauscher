@@ -2384,7 +2384,7 @@ const NOTATION_TERMS_I18N = {
       fi: "Leikkisästi ja vitsikkäästi",
       pt: "Brincalhão e jocoso",
       ja: "おどけて、たわむれるように",
-      ko: "익살스럽게, 장난스럽게"
+      ko: "익살맞게, 재치 있게"
     },
     desc: {
       de: "Scherzando: leicht, witzig, federnd und mit einem Augenzwinkern vorgetragen.",
@@ -4848,7 +4848,7 @@ const NOTATION_TERMS_I18N = {
       fi: "Käytännön vinkki: laske ”1-2-3-4, 2-2-3-4, 3-2-3-4…”, niin et koskaan myöhästy omasta sisääntulostasi!",
       pt: "Dica profissional: conte “1-2-3-4, 2-2-3-4, 3-2-3-4…” para nunca perder a entrada!",
       ja: "コツ：「1-2-3-4、2-2-3-4、3-2-3-4…」と数えると、入りそびれません！",
-      ko: "전문가의 팁: ‘1-2-3-4, 2-2-3-4, 3-2-3-4 …’로 세면 들어갈 곳을 놓치지 않아요!"
+      ko: "전문가의 팁: ‘1-2-3-4, 2-2-3-4, 3-2-3-4’처럼 세면 들어갈 곳을 놓치지 않아요!"
     }
   },
   "gp-tacet": {

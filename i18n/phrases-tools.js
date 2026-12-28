@@ -4792,7 +4792,7 @@ registerColocatedPhrases({
     fi: "Duurin kaikki 7 astetta (Do–Ti) ja kiinteä C-duurikadenssi yhdessä oktaavissa",
     pt: "Todos os 7 graus do maior (Do–Ti) com cadência fixa em Dó maior, em uma oitava",
     ja: "長音階の7つの音すべて（ド〜シ）。ハ長調のカデンツに固定、1オクターブ",
-    ko: "장음계의 일곱 음 모두(도~시). 다장조 종지로 고정, 한 옥타브 안에서"
+    ko: "장음계의 일곱 음 모두(도~시). 다장조 화음 진행으로 고정, 한 옥타브 안에서"
   },
   "Stufe 3 • Dur Feste Tonart (Mehrere Okt.)": {
     fr: "Niveau 3 • Majeur tonalité fixe (plus. oct.)",
@@ -5332,7 +5332,7 @@ registerColocatedPhrases({
     fi: "Aksentti",
     pt: "Acento",
     ja: "アクセント",
-    ko: "강세"
+    ko: "악센트"
   },
   "Stumm geschaltet": {
     fr: "Rendu muet",
@@ -5372,7 +5372,7 @@ registerColocatedPhrases({
     fi: "Isku {n}: {state}",
     pt: "Tempo {n}: {state}",
     ja: "{n}拍目：{state}",
-    ko: "{n}박: {state}"
+    ko: "박 {n}: {state}"
   },
   "Zählzeit {n}: {state} (tippen zum Ändern)": {
     fr: "Temps {n} : {state} (toucher pour changer)",
@@ -5392,7 +5392,7 @@ registerColocatedPhrases({
     fi: "Isku {n}: {state} (vaihda napauttamalla)",
     pt: "Tempo {n}: {state} (toque para mudar)",
     ja: "{n}拍目：{state}（タップで切り替え）",
-    ko: "{n}박: {state} (눌러서 바꾸기)"
+    ko: "박 {n}: {state} (눌러서 바꾸기)"
   },
   "Noch keine Profile gespeichert. Lege oben ein eigenes Metronom-Preset ab!": {
     fr: "Aucun profil enregistré. Crée ton préréglage de métronome ci-dessus !",

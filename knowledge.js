@@ -100,15 +100,15 @@ function ensureKnowledgeLanguageLoaded(lang, onLoaded) {
   });
 }
 
-// Französische Wissenstexte: geschützte Leerzeichen vor : ; ! ? » (applyFrenchTypography in i18n.js)
-function frenchKnowledgeTypography(value) {
-  return typeof applyFrenchTypographyDeep === "function" ? applyFrenchTypographyDeep(value) : value;
+// Wissenstexte in der Typografie der Sprache, z. B. Französisch mit geschützten Leerzeichen vor : ; ! ? » (LANGUAGE_TYPOGRAPHY in i18n.js)
+function knowledgeTypography(value, lang) {
+  return typeof applyLanguageTypographyDeep === "function" ? applyLanguageTypographyDeep(value, lang) : value;
 }
 
 function pickLocalizedKnowledgeData(dataKey) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const value = LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.[dataKey];
-  if (value != null) return lang === "fr" ? frenchKnowledgeTypography(value) : value;
+  if (value != null) return knowledgeTypography(value, lang);
   const fallback = LOCALIZED_KNOWLEDGE_BY_LANG.en?.data?.[dataKey] ?? LOCALIZED_KNOWLEDGE_BY_LANG.de?.data?.[dataKey];
   return fallback !== undefined ? fallback : null;
 }
@@ -116,7 +116,7 @@ function pickLocalizedKnowledgeData(dataKey) {
 function resolveLocalizedKnowledgeRender(renderKey, ...args) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const render = LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.renderers?.[renderKey];
-  if (render) return lang === "fr" ? frenchKnowledgeTypography(render(...args)) : render(...args);
+  if (render) return knowledgeTypography(render(...args), lang);
   const fallback = LOCALIZED_KNOWLEDGE_BY_LANG.en?.renderers?.[renderKey] || LOCALIZED_KNOWLEDGE_BY_LANG.de?.renderers?.[renderKey];
   return typeof fallback === "function" ? fallback(...args) : "";
 }
@@ -854,7 +854,7 @@ function getCircleEntryDisplay(entry) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const isEn = lang === "en";
   const regMeta = LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.circleData?.[entry.rootKey] || null;
-  const frMeta = lang === "fr" ? frenchKnowledgeTypography(CIRCLE_OF_FIFTHS_FR_DATA[entry.rootKey]) : null;
+  const frMeta = lang === "fr" ? knowledgeTypography(CIRCLE_OF_FIFTHS_FR_DATA[entry.rootKey], "fr") : null;
   const meta = regMeta || frMeta;
   const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
   const majorFull = typeof getKeyDisplayName === "function"
@@ -952,7 +952,7 @@ function circleLocalizer() {
   const dict = typeof TRANSLATIONS_BY_LANG !== "undefined" ? TRANSLATIONS_BY_LANG[lang] : null;
   return function lc(deStr, enStr, frStr) {
     if (lang === "de") return deStr;
-    if (lang === "fr") return frenchKnowledgeTypography(frStr);
+    if (lang === "fr") return knowledgeTypography(frStr, "fr");
     if (lang === "en") return enStr;
     if (dict && Object.prototype.hasOwnProperty.call(dict, deStr)) return dict[deStr];
     if (dict && Object.prototype.hasOwnProperty.call(dict, enStr)) return dict[enStr];

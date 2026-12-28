@@ -1168,7 +1168,7 @@ registerColocatedPhrases({
     fi: "Lopukkeet (molli)",
     pt: "Tipos de cadência (menor)",
     ja: "終止形（短調）",
-    ko: "종지 (단조)"
+    ko: "화음 진행 (단조)"
   },
   "Ganz- & Halbschluss": {
     fr: "Parfaite et demi-cadence",
@@ -1788,7 +1788,7 @@ registerColocatedPhrases({
     fi: "Hyräile kahden viimeisen tahdin bassoa – laskeutuuko se perussäveleen, jääkö se dominantille vai nouseeko se vain askeleen?",
     pt: "Murmure junto com o baixo dos dois últimos compassos: ele chega à fundamental da tônica, fica na dominante ou sobe só um grau?",
     ja: "最後の2小節のバスを一緒にハミングしましょう。主音に着きますか、属音にとどまりますか、1つ上がるだけですか？",
-    ko: "마지막 두 마디의 베이스를 함께 흥얼거려 보세요. 근음에 도착하나요, 딸림음에 머무르나요, 한 걸음만 올라가나요?"
+    ko: "마지막 두 마디의 베이스를 함께 흥얼거려 보세요. 으뜸음에 도착하나요, 딸림음에 머무르나요, 한 걸음만 올라가나요?"
   },
   "Summ den letzten Basston – bist du zuhause?": {
     fr: "Fredonne la dernière note de basse – es-tu à la maison ?",
@@ -2588,7 +2588,7 @@ registerColocatedPhrases({
     fi: "Lopuketyyppejä ja kadenssisointuja käännöksineen, kuten monissa musiikin kokeissa.",
     pt: "Tipos de cadência e acordes da cadência com inversões, como pedem muitas provas de música.",
     ja: "多くの音楽試験で出題される、終止形と転回形を含むカデンツの和音です。",
-    ko: "많은 음악 시험에 나오는 종지와 자리바꿈이 있는 종지 화음이에요."
+    ko: "많은 음악 시험에 나오는 종지와, 자리바꿈이 있는 화음 진행이에요."
   },
   "Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass fällt eine Quinte. Die Phrase ist angekommen – wie ein Punkt am Satzende.": {
     fr: "La dominante (V, souvent avec septième) se résout sur la tonique : la sensible monte vers la tonique, la basse descend d’une quinte. La phrase est arrivée – comme un point final.",
@@ -6310,7 +6310,7 @@ registerColocatedPhrases({
     fi: "Perussävel {root}",
     pt: "Tônica {root}",
     ja: "根音{root}",
-    ko: "근음 {root}"
+    ko: "으뜸음 {root}"
   },
   "Halbe Note ({bpm} BPM) • Höre genau hin": {
     fr: "Blanche ({bpm} BPM) • Écoute bien",
@@ -6630,7 +6630,7 @@ registerColocatedPhrases({
     fi: "Kadenssi (tahdit 1–4)",
     pt: "Cadência (compassos 1–4)",
     ja: "カデンツ（1〜4小節目）",
-    ko: "종지 (1–4마디)"
+    ko: "화음 진행 (1–4마디)"
   },
   "Kein Klick, keine Anzeige – zähle im Kopf weiter!": {
     fr: "Aucun clic, aucun repère — compte dans ta tête !",
@@ -7150,7 +7150,7 @@ registerColocatedPhrases({
     fi: "Kuuntele neutraali ankkuri: perussävel ja kvintti (ilman terssiä)",
     pt: "Ouvir a âncora neutra de fundamental e quinta (sem terça)",
     ja: "主音と5度の基準を聴く（第3音なし）",
-    ko: "3음 없이 근음과 5도만 듣기"
+    ko: "3음 없이 으뜸음과 5도만 듣기"
   },
   "Neutrale Grundton-Quinte (ohne Terz) – gleich erklingt der Modus…": {
     fr: "Quinte neutre (sans tierce) — le mode arrive…",
@@ -16450,7 +16450,7 @@ registerColocatedPhrases({
     fi: "Näin se toimii: Kadenssi",
     pt: "Como funciona: Cadência",
     ja: "やり方：カデンツ",
-    ko: "연습 방법: 코드 진행"
+    ko: "연습 방법: 화음 진행"
   },
   "Höre die 4 Takte der Kadenz, erkenne die fehlende Akkordstufe und tippe sie unten an.": {
     fr: "Écoute les 4 mesures de la cadence, reconnais le degré manquant et touche-le en bas.",
@@ -20412,7 +20412,7 @@ registerColocatedPhrases({
     fi: "Intonaatio: alavireinen, puhdas, ylävireinen",
     pt: "Afinação: baixo, afinado, alto",
     ja: "音の合い具合：低い、合っている、高い",
-    ko: "인토네이션: 낮음, 정확, 높음"
+    ko: "인토네이션 (높낮이)"
   },
   "Über einem Bordun erklingt ein zweiter Ton – ist er zu tief, sauber oder zu hoch? Schärft das Gehör für Schwebungen, wie es Streicher, Bläser und Chöre brauchen.": {
     fr: "Un second son retentit sur un bourdon : est-il trop bas, juste ou trop haut ? Affine l’oreille pour les battements, comme en ont besoin cordes, vents et chœurs.",
@@ -20452,7 +20452,7 @@ registerColocatedPhrases({
     fi: "5 tasoa • 35 sentistä 5 senttiin",
     pt: "5 níveis • de 35 a 5 cents",
     ja: "全5レベル • 35〜5セント",
-    ko: "5개 레벨 • 35센트부터 5센트까지"
+    ko: "레벨 5개 • 35센트부터 5센트까지"
   },
   "im Dur- & Moll-Akkord": {
     fr: "dans un accord majeur ou mineur",
@@ -21810,7 +21810,7 @@ registerColocatedPhrases({
     uk: "Що таке каденція?", ur: "کیڈنس کیا ہے؟", tr: "Kadans nedir?", ar: "ما هو القفل الموسيقي؟",
     nl: "Wat is een cadens?", sv: "Vad är en kadens?",
     da: "Hvad er en kadence?",
-    no: "Hva er en kadens?", el: "Τι είναι πτώση;", fi: "Mikä on kadenssi?", pt: "O que é uma cadência?", ja: "カデンツとは？", ko: "종지적 화음 진행이란 무엇일까요?"
+    no: "Hva er en kadens?", el: "Τι είναι πτώση;", fi: "Mikä on kadenssi?", pt: "O que é uma cadência?", ja: "カデンツとは？", ko: "화음 진행이란 무엇일까요?"
   },
   "Eine Kadenz ist eine kleine Reise durch 4 Akkorde – weg von „Zuhause“ (Takt 1) und wieder zurück.": {
     fr: "Une cadence est un court voyage de 4 accords – loin de « la maison » (mesure 1), puis de retour.",
@@ -27647,7 +27647,7 @@ registerColocatedPhrases({
     fi: "12 tasoa • Duuri, molli, laajuus ja kromaattinen",
     pt: "12 níveis • maior, menor, extensão e cromático",
     ja: "全12レベル • 長調、短調、音程の範囲、半音階",
-    ko: "12개 레벨 • 장조, 단조, 범위별, 반음계"
+    ko: "레벨 12개 • 장조, 단조, 범위별, 반음계"
   },
   "Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen": {
     fr: "Ensembles d’intervalles fixes sans unisson – identiques aux examens par étendue",
@@ -31407,7 +31407,7 @@ registerColocatedPhrases({
     fi: "5 tasoa • mikrofonilla",
     pt: "5 níveis • com microfone",
     ja: "全5レベル • マイクを使用",
-    ko: "5개 레벨 • 마이크 사용"
+    ko: "레벨 5개 • 마이크 사용"
   },
   "Startton der Melodie anspielen": {
     fr: "Jouer la première note de la mélodie",

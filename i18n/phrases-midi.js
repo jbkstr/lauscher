@@ -2216,7 +2216,7 @@ registerColocatedPhrases({
     fi: "9 tasoa • Koskettimet tai näyttö",
     pt: "9 níveis • Teclado ou tela",
     ja: "全9レベル • キーボードか画面",
-    ko: "9개 레벨 • 키보드 또는 화면"
+    ko: "레벨 9개 • 키보드 또는 화면"
   },
   "Greife den angezeigten Akkord (inkl. Umkehrungen & Vierklängen) auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.": {
     fr: "Joue l’accord affiché (renversements et accords de septième inclus) sur ton clavier ou piano numérique – sans instrument, sur le clavier à l’écran.",
@@ -2256,7 +2256,7 @@ registerColocatedPhrases({
     fi: "4 tasoa • Koskettimet tai näyttö",
     pt: "4 níveis • Teclado ou tela",
     ja: "全4レベル • キーボードか画面",
-    ko: "4개 레벨 • 키보드 또는 화면"
+    ko: "레벨 4개 • 키보드 또는 화면"
   },
   "Spiele die angezeigte Tonleiter oder Kirchentonart Schritt für Schritt aufwärts – auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.": {
     fr: "Joue la gamme ou le mode affiché note par note en montant – sur ton clavier, ton piano numérique ou le clavier à l’écran.",
@@ -2296,7 +2296,7 @@ registerColocatedPhrases({
     fi: "3 tasoa • Koskettimet tai näyttö",
     pt: "3 níveis • Teclado ou tela",
     ja: "全3レベル • キーボードか画面",
-    ko: "3개 레벨 • 키보드 또는 화면"
+    ko: "레벨 3개 • 키보드 또는 화면"
   },
   "{n} Keyboard(s) gefunden": {
     fr: "{n} clavier(s) trouvé(s)",

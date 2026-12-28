@@ -2576,7 +2576,7 @@ registerData("CHORDS_REFERENCE_COPY", {
     fi: "Kadensseihin ja harmoniaan →",
     pt: "Para Cadências e harmonias →",
     ja: "カデンツとハーモニーへ →",
-    ko: "종지와 화성으로 가기 →"
+    ko: "화음 진행과 화성으로 가기 →"
   }),
   sec7JumpCircle: text({
     "de": "Zum Quintenzirkel →",

@@ -772,7 +772,7 @@ registerColocatedStatic({
     fi: "Kadenssit (harmonian tienviitat)",
     pt: "Cadências (placas de sinalização da harmonia)",
     ja: "カデンツ（和音の道しるべ）",
-    ko: "종지 (화성의 이정표)"
+    ko: "화음 진행 (화성의 이정표)"
   },
   "welcome.begTermCadencesDesc": {
     de: "Eine Kadenz ist eine kurze Folge von Akkorden – wie Satzzeichen in einer Geschichte. Manche Akkorde bauen Spannung auf (wie ein Fragezeichen), andere führen wieder entspannt nach Hause zum Grundton (wie ein Punkt am Satzende).",
@@ -794,7 +794,7 @@ registerColocatedStatic({
     fi: "Kadenssi on lyhyt sointujen ketju – kuin välimerkit tarinassa. Jotkin soinnut luovat jännitettä (kuin kysymysmerkki), toiset taas palaavat levollisesti kotiin toonikalle (kuin piste lauseen lopussa).",
     pt: "Uma cadência é uma sequência curta de acordes, como a pontuação em uma história. Alguns acordes criam tensão (como um ponto de interrogação), outros voltam com calma para casa, a tônica (como um ponto final).",
     ja: "カデンツは、和音の短いつながりです。文章の句読点のような役目をします。緊張を高める和音は「？」のように、トニックへ落ち着く和音は文末の「。」のように働きます。",
-    ko: "종지는 이야기의 문장 부호처럼 흐름을 매듭짓는 짧은 화음 진행이에요. 어떤 화음은 물음표처럼 긴장을 만들고, 어떤 화음은 마침표처럼 편안하게 으뜸음으로 돌아와요."
+    ko: "화음 진행은 이야기의 문장 부호처럼 흐름을 나누고 매듭짓는 짧은 화음의 줄이에요. 어떤 화음은 물음표처럼 긴장을 만들고, 어떤 화음은 마침표처럼 편안하게 으뜸음으로 돌아와요."
   },
   "welcome.begTermScalesTitle": {
     de: "Tonleitern, Solfège & Rhythmus",
@@ -1190,7 +1190,7 @@ registerColocatedStatic({
     fi: "Sanat kuten ”kvintti”, ”kadenssi”, ”solmisaatio” tai ”nuottiavain” voivat tuntua ensimmäisenä päivänä valtavalta tietotulvalta. Jos kaikkea on alussa paljon tai vastaat usein väärin, se on aivan normaalia – eikä koskaan tarkoita, että olisit ”epämusikaalinen”!",
     pt: "Palavras como “quinta”, “cadência”, “solfejo” ou “clave” podem parecer uma avalanche no primeiro dia. Se for muita coisa de uma vez, ou se você errar bastante no começo, isso é totalmente normal e nunca quer dizer que você “não tem ouvido musical”!",
     ja: "「5度」「カデンツ」「階名」「音部記号」など、初日は知らない言葉が次々に出てきます。難しく感じても、最初に何度もまちがえても、ごく普通のことです。「音楽の才能がない」ということでは決してありません。",
-    ko: "‘5도’, ‘종지’, ‘계이름’, ‘음자리표’ 같은 용어는 처음에 밀려드는 정보의 홍수처럼 느껴지곤 해요. 막막하거나 자주 틀려도 지극히 정상이에요. ‘음악적 재능이 없다’는 뜻은 절대 아니에요!"
+    ko: "‘5도’, ‘화음 진행’, ‘계이름’, ‘음자리표’ 같은 용어는 처음에 밀려드는 정보의 홍수처럼 느껴지곤 해요. 막막하거나 자주 틀려도 지극히 정상이에요. ‘음악적 재능이 없다’는 뜻은 절대 아니에요!"
   },
   "welcome.begEncourage2Title": {
     de: "Das Geheimnis ist einfach, entspannt am Ball zu bleiben",
@@ -2422,7 +2422,7 @@ registerColocatedStatic({
     fi: "Kadenssit",
     pt: "Cadências",
     ja: "カデンツ",
-    ko: "종지"
+    ko: "화음 진행"
   },
   "home.catCadencesDesc": {
     de: "Akkordfolgen im Kontext",
@@ -2444,7 +2444,7 @@ registerColocatedStatic({
     fi: "Sointukulkuja asiayhteydessään",
     pt: "Progressões em contexto",
     ja: "流れの中で聴くコード進行",
-    ko: "흐름 속의 코드 진행"
+    ko: "흐름 속에서 듣는 코드와 종지"
   },
   "home.catSolfege": {
     de: "Solfège",
@@ -4930,7 +4930,7 @@ registerColocatedStatic({
     fi: "Kadenssit\u00a0→",
     pt: "Cadências\u00a0→",
     ja: "カデンツ →",
-    ko: "종지 →"
+    ko: "화음 진행 →"
   },
   "fb.tabsAria": {
     de: "Griffbrett-Bereiche",
@@ -6052,7 +6052,7 @@ registerColocatedStatic({
     fi: "Hae tietopankista (esim. tritonus, m7♭5, EQ, fermaatti)\u00a0…",
     pt: "Buscar em Conhecimento (ex.: trítono, m7♭5, EQ, fermata)\u00a0…",
     ja: "解説を検索（例：トライトーン、m7♭5、EQ、フェルマータ）…",
-    ko: "지식 검색 (예: 트라이톤, m7♭5, EQ, 페르마타) …"
+    ko: "지식 검색 (예: 트라이톤, EQ, 페르마타)\u00a0…"
   },
   "knowledge.searchAria": {
     de: "Wissensbereich durchsuchen",
@@ -6206,7 +6206,7 @@ registerColocatedStatic({
     fi: "Kadenssit",
     pt: "Cadências",
     ja: "カデンツ",
-    ko: "종지"
+    ko: "화음 진행"
   },
   "knowledge.refCadencesSub": {
     de: "Harmonien & Pop-Formeln",
@@ -8120,7 +8120,7 @@ registerColocatedStatic({
     fi: "Sointujen merkintä (kadenssit)",
     pt: "Nomes dos acordes (cadências)",
     ja: "和音の表示（カデンツ）",
-    ko: "화음 표기 (종지)"
+    ko: "화음 표기 (화음 진행)"
   },
   "space.harmonyRoman": {
     de: "Stufen (I – IV – V)",
@@ -9660,7 +9660,7 @@ registerColocatedStatic({
     fi: "Perussävelmatto",
     pt: "Base da tônica",
     ja: "主音パッド",
-    ko: "근음 지속음"
+    ko: "으뜸음 지속음"
   },
   "ex.dronePadVolAria": {
     de: "Lautstärke der Grundton-Fläche",
@@ -9682,7 +9682,7 @@ registerColocatedStatic({
     fi: "Perussävelmaton voimakkuus",
     pt: "Volume da base da tônica",
     ja: "主音パッドの音量",
-    ko: "근음 지속음 음량"
+    ko: "으뜸음 지속음 음량"
   },
   "ex.droneToneVol": {
     de: "Intervall",
@@ -11662,7 +11662,7 @@ registerColocatedStatic({
     fi: "Intervallit, kadenssit, moodit, melodiat ja rytmit jäävät hetkeksi soimaan; nuotinluvussa kuulet sävelen.",
     pt: "Intervalos, cadências, modos, melodias e ritmos continuam soando por um instante; na leitura de notas, você ouve a nota.",
     ja: "音程、カデンツ、モード、メロディ、リズムは少しだけ余韻が続きます。読譜ではその音が鳴ります。",
-    ko: "음정, 종지, 선법, 멜로디, 리듬은 짧게 다시 울리고, 악보 읽기에서는 그 음이 울려요."
+    ko: "음정, 화음 진행, 선법, 멜로디, 리듬은 짧게 다시 울리고, 악보 읽기에서는 그 음이 울려요."
   },
   "settings.keyShortcuts": {
     de: "Tastenkürzel",
@@ -19230,7 +19230,7 @@ registerColocatedStatic({
     fi: "Näyttää tunnelmavihjeitä sointuihin ja kadensseihin, iskupisteitä tahtilajeihin ja suuntavihjeitä solmisaatioon (automaattisesti käytössä Löytöretkitilassa).",
     pt: "Mostra dicas de caráter em acordes e cadências, pontos de pulso nos compassos e indicações de direção no solfejo (ativadas automaticamente no Modo Explorador).",
     ja: "コードとカデンツの響きのヒント、拍子の拍の点、階名の方向のヒントを表示します（探検モードでは自動でオン）。",
-    ko: "코드와 종지의 색깔, 박자의 셈 표시점, 계이름의 방향 안내를 보여 줘요(탐험 모드에서는 자동으로 켜져요)."
+    ko: "코드와 화음 진행의 색깔, 박자의 셈 표시점, 계이름의 방향 안내를 보여 줘요(탐험 모드에서는 자동으로 켜져요)."
   },
   "space.progressHints": {
     de: "Fortschrittshinweise",

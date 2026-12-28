@@ -2936,7 +2936,7 @@ registerRenderers("arranging", {
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
         <button type="button" class="btn-tool" data-jump-ref="ensembles">앙상블과 오케스트라 보기 →</button>
-        <button type="button" class="btn-tool" data-jump-ref="cadences">종지와 화성 보기 →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">화음 진행과 화성 보기 →</button>
         <button type="button" class="btn-tool" data-jump-ref="physics">물리와 배음 보기 →</button>
       </div>
     </article>

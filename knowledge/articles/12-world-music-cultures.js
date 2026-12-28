@@ -3132,7 +3132,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>미분음 실험: 세 가지 3도 바로 비교하기 (마캄 라스트와 바야티)</h4>
-          <p>같은 근음 위에서 서양의 장3도(<code>400 ct</code>), 아랍의 중립 3도(<code>350 ct</code>), 서양의 단3도(<code>300 ct</code>)를 들어 보세요. 그다음에는 <strong>마캄 라스트</strong>의 진짜 가락(3음과 7음이 중립)과 <strong>마캄 바야티</strong>의 특징적인 4분음 흔들림이 나와요:</p>
+          <p>같은 근음 위에서 서양의 장3도(<code>400 ct</code>), 아랍의 중립 3도(<code>350 ct</code>), 서양의 단3도(<code>300&nbsp;ct</code>)를 들어 보세요. 그다음에는 <strong>마캄 라스트</strong>의 진짜 가락(3음과 7음이 중립)과 <strong>마캄 바야티</strong>의 특징적인 4분음 흔들림이 나와요:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ 장3도, 중립 3도, 단3도</button>
             <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ 마캄 라스트 (350, 1050 ct)</button>

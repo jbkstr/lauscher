@@ -82,7 +82,7 @@ registerColocatedPhrases({
     fi: "9 tasoa • mikrofonilla",
     pt: "9 níveis • com microfone",
     ja: "全9レベル • マイクを使用",
-    ko: "9개 레벨 • 마이크 사용"
+    ko: "레벨 9개 • 마이크 사용"
   },
   "6 Stufen • mit Mikrofon": {
     fr: "6 niveaux • avec micro",
@@ -102,7 +102,7 @@ registerColocatedPhrases({
     fi: "6 tasoa • mikrofonilla",
     pt: "6 níveis • com microfone",
     ja: "全6レベル • マイクを使用",
-    ko: "6개 레벨 • 마이크 사용"
+    ko: "레벨 6개 • 마이크 사용"
   },
   "Richtung:": {
     fr: "Direction :",

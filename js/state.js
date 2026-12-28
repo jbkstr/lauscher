@@ -1665,7 +1665,7 @@ const SOLFEGE_NAMES_BY_LANG = {
     minor: { Do: "라", Re: "시", Me: "도", Mi: "도♯", Fa: "레", Sol: "미", Le: "파", La: "파♯", Te: "솔", Ti: "솔♯" }
   }
 };
-const SOLFEGE_RANGE_DASH_BY_LANG = { ja: "〜", ko: "~" };
+const SOLFEGE_RANGE_DASH_BY_LANG = { ja: "〜", ko: "\u2060~\u2060" };
 
 function getSolfegeLevelConfig(level = state?.settings?.solfegeDifficulty || 1) {
   const lvl = parseInt(level, 10) || 1;
