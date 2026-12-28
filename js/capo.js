@@ -33,10 +33,10 @@ function getCapoState() {
 function bindCapoOutsideClickCloser() {
   if (_capoOutsideClickBound || typeof document === "undefined") return;
   _capoOutsideClickBound = true;
-  document.addEventListener("click", (ev) => {
-    if (!_capoOpenDropdown) return;
-    if (ev.target?.closest?.(".nns-capo-dropdown-anchor")) return;
-    closeCapoDropdowns();
+  bindOutsideDismiss({
+    isOpen: () => Boolean(_capoOpenDropdown),
+    isInside: (ev) => Boolean(ev.target?.closest?.(".nns-capo-dropdown-anchor")),
+    onDismiss: () => closeCapoDropdowns()
   });
 }
 

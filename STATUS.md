@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Session-Registry & Popover-Helfer** (`add_session_registry`, Gemini): `js/session-registry.js`, Modul-Registrierungen, Architektur-Wächter & Tests erledigt; als Nächstes optionaler Outside-Dismiss-Helfer, Voll-Check (`finish.py`) & Browser-Check.
+- **Session-Registry & Popover-Helfer** (`add_session_registry`, Gemini): `js/session-registry.js` (23 Sitzungen), `bindOutsideDismiss` (5 Menüs/Popovers), Architektur-Wächter, Tests, `finish.py` (1022 Tests) & Browser-Check grün; bereit für PR/Merge.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

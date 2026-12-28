@@ -1078,6 +1078,38 @@ function closeTransientPopoversFromKeyboard() {
   if (focusBelongs) btn.focus?.({ preventScroll: true });
 }
 
+/**
+ * Gemeinsamer Helfer für Outside-Click- und optionalen Escape-Dismiss bei Popovern & Dropdown-Menüs.
+ * Gibt eine Aufräum-Funktion zurück; idempotentes Einmal-Binden bleibt beim aufrufenden Modul.
+ */
+function bindOutsideDismiss({ isOpen, isInside, onDismiss, onEscape = null, closeOnEscape = false } = {}) {
+  if (typeof document === "undefined" || typeof document.addEventListener !== "function") {
+    return () => {};
+  }
+  if (typeof isOpen !== "function" || typeof onDismiss !== "function") {
+    throw new Error("bindOutsideDismiss: isOpen und onDismiss müssen Funktionen sein.");
+  }
+  const onClick = (ev) => {
+    if (!isOpen()) return;
+    if (typeof isInside === "function" && isInside(ev)) return;
+    onDismiss(ev);
+  };
+  document.addEventListener("click", onClick);
+  let onKeydown = null;
+  if (closeOnEscape || typeof onEscape === "function") {
+    onKeydown = (ev) => {
+      if (ev.key !== "Escape" || !isOpen()) return;
+      if (typeof onEscape === "function") onEscape(ev);
+      else onDismiss(ev);
+    };
+    document.addEventListener("keydown", onKeydown);
+  }
+  return () => {
+    document.removeEventListener("click", onClick);
+    if (onKeydown) document.removeEventListener("keydown", onKeydown);
+  };
+}
+
 // Echte Bereichs-Reiter (role="tablist" mit role="tab", z. B. Wissen, Griffbrett, Klaviatur, Mixer): nur der gewählte
 // Reiter liegt in der Tab-Reihenfolge; ←/→ (in RTL gespiegelt), Pos1 & Ende wechseln und aktivieren den Reiter.
 // Filter- und Segment-Leisten sind dagegen role="group" mit aria-pressed.
