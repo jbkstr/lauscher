@@ -1058,6 +1058,23 @@ module.exports = t => {
     }
   });
 
+  t.test("Kurztest: Kein Linktext steht auf einer Pfad-Seite doppelt, jeder nennt das Testen", ctx => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    sb.state = state;
+    for (const lang of ["de", "en"]) {
+      state.settings.language = lang;
+      for (const path of getLex("LEARNING_PATHS")) {
+        state.learningPathViewId = path.id;
+        sb.renderLearningPathDetailView();
+        const labels = [...dom.el("pathDetailContent").innerHTML.matchAll(/data-lp-check="\d+" aria-label="([^"]+) · /g)].map(m => m[1]);
+        assert.ok(labels.length > 1, `${path.id}: Links vorhanden`);
+        assert.equal(new Set(labels).size, labels.length, `${path.id} (${lang}): ${labels.join(" | ")}`);
+        labels.forEach(label => assert.match(label, /test/i, label));
+      }
+    }
+  });
+
   t.test("Kurztest: Link je offener Etappe, Hinweis nach dem Test, Ergebnis auf der Pfad-Seite, nichts im Entdecker-Modus", ctx => {
     const state = ctx.resetAppState();
     const dom = ctx.dom();

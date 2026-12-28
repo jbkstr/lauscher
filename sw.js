@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.66.0-beta-b85-47b624122423";
+const CACHE_NAME = "lauscher-0.66.0-beta-b85-902cd11dcb4f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -302,7 +302,7 @@ const PRECACHE_KEYS = {
   "./js/daily-round.js": "./js/daily-round.js?h=5b65079f1508",
   "./js/practice-mix.js": "./js/practice-mix.js?h=92b969ba9f97",
   "./js/learning-paths.js": "./js/learning-paths.js?h=7dfafe5a4e20",
-  "./js/path-check.js": "./js/path-check.js?h=07963bf4c96b",
+  "./js/path-check.js": "./js/path-check.js?h=c76b6fc77b85",
   "./js/reminders.js": "./js/reminders.js?h=e813b89d0049",
   "./js/android-widgets.js": "./js/android-widgets.js?h=b9faca8dfab2",
   "./js/homework.js": "./js/homework.js?h=26b9cd2b03f2",

@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Acht Linktexte für den Kurztest** (Claude 2, Zweig `claude/project-thread-0rcdl5`): Der Wortlaut wechselt je Etappe (`PATH_CHECK_LINK_LABELS`). Fertig auf DE und EN mit Test, es fehlen sieben Texte in 19 Sprachen und die Freigabe zum Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
