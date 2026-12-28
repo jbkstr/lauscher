@@ -821,7 +821,7 @@ class AppState {
         sv: "Ihållande grundton, ren kvint och kammarton A4 för övning",
         el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση",
         fi: "Jatkuva perussävel, puhdas kvintti ja viritysääni A4 harjoittelun tueksi",
-        pt: "Tônica contínua, quinta justa e Lá4 de referência para praticar"
+        pt: "Tônica contínua, quinta justa e Lá (A4) de referência para praticar"
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {

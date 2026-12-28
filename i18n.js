@@ -144,7 +144,7 @@ const APP_LANGUAGES = {
     nativeName: "Português (Brasil)",
     defaultNotation: "intl",
     defaultIntervalNotation: "de",
-    tagline: "Ouça com mais atenção.",
+    tagline: "Ouça com um pouco mais de atenção.",
     htmlLang: "pt-BR",
     available: true,
     placeholder: false

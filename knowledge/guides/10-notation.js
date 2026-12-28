@@ -794,8 +794,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
 
       <h3>Escrever notas</h3>
       <ul class="article-steps-list">
-        <li><strong>Escrever intervalos:</strong> toque na pauta para colocar a segunda nota, escolha o acidente e confira.</li>
-        <li><strong>Escrever acordes:</strong> complete as notas que faltam em posição fechada acima do baixo. Para mudar uma nota, selecione-a embaixo.</li>
+        <li><strong>Formar intervalos:</strong> toque na pauta para colocar a segunda nota, escolha o acidente e confira.</li>
+        <li><strong>Formar acordes:</strong> complete as notas que faltam em posição fechada acima do baixo. Para mudar uma nota, selecione-a embaixo.</li>
       </ul>
 
       <h3>Ditado</h3>
@@ -811,7 +811,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
         <li><strong>Identificar a tonalidade:</strong> leia a tonalidade pela armadura. A mesma armadura pode indicar maior ou menor.</li>
         <li><strong>Identificar a escala:</strong> os semitons revelam o tipo.</li>
         <li><strong>Ler a fórmula de compasso:</strong> cada colchete marca um tempo. Por exemplo, 2/2 (alla breve) tem dois tempos de mínima, e 4/4 tem quatro tempos de semínima.</li>
-        <li><strong>Símbolos e indicações:</strong> dinâmica, andamento, articulação, ornamentos e sinais de roteiro, como <strong>Segno</strong> e <strong>coda</strong>. Para consultar, abra <strong>Sinais de expressão e símbolos</strong> em Conhecimento, com exemplos sonoros.</li>
+        <li><strong>Símbolos e termos:</strong> dinâmica, andamento, articulação, ornamentos e sinais de roteiro, como <strong>Segno</strong> e <strong>coda</strong>. Para consultar, abra <strong>Sinais de expressão e símbolos</strong> em Conhecimento, com exemplos sonoros.</li>
         <li><strong>Tablatura:</strong> leia números e acordes para violão, guitarra e baixo, marque as casas e escreva frases de ouvido. Ela tem guias próprios.</li>
       </ul>
 

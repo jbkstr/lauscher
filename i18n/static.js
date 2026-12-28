@@ -40,7 +40,7 @@ registerColocatedStatic({
     no: "Lytt litt nøyere.",
     el: "Άκου λίγο πιο προσεκτικά.",
     fi: "Kuuntele hieman tarkemmin.",
-    pt: "Ouça com mais atenção."
+    pt: "Ouça com um pouco mais de atenção."
   },
   "welcome.stepProgress": {
     de: "Schritt {n} von {total}",
@@ -2681,7 +2681,7 @@ registerColocatedStatic({
     no: "Vedvarende grunntone, ren kvint og kammertone til øving",
     el: "Συνεχής θεμέλιος, καθαρή πέμπτη και Λα4 αναφοράς για εξάσκηση",
     fi: "Jatkuva perussävel, puhdas kvintti ja viritysääni A4 harjoittelun tueksi",
-    pt: "Tônica contínua, quinta justa e Lá4 de referência para praticar"
+    pt: "Tônica contínua, quinta justa e Lá (A4) de referência para praticar"
   },
   "tools.transposeTitle": {
     de: "Transponierende Instrumente",

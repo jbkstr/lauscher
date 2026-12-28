@@ -19,7 +19,7 @@ registerColocatedPhrases({
     no: "Syng intervaller",
     el: "Τραγούδησε διαστήματα",
     fi: "Laula intervalleja",
-    pt: "Acertar intervalos"
+    pt: "Cantar intervalos"
   },
   "Stufen treffen": {
     fr: "Chanter les degrés",
@@ -36,7 +36,7 @@ registerColocatedPhrases({
     no: "Syng trinn",
     el: "Τραγούδησε βαθμίδες",
     fi: "Laula sävelasteita",
-    pt: "Acertar graus"
+    pt: "Cantar graus"
   },
   "Der Ausgangston erklingt, du singst das angezeigte Intervall – Lauscher hört über das Mikrofon zu und sagt dir, ob du getroffen hast.": {
     fr: "La note de départ retentit, tu chantes l'intervalle affiché – Lauscher écoute par le micro et te dit si tu l'as atteint.",
@@ -1719,7 +1719,7 @@ registerColocatedPhrases({
     no: "Forstå «Syng melodier»",
     el: "Πώς λειτουργεί το «Τραγούδησε μελωδίες»",
     fi: "Ymmärrä harjoitus Laula melodioita",
-    pt: "Entender “Acertar melodias”"
+    pt: "Entender “Cantar melodias”"
   },
   "Erst die Melodie hören – dann nachsingen!": {
     fr: "Écoute la mélodie, puis rechante-la !",

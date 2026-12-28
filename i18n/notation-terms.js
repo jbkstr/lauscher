@@ -5346,7 +5346,7 @@ const NOTATION_REF_UI_I18N = {
     sv: "Öva direkt: Symboler och spelanvisningar →",
     el: "Εξασκήσου τώρα: Σύμβολα και ενδείξεις →",
     fi: "Harjoittele nyt: Merkit ja termit →",
-    pt: "Praticar agora: Símbolos e indicações →"
+    pt: "Praticar agora: Símbolos e termos →"
   },
   backToClefsLink: {
     de: "Auch im Wissens-Hub: Notenschrift, Schlüssel & Vorzeichen →",

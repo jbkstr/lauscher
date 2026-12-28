@@ -1561,7 +1561,7 @@ registerColocatedTables({
       sv: "Notation • Symboler",
       el: "Σημειογραφία • Σύμβολα και ενδείξεις",
       fi: "Nuotit • Merkit ja termit",
-      pt: "Notação • Símbolos e indicações"
+      pt: "Notação • Símbolos e termos"
     }
   },
   defaultMixTitles: {

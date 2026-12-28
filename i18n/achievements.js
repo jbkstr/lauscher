@@ -495,7 +495,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "Nivån ”Form och förlopp” eller ”Alla” i ”Symboler och spelanvisningar” sitter säkert.",
       el: "Κατέκτησες το επίπεδο «Μορφή και πορεία» ή «Όλα» στα «Σύμβολα και ενδείξεις».",
       fi: "Harjoituksen ”Merkit ja termit” taso ”Muoto ja kertaukset” tai ”Kaikki” hallussa.",
-      pt: "Você dominou o nível “Forma e roteiros” ou “Tudo” em “Símbolos e indicações”."
+      pt: "Você dominou o nível “Forma e roteiros” ou “Tudo” em “Símbolos e termos”."
     }
   },
   "sing-session": {
@@ -573,7 +573,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "En intervallnivå med tritonus sitter säkert (”Alla intervall” eller ”Till oktaven med tritonus”).",
       el: "Κατέκτησες ένα επίπεδο διαστημάτων με τρίτονο («Όλα τα διαστήματα» ή «Έως την οκτάβα με τρίτονο»).",
       fi: "Hallussa intervallitaso, jossa on mukana tritonus (”Kaikki intervallit” tai ”Oktaaviin asti, myös tritonus”).",
-      pt: "Você dominou um nível de intervalos com o trítono (“Todos os intervalos” ou “Até a oitava com trítono”)."
+      pt: "Você dominou um nível de intervalos com o trítono (“Todos os intervalos” ou “Até a oitava com o trítono”)."
     }
   },
   "streak-20": {
@@ -1072,7 +1072,7 @@ const ACHIEVEMENTS_I18N = {
       sv: "En nivå i en eftersjungningsövning sitter säkert, till exempel ”Träffa intervall”.",
       el: "Κατέκτησες ένα επίπεδο σε κάποια άσκηση όπου τραγουδάς, όπως «Τραγούδησε διαστήματα».",
       fi: "Taso hallussa jossakin lauluharjoituksessa, esim. ”Laula intervalleja”.",
-      pt: "Você dominou um nível em um exercício de cantar, como “Acertar intervalos”."
+      pt: "Você dominou um nível em um exercício de canto, como “Cantar intervalos”."
     }
   },
   "active-player": {

@@ -4701,7 +4701,7 @@ registerColocatedPhrases({
     no: "Ankerkvint",
     el: "Πέμπτη-άγκυρα",
     fi: "Ankkurikvintti",
-    pt: "Quinta de âncora"
+    pt: "Quinta vazia"
   },
   "Arpeggio ↗": {
     fr: "Arpège ↗",
@@ -7204,7 +7204,7 @@ registerColocatedPhrases({
     no: "Prøv videre eller bruk «Tone på nytt»!",
     el: "Δοκίμασε κι άλλο ή πάτησε «Η νότα ξανά»!",
     fi: "Yritä vielä tai napauta ”Sävel uudelleen”!",
-    pt: "Continue tentando ou toque em “Nota de novo”!"
+    pt: "Continue tentando ou toque em “Repetir a nota”!"
   },
   "Tippe „▶ Abspielen“ oder drücke die Leertaste": {
     fr: "Touche « ▶ Écouter » ou appuie sur Espace",
@@ -7663,7 +7663,7 @@ registerColocatedPhrases({
     no: "Hvilken stavelse var tone {n}? Trykk på tangentene (eller «Tone på nytt»).",
     el: "Ποια συλλαβή ήταν η νότα {n}; Πάτησε τα πλήκτρα (ή «Η νότα ξανά»).",
     fi: "Mikä tavu oli sävel {n}? Napauta koskettimia (tai ”Sävel uudelleen”).",
-    pt: "Qual sílaba era a nota {n}? Toque nas teclas (ou em “Nota de novo”)."
+    pt: "Qual sílaba era a nota {n}? Toque nas teclas (ou em “Repetir a nota”)."
   },
   "Welche Solfège-Stufe hörst du hier?": {
     fr: "Quel degré de solfège entends-tu ici ?",
@@ -8530,7 +8530,7 @@ registerColocatedPhrases({
     no: "Lytt nøye til pulsen eller prøv «Tone på nytt»!",
     el: "Άκου προσεκτικά μαζί με τον παλμό ή πάτησε «Η νότα ξανά»!",
     fi: "Kuuntele tarkasti sykkeen kanssa tai napauta ”Sävel uudelleen”!",
-    pt: "Ouça com atenção junto com o pulso ou toque em “Nota de novo”!"
+    pt: "Ouça com atenção junto com o pulso ou toque em “Repetir a nota”!"
   },
   "Höre Tonhöhe & Länge relativ zum Puls!": {
     fr: "Écoute la hauteur et la durée par rapport à la pulsation !",
@@ -15233,7 +15233,7 @@ registerColocatedPhrases({
     no: "Symboler & spilleangivelser",
     el: "Σύμβολα και ενδείξεις",
     fi: "Merkit ja esitysmerkinnät",
-    pt: "Símbolos e indicações"
+    pt: "Símbolos e termos"
   },
   "Symbole & Begriffe": {
     fr: "Symboles & termes",
@@ -23572,14 +23572,14 @@ registerColocatedPhrases({
     uk: "Розуміння: Спів ступенів", ur: "درجے گانے کو سمجھنا", tr: "Derece söylemeyi anlamak", ar: "فهم غناء الدرجات",
     nl: "Trappen zingen begrijpen", sv: "Förstå Träffa skalsteg",
     da: "Forstå »Syng trin«",
-    no: "Forstå «Syng trinn»", el: "Κατανόηση: Τραγούδησε βαθμίδες", fi: "Ymmärrä harjoitus Laula sävelasteita", pt: "Entender “Acertar graus”"
+    no: "Forstå «Syng trinn»", el: "Κατανόηση: Τραγούδησε βαθμίδες", fi: "Ymmärrä harjoitus Laula sävelasteita", pt: "Entender “Cantar graus”"
   },
   "Intervalle treffen verstehen": {
     fr: "Comprendre : Chanter les intervalles", es: "Entender: Cantar intervalos", it: "Capire: Cantare gli intervalli", pl: "Jak działa: Śpiewanie interwałów",
     uk: "Розуміння: Спів інтервалів", ur: "انٹرول گانے کو سمجھنا", tr: "Aralık söylemeyi anlamak", ar: "فهم غناء المسافات",
     nl: "Intervallen zingen begrijpen", sv: "Förstå Träffa intervall",
     da: "Forstå »Syng intervaller«",
-    no: "Forstå «Syng intervaller»", el: "Κατανόηση: Τραγούδησε διαστήματα", fi: "Ymmärrä harjoitus Laula intervalleja", pt: "Entender “Acertar intervalos”"
+    no: "Forstå «Syng intervaller»", el: "Κατανόηση: Τραγούδησε διαστήματα", fi: "Ymmärrä harjoitus Laula intervalleja", pt: "Entender “Cantar intervalos”"
   },
   "Erst hören – dann nachsingen!": {
     fr: "Écoute d’abord – chante ensuite !", es: "¡Escucha primero y canta después!", it: "Prima ascolta, poi canta!", pl: "Najpierw posłuchaj – potem zaśpiewaj!",
@@ -23817,7 +23817,7 @@ registerColocatedPhrases({
     uk: "Чудово заспівано! Твій голос і слух чудово працюють разом.", ur: "شاندار گایا! آپ کی آواز اور کان بہترین ہم آہنگی میں ہیں۔", tr: "Harika söyledin! Sesin ve kulağın mükemmel uyum içinde.", ar: "غناء رائع! صوتك وأذنك يعملان معًا بانسجام تام.",
     nl: "Super gezongen! Je stem en gehoor werken perfect samen.", sv: "Fint sjunget! Röst och öra hittar varandra snabbt.",
     da: "Flot sunget! Stemmen og dit øre samarbejder rigtig fint.",
-    no: "Flott sunget! Stemmen og øret ditt samarbeider kjempefint.", el: "Ωραίο τραγούδι! Φωνή και αυτί συγχρονίζονται γρήγορα.", fi: "Hienosti laulettu! Äänesi ja korvasi löytävät yhteisen vireen nopeasti.", pt: "Muito bem cantado! Voz e ouvido estão cada vez mais em sintonia."
+    no: "Flott sunget! Stemmen og øret ditt samarbeider kjempefint.", el: "Ωραίο τραγούδι! Φωνή και αυτί συγχρονίζονται γρήγορα.", fi: "Hienosti laulettu! Äänesi ja korvasi löytävät yhteisen vireen nopeasti.", pt: "Muito bem cantado! Voz e ouvido trabalham cada vez melhor juntos."
   },
   "Akkorde greifen verstehen": {
     fr: "Comprendre : Jouer les accords", es: "Entender: Tocar acordes", it: "Capire: Suonare gli accordi", pl: "Jak działa: Granie akordów",
@@ -27547,7 +27547,7 @@ registerColocatedPhrases({
     no: "Slik fungerer: Syng melodier",
     el: "Πώς λειτουργεί: Τραγούδησε μελωδίες",
     fi: "Näin se toimii: Laula melodioita",
-    pt: "Como funciona: Acertar melodias"
+    pt: "Como funciona: Cantar melodias"
   },
   "Lauscher spielt dir 3 bis 5 langsame Töne vor – danach singst oder summst du die ganze Tonfolge der Reihe nach nach.": {
     fr: "Lauscher joue lentement 3 à 5 notes. Reprends toute la suite en chantant ou en fredonnant.",
@@ -27666,7 +27666,7 @@ registerColocatedPhrases({
     no: "Syng melodier",
     el: "Τραγούδησε μελωδίες",
     fi: "Laula melodioita",
-    pt: "Acertar melodias"
+    pt: "Cantar melodias"
   },
   "Wähle den Notenwert und tippe auf + oder direkt ins Notensystem. Tippe eine gesetzte Note an, um sie mit ↑/↓ und ♯/♭/♮ zu korrigieren.": {
     fr: "Choisis la valeur rythmique, puis touche + ou directement sur la portée. Touche une note placée pour la corriger avec ↑/↓ et ♯/♭/♮.",

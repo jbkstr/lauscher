@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.65.0-beta-b84-ec3157ce465c";
+const CACHE_NAME = "lauscher-0.65.0-beta-b84-df36a1f757f6";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -166,7 +166,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=cdde5fdcfacb",
+  "./index.html": "./index.html?h=828bbd598e46",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -191,7 +191,7 @@ const PRECACHE_KEYS = {
   "./js/icons.js": "./js/icons.js?h=478bd4dc030d",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
   "./audio.js": "./audio.js?h=10769d7231a1",
-  "./i18n.js": "./i18n.js?h=02cbbafbaf3b",
+  "./i18n.js": "./i18n.js?h=1756390c3420",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=85b195727d8b",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=e19ce7938529",
   "./knowledge.js": "./knowledge.js?h=2630854a28a1",
@@ -204,7 +204,7 @@ const PRECACHE_KEYS = {
   "./js/achievements.js": "./js/achievements.js?h=445d08f60061",
   "./js/practice-stats.js": "./js/practice-stats.js?h=78826988206b",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
-  "./js/state.js": "./js/state.js?h=1d5ef58d287b",
+  "./js/state.js": "./js/state.js?h=b7214eb85703",
   "./js/notation.js": "./js/notation.js?h=74fceb66b81a",
   "./js/notation-theory.js": "./js/notation-theory.js?h=05e36df80da5",
   "./js/modulation.js": "./js/modulation.js?h=f8ffa0078ee0",
@@ -346,7 +346,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=ce73838b176e",
   "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=3ede4b52422a",
   "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=2b5396724742",
-  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=fb0b80e05f8a",
+  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=635fc98e503e",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=0785724241ae",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=6b185d54e4dc",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=f6c146d24943",
@@ -363,7 +363,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-sv.js": "./knowledge/dist/knowledge-sv.js?h=253de666c4b4",
   "./knowledge/dist/knowledge-el.js": "./knowledge/dist/knowledge-el.js?h=423ca241e9ff",
   "./knowledge/dist/knowledge-fi.js": "./knowledge/dist/knowledge-fi.js?h=a5a4d27f728d",
-  "./knowledge/dist/knowledge-pt.js": "./knowledge/dist/knowledge-pt.js?h=1d1715b1786b",
+  "./knowledge/dist/knowledge-pt.js": "./knowledge/dist/knowledge-pt.js?h=48a155071fc2",
   "./legal.js": "./legal.js?h=2fcb109a9ddd",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
