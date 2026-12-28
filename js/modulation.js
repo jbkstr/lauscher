@@ -93,6 +93,12 @@ registerExerciseMode("modulation", {
     label: key => phraseChoice(key).label
   }),
   tutorialGroup: "modulation",
+  tutorialMeta: (ex) => ({
+    title: getLocalizedMixModeLabel("modulation"),
+    intro: phraseHint("modulation", ex.level),
+    listen: phrasePrompt(ex),
+    answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
+  }),
   refreshLabels(ex) {
     ex.targetItem = modulationChoice(ex.reviewKey, ex);
   }

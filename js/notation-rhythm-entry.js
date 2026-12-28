@@ -1837,6 +1837,7 @@ registerExerciseMode(RHYTHM_ENTRY_MODE_ID, {
   refreshLabels: refreshRhythmEntryLabels,
   streakScope: (mode, settings) => `${mode}:${getExerciseModeCurrentLevel(mode, settings)}`,
   tutorialGroup: RHYTHM_ENTRY_MODE_ID,
+  tutorialMeta: () => ({ title: rhythmEntryTitle(), intro: rhythmEntryHint(), listen: rhythmEntryPrompt(), answerPrompt: rhythmEntryHint }),
   tutorialRecipe: {
     groupId: RHYTHM_ENTRY_MODE_ID,
     title: rhythmEntryTitle,

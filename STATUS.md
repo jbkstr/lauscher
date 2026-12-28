@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Gemini (`exercise_mode_registry_refactoring`):** `registerExerciseMode()`-Muster vollenden. Fertig: Schritt 1 (`refreshLabels` + `resolveKey`), Schritt 2 (`syncHeader`). Offen: `getTutorialMeta`, `handleDefaultAnswer`, Wächter & Doku.
+- **Gemini (`exercise_mode_registry_refactoring`):** `registerExerciseMode()`-Muster vollenden. Fertig: Schritt 1 (`refreshLabels` + `resolveKey`), Schritt 2 (`syncHeader`), Schritt 3 (`tutorialMeta` + Gruppen-Tabellen). Offen: `handleDefaultAnswer`, Wächter & Doku.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

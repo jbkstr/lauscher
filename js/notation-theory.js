@@ -186,5 +186,14 @@ registerExerciseMode(["notation-key-id", "notation-scales", "notation-meter"], {
   play: (ctx) => playNotationTheorySequence(ctx),
   syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
   refreshLabels: (ex) => { ex.targetItem = getNotationTheoryChoice(ex.type, ex.reviewKey); },
-  tutorialGroup: (ex) => ex?.type || "notation-key-id"
+  tutorialGroup: (ex) => ex?.type || "notation-key-id",
+  tutorialMeta: (ex, groupId) => {
+    const id = groupId || ex?.type || "notation-key-id";
+    return {
+      title: notationTheoryTitle(id),
+      intro: notationTheoryHint(id),
+      listen: notationTheoryPrompt(ex),
+      answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
+    };
+  }
 });

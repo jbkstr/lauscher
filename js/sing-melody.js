@@ -551,5 +551,20 @@ registerExerciseMode("sing-melody", {
   syncHeader: syncSingMatchExerciseHeader,
   levelLabel: getSingMelodyLevelLabel,
   tutorialGroup: "sing-melody",
+  tutorialMeta: () => ({
+    title: tr("So funktioniert: Melodien treffen", "How it works: Sing Melodies"),
+    intro: tr(
+      "Lauscher spielt dir 3 bis 5 langsame Töne vor – danach singst oder summst du die ganze Tonfolge der Reihe nach nach.",
+      "Lauscher plays 3 to 5 slow notes — then you sing or hum the whole phrase back in order."
+    ),
+    listen: tr(
+      "Hör dir die Tonfolge ruhig an und merk dir ihren Verlauf.",
+      "Listen calmly to the phrase and remember its contour."
+    ),
+    answerPrompt: () => tr(
+      "Sing alle Töne nacheinander über das Mikrofon-Pad – tippe am Ende aufs Pad, wenn du fertig bist.",
+      "Sing all notes in order using the microphone pad — tap the pad when you’re done."
+    )
+  }),
   tutorialRecipe: SING_MELODY_TUTORIAL_RECIPE
 });

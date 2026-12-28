@@ -2622,6 +2622,7 @@ registerExerciseMode(MELODY_DICT_MODE_ID, {
   refreshLabels: refreshMelodyDictationLabels,
   streakScope: (mode, settings) => getNotationProgressNodeKey(mode, getExerciseModeCurrentLevel(mode, settings), settings.notationKeyMode),
   tutorialGroup: MELODY_DICT_MODE_ID,
+  tutorialMeta: () => ({ title: melodyDictationTitle(), intro: melodyDictationHint(), listen: melodyDictationPrompt(), answerPrompt: melodyDictationHint }),
   tutorialRecipe: {
     groupId: MELODY_DICT_MODE_ID,
     title: melodyDictationTitle,

@@ -1798,11 +1798,31 @@ function syncMidiPlayExerciseHeader({ ex }) {
   };
 }
 
+function buildMidiPlayTutorialMeta() {
+  return {
+    title: tr("So funktioniert: Aktiv spielen", "How it works: Active Playing"),
+    intro: tr(
+      "Spiele das gesuchte Intervall, den Akkord oder die Tonleiter direkt auf deinem MIDI-Keyboard oder der Bildschirm-Klaviatur.",
+      "Play the target interval, chord, or scale directly on your MIDI keyboard or the on-screen keyboard."
+    ),
+    listen: tr(
+      "Hör dir zuerst den Ausgangston an.",
+      "Listen to the starting note first."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Spiele {lbl} auf den markierten Tasten.",
+      "Play {lbl} on the highlighted keys.",
+      { lbl }
+    )
+  };
+}
+
 registerExerciseMode("midi-interval", {
   generate: () => generateMidiIntervalExercise(),
   play: ({ ex }) => playMidiPlayPrompt(ex),
   syncHeader: syncMidiPlayExerciseHeader,
   tutorialGroup: "midi-play",
+  tutorialMeta: buildMidiPlayTutorialMeta,
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });
 
@@ -1811,6 +1831,7 @@ registerExerciseMode("midi-chord", {
   play: ({ ex }) => playMidiPlayPrompt(ex),
   syncHeader: syncMidiPlayExerciseHeader,
   tutorialGroup: "midi-play",
+  tutorialMeta: buildMidiPlayTutorialMeta,
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });
 
@@ -1819,5 +1840,6 @@ registerExerciseMode("midi-scale", {
   play: ({ ex }) => playMidiPlayPrompt(ex),
   syncHeader: syncMidiPlayExerciseHeader,
   tutorialGroup: "midi-play",
+  tutorialMeta: buildMidiPlayTutorialMeta,
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });

@@ -2065,6 +2065,7 @@ registerExerciseMode(CADENCE_DICT_MODE_ID, {
   refreshLabels: refreshCadenceDictationLabels,
   streakScope: (mode, settings) => `${mode}:${clampCadenceDictationLevel(settings.cadenceDictationLevel)}`,
   tutorialGroup: CADENCE_DICT_MODE_ID,
+  tutorialMeta: () => ({ title: cadenceDictationTitle(), intro: cadenceDictationHint(), listen: cadenceDictationTitle(), answerPrompt: cadenceDictationHint }),
   tutorialRecipe: {
     groupId: CADENCE_DICT_MODE_ID,
     title: cadenceDictationTitle,

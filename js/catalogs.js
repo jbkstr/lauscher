@@ -653,6 +653,7 @@ const EXERCISE_MODE_HOOK_NAMES = Object.freeze([
   "referenceButtonLabel",
   "focusScope",
   "tutorialGroup",
+  "tutorialMeta",
   "tutorialRecipe",
   "streakScope",
   "refreshLabels",
@@ -721,6 +722,26 @@ function isAuralMode(mode) {
 function getExerciseModeLevelLabel(mode, level) {
   const fn = getExerciseModeHandler(mode, "levelLabel");
   return typeof fn === "function" ? fn(level, mode) : "";
+}
+
+function findRegisteredTutorialMeta(groupId, ex) {
+  if (ex?.type) {
+    const direct = getExerciseModeHandler(ex.type, "tutorialMeta");
+    if (typeof direct === "function") return direct(ex, groupId || ex.type);
+    if (direct && typeof direct === "object") return direct;
+  }
+  if (!groupId) return null;
+  for (const mode of Object.keys(EXERCISE_MODE_HANDLERS)) {
+    const entry = EXERCISE_MODE_HANDLERS[mode];
+    if (!entry || !entry.tutorialMeta) continue;
+    const grp = typeof entry.tutorialGroup === "string"
+      ? entry.tutorialGroup
+      : (typeof entry.tutorialGroup === "function" ? entry.tutorialGroup(ex || { type: mode }) : mode);
+    if (grp === groupId) {
+      return typeof entry.tutorialMeta === "function" ? entry.tutorialMeta(ex, groupId) : entry.tutorialMeta;
+    }
+  }
+  return null;
 }
 
 function findRegisteredTutorialRecipe(groupId) {

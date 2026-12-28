@@ -152,5 +152,12 @@ registerExerciseMode("sing-sight", {
   },
   syncHeader: syncSingMatchExerciseHeader,
   levelLabel: getSingSightLevelLabel,
-  tutorialGroup: "sing-sight", tutorialRecipe: SING_SIGHT_TUTORIAL_RECIPE
+  tutorialGroup: "sing-sight",
+  tutorialMeta: () => ({
+    title: getSingMatchModeTitle("sing-sight"),
+    intro: singSightHint(),
+    listen: singSightHint(),
+    answerPrompt: singSightInstruction
+  }),
+  tutorialRecipe: SING_SIGHT_TUTORIAL_RECIPE
 });

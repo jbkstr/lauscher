@@ -104,5 +104,6 @@ registerExerciseMode("notation-chord-build", {
   play: (ctx) => playNotationSequence(ctx),
   syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
   refreshLabels: refreshNotationQueueLocalization,
-  tutorialGroup: "notation-chord-build"
+  tutorialGroup: "notation-chord-build",
+  tutorialMeta: (ex) => ({ title: chordEntryTitle(), intro: chordEntryHint(), listen: notationBuildPrompt(ex), answerPrompt: chordEntryHint })
 });

@@ -2048,12 +2048,32 @@ function syncSingMatchExerciseHeader({ ex }) {
   };
 }
 
+function buildSingMatchTutorialMeta() {
+  return {
+    title: tr("So funktioniert: Nachsingen", "How it works: Sing Match"),
+    intro: tr(
+      "Lauscher spielt dir zuerst den Startton vor – danach singst oder summst du den gesuchten Ton nach (Oktave egal).",
+      "Lauscher plays the reference first — then you sing or hum the target note (any octave)."
+    ),
+    listen: tr(
+      "Hör dir den Ausgangston an und merke dir die Zielhöhe.",
+      "Listen to the starting note and hear the target pitch in your head."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Gesucht ist {lbl} – sing den Ton kurz und ruhig über das Mikrofon-Pad.",
+      "The target is {lbl} — sing the note steadily using the microphone pad.",
+      { lbl }
+    )
+  };
+}
+
 registerExerciseMode("sing-interval", {
   levelLabel: getSingIntervalLevelLabel,
   generate: () => generateSingIntervalExercise(),
   play: () => startSingMatchRound({ withPrompt: true }),
   syncHeader: syncSingMatchExerciseHeader,
   tutorialGroup: "sing-match",
+  tutorialMeta: buildSingMatchTutorialMeta,
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });
 
@@ -2063,5 +2083,6 @@ registerExerciseMode("sing-degree", {
   play: () => startSingMatchRound({ withPrompt: true }),
   syncHeader: syncSingMatchExerciseHeader,
   tutorialGroup: "sing-match",
+  tutorialMeta: buildSingMatchTutorialMeta,
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });

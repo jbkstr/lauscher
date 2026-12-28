@@ -552,6 +552,22 @@ registerExerciseMode("intonation", {
     label: key => getIntonationChoiceItem(key)?.short || key
   }),
   tutorialGroup: "intonation",
+  tutorialMeta: () => ({
+    title: tr("So funktioniert: Intonation", "How it works: Intonation"),
+    intro: tr(
+      "Höre den Zielton über dem Bezug und entscheide, ob er zu tief, sauber oder zu hoch klingt.",
+      "Listen to the target pitch over the reference and decide if it is too low, in tune, or too high."
+    ),
+    listen: tr(
+      "Hör auf Schwebung („Wabern“) – ruhig bedeutet sauber.",
+      "Listen for beating (“wobbling”) — smooth means in tune."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Die passende Antwort ist {lbl} – tippe unten auf die hervorgehobene Kachel.",
+      "The matching answer is {lbl} — tap the highlighted tile below.",
+      { lbl }
+    )
+  }),
   tutorialRecipe: INTONATION_TUTORIAL_RECIPE,
   streakScope: (mode, s) => `intonation:${s.intonationDifficulty}`,
   refreshLabels: ex => refreshIntonationExerciseLabels(ex)

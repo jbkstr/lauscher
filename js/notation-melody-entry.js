@@ -231,6 +231,7 @@ registerExerciseMode("notation-melody-entry", {
   },
   streakScope: (mode, settings) => getNotationProgressNodeKey(mode, getExerciseModeCurrentLevel(mode, settings), settings.notationKeyMode),
   tutorialGroup: "notation-melody-entry",
+  tutorialMeta: () => ({ title: melodyEntryTitle(), intro: melodyEntryHint(), listen: melodyEntryPrompt(), answerPrompt: melodyEntryHint }),
   tutorialRecipe: {
     groupId: "notation-melody-entry", title: melodyEntryTitle,
     lens: {

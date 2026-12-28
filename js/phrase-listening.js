@@ -241,6 +241,15 @@ registerExerciseMode(["phrase-errors", "phrase-features"], {
     label: key => phraseChoice(key).label
   }),
   tutorialGroup: ex => ex.type,
+  tutorialMeta: (ex, groupId) => {
+    const id = groupId || ex?.type;
+    return {
+      title: getLocalizedMixModeLabel(id),
+      intro: phraseHint(id, ex.level),
+      listen: phrasePrompt(ex),
+      answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
+    };
+  },
   refreshLabels(ex) {
     ex.targetItem = phraseChoice(ex.reviewKey);
   }

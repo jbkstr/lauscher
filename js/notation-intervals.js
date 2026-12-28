@@ -195,5 +195,11 @@ registerExerciseMode(["notation-interval-melodic", "notation-interval-harmonic",
   play: (ctx) => playNotationSequence(ctx),
   syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
   refreshLabels: refreshNotationQueueLocalization,
-  tutorialGroup: "notation-intervals"
+  tutorialGroup: "notation-intervals",
+  tutorialMeta: () => ({
+    title: getNotationIntervalTitle(),
+    intro: getNotationIntervalHint(),
+    listen: getNotationIntervalPrompt(),
+    answerPrompt: getNotationIntervalActText
+  })
 });
