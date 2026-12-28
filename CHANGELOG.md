@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.67.0-beta (Build 86) – 2026-12-28
 
 **Added**
 - “The Kodály Method” introduces movable-do solfège, Curwen hand signs, rhythm syllables (Ta, Ti-ti, Tiri-tiri), and inner hearing, with audio examples for So–Mi, the pentatonic and major scales, transposition across keys, and spoken rhythm patterns.
