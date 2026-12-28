@@ -846,15 +846,100 @@ function getLearningPathStepKey(step) {
   return null;
 }
 
-/** Stand eines Schritts: "done", "started" oder null */
-function getLearningPathStepStatus(step) {
+// ---------- HÖHERE STUFE ZÄHLT MIT ----------
+// Sichere Stufe → niedrigere Stufen derselben Übung, deren Stoff vollständig in ihr vorkommt: dieselbe Frage, jeder
+// Akkord, jedes Intervall usw. der niedrigeren Stufe gehört auch zur höheren. Bewusst enger als beim Auffrischen
+// (doesPracticeNodeCover in js/categories.js): Dort reicht „höher“, hier wird ein Schritt anerkannt. Stellt eine
+// höhere Stufe andere Aufgaben (Dynamik → Tempo, 3/4 → 6/8), steht sie hier nicht. Die Mengen vergleicht ein Logik-Test.
+const LEARNING_PATH_INCLUDED_LEVELS = (() => {
+  const intervals = {
+    4: [1, 2, 3], 5: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13], 9: [6, 7, 8], 12: [11], 13: [11, 12]
+  };
+  const chords = { 1: [6], 2: [6, 1], 3: [6, 1, 2], 4: [6, 1, 2, 3], 5: [6] };
+  const clefs = { 2: [1], 3: [1, 2], 4: [1, 2, 3] };
+  const readIntervals = {
+    2: [1], 3: [1, 2], 4: [1, 2, 3], 6: [1, 2, 3, 4, 5], 7: [1, 2, 3, 4, 5, 6]
+  };
+  const endings = { 2: [1], 3: [1, 2], 4: [1, 2, 3] };
+  return Object.freeze({
+    "interval-melodic": intervals,
+    "interval-melodic-down": intervals,
+    "interval-harmonic": intervals,
+    "solfege": {
+      3: [1, 2], 4: [1, 2, 3], 5: [1, 2, 3], 6: [1, 2, 3, 4, 5], 7: [1, 2, 3, 4], 8: [1, 2, 3, 4, 5, 6, 7],
+      11: [9, 10], 12: [9, 10, 11], 13: [9, 10, 11], 14: [9, 10, 11, 12, 13], 15: [9, 10, 11, 12],
+      16: [9, 10, 11, 12, 13, 14, 15]
+    },
+    "sing-degree": { 4: [1, 2, 3] },
+    "intonation": { 2: [1] },
+    "chord-arp-up": chords,
+    "interval-chords": chords,
+    "chord-inversions": { 2: [1], 4: [1, 2] },
+    "chord-type-inversion": { 4: [2, 3] },
+    "cadence": { 2: [1], 3: [1], 4: [1, 2, 3], 5: [1] },
+    "cadence-minor": { 2: [1], 3: [1], 5: [1] },
+    "cadence-endings": endings,
+    "cadence-endings-minor": endings,
+    "cadence-dictation": { 5: [4] },
+    "modulation": { 2: [1], 4: [1, 2, 3] },
+    "phrase-features": { 5: [1, 2, 3, 4] },
+    "aural-pulse": { 2: [1] },
+    "rhythm-meter": { 2: [1], 3: [1] },
+    "rhythm-dictation": { 2: [1], 3: [1], 4: [1, 2] },
+    "rhythm-tap": { 2: [1], 3: [1] },
+    "notation-treble": clefs,
+    "notation-bass": clefs,
+    "notation-alto": clefs,
+    "notation-tenor": clefs,
+    "notation-mixed": clefs,
+    "notation-interval-melodic": readIntervals,
+    "notation-interval-harmonic": readIntervals,
+    "notation-interval-mixed": readIntervals,
+    "notation-build-melodic": readIntervals,
+    "notation-build-harmonic": readIntervals,
+    "notation-build-mixed": readIntervals,
+    "notation-chords": { 3: [1, 2], 4: [1, 2, 3] },
+    "notation-key-id": { 2: [1], 4: [3], 5: [1, 2, 3, 4] },
+    "notation-scales": { 2: [1], 3: [1, 2] },
+    "notation-meter": { 3: [1, 2] },
+    "notation-symbols": { 5: [1, 2, 3, 4] },
+    "notation-melody-entry": { 2: [1], 3: [1, 2] },
+    "tab-read": { 2: [1], 3: [1, 2], 4: [1] },
+    "tab-place": { 2: [1] }
+  });
+})();
+
+/** Steckt der Stoff von lowerKey vollständig in higherKey? Schlüssel wie in profile.levelStats. */
+function doesPathLevelInclude(higherKey, lowerKey) {
+  if (!higherKey || !lowerKey || higherKey === lowerKey) return false;
+  const [higherMode, higherLevel, higherVariant] = String(higherKey).split(":");
+  const [lowerMode, lowerLevel, lowerVariant] = String(lowerKey).split(":");
+  if (higherMode !== lowerMode) return false; // „rhythm-tap-read“ (nach Noten) und „rhythm-tap“ bleiben getrennt
+  if (higherMode === "melody") return doesPracticeNodeCover(higherKey, lowerKey); // vergleicht Umfang, Tonart, Oktaven, Stil
+  const mode = higherMode.replace(/-read$/, "") === "rhythm-tap" ? "rhythm-tap" : higherMode;
+  const isSameLevel = higherLevel === lowerLevel;
+  if (!isSameLevel && !LEARNING_PATH_INCLUDED_LEVELS[mode]?.[higherLevel]?.includes(Number(lowerLevel))) return false;
+  // Zusatz im Schlüssel: Kadenz-Position (last/random) oder Generalvorzeichen (keine/easy/medium/hard/all)
+  if (higherVariant === lowerVariant) return true;
+  return higherVariant === "random" || higherVariant === "all" || (mode.startsWith("notation-") && !lowerVariant);
+}
+
+/** Ist eine Stufe sicher, die alles aus dieser Stufe enthält? ignoreKey: diese Stufe nicht mitzählen */
+function isPathLevelIncludedInMastered(nodeKey, ignoreKey = null) {
+  return Object.keys(state?.profile?.levelStats || {}).some(key =>
+    key !== ignoreKey && doesPathLevelInclude(key, nodeKey) && getPracticeNodeStatus(key) === "mastered");
+}
+
+/** Stand eines Schritts: "done", "started" oder null. ignoreKey: so tun, als wäre diese Stufe nicht sicher */
+function getLearningPathStepStatus(step, ignoreKey = null) {
   if (!step) return null;
   if (step.kind === "practice") {
     const key = getLearningPathStepKey(step);
     const status = getPracticeNodeStatus(key);
-    // Wer eine höhere Stufe sicher kann, muss die Einstiegsstufe nicht nachholen
-    const isCovered = isExerciseEntryLevel(step.mode, step.level) && getHigherPracticeNodeStatuses(key).includes("mastered");
-    return status === "mastered" || isCovered ? "done" : status;
+    if (status === "mastered" && key !== ignoreKey) return "done";
+    // Wer eine Stufe sicher kann, muss die darin enthaltenen niedrigeren nicht nachholen
+    if (isPathLevelIncludedInMastered(key, ignoreKey)) return "done";
+    return status === "mastered" ? "started" : status;
   }
   if (step.kind === "exam") {
     const best = typeof getCategoryBestExamPercent === "function"
@@ -883,14 +968,15 @@ function isLearningPathStepOptional(step) {
  * Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat (`entry.optional`).
  * `addedLater` macht einen Schritt nachträglich zur Pflicht. Wer alle übrigen Pflichtschritte schon geschafft hat,
  * behält den fertigen Pfad: Dann zählt der neue Schritt als Vertiefung.
+ * ignoreKey: Stand ohne diese sichere Stufe, um „gerade eben geschafft“ zu erkennen.
  */
-function getLearningPathProgress(path) {
+function getLearningPathProgress(path, { ignoreKey = null } = {}) {
   const entries = getLearningPathSteps(path).filter(({ step }) =>
     !step.optional || (step.kind === "practice" ? isStepAllowedInExplorer(step) :
       step.kind !== "exam" || step.category !== "mixed" || !isExplorerModeEnabled())
   );
   for (const entry of entries) {
-    entry.status = getLearningPathStepStatus(entry.step);
+    entry.status = getLearningPathStepStatus(entry.step, ignoreKey);
     entry.optional = isLearningPathStepOptional(entry.step);
   }
   const keepsFinish = entries.every(({ step, status, optional }) => optional || step.addedLater || status === "done");
@@ -1171,7 +1257,8 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage = 
   const pathId = hit.path.id;
   if (typeof refreshLearningPathSurfaces === "function") refreshLearningPathSurfaces();
   if (typeof showAppToast !== "function") return;
-  if (progress.complete && !progress.entries.find(entry => entry.step === hit.entry.step)?.optional) {
+  // Auch ein freiwilliger Schritt kann den Pfad abschließen, wenn er den letzten offenen Pflichtschritt enthält
+  if (progress.complete && !getLearningPathProgress(hit.path, { ignoreKey: nodeKey }).complete) {
     showAppToast(
       tf("Lernpfad „{title}“ geschafft!", "Learning path “{title}” complete!", { title: hit.path.title() }),
       "success",
@@ -1392,7 +1479,8 @@ function renderLearningPathDetailView() {
       let sr = "";
       if (entry.status === "done") {
         trail = `<span class="node-progress-mark is-mastered" aria-hidden="true">${NODE_MASTERED_CHECK_SVG}</span>`;
-        sr = kind === "practice" ? tr("Sitzt sicher", "Mastered") : tr("Erledigt", "Done");
+        // „Sitzt sicher“ nur, wenn die Stufe selbst geübt ist, nicht wenn eine höhere sie enthält
+        sr = kind === "practice" && getPracticeNodeStatus(key) === "mastered" ? tr("Sitzt sicher", "Mastered") : tr("Erledigt", "Done");
       } else if (entry.status === "started" && kind === "practice") {
         const mastery = getNodeMasteryProgress(getPracticeNodeStats(key));
         trail = `<span class="node-progress-mark is-started" aria-hidden="true" style="--node-progress: ${mastery.pct}%" title="${escapeHtml(mastery.label)}"></span>`;
@@ -1494,6 +1582,9 @@ function renderLearningPathDetailView() {
           keep: NODE_MASTERED_KEEP_FIRST_TRY,
           pass: EXAM_PASS_PERCENT
         }
+      ))} ${escapeHtml(tr(
+        "Sitzt eine höhere Stufe, die alles aus einer niedrigeren enthält, ist die niedrigere mit erledigt.",
+        "Once you’ve mastered a higher level that includes everything from a lower one, the lower one counts as done too."
       ))}</p>
     </div>`;
 
