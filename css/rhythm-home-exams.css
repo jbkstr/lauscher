@@ -4111,11 +4111,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-size: 0.66rem;
 }
 
-.category-type-badge-wrap .node-rhythm-icon {
-  width: 40px;
-  height: 40px;
-}
-
 .category-type-body {
   display: flex;
   flex-direction: column;

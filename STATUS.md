@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **CSS-Schichten konsolidieren** (`consolidate_css_layers`, Gemini): Pakete A–D (Mixer & Prüfungen, Konto & Einstellungen, Kategorien/Wissen/Werkzeuge, Übungsbühne & Einsingen) erledigt (−2.327 Zeilen); offen: Abschluss-Aufräumen & Vollprüfung.
+- **CSS-Schichten konsolidieren** (`consolidate_css_layers`, Gemini): Pakete A–D (Mixer & Prüfungen, Konto & Einstellungen, Kategorien/Wissen/Werkzeuge, Übungsbühne & Einsingen) sowie Abschluss-Aufräumen komplett umgesetzt und geprüft (47.646 → 45.301 Zeilen, −2.345 Zeilen); wartet auf Freigabe für PR/Merge.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

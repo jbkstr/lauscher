@@ -3798,20 +3798,17 @@ button.account-row:focus-visible {
   color: var(--raccoon-dark);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-sage,
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-sage {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-sage {
   background: var(--sage-soft);
   color: var(--sage-strong);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-peach,
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-peach {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-peach {
   background: var(--peach-soft);
   color: var(--peach-strong);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-lilac,
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-lilac {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-lilac {
   background: var(--lilac-soft);
   color: var(--lilac-strong);
 }
@@ -6897,7 +6894,6 @@ button.account-row:focus-visible {
 :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs,
 #viewTuner .tuner-mode-toggle,
 #viewFreeplay .freeplay-mode-group,
-#viewTranspose .transpose-dir-group,
 #viewCircle .k-filter-row {
   display: grid;
   grid-auto-flow: column;

@@ -5692,6 +5692,8 @@ html.is-pinch-zoomed .view-container {
    Gleicher Kartenaufbau wie Bordun/Klaviatur: Bühne → Parameter → Einzelton → Kurz erklärt
    ========================================== */
 .transpose-view #transposeToolContent {
+  display: flex;
+  flex-direction: column;
   gap: 0.72rem;
   padding-bottom: 1.4rem;
 }

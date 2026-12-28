@@ -646,10 +646,6 @@
   animation: tileTapPop 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.opt-btn-wide {
-  grid-column: span 2;
-}
-
 /* Vertiefte Wissensmodule: Physik & Konsonanz/Dissonanz */
 .physics-fact-grid {
   display: grid;

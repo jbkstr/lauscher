@@ -3442,12 +3442,6 @@
 .node-circle.node-circle-icon {
   padding: 0;
 }
-.node-rhythm-icon {
-  display: block;
-  width: 46px;
-  height: 46px;
-  overflow: visible;
-}
 /* Groove-Feinheiten (±55 ms): Zahl größer, Einheit darunter */
 .node-circle.node-circle-stack {
   font-size: 1.12rem;
@@ -5205,8 +5199,7 @@
    WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
    ===================================================== */
 .nashville-view #nashvilleToolContent,
-.capo-view #capoToolContent,
-.transpose-view #transposeToolContent {
+.capo-view #capoToolContent {
   display: flex;
   flex-direction: column;
   gap: 14px;
