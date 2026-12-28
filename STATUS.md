@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+**Release 0.66.0-beta (Build 85)** auf Zweig `claude/project-thread-37evzw` (Claude 2). Version, Changelog und Builds sind fertig. Es fehlen noch: Sync am Mac, signierte APK durch den Nutzer, Pull Request, Tag und GitHub-Release (RELEASING.md, Teil B und C). Bis dahin bitte nichts nach `main` mergen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
