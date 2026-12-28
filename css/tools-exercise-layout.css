@@ -1927,7 +1927,6 @@
 #viewExercise.fit-1 .piano-keyboard {
   height: 146px;
 }
-#viewExercise.fit-1 .melody-rhythm-picker,
 #viewExercise.fit-1 .rhythm-tap-wrap,
 #viewExercise.fit-2 .rhythm-tap-wrap,
 #viewExercise.fit-3 .rhythm-tap-wrap {
@@ -1962,8 +1961,7 @@
   height: 38px;
 }
 #viewExercise.fit-1 .input-prompt,
-#viewExercise.fit-2 .input-prompt,
-#viewExercise.fit-3 .input-prompt {
+#viewExercise.fit-2 .input-prompt {
   font-size: 0.74rem;
   line-height: 1.18;
 }
@@ -1994,8 +1992,7 @@
 #viewExercise.fit-3 .degrees-grid.grid-intervals .degree-roman {
   font-size: 1rem;
 }
-#viewExercise.fit-2 .degree-label,
-#viewExercise.fit-3 .degree-label {
+#viewExercise.fit-2 .degree-label {
   font-size: 0.66rem;
   margin-top: 0.06rem;
 }
@@ -2056,6 +2053,7 @@
 }
 #viewExercise.fit-3 .degree-label {
   font-size: 0.6rem;
+  margin-top: 0.06rem;
 }
 #viewExercise.fit-3 .degree-step {
   font-size: 0.62rem;
@@ -2076,6 +2074,7 @@
 }
 #viewExercise.fit-3 .input-prompt {
   font-size: 0.7rem;
+  line-height: 1.18;
 }
 
 /* Stufe 4: Notreserve für sehr niedrige Fenster (z. B. iPhone SE in Safari mit Leisten).
