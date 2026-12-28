@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
+    "cs": "Návod • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "da": "Sådan fungerer »Tab efter gehør«",
     "no": "Slik fungerer «Tab etter gehør»",
     "pl": "Jak działa „Tabulatura ze słuchu”",
+    "cs": "Jak funguje „Tabulatura podle sluchu“",
     "tr": "“Kulaktan tab” nasıl işler?",
     "uk": "Як працює «Табулатура на слух»",
     "ur": "«سُن کر ٹیب» کیسے کام کرتا ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     "da": "Lyt til en kort frase, og vælg den tabulatur, der passer til det, du hører. På samme måde kan du finde fejl i tabs på nettet.",
     "no": "Du hører en kort frase og sjekker hvilken tab som passer. Slik merker du også om et tall i en tab fra internett ikke stemmer.",
     "pl": "Słyszysz krótką frazę i sprawdzasz, która tabulatura do niej pasuje. Dzięki temu także w tabulaturach z internetu zauważysz, że jakaś liczba się nie zgadza.",
+    "cs": "Slyšíš krátkou frázi a zjišťuješ, která tabulatura k ní sedí. I u tabulatur z internetu tak poznáš, že některé číslo nesouhlasí.",
     "tr": "Kısa bir cümle duyar ve hangi tabın ona uyduğunu bulursun. Böylece internetteki tablarda da yanlış bir sayıyı fark edersin.",
     "uk": "Ти чуєш коротку фразу й перевіряєш, яка табулатура їй відповідає. Так ти помітиш хибну цифру і в табулатурах з інтернету.",
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور دیکھتے ہیں کہ کون سا ٹیب اس کے مطابق ہے۔ اس طرح آپ انٹرنیٹ کے ٹیب میں بھی غلط عدد پہچان لیتے ہیں۔",
@@ -305,6 +308,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>Jak dobrze słyszeć niskie dźwięki</h4>
         <p>Najlepiej załóż słuchawki. Głośnik telefonu odtwarza niskie dźwięki basu tylko cicho.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Jak probíhá kolo</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Poslouchej:</strong> Klepni na <strong>Přehrát</strong>. Všechny tři tabulatury začínají na stejném místě. <strong>Počáteční tón</strong> zahraje jen první tón, <strong>Fráze</strong> všechno ještě jednou.</li>
+        <li><strong>2. Porovnej:</strong> Najdi místa, ve kterých se tabulatury liší, a poslouchej pozorně právě tam.</li>
+        <li><strong>3. Odpověz:</strong> Klepni na správnou tabulaturu. Potom fráze zazní ještě jednou a značka ji sleduje. Klepnutím můžeš jít hned dál.</li>
+        <li><strong>4. Chyba:</strong> Odlišné číslo se orámuje. Přes <strong>Tvoje volba</strong> a <strong>Hledá se</strong> si obojí poslechneš ve srovnání. Stejná fráze se později objeví ještě jednou.</li>
+      </ul>
+
+      <h3>Čtyři úrovně</h3>
+      <ul class="article-steps-list">
+        <li><strong>Úroveň 1, nahoru, nebo dolů:</strong> Tři nebo čtyři tóny. Rozhoduje, kde melodie stoupá a kde klesá.</li>
+        <li><strong>Úroveň 2, přesně na pražec:</strong> Pět tónů. Jedno číslo je o jeden až dva pražce vedle, nebo jsou dva tóny prohozené.</li>
+        <li><strong>Úroveň 3, riffy s rytmem:</strong> Jeden takt se čtyřmi tichými údery předem. Nožičky a trámce ukazují, které tóny jsou krátké.</li>
+        <li><strong>Úroveň 4, najít chybu:</strong> Teď je tu jen jedna tabulatura a jedno číslo v ní je špatně. Najdi tón, který zní jinak. První je vždycky správně. Po chybě porovnáš <strong>Podle tabulatury</strong> a <strong>Zahráno</strong>.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Moc rychle?</h4>
+        <p>Nastav pomalejší tempo. Pomáhá broukat si: kdo tón zpívá, snáz pozná, jestli je další výš, nebo níž.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Dobře slyšet hluboké tóny</h4>
+        <p>Nejlepší jsou sluchátka. Z reproduktoru telefonu se hluboké basové tóny ozývají jen slabě.</p>
       </div>
     `,
     tr: `

@@ -956,6 +956,104 @@ registerRenderers("circleOfFifthsTheory", {
     </details>
   `;
 },
+  cs: function renderCircleOfFifthsTheoryHTML_CS() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Základní myšlenka</span> <span class="k-ratio-chip">Kvinta 3:2 • 12 center</span>
+      </div>
+      <h4>Co je kvintový kruh – a proč se uzavírá do kruhu?</h4>
+      <p>
+        Po oktávě (<code>2:1</code>) je <strong>čistá kvinta (3:2)</strong> nejužší akustické příbuzenství v hudbě. Když jdeš od <strong>C</strong> krok za krokem o kvintu nahoru (<code>C → G → D → A → E → H → Fis…</code>), pokaždé se právě jeden tón zvýší o půltón, aby vznikl nový citlivý tón – ve směru hodinových ručiček přibude vždy jeden <strong>křížek (♯)</strong>. Když jdeš zpátky po kvintách dolů (což je totéž jako po kvartách nahoru: <code>C → F → B → Es → As → Des → Ges</code>), při každém kroku se jeden tón sníží – přibude vždy jedno <strong>béčko (♭)</strong>.
+      </p>
+      <p>
+        Po 6 krocích v obou směrech se strana křížků a strana béček potkají na <strong>6. hodině (Fis / Ges)</strong>, protože 6♯ a 6♭ v našem rovnoměrně temperovaném ladění připadají na přesně stejné klávesy. Po 12 kvintách jsi zase u C (<strong>enharmonická záměna</strong>). Místo 12 osamocených stupnic nazpaměť máš jediný hudební kompas!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Doprava (+1 ♯) • o kvintu nahoru</h5>
+          <p><code>C → G → D → A → E → H → Fis</code><br>Zvuk se otevírá a prosvětluje. Pomůcka pro dur: <em>„Gustav Dnes Asi Elegantně Hraje Fis“</em>. Pořadí ♯: <code>fis – cis – gis – dis – ais – eis</code>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Doleva (+1 ♭) • o kvartu nahoru</h5>
+          <p><code>C → F → B → Es → As → Des → Ges</code><br>Barva je měkčí a uvolněnější. Pomůcka pro dur: <em>„František Brouká Es, As, Des i Ges“</em>. Pořadí ♭: <code>b – es – as – des – ges – ces</code>.</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. Ovládání a logika čtení</span> <span class="k-ratio-chip">Přečteno za 20 sekund</span>
+          </div>
+          <h4>Jak se kvintový kruh čte a používá v běžné praxi?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Vnější kruh = dur, vnitřní kruh = paralelní moll:</strong> Každý dílek spojuje durovou tóninu venku s její <strong>paralelní mollovou tóninou</strong> uvnitř (<code>C / a</code>, <code>G / e</code>, <code>D / h</code>…). Obě sdílejí <em>přesně stejných 7 tónů a stejné předznamenání</em> – moll jen spočívá o 3 půltóny níž (6. stupeň / <em>La</em>).</li>
+          <li><strong>Jednosekundový trik s křížky (♯):</strong> Vezmi <em>poslední křížek</em> v notách a jdi <strong>o půltón výš</strong> → a máš základní tón durové tóniny (např. 2♯: <code>fis, cis</code> → o půltón nad <code>cis</code> leží <strong>D dur</strong>).</li>
+          <li><strong>Jednosekundový trik s béčky (♭):</strong> <em>Předposlední béčko</em> přímo prozradí durovou tóninu! (např. 3♭: <code>b, es, as</code> → předposlední ♭ = <strong>Es dur</strong>; zvlášť si zapamatuj jen <code>1♭ = F dur</code>).</li>
+          <li><strong>Vlevo, uprostřed, vpravo – čti ho jako mapu:</strong> Zvolený výchozí bod je <code>I</code> (tónika). Jeho levý soused je vždy <strong>subdominanta (IV)</strong> a pravý soused vždy <strong>dominanta (V)</strong>!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. Co ti to konkrétně přinese</span> <span class="k-ratio-chip">Aha okamžik v praxi</span>
+          </div>
+          <h4>Proč se vyplatí kvintovému kruhu rozumět</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. Všech 6 akordů písně na jeden pohled</strong> Podívej se na vyznačený blok tří sousedů nahoře v kruhu: tónika s levým a pravým sousedem hned dají <strong>všech 6 hlavních akordů tóniny</strong> (venku <code>IV – I – V</code>, uvnitř <code>ii – vi – iii</code>)! Nespočet popových, rockových, folkových a filmových skladeb se pohybuje přesně v tomto bloku.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. Snadno transponovat a používat kapodastr</strong> Je píseň na zpívání moc vysoko? Posuň v duchu celý balíček tří sousedních akordů o jedno nebo dvě pole dál – vnitřní vztahy zůstanou stejné (<code>C–G–Am–F</code> se o jedno pole vpravo změní na <code>G–D–Em–C</code>, o dvě vlevo na <code>B–F–Gm–Es</code>).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. Přirozené změny tóniny (modulace)</strong> Přímí sousedé v kruhu sdílejí <strong>6 ze 7 tónů</strong> – ideální pro nenápadné, plynulé přechody do refrénu nebo bridge. Skok na protější stranu kruhu (6 kroků / tritónový pól) naopak přinese největší kontrast.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. Trénink sluchu a předvídání harmonie</strong> Slavné jazzové a popové řetězy jako <code>iii – vi – ii – V – I</code> (<strong>kvintová sekvence</strong>) putují přesně po jednom poli <em>proti směru hodinových ručiček</em> k tónice! Ucho se tak učí geometrickou přitažlivost akordových postupů.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. Cvičení a triky</span> <span class="k-ratio-chip">Hned vyzkoušet</span>
+          </div>
+          <h4>4 účinná praktická cvičení s kvintovým kruhem</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Vystup z komfortní zóny „jen C a G“:</strong> Cvič nový lick, stupnici nebo kadenci každý den o jedno pole dál ve směru hodinových ručiček (<code>C → G → D → A…</code>) nebo přes teplé béčkové tóniny (<code>F → B → Es → As</code>). Po 12 cvičeních zvládneš celý hmatník nebo všechny klávesy.</li>
+          <li><strong>Slyšet tah kvintových spojů (<code>vi – ii – V7 – I</code>):</strong> Počítej proti směru hodinových ručiček zpátky k 12. hodině: každý akord se rozvede o kvintu dolů do dalšího – jeden z nejsilnějších vzorců hudebních dějin.</li>
+          <li><strong>Porozumět dominantě dominanty (V/V):</strong> Chceš si v C dur před <code>G (V)</code> krátce odskočit k něčemu zářivějšímu? Výlet do pravého sousedního pole přinese <code>fis</code> a z klidného <code>Dm (ii)</code> udělá akord <code>D dur / D7</code>, který se žene ke G!</li>
+          <li><strong>Kompas nálad při psaní písní:</strong> Kroky <strong>doleva (směr ♭)</strong> působí měkčeji, klidněji a uzemňují (subdominanta / IV), kroky <strong>doprava (směr ♯)</strong> přinášejí tah, jas a pohyb vpřed.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Poslechnout kvintový spoj (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Poslechnout posun doprava (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
+},
   tr: function renderCircleOfFifthsTheoryHTML_TR() {
   return `
     <article class="knowledge-card">

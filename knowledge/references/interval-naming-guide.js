@@ -317,6 +317,38 @@ registerRenderers("intervalNamingGuide", {
     </details>
   `;
 },
+  cs: function getIntervalNamingGuideHTML_CS() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Aktivní: č / v / m" : "Aktivní: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Systém a zkratky</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Jak se intervaly pojmenovávají (písmeno + číslo)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Každá zkratka intervalu ti prozradí dvě věci najednou: <strong>číslo</strong> pojmenovává krok ve stupnici, <strong>písmeno</strong> před ním udává přesnou velikost v půltónech.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Číslo (<code>1</code>–<code>9</code>) počítá kroky po základních tónech:</strong> <code>1</code> = prima (tentýž tón), <code>2</code> = sekunda, <code>3</code> = tercie, <code>4</code> = kvarta, <code>5</code> = kvinta, <code>6</code> = sexta, <code>7</code> = septima, <code>8</code> = oktáva, <code>9</code> = nona.</li>
+          <li><strong>2. Čisté intervaly (<code>č</code>, mezinárodně <code>P</code> = <em>perfect</em>):</strong> <code>č1</code>, <code>č4</code>, <code>č5</code> a <code>č8</code> existují jen v jedné základní podobě – kmitají v jednoduchých číselných poměrech a nedělí se na „velké“ a „malé“.</li>
+          <li><strong>3. Velké a malé intervaly (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Těchto pět intervalů existuje vždy ve dvou podobách, které se liší přesně o <strong>1 půltón</strong>:<br> – <strong>České (<code>č / v / m</code>):</strong> <strong><code>v</code></strong> (<em>velká</em>) pro širší, světlejší podobu, <strong><code>m</code></strong> (<em>malá</em>) pro podobu o půltón užší (např. <code>v2</code> vs. <code>m2</code>, <code>v3</code> vs. <code>m3</code>).<br> – <strong>Mezinárodní (<code>P / M / m</code>):</strong> velké <strong><code>M</code></strong> (<em>major</em>) vs. malé <strong><code>m</code></strong> (<em>minor</em>) – tady rozhoduje o 1 půltónu a úplně jiném charakteru jen velké, nebo malé písmeno!</li>
+          <li><strong>4. Tritón (<code>TT</code>):</strong> Dělí oktávu přesně v polovině. Má <strong>6 půltónů</strong> a leží mezi <code>č4</code> a <code>č5</code> (zvětšená kvarta <code>zv4</code> / zmenšená kvinta <code>zm5</code>).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Aktuální zápis:</strong> sekunda: <code>${sym("m2")}</code> (1 půltón) vs. <code>${sym("M2")}</code> (2 půltóny) · tercie: <code>${sym("m3")}</code> (3 půltóny) vs. <code>${sym("M3")}</code> (4 půltóny)</div>
+          <div><strong>Přepnutí:</strong> V <strong>Nastavení aplikace → Hudební zápis → Zkratky intervalů</strong> můžeš kdykoli přepnout mezi <strong>České (č / v / m)</strong> a <strong>Mezinárodní (P / M / m)</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
   tr: function getIntervalNamingGuideHTML_TR() {
   const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
   const schemeBadge = useGerman ? "Aktif: P / G / k" : "Aktif: P / M / m";

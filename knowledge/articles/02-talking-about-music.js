@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvordan taler man om musik?",
     "no": "Hvordan snakker man om musikk?",
     "pl": "Jak rozmawiać o muzyce?",
+    "cs": "Jak se mluví o hudbě?",
     "tr": "Müzik hakkında nasıl konuşulur?",
     "uk": "Як говорити про музику?",
     "ur": "ہم موسیقی کے بارے میں بات کیسے کریں؟",
@@ -35,6 +36,7 @@ registerArticle({
     "da": "Del følelser, billeder og indtryk på en enkel måde – helt uden fagsprog",
     "no": "Del følelser, bilder og inntrykk på en enkel måte – helt uten fagspråk",
     "pl": "Jak prosto opisywać nastrój, obrazy i wrażenia ze słuchania — bez żargonu teoretycznego",
+    "cs": "Snadno sdílet pocity, obrazy a dojmy – úplně bez odborného jazyka",
     "tr": "Teori jargonu olmadan duyguları, imgeleri ve izlenimleri rahatça paylaşmak",
     "uk": "Як просто ділитися почуттями, образами та враженнями — без жодної нотної теорії",
     "ur": "بغیر تھیوری کے بھی احساسات، منظر اور تاثرات صاف لفظوں میں بانٹنا",
@@ -55,6 +57,7 @@ registerArticle({
     "da": "Lytning og samtale",
     "no": "Lytting og samtale",
     "pl": "Słuchanie i rozmowa",
+    "cs": "Komunikace a poslech",
     "tr": "Dinleme & sohbet",
     "uk": "Слухання і діалог",
     "ur": "سماعت اور گفتگو",
@@ -1592,6 +1595,170 @@ registerArticle({
             <li><strong>Przestrzeń:</strong> Ciasno i z bliska — czy szeroko, lekko i z oddechem?</li>
             <li><strong>Ruch:</strong> Pcha do przodu, kołysze, potyka się — czy unosi bez ciężaru?</li>
             <li><strong>Punkt zwrotny:</strong> Która jedna chwila zmienia odczucie całego utworu?</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Vnímání a jazyk</span>
+        <h2>Mluvit o hudbě bez not a odborných slov</h2>
+        <p class="article-lead">
+          Píseň se tě hluboce dotkne, znepokojí tě nebo ti vykouzlí před očima určitý obraz – ale když se někdo zeptá: <em>„Tak co, jak se ti to líbilo?“</em>, zbude často jen bezradné <em>„Nějak hezké“</em> nebo <em>„Moc mě to nebavilo“</em>. Proč je tak těžké mluvit o tom, co slyšíme – a jak to půjde úplně snadno?
+        </p>
+
+        <p>
+          Mnoho lidí o hudbě mlčí, protože si myslí, že nejdřív musí znát noty, odborné pojmy nebo názvy nástrojů, aby mohli mluvit do debaty. Jenže to není pravda. V běžném životě – při společném poslechu, po koncertě, ve výuce nebo na zkoušce – jde málokdy o technické <strong>proč</strong>. Rozhoduje <strong>co</strong>: Co cítíš? Čeho si všímáš? Jak se zvuk během skladby pro tebe mění?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Důležitý rozdíl:</strong> I profesionálové mluví ve filmové hudbě, v orchestru i ve sboru při práci většinou o <em>pocitech, obrazech a tělesných vjemech</em>. Věta jako <em>„Na začátku to působí jako hustá mlha a od poloviny se najednou protrhne nebe“</em> řekne hudebně často mnohem víc než jakákoli suchá nálepka.
+        </div>
+
+        <h3>1. Nejdůležitější pravidlo: od soudu k vnímání</h3>
+        <p>
+          Soud jako <em>„To je nuda“</em>, <em>„To je falešné“</em> nebo <em>„To je super“</em> rozhovor uzavře, protože nikdo neví, co se přesně stalo ve tvém uchu. <strong>Vjem</strong> naopak zve ostatní, aby poslouchali s tebou. Pomůže jednoduchý most o třech krocích:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Kde ve skladbě?</strong> Krátce svůj dojem ukotvi v čase: <em>„Úplně na začátku“</em>, <em>„Jakmile to zesílí“</em>, <em>„Těsně před koncem“</em> nebo <em>„Při tom náhlém zlomu“</em>.</li>
+          <li><strong>Co se tam pro mě děje?</strong> Zůstaň vědomě u sebe: <em>„Na mě to působí…“</em>, <em>„Tam cítím…“</em>, <em>„Pro moje uši to tam začne být…“</em>.</li>
+          <li><strong>Co ten pocit připomíná?</strong> Použij úplně běžná slova o prostoru, teplotě, pohybu nebo náladě: <em>„těsné“</em>, <em>„teplé“</em>, <em>„uspěchané“</em>, <em>„jako hluboký nádech“</em>.</li>
+        </ul>
+
+        <h3>2. Šest jednoduchých oblastí vnímání pro každý den</h3>
+        <p>
+          Nepotřebuješ obrovskou odbornou slovní zásobu. Skoro všechno, co v nás hudba vyvolá, se dá popsat v šesti každodenních smyslových rovinách, kterým opravdu každý hned rozumí:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Nálada a citový tón</h5>
+            <p>Udělej krok dál než „smutné“ a „veselé“: Zní to spíš <em>konejšivě, teskně, toužebně, bezpečně, smířlivě, hrdě, hravě, posměšně, neklidně, tajemně, zranitelně</em>, nebo <em>hořkosladce</em>? Obzvlášť přesné je pojmenovat směs: <em>„Na první pohled lehké, ale s vážným nádechem.“</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Prostor, blízkost a hustota</h5>
+            <p>Jak plný a jak blízký ten okamžik je? Pomohou slova <em>těsné, husté, sevřené, přeplněné, mohutné</em> vs. <em>široké, vzdušné, průzračné, uspořádané, křehké</em> – a také <em>úplně blízko (jako by někdo šeptal do ucha)</em> vs. <em>daleko / jako ve velké hale</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Barva, teplo a povrch</h5>
+            <p>Představ si, že na zvuk můžeš sáhnout nebo ho vidět: Je <em>teplý, zlatý, sametový, matný, kouřový, zemitý, měkký</em> – nebo spíš <em>chladný, stříbrný, skleněný, jasný, křiklavý, špičatý, hranatý, zrnitý, drsný, plechový</em>? Pomůže i váha: <em>těžký jako olovo</em> vs. <em>lehký jako pírko</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Pohyb a tah v těle</h5>
+            <p>Co dělá tvoje tělo (nebo co by dělalo rádo)? Slova plná života: <em>ženoucí se, pružné, vlekoucí se, pochodující, klopýtající, vrávorající, kroužící, bezdeché, uvolněné, váhavé</em>. A také: <em>Strhává tě to s sebou – nebo tě to brzdí?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Napětí, dech a průběh</h5>
+            <p>Každá skladba vypráví malou cestu: <em>rozběh, čekání, bod zlomu, osvobození, náhlé zastavení, ústup, otevřená otázka, příchod do cíle, doznívání</em>. Věty jako <em>„Tam uvnitř zadržuju dech“</em> nebo <em>„Tam konečně spadne tlak“</em> jdou přímo k věci.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. Vztahy mezi hlasy</h5>
+            <p>Souhru dokážeš popsat i bez názvů nástrojů: <em>„Jeden hlas vystoupí a vypráví, ostatní ho nesou jako koberec“</em>, <em>„jako hra na otázku a odpověď“</em>, <em>„všichni táhnou za jeden provaz“</em> nebo <em>„najednou mluví všichni přes sebe“</em>.</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: vnímej tentýž zvukový rozdíl bez jediného odborného slova</h4>
+          <p>U těchto tří krátkých dvojic neposlouchej „správné tóny“, ale jen to, jaké <strong>běžné slovo</strong> se ti v těle samo vybaví:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Těsně a sevřeně</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Široce a vzdušně</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Teple a měkce</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Jasně a špičatě</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Naléhavě vpřed</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Vznášivě a klidně</button>
+          </div>
+        </div>
+
+        <h3>3. Co v rozhovoru pomáhá – a co spíš překáží</h3>
+        <p>
+          Některé dobře míněné výrazy rozhovor bohužel hned sevřou nebo vedou k nedorozumění – hlavně když se sejdou lidé s různými znalostmi.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Spíš překáží a mate</h5>
+            <p><strong>Prázdné známky kvality:</strong> „Dobré / špatné / laciné / profesionální / nemuzikální.“ Sdělují jen soud, ale druhého nechají úplně potmě, co se tě dotklo nebo co ti vadilo.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Pomáhá a spojuje</h5>
+            <p><strong>Popsat konkrétní účinek:</strong> „Na začátku mě ten klid hned vtáhne – ve střední části je pak nálada na mě moc uspěchaná a křiklavá.“</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Zdánlivě odborná slova naslepo</h5>
+            <p>Slova jako „falešné“, „atonální“, „přebuzené“, „moc dynamiky“ nebo „ujeté“, když vlastně myslíš „drhne to“, „začíná to být moc ostré“ nebo „chybí mi teplo“ – profesionálové si pod nimi často představí něco technicky úplně jiného.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Upřímná obrazná řeč</h5>
+            <p>Raději mluv nestrojeně: „Neznám odborné slovo, ale v tom místě mi to připadá, jako by se o sebe dvě věci krátce třely, než to zase změkne.“</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Soudy o lidech a škatulky</h5>
+            <p>„Nemá cit“ nebo „Typická hudba do výtahu / čistá komerce.“ To snižuje hodnotu a skupina nebo rozhovor se hned začnou bránit.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Pojmenovat okamžik a kontrast</h5>
+            <p>„Pro mě celé to místo plyne tak rovnoměrně, že mi chybí malý háček nebo hrana, čeho se chytit.“</p>
+          </div>
+        </div>
+
+        <h3>4. Překladač: od „nějak…“ k jasným větám</h3>
+        <p>
+          Často chybí jen malé postrčení, aby se z neurčitého pocitu stala výstižná věta. Šest každodenních příkladů ukazuje, jak je to jednoduché:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Místo: „Zní to nějak divně.“</strong> <span>Lépe: „V tom místě pro mě něco krátce drhne – neklidně, skoro jako chvilkové hledání rovnováhy.“</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Místo: „Hrozná nuda.“</strong> <span>Lépe: „Pro mě to dlouho zůstává ve stejné náladě; po chvíli čekám na malý zlom nebo rozjezd.“</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Místo: „Prostě krása.“</strong> <span>Lépe: „Při přechodu se pro mě otevře obrovský prostor – najednou se můžu zhluboka nadechnout.“</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Místo: „Je to nějak moc rychlé.“</strong> <span>Lépe: „Mám pocit, že se tam události překotně valí – působí to uspěchaně, i když tempo zůstává stejné.“</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Místo: „Moc nahlas / otravné!“</strong> <span>Lépe: „V hlasité části se všechno natlačí těsně k sobě a pro moje uši to začne být tvrdé a řezavé.“</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Místo: „No, zní to smutně.“</strong> <span>Lépe: „Nepůsobí to zoufale, spíš tiše, jako ohlédnutí zpátky, a trochu konejšivě jako pozdní večer.“</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Tipy pro různé situace</h3>
+        <ul class="article-steps-list">
+          <li><strong>Po koncertě nebo při poslechu s přáteli:</strong> Neptej se jen <em>„Jak se ti to líbilo?“</em>, ale: <em>„Který okamžik ti zůstal v paměti?“</em>, <em>„Jaká denní doba nebo filmová scéna se ti k tomu hodí?“</em> nebo <em>„Kde tě hudba ztratila – a kde chytla?“</em></li>
+          <li><strong>Ve sboru, v kapele nebo ve výuce:</strong> Když dáváš zpětnou vazbu, popiš nejdřív to, co už působí, a teprve potom své přání (<em>„Sloka už zní nádherně křehce a zdrženlivě – v poslední části si přeju ještě víc světla a odvahy“</em>). A když se učíš nebo zpíváš ty: klidně řekni <em>„Tady mi to připadá těsné/těžké/uspěchané“</em> – právě s takovými upřímnými dojmy se dá ve výuce hned pracovat!</li>
+          <li><strong>Když dva lidé slyší něco úplně jiného:</strong> Co tobě zní <em>konejšivě</em>, může někdo jiný vnímat jako <em>osamělost</em>. U pocitů z hudby neexistuje správně a špatně – vlastní vzpomínky, kultura i nálada dne poslouchají vždycky s námi. Právě rozdíly dělají rozhovor zajímavým.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Tahák pro tvůj příští rozhovor o hudbě (4 jednoduché otázky)</h4>
+          <p>Když ti někdy dojdou slova, vyber si prostě <strong>jednu</strong> z těchto čtyř otázek:</p>
+          <ul class="article-steps-list">
+            <li><strong>Barva a pocit:</strong> Je to spíš teplé, měkké, tmavé – nebo jasné, chladné, ostré?</li>
+            <li><strong>Prostor:</strong> Působí to těsně a blízko – nebo široce, otevřeně a vzdušně?</li>
+            <li><strong>Pohyb:</strong> Žene se to dopředu, houpe se to, zadrhává se to – nebo to klidně stojí?</li>
+            <li><strong>Průběh:</strong> Který okamžik najednou změní pocit ze skladby?</li>
           </ul>
         </div>
       </div>

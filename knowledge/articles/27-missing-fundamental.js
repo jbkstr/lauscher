@@ -15,6 +15,7 @@ registerArticle({
     "da": "Tonen som ikke er der",
     "no": "Tonen som ikke er der",
     "pl": "Dźwięk, którego nie ma",
+    "cs": "Tón, který tam vůbec není",
     "tr": "Aslında orada olmayan ses",
     "uk": "Звук, якого немає",
     "ur": "وہ سُر جو موجود ہی نہیں",
@@ -35,6 +36,7 @@ registerArticle({
     "da": "Hvad hører du, hvornår Lauschebär tager bort den dybeste tone?",
     "no": "Hva hører du når Lauschebär tar bort den dypeste tonen?",
     "pl": "Co słyszysz, gdy Lauschebär usuwa najniższy ton?",
+    "cs": "Co uslyšíš, když Lauschebär odebere nejhlubší tón?",
     "tr": "Lauschebär en pes sesi çıkarınca ne duyuyorsun?",
     "uk": "Що ти чуєш, коли Lauschebär прибирає найнижчий тон?",
     "ur": "جب ⁦Lauschebär⁩ سب سے نیچا سُر ہٹا دیتا ہے تو آپ کو کیا سنائی دیتا ہے؟",
@@ -55,6 +57,7 @@ registerArticle({
     "da": "Psykoakustik",
     "no": "Psykoakustikk",
     "pl": "Psychoakustyka",
+    "cs": "Psychoakustika",
     "tr": "Psikoakustik",
     "uk": "Психоакустика",
     "ur": "صوتی ادراک",
@@ -496,6 +499,52 @@ registerArticle({
         <p>Po usunięciu tonów 660 i 1100 Hz zostają dwa koła. Gdy jedno wykona jeden obrót, drugie wykona dwa. Kropki wracają na górę w czasie o połowę krótszym. Teraz wzór powtarza się 440 razy na sekundę. Jeśli wcześniej było słychać niskie A, możesz teraz usłyszeć skok <strong>o oktawę w górę</strong>.</p>
         <h3>Bas z głośnika telefonu</h3>
         <p>Może znasz ten efekt z małego głośnika. Ledwo odtwarza najniższe dźwięki linii basu, a mimo to możesz ją zanucić. Często wystarczą same alikwoty, żeby śledzić przebieg linii basu.</p>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Poslechový pokus</span>
+        <h2>Dokážeš broukat dál stejný tón?</h2>
+        <p class="article-lead">Lauschebär smíchal pět sinusových tónů do jednoho zvuku. Podruhé vynechá ten nejhlubší. Poslouchej nejdřív při střední hlasitosti. Jestli chceš, vezmi si sluchátka.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Nejdřív poslouchat, potom broukat</h3>
+          <p>Poslechni si zvuk 1 a zabroukej tón, který ti zůstane v uchu. Teď přehraj zvuk 2. Musíš jít hlasem výš?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ Zvuk 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Zvuk 2</button>
+          </div>
+        </div>
+
+        <p>Možná podruhé slyšíš tenčí, jasnější zvuk, a přesto můžeš broukat dál ve stejné výšce. Potom se pro tebe změnila hlavně <strong>barva zvuku</strong>. Jestli rozlišíš jednotlivé vysoké tóny, zkus srovnání hned ještě jednou s hlubokým tónem jako orientací.</p>
+
+        <h3>Který tón chybí?</h3>
+        <p>Ve zvuku 1 kmitá nejhlubší tón 220krát za sekundu. To je <strong>základní tón</strong>, A s 220 Hz. Nad ním leží čtyři <strong>vyšší harmonické tóny</strong> se 440, 660, 880 a 1100 Hz. Ve zvuku 2 hraje Lauschebär jen tyto čtyři.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Rozložit zvuk 2</h3>
+          <p>Poslechni si nejdřív chybějící tón. Potom si poslechni, jak vysoko znějí čtyři vyšší harmonické tóny jednotlivě. Poznáš hluboké A, když hrají všechny čtyři společně?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ Jen 220 Hz</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Vyšší harmonické jednotlivě</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Vyšší harmonické společně</button>
+          </div>
+        </div>
+
+        <h3>Odkud se bere hluboké A?</h3>
+        <p>Představ si čtyři kola, každé s červenou tečkou na okraji. Všechny tečky začínají nahoře. Než se první kolo otočí dvakrát, otočí se ostatní přesně třikrát, čtyřikrát a pětkrát. Teď jsou všechny tečky zase nahoře.</p>
+        <p>Čtyři vyšší harmonické tóny kmitají přesně dvakrát, třikrát, čtyřikrát a pětkrát tak rychle jako chybějící základní tón. Jejich společný vzorec se opakuje <strong>220krát za sekundu</strong>. Tvůj sluch v něm dokáže rozpoznat výšku 220 Hz, i když aplikace žádný sinusový tón s touto frekvencí nehraje. To je jev <strong>chybějícího základního tónu</strong>.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Zůstane A tentokrát tak hluboké?</h3>
+          <p>Porovnej zvuk 2 se zvukem 3. I tady je nejhlubší zahraný tón 440 Hz. Pod sloupci jsou frekvence v hertzech. Čárkovaná čára ukazuje, kde tón chybí.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Zvuk 2 · Čtyři vyšší harmonické <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ Zvuk 3 · Jen 440 a 880 Hz <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>Bez 660 a 1100 Hz zbudou jen dvě kola. Když se jedno kolo otočí jednou, druhé už stihne dvě otáčky. Obě tečky jsou tedy zase nahoře už po polovině času. Vzorec se teď opakuje 440krát za sekundu. Jestli bylo předtím slyšet hluboké A, můžeš tady slyšet skok o <strong>oktávu nahoru</strong>.</p>
+        <h3>Basy z mobilu</h3>
+        <p>Možná to znáš z malého reproduktoru. Nejhlubší tóny basové linky skoro nepřehraje, a přesto si je dokážeš broukat. Často stačí vyšší harmonické tóny, aby bylo slyšet, kam se bas pohybuje.</p>
       </div>
     `,
     tr: `

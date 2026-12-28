@@ -455,7 +455,7 @@ module.exports = (t) => {
     const expectedLocaleDirs = [
       "values", "values-de", "values-en", "values-fr", "values-es", "values-it",
       "values-nl", "values-nb", "values-no", "values-pl", "values-tr", "values-uk",
-      "values-ur", "values-ar", "values-sv", "values-da", "values-el", "values-fi", "values-pt", "values-ja"
+      "values-ur", "values-ar", "values-sv", "values-da", "values-el", "values-fi", "values-pt", "values-ja", "values-cs"
     ];
     for (const dir of expectedLocaleDirs) {
       const strPath = path.join(resDir, dir, "widget_strings.xml");
@@ -532,7 +532,7 @@ module.exports = (t) => {
     assert.ok(configSrc.includes("background.addState(states[1], rounded(Color.TRANSPARENT"), "Ohne Form für nicht gewählte Felder verschwinden deren Bezeichnungen auf dem Gerät");
     assert.ok(rendererSrc.includes('"setImageAlpha", look.backgroundAlpha()'), "Deckkraft muss bei jedem Zeichnen gesetzt werden");
     // Wortlaut wie in den Einstellungen der App
-    for (const [dir, lang] of [["values", "en"], ["values-de", "de"], ["values-el", "el"], ["values-da", "da"], ["values-fi", "fi"], ["values-pt", "pt"], ["values-ja", "ja"], ["values-ar", "ar"]]) {
+    for (const [dir, lang] of [["values", "en"], ["values-de", "de"], ["values-el", "el"], ["values-da", "da"], ["values-fi", "fi"], ["values-pt", "pt"], ["values-ja", "ja"], ["values-cs", "cs"], ["values-ar", "ar"]]) {
       const xml = fs.readFileSync(path.join(resDir, dir, "widget_strings.xml"), "utf8");
       for (const [key, i18nKey] of [["hint", "settings.appearanceHint"], ["system", "settings.appearanceSystem"], ["light", "settings.appearanceLight"], ["dark", "settings.appearanceDark"]]) {
         const value = new RegExp(`name="lauscher_widget_look_${key}">([^<]*)<`).exec(xml)[1];

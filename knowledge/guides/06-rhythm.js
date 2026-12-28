@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "da": "Vejledning • Rytme",
     "no": "Veiledning • Rytme",
     "pl": "Instrukcja • Rytm",
+    "cs": "Návod • Rytmus",
     "tr": "Rehber • Ritim",
     "uk": "Як це працює • Ритм",
     "ur": "طریقہ کار • ردھم",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "da": "Sådan fungerer rytmetræningen",
     "no": "Slik fungerer rytmetreningen",
     "pl": "Jak działają ćwiczenia rytmiczne",
+    "cs": "Jak funguje trénink rytmu",
     "tr": "Ritim çalışması nasıl işler?",
     "uk": "Як працюють ритмічні тренування",
     "ur": "ردھم کی تربیت کیسے کام کرتی ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     "da": "Træn puls og taktfølelse, rytmediktat, klap efter gehør og fra noder samt groove-timing – overskuelig noteret på et énlinjet nodesystem og styrbart med tempo (BPM).",
     "no": "Tren puls og taktfølelse, rytmediktat, klapping etter gehør og fra noter samt groove-timing – oversiktlig notert på et énlinjet notesystem og styrbart med tempo (BPM).",
     "pl": "Ćwicz puls i metrum, dyktando rytmiczne, stukanie ze słuchu i z nut oraz wyczucie groove’u — na jednoliniowej pięciolinii i w wybranym tempie (BPM).",
+    "cs": "Trénuj puls a cit pro takt, rytmický diktát, vyťukávání podle sluchu i z listu a načasování groovu – přehledně zapsané na jedné lince a s nastavitelným tempem (BPM).",
     "tr": "Nabzı ve ölçüyü, ritim diktesini, kulaktan ve notadan ritim çalmayı ve groove zamanlamasını çalış — tek çizgili dizekte ve seçtiğin tempoda (BPM).",
     "uk": "Тренуй пульс і метр, ритмічний диктант, повторення ритмів на слух і з нот та відчуття ґруву — на однолінійному стані й у зручному темпі (BPM).",
     "ur": "نبض اور میزان، ردھم ڈکٹیشن، سن کر اور دیکھ کر ٹیپنگ اور گروو کی ٹائمنگ کی مشق کریں — یک سطری اسٹاف پر اور اپنی پسند کے ٹیمپو (BPM) میں۔",
@@ -215,6 +218,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>Wskazówka treningowa i Egzamin</h4>
         <p>Rozpocznij <strong>Powtórz rytm</strong> z włączonym <strong>klikiem</strong> przy 80–95 BPM i w razie potrzeby włącz <strong>Autonastępne</strong> w lewym dolnym rogu. Gdy puls okrzepnie, zmierz się z <strong>Trybem ślepym</strong>, czytaniem <strong>z nut bez metronomu</strong>, trybem <strong>Tylko słuchaj</strong> lub <strong>Egzaminem kategorii</strong>.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Přehled cvičení</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poznávání druhu taktu a metra:</strong> Poslechni si dva takty perkusí (s přízvučnou <code>1</code>) a rozliš <code>4/4</code> a <code>3/4</code> (úroveň 1), <code>2/4</code> a <code>6/8</code> (úroveň 2) a liché takty <code>5/4</code> a <code>7/8</code> (úroveň 3). Dole ti <strong>Čtvrťový puls</strong> kdykoli dá základní metrum.</li>
+        <li><strong>Rytmický diktát:</strong> Po 1 taktu odpočítání zazní rytmus na claves. Do úrovně 4 řešíš vzorec dobu po době, od čtvrťových a osminových not s pomlkami přes offbeaty a trioly až po šestnáctiny a synkopy. Od úrovně 5 slyšíš několik taktů a pro každý volíš správný zápis. Pomohou <strong>Metronom (1–4)</strong>, <strong>Dobu ještě jednou</strong> nebo <strong>Takt ještě jednou</strong> a <strong>Automaticky dál</strong>.</li>
+        <li><strong>Puls a ozvěna:</strong> Ťukej v pulsu, dokud se nezaplní všechna políčka. Později k tomu určíš druh taktu nebo vyťukáš dva takty po vzoru.</li>
+        <li><strong>Vyťukávání rytmu:</strong> Uslyšíš odpočítání a předlohu a vyťukáš rytmus na <strong>podložce</strong> (nebo <code>mezerníkem</code>). <strong>Klik: zap./vyp.</strong> a <strong>Předehrát</strong> ti pomohou, na úrovni 4 (<em>Naslepo</em>) klik během tvého kola utichne.</li>
+        <li><strong>Vyťukávání rytmu z listu:</strong> Tady se nic nepředehrává. Rytmus čteš přímo z not a po 1 taktu odpočítání ho vyťukáš s metronomem (úroveň 4: <em>Bez metronomu</em>).</li>
+        <li><strong>Časová osa:</strong> Po vyťukávání podle sluchu i z listu vidíš u každého úderu, jestli byl <code>přesně</code>, <code>těsně</code>, <code>chybí</code>, nebo je <code>navíc</code>.</li>
+        <li><strong>Groove, akcenty a mikrotiming:</strong> Úroveň 1 rozlišuje <em>styly groovu</em> (pochod, backbeat, synkopa, swing, 3 proti 2), úroveň 2 hledá <em>offbeatový akcent</em> cowbellu (<code>1</code>–<code>4 a</code>), úroveň 3 trénuje <em>mikrotiming (±55 ms)</em> a úroveň 4 <em>profi timing (±28 ms)</em> (moc brzy, přesně „in the pocket“, nebo laid-back).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tipy ke cvičení a zkouška kategorie</h4>
+        <p>S <strong>podložkou</strong> začni se zapnutým <strong>klikem</strong> na 80–95 BPM a podle potřeby zapni vlevo dole <strong>Automaticky dál</strong>. Až bude tvůj vnitřní puls sedět, vyzkoušej se <strong>naslepo</strong>, při <strong>vyťukávání z listu bez metronomu</strong>, v <strong>režimu Jen poslech</strong> nebo ve <strong>zkoušce kategorie</strong>.</p>
       </div>
     `,
     tr: `

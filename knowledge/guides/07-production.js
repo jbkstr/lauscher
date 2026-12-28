@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "da": "Vejledning • Produktion og mixning",
     "no": "Veiledning • Produksjon og miksing",
     "pl": "Instrukcja • Produkcja i miks",
+    "cs": "Návod • Produkce a mix",
     "tr": "Rehber • Prodüksiyon & Miks",
     "uk": "Як це працює • Продакшн і зведення",
     "ur": "طریقہ کار • پروڈکشن اور مکسنگ",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "da": "Sådan fungerer produktions- og mixetræningen",
     "no": "Slik fungerer produksjons- og miksetreningen",
     "pl": "Jak działa trening produkcji i miksu",
+    "cs": "Jak funguje trénink produkce a mixu",
     "tr": "Prodüksiyon & Miks çalışması nasıl işler?",
     "uk": "Як працюють вправи з продакшну й зведення",
     "ur": "پروڈکشن اور مکسنگ کی تربیت کیسے کام کرتی ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     "da": "Træn studioøret fra grunden af og helt ind i bandmixet: rene sinustoner og rosa støj-EQ samt stereobillede, EQ-boost/cut, lydstyrkebalance, klangdybde og kompression på ægte flerspors-grooves.",
     "no": "Tren studioøret fra grunnen av og helt inn i bandmiksen: rene sinustoner og rosa støy-EQ samt stereobilde, EQ-boost/cut, lydstyrkebalanse, klangdybde og kompresjon på ekte flerspors-groover.",
     "pl": "Trenuj słuch studyjny od podstaw aż po miks zespołu: czyste sinusoidy i EQ w szumie różowym, a także scenę stereo, Boost/Cut EQ, balans głośności, głębię pogłosu oraz kompresję na prawdziwych wielościeżkowych groovach.",
+    "cs": "Trénuj své studiové ucho od základů až po mix kapely: čisté sinusové tóny a EQ v růžovém šumu, stereo obraz, zesílení a zeslabení EQ, vyvážení hlasitostí, hloubka dozvuku a komprese ve skutečných vícestopých groovech.",
     "tr": "Stüdyo kulağını temellerden doğrudan grup miksine kadar eğit: yalın sinüs tonları ve pembe gürültü EQ'sunun yanı sıra gerçek çok kanallı groove'larda ses sahnesi panoraması, EQ Boost/Cut, ses seviyesi dengesi, yankı derinliği ve kompresyon.",
     "uk": "Тренуй студійний слух від основ до міксу гурту: чисті синусоїди та EQ у рожевому шумі, а також стереопанораму, Boost/Cut EQ, баланс гучності, глибину реверберації та компресію на справжніх багатодоріжкових ґрувах.",
     "ur": "بنیادی باتوں سے سیدھا بینڈ مکس تک اپنے اسٹوڈیو کانوں کو تربیت دیں: خالص سائن ویوز اور پنک نوائز EQ کے ساتھ حقیقی ملٹی ٹریک گرووز پر ساؤنڈ اسٹیج پینوراما، EQ بوسٹ/کٹ، والیوم بیلنس، ریورب کی گہرائی اور کمپریشن۔",
@@ -215,6 +218,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>Słuchawki, ochrona słuchu i Egzamin</h4>
         <p>Do ćwiczenia <strong>Scena stereo i panorama</strong> najlepiej użyć zamkniętych lub otwartych <strong>słuchawek</strong> (lub dobrze ustawionych monitorów studyjnych); ćwiczenia w miksie zespołu są dodatkowo skalibrowane tak, by różnice były wyraźne także w podróży na urządzeniach mobilnych. Wbudowany limiter ochronny -14 dBFS, wyrównanie głośności wokół 2–4 kHz i miękkie przejścia chronią słuch. Po błędzie pomogą <strong>Dlaczego? (z odpowiedzią)</strong>, bezpośrednie porównanie z <strong>Neutralny</strong> oraz delikatne <strong>podbicie skupienia</strong> na szukanym instrumencie w scenie stereo. Gdy poczujesz się pewnie, sprawdź się w <strong>Egzaminie kategorii</strong> — aż po egzaminy miksu studyjnego <strong>Poziom 5 (EQ i balans)</strong> oraz <strong>Poziom 6 (Przestrzeń i dynamika)</strong>.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Cvičení</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poznávání frekvencí (sinusový tón):</strong> Poslechni si vyrovnaný sinusový tón mezi subbasem (<code>63 Hz</code>) a vzdušnými výškami (<code>12 kHz</code>) v <strong>5 pásmech</strong>, <strong>8 oktávových pásmech</strong> nebo <strong>12 pásmech</strong> a zařaď ho. Pomocí <strong>„Ref: 1 kHz“</strong> si ucho kdykoli znovu zkalibruješ.</li>
+        <li><strong>Zesílení EQ v růžovém šumu:</strong> Ve <strong>volném tréninku</strong> začne nepřetržitý růžový šum hned <strong>se zesíleným hledaným pásmem</strong> (úroveň 1: široký EQ <code>+10 dB / Q 1,6</code>, úroveň 2: oktávový EQ <code>+8,5 dB / Q 2,6</code>, úroveň 3: chirurgický <code>+7 dB / Q 4,2</code>). Horní kartou <strong>Neutrálně</strong> nebo tlačítkem <strong>„Poslechnout neutrálně“</strong> kdykoli přepneš na neutrální šum. V režimu <strong>Jen poslech</strong> zahraje aplikace nejdřív krátce neutrální šum, potom déle <em>zesílení EQ</em> a po krátké pauze na rozmyšlenou automaticky ukáže pásmo.</li>
+        <li><strong>Stereo obraz a panorama:</strong> Poslouchej krátká vícestopá aranžmá kapely (např. <em>soul-funk, akustický pop, jazz-bossa, komorní pop</em>) a najdi hledaný nástroj mezi levou a pravou stranou: <strong>úroveň 1</strong> má <strong>5 zón</strong> (<code>L 100 %</code> až <code>P 100 %</code>), <strong>úroveň 2</strong> zjemňuje na <strong>7 odstínů</strong>, <strong>úroveň 3</strong> používá <strong>plynulý ovladač</strong> (tolerance <code>±15 %</code>) a na <strong>úrovni 4</strong> umístíš na pódium <strong>3 nástroje současně</strong>. <strong>Nekonečná smyčka</strong> se zapne automaticky; pomocí <strong>„Test L / P“</strong> zkontroluješ strany sluchátek a po vyřešení ukáže <strong>půlkruhové pódium</strong> a také <strong>„Celý mix“ / „Sólo“</strong> celý mix.</li>
+        <li><strong>EQ v mixu kapely (zesílení a zeslabení):</strong> Poslouchej zásahy parametrického EQ přímo na celé kapele nebo na jedné stopě – od <strong>5 hlavních pásem (zesílení)</strong> přes <strong>zesílení i zeslabení</strong> a <strong>7 pásem</strong> až po <strong>jednu stopu v mixu</strong> (s živým přepínačem A/B proti <strong>Neutrálně</strong> a sólovým srovnáním po vyřešení).</li>
+        <li><strong>Vyvážení hlasitostí:</strong> Odhadni odchylku hlasitosti nástroje v <strong>5 nebo 7 zónách v dB</strong>, nebo na <strong>úrovních 3 a 4</strong> přesuň jeden či dva nástroje <strong>živými fadery</strong> přesně do vyvážené referenční polohy (tolerance <code>±1,5 dB</code>).</li>
+        <li><strong>Hloubka dozvuku a prostor:</strong> Poznej třetí rozměr mixu – jak blízko nebo hluboko v prostoru nástroj stojí (<strong>3 nebo 4 hloubkové roviny</strong>), rozliš <strong>velikosti prostoru</strong> (<em>suše · malá místnost · deskový dozvuk · velký sál</em>) a na <strong>úrovni 4</strong> seřaď v prostoru <strong>3 nástroje</strong> zepředu dozadu.</li>
+        <li><strong>Komprese a dynamika:</strong> Trénuj poslech dynamiky bez triku s hlasitostí (s automatickým vyrovnáním hlasitosti): poznej <strong>porovnáním A/B</strong> komprimovaný mix, rozliš <strong>sílu komprese</strong>, <strong>dobu náběhu (attack)</strong> (<em>rychlý / měkký</em> vs. <em>pomalý / úderný</em>) a <strong>charakter dynamiky</strong> (<em>úderný · hladký · pumpující</em>) – po vyřešení s křivkou kompresoru a živým měřičem gain reduction.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Sluchátka, ochrana sluchu a zkouška</h4>
+        <p>Pro <strong>stereo obraz a panorama</strong> se hodí uzavřená nebo otevřená <strong>sluchátka</strong> (nebo správně nasměrované studiové monitory); cvičení s mixem kapely jsou navíc zkalibrovaná tak, aby byla dobře slyšet i na cestách na mobilních zařízeních. Ochranný limiter na -14 dBFS, vyrovnání hlasitosti kolem 2–4 kHz a měkké prolínání brání únavným špičkám. Po neúspěšných pokusech pomůže <strong>Proč? (s odpovědí)</strong>, přímé <strong>srovnání s neutrálním zvukem</strong> a ve stereo obrazu jemné <strong>zvýraznění</strong> hledaného nástroje. Až si budeš věřit, vyzkoušej se ve <strong>zkoušce kategorie</strong> – až po studiové zkoušky mixu <strong>úroveň 5 (EQ a vyvážení)</strong> a <strong>úroveň 6 (prostor a dynamika)</strong>.</p>
       </div>
     `,
     tr: `

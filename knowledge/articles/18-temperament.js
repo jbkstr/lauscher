@@ -15,6 +15,7 @@ registerArticle({
     "da": "Hvorfor er klaveret stemt lidt falskt med vilje?",
     "no": "Hvorfor er pianoet stemt litt falskt med vilje?",
     "pl": "Dlaczego fortepian jest celowo rozstrojony?",
+    "cs": "Proč je klavír schválně rozladěný?",
     "tr": "Piyano neden bilerek akortsuz?",
     "uk": "Чому фортепіано навмисно розстроєне?",
     "ur": "پیانو جان بوجھ کر بے سُرا کیوں ہے؟",
@@ -35,6 +36,7 @@ registerArticle({
     "da": "Ren og ligesvævende stemning, det pythagoræiske komma og hvad »Sweetened« betyder i tuneren",
     "no": "Ren og likesvevende stemming, det pytagoreiske kommaet og hva «Sweetened» betyr i stemmeapparatet",
     "pl": "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
+    "cs": "Čisté a rovnoměrně temperované ladění, pythagorejské koma a co v ladičce znamená „Sweetened“",
     "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
     "uk": "Чистий і рівномірно темперований стрій, піфагорова кома і що означає «Sweetened» у тюнері",
     "ur": "خالص اور مساوی ٹیمپرامنٹ، فیثاغورثی کوما اور ٹیونر میں «Sweetened» کا مطلب",
@@ -55,6 +57,7 @@ registerArticle({
     "da": "Stemning & akustik",
     "no": "Stemming & akustikk",
     "pl": "Strój i akustyka",
+    "cs": "Ladění a akustika",
     "tr": "Akort ve akustik",
     "uk": "Стрій та акустика",
     "ur": "ٹیوننگ اور صوتیات",
@@ -756,6 +759,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Otwórz tuner →</button>
+        </div>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Ladění a akustika</span>
+        <h2>Kompromis, který slyšíš každý den</h2>
+        <p class="article-lead">
+          Čerstvě naladěný klavír je přísně vzato skoro ve všech intervalech maličko rozladěný – a to zcela záměrně. Jen tak se dá na téže klaviatuře hrát ve všech 24 durových a mollových tóninách. Vězí za tím početní problém, který hudebníky zaměstnává už přes 2 000 let.
+        </p>
+
+        <h3>Čisté intervaly: jednoduché číselné poměry</h3>
+        <p>
+          Když dva tóny znějí společně obzvlášť klidně, jsou jejich frekvence v jednoduchém poměru: oktáva <strong>2 : 1</strong>, kvinta <strong>3 : 2</strong>, velká tercie <strong>5 : 4</strong>. Jejich vyšší harmonické tóny na sebe pak přesně sednou a nevznikají žádné rázy.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Na článek „Konsonance a disonance“ →</button>
+        </div>
+
+        <h3>Problém: dvanáct kvint nevychází</h3>
+        <p>
+          Když na sebe naskládáš dvanáct čistých kvint (C – G – D – A – E – …), skončíš zase na C, o sedm oktáv výš. Teoreticky. Ve skutečnosti je kvintová věž o kousek moc vysoká: (3/2)¹² dává asi 129,75, sedm oktáv ale přesně 2⁷ = 128. Tato mezera asi 23,5 centu – skoro čtvrtina půltónu – se jmenuje <strong>pythagorejské koma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: koma</h4>
+          <p>Nejdřív běžné C, potom obě současně: C na konci dvanácti čistých kvint (vrácené do výchozí oktávy) společně s původním. To chvění je mezera, která se musí někde v systému ztratit.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Původní C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C z kvint + původní C</button>
+          </div>
+        </div>
+
+        <h3>Řešení: všechny půltóny stejně velké</h3>
+        <p><strong>Rovnoměrně temperované ladění</strong> rozdělí koma spravedlivě mezi všech dvanáct kvint. Každý půltón je přesně stejně velký (100 centů). Důsledky:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kvinty:</strong> jen asi o 2 centy menší – prakticky čisté. Uslyšíš nanejvýš pomalé rázy.</li>
+          <li><strong>Velké tercie:</strong> asi o 14 centů větší. Při pozorném poslechu si všimneš rychlého chvění ve zvuku.</li>
+          <li><strong>Zato:</strong> každá tónina zní stejně dobře a modulovat nebo transponovat se dá bez omezení.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Zkouška sluchu: čistě vs. rovnoměrně temperovaně</h4>
+          <p>Všímej si rychlého třepotání u temperované tercie – u čisté tercie zvuk klidně stojí. U kvint je rozdíl mnohem menší.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Čistá velká tercie (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Temperovaná velká tercie</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Čistá kvinta (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Temperovaná kvinta</button>
+          </div>
+        </div>
+
+        <h3>Pohled do historie</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagorejské (středověk)</h5>
+            <p>Čisté kvinty, zato velmi ostré tercie – vhodné pro hudbu, která stavěla hlavně na kvintách a oktávách.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Středotónové (renesance a rané baroko)</h5>
+            <p>Čisté velké tercie, zato nepoužitelná „vlčí kvinta“. Vzdálené tóniny zněly falešně a skladby se jim vyhýbaly.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dobře temperované a rovnoměrně temperované</h5>
+            <p>Bachův <em>Dobře temperovaný klavír</em> (1722) ukázal, že se dá hrát ve všech 24 tóninách – ještě s lehkými rozdíly v barvě. Zcela rovnoměrně temperované ladění se prosadilo v 19. století a dnes je standardem.</p>
+          </div>
+        </div>
+
+        <h3>Co s tím má společného ladička</h3>
+        <ul class="article-steps-list">
+          <li><strong>Rovnoměrně temperované:</strong> standardní nastavení. Každá struna se ladí na svou temperovanou výšku.</li>
+          <li><strong>Sweetened (kytara, v části „Intonace“):</strong> Pražce jsou rozmístěné rovnoměrně temperovaně, ale při hmatání napětí strun a tlak prstů mnoho tónů lehce zvýší. Ladění Sweetened proto ladí většinu strun o 0,5 až něco přes 2 centy níž, struna H zůstává vztažným bodem. Otevřené akordy v první poloze tak znějí kulatěji.</li>
+          <li><strong>Railsback (klavír, v části „Roztažení“):</strong> Klavírní struny jsou tuhé a jejich vyšší harmonické tóny leží trochu moc vysoko. Při ladění klavíru se proto oktávy roztahují: basy níž, diskant výš – na okrajích až o 30 centů. Křivka se jmenuje po fyzikovi O. L. Railsbackovi.</li>
+          <li><strong>Komorní a:</strong> 440 Hz pro tón a¹ je mezinárodní standard. Mnoho orchestrů ladí o něco výš, na 442 nebo 443 Hz, barokní soubory často níž, na 415 Hz. V ladičce nastavíš hodnotu ovladačem A.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Otevřít ladičku →</button>
         </div>
       </div>
     `,

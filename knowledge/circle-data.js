@@ -662,6 +662,116 @@ registerCircle({
       "vibe": "Ciepła, pastoralna barwa kochana przez chóry, waltornie i ballady folkowe."
     }
   },
+  cs: {
+    "C": {
+      "sig": "0 posuvek",
+      "major": "C dur",
+      "minor": "a moll",
+      "enharmonic": "",
+      "acc": "Žádné křížky ani béčka (jen bílé klávesy klavíru)",
+      "trick": "Nulový bod kruhu na 12. hodině: základní tóny bez posuvek jsou výchozím bodem pro všechny ostatní tóniny.",
+      "vibe": "Otevřená, neutrální, ideální pro začátek, sbor a klasické etudy."
+    },
+    "G": {
+      "sig": "1 křížek (♯)",
+      "major": "G dur",
+      "minor": "e moll",
+      "enharmonic": "",
+      "acc": "1♯: fis (citlivý tón ke G)",
+      "trick": "Poslední křížek (fis) + 1 půltón nahoru = G dur.",
+      "vibe": "Oblíbená na akustické kytaře, smyčcích a ve folku a popu."
+    },
+    "D": {
+      "sig": "2 křížky (♯)",
+      "major": "D dur",
+      "minor": "h moll",
+      "enharmonic": "",
+      "acc": "2♯: fis, cis",
+      "trick": "Poslední křížek je cis → o půltón výš leží D dur.",
+      "vibe": "Zářivá tónina smyčců, rocku a slavnostní hudby."
+    },
+    "A": {
+      "sig": "3 křížky (♯)",
+      "major": "A dur",
+      "minor": "fis moll",
+      "enharmonic": "",
+      "acc": "3♯: fis, cis, gis",
+      "trick": "Poslední křížek = gis → o půltón výš = A dur.",
+      "vibe": "Teplá a brilantní na kytaře, houslích a ve zpěvu."
+    },
+    "E": {
+      "sig": "4 křížky (♯)",
+      "major": "E dur",
+      "minor": "cis moll",
+      "enharmonic": "",
+      "acc": "4♯: fis, cis, gis, dis",
+      "trick": "Poslední křížek = dis → o půltón výš = E dur.",
+      "vibe": "Silný domov kytary, blues a rocku (hluboká prázdná struna E)."
+    },
+    "B": {
+      "sig": "5 křížků (♯) / 7♭",
+      "major": "H dur",
+      "minor": "gis moll",
+      "enharmonic": "Enharmonicky: Ces dur (7♭) / as moll",
+      "acc": "5♯: fis, cis, gis, dis, ais",
+      "trick": "Poslední křížek = ais → o půltón výš = H dur.",
+      "vibe": "Na klavíru překvapivě pohodlná díky všem 5 černým klávesám."
+    },
+    "F#": {
+      "sig": "6 křížků / 6 béček",
+      "major": "Fis dur",
+      "minor": "dis / es moll",
+      "enharmonic": "Enharmonický most na 6. hodině: Fis dur (6♯) zní přesně stejně jako Ges dur (6♭: Ges–As–B–Ces–Des–Es–F).",
+      "acc": "6♯: fis, cis, gis, dis, ais, eis  (nebo 6♭: b, es, as, des, ges, ces)",
+      "trick": "Přímo naproti C dur (tritónový pól!): odtud dál se většinou pohodlněji čtou béčka.",
+      "vibe": "Bohatá, třpytivá barva – oblíbená v gospelu, R&B a impresionismu."
+    },
+    "Db": {
+      "sig": "5 béček (♭) / 7♯",
+      "major": "Des dur",
+      "minor": "b moll",
+      "enharmonic": "Enharmonicky: Cis dur (7♯) / ais moll",
+      "acc": "5♭: b, es, as, des, ges",
+      "trick": "Předposlední béčko je des → tedy Des dur!",
+      "vibe": "Sametová, romantická – oblíbená u jazzových klavíristů a v soulových baladách."
+    },
+    "Ab": {
+      "sig": "4 béčka (♭)",
+      "major": "As dur",
+      "minor": "f moll",
+      "enharmonic": "",
+      "acc": "4♭: b, es, as, des",
+      "trick": "Předposlední béčko = as → As dur.",
+      "vibe": "Měkká a hluboká – klasika jazzových standardů, soulu a dechů."
+    },
+    "Eb": {
+      "sig": "3 béčka (♭)",
+      "major": "Es dur",
+      "minor": "c moll",
+      "enharmonic": "",
+      "acc": "3♭: b, es, as",
+      "trick": "Předposlední béčko = es → Es dur.",
+      "vibe": "Ušlechtilá a hrdinská – pro žestě, altsaxofon a symfonie."
+    },
+    "Bb": {
+      "sig": "2 béčka (♭)",
+      "major": "B dur",
+      "minor": "g moll",
+      "enharmonic": "",
+      "acc": "2♭: b, es",
+      "trick": "Předposlední béčko = b → B dur.",
+      "vibe": "Hlavní tónina big bandů, trubek, klarinetů a moderního jazzu."
+    },
+    "F": {
+      "sig": "1 béčko (♭)",
+      "major": "F dur",
+      "minor": "d moll",
+      "enharmonic": "",
+      "acc": "1♭: b (z h se stane b)",
+      "trick": "Jediná, kterou si zapamatuj zvlášť: jedno béčko u klíče je vždy F dur.",
+      "vibe": "Teplá, pastorální barva, kterou mají rády sbory, lesní rohy a folkové balady."
+    }
+  },
   tr: {
     "C": {
       "sig": "0 değiştirici",

@@ -15,6 +15,7 @@ registerArticle({
     "da": "Relativt vs. absolut gehør",
     "no": "Relativt vs. absolutt gehør",
     "pl": "Słuch relatywny kontra absolutny",
+    "cs": "Relativní vs. absolutní sluch",
     "tr": "Göreceli kulak vs. mutlak kulak",
     "uk": "Відносний і абсолютний слух",
     "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
@@ -35,6 +36,7 @@ registerArticle({
     "da": "Hvorfor funktionel høring er meget mere musikalsk end ren tonegæt",
     "no": "Hvorfor funksjonell høring er mye mer musikalsk enn ren tonegjetting",
     "pl": "Dlaczego wyczucie roli harmonicznej wygrywa w muzyce z suchym nazywaniem tonów",
+    "cs": "Proč je funkční poslech mnohem hudebnější než pouhé hádání tónů",
     "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
     "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
     "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
@@ -55,6 +57,7 @@ registerArticle({
     "da": "Metode",
     "no": "Metode",
     "pl": "Metoda",
+    "cs": "Metoda",
     "tr": "Yöntem",
     "uk": "Методика",
     "ur": "طریقہ کار",
@@ -306,6 +309,33 @@ registerArticle({
 
         <p>
           Dlatego Lauscher rozwija <strong>słuch funkcyjny (relatywny)</strong>: gdy tylko Twoje ucho zacznie rozpoznawać <em>rolę</em> każdego stopnia lub akordu w skali, od razu przeniesiesz tę umiejętność na wszystkie 12 tonacji!
+        </p>
+      </div>
+    `,
+    cs: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Souvislosti a didaktika</span>
+        <h2>Proč jsou vztahy důležitější než frekvence</h2>
+        <p class="article-lead">
+          Mnozí si myslí, že „dobrý sluch“ znamená umět po cinknutí šálku hned říct: „To bylo Fis!“ (takzvaný <em>absolutní sluch</em>). Hudba ale ve skutečnosti funguje úplně jinak.
+        </p>
+
+        <h3>Samotný tón ještě nenese žádný pocit</h3>
+        <p>
+          Tentýž tón <strong>E</strong> zní v <strong>C dur</strong> teple, zářivě a uvolněně (protože je tam velkou tercií <em>Mi</em>). Když ale přesně totéž <strong>E</strong> zahraješ v <strong>F dur</strong>, zní najednou velmi napjatě a naléhavě (protože je tam citlivým tónem <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha-experiment: tentýž tón E4 ve dvou rolích</h4>
+          <p>Poslechni si dvakrát přesně tentýž cílový tón <strong>E4</strong> – jednou po akordu C dur (klid) a jednou po akordu F dur (napětí):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 v C dur (uvolněné Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 v F dur (napjaté Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Právě proto tady trénujeme <strong>funkční (relativní) sluch</strong>: tvé ucho se učí, jakou <em>roli</em> hraje tón nebo akord ve velkém celku – a tato schopnost funguje hned ve všech 12 tóninách!
         </p>
       </div>
     `,

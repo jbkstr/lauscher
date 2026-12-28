@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Cvičit dál</string>
+    <string name="lauscher_widget_continue_desc">Rovnou zpátky k poslednímu cvičení nebo k dalšímu kroku.</string>
+    <string name="lauscher_widget_continue_kicker_default">Pokračovat</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Cvičit dál</string>
+
+    <string name="lauscher_widget_daily_round_label">Denní kolo</string>
+    <string name="lauscher_widget_daily_round_desc">Spustí denní kolo s průvodcem: rozcvička, dolaďování a něco nového.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Rozcvička, dolaďování a něco nového</string>
+
+    <string name="lauscher_widget_path_label">Výuková cesta</string>
+    <string name="lauscher_widget_path_desc">Ukazuje rozpracovanou výukovou cestu i s pokrokem a vede rovnou k ní.</string>
+    <string name="lauscher_widget_path_title_default">Zvolit výukovou cestu</string>
+    <string name="lauscher_widget_path_sub_default">Cesty k cíli s průvodcem, krok za krokem.</string>
+
+    <string name="lauscher_widget_home_label">Domů (vše v jednom)</string>
+    <string name="lauscher_widget_home_desc">Cvičení, výuková cesta, denní kolo a to, co je teď záludné, společně na jedné kartě.</string>
+    <string name="lauscher_widget_tricky_context_default">Teď záludné</string>
+    <string name="lauscher_widget_tricky_action_default">Porovnat</string>
+
+    <string name="lauscher_widget_overview_label">Přehled cvičení</string>
+    <string name="lauscher_widget_overview_desc">Týdenní cíl a poslední dny cvičení na první pohled.</string>
+    <string name="lauscher_widget_overview_title_default">Tvůj přehled cvičení</string>
+    <string name="lauscher_widget_overview_sub_default">Klepnutím otevřeš svůj přehled v Lauscheru.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Vzhled</string>
+    <string name="lauscher_widget_look_hint">Světlý, tmavý nebo podle zařízení.</string>
+    <string name="lauscher_widget_look_system">Systém</string>
+    <string name="lauscher_widget_look_light">Světlý</string>
+    <string name="lauscher_widget_look_dark">Tmavý</string>
+    <string name="lauscher_widget_look_opacity">Krytí</string>
+    <string name="lauscher_widget_look_save">Uložit</string>
+    <string name="lauscher_widget_look_cancel">Zrušit</string>
+</resources>

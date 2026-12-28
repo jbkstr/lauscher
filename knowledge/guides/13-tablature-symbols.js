@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "da": "Vejledning • Tabulatur",
     "no": "Veiledning • Tabulatur",
     "pl": "Instrukcja • Tabulatura",
+    "cs": "Návod • Tabulatura",
     "tr": "Rehber • Tablatür",
     "uk": "Як це працює • Табулатура",
     "ur": "طریقہ کار • ٹیبلیچر",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "da": "Sådan fungerer »Spilletegn«",
     "no": "Slik fungerer «Spilletegn»",
     "pl": "Jak działają „Znaki wykonawcze”",
+    "cs": "Jak fungují „Značky technik“",
     "tr": "“Çalış İşaretleri” nasıl işler?",
     "uk": "Як працюють «Знаки виконання»",
     "ur": "«بجانے کی علامتیں» کیسے کام کرتی ہیں",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "da": "Tal fortæller hvor du tager greb. Tegn fortæller hvordan tonen spilles. Her lærer du begge former: trykte noder og sådan de ser ud i internet-tabs.",
     "no": "Tall forteller hvor du tar grep. Tegn forteller hvordan tonen spilles. Her lærer du begge formene: trykte noter og slik de ser ut i internett-tabs.",
     "pl": "Liczby mówią, gdzie przycisnąć strunę. Znaki mówią, jak zagrać dźwięk. Tutaj poznasz obie formy: drukowaną i taką, jaką widać w tabulaturach internetowych.",
+    "cs": "Čísla říkají, kam sáhnout. Značky říkají, jak se tón hraje. Tady se naučíš obě podoby: tištěnou i tu, která se používá v internetových tabulaturách.",
     "tr": "Sayılar nereye basacağını söyler. İşaretler sesin nasıl çalınacağını söyler. Burada iki biçimi de öğrenirsin: basılı olanı ve internet tablarındaki yazımı.",
     "uk": "Цифри кажуть, де притискати струну. Знаки кажуть, як зіграти звук. Тут ти вивчиш обидві форми: друковану й таку, як в інтернет-табулатурах.",
     "ur": "اعداد بتاتے ہیں کہ تار کہاں دبانا ہے۔ علامتیں بتاتی ہیں کہ سُر کیسے بجایا جائے۔ یہاں آپ دونوں شکلیں سیکھتے ہیں: چھپی ہوئی، اور وہ جو انٹرنیٹ ٹیب میں ہوتی ہے۔",
@@ -503,6 +506,55 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>Brak stałej normy</h4>
         <p>Tabulatury nie są jednolite. Ten sam znak może wyglądać inaczej albo znaczyć coś innego. Na początku lub na końcu często jest legenda i to ona obowiązuje.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Jak probíhá kolo</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Čti:</strong> Jednou vidíš značku a hledáš význam, jindy je to naopak. <strong>Nápověda</strong> ti poradí.</li>
+        <li><strong>2. Odpověz:</strong> Potom se na obrazovce ukáže název značky a uslyšíš, jak zní. Předem by obojí prozradilo řešení.</li>
+        <li><strong>3. Chyba:</strong> Dozvíš se, ke které značce tvá volba patří, a můžeš to zkusit ještě jednou. Obě se později vrátí.</li>
+      </ul>
+
+      <h3>Úroveň 1: Základní značky</h3>
+      <ul class="article-steps-list">
+        <li><strong>Prázdná struna</strong> <code>0</code>: Zahraješ strunu bez hmatu.</li>
+        <li><strong>Zatlumený tón</strong> <code>x</code>: Levá ruka se struny jen dotýká. Ozve se cvaknutí bez jasného tónu.</li>
+        <li><strong>Čísla nad sebou:</strong> Všechny tóny zahraješ současně.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Brnkneš jen první tón. Druhý zazní, když prst levé ruky udeří na strunu.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Odtáhneš prst a zazní nižší tón.</li>
+        <li><strong>Slide</strong> <code>5/7</code> a <code>7&#92;5</code>: Prst klouže po struně na další pražec, nahoru nebo dolů.</li>
+        <li><strong>Bending</strong> <code>7b8</code>: Vytahuješ strunu do strany, dokud tón nestoupne.</li>
+        <li><strong>Vibrato</strong> <code>7~</code>: Prst levé ruky strunou lehce pohybuje, tón se chvěje.</li>
+      </ul>
+
+      <h3>Úroveň 2: Další značky</h3>
+      <ul class="article-steps-list">
+        <li><strong>Půltónový bending</strong> <code>7b8</code>: U šipky je ½. Vytáhneš strunu o půltón, tedy o jeden pražec.</li>
+        <li><strong>Celotónový bending</strong> <code>7b9</code>: U šipky je „full“. Vytáhneš strunu o celý tón, tedy o dva pražce.</li>
+        <li><strong>Bending s návratem (release)</strong> <code>7b9r7</code>: Vytáhneš strunu nahoru a zase ji vrátíš.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Hrana dlaně leží u kobylky lehce na strunách. Zní to krátce a tlumeně. Čárkovaná čára ukazuje, jak dlouho.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Tóny znějí dál a překrývají se.</li>
+        <li><strong>Flažolet</strong> <code>&lt;12&gt;</code>: Dotkneš se struny přesně nad pražcem a netiskneš ji dolů. Tón zní jasně jako zvonek.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Na pražec udeří prst pravé ruky.</li>
+        <li><strong>Trylek</strong> <code>5tr7</code>: Rychle střídáš dva tóny.</li>
+        <li><strong>Úder dolů</strong> <code>d</code>: Hraješ směrem dolů, k zemi. Tištěná značka je hranatá a dole otevřená.</li>
+        <li><strong>Úder nahoru</strong> <code>u</code>: Hraješ směrem nahoru. Tištěná značka vypadá jako V.</li>
+        <li><strong>Číslo v závorce</strong> <code>(5)</code>: Tón jen doznívá, nebo ho zahraješ slabě. Co přesně to znamená, stojí v legendě.</li>
+      </ul>
+
+      <h3>Úroveň 3: Podle sluchu</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poslouchej:</strong> Všechny odpovědi začínají na stejném pražci. Poslouchej pozorně a zvol správnou značku.</li>
+        <li><strong>Nahoru:</strong> U hammer-onu druhý tón vyskočí bez brnknutí, u slidu klouže pražec po pražci, u bendingu stoupá bez stupňů.</li>
+        <li><strong>Dolů:</strong> Slyšíš druhé brnknutí? Potom jsou to dva úhozy. U pull-offu skočí tón přímo dolů. U slidu krátce uslyšíš pražec mezi tím.</li>
+        <li><strong>Jeden tón:</strong> Zůstává stát, chvěje se, nebo stoupne o jeden či dva pražce?</li>
+        <li><strong>Porovnej:</strong> Po chybě si přes <strong>Tvoje volba</strong> a <strong>Hledá se</strong> přehraješ oba zvuky.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Žádná pevná norma</h4>
+        <p>Tabulatury nejsou jednotné. Stejná značka může vypadat jinak nebo znamenat něco jiného. Na začátku nebo na konci bývá legenda, a ta platí.</p>
       </div>
     `,
     tr: `

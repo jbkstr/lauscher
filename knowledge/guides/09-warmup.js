@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "da": "Vejledning • Sang",
     "no": "Veiledning • Sang",
     "pl": "Instrukcja • Rozgrzewka głosowa",
+    "cs": "Návod • Zpěv",
     "tr": "Rehber • Ses Isıtma",
     "uk": "Як це працює • Вокальна розспівка",
     "ur": "طریقہ کار • ووکل وارم اپ",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "da": "Sådan fungerer sang- og stemmetræningen",
     "no": "Slik fungerer sang- og stemmetreningen",
     "pl": "Jak przebiega prowadzona rozgrzewka głosowa",
+    "cs": "Jak funguje trénink zpěvu a hlasu",
     "tr": "Rehberli ses ısıtma nasıl işler?",
     "uk": "Як проходить керована розспівка",
     "ur": "رہنمائی والا ووکل وارم اپ کیسے کام کرتا ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     "da": "Ideelt til korøvelse, sangundervisning eller før du øver: Vælg først ét af 5 stemmeomfang (SATB) og start ét af 7 strukturerede programmer – fra intensive åndedrætsøvelser og trinløse sirener til skalaer, arpeggioer og korklang.",
     "no": "Ideelt til korøvelse, sangundervisning eller før du øver: Velg først ett av 5 stemmeomfang (SATB) og start ett av 7 strukturerte programmer – fra intensive pusteøvelser og trinnløse sirener til skalaer, arpeggioer og korklang.",
     "pl": "Stworzona z myślą o próbach chóralnych, lekcjach śpiewu i ćwiczeniu w domu: wybierz jedną z 5 skal głosu (SATB) i uruchom jeden z 5 programów — ze sferą oddechu, żywą klawiaturą i kontrolą półtonów.",
+    "cs": "Ideální před sborovou zkouškou, hodinou zpěvu nebo cvičením: nejdřív zvol jeden z 5 hlasových rozsahů (SATB) a spusť jeden ze 7 strukturovaných programů – od intenzivních dechových cvičení a plynulých sirén až po stupnice, arpeggia a sborový zvuk.",
     "tr": "Koro provaları, şan dersleri ve günlük rutinler için tasarlandı: 5 ses grubundan (SATB) birini seç ve nefes küresi, etkileşimli klavye ve anında transpozisyon ile 5 rehberli programdan birini başlat.",
     "uk": "Створено для хорових репетицій, уроків вокалу та занять удома: обери один із 5 діапазонів (SATB) і запусти будь-яку з 5 програм — із дихальною сферою, живою клавіатурою та півтоновою модуляцією.",
     "ur": "کورس ریہرسل، گلوکاری سبق اور گھر کی مشق کے لیے: 5 میں سے کوئی بھی آواز کی رینج (SATB) چنیں اور 5 میں سے ایک پروگرام شروع کریں — سانس کے گولے، لائیو کی بورڈ اور سیمی ٹون کنٹرول کے ساتھ۔",
@@ -188,6 +191,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       <div class="article-highlight-box">
         <h4>Sterowanie na żywo i klawiatura</h4>
         <p>U góry zmieniasz <strong>Rejestr (SATB)</strong>, <strong>Barwę akompaniamentu</strong> (Fortepian, Fortepian + głos lub Głos) i <strong>Tempo</strong>, a przez <strong>pigułki etapów</strong> przeskakujesz dowolnie między fazami. U dołu działają przyciski <strong>„−1 / +1 półton”</strong> i <strong>„Powtórz”</strong> oraz <strong>interaktywna klawiatura</strong> do grania dźwięków oparcia.</p>
+      </div>
+    `,
+    cs: `
+      <h3>7 programů a 4 fáze</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 programů na výběr:</strong> Podle času a cíle spusť <strong>Arpeggia a vyrovnání rejstříků</strong>, <strong>Stupnice (dur a moll)</strong>, <strong>Dech a opora</strong> (uvolnění 4–7–8, Farinelliho dechové schody 4–10 s, dlouhý výdech se sykotem až 20 s a staccatový proud s oporou), <strong>Sirény a plynulost rejstříků</strong> (plynulé klouzání s živou křivkou), <strong>Krátké rozezpívání (asi 3 min)</strong>, <strong>Kompletní rozezpívání za 5 minut</strong> nebo <strong>Sborový dech a intonace</strong>.</li>
+        <li><strong>Fáze 1 – Dech a tělo:</strong> Animovaná dechová koule s živým odpočtem sekund tě bezpečně provede břišním dýcháním, cvičením 4–7–8, Farinelliho stupňováním, dlouhým sykotem <code>ssss</code> i bráničními impulsy (<code>P – T – K</code>).</li>
+        <li><strong>Fáze 2 – Rezonance a sirény:</strong> Jemné brumendo / retní trylek (<code>Mmm / Brrr</code>), plynulé sirény (kvinta, oktáva, horská dráha) pro pružné přechody mezi rejstříky (passaggio) a povzdechy dolů (<code>5–4–3–2–1</code>) měkce otevřou rezonanční prostor.</li>
+        <li><strong>Fáze 3 a 4 – Stupnice, arpeggia a sborový zvuk:</strong> Celé oktávové stupnice v <strong>dur a v přirozené, harmonické i melodické moll</strong> a arpeggia přes kvintakord a oktávu se posouvají po půltónech podle hlasu: <strong>střed sboru, soprán, alt, tenor nebo bas</strong>. Následuje putování vokálů (<code>U → O → A → E → I</code>) a závěrečný akord SATB, vrstvený po hlasech.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Živé ovládání a klaviatura</h4>
+        <p>Štítky nahoře kdykoli přepneš <strong>hlasový rozsah (SATB)</strong>, <strong>zvuk</strong> (klavír, klavír + hlas nebo hlas) a <strong>tempo</strong>; tlačítky <strong>fází</strong> skočíš cíleně na jednotlivé části. Dole se dá každé cvičení rovnou upravit pomocí <strong>„−1 / +1 půltón“</strong> a <strong>„Znovu“</strong> – nebo si na <strong>živé klaviatuře</strong> zahraješ jednotlivé referenční tóny.</p>
       </div>
     `,
     tr: `

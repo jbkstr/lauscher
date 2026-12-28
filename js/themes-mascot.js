@@ -1068,6 +1068,7 @@ function notifyStorageSaveFailed() {
       da: "Kunne ikke gemme indstillingerne – lagringspladsen er fuld eller blokeret. Tag en sikkerhedskopi af din profil via »Gem profil«.",
       no: "Kunne ikke lagre innstillingene – lagringsplassen er full eller blokkert. Ta sikkerhetskopi av profilen din via «Lagre profil».",
       pl: "Nie udało się zapisać ustawień – pamięć jest pełna lub zablokowana. Zapisz profil przez „Zapisz profil”.",
+      cs: "Nastavení se nepodařilo uložit – úložiště je plné nebo blokované. Zálohuj si profil přes „Zálohovat profil“.",
       tr: "Ayarlar kaydedilemedi – depolama alanı dolu veya engelli. Profilini “Profili yedekle” ile yedekle.",
       uk: "Не вдалося зберегти налаштування – сховище заповнене або заблоковане. Збережи профіль через «Зберегти профіль».",
       ur: "سیٹنگز محفوظ نہیں ہو سکیں – اسٹوریج بھرا ہوا یا بند ہے۔ „پروفائل محفوظ کریں“ سے اپنا پروفائل محفوظ کریں۔",

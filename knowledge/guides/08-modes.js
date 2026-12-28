@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "da": "Vejledning • Skalaer og kirketonearter",
     "no": "Veiledning • Skalaer og modi",
     "pl": "Instrukcja • Skale i tryby",
+    "cs": "Návod • Stupnice a mody",
     "tr": "Rehber • Diziler & Modlar",
     "uk": "Як це працює • Лади й гами",
     "ur": "طریقہ کار • اسکیلز اور موڈز",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "da": "Sådan fungerer træningen for skalaer og kirketonearter",
     "no": "Slik fungerer treningen for skalaer og modi",
     "pl": "Jak działa trening skal i trybów",
+    "cs": "Jak funguje trénink stupnic a modů",
     "tr": "Dizi & mod çalışması nasıl işler?",
     "uk": "Як працює тренування ладів і гам",
     "ur": "اسکیلز اور موڈز کی تربیت کیسے کام کرتی ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     "da": "I stedet for tørre intervaltabeller hører du hver kirketoneart i sin ægte klangfarve – over samme grundtone eller transponeret, valgfrit med indkoblingsbar grundtone-strygerklang.",
     "no": "I stedet for tørre intervalltabeller hører du hver kirketoneart i sin ekte klangfarge – over samme grunntone eller transponert, valgfritt med innkoblingsbar grunntone-strykerflate.",
     "pl": "Zapomnij o mechanicznym wkuwaniu schematów: usłysz każdą skalę modalną po jej żywej barwie — od jednego wspólnego dźwięku bazowego lub w transpozycjach, z opcją stałej smyczkowej plamy podstawy.",
+    "cs": "Místo suchých tabulek intervalů slyšíš každý církevní modus v jeho skutečné barvě – nad stejným základním tónem nebo transponovaně, na přání se zapínatelným smyčcovým podkladem na základním tónu.",
     "tr": "Soyut ezberi unut: her modu tüm müzikal rengiyle — aynı kök ses üzerinde ya da başka tonlara transpoze edilmiş olarak — isteğe bağlı yaylı kök ses demi eşliğinde dinle.",
     "uk": "Забудь сухе зубріння: почуй кожен лад у живій музичній барві — від однієї спільної ноти чи в транспозиціях, з опцією підкласти суцільну струнну педаль основного тону.",
     "ur": "خشک رٹّا بھول جائیں: ہر موڈ کو جیتے جاگتے رنگ میں سنیں — ایک جڑ پر یا بدلتی کلیدوں پر، اختیاری مسلسل اسٹرنگز بنیادی سُر کے پیڈ کے ساتھ۔",
@@ -188,6 +191,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Plama podstawy, Kwinta oparcia i porównywanie</h4>
         <p>Porównuj tryby równolegle od <strong>tej samej podstawy</strong> (np. <strong>C joński</strong> vs <strong>C miksolidyjski</strong>). Przycisk <strong>„Plama podstawy: wł./wył.”</strong> podkłada ciągły smyczkowy burdon pod każde zadanie; kliknięcie <strong>„Kwinty oparcia”</strong> (lub lewej karty) przywołuje neutralną ramę, a po błędzie <strong>Twój wybór</strong> i <strong>Szukane</strong> odtwarzają oba tryby na tym samym dźwięku. Dostępne są też <strong>Pętla</strong>, <strong>Tylko słuchaj</strong> i <strong>Egzamin kategorii</strong>.</p>
+      </div>
+    `,
+    cs: `
+      <h3>Přehled cvičení</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poznávání modu / stupnice:</strong> Po neutrální <strong>opěrné kvintě</strong> (základní tón + kvinta bez tercie) zazní stupnice vzestupně přes celou oktávu: úroveň 1 prověří 4 základní mody (<code>jónský, aiolský, dórský, mixolydický</code>), úroveň 2 všech 7 církevních modů od <code>C</code> a úroveň 3 všech 7 s proměnlivým základním tónem.</li>
+        <li><strong>Charakteristický tón a barva:</strong> Po opěrné kvintě zaměří krátký obrat pozornost na charakteristický tón (<code>♯4</code> lydický, <code>♭7</code> mixolydický, <code>♮6</code> dórský, <code>♭2</code> frygický nebo citlivý tón <code>♯7</code> v <strong>harmonické moll</strong>) – rozděleno na úroveň 1 (durové mody), úroveň 2 (mollové mody) a úroveň 3 (všech 7 + harmonická moll na volných základních tónech).</li>
+        <li><strong>Modální kadence a akordové smyčky:</strong> Dvoutaktové smyčky (např. <code>i – IV</code> dórský, <code>I – ♭VII</code> mixolydický, <code>I – II</code> lydický, <code>i – ♭II</code> frygický) nejdřív jako 4 standardní akordové smyčky od <code>C</code> (úroveň 1) a potom všech 6 modálních smyček transponovaně (úroveň 2). Akordová smyčka jsou tu dva akordy, které se pořád střídají, takže barva modu je dobře slyšet.</li>
+        <li><strong>Hraní stupnic a modů:</strong> Zahraj zobrazenou stupnici krok za krokem nahoru, na svých klávesách nebo na klaviatuře na obrazovce. Po dur a moll přijdou církevní mody, potom harmonická a melodická moll a pentatonika.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Držený základní tón, opěrná kvinta a porovnávání</h4>
+        <p>Mody porovnávej ze začátku od <strong>stejného základního tónu</strong> (např. <strong>C jónská</strong> vs. <strong>C mixolydická</strong>). Tlačítkem <strong>„Držený základní tón: zapnuto/vypnuto“</strong> podložíš každou úlohu souvislým smyčcovým podkladem; klepnutí na <strong>„Kvinta jako opora“</strong> (nebo na levou kartu) zahraje neutrální kvintový rámec a po omylu uslyšíš přes <strong>Tvoje volba</strong> a <strong>Hledá se</strong> oba mody nad stejným základním tónem. K dispozici jsou i <strong>Smyčka</strong>, <strong>Jen poslech</strong> a <strong>zkouška kategorie</strong>.</p>
       </div>
     `,
     tr: `

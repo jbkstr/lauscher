@@ -309,6 +309,38 @@ runTest("Suomi: H/B, einfache Endungen, Tonarten und Intervallkürzel p/s", () =
   }
 });
 
+runTest("Čeština: H/B, Tonarten, Intervallkürzel č/v/m und Zahlformen", () => {
+  const { language } = appState.settings;
+  const { intervalNotation } = appState.profile;
+  try {
+    appState.settings.language = "cs";
+    appState.profile.intervalNotation = "de";
+    assert.equal(sb.getLanguageConfig().defaultNotation, "de");
+    assert.equal(sb.midiToGermanNote(71, false), "H4");
+    assert.equal(sb.midiToGermanNote(70, true), "B4");
+    assert.equal(sb.midiToGermanNote(66, false), "Fis4");
+    assert.equal(sb.midiToGermanNote(63, true), "Es4");
+    assert.equal(sb.getKeyDisplayName("Bb"), "B dur");
+    assert.equal(sb.getKeyDisplayName("B"), "H dur");
+    assert.equal(sb.getKeyDisplayName("F#", "minor"), "fis moll");
+    assert.equal(sb.getKeyDisplayName("A", "minor"), "a moll");
+    assert.equal(sb.getLocalizedIntervalDef("m3").label, "Malá tercie");
+    assert.equal(sb.getLocalizedIntervalDef("M3").label, "Velká tercie");
+    for (const [key, symbol] of [["P1", "č1"], ["m2", "m2"], ["M3", "v3"], ["P5", "č5"], ["A4", "zv4"], ["d5", "zm5"]]) {
+      assert.equal(sb.formatIntervalSymbol(key), symbol);
+    }
+    appState.profile.intervalNotation = "intl";
+    assert.equal(sb.formatIntervalSymbol("M3"), "M3");
+    // Anders als im Polnischen bleibt es auch bei 22 und 104 bei der dritten Form
+    for (const [n, form] of [[1, "a"], [2, "b"], [4, "b"], [5, "c"], [12, "c"], [21, "c"], [22, "c"], [104, "c"], [0, "c"]]) {
+      assert.equal(sb.pickPluralForm(n, ["a", "b", "c"]), form, String(n));
+    }
+  } finally {
+    appState.settings.language = language;
+    appState.profile.intervalNotation = intervalNotation;
+  }
+});
+
 runTest("Notation & Akkorde: MIDI-Namen, deutsches H/B, Hilfslinien & Umkehrungen", () => {
   assert.equal(sb.midiToNote(60), "C4");
   assert.equal(sb.midiToNote(69), "A4");
@@ -1414,7 +1446,7 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
     "./samples/mascot-metal-hd-bundle.js",
-    ...["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"].map(l => `./knowledge/dist/knowledge-${l}.js`),
+    ...["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"].map(l => `./knowledge/dist/knowledge-${l}.js`),
     "./css/fonts/LauscherSans/LauscherSans-Italic.woff2",
     "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2"
   ]) {
@@ -1474,15 +1506,15 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-de.js"></script>'), "lang-de.js muss synchron geladen werden");
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-en.js"></script>'), "lang-en.js muss synchron geladen werden");
   assert.ok(!indexHtml.includes('<script src="i18n/phrases-core.js"></script>'), "Ko-lokalisierte Quellen dürfen nicht mehr direkt in index.html geladen werden");
-  for (const lazyLang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"]) {
+  for (const lazyLang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
     assert.ok(
       indexHtml.includes(`data-lazy-i18n="${lazyLang}" data-lazy-src="i18n/dist/lang-${lazyLang}.js"`),
       `i18n/dist/lang-${lazyLang}.js muss als lazy Platzhalter in index.html stehen`
     );
   }
 
-  // Alle 18 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
-  for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"]) {
+  // Alle 19 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
+  for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
     assert.equal(sb.isI18nLanguageLoaded(lang), true, `Sprache ${lang} muss geladen sein`);
   }
 
@@ -1859,7 +1891,7 @@ runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhäng
 
   assert.equal(sb.getRhythmWheelDefaultLabelMode("de"), "words");
   assert.equal(sb.getRhythmWheelDefaultLabelMode("en"), "words");
-  for (const lang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"]) {
+  for (const lang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
     // In Japan zählt man Rhythmen mit タン, タタ und タカタカ, das steht dort unter „count“
     const expected = lang === "ja" ? "count" : "takadimi";
     assert.equal(sb.getRhythmWheelDefaultLabelMode(lang), expected, `Standard für ${lang} sollte ${expected} sein`);
@@ -2128,7 +2160,7 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
   assert.ok(rhythmHtml.includes("data-play-ensemble=\"ens-rhythm-section\""), "Rhythm Section muss ein Ensemble-Hörbeispiel enthalten");
 
   // Parität aller im Test geladenen Sprachpakete (ohne Laufzeit-Fallback).
-  for (const lang of ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"]) {
+  for (const lang of ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
     const data = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data;
     const rList = data.rhythmInstruments;
     assert.ok(Array.isArray(rList) && rList.length === rhythmDE.length, `rhythmInstruments Länge in ${lang} weicht ab`);
@@ -2173,7 +2205,7 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Sprachpakete", () 
   assert.equal(typeof sb.closeAboutSubPane, "function", "closeAboutSubPane muss definiert sein");
 
   const quotesDE = getLex("LAUSCHEBAER_QUOTES");
-  const langs = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"];
+  const langs = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"];
   for (const lang of langs) {
     const packSrc = fs.readFileSync(path.join(ROOT, "i18n", "dist", `lang-${lang}.js`), "utf8");
     let captured = null;

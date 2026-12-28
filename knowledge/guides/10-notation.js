@@ -13,6 +13,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "da": "Vejledning • Notation & nodelæsning",
     "no": "Veiledning • Notasjon & notelesing",
     "pl": "Instrukcja • Czytanie nut",
+    "cs": "Návod • Notace a čtení not",
     "tr": "Rehber • Notasyon & Nota Okuma",
     "uk": "Як це працює • Нотна грамота",
     "ur": "طریقہ کار • نوٹیشن اور اسٹاف ریڈنگ",
@@ -33,6 +34,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "da": "Sådan fungerer nodelæsning-træningen",
     "no": "Slik fungerer notelesing-treningen",
     "pl": "Jak działa trening czytania nut",
+    "cs": "Jak funguje trénink čtení not",
     "tr": "Nota okuma çalışması nasıl işler?",
     "uk": "Як працює тренування читання з листа",
     "ur": "اسٹاف ریڈنگ کی تربیت کیسے کام کرتی ہے",
@@ -53,6 +55,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     "da": "Læs noder, intervaller og akkorder i forskellige nøgler, byg dem selv og skriv ned det du hører efter gehør.",
     "no": "Les noter, intervaller og akkorder i ulike nøkler, bygg dem selv og skriv ned det du hører etter gehør.",
     "pl": "Czytaj nuty, interwały i akordy w różnych kluczach, zapisuj je samodzielnie i notuj to, co słyszysz.",
+    "cs": "Čti noty, intervaly a akordy v různých klíčích, tvoř je a podle sluchu zapisuj, co slyšíš.",
     "tr": "Farklı anahtarlarda nota, aralık ve akor oku, bunları kendin yaz ve duyduklarını notaya dök.",
     "uk": "Читай ноти, інтервали й акорди в різних ключах, записуй їх самостійно й нотуй те, що чуєш.",
     "ur": "مختلف کلیف میں سُر، وقفے اور کورڈز پڑھیں، انہیں خود لکھیں اور جو سنیں اسے نوٹ کریں۔",
@@ -467,6 +470,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>Audio, Tylko słuchaj i Egzamin</h4>
         <p>Nad klawiaturą przełącznik <strong>Dźwięk nuty: Wł./Wył.</strong> pozwala czytać nuty zupełnie bezgłośnie. Na dole <strong>▶ Posłuchaj nuty</strong> / <strong>▶ Posłuchaj akordu</strong> służy za opcjonalną podpowiedź w treningu — natomiast w <strong>Egzaminie kategorii</strong> zmienia się w <strong>▶ Dźwięk oparcia</strong> (<code>g¹</code> / <code>f</code> / <code>c¹</code>), by nie zdradzać odpowiedzi. Po prawej <strong>Tylko słuchaj</strong> uruchamia automatyczne czytanie w wybranym <strong>Tempie</strong> (<em>Bardzo wolno</em> do <em>Bardzo szybko</em>).</p>
+      </div>
+    `,
+    cs: `
+      <h3>Číst noty</h3>
+      <ul class="article-steps-list">
+        <li><strong>Jednotlivé noty:</strong> V <strong>houslovém</strong>, <strong>basovém</strong>, <strong>altovém</strong> a <strong>tenorovém klíči</strong>, ve <strong>všech klíčích dohromady</strong> (mění se každé 3 noty s malým upozorněním na klíč) i v dvouřádkové <strong>klavírní osnově</strong> (houslový a basový klíč společně) svítí vlevo aktuální cílová nota. Klepneš na ni dole na klaviatuře – po správné odpovědi se řada plynule posune.</li>
+        <li><strong>Čtení akordů:</strong> Kvintakordy a septakordy zapsané nad sebou se objeví přímo v osnově. Místo jednotlivých kláves dole vybíráš z <strong>dlaždic s akordovými značkami</strong> (např. <code>E, Em, E7, Esus4</code>): úroveň 1 v houslovém klíči, úroveň 2 v basovém klíči, úroveň 3 s obraty v obou klíčích a úroveň 4 se všemi druhy a septakordy.</li>
+        <li><strong>Čtení intervalů:</strong> Melodicky stojí noty vedle sebe, harmonicky nad sebou. Počítej i obě krajní noty. Od úrovně 3 rozhoduje i druh intervalu. V náhodném režimu se tónina mění po osmi dvojicích not.</li>
+        <li><strong>Čtení z listu v tóninách:</strong> Čti celé fráze s předznamenáním na začátku osnovy.</li>
+        <li><strong>Zpěv z listu:</strong> Uslyšíš počáteční tón a noty zpíváš vlastním tempem. Mikrofon kontroluje výšky tónů.</li>
+        <li><strong>Omyly a přeskakování:</strong> Nesprávné klávesy nebo dlaždice se označí jako chybné a řada se zastaví, takže máš klid na kontrolu polohy, klíče nebo obratu. Tlačítkem <strong>Přeskočit</strong> uvidíš řešení a posuneš se dál.</li>
+      </ul>
+
+      <h3>Tvořit</h3>
+      <ul class="article-steps-list">
+        <li><strong>Tvoření intervalů:</strong> Klepnutím umísti druhou notu do osnovy, zvol její posuvku a zkontroluj ji.</li>
+        <li><strong>Tvoření akordů:</strong> Doplň chybějící tóny v úzké harmonii nad bas. Když chceš něco změnit, vyber tón dole.</li>
+      </ul>
+
+      <h3>Diktáty</h3>
+      <ul class="article-steps-list">
+        <li><strong>Mezery v melodii:</strong> Poslechni si celou melodii, vyber mezeru a klepnutím zadej výšku do osnovy. Rytmus je daný.</li>
+        <li><strong>Zápis rytmu:</strong> Každý takt zapisuješ volně na rytmickou linku: délky not, pomlky, noty s tečkou, ligatury i trioly.</li>
+        <li><strong>Melodický diktát (volný):</strong> Zvol délku noty a klepnutím zadej výšku do osnovy. Tady zapisuješ rytmus i tóny.</li>
+        <li><strong>Dvojhlasý diktát:</strong> Dva hlasy zní společně. Na začátku zapisuješ jeden z nich, později oba.</li>
+      </ul>
+
+      <h3>Hudební nauka a tabulatura</h3>
+      <ul class="article-steps-list">
+        <li><strong>Určování tóniny:</strong> Odečti tóninu z předznamenání. Stejné předznamenání může znamenat dur i moll.</li>
+        <li><strong>Poznávání stupnic:</strong> Druh stupnice prozradí půltónové kroky.</li>
+        <li><strong>Čtení druhu taktu:</strong> Každá svorka označuje jednu dobu. Poznáš tak třeba dvě půlové doby v taktu 2/2 (alla breve) a čtyři čtvrťové doby v taktu 4/4.</li>
+        <li><strong>Značky a přednesové pokyny:</strong> Dynamika, tempo, artikulace, ozdoby a značky průběhu jako <strong>segno</strong> a <strong>coda</strong>. K vyhledání slouží ve Znalostech <strong>Přednesová označení a značky</strong> se zvukovými ukázkami.</li>
+        <li><strong>Tabulatura:</strong> Čti čísla a akordy pro kytaru a basu, hledej hmaty a zapisuj fráze podle sluchu. Každé cvičení má vlastní návod.</li>
+      </ul>
+
+      <h3>Úrovně obtížnosti a předznamenání</h3>
+      <ul class="article-steps-list">
+        <li><strong>Jednotlivé noty:</strong> Úroveň 1 (5 linek a 4 mezery), úroveň 2 (<code>±2 pomocné linky</code>), úroveň 3 (<code>±3 pomocné linky</code>) a úroveň 4 s posuvkami (<code>♯</code>/<code>♭</code>) nebo s <strong>odrážkami (<code>♮</code>)</strong>, když je nastavená tónina – v českém (<code>H / B / Fis</code>) nebo mezinárodním zápisu (<code>B / B♭ / F♯</code>).</li>
+        <li><strong>Předznamenání (1–6 ♯/♭):</strong> Nahoře na stránce výběru nebo přímo ve cvičení tlačítkem <strong>Tónina</strong> v hlavičce úlohy zvolíš jednotlivé tóniny nebo střídající se skupiny (lehké, střední, všech 12). Předznamenání je na začátku osnovy jako ve skutečných notách.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ovládání zvuku, Jen poslech a zkouška</h4>
+        <p>Nad zadáváním ztlumíš zvuk tlačítkem <strong>Zvuk not: zap./vyp.</strong>, když chceš číst z listu úplně potichu. Dole zahraje <strong>▶ Poslechnout tón</strong> nebo <strong>▶ Poslechnout akord</strong> notu či akord vlevo jako volitelnou nápovědu – ve <strong>zkoušce kategorie</strong> se tlačítko změní na <strong>▶ Opěrný tón</strong> (<code>g¹</code> / <code>f</code> / <code>c¹</code>), aby řešení neprozradilo. Vpravo spustí <strong>Jen poslech</strong> s volitelným <strong>tempem</strong> (<em>Velmi pomalu</em> až <em>Velmi rychle</em>) automatické čtení.</p>
       </div>
     `,
     tr: `

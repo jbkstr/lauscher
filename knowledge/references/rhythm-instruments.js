@@ -265,6 +265,40 @@ registerRenderers("rhythmInstruments", {
     </article>
   `).join("");
 },
+  cs: function renderRhythmInstrumentsHTML_CS(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_CS
+    : RHYTHM_INSTRUMENTS_DATA_CS.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Jak se bicí a perkuse dělí o jeden groove (rozdělení frekvencí):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Každý nástroj má vlastní zvukový prostor, aby groove zůstal zřetelný: <strong>kopák</strong> úplně dole, <strong>malý buben</strong> v úderném středu, <strong>hi-hat a shaker</strong> úplně nahoře ve výškách.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Groove kapely (kopák + malý buben + hi-hat + shaker)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Role:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
   tr: function renderRhythmInstrumentsHTML_TR(filterCat = "all") {
   const ensembleCard = `
     <div class="article-highlight-box" style="margin-bottom:0.2rem;">
