@@ -154,7 +154,7 @@ module.exports = (t) => {
       timers.advance(449);
       assert.equal(stageText(dom), null);
       timers.advance(1);
-      assert.deepEqual(stageText(dom), [headline, "Intervalle (Aufwärts)", "Stufe 5 (Alle Intervalle)"]);
+      assert.deepEqual(stageText(dom), [headline, "Melodische Intervalle (Aufwärts)", "Stufe 5 (Alle Intervalle)"]);
       timers.advance(2749);
       assert.ok(stageText(dom), "bleibt bis zur nächsten Aufgabe");
       timers.advance(301);
@@ -199,9 +199,9 @@ module.exports = (t) => {
     sb.recordPracticeNodeResult(true, "chord-arp-up:2");
     const { notes } = sb.buildDailyRoundSummary(state.dailyRound, { completed: true });
     assert.deepEqual([...notes], [
-      "Sitzt jetzt sicher: Intervalle (Aufwärts) · Stufe 5 (Alle Intervalle)",
-      "Sitzt jetzt sicher: Intervalle (Aufwärts) · Stufe 1 (Einsteiger)",
-      "Aufgefrischt – sitzt weiter sicher: Akkorde (Arpeggio ↗) · Stufe 2 (Sept & Sus)"
+      "Sitzt jetzt sicher: Melodische Intervalle (Aufwärts) · Stufe 5 (Alle Intervalle)",
+      "Sitzt jetzt sicher: Melodische Intervalle (Aufwärts) · Stufe 1 (Einsteiger)",
+      "Aufgefrischt – sitzt weiter sicher: Akkord-Arpeggio (Aufwärts ↗) · Stufe 2 (Sept & Sus)"
     ], "alle Wechsel, auch mehr als zwei");
     // Am Ende wieder verlorene Stufen behauptet der Rückblick nicht
     for (let i = 0; i < 6; i++) sb.recordPracticeNodeResult(false, NODE);
@@ -294,7 +294,7 @@ module.exports = (t) => {
     begin(200);
     sb.resetCentralStage();
     assert.equal(toasts.length, 1);
-    assert.match(toasts[0], /^Sitzt jetzt sicher: Intervalle \(Aufwärts\) · Stufe 5/);
+    assert.match(toasts[0], /^Sitzt jetzt sicher: Melodische Intervalle \(Aufwärts\) · Stufe 5/);
     timers.advance(5000);
     assert.equal(stageText(dom), null, "nichts läuft nach");
     // Kaum eingeblendet, schon verdeckt („Bonus-Theme freigeschaltet“ öffnet 0,95 s nach derselben Antwort): auch Toast
@@ -431,12 +431,12 @@ module.exports = (t) => {
       return lines;
     };
     const [kicker, name, level] = LINE_IDS;
-    assert.deepEqual(show([kicker, name, level]), ["Sitzt jetzt sicher", "Intervalle (Aufwärts)", "Stufe 5 (Alle Intervalle)"]);
+    assert.deepEqual(show([kicker, name, level]), ["Sitzt jetzt sicher", "Melodische Intervalle (Aufwärts)", "Stufe 5 (Alle Intervalle)"]);
     assert.deepEqual(show([kicker, name]), ["Sitzt jetzt sicher", "Stufe 5 (Alle Intervalle)"], "die Übung steht im Kopf der Ansicht");
-    assert.deepEqual(show([name, level]), ["Sitzt jetzt sicher", "Intervalle (Aufwärts) · Stufe 5 (Alle Intervalle)"], "mit Abstandshilfe");
+    assert.deepEqual(show([name, level]), ["Sitzt jetzt sicher", "Melodische Intervalle (Aufwärts) · Stufe 5 (Alle Intervalle)"], "mit Abstandshilfe");
     // Bekommt die Bühne währenddessen mehr Platz, steht der aufgerückte Text nicht doppelt da
     assert.deepEqual(show([kicker, name], NODE, [level]), ["Sitzt jetzt sicher", "Stufe 5 (Alle Intervalle)"]);
-    assert.deepEqual(show([name, level], NODE, [kicker]), ["Sitzt jetzt sicher", "Intervalle (Aufwärts) · Stufe 5 (Alle Intervalle)"]);
+    assert.deepEqual(show([name, level], NODE, [kicker]), ["Sitzt jetzt sicher", "Melodische Intervalle (Aufwärts) · Stufe 5 (Alle Intervalle)"]);
     // Schmalere Bühne: zuerst entfällt die Übung, dann der Name in der Klammer. Nichts wird abgeschnitten
     let lineWidth = 390;
     [name, level].forEach(id => { dom.el(id).getBoundingClientRect = () => ({ width: lineWidth, bottom: 60 }); });
@@ -448,8 +448,8 @@ module.exports = (t) => {
     assert.deepEqual(show([name, level]), ["Sitzt jetzt sicher", "Stufe 5 (Alle Intervalle)"], "zu lang für eine Zeile");
     lineWidth = 200;
     [[kicker, name], [name, level]].forEach(ids => assert.deepEqual(show(ids), ["Sitzt jetzt sicher", "Stufe 5"]));
-    assert.deepEqual(show([kicker, name, level]), ["Sitzt jetzt sicher", "Intervalle (Aufwärts)", "Stufe 5"]);
-    assert.deepEqual(show([kicker, name], "interval-melodic:13"), ["Sitzt jetzt sicher", "Intervalle (Aufwärts)"], "Stufe ohne Kurzform");
+    assert.deepEqual(show([kicker, name, level]), ["Sitzt jetzt sicher", "Melodische Intervalle (Aufwärts)", "Stufe 5"]);
+    assert.deepEqual(show([kicker, name], "interval-melodic:13"), ["Sitzt jetzt sicher", "Melodische Intervalle (Aufwärts)"], "Stufe ohne Kurzform");
     const melody = "melody:full:fixed:single:rhythmic";
     assert.equal(show([kicker, name, level], melody)[2], "Ganze Tonart");
     assert.equal(show([kicker, name, level], "notation-chords:1")[2], "Stufe 1", "kein Schnitt innerhalb der Klammer");

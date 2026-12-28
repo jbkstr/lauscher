@@ -130,6 +130,48 @@ module.exports = (t) => {
     assert.deepEqual(missing, []);
   });
 
+  t.test("Eine Übung heißt überall wie auf ihrer Übungsseite, in jeder Sprache", (ctx) => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const plain = (text) => text.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/^\d+\.\s*/, "").replace(/\s+/g, "");
+    let compared = 0;
+    for (const language of getLex("VALID_LANGUAGES")) {
+      state.settings.language = language;
+      for (const category of new Set(Object.values(registry).map(spec => spec.category))) {
+        sb.openCategoryPage(category, { skipHistoryPush: true });
+        const cards = dom.el("categoryPageContent").innerHTML.split('data-open-cat-section="').slice(1);
+        for (const card of cards) {
+          const mode = card.slice(0, card.indexOf('"'));
+          const title = card.match(/class="category-type-title">([\s\S]*?)class="category-type-/)?.[1];
+          if (!registry[mode] || !title) continue;
+          const name = sb.getLocalizedExamModeName(mode);
+          assert.ok(plain(title).startsWith(plain(name).split("•")[0]), `${language} ${mode}: „${name}“ statt „${plain(title)}“`);
+          compared++;
+        }
+      }
+      for (const [mode, spec] of Object.entries(registry)) {
+        const name = sb.getLocalizedExamModeName(mode);
+        assert.equal(sb.getHomeworkModeDisplayName(mode), name, `${language} ${mode}`);
+        if (spec.kind === "mix") assert.equal(sb.getLocalizedMixModeLabel(mode), name, `${language} ${mode}`);
+      }
+    }
+    assert.ok(compared > 40 * getLex("VALID_LANGUAGES").length, `nur ${compared} Titel verglichen`);
+  });
+
+  t.test("Gespeicherte Übungen mit altem Standardnamen bekommen den heutigen, eigene Titel bleiben", () => {
+    const legacy = getLex("LEGACY_EXERCISE_LABELS");
+    for (const [mode, title] of Object.entries(legacy)) {
+      const label = sb.getDefaultExerciseLabelForCatalog(mode);
+      assert.notEqual(title, label, mode);
+      assert.equal(sb.sanitizeSavedExerciseEntry({ mode, level: 1, title }).title, label, mode);
+      assert.equal(sb.sanitizeExerciseTitle("Mein Abend", mode), "Mein Abend");
+    }
+    const mix = sb.sanitizeMixEntry({ title: "Akkorde (Gleichz.)", steps: [{ mode: "interval-chords", level: 1, title: "Akkorde (Gleichz.)" }] });
+    assert.equal(mix.title, "Akkorde (Gleichzeitig)");
+    assert.equal(mix.steps[0].title, "Akkorde (Gleichzeitig)");
+  });
+
   t.test("Serie: gilt in jeder Übung nur für die eingestellte Stufe, beim Tippen getrennt nach Gehör und Noten", (ctx) => {
     const state = ctx.resetAppState();
     const seen = new Map();

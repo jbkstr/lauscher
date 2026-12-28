@@ -703,6 +703,15 @@ function resetExerciseStreakOnAttempt(ex) {
   renderStageStreakUI();
 }
 
+/**
+ * Übungsmodus fürs Tages-Protokoll. Moll-Kadenzen und Schlussarten laufen als ex.type "cadence" bzw.
+ * "cadence-ending"; welche Übung es war, steht dann in ex.reviewScope.
+ */
+function getPracticeLogMode(ex) {
+  if (Object.hasOwn(EXERCISE_MODE_REGISTRY, ex?.reviewScope || "")) return ex.reviewScope;
+  return ex?.type || state?.settings?.mode || "";
+}
+
 function recordExerciseStreakSuccess(ex) {
   syncExerciseStreakScope();
   if (!ex || ex.streakCounted) {
@@ -732,7 +741,7 @@ function recordExerciseStreakSuccess(ex) {
     const mode = ex.type || state?.settings?.mode || "";
     recordAchievementEvent({
       type: "exercise-solved",
-      mode,
+      mode: getPracticeLogMode(ex),
       firstTry: !ex.hadWrongAttempt,
       firstTryCredit: getExerciseFirstTryCredit(ex),
       streak: state.streakState.count,
@@ -968,7 +977,7 @@ function resetCentralStage() {
       ? getNotationSymbolsLevelLabel(ex?.level || 1)
       : "";
     document.getElementById("stageSubtext").textContent = tr("NOTATIONS-WISSEN", "NOTATION KNOWLEDGE");
-    document.getElementById("stageMainText").textContent = lvlLabel || tr("Symbole & Begriffe", "Symbols & Markings");
+    document.getElementById("stageMainText").textContent = lvlLabel || getExerciseModeLocalizedName(mode);
     document.getElementById("stageFunctionText").textContent = ex?.promptKind === "flow-order"
       ? tr("Folge den Sprung- & Wiederholungszeichen und wähle die Spielreihenfolge.", "Follow the repeats & jump signs and pick the play order.")
       : (ex?.promptKind === "meaning-to-symbol"

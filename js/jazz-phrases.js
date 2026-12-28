@@ -2548,10 +2548,8 @@ registerExerciseMode(JAZZ_PHRASES_MODE_ID, {
     setting: getExerciseModeLevelSettingKey(mode),
     levels: getExerciseModeSpec(mode).levels,
     pool: level => getJazzPhraseTemplatesForLevel(level).map(t => t.id),
-    label: id => {
-      const tpl = JAZZ_PHRASE_TEMPLATES.find(t => t.id === id);
-      return tpl ? `${jazzPhrasesLevelLabel(tpl.level)} · ${tpl.id}` : id;
-    }
+    // Die Motive haben keinen Namen: ohne Bezeichnung lassen Rückblicke die Zeile weg, statt eine ID zu zeigen
+    label: () => ""
   }),
   tutorialGroup: JAZZ_PHRASES_MODE_ID,
   tutorialRecipe: {

@@ -18808,27 +18808,6 @@ registerColocatedPhrases({
     ko: "기호와 나타냄말",
     hu: "Jelek és előadói utasítások"
   },
-  "Symbole & Begriffe": {
-    fr: "Symboles & termes",
-    es: "Símbolos y términos",
-    it: "Simboli e termini",
-    pl: "Symbole i pojęcia",
-    cs: "Značky a pojmy",
-    uk: "Символи й терміни",
-    ur: "علامات اور اصطلاحات",
-    tr: "Semboller ve terimler",
-    ar: "الرموز والمصطلحات",
-    nl: "Symbolen & tekens",
-    sv: "Symboler och begrepp",
-    da: "Symboler og begreber",
-    no: "Symboler og begreper",
-    el: "Σύμβολα και ενδείξεις",
-    fi: "Merkit ja termit",
-    pt: "Símbolos e termos",
-    ja: "記号と用語",
-    ko: "기호와 용어",
-    hu: "Jelek és fogalmak"
-  },
   "Vortragszeichen & Symbole": {
     fr: "Signes & indications",
     es: "Símbolos e indicaciones",
