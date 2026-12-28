@@ -142,7 +142,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     da: `
       <h3>Øvelserne i oversigt</h3>
       <ul class="article-steps-list">
-        <li><strong>Genkend kirketoneart / skala:</strong> Efter den neutrale <strong>ankerkvinten</strong> (grundtone + kvint uden terts) klinger den 8-toners skalaen opad: Niveau 1 prøver de 4 grundmodier (<code>Jonisk, Æolisk, Dorisk, Mixolydisk</code>), niveau 2 alle de 7 kirketonearter i <code>C</code> og niveau 3 alle 7 med vekslende grundtone.</li>
+        <li><strong>Genkend kirketoneart / skala:</strong> Efter den neutrale <strong>ankerkvinten</strong> (grundtone + kvint uden terts) klinger den 8-toners skalaen opad: Niveau 1 prøver de 4 grundformer (<code>Jonisk, Æolisk, Dorisk, Mixolydisk</code>), niveau 2 alle de 7 kirketonearter i <code>C</code> og niveau 3 alle 7 med vekslende grundtone.</li>
         <li><strong>Karaktertone og klangfarve:</strong> Efter ankerkvinten fokuserer en kort vending på karaktertonen (<code>♯4</code> lydisk, <code>♭7</code> mixolydisk, <code>♮6</code> dorisk, <code>♭2</code> frygisk eller ledetonen <code>♯7</code> i <strong>harmonisk mol</strong>) – delt ind i niveau 1 (dur-kirketonearter), niveau 2 (mol-kirketonearter) og niveau 3 (alle 7 + harmonisk mol på frie grundtoner).</li>
         <li><strong>Modale kadencer og akkordpendler:</strong> Totakters pendelakkorder (f.eks. <code>i – IV</code> dorisk, <code>I – ♭VII</code> mixolydisk, <code>I – II</code> lydisk, <code>i – ♭II</code> frygisk) først over 4 standard akkordpendler i <code>C</code> (niveau 1) og derefter som alle 6 modale akkordpendler transponeret (niveau 2). En akkordpendel er to akkorder som veksler om og om igen, så farven til modus bliver hørbar.</li>
         <li><strong>Spil skalaer og kirketonearter:</strong> Spil den viste skala trin for trin opad, på dit keyboard eller på skærmklaviaturet. Efter dur og mol kommer kirketonearterne, derefter harmonisk og melodisk mol og pentatonik.</li>
@@ -150,7 +150,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
 
       <div class="article-highlight-box">
         <h4>Bordun, ankerkvint og sammenligning</h4>
-        <p>Sammenlign kirketonearter i starten parallelt fra <strong>samme grundtone</strong> (f.eks. <strong>C-jonisk</strong> mod <strong>C-mixolydisk</strong>). Med knappen <strong>»Bordun: På/Af«</strong> lægger du en gennemgående strygerklang under hver opgave; et tryk på <strong>»Ankerkvint«</strong> (eller det venstre kort) henter frem den neutrale kvintrammen, og efter en fejl hører du med <strong>Dit valg</strong> og <strong>Facit</strong> begge kirketonearter over den samme grundtone. Også <strong>Løkke</strong>, <strong>Lyt kun</strong> og <strong>kategoriprøven</strong> står klare.</p>
+        <p>Sammenlign kirketonearter i starten parallelt fra <strong>samme grundtone</strong> (f.eks. <strong>C-jonisk</strong> mod <strong>C-mixolydisk</strong>). Med knappen <strong>»Bordun: På/Af«</strong> lægger du en gennemgående strygerklang under hver opgave; et tryk på <strong>»Ankerkvint«</strong> (eller det venstre kort) henter frem den neutrale kvintramme, og efter en fejl hører du med <strong>Dit valg</strong> og <strong>Facit</strong> begge kirketonearter over den samme grundtone. Også <strong>Løkke</strong>, <strong>Lyt kun</strong> og <strong>kategoriprøven</strong> står klare.</p>
       </div>
     `,
     no: `

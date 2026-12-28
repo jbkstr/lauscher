@@ -12,7 +12,7 @@ registerArticle({
     "es": "Las mejores canciones de referencia para los intervalos",
     "it": "Le migliori canzoni di riferimento per gli intervalli",
     "nl": "De beste nummers als ezelsbruggetje voor het herkennen van intervallen",
-    "da": "De bedste sang-huskereglerne for intervaller",
+    "da": "De bedste huskeregler for intervaller",
     "no": "De beste låt-huskereglene for intervaller",
     "pl": "Ściągawka melodii do interwałów",
     "tr": "Aralıklar için en iyi referans şarkılar",
@@ -285,9 +285,9 @@ registerArticle({
     da: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Huskeregler</span>
-        <h2>Genkend intervaller straks på kendte sangåpninger</h2>
+        <h2>Genkend intervaller straks på kendte sangindledninger</h2>
         <p class="article-lead">
-          Den raskeste mentale genvejen for at genkende ethvert tonespring er at forbind det til de to første toner i en uforglemmelig melodi. Her er snydesedlen din for opadgående intervaller:
+          Den raskeste mentale genvejen for at genkende ethvert tonespring er at forbind det til de to første toner i en uforglemmelig melodi. Her er din huskeseddel for opadgående intervaller:
         </p>
 
         <div class="song-cheat-grid">

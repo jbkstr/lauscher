@@ -1539,7 +1539,7 @@ registerColocatedPhrases({
     ar: "المس جميع نغمات الوتر – المس مرة أخرى لإلغاء التحديد.",
     nl: "Tik alle akkoordtonen aan – nog eens tikken maakt de selectie ongedaan.",
     sv: "Tryck på alla ackordtoner – tryck igen för att avmarkera.",
-    da: "Tryk på alle akkordtonerne – tryk igen for at fjerne valget.",
+    da: "Tryk på alle akkordtoner – tryk igen for at fjerne valget.",
     no: "Trykk på alle akkordtonene – trykk igjen for å fjerne valget.",
     el: "Πάτησε όλες τις νότες της συγχορδίας, πάτησε ξανά για αποεπιλογή."
   },
@@ -1599,7 +1599,7 @@ registerColocatedPhrases({
     ar: "المس جميع نغمات الوتر.",
     nl: "Tik alle akkoordtonen aan.",
     sv: "Tryck på alla ackordtoner.",
-    da: "Tryk på alle akkordtonerne.",
+    da: "Tryk på alle akkordtoner.",
     no: "Trykk på alle akkordtonene.",
     el: "Πάτησε όλες τις νότες της συγχορδίας."
   },
@@ -1704,7 +1704,7 @@ registerColocatedPhrases({
     ar: "اعزف السلم أو المقام المعروض خطوة بخطوة صعودًا – على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
     nl: "Speel de getoonde toonladder of kerktoonladder stap voor stap omhoog – op je keyboard, digitale piano of het schermklavier.",
     sv: "Spela den visade skalan eller kyrkotonarten ton för ton uppåt – på ditt keyboard, digitalpiano eller skärmens klaviatur.",
-    da: "Spil den viste skala eller kirketonearten trin for trin opad – på dit keyboard, dit digitalklaver eller skærmklaviaturet.",
+    da: "Spil skalaen eller kirketonearten opad, ét trin ad gangen. Brug dit MIDI-keyboard, dit digitalklaver eller klaviaturet på skærmen.",
     no: "Spill den viste skalaen eller kirketonearten trinn for trinn oppover – på keyboardet ditt, digitalpianoet eller skjermklaviaturet.",
     el: "Παίξε βήμα βήμα προς τα πάνω την κλίμακα ή τον τρόπο που εμφανίζεται, στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης."
   },
@@ -1839,7 +1839,7 @@ registerColocatedPhrases({
     ar: "لا يوفّر Firefox ميزة Web MIDI في هذه النافذة (مثل التصفح الخاص أو تعطيل dom.webmidi.enabled). افتح Lauscher في نافذة Firefox عادية أو في Chrome/Edge.",
     nl: "Firefox biedt Web MIDI niet aan in dit venster (bijv. Privévenster of uitgeschakeld dom.webmidi.enabled). Open Lauscher in een normaal Firefox-venster of in Chrome/Edge.",
     sv: "Firefox erbjuder inte Web MIDI i det här fönstret (t.ex. privat läge eller avstängd dom.webmidi.enabled). Öppna Lauscher i ett vanligt Firefox-fönster eller i Chrome/Edge.",
-    da: "Firefox giver ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindue eller deaktiveret dom.webmidi.enabled). Åbn Lauscher i et almindelig Firefox-vindue eller i Chrome/Edge.",
+    da: "Firefox giver ikke tilgang til Web MIDI i dette vindue (f.eks. privat vindue eller deaktiveret dom.webmidi.enabled). Åbn Lauscher i et almindelig Firefox-vindue eller i Chrome/Edge.",
     no: "Firefox gir ikke tilgang til Web MIDI i dette vinduet (f.eks. privat vindu eller deaktivert dom.webmidi.enabled). Åpne Lauscher i et vanlig Firefox-vindu eller i Chrome/Edge.",
     el: "Ο Firefox δεν δίνει Web MIDI σε αυτό το παράθυρο (π.χ. ιδιωτική περιήγηση ή απενεργοποιημένο dom.webmidi.enabled). Άνοιξε τον Lauscher σε κανονικό παράθυρο του Firefox ή σε Chrome/Edge."
   },
@@ -1854,7 +1854,7 @@ registerColocatedPhrases({
     ar: "الاستماع والتمييز",
     nl: "Luisteren & Herkennen",
     sv: "Lyssna och känna igen",
-    da: "Lytning og genkending",
+    da: "Lytning og genkendelse",
     no: "Lytting og gjenkjenning",
     el: "Ακρόαση και αναγνώριση"
   },

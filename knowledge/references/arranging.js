@@ -505,7 +505,7 @@ registerRenderers("arranging", {
         </div>
         <div class="physics-fact-item">
           <strong>Form &amp; spændingsbue</strong>
-          Forme den følelsesmæssige rejsen, fra intim intro gennem vers og før-omkvæd til højdepunkt, bro og outro.
+          Forme den følelsesmæssige rejse, fra intim intro gennem vers og før-omkvæd til højdepunkt, bro og outro.
         </div>
         <div class="physics-fact-item">
           <strong>Register &amp; akkordlegging (voicing)</strong>
@@ -526,7 +526,7 @@ registerRenderers("arranging", {
       </div>
       <h4>Hvad bruger du arrangering til – og hvorfor gør det så stor forskel?</h4>
       <p>
-        Præcis den samme sangen med de samme fire akkorder kan lyde som en <strong>intim pianoballade</strong>, en <strong>drivende funkgroove</strong>, et <strong>firestemt a cappella-korværk</strong> eller <strong>episk orkestral filmmusik</strong>. Arrangementet afgør genre, følelsesmæssigt tyngde og gennemsigtighed:
+        Præcis den samme sang med de samme fire akkorder kan lyde som en <strong>intim pianoballade</strong>, en <strong>drivende funkgroove</strong>, et <strong>firestemt a cappella-korværk</strong> eller <strong>episk orkestral filmmusik</strong>. Arrangementet afgør genre, følelsesmæssigt tyngde og gennemsigtighed:
       </p>
       <ul class="article-steps-list">
         <li>
@@ -555,7 +555,7 @@ registerRenderers("arranging", {
       </div>
       <h4>De 4 kerneopgaver i næsten ethvert arrangement</h4>
       <p>
-        Enten det er popproduktioner, jazzensembler eller orkesterpartiturer: klare arrangementer fordeler instrumenterne i <strong>fire tydelige funktionele roller</strong>:
+        Enten det er popproduktioner, jazzensembler eller orkesterpartiturer: klare arrangementer fordeler instrumenterne i <strong>fire tydelige funktionelle roller</strong>:
       </p>
       <ul class="k-physics-list">
         <li><strong>1. Hovedmelodi / fokus (forgrund):</strong> Sangstemmen eller soloinstrumentet som bærer hovedmelodien og fortællingen. Alt andet støtter denne linje.</li>
@@ -577,12 +577,12 @@ registerRenderers("arranging", {
       </div>
       <h4>Hvorfor nogle arrangementer lyder glasklare – og andre mudret</h4>
       <p>
-        Den almindeligste fejlen i arrangering er at la piano, guitar og strygere spille fulde akkorder i præcis samme mellemoktav (<code>C3–C4</code>), så de maskerer hinanden og fortrænger vokalen.
+        Den almindeligste fejl i arrangering er at lade klaver, guitar og strygere spille fulde akkorder i præcis samme mellemoktav (<code>C3–C4</code>), så de maskerer hinanden og fortrænger vokalen.
       </p>
       <ul class="k-physics-list">
         <li><strong>Overtoneregelen (vidt i bassen, tæt i diskanten):</strong> Under <code>C3</code> falder tætte toner ind i samme kritiske bånd i øret. Tætte tertser eller sekunder i bassen lyder mudret og urolig (<em>Low-Interval Limit</em>). Forankre dybet med <strong>grundtoner, oktaver og kvinter</strong>, og læg tertser, septimer og farvetoner (<code>9, 11, 13</code>) i mellemtonen og diskanten!</li>
         <li><strong>Tæt beliggenhed vs. åbent / Drop-2-beliggenhed:</strong> Ved at flytte den næst øverste tonen i en tæt firklang én oktav ned (<em>Drop-2</em>) får du umiddelbart en rik, bred, filmisk klang for strygere, blæsere eller kor.</li>
-        <li><strong>Rytmisk udfylding:</strong> Hvis to instrumenter deler register, giv dem kontrasterende rytmer – for eksempel liggende helnoder på strygere kombineret med stramme sekstendedelsslag på akustisk guitar.</li>
+        <li><strong>Rytmisk udfyldning:</strong> Hvis to instrumenter deler register, giv dem kontrasterende rytmer – for eksempel liggende helnoder på strygere kombineret med stramme sekstendedelsslag på akustisk guitar.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
         <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Grumsete: tætte tertser pakket sammen i bassen</button>
@@ -620,7 +620,7 @@ registerRenderers("arranging", {
     <!-- 6. Reharmonisering & 5-punkts sjekkliste -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">6. Reharmonisering &amp; tjekkliste</span>
+        <span class="k-card-tag tag-lilac">6. Reharmonisering &amp; tjekliste</span>
         <span class="k-ratio-chip">Nyt lys på samme toner</span>
       </div>
       <h4>Skift stemningen uden at forandre én eneste tone i melodien</h4>
@@ -632,7 +632,7 @@ registerRenderers("arranging", {
         <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Præcis samme melodi filmisk reharmoniseret</button>
       </div>
       <div class="k-meta-box">
-        <div><strong>5-spørgsmåls tjekkliste for dine egne arrangementer:</strong></div>
+        <div><strong>5-spørgsmåls tjekliste for dine egne arrangementer:</strong></div>
         <div>1. <strong>Hvem står i rampelyset præcis nu?</strong> Kun ét element bør kræve hovedrollen om gangen.</div>
         <div>2. <strong>Hvor er pusterommerne?</strong> Placer fills og modstemmer i pauserne til hovedmelodien.</div>
         <div>3. <strong>Er bassen overskuelig?</strong> Undgå tætte tertser under <code>C3</code> – forankre bassen med grundtoner, kvinter og oktaver.</div>

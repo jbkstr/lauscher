@@ -734,7 +734,7 @@ registerRenderers("notation", {
           </div>
         </div>
       </div>
-      <p><strong>Alle oktaverne på pianoet samlet:</strong></p>
+      <p><strong>Alle oktaver på pianoet samlet:</strong></p>
       <ul class="k-physics-list">
         <li><strong>Oktav 0</strong> (subkontra, <code>C₂ – H₂</code>): kun de tre dybeste klavertangenter, fra <code>A0</code> (27,5 Hz).</li>
         <li><strong>Oktav 1</strong> (kontra, <code>C₁ – H₁</code>): de dybeste bastoner, f.eks. dybe <code>E1</code> på kontrabas og elbas (41 Hz).</li>
@@ -743,7 +743,7 @@ registerRenderers("notation", {
         <li><strong>Oktav 4</strong> (enstreget, <code>c' – h'</code>): enstreget C og kammertonen <code>A4</code> = 440 Hz.</li>
         <li><strong>Oktav 5</strong> (tostreget, <code>c'' – h''</code>): lyse kvindestemmer, tværfløjte og violin.</li>
         <li><strong>Oktav 6</strong> (trestreget, <code>c''' – h'''</code>): piccolo og højeste soprantoner – Nattens dronning synger op til <code>F6</code>.</li>
-        <li><strong>Oktav 7</strong> (firstreget, <code>c'''' – h''''</code>), efterfulgt af kun <code>C8</code>, den lyseste pianotangenten.</li>
+        <li><strong>Oktav 7</strong> (firstreget, <code>c'''' – h''''</code>), efterfulgt af kun <code>C8</code>, den lyseste klavertangent.</li>
       </ul>
       <div class="k-meta-box">
         <div><strong>I denne app:</strong> Etiketterne under noderne følger dit valg for »Tonenavne« i indstillingerne: »Dansk« viser <code>c'</code>, <code>fis''</code>, <code>H</code>; »Internationalt« viser <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
@@ -758,7 +758,7 @@ registerRenderers("notation", {
       </div>
       <h4>Tre vinduer mod det samme klaviatur</h4>
       <p>
-        Den glødende orange linje markerer <strong>ankertonen</strong> til hver nøgle. Fest det ene holdepunktet i hukommelsen, så læser du hurtigt alle andre linjer og mellemrum.
+        Den glødende orange linje markerer <strong>ankertonen</strong> til hver nøgle. Fest det ene holdepunkt i hukommelsen, så læser du hurtigt alle andre linjer og mellemrum.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -785,8 +785,8 @@ registerRenderers("notation", {
       </div>
 
       <div class="k-meta-box">
-        <div><strong>Den samme enstreget C (C4) binder alle tre nøglerne sammen:</strong> I <strong>G-nøgle</strong> hviler C4 på 1. hjælpelinje <em>under</em>; i <strong>altnøgle</strong> sidder den midt på <em>(linje 3)</em>; og i <strong>F-nøgle</strong> svæver den på 1. hjælpelinje <em>over</em>!</div>
-        <div><strong>Specialnøgler (blik fremover):</strong> <strong>Tenornøglen</strong> flytter den samme C-nøglen op til 4. linje for høje cello-, fagot- og trombonepartier, mens oktavnøgler (G-nøgle med et lille 8-tal under eller over) transponerer guitar eller piccolo én oktav uden virvar af hjælpelinjer.</div>
+        <div><strong>Den samme enstreget C (C4) binder alle tre nøgler sammen:</strong> I <strong>G-nøgle</strong> hviler C4 på 1. hjælpelinje <em>under</em>; i <strong>altnøgle</strong> sidder den midt på <em>(linje 3)</em>; og i <strong>F-nøgle</strong> svæver den på 1. hjælpelinje <em>over</em>!</div>
+        <div><strong>Specialnøgler (blik fremover):</strong> <strong>Tenornøglen</strong> flytter den samme C-nøgle op til 4. linje for høje cello-, fagot- og trombonepartier, mens oktavnøgler (G-nøgle med et lille 8-tal under eller over) transponerer guitar eller piccolo én oktav uden virvar af hjælpelinjer.</div>
       </div>
     </article>
 
@@ -797,7 +797,7 @@ registerRenderers("notation", {
       </div>
       <h4>Læse over og under systemet uden at tælle langsomt</h4>
       <p>
-        Når toner stiger over linje 5 eller dykker under linje 1, forlænger korte vandrette streger – kaldt <strong>hjælpelinjer</strong> – nodesystemet kun for disse toner. Denne træneren dekker op til <strong>3 hjælpelinjer i begge retninger</strong> – kerneområdet du møder i ægte orkester-, band- og pianonoter.
+        Når toner stiger over linje 5 eller dykker under linje 1, forlænger korte vandrette streger – kaldt <strong>hjælpelinjer</strong> – nodesystemet kun for disse toner. Denne øvelse dækker op til <strong>3 hjælpelinjer i begge retninger</strong> – kerneområdet du møder i ægte orkester-, band- og pianonoter.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">

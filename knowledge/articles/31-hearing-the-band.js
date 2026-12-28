@@ -296,14 +296,14 @@ registerArticle({
         <h3>Én stemme blandt mange</h3>
         <p>Tænk dig at du sidder sammen med venner rundt et fuldt bord. Alle snakker i munden på hinanden. Så hører du dit navn og kan pludselig følge samtalen i den anden enden af bordet.</p>
         <p>Du kan styre opmærksomheden når du lytter til musik også. Toner med ens klangfarve som holder samme tonehøjde eller bevæger sig i små trin, hører du let som én sammenhængende linje. Når du synger med inde i dig, fortsætter du gerne at følge den.</p>
-        <p>Hvordan finder du bassen? Giv øret noget at kende igen. Lauschebär ber resten af bandet tag en lille pause.</p>
+        <p>Hvordan finder du bassen? Giv øret noget at genkende. Lauschebär ber resten af bandet tag en lille pause.</p>
 
         <div class="article-highlight-box">
           <h3>Først alene, så sammen</h3>
           <p>Vælg et instrument. Efter to takter begynder det igen, og de andre spiller med. Fortsæt at følge dit instrument. Du hører ofte bassen bedre med hovedtelefoner end gennem mobilhøjttaleren.</p>
           <p><strong>Bas</strong> · Nyn med på de fire dybe toner. Hvilken vej hopper den sidste tone?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, så band</span><span class="demo-action">Afspil</span></button>
-          <p><strong>Trommer</strong> · Klap på knæet ved det dybe dunket og i hænderne ved det lysere slag. Klarer du at veksle også når bandet bliver med?</p>
+          <p><strong>Trommer</strong> · Klap på knæet ved det dybe dunk og i hænderne ved det lysere slag. Klarer du at veksle også når bandet bliver med?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trommer, så band</span><span class="demo-action">Afspil</span></button>
           <p><strong>Piano</strong> · Lad fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Piano, så band</span><span class="demo-action">Afspil</span></button>

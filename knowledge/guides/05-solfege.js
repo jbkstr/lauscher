@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     "es": "El solfeo relativo (Do móvil) forja el oído relativo en mayor y en menor: aprendes a reconocer cada grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o números) por su tensión característica dentro de la tonalidad.",
     "it": "Il solfeggio relativo (Do mobile) costruisce l’orecchio relativo in maggiore e in minore: impari a riconoscere ogni grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o numeri) dalla sua tensione caratteristica dentro la tonalità.",
     "nl": "Solfège met verplaatsbare Do traint je relatieve gehoor in majeur en mineur: je leert elke toonladdertrap (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te of trapcijfers) te herkennen aan zijn kenmerkende spanning en oplossingsdrang binnen een toonsoort.",
-    "da": "Solfège træner det relative gehøret i dur og mol: Du lærer at genkende hvert skalatrin (Do–Ti eller Do–Re–Me–Fa–Sol–Le–Te eller trintal) på sin typiske spænding og opløsningstrang indenfor en toneart.",
+    "da": "Solfège træner det relative gehør i dur og mol: Du lærer at genkende hvert skalatrin (Do–Ti eller Do–Re–Me–Fa–Sol–Le–Te eller trintal) på sin typiske spænding og opløsningstrang indenfor en toneart.",
     "no": "Solfège trener det relative gehøret i dur og moll: Du lærer å gjenkjenne hvert skalatrinn (Do–Ti eller Do–Re–Me–Fa–Sol–Le–Te eller trinntall) på sin typiske spenning og oppløsningstrang innenfor en toneart.",
     "pl": "Solfeż relatywny (ruchome Do) wyrabia prawdziwy słuch względny w dur i moll: uczysz się rozpoznawać każdy stopień gamy (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te lub cyfry) po jego charakterystycznym ciążeniu w tonacji.",
     "tr": "Göreceli solfej (Hareketli Do), majör ve minörde göreceli kulağı inşa eder: her dereceyi (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te veya rakamlar) ton içindeki karakteristik geriliminden tanımayı öğrenirsin.",
@@ -221,7 +221,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <h3>Forløbet i hver enkelt opgave</h3>
       <ul class="article-steps-list">
         <li><strong>1. Kontekstkadence:</strong> Til at begynde med klinger en referencekadence i valgt tempo – i dur <code>I – vi – IV – V</code>, i mol <code>i – VI – iv – V</code> – så dit øre stiller sig trygt ind på tonearten.</li>
-        <li><strong>2. Søgt enkelttone:</strong> Efter en tydelig pause hører du præcis ét trin fra det aktive toneområdet.</li>
+        <li><strong>2. Søgt enkelttone:</strong> Efter en tydelig pause hører du præcis ét trin fra det aktive toneområde.</li>
         <li><strong>3. Svar på klaviaturet:</strong> Kun de aktive toner i den aktuelle øvelse har markering (dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, mol: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> eller valgfrit <em>trintal</em>), rammet ind af én kanttangent på hver side; inaktive tangenter er nedtonet.</li>
         <li><strong>4. Tilbagemelding og opløsning:</strong> En fejl tangent markeres stille som fejl, så din indre forestilling om tonen holder sig stabil. Ved den rigtige tangent lyser den op og spiller automatisk opløsningen tilbage til tonika (<code>Do–Fa</code> nedad, <code>Sol–Ti/Te</code> opad).</li>
       </ul>
@@ -231,17 +231,17 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
 
       <h3>Dur, mol og egen toneart (niveauopbygning)</h3>
       <ul class="article-steps-list">
-        <li><strong>Niveau 1 og 2 – Skalahalvdeler (4 toner hver):</strong> Blød start med kun 4 aktive tangenter: først den nedre halvdelen <code>Do–Fa</code>, så den øvre halvdelen <code>Sol–Do</code> i fast grundtoneart (<code>c-dur</code> eller <code>c-mol</code>).</li>
+        <li><strong>Niveau 1 og 2 – Skalahalvdele (4 toner hver):</strong> Blød start med kun 4 aktive tangenter: først den nedre halvdel <code>Do–Fa</code>, så den øvre halvdel <code>Sol–Do</code> i fast grundtoneart (<code>c-dur</code> eller <code>c-mol</code>).</li>
         <li><strong>Niveau 3 og 4 – Hel skala (1 oktav):</strong> Alle 7 trin i <code>c-dur</code> / <code>c-mol</code> (niveau 3) eller i en tilfældig valgt anden toneart for hele øvepasset (niveau 4).</li>
         <li><strong>Niveau 5 og 6 – Flere oktaver:</strong> Måltonen hopper også til dybere eller højere oktaver – fast i <code>c-dur</code> / <code>c-mol</code> (niveau 5) eller i en fast tilfældig toneart (niveau 6).</li>
         <li><strong>Niveau 7 og 8 – Toneartsskifte:</strong> Efter hvert rigtigt svar skifter tonearten igen – først indenfor én oktav (niveau 7), så over flere oktaver (niveau 8).</li>
         <li><strong>Komplet i dur og mol:</strong> Alle niveauer står spejlvendt klare for både dur og naturlig mol.</li>
-        <li><strong>Egen toneart (dur og mol):</strong> Vælg tonekøn (dur/mol), valgfri toneart (alle 12 eller tilfældig), toneområde (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Hel toneart</code>) og oktavleje frit – før start eller når som helst direkte via det klikbare mærket øverst til højre i øvelsen.</li>
+        <li><strong>Egen toneart (dur og mol):</strong> Vælg tonekøn (dur/mol), valgfri toneart (alle 12 eller tilfældig), toneområde (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Hel toneart</code>) og oktavleje frit – før start eller når som helst direkte via det klikbare mærke øverst til højre i øvelsen.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Hjælpemidler, synge med, skrivemåde og prøve</h4>
-        <p>Øverst inviterer <strong>Syng med</strong> (valgfrit med nynnepause) til at synge efter tilbage til Do; lige ved siden af justerer du <strong>Tempo (BPM)</strong>. Over klaviaturet ligger <strong>toneartsknappen</strong> (spiller dur- eller mol-tonikaakkorden), <strong>Tonika (Do)</strong> og <strong>Tone igen</strong> klare. Nedenfor gentager <strong>Løkke-knappen</strong> måltonen hvert 3. sekund, og <strong>Lyt kun</strong> løser automatisk med opløsning. Mellem <strong>stavelser</strong> og <strong>trintal</strong> (<code>1–7</code> eller <code>♭3, ♭6, ♭7</code>) samt <strong>Auto-næste</strong> veksler du i <strong>App-indstillinger</strong> – og <strong>kategoriprøven</strong> tester dur, mol, halvdeler, dur og mol vekselvis samt din egen toneart.</p>
+        <p>Øverst inviterer <strong>Syng med</strong> (valgfrit med nynnepause) til at synge efter tilbage til Do; lige ved siden af justerer du <strong>Tempo (BPM)</strong>. Over klaviaturet ligger <strong>toneartsknappen</strong> (spiller dur- eller mol-tonikaakkorden), <strong>Tonika (Do)</strong> og <strong>Tone igen</strong> klare. Nedenfor gentager <strong>Løkke-knappen</strong> måltonen hvert 3. sekund, og <strong>Lyt kun</strong> løser automatisk med opløsning. Mellem <strong>stavelser</strong> og <strong>trintal</strong> (<code>1–7</code> eller <code>♭3, ♭6, ♭7</code>) samt <strong>Auto-næste</strong> veksler du i <strong>App-indstillinger</strong> – og <strong>kategoriprøven</strong> tester dur, mol, halvdele, dur og mol vekselvis samt din egen toneart.</p>
       </div>
     `,
     no: `

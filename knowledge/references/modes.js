@@ -351,9 +351,9 @@ registerRenderers("modes", {
       </div>
       <h4>Komponere modalt uden at glid tilbage til dur</h4>
       <ul class="k-physics-list">
-        <li><strong>Undgå hovedtoneartens tritonus:</strong> Indenfor tonerne i c-dur danner <code>F</code> og <code>H</code> tritonusen i G7, som straks trækker øret tilbage til C. Skriver du i D-dorisk eller G-mixolydisk? Undgå at hvile på G7 → C, så forbliver den valgte kirketonearten i centrum.</li>
+        <li><strong>Undgå hovedtoneartens tritonus:</strong> Indenfor tonerne i c-dur danner <code>F</code> og <code>H</code> tritonusen i G7, som straks trækker øret tilbage til C. Skriver du i D-dorisk eller G-mixolydisk? Undgå at hvile på G7 → C, så forbliver den valgte kirketoneart i centrum.</li>
         <li><strong>Støt dig på modale to-akkordfølger:</strong> I stedet for lange firerrækker pendler modale grooves rolig mellem tonikaakkorden og naboakkorden som fremhæver <strong>karaktertonen</strong> (f.eks. løfter <code>Cm – F</code> i C-dorisk frem den lyse <code>A</code>-en).</li>
-        <li><strong>Forankre med en borduntone (orgelpunkt):</strong> En liggende åben grundtone + kvint i bassen låser straks det modale hjemmet – så hver melodisk farve over træder krystalklart frem.</li>
+        <li><strong>Forankre med en borduntone (orgelpunkt):</strong> En liggende åben grundtone + kvint i bassen låser straks det modale hjem – så hver melodisk farve over træder krystalklart frem.</li>
       </ul>
     </article>
   `;

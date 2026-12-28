@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "es": "En una tablatura, un acorde forma un dibujo de números. Aquí aprendes a reconocerlo de un vistazo, sin leer cada número por separado.",
     "it": "In una tablatura un accordo forma un disegno di numeri. Qui impari a riconoscerlo a colpo d’occhio, senza leggere ogni numero da solo.",
     "nl": "In een tab staat een akkoord als een cijferpatroon. Hier leer je dit patroon in één oogopslag te herkennen, in plaats van elk cijfer apart te lezen.",
-    "da": "En akkord står i taben som et talbillede. Her lærer du at kende igen dette billedet med ét blik i stedet for at læse hvert tal for sig.",
+    "da": "En akkord står i taben som et talbillede. Her lærer du at genkende dette billede med ét blik i stedet for at læse hvert tal for sig.",
     "no": "En akkord står i taben som et tallbilde. Her lærer du å kjenne igjen dette bildet med ett blikk i stedet for å lese hvert tall for seg.",
     "pl": "W tabulaturze akord tworzy układ liczb. Tutaj nauczysz się rozpoznawać go od razu, bez czytania każdej liczby z osobna.",
     "tr": "Tabda bir akor, sayılardan oluşan bir şekildir. Burada her sayıyı tek tek okumak yerine bu şekli bir bakışta tanımayı öğrenirsin.",
@@ -255,7 +255,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <div class="article-highlight-box">
         <h4>Én akkord, mange greb</h4>
-        <p>Enhver akkord kan tages flere steder. I niveau 1 til 3 ser du altid det samme grebet, i niveau 4 nogle akkorder på to steder. Flere finder du i gribebrættet under »Værktøjer«.</p>
+        <p>Enhver akkord kan tages flere steder. I niveau 1 til 3 ser du altid det samme greb, i niveau 4 nogle akkorder på to steder. Flere finder du i gribebrættet under »Værktøjer«.</p>
       </div>
     `,
     no: `

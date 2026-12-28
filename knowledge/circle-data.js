@@ -9,7 +9,7 @@ registerCircle({
       "minor": "a-mol",
       "enharmonic": "",
       "acc": "Ingen kryds eller b-er (kun hvide tangenter på pianoet)",
-      "trick": "Nullpunktet kl. 12 i kvintcirklen: alle stamtonerne som reference.",
+      "trick": "Nulpunktet kl. 12 i kvintcirklen: alle stamtoner som reference.",
       "vibe": "Åben og neutral: ideel at starte med, for kor og bladlæsning."
     },
     "G": {
@@ -19,7 +19,7 @@ registerCircle({
       "enharmonic": "",
       "acc": "1♯: Fis (ledetone til G)",
       "trick": "Sidste kryds (Fis) + 1 halvtone op = g-dur.",
-      "vibe": "Åben og klangrik på akustisk guitar, strygere og i folk/pop."
+      "vibe": "Åben og klangrig på akustisk guitar, strygere og i folk/pop."
     },
     "D": {
       "sig": "2 kryds (♯)",
@@ -64,7 +64,7 @@ registerCircle({
       "enharmonic": "Enharmonisk bro kl. 6: fis-dur (6♯) klinger præcis ens som ges-dur (6♭: Ges–As–B–Ces–Des–Es–F).",
       "acc": "6♯: Fis, Cis, Gis, Dis, Ais, Eis  (eller 6♭: B, Es, As, Des, Ges, Ces)",
       "trick": "Lige overfor c-dur (tritonuspol!): herfra er b-er ofte lettere at læse.",
-      "vibe": "Rik, glitrende klangfarve, elsket i gospel, R&B og impretionisme."
+      "vibe": "Rik, glitrende klangfarve, elsket i gospel, R&B og impressionisme."
     },
     "Db": {
       "sig": "5 b-er (♭) / 7♯",

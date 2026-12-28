@@ -296,7 +296,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadencer i popmusik</span>
         <h2>Hvorfor holder 4 akkorder til 1 000 verdenshits?</h2>
         <p class="article-lead">
-          Fra The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) og Adele (<em>Someone Lige You</em>) til Green Day og Taylor Swift: Igen og igen møder vi præcis den samme formelen: <strong>I – V – vi – IV</strong>.
+          Fra The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) og Adele (<em>Someone Lige You</em>) til Green Day og Taylor Swift: Igen og igen møder vi præcis den samme formel: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -324,7 +324,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Tricket med startpunktet</h4>
           <p>
-            Mange producenter bruger præcis de samme fire akkorder, men starter kun runden på den 3. akkorden (altså på molparallelen: <strong>vi – IV – I – V</strong>). Straks lyder den samme loopen mere dramatisk og alvorlig (som i <em>Numb</em> af Linkin Park eller <em>Save Tonight</em> af Eagle-Eye Cherry):
+            Mange producenter bruger præcis de samme fire akkorder, men starter kun runden på den 3. akkorden (altså på molparallelen: <strong>vi – IV – I – V</strong>). Straks lyder den samme gentagelse mere dramatisk og alvorlig (som i <em>Numb</em> af Linkin Park eller <em>Save Tonight</em> af Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Sammenlign molvariant (vi – IV – I – V)</button>
         </div>

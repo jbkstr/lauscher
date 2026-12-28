@@ -1070,7 +1070,7 @@ registerArticle({
       <div class="article-body">
         <span class="k-card-tag tag-peach">Praksis</span>
         <h2>Fra akkordark til sang</h2>
-        <p class="article-lead">Du kan akkorderne. Du spiller bas i venstre hånd og treklang i højre, og alligevel lyder det ikke helt som sangen. Grebene dine er ikke problemet. Akkordarket udelader det meste af det du hører på indspillingen.</p>
+        <p class="article-lead">Du kan akkorderne. Du spiller bas i venstre hånd og treklang i højre, og alligevel lyder det ikke helt som sangen. Dine greb er ikke problemet. Akkordarket udelader det meste af det du hører på indspillingen.</p>
         <p>Det som mangler, er hvor bassen er på vej, hvordan tonerne fordeles, rytmen, fyldet og opbygningen. Her kommer de én efter én, lag for lag, hele tiden over de samme fire akkorder.</p>
         <div class="article-highlight-box comping-example">
           <h4>Begge gange står det C, G, Am, F på arket</h4>
@@ -1088,7 +1088,7 @@ registerArticle({
           <li><strong>Lilletromme eller klap</strong> bliver accenter i højre hånd, almindeligvis på 2 og 4.</li>
           <li><strong>Hi-hat eller guitar</strong> bliver bløde toner imellem, ofte spillet med tommelen.</li>
           <li><strong>Strygere og pads</strong> bliver liggende toner og pedal.</li>
-          <li><strong>Riffet alle kender igen</strong> ligger øverst i højre hånd.</li>
+          <li><strong>Riffet alle genkender</strong> ligger øverst i højre hånd.</li>
           <li><strong>Vokalen</strong> er ikke din at spille. Du giver den plads.</li>
         </ul>
         <p>Lyt til omkvædet tre gange: én gang kun for bassen, én gang kun for trommerne, og én gang for det du ville nynnet med på. Vælg derfra <strong>én baslinje, én rytme og ét genkendelig kendetegn</strong>. Du behøver sjældent mere.</p>
@@ -1111,7 +1111,7 @@ registerArticle({
         <h3>3. Højre hånd: klang, ikke kun treklange</h3>
         <p>I popsange hører du rene treklange sjældnere end arket giver indtryk af. Tre ting gør forskellen:</p>
         <ul class="article-steps-list">
-          <li><strong>Én tone bliver liggende.</strong> Her passer G til alle fire akkorderne. Den gør Am til Am7, og uden tertsen A lyder F åbent og vidt (Fsus2).</li>
+          <li><strong>Én tone bliver liggende.</strong> Her passer G til alle fire akkorder. Den gør Am til Am7, og uden tertsen A lyder F åbent og vidt (Fsus2).</li>
           <li><strong>Doblede toner udelades.</strong> Hvis H allerede ligger i bassen, behøver du den ikke én gang til i højre hånd.</li>
           <li><strong>Toptonen betyder mest.</strong> Folk hører den som en lille melodi, her C, D, C, C. Hvis den kolliderer med vokalen, find et andet beliggenhed.</li>
         </ul>
@@ -1125,10 +1125,10 @@ registerArticle({
           </div>
         </div>
         <h3>4. Begge hænder spiller én groove</h3>
-        <p>Dette er ofte den vanskeligste delen. Mange øver højre og venstre hver for sig og sætter dem sammen bagefter. Men groovet opstår først <strong>mellem</strong> hænderne. Del derfor højre hånd: toptonerne falder på slagene, og tommelen spiller blødt imellem. Sammen med bassen giver det jævne ottendedele, som en hi-hat.</p>
+        <p>Dette er ofte den vanskeligste delen. Mange øver højre og venstre hver for sig og sætter dem sammen bagefter. Met groovet opstår først <strong>mellem</strong> hænderne. Del derfor højre hånd: toptonerne falder på slagene, og tommelen spiller blødt imellem. Sammen med bassen giver det jævne ottendedele, som en hi-hat.</p>
         <p>Klap det på et bord først og si: »begge, tommel, top, begge, begge, tommel, top, tommel.« Gå først til tangenterne når det glider af sig selv.</p>
         <div class="article-highlight-box comping-example">
-          <h4>Holdt eller i grooven?</h4>
+          <h4>Holdt eller i groovet?</h4>
           <p>De samme toner, kun fordelt anderledes udover takten.</p>
           <div data-comping-figure="groove"></div>
           <div class="k-btn-row">
@@ -1137,7 +1137,7 @@ registerArticle({
           </div>
         </div>
         <h3>5. Akkorden kommer tidligere end du tror</h3>
-        <p>I mange popsange skifter ikke akkorden på slag 1, men allerede på »og« efter 4. Bassen lander stadig på 1. Denne lille forskydningen driver musikken fremover, og uden den kan en sang virke stiv. I figuren viser en stiplet ramme en tone som stadig klinger fra takten før.</p>
+        <p>I mange popsange skifter ikke akkorden på slag 1, men allerede på »og« efter 4. Bassen lander stadig på 1. Denne lille forskydning driver musikken fremover, og uden den kan en sang virke stiv. I figuren viser en stiplet ramme en tone som stadig klinger fra takten før.</p>
         <div class="article-highlight-box comping-example">
           <h4>På slag 1 eller tidlig?</h4>
           <p>Lyt til øjeblikket mellem to takter. Øv det tidlige skift kun ét sted i starten, for eksempel før F.</p>
@@ -1148,7 +1148,7 @@ registerArticle({
           </div>
         </div>
         <h3>6. Spil ind i pauserne</h3>
-        <p>Når ingen synger, kan pianoet svare. Tre til fem toner er nok, og den sidste leder ind i næste akkord. I c-dur passer <strong>C, D, E, G og A</strong> over alle fire akkorderne. Hvis sangen har et kendt riff, brug det i stedet for et eget fill. Det fortæller folk hvilken sang det er hurtigere end nogle pen akkord.</p>
+        <p>Når ingen synger, kan pianoet svare. Tre til fem toner er nok, og den sidste leder ind i næste akkord. I c-dur passer <strong>C, D, E, G og A</strong> over alle fire akkorder. Hvis sangen har et kendt riff, brug det i stedet for et eget fill. Det fortæller folk hvilken sang det er hurtigere end nogle pen akkord.</p>
         <div class="article-highlight-box comping-example">
           <h4>Den fjerde takt svarer</h4>
           <p>Figuren viser takten med filen.</p>
@@ -1219,7 +1219,7 @@ registerArticle({
         </ol>
         <h3>Når du står fast</h3>
         <ul class="article-steps-list">
-          <li><strong>Det bliver for meget på én gang:</strong> tag bort lag i denne rækkefølgen: fills, tidlige skifter, tommel. Bassen bliver stående.</li>
+          <li><strong>Det bliver for meget på én gang:</strong> tag bort lag i denne rækkefølge: fills, tidlige skifter, tommel. Bassen bliver stående.</li>
           <li><strong>Groovet snubler i skiftet:</strong> øv kun overgangen – sidste slag i én takt og første slag i den næste.</li>
           <li><strong>Det lyder stift:</strong> tjek balancen i lydstyrke. Bassen og toptonerne bærer klangen, mens tommelen knapt skal høres.</li>
           <li><strong>Det lyder mudret:</strong> løft pedalen på hver nye bastone og tryk den ned lige efterpå. Og lavt i venstre hånd spiller du enkeltoner, kvinter eller oktaver i stedet for tætte treklange.</li>

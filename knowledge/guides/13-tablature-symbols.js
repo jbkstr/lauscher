@@ -44,7 +44,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "es": "Los números dicen dónde pisar. Los signos dicen cómo se toca la nota. Aquí aprendes las dos formas: impresa y tal como aparece en las tablaturas de internet.",
     "it": "I numeri dicono dove premere. I segni dicono come si suona la nota. Qui impari entrambe le forme: stampata e come appare nelle tablature in internet.",
     "nl": "Cijfers vertellen waar je je vingers zet. Tekens vertellen hoe de noot wordt gespeeld. Hier leer je beide vormen: gedrukt en zoals ze in tabs van internet staan.",
-    "da": "Tal fortæller hvor du tager greb. Tegn fortæller hvordan tonen spilles. Her lærer du begge formene: trykte noder og sådan de ser ud i internet-tabs.",
+    "da": "Tal fortæller hvor du tager greb. Tegn fortæller hvordan tonen spilles. Her lærer du begge former: trykte noder og sådan de ser ud i internet-tabs.",
     "no": "Tall forteller hvor du tar grep. Tegn forteller hvordan tonen spilles. Her lærer du begge formene: trykte noter og slik de ser ut i internett-tabs.",
     "pl": "Liczby mówią, gdzie przycisnąć strunę. Znaki mówią, jak zagrać dźwięk. Tutaj poznasz obie formy: drukowaną i taką, jaką widać w tabulaturach internetowych.",
     "tr": "Sayılar nereye basacağını söyler. İşaretler sesin nasıl çalınacağını söyler. Burada iki biçimi de öğrenirsin: basılı olanı ve internet tablarındaki yazımı.",

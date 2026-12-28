@@ -607,7 +607,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>Lydisk = dur med ♯4</h5>
-            <p>Den forstørrede kvarten løfter dur fra bakken: svævende, undrende, filmisk. Typisk for John Williams’ filmmusik, kendingsmelodien til <em>The Simpsons</em> og Joe Satriani.</p>
+            <p>Den forstørrede kvart løfter dur fra bakken: svævende, undrende, filmisk. Typisk for John Williams’ filmmusik, kendingsmelodien til <em>The Simpsons</em> og Joe Satriani.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="lydian">▶ Karaktervending</button>
               <button class="btn-tool" data-play-mode-vamp="lydian">▶ Pendel I – II</button>
@@ -631,7 +631,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Frygisk = mol med ♭2</h5>
-            <p>Den lave sekunden lige over grundtonen høres mørk, spansk og truende ud – flamenco og metalriff elsker den.</p>
+            <p>Den lave sekund lige over grundtonen høres mørk, spansk og truende ud – flamenco og metalriff elsker den.</p>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karaktervending</button>
               <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – ♭II</button>

@@ -254,7 +254,7 @@ registerArticle({
         <span class="k-card-tag tag-sage">Harmonisk tyngdekraft</span>
         <h2>Hvorfor trækker musik os mod sig som en magnet?</h2>
         <p class="article-lead">
-          Når vi lytter til tonal musik, opfatter vi ikke toner isoleret, men kender kræfter mellem dem – næsten som tyngdekraft eller magnetisme. To fænomener står for det meste af denne kraften.
+          Når vi lytter til tonal musik, opfatter vi ikke toner isoleret, men kender kræfter mellem dem – næsten som tyngdekraft eller magnetisme. To fænomener står for det meste af denne kraft.
         </p>
 
         <h3>1. Ledetonen (7 → 1)</h3>

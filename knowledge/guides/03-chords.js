@@ -460,11 +460,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Akkord-arpeggio (nedad ↘)</h5>
-          <p>Akkorden ruller nedad fra top til bund. Ideelt for at kende igen akkordstrukturer også mod almindelig læseretning – efter løsningen klinger hele akkorden samtidig.</p>
+          <p>Akkorden ruller nedad fra top til bund. Ideelt for at genkende akkordstrukturer også mod almindelig læseretning – efter løsningen klinger hele akkorden samtidig.</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Akkorder (samklang)</h5>
-          <p>Tre til fem toner klinger samtidig som én farve. Du lytter efter helhedspræget – efter rigtigt svar folder et arpeggio ud alle enkelttonerne tydelig (f.eks. <code>C4 · E4 · G4 · H4</code>).</p>
+          <p>Tre til fem toner klinger samtidig som én farve. Du lytter efter helhedspræget – efter rigtigt svar folder et arpeggio ud alle enkelttoner tydelig (f.eks. <code>C4 · E4 · G4 · H4</code>).</p>
         </div>
         <div class="k-compare-box is-sage">
           <h5>Akkordomvendinger</h5>
@@ -472,7 +472,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-peach">
           <h5>Akkordtype + stilling</h5>
-          <p>Bestem begge dele samtidig: Tryk på akkordtypen og stillingen i valgfri rækkefølge – svaret vurderes så snart begge er valgt. Umulige kombinationer som treklang + 3. omvending er spærret; efter en fejl forbliver den rigtige delen valgt.</p>
+          <p>Bestem begge dele samtidig: Tryk på akkordtypen og stillingen i valgfri rækkefølge – svaret vurderes så snart begge er valgt. Umulige kombinationer som treklang + 3. omvending er spærret; efter en fejl forbliver den rigtige del valgt.</p>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Jazz-voicings</h5>
@@ -497,11 +497,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <h3>Sværhedsgrader: Akkordomvendinger</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Durtreklang (3):</strong> Grundstilling (<code>Bas: 1</code>), sekstakkord / 1. omvending (<code>Bas: 3</code>) og kvartsekstakkord / 2. omvending (<code>Bas: 5</code>).</li>
-        <li><strong>Niveau 2 – Dur og mol (3):</strong> Alle tre stillingerne med både lyse dur- og bløde moltreklange.</li>
+        <li><strong>Niveau 2 – Dur og mol (3):</strong> Alle tre stillinger med både lyse dur- og bløde moltreklange.</li>
         <li><strong>Niveau 3 – Septimakkorder (4):</strong> Firstemmige septimakkorder (<code>7</code>, <code>maj7</code>, <code>m7</code>) inklusive 3. omvending med septimen i bassen (<code>Bas: 7</code>).</li>
         <li><strong>Niveau 4 – Dur, mol og formindsket (3):</strong> Nu også den formindskede treklang. Forstørret er udelad med hensigt: omvendingerne dens klinger som andre forstørrede treklange i grundstilling.</li>
         <li><strong>Niveau 5 – Firstemmig, tæt beliggenhed:</strong> Bas plus tre overstemmer indenfor én oktav; bastonen dobles.</li>
-        <li><strong>Niveau 6 – Firstemmig, spredt beliggenhed:</strong> Overstemmene er spredt over mere end én oktav – som i korsats.</li>
+        <li><strong>Niveau 6 – Firstemmig, spredt beliggenhed:</strong> Overstemmerne er spredt over mere end én oktav – som i korsats.</li>
       </ul>
 
       <h3>Sværhedsgrader: Akkordtype + stilling</h3>
@@ -509,7 +509,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         <li><strong>Niveau 1 – Treklange:</strong> Dur, mol og formindsket i grundstilling, 1. eller 2. omvending.</li>
         <li><strong>Niveau 2 – Treklange firstemmig:</strong> De samme akkorder i tæt og spredt beliggenhed.</li>
         <li><strong>Niveau 3 – Septimakkorder:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> og <code>ø7</code> inklusive 3. omvending.</li>
-        <li><strong>Niveau 4 – Tre- og firklange:</strong> Alle syv akkordtyperne blandet, i tæt og spredt beliggenhed.</li>
+        <li><strong>Niveau 4 – Tre- og firklange:</strong> Alle syv akkordtyper blandet, i tæt og spredt beliggenhed.</li>
       </ul>
 
       <div class="article-highlight-box">

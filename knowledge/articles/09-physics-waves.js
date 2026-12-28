@@ -834,7 +834,7 @@ registerArticle({
 
         <h3>2. Hvad sker biologisk i det indre øret?</h3>
         <ul class="article-steps-list">
-          <li><strong>Kritisk båndbredde (sneglehuset):</strong> Langs basilarmembranen i det indre øret ligger sansecellerne for forskellige frekvenser side om side. Ligger to toner for tæt sammen (under ca. 15–20 % frekvensafstand), bliver præcis de samme hårcellerne overbelastet samtidig – vi oplever en ru dirren (»ruhed«).</li>
+          <li><strong>Kritisk båndbredde (sneglehuset):</strong> Langs basilarmembranen i det indre øret ligger sansecellerne for forskellige frekvenser side om side. Ligger to toner for tæt sammen (under ca. 15–20 % frekvensafstand), bliver præcis de samme hårceller overbelastet samtidig – vi oplever en ru dirren (»ruhed«).</li>
           <li><strong>Baseffekten (Lower Interval Limit):</strong> I den dybe bas kommer hertz-afstanderne ekstremt tæt! Mellem <code>C2</code> (65 Hz) og <code>E2</code> (82 Hz) er det kun 17 Hz – den ellers »venlige« store tertsen havner der i det samme kritiske båndet og begynder at grøde sig til. I mellemlejet (<code>C4 + E4</code>, over 67 Hz afstand) klinger det samme interval strålende klart.</li>
           <li><strong>Skurrende overtoner (Helmholtz-effekten):</strong> Hver naturlig tone har svage overtoner med sig. Ved <code>C4 + H4</code> (stor septim) er 1. overtone af C4 nemlig <code>C5</code> – og den gnider kun én eneste halvtone over <code>H4</code>!</li>
         </ul>

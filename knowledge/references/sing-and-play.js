@@ -383,7 +383,7 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>Hvorfor det føles så svært at synge og spille samtidig i starten</h4>
       <p>
-        I det øjeblikket du spiller og synger samtidig, deler to helt forskellige systemer præcis den samme puls: <strong>hænderne</strong> dine (muskelhukommelse, akkordgrep, anslag) og <strong>stemmen</strong> din (pust, tonehøjde, tekst). Arbejdsminnet kan simpelthen ikke styre to <em>helt nye</em> mønstre samtidig.
+        I det øjeblik du spiller og synger samtidig, deler to helt forskellige systemer præcis den samme puls: <strong>hænderne</strong> dine (muskelhukommelse, akkordgreb, anslag) og <strong>stemmen</strong> din (pust, tonehøjde, tekst). Arbejdshukommelsen kan simpelthen ikke styre to <em>helt nye</em> mønstre samtidig.
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -425,7 +425,7 @@ registerRenderers("singAndPlay", {
           <strong>3. Marker fysiske ankerpunkter:</strong> Find nøjagtige mødepunkter: <em>»Bastommelfingeren rammer på ordet ‘nat’«</em> eller <em>»‘fri’ falder præcis på opslaget mellem 2 og 3.«</em> Hjernen koordinerer uanstrengt rundt konkrete anker!
         </li>
         <li>
-          <strong>4. Ribb ned akkorderne &amp; loop 1–2 takter:</strong> Begynd bogstaveligt talt med <strong>ét akkordslag på slag 1</strong> og syng frit over. Når det sidder støt, tilføj slag 3 og hent så tilbage hele slag- eller klimpremønsteret – altid i stramme looper på 1–2 takter!
+          <strong>4. Gør akkompagnementet enklere, og gentag en eller to takter.</strong> Spil kun <strong>én akkord på første slag</strong>, mens du synger. Spil også på tredje slag, når det går sikkert. Prøv til sidst med hele rytmen. Bliv ved de samme takter, til du kan synge og spille på én gang.
         </li>
         <li>
           <strong>5. Langsomt film (60 %) &amp; »spøgelsessang«:</strong> Halver næsten tempoet. Ved drejningerne indsatser former du melodien lydløst med munden én runde mens du spiller, nynner den lavt i næste runde og synger derefter ud for fuldt.

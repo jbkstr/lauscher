@@ -258,7 +258,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
       <ul class="article-steps-list">
         <li><strong>1. Kadence, optælling og ægte nodesystem:</strong> En referencekadence (<code>I – vi – IV – V</code>) stiller øret ind på tonearten. Efter 1 takt optælling klinger en kort frase, synlig som nodebillede i det 5-linjers nodesystemet.</li>
         <li><strong>2. Valgbare melodistiler:</strong> På valgskærmen vælger du mellem <strong>Rytmisk melodi</strong> (nodeværdierne står allerede i systemet, fokus på tonehøjde), <strong>Kombidiktat</strong> (løs både tonehøjde på klaviaturet <em>og</em> nodeværdi <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> nedenfor i valgfri rækkefølge) og <strong>Jævn (basis)</strong> (rolige halvnoder til at begynde med).</li>
-        <li><strong>3. Løs trin for trin i nodebilledet:</strong> Så snart en tone er løst, dukker <strong>solfège-stavelsen</strong> (eller trintalet <code>1–7</code>) op lige under noden, og fokus flytter sig videre til næste spørgsmålstegn.</li>
+        <li><strong>3. Løs trin for trin i nodebilledet:</strong> Så snart en tone er løst, dukker <strong>solfège-stavelsen</strong> (eller trinnummeret <code>1–7</code>) op lige under noden, og fokus flytter sig videre til næste spørgsmålstegn.</li>
         <li><strong>4. Gentag og tryk på enkelttoner:</strong> Med <strong>▶ Afspil</strong> hører du hele frasen igen uden at miste fremgang. <strong>Tone igen</strong> (eller at trykke på en allerede løst/aktiv node i systemet) spiller kun denne tone med en kort forhåndspuls.</li>
       </ul>
 
@@ -280,8 +280,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
       <h3>Flerstemmig, jazz og sang</h3>
       <ul class="article-steps-list">
         <li><strong>Genkend stemmer:</strong> Flere stemmer klinger sammen. Vælg nodebilledet for den angivne stemme.</li>
-        <li><strong>To lyttespørgsmål:</strong> Hør en frase og svar på begge spørgsmåler før du tjekker.</li>
-        <li><strong>Jazzfraser:</strong> Korte jazzmotiver, fra genkending og udfylding til swingdiktat.</li>
+        <li><strong>To lyttespørgsmål:</strong> Lyt til en frase, og besvar begge spørgsmål, før du tjekker dine svar.</li>
+        <li><strong>Jazzfraser:</strong> Korte jazzmotiver, fra genkendelse og udfyldning til swingdiktat.</li>
         <li><strong>Synge efter én stemme:</strong> Hør flere stemmer og syng den søgte alene bagefter. Kun tonefølgen tæller.</li>
         <li><strong>Syng melodier:</strong> Lauscher spiller en kort melodi, og du synger den efter. Via mikrofonen får du tilbagemelding på hver tone.</li>
       </ul>

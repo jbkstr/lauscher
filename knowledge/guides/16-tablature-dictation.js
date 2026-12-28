@@ -269,7 +269,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <h3>Sådan går en runde</h3>
       <ul class="article-steps-list">
         <li><strong>1. Lytte:</strong> Frasen klinger med det samme. Med <strong>Hør på frasen</strong> hører du den så ofte du vil. En markering følger med i taben og viser hvilken tone som klinger nu.</li>
-        <li><strong>2. Skrive:</strong> Tryk på streng og bånd på gribebrættet. Tonen klinger, tallet står på det markerede stedet i taben, og næste plads står for tur.</li>
+        <li><strong>2. Skrive:</strong> Tryk på streng og bånd på gribebrættet. Tonen klinger, tallet står på det markerede sted i taben, og næste plads står for tur.</li>
         <li><strong>3. Sammenligne:</strong> <strong>Min tab</strong> spiller det du har skrevet så langt. Tryk på en plads i taben for at høre den og skift den. Slettetasten tager bort en tone igen.</li>
         <li><strong>4. Tjekke:</strong> Point gis først med <strong>Tjek</strong>. Det som stemmer, får en hake og bliver stående. For den første gale tone får du vide om den er for høj eller for dyb.</li>
       </ul>
@@ -286,7 +286,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <h3>Når en tone godkendes</h3>
       <ul class="article-steps-list">
         <li><strong>Klangen afgør:</strong> Mange toner ligger på flere strenge. Hvert sted som klinger præcis lige højt, er rigtigt.</li>
-        <li><strong>Udsnittet hjælper:</strong> Alle toner i frasen ligger i de fem båndene du ser.</li>
+        <li><strong>Udsnittet hjælper:</strong> Alle toner i frasen ligger i de fem bånd du ser.</li>
         <li><strong>Første forsøg tæller:</strong> Bagefter kan du tage dig tid til at forbedre det.</li>
       </ul>
 
@@ -297,7 +297,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
 
       <div class="article-highlight-box">
         <h4>Med tastaturet</h4>
-        <p>Piltasterne flytter dig over gribebrættet, Enter eller mellemrumstasten skriver tonen, Delete sletter den. Når hurtigtaster er slået på, skriver et ciffer direkte ind båndet på den aktuelle streng.</p>
+        <p>Piletasterne flytter dig over gribebrættet, Enter eller mellemrumstasten skriver tonen, Delete sletter den. Når hurtigtaster er slået på, skriver et ciffer direkte ind båndet på den aktuelle streng.</p>
       </div>
     `,
     no: `

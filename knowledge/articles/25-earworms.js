@@ -582,7 +582,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Kort, sangbar kontur:</strong> typiske ørehængere bevæger sig mest i små, lette trin (sekunder og tertser). Øret følger linjen lige uanstrengt som en talt sætning.</li>
           <li><strong>Én tydelig krog:</strong> bliver det for glat, mister vi interessen; bliver det for hoppende, er det svært at huske. En melodi sætter sig bedst når en rolig trinvis linje har <em>ét</em> tydelig spring eller en lille rytmisk forskydning.</li>
-          <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med en gang – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
+          <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med det samme – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
         </ul>
 
         <div class="article-highlight-box">
@@ -596,7 +596,7 @@ registerArticle({
 
         <h3>2. Forventning: dragsuget i en åben løkke</h3>
         <p>
-          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsningen tilbage til grundtonen (<strong>tonika</strong>).
+          Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsning tilbage til grundtonen (<strong>tonika</strong>).
         </p>
         <ul class="article-steps-list">
           <li><strong>Det ufuldstændige bliver hængende igen:</strong> stanser en kendt frase på et spændt trin – som dominant eller ledetone –, savner øret hvilepunktet. I slægt med <strong>Zeigarnik-effekten</strong> for ufærdige opgaver holder hjernen åbn musikalske tanker mere vågne end de som er overskuelig afsluttet.</li>

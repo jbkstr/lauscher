@@ -210,8 +210,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <h3>De fire niveauer</h3>
       <ul class="article-steps-list">
-        <li data-tab-instrument="guitar"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse e-strengen, nederst den dybe E-strengen. Streng 1 er den lyseste.</li>
-        <li data-tab-instrument="bass"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse G-strengen, nederst den dybe E-strengen. Streng 1 er den lyseste.</li>
+        <li data-tab-instrument="guitar"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse e-streng, nederst den dybe E-streng. Streng 1 er den lyseste.</li>
+        <li data-tab-instrument="bass"><strong>Niveau 1, linje og streng:</strong> Øverst ligger den lyse G-streng, nederst den dybe E-streng. Streng 1 er den lyseste.</li>
         <li><strong>Niveau 2, toner op til 3. bånd:</strong> Tæl opad fra den løse streng, hvert bånd er én halvtone.</li>
         <li><strong>Niveau 3, første position med ♯ og ♭:</strong> Nu kommer alle toner op til 4. bånd med.</li>
         <li data-tab-instrument="guitar"><strong>Niveau 4, bånd 5 til 12:</strong> Det 5. båndet klinger som den næste lysere løse strengen, på G-strengen allerede det 4. båndet. I 12. bånd starter navnet på strengen igen.</li>

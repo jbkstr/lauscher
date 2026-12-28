@@ -274,7 +274,7 @@ registerArticle({
         </div>
 
         <h3>Båndene og kælenavnene deres</h3>
-        <p>Hver knap spiller rosa støj, først neutral og derefter med en tydelig forhøjelse i det båndet – præcis som i EQ-øvelsen. Læg mærke til hvad som ændrer sig og lag dit eget ord for det.</p>
+        <p>Hver knap spiller rosa støj, først neutral og derefter med en tydelig forhøjelse i det bånd – præcis som i EQ-øvelsen. Læg mærke til hvad som ændrer sig og lag dit eget ord for det.</p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
@@ -284,7 +284,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Lav mellemtone: varme eller grums</h5>
-            <p>Næsten alle instrumenter har energi her, så området hober sig hurtigt op. Lidt lyder varmt og fyldig, for meget lyder mudret eller boksagtig. Her dæmpes det oftest i en mix.</p>
+            <p>Næsten alle instrumenter har energi her, så området hober sig hurtigt op. Lidt lyder varmt og fyldig, for meget lyder mudret eller boksagtig. Her dæmpes det oftest i et mix.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
           </div>
           <div class="k-compare-box is-lilac">

@@ -140,7 +140,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       </div>
     `,
     da: `
-      <h3>De 7 programmene &amp; 4 fasene</h3>
+      <h3>De 7 programmene &amp; 4 faserne</h3>
       <ul class="article-steps-list">
         <li><strong>7 valgfrie programmer:</strong> Afhængig af tid og mål kan du starte <strong>Arpeggio &amp; registertræning</strong>, <strong>Skalaer (dur &amp; mol)</strong>, <strong>Pust &amp; støtte</strong> (4–7–8 afspænding, Farinelli-åndedrætstrappe 4–10 s, lang s-udånding op til 20 s &amp; staccato støttestrøm), <strong>Sirener &amp; registerflyt</strong> (trinløs glidning med live-kurve), <strong>Kompakt opvarmning (ca. 3 min)</strong>, <strong>5-minutters komplet opvarmning</strong> eller <strong>Koråndedræt &amp; intonation</strong>.</li>
         <li><strong>Fase 1 – Pust &amp; krop:</strong> En rolig pustekule på <code>ffff / ssss</code> og bløde rytmiske artikulationsimpulser (<code>P – T – K</code>) vækker pustestøtten uden pres i halsen.</li>

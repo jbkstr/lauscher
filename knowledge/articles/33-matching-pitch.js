@@ -331,23 +331,23 @@ registerArticle({
       <div class="article-body">
         <span class="k-card-tag tag-sage">Lytteforsøg</span>
         <h2>Hører du stadig tonen når det bliver stille?</h2>
-        <p class="article-lead">Vælg en tone som er behagelig at nynne. Lad den klinge ud. Spil den en gang til i hovedet før du nynner den på »mmm«. Du behøver ingen mikrofon til dette forsøget.</p>
+        <p class="article-lead">Vælg en tone som er behagelig at nynne. Lad den klinge ud. Spil den en gang til i hovedet før du nynner den på »mmm«. Du behøver ingen mikrofon til dette forsøg.</p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-play-freqs="146.83" data-osc="triangle">▶ Lav tone</button>
           <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Midterste tone</button>
           <button type="button" class="btn-tool" data-play-freqs="293.66" data-osc="triangle">▶ Høj tone</button>
         </div>
-        <p>Fortsæt at nynne og tryk på den samme knap en gang til. Ligger din stemme over tonen, under den eller præcis på den? Hvis du er usikker, kan du la stemmen glid lidt opad. Bliver afstanden større, prøver du nedad.</p>
+        <p>Bliv ved med at nynne, og tryk på den samme knap igen. Ligger din stemme over eller under tonen, eller rammer du den præcist? Er du i tvivl, så lad stemmen glide lidt opad. Bliver afstanden større, så prøv nedad i stedet.</p>
 
         <div class="article-highlight-box">
           <h3>Er den anden tone højere eller lavere?</h3>
-          <p>Lyt til begge toneparrene og afgør om det går op eller ned i hvert par. Kun lyt i første omgang. Spil så hvert par igen og nyn kun den anden tone.</p>
+          <p>Lyt til begge tonepar og afgør om det går op eller ned i hvert par. Kun lyt i første omgang. Spil så hvert par igen og nyn kun den anden tone.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-freqs="196,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonepar A</button>
             <button type="button" class="btn-tool" data-play-freqs="246.94,220" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Tonepar B</button>
           </div>
           <details class="knowledge-card k-accordion">
-            <summary class="k-accordion-summary"><strong>Hvor ender de to toneparrene?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <summary class="k-accordion-summary"><strong>Hvor ender de to tonepar?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
               <p>I par <strong>A</strong> går det opad, og i par <strong>B</strong> går det nedad. Begge ender på samme tone. Fortsæt at nynne den anden tone i A mens du spiller af B. Den første tone i B ligger over din stemme. Har du holdt tonehøjden, rammer den anden tone din stemme præcis.</p>
               <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Sammenlign med måltonen</button>
@@ -356,7 +356,7 @@ registerArticle({
         </div>
 
         <h3>Hvorfor får du til at høre tonen før du klarer at synge den?</h3>
-        <p>For at si »højere« behøver du kun at <strong>sammenligne</strong> to toner. For at synge en tone du har hørt, må du også kunne <strong>forestille dig</strong> tonehøjden når det er stille. Så må stemmen <strong>sette ind</strong> i præcis den højden fra første »mmm«. Du kan høre med en gang at du startet for lavt, og alligevel behøve lidt tid til at finde tonen.</p>
+        <p>For at si »højere« behøver du kun at <strong>sammenligne</strong> to toner. For at synge en tone du har hørt, må du også kunne <strong>forestille dig</strong> tonehøjden når det er stille. Så må stemmen <strong>sette ind</strong> i præcis den tonehøjde fra første »mmm«. Du kan høre med det samme at du startet for lavt, og alligevel behøve lidt tid til at finde tonen.</p>
         <p>Prøv igen. Denne gang nynner du med mens tonen stadig klinger. Tag en kort pause og sæt ind igen når det er stille. Når det går let, kan du vente et ekstra åndedrag før du begynder.</p>
 
         <h3>Lidt for højt eller en hel oktav op?</h3>
@@ -365,11 +365,11 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-freqs="146.83,149.83" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ Lille afstand</button>
           <button type="button" class="btn-tool" data-play-freqs="146.83,293.66" data-osc="triangle" data-dur="0.85" data-seq-step="1150">▶ En oktav</button>
         </div>
-        <p>I det første eksemplet ligger den anden tone mindre end en halvtone højere. Det holder med en lille justering. I det andet hører du tonen <strong>D</strong> to gange. Den høje D-en svinger dobbelt så fort. Tonerne klinger så godt sammen at du kan synge med en hel oktav højere uden at mærke det med en gang.</p>
+        <p>I det første eksempel ligger den anden tone mindre end en halvtone højere. Det holder med en lille justering. I det andet hører du tonen <strong>D</strong> to gange. Den høje D-en svinger dobbelt så fort. Tonerne klinger så godt sammen at du kan synge med en hel oktav højere uden at mærke det med det samme.</p>
         <p>Er den lave D-en for lav for dig, kan du bruge den høje D-en som måltone. Nu kan du lytte efter om du må lidt op eller ned, i et beliggenhed som er behagelig for stemmen.</p>
 
         <h3>Når du kommer ind i omkvædet</h3>
-        <p>Spil starten af et omkvæd du kender godt, og sæt på pause lige efter første tone. Spol nogle sekunder tilbage. Nyn tonen svagt før sangstemmen kommer ind. Hvor havner du hvis du prøver igen og synger det første ordet med en gang?</p>
+        <p>Spil starten af et omkvæd du kender godt, og sæt på pause lige efter første tone. Spol nogle sekunder tilbage. Nyn tonen svagt før sangstemmen kommer ind. Hvor havner du hvis du prøver igen og synger det første ordet med det samme?</p>
         <p>Vil du ha tilbagemelding via mikrofonen, kan du prøve »<strong>Syng trin</strong>«.</p>
       </div>`,
     no: `

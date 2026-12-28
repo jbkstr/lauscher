@@ -359,7 +359,7 @@ registerArticle({
           </div>
         </div>
 
-        <p>Måske den anden klang virker tyndere eller lysere, men du kan fortsette at nynne i samme tonehøjde. Da er det først og fremst <strong>klangfarven</strong> som ændrer sig for dig. Hører du flere høje toner hver for sig, kan du lytte til den dybe tone alene og prøve igen.</p>
+        <p>Måske den anden klang virker tyndere eller lysere, men du kan fortsette at nynne i samme tonehøjde. Da er det først og fremmest <strong>klangfarven</strong> som ændrer sig for dig. Hører du flere høje toner hver for sig, kan du lytte til den dybe tone alene og prøve igen.</p>
 
         <h3>Hvilken tone mangler?</h3>
         <p>Den dybeste tone i klang 1 svinger 220 gange i sekundet. Det er <strong>grundtonen</strong>, en A på 220 Hz. Over den ligger fire <strong>overtoner</strong> på 440, 660, 880 og 1100 Hz. I klang 2 spiller Lauschebär kun disse fire.</p>
@@ -374,8 +374,8 @@ registerArticle({
         </div>
 
         <h3>Hvor kommer den dybe A-en fra?</h3>
-        <p>Se for dig fire hjul med en rød prik på kanten af hvert hjul. Alle prikkene starter øverst. Mens det første hjulet går to runder, går de andre præcis tre, fire og fem runder. Nu er alle prikkene øverst igen.</p>
-        <p>De fire overtoner svinger to, tre, fire og fem gange så hurtigt som grundtonen som mangler. Mønsteret de danner sammen, gentager sig <strong>220 gange i sekundet</strong>. Du kan høre en tonehøjde på 220 Hz selv om appen ikke spiller nogle sinustone med den frekvens. Dette fænomenet kaldes <strong>den manglende grundtone</strong>.</p>
+        <p>Forestil dig fire hjul med en rød prik på kanten af hvert hjul. Alle prikker starter øverst. Mens det første hjul går to runder, går de andre præcis tre, fire og fem runder. Nu er alle prikker øverst igen.</p>
+        <p>De fire overtoner svinger to, tre, fire og fem gange så hurtigt som grundtonen som mangler. Mønsteret de danner sammen, gentager sig <strong>220 gange i sekundet</strong>. Du kan høre en tonehøjde på 220 Hz selv om appen ikke spiller nogle sinustone med den frekvens. Dette fænomen kaldes <strong>den manglende grundtone</strong>.</p>
 
         <div class="article-highlight-box fundamental-demo">
           <h3>Er A-en lige dyb nu?</h3>

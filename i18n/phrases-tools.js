@@ -1189,7 +1189,7 @@ registerColocatedPhrases({
     tr: "Yumuşak minör rengini koru — küçük üçlüye (♭3) ve rahat ♭6 ile ♭7 derecelerine dikkat et.",
     ar: "حافظ على لون السلم الصغير الناعم — مع الانتباه للثالثة الصغيرة (♭3) والدرجتين المرتاحتين ♭6 و♭7.",
     sv: "Håll den mjuka mollfärgen – tänk på den lilla tersen (♭3) och de avspända stegen ♭6 och ♭7.",
-    da: "Behold den bløde molfarven – læg mærke til den lille terts (♭3) og de afslappede trin ♭6 og ♭7.",
+    da: "Behold den bløde molfarve – læg mærke til den lille terts (♭3) og de afslappede trin ♭6 og ♭7.",
     no: "Behold den myke mollfargen – legg merke til den lille tersen (♭3) og de avspente trinnene ♭6 og ♭7.",
     nl: "Houd de zachte mineurkleur vast – let op de kleine terts (♭3) en de ontspannen trappen ♭6 en ♭7.",
     el: "Κράτα το απαλό χρώμα της ελάσσονας. Πρόσεξε τη μικρή τρίτη (♭3) και τις χαλαρές βαθμίδες ♭6 και ♭7."
@@ -3391,7 +3391,7 @@ registerColocatedPhrases({
     tr: "Küçük ikili, triton, küçük/büyük aralıklar ve dokuzlular dahil tüm kromatik yelpaze",
     ar: "الطيف الكروماتي الكامل بما فيه الثانية الصغيرة والترايتون والمسافات الصغيرة والكبيرة والتاسعة",
     sv: "Hela det kromatiska spektrumet inkl. liten sekund, tritonus, små/stora intervall och nonor",
-    da: "Hele det kromatiske spekteret inkl. lille sekund, tritonus, små/store intervaller & noner",
+    da: "Hele det kromatiske spektrum inkl. lille sekund, tritonus, små/store intervaller & noner",
     no: "Hele det kromatiske spekteret inkl. liten sekund, tritonus, små/store intervaller & noner",
     nl: "Het hele chromatische spectrum incl. kl. secunde, tritonus, kl./gr. intervallen & nonen",
     el: "Όλο το χρωματικό φάσμα, μαζί με μικρή δευτέρα, τρίτονο, μικρά/μεγάλα διαστήματα και ενάτες"
@@ -3676,7 +3676,7 @@ registerColocatedPhrases({
     tr: "Minör • Yarılar (Do–Fa ve Sol–Do)",
     ar: "الصغير • أنصاف السلم (Do–Fa وSol–Do)",
     sv: "Moll • Halvor (Do–Fa och Sol–Do)",
-    da: "Mol • Halvdeler (Do–Fa & Sol–Do)",
+    da: "Mol • Halvdele (Do–Fa & Sol–Do)",
     no: "Moll • Halvdeler (Do–Fa & Sol–Do)",
     nl: "Mineur • Helften (Do–Fa & Sol–Do)",
     el: "Ελάσσονα • Μισές (Do–Fa και Sol–Do)"
@@ -4097,7 +4097,7 @@ registerColocatedPhrases({
     ar: "حفظ القيم الحالية في هذا الملف",
     nl: "Huidige instellingen in dit profiel opslaan",
     sv: "Spara aktuella värden i den här profilen",
-    da: "Gem aktuelle værdier i denne profilen",
+    da: "Gem aktuelle værdier i denne profil",
     no: "Lagre gjeldende verdier i denne profilen",
     el: "Ενημέρωση προφίλ με τις τωρινές ρυθμίσεις"
   },
@@ -5504,7 +5504,7 @@ registerColocatedPhrases({
     ar: "لم يُعثر على مسكة مريحة بهذا الضبط — اضغط على النغمات بحرية.",
     nl: "Geen prettige greep gevonden in deze stemming – tik vrij op frets.",
     sv: "Inget bekvämt grepp hittades i den här stämningen – tryck direkt på banden.",
-    da: "Fandt ingen behagelig akkord i denne stemningen – tryk frit på tonerne.",
+    da: "Fandt ingen behagelig akkord i denne stemning – tryk frit på tonerne.",
     no: "Fant ingen behagelig akkord i denne stemmingen – trykk fritt på tonene.",
     el: "Δεν βρέθηκε άνετη δακτυλοθεσία σε αυτό το κούρδισμα. Πάτησε κατευθείαν τάστα."
   },
@@ -5870,7 +5870,7 @@ registerColocatedPhrases({
     ar: "تحويل فوري بين المقام المسموع وحاجز الكابو وأشكال المسكات",
     nl: "Klinkende toonsoort, capo-positie & grepen direct omrekenen",
     sv: "Räkna direkt om mellan klingande tonart, capoband och ackordgrepp",
-    da: "Regn om klingende toneart, capo-bånd & akkordgrep direkte",
+    da: "Omregn mellem klingende toneart, capoens placering og akkordgreb",
     no: "Regn om klingende toneart, kapo-bånd & akkordgrep direkte",
     el: "Άμεση μετατροπή τονικότητας, καποτάστου και σχημάτων συγχορδιών"
   },
@@ -6449,7 +6449,7 @@ registerColocatedPhrases({
     ar: "المقام الصغير الموازي هو {rel} (الدرجة 6-). اضغط على أي رقم في المخطط لسماع التآلف فوراً.",
     nl: "De parallelle mineurtoonsoort is {rel} (trap 6-). Tik op een cijfer in het diagram om het akkoord meteen te horen.",
     sv: "Mollparallellen är {rel} (steg 6-). Tryck på en siffra i diagrammet för att höra ackordet direkt.",
-    da: "Parallel moltoneart er {rel} (trin 6-). Tryk på et valgfrit tal i diagrammet for at høre akkorden med en gang.",
+    da: "Parallel moltoneart er {rel} (trin 6-). Tryk på et valgfrit tal i diagrammet for at høre akkorden med det samme.",
     no: "Parallell molltoneart er {rel} (trinn 6-). Trykk på et valgfritt tall i diagrammet for å høre akkorden med en gang.",
     el: "Η σχετική ελάσσονα είναι: {rel} (βαθμίδα 6-). Πάτησε έναν αριθμό στο διάγραμμα για να ακούσεις αμέσως τη συγχορδία."
   },
@@ -6464,7 +6464,7 @@ registerColocatedPhrases({
     ar: "مرجع السلم الصغير باعتبار 1- نغمة القرار. نصيحة: في استوديوهات ناشفيل تُدوَّن أغاني السلم الصغير غالباً أيضاً نسبةً إلى المقام الكبير الموازي (بدءاً من 6-).",
     nl: "Mineurreferentie met 1- als grondtoon. Tip: in Nashville-studio's worden mineurnummers vaak ook relatief aan de majeurparallel (start op 6-) genoteerd.",
     sv: "Mollvisning med 1- som tonika. Tips: I studior i Nashville noteras mollåtar ofta även utifrån durparallellen (med start på 6-).",
-    da: "Molreference med 1- som grundtone. Tip: I Nashville-studier noteres molsanger også ofte relativt til durparallelen (start på 6-).",
+    da: "Molreference med 1- som grundtone. Tip: I Nashville-studier noteres molsange også ofte relativt til durparallelen (start på 6-).",
     no: "Mollreferanse med 1- som grunntone. Tips: I Nashville-studioer noteres mollsanger også ofte relativt til durparallellen (start på 6-).",
     el: "Αναφορά στην ελάσσονα με την 1- ως τονική. Συμβουλή: στα στούντιο του Νάσβιλ τα τραγούδια σε ελάσσονα γράφονται συχνά και με βάση τη σχετική μείζονα (ξεκινώντας από την 6-)."
   },
@@ -6524,7 +6524,7 @@ registerColocatedPhrases({
     ar: "جميع المقامات الـ 12 بنظرة واحدة",
     nl: "Alle 12 toonsoorten in één oogopslag",
     sv: "Alla 12 tonarter i en överblick",
-    da: "Alle 12 tonearter på ét bret",
+    da: "Overblik over alle 12 tonearter",
     no: "Alle 12 tonearter på ett brett",
     el: "Και οι 12 τονικότητες με μια ματιά"
   },
@@ -7510,7 +7510,7 @@ registerColocatedPhrases({
     tr: "20 sn ustalık seviyesi: sakin ve dengeli tut",
     ar: "20 ثانية المستوى الأعلى: حافظ على الهدوء والانتظام",
     sv: "20 s, kungsklassen: håll lugnt och jämnt",
-    da: "20 s mestærklasse: hold rolig & jævnt",
+    da: "20 s mesterklasse: hold rolig & jævnt",
     no: "20 s mesterklasse: hold rolig & jevnt",
     nl: "20 s topklasse: rustig & gelijkmatig volhouden",
     el: "20 δευτ. η κορυφή: κράτα ήρεμα και ομοιόμορφα"
@@ -7720,7 +7720,7 @@ registerColocatedPhrases({
     tr: "Işıklı noktayı her iki zirve boyunca akıcı biçimde izle — tüm ses bölgelerinde esneklik için idealdir.",
     ar: "اتبع النقطة المضيئة بمرونة فوق القمتين — مثالي لقيادة صوتية مرنة عبر جميع الطبقات.",
     sv: "Följ ljuspunkten smidigt över båda topparna – perfekt för rörlig röstföring genom alla register.",
-    da: "Følg lyspunktet smidig over begge toppene – perfekt for en fleksibel stemme gennem alle registre.",
+    da: "Følg lyspunktet smidig over begge toppe – perfekt for en fleksibel stemme gennem alle registre.",
     no: "Følg lyspunktet smidig over begge toppene – perfekt for en fleksibel stemme gjennom alle registre.",
     nl: "Volg de lichtpunt soepel over beide toppen – ideaal voor een flexibele stem door alle registers.",
     el: "Ακολούθησε ευλύγιστα τη φωτεινή κουκκίδα πάνω από τις δύο κορυφές. Ιδανικό για ευέλικτη φωνή σε όλες τις περιοχές."
@@ -7826,7 +7826,7 @@ registerColocatedPhrases({
     ar: "يقسم النبضة الأساسية إلى نصفين متساويين تماماً (على النبضة وخارجها).",
     nl: "Verdeelt de tel in twee precies gelijke helften (onbeat + offbeat).",
     sv: "Delar slaget i två helt jämna halvor (onbeat + offbeat).",
-    da: "Deler grundslaget i to helt lige lange halvdeler (onbeat + offbeat).",
+    da: "Deler grundslaget i to helt lige lange halvdele (onbeat + offbeat).",
     no: "Deler grunnslaget i to helt like lange halvdeler (onbeat + offbeat).",
     el: "Χωρίζει τον χτύπο σε δύο εντελώς ίσα μισά (on-beat + off-beat)."
   },
@@ -7946,7 +7946,7 @@ registerColocatedPhrases({
     ar: "قصير – طويل – قصير: تقع أطول نغمة على سدس العشر الثاني غير المنبور.",
     nl: "Kort – LANG – kort: de langste noot ligt op de onbeklemtoonde tweede zestiende.",
     sv: "Kort – LÅNG – kort: den längsta noten hamnar vid sidan av slaget på den andra sextondelen.",
-    da: "Kort – LANG – kort: den længste node ligger på den ubetonede andre sekstendedelen.",
+    da: "Kort – LANG – kort: den længste node ligger på den ubetonede anden sekstendedel.",
     no: "Kort – LANG – kort: den lengste noten ligger på den ubetonte andre sekstendedelen.",
     el: "Κοντό – ΜΑΚΡΥ – κοντό: η πιο μακριά νότα πέφτει έξω από τον χτύπο, στο δεύτερο 16ο."
   },
@@ -8036,7 +8036,7 @@ registerColocatedPhrases({
     ar: "أربع خطوات سريعة ومتساوية — شبكة أسداس العشر الدقيقة للفانك والبوب.",
     nl: "Vier gelijkmatig snelle stappen – het fijne 16e-raster voor funk & pop.",
     sv: "Fyra distinkta, jämna underdelningar – motorn i funk, pop och hi-hat.",
-    da: "Fire jævne, hurtige trin – det fine 16-delsmønsteret for funk & pop.",
+    da: "Fire jævne, hurtige trin – det fine 16-delsmønster for funk & pop.",
     no: "Fire jevne, raske steg – det fine 16-delsmønsteret for funk & pop.",
     el: "Τέσσερις κοφτές, ίσες υποδιαιρέσεις: η μηχανή του funk, της pop και του hi-hat."
   },

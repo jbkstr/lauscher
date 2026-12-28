@@ -662,7 +662,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoni &amp; notation</span>
         <h2>Én tangent, to navn</h2>
         <p class="article-lead">
-          Mellem F og G på pianoet ligger det én enkelt svart tangent. Nogle gange hedder den Fis, anden gange Ges. Toner som klinger ens, men skrives forskellig, kaldes <strong>enharmonisk lige</strong>. At bytte ud det ene navnet med det andet kaldes <strong>enharmonisk forveksling</strong>.
+          Mellem F og G på pianoet ligger det én enkelt svart tangent. Nogle gange hedder den Fis, anden gange Ges. Toner som klinger ens, men skrives forskellig, kaldes <strong>enharmonisk lige</strong>. At bytte ud det ene navn med det andet kaldes <strong>enharmonisk forveksling</strong>.
         </p>
 
         <h3>Disse toner deler samme tangent</h3>
@@ -686,7 +686,7 @@ registerArticle({
         </p>
         <div class="article-highlight-box">
           <h4>Lyttetjek: Gis eller As?</h4>
-          <p>Den midterste akkord indeholder den samme tangent begge gangene. I a-mol er den terts i E7 og trækker som ledetone opad mod A. I c-dur er den terts i f-mol og synker nedad mod G.</p>
+          <p>Den midterste akkord indeholder den samme tangent begge gange. I a-mol er den terts i E7 og trækker som ledetone opad mod A. I c-dur er den terts i f-mol og synker nedad mod G.</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Kun tonen</button>
           </div>
@@ -696,7 +696,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Også intervaller skifter navn på denne måden. F – As er en <strong>lille terts</strong>, F – Gis en <strong>forstørret sekund</strong>. Begge spænder over tre halvtoner. Øret afgør ud fra sammenhængen, og notationen holder fast på denne afgørelsen.
+          Også intervaller skifter navn på denne måden. F – As er en <strong>lille terts</strong>, F – Gis en <strong>forstørret sekund</strong>. Begge spænder over tre halvtoner. Øret afgør ud fra sammenhængen, og notationen holder fast på denne beslutning.
         </p>
 
         <h3>Én tritonus, to mål</h3>
@@ -715,7 +715,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Komponister udnyder sådan dobbelttydighed til at glide overraskende ind i fjerne tonearter. Dette kaldes <strong>enharmonisk modulation</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitution</strong>.
+          Komponister udnytter sådan dobbelttydighed til at glide overraskende ind i fjerne tonearter. Dette kaldes <strong>enharmonisk modulation</strong>. I jazz erstatter man ofte G7 direkte med D♭7, såkalt <strong>tritonussubstitution</strong>.
         </p>
 
         <h3>Også tonearter har dobbeltgængere</h3>
@@ -740,7 +740,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte endnu nærmere målet sit og bliver højere end As.
+          Nogle orgler og cembali fra renæssancen og barokken havde derfor delte sorte tangenter. Sangere og strygere tilpasser stadig tonehøjden efter sammenhængen den dag i dag. I melodier rykker en ledetone som Gis ofte endnu nærmere sit mål og bliver højere end As.
         </p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-article-link="art-temperament">Til artiklen om stemning →</button>

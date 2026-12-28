@@ -247,7 +247,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoniske farver</span>
         <h2>Pophistoriens vakreste akkordskifte?</h2>
         <p class="article-lead">
-          Se for dig en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og pludselig farves himlen gylden og vemodig et lille øjeblik før solen skifter gennem igen.
+          Forestil dig en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og pludselig farves himlen gylden og vemodig et lille øjeblik før solen skifter gennem igen.
         </p>
 
         <h3>Hvad sker i IV → iv → I?</h3>
@@ -263,13 +263,13 @@ registerArticle({
           </div>
         </div>
 
-        <h3>Kendte lyder med præcis denne effekten</h3>
+        <h3>Kendte lyder med præcis denne effekt</h3>
         <ul class="article-steps-list">
           <li><strong>The Beatles – »In My Life«</strong></li>
           <li><strong>Radiohead – »Creep«</strong> (hele verset og omkvædet: G – H – C – Cm)</li>
           <li><strong>Oasis – »Don’t Look Back in Anger«</strong> (lige før slutningen af før-omkvædet)</li>
           <li><strong>Green Day – »Wake Me Up When September Ends«</strong></li>
-          <li>Udallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
+          <li>Utallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
         </ul>
       </div>
     `,

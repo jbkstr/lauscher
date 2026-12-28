@@ -392,7 +392,7 @@ registerArticle({
         <span class="k-card-tag tag-sage">Hvorfor hørelære?</span>
         <h2>Broen mellem dit hoved og musikken</h2>
         <p class="article-lead">
-          Måske kender du dig igen: Du har en melodi i hovedet eller hører en yndlingssang – men på instrumentet må du lete længe før du rammer de rigtige toner. <strong>Hørelære</strong> træner op præcis denne forbindelsen: Det øret opfatter, forstår du umiddelbart som mønstre, spænding og rytme.
+          Måske kender du dig igen: Du har en melodi i hovedet eller hører en yndlingssang – men på instrumentet må du lete længe før du rammer de rigtige toner. <strong>Hørelære</strong> træner op præcis denne forbindelse: Det øret opfatter, forstår du umiddelbart som mønstre, spænding og rytme.
         </p>
 
         <h3>Hvad giver hørelære dig helt konkret?</h3>
@@ -403,7 +403,7 @@ registerArticle({
           <li><strong>Høre noder og akkordskemaer inde i dig:</strong> Et nodeark eller et akkordskema er ikke længere taus tekst – du hører i hovedet hvad som kommer før du slår an en eneste tone.</li>
         </ul>
 
-        <h3>Hvem passer denne træningen for?</h3>
+        <h3>Hvem passer denne træning for?</h3>
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Begyndere og nysgerrige (fra ca. 8 år)</h5>

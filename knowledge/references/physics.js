@@ -701,7 +701,7 @@ registerRenderers("physics", {
         Slå an en guitarstreng eller begynd at nynne, og noget vibrerer lynhurtigt frem og tilbage. Disse små svingningerne dytter på luftpartiklerne rundt sig – og sender en trykbølge gennem rummet i omtrent <strong>343 meter i sekundet</strong>. Så snart bølgen når dit øre, vibrerer trommehinden i præcis samme takt, og hjernen gør det til musik.
       </p>
       <p>
-        Tænk dig en huske som svinger jævnt og blødt frem og tilbage: hvis du tegner den rolige op-og-ned-bevægelsen over tid, får du en <strong>sinusbølge</strong> (<em>sinuskurve</em>). Den er den reneste byggeklodsen i naturen – kun <strong>én enkelt frekvens</strong> uden noget ekstra. Ægte instrumenter vibrerer derimod langt mere sammensat fordi de blander mange ekstra bølger samtidig.
+        Tænk dig en huske som svinger jævnt og blødt frem og tilbage: hvis du tegner den rolige bevægelse op og ned over tid, får du en <strong>sinusbølge</strong> (<em>sinuskurve</em>). Den er den reneste byggesten i naturen – kun <strong>én enkelt frekvens</strong> uden noget ekstra. Ægte instrumenter vibrerer derimod langt mere sammensat fordi de blander mange ekstra bølger samtidig.
       </p>
 
       <div class="wave-compare-visual">
@@ -748,7 +748,7 @@ registerRenderers("physics", {
           <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Ren sinusbølge</button>
           <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Trekant (blødere)</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Sagtan (skarp)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Savtak (skarp)</button>
         </div>
       </div>
     </article>
@@ -770,7 +770,7 @@ registerRenderers("physics", {
         <div class="k-btn-row">
           <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Ren sinustone:</strong> Kun én enkelt søjle ved 1× – nul overtoner. Lyder krystalrent, næsten sterilt, uden højere frekvenser som farver klangen.">▶ Sinusbølge (C4)</button>
           <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Stærk grundtone støttet af runde nedre overtoner som fader blødt ud opad – det giver pianoet sin fyldige, varme klang.">▶ Pianosample (C4)</button>
-          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (sample):</strong> Klimprede strenge sender mærkbart mere energi ind i de midterste og øvre søjlerne – der kommer den lyse kanten og plekteranslaget fra.">▶ Guitarsample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (sample):</strong> Klimprede strenge sender mærkbart mere energi ind i de midterste og øvre søjlerne – der kommer den lyse kant og plekteranslaget fra.">▶ Guitarsample (C4)</button>
           <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strygere (sample):</strong> Buen holder selv høje overtoner (6×–10×) i stadig bevægelse – noget som giver en silkeblød glans som bærer let gennem en mix.">▶ Strygersample (C4)</button>
         </div>
 
@@ -819,7 +819,7 @@ registerRenderers("physics", {
       </div>
       <h4>Se direkte hvordan to bølger smelter sammen</h4>
       <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
-        Stiplede linjer markerer <strong>1 hel svingning af grundtonen (grøn)</strong>. Under står <strong>2. tone (orange)</strong> – og spor 3 nederst tegner i realtid den <strong>sammensatte bølgen</strong>, præcis sådan den rammer trommehinden din.
+        Stiplede linjer markerer <strong>1 hel svingning af grundtonen (grøn)</strong>. Under står <strong>2. tone (orange)</strong> – og spor 3 nederst tegner i realtid den <strong>sammensatte bølgen</strong>, præcis sådan den rammer din trommehinde.
       </p>
       <div class="wave-canvas-wrap">
         <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
@@ -844,9 +844,9 @@ registerRenderers("physics", {
         <span class="k-card-tag tag-peach">4. Naturens indebygde skala</span>
         <span class="k-ratio-chip">1× til 12× grundtone</span>
       </div>
-      <h4>Stående bølger &amp; den harmoniske overtonerækken (1.–12.)</h4>
+      <h4>Stående bølger &amp; den harmoniske overtonerække (1.–12.)</h4>
       <p>
-        Hold en guitarstreng fast i begge ender og slå den an: enderne må stå stille, så strengen svinger både som én stor bue OG deler sig samtidig i halvdeler (2× så hurtigt), tredeler (3×), fjerdedele (4×)… Det betyder at én enkelt tone i smug indeholder en hel stige af overtoner!
+        Hold en guitarstreng fast i begge ender og slå den an: enderne må stå stille, så strengen svinger både som én stor bue OG deler sig samtidig i halvdele (2× så hurtigt), tredeler (3×), fjerdedele (4×)… Det betyder at én enkelt tone i smug indeholder en hel stige af overtoner!
       </p>
       <p>
         Tryk på brikkerne under! Læg mærke til de lilla markerede toner <strong>7</strong> og <strong>11</strong> (den klassiske »alpehorn-fa«): de ligger lige <em>mellem</em> klavertangenterne – rå, naturlige overtoner.
@@ -897,7 +897,7 @@ registerRenderers("physics", {
         Et mærkelig lune i matematikken: stabler du 12 matematisk rene kvinter (3:2) efter hinanden, skyter du forbi 7 rene oktaver med omtrent <strong>23,5 cent</strong>! Stemmer du et piano strengt rent for c-dur, lyder fjerne tonearter som fis-dur smertefuldt surt.
       </p>
       <p>
-        Den smarte løsningen bag moderne musik er <strong>ligesvævende temperatur</strong>: oktaven deles i 12 helt lige små trin. Nu fungerer hver sang i alle tonearter – selv om den store terts (C–E) på pianoet ligger <strong>14 cent højere</strong> end i ren naturstemning. Sammenlign teoretisk ren stemning med ægte studiopianosamples:
+        Den smarte løsning bag moderne musik er <strong>ligesvævende temperatur</strong>: oktaven deles i 12 helt lige små trin. Nu fungerer hver sang i alle tonearter – selv om den store terts (C–E) på pianoet ligger <strong>14 cent højere</strong> end i ren naturstemning. Sammenlign teoretisk ren stemning med ægte studiopianosamples:
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

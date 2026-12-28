@@ -344,13 +344,13 @@ registerArticle({
         <details class="knowledge-card k-accordion">
           <summary class="k-accordion-summary"><strong>Hvor langt kom du?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
           <div class="k-accordion-body">
-            <p>Du er tilbage der du startet. Efter tolv halvtoner hører du præcis samme klang som i starten. I dette eksemplet gik du tre runder. Hvis hånden di nu er højt i været, har illusionen virket.</p>
+            <p>Du er tilbage der du startet. Efter tolv halvtoner hører du præcis samme klang som i starten. I dette eksempel gik du tre runder. Hvis hånden di nu er højt i været, har illusionen virket.</p>
           </div>
         </details>
 
         <h3>Hvem tager over?</h3>
-        <p>Se for dig tre personer som synger samme melodi. Den første synger dybt, den anden en oktav højere og den tredje endnu en oktav over. Alle tre går opad sammen, en halvtone om gangen.</p>
-        <p>Den højeste stemme bliver stadig svagere. Samtidig hører du en svag stemme nedenfra stadig tydeligere. Sådan kan du følge stigningen selv om klangen som helhed holder sig i samme register. Denne illusionen kaldes <strong>Shepard-skalaen</strong>.</p>
+        <p>Forestil dig tre personer som synger samme melodi. Den første synger dybt, den anden en oktav højere og den tredje endnu en oktav over. Alle tre går opad sammen, en halvtone om gangen.</p>
+        <p>Den højeste stemme bliver stadig svagere. Samtidig hører du en svag stemme nedenfra stadig tydeligere. Sådan kan du følge stigningen selv om klangen som helhed holder sig i samme register. Denne illusion kaldes <strong>Shepard-skalaen</strong>.</p>
 
         <div class="article-highlight-box">
           <h3>Lyt til de tre lagene</h3>

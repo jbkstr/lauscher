@@ -3145,7 +3145,7 @@ registerColocatedStatic({
     ar: "كشف مباشر لطبقة الصوت ونغمة مرجعية للدوزنة عبر ميكروفون جهازك.",
     nl: "Live toonhoogteherkenning en stemtoonreferentie rechtstreeks via de microfoon van je apparaat.",
     sv: "Direkt tonhöjdsavkänning och stämton via enhetens mikrofon.",
-    da: "Realtids tonehøjdegenkending og kammertone-reference direkte via mikrofonen på din enhed.",
+    da: "Realtids genkendelse af tonehøjde og kammertone-reference direkte via mikrofonen på din enhed.",
     no: "Sanntids tonehøydegjenkjenning og kammertone-referanse direkte via mikrofonen på enheten din.",
     el: "Ζωντανή αναγνώριση ύψους και αναφορά κουρδίσματος απευθείας από το μικρόφωνο της συσκευής."
   },
@@ -3196,7 +3196,7 @@ registerColocatedStatic({
     ar: "وضع الكشف",
     nl: "Detectie",
     sv: "Avkänning",
-    da: "Genkending",
+    da: "Genkendelse",
     no: "Gjenkjenning",
     el: "Αναγνώριση"
   },
@@ -4624,7 +4624,7 @@ registerColocatedStatic({
     ar: "الطابع، أمثلة الأغاني ونسب الترددات",
     nl: "Sfeer, liedjes & frequenties",
     sv: "Karaktär, låtar och frekvensförhållanden",
-    da: "Stemninger, sanger og frekvensforhold",
+    da: "Stemninger, sange og frekvensforhold",
     no: "Stemninger, sanger og frekvensforhold",
     el: "Χαρακτήρας, τραγούδια και λόγοι συχνοτήτων"
   },
@@ -5406,7 +5406,7 @@ registerColocatedStatic({
     ar: "آلات النفخ الخشبية",
     nl: "Houtblaasinstrumenten",
     sv: "Träblåsinstrument",
-    da: "Treblæseinstrumenter",
+    da: "Træblæsere",
     no: "Treblåseinstrumenter",
     el: "Ξύλινα πνευστά"
   },
@@ -7735,7 +7735,7 @@ registerColocatedStatic({
     ar: "لن يُحفظ تقدّمك في هذا الاختبار داخل السجلّ.",
     nl: "Je huidige toetsvoortgang wordt niet opgeslagen in de geschiedenis.",
     sv: "Ditt pågående prov sparas inte i historiken.",
-    da: "Den insisterende prøven gemmes ikke i historikken.",
+    da: "Den igangværende prøve bliver ikke gemt i historikken.",
     no: "Den pågående prøven lagres ikke i historikken.",
     el: "Η τωρινή πρόοδος στην εξέταση δεν θα αποθηκευτεί στο ιστορικό."
   },
@@ -10166,7 +10166,7 @@ registerColocatedStatic({
     ar: "القالب الأساسي",
     nl: "Basissjabloon",
     sv: "Grundmall",
-    da: "Grundmal",
+    da: "Grundskabelon",
     no: "Grunnmal",
     el: "Βασικό πρότυπο"
   },
@@ -12121,7 +12121,7 @@ registerColocatedStatic({
     ar: "حتى 5–10\u00a0دقائق هادئة بضع مرات في الأسبوع تصقل أذنك بشكل ملحوظ. استخدم Lauscher رفيقاً بجانب آلتك أو دروسك.",
     nl: "Al 5–10 minuten in alle rust een paar keer per week scherpen je gehoor merkbaar aan. Gebruik Lauscher als metgezel naast je instrument of muziekles.",
     sv: "Redan 5–10\u00a0lugna minuter några gånger i veckan skärper gehöret märkbart. Använd Lauscher som komplement till ditt instrument eller dina lektioner.",
-    da: "Kun 5–10 minutter i ro og fred et par gange i ugen skærper øret mærkbart. Brug Lauscher som følge ved siden af instrumentet eller undervisningen.",
+    da: "Kun 5–10 minutter i fred og ro et par gange i ugen skærper øret mærkbart. Brug Lauscher som følge ved siden af instrumentet eller undervisningen.",
     no: "Bare 5–10 minutter i ro og fred et par ganger i uken skjerper øret merkbart. Bruk Lauscher som følge ved siden av instrumentet eller undervisningen.",
     el: "Ακόμη και 5–10\u00a0ήρεμα λεπτά λίγες φορές την εβδομάδα ακονίζουν αισθητά την ακοή σου. Ο Lauscher είναι ένας σύντροφος δίπλα στο όργανο ή στα μαθήματά σου."
   },
@@ -13498,7 +13498,7 @@ registerColocatedStatic({
     ar: "لست متأكدًا أيها يناسبك؟ جرّبها كلها واختر السمة التي تميّز فيها بين الخانتين بأكبر سهولة.",
     nl: "Niet zeker welk thema past? Tik ze allemaal aan en kies het thema waarbij je de twee vlakken het makkelijkst uit elkaar houdt.",
     sv: "Osäker på vilket som passar? Tryck på alla i tur och ordning och behåll det där rutorna är lättast att skilja åt.",
-    da: "Usikker på hvad som passer? Tryk på alle og vælg det temaet der du lettest skiller de to felter.",
+    da: "Usikker på hvad som passer? Tryk på alle og vælg det tema der du lettest skiller de to felter.",
     no: "Usikker på hva som passer? Trykk på alle og velg det temaet der du lettest skiller de to feltene.",
     el: "Δεν ξέρεις ποιο σου ταιριάζει; Πάτησε καθένα με τη σειρά και κράτησε εκείνο όπου ξεχωρίζεις πιο εύκολα τα δύο πλακίδια."
   },
@@ -13668,7 +13668,7 @@ registerColocatedStatic({
     ar: "المطلوب واختيارك جنبًا إلى جنب. استمع إلى كليهما بهدوء:",
     nl: "Doel en jouw keuze direct naast elkaar. Luister rustig naar beide:",
     sv: "Rätt svar och ditt val sida vid sida. Ta god tid på dig och lyssna på båda:",
-    da: "Facit og dit valg side om side. Lyt til begge i ro og mak:",
+    da: "Facit og dit valg side om side. Lyt til begge i ro og mag:",
     no: "Fasit og ditt valg side om side. Lytt til begge i ro og mak:",
     el: "Στόχος και επιλογή σου, δίπλα δίπλα. Πάρε τον χρόνο σου και άκου και τα δύο:"
   },
@@ -13872,7 +13872,7 @@ registerColocatedStatic({
     ar: "حفظ التمرين (محليًا على جهازك): يحفظ هذا التمرين بالضبط على جهازك. في الحساب ← البدء السريع والخلطات يمكنك تشغيله بمفرده أو دمجه مع تمارين أخرى في سلسلة تدريب خاصة بك.",
     nl: "Oefening opslaan (lokaal bewaren): bewaart precies deze oefening op je apparaat. Onder Account → Snelstart & mixen kun je hem altijd los starten of met andere opgeslagen oefeningen combineren tot een eigen oefenreeks.",
     sv: "Spara övning (sparas lokalt): Sparar just den här övningen på din enhet. Under Konto → Snabbstart och mixar kan du starta den separat när som helst eller kombinera den med andra sparade övningar till en egen övningskedja.",
-    da: "Gem øvelse (gemmes lokalt): Gemr præcis denne øvelse på din enhed. Under Min konto → Hurtigstart og mixer kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øverække.",
+    da: "Gem øvelsen på din enhed. Under Min konto → Hurtigstart og mixer kan du starte den for sig eller sætte den sammen med andre øvelser.",
     no: "Lagre øvelse (lagres lokalt): Lagrer akkurat denne øvelsen på enheten din. Under Min konto → Hurtigstart og mikser kan du når som helst starte den enkeltvis eller kombinere den med andre øvelser til din egen øvingsrekke.",
     el: "Αποθήκευση άσκησης (τοπικά): αποθηκεύει ακριβώς αυτή την άσκηση στη συσκευή σου. Στον λογαριασμό → «Γρήγορη έναρξη και μιξ» μπορείς να την ξεκινήσεις όποτε θέλεις ή να τη συνδυάσεις με άλλες αποθηκευμένες ασκήσεις σε μια δική σου σειρά εξάσκησης."
   },
@@ -14070,7 +14070,7 @@ registerColocatedStatic({
     es: "Elige cómo debe estar configurado Lauscher para la otra persona. Tu propia app se queda como está.",
     it: "Scegli come deve essere impostato Lauscher per l’altra persona. La tua app resta com’è.",
     nl: "Kies hoe Lauscher bij de ander ingesteld moet zijn. Je eigen app blijft zoals hij is.",
-    da: "Vælg hvordan Lauscher skal være indstillet ind hos den anden personen. Din egen app forbliver som den er.",
+    da: "Vælg hvordan Lauscher skal være indstillet ind hos den anden person. Din egen app forbliver som den er.",
     no: "Velg hvordan Lauscher skal være stilt inn hos den andre personen. Din egen app forblir som den er.",
     pl: "Wybierz, jak Lauscher ma być ustawiony u drugiej osoby. Twoja aplikacja pozostanie bez zmian.",
     uk: "Вибери, як має бути налаштований Lauscher в іншої людини. Твій застосунок залишиться без змін.",
@@ -14637,7 +14637,7 @@ registerColocatedStatic({
     ar: "يرجى تدوين هذا الرمز — بما أن Lauscher يعمل بدون حساب أو خادم، فلا توجد استعادة للرمز عبر البريد الإلكتروني.",
     nl: "Schrijf deze pincode op — omdat Lauscher zonder account of server werkt, kun je je pincode niet via e-mail herstellen.",
     sv: "Skriv gärna upp PIN-koden. Lauscher fungerar utan konto och server, så den kan inte återställas via e-post.",
-    da: "Skriv ned denne PIN-en – siden Lauscher kører uden konto og server, findes det ingen »Glemt PIN« på e-post.",
+    da: "Skriv pinkoden ned. Lauscher gemmer den lokalt på din enhed. Du kan derfor ikke få tilsendt en ny kode via e-mail.",
     no: "Skriv ned denne PIN-en – siden Lauscher kjører uten konto og server, finnes det ingen «Glemt PIN» på e-post.",
     el: "Σημείωσε κάπου αυτό το PIN. Ο Lauscher λειτουργεί χωρίς λογαριασμό και διακομιστή, γι’ αυτό δεν υπάρχει ανάκτηση με email."
   },
@@ -15148,7 +15148,7 @@ registerColocatedStatic({
     ar: "أجزاء قصيرة تناسب مستواك. بعد كل إجابة صحيحة تنتقل تلقائيًا.",
     nl: "Korte onderdelen die passen bij jouw niveau. Na elk goed antwoord gaat het automatisch verder.",
     sv: "Korta delar som passar din nivå. Efter varje rätt svar går det vidare automatiskt.",
-    da: "Korte deler som passer dit niveau. Efter hvert rigtigt svar går det automatisk videre.",
+    da: "Korte dele, der passer til dit niveau. Efter hvert rigtigt svar går du automatisk videre.",
     no: "Korte deler som passer ditt nivå. Etter hvert riktig svar går det automatisk videre.",
     el: "Σύντομα μέρη που ταιριάζουν στο επίπεδό σου. Μετά από κάθε σωστή απάντηση συνεχίζει αυτόματα."
   },

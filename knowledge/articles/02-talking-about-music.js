@@ -1090,15 +1090,15 @@ registerArticle({
         </p>
 
         <div class="k-song-ref">
-          <strong>Vigtig point:</strong> Selv proffer, filmkomponister, orkestre og kordirigenter snakker i arbejdsdagen først og fremst gennem <em>følelser, billeder og kropslige oplevelser</em>. En sætning som <em>»I starten føles det som tæt tåge, og midtvejs åbner himlen sig pludselig«</em> siger ofte meget mere musikalsk end tørre fagudtryk.
+          <strong>Vigtig point:</strong> Selv proffer, filmkomponister, orkestre og kordirigenter snakker i arbejdsdagen først og fremmest gennem <em>følelser, billeder og kropslige oplevelser</em>. En sætning som <em>»I starten føles det som tæt tåge, og midtvejs åbner himlen sig pludselig«</em> siger ofte meget mere musikalsk end tørre fagudtryk.
         </div>
 
-        <h3>1. Den vigtigste grundreglen: Fra dom til oplevelse</h3>
+        <h3>1. Den vigtigste grundregel: Fra dom til oplevelse</h3>
         <p>
-          En dom som <em>»Det er kedelig«</em>, <em>»Det er rart«</em> eller <em>»Det er rigtig godt«</em> lukker samtalen fordi ingen ved hvad som faktisk skete i dit øre. En <strong>oplevelse</strong> derimod inviterer andre til at lytte med. Denne enkle tretrinsbroen hjælper dig:
+          En dom som <em>»Det er kedelig«</em>, <em>»Det er rart«</em> eller <em>»Det er rigtig godt«</em> lukker samtalen fordi ingen ved hvad som faktisk skete i dit øre. En <strong>oplevelse</strong> derimod inviterer andre til at lytte med. Denne enkle øvelse i tre trin hjælper dig:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Hvor i stykket?</strong> Forankre indtryket i tid: <em>»Helt i starten«</em>, <em>»Idet det vokser i styrke«</em>, <em>»Lige før slutningen«</em> eller <em>»Ved det pludselige bruddet«</em>.</li>
+          <li><strong>Hvor i stykket?</strong> Forankre indtrykket i tid: <em>»Helt i starten«</em>, <em>»Idet det vokser i styrke«</em>, <em>»Lige før slutningen«</em> eller <em>»Ved det pludselige brud«</em>.</li>
           <li><strong>Hvad sker der for mig?</strong> Hold dig bevidst til jeg-perspektivet: <em>»På mig virker det…«</em>, <em>»Der kender jeg…«</em>, <em>»For mine ører bliver det da…«</em>.</li>
           <li><strong>Hvad minder følelsen om?</strong> Brug helt almindelige ord fra rum, temperatur, bevægelse eller stemning: <em>»trangt«</em>, <em>»varmt«</em>, <em>»jagende«</em>, <em>»som at trække vejret ud«</em>.</li>
         </ul>
@@ -1136,8 +1136,8 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Lyttetjek: Mærk den samme klangforskelen helt uden fagord</h4>
-          <p>Ikke tænk på »rigtige toner« i disse tre korte parrene – læg kun mærke til hvilket <strong>hverdagsord</strong> som spontant dukker op i kroppen:</p>
+          <h4>Lyttetjek: Mærk den samme klangforskel helt uden fagord</h4>
+          <p>Ikke tænk på »rigtige toner« i disse tre korte par – læg kun mærke til hvilket <strong>hverdagsord</strong> som spontant dukker op i kroppen:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="talk-dense">▶ Trangt og tæt</button>
             <button class="btn-tool" data-play-custom="talk-open">▶ Vidt og luftig</button>
@@ -1164,7 +1164,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-sage">
             <h5>Tydelig og inviterende</h5>
-            <p><strong>Beskriv virkningen:</strong> »Den rolige starten trækker mig lige ind – i midtpartiet bliver stemningen derimod lidt for jagende og skarp for mig.«</p>
+            <p><strong>Beskriv virkningen:</strong> »Den rolige start trækker mig lige ind – i midtpartiet bliver stemningen derimod lidt for jagende og skarp for mig.«</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Gætte fagord</h5>
@@ -1193,19 +1193,19 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>I stedet for: »Høres ligesom rart / surt ud.«</strong>
-              <span>Bedre: »På det stedet er det noget som gnider lidt for mig – urolig, næsten som at miste balancen et øjeblik.«</span>
+              <span>Bedre: »På det sted er det noget som gnider lidt for mig – urolig, næsten som at miste balancen et øjeblik.«</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>I stedet for: »Skikkelig kedelig.«</strong>
+              <strong>I stedet for: »Virkelig kedeligt.«</strong>
               <span>Bedre: »Det bliver meget længe i samme stemning; jeg går og venter på et lille brud eller skifte.«</span>
             </div>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>I stedet for: »Kun helt sygt fint!«</strong>
-              <span>Bedre: »I den overgang åbner rummet sig skikkelig op – pludselig kan jeg træke pusten dybt.«</span>
+              <span>Bedre: »I overgangen åbner lyden sig. Det føles, som om jeg pludselig kan trække vejret helt ned i maven.«</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1237,7 +1237,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Huskeseddel til næste musiksamtale (4 enkle spørgsmål)</h4>
-          <p>Når ordene stopper op, plukker du kun ud <strong>ét</strong> af disse fire spørgsmåler:</p>
+          <p>Når ordene stopper op, plukker du kun ud <strong>ét</strong> af disse fire spørgsmål:</p>
           <ul class="article-steps-list">
             <li><strong>Farve og følelse:</strong> Er det mest varmt, blødt og mørkt – eller lyst, kølig og spidst?</li>
             <li><strong>Rum:</strong> Virker det trangt og nært – eller vidt, åbent og luftig?</li>

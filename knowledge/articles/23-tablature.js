@@ -531,7 +531,7 @@ registerArticle({
         </div>
 
         <h3>5. Tjek mistenkelige steder enkeltvis</h3>
-        <p>Klinger noget surt, spil kun denne tone og den lige før. Prøv derefter ét bånd højere og ét bånd lavere. Ofte er det kun snak om ét bånd fejl eller nabostrengen.</p>
+        <p>Klinger noget surt, spil kun denne tone og den lige før. Prøv derefter ét bånd højere og ét bånd lavere. Ofte drejer det sig ofte kun om ét bånd fejl eller nabostrengen.</p>
         <div class="article-highlight-box tab-example">
           <div data-tab-figure="checkPlayed"></div>
           <h4>Løsningen</h4>

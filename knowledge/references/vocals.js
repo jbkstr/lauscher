@@ -397,7 +397,7 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Det første instrument</span>
       </div>
       <h4>Hvordan menneskestemmen lager lyd</h4>
-      <p>Din stemme samler tre mekanisk-akustiske systemer i ét levende instrument. I modsætning til en guitar eller fløjte ændrer »resonanskassen« form på millisekunder – og former samtidig tonehøjde, lydstyrke, overtonerikdom samt vokaler og konsonanter.</p>
+      <p>Din stemme samler tre mekanisk-akustiske systemer i ét levende instrument. I modsætning til en guitar eller fløjte ændrer »resonanskassen« form på millisekunder – og former samtidig tonehøjde, lydstyrke, rigdom på overtoner samt vokaler og konsonanter.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -406,11 +406,11 @@ registerRenderers("vocals", {
         </div>
         <div class="physics-fact-item">
           <strong>2. Svingningskilden (strubehoved &amp; stemmebånd)</strong>
-          Inde i strubehovedet spændes to elastiske <em>stemmebånd</em>. Luftstrømmen trækker dem blødt sammen og åbner dem i pulser (100–1 000 gange i sekundet via <em>Bernoulli-effekten</em>), noget som skaber en rå, overtonerik grundklang.
+          Inde i strubehovedet spændes to elastiske <em>stemmebånd</em>. Luftstrømmen trækker dem blødt sammen og åbner dem i pulser (100–1 000 gange i sekundet via <em>Bernoulli-effekten</em>), noget som skaber en rå, overtonerig grundklang.
         </div>
         <div class="physics-fact-item">
           <strong>3. Resonatoren (ansatsrør &amp; formanter)</strong>
-          Svælg, mund- og næsehule filtrerer denne grundklangen. Ved at flytte tunge, kæbe, læber og blød gane forskyves akustiske resonanstopper kaldt <em>formanter</em> – sådan bliver en varm »O« til en lys »I«.
+          Svælg, mund- og næsehule filtrerer denne grundklang. Ved at flytte tunge, kæbe, læber og blød gane forskyves akustiske resonanstopper kaldt <em>formanter</em> – sådan bliver en varm »O« til en lys »I«.
         </div>
         <div class="physics-fact-item">
           <strong>4. Sangerformanten (~3 000 Hz)</strong>
@@ -434,7 +434,7 @@ registerRenderers("vocals", {
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Bryststemme (modalt register, M1)</strong>
-          Hele muskelmassen i stemmebåndene svinger med. Det giver en varm, kraftfuld, overtonerik klang – vores naturlige taleregister og den stabile basen i dybt og midterste beliggenhed.
+          Hele muskelmassen i stemmebåndene svinger med. Det giver en varm, kraftfuld, overtonerig klang – vores naturlige taleregister og den stabile basen i dybt og midterste beliggenhed.
         </div>
         <div class="physics-fact-item">
           <strong>Hovedstemme &amp; falset (M2)</strong>
@@ -442,7 +442,7 @@ registerRenderers("vocals", {
         </div>
         <div class="physics-fact-item">
           <strong>Blandingsstemme (Mix / Voix mixte)</strong>
-          Bygger en smidig bro over den vokale <em>passaggio</em> (registerovergangen). Afbalanceret muskelbrug holder klangfarven sammenhængende fra bund til top uden brat knek.
+          Bygger en smidig bro over den vokale <em>passaggio</em> (registerovergangen). Afbalanceret muskelbrug holder klangfarven sammenhængende fra bund til top uden brat knæk.
         </div>
         <div class="physics-fact-item">
           <strong>Belting (pop, musical, gospel)</strong>
@@ -465,7 +465,7 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Stemmegrupper &amp; stemmeomfang</span>
       </div>
       <h4>I koret: SATB-stemmegrupper &amp; stemmeomfang</h4>
-      <p>Blandede kor verden over følger <strong>SATB</strong>-inddelingen – opkaldt ovenfra og ned efter de fire hovedstemmene. Store symfoniske kor deler ofte hver stemme videre i Divisi I (højere) og II (lavere), som giver otte stemmer: <em>SSAATTBB</em>.</p>
+      <p>Blandede kor verden over følger <strong>SATB</strong>-inddelingen – opkaldt ovenfra og ned efter de fire hovedstemmer. Store symfoniske kor deler ofte hver stemme videre i Divisi I (højere) og II (lavere), som giver otte stemmer: <em>SSAATTBB</em>.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">

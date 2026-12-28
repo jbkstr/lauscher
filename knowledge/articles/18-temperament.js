@@ -29,7 +29,7 @@ registerArticle({
     "es": "Afinación justa y temperamento igual, la coma pitagórica y qué significa «Sweetened» en el afinador",
     "it": "Intonazione naturale e temperamento equabile, il comma pitagorico e cosa significa «Sweetened» nell’accordatore",
     "nl": "Reine en gelijkzwevende stemming, het komma van Pythagoras en wat “Sweetened” in het stemapparaat betekent",
-    "da": "Ren og ligesvævende stemning, det pythagoræiske kommaet og hvad »Sweetened« betyder i tuneren",
+    "da": "Ren og ligesvævende stemning, det pythagoræiske komma og hvad »Sweetened« betyder i tuneren",
     "no": "Ren og likesvevende stemming, det pytagoreiske kommaet og hva «Sweetened» betyr i stemmeapparatet",
     "pl": "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
     "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
@@ -537,11 +537,11 @@ registerArticle({
 
         <h3>Problemet: Tolv kvinter går ikke op</h3>
         <p>
-          Stabler man tolv rene kvinter oven på hinanden (C – G – D – A – E – …), havner man tilbage på C, syv oktaver højere. Egentlig. I virkeligheden er kvinttårnet et lille stykke for højt: (3/2)¹² bliver omtrent 129,75, mens syv oktaver er præcis 2⁷ = 128. Denne glippen på rundt 23,5 cent – næsten en kvart halvtone – kaldes <strong>pythagoræisk komma</strong>.
+          Stabler man tolv rene kvinter oven på hinanden (C – G – D – A – E – …), havner man tilbage på C, syv oktaver højere. Egentlig. I virkeligheden er kvinttårnet et lille stykke for højt: (3/2)¹² bliver omtrent 129,75, mens syv oktaver er præcis 2⁷ = 128. Denne forskel på rundt 23,5 cent – næsten en kvart halvtone – kaldes <strong>pythagoræisk komma</strong>.
         </p>
         <div class="article-highlight-box">
           <h4>Lyttetjek: kommaet</h4>
-          <p>Først den almindelige C-en, derefter begge samtidig: C-en til sidst af tolv rene kvinter (hentet tilbage til udgangsoktaven) sammen med originalen. Svævningen er glippen som må forsvinde et sted i systemet.</p>
+          <p>Først den almindelige C-en, derefter begge samtidig: C-en i slutningen af tolv rene kvinter (hentet tilbage til udgangsoktaven) sammen med originalen. Svævningen er glippen som må forsvinde et sted i systemet.</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original-C</button>
             <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kvint-C + original-C</button>
@@ -557,7 +557,7 @@ registerArticle({
         </ul>
         <div class="article-highlight-box">
           <h4>Lyttetjek: ren mod ligesvævende</h4>
-          <p>Læg mærke til den hurtige flagringen i den ligesvævende terts – i den rene terts står klangen stille. På kvintene er forskellen meget mindre.</p>
+          <p>Læg mærke til den hurtige flagring i den ligesvævende terts – i den rene terts står klangen stille. På kvinterne er forskellen meget mindre.</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Ren stor terts (5 : 4)</button>
             <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Ligesvævende stor terts</button>
@@ -572,7 +572,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Pythagoræisk (middelalder)</h5>
-            <p>Rene kvinter, men meget skarpe tertser – passende til musik som først og fremst byggede på kvinter og oktaver.</p>
+            <p>Rene kvinter, men meget skarpe tertser – passende til musik som først og fremmest byggede på kvinter og oktaver.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Middeltone (renæssance &amp; tidlig barok)</h5>

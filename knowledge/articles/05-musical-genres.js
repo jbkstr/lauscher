@@ -143,7 +143,7 @@ registerArticle({
     }),
     da: () => renderMusicalGenresArticle({
       heading: "Hvad kan instrumenterne fortelle dig?",
-      lead: "En violin og et piano spiller sammen. Gør det stykke automatisk til en sonate? Besætningen giver dig et første spor. Også anledningen, teksten og opbygningen hjælper dig med at kende igen genren eller værktypen.",
+      lead: "En violin og et piano spiller sammen. Gør det stykke automatisk til en sonate? Besætningen giver dig et første spor. Også anledningen, teksten og opbygningen hjælper dig med at genkende genren eller værktypen.",
       exampleTitle: "Ét værk, tre spørgsmål",
       example: "Hvad er Beethovens femte? En symfoni – det er genren. Hvordan er første sats bygget op? Den følger sonatesatsformen. Hvilken epoke tilhører den? Wienerklassicismen.",
       demos: "Knapperne spiller korte eksempler skrevet for denne artikel. Anbefalingerne er hele værk du kan udforske på egen hånd.",
@@ -158,7 +158,7 @@ registerArticle({
       waltz: ["Vals", "En vals er en dans i tredelt taktart. Melodien bruger her de samme toner som marchen. Hvor mange lette akkorder følger nu efter hver bastone?", "Tredelt taktart"],
       suite: ["Suite", "En suite samler flere fritstående stykker. En baroksuite indeholder ofte danser som allemande, courante, sarabande og gigue. En suite kan også bestå af musik fra en ballet."],
       voices: "Hvilken historie fortæller stemmen?",
-      lied: ["Kunstsang (Lied)", "En kunstsang, på tysk kaldt Lied, sætter ofte musik til et digt for sangstemme og piano. Pianoet kan male stemningen eller kommentere teksten. Her gentager pianoet den ordløse sanglinjen.", "Stemme og piano"],
+      lied: ["Kunstsang (Lied)", "En kunstsang, på tysk kaldt Lied, sætter ofte musik til et digt for sangstemme og piano. Pianoet kan male stemningen eller kommentere teksten. Her gentager pianoet den ordløse sanglinje.", "Stemme og piano"],
       opera: ["Opera", "Sangere spiller roller i et drama på scenen. Recitativet følger ofte talerytmen. I en arie kan en rollefigur dvæle længere ved en følelse."],
       oratorio: ["Oratorium", "Solister, kor og orkester fortæller ofte en bibelsk historie, som regel uden scenografi. Oratorier indeholder også arier og recitativer. På én enkelt arie hører man sjældent om det er en opera eller et oratorium."],
       texts: "Hvilken tekst sættes det musik til?",
@@ -166,7 +166,7 @@ registerArticle({
       mass: ["Messe", "En messe sætter musik til liturgiske tekster som Kyrie, Gloria, Credo, Sanctus og Agnus Dei. Hør hvordan fire korstemmer bevæger sig sammen i samme rytme fra akkord til akkord.", "Fire korstemmer"],
       requiem: ["Rekviem", "Et rekviem var oprindelig en dødsmesse. Navnet kommer fra åbningsordene »Requiem aeternam«, som betyder evig hvile. Senere komponister har også skrevet mindeværk med frit valgte tekster."],
       tipTitle: "Lyt én gang til",
-      tip: "Sammenlign symfonien og solokoncerten. Hvem svarer på den samme åbningen? I et helt værk kan du lytte efter om det instrument stadig tager ledelsen. En kort solo alene er ikke nok til at kende igen en solokoncert.",
+      tip: "Sammenlign symfonien og solokoncerten. Hvem svarer på den samme åbning? I et helt værk kan du lytte efter om det instrument stadig tager ledelsen. En kort solo alene er ikke nok til at genkende en solokoncert.",
       more: "Orkestre og ensembler"
     }),
     no: () => renderMusicalGenresArticle({

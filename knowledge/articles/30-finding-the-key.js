@@ -408,7 +408,7 @@ registerArticle({
         </div>
 
         <h3>Dur eller mol?</h3>
-        <p>Nyn den samme grundtone til begge afslutninger. Fløjten lander på D begge gangene. Lyt efter den højeste pianotone i den sidste akkord.</p>
+        <p>Nyn den samme grundtone til begge afslutninger. Fløjten lander på D begge gange. Lyt efter den højeste pianotone i den sidste akkord.</p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ d-dur</button>
           <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ d-mol</button>

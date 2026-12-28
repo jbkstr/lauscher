@@ -355,7 +355,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
         <li><strong>Bestemme toneart:</strong> Læs tonearten ud fra fortegnene. Samme fortegn kan stå for dur eller mol.</li>
         <li><strong>Genkende skala:</strong> Halvtonetrinene afslører typen.</li>
         <li><strong>Læse taktart:</strong> Hver klamme markerer ét slag. Sådan genkender du for eksempel to halvnodeslag i 2/2-takt (alla breve) og fire fjerdedelsslag i 4/4-takt.</li>
-        <li><strong>Symboler &amp; spilleanvisninger:</strong> Dynamik, tempo, artikulation, forsiringer og forløbstegn som <strong>Segno</strong> og <strong>Coda</strong>. Som opslagsværk finder du <strong>Foredragstegn og symboler</strong> med lydeksempler i videnshubben.</li>
+        <li><strong>Symboler &amp; spilleanvisninger:</strong> Dynamik, tempo, artikulation, udsmykninger og forløbstegn som <strong>Segno</strong> og <strong>Coda</strong>. Som opslagsværk finder du <strong>Foredragstegn og symboler</strong> med lydeksempler i videnshubben.</li>
         <li><strong>Tabulatur:</strong> Læs tal og akkorder for guitar og bas, placer greb og skriv ned fraser efter gehør. Dette har egne vejledninger.</li>
       </ul>
 

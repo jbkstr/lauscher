@@ -12,7 +12,7 @@ registerArticle({
     "es": "¿Por qué no reconozco los intervalos en las canciones?",
     "it": "Perché non riconosco gli intervalli nelle canzoni?",
     "nl": "Waarom herken ik intervallen niet terug in liedjes?",
-    "da": "Hvorfor kender jeg ikke igen intervaller i sanger?",
+    "da": "Hvorfor genkender jeg ikke intervaller i sange?",
     "no": "Hvorfor kjenner jeg ikke igjen intervaller i sanger?",
     "pl": "Dlaczego nie rozpoznaję interwałów w piosenkach?",
     "tr": "Şarkılarda aralıkları neden tanıyamıyorum?",
@@ -46,7 +46,7 @@ registerArticle({
     "es": "Intervalos en canciones",
     "it": "Intervalli nelle canzoni",
     "nl": "Intervallen in liedjes",
-    "da": "Intervaller i sanger",
+    "da": "Intervaller i sange",
     "no": "Intervaller i sanger",
     "pl": "Interwały w piosenkach",
     "tr": "Şarkılarda aralıklar",
@@ -449,7 +449,7 @@ registerArticle({
         </div>
 
         <h3>Hører du allerede næste tone?</h3>
-        <p>Nu stopper fløjten efter C-en. Se for dig hvordan næste tone klinger, og syng den på »la«. Spil så hele frasen og syng med fløjten mens pianoet spiller til.</p>
+        <p>Nu stopper fløjten efter C-en. Forestil dig hvordan næste tone klinger, og syng den på »la«. Spil så hele frasen og syng med fløjten mens pianoet spiller til.</p>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ Til og med C</button>
           <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Tjek med piano</button>
@@ -474,7 +474,7 @@ registerArticle({
         </div>
 
         <h3>Næste gang du hører en sang</h3>
-        <p>Find en lang tone i omkvædet. Spol nogle sekunder tilbage. Syng kun tonen lige før og så den lange tone. Gentag de to toner på »la« uden teksten. Nu har du laget din egen intervaløvelse af sangen.</p>
+        <p>Find en lang tone i omkvædet. Spol nogle sekunder tilbage. Syng kun tonen lige før og så den lange tone. Gentag de to toner på »la« uden teksten. Nu har du lavet din egen intervaløvelse af sangen.</p>
       </div>
     `,
     no: `

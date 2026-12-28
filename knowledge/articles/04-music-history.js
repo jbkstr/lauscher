@@ -119,10 +119,10 @@ registerArticle({
       baroque: ["Barokken", "De første offentlige operahusene åbnet i Venezia. Fra Vivaldi til Bach brugte komponister ofte basso continuo. Instrumenter som cembalo eller lut spillede akkorder over en baslinje. Her flytter et kort motiv sig trinvis nedad over bassen. Det kaldes en sekvens.", "Sekvens"],
       classical: ["Wienerklassicismen", "Haydn, Mozart og Beethoven formet koncertlivet i Wien. Lyt til de brudte akkorder i akkompagnementet. Melodien over starter to gange på samme måte. Hvilken afslutning lyder som et spørgsmål, og hvilken som et svar?", "Spørgsmål og svar"],
       romantic: ["Romantikken", "I saloner og koncertsaler fik pianister melodierne til at synge. Clara Schuman og Frédéric Chopin optrådte begge som pianister. Følg overstemmen mens den synker i halvtoner før den stiger igen til slut.", "Kromatisk linje"],
-      modern: ["Tidlig modernisme", "Komponister i Paris eksperimenterede med klangfarve og rytme. Stravinskijs ballet Forårsofferet er fuld af uventede accenter. Tæl otte jævne slag her. Accentene deler dem i to grupper på tre og én gruppe på to.", "Accenter 3 + 3 + 2"],
-      contemporary: ["Efterkrigstiden til i dag", "Elektronisk musik, minimalisme og mange andre retninger lever side om side. Steve Reich arbejder med gentoge mønstre. Caroline Shaw kombinerer sang, tale og hvisking i Partita for 8 Voices. I dette eksemplet får mønsteret én ny tone for hver gentagelse.", "Voksende mønster"],
+      modern: ["Tidlig modernisme", "Komponister i Paris eksperimenterede med klangfarve og rytme. Stravinskijs ballet Forårsofferet er fuld af uventede accenter. Tæl otte jævne slag her. Accenterne deler dem i to grupper på tre og én gruppe på to.", "Accenter 3 + 3 + 2"],
+      contemporary: ["Efterkrigstiden til i dag", "Elektronisk musik, minimalisme og mange andre retninger lever side om side. Steve Reich arbejder med gentagne mønstre. Caroline Shaw kombinerer sang, tale og hvisking i Partita for 8 Voices. I dette eksempel får mønsteret én ny tone for hver gentagelse.", "Voksende mønster"],
       tipTitle: "Ét spor er sjældent nok",
-      tip: "Sammenlign barokeksemplet med det minimalistiske eksemplet. Begge bruger gentagelse. Flytter motivet sig til en anden tonehøjde, eller bliver det længere? Beskriv det du hører før du prøver at placere musikken i en epoke.",
+      tip: "Sammenlign barokeksemplet med det minimalistiske eksempel. Begge bruger gentagelse. Flytter motivet sig til en anden tonehøjde, eller bliver det længere? Beskriv det du hører før du prøver at placere musikken i en epoke.",
       world: "Verdens musiksystemer"
     }),
     no: () => renderMusicHistoryArticle({

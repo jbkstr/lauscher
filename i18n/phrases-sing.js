@@ -1785,7 +1785,7 @@ registerColocatedPhrases({
     ar: "أحسنت! الآن تمرينان فعليان مع بعض التلميحات.",
     nl: "Top! Zo meteen beginnen 2 echte opdrachten met zijwieltjes.",
     sv: "Toppen! Nu följer 2 riktiga uppgifter med lite extra stöd.",
-    da: "Stærkt! Straks starter 2 ægte opgaver med små støttehjul.",
+    da: "Stærkt! Straks starter 2 ægte opgaver med små hjælp.",
     no: "Sterkt! Straks starter 2 ekte oppgaver med små støttehjul.",
     el: "Υπέροχα! Τώρα έρχονται 2 κανονικές ασκήσεις με μικρή βοήθεια."
   },
