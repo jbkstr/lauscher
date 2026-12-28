@@ -2,9 +2,14 @@
 paths:
   - "js/learning-paths.js"
   - "js/categories.js"
+  - "js/categories-progress.js"
+  - "js/categories-intervals.js"
   - "js/categories-notation.js"
+  - "js/categories-quickmix.js"
   - "js/knowledge-ui.js"
   - "js/exam.js"
+  - "js/exam-setup.js"
+  - "js/exam-review.js"
 ---
 
 # Ansichten

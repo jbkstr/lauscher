@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.66.0-beta-b85-fece37bc9b29";
+const CACHE_NAME = "lauscher-0.66.0-beta-b85-f4f175fa8b1d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -107,7 +107,10 @@ const PRECACHE_URLS = [
   "./js/tab-place.js",
   "./js/tab-dictation.js",
   "./js/tutorial.js",
+  "./js/profile-dropdowns.js",
   "./js/profile.js",
+  "./js/custom-theme-editor.js",
+  "./js/profile-backup.js",
   "./app.js",
   "./js/warmup.js",
   "./js/metronome.js",
@@ -176,7 +179,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=4aabd3d7cdae",
+  "./index.html": "./index.html?h=47d36ca8c200",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -273,7 +276,10 @@ const PRECACHE_KEYS = {
   "./js/tab-place.js": "./js/tab-place.js?h=0a8c9a7d36e5",
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=50191b5f6c17",
   "./js/tutorial.js": "./js/tutorial.js?h=d9ddaaeec711",
-  "./js/profile.js": "./js/profile.js?h=3af2e301ec83",
+  "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=aa01ac869900",
+  "./js/profile.js": "./js/profile.js?h=fac3a6a27eec",
+  "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=eee284a72ad5",
+  "./js/profile-backup.js": "./js/profile-backup.js?h=375520cffb91",
   "./app.js": "./app.js?h=5ba687cf70ed",
   "./js/warmup.js": "./js/warmup.js?h=5bcff74f3598",
   "./js/metronome.js": "./js/metronome.js?h=abef6754cca4",

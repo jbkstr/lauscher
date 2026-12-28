@@ -207,17 +207,17 @@ const SUITES = {
   },
   "a11y-focus": {
     title: "Fokus beim Seitenwechsel und Neuaufbau, Listentasten, Namen & Zustände",
-    files: ["js/a11y-focus.js", "js/exercise-stage.js", "js/profile.js"]
+    files: ["js/a11y-focus.js", "js/exercise-stage.js", "js/profile.js", "js/profile-dropdowns.js"]
   },
 
   // ---------- Daten & Profil ----------
   "profile": {
     title: "Profil, Sicherung, Migrationen & Speicherfehler",
-    files: ["js/profile.js", "js/catalogs.js", "js/hearing-comparison-storage.js", "js/state.js"]
+    files: ["js/profile.js", "js/profile-dropdowns.js", "js/profile-backup.js", "js/catalogs.js", "js/hearing-comparison-storage.js", "js/state.js"]
   },
   "practice-stats": {
     title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
-    files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/themes-mascot.js",
+    files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/profile-backup.js", "js/themes-mascot.js",
       "js/onboarding.js", "js/reminders.js", "js/daily-round.js", "js/categories.js", "js/categories-progress.js"]
   },
   "achievements": {
@@ -226,7 +226,7 @@ const SUITES = {
   },
   "themes": {
     title: "Themes, Hell/Dunkel & eigene Farben",
-    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "index.html", "css/color-vision.css"]
+    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "js/custom-theme-editor.js", "index.html", "css/color-vision.css"]
   },
   "reminders": {
     title: "Lokale Übe-Erinnerungen",

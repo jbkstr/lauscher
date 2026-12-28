@@ -2,6 +2,9 @@
 paths:
   - "css/account-categories-hubs.css"
   - "js/profile.js"
+  - "js/profile-dropdowns.js"
+  - "js/custom-theme-editor.js"
+  - "js/profile-backup.js"
 ---
 
 # Konto und Einstellungen

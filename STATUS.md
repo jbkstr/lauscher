@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Monolithen aufteilen** (`code_refactoring_recommendations`): Fertig: `audio.js`, `js/categories.js`, `js/exam.js` (`exam-setup`, `exam-review`). Offen: `js/profile.js`.
+- **Monolithen aufteilen** (`code_refactoring_recommendations`): Alle 4 Pakete fertig (`audio.js`, `js/categories.js`, `js/exam.js`, `js/profile.js` in 15 fokussierte Module). Bereit für PR nach Freigabe.
 
 ## Offen am Mac
 
