@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Fixed**
+- EQ, volume balance, reverb and compression now show their own task, mix style and level instead of a harmonic interval question. Holding Enter after a correct answer no longer starts the comparison playback.
+
 **Improved**
 - Screenshot library 3.1 adds the band mixing overview and the three layers of the Shepard scale. The melody dictation example now shows feedback for the second of four bars.
 

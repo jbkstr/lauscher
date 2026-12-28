@@ -23,6 +23,29 @@ function isBandProductionMode(mode) {
   return m === "prod-soundstage" || STUDIO_BAND_MODES.includes(m);
 }
 
+// Kurze Aufgabe bei den Antwortknöpfen. Die Bühne darüber wechselt beim Hören und Auflösen.
+function getStudioBandPrompt(ex) {
+  switch (ex.type) {
+    case "prod-eq-mix":
+      return ex.allowCut
+        ? tr("Welches Band ist lauter oder leiser?", "Which band is boosted or cut?")
+        : tr("Welches Frequenzband ist im Mix angehoben?", "Which frequency band is boosted in the mix?");
+    case "prod-balance":
+      if (ex.level === 4) return tr("Gleiche beide Spuren an die Referenz an.", "Match both tracks to the reference.");
+      if (ex.level === 3) return tr("Gleiche die Spur an die Referenz an.", "Match the track to the reference.");
+      return tr("Wie stark weicht der Pegel ab?", "How far off is the level?");
+    case "prod-reverb":
+      if (ex.level === 4) return tr("Ordne die drei Instrumente nach Tiefe.", "Place the three instruments by depth.");
+      if (ex.level === 3) return tr("Wie groß klingt der Raum?", "How big does the room sound?");
+      return tr("Wie nah klingt das Instrument?", "How close does the instrument sound?");
+    case "prod-comp":
+      if (ex.level === 1) return tr("Welcher Mix ist komprimiert?", "Which mix is compressed?");
+      if (ex.level === 2) return tr("Wie stark ist die Kompression?", "How much compression do you hear?");
+      if (ex.level === 3) return tr("Wie schnell setzt die Kompression ein?", "How fast is the attack?");
+      return tr("Wie klingt die Kompression?", "What does the compression sound like?");
+  }
+}
+
 /**
  * Frequenzbänder, in denen das jeweilige Instrument der Band-Loops klar hörbare Energie trägt
  * (genutzt in prod-eq-mix Stufe 4: Einzelspur-EQ im Mix).
@@ -290,6 +313,7 @@ function finalizeStudioBandCorrect(ex, {
   state.exerciseSolved = true;
   ex.studioBypassed = false;
   ex.studioCompareMode = "mix";
+  syncStudioRefButtonUI(false, null, getExerciseModeHandler(ex.type, "referenceButtonLabel")(ex));
   if (typeof clearWhySoundPick === "function") clearWhySoundPick(ex);
 
   const shouldAutoContinue = Boolean(state?.settings?.autoNextAfterCorrect || state?.settings?.loop);

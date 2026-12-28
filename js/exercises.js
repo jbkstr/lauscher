@@ -1420,7 +1420,7 @@ function syncExerciseModuleHeaderControls(ex, flags) {
     document.getElementById("loopToggleBtn")?.classList.add("btn-active");
   }
   state._lastAutoLoopMode = ex.type;
-  const compactTouchControls = /^(?:interval-(?:melodic(?:-down)?|harmonic|drone)|notation-interval-.+|solfege|intonation|prod-comp)$/.test(ex.type);
+  const compactTouchControls = isStudioBand || /^(?:interval-(?:melodic(?:-down)?|harmonic|drone)|notation-interval-.+|solfege|intonation)$/.test(ex.type);
   document.getElementById("viewExercise")?.classList.toggle("compact-touch-controls", compactTouchControls);
 
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-solfege", isSolfege || isMelody);
@@ -1588,6 +1588,7 @@ function syncExerciseTransportButtons(ex, flags) {
     tonicRefBtn.classList.toggle("hidden", isNotation && !showNotationRef);
     tonicRefBtn.classList.remove("click-muted");
     if (!isProdEqNoise) tonicRefBtn.classList.remove("btn-active");
+    if (!flags.isStudioBand) tonicRefBtn.removeAttribute("aria-pressed");
   }
 
   if (isNotationRhythmEntry) {
@@ -1637,6 +1638,9 @@ function syncExerciseTransportButtons(ex, flags) {
   } else if (isIntonation) {
     if (tonicRefLabel) tonicRefLabel.textContent = typeof getIntonationRefTag === "function" ? getIntonationRefTag(ex) : tr("Bordun", "Drone");
     if (tonicRefBtn) tonicRefBtn.title = tr("Nur den Bezugsklang ohne Zielton anhören", "Hear the reference sound without the target tone");
+  } else if (flags.isStudioBand) {
+    // Der Studio-Modus setzt Beschriftung und Schaltzustand mit der Bühne.
+    tonicRefBtn?.removeAttribute("title");
   } else if (isProdSoundstage) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("L / R Test", "L / R Check");
     if (tonicRefBtn) tonicRefBtn.title = tr("Kurzer Links-/Rechts-Test für Kopfhörer und Stereo-Ausgabe", "Quick Left/Right check for headphones and stereo output");
@@ -2013,10 +2017,14 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
     if (moduleTitleEl) moduleTitleEl.textContent = tr("A/B-Referenz (Noise)", "A/B Reference (Noise)");
     if (targetBadgeEl) targetBadgeEl.textContent = ex.keyName;
     document.getElementById("inputPromptText").textContent = tr("Welche Frequenz wird per EQ angehoben?", "Which frequency is boosted by the EQ?");
-  } else if (isProdSoundstage) {
+  } else if (flags.isBandProd) {
     barsGrid.classList.add("hidden");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Stereobild & Panorama", "Soundstage & Panorama");
+    if (moduleTitleEl) moduleTitleEl.textContent = getLocalizedExamModeName(ex.type);
     if (targetBadgeEl) targetBadgeEl.textContent = `${ex.keyName} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`;
+    if (flags.isStudioBand) {
+      document.getElementById("inputPromptText").textContent = getStudioBandPrompt(ex);
+      return;
+    }
     document.getElementById("inputPromptText").textContent = ex.level === 4
       ? tr("Ordne die 3 Instrumente im Panorama ein:", "Place the 3 instruments in the stereo field:")
       : (ex.level === 3
@@ -2159,6 +2167,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
     isCadence, isSingMatch, isMidiPlay, isCustomIntervalEx, isCustomSolfegeEx, isChordRootEx
   } = flags;
   barsGrid.innerHTML = "";
+  if (flags.isBandProd) return;
   if (isPhraseListeningMode(ex.type)) {
     barsGrid.innerHTML = buildPhrasePanel(ex);
   } else if (isNotationTheoryMode(ex.type)) {

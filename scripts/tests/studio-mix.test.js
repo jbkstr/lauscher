@@ -79,6 +79,36 @@ module.exports = (t) => {
 
   t.suite("studio-mix");
 
+  t.test("Studio: Übungskopf, Stil, Stufe und Aufgabe statt Intervallfrage in allen 16 Stufen", { tier: "fast" }, () => {
+    const previous = sb.document.getElementById;
+    const prevLang = appState.settings.language;
+    const nodes = { moduleTitleText: t.createStubElement(), targetBarBadge: t.createStubElement(), inputPromptText: t.createStubElement() };
+    try {
+      sb.document.getElementById = id => nodes[id] || null;
+      for (const lang of ["de", "en"]) {
+        appState.settings.language = lang;
+        for (const type of getLex("STUDIO_BAND_MODES")) {
+          for (const level of [1, 2, 3, 4]) {
+            const ex = { type, level, keyName: "Jazz", allowCut: level > 1 };
+            const grid = t.createStubElement();
+            const flags = sb.buildExerciseRenderFlags(ex);
+            sb.syncExerciseModuleTitlesAndPrompts(ex, flags, grid);
+            sb.renderExerciseBarsGridContent(ex, flags, grid);
+            assert.equal(nodes.moduleTitleText.textContent, sb.getLocalizedExamModeName(type));
+            assert.equal(nodes.targetBarBadge.textContent, `Jazz • ${lang === "de" ? "Stufe" : "Level"} ${level}`);
+            assert.ok(grid.classList.contains("hidden"));
+            const prompt = nodes.inputPromptText.textContent;
+            assert.ok(prompt && !/intervall?/i.test(prompt), `${type} ${level}: ${prompt}`);
+            assert.equal(prompt, sb.getStudioBandPrompt(ex));
+          }
+        }
+      }
+    } finally {
+      sb.document.getElementById = previous;
+      appState.settings.language = prevLang;
+    }
+  });
+
   t.test("Band-Arrangements: neutralBalance ohne Panning-Boost & dynamicAccent spreizt Dynamik", { tier: "fast" }, () => {
     const std = sb.buildSoundstageArrangement("soul-funk", 0, {}, ["guitar"]);
     const neutral = sb.buildSoundstageArrangement("soul-funk", 0, {}, ["guitar"], { neutralBalance: true });
