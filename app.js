@@ -30,26 +30,14 @@ const _pwaUpdateState = {
 };
 
 function canApplyPwaUpdateNow() {
-  if (isHearingComparisonActive()) return false;
-  if (typeof isMusicalEncorePlaying === "function" && isMusicalEncorePlaying()) return false;
-  if (typeof isClosingMusicActive === "function" && isClosingMusicActive()) return false;
-  if (typeof isListeningPauseActive === "function" && isListeningPauseActive()) return false;
-  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return false;
-  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) return false;
+  if (typeof hasActiveRegisteredSession === "function" && hasActiveRegisteredSession({ forPwaUpdate: true })) {
+    return false;
+  }
   if (typeof _openMixMenuId !== "undefined" && _openMixMenuId) return false;
   if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey) return false;
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
-    if (state.listenOnly?.active) return false;
-    if (state.isPlaying || state.currentExercise?.pulseSession || state.metronome?.running) return false;
-  }
-  if (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting)) return false;
-  if (typeof audioEngine !== "undefined" && typeof audioEngine?.isDroneGeneratorRunning === "function" && audioEngine.isDroneGeneratorRunning()) {
-    return false;
-  }
-  if (typeof audioEngine !== "undefined" && audioEngine?.activeStudioMixSession && !audioEngine.activeStudioMixSession.stopped) {
-    return false;
   }
   if (typeof document !== "undefined") {
     const onboarding = document.getElementById("welcomeOnboarding");
@@ -229,8 +217,12 @@ function initPwaServiceWorker() {
           const worker = readyReg?.active;
           if (!worker || typeof worker.postMessage !== "function") return;
           const lang = typeof state !== "undefined" && state?.settings?.language ? state.settings.language : "de";
-          const urls = ["./knowledge/dist/knowledge-de.js", "./legal.js"];
+          const urls = ["./knowledge/dist/knowledge-de.js"];
           if (lang && lang !== "de") urls.push(`./knowledge/dist/knowledge-${lang}.js`);
+          document.querySelectorAll("script[data-lazy-module][data-lazy-src]").forEach((el) => {
+            const src = el.getAttribute("data-lazy-src");
+            if (src) urls.push(src.startsWith("./") ? src : `./${src}`);
+          });
           try { worker.postMessage({ type: "WARM_RUNTIME", urls }); } catch (_) {}
         }).catch(() => {});
       }
@@ -320,23 +312,11 @@ function handleAudioSessionInterrupted(ctxState) {
   if (ctxState === "interrupted") {
     if (typeof stopAllAudioSessionsForBackground === "function") {
       stopAllAudioSessionsForBackground({ reason: "interrupted" });
-    } else {
-      interruptHearingComparison();
-      if (typeof stopMusicalEncore === "function") stopMusicalEncore();
-      stopClosingMusic()?.();
-      interruptListeningPause();
-      cancelExerciseHaptics();
-      stopPlayback();
-      if (typeof stopMetronome === "function") stopMetronome();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
-      if (typeof stopTunerSession === "function") stopTunerSession();
-      if (typeof stopDroneSession === "function") stopDroneSession();
-      if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
-      if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
+    } else if (typeof stopRegisteredAudioSessions === "function") {
+      stopRegisteredAudioSessions({ reason: "interrupted" });
     }
   } else {
-    interruptHearingComparison();
+    if (typeof interruptHearingComparison === "function") interruptHearingComparison();
     if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   }
   if (document.visibilityState === "visible") armAudioUnlockListeners();
@@ -380,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
   populateMixCreatorControls();
 
   state.updateQuickStartLabel();
-  if (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded()) {
+  if (typeof renderKnowledgeHub === "function" && (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded())) {
     renderKnowledgeHub();
   }
   // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
@@ -433,136 +413,6 @@ document.addEventListener("DOMContentLoaded", () => {
     else openAccountSheet("mix");
   });
   if (typeof initPracticeMixControls === "function") initPracticeMixControls();
-
-  // Nutzer-Reiter: Eigene Themes (3 Speicherplätze) & RGBA Color-Picker
-  document.querySelectorAll("[data-editor-slot]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const idx = parseInt(btn.dataset.editorSlot, 10) || 0;
-      selectCustomThemeEditorSlot(idx);
-      renderCustomThemeEditor();
-    });
-  });
-
-  document.getElementById("customThemeNameInput")?.addEventListener("input", (e) => {
-    state.customThemeEditor.name = truncateUserText(e.target.value || "", 28, { trim: false });
-    renderCustomThemeMiniPreview();
-  });
-
-  document.getElementById("customThemeLoadTemplateBtn")?.addEventListener("click", () => {
-    state.customThemeEditor.colors = getThemeEditorTemplateColors(getSelectedCustomThemeTemplateKey());
-    if (state.customThemeEditor.activeRole) {
-      const activeRgba = parseCssColorToRgba(state.customThemeEditor.colors[state.customThemeEditor.activeRole]);
-      state.customThemeEditor.pickerHsv = rgbToHsv(activeRgba);
-    }
-    syncColorPickerUI();
-    if (state.customThemeEditor.open && state.customThemeEditor.livePreview) {
-      applyCustomThemeDraftPreview();
-    }
-  });
-
-  const bindRgbaChannelControl = (channelKey, rangeId, numId) => {
-    const onChannelInput = (rawVal) => {
-      const ed = state.customThemeEditor;
-      if (!ed.activeRole) return;
-      const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
-      if (channelKey === "a") {
-        cur.a = rangeId === numId ? clampAlpha(rawVal) : clampAlpha(parseFloat(rawVal));
-      } else {
-        cur[channelKey] = clampByte(rawVal);
-      }
-      setCustomThemeRoleColorFromRgba(cur, channelKey !== "a");
-    };
-    document.getElementById(rangeId)?.addEventListener("input", (e) => {
-      const val = channelKey === "a" ? (parseFloat(e.target.value) / 100) : e.target.value;
-      onChannelInput(val);
-    });
-    document.getElementById(numId)?.addEventListener("input", (e) => {
-      onChannelInput(e.target.value);
-    });
-  };
-  bindRgbaChannelControl("r", "cpRangeR", "cpNumR");
-  bindRgbaChannelControl("g", "cpRangeG", "cpNumG");
-  bindRgbaChannelControl("b", "cpRangeB", "cpNumB");
-  bindRgbaChannelControl("a", "cpRangeA", "cpNumA");
-
-  document.getElementById("cpHueSlider")?.addEventListener("input", (e) => {
-    const ed = state.customThemeEditor;
-    if (!ed.activeRole) return;
-    const h = Math.max(0, Math.min(360, parseInt(e.target.value, 10) || 0));
-    ed.pickerHsv = { ...(ed.pickerHsv || { h: 0, s: 100, v: 100 }), h };
-    const rgb = hsvToRgb(ed.pickerHsv);
-    const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
-    setCustomThemeRoleColorFromRgba({ ...rgb, a: cur.a }, false);
-  });
-
-  document.getElementById("cpNativeColorInput")?.addEventListener("input", (e) => {
-    const ed = state.customThemeEditor;
-    if (!ed.activeRole) return;
-    const parsed = parseCssColorToRgba(e.target.value);
-    const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
-    setCustomThemeRoleColorFromRgba({ r: parsed.r, g: parsed.g, b: parsed.b, a: cur.a }, true);
-  });
-
-  const svPad = document.getElementById("cpSvPad");
-  if (svPad) {
-    let svDragging = false;
-    const setPadSv = (s, v) => {
-      const ed = state.customThemeEditor;
-      if (!ed.activeRole) return;
-      const clampPct = value => Math.max(0, Math.min(100, Math.round(value)));
-      ed.pickerHsv = { h: ed.pickerHsv?.h || 0, s: clampPct(s), v: clampPct(v) };
-      const cur = parseCssColorToRgba(ed.colors[ed.activeRole]);
-      setCustomThemeRoleColorFromRgba({ ...hsvToRgb(ed.pickerHsv), a: cur.a }, false);
-    };
-    const updateSvFromPointer = (clientX, clientY) => {
-      const rect = svPad.getBoundingClientRect?.();
-      if (!rect || !rect.width || !rect.height) return;
-      setPadSv((clientX - rect.left) / rect.width * 100, (1 - (clientY - rect.top) / rect.height) * 100);
-    };
-    // ←/→ ändert die Sättigung, ↑/↓ die Helligkeit; mit Umschalt in Zehnerschritten
-    svPad.addEventListener("keydown", (e) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const { s = 0, v = 0 } = state.customThemeEditor.pickerHsv || {};
-      const step = e.shiftKey ? 10 : 1;
-      const next = {
-        ArrowLeft: [s - step, v], ArrowRight: [s + step, v], ArrowDown: [s, v - step], ArrowUp: [s, v + step],
-        PageDown: [s, v - 10], PageUp: [s, v + 10], Home: [0, v], End: [100, v]
-      }[e.key];
-      if (!next) return;
-      e.preventDefault();
-      setPadSv(...next);
-    });
-    svPad.addEventListener("pointerdown", (e) => {
-      svDragging = true;
-      svPad.setPointerCapture?.(e.pointerId);
-      updateSvFromPointer(e.clientX, e.clientY);
-    });
-    svPad.addEventListener("pointermove", (e) => {
-      if (svDragging) updateSvFromPointer(e.clientX, e.clientY);
-    });
-    const endSvDrag = () => { svDragging = false; };
-    svPad.addEventListener("pointerup", endSvDrag);
-    svPad.addEventListener("pointercancel", endSvDrag);
-  }
-
-  document.getElementById("customThemeLivePreviewChk")?.addEventListener("change", (e) => {
-    state.customThemeEditor.livePreview = Boolean(e.target.checked);
-    if (state.customThemeEditor.livePreview) {
-      applyCustomThemeDraftPreview();
-    } else {
-      applyThemeAndAppearance();
-    }
-  });
-
-  document.getElementById("customThemeSaveBtn")?.addEventListener("click", () => {
-    saveCustomThemeSlot();
-  });
-
-  document.getElementById("customThemeDeleteBtn")?.addEventListener("click", () => {
-    const idx = state.customThemeEditor.slotIndex;
-    closeCustomThemeEditor(true);
-    deleteCustomThemeSlot(idx);
-  });
 
   document.querySelectorAll("[data-notation]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -725,8 +575,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("openNashvilleBtn")?.addEventListener("click", () => {
     openNashvilleView("tools");
   });
-  initMetronomeEventListeners();
-  initFreeplayEventListeners();
   initFretboardEventListeners();
 
   // Wissens-Hub: Reiter (Theorie & Artikel / Instrumentenkunde) & Kacheln
@@ -930,19 +778,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("examConfirmAbortBtn")?.addEventListener("click", () => {
     abortCategoryExam();
-  });
-  document.getElementById("clearExamHistoryBtn")?.addEventListener("click", () => {
-    handleClearExamHistoryClick();
-  });
-  document.getElementById("confirmClearExamHistoryBtn")?.addEventListener("click", () => {
-    confirmClearExamHistory();
-  });
-  document.getElementById("cancelClearExamHistoryBtn")?.addEventListener("click", () => {
-    cancelClearExamHistory();
-  });
-  document.getElementById("toggleAllExamHistoryBtn")?.addEventListener("click", () => {
-    state.examHistoryShowAll = !state.examHistoryShowAll;
-    renderExamHistoryCard();
   });
 
   const loopBtn = document.getElementById("loopToggleBtn");
@@ -1232,7 +1067,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeSlotIdx = CUSTOM_THEME_SLOT_IDS.indexOf(state.settings.theme);
     const firstEmptyIdx = (state.profile?.customThemes || []).findIndex(slot => !slot);
     const targetSlot = activeSlotIdx >= 0 ? activeSlotIdx : (firstEmptyIdx >= 0 ? firstEmptyIdx : 0);
-    openCustomThemeEditor(targetSlot);
+    if (typeof openCustomThemeEditor === "function") {
+      if (typeof runLazyModuleInitOnce === "function") runLazyModuleInitOnce("custom-theme-editor");
+      openCustomThemeEditor(targetSlot);
+    } else if (typeof ensureLazyModuleLoaded === "function") {
+      ensureLazyModuleLoaded("custom-theme-editor").then((ok) => {
+        if (ok && state.currentView === "space" && typeof openCustomThemeEditor === "function") {
+          openCustomThemeEditor(targetSlot);
+        }
+      });
+    }
     setTimeout(() => {
       document.getElementById("spaceThemesCard")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
     }, 60);
@@ -1912,52 +1756,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tile) triggerTilePulse(tile);
   });
 
-  // Transport-Steuerung im Einsing-Helfer (#viewWarmup)
-  document.getElementById("warmupVoiceBtn")?.addEventListener("click", () => {
-    toggleWarmupPopover("warmupVoicePopover", "warmupVoiceBtn");
-  });
-  document.getElementById("warmupSoundBtn")?.addEventListener("click", () => {
-    toggleWarmupPopover("warmupSoundPopover", "warmupSoundBtn");
-  });
-  document.getElementById("warmupBpmBtn")?.addEventListener("click", () => {
-    toggleWarmupPopover("warmupBpmPopover", "warmupBpmBtn");
-  });
-
-  document.querySelectorAll("[data-warmup-voice]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setWarmupVoiceRange(btn.dataset.warmupVoice);
-    });
-  });
-
-  document.querySelectorAll("[data-warmup-sound]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setWarmupSoundMode(btn.dataset.warmupSound);
-    });
-  });
-
-  document.getElementById("warmupBpmSlider")?.addEventListener("input", (e) => {
-    setWarmupBpm(parseInt(e.target.value, 10) || WARMUP_DEFAULT_BPM);
-  });
-
-  document.getElementById("warmupKeyDownBtn")?.addEventListener("click", () => {
-    shiftWarmupTranspose(-1);
-  });
-  document.getElementById("warmupReplayStepBtn")?.addEventListener("click", () => {
-    replayWarmupRound();
-  });
-  document.getElementById("warmupKeyUpBtn")?.addEventListener("click", () => {
-    shiftWarmupTranspose(1);
-  });
-  document.getElementById("warmupPrevBtn")?.addEventListener("click", () => {
-    stepWarmupIndex(-1);
-  });
-  document.getElementById("warmupPlayBtn")?.addEventListener("click", () => {
-    toggleWarmupPlayPause();
-  });
-  document.getElementById("warmupNextBtn")?.addEventListener("click", () => {
-    stepWarmupIndex(1);
-  });
-
   // Leertaste als Takt-/Tap-Taste (Rhythmus) bzw. Start/Pause (Einsing-Helfer); Escape schließt Tutorial
   document.addEventListener("keydown", (e) => {
     const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
@@ -2008,13 +1806,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (state.currentView === "warmup") {
       e.preventDefault();
-      toggleWarmupPlayPause();
+      if (typeof toggleWarmupPlayPause === "function") toggleWarmupPlayPause();
       return;
     }
 
     if (state.currentView === "metronome") {
       e.preventDefault();
-      toggleMetronomePlayback();
+      if (typeof toggleMetronomePlayback === "function") toggleMetronomePlayback();
       return;
     }
 

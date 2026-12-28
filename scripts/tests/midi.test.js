@@ -554,4 +554,196 @@ module.exports = (t) => {
       appState.currentView = prevView;
     }
   });
+
+  t.test("parseMidiMessageBytes: alle 16 Kanäle, Pedal/CC, übrige Statusbytes, abgeschnittene Frames & Uint8Array", { tier: "fast" }, () => {
+    // Kanal-Maskierung über alle 16 Kanäle (0..15) für Note-On, Note-Off und CC
+    for (let ch = 0; ch < 16; ch++) {
+      const ev = sb.parseMidiMessageBytes([0x90 | ch, 60, 100, 0x80 | ch, 60, 64, 0xB0 | ch, 64, ch < 8 ? 0 : 127]);
+      assert.equal(ev.length, 3);
+      assert.deepEqual({ ...ev[0] }, { type: "noteon", midi: 60, velocity: 100, channel: ch });
+      assert.deepEqual({ ...ev[1] }, { type: "noteoff", midi: 60, velocity: 64, channel: ch });
+      assert.deepEqual({ ...ev[2] }, { type: "cc", cc: 64, value: ch < 8 ? 0 : 127, channel: ch });
+    }
+
+    // Uint8Array-Eingabe identisch zu Array, inkl. Pedal loslassen (CC 64 = 0) & Mod-Wheel (CC 1)
+    const u8 = new Uint8Array([0xB2, 64, 0, 1, 88]);
+    const ccEv = sb.parseMidiMessageBytes(u8);
+    assert.equal(ccEv.length, 2);
+    assert.deepEqual({ ...ccEv[0] }, { type: "cc", cc: 64, value: 0, channel: 2 });
+    assert.deepEqual({ ...ccEv[1] }, { type: "cc", cc: 1, value: 88, channel: 2 });
+
+    // Ignorierte Kanal-Nachrichten (Poly-Aftertouch 0xA0, Channel-Pressure 0xD0, Pitch-Bend 0xE0)
+    // verschlucken keine nachfolgenden Events
+    const mixed = sb.parseMidiMessageBytes([
+      0xA1, 60, 50,
+      0xD1, 40,
+      0xE1, 0x00, 0x40,
+      0x91, 67, 110
+    ]);
+    assert.equal(mixed.length, 1);
+    assert.deepEqual({ ...mixed[0] }, { type: "noteon", midi: 67, velocity: 110, channel: 1 });
+
+    // System Common (0xF1 MTC, 0xF3 Song Select, 0xF6 Tune Request) löschen Running Status
+    const afterCommon = sb.parseMidiMessageBytes([0x90, 60, 90, 0xF6, 64, 80, 0xF1, 12, 0xF3, 5, 0x90, 67, 85]);
+    assert.equal(afterCommon.length, 2);
+    assert.equal(afterCommon[0].midi, 60);
+    assert.equal(afterCommon[1].midi, 67);
+
+    // Kurze, unvollständige, leere oder ungültige Frames liefern sauber [] ohne Fehler
+    for (const bad of [null, undefined, [], [0x90], [0x90, 60], [0x80, 60], [0xB0, 64], [60, 100], [0xF0, 0x7E, 0x01]]) {
+      assert.deepEqual([...sb.parseMidiMessageBytes(bad)], [], `Erwartete leeres Ergebnis für ${JSON.stringify(bad)}`);
+    }
+  });
+
+  t.test("evaluateMidiNotationMatch & evaluateMidiChordMatch: Enharmonik, Oktav-Bindung, Verdopplung & Umkehrungen", { tier: "fast" }, () => {
+    // Notation: ungültige Eingaben & fehlende/implizite Felder
+    assert.equal(sb.evaluateMidiNotationMatch(null, 60).status, "wrong");
+    assert.equal(sb.evaluateMidiNotationMatch({ midi: 60 }, -1).status, "wrong");
+    assert.equal(sb.evaluateMidiNotationMatch({ midi: 60 }, 128).status, "wrong");
+    assert.equal(sb.evaluateMidiNotationMatch({ midi: 60 }, NaN).status, "wrong");
+
+    // Enharmonik (Cis4/Des4 = MIDI 61, pc = 1) & Mehrfach-Oktavabstand
+    const enh = sb.evaluateMidiNotationMatch({ midi: 61 }, 37, { exactOctave: true });
+    assert.equal(enh.ok, false);
+    assert.equal(enh.status, "wrong-octave");
+    assert.equal(enh.octaveDiff, -2);
+    // Oktav-frei liefert ok: true und trotzdem den Oktavversatz
+    const enhFree = sb.evaluateMidiNotationMatch({ midi: 61 }, 85, { exactOctave: false });
+    assert.equal(enhFree.ok, true);
+    assert.equal(enhFree.octaveDiff, 2);
+    // Ziel nur mit pc (ohne midi oder midi: null) akzeptiert jede Oktave auch bei exactOctave: true;
+    // Ziel mit pc: null leitet Tonklasse aus midi ab
+    assert.equal(sb.evaluateMidiNotationMatch({ pc: 6 }, 42, { exactOctave: true }).ok, true);
+    assert.equal(sb.evaluateMidiNotationMatch({ midi: null, pc: 6 }, 78, { exactOctave: true }).ok, true);
+    assert.equal(sb.evaluateMidiNotationMatch({ midi: 66, pc: null }, 66, { exactOctave: true }).ok, true);
+
+    // Akkord-Prüfung mit exakten MIDI-Noten (requireExactMidis: true)
+    assert.equal(sb.evaluateMidiChordMatch([], [60, 64, 67]).status, "incomplete");
+    const exactOk = sb.evaluateMidiChordMatch([60, 64, 67], [67, 60, 64, 60], { requireExactMidis: true });
+    assert.equal(exactOk.ok, true);
+    assert.equal(exactOk.matchedCount, 3);
+    // Alle Tonklassen richtig, aber eine Oktave tiefer → wrong-octave
+    const exactOct = sb.evaluateMidiChordMatch([60, 64, 67], [48, 52, 55], { requireExactMidis: true });
+    assert.equal(exactOct.ok, false);
+    assert.equal(exactOct.status, "wrong-octave");
+    // Zusätzlicher fremder Ton neben allen Zieltönen → wrong-notes mit extraMidis
+    const exactExtra = sb.evaluateMidiChordMatch([60, 64, 67], [60, 64, 66, 67], { requireExactMidis: true });
+    assert.equal(exactExtra.ok, false);
+    assert.equal(exactExtra.status, "wrong-notes");
+    assert.deepEqual([...exactExtra.extraMidis], [66]);
+    // Fehlender Ton → incomplete mit missingMidis
+    const exactMissing = sb.evaluateMidiChordMatch([60, 64, 67], [60, 67], { requireExactMidis: true });
+    assert.equal(exactMissing.status, "incomplete");
+    assert.deepEqual([...exactMissing.missingMidis], [64]);
+
+    // Akkord-Prüfung oktavfrei (requireExactMidis: false): weites Voicing + Verdopplung + 3. Umkehrung (Septime im Bass)
+    const c7Target = [58, 60, 64, 67]; // C7 mit Bb im Bass (pc 10)
+    const c7Wide = sb.evaluateMidiChordMatch(c7Target, [46, 60, 64, 67, 72], { requireExactMidis: false, requireBassPc: 10 });
+    assert.equal(c7Wide.ok, true);
+    const c7WrongBass = sb.evaluateMidiChordMatch(c7Target, [48, 58, 64, 67], { requireExactMidis: false, requireBassPc: 10 });
+    assert.equal(c7WrongBass.status, "wrong-bass");
+    assert.equal(c7WrongBass.playedBassPc, 0);
+    assert.equal(c7WrongBass.expectedBassPc, 10);
+  });
+
+  t.test("Spielübungs-Auswertung: Abwärts-Intervalle, leere/abgebrochene Läufe & Richtungsfehler", { tier: "fast" }, () => {
+    // Intervalle abwärts (G4 → C4 = -7 Halbtöne) & Fehlerpfade
+    const downInt = { rootMidi: 67, targetMidi: 60 };
+    const downHit = sb.evaluateMidiIntervalAttempt(downInt, 60);
+    assert.equal(downHit.ok, true);
+    assert.equal(downHit.playedSemis, -7);
+    // Falsche Richtung (aufwärts Quinte D5 statt abwärts C4) → wrong mit +7
+    const wrongDir = sb.evaluateMidiIntervalAttempt(downInt, 74);
+    assert.equal(wrongDir.ok, false);
+    assert.equal(wrongDir.status, "wrong");
+    assert.equal(wrongDir.playedSemis, 7);
+    // Oktave zu tief (C3 = 48) → wrong-octave mit octaveDiff -1
+    const downOct = sb.evaluateMidiIntervalAttempt(downInt, 48);
+    assert.equal(downOct.status, "wrong-octave");
+    assert.equal(downOct.octaveDiff, -1);
+    // Ungültige Eingaben
+    assert.equal(sb.evaluateMidiIntervalAttempt(null, 60).status, "wrong");
+    assert.equal(sb.evaluateMidiIntervalAttempt(downInt, -5).status, "wrong");
+    assert.equal(sb.evaluateMidiIntervalAttempt(downInt, 140).status, "wrong");
+
+    // evaluateMidiChordAttempt mit leerer Aufgabe
+    assert.equal(sb.evaluateMidiChordAttempt(null, [60, 64, 67]).status, "incomplete");
+    assert.equal(sb.evaluateMidiChordAttempt({ targetMidis: [] }, [60]).status, "incomplete");
+
+    // evaluateMidiScaleStep: Bereichsgrenzen, fehlender Anker & abwärts geführte Intervalle
+    const descScale = { rootMidi: 72, rootPc: 0, scaleIntervals: [0, -1, -3, -5, -7, -8, -10, -12] };
+    assert.equal(sb.evaluateMidiScaleStep(descScale, -1, 72, null).status, "wrong");
+    assert.equal(sb.evaluateMidiScaleStep(descScale, 8, 60, 72).status, "wrong");
+    const wrongRoot = sb.evaluateMidiScaleStep(descScale, 0, 73, null);
+    assert.equal(wrongRoot.ok, false);
+    assert.equal(wrongRoot.nextAnchorMidi, null);
+    const d0 = sb.evaluateMidiScaleStep(descScale, 0, 60, null);
+    assert.equal(d0.ok, true);
+    assert.equal(d0.nextAnchorMidi, 60);
+    const d1 = sb.evaluateMidiScaleStep(descScale, 1, 59, d0.nextAnchorMidi);
+    assert.equal(d1.ok, true);
+    assert.equal(d1.expectedMidi, 59);
+    // Fehlender anchorMidi auf step > 0 fällt auf task.rootMidi zurück
+    const fallbackAnchor = sb.evaluateMidiScaleStep(descScale, 1, 71, null);
+    assert.equal(fallbackAnchor.ok, true);
+    assert.equal(fallbackAnchor.nextAnchorMidi, 72);
+
+    // evaluateMidiScaleExamRun: vorzeitiger Abbruch (3 von 8 Tönen), leerer Lauf, Extra-Töne & abwärts
+    const cMajor = { rootMidi: 60, rootPc: 0, scaleIntervals: [0, 2, 4, 5, 7, 9, 11, 12] };
+    const aborted = sb.evaluateMidiScaleExamRun(cMajor, [60, 62, 64]);
+    assert.equal(aborted.status, "partial");
+    assert.equal(aborted.correctCount, 3);
+    assert.equal(aborted.score, 0.38);
+    assert.equal(aborted.wrongSteps.length, 5);
+    assert.equal(aborted.steps[3].playedMidi, null);
+
+    const emptyRun = sb.evaluateMidiScaleExamRun(cMajor, []);
+    assert.equal(emptyRun.status, "wrong");
+    assert.equal(emptyRun.correctCount, 0);
+    assert.equal(emptyRun.score, 0);
+
+    // Zusätzliche Töne nach Abschluss der Leiter werden ignoriert
+    const withExtras = sb.evaluateMidiScaleExamRun(cMajor, [60, 62, 64, 65, 67, 69, 71, 72, 74, 76]);
+    assert.equal(withExtras.status, "correct");
+    assert.equal(withExtras.score, 1);
+
+    // Abwärts-Tonleiter im Exam-Run
+    const descRun = sb.evaluateMidiScaleExamRun(descScale, [72, 71, 69, 67, 65, 64, 62, 60]);
+    assert.equal(descRun.status, "correct");
+    assert.equal(descRun.score, 1);
+    assert.equal(sb.evaluateMidiScaleExamRun(null, [60]).total, 0);
+  });
+
+  t.test("resolveMidiDeviceSelection (Output-only) & detectMidiTransport (native / web / none)", { tier: "fast" }, () => {
+    // Output-only-Geräte dürfen nie als aktiver MIDI-Eingang gewählt werden
+    const devs = [
+      { id: "out-only", name: "Synth", hasInput: false, hasOutput: true },
+      { id: "in-2", name: "Synth", hasInput: true, hasOutput: false }
+    ];
+    assert.equal(sb.resolveMidiDeviceSelection("out-only", "Synth", devs), "in-2");
+    assert.equal(sb.resolveMidiDeviceSelection("out-only", "", devs), "all");
+    assert.equal(sb.resolveMidiDeviceSelection("", "Synth", devs), "all");
+    assert.equal(sb.resolveMidiDeviceSelection("in-2", "Synth", null), "all");
+
+    const prevCap = sb.window.Capacitor;
+    const prevReq = sb.navigator.requestMIDIAccess;
+    try {
+      // 1) Nativ hat Vorrang vor Web MIDI
+      sb.window.Capacitor = { isNativePlatform: () => true, Plugins: { MidiInput: { start: () => {} } } };
+      sb.navigator.requestMIDIAccess = () => Promise.resolve({});
+      assert.equal(sb.detectMidiTransport(), "native");
+
+      // 2) Nativ ohne start()-Methode fällt sauber auf Web MIDI zurück
+      sb.window.Capacitor = { isNativePlatform: () => true, Plugins: { MidiInput: {} } };
+      assert.equal(sb.detectMidiTransport(), "web");
+
+      // 3) Weder nativ noch Web MIDI → "none"
+      sb.window.Capacitor = undefined;
+      sb.navigator.requestMIDIAccess = undefined;
+      assert.equal(sb.detectMidiTransport(), "none");
+    } finally {
+      sb.window.Capacitor = prevCap;
+      sb.navigator.requestMIDIAccess = prevReq;
+    }
+  });
 };

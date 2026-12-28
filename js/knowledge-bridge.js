@@ -456,7 +456,15 @@ function openWhySoundModal() {
   const cardsEl = document.getElementById("whySoundCards");
   if (cardsEl) {
     cardsEl.innerHTML = renderWhySoundCardHtml(targetCard, "target") + renderWhySoundCardHtml(chosenCard, "chosen");
-    if (typeof bindKnowledgeAudioButtons === "function") bindKnowledgeAudioButtons(cardsEl);
+    if (typeof bindKnowledgeAudioButtons === "function") {
+      bindKnowledgeAudioButtons(cardsEl);
+    } else if (cardsEl.querySelector("[data-k-audio]") && typeof ensureLazyModuleLoaded === "function") {
+      ensureLazyModuleLoaded("knowledge-ui").then((ok) => {
+        if (ok && cardsEl.isConnected && typeof bindKnowledgeAudioButtons === "function") {
+          bindKnowledgeAudioButtons(cardsEl);
+        }
+      });
+    }
     bindWhySoundCadenceButtons(cardsEl, ex);
     cardsEl.querySelectorAll("[data-why-sound-play]").forEach(btn => {
       btn.addEventListener("click", () => playWhySoundExample(kind, ex, btn.dataset.whySoundPlay === "target" ? targetKey : chosenKey));

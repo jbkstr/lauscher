@@ -2152,7 +2152,7 @@ function syncWarmupCategoryOptions(container) {
   });
   container.querySelectorAll("[data-launch-warmup]").forEach(btn => {
     const trail = btn.querySelector(".node-row-trail");
-    if (!trail) return;
+    if (!trail || typeof getWarmupRemainingSec !== "function") return;
     const duration = getWarmupRemainingSec({ presetId: btn.dataset.launchWarmup, bpm: state.warmup.bpm });
     const time = trail.querySelector("time") || document.createElement("time");
     time.className = "warmup-duration";
@@ -2191,6 +2191,17 @@ function renderWarmupSingLinksHtml() {
 }
 
 function renderWarmupCategoryPage(container, activeSection, categoryKey) {
+  if (typeof WARMUP_PRESETS === "undefined") {
+    if (typeof ensureLazyModuleLoaded === "function") {
+      ensureLazyModuleLoaded("warmup").then((ok) => {
+        if (ok && state.currentView === "category" && state.activeCategory === "warmup" && container?.isConnected) {
+          renderWarmupCategoryPage(container, activeSection, categoryKey);
+          syncWarmupCategoryOptions(container);
+        }
+      });
+    }
+    return;
+  }
   const voiceButtonsHtml = Object.values(WARMUP_VOICE_RANGES).map(vr => `
     <button class="warmup-range-btn ${vr.id === "mixed" ? "is-wide" : ""}" type="button" data-select-warmup-voice="${vr.id}">
       <span class="warmup-range-name">${tr(vr.de, vr.en)}</span>

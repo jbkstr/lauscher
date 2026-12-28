@@ -104,6 +104,16 @@ function startPitchCapture() {
 }
 
 async function startPitchCaptureInternal() {
+  // Wurde während eines await gestoppt (z. B. „Zurück“ im Berechtigungsdialog), nicht mehr starten
+  const startGen = _pitchCapture.startGen;
+  const isStartCancelled = () => startGen !== _pitchCapture.startGen;
+
+  if (typeof requestRawTunerMediaStream !== "function" && typeof ensureLazyModuleLoaded === "function") {
+    const ok = await ensureLazyModuleLoaded("tuner");
+    if (isStartCancelled()) return { ok: false, reason: "cancelled" };
+    if (!ok) return { ok: false, reason: "failed" };
+  }
+
   if (typeof _tuner !== "undefined" && (_tuner.running || _tuner.starting) && typeof stopTunerSession === "function") {
     stopTunerSession();
   }
@@ -114,9 +124,6 @@ async function startPitchCaptureInternal() {
   }
 
   resetPitchCaptureTracking();
-  // Wurde während eines await gestoppt (z. B. „Zurück“ im Berechtigungsdialog), nicht mehr starten
-  const startGen = _pitchCapture.startGen;
-  const isStartCancelled = () => startGen !== _pitchCapture.startGen;
 
   // 1) Android-App: Rohsignal über das native Plugin (AudioSource.UNPROCESSED)
   if (nativePlugin) {

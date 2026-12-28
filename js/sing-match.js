@@ -2086,3 +2086,14 @@ registerExerciseMode("sing-degree", {
   tutorialMeta: buildSingMatchTutorialMeta,
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("sing-match", {
+    order: 160,
+    stop: () => stopSingMatchCapture(),
+    isActive: () => Boolean(
+      (typeof isPitchCaptureRunning === "function" && isPitchCaptureRunning()) ||
+      (_singMatch.phase && _singMatch.phase !== "idle" && _singMatch.phase !== "result")
+    )
+  });
+}

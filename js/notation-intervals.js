@@ -201,6 +201,6 @@ registerExerciseMode(["notation-interval-melodic", "notation-interval-harmonic",
     title: getNotationIntervalTitle(),
     intro: getNotationIntervalHint(),
     listen: getNotationIntervalPrompt(),
-    answerPrompt: getNotationIntervalActText
+    answerPrompt: (lbl) => (typeof getNotationIntervalActText === "function" ? getNotationIntervalActText(lbl) : String(lbl || ""))
   })
 });

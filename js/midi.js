@@ -197,8 +197,10 @@ function evaluateMidiNotationMatch(target, playedMidi, options = {}) {
   if (!target || !Number.isFinite(pMidi) || pMidi < 0 || pMidi > 127) {
     return { ok: false, status: "wrong", octaveDiff: 0, expectedMidi: null, playedMidi: pMidi };
   }
-  const targetMidi = Number.isFinite(Number(target.midi)) ? Math.round(Number(target.midi)) : null;
-  const targetPc = Number.isFinite(Number(target.pc))
+  const targetMidi = target.midi !== null && target.midi !== undefined && Number.isFinite(Number(target.midi))
+    ? Math.round(Number(target.midi))
+    : null;
+  const targetPc = target.pc !== null && target.pc !== undefined && Number.isFinite(Number(target.pc))
     ? ((Math.round(Number(target.pc)) % 12) + 12) % 12
     : (targetMidi !== null ? ((targetMidi % 12) + 12) % 12 : -1);
   const playedPc = ((pMidi % 12) + 12) % 12;
@@ -331,7 +333,10 @@ function formatMidiNoteDisplay(midi) {
   if (!Number.isFinite(m) || m < 0 || m > 127) return "?";
   const oct = Math.floor(m / 12) - 1;
   // Deutsche H/B-Schreibweise wie im Nashville-Werkzeug (Sprache Deutsch, Notenschrift nicht international)
-  const useGerman = typeof nnsUseGermanH === "function" ? nnsUseGermanH() : false;
+  const useGerman = typeof nnsUseGermanH === "function"
+    ? nnsUseGermanH()
+    : (["de", "da", "sv", "no", "fi", "cs", "hu"].includes(typeof getAppLanguage === "function" ? getAppLanguage() : "de")
+      && !(typeof state !== "undefined" && state?.profile?.notation === "intl"));
   return `${formatPitchClassDisplay(m, { german: useGerman, style: "unicode" })}${oct}`;
 }
 
@@ -2127,4 +2132,13 @@ function initMidiModule() {
     if (_midi.transport === "web") queryMidiPermissionState();
     syncAllMidiUI();
   }
+}
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("midi-background", {
+    order: 180,
+    stop: () => onMidiAppBackground(),
+    stopOnInterrupt: false,
+    blocksPwaUpdate: false
+  });
 }

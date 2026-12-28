@@ -400,11 +400,14 @@ function initDroneEventListeners() {
     if (isDroneRunning()) audioEngine.setDroneGeneratorVolume(ds.volume);
   });
 }
-
-function openDroneView(returnView = "tools") {
-  state.droneReturnView = returnView;
-  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
-    try { audioEngine.prefetchStem("piano"); } catch (_) {}
-  }
-  switchView("drone");
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("drone", {
+    order: 150,
+    stop: () => stopDroneSession(),
+    isActive: () => Boolean(
+      typeof audioEngine !== "undefined" &&
+      typeof audioEngine?.isDroneGeneratorRunning === "function" &&
+      audioEngine.isDroneGeneratorRunning()
+    )
+  });
 }

@@ -819,3 +819,11 @@ registerExerciseMode("prod-comp", {
     if (ex.bars?.[0]) ex.bars[0].symbol = tr("Band-Mix", "Band Mix");
   }
 });
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("studio-comp-meter", {
+    order: 60,
+    stop: () => stopStudioCompGrMeterLoop(),
+    blocksPwaUpdate: false
+  });
+}

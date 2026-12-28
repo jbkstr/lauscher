@@ -582,8 +582,10 @@ function bindNashvilleViewEvents(container) {
     }
   });
 }
-
-function openNashvilleView(returnView = "tools") {
-  state.nashvilleReturnView = returnView;
-  switchView("nashville");
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("nashville", {
+    order: 230,
+    stop: () => stopNashvillePlayback(),
+    blocksPwaUpdate: false
+  });
 }

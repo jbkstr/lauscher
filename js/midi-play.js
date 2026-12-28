@@ -100,7 +100,9 @@ function evaluateMidiScaleStep(task, stepIdx, playedMidi, anchorMidi = null, opt
     return { ok: false, status: "wrong", nextAnchorMidi: null, expectedMidi: task.rootMidi, expectedPc: rootPc, playedMidi: pMidi };
   }
 
-  const baseAnchor = Number.isFinite(Number(anchorMidi)) ? Math.round(Number(anchorMidi)) : Math.round(Number(task.rootMidi));
+  const baseAnchor = anchorMidi !== null && anchorMidi !== undefined && Number.isFinite(Number(anchorMidi))
+    ? Math.round(Number(anchorMidi))
+    : Math.round(Number(task.rootMidi));
   const expectedMidi = baseAnchor + interval;
 
   if (pMidi === expectedMidi) {
@@ -1843,3 +1845,11 @@ registerExerciseMode("midi-scale", {
   tutorialMeta: buildMidiPlayTutorialMeta,
   tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
 });
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("midi-play", {
+    order: 170,
+    stop: () => cancelMidiPlayTimers(),
+    blocksPwaUpdate: false
+  });
+}

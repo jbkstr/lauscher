@@ -4145,3 +4145,18 @@ registerExerciseMode("notation-chords", {
   refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-chords"
 });
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("playback", {
+    order: 100,
+    stop: () => stopPlayback(),
+    isActive: () => Boolean(typeof state !== "undefined" && (state?.isPlaying || state?.currentExercise?.pulseSession))
+  });
+  registerAudioSession("listen-only", {
+    order: 220,
+    stop: () => {
+      if (typeof state !== "undefined" && state?.listenOnly?.active) setListenOnlyMode(false);
+    },
+    isActive: () => Boolean(typeof state !== "undefined" && state?.listenOnly?.active)
+  });
+}

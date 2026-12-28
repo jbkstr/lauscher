@@ -92,7 +92,9 @@ function formatIntonationCents(cents) {
 }
 
 function getIntonationA4Hz() {
-  return typeof getDroneA4Hz === "function" ? getDroneA4Hz() : 440;
+  if (typeof getDroneA4Hz === "function") return getDroneA4Hz();
+  const a4 = typeof state !== "undefined" ? Number(state?.profile?.tuner?.a4) : NaN;
+  return Number.isFinite(a4) && a4 > 200 ? a4 : 440;
 }
 
 function intonationMidiToHz(midi, a4Hz = getIntonationA4Hz()) {
@@ -101,6 +103,9 @@ function intonationMidiToHz(midi, a4Hz = getIntonationA4Hz()) {
 
 function formatIntonationRootName(pc) {
   if (typeof formatDronePitchClass === "function") return formatDronePitchClass(pc);
+  if (typeof formatFreeplayPitchClass === "function") {
+    return formatFreeplayPitchClass(pc, [3, 8, 10].includes(((pc % 12) + 12) % 12));
+  }
   return ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][((pc % 12) + 12) % 12];
 }
 

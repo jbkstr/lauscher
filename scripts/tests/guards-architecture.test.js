@@ -135,11 +135,28 @@ module.exports = (t) => {
       }
     }
     assert.ok(bodies.has("stopAllAudioSessionsForBackground"), "stopAllAudioSessionsForBackground fehlt");
-    // Erreichbar = direkt im Hintergrund-Stopp aufgerufen oder von einer dort aufgerufenen Stopp-Funktion
-    // (z. B. stopTunerSession → stopPitchCapture). Nur Stopp-artige Funktionen werden weiterverfolgt, sonst
-    // würde über allgemeine Helfer (renderUI …) am Ende fast alles „erreichbar“.
+    assert.ok(bodies.has("stopRegisteredAudioSessions"), "stopRegisteredAudioSessions fehlt (js/session-registry.js)");
+    assert.ok(
+      /\bstopRegisteredAudioSessions\s*\(/.test(bodies.get("stopAllAudioSessionsForBackground")),
+      "stopAllAudioSessionsForBackground delegiert nicht an stopRegisteredAudioSessions()"
+    );
+    assert.ok(
+      /\bhasActiveRegisteredSession\s*\(/.test(bodies.get("canApplyPwaUpdateNow") || ""),
+      "canApplyPwaUpdateNow nutzt hasActiveRegisteredSession() nicht"
+    );
+    const registeredSessions = getLex("getRegisteredAudioSessions")();
+    assert.ok(registeredSessions.length >= 20, `zu wenige registrierte Klang-Sitzungen (${registeredSessions.length})`);
+    // Erreichbar = direkt im Hintergrund-Stopp aufgerufen, über registerAudioSession() eingetragen oder von einer
+    // dort aufgerufenen Stopp-Funktion erreichbar (z. B. stopTunerSession → stopPitchCapture). Nur Stopp-artige
+    // Funktionen werden weiterverfolgt, sonst würde über allgemeine Helfer (renderUI …) fast alles „erreichbar“.
     const STOPPER = /^(?:stop|pause)[A-Z]\w*$|^cancel\w*Timers$/;
     const directCalls = new Set([...bodies.get("stopAllAudioSessionsForBackground").matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)].map(m => m[1]));
+    for (const entry of registeredSessions) {
+      assert.strictEqual(typeof entry.stop, "function", `registrierte Sitzung „${entry.id}“ hat keine stop-Funktion`);
+      if (entry.stop.name && bodies.has(entry.stop.name)) directCalls.add(entry.stop.name);
+      const stopSrc = Function.prototype.toString.call(entry.stop);
+      for (const m of stopSrc.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)) directCalls.add(m[1]);
+    }
     const reachable = new Set();
     const queue = [...directCalls].filter(n => bodies.has(n));
     while (queue.length) {
