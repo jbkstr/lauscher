@@ -1303,7 +1303,7 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
           <button class="btn-tool" data-jump-ref="production">Zum Nachschlagewerk Produktion →</button>
         </div>
       </div>
-    `},{"id":"art-temperament","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8\"/><path d=\"M12 14v7.5\"/><path d=\"M9.5 21.5h5\"/><path d=\"M18.5 5.5c1 1.2 1 3 0 4.2\"/><path d=\"M20.8 3.8c2 2.2 2 5.4 0 7.6\"/></svg>","badgeClass":"badge-sage","title":"Warum ist das Klavier absichtlich verstimmt?","subtitle":"Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet","tag":"Stimmung & Akustik","render":() => `
+    `},{"id":"art-temperament","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8\"/><path d=\"M12 14v7.5\"/><path d=\"M9.5 21.5h5\"/><path d=\"M18.5 5.5c1 1.2 1 3 0 4.2\"/><path d=\"M20.8 3.8c2 2.2 2 5.4 0 7.6\"/></svg>","badgeClass":"badge-sage","title":"Warum ist das Klavier absichtlich verstimmt?","subtitle":"Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Stimmgerät bedeutet","tag":"Stimmung & Akustik","render":() => `
       <div class="article-body">
         <span class="k-card-tag tag-sage">Stimmung &amp; Akustik</span>
         <h2>Ein Kompromiss, den du jeden Tag hörst</h2>
@@ -1368,15 +1368,15 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
           </div>
         </div>
 
-        <h3>Was der Tuner damit zu tun hat</h3>
+        <h3>Was das Stimmgerät damit zu tun hat</h3>
         <ul class="article-steps-list">
           <li><strong>Gleichstufig:</strong> die Standard-Einstellung. Jede Saite wird auf ihre gleichstufige Tonhöhe gestimmt.</li>
           <li><strong>Sweetened (Gitarre, unter „Intonation“):</strong> Die Bünde sind gleichstufig gesetzt, doch beim Greifen ziehen Saitenspannung und Fingerdruck viele Töne leicht nach oben. Die Sweetened-Stimmung stimmt deshalb die meisten Saiten um 0,5 bis gut 2 Cent tiefer, die H-Saite bleibt der Bezug. Offene Akkorde in der ersten Lage klingen dadurch runder.</li>
           <li><strong>Railsback (Klavier, unter „Spreizung“):</strong> Klaviersaiten sind steif, ihre Obertöne liegen etwas zu hoch. Klavierstimmer:innen spreizen deshalb die Oktaven: den Bass tiefer, den Diskant höher – an den Rändern um bis zu 30 Cent. Die Kurve ist nach dem Physiker O. L. Railsback benannt.</li>
-          <li><strong>Kammerton:</strong> 440 Hz für das A ist internationaler Standard. Viele Orchester stimmen etwas höher auf 442 oder 443 Hz, Barock-Ensembles oft tiefer auf 415 Hz. Im Tuner stellst du den Wert über den A-Regler ein.</li>
+          <li><strong>Kammerton:</strong> 440 Hz für das A ist internationaler Standard. Viele Orchester stimmen etwas höher auf 442 oder 443 Hz, Barock-Ensembles oft tiefer auf 415 Hz. Im Stimmgerät stellst du den Wert über den A-Regler ein.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>Tuner öffnen →</button>
+          <button class="btn-tool" data-open-tuner>Stimmgerät öffnen →</button>
         </div>
       </div>
     `},{"id":"art-jazz-voicings","icon":"<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M3 19h18M3 12h18M3 5h18\"/><circle cx=\"7\" cy=\"19\" r=\"2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"5\" r=\"2\" fill=\"currentColor\"/></svg>","badgeClass":"badge-peach","title":"Jazz-Voicings hören","subtitle":"Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet","tag":"Jazzharmonik","render":() => `

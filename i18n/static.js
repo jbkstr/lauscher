@@ -2972,7 +2972,7 @@ registerColocatedStatic({
     hu: "Tap tempo, ütések, osztások és profilok"
   },
   "tools.tunerTitle": {
-    de: "Tuner",
+    de: "Stimmgerät",
     en: "Tuner",
     fr: "Accordeur",
     es: "Afinador",
@@ -2995,7 +2995,7 @@ registerColocatedStatic({
     hu: "Hangoló"
   },
   "tools.tunerSub": {
-    de: "Stimmgerät & präzise Tonhöhen-Anzeige per Mikrofon",
+    de: "Präzise Tonhöhen-Anzeige per Mikrofon",
     en: "Chromatic tuner & live pitch detection via microphone",
     fr: "Accordeur chromatique & détection de hauteur au micro",
     es: "Afinador cromático y detección de altura por micrófono",
@@ -3869,7 +3869,7 @@ registerColocatedStatic({
     hu: "Kamarahang +1 Hz"
   },
   "drone.a4Hint": {
-    de: "Der Kammerton gilt auch für den Tuner.",
+    de: "Der Kammerton gilt auch für das Stimmgerät.",
     en: "The concert pitch also applies to the tuner.",
     fr: "Le diapason s’applique aussi à l’accordeur.",
     es: "El diapasón también se aplica al afinador.",
@@ -4214,7 +4214,7 @@ registerColocatedStatic({
     hu: "Hamarosan elérhető"
   },
   "tools.tunerPageTitle": {
-    de: "Chromatischer Tuner",
+    de: "Chromatisches Stimmgerät",
     en: "Chromatic Tuner",
     fr: "Accordeur chromatique",
     es: "Afinador cromático",
@@ -15461,7 +15461,7 @@ registerColocatedStatic({
     hu: "Verzió"
   },
   "about.description": {
-    de: "Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Tuner, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.",
+    de: "Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Stimmgerät, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.",
     en: "Lauscher is your calm companion for ear training and music theory: intervals, chords, scales, rhythm, sight-reading, singing, and studio listening – with exams, a knowledge hub, and tools like a tuner, metronome, and circle of fifths. No ads, no account, no tracking – everything runs locally on your device.",
     fr: "Lauscher est ton compagnon serein pour l’éducation de l’oreille et la théorie musicale : intervalles, accords, gammes, rythme, lecture de notes, chant et écoute studio – avec des examens, un espace savoir et des outils comme un accordeur, un métronome et le cercle des quintes. Sans publicité, sans compte ni pistage, entièrement en local sur ton appareil.",
     es: "Lauscher es tu compañero tranquilo para el entrenamiento auditivo y la teoría musical: intervalos, acordes, escalas, ritmo, lectura de notas, canto y escucha de estudio, con exámenes, un apartado de saber y herramientas como afinador, metrónomo y círculo de quintas. Sin anuncios, sin cuenta y sin rastreo, totalmente local en tu dispositivo.",
@@ -15944,7 +15944,7 @@ registerColocatedStatic({
     hu: "Minden gyakorlatkategória, továbbá a gyakorlás folytatása, a napi kör és a tanulási utak."
   },
   "about.helpNavTools": {
-    de: "Metronom, Stimmgerät (Tuner), Bordun, Klaviatur, Griffbrett, Quintenzirkel und mehr.",
+    de: "Metronom, Stimmgerät, Bordun, Klaviatur, Griffbrett, Quintenzirkel und mehr.",
     en: "Metronome, tuner, drone, piano guide, fretboard, circle of fifths, and more.",
     fr: "Métronome, accordeur, bourdon, guide du clavier, manche, cercle des quintes et plus encore.",
     es: "Metrónomo, afinador, bordón, guía de teclado, diapasón, círculo de quintas y más.",

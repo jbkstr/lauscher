@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Claude 2 | Das Werkzeug „Tuner“ heißt auf Deutsch jetzt überall „Stimmgerät“ (App, Wissen, Rechtstexte, Glossar mit `avoid`). Andere Sprachen unverändert. | [173](https://github.com/jbkstr/lauscher/pull/173) |
 | 28.12.2026 | Claude 2 | „Keyboard verbinden …“ in Übungen und der Keyboard-Knopf im Freien Spiel öffnen gleich „Keyboard & E-Piano“ (`openSettingsModal("midi")`). | [172](https://github.com/jbkstr/lauscher/pull/172) |
 | 28.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“: neuer Schalter, anfangs aus. Nach einem Fehler klingt erst die eigene Wahl, dann der gesuchte Klang (`autoPlayWrongAnswerCompare` in `js/playback.js`). In allen 21 Sprachen. | [171](https://github.com/jbkstr/lauscher/pull/171) |
 | 28.12.2026 | Claude 2 | Erklärung zur Barrierefreiheit (`ACCESSIBILITY.md`, EN + DE): Ziel, Prüfstand, bekannte Einschränkungen, Meldewege. Bei neuen oder behobenen Barrieren mitpflegen. | [170](https://github.com/jbkstr/lauscher/pull/170) |
 | 28.12.2026 | Gemini | Wissensartikel „Die Kodály-Methode“ (`34-kodaly-method.js`) mit Hörbeispielen (So–Mi, Pentatonik, Transposition, Rhythmussilben), Einbindung in Wissens-Hub und Solfège-CTA. In allen 21 Sprachen übersetzt und im Browser gemessen. | [169](https://github.com/jbkstr/lauscher/pull/169) |
-| 28.12.2026 | Claude 2 | „Heute nur hören“ und Hörpausen: Name des Klangs fast doppelt so groß, Lauschebär kleiner. In 21 Sprachen gemessen. | [168](https://github.com/jbkstr/lauscher/pull/168) |
 
 ## Gerade in Arbeit
 

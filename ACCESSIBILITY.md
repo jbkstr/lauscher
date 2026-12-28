@@ -67,7 +67,7 @@ Ich orientiere mich an den [Richtlinien für barrierefreie Webinhalte (WCAG) 2.2
 - **Farben und Kontrast:** Richtig und falsch erkennst du nicht nur an der Farbe, sondern auch an Zeichen, Formen oder Text. Es gibt vier Themes für Farbsehschwächen („Rotsehschwäche“, „Grünsehschwäche“, „Blausehschwäche“ und „Ohne Farben“), helle und dunkle Darstellung und Unterstützung für die Kontrastdesigns von Windows. Auch in selbst gestalteten Themes passt Lauscher die Schriftfarben an, damit sie lesbar bleiben.
 - **Bewegung:** Lauscher beachtet die Geräteeinstellung „Bewegung reduzieren“.
 - **Tempo:** Beim Üben kannst du Klänge wiederholen und viele Übungen verlangsamen. Der Entdecker-Modus vereinfacht die App für Kinder und Einsteiger.
-- **Eingabe:** Die Übungen zum Mitspielen funktionieren auch mit der Klaviatur auf dem Bildschirm, ein MIDI-Keyboard ist nicht nötig. Ein Mikrofon brauchen nur die Singübungen und der Tuner.
+- **Eingabe:** Die Übungen zum Mitspielen funktionieren auch mit der Klaviatur auf dem Bildschirm, ein MIDI-Keyboard ist nicht nötig. Ein Mikrofon brauchen nur die Singübungen und das Stimmgerät.
 
 ### Unterstützte Umgebungen
 
@@ -87,7 +87,7 @@ Automatische Prüfungen finden nur einen Teil der Barrieren. Rückmeldungen aus 
 - **Hören:** Die meisten Übungen lassen sich nicht lösen, ohne die Klänge zu hören. Eine gleichwertige Textfassung gibt es nicht. Noten und Tabulaturen lesen, die Artikel unter „Wissen“ und mehrere Werkzeuge funktionieren auch ohne Ton.
 - **Hören auf einem Ohr oder Mono-Ton:** „Stereobild & Panorama“ braucht Stereo und ist in Mono nicht lösbar. Du kannst die Übung auslassen, sie gehört aber zur Kategorie Produktion.
 - **Notenlesen mit Bildschirmleser:** In den Übungen zum Notenlesen wird das Notenbild nur als „Notensystem“ angesagt. Eine Beschreibung der Noten würde die Lösung verraten, und eine gleichwertige Alternative gibt es noch nicht. Die Diktat-Editoren lesen eingegebene Noten vor, und „Tabs lesen“ beschreibt die Stelle auf der Tabulatur.
-- **Tuner:** Zeiger, Strobe und Spektrum gibt es nur als Bild. Notenname und Abweichung stehen als Text da, werden aber nicht von selbst angesagt.
+- **Stimmgerät:** Zeiger, Strobe und Spektrum gibt es nur als Bild. Notenname und Abweichung stehen als Text da, werden aber nicht von selbst angesagt.
 - **Rhythmus:** Die Klopfübungen verlangen Tippen im richtigen Moment, eine andere Eingabe gibt es dafür nicht. Rhythmusdiktat und Taktarten funktionieren ohne Klopfen.
 - **Starker Zoom:** Übungen passen ohne Scrollen auf eine Bildschirmseite. Bei 200 % Zoom auf einem Laptop klappt das. Bei etwa 400 % oder in sehr kleinen Fenstern überlappen sich Teile der Übung.
 - **Schriftgröße:** Lauscher hat keine eigene Einstellung für die Schriftgröße, und die Apps für Android und iOS übernehmen die Schriftgröße des Geräts nicht. Im Browser kannst du stattdessen zoomen.

@@ -129,7 +129,7 @@ module.exports = t => {
     const card = control("Karte");
     card.matches = sel => sel === ":focus-visible";
     card.focus();
-    goTo("tuner", "Tuner");
+    goTo("tuner", "Stimmgerät");
     card.isConnected = false;
     timers.advance(1);
     assert.equal(sb.document.activeElement, main);
