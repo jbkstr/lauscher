@@ -1583,34 +1583,8 @@ function initCapacitorNativeBridge() {
  * Hintergrund ohnehin; ohne Stopp blieben Metronom & Co. als „läuft“ markiert, aber stumm.
  */
 function stopAllAudioSessionsForBackground(options = {}) {
-  const isInterrupted = options?.reason === "interrupted";
-  interruptHearingComparison();
-  if (typeof stopMusicalEncore === "function") stopMusicalEncore();
-  stopClosingMusic()?.();
-  interruptListeningPause();
-  cancelExerciseHaptics();
-  if (typeof stopStudioCompGrMeterLoop === "function") stopStudioCompGrMeterLoop();
-  stopPlayback();
-  if (typeof stopMetronome === "function") stopMetronome();
-  if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-  if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
-  if (typeof stopTunerSession === "function") stopTunerSession();
-  if (typeof stopDroneSession === "function") stopDroneSession();
-  if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
-  if (typeof cancelMidiPlayTimers === "function") cancelMidiPlayTimers();
-  if (!isInterrupted && typeof onMidiAppBackground === "function") onMidiAppBackground();
-  if (typeof stopFreeplaySession === "function") stopFreeplaySession();
-  if (typeof stopFretboardSession === "function") stopFretboardSession();
-  if (typeof stopPianoGuideSession === "function") stopPianoGuideSession();
-  // Nur-Hören-Modus stellt sonst per Timer weiter Aufgaben, Nashville/Kapodaster und Tutorial-Vorspiel laufen weiter
-  if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
-  if (typeof stopNashvillePlayback === "function") stopNashvillePlayback();
-  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning() &&
-      typeof stopExerciseTutorial === "function") {
-    stopExerciseTutorial();
-  }
-  if (typeof pauseWelcomeOnboardingForBackground === "function") {
-    pauseWelcomeOnboardingForBackground();
+  if (typeof stopRegisteredAudioSessions === "function") {
+    stopRegisteredAudioSessions(options);
   }
 }
 

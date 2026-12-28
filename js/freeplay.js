@@ -1424,3 +1424,11 @@ function openFreeplayView(returnView = "tools") {
   if (typeof syncMidiStatusChips === "function") syncMidiStatusChips();
 }
 
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("freeplay", {
+    order: 190,
+    stop: () => stopFreeplaySession(),
+    blocksPwaUpdate: false
+  });
+}
+

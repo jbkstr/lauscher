@@ -2128,3 +2128,12 @@ function initMidiModule() {
     syncAllMidiUI();
   }
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("midi-background", {
+    order: 180,
+    stop: () => onMidiAppBackground(),
+    stopOnInterrupt: false,
+    blocksPwaUpdate: false
+  });
+}

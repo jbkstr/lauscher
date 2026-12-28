@@ -2012,3 +2012,11 @@ function openWarmupView(presetId = "full-5min", options = {}) {
   switchView("warmup");
 }
 
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("warmup", {
+    order: 130,
+    stop: () => pauseWarmupSession({ keepPlayback: false }),
+    isActive: () => Boolean(typeof state !== "undefined" && state?.warmup?.status === "running")
+  });
+}
+

@@ -33,7 +33,7 @@ const SUITES = {
   },
   "guards-architecture": {
     title: "Architektur-Paritäten (Modals, Popovers, Hintergrund-Stopp, Testabdeckung)",
-    files: ["index.html", "app.js", "js/navigation.js", "scripts/tests/lib/suites.js"]
+    files: ["index.html", "app.js", "js/session-registry.js", "js/navigation.js", "scripts/tests/lib/suites.js"]
   },
 
   // ---------- Kern & Übungen ----------
@@ -203,7 +203,7 @@ const SUITES = {
   },
   "navigation": {
     title: "Routing, Modals, Popovers, Zurück & Hintergrund-Stopp",
-    files: ["js/navigation.js", "js/home-staff.js", "app.js"]
+    files: ["js/session-registry.js", "js/navigation.js", "js/home-staff.js", "app.js"]
   },
   "a11y-focus": {
     title: "Fokus beim Seitenwechsel und Neuaufbau, Listentasten, Namen & Zustände",
@@ -351,7 +351,7 @@ const SUITES = {
   },
   "pwa": {
     title: "Service Worker & PWA-Update",
-    files: ["sw.js", "scripts/build-sw.py", "app.js", "version.js", "manifest.webmanifest"]
+    files: ["sw.js", "scripts/build-sw.py", "app.js", "js/session-registry.js", "version.js", "manifest.webmanifest"]
   },
   "audit": {
     title: "Audit-Regressionen (Pakete 0.x–4.x)",

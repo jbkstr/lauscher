@@ -2567,3 +2567,11 @@ function bindTunerControls() {
     if (document.hidden && (_tuner.running || _tuner.starting)) stopTunerSession();
   });
 }
+
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("tuner", {
+    order: 140,
+    stop: () => stopTunerSession(),
+    isActive: () => Boolean(typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting))
+  });
+}
