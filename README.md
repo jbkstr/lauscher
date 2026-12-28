@@ -57,6 +57,7 @@ Every category has graded levels, listening aids (A/B comparison, root/bass reve
 - **Share Settings:** put together app settings such as Explorer Mode, instruments, focus, learning path and learning aids and pass them on by QR code or link. The recipient sees what would change first and can undo it. Names, PINs and practice data are never included.
 - **Explorer Mode:** kid- and beginner-friendly simplified mode with optional parent PIN lock and plain-word tempo labels instead of BPM.
 - **In-app Help & Local Reminders:** beginner-friendly help guide inside *About Lauscher*, plus optional local practice reminders in the native Android/iOS apps.
+- **Accessibility:** what works with keyboard, screen readers, color blindness and zoom, what doesn't yet, and how to report a barrier is in the [accessibility statement](ACCESSIBILITY.md).
 
 ---
 

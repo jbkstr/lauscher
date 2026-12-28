@@ -7,6 +7,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - “The Kodály Method” introduces movable-do solfège, Curwen hand signs, rhythm syllables (Ta, Ti-ti, Tiri-tiri), and inner hearing, with audio examples for So–Mi, the pentatonic and major scales, transposition across keys, and spoken rhythm patterns.
 - Quick tests in learning paths: “Know this already? Take a quick test” below a stage checks its open exercises with a few tasks each and marks off what you get right almost every time. Exercises you don’t pass stay open and can be retested the next day. “Mastered” is still earned only by practicing. The wording of the link varies from stage to stage.
+- An accessibility statement in the GitHub repository ([ACCESSIBILITY.md](ACCESSIBILITY.md), English and German) says what works with keyboard, screen readers, color blindness and zoom, lists known limitations and explains how to report a barrier.
 
 **Improved**
 - “Just listening today” and the listening breaks in the daily round now show the name of the sound twice as large, with a smaller Lauschebär above it.
