@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Übe-Überblick prüfen** (Claude 2, Zweig `claude/project-thread-376jq1`): Namen und Bereiche im Tages-Überblick berichtigt (vorher teils interne Schlüssel wie „aural-features“, Schlussarten unter Intervallen), Test für alle Übungen ergänzt. Fertig, es fehlt nur der Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

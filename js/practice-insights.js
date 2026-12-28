@@ -585,13 +585,25 @@ function getPracticeDayRangeBounds(nowDate = new Date()) {
   };
 }
 
+// Bis 0.66 landeten Schlussarten unter ihrem Aufgabentyp im Tages-Protokoll
+const PRACTICE_DAY_MODE_ALIASES = Object.freeze({ "cadence-ending": "cadence-endings" });
+
+/** Name einer Übung in der Zeile ihres Bereichs, also ohne den Bereich zu wiederholen */
 function getPracticeDayModeLabel(mode) {
   if (mode === "intonation") return tr("Intonation", "Intonation");
+  if (mode === "melody") return getLocalizedMixModeLabel(mode);
+  if (mode === "solfege") return tr("Tonstufen hören", "Hear Scale Degrees");
   if ((typeof isSingMatchMode === "function" ? isSingMatchMode(mode) : (mode === "sing-interval" || mode === "sing-degree" || mode === "sing-melody")) && typeof getSingMatchModeTitle === "function") {
     return getSingMatchModeTitle(mode);
   }
-  if (typeof getLocalizedExamModeName === "function") return getLocalizedExamModeName(mode);
-  return String(mode || "");
+  const label = getLocalizedExamModeName(mode);
+  const categoryPrefix = `${getCategoryTitle(getCategoryForMode(mode))} • `;
+  return label.startsWith(categoryPrefix) ? label.slice(categoryPrefix.length) : label;
+}
+
+/** Ausgeblendete Bereiche (Entdecker-Modus) bleiben im Tages-Überblick sichtbar, führen aber nirgends hin */
+function canOpenPracticeDayCategory(categoryKey) {
+  return !isExplorerModeEnabled() || !EXPLORER_MODE_POLICY.hiddenCategories.includes(categoryKey);
 }
 
 function getPracticeCalendarExamDays() {
@@ -927,14 +939,17 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
   const byCategory = new Map();
   let logSolvedTotal = 0;
   let logFirstTryTotal = 0;
-  for (const [modeKey, pair] of Object.entries(rawModes)) {
+  for (const [loggedMode, pair] of Object.entries(rawModes)) {
     if (!Array.isArray(pair)) continue;
     const solved = Number(pair[0]) || 0;
     const firstTry = Math.min(solved, Number(pair[1]) || 0);
     if (solved < 1) continue;
     logSolvedTotal += solved;
     logFirstTryTotal += firstTry;
-    const catKey = (typeof MODE_CATEGORY_MAP !== "undefined" && MODE_CATEGORY_MAP[modeKey]) || "interval";
+    const modeKey = PRACTICE_DAY_MODE_ALIASES[loggedMode] || loggedMode;
+    const catKey = MODE_CATEGORY_MAP[modeKey];
+    // Unbekannte Übung (z. B. aus der Sicherung einer neueren Version): zählt mit, bekommt aber keinen falschen Bereich
+    if (!catKey) continue;
     let group = byCategory.get(catKey);
     if (!group) {
       group = { catKey, solved: 0, firstTry: 0, modes: [] };
@@ -942,7 +957,9 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
     }
     group.solved += solved;
     group.firstTry += firstTry;
-    group.modes.push({ modeKey, solved });
+    const known = group.modes.find(m => m.modeKey === modeKey);
+    if (known) known.solved += solved;
+    else group.modes.push({ modeKey, solved });
   }
   const categoryRows = [...byCategory.values()].sort((a, b) => b.solved - a.solved);
 
@@ -982,8 +999,6 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
         </div>
         <div class="exam-card-group">
           ${dayExams.map(entry => {
-            const preset = typeof getExamPresetById === "function" ? getExamPresetById(entry.categoryKey, entry.levelId) : null;
-            const levelShort = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
             const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
             const timeStr = formatPracticeCalendarDate(new Date(Number(entry.completedAt) || Date.now()), { hour: "2-digit", minute: "2-digit" });
             const durStr = typeof formatExamDuration === "function" ? formatExamDuration(entry.durationSec) : "";
@@ -992,7 +1007,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
               <button type="button" class="practice-day-row" data-day-open-exam="${escapeHtml(entry.id)}">
                 ${tile}
                 <span class="practice-day-row-body">
-                  <span class="practice-day-row-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelShort}`)}</span>
+                  <span class="practice-day-row-title">${escapeHtml(getExamEntryTitle(entry))}</span>
                   <span class="practice-day-row-sub">${escapeHtml(`${timeStr} · ${entry.totalQuestions} ${tr("Fragen", "Questions")}${durStr ? ` · ${durStr}` : ""}`)}</span>
                 </span>
                 <span class="practice-day-row-stat">
@@ -1086,8 +1101,9 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
                 .map(m => getPracticeDayModeLabel(m.modeKey))
                 .join(" · ");
               const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(group.catKey) : "";
+              const canOpen = canOpenPracticeDayCategory(group.catKey);
               return `
-                <button type="button" class="practice-day-row" data-day-open-cat="${escapeHtml(group.catKey)}">
+                ${canOpen ? `<button type="button" class="practice-day-row" data-day-open-cat="${escapeHtml(group.catKey)}">` : `<div class="practice-day-row is-static">`}
                   ${tile}
                   <span class="practice-day-row-body">
                     <span class="practice-day-row-title">${escapeHtml(getCategoryTitle(group.catKey))}</span>
@@ -1097,8 +1113,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
                     <b class="${pctClsOf(pct)}">${escapeHtml(`${pct} %`)}</b>
                     <small>${escapeHtml(tf("{n} Aufg.", "{n} tasks", { n: group.solved }))}</small>
                   </span>
-                  ${chevSvg(1)}
-                </button>
+                  ${canOpen ? `${chevSvg(1)}</button>` : "</div>"}
               `;
             }).join("")}
           </div>

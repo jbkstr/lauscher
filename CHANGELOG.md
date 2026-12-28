@@ -15,6 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Learning paths now recognize what you already know: once you’ve mastered a higher level that includes everything from a lower level of the same exercise, the lower step counts as done too. For example, mastering “Identify the modulation”, level 4, also completes levels 1 to 3.
 
 **Fixed**
+- The day overview in your practice calendar now shows the proper name for every exercise. 23 of them, such as “Two listening questions”, appeared under an internal key like “aural-features”. Cadence endings count toward Cadences instead of Intervals, also for days already saved, and minor cadences are listed separately from now on. In Explorer Mode, areas that are hidden can no longer be opened from there. The recap after a practice mix no longer shows internal IDs of jazz motifs. Combined exams no longer repeat their name in the day overview, the exam history and the result.
 - EQ, volume balance, reverb and compression now show their own task, mix style and level instead of a harmonic interval question. In portrait mode on phones, the depth label sits below the instrument name so both remain readable. Holding Enter after a correct answer no longer starts the comparison playback.
 
 ## 0.66.0-beta (Build 85) – 2026-12-28

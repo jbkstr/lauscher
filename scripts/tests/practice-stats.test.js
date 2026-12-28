@@ -270,6 +270,73 @@ module.exports = (t) => {
     assert.match(html, /Übungstage: 0/);
   });
 
+  t.test("Tages-Überblick: jede Übung steht mit Namen in ihrem Bereich, nie mit internem Schlüssel", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.useFakeTimers();
+    const dom = ctx.dom();
+    sb.storePracticeStatsChoice(true);
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const today = sb.getLocalDateKey(ctx.clock.now());
+    const sheet = () => {
+      sb.renderPracticeDaySheet(today);
+      return dom.el("spacePracticeDaySheet").innerHTML;
+    };
+    for (const language of ["de", "en"]) {
+      state.settings.language = language;
+      for (const [mode, spec] of Object.entries(registry)) {
+        assert.notEqual(sb.getLocalizedExamModeName(mode), mode, `${language}: ${mode}`);
+        const label = sb.getPracticeDayModeLabel(mode);
+        assert.ok(label && label !== mode, `${language}: ${mode}`);
+        assert.ok(!label.startsWith(`${sb.getCategoryTitle(spec.category)} • `), `${language}: ${label} wiederholt den Bereich`);
+        stats().practiceDayLog = { [today]: { modes: { [mode]: [2, 1] } } };
+        const html = sheet();
+        assert.ok(html.includes(`data-day-open-cat="${spec.category}"`), mode);
+        assert.ok(html.includes(sb.escapeHtml(label)), mode);
+      }
+    }
+    state.settings.language = "de";
+    assert.equal(sb.getPracticeDayModeLabel("aural-features"), "Zwei Hörfragen");
+    assert.equal(sb.getPracticeDayModeLabel("notation-two-voice"), "Zweistimmiges Diktat");
+
+    // Früher als Aufgabentyp gespeichert: zählt mit den heutigen Schlussarten zusammen zu den Kadenzen
+    stats().practiceDayLog = { [today]: { modes: { "cadence-ending": [3, 3], "cadence-endings": [1, 1], "kuenftige-uebung": [1, 1] } } };
+    const legacy = sheet();
+    assert.equal(legacy.split("data-day-open-cat").length - 1, 1);
+    assert.match(legacy, /data-day-open-cat="cadence"/);
+    assert.equal(legacy.split("Schlussarten").length - 1, 1);
+    assert.match(legacy, /4 Aufg\./);
+    assert.doesNotMatch(legacy, /kuenftige-uebung/);
+
+    // Kombi-Prüfungen nennen ihren Bereich schon im Titel
+    assert.equal(sb.getExamEntryTitle({ categoryKey: "mixed", levelId: null }), "Kombi-Prüfung · Grundstufe");
+    assert.match(sb.getExamEntryTitle({ categoryKey: "interval", levelId: "interval_l1" }), /^Intervalle · /);
+
+    // Im Entdecker-Modus führt die Zeile nicht in einen ausgeblendeten Bereich
+    stats().practiceDayLog = { [today]: { modes: { "prod-tone": [2, 2], "interval-melodic": [2, 2] } } };
+    state.settings.explorerMode = true;
+    assert.equal(sb.isExplorerModeEnabled(), true);
+    const explorer = sheet();
+    assert.match(explorer, /Isolierte Frequenzen/);
+    assert.doesNotMatch(explorer, /data-day-open-cat="production"/);
+    assert.match(explorer, /data-day-open-cat="interval"/);
+  });
+
+  t.test("Tages-Protokoll: Moll-Kadenzen und Schlussarten zählen als eigene Übung", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.useFakeTimers();
+    sb.storePracticeStatsChoice(true);
+    for (const mode of ["cadence", "cadence-minor", "cadence-endings", "cadence-endings-minor"]) {
+      state.setMode(mode);
+      sb.generateExercise();
+      sb.recordExerciseStreakSuccess(state.currentExercise);
+    }
+    sb.recordExerciseStreakSuccess({ type: "tab-ear", reviewScope: "tab-ear:error" });
+    const today = sb.getLocalDateKey(ctx.clock.now());
+    assert.deepEqual(plain(Object.keys(stats().practiceDayLog[today].modes)),
+      ["cadence", "cadence-minor", "cadence-endings", "cadence-endings-minor", "tab-ear"]);
+    assert.ok(stats().categoriesTried.includes("cadence"));
+  });
+
   t.test("Erinnerungen ohne Statistik: heute geübt wird erkannt, das Wochenziel fehlt", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     ctx.useFakeTimers();

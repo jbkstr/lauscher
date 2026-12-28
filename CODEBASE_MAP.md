@@ -95,20 +95,20 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (8294 Zeilen)
+## `css/exercise-fit-touch.css` (8298 Zeilen)
 
 - `L2–2365` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L2366–3337` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
-- `L3338–3776` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
-- `L3777–4210` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
-- `L4211–4572` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
-- `L4573–6717` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L6718–7681` DIKTATE IM FLACHEN QUERFORMAT
-- `L7682–7882` GLAS-KNÖPFE, REGLER & SCHALTER
-- `L7883–7928` KOPFZEILE: INHALT LÄUFT WEICH AUS
-- `L7929–7987` UMSCHALTER: AUSWAHL ALS GLASPILLE
-- `L7988–8051` SUCHFELDER: GLASPILLE MIT LUPE
-- `L8052–8294` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L3338–3780` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
+- `L3781–4214` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
+- `L4215–4576` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
+- `L4577–6721` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
+- `L6722–7685` DIKTATE IM FLACHEN QUERFORMAT
+- `L7686–7886` GLAS-KNÖPFE, REGLER & SCHALTER
+- `L7887–7932` KOPFZEILE: INHALT LÄUFT WEICH AUS
+- `L7933–7991` UMSCHALTER: AUSWAHL ALS GLASPILLE
+- `L7992–8055` SUCHFELDER: GLASPILLE MIT LUPE
+- `L8056–8298` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (435 Zeilen)
 
@@ -161,7 +161,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/notation-chord-entry.js`** (106 Z.): `chordEntryTitle` (L4), `chordEntryHint` (L8), `chordEntryLevelLabel` (L13), `chordEntryPool` (L23), `chordEntryTones` (L32), `populateChordEntry` (L40), `evaluateChordEntry` (L85)
 - **`js/exercises.js`** (3420 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L393), `buildMelodyRestGlyphSVG` (L451)
 - **`js/glass-controls.js`** (203 Z.): `makeCapsuleLensMap` (L11), `initCapsuleLens` (L40), `initGlassRanges` (L78), `initGlassRangeDragging` (L98), `syncHeadFade` (L124), `initHeadFade` (L129), `initGlassSegments` (L190)
-- **`js/exercise-stage.js`** (1337 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L349), `announceForScreenReader` (L414), `announceFeedbackLines` (L491), `announceStageFeedback` (L506), `initAnswerFeedbackAnnouncer` (L526)
+- **`js/exercise-stage.js`** (1346 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L349), `announceForScreenReader` (L414), `announceFeedbackLines` (L491), `announceStageFeedback` (L506), `initAnswerFeedbackAnnouncer` (L526)
 - **`js/exercise-notation.js`** (1334 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `renderNotationStaffPanel` (L363), `handleNotationTileChoice` (L517)
 - **`js/playback.js`** (3994 Z.): `handleAnswer` (L7), `handleDefaultAnswer` (L20), `playMelodicIntervalPair` (L289), `playWrongAnswerCompareSide` (L317), `handleRhythmDictationChoice` (L480), `loadTapLatencyExtraMs` (L728), `saveTapLatencyExtraMs` (L742)
 - **`js/musical-moments.js`** (353 Z.): `getHighestMidiOfPc` (L85), `buildIntervalEchoVoicing` (L90), `buildEchoRun` (L116), `buildIntervalSuccessEcho` (L188), `pickSuccessEchoScene` (L245), `playSuccessEcho` (L291), `initSuccessEcho` (L349)
@@ -179,7 +179,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/jazz-voicings.js`** (271 Z.): `renderJazzVoicingLevels` (L24), `buildJazzExercise` (L49), `generateJazzExercise` (L61), `renderJazzTones` (L77), `renderJazzExercise` (L96), `playJazzVoicing` (L141), `evaluateJazzAnswer` (L165)
 - **`js/jazz-progressions.js`** (429 Z.): `buildJazzProgression` (L62), `generateJazzProgression` (L81), `playJazzExample` (L98), `playJazzProgression` (L116), `renderJazzProgressionLevels` (L225), `syncJazzProgression` (L244), `renderJazzProgression` (L261)
 - **`js/voice-listening.js`** (1524 Z.): `buildVoiceListeningExerciseFromSpec` (L867), `generateVoiceListeningExercise` (L931), `buildVoiceListeningChoiceSVG` (L946), `handleVoiceListeningPlaybackStatus` (L1019), `playVoiceListeningPassage` (L1079), `playVoiceListeningCompare` (L1101), `playVoiceListeningTonic` (L1121)
-- **`js/jazz-phrases.js`** (2610 Z.): `buildJazzPhraseAccompanimentChord` (L514), `buildJazzPhraseExerciseFromSpec` (L786), `generateJazzPhraseExercise` (L912), `playJazzPhrase` (L977), `playJazzPhraseStartNote` (L1022), `playJazzPhraseArticleExample` (L1035), `evaluateJazzPhraseDraft` (L1474)
+- **`js/jazz-phrases.js`** (2608 Z.): `buildJazzPhraseAccompanimentChord` (L514), `buildJazzPhraseExerciseFromSpec` (L786), `generateJazzPhraseExercise` (L912), `playJazzPhrase` (L977), `playJazzPhraseStartNote` (L1022), `playJazzPhraseArticleExample` (L1035), `evaluateJazzPhraseDraft` (L1474)
 - **`js/notation-two-voice.js`** (2391 Z.): `buildTwoVoiceEmptyFixedGrid` (L703), `generateTwoVoiceDictationExercise` (L795), `syncTwoVoiceUI` (L838), `switchTwoVoiceActiveVoice` (L845), `handleTwoVoicePlaybackStatus` (L1447), `playTwoVoicePassage` (L1470), `playTwoVoiceActiveVoiceHelp` (L1502)
 - **`js/cadence-dictation.js`** (2116 Z.): `evaluateCadenceDictationSymbol` (L325), `evaluateCadenceDictationVoicePositions` (L373), `evaluateCadenceDictation` (L435), `pickCadenceDictationTemplate` (L571), `generateCadenceDictationExercise` (L642), `syncCadenceDictationEditorCursor` (L653), `handleCadenceDictationPlaybackStatus` (L1013)
 - **`js/tab-read.js`** (540 Z.): `buildTabReadExercise` (L121), `generateTabReadExercise` (L134), `renderTabReadPanel` (L241), `renderTabReadStage` (L268), `renderTabReadExercise` (L277), `renderTabReadAnswer` (L289), `playTabReadNote` (L332)
@@ -222,9 +222,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/piano-guide.js`** (909 Z.): `stopPianoGuideSession` (L74), `playPianoGuideNote` (L371), `playPianoGuideChord` (L385), `playPianoGuideScale` (L411), `renderPianoGuideKeyboard` (L440), `renderPianoGuideRootGrid` (L499), `renderPianoGuideQualityGrid` (L509)
 - **`js/piano-comping.js`** (368 Z.): `getPianoCompingSteps` (L110), `getPianoCompingHits` (L115), `getPianoCompingNoteName` (L123), `buildPianoCompingKeyboardSVG` (L134), `buildPianoCompingRowsHTML` (L181), `buildPianoCompingBarHTML` (L193), `playPianoComping` (L270)
 - **`js/onboarding.js`** (842 Z.): `startWelcomeGreeting` (L57), `syncWelcomeBeginnerUI` (L122), `applyWelcomeBeginnerPreset` (L174), `renderWelcomeProgress` (L192), `renderWelcomeLanguageList` (L208), `renderWelcomeProfileStep` (L234), `renderWelcomeFocusStep` (L283)
-- **`js/exam.js`** (4174 Z.): `buildExamCustomFieldsHtml` (L351), `buildExamCustomIntervalControlsHtml` (L366), `buildExamCustomSolfegeControlsHtml` (L374), `renderExamCustomField` (L383), `renderExamCustomControls` (L403), `renderExamCustomIntervalControls` (L408), `renderExamCustomSolfegeControls` (L441)
+- **`js/exam.js`** (4178 Z.): `buildExamCustomFieldsHtml` (L358), `buildExamCustomIntervalControlsHtml` (L373), `buildExamCustomSolfegeControlsHtml` (L381), `renderExamCustomField` (L390), `renderExamCustomControls` (L410), `renderExamCustomIntervalControls` (L415), `renderExamCustomSolfegeControls` (L448)
 - **`js/hearing-comparison.js`** (1276 Z.): `syncHearingComparisonMidnightTimer` (L31), `buildLearningPathHearingComparisonHtml` (L250), `renderSpaceHearingComparison` (L267), `openHearingComparisonFromEntry` (L352), `openHearingComparison` (L403), `openHearingComparisonResult` (L424), `stopHearingComparisonPlayback` (L468)
-- **`js/practice-insights.js`** (1382 Z.): `notePracticeTimeActivity` (L58), `startFocusDrill` (L363), `pickFocusDrillKey` (L394), `noteFocusDrillSkipped` (L409), `buildFocusDrillCompletionFeedback` (L417), `noteFocusDrillSolved` (L473), `renderHomeTrickyHint` (L505)
+- **`js/practice-insights.js`** (1397 Z.): `notePracticeTimeActivity` (L58), `startFocusDrill` (L363), `pickFocusDrillKey` (L394), `noteFocusDrillSkipped` (L409), `buildFocusDrillCompletionFeedback` (L417), `noteFocusDrillSolved` (L473), `renderHomeTrickyHint` (L505)
 - **`js/musical-encore.js`** (196 Z.): `getEncorePieces` (L25), `stopMusicalEncore` (L39), `buildEncoreEvents` (L48), `playMusicalEncore` (L89), `openMusicalEncore` (L142), `renderMusicalEncore` (L148), `initMusicalEncore` (L179)
 - **`js/closing-music-score.js`** (233 Z.): `CLOSING_MUSIC_PHRASES` (L15)
 - **`js/closing-music-performance.js`** (237 Z.): `CLOSING_MUSIC_FADE_SEC` (L14), `CLOSING_MUSIC_MAX_END` (L15), `CLOSING_MUSIC_MAX_ROLL` (L16), `CLOSING_MUSIC_SHAPES` (L18), `PERFORMANCE_TOOLS` (L51)

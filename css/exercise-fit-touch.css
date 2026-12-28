@@ -3610,14 +3610,18 @@
 }
 
 @media (hover: hover) {
-  #accountSheetBackdrop .practice-day-row:hover {
+  #accountSheetBackdrop .practice-day-row:not(.is-static):hover {
     background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
   }
 }
 
-#accountSheetBackdrop .practice-day-row:active {
+#accountSheetBackdrop .practice-day-row:not(.is-static):active {
   background: var(--surface-warm);
+}
+
+#accountSheetBackdrop .practice-day-row.is-static {
+  cursor: default;
 }
 
 #accountSheetBackdrop .practice-day-row:focus-visible {

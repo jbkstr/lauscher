@@ -20,6 +20,12 @@ function getExamPresetTitleText(preset) {
   return typeof preset.title === "function" ? preset.title() : tr(preset.title.de, preset.title.en);
 }
 
+/** Titel einer abgelegten Prüfung in Verlauf und Tages-Überblick. Kombi-Prüfungen nennen ihren Bereich schon im Stufentitel. */
+function getExamEntryTitle(entry) {
+  const level = getExamPresetTitle(entry.categoryKey, entry.levelId);
+  return entry.categoryKey === "mixed" ? level : `${getCategoryTitle(entry.categoryKey)} · ${level}`;
+}
+
 function getExamPresetDesc(preset) {
   if (!preset) return "";
   return typeof preset.desc === "function" ? preset.desc() : tr(preset.desc.de, preset.desc.en);
@@ -72,7 +78,8 @@ function getLocalizedExamModeName(mode) {
     "midi-chord": tr("Akkorde greifen", "Play Chords"),
     "midi-scale": tr("Tonleitern & Modi spielen", "Play Scales & Modes")
   };
-  return names[mode] || mode;
+  // Nicht jede Übung hat eine Prüfung: sonst gilt der Name aus dem Übungsregister, nie der interne Schlüssel
+  return names[mode] || getExerciseModeLocalizedName(mode);
 }
 
 function getCategoryBestExamPercent(categoryKey, levelId = null) {
@@ -3348,7 +3355,6 @@ function renderExamResultView() {
 
   const badge = getLauschebaerExamBadge(entry.percent);
   const preset = getExamPresetById(entry.categoryKey, entry.levelId);
-  const levelTitle = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
 
   // Schwächstes Modul ermitteln
   let weakest = null;
@@ -3484,7 +3490,7 @@ function renderExamResultView() {
       <div class="exam-result-emblem ${badge.emblemCls}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 24)}</div>
       <div id="examResultScore" class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
       ${passHtml}
-      <h2 id="examResultTitle" class="exam-result-title" tabindex="-1" aria-labelledby="examResultScore examResultPass examResultTitle">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
+      <h2 id="examResultTitle" class="exam-result-title" tabindex="-1" aria-labelledby="examResultScore examResultPass examResultTitle">${escapeHtml(getExamEntryTitle(entry))}</h2>
       <div class="exam-result-badge-row">
         <span class="exam-badge-pill ${badge.emblemCls}">${escapeHtml(badge.title)}</span>
         ${newBestBadge}
@@ -4102,15 +4108,13 @@ function renderExamHistoryCard() {
   const visible = showAll ? history : history.slice(0, 5);
 
   const rowsHtml = visible.map(entry => {
-    const preset = getExamPresetById(entry.categoryKey, entry.levelId);
-    const levelShort = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
     const pctCls = getExamPercentClass(entry.percent);
     const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
     return `
       <button type="button" class="exam-history-row" data-open-exam-result="${escapeHtml(entry.id)}">
         ${tile}
         <span class="exam-history-main">
-          <span class="exam-history-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelShort}`)}</span>
+          <span class="exam-history-title">${escapeHtml(getExamEntryTitle(entry))}</span>
           <span class="exam-history-meta">${escapeHtml(`${formatExamDate(entry.completedAt)} · ${entry.totalQuestions} ${tr("Fragen", "Questions")} · ${formatExamDuration(entry.durationSec)}`)}</span>
         </span>
         <span class="exam-history-score">

@@ -703,6 +703,15 @@ function resetExerciseStreakOnAttempt(ex) {
   renderStageStreakUI();
 }
 
+/**
+ * Übungsmodus fürs Tages-Protokoll. Moll-Kadenzen und Schlussarten laufen als ex.type "cadence" bzw.
+ * "cadence-ending"; welche Übung es war, steht dann in ex.reviewScope.
+ */
+function getPracticeLogMode(ex) {
+  if (Object.hasOwn(EXERCISE_MODE_REGISTRY, ex?.reviewScope || "")) return ex.reviewScope;
+  return ex?.type || state?.settings?.mode || "";
+}
+
 function recordExerciseStreakSuccess(ex) {
   syncExerciseStreakScope();
   if (!ex || ex.streakCounted) {
@@ -732,7 +741,7 @@ function recordExerciseStreakSuccess(ex) {
     const mode = ex.type || state?.settings?.mode || "";
     recordAchievementEvent({
       type: "exercise-solved",
-      mode,
+      mode: getPracticeLogMode(ex),
       firstTry: !ex.hadWrongAttempt,
       firstTryCredit: getExerciseFirstTryCredit(ex),
       streak: state.streakState.count,
