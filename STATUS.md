@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Gemini** (`add_tuner_sing_midi_tests`): Modulare Logik-/DSP-Tests ergänzen (Fertig: `tuner.test.js`, `sing-match.test.js`, `midi.test.js`, `exercises.test.js`, `audio-voices.test.js`, Ausbau `profile`/`themes`; offen: Vollprüfung & Deep-Check).
+- **Gemini** (`add_tuner_sing_midi_tests`): Modulare Logik-/DSP-Tests ergänzt (`tuner.test.js`, `sing-match.test.js`, `midi.test.js`, `exercises.test.js`, `audio-voices.test.js`, Ausbau `profile`/`themes`) inkl. 2 Bugfixes; `finish.py` & Deep-Check grün, wartet auf PR-Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

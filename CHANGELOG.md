@@ -2,6 +2,12 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
+- MIDI scale step and notation match evaluation no longer treats an explicit `null` anchor or target field as MIDI note `0`.
+
 ## 0.67.0-beta (Build 86) – 2026-12-28
 
 **Added**
