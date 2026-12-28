@@ -2423,16 +2423,6 @@ html.is-pinch-zoomed .view-container {
     margin-top: 0.02rem;
   }
 
-  :where(#viewExercise) > #exerciseModuleCard .drone-mix-strip {
-    margin-top: 0.22rem;
-    padding: 0.22rem 0.38rem;
-    gap: 0.4rem;
-  }
-
-  :where(#viewExercise) > #exerciseModuleCard .drone-mix-head {
-    font-size: 0.6rem;
-  }
-
   :where(#viewExercise) > .stage-wrapper {
     grid-column: 1;
     grid-row: 4;

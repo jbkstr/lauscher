@@ -1293,6 +1293,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const modesRootBadge = document.getElementById("targetBarBadge");
   const inlineModesPadPopover = document.getElementById("inlineModesPadPopover");
   const modesPadBtn = document.getElementById("modesPadBtn");
+  const droneMixStrip = document.getElementById("droneMixStrip");
+  const droneMixBtn = document.getElementById("droneMixBtn");
   const inlineNotationKeyPopover = document.getElementById("inlineNotationKeyPopover");
   const inlineNotationPacePopover = document.getElementById("inlineNotationPacePopover");
   const inlineNotationPaceSlider = document.getElementById("inlineNotationPaceSlider");
@@ -1315,7 +1317,8 @@ document.addEventListener("DOMContentLoaded", () => {
       [inlineTimeSigPopover, moduleTimeSigBtn],
       [inlineIntervalHelpPopover, intervalHelpChipBtn],
       [inlineModesRootPopover, modesRootBadge],
-      [inlineModesPadPopover, modesPadBtn]
+      [inlineModesPadPopover, modesPadBtn],
+      [droneMixStrip, droneMixBtn]
     ].forEach(([pop, btn]) => {
       if (pop && pop !== exceptPopover) {
         pop.classList.add("hidden");
@@ -1378,6 +1381,15 @@ document.addEventListener("DOMContentLoaded", () => {
     renderModesPadPopover();
     const isHidden = inlineModesPadPopover.classList.toggle("hidden");
     modesPadBtn.classList.toggle("chip-open", !isHidden);
+    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
+  });
+
+  droneMixBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!droneMixStrip) return;
+    closeAllInlinePopovers(droneMixStrip);
+    const isHidden = droneMixStrip.classList.toggle("hidden");
+    droneMixBtn.classList.toggle("chip-open", !isHidden);
     if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
   });
 
@@ -1467,7 +1479,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  [inlineBpmPopover, inlineKeyPopover, inlineNotationKeyPopover, inlineNotationPacePopover, inlineTimeSigPopover, inlineIntervalHelpPopover, inlineModesRootPopover, inlineModesPadPopover, document.getElementById("inlineSingVoicePopover"), singAlongHint].forEach(pop => {
+  [inlineBpmPopover, inlineKeyPopover, inlineNotationKeyPopover, inlineNotationPacePopover, inlineTimeSigPopover, inlineIntervalHelpPopover, inlineModesRootPopover, inlineModesPadPopover, droneMixStrip, document.getElementById("inlineSingVoicePopover"), singAlongHint].forEach(pop => {
     pop?.addEventListener("click", (e) => e.stopPropagation());
   });
 

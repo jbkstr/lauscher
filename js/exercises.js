@@ -1505,9 +1505,11 @@ function syncExerciseModuleHeaderControls(ex, flags) {
   const droneMixStrip = document.getElementById("droneMixStrip");
   if (droneMixStrip) {
     const isDroneEx = ex.type === "interval-drone";
-    // Modi: Lautstärke der Grundton-Fläche steht im Popover des Flächen-Chips, nicht dauerhaft in der Übung
-    droneMixStrip.classList.toggle("hidden", !isDroneEx);
-    droneMixStrip.classList.remove("is-pad-only");
+    // Die Lautstärkeregler liegen in einem schwebenden Pillen-Fenster, damit die Bühne auch auf kleinen Geräten Platz behält.
+    droneMixStrip.classList.add("hidden");
+    const droneMixBtn = document.getElementById("droneMixBtn");
+    droneMixBtn?.classList.toggle("hidden", !isDroneEx);
+    droneMixBtn?.classList.remove("chip-open");
     if (isDroneEx) syncDroneMixControls();
   }
   const badgeEl = document.getElementById("targetBarBadge");

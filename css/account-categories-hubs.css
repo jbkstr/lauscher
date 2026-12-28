@@ -3085,6 +3085,7 @@ button.account-row:focus-visible {
 /* Lernpfad-Zeilen: Titel neben Fortschritts-Badge – ganze Wörter umbrechen statt „Cifrad-o“;
    nur überlange Einzelwörter dürfen notfalls brechen */
 #viewCategory [data-launch-notation="notation-scales"] .node-title,
+#viewCategory [data-launch-notation="notation-rhythm-entry"] .node-title,
 #viewPaths .lp-path-row .node-title,
 #viewPathDetail .lp-step-row .node-title,
 #viewPathDetail .lp-step-row .node-sub {
@@ -5246,6 +5247,18 @@ button.account-row:focus-visible {
   grid-auto-flow: column;
   /* Breite nach Inhalt statt gleich breit: lange Beschriftungen bekommen mehr Platz */
   grid-auto-columns: auto;
+}
+
+/* Lange Richtungsnamen sollen als ganze Segmente in die nächste Zeile wechseln. */
+#viewTranspose .transpose-dir-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+#viewTranspose .transpose-dir-group .k-filter-pill {
+  flex: 1 1 max-content;
+  white-space: normal;
+  min-width: 0;
+  min-height: 44px;
 }
 
 /* Reiter nach Inhalt verteilen („Akkord finden“, uk „Знайти акорд“ sind länger als die beiden anderen) */

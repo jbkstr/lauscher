@@ -228,7 +228,7 @@
 }
 
 /* Dezenter Ausklapp-Pfeil (::after, kollidiert nicht mit ::before-44px-Touchfläche) */
-:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -240,7 +240,7 @@
   transition: transform 0.16s ease;
 }
 
-:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
   transform: translateY(1.5px) rotate(-135deg);
 }
 
@@ -8086,5 +8086,101 @@ input[type="range"].metro-mix-slider {
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
     }
+  }
+}
+
+
+/* Echte Bedienflächen für Slider und kompakte Übungsleisten: in den flachen
+   Fit-Stufen können überstehende Pseudoelemente durch Nachbarzeilen verdeckt sein. */
+@media (pointer: coarse) {
+  #settingsBackdrop :is(#settingsMasterVolSlider, #breakReminderSlider) {
+    height: 44px;
+    margin-block: 0 !important;
+  }
+  #viewExercise #droneMixStrip input[type="range"] {
+    height: 44px;
+    margin-block: 0 !important;
+  }
+  #viewExercise #exerciseModuleCard .module-inline-controls > :is(#moduleBpmBtn, #moduleNotationKeyBtn, #singAlongChipBtn, #intervalHelpChipBtn, #exerciseHintsChipBtn, #droneMixBtn) {
+    min-height: 36px;
+  }
+  #viewExercise #exerciseModuleCard .bar-card-clickable[role="button"] {
+    min-height: 36px;
+  }
+  #viewExercise #feedbackContainer {
+    overflow: visible;
+    position: relative;
+    z-index: 3;
+  }
+  #viewExercise #btnDiagTarget {
+    min-width: 44px;
+  }
+  #viewExercise #exerciseDemoBtn,
+  #viewExercise #listenOnlyBtn,
+  #viewExercise #tonicRefBtn,
+  #viewExercise #soundstageControlWrap .ss-compare-btn {
+    min-height: 36px;
+  }
+}
+
+
+#viewExercise #exerciseModuleCard > #droneMixStrip:not(.hidden) {
+  display: grid;
+  padding: 0.6rem;
+  gap: 0.65rem;
+}
+#viewExercise #droneMixStrip input[type="range"] {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+#viewExercise #droneMixStrip .drone-mix-head {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+#droneMixBtn > svg {
+  display: none;
+  flex: none;
+}
+@media (orientation: landscape) and (max-height: 400px) {
+  #viewExercise #droneMixBtn {
+    min-width: 44px;
+    justify-content: center;
+  }
+  #droneMixBtn > svg {
+    display: block;
+  }
+  #droneMixBtn > span {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  #viewExercise #feedbackContainer :is(.feedback-pair-btn, .feedback-tools .btn-tool)::before {
+    /* Die Karte kann am unteren Rand des Viewports stehen. Die zusätzliche
+       Bedienfläche wächst zur Bühne hin und nicht unter die Transportleiste. */
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 360px) {
+  /* Der Antwortbereich mit vielen Intervallen nutzt die letzten Pixel für die
+     tatsächlich bedienbaren Zeilen, statt die Bühne oder das Dock zu verdecken. */
+  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) {
+    gap: 1px;
+    padding-block: 2px;
+  }
+  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) :is(#tonicRefBtn, #exerciseDemoBtn, #listenOnlyBtn) {
+    min-height: 34px;
+  }
+  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .tonic-ref-row {
+    margin-block: 0;
+  }
+  #viewExercise.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .input-header {
+    padding-block: 0;
+  }
+  #viewExercise.fit-3.fit-4 #exerciseModuleCard.is-notation .module-header {
+    margin-bottom: 2px;
   }
 }

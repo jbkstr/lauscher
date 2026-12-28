@@ -21,6 +21,8 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
+- Codex · `codex/touch-layout-fixes` · Umbruch in Transposition und Rhythmuseingabe, Tippflächen und Bordun-Lautstärkefeld überarbeitet. Lokale Schnellprüfung und erste Browserprüfungen bestanden. Offen sind abschließende sprachübergreifende Layout- und A11y-Prüfung, Build und Sync.
+
 ## Offen am Mac
 
 - [ ] Android, davor Sync: App 30 Minuten oder länger im Hintergrund lassen und über Symbol, letzte Apps und Widget zurückkehren, auch nach Bildschirm aus. Die App muss ohne Berührung erscheinen, hell und dunkel.
