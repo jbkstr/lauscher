@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Screenshot library 3.2 adds the band mixing overview, four solved studio exercises and the three layers of the Shepard scale. The melody dictation example now shows feedback for the second of four bars.
+- Learning paths now recognize what you already know: once you’ve mastered a higher level that includes everything from a lower level of the same exercise, the lower step counts as done too. For example, mastering “Identify the modulation”, level 4, also completes levels 1 to 3.
 
 ## 0.66.0-beta (Build 85) – 2026-12-28
 

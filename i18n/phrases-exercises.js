@@ -60348,6 +60348,27 @@ registerColocatedPhrases({
     ko: "모든 답이 같은 프렛에서 시작해요. 내려갈 때도 주법에 귀 기울여 보세요.",
     hu: "Minden válasz ugyanannál a bundnál kezdődik. Lefelé is a játékmódra figyelj."
   },
+  "Sitzt eine höhere Stufe, die alles aus einer niedrigeren enthält, ist die niedrigere mit erledigt.": {
+    fr: "Si tu maîtrises un niveau supérieur qui contient tout le contenu d’un niveau inférieur, celui-ci compte aussi comme terminé.",
+    es: "Si dominas un nivel superior que incluye todo lo de uno inferior, el inferior también cuenta como hecho.",
+    it: "Se padroneggi un livello superiore che comprende tutto ciò che c’è in uno inferiore, anche quello inferiore vale come completato.",
+    nl: "Beheers je een hoger niveau waarin alles van een lager niveau zit, dan telt het lagere ook als voltooid.",
+    da: "Når et højere niveau sidder sikkert og indeholder alt fra et lavere, tæller det lavere også som gennemført.",
+    no: "Når et høyere nivå sitter trygt og inneholder alt fra et lavere, teller det lavere også som fullført.",
+    pl: "Jeśli masz opanowany wyższy poziom, który zawiera wszystko z niższego, niższy też liczy się jako ukończony.",
+    uk: "Якщо засвоєно вищий рівень, який містить усе з нижчого, нижчий теж зараховується як виконаний.",
+    ur: "اگر کوئی اونچا لیول پختہ ہو جائے جس میں نچلے لیول کی ہر چیز شامل ہو، تو نچلا لیول بھی مکمل شمار ہوتا ہے۔",
+    tr: "Daha alt bir seviyedeki her şeyi içeren üst seviye oturduğunda, alt seviye de tamamlanmış sayılır.",
+    ar: "إذا أتقنت مستوى أعلى يشمل كل ما في مستوى أدنى، يُحتسب المستوى الأدنى مكتملًا أيضًا.",
+    sv: "När en högre nivå som innehåller allt från en lägre sitter säkert räknas även den lägre som klar.",
+    el: "Όταν κατακτήσεις ένα ανώτερο επίπεδο που περιέχει όλα όσα έχει ένα κατώτερο, μετράει ως ολοκληρωμένο και το κατώτερο.",
+    fi: "Kun hallitset ylemmän tason, joka sisältää kaiken alemmasta, myös alempi lasketaan suoritetuksi.",
+    pt: "Se você domina um nível mais alto que inclui tudo de um mais baixo, o mais baixo também conta como concluído.",
+    ja: "下のレベルの内容をすべて含む上のレベルを習得すると、下のレベルも完了になります。",
+    cs: "Když bezpečně zvládáš vyšší úroveň, která obsahuje všechno z nižší, počítá se jako hotová i ta nižší.",
+    ko: "낮은 레벨의 내용을 모두 담은 높은 레벨을 익히면 낮은 레벨도 완료로 쳐요.",
+    hu: "Ha egy magasabb szint már biztosan megy, és minden benne van egy alacsonyabból, az alacsonyabb is teljesítettnek számít."
+  },
   "Welches Band ist lauter oder leiser?": {
     fr: "Quelle bande est amplifiée ou atténuée ?",
     es: "¿Qué banda se realza o se atenúa?",
