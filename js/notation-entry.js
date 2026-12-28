@@ -428,5 +428,9 @@ function advanceNotationBuild(ex) {
 registerExerciseMode(["notation-build-melodic", "notation-build-harmonic", "notation-build-mixed"], {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
-  tutorialGroup: "notation-build"
+  syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
+  evaluate: () => {},
+  refreshLabels: refreshNotationQueueLocalization,
+  tutorialGroup: "notation-build",
+  tutorialMeta: (ex) => ({ title: notationBuildTitle(), intro: notationBuildHint(), listen: notationBuildPrompt(ex), answerPrompt: notationBuildHint })
 });

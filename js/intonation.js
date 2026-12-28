@@ -540,6 +540,14 @@ registerExerciseMode("intonation", {
   generate: () => generateIntonationExercise(),
   play: ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
   playCompare: (ex, diag, side) => playIntonationComparisonSide(ex, diag.chosen?.key, side),
+  syncHeader({ ex }) {
+    return {
+      barsGridClass: "cols-2",
+      title: tr("Intonation", "Intonation"),
+      badge: getIntonationModuleBadgeText(ex),
+      prompt: tr("Ist der Zielton zu tief, sauber oder zu hoch?", "Is the target tone too low, in tune or too high?")
+    };
+  },
   referenceButtonLabel: () => tr("Bezug hören", "Hear Reference"),
   focusScope: () => ({
     mode: "intonation",
@@ -549,6 +557,22 @@ registerExerciseMode("intonation", {
     label: key => getIntonationChoiceItem(key)?.short || key
   }),
   tutorialGroup: "intonation",
+  tutorialMeta: () => ({
+    title: tr("So funktioniert: Intonation", "How it works: Intonation"),
+    intro: tr(
+      "Höre den Zielton über dem Bezug und entscheide, ob er zu tief, sauber oder zu hoch klingt.",
+      "Listen to the target pitch over the reference and decide if it is too low, in tune, or too high."
+    ),
+    listen: tr(
+      "Hör auf Schwebung („Wabern“) – ruhig bedeutet sauber.",
+      "Listen for beating (“wobbling”) — smooth means in tune."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Die passende Antwort ist {lbl} – tippe unten auf die hervorgehobene Kachel.",
+      "The matching answer is {lbl} — tap the highlighted tile below.",
+      { lbl }
+    )
+  }),
   tutorialRecipe: INTONATION_TUTORIAL_RECIPE,
   streakScope: (mode, s) => `intonation:${s.intonationDifficulty}`,
   refreshLabels: ex => refreshIntonationExerciseLabels(ex)

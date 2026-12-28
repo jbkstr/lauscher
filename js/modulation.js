@@ -83,6 +83,7 @@ function playModulationExample(ex, key) {
 registerExerciseMode("modulation", {
   generate: () => generatePhraseListening("modulation"),
   play: ctx => playPhraseSequence(ctx),
+  syncHeader: ({ ex, barsGrid }) => { barsGrid.classList.add("is-notation"); syncPhraseHeader(ex); },
   levelLabel: (level, mode) => phraseLevelLabel(mode, level),
   focusScope: mode => ({
     mode,
@@ -92,6 +93,12 @@ registerExerciseMode("modulation", {
     label: key => phraseChoice(key).label
   }),
   tutorialGroup: "modulation",
+  tutorialMeta: (ex) => ({
+    title: getLocalizedMixModeLabel("modulation"),
+    intro: phraseHint("modulation", ex.level),
+    listen: phrasePrompt(ex),
+    answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
+  }),
   refreshLabels(ex) {
     ex.targetItem = modulationChoice(ex.reviewKey, ex);
   }

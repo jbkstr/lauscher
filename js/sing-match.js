@@ -2025,11 +2025,55 @@ const SING_MATCH_TUTORIAL_RECIPE = {
     }
   };
 
+function syncSingMatchExerciseHeader({ ex }) {
+  const isSingSeq = typeof isSingSequenceTask === "function" && isSingSequenceTask(ex.singTask);
+  let barsGridClass = "cols-2";
+  if (isSingSeq) {
+    const len = ex.bars?.length || ex.singTask.targetMidis.length;
+    barsGridClass = len === 3 ? "cols-3" : (len >= 5 ? "cols-5" : "");
+  }
+  return {
+    barsGridClass,
+    title: getSingMatchModeTitle(ex.type),
+    badge: ex.type === "sing-degree"
+      ? (ex.keyName || "")
+      : (isSingSequenceTask(ex.singTask)
+          ? formatLevelName(ex.level || state.settings.singMelodyDifficulty || 1)
+          : formatLevelName(state.settings.singIntervalDifficulty || 1)),
+    prompt: ex.singTask.ensemble ? singVoiceLevelLabel(ex.level) : ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSingSeq
+      ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
+      : (ex.type === "sing-degree"
+          ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })
+          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the starting note:", { target: ex.singTask.taskLabel }))
+  };
+}
+
+function buildSingMatchTutorialMeta() {
+  return {
+    title: tr("So funktioniert: Nachsingen", "How it works: Sing Match"),
+    intro: tr(
+      "Lauscher spielt dir zuerst den Startton vor – danach singst oder summst du den gesuchten Ton nach (Oktave egal).",
+      "Lauscher plays the reference first — then you sing or hum the target note (any octave)."
+    ),
+    listen: tr(
+      "Hör dir den Ausgangston an und merke dir die Zielhöhe.",
+      "Listen to the starting note and hear the target pitch in your head."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Gesucht ist {lbl} – sing den Ton kurz und ruhig über das Mikrofon-Pad.",
+      "The target is {lbl} — sing the note steadily using the microphone pad.",
+      { lbl }
+    )
+  };
+}
+
 registerExerciseMode("sing-interval", {
   levelLabel: getSingIntervalLevelLabel,
   generate: () => generateSingIntervalExercise(),
   play: () => startSingMatchRound({ withPrompt: true }),
+  syncHeader: syncSingMatchExerciseHeader,
   tutorialGroup: "sing-match",
+  tutorialMeta: buildSingMatchTutorialMeta,
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });
 
@@ -2037,7 +2081,9 @@ registerExerciseMode("sing-degree", {
   levelLabel: getSingDegreeLevelLabel,
   generate: () => generateSingDegreeExercise(),
   play: () => startSingMatchRound({ withPrompt: true }),
+  syncHeader: syncSingMatchExerciseHeader,
   tutorialGroup: "sing-match",
+  tutorialMeta: buildSingMatchTutorialMeta,
   tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
 });
 

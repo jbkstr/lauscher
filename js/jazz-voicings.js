@@ -254,6 +254,7 @@ const JAZZ_TUTORIAL = {
 };
 
 registerExerciseMode(JAZZ_VOICINGS, {
+  resolveKey: resolveChordExerciseKey,
   generate: generateJazzExercise,
   play: ({ ex }) => playJazzVoicing(ex, ex.targetVoicing, { prompt: true }),
   playCompare: (ex, diag, side) => playJazzVoicing(ex, ex.voicings.find(v => v.key === diag[side].key)),

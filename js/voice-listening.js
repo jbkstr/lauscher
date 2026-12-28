@@ -1506,6 +1506,12 @@ registerExerciseMode(VOICE_LISTENING_MODE_ID, {
   referenceButtonLabel: () => tr("Hilfe: Stimme", "Help: Voice"),
   levelLabel: level => getVoiceListeningLevelLabel(level),
   tutorialGroup: VOICE_LISTENING_MODE_ID,
+  tutorialMeta: (ex) => ({
+    title: getLocalizedMixModeLabel(VOICE_LISTENING_MODE_ID),
+    intro: tr("Höre zuerst den ganzen Satz und wähle dann die passende Notenzeile.", "Listen to the full texture first, then pick the matching notation line."),
+    listen: getVoiceListeningPromptText(ex?.targetVoiceId || "upper"),
+    answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
+  }),
   tutorialRecipe: VOICE_LISTENING_TUTORIAL_RECIPE,
   focusScope: () => ({
     mode: VOICE_LISTENING_MODE_ID,

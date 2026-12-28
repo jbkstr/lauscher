@@ -685,6 +685,7 @@ const TAB_DICTATION_TUTORIAL = {
 registerExerciseMode(TAB_DICTATION, {
   generate: generateTabDictationExercise,
   play: playTabDictationExercise,
+  syncHeader: syncNotationExerciseHeader,
   render: renderTabDictationExercise,
   renderAnswer: renderTabDictationAnswer,
   evaluate: evaluateTabDictationAnswer,

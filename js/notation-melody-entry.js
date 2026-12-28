@@ -222,6 +222,8 @@ function playMelodyEntry({ ex, currentId = audioEngine.playbackId }) {
 registerExerciseMode("notation-melody-entry", {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: playMelodyEntry,
+  syncHeader: syncNotationExerciseHeader,
+  evaluate: () => {},
   usesMinorKeySignature: isMelodyEntryMinorLevel,
   levelLabel: melodyEntryLevelLabel,
   refreshLabels(ex) {
@@ -230,6 +232,7 @@ registerExerciseMode("notation-melody-entry", {
   },
   streakScope: (mode, settings) => getNotationProgressNodeKey(mode, getExerciseModeCurrentLevel(mode, settings), settings.notationKeyMode),
   tutorialGroup: "notation-melody-entry",
+  tutorialMeta: () => ({ title: melodyEntryTitle(), intro: melodyEntryHint(), listen: melodyEntryPrompt(), answerPrompt: melodyEntryHint }),
   tutorialRecipe: {
     groupId: "notation-melody-entry", title: melodyEntryTitle,
     get lens() {

@@ -1830,12 +1830,14 @@ function rhythmEntryDemo(base = {}) {
 registerExerciseMode(RHYTHM_ENTRY_MODE_ID, {
   generate: generateRhythmEntryExercise,
   play: playRhythmEntry,
+  syncHeader: syncNotationExerciseHeader,
   render: renderRhythmEntryView,
   renderAnswer: renderRhythmEntryControls,
   levelLabel: rhythmEntryLevelLabel,
   refreshLabels: refreshRhythmEntryLabels,
   streakScope: (mode, settings) => `${mode}:${getExerciseModeCurrentLevel(mode, settings)}`,
   tutorialGroup: RHYTHM_ENTRY_MODE_ID,
+  tutorialMeta: () => ({ title: rhythmEntryTitle(), intro: rhythmEntryHint(), listen: rhythmEntryPrompt(), answerPrompt: rhythmEntryHint }),
   tutorialRecipe: {
     groupId: RHYTHM_ENTRY_MODE_ID,
     title: rhythmEntryTitle,

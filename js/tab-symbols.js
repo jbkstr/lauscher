@@ -850,6 +850,7 @@ registerExerciseMode(TAB_SYMBOLS, {
   generate: generateTabSymbolsExercise,
   play: ({ ex, keepPromptLooping }) => (isTabSymbolsByEar(ex) ? playTabSymbolsEarExercise(ex, keepPromptLooping) : pressTabSymbolsMainButton(ex)),
   playReference: ex => playTabSymbolsButton(ex, false),
+  syncHeader: syncNotationExerciseHeader,
   render: renderTabSymbolsExercise,
   renderAnswer: renderTabSymbolsAnswer,
   evaluate: evaluateTabSymbolsAnswer,

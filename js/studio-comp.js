@@ -793,6 +793,7 @@ function renderProdCompStage(ex, phase = null) {
 registerExerciseMode("prod-comp", {
   generate: () => generateProdCompExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playProdCompExercise(ex, currentId, listenOnlyCycleToken),
+  syncHeader: syncStudioBandExerciseHeader,
   render: ({ ex, phase }) => renderProdCompStage(ex, phase),
   renderAnswer: ({ ex }) => renderProdCompAnswerUI(ex),
   playReference: ({ ex }) => toggleProdCompReference(ex),

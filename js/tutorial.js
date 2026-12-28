@@ -119,436 +119,262 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   const registeredGroup = getExerciseModeHandler(type, "tutorialGroup");
   if (typeof registeredGroup === "function") return registeredGroup(ex);
   if (typeof registeredGroup === "string") return registeredGroup;
-  // Alias: cadence-endings / cadence-endings-minor erzeugen Aufgaben mit ex.type === "cadence-ending"
-  if (type === "cadence-ending") return "cadence-ending";
   return null;
 }
 
+// Kern-Tutorial-Metadaten je tutorialGroup; eigenständige Übungsmodule registrieren ihren „tutorialMeta“-Hook direkt via registerExerciseMode().
+const TUTORIAL_GROUP_META = Object.freeze({
+  cadence: () => ({
+    title: tr("So funktioniert: Kadenz", "How it works: Cadence"),
+    intro: tr(
+      "Höre die 4 Takte der Kadenz, erkenne die fehlende Akkordstufe und tippe sie unten an.",
+      "Listen to the 4-bar cadence, spot the missing chord degree, and tap it below."
+    ),
+    listen: tr(
+      "Hör zu: Die 4 Takte laufen oben mit – achte besonders auf den markierten Zieltakt.",
+      "Listen closely: the 4 bars play at the top — focus on the highlighted target bar."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Das war {lbl}! Tippe genau auf diese Kachel, um zu lösen.",
+      "That was {lbl}! Tap this tile to answer.",
+      { lbl }
+    )
+  }),
+  interval: () => ({
+    title: tr("So funktioniert: Intervalle", "How it works: Intervals"),
+    intro: tr(
+      "Vergleiche den Abstand zwischen den beiden Tönen und wähle unten das passende Intervall.",
+      "Compare the distance between the two notes and pick the matching interval below."
+    ),
+    listen: tr(
+      "Hör zu: Erst der Ausgangston, dann der Zielton – achte auf den Abstand dazwischen.",
+      "Listen: notice the distance between the reference note and the target note."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Das gesuchte Intervall ist {lbl} – die passende Kachel leuchtet unten auf.",
+      "The target interval is {lbl} — the matching tile lights up below.",
+      { lbl }
+    )
+  }),
+  chord: () => ({
+    title: tr("So funktioniert: Akkorde", "How it works: Chords"),
+    intro: tr(
+      "Höre dir den Klang oder die Lage des Akkords an und wähle unten den passenden Typ.",
+      "Listen to the chord quality or inversion and select the matching tile below."
+    ),
+    listen: tr(
+      "Hör zu: Achte auf den Gesamtklang (hell, dunkel, gespannt) und den tiefsten Ton.",
+      "Listen: focus on the overall color (bright, dark, tense) and the bass note."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Dieser Akkord ist {lbl} – wähle unten die markierte Kachel.",
+      "This chord is {lbl} — choose the highlighted tile below.",
+      { lbl }
+    )
+  }),
+  modes: () => ({
+    title: tr("So funktioniert: Tonleitern & Modi", "How it works: Scales & Modes"),
+    intro: tr(
+      "Der Grundton gibt dir Halt – erkenne am typischen Charakterton den Modus und tippe ihn an.",
+      "The root gives you an anchor — spot the mode by its signature color and tap it below."
+    ),
+    listen: tr(
+      "Hör zu: Achte auf die besondere Klangfarbe über dem Grundton.",
+      "Listen: focus on the characteristic color tone over the root."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Diese Klangfarbe gehört zu {lbl} – tippe unten auf die hervorgehobene Kachel.",
+      "That color belongs to {lbl} — tap the highlighted tile below.",
+      { lbl }
+    )
+  }),
+  solfege: () => ({
+    title: tr("So funktioniert: Solfège", "How it works: Solfège"),
+    intro: tr(
+      "Erst hörst du die Tonart-Kadenz, dann einen einzelnen Zielton – tippe seine Taste auf der Klaviatur.",
+      "First you hear the key cadence, then one target note — tap its key on the keyboard."
+    ),
+    listen: tr(
+      "Hör zu: Die Kadenz verankert Do – merk dir danach genau den einzelnen Zielton.",
+      "Listen: the cadence anchors Do — then focus on the single target pitch."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Das war {lbl}! Nach dem Antippen löst sich der Ton musikalisch zu Do auf.",
+      "That was {lbl}! After tapping, the note resolves musically back to Do.",
+      { lbl }
+    )
+  }),
+  melody: () => ({
+    title: tr("So funktioniert: Melodie", "How it works: Melody"),
+    intro: tr(
+      "Höre die kurze Melodie und spiele sie anschließend Ton für Ton auf der Klaviatur nach.",
+      "Listen to the short melody, then play it back note by note on the keyboard."
+    ),
+    listen: tr(
+      "Hör zu: Die Töne laufen oben der Reihe nach durch.",
+      "Listen: follow the melody slots along the top."
+    ),
+    answerPrompt: () => tr(
+      "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede richtige Taste löst den nächsten Platz.",
+      "Now play back note by note on the keyboard — each correct key fills the next slot."
+    )
+  }),
+  "melody-dictation": () => ({
+    title: tr("So funktioniert: Melodie-Diktat", "How it works: Melody Dictation"),
+    intro: tr(
+      "Wähle für jeden Ton der Melodie sowohl die richtige Klaviatur-Taste als auch den Notenwert.",
+      "For each note of the melody, pick both the right keyboard key and its rhythmic note value."
+    ),
+    listen: tr(
+      "Hör zu: Merke dir Melodieverlauf und Rhythmus der Phrase.",
+      "Listen: memorize both the pitch contour and the rhythm of the phrase."
+    ),
+    answerPrompt: () => tr(
+      "Pro Platz erst Taste antippen, dann den passenden Notenwert wählen – schon rückt der nächste Ton nach.",
+      "For each slot, tap the key and the matching note value to advance."
+    )
+  }),
+  "rhythm-dictation": () => ({
+    title: tr("So funktioniert: Rhythmus-Diktat", "How it works: Rhythm Dictation"),
+    intro: tr(
+      "Höre den 4-Schlag-Rhythmus und setze unten für jede Zählzeit das passende Notenbild ein.",
+      "Listen to the 4-beat rhythm and pick the matching rhythm pattern for each beat below."
+    ),
+    listen: tr(
+      "Hör zu: Nach dem Einzähler erklingt das Muster über 4 Zählzeiten.",
+      "Listen: after the count-in, the 4-beat pattern plays."
+    ),
+    answerPrompt: () => tr(
+      "Jetzt werden die 4 Zählzeiten nacheinander über die Rhythmus-Kacheln unten eingetragen.",
+      "Now each of the 4 beats is filled in step by step using the rhythm tiles below."
+    )
+  }),
+  "rhythm-tap": () => ({
+    title: tr("So funktioniert: Rhythmus klopfen", "How it works: Rhythm Tap"),
+    intro: tr(
+      "Nach dem Einzähler hörst du das Muster – danach klopfst du es exakt im Takt auf das Pad.",
+      "After the count-in you hear the pattern — then tap it right in time on the pad."
+    ),
+    listen: tr(
+      "Hör zu & schau aufs Pad: Erst der Einzähler, dann blitzt das Pad genau auf jedem Ziel-Schlag auf.",
+      "Listen & watch the pad: after the count-in, the pad flashes on every target beat."
+    ),
+    answerPrompt: () => tr(
+      "Schau genau hin: Immer wenn das Pad aufblitzt, wird geklopft!",
+      "Watch closely: tap the pad right whenever it flashes!"
+    )
+  }),
+  "rhythm-choice": () => ({
+    title: tr("So funktioniert: Taktart & Groove", "How it works: Meter & Groove"),
+    intro: tr(
+      "Achte auf den betonten ersten Schlag und das Grundmuster – wähle dann unten die passende Kachel.",
+      "Listen for the accented beat one and the feel — then pick the matching tile below."
+    ),
+    listen: tr(
+      "Hör zu: Zähle leise bis zur nächsten betonten Eins mit.",
+      "Listen: quietly count along until the next accented beat one."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Das gehörte Muster ist {lbl} – tippe unten auf diese Kachel.",
+      "That pattern is {lbl} — tap this tile below.",
+      { lbl }
+    )
+  }),
+  "notation-keys": () => ({
+    title: tr("So funktioniert: Notenlesen", "How it works: Sight-Reading"),
+    intro: tr(
+      "Lies immer die vorderste markierte Note links im Notensystem ab und tippe die passende Taste.",
+      "Always read the leftmost highlighted note on the staff and tap its key on the keyboard."
+    ),
+    listen: tr(
+      "Schau auf die erste Note links im System (inklusive Vorzeichen).",
+      "Look at the leftmost note on the staff (including any key signature or accidental)."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Diese Note ist {lbl} – tippe die markierte Taste, dann rückt die nächste Note nach.",
+      "This note is {lbl} — tap the marked key and the next note slides in.",
+      { lbl }
+    )
+  }),
+  "notation-chords": () => ({
+    title: tr("So funktioniert: Akkorde lesen", "How it works: Chord Reading"),
+    intro: tr(
+      "Lies den vordersten Akkord im Notensystem von unten nach oben und wähle die passende Kachel.",
+      "Read the leftmost chord on the staff from bottom to top and pick the matching tile."
+    ),
+    listen: tr(
+      "Schau auf den markierten Akkord links – Grundton, Terz und Klangfarbe bestimmen die Antwort.",
+      "Inspect the highlighted chord on the left — root, third, and intervals determine the answer."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Der notierte Akkord ist {lbl} – tippe unten auf die passende Kachel.",
+      "The written chord is {lbl} — tap the matching tile below.",
+      { lbl }
+    )
+  }),
+  "notation-symbols": () => ({
+    title: tr("So funktioniert: Symbole & Begriffe", "How it works: Symbols & Terms"),
+    intro: tr(
+      "Sieh dir das Zeichen oder die Frage oben an und wähle unten die passende Bedeutung.",
+      "Look at the symbol or prompt above and pick the matching meaning below."
+    ),
+    listen: tr(
+      "Schau genau hin – das Zeichen bestimmt Lautstärke, Tempo oder Ablauf.",
+      "Take a close look — the marking tells you dynamics, tempo, or flow."
+    ),
+    answerPrompt: (lbl) => tf(
+      "Die richtige Antwort ist {lbl} – tippe unten auf diese Kachel.",
+      "The right answer is {lbl} — tap this tile below.",
+      { lbl }
+    )
+  }),
+  production: (ex) => ({
+    title: tr("So funktioniert: Frequenz- & EQ-Training", "How it works: Frequency & EQ"),
+    intro: ex?.type === "prod-eq-noise"
+      ? tr(
+          "Vergleiche das neutrale Rauschen mit dem EQ-Boost und wähle das angehobene Frequenzband.",
+          "Compare the neutral noise against the EQ boost and pick the boosted frequency band."
+        )
+      : tr(
+          "Höre die reine Tonhöhe des Sinustons und ordne sie unten der passenden Frequenz zu.",
+          "Listen to the pure sine pitch and match it to its frequency tile below."
+        ),
+    listen: ex?.type === "prod-eq-noise"
+      ? tr(
+          "Hör zu: Erst neutrales Rauschen, dann schaltet der EQ-Boost dazu.",
+          "Listen: first neutral noise, then the EQ boost switches in."
+        )
+      : tr(
+          "Hör zu: Präge dir die Höhe des Sinustons ein.",
+          "Listen: focus on the exact pitch of the sine wave."
+        ),
+    answerPrompt: (lbl) => tf(
+      "Die gesuchte Frequenz ist {lbl} – tippe unten auf die hervorgehobene Kachel.",
+      "The target frequency is {lbl} — tap the highlighted tile below.",
+      { lbl }
+    )
+  })
+});
+
+function buildDefaultTutorialMeta() {
+  return {
+    title: tr("So funktioniert diese Übung", "How this exercise works"),
+    intro: tr(
+      "Höre die Aufgabe an und wähle anschließend unten die passende Antwort.",
+      "Listen to the prompt and select the matching answer below."
+    ),
+    listen: tr("Hör genau hin – das Beispiel läuft gerade.", "Listen closely — the example is playing."),
+    answerPrompt: (lbl) => tf("Die Lösung ist {lbl}.", "The answer is {lbl}.", { lbl })
+  };
+}
+
 function getTutorialMeta(groupId, ex) {
-  switch (groupId) {
-    case "cadence":
-      return {
-        title: tr("So funktioniert: Kadenz", "How it works: Cadence"),
-        intro: tr(
-          "Höre die 4 Takte der Kadenz, erkenne die fehlende Akkordstufe und tippe sie unten an.",
-          "Listen to the 4-bar cadence, spot the missing chord degree, and tap it below."
-        ),
-        listen: tr(
-          "Hör zu: Die 4 Takte laufen oben mit – achte besonders auf den markierten Zieltakt.",
-          "Listen closely: the 4 bars play at the top — focus on the highlighted target bar."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Das war {lbl}! Tippe genau auf diese Kachel, um zu lösen.",
-          "That was {lbl}! Tap this tile to answer.",
-          { lbl }
-        )
-      };
-    case "interval":
-      return {
-        title: tr("So funktioniert: Intervalle", "How it works: Intervals"),
-        intro: tr(
-          "Vergleiche den Abstand zwischen den beiden Tönen und wähle unten das passende Intervall.",
-          "Compare the distance between the two notes and pick the matching interval below."
-        ),
-        listen: tr(
-          "Hör zu: Erst der Ausgangston, dann der Zielton – achte auf den Abstand dazwischen.",
-          "Listen: notice the distance between the reference note and the target note."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Das gesuchte Intervall ist {lbl} – die passende Kachel leuchtet unten auf.",
-          "The target interval is {lbl} — the matching tile lights up below.",
-          { lbl }
-        )
-      };
-    case "chord":
-      return {
-        title: tr("So funktioniert: Akkorde", "How it works: Chords"),
-        intro: tr(
-          "Höre dir den Klang oder die Lage des Akkords an und wähle unten den passenden Typ.",
-          "Listen to the chord quality or inversion and select the matching tile below."
-        ),
-        listen: tr(
-          "Hör zu: Achte auf den Gesamtklang (hell, dunkel, gespannt) und den tiefsten Ton.",
-          "Listen: focus on the overall color (bright, dark, tense) and the bass note."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Dieser Akkord ist {lbl} – wähle unten die markierte Kachel.",
-          "This chord is {lbl} — choose the highlighted tile below.",
-          { lbl }
-        )
-      };
-    case "modes":
-      return {
-        title: tr("So funktioniert: Tonleitern & Modi", "How it works: Scales & Modes"),
-        intro: tr(
-          "Der Grundton gibt dir Halt – erkenne am typischen Charakterton den Modus und tippe ihn an.",
-          "The root gives you an anchor — spot the mode by its signature color and tap it below."
-        ),
-        listen: tr(
-          "Hör zu: Achte auf die besondere Klangfarbe über dem Grundton.",
-          "Listen: focus on the characteristic color tone over the root."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Diese Klangfarbe gehört zu {lbl} – tippe unten auf die hervorgehobene Kachel.",
-          "That color belongs to {lbl} — tap the highlighted tile below.",
-          { lbl }
-        )
-      };
-    case "solfege":
-      return {
-        title: tr("So funktioniert: Solfège", "How it works: Solfège"),
-        intro: tr(
-          "Erst hörst du die Tonart-Kadenz, dann einen einzelnen Zielton – tippe seine Taste auf der Klaviatur.",
-          "First you hear the key cadence, then one target note — tap its key on the keyboard."
-        ),
-        listen: tr(
-          "Hör zu: Die Kadenz verankert Do – merk dir danach genau den einzelnen Zielton.",
-          "Listen: the cadence anchors Do — then focus on the single target pitch."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Das war {lbl}! Nach dem Antippen löst sich der Ton musikalisch zu Do auf.",
-          "That was {lbl}! After tapping, the note resolves musically back to Do.",
-          { lbl }
-        )
-      };
-    case "melody":
-      return {
-        title: tr("So funktioniert: Melodie", "How it works: Melody"),
-        intro: tr(
-          "Höre die kurze Melodie und spiele sie anschließend Ton für Ton auf der Klaviatur nach.",
-          "Listen to the short melody, then play it back note by note on the keyboard."
-        ),
-        listen: tr(
-          "Hör zu: Die Töne laufen oben der Reihe nach durch.",
-          "Listen: follow the melody slots along the top."
-        ),
-        answerPrompt: () => tr(
-          "Jetzt wird Ton für Ton auf der Klaviatur nachgespielt – jede richtige Taste löst den nächsten Platz.",
-          "Now play back note by note on the keyboard — each correct key fills the next slot."
-        )
-      };
-    case "melody-dictation":
-      return {
-        title: tr("So funktioniert: Melodie-Diktat", "How it works: Melody Dictation"),
-        intro: tr(
-          "Wähle für jeden Ton der Melodie sowohl die richtige Klaviatur-Taste als auch den Notenwert.",
-          "For each note of the melody, pick both the right keyboard key and its rhythmic note value."
-        ),
-        listen: tr(
-          "Hör zu: Merke dir Melodieverlauf und Rhythmus der Phrase.",
-          "Listen: memorize both the pitch contour and the rhythm of the phrase."
-        ),
-        answerPrompt: () => tr(
-          "Pro Platz erst Taste antippen, dann den passenden Notenwert wählen – schon rückt der nächste Ton nach.",
-          "For each slot, tap the key and the matching note value to advance."
-        )
-      };
-    case "rhythm-dictation":
-      return {
-        title: tr("So funktioniert: Rhythmus-Diktat", "How it works: Rhythm Dictation"),
-        intro: tr(
-          "Höre den 4-Schlag-Rhythmus und setze unten für jede Zählzeit das passende Notenbild ein.",
-          "Listen to the 4-beat rhythm and pick the matching rhythm pattern for each beat below."
-        ),
-        listen: tr(
-          "Hör zu: Nach dem Einzähler erklingt das Muster über 4 Zählzeiten.",
-          "Listen: after the count-in, the 4-beat pattern plays."
-        ),
-        answerPrompt: () => tr(
-          "Jetzt werden die 4 Zählzeiten nacheinander über die Rhythmus-Kacheln unten eingetragen.",
-          "Now each of the 4 beats is filled in step by step using the rhythm tiles below."
-        )
-      };
-    case "rhythm-tap":
-      return {
-        title: tr("So funktioniert: Rhythmus klopfen", "How it works: Rhythm Tap"),
-        intro: tr(
-          "Nach dem Einzähler hörst du das Muster – danach klopfst du es exakt im Takt auf das Pad.",
-          "After the count-in you hear the pattern — then tap it right in time on the pad."
-        ),
-        listen: tr(
-          "Hör zu & schau aufs Pad: Erst der Einzähler, dann blitzt das Pad genau auf jedem Ziel-Schlag auf.",
-          "Listen & watch the pad: after the count-in, the pad flashes on every target beat."
-        ),
-        answerPrompt: () => tr(
-          "Schau genau hin: Immer wenn das Pad aufblitzt, wird geklopft!",
-          "Watch closely: tap the pad right whenever it flashes!"
-        )
-      };
-    case "rhythm-choice":
-      return {
-        title: tr("So funktioniert: Taktart & Groove", "How it works: Meter & Groove"),
-        intro: tr(
-          "Achte auf den betonten ersten Schlag und das Grundmuster – wähle dann unten die passende Kachel.",
-          "Listen for the accented beat one and the feel — then pick the matching tile below."
-        ),
-        listen: tr(
-          "Hör zu: Zähle leise bis zur nächsten betonten Eins mit.",
-          "Listen: quietly count along until the next accented beat one."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Das gehörte Muster ist {lbl} – tippe unten auf diese Kachel.",
-          "That pattern is {lbl} — tap this tile below.",
-          { lbl }
-        )
-      };
-    case "notation-keys":
-      return {
-        title: tr("So funktioniert: Notenlesen", "How it works: Sight-Reading"),
-        intro: tr(
-          "Lies immer die vorderste markierte Note links im Notensystem ab und tippe die passende Taste.",
-          "Always read the leftmost highlighted note on the staff and tap its key on the keyboard."
-        ),
-        listen: tr(
-          "Schau auf die erste Note links im System (inklusive Vorzeichen).",
-          "Look at the leftmost note on the staff (including any key signature or accidental)."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Diese Note ist {lbl} – tippe die markierte Taste, dann rückt die nächste Note nach.",
-          "This note is {lbl} — tap the marked key and the next note slides in.",
-          { lbl }
-        )
-      };
-    case "modulation":
-    case "phrase-errors":
-    case "phrase-features":
-      return { title: getLocalizedMixModeLabel(groupId), intro: phraseHint(groupId, ex.level),
-        listen: phrasePrompt(ex), answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }) };
-    case "voice-listening":
-      return {
-        title: getLocalizedMixModeLabel(groupId),
-        intro: tr("Höre zuerst den ganzen Satz und wähle dann die passende Notenzeile.", "Listen to the full texture first, then pick the matching notation line."),
-        listen: getVoiceListeningPromptText(ex?.targetVoiceId || "upper"),
-        answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
-      };
-    case "notation-key-id":
-    case "notation-scales":
-    case "notation-meter":
-      return {
-        title: notationTheoryTitle(groupId), intro: notationTheoryHint(groupId),
-        listen: notationTheoryPrompt(ex), answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
-      };
-    case "notation-melody-entry":
-      return { title: melodyEntryTitle(), intro: melodyEntryHint(), listen: melodyEntryPrompt(), answerPrompt: melodyEntryHint };
-    case "notation-rhythm-entry":
-      return { title: rhythmEntryTitle(), intro: rhythmEntryHint(), listen: rhythmEntryPrompt(), answerPrompt: rhythmEntryHint };
-    case "notation-melody-dictation":
-      return { title: melodyDictationTitle(), intro: melodyDictationHint(), listen: melodyDictationPrompt(), answerPrompt: melodyDictationHint };
-    case "notation-two-voice":
-      return { title: twoVoiceDictationTitle(), intro: twoVoiceDictationHint(), listen: twoVoiceDictationTitle(), answerPrompt: twoVoiceDictationHint };
-    case "cadence-dictation":
-      return { title: cadenceDictationTitle(), intro: cadenceDictationHint(), listen: cadenceDictationTitle(), answerPrompt: cadenceDictationHint };
-    case "notation-chord-build":
-      return { title: chordEntryTitle(), intro: chordEntryHint(), listen: notationBuildPrompt(ex), answerPrompt: chordEntryHint };
-    case "notation-build":
-      return { title: notationBuildTitle(), intro: notationBuildHint(), listen: notationBuildPrompt(ex), answerPrompt: notationBuildHint };
-    case "notation-intervals":
-      return {
-        title: getNotationIntervalTitle(), intro: getNotationIntervalHint(),
-        listen: getNotationIntervalPrompt(),
-        answerPrompt: (lbl) => (typeof getNotationIntervalActText === "function" ? getNotationIntervalActText(lbl) : String(lbl || ""))
-      };
-    case "notation-chords":
-      return {
-        title: tr("So funktioniert: Akkorde lesen", "How it works: Chord Reading"),
-        intro: tr(
-          "Lies den vordersten Akkord im Notensystem von unten nach oben und wähle die passende Kachel.",
-          "Read the leftmost chord on the staff from bottom to top and pick the matching tile."
-        ),
-        listen: tr(
-          "Schau auf den markierten Akkord links – Grundton, Terz und Klangfarbe bestimmen die Antwort.",
-          "Inspect the highlighted chord on the left — root, third, and intervals determine the answer."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Der notierte Akkord ist {lbl} – tippe unten auf die passende Kachel.",
-          "The written chord is {lbl} — tap the matching tile below.",
-          { lbl }
-        )
-      };
-    case "notation-symbols":
-      return {
-        title: tr("So funktioniert: Symbole & Begriffe", "How it works: Symbols & Terms"),
-        intro: tr(
-          "Sieh dir das Zeichen oder die Frage oben an und wähle unten die passende Bedeutung.",
-          "Look at the symbol or prompt above and pick the matching meaning below."
-        ),
-        listen: tr(
-          "Schau genau hin – das Zeichen bestimmt Lautstärke, Tempo oder Ablauf.",
-          "Take a close look — the marking tells you dynamics, tempo, or flow."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Die richtige Antwort ist {lbl} – tippe unten auf diese Kachel.",
-          "The right answer is {lbl} — tap this tile below.",
-          { lbl }
-        )
-      };
-    case "sing-voice":
-      return {
-        title: getSingMatchModeTitle("sing-voice"),
-        intro: singVoiceHint(), listen: singVoiceHint(), answerPrompt: singVoiceHint
-      };
-    case "sing-sight":
-      return {
-        title: getSingMatchModeTitle("sing-sight"),
-        intro: singSightHint(),
-        listen: singSightHint(),
-        answerPrompt: singSightInstruction
-      };
-    case "sing-melody":
-      return {
-        title: tr("So funktioniert: Melodien treffen", "How it works: Sing Melodies"),
-        intro: tr(
-          "Lauscher spielt dir 3 bis 5 langsame Töne vor – danach singst oder summst du die ganze Tonfolge der Reihe nach nach.",
-          "Lauscher plays 3 to 5 slow notes — then you sing or hum the whole phrase back in order."
-        ),
-        listen: tr(
-          "Hör dir die Tonfolge ruhig an und merk dir ihren Verlauf.",
-          "Listen calmly to the phrase and remember its contour."
-        ),
-        answerPrompt: () => tr(
-          "Sing alle Töne nacheinander über das Mikrofon-Pad – tippe am Ende aufs Pad, wenn du fertig bist.",
-          "Sing all notes in order using the microphone pad — tap the pad when you’re done."
-        )
-      };
-    case "sing-match":
-      return {
-        title: tr("So funktioniert: Nachsingen", "How it works: Sing Match"),
-        intro: tr(
-          "Lauscher spielt dir zuerst den Startton vor – danach singst oder summst du den gesuchten Ton nach (Oktave egal).",
-          "Lauscher plays the reference first — then you sing or hum the target note (any octave)."
-        ),
-        listen: tr(
-          "Hör dir den Ausgangston an und merke dir die Zielhöhe.",
-          "Listen to the starting note and hear the target pitch in your head."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Gesucht ist {lbl} – sing den Ton kurz und ruhig über das Mikrofon-Pad.",
-          "The target is {lbl} — sing the note steadily using the microphone pad.",
-          { lbl }
-        )
-      };
-    case "midi-play":
-      return {
-        title: tr("So funktioniert: Aktiv spielen", "How it works: Active Playing"),
-        intro: tr(
-          "Spiele das gesuchte Intervall, den Akkord oder die Tonleiter direkt auf deinem MIDI-Keyboard oder der Bildschirm-Klaviatur.",
-          "Play the target interval, chord, or scale directly on your MIDI keyboard or the on-screen keyboard."
-        ),
-        listen: tr(
-          "Hör dir zuerst den Ausgangston an.",
-          "Listen to the starting note first."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Spiele {lbl} auf den markierten Tasten.",
-          "Play {lbl} on the highlighted keys.",
-          { lbl }
-        )
-      };
-    case "soundstage": {
-      const instName = typeof getSoundstageInstrumentLabel === "function"
-        ? getSoundstageInstrumentLabel(ex?.targetInstrumentId)
-        : "";
-      const lvl = ex?.level || 1;
-      return {
-        title: tr("So funktioniert: Stereobild & Panorama", "How it works: Soundstage & Panorama"),
-        intro: lvl === 4
-          ? tr(
-              "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und ordne alle 3 gesuchten Instrumente ihrer Position zwischen Links und Rechts zu.",
-              "Headphones work best here. Listen to the multi-track mix and place all 3 target instruments across Left to Right."
-            )
-          : (lvl === 3
-              ? tr(
-                  "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und schiebe den Regler unten auf die gehörte Stereo-Position des gesuchten Instruments.",
-                  "Headphones work best here. Listen to the multi-track mix and move the slider below to the target instrument’s stereo position."
-                )
-              : tr(
-                  "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix, achte auf das gesuchte Instrument und tippe unten seine Position zwischen Links und Rechts.",
-                  "Headphones work best here. Listen to the multi-track mix, focus on the target instrument, and tap its position from Left to Right below."
-                )),
-        listen: lvl === 4
-          ? tr(
-              "Hör in den gesamten Mix hinein und achte auf die Positionen der 3 gesuchten Instrumente im Stereobild.",
-              "Listen across the whole mix and notice where the 3 target instruments sit in the stereo field."
-            )
-          : tf(
-              "Hör genau auf „{inst}“ im Mix – kommt es eher von links, aus der Mitte oder von rechts?",
-              "Listen closely for “{inst}” in the mix — does it come from the left, center, or right?",
-              { inst: instName }
-            ),
-        answerPrompt: (lbl) => lvl === 4
-          ? tf(
-              "So verteilen sich die 3 Instrumente: {lbl}. Wähle oben jedes Instrument und tippe seine Zone.",
-              "Here is where the 3 instruments sit: {lbl}. Pick each instrument above and tap its zone.",
-              { lbl }
-            )
-          : (lvl === 3
-              ? tf(
-                  "„{inst}“ sitzt bei {lbl} – schiebe den Regler auf diese Position und bestätige. Gleich hörst du es noch einmal solo.",
-                  "“{inst}” sits at {lbl} — move the slider there and confirm. Next you’ll hear it solo once.",
-                  { inst: instName, lbl }
-                )
-              : tf(
-                  "„{inst}“ sitzt {lbl} – tippe unten auf die hervorgehobene Kachel. Gleich hörst du es noch einmal solo.",
-                  "“{inst}” sits at {lbl} — tap the highlighted tile below. Next you’ll hear it solo once.",
-                  { inst: instName, lbl }
-                ))
-      };
-    }
-    case "production":
-      return {
-        title: tr("So funktioniert: Frequenz- & EQ-Training", "How it works: Frequency & EQ"),
-        intro: ex?.type === "prod-eq-noise"
-          ? tr(
-              "Vergleiche das neutrale Rauschen mit dem EQ-Boost und wähle das angehobene Frequenzband.",
-              "Compare the neutral noise against the EQ boost and pick the boosted frequency band."
-            )
-          : tr(
-              "Höre die reine Tonhöhe des Sinustons und ordne sie unten der passenden Frequenz zu.",
-              "Listen to the pure sine pitch and match it to its frequency tile below."
-            ),
-        listen: ex?.type === "prod-eq-noise"
-          ? tr(
-              "Hör zu: Erst neutrales Rauschen, dann schaltet der EQ-Boost dazu.",
-              "Listen: first neutral noise, then the EQ boost switches in."
-            )
-          : tr(
-              "Hör zu: Präge dir die Höhe des Sinustons ein.",
-              "Listen: focus on the exact pitch of the sine wave."
-            ),
-        answerPrompt: (lbl) => tf(
-          "Die gesuchte Frequenz ist {lbl} – tippe unten auf die hervorgehobene Kachel.",
-          "The target frequency is {lbl} — tap the highlighted tile below.",
-          { lbl }
-        )
-      };
-    case "intonation":
-      return {
-        title: tr("So funktioniert: Intonation", "How it works: Intonation"),
-        intro: tr(
-          "Höre den Zielton über dem Bezug und entscheide, ob er zu tief, sauber oder zu hoch klingt.",
-          "Listen to the target pitch over the reference and decide if it is too low, in tune, or too high."
-        ),
-        listen: tr(
-          "Hör auf Schwebung („Wabern“) – ruhig bedeutet sauber.",
-          "Listen for beating (“wobbling”) — smooth means in tune."
-        ),
-        answerPrompt: (lbl) => tf(
-          "Die passende Antwort ist {lbl} – tippe unten auf die hervorgehobene Kachel.",
-          "The matching answer is {lbl} — tap the highlighted tile below.",
-          { lbl }
-        )
-      };
-    default:
-      return {
-        title: tr("So funktioniert diese Übung", "How this exercise works"),
-        intro: tr(
-          "Höre die Aufgabe an und wähle anschließend unten die passende Antwort.",
-          "Listen to the prompt and select the matching answer below."
-        ),
-        listen: tr("Hör genau hin – das Beispiel läuft gerade.", "Listen closely — the example is playing."),
-        answerPrompt: (lbl) => tf("Die Lösung ist {lbl}.", "The answer is {lbl}.", { lbl })
-      };
-  }
+  const registered = findRegisteredTutorialMeta(groupId, ex);
+  if (registered) return registered;
+  const builder = Object.prototype.hasOwnProperty.call(TUTORIAL_GROUP_META, groupId)
+    ? TUTORIAL_GROUP_META[groupId]
+    : null;
+  return typeof builder === "function" ? builder(ex) : buildDefaultTutorialMeta();
 }
 
 function isExerciseTutorialActive() {
@@ -603,42 +429,30 @@ function scheduleTutorialTimer(fn, delayMs, token = _exTutorial.token) {
  * - answerLeadMs:      Lesezeit in Schritt 2 vor Start der Animation / Bestätigung
  * - stepMs:            Abstand zwischen Einzelschritten bei Mehr-Schritt-Übungen
  */
+const DEFAULT_TUTORIAL_TIMING_PROFILE = Object.freeze({ readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 });
+const TUTORIAL_GROUP_TIMING_PROFILES = Object.freeze({
+  cadence: { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 },
+  "cadence-ending": { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 },
+  modes: { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 },
+  solfege: { readLeadMs: 1500, postAudioPauseMs: 1300, answerLeadMs: 1100, stepMs: 0 },
+  melody: { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 2000, stepMs: 1050 },
+  "melody-dictation": { readLeadMs: 1600, postAudioPauseMs: 1300, answerLeadMs: 2300, stepMs: 1450 },
+  "rhythm-dictation": { readLeadMs: 1500, postAudioPauseMs: 1300, answerLeadMs: 2100, stepMs: 1100 },
+  "rhythm-tap": { readLeadMs: 1600, postAudioPauseMs: 1100, answerLeadMs: 2200, stepMs: 0 },
+  "notation-keys": { readLeadMs: 1300, postAudioPauseMs: 2000, answerLeadMs: 900, stepMs: 0 },
+  "notation-chords": { readLeadMs: 1500, postAudioPauseMs: 2300, answerLeadMs: 900, stepMs: 0 },
+  soundstage: { readLeadMs: 1400, postAudioPauseMs: 900, answerLeadMs: 850, stepMs: 1100 },
+  production: (ex) => (ex?.type === "prod-eq-noise"
+    ? { readLeadMs: 1600, postAudioPauseMs: 1100, answerLeadMs: 900, stepMs: 0 }
+    : { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 })
+});
+
 function getTutorialTimingProfile(groupId, ex) {
-  switch (groupId) {
-    case "cadence":
-    case "cadence-ending":
-      return { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
-    case "interval":
-      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
-    case "chord":
-      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
-    case "modes":
-      return { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
-    case "solfege":
-      return { readLeadMs: 1500, postAudioPauseMs: 1300, answerLeadMs: 1100, stepMs: 0 };
-    case "melody":
-      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 2000, stepMs: 1050 };
-    case "melody-dictation":
-      return { readLeadMs: 1600, postAudioPauseMs: 1300, answerLeadMs: 2300, stepMs: 1450 };
-    case "rhythm-dictation":
-      return { readLeadMs: 1500, postAudioPauseMs: 1300, answerLeadMs: 2100, stepMs: 1100 };
-    case "rhythm-tap":
-      return { readLeadMs: 1600, postAudioPauseMs: 1100, answerLeadMs: 2200, stepMs: 0 };
-    case "rhythm-choice":
-      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
-    case "notation-keys":
-      return { readLeadMs: 1300, postAudioPauseMs: 2000, answerLeadMs: 900, stepMs: 0 };
-    case "notation-chords":
-      return { readLeadMs: 1500, postAudioPauseMs: 2300, answerLeadMs: 900, stepMs: 0 };
-    case "soundstage":
-      return { readLeadMs: 1400, postAudioPauseMs: 900, answerLeadMs: 850, stepMs: 1100 };
-    case "production":
-      return ex?.type === "prod-eq-noise"
-        ? { readLeadMs: 1600, postAudioPauseMs: 1100, answerLeadMs: 900, stepMs: 0 }
-        : { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
-    default:
-      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
-  }
+  const entry = Object.prototype.hasOwnProperty.call(TUTORIAL_GROUP_TIMING_PROFILES, groupId)
+    ? TUTORIAL_GROUP_TIMING_PROFILES[groupId]
+    : null;
+  if (typeof entry === "function") return entry(ex);
+  return entry ? { ...entry } : { ...DEFAULT_TUTORIAL_TIMING_PROFILE };
 }
 
 // Fokus: Karte (Stufe 1) und Kasten in der Bühne (ab Stufe 2) entstehen bei jedem Schritt neu. Wer sie neu zeichnet oder schließt,

@@ -2330,12 +2330,14 @@ registerExerciseMode(TWO_VOICE_MODE_ID, {
   play: ({ ex }) => {
     playTwoVoicePassage(ex, { mode: "full" });
   },
+  syncHeader: syncNotationExerciseHeader,
   render: renderTwoVoiceDictationView,
   renderAnswer: renderTwoVoiceDictationControls,
   levelLabel: twoVoiceDictationLevelLabel,
   refreshLabels: refreshTwoVoiceDictationLabels,
   streakScope: (mode, settings) => `${mode}:${clampTwoVoiceLevel(settings.notationDifficulty)}`,
   tutorialGroup: TWO_VOICE_MODE_ID,
+  tutorialMeta: () => ({ title: twoVoiceDictationTitle(), intro: twoVoiceDictationHint(), listen: twoVoiceDictationTitle(), answerPrompt: twoVoiceDictationHint }),
   tutorialRecipe: {
     groupId: TWO_VOICE_MODE_ID,
     title: twoVoiceDictationTitle,

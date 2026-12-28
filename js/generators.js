@@ -395,46 +395,52 @@ function injectNotationSessionReview(ex) {
   entry.pending = true;
 }
 
+function resolveSolfegeExerciseKey({ prevKey }) {
+  const sCfg = getSolfegeLevelConfig(getExerciseModeCurrentLevel("solfege"));
+  if (sCfg.keyMode === "fixed") return "C";
+  if (sCfg.keyMode === "session") {
+    if (!state.solfegeSessionKey || state.solfegeSessionKey === "C") {
+      state.solfegeSessionKey = pickRandomNonCKey();
+    }
+    return state.solfegeSessionKey;
+  }
+  if (sCfg.keyMode === "custom") {
+    const customKey = state.settings.solfegeCustomKey || "C";
+    if (customKey === "random") return pickRandomAnyKey(prevKey);
+    return HARMONIC_DATA.roots[customKey] ? customKey : "C";
+  }
+  // Tonartwechsel: Neue zufällige Nicht-C-Tonart nach jeder Antwort
+  return pickRandomNonCKey(prevKey);
+}
+
+function resolveMelodyExerciseKey({ prevKey }) {
+  return state.settings.melodyKeyMode === "random" ? pickRandomAnyKey(prevKey) : "C";
+}
+
+function resolveChordExerciseKey({ prevKey }) {
+  // Akkordübungen: wählbarer Grundton (Standard C); Prüfungen bleiben bei den Tonarten der Stufe (keyMode)
+  return state.exam?.active ? null : resolveChordRootKey(prevKey);
+}
+
+function resolveDefaultExerciseKey() {
+  if (state.settings.keyMode === "fixed") return "C";
+  if (state.settings.keyMode === "easy") {
+    const pool = ["C", "G", "F", "D", "Bb"];
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  const keys = Object.keys(HARMONIC_DATA.roots);
+  return keys[Math.floor(Math.random() * keys.length)];
+}
+
 function generateExercise() {
   // Tagesrunde & Übe-Mix: Teilwechsel bzw. Ende (dann keine neue Aufgabe)
   if (typeof beforeDailyRoundExercise === "function" && beforeDailyRoundExercise() !== null) return;
   if (typeof beforePracticeMixExercise === "function" && beforePracticeMixExercise() === "ended") return;
-  if (state.settings.mode === "solfege") {
-    const sCfg = getSolfegeLevelConfig(getExerciseModeCurrentLevel("solfege"));
-    if (sCfg.keyMode === "fixed") {
-      state.currentKey = "C";
-    } else if (sCfg.keyMode === "session") {
-      if (!state.solfegeSessionKey || state.solfegeSessionKey === "C") {
-        state.solfegeSessionKey = pickRandomNonCKey();
-      }
-      state.currentKey = state.solfegeSessionKey;
-    } else if (sCfg.keyMode === "custom") {
-      const customKey = state.settings.solfegeCustomKey || "C";
-      if (customKey === "random") {
-        state.currentKey = pickRandomAnyKey(state.currentKey);
-      } else {
-        state.currentKey = HARMONIC_DATA.roots[customKey] ? customKey : "C";
-      }
-    } else {
-      // Tonartwechsel: Neue zufällige Nicht-C-Tonart nach jeder Antwort
-      state.currentKey = pickRandomNonCKey(state.currentKey);
-    }
-  } else if (state.settings.mode === "melody") {
-    state.currentKey = state.settings.melodyKeyMode === "random"
-      ? pickRandomAnyKey(state.currentKey)
-      : "C";
-  } else if (isChordRootSelectableMode(state.settings.mode) && !state.exam?.active) {
-    // Akkordübungen: wählbarer Grundton (Standard C); Prüfungen bleiben bei den Tonarten der Stufe (keyMode)
-    state.currentKey = resolveChordRootKey(state.currentKey);
-  } else if (state.settings.keyMode === "fixed") {
-    state.currentKey = "C";
-  } else if (state.settings.keyMode === "easy") {
-    const pool = ["C", "G", "F", "D", "Bb"];
-    state.currentKey = pool[Math.floor(Math.random() * pool.length)];
-  } else {
-    const keys = Object.keys(HARMONIC_DATA.roots);
-    state.currentKey = keys[Math.floor(Math.random() * keys.length)];
-  }
+  const registeredResolveKey = getExerciseModeHandler(state.settings.mode, "resolveKey");
+  const resolvedKey = typeof registeredResolveKey === "function"
+    ? registeredResolveKey({ mode: state.settings.mode, prevKey: state.currentKey })
+    : null;
+  state.currentKey = resolvedKey || resolveDefaultExerciseKey();
 
   if (!CADENCE_TIME_SIG_PICKER_ENABLED) {
     state.activeTimeSig = "4/4";
@@ -3687,325 +3693,296 @@ function refreshNotationQueueLocalization(ex) {
   }
 }
 
+function refreshCadenceEndingExerciseLabels(ex) {
+  ex.keyName = getKeyDisplayName(state.currentKey, ex.tonality || "major");
+  (ex.bars || []).forEach(bar => {
+    const def = getLocalizedDegreeDef(bar.key);
+    if (def) {
+      bar.symbol = def.roman;
+      bar.label = def.label;
+      bar.short = def.short;
+    }
+  });
+  const endDef = getLocalizedCadenceEndingDef(ex.targetItem?.key, ex.tonality);
+  if (endDef && ex.targetItem) Object.assign(ex.targetItem, endDef);
+}
+
+function refreshCadenceExerciseLabels(ex) {
+  ex.keyName = getKeyDisplayName(state.currentKey, ex.tonality || "major");
+  (ex.bars || []).forEach(bar => {
+    const def = getLocalizedDegreeDef(bar.key);
+    if (def) {
+      bar.symbol = def.roman;
+      bar.label = def.label;
+      bar.short = def.short;
+    }
+  });
+}
+
+function refreshChordQualityExerciseLabels(ex) {
+  const def = getLocalizedChordDef(ex.targetItem?.key);
+  if (!def) return;
+  const rootMidi = ex.targetItem.rootMidi;
+  const rootKey = ex.rootKey || state.currentKey;
+  const notesDisplay = formatChordGermanNotes(rootMidi, ex.offsets || def.offsets, rootKey, ex.toneDegrees || getChordToneDegrees(ex.targetItem?.key));
+  const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
+  ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
+  Object.assign(ex.targetItem, def, { displayMain: notesDisplay });
+  if (ex.bars?.[0]) {
+    ex.bars[0].symbol = notesDisplay;
+    ex.bars[0].label = def.label;
+    ex.bars[0].short = def.short;
+  }
+}
+
+function refreshChordInversionsExerciseLabels(ex) {
+  const invDef = getLocalizedChordInversionDef(ex.targetItem?.key);
+  const chordDef = getLocalizedChordDef(ex.chordKey);
+  if (!invDef || !chordDef) return;
+  const rootMidi = ex.targetItem.rootMidi;
+  const rootKey = ex.rootKey || state.currentKey;
+  const midis = ex.targetItem.midis || [];
+  const noteDisplay = formatChordMidiNoteList(midis, rootMidi, rootKey, ex.targetItem.toneDegrees || null).join(" · ");
+  const slashTitle = formatInversionChordTitle(rootMidi, rootKey, ex.chordKey, ex.targetItem.bassMidi, invDef.stepIndex);
+  const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
+  const solvedShort = `${slashTitle} • ${invDef.short}`;
+  const fullLabel = `${invDef.label} • ${slashTitle} (${chordDef.short})`;
+  ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
+  Object.assign(ex.targetItem, invDef, {
+    label: fullLabel,
+    displayMain: noteDisplay,
+    slashTitle: slashTitle
+  });
+  if (ex.bars?.[0]) {
+    ex.bars[0].symbol = noteDisplay;
+    ex.bars[0].label = fullLabel;
+    ex.bars[0].short = solvedShort;
+  }
+}
+
+function refreshChordTypeInversionExerciseLabels(ex) {
+  const rootMidi = ex.targetItem?.rootMidi;
+  const rootKey = ex.rootKey || state.currentKey;
+  const texts = buildChordTypeInversionTexts(ex.targetItem?.key, rootMidi, rootKey, ex.targetItem?.midis || [], ex.targetItem?.bassMidi, ex.targetItem?.toneDegrees || null);
+  if (!texts) return;
+  const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
+  ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
+  Object.assign(ex.targetItem, texts.item, {
+    key: ex.targetItem.key,
+    symbol: texts.slashTitle,
+    label: texts.fullLabel,
+    displayMain: texts.noteDisplay,
+    slashTitle: texts.slashTitle
+  });
+  if (ex.bars?.[0]) {
+    ex.bars[0].symbol = texts.noteDisplay;
+    ex.bars[0].label = texts.fullLabel;
+    ex.bars[0].short = texts.solvedShort;
+  }
+}
+
+function refreshIntervalExerciseLabels(ex) {
+  const def = getLocalizedIntervalDef(ex.targetItem?.key);
+  if (!def) return;
+  const refDisplayNote = spellMidiOnLetter(ex.effectiveRootMidi, ex.refLetter, true);
+  const targetDisplayNote = spellMidiOnLetter(ex.targetMidi, ex.targetLetter, true);
+  ex.keyName = `${tr("Ausgangston", "Starting note")} ${refDisplayNote.replace(/[0-9]/g, "")}`;
+  if (ex.isMelodic && ex.bars?.length >= 2) {
+    ex.bars[0].symbol = refDisplayNote;
+    ex.bars[0].short = tr("Ausgangston", "Starting Note");
+    ex.bars[0].label = ex.isMelodicDown ? tr("Ausgangston (Hoch)", "Starting Note (High)") : tr("Ausgangston (Ton 1)", "Starting Note (Note 1)");
+    ex.bars[1].symbol = targetDisplayNote;
+    ex.bars[1].short = def.short;
+    ex.bars[1].label = def.label;
+  } else if (ex.type === "interval-drone" && ex.bars?.length >= 2) {
+    ex.bars[0].symbol = refDisplayNote;
+    ex.bars[0].short = tr("Streicher-Fläche", "Strings Pad");
+    ex.bars[0].label = tr("Grundton (Streicher-Fläche)", "Root (Strings Pad)");
+    ex.bars[1].symbol = targetDisplayNote;
+    ex.bars[1].short = def.short;
+    ex.bars[1].label = def.label;
+  } else if (ex.bars?.[0]) {
+    ex.bars[0].symbol = `${refDisplayNote} + ${targetDisplayNote}`;
+    ex.bars[0].short = def.short;
+    ex.bars[0].label = def.label;
+  }
+  Object.assign(ex.targetItem, def, { displayMain: ex.bars[ex.targetIndex]?.symbol || targetDisplayNote });
+  if (state.wrongAnswerData && state.wrongAnswerData.target === ex.targetItem && state.wrongAnswerData.chosen?.key) {
+    const refreshedChosen = getLocalizedIntervalDef(state.wrongAnswerData.chosen.key);
+    if (refreshedChosen) {
+      state.wrongAnswerData.chosen = { ...state.wrongAnswerData.chosen, ...refreshedChosen };
+    }
+  }
+}
+
+function refreshRhythmMeterExerciseLabels(ex) {
+  const def = getLocalizedRhythmMeter(ex.targetItem?.key);
+  if (!def) return;
+  ex.keyName = tr("Metrum", "Meter");
+  Object.assign(ex.targetItem, def, { displayMain: def.symbol });
+  (ex.bars || []).forEach(b => {
+    b.symbol = def.symbol;
+    b.short = def.short;
+    b.label = def.label;
+  });
+}
+
+function refreshProdToneExerciseLabels(ex) {
+  const def = getLocalizedProdFreq(ex.targetItem?.key);
+  if (!def) return;
+  ex.levelLabel = getLocalizedProdLevelLabel("tone", ex.level);
+  ex.keyName = tr("Sinuston", "Sine Wave");
+  Object.assign(ex.targetItem, def, { displayMain: def.symbol });
+  if (ex.bars?.[0]) {
+    ex.bars[0].symbol = def.symbol;
+    ex.bars[0].short = def.short;
+    ex.bars[0].label = def.label;
+  }
+}
+
+function refreshProdEqNoiseExerciseLabels(ex) {
+  const def = getLocalizedProdFreq(ex.targetItem?.key);
+  if (!def) return;
+  ex.levelLabel = getLocalizedProdLevelLabel("eq", ex.level);
+  ex.keyName = formatEqParamsLabel(ex.boostDb, ex.q);
+  Object.assign(ex.targetItem, def, { displayMain: def.symbol });
+  if (ex.bars?.[0]) {
+    ex.bars[0].short = tr("ohne EQ", "no EQ");
+    ex.bars[0].label = tr("Tippen für neutrales Rauschen", "Tap for neutral noise");
+  }
+  if (ex.bars?.[1]) {
+    ex.bars[1].symbol = def.symbol;
+    ex.bars[1].short = def.short;
+    ex.bars[1].label = def.label;
+  }
+}
+
+function refreshModesExerciseLabels(ex) {
+  const key = ex.chosenKey || ex.targetItem?.key;
+  const def = getLocalizedModeDef(key);
+  if (!def) return;
+  const modeKind = ex.modeKind || (ex.type === "modes-char" ? "char" : (ex.type === "modes-cadence" ? "cadence" : "scale"));
+  const kindLabel = modeKind === "char"
+    ? tr("Charakterton", "Color Tone")
+    : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop", { ja: "コードループ", ko: "코드 루프", hu: "Akkordkör" }) : tr("Tonleiter", "Scale"));
+  ex.levelLabel = getLocalizedModeLevelLabel(modeKind, ex.level);
+  ex.keyName = `${tr("Grundton", "Root")} ${ex.rootLabel}`;
+  Object.assign(ex.targetItem, def, { displayMain: def.roman });
+  if (ex.bars?.[0]) {
+    ex.bars[0].short = tr("Anker-Quinte", "Anchor Fifth");
+    ex.bars[0].label = tf("Neutraler Ausgangsklang ({root}5)", "Neutral open fifth ({root}5)", { root: ex.rootLabel });
+  }
+  if (ex.bars?.[1]) {
+    ex.bars[1].symbol = def.roman;
+    ex.bars[1].short = def.short;
+    ex.bars[1].label = `${kindLabel} (${ex.rootLabel})`;
+  }
+}
+
+function refreshRhythmDictationExerciseLabels(ex) {
+  ex.keyName = ex.meterKey || "4/4";
+  (ex.rhythmSlots || []).forEach((slot, i) => {
+    const cell = getLocalizedRhythmCell(slot.cellKey);
+    if (cell) slot.cell = cell;
+    if (ex.bars?.[i]) {
+      ex.bars[i].short = ex.byBar ? tf("Takt {n}", "Bar {n}", { n: i + 1 }) : `${tr("Schlag", "Beat")} ${i + 1}`;
+      ex.bars[i].label = ex.bars[i].short;
+    }
+  });
+  const curSlot = ex.rhythmSlots?.[ex.rhythmStep || 0];
+  if (curSlot) ex.targetItem = curSlot.cell;
+}
+
+function refreshRhythmTapExerciseLabels(ex) {
+  ex.levelLabel = getLocalizedRhythmTapLevel(ex.level)?.label || ex.levelLabel;
+  (ex.tapSlots || []).forEach((slot, i) => {
+    const cell = getLocalizedRhythmCell(slot.cellKey);
+    if (cell) {
+      slot.cell = cell;
+      if (ex.bars?.[i]) {
+        ex.bars[i].short = cell.short;
+        ex.bars[i].label = cell.label;
+      }
+    }
+  });
+  if (ex.tapSlots?.[0]) ex.targetItem = ex.tapSlots[0].cell;
+}
+
+function refreshRhythmGrooveExerciseLabels(ex) {
+  const key = ex.targetItem?.key;
+  if (ex.grooveKind === "style") {
+    const def = getLocalizedRhythmGroove(key);
+    if (!def) return;
+    ex.keyName = tr("4/4 Groove", "4/4 Groove");
+    Object.assign(ex.targetItem, def, { displayMain: def.roman });
+    (ex.bars || []).forEach(b => {
+      b.symbol = def.roman;
+      b.short = def.short;
+      b.label = def.label;
+    });
+  } else if (ex.grooveKind === "offbeat") {
+    const def = getLocalizedRhythmOffbeat(key);
+    if (!def) return;
+    ex.keyName = tr("Akzent-Takt", "Accent Bar");
+    Object.assign(ex.targetItem, def, { displayMain: def.roman });
+    if (ex.bars?.[0]) {
+      ex.bars[0].short = tr("Puls", "Pulse");
+      ex.bars[0].label = tr("Referenz-Takt", "Reference Bar");
+    }
+    if (ex.bars?.[1]) {
+      ex.bars[1].symbol = def.roman;
+      ex.bars[1].short = def.short;
+      ex.bars[1].label = def.label;
+    }
+  } else {
+    const def = getLocalizedRhythmMicroTiming(key);
+    if (!def) return;
+    ex.keyName = ex.level >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms");
+    Object.assign(ex.targetItem, def, { displayMain: def.roman });
+    if (ex.bars?.[0]) {
+      ex.bars[0].symbol = def.roman;
+      ex.bars[0].short = def.short;
+      ex.bars[0].label = def.label;
+    }
+  }
+}
+
+function refreshSolfegeExerciseLabels(ex) {
+  const keyCode = ex.keyCode || state.currentKey;
+  const tonality = ex.tonality || "major";
+  const { firstWhite: leftFrameMidi, lastWhite: rightFrameMidi } = getSolfegeKeyboardBounds(ex.rootMidi);
+  const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
+  const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
+  ex.keyName = `${getKeyDisplayName(keyCode, tonality)} (${leftFrameName}–${rightFrameName})`;
+  if (ex.targetItem?.key) {
+    const baseStep = getSolfegeScaleSteps(tonality, ex.scale).find(s => s.key === ex.targetItem.key);
+    ex.targetItem.label = getLocalizedSolfegeStepLabel(ex.targetItem.key, baseStep?.label || ex.targetItem.label);
+  }
+  ex.bars = buildContextCadenceBars(ex.rootMidi, tonality);
+}
+
+function refreshMelodyExerciseLabels(ex) {
+  const keyCode = ex.keyCode || state.currentKey;
+  const rangeCfg = getLocalizedMelodyRange(ex.range) || getLocalizedMelodyRange("do-fa");
+  const { firstWhite: leftFrameMidi, lastWhite: rightFrameMidi } = getSolfegeKeyboardBounds(ex.rootMidi);
+  const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
+  const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
+  ex.rangeLabel = rangeCfg.label;
+  ex.keyName = `${getKeyDisplayName(keyCode, ex.tonality)} (${leftFrameName}–${rightFrameName})`;
+  ex.cadenceBars = buildContextCadenceBars(ex.rootMidi, ex.tonality);
+  (ex.melodySlots || []).forEach(slot => {
+    const baseStep = getSolfegeScaleSteps(ex.tonality, ex.scale).find(s => s.key === slot.key);
+    slot.label = getLocalizedSolfegeStepLabel(slot.key, baseStep?.label || slot.label);
+    slot.germanNote = getKeyNoteName(ex, slot.playedMidi, MELODY_DEGREE_INDEX[slot.key]);
+  });
+}
+
 function refreshExerciseLocalization(ex) {
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
   if (!ex) return;
   const registeredRefresh = getExerciseModeHandler(ex.type, "refreshLabels");
   if (typeof registeredRefresh === "function") {
     registeredRefresh(ex);
-    return;
-  }
-
-  if (ex.type === "cadence-ending") {
-    ex.keyName = getKeyDisplayName(state.currentKey, ex.tonality || "major");
-    (ex.bars || []).forEach(bar => {
-      const def = getLocalizedDegreeDef(bar.key);
-      if (def) {
-        bar.symbol = def.roman;
-        bar.label = def.label;
-        bar.short = def.short;
-      }
-    });
-    const endDef = getLocalizedCadenceEndingDef(ex.targetItem?.key, ex.tonality);
-    if (endDef && ex.targetItem) Object.assign(ex.targetItem, endDef);
-    return;
-  }
-
-  if (ex.type === "cadence") {
-    ex.keyName = getKeyDisplayName(state.currentKey, ex.tonality || "major");
-    (ex.bars || []).forEach(bar => {
-      const def = getLocalizedDegreeDef(bar.key);
-      if (def) {
-        bar.symbol = def.roman;
-        bar.label = def.label;
-        bar.short = def.short;
-      }
-    });
-    return;
-  }
-
-  if (isChordQualityMode(ex.type)) {
-    const def = getLocalizedChordDef(ex.targetItem?.key);
-    if (!def) return;
-    const rootMidi = ex.targetItem.rootMidi;
-    const rootKey = ex.rootKey || state.currentKey;
-    const notesDisplay = formatChordGermanNotes(rootMidi, ex.offsets || def.offsets, rootKey, ex.toneDegrees || getChordToneDegrees(ex.targetItem?.key));
-    const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
-    ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
-    Object.assign(ex.targetItem, def, { displayMain: notesDisplay });
-    if (ex.bars?.[0]) {
-      ex.bars[0].symbol = notesDisplay;
-      ex.bars[0].label = def.label;
-      ex.bars[0].short = def.short;
-    }
-    return;
-  }
-
-  if (ex.type === "chord-inversions") {
-    const invDef = getLocalizedChordInversionDef(ex.targetItem?.key);
-    const chordDef = getLocalizedChordDef(ex.chordKey);
-    if (!invDef || !chordDef) return;
-    const rootMidi = ex.targetItem.rootMidi;
-    const rootKey = ex.rootKey || state.currentKey;
-    const midis = ex.targetItem.midis || [];
-    const noteDisplay = formatChordMidiNoteList(midis, rootMidi, rootKey, ex.targetItem.toneDegrees || null).join(" · ");
-    const slashTitle = formatInversionChordTitle(rootMidi, rootKey, ex.chordKey, ex.targetItem.bassMidi, invDef.stepIndex);
-    const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
-    const solvedShort = `${slashTitle} • ${invDef.short}`;
-    const fullLabel = `${invDef.label} • ${slashTitle} (${chordDef.short})`;
-    ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
-    Object.assign(ex.targetItem, invDef, {
-      label: fullLabel,
-      displayMain: noteDisplay,
-      slashTitle: slashTitle
-    });
-    if (ex.bars?.[0]) {
-      ex.bars[0].symbol = noteDisplay;
-      ex.bars[0].label = fullLabel;
-      ex.bars[0].short = solvedShort;
-    }
-    return;
-  }
-
-  if (ex.type === "chord-type-inversion") {
-    const rootMidi = ex.targetItem?.rootMidi;
-    const rootKey = ex.rootKey || state.currentKey;
-    const texts = buildChordTypeInversionTexts(ex.targetItem?.key, rootMidi, rootKey, ex.targetItem?.midis || [], ex.targetItem?.bassMidi, ex.targetItem?.toneDegrees || null);
-    if (!texts) return;
-    const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
-    ex.keyName = `${getChordRootLabel()} ${rootDisplay}`;
-    Object.assign(ex.targetItem, texts.item, {
-      key: ex.targetItem.key,
-      symbol: texts.slashTitle,
-      label: texts.fullLabel,
-      displayMain: texts.noteDisplay,
-      slashTitle: texts.slashTitle
-    });
-    if (ex.bars?.[0]) {
-      ex.bars[0].symbol = texts.noteDisplay;
-      ex.bars[0].label = texts.fullLabel;
-      ex.bars[0].short = texts.solvedShort;
-    }
-    return;
-  }
-
-  if (String(ex.type || "").startsWith("interval-")) {
-    const def = getLocalizedIntervalDef(ex.targetItem?.key);
-    if (!def) return;
-    const refDisplayNote = spellMidiOnLetter(ex.effectiveRootMidi, ex.refLetter, true);
-    const targetDisplayNote = spellMidiOnLetter(ex.targetMidi, ex.targetLetter, true);
-    ex.keyName = `${tr("Ausgangston", "Starting note")} ${refDisplayNote.replace(/[0-9]/g, "")}`;
-    if (ex.isMelodic && ex.bars?.length >= 2) {
-      ex.bars[0].symbol = refDisplayNote;
-      ex.bars[0].short = tr("Ausgangston", "Starting Note");
-      ex.bars[0].label = ex.isMelodicDown ? tr("Ausgangston (Hoch)", "Starting Note (High)") : tr("Ausgangston (Ton 1)", "Starting Note (Note 1)");
-      ex.bars[1].symbol = targetDisplayNote;
-      ex.bars[1].short = def.short;
-      ex.bars[1].label = def.label;
-    } else if (ex.type === "interval-drone" && ex.bars?.length >= 2) {
-      ex.bars[0].symbol = refDisplayNote;
-      ex.bars[0].short = tr("Streicher-Fläche", "Strings Pad");
-      ex.bars[0].label = tr("Grundton (Streicher-Fläche)", "Root (Strings Pad)");
-      ex.bars[1].symbol = targetDisplayNote;
-      ex.bars[1].short = def.short;
-      ex.bars[1].label = def.label;
-    } else if (ex.bars?.[0]) {
-      ex.bars[0].symbol = `${refDisplayNote} + ${targetDisplayNote}`;
-      ex.bars[0].short = def.short;
-      ex.bars[0].label = def.label;
-    }
-    Object.assign(ex.targetItem, def, { displayMain: ex.bars[ex.targetIndex]?.symbol || targetDisplayNote });
-    if (state.wrongAnswerData && state.wrongAnswerData.target === ex.targetItem && state.wrongAnswerData.chosen?.key) {
-      const refreshedChosen = getLocalizedIntervalDef(state.wrongAnswerData.chosen.key);
-      if (refreshedChosen) {
-        state.wrongAnswerData.chosen = { ...state.wrongAnswerData.chosen, ...refreshedChosen };
-      }
-    }
-    return;
-  }
-
-  if (ex.type === "rhythm-meter") {
-    const def = getLocalizedRhythmMeter(ex.targetItem?.key);
-    if (!def) return;
-    ex.keyName = tr("Metrum", "Meter");
-    Object.assign(ex.targetItem, def, { displayMain: def.symbol });
-    (ex.bars || []).forEach(b => {
-      b.symbol = def.symbol;
-      b.short = def.short;
-      b.label = def.label;
-    });
-    return;
-  }
-
-  if (ex.type === "prod-tone") {
-    const def = getLocalizedProdFreq(ex.targetItem?.key);
-    if (!def) return;
-    ex.levelLabel = getLocalizedProdLevelLabel("tone", ex.level);
-    ex.keyName = tr("Sinuston", "Sine Wave");
-    Object.assign(ex.targetItem, def, { displayMain: def.symbol });
-    if (ex.bars?.[0]) {
-      ex.bars[0].symbol = def.symbol;
-      ex.bars[0].short = def.short;
-      ex.bars[0].label = def.label;
-    }
-    return;
-  }
-
-  if (ex.type === "prod-eq-noise") {
-    const def = getLocalizedProdFreq(ex.targetItem?.key);
-    if (!def) return;
-    ex.levelLabel = getLocalizedProdLevelLabel("eq", ex.level);
-    ex.keyName = formatEqParamsLabel(ex.boostDb, ex.q);
-    Object.assign(ex.targetItem, def, { displayMain: def.symbol });
-    if (ex.bars?.[0]) {
-      ex.bars[0].short = tr("ohne EQ", "no EQ");
-      ex.bars[0].label = tr("Tippen für neutrales Rauschen", "Tap for neutral noise");
-    }
-    if (ex.bars?.[1]) {
-      ex.bars[1].symbol = def.symbol;
-      ex.bars[1].short = def.short;
-      ex.bars[1].label = def.label;
-    }
-    return;
-  }
-
-  if (String(ex.type || "").startsWith("modes-")) {
-    const key = ex.chosenKey || ex.targetItem?.key;
-    const def = getLocalizedModeDef(key);
-    if (!def) return;
-    const modeKind = ex.modeKind || (ex.type === "modes-char" ? "char" : (ex.type === "modes-cadence" ? "cadence" : "scale"));
-    const kindLabel = modeKind === "char"
-      ? tr("Charakterton", "Color Tone")
-      : (modeKind === "cadence" ? tr("Kadenz", "Chord Loop", { ja: "コードループ", ko: "코드 루프", hu: "Akkordkör" }) : tr("Tonleiter", "Scale"));
-    ex.levelLabel = getLocalizedModeLevelLabel(modeKind, ex.level);
-    ex.keyName = `${tr("Grundton", "Root")} ${ex.rootLabel}`;
-    Object.assign(ex.targetItem, def, { displayMain: def.roman });
-    if (ex.bars?.[0]) {
-      ex.bars[0].short = tr("Anker-Quinte", "Anchor Fifth");
-      ex.bars[0].label = tf("Neutraler Ausgangsklang ({root}5)", "Neutral open fifth ({root}5)", { root: ex.rootLabel });
-    }
-    if (ex.bars?.[1]) {
-      ex.bars[1].symbol = def.roman;
-      ex.bars[1].short = def.short;
-      ex.bars[1].label = `${kindLabel} (${ex.rootLabel})`;
-    }
-    return;
-  }
-
-  if (ex.type === "rhythm-dictation") {
-    ex.keyName = ex.meterKey || "4/4";
-    (ex.rhythmSlots || []).forEach((slot, i) => {
-      const cell = getLocalizedRhythmCell(slot.cellKey);
-      if (cell) slot.cell = cell;
-      if (ex.bars?.[i]) {
-        ex.bars[i].short = ex.byBar ? tf("Takt {n}", "Bar {n}", { n: i + 1 }) : `${tr("Schlag", "Beat")} ${i + 1}`;
-        ex.bars[i].label = ex.bars[i].short;
-      }
-    });
-    const curSlot = ex.rhythmSlots?.[ex.rhythmStep || 0];
-    if (curSlot) ex.targetItem = curSlot.cell;
-    return;
-  }
-
-  if (ex.type === "rhythm-tap") {
-    ex.levelLabel = getLocalizedRhythmTapLevel(ex.level)?.label || ex.levelLabel;
-    (ex.tapSlots || []).forEach((slot, i) => {
-      const cell = getLocalizedRhythmCell(slot.cellKey);
-      if (cell) {
-        slot.cell = cell;
-        if (ex.bars?.[i]) {
-          ex.bars[i].short = cell.short;
-          ex.bars[i].label = cell.label;
-        }
-      }
-    });
-    if (ex.tapSlots?.[0]) ex.targetItem = ex.tapSlots[0].cell;
-    return;
-  }
-
-  if (ex.type === "rhythm-groove") {
-    const key = ex.targetItem?.key;
-    if (ex.grooveKind === "style") {
-      const def = getLocalizedRhythmGroove(key);
-      if (!def) return;
-      ex.keyName = tr("4/4 Groove", "4/4 Groove");
-      Object.assign(ex.targetItem, def, { displayMain: def.roman });
-      (ex.bars || []).forEach(b => {
-        b.symbol = def.roman;
-        b.short = def.short;
-        b.label = def.label;
-      });
-    } else if (ex.grooveKind === "offbeat") {
-      const def = getLocalizedRhythmOffbeat(key);
-      if (!def) return;
-      ex.keyName = tr("Akzent-Takt", "Accent Bar");
-      Object.assign(ex.targetItem, def, { displayMain: def.roman });
-      if (ex.bars?.[0]) {
-        ex.bars[0].short = tr("Puls", "Pulse");
-        ex.bars[0].label = tr("Referenz-Takt", "Reference Bar");
-      }
-      if (ex.bars?.[1]) {
-        ex.bars[1].symbol = def.roman;
-        ex.bars[1].short = def.short;
-        ex.bars[1].label = def.label;
-      }
-    } else {
-      const def = getLocalizedRhythmMicroTiming(key);
-      if (!def) return;
-      ex.keyName = ex.level >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms");
-      Object.assign(ex.targetItem, def, { displayMain: def.roman });
-      if (ex.bars?.[0]) {
-        ex.bars[0].symbol = def.roman;
-        ex.bars[0].short = def.short;
-        ex.bars[0].label = def.label;
-      }
-    }
-    return;
-  }
-
-  if (ex.type === "solfege") {
-    const keyCode = ex.keyCode || state.currentKey;
-    const tonality = ex.tonality || "major";
-    const { firstWhite: leftFrameMidi, lastWhite: rightFrameMidi } = getSolfegeKeyboardBounds(ex.rootMidi);
-    const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
-    const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
-    ex.keyName = `${getKeyDisplayName(keyCode, tonality)} (${leftFrameName}–${rightFrameName})`;
-    if (ex.targetItem?.key) {
-      const baseStep = getSolfegeScaleSteps(tonality, ex.scale).find(s => s.key === ex.targetItem.key);
-      ex.targetItem.label = getLocalizedSolfegeStepLabel(ex.targetItem.key, baseStep?.label || ex.targetItem.label);
-    }
-    ex.bars = buildContextCadenceBars(ex.rootMidi, tonality);
-    return;
-  }
-
-  if (ex.type === "melody") {
-    const keyCode = ex.keyCode || state.currentKey;
-    const rangeCfg = getLocalizedMelodyRange(ex.range) || getLocalizedMelodyRange("do-fa");
-    const { firstWhite: leftFrameMidi, lastWhite: rightFrameMidi } = getSolfegeKeyboardBounds(ex.rootMidi);
-    const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
-    const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
-    ex.rangeLabel = rangeCfg.label;
-    ex.keyName = `${getKeyDisplayName(keyCode, ex.tonality)} (${leftFrameName}–${rightFrameName})`;
-    ex.cadenceBars = buildContextCadenceBars(ex.rootMidi, ex.tonality);
-    (ex.melodySlots || []).forEach(slot => {
-      const baseStep = getSolfegeScaleSteps(ex.tonality, ex.scale).find(s => s.key === slot.key);
-      slot.label = getLocalizedSolfegeStepLabel(slot.key, baseStep?.label || slot.label);
-      slot.germanNote = getKeyNoteName(ex, slot.playedMidi, MELODY_DEGREE_INDEX[slot.key]);
-    });
-    return;
-  }
-
-  if (isNotationTheoryMode(ex.type)) {
-    ex.targetItem = getNotationTheoryChoice(ex.type, ex.reviewKey);
-    return;
-  }
-  if (isNotationSymbolsMode(ex.type)) {
-    refreshNotationSymbolExerciseLocalization(ex);
-    return;
-  }
-
-  if (isNotationMode(ex.type)) {
-    refreshNotationQueueLocalization(ex);
   }
 }
 

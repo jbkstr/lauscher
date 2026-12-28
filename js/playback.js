@@ -17,17 +17,280 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
   return handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInputPoint);
 }
 
+function formatCorrectStageRevealText(ex, successEcho) {
+  const hintRevealDesc = (typeof formatExerciseHintRevealDescription === "function")
+    ? formatExerciseHintRevealDescription(ex)
+    : "";
+  const intervalRevealDesc = !hintRevealDesc && (typeof formatIntervalRevealDescription === "function")
+    ? formatIntervalRevealDescription(ex)
+    : "";
+  const revealText = ex.type === "notation-meter"
+    ? notationMeterExplanation(ex.targetItem.key)
+    : hintRevealDesc || intervalRevealDesc || ex.targetItem.label;
+  // Heimat-Tonart der klingenden Antwort nur, wo sonst bloß der Name stünde (die Abstandshilfe hat ihren eigenen Text)
+  return (revealText === ex.targetItem.label && successEcho?.caption) || revealText;
+}
+
+function revealCorrectExerciseBarCards(ex) {
+  if (Array.isArray(ex.hiddenIndices)) {
+    revealCadenceEndingBars(ex);
+    return;
+  }
+  const revealAllNonRef = ex.type === "rhythm-meter" ||
+    (ex.type === "rhythm-groove" && ex.grooveKind === "style");
+  const useBarShort = ex.type === "chord-inversions" || ex.type === "chord-type-inversion";
+  ex.bars.forEach((bar, i) => {
+    if (i === ex.targetIndex || (revealAllNonRef && bar.key !== "ref")) {
+      const card = document.getElementById(`barCard_${i}`);
+      if (card) {
+        card.querySelector(".bar-roman").textContent = ex.targetItem.displayMain || ex.targetItem.roman || ex.targetItem.symbol;
+        card.querySelector(".bar-label").textContent = useBarShort ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
+        card.classList.remove("bar-target");
+        card.classList.add("bar-active");
+      }
+    }
+  });
+}
+
+function getListenOnlyPostRevealMs(ex) {
+  if (ex.type === "notation-meter") return NOTATION_METER_REVEAL_MS;
+  if (ex.type === "prod-eq-noise" || ex.type === "prod-tone") return LISTEN_ONLY_PROD_POST_REVEAL_MS;
+  return LISTEN_ONLY_POST_REVEAL_MS;
+}
+
+function runAudioRevealOrAdvance(revealPlaybackId, startAudioRevealFn, onFallbackAdvance) {
+  if (audioEngine.isInitialized) {
+    startAudioRevealFn();
+    return;
+  }
+  ensureAudioReady().then(() => {
+    if (audioEngine.playbackId !== revealPlaybackId || state.currentView !== "exercise") return;
+    if (audioEngine.isInitialized) {
+      startAudioRevealFn();
+    } else {
+      onFallbackAdvance();
+    }
+  }).catch(() => {
+    if (audioEngine.playbackId === revealPlaybackId) {
+      onFallbackAdvance();
+    }
+  });
+}
+
+function playBlockChordRevealArpeggio(chordNotes, showedIntervalVisual, scheduleSimpleRevealAdvance, advanceToNextExercise) {
+  const { stepMs, noteDurSec, lastNoteDurSec, nextExerciseDelayMs } = getChordArpeggioTiming(
+    chordNotes.length,
+    state.activeBpm
+  );
+  const arpeggioPlaybackId = audioEngine.playbackId;
+  runAudioRevealOrAdvance(
+    arpeggioPlaybackId,
+    () => {
+      if (!audioEngine.isInitialized || audioEngine.playbackId !== arpeggioPlaybackId) return;
+      const baseArpTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+      const arpLookaheadMs = 85;
+      chordNotes.forEach((note, idx) => {
+        const isLast = idx === chordNotes.length - 1;
+        const remainingSec = (chordNotes.length - 1 - idx) * (stepMs / 1000);
+        const bloomDur = Math.min(1.85, Math.max(isLast ? lastNoteDurSec : noteDurSec, remainingSec + Math.max(0.45, lastNoteDurSec * 0.85)));
+        const delayMs = idx * stepMs;
+        const targetAudioTime = baseArpTime + delayMs / 1000;
+        const audioTimerDelayMs = Math.max(0, delayMs - arpLookaheadMs);
+        if (audioTimerDelayMs === 0) {
+          audioEngine.playStep([note], bloomDur, null, "interval", { atTime: targetAudioTime, legato: false });
+        } else {
+          audioEngine.registerTimer(() => {
+            if (audioEngine.playbackId !== arpeggioPlaybackId || state.currentView !== "exercise") return;
+            audioEngine.playStep([note], bloomDur, null, "interval", { atTime: targetAudioTime, legato: false });
+          }, audioTimerDelayMs);
+        }
+      });
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== arpeggioPlaybackId) return;
+        advanceToNextExercise();
+      }, holdForStageMoment(Math.max(nextExerciseDelayMs, showedIntervalVisual ? 1750 : 0), advanceToNextExercise));
+    },
+    () => scheduleSimpleRevealAdvance(arpeggioPlaybackId, showedIntervalVisual ? 1750 : 1050)
+  );
+}
+
+function playArpeggioChordRevealBlock(arpBlockNotes, showedIntervalVisual, scheduleSimpleRevealAdvance) {
+  const confirmPlaybackId = audioEngine.playbackId;
+  const blockDurSec = Math.max(0.85, Math.min(1.4, (60 / (state.activeBpm || 90)) * 1.4));
+  runAudioRevealOrAdvance(
+    confirmPlaybackId,
+    () => {
+      if (!audioEngine.isInitialized || audioEngine.playbackId !== confirmPlaybackId) return;
+      audioEngine.playStep(arpBlockNotes, blockDurSec, null, "cadence");
+      scheduleSimpleRevealAdvance(confirmPlaybackId, showedIntervalVisual ? 1750 : 1150);
+    },
+    () => scheduleSimpleRevealAdvance(confirmPlaybackId, 1050)
+  );
+}
+
+function scheduleCorrectAnswerReveal(ex, { isListenOnly, listenOnlyToken, successEcho, showedIntervalVisual, answerDelayMs, advanceToNextExercise }) {
+  const listenOnlyPostRevealMs = getListenOnlyPostRevealMs(ex);
+  const scheduleSimpleRevealAdvance = (delayPlaybackId, delayMs = 1050) => {
+    if (isListenOnly) {
+      scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
+    } else {
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== delayPlaybackId) return;
+        advanceToNextExercise();
+      }, holdForStageMoment(delayMs, advanceToNextExercise));
+    }
+  };
+
+  if (successEcho) {
+    const echoMs = playSuccessEcho(ex, successEcho, advanceToNextExercise);
+    scheduleSimpleRevealAdvance(audioEngine.playbackId, Math.max(showedIntervalVisual ? 1850 : answerDelayMs, echoMs));
+    return;
+  }
+  if (ex.type === "notation-key-id" && !isListenOnly && shouldPlayCorrectAnswerAudio()) {
+    prepareAudioNonBlocking();
+    scheduleSimpleRevealAdvance(audioEngine.playbackId, playNotationTheoryExample(ex));
+    return;
+  }
+  const chordNotes = isBlockChordMode(ex.type) && Array.isArray(ex.targetItem?.notes) ? ex.targetItem.notes : null;
+  if (chordNotes && chordNotes.length > 0) {
+    playBlockChordRevealArpeggio(chordNotes, showedIntervalVisual, scheduleSimpleRevealAdvance, advanceToNextExercise);
+    return;
+  }
+  const arpBlockNotes = isChordArpeggioMode(ex.type) && Array.isArray(ex.targetItem?.notes) ? ex.targetItem.notes : null;
+  if (arpBlockNotes && arpBlockNotes.length > 0) {
+    playArpeggioChordRevealBlock(arpBlockNotes, showedIntervalVisual, scheduleSimpleRevealAdvance);
+    return;
+  }
+  if (ex.type === "intonation" && !isListenOnly && ex.cents && typeof playIntonationCleanReveal === "function") {
+    // Intonation: nach zu tief/zu hoch einmal die saubere Version zum Vergleich
+    const cleanPlaybackId = audioEngine.playbackId;
+    runAudioRevealOrAdvance(
+      cleanPlaybackId,
+      () => {
+        if (!audioEngine.isInitialized || audioEngine.playbackId !== cleanPlaybackId) return;
+        const revealMs = playIntonationCleanReveal(ex);
+        scheduleSimpleRevealAdvance(cleanPlaybackId, Math.max(1050, revealMs + 350));
+      },
+      () => scheduleSimpleRevealAdvance(cleanPlaybackId, 1050)
+    );
+    return;
+  }
+  if (isListenOnly) {
+    scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
+    return;
+  }
+  const defaultDelayMs = ex.type === "notation-meter"
+    ? NOTATION_METER_REVEAL_MS
+    : (showedIntervalVisual ? 1850 : answerDelayMs);
+  scheduleSimpleRevealAdvance(audioEngine.playbackId, defaultDelayMs);
+}
+
+function formatWrongAnswerStageFunctionText(ex, selectedKey, comboWrongRes) {
+  if (comboWrongRes) return getChordComboWrongStageText(comboWrongRes);
+  if (ex.type === "notation-meter") return notationMeterWrongText(selectedKey);
+  if (ex.type.startsWith("rhythm-")) {
+    return tr("Hör dir beide Rhythmen direkt nacheinander an:", "Hear both rhythms back-to-back:");
+  }
+  if (ex.type.startsWith("prod-")) {
+    return tr("Vergleiche deine Wahl direkt mit der Ziel-Frequenz:", "Compare your pick directly with the target frequency:");
+  }
+  if (ex.type.startsWith("modes-")) {
+    return tr("Vergleiche beide Modi über demselben Grundton:", "Compare both modes over the same root:");
+  }
+  return tr("Hör dir beide Klänge direkt nacheinander an:", "Hear both sounds back-to-back:");
+}
+
+function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly, listenOnlyToken, capturedInputPoint, answerDelayMs }) {
+  ex.isSolved = true;
+  state.exerciseSolved = true;
+  if (isListenOnly) {
+    state.listenOnly.phase = "reveal";
+  }
+  // Wenn Auto-Weiter, Loop oder Nur-Hören aktiv ist, nach richtiger Antwort automatisch nächste Abfrage starten
+  const shouldAutoContinue = isListenOnly || state.settings.autoNextAfterCorrect || state.settings.loop;
+  // Lädt der Klang der Aufgabe noch, darf er nach der Antwort nicht verspätet starten (er bräche das Weiterschalten ab)
+  ++_playRequestGen;
+  audioEngine.stopPlayback();
+  markWrongCompareSide(null);
+  state.isPlaying = false;
+  updatePlayButtonUI(false);
+
+  btnElement?.classList.add("btn-correct");
+  if (ex.type === "chord-type-inversion" && typeof markChordComboAnswerTiles === "function") {
+    markChordComboAnswerTiles(ex, selectedKey);
+  }
+  const streakRes = isListenOnly
+    ? { count: state.streakState?.count || 0, isMilestone: false }
+    : recordExerciseStreakSuccess(ex);
+  setCentralStageMode("stage-playing");
+  updateStageMascot("happy");
+  if (!isListenOnly) {
+    triggerCelebrationFeedback(btnElement, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
+  }
+  document.getElementById("stageSubtext").textContent = getPersonalizedCorrectStageSubtext(tr("RICHTIG!", "CORRECT!"));
+  document.getElementById("stageMainText").textContent = ex.targetItem.roman || ex.targetItem.symbol;
+  const successEcho = isListenOnly ? null : prepareSuccessEcho(ex, streakRes.count);
+  document.getElementById("stageFunctionText").textContent = formatCorrectStageRevealText(ex, successEcho);
+  const showedIntervalVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "reveal" }))
+    || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "reveal" }));
+  if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
+    onExerciseSolvedForScaffold(ex, true);
+  }
+
+  revealCorrectExerciseBarCards(ex);
+
+  const advanceToNextExercise = () => {
+    if (state.currentView !== "exercise") return;
+    // Inzwischen übersprungen, neue Aufgabe oder Prüfung gestartet: nichts überschreiben
+    if (state.exam?.active || state.currentExercise !== ex) return;
+    if (isListenOnly) {
+      if (!state.listenOnly.active || state.listenOnly.token !== listenOnlyToken) return;
+      generateExercise();
+      startListenOnlyCycle();
+      return;
+    }
+    generateExercise();
+    if (shouldAutoContinue) {
+      playSequence();
+    }
+  };
+
+  scheduleCorrectAnswerReveal(ex, {
+    isListenOnly,
+    listenOnlyToken,
+    successEcho,
+    showedIntervalVisual,
+    answerDelayMs,
+    advanceToNextExercise
+  });
+}
+
+function handleDefaultWrongAnswer(ex, selectedKey, btnElement, { isListenOnly }) {
+  if (!isListenOnly) recordExerciseWrongAnswer(ex);
+  btnElement?.classList.add("btn-wrong");
+  // „Typ + Stellung“: Teil-Rückmeldung – der richtige Teil bleibt gewählt, nur der falsche wird rot
+  const comboWrongRes = ex.type === "chord-type-inversion" && typeof applyChordComboWrongFeedback === "function"
+    ? applyChordComboWrongFeedback(ex, selectedKey)
+    : null;
+  state.lastAnswerWasWrong = true;
+  const rawChosenDef = getChoiceItem(ex.type, selectedKey);
+  const chosenDef = rawChosenDef ? { ...rawChosenDef, key: rawChosenDef.key || selectedKey } : rawChosenDef;
+  state.wrongAnswerData = { chosen: chosenDef, target: ex.targetItem };
+
+  setCentralStageMode("stage-wrong");
+  updateStageMascot("thinking");
+  document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
+  document.getElementById("stageMainText").textContent = getPersonalizedWrongStageMainText(tr("Vergleichen hilft", "Compare Both"));
+  document.getElementById("stageFunctionText").textContent = formatWrongAnswerStageFunctionText(ex, selectedKey, comboWrongRes);
+
+  const showedWrongVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "wrong", chosenDef }))
+    || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "wrong", chosenDef }));
+  void showedWrongVisual;
+  renderWrongChoiceFeedbackCard(ex, chosenDef, selectedKey, true);
+  if (!isListenOnly) autoPlayWrongAnswerCompare(ex);
+}
+
 function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInputPoint, answerDelayMs = 1050) {
-  if (ex.type === "rhythm-dictation") {
-    return handleRhythmDictationChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
-  }
-  if (ex.isNotationSymbols) {
-    return handleNotationSymbolChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
-  }
-  if (ex.isNotationEntry) return;
-  if (ex.isChordReading || ex.isIntervalReading) {
-    return handleNotationTileChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
-  }
   if (state.exam?.active) {
     handleExamChoiceAnswer(ex, selectedKey, btnElement);
     return;
@@ -49,234 +312,14 @@ function handleDefaultAnswer(ex, selectedKey, btnElement, options, capturedInput
   if (!isListenOnly) noteSessionReviewAnswer(ex, isCorrect, contrastKey);
 
   if (isCorrect) {
-    ex.isSolved = true;
-    state.exerciseSolved = true;
-    if (isListenOnly) {
-      state.listenOnly.phase = "reveal";
-    }
-    // Wenn Auto-Weiter, Loop oder Nur-Hören aktiv ist, nach richtiger Antwort automatisch nächste Abfrage starten
-    const shouldAutoContinue = isListenOnly || state.settings.autoNextAfterCorrect || state.settings.loop;
-    // Lädt der Klang der Aufgabe noch, darf er nach der Antwort nicht verspätet starten (er bräche das Weiterschalten ab)
-    ++_playRequestGen;
-    audioEngine.stopPlayback();
-    markWrongCompareSide(null);
-    state.isPlaying = false;
-    updatePlayButtonUI(false);
-
-    btnElement?.classList.add("btn-correct");
-    if (ex.type === "chord-type-inversion" && typeof markChordComboAnswerTiles === "function") {
-      markChordComboAnswerTiles(ex, selectedKey);
-    }
-    const streakRes = isListenOnly
-      ? { count: state.streakState?.count || 0, isMilestone: false }
-      : recordExerciseStreakSuccess(ex);
-    setCentralStageMode("stage-playing");
-    updateStageMascot("happy");
-    if (!isListenOnly) {
-      triggerCelebrationFeedback(btnElement, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
-    }
-    document.getElementById("stageSubtext").textContent = getPersonalizedCorrectStageSubtext(tr("RICHTIG!", "CORRECT!"));
-    document.getElementById("stageMainText").textContent = ex.targetItem.roman || ex.targetItem.symbol;
-    const hintRevealDesc = (typeof formatExerciseHintRevealDescription === "function")
-      ? formatExerciseHintRevealDescription(ex)
-      : "";
-    const intervalRevealDesc = !hintRevealDesc && (typeof formatIntervalRevealDescription === "function")
-      ? formatIntervalRevealDescription(ex)
-      : "";
-    const isMeterReading = ex.type === "notation-meter";
-    const revealText = isMeterReading
-      ? notationMeterExplanation(ex.targetItem.key)
-      : hintRevealDesc || intervalRevealDesc || ex.targetItem.label;
-    const successEcho = isListenOnly ? null : prepareSuccessEcho(ex, streakRes.count);
-    // Heimat-Tonart der klingenden Antwort nur, wo sonst bloß der Name stünde (die Abstandshilfe hat ihren eigenen Text)
-    document.getElementById("stageFunctionText").textContent = (revealText === ex.targetItem.label && successEcho?.caption) || revealText;
-    const showedIntervalVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "reveal" }))
-      || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "reveal" }));
-    if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
-      onExerciseSolvedForScaffold(ex, true);
-    }
-
-    const revealAllNonRef = ex.type === "rhythm-meter" ||
-      (ex.type === "rhythm-groove" && ex.grooveKind === "style");
-    if (Array.isArray(ex.hiddenIndices)) revealCadenceEndingBars(ex);
-    ex.bars.forEach((bar, i) => {
-      if (Array.isArray(ex.hiddenIndices)) return;
-      if (i === ex.targetIndex || (revealAllNonRef && bar.key !== "ref")) {
-        const card = document.getElementById(`barCard_${i}`);
-        if (card) {
-          card.querySelector(".bar-roman").textContent = ex.targetItem.displayMain || ex.targetItem.roman || ex.targetItem.symbol;
-          card.querySelector(".bar-label").textContent = (ex.type === "chord-inversions" || ex.type === "chord-type-inversion") ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
-          card.classList.remove("bar-target");
-          card.classList.add("bar-active");
-        }
-      }
+    handleDefaultCorrectAnswer(ex, selectedKey, btnElement, {
+      isListenOnly,
+      listenOnlyToken,
+      capturedInputPoint,
+      answerDelayMs
     });
-
-    const advanceToNextExercise = () => {
-      if (state.currentView !== "exercise") return;
-      // Inzwischen übersprungen, neue Aufgabe oder Prüfung gestartet: nichts überschreiben
-      if (state.exam?.active || state.currentExercise !== ex) return;
-      if (isListenOnly) {
-        if (!state.listenOnly.active || state.listenOnly.token !== listenOnlyToken) return;
-        generateExercise();
-        startListenOnlyCycle();
-        return;
-      }
-      generateExercise();
-      if (shouldAutoContinue) {
-        playSequence();
-      }
-    };
-
-    const runAudioRevealOrAdvance = (revealPlaybackId, startAudioRevealFn, onFallbackAdvance) => {
-      if (audioEngine.isInitialized) {
-        startAudioRevealFn();
-        return;
-      }
-      ensureAudioReady().then(() => {
-        if (audioEngine.playbackId !== revealPlaybackId || state.currentView !== "exercise") return;
-        if (audioEngine.isInitialized) {
-          startAudioRevealFn();
-        } else {
-          onFallbackAdvance();
-        }
-      }).catch(() => {
-        if (audioEngine.playbackId === revealPlaybackId) {
-          onFallbackAdvance();
-        }
-      });
-    };
-
-    const isProdReveal = ex.type === "prod-eq-noise" || ex.type === "prod-tone";
-    const listenOnlyPostRevealMs = isMeterReading
-      ? NOTATION_METER_REVEAL_MS
-      : isProdReveal ? LISTEN_ONLY_PROD_POST_REVEAL_MS : LISTEN_ONLY_POST_REVEAL_MS;
-
-    const scheduleSimpleRevealAdvance = (delayPlaybackId, delayMs = 1050) => {
-      if (isListenOnly) {
-        scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
-      } else {
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== delayPlaybackId) return;
-          advanceToNextExercise();
-        }, holdForStageMoment(delayMs, advanceToNextExercise));
-      }
-    };
-
-    const chordNotes = isBlockChordMode(ex.type) && Array.isArray(ex.targetItem?.notes)
-      ? ex.targetItem.notes
-      : null;
-    const arpBlockNotes = isChordArpeggioMode(ex.type) && Array.isArray(ex.targetItem?.notes)
-      ? ex.targetItem.notes
-      : null;
-
-    if (successEcho) {
-      const echoMs = playSuccessEcho(ex, successEcho, advanceToNextExercise);
-      scheduleSimpleRevealAdvance(audioEngine.playbackId, Math.max(showedIntervalVisual ? 1850 : answerDelayMs, echoMs));
-    } else if (ex.type === "notation-key-id" && !isListenOnly && shouldPlayCorrectAnswerAudio()) {
-      prepareAudioNonBlocking();
-      scheduleSimpleRevealAdvance(audioEngine.playbackId, playNotationTheoryExample(ex));
-    } else if (chordNotes && chordNotes.length > 0) {
-      const { stepMs, noteDurSec, lastNoteDurSec, nextExerciseDelayMs } = getChordArpeggioTiming(
-        chordNotes.length,
-        state.activeBpm
-      );
-      const arpeggioPlaybackId = audioEngine.playbackId;
-      runAudioRevealOrAdvance(
-        arpeggioPlaybackId,
-        () => {
-          if (!audioEngine.isInitialized || audioEngine.playbackId !== arpeggioPlaybackId) return;
-          const baseArpTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-          const arpLookaheadMs = 85;
-          chordNotes.forEach((note, idx) => {
-            const isLast = idx === chordNotes.length - 1;
-            const remainingSec = (chordNotes.length - 1 - idx) * (stepMs / 1000);
-            const bloomDur = Math.min(1.85, Math.max(isLast ? lastNoteDurSec : noteDurSec, remainingSec + Math.max(0.45, lastNoteDurSec * 0.85)));
-            const delayMs = idx * stepMs;
-            const targetAudioTime = baseArpTime + delayMs / 1000;
-            const audioTimerDelayMs = Math.max(0, delayMs - arpLookaheadMs);
-            if (audioTimerDelayMs === 0) {
-              audioEngine.playStep([note], bloomDur, null, "interval", { atTime: targetAudioTime, legato: false });
-            } else {
-              audioEngine.registerTimer(() => {
-                if (audioEngine.playbackId !== arpeggioPlaybackId || state.currentView !== "exercise") return;
-                audioEngine.playStep([note], bloomDur, null, "interval", { atTime: targetAudioTime, legato: false });
-              }, audioTimerDelayMs);
-            }
-          });
-          audioEngine.registerTimer(() => {
-            if (audioEngine.playbackId !== arpeggioPlaybackId) return;
-            advanceToNextExercise();
-          }, holdForStageMoment(Math.max(nextExerciseDelayMs, showedIntervalVisual ? 1750 : 0), advanceToNextExercise));
-        },
-        () => scheduleSimpleRevealAdvance(arpeggioPlaybackId, showedIntervalVisual ? 1750 : 1050)
-      );
-    } else if (arpBlockNotes && arpBlockNotes.length > 0) {
-      const confirmPlaybackId = audioEngine.playbackId;
-      const blockDurSec = Math.max(0.85, Math.min(1.4, (60 / (state.activeBpm || 90)) * 1.4));
-      runAudioRevealOrAdvance(
-        confirmPlaybackId,
-        () => {
-          if (!audioEngine.isInitialized || audioEngine.playbackId !== confirmPlaybackId) return;
-          audioEngine.playStep(arpBlockNotes, blockDurSec, null, "cadence");
-          scheduleSimpleRevealAdvance(confirmPlaybackId, showedIntervalVisual ? 1750 : 1150);
-        },
-        () => scheduleSimpleRevealAdvance(confirmPlaybackId, 1050)
-      );
-    } else if (ex.type === "intonation" && !isListenOnly && ex.cents && typeof playIntonationCleanReveal === "function") {
-      // Intonation: nach zu tief/zu hoch einmal die saubere Version zum Vergleich
-      const cleanPlaybackId = audioEngine.playbackId;
-      runAudioRevealOrAdvance(
-        cleanPlaybackId,
-        () => {
-          if (!audioEngine.isInitialized || audioEngine.playbackId !== cleanPlaybackId) return;
-          const revealMs = playIntonationCleanReveal(ex);
-          scheduleSimpleRevealAdvance(cleanPlaybackId, Math.max(1050, revealMs + 350));
-        },
-        () => scheduleSimpleRevealAdvance(cleanPlaybackId, 1050)
-      );
-    } else if (isListenOnly) {
-      scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
-    } else {
-      scheduleSimpleRevealAdvance(audioEngine.playbackId, isMeterReading ? NOTATION_METER_REVEAL_MS : showedIntervalVisual ? 1850 : answerDelayMs);
-    }
-
   } else {
-    if (!isListenOnly) recordExerciseWrongAnswer(ex);
-    btnElement?.classList.add("btn-wrong");
-    // „Typ + Stellung“: Teil-Rückmeldung – der richtige Teil bleibt gewählt, nur der falsche wird rot
-    const comboWrongRes = ex.type === "chord-type-inversion" && typeof applyChordComboWrongFeedback === "function"
-      ? applyChordComboWrongFeedback(ex, selectedKey)
-      : null;
-    state.lastAnswerWasWrong = true;
-    const rawChosenDef = getChoiceItem(ex.type, selectedKey);
-    const chosenDef = rawChosenDef ? { ...rawChosenDef, key: rawChosenDef.key || selectedKey } : rawChosenDef;
-    state.wrongAnswerData = { chosen: chosenDef, target: ex.targetItem };
-
-    setCentralStageMode("stage-wrong");
-    updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-    document.getElementById("stageMainText").textContent = getPersonalizedWrongStageMainText(tr("Vergleichen hilft", "Compare Both"));
-    const isRhythmWrong = ex.type.startsWith("rhythm-");
-    const isProdWrong = ex.type.startsWith("prod-");
-    const isModesWrong = ex.type.startsWith("modes-");
-    document.getElementById("stageFunctionText").textContent = comboWrongRes
-      ? getChordComboWrongStageText(comboWrongRes)
-      : ex.type === "notation-meter"
-      ? notationMeterWrongText(selectedKey)
-      : isRhythmWrong
-      ? tr("Hör dir beide Rhythmen direkt nacheinander an:", "Hear both rhythms back-to-back:")
-      : (isProdWrong
-          ? tr("Vergleiche deine Wahl direkt mit der Ziel-Frequenz:", "Compare your pick directly with the target frequency:")
-          : (isModesWrong
-              ? tr("Vergleiche beide Modi über demselben Grundton:", "Compare both modes over the same root:")
-              : tr("Hör dir beide Klänge direkt nacheinander an:", "Hear both sounds back-to-back:")));
-
-    const showedWrongVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "wrong", chosenDef }))
-      || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "wrong", chosenDef }));
-    void showedWrongVisual;
-    renderWrongChoiceFeedbackCard(ex, chosenDef, selectedKey, true);
-    if (!isListenOnly) autoPlayWrongAnswerCompare(ex);
+    handleDefaultWrongAnswer(ex, selectedKey, btnElement, { isListenOnly });
   }
 }
 
@@ -3882,6 +3925,8 @@ function playNotationTheorySequence({ ex, currentId, listenOnlyCycleToken }) {
 registerExerciseMode("cadence", {
   generate: ({ rootMidi }) => generateCadenceExercise(rootMidi, "major"),
   play: playHarmonicBarsSequence,
+  syncHeader: syncCadenceExerciseHeader,
+  refreshLabels: refreshCadenceExerciseLabels,
   tutorialGroup: "cadence",
   streakScope: (mode, s) => `${mode}:${s.difficulty}:${s.cadencePos}`
 });
@@ -3889,6 +3934,8 @@ registerExerciseMode("cadence", {
 registerExerciseMode("cadence-minor", {
   generate: ({ rootMidi }) => generateCadenceExercise(rootMidi, "minor"),
   play: playHarmonicBarsSequence,
+  syncHeader: syncCadenceExerciseHeader,
+  refreshLabels: refreshCadenceExerciseLabels,
   tutorialGroup: "cadence",
   streakScope: (mode, s) => `${mode}:${s.difficulty}:${s.cadencePos}`
 });
@@ -3896,18 +3943,24 @@ registerExerciseMode("cadence-minor", {
 registerExerciseMode("cadence-endings", {
   generate: ({ rootMidi }) => generateCadenceEndingExercise(rootMidi, "major"),
   play: playHarmonicBarsSequence,
+  syncHeader: syncCadenceEndingExerciseHeader,
+  refreshLabels: refreshCadenceEndingExerciseLabels,
   tutorialGroup: "cadence-ending"
 });
 
 registerExerciseMode("cadence-endings-minor", {
   generate: ({ rootMidi }) => generateCadenceEndingExercise(rootMidi, "minor"),
   play: playHarmonicBarsSequence,
+  syncHeader: syncCadenceEndingExerciseHeader,
+  refreshLabels: refreshCadenceEndingExerciseLabels,
   tutorialGroup: "cadence-ending"
 });
 
 registerExerciseMode(["interval-melodic", "interval-melodic-down"], {
   generate: ({ rootMidi, mode }) => generateIntervalExercise(rootMidi, mode),
   play: playIntervalMelodicSequence,
+  syncHeader: syncIntervalMelodicExerciseHeader,
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval",
   streakScope: (mode, s) => `${mode}:${getExerciseModeCurrentLevel(mode, s)}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`
 });
@@ -3915,49 +3968,70 @@ registerExerciseMode(["interval-melodic", "interval-melodic-down"], {
 registerExerciseMode("interval-harmonic", {
   generate: ({ rootMidi, mode }) => generateIntervalExercise(rootMidi, mode),
   play: playHarmonicBarsSequence,
+  syncHeader: syncIntervalHarmonicExerciseHeader,
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval"
 });
 
 registerExerciseMode("interval-drone", {
   generate: ({ rootMidi, mode }) => generateIntervalExercise(rootMidi, mode),
   play: playIntervalDroneSequence,
+  syncHeader: syncIntervalDroneExerciseHeader,
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval"
 });
 
 registerExerciseMode("interval-custom", {
   generate: ({ rootMidi }) => generateIntervalExercise(rootMidi, "interval-custom"),
   play: (ctx) => (ctx.ex?.type === "interval-harmonic" ? playHarmonicBarsSequence(ctx) : playIntervalMelodicSequence(ctx)),
+  syncHeader: syncIntervalHarmonicExerciseHeader,
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval",
   streakScope: (_mode, s) => `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`
 });
 
 registerExerciseMode(["chord-arp-up", "chord-arp-down"], {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi, mode }) => generateChordExercise(rootMidi, mode),
   play: playChordArpeggioSequence,
+  syncHeader: syncChordQualityExerciseHeader,
+  refreshLabels: refreshChordQualityExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("interval-chords", {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi, mode }) => generateChordExercise(rootMidi, mode),
   play: playHarmonicBarsSequence,
+  syncHeader: syncChordQualityExerciseHeader,
+  refreshLabels: refreshChordQualityExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("chord-inversions", {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi }) => generateChordInversionExercise(rootMidi),
   play: playHarmonicBarsSequence,
+  syncHeader: syncChordInversionsExerciseHeader,
+  refreshLabels: refreshChordInversionsExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("chord-type-inversion", {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi }) => generateChordTypeInversionExercise(rootMidi),
   play: playHarmonicBarsSequence,
+  syncHeader: syncChordTypeInversionExerciseHeader,
+  refreshLabels: refreshChordTypeInversionExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("solfege", {
+  resolveKey: resolveSolfegeExerciseKey,
   generate: ({ rootMidi }) => generateSolfegeExercise(rootMidi),
   play: playSolfegeSequence,
+  syncHeader: syncSolfegeExerciseHeader,
+  refreshLabels: refreshSolfegeExerciseLabels,
   tutorialGroup: "solfege",
   streakScope: (_mode, s) => (
     String(s.solfegeDifficulty) === "17"
@@ -3967,8 +4041,11 @@ registerExerciseMode("solfege", {
 });
 
 registerExerciseMode("melody", {
+  resolveKey: resolveMelodyExerciseKey,
   generate: ({ rootMidi }) => generateMelodyExercise(rootMidi),
   play: playMelodySequence,
+  syncHeader: ({ ex }) => syncMelodyHeaderAndPromptUI(ex),
+  refreshLabels: refreshMelodyExerciseLabels,
   tutorialGroup: (ex) => (ex?.melodyStyle === "dictation" ? "melody-dictation" : "melody"),
   streakScope: (_mode, s) => `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}`
 });
@@ -3976,18 +4053,25 @@ registerExerciseMode("melody", {
 registerExerciseMode("rhythm-meter", {
   generate: () => generateRhythmMeterExercise(),
   play: playRhythmMeterSequence,
+  syncHeader: syncRhythmMeterExerciseHeader,
+  refreshLabels: refreshRhythmMeterExerciseLabels,
   tutorialGroup: "rhythm-choice"
 });
 
 registerExerciseMode("rhythm-dictation", {
   generate: () => generateRhythmDictationExercise(),
   play: playRhythmDictationSequence,
+  syncHeader: syncRhythmDictationExerciseHeader,
+  evaluate: (_ex, selectedKey, btnElement, options) => handleRhythmDictationChoice(selectedKey, btnElement, options),
+  refreshLabels: refreshRhythmDictationExerciseLabels,
   tutorialGroup: "rhythm-dictation"
 });
 
 registerExerciseMode("rhythm-tap", {
   generate: () => generateRhythmTapExercise(),
   play: playRhythmTapSequence,
+  syncHeader: syncRhythmTapExerciseHeader,
+  refreshLabels: refreshRhythmTapExerciseLabels,
   tutorialGroup: "rhythm-tap",
   streakScope: (mode, s) => `rhythm-tap:${getExerciseModeCurrentLevel(mode, s)}:${s.rhythmTapReadMode ? "read" : "ear"}`
 });
@@ -3995,48 +4079,70 @@ registerExerciseMode("rhythm-tap", {
 registerExerciseMode("rhythm-groove", {
   generate: () => generateRhythmGrooveExercise(),
   play: playRhythmGrooveSequence,
+  syncHeader: syncRhythmGrooveExerciseHeader,
+  refreshLabels: refreshRhythmGrooveExerciseLabels,
   tutorialGroup: "rhythm-choice"
 });
 
 registerExerciseMode("prod-tone", {
   generate: () => generateProdToneExercise(),
   play: playProdToneSequence,
+  syncHeader: syncProdToneExerciseHeader,
+  refreshLabels: refreshProdToneExerciseLabels,
   tutorialGroup: "production"
 });
 
 registerExerciseMode("prod-eq-noise", {
   generate: () => generateProdEqNoiseExercise(),
   play: playProdEqNoiseSequence,
+  syncHeader: syncProdEqNoiseExerciseHeader,
+  refreshLabels: refreshProdEqNoiseExerciseLabels,
   tutorialGroup: "production"
 });
 
 registerExerciseMode("modes-scale", {
   generate: () => generateModesScaleExercise(),
   play: playModesSequence,
+  syncHeader: syncModesExerciseHeader,
+  refreshLabels: refreshModesExerciseLabels,
   tutorialGroup: "modes"
 });
 
 registerExerciseMode("modes-char", {
   generate: () => generateModesCharExercise(),
   play: playModesSequence,
+  syncHeader: syncModesExerciseHeader,
+  refreshLabels: refreshModesExerciseLabels,
   tutorialGroup: "modes"
 });
 
 registerExerciseMode("modes-cadence", {
   generate: () => generateModesCadenceExercise(),
   play: playModesSequence,
+  syncHeader: syncModesExerciseHeader,
+  refreshLabels: refreshModesExerciseLabels,
   tutorialGroup: "modes"
 });
 
 registerExerciseMode(["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-mixed", "notation-grand"], {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: playNotationSequence,
+  syncHeader: syncNotationExerciseHeader,
+  evaluate: (ex, selectedKey, btnElement, options) => (
+    ex.isChordReading
+      ? handleNotationTileChoice(selectedKey, btnElement, options)
+      : handleDefaultAnswer(ex, selectedKey, btnElement, options, options.inputPoint)
+  ),
+  refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: (ex) => (ex?.isChordReading ? "notation-chords" : "notation-keys")
 });
 
 registerExerciseMode("notation-chords", {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: playNotationSequence,
+  syncHeader: syncNotationExerciseHeader,
+  evaluate: (_ex, selectedKey, btnElement, options) => handleNotationTileChoice(selectedKey, btnElement, options),
+  refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-chords"
 });
 

@@ -193,5 +193,14 @@ function playNotationInterval(notes, melodic) {
 registerExerciseMode(["notation-interval-melodic", "notation-interval-harmonic", "notation-interval-mixed"], {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
-  tutorialGroup: "notation-intervals"
+  syncHeader: (ctx) => syncNotationExerciseHeader(ctx),
+  evaluate: (_ex, selectedKey, btnElement, options) => handleNotationTileChoice(selectedKey, btnElement, options),
+  refreshLabels: refreshNotationQueueLocalization,
+  tutorialGroup: "notation-intervals",
+  tutorialMeta: () => ({
+    title: getNotationIntervalTitle(),
+    intro: getNotationIntervalHint(),
+    listen: getNotationIntervalPrompt(),
+    answerPrompt: (lbl) => (typeof getNotationIntervalActText === "function" ? getNotationIntervalActText(lbl) : String(lbl || ""))
+  })
 });

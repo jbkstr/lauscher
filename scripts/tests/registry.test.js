@@ -227,12 +227,21 @@ module.exports = (t) => {
           );
         }
 
-        // Jede Aufgabe hat eine gültige Tutorial-Gruppe
+        // Jede Aufgabe hat eine gültige Tutorial-Gruppe, gültige Tutorial-Metadaten und übersteht refreshExerciseLocalization()
         const groupId = sb.getTutorialGroupId(ex);
         assert.ok(
           typeof groupId === "string" && /^[a-z0-9-]{2,32}$/.test(groupId),
           `${mode} L${level}: ungültige Tutorial-Gruppe "${groupId}"`
         );
+        const meta = sb.getTutorialMeta(groupId, ex);
+        assert.ok(
+          meta && typeof meta.title === "string" && meta.title.length > 0
+            && typeof meta.intro === "string" && meta.intro.length > 0
+            && typeof meta.listen === "string" && meta.listen.length > 0
+            && typeof meta.answerPrompt === "function",
+          `${mode} L${level}: unvollständige Tutorial-Metadaten für Gruppe "${groupId}"`
+        );
+        sb.refreshExerciseLocalization(ex);
         seenGroups.add(groupId);
       }
     }

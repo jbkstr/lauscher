@@ -529,6 +529,7 @@ const TAB_READ_TUTORIAL = {
 registerExerciseMode(TAB_READ, {
   generate: generateTabReadExercise,
   play: playTabReadExercise,
+  syncHeader: syncNotationExerciseHeader,
   render: renderTabReadExercise,
   renderAnswer: renderTabReadAnswer,
   evaluate: evaluateTabReadAnswer,

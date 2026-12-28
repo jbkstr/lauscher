@@ -624,6 +624,7 @@ registerExerciseMode(TAB_CHORDS, {
   generate: generateTabChordsExercise,
   play: playTabChordsExercise,
   playReference: ex => playTabChordsButton(ex, false),
+  syncHeader: syncNotationExerciseHeader,
   render: renderTabChordsExercise,
   renderAnswer: renderTabChordsAnswer,
   evaluate: evaluateTabChordsAnswer,
