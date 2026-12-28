@@ -3169,7 +3169,7 @@ registerColocatedTables({
     "aug": {
       en: { symbol: "aug", label: "Augmented Triad (1–3–♯5)", short: "Augmented" },
       fr: { symbol: "aug", label: "Triade augmentée (1–3–♯5)", short: "Augmenté" },
-      es: { symbol: "aug", label: "Tríada aumentada (1–3–♯5)", short: "Aument." },
+      es: { symbol: "aug", label: "Tríada aumentada (1–3–♯5)", short: "Aumentado" },
       it: { symbol: "aug", label: "Triade aumentata (1–3–♯5)", short: "Aumentato" },
       nl: {"symbol":"dim","label":"Verminderde drieklank (1–♭3–♭5)","short":"Verminderd"},
       da: { symbol: "aug", label: "Forstørret treklang (1–3–♯5)", short: "Forstørret" },
