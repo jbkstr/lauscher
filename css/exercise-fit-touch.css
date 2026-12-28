@@ -8129,8 +8129,73 @@ input[type="range"].metro-mix-slider {
   #viewExercise.compact-touch-controls #exerciseDemoBtn,
   #viewExercise.compact-touch-controls #listenOnlyBtn,
   #viewExercise.compact-touch-controls #tonicRefBtn,
+  #viewExercise.compact-touch-controls #soundstageControlWrap .studio-bal-slider,
+  #viewExercise.compact-touch-controls #exerciseModuleCard.is-soundstage ~ .bottom-dock #whySoundRefBtn,
   #viewExercise.compact-touch-controls #soundstageControlWrap .ss-compare-btn {
     min-height: 36px;
+  }
+}
+
+/* Im Hochformat brauchen lange Instrumentennamen samt Häkchen die volle
+   Breite. Symbol und Raumposition teilen sich die zweite Zeile. */
+@media (orientation: portrait) and (max-width: 540px) {
+  #viewExercise .ss-multi-inst-btn[data-rev-inst] {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px 4px;
+    padding: 4px;
+    min-height: 44px;
+  }
+  #viewExercise [data-rev-inst] .ss-multi-inst-name {
+    grid-area: 1 / 1 / 2 / -1;
+    line-height: 1.35;
+  }
+  #viewExercise [data-rev-inst] .ss-multi-inst-icon {
+    justify-self: end;
+  }
+  #viewExercise [data-rev-inst] .ss-multi-inst-pos {
+    justify-self: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Flache Studioansicht: Nach dem Lösen enthält die Vergleichsleiste bereits
+   die Referenz. Für die drei Tiefenstufen nur die Zwischenräume verdichten. */
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewExercise.compact-touch-controls > #exerciseModuleCard.is-soundstage .module-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #viewExercise.fit-3.fit-4 .bottom-dock:has(.studio-compare-bar) > #tonicRefRow {
+    display: none;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 #soundstageControlWrap {
+    gap: 2px;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 .ss-multi-inst-btn {
+    min-height: 36px;
+    padding: 2px 3px;
+    gap: 3px;
+  }
+  #viewExercise.compact-touch-controls.fit-3.fit-4 .ss-zone-multi {
+    min-height: 36px;
+    padding-block: 1px;
+  }
+  /* Die erweiterte Tippfläche darf nicht über „Tiefen prüfen“ liegen. */
+  #viewExercise.compact-touch-controls.fit-3.fit-4 .ss-zone-multi::before {
+    height: 100%;
+  }
+  #viewExercise.fit-3.fit-4 #studioRevMultiSubmitBtn {
+    min-height: 36px;
+    position: relative;
+  }
+  #viewExercise.fit-3.fit-4 .studio-bal-panel {
+    padding-block: 1px;
+    row-gap: 2px;
+  }
+  #viewExercise.fit-3.fit-4 .studio-bal-panel .ss-submit-btn {
+    margin-top: 0;
   }
 }
 

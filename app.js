@@ -918,6 +918,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("examNextQuestionBtn")?.addEventListener("keydown", (e) => {
     if (e.repeat) e.preventDefault();
   });
+  // Nach dem Lösen wandert der Fokus zum Hörvergleich. Gehaltenes Enter darf ihn nicht starten.
+  document.getElementById("soundstageControlWrap")?.addEventListener("keydown", (e) => {
+    if (e.repeat && e.key === "Enter") e.preventDefault();
+  });
   document.getElementById("examAbortBtn")?.addEventListener("click", () => {
     requestExamAbort();
   });

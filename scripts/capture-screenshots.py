@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lauscher • Automatisierte Screenshot-Bibliothek 3.0 (App, iPad & Webapp, DE & EN + weitere Sprachen)
+Lauscher • Automatisierte Screenshot-Bibliothek 3.2 (App, iPad & Webapp, DE & EN + weitere Sprachen)
 
 Startet einen lokalen statischen Webserver und steuert Google Chrome im
 Headless-Modus direkt über das Chrome DevTools Protocol (CDP) – ganz ohne
@@ -152,11 +152,11 @@ SHOTS = [
         "appearance": "light",
         "title_de": "Startseite mit Lauschebär, Sprechblase & Tagesrunde",
         "title_en": "Home Screen with Mascot, Speech Bubble & Daily Round",
-        "caption_de": "Neue Startseite mit Lauschebär links, Sprechblase über geschwungener Notenlinie und Wechselpfeil, aktivem Lernpfad („Songs nach Gehör“), Tagesrunde und schwebender Rauchglas-Kapsel.",
-        "caption_en": "Updated home screen with the raccoon on the left, speech bubble over a curved note line, active learning path (“Songs by Ear”), daily round, and floating frosted-glass bar.",
+        "caption_de": "Die Noten unter Lauschebärs Hörimpuls zeigen die heutige Übezeit. Darunter stehen der Lernpfad „Songs nach Gehör“ und die Tagesrunde.",
+        "caption_en": "The notes below the listening tip show today’s practice time. The “Songs by Ear” learning path and daily round follow below.",
         "marketing_tag": "Hero / Store",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "02",
@@ -170,7 +170,7 @@ SHOTS = [
         "caption_en": "Slightly scrolled home view in the deeper graphite Dark Folk palette: highlights frosted-glass refraction along the capsule rim, soft header fade, and calm category cards.",
         "marketing_tag": "Rauchglas / Dark",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "03",
@@ -210,8 +210,8 @@ SHOTS = [
         "appearance": "light",
         "title_de": "Kadenz in Aktion (Gelöst, Bühnen-Sticker & Glas-Transport)",
         "title_en": "Cadence in Action (Solved, Stage Sticker & Glass Bar)",
-        "caption_de": "Aktive 4-Takt-Kadenz mit Funktionsnamen in der zweiten Kachelzeile, echten ♭/♯-Zeichen, sauber überstehendem Bühnen-Sticker, „Warum?“-Brücke und Glas-Transportkapsel.",
-        "caption_en": "Active 4-bar cadence with function labels on the second tile line, true ♭/♯ symbols, crisp stage sticker overlap, “Why?” bridge, and floating glass transport capsule.",
+        "caption_de": "Gelöste Kadenz mit vier Takten. Die Kacheln zeigen die Stufen und ihre harmonischen Funktionen.",
+        "caption_en": "A solved four-bar cadence with scale degrees and harmonic functions shown on the tiles.",
         "marketing_tag": "Core Feature / Store",
         "store_candidate": True,
         "is_new": False,
@@ -228,7 +228,7 @@ SHOTS = [
         "caption_en": "Exercise view in the Ambient theme with an open translucent glass key menu floating cleanly above the stage and mascot sticker.",
         "marketing_tag": "Ambient / Glass UI",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "07",
@@ -284,7 +284,7 @@ SHOTS = [
         "caption_en": "Two-voice dictation in the dark Classical theme showing treble and bass staves, verified upper and lower voices, and individual voice playback controls.",
         "marketing_tag": "Two-Voice / Store",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "11",
@@ -294,8 +294,8 @@ SHOTS = [
         "appearance": "dark",
         "title_de": "Rhythmus-Diktat mitten in der Eingabe",
         "title_en": "Rhythm Dictation Mid-Input (Dark Mode)",
-        "caption_de": "Gezeichnete Rhythmus-Notation im 4-Schlag-Raster mit bereits gelösten Schlägen – im augenschonenden Jazz-Dunkelmodus.",
-        "caption_en": "Hand-crafted rhythm notation with solved beats building up live in the dark Jazz theme.",
+        "caption_de": "Das Rhythmusraster zeigt bereits gelöste und noch offene Schläge im Jazz-Dunkelmodus.",
+        "caption_en": "The rhythm grid shows completed and remaining beats in the dark Jazz theme.",
         "marketing_tag": "Dark Mode / Rhythm",
         "store_candidate": False,
         "is_new": False,
@@ -350,8 +350,8 @@ SHOTS = [
         "appearance": "light",
         "title_de": "Prüfungs-Auswertung („Bestanden“ + Hör-Rückschau)",
         "title_en": "Exam Results (“Passed” + Audio Review)",
-        "caption_de": "Bestandene Kategorie-Prüfung (80 %) mit klarer „Gelöst“-Auswertung und direkter A/B-Hör-Rückschau („Deine Wahl“ vs. „Gesucht“).",
-        "caption_en": "Passed category exam (80%) with clear “Solved” breakdown and direct side-by-side audio review for missed questions.",
+        "caption_de": "Bestandene Kategorie-Prüfung mit Auswertung und direktem Hörvergleich zwischen gewählter und gesuchter Antwort.",
+        "caption_en": "Passed category exam with a score breakdown and side-by-side audio review of missed questions.",
         "marketing_tag": "Exam Mode",
         "store_candidate": False,
         "is_new": False,
@@ -398,7 +398,7 @@ SHOTS = [
         "caption_en": "Open D major chord placed and verified on the 5-fret tab board — showing the × muted low string, 0 open string, and dark Metal styling.",
         "marketing_tag": "Interactive Tab / Store",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
 
     # --- 4. Lernpfade & Fortschritt ---
@@ -512,11 +512,11 @@ SHOTS = [
         "appearance": "light",
         "title_de": "Klavier-Artikel „Vom Akkordblatt zum Song“ (Live-Groove)",
         "title_en": "Piano Article “From Chord Sheet to Song” (Live Groove)",
-        "caption_de": "Interaktiver Wissensartikel in 13 Sprachen mit leuchtender Live-Klaviatur und 16tel-Taktraster, die rechte und linke Hand beim Anhören direkt mitzeigen.",
-        "caption_en": "Interactive Knowledge article in 13 languages featuring an illuminated keyboard and 16th-note beat grid showing both hands live as you listen.",
+        "caption_de": "Eine leuchtende Klaviatur und ein Sechzehntelraster zeigen beim Anhören, wie beide Hände zusammenspielen.",
+        "caption_en": "An illuminated keyboard and a sixteenth-note grid show how the two hands play together as you listen.",
         "marketing_tag": "Interactive Theory / Store",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "27",
@@ -526,11 +526,11 @@ SHOTS = [
         "appearance": "dark",
         "title_de": "Wissens-Hub & Glaspillen-Suche (Ambient Dunkel)",
         "title_en": "Knowledge Hub & Glass Pill Search (Dark Ambient)",
-        "caption_de": "24 Wissensartikel und Nachschlagekarten in 13 Sprachen – mit einheitlicher Glaspillen-Suche, Live-Treffern und Hervorhebung im Ambient-Dunkelmodus.",
-        "caption_en": "24 theory articles and reference cards in 13 languages — featuring the unified glass-pill search bar with live highlighted matches in dark Ambient.",
+        "caption_de": "Suche nach „Kadenz“ in Wissensartikeln und Nachschlagekarten mit hervorgehobenen Treffern im Ambient-Dunkelmodus.",
+        "caption_en": "Search results for “Cadence” in articles and reference cards, with matches highlighted in dark Ambient.",
         "marketing_tag": "Knowledge & Search",
         "store_candidate": False,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "28",
@@ -554,8 +554,8 @@ SHOTS = [
         "appearance": "light",
         "title_de": "QR-Hausaufgaben für den Musikunterricht",
         "title_en": "QR Homework Links for Music Lessons",
-        "caption_de": "Übungen und Mixe direkt als QR-Code oder Link mit Schülerinnen und Schülern teilen – ganz ohne Login oder Server.",
-        "caption_en": "Share exercises and practice mixes directly with students via QR code or link — zero logins, zero servers.",
+        "caption_de": "Die erste Übung aus dem Wochen-Mix per QR-Code oder Link mit der Klasse teilen. Dafür ist kein Konto nötig.",
+        "caption_en": "Share the first exercise from the weekly mix with the class using a QR code or link. No account needed.",
         "marketing_tag": "Teaching & Classroom",
         "store_candidate": False,
         "is_new": False,
@@ -572,7 +572,7 @@ SHOTS = [
         "caption_en": "Bundle Explorer Mode, instruments, learning path, and practice aids into a shareable QR/link — styled with glass segments and in-app dropdowns.",
         "marketing_tag": "Share Setup / Store",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
 
     # --- 7. Themes, Barrierefreiheit, Klang & Konto ---
@@ -598,8 +598,8 @@ SHOTS = [
         "appearance": "light",
         "title_de": "Farbsehschwäche-Themes (Grünschwäche aktiv)",
         "title_en": "Color Vision Themes (Green-Weak Active)",
-        "caption_de": "Vier geprüfte Farbsehschwäche-Themes (Protan, Deutan, Tritan, Achromatopsie) mit Live-Vorschau, Helligkeitskontrast und Mustern – plus 13 Sprachen.",
-        "caption_en": "Four tested color-vision themes (protan, deutan, tritan, achromatopsia) with live preview, luminance contrast, and dashed patterns — plus 13 languages.",
+        "caption_de": "Vier Themes für Farbsehschwächen mit Live-Vorschau, Helligkeitskontrast und unterschiedlichen Rahmen für richtige und falsche Antworten.",
+        "caption_en": "Four color vision themes with a live preview, luminance contrast and distinct borders for correct and incorrect answers.",
         "marketing_tag": "Accessibility / Store",
         "store_candidate": True,
         "is_new": False,
@@ -631,6 +631,91 @@ SHOTS = [
         "marketing_tag": "Local Account",
         "store_candidate": False,
         "is_new": False,
+    },
+    {
+        "id": "35",
+        "slug": "studio_overview_analog_dark",
+        "category": "exercises",
+        "theme": "analogstudio",
+        "appearance": "dark",
+        "title_de": "Produktion und Mixing im Band-Mix",
+        "title_en": "Production and Mixing in a Band Mix",
+        "caption_de": "Die Übungsauswahl im Analogstudio zeigt EQ, Lautstärke-Balance, Hall und Kompression im Band-Mix.",
+        "caption_en": "The Analog Studio exercise menu shows EQ, volume balance, reverb and compression in a band mix.",
+        "marketing_tag": "Studio",
+        "store_candidate": False,
+        "is_new": False,
+    },
+    {
+        "id": "36",
+        "slug": "shepard_layers_ambient_light",
+        "category": "knowledge",
+        "theme": "ambient",
+        "appearance": "light",
+        "title_de": "Die drei Schichten der Shepard-Tonleiter",
+        "title_en": "The Three Layers of the Shepard Scale",
+        "caption_de": "Die Balken zeigen, wie die drei Stimmen beim Aufstieg lauter und leiser werden. Jede Stimme lässt sich einzeln anhören.",
+        "caption_en": "The bars show how each of the three voices fades in or out as the scale climbs. Listen to each voice separately.",
+        "marketing_tag": "Listening Examples",
+        "store_candidate": False,
+        "is_new": False,
+    },
+    # --- 8. Studio im Band-Mix ---
+    {
+        "id": "37",
+        "slug": "studio_balance_analog_dark",
+        "category": "exercises",
+        "theme": "analogstudio",
+        "appearance": "dark",
+        "title_de": "Lautstärke-Balance mit zwei Reglern",
+        "title_en": "Volume Balance with Two Faders",
+        "caption_de": "Beide Spuren stimmen mit der Referenz überein. Das Mischpult zeigt, wie weit die Regler dafür bewegt wurden.",
+        "caption_en": "Both tracks match the reference. The mixing desk shows how far each fader moved.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "38",
+        "slug": "studio_eq_analog_light",
+        "category": "exercises",
+        "theme": "analogstudio",
+        "appearance": "light",
+        "title_de": "EQ im Band-Mix",
+        "title_en": "EQ in a Band Mix",
+        "caption_de": "Die EQ-Kurve zeigt nach der Lösung, welches Frequenzband angehoben oder abgesenkt wurde.",
+        "caption_en": "After a correct answer, the EQ curve shows which frequency band was boosted or cut.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "39",
+        "slug": "studio_reverb_ambient_dark",
+        "category": "exercises",
+        "theme": "ambient",
+        "appearance": "dark",
+        "title_de": "Halltiefe und Raum mit drei Instrumenten",
+        "title_en": "Reverb and Depth with Three Instruments",
+        "caption_de": "Die Bühne zeigt, welches Instrument vorn, in der Mitte und hinten zu hören ist.",
+        "caption_en": "The stage shows which instrument sounds close, which sits in the middle and which sounds far away.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "40",
+        "slug": "studio_compression_jazz_dark",
+        "category": "exercises",
+        "theme": "abenddaemmerung",
+        "appearance": "dark",
+        "title_de": "Kompression im A/B-Vergleich",
+        "title_en": "Comparing Compression in Mixes A and B",
+        "caption_de": "Die Auflösung zeigt den komprimierten Mix und die Kennlinie des Kompressors.",
+        "caption_en": "The answer reveals which mix was compressed and shows the compressor curve.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
+        "is_new": True,
     },
 ]
 
@@ -985,11 +1070,11 @@ def build_init_script(lang: str, native_mock: bool) -> str:
         mixes: [
           {{
             id: "mix_demo_week",
-            name: {json.dumps("Wochen-Mix: Gehör & Gitarre" if lang == "de" else "Weekly Mix: Ear & Guitar")},
-            items: [
-              {{ mode: "interval-chords", level: 1, count: 4 }},
-              {{ mode: "cadence", level: 2, count: 4 }},
-              {{ mode: "tab-ear", level: 3, count: 4 }}
+            title: {json.dumps("Wochen-Mix" if lang == "de" else "Weekly Mix")},
+            steps: [
+              {{ mode: "interval-chords", level: 1, limitValue: 4 }},
+              {{ mode: "cadence", level: 2, limitValue: 4 }},
+              {{ mode: "tab-ear", level: 3, limitValue: 4 }}
             ]
           }}
         ],
@@ -1102,7 +1187,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
       state.settings.explorerPinHash = wantExplorer && typeof hashExplorerPin === "function" ? hashExplorerPin("2580") : "";
       if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
 
-      // Sprache, Theme & Appearance sauber setzen (inkl. Lazy-Sprachpaket für alle 13 Sprachen)
+      // Sprache, Theme & Appearance sauber setzen (inkl. nachgeladenem Sprachpaket)
       const ensureI18nReady = (code) => new Promise(resolve => {{
         if (typeof ensureI18nLanguageLoaded !== "function") return resolve(true);
         let settled = false;
@@ -1317,21 +1402,17 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
 
       }} else if (shotId === "09") {{
         state.settings.mode = "notation-melody-dictation";
-        state.settings.notationDifficulty = 2;
+        state.settings.notationDifficulty = 3;
         switchView("exercise", {{ skipHistoryPush: true }});
         await raf2();
         const ex = state.currentExercise;
-        if (ex && Array.isArray(ex.targetBars) && typeof cloneMelodyDictBars === "function") {{
-          ex.draftBars = cloneMelodyDictBars(ex.targetBars);
-          const barIdx = ex.draftBars.length > 1 ? 1 : 0;
-          const bar = ex.draftBars[barIdx];
-          if (Array.isArray(bar) && bar.length > 0) {{
-            const lastNote = [...bar].reverse().find(ev => !ev.isRest && Number.isFinite(ev.step));
-            if (lastNote) lastNote.step += 1;
-          }}
-          if (typeof finishMelodyDictation === "function") {{
-            finishMelodyDictation(ex, false);
-          }}
+        ex.draftBars = cloneMelodyDictBars(ex.targetBars);
+        const note = ex.draftBars[1].find(ev => ev.kind === "note" && Number.isFinite(ev.staffStep));
+        if (!note) throw new Error("09: Keine Note in Takt 2");
+        note.staffStep += 1;
+        const result = finishMelodyDictation(ex, false);
+        if (result?.wrongBars?.length !== 1 || result.wrongBars[0] !== 1) {{
+          throw new Error("09: Erwarteter Hinweis für Takt 2 fehlt");
         }}
 
       }} else if (shotId === "10") {{
@@ -1613,10 +1694,13 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
       }} else if (shotId === "29") {{
         switchView("space", {{ skipHistoryPush: true }});
         await raf2();
-        if (typeof openHomeworkShareForMix === "function") {{
-          openHomeworkShareForMix("mix_demo_week");
-        }} else if (typeof openHomeworkShareModal === "function") {{
-          openHomeworkShareModal({{ kind: "exercise", mode: "tab-ear", level: 3 }});
+        openHomeworkShareForMix("mix_demo_week");
+        await raf2();
+        const qr = document.querySelector("#homeworkShareQrWrap svg");
+        if (!qr) throw new Error("29: QR-Code fehlt");
+        if (window.innerHeight < 600) {{
+          qr.scrollIntoView({{ block: "center", behavior: "instant" }});
+          customScrollApplied = true;
         }}
 
       }} else if (shotId === "30") {{
@@ -1655,6 +1739,62 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         if (typeof renderProfileAccountView === "function") renderProfileAccountView();
         if (typeof renderPracticeCalendar === "function") renderPracticeCalendar();
         if (typeof renderSpaceTrickyList === "function") renderSpaceTrickyList();
+
+      }} else if (shotId === "35") {{
+        state.profile.showCategoryDetails = window.innerHeight >= 1000;
+        openCategoryPage("production", {{ skipHistoryPush: true }});
+        await raf2();
+        const group = document.querySelector('[data-open-cat-section="prod-balance"]')?.closest(".cat-group");
+        if (!group) throw new Error("35: Band-Mix fehlt in der Übungsauswahl");
+        if (window.innerHeight < 600) {{
+          group.scrollIntoView({{ block: "center", behavior: "instant" }});
+          customScrollApplied = true;
+        }}
+
+      }} else if (shotId === "36") {{
+        await ensureKnowledgeReady();
+        openKnowledgeArticle("art-shepard");
+        await raf2();
+        const layers = document.querySelector(".shepard-levels")?.closest(".article-highlight-box");
+        if (layers?.querySelectorAll(".shepard-levels").length !== 3) {{
+          throw new Error("36: Shepard-Schichten fehlen");
+        }}
+        layers.scrollIntoView({{ block: "center", behavior: "instant" }});
+        customScrollApplied = true;
+
+      }} else if (["37", "38", "39", "40"].includes(shotId)) {{
+        const [mode, level] = {{
+          "37": ["prod-balance", 4],
+          "38": ["prod-eq-mix", 2],
+          "39": ["prod-reverb", 4],
+          "40": ["prod-comp", 1]
+        }}[shotId];
+        state.setProdLevel(mode, level);
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        if (ex.type !== mode || ex.level !== level) throw new Error(shotId + ": Falsche Studioaufgabe");
+        if (mode === "prod-balance") {{
+          for (const track of ex.targetTracks) {{
+            const slider = document.getElementById("studioBalSlider_" + track.id);
+            slider.value = track.targetFaderDb;
+            slider.dispatchEvent(new Event("input", {{ bubbles: true }}));
+          }}
+          handleProdBalanceFaderSubmit();
+        }} else if (mode === "prod-eq-mix") {{
+          handleProdEqMixDirectionPick(ex.direction);
+          handleProdEqMixBandPick(ex.bandKey);
+        }} else if (mode === "prod-reverb") {{
+          ex.multiAssignments = Object.fromEntries(ex.targetTracks.map(t => [t.id, t.reverbKey]));
+          handleProdReverbMultiSubmit();
+        }} else {{
+          handleProdCompAnswer(ex.targetItem.key);
+        }}
+        if (!ex.solved || document.getElementById("moduleTitleText").textContent !== getLocalizedExamModeName(mode)
+            || document.getElementById("inputPromptText").textContent !== getStudioBandPrompt(ex)
+            || document.getElementById("barsGrid").offsetHeight) {{
+          throw new Error(shotId + ": Studio-Auflösung oder Übungskopf fehlerhaft");
+        }}
       }}
 
       if (!customScrollApplied) {{
@@ -1749,7 +1889,7 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lauscher • Screenshot-Bibliothek 3.0 ({meta['version']['name']})</title>
+  <title>Lauscher • Screenshot-Bibliothek 3.2 ({meta['version']['name']})</title>
   <style>
     :root {{
       --bg: #FAF7F2;
@@ -2034,7 +2174,7 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
 <body>
   <header>
     <div>
-      <h1>Lauscher • Screenshot-Bibliothek 3.0</h1>
+      <h1>Lauscher • Screenshot-Bibliothek 3.2</h1>
       <div class="meta">Version {meta['version']['name']} (Build {meta['version']['build']}) • Commit <code>{meta['gitCommit']}</code> • Erstellt: {meta['generatedAt']}</div>
     </div>
     <div class="header-actions">
@@ -2487,7 +2627,7 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     generate_gallery_html(manifest, out_dir)
-    print(f"\n✓ Screenshot-Bibliothek 3.0 erstellt: {out_dir}")
+    print(f"\n✓ Screenshot-Bibliothek 3.2 erstellt: {out_dir}")
     print(f"  → {len(items)} PNGs, manifest.json & gallery.html")
     if qa_warnings:
         print(f"\n⚠ Prüfhinweise während der Aufnahme ({len(qa_warnings)}):")
@@ -2496,7 +2636,7 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Erzeugt die Lauscher Screenshot-Bibliothek 3.0 (DE & EN, App, iPad & Webapp).")
+    parser = argparse.ArgumentParser(description="Erzeugt die Lauscher Screenshot-Bibliothek 3.2 (DE & EN, App, iPad & Webapp).")
     parser.add_argument("--out", default="screenshots", help="Zielordner (Standard: screenshots)")
     parser.add_argument("--langs", default="de,en", help="Sprachen kommagetrennt (Standard: de,en)")
     parser.add_argument(
