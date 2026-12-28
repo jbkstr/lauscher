@@ -390,29 +390,6 @@ main:focus,
   }
 }
 
-.mute-btn {
-  background-color: var(--sage-soft);
-  color: var(--sage-strong);
-  border: 1px solid rgba(46, 111, 78, 0.2);
-  border-radius: var(--radius-pill);
-  padding: 0.22rem 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.mute-btn.muted {
-  color: var(--status-err-text);
-}
-
-.vol-percent {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--raccoon-mid);
-  width: 32px;
-  text-align: end;
-}
-
 /* ==========================================
    BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
    ========================================== */
