@@ -20,7 +20,8 @@ registerArticle({
     "ur": "نیش وِل نمبر سسٹم",
     "ar": "نظام أرقام ناشفيل (Nashville Number System)",
     sv: "Nashvillesystemet",
-    el: "Το σύστημα αριθμών του Νάσβιλ"
+    el: "Το σύστημα αριθμών του Νάσβιλ",
+    fi: "Nashvillen numerojärjestelmä"
   }),
   subtitle: text({
     "de": "Wie Ziffern statt Akkordnamen ganze Bands sekundenschnell transponieren lassen",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "کس طرح کورڈ کے ناموں کے بجائے ہندسے پورے بینڈ کو لمحوں میں اسکیل بدلنے دیتے ہیں",
     "ar": "كيف تتيح أرقام درجات السلم لفرقة استوديو كاملة تغيير السلم في ثوانٍ",
     sv: "Så transponerar ett helt studioband på några sekunder med siffror för skalstegen",
-    el: "Πώς οι αριθμοί των βαθμίδων επιτρέπουν σε μια ολόκληρη μπάντα στούντιο να αλλάξει τονικότητα σε δευτερόλεπτα"
+    el: "Πώς οι αριθμοί των βαθμίδων επιτρέπουν σε μια ολόκληρη μπάντα στούντιο να αλλάξει τονικότητα σε δευτερόλεπτα",
+    fi: "Miten asteiden numerot auttavat koko studiobändiä transponoimaan sekunneissa"
   }),
   tag: text({
     "de": "Praxis & Studio",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "اسٹوڈیو اور مشق",
     "ar": "الاستوديو والتطبيق",
     sv: "Praktik & studio",
-    el: "Πράξη και στούντιο"
+    el: "Πράξη και στούντιο",
+    fi: "Studio ja käytäntö"
   }),
   render: articleBody(html({
     de: `
@@ -2045,6 +2048,156 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Άνοιξε το διάγραμμα του Νάσβιλ</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Άνοιξε τον μεταφραστή καποτάστο</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Studiokäytäntö ja harmonia</span>
+        <h2>Nashvillen numerojärjestelmä (NNS)</h2>
+        <p class="article-lead">
+          Kuvittele äänityssessio: viisi muusikkoa kuulee kappaleen ensimmäistä kertaa ja kirjoittaa kolmessa minuutissa yhden sivun numeroita kuten <strong>1 – 5 – 6- – 4</strong>. Ja kun laulaja sanoo <em>”Lasketaan kokosävelaskel!”</em>, kenenkään ei tarvitse muuttaa yhtäkään numeroa. Se on <strong>Nashvillen numerojärjestelmän</strong> taika.
+        </p>
+
+        <h3>1. Miten se alkoi?</h3>
+        <p>
+          Järjestelmä syntyi <strong>Nashvillessa 1950-luvun lopulla</strong> kuuluisan <em>Music Row</em>’n varrella:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. ja The Jordanaires (1950-luvun loppu):</strong> Elvis Presleyn ja lukemattomien country-tähtien taustalaulajina yhtye sovitti lauluharmoniansa joka päivä eri laulajille ja viime hetken sävellajinvaihdoksiin. Neal Matthews alkoi kirjoittaa sointujen asteet pelkkinä asteikon numeroina kiinteiden kirjainten sijaan.
+          </li>
+          <li>
+            <strong>Charlie McCoy ja studion rytmiryhmä (1960-luku):</strong> Huuliharppuvirtuoosi ja monisoittaja <strong>Charlie McCoy</strong> tarttui ideaan ja kehitti siitä kokonaisen merkintätavan rytmiryhmälle (kitara, basso, piano, pedal steel, rummut). Tiukoissa kolmen tunnin sessioissa Nashvillen legendaariset studiomuusikot (<em>Nashville A-Team</em>) äänittivät usein kolme tai neljä kappaletta ilman yhtään painettua nuottia.
+          </li>
+          <li>
+            <strong>Studion pikakirjoituksesta maailmanlaajuiseksi käytännöksi:</strong> Koska yksi lappu toimii heti kaikissa 12 sävellajissa, järjestelmä levisi countrysta popiin, rockiin, gospeliin, seurakuntamusiikkiin ja kiertueorkestereihin ympäri maailmaa.
+          </li>
+        </ul>
+
+        <h3>2. Miten se toimii?</h3>
+        <p>
+          Kiinteiden sointukirjainten (kuten <em>G, C, D, Em</em>) sijaan numeroit <strong>duuriasteikon 7 astetta</strong> numeroilla <strong>1–7</strong>. Sävellaji kirjoitetaan vain kerran sivun yläreunaan (esim. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 – kolme duurisointua (toonika, subdominantti, dominantti)</strong>
+              <span>Kirjoitetaan pelkkinä numeroina: C-duurissa ne ovat <strong>C (1)</strong>, <strong>F (4)</strong> ja <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- – kolme mollisointua</strong>
+              <span>Miinusmerkki (<strong>-</strong>) tai <strong>m</strong> tarkoittaa mollia: C-duurissa <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> ja <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° – vähennetty aste (tai 5/7)</strong>
+              <span>7. aste on luonnostaan vähennetty (C-duurissa: <strong>H°</strong>). Popissa ja countryssa studiot käyttävät sen sijaan usein 1. käännöstä kauttaviivasointuna <strong>5/7</strong> (G/H).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Numerot ja roomalaiset numerot (I – V – vi – IV)</h4>
+          <p>
+            Harmoninen merkitys on sama: <strong>I – V – vi – IV</strong> ja <strong>1 – 5 – 6- – 4</strong> kuvaavat täsmälleen samoja sointuja. Arabialaiset numerot voittavat studion kiireessä – ne on nopeampi kirjoittaa käsin, ja ne erottuvat hämärässäkin nuottitelineeltä (kukaan ei sekoita merkkejä <code>4</code> ja <code>6-</code>, mutta käsin kirjoitetut <code>iv</code> ja <code>vi</code> näyttävät vaarallisen samanlaisilta).
+          </p>
+        </div>
+
+        <h3>3. Tärkeimmät merkit (studion pikakirjoitus)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Miinus (tai m) = mollisointu</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Kauttaviiva = sointu toisen bassosävelen päällä</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Alleviivaus = 2 sointua samassa tahdissa</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Vinoneliö = soita kerran ja anna soida</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Ympyrä = vähennetty kolmisointu</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = ennakoitu isku (synkooppi)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Yksi numero = yksi kokonainen tahti:</strong> Merkintä <code>1 4 5 1</code> antaa jokaiselle soinnulle kokonaisen tahdin (yleensä 4 iskua).
+          </li>
+          <li>
+            <strong>Alleviivaus = jaettu tahti:</strong> Kaksi yhdessä alleviivattua numeroa (<u>4 &nbsp; 5</u>) jakaa yhden tahdin (2 iskua kummallekin).
+          </li>
+          <li>
+            <strong>Mollikappaleet NNS:ssä:</strong> Monet Nashvillen muusikot kirjoittavat mollikappaleetkin suhteessa <em>rinnakkaisduuriin</em>. A-mollissa oleva kappale kirjoitetaan usein merkinnällä ”Key: C” muodossa <strong>6- – 4 – 1 – 5</strong>, jotta tutut kuviot säilyvät.
+          </li>
+        </ul>
+
+        <h3>4. Studion yleiset värit ja kauttaviivasoinnut</h3>
+        <p>
+          Seitsemän diatonisen soinnun lisäksi nämä kuusi vakiosointua näkyvät joka päivä countryn, popin ja gospelin lapuissa (tässä <strong>C-duurissa</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) – 1. käännös, basso kulkee</strong>
+              <span>Yhdistää kulun <strong>1 → 1/3 → 4</strong> (C → C/E → F) sulavasti melodisella nousevalla bassolla (C → E → F).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) – gospelin ja popin pidätys (9sus4)</strong>
+              <span>Lämmin, leijuva jännite juuri ennen kotiinpaluuta – klassisten pop- ja soulballadien tunnusmerkki.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/H) – johtosävel bassossa kohti 1:tä</strong>
+              <span>Korvaa bändeissä usein vähennetyn 7°:n ja kuljettaa klassisia laskevia bassoja kuten <strong>1 → 5/7 → 6-</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B) – rockin ja etelän countryn lainasointu</strong>
+              <span>Lainattu miksolyydisestä (<strong>1 – ♭7 – 4 – 1</strong>), antaa heti asennetta ja nostetta.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) – mollisubdominantti</strong>
+              <span>Kulku <strong>4 → 4- → 1</strong> (F → Fm → C) tuo haikeaa, elokuvallista lämpöä.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D-duuri Dm:n sijaan) – välidominantti → 5</strong>
+              <span>Ilman miinusmerkkiä kirjoitettu duurimuotoinen <strong>2</strong> pyrkii voimakkaasti <strong>5</strong>-soinnulle (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Kokeile itse vuorovaikutteisessa kaaviossa</h4>
+          <p>
+            <strong>Nashvillen numerojärjestelmän työkalussa</strong> voit napauttaa mitä tahansa 12 sävellajista ja soittaa jokaisen asteen – ja erillisellä <strong>capomuuntimella</strong> muunnat soivan sävellajin, capon nauhan ja sointuotteet suoraan toisikseen:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Avaa Nashville-kaavio</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Avaa capomuunnin</button>
         </div>
       </div>
     `

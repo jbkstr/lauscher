@@ -1310,5 +1310,94 @@ registerRenderers("modes", {
       </ul>
     </article>
   `;
+},
+  fi: function renderModesReferenceHTML_FI(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_FI
+    : MODES_ENCYCLOPEDIA_FI.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Perusperiaate</span>
+        <span class="k-ratio-chip">Samat sävelet vai sama perussävel</span>
+      </div>
+      <h4>Mitä moodit oikeastaan ovat?</h4>
+      <p>
+        <strong>Moodi</strong> syntyy, kun käytät täsmälleen samaa sävelvalikoimaa mutta nostat eri sävelen <strong>kotikeskukseksi (toonikaksi)</strong>. Pysy pianon valkoisilla koskettimilla (C-duurin sävelet), niin jokaisesta aloitussävelestä syntyy oma koko- ja puolisävelaskelten kuvionsa: <code>D</code>:stä <em>doorinen</em>, <code>E</code>:stä <em>fryyginen</em>, <code>F</code>:stä <em>lyydinen</em>, <code>G</code>:stä <em>miksolyydinen</em>, <code>A</code>:sta <em>aiolinen</em> ja <code>H</code>:sta <em>lokrinen</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Samat koskettimet</h5>
+          <p>Kätevä koskettimiston hahmottamiseen: ”D-doorisessa on täsmälleen samat koskettimet kuin C-duurissa.” Korvalle aluksi hankala, koska C yrittää yhä kuulostaa kodilta.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Sama perussävel!</h5>
+          <p><strong>Avain sävelkorvan harjoittamiseen:</strong> Soita kaikki 7 moodia <code>C</code>:stä alkaen! Nyt yksi tunnussävel paljastaa tunnelman heti (esim. <code>C → Fis</code> = lyydinen, <code>C → B</code> = miksolyydinen).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Moodien kirkkausjärjestys</span>
+        <span class="k-ratio-chip">Kirkas → tumma</span>
+      </div>
+      <h4>Kirkkauden mukaan järjestettynä (kvinttiympyrää pitkin)</h4>
+      <p>
+        Järjestä 7 kirkkosävellajia kirkkaimmasta tummimpaan asteiden 1–7 sijaan, niin jokaisella askeleella <strong>vain yksi sävel laskee puolisävelaskelen</strong> – aivan kuten kvinttiympyrällä:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lyydinen (♯4)</span>
+        <span class="mode-spec-chip">2. Jooninen</span>
+        <span class="mode-spec-chip">3. Miksolyydinen (♭7)</span>
+        <span class="mode-spec-chip">4. Doorinen (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. Aiolinen (+♭6)</span>
+        <span class="mode-spec-chip">6. Fryyginen (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrinen (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Suodata moodeja">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">Kaikki (${MODES_ENCYCLOPEDIA_FI.length})</button>
+      <button class="k-filter-pill ${familyFilter === "duuri" ? "active" : ""}" aria-pressed="${familyFilter === "duuri"}" data-mfilter="major">Duuriperhe (3)</button>
+      <button class="k-filter-pill ${familyFilter === "molli" ? "active" : ""}" aria-pressed="${familyFilter === "molli"}" data-mfilter="minor">Molliperhe (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">Mollin muunnelmat (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "duuri" ? "tag-peach" : m.family === "molli" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (esimerkki, perussävel ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Tunnussävel:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Askelkaava:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Asteikko (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Sointuluuppi: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Säveltäminen ja modaalinen harmonia</span>
+        <span class="k-ratio-chip">Moodin keskuksen säilyttäminen</span>
+      </div>
+      <h4>Miten kirjoitat modaalisesti luiskahtamatta takaisin duuriin</h4>
+      <ul class="k-physics-list">
+        <li><strong>Väistä C-duurin tritonusta:</strong> C-duurin sävelissä <code>F</code> ja <code>H</code> muodostavat G7:n tritonuksen, joka vetää korvan suoraan takaisin C:hen. Kirjoitatko D-doorisessa tai G-miksolyydisessä? Älä viivy kulussa G7 → C, niin valitsemasi moodi pysyy keskipisteenä.</li>
+        <li><strong>Nojaa kahden soinnun modaalisiin luuppeihin:</strong> Pitkien neljän soinnun ketjujen sijaan modaaliset groovet keinuvat toonikasoinnun ja sen naapurin välillä, joka tuo <strong>tunnussävelen</strong> esiin (esim. C-doorisessa <code>Cm – F</code> korostaa kirkasta <code>A</code>:ta).</li>
+        <li><strong>Ankkuroi bordunalla:</strong> Basson pitkä perussävel ja kvintti naulaavat moodin kodin heti paikalleen – ja jokainen melodinen väri erottuu sen yläpuolella selvästi.</li>
+      </ul>
+    </article>
+  `;
 }
 });

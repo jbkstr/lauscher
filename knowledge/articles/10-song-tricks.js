@@ -20,7 +20,8 @@ registerArticle({
     "ur": "انٹرولز پہچاننے کے لیے مشہور دھنوں کے اشارے",
     "ar": "أفضل الأغاني الدليلية لتمييز المسافات",
     sv: "De bästa låtarna att känna igen intervall med",
-    el: "Τα καλύτερα τραγούδια για να αναγνωρίζεις διαστήματα"
+    el: "Τα καλύτερα τραγούδια για να αναγνωρίζεις διαστήματα",
+    fi: "Parhaat laulut intervallien tunnistamiseen"
   }),
   subtitle: text({
     "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "Jaws کے سسپنس سے لے کر Star Wars اور The Simpsons تک",
     "ar": "من لحن Jaws إلى Star Wars و The Simpsons",
     sv: "Från hajmotivet till Star Wars och Simpsons",
-    el: "Από το μοτίβο του «Jaws» ως το Star Wars και τους Simpsons"
+    el: "Από το μοτίβο του «Jaws» ως το Star Wars και τους Simpsons",
+    fi: "Tappajahain motiivista Tähtien sotaan ja Simpsoneihin"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "عملی رہنمائی",
     "ar": "دليل التمرين",
     sv: "Praktisk guide",
-    el: "Πρακτικός οδηγός"
+    el: "Πρακτικός οδηγός",
+    fi: "Käytännön opas"
   }),
   render: variants({
     de: () => `
@@ -1178,6 +1181,81 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ Άκου</button>
+          </div>
+        </div>
+      </div>
+    `,
+    fi: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Muistiankkurit</span>
+        <h2>Tunnista intervallit heti kuuluisista aluista</h2>
+        <p class="article-lead">
+          Nopein muistikikka minkä tahansa hypyn tunnistamiseen on ankkuroida se unohtumattoman melodian kahteen ensimmäiseen säveleen. Tässä on nousevien intervallien lunttilappu:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Pieni sekunti (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Tappajahai / Vaaleanpunainen pantteri</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Suuri sekunti (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Paljon onnea vaan / Jaakko kulta</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Pieni terssi (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Suuri terssi (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Puhdas kvartti (P4)</strong>
+              <span>Harry Potter / Wagnerin häämarssi</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritonus (TT)</strong>
+              <span>Simpsonit (”The Simp-sons”) / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Puhdas kvintti (P5)</strong>
+              <span>Tähtien sota / Tuiki, tuiki, tähtönen</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Suuri seksti (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Kuuntele</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Puhdas oktaavi (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Kuuntele</button>
           </div>
         </div>
       </div>

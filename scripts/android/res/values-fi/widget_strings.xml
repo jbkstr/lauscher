@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lauscher_widget_continue_label">Jatka harjoittelua</string>
+    <string name="lauscher_widget_continue_desc">Suoraan viimeisimpään harjoitukseesi tai seuraavaan vaiheeseen.</string>
+    <string name="lauscher_widget_continue_kicker_default">Jatka tästä</string>
+    <string name="lauscher_widget_continue_title_default">Lauscher</string>
+    <string name="lauscher_widget_continue_cta_default">Jatka harjoittelua</string>
+
+    <string name="lauscher_widget_daily_round_label">Päivän kierros</string>
+    <string name="lauscher_widget_daily_round_desc">Aloita ohjattu kierros: lämmittelyä, hienosäätöä ja jotain uutta.</string>
+    <string name="lauscher_widget_daily_round_sub_default">Lämmittely, hienosäätö ja uutta</string>
+
+    <string name="lauscher_widget_path_label">Oppimispolku</string>
+    <string name="lauscher_widget_path_desc">Näe edistymisesi ja avaa käynnissä oleva oppimispolkusi.</string>
+    <string name="lauscher_widget_path_title_default">Valitse oppimispolku</string>
+    <string name="lauscher_widget_path_sub_default">Ohjattuja reittejä tavoitteeseen, vaihe vaiheelta.</string>
+
+    <string name="lauscher_widget_home_label">Etusivu</string>
+    <string name="lauscher_widget_home_desc">Jatka harjoittelua, näe oppimispolkusi, tee päivän kierros tai harjoittele sitä, mikä on juuri nyt hankalaa.</string>
+    <string name="lauscher_widget_tricky_context_default">Juuri nyt hankalat</string>
+    <string name="lauscher_widget_tricky_action_default">Vertaa</string>
+
+    <string name="lauscher_widget_overview_label">Harjoituskatsaus</string>
+    <string name="lauscher_widget_overview_desc">Viikkotavoitteesi ja viimeisimmät harjoituspäiväsi yhdellä silmäyksellä.</string>
+    <string name="lauscher_widget_overview_title_default">Harjoittelusi katsaus</string>
+    <string name="lauscher_widget_overview_sub_default">Avaa katsauksesi Lauscherissa napauttamalla.</string>
+
+    <!-- Einstellungen eines Widgets, Wortlaut wie in den Einstellungen der App -->
+    <string name="lauscher_widget_look_heading">Ulkoasu</string>
+    <string name="lauscher_widget_look_hint">Vaalea, tumma tai laitteesi mukaan.</string>
+    <string name="lauscher_widget_look_system">Järjestelmä</string>
+    <string name="lauscher_widget_look_light">Vaalea</string>
+    <string name="lauscher_widget_look_dark">Tumma</string>
+    <string name="lauscher_widget_look_opacity">Peittävyys</string>
+    <string name="lauscher_widget_look_save">Tallenna</string>
+    <string name="lauscher_widget_look_cancel">Peruuta</string>
+</resources>

@@ -20,7 +20,8 @@ registerArticle({
     "ur": "مجھے گانوں میں انٹرول کیوں پہچان میں نہیں آتے؟",
     "ar": "لماذا لا أتعرّف على المسافات في الأغاني؟",
     "sv": "Varför känner jag inte igen intervall i låtar?",
-    "el": "Γιατί δεν αναγνωρίζω τα διαστήματα στα τραγούδια;"
+    "el": "Γιατί δεν αναγνωρίζω τα διαστήματα στα τραγούδια;",
+    fi: "Miksi en tunnista intervalleja lauluista?"
   }),
   subtitle: text({
     "de": "Finde eine große Terz in einer Melodie und sing den fehlenden Ton.",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "دھن میں میجر تھرڈ تلاش کیجیے اور چھوٹا ہوا سُر گائیے۔",
     "ar": "اعثر على ثالثة كبيرة في لحن وغنِّ النغمة الناقصة.",
     "sv": "Hitta en stor ters i en melodi och sjung tonen som saknas.",
-    "el": "Βρες μια μεγάλη τρίτη σε μια μελωδία και τραγούδησε τη νότα που λείπει."
+    "el": "Βρες μια μεγάλη τρίτη σε μια μελωδία και τραγούδησε τη νότα που λείπει.",
+    fi: "Etsi suuri terssi melodiasta ja laula puuttuva sävel."
   }),
   tag: text({
     "de": "Intervalle im Song",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "گانوں میں انٹرول",
     "ar": "المسافات في الأغاني",
     "sv": "Intervall i låtar",
-    "el": "Διαστήματα στα τραγούδια"
+    "el": "Διαστήματα στα τραγούδια",
+    fi: "Intervallit lauluissa"
   }),
   render: articleBody(html({
     de: `
@@ -955,6 +958,66 @@ registerArticle({
 
         <h3>Στο επόμενο τραγούδι</h3>
         <p>Βρες μια νότα που κρατάει στο ρεφρέν. Γύρνα λίγα δευτερόλεπτα πίσω. Τραγούδησε μόνο την προηγούμενη νότα και μετά τη νότα που κρατάει. Επανάλαβε τις δύο νότες στη συλλαβή «λα», χωρίς τα λόγια. Μόλις έφτιαξες τη δική σου άσκηση διαστημάτων.</p>
+      </div>
+    `,
+    fi: `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">Kuuntelukoe</span>
+        <h2>Missä hyppy on?</h2>
+        <p class="article-lead">Kaksi säveltä, hetki miettimistä, ja tiedät vastauksen. Kappaleessa melodia on jo kolme säveltä edellä, kun vielä mietit. Kokeile muutamaa tapaa löytää kohta uudelleen.</p>
+
+        <div class="article-highlight-box">
+          <h3>Ensin yksin, sitten fraasissa</h3>
+          <p>Kuuntele huilun kaksi säveltä ja hyräile ne perässä. C:stä ylös E:hen on neljä puolisävelaskelta, <strong>suuri terssi</strong>. Soita nyt melodia pianon kanssa. Nosta sormi, kun kuulet huilun tekevän saman hypyn.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C ja E yksin</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Huilu ja piano</button>
+          </div>
+        </div>
+
+        <h3>Mikä siitä tekee vaikeampaa?</h3>
+        <p>Harjoituksessa tiedät jo, mitä kahta säveltä vertaat. Kappaleessa sinun täytyy ensin <strong>seurata yhtä ääntä</strong> ja <strong>poimia siitä kaksi peräkkäistä säveltä</strong>. Jos siirryt pianon matalasta sävelestä huiluun, kuulet aivan toisen intervallin.</p>
+        <p>Myös rytmi vaikuttaa. Ensimmäisessä esimerkissä ehdit hyräillä C:n. Melodiassa E tulee vain neljännessekunnin C:n jälkeen. Pitkä E erottuu paljon selvemmin. Siitä saat lähtökohdan.</p>
+
+        <div class="article-highlight-box">
+          <h3>Palaa pitkästä sävelestä yksi taaksepäin</h3>
+          <p>Kuuntele huilu ilman pianoa. Laula mukana keskellä olevaa pitkää E:tä. Kuuntele uudelleen ja lisää sitä juuri edeltävä lyhyt sävel.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ Huilu yksin</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>Huilu soittaa E – D – <strong>C – E</strong> – F – D – C. Kolmas ja neljäs sävel muodostavat etsimäsi suuren terssin.</p>
+        </div>
+
+        <h3>Kuuletko jo seuraavan sävelen?</h3>
+        <p>Tällä kertaa huilu pysähtyy C:hen. Kuvittele seuraava sävel ja laula se sitten tavulla ”la”. Soita koko fraasi ja laula mukana pianon päällä.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ C:hen asti</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ Tarkista pianon kanssa</button>
+        </div>
+
+        <h3>Miten tuttu kappale voi auttaa?</h3>
+        <p>Tutun kappaleen alku voi auttaa nimeämään terssin. Ehkä tunnistat hypyn kuitenkin vain silloin, kun myös rytmi ja seuraavat sävelet sopivat kappaleeseen. Kokeile laulaa vain kaksi ensimmäistä säveltä. Pysähdy toisen jälkeen. Laula pari ensin nopeasti, sitten hitaasti ja lopuksi toisesta aloitussävelestä.</p>
+
+        <div class="article-highlight-box">
+          <h3>Kuuntelukoe uudesta aloitussävelestä</h3>
+          <p>Molemmat melodiat alkavat sävelillä G ja F. Kuuntele hyppyä <strong>toisesta sävelestä kolmanteen</strong>. Kummassa melodiassa huilu nousee F:stä suuren terssin?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ Melodia A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ Melodia B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>Kuuntelukokeen ratkaisu</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>Melodia B.</strong> F:stä A:han on neljä puolisävelaskelta, aivan kuten C:stä E:hen. Melodiassa A huilu kulkee F:stä As:ään eli vain kolme puolisävelaskelta ylös. Se on pieni terssi. Laula F molemmissa esimerkeissä ja huomaa, kuinka paljon sinun täytyy sen jälkeen nousta.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Kokeile seuraavassa kappaleessa</h3>
+        <p>Etsi kertosäkeestä pitkä sävel. Palaa muutama sekunti taaksepäin. Laula vain sitä edeltävä sävel ja sitten itse pitkä sävel. Toista molemmat tavulla ”la” ilman sanoja. Teit juuri kappaleesta oman intervalliharjoituksen.</p>
       </div>
     `
   }))

@@ -20,7 +20,8 @@ registerArticle({
     "ur": "جاز پروگریشنز سننا",
     "ar": "سماع تتابعات الجاز",
     sv: "Hör ackordföljder i jazz",
-    el: "Άκου διαδοχές της τζαζ"
+    el: "Άκου διαδοχές της τζαζ",
+    fi: "Jazzin sointukulkujen kuuleminen"
   }),
   subtitle: text({
     "de": "Vom ii–V–I zum Turnaround und zur Tritonussubstitution",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "ii–V–I سے ٹرن اراؤنڈز اور ٹرائی ٹون متبادل تک",
     "ar": "من ii–V–I إلى التتابعات الختامية (turnarounds) واستبدال الترايتون",
     sv: "Från ii–V–I till turnarounds och tritonussubstitution",
-    el: "Από το ii–V–I ως τα turnaround και την αντικατάσταση τριτόνου"
+    el: "Από το ii–V–I ως τα turnaround και την αντικατάσταση τριτόνου",
+    fi: "Kulusta ii–V–I turnaroundeihin ja tritonuskorvaukseen"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "جاز ہارمنی",
     "ar": "هارمونية الجاز",
     sv: "Jazzharmonik",
-    el: "Αρμονία της τζαζ"
+    el: "Αρμονία της τζαζ",
+    fi: "Jazzharmonia"
   }),
   render: articleBody(html({
     de: `
@@ -386,6 +389,28 @@ registerArticle({
         <p>Βάλε στη θέση της G7 τη D♭7 (♭II7). Οι θεμέλιοι σολ και ρε♭ απέχουν ένα τρίτονο. Και οι δύο νότες-οδηγοί της G7, η σι και η φα, ακούγονται ακόμη. Στη D♭7 γράφουμε τη σι ως ντο♭. Η τρίτη και η εβδόμη αλλάζουν ρόλους. Το μπάσο κατεβαίνει με δύο ημιτόνια, από τη ρε μέσα από τη ρε♭ στη ντο.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    fi: `
+      <div class="article-body">
+        <h2>Kaksi reittiä C-duuriin</h2>
+        <p class="article-lead">Seuraa bassoa. Alkaako se D:stä vai F:stä? Molemmat kulut johtavat G7:n kautta takaisin toonikalle Cmaj7. Nämä esimerkit alkavat heti. Harjoituksessa kuulet ensin toonikan, jotta löydät sävellajin.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>Dm7 rakentuu toiselle asteelle. Kulkua ii7–V7–Imaj7 kutsutaan lyhyesti nimellä ii–V–I. Dm7:n F pysyy paikallaan G7:ssä ja laskee sitten puolisävelaskelen E:hen. Toisessa esimerkissä basso alkaa neljänneltä asteelta.</p>
+        </div>
+        <h3>Mollissa</h3>
+        <p>D:n päällä kuulet nyt sävelet F, As ja C. Vähennetty kvintti As tekee Dm7:stä puolivähennetyn soinnun (iiø7). Vertaa sitä sointuun Fm7 (iv7). G7 purkautuu tässä tavalliseen c-mollikolmisointuun.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>Turnaround vie takaisin alkuun</h3>
+        <p>Soita kulku kahdesti peräkkäin. Avoin loppu G7:llä vetää takaisin Cmaj7:ään. Toisessa esimerkissä Am7:n terssi nousee C:stä Cis:iin. Näin vi7:stä tulee välidominantti A7 (VI7), joka johtaa Dm7:ään.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Tritonuskorvaus</h3>
+        <p>Korvaa G7 soinnulla Des7 (♭II7). Pohjasävelet G ja Des ovat tritonuksen päässä toisistaan. G7:n molemmat johtavat sävelet, H ja F, soivat yhä. Des7:ssä H kirjoitetaan nimellä Ces. Terssi ja septimi vaihtavat rooleja. Basso laskee kaksi puolisävelaskelta: D, Des, C.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`
   }))
 });

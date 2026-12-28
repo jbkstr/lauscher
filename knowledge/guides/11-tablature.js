@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
-    el: "Οδηγός • Ταμπλατούρα"
+    el: "Οδηγός • Ταμπλατούρα",
+    fi: "Näin se toimii: Tabulatuuri"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "ur": "«ٹیب پڑھنا» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «قراءة التابلاتشر»",
     sv: "Så fungerar ”Läsa tabbar”",
-    el: "Πώς λειτουργεί η «Ανάγνωση ταμπλατούρας»"
+    el: "Πώς λειτουργεί η «Ανάγνωση ταμπλατούρας»",
+    fi: "Näin ”Tabulatuurin luku” toimii"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     "ur": "ٹیب دکھاتا ہے کہ انگلیاں کہاں رکھنی ہیں۔ یہاں آپ تار اور سُر کا نام بتانا سیکھتے ہیں۔",
     "ar": "يريك التابلاتشر أين تضع أصابعك. هنا تتعلّم تسمية الوتر والنغمة.",
     sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen.",
-    el: "Η ταμπλατούρα δείχνει πού πιάνεις. Εδώ μαθαίνεις να λες τη χορδή και τη νότα."
+    el: "Η ταμπλατούρα δείχνει πού πιάνεις. Εδώ μαθαίνεις να λες τη χορδή και τη νότα.",
+    fi: "Tabulatuuri näyttää, mistä kohdasta soitat. Täällä opit nimeämään kielen ja sävelen."
   }),
   sections: html({
     de: `
@@ -413,6 +416,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Εξάσκηση χωρίς ήχο</h4>
         <p>Με το <strong>Ήχος νοτών: Ναι/Όχι</strong> πάνω από τις απαντήσεις κλείνεις τη νότα μετά από κάθε απάντηση. Το <strong>Μόνο ακρόαση</strong> παίζει τους αριθμούς τον έναν μετά τον άλλο και σου λέει τη λύση.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Näin kierros etenee</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Katso ensimmäistä lukua:</strong> Kysymys koskee aina ensimmäistä, lihavoitua lukua. Sen perässä olevat vaaleat luvut tulevat vuoroon seuraavaksi.</li>
+        <li><strong>2. Vastaa:</strong> Tasolla 1 napautat kieltä, tasosta 2 alkaen säveltä koskettimilla. Oktaavilla ei ole väliä.</li>
+        <li><strong>3. Kuuntele:</strong> Oikean vastauksen jälkeen sävel soi ja rivi siirtyy eteenpäin. <strong>Kuuntele sävel</strong> soittaa sen jo etukäteen.</li>
+        <li><strong>4. Virheet:</strong> Näyttämöllä näet, miten lasket vastaukseen. Sama paikka tulee myöhemmin uudelleen.</li>
+      </ul>
+
+      <h3>Neljä tasoa</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>Taso 1, viivat ja kielet:</strong> Korkea e-kieli on ylimpänä, matala E-kieli alimpana. 1. kieli on korkein.</li>
+        <li data-tab-instrument="bass"><strong>Taso 1, viivat ja kielet:</strong> Korkea G-kieli on ylimpänä, matala E-kieli alimpana. 1. kieli on korkein.</li>
+        <li><strong>Taso 2, sävelet 3. nauhaan asti:</strong> Laske vapaasta kielestä ylöspäin, jokainen nauha on puolisävelaskel.</li>
+        <li><strong>Taso 3, ensimmäinen asema, mukana ♯ ja ♭:</strong> Nyt mukana ovat kaikki sävelet 4. nauhaan asti.</li>
+        <li data-tab-instrument="guitar"><strong>Taso 4, nauhat 5–12:</strong> 5. nauha kuulostaa samalta kuin seuraava korkeampi vapaa kieli, G-kielellä se on 4. nauha. 12. nauhalla kielen oma nimi tulee taas vastaan.</li>
+        <li data-tab-instrument="bass"><strong>Taso 4, nauhat 5–12:</strong> 5. nauha kuulostaa samalta kuin seuraava korkeampi vapaa kieli. 12. nauhalla kielen oma nimi tulee taas vastaan.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Harjoittelu ilman ääntä</h4>
+        <p>Vastausten yläpuolella olevasta kohdasta <strong>Nuotin ääni: päällä/pois</strong> voit mykistää sävelen, joka soi vastauksen jälkeen. <strong>Vain kuuntelu</strong> soittaa luvut peräkkäin ja kertoo ratkaisun.</p>
       </div>
     `
   })

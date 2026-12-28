@@ -20,7 +20,8 @@ registerArticle({
     "ur": "4 کورڈز کا حیرت انگیز راز",
     "ar": "ظاهرة التآلفات الأربعة",
     sv: "Fenomenet med de fyra ackorden",
-    el: "Το φαινόμενο των 4 συγχορδιών"
+    el: "Το φαινόμενο των 4 συγχορδιών",
+    fi: "Neljän soinnun ilmiö"
   }),
   subtitle: text({
     "de": "Warum hunderte Welthits mit denselben vier Stufen auskommen",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "سینکڑوں عالمی ہٹ گانے انہی چار کورڈز پر کیوں چلتے ہیں",
     "ar": "لماذا تعتمد مئات الأغاني الشهيرة على التآلفات الأربعة نفسها بالضبط",
     sv: "Varför hundratals hits bygger på exakt samma fyra ackord",
-    el: "Γιατί εκατοντάδες επιτυχίες πατούν στις ίδιες ακριβώς τέσσερις συγχορδίες"
+    el: "Γιατί εκατοντάδες επιτυχίες πατούν στις ίδιες ακριβώς τέσσερις συγχορδίες",
+    fi: "Miksi sadat hitit rakentuvat täsmälleen samoista neljästä soinnusta"
   }),
   tag: text({
     "de": "Kadenzen & Pop",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "کیڈنسز اور پاپ",
     "ar": "القفلات والبوب",
     sv: "Kadenser & pop",
-    el: "Πτώσεις και ποπ"
+    el: "Πτώσεις και ποπ",
+    fi: "Kadenssit ja pop"
   }),
   render: articleBody(html({
     de: `
@@ -629,6 +632,45 @@ registerArticle({
             Πολλοί παραγωγοί κρατούν τις ίδιες τέσσερις συγχορδίες, αλλά ξεκινούν τη λούπα από την τρίτη (τη σχετική ελάσσονα: <strong>vi – IV – I – V</strong>). Αμέσως η λούπα γίνεται πιο σκοτεινή, πιο βαριά και πιο δραματική (όπως το <em>Numb</em> των Linkin Park ή το <em>Save Tonight</em> του Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Σύγκρινε τη λούπα με αρχή σε ελάσσονα (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Harmonia popmusiikissa</span>
+        <h2>Miksi 4 sointua kuljettaa 1 000 maailmanhittiä?</h2>
+        <p class="article-lead">
+          Beatlesista (<em>Let It Be</em>) Totoon (<em>Africa</em>), Adeleen (<em>Someone Like You</em>), Green Dayhin ja Taylor Swiftiin – yksi kaava löytyy kaikkialta: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntele kaava heti (C-duurissa: C – G – Am – F):</h4>
+          <p>Kuuntele, miten tunteen väri muuttuu tahdista toiseen:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Soita popin sointukulku (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Neljän tahdin psykologia</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Tahti 1 – toonika (I):</strong> Kaikki alkaa selkeänä, vakaana ja erehtymättömänä. Tiedämme heti, missä koti on.
+          </li>
+          <li>
+            <strong>Tahti 2 – dominantti (V):</strong> Avaa näkymän ja vie napakasti eteenpäin.
+          </li>
+          <li>
+            <strong>Tahti 3 – rinnakkaismolli (vi):</strong> Tässä tunne kääntyy! Harmonia ei palaa suoraan kotiin, vaan kiertää <em>harhalopukkeen</em> kautta ja tuo kertosäkeeseen lämmintä nostalgiaa.
+          </li>
+          <li>
+            <strong>Tahti 4 – subdominantti (IV):</strong> Tahti 4 ei sulje ovea, vaan jää auki kuin syvä hengenveto – ja palaa saumattomasti tahtiin 1!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Lähtökohdan vaihtaminen</h4>
+          <p>
+            Monet tuottajat säilyttävät täsmälleen samat neljä sointua mutta aloittavat kierron 3. soinnusta (rinnakkaismollista: <strong>vi – IV – I – V</strong>). Kierrosta tulee heti tummempi, tunnelmallisempi ja dramaattisempi (kuten Linkin Parkin <em>Numb</em> tai Eagle-Eye Cherryn <em>Save Tonight</em>):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Vertaa mollista alkavaa kiertoa (vi – IV – I – V)</button>
         </div>
       </div>
     `

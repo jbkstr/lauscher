@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
-    el: "Οδηγός • Ταμπλατούρα"
+    el: "Οδηγός • Ταμπλατούρα",
+    fi: "Näin se toimii: Tabulatuuri"
   }),
   title: text({
     "de": "So funktioniert „Griffe setzen“",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ur": "«انگلیاں رکھنا» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «وضع الأصابع»",
     sv: "Så fungerar ”Sätt greppen”",
-    el: "Πώς λειτουργεί το «Βρες τα τάστα»"
+    el: "Πώς λειτουργεί το «Βρες τα τάστα»",
+    fi: "Näin ”Etsi otteet” toimii"
   }),
   lead: text({
     "de": "Hier setzt du selbst: Du liest einen Ton oder Akkord und tippst auf dem Griffbrett auf Saite und Bund.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
     "ur": "یہاں آپ خود رکھتے ہیں: ایک سُر یا کورڈ پڑھیں اور فریٹ بورڈ پر تار اور فریٹ پر ٹیپ کریں۔",
     "ar": "هنا تضع الأصابع بنفسك: تقرأ نغمة أو تآلفًا وتنقر على الوتر والحاجز على رقبة الجيتار.",
     sv: "Här är det du som placerar: du läser en ton eller ett ackord och trycker på sträng och band på greppbrädan.",
-    el: "Εδώ τοποθετείς εσύ: διαβάζεις μια νότα ή μια συγχορδία και πατάς χορδή και τάστο στην ταστιέρα."
+    el: "Εδώ τοποθετείς εσύ: διαβάζεις μια νότα ή μια συγχορδία και πατάς χορδή και τάστο στην ταστιέρα.",
+    fi: "Täällä asetat sormet itse: luet sävelen tai soinnun ja napautat kieltä ja nauhaa otelaudalla."
   }),
   sections: html({
     de: `
@@ -533,6 +536,38 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <div class="article-highlight-box">
         <h4>Με πληκτρολόγιο</h4>
         <p>Με τα βέλη κινείσαι στην ταστιέρα, με Enter ή πλήκτρο διαστήματος πατάς το σημείο και με Delete αδειάζεις τη χορδή. Αν είναι ενεργές οι συντομεύσεις πληκτρολογίου, ένας αριθμός βάζει αυτό το τάστο στην τωρινή χορδή.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Näin kierros etenee</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lue:</strong> Näyttämöllä on sävelen tai soinnun nimi. Otelauta on samoin päin kuin tabulatuuri, korkea kieli ylimpänä.</li>
+        <li><strong>2. Aseta:</strong> Napauta kieltä ja nauhaa. Jokainen sävel soi. Soinnuissa toinen napautus muuttaa sävelen <strong>X</strong>:ksi: tätä kieltä et soita. Kolmas napautus tyhjentää kohdan. Kun napautat saman kielen toista nauhaa, sormi siirtyy sinne.</li>
+        <li><strong>3. Tarkista:</strong> Yksittäiset sävelet lasketaan heti. Soinnuissa napauta <strong>Tarkista</strong>, kun otteesi on valmis.</li>
+        <li><strong>4. Virheet:</strong> Vain se, mikä ei sovi, merkitään. <strong>Haettu</strong> soittaa silloin, miltä soinnun pitäisi kuulostaa. <strong>Seuraava</strong> näyttää ratkaisun.</li>
+      </ul>
+
+      <h3>Viisi tasoa</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1, yksi sävel:</strong> Sävelet ilman ylennyksiä ja alennuksia 4. nauhaan asti. Yksi oikea paikka riittää, ja renkaat näyttävät sitten muut.</li>
+        <li><strong>Taso 2, kaikki paikat:</strong> Kaikki kaksitoista säveltä osissa 12. nauhaan asti. Tässä etsit kaikki paikat, joista sävel löytyy.</li>
+        <li><strong>Taso 3, avosoinnut:</strong> Kahdeksan sointua, joissa on vapaita kieliä.</li>
+        <li><strong>Taso 4, septimisoinnut:</strong> Kahdeksan avosointua, joissa on septimi.</li>
+        <li><strong>Taso 5, barré- ja voimasoinnut:</strong> Siirrettäviä otteita 9. nauhaan asti ilman vapaita kieliä.</li>
+      </ul>
+      <p>Tasot 1 ja 2 ovat myös bassolle, sointutasot vain kitaralle.</p>
+
+      <h3>Milloin ote kelpaa</h3>
+      <ul class="article-steps-list">
+        <li><strong>Vain sointusäveliä:</strong> Mukana ei ole vieraita säveliä eikä mitään puutu. Septimisoinnuista kvintti voi jäädä pois, kuten tavallisesta C7-otteesta.</li>
+        <li><strong>Pohjasävel alimpana:</strong> Matalin sävel on pohjasävel.</li>
+        <li><strong>Soitettavissa:</strong> Neljä sormea riittää. Otteen ei tarvitse olla tunnetuin, ja usein kolme kieltä riittää.</li>
+        <li><strong>Hiljaiset kielet:</strong> X:llä merkitty ja koskematon kieli ovat sama asia, kumpikaan ei soi. X auttaa ajattelemaan, mutta se ei ole pakollinen. Soiva vapaa kieli merkitään nollalla.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Näppäimistöllä</h4>
+        <p>Nuolinäppäimillä liikut otelaudalla, Enter tai välilyönti napauttaa kohtaa ja Delete tyhjentää kielen. Kun pikanäppäimet ovat käytössä, numeronäppäin asettaa kyseisen nauhan nykyiselle kielelle.</p>
       </div>
     `
   })

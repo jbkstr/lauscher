@@ -1073,7 +1073,8 @@ function notifyStorageSaveFailed() {
       ur: "سیٹنگز محفوظ نہیں ہو سکیں – اسٹوریج بھرا ہوا یا بند ہے۔ „پروفائل محفوظ کریں“ سے اپنا پروفائل محفوظ کریں۔",
       ar: "تعذّر حفظ الإعدادات – مساحة التخزين ممتلئة أو محظورة. احفظ ملفك الشخصي عبر «حفظ الملف الشخصي».",
       sv: "Inställningarna kunde inte sparas – lagringen är full eller blockerad. Spara din profil via ”Säkerhetskopiera profil”.",
-      el: "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων. Ο χώρος είναι γεμάτος ή κλειδωμένος. Κράτα αντίγραφο με το «Αντίγραφο προφίλ»."
+      el: "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων. Ο χώρος είναι γεμάτος ή κλειδωμένος. Κράτα αντίγραφο με το «Αντίγραφο προφίλ».",
+      fi: "Asetuksia ei voitu tallentaa – tallennustila on täynnä tai estetty. Tee varmuuskopio toiminnolla ”Varmuuskopioi profiili”."
     }
   ), "error", 6500);
 }

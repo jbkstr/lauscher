@@ -20,7 +20,8 @@ registerArticle({
     "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
     "ar": "حركة القشعريرة: الصغير iv → I",
     sv: "Gåshudstricket: moll-iv → I",
-    el: "Η κίνηση που φέρνει ανατριχίλα: iv → I"
+    el: "Η κίνηση που φέρνει ανατριχίλα: iv → I",
+    fi: "Kylmien väreiden sointukulku: molli-iv → I"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
     "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر",
     sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt",
-    el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη"
+    el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη",
+    fi: "Beatlesista Radioheadiin ja Disneyyn: duuri muuttuu haikeaksi"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "کمپوزیشن کا راز",
     "ar": "سرّ التأليف",
     sv: "Låtskrivarhemlighet",
-    el: "Μυστικό τραγουδοποιίας"
+    el: "Μυστικό τραγουδοποιίας",
+    fi: "Laulunteon salaisuus"
   }),
   render: articleBody(html({
     de: `
@@ -517,6 +520,37 @@ registerArticle({
           <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (ακριβώς στο τέλος του προ-ρεφρέν)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>Αμέτρητα <strong>φινάλε της Disney και της Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonian väri</span>
+        <h2>Popmusiikin tunteikkain soinnunvaihto?</h2>
+        <p class="article-lead">
+          Kuvittele aurinkoinen kesäpäivä (duuritoonika <strong>I</strong>), kirkas pilvi lipuu ohi (subdominantti <strong>IV</strong>) – ja yhden haikean hetken ajan valo on kultainen ja nostalginen, ennen kuin aurinko palaa.
+        </p>
+
+        <h3>Mitä kulussa IV → iv → I tapahtuu?</h3>
+        <p>
+          C-duurissa subdominantti on <strong>F-duurikolmisointu (F – A – C)</strong>. Laske sen keskimmäistä säveltä <strong>A</strong> puolisävelaskel <strong>As</strong>:ksi, niin siitä tulee <strong>f-molli (iv)</strong>. Tämä lainattu <strong>As</strong> tulee C-duurin muunnosmollista ja liukuu saumattomasti alas C-duurin <strong>G</strong>:hen (samettinen kromaattinen linja: <strong>A → As → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Kuuntele suora vertailu:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Tavallinen: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Mollikikka: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kuuluisia kappaleita, joissa tämä käänne kuullaan</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – ”In My Life”</strong></li>
+          <li><strong>Radiohead – ”Creep”</strong> (säkeistön ja kertosäkeen koko kierto: G – H – C – Cm)</li>
+          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (aivan esikertosäkeen lopussa)</li>
+          <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
+          <li>Lukemattomat <strong>Disneyn ja Pixarin loppukohtaukset</strong></li>
         </ul>
       </div>
     `

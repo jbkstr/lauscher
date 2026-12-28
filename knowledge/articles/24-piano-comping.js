@@ -21,7 +21,8 @@ registerArticle({
     "ur": "پیانو: کورڈ شیٹ سے گانے تک",
     "ar": "البيانو: من ورقة التآلفات إلى الأغنية",
     "sv": "Piano: från ackordblad till låt",
-    el: "Πιάνο: από τις συγχορδίες στο τραγούδι"
+    el: "Πιάνο: από τις συγχορδίες στο τραγούδι",
+    fi: "Piano: sointulapusta lauluksi"
   }),
   subtitle: text({
     "de": "Warum Bass links und Dreiklang rechts noch nicht nach dem Song klingen",
@@ -38,7 +39,8 @@ registerArticle({
     "ur": "بائیں ہاتھ میں باس اور دائیں ہاتھ میں کورڈ ابھی گانے جیسے کیوں نہیں لگتے",
     "ar": "لماذا لا يبدو الباص باليسرى والتآلف باليمنى كالأغنية بعد",
     "sv": "Varför bas till vänster och treklang till höger ännu inte låter som låten",
-    el: "Γιατί το μπάσο αριστερά και οι τρίφωνες δεξιά δεν ακούγονται ακόμη σαν το τραγούδι"
+    el: "Γιατί το μπάσο αριστερά και οι τρίφωνες δεξιά δεν ακούγονται ακόμη σαν το τραγούδι",
+    fi: "Miksi basso vasemmalla ja kolmisoinnut oikealla eivät vielä kuulosta laululta"
   }),
   tag: text({
     "de": "Klavierpraxis",
@@ -55,7 +57,8 @@ registerArticle({
     "ur": "پیانو کی مشق",
     "ar": "تطبيق على البيانو",
     "sv": "Pianopraktik",
-    el: "Πιάνο στην πράξη"
+    el: "Πιάνο στην πράξη",
+    fi: "Pianonsoiton käytäntö"
   }),
   render: articleBody(html({
     de: `
@@ -2575,6 +2578,174 @@ registerArticle({
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Εργαλείο: Πλήκτρα πιάνου →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Γνώσεις: Τραγούδι και παίξιμο →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Άρθρο: Το φαινόμενο των 4 συγχορδιών →</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Käytäntö</span>
+        <h2>Sointulapusta kappaleeksi</h2>
+        <p class="article-lead">Osaat soinnut. Soitat vasemmalla kädellä basson ja oikealla kolmisoinnun, eikä se silti kuulosta kappaleelta. Vika ei ole otteissasi. Sointulapusta puuttuu suurin osa siitä, mitä kuulet äänitteellä.</p>
+        <p>Puuttuu se, mihin basso on menossa, miten sävelet jakautuvat, rytmi, fillit ja kasvu. Tässä ne lisätään yksi kerrallaan, kerros kerrokselta, aina samojen neljän soinnun päälle.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Molemmilla kerroilla lapussa lukee C, G, Am, F</h4>
+          <p>Kuuntele ensin molemmat versiot. Kuvassa jokainen rivi on yksi kosketin, korkeimmasta matalimpaan, ja laatikot näyttävät, milloin se soi. Napauta sointua, niin kuulet vain sen tahdin.</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Kuten lapussa</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Kuten kappaleessa</span></button>
+          </div>
+        </div>
+        <h3>1. Kuuntele ensin: kuka soittaa mitä?</h3>
+        <p>Äänitteellä soittaa yleensä koko bändi. Sinulla on kaksi kättä. Älä siis yritä jäljitellä kaikkea. Sovita käsillesi se, mikä on tärkeintä.</p>
+        <ul class="article-steps-list">
+          <li><strong>Basso ja basari</strong> siirtyvät vasempaan käteesi.</li>
+          <li><strong>Virveli tai taputukset</strong> muuttuvat oikean käden painotuksiksi, yleensä iskuille 2 ja 4.</li>
+          <li><strong>Hi-hat tai kitara</strong> muuttuvat hiljaisiksi välisäveliksi, joita soittaa usein peukalo.</li>
+          <li><strong>Jouset ja syntikkamatot</strong> muuttuvat pitkiksi säveliksi ja pedaaliksi.</li>
+          <li><strong>Riffi, jonka kaikki tunnistavat</strong> menee oikean käden ylimmäksi ääneksi.</li>
+          <li><strong>Laulu</strong> ei ole sinun soitettavanasi. Sille jätät tilaa.</li>
+        </ul>
+        <p>Kuuntele kertosäe kolmesti: kerran vain bassoa, kerran vain rumpuja ja kerran sitä, mitä itse hyräilisit mukana. Valitse siitä <strong>yksi bassolinja, yksi rytmi ja yksi tunnistettava aihe</strong>. Enempää tarvitset harvoin.</p>
+        <h3>2. Vasen käsi: basso on matkalla johonkin</h3>
+        <p>Jos soitat pelkän pohjasävelen iskulla 1, syntyy neljä erillistä sointua. Kappaleessa basso soittaa linjaa, joka yhdistää ne. Siihen on kolme keinoa:</p>
+        <ul class="article-steps-list">
+          <li><strong>Lainaa basarin rytmi.</strong> Hyvin yleinen on 1, kakkosen ”ja” ja 3.</li>
+          <li><strong>Kävele äläkä hypi.</strong> Kun laitat G-soinnun alle bassoon H:n, linja kulkee C, H, A. Sointulapussa se kirjoitetaan G/H.</li>
+          <li><strong>Soita yhdistävä sävel juuri ennen vaihtoa.</strong> Tässä G johtaa A:sta F:ään ja myöhemmin F:stä takaisin C:hen.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Pohjasävelistä linjaksi</h4>
+          <p>Oikea käsi pysyy samana. Vain vasen käsi muuttuu.</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Vain pohjasävelet</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Bassolinja</span></button>
+          </div>
+        </div>
+        <h3>3. Oikea käsi: sointia, ei kolmisointuja</h3>
+        <p>Popkappaleissa kuulet pelkkiä kolmisointuja harvemmin kuin lapusta voisi päätellä. Kolme asiaa ratkaisee:</p>
+        <ul class="article-steps-list">
+          <li><strong>Yksi sävel pysyy paikallaan.</strong> Tässä G sopii kaikkiin neljään sointuun. Am:stä tulee sen kanssa Am7, ja ilman terssiään A F kuulostaa avoimelta ja laajalta (Fsus2).</li>
+          <li><strong>Kahdennetut sävelet jäävät pois.</strong> Jos H on jo bassossa, et tarvitse sitä enää oikealla.</li>
+          <li><strong>Ylin sävel on tärkein.</strong> Se kuullaan pienenä melodiana, tässä C, D, C, C. Jos se hankaa laulua vastaan, etsi toinen asema.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Kolmisoinnut vai avoin sointi?</h4>
+          <p>Bassolinja on sama. Oikealla liikkuvat enää vain ne sävelet, joiden on pakko.</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">Kolmisoinnut</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Avoin sointi</span></button>
+          </div>
+        </div>
+        <h3>4. Molemmat kädet soittavat yhtä groovea</h3>
+        <p>Tämä on usein vaikein osa. Moni harjoittelee oikean ja vasemman erikseen ja yhdistää ne sitten. Groove syntyy kuitenkin vasta käsien <strong>välissä</strong>. Jaa siis oikea kätesi: ylemmät sävelet tulevat iskuille, ja peukalo soittaa hiljaa niiden välissä. Yhdessä basson kanssa syntyy tasaisia kahdeksasosia kuin hi-hatissa.</p>
+        <p>Taputa se ensin pöytään ja sano samalla: ”molemmat, peukalo, ylä, molemmat, molemmat, peukalo, ylä, peukalo.” Siirry koskettimille vasta, kun se sujuu.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Pitkinä vai groovessa?</h4>
+          <p>Samat sävelet, vain eri tavalla tahtiin jaettuina.</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">Soinnut pitkinä</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Groovella</span></button>
+          </div>
+        </div>
+        <h3>5. Sointu tulee aikaisemmin kuin luulet</h3>
+        <p>Monissa popkappaleissa sointu ei vaihdu iskulla 1 vaan jo nelosen ”ja”-kohdalla. Basso tulee silti vasta ykköselle. Tämä pieni siirto vie musiikkia eteenpäin, ja ilman sitä kappale voi kuulostaa jäykältä. Kuvassa katkoviivareunus merkitsee säveltä, joka soi vielä edellisestä tahdista.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Ykkösellä vai etuajassa?</h4>
+          <p>Kuuntele kahden tahdin välistä hetkeä. Harjoittele etuajassa tulevaa vaihtoa aluksi vain yhdessä paikassa, esimerkiksi ennen F:ää.</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">Vaihto ykkösellä</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Vaihto etuajassa</span></button>
+          </div>
+        </div>
+        <h3>6. Soita aukkoihin</h3>
+        <p>Kun kukaan ei laula, piano voi vastata. Kolmesta viiteen säveltä riittää, ja viimeinen johtaa seuraavaan sointuun. C-duurissa <strong>C, D, E, G ja A</strong> sopivat kaikkien neljän soinnun päälle. Jos kappaleessa on tunnettu riffi, käytä sitä oman fillin sijaan. Siitä kuulijat tunnistavat kappaleen nopeammin kuin mistään kauniista soinnusta.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Neljäs tahti vastaa</h4>
+          <p>Kuvassa näkyy tahti, jossa on filli.</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">Ilman filliä</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">Fillin kanssa</span></button>
+          </div>
+        </div>
+        <h3>7. Säkeistö ja kertosäe eivät ole sama asia</h3>
+        <p>Usein samat muutamat soinnut kiertävät koko kappaleen ajan. Silti se etenee, koska säätimiä on neljä: kuinka monta säveltä, kuinka korkealla, kuinka kovaa ja kuinka vilkas basso on.</p>
+        <ul class="article-steps-list">
+          <li><strong>Intro:</strong> riffi tai vain ylemmät sävelet.</li>
+          <li><strong>Säkeistö:</strong> pitkiä bassosäveliä, ylhäällä vähän säveliä, paljon tilaa sanoille.</li>
+          <li><strong>Ennen kertosäettä:</strong> groove tulee mukaan ja voimistuu. Tai jätät yhden iskun hiljaisuuden.</li>
+          <li><strong>Kertosäe:</strong> vasemmalla oktaaveja (pienellä kädellä yksittäisiä bassosäveliä), oikealla täysiä sointuja, painotukset iskuilla 2 ja 4.</li>
+          <li><strong>Viimeinen säkeistö tai väliosa:</strong> vielä kerran melkein ei mitään. Sen jälkeen viimeinen kertosäe tuntuu.</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Neljä tahtia säkeistöä, neljä tahtia kertosäettä</h4>
+          <p>Kummassakin osassa on samat soinnut ja sama tempo.</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Säkeistö, sitten kertosäe</span></button>
+          </div>
+        </div>
+        <h3>8. Mitä tyyppiä kappaleesi on?</h3>
+        <p>Kaikki kappaleet eivät kulje kahdeksasosissa. Pidä bassolinja ja hajotus, vaihda vain rytmi. Tässä mainitut kappaleet edustavat soittotapaa. Esimerkit ovat omia pieniä kuvioitamme.</p>
+        <div class="article-highlight-box comping-example">
+          <h4>Murretut kuudestoistaosat</h4>
+          <p>Kuulet tasaista solinaa kuten Adelen kappaleessa ”Someone Like You”. Oikea käsi vuorottelee alin, ylin, keskimmäinen, ylin pitkän bassosävelen päällä. Jokaisesta neljän ryhmästä vain ensimmäinen sävel on painokas.</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">Murretut kuudestoistaosat</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Kolme, kolme, kaksi</h4>
+          <p>Kuulet kiertävän kuvion, joka vetää iskuja vastaan, kuten Coldplayn kappaleessa ”Clocks”. Jaa kahdeksan kahdeksasosaa ryhmiin 3 + 3 + 2 ja painota joka kerta ylintä säveltä. Jalkasi jatkaa tasaisia neljäsosia.</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">Kolme, kolme, kaksi</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Balladi kuudessa kahdeksasosassa</h4>
+          <p>Voit laskea ”1 2 3 4 5 6” ja keinua ykkösellä ja nelosella, kuten Leonard Cohenin kappaleessa ”Hallelujah”. Basso tulee iskuille 1 ja 4, ja oikea käsi kulkee sointua ylös ja takaisin alas.</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">Balladi kuudessa kahdeksasosassa</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>Kitarakappale</h4>
+          <p>Alkuperäisessä soi lähinnä kitara. Siirrä sen komppikuvio pianolle sen sijaan, että pitäisit kolmisointuja pitkinä. Hyvin yleinen on ”alas, alas ylös, ylös alas ylös”: oikea käsi iskuilla 1 ja 2, kakkosen ”ja”-kohdalla, kolmosen ”ja”-kohdalla, iskulla 4 ja nelosen ”ja”-kohdalla. Kolmosella ei ole lyöntiä, joten vasen käsi täyttää sen.</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">Kitarakappale</span></button>
+          </div>
+        </div>
+        <h3>Näin lähestyt uutta kappaletta</h3>
+        <ol class="article-steps-list">
+          <li><strong>Kuuntele:</strong> kertosäe kolmesti kuten edellä. Merkitse lappuun, missä basso soittaa ja vaihtuuko sointu ykkösellä vai aikaisemmin.</li>
+          <li><strong>Basso:</strong> soita vain bassolinja ja hyräile melodiaa.</li>
+          <li><strong>Hajotus:</strong> etsi sävel, joka voi pysyä paikallaan, ja kirjoita ylimmät sävelet muistiin.</li>
+          <li><strong>Groove:</strong> kierrätä vain kahta sointua, hitaasti, kunnes pystyt puhumaan soittaessasi.</li>
+          <li><strong>Kappale:</strong> soita se kerran kokonaan läpi. Ohenna sitten säkeistöä ja lisää riffi ja fillit viimeisenä.</li>
+        </ol>
+        <h3>Kun jokin takkuaa</h3>
+        <ul class="article-steps-list">
+          <li><strong>Liikaa kerralla:</strong> ota kerroksia pois tässä järjestyksessä: fillit, etuajassa tulevat vaihdot, peukalo. Basso jää.</li>
+          <li><strong>Groove kompastuu vaihtoon:</strong> harjoittele vain sauma eli tahdin viimeinen isku ja seuraavan tahdin ensimmäinen isku.</li>
+          <li><strong>Kuulostaa jäykältä:</strong> tarkista voimakkuudet. Basso ja ylemmät sävelet kantavat, peukalo on tuskin läsnä.</li>
+          <li><strong>Kuulostaa puuroiselta:</strong> nosta pedaali jokaisella uudella bassosävelellä ja paina se heti perään uudelleen. Soita matalalla vasemmalla kädellä yksittäisiä säveliä, kvinttejä tai oktaaveja, ei ahtaita kolmisointuja.</li>
+          <li><strong>Kaikki hajoaa, kun laulat:</strong> palaa yksi kerros taaksepäin, kunnes molemmat onnistuvat yhdessä.</li>
+          <li><strong>Kukaan ei laula:</strong> soita melodia oikean käden ylimpänä äänenä ja iskuilla sen alla yksi tai kaksi sointusäveltä. Vasen käsi hoitaa välisävelet.</li>
+          <li><strong>Kuulostaa yhä väärältä:</strong> luota korvaasi enemmän kuin lappuun. Internetin sointulapuista puuttuvat usein bassosävelet ja nopeat vaihdot.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">Työkalu: Piano-opas →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Tietopankki: Laula ja soita →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artikkeli: Neljän soinnun ilmiö →</button>
         </div>
       </div>
     `

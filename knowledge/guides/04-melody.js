@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "ur": "طریقہ کار • دھنیں",
     "ar": "كيف يعمل • الألحان",
     sv: "Guide • Melodier",
-    el: "Οδηγός • Μελωδίες"
+    el: "Οδηγός • Μελωδίες",
+    fi: "Näin se toimii: Melodiat"
   }),
   title: text({
     "de": "So funktioniert das Melodie-Training",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "ur": "دھنوں کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب الألحان",
     sv: "Så fungerar meloditräningen",
-    el: "Πώς λειτουργεί η εξάσκηση στις μελωδίες"
+    el: "Πώς λειτουργεί η εξάσκηση στις μελωδίες",
+    fi: "Näin melodiaharjoitus toimii"
   }),
   lead: text({
     "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     "ur": "اپنی سولفیج سماعت کو ردھم کے ساتھ براہِ راست اسٹاف پر جوڑیں: ایک مختصر کیڈنس اور ایک بار گنتی کے بعد آپ ایک فقرہ سنتے اور اسے سُر بہ سُر حل کرتے ہیں۔ دوسری مشقیں موازنہ کرنا، ایک آواز کا پیچھا کرنا اور گانا سکھاتی ہیں۔",
     "ar": "ادمج أذن الصولفيج مع الإحساس بالإيقاع مباشرةً على المدرج: بعد قفلة قصيرة ومازورة عدّ تسمع جملة وتحلّها نغمة بعد نغمة. وفي تمارين أخرى تقارن الجمل وتتبع صوتاً واحداً وتغني.",
     sv: "Kombinera ditt solfègeöra med riktig musikalisk frasering direkt i ett notsystem med fem linjer: efter en kort kadens och en takts inräkning hör du en fras och löser den ton för ton. I andra övningar jämför du fraser, följer enskilda stämmor och sjunger.",
-    el: "Συνδύασε το αυτί του σολφέζ με αληθινές μουσικές φράσεις, κατευθείαν στο πεντάγραμμο: μετά από μια σύντομη πτώση και ένα μέτρο προμέτρημα ακούς μια φράση και τη λύνεις νότα νότα. Σε άλλες ασκήσεις συγκρίνεις φράσεις, ακολουθείς μία φωνή και τραγουδάς."
+    el: "Συνδύασε το αυτί του σολφέζ με αληθινές μουσικές φράσεις, κατευθείαν στο πεντάγραμμο: μετά από μια σύντομη πτώση και ένα μέτρο προμέτρημα ακούς μια φράση και τη λύνεις νότα νότα. Σε άλλες ασκήσεις συγκρίνεις φράσεις, ακολουθείς μία φωνή και τραγουδάς.",
+    fi: "Yhdistät solmisaatiokorvasi oikeisiin musiikillisiin fraaseihin suoraan viiden viivan nuottiviivastolla: lyhyen kadenssin ja yhden tahdin sisäänlaskun jälkeen kuulet fraasin ja ratkaiset sen sävel kerrallaan. Muissa harjoituksissa vertaat fraaseja, seuraat yksittäisiä stemmoja ja laulat."
   }),
   sections: html({
     de: `
@@ -548,6 +551,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Φράσεις της τζαζ:</strong> Σύντομα μοτίβα της τζαζ, από την αναγνώριση και τη συμπλήρωση ως την υπαγόρευση με swing.</li>
         <li><strong>Τραγούδησε μία φωνή:</strong> Άκου πολλές φωνές και μετά τραγούδησε μόνο αυτή που ζητείται. Μετρά μόνο η σειρά των υψών.</li>
         <li><strong>Τραγούδησε μελωδίες:</strong> Ο Lauscher παίζει μια σύντομη μελωδία και την τραγουδάς. Το μικρόφωνο σου δείχνει πώς πήγε κάθε νότα.</li>
+      </ul>
+    `,
+    fi: `
+      <h3>Melodioiden ratkaiseminen korvakuulolta</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kadenssi, sisäänlasku ja nuottiviivasto:</strong> Kiinteä neljän soinnun kulku (<code>I – vi – IV – V</code>) vakiinnuttaa sävellajin korvaasi, sitten tulee yhden tahdin sisäänlasku ja lyhyt fraasi, joka näkyy suoraan nuottiviivastolla.</li>
+        <li><strong>2. Valittavat muodot:</strong> Valitse kategorian näkymässä <strong>Rytminen melodia</strong> (aika-arvot näkyvät suoraan viivastolla, ja sinä ratkaiset sävelkorkeudet), <strong>Täysi diktaatti</strong> (ratkaise sekä sävelkorkeus koskettimilta <em>että</em> aika-arvo – <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> – sen alta missä järjestyksessä tahansa) tai <strong>Tasainen (perusteet)</strong> (tasaisia puolinuotteja rauhalliseen alkuun).</li>
+        <li><strong>3. Askel kerrallaan viivastolla:</strong> Kun nuotti on kokonaan ratkaistu, sen <strong>solmisaationimi</strong> (tai asteluku <code>1–7</code>) ilmestyy viivaston alle ja siirryt seuraavaan kysymysmerkkiin.</li>
+        <li><strong>4. Toista ja napauta nuotteja:</strong> Napauta <strong>▶ Soita</strong> milloin tahansa, niin kuulet koko fraasin uudelleen, ja ratkaistut nuotit pysyvät näkyvissä. <strong>Sävel uudelleen</strong> (tai ratkaistun tai nykyisen nuotin napautus viivastolla) soittaa vain sen sävelen lyhyen sykkeen kanssa.</li>
+      </ul>
+
+      <h3>Tasot, sävellajit ja ohjaimet</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1 – Do–Fa:</strong> Lyhyitä fraaseja alemmasta tetrakordista (<code>Do, Re, Mi, Fa</code>).</li>
+        <li><strong>Taso 2 – Sol–Do:</strong> Lyhyitä fraaseja ylemmästä, jännitteisemmästä alueesta (<code>Sol, La, Ti, Do</code>).</li>
+        <li><strong>Taso 3 – Koko sävellaji:</strong> Kaikki seitsemän solmisaatioastetta (<code>Do</code>–<code>Do</code>).</li>
+        <li><strong>Taso 4 – Harmoninen molli:</strong> Molliasteikko, jossa on korotettu johtosävel (<code>Ti</code>).</li>
+        <li><strong>Tasot 5 ja 6 – Pitkät fraasit:</strong> Enemmän säveliä ja kolmisointuhyppyjä, ensin duurissa, sitten harmonisessa mollissa.</li>
+        <li><strong>Sävellaji ja ala:</strong> Tasoluettelon yläpuolella valitset <strong>C-duuri / c-molli</strong> tai <strong>Arvotut sävellajit</strong> sekä <strong>1 oktaavi</strong> tai <strong>Useita oktaaveja</strong>. Edistyminen lasketaan jokaiselle yhdistelmälle erikseen. Tason ”Harjoiteltu myös” kertoo muut yhdistelmät, jotka jo osaat.</li>
+        <li><strong>Apukeinot:</strong> Viivaston yläpuolella ovat <strong>Sävellaji</strong>, <strong>Syke: päällä/pois</strong> ja <strong>tempo (BPM)</strong>; alla <strong>Toonika (Do)</strong>, <strong>Siirry eteenpäin automaattisesti</strong> (vasemmalla alhaalla), <strong>Vain kuuntelu</strong> ja <strong>kategoriakoe</strong>.</li>
+      </ul>
+
+      <h3>Fraasien vertailu ja piirteiden tunnistaminen</h3>
+      <p><strong>Huomaa muutos:</strong> Vertaa A:ta ja B:tä. Tasolla 3 kaksi iskua muodostaa aina yhden tahdin. Tasolla 5 kuulet vain yhden version. Etsi nuottikuvasta väärä nuotti laskemalla vasemmalta.</p>
+      <p><strong>Musiikin piirteet:</strong> Voimistuuko vai hiljeneekö fraasi? Artikulaation kuulet sävelten välisistä aukoista ja tempon siitä, kuinka tiheästi sävelet alkavat. Terssi loppusävelen yläpuolella auttaa erottamaan duurin ja mollin.</p>
+
+      <h3>Moniäänisyys, jazz ja laulaminen</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kuule stemmat:</strong> Useita ääniä soi yhtä aikaa. Valitse kysytyn stemman nuottikuva.</li>
+        <li><strong>Kaksi kuuntelukysymystä:</strong> Kuuntele yksi fraasi ja vastaa molempiin kysymyksiin ennen tarkistusta.</li>
+        <li><strong>Jazzfraasit:</strong> Lyhyitä jazzaiheita, tunnistamisesta ja täydentämisestä swingdiktaattiin.</li>
+        <li><strong>Laula stemma perässä:</strong> Kuuntele useita ääniä ja laula sitten kysytty stemma yksin. Vain sävelten järjestys ratkaisee.</li>
+        <li><strong>Laula melodioita:</strong> Lauscher soittaa lyhyen melodian, ja sinä laulat sen perässä. Mikrofonin kautta saat palautetta jokaisesta sävelestä.</li>
       </ul>
     `
   })

@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
-    el: "Οδηγός • Ταμπλατούρα"
+    el: "Οδηγός • Ταμπλατούρα",
+    fi: "Näin se toimii: Tabulatuuri"
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ur": "«بجانے کی علامتیں» کیسے کام کرتی ہیں",
     "ar": "كيف يعمل تمرين «علامات العزف»",
     sv: "Så fungerar ”Speltecken”",
-    el: "Πώς λειτουργούν τα «Σύμβολα παιξίματος»"
+    el: "Πώς λειτουργούν τα «Σύμβολα παιξίματος»",
+    fi: "Näin ”Soittomerkit” toimii"
   }),
   lead: text({
     "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     "ur": "اعداد بتاتے ہیں کہ تار کہاں دبانا ہے۔ علامتیں بتاتی ہیں کہ سُر کیسے بجایا جائے۔ یہاں آپ دونوں شکلیں سیکھتے ہیں: چھپی ہوئی، اور وہ جو انٹرنیٹ ٹیب میں ہوتی ہے۔",
     "ar": "تخبرك الأرقام أين تضغط. وتخبرك العلامات كيف تُعزف النغمة. هنا تتعلّم الشكلين: المطبوع، وكما يظهر في تابلاتشر الإنترنت.",
     sv: "Siffror talar om var du ska sätta fingrarna. Tecken talar om hur du spelar tonen. Här lär du dig båda formerna: i tryck och som de ser ut i tabbar på nätet.",
-    el: "Οι αριθμοί δείχνουν πού πιάνεις. Τα σύμβολα δείχνουν πώς παίζεις τη νότα. Εδώ μαθαίνεις και τις δύο μορφές: την έντυπη και αυτή του διαδικτύου."
+    el: "Οι αριθμοί δείχνουν πού πιάνεις. Τα σύμβολα δείχνουν πώς παίζεις τη νότα. Εδώ μαθαίνεις και τις δύο μορφές: την έντυπη και αυτή του διαδικτύου.",
+    fi: "Luvut kertovat, mihin asetat sormesi. Merkit kertovat, miten soitat sävelen. Täällä opit molemmat muodot: painetun ja sen, miltä merkit näyttävät nettitabulatuureissa."
   }),
   sections: html({
     de: `
@@ -788,6 +791,55 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>Δεν υπάρχει σταθερός κανόνας</h4>
         <p>Οι ταμπλατούρες δεν γράφονται όλες ίδια. Το ίδιο σύμβολο μπορεί να μοιάζει διαφορετικό ή να σημαίνει κάτι άλλο. Συχνά υπάρχει στην αρχή ή στο τέλος ένα υπόμνημα και αυτό ισχύει.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Näin kierros etenee</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Lue:</strong> Joskus näet merkin ja etsit sen merkitystä, joskus päinvastoin. <strong>Vihje</strong> auttaa eteenpäin.</li>
+        <li><strong>2. Vastaa:</strong> Sen jälkeen näyttämöllä näkyy merkin nimi, ja kuulet, miltä se kuulostaa. Ennen vastausta kumpikin paljastaisi ratkaisun.</li>
+        <li><strong>3. Virheet:</strong> Saat tietää, mihin merkkiin valintasi kuuluu, ja voit yrittää uudelleen. Molemmat tulevat myöhemmin uudelleen.</li>
+      </ul>
+
+      <h3>Taso 1: Perusmerkit</h3>
+      <ul class="article-steps-list">
+        <li><strong>Vapaa kieli</strong> <code>0</code>: Soitat kieltä painamatta sitä.</li>
+        <li><strong>Sammutettu sävel</strong> <code>x</code>: Otekäsi vain koskettaa kieltä. Kuulet naksahduksen, et selkeää säveltä.</li>
+        <li><strong>Luvut päällekkäin:</strong> Näppäät kaikki sävelet yhtä aikaa.</li>
+        <li><strong>Hammer-on</strong> <code>5h7</code>: Näppäät vain ensimmäisen sävelen. Toinen syntyy, kun otekäden sormi iskee kielelle.</li>
+        <li><strong>Pull-off</strong> <code>7p5</code>: Vedät sormen pois, ja alempi sävel soi.</li>
+        <li><strong>Slide</strong> <code>5/7</code> ja <code>7&#92;5</code>: Sormi liukuu kieltä pitkin seuraavalle nauhalle, ylös tai alas.</li>
+        <li><strong>Venytys (bend)</strong> <code>7b8</code>: Työnnät kieltä sivulle, kunnes sävel nousee.</li>
+        <li><strong>Vibrato</strong> <code>7 </code>: Otekäden sormi liikuttaa kieltä kevyesti, ja sävel värisee.</li>
+      </ul>
+
+      <h3>Taso 2: Lisää merkkejä</h3>
+      <ul class="article-steps-list">
+        <li><strong>Puoliaskeleen venytys</strong> <code>7b8</code>: Nuolen vieressä on ½. Venytät puolisävelaskelen ylöspäin eli yhden nauhan verran.</li>
+        <li><strong>Kokoaskeleen venytys</strong> <code>7b9</code>: Nuolen vieressä on ”full”. Venytät kokosävelaskelen ylöspäin eli kahden nauhan verran.</li>
+        <li><strong>Venytys ja palautus</strong> <code>7b9r7</code>: Venytät ylös ja päästät kielen takaisin.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: Plektrakäden syrjä lepää kevyesti kielillä tallan kohdalla. Ääni on lyhyt ja vaimea. Katkoviiva näyttää, kuinka pitkään.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: Sävelet soivat edelleen toistensa päälle.</li>
+        <li><strong>Huiluääni</strong> <code>&lt;12&gt;</code>: Kosketat kieltä täsmälleen nauhan kohdalta painamatta sitä alas. Sävel on kirkas kuin kello.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: Plektrakäden sormi iskee nauhalle.</li>
+        <li><strong>Trilli</strong> <code>5tr7</code>: Vaihtelet nopeasti kahden sävelen välillä.</li>
+        <li><strong>Alaslyönti</strong> <code>d</code>: Lyöt alaspäin, lattiaa kohti. Painettu merkki on kulmikas ja alhaalta avoin.</li>
+        <li><strong>Ylöslyönti</strong> <code>u</code>: Lyöt ylöspäin. Painettu merkki näyttää V:ltä.</li>
+        <li><strong>Luku suluissa</strong> <code>(5)</code>: Sävel vain soi edelleen, tai soitat sen hiljaa. Kumpi pätee, selviää tabulatuurin merkkien selityksestä.</li>
+      </ul>
+
+      <h3>Taso 3: Korvakuulolta</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kuuntele:</strong> Kaikki vastaukset alkavat samalta nauhalta. Kuuntele tarkasti ja valitse sopiva merkki.</li>
+        <li><strong>Ylöspäin:</strong> Hammer-onissa toinen sävel hyppää ylös ilman uutta näppäystä, slidessa se liukuu nauha kerrallaan ja venytyksessä se nousee portaattomasti.</li>
+        <li><strong>Alaspäin:</strong> Kuuletko toisen näppäyksen? Silloin molemmat sävelet näpätään. Pull-offissa sävel putoaa suoraan alas. Slidessa kuulet hetken välissä olevan nauhan.</li>
+        <li><strong>Yksi sävel:</strong> Pysyykö se paikallaan, väriseekö se vai nouseeko se yhden tai kahden nauhan verran?</li>
+        <li><strong>Vertaa:</strong> Virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> soittavat molemmat äänet.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ei yhtä vakiintunutta käytäntöä</h4>
+        <p>Tabulatuurit eivät ole yhtenäisiä. Sama merkki voi näyttää erilaiselta tai tarkoittaa jotain muuta. Alussa tai lopussa on usein merkkien selitys, ja se ratkaisee.</p>
       </div>
     `
   })

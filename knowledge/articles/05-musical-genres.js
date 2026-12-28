@@ -20,7 +20,8 @@ registerArticle({
     "ur": "موسیقی کی اصناف",
     "ar": "الأنواع الموسيقية",
     sv: "Musikaliska genrer",
-    el: "Μουσικά είδη"
+    el: "Μουσικά είδη",
+    fi: "Musiikin lajit"
   }),
   subtitle: text({
     "de": "Von der Sonate bis zum Requiem. Wer musiziert und wofür?",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "سوناٹا سے ریکوئم تک۔ کون بجاتا ہے اور کس موقع پر؟",
     "ar": "من السوناتا إلى القدّاس الجنائزي. من يعزف ولأيّ مناسبة؟",
     sv: "Från sonat till rekviem. Vem spelar musiken, och vid vilket tillfälle?",
-    el: "Από τη σονάτα ως το ρέκβιεμ. Ποιοι παίζουν τη μουσική και για ποια περίσταση;"
+    el: "Από τη σονάτα ως το ρέκβιεμ. Ποιοι παίζουν τη μουσική και για ποια περίσταση;",
+    fi: "Sonaatista requiemiin. Kuka musiikkia esittää, ja missä tilanteessa?"
   }),
   tag: text({
     "de": "Hören & Lernen",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "سننا اور سیکھنا",
     "ar": "الاستماع والتعلّم",
     sv: "Lyssna och lära",
-    el: "Ακρόαση και μάθηση"
+    el: "Ακρόαση και μάθηση",
+    fi: "Kuuntelu ja oppiminen"
   }),
   render: variants({
     de: () => renderMusicalGenresArticle({
@@ -476,6 +479,34 @@ registerArticle({
       tipTitle: "Άκου ξανά",
       tip: "Σύγκρινε τη συμφωνία με το κοντσέρτο. Ποιο όργανο απαντά στην ίδια αρχή; Σε ολόκληρο έργο πρόσεξε αν αυτό το όργανο παίρνει ξανά και ξανά τον πρώτο ρόλο. Ένα σύντομο σόλο μόνο του δεν αρκεί για να πεις ότι είναι κοντσέρτο.",
       more: "Ορχήστρες και σύνολα"
+    }),
+    fi: () => renderMusicalGenresArticle({
+      heading: "Mitä soittimet paljastavat?",
+      lead: "Viulu ja piano soittavat yhdessä. Tekeekö se kappaleesta sonaatin? Esittäjät antavat ensimmäisen vihjeen. Myös tilanne, sanat ja rakenne auttavat tunnistamaan musiikin lajin.",
+      exampleTitle: "Yksi teos, kolme kysymystä",
+      example: "Mikä Beethovenin viides on? Sinfonia, se on teoksen laji. Miten ensimmäinen osa on rakennettu? Se noudattaa sonaattimuotoa. Mihin aikakauteen se kuuluu? Wieniläisklassismiin.",
+      demos: "Painikkeista kuulet lyhyitä, tätä artikkelia varten kirjoitettuja esimerkkejä. Suositukset ovat kokonaisia teoksia, joihin voit tutustua erikseen.",
+      listen: "Kuuntele vaikkapa",
+      instruments: "Kuka saa melodian?",
+      sonata: ["Sonaatti", "Sonaatissa on usein useita osia. Se voi olla kirjoitettu yhdelle tai kahdelle soittimelle. Tässä piano vastaa viululle. Ne päättävät yhdessä.", "Viulu ja piano"],
+      quartet: ["Jousikvartetti", "Nimi tarkoittaa sekä yhtyettä että sille kirjoitettua teosta. Kaksi viulua, alttoviulu ja sello soittavat kukin omaa stemmaansa. Laske soittimien sisääntulot matalimmasta korkeimpaan.", "Neljä sisääntuloa"],
+      symphony: ["Sinfonia", "Sinfonia on orkesteriteos, jossa on yleensä useita osia. Yksittäiset soittimet voivat nousta hetkeksi esiin. Kuuntele, miten vaskipuhaltimet ottavat sävelmän jousilta.", "Orkesteri"],
+      concerto: ["Soolokonsertto", "Soolosoitin kohtaa orkesterin. Alku on sama kuin sinfoniaesimerkissä. Tällä kertaa piano vastaa nopealla juoksutuksella, ja sitten koko orkesteri palaa. Tutti tarkoittaa kaikkia yhdessä.", "Soolo ja tutti"],
+      movement: "Miten musiikki liikkuu?",
+      march: ["Marssi", "Marssia kuljettaa tasainen kävelysyke, usein 2/4 tai 4/4. Laske esimerkin ajan yksi, kaksi. Matala bassosävel osuu ykköselle.", "Kaksijakoinen tahti"],
+      waltz: ["Valssi", "Valssi on kolmijakoinen tanssi. Melodiassa on samat sävelet kuin marssissa. Kuinka monta kevyttä sointua nyt seuraa jokaista bassosäveltä?", "Kolmijakoinen tahti"],
+      suite: ["Sarja", "Sarja (suite) kokoaa yhteen useita erillisiä kappaleita. Barokin sarjassa on usein tansseja, kuten allemande, courante, sarabande ja gigue. Sarja voi myös koostua baletin musiikista."],
+      voices: "Mitä ääni kertoo?",
+      lied: ["Yksinlaulu", "Yksinlaulu, saksaksi Lied, on usein runo, joka on sävelletty laulajalle ja pianolle. Piano voi kuvata tapahtumia tai kommentoida sanoja. Tässä se toistaa sanattoman laulumelodian.", "Laulu ja piano"],
+      opera: ["Ooppera", "Laulajat esittävät näytelmän henkilöitä lavalla. Resitatiivi seuraa usein puheen rytmiä. Aariassa henkilö voi viipyä yhdessä tunteessa."],
+      oratorio: ["Oratorio", "Solistit, kuoro ja orkesteri kertovat usein raamatullisen tarinan, yleensä ilman näyttämötoimintaa. Myös oratoriossa on aarioita ja resitatiiveja. Yksittäinen aaria kertoo harvoin, kuuletko oopperaa vai oratoriota."],
+      texts: "Mitkä sanat on sävelletty?",
+      cantata: ["Kantaatti", "Kantaatissa yhdistyy usein useita osia laulajille ja soittimille. Se voi olla hengellinen tai maallinen. Bach kirjoitti monia kirkkokantaatteja tietyille sunnuntaille ja juhlapäiville."],
+      mass: ["Messu", "Messu säveltää liturgisia tekstejä, kuten Kyrie, Gloria, Credo, Sanctus ja Agnus Dei. Kuuntele, miten neljä kuoron ääntä siirtyy yhdessä samassa rytmissä soinnusta sointuun.", "Neljä kuoron ääntä"],
+      requiem: ["Requiem", "Requiem oli alun perin messu vainajille. Se on saanut nimensä alkusanoista ”Requiem aeternam” eli ikuinen lepo. Myöhemmin säveltäjät kirjoittivat muistoteoksia myös vapaasti valittuihin teksteihin."],
+      tipTitle: "Kuuntele uudelleen",
+      tip: "Vertaa sinfoniaa ja soolokonserttoa. Kuka vastaa samaan alkuun? Kuuntele kokonaisessa teoksessa, nouseeko tämä soitin toistuvasti johtoon. Pelkkä lyhyt soolo ei riitä konserton tunnistamiseen.",
+      more: "Orkesterit ja yhtyeet"
     })
   })
 });

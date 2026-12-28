@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
-    el: "Οδηγός • Ταμπλατούρα"
+    el: "Οδηγός • Ταμπλατούρα",
+    fi: "Näin se toimii: Tabulatuuri"
   }),
   title: text({
     "de": "So funktioniert „Tab-Diktat“",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ur": "«ٹیب ڈکٹیشن» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «إملاء التابلاتشر»",
     sv: "Så fungerar ”Tabbdiktat”",
-    el: "Πώς λειτουργεί η «Υπαγόρευση ταμπλατούρας»"
+    el: "Πώς λειτουργεί η «Υπαγόρευση ταμπλατούρας»",
+    fi: "Näin ”Tabulatuuridiktaatti” toimii"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     "ur": "آپ ایک مختصر جملہ سنتے ہیں اور اسے سُر بہ سُر ٹیب میں لکھتے ہیں۔ گانے سُن کر نکالنے کے لیے یہی مہارت چاہیے۔",
     "ar": "تسمع جملة قصيرة وتكتبها في التابلاتشر نغمة نغمة. هذه هي المهارة التي تحتاجها لاستخراج الأغاني بالسمع.",
     sv: "Du hör en kort fras och skriver ner den som tabb, ton för ton. Det är precis vad du behöver för att plocka ut låtar på gehör.",
-    el: "Ακούς μια σύντομη φράση και τη γράφεις ως ταμπλατούρα, νότα νότα. Αυτό ακριβώς χρειάζεσαι για να βγάζεις τραγούδια με το αυτί."
+    el: "Ακούς μια σύντομη φράση και τη γράφεις ως ταμπλατούρα, νότα νότα. Αυτό ακριβώς χρειάζεσαι για να βγάζεις τραγούδια με το αυτί.",
+    fi: "Kuulet lyhyen fraasin ja kirjoitat sen tabulatuuriksi sävel kerrallaan. Juuri tätä taitoa tarvitset, kun poimit kappaleita korvakuulolta."
   }),
   sections: html({
     de: `
@@ -578,6 +581,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>Με πληκτρολόγιο</h4>
         <p>Με τα βέλη κινείσαι στην ταστιέρα, με Enter ή πλήκτρο διαστήματος γράφεις τη νότα και με Delete τη σβήνεις. Αν είναι ενεργές οι συντομεύσεις πληκτρολογίου, ένας αριθμός γράφει αυτό το τάστο στην τωρινή χορδή.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Näin kierros etenee</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kuuntele:</strong> Fraasi soi heti. <strong>Kuuntele fraasi</strong> toistaa sen niin usein kuin haluat. Merkki kulkee tabulatuurissa ja näyttää, mikä sävel juuri soi.</li>
+        <li><strong>2. Kirjoita:</strong> Napauta otelaudalla kieltä ja nauhaa. Sävel soi, sen luku ilmestyy tabulatuurin merkittyyn kohtaan, ja seuraava kohta on vuorossa.</li>
+        <li><strong>3. Vertaa:</strong> <strong>Oma tabulatuurini</strong> soittaa sen, mitä olet tähän mennessä kirjoittanut. Napauta tabulatuurin kohtaa, niin kuulet sen ja voit muuttaa sitä. Poistopainike poistaa sävelen.</li>
+        <li><strong>4. Tarkista:</strong> Mitään ei lasketa ennen kuin napautat <strong>Tarkista</strong>. Oikeat sävelet saavat merkin ja pysyvät. Ensimmäisestä väärästä sävelestä saat tietää, onko se liian korkea vai liian matala.</li>
+      </ul>
+      <p><strong>Seuraava</strong> ratkaisee tehtävän ja näyttää koko tabulatuurin.</p>
+
+      <h3>Neljä tasoa</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1, lyhyt fraasi:</strong> Kolme tai neljä säveltä. Ensimmäinen on annettu.</li>
+        <li><strong>Taso 2, viisi säveltä:</strong> Lyhyitä melodioita. Ensimmäinen sävel on annettu.</li>
+        <li><strong>Taso 3, riffit:</strong> Yksi tahti. Rytmi on viivojen alla, sinä etsit sävelet. Neljä hiljaista iskua laskee sisään.</li>
+        <li><strong>Taso 4, ilman ensimmäistä säveltä:</strong> Melodioita ja riffejä, joissa etsit itse myös ensimmäisen sävelen.</li>
+      </ul>
+
+      <h3>Milloin sävel lasketaan oikeaksi</h3>
+      <ul class="article-steps-list">
+        <li><strong>Sointi ratkaisee:</strong> Monen sävelen voi soittaa usealla kielellä. Jokainen paikka, jossa on täsmälleen sama sävelkorkeus, on oikein.</li>
+        <li><strong>Rajattu alue auttaa:</strong> Kaikki fraasin sävelet ovat näkyvissä olevilla viidellä nauhalla.</li>
+        <li><strong>Ensimmäinen yritys ratkaisee:</strong> Sen jälkeen voit korjata kaikessa rauhassa.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>Bassolla</h4>
+        <p>Tässä kuulokkeet ovat parhaat. Puhelimen kaiuttimet toistavat basson matalat sävelet vain hiljaa.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>Näppäimistöllä</h4>
+        <p>Nuolinäppäimillä liikut otelaudalla, Enter tai välilyönti kirjoittaa sävelen ja Delete poistaa sen. Kun pikanäppäimet ovat käytössä, numeronäppäin kirjoittaa kyseisen nauhan nykyiselle kielelle.</p>
       </div>
     `
   })

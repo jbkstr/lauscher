@@ -1583,5 +1583,107 @@ registerRenderers("circleOfFifthsTheory", {
       </div>
     </details>
   `;
+},
+  fi: function renderCircleOfFifthsTheoryHTML_FI() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Perusajatus</span>
+        <span class="k-ratio-chip">3:2 • 12 sävellajia</span>
+      </div>
+      <h4>Mikä kvinttiympyrä on – ja miksi juuri ympyrä?</h4>
+      <p>
+        Heti oktaavin (<code>2:1</code>) jälkeen <strong>puhdas kvintti (3:2)</strong> on musiikin läheisin akustinen sukulaisuussuhde. Kun kuljet <strong>C</strong>:stä kvintti kerrallaan ylöspäin (<code>C → G → D → A → E → H → Fis…</code>), joka askeleella yksi sävel nousee puolisävelaskelen uudeksi johtosäveleksi – myötäpäivään tulee aina <strong>yksi ylennysmerkki (♯)</strong> lisää. Vastapäivään kuljetaan kvinttejä alas eli yhtä hyvin <strong>kvartteja</strong> ylös (<code>C → F → B → Es → As → Des → Ges</code>): jännite pehmenee askel askeleelta, ja joka askeleella tulee <strong>yksi alennusmerkki (♭)</strong> lisää.
+      </p>
+      <p>
+        Kuuden askelen jälkeen kummassakin suunnassa ylennys- ja alennusmerkkien puolet kohtaavat <strong>kello kuuden kohdalla (Fis / Ges)</strong>, missä 6 ylennysmerkkiä ja 6 alennusmerkkiä soivat tasavireisessä virityksessä täsmälleen samoilla pianon koskettimilla. 12 kvintin jälkeen olet taas C:ssä (<strong>enharmoninen vastaavuus</strong>). 12 irrallisen asteikon sijaan saat yhden ainoan musiikillisen kompassin!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Myötäpäivään (+1 ♯) • kvinttejä ylös</h5>
+          <p><code>C → G → D → A → E → H → Fis</code><br>Sointi kirkastuu askel askeleelta. Duurisävellajien muistilause: <em>”Gorilla Dippasi Ananaksen Etikkaan Hirveän Fiksusti”</em>. Ylennysmerkkien järjestys: <code>Fis – Cis – Gis – Dis – Ais – Eis</code>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Vastapäivään (+1 ♭) • kvartteja ylös</h5>
+          <p><code>C → F → B → Es → As → Des → Ges</code><br>Väri lämpenee ja rentoutuu. Duurisävellajien muistilause: <em>”Flamingon Bussissa Eeva Antoi Delfiinille Grahamleipää”</em>. Alennusmerkkien järjestys: <code>B – Es – As – Des – Ges – Ces</code>.</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. Miten sitä luetaan</span>
+            <span class="k-ratio-chip">Kellotaulun logiikka</span>
+          </div>
+          <h4>Opi lukemaan ja käyttämään ympyrää 20 sekunnissa</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Ulkokehällä duurisävellajit, sisäkehällä rinnakkaismollit:</strong> Jokaisessa lohkossa on duurisävellaji ja suoraan sen alla <strong>rinnakkaismolli</strong> (<code>C / Am</code>, <code>G / Em</code>, <code>D / Hm</code>…). Niissä on <em>täsmälleen samat 7 säveltä ja sama etumerkintä</em> – mollin keskus on vain 3 puolisävelaskelta alempana (6. aste / <em>La</em>).</li>
+          <li><strong>Sekunnin niksi ylennysmerkeille:</strong> Katso etumerkinnän <em>viimeistä ylennysmerkkiä</em> ja nouse <strong>puolisävelaskel</strong> – siinä on duurisävellajin toonika! (Esim. 2 ylennysmerkkiä <code>Fis, Cis</code> → puolisävelaskel <code>Cis</code>:n yläpuolella = <strong>D-duuri</strong>.)</li>
+          <li><strong>Sekunnin niksi alennusmerkeille:</strong> Etumerkinnän <em>toiseksi viimeinen alennusmerkki</em> on suoraan duurisävellajin nimi! (Esim. 3 alennusmerkkiä <code>B, Es, As</code> → toiseksi viimeinen on <strong>Es-duuri</strong>; vain <code>1♭ = F-duuri</code> opetellaan erikseen.)</li>
+          <li><strong>Lue vasen, keskus ja oikea kuin karttaa:</strong> Valitsemasi lohko on aina <code>I</code> (koti). Sen vasen naapuri on aina <strong>subdominantti (IV)</strong> ja oikea naapuri aina <strong>dominantti (V)</strong>!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. Miksi siitä on niin paljon hyötyä</span>
+            <span class="k-ratio-chip">Käytännön hyöty musiikissa</span>
+          </div>
+          <h4>Mikä muuttuu helpommaksi, kun ymmärrät kvinttiympyrän?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. Valmis sointukartta säveltämiseen ja jameihin</strong> Katso yllä olevan ympyrän korostettua kolmen lohkon palaa: toonika sekä sen vasen ja oikea naapuri antavat <strong>kaikki sävellajin 6 tärkeintä omaa sointua</strong> (ulkona <code>IV – I – V</code>, sisällä <code>ii – vi – iii</code>)! Tuhannet pop-, rock-, folk- ja gospelhitit eivät käytä mitään muuta.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. Vaivatonta transponointia ja capon käyttöä</strong> Liian korkea laulaa? Siirrä kolmen lohkon palaa ympyrällä myötä- tai vastapäivään – suhteet pysyvät samoina (C:n <code>I–V–vi–IV</code> siirtyy suoraan muotoon <code>G–D–Em–C</code> tai <code>F–C–Dm–B</code>).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. Luontevia sävellajin vaihtoja (modulaatioita)</strong> Vierekkäisissä lohkoissa eroaa <strong>vain yksi sävel</strong> (6 seitsemästä on yhteisiä!), joten modulaatio säkeistöstä väliosaan tuntuu saumattomalta. Hyppy suoraan ympyrän yli (6 askelta / tritonus) vaihtaa lähes kaikki sävelet ja yllättää kuin elokuvassa.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. Nopeampaa kuulemista ja lukemista</strong> Huomaa, miten jazzin ja popin tutut kulut (<code>iii – vi – ii – V – I</code>) kulkevat ympyrällä <em>vastapäivään</em> lohko kerrallaan! Korvasi alkaa ennakoida sointujen pohjasäveliä kuin kartalta eikä arvaa sokkona.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. Harjoituksia</span>
+            <span class="k-ratio-chip">Soita ja kuuntele</span>
+          </div>
+          <h4>4 tehokasta tapaa harjoitella kvinttiympyrällä</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Murra ”vain C ja G” -tottumus:</strong> Ota mikä tahansa uusi kuvio, asteikko tai sointukulku ja siirry joka päivä askel myötäpäivään (<code>C → G → D → A</code>) tai vastapäivään puhaltajille mukavien alennusmerkkisävellajien läpi (<code>F → B → Es → As</code>). 12 päivässä olet käynyt läpi koko koskettimiston tai otelaudan.</li>
+          <li><strong>Kuuntele kvinttikulkuja (<code>vi–ii–V–I</code>):</strong> Kulje taaksepäin kohti kello kahtatoista: jokainen sointu toimii pienenä dominanttina, joka vetää seuraavaan lohkoon! Soita alta, niin kuulet tämän vetovoiman C-duurissa.</li>
+          <li><strong>Lainaa naapurin väri (välidominantit):</strong> Soitat C-duurissa ja haluat enemmän nostetta ennen <code>G:tä (V)</code>? Siirry askel myötäpäivään ja poimi <code>Fis</code>, niin mollimuotoinen <code>ii (Dm)</code> muuttuu kirkkaaksi soinnuksi <strong>D7 (V/V)</strong>, joka osoittaa suoraan G:hen!</li>
+          <li><strong>Vertaa lämmintä ja kirkasta vetoa kappaleissa:</strong> Liike ympyrällä vasemmalle (<code>I → IV → ♭VII</code>) kuulostaa maanläheiseltä, sielukkaalta ja rennolta; nousu oikealle (<code>I → V → V/V</code>) lisää jännitystä ja kirkkautta.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Kuuntele ympyrän vetovoima (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Kuuntele nousu myötäpäivään (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

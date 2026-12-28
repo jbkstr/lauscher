@@ -20,7 +20,8 @@ registerArticle({
     "ur": "ڈورین موڈ سانتانا جیسا کیوں لگتا ہے؟",
     "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟",
     sv: "Varför låter dorisk som Santana?",
-    el: "Γιατί ο δώριος θυμίζει Santana;"
+    el: "Γιατί ο δώριος θυμίζει Santana;",
+    fi: "Miksi doorinen kuulostaa Santanalta?"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "ایک سُر فرق پیدا کرتا ہے: یوں آپ موڈز کو ان کے خاص سُر سے پہچانتے ہیں",
     "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة",
     sv: "En enda ton gör skillnaden: så känner du igen kyrkotonarter på deras karaktärston",
-    el: "Μία μόνο νότα κάνει τη διαφορά: έτσι αναγνωρίζεις τους τρόπους από τη χαρακτηριστική τους νότα"
+    el: "Μία μόνο νότα κάνει τη διαφορά: έτσι αναγνωρίζεις τους τρόπους από τη χαρακτηριστική τους νότα",
+    fi: "Yksi ainoa sävel ratkaisee: näin tunnistat moodit niiden tunnussävelestä"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "موڈز اور آواز کا رنگ",
     "ar": "الأنماط ولون الصوت",
     sv: "Modus & klangfärg",
-    el: "Τρόποι και ηχόχρωμα"
+    el: "Τρόποι και ηχόχρωμα",
+    fi: "Moodit ja sointiväri"
   }),
   render: articleBody(html({
     de: `
@@ -1388,6 +1391,95 @@ registerArticle({
             <li><strong>Πρώτα αποφάσισε μείζονα ή ελάσσονα:</strong> Η τρίτη πάνω από τη θεμέλιο κόβει αμέσως τις επιλογές στη μέση.</li>
             <li><strong>Βάλε το χαλί θεμέλιου:</strong> Πάνω από μια κρατημένη θεμέλιο ακούς πολύ πιο καθαρά κάθε τριβή της χαρακτηριστικής νότας.</li>
             <li><strong>Μουρμούρισε τη θεμέλιο:</strong> Πρόσεξε ποια νότα σου φαίνεται «ξένη, αλλά όμορφη». Σχεδόν πάντα είναι η χαρακτηριστική νότα.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Moodien kuuleminen</span>
+        <h2>Seitsemän väriä samoista seitsemästä sävelestä</h2>
+        <p class="article-lead">
+          Soita pianolla vain valkoisia koskettimia – kerran C:stä C:hen, kerran D:stä D:hen. Sävelet ovat täsmälleen samat, ja silti toinen kuulostaa lastenlaululta ja toinen Santanan kappaleelta <em>”Oye Como Va”</em>. Syy: kun perussävel siirtyy, koti siirtyy sen mukana ja puolisävelaskeleet osuvat eri paikkoihin. Juuri se antaa jokaiselle moodille oman värin.
+        </p>
+
+        <h3>Niksi: vertaa aina duuriin tai molliin</h3>
+        <p>
+          Kukaan ei opettele seitsemää asteikkoa korvakuulolta erikseen. Harjaantunut korva kysyy sen sijaan kaksi kysymystä: <strong>Kuulostaako kotisointu duurilta vai mollilta?</strong> Ja sitten: <strong>Mikä yksi sävel eroaa tavallisesta duurista tai mollista?</strong> Sitä säveltä kutsutaan <strong>tunnussäveleksi</strong> – se on moodin koko persoona.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lyydinen = duuri, jossa on ♯4</h5>
+            <p>Ylennetty neljäs aste nostaa duurin irti maasta: leijuva, ihmettelevä, elokuvallinen. Tyypillistä John Williamsin elokuvamusiikille, <em>Simpsonien</em> tunnusmusiikille ja Joe Satrianille.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Tunnusomainen käänne</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Kierto I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Miksolyydinen = duuri, jossa on ♭7</h5>
+            <p>Alennettu seitsemäs aste tekee duurista maanläheisen, rennon ja rokahtavan – ilman johtosävelen painetta. Kuulet sen kappaleissa <em>”Sweet Home Alabama”</em> ja <em>”Norwegian Wood”</em> sekä lukemattomissa rock- ja folkriffeissä.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Tunnusomainen käänne</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Kierto I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Doorinen = molli, jossa on ♮6</h5>
+            <p>Suuri seksti valaisee mollia: viileä, groovaava, hieman toiveikas. <em>”Oye Como Va”</em>, Miles Davisin <em>”So What”</em> ja <em>”Scarborough Fair”</em> elävät siitä.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Tunnusomainen käänne</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Kierto i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Fryyginen = molli, jossa on ♭2</h5>
+            <p>Alennettu toinen aste aivan perussävelen yläpuolella kuulostaa synkältä, espanjalaiselta ja uhkaavalta – flamenco ja metalliriffit rakastavat sitä.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Tunnusomainen käänne</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Kierto i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Naapurit, joilla on vain yksi ero</h3>
+        <p>Useimmat sekaannukset syntyvät kahden moodin välillä, jotka eroavat vain yhdestä sävelestä. Kuuntele parit peräkkäin, kaikki C:stä alkaen:</p>
+        <p><strong>Jooninen ↔ lyydinen:</strong> vain neljäs aste (F tai Fis)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jooninen</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C-lyydinen</button>
+        </div>
+        <p><strong>Jooninen ↔ miksolyydinen:</strong> vain seitsemäs aste (H tai B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-jooninen</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-miksolyydinen</button>
+        </div>
+        <p><strong>Aiolinen ↔ doorinen:</strong> vain kuudes aste (As tai A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-aiolinen</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C-doorinen</button>
+        </div>
+        <p><strong>Aiolinen ↔ fryyginen:</strong> vain toinen aste (D tai Des)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-aiolinen</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-fryyginen</button>
+        </div>
+
+        <h3>Kirkkaasta tummaan</h3>
+        <p>
+          Kun järjestät seitsemän moodia sen mukaan, montako säveltä niissä on alennettu lyydiseen verrattuna, saat tikapuut kirkkaimmasta tummimpaan: <strong>lyydinen → jooninen → miksolyydinen → doorinen → aiolinen → fryyginen → lokrinen</strong>. Jokainen askel oikealle alentaa täsmälleen yhden sävelen. Lokrinen on aivan alimpana: vähennetyn kvintin takia sillä ei ole vakaata kotisointua, ja sitä kuulee lähinnä metallissa ja jazzissa.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Siirry moodien tietosivulle →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Vinkkejä moodiharjoituksiin</h4>
+          <ul class="article-steps-list">
+            <li><strong>Päätä ensin, onko kyse duurista vai mollista:</strong> Terssi perussävelen yläpuolella puolittaa vaihtoehdot heti.</li>
+            <li><strong>Kytke perussävelen borduna päälle:</strong> Pitkän perussävelen päällä kuulet tunnussävelen jokaisen hankauksen paljon selvemmin.</li>
+            <li><strong>Hyräile perussäveltä mukana:</strong> Huomaa, mikä sävel tuntuu ”vieraalta mutta kauniilta”. Se on melkein aina tunnussävel.</li>
           </ul>
         </div>
       </div>

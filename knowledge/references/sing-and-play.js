@@ -1820,5 +1820,121 @@ registerRenderers("singAndPlay", {
       <p class="k-tip"><strong>Συμβουλή για τον Lauscher:</strong> Στις ασκήσεις <strong>Σολφέζ</strong> και <strong>Μελωδίες</strong> τραγούδησε τη νότα-στόχο δυνατά <em>πριν</em> πατήσεις το πλήκτρο. Έτσι αυτί, φωνή και χέρια γίνονται ένα αντανακλαστικό.</p>
     </article>
   `;
+},
+  fi: function renderSingAndPlayReferenceHTML_FI() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Miksi koordinaatio takkuaa</span>
+        <span class="k-ratio-chip">Automaatio ja huomio</span>
+      </div>
+      <h4>Miksi laulaminen soittaessa tuntuu aluksi niin vaikealta</h4>
+      <p>
+        Heti kun soitat ja laulat yhtä aikaa, kaksi erillistä järjestelmää jakaa saman sykkeen: <strong>kätesi</strong> (liikemuisti, soinnut, komppaus) ja <strong>äänesi</strong> (hengitys, sävelkorkeus, sanat). Työmuisti ei pysty ohjaamaan tarkasti kahta <em>aivan uutta</em> kuviota yhtä aikaa.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Ainakin toisen täytyy kulkea itsestään</strong> Kun ääni ja kädet törmäävät, aivosi ohjaavat vielä molempia tietoisesti. Ratkaisu: harjoittele säestystä (tai laulumelodiaa), kunnes se kulkee itsestään kuin portaiden nousu.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Rytmi ennen sävelkorkeutta</strong> Useimmat jumit johtuvat rytmistä, eivät vääristä sävelistä! Kun tavu osuu lyöntien väliin, kädet pysähtyvät – ellei molempia rytmejä ole selvitetty ensin.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Hyräile ensin ”la” tai ”duu”</strong> Sanojen muistaminen vie valtavasti kapasiteettia. Kun hyräilet melodian ensin yhdellä neutraalilla tavulla, huomio vapautuu sävelkorkeuteen ja grooveen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Yksi yhteinen sisäinen syke</strong> Anna jalan kevyen naputuksen tai metronomin olla pomo – ääni ei juokse käden perässä eikä käsi odota ääntä; <em>molemmat</em> lukittuvat sykkeeseen.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Näin harjoittelet tehokkaasti: 5 askelta</span>
+        <span class="k-ratio-chip">Askel askeleelta</span>
+      </div>
+      <h4>Toimiva viiden askelen harjoitus mihin tahansa kappaleeseen</h4>
+      <p>
+        Älä aloita aina ensimmäisestä tahdista ja kompastu joka kerta samaan kohtaan, vaan jaa koordinaatio hetkeksi viiteen tarkkaan askeleeseen:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Juttelutesti (kädet kulkemaan itsestään):</strong> Kierrätä pelkkää groovea tai sointukuviota 1–2 minuuttia, kunnes pystyt samalla laskemaan ääneen kahteenkymmeneen tai juttelemaan sujuvasti. Jos kädet takeltelevat puhuessa, harjoittele soitinta ensin 5 minuuttia yksin.
+        </li>
+        <li>
+          <strong>2. Puhu sanat rytmissä:</strong> Soita soinnut ja <strong>puhu sanat tarkasti tahdissa</strong> yhdellä mukavalla korkeudella. Ilman melodiaa tunnet heti, mitkä tavut osuvat iskuille ja mitkä lyöntien väliin.
+        </li>
+        <li>
+          <strong>3. Merkitse kiintopisteet:</strong> Merkitse tarkat kohtaamispaikat: <em>”Peukalon bassosävel osuu sanaan ’yö’”</em> tai <em>”sana ’vapaa’ osuu ylöslyöntiin kakkosen ja kolmosen väliin”</em>. Selvien ankkurien ympärillä aivot koordinoivat saumattomasti!
+        </li>
+        <li>
+          <strong>4. Riisu soinnut ja kierrätä 1–2 tahtia:</strong> Aloita <strong>yhdellä sointulyönnillä ykkösellä</strong> ja laula vapaasti sen päällä. Kun se on varmaa, lisää kolmonen ja palauta sitten koko komppi tai murtosointu – aina tiukoissa 1–2 tahdin silmukoissa!
+        </li>
+        <li>
+          <strong>5. Hidastus (60 %) ja ”haamulaulu”:</strong> Puolita tempo lähes kokonaan. Hankalissa kohotahdeissa muodosta melodia ensin äänettömästi huulilla tai mielessäsi samalla kun soitat, hyräile seuraavalla kierroksella hiljaa ja laula sitten täydellä äänellä.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Itsenäisyysharjoituksia joka päivälle</span>
+        <span class="k-ratio-chip">Kokeile heti</span>
+      </div>
+      <h4>6 kohdennettua harjoitusta koordinaatioon ja itsenäisyyteen</h4>
+      <p>
+        Vain 5–8 minuuttia yhtä tai kahta näistä ennen omia kappaleita vahvistaa itsenäisyyttä paljon nopeammin kuin sinnikäs toistaminen:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>Harjoitus 1 – Puhu ja laske:</strong> Soita tasaista neljän soinnun kulkua (<code>I – V – vi – IV</code>) rauhallisella kompilla ja lue samalla kappale tekstiä ääneen tai laske takaperin 20:stä 1:een. Sääntö: groove ei saa horjua milliäkään.
+        </li>
+        <li>
+          <strong>Harjoitus 2 – Ykkösen ankkuri:</strong> Soita jokainen sointu kerran ykkösellä (pitkänä kokonuottina) ja laula koko säkeistö sen päällä. Kehittää fraseerausta, hengityksen hallintaa ja kiireettömiä soinnunvaihtoja.
+        </li>
+        <li>
+          <strong>Harjoitus 3 – Viritys bordunaan:</strong> Pidä soittimellasi avointa perussävelen ja kvintin bordunaa (<code>C3 + G3</code>) ja laula sen päällä melodioita tai intervalleja. Kehittää äänen itsenäisyyttä ilman, että vasen käsi häiritsee.
+        </li>
+        <li>
+          <strong>Harjoitus 4 – Ennakot ja ”4 ja” -ansa:</strong> Popissa ja soulissa laulu alkaa usein puoli iskua <em>etuajassa</em> (kohdassa <code>4 ja</code>), kun kitara tai piano vaihtaa vasta ykkösellä. Taputa tasaisia neljäsosia ja laula fraaseja, jotka alkavat täsmälleen ”ja”-kohdasta.
+        </li>
+        <li>
+          <strong>Harjoitus 5 – Liikkuva basso ja pitkä laulusävel:</strong> Soita yksinkertaista bassokulkua (esim. <code>C – F – G – C</code>) ja pidä laulaen yhtä säveltä (<code>G</code>, joka on F:n päällä hetken nooni) – tai toisin päin: pidä yhtä sointua ja laula asteikkoja rauhassa ylös ja alas.
+        </li>
+        <li>
+          <strong>Harjoitus 6 – 20 sekunnin puhelintesti:</strong> Äänitä puhelimella yksi lyhyt silmukka ja kuuntele se heti. Ulkopuolelta kuulet heti piilossa olleet pudonneet iskut ja kiirehtimisen.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Harjoitus 1: groove puheen alle</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Harjoitus 3: borduna + melodia</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Harjoitus 4: syke ja ennakko</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Harjoitus 5: liikkuva basso, pitkä sävel</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Soitinkohtaisia vinkkejä ja tavallisia ansoja</span>
+        <span class="k-ratio-chip">Kitara, piano ja laulu</span>
+      </div>
+      <h4>Vinkkejä, jotka säästävät viikkojen turhautumiselta</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Kitara: pidä heiluri liikkeessä</strong> Lyöntikäsi on katkeamaton metronomin heiluri (<em>alas – ylös – alas – ylös</em>). Älä pysäytä kättä edes tauoissa tai laulun synkopoiduissa kohotahdeissa – anna sen kulkea kielten ohi ilmassa.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Piano: yksi rytmikerros kerrallaan</strong> Aloita pelkästään <em>vasemman käden pohjasävelillä ykkösellä + laululla</em>. Lisää sitten oikean käden rauhalliset kolmisoinnut iskuille 1 ja 3. Vilkas kahdeksasosakomppi tai vastaäänet tulevat vasta aivan lopuksi.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Transponoi mukavaan äänialaan</strong> Ponnistelu liian korkeilla sävelillä sekoittaa heti myös käsien koordinaation. Käytä rohkeasti <strong>capoa</strong> tai transponoi ±2 puolisävelaskelta, niin ääni kantaa vaivatta.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Suunnittele hengitykset kuin nuotit</strong> Kompastukset osuvat usein juuri säkeiden väliin eikä keskelle tahtia! Varaa ennen kertosäkeen alkua yksi tarkoituksellinen neljäsosan hengitys samalla, kun soitin jatkaa tasaisesti alla.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscherin lisävinkki:</strong> Kokeile harjoituksissa <strong>Solmisaatio</strong> ja <strong>Melodiat</strong> laulaa haettu sävel ääneen <em>ennen</em> kuin napautat kosketinta – näin korva, ääni ja kädet kytkeytyvät yhdeksi refleksiksi.</p>
+    </article>
+  `;
 }
 });

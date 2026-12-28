@@ -595,6 +595,7 @@ fi
 ANDROID_JAVA_DIR="$TARGET_DIR/android/app/src/main/java/de/jbkstr/lauscher"
 RAW_PLUGIN_SRC="$REPO_ROOT/scripts/android/RawAudioTunerPlugin.java"
 MIDI_PLUGIN_SRC="$REPO_ROOT/scripts/android/MidiInputPlugin.java"
+WAKE_GUARD_SRC="$REPO_ROOT/scripts/android/WebViewWakeGuard.java"
 WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"
 WIDGETS_RES_DIR="$REPO_ROOT/scripts/android/res"
 if [ -d "$ANDROID_JAVA_DIR" ]; then
@@ -604,6 +605,7 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
   if [ -f "$MIDI_PLUGIN_SRC" ]; then
     cp "$MIDI_PLUGIN_SRC" "$ANDROID_JAVA_DIR/MidiInputPlugin.java"
   fi
+  cp "$WAKE_GUARD_SRC" "$ANDROID_JAVA_DIR/WebViewWakeGuard.java"
   if [ -d "$WIDGETS_JAVA_DIR" ]; then
     for JAVA_FILE in "$WIDGETS_JAVA_DIR"/*.java; do
       [ -f "$JAVA_FILE" ] || continue
@@ -611,8 +613,8 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
     done
   fi
   MAIN_ACTIVITY="$ANDROID_JAVA_DIR/MainActivity.java"
-  # Marker LAUSCHER_TEXT_ZOOM_LOCK: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden
-  if [ -f "$MAIN_ACTIVITY" ] && { ! grep -q "RawAudioTunerPlugin" "$MAIN_ACTIVITY" || ! grep -q "MidiInputPlugin" "$MAIN_ACTIVITY" || ! grep -q "LauscherWidgetsPlugin" "$MAIN_ACTIVITY" || ! grep -q "LAUSCHER_TEXT_ZOOM_LOCK v2" "$MAIN_ACTIVITY"; }; then
+  # Marker LAUSCHER_MAIN_ACTIVITY: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden
+  if [ -f "$MAIN_ACTIVITY" ] && ! grep -q "LAUSCHER_MAIN_ACTIVITY v3" "$MAIN_ACTIVITY"; then
     cat > "$MAIN_ACTIVITY" <<'EOF'
 package de.jbkstr.lauscher;
 
@@ -622,7 +624,10 @@ import android.webkit.WebView;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 
+// LAUSCHER_MAIN_ACTIVITY v3: von scripts/sync-android.sh geschrieben
 public class MainActivity extends BridgeActivity {
+    private WebViewWakeGuard wakeGuard;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RawAudioTunerPlugin.class);
@@ -644,20 +649,33 @@ public class MainActivity extends BridgeActivity {
     public void onResume() {
         super.onResume();
         lockWebViewTextZoom();
+        WebView webView = findWebView();
+        if (webView == null) return;
+        if (wakeGuard == null) wakeGuard = new WebViewWakeGuard(webView);
+        wakeGuard.onResume();
     }
 
-    // LAUSCHER_TEXT_ZOOM_LOCK v2: Die Android-WebView skaliert Texte sonst mit der Systemschriftgröße,
+    @Override
+    public void onPause() {
+        if (wakeGuard != null) wakeGuard.onPause();
+        super.onPause();
+    }
+
+    private WebView findWebView() {
+        Bridge activeBridge = getBridge();
+        return activeBridge == null ? null : activeBridge.getWebView();
+    }
+
+    // Die Android-WebView skaliert Texte sonst mit der Systemschriftgröße,
     // feste Pixelmaße (Kacheln, Schalter, Leisten) aber nicht – das Layout weicht dann von iOS ab
     // (WKWebView übernimmt die Systemschrift ebenfalls nicht). So zeigen beide Apps dasselbe Layout.
     private void lockWebViewTextZoom() {
-        Bridge activeBridge = getBridge();
-        if (activeBridge == null) return;
-        WebView webView = activeBridge.getWebView();
+        WebView webView = findWebView();
         if (webView != null) webView.getSettings().setTextZoom(100);
     }
 }
 EOF
-    echo "  → MainActivity geschrieben (Plugins & Widget-Intents registriert, Text-Zoom wie unter iOS fixiert)"
+    echo "  → MainActivity geschrieben (Plugins & Widget-Intents registriert, Text-Zoom wie unter iOS fixiert, Neuzeichnen nach Rückkehr)"
   fi
 fi
 
@@ -673,6 +691,26 @@ if [ -d "$WIDGETS_RES_DIR" ] && [ -d "$TARGET_DIR/android/app/src/main/res" ]; t
     cp "$RES_SUB"/* "$DEST_SUB/"
   done
   echo "  → Android-Widget-Ressourcen übernommen"
+fi
+
+# Fensterhintergrund der App: Capacitors Vorlage nimmt das AppCompat-Grau (#FAFAFA / #303030). Es ist zu sehen, solange
+# die WebView noch nichts gezeichnet hat. SystemBars setzt den Hintergrund immer wieder aus dem Theme, deshalb hier im Theme.
+STYLES_XML="$TARGET_DIR/android/app/src/main/res/values/styles.xml"
+if [ -f "$STYLES_XML" ]; then
+  python3 - "$STYLES_XML" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+item = '<item name="android:windowBackground">@color/lauscher_window_background</item>'
+match = re.search(r'(<style\b[^>]*\bname="AppTheme\.NoActionBar"[^>]*>)(.*?)([ \t]*</style>)', s, re.DOTALL)
+if not match:
+    print("  ⚠ Style AppTheme.NoActionBar nicht gefunden – Fensterhintergrund nicht gesetzt")
+elif item not in match.group(2):
+    body = re.sub(r'[ \t]*<item name="android:windowBackground">.*?</item>\r?\n?', "", match.group(2), flags=re.DOTALL)
+    s = s[:match.start()] + match.group(1) + body + f"        {item}\n" + match.group(3) + s[match.end():]
+    open(path, "w", encoding="utf-8").write(s)
+    print("  → Fensterhintergrund der App in styles.xml gesetzt")
+PYEOF
 fi
 
 # App-Icon (adaptiv + Legacy, erzeugt von scripts/build-app-icons.py) ins Android-Projekt übernehmen.

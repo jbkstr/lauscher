@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "ur": "طریقہ کار • ٹیبلیچر",
     "ar": "كيف يعمل • التابلاتشر",
     sv: "Guide • Tabulatur",
-    el: "Οδηγός • Ταμπλατούρα"
+    el: "Οδηγός • Ταμπλατούρα",
+    fi: "Näin se toimii: Tabulatuuri"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "ur": "«ٹیب میں کورڈز» کیسے کام کرتا ہے",
     "ar": "كيف يعمل تمرين «التآلفات في التابلاتشر»",
     sv: "Så fungerar ”Ackord i tabb”",
-    el: "Πώς λειτουργούν οι «Συγχορδίες στην ταμπλατούρα»"
+    el: "Πώς λειτουργούν οι «Συγχορδίες στην ταμπλατούρα»",
+    fi: "Näin ”Soinnut tabulatuurina” toimii"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     "ur": "ٹیب میں کورڈ اعداد کی ایک شکل بناتا ہے۔ یہاں آپ ہر عدد الگ پڑھنے کے بجائے اس شکل کو ایک نظر میں پہچاننا سیکھتے ہیں۔",
     "ar": "في التابلاتشر يرسم التآلف شكلًا من الأرقام. هنا تتعلّم التعرّف على هذا الشكل بنظرة واحدة، بدل قراءة كل رقم وحده.",
     sv: "I en tabb är ett ackord ett mönster av siffror. Här lär du dig känna igen mönstret med en enda blick i stället för att läsa varje siffra.",
-    el: "Στην ταμπλατούρα μια συγχορδία είναι μια εικόνα από αριθμούς. Εδώ μαθαίνεις να την αναγνωρίζεις με μια ματιά, χωρίς να διαβάζεις κάθε αριθμό."
+    el: "Στην ταμπλατούρα μια συγχορδία είναι μια εικόνα από αριθμούς. Εδώ μαθαίνεις να την αναγνωρίζεις με μια ματιά, χωρίς να διαβάζεις κάθε αριθμό.",
+    fi: "Tabulatuurissa sointu on lukujen kuvio. Täällä opit tunnistamaan sen yhdellä silmäyksellä etkä lue jokaista lukua erikseen."
   }),
   sections: html({
     de: `
@@ -488,6 +491,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>Μία συγχορδία, πολλά σχήματα</h4>
         <p>Κάθε συγχορδία παίζεται σε πολλά σημεία. Στα επίπεδα 1 έως 3 βλέπεις πάντα το ίδιο σχήμα, στο επίπεδο 4 μερικές συγχορδίες εμφανίζονται σε δύο σημεία. Περισσότερα θα βρεις στην ταστιέρα, στα «Εργαλεία».</p>
+      </div>
+    `,
+    fi: `
+      <h3>Näin kierros etenee</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Katso:</strong> Päällekkäiset luvut soitat yhtä aikaa, vierekkäiset näppäät yksitellen. Jos viivalla ei ole lukua, kieli on hiljaa.</li>
+        <li><strong>2. Kuuntele halutessasi:</strong> <strong>Kuuntele sointu</strong> soittaa soinnun. Näin kuulet myös, onko se duurin vai mollin sävyinen.</li>
+        <li><strong>3. Vastaa:</strong> Napauta sopivaa nimeä. Näyttämöllä näet sen jälkeen, mitä säveliä soinnussa on.</li>
+        <li><strong>4. Virheet:</strong> Näyttämöllä kerrotaan, mistä valitsemasi soinnun tunnistaa. <strong>Valintasi</strong> ja <strong>Haettu</strong> -painikkeilla vertaat, miltä ne kuulostavat.</li>
+      </ul>
+
+      <h3>Neljä tasoa</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1, avosoinnut:</strong> Kahdeksan sointua, joissa on vapaita kieliä, ensin yhtä aikaa ja sitten sävel kerrallaan.</li>
+        <li><strong>Taso 2, septimisoinnut:</strong> Kahdeksan avosointua, joissa on septimi. Se tuo sointiin jännitettä.</li>
+        <li><strong>Taso 3, murtosoinnut:</strong> Tasojen 1 ja 2 soinnut näppäilykuvioina. Kokoa luvut mielessäsi takaisin yhdeksi soinnuksi.</li>
+        <li><strong>Taso 4, barré- ja voimasoinnut:</strong> Näitä otteita voi siirtää, ja nimi siirtyy mukana. Voimasoinnussa on vain pohjasävel ja kvintti, joten se ei ole duuri eikä molli.</li>
+      </ul>
+
+      <h3>Mihin kannattaa kiinnittää huomiota</h3>
+      <ul class="article-steps-list">
+        <li><strong>Matalin luku:</strong> Tämän harjoituksen kaikissa soinnuissa matalin sävel on pohjasävel.</li>
+        <li><strong>Samat luvut, eri kielet:</strong> E-duurilla ja a-mollilla on lähes sama kuvio. a-mollissa se on yhtä viivaa ylempänä.</li>
+        <li><strong>Duuri vai molli:</strong> Eron tekee yksi ainoa luku, yhden nauhan verran.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Yksi sointu, monta otetta</h4>
+        <p>Jokaisen soinnun voi soittaa monessa paikassa. Tasoilla 1–3 näet aina saman otteen, tasolla 4 jotkin soinnut esiintyvät kahdessa paikassa. Lisää löydät otelaudalta kohdasta ”Työkalut”.</p>
       </div>
     `
   })

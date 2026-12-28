@@ -20,7 +20,8 @@ registerArticle({
     "ur": "وہ اسکیل جو کبھی ختم نہیں ہوتا",
     "ar": "السلم الموسيقي الذي لا ينتهي",
     "sv": "Skalan som aldrig tar slut",
-    "el": "Η κλίμακα που δεν τελειώνει ποτέ"
+    "el": "Η κλίμακα που δεν τελειώνει ποτέ",
+    fi: "Asteikko, joka ei lopu koskaan"
   }),
   subtitle: text({
     "de": "Hör die Shepard-Tonleiter und entdecke, wie drei Stimmen eine endlose Treppe bilden.",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "شیپرڈ اسکیل سنیں اور جانیں کہ تین آوازیں مل کر ایسی سیڑھی کیسے بناتی ہیں جس کا کوئی سرا نہیں۔",
     "ar": "استمع إلى سلّم شيبرد واكتشف كيف تشكّل ثلاثة أصوات درجًا لا نهاية له.",
     "sv": "Lyssna på Shepard-skalan och upptäck hur tre stämmor bildar en oändlig trappa.",
-    "el": "Άκου την κλίμακα του Σέπαρντ και ανακάλυψε πώς τρεις φωνές φτιάχνουν ατελείωτα σκαλοπάτια."
+    "el": "Άκου την κλίμακα του Σέπαρντ και ανακάλυψε πώς τρεις φωνές φτιάχνουν ατελείωτα σκαλοπάτια.",
+    fi: "Kuuntele Shepardin asteikko ja selvitä, miten kolme ääntä rakentaa loputtomat portaat."
   }),
   tag: text({
     "de": "Hörillusion",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "سماعت کا دھوکا",
     "ar": "خداع سمعي",
     "sv": "Ljudillusion",
-    "el": "Ακουστική πλάνη"
+    "el": "Ακουστική πλάνη",
+    fi: "Kuuloharha"
   }),
   render: articleBody(html({
     de: `
@@ -746,6 +749,52 @@ registerArticle({
         <h3>Την επόμενη φορά που θα ακούσεις μουσική</h3>
         <p>Όταν ακούσεις μια μεγάλη άνοδο πριν από το ρεφρέν, πρόσεξε το μπάσο. Ανεβαίνει μαζί με τη μελωδία, κρατά την ίδια νότα ή κάποια στιγμή ξεκινά πάλι πιο χαμηλά; Άκου το απόσπασμα δύο φορές και ακολούθησε διαφορετική φωνή κάθε φορά.</p>
         <p>Στην εξάσκηση με τις συχνότητες μπορείς να μάθεις να ξεχωρίζεις τη χαμηλή, τη μεσαία και την ψηλή περιοχή ακούγοντας μεμονωμένους ημιτονοειδείς ήχους.</p>
+      </div>`,
+    fi: `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Kuuntelukoe</span>
+        <h2>Kuinka korkealle asteikko nousee?</h2>
+        <p class="article-lead">Lauschebär on rakentanut portaat äänestä. Sulje silmäsi ja liikuta kättäsi vähän jokaisella askelmalla. Missä kätesi on, kun viimeinen ääni vaimenee?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>Portaat äänestä</span><span class="demo-action">Soita</span></button>
+        <p>Kuinka paljon korkeammalta viimeinen ääni kuulostaa kuin ensimmäinen? Arvaa. Pienen askelen, oktaavin vai jopa monta oktaavia?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Vain ensimmäinen ja viimeinen ääni</span><span class="demo-action">Soita</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Kuinka pitkälle pääsit?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Olet palannut lähtöpisteeseen. Kahdentoista puolisävelaskelen jälkeen kuulet täsmälleen saman äänen kuin alussa. Tässä esimerkissä kiersit kierroksen kolmesti. Jos kätesi on korkealla ilmassa, harha onnistui.</p>
+          </div>
+        </details>
+
+        <h3>Kuka jatkaa seuraavaksi?</h3>
+        <p>Kuvittele kolme ihmistä laulamassa samaa melodiaa. Yksi laulaa matalalta, toinen oktaavin ylempää ja kolmas vielä oktaavin sitäkin ylempää. Kaikki kolme nousevat yhdessä, puolisävelaskel kerrallaan.</p>
+        <p>Nyt korkein ääni hiljenee hiljenemistään. Samaan aikaan alhaalla alkaa kuulua selvemmin hiljainen matala ääni. Voit seurata nousua, vaikka sointi kokonaisuutena pysyy samalla alueella. Tämä harha on nimeltään <strong>Shepardin asteikko</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Kuuntele kolme kerrosta</h3>
+          <p>Lauschebär käyttää ääninä puhtaita siniääniä. Jokainen pylväs vastaa yhtä kierroksen ääntä. Sen korkeus näyttää, kuinka voimakkaana kerros on mukana. Aloita ylhäältä.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Korkea kerros</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Soita</span></button>
+          <p>Sävelet nousevat ja vaimenevat melkein huomaamatta. Missä kohdassa kadotat ne?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Matala kerros</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Soita</span></button>
+          <p>Tämä alkaa hiljaisuudesta. Kuuletko, miten matalat sävelet nousevat vähitellen esiin?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Keskimmäinen kerros</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Soita</span></button>
+          <p>Tämä ääni on voimakkaimmillaan puolivälissä. Se yhdistää kaksi muuta.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Yksi kierros yhdessä</span><span class="demo-action">Soita</span></button>
+          <p>Lopussa matala ääni on samalla sävelkorkeudella ja yhtä voimakas kuin keskimmäinen ääni alussa. Keskimmäinen on siirtynyt korkean paikalle. Nyt seuraava kierros voi alkaa.</p>
+        </div>
+
+        <h3>Pääseekö myös alaspäin?</h3>
+        <p>Käännä portaat ympäri. Kumman pään täytyy nyt häipyä, jotta lasku voi jatkua?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Portaat alas</span><span class="demo-action">Soita</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Tarkista suunta</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Tällä kertaa matalin ääni häipyy. Ylhäällä tulee mukaan uusi. Jos kuulet vaihdon, kuuntele seuraavalla kerralla vain peräkkäisten äänten välistä etäisyyttä.</p>
+          </div>
+        </details>
+
+        <h3>Kun seuraavan kerran kuuntelet musiikkia</h3>
+        <p>Kiinnitä huomiota bassoon, kun musiikki seuraavan kerran nousee pitkään kohti kertosäettä. Nouseeko basso melodian mukana, pysyykö se yhdellä sävelellä vai alkaako se matkan varrella uudelleen alempaa? Soita kohta kahdesti ja seuraa joka kerta eri ääntä.</p>
+        <p>Taajuusharjoituksissa voit harjoitella matalan, keskimmäisen ja korkean alueen erottamista yksittäisillä siniäänillä.</p>
       </div>`
   }))
 });

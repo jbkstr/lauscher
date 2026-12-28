@@ -1904,5 +1904,118 @@ registerRenderers("vocals", {
       </div>
     </article>
   `;
+},
+  fi: function renderVocalsReferenceHTML_FI() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Ihmisääni</span>
+        <span class="k-ratio-chip">Ensimmäinen soitin</span>
+      </div>
+      <h4>Miten ihmisen ääni synnyttää soinnin</h4>
+      <p>Äänessäsi on kolme mekaanis-akustista järjestelmää yhdessä elävässä soittimessa. Toisin kuin kitaralla tai huilulla, sen ”runko” muuttaa muotoaan millisekunneissa – ja muovaa yhtä aikaa sävelkorkeutta, voimakkuutta, yläsäveliä sekä vokaaleja ja konsonantteja.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Voimanlähde (hengitys ja tuki)</strong> Sisäänhengityksessä <em>pallea</em> laskeutuu ja antaa keuhkoille tilaa. Laulaessa vatsa- ja kylkivälilihakset säätelevät tasaista <em>äänihuulten alapuolista ilmanpainetta</em> (”hengitystuki”) – kurkkua ei puristeta.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Värähtelijä (kurkunpää ja äänihuulet)</strong> Kurkunpäässä on kaksi joustavaa <em>äänihuulta</em>. Ilmavirta tuo ne lempeästi yhteen ja avaa ne taas (100–1 000 kertaa sekunnissa, apuna <em>Bernoullin ilmiö</em>), ja syntyy raaka, yläsävelistä rikas surina.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Resonaattori (ääniväylä ja formantit)</strong> Nielu, suu ja nenäontelo suodattavat surinan. Kieli, leuka, huulet ja pehmeä kitalaki siirtävät akustisia resonanssihuippuja, <em>formantteja</em> – ja lämmin ”U” muuttuu kirkkaaksi ”I”:ksi.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Laulajan formantti ( 3 000 Hz)</strong> Koulutetut klassiset laulajat keskittävät alanielua avartamalla energiaa noin 2,8–3,2 kilohertsin alueelle – juuri siihen, missä orkesterin spektrissä on aukko – ja yksi vahvistamaton oopperaääni kuuluu 80 soittimen yli!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Kuuntele kuoron vokaalisointu</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Rekisterit ja tekniikat</span>
+        <span class="k-ratio-chip">Äänen värit</span>
+      </div>
+      <h4>Äänen rekisterit ja laulutekniikat</h4>
+      <p>Äänesi muuttuu täysin sen mukaan, mitkä kurkunpään lihakset ovat mukana ja värähteleekö äänihuuli koko paksuudeltaan vai vain ohuesta reunastaan:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Rintaääni (modaalirekisteri, M1)</strong> Äänihuulten koko lihasmassa värähtelee. Syntyy lämmin, tukeva, yläsävelistä rikas ääni – luonnollinen puherekisterimme ja matalan ja keskialueen voima.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Pää-ääni ja falsetti (M2)</strong> Äänihuulet pitenevät ja ohenevat, ja lähinnä niiden herkät reunat värähtelevät. Ääni on kevyempi, huilumainen ja leijuva (sulava lyyrinen pää-ääni tai selvästi ilmava <em>falsetti</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Miksattu ääni (mix / voix mixte)</strong> Yhdistää rekisterit sulavasti <em>passaggion</em> (rekisterinvaihdoksen) yli. Tasapainoinen lihastyö pitää sointivärin yhtenäisenä matalalta korkealle ilman äkillistä murtumista.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belttaus (pop, musikaali, gospel)</strong> Vie rintaäänen täyteläisyyden korkealle vahvan hengitystuen ja kirkkaiden vokaalien avulla – rohkea, suora preesens, tyypillisesti noin D5–F5:een (naiset) tai A4–C5:een (miehet) asti.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong> Rento, luonnollinen sävelkorkeuden ja voimakkuuden säännöllinen värinä, noin 5–7 Hz. Tuo lämpöä pitkiin säveliin ja auttaa sooloääntä erottumaan yhtyeestä.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat ja ylä-äänilaulu</strong> Jazzin <em>scat</em> jäljittelee puhallinsooloja rytmisillä tavuilla (”shuu-bi-duu”). <em>Ylä-äänilaulussa (kurkkulaulussa)</em> kielen tarkka asento vahvistaa kapean yläsävelen bordunan päällä, kunnes kaksi säveltä kuuluu yhtä aikaa!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Kuorosatsi (SATB)</span>
+        <span class="k-ratio-chip">Stemmat ja äänialat</span>
+      </div>
+      <h4>Kuoron sisällä: SATB-stemmat ja äänialat</h4>
+      <p>Sekakuorot kaikkialla maailmassa noudattavat <strong>SATB</strong>-jakoa – nimi tulee neljästä pää-äänestä ylhäältä alas. Suuret sinfoniakuorot jakavat jokaisen stemman usein vielä kahtia, I (korkeampi) ja II (matalampi), jolloin ääniä on kahdeksan: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopraano (S) • tavallinen ääniala C4–C6</strong> Korkein nais- tai lapsiääni. Kantaa yleensä päämelodiaa, sointujen ylimpiä säveliä ja kirkasta hohtoa.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Altto (A) • tavallinen ääniala F3–E5</strong> Matalampi nais- tai lapsiääni (tai kontratenori). Tuo soinnun sisään lämpöä (terssejä, septimejä, täyteläisiä pidätyksiä) aivan melodian alapuolella.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenori (T) • tavallinen ääniala C3–A4</strong> Korkea miesääni (kirjoitetaan usein G-avaimelle, soi oktaavia matalammalta!). Yhdistää ylä- ja alaosan laulavilla vastalinjoilla tai säteilevillä korkeilla sävelillä.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Basso (B) • tavallinen ääniala E2–E4</strong> Matalin miesääni ja kuoron akustinen ankkuri. Basson sävelet määräävät harmonian pohjan – kun bassot virittyvät yhteen, muu sointu asettuu heti paikalleen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopraano, baritoni ja kontratenori</strong> Kolme tärkeää välialaa: <em>mezzo</em> (A3–A5, täyteläinen silta sopraanon ja alton välillä), <em>baritoni</em> (G2–G4, miesäänistä yleisin) ja <em>kontratenori</em> (miehen alttoala, joka syntyy harjoitetulla falsetilla ja pää-äänellä).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Muita kokoonpanoja</strong> <em>Naiskuorot (SSAA)</em> ja <em>mieskuorot (TTBB / barbershop)</em> pakkaavat äänet tiiviisiin, yläsävelistä rikkaisiin harmonioihin. Nykyisissä <em>a cappella</em> -yhtyeissä äänellä tehdyt lyömäsoittimet (beatbox) korvaavat rummut.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Sopraanon ääniala</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Alton ääniala</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenorin ääniala</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Basson perusta</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonaatio ja kuuntelu</span>
+        <span class="k-ratio-chip">Puhdas viritys</span>
+      </div>
+      <h4>Miksi a cappella -kuoro voi soida puhtaammin kuin piano</h4>
+      <p>Pianot ovat <strong>tasavireisiä</strong>: niiden suuret terssit ovat noin 14 senttiä liian suuria (lähes seitsemäsosa puolisävelaskelesta), jotta kaikki kaksitoista sävellajia pysyvät käyttökelpoisina. Laulajia eivät sido nauhat eivätkä koskettimet.</p>
+      <p>Hyvä kuoro mukautuu säestyksettä laulaessaan vaistomaisesti <strong>puhtaan virityksen suhteisiin</strong> (oktaavi 2:1, kvintti 3:2, suuri terssi 5:4). Kun suuri terssi asettuu paikalleen ilman huojuntaa, yhteiset yläsävelet vahvistavat toisiaan – ja koko sointu puhkeaa yhtäkkiä täydemmäksi ja kirkkaammaksi (”barbershop ring”).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Rakenna ääni kerrallaan (basso → sopraano)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Täysi SATB-kuorosointu</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Avaa 5 minuutin äänenavaus</button>
+      </div>
+    </article>
+  `;
 }
 });

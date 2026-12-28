@@ -1297,7 +1297,7 @@ function buildCuratedChordDemoExercise(baseEx) {
       inversionStep: parsed.stepIndex,
       voicing: voicing.spacing || spacing,
       rootKey: "C",
-      keyName: `${tr("Grundton", "Root")} C`,
+      keyName: `${getChordRootLabel()} C`,
       targetIndex: 0,
       targetItem: {
         ...texts.item,
@@ -1339,7 +1339,7 @@ function buildCuratedChordDemoExercise(baseEx) {
       inversionLevel: lvl,
       voicing: invData.spacing || "triad",
       rootKey: "C",
-      keyName: `${tr("Grundton", "Root")} C`,
+      keyName: `${getChordRootLabel()} C`,
       targetIndex: 0,
       targetItem: {
         ...invDef,
@@ -1378,7 +1378,7 @@ function buildCuratedChordDemoExercise(baseEx) {
     toneDegrees: voicing.degrees,
     chordLevel: demoLevel,
     rootKey: "C",
-    keyName: `${tr("Grundton", "Root")} C`,
+    keyName: `${getChordRootLabel()} C`,
     targetIndex: 0,
     targetItem: {
       ...targetDef,

@@ -18,7 +18,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "ur": "طریقہ کار • کیڈنسز",
     "ar": "كيف يعمل • القفلات الموسيقية",
     sv: "Guide • Kadenser",
-    el: "Οδηγός • Πτώσεις"
+    el: "Οδηγός • Πτώσεις",
+    fi: "Näin se toimii: Kadenssit"
   }),
   title: text({
     "de": "So funktioniert das Kadenz-Training",
@@ -35,7 +36,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "ur": "کیڈنسز کی تربیت کیسے کام کرتی ہے",
     "ar": "كيف يعمل تدريب القفلات الموسيقية",
     sv: "Så fungerar kadensträningen",
-    el: "Πώς λειτουργεί η εξάσκηση στις πτώσεις"
+    el: "Πώς λειτουργεί η εξάσκηση στις πτώσεις",
+    fi: "Näin kadenssiharjoitus toimii"
   }),
   lead: text({
     "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
@@ -52,7 +54,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     "ur": "بغیر سیاق کے کورڈز کا اندازہ لگانے کے بجائے آپ چار بار کا پورا سلسلہ سنتے ہیں — <strong>میجر</strong> اور <strong>مائنر</strong> دونوں میں — اور سوالیہ نشان پر غائب درجہ پہچانتے ہیں۔ آپ کیڈنس کی اقسام، سُر کی تبدیلی، جاز پروگریشنز اور املا کی مشق بھی کرتے ہیں۔",
     "ar": "بدلاً من تخمين تآلفات معزولة، تسمع تتابعاً كاملاً من أربع موازير في سياقه — في كلٍّ من <strong>الكبير</strong> و<strong>الصغير</strong> — وتحدد الوظيفة الهارمونية الناقصة عند علامة الاستفهام. وتتدرّب أيضاً على أنواع القفلات والانتقال المقامي وتتابعات الجاز والإملاءات.",
     sv: "I stället för att gissa enskilda ackord hör du en hel ackordföljd på fyra takter i sitt sammanhang, i både <strong>dur</strong> och <strong>moll</strong>, och ringar in den funktion som saknas vid frågetecknet. Du övar också slutfall, modulationer, jazzföljder och diktat.",
-    el: "Αντί να μαντεύεις μεμονωμένες συγχορδίες, ακούς μια ολόκληρη διαδοχή τεσσάρων μέτρων, σε <strong>μείζονα</strong> και σε <strong>ελάσσονα</strong>, και βρίσκεις την αρμονική λειτουργία που λείπει στο ερωτηματικό. Εξασκείς επίσης είδη πτώσεων, μετατροπίες, διαδοχές της τζαζ και υπαγορεύσεις."
+    el: "Αντί να μαντεύεις μεμονωμένες συγχορδίες, ακούς μια ολόκληρη διαδοχή τεσσάρων μέτρων, σε <strong>μείζονα</strong> και σε <strong>ελάσσονα</strong>, και βρίσκεις την αρμονική λειτουργία που λείπει στο ερωτηματικό. Εξασκείς επίσης είδη πτώσεων, μετατροπίες, διαδοχές της τζαζ και υπαγορεύσεις.",
+    fi: "Et arvaile irrallisia sointuja, vaan kuulet kokonaisen neljän tahdin sointukulun yhteydessään – sekä <strong>duurissa</strong> että <strong>mollissa</strong> – ja tunnistat kysymysmerkin kohdalta puuttuvan harmonisen tehon. Lisäksi harjoittelet lopukkeita, modulaatioita, jazzin sointukulkuja ja diktaatteja."
   }),
   sections: html({
     de: `
@@ -818,6 +821,57 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="article-highlight-box">
         <h4>Χειρισμός, μόνο ακρόαση και εξέταση</h4>
         <p>Πάνω από τη σκηνή ρυθμίζεις όποτε θέλεις <strong>τονικότητα</strong> και <strong>τέμπο (BPM)</strong>. Κάτω, η <strong>Τονική (I)</strong> / <strong>Τονική (i)</strong> και <strong>Η συγχορδία ξανά</strong> δίνουν στήριγμα στο αυτί. Η <strong>Συνεχής επανάληψη</strong> παίζει ξανά και ξανά και το <strong>Μόνο ακρόαση</strong> παίζει και αποκαλύπτει αυτόματα τις λύσεις. Μετά από λάθος η <strong>Επιλογή σου</strong> και ο <strong>Στόχος</strong> παίζουν και τις δύο συγχορδίες για σύγκριση και το <strong>Άκου τη νότα του μπάσου</strong> παίζει μόνο το μπάσο. Στην <strong>εξέταση κατηγορίας</strong> έχεις μία προσπάθεια σε κάθε ερώτηση.</p>
+      </div>
+    `,
+    fi: `
+      <h3>Puuttuvan soinnun löytäminen (duuri ja molli)</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Duuri • Etsi viimeinen sointu</h5>
+          <p>Tahdit 1–3 näytetään, jotta duurisävellaji vakiintuu korvaasi. Kuuntele kaikki neljä tahtia ja valitse <strong>tahdin 4</strong> puuttuva sointu.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Duuri • Satunnainen tahti (1–4)</h5>
+          <p>Kysymysmerkki siirtyy arvaamatta tahdeissa 1–4. Vaikka juuri tahti 1 olisi piilossa, näkyviin jää aina toonika (<strong>I</strong>), josta korva saa kiinni.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Molli • Etsi viimeinen sointu</h5>
+          <p>Sama harjoitus aidoissa mollisävellajeissa (esim. <code>i–iv–V</code>): kuulet kolme johdattelevaa tahtia ja valitset <strong>tahdin 4</strong> puuttuvan sointuasteen.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Molli • Satunnainen tahti (1–4)</h5>
+          <p>Piilotettu tahti vaihtelee tahdeissa 1–4; vähintään yksi näkyvä mollitoonika (<strong>i</strong>) pysyy näytöllä kiintopisteenä.</p>
+        </div>
+      </div>
+
+      <h3>Vaikeustasot (duuri ja molli)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Taso 1 – Perusteet (I–V / i–V):</strong> Neljä tukipilaria: duurissa <code>I, IV, V, vi</code>, mollissa <code>i, iv, V, VI</code>.</li>
+        <li><strong>Taso 2 – Diatoninen (ii–vi / ii°–VII):</strong> Kaikki sävellajin omat asteet (duuriin tulevat <code>ii</code> ja <code>iii</code>, molliin <code>ii°, III, v, V, VII</code>).</li>
+        <li><strong>Taso 3 – Laajennettu (V/V / N6):</strong> Lisää dominanttiseptimisoinnun (<code>V7</code>), välidominantin <code>V/V</code> ja mollissa napolilaisen soinnun <code>N6</code>.</li>
+        <li><strong>Taso 4 – Jazz ja tritonus (♭II7 / iiø7):</strong> Koko harmoninen paletti tritonuskorvaukseen <code>♭II7</code> ja mollin <code>ii–V</code>-kulkuun (<code>iiø7</code>) asti.</li>
+        <li><strong>Taso 5 – Käännökset (I⁶, I⁶₄–V, V⁶₅ …):</strong> Nimeä sointu <em>ja</em> sen asema: sekstisoinnut (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), kvinttisekstisoinnut (<code>ii⁶₅</code>, <code>V⁶₅</code>) ja kadensoiva kvarttisekstisointu <code>I⁶₄</code> ennen dominanttia – neliäänisenä satsina, jossa bassolinja liikkuu (mollissa <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
+      </ul>
+
+      <h3>Lopukkeiden tunnistaminen</h3>
+      <p>Tässä tahdit 3 ja 4 ovat piilossa. Sinä päätät, <strong>miten fraasi loppuu</strong>. <strong>Kokolopuke</strong> (<code>V → I</code>, perillä), <strong>puolilopuke</strong> (<code>… → V</code>, avoin), <strong>harhalopuke</strong> (<code>V → vi</code> tai <code>V → VI</code>, yllätys) ja <strong>plagaalinen lopuke</strong> (<code>IV → I</code> tai <code>iv → i</code>, kuin ”aamen”). Taso 1 alkaa koko- ja puolilopukkeella, tasolla 4 ovat mukana kaikki neljä käännöksineen ja kadensoivine kvarttisekstisointuineen. Mollissa kuulet aina duurimuotoisen dominantin, jossa on johtosävel.</p>
+
+      <h3>Tunnista modulaatio</h3>
+      <p>Neljä sointua vakiinnuttaa lähtösävellajin. Neljä seuraavaa vie uuteen. C-duurista dominanttisävellaji on G-duuri, subdominanttisävellaji F-duuri ja rinnakkaissävellaji a-molli. a-mollista kohteet ovat e-molli, d-molli ja C-duuri. Kaksi viimeistä sointua vahvistavat uuden toonikan.</p>
+
+      <h3>Muita harjoituksia</h3>
+      <ul class="article-steps-list">
+        <li><strong>Lopukkeet ja soinnut:</strong> Kuulet ensin toonikan ja sitten lopun. Nimeä ensin lopuketyyppi, sitten soinnut.</li>
+        <li><strong>Jazzin sointukulut:</strong> Kuuntele toonika ja sitten sointukulku. Täydennä puuttuvat soinnut kulusta <code>ii–V–I</code> tritonuskorvaukseen asti.</li>
+        <li><strong>Sointudiktaatti:</strong> Kirjoita neliäänisiä sointukulkuja. Aluksi riittävät sointumerkit, myöhemmin lisäät käännöksen, basson ja sopraanon.</li>
+      </ul>
+
+      <h3>Asteet vai tehot?</h3>
+      <p>Tasoluettelon yläpuolella (tai asetuksissa kohdassa ”Sointujen merkintä”) voit vaihtaa roomalaisten numeroiden (<code>I – IV – V</code>) ja tehomerkkien (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, mollissa <code>t – s – D</code>) välillä. Alaindeksi ilmoittaa bassosävelen (<code>T₃</code> = terssi bassossa). Edistymisesi säilyy ennallaan.</p>
+
+      <div class="article-highlight-box">
+        <h4>Ohjaimet, Vain kuuntelu ja koe</h4>
+        <p>Yläosassa säädät milloin tahansa <strong>sävellajin</strong> ja <strong>tempon (BPM)</strong>. Sen alla <strong>Toonika (I)</strong> / <strong>Toonika (i)</strong> ja <strong>Sointu uudelleen</strong> auttavat korvaa; alhaalla <strong>Jatkuva toisto</strong> kertaa tauotta ja <strong>Vain kuuntelu</strong> soittaa ja näyttää ratkaisut itsestään. Virheen jälkeen <strong>Valintasi</strong> ja <strong>Haettu</strong> soittavat molemmat soinnut vertailtavaksi, ja <strong>Kuuntele bassosävel</strong> soittaa vain basson. <strong>Kategoriakokeessa</strong> sinulla on yksi yritys kysymystä kohti.</p>
       </div>
     `
   })

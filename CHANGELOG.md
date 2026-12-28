@@ -6,10 +6,14 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Danish for the interface, ear training, theory articles and Android widgets, with H/B note names, Danish key names and movable-do solfège.
+- Finnish for the interface, ear training, theory articles and Android widgets, with H/B note names, Finnish key names (C-duuri, a-molli), interval symbols such as p3 and s3, and mnemonics written for Finnish.
 
 **Improved**
 - Revised Danish listening instructions and music theory explanations, including cadence recognition, rhythmic grouping and instrument names.
 - The privacy policy no longer contains the note about the old Android version 0.59.0-beta (Build 78), which is being removed from the downloads.
+
+**Fixed**
+- Android: returning to the app after a while no longer leaves an empty gray screen until you touch it. The app now redraws itself, and the background behind it uses Lauscher’s own light or dark color instead of gray.
 
 ## 0.65.0-beta (Build 84) – 2026-12-27
 

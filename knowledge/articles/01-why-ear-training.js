@@ -20,7 +20,8 @@ registerArticle({
     "ur": "کان کی تربیت کیوں ضروری ہے؟",
     "ar": "لماذا تدرّب أذنك الموسيقية؟",
     sv: "Varför träna gehöret?",
-    el: "Γιατί εξάσκηση της ακοής;"
+    el: "Γιατί εξάσκηση της ακοής;",
+    fi: "Miksi sävelkorvaa kannattaa harjoittaa?"
   }),
   subtitle: text({
     "de": "Was trainierte Ohren dir bringen, für wen sie geeignet sind und wie du startest",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "تربیت یافتہ سماعت کیا دروازے کھولتی ہے، یہ کس کے لیے ہے اور آغاز کیسے کریں",
     "ar": "ما تفتحه لك الأذن المدرَّبة، ولمن تكون أكثر فائدة، وكيف تبدأ",
     sv: "Vad ett tränat gehör öppnar för dig, vem som har mest nytta av det och hur du kommer igång",
-    el: "Τι σου ανοίγει ένα εξασκημένο αυτί, ποιους βοηθά περισσότερο και πώς ξεκινάς"
+    el: "Τι σου ανοίγει ένα εξασκημένο αυτί, ποιους βοηθά περισσότερο και πώς ξεκινάς",
+    fi: "Mitä harjoitettu korva mahdollistaa, ketä se auttaa eniten ja miten pääset alkuun"
   }),
   tag: text({
     "de": "Grundlagen & Motivation",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "بنیاد اور ترغیب",
     "ar": "الأساسيات والتحفيز",
     sv: "Grunder & motivation",
-    el: "Βάσεις και κίνητρο"
+    el: "Βάσεις και κίνητρο",
+    fi: "Perusteet ja motivaatio"
   }),
   render: articleBody(html({
     de: `
@@ -879,6 +882,61 @@ registerArticle({
           <li><strong>Λίγο και συχνά:</strong> 5 έως 10 συγκεντρωμένα λεπτά τέσσερις φορές την εβδομάδα αξίζουν περισσότερο από έναν δίωρο μαραθώνιο την Κυριακή.</li>
           <li><strong>Βάλε και το σώμα:</strong> Μουρμούρισε σιγά τη νότα-στόχο, χτύπα τον παλμό με το πόδι και μετά από ένα λάθος σύγκρινε την <strong>επιλογή σου</strong> με τον <strong>στόχο</strong>.</li>
           <li><strong>Περιέργεια αντί για πίεση:</strong> Κάθε λάθος σε μαθαίνει όσο και μια επιτυχία. Η άμεση σύγκριση είναι αυτό που αλλάζει το αυτί σου.</li>
+        </ul>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Miksi sävelkorvaa kannattaa harjoittaa?</span>
+        <h2>Silta mielikuvituksesi ja musiikkisi välillä</h2>
+        <p class="article-lead">
+          Tämä on varmasti tuttua: kuulet päässäsi tarttuvan melodian tai suosikkikappaleen, mutta soittimen ääressä etsit oikeita säveliä sokkona. <strong>Sävelkorvan harjoittaminen</strong> yhdistää nämä kaksi maailmaa, niin että kuviot, harmonian jännitteet ja groove avautuvat heti kuulemalla.
+        </p>
+
+        <h3>Mitä konkreettista sävelkorvan harjoittamisesta saa?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Poimit melodioita ja kappaleita nopeammin korvakuulolta:</strong> Et arvaile jokaista säveltä, vaan tunnistat hypyt (<em>”Tuo on puhdas kvintti ylöspäin!”</em>) ja tutut sointukulut (<em>”Tuo on I–V–vi–IV!”</em>).</li>
+          <li><strong>Soitat vapaammin, improvisoit ja teet kappaleita:</strong> Kun tunnistat, miltä subdominantti, johtosävel tai synkooppi tuntuu, jamit, laulunteko ja sovittaminen virtaavat suoraan ideoistasi.</li>
+          <li><strong>Puhtaampi vire ja tiiviimpi yhteissoitto:</strong> Huomaat aiemmin, oletko todella vireessä, miten kaksi ääntä sulautuu yhteen ja missä bändin groove on.</li>
+          <li><strong>Kuulet nuotit ja sointulaput mielessäsi:</strong> Nuotti ei ole enää pelkkää mustetta paperilla – kuulet, mitä seuraavaksi tulee, ennen kuin soitat säveltäkään.</li>
+        </ul>
+
+        <h3>Kenelle tästä harjoittelusta on hyötyä?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Aloittelijoille ja uteliaille kuuntelijoille (8-vuotiaista alkaen)</h5>
+            <p>Et tarvitse vuosien soittotunteja etkä sujuvaa nuotinlukutaitoa. Opit uteliaasti kuuntelemalla ja suoraan vertaamalla ja rakennat aitoa musiikillista vaistoa ensimmäisestä päivästä alkaen.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Soittajille ja laulajille</h5>
+            <p>Hienoa, jos soitat kitaraa, pianoa tai puhallinta tai laulat ja haluat olla vähemmän riippuvainen nuoteista ja kuulla bändin ja kuoron harmoniaa syvemmin.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Lauluntekijöille, biitintekijöille ja tuottajille</h5>
+            <p>Terävöittää korvaasi sointukiertojen, bassolinjojen ja rumpugrooven tunnistamisessa sekä basarin, virvelin ja lyömäsoittimien taajuustasapainossa.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Edistyneille muusikoille ja kokeisiin valmistautuville</h5>
+            <p>Harjoittele tritonuskorvauksiin, kaikkiin kromaattisiin intervalleihin, vaihtojakoisiin tahtilajeihin, kapeisiin EQ-kaistoihin vaaleanpunaisessa kohinassa ja solmisaation sävellajinvaihdoksiin asti.</p>
+          </div>
+        </div>
+
+        <h3>Suurin myytti: tarvitaanko ”absoluuttinen sävelkorva”?</h3>
+        <p>
+          <strong>Ei lainkaan!</strong> Absoluuttinen sävelkorva (yksittäisen sävelen nimeäminen ilman yhteyttä) on harvinainen – eikä sitä juuri tarvita musiikin arjessa. Lähes kaikki musiikki elää <strong>suhteellisesta (funktionaalisesta) sävelkorvasta</strong>: siitä, miten sävelet ja soinnut käyttäytyvät <em>suhteessa toisiinsa</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Todiste heti: korvasi kuulee jo yhteyden</h4>
+          <p>Olipa sävellaji C- tai F-duuri: heti kun sävellaji on selvä, korvasi tuntee luonnostaan dominantin vedon (<strong>V</strong>) ja helpotuksen, kun palataan kotiin toonikalle (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Kuuntele kokolopuke (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Näin edistyt tasaisesti (10 minuutin tapa)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Vähän ja usein voittaa:</strong> 5–10 keskittynyttä minuuttia neljä kertaa viikossa voittaa aina yhden kahden tunnin sunnuntaimaratonin.</li>
+          <li><strong>Ota keho mukaan:</strong> Hyräile haettua säveltä hiljaa, taputa perussykettä jalalla ja vertaa virheen jälkeen kohtia <strong>Valintasi</strong> ja <strong>Haettu</strong>.</li>
+          <li><strong>Uteliaisuutta, ei painetta:</strong> Jokainen väärä vastaus opettaa yhtä paljon kuin osuma – suora vertailu on se, joka kehittää korvaasi.</li>
         </ul>
       </div>
     `

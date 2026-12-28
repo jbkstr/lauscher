@@ -17,7 +17,8 @@ registerColocatedPhrases({
     sv: "Träffa intervall",
     da: "Syng intervaller",
     no: "Syng intervaller",
-    el: "Τραγούδησε διαστήματα"
+    el: "Τραγούδησε διαστήματα",
+    fi: "Laula intervalleja"
   },
   "Stufen treffen": {
     fr: "Chanter les degrés",
@@ -32,7 +33,8 @@ registerColocatedPhrases({
     sv: "Träffa skalsteg",
     da: "Syng trin",
     no: "Syng trinn",
-    el: "Τραγούδησε βαθμίδες"
+    el: "Τραγούδησε βαθμίδες",
+    fi: "Laula sävelasteita"
   },
   "Der Ausgangston erklingt, du singst das angezeigte Intervall – Lauscher hört über das Mikrofon zu und sagt dir, ob du getroffen hast.": {
     fr: "La note de départ retentit, tu chantes l'intervalle affiché – Lauscher écoute par le micro et te dit si tu l'as atteint.",
@@ -47,7 +49,8 @@ registerColocatedPhrases({
     sv: "Grundtonen klingar och du sjunger det visade intervallet. Lauscher lyssnar via mikrofonen och visar om du träffade.",
     da: "Lyt til udgangstonen. Syng den anden tone i det viste interval. Lauscher lytter via mikrofonen og viser, om du rammer tonen.",
     no: "Utgangstonen klinger, du synger det viste intervallet – Lauscher lytter gjennom mikrofonen og forteller deg om du traff.",
-    el: "Ηχεί η θεμέλιος και τραγουδάς το διάστημα που εμφανίζεται. Ο Lauscher ακούει από το μικρόφωνο και σου λέει αν το πέτυχες."
+    el: "Ηχεί η θεμέλιος και τραγουδάς το διάστημα που εμφανίζεται. Ο Lauscher ακούει από το μικρόφωνο και σου λέει αν το πέτυχες.",
+    fi: "Lähtösävel soi ja laulat näytetyn intervallin – Lauscher kuuntelee mikrofonilla ja kertoo, osuitko oikeaan."
   },
   "9 Stufen • mit Mikrofon": {
     fr: "9 niveaux • avec micro",
@@ -62,7 +65,8 @@ registerColocatedPhrases({
     sv: "9 nivåer • med mikrofon",
     da: "9 niveauer • med mikrofon",
     no: "9 nivåer • med mikrofon",
-    el: "9 επίπεδα • με μικρόφωνο"
+    el: "9 επίπεδα • με μικρόφωνο",
+    fi: "9 tasoa • mikrofonilla"
   },
   "6 Stufen • mit Mikrofon": {
     fr: "6 niveaux • avec micro",
@@ -77,7 +81,8 @@ registerColocatedPhrases({
     sv: "6 nivåer • med mikrofon",
     da: "6 niveauer • med mikrofon",
     no: "6 nivåer • med mikrofon",
-    el: "6 επίπεδα • με μικρόφωνο"
+    el: "6 επίπεδα • με μικρόφωνο",
+    fi: "6 tasoa • mikrofonilla"
   },
   "Richtung:": {
     fr: "Direction :",
@@ -92,7 +97,8 @@ registerColocatedPhrases({
     sv: "Riktning:",
     da: "Retning:",
     no: "Retning:",
-    el: "Κατεύθυνση:"
+    el: "Κατεύθυνση:",
+    fi: "Suunta:"
   },
   "Eine Kadenz stellt die Tonart ein, dann singst du die angezeigte Stufe – Lauscher hört über das Mikrofon zu.": {
     fr: "Une cadence installe la tonalité, puis tu chantes le degré affiché – Lauscher écoute par le micro.",
@@ -107,7 +113,8 @@ registerColocatedPhrases({
     sv: "En kadens anger tonarten och sedan sjunger du det visade skalsteget. Lauscher lyssnar via mikrofonen.",
     da: "Lyt til kadencen, og find grundtonen i dit indre øre. Syng så det viste trin. Lauscher lytter via mikrofonen.",
     no: "En kadens setter tonearten, så synger du det viste trinnet – Lauscher lytter gjennom mikrofonen.",
-    el: "Μια πτώση ορίζει την τονικότητα και μετά τραγουδάς τη βαθμίδα που εμφανίζεται. Ο Lauscher ακούει από το μικρόφωνο."
+    el: "Μια πτώση ορίζει την τονικότητα και μετά τραγουδάς τη βαθμίδα που εμφανίζεται. Ο Lauscher ακούει από το μικρόφωνο.",
+    fi: "Kadenssi vahvistaa sävellajin, sitten laulat näytetyn asteen – Lauscher kuuntelee mikrofonilla."
   },
   "Stufe 1: Dreiklang": {
     fr: "Niveau 1 : accord parfait",
@@ -122,7 +129,8 @@ registerColocatedPhrases({
     sv: "Nivå 1: Treklang",
     da: "Niveau 1: Treklang",
     no: "Nivå 1: Treklang",
-    el: "Επίπεδο 1: Τρίφωνη"
+    el: "Επίπεδο 1: Τρίφωνη",
+    fi: "Taso 1: Kolmisointu"
   },
   "Stufe 2: Untere Hälfte": {
     fr: "Niveau 2 : moitié inférieure",
@@ -137,7 +145,8 @@ registerColocatedPhrases({
     sv: "Nivå 2: Nedre halvan",
     da: "Niveau 2: Nedre halvdel",
     no: "Nivå 2: Nedre halvdel",
-    el: "Επίπεδο 2: Κάτω μισό"
+    el: "Επίπεδο 2: Κάτω μισό",
+    fi: "Taso 2: Alempi puolisko"
   },
   "Stufe 3: Obere Hälfte": {
     fr: "Niveau 3 : moitié supérieure",
@@ -152,7 +161,8 @@ registerColocatedPhrases({
     sv: "Nivå 3: Övre halvan",
     da: "Niveau 3: Øvre halvdel",
     no: "Nivå 3: Øvre halvdel",
-    el: "Επίπεδο 3: Πάνω μισό"
+    el: "Επίπεδο 3: Πάνω μισό",
+    fi: "Taso 3: Ylempi puolisko"
   },
   "Stufe 5: Moll-Tonleiter": {
     fr: "Niveau 5 : gamme mineure",
@@ -167,7 +177,8 @@ registerColocatedPhrases({
     sv: "Nivå 5: Mollskala",
     da: "Niveau 5: Molskala",
     no: "Nivå 5: Mollskala",
-    el: "Επίπεδο 5: Ελάσσονα κλίμακα"
+    el: "Επίπεδο 5: Ελάσσονα κλίμακα",
+    fi: "Taso 5: Molliasteikko"
   },
   "Ziel anhören": {
     fr: "Écouter la cible",
@@ -182,7 +193,8 @@ registerColocatedPhrases({
     sv: "Lyssna på måltonen",
     da: "Hør måltonen",
     no: "Hør mål",
-    el: "Άκου τον στόχο"
+    el: "Άκου τον στόχο",
+    fi: "Kuuntele tavoite"
   },
   "Nach einem Treffer automatisch die nächste Aufgabe vorspielen": {
     fr: "Après une réussite, jouer automatiquement la tâche suivante",
@@ -197,7 +209,8 @@ registerColocatedPhrases({
     sv: "Spela nästa uppgift automatiskt efter en träff",
     da: "Afspil næste opgave automatisk efter et træf",
     no: "Spill av neste oppgave automatisk etter et treff",
-    el: "Αυτόματη αναπαραγωγή της επόμενης άσκησης μετά από επιτυχία"
+    el: "Αυτόματη αναπαραγωγή της επόμενης άσκησης μετά από επιτυχία",
+    fi: "Soita seuraava tehtävä automaattisesti osuman jälkeen"
   },
   "Nächste Aufgabe automatisch vorspielen": {
     fr: "Jouer automatiquement la tâche suivante",
@@ -212,7 +225,8 @@ registerColocatedPhrases({
     sv: "Spela nästa uppgift automatiskt",
     da: "Afspil næste opgave automatisk",
     no: "Spill av neste oppgave automatisk",
-    el: "Αυτόματα στην επόμενη άσκηση"
+    el: "Αυτόματα στην επόμενη άσκηση",
+    fi: "Seuraava tehtävä automaattisesti"
   },
   "Sing {target} in der Tonart:": {
     fr: "Chante {target} dans la tonalité :",
@@ -227,7 +241,8 @@ registerColocatedPhrases({
     sv: "Sjung {target} i tonarten:",
     da: "Syng {target} i tonearten:",
     no: "Syng {target} i tonearten:",
-    el: "Τραγούδησε {target} μέσα στην τονικότητα:"
+    el: "Τραγούδησε {target} μέσα στην τονικότητα:",
+    fi: "Laula {target} sävellajissa:"
   },
   "Sing {target} vom Ausgangston:": {
     fr: "Chante {target} depuis la note de départ :",
@@ -242,7 +257,8 @@ registerColocatedPhrases({
     sv: "Sjung {target} från starttonen:",
     da: "Syng {target} fra udgangstonen:",
     no: "Syng {target} fra utgangstonen:",
-    el: "Τραγούδησε από την αρχική νότα: {target}"
+    el: "Τραγούδησε από την αρχική νότα: {target}",
+    fi: "Laula {target} lähtösävelestä:"
   },
   "Dein Ton": {
     fr: "Ta note",
@@ -257,7 +273,8 @@ registerColocatedPhrases({
     sv: "Din ton",
     da: "Din tone",
     no: "Din tone",
-    el: "Η νότα σου"
+    el: "Η νότα σου",
+    fi: "Sävelesi"
   },
   "Sing es!": {
     fr: "Chante-la !",
@@ -272,7 +289,8 @@ registerColocatedPhrases({
     sv: "Sjung den!",
     da: "Syng den!",
     no: "Syng den!",
-    el: "Τραγούδησέ το!"
+    el: "Τραγούδησέ το!",
+    fi: "Laula!"
   },
   "Ganze Dur-Tonleiter": {
     fr: "Gamme majeure complète",
@@ -287,7 +305,8 @@ registerColocatedPhrases({
     sv: "Hela durskalan",
     da: "Hel durskala",
     no: "Hel durskala",
-    el: "Ολόκληρη μείζονα κλίμακα"
+    el: "Ολόκληρη μείζονα κλίμακα",
+    fi: "Koko duuriasteikko"
   },
   "Ganze Moll-Tonleiter": {
     fr: "Gamme mineure complète",
@@ -302,7 +321,8 @@ registerColocatedPhrases({
     sv: "Hela mollskalan",
     da: "Hel molskala",
     no: "Hel mollskala",
-    el: "Ολόκληρη ελάσσονα κλίμακα"
+    el: "Ολόκληρη ελάσσονα κλίμακα",
+    fi: "Koko molliasteikko"
   },
   "Gemischt": {
     fr: "Mélangé",
@@ -317,7 +337,8 @@ registerColocatedPhrases({
     sv: "Blandat",
     da: "Blandet",
     no: "Blandet",
-    el: "Ανάμεικτα"
+    el: "Ανάμεικτα",
+    fi: "Sekaisin"
   },
   "MIKROFON": {
     fr: "MICRO",
@@ -332,7 +353,8 @@ registerColocatedPhrases({
     sv: "MIKROFON",
     da: "MIKROFON",
     no: "MIKROFON",
-    el: "ΜΙΚΡΟΦΩΝΟ"
+    el: "ΜΙΚΡΟΦΩΝΟ",
+    fi: "MIKROFONI"
   },
   "Kein Zugriff": {
     fr: "Pas d'accès",
@@ -347,7 +369,8 @@ registerColocatedPhrases({
     sv: "Ingen åtkomst",
     da: "Ingen adgang",
     no: "Ingen tilgang",
-    el: "Χωρίς πρόσβαση"
+    el: "Χωρίς πρόσβαση",
+    fi: "Ei käyttölupaa"
   },
   "HÖR ZU": {
     fr: "ÉCOUTE",
@@ -362,7 +385,8 @@ registerColocatedPhrases({
     sv: "LYSSNA",
     da: "LYT",
     no: "LYTT",
-    el: "ΑΚΟΥ"
+    el: "ΑΚΟΥ",
+    fi: "KUUNTELE"
   },
   "Die Kadenz legt die Tonart fest – danach erklingt Do.": {
     fr: "La cadence fixe la tonalité – ensuite, Do retentit.",
@@ -377,7 +401,8 @@ registerColocatedPhrases({
     sv: "Kadensen anger tonarten – sedan hör du Do.",
     da: "Kadencen fastlægger tonearten – derefter klinger Do.",
     no: "Kadensen fastsetter tonearten – deretter klinger Do.",
-    el: "Η πτώση ορίζει την τονικότητα και μετά ακούς το Do."
+    el: "Η πτώση ορίζει την τονικότητα και μετά ακούς το Do.",
+    fi: "Kadenssi vahvistaa sävellajin – sen jälkeen kuulet Do:n."
   },
   "Merk dir den Ton – gleich bist du dran.": {
     fr: "Retiens la note – c'est bientôt ton tour.",
@@ -392,7 +417,8 @@ registerColocatedPhrases({
     sv: "Lägg tonen på minnet – snart är det din tur.",
     da: "Læg mærke til tonen – straks er det din tur.",
     no: "Legg merke til tonen – straks er det din tur.",
-    el: "Θυμήσου αυτή τη νότα, σε λίγο είναι η σειρά σου."
+    el: "Θυμήσου αυτή τη νότα, σε λίγο είναι η σειρά σου.",
+    fi: "Paina tämä sävel mieleesi – kohta on sinun vuorosi."
   },
   "JETZT DU": {
     fr: "À TOI",
@@ -407,7 +433,8 @@ registerColocatedPhrases({
     sv: "DIN TUR",
     da: "DIN TUR",
     no: "DIN TUR",
-    el: "ΣΕΙΡΑ ΣΟΥ"
+    el: "ΣΕΙΡΑ ΣΟΥ",
+    fi: "SINUN VUOROSI"
   },
   "Sing {target} – auf der Silbe oder auf „la“.": {
     fr: "Chante {target} – sur la syllabe ou sur « la ».",
@@ -422,7 +449,8 @@ registerColocatedPhrases({
     sv: "Sjung {target} – på stavelsen eller på ”la”.",
     da: "Syng {target} – på stavelsen eller på »la«.",
     no: "Syng {target} – på stavelsen eller på «la».",
-    el: "Τραγούδησε {target}, με τη συλλαβή ή με «λα»."
+    el: "Τραγούδησε {target}, με τη συλλαβή ή με «λα».",
+    fi: "Laula {target} – tavulla tai ”la”-tavulla."
   },
   "Sing {target} vom Ausgangston aus.": {
     fr: "Chante {target} à partir de la note de départ.",
@@ -437,7 +465,8 @@ registerColocatedPhrases({
     sv: "Sjung {target} från starttonen.",
     da: "Syng {target} fra udgangstonen.",
     no: "Syng {target} fra utgangstonen.",
-    el: "Τραγούδησε από την αρχική νότα: {target}."
+    el: "Τραγούδησε από την αρχική νότα: {target}.",
+    fi: "Laula {target} lähtösävelestä."
   },
   "Getroffen – ein Hauch zu hoch.": {
     fr: "Réussi – un soupçon trop haut.",
@@ -452,7 +481,8 @@ registerColocatedPhrases({
     sv: "Träff – en aning för högt.",
     da: "Du ramte tonen lidt for højt.",
     no: "Truffet – en tanke for høyt.",
-    el: "Το πέτυχες, λίγο ψηλά."
+    el: "Το πέτυχες, λίγο ψηλά.",
+    fi: "Osui – aavistuksen ylävireinen."
   },
   "Getroffen – ein Hauch zu tief.": {
     fr: "Réussi – un soupçon trop bas.",
@@ -467,7 +497,8 @@ registerColocatedPhrases({
     sv: "Träff – en aning för lågt.",
     da: "Du ramte tonen lidt for lavt.",
     no: "Truffet – en tanke for lavt.",
-    el: "Το πέτυχες, λίγο χαμηλά."
+    el: "Το πέτυχες, λίγο χαμηλά.",
+    fi: "Osui – aavistuksen alavireinen."
   },
   "Genau in der Mitte.": {
     fr: "Pile au centre.",
@@ -482,7 +513,8 @@ registerColocatedPhrases({
     sv: "Mitt i prick.",
     da: "Præcis midt på.",
     no: "Akkurat midt på.",
-    el: "Ακριβώς στη μέση."
+    el: "Ακριβώς στη μέση.",
+    fi: "Täsmälleen keskelle."
   },
   "GETROFFEN!": {
     fr: "RÉUSSI !",
@@ -497,7 +529,8 @@ registerColocatedPhrases({
     sv: "TRÄFF!",
     da: "TRUFFET!",
     no: "TRUFFET!",
-    el: "ΤΟ ΠΕΤΥΧΕΣ!"
+    el: "ΤΟ ΠΕΤΥΧΕΣ!",
+    fi: "OSUI!"
   },
   "NICHTS GEHÖRT": {
     fr: "RIEN ENTENDU",
@@ -512,7 +545,8 @@ registerColocatedPhrases({
     sv: "INGET HÖRDES",
     da: "INGENTING HØRT",
     no: "INGENTING HØRT",
-    el: "ΔΕΝ ΑΚΟΥΣΤΗΚΕ ΤΙΠΟΤΑ"
+    el: "ΔΕΝ ΑΚΟΥΣΤΗΚΕ ΤΙΠΟΤΑ",
+    fi: "MITÄÄN EI KUULUNUT"
   },
   "Ich habe dich nicht gehört": {
     fr: "Je ne t'ai pas entendu",
@@ -527,7 +561,8 @@ registerColocatedPhrases({
     sv: "Jag hörde dig inte",
     da: "Jeg hørte dig ikke",
     no: "Jeg hørte deg ikke",
-    el: "Δεν σε άκουσα"
+    el: "Δεν σε άκουσα",
+    fi: "En kuullut sinua"
   },
   "Sing etwas lauter oder näher am Gerät – und halte den Ton kurz.": {
     fr: "Chante un peu plus fort ou plus près de l'appareil – et tiens la note un instant.",
@@ -542,7 +577,8 @@ registerColocatedPhrases({
     sv: "Sjung lite starkare eller närmare enheten – och håll tonen en kort stund.",
     da: "Syng lidt kraftigere eller tættere på mikrofonen – og hold tonen kort.",
     no: "Syng litt høyere eller nærmere enheten – og hold tonen kort.",
-    el: "Τραγούδησε λίγο πιο δυνατά ή πιο κοντά στη συσκευή και κράτα για λίγο τη νότα."
+    el: "Τραγούδησε λίγο πιο δυνατά ή πιο κοντά στη συσκευή και κράτα για λίγο τη νότα.",
+    fi: "Laula hieman kovempaa tai lähempänä laitetta – ja pidä säveltä hetki."
   },
   "Das Ziel liegt höher.": {
     fr: "La cible est plus haute.",
@@ -557,7 +593,8 @@ registerColocatedPhrases({
     sv: "Måltonen ligger högre.",
     da: "Målet ligger højere.",
     no: "Målet ligger høyere.",
-    el: "Ο στόχος είναι πιο ψηλά."
+    el: "Ο στόχος είναι πιο ψηλά.",
+    fi: "Tavoite on korkeammalla."
   },
   "Das Ziel liegt tiefer.": {
     fr: "La cible est plus basse.",
@@ -572,7 +609,8 @@ registerColocatedPhrases({
     sv: "Måltonen ligger lägre.",
     da: "Målet ligger lavere.",
     no: "Målet ligger lavere.",
-    el: "Ο στόχος είναι πιο χαμηλά."
+    el: "Ο στόχος είναι πιο χαμηλά.",
+    fi: "Tavoite on matalammalla."
   },
   "Etwas zu tief": {
     fr: "Un peu trop bas",
@@ -587,7 +625,8 @@ registerColocatedPhrases({
     sv: "Lite för lågt",
     da: "Lidt for lavt",
     no: "Litt for lavt",
-    el: "Λίγο χαμηλά"
+    el: "Λίγο χαμηλά",
+    fi: "Hieman liian matala"
   },
   "Etwas zu hoch": {
     fr: "Un peu trop haut",
@@ -602,7 +641,8 @@ registerColocatedPhrases({
     sv: "Lite för högt",
     da: "Lidt for højt",
     no: "Litt for høyt",
-    el: "Λίγο ψηλά"
+    el: "Λίγο ψηλά",
+    fi: "Hieman liian korkea"
   },
   "Das Zielband hilft dir beim nächsten Versuch.": {
     fr: "La bande cible t'aide pour le prochain essai.",
@@ -617,7 +657,8 @@ registerColocatedPhrases({
     sv: "Målbandet hjälper dig vid nästa försök.",
     da: "Målbåndet hjælper dig ved næste forsøg.",
     no: "Målbåndet hjelper deg ved neste forsøk.",
-    el: "Η ζώνη-στόχος θα σε καθοδηγήσει στην επόμενη προσπάθεια."
+    el: "Η ζώνη-στόχος θα σε καθοδηγήσει στην επόμενη προσπάθεια.",
+    fi: "Tavoitealue auttaa seuraavassa yrityksessä."
   },
   "Gesungen: {sung}": {
     fr: "Chanté : {sung}",
@@ -632,7 +673,8 @@ registerColocatedPhrases({
     sv: "Du sjöng: {sung}",
     da: "Sunget: {sung}",
     no: "Sunget: {sung}",
-    el: "Τραγούδησες: {sung}"
+    el: "Τραγούδησες: {sung}",
+    fi: "Lauloit: {sung}"
   },
   "Gesucht: {target}.": {
     fr: "Cherché : {target}.",
@@ -647,7 +689,8 @@ registerColocatedPhrases({
     sv: "Sökt: {target}.",
     da: "Mål: {target}.",
     no: "Mål: {target}.",
-    el: "Στόχος: {target}."
+    el: "Στόχος: {target}.",
+    fi: "Haettu: {target}."
   },
   "Drück ▶ – Lauscher spielt vor, dann singst du.": {
     fr: "Appuie sur ▶ – Lauscher joue d'abord, puis tu chantes.",
@@ -662,7 +705,8 @@ registerColocatedPhrases({
     sv: "Tryck på ▶ – Lauscher spelar först och sedan sjunger du.",
     da: "Tryk ▶ – Lauscher spiller først, derefter synger du.",
     no: "Trykk ▶ – Lauscher spiller først, deretter synger du.",
-    el: "Πάτησε ▶. Πρώτα παίζει ο Lauscher, μετά τραγουδάς εσύ."
+    el: "Πάτησε ▶. Πρώτα παίζει ο Lauscher, μετά τραγουδάς εσύ.",
+    fi: "Paina ▶ – Lauscher soittaa ensin, sitten sinä laulat."
   },
   "Hör zu …": {
     fr: "Écoute …",
@@ -677,7 +721,8 @@ registerColocatedPhrases({
     sv: "Lyssna …",
     da: "Lyt …",
     no: "Lytt …",
-    el: "Άκου …"
+    el: "Άκου …",
+    fi: "Kuuntele …"
   },
   "Gleich bist du dran.": {
     fr: "C'est bientôt ton tour.",
@@ -692,7 +737,8 @@ registerColocatedPhrases({
     sv: "Snart är det din tur.",
     da: "Straks din tur.",
     no: "Straks din tur.",
-    el: "Σε λίγο είναι η σειρά σου."
+    el: "Σε λίγο είναι η σειρά σου.",
+    fi: "Kohta on sinun vuorosi."
   },
   "Gleich …": {
     fr: "Un instant …",
@@ -707,7 +753,8 @@ registerColocatedPhrases({
     sv: "Strax …",
     da: "Gør dig klar …",
     no: "Gjør deg klar …",
-    el: "Ετοιμάσου …"
+    el: "Ετοιμάσου …",
+    fi: "Kohta …"
   },
   "Warte, bis der Klang verklungen ist.": {
     fr: "Attends que le son se soit éteint.",
@@ -722,7 +769,8 @@ registerColocatedPhrases({
     sv: "Vänta tills klangen har tystnat.",
     da: "Vent til klangen har død ud.",
     no: "Vent til klangen har dødd ut.",
-    el: "Περίμενε να σβήσει ο ήχος."
+    el: "Περίμενε να σβήσει ο ήχος.",
+    fi: "Odota, että ääni hiljenee."
   },
   "Jetzt singen!": {
     fr: "Chante maintenant !",
@@ -737,7 +785,8 @@ registerColocatedPhrases({
     sv: "Sjung nu!",
     da: "Syng nu!",
     no: "Syng nå!",
-    el: "Τραγούδησε τώρα!"
+    el: "Τραγούδησε τώρα!",
+    fi: "Laula nyt!"
   },
   "Tippe hier, wenn du fertig bist.": {
     fr: "Touche ici quand tu as fini.",
@@ -752,7 +801,8 @@ registerColocatedPhrases({
     sv: "Tryck här när du är klar.",
     da: "Tryk her når du er færdig.",
     no: "Trykk her når du er ferdig.",
-    el: "Πάτησε εδώ όταν τελειώσεις."
+    el: "Πάτησε εδώ όταν τελειώσεις.",
+    fi: "Napauta tästä, kun olet valmis."
   },
   "Getroffen!": {
     fr: "Réussi !",
@@ -767,7 +817,8 @@ registerColocatedPhrases({
     sv: "Träff!",
     da: "Truffet!",
     no: "Truffet!",
-    el: "Το πέτυχες!"
+    el: "Το πέτυχες!",
+    fi: "Osui!"
   },
   "Die nächste Aufgabe kommt gleich …": {
     fr: "La tâche suivante arrive …",
@@ -782,7 +833,8 @@ registerColocatedPhrases({
     sv: "Nästa uppgift kommer strax …",
     da: "Næste opgave kommer straks …",
     no: "Neste oppgave kommer straks …",
-    el: "Έρχεται η επόμενη άσκηση …"
+    el: "Έρχεται η επόμενη άσκηση …",
+    fi: "Seuraava tehtävä tulee kohta …"
   },
   "Tippe für die nächste Aufgabe.": {
     fr: "Touche pour la tâche suivante.",
@@ -797,7 +849,8 @@ registerColocatedPhrases({
     sv: "Tryck för nästa uppgift.",
     da: "Tryk for næste opgave.",
     no: "Trykk for neste oppgave.",
-    el: "Πάτησε για την επόμενη άσκηση."
+    el: "Πάτησε για την επόμενη άσκηση.",
+    fi: "Siirry seuraavaan tehtävään napauttamalla."
   },
   "Tippe hier – oder ▶, um nochmal zu hören.": {
     fr: "Touche ici – ou ▶ pour réécouter.",
@@ -812,7 +865,8 @@ registerColocatedPhrases({
     sv: "Tryck här – eller på ▶ för att lyssna igen.",
     da: "Tryk her – eller ▶ for at lytte en gang til.",
     no: "Trykk her – eller ▶ for å lytte en gang til.",
-    el: "Πάτησε εδώ, ή ▶ για να ακούσεις ξανά."
+    el: "Πάτησε εδώ, ή ▶ για να ακούσεις ξανά.",
+    fi: "Napauta tästä – tai ▶, niin voit kuunnella uudelleen."
   },
   "Mikrofon nicht verfügbar": {
     fr: "Micro indisponible",
@@ -827,7 +881,8 @@ registerColocatedPhrases({
     sv: "Mikrofonen är inte tillgänglig",
     da: "Mikrofon utilgængelig",
     no: "Mikrofon utilgjengelig",
-    el: "Το μικρόφωνο δεν είναι διαθέσιμο"
+    el: "Το μικρόφωνο δεν είναι διαθέσιμο",
+    fi: "Mikrofoni ei ole käytettävissä"
   },
   "Tippen und singen": {
     fr: "Touche et chante",
@@ -842,7 +897,8 @@ registerColocatedPhrases({
     sv: "Tryck och sjung",
     da: "Tryk og syng",
     no: "Trykk og syng",
-    el: "Πάτησε και τραγούδησε"
+    el: "Πάτησε και τραγούδησε",
+    fi: "Napauta ja laula"
   },
   "Lauscher hört nur zu, solange die Übung läuft.": {
     fr: "Lauscher n'écoute que pendant l'exercice.",
@@ -857,7 +913,8 @@ registerColocatedPhrases({
     sv: "Lauscher lyssnar bara medan övningen pågår.",
     da: "Lauscher lytter kun så længe øvelsen pågår.",
     no: "Lauscher lytter bare så lenge øvelsen pågår.",
-    el: "Ο Lauscher ακούει μόνο όσο τρέχει η άσκηση."
+    el: "Ο Lauscher ακούει μόνο όσο τρέχει η άσκηση.",
+    fi: "Lauscher kuuntelee vain harjoituksen aikana."
   },
   "Lauscher hört dir per Mikrofon zu. Nichts wird aufgenommen.": {
     fr: "Lauscher t'écoute par le micro. Rien n'est enregistré.",
@@ -872,7 +929,8 @@ registerColocatedPhrases({
     sv: "Lauscher lyssnar via mikrofonen. Inget spelas in.",
     da: "Lauscher lytter til dig via mikrofonen. Ingenting bliver taget op.",
     no: "Lauscher lytter til deg via mikrofonen. Ingenting blir tatt opp.",
-    el: "Ο Lauscher ακούει από το μικρόφωνο. Δεν ηχογραφείται τίποτα."
+    el: "Ο Lauscher ακούει από το μικρόφωνο. Δεν ηχογραφείται τίποτα.",
+    fi: "Lauscher kuuntelee mikrofonilla. Mitään ei tallenneta."
   },
   "Bluetooth-Mikrofon aktiv – das eingebaute Mikrofon ist genauer.": {
     fr: "Micro Bluetooth actif – le micro intégré est plus précis.",
@@ -887,7 +945,8 @@ registerColocatedPhrases({
     sv: "Bluetooth-mikrofon aktiv – den inbyggda mikrofonen är noggrannare.",
     da: "Bluetooth-mikrofon er aktiv – den indbyggede mikrofon er mere præcis.",
     no: "Bluetooth-mikrofon er aktiv – den innebygde mikrofonen er mer nøyaktig.",
-    el: "Είναι ενεργό μικρόφωνο Bluetooth. Το ενσωματωμένο είναι πιο ακριβές."
+    el: "Είναι ενεργό μικρόφωνο Bluetooth. Το ενσωματωμένο είναι πιο ακριβές.",
+    fi: "Bluetooth-mikrofoni käytössä – laitteen oma mikrofoni on tarkempi."
   },
   "ZIEL": {
     fr: "CIBLE",
@@ -902,7 +961,8 @@ registerColocatedPhrases({
     sv: "MÅL",
     da: "MÅL",
     no: "MÅL",
-    el: "ΣΤΟΧΟΣ"
+    el: "ΣΤΟΧΟΣ",
+    fi: "TAVOITE"
   },
   "Jetzt du: Tippe aufs Mikrofon und sing den Zielton.": {
     fr: "À toi : touche le micro et chante la note cible.",
@@ -917,7 +977,8 @@ registerColocatedPhrases({
     sv: "Din tur: tryck på mikrofonen och sjung måltonen.",
     da: "Din tur: Tryk på mikrofonen og syng måltonen.",
     no: "Din tur: Trykk på mikrofonen og syng måltonen.",
-    el: "Σειρά σου: πάτησε το μικρόφωνο και τραγούδησε τη νότα-στόχο."
+    el: "Σειρά σου: πάτησε το μικρόφωνο και τραγούδησε τη νότα-στόχο.",
+    fi: "Sinun vuorosi: napauta mikrofonia ja laula haettu sävel."
   },
   "Stimmlage wählen": {
     fr: "Choisir la tessiture",
@@ -932,7 +993,8 @@ registerColocatedPhrases({
     sv: "Välj röstläge",
     da: "Vælg stemmeleje",
     no: "Velg stemmeleie",
-    el: "Επιλογή είδους φωνής"
+    el: "Επιλογή είδους φωνής",
+    fi: "Valitse ääniala"
   },
   "Richtung umschalten": {
     fr: "Changer de direction",
@@ -947,7 +1009,8 @@ registerColocatedPhrases({
     sv: "Byt riktning",
     da: "Skift retning",
     no: "Bytt retning",
-    el: "Αλλαγή κατεύθυνσης"
+    el: "Αλλαγή κατεύθυνσης",
+    fi: "Vaihda suunta"
   },
   "Deine Stimmlage:": {
     fr: "Ta tessiture :",
@@ -962,7 +1025,8 @@ registerColocatedPhrases({
     sv: "Ditt röstläge:",
     da: "Dit stemmeleje:",
     no: "Ditt stemmeleie:",
-    el: "Το είδος της φωνής σου:"
+    el: "Το είδος της φωνής σου:",
+    fi: "Äänialasi:"
   },
   "Die Aufgaben liegen dann bequem in deiner Lage. Oktaven zählen gleich.": {
     fr: "Les tâches seront alors confortables pour ta voix. Les octaves comptent pareil.",
@@ -977,7 +1041,8 @@ registerColocatedPhrases({
     sv: "Då ligger uppgifterna bekvämt för dig. Oktaver räknas lika.",
     da: "Så passer tonerne til dit stemmeleje. Du må også synge tonen i en anden oktav.",
     no: "Da ligger oppgavene behagelig i ditt stemmeleie. Oktaver teller likt.",
-    el: "Έτσι οι ασκήσεις βρίσκονται άνετα στην έκτασή σου. Κάθε οκτάβα μετρά το ίδιο."
+    el: "Έτσι οι ασκήσεις βρίσκονται άνετα στην έκτασή σου. Κάθε οκτάβα μετρά το ίδιο.",
+    fi: "Silloin tehtävät asettuvat mukavasti äänialaasi. Kaikki oktaavit kelpaavat."
   },
   "getroffen": {
     fr: "juste",
@@ -992,7 +1057,8 @@ registerColocatedPhrases({
     sv: "träffad",
     da: "truffet",
     no: "truffet",
-    el: "σωστά"
+    el: "σωστά",
+    fi: "osui"
   },
   "fehlt": {
     fr: "absente",
@@ -1007,7 +1073,8 @@ registerColocatedPhrases({
     sv: "saknas",
     da: "mangler",
     no: "mangler",
-    el: "λείπει"
+    el: "λείπει",
+    fi: "puuttuu"
   },
   "Hör dir die {n} Töne an – danach singst du sie nach.": {
     fr: "Écoute les {n} notes, puis rechante-les.",
@@ -1022,7 +1089,8 @@ registerColocatedPhrases({
     sv: "Lyssna på de {n} tonerna – sjung dem sedan.",
     da: "Lyt til de {n} toner, og syng dem så i samme rækkefølge.",
     no: "Lytt til de {n} tonene – deretter synger du dem etter.",
-    el: "Άκου τις {n} νότες και μετά τραγούδησέ τες."
+    el: "Άκου τις {n} νότες και μετά τραγούδησέ τες.",
+    fi: "Kuuntele {n} säveltä – laula ne sitten perässä."
   },
   "Sing alle {n} Töne der Reihe nach nach.": {
     fr: "Rechante les {n} notes dans l’ordre.",
@@ -1037,7 +1105,8 @@ registerColocatedPhrases({
     sv: "Sjung alla {n} toner i ordning.",
     da: "Syng alle de {n} toner efter tur.",
     no: "Syng alle de {n} tonene etter tur.",
-    el: "Τραγούδησε και τις {n} νότες με τη σειρά."
+    el: "Τραγούδησε και τις {n} νότες με τη σειρά.",
+    fi: "Laula kaikki {n} säveltä oikeassa järjestyksessä."
   },
   "Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.": {
     fr: "Appuie sur ▶. Lauscher joue {n} notes, puis tu les rechantes.",
@@ -1052,7 +1121,8 @@ registerColocatedPhrases({
     sv: "Tryck på ▶ – Lauscher spelar {n} toner och sedan sjunger du dem.",
     da: "Tryk ▶ – Lauscher spiller {n} toner først, derefter synger du dem efter.",
     no: "Trykk ▶ – Lauscher spiller {n} toner først, deretter synger du dem etter.",
-    el: "Πάτησε ▶. Ο Lauscher παίζει {n} νότες και μετά τις τραγουδάς εσύ."
+    el: "Πάτησε ▶. Ο Lauscher παίζει {n} νότες και μετά τις τραγουδάς εσύ.",
+    fi: "Paina ▶ – Lauscher soittaa {n} säveltä, sitten laulat ne perässä."
   },
   "Sing alle {n} Töne – tippe hier, wenn du fertig bist.": {
     fr: "Chante les {n} notes et touche ici pour finir.",
@@ -1067,7 +1137,8 @@ registerColocatedPhrases({
     sv: "Sjung alla {n} toner – tryck här när du är klar.",
     da: "Syng alle de {n} toner – tryk her når du er færdig.",
     no: "Syng alle de {n} tonene – trykk her når du er ferdig.",
-    el: "Τραγούδησε και τις {n} νότες. Πάτησε εδώ όταν τελειώσεις."
+    el: "Τραγούδησε και τις {n} νότες. Πάτησε εδώ όταν τελειώσεις.",
+    fi: "Laula kaikki {n} säveltä – napauta tästä, kun olet valmis."
   },
   "Jetzt du: Tippe aufs Mikrofon und sing die Melodie nach.": {
     fr: "À toi ! Touche le micro et rechante la mélodie.",
@@ -1082,7 +1153,8 @@ registerColocatedPhrases({
     sv: "Din tur: tryck på mikrofonen och sjung melodin.",
     da: "Din tur: Tryk på mikrofonen og syng melodien efter.",
     no: "Din tur: Trykk på mikrofonen og syng melodien etter.",
-    el: "Σειρά σου: πάτησε το μικρόφωνο και τραγούδησε τη μελωδία."
+    el: "Σειρά σου: πάτησε το μικρόφωνο και τραγούδησε τη μελωδία.",
+    fi: "Sinun vuorosi: napauta mikrofonia ja laula melodia perässä."
   },
   "3 Töne · Dur-Schritte": {
     fr: "3 notes · Degrés conjoints en majeur",
@@ -1097,7 +1169,8 @@ registerColocatedPhrases({
     sv: "3 toner · steg i dur",
     da: "3 toner · Dur-trin",
     no: "3 toner · Dur-trinn",
-    el: "3 νότες · βήματα σε μείζονα"
+    el: "3 νότες · βήματα σε μείζονα",
+    fi: "3 säveltä · Duuriaskeleet"
   },
   "4 Töne · Dur-Schritte": {
     fr: "4 notes · Degrés conjoints en majeur",
@@ -1112,7 +1185,8 @@ registerColocatedPhrases({
     sv: "4 toner · steg i dur",
     da: "4 toner · Dur-trin",
     no: "4 toner · Dur-trinn",
-    el: "4 νότες · βήματα σε μείζονα"
+    el: "4 νότες · βήματα σε μείζονα",
+    fi: "4 säveltä · Duuriaskeleet"
   },
   "4 Töne · Dur mit Sprüngen": {
     fr: "4 notes · Sauts en majeur",
@@ -1127,7 +1201,8 @@ registerColocatedPhrases({
     sv: "4 toner · dur med språng",
     da: "4 toner · Dur med spring",
     no: "4 toner · Dur med sprang",
-    el: "4 νότες · μείζονα με πηδήματα"
+    el: "4 νότες · μείζονα με πηδήματα",
+    fi: "4 säveltä · Duuri ja hyppyjä"
   },
   "4 Töne · Moll": {
     fr: "4 notes · Mineur",
@@ -1142,7 +1217,8 @@ registerColocatedPhrases({
     sv: "4 toner · moll",
     da: "4 toner · Mol",
     no: "4 toner · Moll",
-    el: "4 νότες · ελάσσονα"
+    el: "4 νότες · ελάσσονα",
+    fi: "4 säveltä · Molli"
   },
   "5 Töne · Dur & Moll": {
     fr: "5 notes · Majeur et mineur",
@@ -1157,7 +1233,8 @@ registerColocatedPhrases({
     sv: "5 toner · dur och moll",
     da: "5 toner · Dur og mol",
     no: "5 toner · Dur og moll",
-    el: "5 νότες · μείζονα και ελάσσονα"
+    el: "5 νότες · μείζονα και ελάσσονα",
+    fi: "5 säveltä · Duuri ja molli"
   },
   "3 langsame Töne in kleinen Dur-Schritten (Do–Sol)": {
     fr: "3 notes lentes par degrés conjoints en majeur (do–sol)",
@@ -1172,7 +1249,8 @@ registerColocatedPhrases({
     sv: "3 långsamma toner i mjuka dursteg (Do–Sol)",
     da: "3 langsomme toner i små dur-trin (Do–Sol)",
     no: "3 langsomme toner i små dur-trinn (Do–Sol)",
-    el: "3 αργές νότες με μικρά βήματα σε μείζονα (Do–Sol)"
+    el: "3 αργές νότες με μικρά βήματα σε μείζονα (Do–Sol)",
+    fi: "3 hidasta säveltä helpoin askelin duurissa (Do–Sol)"
   },
   "4 Töne in Dur, vorwiegend in kleinen Schritten": {
     fr: "4 notes en majeur, surtout par degrés conjoints",
@@ -1187,7 +1265,8 @@ registerColocatedPhrases({
     sv: "4 toner i dur, mest stegvis",
     da: "4 toner i dur, hovedsageligt i små trin",
     no: "4 toner i dur, hovedsakelig i små trinn",
-    el: "4 νότες σε μείζονα, κυρίως με βήματα"
+    el: "4 νότες σε μείζονα, κυρίως με βήματα",
+    fi: "4 säveltä duurissa, enimmäkseen askelittain"
   },
   "4 Töne in Dur mit Dreiklangs- und Quartsprüngen": {
     fr: "4 notes en majeur avec des sauts dans la triade et des quartes",
@@ -1202,7 +1281,8 @@ registerColocatedPhrases({
     sv: "4 toner i dur med treklangs- och kvartsprång",
     da: "4 toner i dur med treklangs- og kvartspring",
     no: "4 toner i dur med treklangs- og kvartsprang",
-    el: "4 νότες σε μείζονα με πηδήματα τρίφωνης και τετάρτης"
+    el: "4 νότες σε μείζονα με πηδήματα τρίφωνης και τετάρτης",
+    fi: "4 säveltä duurissa, mukana kolmisointu- ja kvarttihyppyjä"
   },
   "4 Töne in Natürlich und Harmonisch Moll": {
     fr: "4 notes en mineur naturel et harmonique",
@@ -1217,7 +1297,8 @@ registerColocatedPhrases({
     sv: "4 toner i naturlig och harmonisk moll",
     da: "4 toner i naturlig og harmonisk mol",
     no: "4 toner i naturlig og harmonisk moll",
-    el: "4 νότες σε φυσική και αρμονική ελάσσονα"
+    el: "4 νότες σε φυσική και αρμονική ελάσσονα",
+    fi: "4 säveltä luonnollisessa ja harmonisessa mollissa"
   },
   "5 Töne in Dur und Moll mit Schritten und Sprüngen": {
     fr: "5 notes en majeur et en mineur, par pas et par sauts",
@@ -1232,7 +1313,8 @@ registerColocatedPhrases({
     sv: "5 toner i dur och moll med steg och språng",
     da: "5 toner i dur og mol med trin og spring",
     no: "5 toner i dur og moll med trinn og sprang",
-    el: "5 νότες σε μείζονα και ελάσσονα με βήματα και πηδήματα"
+    el: "5 νότες σε μείζονα και ελάσσονα με βήματα και πηδήματα",
+    fi: "5 säveltä duurissa ja mollissa, askelia ja hyppyjä"
   },
   "c-Moll": {
     fr: "Do mineur",
@@ -1247,7 +1329,8 @@ registerColocatedPhrases({
     sv: "c-moll",
     da: "c-mol",
     no: "c-moll",
-    el: "Ντο ελάσσονα"
+    el: "Ντο ελάσσονα",
+    fi: "c-molli"
   },
   "Ton {n} war ein Hauch zu hoch – insgesamt sauber!": {
     fr: "La note {n} était un peu haute. L’ensemble est juste !",
@@ -1262,7 +1345,8 @@ registerColocatedPhrases({
     sv: "Ton {n} var en aning för hög – på det stora hela en träff!",
     da: "Tone {n} var en tanke for høj – alt i alt rent!",
     no: "Tone {n} var en tanke for høy – alt i alt rent!",
-    el: "Η νότα {n} ήταν λίγο ψηλά, συνολικά όμως τέλεια!"
+    el: "Η νότα {n} ήταν λίγο ψηλά, συνολικά όμως τέλεια!",
+    fi: "Sävel {n} oli aavistuksen ylävireinen – kokonaisuus osui!"
   },
   "Ton {n} war ein Hauch zu tief – insgesamt sauber!": {
     fr: "La note {n} était un peu basse. L’ensemble est juste !",
@@ -1277,7 +1361,8 @@ registerColocatedPhrases({
     sv: "Ton {n} var en aning för låg – på det stora hela en träff!",
     da: "Tone {n} var en tanke for lav – alt i alt rent!",
     no: "Tone {n} var en tanke for lav – alt i alt rent!",
-    el: "Η νότα {n} ήταν λίγο χαμηλά, συνολικά όμως τέλεια!"
+    el: "Η νότα {n} ήταν λίγο χαμηλά, συνολικά όμως τέλεια!",
+    fi: "Sävel {n} oli aavistuksen alavireinen – kokonaisuus osui!"
   },
   "Alle Töne sauber getroffen!": {
     fr: "Toutes les notes sont justes !",
@@ -1292,7 +1377,8 @@ registerColocatedPhrases({
     sv: "Alla toner rent träffade!",
     da: "Du sang alle toner rent!",
     no: "Alle tonene ble truffet rent!",
-    el: "Όλες οι νότες στο σωστό ύψος!"
+    el: "Όλες οι νότες στο σωστό ύψος!",
+    fi: "Kaikki sävelet osuivat puhtaasti!"
   },
   "Sing etwas lauter oder näher am Gerät – und halte jeden Ton kurz.": {
     fr: "Chante un peu plus fort ou plus près de l’appareil et tiens chaque note un instant.",
@@ -1307,7 +1393,8 @@ registerColocatedPhrases({
     sv: "Sjung lite starkare eller närmare enheten – och håll varje ton en kort stund.",
     da: "Syng lidt kraftigere eller tættere på mikrofonen – og hold hver tone kort.",
     no: "Syng litt høyere eller nærmere enheten – og hold hver tone kort.",
-    el: "Τραγούδησε λίγο πιο δυνατά ή πιο κοντά στη συσκευή και κράτα για λίγο κάθε νότα."
+    el: "Τραγούδησε λίγο πιο δυνατά ή πιο κοντά στη συσκευή και κράτα για λίγο κάθε νότα.",
+    fi: "Laula hieman kovempaa tai lähempänä laitetta – ja pidä jokaista säveltä hetki."
   },
   "Zusätzlicher Ton gehört": {
     fr: "Une note en trop",
@@ -1322,7 +1409,8 @@ registerColocatedPhrases({
     sv: "En extra ton hördes",
     da: "Ekstra tone hørt",
     no: "Ekstra tone hørt",
-    el: "Ακούστηκε επιπλέον νότα"
+    el: "Ακούστηκε επιπλέον νότα",
+    fi: "Kuului ylimääräinen sävel"
   },
   "Alle {n} Zieltöne waren da, plus 1 zusätzlicher Ton – sing nur die {n} Töne.": {
     fr: "Les {n} notes y étaient, plus une. Chante seulement les {n} notes.",
@@ -1337,7 +1425,8 @@ registerColocatedPhrases({
     sv: "Alla {n} måltoner fanns med, plus 1 extra ton – sjung bara de {n} tonerna.",
     da: "Alle de {n} måltoner var med, plus 1 ekstra tone – syng kun de {n} toner.",
     no: "Alle de {n} måltonene var med, pluss 1 ekstra tone – syng bare de {n} tonene.",
-    el: "Υπήρχαν και οι {n} νότες-στόχοι και 1 επιπλέον. Τραγούδησε μόνο τις {n} νότες."
+    el: "Υπήρχαν και οι {n} νότες-στόχοι και 1 επιπλέον. Τραγούδησε μόνο τις {n} νότες.",
+    fi: "Kaikki {n} haettua säveltä olivat mukana, ja lisäksi 1 ylimääräinen – laula vain {n} säveltä."
   },
   "Alle {n} Zieltöne waren da, plus {k} zusätzliche Töne – sing nur die {n} Töne.": {
     fr: "Les {n} notes y étaient, plus {k} autres. Chante seulement les {n} notes.",
@@ -1352,7 +1441,8 @@ registerColocatedPhrases({
     sv: "Alla {n} måltoner fanns med, plus {k} extra toner – sjung bara de {n} tonerna.",
     da: "Alle de {n} måltoner var med, plus {k} ekstra toner – syng kun de {n} toner.",
     no: "Alle de {n} måltonene var med, pluss {k} ekstra toner – syng bare de {n} tonene.",
-    el: "Υπήρχαν και οι {n} νότες-στόχοι και {k} επιπλέον. Τραγούδησε μόνο τις {n} νότες."
+    el: "Υπήρχαν και οι {n} νότες-στόχοι και {k} επιπλέον. Τραγούδησε μόνο τις {n} νότες.",
+    fi: "Kaikki {n} haettua säveltä olivat mukana, ja lisäksi {k} ylimääräistä – laula vain {n} säveltä."
   },
   "{hits} von {total} Tönen getroffen": {
     fr: "{hits} sur {total} justes",
@@ -1367,7 +1457,8 @@ registerColocatedPhrases({
     sv: "{hits} av {total} toner träffade",
     da: "{hits} af {total} toner truffet",
     no: "{hits} av {total} toner truffet",
-    el: "{hits} από {total} νότες σωστές"
+    el: "{hits} από {total} νότες σωστές",
+    fi: "{hits}/{total} säveltä osui"
   },
   "Die Zielbänder helfen dir beim nächsten Versuch.": {
     fr: "Les bandes cibles te guideront au prochain essai.",
@@ -1382,7 +1473,8 @@ registerColocatedPhrases({
     sv: "Målbanden hjälper dig vid nästa försök.",
     da: "Målbåndene hjælper dig ved næste forsøg.",
     no: "Målbåndene hjelper deg ved neste forsøk.",
-    el: "Οι ζώνες-στόχοι θα σε καθοδηγήσουν στην επόμενη προσπάθεια."
+    el: "Οι ζώνες-στόχοι θα σε καθοδηγήσουν στην επόμενη προσπάθεια.",
+    fi: "Tavoitealueet auttavat seuraavassa yrityksessä."
   },
   "Ton {n} wurde ausgelassen – sing alle {total} Töne der Reihe nach.": {
     fr: "Il manque la note {n}. Chante les {total} notes dans l’ordre.",
@@ -1397,7 +1489,8 @@ registerColocatedPhrases({
     sv: "Ton {n} missades – sjung alla {total} toner i ordning.",
     da: "Du sprang tone {n} over – syng alle de {total} toner efter tur.",
     no: "Tone {n} ble hoppet over – syng alle de {total} tonene etter tur.",
-    el: "Έλειπε η νότα {n}. Τραγούδησε και τις {total} νότες με τη σειρά."
+    el: "Έλειπε η νότα {n}. Τραγούδησε και τις {total} νότες με τη σειρά.",
+    fi: "Sävel {n} jäi puuttumaan – laula kaikki {total} säveltä järjestyksessä."
   },
   "Ton {n} war knapp zu tief – ziele dort etwas höher.": {
     fr: "La note {n} était un peu basse. Vise un peu plus haut.",
@@ -1412,7 +1505,8 @@ registerColocatedPhrases({
     sv: "Ton {n} var lite för låg – sikta lite högre där.",
     da: "Tone {n} var lidt for lav – sigt lidt højere der.",
     no: "Tone {n} var litt for lav – sikt litt høyere der.",
-    el: "Η νότα {n} ήταν λίγο χαμηλά. Σημάδεψε εκεί πιο ψηλά."
+    el: "Η νότα {n} ήταν λίγο χαμηλά. Σημάδεψε εκεί πιο ψηλά.",
+    fi: "Sävel {n} oli hieman liian matala – tähtää siinä vähän ylemmäs."
   },
   "Ton {n} war knapp zu hoch – ziele dort etwas tiefer.": {
     fr: "La note {n} était un peu haute. Vise un peu plus bas.",
@@ -1427,7 +1521,8 @@ registerColocatedPhrases({
     sv: "Ton {n} var lite för hög – sikta lite lägre där.",
     da: "Tone {n} var lidt for høj – sigt lidt lavere der.",
     no: "Tone {n} var litt for høy – sikt litt lavere der.",
-    el: "Η νότα {n} ήταν λίγο ψηλά. Σημάδεψε εκεί πιο χαμηλά."
+    el: "Η νότα {n} ήταν λίγο ψηλά. Σημάδεψε εκεί πιο χαμηλά.",
+    fi: "Sävel {n} oli hieman liian korkea – tähtää siinä vähän alemmas."
   },
   "Ton {n} war zu tief – die Melodie liegt dort höher.": {
     fr: "La note {n} était trop basse. La mélodie monte plus haut ici.",
@@ -1442,7 +1537,8 @@ registerColocatedPhrases({
     sv: "Ton {n} var för låg – melodin ligger högre där.",
     da: "Tone {n} var for lav – melodien ligger højere der.",
     no: "Tone {n} var for lav – melodien ligger høyere der.",
-    el: "Η νότα {n} ήταν πολύ χαμηλά. Η μελωδία εκεί είναι πιο ψηλά."
+    el: "Η νότα {n} ήταν πολύ χαμηλά. Η μελωδία εκεί είναι πιο ψηλά.",
+    fi: "Sävel {n} oli liian matala – melodia on siinä kohdassa ylempänä."
   },
   "Ton {n} war zu hoch – die Melodie liegt dort tiefer.": {
     fr: "La note {n} était trop haute. La mélodie est plus basse ici.",
@@ -1457,7 +1553,8 @@ registerColocatedPhrases({
     sv: "Ton {n} var för hög – melodin ligger lägre där.",
     da: "Tone {n} var for høj – melodien ligger lavere der.",
     no: "Tone {n} var for høy – melodien ligger lavere der.",
-    el: "Η νότα {n} ήταν πολύ ψηλά. Η μελωδία εκεί είναι πιο χαμηλά."
+    el: "Η νότα {n} ήταν πολύ ψηλά. Η μελωδία εκεί είναι πιο χαμηλά.",
+    fi: "Sävel {n} oli liian korkea – melodia on siinä kohdassa alempana."
   },
   "{hits}/{total} getroffen": {
     fr: "{hits}/{total} justes",
@@ -1472,7 +1569,8 @@ registerColocatedPhrases({
     sv: "{hits}/{total} träffade",
     da: "{hits}/{total} truffet",
     no: "{hits}/{total} truffet",
-    el: "{hits}/{total} σωστές"
+    el: "{hits}/{total} σωστές",
+    fi: "{hits}/{total} osui"
   },
   "1. Lauscher: 3 Töne": {
     fr: "1. Lauscher : 3 notes",
@@ -1487,7 +1585,8 @@ registerColocatedPhrases({
     sv: "1. Lauscher: 3 toner",
     da: "1. Lauscher: 3 toner",
     no: "1. Lauscher: 3 toner",
-    el: "1. Lauscher: 3 νότες"
+    el: "1. Lauscher: 3 νότες",
+    fi: "1. Lauscher: 3 säveltä"
   },
   "2. Du singst alle 3 nach": {
     fr: "2. Rechante les 3 notes",
@@ -1502,7 +1601,8 @@ registerColocatedPhrases({
     sv: "2. Du sjunger alla 3",
     da: "2. Du synger alle 3 efter",
     no: "2. Du synger alle 3 etter",
-    el: "2. Εσύ τραγουδάς και τις 3"
+    el: "2. Εσύ τραγουδάς και τις 3",
+    fi: "2. Sinä laulat kaikki 3 perässä"
   },
   "Melodien treffen verstehen": {
     fr: "Apprendre à chanter les mélodies",
@@ -1517,7 +1617,8 @@ registerColocatedPhrases({
     sv: "Förstå Träffa melodier",
     da: "Forstå »Syng melodier«",
     no: "Forstå «Syng melodier»",
-    el: "Πώς λειτουργεί το «Τραγούδησε μελωδίες»"
+    el: "Πώς λειτουργεί το «Τραγούδησε μελωδίες»",
+    fi: "Ymmärrä harjoitus Laula melodioita"
   },
   "Erst die Melodie hören – dann nachsingen!": {
     fr: "Écoute la mélodie, puis rechante-la !",
@@ -1532,7 +1633,8 @@ registerColocatedPhrases({
     sv: "Lyssna först på melodin – sjung den sedan!",
     da: "Hør melodien først – syng den bagefter!",
     no: "Hør melodien først – syng den etterpå!",
-    el: "Άκου πρώτα τη μελωδία και μετά κάνε την ηχώ!"
+    el: "Άκου πρώτα τη μελωδία και μετά κάνε την ηχώ!",
+    fi: "Kuuntele melodia ensin – laula se sitten perässä!"
   },
   "Lauscher spielt dir 3 bis 5 langsame Töne vor. Danach hört das Mikrofon zu, während du die ganze Tonfolge der Reihe nach nachsingst oder summst.": {
     fr: "Lauscher joue lentement 3 à 5 notes. Le micro t’écoute ensuite chanter ou fredonner toutes les notes dans l’ordre.",
@@ -1547,7 +1649,8 @@ registerColocatedPhrases({
     sv: "Lauscher spelar 3 till 5 långsamma toner. Sedan lyssnar mikrofonen medan du sjunger eller nynnar hela frasen i ordning.",
     da: "Lauscher spiller 3 til 5 langsomme toner for dig. Derefter lytter mikrofonen mens du synger eller nynner hele tonefølgen i den rigtige rækkefølge.",
     no: "Lauscher spiller 3 til 5 langsomme toner for deg. Deretter lytter mikrofonen mens du synger eller nynner hele tonefølgen i riktig rekkefølge.",
-    el: "Ο Lauscher παίζει 3 έως 5 αργές νότες. Μετά το μικρόφωνο ακούει, ενώ τραγουδάς ή μουρμουρίζεις όλη τη φράση με τη σειρά."
+    el: "Ο Lauscher παίζει 3 έως 5 αργές νότες. Μετά το μικρόφωνο ακούει, ενώ τραγουδάς ή μουρμουρίζεις όλη τη φράση με τη σειρά.",
+    fi: "Lauscher soittaa 3–5 hidasta säveltä. Sen jälkeen mikrofoni kuuntelee, kun laulat tai hyräilet koko fraasin oikeassa järjestyksessä."
   },
   "Deine Stimmlage darf gern eine Oktave tiefer oder höher sein – wichtig ist, dass du die ganze Melodie in derselben Oktave singst.": {
     fr: "Tu peux chanter une octave plus bas ou plus haut. Garde le même décalage pour toute la mélodie.",
@@ -1562,7 +1665,8 @@ registerColocatedPhrases({
     sv: "Din röst får ligga en oktav lägre eller högre – håll bara hela melodin i samma oktav.",
     da: "Du må gerne synge en oktav højere eller lavere. Hold den samme oktavafstand til eksemplet gennem hele melodien.",
     no: "Stemmeleiet ditt kan gjerne være en oktav lavere eller høyere – det viktige er at du synger hele melodien i samme oktav.",
-    el: "Η φωνή σου μπορεί να είναι μία οκτάβα χαμηλότερα ή ψηλότερα. Κράτα μόνο όλη τη μελωδία στην ίδια οκτάβα."
+    el: "Η φωνή σου μπορεί να είναι μία οκτάβα χαμηλότερα ή ψηλότερα. Κράτα μόνο όλη τη μελωδία στην ίδια οκτάβα.",
+    fi: "Äänesi voi olla oktaavia alempana tai ylempänä – pidä vain koko melodia samassa oktaavissa."
   },
   "So klingt das Echo!": {
     fr: "Voilà l’écho !",
@@ -1577,7 +1681,8 @@ registerColocatedPhrases({
     sv: "Så låter ekot!",
     da: "Sådan lyder ekkoet!",
     no: "Slik høres ekkoet ut!",
-    el: "Άκου πώς λειτουργεί η ηχώ!"
+    el: "Άκου πώς λειτουργεί η ηχώ!",
+    fi: "Näin kaiku kuulostaa!"
   },
   "Hör zuerst die drei Töne von Lauscher und danach, wie dein Echo Schritt für Schritt folgt.": {
     fr: "Écoute d’abord les trois notes de Lauscher, puis ton écho qui les reprend pas à pas.",
@@ -1592,7 +1697,8 @@ registerColocatedPhrases({
     sv: "Först hör du Lauschers tre toner, sedan hör du hur ditt eko följer steg för steg.",
     da: "Hør først de tre toner fra Lauscher, og derefter hvordan dit ekko følger trin for trin.",
     no: "Hør først de tre tonene fra Lauscher, og deretter hvordan ekkoet ditt følger trinn for trinn.",
-    el: "Πρώτα άκου τις τρεις νότες του Lauscher και μετά πώς ακολουθεί η ηχώ σου βήμα βήμα."
+    el: "Πρώτα άκου τις τρεις νότες του Lauscher και μετά πώς ακολουθεί η ηχώ σου βήμα βήμα.",
+    fi: "Kuuntele ensin Lauscherin kolme säveltä ja sitten, miten kaikusi seuraa niitä sävel säveleltä."
   },
   "Genau so! Halte jeden Ton kurz und ruhig – am Ende tippst du aufs Pad oder wartest einen Moment.": {
     fr: "C’est ça ! Tiens chaque note un instant sans trembler. À la fin, touche le bouton ou attends un peu.",
@@ -1607,7 +1713,8 @@ registerColocatedPhrases({
     sv: "Precis så! Håll varje ton kort och lugnt – tryck på plattan eller gör en kort paus när du är klar.",
     da: "Præcis sådan! Hold hver tone kort og rolig – til slut trykker du på feltet eller venter et øjeblik.",
     no: "Akkurat slik! Hold hver tone kort og rolig – til slutt trykker du på feltet eller venter et øyeblikk.",
-    el: "Ακριβώς έτσι! Κράτα κάθε νότα για λίγο και σταθερά. Πάτησε την επιφάνεια ή κάνε μια μικρή παύση όταν τελειώσεις."
+    el: "Ακριβώς έτσι! Κράτα κάθε νότα για λίγο και σταθερά. Πάτησε την επιφάνεια ή κάνε μια μικρή παύση όταν τελειώσεις.",
+    fi: "Juuri näin! Pidä jokaista säveltä hetki rauhallisesti – kun olet valmis, napauta alustaa tai pidä lyhyt tauko."
   },
   "ruhig zuhören & merken": {
     fr: "écoute et retiens",
@@ -1622,7 +1729,8 @@ registerColocatedPhrases({
     sv: "lyssna lugnt och lägg på minnet",
     da: "lyt i ro og mag",
     no: "lytt rolig og legg merke til",
-    el: "άκου ήρεμα και θυμήσου τη γραμμή"
+    el: "άκου ήρεμα και θυμήσου τη γραμμή",
+    fi: "kuuntele rauhassa ja paina mieleesi"
   },
   "2. Dein Echo: 1 – 2 – 3": {
     fr: "2. Ton écho : 1 – 2 – 3",
@@ -1637,7 +1745,8 @@ registerColocatedPhrases({
     sv: "2. Ditt eko: 1 – 2 – 3",
     da: "2. Dit ekko: 1 – 2 – 3",
     no: "2. Ditt ekko: 1 – 2 – 3",
-    el: "2. Η ηχώ σου: 1 – 2 – 3"
+    el: "2. Η ηχώ σου: 1 – 2 – 3",
+    fi: "2. Kaikusi: 1 – 2 – 3"
   },
   "jeden Ton kurz halten": {
     fr: "tiens chaque note un instant",
@@ -1652,7 +1761,8 @@ registerColocatedPhrases({
     sv: "håll varje ton en kort stund",
     da: "hold hver tone kort",
     no: "hold hver tone kort",
-    el: "κράτα για λίγο κάθε νότα"
+    el: "κράτα για λίγο κάθε νότα",
+    fi: "pidä jokaista säveltä hetki"
   },
   "Keine Eile beim Atmen: Kurze Atempausen beenden die Aufnahme nicht – tippe aufs Mikrofon-Feld, sobald du fertig bist.": {
     fr: "Respire tranquillement. Une courte pause ne coupe pas l’écoute. Touche le bouton du micro quand tu as fini.",
@@ -1667,7 +1777,8 @@ registerColocatedPhrases({
     sv: "Ingen stress med andningen: korta andetag avbryter dig inte – tryck på mikrofonplattan när du är klar.",
     da: "Du kan roligt trække vejret mellem tonerne. Korte pauser stopper ikke optagelsen. Tryk på mikrofonfeltet, når du er færdig.",
     no: "Ingen hast med å puste: Korte pustepauser avslutter ikke opptaket – trykk på mikrofonfeltet så snart du er ferdig.",
-    el: "Πάρε ανάσα με την ησυχία σου: οι σύντομες αναπνοές δεν σε διακόπτουν. Πάτησε το μικρόφωνο μόλις τελειώσεις."
+    el: "Πάρε ανάσα με την ησυχία σου: οι σύντομες αναπνοές δεν σε διακόπτουν. Πάτησε το μικρόφωνο μόλις τελειώσεις.",
+    fi: "Hengitä rauhassa: lyhyt hengähdys ei katkaise laulua – napauta mikrofonialustaa heti, kun olet valmis."
   },
   "Jeder Ton zählt einzeln: Nach dem Versuch zeigt dir Lauscher direkt pro Ton, ob er saß oder höher bzw. tiefer liegt.": {
     fr: "Chaque note compte. Après ton essai, Lauscher indique pour chaque note si elle était juste, trop haute ou trop basse.",
@@ -1682,7 +1793,8 @@ registerColocatedPhrases({
     sv: "Varje ton får återkoppling: efter försöket visar Lauscher ton för ton om den träffade eller låg högre/lägre.",
     da: "Efter forsøget kan du se, hvilke toner du ramte, og hvilke du sang for højt eller for lavt.",
     no: "Hver tone teller for seg: Etter forsøket viser Lauscher deg direkte for hver tone om den satt, eller om den ligger høyere eller lavere.",
-    el: "Κάθε νότα παίρνει απάντηση: μετά την προσπάθεια, ο Lauscher δείχνει νότα νότα αν ταίριαξε ή αν είναι ψηλότερα/χαμηλότερα."
+    el: "Κάθε νότα παίρνει απάντηση: μετά την προσπάθεια, ο Lauscher δείχνει νότα νότα αν ταίριαξε ή αν είναι ψηλότερα/χαμηλότερα.",
+    fi: "Jokaisesta sävelestä saa palautteen: yrityksesi jälkeen Lauscher näyttää sävel säveleltä, osuiko se vai onko tavoite ylempänä tai alempana."
   },
   "Melodie nochmal": {
     fr: "Réécouter",
@@ -1697,7 +1809,8 @@ registerColocatedPhrases({
     sv: "Melodin igen",
     da: "Melodi igen",
     no: "Melodi på nytt",
-    el: "Η μελωδία ξανά"
+    el: "Η μελωδία ξανά",
+    fi: "Melodia uudelleen"
   },
   "Melodie vorhören": {
     fr: "Aperçu de la mélodie",
@@ -1712,7 +1825,8 @@ registerColocatedPhrases({
     sv: "Lyssna på melodin",
     da: "Prøvelyt melodien",
     no: "Forhåndslytt melodien",
-    el: "Άκου πρώτα τη μελωδία"
+    el: "Άκου πρώτα τη μελωδία",
+    fi: "Kuuntele melodia etukäteen"
   },
   "Erst die 3 Töne anhören": {
     fr: "Écoute d’abord les 3 notes",
@@ -1727,7 +1841,8 @@ registerColocatedPhrases({
     sv: "Hör först de 3 tonerna",
     da: "Hør de 3 toner først",
     no: "Hør de 3 tonene først",
-    el: "Άκου πρώτα τις 3 νότες"
+    el: "Άκου πρώτα τις 3 νότες",
+    fi: "Kuuntele ensin 3 säveltä"
   },
   "Merk dir die kleine Aufwärtsbewegung der drei Töne – gleich singst du sie Schritt für Schritt nach.": {
     fr: "Retiens la petite montée des trois notes. Tu vas la rechanter pas à pas.",
@@ -1742,7 +1857,8 @@ registerColocatedPhrases({
     sv: "Lägg de tre tonernas mjuka rörelse uppåt på minnet – strax sjunger du dem steg för steg.",
     da: "Lyt efter, hvordan melodien stiger fra tone til tone. Syng så de tre toner selv.",
     no: "Legg merke til den lille bevegelsen oppover i de tre tonene – straks synger du dem trinn for trinn etter.",
-    el: "Θυμήσου την απαλή άνοδο των τριών νοτών. Σε λίγο θα τις τραγουδήσεις βήμα βήμα."
+    el: "Θυμήσου την απαλή άνοδο των τριών νοτών. Σε λίγο θα τις τραγουδήσεις βήμα βήμα.",
+    fi: "Paina mieleesi kolmen sävelen rauhallinen nousu – kohta laulat ne perässä yksi kerrallaan."
   },
   "Jetzt du – sing alle 3 Töne!": {
     fr: "À toi de chanter les 3 notes !",
@@ -1757,7 +1873,8 @@ registerColocatedPhrases({
     sv: "Din tur – sjung alla 3 toner!",
     da: "Din tur – syng alle de 3 toner!",
     no: "Din tur – syng alle de 3 tonene!",
-    el: "Σειρά σου: τραγούδησε και τις 3 νότες!"
+    el: "Σειρά σου: τραγούδησε και τις 3 νότες!",
+    fi: "Sinun vuorosi – laula kaikki 3 säveltä!"
   },
   "Tippe aufs Mikrofon-Pad, sing die 3 Töne nacheinander in die Zielbänder und tippe am Ende nochmal aufs Pad – oder geh ohne Mikro weiter.": {
     fr: "Touche le bouton du micro, chante les 3 notes dans l’ordre en visant les bandes cibles, puis touche à nouveau le bouton. Tu peux aussi continuer sans micro.",
@@ -1772,7 +1889,8 @@ registerColocatedPhrases({
     sv: "Tryck på mikrofonplattan, sjung alla 3 toner in i målbanden och tryck på plattan när du är klar – eller fortsätt utan mikrofon.",
     da: "Tryk på mikrofonfeltet, og syng de tre toner. Sigt efter de markerede bånd. Tryk igen, når du er færdig. Du kan også fortsætte uden mikrofon.",
     no: "Trykk på mikrofonfeltet, syng de 3 tonene etter tur inn i målbåndene, og trykk på feltet igjen når du er ferdig – eller fortsett uten mikrofon.",
-    el: "Πάτησε το μικρόφωνο, τραγούδησε και τις 3 νότες στις ζώνες-στόχους και πάτησε ξανά όταν τελειώσεις. Ή συνέχισε χωρίς μικρόφωνο."
+    el: "Πάτησε το μικρόφωνο, τραγούδησε και τις 3 νότες στις ζώνες-στόχους και πάτησε ξανά όταν τελειώσεις. Ή συνέχισε χωρίς μικρόφωνο.",
+    fi: "Napauta mikrofonialustaa, laula kaikki 3 säveltä tavoitealueille ja napauta alustaa, kun olet valmis – tai jatka ilman mikrofonia."
   },
   "Stark! Gleich starten 2 echte Aufgaben mit kleinen Stützrädern.": {
     fr: "Bravo ! Place à 2 vrais exercices avec un peu d’aide.",
@@ -1787,7 +1905,8 @@ registerColocatedPhrases({
     sv: "Toppen! Nu följer 2 riktiga uppgifter med lite extra stöd.",
     da: "Stærkt! Straks starter 2 ægte opgaver med små hjælp.",
     no: "Sterkt! Straks starter 2 ekte oppgaver med små støttehjul.",
-    el: "Υπέροχα! Τώρα έρχονται 2 κανονικές ασκήσεις με μικρή βοήθεια."
+    el: "Υπέροχα! Τώρα έρχονται 2 κανονικές ασκήσεις με μικρή βοήθεια.",
+    fi: "Hienoa! Seuraavaksi 2 oikeaa tehtävää, joissa on vielä vähän apua."
   },
   "Erst zuhören, dann jeden Ton kurz halten – am Ende aufs Pad tippen oder kurz pausieren.": {
     fr: "Écoute, puis tiens chaque note un instant. À la fin, touche le bouton ou fais une courte pause.",
@@ -1802,7 +1921,8 @@ registerColocatedPhrases({
     sv: "Lyssna först, håll varje ton en kort stund – tryck på plattan eller gör en kort paus när du är klar.",
     da: "Lyt først, hold derefter hver tone kort – tryk på feltet eller tag en lille pause til slut.",
     no: "Lytt først, hold deretter hver tone kort – trykk på feltet eller ta en liten pause til slutt.",
-    el: "Άκου πρώτα και κράτα για λίγο κάθε νότα. Πάτησε την επιφάνεια ή κάνε μια μικρή παύση όταν τελειώσεις."
+    el: "Άκου πρώτα και κράτα για λίγο κάθε νότα. Πάτησε την επιφάνεια ή κάνε μια μικρή παύση όταν τελειώσεις.",
+    fi: "Kuuntele ensin, pidä jokaista säveltä hetki – kun olet valmis, napauta alustaa tai pidä lyhyt tauko."
   },
   "Tipp: Sing die {n} Töne in Ruhe auf „la“ oder „mm“ und achte auf die Richtung jedes Schritts.": {
     fr: "Astuce : chante les {n} notes tranquillement sur « la » ou « mm » et suis le sens de chaque pas.",
@@ -1817,7 +1937,8 @@ registerColocatedPhrases({
     sv: "Tips: Sjung de {n} tonerna lugnt på ”la” eller ”mm” och följ varje stegs riktning.",
     da: "Tip: Syng de {n} toner roligt på »la« eller »mm« og læg mærke til retningen på hvert trin.",
     no: "Tips: Syng de {n} tonene rolig på «la» eller «mm» og legg merke til retningen på hvert trinn.",
-    el: "Συμβουλή: τραγούδησε ήρεμα τις {n} νότες με «λα» ή «μμ» και ακολούθησε την κατεύθυνση κάθε βήματος."
+    el: "Συμβουλή: τραγούδησε ήρεμα τις {n} νότες με «λα» ή «μμ» και ακολούθησε την κατεύθυνση κάθε βήματος.",
+    fi: "Vinkki: laula {n} säveltä rauhallisesti ”la”- tai ”mm”-äänteellä ja seuraa jokaisen askeleen suuntaa."
   },
   "Super gesungen! Du hast die ganze Melodie sauber getroffen.": {
     fr: "Bravo ! Tu as chanté toute la mélodie juste.",
@@ -1832,7 +1953,8 @@ registerColocatedPhrases({
     sv: "Fint sjunget! Hela melodin satt.",
     da: "Flot sunget! Du ramte hele melodien rent.",
     no: "Kjempebra sunget! Du traff hele melodien rent.",
-    el: "Ωραία φωνή! Πέτυχες ολόκληρη τη μελωδία."
+    el: "Ωραία φωνή! Πέτυχες ολόκληρη τη μελωδία.",
+    fi: "Hienosti laulettu! Koko melodia osui."
   },
   "C-Dur ab dem Grundton": {
     fr: "Do majeur depuis la tonique",
@@ -1847,7 +1969,8 @@ registerColocatedPhrases({
     sv: "C-dur från grundtonen",
     da: "c-dur fra grundtonen",
     no: "C-dur fra grunntonen",
-    el: "Ντο μείζονα από την τονική"
+    el: "Ντο μείζονα από την τονική",
+    fi: "C-duuri perussävelestä alkaen"
   },
   "Wechselnde Starttöne": {
     fr: "Notes de départ variées",
@@ -1862,7 +1985,8 @@ registerColocatedPhrases({
     sv: "Växlande starttoner",
     da: "Skiftende starttoner",
     no: "Skiftende starttoner",
-    el: "Διαφορετικές αρχικές νότες"
+    el: "Διαφορετικές αρχικές νότες",
+    fi: "Vaihtuvat aloitussävelet"
   },
   "Aufwärts und abwärts": {
     fr: "En montant et en descendant",
@@ -1877,7 +2001,8 @@ registerColocatedPhrases({
     sv: "Uppåt och nedåt",
     da: "Opad og nedad",
     no: "Oppover og nedover",
-    el: "Πάνω και κάτω"
+    el: "Πάνω και κάτω",
+    fi: "Ylös ja alas"
   },
   "Terzen in G- und F-Dur": {
     fr: "Tierces en sol et fa majeurs",
@@ -1892,7 +2017,8 @@ registerColocatedPhrases({
     sv: "Terser i G- och F-dur",
     da: "Tertser i g-dur og f-dur",
     no: "Terser i G- og F-dur",
-    el: "Τρίτες σε Σολ και Φα μείζονα"
+    el: "Τρίτες σε Σολ και Φα μείζονα",
+    fi: "Terssejä G- ja F-duurissa"
   },
   "Dur und Moll bis zur Quarte": {
     fr: "Majeur et mineur jusqu’à la quarte",
@@ -1907,7 +2033,8 @@ registerColocatedPhrases({
     sv: "Dur och moll upp till kvarten",
     da: "Dur og mol op til kvart",
     no: "Dur og moll opptil kvart",
-    el: "Μείζονα και ελάσσονα έως την τετάρτη"
+    el: "Μείζονα και ελάσσονα έως την τετάρτη",
+    fi: "Duuri ja molli kvarttiin asti"
   },
   "Sing ab dem Startton im eigenen Tempo.": {
     fr: "Pars de la première note et chante à ton rythme.",
@@ -1922,7 +2049,8 @@ registerColocatedPhrases({
     sv: "Sjung från starttonen i din egen takt.",
     da: "Syng fra starttonen i dit eget tempo.",
     no: "Syng fra starttonen i ditt eget tempo.",
-    el: "Τραγούδησε από την πρώτη νότα με τον δικό σου ρυθμό."
+    el: "Τραγούδησε από την πρώτη νότα με τον δικό σου ρυθμό.",
+    fi: "Laula aloitussävelestä alkaen omaan tahtiisi."
   },
   "Sing alle Noten vom Blatt.": {
     fr: "Chante toutes les notes à vue.",
@@ -1937,7 +2065,8 @@ registerColocatedPhrases({
     sv: "Sjung alla noter från bladet.",
     da: "Syng alle noder fra bladet.",
     no: "Syng alle notene fra bladet.",
-    el: "Τραγούδησε όλες τις νότες του πενταγράμμου."
+    el: "Τραγούδησε όλες τις νότες του πενταγράμμου.",
+    fi: "Laula kaikki viivaston nuotit."
   },
   "Vom Startton zur Melodie": {
     fr: "De la première note à la mélodie",
@@ -1952,7 +2081,8 @@ registerColocatedPhrases({
     sv: "Från startton till melodi",
     da: "Fra starttonen til melodien",
     no: "Fra starttonen til melodien",
-    el: "Από την πρώτη νότα στη μελωδία"
+    el: "Από την πρώτη νότα στη μελωδία",
+    fi: "Aloitussävelestä melodiaan"
   },
   "Hör den Startton": {
     fr: "Écoute la première note",
@@ -1967,7 +2097,8 @@ registerColocatedPhrases({
     sv: "Hör starttonen",
     da: "Hør starttonen",
     no: "Hør starttonen",
-    el: "Άκου την πρώτη νότα"
+    el: "Άκου την πρώτη νότα",
+    fi: "Kuuntele aloitussävel"
   },
   "Eine Stimme nachsingen": {
     fr: "Rechanter une voix",
@@ -1982,7 +2113,8 @@ registerColocatedPhrases({
     sv: "Sjung efter en stämma",
     da: "Syng efter en stemme",
     no: "Syng etter en stemme",
-    el: "Τραγούδησε μία φωνή"
+    el: "Τραγούδησε μία φωνή",
+    fi: "Laula yksi stemma perässä"
   },
   "Es wird kein Ton aufgenommen.": {
     fr: "Aucun son n'est enregistré.",
@@ -1997,6 +2129,7 @@ registerColocatedPhrases({
     sv: "Inget ljud spelas in.",
     da: "Der optages ingen lyd.",
     no: "Ingen lyd blir tatt opp.",
-    el: "Δεν ηχογραφείται τίποτα."
+    el: "Δεν ηχογραφείται τίποτα.",
+    fi: "Ääntä ei nauhoiteta."
   }
 });

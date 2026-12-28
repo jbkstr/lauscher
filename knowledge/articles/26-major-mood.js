@@ -20,7 +20,8 @@ registerArticle({
     "ur": "میجر کبھی کبھی اداس کیوں لگتا ہے؟",
     "ar": "لماذا يبدو السلم الكبير حزينًا أحيانًا؟",
     "sv": "Varför låter dur ibland sorgligt?",
-    "el": "Γιατί η μείζονα ακούγεται κάποιες φορές λυπητερή;"
+    "el": "Γιατί η μείζονα ακούγεται κάποιες φορές λυπητερή;",
+    fi: "Miksi duuri voi kuulostaa surulliselta?"
   }),
   subtitle: text({
     "de": "Vier Akkorde, drei Fassungen. Was machen Tempo und Melodie mit der Stimmung?",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "چار کورڈ، تین انداز۔ رفتار اور دھن سے موسیقی کا تاثر کیسے بدلتا ہے؟",
     "ar": "أربعة تآلفات وثلاث نسخ. كيف تؤثر السرعة واللحن في إحساسك بالموسيقى؟",
     "sv": "Fyra ackord, tre versioner. Hur påverkar tempo och melodi stämningen?",
-    "el": "Τέσσερις συγχορδίες, τρεις εκδοχές. Πώς αλλάζουν το τέμπο και η μελωδία τη διάθεση;"
+    "el": "Τέσσερις συγχορδίες, τρεις εκδοχές. Πώς αλλάζουν το τέμπο και η μελωδία τη διάθεση;",
+    fi: "Neljä sointua, kolme versiota. Miten tempo ja melodia muuttavat tunnelmaa?"
   }),
   tag: text({
     "de": "Dur & Gefühl",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "میجر اور احساس",
     "ar": "السلم الكبير والمشاعر",
     "sv": "Dur och känslor",
-    "el": "Μείζονα και συναίσθημα"
+    "el": "Μείζονα και συναίσθημα",
+    fi: "Duuri ja tunne"
   }),
   render: articleBody(html({
     de: `
@@ -580,6 +583,41 @@ registerArticle({
         <h3>Πίσω στην αποβάθρα</h3>
         <p>Άκου ξανά την εκδοχή C και φαντάσου ότι το πρόσωπο που περιμένεις κατεβαίνει επιτέλους από το τρένο. Μετά άκου την ίδια εκδοχή και φαντάσου το τρένο να απομακρύνεται. Αλλάζει η εντύπωσή σου; Η ιστορία που έχεις στο μυαλό σου επηρεάζει κι αυτή το πώς νιώθεις.</p>
         <p><strong>Την επόμενη φορά που θα ακούσεις ένα τραγούδι,</strong> περίγραψε πρώτα τη διάθεση που σου δημιουργεί. Μετά πρόσεξε το τέμπο και τραγούδησε τη μελωδία. Μόνο τότε έλεγξε αν η τελευταία συγχορδία είναι μείζονα ή ελάσσονα. Έτσι θα ξεχωρίζεις τα δύο, ακόμη κι όταν ο αποχαιρετισμός ακούγεται σε μείζονα.</p>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Kuuntelukoe</span>
+        <h2>Jälleennäkeminen vai hyvästit?</h2>
+        <p class="article-lead">Kaksi ihmistä vilkuttaa toisilleen rautatieasemalla. Saapuuko juna vai lähteekö se? Kuuntele molemmat versiot. Kumpi sopii mielestäsi kumpaankin tilanteeseen?</p>
+
+        <div class="article-highlight-box">
+          <h3>Mikä muuttuu toisella kerralla?</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="500">▶ A · Reipas</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Hidas</button>
+          </div>
+        </div>
+
+        <p>Molemmissa versioissa ovat <strong>C-duuri, F-duuri, G-duuri ja taas C-duuri</strong>. Ylimmät sävelet nousevat täsmälleen samalla tavalla. B:ssä jokaista uutta sointua saa kuitenkin odottaa kaksi ja puoli kertaa kauemmin. Laula ylimpiä säveliä mukana. Tunnetko kolmannella soinnulla, miten odotat viimeistä säveltä?</p>
+
+        <h3>Mitä ”duuri” kertoo?</h3>
+        <p>Soita C, E ja G yhtä aikaa, niin kuulet C-duurikolmisoinnun. E on suuren terssin C:n yläpuolella. Siitä tunnistat tämän kolmisoinnun duuriksi. Se, tuntuuko musiikki iloiselta, rauhalliselta vai haikealta, riippuu myös siitä, <strong>miten sävelet liikkuvat</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Seuraa nyt ylintä säveltä</h3>
+          <p>Vertaa B:tä ja C:tä. Molemmat ovat yhtä hitaita. Hyräile ensin toista linjaa, sitten toista.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,67|53:60,65,69|43:59,62,71|48:52,55,72" data-step-ms="1250">▶ B · Nouseva</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:55,64,72|53:60,65,69|43:59,62,67|48:52,55,64" data-step-ms="1250">▶ C · Laskeva</button>
+          </div>
+        </div>
+
+        <p>B:ssä ylin linja nousee askel askeleelta toonikaan <strong>(G – A – H – C)</strong>. C:ssä se laskee <strong>(C – A – G – E)</strong>. Kaikki muut äänet pysyvät samoina. Laskeva linja voi kuulostaa huokaukselta. Ehkä kuulet siinä jopa helpotusta.</p>
+        <p>Kokeile omalla äänelläsi. Sano ”Nähdään pian” kahdesti, ensin nopeasti nousevalla äänellä, sitten hitaasti laskevalla. Toisella kerralla hyvästeistä voi kuulua hiven surua. Samoja tuttuja puheen kaaria voimme kuulla myös melodiassa.</p>
+        <h3>Takaisin asemalle</h3>
+        <p>Soita C vielä kerran ja kuvittele, miten joku viimein astuu junasta. Kuuntele sitten täsmälleen sama versio ja kuvittele, että juna lähtee. Tuntuuko se erilaiselta? Myös tarina mielessäsi muovaa sitä, mitä tunnet.</p>
+        <p><strong>Kun seuraavan kerran kuulet kappaleen,</strong> kuvaile ensin sen tunnelma. Kiinnitä sitten huomiota tempoon ja laula melodiaa mukana. Tarkista vasta sen jälkeen, onko loppusointu duuria vai mollia. Näin erotat kysymykset toisistaan, vaikka hyvästit olisivat duurissa.</p>
       </div>
     `
   }))

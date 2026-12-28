@@ -20,7 +20,8 @@ registerArticle({
     "ur": "جاز فریزنگ اور سوئنگ",
     "ar": "صياغة الجاز والسوينغ",
     sv: "Jazzfrasering och swing",
-    el: "Φρασεολογία της τζαζ και swing"
+    el: "Φρασεολογία της τζαζ και swing",
+    fi: "Jazzfraseeraus ja swing"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "کورڈ کے سُر، کرومیٹک اپروچ، سنکوپیشن اور سیدھی بمقابلہ سوئنگ آٹھویں نوٹس",
     "ar": "نغمات الكورد، الاقتراب الكروماتي، التسنكُب، والثمانيات المستقيمة مقابل السوينغ",
     sv: "Ackordtoner, kromatiska ledtoner, synkoper och raka eller swingade åttondelar",
-    el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή swing όγδοα"
+    el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή swing όγδοα",
+    fi: "Sointusävelet, kromaattiset lähestymiset, synkoopit sekä suorat ja kolmimuunteiset kahdeksasosat"
   }),
   tag: text({
     "de": "Jazz & Melodie",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "جاز اور دھن",
     "ar": "الجاز واللحن",
     sv: "Jazz & melodi",
-    el: "Τζαζ και μελωδία"
+    el: "Τζαζ και μελωδία",
+    fi: "Jazz ja melodia"
   }),
   render: articleBody(html({
     de: `
@@ -400,6 +403,29 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Ίδια φράση: swing</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Μόνο η μελωδία σε swing</button>
           <p><strong>Για την πράξη:</strong> Η αναλογία 2:1 που χρησιμοποιούμε εδώ (όπως ένα τέταρτο και ένα όγδοο τρίηχου) είναι ένα απλό μοντέλο για την εξάσκηση της ακοής. Στη ζωντανή τζαζ το swing δεν είναι ποτέ άκαμπτο πλέγμα. Ανάλογα με το τέμπο, το ύφος και τη φράση ακούγεται πιο ελαφρύ, πιο βαθύ ή πιο ίσιο. Στην υπαγόρευση γράφεις και στις δύο περιπτώσεις τα ίδια ακριβώς όγδοα.</p>
+        </div>
+      </div>`,
+    fi: `
+      <div class="article-body">
+        <h2>Sointusävelet ja kohdesävelet</h2>
+        <p class="article-lead">Jazzlinja kulkee harvoin sattumanvaraisesti asteikkoa pitkin. Se tähtää harmonian kuultaviin kiintopisteisiin – etenkin terssiin ja septimiin. Kun Cmaj7:n päällä kulkeva aihe päätyy suureen septimiin H, kuulet heti tutun jazzsävyn.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Aihe Cmaj7:n päällä (kohdesävel H)</button>
+          <p>Tartu ensin aloitussäveleen ja huomaa sitten, mihin sointusäveleen fraasi asettuu.</p>
+        </div>
+        <h3>Kromaattiset lähestymissävelet ja synkoopit</h3>
+        <p>Kun kohdesäveleen halutaan enemmän vetoa, juuri ennen sitä soitetaan usein puolisävelaskelen päässä oleva asteikon ulkopuolinen sävel – kuten Fis ennen G:tä tai Es ennen E:tä. Samalla jazzlinjat sijoittavat mielellään painotuksia iskujen väliin (”ja”-kohtiin) ja sitovat ne seuraavan iskun yli. Nämä synkoopit vievät melodiaa eteenpäin.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkooppi ja kromaattinen lähestyminen</button>
+        <h3>Fraaseja ii–V–I-kulun päällä</h3>
+        <p>Kulussa Dm7 – G7 – Cmaj7 johtavat sävelet liittyvät toisiinsa puolisävelaskelella: F (G7:n septimi) purkautuu sulavasti alas E:hen (Cmaj7:n terssi). Kun seuraat sointujen vaihtumista diktaatin aikana, kuulet kohdesävelet paljon helpommin.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Suora fraasi ii–V–I-kulun päällä</button>
+        <h3>Suorat ja svengaavat kahdeksasosat – sama nuottikuva, eri fiilis</h3>
+        <p>Jazzin nuottikirjoituksessa svengaavat kahdeksasosat kirjoitetaan lähes aina tavallisina, suorina kahdeksasosina. Tyypillinen pitkä–lyhyt-fiilis syntyy vasta soitossa jokaisen iskun sisällä, kun taas tauot, sidekaaret, tahtiviivat ja säestävä harmonia pysyvät metrisesti paikoillaan.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Sama fraasi: suora</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Sama fraasi: swing</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Pelkkä svengaava melodia</button>
+          <p><strong>Huomio harjoitteluun:</strong> Tässä käytetty suhde 2:1 (kuin triolin neljäsosa ja kahdeksasosa) on yksinkertaistettu malli sävelkorvan harjoittamiseen. Elävässä jazzissa swing ei ole koskaan jäykkä ruudukko – tempon, tyylin ja fraseerauksen mukaan se voi tuntua kevyemmältä, syvemmältä tai suoremmalta. Diktaatissa kirjoitat kummassakin tapauksessa täsmälleen samat kahdeksasosat.</p>
         </div>
       </div>`
   }))

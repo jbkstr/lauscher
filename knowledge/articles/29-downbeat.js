@@ -20,7 +20,8 @@ registerArticle({
     "ur": "پہلی بیٹ کہاں ہے؟",
     "ar": "أين النبضة الأولى؟",
     "sv": "Var är ettan?",
-    "el": "Πού είναι το ένα;"
+    "el": "Πού είναι το ένα;",
+    fi: "Missä ykkönen on?"
   }),
   subtitle: text({
     "de": "Steig mitten im Groove ein und finde den Taktanfang.",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "گروو کے بیچ سے ساتھ دیجیے اور بار کا آغاز تلاش کیجیے۔",
     "ar": "انضمّ إلى الإيقاع من منتصفه واعثر على بداية المازورة.",
     "sv": "Hoppa in mitt i groovet och hitta början på takten.",
-    "el": "Μπες στη μέση του γκρουβ και βρες την αρχή του μέτρου."
+    "el": "Μπες στη μέση του γκρουβ και βρες την αρχή του μέτρου.",
+    fi: "Hyppää grooveen keskellä tahtia ja etsi ykkönen."
   }),
   tag: text({
     "de": "Puls & Takt",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "نبض اور بار",
     "ar": "النبض والمازورة",
     "sv": "Puls och takt",
-    "el": "Παλμός και μέτρο"
+    "el": "Παλμός και μέτρο",
+    fi: "Perussyke ja tahti"
   }),
   render: articleBody(html({
     de: `
@@ -745,6 +748,52 @@ registerArticle({
 
         <h3>Και στο επόμενο τραγούδι;</h3>
         <p>Κράτα πρώτα τον ρυθμό χωρίς να μετράς. Άκου πού ξαναρχίζει ένα μοτίβο του μπάσου ή αλλάζει μια συγχορδία. Δοκίμασε να βάλεις εκεί το ένα και μέτρα μερικά μέτρα ακόμα. Ταιριάζει και την επόμενη φορά; Αν ακούς μόνο έναν σταθερό παλμό, μπορεί να ταιριάζουν πολλοί τρόποι μέτρησης. Περίμενε να μπει άλλη μια φωνή.</p>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Kuuntelukoe</span>
+        <h2>Jalkasi käy jo. Milloin sanot ”yksi”?</h2>
+        <p class="article-lead">Avaat radion. Bändi soittaa jo, ja muutamassa sekunnissa jalkasi käy mukana. Yritä nyt sanoa ”yksi” juuri oikealla hetkellä. Mistä tiedät, milloin uusi tahti alkaa?</p>
+        <div class="article-highlight-box">
+          <h3>Hyppää mukaan kesken tahdin</h3>
+          <p>Naputa jalalla hi-hatin kirkkaiden, tasaisten lyöntien mukana. Pidä jalka käynnissä ja taputa kädellä vain siihen, missä ykkönen mielestäsi on. Kätesi pitäisi taputtaa kerran neljää jalan naputusta kohti.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>Groove A</span><span class="demo-action">Soita</span></button>
+          <p>Alkaako katkelma ykköseltä, kakkoselta, kolmoselta vai neloselta? Kuuntele halutessasi uudelleen, ennen kuin tarkistat vastauksen.</p>
+        </div>
+
+        <h3>Mitä kukin soitin kertoo</h3>
+        <p><strong>Hi-hat</strong> antaa tässä perussykkeen. Sen lyönnit tulevat tasaisin välein. <strong>4/4-tahtilajissa</strong> iskut ryhmitellään neljän ryhmiin. Jokaisen ryhmän ensimmäinen isku on tahdin alku eli ykkönen.</p>
+        <p><strong>Virveli</strong> kuulostaa terävältä kädentaputukselta. Tässä groovessa se osuu kakkoselle ja neloselle. Sano jokaisella taputuksella vuorotellen ”kaksi” ja ”neljä”. Vaikka vaihtaisit ne keskenään, ne sopisivat yhä virveliin.</p>
+        <p>Kuuntele nyt matalaa <strong>basaria</strong>. Siinä vuorottelevat yksi lyönti ja kaksi lyöntiä tiheästi peräkkäin. Kumpi niistä osuu yhteen pianon kanssa?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Tarkista groove A ja laske mukana</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Tulet mukaan <strong>kakkosella</strong>. Laske ”kaksi – kolme ja – neljä – <strong>yksi</strong>”. Toinen matala lyönti osuu ”ja”-kohtaan. Pidä jalka tasaisena. Vasta neljännellä jalan naputuksella kuulet pianon yhdessä yksittäisen basarilyönnin kanssa.</p>
+            <p>Kirkas puinen naksahdus merkitsee nyt jokaisen ykkösen. Numerot näyttävät, missä kohdassa tahtia olet.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Laske groovea A</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Soita</span></button>
+          </div>
+        </details>
+
+        <h3>Täytyykö ykkösen olla kovin isku?</h3>
+        <p>Ei. Ykkönen on paikka tahdissa. Bändi voi soittaa sen hiljaa tai jättää siihen vaikka tauon. Laske ääneen ”yksi, kaksi, kolme, neljä”. Ajattele seuraavalla kerralla ”yksi” hiljaa mielessäsi ja jatka ääneen kohdasta ”kaksi”. Jalkasi pitää puuttuvan iskun paikan.</p>
+
+        <div class="article-highlight-box">
+          <h3>Kokeile ilman basaria ykkösellä</h3>
+          <p>Toinen katkelma alkaa eri kohdasta. Basari soittaa nyt vain kaksoislyönnin. Taputa taas kädellä ykköselle. Miltä iskulta katkelma alkaa?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>Groove B</span><span class="demo-action">Soita</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Tarkista groove B ja laske mukana</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Kaksoislyönti paljastaa <strong>kolmosen</strong>. Laske ”kolme ja – neljä – <strong>yksi</strong>”. Piano tulee mukaan kolmannella jalan naputuksella. Siitä alkaa uusi tahti, vaikka basari on hiljaa.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>Laske groovea B</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Soita</span></button>
+          </div>
+        </details>
+
+        <h3>Kokeile seuraavassa kappaleessa</h3>
+        <p>Naputa ensin laskematta. Etsi kohta, jossa bassokuvio alkaa alusta tai sointu vaihtuu. Kokeile laskea siitä yhdestä alkaen ja jatka muutama tahti. Sopiiko se vielä seuraavallakin kierroksella? Jos kuulet vain tasaisen sykkeen, monta laskutapaa voi sopia. Odota silloin toisen äänen mukaantuloa.</p>
       </div>
     `
   }))

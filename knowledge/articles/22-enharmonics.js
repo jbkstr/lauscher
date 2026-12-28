@@ -20,7 +20,8 @@ registerArticle({
     "ur": "این ہارمونک سُر: کیا F♯‎ اور G♭‎ ایک ہی ہیں؟",
     "ar": "الترادف الإنهارموني: هل F♯‎ هي نفسها G♭‎؟",
     sv: "Enharmonik: Är Fiss samma sak som Gess?",
-    el: "Εναρμόνιες νότες: είναι η φα♯ ίδια με τη σολ♭;"
+    el: "Εναρμόνιες νότες: είναι η φα♯ ίδια με τη σολ♭;",
+    fi: "Enharmonia: onko Fis sama kuin Ges?"
   }),
   subtitle: text({
     "de": "Eine Taste, zwei Namen: warum die Schreibweise verrät, wohin ein Ton will",
@@ -37,7 +38,8 @@ registerArticle({
     "ur": "ایک کنجی، دو نام: لکھنے کا طریقہ کیوں بتاتا ہے کہ سُر کہاں جانا چاہتا ہے",
     "ar": "مفتاح واحد واسمان: لماذا تكشف الكتابة إلى أين تتجه النغمة",
     sv: "En tangent, två namn: därför visar stavningen vart en ton vill",
-    el: "Ένα πλήκτρο, δύο ονόματα: γιατί η γραφή δείχνει πού θέλει να πάει μια νότα"
+    el: "Ένα πλήκτρο, δύο ονόματα: γιατί η γραφή δείχνει πού θέλει να πάει μια νότα",
+    fi: "Yksi kosketin, kaksi nimeä: miksi kirjoitusasu kertoo, minne sävel haluaa"
   }),
   tag: text({
     "de": "Harmonie & Notation",
@@ -54,7 +56,8 @@ registerArticle({
     "ur": "ہارمونی اور نوٹیشن",
     "ar": "الهارموني والتدوين",
     sv: "Harmonik & notation",
-    el: "Αρμονία και σημειογραφία"
+    el: "Αρμονία και σημειογραφία",
+    fi: "Harmonia ja nuottikirjoitus"
   }),
   render: articleBody(html({
     de: `
@@ -1554,6 +1557,106 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="notation">Δες τις αλλοιώσεις στο πεντάγραμμο →</button>
+        </div>
+      </div>
+    `,
+    fi: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonia ja nuottikirjoitus</span>
+        <h2>Yksi kosketin, kaksi nimeä</h2>
+        <p class="article-lead">
+          Pianossa F:n ja G:n välissä on yksi musta kosketin. Joskus sen nimi on Fis, joskus Ges. Säveliä, jotka kuulostavat samalta mutta kirjoitetaan eri tavalla, kutsutaan <strong>enharmonisiksi</strong>. Kun nimi vaihdetaan toiseen, puhutaan <strong>enharmonisesta vaihdosta</strong>.
+        </p>
+
+        <h3>Nämä sävelet jakavat koskettimen</h3>
+        <ul class="article-steps-list">
+          <li><strong>Mustat koskettimet:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = B. Kansainvälisesti B:n nimi on B♭.</li>
+          <li><strong>Valkoiset koskettimet:</strong> Eis = F, Fes = E, His = C, Ces = H. Myös valkoisella koskettimella voi siis olla etumerkki.</li>
+          <li><strong>Kaksoisetumerkit:</strong> Fisis = G, Heses = A.</li>
+        </ul>
+
+        <h3>Miksi yksi nimi ei riitä</h3>
+        <p>
+          Duuri- ja molliasteikoissa jokainen kirjainnimi esiintyy täsmälleen kerran. Siksi D-duuri kirjoitetaan D – E – <strong>Fis</strong> – G – A – H – Cis. Ges-sävelen kanssa asteikossa olisi kaksi eri G:tä eikä yhtään F:ää. Des-duurissa on toisin päin: Des – Es – F – <strong>Ges</strong> – As – B – C. Siinä Fis rikkoisi kuvion.
+        </p>
+        <p>
+          Sama pätee sointuihin. Kolmisoinnut rakennetaan tersseistä eli joka toisesta kirjaimesta. c-molli kirjoitetaan C – Es – G. C – Dis – G kuulostaa pianossa samalta, mutta ei enää näytä kolmisoinnulta.
+        </p>
+
+        <h3>Kirjoitustapa näyttää suunnan</h3>
+        <p>
+          Ylennysmerkki osoittaa usein ylös, alennusmerkki usein alas: Gis nojaa kohti A:ta, As kohti G:tä. Kuuntele kosketin ensin yksinään ja sitten kahdessa eri ympäristössä.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: Gis vai As?</h4>
+          <p>Keskimmäisessä soinnussa on molemmilla kerroilla sama kosketin. a-mollissa se on E7:n terssi ja vetää johtosävelenä ylös A:han. C-duurissa se on f-mollisoinnun terssi ja laskeutuu G:hen.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="G#4">▶ Pelkkä sävel</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="45:60,64,69|40:62,64,68|45:60,64,69" data-step-ms="1100">▶ Gis-sävelenä: Am – E7 – Am</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|41:60,65,68|48:60,64,67" data-step-ms="1100">▶ As-sävelenä: C – Fm – C</button>
+          </div>
+        </div>
+        <p>
+          Samalla tavalla intervallit vaihtavat nimeä. F – As on <strong>pieni terssi</strong>, F – Gis <strong>ylinouseva sekunti</strong>. Kummassakin on kolme puolisävelaskelta. Korva päättää yhteyden perusteella, ja nuottikirjoitus tallentaa päätöksen.
+        </p>
+
+        <h3>Yksi tritonus, kaksi päämäärää</h3>
+        <p>
+          Tritonuksessa tämä on erityisen jännittävää. Koskettimet H ja F kuuluvat G7:ään ja kirjoitusasussa Ces ja F myös Des7:ään. Soinnuilla on yhteinen jännittynein ydin, ja silti ne purkautuvat aivan eri sävellajeihin.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: sama jännite, kaksi purkausta</h4>
+          <p>H – F on vähennetty kvintti ja supistuu säveliin C – E. Ces – F on ylinouseva kvartti ja laajenee säveliin B – Ges.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="246.94,349.23" data-osc="triangle" data-dur="1.8">▶ Pelkkä tritonus</button>
+          </div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-chord-seq="43:59,62,65,67|48:60,64,67" data-step-ms="1200">▶ G7 → C</button>
+            <button type="button" class="btn-tool" data-play-chord-seq="49:59,61,65,68|42:58,61,66" data-step-ms="1200">▶ Des7 → Ges</button>
+          </div>
+        </div>
+        <p>
+          Säveltäjät käyttävät tätä kaksiselitteisyyttä päästäkseen yllättäen kaukaisiin sävellajeihin. Sitä kutsutaan <strong>enharmoniseksi modulaatioksi</strong>. Jazzmuusikot korvaavat G7:n usein suoraan Des7:llä – se on nimeltään <strong>tritonuskorvaus</strong>.
+        </p>
+
+        <h3>Myös sävellajeilla on kaksoisolentoja</h3>
+        <p>
+          Fis-duuri (6 ♯) ja Ges-duuri (6 ♭) käyttävät samoja pianon koskettimia ja kohtaavat kvinttiympyrän alaosassa. Muissa pareissa voittaa yleensä kirjoitusasu, jossa on vähemmän etumerkkejä: Des-duuri (5 ♭) eikä Cis-duuri (7 ♯), H-duuri (5 ♯) eikä Ces-duuri (7 ♭).
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Siirry kvinttiympyrään →</button>
+        </div>
+
+        <h3>Kuulostavatko ne todella aina samalta?</h3>
+        <p>
+          Pianolla ja kosketinsoittimilla kyllä, koska tasavireisessä virityksessä jokainen puolisävelaskel on yhtä suuri. Puhtaassa virityksessä eivät: kun nouset C:stä kaksi puhdasta suurta terssiä, päädyt Gis-säveleen. As on yhden puhtaan suuren terssin ylemmän C:n alapuolella ja noin 41 senttiä korkeampi, siis lähes puolikkaan puolisävelaskelen verran.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Kuuntelukoe: puhdas Gis ja puhdas As</h4>
+          <p>Vertaa ensin yksittäisiä säveliä. Yhdessä ne hankaavat selvästi.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="408.79" data-osc="triangle" data-dur="1.6">▶ Puhdas Gis</button>
+            <button type="button" class="btn-tool" data-play-freqs="418.60" data-osc="triangle" data-dur="1.6">▶ Puhdas As</button>
+            <button type="button" class="btn-tool" data-play-freqs="408.79,418.60" data-osc="triangle" data-dur="2.6">▶ Molemmat yhdessä</button>
+          </div>
+        </div>
+        <p>
+          Siksi joissakin renessanssin ja barokin uruissa ja cembaloissa oli jaettuja mustia koskettimia. Laulajat ja jousisoittajat sovittavat sävelkorkeutta yhä yhteyden mukaan. Melodiassa johtosävel kuten Gis siirtyy usein vielä lähemmäs kohdettaan ja on silloin As-säveltä korkeampi.
+        </p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-article-link="art-temperament">Siirry viritystä käsittelevään artikkeliin →</button>
+        </div>
+
+        <h3>Näin löydät oikean kirjoitusasun</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tarkista sävellaji:</strong> Jos sävel kuuluu asteikkoon, käytä asteikon etumerkkiä.</li>
+          <li><strong>Tarkista sointu:</strong> Kirjoita kolmi- ja septimisoinnut niin, että ne pinoutuvat tersseittäin.</li>
+          <li><strong>Tarkista suunta:</strong> Kromaattiset lomasävelet kirjoitetaan yleensä ylöspäin ♯-merkillä (F – Fis – G) ja alaspäin ♭-merkillä (G – Ges – F).</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="notation">Katso etumerkit nuottiviivastolla →</button>
         </div>
       </div>
     `
