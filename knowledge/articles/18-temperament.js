@@ -29,7 +29,7 @@ registerArticle({
     hu: "Miért hangoljuk el szándékosan a zongorát?"
   }),
   subtitle: text({
-    "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
+    "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Stimmgerät bedeutet",
     "en": "Just and equal temperament, the Pythagorean comma and what “Sweetened” means in the tuner",
     "fr": "Accord juste et tempérament égal, le comma pythagoricien et ce que signifie « Sweetened » dans l’accordeur",
     "es": "Afinación justa y temperamento igual, la coma pitagórica y qué significa «Sweetened» en el afinador",
@@ -140,15 +140,15 @@ registerArticle({
           </div>
         </div>
 
-        <h3>Was der Tuner damit zu tun hat</h3>
+        <h3>Was das Stimmgerät damit zu tun hat</h3>
         <ul class="article-steps-list">
           <li><strong>Gleichstufig:</strong> die Standard-Einstellung. Jede Saite wird auf ihre gleichstufige Tonhöhe gestimmt.</li>
           <li><strong>Sweetened (Gitarre, unter „Intonation“):</strong> Die Bünde sind gleichstufig gesetzt, doch beim Greifen ziehen Saitenspannung und Fingerdruck viele Töne leicht nach oben. Die Sweetened-Stimmung stimmt deshalb die meisten Saiten um 0,5 bis gut 2 Cent tiefer, die H-Saite bleibt der Bezug. Offene Akkorde in der ersten Lage klingen dadurch runder.</li>
           <li><strong>Railsback (Klavier, unter „Spreizung“):</strong> Klaviersaiten sind steif, ihre Obertöne liegen etwas zu hoch. Klavierstimmer:innen spreizen deshalb die Oktaven: den Bass tiefer, den Diskant höher – an den Rändern um bis zu 30 Cent. Die Kurve ist nach dem Physiker O. L. Railsback benannt.</li>
-          <li><strong>Kammerton:</strong> 440 Hz für das A ist internationaler Standard. Viele Orchester stimmen etwas höher auf 442 oder 443 Hz, Barock-Ensembles oft tiefer auf 415 Hz. Im Tuner stellst du den Wert über den A-Regler ein.</li>
+          <li><strong>Kammerton:</strong> 440 Hz für das A ist internationaler Standard. Viele Orchester stimmen etwas höher auf 442 oder 443 Hz, Barock-Ensembles oft tiefer auf 415 Hz. Im Stimmgerät stellst du den Wert über den A-Regler ein.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>Tuner öffnen →</button>
+          <button class="btn-tool" data-open-tuner>Stimmgerät öffnen →</button>
         </div>
       </div>
     `,

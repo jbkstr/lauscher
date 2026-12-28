@@ -1414,7 +1414,7 @@ function syncTunerSetupUI() {
 function syncTunerStartButton() {
   const btn = document.getElementById("tunerStartBtn");
   if (!btn) return;
-  btn.textContent = _tuner.running ? tr("Tuner stoppen", "Stop tuner") : tr("Tuner starten", "Start tuner");
+  btn.textContent = _tuner.running ? tr("Stimmgerät stoppen", "Stop tuner") : tr("Stimmgerät starten", "Start tuner");
   btn.classList.toggle("btn-stop", _tuner.running);
   // Nicht disabled: Sonst fiele der Fokus beim Warten auf das Mikrofon ins Leere
   btn.setAttribute("aria-disabled", String(_tuner.starting));
@@ -1813,7 +1813,7 @@ function stopTunerSession() {
   renderTunerBadges();
   syncTunerStartButton();
   if (wasRunning) {
-    setTunerStatus(tr("Tuner pausiert.", "Tuner paused."));
+    setTunerStatus(tr("Stimmgerät pausiert.", "Tuner paused."));
   }
   if (document.getElementById("tunerSpectrum")) drawTunerSpectrum(0, null, false);
   drawTunerStrobe(0);
@@ -2437,7 +2437,7 @@ function renderTunerView() {
     );
   }
   if (!_tuner.running) {
-    setTunerStatus(tr("Tippe auf „Tuner starten“ – beim ersten Mal fragt dein Gerät nach dem Mikrofon.", "Tap “Start tuner” — your device asks for microphone access the first time."));
+    setTunerStatus(tr("Tippe auf „Stimmgerät starten“ – beim ersten Mal fragt dein Gerät nach dem Mikrofon.", "Tap “Start tuner” — your device asks for microphone access the first time."));
     drawTunerSpectrum(0, null, false);
     drawTunerStrobe(0);
   }
