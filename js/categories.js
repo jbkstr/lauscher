@@ -121,7 +121,7 @@ function getLevelStatsDay(nowMs = Date.now()) {
 
 // Eine gelöste Übungsaufgabe für ihre Stufe zählen (firstTry: ohne Fehlversuch gelöst)
 function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSettings()) {
-  if (!state?.profile || state.exam?.active || !nodeKey || !LEVEL_STATS_KEY_RE.test(nodeKey)) return;
+  if (!state?.profile || state.exam?.active || isPathCheckActive() || !nodeKey || !LEVEL_STATS_KEY_RE.test(nodeKey)) return;
   if (!state.profile.levelStats || typeof state.profile.levelStats !== "object" || Array.isArray(state.profile.levelStats)) {
     state.profile.levelStats = {};
   }
@@ -150,6 +150,7 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
   const change = getLevelChangeKind(wasMastered, mastered, prev?.[5] || 0, refresh[0]);
   const isOnStage = change ? noteLevelChange(nodeKey, change) : false;
   if (typeof noteLearningPathNodeResult === "function") noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage);
+  notePathCheckPractice(nodeKey);
 }
 
 /** Was die gerade gelöste Aufgabe am Stand ihrer Stufe geändert hat: neu sicher, Auffrischung bestanden, dauerhaft verfestigt */
@@ -846,12 +847,17 @@ function resetExerciseProgressKeys(targetKeys, options = {}) {
   }
 
   const prevLevelStats = current;
+  const prevPathChecks = profile.pathChecks || {};
+  const targetSet = new Set(targetKeys);
+  const removedPathChecks = Object.fromEntries(Object.entries(prevPathChecks).filter(([key]) => targetSet.has(key)));
   profile.levelStats = nextLevelStats;
+  profile.pathChecks = Object.fromEntries(Object.entries(prevPathChecks).filter(([key]) => !targetSet.has(key)));
   const saved = typeof saveUserProfile === "function"
     ? saveUserProfile(profile, { requireWrite: true, forceOverwrite: true, silent: Boolean(options.silent) })
     : false;
   if (!saved) {
     profile.levelStats = prevLevelStats;
+    profile.pathChecks = prevPathChecks;
     return { ok: false, removedCount: 0, removedKeys: [], error: "storage" };
   }
 
@@ -861,6 +867,7 @@ function resetExerciseProgressKeys(targetKeys, options = {}) {
     profileRef: profile,
     originalOrder,
     removedEntries,
+    removedPathChecks,
     used: false
   };
   _pendingExerciseProgressUndo = snapshot;
@@ -942,12 +949,15 @@ function restoreExerciseProgressSnapshot(snapshot, options = {}) {
   }
 
   const prevLevelStats = profile.levelStats;
+  const prevPathChecks = profile.pathChecks || {};
   profile.levelStats = restoredLevelStats;
+  profile.pathChecks = { ...snapshot.removedPathChecks, ...prevPathChecks };
   const saved = typeof saveUserProfile === "function"
     ? saveUserProfile(profile, { requireWrite: true, forceOverwrite: true, silent: Boolean(options.silent) })
     : false;
   if (!saved) {
     profile.levelStats = prevLevelStats;
+    profile.pathChecks = prevPathChecks;
     return { ok: false, restoredCount: 0, restoredKeys: [], error: "storage" };
   }
 

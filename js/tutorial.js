@@ -807,7 +807,7 @@ function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = fal
 function syncExerciseDemoButtonUI() {
   const btn = document.getElementById("exerciseDemoBtn");
   if (!btn) return;
-  const hide = Boolean(state.exam?.active) || !getTutorialGroupId();
+  const hide = Boolean(state.exam?.active) || isPathCheckActive() || !getTutorialGroupId();
   btn.classList.toggle("hidden", hide);
   btn.classList.toggle("is-active", isExerciseTutorialActive());
 }
@@ -906,7 +906,7 @@ function dismissExerciseTutorialByUser() {
 
 function maybeOfferExerciseTutorial(ex = state?.currentExercise) {
   if (!ex || state.currentView !== "exercise") return false;
-  if (state.exam?.active || state.listenOnly?.active) return false;
+  if (state.exam?.active || isPathCheckActive() || state.listenOnly?.active) return false;
   if (!isExerciseTutorialsEnabled()) return false;
   const groupId = getTutorialGroupId(ex);
   if (!groupId || getSeenTutorialSet().has(groupId)) return false;
@@ -3108,7 +3108,7 @@ function onExerciseGeneratedForScaffold(ex) {
     hideStageTutorialCoach();
     return;
   }
-  if (!ex || ex.isTutorialDemo || state.exam?.active || state.listenOnly?.active) {
+  if (!ex || ex.isTutorialDemo || state.exam?.active || isPathCheckActive() || state.listenOnly?.active) {
     clearExerciseScaffold();
     return;
   }

@@ -2359,8 +2359,9 @@ function sanitizeDroneMix(raw) {
 // 20 = eigene Stufe für „Tabs lesen“, 21 = eigene Stufe für „Tab nach Gehör“,
 // 22 = eigene Stufe für „Spielzeichen“, 23 = eigene Stufe für „Akkorde im Tab“,
 // 24 = Gitarre oder Bass in Tab-Übungen (tabInstrument), 25 = eigene Stufe für „Griffe setzen“,
-// 26 = eigene Stufe für „Tab-Diktat“, 27 = eigene Stufen für Studio-Übungen auf Band-Loops.
-const PROFILE_SCHEMA_VERSION = 27;
+// 26 = eigene Stufe für „Tab-Diktat“, 27 = eigene Stufen für Studio-Übungen auf Band-Loops,
+// 28 = bestandene Kurztests aus den Lernpfaden (pathChecks).
+const PROFILE_SCHEMA_VERSION = 28;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2577,6 +2578,10 @@ function migrateUserProfileSchema(raw, options = {}) {
     }
     version = 27;
   }
+  if (version < 28) {
+    if (!out.pathChecks) out.pathChecks = {};
+    version = 28;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -2667,7 +2672,8 @@ function createDefaultProfile() {
     practice: {},
     reviewWeights: {},
     reviewConfusions: {},
-    levelStats: {}
+    levelStats: {},
+    pathChecks: {}
   };
 }
 
@@ -2904,6 +2910,20 @@ function sanitizeLevelStats(raw) {
     clean.length = LEVEL_STATS_MAX_ENTRIES;
   }
   return Object.fromEntries(clean);
+}
+
+// ---------- KURZTESTS IM LERNPFAD (profile.pathChecks, js/path-check.js) ----------
+// Pro Stufe (Schlüssel wie levelStats): [tag, rest]. rest > 0 = bestanden, so viele geübte Aufgaben fehlen noch, bis wieder
+// das Üben zählt. rest 0 = nicht bestanden, der Tag sperrt den nächsten Versuch bis morgen.
+function sanitizePathChecks(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  return Object.fromEntries(Object.entries(raw)
+    .filter(([key, rec]) => LEVEL_STATS_KEY_RE.test(key) && Array.isArray(rec) && rec.length === 2 &&
+      Number.isInteger(rec[0]) && rec[0] > 0 &&
+      Number.isInteger(rec[1]) && rec[1] >= 0 && rec[1] <= LEVEL_STATS_WINDOW)
+    .sort((a, b) => b[1][0] - a[1][0])
+    .slice(0, LEVEL_STATS_MAX_ENTRIES)
+    .map(([key, rec]) => [key, [...rec]]));
 }
 
 /**
@@ -3270,7 +3290,8 @@ function sanitizeUserProfile(raw) {
     practice: sanitizePracticeProgress(raw.practice),
     reviewWeights: sanitizeReviewWeights(raw.reviewWeights),
     reviewConfusions: sanitizeReviewConfusions(raw.reviewConfusions),
-    levelStats: sanitizeLevelStats(raw.levelStats)
+    levelStats: sanitizeLevelStats(raw.levelStats),
+    pathChecks: sanitizePathChecks(raw.pathChecks)
   };
 }
 
@@ -3372,6 +3393,10 @@ function mergeExternalProfileChanges(localProfile, remoteProfile) {
     }
   }
   merged.levelStats = sanitizeLevelStats(localStats);
+  for (const [key, rec] of Object.entries(remote.pathChecks)) {
+    const own = merged.pathChecks[key];
+    if (!own || rec[0] > own[0] || (rec[0] === own[0] && rec[1] > own[1])) merged.pathChecks[key] = rec;
+  }
 
   // 2) Meilensteine & Tageswerte (Vereinigungsmenge bzw. Maximum je Tag)
   const lAch = merged.achievements || { unlocked: {}, stats: {} };

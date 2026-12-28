@@ -928,6 +928,184 @@ module.exports = t => {
     }
   });
 
+  // Kurztest (js/path-check.js): Ablauf ohne echte Aufgaben, jede Antwort meldet sich wie im Übe-Mix
+  function runPathCheck(ctx, path, body) {
+    const state = ctx.resetAppState();
+    const stubs = {
+      switchView: view => { state.currentView = view; }, playSequence: () => {}, getOpenModalName: () => null,
+      getLearningPathById: () => path, openDailyRoundSummary: () => assert.fail("Der Kurztest hat eine eigene Ergebnisseite"),
+      showAppToast: text => toasts.push(text)
+    };
+    const toasts = [];
+    const originals = Object.fromEntries(Object.keys(stubs).map(name => [name, sb[name]]));
+    Object.assign(sb, stubs);
+    const answer = (...results) => results.forEach(isRight => {
+      sb.notePracticeMixSolved({ type: state.settings.mode, practiceMixTask: true, hadWrongAttempt: !isRight });
+      sb.beforePracticeMixExercise();
+    });
+    try {
+      body({ state, toasts, answer, keys: () => Array.from(state.practiceMix.steps, step => step.nodeKey) });
+    } finally {
+      if (state.practiceMix) sb.endPracticeMix({ reason: "replaced" });
+      state.pathCheckResult = null;
+      Object.assign(sb, originals);
+    }
+  }
+  const checkPath = (...stages) => ({ id: "test-path", title: () => "Test", stages: stages.map(list => ({ title: () => "Etappe", steps: list })) });
+  const right = n => Array(n).fill(true);
+
+  t.test("Kurztest: höhere Stufe zuerst, Bestandenes zählt im Pfad, der Rest wartet bis morgen", ctx => {
+    const path = checkPath([practice("modulation", 1), practice("interval-melodic", 5), practice("modulation", 4), practice("solfege", 1, { optional: true }),
+      { kind: "exam", category: "interval", preset: "interval_l2" }]);
+    const status = level => sb.getLearningPathStepStatus(practice("modulation", level));
+    runPathCheck(ctx, path, ({ state, answer, keys }) => {
+      assert.equal(sb.startPathCheck("test-path", 0), true);
+      assert.deepEqual(keys(), ["modulation:4", "modulation:1", "interval-melodic:5"]);
+      assert.equal(sb.isPathCheckActive(), true);
+      answer(true, false, ...right(3));
+      assert.equal(status(4), null, "Noch fehlt eine Aufgabe");
+      answer(true);
+      assert.deepEqual(keys(), ["modulation:4", "interval-melodic:5"], "Stufe 4 enthält Stufe 1");
+      assert.deepEqual([status(4), status(1)], ["done", "done"]);
+      assert.equal(state.settings.mode, "interval-melodic");
+      answer(false, true, false);
+      assert.equal(state.practiceMix, null, "Beim zweiten Fehler ist die letzte Übung vorbei");
+      assert.equal(state.currentView, "path-detail");
+      assert.deepEqual(JSON.parse(JSON.stringify(state.pathCheckResult.results)), [
+        { nodeKey: "modulation:4", firstTry: 5, tasks: 6, passed: true },
+        { nodeKey: "modulation:1", passed: true },
+        { nodeKey: "interval-melodic:5", firstTry: 1, tasks: 6, passed: false }
+      ]);
+      assert.deepEqual(Object.keys(state.profile.levelStats), [], "Testaufgaben zählen nicht als Üben");
+      assert.equal(sb.getPracticeNodeStatus("modulation:4"), null);
+
+      const today = sb.getLevelStatsDay();
+      assert.equal(sb.getPathCheckState(path, 0).open.length, 0);
+      assert.equal(sb.getPathCheckState(path, 0).tried.length, 1);
+      assert.equal(sb.startPathCheck("test-path", 0), false);
+      state.profile.pathChecks["interval-melodic:5"] = [today - 1, 0];
+      assert.equal(sb.getPathCheckState(path, 0).open.length, 1, "Am nächsten Tag geht es wieder");
+    });
+  });
+
+  t.test("Kurztest: vorzeitig verlassen zählt Fertiges, Überspringen ist ein Fehler", ctx => {
+    const path = checkPath([practice("modulation", 2), practice("solfege", 1), practice("cadence", 1)]);
+    runPathCheck(ctx, path, ({ state, answer, toasts }) => {
+      const before = state.settings.mode;
+      sb.startPathCheck("test-path", 0);
+      answer(...right(6));
+      sb.notePracticeMixSkipped({ type: "solfege", practiceMixTask: true });
+      sb.notePracticeMixSkipped({ type: "solfege", practiceMixTask: true });
+      sb.beforePracticeMixExercise();
+      answer(true);
+      sb.endPracticeMix({ reason: "left" });
+      assert.match(toasts.pop(), /Kurztest beendet · 1 von 2 Übungen erledigt/);
+      assert.deepEqual(Object.keys(state.profile.pathChecks).sort(), ["modulation:2", "solfege:1"]);
+      assert.ok(!state.pathCheckResult);
+      assert.equal(state.settings.mode, before);
+      assert.equal(sb.getPathCheckState(path, 0).open.length, 1, "Die angefangene Übung bleibt testbar");
+    });
+  });
+
+  t.test("Kurztest: Nach 20 geübten Aufgaben zählt wieder das Üben", ctx => {
+    const { profile } = ctx.resetAppState();
+    const done = () => sb.getLearningPathStepStatus(practice("modulation", 1)) === "done";
+    const train = (count, isRight) => { for (let i = 0; i < count; i += 1) sb.recordPracticeNodeResult(isRight, "modulation:1"); };
+    sb.savePathCheckResult("modulation:1", true);
+    train(19, false);
+    assert.equal(done(), true);
+    train(1, false);
+    assert.equal(done(), false);
+    assert.deepEqual(Object.keys(profile.pathChecks), []);
+
+    // Wer am selben Tag weiter fast alles trifft, behält den Haken, obwohl „sicher“ zwei Tage braucht
+    profile.levelStats = {};
+    sb.savePathCheckResult("modulation:1", true);
+    train(40, true);
+    assert.equal(sb.getPracticeNodeStatus("modulation:1"), "started");
+    assert.equal(done(), true);
+    train(6, false);
+    assert.equal(done(), false);
+
+    // Sicher geübt: Der Eintrag wird nicht mehr gebraucht
+    profile.levelStats = { "modulation:1": [19, 0x7FFFF, sb.getLevelStatsDay() - 1, 1, 0, 0, 0, 0] };
+    sb.savePathCheckResult("modulation:1", true);
+    train(1, true);
+    assert.equal(sb.getPracticeNodeStatus("modulation:1"), "mastered");
+    assert.deepEqual(Object.keys(profile.pathChecks), []);
+  });
+
+  t.test("Kurztest: Anzahl der Aufgaben passt zu Antwortzahl und Länge", ctx => {
+    ctx.resetAppState();
+    const tasks = key => sb.getPathCheckRule(key).tasks;
+    assert.deepEqual(["modulation:1", "modulation:4", "melody:do-fa:fixed:single:steady", "melody:full:fixed:single:dictation", "rhythm-dictation:3"].map(tasks), [8, 6, 6, 3, 3]);
+    // Feste Liste gegen die Antwortauswahl der Stufen, soweit sie als Tabelle vorliegt
+    const pools = {
+      "chord-arp-up": l => getLex("CHORD_LEVEL_POOLS")[l].length,
+      "cadence-endings": l => sb.getCadenceEndingPoolForLevel(l).length,
+      "cadence-endings-minor": l => sb.getCadenceEndingPoolForLevel(l).length,
+      "rhythm-meter": l => getLex("RHYTHM_METER_LEVELS")[l].length,
+      "interval-melodic": l => sb.getIntervalPoolForLevel(l).length,
+      "interval-harmonic": l => sb.getIntervalPoolForLevel(l).length
+    };
+    const { getLearningPathStepKey, getLearningPathSteps } = sb;
+    for (const path of getLex("LEARNING_PATHS")) {
+      for (const { step } of getLearningPathSteps(path)) {
+        if (step.kind === "practice" && pools[step.mode]) {
+          assert.equal(tasks(getLearningPathStepKey(step)), pools[step.mode](step.level) === 2 ? 8 : 6, getLearningPathStepKey(step));
+        }
+      }
+    }
+  });
+
+  t.test("Kurztest: Link je offener Etappe, Hinweis nach dem Test, Ergebnis auf der Pfad-Seite, nichts im Entdecker-Modus", ctx => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    sb.state = state;
+    const render = () => { sb.renderLearningPathDetailView(); return dom.el("pathDetailContent").innerHTML; };
+    state.learningPathViewId = "choir-fit";
+    const path = sb.getLearningPathById("choir-fit");
+    const first = path.stages[0].steps.filter(step => step.kind === "practice" && !step.optional).map(sb.getLearningPathStepKey);
+    assert.match(render(), /data-lp-check="0" aria-label="Kannst du das schon\? Kurz testen · Etappe 1"/);
+    first.forEach(key => sb.savePathCheckResult(key, false));
+    assert.doesNotMatch(render(), /data-lp-check="0"/);
+    assert.match(render(), /Heute schon getestet/);
+    first.forEach(key => sb.savePathCheckResult(key, true));
+    assert.doesNotMatch(render(), /Heute schon getestet/);
+
+    state.pathCheckResult = { pathId: "choir-fit", stageIdx: 0, results: [{ nodeKey: first[0], firstTry: 6, tasks: 6, passed: true }, { nodeKey: first[1], passed: true }] };
+    const html = render();
+    assert.match(html, /2 von 2 Übungen erledigt/);
+    assert.match(html, /6 von 6/);
+    assert.match(html, /Zurück zum Lernpfad/);
+    state.learningPathViewId = "songs-by-ear";
+    assert.doesNotMatch(render(), /Dein Ergebnis/, "Ergebnis nur auf der Seite des getesteten Pfads");
+    state.pathCheckResult = null;
+
+    const { isExplorerModeEnabled } = sb;
+    sb.isExplorerModeEnabled = () => true;
+    try { assert.doesNotMatch(render(), /data-lp-check=|Kurztest/); } finally { sb.isExplorerModeEnabled = isExplorerModeEnabled; }
+  });
+
+  t.test("Kurztest: Profilfeld bereinigt, zwischen Tabs vereint und mit der Stufe zurückgesetzt", ctx => {
+    const { profile } = ctx.resetAppState();
+    const plain = value => JSON.parse(JSON.stringify(value));
+    assert.deepEqual(plain(sb.sanitizePathChecks({ "solfege:1": [20500, 20], "solfege:2": [20500, 21], "<x>": [20500, 1], "solfege:3": [20500], "solfege:4": [0, 5], "solfege:5": [20501, 0] })),
+      { "solfege:5": [20501, 0], "solfege:1": [20500, 20] });
+    assert.deepEqual(plain(sb.sanitizePathChecks([])), {});
+    const merged = sb.mergeExternalProfileChanges(
+      { ...plain(profile), pathChecks: { "solfege:1": [20500, 0], "solfege:2": [20502, 9] } },
+      { ...plain(profile), pathChecks: { "solfege:1": [20500, 20], "solfege:2": [20501, 20], "solfege:3": [20500, 20] } });
+    assert.deepEqual(plain(merged.pathChecks), { "solfege:1": [20500, 20], "solfege:2": [20502, 9], "solfege:3": [20500, 20] });
+
+    seedStep(profile, practice("modulation", 1));
+    profile.pathChecks = { "modulation:1": [20500, 20], "modulation:2": [20500, 20] };
+    const reset = sb.resetExerciseProgressKeys(["modulation:1"]);
+    assert.deepEqual(Object.keys(profile.pathChecks), ["modulation:2"]);
+    assert.equal(reset.undo().ok, true);
+    assert.deepEqual(Object.keys(profile.pathChecks).sort(), ["modulation:1", "modulation:2"]);
+  });
+
   t.test("Erstes Instrumentenjahr: Bassschlüssel samt Prüfung nur für Klavier und Bass Pflicht", ctx => {
     const state = ctx.resetAppState();
     const { profile } = state;

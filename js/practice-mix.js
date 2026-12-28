@@ -390,6 +390,7 @@ function isPracticeMixStepFinished(r = state?.practiceMix) {
   if (step.limitType === "minutes") {
     return Boolean(r.timeUpInStep);
   }
+  if (r.check && hasTooManyPathCheckErrors(r)) return true;
   return r.doneInStep >= step.limitValue;
 }
 
@@ -546,6 +547,7 @@ function startPracticeMix(mix, returnView = state.currentView === "home" ? "home
     firstTry: 0,
     stepStats: runnableSteps.map(() => ({ done: 0, solved: 0, firstTry: 0, elapsedSec: 0 })),
     results: {},
+    check: mix.check || null, // Kurztest im Lernpfad (js/path-check.js)
     prevSettings: snapshotPracticeMixSettings(),
     prevHasManualBpm: Boolean(state.hasManualExerciseBpm),
     prevActiveBpm: state.activeBpm,
@@ -608,7 +610,7 @@ function afterPracticeMixExerciseGenerated(ex) {
   ex.practiceMixTask = true;
   if (!r.offerTutorial) return;
   r.offerTutorial = false;
-  if (typeof getTutorialGroupId !== "function" || typeof maybeOfferExerciseTutorial !== "function") return;
+  if (r.check || typeof getTutorialGroupId !== "function" || typeof maybeOfferExerciseTutorial !== "function") return;
   const groupId = getTutorialGroupId(ex);
   const unseen = groupId && typeof isExerciseTutorialsEnabled === "function" && isExerciseTutorialsEnabled() &&
     typeof getSeenTutorialSet === "function" && !getSeenTutorialSet().has(groupId);
@@ -660,9 +662,10 @@ function countPracticeMixTask(ex, { solved, forceStaffNotation = false }) {
   }
 
   const stepDone = isPracticeMixStepFinished(r);
+  if (stepDone && r.check) finishPathCheckStep(r);
   const isLastStep = r.stepIdx >= r.steps.length - 1;
   const { limitType, limitValue } = r.steps[r.stepIdx];
-  if (isLastStep && (limitType === "minutes" || limitValue - r.doneInStep <= CLOSING_MUSIC_PREPARE_TASKS)) prepareClosingMusic(r);
+  if (isLastStep && !r.check && (limitType === "minutes" || limitValue - r.doneInStep <= CLOSING_MUSIC_PREPARE_TASKS)) prepareClosingMusic(r);
   if (stepDone && isLastStep) {
     r.finishing = true;
     beginRoundEnd();
@@ -812,13 +815,15 @@ function completePracticeMix() {
     addPracticeDay(ensureProfileAchievements().stats);
     if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
   }
-  const summary = buildPracticeMixSummary(r, { completed: true });
+  const summary = r.check ? null : buildPracticeMixSummary(r, { completed: true });
+  if (r.check) completePathCheck(r);
   state.practiceMix = null;
   if (state.currentView === "exercise") {
     switchView(r.returnView || state.exerciseReturnView || "home", { skipHistoryPush: true });
     if (typeof replaceAppHistory === "function") replaceAppHistory(null);
   }
-  finishRoundWithMusic(r, summary);
+  if (summary) finishRoundWithMusic(r, summary);
+  else flushRoundEndMilestones();
 }
 
 function endPracticeMix({ reason = "left" } = {}) {
@@ -833,6 +838,12 @@ function endPracticeMix({ reason = "left" } = {}) {
   _practiceMixLastEndedAt = Date.now();
   restorePracticeMixSettings(r);
   state.practiceMix = null;
+
+  if (r.check && reason !== "replaced") {
+    showPathCheckAbortedToast(r);
+    flushRoundEndMilestones();
+    return;
+  }
 
   if (reason === "replaced") {
     showLevelChangesToast(r);
