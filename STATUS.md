@@ -10,6 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Codex | Dänisches Lektorat für 1.044 Einträge in Übungen und Wissen. Glossar erweitert, Browser und Native-Sync geprüft. Drei Umbruchwarnungen und 18 Warnungen zu Tippflächen bleiben. | [155](https://github.com/jbkstr/lauscher/pull/155) |
 | 27.12.2026 | Claude 2 | Android: Die App zeichnet sich nach der Rückkehr selbst neu statt grau zu bleiben, Fensterhintergrund in App-Farbe. Gerätetest steht aus. | [154](https://github.com/jbkstr/lauscher/pull/154) |
 | 27.12.2026 | Claude 1 | Finnisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Kürzeln p3/s3 und eigenen Merksprüchen. Alle Ansichten und Übungen auf Finnisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [153](https://github.com/jbkstr/lauscher/pull/153) |
 | 27.12.2026 | Codex | Dänisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Hörbeispielen und Merksprüchen. Muttersprachliche Durchsicht und Gerätetests stehen aus. | [152](https://github.com/jbkstr/lauscher/pull/152) |
@@ -19,8 +20,6 @@
 ## Gerade in Arbeit
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
-
-- Codex · `codex/danish-proofreading` · Dänische Übungen und Wissenstexte lektoriert, 1.044 Einträge geändert. Build, Glossar, Browser und Native-Sync bestanden. Keine Fehler, 3 Umbruchwarnungen (Transposition, Sechzehntel) und 18 A11y-Warnungen zu Tippflächen. Offen sind PR-Freigabe, muttersprachliche Durchsicht und Gerätetests.
 
 ## Offen am Mac
 
