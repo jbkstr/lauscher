@@ -697,7 +697,7 @@ function renderPianoGuideScalesTab(pg) {
   setPianoGuideStage({
     badge: tr("Tonleiter", "Scale"),
     badgeClass: "tag-sage",
-    title: `${sc.rootLabel} ${scaleName}`,
+    title: formatScaleTitle(sc.rootLabel, scaleName),
     sub: sc.stepFormula
   });
 

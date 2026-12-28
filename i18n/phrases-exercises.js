@@ -8894,7 +8894,7 @@ registerColocatedPhrases({
     pt: "Continue tentando ou toque em “Repetir a nota”!",
     ja: "もう一度考えるか、「音をもう一度」をタップしてください！",
     ko: "계속 눌러 보거나 ‘이 음 다시’를 누르세요!",
-    hu: "Koppints tovább, vagy használd a „Hang még egyszer” gombot!"
+    hu: "Koppints tovább, vagy használd a „Hang újra” gombot!"
   },
   "Tippe „▶ Abspielen“ oder drücke die Leertaste": {
     fr: "Touche « ▶ Écouter » ou appuie sur Espace",
@@ -8957,7 +8957,7 @@ registerColocatedPhrases({
     pt: "Sequência de 2 notas",
     ja: "2音の並び",
     ko: "두 음 차례로",
-    hu: "Hangsor (2 hang)"
+    hu: "Hangpár (egymás után)"
   },
   "Tonika (Do)": {
     fr: "Tonique (Do)",
@@ -9461,7 +9461,7 @@ registerColocatedPhrases({
     pt: "Qual sílaba era a nota {n}? Toque nas teclas (ou em “Repetir a nota”).",
     ja: "{n}音目の階名は？ 鍵盤をタップしてください（「音をもう一度」も使えます）。",
     ko: "음 {n}은(는) 어떤 계이름이었나요? 건반을 누르세요(또는 ‘이 음 다시’).",
-    hu: "Melyik szótag volt a(z) {n}. hang? Koppints a billentyűkre (vagy a „Hang még egyszer” gombra)."
+    hu: "Melyik szótag volt a(z) {n}. hang? Koppints a billentyűkre (vagy a „Hang újra” gombra)."
   },
   "Welche Solfège-Stufe hörst du hier?": {
     fr: "Quel degré de solfège entends-tu ici ?",
@@ -9734,7 +9734,7 @@ registerColocatedPhrases({
     pt: "Qual faixa de frequência está soando?",
     ja: "どの周波数帯が鳴っていますか？",
     ko: "어느 주파수 대역이 들리나요?",
-    hu: "Melyik frekvenciatartomány szól?"
+    hu: "Melyik frekvencia szól?"
   },
   "Welcher Groove-Charakter erklingt?": {
     fr: "Quel type de groove entends-tu ?",
@@ -10532,7 +10532,7 @@ registerColocatedPhrases({
     pt: "Ouça com atenção junto com o pulso ou toque em “Repetir a nota”!",
     ja: "拍に合わせてよく聴くか、「音をもう一度」をタップしてください！",
     ko: "박과 함께 잘 들어 보거나 ‘이 음 다시’를 눌러 보세요!",
-    hu: "Figyelj pontosan a lüktetéssel együtt, vagy próbáld a „Hang még egyszer” gombot!"
+    hu: "Figyelj pontosan a lüktetéssel együtt, vagy próbáld a „Hang újra” gombot!"
   },
   "Höre Tonhöhe & Länge relativ zum Puls!": {
     fr: "Écoute la hauteur et la durée par rapport à la pulsation !",
@@ -12674,7 +12674,7 @@ registerColocatedPhrases({
     pt: "Base da tônica: ligada",
     ja: "主音パッド：オン",
     ko: "으뜸음 지속음: 켬",
-    hu: "Alaphangszőnyeg: be"
+    hu: "Kitartott alaphang: be"
   },
   "Grundton-Fläche: Aus": {
     fr: "Nappe de fondamentale : non",
@@ -12695,7 +12695,7 @@ registerColocatedPhrases({
     pt: "Base da tônica: desligada",
     ja: "主音パッド：オフ",
     ko: "으뜸음 지속음: 끔",
-    hu: "Alaphangszőnyeg: ki"
+    hu: "Kitartott alaphang: ki"
   },
   "Grundton des Modus als Streicher-Fläche unterlegen": {
     fr: "Jouer la fondamentale du mode en nappe de cordes",
@@ -13304,7 +13304,7 @@ registerColocatedPhrases({
     pt: "BASE • {bpm} BPM",
     ja: "パッド • {bpm} BPM",
     ko: "지속음 • {bpm} BPM",
-    hu: "ALAPHANGSZŐNYEG • {bpm} BPM"
+    hu: "KITARTOTT ALAPHANG • {bpm} BPM"
   },
   "Tonika (i)": {
     fr: "Tonique (i)",
@@ -13703,7 +13703,7 @@ registerColocatedPhrases({
     pt: "Qual intervalo soa sobre a tônica?",
     ja: "主音パッドの上で鳴っている音程は？",
     ko: "으뜸음 지속음 위에 어떤 음정이 들리나요?",
-    hu: "Melyik hangköz szól az alaphangszőnyeg fölött?"
+    hu: "Melyik hangköz szól a kitartott alaphang fölött?"
   },
   "Nur hören: Unbearbeitetes Rosa Rauschen – gleich folgt der EQ-Boost…": {
     fr: "Écoute seule : bruit rose neutre — le boost EQ arrive…",
@@ -15326,7 +15326,7 @@ registerColocatedPhrases({
     pt: "Base da tônica (seleção própria)",
     ja: "主音パッド（カスタム）",
     ko: "으뜸음 지속음 (직접 고르기)",
-    hu: "Alaphangszőnyeg (saját válogatás)"
+    hu: "Kitartott alaphang (saját válogatás)"
   },
   "Grundton:": {
     fr: "Tonique :",
@@ -20811,7 +20811,7 @@ registerColocatedPhrases({
     uk: "Тест L / R", ur: "L / R ٹیسٹ", tr: "L / R Testi", ar: "اختبار L / R",
     nl: "L / R-test", sv: "V/H-test",
     da: "L / R-test",
-    no: "L / R-test", el: "Δοκιμή L / R", fi: "V/O-testi", pt: "Teste L / R", ja: "L / Rチェック", ko: "L / R 확인", hu: "B / J próba"
+    no: "L / R-test", el: "Δοκιμή L / R", fi: "V/O-testi", pt: "Teste L / R", ja: "L / Rチェック", ko: "L / R 확인", hu: "L / R próba"
   },
   "Kurzer Links-/Rechts-Test für Kopfhörer und Stereo-Ausgabe": {
     fr: "Court test gauche/droite pour le casque et la sortie stéréo",

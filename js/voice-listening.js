@@ -1415,7 +1415,7 @@ function renderVoiceListeningCategoryLevels(container, title, desc) {
         ${levels.map(lvl => `
           <button class="subpage-node-btn" data-launch-voice-listening="${lvl}">
             <div class="node-circle ${lvl <= 2 ? "circle-sage" : lvl <= 4 ? "circle-peach" : "circle-lilac"}">${lvl}</div>
-            <span class="node-title">${escapeHtml(`${tr("Stufe", "Level")} ${lvl} · ${getVoiceListeningLevelLabel(lvl)}`)}</span>
+            <span class="node-title">${escapeHtml(`${formatLevelName(lvl)} · ${getVoiceListeningLevelLabel(lvl)}`)}</span>
             <span class="node-sub">${escapeHtml(getVoiceListeningLevelDesc(lvl))}</span>
           </button>
         `).join("")}

@@ -9225,7 +9225,7 @@ registerColocatedStatic({
     pt: "Carregar e substituir",
     ja: "読み込んで置き換える",
     ko: "불러와서 바꾸기",
-    hu: "Betöltés és csere"
+    hu: "Profil cseréje"
   },
   "space.resetBtn": {
     de: "Profil zurücksetzen",
@@ -10099,7 +10099,7 @@ registerColocatedStatic({
     pt: "Base da tônica",
     ja: "主音パッド",
     ko: "으뜸음 지속음",
-    hu: "Alaphangszőnyeg"
+    hu: "Kitartott alaphang"
   },
   "ex.dronePadVolAria": {
     de: "Lautstärke der Grundton-Fläche",
@@ -10122,7 +10122,7 @@ registerColocatedStatic({
     pt: "Volume da base da tônica",
     ja: "主音パッドの音量",
     ko: "으뜸음 지속음 음량",
-    hu: "Az alaphangszőnyeg hangereje"
+    hu: "A kitartott alaphang hangereje"
   },
   "ex.droneToneVol": {
     de: "Intervall",
@@ -11962,7 +11962,7 @@ registerColocatedStatic({
     pt: "Natural",
     ja: "自然",
     ko: "자연스럽게",
-    hu: "Természetes"
+    hu: "Natúr"
   },
   "settings.pianoCharConcert": {
     de: "Konzertsaal",
@@ -11985,7 +11985,7 @@ registerColocatedStatic({
     pt: "Concerto",
     ja: "ホール",
     ko: "콘서트홀",
-    hu: "Hangversenyterem"
+    hu: "Terem"
   },
   "settings.reverbPerInstHeading": {
     de: "Hall pro Instrument",
@@ -14676,7 +14676,7 @@ registerColocatedStatic({
     pt: "Acento",
     ja: "アクセント",
     ko: "악센트",
-    hu: "Hangsúlyjel"
+    hu: "Hangsúlyos"
   },
   "metro.stateNormal": {
     de: "Normal",
@@ -16240,7 +16240,7 @@ registerColocatedStatic({
     pt: "Volume e mix de instrumentos, idioma, tema de cores e modo claro/escuro, Modo Explorador para crianças e iniciantes, exibição do andamento e teclado MIDI.",
     ja: "音量と楽器のミックス、言語、配色とライト・ダークモード、子どもと初心者向けの探検モード、テンポ表示、MIDIキーボード。",
     ko: "음량과 악기 믹스, 언어, 색상 테마와 라이트/다크, 어린이와 입문자를 위한 탐험 모드, 템포 표시, MIDI 키보드.",
-    hu: "Hangerő és hangszermix, nyelv (21 nyelv), színvilág és világos/sötét mód, felfedező mód gyerekeknek és kezdőknek, tempókijelzés és MIDI-billentyűzet."
+    hu: "Hangerő és hangszermix, nyelv, színvilág és világos/sötét mód, felfedező mód gyerekeknek és kezdőknek, tempókijelzés és MIDI-billentyűzet."
   },
   "settings.groupVolume": {
     de: "Lautstärke & Klang",

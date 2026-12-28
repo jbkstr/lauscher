@@ -1938,7 +1938,7 @@ registerArticle({
           <h4>Tippek a móduszok gyakorlásához</h4>
           <ul class="article-steps-list">
             <li><strong>Előbb dúr vagy moll:</strong> az alaphang fölötti terc azonnal megfelezi a választékot.</li>
-            <li><strong>Kapcsold be az alaphangszőnyeget:</strong> egy kitartott alaphang fölött sokkal tisztábban hallod a karakterhang minden súrlódását.</li>
+            <li><strong>Kapcsold be a kitartott alaphangot:</strong> egy kitartott alaphang fölött sokkal tisztábban hallod a karakterhang minden súrlódását.</li>
             <li><strong>Dúdold az alaphangot:</strong> figyeld meg, melyik hang „idegen, de szép”. Szinte mindig az a karakterhang.</li>
           </ul>
         </div>

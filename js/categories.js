@@ -3074,9 +3074,9 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     { range: "do-fa",  title: tr("Stufe 1: Do – Fa", "Level 1: Do – Fa") },
     { range: "sol-do", title: tr("Stufe 2: Sol – Do", "Level 2: Sol – Do") },
     { range: "full",   title: tr("Stufe 3: Ganze Tonart", "Level 3: Full Key") },
-    { range: "harmonic-minor", title: `${tr("Stufe", "Level")} 4 · ${tr("Harmonisch Moll", "Harmonic Minor")}` },
+    { range: "harmonic-minor", title: `${formatLevelName(4)} · ${tr("Harmonisch Moll", "Harmonic Minor")}` },
     ...["long-major", "long-minor"].map((range, i) => ({
-      range, title: `${tr("Stufe", "Level")} ${5 + i} · ${getLocalizedMelodyRange(range).label}`
+      range, title: `${formatLevelName(5 + i)} · ${getLocalizedMelodyRange(range).label}`
     }))
   ];
 
@@ -3112,7 +3112,7 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
             ${singMelodyLevels.map(lvl => `
               <button class="subpage-node-btn" data-launch-sing-melody="${lvl}">
                 <div class="node-circle"></div>
-                <span class="node-title">${escapeHtml(`${tr("Stufe", "Level")} ${lvl} · ${getSingMelodyLevelLabel(lvl)}`)}</span>
+                <span class="node-title">${escapeHtml(`${formatLevelName(lvl)} · ${getSingMelodyLevelLabel(lvl)}`)}</span>
                 <span class="node-sub">${escapeHtml(getSingMelodyLevelDesc(lvl))}</span>
               </button>
             `).join("")}
@@ -3241,7 +3241,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       { lvl: 3, title: tr("Stufe 3: Obere Hälfte", "Level 3: Upper Half") },
       { lvl: 4, title: tr("Stufe 4: Dur-Tonleiter", "Level 4: Major Scale") },
       { lvl: 5, title: tr("Stufe 5: Moll-Tonleiter", "Level 5: Minor Scale") },
-      { lvl: 6, title: `${tr("Stufe", "Level")} 6 · ${tr("Harmonisch Moll", "Harmonic Minor")}` }
+      { lvl: 6, title: `${formatLevelName(6)} · ${tr("Harmonisch Moll", "Harmonic Minor")}` }
     ];
     container.innerHTML = `
       <div class="subpage-section">
@@ -3557,7 +3557,7 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
         ${Object.keys(RHYTHM_BAR_LEVELS).map(level => `
           <button class="subpage-node-btn" data-launch-rhythm="rhythm-dictation" data-rhythm-lvl="${level}">
             <div class="node-circle"></div>
-            <span class="node-title">${tr("Stufe", "Level")} ${level} · ${getRhythmBarLevelLabel(level)}</span>
+            <span class="node-title">${formatLevelName(level)} · ${getRhythmBarLevelLabel(level)}</span>
             <span class="node-sub">${getRhythmBarPrompt()}</span>
           </button>
         `).join("")}

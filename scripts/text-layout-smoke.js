@@ -182,7 +182,7 @@
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
   const GERMAN_WORD_RE = /(?<![\p{L}])(und|oder|nicht|für|mit|werden|wird|ist|sind|eine|einen|einem|Übung|Übungen|Stufe|Stufen|Aufgabe|Aufgaben|Einstellungen)(?![\p{L}])/gu;
-  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/, sv: /[üÜß]/, fi: /[üÜß]/, cs: /[äÄöÖüÜß]/ };
+  const GERMAN_CHAR_RE_BY_LANG = { tr: /[äÄß]/, fr: /[äÄöÖß]/, es: /[äÄöÖß]/, sv: /[üÜß]/, fi: /[üÜß]/, cs: /[äÄöÖüÜß]/, hu: /[äÄß]/ };
   const GERMAN_CHAR_RE_DEFAULT = /[äöüÄÖÜß]/;
   const BRAND_RE = /Lauscheb(ä|ae)r\w*|Lauscher\w*/g;
 
@@ -1078,7 +1078,8 @@
       const charRe = GERMAN_CHAR_RE_BY_LANG[meta.lang] || GERMAN_CHAR_RE_DEFAULT;
       // Kurze Texte (Beschriftungen): ein Treffer reicht. Längere Texte zitieren oft deutsche Fachbegriffe
       // („Quinte“, „übermäßig“) – dort erst ab zwei deutschen Funktionswörtern melden.
-      const words = (plain.match(GERMAN_WORD_RE) || []).length;
+      // „mit“ heißt auf Ungarisch „was“
+      const words = (plain.match(GERMAN_WORD_RE) || []).filter(w => meta.lang !== "hu" || w !== "mit").length;
       const hit = plain.length <= 40 ? (words > 0 || charRe.test(plain)) : words >= 2;
       if (/\p{L}{2}/u.test(plain) && hit) add("german-residue", "warn", owner, sample);
     }
@@ -1286,7 +1287,7 @@
       const hasObject = lineTokens[i].some((t) => t.obj);
       if (!hasObject && !/[\p{L}\p{N}\u266D-\u266F\u{1D12A}\u{1D12B}]/u.test(joined)) {
         add("lone-symbol", "error", owner, sample, `Zeile ${i + 1}: „${joined}“`);
-      } else if (i > 0 && (owner.matches(":lang(da)") ? PUNCT_START_DA_RE : PUNCT_START_RE).test(toks[0]) && !lineTokens[i][0].cont) {
+      } else if (i > 0 && (owner.matches(":lang(da), :lang(hu)") ? PUNCT_START_DA_RE : PUNCT_START_RE).test(toks[0]) && !lineTokens[i][0].cont) {
         add("punct-start", "error", owner, sample, `Zeile ${i + 1} beginnt mit „${toks[0]}“`);
       }
       if (i > 0) {

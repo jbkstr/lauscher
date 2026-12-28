@@ -357,7 +357,14 @@ module.exports = (t) => {
     assert.equal(sb.getKeyDisplayName("Bb", "major"), "B-dúr");
     assert.equal(sb.getKeyDisplayName("B", "minor"), "h-moll");
     assert.deepStrictEqual(["P5", "M3", "m3", "A4", "d5"].map(sym => sb.formatIntervalSymbol(sym)), ["T5", "N3", "k3", "b4", "sz5"]);
+    assert.equal(sb.formatLevelName(4), "4. szint");
+    assert.equal(sb.formatScaleTitle("D", "Dór"), "D-dór");
+    assert.equal(sb.formatScaleTitle("D", "Dúr (ión)"), "D-dúr (ión)");
+    assert.equal(sb.formatScaleTitle("D", "Összhangzatos moll"), "D összhangzatos moll");
     assert.equal(sb.getRhythmWheelFigureLabel({ kodaly: "Ta" }, "kodaly", "hu"), "Tá");
+    state.settings.language = "de";
+    assert.equal(sb.formatLevelName(4), "Stufe 4");
+    assert.equal(sb.formatScaleTitle("D", "Dorisch"), "D Dorisch");
   });
 
   t.test("Tonsilben: Japanisch, Koreanisch und Ungarisch singen in Moll mit La als Grundton", { tier: "fast" }, ctx => {

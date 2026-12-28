@@ -4569,7 +4569,7 @@ const NOTATION_TERMS_I18N = {
       pt: "Ritornelo (barra dupla com dois pontos |:\u00a0…\u00a0:|): ao chegar em :|, volte ao |: de abertura (ou ao início da peça, se não houver nenhum).",
       ja: "反復記号（点が2つ付いた複縦線 |: … :|）：:| まで来たら、|: に戻ります（なければ曲の始めへ）。",
       ko: "도돌이표(점 2개가 있는 겹세로줄 |: … :|): :|에 닿으면 앞의 |:로 돌아가요(없으면 맨 처음으로 가요).",
-      hu: "Ismétlőjel (kettős vonal 2 ponttal |: … :|): a :| jelhez érve visszaugrasz a nyitó |: jelhez (vagy egészen az elejére, ha nincs ilyen)."
+      hu: "Ismétlőjel (kettős vonal 2 ponttal |: … :|): a :| jelhez érve visszaugrasz a nyitó |: jelhez (vagy egészen az elejére, ha nincs ilyen)."
     },
     tip: {
       de: "Die Punkte zeigen immer in Richtung des zu wiederholenden Abschnitts!",
@@ -5752,7 +5752,7 @@ const NOTATION_FLOW_I18N = {
       pt: "Ritornelo (|: … :|)",
       ja: "反復記号（|: … :|）",
       ko: "도돌이표 (|: … :|)",
-      hu: "Ismétlőjel (|: … :|)"
+      hu: "Ismétlőjel (|: … :|)"
     },
     prompt: {
       de: "In welcher Reihenfolge werden die Abschnitte gespielt?",
@@ -5798,7 +5798,7 @@ const NOTATION_FLOW_I18N = {
       pt: "B e C ficam entre |: e :|, então são repetidas uma vez antes de seguir para D.",
       ja: "BとCは|:と:|の間にあります。もう一度繰り返してから、Dへ進みます。",
       ko: "B와 C가 |:와 :| 사이에 있어요. 두 번 연주한 다음 D로 넘어가요.",
-      hu: "A B és a C a |: és a :| között áll – kétszer játsszuk őket, mielőtt a D következne."
+      hu: "A B és a C a |: és a :| között áll – kétszer játsszuk őket, mielőtt a D következne."
     }
   },
   "flow-volta": {

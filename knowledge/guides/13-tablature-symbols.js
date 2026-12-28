@@ -1065,7 +1065,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <ul class="article-steps-list">
         <li><strong>Üres húr</strong> <code>0</code>: megszólaltatod a húrt lefogás nélkül.</li>
         <li><strong>Tompított hang</strong> <code>x</code>: a fogó kéz csak érinti a húrt. Kattan, tiszta hang nélkül.</li>
-        <li><strong>Egymás fölötti számok:</strong> minden hangot egyszerre pengetsz meg.</li>
+        <li><strong>Számok egymás fölött:</strong> minden hangot egyszerre pengetsz meg.</li>
         <li><strong>Ráütés (hammer-on)</strong> <code>5h7</code>: csak az első hangot pengeted meg. A másodikhoz egy fogó ujj rácsap a húrra.</li>
         <li><strong>Visszapengetés (pull-off)</strong> <code>7p5</code>: elhúzod az ujjad, és a mélyebb hang szól.</li>
         <li><strong>Csúszás (slide)</strong> <code>5/7</code> és <code>7&#92;5</code>: az ujj a húron a következő bundra csúszik, felfelé vagy lefelé.</li>
@@ -1077,15 +1077,15 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <ul class="article-steps-list">
         <li><strong>Félhangos nyújtás</strong> <code>7b8</code>: a nyílon ½ áll. Egy félhanggal húzod feljebb, annyival, mint egy bund.</li>
         <li><strong>Egészhangos nyújtás</strong> <code>7b9</code>: a nyílon „full” áll. Egy egészhanggal húzod feljebb, annyival, mint két bund.</li>
-        <li><strong>Nyújtás visszaengedéssel</strong> <code>7b9r7</code>: felhúzod, aztán visszaengeded a húrt.</li>
+        <li><strong>Nyújtás és visszaengedés</strong> <code>7b9r7</code>: felhúzod, aztán visszaengeded a húrt.</li>
         <li><strong>Palm mute</strong> <code>PM---</code>: a kézél a húrlábnál lazán a húrokon fekszik. A hang rövid és tompa. A szaggatott vonal mutatja, meddig tart.</li>
         <li><strong>Let ring</strong> <code>let ring---</code>: a hangok tovább szólnak és átfedik egymást.</li>
         <li><strong>Üveghang</strong> <code>&lt;12&gt;</code>: pontosan a bundpálca fölött érinted meg a húrt, és nem nyomod le. A hang világos, mint egy harang.</li>
         <li><strong>Tapping</strong> <code>12t</code>: a pengető kéz egyik ujja a bundra csap.</li>
         <li><strong>Trilla</strong> <code>5tr7</code>: gyorsan váltogatsz két hang között.</li>
-        <li><strong>Pengetés lefelé</strong> <code>d</code>: lefelé, a föld felé pengetsz. Nyomtatásban a jel szögletes és alul nyitott.</li>
-        <li><strong>Pengetés felfelé</strong> <code>u</code>: felfelé pengetsz. Nyomtatásban a jel olyan, mint egy V.</li>
-        <li><strong>Zárójeles szám</strong> <code>(5)</code>: a hang csak tovább szól, vagy halkan játszod. Hogy melyik érvényes, az a jelmagyarázatban áll.</li>
+        <li><strong>Lefelé pengetés</strong> <code>d</code>: lefelé, a föld felé pengetsz. Nyomtatásban a jel szögletes és alul nyitott.</li>
+        <li><strong>Felfelé pengetés</strong> <code>u</code>: felfelé pengetsz. Nyomtatásban a jel olyan, mint egy V.</li>
+        <li><strong>Szám zárójelben</strong> <code>(5)</code>: a hang csak tovább szól, vagy halkan játszod. Hogy melyik érvényes, az a jelmagyarázatban áll.</li>
       </ul>
 
       <h3>3. szint: hallás után</h3>

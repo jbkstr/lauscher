@@ -1557,7 +1557,7 @@ function generateMidiScaleExercise() {
   const scaleMidis = intervals.map(semi => rootMidi + semi);
   const scaleLetters = scaleMidis.map((_, i) => normalizeLetter(rootLetter + degrees[i] - 1));
   const scaleNoteNames = scaleMidis.map((m, i) => spellMidiPlayNote(m, scaleLetters[i], false));
-  const scaleTitle = `${rootName} ${scaleName}`;
+  const scaleTitle = formatScaleTitle(rootName, scaleName);
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
   state.currentExercise = {

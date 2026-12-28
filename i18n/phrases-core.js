@@ -14180,7 +14180,7 @@ registerColocatedPhrases({
     pt: "Intervalos sobre a base da tônica",
     ja: "主音パッドの上の音程",
     ko: "으뜸음 지속음 위의 음정",
-    hu: "Hangközök alaphangszőnyeg fölött"
+    hu: "Hangközök kitartott alaphang fölött"
   },
   "Grundton-Fläche": {
     fr: "Nappe de fondamentale",
@@ -14201,7 +14201,7 @@ registerColocatedPhrases({
     pt: "Base da tônica",
     ja: "主音パッド",
     ko: "으뜸음 지속음",
-    hu: "Alaphangszőnyeg"
+    hu: "Kitartott alaphang"
   },
   "Eine warme Streicher-Fläche hält den Grundton – nach kurzer Verzögerung erklingt der gesuchte Intervallton auf dem Klavier darüber": {
     fr: "Une chaude nappe de cordes tient la fondamentale – après un court délai, le piano joue l’intervalle recherché par-dessus",
@@ -14254,7 +14254,7 @@ registerColocatedPhrases({
     pt: "Intervalos (sobre a tônica)",
     ja: "音程（主音パッド付き）",
     ko: "음정 (으뜸음 지속음)",
-    hu: "Hangközök (alaphangszőnyeg)"
+    hu: "Hangközök (kitartott alaphang)"
   },
   "Werkzeuge": {
     fr: "Outils",
@@ -15768,7 +15768,7 @@ registerColocatedPhrases({
     pt: "≈ {n} min",
     ja: "約{n}分",
     ko: "약 {n}분",
-    hu: "≈ {n} perc"
+    hu: "≈ {n} perc"
   },
   "Tagesrunde geschafft!": {
     fr: "Séance du jour réussie !",
@@ -15915,7 +15915,7 @@ registerColocatedPhrases({
     pt: "Aquecimento, ajuste fino e algo novo · ≈ {n} min",
     ja: "ウォームアップ、仕上げ、新しいこと · 約{n}分",
     ko: "워밍업, 다지기, 새로운 과제 · 약 {n}분",
-    hu: "Bemelegítés, csiszolás és valami új · ≈ {n} perc"
+    hu: "Bemelegítés, csiszolás és valami új · ≈ {n} perc"
   },
   "Tagesrunde": {
     fr: "Séance du jour",
@@ -16438,7 +16438,7 @@ registerColocatedPhrases({
     pt: "Revisão, ajuste fino e algo novo · ≈ {n} min",
     ja: "復習、仕上げ、新しいこと · 約{n}分",
     ko: "복습, 다지기, 새로운 과제 · 약 {n}분",
-    hu: "Felfrissítés, csiszolás és valami új · ≈ {n} perc"
+    hu: "Felfrissítés, csiszolás és valami új · ≈ {n} perc"
   },
   // Wiederholungsprüfung (js/exam.js, js/categories.js)
   "Lust auf eine Wiederholungsprüfung?": {
@@ -24559,7 +24559,7 @@ registerColocatedPhrases({
     pt: "Só a melodia",
     ja: "メロディのみ",
     ko: "멜로디만",
-    hu: "Csak a dallam"
+    hu: "Csak dallam"
   },
   "Melodie allein": {
     fr: "Isoler la mélodie",
@@ -24580,7 +24580,7 @@ registerColocatedPhrases({
     pt: "Só a melodia",
     ja: "メロディだけにする",
     ko: "멜로디만",
-    hu: "A dallam önmagában"
+    hu: "Dallam külön"
   },
   "Melodie ohne Begleitung anhören": {
     fr: "Écouter la mélodie sans accompagnement",
@@ -27562,7 +27562,7 @@ registerColocatedPhrases({
     pt: "Uníssono, 3ª maior, quinta e oitava (ascendente, descendente, harmônico e sobre a tônica)",
     ja: "完全1度、長3度、完全5度、オクターブ（上行、下行、同時、主音パッド付き）",
     ko: "완전1도, 장3도, 5도, 옥타브 (상행, 하행, 화성, 으뜸음 지속음)",
-    hu: "Prím, nagy terc, kvint és oktáv (felfelé, lefelé, együtt és alaphangszőnyeggel)"
+    hu: "Prím, nagy terc, kvint és oktáv (felfelé, lefelé, együtt és kitartott alaphanggal)"
   },
   "Ganz- oder Halbschluss": {
     fr: "Cadence parfaite ou demi-cadence",

@@ -1405,7 +1405,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
           <p>Az akkord felülről lefelé bomlik ki. Ideális, hogy az akkordszerkezetet a megszokott olvasásiránnyal szemben is biztosan felismerd – a megoldás után a teljes akkord egyszerre szól.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>Akkordok (egyszerre)</h5>
+          <h5>Akkordok (együtt)</h5>
           <p>Három–öt hang szól egyszerre. Az összhatásra figyelsz – helyes válasz után egy arpeggio tisztán szétteríti az összes hangot (pl. <code>C4 · E4 · G4 · H4</code>).</p>
         </div>
         <div class="k-compare-box is-sage">

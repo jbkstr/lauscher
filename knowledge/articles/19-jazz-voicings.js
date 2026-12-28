@@ -514,7 +514,7 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
           <p>Csak a szűkített kvint teszi hallhatóvá a félszűkített akkordot.</p>
         </div>
-        <p>A maj9, a 7♭9 és a 7♯9 akkordot az „Akkordok (egyszerre)” gyakorlat 4. szintjén is gyakorolhatod.</p>
+        <p>A maj9, a 7♭9 és a 7♯9 akkordot az „Akkordok (együtt)” gyakorlat 4. szintjén is gyakorolhatod.</p>
       </div>`
   }))
 });

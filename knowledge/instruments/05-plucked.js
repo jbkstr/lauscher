@@ -822,7 +822,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         pt: "Harpa de concerto (com pedais de ação dupla)",
         ja: "コンサートハープ（ダブルアクションのペダルハープ）",
         ko: "콘서트 하프 (더블 액션 페달 하프)",
-        hu: "Hangversenyhárfa (kettős pedálhárfa)"
+        hu: "Nagyhárfa (kettős pedálhárfa)"
       }),
       icon: variants({de: "inst-harp"}),
       tag: text({

@@ -1931,7 +1931,7 @@ registerColocatedPhrases({
     pt: "Arpejo do acorde (descendente)",
     ja: "コードのアルペジオ（下行）",
     ko: "코드 아르페지오 (하행)",
-    hu: "Akkord-arpeggio (lefelé)"
+    hu: "Akkordarpeggio (lefelé)"
   },
   "Akkord-Arpeggio (Aufwärts)": {
     fr: "Accords (Arpège ↗)",
@@ -1952,7 +1952,7 @@ registerColocatedPhrases({
     pt: "Arpejo do acorde (ascendente)",
     ja: "コードのアルペジオ（上行）",
     ko: "코드 아르페지오 (상행)",
-    hu: "Akkord-arpeggio (felfelé)"
+    hu: "Akkordarpeggio (felfelé)"
   },
   "Akkord-Umkehrungen": {
     fr: "Renversements d’accords",
@@ -2698,7 +2698,7 @@ registerColocatedPhrases({
     pt: "Nenhuma prova concluída ainda. Abra uma categoria no Início e toque em “Fazer a prova da categoria”.",
     ja: "まだテストを受けていません。ホームで分野を開き、「分野テストを受ける」をタップしてください。",
     ko: "아직 치른 테스트가 없어요. 홈에서 분야를 열고 ‘분야 테스트 보기’를 누르세요.",
-    hu: "Még nem tettél vizsgát. Nyiss meg egy kategóriát a kezdőlapon, és válaszd a „Kategóriavizsga indítása” lehetőséget."
+    hu: "Még nem tettél vizsgát. Nyiss meg egy kategóriát a kezdőlapon, és válaszd a „Kategóriavizsga letétele” lehetőséget."
   },
   "Noch {left}× anhören": {
     fr: "Encore {left}× d’écoute",
@@ -4293,7 +4293,7 @@ registerColocatedPhrases({
     pt: "Todos os 8 intervalos diatônicos do maior, misturados, em tonalidades fáceis (incl. sobre a tônica)",
     ja: "長音階に含まれる8つの音程すべてを、やさしい調で混ぜて（主音パッドを含む）",
     ko: "장음계의 음정 8개를 쉬운 조에서 섞어서 (으뜸음 지속음 포함)",
-    hu: "Mind a 8 diatonikus dúr hangköz vegyesen, könnyű hangnemekben (alaphangszőnyeggel is)"
+    hu: "Mind a 8 diatonikus dúr hangköz vegyesen, könnyű hangnemekben (kitartott alaphanggal is)"
   },
   "Moll • Stufe 1": {
     fr: "Mineur • Niveau 1",
@@ -4356,7 +4356,7 @@ registerColocatedPhrases({
     pt: "Uníssono, 3ª menor, quinta e oitava (ascendente, descendente, harmônico e sobre a tônica)",
     ja: "1度、短3度、5度、オクターブ（上行、下行、和声的、主音パッド）",
     ko: "완전1도, 단3도, 5도, 옥타브 (상행, 하행, 화성, 으뜸음 지속음)",
-    hu: "Prím, kis terc, kvint és oktáv (felfelé, lefelé, együtt és alaphangszőnyeggel)"
+    hu: "Prím, kis terc, kvint és oktáv (felfelé, lefelé, együtt és kitartott alaphanggal)"
   },
   "Moll • Stufe 2": {
     fr: "Mineur • Niveau 2",
@@ -5616,7 +5616,7 @@ registerColocatedPhrases({
     pt: "Mudo",
     ja: "消音",
     ko: "소리 끔",
-    hu: "Némítva"
+    hu: "Néma"
   },
   "Zählzeit {n}: {state}": {
     fr: "Temps {n} : {state}",
@@ -5637,7 +5637,7 @@ registerColocatedPhrases({
     pt: "Tempo {n}: {state}",
     ja: "{n}拍目：{state}",
     ko: "박 {n}: {state}",
-    hu: "{n}. ütés: {state}"
+    hu: "Ütés: {n}. {state}"
   },
   "Zählzeit {n}: {state} (tippen zum Ändern)": {
     fr: "Temps {n} : {state} (toucher pour changer)",
@@ -5658,7 +5658,7 @@ registerColocatedPhrases({
     pt: "Tempo {n}: {state} (toque para mudar)",
     ja: "{n}拍目：{state}（タップで切り替え）",
     ko: "박 {n}: {state} (눌러서 바꾸기)",
-    hu: "{n}. ütés: {state} (koppints a módosításhoz)"
+    hu: "Ütés: {n}. {state} (koppints a módosításhoz)"
   },
   "Noch keine Profile gespeichert. Lege oben ein eigenes Metronom-Preset ab!": {
     fr: "Aucun profil enregistré. Crée ton préréglage de métronome ci-dessus !",
@@ -11301,7 +11301,7 @@ registerColocatedPhrases({
     pt: "Iniciar a roda do ritmo",
     ja: "リズムの輪を開始",
     ko: "리듬 바퀴 시작",
-    hu: "Ritmuskerék indítása"
+    hu: "Start: ritmuskerék indítása"
   },
   "Rhythmus-Rad stoppen": {
     fr: "Arrêter la roue des rythmes",

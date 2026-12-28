@@ -762,8 +762,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Hallgasd a szólamokat:</strong> több szólam szól együtt. Válaszd ki a megnevezett szólam kottaképét.</li>
         <li><strong>Két hallgatási kérdés:</strong> hallgass meg egy frázist, és válaszolj mindkét kérdésre, mielőtt ellenőrzöd.</li>
         <li><strong>Jazzfrázisok:</strong> rövid jazzmotívumok, a felismeréstől a kiegészítésen át a swingdiktálásig.</li>
-        <li><strong>Egy szólam utánaéneklése:</strong> hallgass meg több szólamot, majd énekeld el egyedül a kérdezettet. Csak a hangok sorrendje számít.</li>
-        <li><strong>Dallamok eltalálása:</strong> a Lauscher eljátszik egy rövid dallamot, te pedig utánaénekled. A mikrofonon keresztül minden hanghoz visszajelzést kapsz.</li>
+        <li><strong>Egy szólam visszaéneklése:</strong> hallgass meg több szólamot, majd énekeld el egyedül a kérdezettet. Csak a hangok sorrendje számít.</li>
+        <li><strong>Dallamok eltalálása:</strong> a Lauscher eljátszik egy rövid dallamot, te pedig visszaénekled. A mikrofonon keresztül minden hanghoz visszajelzést kapsz.</li>
       </ul>
     `
   })

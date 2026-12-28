@@ -1197,7 +1197,7 @@ function renderFretboardStage() {
       typeBadge.className = "k-card-tag tag-sage";
     }
     modBadge?.classList.add("hidden");
-    if (titleEl) titleEl.textContent = `${rootName} ${scaleName}`;
+    if (titleEl) titleEl.textContent = formatScaleTitle(rootName, scaleName);
     if (subEl) subEl.textContent = `${scale.degrees.join(" – ")} • ${posTxt}`;
     altRow?.classList.add("hidden");
     inspectBtn?.classList.add("hidden");

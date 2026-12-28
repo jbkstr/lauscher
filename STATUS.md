@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 28.12.2026 | Claude 2 | Ungarisch für App, Wissen und Android-Widgets nach der Kodály-Didaktik: Silben mit lá als Moll-Grundton, Rhythmussilben tá und ti-ti, Tonnamen Cisz/Esz/H, Kürzel T5/N3/k3, eigene Merksprüche und Artikel a/az nach dem eingesetzten Wort. Keine Durchsicht durch Muttersprachler. | offen |
+| 28.12.2026 | Claude 2 | Ungarisch für App, Wissen und Android-Widgets nach der Kodály-Didaktik: Silben mit lá als Moll-Grundton, Rhythmussilben tá und ti-ti, Tonnamen Cisz/Esz/H, Kürzel T5/N3/k3, eigene Merksprüche und Artikel a/az nach dem eingesetzten Wort. Alle Ansichten und Übungen auf Ungarisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | offen |
 | 28.12.2026 | Claude 2 | Koreanisch für App, Wissen und Android-Widgets mit eigener Schrift (Lauscher Sans KR), Silben mit 라 als Moll-Grundton, 다장조 statt Buchstaben bei Tonarten und Partikeln (은/는, 이/가), die sich nach dem eingesetzten Wort richten. Alle Ansichten und Übungen auf Koreanisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [161](https://github.com/jbkstr/lauscher/pull/161) |
 | 28.12.2026 | Codex | Umbruch- und Tippflächenwarnungen aus PR 155 behoben, weitere Tippflächen beim Transponieren vergrößert. Kompakte Übungen und Texte mit 19 Sprachen geprüft, 980 Logiktests bestanden. | [160](https://github.com/jbkstr/lauscher/pull/160) |
 | 28.12.2026 | Claude 2 | Tschechisch für App, Wissen und Android-Widgets mit H/B, „C dur/a moll“, Kürzeln v3/m3/č5, tschechischen Liedbeispielen und eigenen Merksprüchen. Wissenstexte und längere App-Texte ein zweites Mal gelesen, alle Ansichten und Übungen auf Tschechisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [158](https://github.com/jbkstr/lauscher/pull/158) |
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Ungarisch (`hu`) auf Zweig `claude/project-thread-wbnjzw`. Fertig: Technik, alle Texte, Wissen, Widgets, Glossar, Regeln, Tests. Es fehlen: Browserprüfung mit Kürzungen, fachliche Zweitlesung, Pull Request nach Freigabe.
+Ungarisch (`hu`) auf Zweig `claude/project-thread-wbnjzw`. Fertig: Technik, alle Texte, Wissen, Widgets, Glossar, Regeln, Tests. Browserprüfung aller Ansichten und Übungen ohne Fehler, Anleitungen zweimal gelesen. Es fehlt nur der Pull Request nach Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

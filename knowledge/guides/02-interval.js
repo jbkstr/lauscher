@@ -70,7 +70,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     pt: "Treine a distância entre duas notas: melódica ascendente, melódica descendente, harmônica (juntas) e notas sobre uma base de cordas contínua. Nos exercícios melódicos e com base, a nota inicial muda a cada rodada, sempre na região média e clara do piano. (Procura acordes completos &amp; inversões? Eles têm uma área própria: <strong>Acordes</strong>!)",
     ja: "2つの音の幅だけに集中して耳を育てます。順番に上がる音、順番に下がる音、同時に鳴る2音、ストリングスのパッドの上の音があります。順番に鳴る練習とパッドの練習では、最初の音が毎回、ピアノの中音域の中で変わります。（和音や転回形の練習は、<strong>コード</strong>の分野にあります！）",
     ko: "두 음 사이의 거리를 듣는 귀를 길러요. 위로, 아래로, 동시에, 그리고 길게 울리는 현악기 지속음 위에서 들어요. 가락 음정과 지속음 연습에서는 문제마다 첫 음이 듣기 좋은 가운데 음역 안에서 바뀌어요. (코드와 자리바꿈은 따로 <strong>코드</strong>에 있어요!)",
-    hu: "Itt két hang egyes távolságaira élesíted a hallásodat – felfelé, lefelé, egyszerre és kitartott vonósszőnyeg fölött. A dallami hangközöknél és a hangszőnyegnél a kiindulóhang minden feladatban változik, jól hallható középfekvésben. (Az egész akkordoknak és a fordításoknak saját területük van: <strong>Akkordok</strong>!)"
+    hu: "Itt két hang egyes távolságaira élesíted a hallásodat – felfelé, lefelé, egyszerre és kitartott vonósszőnyeg fölött. A melodikus hangközöknél és a hangszőnyegnél a kiindulóhang minden feladatban változik, jól hallható középfekvésben. (Az egész akkordoknak és a fordításoknak saját területük van: <strong>Akkordok</strong>!)"
   }),
   sections: html({
     de: `
@@ -1183,11 +1183,11 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <h3>Hangközök hallás után</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-peach">
-          <h5>Dallami hangközök (felfelé)</h5>
+          <h5>Melodikus hangközök (felfelé)</h5>
           <p>Két hang szól egymás után felfelé: az 1. ütem a véletlenszerű kiindulóhangot mutatja (<code>F3–E4</code> fekvésben), a 2. ütem a magasabb célhangra vezető ugrást kérdezi.</p>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>Dallami hangközök (lefelé)</h5>
+          <h5>Melodikus hangközök (lefelé)</h5>
           <p>Két hang szól egymás után lefelé: az 1. ütem egy véletlenszerű magasabb kiindulóhangról indul (<code>Fisz4–F5</code> fekvésben), a 2. ütem a lefelé mért távolságot kérdezi – klasszikus hallási kihívás!</p>
         </div>
         <div class="k-compare-box is-sage">
@@ -1195,8 +1195,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
           <p>A két hang egyszerre, együtthangzásként szól. Az összeolvadásra vagy a súrlódásra figyelsz – helyes válasz után felül mindkét hang megjelenik (pl. <code>C4 + G4</code>).</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>Hangközök alaphangszőnyeg fölött (vonósok ➔ zongora)</h5>
-          <p>Egy meleg <strong>vonósszőnyeg</strong> teríti le az alaphangot. Rövid késéssel a <strong>zongora</strong> játssza fölötte a keresett hangot – az <strong>Alaphangszőnyeg</strong> (alapértéke 50%) és a <strong>Hangköz</strong> szabályzóval bármikor beállíthatod a hangerőarányt.</p>
+          <h5>Hangközök kitartott alaphang fölött (vonósok ➔ zongora)</h5>
+          <p>Egy meleg <strong>vonósszőnyeg</strong> teríti le az alaphangot. Rövid késéssel a <strong>zongora</strong> játssza fölötte a keresett hangot – a <strong>Kitartott alaphang</strong> (alapértéke 50%) és a <strong>Hangköz</strong> szabályzóval bármikor beállíthatod a hangerőarányt.</p>
         </div>
       </div>
 
@@ -1221,7 +1221,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Hogyan működnek a hangközök rövidítései</h3>
       <ul class="article-steps-list">
-        <li><strong>Betű = hangszín (minőség), szám = lépésszám (<code>1</code>–<code>9</code>):</strong> a szám a törzshangokat számolja a kezdőhangtól a célhangig (pl. <code>1</code> = prím, <code>2</code> = szekund, <code>3</code> = terc, … egészen a <code>9</code> = nónáig). A betű árulja el a pontos nagyságot félhangokban.</li>
+        <li><strong>Betű = hangszín (minőség), szám = lépésszám (<code>1</code>–<code>9</code>):</strong> a szám a törzshangokat számolja a kiindulóhangtól a célhangig (pl. <code>1</code> = prím, <code>2</code> = szekund, <code>3</code> = terc, … egészen a <code>9</code> = nónáig). A betű árulja el a pontos nagyságot félhangokban.</li>
         <li><strong><code>T</code> (nemzetközileg <code>P</code>) = tiszta (angolul <em>perfect</em>):</strong> a prímre (<code>T1</code>), a kvartra (<code>T4</code>), a kvintre (<code>T5</code>) és az oktávra (<code>T8</code>) érvényes. Ezeknek nincs „nagy” és „kis” változatuk – akusztikailag különösen stabilan és tisztán olvadnak össze.</li>
         <li><strong><code>N</code> és <code>k</code> (magyar) vagy <code>M</code> és <code>m</code> (nemzetközi):</strong> a szekundnál (<code>2</code>), a tercnél (<code>3</code>), a szextnél (<code>6</code>), a szeptimnél (<code>7</code>) és a nónánál (<code>9</code>) áll:<br>
           – A <strong>nagybetűs <code>N</code></strong> (<em>nagy</em>), nemzetközileg <strong><code>M</code></strong> (<em>major</em>), a nagyobb, világosabb változatot jelöli (pl. <code>N3</code> / <code>M3</code> = nagy terc, 4 félhang).<br>

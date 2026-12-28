@@ -70,7 +70,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     pt: "Nada de decorar digitações a seco: ouça cada modo grego com sua cor musical viva, sobre uma tônica fixa ou em tonalidades variadas, com uma base de cordas contínua opcional por baixo.",
     ja: "指板の形を丸暗記するのではなく、教会旋法の色合いを音で感じます。1つの主音の上でも、いろいろな調でも練習でき、必要ならストリングスの主音パッドを下に敷けます。",
     ko: "메마른 음정 표 대신 교회선법마다 진짜 색깔을 들어요. 같은 으뜸음 위에서 또는 으뜸음을 옮겨서 듣고, 원하면 으뜸음을 현악기 지속음으로 켤 수 있어요.",
-    hu: "Száraz hangköztáblázatok helyett minden modális hangsort a valódi színében hallasz – ugyanarról az alaphangról vagy transzponálva, kívánságra bekapcsolható vonós alaphangszőnyeggel."
+    hu: "Száraz hangköztáblázatok helyett minden modális hangsort a valódi színében hallasz – ugyanarról az alaphangról vagy transzponálva, kívánságra bekapcsolható, vonósokon kitartott alaphanggal."
   }),
   sections: html({
     de: `
@@ -358,13 +358,13 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <ul class="article-steps-list">
         <li><strong>Módusz / skála felismerése:</strong> a semleges <strong>támaszkvint</strong> (alaphang + kvint, terc nélkül) után megszólal a 8 hangos skála felfelé: az 1. szint a 4 alapmóduszt kérdezi (<code>ión, eol, dór, mixolíd</code>), a 2. szint mind a 7 modális hangsort <code>C</code>-ről, a 3. szint mind a 7-et változó alaphanggal.</li>
         <li><strong>Karakterhang és hangszín:</strong> a támaszkvint után egy rövid fordulat a karakterhangra irányítja a figyelmet (<code>♯4</code> líd, <code>♭7</code> mixolíd, <code>♮6</code> dór, <code>♭2</code> fríg, illetve a <code>♯7</code> vezetőhang az <strong>összhangzatos mollban</strong>) – külön az 1. szinten (dúr jellegű móduszok), a 2. szinten (moll jellegű móduszok) és a 3. szinten (mind a 7 + összhangzatos moll szabad alaphangokról).</li>
-        <li><strong>Modális kadenciák és akkordingák:</strong> kétütemes ingázó akkordok (pl. <code>i – IV</code> dór, <code>I – ♭VII</code> mixolíd, <code>I – II</code> líd, <code>i – ♭II</code> fríg), előbb 4 szokásos akkordinga <code>C</code>-ről (1. szint), aztán mind a 6 modális akkordinga transzponálva (2. szint). Az akkordinga két akkord, amely újra meg újra váltja egymást, így hallhatóvá válik a módusz színe.</li>
+        <li><strong>Modális kadenciák és akkordinga:</strong> kétütemes ingázó akkordok (pl. <code>i – IV</code> dór, <code>I – ♭VII</code> mixolíd, <code>I – II</code> líd, <code>i – ♭II</code> fríg), előbb 4 szokásos akkordinga <code>C</code>-ről (1. szint), aztán mind a 6 modális akkordinga transzponálva (2. szint). Az akkordinga két akkord, amely újra meg újra váltja egymást, így hallhatóvá válik a módusz színe.</li>
         <li><strong>Skálák és móduszok játszása:</strong> játszd el a jelzett skálát lépésről lépésre felfelé, a billentyűzeteden vagy a képernyő-billentyűzeten. A dúr és a moll után a modális hangsorok jönnek, majd az összhangzatos és a dallamos moll meg a pentatónia.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Alaphangszőnyeg, támaszkvint és összehasonlítás</h4>
-        <p>A móduszokat eleinte <strong>ugyanarról az alaphangról</strong> hasonlítsd össze (pl. <strong>C-ión</strong> és <strong>C-mixolíd</strong>). Az <strong>„Alaphangszőnyeg: be/ki”</strong> gombbal minden feladat alá folyamatos vonósszőnyeget teríthetsz; a <strong>„Támaszkvint”</strong> gomb (vagy a bal oldali kártya) előhívja a semleges kvintkeretet, tévedés után pedig <strong>A te választásod</strong> és a <strong>Keresett</strong> gombbal mindkét móduszt ugyanarról az alaphangról hallod. Az <strong>Ismétlés</strong>, a <strong>Csak hallgatás</strong> és a <strong>kategóriavizsga</strong> is rendelkezésre áll.</p>
+        <h4>Kitartott alaphang, támaszkvint és összehasonlítás</h4>
+        <p>A móduszokat eleinte <strong>ugyanarról az alaphangról</strong> hasonlítsd össze (pl. <strong>C-ión</strong> és <strong>C-mixolíd</strong>). A <strong>„Kitartott alaphang: be/ki”</strong> gombbal minden feladat alá folyamatos vonósszőnyeget teríthetsz; a <strong>„Támaszkvint”</strong> gomb (vagy a bal oldali kártya) előhívja a semleges kvintkeretet, tévedés után pedig <strong>A te választásod</strong> és a <strong>Keresett</strong> gombbal mindkét móduszt ugyanarról az alaphangról hallod. Az <strong>Ismétlés</strong>, a <strong>Csak hallgatás</strong> és a <strong>kategóriavizsga</strong> is rendelkezésre áll.</p>
       </div>
     `
   })

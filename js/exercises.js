@@ -987,7 +987,7 @@ function renderModesPadPopover() {
     ${padOn ? `
     <div class="modes-pad-vol-row">
       <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(volLabel))}</span>
-      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", nl: "Volume van de grondtoon-pad", da: "Bordunens lydstyrke", no: "Volum på grunntone-flaten", pl: "Głośność plamy dźwięku podstawowego", cs: "Hlasitost drženého základního tónu", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية", sv: "Volym för grundtonsmattan", el: "Ένταση για το χαλί θεμέλιου", fi: "Perussävelmaton voimakkuus", pt: "Volume da base da tônica", ja: "主音パッドの音量", ko: "으뜸음 지속음 음량", hu: "Az alaphangszőnyeg hangereje" }))}">
+      <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", nl: "Volume van de grondtoon-pad", da: "Bordunens lydstyrke", no: "Volum på grunntone-flaten", pl: "Głośność plamy dźwięku podstawowego", cs: "Hlasitost drženého základního tónu", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية", sv: "Volym för grundtonsmattan", el: "Ένταση για το χαλί θεμέλιου", fi: "Perussävelmaton voimakkuus", pt: "Volume da base da tônica", ja: "主音パッドの音量", ko: "으뜸음 지속음 음량", hu: "A kitartott alaphang hangereje" }))}">
       <span id="modesPadVolVal" class="popover-val">${padPct}%</span>
     </div>` : ""}`;
   pop.querySelectorAll("[data-modes-pad]").forEach(btn => {
@@ -1047,7 +1047,7 @@ function updateRhythmDictationPrompt(ex, complete = false) {
       pt: "Padrão para o tempo {step}/4:",
       ja: "{step}/4拍目のパターン：",
       ko: "{step}/4박의 패턴:",
-      hu: "Minta a(z) {step}/4. ütéshez:"
+      hu: "Minta a(z) {step}. ütéshez:"
     });
 }
 
@@ -2036,8 +2036,8 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
       targetBadgeEl.textContent = ex.type === "sing-degree"
         ? (ex.keyName || "")
         : (isSingSequenceTask(ex.singTask)
-            ? `${tr("Stufe", "Level")} ${ex.level || state.settings.singMelodyDifficulty || 1}`
-            : `${tr("Stufe", "Level")} ${state.settings.singIntervalDifficulty || 1}`);
+            ? formatLevelName(ex.level || state.settings.singMelodyDifficulty || 1)
+            : formatLevelName(state.settings.singIntervalDifficulty || 1));
     }
     document.getElementById("inputPromptText").textContent = ex.singTask.ensemble ? singVoiceLevelLabel(ex.level) : ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSingSeq
       ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
@@ -2048,7 +2048,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
     barsGrid.classList.add(ex.type === "midi-interval" ? "cols-2" : "cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = getMidiPlayModeTitle(ex.type);
     if (targetBadgeEl) {
-      targetBadgeEl.textContent = `${tr("Stufe", "Level")} ${ex.level || 1}`;
+      targetBadgeEl.textContent = formatLevelName(ex.level || 1);
     }
     document.getElementById("inputPromptText").textContent = getMidiPlayInputPrompt(ex.type);
   } else if (ex.type === "interval-melodic") {
@@ -2194,7 +2194,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
 
       const lbl = document.createElement("span");
       lbl.className = "bar-label";
-      lbl.textContent = slot.solved ? `✓ ${slot.cell.short}` : (isCurrentTarget ? tr("Gesucht", "Target", { ja: "今ここ", ko: "지금", hu: "Keresett" }) : tr("Offen", "Pending", { ja: "これから", ko: "아직", hu: "Még nincs meg" }));
+      lbl.textContent = slot.solved ? `✓ ${slot.cell.short}` : (isCurrentTarget ? tr("Gesucht", "Target", { ja: "今ここ", ko: "지금", hu: "Keresett" }) : tr("Offen", "Pending", { ja: "これから", ko: "아직", hu: "Még üres" }));
 
       card.appendChild(tag);
       card.appendChild(mainText);

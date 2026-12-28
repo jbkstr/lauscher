@@ -394,6 +394,18 @@ function applyFrenchTypography(text) {
   return text.split(/(<[^>]*>)/).map((part) => (part.charAt(0) === "<" ? part : fixPart(part))).join("");
 }
 
+/** „D Dorisch“. Ungarisch verbindet Tonnamen und Tongeschlecht mit Bindestrich („D-dór“, aber „D összhangzatos moll“). */
+function formatScaleTitle(root, scaleName) {
+  if (getAppLanguage() !== "hu") return `${root} ${scaleName}`;
+  const name = scaleName.charAt(0).toLowerCase() + scaleName.slice(1);
+  return /^(dúr|moll|ión|dór|fríg|líd|mixolíd|eol|lokriszi)(?![a-zà-ž])/.test(name) ? `${root}-${name}` : `${root} ${name}`;
+}
+
+/** „Stufe 4“ für zusammengesetzte Texte. Ungarisch stellt die Zahl voran („4. szint“). */
+function formatLevelName(level) {
+  return getAppLanguage() === "hu" ? tf("Stufe {n}", "Level {n}", { n: level }) : `${tr("Stufe", "Level")} ${level}`;
+}
+
 /**
  * Japanisch: zusammengesetzte Texte wie „レベル 1 (入門)“ ohne Wortabstände und mit breiten Klammern schreiben.
  * Lateinische Klammerinhalte wie „(C–E)“ bleiben, andere Sprachen kommen unverändert zurück.

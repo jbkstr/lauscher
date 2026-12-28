@@ -725,7 +725,7 @@ const ACHIEVEMENTS_I18N = {
       pt: "Você dominou um nível de intervalos em cada um dos 4 modos de escuta (ascendente, descendente, harmônico e sobre a tônica).",
       ja: "4つの聴き方（上行、下行、同時、主音パッド付き）それぞれで、音程のレベルを1つずつ習得しました。",
       ko: "네 가지 듣기 방식(상행, 하행, 동시에, 으뜸음 지속음) 모두에서 음정 레벨을 하나씩 확실히 익혔어요.",
-      hu: "Mind a 4 hallgatási módban egy-egy hangközszint biztosan megy (felfelé, lefelé, egyszerre és alaphangszőnyeggel)."
+      hu: "Mind a 4 hallgatási módban egy-egy hangközszint biztosan megy (felfelé, lefelé, egyszerre és kitartott alaphanggal)."
     }
   },
   "chord-inversions-pro": {
@@ -1153,7 +1153,7 @@ const ACHIEVEMENTS_I18N = {
       pt: "Você dominou um nível em “Ler acordes”.",
       ja: "「和音を読む」のレベルを習得しました。",
       ko: "‘코드 읽기’에서 레벨 하나를 확실히 익혔어요.",
-      hu: "Az „Akkordok olvasása” egyik szintje biztosan megy."
+      hu: "Az „Akkordolvasás” egyik szintje biztosan megy."
     }
   },
   "odd-meter-master": {
