@@ -5,7 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
-- Learning paths now recognize what you already know: once you’ve mastered a higher level that includes everything from a lower level of the same exercise, the lower step counts as done too. For example, mastering “Recognize modulation”, level 4, also completes levels 1 to 3.
+- Learning paths now recognize what you already know: once you’ve mastered a higher level that includes everything from a lower level of the same exercise, the lower step counts as done too. For example, mastering “Identify the modulation”, level 4, also completes levels 1 to 3.
 
 ## 0.66.0-beta (Build 85) – 2026-12-28
 
