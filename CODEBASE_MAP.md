@@ -95,7 +95,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (8229 Zeilen)
+## `css/exercise-fit-touch.css` (8294 Zeilen)
 
 - `L2–2365` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L2366–3337` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
@@ -108,7 +108,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L7883–7928` KOPFZEILE: INHALT LÄUFT WEICH AUS
 - `L7929–7987` UMSCHALTER: AUSWAHL ALS GLASPILLE
 - `L7988–8051` SUCHFELDER: GLASPILLE MIT LUPE
-- `L8052–8229` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L8052–8294` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (435 Zeilen)
 
@@ -159,7 +159,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/entry-editor.js`** (83 Z.): `stepEntrySelection` (L11), `createEntryKeyHandler` (L24), `isEntryUndoKey` (L48), `formatEntryStatusLabel` (L53), `getEntryStatusClass` (L60), `formatEntrySelectionLabel` (L65), `buildEntryStatusMarkSVG` (L76)
 - **`js/notation-entry.js`** (432 Z.): `notationBuildTitle` (L4), `evaluateNotationEntry` (L61), `renderNotationBuildStage` (L148), `syncNotationEntryControls` (L207), `syncNotationEntrySlots` (L253), `renderNotationEntryControls` (L268), `playNotationEntrySolution` (L412)
 - **`js/notation-chord-entry.js`** (106 Z.): `chordEntryTitle` (L4), `chordEntryHint` (L8), `chordEntryLevelLabel` (L13), `chordEntryPool` (L23), `chordEntryTones` (L32), `populateChordEntry` (L40), `evaluateChordEntry` (L85)
-- **`js/exercises.js`** (3411 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L393), `buildMelodyRestGlyphSVG` (L451)
+- **`js/exercises.js`** (3420 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L393), `buildMelodyRestGlyphSVG` (L451)
 - **`js/glass-controls.js`** (203 Z.): `makeCapsuleLensMap` (L11), `initCapsuleLens` (L40), `initGlassRanges` (L78), `initGlassRangeDragging` (L98), `syncHeadFade` (L124), `initHeadFade` (L129), `initGlassSegments` (L190)
 - **`js/exercise-stage.js`** (1337 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L349), `announceForScreenReader` (L414), `announceFeedbackLines` (L491), `announceStageFeedback` (L506), `initAnswerFeedbackAnnouncer` (L526)
 - **`js/exercise-notation.js`** (1334 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `renderNotationStaffPanel` (L363), `handleNotationTileChoice` (L517)
@@ -192,7 +192,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tab-dictation.js`** (696 Z.): `buildTabDictationExercise` (L58), `generateTabDictationExercise` (L80), `buildTabDictationSheet` (L227), `syncTabDictationSheet` (L274), `renderTabDictationAnswer` (L306), `syncTabDictationFoot` (L331), `renderTabDictationStage` (L368)
 - **`js/tutorial.js`** (3310 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L671), `renderTutorialCardActions` (L717), `syncExerciseDemoButtonUI` (L807), `stopExerciseTutorial` (L815), `openExerciseTutorialIntro` (L918)
 - **`js/profile.js`** (4255 Z.): `renderVolumePercent` (L8), `syncMixerSliders` (L16), `applyModeAndLevelFromConfig` (L178), `openQuickMixSettingsFromHome` (L292), `renderHomeQuickMixBar` (L299), `syncHomeQuickMixToggle` (L421), `syncHomeFocusHighlights` (L448)
-- **`app.js`** (2066 Z.): `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L74), `showPendingPwaUpdatedNotice` (L96), `initPwaServiceWorker` (L155), `initKeyboardFocusVisibility` (L251), `disarmAudioUnlockListeners` (L287), `handleAudioSessionInterrupted` (L319)
+- **`app.js`** (2070 Z.): `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L74), `showPendingPwaUpdatedNotice` (L96), `initPwaServiceWorker` (L155), `initKeyboardFocusVisibility` (L251), `disarmAudioUnlockListeners` (L287), `handleAudioSessionInterrupted` (L319)
 - **`js/warmup.js`** (2014 Z.): `syncWarmupBreathLegendActive` (L784), `renderWarmupBreathLegend` (L792), `stopWarmupBreathPhaseTimer` (L872), `startWarmupBreathPhaseTimer` (L879), `stopWarmupSirenAnimation` (L899), `renderWarmupSirenStage` (L922), `startWarmupSirenAnimation` (L979)
 - **`js/metronome.js`** (1061 Z.): `syncMetronomeTransportUI` (L103), `startMetronome` (L312), `stopMetronome` (L343), `openMetronomeBpmEditor` (L368), `closeMetronomeBpmEditor` (L379), `renderMetronomeBpmUI` (L450), `handleMetronomeTap` (L508)
 - **`js/tuner.js`** (2569 Z.): `applyTunerBandpass` (L162), `buildTunerGauge` (L775), `renderTunerBadges` (L1107), `renderTunerReadout` (L1142), `renderTunerStrings` (L1203), `renderTunerContextRow` (L1233), `syncTunerDisplayModeUI` (L1274)
@@ -203,7 +203,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/sing-voice.js`** (110 Z.): `singVoiceHint` (L4), `singVoiceLevelLabel` (L9), `singVoiceTemplates` (L17), `buildSingVoice` (L26), `generateSingVoice` (L52), `singVoiceDemo` (L61), `previewSingVoice` (L65)
 - **`js/sing-sight.js`** (155 Z.): `getSingSightLevelLabel` (L13), `singSightHint` (L23), `singSightInstruction` (L27), `buildSingSightPhrase` (L31), `generateSingSightExercise` (L61), `renderSingSight` (L87), `playSingSightExample` (L111)
 - **`js/soundstage.js`** (1490 Z.): `buildSoundstageInstrumentIconSVG` (L85), `applyStudioDynamicAccents` (L114), `buildSoundstageArrangement` (L127), `pickDistinctPanValues` (L476), `generateProdSoundstageExercise` (L492), `buildSoundstageVisualSVG` (L666), `renderSoundstageVisual` (L774)
-- **`js/studio-shared.js`** (372 Z.): `isStudioBandMode` (L17), `isBandProductionMode` (L21), `buildStudioCastRowHtml` (L112), `buildStudioCompareBarHtml` (L131), `syncStudioRefButtonUI` (L150), `playStudioBandExercise` (L165), `handleStudioBandWrong` (L343)
+- **`js/studio-shared.js`** (396 Z.): `isStudioBandMode` (L17), `isBandProductionMode` (L21), `buildStudioCastRowHtml` (L135), `buildStudioCompareBarHtml` (L154), `syncStudioRefButtonUI` (L173), `playStudioBandExercise` (L188), `handleStudioBandWrong` (L367)
 - **`js/studio-eq.js`** (876 Z.): `generateProdEqMixExercise` (L99), `buildProdEqMixOptions` (L194), `playProdEqMixExercise` (L224), `syncProdEqMixRefBtn` (L241), `buildStudioEqCurvePath` (L279), `buildProdEqMixVisualSVG` (L297), `renderProdEqMixVisual` (L362)
 - **`js/studio-balance.js`** (958 Z.): `generateProdBalanceExercise` (L86), `buildProdBalanceMixOptions` (L210), `playProdBalanceExercise` (L235), `syncProdBalanceRefBtn` (L252), `buildProdBalanceVisualSVG` (L282), `renderProdBalanceVisual` (L373), `renderProdBalanceAnswerUI` (L484)
 - **`js/studio-reverb.js`** (1012 Z.): `generateProdReverbExercise` (L109), `buildProdReverbTrackConfig` (L225), `buildProdReverbMixOptions` (L237), `playProdReverbExercise` (L265), `syncProdReverbRefBtn` (L282), `buildProdReverbDecaySVG` (L313), `buildProdReverbVisualSVG` (L384)

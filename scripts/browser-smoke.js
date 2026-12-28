@@ -252,9 +252,42 @@
     return answer(w);
   };
 
+  // Die Studioübungen haben eigene Regler und Knöpfe außerhalb des normalen Antwortgitters.
+  function answerStudio(w, ex, correct) {
+    const root = w.document.getElementById("soundstageControlWrap");
+    const choose = (attr, key, match = true) => {
+      const btn = [...root.querySelectorAll(`[${attr}]`)].find(b => (b.getAttribute(attr) === key) === match);
+      if (!btn) throw new Error(`Studio-Antwort fehlt: ${attr} (${key})`);
+      btn.click();
+    };
+    if (ex.type === "prod-eq-mix") {
+      if (ex.allowCut) choose("data-eq-dir", ex.direction);
+      choose("data-eq-band", ex.bandKey, correct);
+    } else if (ex.type === "prod-balance" && ex.level >= 3) {
+      for (const track of ex.targetTracks) {
+        const slider = w.document.getElementById("studioBalSlider_" + track.id);
+        slider.value = correct ? track.targetFaderDb : (track.targetFaderDb > 0 ? slider.min : slider.max);
+        slider.dispatchEvent(new w.Event("input", { bubbles: true }));
+      }
+      root.querySelector("#studioBalSubmitBtn").click();
+    } else if (ex.type === "prod-reverb" && ex.level === 4) {
+      for (const track of ex.targetTracks) {
+        choose("data-rev-inst", track.id);
+        choose("data-rev-multi-depth", track.reverbKey, correct);
+      }
+      root.querySelector("#studioRevMultiSubmitBtn").click();
+    } else {
+      const attr = { "prod-balance": "data-bal-zone", "prod-reverb": "data-rev-choice", "prod-comp": "data-comp-choice" };
+      choose(attr[ex.type], ex.targetItem.key, correct);
+    }
+    if (Boolean(ex.solved) !== correct) throw new Error("Unerwartete Studio-Auswertung");
+    return true;
+  }
+
   function answerWrong(w) {
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
     if (!ex || !ex.targetItem) return false;
+    if (w.isStudioBandMode(ex.type)) return answerStudio(w, ex, false);
     if (ex.isRhythmEntry) {
       // Alle Takte vollständig mit einem falschen Muster (nur Pausen) füllen und prüfen
       ex.draftBars = ex.targetBars.map(() => {
@@ -426,6 +459,7 @@
   function answerRight(w) {
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
     if (!ex) return false;
+    if (w.isStudioBandMode(ex.type)) return answerStudio(w, ex, true);
     if (w.isAuralMode(ex.type)) {
       if (ex.expected) return false;
       ex.draft = ex.answer.slice();
