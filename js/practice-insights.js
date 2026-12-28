@@ -588,19 +588,6 @@ function getPracticeDayRangeBounds(nowDate = new Date()) {
 // Bis 0.66 landeten Schlussarten unter ihrem Aufgabentyp im Tages-Protokoll
 const PRACTICE_DAY_MODE_ALIASES = Object.freeze({ "cadence-ending": "cadence-endings" });
 
-/** Name einer Übung in der Zeile ihres Bereichs, also ohne den Bereich zu wiederholen */
-function getPracticeDayModeLabel(mode) {
-  if (mode === "intonation") return tr("Intonation", "Intonation");
-  if (mode === "melody") return getLocalizedMixModeLabel(mode);
-  if (mode === "solfege") return tr("Tonstufen hören", "Hear Scale Degrees");
-  if ((typeof isSingMatchMode === "function" ? isSingMatchMode(mode) : (mode === "sing-interval" || mode === "sing-degree" || mode === "sing-melody")) && typeof getSingMatchModeTitle === "function") {
-    return getSingMatchModeTitle(mode);
-  }
-  const label = getLocalizedExamModeName(mode);
-  const categoryPrefix = `${getCategoryTitle(getCategoryForMode(mode))} • `;
-  return label.startsWith(categoryPrefix) ? label.slice(categoryPrefix.length) : label;
-}
-
 /** Ausgeblendete Bereiche (Entdecker-Modus) bleiben im Tages-Überblick sichtbar, führen aber nirgends hin */
 function canOpenPracticeDayCategory(categoryKey) {
   return !isExplorerModeEnabled() || !EXPLORER_MODE_POLICY.hiddenCategories.includes(categoryKey);
@@ -1098,7 +1085,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
               const pct = Math.round((group.firstTry / Math.max(1, group.solved)) * 100);
               const modeNames = group.modes
                 .sort((a, b) => b.solved - a.solved)
-                .map(m => getPracticeDayModeLabel(m.modeKey))
+                .map(m => getLocalizedExamModeName(m.modeKey))
                 .join(" · ");
               const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(group.catKey) : "";
               const canOpen = canOpenPracticeDayCategory(group.catKey);

@@ -284,8 +284,7 @@ module.exports = (t) => {
     for (const language of ["de", "en"]) {
       state.settings.language = language;
       for (const [mode, spec] of Object.entries(registry)) {
-        assert.notEqual(sb.getLocalizedExamModeName(mode), mode, `${language}: ${mode}`);
-        const label = sb.getPracticeDayModeLabel(mode);
+        const label = sb.getLocalizedExamModeName(mode);
         assert.ok(label && label !== mode, `${language}: ${mode}`);
         assert.ok(!label.startsWith(`${sb.getCategoryTitle(spec.category)} • `), `${language}: ${label} wiederholt den Bereich`);
         stats().practiceDayLog = { [today]: { modes: { [mode]: [2, 1] } } };
@@ -295,8 +294,8 @@ module.exports = (t) => {
       }
     }
     state.settings.language = "de";
-    assert.equal(sb.getPracticeDayModeLabel("aural-features"), "Zwei Hörfragen");
-    assert.equal(sb.getPracticeDayModeLabel("notation-two-voice"), "Zweistimmiges Diktat");
+    assert.equal(sb.getLocalizedExamModeName("aural-features"), "Zwei Hörfragen");
+    assert.equal(sb.getLocalizedExamModeName("notation-two-voice"), "Zweistimmiges Diktat");
 
     // Früher als Aufgabentyp gespeichert: zählt mit den heutigen Schlussarten zusammen zu den Kadenzen
     stats().practiceDayLog = { [today]: { modes: { "cadence-ending": [3, 3], "cadence-endings": [1, 1], "kuenftige-uebung": [1, 1] } } };
@@ -316,7 +315,7 @@ module.exports = (t) => {
     state.settings.explorerMode = true;
     assert.equal(sb.isExplorerModeEnabled(), true);
     const explorer = sheet();
-    assert.match(explorer, /Isolierte Frequenzen/);
+    assert.match(explorer, /Frequenzen erkennen/);
     assert.doesNotMatch(explorer, /data-day-open-cat="production"/);
     assert.match(explorer, /data-day-open-cat="interval"/);
   });

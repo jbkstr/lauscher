@@ -977,7 +977,7 @@ function resetCentralStage() {
       ? getNotationSymbolsLevelLabel(ex?.level || 1)
       : "";
     document.getElementById("stageSubtext").textContent = tr("NOTATIONS-WISSEN", "NOTATION KNOWLEDGE");
-    document.getElementById("stageMainText").textContent = lvlLabel || tr("Symbole & Begriffe", "Symbols & Markings");
+    document.getElementById("stageMainText").textContent = lvlLabel || getExerciseModeLocalizedName(mode);
     document.getElementById("stageFunctionText").textContent = ex?.promptKind === "flow-order"
       ? tr("Folge den Sprung- & Wiederholungszeichen und wähle die Spielreihenfolge.", "Follow the repeats & jump signs and pick the play order.")
       : (ex?.promptKind === "meaning-to-symbol"

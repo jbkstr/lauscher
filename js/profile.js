@@ -1068,6 +1068,12 @@ function renderProfileMixes() {
   renderHomeQuickMixBar();
 }
 
+// In der gemischten Auswahlliste fehlt der Bereich, „Tonleiter erkennen“ könnte dort auch eine Hörübung sein
+function getMixModeOptionLabel(mode) {
+  const label = getLocalizedMixModeLabel(mode);
+  return getCategoryForMode(mode) === "notation" && !isTabMode(mode) ? `${getCategoryTitle("notation")} • ${label}` : label;
+}
+
 function populateMixCreatorControls(options = {}) {
   const modeSel = document.getElementById("mixModeSelect");
   const lvlSel = document.getElementById("mixLevelSelect");
@@ -1079,7 +1085,7 @@ function populateMixCreatorControls(options = {}) {
   );
   if (options.forceRepopulate || !modeSel.dataset.populated) {
     modeSel.innerHTML = allowedModeKeys
-      .map(k => `<option value="${k}">${escapeHtml(getLocalizedMixModeLabel(k))}</option>`)
+      .map(k => `<option value="${k}">${escapeHtml(getMixModeOptionLabel(k))}</option>`)
       .join("");
     if (prevMode && allowedModeKeys.includes(prevMode)) {
       modeSel.value = prevMode;
@@ -1328,7 +1334,7 @@ function renderMixCreatorDropdowns() {
   if (modeHost) {
     const modeOptions = allowedModeKeys.map(k => ({
       key: k,
-      label: getLocalizedMixModeLabel(k)
+      label: getMixModeOptionLabel(k)
     }));
     renderProfileSingleDropdown({
       containerEl: modeHost,

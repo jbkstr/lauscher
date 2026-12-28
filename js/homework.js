@@ -683,26 +683,10 @@ function buildHomeworkShareUrl(payload) {
 }
 
 function getHomeworkModeDisplayName(mode) {
-  if (mode === "interval-custom") {
-    return tr("Intervalle • Eigene Auswahl", "Intervals • Custom selection");
-  }
-  if (MIX_MODE_CATALOG[mode] && typeof getLocalizedMixModeLabel === "function") {
-    return getLocalizedMixModeLabel(mode);
-  }
-  if (SING_MATCH_MODE_CATALOG[mode]) {
-    if (mode === "sing-interval") return tr("Intervalle treffen", "Match intervals");
-    if (mode === "sing-degree") return tr("Stufen treffen", "Match scale degrees");
-    if (mode === "sing-voice") return getSingMatchModeTitle(mode);
-    if (mode === "sing-sight") return tr("Vom Blatt singen", "Sight-Singing");
-    if (mode === "sing-melody") return tr("Melodien treffen", "Sing Melodies");
-    return SING_MATCH_MODE_CATALOG[mode].label;
-  }
-  if (MIDI_PLAY_MODE_CATALOG[mode]) {
-    if (mode === "midi-interval") return tr("Intervalle spielen", "Play intervals");
-    if (mode === "midi-chord") return tr("Akkorde greifen", "Play chords");
-    if (mode === "midi-scale") return tr("Tonleitern & Modi spielen", "Play scales & modes");
-    return MIDI_PLAY_MODE_CATALOG[mode].label;
-  }
+  if (mode === "interval-custom") return tr("Freie Tonart & Modi", "Custom Key & Modes");
+  if (MIX_MODE_CATALOG[mode] && typeof getLocalizedMixModeLabel === "function") return getLocalizedMixModeLabel(mode);
+  if (SING_MATCH_MODE_CATALOG[mode]) return getSingMatchModeTitle(mode);
+  if (MIDI_PLAY_MODE_CATALOG[mode]) return getMidiPlayModeTitle(mode);
   return mode;
 }
 

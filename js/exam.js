@@ -31,55 +31,9 @@ function getExamPresetDesc(preset) {
   return typeof preset.desc === "function" ? preset.desc() : tr(preset.desc.de, preset.desc.en);
 }
 
+// Eine Übung heißt überall gleich. Nur der alte Protokoll-Schlüssel „cadence-ending“ braucht eine Übersetzung.
 function getLocalizedExamModeName(mode) {
-  if (isPhraseListeningMode(mode)) return getLocalizedMixModeLabel(mode);
-  if (isNotationTheoryMode(mode)) return notationTheoryTitle(mode);
-  if (isNotationIntervalMode(mode)) return getLocalizedMixModeLabel(mode);
-  const names = {
-    cadence: tr("Kadenzen", "Cadences"),
-    "cadence-minor": tr("Kadenzen (Moll)", "Cadences (Minor)"),
-    "cadence-endings": tr("Schlussarten", "Cadence Endings"),
-    "cadence-endings-minor": tr("Schlussarten (Moll)", "Cadence Endings (Minor)"),
-    "cadence-ending": tr("Schlussarten", "Cadence Endings"),
-    "interval-melodic": tr("Intervalle (Aufwärts)", "Intervals (Ascending)"),
-    "interval-melodic-down": tr("Intervalle (Abwärts)", "Intervals (Descending)"),
-    "interval-harmonic": tr("Intervalle (Harmonisch)", "Intervals (Harmonic)"),
-    "interval-drone": tr("Intervalle (Grundton-Fläche)", "Intervals (Root Pad)"),
-    "chord-arp-up": tr("Akkord-Arpeggio (Aufwärts)", "Chord Arpeggio (Up)"),
-    "chord-arp-down": tr("Akkord-Arpeggio (Abwärts)", "Chord Arpeggio (Down)"),
-    "interval-chords": tr("Akkordtypen (Gleichzeitig)", "Chord Qualities (Block)"),
-    "chord-inversions": tr("Akkord-Umkehrungen", "Chord Inversions"),
-    "chord-type-inversion": tr("Akkordtyp + Stellung", "Chord quality + inversion"),
-    solfege: tr("Solfège", "Solfège"),
-    melody: getCategoryTitle("melody"),
-    "modes-scale": tr("Kirchentonarten (Tonleiter)", "Modes (Scale)"),
-    "modes-char": tr("Charakterton (Modi)", "Modal Color Tone"),
-    "modes-cadence": tr("Modales Akkordpendel", "Modal Chord Loop"),
-    "rhythm-meter": tr("Taktarten & Metrum", "Meters & Time Sigs"),
-    "rhythm-dictation": tr("Rhythmus-Diktat", "Rhythm Dictation"),
-    "rhythm-tap": tr("Rhythmus nachklopfen", "Rhythm Tap-Back"),
-    "rhythm-groove": tr("Grooves & Mikro-Timing", "Grooves & Micro-Timing"),
-    "prod-tone": tr("Isolierte Frequenzen", "Isolated Frequencies"),
-    "prod-eq-noise": tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
-    "prod-soundstage": tr("Stereobild & Panorama", "Soundstage & Panorama"),
-    "prod-eq-mix": tr("EQ im Band-Mix", "EQ in Band Mix"),
-    "prod-balance": tr("Lautstärke-Balance", "Volume Balance"),
-    "prod-reverb": tr("Halltiefe & Raum", "Reverb Depth & Space"),
-    "prod-comp": tr("Kompression & Dynamik", "Compression & Dynamics"),
-    "notation-treble": tr("Violinschlüssel", "Treble Clef"),
-    "notation-bass": tr("Bassschlüssel", "Bass Clef"),
-    "notation-tenor": getLocalizedNotationClefName("tenor"),
-    "notation-alto": tr("Altschlüssel", "Alto Clef"),
-    "notation-mixed": tr("Schlüssel-Mix", "Clef Mix"),
-    "notation-grand": tr("Doppelsystem", "Grand Staff"),
-    "notation-chords": tr("Akkorde lesen", "Chord Reading"),
-    "notation-symbols": tr("Symbole & Begriffe", "Symbols & Markings"),
-    "midi-interval": tr("Intervalle spielen", "Play Intervals"),
-    "midi-chord": tr("Akkorde greifen", "Play Chords"),
-    "midi-scale": tr("Tonleitern & Modi spielen", "Play Scales & Modes")
-  };
-  // Nicht jede Übung hat eine Prüfung: sonst gilt der Name aus dem Übungsregister, nie der interne Schlüssel
-  return names[mode] || getExerciseModeLocalizedName(mode);
+  return getExerciseModeLocalizedName(mode === "cadence-ending" ? "cadence-endings" : mode);
 }
 
 function getCategoryBestExamPercent(categoryKey, levelId = null) {

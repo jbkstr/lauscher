@@ -1681,27 +1681,6 @@ registerColocatedPhrases({
     ko: "레벨 4: 7화음",
     hu: "4. szint: szeptimakkordok"
   },
-  "4. Tonleitern &amp; Modi spielen": {
-    fr: "4. Jouer gammes &amp; modes",
-    es: "4. Tocar escalas y modos",
-    it: "4. Suonare scale e modi",
-    pl: "4. Graj gamy i skale",
-    cs: "4. Hraní stupnic a modů",
-    uk: "4. Грай гами та лади",
-    ur: "4. اسکیلز اور موڈز بجائیں",
-    tr: "4. Gam ve modları çal",
-    ar: "4. عزف السلالم والمقامات",
-    nl: "4. Toonladders &amp; modi spelen",
-    sv: "4. Spela skalor &amp; modus",
-    da: "4. Spil skalaer &amp; kirketonearter",
-    no: "4. Spille skalaer &amp; modi",
-    el: "4. Παίξε κλίμακες και τρόπους",
-    fi: "4. Soita asteikkoja ja moodeja",
-    pt: "4. Tocar escalas &amp; modos",
-    ja: "4. 音階とモードを弾く",
-    ko: "4. 음계 &amp; 선법 연주하기",
-    hu: "4. Skálák &amp; móduszok játszása"
-  },
   "Ionisch &amp; Äolisch über leichte Grundtöne": {
     fr: "Ionien et éolien sur des toniques simples",
     es: "Jónico y eólico sobre tónicas sencillas",

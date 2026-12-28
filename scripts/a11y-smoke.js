@@ -365,6 +365,8 @@
         if (el === item.el && isSvgText) continue;
         const isShape = el instanceof w.SVGGeometryElement && el.tagName !== "line"; // Linien haben keine Fläche
         if (el instanceof w.SVGElement && !isShape && el.tagName !== "svg") continue;
+        // Ein Verlauf in der Schrift färbt nur die Buchstaben, dahinter liegt keine Fläche
+        if ((style(el).webkitBackgroundClip || style(el).backgroundClip) === "text") continue;
         const color = layerColor(style(el), isShape, rect, point);
         if (!color || /^(IMG|CANVAS|VIDEO)$/.test(el.tagName)) return null;
         layers.push({ color, groups: groupsOf(el) });
@@ -575,6 +577,7 @@
     ["ok-tap-before", '<button type="button" class="fx fx-grow" style="min-width:0;min-height:0;width:20px;height:20px;padding:0">A</button>'],
     ["ok-gradient", '<p style="color:#fff;height:60px;background:linear-gradient(#222 60%,#ccc)">Verlauf</p>'],
     ["ok-text-gradient", '<h3 style="background:linear-gradient(90deg,#114,#411);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Verlauf in der <span>Schrift</span></h3>'],
+    ["ok-over-text-gradient", '<div style="position:relative"><h3 style="background:#222;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Darunter</h3><p style="position:absolute;left:0;top:0;margin:0;color:#222">Darüber</p></div>'],
     ["ok-large", '<p style="color:#888;background:#fff;font-size:26px">Große Schrift</p>'],
     ["ok-disabled", '<button type="button" class="fx" disabled style="color:#bbb">Gesperrt</button>'],
     ["ok-svg", '<svg width="120" height="40"><rect width="120" height="40" fill="#224"/><text x="10" y="25" fill="#fff">Ton</text></svg>'],

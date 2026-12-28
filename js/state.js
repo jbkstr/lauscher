@@ -589,7 +589,7 @@ class AppState {
         "notation-bass":    tr("Bassschlüssel", "Bass Clef"),
         "notation-tenor":   getLocalizedNotationClefName("tenor"),
         "notation-alto":    tr("Altschlüssel", "Alto Clef"),
-        "notation-mixed":   tr("Schlüssel-Mix", "Mixed Clefs"),
+        "notation-mixed":   tr("Alle Schlüssel gemischt", "Mixed Clefs"),
         "notation-grand":   tr("Doppelsystem", "Grand Staff"),
         "notation-chord-build": chordEntryTitle(),
         "notation-melody-entry": melodyEntryTitle(),
@@ -623,32 +623,26 @@ class AppState {
     }
     if (isChordQualityMode(this.settings.mode)) {
       const chordDiffNames = getChordQualityLevelShortLabels();
-      const chordTypeLabels = includeCategory
-        ? {
-            "chord-arp-up":   tr("Akkord-Arpeggio (Aufwärts ↗)", "Chords (Arpeggio ↗)"),
-            "chord-arp-down": tr("Akkord-Arpeggio (Abwärts ↘)", "Chords (Arpeggio ↘)"),
-            "interval-chords": tr("Akkorde (Gleichzeitig)", "Chords (Simultaneous)")
-          }
-        : {
-            "chord-arp-up":   tr("Arpeggio (Aufwärts ↗)", "Arpeggio (Ascending ↗)"),
-            "chord-arp-down": tr("Arpeggio (Abwärts ↘)", "Arpeggio (Descending ↘)"),
-            "interval-chords": tr("Gleichzeitiger Klang", "Simultaneous")
-          };
+      const chordTypeLabels = {
+        "chord-arp-up":   tr("Arpeggio (Aufwärts ↗)", "Arpeggio (Ascending ↗)"),
+        "chord-arp-down": tr("Arpeggio (Abwärts ↘)", "Arpeggio (Descending ↘)"),
+        "interval-chords": tr("Gleichzeitiger Klang", "Simultaneous")
+      };
       const lvl = this.settings.chordDifficulty || 1;
-      const chordTypeLabel = chordTypeLabels[this.settings.mode] || tr("Akkorde", "Chords");
+      const chordTypeLabel = includeCategory ? getLocalizedMixModeLabel(this.settings.mode) : chordTypeLabels[this.settings.mode];
       if (isExerciseEntryLevel(this.settings.mode, lvl)) return `${chordTypeLabel} • ${getLevelDisplayForMix(this.settings.mode, lvl)}`;
       return `${chordTypeLabel} • ${formatLevelName(lvl)} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
     }
     if (this.settings.mode === "chord-inversions") {
       const invDiffNames = getChordInversionLevelShortLabels();
       const lvl = this.settings.chordInversionDifficulty || 1;
-      const prefix = includeCategory ? tr("Akkordumkehrungen", "Chord Inversions") : tr("Umkehrungen", "Inversions");
+      const prefix = includeCategory ? getLocalizedMixModeLabel("chord-inversions") : tr("Umkehrungen", "Inversions");
       return `${prefix} • ${formatLevelName(lvl)} (${invDiffNames[lvl] || tr("Dur-Dreiklang", "Major Triad")})`;
     }
     if (this.settings.mode === "chord-type-inversion") {
       const names = getChordTypeInversionLevelShortLabels();
       const lvl = getExerciseModeCurrentLevel("chord-type-inversion", this.settings);
-      const prefix = includeCategory ? tr("Akkordtyp + Stellung", "Chord quality + inversion") : tr("Typ + Stellung", "Quality + inversion");
+      const prefix = includeCategory ? getLocalizedMixModeLabel("chord-type-inversion") : tr("Typ + Stellung", "Quality + inversion");
       return `${prefix} • ${formatLevelName(lvl)} (${names[lvl] || names[1]})`;
     }
     const intLvl = parseInt(this.settings.intervalDifficulty, 10) || 1;
@@ -673,20 +667,15 @@ class AppState {
     const isComboActive = isMelodicMode
       && Boolean(this.settings.intervalMelodicThenHarmonic)
       && !(typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled());
-    const typeLabels = includeCategory
-      ? {
-          "interval-melodic": tr("Intervalle Melodisch (Aufwärts)", "Melodic Intervals (Ascending)"),
-          "interval-melodic-down": tr("Intervalle Melodisch (Abwärts)", "Melodic Intervals (Descending)"),
-          "interval-harmonic": tr("Intervalle Harmonisch", "Harmonic Intervals"),
-          "interval-drone": tr("Intervalle über Grundton-Fläche", "Intervals Over Root Pad")
-        }
-      : {
-          "interval-melodic": tr("Melodisch (Aufwärts)", "Melodic (Ascending)"),
-          "interval-melodic-down": tr("Melodisch (Abwärts)", "Melodic (Descending)"),
-          "interval-harmonic": tr("Harmonisch", "Harmonic"),
-          "interval-drone": tr("Grundton-Fläche", "Root Pad")
-        };
-    const baseTypeLabel = typeLabels[this.settings.mode] || tr("Intervalle", "Intervals");
+    const typeLabels = {
+      "interval-melodic": tr("Melodisch (Aufwärts)", "Melodic (Ascending)"),
+      "interval-melodic-down": tr("Melodisch (Abwärts)", "Melodic (Descending)"),
+      "interval-harmonic": tr("Harmonisch", "Harmonic"),
+      "interval-drone": tr("Grundton-Fläche", "Root Pad")
+    };
+    const baseTypeLabel = includeCategory && MIX_MODE_CATALOG[this.settings.mode]
+      ? getLocalizedMixModeLabel(this.settings.mode)
+      : typeLabels[this.settings.mode] || tr("Intervalle", "Intervals");
     const typeLabel = isComboActive ? `${baseTypeLabel} + ${tr("zusammen", "together")}` : baseTypeLabel;
     return `${typeLabel} • ${intDiffNames[intLvl] || intDiffNames[1]}`;
   }

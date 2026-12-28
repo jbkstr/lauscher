@@ -3963,7 +3963,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
     {
       id: "modes-scale",
       title: tr("1. Modus / Tonleiter erkennen", "1. Mode / Scale Recognition"),
-      plainTitle: tr("Modus / Tonleiter erkennen", "Mode / Scale Recognition"),
+      plainTitle: getLocalizedMixModeLabel("modes-scale"),
       desc: tr("Erst hörst du die neutrale Anker-Quinte (ohne Terz), dann die 8-tönige Tonleiter aufwärts", "First you hear a neutral open-fifth anchor (no 3rd), then the 8-note ascending scale"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: true,
@@ -3988,7 +3988,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
     {
       id: "modes-char",
       title: tr("2. Charakterton &amp; Klangfarbe", "2. Characteristic Note &amp; Color"),
-      plainTitle: tr("Charakterton & Klangfarbe", "Characteristic Note & Color"),
+      plainTitle: getLocalizedMixModeLabel("modes-char"),
       desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)", "Recognize each mode immediately by its color tone (♯4, ♭7, ♮6, ♭2, ♭5, or ♯7)"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
@@ -4013,7 +4013,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
     {
       id: "modes-cadence",
       title: tr("3. Modale Kadenzen &amp; Akkordpendel", "3. Modal Cadences &amp; Chord Loops"),
-      plainTitle: tr("Modale Kadenzen & Akkordpendel", "Modal Cadences & Chord Loops"),
+      plainTitle: getLocalizedMixModeLabel("modes-cadence"),
       desc: tr("Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: two chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
       meta: tf("{n} Stufen", "{n} Levels", { n: 2 }),
       isBeginner: false,
@@ -4032,8 +4032,8 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "midi-scale",
-      title: tr("4. Tonleitern &amp; Modi spielen", "4. Play Scales &amp; Modes"),
-      plainTitle: typeof getMidiPlayModeTitle === "function" ? getMidiPlayModeTitle("midi-scale") : tr("Tonleitern & Modi spielen", "Play Scales & Modes"),
+      title: `4. ${escapeHtml(getMidiPlayModeTitle("midi-scale"))}`,
+      plainTitle: getMidiPlayModeTitle("midi-scale"),
       desc: tr(
         "Spiele die angezeigte Tonleiter oder Kirchentonart Schritt für Schritt aufwärts – auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.",
         "Play the shown scale or church mode step by step upward — on your keyboard, digital piano or the on-screen keyboard."
@@ -4986,7 +4986,7 @@ function formatAutoQuickMixDisplay(item) {
   };
 }
 
-/** Stufen-Schlüssel aus profile.levelStats → Anzeigename, z. B. { title: "Intervalle (Aufwärts)", level: "Stufe 3 (Dur 5–8)" } */
+/** Stufen-Schlüssel aus profile.levelStats → Anzeigename, z. B. { title: "Melodische Intervalle (Aufwärts)", level: "Stufe 3 (Dur 5–8)" } */
 function describePracticeNode(nodeKey) {
   const [rawMode, rawLevel, ...options] = String(nodeKey || "").split(":");
   const rhythmRead = rawMode === "rhythm-tap-read";
