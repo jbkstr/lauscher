@@ -370,7 +370,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
 
       <div class="article-highlight-box">
         <h4>Lydstyring, Kun lyt &amp; prøve</h4>
-        <p>Over indtastningen slår <strong>Nodelyd: På/Af</strong> lyden helt af når du vil øve på stille bladlæsning. Nedenfor spiller <strong>▶ Hør tone</strong> eller <strong>▶ Hør akkord</strong> af måltonen til venstre som valgfri lyttehjælp – i <strong>kategoriprøven</strong> ændres knappen til <strong>▶ Ankertone</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>) for ikke at afsløre løsningen. Til højre starter <strong>Lyt kun</strong> automatisk bladlæsning i det valgte <strong>tempoet</strong> (<em>Meget langsomt</em> til <em>Meget hurtig</em>).</p>
+        <p>Med <strong>Nodelyd: Til/Fra</strong> kan du slå lyden fra, når du øver dig i at læse noder. Tryk på <strong>▶ Hør tone</strong> eller <strong>▶ Hør akkord</strong>, hvis du vil høre opgaven. I <strong>kategoriprøven</strong> får du i stedet en <strong>▶ Ankertone</strong> (<code>g'</code> / <code>f</code> / <code>c'</code>), så du selv kan finde svaret. Med <strong>Lyt kun</strong> afspilles noderne automatisk i det valgte <strong>tempo</strong> fra <em>Meget langsomt</em> til <em>Meget hurtigt</em>.</p>
       </div>
     `,
     no: `

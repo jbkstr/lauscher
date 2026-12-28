@@ -273,7 +273,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Niveau 4 – Harmonisk mol:</strong> Molskalaen med forhøjet ledetone (<code>Ti</code>).</li>
         <li><strong>Niveau 5 og 6 – Lange fraser:</strong> Flere toner og treklangsspring, først i dur, så i harmonisk mol.</li>
         <li><strong>Toneart og omfang:</strong> Over niveaulisten vælger du <strong>c-dur / c-mol</strong> eller <strong>Tilfældige tonearter</strong>, og <strong>1 oktav</strong> eller <strong>Flere oktaver</strong>. Fremgangen tælles separat for hver kombination. »Også øvet« nævner ved hvert niveau de andre kombinationer du allerede kan.</li>
-        <li><strong>Hjælpere:</strong> Øverst styrer du <strong>Toneart</strong>, <strong>Puls: På/Af</strong> og <strong>Tempo (BPM)</strong>; nederst ligger <strong>Tonika (Do)</strong>, <strong>Auto-næste</strong> (til venstre), <strong>Lyt kun</strong> og <strong>kategoriprøven</strong>.</li>
+        <li><strong>Hjælpere:</strong> Øverst styrer du <strong>Toneart</strong>, <strong>Puls: Til/Fra</strong> og <strong>Tempo (BPM)</strong>; nederst ligger <strong>Tonika (Do)</strong>, <strong>Auto-næste</strong> (til venstre), <strong>Lyt kun</strong> og <strong>kategoriprøven</strong>.</li>
       </ul>
 
       <h3>Sammenligne og beskrive melodier</h3>

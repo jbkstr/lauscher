@@ -755,15 +755,15 @@ registerRenderers("physics", {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">2. Frekvensspekteret</span>
+        <span class="k-card-tag tag-peach">2. Frekvensspektret</span>
         <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>Klang-fingeraftryk: hvad skjuler sig egentlig i én tone?</h4>
       <p>
-        Når et klaver og en guitar spiller præcis samme <code>C4</code>, hører du forskellen på brøkdelen af et sekund – selv om grundtonen er identisk! Hemmeligheden er <strong>frekvensspekteret</strong>: hver ægte tone består af en hel buket sinusbølger som klinger samtidig.
+        Når et klaver og en guitar spiller præcis samme <code>C4</code>, hører du forskellen på brøkdelen af et sekund – selv om grundtonen er identisk! Hemmeligheden er <strong>frekvensspektret</strong>: hver ægte tone består af en hel buket sinusbølger som klinger samtidig.
       </p>
       <p>
-        Se på et spekter (som en EQ-graf i din musikapp) som et røntgenbillede af lyd: helt til venstre står grundtonen (<code>1×</code>), og til højre strækker de hurtigere overtoner sig udover (<code>2×</code> til <code>10×</code>). Vælg en klang under for at se og høre opskriften:
+        Se på et spektrum (som en EQ-graf i din musikapp) som et røntgenbillede af lyd: helt til venstre står grundtonen (<code>1×</code>), og til højre strækker de hurtigere overtoner sig udover (<code>2×</code> til <code>10×</code>). Vælg en klang under for at se og høre opskriften:
       </p>
 
       <div class="freq-spec-box">

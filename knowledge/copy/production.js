@@ -28,7 +28,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "es": "El espectro de frecuencias: dónde vive cada instrumento",
     "it": "Lo spettro delle frequenze: dove vive ogni strumento",
     "nl": "Het frequentiespectrum: waar elk instrument thuishoort",
-    "da": "Frekvensspekteret: hvor hvert instrument hører hjemme",
+    "da": "Frekvensspektret: hvor hvert instrument hører hjemme",
     "no": "Frekvensspekteret: hvor hvert instrument hører hjemme",
     "pl": "Widmo częstotliwości: gdzie mieszka każdy instrument",
     "tr": "Frekans Spektrumu: Her Enstrümanın Yaşadığı Yer",

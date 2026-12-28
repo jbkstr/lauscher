@@ -206,7 +206,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
         <h3>En turnaround leder tilbage til starten</h3>
-        <p>Hør progressionen to gange efter hinanden. Den åbn slutningen på G7 trækker tilbage til Cmaj7. I det andet eksemplet stiger tertsen i Am7 fra C til Cis. Sådan bliver vi7 til bidominanten A7 (VI7), som presser mod Dm7.</p>
+        <p>Hør progressionen to gange efter hinanden. Den åbne slutning på G7 trækker tilbage til Cmaj7. I det andet eksemplet stiger tertsen i Am7 fra C til Cis. Sådan bliver vi7 til bidominanten A7 (VI7), som presser mod Dm7.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitution</h3>

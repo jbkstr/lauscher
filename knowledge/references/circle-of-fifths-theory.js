@@ -390,7 +390,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>3. Naturlige toneartskifter (modulationer)</strong>
-            Nabofelt skiller sig kun med <strong>én enkelt tone</strong> (6 af 7 toner er lige!), så overganger fra vers til bro lyder silkebløde. At hoppe lige over cirklen (6 trin / tritonuspol) ændrer næsten hver tone for maksimal filmisk kontrast.
+            To nabotonearter i kvintcirklen har seks af syv toner til fælles. Kun <strong>én tone</strong> ændrer sig. Prøv først at skifte fra c-dur til g-dur. Sammenlign så med et spring tværs over cirklen fra c-dur til fis-dur. Hvor hører du den største kontrast?
           </div>
           <div class="physics-fact-item">
             <strong>4. Hurtigere hørelære &amp; nodelæsning</strong>

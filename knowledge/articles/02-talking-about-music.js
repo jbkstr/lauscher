@@ -30,7 +30,7 @@ registerArticle({
     "es": "Compartir emociones, imágenes e impresiones con sencillez, sin jerga teórica",
     "it": "Condividere emozioni, immagini e impressioni con semplicità, senza gergo teorico",
     "nl": "Gevoelens, beelden & indrukken eenvoudig delen — helemaal zonder muziektheorie",
-    "da": "Del følelser, billeder og indtryk på en enkel måte – helt uden fagsprog",
+    "da": "Del følelser, billeder og indtryk på en enkel måde – helt uden fagsprog",
     "no": "Del følelser, bilder og inntrykk på en enkel måte – helt uten fagspråk",
     "pl": "Jak prosto opisywać nastrój, obrazy i wrażenia ze słuchania — bez żargonu teoretycznego",
     "tr": "Teori jargonu olmadan duyguları, imgeleri ve izlenimleri rahatça paylaşmak",
@@ -1130,7 +1130,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>E. Spænding, åndedræt og forløb</h5>
-            <p>Hvert stykke fortæller en lille rejse: <em>tag fart, vente, vippepunkt, befrielse, brat stans, tilbagetrekning, et åbent spørgsmål, at lande, efterklang</em>. Sætninger som <em>»Der holder jeg pusten inde i mig«</em> eller <em>»Der slipper endelig presset«</em> rammer blink.</p>
+            <p>Lyt til, hvordan spændingen ændrer sig undervejs. Måske hører du <em>en tøvende begyndelse, et vendepunkt, et pludseligt stop eller en rolig afslutning</em>. Prøv at beskrive det med dine egne ord. Du kan f.eks. sige <em>»Her holder jeg vejret«</em> eller <em>»Her kan jeg endelig slappe af«</em>.</p>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>F. Sammenspil mellem stemmerne</h5>

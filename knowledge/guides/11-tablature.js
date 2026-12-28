@@ -223,7 +223,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
 
       <div class="article-highlight-box">
         <h4>Øve uden lyd</h4>
-        <p>Med <strong>Nodelyd: På/Af</strong> over svarene slår du af tonen efter svaret. <strong>Lyt kun</strong> spiller tallene efter hinanden og fortæller dig løsningen.</p>
+        <p>Med <strong>Nodelyd: Til/Fra</strong> kan du vælge, om du vil høre tonen, når du har svaret. Med <strong>Lyt kun</strong> hører du tonerne én ad gangen og får vist løsningen.</p>
       </div>
     `,
     no: `

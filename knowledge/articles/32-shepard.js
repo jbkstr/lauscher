@@ -357,7 +357,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h3>Lyt til de tre lagene</h3>
-          <p>Lauschebär bruger rene sinustoner. Hver søjle står for én klang i runden. Højden viser hvor stærkt dette laget er i mixet. Begynd øverst.</p>
+          <p>Lauschebär bruger rene sinustoner. Hver søjle svarer til én lyd i øvelsen. Jo højere søjlen er, jo kraftigere er lyden i mixet. Begynd øverst.</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Øverst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Afspil</span></button>
           <p>Tonerne stiger og forsvinder næsten uden at du mærker det. Når slutter du at høre dem?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Nederst</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Afspil</span></button>

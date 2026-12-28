@@ -271,12 +271,12 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     da: `
       <h3>Sådan går en runde</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lytte:</strong> Frasen klinger med det samme. Med <strong>Hør på frasen</strong> hører du den så ofte du vil. En markering følger med i taben og viser hvilken tone som klinger nu.</li>
-        <li><strong>2. Skrive:</strong> Tryk på streng og bånd på gribebrættet. Tonen klinger, tallet står på det markerede sted i taben, og næste plads står for tur.</li>
-        <li><strong>3. Sammenligne:</strong> <strong>Min tab</strong> spiller det du har skrevet så langt. Tryk på en plads i taben for at høre den og skift den. Slettetasten tager bort en tone igen.</li>
+        <li><strong>1. Lyt:</strong> Frasen bliver spillet med det samme. Tryk på <strong>Hør frasen</strong> for at høre den igen. Markeringen i tabulaturen viser, hvilken tone du hører.</li>
+        <li><strong>2. Skrive:</strong> Tryk på streng og bånd på gribebrættet. Tonen klinger, tallet står på det markerede sted i tabulaturen, og næste plads står for tur.</li>
+        <li><strong>3. Sammenligne:</strong> <strong>Min tab</strong> spiller det du har skrevet så langt. Tryk på en plads i tabulaturen for at høre den og skift den. Slettetasten tager bort en tone igen.</li>
         <li><strong>4. Tjekke:</strong> Du får point først med <strong>Tjek</strong>. Det som stemmer, får en flueben og bliver stående. For den første gale tone får du vide om den er for høj eller for dyb.</li>
       </ul>
-      <p>Med <strong>Næste</strong> løser du opgaven og ser hele taben.</p>
+      <p>Med <strong>Næste</strong> løser du opgaven og ser hele tabulaturen.</p>
 
       <h3>De fire niveauer</h3>
       <ul class="article-steps-list">

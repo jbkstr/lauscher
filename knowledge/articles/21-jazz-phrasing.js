@@ -207,7 +207,7 @@ registerArticle({
           <p>Start med at lytte til den første tone og tjek hvilken akkordtone frasen hviler på.</p>
         </div>
         <h3>Kromatiske tilnærmelsestoner og synkoper</h3>
-        <p>For at nu en måltone på en mere spændende måte skubber man ofte ind en skalafremmed tone én halvtone under eller over lige før den – for eksempel Fis før G eller Es før E. Samtidig kan lide jazzfraser at lægge accenter på lette taktdele (»og«-tellinger) og binde dem over til næste slag. Sådanne synkoper giver linjen fremdrift.</p>
+        <p>Du kan nærme dig en tone i melodien fra en halvtone over eller under. Prøv at spille Fis før G eller Es før E. Lyt også til rytmen. I jazz begynder en betonet tone ofte på »og« mellem to slag og holdes hen over det næste slag. Sådan en synkope giver melodien fremdrift.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkope og kromatisk tilnærmelse</button>
         <h3>Frasering over ii–V–I</h3>
         <p>I forbindelsen Dm7 – G7 – Cmaj7 skifter guide tones i halvtonetrin: F-en (septimen i G7) falder direkte ned på E-en (tertsen i Cmaj7). Hvis du følger akkorderne først under diktat, giver mange måltoner sig næsten af sig selv.</p>

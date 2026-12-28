@@ -9,7 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Finnish for the interface, ear training, theory articles and Android widgets, with H/B note names, Finnish key names (C-duuri, a-molli), interval symbols such as p3 and s3, and mnemonics written for Finnish.
 
 **Improved**
-- Revised Danish listening instructions and music theory explanations, including cadence recognition, rhythmic grouping and instrument names.
+- Revised Danish ear training and theory texts, including cadence recognition, rhythmic grouping, intonation, singing, tablature and studio exercises. Corrected Norwegian wording and added Danish glossary checks.
 - The privacy policy no longer contains the note about the old Android version 0.59.0-beta (Build 78), which is being removed from the downloads.
 
 **Fixed**

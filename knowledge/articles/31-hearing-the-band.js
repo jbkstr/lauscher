@@ -306,7 +306,7 @@ registerArticle({
           <p>Vælg ét instrument. Efter to takter begynder det forfra, og resten af bandet spiller med. Bliv ved med at følge det samme instrument. Bassen er ofte nemmere at høre i hovedtelefoner end gennem telefonens højttaler.</p>
           <p><strong>Bas</strong> · Nyn med på de fire dybe toner. Hvilken vej hopper den sidste tone?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Bas, så band</span><span class="demo-action">Afspil</span></button>
-          <p><strong>Trommer</strong> · Klap på knæet ved det dybe dunk og i hænderne ved det lysere slag. Klarer du at veksle også når bandet bliver med?</p>
+          <p><strong>Trommer</strong> · Slå på knæet, når du hører det dybe slag, og klap i hænderne, når du hører det lyse. Kan du blive ved, når resten af bandet kommer med?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Trommer, så band</span><span class="demo-action">Afspil</span></button>
           <p><strong>Klaver</strong> · Lad fingrene gå over bordet i takt med de fire første toner. Hører du at næste gruppe starter dybere igen?</p>
           <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Klaver, så band</span><span class="demo-action">Afspil</span></button>

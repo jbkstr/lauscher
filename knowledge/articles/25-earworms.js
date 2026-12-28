@@ -602,13 +602,13 @@ registerArticle({
           Hjernen lytter aldrig kun passivt til musik – den gætter hele tiden ét trin fremover. Den venter på næste pulsslag, næste skalatrin og ikke mindst den harmoniske opløsning tilbage til grundtonen (<strong>tonika</strong>).
         </p>
         <ul class="article-steps-list">
-          <li><strong>Det ufuldstændige bliver hængende igen:</strong> stanser en kendt frase på et spændt trin – som dominant eller ledetone –, savner øret hvilepunktet. I slægt med <strong>Zeigarnik-effekten</strong> for ufærdige opgaver holder hjernen åbn musikalske tanker mere vågne end de som er overskuelig afsluttet.</li>
+          <li><strong>En uafsluttet frase kan blive hængende:</strong> Syng en kendt melodi, og stop på ledetonen lige før grundtonen. Kan du høre den sidste tone for dit indre øre? Det minder om <strong>Zeigarnik-effekten</strong>, hvor uafsluttede opgaver bliver ved med at optage os.</li>
           <li><strong>Bygget for at rulle videre:</strong> mange popomkvæd og 4-akkordsløkker lander aldrig helt til ro på en slut-tonika, men leder harmonisk og rytmisk lige tilbage til første takt. Slutningen forbereder starten – en færdig evighedsløkke.</li>
         </ul>
 
         <div class="article-highlight-box">
           <h4>Mærk draget: åben eller færdig?</h4>
-          <p>Lyt først til den åbn versionen: den stopper på ledetonen <strong>H</strong> over dominanten, så dit hoved næsten lægger til den manglende <strong>C</strong>-en selv. Lyt derefter til den samme frase med en rolig afslutning:</p>
+          <p>Lyt først til den åbne version: den stopper på ledetonen <strong>H</strong> over dominanten, så dit hoved næsten lægger til den manglende <strong>C</strong>-en selv. Lyt derefter til den samme frase med en rolig afslutning:</p>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Åben slut (trækker videre)</button>
             <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Lukket slut (kommer til ro)</button>
@@ -617,7 +617,7 @@ registerArticle({
 
         <h3>3. Musikalsk hukommelse: den indre lytteløkke</h3>
         <p>
-          Grunden til at du kan høre en melodi i hovedet uden højttalere, er den <strong>fonologiske løkken</strong> i arbejdshukommelsen. Det er den samme korte huskelappen du bruger for at huske et telefonnummer ved at gentage det inde i dig – kun for tonehøjder, klangfarver og rytmer.
+          Når du gentager et telefonnummer for dig selv, bruger du en del af arbejdshukommelsen, der kaldes den <strong>fonologiske løkke</strong>. Prøv noget lignende med en kort melodi. Kan du høre rytmen og tonerne for dit indre øre, når musikken er holdt op?
         </p>
         <p>
           Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, åndedræt og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
@@ -643,7 +643,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Hør sangen helt til en ægte slut:</strong> giv hjernen opløsningen den venter på. Når sangen afsluttes ordentlig, falder ofte den åben forventningen til ro.</li>
-          <li><strong>Giv arbejdshukommelsen en anden opgave:</strong> en kort ordgåde, højtlæsning eller lidt hovedregning bruger den samme indre løkken og dytter melodien til side.</li>
+          <li><strong>Giv arbejdshukommelsen en anden opgave:</strong> Læs højt, løs en ordgåde, eller prøv lidt hovedregning. Det kan hjælpe dig med at flytte opmærksomheden væk fra melodien.</li>
           <li><strong>Spil en kort, afrundet melodi:</strong> et enkelt motiv med en tydelig slutkadence kan overskrive det fastlåste klip.</li>
           <li><strong>Ikke tving den bort:</strong> prøver du hårdt at <em>ikke</em> tænke på sangen, tjekker du hele tiden om den stadig er der – og starter løkken igen.</li>
         </ul>

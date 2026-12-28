@@ -271,7 +271,7 @@ registerArticle({
         </p>
 
         <div class="article-highlight-box">
-          <h4>Lyttetjek: én tur lige gennem spekteret</h4>
+          <h4>Lyt dig gennem frekvensspektret</h4>
           <p>En sinustone stiger i oktaver fra 63 Hz til 12 kHz. For de yderste bas- og diskantkanterne behøver du gode hovedtelefoner – mobilhøjttalere gengiver dem knapt. Start gerne lavt!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinusglidning 63 Hz → 12 kHz</button>
         </div>
@@ -312,7 +312,7 @@ registerArticle({
           Tal er præcise, ord beskriver hvad du hører. Og hvert frekvenstal er egentlig et område: en bred EQ (som på niveau 1 i EQ-øvelsen) virker over næsten én oktav, mens en kirurgisk EQ (niveau 3) kun rammer en smal stribe. Et ord som »bid« peger altså på et område, ikke ét eksakt punkt.
         </p>
         <div class="k-song-ref">
-          <strong>Eksperttip »boost &amp; sweep«:</strong> Lydteknikere hæver et smalt bånd kraftig og stryger det langsomt gennem spekteret til problemet stikker sig ud. Præcis der dæmper de det. EQ-øvelsen træner denne måden at lytte på.
+          <strong>Eksperttip – »boost &amp; sweep«:</strong> Hæv et smalt frekvensbånd, og flyt det langsomt gennem frekvensspektret. Hvor hører du den uønskede klang tydeligst? Prøv så at dæmpe netop det område. I EQ-øvelsen træner du denne måde at lytte på.
         </div>
 
         <h3>Tag vare på ørerne</h3>

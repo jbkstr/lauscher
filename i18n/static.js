@@ -3509,7 +3509,7 @@ registerColocatedStatic({
     ar: "طيف الترددات المباشر",
     nl: "Live frequentiespectrum",
     sv: "Frekvensspektrum i realtid",
-    da: "Realtids frekvensspektrum",
+    da: "Frekvensspektrum i realtid",
     no: "Sanntids frekvensspektrum",
     el: "Ζωντανό φάσμα συχνοτήτων",
     fi: "Taajuusspektri reaaliajassa"
@@ -8855,7 +8855,7 @@ registerColocatedStatic({
     ar: "بداية واضحة وتلاشٍ سريع يساعدانك على تمييز كل نغمة.",
     nl: "Heldere aanslag en korte uitklank. Zo hoor je afzonderlijke tonen makkelijker apart.",
     sv: "Tydligt anslag och kort utklang gör det lättare att höra enskilda toner.",
-    da: "Tydelig anslag og kort udklang. Sådan hører du enkelttoner lettere.",
+    da: "Et tydeligt anslag og en kort udklang gør det lettere at høre de enkelte toner.",
     no: "Tydelig anslag og kort utklinging. Slik hører du enkelttoner lettere.",
     el: "Καθαρή κρούση και σύντομο σβήσιμο. Έτσι ξεχωρίζεις πιο εύκολα μεμονωμένες νότες.",
     fi: "Selkeä aluke ja lyhyt sointi auttavat erottamaan yksittäiset sävelet."
@@ -8891,7 +8891,7 @@ registerColocatedStatic({
     ar: "طبقات عليا ناعمة وتلاشٍ أطول لمرافقة هادئة.",
     nl: "Zachte hoge tonen en een langere uitklank voor rustige begeleiding.",
     sv: "Mjuk diskant och längre utklang för lugnt ackompanjemang.",
-    da: "Blød diskant og længere udklang for rolig akkompagnement.",
+    da: "Blød diskant og længere udklang til roligt akkompagnement.",
     no: "Myk diskant og lengre utklinging for rolig akkompagnement.",
     el: "Απαλά πρίμα και πιο μακρύ σβήσιμο για ήρεμη συνοδεία.",
     fi: "Pehmeä diskantti ja pidempi sointi rauhalliseen säestykseen."
@@ -12797,7 +12797,7 @@ registerColocatedStatic({
     ar: "لا يحتاج Lauscher إلى تسجيل دخول، ويعمل أيضًا دون اتصال بعد التحميل الأول. ملفك الشخصي ونتائجك محفوظة على جهازك ولا تُرسَل إلى المطوّر. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر.",
     nl: "Lauscher vereist geen aanmelding en werkt na de eerste keer laden ook offline. Je profiel en resultaten blijven op jouw apparaat staan en worden niet naar de ontwikkelaar gestuurd. In Mijn account kun je je profiel op elk moment als bestand opslaan en op een ander apparaat weer laden.",
     sv: "Lauscher kräver ingen inloggning och fungerar även offline när appen väl har laddats. Din profil och dina resultat sparas på din enhet och skickas inte till utvecklaren. Under Mitt konto kan du när som helst exportera din profil som en fil och läsa in den på en annan enhet.",
-    da: "Lauscher kræver intet login og fungerer også uden net efter første indlæsning. Profilen og dine resultater ligger lokalt på din enhed og sendes ikke til udvikleren. Under Min konto kan du når som helst eksportere din profil som en fil og laste den ind på en anden enhed.",
+    da: "Du kan bruge Lauscher uden login og uden internet, når appen er indlæst første gang. Din profil og dine resultater gemmes på din enhed og sendes ikke til udvikleren. Under Min konto kan du eksportere profilen som en fil og indlæse den på en anden enhed.",
     no: "Lauscher trenger ingen innlogging og fungerer også uten nett etter første innlasting. Profilen og resultatene dine ligger lokalt på enheten din og sendes ikke til utvikleren. Under Min konto kan du når som helst eksportere profilen din som en fil og laste den inn på en annen enhet.",
     el: "Ο Lauscher δεν χρειάζεται σύνδεση με λογαριασμό και, αφού φορτώσει, λειτουργεί και εκτός σύνδεσης. Το προφίλ και τα αποτελέσματά σου αποθηκεύονται στη συσκευή σου και δεν στέλνονται στον δημιουργό. Στον λογαριασμό σου μπορείς ανά πάσα στιγμή να αποθηκεύσεις το προφίλ ως αρχείο και να το φορτώσεις σε άλλη συσκευή.",
     fi: "Lauscher ei vaadi kirjautumista ja toimii kerran ladattuna myös ilman verkkoyhteyttä. Profiilisi ja tuloksesi tallennetaan laitteellesi, eikä niitä lähetetä kehittäjälle. Oma profiili -osiossa voit milloin tahansa viedä profiilisi tiedostoon ja ladata sen toisella laitteella."
@@ -14075,7 +14075,7 @@ registerColocatedStatic({
     ar: "تميّز كل سمة بين الصحيح والخطأ باللون والسطوع معًا. وتحصل الأخطاء أيضًا على إطار متقطع.",
     nl: "Elk thema scheidt goed en fout via kleur én helderheid. Fouten krijgen bovendien een stippellijn.",
     sv: "Varje tema skiljer rätt från fel med både färg och ljushet. Fel får dessutom en streckad kant.",
-    da: "Hvert tema skiller rigtigt og galt med både farve og lysstyrke. Fejl får i tillæg en stiplet kant.",
+    da: "I alle temaer kan du kende forskel på rigtige og forkerte svar på både farve og lysstyrke. Forkerte svar har også en stiplet kant.",
     no: "Hvert tema skiller riktig og galt med både farge og lysstyrke. Feil får i tillegg en stiplet kant.",
     el: "Κάθε θέμα ξεχωρίζει το σωστό από το λάθος και με το χρώμα και με τη φωτεινότητα. Τα λάθη έχουν επιπλέον διακεκομμένο περίγραμμα.",
     fi: "Jokainen teema erottaa oikean ja väärän sekä värillä että kirkkaudella. Virheet saavat lisäksi katkoviivareunuksen."
@@ -16272,7 +16272,7 @@ registerColocatedStatic({
     ar: "تذكير لطيف مباشرة على جهازك — محلي 100%، دون سحابة، ويمكن إيقافه في أي وقت.",
     nl: "Een vriendelijke herinnering direct op je apparaat – 100 % lokaal, zonder cloud en altijd uit te schakelen.",
     sv: "En vänlig påminnelse direkt på din enhet. Helt lokalt, utan moln, och lätt att stänga av när som helst.",
-    da: "En venlig påmindelse direkte på din enhed – 100 % lokal, uden sky og enkel at slå af når som helst.",
+    da: "Få en venlig påmindelse direkte på din enhed. Den fungerer lokalt, og du kan altid slå den fra.",
     no: "En vennlig påminnelse direkte på enheten din – 100 % lokal, uten sky og enkel å slå av når som helst.",
     el: "Μια διακριτική υπενθύμιση απευθείας από τη συσκευή σου, 100 % τοπικά, χωρίς cloud, και κλείνει εύκολα όποτε θέλεις.",
     fi: "Lempeä muistutus suoraan laitteellasi – 100\u00a0% paikallisesti, ilman pilveä ja milloin tahansa helposti pois kytkettävissä."
@@ -16812,7 +16812,7 @@ registerColocatedStatic({
     ar: "تتضمن النسخة الاحتياطية أيام التمرّن وأوقاته. يحمّلها هذا المفتاح أيضًا. ومع ذلك لا يحفظ Lauscher أيام تمرّن جديدة إلا عند تفعيل الإحصاءات في الإعدادات.",
     nl: "De back-up bevat oefendagen en oefentijden. Met de schakelaar laad je die ook mee. Nieuwe oefendagen slaat Lauscher toch pas op zodra je de statistieken in de instellingen inschakelt.",
     sv: "Säkerhetskopian innehåller övningsdagar och övningstider. Med reglaget läses de också in. Lauscher sparar nya övningsdagar först när du slår på statistiken i inställningarna.",
-    da: "Sikkerhedskopien indeholder øvedage og øvningstider. Med kontakten laster du dem ind samtidig. Lauscher gemmer alligevel nye øvedage først når du slår på statistikken i indstillingerne.",
+    da: "Sikkerhedskopien indeholder øvedage og øvetider. Slå kontakten til, hvis du vil indlæse dem. Lauscher gemmer først nye øvedage, når du slår statistik til i indstillingerne.",
     no: "Sikkerhetskopien inneholder øvingsdager og øvingstider. Med bryteren laster du dem inn samtidig. Lauscher lagrer likevel nye øvingsdager først når du slår på statistikken i innstillingene.",
     el: "Το αντίγραφο περιέχει μέρες και χρόνους εξάσκησης. Με τον διακόπτη φορτώνονται κι αυτά. Νέες μέρες εξάσκησης αποθηκεύονται μόνο αφού ενεργοποιήσεις τα στατιστικά στις ρυθμίσεις.",
     fi: "Varmuuskopiossa on harjoituspäiviä ja harjoitusaikoja. Tällä kytkimellä myös ne ladataan. Uusia harjoituspäiviä Lauscher tallentaa silti vasta, kun kytket tilastot päälle asetuksissa."

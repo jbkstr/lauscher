@@ -699,7 +699,7 @@ registerArticle({
           </div>
         </div>
         <p>
-          Også intervaller skifter navn på denne måden. F – As er en <strong>lille terts</strong>, F – Gis en <strong>forstørret sekund</strong>. Begge spænder over tre halvtoner. Øret afgør ud fra sammenhængen, og notationen holder fast på denne beslutning.
+          Tæl først tonenavnene. Fra F til As er der tre navne, F, G og A. Derfor er F–As en <strong>lille terts</strong>. Fra F til Gis er der kun to navne, F og G. Derfor er F–Gis en <strong>forstørret sekund</strong>. Begge intervaller spænder over tre halvtoner og lyder ens i ligesvævende stemning.
         </p>
 
         <h3>Én tritonus, to mål</h3>

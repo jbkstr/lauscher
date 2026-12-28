@@ -46,7 +46,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     "es": "Desarrolla un reconocimiento instantáneo de los colores de los acordes, desgranados nota a nota (arpegios ascendentes o descendentes) o tocados en bloque, y localiza qué nota del acorde está en el bajo en las inversiones.",
     "it": "Sviluppa un riconoscimento immediato dei colori degli accordi — sgranati nota per nota (arpeggi ascendenti o discendenti) o suonati in blocco — e individua quale nota dell’accordo si trova al basso nei rivolti.",
     "nl": "Train je gehoor om akkoordkleuren direct te herkennen, zowel gebroken als arpeggio (omhoog en omlaag) als gelijktijdig als volle samenklank — en leer gericht horen welke akkoordtoon onderin de bas ligt.",
-    "da": "Træn akkordfarver både brudt som arpeggio (opad og nedad) og som fuld samklang – og lær målrettet at høre hvilken akkordtone som ligger nederst i bassen.",
+    "da": "Lyt til akkordens toner først én ad gangen, opad eller nedad, og derefter samtidig. Kan du høre, hvilken akkordtone der ligger i bassen?",
     "no": "Tren akkordfarger både brutt som arpeggio (oppover og nedover) og som full samklang – og lær målrettet å høre hvilken akkordtone som ligger nederst i bassen.",
     "pl": "Naucz się błyskawicznie rozpoznawać budowę akordów zarówno rozłożonych (arpeggia w górę i w dół), jak i granych jednocześnie — a także wyławiać ze słuchu, który dźwięk leży najniżej w basie.",
     "tr": "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
@@ -471,7 +471,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
         </div>
         <div class="k-compare-box is-sage">
           <h5>Akkordomvendinger</h5>
-          <p>Genkend hvilken akkordtone som ligger nederst i bassen: <code>Bas: 1</code> (grundstilling), <code>Bas: 3</code> (1. omvending), <code>Bas: 5</code> (2. omvending) eller <code>Bas: 7</code> (3. omvending). Bastonen holder sig altid i et mellemregister så du afgør ud fra klangfarve i stedet for absolut tonehøjde.</p>
+          <p>Lyt til den dybeste tone. Er det grundtonen, er akkorden i grundstilling (<code>Bas: 1</code>). Med tertsen i bassen hører du 1. omvending (<code>Bas: 3</code>), med kvinten 2. omvending (<code>Bas: 5</code>) og med septimen 3. omvending (<code>Bas: 7</code>). Bassen bliver i mellemregistret. Lyt til dens forhold til de andre toner.</p>
         </div>
         <div class="k-compare-box is-peach">
           <h5>Akkordtype + stilling</h5>

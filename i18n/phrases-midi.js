@@ -383,7 +383,7 @@ registerColocatedPhrases({
     ar: "تم رفض الوصول إلى MIDI. يحتاج Firefox إلى إضافة مساعدة (إذن الموقع) ولا يتعرّف إلا على الأجهزة الموصولة عند تشغيله: صِل لوحة المفاتيح، وأعد تشغيل Firefox بالكامل، وفعّل MIDI، واسمح بالتثبيت. هل رفضت ذلك سابقًا؟ تحقق من الإضافات ← أذونات المواقع.",
     nl: "MIDI-toegang is geweigerd. Firefox heeft een hulpprogramma (websitetoestemming) nodig en herkent alleen apparaten die bij het opstarten al waren aangesloten: sluit je keyboard aan, start Firefox helemaal opnieuw op, zet MIDI aan en sta de installatie toe. Al geweigerd? Controleer dit bij Add-ons → Websitetoestemmingen.",
     sv: "MIDI-åtkomst nekades. Firefox behöver ett hjälptillägg (webbplatsbehörighet) och hittar bara enheter som är anslutna när den startar: anslut keyboardet, starta om Firefox helt, slå på MIDI och tillåt installationen. Har du redan nekat? Kontrollera Tillägg → Webbplatsbehörigheter.",
-    da: "MIDI-adgang blev slået fra. Firefox behøver et tillæg (webstedstilladelse) og genkender kun enheder som allerede var tilsluttet ved opstart: forbind til keyboardet, start Firefox helt igen, slå på MIDI og tillad installationen. Allerede slået fra? Tjek under Udvidelser → Webstedstilladelser.",
+    da: "MIDI-adgang er slået fra. Firefox kræver en udvidelse til webstedstilladelser. Tilslut dit keyboard, genstart Firefox, slå MIDI til, og tillad installationen. Har du tidligere afvist adgangen? Se under Udvidelser → Webstedstilladelser.",
     no: "MIDI-tilgang ble avslått. Firefox trenger et tillegg (nettstedstillatelse) og gjenkjenner bare enheter som allerede var tilkoblet ved oppstart: koble til keyboardet, start Firefox helt på nytt, slå på MIDI og tillat installasjonen. Allerede avslått? Sjekk under Utvidelser → Nettstedstillatelser.",
     el: "Δεν επιτράπηκε η πρόσβαση MIDI. Ο Firefox χρειάζεται ένα βοηθητικό πρόσθετο (άδεια ιστοτόπου) και αναγνωρίζει μόνο συσκευές που είναι συνδεδεμένες όταν ξεκινά: σύνδεσε το keyboard, κλείσε τελείως και ξανάνοιξε τον Firefox, ενεργοποίησε το MIDI και επίτρεψε την εγκατάσταση. Το απέρριψες ήδη; Δες Πρόσθετα → Άδειες ιστοτόπων.",
     fi: "MIDI-käyttö evättiin. Firefox tarvitsee apulisäosan (sivustolupa) ja tunnistaa vain laitteet, jotka on yhdistetty ennen käynnistystä: kytke kosketinsoitin, käynnistä Firefox kokonaan uudelleen, ota MIDI käyttöön ja salli asennus. Hylkäsitkö jo pyynnön? Tarkista Lisäosat → Sivustoluvat."
@@ -2857,7 +2857,7 @@ registerColocatedPhrases({
     ar: "نغمات مفردة • ±2 خط + ♯/♭",
     nl: "Losse noten • ±2 hulpl. + ♯/♭",
     sv: "Enskilda noter • ±2 hjälpl. + ♯/♭",
-    da: "Enkeltnoter • ±2 hjælpel. + ♯/♭",
+    da: "Enkeltnoder • ±2 hjælpel. + ♯/♭",
     no: "Enkeltnoter • ±2 hjelpel. + ♯/♭",
     el: "Μεμονωμένες νότες • ±2 βοηθ. + ♯/♭",
     fi: "Yksittäiset nuotit • ±2 apuv. + ♯/♭"

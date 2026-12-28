@@ -678,7 +678,7 @@ registerArticle({
           <ul class="article-steps-list">
             <li><strong>Afgør dur eller mol først:</strong> Tertsen over grundtonen halverer udvalget umiddelbart.</li>
             <li><strong>Aktivér grundtone-drone:</strong> Over en liggende grundtone hører du hver mindste gnidning fra karaktertonen meget tydeligere.</li>
-            <li><strong>Nyn grundtonen med:</strong> Læg mærke til hvilken tone som føles »fremmed, men vakker«. Det er næsten altid karaktertonen.</li>
+            <li><strong>Nyn grundtonen:</strong> Lyt efter den tone, der giver kirketonearten sit særlige præg. Prøv f.eks. at sammenligne den sjette tone i dorisk og naturlig mol med samme grundtone.</li>
           </ul>
         </div>
       </div>

@@ -869,7 +869,7 @@ registerArticle({
             <strong>Charlie McCoy &amp; studiehåndværket (1960-tallet):</strong> Mundharmonikavirtuosen og multiinstrumentalisten <strong>Charlie McCoy</strong> tog op princippet tidlig på 1960-tallet og videreudviklede det for komplette rytmesektioner (guitar, bas, klaver, pedal steel, trommer). I de stramme 3-timersøvelser til studioeliten (kendt som <em>Nashville A-Team</em>) måtte ofte tre til fire sange spilles ind per øvepas – helt uden færdige partiturer.
           </li>
           <li>
-            <strong>Fra hemmelig kode til verdensstandard:</strong> Fordi ét enkelt talark fungerer umiddelbart i hvilken som helst toneart, erobret systemet langt mere end kun countrystudier – i dag bruges det af pop-, rock-, gospel-, lovsang- og liveband over hele verden.
+            <strong>Fra Nashville til resten af verden:</strong> Det samme ark med tal kan bruges i alle tonearter. Derfor har systemet også bredt sig til pop, rock, gospel og mange andre genrer.
           </li>
         </ul>
 

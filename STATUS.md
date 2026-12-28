@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 27.12.2026, Claude 2 · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 28.12.2026, Codex · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 27.12.2026 | Claude 2 | Android: Die App zeichnet sich nach der Rückkehr selbst neu statt grau zu bleiben, Fensterhintergrund in App-Farbe. Gerätetest steht aus. | [154](https://github.com/jbkstr/lauscher/pull/154) |
 | 27.12.2026 | Claude 1 | Finnisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Kürzeln p3/s3 und eigenen Merksprüchen. Alle Ansichten und Übungen auf Finnisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [153](https://github.com/jbkstr/lauscher/pull/153) |
-| 27.12.2026 | Codex | Dänisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Hörbeispielen und Merksprüchen. Dänisches Fachlektorat und Gerätetests stehen aus. | [152](https://github.com/jbkstr/lauscher/pull/152) |
+| 27.12.2026 | Codex | Dänisch für App, Wissen und Android-Widgets mit H/B, relativer Solmisation, Hörbeispielen und Merksprüchen. Muttersprachliche Durchsicht und Gerätetests stehen aus. | [152](https://github.com/jbkstr/lauscher/pull/152) |
 | 27.12.2026 | Claude 1 | Datenschutzerklärung ohne den Hinweis zur alten APK 0.59.0-beta (Build 78), DE und EN | [151](https://github.com/jbkstr/lauscher/pull/151) |
 | 27.12.2026 | Gemini | Vier Studio-Übungen auf Band-Loops (EQ im Band-Mix, Lautstärke-Balance inkl. 2-Spur-Fader, Halltiefe & Raum, Kompression & Dynamik mit 0-dB-LUFS-Abgleich), Produktions-Prüfungen Stufe 5–6, Meilenstein „Mischpult-Gehör“ und Ratgeber in allen 14 Sprachen | [148](https://github.com/jbkstr/lauscher/pull/148) |
 
@@ -20,12 +20,12 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
-- Codex · `codex/danish-proofreading` · Dänische Übungen und Wissenstexte lektoriert, u. a. Kadenzen, Rhythmus, Notenlesen, Intonation und Gesang. Mit main abgeglichen, Build mit 16 Sprachen bestanden. Offen sind letzte Studio- und Tabulaturtexte, Browserprüfung und Synchronisierung.
+- Codex · `codex/danish-proofreading` · Dänische Übungen und Wissenstexte lektoriert, 1.044 Einträge geändert. Build, Glossar, Browser und Native-Sync bestanden. Keine Fehler, 3 Umbruchwarnungen (Transposition, Sechzehntel) und 18 A11y-Warnungen zu Tippflächen. Offen sind PR-Freigabe, muttersprachliche Durchsicht und Gerätetests.
 
 ## Offen am Mac
 
 - [ ] Android, davor Sync: App 30 Minuten oder länger im Hintergrund lassen und über Symbol, letzte Apps und Widget zurückkehren, auch nach Bildschirm aus. Die App muss ohne Berührung erscheinen, hell und dunkel.
-- [ ] Dänisch und Finnisch: Sync, danach Sprachwahl und Widgets auf iPhone und Android ansehen.
+- [ ] Dänisch und Finnisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.

@@ -542,7 +542,7 @@ registerRenderers("arranging", {
           <strong>4. Tilpasse musikken til ægte ensembler:</strong> Enten du skriver for skoleband, strygekvartet, SATB-kor, storband eller soloklaver: arrangering skræddersyr stykket til tilgængelige instrumenter, toneomfang og udøvere.
         </li>
         <li>
-          <strong>5. Bygge overganger &amp; »musikalsk lim«:</strong> Optakter, trommefills, vandrende baslinjer, crescendoer og brat stilheder (<em>breaks</em>) binder delene sammen så hver overgang føles selvfølgelig.
+          <strong>5. Lyt efter overgange:</strong> Optakter, trommefills, basgange, crescendoer og korte ophold (<em>breaks</em>) kan binde to dele af musikken sammen. Hvad varsler det næste afsnit?
         </li>
       </ul>
     </article>
@@ -599,7 +599,7 @@ registerRenderers("arranging", {
       <h4>Sådan holder du et 4-minutters stykke spændende fra start til slut</h4>
       <ul class="article-steps-list">
         <li>
-          <strong>Spørgsmål &amp; svar (Call &amp; Response):</strong> Når sangstemmen afslutter en frase og har to slag pause, svarer et blæserløb, guitarmotiv eller klaverfill præcis i det åbn rummet – sådan bliver akkompagnement en samtale.
+          <strong>Spørgsmål &amp; svar (Call &amp; Response):</strong> Når sangstemmen afslutter en frase og har to slag pause, svarer et blæserløb, guitarmotiv eller klaverfill præcis i det åbne rum – sådan bliver akkompagnement en samtale.
         </li>
         <li>
           <strong>Modbevægelse &amp; modmelodi:</strong> En stærk modmelodi går i <em>modsat retning</em> af hovedmelodien (stiger når vokalen synker) eller bevæger sig mens hovedmelodien holder en lang tone.

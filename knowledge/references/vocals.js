@@ -396,8 +396,8 @@ registerRenderers("vocals", {
         <span class="k-card-tag tag-lilac">Menneskestemmen</span>
         <span class="k-ratio-chip">Det første instrument</span>
       </div>
-      <h4>Hvordan menneskestemmen lager lyd</h4>
-      <p>Din stemme samler tre mekanisk-akustiske systemer i ét levende instrument. I modsætning til en guitar eller fløjte ændrer »resonanskassen« form på millisekunder – og former samtidig tonehøjde, lydstyrke, rigdom på overtoner samt vokaler og konsonanter.</p>
+      <h4>Sådan opstår lyden i din stemme</h4>
+      <p>Syng en lang tone på »o«, og skift så til »i« uden at ændre tonehøjden. Hør, hvordan klangen ændrer sig. Luftstrømmen, stemmelæberne og formen på dit svælg og din mund arbejder sammen, når du synger.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -406,15 +406,15 @@ registerRenderers("vocals", {
         </div>
         <div class="physics-fact-item">
           <strong>2. Svingningskilden (strubehoved &amp; stemmebånd)</strong>
-          Inde i strubehovedet spændes to elastiske <em>stemmebånd</em>. Luftstrømmen trækker dem blødt sammen og åbner dem i pulser (100–1 000 gange i sekundet via <em>Bernoulli-effekten</em>), noget som skaber en rå, overtonerig grundklang.
+          I strubehovedet sidder to elastiske <em>stemmelæber</em>, også kaldet stemmebånd. Når du synger, svinger de i samspil med luftstrømmen. Bl.a. vævets elasticitet og ændringer i lufttrykket, herunder <em>Bernoulli-effekten</em>, spiller en rolle. Jo hurtigere stemmelæberne svinger, jo højere bliver tonen.
         </div>
         <div class="physics-fact-item">
           <strong>3. Resonatoren (ansatsrør &amp; formanter)</strong>
-          Svælg, mund- og næsehule filtrerer denne grundklang. Ved at flytte tunge, kæbe, læber og blød gane forskyves akustiske resonanstopper kaldt <em>formanter</em> – sådan bliver en varm »O« til en lys »I«.
+          Svælget og munden fungerer som et filter, der fremhæver bestemte frekvensområder. De kaldes <em>formanter</em>. Når du skifter fra »o« til »i«, flytter du tungen og ændrer læbernes form. Det ændrer formanterne, selv om du holder den samme tone.
         </div>
         <div class="physics-fact-item">
           <strong>4. Sangerformanten (~3 000 Hz)</strong>
-          Ved at udvide nedre del af svælget samler skolerede klassiske sangere ekstra akustisk energi rundt 2,8–3,2 kHz – præcis der et orkesters spekter falder – så én uforstærket operastemme bærer uanstrengt over 80 instrumenter!
+          I mange klassisk skolede sangstemmer er klangen særlig kraftig omkring 3 kHz. Det kan gøre det lettere at høre stemmen gennem orkestret, selv uden mikrofon.
         </div>
       </div>
 
@@ -425,32 +425,32 @@ registerRenderers("vocals", {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">Registre &amp; tekniker</span>
+        <span class="k-card-tag tag-peach">Registre &amp; teknikker</span>
         <span class="k-ratio-chip">Stemmefarver</span>
       </div>
-      <h4>Stemmeregistre &amp; sangtekniker</h4>
-      <p>Afhængig af hvilke muskler i strubehovedet som arbejder, og om hele stemmebåndsmassen svinger eller kun de tynde yderkanter, forvandler stemmen sig fuldstændig:</p>
+      <h4>Stemmeregistre og sangteknikker</h4>
+      <p>Når stemmelæberne ændrer den måde, de svinger på, ændrer klangen sig også. Lyt efter forskellen mellem en fyldig talestemme og en let, luftig sangtone.</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
           <strong>Bryststemme (modalt register, M1)</strong>
-          Hele muskelmassen i stemmebåndene svinger med. Det giver en varm, kraftfuld, overtonerig klang – vores naturlige taleregister og den stabile basen i dybt og midterste beliggenhed.
+          Bryststemmen har ofte en fyldig klang, som du kan genkende fra din talestemme. Lyt efter den i det dybe og det mellemste register.
         </div>
         <div class="physics-fact-item">
           <strong>Hovedstemme &amp; falset (M2)</strong>
-          Stemmebåndene strækkes og bliver tyndere, så mest de fine yderkanter svinger. Det giver en lettere, fløjteagtig, svævende klang (en sammenhængende lyrisk hovedstemme eller en tydelig luftig <em>falset</em>).
+          Her svinger stemmelæberne med mindre masse. Lyt efter en lettere klang. En luftig <em>falset</em> kan lyde anderledes end en mere samlet hovedstemme.
         </div>
         <div class="physics-fact-item">
           <strong>Blandingsstemme (Mix / Voix mixte)</strong>
-          Bygger en smidig bro over den vokale <em>passaggio</em> (registerovergangen). Afbalanceret muskelbrug holder klangfarven sammenhængende fra bund til top uden brat knæk.
+          Når du synger med blandingsstemme, kan overgangen mellem registrene lyde mere jævn. Lyt efter, om klangen skifter brat eller gradvist omkring registerovergangen, også kaldet <em>passaggio</em>.
         </div>
         <div class="physics-fact-item">
           <strong>Belting (pop, musical, gospel)</strong>
-          Tager med sig bryststemmens kraftfulde fylde op i højden med energisk åndedrætsstøtte og klar vokalformning – en direkte, stærk klang, almindeligvis op til rundt D5–F5 (kvinder) eller A4–C5 (men).
+          Belting er en kraftig, talelignende klang på høje toner. Lyt efter den i pop, musicals og gospel. Læg mærke til, hvor tydeligt ordene træder frem.
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
-          En afslappet, naturlig periodisk svingning i tonehøjde og lydstyrke rundt 5–7 Hz. Giver varme til lange toner og hjælper en solostemme at skille sig klart ud i et ensemble.
+          Ved vibrato svinger tonehøjden regelmæssigt omkring en tone, ofte fem til syv gange i sekundet. Lyt efter forskellen mellem en helt lige tone og en tone med vibrato.
         </div>
         <div class="physics-fact-item">
           <strong>Scat &amp; overtonesang</strong>

@@ -527,7 +527,7 @@ registerArticle({
         <span class="k-card-tag tag-sage">Stemning &amp; akustik</span>
         <h2>Et kompromis du hører hver eneste dag</h2>
         <p class="article-lead">
-          Strengt taget er et nystemt klaver ganske lidt ustemt i næsten alle intervaller – og det helt med vilje. Kun sådan går det an at spille i alle 24 dur- og moltonearter på det samme klaviatur. Bag dette ligger et regneproblem som har optat musikere i over 2 000 år.
+          Strengt taget er et nystemt klaver ganske lidt ustemt i næsten alle intervaller – og det helt med vilje. Kun sådan går det an at spille i alle 24 dur- og moltonearter på det samme klaviatur. Bag dette ligger et regneproblem som har optaget musikere i over 2 000 år.
         </p>
 
         <h3>Rene intervaller: enkle talforhold</h3>

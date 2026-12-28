@@ -785,7 +785,7 @@ registerArticle({
               <span>1:1 · 2:1 · 3:2 · 4:3</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
-            <div class="spectrum-sub">Oktav (2:1), ren kvint (3:2) og ren kvart (4:3): Så glat og stabilt at man knapt hører to adskilte stemmer – ideelt for powerakkorder, åbn bordunklange eller slutakkorder.</div>
+            <div class="spectrum-sub">Oktav (2:1), ren kvint (3:2) og ren kvart (4:3): Så glat og stabilt at man knapt hører to adskilte stemmer – ideelt for powerakkorder, åbne bordunklange eller slutakkorder.</div>
             <div class="k-btn-row">
               <button class="btn-tool" data-play-interval-harm="P8">▶ Oktav (2:1)</button>
               <button class="btn-tool" data-play-interval-harm="P5">▶ Kvint (3:2)</button>

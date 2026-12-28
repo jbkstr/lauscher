@@ -488,7 +488,7 @@ registerArticle({
 
         <h3>Over flere dage: dine sværvægter</h3>
         <p>
-          Hukommelsen for den igangværende øvesession varer kun så længe appen er åben. For at vanskelige elementer ikke kun skal forsvinde efter en omstart, lægger Lauscher i tillæg ind små <strong>sværvægter</strong>: Hver fejl øger vægten til et element, hvert træf på første forsøg sænker den. Ved helt almindelig tilfældig udvalg bliver vanskelige kandidater dermed trukket op til fire gange så ofte.
+          Appen husker kun den aktuelle øverunde, så længe den er åben. Derfor gemmer Lauscher også en <strong>vægt</strong> for hver opgave. Svarer du forkert, stiger vægten. Svarer du rigtigt i første forsøg, falder den. På den måde kan du få en svær opgave op til fire gange så ofte som en let, selv når opgaverne vælges tilfældigt.
         </p>
         <p>
           Og fordi fremgang er ægte, falmer vægterne af sig selv: Efter fire dage tæller en gammel fejl kun halvparten så meget. Det du har lært i mellemtiden, glider altså automatisk tilbage til det normale midtfelt.
@@ -507,7 +507,7 @@ registerArticle({
 
         <h3>Hvorfor dette fungerer så godt</h3>
         <ul class="article-steps-list">
-          <li><strong>Fordelt repetition:</strong> Allerede Herman Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden den gang har hukommelsesforskning bekræftet det igen og igen: Det vi repeterer med stigende pauser, husker vi meget længere end det vi terper i ét stræk.</li>
+          <li><strong>Fordelt repetition:</strong> Allerede Herman Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden da har hukommelsesforskning bekræftet det igen og igen: Det vi repeterer med stigende pauser, husker vi meget længere end det vi terper i ét stræk.</li>
           <li><strong>Hente frem i stedet for kun at lytte:</strong> Hver repetition er en lille test. Aktiv genkaldelse styrker hukommelsessporet mere end kun at høre noget igen.</li>
           <li><strong>Kontrast skærper øret:</strong> At høre lignende klange lige op mod hinanden lærer dit øre præcis den forskel som betyder noget.</li>
         </ul>
