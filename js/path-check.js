@@ -160,12 +160,25 @@ function showPathCheckAbortedToast(r) {
 
 const PATH_CHECK_CHEVRON_SVG = `<svg class="lp-check-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
 
+// Fester Wortlaut je Etappe: Auf einer Pfad-Seite wiederholt sich keiner, und er bleibt bei jedem Besuch gleich.
+// Jeder nennt das Testen, damit der Link auch für sich allein verständlich ist.
+const PATH_CHECK_LINK_LABELS = Object.freeze([
+  () => tr("Kannst du das schon? Kurz testen", "Know this already? Take a quick test"),
+  () => tr("Kommt dir das bekannt vor? Teste dich", "Does this look familiar? Test yourself"),
+  () => tr("Sitzt das schon? Zum Kurztest", "Got this down? Go to the quick test"),
+  () => tr("Schon mal geübt? Probier den Kurztest", "Practiced this before? Try the quick test"),
+  () => tr("Fühlst du dich hier sicher? Teste dich", "Feel confident here? Test yourself"),
+  () => tr("Ist das leicht für dich? Kurz testen", "Is this easy for you? Take a quick test"),
+  () => tr("Vorwissen? Zeig es im Kurztest", "Have a head start? Show it in the quick test"),
+  () => tr("Möchtest du abkürzen? Zum Kurztest", "Want a shortcut? Go to the quick test")
+]);
+
 /** Unter jeder Etappe mit offenen Pflichtübungen */
 function buildPathCheckEntryHtml(path, stageIdx, progress) {
   if (!PATH_CHECK_ENABLED || isExplorerModeEnabled()) return "";
   const { open, tried } = getPathCheckState(path, stageIdx, progress);
   if (open.length) {
-    const label = tr("Kannst du das schon? Kurz testen", "Know this already? Take a quick test");
+    const label = PATH_CHECK_LINK_LABELS[stageIdx % PATH_CHECK_LINK_LABELS.length]();
     return `<button type="button" class="account-text-link lp-check-link" data-lp-check="${stageIdx}" aria-label="${escapeHtml(`${label} · ${tf("Etappe {n}", "Stage {n}", { n: stageIdx + 1 })}`)}">${escapeHtml(label)}${PATH_CHECK_CHEVRON_SVG}</button>`;
   }
   if (!tried.length) return "";

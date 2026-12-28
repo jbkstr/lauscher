@@ -5,7 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
-- Quick tests in learning paths: “Know this already? Take a quick test” below a stage checks its open exercises with a few tasks each and marks off what you get right almost every time. Exercises you don’t pass stay open and can be retested the next day. “Mastered” is still earned only by practicing.
+- Quick tests in learning paths: “Know this already? Take a quick test” below a stage checks its open exercises with a few tasks each and marks off what you get right almost every time. Exercises you don’t pass stay open and can be retested the next day. “Mastered” is still earned only by practicing. The wording of the link varies from stage to stage.
 
 **Improved**
 - Screenshot library 3.2 adds the band mixing overview, four solved studio exercises and the three layers of the Shepard scale. The melody dictation example now shows feedback for the second of four bars.
