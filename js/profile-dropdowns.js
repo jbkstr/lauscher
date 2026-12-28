@@ -399,12 +399,15 @@ function bindProfileDropdownOutsideCloser() {
     return;
   }
   _profileDropdownOutsideBound = true;
-  document.addEventListener("click", (e) => {
-    if (!_openProfileDropdownKey) return;
-    const host = typeof e?.target?.closest === "function"
-      ? e.target.closest("[data-profile-dropdown-host]")
-      : null;
-    if (!host || host.dataset?.profileDropdownHost !== _openProfileDropdownKey) {
+  bindOutsideDismiss({
+    isOpen: () => Boolean(_openProfileDropdownKey),
+    isInside: (e) => {
+      const host = typeof e?.target?.closest === "function"
+        ? e.target.closest("[data-profile-dropdown-host]")
+        : null;
+      return Boolean(host && host.dataset?.profileDropdownHost === _openProfileDropdownKey);
+    },
+    onDismiss: () => {
       const prevKey = _openProfileDropdownKey;
       _openProfileDropdownKey = null;
       if (prevKey === "settings-language") {

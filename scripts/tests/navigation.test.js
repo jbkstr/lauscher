@@ -1279,4 +1279,75 @@ module.exports = (t) => {
       onboarding.autoTimer = prevAuto;
     }
   });
+
+  t.test("bindOutsideDismiss: Outside-Click, Escape-Varianten & sauberes Abmelden", { tier: "fast" }, () => {
+    const origAdd = sb.document.addEventListener;
+    const origRemove = sb.document.removeEventListener;
+    const handlers = { click: [], keydown: [] };
+    try {
+      sb.document.addEventListener = (type, fn) => {
+        if (handlers[type]) handlers[type].push(fn);
+      };
+      sb.document.removeEventListener = (type, fn) => {
+        if (!handlers[type]) return;
+        const idx = handlers[type].indexOf(fn);
+        if (idx >= 0) handlers[type].splice(idx, 1);
+      };
+
+      assert.throws(() => sb.bindOutsideDismiss({}), /Funktionen/);
+
+      let open = false;
+      let dismissed = 0;
+      const unbind1 = sb.bindOutsideDismiss({
+        isOpen: () => open,
+        isInside: (ev) => Boolean(ev.inside),
+        onDismiss: () => { dismissed++; },
+        closeOnEscape: true
+      });
+      assert.equal(handlers.click.length, 1);
+      assert.equal(handlers.keydown.length, 1);
+
+      // Geschlossen → weder Klick noch Escape tun etwas
+      handlers.click[0]({ inside: false });
+      handlers.keydown[0]({ key: "Escape" });
+      assert.equal(dismissed, 0);
+
+      // Offen + Klick innen → bleibt offen; andere Taste → bleibt offen
+      open = true;
+      handlers.click[0]({ inside: true });
+      handlers.keydown[0]({ key: "Enter" });
+      assert.equal(dismissed, 0);
+
+      // Offen + Klick außen → schließt
+      handlers.click[0]({ inside: false });
+      assert.equal(dismissed, 1);
+
+      // Offen + Escape → schließt
+      handlers.keydown[0]({ key: "Escape" });
+      assert.equal(dismissed, 2);
+
+      // Abmelden entfernt beide Listener
+      unbind1();
+      assert.equal(handlers.click.length, 0);
+      assert.equal(handlers.keydown.length, 0);
+
+      // Benutzerdefinierter onEscape-Handler hat Vorrang vor onDismiss
+      let escapeCalls = 0;
+      const unbind2 = sb.bindOutsideDismiss({
+        isOpen: () => true,
+        isInside: () => false,
+        onDismiss: () => { dismissed++; },
+        onEscape: () => { escapeCalls++; }
+      });
+      handlers.keydown[0]({ key: "Escape" });
+      assert.equal(escapeCalls, 1);
+      assert.equal(dismissed, 2, "onEscape ersetzt onDismiss bei Escape");
+      unbind2();
+      assert.equal(handlers.click.length, 0);
+      assert.equal(handlers.keydown.length, 0);
+    } finally {
+      sb.document.addEventListener = origAdd;
+      sb.document.removeEventListener = origRemove;
+    }
+  });
 };

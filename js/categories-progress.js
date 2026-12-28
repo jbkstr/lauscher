@@ -1300,10 +1300,10 @@ function initCategoryProgressResetUI() {
     applyCategoryProgressResetSelection();
   });
 
-  document.addEventListener("click", (e) => {
-    if (!isCategoryProgressResetOpen()) return;
-    if (pop?.contains(e.target) || triggerBtn?.contains(e.target)) return;
-    closeCategoryProgressResetPopover({ restoreFocus: false });
+  bindOutsideDismiss({
+    isOpen: () => isCategoryProgressResetOpen(),
+    isInside: (e) => Boolean(pop?.contains(e.target) || triggerBtn?.contains(e.target)),
+    onDismiss: () => closeCategoryProgressResetPopover({ restoreFocus: false })
   });
 
   window.addEventListener("resize", () => {

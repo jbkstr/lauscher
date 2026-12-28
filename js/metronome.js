@@ -1059,3 +1059,11 @@ function initMetronomeEventListeners() {
   });
 }
 
+if (typeof registerAudioSession === "function") {
+  registerAudioSession("metronome", {
+    order: 110,
+    stop: () => stopMetronome(),
+    isActive: () => Boolean(typeof state !== "undefined" && state?.metronome?.running)
+  });
+}
+
