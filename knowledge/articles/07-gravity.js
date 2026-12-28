@@ -24,7 +24,8 @@ registerArticle({
     el: "Μουσικός μαγνητισμός: προσαγωγέας και τρίτονο",
     fi: "Musiikin vetovoima: johtosävel ja tritonus",
     pt: "Magnetismo musical: sensível e trítono",
-    ja: "音楽の引力：導音とトライトーン"
+    ja: "音楽の引力：導音とトライトーン",
+    ko: "귓속의 자석: 이끎음과 트라이톤"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Πώς δύο ημιτόνια κάνουν το μυαλό σου να λαχταρά τη λύση",
     fi: "Miten kaksi puolisävelaskelta saa aivosi kaipaamaan purkausta",
     pt: "Como dois semitons fazem seu cérebro pedir resolução",
-    ja: "2つの半音が、解決を求めさせるわけ"
+    ja: "2つの半音が、解決を求めさせるわけ",
+    ko: "반음 두 개가 어떻게 해결을 바라게 만들까요"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Ένταση και λύση",
     fi: "Jännite ja purkaus",
     pt: "Tensão e resolução",
-    ja: "緊張と解放"
+    ja: "緊張と解放",
+    ko: "긴장과 해결"
   }),
   render: articleBody(html({
     de: `
@@ -674,6 +677,38 @@ registerArticle({
           <h4>2つの導く音が、内側へ動くのを聴きましょう：</h4>
           <p>まずFとBが鋭い緊張の中で鳴り、そのあと互いに近づいて、EとCに落ち着きます（完全な解放）：</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ トライトーンの解決を聴く（F+B → E+C）</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">화성의 중력</span>
+        <h2>음악은 왜 자석처럼 우리를 끌어당길까요?</h2>
+        <p class="article-lead">
+          음악을 들을 때 우리는 음을 따로따로 듣지 않아요. 음과 음 사이의 힘을 느껴요. 마치 중력이나 자석 같아요. 주로 두 가지가 그 힘을 만들어요.
+        </p>
+
+        <h3>1. 이끎음 (7 → 1)</h3>
+        <p>
+          장음계에서 7음(다장조의 <strong>B</strong>, 계이름 시)과 그 위 으뜸음(<strong>C</strong>, 계이름 도) 사이는 겨우 반음 하나예요. 음계를 C에서 B까지 연주하고 갑자기 멈추면 귀가 가만히 있지 못해요:
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ B까지만 음계 (해결 안 됨!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ 해결 B → C 듣기</button>
+        </div>
+
+        <h3>2. 안으로 모이는 트라이톤 (V7 → I)</h3>
+        <p>
+          딸림화음(G–B–D)에 단7도 음(<strong>F</strong>)을 더하면 끌어당기는 힘이 더 세져요. 이제 <strong>G7</strong> 안에서 두 음이 <strong>트라이톤</strong> 간격으로 부딪쳐요:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>B</strong>(7음, 시)는 반음 위 <strong>C</strong>(도)로 가고 싶어 해요.</li>
+          <li><strong>F</strong>(4음, 파)는 반음 아래 <strong>E</strong>(미)로 가고 싶어 해요.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>두 음만 따로, 안으로 모이는 소리를 들어 보세요:</h4>
+          <p>먼저 F와 B가 함께 울리고(긴장), 그다음 안쪽의 E와 C로 모여요(해결):</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ 트라이톤의 해결 (F+B → E+C) 듣기</button>
         </div>
       </div>
     `

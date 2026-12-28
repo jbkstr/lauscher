@@ -1067,7 +1067,7 @@ function handleVoiceListeningPlaybackStatus(ex, status, isSolo) {
   } else {
     setVoiceListeningStageText(
       tr("GANZER SATZ", "FULL TEXTURE"),
-      ex.isSolved ? `${voiceName} · ${ex.targetItem.symbol}` : `${tr("Gesucht", "Target", { ja: "出題" })}: ${voiceName}`,
+      ex.isSolved ? `${voiceName} · ${ex.targetItem.symbol}` : `${tr("Gesucht", "Target", { ja: "出題", ko: "문제" })}: ${voiceName}`,
       ex.isSolved
         ? tr("Verfolge die Zielstimme jetzt im Gesamtklang.", "Now follow the target voice inside the full texture.")
         : `${ex.keyName} · ${getVoiceListeningPromptText(ex.targetVoiceId)}`

@@ -7,7 +7,7 @@
 //  • Hörknöpfe in Wissenstexten (data-notes, data-play-freqs …) enthalten gültige Töne/Frequenzen
 "use strict";
 
-const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"];
+const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"];
 
 module.exports = (t) => {
   const { assert, fs, path, ROOT, getLex } = t;
@@ -110,7 +110,7 @@ module.exports = (t) => {
       assert.equal(document.documentElement.dir, ["ur", "ar"].includes(lang) ? "rtl" : "ltr");
       const article = ctx.getLocalizedKnowledgeArticles()[0];
       const raw = packs[lang].data.knowledgeArticles[0];
-      const format = s => lang === "fr" ? ctx.applyFrenchTypography(s) : s;
+      const format = s => ctx.applyLanguageTypographyDeep(s, lang);
       assert.equal(article.title, format(raw.title));
       assert.equal(article.render(), format(raw.render()));
       assert.equal(ctx.renderVocalsReferenceHTML(), format(packs[lang].renderers.vocals()));

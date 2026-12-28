@@ -2280,5 +2280,121 @@ registerRenderers("singAndPlay", {
       <p class="k-tip"><strong>Lauscherのコツ：</strong><strong>階名</strong>や<strong>メロディ</strong>の練習で、鍵盤をタップする<em>前に</em>、問題の音を声に出して歌ってみましょう。耳、声、手が1つにつながります。</p>
     </article>
   `;
+},
+  ko: function renderSingAndPlayReferenceHTML_KO() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. 왜 잘 안 맞을까요?</span>
+        <span class="k-ratio-chip">자동화와 집중</span>
+      </div>
+      <h4>연주하면서 노래하기가 처음에 어려운 까닭</h4>
+      <p>
+        연주하면서 노래하면 전혀 다른 두 체계가 같은 박을 나눠 써요. <strong>손</strong>(동작의 기억, 코드 폼, 스트로크)과 <strong>목소리</strong>(호흡, 음높이, 가사)예요. 작업 기억은 <em>새로운</em> 동작 두 가지를 한꺼번에 세세히 다룰 수 없어요.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>적어도 한쪽은 저절로</strong> 목소리와 손이 부딪치는 것은 뇌가 아직 둘 다 신경 써서 움직이기 때문이에요. 반주(또는 노래)를 계단 오르듯 저절로 할 수 있을 때까지 연습하세요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>음높이보다 리듬 먼저</strong> 막히는 까닭은 대개 틀린 음이 아니라 리듬이에요! 가사의 음절이 스트로크나 타건 사이에 오면 손이 멈춰요. 두 리듬을 먼저 정리해 두세요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>처음에는 ‘라’나 ‘루’로</strong> 가사를 외우는 데는 뇌의 힘이 많이 들어요. 처음에는 멜로디를 한 음절로 노래하면 음높이와 그루브에 집중할 수 있어요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>함께 쓰는 박 하나</strong> 발로 가볍게 치는 박이나 메트로놈을 기준으로 삼으세요. 목소리가 손을 따라가거나 손이 목소리를 기다리는 것이 아니라, <em>둘 다</em> 박에 맞춰요.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 다섯 단계로 효과 있게 연습하기</span>
+        <span class="k-ratio-chip">한 걸음씩 가는 방법</span>
+      </div>
+      <h4>어떤 노래에나 쓸 수 있는 확실한 다섯 단계</h4>
+      <p>
+        매번 첫 마디부터 다시 시작해 똑같은 곳에서 막히는 대신, 다섯 단계로 나눠 연습하세요.
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. 대화 테스트 (손을 저절로):</strong> 반주 패턴만 1~2분 되풀이하면서 소리 내어 20까지 세거나 이야기할 수 있게 해요. 말할 때 손이 흐트러지면 악기만 5분 더 연습하세요.
+        </li>
+        <li>
+          <strong>2. 가사를 리듬대로 말하기:</strong> 코드를 연주하면서 <strong>가사를 리듬에 꼭 맞춰</strong> 편한 높이로 말해요. 멜로디가 없어서 어느 음절이 박에 오고 어느 음절이 박 사이에 오는지 바로 알 수 있어요.
+        </li>
+        <li>
+          <strong>3. 표지 정하기:</strong> 맞출 자리를 구체적으로 정해요. <em>‘“밤”에서 엄지로 베이스’</em>, <em>‘“하늘”은 2와 3 사이의 업 스트로크’</em>처럼요. 뇌는 구체적인 표지가 있으면 동작을 훨씬 쉽게 맞춰요!
+        </li>
+        <li>
+          <strong>4. 반주를 줄이고 1~2마디 되풀이하기:</strong> 처음에는 <strong>첫 박에 코드를 한 번만</strong> 치고 그 위에서 자유롭게 노래해요. 안정되면 3박을 더하고, 마지막에 스트로크나 아르페지오를 모두 되돌려요. 언제나 1~2마디씩 짧게 되풀이하세요!
+        </li>
+        <li>
+          <strong>5. 느린 동작 (60%)과 ‘소리 없이 노래하기’:</strong> 템포를 절반 가까이 낮춰요. 어려운 시작 부분에서는 먼저 연주하면서 머릿속으로 노래하고, 그다음 작게 허밍하고, 마지막에 보통 목소리로 불러요.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. 손과 목소리를 따로 움직이는 매일 연습</span>
+        <span class="k-ratio-chip">바로 해 볼 수 있어요</span>
+      </div>
+      <h4>손과 목소리의 독립을 위한 연습 6가지</h4>
+      <p>
+        레퍼토리를 시작하기 전에 한두 가지를 5~8분만 해도, 그냥 되풀이하는 것보다 훨씬 빨리 몸에 익어요.
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>연습 1 – 말하기, 세기:</strong> 매끄러운 네 코드(<code>I – V – vi – IV</code>)를 안정되게 연주하면서 글을 소리 내어 읽거나 20부터 1까지 거꾸로 세요. 그루브는 조금도 흔들리지 않게 하세요.
+        </li>
+        <li>
+          <strong>연습 2 – 첫 박만 치기:</strong> 코드마다 첫 박에 한 번만 치고(온음표) 그 울림 위에서 1절을 끝까지 불러요. 프레이징, 숨, 차분한 코드 바꾸기에 좋은 연습이에요.
+        </li>
+        <li>
+          <strong>연습 3 – 지속음 위에서 노래하기:</strong> 근음과 5도(<code>C3 + G3</code>)를 악기로 길게 울리고 그 위에서 멜로디나 음정을 노래해요. 손동작에 신경 쓰지 않고 음높이의 독립을 길러요.
+        </li>
+        <li>
+          <strong>연습 4 – 먼저 들어가기와 ‘4&’의 함정:</strong> 팝과 소울의 노래는 반 박 <em>일찍</em>(<code>‘4&’</code>에서) 들어올 때가 많아요. 기타나 피아노의 코드는 첫 박에서 바뀌어요. 4분음표를 치면서 꼭 ‘&’에서 시작하는 프레이즈를 노래하세요.
+        </li>
+        <li>
+          <strong>연습 5 – 움직이는 베이스, 머무는 목소리:</strong> 간단한 베이스 움직임(예: <code>C – F – G – C</code>)을 연주하면서 목소리는 한 음(<code>G</code>, F 위에서는 잠깐 9도가 돼요)을 길게 끌어요. 거꾸로 코드를 길게 울리며 음계를 오르내리는 것도 좋은 연습이에요.
+        </li>
+        <li>
+          <strong>연습 6 – 20초 녹음 확인:</strong> 짧은 반복을 휴대폰으로 녹음해서 바로 들어 보세요. 밖에서 들으면 빠진 박이나 빨라진 곳을 금방 찾아요.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 연습 1: 말하기를 위한 그루브</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ 연습 3: 지속음 + 멜로디</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ 연습 4: 박과 먼저 들어가기</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ 연습 5: 움직이는 베이스, 머무는 음</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 악기별 요령과 흔한 함정</span>
+        <span class="k-ratio-chip">기타, 피아노, 목소리</span>
+      </div>
+      <h4>몇 주의 고생을 덜어 주는 악기별 요령</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>기타: 추를 멈추지 않기</strong> 스트로크하는 팔은 멈추지 않는 메트로놈의 추예요(<em>다운 – 업 – 다운 – 업</em>). 쉼표에서도, 노래가 어긋나게 들어오는 곳에서도 팔을 계속 움직이고 줄에 닿지 않게 헛쳐요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>피아노: 리듬을 하나씩 쌓기</strong> 처음에는 <em>첫 박에 왼손 근음 + 노래</em>만 해요. 그다음 오른손의 차분한 3화음을 1박과 3박에 더해요. 잘게 나눈 8분음표나 대선율은 맨 마지막이에요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>편하게 부를 수 있는 높이로 조옮김하기</strong> 너무 높은 음에서 힘이 들어가면 손도 금방 흐트러져요. 망설이지 말고 <strong>카포</strong>를 쓰거나 반음 ±2개쯤 옮겨서 목소리가 편한 높이로 맞추세요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>숨 쉬는 자리도 음표처럼 정해 두기</strong> 막히는 일은 마디 가운데보다 줄과 줄 사이에서 더 자주 생겨요! 후렴 앞에 4분음표 하나만큼 숨 쉴 틈을 일부러 넣으세요. 그동안 악기는 차분히 이어 가요.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscher 요령:</strong> <strong>계이름</strong>이나 <strong>멜로디</strong> 연습에서 건반을 누르기 <em>전에</em> 문제 음을 소리 내어 불러 보세요. 귀, 목소리, 손이 하나로 이어져요.</p>
+    </article>
+  `;
 }
 });

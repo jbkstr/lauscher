@@ -24,7 +24,8 @@ registerArticle({
     el: "Φρασεολογία της τζαζ και swing",
     fi: "Jazzfraseeraus ja swing",
     pt: "Fraseado de jazz e swing",
-    ja: "ジャズのフレージングとスウィング"
+    ja: "ジャズのフレージングとスウィング",
+    ko: "재즈 프레이징과 스윙"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή swing όγδοα",
     fi: "Sointusävelet, kromaattiset lähestymiset, synkoopit sekä suorat ja kolmimuunteiset kahdeksasosat",
     pt: "Notas do acorde, aproximações cromáticas, síncopes e colcheias retas ou com swing",
-    ja: "コードの音、半音のアプローチ、シンコペーション、イーブンとスウィングの8分音符"
+    ja: "コードの音、半音のアプローチ、シンコペーション、イーブンとスウィングの8分音符",
+    ko: "코드톤, 어프로치, 당김음, 스트레이트와 스윙 8분음표"
   }),
   tag: text({
     "de": "Jazz & Melodie",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Τζαζ και μελωδία",
     fi: "Jazz ja melodia",
     pt: "Jazz e melodia",
-    ja: "ジャズとメロディ"
+    ja: "ジャズとメロディ",
+    ko: "재즈와 멜로디"
   }),
   render: articleBody(html({
     de: `
@@ -504,6 +507,29 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ 同じフレーズ：スウィング</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ スウィングのメロディだけ</button>
           <p><strong>練習のためのメモ：</strong>ここで使う2:1の比（3連符の4分音符＋8分音符のような形）は、耳の練習のための簡単なモデルです。実際のジャズのスウィングは、決まった網目ではありません。テンポ、スタイル、フレーズによって、軽くも、深くも、まっすぐにもなります。書き取りでは、どちらも同じ8分音符で書きます。</p>
+        </div>
+      </div>`,
+    ko: `
+      <div class="article-body">
+        <h2>코드톤과 목표 음</h2>
+        <p class="article-lead">재즈 멜로디는 음계를 아무렇게나 돌아다니지 않아요. 코드의 뚜렷한 기준점, 무엇보다 3음과 7음을 향해 가요. Cmaj7 위의 모티프가 장7도 음 B에 내려앉으면 바로 재즈다운 색이 들려요.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Cmaj7 위의 모티프 (목표 음 B)</button>
+          <p>첫 음부터 귀 기울여 듣고, 프레이즈가 어느 코드톤에서 쉬는지 확인해 보세요.</p>
+        </div>
+        <h3>반음계 어프로치 노트와 당김음</h3>
+        <p>목표 음에 더 재미있게 닿으려고, 음계 밖의 음을 반음 아래나 위에 먼저 넣을 때가 많아요. G 앞의 F♯, E 앞의 E♭처럼요. 재즈 프레이즈는 또 약한 박(‘앤드’ 박)에 악센트를 즐겨 두고 다음 박 너머로 이어 붙여요. 이런 당김음이 선에 앞으로 나아가는 힘을 줘요.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ 당김음과 반음계 어프로치</button>
+        <h3>ii–V–I 위의 프레이징</h3>
+        <p>Dm7 – G7 – Cmaj7 연결에서는 길잡이 음이 반음으로 움직여요. F(G7의 7음)가 바로 E(Cmaj7의 3음)로 내려가요. 받아쓰기에서 먼저 코드를 따라가면 많은 목표 음이 저절로 풀려요.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ ii–V–I 위의 스트레이트 프레이즈</button>
+        <h3>스트레이트 8분음표와 스윙: 같은 악보, 다른 연주</h3>
+        <p>재즈에서 스윙 8분음표는 거의 언제나 보통의 고른 8분음표로 적어요. 연주할 때 비로소 같은 박 안에서 길게–짧게 하는 느낌이 생겨요. 쉼표, 붙임줄, 세로줄, 반주는 박자 안의 제자리를 그대로 지켜요.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ 같은 프레이즈: 스트레이트</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ 같은 프레이즈: 스윙</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ 스윙 멜로디만</button>
+          <p><strong>실전에서 중요한 점:</strong> 여기서 쓰는 2:1 비율(4분음표와 8분음표로 된 셋잇단음표 느낌)은 음감 훈련을 위해 단순하게 만든 것이에요. 진짜 재즈의 스윙은 굳은 격자가 아니에요. 빠르기, 스타일, 표현에 따라 더 가볍거나 느긋하거나 날카로워져요. 받아쓰기에서는 두 경우 모두 똑같은 8분음표로 적어요.</p>
         </div>
       </div>`
   }))

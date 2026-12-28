@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 19 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja, cs)
+ * Standardsprache ist Deutsch ("de"); alle 20 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja, cs, ko)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -166,6 +166,16 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "intl",
     tagline: "もう少し、耳をすませて。",
     htmlLang: "ja",
+    available: true,
+    placeholder: false
+  },
+  ko: {
+    code: "ko",
+    nativeName: "한국어",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "intl",
+    tagline: "조금 더 귀 기울여 들어요.",
+    htmlLang: "ko",
     available: true,
     placeholder: false
   },
@@ -364,7 +374,6 @@ function registerColocatedPhrases(entries) {
 // normales Leerzeichen stehen, dürfte der Browser dort trotzdem umbrechen.
 const FRENCH_TYPO_BEFORE_RE = /[ \u00A0\t\r\n]+(?=[:;!?»])/g;
 const FRENCH_TYPO_AFTER_RE = /«[ \u00A0\t\r\n]+/g;
-const _frenchTypographyCache = new WeakMap();
 
 function applyFrenchTypography(text) {
   if (typeof text !== "string" || !/[:;!?«»]/.test(text)) return text;
@@ -386,32 +395,51 @@ function joinJapaneseText(text) {
     .replace(/([\u3040-\u30ff\u4e00-\u9fff]) (?=\d)/g, "$1");
 }
 
+// Koreanisch bricht nur zwischen Wörtern um (word-break: keep-all). Hinter ) ’ ” ′ erlaubt der Browser trotzdem einen
+// Umbruch, dann stünde die Partikel allein in der nächsten Zeile. Ein Wortverbinder (U+2060) hält beides zusammen,
+// ebenso kurze Folgen wie „도~파“ und „솔→미“ sowie Aufzählungen vor dem Mittelpunkt.
+function applyKoreanTypography(text) {
+  if (typeof text !== "string" || !/[)’”′~→·]/.test(text)) return text;
+  const fixPart = (part) => part
+    .replace(/\(으\)로|[)’”′](?=[가-힣])/g, (match) => (match.length > 1 ? match : `${match}\u2060`))
+    .replace(/([가-힣]♯?)([~→])(?=[가-힣])/g, "$1\u2060$2\u2060")
+    .replace(/([가-힣])·(?=[가-힣\d])/g, "$1\u2060·");
+  if (text.indexOf("<") === -1) return fixPart(text);
+  return text.split(/(<[^>]*>)/).map((part) => (part.charAt(0) === "<" ? part : fixPart(part))).join("")
+    .replace(/([)’”′](?:<\/[a-z]+>)+)(?=[가-힣])/g, "$1\u2060");
+}
+
+const LANGUAGE_TYPOGRAPHY = { fr: applyFrenchTypography, ko: applyKoreanTypography };
+const _typographyCaches = { fr: new WeakMap(), ko: new WeakMap() };
+
 /**
- * Wendet applyFrenchTypography auf alle Texte eines Objekts/Arrays an (Ergebnis wird je Objekt gemerkt).
- * Funktionen in Objekten (z. B. `render: () => \`…\`` der Artikel) werden so umhüllt, dass ihr Ergebnis
- * ebenfalls angepasst wird.
+ * Wendet die Typografie einer Sprache (LANGUAGE_TYPOGRAPHY) auf alle Texte eines Objekts/Arrays an, das Ergebnis wird
+ * je Objekt gemerkt. Andere Sprachen kommen unverändert zurück. Funktionen in Objekten (z. B. `render: () => \`…\``
+ * der Artikel) werden so umhüllt, dass ihr Ergebnis ebenfalls angepasst wird.
  */
-function applyFrenchTypographyDeep(value) {
-  if (typeof value === "string") return applyFrenchTypography(value);
+function applyLanguageTypographyDeep(value, lang) {
+  const fix = LANGUAGE_TYPOGRAPHY[lang];
+  if (!fix) return value;
+  if (typeof value === "string") return fix(value);
   if (typeof value === "function") {
     const fn = value;
-    return function frenchTypographyWrapped(...args) {
-      return applyFrenchTypographyDeep(fn.apply(this, args));
+    return function typographyWrapped(...args) {
+      return applyLanguageTypographyDeep(fn.apply(this, args), lang);
     };
   }
   if (!value || typeof value !== "object") return value;
-  const cached = _frenchTypographyCache.get(value);
+  const cached = _typographyCaches[lang].get(value);
   if (cached) return cached;
   let out;
   if (Array.isArray(value)) {
-    out = value.map(applyFrenchTypographyDeep);
+    out = value.map((item) => applyLanguageTypographyDeep(item, lang));
   } else if (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null) {
     out = {};
-    for (const [k, v] of Object.entries(value)) out[k] = applyFrenchTypographyDeep(v);
+    for (const [k, v] of Object.entries(value)) out[k] = applyLanguageTypographyDeep(v, lang);
   } else {
     return value;
   }
-  _frenchTypographyCache.set(value, out);
+  _typographyCaches[lang].set(value, out);
   return out;
 }
 
@@ -422,7 +450,7 @@ function applyFrenchTypographyDeep(value) {
 function registerCompiledLanguagePack(langCode, pack = {}) {
   const code = normalizeAppLanguage(langCode);
   if (!pack || typeof pack !== "object") return;
-  if (code === "fr") pack = applyFrenchTypographyDeep(pack);
+  pack = applyLanguageTypographyDeep(pack, code);
 
   if (pack.staticStrings && typeof pack.staticStrings === "object") {
     for (const [key, text] of Object.entries(pack.staticStrings)) {
@@ -597,7 +625,7 @@ function tr(deText, enText, extraMap = null) {
   if (lang === "de") return deText;
   if (lang === "en") return enText;
   if (extraMap && typeof extraMap === "object" && Object.prototype.hasOwnProperty.call(extraMap, lang)) {
-    return lang === "fr" ? applyFrenchTypography(extraMap[lang]) : extraMap[lang];
+    return LANGUAGE_TYPOGRAPHY[lang] ? LANGUAGE_TYPOGRAPHY[lang](extraMap[lang]) : extraMap[lang];
   }
   const dict = TRANSLATIONS_BY_LANG[lang];
   if (dict) {
@@ -633,15 +661,54 @@ function pickPluralForm(count, forms) {
  */
 function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   const tpl = tr(deTemplate, enTemplate, extraMap);
-  return String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
+  return resolveKoreanParticles(String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
     if (!Object.prototype.hasOwnProperty.call(vars, k)) return "";
     return forms ? pickPluralForm(vars[k], forms.split("|")).replace("#", String(vars[k])) : String(vars[k]);
-  });
+  }));
 }
 
-/** Grundton eines Akkords. Finnisch, Portugiesisch und Japanisch unterscheiden ihn (pohjasävel, fundamental, 根音) vom Grundton einer Tonleiter (perussävel, tônica, 主音). */
+const KOREAN_PARTICLE_PATTERN = /([^\s])(은\(는\)|이\(가\)|을\(를\)|과\(와\)|\(으\)로|이에요\(예요\)|이었어요\(였어요\)|이어야\(여야\))/g;
+const KOREAN_PARTICLE_FORMS = {
+  "은(는)": ["은", "는"], "이(가)": ["이", "가"], "을(를)": ["을", "를"], "과(와)": ["과", "와"], "(으)로": ["으로", "로"],
+  "이에요(예요)": ["이에요", "예요"], "이었어요(였어요)": ["이었어요", "였어요"], "이어야(여야)": ["이어야", "여야"]
+};
+
+/**
+ * Endlaut eines gesprochenen koreanischen Worts: "" für Vokal, "l" für ㄹ, "c" für andere Konsonanten, null wenn unklar.
+ * Tonnamen (C, F♯, B♭3), Akkordkürzel (Am7) und Zahlen zählen so, wie man sie auf Koreanisch spricht.
+ */
+function getKoreanFinalSound(text) {
+  const plain = String(text).replace(/<[^>]*>/g, "").replace(/[\u200B\u2060\u2066-\u2069]/g, "");
+  // Ein Klammerzusatz wird nicht mitgesprochen: „장3도 (M3)“ endet auf 도.
+  const word = plain.replace(/[\s’”'"]+$/, "").replace(/\s*\([^()]*\)$/, "").replace(/[\s’”'")\]]+$/, "");
+  const last = word.slice(-1);
+  const code = last.charCodeAt(0) - 0xAC00;
+  if (code >= 0 && code < 11172) return code % 28 === 0 ? "" : code % 28 === 8 ? "l" : "c";
+  if (/(?:^|[^A-Za-z])dB$/.test(word)) return "l";
+  if (/(?:Hz|ms|%)$/.test(word)) return "";
+  if (/[178]/.test(last)) return "l";
+  if (/[036♯#♭]/.test(last)) return "c";
+  if (/[2459°]/.test(last)) return "";
+  if (/(?:^|[^A-Za-z])[A-KO-QS-Z]m?$/.test(word) || /[♯♭]m$/.test(word)) return "";
+  if (/(?:^|[^a-z])[LR]$/.test(word)) return "l";
+  if (/(?:^|[^a-z])[MN]$/.test(word)) return "c";
+  return null;
+}
+
+/** Koreanisch: „{note}은(는)“ nach dem Einsetzen auf die Partikel kürzen, die zum Endlaut passt. */
+function resolveKoreanParticles(text) {
+  if (getAppLanguage() !== "ko") return text;
+  return applyKoreanTypography(text.replace(KOREAN_PARTICLE_PATTERN, (match, prev, particle, offset) => {
+    const sound = getKoreanFinalSound(text.slice(0, offset) + prev);
+    if (sound === null) return match;
+    const closed = sound === "c" || (sound === "l" && particle !== "(으)로");
+    return prev + KOREAN_PARTICLE_FORMS[particle][closed ? 0 : 1];
+  }));
+}
+
+/** Grundton eines Akkords. Finnisch, Portugiesisch, Japanisch und Koreanisch unterscheiden ihn (pohjasävel, fundamental, 根音, 근음) vom Grundton einer Tonleiter (perussävel, tônica, 主音, 으뜸음). */
 function getChordRootLabel(enText = "Root") {
-  const own = { fi: "Pohjasävel", pt: "Fundamental", ja: "根音" };
+  const own = { fi: "Pohjasävel", pt: "Fundamental", ja: "根音", ko: "근음" };
   return enText === "Chord Root" ? tr("Grundton", "Chord Root", own) : tr("Grundton", "Root", own);
 }
 

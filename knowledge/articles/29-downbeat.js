@@ -24,7 +24,8 @@ registerArticle({
     "el": "Πού είναι το ένα;",
     fi: "Missä ykkönen on?",
     pt: "Onde está o “1”?",
-    ja: "1拍目はどこ？"
+    ja: "1拍目はどこ？",
+    ko: "첫 박은 어디일까요?"
   }),
   subtitle: text({
     "de": "Steig mitten im Groove ein und finde den Taktanfang.",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Μπες στη μέση του γκρουβ και βρες την αρχή του μέτρου.",
     fi: "Hyppää grooveen keskellä tahtia ja etsi ykkönen.",
     pt: "Entre no meio de um groove e encontre o primeiro tempo do compasso.",
-    ja: "グルーヴの途中から入って、1拍目を見つける"
+    ja: "グルーヴの途中から入って、1拍目を見つける",
+    ko: "그루브 한가운데로 들어가서 마디의 시작을 찾아보세요."
   }),
   tag: text({
     "de": "Puls & Takt",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Παλμός και μέτρο",
     fi: "Perussyke ja tahti",
     pt: "Pulso e compasso",
-    ja: "拍と拍子"
+    ja: "拍と拍子",
+    ko: "박과 박자"
   }),
   render: articleBody(html({
     de: `
@@ -941,6 +944,52 @@ registerArticle({
 
         <h3>次の曲で試してみる</h3>
         <p>まず、数えずに拍を取ります。ベースのパターンが始めに戻るところや、コードが変わるところに耳をすませましょう。そこを1として、何小節か数え続けます。次にめぐってきたときも、合っていますか？ 一定の拍だけのときは、いくつもの数え方が合うことがあります。そのときは、ほかの楽器が入ってくるのを待ちましょう。</p>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">듣기 실험</span>
+        <h2>발은 벌써 까딱까딱해요. 그런데 ‘하나’는 언제 말할까요?</h2>
+        <p class="article-lead">라디오를 켜요. 밴드는 벌써 연주하고 있고, 몇 초 지나면 저절로 박을 타요. 이제 맞는 순간에 “하나” 하고 말해 보세요. 새 마디가 어디서 시작하는지 무엇이 알려 줄까요?</p>
+        <div class="article-highlight-box">
+          <h3>마디 중간에 들어가기</h3>
+          <p>하이햇의 고르고 밝은 소리에 맞춰 발을 까딱이세요. 발은 계속 움직이고, 손으로는 첫 박이라고 생각하는 곳만 두드리세요. 발 네 번에 손 한 번이에요.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>그루브 A</span><span class="demo-action">재생</span></button>
+          <p>이 부분은 1박, 2박, 3박, 4박 가운데 어디에서 시작하나요? 정답을 보기 전에 편하게 한 번 더 들어 보세요.</p>
+        </div>
+
+        <h3>악기마다 알려 주는 것</h3>
+        <p>여기서는 <strong>하이햇</strong>이 기본 박을 줘요. 소리가 똑같은 간격으로 와요. <strong>4/4박자</strong>에서는 이 소리를 네 개씩 한 묶음으로 묶어요. 묶음마다 첫 번째가 첫 박이에요.</p>
+        <p><strong>스네어</strong>는 힘찬 박수처럼 들려요. 이 그루브에서는 2박과 4박에 있어요. 박수 소리마다 번갈아 “둘”, “넷”이라고 말해 보세요. 둘을 바꿔 말해도 스네어에는 여전히 맞아요.</p>
+        <p>이제 낮은 <strong>킥 드럼</strong>을 들어 보세요. 한 번은 하나만 치고, 다른 때는 두 번을 바짝 붙여 쳐요. 어느 쪽이 피아노와 함께 울리나요?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>그루브 A의 정답과 함께 세기</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p><strong>2박</strong>에서 들어가요. “둘 – 셋 앤드 – 넷 – <strong>하나</strong>”로 세어 보세요. ‘앤드’에서 두 번째 낮은 소리가 들려요. 발은 같은 빠르기를 지켜요. 네 번째 발에서야 피아노가 킥 하나와 함께 들려요.</p>
+            <p>이번에는 밝은 나무 소리가 첫 박마다 표시해 줘요. 숫자가 마디의 어디인지 보여 줘요.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>그루브 A 함께 세기</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">재생</span></button>
+          </div>
+        </details>
+
+        <h3>첫 박은 꼭 가장 커야 할까요?</h3>
+        <p>아니에요. 첫 박은 마디 안의 자리예요. 밴드는 거기서 여리게 연주해도 되고 아예 쉬어도 돼요. 한 번 큰 소리로 “하나, 둘, 셋, 넷” 세어 보세요. 다음에는 “하나”를 마음속으로만 생각하고 “둘”부터 다시 소리 내어 말해요. 빠진 하나의 자리는 발이 지켜 줘요.</p>
+
+        <div class="article-highlight-box">
+          <h3>첫 박에 킥이 없는 예도 해 보기</h3>
+          <p>두 번째 부분은 다른 곳에서 시작해요. 킥 드럼은 두 번 붙여 치는 소리만 내요. 다시 첫 박에 두드리세요. 음원은 몇 박에서 들어가나요?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>그루브 B</span><span class="demo-action">재생</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>그루브 B의 정답과 함께 세기</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>두 번 붙은 소리가 <strong>3박</strong>을 알려 줘요. “셋 앤드 – 넷 – <strong>하나</strong>”로 세어 보세요. 피아노는 벌써 세 번째 발에서 들어와요. 킥 드럼은 쉬지만 거기서 새 마디가 시작돼요.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>그루브 B 함께 세기</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">재생</span></button>
+          </div>
+        </details>
+
+        <h3>다음에 듣는 노래에서는?</h3>
+        <p>처음에는 세지 말고 박만 타세요. 그다음 베이스 무늬가 처음부터 다시 시작하는 곳이나 코드가 바뀌는 곳을 들어 보세요. 거기를 ‘하나’로 놓고 몇 마디 세어 보세요. 다음 바퀴에도 맞나요? 고른 박만 들릴 때는 여러 가지로 셀 수 있어요. 다른 성부가 들어올 때까지 기다려 보세요.</p>
       </div>
     `
   }))

@@ -65,6 +65,15 @@ Full license text: see SIL Open Font License Version 1.1 below / in Lauscher San
 
 Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)`;
 
+const LAUSCHER_OFL_KOREAN_HEADER = `Lauscher Sans KR — Customized derivative for Lauscher (2026)
+Based on NanumSquareRound by NAVER Corporation and Sandoll Communications (https://hangeul.naver.com/font),
+licensed under the SIL Open Font License, Version 1.1.
+Reserved Font Names of the original typeface are not used in this modified version.
+Full license text: see SIL Open Font License Version 1.1 below / in Lauscher Sans.
+
+Copyright (c) 2010, NAVER Corporation (https://www.navercorp.com/) with Reserved Font Name Nanum, Naver Nanum, NanumGothic, Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen, Naver NanumGothicEco, NanumGothicEco, Naver NanumMyeongjoEco, NanumMyeongjoEco, Naver NanumGothicLight, NanumGothicLight, NanumBarunGothic, Naver NanumBarunGothic, NanumSquareRound, NanumBarunPen, MaruBuri, NanumSquareNeo
+Copyright (c) 2017 NAVER Corporation. All rights reserved. Font designed by Sandoll Communications Inc.`;
+
 const LAUSCHER_OFL_1_1_TEXT = `Lauscher Sans — Customized derivative for Lauscher (2026)
 Based on Andika 7.000 by SIL International (https://software.sil.org/andika/),
 licensed under the SIL Open Font License, Version 1.1.
@@ -742,6 +751,19 @@ const LAUSCHER_LEGAL_DOCS = {
 
   <article class="legal-license-card">
     <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans KR (koreanische Zeichen, abgeleitet von NanumSquareRound)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Koreanische Zeichen der App-Schriftart (Regular + Bold, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Abgeleitet von NanumSquareRound, Copyright © 2010, 2017 NAVER Corporation, gestaltet von Sandoll Communications (<a href="https://hangeul.naver.com/font" target="_blank" rel="noopener">hangeul.<wbr>naver.com/<wbr>font</a>), lizenziert unter der SIL Open Font License 1.1. <strong>Bearbeitet:</strong> Für Lauscher wurden nur die koreanischen Zeichen übernommen, die Zeilenmetriken an Lauscher Sans angeglichen und die Schrift als WOFF2 komprimiert.</p>
+    <details class="legal-license-details">
+      <summary>Lizenzhinweis anzeigen (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_KOREAN_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
       <strong class="legal-license-name">Accurate-Salamander Grand Piano (Klavier-Samples)</strong>
       <span class="legal-license-badge">CC BY 3.0</span>
     </div>
@@ -854,6 +876,19 @@ ${LAUSCHER_MIT_BODY}</div>
     <details class="legal-license-details">
       <summary>Show license notice (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_JAPANESE_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans KR (Korean characters, derived from NanumSquareRound)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Korean characters of the app typeface (Regular + Bold, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Derived from NanumSquareRound, Copyright © 2010, 2017 NAVER Corporation, designed by Sandoll Communications (<a href="https://hangeul.naver.com/font" target="_blank" rel="noopener">hangeul.<wbr>naver.com/<wbr>font</a>), licensed under the SIL Open Font License 1.1. <strong>Modified:</strong> for Lauscher, only the Korean characters were kept, vertical metrics were matched to Lauscher Sans and the font was compressed as WOFF2.</p>
+    <details class="legal-license-details">
+      <summary>Show license notice (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_KOREAN_HEADER}</div>
     </details>
   </article>
 

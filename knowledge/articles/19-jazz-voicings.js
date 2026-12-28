@@ -24,7 +24,8 @@ registerArticle({
     el: "Άκου voicings της τζαζ",
     fi: "Jazzhajotusten kuuleminen",
     pt: "Ouvir voicings de jazz",
-    ja: "ジャズのヴォイシングを聴く"
+    ja: "ジャズのヴォイシングを聴く",
+    ko: "재즈 보이싱 듣기"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Πώς η τρίτη και η εβδόμη πλάθουν τον ήχο και πότε μετράει η πέμπτη",
     fi: "Miten terssi ja septimi muovaavat sointia ja milloin kvintillä on merkitystä",
     pt: "Como a terça e a sétima definem o som e quando a quinta é importante",
-    ja: "3度と7度がどう響きを決めるか、5度が大切なのはいつか"
+    ja: "3度と7度がどう響きを決めるか、5度が大切なのはいつか",
+    ko: "3음과 7음이 소리를 어떻게 정하는지, 5음은 언제 결정적인지"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Αρμονία της τζαζ",
     fi: "Jazzharmonia",
     pt: "Harmonia do jazz",
-    ja: "ジャズの和声"
+    ja: "ジャズの和声",
+    ko: "재즈 화성"
   }),
   render: articleBody(html({
     de: `
@@ -467,6 +470,27 @@ registerArticle({
           <p>この減5度が、ハーフディミニッシュの決め手です。</p>
         </div>
         <p>maj9、7♭9、7♯9をもっと練習するなら、「コード（同時）」のレベル4へどうぞ。</p>
+      </div>`,
+    ko: `
+      <div class="article-body">
+        <h2>코드 하나, 배치 두 가지</h2>
+        <p class="article-lead">보이싱은 코드톤을 성부에 나누어 놓는 방법이에요. C7을 두 번 들어 보세요. 근음 C는 베이스에 그대로 있어요. 어느 음이 위로 옮겨 가나요?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 좁게</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 넓게</button>
+          <p>3음 E가 한 옥타브 위로 뛰어요. 이제 7음 B♭이 3음 아래에 있어요.</p>
+        </div>
+        <h3>빼도 되는 음</h3>
+        <p>두 예 모두 5음 G가 없어요. C 위의 장3도와 단7도만으로도 C7인 것을 알아들을 수 있어요. 7음을 반음 올리면 Cmaj7이 돼요. 장9도 음 D를 더하면 Cmaj9가 돼요.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ 5음을 뺀 Cmaj9</button>
+        <h3>반음 하나가 결정할 때</h3>
+        <p>다음 두 소리에서는 근음, 단3도, 단7도가 그대로예요. 다른 음 사이에 있는 5음 G를 따라가 보세요. 두 번째 예에서는 반음 내려가요.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>감5도가 되어야 비로소 하프 디미니쉬드 코드로 들려요.</p>
+        </div>
+        <p>maj9, 7♭9, 7♯9는 ‘코드 (동시에)’ 연습의 레벨 4에서도 연습할 수 있어요.</p>
       </div>`
   }))
 });

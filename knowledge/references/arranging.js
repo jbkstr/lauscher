@@ -2784,5 +2784,162 @@ registerRenderers("arranging", {
       </div>
     </article>
   `;
+},
+  ko: function renderArrangingReferenceHTML_KO() {
+  return `
+    <!-- 1. What Is Arranging? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. 편곡이란?</span>
+        <span class="k-ratio-chip">스케치에서 총보까지</span>
+      </div>
+      <h4>음악의 아이디어를 살아 있는 소리의 풍경으로 바꾸는 기술</h4>
+      <p>
+        <strong>작곡</strong>이 곡의 설계도(중심 멜로디, 기본 코드, 가사)라면, <strong>편곡</strong>은 건물, 조명, 색, 무대 연출 전부예요. <em>누가, 무엇을, 언제, 어느 옥타브에서, 어떤 리듬과 셈여림과 음색으로 연주할까요?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>악기와 음색</strong> 주선율, 베이스 라인, 화음의 바탕, 리듬을 어느 악기나 목소리가 맡을지, 음색이 어떻게 섞일지 정해요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>구성과 흐름</strong> 조용한 인트로에서 벌스를 지나 절정, 브리지, 아웃트로까지 감정의 흐름을 만들어요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>음역과 보이싱</strong> 저음, 따뜻한 중음, 반짝이는 고음으로 음을 나눠서 모든 악기가 뭉개지지 않고 들리게 해요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>짜임새, 대화, 빈자리</strong> 모두 함께 연주하는 곳(<em>투티</em>), 노래가 쉬는 틈에 악기 하나가 대답하는 곳, 고요함으로 소름이 돋는 곳을 정해요.
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Purpose & Applications -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. 목적과 실제 쓰임</span>
+        <span class="k-ratio-chip">편곡하는 까닭</span>
+      </div>
+      <h4>편곡은 무엇을 위한 것이고, 왜 그렇게 중요할까요?</h4>
+      <p>
+        네 코드로 된 똑같은 노래가 <strong>조용한 피아노 발라드</strong>, <strong>신나는 펑크 곡</strong>, <strong>4성부 아카펠라 합창</strong>, <strong>웅장한 영화 음악</strong>이 될 수 있어요. 장르, 감정의 무게, 듣기 편한 정도를 정하는 것이 편곡이에요.
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. 귀를 이끌기:</strong> 사람의 귀가 또렷이 따라갈 수 있는 것은 많아야 <strong>한꺼번에 2~3가지</strong>예요. 좋은 편곡은 노래나 주선율이 다른 소리에 묻히지 않도록 중음에 자리를 비워 줘요.
+        </li>
+        <li>
+          <strong>2. 감정과 양식 전하기:</strong> 길게 끄는 현악기는 따뜻함과 넓이를, 짧은 금관의 한 방은 힘을, 손가락으로 뜯는 기타 하나는 친밀함과 섬세함을 만들어요.
+        </li>
+        <li>
+          <strong>3. 귀를 지루하지 않게 하기 (겹겹이 쌓기):</strong> 첫 마디부터 모든 악기가 계속 울리면 30초쯤 뒤 귀가 익숙해져 버려요. 단락마다 소리를 더하고 덜면 후렴도 벌스도 새롭게 들려요.
+        </li>
+        <li>
+          <strong>4. 실제 편성에 맞추기:</strong> 학교 밴드, 현악 4중주, 혼성 합창, 빅 밴드, 피아노 독주. 편곡은 곡을 실제 악기와 음역과 연주자에게 맞춰요.
+        </li>
+        <li>
+          <strong>5. 이음매와 ‘음악의 풀’:</strong> 여린내기, 드럼 필인, 베이스의 움직임, 크레셴도, 갑작스러운 쉼(<em>브레이크</em>)이 단락을 이어 줘서 모든 넘어감이 자연스럽게 느껴져요.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. The 4 Musical Layers -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. 네 층으로 생각하기</span>
+        <span class="k-ratio-chip">음악의 역할</span>
+      </div>
+      <h4>거의 모든 편곡에 있는 중요한 역할 4가지</h4>
+      <p>
+        팝이든 재즈든 오케스트라든, 알아듣기 쉬운 편곡은 악기를 <strong>또렷한 네 가지 역할</strong>로 나눠요.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. 주인공 (전경):</strong> 주선율과 이야기를 맡는 노래나 솔로 악기예요. 다른 모든 것이 이 선율을 받쳐요.</li>
+        <li><strong>2. 바탕 (베이스와 그루브):</strong> 저음(일렉트릭 베이스, 더블베이스, 튜바, 피아노의 왼손)이 드럼이나 타악기와 맞물려 근음과 리듬을 받쳐요.</li>
+        <li><strong>3. 화음의 바탕과 반주 (중경):</strong> 현악기, 합창, 오르간이나 신시사이저의 긴 소리, 리듬 있는 기타나 피아노 코드가 화음의 색과 따뜻함을 더해요.</li>
+        <li><strong>4. 대선율, 필인, ‘귀를 위한 간식’:</strong> 주선율이 숨 쉬는 틈에 넣는 짧은 대답, 대선율, 높은 반짝임이에요.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. 뼈대만 (멜로디와 근음)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. 네 층의 편곡 (그루브 + 패드 + 필인)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, Voicings & Frequency Separation -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. 음역과 보이싱</span>
+        <span class="k-ratio-chip">맑을까, 뭉개질까?</span>
+      </div>
+      <h4>맑게 들리는 편곡과 뭉개지는 편곡의 차이</h4>
+      <p>
+        가장 흔한 함정은 피아노, 기타, 현악기가 모두 똑같은 가운데 옥타브(<code>C3–C4</code>)에서 두꺼운 화음을 연주하는 거예요. 서로를 가리고 노래의 자리도 없어져요.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>배음의 규칙 (저음은 넓게, 고음은 좁게):</strong> <code>C3</code> 아래에서는 가까운 음들이 청각의 같은 임계 대역에 들어가요. 저음의 좁은 3도나 2도는 뭉개져서 우르릉거려요(<em>저음역 음정 한계</em>). 낮은 음역은 <strong>근음, 옥타브, 5도</strong>로 받치고, 3음, 7음, 텐션(<code>9, 11, 13</code>)은 중음과 고음에 두세요.</li>
+        <li><strong>밀집배치와 개리배치 / 드롭 2:</strong> 빽빽한 네 음 화음에서 위에서 두 번째 음을 한 옥타브 내리면(<em>드롭 2</em>) 현악기, 관악기, 합창에서 풍성하고 넓은 영화 같은 소리가 바로 생겨요.</li>
+        <li><strong>리듬으로 서로 채우기:</strong> 두 악기의 음역이 비슷하면 리듬을 대조시키세요. 예를 들어 온음표로 길게 끄는 현악기에 톡톡 끊는 16분음표 어쿠스틱 기타를 맞춰요.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ 뭉개짐: 저음에 몰린 좁은 3도</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ 맑음: 넓은 보이싱 (저음은 넓게, 고음은 다채롭게)</button>
+      </div>
+    </article>
+
+    <!-- 5. Tension Over Time: Call & Response, Counterpoint & Drops -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. 셈여림과 대화</span>
+        <span class="k-ratio-chip">콜 앤드 리스폰스 • 드롭</span>
+      </div>
+      <h4>4분짜리 곡을 처음부터 끝까지 흥미롭게</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>콜 앤드 리스폰스:</strong> 노래가 프레이즈를 마치고 두 박을 쉬면 그 틈에 관악기의 추임새, 기타 동기, 피아노 필인이 대답해요. 반주가 대화가 돼요.
+        </li>
+        <li>
+          <strong>반진행과 대선율:</strong> 좋은 대선율은 주선율과 <em>반대 방향</em>으로 움직이거나(주선율이 내려갈 때 올라가요), 주선율이 길게 머무는 동안 움직여요.
+        </li>
+        <li>
+          <strong>덜어 내는 힘 (‘드롭’):</strong> 가장 큰 감동은 트랙 다섯 개를 더할 때가 아니라 거의 모든 것을 <strong>갑자기 뺄 때</strong> 오는 일이 많아요. 한 마디 동안 노래와 베이스(또는 킥)만 남긴 다음 모두가 돌아와요.
+        </li>
+        <li>
+          <strong>후렴에서 옥타브 넓히기:</strong> 멜로디를 한 옥타브 위에서 겹치고 베이스를 한 옥타브 내리면 소리가 위아래로 단번에 넓어져요.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ 콜 앤드 리스폰스 (멜로디가 부르고 반주가 대답해요)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ 반진행 (성부가 바깥으로 벌어져요)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonization & 5-Point Checklist -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. 리하모니제이션과 점검표</span>
+        <span class="k-ratio-chip">같은 음에 새로운 빛을</span>
+      </div>
+      <h4>멜로디를 한 음도 바꾸지 않고 감정의 뜻을 바꾸기</h4>
+      <p>
+        특히 표정이 풍부한 기법이 <strong>리하모니제이션</strong>이에요. 멜로디는 100% 그대로 두고 아래의 코드만 바꿔요. 예를 들어 소박한 <code>C 메이저 (I)</code>를 따뜻한 <code>Fmaj7 (IVmaj7)</code>, 달콤 쌉싸름한 <code>Fm6 (iv6)</code>, 풍성한 <code>Am9 (vi9)</code>로 바꿔요.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ 멜로디(E–D–C)와 소박한 3화음 (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ 똑같은 멜로디를 영화처럼 리하모니제이션</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>내 편곡을 위한 5가지 점검:</strong></div>
+        <div>1. <strong>지금 주인공은 누구인가요?</strong> 맨 앞에 나오는 것은 언제나 하나만 두세요.</div>
+        <div>2. <strong>숨 쉴 자리는 어디인가요?</strong> 필인과 대선율은 주선율이 쉬는 곳에 넣으세요.</div>
+        <div>3. <strong>저음이 깔끔한가요?</strong> <code>C3</code> 아래에서는 좁은 3도를 피하고 근음, 5도, 옥타브로 받치세요.</div>
+        <div>4. <strong>벌스와 후렴의 차이가 바로 들리나요?</strong> 음역의 넓이, 리듬의 촘촘함, 악기 수를 다르게 하세요.</div>
+        <div>5. <strong>음소거 테스트:</strong> 트랙 하나를 잠깐 꺼 보세요. 없어도 아쉽지 않다면 또렷한 역할을 주거나 과감히 빼세요!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">앙상블과 오케스트라 보기 →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">화음 진행과 화성 보기 →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">물리와 배음 보기 →</button>
+      </div>
+    </article>
+  `;
 }
 });

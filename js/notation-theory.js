@@ -58,7 +58,7 @@ function notationKeyLabel(signature, minor) {
     return minor ? (state.profile.notation === "intl" ? name : name.toLowerCase()) + "-Moll" : name + "-Dur";
   }
   if (!minor) return code === "Gb" ? getLocalizedNotationKeySigName(code) : getKeyDisplayName(code);
-  if (code === "D#" && lang === "ja") return getKeyDisplayName(code, "minor");
+  if (code === "D#" && (lang === "ja" || lang === "ko")) return getKeyDisplayName(code, "minor");
   // dis-Moll hat im Tonartenkatalog nur die enharmonische Entsprechung es-Moll.
   if (code === "D#") return formatSpelledNotationNote(letter, accidental, 4, false) + " " + tr("Moll", "Minor");
   // Der bestehende Tonartenkatalog indiziert cis und gis über Des und As.

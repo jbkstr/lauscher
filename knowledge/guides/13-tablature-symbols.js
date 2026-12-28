@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
-    ja: "仕組み • タブ譜"
+    ja: "仕組み • タブ譜",
+    ko: "안내 • 타브 악보"
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     el: "Πώς λειτουργούν τα «Σύμβολα παιξίματος»",
     fi: "Näin ”Soittomerkit” toimii",
     pt: "Como funciona “Sinais da tablatura”",
-    ja: "「奏法記号」の仕組み"
+    ja: "「奏法記号」の仕組み",
+    ko: "‘타브 기호’는 이렇게 해요"
   }),
   lead: text({
     "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     el: "Οι αριθμοί δείχνουν πού πιάνεις. Τα σύμβολα δείχνουν πώς παίζεις τη νότα. Εδώ μαθαίνεις και τις δύο μορφές: την έντυπη και αυτή του διαδικτύου.",
     fi: "Luvut kertovat, mihin asetat sormesi. Merkit kertovat, miten soitat sävelen. Täällä opit molemmat muodot: painetun ja sen, miltä merkit näyttävät nettitabulatuureissa.",
     pt: "Os números dizem onde tocar. Os sinais dizem como tocar a nota. Aqui você aprende as duas formas: a impressa e a das tablaturas da internet.",
-    ja: "数字は押さえる場所を、記号は弾き方を示します。ここでは、印刷譜の形と、ネットのタブ譜での形の両方を覚えます。"
+    ja: "数字は押さえる場所を、記号は弾き方を示します。ここでは、印刷譜の形と、ネットのタブ譜での形の両方を覚えます。",
+    ko: "숫자는 어디를 짚는지, 기호는 어떻게 연주하는지 알려 줘요. 여기서는 인쇄된 모양과 인터넷 타브의 모양을 모두 배워요."
   }),
   sections: html({
     de: `
@@ -996,6 +999,55 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>決まった標準はない</h4>
         <p>タブ譜の書き方はまちまちです。同じ記号でも、形や意味が違うことがあります。始めか終わりに凡例があることが多く、それが決め手になります。</p>
+      </div>
+    `,
+    ko: `
+      <h3>한 번의 연습은 이렇게 진행돼요</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 읽기:</strong> 기호를 보고 뜻을 찾을 때도, 그 반대일 때도 있어요. <strong>힌트</strong>를 누르면 도움말이 나와요.</li>
+        <li><strong>2. 답하기:</strong> 그러면 기호의 이름이 화면에 나오고 소리도 들려요. 미리 보여 주면 둘 다 정답이 드러나거든요.</li>
+        <li><strong>3. 틀렸을 때:</strong> 고른 답이 어느 기호의 것인지 알려 주고, 한 번 더 해 볼 수 있어요. 둘 다 나중에 다시 나와요.</li>
+      </ul>
+
+      <h3>레벨 1: 기본 기호</h3>
+      <ul class="article-steps-list">
+        <li><strong>개방현</strong> <code>0</code>: 줄을 누르지 않고 연주해요.</li>
+        <li><strong>뮤트</strong> <code>x</code>: 왼손을 줄에 대기만 해요. 뚜렷한 음 없이 틱 소리가 나요.</li>
+        <li><strong>위아래로 쌓인 숫자:</strong> 모든 음을 동시에 쳐요.</li>
+        <li><strong>해머링 온</strong> <code>5h7</code>: 첫 음만 쳐요. 둘째 음은 왼손 손가락으로 줄을 때려서 내요.</li>
+        <li><strong>풀링 오프</strong> <code>7p5</code>: 손가락을 떼면서 당기면 낮은 음이 울려요.</li>
+        <li><strong>슬라이드</strong> <code>5/7</code>, <code>7&#92;5</code>: 손가락이 줄 위에서 다음 프렛으로 위나 아래로 미끄러져요.</li>
+        <li><strong>벤딩</strong> <code>7b8</code>: 음이 올라갈 때까지 줄을 옆으로 밀어요.</li>
+        <li><strong>비브라토</strong> <code>7~</code>: 왼손 손가락이 줄을 살짝 흔들어서 음이 떨려요.</li>
+      </ul>
+
+      <h3>레벨 2: 더 많은 기호</h3>
+      <ul class="article-steps-list">
+        <li><strong>반음 벤딩</strong> <code>7b8</code>: 화살표에 ½이 있어요. 프렛 하나만큼, 반음 올려요.</li>
+        <li><strong>온음 벤딩</strong> <code>7b9</code>: 화살표에 ‘full’이 있어요. 프렛 두 개만큼, 온음 올려요.</li>
+        <li><strong>벤딩과 릴리스</strong> <code>7b9r7</code>: 밀어 올렸다가 줄을 다시 되돌려요.</li>
+        <li><strong>팜 뮤트</strong> <code>PM---</code>: 손날을 브리지 쪽 줄에 가볍게 대요. 짧고 먹먹한 소리가 나요. 점선은 얼마나 오래 하는지 보여 줘요.</li>
+        <li><strong>렛 링</strong> <code>let ring---</code>: 음을 계속 울리게 두어 서로 겹쳐요.</li>
+        <li><strong>하모닉스</strong> <code>&lt;12&gt;</code>: 프렛 쇠막대 바로 위에서 줄에 손을 대기만 하고 누르지 않아요. 종처럼 맑은 소리가 나요.</li>
+        <li><strong>태핑</strong> <code>12t</code>: 오른손 손가락으로 프렛을 때려요.</li>
+        <li><strong>트릴</strong> <code>5tr7</code>: 두 음을 빠르게 번갈아 내요.</li>
+        <li><strong>다운 스트로크</strong> <code>d</code>: 아래로, 바닥 쪽으로 쳐요. 인쇄된 기호는 네모나고 아래가 열려 있어요.</li>
+        <li><strong>업 스트로크</strong> <code>u</code>: 위로 쳐요. 인쇄된 기호는 V처럼 생겼어요.</li>
+        <li><strong>괄호 속 숫자</strong> <code>(5)</code>: 음이 계속 울리기만 하거나 여리게 연주해요. 어느 쪽인지는 기호 설명에 적혀 있어요.</li>
+      </ul>
+
+      <h3>레벨 3: 귀로 듣기</h3>
+      <ul class="article-steps-list">
+        <li><strong>듣기:</strong> 답은 모두 같은 프렛에서 시작해요. 잘 듣고 맞는 기호를 고르세요.</li>
+        <li><strong>위로:</strong> 해머링 온에서는 둘째 음이 다시 치지 않고 뛰어오르고, 슬라이드에서는 프렛을 하나씩 미끄러지고, 벤딩에서는 계단 없이 올라가요.</li>
+        <li><strong>아래로:</strong> 두 번째로 뜯는 소리가 들리나요? 그러면 두 번 친 거예요. 풀링 오프에서는 음이 바로 아래로 뛰어요. 슬라이드에서는 사이의 프렛이 잠깐 들려요.</li>
+        <li><strong>한 음:</strong> 그대로 머무나요, 떨리나요, 아니면 프렛 한두 개만큼 올라가나요?</li>
+        <li><strong>비교하기:</strong> 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>로 두 소리를 재생해요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>정해진 표준은 없어요</h4>
+        <p>타브는 통일되어 있지 않아요. 같은 기호가 다르게 생겼거나 다른 뜻일 수 있어요. 맨 앞이나 끝에 기호 설명이 있을 때가 많고, 그 설명을 따르면 돼요.</p>
       </div>
     `
   })

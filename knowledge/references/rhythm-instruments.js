@@ -598,5 +598,39 @@ registerRenderers("rhythmInstruments", {
       ` : ""}
     </article>
   `).join("");
+},
+  ko: function renderRhythmInstrumentsHTML_KO(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_KO
+    : RHYTHM_INSTRUMENTS_DATA_KO.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>타악기가 하나의 그루브를 나누는 방법 (주파수의 역할):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        악기마다 자기 자리가 있어서 그루브가 깔끔하게 들려요. 맨 아래에 <strong>킥</strong>, 중음에 힘찬 <strong>스네어</strong>, 위에서 반짝이는 <strong>하이햇과 셰이커</strong>가 있어요.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ 밴드 그루브 (킥 + 스네어 + 하이햇 + 셰이커)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>역할:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
 }
 });

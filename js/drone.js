@@ -103,7 +103,7 @@ function getDroneVoicingReadout(pc, octave, voicing, a4Hz = 440) {
 function formatDroneHz(hz) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const rounded = hz.toFixed(1);
-  return lang === "en" || lang === "ja" ? `${rounded} Hz` : `${rounded.replace(".", ",")} Hz`;
+  return ["en", "ja", "ko"].includes(lang) ? `${rounded} Hz` : `${rounded.replace(".", ",")} Hz`;
 }
 
 function getDroneVoicingOptions() {

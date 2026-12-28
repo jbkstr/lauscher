@@ -24,7 +24,8 @@ registerArticle({
     "el": "Πώς βρίσκεις την τονικότητα με το αυτί;",
     fi: "Miten sävellajin kuulee?",
     pt: "Como descobrir a tonalidade de ouvido?",
-    ja: "耳で調を見つけるには？"
+    ja: "耳で調を見つけるには？",
+    ko: "조성은 어떻게 알아들을까요?"
   }),
   subtitle: text({
     "de": "Den Grundton summen und Dur von Moll unterscheiden",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Σιγοτραγούδησε την τονική και ξεχώρισε τη μείζονα από την ελάσσονα",
     fi: "Hyräile kotisävel ja erota duuri mollista",
     pt: "Murmure a nota de casa e distinga maior e menor",
-    ja: "「家」の音をハミングして、長調と短調を聴き分ける"
+    ja: "「家」の音をハミングして、長調と短調を聴き分ける",
+    ko: "으뜸음을 흥얼거리고 장조와 단조 구별하기"
   }),
   tag: text({
     "de": "Tonart hören",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Βρες την τονικότητα",
     fi: "Sävellajin kuuleminen",
     pt: "Ouvir a tonalidade",
-    ja: "調を見つける"
+    ja: "調を見つける",
+    ko: "조성 듣기"
   }),
   render: articleBody(html({
     de: `
@@ -1094,6 +1097,60 @@ registerArticle({
         <p>サビの1行が終わる直前で止めます。その行を終わらせたい音をハミングして、ピアノで1つずつ鍵盤を試して見つけましょう。絶対音感はいりません。その音の上にメジャーとマイナーの三和音を作り、サビが落ち着くところと、それぞれ比べてみましょう。</p>
         <p>曲の別の場所でも試しましょう。メロディは、第3音や第5音で終わることもあります。使われている音をすべて並べても、まだ決められないことがあります。ハ長調とイ短調（自然短音階）は、同じ7つの音だからです。大切なのは、何度も帰りたくなるのがCかAかです。</p>
         <p>どちらもありそう？ コードのループには、答えを開いたままにするものもあります。Aメロとサビで「家」に感じる音が違うなら、転調しているのかもしれません。</p>
+      </div>`,
+    ko: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">듣기 실험</span>
+        <h2>이 멜로디를 어떻게 끝내고 싶나요?</h2>
+        <p class="article-lead">플루트와 피아노가 끝나기 직전에 멈춰요. 고요 속에서, 곡이 끝날 것 같은 음을 흥얼거려 보세요. 음이름은 바로 알아낼 수 있어요.</p>
+
+        <div class="article-highlight-box">
+          <h3>내 음과 견주기</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ 끝이 없는 멜로디</button>
+          </div>
+          <p>계속 흥얼거리면서 음을 하나씩 재생하세요. 어느 음이 내 음과 맞나요? 한 옥타브 높거나 낮게 불러도 괜찮아요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>어느 음에서 편안해지나요?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>플루트는 E에서 멈춰요. 그 E를 계속 흥얼거렸나요? 이번에는 온음 아래의 <strong>D</strong>에 내려앉아 보세요. 그때 피아노의 긴장이 어떻게 풀리는지 들어 보세요. 여기서는 D가 이 조의 <strong>으뜸음</strong>이에요.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ 끝까지 들으며 확인</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>장조일까요, 단조일까요?</h3>
+        <p>두 가지 끝에서 같은 으뜸음을 함께 흥얼거리세요. 플루트는 두 번 다 D에 내려앉아요. 마지막 화음에서 피아노의 가장 높은 음에 귀 기울여 보세요.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ 라장조 (D)</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ 라단조 (Dm)</button>
+        </div>
+        <p>처음부터 F♯이 들려요. <strong>라장조</strong>의 끝은 이 음을 다시 가져와요. 두 번째 끝에서는 이 F♯만 반음 내려가 F가 돼요. 그래서 D 위의 장3도가 단3도로 바뀌어요. 흥얼거리는 음은 그대로인데 마지막 화음의 색만 바뀌는 거예요.</p>
+
+        <div class="article-highlight-box">
+          <h3>이번에는 힌트 없이</h3>
+          <p>플루트가 E에서 시작해요. 마지막에 어디에 닿고 싶나요? 끝낼 음을 흥얼거리고 악기에서 찾아보세요. 첫 피아노 화음을 한 번 더 들어 보세요. 장화음처럼 들리나요, 단화음처럼 들리나요?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ 두 번째 멜로디</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>조성 확인하기</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>플루트의 마지막 음 G♯에서 반음 위 <strong>A</strong>로 가요. 피아노는 첫 화음으로 돌아와요. A, C, E가 모이면 <strong>가단조</strong>예요. 가장조가 되려면 C를 C♯으로 올려야 해요.</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ A로 함께 흥얼거리기</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>노래로 해 보세요</h3>
+        <p>후렴 한 줄이 끝나기 직전에 멈추세요. 그 줄을 끝내고 싶은 음을 흥얼거리세요. 피아노에서 건반을 하나씩 눌러 그 음을 찾으세요. 절대음감은 필요 없어요. 그 으뜸음 위에 장3화음과 단3화음을 쳐 보고, 후렴이 편안해지는 곳과 견주어 보세요.</p>
+        <p>다른 곳에서도 되풀이해 보세요. 멜로디는 3음이나 5음에서 끝나기도 해요. 게다가 모든 음을 다 모아도 조성을 알 수 없을 때가 있어요. 다장조와 자연단음계의 가단조는 똑같은 일곱 음을 써요. 중요한 것은 자꾸 C(도)로 돌아가고 싶은지, A(라)로 돌아가고 싶은지예요.</p>
+        <p>둘 다 그럴듯한가요? 어떤 코드 루프는 일부러 열어 둬요. 그리고 벌스와 후렴에서 다른 으뜸음이 자리 잡는다면 조가 바뀐 것일 수 있어요.</p>
       </div>`
   }))
 });

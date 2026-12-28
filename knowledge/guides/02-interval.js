@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     el: "Οδηγός • Διαστήματα",
     fi: "Näin se toimii: Intervallit",
     pt: "Como funciona • Intervalos",
-    ja: "仕組み • 音程"
+    ja: "仕組み • 音程",
+    ko: "안내 • 음정"
   }),
   title: text({
     "de": "So funktioniert das Intervalltraining",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     el: "Πώς λειτουργεί η εξάσκηση στα διαστήματα",
     fi: "Näin intervalliharjoitus toimii",
     pt: "Como funciona o treino de intervalos",
-    ja: "音程の練習の仕組み"
+    ja: "音程の練習の仕組み",
+    ko: "음정 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es den eigenen Bereich <strong>Akkorde</strong>!)",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     el: "Εξάσκησε το αυτί σου σε καθαρές αποστάσεις δύο νοτών: ανιούσες, κατιούσες, ταυτόχρονες και πάνω από ένα κρατημένο χαλί εγχόρδων. Στις μελωδικές ασκήσεις και στο χαλί θεμέλιου η αρχική νότα αλλάζει σε κάθε γύρο, μέσα σε μια καθαρή μεσαία περιοχή του πιάνου. (Ψάχνεις ολόκληρες συγχορδίες και αναστροφές; Έχουν τη δική τους ενότητα, τις <strong>Συγχορδίες</strong>!)",
     fi: "Harjoitat korvaasi puhtailla kahden sävelen etäisyyksillä – melodisina ylös ja alas, yhtä aikaa soivina kaksisointuina ja sävelinä pitkän jousimaton päällä. Melodisissa ja perussävelmaton harjoituksissa lähtösävel vaihtuu joka kierroksella pianon selkeällä keskialueella. (Etsitkö kokonaisia sointuja ja käännöksiä? Niillä on oma <strong>Soinnut</strong>-osionsa!)",
     pt: "Treine a distância entre duas notas: melódica ascendente, melódica descendente, harmônica (juntas) e notas sobre uma base de cordas contínua. Nos exercícios melódicos e com base, a nota inicial muda a cada rodada, sempre na região média e clara do piano. (Procura acordes completos &amp; inversões? Eles têm uma área própria: <strong>Acordes</strong>!)",
-    ja: "2つの音の幅だけに集中して耳を育てます。順番に上がる音、順番に下がる音、同時に鳴る2音、ストリングスのパッドの上の音があります。順番に鳴る練習とパッドの練習では、最初の音が毎回、ピアノの中音域の中で変わります。（和音や転回形の練習は、<strong>コード</strong>の分野にあります！）"
+    ja: "2つの音の幅だけに集中して耳を育てます。順番に上がる音、順番に下がる音、同時に鳴る2音、ストリングスのパッドの上の音があります。順番に鳴る練習とパッドの練習では、最初の音が毎回、ピアノの中音域の中で変わります。（和音や転回形の練習は、<strong>コード</strong>の分野にあります！）",
+    ko: "두 음 사이의 거리를 듣는 귀를 길러요. 위로, 아래로, 동시에, 그리고 길게 울리는 현악기 지속음 위에서 들어요. 가락 음정과 지속음 연습에서는 문제마다 첫 음이 듣기 좋은 가운데 음역 안에서 바뀌어요. (코드와 자리바꿈은 따로 <strong>코드</strong>에 있어요!)"
   }),
   sections: html({
     de: `
@@ -1115,6 +1118,62 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>いっしょに歌う、聴き比べる、テスト</h4>
         <p>上の<strong>いっしょに歌う</strong>（ハミングの間も選べます）は、音の幅を声で感じるための誘いです。下の<strong>最初の音</strong>で、始まりの音をいつでも聴き直せます。間違えたときは、<strong>自分の答え</strong>と<strong>正解</strong>で、同じ最初の音から同じ向きに両方の音程を聴き比べられます。<strong>ループ</strong>で繰り返し（設定で<strong>自動で次へ</strong>をオンにすると、正解したらすぐ次の問題へ進みます）、<strong>聴くだけ</strong>でゆったり復習、<strong>分野テスト</strong>で、長調、短調、両方の混合、半音階、範囲別、または自分で選んだ調を確かめられます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>음정 듣기</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>가락 음정 (상행)</h5>
+          <p>두 음이 차례로 위로 울려요. 1마디에는 무작위로 고른 첫 음(<code>F3–E4</code> 음역)이 보이고, 2마디에서는 더 높은 음까지의 거리를 물어요.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>가락 음정 (하행)</h5>
+          <p>두 음이 차례로 아래로 울려요. 1마디는 무작위로 고른 더 높은 첫 음(<code>F♯4–F5</code> 음역)에서 시작하고, 2마디에서는 아래로 가는 거리를 물어요. 전통적으로 어려운 듣기 과제예요!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>화성 음정</h5>
+          <p>두 음이 동시에 울려요. 잘 섞이는지 부딪치는지 들어 보세요. 정답을 맞히면 위에 두 음이 모두 나와요(예: <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>으뜸음 지속음 위의 음정 (현악기 ➔ 피아노)</h5>
+          <p>따뜻한 <strong>현악기 지속음</strong>이 으뜸음을 양탄자처럼 깔아 줘요. 잠시 뒤 <strong>피아노</strong>가 그 위에 문제 음을 연주해요. <strong>으뜸음 지속음</strong>(기본 50%)과 <strong>음정</strong> 두 조절기로 크기의 비율을 언제든지 맞출 수 있어요.</p>
+        </div>
+      </div>
+
+      <h3>다른 연습</h3>
+      <ul class="article-steps-list">
+        <li><strong>인토네이션:</strong> 길게 울리는 음 위에 두 번째 음이 울려요. 낮은가요, 정확한가요, 높은가요?</li>
+        <li><strong>음정 읽기:</strong> 오선에 음표 두 개가 있어요. 맞는 음정을 고르세요.</li>
+        <li><strong>음정 맞혀 부르기:</strong> 첫 음이 울리면 화면에 나온 음정을 노래해요. Lauscher가 마이크로 들어요.</li>
+        <li><strong>음정 연주하기:</strong> 화면에 나온 음정을 키보드나 화면 건반으로 연주하세요.</li>
+      </ul>
+
+      <h3>레벨 구성: 장조, 단조, 범위, 반음계 &amp; 자유 선택</h3>
+      <ul class="article-steps-list">
+        <li><strong>입문 (장조 레벨 1 / 단조 1):</strong> 화음의 기둥이 되는 또렷한 음정 네 개예요(상행, 하행, 동시에, 지속음 위에서). 완전1도(<code>P1</code>), 장3도(장조의 <code>M3</code>)나 단3도(단조의 <code>m3</code>), 완전5도(<code>P5</code>), 옥타브(<code>P8</code>).</li>
+        <li><strong>아래 절반 1–4 (장조 레벨 2 / 단조 2):</strong> 아래 테트라코드의 음정 네 개예요. 완전1도(<code>P1</code>), 장2도(<code>M2</code>), 장3도나 단3도(<code>M3</code> / <code>m3</code>), 완전4도(<code>P4</code>).</li>
+        <li><strong>위 절반 5–8 (장조 레벨 3 / 단조 3):</strong> 위 테트라코드의 음정 네 개예요. 완전5도(<code>P5</code>), 장6도나 단6도(<code>M6</code> / <code>m6</code>), 장7도나 단7도(<code>M7</code> / <code>m7</code>), 옥타브(<code>P8</code>).</li>
+        <li><strong>음계 전체 (레벨 4 장음계 / 단조 4 단음계):</strong> 첫 음에서 옥타브까지, 장조나 자연단음계의 음정 8개 모두예요.</li>
+        <li><strong>범위별:</strong> 많은 시험에서처럼 완전1도 없이 정해진 범위예요. 처음에는 완전5도까지, 그다음 옥타브까지, 마지막에는 트라이톤도 나와요.</li>
+        <li><strong>레벨 5 – 반음계:</strong> 완전1도부터 장9도(<code>M9</code>)까지 15개 음정 모두예요. 장·단음정과 트라이톤(<code>TT</code>)이 다 들어 있어요.</li>
+        <li><strong>자유롭게 고른 조와 선법 (나만의 음정 훈련):</strong> 고정된 <strong>으뜸음</strong>(<code>C</code>~<code>B</code>)이나 <strong>무작위</strong>, <strong>음계나 교회선법</strong>(<em>장조/아이오니안</em>, <em>자연/화성/가락단음계</em>, <em>도리안</em>, <em>프리지안</em>, <em>리디안</em>, <em>믹솔리디안</em>, <em>로크리안</em>, <em>반음계</em>), <strong>범위</strong>(<em>입문</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>)를 고르거나, 완전1도부터 장10도(<code>M10</code>)까지에서 음정 2~8개를 직접 모아 보세요. 으뜸음, 음계, 범위는 연습 중에도 오른쪽 위 배지에서 바꿀 수 있어요.</li>
+      </ul>
+
+      <h3>음정 줄임말 읽는 방법</h3>
+      <ul class="article-steps-list">
+        <li><strong>글자 = 성질, 숫자 = 도수 (<code>1</code>–<code>9</code>):</strong> 숫자는 첫 음부터 끝 음까지 음이름을 몇 개 세는지 나타내요(예: <code>1</code> = 1도, <code>2</code> = 2도, <code>3</code> = 3도, … <code>9</code> = 9도). 글자는 반음 수로 정확한 크기를 알려 줘요.</li>
+        <li><strong><code>P</code> = 완전 (영어 <em>Perfect</em>):</strong> 완전1도(<code>P1</code>), 완전4도(<code>P4</code>), 완전5도(<code>P5</code>), 완전8도(<code>P8</code>)에 써요. 이 음정에는 ‘장’이나 ‘단’이 없어요. 음향으로 특히 안정되고 맑게 섞여요.</li>
+        <li><strong><code>M</code>과 <code>m</code> (국제식), <code>G</code>와 <code>k</code> (독일식):</strong> 2도(<code>2</code>), 3도(<code>3</code>), 6도(<code>6</code>), 7도(<code>7</code>), 9도(<code>9</code>)에 써요:<br>
+          – <strong>대문자 <code>M</code></strong>(<em>Major</em>, 장), 독일식 <strong><code>G</code></strong>(<em>Groß</em>)는 더 넓고 밝은 쪽이에요(예: <code>M3</code> / <code>G3</code> = 장3도, 반음 4개).<br>
+          – <strong>소문자 <code>m</code></strong>(<em>minor</em>, 단), 독일식 <strong><code>k</code></strong>(<em>klein</em>)는 꼭 <strong>반음 하나 좁고</strong>, 더 부드럽거나 팽팽하게 들려요(예: <code>m3</code> / <code>k3</code> = 단3도, 반음 3개). 국제식에서는 소문자 <code>m</code>과 대문자 <code>M</code>을 잘 구별하세요!</li>
+        <li><strong><code>TT</code> = 트라이톤 (셋온음):</strong> 완전4도(<code>P4</code>)와 완전5도(<code>P5</code>)의 꼭 가운데에 있는, 반음 6개짜리 독특한 도약이에요.</li>
+      </ul>
+      <p><em>표기 바꾸기:</em> <strong>앱 설정 → 음악 표기법 → 음정 표기</strong>에서 <strong>국제식 (P / M / m)</strong>과 <strong>독일식 (P / G / k)</strong>을 언제든지 바꿀 수 있어요.</p>
+
+      <div class="article-highlight-box">
+        <h4>함께 노래하기, 비교 &amp; 테스트</h4>
+        <p>위쪽의 <strong>따라 부르기</strong>(원하면 허밍할 틈도)는 목소리로 거리를 느끼게 도와줘요. 아래쪽의 <strong>첫 음</strong>은 언제든지 첫 음을 들려줘요. 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>가 똑같은 첫 음에서, 같은 방향으로 두 음정을 들려줘요. <strong>반복 재생</strong>은 문제를 끝없이 되풀이하고(설정의 <strong>자동으로 다음</strong>은 맞히면 바로 다음 문제로 가요), <strong>듣기만</strong>은 정답까지 자동으로 이어 들려줘요. <strong>분야별 테스트</strong>는 장조, 단조, 둘 다 섞기, 반음계, 범위별, 직접 고른 조에 있어요.</p>
       </div>
     `
   })

@@ -24,7 +24,8 @@ registerArticle({
     "el": "Η νότα που δεν υπάρχει",
     fi: "Sävel, jota ei ole",
     pt: "A nota que nem está lá",
-    ja: "そこにない音"
+    ja: "そこにない音",
+    ko: "실제로는 없는 음"
   }),
   subtitle: text({
     "de": "Was hörst du, wenn Lauschebär den tiefsten Ton wegnimmt?",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Τι ακούς όταν ο Lauschebär αφαιρεί τον χαμηλότερο τόνο;",
     fi: "Mitä kuulet, kun Lauschebär ottaa pois alimman äänen?",
     pt: "O que você ouve quando o Lauschebär tira a nota mais grave?",
-    ja: "Lauschebärがいちばん低い音を取り去ると、何が聞こえる？"
+    ja: "Lauschebärがいちばん低い音を取り去ると、何が聞こえる？",
+    ko: "라쿤이 가장 낮은 음을 빼면 무엇이 들릴까요?"
   }),
   tag: text({
     "de": "Psychoakustik",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Ψυχοακουστική",
     fi: "Psykoakustiikka",
     pt: "Psicoacústica",
-    ja: "心理音響"
+    ja: "心理音響",
+    ko: "심리 음향"
   }),
   render: articleBody(html({
     de: `
@@ -975,6 +978,54 @@ registerArticle({
         <p>660と1100 Hzを取ると、残る車輪は2つだけです。1つが1回まわる間に、もう1つは2回まわります。2つの点は、半分の時間でまた上にそろいます。今度は、形が1秒に440回繰り返します。前に低いAが聞こえていたなら、高さが<strong>1オクターブ上</strong>へ跳ぶかもしれません。</p>
         <h3>スマートフォンのスピーカーから、低音？</h3>
         <p>小さなスピーカーで、気づいたことがあるかもしれません。ベースラインのいちばん低い音はほとんど出ないのに、いっしょにハミングできます。ベースがどこへ進むかは、多くの場合、倍音が教えてくれます。</p>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">듣기 실험</span>
+        <h2>같은 음을 계속 흥얼거릴 수 있나요?</h2>
+        <p class="article-lead">라쿤이 사인파 다섯 개를 섞어 소리 하나를 만들었어요. 두 번째에는 가장 낮은 음을 빼요. 먼저 너무 크지 않게 들어 보세요. 원하면 헤드폰을 쓰세요.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>먼저 듣고, 그다음 흥얼거리기</h3>
+          <p>소리 1을 듣고 귀에 남는 음을 흥얼거려 보세요. 이제 소리 2를 재생해요. 목소리를 더 높여야 하나요?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ 소리 1</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 소리 2</button>
+          </div>
+        </div>
+
+        <p>두 번째 소리가 더 얇고 밝게 들리는데도 같은 음높이로 계속 흥얼거릴 수 있을지도 몰라요. 그렇다면 주로 <strong>음색</strong>이 바뀐 거예요. 높은 음이 따로따로 들린다면 낮은 음을 기준으로 삼아 바로 한 번 더 견주어 보세요.</p>
+
+        <h3>어느 음이 빠졌을까요?</h3>
+        <p>소리 1에서 가장 낮은 음은 1초에 220번 떨려요. 이것이 <strong>기본음</strong>, 220 Hz의 A예요. 그 위에 440, 660, 880, 1100 Hz의 <strong>배음</strong> 네 개가 있어요. 소리 2에서는 라쿤이 이 네 개만 울려요.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>소리 2를 나눠 보기</h3>
+          <p>먼저 빠진 음을 들어 보세요. 그다음 네 배음이 하나씩 얼마나 높은지 들어 보세요. 네 개가 함께 울리면 낮은 A를 다시 알아들을 수 있나요?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz만</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ 배음 하나씩</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 배음 함께</button>
+          </div>
+        </div>
+
+        <h3>낮은 A는 어디에서 올까요?</h3>
+        <p>테두리에 빨간 점이 하나씩 있는 바퀴 네 개를 떠올려 보세요. 모든 점이 맨 위에서 출발해요. 첫 바퀴가 두 번 도는 동안 나머지는 꼭 세 번, 네 번, 다섯 번 돌아요. 그러면 모든 점이 다시 맨 위에 와요.</p>
+        <p>네 배음은 빠진 기본음보다 꼭 두 배, 세 배, 네 배, 다섯 배 빠르게 떨려요. 함께 만드는 무늬는 <strong>1초에 220번</strong> 되풀이돼요. 앱이 이 주파수의 사인파를 울리지 않아도 귀는 거기서 220 Hz의 음높이를 알아들을 수 있어요. 이것이 <strong>잃어버린 기본음(missing fundamental)</strong> 현상이에요.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>이번에도 A가 그대로 낮을까요?</h3>
+          <p>소리 2와 소리 3을 견주어 보세요. 여기서도 실제로 울리는 가장 낮은 음은 440 Hz예요. 막대 아래 숫자는 헤르츠로 적은 주파수예요. 점선은 음이 빠진 자리를 보여 줘요.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 소리 2 · 배음 네 개
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ 소리 3 · 440과 880 Hz만
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>660과 1100 Hz가 없으면 바퀴가 두 개만 남아요. 한 바퀴가 한 번 돌 때 다른 바퀴는 벌써 두 번 돌아요. 그래서 두 점은 절반의 시간 만에 다시 맨 위에 와요. 이제 무늬는 1초에 440번 되풀이돼요. 앞에서 낮은 A를 들었다면 여기서는 <strong>한 옥타브 위로</strong> 뛰는 소리가 들릴 수 있어요.</p>
+        <h3>휴대폰에서 나오는 베이스</h3>
+        <p>작은 스피커에서 이런 경험을 했을지도 몰라요. 베이스 라인의 가장 낮은 음을 거의 내지 못하는데도 따라 흥얼거릴 수 있어요. 베이스가 어디로 움직이는지 듣는 데는 배음만으로 충분할 때가 많아요.</p>
       </div>
     `
   }))

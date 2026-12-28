@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     el: "Οδηγός • Συγχορδίες",
     fi: "Näin se toimii: Soinnut",
     pt: "Como funciona • Acordes",
-    ja: "仕組み • コード"
+    ja: "仕組み • コード",
+    ko: "안내 • 코드"
   }),
   title: text({
     "de": "So funktioniert das Akkordtraining",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     el: "Πώς λειτουργεί η εξάσκηση στις συγχορδίες",
     fi: "Näin sointuharjoitus toimii",
     pt: "Como funciona o treino de acordes",
-    ja: "コードの練習の仕組み"
+    ja: "コードの練習の仕組み",
+    ko: "코드 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     el: "Μάθε να αναγνωρίζεις αμέσως το είδος μιας συγχορδίας, είτε οι νότες έρχονται μία μία (αρπισμός προς τα πάνω ή προς τα κάτω) είτε ταυτόχρονα, και να ακούς ποια νότα της βρίσκεται στο μπάσο.",
     fi: "Opit tunnistamaan sointutyypit heti, soivatpa ne sävel kerrallaan (murtosointuna ylös tai alas) tai yhtä aikaa – ja kuulemaan, mikä soinnun sävel on bassossa.",
     pt: "Aprenda a reconhecer na hora os tipos de acorde, tocados nota por nota (arpejo ascendente ou descendente) ou todos juntos, e a perceber qual nota do acorde está no baixo.",
-    ja: "1音ずつ（上行・下行のアルペジオ）でも、同時に鳴っても、コードの種類をすぐに聴き分ける力を育てます。どの音がバスにあるかも聴き取れるようになります。"
+    ja: "1音ずつ（上行・下行のアルペジオ）でも、同時に鳴っても、コードの種類をすぐに聴き分ける力を育てます。どの音がバスにあるかも聴き取れるようになります。",
+    ko: "코드의 색을 펼친 아르페지오(상행과 하행)로도, 한꺼번에 울리는 소리로도 연습해요. 그리고 어느 코드톤이 맨 아래 베이스에 있는지 골라 듣는 법을 배워요."
   }),
   sections: html({
     de: `
@@ -1319,6 +1322,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>練習のコツ</h4>
         <p><strong>コードの根音</strong>で、根音をいつでも聴き直せます。間違えたときは、<strong>自分の答え</strong>と<strong>正解</strong>で、同じ根音の上の2つのコードを聴き比べられます。転回形では、<strong>バス音を聴く</strong>でいちばん低い音だけを取り出せます。<strong>ループ</strong>、<strong>聴くだけ</strong>、<strong>分野テスト</strong>も使えます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>연습 종류</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>코드 아르페지오 (상행 ↗)</h5>
+          <p>코드톤이 아래에서 위로 차례로 울려요. 그래서 3음, 5음, 7음이 수정처럼 또렷하게 들려요. 맞히면 앱이 코드를 짧은 블록 코드로 한 번 모아 들려줘요.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>코드 아르페지오 (하행 ↘)</h5>
+          <p>코드가 위에서 아래로 굴러 내려가요. 익숙한 방향과 반대로도 코드의 구조를 확실히 알아듣기에 좋아요. 풀고 나면 코드 전체가 동시에 울려요.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>코드 (동시에)</h5>
+          <p>음 세 개에서 다섯 개가 한꺼번에 울려요. 전체의 성격에 귀 기울여 보세요. 정답을 맞히면 아르페지오가 음을 하나씩 깨끗하게 펼쳐 줘요(예: <code>C4 · E4 · G4 · B4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>코드 자리바꿈</h5>
+          <p>어느 코드톤이 맨 아래 베이스에 있는지 알아맞혀요. <code>베이스: 1</code>(기본위치), <code>베이스: 3</code>(첫째자리바꿈), <code>베이스: 5</code>(둘째자리바꿈), <code>베이스: 7</code>(셋째자리바꿈). 베이스음은 언제나 가운데 음역에 있어서, 음높이가 아니라 색으로 정하게 돼요.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>화음 종류 + 자리바꿈</h5>
+          <p>두 가지를 함께 알아맞혀요. 화음의 종류와 자리바꿈을 아무 순서로나 누르세요. 둘 다 고르면 바로 채점해요. 3화음 + 셋째자리바꿈처럼 있을 수 없는 짝은 막혀 있고, 틀려도 맞은 쪽은 그대로 남아요.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>재즈 보이싱</h5>
+          <p>바뀌는 배치 속에서 3음, 7음, 텐션을 듣고 코드의 종류를 알아맞혀요.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>코드 누르기</h5>
+          <p>화면에 나온 코드를 키보드나 화면 건반으로 누르세요. 나중에는 자리바꿈과 7화음도 나와요.</p>
+        </div>
+      </div>
+
+      <h3>난이도 레벨: 코드 종류</h3>
+      <ul class="article-steps-list">
+        <li><strong>시작하기 – 메이저 또는 마이너:</strong> 밝은 색과 부드러운 색, 이 두 가지만 나와요. 디미니쉬드와 오그먼티드가 더해지기 전에 딱 좋아요.</li>
+        <li><strong>레벨 1 – 단순한 3화음:</strong> 기본색 네 가지, 메이저(<code>maj</code>), 마이너(<code>m</code>), 디미니쉬드(<code>dim</code>), 오그먼티드(<code>aug</code>)예요.</li>
+        <li><strong>레벨 2 – 7과 sus:</strong> 서스펜디드 4(<code>sus4</code>), 도미넌트 7(<code>7</code>), 메이저 7(<code>maj7</code>), 마이너 7(<code>m7</code>)이 더해져요.</li>
+        <li><strong>레벨 3 – 확장된 네 음 코드:</strong> <code>sus2</code>, 하프 디미니쉬드(<code>m7♭5</code>), 디미니쉬드 7(<code>°7</code>), 마이너 메이저 7(<code>m(maj7)</code>)이 있어요.</li>
+        <li><strong>레벨 4 – 재즈 &amp; 텐션:</strong> <code>maj9</code>, <code>7♭9</code>, <code>7♯9</code> 같은 다채로운 재즈의 긴장까지 15가지 코드 모두예요.</li>
+        <li><strong>레벨 5 – 시험에 가까운 4성부:</strong> 장화음, 단화음, 증화음, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code>, 그리고 장6도를 더한 장화음과 단화음(<code>6</code>, <code>m6</code>, 부가6화음)이 기본위치, 4성부 밀집배치로 G3에서 C6 사이에 나와요.</li>
+      </ul>
+
+      <h3>난이도 레벨: 코드 자리바꿈</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1 – 장3화음 (3):</strong> 기본위치(<code>베이스: 1</code>), 6화음 / 첫째자리바꿈(<code>베이스: 3</code>), 6/4화음 / 둘째자리바꿈(<code>베이스: 5</code>).</li>
+        <li><strong>레벨 2 – 장화음 &amp; 단화음 (3):</strong> 밝은 장3화음과 부드러운 단3화음의 세 가지 자리예요.</li>
+        <li><strong>레벨 3 – 7화음 (4):</strong> 네 음의 7화음(<code>7</code>, <code>maj7</code>, <code>m7</code>)이에요. 7음이 베이스인 셋째자리바꿈(<code>베이스: 7</code>)도 나와요.</li>
+        <li><strong>레벨 4 – 장·단·감3화음 (3):</strong> 이제 감3화음도 나와요. 증3화음은 일부러 뺐어요. 자리바꿈해도 다른 증3화음의 기본위치처럼 들리거든요.</li>
+        <li><strong>레벨 5 – 4성부, 밀집배치:</strong> 베이스에 한 옥타브 안의 위 성부 세 개를 더해요. 베이스음을 중복해요.</li>
+        <li><strong>레벨 6 – 4성부, 개리배치:</strong> 위 성부가 한 옥타브보다 넓게 벌어져요. 합창곡 같아요.</li>
+      </ul>
+
+      <h3>난이도 레벨: 화음 종류 + 자리바꿈</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1 – 3화음:</strong> 장·단·감3화음의 기본위치, 첫째자리바꿈, 둘째자리바꿈.</li>
+        <li><strong>레벨 2 – 4성부 3화음:</strong> 같은 화음을 밀집배치와 개리배치로.</li>
+        <li><strong>레벨 3 – 7화음:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>ø7</code>. 셋째자리바꿈도 나와요.</li>
+        <li><strong>레벨 4 – 3화음 &amp; 7화음:</strong> 화음 일곱 종류를 모두 섞어 밀집배치와 개리배치로.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>연습 도움말</h4>
+        <p><strong>근음</strong> 버튼은 언제든지 지금 문제의 근음을 들려줘요. 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>로 두 코드를 같은 근음 위에서 들을 수 있고, 자리바꿈에서는 <strong>베이스음 듣기</strong>가 가장 낮은 성부만 따로 들려줘요. <strong>반복 재생</strong>, <strong>듣기만</strong>, <strong>분야별 테스트</strong>도 활용해 보세요.</p>
       </div>
     `
   })

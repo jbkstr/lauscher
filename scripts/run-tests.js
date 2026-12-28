@@ -1446,9 +1446,10 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
     "./samples/mascot-metal-hd-bundle.js",
-    ...["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"].map(l => `./knowledge/dist/knowledge-${l}.js`),
+    ...["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"].map(l => `./knowledge/dist/knowledge-${l}.js`),
     "./css/fonts/LauscherSans/LauscherSans-Italic.woff2",
-    "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2"
+    "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2",
+    "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
     assert.ok(typeof runtimeKeys[lazyRel] === "string" && runtimeKeys[lazyRel].includes("?h="), `${lazyRel} muss im hash-versionierten Runtime-Cache stehen`);
@@ -1506,7 +1507,7 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-de.js"></script>'), "lang-de.js muss synchron geladen werden");
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-en.js"></script>'), "lang-en.js muss synchron geladen werden");
   assert.ok(!indexHtml.includes('<script src="i18n/phrases-core.js"></script>'), "Ko-lokalisierte Quellen dürfen nicht mehr direkt in index.html geladen werden");
-  for (const lazyLang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
+  for (const lazyLang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"]) {
     assert.ok(
       indexHtml.includes(`data-lazy-i18n="${lazyLang}" data-lazy-src="i18n/dist/lang-${lazyLang}.js"`),
       `i18n/dist/lang-${lazyLang}.js muss als lazy Platzhalter in index.html stehen`
@@ -1514,7 +1515,7 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
   }
 
   // Alle 19 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
-  for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
+  for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"]) {
     assert.equal(sb.isI18nLanguageLoaded(lang), true, `Sprache ${lang} muss geladen sein`);
   }
 
@@ -1891,9 +1892,9 @@ runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhäng
 
   assert.equal(sb.getRhythmWheelDefaultLabelMode("de"), "words");
   assert.equal(sb.getRhythmWheelDefaultLabelMode("en"), "words");
-  for (const lang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
-    // In Japan zählt man Rhythmen mit タン, タタ und タカタカ, das steht dort unter „count“
-    const expected = lang === "ja" ? "count" : "takadimi";
+  for (const lang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"]) {
+    // In Japan (タン, タタ, タカタカ) und Korea (1 & 2 &) zählt man Rhythmen, das steht dort unter „count“
+    const expected = ["ja", "ko"].includes(lang) ? "count" : "takadimi";
     assert.equal(sb.getRhythmWheelDefaultLabelMode(lang), expected, `Standard für ${lang} sollte ${expected} sein`);
     const modes = [...sb.getRhythmWheelAvailableModes(lang)].map(m => m.id);
     assert.deepEqual(modes, ["takadimi", "count", "kodaly"]);
@@ -2160,7 +2161,7 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
   assert.ok(rhythmHtml.includes("data-play-ensemble=\"ens-rhythm-section\""), "Rhythm Section muss ein Ensemble-Hörbeispiel enthalten");
 
   // Parität aller im Test geladenen Sprachpakete (ohne Laufzeit-Fallback).
-  for (const lang of ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"]) {
+  for (const lang of ["en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"]) {
     const data = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data;
     const rList = data.rhythmInstruments;
     assert.ok(Array.isArray(rList) && rList.length === rhythmDE.length, `rhythmInstruments Länge in ${lang} weicht ab`);
@@ -2205,7 +2206,7 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Sprachpakete", () 
   assert.equal(typeof sb.closeAboutSubPane, "function", "closeAboutSubPane muss definiert sein");
 
   const quotesDE = getLex("LAUSCHEBAER_QUOTES");
-  const langs = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"];
+  const langs = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"];
   for (const lang of langs) {
     const packSrc = fs.readFileSync(path.join(ROOT, "i18n", "dist", `lang-${lang}.js`), "utf8");
     let captured = null;

@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
-    ja: "仕組み • タブ譜"
+    ja: "仕組み • タブ譜",
+    ko: "안내 • 타브 악보"
   }),
   title: text({
     "de": "So funktioniert „Tab-Diktat“",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     el: "Πώς λειτουργεί η «Υπαγόρευση ταμπλατούρας»",
     fi: "Näin ”Tabulatuuridiktaatti” toimii",
     pt: "Como funciona “Ditado em tablatura”",
-    ja: "「タブ譜の聴音」の仕組み"
+    ja: "「タブ譜の聴音」の仕組み",
+    ko: "‘타브 받아쓰기’는 이렇게 해요"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und schreibst sie Ton für Ton als Tab auf. So übst du, was du beim Heraushören eigener Lieder brauchst.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
     el: "Ακούς μια σύντομη φράση και τη γράφεις ως ταμπλατούρα, νότα νότα. Αυτό ακριβώς χρειάζεσαι για να βγάζεις τραγούδια με το αυτί.",
     fi: "Kuulet lyhyen fraasin ja kirjoitat sen tabulatuuriksi sävel kerrallaan. Juuri tätä taitoa tarvitset, kun poimit kappaleita korvakuulolta.",
     pt: "Você ouve uma frase curta e a escreve em tablatura, nota por nota. É a habilidade necessária para tirar músicas de ouvido.",
-    ja: "短いフレーズを聴いて、1音ずつタブ譜に書き取ります。曲を耳コピするときに必要な力です。"
+    ja: "短いフレーズを聴いて、1音ずつタブ譜に書き取ります。曲を耳コピするときに必要な力です。",
+    ko: "짧은 프레이즈를 듣고 한 음씩 타브로 적어요. 좋아하는 노래를 귀로 딸 때 필요한 힘을 길러요."
   }),
   sections: html({
     de: `
@@ -730,6 +733,41 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-dictation", {
       <div class="article-highlight-box">
         <h4>キーボードで操作する</h4>
         <p>矢印キーで指板の上を移動し、Enterかスペースで音を書き、Deleteで消します。キーボードショートカットをオンにすると、数字キーで今の弦のそのフレットを書けます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>한 번의 연습은 이렇게 진행돼요</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 듣기:</strong> 프레이즈가 바로 울려요. <strong>프레이즈 듣기</strong>로 원하는 만큼 다시 들을 수 있어요. 타브에서 표시가 함께 움직이며 지금 울리는 음을 보여 줘요.</li>
+        <li><strong>2. 적기:</strong> 지판에서 줄과 프렛을 누르세요. 음이 울리고, 타브의 표시된 자리에 숫자가 적히고, 다음 자리로 넘어가요.</li>
+        <li><strong>3. 비교하기:</strong> <strong>적은 타브</strong>는 지금까지 적은 것을 들려줘요. 타브의 자리를 누르면 듣고 고칠 수 있어요. 지우기 버튼으로 음을 다시 지워요.</li>
+        <li><strong>4. 확인하기:</strong> <strong>확인</strong>을 눌러야 채점해요. 맞은 것에는 체크 표시가 붙고 그대로 남아요. 처음으로 틀린 음은 너무 높은지 낮은지 알려 줘요.</li>
+      </ul>
+      <p><strong>다음</strong>을 누르면 정답이 나오고 타브 전체가 보여요.</p>
+
+      <h3>네 가지 레벨</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1, 짧은 프레이즈:</strong> 음 서너 개예요. 첫 음은 벌써 적혀 있어요.</li>
+        <li><strong>레벨 2, 음 다섯 개:</strong> 작은 멜로디예요. 첫 음은 벌써 적혀 있어요.</li>
+        <li><strong>레벨 3, 리프:</strong> 한 마디예요. 리듬은 선 아래에 적혀 있고 음을 찾아요. 조용한 4분음표 네 번이 예비 박이에요.</li>
+        <li><strong>레벨 4, 첫 음 없이:</strong> 첫 음까지 직접 찾는 멜로디와 리프예요.</li>
+      </ul>
+
+      <h3>이런 음이면 정답이에요</h3>
+      <ul class="article-steps-list">
+        <li><strong>소리가 정해요:</strong> 많은 음이 여러 줄에 있어요. 똑같은 높이로 울리는 자리는 모두 맞아요.</li>
+        <li><strong>보이는 구간이 도와줘요:</strong> 프레이즈의 음은 모두 화면에 보이는 다섯 프렛 안에 있어요.</li>
+        <li><strong>첫 시도로 채점해요:</strong> 그다음에는 편하게 고쳐도 돼요.</li>
+      </ul>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>베이스를 연주한다면</h4>
+        <p>헤드폰을 쓰는 것이 가장 좋아요. 휴대폰 스피커에서는 낮은 베이스음이 작게만 나와요.</p>
+      </div>
+
+      <div class="article-highlight-box">
+        <h4>키보드로</h4>
+        <p>화살표 키로 지판 위를 움직이고, Enter나 스페이스 바로 음을 적고, Del로 지워요. 키보드 단축키가 켜져 있으면 숫자를 눌러 지금 줄의 프렛을 바로 적을 수 있어요.</p>
       </div>
     `
   })

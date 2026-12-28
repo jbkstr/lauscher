@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     el: "Οδηγός • Παραγωγή και μίξη",
     fi: "Näin se toimii: Tuotanto ja miksaus",
     pt: "Como funciona • Produção e mixagem",
-    ja: "仕組み • 音楽制作とミックス"
+    ja: "仕組み • 音楽制作とミックス",
+    ko: "안내 • 프로덕션과 믹싱"
   }),
   title: text({
     "de": "So funktioniert das Produktions- & Mixing-Training",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     el: "Πώς λειτουργεί η εξάσκηση στην παραγωγή και τη μίξη",
     fi: "Näin tuotanto- ja miksausharjoitus toimii",
     pt: "Como funciona o treino de produção e mixagem",
-    ja: "音楽制作とミックスの練習の仕組み"
+    ja: "音楽制作とミックスの練習の仕組み",
+    ko: "프로덕션과 믹싱 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Schule dein Studio-Gehör von den Grundlagen bis in den Band-Mix: reine Sinustöne und Pink-Noise-EQ sowie Stereobild, EQ-Boost/Cut, Lautstärke-Balance, Halltiefe und Kompression auf echten Mehrspur-Grooves.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     el: "Εκπαίδευσε το αυτί σου για το στούντιο από τα βασικά μέχρι τη μίξη μπάντας: καθαρά ημίτονα και EQ σε ροζ θόρυβο, καθώς και στερεοφωνικό πανόραμα, EQ boost/cut, ισορροπία έντασης, βάθος αντήχησης και συμπίεση πάνω σε αληθινά πολυκάναλα groove.",
     fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio.",
     pt: "Treine o ouvido de estúdio, dos fundamentos até a mix da banda: tons senoidais isolados e EQ em ruído rosa, além de panorama, reforço e corte de EQ, equilíbrio de volumes, profundidade do reverb e compressão em grooves multipista reais.",
-    ja: "基礎からバンドミックスまで、スタジオの耳を育てます。単独のサイン波、ピンクノイズのEQに加えて、本物のマルチトラックのグルーヴで、定位、EQのブースト／カット、音量バランス、リバーブの奥行き、コンプレッションを練習します。"
+    ja: "基礎からバンドミックスまで、スタジオの耳を育てます。単独のサイン波、ピンクノイズのEQに加えて、本物のマルチトラックのグルーヴで、定位、EQのブースト／カット、音量バランス、リバーブの奥行き、コンプレッションを練習します。",
+    ko: "스튜디오에서 필요한 귀를 기초부터 밴드 믹스까지 길러요. 순수한 사인파와 핑크 노이즈 EQ, 그리고 진짜 멀티트랙 그루브에서 듣는 스테레오 이미지, EQ 부스트/컷, 음량 밸런스, 리버브 깊이, 컴프레션이 있어요."
   }),
   sections: html({
     de: `
@@ -388,6 +391,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
       <div class="article-highlight-box">
         <h4>ヘッドホン、耳の保護、テスト</h4>
         <p><strong>ステレオ音場と定位</strong>では、<strong>ヘッドホン</strong>（または左右のバランスがとれたスピーカー）を使いましょう。バンドミックスの練習は、スマートフォンのスピーカーやふだんのヘッドホンでも違いがわかるように調整してあります。−14 dBFSの安全リミッター、2〜4 kHzあたりの聞こえ方の補正、なめらかなフェードが耳を守ります。間違えたときは、<strong>なぜ？（答えつき）</strong>、<strong>原音</strong>との比較、定位の練習で問題の楽器を少し前に出す<strong>補助</strong>が助けになります。自信がついたら、<strong>分野テスト</strong>に挑戦しましょう。<strong>レベル5（EQとバランス）</strong>と<strong>レベル6（空間とダイナミクス）</strong>には、スタジオミックスのテストもあります。</p>
+      </div>
+    `,
+    ko: `
+      <h3>연습 종류</h3>
+      <ul class="article-steps-list">
+        <li><strong>주파수 알아맞히기 (사인파):</strong> 서브 베이스(<code>63 Hz</code>)부터 에어 고음(<code>12 kHz</code>)까지 크기를 고르게 맞춘 사인파를 듣고 <strong>5개 대역</strong>, <strong>옥타브 8개 대역</strong>, <strong>12개 대역</strong> 가운데 알맞은 곳에 넣어요. <strong>‘기준: 1 kHz’</strong>로 언제든지 귀를 다시 맞출 수 있어요.</li>
+        <li><strong>핑크 노이즈 속 EQ 부스트:</strong> <strong>자유 연습</strong>에서는 문제 대역을 키운 핑크 노이즈가 바로 계속 울려요(레벨 1: 넓은 EQ <code>+10 dB / Q 1.6</code>, 레벨 2: 옥타브 EQ <code>+8.5 dB / Q 2.6</code>, 레벨 3: 정밀 <code>+7 dB / Q 4.2</code>). 위쪽 카드 <strong>원음</strong>이나 <strong>‘원음 듣기’</strong> 버튼으로 언제든지 원래 노이즈로 바꿀 수 있어요. <strong>듣기만</strong>에서는 앱이 먼저 짧게 <em>원래 노이즈</em>를, 그다음 더 길게 <em>EQ 부스트</em>를 들려주고, 잠깐 생각할 틈을 준 뒤 대역을 자동으로 보여 줘요.</li>
+        <li><strong>스테레오 이미지와 패닝:</strong> 짧은 멀티트랙 밴드 편곡(예: <em>소울 펑크, 어쿠스틱 팝, 재즈 보사, 체임버 팝</em>)을 듣고 찾는 악기가 왼쪽과 오른쪽 사이 어디에 있는지 알아맞혀요. <strong>레벨 1</strong>은 <strong>5개 구역</strong>(<code>L 100%</code>~<code>R 100%</code>), <strong>레벨 2</strong>는 더 섬세한 <strong>7단계</strong>, <strong>레벨 3</strong>은 <strong>연속 조절기</strong>(허용 오차 <code>±15%</code>), <strong>레벨 4</strong>는 <strong>악기 3개를 동시에</strong> 무대에 놓아요. <strong>반복 재생</strong>은 자동으로 켜져 있어요. <strong>‘L / R 테스트’</strong>로 헤드폰의 좌우를 확인하고, 푼 다음에는 <strong>반원 무대</strong>와 <strong>‘전체 믹스’ / ‘솔로’</strong>로 믹스 전체를 볼 수 있어요.</li>
+        <li><strong>밴드 믹스 속 EQ (부스트 &amp; 컷):</strong> 밴드 전체나 트랙 하나에 건 파라메트릭 EQ를 들어요. <strong>주요 5개 대역(+부스트)</strong>에서 <strong>부스트 &amp; 컷</strong>, <strong>7개 대역</strong>을 거쳐 <strong>믹스 속 트랙 하나</strong>까지 있어요(<strong>원음</strong>과 바로 바꾸는 A/B 전환, 푼 다음 솔로 비교).</li>
+        <li><strong>음량 밸런스:</strong> 악기 하나의 크기가 얼마나 다른지 <strong>5개나 7개 dB 구역</strong>에서 짐작해요. <strong>레벨 3과 4</strong>에서는 <strong>실시간 페이더</strong>로 악기 한두 개를 균형 잡힌 기준에 정확히 맞춰요(허용 오차 <code>±1.5 dB</code>).</li>
+        <li><strong>리버브 깊이와 공간:</strong> 믹스의 세 번째 차원을 들어요. 악기가 공간에서 얼마나 가깝거나 깊은지(<strong>깊이 3단계나 4단계</strong>), <strong>공간의 크기</strong>(<em>드라이 · 작은 방 · 플레이트 · 큰 홀</em>)를 구별하고, <strong>레벨 4</strong>에서는 <strong>악기 3개</strong>를 앞에서 뒤로 공간에 놓아요.</li>
+        <li><strong>컴프레션과 다이내믹:</strong> 크기에 속지 않고 다이내믹을 듣는 연습이에요(크기를 자동으로 맞춰요). <strong>A/B 비교</strong>로 컴프레션이 걸린 믹스를 알아맞히고, <strong>컴프레션 세기</strong>, <strong>어택 시간</strong>(<em>빠름 / 부드럽게</em>와 <em>느림 / 또렷하게</em>), <strong>다이내믹의 성격</strong>(<em>펀치 · 부드러움 · 펌핑</em>)을 구별해요. 풀고 나면 특성 곡선과 실시간 게인 리덕션 미터가 나와요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>헤드폰, 청력 보호 &amp; 테스트</h4>
+        <p><strong>스테레오 이미지와 패닝</strong>에는 밀폐형이나 개방형 <strong>헤드폰</strong>(또는 잘 배치한 스튜디오 모니터)이 좋아요. 밴드 믹스 연습은 밖에서 휴대폰으로도 또렷하게 들리도록 맞춰 두었어요. −14 dBFS 보호 리미터, 2–4 kHz 부근의 크기 보정, 부드러운 전환이 귀를 지치게 하는 피크를 막아 줘요. 틀린 다음에는 <strong>왜 그럴까요? (정답 포함)</strong>, 바로 하는 <strong>원음 비교</strong>, 스테레오 이미지에서는 찾는 악기를 살짝 키우는 <strong>또렷하게</strong>가 도와줘요. 자신이 생기면 <strong>분야별 테스트</strong>에 도전하세요. 스튜디오 믹스 테스트 <strong>레벨 5 (EQ와 밸런스)</strong>와 <strong>레벨 6 (공간과 다이내믹)</strong>까지 있어요.</p>
       </div>
     `
   })

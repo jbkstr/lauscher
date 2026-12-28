@@ -123,7 +123,8 @@ function showPendingPwaUpdatedNotice() {
           el: "Έγινε ενημέρωση στην έκδοση {ver}.",
           fi: "Päivitetty versioon {ver}.",
           pt: "Atualizado para a versão {ver}.",
-          ja: "バージョン{ver}に更新しました。"
+          ja: "バージョン{ver}に更新しました。",
+          ko: "버전 {ver}(으)로 업데이트했어요."
         })
       : tr("Neue Version geladen.", "Updated to the latest version.", {
           fr: "Nouvelle version chargée.",
@@ -142,7 +143,8 @@ function showPendingPwaUpdatedNotice() {
           el: "Φορτώθηκε η νέα έκδοση.",
           fi: "Uusi versio ladattu.",
           pt: "Nova versão carregada.",
-          ja: "最新版に更新しました。"
+          ja: "最新版に更新しました。",
+          ko: "최신 버전으로 업데이트했어요."
         });
     showAppToast(msg, "success", 3600);
   }, 700);

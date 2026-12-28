@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     el: "Οδηγός • Ρυθμός",
     fi: "Näin se toimii: Rytmi",
     pt: "Como funciona • Ritmo",
-    ja: "仕組み • リズム"
+    ja: "仕組み • リズム",
+    ko: "안내 • 리듬"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     el: "Πώς λειτουργεί η εξάσκηση στον ρυθμό",
     fi: "Näin rytmiharjoitus toimii",
     pt: "Como funciona o treino de ritmo",
-    ja: "リズムの練習の仕組み"
+    ja: "リズムの練習の仕組み",
+    ko: "리듬 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις.",
     fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa.",
     pt: "Treine pulso e compasso, ditado rítmico, eco e leitura rítmica à primeira vista &amp; sensação de groove. Tudo escrito com clareza em uma pauta de percussão de uma linha, com andamento (BPM) ajustável na hora.",
-    ja: "拍と拍子、リズム聴音、叩いて返す練習、楽譜を見て叩く練習、グルーヴの感覚を育てます。1本線の打楽器の譜で見やすく表示され、テンポ（BPM）はいつでも変えられます。"
+    ja: "拍と拍子、リズム聴音、叩いて返す練習、楽譜を見て叩く練習、グルーヴの感覚を育てます。1本線の打楽器の譜で見やすく表示され、テンポ（BPM）はいつでも変えられます。",
+    ko: "박과 박자 감각, 리듬 받아쓰기, 따라 치기 &amp; 악보 보고 치기, 그루브 타이밍을 연습해요. 한 줄 악보에 보기 쉽게 적혀 있고 빠르기(BPM)를 조절할 수 있어요."
   }),
   sections: html({
     de: `
@@ -388,6 +391,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>練習のコツと分野テスト</h4>
         <p><strong>リズムを叩いて返す</strong>は、<strong>クリックをオン</strong>にして、80〜95 BPMほどから始めましょう。<strong>自動で次へ</strong>は左下で切り替えられます。拍が安定してきたら、<strong>ブラインドモード</strong>、<strong>メトロノームなしで楽譜のリズムを叩く</strong>練習、<strong>聴くだけ</strong>、<strong>分野テスト</strong>に挑戦しましょう。</p>
+      </div>
+    `,
+    ko: `
+      <h3>연습 한눈에 보기</h3>
+      <ul class="article-steps-list">
+        <li><strong>박자와 강세 알아맞히기:</strong> 타악기 두 마디(<code>1</code>박이 세요)를 듣고 <code>4/4</code>와 <code>3/4</code>(레벨 1), <code>2/4</code>와 <code>6/8</code>(레벨 2), 홀수 박자 <code>5/4</code>와 <code>7/8</code>(레벨 3)을 구별해요. 아래쪽의 <strong>4분음표 박</strong>은 언제든지 기본 박을 들려줘요.</li>
+        <li><strong>리듬 받아쓰기:</strong> 예비 박 한 마디 다음에 클라베로 리듬이 울려요. 레벨 4까지는 4분·8분음표와 쉼표에서 엇박과 셋잇단음표, 16분음표와 당김음까지, 무늬를 한 박씩 풀어요. 레벨 5부터는 여러 마디를 듣고 마디마다 맞는 악보를 골라요. <strong>메트로놈 (1–4)</strong>, <strong>박 다시 듣기</strong>나 <strong>마디 다시 듣기</strong>, <strong>자동으로 다음</strong>이 도와줘요.</li>
+        <li><strong>박과 메아리:</strong> 칸이 모두 찰 때까지 박에 맞춰 누르세요. 나중에는 박자도 알아맞히거나 두 마디를 따라 쳐요.</li>
+        <li><strong>리듬 따라 치기:</strong> 예비 박과 시범을 듣고 <strong>탭 패드</strong>(또는 <code>스페이스 바</code>)로 리듬을 따라 쳐요. <strong>클릭: 켜짐/꺼짐</strong>과 <strong>재생</strong>이 도와줘요. 레벨 4(<em>블라인드 모드</em>)에서는 직접 치는 동안 클릭이 멈춰요.</li>
+        <li><strong>악보의 리듬 치기:</strong> 여기서는 미리 들려주지 않아요. 오선에서 리듬을 바로 읽고, 예비 박 한 마디 다음에 메트로놈에 맞춰 쳐요(레벨 4: <em>메트로놈 없이</em>).</li>
+        <li><strong>타임라인:</strong> 치고 나면 박마다 <code>정확</code>, <code>아깝게</code>, <code>놓침</code>, <code>더 침</code> 가운데 무엇이었는지 보여 줘요.</li>
+        <li><strong>그루브, 강세 &amp; 미세 타이밍:</strong> 레벨 1은 <em>그루브 스타일</em>(행진곡, 백비트, 당김음, 스윙, 3 대 2)을 구별하고, 레벨 2는 카우벨의 <em>엇박 강세</em>(<code>1</code>–<code>4+</code>)를 찾아요. 레벨 3은 <em>미세 타이밍(±55 ms)</em>, 레벨 4는 <em>전문가 타이밍(±28 ms)</em>을 연습해요(이르게, 딱 ‘포켓’에, 느긋하게 늦게).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>연습 도움말 &amp; 분야별 테스트</h4>
+        <p><strong>탭 패드</strong>에서 <strong>클릭</strong>을 켜고 80–95 BPM으로 시작하고, 필요하면 왼쪽 아래에서 <strong>자동으로 다음</strong>을 켜세요. 마음속 박이 자리 잡으면 <strong>블라인드 모드</strong>, <strong>메트로놈 없이 악보의 리듬 치기</strong>, <strong>듣기만 모드</strong>, <strong>분야별 테스트</strong>로 확인해 보세요.</p>
       </div>
     `
   })

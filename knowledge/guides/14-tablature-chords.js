@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
-    ja: "仕組み • タブ譜"
+    ja: "仕組み • タブ譜",
+    ko: "안내 • 타브 악보"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     el: "Πώς λειτουργούν οι «Συγχορδίες στην ταμπλατούρα»",
     fi: "Näin ”Soinnut tabulatuurina” toimii",
     pt: "Como funciona “Acordes na tablatura”",
-    ja: "「タブ譜のコード」の仕組み"
+    ja: "「タブ譜のコード」の仕組み",
+    ko: "‘타브 속 코드’는 이렇게 해요"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     el: "Στην ταμπλατούρα μια συγχορδία είναι μια εικόνα από αριθμούς. Εδώ μαθαίνεις να την αναγνωρίζεις με μια ματιά, χωρίς να διαβάζεις κάθε αριθμό.",
     fi: "Tabulatuurissa sointu on lukujen kuvio. Täällä opit tunnistamaan sen yhdellä silmäyksellä etkä lue jokaista lukua erikseen.",
     pt: "Na tablatura, um acorde é um desenho de números. Aqui você aprende a reconhecer esse desenho de relance, em vez de ler número por número.",
-    ja: "タブ譜では、コードは数字の並びです。数字を1つずつ読むのではなく、並びを一目で見分けられるようになりましょう。"
+    ja: "タブ譜では、コードは数字の並びです。数字を1つずつ読むのではなく、並びを一目で見分けられるようになりましょう。",
+    ko: "코드는 타브에서 숫자로 된 그림이에요. 숫자를 하나씩 읽지 않고 그림을 한눈에 알아보는 법을 배워요."
   }),
   sections: html({
     de: `
@@ -616,6 +619,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>1つのコード、たくさんの形</h4>
         <p>どのコードも、いろいろな場所で弾けます。レベル1〜3ではいつも同じ形、レベル4では2か所に出てくるコードもあります。もっと知りたいときは、「ツール」の指板を開きましょう。</p>
+      </div>
+    `,
+    ko: `
+      <h3>한 번의 연습은 이렇게 진행돼요</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 보기:</strong> 위아래로 쌓인 숫자는 함께, 나란히 있는 숫자는 차례로 쳐요. 숫자가 없는 선의 줄은 울리지 않아요.</li>
+        <li><strong>2. 원하면 듣기:</strong> <strong>코드 듣기</strong>가 코드를 들려줘요. 메이저인지 마이너인지도 들을 수 있어요.</li>
+        <li><strong>3. 답하기:</strong> 맞는 이름을 누르세요. 그러면 코드의 음이 화면에 나와요.</li>
+        <li><strong>4. 틀렸을 때:</strong> 고른 코드라면 어떻게 보였을지 화면에 알려 줘요. <strong>고른 답</strong>과 <strong>문제</strong>로 두 소리를 견주어 들어 보세요.</li>
+      </ul>
+
+      <h3>네 가지 레벨</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1, 오픈 코드:</strong> 개방현이 있는 코드 여덟 개예요. 먼저 함께, 그다음 한 음씩 나와요.</li>
+        <li><strong>레벨 2, 7 코드:</strong> 7음이 있는 오픈 코드 여덟 개예요. 7음이 소리에 긴장을 줘요.</li>
+        <li><strong>레벨 3, 펼쳐서:</strong> 레벨 1과 2의 코드가 핑거링 패턴으로 나와요. 머릿속에서 숫자를 다시 하나의 코드로 모아 보세요.</li>
+        <li><strong>레벨 4, 바레와 파워 코드:</strong> 여기서는 손 모양을 옮길 수 있고 이름도 함께 바뀌어요. 파워 코드에는 근음과 5음만 있어서 메이저도 마이너도 아니에요.</li>
+      </ul>
+
+      <h3>이런 점을 살펴보세요</h3>
+      <ul class="article-steps-list">
+        <li><strong>맨 아래 숫자:</strong> 이 연습의 모든 코드에서 가장 낮은 음이 근음이에요.</li>
+        <li><strong>같은 숫자, 다른 줄:</strong> E와 Am은 숫자 그림이 거의 같아요. Am은 한 선 위에 있어요.</li>
+        <li><strong>메이저 아니면 마이너:</strong> 숫자 딱 하나, 프렛 하나 차이예요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>코드 하나, 여러 가지 폼</h4>
+        <p>코드마다 짚을 수 있는 자리가 여러 군데 있어요. 레벨 1~3에서는 언제나 같은 폼이, 레벨 4에서는 몇몇 코드가 두 자리에서 나와요. 다른 폼은 ‘도구’의 지판에서 찾을 수 있어요.</p>
       </div>
     `
   })

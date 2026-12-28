@@ -24,7 +24,8 @@ registerArticle({
     "el": "Γιατί μας κολλάει μια μελωδία;",
     fi: "Miksi saamme korvamatoja?",
     pt: "Por que uma música gruda na cabeça?",
-    ja: "なぜ曲が頭から離れない？"
+    ja: "なぜ曲が頭から離れない？",
+    ko: "노래가 왜 머릿속에서 맴돌까요?"
   }),
   subtitle: text({
     "de": "Wie Wiederholung, Erwartung und musikalisches Gedächtnis Melodien im Kopf kreisen lassen",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Πώς η επανάληψη, η προσδοκία και η μουσική μνήμη κάνουν μια μελωδία να γυρίζει στο μυαλό",
     fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi",
     pt: "Como repetição, expectativa e memória musical fazem uma melodia girar na cabeça",
-    ja: "繰り返し、予想、音楽の記憶が、頭の中でメロディをめぐらせる仕組み"
+    ja: "繰り返し、予想、音楽の記憶が、頭の中でメロディをめぐらせる仕組み",
+    ko: "반복, 기대, 음악 기억이 어떻게 멜로디를 머릿속에서 돌게 할까요"
   }),
   tag: text({
     "de": "Hören & Gedächtnis",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Ακρόαση και μνήμη",
     fi: "Kuuntelu ja muisti",
     pt: "Escuta e memória",
-    ja: "聴くことと記憶"
+    ja: "聴くことと記憶",
+    ko: "듣기와 기억"
   }),
   render: articleBody(html({
     de: `
@@ -1681,6 +1684,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">メロディの図鑑へ →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">記事：音楽の引力 →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">記事：同じ間違いが、なぜ戻ってくる？ →</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">듣기와 기억</span>
+        <h2>뇌가 스스로 만드는 끝없는 반복</h2>
+        <p class="article-lead">
+          지나가다가 노래 몇 마디를 들었을 뿐인데, 몇 시간 뒤에도 바로 그 소절이 머릿속에서 돌아가요. 음악 심리학에서는 <strong>비자발적 음악 심상</strong>, 일상에서는 <strong>귀벌레(이어웜)</strong>라고 해요. ‘수능 금지곡’이라는 말도 있죠. 멜로디가 이렇게 끈질기게 남는 것은 고장이 아니라 <strong>반복</strong>, <strong>기대</strong>, <strong>음악 기억</strong>이 함께 일한 결과예요.
+        </p>
+
+        <h3>1. 반복: 뇌는 왜 무늬를 좋아할까요?</h3>
+        <p>
+          귀벌레는 거의 언제나 노래 전체가 아니라 짧은 조각이에요. 대개 후렴이나 두 마디에서 네 마디짜리 짧은 동기예요. 뇌는 바로 이런 조각을 한 번에 잡아서 자꾸 다시 틀 수 있어요:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>짧고 부르기 쉬운 선:</strong> 전형적인 귀벌레는 주로 부르기 쉬운 작은 걸음(2도와 3도)으로 움직여요. 귀는 말 한마디처럼 힘들이지 않고 선을 따라가요.</li>
+          <li><strong>눈에 띄는 고리 딱 하나:</strong> 너무 매끄러우면 금방 지루하고, 너무 뛰면 외우기 어려워요. 차분한 선에 눈에 띄는 도약 <em>하나</em>나 작은 리듬의 엇갈림이 있을 때 멜로디가 특히 귀에 잘 남아요.</li>
+          <li><strong>살짝 비튼 반복:</strong> 같은 동기가 바로 이어서 한 번 더, 조금 옮겨지거나 목표 음이 바뀌어 돌아오면 바로 익숙하면서도 여전히 재미있어요.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>듣기 체크: 어느 쪽이 더 잘 남나요?</h4>
+          <p>두 예는 조성도 빠르기도 같아요. 첫 번째는 위로 뛰는 뚜렷한 도약이 있는 동기를 되풀이하고, 두 번째는 되풀이 없이 크게 뛰어다녀요:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ 귀에 남는 루프 (동기 + 고리)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ 비교: 반복 없음</button>
+          </div>
+        </div>
+
+        <h3>2. 기대: 열린 루프가 끌어당기는 힘</h3>
+        <p>
+          뇌는 음악을 그저 듣기만 하지 않아요. 늘 한 걸음 앞을 짐작해요. 다음 박, 음계의 다음 음, 그리고 무엇보다 으뜸음(<strong>으뜸화음</strong>)으로 돌아가는 화성의 해결을 기대해요.
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>끝나지 않은 것이 더 오래 남아요:</strong> 익숙한 프레이즈가 딸림화음이나 이끎음 같은 긴장된 곳에서 끊기면 귀는 쉴 곳을 찾지 못해요. 끝내지 못한 일에 관한 <strong>자이가르닉 효과</strong>처럼, 뇌는 열린 음악 생각을 깔끔하게 끝난 것보다 더 오래 깨워 둬요.</li>
+          <li><strong>이음매 없이 되돌아가기:</strong> 많은 팝 후렴과 네 코드 루프는 끝에서 편안한 으뜸화음에 오래 머물지 않아요. 화성과 리듬이 바로 첫 마디로 다시 이끌어요. 끝이 처음을 준비하는, 잘 만든 무한 루프예요.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>끌림을 느껴 보세요: 열려 있나요, 도착했나요?</h4>
+          <p>먼저 열린 버전을 들어 보세요. 딸림화음 위의 이끎음 <strong>B</strong>에서 끊겨서, 빠진 <strong>C</strong>를 머리가 거의 저절로 채워요. 그다음 편안하게 끝나는 같은 프레이즈를 들어 보세요:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ 열린 끝 (계속 나아가요)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ 닫힌 끝 (도착해요)</button>
+          </div>
+        </div>
+
+        <h3>3. 음악 기억: 마음속의 듣기 고리</h3>
+        <p>
+          스피커 없이도 머릿속으로 멜로디를 들을 수 있는 것은 작업 기억의 <strong>음운 고리</strong> 덕분이에요. 전화번호를 소리 없이 되풀이해서 외울 때 쓰는 바로 그 짧은 저장소예요. 다만 음높이, 음색, 리듬에 쓸 뿐이에요.
+        </p>
+        <p>
+          이때 듣기와 움직임이 긴밀하게 함께 일해요. 마음속으로만 따라 불러도 목소리, 호흡, 박자를 맡은 운동 영역이 함께 깨어나요. 그리고 멜로디가 장기 기억에 자주 이어질수록 더 쉽게 튀어나와요. 주의가 꽉 차 있지 않을 때, 곧 이를 닦거나 산책하거나 샤워하거나 잠들기 직전에요.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>일상에서 흔한 계기</h5>
+            <p>가사 속 낱말 하나, 발걸음이나 깜빡이와 비슷한 리듬, 익숙한 장소, 아니면 그저 뇌가 쉬는 동안의 조용한 일상.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>음감 훈련에서 얻는 이점</h5>
+            <p>바로 이 마음속 듣기 고리가 <strong>오디에이션</strong>을 가능하게 해요. 음정, 음도, 멜로디를 마음속으로 미리 듣는 힘이에요. 귀벌레가 자주 생긴다면 음악 기억이 벌써 아주 활발하다는 뜻이에요.</p>
+          </div>
+        </div>
+
+        <h3>4. 귀벌레 활용하기, 그리고 떠나보내기</h3>
+        <p>
+          끈질긴 멜로디에 짜증 내는 대신 작은 듣기 연습으로 삼아 보세요. 눈에 띄는 고리는 어느 도약인가요? 선이 끝에서 올라가나요, 아니면 으뜸음으로 차분히 내려오나요? 이렇게 의식해서 듣기만 해도 루프가 끊길 때가 많아요.
+        </p>
+        <p>
+          그래도 멜로디가 떠나지 않으면 간단한 네 가지 방법이 있어요:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>진짜 끝까지 한 번 듣기:</strong> 빠진 해결을 뇌에 주세요. 노래가 깔끔하게 끝나면 열린 기대도 저절로 닫힐 때가 많아요.</li>
+          <li><strong>마음속 고리에 다른 일 주기:</strong> 짧은 낱말 퍼즐, 소리 내어 읽기, 계산 문제 몇 개는 같은 작업 기억을 써서 멜로디를 밀어내요.</li>
+          <li><strong>짧은 다른 동기 연주하기:</strong> 단순하고 뚜렷하게 끝나는 멜로디가 작업 기억에 걸린 자국을 덮어쓸 수 있어요.</li>
+          <li><strong>억지로 밀어내지 않기:</strong> 노래를 생각하지 않으려고 애쓰면 아직 있는지 자꾸 확인하게 되고, 그때마다 루프가 다시 시작돼요.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">멜로디 자료로 가기 →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">글: 귓속의 자석 →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">글: 틀린 문제가 왜 다시 나올까요? →</button>
         </div>
       </div>
     `

@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
-    ja: "仕組み • タブ譜"
+    ja: "仕組み • タブ譜",
+    ko: "안내 • 타브 악보"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     el: "Πώς λειτουργεί η «Ανάγνωση ταμπλατούρας»",
     fi: "Näin ”Tabulatuurin luku” toimii",
     pt: "Como funciona “Ler tablaturas”",
-    ja: "「タブ譜を読む」の仕組み"
+    ja: "「タブ譜を読む」の仕組み",
+    ko: "‘타브 읽기’는 이렇게 해요"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     el: "Η ταμπλατούρα δείχνει πού πιάνεις. Εδώ μαθαίνεις να λες τη χορδή και τη νότα.",
     fi: "Tabulatuuri näyttää, mistä kohdasta soitat. Täällä opit nimeämään kielen ja sävelen.",
     pt: "A tablatura mostra onde tocar. Aqui você aprende a dizer o nome da corda e da nota.",
-    ja: "タブ譜は、弾く場所を示します。ここでは、弦と音の名前を答えられるようになります。"
+    ja: "タブ譜は、弾く場所を示します。ここでは、弦と音の名前を答えられるようになります。",
+    ko: "타브는 어디를 짚는지 보여 줘요. 여기서는 그 줄과 음을 말하는 법을 배워요."
   }),
   sections: html({
     de: `
@@ -521,6 +524,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>音なしで練習する</h4>
         <p>答える部分の上の<strong>音符の音：オン／オフ</strong>で、答えたあとの音を消せます。<strong>聴くだけ</strong>では、数字が順番に鳴り、答えが表示されます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>한 번의 연습은 이렇게 진행돼요</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 첫 숫자 보기:</strong> 문제는 언제나 맨 앞의 진한 숫자예요. 뒤의 흐린 숫자는 그다음 차례예요.</li>
+        <li><strong>2. 답하기:</strong> 레벨 1에서는 줄을, 레벨 2부터는 건반에서 음을 눌러요. 옥타브는 상관없어요.</li>
+        <li><strong>3. 듣기:</strong> 맞히면 음이 울리고 줄이 앞으로 넘어가요. <strong>음 듣기</strong>를 누르면 미리 들을 수 있어요.</li>
+        <li><strong>4. 틀렸을 때:</strong> 정답까지 어떻게 세는지 화면에 보여 줘요. 같은 자리가 나중에 한 번 더 나와요.</li>
+      </ul>
+
+      <h3>네 가지 레벨</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>레벨 1, 선과 줄:</strong> 맨 위가 높은 e줄, 맨 아래가 낮은 E줄이에요. 1번 줄이 가장 높아요.</li>
+        <li data-tab-instrument="bass"><strong>레벨 1, 선과 줄:</strong> 맨 위가 높은 G줄, 맨 아래가 낮은 E줄이에요. 1번 줄이 가장 높아요.</li>
+        <li><strong>레벨 2, 3프렛까지의 음:</strong> 개방현에서 위로 세세요. 프렛 하나가 반음이에요.</li>
+        <li><strong>레벨 3, ♯과 ♭이 있는 첫 포지션:</strong> 이제 4프렛까지의 모든 음이 더해져요.</li>
+        <li data-tab-instrument="guitar"><strong>레벨 4, 5–12프렛:</strong> 5프렛은 다음 높은 줄의 개방현과 같은 소리예요. G줄에서는 4프렛이 그래요. 12프렛에서 줄 이름이 처음부터 다시 시작돼요.</li>
+        <li data-tab-instrument="bass"><strong>레벨 4, 5–12프렛:</strong> 5프렛은 다음 높은 줄의 개방현과 같은 소리예요. 12프렛에서 줄 이름이 처음부터 다시 시작돼요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>소리 없이 연습하기</h4>
+        <p>답 위의 <strong>음표 소리: 켜짐/꺼짐</strong>으로 답한 뒤의 소리를 끌 수 있어요. <strong>듣기만</strong>은 숫자를 차례로 들려주고 정답을 말해 줘요.</p>
       </div>
     `
   })

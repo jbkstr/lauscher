@@ -172,7 +172,7 @@ function getLocalizedNotationKeySigName(keySigId = "none", shortZero = false) {
   }
   if (safeId === "Gb") {
     const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-    return isolateKeyNameNote(tr(useIntl ? "G♭-Dur" : "Ges-Dur", "G♭ Major", { fr: "Sol♭ majeur", es: "Sol♭ mayor", it: "Sol♭ maggiore", nl: "G♭ majeur", da: useIntl ? "g♭-dur" : "ges-dur", no: useIntl ? "G♭-dur" : "Gess-dur", pl: useIntl ? "G♭-dur" : "Ges-dur", cs: useIntl ? "G♭ dur" : "Ges dur", tr: "G♭ Majör", uk: "Соль♭ мажор", ur: useIntl ? "G♭ میجر" : "Ges میجر", ar: useIntl ? "G♭ كبير" : "Ges كبير", sv: useIntl ? "G♭-dur" : "Gess-dur", el: "Σολ♭ μείζονα", fi: useIntl ? "G♭-duuri" : "Ges-duuri", pt: "Sol♭ maior", ja: "変ト長調" }));
+    return isolateKeyNameNote(tr(useIntl ? "G♭-Dur" : "Ges-Dur", "G♭ Major", { fr: "Sol♭ majeur", es: "Sol♭ mayor", it: "Sol♭ maggiore", nl: "G♭ majeur", da: useIntl ? "g♭-dur" : "ges-dur", no: useIntl ? "G♭-dur" : "Gess-dur", pl: useIntl ? "G♭-dur" : "Ges-dur", cs: useIntl ? "G♭ dur" : "Ges dur", tr: "G♭ Majör", uk: "Соль♭ мажор", ur: useIntl ? "G♭ میجر" : "Ges میجر", ar: useIntl ? "G♭ كبير" : "Ges كبير", sv: useIntl ? "G♭-dur" : "Gess-dur", el: "Σολ♭ μείζονα", fi: useIntl ? "G♭-duuri" : "Ges-duuri", pt: "Sol♭ maior", ja: "変ト長調", ko: "내림사장조" }));
   }
   return getKeyDisplayName(safeId);
 }

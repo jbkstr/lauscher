@@ -24,7 +24,8 @@ registerArticle({
     "el": "Γιατί δεν αναγνωρίζω τα διαστήματα στα τραγούδια;",
     fi: "Miksi en tunnista intervalleja lauluista?",
     pt: "Por que não reconheço intervalos nas músicas?",
-    ja: "曲の中だと、なぜ音程がわからない？"
+    ja: "曲の中だと、なぜ音程がわからない？",
+    ko: "왜 노래 속에서는 음정을 못 알아볼까요?"
   }),
   subtitle: text({
     "de": "Finde eine große Terz in einer Melodie und sing den fehlenden Ton.",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Βρες μια μεγάλη τρίτη σε μια μελωδία και τραγούδησε τη νότα που λείπει.",
     fi: "Etsi suuri terssi melodiasta ja laula puuttuva sävel.",
     pt: "Encontre a terça maior em uma melodia e cante a nota que falta.",
-    ja: "メロディの中の長3度を見つけて、足りない音を歌う"
+    ja: "メロディの中の長3度を見つけて、足りない音を歌う",
+    ko: "멜로디에서 장3도를 찾고 빠진 음을 불러 보세요."
   }),
   tag: text({
     "de": "Intervalle im Song",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Διαστήματα στα τραγούδια",
     fi: "Intervallit lauluissa",
     pt: "Intervalos em músicas",
-    ja: "曲の中の音程"
+    ja: "曲の中の音程",
+    ko: "노래 속 음정"
   }),
   render: articleBody(html({
     de: `
@@ -1207,6 +1210,66 @@ registerArticle({
 
         <h3>次の曲で試してみる</h3>
         <p>サビの中の長い音を見つけます。数秒戻って、その1つ前の音だけを歌い、続けて長い音を歌います。歌詞なしで、「ルー」で2つの音を繰り返しましょう。これで、曲が自分だけの音程の練習になりました。</p>
+      </div>
+    `,
+    ko: `
+      <div class="article-body song-intervals">
+        <span class="k-card-tag tag-sage">듣기 실험</span>
+        <h2>도약은 어디에 숨어 있을까요?</h2>
+        <p class="article-lead">연습에서는 두 음이 울리고 생각할 틈이 잠깐 있으면 알아맞혀요. 노래에서는 아직 생각하는 동안 멜로디가 벌써 세 음이나 앞서 가 있어요. 그 자리를 다시 찾는 데 무엇이 도움이 되는지 시험해 보세요.</p>
+
+        <div class="article-highlight-box">
+          <h3>먼저 따로, 그다음 한가운데서</h3>
+          <p>플루트의 두 음을 듣고 따라 흥얼거려 보세요. C에서 E까지는 위로 반음 네 개, <strong>장3도</strong>예요. 그다음 피아노가 있는 멜로디를 재생하세요. 플루트에서 같은 도약이 들리면 바로 손가락을 드세요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-pair">▶ C와 E만</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ 플루트와 피아노</button>
+          </div>
+        </div>
+
+        <h3>왜 더 어려울까요?</h3>
+        <p>연습에서는 어느 두 음을 견주어야 할지 벌써 정해져 있어요. 노래에서는 먼저 <strong>한 성부를 따라가고</strong>, 그 안에서 <strong>이어지는 두 음을 골라내야</strong> 해요. 낮은 피아노 음에서 플루트로 옮겨 가면 전혀 다른 간격이 들려요.</p>
+        <p>리듬도 한몫해요. 아까는 C를 따라 흥얼거릴 시간이 있었어요. 멜로디에서는 C가 나오고 4분의 1초 만에 벌써 E가 들어와요. 이 긴 E가 훨씬 귀에 띄어요. 바로 거기서 시작하면 돼요.</p>
+
+        <div class="article-highlight-box">
+          <h3>긴 음에서 한 걸음 뒤로</h3>
+          <p>피아노 없이 플루트만 들어 보세요. 가운데의 긴 E를 함께 불러요. 한 번 더 듣고 바로 앞의 짧은 음도 함께 불러 보세요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-solo">▶ 플루트만</button>
+          </div>
+          <div class="interval-contour" dir="ltr" aria-hidden="true">
+            <span data-pitch="E">E</span><span data-pitch="D">D</span><span class="target" data-pitch="C">C</span><span class="target" data-pitch="E">E</span><span data-pitch="F">F</span><span data-pitch="D">D</span><span data-pitch="C">C</span>
+          </div>
+          <p>플루트는 E – D – <strong>C – E</strong> – F – D – C를 연주해요. 셋째 음과 넷째 음이 찾던 3도예요.</p>
+        </div>
+
+        <h3>목표 음이 벌써 들리나요?</h3>
+        <p>이번에는 플루트가 C 다음에 멈춰요. 다음 음을 잠깐 떠올리고 ‘라’로 불러 보세요. 그다음 이 부분 전체를 재생하고, 이번에는 피아노 소리 위로 함께 불러 보세요.</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-prompt">▶ C까지</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="song-interval-song">▶ 피아노와 함께 확인</button>
+        </div>
+
+        <h3>익숙한 노래 첫머리는 어떻게 도움이 될까요?</h3>
+        <p>노래 첫머리는 3도의 이름을 대는 데 도움이 될 수 있어요. 하지만 리듬과 다음 음까지 그 노래와 맞을 때만 알아듣는지도 몰라요. 그러니 외워 둔 노래의 첫 두 음만 불러 보세요. 두 번째 음에서 멈추세요. 그 두 음을 처음에는 빠르게, 그다음 느리게, 마지막에는 다른 첫 음에서 불러 보세요.</p>
+
+        <div class="article-highlight-box">
+          <h3>새로운 첫 음으로 듣기 테스트</h3>
+          <p>두 멜로디 모두 G와 F로 시작해요. <strong>둘째 음에서 셋째 음으로</strong> 가는 도약을 들어 보세요. 어느 멜로디가 F에서 장3도 위로 가나요?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-a">▶ 멜로디 A</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="song-interval-b">▶ 멜로디 B</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>듣기 테스트 정답</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p><strong>멜로디 B예요.</strong> F에서 A까지는 C에서 E까지와 똑같이 반음 네 개예요. 멜로디 A는 F에서 A♭으로, 겨우 반음 세 개 올라가요. 단3도예요. 두 번 다 F를 함께 부르고, 그다음 얼마나 위로 올라가야 하는지 느껴 보세요.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>다음 노래에서는</h3>
+        <p>후렴에서 긴 음 하나를 찾으세요. 몇 초 앞으로 되감으세요. 바로 앞의 음만 부르고, 그다음 긴 음을 부르세요. 가사 없이 ‘라’로 두 음을 되풀이하세요. 이제 노래에서 나만의 음정 문제를 만든 거예요.</p>
       </div>
     `
   }))

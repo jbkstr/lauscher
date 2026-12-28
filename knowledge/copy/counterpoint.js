@@ -21,7 +21,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "1. Τι είναι η αντίστιξη;",
     fi: "1. Mitä kontrapunkti on?",
     pt: "1. O que é contraponto?",
-    ja: "1. 対位法とは？"
+    ja: "1. 対位法とは？",
+    ko: "1. 대위법이란?"
   }),
   sec1Chip: "Punctus contra punctum",
   sec1Title: text({
@@ -43,7 +44,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Όταν δύο μελωδίες συζητούν ισότιμα",
     fi: "Kun kaksi melodiaa keskustelee tasavertaisina",
     pt: "Quando duas melodias conversam de igual para igual",
-    ja: "2つのメロディが対等に語り合うとき"
+    ja: "2つのメロディが対等に語り合うとき",
+    ko: "두 멜로디가 나란히 나누는 대화"
   }),
   sec1Lead: text({
     "de": "Der Begriff <strong>Kontrapunkt</strong> stammt vom lateinischen <em>punctus contra punctum</em> – wörtlich „Punkt gegen Punkt“ (Punkt = Note). Statt einer Melodie mit stummer Akkordbegleitung webt der Kontrapunkt <strong>zwei oder mehr eigenständige Melodielinien</strong> so ineinander, dass jede Stimme für sich singbar bleibt und alle gemeinsam schlüssige Harmonien ergeben:",
@@ -64,7 +66,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Η λέξη <strong>αντίστιξη</strong> αποδίδει το λατινικό <em>punctus contra punctum</em>, κυριολεκτικά «στίγμα απέναντι σε στίγμα» (στίγμα = νότα). Αντί για μία μελωδία που στηρίζεται σε ακίνητες συγχορδίες, η αντίστιξη πλέκει <strong>δύο ή περισσότερες ανεξάρτητες μελωδικές γραμμές</strong>. Κάθε φωνή τραγουδιέται μόνη της και όλες μαζί δίνουν αρμονία με νόημα:",
     fi: "Sana <strong>kontrapunkti</strong> tulee latinan sanoista <em>punctus contra punctum</em> – kirjaimellisesti ”piste pistettä vastaan” (piste = nuotti). Yhden sointujen kannatteleman melodian sijaan kontrapunkti kutoo yhteen <strong>kaksi tai useampia itsenäisiä melodialinjoja</strong>, niin että jokaista ääntä voi laulaa sellaisenaan ja yhdessä ne muodostavat ehjän harmonian:",
     pt: "A palavra <strong>contraponto</strong> vem do latim <em>punctus contra punctum</em>, literalmente “ponto contra ponto” (ponto = nota). Em vez de uma melodia apoiada em blocos de acordes, o contraponto entrelaça <strong>duas ou mais linhas melódicas independentes</strong>. Cada voz pode ser cantada sozinha, e juntas elas formam uma harmonia coerente:",
-    ja: "<strong>対位法</strong>という言葉は、ラテン語の<em>punctus contra punctum</em>、つまり「点に対する点」（点＝音符）から来ています。1つのメロディを動かない和音で支えるのではなく、<strong>独立した2つ以上の旋律</strong>を織り合わせます。どの声部もそれだけで歌えて、いっしょになると1つのハーモニーになります。"
+    ja: "<strong>対位法</strong>という言葉は、ラテン語の<em>punctus contra punctum</em>、つまり「点に対する点」（点＝音符）から来ています。1つのメロディを動かない和音で支えるのではなく、<strong>独立した2つ以上の旋律</strong>を織り合わせます。どの声部もそれだけで歌えて、いっしょになると1つのハーモニーになります。",
+    ko: "<strong>대위법(counterpoint)</strong>이라는 말은 라틴어 <em>punctus contra punctum</em>, 곧 ‘점 대 점’(점 = 음표)에서 왔어요. 멜로디 하나에 조용한 화음 반주를 붙이는 대신, 대위법은 <strong>독립된 멜로디 선 두 개 이상</strong>을 엮어요. 성부마다 따로 불러도 노래가 되고, 모두 함께하면 앞뒤가 맞는 화성이 돼요:"
   }),
   sec1LeftTitle: text({
     "de": "Homophonie (Vertikal)",
@@ -85,7 +88,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Ομοφωνία (κάθετα)",
     fi: "Homofonia (pystysuora)",
     pt: "Homofonia (vertical)",
-    ja: "ホモフォニー（縦の響き）"
+    ja: "ホモフォニー（縦の響き）",
+    ko: "호모포니 (세로)"
   }),
   sec1LeftText: text({
     "de": "Eine klare Hauptmelodie führt, während die übrigen Stimmen als geschlossener Akkord-Teppich darunter folgen. Ideal für Songs mit Text im Fokus.",
@@ -106,7 +110,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Μία κύρια μελωδία οδηγεί, ενώ οι άλλες φωνές κινούνται μαζί από κάτω ως συγχορδιακό χαλί. Ιδανική όταν στο κέντρο είναι τα λόγια και μία φωνή.",
     fi: "Yksi päämelodia johtaa, ja muut äänet liikkuvat yhdessä sen alla kannattelevana sointupohjana. Ihanteellinen, kun sanat ja yksi laulumelodia ovat keskiössä.",
     pt: "Uma melodia principal conduz, e as outras vozes se movem juntas por baixo, como apoio de acordes. Ideal quando a letra e uma única linha vocal estão no centro.",
-    ja: "1つの主旋律が導き、ほかの声部は和音の土台として、いっしょに動いて支えます。歌詞と1つの歌声が中心になる音楽にぴったりです。"
+    ja: "1つの主旋律が導き、ほかの声部は和音の土台として、いっしょに動いて支えます。歌詞と1つの歌声が中心になる音楽にぴったりです。",
+    ko: "뚜렷한 주선율이 이끌고, 나머지 성부는 그 아래에서 하나의 화음 양탄자처럼 따라가요. 가사가 중심인 노래에 딱 맞아요."
   }),
   sec1RightTitle: text({
     "de": "Polyphonie / Kontrapunkt (Horizontal)",
@@ -127,7 +132,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Πολυφωνία / αντίστιξη (οριζόντια)",
     fi: "Polyfonia / kontrapunkti (vaakasuora)",
     pt: "Polifonia / contraponto (horizontal)",
-    ja: "ポリフォニー／対位法（横の流れ）"
+    ja: "ポリフォニー／対位法（横の流れ）",
+    ko: "폴리포니 / 대위법 (가로)"
   }),
   sec1RightText: text({
     "de": "Mehrere gleichberechtigte Linien bewegen sich mit eigener Kontur und eigenem Rhythmus. Das Ohr kann jeder Stimme einzeln folgen oder ihr Zusammenspiel genießen.",
@@ -148,7 +154,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Πολλές ισότιμες γραμμές κινούνται με δική τους καμπύλη και δικό τους ρυθμό. Το αυτί μπορεί να ακολουθήσει όποια φωνή θέλει ή να χαρεί πώς πλέκονται όλες μαζί.",
     fi: "Useat tasavertaiset äänet liikkuvat omine kaarineen ja rytmeineen. Korva voi seurata yhtä ääntä tai nauttia siitä, miten ne lomittuvat.",
     pt: "Várias linhas iguais em importância se movem com contorno e ritmo próprios. O ouvido pode seguir uma voz ou apreciar como elas se encaixam.",
-    ja: "対等な複数の旋律が、それぞれの形とリズムで動きます。耳は、1つの声部を追うことも、絡み合いを楽しむこともできます。"
+    ja: "対等な複数の旋律が、それぞれの形とリズムで動きます。耳は、1つの声部を追うことも、絡み合いを楽しむこともできます。",
+    ko: "대등한 여러 선이 저마다의 윤곽과 리듬으로 움직여요. 귀는 성부를 하나씩 따라갈 수도 있고, 함께 어울리는 소리를 즐길 수도 있어요."
   }),
   sec1BtnHomo: text({
     "de": "▶ Homophonie (Melodie + Akkordblöcke)",
@@ -169,7 +176,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Ομοφωνία (μελωδία + συγχορδίες)",
     fi: "▶ Homofonia (melodia + soinnut)",
     pt: "▶ Homofonia (melodia + acordes em bloco)",
-    ja: "▶ ホモフォニー（メロディ＋和音）"
+    ja: "▶ ホモフォニー（メロディ＋和音）",
+    ko: "▶ 호모포니 (멜로디 + 블록 화음)"
   }),
   sec1BtnPoly: text({
     "de": "▶ Kontrapunkt (zwei selbstständige Stimmen)",
@@ -190,7 +198,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Αντίστιξη (δύο ανεξάρτητες φωνές)",
     fi: "▶ Kontrapunkti (kaksi itsenäistä ääntä)",
     pt: "▶ Contraponto (duas vozes independentes)",
-    ja: "▶ 対位法（独立した2つの声部）"
+    ja: "▶ 対位法（独立した2つの声部）",
+    ko: "▶ 대위법 (독립된 두 성부)"
   }),
   sec2Tag: text({
     "de": "2. Die 4 Stimmbewegungen",
@@ -211,7 +220,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "2. Τα 4 είδη κίνησης",
     fi: "2. Äänten 4 liikettä",
     pt: "2. Os 4 tipos de movimento",
-    ja: "2. 4種類の進行"
+    ja: "2. 4種類の進行",
+    ko: "2. 성부 움직임 4가지"
   }),
   sec2Chip: text({
     "de": "Das Bewegungs-ABC",
@@ -232,7 +242,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Το αλφάβητο της κίνησης",
     fi: "Äänenkuljetuksen aakkoset",
     pt: "O ABC da condução de vozes",
-    ja: "声部の動きの基礎"
+    ja: "声部の動きの基礎",
+    ko: "움직임의 기본"
   }),
   sec2Title: text({
     "de": "Wie sich zwei Stimmen zueinander bewegen können",
@@ -253,7 +264,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Πώς κινούνται δύο φωνές η μία σε σχέση με την άλλη",
     fi: "Miten kaksi ääntä voi liikkua toistensa suhteen",
     pt: "Como duas vozes podem se mover uma em relação à outra",
-    ja: "2つの声部の動き方"
+    ja: "2つの声部の動き方",
+    ko: "두 성부는 서로 어떻게 움직일 수 있을까요?"
   }),
   sec2Lead: text({
     "de": "Sobald zwei Stimmen von einem Ton zum nächsten schreiten, entstehen genau <strong>vier mögliche Bewegungsarten</strong> – sie entscheiden darüber, ob Stimmen verschmelzen oder eigenständig leuchten:",
@@ -274,7 +286,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Όταν δύο φωνές περνούν από μία νότα στην επόμενη, υπάρχουν ακριβώς <strong>τέσσερα είδη κίνησης</strong>. Αυτά κρίνουν αν οι φωνές λιώνουν η μία μέσα στην άλλη ή αν λάμπουν ανεξάρτητα:",
     fi: "Kun kaksi ääntä siirtyy sävelestä seuraavaan, <strong>liikkeitä on täsmälleen neljä</strong> – ja ne ratkaisevat, sulautuvatko äänet yhteen vai erottuvatko ne itsenäisinä:",
     pt: "Quando duas vozes vão de uma nota à próxima, há exatamente <strong>quatro tipos de movimento</strong>. Eles decidem se as vozes se fundem ou brilham com independência:",
-    ja: "2つの声部がそろって次の音へ動くとき、その関係は<strong>4種類だけ</strong>です。声部が溶け合うか、それぞれ独立して輝くかは、これで決まります。"
+    ja: "2つの声部がそろって次の音へ動くとき、その関係は<strong>4種類だけ</strong>です。声部が溶け合うか、それぞれ独立して輝くかは、これで決まります。",
+    ko: "두 성부가 한 음에서 다음 음으로 갈 때는 꼭 <strong>네 가지 움직임</strong>이 있어요. 성부가 하나로 섞일지, 저마다 빛날지를 이것이 정해요:"
   }),
   sec2Motions: [
     {
@@ -297,7 +310,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Αντίθετη κίνηση (motus contrarius)",
         fi: "Vastaliike (motus contrarius)",
         pt: "Movimento contrário (motus contrarius)",
-        ja: "反進行（motus contrarius）"
+        ja: "反進行（motus contrarius）",
+        ko: "반진행 (Motus contrarius)"
       }),
       desc: text({
         "de": "Eine Stimme steigt, die andere fällt. Das Herzstück des Kontrapunkts: Sie erzeugt die größte Unabhängigkeit und räumliche Weite.",
@@ -318,7 +332,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Η μία φωνή ανεβαίνει ενώ η άλλη κατεβαίνει. Το χρυσό πρότυπο της αντίστιξης: δίνει τη μεγαλύτερη ανεξαρτησία και ανοίγει τον χώρο.",
         fi: "Toinen ääni nousee, kun toinen laskee. Kontrapunktin kultainen sääntö: se luo eniten itsenäisyyttä ja avaraa tilaa.",
         pt: "Uma voz sobe enquanto a outra desce. O padrão de ouro do contraponto: dá máxima independência e amplitude.",
-        ja: "一方が上がり、もう一方が下がります。対位法の理想で、独立性と広がりがいちばん大きくなります。"
+        ja: "一方が上がり、もう一方が下がります。対位法の理想で、独立性と広がりがいちばん大きくなります。",
+        ko: "한 성부는 올라가고 다른 성부는 내려가요. 대위법의 심장이에요. 가장 독립적이고 넓은 공간을 만들어요."
       })
     },
     {
@@ -341,7 +356,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Πλάγια κίνηση (motus obliquus)",
         fi: "Sivuliike (motus obliquus)",
         pt: "Movimento oblíquo (motus obliquus)",
-        ja: "斜進行（motus obliquus）"
+        ja: "斜進行（motus obliquus）",
+        ko: "사진행 (Motus obliquus)"
       }),
       desc: text({
         "de": "Eine Stimme bleibt liegen, während die andere sich bewegt. Schafft Ruhe, klare Orientierung und bildet die Basis für ausdrucksstarke Vorhalte.",
@@ -362,7 +378,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Η μία φωνή κρατά ενώ η άλλη κινείται. Δίνει ηρεμία και καθαρή εστίαση και είναι η βάση για εκφραστικές καθυστερήσεις.",
         fi: "Toinen ääni pysyy paikallaan, kun toinen liikkuu. Luo rauhallisen perustan, selkeän painopisteen ja pohjan ilmeikkäille pidätyksille.",
         pt: "Uma voz fica parada enquanto a outra se move. Traz calma, foco e a base para retardos expressivos.",
-        ja: "一方がとどまり、もう一方が動きます。落ち着きとまとまりが生まれ、表情豊かな掛留の土台になります。"
+        ja: "一方がとどまり、もう一方が動きます。落ち着きとまとまりが生まれ、表情豊かな掛留の土台になります。",
+        ko: "한 성부는 머물고 다른 성부만 움직여요. 차분함과 또렷한 기준을 주고, 표현이 풍부한 걸림음의 바탕이 돼요."
       })
     },
     {
@@ -385,7 +402,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Παράλληλη κίνηση (motus parallelus)",
         fi: "Rinnakkaisliike (motus parallelus)",
         pt: "Movimento paralelo (motus parallelus)",
-        ja: "平行進行（motus parallelus）"
+        ja: "平行進行（motus parallelus）",
+        ko: "병진행 (Motus parallelus)"
       }),
       desc: text({
         "de": "Beide Stimmen bewegen sich im selben Abstand in dieselbe Richtung. In Terzen und Sexten klingt das warm und voll – bei Quinten und Oktaven verschmelzen die Stimmen zu stark.",
@@ -406,7 +424,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Οι δύο φωνές κινούνται προς την ίδια κατεύθυνση με το ίδιο διάστημα. Σε τρίτες και έκτες ζεστή και πλούσια, αλλά σε πέμπτες και οκτάβες οι φωνές λιώνουν υπερβολικά.",
         fi: "Molemmat äänet liikkuvat samaan suuntaan saman intervallin verran. Terssit ja sekstit kuulostavat lämpimiltä ja täyteläisiltä, mutta kvintit ja oktaavit sulautuvat liikaa yhteen.",
         pt: "As duas vozes se movem na mesma direção, mantendo o mesmo intervalo. Quente e cheio em terças e sextas, mas quintas e oitavas fundem as vozes demais.",
-        ja: "両方の声部が、同じ向きに同じ音程で動きます。3度や6度では温かく豊かですが、5度やオクターブでは溶け合いすぎてしまいます。"
+        ja: "両方の声部が、同じ向きに同じ音程で動きます。3度や6度では温かく豊かですが、5度やオクターブでは溶け合いすぎてしまいます。",
+        ko: "두 성부가 같은 간격으로 같은 방향으로 움직여요. 3도와 6도에서는 따뜻하고 풍성하지만, 완전5도와 옥타브에서는 성부가 지나치게 섞여요."
       })
     },
     {
@@ -429,7 +448,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Ευθεία κίνηση (motus rectus)",
         fi: "Samansuuntainen liike (motus rectus)",
         pt: "Movimento direto (motus rectus)",
-        ja: "並進行（motus rectus）"
+        ja: "並進行（motus rectus）",
+        ko: "유사진행 (Motus rectus)"
       }),
       desc: text({
         "de": "Beide Stimmen gehen in dieselbe Richtung, aber mit wechselndem Intervall (z. B. Terz → Sexte). Sparsam eingesetzt hält sie die Balance.",
@@ -450,7 +470,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Οι δύο φωνές κινούνται προς την ίδια κατεύθυνση με διαφορετικά διαστήματα (π.χ. τρίτη → έκτη). Με μέτρο κρατά τη ροή ισορροπημένη.",
         fi: "Molemmat äänet liikkuvat samaan suuntaan eri intervallien verran (esim. terssi → seksti). Säästeliäästi käytettynä se pitää liikkeen tasapainossa.",
         pt: "As duas vozes se movem na mesma direção, mas por intervalos diferentes (por exemplo, terça → sexta). Com moderação, mantém o fluxo equilibrado.",
-        ja: "両方の声部が、同じ向きに違う音程で動きます（3度 → 6度など）。控えめに使うと、釣り合いのとれた流れになります。"
+        ja: "両方の声部が、同じ向きに違う音程で動きます（3度 → 6度など）。控えめに使うと、釣り合いのとれた流れになります。",
+        ko: "두 성부가 같은 방향으로 가지만 음정이 바뀌어요(예: 3도 → 6도). 아껴 쓰면 균형을 지켜 줘요."
       })
     }
   ],
@@ -473,7 +494,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Αντίθετη κίνηση (άνοιγμα και κλείσιμο)",
     fi: "▶ Vastaliike (avautuu ja sulkeutuu)",
     pt: "▶ Movimento contrário (abrir e fechar)",
-    ja: "▶ 反進行（開いて、閉じる）"
+    ja: "▶ 反進行（開いて、閉じる）",
+    ko: "▶ 반진행 (벌어지고 모이기)"
   }),
   sec2BtnOblique: text({
     "de": "▶ Seitenbewegung (eine Stimme ruht)",
@@ -494,7 +516,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Πλάγια κίνηση (η μία φωνή κρατά)",
     fi: "▶ Sivuliike (toinen ääni pysyy)",
     pt: "▶ Movimento oblíquo (uma voz sustenta)",
-    ja: "▶ 斜進行（一方の声部がとどまる）"
+    ja: "▶ 斜進行（一方の声部がとどまる）",
+    ko: "▶ 사진행 (한 성부는 머물기)"
   }),
   sec2BtnParallel: text({
     "de": "▶ Parallelbewegung (warme Terzen)",
@@ -515,7 +538,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Παράλληλη κίνηση (ζεστές τρίτες)",
     fi: "▶ Rinnakkaisliike (lämpimät terssit)",
     pt: "▶ Movimento paralelo (terças quentes)",
-    ja: "▶ 平行進行（温かい3度）"
+    ja: "▶ 平行進行（温かい3度）",
+    ko: "▶ 병진행 (따뜻한 3도)"
   }),
   sec2BtnSimilar: text({
     "de": "▶ Gerade Bewegung (gleiche Richtung, neuer Abstand)",
@@ -536,7 +560,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Ευθεία κίνηση (ίδια κατεύθυνση, νέο διάστημα)",
     fi: "▶ Samansuuntainen liike (sama suunta, uusi intervalli)",
     pt: "▶ Movimento direto (mesma direção, outro intervalo)",
-    ja: "▶ 並進行（同じ向き、違う音程）"
+    ja: "▶ 並進行（同じ向き、違う音程）",
+    ko: "▶ 유사진행 (같은 방향, 새로운 간격)"
   }),
   sec3Tag: text({
     "de": "3. Konsonanz & Parallelen-Verbot",
@@ -557,7 +582,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "3. Συμφωνία και παράλληλες πέμπτες",
     fi: "3. Konsonanssi ja rinnakkaiskvintit",
     pt: "3. Consonância e quintas paralelas",
-    ja: "3. 協和と平行5度"
+    ja: "3. 協和と平行5度",
+    ko: "3. 협화와 병행 금지"
   }),
   sec3Chip: text({
     "de": "Hörpsychologie statt Bürokratie",
@@ -578,7 +604,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Ακοή, όχι γραφειοκρατία",
     fi: "Kuulon psykologiaa, ei byrokratiaa",
     pt: "Acústica, não burocracia",
-    ja: "堅苦しい規則ではなく、音響の知恵"
+    ja: "堅苦しい規則ではなく、音響の知恵",
+    ko: "규칙이 아니라 듣기 심리"
   }),
   sec3Title: text({
     "de": "Warum parallele Quinten und Oktaven im Kontrapunkt verboten sind",
@@ -599,7 +626,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Γιατί στην αντίστιξη αποφεύγονται οι παράλληλες πέμπτες και οκτάβες",
     fi: "Miksi kontrapunktissa vältetään rinnakkaisia kvinttejä ja oktaaveja",
     pt: "Por que o contraponto evita quintas e oitavas paralelas",
-    ja: "対位法で平行5度と平行8度を避ける理由"
+    ja: "対位法で平行5度と平行8度を避ける理由",
+    ko: "대위법에서 병행5도와 병행8도를 피하는 까닭"
   }),
   sec3Lead: text({
     "de": "Die berühmten Regeln des Kontrapunkts sind keine trockene Pflicht, sondern angewandte Akustik – ihr einziges Ziel ist es, <strong>jede Stimme klar hörbar und selbstständig zu halten</strong>:",
@@ -620,7 +648,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Οι διάσημοι κανόνες της αντίστιξης δεν είναι αυθαίρετη γραφειοκρατία. Είναι εφαρμοσμένη ακουστική με έναν απλό στόχο: <strong>κάθε φωνή να ακούγεται καθαρά και ανεξάρτητα</strong>:",
     fi: "Kontrapunktin kuuluisat säännöt eivät ole mielivaltaista byrokratiaa. Ne ovat sovellettua akustiikkaa, jolla on yksi yksinkertainen tavoite: <strong>jokaisen äänen pitää kuulua selkeänä ja itsenäisenä</strong>:",
     pt: "As famosas regras do contraponto não são burocracia: são psicologia da escuta aplicada, com um objetivo simples: <strong>manter cada voz clara e independente</strong>.",
-    ja: "有名な対位法の規則は、いわれのない決まりごとではありません。音響の知識を応用したもので、目的は1つ、<strong>どの声部もはっきりと独立して聞こえるようにすること</strong>です。"
+    ja: "有名な対位法の規則は、いわれのない決まりごとではありません。音響の知識を応用したもので、目的は1つ、<strong>どの声部もはっきりと独立して聞こえるようにすること</strong>です。",
+    ko: "유명한 대위법 규칙은 메마른 의무가 아니라 실제로 쓰는 음향학이에요. 목표는 오직 하나, <strong>성부마다 또렷하고 독립되게 들리도록</strong> 하는 거예요:"
   }),
   sec3Items: [
     text({
@@ -642,7 +671,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Τέλειες συμφωνίες (<code>1, 5, 8</code>):</strong> Ταυτοφωνίες, πέμπτες και οκτάβες έχουν τόσο απλές αναλογίες συχνοτήτων, που οι αρμονικοί τους σχεδόν συμπίπτουν. Όταν δύο φωνές κινούνται σε παράλληλες πέμπτες ή οκτάβες, το αυτί τις ακούει για λίγο ως μία και η πολυφωνία καταρρέει!",
       fi: "<strong>Täydelliset konsonanssit (<code>1, 5, 8</code>):</strong> Priimin, kvintin ja oktaavin taajuussuhteet ovat niin yksinkertaisia, että niiden yläsävelet osuvat lähes täysin päällekkäin. Kun kaksi ääntä liikkuu rinnakkaisissa kvinteissä tai oktaaveissa, korva sulattaa ne hetkeksi yhdeksi – moniäänisyys romahtaa!",
       pt: "<strong>Consonâncias perfeitas (<code>1, 5, 8</code>):</strong> uníssonos, quintas e oitavas têm proporções de frequência tão simples que seus harmônicos se sobrepõem quase por completo. Se duas vozes andam em quintas ou oitavas paralelas, o ouvido as funde por um instante em uma só voz, e a polifonia desaba!",
-      ja: "<strong>完全協和音程（<code>1、5、8</code>）：</strong>1度、5度、オクターブは周波数比がとても単純なので、倍音がほぼ完全に重なります。2つの声部が5度やオクターブで平行に動くと、耳には一瞬1つの声部のように聞こえ、多声の感じが崩れてしまいます！"
+      ja: "<strong>完全協和音程（<code>1、5、8</code>）：</strong>1度、5度、オクターブは周波数比がとても単純なので、倍音がほぼ完全に重なります。2つの声部が5度やオクターブで平行に動くと、耳には一瞬1つの声部のように聞こえ、多声の感じが崩れてしまいます！",
+      ko: "<strong>완전 협화음정 (<code>1, 5, 8</code>):</strong> 완전1도, 완전5도, 옥타브는 진동수 비가 아주 단순해서 배음이 거의 겹쳐요. 두 성부가 완전5도나 옥타브로 나란히 가면 귀에는 잠깐 한 성부로 합쳐져 들려요. 여러 성부의 느낌이 무너져요!"
     }),
     text({
       "de": "<strong>Unvollkommene Konsonanzen (<code>3, 6</code>):</strong> Terzen und Sexten sind das Rückgrat des Kontrapunkts: Sie klingen warm und farbig, ohne die Eigenständigkeit der Stimmen aufzulösen.",
@@ -663,7 +693,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Ατελείς συμφωνίες (<code>3, 6</code>):</strong> Οι τρίτες και οι έκτες είναι η ραχοκοκαλιά της αντίστιξης: ακούγονται ζεστές και πλούσιες, ενώ οι δύο φωνές ξεχωρίζουν.",
       fi: "<strong>Epätäydelliset konsonanssit (<code>3, 6</code>):</strong> Terssit ja sekstit ovat kontrapunktin selkäranka: ne kuulostavat lämpimiltä ja täyteläisiltä, ja silti molemmat äänet erottuvat.",
       pt: "<strong>Consonâncias imperfeitas (<code>3, 6</code>):</strong> terças e sextas são a espinha dorsal do contraponto. Soam quentes e cheias, e as duas vozes continuam distintas.",
-      ja: "<strong>不完全協和音程（<code>3、6</code>）：</strong>3度と6度は対位法の主役です。温かく豊かに響きながら、両方の声部がはっきり聞こえます。"
+      ja: "<strong>不完全協和音程（<code>3、6</code>）：</strong>3度と6度は対位法の主役です。温かく豊かに響きながら、両方の声部がはっきり聞こえます。",
+      ko: "<strong>불완전 협화음정 (<code>3, 6</code>):</strong> 3도와 6도는 대위법의 척추예요. 성부의 독립을 깨뜨리지 않으면서 따뜻하고 색깔 있게 들려요."
     }),
     text({
       "de": "<strong>Dissonanzen (<code>2, 4, 7, Tritonus</code>):</strong> Reibung sorgt für Leben und Vorwärtsdrang. Im strengen Satz platzt eine Dissonanz nicht unvorbereitet hinein, sondern erscheint fließend als Durchgang oder gebundener Vorhalt und löst sich stufenweise auf. Die Quarte zählt dabei nur über dem tiefsten Ton als Dissonanz – akustisch ist 4:3 eine Konsonanz.",
@@ -684,7 +715,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Διαφωνίες (<code>2, 4, 7, τρίτονο</code>):</strong> Η τριβή δίνει ζωή και ώθηση. Στο αυστηρό ύφος οι διαφωνίες δεν μπαίνουν απροετοίμαστα. Έρχονται ομαλά ως διαβατικές νότες ή ως καθυστερήσεις και λύνονται με βήμα. Η τετάρτη θεωρείται διαφωνία μόνο πάνω από τη χαμηλότερη φωνή. Ακουστικά, το 4:3 είναι συμφωνία.",
       fi: "<strong>Dissonanssit (<code>2, 4, 7, tritonus</code>):</strong> Kitka tuo elämää ja vie eteenpäin. Ankarassa tyylissä dissonanssi ei hyppää mukaan valmistelematta – se tulee sulavasti lomasävelenä tai sidottuna pidätyksenä ja purkautuu asteittain. Kvartti on dissonanssi vain alimman äänen yläpuolella – akustisesti 4:3 on konsonanssi.",
       pt: "<strong>Dissonâncias (<code>2, 4, 7, trítono</code>):</strong> o atrito traz vida e impulso. No estilo estrito, as dissonâncias não aparecem de salto: entram com suavidade, como notas de passagem ou retardos preparados por ligadura, e resolvem por grau conjunto. A quarta só conta como dissonância acima da voz mais grave; acusticamente, 4:3 é uma consonância.",
-      ja: "<strong>不協和音程（<code>2、4、7、トライトーン</code>）：</strong>ぶつかりが、生命感と前へ進む力をもたらします。厳格な様式では、不協和音は準備なしに現れません。経過音やタイによる掛留としてなめらかに入り、順次進行で解決します。4度が不協和とされるのは、いちばん低い声部の上だけです。音響的には、4:3は協和音程です。"
+      ja: "<strong>不協和音程（<code>2、4、7、トライトーン</code>）：</strong>ぶつかりが、生命感と前へ進む力をもたらします。厳格な様式では、不協和音は準備なしに現れません。経過音やタイによる掛留としてなめらかに入り、順次進行で解決します。4度が不協和とされるのは、いちばん低い声部の上だけです。音響的には、4:3は協和音程です。",
+      ko: "<strong>불협화음정 (<code>2, 4, 7, 트라이톤</code>):</strong> 부딪침은 생기와 나아가는 힘을 줘요. 엄격한 대위법에서는 불협화가 준비 없이 튀어나오지 않아요. 흐르듯 경과음으로, 또는 붙임줄로 이어진 걸림음으로 나타나서 순차로 해결돼요. 완전4도는 가장 낮은 음 위에서만 불협화로 쳐요. 음향으로는 4:3도 협화예요."
     }),
     text({
       "de": "<strong>Rhythmische Arbeitsteilung &amp; eigene Höhepunkte:</strong> Ruht die obere Stimme auf einem langen Ton, darf die untere aufblühen – und jede Linie hat ihren eigenen höchsten Punkt zu einer anderen Zeit.",
@@ -705,7 +737,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Ρυθμικό πάρε-δώσε και ξεχωριστές κορυφώσεις:</strong> Όταν η επάνω φωνή ξεκουράζεται σε μια μακριά νότα, ανθίζει η κάτω. Και κάθε γραμμή φτάνει στην κορύφωσή της σε άλλη στιγμή.",
       fi: "<strong>Rytmin vuorottelu ja eri huiput:</strong> Kun ylä-ääni lepää pitkällä sävelellä, alaääni puhkeaa kukkaan – ja jokainen linja saavuttaa huippunsa eri hetkellä.",
       pt: "<strong>Alternância rítmica e clímax separados:</strong> quando a voz de cima descansa em uma nota longa, a de baixo floresce, e cada linha chega ao seu clímax em um momento diferente.",
-      ja: "<strong>リズムの譲り合いと、別々の頂点：</strong>上声が長い音で休むときは、下声が花開きます。それぞれの旋律は、別々のところで頂点を迎えます。"
+      ja: "<strong>リズムの譲り合いと、別々の頂点：</strong>上声が長い音で休むときは、下声が花開きます。それぞれの旋律は、別々のところで頂点を迎えます。",
+      ko: "<strong>리듬 나누기와 저마다의 절정:</strong> 위 성부가 긴 음에 머물면 아래 성부가 피어나도 돼요. 그리고 선마다 가장 높은 음이 서로 다른 때에 나와요."
     })
   ],
   sec3BtnParFifths: text({
@@ -727,7 +760,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Παράλληλες πέμπτες (οι φωνές γίνονται ένα κούφιο μπλοκ)",
     fi: "▶ Rinnakkaiskvintit (äänet sulautuvat ontoksi möhkäleeksi)",
     pt: "▶ Quintas paralelas (as vozes se fundem em um bloco oco)",
-    ja: "▶ 平行5度（声部が空洞のかたまりに溶け合う）"
+    ja: "▶ 平行5度（声部が空洞のかたまりに溶け合う）",
+    ko: "▶ 병행5도 (성부가 텅 빈 소리로 합쳐져요)"
   }),
   sec3BtnContraryThirds: text({
     "de": "▶ Gegenbewegung mit Terzen & Sexten (klar & lebendig)",
@@ -748,7 +782,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Αντίθετη κίνηση με τρίτες και έκτες (καθαρά και ζωντανά)",
     fi: "▶ Vastaliike terssein ja sekstein (selkeä ja elävä)",
     pt: "▶ Movimento contrário com terças e sextas (claro e vivo)",
-    ja: "▶ 3度と6度の反進行（はっきり、生き生きと）"
+    ja: "▶ 3度と6度の反進行（はっきり、生き生きと）",
+    ko: "▶ 3도와 6도의 반진행 (또렷하고 생생하게)"
   }),
   sec4Tag: text({
     "de": "4. Die 5 Gattungen nach Fux",
@@ -769,7 +804,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "4. Τα 5 είδη του Φουξ",
     fi: "4. Fuxin 5 lajia",
     pt: "4. As 5 espécies de Fux",
-    ja: "4. フックスの5つの類"
+    ja: "4. フックスの5つの類",
+    ko: "4. 푹스의 5가지 종별 대위법"
   }),
   sec4Chip: "Gradus ad Parnassum (1725)",
   sec4Title: text({
@@ -791,7 +827,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Βήμα βήμα προς την ελεύθερη αντίστιξη",
     fi: "Askel askeleelta kohti vapaata kontrapunktia",
     pt: "Passo a passo até o contraponto livre",
-    ja: "自由な対位法へ、一歩ずつ"
+    ja: "自由な対位法へ、一歩ずつ",
+    ko: "자유로운 대위법까지 한 걸음씩"
   }),
   sec4Lead: text({
     "de": "Der Komponist Johann Joseph Fux entwickelte ein Trainingsprogramm, nach dem schon Mozart, Haydn und Beethoven lernten. Über einer ruhigen Grundmelodie – dem <strong>Cantus firmus</strong> – übt man fünf aufeinander aufbauende Stufen (<em>Gattungen</em>):",
@@ -812,7 +849,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Ο συνθέτης Γιόχαν Γιόζεφ Φουξ δημιούργησε ένα σύστημα εξάσκησης που μελέτησαν ο Μότσαρτ, ο Χάυντν και ο Μπετόβεν. Πάνω σε μια ήρεμη, δεδομένη μελωδία, το <strong>cantus firmus</strong>, δουλεύεις πέντε διαδοχικά στάδια (<em>είδη</em>):",
     fi: "Säveltäjä Johann Joseph Fux loi harjoitusjärjestelmän, jota Mozart, Haydn ja Beethoven kaikki opiskelivat. Rauhallisen annetun melodian eli <strong>cantus firmuksen</strong> päälle harjoitellaan viisi vaikeutuvaa vaihetta (<em>lajia</em>):",
     pt: "O compositor Johann Joseph Fux criou um método de treino que Mozart, Haydn e Beethoven estudaram. Sobre uma melodia dada e calma, o <strong>cantus firmus</strong>, você pratica cinco níveis progressivos (<em>espécies</em>):",
-    ja: "作曲家ヨハン・ヨーゼフ・フックスは、モーツァルト、ハイドン、ベートーヴェンも学んだ練習の体系を作りました。静かな定旋律（<strong>カントゥス・フィルムス</strong>）の上で、5つの段階（<em>類</em>）を順に練習します。"
+    ja: "作曲家ヨハン・ヨーゼフ・フックスは、モーツァルト、ハイドン、ベートーヴェンも学んだ練習の体系を作りました。静かな定旋律（<strong>カントゥス・フィルムス</strong>）の上で、5つの段階（<em>類</em>）を順に練習します。",
+    ko: "작곡가 요한 요제프 푹스가 만든 훈련 과정으로 모차르트, 하이든, 베토벤도 배웠어요. 차분한 바탕 멜로디인 <strong>정선율(칸투스 피르무스)</strong> 위에서 차례로 쌓이는 다섯 단계(<em>종</em>)를 연습해요:"
   }),
   sec4Species: [
     {
@@ -835,7 +873,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "1ο είδος",
         fi: "1. laji",
         pt: "1ª espécie",
-        ja: "第1類"
+        ja: "第1類",
+        ko: "1종"
       }),
       role: text({
         "de": "1 : 1 • Note gegen Note",
@@ -856,7 +895,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "1 : 1 • Νότα απέναντι σε νότα",
         fi: "1 : 1 • Nuotti nuottia vastaan",
         pt: "1 : 1 • Nota contra nota",
-        ja: "1 : 1 • 1音に1音"
+        ja: "1 : 1 • 1音に1音",
+        ko: "1 : 1 • 음표 대 음표"
       }),
       desc: text({
         "de": "Auf jeden Ton des Cantus firmus genau ein konsonanter Ton. Schärft den Blick für Gegenbewegung und saubere Zielintervalle.",
@@ -877,7 +917,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Μία σύμφωνη νότα για κάθε νότα του cantus firmus. Ακονίζει την αίσθηση για αντίθετη κίνηση και καθαρή επιλογή διαστημάτων.",
         fi: "Yksi konsonoiva sävel jokaista cantus firmuksen säveltä vastaan. Terävöittää vastaliikkeen ja puhtaiden intervallivalintojen tajua.",
         pt: "Uma nota consonante para cada nota do cantus firmus. Afia o senso de movimento contrário e a escolha limpa de intervalos.",
-        ja: "定旋律の1音ごとに、協和する1音を重ねます。反進行と、きれいな音程の選び方の感覚を養います。"
+        ja: "定旋律の1音ごとに、協和する1音を重ねます。反進行と、きれいな音程の選び方の感覚を養います。",
+        ko: "정선율의 음 하나마다 협화하는 음을 꼭 하나씩 놓아요. 반진행과 깨끗한 도착 음정을 보는 눈을 길러요."
       })
     },
     {
@@ -900,7 +941,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "2ο είδος",
         fi: "2. laji",
         pt: "2ª espécie",
-        ja: "第2類"
+        ja: "第2類",
+        ko: "2종"
       }),
       role: text({
         "de": "2 : 1 • Zwei gegen eine",
@@ -921,7 +963,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "2 : 1 • Δύο απέναντι σε μία",
         fi: "2 : 1 • Kaksi yhtä vastaan",
         pt: "2 : 1 • Duas contra uma",
-        ja: "2 : 1 • 1音に2音"
+        ja: "2 : 1 • 1音に2音",
+        ko: "2 : 1 • 두 음 대 한 음"
       }),
       desc: text({
         "de": "Zwei halbe Noten pro Ton des Cantus firmus. Erstmals kommen fließende, unbetonte Durchgangsdissonanzen ins Spiel.",
@@ -942,7 +985,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Δύο μισά για κάθε νότα του cantus. Φέρνει ρυθμό που ρέει και ομαλές διαβατικές διαφωνίες στους ασθενείς χτύπους.",
         fi: "Kaksi puolinuottia cantuksen säveltä kohti. Tuo mukaan virtaavan rytmin ja painottomien iskujen sulavat lomadissonanssit.",
         pt: "Duas mínimas por nota do cantus. Introduz ritmo fluente e dissonâncias de passagem suaves no tempo fraco.",
-        ja: "定旋律の1音に対して2分音符2つ。流れるリズムと、弱拍のなめらかな経過的不協和音を取り入れます。"
+        ja: "定旋律の1音に対して2分音符2つ。流れるリズムと、弱拍のなめらかな経過的不協和音を取り入れます。",
+        ko: "정선율의 음 하나마다 2분음표 두 개를 놓아요. 여기서 처음으로 약한 박에 흐르는 경과적 불협화가 나와요."
       })
     },
     {
@@ -965,7 +1009,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "3ο είδος",
         fi: "3. laji",
         pt: "3ª espécie",
-        ja: "第3類"
+        ja: "第3類",
+        ko: "3종"
       }),
       role: text({
         "de": "4 : 1 • Vier gegen eine",
@@ -986,7 +1031,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "4 : 1 • Τέσσερις απέναντι σε μία",
         fi: "4 : 1 • Neljä yhtä vastaan",
         pt: "4 : 1 • Quatro contra uma",
-        ja: "4 : 1 • 1音に4音"
+        ja: "4 : 1 • 1音に4音",
+        ko: "4 : 1 • 네 음 대 한 음"
       }),
       desc: text({
         "de": "Vier Viertel pro Ton des Cantus firmus. Lebendige Melodiebögen mit Durchgangs- und Wechselnoten entstehen.",
@@ -1007,7 +1053,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Τέσσερα τέταρτα για κάθε νότα του cantus. Χτίζει ζωντανές μελωδικές καμπύλες με διαβατικές και ποικιλματικές νότες.",
         fi: "Neljä neljäsosanuottia cantuksen säveltä kohti. Rakentaa eläviä melodiakaaria loma- ja sivusävelillä.",
         pt: "Quatro semínimas por nota do cantus. Cria arcos melódicos vivos com notas de passagem e bordaduras.",
-        ja: "定旋律の1音に対して4分音符4つ。経過音と刺繍音を使って、生き生きとした旋律の弧を描きます。"
+        ja: "定旋律の1音に対して4分音符4つ。経過音と刺繍音を使って、生き生きとした旋律の弧を描きます。",
+        ko: "정선율의 음 하나마다 4분음표 네 개를 놓아요. 경과음과 보조음이 있는 생생한 멜로디 곡선이 생겨요."
       })
     },
     {
@@ -1030,7 +1077,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "4ο είδος",
         fi: "4. laji",
         pt: "4ª espécie",
-        ja: "第4類"
+        ja: "第4類",
+        ko: "4종"
       }),
       role: text({
         "de": "Synkopen & Vorhalte",
@@ -1051,7 +1099,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Συγκοπές και καθυστερήσεις",
         fi: "Synkoopit ja pidätykset",
         pt: "Síncopes e retardos",
-        ja: "シンコペーションと掛留"
+        ja: "シンコペーションと掛留",
+        ko: "당김음과 걸림음"
       }),
       desc: text({
         "de": "Ein konsonanter Ton wird über den Taktstrich gehalten, reibt sich kurz als Dissonanz (z. B. 7–6 oder 4–3) und löst sich sanft abwärts auf.",
@@ -1072,7 +1121,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Μια σύμφωνη νότα κρατιέται πάνω από τη διαστολή, τρίβεται για λίγο ως διαφωνία (π.χ. 7–6 ή 4–3) και λιώνει απαλά ένα βήμα προς τα κάτω.",
         fi: "Konsonoiva sävel sidotaan tahtiviivan yli, hankaa hetken dissonanssina (esim. 7–6 tai 4–3) ja sulaa pehmeästi askeleen alaspäin.",
         pt: "Uma nota consonante é ligada por cima da barra de compasso, vira dissonância por um instante (por exemplo, 7–6 ou 4–3) e se resolve com suavidade um grau abaixo.",
-        ja: "協和する音がタイで小節線を越え、短い間だけ不協和音としてぶつかり（7–6、4–3など）、一歩下へやわらかく解決します。"
+        ja: "協和する音がタイで小節線を越え、短い間だけ不協和音としてぶつかり（7–6、4–3など）、一歩下へやわらかく解決します。",
+        ko: "협화하는 음을 세로줄 너머로 끌고, 잠깐 불협화로 부딪친 다음(예: 7–6, 4–3) 부드럽게 아래로 해결돼요."
       })
     },
     {
@@ -1095,7 +1145,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "5ο είδος",
         fi: "5. laji",
         pt: "5ª espécie",
-        ja: "第5類"
+        ja: "第5類",
+        ko: "5종"
       }),
       role: text({
         "de": "Floridus • Blühend",
@@ -1116,7 +1167,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Ανθηρή αντίστιξη",
         fi: "Floridus • Kukkiva kontrapunkti",
         pt: "Contraponto florido",
-        ja: "華麗対位法"
+        ja: "華麗対位法",
+        ko: "화려한 대위법 (Floridus)"
       }),
       desc: text({
         "de": "Verbindet alle vier Gattungen frei zu einer ausdrucksstarken, geschmeidigen Gegenmelodie – echte Musik!",
@@ -1137,7 +1189,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
         el: "Συνδυάζει ελεύθερα και τα τέσσερα είδη σε μια εκφραστική, ευέλικτη δεύτερη μελωδία. Αληθινή, ζωντανή μουσική!",
         fi: "Yhdistää kaikki neljä lajia vapaasti ilmeikkääksi, joustavaksi vastamelodiaksi – oikeaksi, eläväksi musiikiksi!",
         pt: "Mistura livremente as quatro espécies em um contracanto expressivo e flexível: música viva de verdade!",
-        ja: "4つの類すべてを自由に混ぜて、表情豊かでしなやかな対旋律にします。本物の、生きた音楽です！"
+        ja: "4つの類すべてを自由に混ぜて、表情豊かでしなやかな対旋律にします。本物の、生きた音楽です！",
+        ko: "네 가지 종을 자유롭게 엮어 표현이 풍부하고 유연한 대선율을 만들어요. 진짜 음악이에요!"
       })
     }
   ],
@@ -1160,7 +1213,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "<strong>Συμβουλή για το 4ο είδος:</strong> Στο τρίτο παράδειγμα πρόσεξε τη σύντομη τριβή σε κάθε νέα νότα του μπάσου. Είναι η κλασική <strong>καθυστέρηση</strong> που φέρνει ανατριχίλα από τον Παλεστρίνα και τον Μπαχ ως τη σημερινή μουσική ταινιών.",
     fi: "<strong>Kuunteluvinkki 4. lajiin:</strong> Kuuntele kolmannessa näytteessä lyhyttä kitkaa jokaisella uudella bassosävelellä – se on klassinen <strong>pidätys</strong>, joka nostaa kylmät väreet Palestrinasta ja Bachista nykypäivän elokuvamusiikkiin.",
     pt: "<strong>Dica de escuta para a 4ª espécie:</strong> no terceiro exemplo, preste atenção no breve atrito em cada nova nota do baixo. É o efeito clássico do <strong>retardo</strong>, que arrepia de Palestrina e Bach até as trilhas de cinema de hoje.",
-    ja: "<strong>第4類の聴きどころ：</strong>3つ目の例で、新しいバス音が鳴る瞬間の短いぶつかりに耳をすませましょう。これが<strong>掛留</strong>の効果です。パレストリーナやバッハから現代の映画音楽まで、鳥肌の立つような響きを生んできました。"
+    ja: "<strong>第4類の聴きどころ：</strong>3つ目の例で、新しいバス音が鳴る瞬間の短いぶつかりに耳をすませましょう。これが<strong>掛留</strong>の効果です。パレストリーナやバッハから現代の映画音楽まで、鳥肌の立つような響きを生んできました。",
+    ko: "<strong>4종을 듣는 요령:</strong> 세 번째 예에서 새 베이스음마다 바로 그 자리에서 잠깐 생기는 부딪침에 귀 기울여 보세요. 이것이 유명한 <strong>걸림음 효과</strong>(<em>서스펜션</em>)예요. 팔레스트리나부터 바흐, 요즘 영화 음악까지 소름 돋게 하는 소리예요."
   }),
   sec4BtnSp1: text({
     "de": "▶ 1. Gattung (Note gegen Note)",
@@ -1181,7 +1235,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ 1ο είδος (νότα απέναντι σε νότα)",
     fi: "▶ 1. laji (nuotti nuottia vastaan)",
     pt: "▶ 1ª espécie (nota contra nota)",
-    ja: "▶ 第1類（1音に1音）"
+    ja: "▶ 第1類（1音に1音）",
+    ko: "▶ 1종 (음표 대 음표)"
   }),
   sec4BtnSp2: text({
     "de": "▶ 2. Gattung (2 : 1 mit Durchgangstönen)",
@@ -1202,7 +1257,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ 2ο είδος (2 : 1 με διαβατικές νότες)",
     fi: "▶ 2. laji (2 : 1 lomasävelin)",
     pt: "▶ 2ª espécie (2 : 1 com notas de passagem)",
-    ja: "▶ 第2類（2 : 1、経過音つき）"
+    ja: "▶ 第2類（2 : 1、経過音つき）",
+    ko: "▶ 2종 (2 : 1, 경과음 포함)"
   }),
   sec4BtnSp4: text({
     "de": "▶ 4. Gattung (7–6-Vorhaltskette mit Synkopen)",
@@ -1223,7 +1279,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ 4ο είδος (αλυσίδα καθυστερήσεων 7–6)",
     fi: "▶ 4. laji (7–6-pidätysketju)",
     pt: "▶ 4ª espécie (cadeia de retardos 7–6)",
-    ja: "▶ 第4類（7–6の掛留の連なり）"
+    ja: "▶ 第4類（7–6の掛留の連なり）",
+    ko: "▶ 4종 (당김음과 7–6 걸림음의 사슬)"
   }),
   sec5Tag: text({
     "de": "5. Imitation, Kanon & Fuge",
@@ -1244,7 +1301,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "5. Μίμηση, κανόνας και φούγκα",
     fi: "5. Imitaatio, kaanon ja fuuga",
     pt: "5. Imitação, cânone e fuga",
-    ja: "5. 模倣、カノン、フーガ"
+    ja: "5. 模倣、カノン、フーガ",
+    ko: "5. 모방, 카논, 푸가"
   }),
   sec5Chip: text({
     "de": "Eine Idee, viele Stimmen",
@@ -1265,7 +1323,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Μία ιδέα, πολλές φωνές",
     fi: "Yksi ajatus, monta ääntä",
     pt: "Uma ideia, muitas vozes",
-    ja: "1つの考えを、たくさんの声で"
+    ja: "1つの考えを、たくさんの声で",
+    ko: "생각 하나, 여러 성부"
   }),
   sec5Title: text({
     "de": "Wenn Stimmen sich gegenseitig nachahmen und spiegeln",
@@ -1286,7 +1345,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Όταν οι φωνές γίνονται ηχώ και καθρέφτης η μία της άλλης",
     fi: "Kun äänet kaiuttavat ja peilaavat toisiaan",
     pt: "Quando as vozes ecoam e se espelham",
-    ja: "声部がこだまし、映し合うとき"
+    ja: "声部がこだまし、映し合うとき",
+    ko: "성부가 서로 따라 하고 거울처럼 비출 때"
   }),
   sec5Lead: text({
     "de": "Kontrapunkt wird besonders faszinierend, wenn die Stimmen nicht nur irgendwie zusammenpassen, sondern <strong>dasselbe musikalische Thema</strong> untereinander weiterreichen:",
@@ -1307,7 +1367,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Η αντίστιξη γίνεται πραγματικά μαγική όταν οι φωνές δεν ταιριάζουν απλώς, αλλά <strong>περνούν το ίδιο μουσικό θέμα</strong> η μία στην άλλη:",
     fi: "Kontrapunkti muuttuu taianomaiseksi, kun äänet eivät vain sovi yhteen, vaan <strong>antavat saman musiikillisen teeman</strong> kulkea äänestä toiseen:",
     pt: "O contraponto fica mágico quando as vozes não só combinam, mas <strong>passam o mesmo tema musical</strong> de uma linha para a outra:",
-    ja: "対位法が本当に魅力的になるのは、声部がただ合うだけでなく、<strong>同じ主題を受け渡していく</strong>ときです。"
+    ja: "対位法が本当に魅力的になるのは、声部がただ合うだけでなく、<strong>同じ主題を受け渡していく</strong>ときです。",
+    ko: "성부가 그저 잘 어울리는 데 그치지 않고 <strong>똑같은 주제</strong>를 서로 주고받으면 대위법은 더욱 재미있어져요:"
   }),
   sec5Items: [
     text({
@@ -1329,7 +1390,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Μίμηση:</strong> Η 2η φωνή πιάνει το ίδιο μοτίβο αμέσως μετά την 1η, συχνά στο ίδιο ύψος, μία οκτάβα πιο κάτω ή μία πέμπτη πιο πάνω.",
       fi: "<strong>Imitaatio:</strong> 2. ääni poimii täsmälleen saman aiheen heti 1. äänen jälkeen – usein samalta korkeudelta, oktaavia alempaa tai kvinttiä ylempää.",
       pt: "<strong>Imitação:</strong> a voz 2 retoma o mesmo motivo logo depois da voz 1, muitas vezes na mesma altura, uma oitava abaixo ou uma quinta acima.",
-      ja: "<strong>模倣：</strong>第1声部のすぐあとに、第2声部がまったく同じ動機を引き継ぎます。同じ高さ、1オクターブ下、5度上などで始まることがよくあります。"
+      ja: "<strong>模倣：</strong>第1声部のすぐあとに、第2声部がまったく同じ動機を引き継ぎます。同じ高さ、1オクターブ下、5度上などで始まることがよくあります。",
+      ko: "<strong>모방:</strong> 둘째 성부가 첫째 성부 바로 뒤에 똑같은 동기를 이어받아요. 흔히 같은 높이, 한 옥타브 아래, 또는 완전5도 위에서요."
     }),
     text({
       "de": "<strong>Kanon:</strong> Die strengste Form der Imitation. Alle Stimmen spielen oder singen über das ganze Stück genau dieselbe Melodie, nur zeitversetzt (wie bei „Bruder Jakob“; in Pachelbels Kanon bilden drei Violinen den Kanon über einem wiederholten Bass).",
@@ -1350,7 +1412,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Κανόνας:</strong> Η πιο αυστηρή μορφή μίμησης. Κάθε φωνή παίζει ή τραγουδά την ίδια μελωδία από την αρχή ως το τέλος, με χρονική διαφορά (όπως το «Frère Jacques». Στον Κανόνα του Πάχελμπελ τρία βιολιά σχηματίζουν τον κανόνα πάνω από ένα μπάσο που επαναλαμβάνεται).",
       fi: "<strong>Kaanon:</strong> Imitaation ankarin muoto. Jokainen ääni soittaa tai laulaa täsmälleen saman melodian alusta loppuun, mutta eri aikaan (kuten ”Jaakko kulta”; Pachelbelin kaanonissa kaanonin muodostavat kolme viulua toistuvan basson päällä).",
       pt: "<strong>Cânone:</strong> a forma mais rigorosa de imitação. Cada voz toca ou canta exatamente a mesma melodia do começo ao fim, com entradas defasadas (como “Frère Jacques”; no Cânone de Pachelbel, três violinos formam o cânone sobre um baixo que se repete).",
-      ja: "<strong>カノン：</strong>最も厳格な模倣です。すべての声部が、同じ旋律を始めから終わりまで、時間をずらして奏でます（「かえるの合唱」の輪唱のように。パッヘルベルのカノンでは、繰り返すバスの上で、3つのヴァイオリンがカノンを奏でます）。"
+      ja: "<strong>カノン：</strong>最も厳格な模倣です。すべての声部が、同じ旋律を始めから終わりまで、時間をずらして奏でます（「かえるの合唱」の輪唱のように。パッヘルベルのカノンでは、繰り返すバスの上で、3つのヴァイオリンがカノンを奏でます）。",
+      ko: "<strong>카논:</strong> 가장 엄격한 모방이에요. 모든 성부가 곡 전체에서 똑같은 멜로디를 시간만 달리해서 노래하거나 연주해요(돌림노래처럼요. 파헬벨의 캐논에서는 바이올린 세 대가 되풀이되는 베이스 위에서 카논을 이뤄요)."
     }),
     text({
       "de": "<strong>Fuge:</strong> Die Königsdisziplin (meisterhaft bei Johann Sebastian Bach). Eine Stimme stellt das Thema (<em>Dux</em>) allein vor, die nächste antwortet auf der Quinte (<em>Comes</em>), während Stimme 1 eine eigene Gegenmelodie (<em>Kontrasubjekt</em>) weiterspinnt.",
@@ -1371,7 +1434,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Φούγκα:</strong> Το κόσμημα του στέμματος (την τελειοποίησε ο Γιόχαν Σεμπάστιαν Μπαχ). Μία φωνή παρουσιάζει μόνη της το θέμα (<em>dux</em>), η επόμενη απαντά σε απόσταση πέμπτης (<em>comes</em>), ενώ η 1η φωνή πλέκει ένα αντιθετικό <em>αντίθεμα</em>.",
       fi: "<strong>Fuuga:</strong> Lajin kruununjalokivi (huippuunsa sen hioi Johann Sebastian Bach). Yksi ääni esittelee teeman (<em>dux</em>) yksin, seuraava vastaa kvintin päästä (<em>comes</em>), ja samalla 1. ääni punoo sille vastakohdaksi <em>vastateeman</em>.",
       pt: "<strong>Fuga:</strong> a joia da coroa (levada à perfeição por Johann Sebastian Bach). Uma voz apresenta o sujeito (<em>dux</em>) sozinha, a seguinte responde à distância de uma quinta (<em>comes</em>), enquanto a voz 1 tece um <em>contrassujeito</em> contrastante.",
-      ja: "<strong>フーガ：</strong>模倣の最高峰です（ヨハン・ゼバスティアン・バッハが完成させました）。まず1つの声部が主題（<em>主唱</em>）を単独で示し、次の声部が5度離れて答えます（<em>応唱</em>）。その間、第1声部は対照的な<em>対主題</em>を紡ぎます。"
+      ja: "<strong>フーガ：</strong>模倣の最高峰です（ヨハン・ゼバスティアン・バッハが完成させました）。まず1つの声部が主題（<em>主唱</em>）を単独で示し、次の声部が5度離れて答えます（<em>応唱</em>）。その間、第1声部は対照的な<em>対主題</em>を紡ぎます。",
+      ko: "<strong>푸가:</strong> 대위법의 정점이에요(요한 제바스티안 바흐가 으뜸이에요). 한 성부가 주제(<em>둑스</em>)를 혼자 들려주면 다음 성부가 5도에서 응답하고(<em>코메스</em>), 그동안 첫째 성부는 고유한 대주제(<em>콘트라수브옉툼</em>)를 이어 가요."
     }),
     text({
       "de": "<strong>Spiegel &amp; Verwandlung:</strong> Komponisten drehen ein Thema auf den Kopf (<em>Umkehrung</em> – jeder Schritt aufwärts wird zum Schritt abwärts), dehnen es in Zeitlupe (<em>Augmentation</em>) oder spielen es rückwärts (<em>Krebs</em>).",
@@ -1392,7 +1456,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>Καθρέφτες και μεταμορφώσεις:</strong> Οι συνθέτες γυρίζουν ένα θέμα ανάποδα (<em>αναστροφή</em>: κάθε βήμα πάνω γίνεται βήμα κάτω), το απλώνουν σε αργή κίνηση (<em>μεγέθυνση</em>) ή το παίζουν από το τέλος προς την αρχή (<em>καρκινική κίνηση</em>).",
       fi: "<strong>Peilit ja muunnokset:</strong> Säveltäjät kääntävät teeman ylösalaisin (<em>inversio</em> – jokainen askel ylös muuttuu askeleeksi alas), venyttävät sen hidastetuksi (<em>augmentaatio</em>) tai soittavat sen takaperin (<em>rapuliike</em>).",
       pt: "<strong>Espelhos e transformações:</strong> compositores viram um tema de cabeça para baixo (<em>inversão</em>: todo passo para cima vira um passo para baixo), esticam o tema em câmera lenta (<em>aumentação</em>) ou o tocam de trás para a frente (<em>retrógrado</em>).",
-      ja: "<strong>鏡映しと変形：</strong>作曲家は、主題を上下逆さまにしたり（<em>反行</em>：上への一歩がすべて下への一歩になる）、引きのばしたり（<em>拡大</em>）、後ろから奏でたりします（<em>逆行</em>）。"
+      ja: "<strong>鏡映しと変形：</strong>作曲家は、主題を上下逆さまにしたり（<em>反行</em>：上への一歩がすべて下への一歩になる）、引きのばしたり（<em>拡大</em>）、後ろから奏でたりします（<em>逆行</em>）。",
+      ko: "<strong>거울과 변신:</strong> 작곡가는 주제를 거꾸로 뒤집거나(<em>전위</em>: 올라가는 걸음이 모두 내려가는 걸음이 돼요), 느린 화면처럼 늘이거나(<em>확대</em>), 뒤에서부터 연주해요(<em>역행</em>)."
     })
   ],
   sec5BtnCanon: text({
@@ -1414,7 +1479,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Δίφωνος κανόνας (μίμηση με χρονική διαφορά)",
     fi: "▶ Kaksiääninen kaanon (porrastettu imitaatio)",
     pt: "▶ Cânone a duas vozes (entradas defasadas)",
-    ja: "▶ 二声のカノン（ずらした模倣）"
+    ja: "▶ 二声のカノン（ずらした模倣）",
+    ko: "▶ 2성부 카논 (시간차 모방)"
   }),
   sec5BtnInversion: text({
     "de": "▶ Thema & Umkehrung (Spiegelbild im Kontrapunkt)",
@@ -1435,7 +1501,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "▶ Θέμα και αναστροφή (αντίστιξη καθρέφτη)",
     fi: "▶ Teema ja inversio (peilikontrapunkti)",
     pt: "▶ Tema e inversão (contraponto em espelho)",
-    ja: "▶ 主題と反行（鏡映しの対位法）"
+    ja: "▶ 主題と反行（鏡映しの対位法）",
+    ko: "▶ 주제와 전위 (대위법의 거울)"
   }),
   sec6Tag: text({
     "de": "6. Kontrapunkt heute & Hör-Kompass",
@@ -1456,7 +1523,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "6. Η αντίστιξη σήμερα και πυξίδα ακρόασης",
     fi: "6. Kontrapunkti tänään ja kuuntelukompassi",
     pt: "6. Contraponto hoje e bússola de escuta",
-    ja: "6. 今日の対位法と、聴き方の羅針盤"
+    ja: "6. 今日の対位法と、聴き方の羅針盤",
+    ko: "6. 오늘날의 대위법과 듣기 나침반"
   }),
   sec6Chip: text({
     "de": "Von Bach bis Pop & Film",
@@ -1477,7 +1545,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Από τον Μπαχ ως την ποπ και το σινεμά",
     fi: "Bachista poppiin ja elokuviin",
     pt: "De Bach ao pop e ao cinema",
-    ja: "バッハからポップス、映画まで"
+    ja: "バッハからポップス、映画まで",
+    ko: "바흐에서 팝과 영화까지"
   }),
   sec6Title: text({
     "de": "Wo dir Kontrapunkt jeden Tag begegnet – und wie du ihn hörst",
@@ -1498,7 +1567,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Πού ακούς αντίστιξη κάθε μέρα και πώς την ακολουθείς",
     fi: "Missä kuulet kontrapunktia joka päivä – ja miten seuraat sitä",
     pt: "Onde você ouve contraponto todo dia e como seguir as vozes",
-    ja: "毎日の音楽に対位法を見つける"
+    ja: "毎日の音楽に対位法を見つける",
+    ko: "날마다 만나는 대위법, 그리고 듣는 방법"
   }),
   sec6Lead: text({
     "de": "Kontrapunkt klingt nicht nur nach Barock-Orgel oder Renaissance-Chor: Ein <strong>Walking Bass</strong> im Jazz, Paul McCartneys melodiöse Basslinien bei den Beatles, zwei sich antwortende E-Gitarren im Rock, Gegenmelodien im Pop-Refrain oder epische Filmmusik-Themen nutzen exakt dieselben Prinzipien.",
@@ -1519,7 +1589,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Η αντίστιξη δεν είναι μόνο για μπαρόκ εκκλησιαστικά όργανα ή αναγεννησιακές χορωδίες. Ένα <strong>walking bass</strong> της τζαζ, οι μελωδικές γραμμές μπάσου του Paul McCartney στους Beatles, δύο κιθάρες που απαντούν η μία στην άλλη στο ροκ, οι δεύτερες μελωδίες στα ποπ ρεφρέν και τα επικά θέματα ταινιών πατούν ακριβώς στις ίδιες αρχές.",
     fi: "Kontrapunkti ei kuulu vain barokkiuruille ja renessanssikuoroille: jazzin <strong>walking bass</strong>, Paul McCartneyn melodiset bassolinjat Beatlesissa, rockin toisilleen vastaavat kitarat, popkertosäkeiden vastamelodiat ja mahtipontiset elokuvateemat perustuvat kaikki samoihin periaatteisiin.",
     pt: "Contraponto não é só para órgão barroco ou coros renascentistas: o <strong>walking bass</strong> do jazz, as linhas de baixo melódicas de Paul McCartney nos Beatles, as guitarras dobradas do rock, os contracantos nos refrões pop, a “baixaria” do violão de sete cordas no choro e os grandes temas de cinema seguem exatamente os mesmos princípios.",
-    ja: "対位法は、バロックのオルガンやルネサンスの合唱だけのものではありません。ジャズの<strong>ウォーキングベース</strong>、ビートルズのポール・マッカートニーの歌うようなベース、ロックの2本のギターの掛け合い、ポップスのサビの対旋律、壮大な映画の主題も、まさに同じ考え方でできています。"
+    ja: "対位法は、バロックのオルガンやルネサンスの合唱だけのものではありません。ジャズの<strong>ウォーキングベース</strong>、ビートルズのポール・マッカートニーの歌うようなベース、ロックの2本のギターの掛け合い、ポップスのサビの対旋律、壮大な映画の主題も、まさに同じ考え方でできています。",
+    ko: "대위법은 바로크 오르간이나 르네상스 합창에만 있지 않아요. 재즈의 <strong>워킹 베이스</strong>, 비틀스에서 폴 매카트니가 연주한 노래 같은 베이스 라인, 록에서 서로 답하는 두 대의 일렉트릭 기타, 팝 후렴의 대선율, 웅장한 영화 음악 주제도 똑같은 원리를 써요."
   }),
   sec6Steps: [
     text({
@@ -1541,7 +1612,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>1. Ακολούθησε μία φωνή τη φορά:</strong> Άκου ένα απόσπασμα δύο φορές. Πρώτα τραγούδα σιωπηλά την επάνω γραμμή και μετά συγκεντρώσου μόνο στο μπάσο.",
       fi: "<strong>1. Seuraa yhtä ääntä kerrallaan:</strong> Kuuntele katkelma kahdesti – laula ensin mielessäsi ylintä ääntä, keskity sitten vain alimpaan bassolinjaan.",
       pt: "<strong>1. Siga uma voz de cada vez:</strong> ouça o trecho duas vezes. Primeiro, cante por dentro a linha de cima; depois, foque só no baixo.",
-      ja: "<strong>1. 声部を1つずつ追う：</strong>同じところを2回聴きましょう。1回目は上の旋律を心の中で歌い、2回目はいちばん低いバスだけに集中します。"
+      ja: "<strong>1. 声部を1つずつ追う：</strong>同じところを2回聴きましょう。1回目は上の旋律を心の中で歌い、2回目はいちばん低いバスだけに集中します。",
+      ko: "<strong>1. 성부를 하나씩 따라가기:</strong> 한 부분을 두 번 들으세요. 처음에는 가장 높은 선을 마음속으로 따라 부르고, 두 번째에는 가장 낮은 베이스만 따라가요."
     }),
     text({
       "de": "<strong>2. Auf Öffnen und Schließen achten:</strong> Wenn die obere Linie steigt und der Bass fällt, hörst du sofort das typische Aufblühen der Gegenbewegung.",
@@ -1562,7 +1634,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>2. Νιώσε το άνοιγμα και το κλείσιμο:</strong> Όταν η επάνω φωνή ανεβαίνει ενώ το μπάσο κατεβαίνει, ακούς αμέσως τον χώρο της αντίθετης κίνησης να ανθίζει.",
       fi: "<strong>2. Tunne avautuminen ja sulkeutuminen:</strong> Kun ylä-ääni nousee ja basso laskee, kuulet heti vastaliikkeen avautuvan tilan.",
       pt: "<strong>2. Sinta abrir e fechar:</strong> quando a voz de cima sobe e o baixo desce, você ouve na hora o espaço se abrir com o movimento contrário.",
-      ja: "<strong>2. 開く動きと閉じる動きを感じる：</strong>上の声部が上がり、バスが下がるとき、反進行で空間が広がるのがすぐに聞こえます。"
+      ja: "<strong>2. 開く動きと閉じる動きを感じる：</strong>上の声部が上がり、バスが下がるとき、反進行で空間が広がるのがすぐに聞こえます。",
+      ko: "<strong>2. 벌어짐과 모임에 귀 기울이기:</strong> 위의 선이 올라가고 베이스가 내려가면 반진행 특유의 피어나는 소리가 바로 들려요."
     }),
     text({
       "de": "<strong>3. Vorhalte als Reibung spüren:</strong> Achte auf kurze Spannungsmomente auf betonten Schlägen, die sich sofort einen Schritt tiefer entspannen.",
@@ -1583,7 +1656,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>3. Βρες τις καθυστερήσεις ως γλυκιά τριβή:</strong> Πρόσεξε σύντομες συγκρούσεις σε ισχυρούς χτύπους που χαλαρώνουν ένα βήμα πιο κάτω.",
       fi: "<strong>3. Tunnista pidätykset suloisena kitkana:</strong> Kuuntele painollisten iskujen lyhyitä hankauksia, jotka rentoutuvat askeleen alaspäin.",
       pt: "<strong>3. Reconheça os retardos como um atrito doce:</strong> procure choques breves no tempo forte que relaxam um grau abaixo.",
-      ja: "<strong>3. 掛留を、甘いぶつかりとして聴く：</strong>強い拍で一瞬ぶつかり、一歩下へやわらかくほどけるところに注目しましょう。"
+      ja: "<strong>3. 掛留を、甘いぶつかりとして聴く：</strong>強い拍で一瞬ぶつかり、一歩下へやわらかくほどけるところに注目しましょう。",
+      ko: "<strong>3. 걸림음을 부딪침으로 느끼기:</strong> 센박에서 잠깐 긴장했다가 바로 한 음 아래로 풀리는 순간에 주의해 보세요."
     }),
     text({
       "de": "<strong>4. Selbst im Arrangement nutzen:</strong> Halte eine Stimme ruhig, wenn die Hauptmelodie viel los hat – und lass die Gegenstimme in den Atemlöchern antworten.",
@@ -1604,7 +1678,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
       el: "<strong>4. Χρησιμοποίησέ την στις ενορχηστρώσεις σου:</strong> Κράτα μία φωνή ήρεμη όταν η κύρια μελωδία έχει πολλή κίνηση και άφησε τη δεύτερη μελωδία να απαντά στα κενά, εκεί που η πρώτη παίρνει ανάσα.",
       fi: "<strong>4. Käytä sitä omissa sovituksissasi:</strong> Pidä yksi ääni rauhallisena, kun päämelodia liikkuu vilkkaasti – ja anna vastamelodian vastata hengitystaukojen aikana.",
       pt: "<strong>4. Use nos seus próprios arranjos:</strong> mantenha uma voz calma quando a melodia principal estiver movimentada, e deixe o contracanto responder nas pausas de respiração.",
-      ja: "<strong>4. 自分の編曲に使う：</strong>主旋律がよく動くときは、もう一方の声部を落ち着かせましょう。息つぎの間には、対旋律に答えさせます。"
+      ja: "<strong>4. 自分の編曲に使う：</strong>主旋律がよく動くときは、もう一方の声部を落ち着かせましょう。息つぎの間には、対旋律に答えさせます。",
+      ko: "<strong>4. 편곡에서 직접 써 보기:</strong> 주선율이 바쁠 때는 다른 성부를 차분히 두고, 숨 쉬는 빈틈에서 대답하게 하세요."
     })
   ],
   sec6JumpMelody: text({
@@ -1626,7 +1701,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Στη μελωδία και τη μορφή τραγουδιού →",
     fi: "Melodiaan ja laulun muotoon →",
     pt: "Para Melodia e forma da canção →",
-    ja: "メロディと楽曲形式へ →"
+    ja: "メロディと楽曲形式へ →",
+    ko: "멜로디와 노래 형식으로 가기 →"
   }),
   sec6JumpIntervals: text({
     "de": "Zu Intervallen →",
@@ -1647,7 +1723,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Στα διαστήματα →",
     fi: "Intervalleihin →",
     pt: "Para Intervalos →",
-    ja: "音程へ →"
+    ja: "音程へ →",
+    ko: "음정으로 가기 →"
   }),
   sec6JumpChords: text({
     "de": "Zu Akkorden →",
@@ -1668,7 +1745,8 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Στις συγχορδίες →",
     fi: "Sointuihin →",
     pt: "Para Acordes →",
-    ja: "コードへ →"
+    ja: "コードへ →",
+    ko: "코드로 가기 →"
   }),
   sec6JumpArranging: text({
     "de": "Zu Arrangieren →",
@@ -1689,6 +1767,7 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     el: "Στην ενορχήστρωση →",
     fi: "Sovittamiseen →",
     pt: "Para Arranjo →",
-    ja: "編曲へ →"
+    ja: "編曲へ →",
+    ko: "편곡으로 가기 →"
   })
 });

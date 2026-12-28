@@ -25,7 +25,8 @@ registerArticle({
     el: "Είναι σωστή αυτή η ταμπλατούρα;",
     fi: "Onko tämä tabulatuuri oikein?",
     pt: "Esta tablatura está certa?",
-    ja: "このタブ譜、合っている？"
+    ja: "このタブ譜、合っている？",
+    ko: "이 타브, 맞을까요?"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -46,7 +47,8 @@ registerArticle({
     el: "Πέντε βήματα για να ελέγχεις με το αυτί αν οι αριθμοί είναι σωστοί",
     fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta",
     pt: "Cinco passos para conferir de ouvido se os números estão certos",
-    ja: "数字が正しいかを耳で確かめる、5つのステップ"
+    ja: "数字が正しいかを耳で確かめる、5つのステップ",
+    ko: "숫자가 맞는지 다섯 단계로 귀로 확인하기"
   }),
   tag: text({
     "de": "Praxis",
@@ -67,7 +69,8 @@ registerArticle({
     el: "Πράξη",
     fi: "Käytäntö",
     pt: "Prática",
-    ja: "実践"
+    ja: "実践",
+    ko: "실전"
   }),
   render: articleBody(html({
     de: `
@@ -1416,6 +1419,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">理論：タブ譜 →</button>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">실전</span>
+        <h2>이 타브, 맞을까요?</h2>
+        <p class="article-lead">인터넷의 타브는 팬이 귀로 따서 적은 것이 많아요. 아주 정확한 것도 있고, 숫자가 틀린 것도 있어요. 다섯 단계로 타브를 믿어도 되는지 알아낼 수 있어요.</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>우리의 예</h4>
+          <p>타브에는 리프가 이렇게 적혀 있어요. 실제 연주는 한 군데가 달라요. 더 읽기 전에 찾아낼 수 있나요?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">타브대로</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">실제 연주</span></button>
+          </div>
+        </div>
+
+        <h3>1. 조율과 카포 확인하기</h3>
+        <p>먼저 타브의 맨 앞을 보세요. 대개 거기에 조율과 카포 위치가 적혀 있어요. 내 소리가 <strong>전부 똑같은 만큼</strong> 높거나 낮다면 숫자는 아마 맞고, 카포나 조율만 빠진 거예요.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>같은 운지, 카포가 있을 때와 없을 때</h4>
+          <p>2프렛에 카포를 끼우면 리프 전체가 온음 높게 울려요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">카포 없이</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">2프렛에 카포</span></button>
+          </div>
+        </div>
+
+        <h3>2. 첫 음 비교하기</h3>
+        <p>첫 음만 연주하고 따라 불러 보세요. 그다음 음원의 처음을 들어 보세요. 같은 음인가요? 시작이 맞아야 나머지도 살펴볼 만해요.</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">첫 음</span></button>
+        </div>
+
+        <h3>3. 멜로디의 움직임 따라가기</h3>
+        <p>멜로디를 흥얼거리면서 손가락으로 타브를 따라가 보세요. 손가락이 더 높은 줄이나 더 높은 프렛으로 가면 멜로디도 대개 올라가요. 줄이 바뀔 때는 조심하세요. A줄 5프렛은 개방현 D와 똑같은 소리예요.</p>
+
+        <h3>4. 리듬 두드려 보기</h3>
+        <p>인터넷 타브에는 리듬이 빠져 있을 때가 많아요. 음원에 맞춰 리듬을 두드리면서 숫자를 말해 보세요. 그러면 어느 음이 짧은지 알 수 있어요.</p>
+        <div class="article-highlight-box tab-example">
+          <h4>같은 숫자, 다른 리듬</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">우리 리프</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">다른 리듬</span></button>
+          </div>
+        </div>
+
+        <h3>5. 수상한 곳만 따로 확인하기</h3>
+        <p>어딘가 이상하게 들리면 그 음과 바로 앞 음만 연주해 보세요. 그다음 한 프렛 위와 한 프렛 아래를 시험해 보세요. 프렛 하나나 옆 줄 차이일 때가 많아요.</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>정답</h4>
+          <p>세 번째 음이 틀렸어요. 타브에는 A줄 2프렛이라고 적혀 있지만 실제로는 3프렛을 연주해요.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">타브대로</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">실제 연주</span></button>
+          </div>
+        </div>
+
+        <h3>운지는 달라도 괜찮아요</h3>
+        <p>같은 음을 여러 자리에서 낼 수 있을 때가 많아요. 영상에서 타브와 다른 자리를 잡아도 둘 다 맞을 수 있어요. 결정하는 것은 귀에 들리는 소리예요.</p>
+
+        <div class="article-highlight-box">
+          <h4>타브는 생각보다 오래됐어요</h4>
+          <p>500년도 더 전에 류트 연주자들이 벌써 타블라투라(타브)로 음악을 적었어요. 1507년 베네치아에서 프란체스코 스피나치노의 류트 책이 처음으로 인쇄됐어요. 그때 이탈리아에서는 가장 높은 줄이 대개 <strong>맨 아래</strong>에 있었어요. 프랑스에서는 숫자 대신 <strong>글자</strong>를 써서 a는 개방현, b는 1프렛이었어요. 스페인의 루이스 데 밀란은 1536년에 숫자를 쓰고 가장 높은 줄을 위에 두었어요. 지금과 똑같아요.</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">지식: 타브 악보 →</button>
         </div>
       </div>
     `

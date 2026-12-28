@@ -156,7 +156,7 @@ function getWhySoundCategory(kind) {
 function getWhySoundPlayLabel() {
   return tr("▶ Anhören", "▶ Listen", {
     fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", nl: "▶ Luisteren", da: "▶ Lyt", no: "▶ Lytt", pl: "▶ Posłuchaj", cs: "▶ Poslechnout",
-    tr: "▶ Dinle", uk: "▶ Прослухати", ur: "▶ سنیں", ar: "▶ استمع", sv: "▶ Lyssna", el: "▶ Άκου", fi: "▶ Kuuntele", pt: "▶ Ouvir", ja: "▶ 聴く"
+    tr: "▶ Dinle", uk: "▶ Прослухати", ur: "▶ سنیں", ar: "▶ استمع", sv: "▶ Lyssna", el: "▶ Άκου", fi: "▶ Kuuntele", pt: "▶ Ouvir", ja: "▶ 聴く", ko: "▶ 듣기"
   });
 }
 
@@ -175,14 +175,14 @@ function buildWhySoundIntervalCard(key, ex) {
   if (songs && !isHarm) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Eselsbrücke:", "Mnemonic:", {
       fr: "Moyen mnémotechnique :", es: "Truco para recordar:", it: "Promemoria:", nl: "Ezelsbruggetje:", da: "Huskeregel:", no: "Huskeregel:", pl: "Skojarzenie:", cs: "Pomůcka:",
-      tr: "Akılda tutma ipucu:", uk: "Підказка:", ur: "یاد رکھنے کا طریقہ:", ar: "طريقة للتذكر:", sv: "Minnesregel:", el: "Μνημονικό:", fi: "Muistisääntö:", pt: "Para lembrar:", ja: "覚え方："
+      tr: "Akılda tutma ipucu:", uk: "Підказка:", ur: "یاد رکھنے کا طریقہ:", ar: "طريقة للتذكر:", sv: "Minnesregel:", el: "Μνημονικό:", fi: "Muistisääntö:", pt: "Para lembrar:", ja: "覚え方：", ko: "외우는 법:"
     })}</strong> ${escapeHtml(songs)}</p>`);
   }
   // Zusammenklang: das Schwingungsverhältnis erklärt, warum es rein oder reibend klingt
   if (isHarm && item?.ratio) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Frequenzverhältnis:", "Frequency ratio:", {
       fr: "Rapport de fréquences :", es: "Relación de frecuencias:", it: "Rapporto di frequenza:", nl: "Frequentieverhouding:", da: "Frekvensforhold:", no: "Frekvensforhold:", pl: "Stosunek częstotliwości:", cs: "Poměr frekvencí:",
-      tr: "Frekans oranı:", uk: "Співвідношення частот:", ur: "فریکوئنسی کا تناسب:", ar: "نسبة التردد:", sv: "Frekvensförhållande:", el: "Λόγος συχνοτήτων:", fi: "Taajuussuhde:", pt: "Proporção de frequências:", ja: "周波数比："
+      tr: "Frekans oranı:", uk: "Співвідношення частот:", ur: "فریکوئنسی کا تناسب:", ar: "نسبة التردد:", sv: "Frekvensförhållande:", el: "Λόγος συχνοτήτων:", fi: "Taajuussuhde:", pt: "Proporção de frequências:", ja: "周波数比：", ko: "주파수 비율:"
     })}</strong> <span dir="ltr">${escapeHtml(item.ratio)}</span></p>`);
   }
   return {
@@ -212,7 +212,7 @@ function buildWhySoundChordCard(key, ex, overrides = {}) {
   if (!voicing && (structure || formula)) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Aufbau:", "Structure:", {
       fr: "Structure :", es: "Estructura:", it: "Struttura:", nl: "Opbouw:", da: "Opbygning:", no: "Oppbygning:", pl: "Budowa:", cs: "Stavba:",
-      tr: "Yapı:", uk: "Будова:", ur: "ساخت:", ar: "البنية:", sv: "Uppbyggnad:", el: "Δομή:", fi: "Rakenne:", pt: "Estrutura:", ja: "構造："
+      tr: "Yapı:", uk: "Будова:", ur: "ساخت:", ar: "البنية:", sv: "Uppbyggnad:", el: "Δομή:", fi: "Rakenne:", pt: "Estrutura:", ja: "構造：", ko: "구조:"
     })}</strong> <span dir="ltr">${escapeHtml(formula)}</span>${structure ? ` · ${escapeHtml(structure)}` : ""}</p>`);
   }
   const playMode = voicing ? "exact" : ex.type === "chord-arp-up" ? "arp-up" : (ex.type === "chord-arp-down" ? "arp-down" : "block");
@@ -237,7 +237,7 @@ function buildWhySoundModeCard(key, ex) {
   if (item?.charNote) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Charakterton:", "Character note:", {
       fr: "Note caractéristique :", es: "Nota característica:", it: "Nota caratteristica:", nl: "Karaktertoon:", da: "Karaktertone:", no: "Karaktertone:", pl: "Dźwięk charakterystyczny:", cs: "Charakteristický tón:",
-      tr: "Karakter notası:", uk: "Характерний тон:", ur: "خاص سُر:", ar: "النغمة المميزة:", sv: "Karaktärston:", el: "Χαρακτηριστική νότα:", fi: "Tunnussävel:", pt: "Nota característica:", ja: "特性音："
+      tr: "Karakter notası:", uk: "Характерний тон:", ur: "خاص سُر:", ar: "النغمة المميزة:", sv: "Karaktärston:", el: "Χαρακτηριστική νότα:", fi: "Tunnussävel:", pt: "Nota característica:", ja: "特性音：", ko: "특징음:"
     })}</strong> ${escapeHtml(item.charNote)}</p>`);
   }
   if (item?.formula) lines.push(`<p class="why-sound-meta" dir="ltr">${escapeHtml(item.formula)}</p>`);
@@ -266,7 +266,7 @@ function buildWhySoundCadenceCard(key, ex) {
         fr: "Fondamentale sur {syl} : {txt}", es: "Fundamental en {syl}: {txt}", it: "Fondamentale su {syl}: {txt}", nl: "Grondtoon op {syl}: {txt}", da: "Grundtone på {syl}: {txt}", no: "Grunntone på {syl}: {txt}",
         pl: "Pryma na {syl}: {txt}",
         cs: "Základní tón na {syl}: {txt}", tr: "Kök ses {syl}: {txt}", uk: "Основний тон на {syl}: {txt}",
-        ur: "بنیادی سُر {syl} پر: {txt}", ar: "الأساس على {syl}: {txt}", sv: "Grundton på {syl}: {txt}", el: "Θεμέλιος στο {syl}: {txt}", fi: "Perussävelenä {syl}: {txt}", pt: "Fundamental em {syl}: {txt}", ja: "根音は{syl}：{txt}"
+        ur: "بنیادی سُر {syl} پر: {txt}", ar: "الأساس على {syl}: {txt}", sv: "Grundton på {syl}: {txt}", el: "Θεμέλιος στο {syl}: {txt}", fi: "Perussävelenä {syl}: {txt}", pt: "Fundamental em {syl}: {txt}", ja: "根音は{syl}：{txt}", ko: "으뜸음은 {syl}: {txt}"
       })}</p>`
     : "";
   const tonicMidi = HARMONIC_DATA?.roots?.[state.currentKey]?.midi ?? 60;
@@ -401,8 +401,8 @@ function syncWhySoundButton(ex) {
 function renderWhySoundCardHtml(card, role) {
   const isTarget = role === "target";
   const tag = isTarget
-    ? tr("Gesucht", "Target", { fr: "Recherché", es: "Buscado", it: "Cercato", nl: "Gezocht", da: "Facit", no: "Fasit", pl: "Szukane", cs: "Hledá se", tr: "Aranan", uk: "Шукане", ur: "مطلوب", ar: "المطلوب", sv: "Rätt svar", el: "Ζητείται", fi: "Haettu", pt: "Pergunta", ja: "正解" })
-    : tr("Deine Wahl", "Your pick", { fr: "Ton choix", es: "Tu elección", it: "La tua scelta", nl: "Jouw keuze", da: "Dit valg", no: "Ditt valg", pl: "Twój wybór", cs: "Tvoje volba", tr: "Senin seçimin", uk: "Твій вибір", ur: "آپ کا انتخاب", ar: "اختيارك", sv: "Ditt val", el: "Η επιλογή σου", fi: "Valintasi", pt: "Sua escolha", ja: "選んだ答え" });
+    ? tr("Gesucht", "Target", { fr: "Recherché", es: "Buscado", it: "Cercato", nl: "Gezocht", da: "Facit", no: "Fasit", pl: "Szukane", cs: "Hledá se", tr: "Aranan", uk: "Шукане", ur: "مطلوب", ar: "المطلوب", sv: "Rätt svar", el: "Ζητείται", fi: "Haettu", pt: "Pergunta", ja: "正解", ko: "문제" })
+    : tr("Deine Wahl", "Your pick", { fr: "Ton choix", es: "Tu elección", it: "La tua scelta", nl: "Jouw keuze", da: "Dit valg", no: "Ditt valg", pl: "Twój wybór", cs: "Tvoje volba", tr: "Senin seçimin", uk: "Твій вибір", ur: "آپ کا انتخاب", ar: "اختيارك", sv: "Ditt val", el: "Η επιλογή σου", fi: "Valintasi", pt: "Sua escolha", ja: "選んだ答え", ko: "고른 답" });
   const play = card.hasExample
     ? `<button type="button" class="btn-tool" data-why-sound-play="${role}">${getWhySoundPlayLabel()}</button>`
     : card.play;
@@ -421,13 +421,13 @@ function formatWhySoundSemitoneDiff(n) {
         fr: "Différence : seulement 1 demi-ton – écoute attentivement.", es: "Diferencia: solo 1 semitono; escucha con atención.",
         it: "Differenza: solo 1 semitono – ascolta con attenzione.", nl: "Verschil: maar 1 halve toon – goed luisteren loont.", da: "Forskel: kun 1 halvtone – det lønner sig at lytte nøje.", no: "Forskjell: bare 1 halvtone – det lønner seg å lytte nøye.", pl: "Różnica: tylko 1 półton – warto wsłuchać się uważnie.", cs: "Rozdíl: jen 1 půltón – vyplatí se poslouchat pozorně.",
         tr: "Fark: yalnızca 1 yarım ses – dikkatle dinlemeye değer.", uk: "Різниця: лише 1 півтон – варто уважно прислухатися.",
-        ur: "فرق: صرف 1 نیم سُر – غور سے سننا فائدہ مند ہے۔", ar: "الفرق: نصف نغمة واحدة فقط – يستحق الإصغاء بعناية.", sv: "Skillnad: bara 1 halvton – lyssna extra noga.", el: "Διαφορά: μόνο 1 ημιτόνιο, αξίζει μια προσεκτική ακρόαση.", fi: "Ero: vain 1 puolisävelaskel – kannattaa kuunnella tarkasti.", pt: "Diferença: só 1 semitom. Vale a pena ouvir com atenção.", ja: "違いは半音1つだけ。よく聴き比べてみましょう。"
+        ur: "فرق: صرف 1 نیم سُر – غور سے سننا فائدہ مند ہے۔", ar: "الفرق: نصف نغمة واحدة فقط – يستحق الإصغاء بعناية.", sv: "Skillnad: bara 1 halvton – lyssna extra noga.", el: "Διαφορά: μόνο 1 ημιτόνιο, αξίζει μια προσεκτική ακρόαση.", fi: "Ero: vain 1 puolisävelaskel – kannattaa kuunnella tarkasti.", pt: "Diferença: só 1 semitom. Vale a pena ouvir com atenção.", ja: "違いは半音1つだけ。よく聴き比べてみましょう。", ko: "차이는 반음 하나뿐이에요. 귀 기울여 들을 만해요."
       })
     : tf("Unterschied: {n} Halbtöne.", "Difference: {n} semitones.", { n }, {
         fr: "Différence : {n} demi-tons.", es: "Diferencia: {n} semitonos.", it: "Differenza: {n} semitoni.", nl: "Verschil: {n} halve tonen.", da: "Forskel: {n} halvtoner.", no: "Forskjell: {n} halvtoner.",
         pl: "Różnica: {n} {n|półton|półtony|półtonów}.",
         cs: "Rozdíl v půltónech: {n}.", tr: "Fark: {n} yarım ses.", uk: "Різниця: {n} {n|півтон|півтони|півтонів}.",
-        ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n|نصف نغمة|نصفا نغمة|# أنصاف نغمات|# نصف نغمة}.", sv: "Skillnad: {n} halvtoner.", el: "Διαφορά: {n} ημιτόνια.", fi: "Ero: {n} puolisävelaskelta.", pt: "Diferença: {n} semitons.", ja: "違いは半音{n}つ。"
+        ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n|نصف نغمة|نصفا نغمة|# أنصاف نغمات|# نصف نغمة}.", sv: "Skillnad: {n} halvtoner.", el: "Διαφορά: {n} ημιτόνια.", fi: "Ero: {n} puolisävelaskelta.", pt: "Diferença: {n} semitons.", ja: "違いは半音{n}つ。", ko: "차이: 반음 {n}개."
       });
 }
 
@@ -534,7 +534,8 @@ function getTrainEarTargetLabel(categoryKey, sectionId = null) {
       el: "Προπόνηση τονικής ακρίβειας (πολύ ψηλά / πολύ χαμηλά)",
       fi: "Intonaatioharjoitus (ylävireinen / alavireinen)",
       pt: "Treino de afinação (alto / baixo)",
-      ja: "音の合い具合の練習（高すぎる／低すぎる）"
+      ja: "音の合い具合の練習（高すぎる／低すぎる）",
+      ko: "인토네이션 연습 (높음 / 낮음)"
     });
   }
   return typeof getCategoryTitle === "function" ? getCategoryTitle(categoryKey) : categoryKey;
@@ -549,11 +550,11 @@ function getTrainEarCtaHtml(target) {
     fr: "Entraîne maintenant ton oreille", es: "Ahora entrena tu oído", it: "Ora allena l’orecchio", nl: "Train nu je gehoor", da: "Træn gehøret nu", no: "Tren gehøret nå",
     pl: "Teraz trenuj słuch",
     cs: "Teď procvičit sluchem", tr: "Şimdi kulağını çalıştır", uk: "Тепер потренуй слух",
-    ur: "اب اپنے کان کی تربیت کریں", ar: "درّب أذنك الآن", sv: "Träna nu på gehör", el: "Εξάσκησέ το τώρα με το αυτί", fi: "Harjoittele nyt korvakuulolta", pt: "Agora treine seu ouvido", ja: "では、耳で確かめましょう"
+    ur: "اب اپنے کان کی تربیت کریں", ar: "درّب أذنك الآن", sv: "Träna nu på gehör", el: "Εξάσκησέ το τώρα με το αυτί", fi: "Harjoittele nyt korvakuulolta", pt: "Agora treine seu ouvido", ja: "では、耳で確かめましょう", ko: "이제 귀로 연습하기"
   });
   const btnLabel = tr("▶ Üben", "▶ Practice", {
     fr: "▶ S’exercer", es: "▶ Practicar", it: "▶ Esercitati", nl: "▶ Oefenen", da: "▶ Øv", no: "▶ Øv", pl: "▶ Ćwicz", cs: "▶ Cvičit",
-    tr: "▶ Çalış", uk: "▶ Вправлятися", ur: "▶ مشق کریں", ar: "▶ تمرّن", sv: "▶ Öva", el: "▶ Εξάσκηση", fi: "▶ Harjoittele", pt: "▶ Praticar", ja: "▶ 練習する"
+    tr: "▶ Çalış", uk: "▶ Вправлятися", ur: "▶ مشق کریں", ar: "▶ تمرّن", sv: "▶ Öva", el: "▶ Εξάσκηση", fi: "▶ Harjoittele", pt: "▶ Praticar", ja: "▶ 練習する", ko: "▶ 연습"
   });
   const sectionAttr = sectionId ? ` data-train-ear-section="${escapeHtml(sectionId)}"` : "";
   return `

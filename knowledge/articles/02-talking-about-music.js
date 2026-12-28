@@ -24,7 +24,8 @@ registerArticle({
     el: "Πώς μιλάμε για τη μουσική;",
     fi: "Miten musiikista puhutaan?",
     pt: "Como se fala sobre música?",
-    ja: "音楽について、どう話す？"
+    ja: "音楽について、どう話す？",
+    ko: "음악을 어떻게 말로 나눌까요?"
   }),
   subtitle: text({
     "de": "Empfindungen, Bilder & Wahrnehmung einfach teilen – ganz ohne Fachsprache",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Μοιράσου συναισθήματα, εικόνες και εντυπώσεις απλά, χωρίς καθόλου θεωρία",
     fi: "Tunteiden, mielikuvien ja vaikutelmien kuvailua yksinkertaisesti – musiikin teoriaa ei tarvita",
     pt: "Compartilhar sensações, imagens e impressões com palavras simples, sem saber teoria",
-    ja: "感じたこと、イメージ、印象を、やさしい言葉で。楽典の知識はいりません"
+    ja: "感じたこと、イメージ、印象を、やさしい言葉で。楽典の知識はいりません",
+    ko: "느낌, 이미지, 들은 것을 쉽게 나누기. 전문 용어는 필요 없어요"
   }),
   tag: text({
     "de": "Kommunikation & Hören",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Ακρόαση και συζήτηση",
     fi: "Kuuntelu ja keskustelu",
     pt: "Escuta e conversa",
-    ja: "聴くことと、話すこと"
+    ja: "聴くことと、話すこと",
+    ko: "듣기와 대화"
   }),
   render: articleBody(html({
     de: `
@@ -3289,6 +3292,176 @@ registerArticle({
             <li><strong>空間：</strong>せまくて近い？ それとも広くて、開いていて、風通しがいい？</li>
             <li><strong>動き：</strong>前へ押す、揺れる、つまずく？ それとも漂って静か？</li>
             <li><strong>転換点：</strong>曲の感じが変わるのは、どの瞬間？</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    ko: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">느낌과 말</span>
+        <h2>악보도 전문 용어도 없이 음악 이야기하기</h2>
+        <p class="article-lead">
+          노래가 마음 깊이 와닿거나, 왠지 불안하게 하거나, 눈앞에 어떤 장면을 떠올리게 해요. 그런데 누가 <em>“어땠어?”</em> 하고 물으면 겨우 <em>“그냥 좋았어”</em>, <em>“별로였어”</em>만 나올 때가 많아요. 들은 것을 말하기는 왜 이렇게 어려울까요? 그리고 어떻게 하면 아주 쉬워질까요?
+        </p>
+
+        <p>
+          많은 사람이 음악 이야기 앞에서 입을 다물어요. 악보나 전문 용어, 악기 이름을 먼저 알아야 말할 수 있다고 생각하기 때문이에요. 그렇지 않아요. 함께 음악을 들을 때, 공연이 끝난 뒤, 수업이나 연습에서 기술적인 <strong>왜</strong>가 중요한 때는 드물어요. 중요한 것은 <strong>무엇</strong>이에요. 무엇이 느껴지나요? 무엇이 들리나요? 곡이 흘러가면서 소리가 어떻게 달라지나요?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>알아 두면 좋아요:</strong> 전문 연주자, 영화 음악 작곡가, 오케스트라와 합창 지휘자도 평소에는 대부분 <em>감정, 이미지, 몸의 느낌</em>으로 말해요. <em>“처음에는 짙은 안개 같다가 중간부터 갑자기 하늘이 열려요”</em> 같은 한마디가 딱딱한 용어보다 음악을 훨씬 잘 전할 때가 많아요.
+        </div>
+
+        <h3>1. 가장 중요한 원칙: 평가에서 느낌으로</h3>
+        <p>
+          <em>“지루해”</em>, <em>“이상해”</em>, <em>“최고야”</em> 같은 평가는 대화를 끝내 버려요. 귀에서 정확히 무슨 일이 있었는지 아무도 모르기 때문이에요. <strong>느낀 것</strong>을 말하면 다른 사람도 함께 듣게 돼요. 간단한 세 걸음이 도움이 돼요:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>곡의 어디에서?</strong> 느낌이 든 때를 짧게 짚어 주세요. <em>“맨 처음에”</em>, <em>“소리가 커지자마자”</em>, <em>“끝나기 직전에”</em>, <em>“갑자기 뚝 끊긴 데서”</em>.</li>
+          <li><strong>거기서 나에게 무슨 일이?</strong> ‘나’를 중심으로 말해요. <em>“나한테는 …처럼 들려요”</em>, <em>“거기서 …가 느껴져요”</em>, <em>“내 귀에는 거기서 …해져요”</em>.</li>
+          <li><strong>그 느낌은 무엇을 닮았나요?</strong> 공간, 온도, 움직임, 기분에 관한 평범한 말을 쓰세요. <em>“답답한”</em>, <em>“따뜻한”</em>, <em>“쫓기는 듯한”</em>, <em>“숨이 트이는 듯한”</em>.</li>
+        </ul>
+
+        <h3>2. 일상에서 쓰는 여섯 가지 느낌 영역</h3>
+        <p>
+          어려운 말을 많이 알 필요는 없어요. 음악이 우리 안에 일으키는 것은 거의 모두 누구나 바로 알아듣는 여섯 가지 일상 감각으로 그릴 수 있어요:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. 기분과 감정의 색</h5>
+            <p>‘슬프다’와 ‘기쁘다’에서 한 걸음 더 나아가 보세요. 혹시 <em>위로가 되는, 아련한, 그리운, 포근한, 너그러운, 당당한, 장난스러운, 비꼬는 듯한, 안절부절못하는, 신비로운, 여린, 달콤쌉싸름한</em> 느낌인가요? 섞인 느낌을 말하면 더 또렷해져요. <em>“처음에는 가볍게 들리는데 밑에 진지함이 깔려 있어요.”</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. 공간, 거리, 빽빽함</h5>
+            <p>그 순간이 얼마나 꽉 차고 얼마나 가깝게 느껴지나요? <em>좁은, 빽빽한, 꽉 뭉친, 넘치는, 묵직한</em> 쪽인가요, 아니면 <em>넓은, 바람이 통하는, 투명한, 정돈된, 부서질 듯한</em> 쪽인가요? <em>아주 가까이(귀에 대고 속삭이듯이)</em>인지, <em>멀리서 / 큰 홀에서처럼</em>인지도 도움이 돼요.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. 색, 온기, 촉감</h5>
+            <p>소리를 만지거나 볼 수 있다고 상상해 보세요. <em>따뜻한, 금빛의, 벨벳 같은, 윤기 없는, 연기 같은, 흙냄새 나는, 부드러운</em> 소리인가요? 아니면 <em>차가운, 은빛의, 유리 같은, 밝은, 눈부신, 뾰족한, 모난, 까슬까슬한, 거친, 깡통 같은</em> 소리인가요? 무게도 도움이 돼요. <em>납처럼 무거운</em> 또는 <em>깃털처럼 가벼운</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. 움직임과 몸의 끌림</h5>
+            <p>몸이 무엇을 하나요? 또는 무엇을 하고 싶어 하나요? 살아 있는 말이 많아요. <em>앞으로 밀고 가는, 통통 튀는, 질질 끄는, 행진하는, 비틀거리는, 휘청이는, 빙글빙글 도는, 숨 가쁜, 느긋하게 기댄, 머뭇거리는</em>. 그리고 물어보세요. <em>나를 끌고 가나요, 아니면 멈춰 세우나요?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. 긴장, 숨, 흐름</h5>
+            <p>곡마다 작은 여행 이야기가 있어요. <em>도움닫기, 기다림, 갈림길, 풀려남, 갑작스러운 멈춤, 물러남, 열린 질문, 도착, 여운</em>. <em>“거기서 저도 모르게 숨을 참게 돼요”</em>나 <em>“그때 비로소 마음이 놓여요”</em> 같은 말이 정확히 짚어 줘요.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. 소리들이 함께하는 모습</h5>
+            <p>악기 이름을 몰라도 어울림을 그릴 수 있어요. <em>“한 목소리가 앞에 나와 이야기하고 나머지는 양탄자처럼 받쳐 줘요”</em>, <em>“묻고 답하는 놀이 같아요”</em>, <em>“모두 한마음으로 끌고 가요”</em>, <em>“갑자기 다 같이 한꺼번에 떠들어요”</em>.</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>듣기 체크: 전문 용어 없이 소리의 차이 느끼기</h4>
+          <p>다음 짧은 세 쌍에서는 ‘맞는 음’을 신경 쓰지 말고, 몸에서 저절로 떠오르는 <strong>평범한 말</strong>에만 귀 기울여 보세요:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ 좁고 빽빽하게</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ 넓고 시원하게</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ 따뜻하고 부드럽게</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ 밝고 뾰족하게</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ 앞으로 밀고 가듯</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ 떠 있는 듯 차분하게</button>
+          </div>
+        </div>
+
+        <h3>3. 대화에 도움이 되는 말, 대화를 막는 말</h3>
+        <p>
+          좋은 뜻으로 한 말도 대화를 좁히거나 오해를 낳을 수 있어요. 아는 정도가 서로 다른 사람이 함께 있을 때 특히 그래요.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>막히고 흐릿한 말</h5>
+            <p><strong>알맹이 없는 평가:</strong> “좋다 / 나쁘다 / 싸구려 같다 / 프로 같다 / 음악성이 없다.” 평가만 전할 뿐, 무엇이 마음에 닿았고 무엇이 거슬렸는지는 상대가 전혀 알 수 없어요.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>도움이 되고 이어 주는 말</h5>
+            <p><strong>느낀 것을 구체적으로:</strong> “처음에는 차분한 분위기에 바로 빠져들었는데, 가운데에서는 너무 쫓기고 날카로워졌어요.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>잘 모르고 쓰는 전문 용어</h5>
+            <p>“부딪치는 느낌이야”, “너무 뾰족해져”, “따뜻함이 부족해”라고 말하고 싶은데 ‘틀렸다’, ‘무조적이다’, ‘찌그러졌다’, ‘다이내믹이 너무 크다’, ‘음이 나갔다’라고 할 때가 있어요. 전문가는 이런 말을 전혀 다른 기술적인 뜻으로 알아들을 때가 많아요.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>솔직한 비유</h5>
+            <p>꾸미지 않는 편이 나아요. “용어는 모르겠는데, 거기서 두 가지가 잠깐 서로 부딪치다가 다시 부드러워지는 느낌이에요.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>사람 평가와 딱지 붙이기</h5>
+            <p>“저 사람은 감정이 없어”, “딱 엘리베이터 음악이네 / 그냥 상업 음악이야.” 이런 말은 깎아내리는 말이라 듣는 사람을 바로 움츠러들게 해요.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>순간과 대비를 말하기</h5>
+            <p>“저한테는 이 부분 전체가 너무 고르게 흘러가서, 붙잡을 만한 작은 고리나 모서리가 아쉬워요.”</p>
+          </div>
+        </div>
+
+        <h3>4. 말 바꾸기: ‘그냥 좀…’에서 또렷한 문장으로</h3>
+        <p>
+          흐릿한 느낌을 딱 맞는 문장으로 바꾸는 데는 작은 힌트 하나면 될 때가 많아요. 일상에서 쓰는 여섯 가지 예를 보면 얼마나 쉬운지 알 수 있어요:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>이 말 대신: “뭔가 이상해.”</strong>
+              <span>이렇게: “거기서 뭔가 잠깐 부딪치는 느낌이에요. 불안정해서 잠깐 중심을 잃은 것 같아요.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>이 말 대신: “완전 지루해.”</strong>
+              <span>이렇게: “저한테는 한참 같은 분위기예요. 듣다 보면 작은 변화나 새로운 출발을 기다리게 돼요.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>이 말 대신: “그냥 너무 좋아.”</strong>
+              <span>이렇게: “넘어가는 데서 갑자기 확 트여요. 숨을 깊이 쉴 수 있을 것 같아요.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>이 말 대신: “왠지 너무 빨라.”</strong>
+              <span>이렇게: “거기서는 일이 한꺼번에 몰려오는 느낌이에요. 빠르기는 그대로인데도 쫓기는 것 같아요.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>이 말 대신: “너무 시끄러워!”</strong>
+              <span>이렇게: “큰 부분에서는 모든 소리가 바짝 붙어서 제 귀에는 딱딱하고 날카롭게 들려요.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>이 말 대신: “그냥 슬퍼.”</strong>
+              <span>이렇게: “절망하는 느낌은 아니고, 조용히 뒤돌아보는 것 같아요. 늦은 저녁처럼 조금 위로가 돼요.”</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. 상황별 도움말</h3>
+        <ul class="article-steps-list">
+          <li><strong>공연이 끝난 뒤나 친구와 음악을 들을 때:</strong> <em>“어땠어?”</em>만 묻지 말고 이렇게 물어보세요. <em>“어느 순간이 기억에 남아?”</em>, <em>“하루 중 언제, 아니면 어떤 영화 장면이 어울려?”</em>, <em>“어디서 지루해졌고, 어디서 확 빠져들었어?”</em></li>
+          <li><strong>합창, 밴드, 수업에서:</strong> 의견을 줄 때는 바라는 것을 말하기 전에 지금 들리는 느낌부터 비춰 주세요. <em>“벌스는 벌써 참 여리고 차분하게 들려요. 마지막 부분은 조금 더 환하고 과감하면 좋겠어요.”</em> 배우거나 노래하는 쪽이라면 <em>“거기가 저한테는 답답해요 / 무거워요 / 쫓겨요”</em> 하고 편하게 말해 보세요. 선생님은 바로 그런 솔직한 느낌에서 다음을 이어 갈 수 있어요!</li>
+          <li><strong>두 사람이 전혀 다르게 들을 때:</strong> 나에게는 <em>위로가 되는</em> 소리가 다른 사람에게는 <em>쓸쓸하거나</em> <em>차갑게</em> 들릴 수 있어요. 음악의 느낌에는 정답도 오답도 없어요. 저마다의 기억, 문화, 그날의 기분이 늘 함께 듣고 있어요. 바로 그 차이가 대화를 재미있게 해요.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>다음 음악 이야기를 위한 쪽지 (쉬운 질문 4가지)</h4>
+          <p>말이 떠오르지 않을 때는 이 네 가지 가운데 <strong>하나</strong>만 골라 보세요:</p>
+          <ul class="article-steps-list">
+            <li><strong>색과 느낌:</strong> 따뜻하고 부드럽고 어두운가요? 아니면 밝고 차갑고 뾰족한가요?</li>
+            <li><strong>공간:</strong> 좁고 가까운가요? 아니면 넓고 열려 있고 시원한가요?</li>
+            <li><strong>움직임:</strong> 앞으로 밀고 가나요, 흔들흔들하나요, 덜컥거리나요? 아니면 가만히 있나요?</li>
+            <li><strong>흐름:</strong> 어느 순간에 곡의 느낌이 갑자기 달라지나요?</li>
           </ul>
         </div>
       </div>

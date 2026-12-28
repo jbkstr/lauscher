@@ -23,7 +23,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Ντο2",
       fi: "C2",
       pt: "C2",
-      ja: "C2"
+      ja: "C2",
+      ko: "C2"
     }),
     ratio: text({
       "de": "1x · Grundton",
@@ -44,7 +45,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "1× · Θεμέλιος",
       fi: "1× · Perusääni",
       pt: "1× · Fundam.",
-      ja: "1倍 · 基音"
+      ja: "1倍 · 基音",
+      ko: "1배 · 바탕음"
     }),
     freq: 65.41,
     special: false
@@ -70,7 +72,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Ντο3",
       fi: "C3",
       pt: "C3",
-      ja: "C3"
+      ja: "C3",
+      ko: "C3"
     }),
     ratio: text({
       "de": "2x · Oktave",
@@ -91,7 +94,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "2× · Οκτάβα",
       fi: "2× · Oktaavi",
       pt: "2× · Oitava",
-      ja: "2倍 · オクターブ"
+      ja: "2倍 · オクターブ",
+      ko: "2배 · 옥타브"
     }),
     freq: 130.82,
     special: false
@@ -117,7 +121,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Σολ3",
       fi: "G3",
       pt: "G3",
-      ja: "G3"
+      ja: "G3",
+      ko: "G3"
     }),
     ratio: text({
       "de": "3x · Quinte",
@@ -138,7 +143,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "3× · Πέμπτη",
       fi: "3× · Kvintti",
       pt: "3× · 5ª justa",
-      ja: "3倍 · 完全5度"
+      ja: "3倍 · 完全5度",
+      ko: "3배 · 완전5도"
     }),
     freq: 196.23,
     special: false
@@ -164,7 +170,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Ντο4",
       fi: "C4",
       pt: "C4",
-      ja: "C4"
+      ja: "C4",
+      ko: "C4"
     }),
     ratio: text({
       "de": "4x · 2. Okt.",
@@ -185,7 +192,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "4× · 2η οκτ.",
       fi: "4× · 2. okt.",
       pt: "4× · 2ª oitava",
-      ja: "4倍 · 2オクターブ"
+      ja: "4倍 · 2オクターブ",
+      ko: "4배 · 2옥타브"
     }),
     freq: 261.64,
     special: false
@@ -211,7 +219,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Μι4",
       fi: "E4",
       pt: "E4",
-      ja: "E4"
+      ja: "E4",
+      ko: "E4"
     }),
     ratio: text({
       "de": "5x · Gr. Terz",
@@ -232,7 +241,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "5× · Μεγ. τρίτη",
       fi: "5× · S. terssi",
       pt: "5× · 3ª maior",
-      ja: "5倍 · 長3度"
+      ja: "5倍 · 長3度",
+      ko: "5배 · 장3도"
     }),
     freq: 327.05,
     special: false
@@ -258,7 +268,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Σολ4",
       fi: "G4",
       pt: "G4",
-      ja: "G4"
+      ja: "G4",
+      ko: "G4"
     }),
     ratio: text({
       "de": "6x · Quinte",
@@ -279,7 +290,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "6× · Πέμπτη",
       fi: "6× · Kvintti",
       pt: "6× · 5ª justa",
-      ja: "6倍 · 完全5度"
+      ja: "6倍 · 完全5度",
+      ko: "6배 · 완전5도"
     }),
     freq: 392.46,
     special: false
@@ -305,7 +317,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "~Σι♭4*",
       fi: " B♭4*",
       pt: " B♭4*",
-      ja: "~Bb4*"
+      ja: "~Bb4*",
+      ko: "~B♭4*"
     }),
     ratio: text({
       "de": "7x · Natur-7",
@@ -326,7 +339,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "7× · Φυσ. 7η",
       fi: "7× · Luonnon-7",
       pt: "7× · 7ª natural",
-      ja: "7倍 · 自然7度"
+      ja: "7倍 · 自然7度",
+      ko: "7배 · 자연7도"
     }),
     freq: 457.87,
     special: true
@@ -352,7 +366,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Ντο5",
       fi: "C5",
       pt: "C5",
-      ja: "C5"
+      ja: "C5",
+      ko: "C5"
     }),
     ratio: text({
       "de": "8x · 3. Okt.",
@@ -373,7 +388,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "8× · 3η οκτ.",
       fi: "8× · 3. okt.",
       pt: "8× · 3ª oitava",
-      ja: "8倍 · 3オクターブ"
+      ja: "8倍 · 3オクターブ",
+      ko: "8배 · 3옥타브"
     }),
     freq: 523.28,
     special: false
@@ -399,7 +415,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Ρε5",
       fi: "D5",
       pt: "D5",
-      ja: "D5"
+      ja: "D5",
+      ko: "D5"
     }),
     ratio: text({
       "de": "9x · Sekunde",
@@ -420,7 +437,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "9× · Δευτέρα",
       fi: "9× · Sekunti",
       pt: "9× · 2ª maior",
-      ja: "9倍 · 長2度"
+      ja: "9倍 · 長2度",
+      ko: "9배 · 장2도"
     }),
     freq: 588.69,
     special: false
@@ -446,7 +464,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Μι5",
       fi: "E5",
       pt: "E5",
-      ja: "E5"
+      ja: "E5",
+      ko: "E5"
     }),
     ratio: text({
       "de": "10x · Gr. Terz",
@@ -467,7 +486,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "10× · Μεγ. τρίτη",
       fi: "10× · S. terssi",
       pt: "10× · 3ª maior",
-      ja: "10倍 · 長3度"
+      ja: "10倍 · 長3度",
+      ko: "10배 · 장3도"
     }),
     freq: 654.1,
     special: false
@@ -493,7 +513,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "~Φα5/Φα♯*",
       fi: " F5/Fis*",
       pt: " F5/F♯*",
-      ja: "~F5/F#*"
+      ja: "~F5/F#*",
+      ko: "~F5/F♯*"
     }),
     ratio: text({
       "de": "11x · Alphorn-Fa",
@@ -514,7 +535,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "11× · Alphorn-Fa",
       fi: "11× · Alppitorven fa",
       pt: "11× · Fá alpino",
-      ja: "11倍 · アルプホルンのファ"
+      ja: "11倍 · アルプホルンのファ",
+      ko: "11배 · 알프호른의 파"
     }),
     freq: 719.51,
     special: true
@@ -540,7 +562,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "Σολ5",
       fi: "G5",
       pt: "G5",
-      ja: "G5"
+      ja: "G5",
+      ko: "G5"
     }),
     ratio: text({
       "de": "12x · Quinte",
@@ -561,7 +584,8 @@ registerData("PHYSICS_OVERTONES", [
       el: "12× · Πέμπτη",
       fi: "12× · Kvintti",
       pt: "12× · 5ª justa",
-      ja: "12倍 · 完全5度"
+      ja: "12倍 · 完全5度",
+      ko: "12배 · 완전5도"
     }),
     freq: 784.92,
     special: false

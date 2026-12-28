@@ -8,7 +8,7 @@
 // Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
 "use strict";
 
-const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs"];
+const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
 const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
@@ -302,6 +302,44 @@ module.exports = (t) => {
     assert.equal(sb.formatIntervalUnitCount(3, "semitones"), "3 demi-tons");
   });
 
+  t.test("Koreanische Partikeln passen zum letzten gesprochenen Laut, auch hinter Tonnamen, Zahlen und Klammern", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    state.settings.language = "ko";
+    for (const [word, topic, direction] of [
+      ["근음", "은", "으로"], ["코드", "는", "로"], ["솔", "은", "로"], ["C", "는", "로"], ["F♯", "은", "으로"], ["B♭", "은", "으로"],
+      ["Am", "는", "로"], ["M", "은", "으로"], ["7", "은", "로"], ["3", "은", "으로"], ["G2", "는", "로"], ["−6 dB", "은", "로"],
+      ["440 Hz", "는", "로"], ["장3도 (M3)", "는", "로"], ["<strong>라</strong>", "는", "로"], ["‘솔♯’", "은", "으로"]
+    ]) {
+      // Hinter ) und ’ hält ein Wortverbinder die Partikel fest, sonst stünde sie allein in der nächsten Zeile.
+      const joiner = /[)’]$/.test(word) || word.endsWith(">") && /[)’]</.test(word) ? "\u2060" : "";
+      assert.equal(sb.resolveKoreanParticles(`${word}은(는)`), word + joiner + topic);
+      assert.equal(sb.resolveKoreanParticles(`${word}(으)로`), word + joiner + direction);
+    }
+    assert.equal(sb.resolveKoreanParticles("‘근음’\u2060(으)로"), "‘근음’\u2060으로");
+    assert.equal(sb.applyKoreanTypography("<b title=\"(a)는\">코드(화음)</b>라고, {x}(으)로"), "<b title=\"(a)는\">코드(화음)</b>\u2060라고, {x}(으)로");
+    assert.equal(sb.resolveKoreanParticles("도이에요(예요)"), "도예요");
+    assert.equal(sb.resolveKoreanParticles("Xyz은(는)"), "Xyz은(는)", "unklarer Endlaut: beide Formen behalten");
+    assert.equal(sb.tf("{note} fehlt", "", { note: "C♯" }).includes("("), false);
+    state.settings.language = "de";
+    assert.equal(sb.resolveKoreanParticles("C은(는)"), "C은(는)");
+  });
+
+  t.test("Tonsilben: Japanisch und Koreanisch singen in Moll mit La als Grundton", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    const row = tonality => ["Do", "Re", tonality === "minor" ? "Me" : "Mi", "Fa", "Sol", tonality === "minor" ? "Le" : "La", "Ti"]
+      .map(s => sb.getSolfegeSyllableName(s, tonality)).join(" ");
+    for (const [lang, major, minor, range] of [
+      ["ja", "ド レ ミ ファ ソ ラ シ", "ラ シ ド レ ミ ファ ソ♯", "ラ〜レ"],
+      ["ko", "도 레 미 파 솔 라 시", "라 시 도 레 미 파 솔♯", "라\u2060~\u2060레"],
+      ["de", "Do Re Mi Fa Sol La Ti", "Do Re Me Fa Sol Le Ti", "Do–Fa"]
+    ]) {
+      state.settings.language = lang;
+      assert.equal(row("major"), major);
+      assert.equal(row("minor"), minor);
+      assert.equal(sb.getSolfegeRangeName("do-fa", "minor"), range);
+    }
+  });
+
   t.test("Halbtöne, Bünde und Tasten haben auf Arabisch die richtige Zahlform", { tier: "fast" }, ctx => {
     ctx.resetAppState().settings.language = "ar";
     const words = {
@@ -458,23 +496,42 @@ module.exports = (t) => {
   });
 
   // Fehlt ein Zeichen in der Schrift, springt der Browser mitten im Wort auf eine Systemschrift.
-  t.test("Japanische Schrift deckt alle Zeichen der App-Texte ab", { tier: "fast", isolate: false }, () => {
-    const css = fs.readFileSync(path.join(ROOT, "css/tokens-themes.css"), "utf8");
-    const ranges = /LauscherSansJP-Medium\.woff2[^}]*?unicode-range:\s*([^;]+);/.exec(css)[1]
-      .split(",").map(r => r.trim().slice(2).split("-").map(hex => parseInt(hex, 16)));
-    const text = ["i18n/dist/lang-ja.js", "knowledge/dist/knowledge-ja.js"]
-      .map(rel => fs.readFileSync(path.join(ROOT, rel), "utf8")).join("");
-    const chars = [...new Set(text)];
-    const isCjk = cp => (cp >= 0x2E80 && cp <= 0x9FFF) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0xFF00 && cp <= 0xFFEF);
-    const japanese = chars.filter(char => isCjk(char.codePointAt(0)));
-    assert.ok(japanese.length > 1000, `zu wenige japanische Zeichen gefunden (${japanese.length})`);
-    const outside = japanese.filter(char => !ranges.some(([from, to]) => char.codePointAt(0) >= from && char.codePointAt(0) <= to));
-    assert.deepStrictEqual(outside, [], "Zeichen außerhalb von unicode-range in css/tokens-themes.css");
-    for (const style of ["Medium", "Bold"]) {
-      const covered = readWoff2Codepoints(fs.readFileSync(path.join(ROOT, `css/fonts/LauscherSansJP/LauscherSansJP-${style}.woff2`)));
-      const missing = japanese.filter(char => !covered.has(char.codePointAt(0)));
-      assert.deepStrictEqual(missing, [], `LauscherSansJP-${style}: Zeichen fehlen, scripts/build-japanese-font.py neu ausführen`);
+  const FONT_SCRIPTS = [
+    { name: "Japanische", lang: "ja", family: "LauscherSansJP", styles: ["Medium", "Bold"], minChars: 1000, script: "build-japanese-font.py",
+      inScript: cp => (cp >= 0x2E80 && cp <= 0x9FFF) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0xFF00 && cp <= 0xFFEF) },
+    { name: "Koreanische", lang: "ko", family: "LauscherSansKR", styles: ["Regular", "Bold"], minChars: 700, script: "build-korean-font.py",
+      inScript: cp => (cp >= 0x1100 && cp <= 0x11FF) || (cp >= 0x2E80 && cp <= 0x9FFF) || (cp >= 0xAC00 && cp <= 0xD7FF) || (cp >= 0xFF00 && cp <= 0xFFEF) }
+  ];
+  for (const { name, lang, family, styles, minChars, script, inScript } of FONT_SCRIPTS) {
+    t.test(`${name} Schrift deckt alle Zeichen der App-Texte ab`, { tier: "fast", isolate: false }, () => {
+      const css = fs.readFileSync(path.join(ROOT, "css/tokens-themes.css"), "utf8");
+      const ranges = new RegExp(`${family}-${styles[0]}\\.woff2[^}]*?unicode-range:\\s*([^;]+);`).exec(css)[1]
+        .split(",").map(r => r.trim().slice(2).split("-").map(hex => parseInt(hex, 16)));
+      const text = [`i18n/dist/lang-${lang}.js`, `knowledge/dist/knowledge-${lang}.js`]
+        .map(rel => fs.readFileSync(path.join(ROOT, rel), "utf8")).join("");
+      const chars = [...new Set(text)].filter(char => inScript(char.codePointAt(0)));
+      assert.ok(chars.length > minChars, `zu wenige Zeichen gefunden (${chars.length})`);
+      const outside = chars.filter(char => !ranges.some(([from, to]) => char.codePointAt(0) >= from && char.codePointAt(0) <= to));
+      assert.deepStrictEqual(outside, [], "Zeichen außerhalb von unicode-range in css/tokens-themes.css");
+      for (const style of styles) {
+        const covered = readWoff2Codepoints(fs.readFileSync(path.join(ROOT, `css/fonts/${family}/${family}-${style}.woff2`)));
+        const missing = chars.filter(char => !covered.has(char.codePointAt(0)));
+        assert.deepStrictEqual(missing, [], `${family}-${style}: Zeichen fehlen, scripts/${script} neu ausführen`);
+      }
+    });
+  }
+
+  // „{note}은(는)“ löst nur tf() auf. In tr()-Texten ohne Platzhalter stünden beide Formen auf dem Bildschirm.
+  t.test("Koreanisch: Doppelte Partikeln stehen nur hinter Platzhaltern", { tier: "fast", isolate: false }, () => {
+    const pair = /(.?)(?:은\(는\)|이\(가\)|을\(를\)|과\(와\)|\(으\)로|이에요\(예요\)|이었어요\(였어요\)|이어야\(여야\)|는\(은\)|가\(이\)|를\(을\)|와\(과\))/g;
+    const issues = [];
+    for (const rel of ["i18n/dist/lang-ko.js", "knowledge/dist/knowledge-ko.js"]) {
+      const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      for (const m of src.matchAll(pair)) {
+        if (!/[}>’”)♯♭]/.test(m[1])) issues.push(`${rel}: ${src.slice(Math.max(0, m.index - 25), m.index + 12)}`);
+      }
     }
+    assert.deepStrictEqual(issues, [], "Partikel fest wählen:\n  " + issues.join("\n  "));
   });
 };
 

@@ -24,7 +24,8 @@ registerArticle({
     el: "Τα καλύτερα τραγούδια για να αναγνωρίζεις διαστήματα",
     fi: "Parhaat laulut intervallien tunnistamiseen",
     pt: "As melhores músicas para reconhecer intervalos",
-    ja: "音程を覚える、おすすめの曲"
+    ja: "音程を覚える、おすすめの曲",
+    ko: "음정을 외우기 좋은 노래들"
   }),
   subtitle: text({
     "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
@@ -45,7 +46,8 @@ registerArticle({
     el: "Από το μοτίβο του «Jaws» ως το Star Wars και τους Simpsons",
     fi: "Tappajahain motiivista Tähtien sotaan ja Simpsoneihin",
     pt: "Do motivo de Tubarão a Star Wars e Os Simpsons",
-    ja: "「ジョーズ」から「スター・ウォーズ」「ザ・シンプソンズ」まで"
+    ja: "「ジョーズ」から「スター・ウォーズ」「ザ・シンプソンズ」まで",
+    ko: "뻐꾸기 소리부터 스타워즈, 심슨 가족까지"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -66,7 +68,8 @@ registerArticle({
     el: "Πρακτικός οδηγός",
     fi: "Käytännön opas",
     pt: "Guia prático",
-    ja: "練習のヒント"
+    ja: "練習のヒント",
+    ko: "실전 안내"
   }),
   render: variants({
     de: () => `
@@ -1481,6 +1484,81 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ 聴く</button>
+          </div>
+        </div>
+      </div>
+    `,
+    ko: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">연습에 도움이 되는 기억법</span>
+        <h2>노래의 첫머리로 음정 알아듣기</h2>
+        <p class="article-lead">
+          평소에 음정을 바로 알아듣는 가장 빠른 방법은, 바로 그 도약으로 시작하는 익숙한 노래를 머릿속에 두는 거예요. 위로 가는 중요한 음정을 한눈에 볼 수 있게 모았어요.
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>단2도 (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>죠스</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>장2도 (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>학교종(솔 → 라) / 생일 축하합니다</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>단3도 (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>장3도 (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>성자의 행진 / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>완전4도 (P4)</strong>
+              <span>애국가 / 바그너 결혼 행진곡</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>트라이톤 (TT)</strong>
+              <span>심슨 가족 / 마리아 (웨스트 사이드 스토리)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>완전5도 (P5)</strong>
+              <span>작은 별 / 스타워즈</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>장6도 (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ 듣기</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>완전8도 (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ 듣기</button>
           </div>
         </div>
       </div>

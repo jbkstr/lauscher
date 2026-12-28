@@ -1657,5 +1657,94 @@ registerRenderers("modes", {
       </ul>
     </article>
   `;
+},
+  ko: function renderModesReferenceHTML_KO(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_KO
+    : MODES_ENCYCLOPEDIA_KO.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">기본 원리</span>
+        <span class="k-ratio-chip">같은 음으로 / 같은 으뜸음으로</span>
+      </div>
+      <h4>선법(교회선법)이란 정확히 무엇일까요?</h4>
+      <p>
+        <strong>선법</strong>은 똑같은 음들을 쓰면서 다른 음을 편안한 <strong>으뜸음(중심음)</strong>으로 삼을 때 생겨요. 피아노의 흰건반(다장조의 음)에서도 어느 음에서 시작하느냐에 따라 온음과 반음의 순서가 완전히 달라져요. <code>D</code>에서 시작하면 <em>도리안</em>, <code>E</code>는 <em>프리지안</em>, <code>F</code>는 <em>리디안</em>, <code>G</code>는 <em>믹솔리디안</em>, <code>A</code>는 <em>에올리안</em>, <code>B</code>는 <em>로크리안</em>이에요.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. 같은 음으로 (같은 건반)</h5>
+          <p>이론과 운지에 좋아요: ‘D 도리안은 다장조와 똑같은 음을 써요.’ 하지만 귀에는 함정이에요. C가 아직 귀에 남아 있을 때가 많거든요.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. 같은 으뜸음으로!</h5>
+          <p><strong>귀를 위한 열쇠:</strong> 선법 7개를 모두 <code>C</code>에서 연주해 보세요! 그러면 특징음 하나가 분위기의 변화를 바로 보여 줘요(예: <code>C → F♯</code> = 리디안, <code>C → B♭</code> = 믹솔리디안).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">소리의 스펙트럼</span>
+        <span class="k-ratio-chip">밝음 → 어두움</span>
+      </div>
+      <h4>밝기 순서 (5도권을 따라)</h4>
+      <p>
+        교회선법 7개를 번호(1–7)가 아니라 <strong>밝기</strong> 순서로 늘어놓으면, 선법마다 꼭 <strong>한 음만 반음씩 내려가요</strong>. 바로 5도권을 따라가는 순서예요.
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. 리디안 (♯4)</span>
+        <span class="mode-spec-chip">2. 아이오니안</span>
+        <span class="mode-spec-chip">3. 믹솔리디안 (♭7)</span>
+        <span class="mode-spec-chip">4. 도리안 (♭3, ♭7)</span>
+        <span class="mode-spec-chip">5. 에올리안 (+♭6)</span>
+        <span class="mode-spec-chip">6. 프리지안 (+♭2)</span>
+        <span class="mode-spec-chip is-dark">7. 로크리안 (+♭5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filter modes">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">전체 (${MODES_ENCYCLOPEDIA_KO.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">장조 계열 (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">단조 계열 (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">단음계의 변형 (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (${m.rootLabel} 위의 예)</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>특징음:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>음의 간격:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ 음계 (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ 코드 루프: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">작곡에 쓰기</span>
+        <span class="k-ratio-chip">선법을 지키는 방법</span>
+      </div>
+      <h4>보통의 장조로 넘어가지 않고 선법으로 작곡하기</h4>
+      <ul class="k-physics-list">
+        <li><strong>트라이톤 함정 피하기:</strong> 보통의 다장조에서는 <code>F</code>와 <code>B</code>가 G7 코드의 트라이톤을 이루고 C로 세게 끌어요. D 도리안이나 G 믹솔리디안에서 본래 장조의 긴 V7→I 움직임을 피하세요. 그러지 않으면 선법이 자기 집을 잃어요.</li>
+        <li><strong>선법 코드 루프 쓰기:</strong> 선법 곡은 복잡한 네 화음의 기능 진행 대신, 으뜸화음과 <strong>특징음</strong>을 지닌 이웃 화음 사이를 오갈 때가 많아요(예: C 도리안의 <code>Cm – F</code>에는 밝은 <code>A</code>가 들어 있어요).</li>
+        <li><strong>오르간 포인트 (드론):</strong> 베이스에 길게 머무는 으뜸음 + 5도가 선법을 바로 단단히 잡아 줘요. 그러면 귀가 음계의 모든 음을 저절로 그 중심에 대한 긴장으로 들어요.</li>
+      </ul>
+    </article>
+  `;
 }
 });

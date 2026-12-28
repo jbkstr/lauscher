@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     el: "Οδηγός • Σημειογραφία και ανάγνωση",
     fi: "Näin se toimii: Nuotit ja nuotinluku",
     pt: "Como funciona • Notação e leitura",
-    ja: "仕組み • 楽譜と初見読譜"
+    ja: "仕組み • 楽譜と初見読譜",
+    ko: "안내 • 기보와 악보 읽기"
   }),
   title: text({
     "de": "So funktioniert das Notenlesen-Training",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     el: "Πώς λειτουργεί η εξάσκηση στην ανάγνωση",
     fi: "Näin nuotinlukuharjoitus toimii",
     pt: "Como funciona o treino de leitura",
-    ja: "初見読譜の練習の仕組み"
+    ja: "初見読譜の練習の仕組み",
+    ko: "악보 읽기 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Lies Noten, Intervalle und Akkorde in verschiedenen Schlüsseln, bilde sie selbst und schreibe nach Gehör auf, was du hörst.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     el: "Διάβασε νότες, διαστήματα και συγχορδίες σε διάφορα κλειδιά, γράψε τα κι εσύ και σημείωσε αυτό που ακούς.",
     fi: "Lue nuotteja, intervalleja ja sointuja eri avaimilla, kirjoita niitä itse ja nuotinna kuulemasi.",
     pt: "Leia notas, intervalos e acordes em várias claves, escreva-os você mesmo e anote o que ouve.",
-    ja: "いろいろな音部記号で音符、音程、コードを読み、自分でも書き、聴いた音楽を書き取ります。"
+    ja: "いろいろな音部記号で音符、音程、コードを読み、自分でも書き、聴いた音楽を書き取ります。",
+    ko: "여러 음자리표에서 음표, 음정, 화음을 읽고, 직접 만들고, 들은 것을 귀로 받아써요."
   }),
   sections: html({
     de: `
@@ -920,6 +923,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>音の操作、聴くだけ、テスト</h4>
         <p>答える部分の上にある<strong>音符の音：オン／オフ</strong>で、音をすべて消して、読むだけの静かな練習ができます。その下の<strong>▶ 音を聴く</strong>／<strong>▶ コードを聴く</strong>は、自由練習での音のヒントです。<strong>分野テスト</strong>では、答えがわからないように<strong>▶ 基準の音</strong>（<code>G4</code>／<code>F3</code>／<code>C4</code>）に変わります。右の<strong>聴くだけ</strong>では、選んだ<strong>テンポ</strong>（<em>とても遅い</em>〜<em>とても速い</em>）で、自動的に譜面が進みます。</p>
+      </div>
+    `,
+    ko: `
+      <h3>악보 읽기</h3>
+      <ul class="article-steps-list">
+        <li><strong>음표 하나씩:</strong> <strong>높은음자리표</strong>, <strong>낮은음자리표</strong>, <strong>알토표</strong>, <strong>테너표</strong>, <strong>모든 음자리표 섞기</strong>(음표 3개마다 짧은 신호와 함께 바뀌어요), 두 단짜리 <strong>큰보표</strong>(높은음자리표와 낮은음자리표 함께)에서 왼쪽의 지금 음표가 빛나요. 아래 건반에서 그 음을 누르세요. 맞히면 줄이 매끄럽게 넘어가요.</li>
+        <li><strong>코드 읽기:</strong> 쌓인 3화음과 7화음이 오선에 바로 나와요. 건반 대신 아래의 <strong>코드 기호 타일</strong>(예: <code>E, Em, E7, Esus4</code>)에서 골라요. 레벨 1은 높은음자리표, 레벨 2는 낮은음자리표, 레벨 3은 두 음자리표에서 자리바꿈까지, 레벨 4는 모든 종류와 7화음이에요.</li>
+        <li><strong>음정 읽기:</strong> 가락 음정은 음표가 나란히, 화성 음정은 위아래로 놓여요. 셀 때는 두 음표를 모두 넣어 세세요. 레벨 3부터는 음정의 성질도 맞혀야 해요. 무작위 모드에서는 음표 여덟 쌍마다 조가 바뀌어요.</li>
+        <li><strong>조표가 있는 악보 읽기:</strong> 줄 맨 앞에 조표가 있는 프레이즈 전체를 읽어요.</li>
+        <li><strong>시창:</strong> 첫 음을 듣고 음표를 자기 빠르기로 노래해요. 마이크가 음높이를 확인해요.</li>
+        <li><strong>틀렸을 때 &amp; 건너뛰기:</strong> 틀린 건반이나 타일은 표시되고 줄이 멈춰요. 자리, 음자리표, 자리바꿈을 차분히 확인할 수 있어요. <strong>건너뛰기</strong>를 누르면 정답을 보고 다음으로 넘어가요.</li>
+      </ul>
+
+      <h3>직접 만들기</h3>
+      <ul class="article-steps-list">
+        <li><strong>음정 만들기:</strong> 두 번째 음표를 오선에 놓고 임시표를 고른 다음 확인하세요.</li>
+        <li><strong>화음 만들기:</strong> 베이스 위에 빠진 음을 밀집배치로 놓으세요. 고치려면 아래에서 음을 고르세요.</li>
+      </ul>
+
+      <h3>받아쓰기</h3>
+      <ul class="article-steps-list">
+        <li><strong>멜로디 빈칸 채우기:</strong> 멜로디 전체를 듣고 빈칸을 골라 음높이를 오선에 놓으세요. 리듬은 주어져 있어요.</li>
+        <li><strong>리듬 적기:</strong> 리듬 보표에 마디마다 음길이, 쉼표, 점, 붙임줄, 셋잇단음표를 자유롭게 적으세요.</li>
+        <li><strong>멜로디 받아쓰기 (자유):</strong> 음길이를 고르고 음높이를 오선에 놓으세요. 여기서는 리듬도 음도 직접 적어요.</li>
+        <li><strong>2성부 받아쓰기:</strong> 두 성부가 함께 울려요. 처음에는 한 성부만, 나중에는 둘 다 적어요.</li>
+      </ul>
+
+      <h3>음악 이론과 타브 악보</h3>
+      <ul class="article-steps-list">
+        <li><strong>조 알아맞히기:</strong> 조표에서 조를 읽어요. 같은 조표가 장조일 수도 단조일 수도 있어요.</li>
+        <li><strong>음계 알아맞히기:</strong> 반음의 자리가 음계의 종류를 알려 줘요.</li>
+        <li><strong>박자표 읽기:</strong> 묶음 표시 하나가 한 박이에요. 그래서 2/2박자(알라 브레베)는 2분음표 두 박, 4/4박자는 4분음표 네 박인 것을 알 수 있어요.</li>
+        <li><strong>기호와 나타냄말:</strong> 셈여림, 빠르기, 아티큘레이션, 꾸밈음, 그리고 <strong>세뇨</strong>와 <strong>코다</strong> 같은 연주 순서 기호예요. 지식의 <strong>나타냄말과 기호</strong>에서 소리 예시와 함께 찾아볼 수 있어요.</li>
+        <li><strong>타브 악보:</strong> 기타와 베이스의 숫자와 코드를 읽고, 운지를 놓고, 귀로 프레이즈를 받아써요. 여기에는 따로 안내가 있어요.</li>
+      </ul>
+
+      <h3>난이도 레벨 &amp; 조표</h3>
+      <ul class="article-steps-list">
+        <li><strong>음표 하나씩:</strong> 레벨 1(다섯 줄 &amp; 네 칸), 레벨 2(<code>덧줄 ±2개</code>), 레벨 3(<code>덧줄 ±3개</code>), 레벨 4는 임시표(<code>♯</code>/<code>♭</code>, 조표가 있으면 제자리표 <code>♮</code>)까지 나와요. 음이름은 국제 표기(<code>B / B♭ / F♯</code>)나 독일식(<code>H / B / Fis</code>)으로 볼 수 있어요.</li>
+        <li><strong>조표 (♯/♭ 1–6개):</strong> 선택 화면 위쪽이나 문제 위의 <strong>조</strong> 버튼에서 조 하나나 번갈아 나오는 묶음(쉬움, 보통, 12개 전체)을 골라요. 조표는 진짜 악보처럼 줄 맨 앞에 있어요.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>소리 조절, 듣기만 &amp; 테스트</h4>
+        <p>입력 칸 위의 <strong>음표 소리: 켜짐/꺼짐</strong>으로 소리를 끄면 아주 조용히 악보를 읽을 수 있어요. 아래쪽의 <strong>▶ 음 듣기</strong>나 <strong>▶ 코드 듣기</strong>는 왼쪽의 문제를 도움 삼아 들려줘요. <strong>분야별 테스트</strong>에서는 정답이 드러나지 않도록 이 버튼이 <strong>▶ 기준음</strong>(<code>G4</code> / <code>F3</code> / <code>C4</code>)으로 바뀌어요. 오른쪽의 <strong>듣기만</strong>은 고른 <strong>빠르기</strong>(<em>아주 느리게</em>~<em>아주 빠르게</em>)로 자동으로 읽어 줘요.</p>
       </div>
     `
   })

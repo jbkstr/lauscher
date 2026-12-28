@@ -24,7 +24,8 @@ registerArticle({
     "el": "Γιατί ακούω πάντα μόνο τη μελωδία;",
     fi: "Miksi kuulen vain melodian?",
     pt: "Por que só ouço a melodia?",
-    ja: "なぜメロディしか聞こえない？"
+    ja: "なぜメロディしか聞こえない？",
+    ko: "왜 늘 멜로디만 들릴까요?"
   }),
   subtitle: text({
     "de": "Finde Bass, Schlagzeug und Klavier im Klang der ganzen Band wieder.",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Ξεχώρισε το μπάσο, τα ντραμς και το πιάνο όταν παίζει όλο το συγκρότημα.",
     fi: "Poimi basso, rummut ja piano, kun koko bändi soittaa.",
     pt: "Destaque baixo, bateria e piano quando a banda inteira toca.",
-    ja: "バンド全体の演奏から、ベース、ドラム、ピアノを聴き取る"
+    ja: "バンド全体の演奏から、ベース、ドラム、ピアノを聴き取る",
+    ko: "밴드 전체의 소리에서 베이스, 드럼, 피아노를 찾아보세요."
   }),
   tag: text({
     "de": "Gezielt hinhören",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Εστιασμένη ακρόαση",
     fi: "Kohdennettu kuuntelu",
     pt: "Escuta direcionada",
-    ja: "的をしぼって聴く"
+    ja: "的をしぼって聴く",
+    ko: "골라서 듣기"
   }),
   render: articleBody(html({
     de: `
@@ -790,6 +793,44 @@ registerArticle({
         <h3>好きな曲で試してみる</h3>
         <p>いっしょに歌えるサビを選びます。1回目は、ベースのリズムだけを叩きます。2回目は、いっしょに歌います。自分が長い音を伸ばしている間、ベースがおもしろい動きをするのはどこですか？</p>
         <p>方向も、楽器を聴き取る助けになります。<strong>ステレオ音場と定位</strong>の練習では、ヘッドホンで、楽器が左右のどこにあるかを聴き分けます。</p>
+      </div>`,
+    ko: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">듣기 실험</span>
+        <h2>무엇을 바로 따라 흥얼거리게 되나요?</h2>
+        <p class="article-lead">밴드를 한 번 들어 보세요. 조용해지면 귀에 가장 먼저 남은 것을 흥얼거리거나 두드려 보세요.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>밴드 전체</span><span class="demo-action">재생</span></button>
+        <p>조금씩 낮아지는 높은 음 네 개였나요? 그렇다면 현악기를 따라간 거예요. 빠른 피아노 음이나 큰 북의 쿵쿵거림에 끌렸을지도 몰라요.</p>
+
+        <h3>많은 소리 가운데 하나</h3>
+        <p>친구들과 북적이는 식탁에 앉아 있다고 떠올려 보세요. 모두가 한꺼번에 떠들어요. 그때 내 이름이 들리면, 갑자기 식탁 끝의 이야기를 따라갈 수 있어요.</p>
+        <p>음악을 들을 때도 주의를 옮길 수 있어요. 음색이 비슷하고 같은 높이에 머물거나 작은 걸음으로 움직이는 음은 하나로 이어진 선처럼 들리기 쉬워요. 마음속으로 벌써 따라 부르고 있다면 그 선에 계속 머물 때가 많아요.</p>
+        <p>그러면 베이스는 어떻게 찾을까요? 귀가 알아볼 만한 것을 주세요. 라쿤이 그동안 밴드를 잠깐 쉬게 해요.</p>
+
+        <div class="article-highlight-box">
+          <h3>먼저 따로, 그다음 함께</h3>
+          <p>악기 하나를 고르세요. 두 마디가 지나면 처음부터 다시 시작하고 다른 악기도 함께 연주해요. 고른 소리에 계속 머무르세요. 베이스는 휴대폰 스피커보다 헤드폰으로 더 잘 들릴 때가 많아요.</p>
+          <p><strong>베이스</strong> · 낮은 음 네 개를 함께 흥얼거리세요. 마지막 음은 어디로 뛰나요?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>베이스, 그다음 밴드</span><span class="demo-action">재생</span></button>
+          <p><strong>드럼</strong> · 낮게 쿵 할 때는 무릎을, 더 밝은 소리에는 손뼉을 치세요. 밴드와 함께여도 바꿔 칠 수 있나요?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>드럼, 그다음 밴드</span><span class="demo-action">재생</span></button>
+          <p><strong>피아노</strong> · 처음 네 음에 맞춰 손가락으로 책상 위를 걸어가 보세요. 다음 묶음이 다시 낮게 시작하는 것이 들리나요?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>피아노, 그다음 밴드</span><span class="demo-action">재생</span></button>
+        </div>
+
+        <h3>이제 미리 듣기 없이</h3>
+        <p>밴드가 처음과 똑같이 연주해요. 이번에는 끝까지 베이스를 따라가세요. 마지막 음에서 베이스와 현악기는 같은 쪽으로 가나요?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>밴드 한 번 더</span><span class="demo-action">재생</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>마지막 두 음 비교하기</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>베이스는 <strong>위로</strong> 뛰어요. 바로 이어서 현악기는 한 걸음 더 <strong>아래로</strong> 내려가요. 이 부분을 두 번 재생하고, 손으로 먼저 한 움직임을, 그다음 다른 움직임을 허공에 그려 보세요.</p>
+          </div>
+        </details>
+
+        <h3>좋아하는 노래에서는</h3>
+        <p>따라 부를 수 있는 후렴을 고르세요. 한 번 들으면서 베이스의 리듬만 두드리세요. 두 번째에는 다시 따라 부르세요. 긴 음을 부르는 동안 베이스가 재미있는 일을 하는 곳은 어디인가요?</p>
+        <p>방향도 악기를 다시 찾는 데 도움이 돼요. <strong>스테레오 이미지와 패닝</strong>에서는 헤드폰으로 악기가 왼쪽과 오른쪽 사이 어디에 있는지 들을 수 있어요.</p>
       </div>`
   }))
 });

@@ -22,7 +22,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     el: "Οδηγός • Πτώσεις",
     fi: "Näin se toimii: Kadenssit",
     pt: "Como funciona • Cadências",
-    ja: "仕組み • カデンツ"
+    ja: "仕組み • カデンツ",
+    ko: "안내 • 화음 진행"
   }),
   title: text({
     "de": "So funktioniert das Kadenz-Training",
@@ -43,7 +44,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     el: "Πώς λειτουργεί η εξάσκηση στις πτώσεις",
     fi: "Näin kadenssiharjoitus toimii",
     pt: "Como funciona o treino de cadências",
-    ja: "カデンツの練習の仕組み"
+    ja: "カデンツの練習の仕組み",
+    ko: "화음 진행 연습은 이렇게 해요"
   }),
   lead: text({
     "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
@@ -64,7 +66,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     el: "Αντί να μαντεύεις μεμονωμένες συγχορδίες, ακούς μια ολόκληρη διαδοχή τεσσάρων μέτρων, σε <strong>μείζονα</strong> και σε <strong>ελάσσονα</strong>, και βρίσκεις την αρμονική λειτουργία που λείπει στο ερωτηματικό. Εξασκείς επίσης είδη πτώσεων, μετατροπίες, διαδοχές της τζαζ και υπαγορεύσεις.",
     fi: "Et arvaile irrallisia sointuja, vaan kuulet kokonaisen neljän tahdin sointukulun yhteydessään – sekä <strong>duurissa</strong> että <strong>mollissa</strong> – ja tunnistat kysymysmerkin kohdalta puuttuvan harmonisen tehon. Lisäksi harjoittelet lopukkeita, modulaatioita, jazzin sointukulkuja ja diktaatteja.",
     pt: "Em vez de adivinhar acordes isolados, você ouve uma progressão completa de quatro compassos no contexto, em <strong>maior</strong> e <strong>menor</strong>, e identifica a função harmônica que falta no ponto de interrogação. Também pratica finais de cadência, modulações, progressões de jazz e ditados.",
-    ja: "コードを1つだけ当てるのではなく、流れの中で4小節の進行を聴き、<strong>長調</strong>と<strong>短調</strong>の両方で、「？」に入る和音の働きを聴き取ります。終止形、転調、ジャズの進行、聴音も練習できます。"
+    ja: "コードを1つだけ当てるのではなく、流れの中で4小節の進行を聴き、<strong>長調</strong>と<strong>短調</strong>の両方で、「？」に入る和音の働きを聴き取ります。終止形、転調、ジャズの進行、聴音も練習できます。",
+    ko: "화음을 하나씩 떼어 짐작하지 않고, <strong>장조</strong>와 <strong>단조</strong>의 네 마디 화음 진행 전체를 흐름 속에서 듣고 물음표 자리의 화음을 알아맞혀요. 종지의 종류, 조바꿈, 재즈 진행, 받아쓰기도 있어요."
   }),
   sections: html({
     de: `
@@ -1034,6 +1037,57 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="article-highlight-box">
         <h4>操作、聴くだけ、テスト</h4>
         <p>ステージの上で、<strong>調</strong>と<strong>テンポ（BPM）</strong>をいつでも変えられます。その下の<strong>主和音（I）</strong>／<strong>主和音（i）</strong>と<strong>コードをもう一度</strong>が、耳のよりどころになります。いちばん下では、<strong>ループ</strong>で繰り返し再生し、<strong>聴くだけ</strong>で自動的に再生して答えを表示します。間違えたときは、<strong>自分の答え</strong>と<strong>正解</strong>で2つのコードを聴き比べられ、<strong>バス音を聴く</strong>でバスだけを聴けます。<strong>分野テスト</strong>では、1問につき答えるのは1回だけです。</p>
+      </div>
+    `,
+    ko: `
+      <h3>빠진 화음 찾기 (장조 &amp; 단조)</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>장조 • 마지막 화음 맞히기</h5>
+          <p>1–3마디는 보이고 장조의 조성을 다져 줘요. 네 마디를 모두 듣고 <strong>4마디</strong>에 빠진 화음을 알아맞혀요.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>장조 • 무작위 마디 (1–4)</h5>
+          <p>물음표가 1, 2, 3, 4마디 가운데 아무 데나 나와요. 1마디가 문제일 때도 눈에 보이는 으뜸화음(<strong>I</strong>)이 언제나 하나는 남아 있어요.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>단조 • 마지막 화음 맞히기</h5>
+          <p>같은 듣기 문제를 진짜 단조로 풀어요(예: <code>i–iv–V</code>). 세 마디의 흐름을 듣고 <strong>4마디</strong>에 빠진 단조의 화음을 고르세요.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>단조 • 무작위 마디 (1–4)</h5>
+          <p>물음표가 1–4마디 어딘가에 있어요. 기준을 잃지 않도록 눈에 보이는 단조 으뜸화음(<strong>i</strong>)이 언제나 적어도 하나 남아 있어요.</p>
+        </div>
+      </div>
+
+      <h3>난이도 레벨 (장조 &amp; 단조)</h3>
+      <ul class="article-steps-list">
+        <li><strong>레벨 1 – 기초 (I–V / i–V):</strong> 네 개의 기둥이에요. 장조는 <code>I, IV, V, vi</code>, 단조는 <code>i, iv, V, VI</code>.</li>
+        <li><strong>레벨 2 – 온음계 (ii–vi / ii°–VII):</strong> 조 안의 주요 화음 모두예요(장조는 <code>ii</code>와 <code>iii</code> 포함, 단조는 <code>ii°, III, v, V, VII</code> 포함).</li>
+        <li><strong>레벨 3 – 확장 (V/V / N6):</strong> <code>V7</code>과 부속딸림화음 <code>V/V</code>, 단조에서는 나폴리 화음 <code>N6</code>도 나와요.</li>
+        <li><strong>레벨 4 – 재즈 &amp; 트라이톤 (♭II7 / iiø7):</strong> 트라이톤 대리 <code>♭II7</code>과 단조의 <code>ii–V</code>(<code>iiø7</code>)까지 모두 나와요.</li>
+        <li><strong>레벨 5 – 자리바꿈 (I⁶, I⁶₄–V, V⁶₅ …):</strong> 화음<em>과</em> 자리바꿈을 함께 알아맞혀요. 6화음(<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), 6/5화음(<code>ii⁶₅</code>, <code>V⁶₅</code>), 딸림화음 앞의 종지 6/4화음 <code>I⁶₄</code>가 베이스 성부가 움직이는 4성부로 나와요(단조: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
+      </ul>
+
+      <h3>종지 알아맞히기</h3>
+      <p>여기서는 3마디와 4마디가 가려져 있어요. <strong>프레이즈가 어떻게 끝나는지</strong> 알아맞혀요. <strong>정격종지</strong>(<code>V → I</code>, 도착했어요), <strong>반종지</strong>(<code>… → V</code>, 열려 있어요), <strong>거짓종지</strong>(<code>V → vi</code>, 단조는 <code>V → VI</code>, 뜻밖이에요), <strong>변격종지</strong>(<code>IV → I</code>, 단조는 <code>iv → i</code>, ‘아멘’ 같아요)가 있어요. 레벨 1은 정격종지와 반종지로 시작하고, 레벨 4는 네 가지를 자리바꿈과 종지 6/4화음까지 섞어요. 단조에서는 언제나 이끎음이 있는 장화음 딸림화음이 울려요.</p>
+
+      <h3>조바꿈 알아맞히기</h3>
+      <p>네 화음이 처음 조를 다지고, 이어지는 네 화음이 새 조로 이끌어요. 다장조에서는 딸림음조인 사장조, 버금딸림음조인 바장조, 나란한조인 가단조로 가요. 가단조에서는 마단조, 라단조, 다장조로 가요. 마지막 두 화음이 새 으뜸화음을 확인해 줘요.</p>
+
+      <h3>다른 연습</h3>
+      <ul class="article-steps-list">
+        <li><strong>종지와 화음:</strong> 으뜸화음 다음에 끝맺음이 들려요. 먼저 종지의 종류를, 그다음 화음을 알아맞혀요.</li>
+        <li><strong>재즈 진행:</strong> 으뜸화음을 듣고 그다음 진행을 들으세요. <code>ii–V–I</code>부터 트라이톤 대리까지 빠진 코드를 채워요.</li>
+        <li><strong>화음 진행 받아쓰기:</strong> 4성부 화음 진행을 적어요. 처음에는 기호만으로 충분하고, 나중에는 자리바꿈, 베이스, 맨 위 성부가 더해져요.</li>
+      </ul>
+
+      <h3>로마 숫자로 할까요, 기능으로 할까요?</h3>
+      <p>화음 선택 칸 위에서(또는 설정의 ‘화음 표기’에서) 로마 숫자(<code>I – IV – V</code>)와 기능 기호(<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, 단조는 <code>t – s – D</code>)를 바꿀 수 있어요. 아래에 작게 쓴 숫자는 베이스음을 나타내요(<code>T₃</code> = 3음이 베이스). 한국에서는 로마 숫자가 익숙해요. 바꿔도 연습 진도는 그대로예요.</p>
+
+      <div class="article-highlight-box">
+        <h4>조절, 듣기만 &amp; 테스트</h4>
+        <p>문제 화면 위쪽에서 <strong>조</strong>와 <strong>템포(BPM)</strong>를 골라요. 아래쪽의 <strong>으뜸화음 (I)</strong> / <strong>으뜸화음 (i)</strong>과 <strong>코드 다시 듣기</strong>가 바로 기준을 잡아 줘요. 왼쪽 <strong>반복 재생 버튼</strong>은 끝없이 되풀이하고, 오른쪽 <strong>듣기만</strong>은 자동으로 넘어가요. 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>로 두 화음을 견주어 들을 수 있고, <strong>베이스음 듣기</strong>는 베이스만 들려줘요. <strong>분야별 테스트</strong>에서는 문제마다 기회가 한 번이에요.</p>
       </div>
     `
   })

@@ -2892,5 +2892,155 @@ registerRenderers("keys", {
       <p class="k-tip"><strong>調の「性格」：</strong>平均律が広まる前は、音程の広さがそろっていなかったので、調ごとに独特の味わいがありました（温かい<em>変ニ長調</em>、輝かしい<em>ニ長調</em>）。今の12の調は、計算の上では同じです。それでも本物の楽器では、開放弦、管の響き、歌いやすい音域によって、調ごとに色が違います。</p>
     </article>
   `;
+},
+  ko: function renderKeysReferenceHTML_KO(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_KO
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_KO.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_KO.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 기본 생각</span>
+        <span class="k-ratio-chip">조성과 조표</span>
+      </div>
+      <h4>음계와 조: 조란 정확히 무엇일까요?</h4>
+      <p>
+        <strong>음계</strong>는 음을 높이 순서로 늘어놓은 것이에요(예: C–D–E–F–G–A–B–C). <strong>조</strong>는 중심음 둘레에 생기는 <em>끌어당김의 짜임새</em> 전체를 말해요. 돌아가 쉬는 자리(<strong>으뜸음</strong>), 종류(밝은 <strong>장조</strong>인지 깊이 있는 <strong>단조</strong>인지), 그리고 <strong>조표</strong>로 어느 음에 ♯이나 ♭이 붙는지를 정해요.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>조표는 왜 있을까요?</strong> 장음계는 언제나 똑같은 순서예요: <code>온 – 온 – 반 – 온 – 온 – 온 – 반</code>(3과 4 사이, 7과 8 사이가 반음). C에서 <code>G</code>로 옮기면 제7음(<code>F</code>)이 너무 낮아요. <code>F♯</code>으로 올려야 다시 진짜 이끎음이 돼요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>조표와 임시표</strong>
+          <strong>조표</strong>는 음자리표 바로 오른쪽에 있고 곡 전체에 적용돼요. 마디 안의 <strong>임시표</strong>는 다음 마디줄까지만 적용되고 잠깐 색을 바꿔 줘요.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>보고 들으며 확인하기:</strong> 코드와 조바꿈을 바로 들을 수 있는 움직이는 5도권을 열어 보세요.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">5도권 열기 →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 5도권의 원리</span>
+        <span class="k-ratio-chip">3:2 → 12개의 조</span>
+      </div>
+      <h4>12개의 조가 시계처럼 가지런히 놓이는 까닭</h4>
+      <p>
+        옥타브(2:1) 다음으로 음을 가장 세게 묶어 주는 것이 <strong>완전5도 (3:2)</strong>예요. 시계 방향으로 5도씩 가면(<code>C → G → D → A → E → B → F♯</code>) 조마다 새 <strong>♯</strong>이 하나씩 붙어요. 시계 반대 방향으로 4도씩 가면(<code>C → F → B♭ → E♭ → A♭ → D♭ → G♭</code>) 한 걸음마다 새 <strong>♭</strong>이 하나씩 붙어요.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>시계 방향: ♯이 있는 조</h5>
+          <p><strong>♯이 있는 조의 순서:</strong> <em>G, D, A, E, B, F♯</em>.<br><strong>♯이 붙는 순서:</strong> <code>F♯ – C♯ – G♯ – D♯ – A♯ – E♯</code> (‘<em>파·도·솔·레·라·미·시</em>’로 외워요. 가장 새로 붙은 ♯은 언제나 제7음, 곧 이끎음이에요!)</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>시계 반대 방향: ♭이 있는 조</h5>
+          <p><strong>♭이 있는 조의 순서:</strong> <em>F, B♭, E♭, A♭, D♭, G♭</em>.<br><strong>♭이 붙는 순서:</strong> <code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code> (‘<em>시·미·라·레·솔·도·파</em>’로 외워요). 요령: <strong>끝에서 두 번째 ♭</strong>이 장조의 으뜸음이에요!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>피타고라스 콤마와 딴이름한소리:</strong> 순정한 3:2 5도를 열두 번 쌓으면 일곱 옥타브를 약 23.5센트 넘어요(<em>피타고라스 콤마</em>). 오늘날의 <strong>12평균율</strong>은 이 작은 차이를 열두 걸음에 똑같이 나눠요. 그래서 <code>올림바장조</code>(♯ 6개)와 <code>내림사장조</code>(♭ 6개)가 똑같은 건반에서 꼭 겹쳐요.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. 12개 조의 도감</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filter keys by signature">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" aria-pressed="${circleFilter === "all"}" data-kfilter="all">12개 조 모두</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" aria-pressed="${circleFilter === "neutral"}" data-kfilter="neutral">C / Am (조표 없음)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" aria-pressed="${circleFilter === "sharp"}" data-kfilter="sharp">♯이 있는 조</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" aria-pressed="${circleFilter === "flat"}" data-kfilter="flat">♭이 있는 조</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName}와 나란한단조 ${k.minorName}</h4>
+          <p><strong>조표:</strong> ${k.accidentalList}</p>
+          <p><strong>음계 위의 3화음:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} 화음 진행</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 단음계의 세 가지 종류</span>
+        <span class="k-ratio-chip">단음계가 셋인 까닭</span>
+      </div>
+      <h4>자연·화성·가락단음계 (가단조의 예)</h4>
+      <p>
+        장음계의 모양은 하나지만, 단조의 음악은 서로를 채워 주는 세 가지 모양을 써요. 자연단음계에는 으뜸음으로 반음 올라가는 이끎음이 없기 때문이에요(<code>G → A</code>는 온음이라서 <code>G♯ → A</code>보다 약하게 끌려요).
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>자연단음계 (에올리안):</strong> 나란한장조와 똑같은 조표를 써요(<code>A–B–C–D–E–F–G–A</code>). 소박하고 자연스럽고 차분하게 들려요.</li>
+        <li><strong>화성단음계:</strong> 제7음을 올려요(<code>G → G♯</code>). 그러면 V가 나아가는 힘이 있는 <strong>장화음 딸림화음 (E7)</strong>이 돼요. <code>F</code>와 <code>G♯</code> 사이에는 이국적인 반음 3개짜리 도약(증2도)이 남아요.</li>
+        <li><strong>가락단음계:</strong> 노래나 베이스가 매끄럽게 움직이도록 올라갈 때 제6음도 올려서 그 도약을 없애요(<code>F → F♯, G → G♯</code>). 클래식에서는 내려올 때 자연단음계로 돌아올 때가 많고, 재즈에서는 위아래 모두 올린 모양을 써요.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ 가단조의 자연단음계</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ 가단조의 화성단음계</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ 가단조의 가락단음계</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. 조끼리의 관계와 조바꿈</span>
+        <span class="k-ratio-chip">조 옮겨 가기</span>
+      </div>
+      <h4>조는 어떻게 관계를 맺고, 어떻게 매끄럽게 이어질까요?</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>나란한조 (반음 3개 차이)</strong> 똑같은 음과 조표를 써요: <code>다장조 ↔ 가단조</code>, <code>사장조 ↔ 마단조</code>. 중심만 옮겨 가서 아주 자연스러워요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>같은으뜸음조 (으뜸음이 같음)</strong> 으뜸음은 그대로이고 장조와 단조의 색만 바뀌어요: <code>다장조 ↔ 다단조</code>(♭ 3개 차이!). 밝은 ‘피카르디 3도’처럼 분위기를 극적으로 바꿔요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>가까운조 (5도권의 옆)</strong> 시계 방향이나 반대 방향으로 한 칸 옆의 조(<code>다장조 ↔ 사장조</code>나 <code>바장조</code>)는 음이 하나만 달라요. 두 조에 모두 있는 화음(예: <code>Am</code>)이 눈치채지 못하게 다리를 놓아 줘요.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3도 관계 조바꿈과 끝부분의 반음 올리기</strong> 3도 떨어진 조로 옮기면(<code>C → A♭</code>이나 <code>E</code>) 조표가 한꺼번에 많이 바뀌어 영화 같은 마법이 생겨요. 한국 발라드와 K-pop에서도 익숙한, 마지막 후렴을 반음이나 온음 올리는 조바꿈은 단번에 힘을 더해요.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ 같은으뜸음조 C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ 3도 관계 C → A♭ → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. 이조악기와 조의 색깔</span>
+        <span class="k-ratio-chip">합주에서는</span>
+      </div>
+      <h4>관악기의 조표가 피아노와 다른 까닭</h4>
+      <p>
+        피아노, 현악기, 플루트의 악보는 <strong>실음 (C)</strong>으로 적어요. 하지만 많은 관악기는 조를 옮겨 적어요. 크기가 다른 악기도 똑같은 운지로 불 수 있게 하려는 거예요.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>B♭조 악기 (트럼펫, 클라리넷, 테너 색소폰):</strong> 악보의 <code>C</code>가 실음 <code>B♭</code>으로 울려요(트럼펫과 클라리넷은 장2도 아래, 테너 색소폰은 한 옥타브 더 낮은 장9도 아래). 합주가 <code>내림나장조 (♭ 2개)</code>일 때 트럼펫의 악보는 깔끔한 <code>다장조 (조표 없음)</code>예요!</li>
+        <li><strong>E♭조 악기 (알토 색소폰, 바리톤 색소폰):</strong> 악보의 <code>C</code>가 실음 <code>E♭</code>으로 울려요(알토 색소폰은 장6도 아래, 바리톤 색소폰은 한 옥타브 더 아래). 합주가 <code>내림마장조 (♭ 3개)</code>일 때 알토 색소폰은 편하게 <code>다장조</code>로 불어요.</li>
+        <li><strong>F조 악기 (호른, 잉글리시 호른):</strong> 악보의 <code>C</code>가 완전5도 아래의 실음 <code>F</code>로 울려요.</li>
+      </ul>
+      <p class="k-tip"><strong>조의 ‘성격’:</strong> 평균율이 널리 쓰이기 전에는 음정의 크기가 고르지 않아서 조마다 독특한 맛이 있었어요(따뜻한 <em>내림라장조</em>, 눈부신 <em>라장조</em>). 오늘날 12개의 조는 계산으로는 똑같아요. 그래도 진짜 악기에서는 개방현, 관의 울림, 노래하기 편한 음역 때문에 조마다 색이 달라요.</p>
+    </article>
+  `;
 }
 });

@@ -24,7 +24,8 @@ registerArticle({
     "el": "Η κλίμακα που δεν τελειώνει ποτέ",
     fi: "Asteikko, joka ei lopu koskaan",
     pt: "A escala que nunca termina",
-    ja: "終わらない音階"
+    ja: "終わらない音階",
+    ko: "끝없이 올라가는 음계"
   }),
   subtitle: text({
     "de": "Hör die Shepard-Tonleiter und entdecke, wie drei Stimmen eine endlose Treppe bilden.",
@@ -45,7 +46,8 @@ registerArticle({
     "el": "Άκου την κλίμακα του Σέπαρντ και ανακάλυψε πώς τρεις φωνές φτιάχνουν ατελείωτα σκαλοπάτια.",
     fi: "Kuuntele Shepardin asteikko ja selvitä, miten kolme ääntä rakentaa loputtomat portaat.",
     pt: "Ouça a escala de Shepard e descubra como três vozes constroem uma escada sem fim.",
-    ja: "シェパード・トーンを聴いて、3つの声が終わりのない階段を作る仕組みを見つける"
+    ja: "シェパード・トーンを聴いて、3つの声が終わりのない階段を作る仕組みを見つける",
+    ko: "셰퍼드 음계를 듣고, 세 성부가 어떻게 끝없는 계단을 만드는지 알아보세요."
   }),
   tag: text({
     "de": "Hörillusion",
@@ -66,7 +68,8 @@ registerArticle({
     "el": "Ακουστική πλάνη",
     fi: "Kuuloharha",
     pt: "Ilusão auditiva",
-    ja: "音の錯覚"
+    ja: "音の錯覚",
+    ko: "청각 착각"
   }),
   render: articleBody(html({
     de: `
@@ -942,6 +945,52 @@ registerArticle({
         <h3>次に音楽を聴くときに</h3>
         <p>サビへ向かって長く上がっていくところで、ベースに耳をすませましょう。メロディといっしょに上がりますか？ 同じ音にとどまりますか？ それとも、途中でまた低いところから始まりますか？ その場面を2回鳴らして、毎回違う声を追いましょう。</p>
         <p>周波数の練習では、1つずつのサイン波で、低音、中音、高音の聴き分けを練習できます。</p>
+      </div>`,
+    ko: `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">듣기 실험</span>
+        <h2>이 음계는 얼마나 높이 올라갈까요?</h2>
+        <p class="article-lead">라쿤이 음으로 계단을 만들었어요. 눈을 감고 한 걸음마다 손도 조금씩 따라 올려 보세요. 마지막 음이 사라질 때 손은 어디에 있나요?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>소리 계단</span><span class="demo-action">재생</span></button>
+        <p>마지막 음은 첫 음보다 얼마나 더 높게 들리나요? 간격을 짐작해 보세요. 작은 한 걸음, 한 옥타브, 아니면 여러 옥타브일까요?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>처음과 끝만</span><span class="demo-action">재생</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>얼마나 멀리 왔을까요?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>다시 출발한 자리예요. 반음을 열두 번 올라가면 처음과 똑같은 소리가 다시 들려요. 이 예에서는 세 바퀴를 돌았어요. 지금 손이 아주 높이 있다면 착각이 성공한 거예요.</p>
+          </div>
+        </details>
+
+        <h3>다음 계단은 누가 이어받을까요?</h3>
+        <p>세 사람이 같은 멜로디를 부른다고 떠올려 보세요. 한 목소리는 낮게, 두 번째는 한 옥타브 위에서, 세 번째는 또 한 옥타브 위에서 불러요. 모두 함께 반음씩 올라가요.</p>
+        <p>이제 가장 높은 목소리가 점점 여려져요. 동시에 아래에서 작은 목소리가 점점 또렷해져요. 그래서 소리 전체는 같은 높이에 머무는데도 올라가는 것처럼 따라갈 수 있어요. 이 착각을 <strong>셰퍼드 음계</strong>라고 해요.</p>
+
+        <div class="article-highlight-box">
+          <h3>세 층을 하나씩 들어 보세요</h3>
+          <p>라쿤은 여기에 순수한 사인파를 써요. 막대 하나가 한 바퀴 안의 소리 하나예요. 막대의 높이는 그 층을 얼마나 크게 섞는지 보여 줘요. 먼저 위쪽을 들어 보세요.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>위</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">재생</span></button>
+          <p>음이 올라가면서 거의 눈치채지 못하게 사라져요. 언제부터 들리지 않나요?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>아래</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">재생</span></button>
+          <p>여기는 고요에서 시작해요. 낮은 음이 앞으로 나오는 것이 들리나요?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>가운데</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">재생</span></button>
+          <p>이 목소리는 중간쯤에서 가장 커요. 나머지 둘을 이어 줘요.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>한 바퀴 함께</span><span class="demo-action">재생</span></button>
+          <p>끝에서 아래 목소리는 처음의 가운데 목소리와 똑같은 높이, 똑같은 크기로 들려요. 가운데 목소리는 위 목소리의 자리를 이어받았어요. 그래서 다음 바퀴가 시작될 수 있어요.</p>
+        </div>
+
+        <h3>내려갈 수도 있을까요?</h3>
+        <p>계단을 뒤집어 보세요. 끝없이 내려가려면 이번에는 어느 쪽 끝의 목소리가 여려져야 할까요?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>내려가는 계단</span><span class="demo-action">재생</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>방향 확인하기</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>이번에는 가장 낮은 목소리가 사라져요. 위에서는 새 목소리가 들어와요. 바뀌는 것이 들린다면 다음에는 이어지는 두 소리 사이의 간격만 따라가 보세요.</p>
+          </div>
+        </details>
+
+        <h3>다음에 음악을 들을 때</h3>
+        <p>후렴 앞에서 길게 올라가는 부분이 나오면 베이스에 귀 기울여 보세요. 멜로디와 함께 올라가나요, 가만히 있나요, 아니면 중간에 더 낮은 곳에서 다시 시작하나요? 그 부분을 두 번 듣고 매번 다른 성부를 따라가 보세요.</p>
+        <p>주파수 연습에서는 사인파 하나하나로 낮은 음역, 가운데 음역, 높은 음역을 구별하는 연습을 할 수 있어요.</p>
       </div>`
   }))
 });
