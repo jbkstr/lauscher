@@ -2361,7 +2361,8 @@ function sanitizeDroneMix(raw) {
 // 24 = Gitarre oder Bass in Tab-Übungen (tabInstrument), 25 = eigene Stufe für „Griffe setzen“,
 // 26 = eigene Stufe für „Tab-Diktat“, 27 = eigene Stufen für Studio-Übungen auf Band-Loops,
 // 28 = bestandene Kurztests aus den Lernpfaden (pathChecks).
-const PROFILE_SCHEMA_VERSION = 28;
+// 29 = gemerkte Klangwahl (instrumentMix, js/instrument-mix.js).
+const PROFILE_SCHEMA_VERSION = 29;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2582,6 +2583,10 @@ function migrateUserProfileSchema(raw, options = {}) {
     if (!out.pathChecks) out.pathChecks = {};
     version = 28;
   }
+  if (version < 29) {
+    if (!out.instrumentMix) out.instrumentMix = { preset: "piano" };
+    version = 29;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -2630,6 +2635,7 @@ function createDefaultProfile() {
     metronomeProfiles: createDefaultMetronomeProfiles(),
     metronomeMix: sanitizeMetronomeMix(DEFAULT_METRONOME_MIX),
     metronomeSound: DEFAULT_METRONOME_SOUND,
+    instrumentMix: sanitizeInstrumentMix(null),
     pianoSound: sanitizePianoSound(DEFAULT_PIANO_SOUND),
     pianoSoundDefaultV2: true,
     droneMix: sanitizeDroneMix(DEFAULT_DRONE_MIX),
@@ -3285,6 +3291,7 @@ function sanitizeUserProfile(raw) {
     metronomeProfiles: metronomeProfiles,
     metronomeMix: sanitizeMetronomeMix(raw.metronomeMix),
     metronomeSound: normalizeMetronomeSoundProfile(raw.metronomeSound),
+    instrumentMix: sanitizeInstrumentMix(raw.instrumentMix),
     pianoSound: sanitizePianoSound(migratePianoSoundDefaults(raw)),
     pianoSoundDefaultV2: true,
     droneMix: sanitizeDroneMix(migrateDroneMixDefault(raw)),

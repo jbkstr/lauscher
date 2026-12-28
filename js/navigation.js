@@ -2421,6 +2421,8 @@ function switchView(targetView, options = {}) {
     cancelNotationTileAdvance(state.currentExercise);
   }
   state.currentView = targetView;
+  // Ein wechselndes Instrument gilt nur in der Übung (js/instrument-mix.js)
+  if (prevView === "exercise" && targetView !== "exercise" && state.activePreset === "rotate") applyPlaybackMixer();
   if (prevView !== targetView && typeof notePracticeTimeActivity === "function") {
     notePracticeTimeActivity();
   }

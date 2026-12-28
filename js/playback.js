@@ -1340,24 +1340,24 @@ function prepareAudioNonBlocking() {
     audioEngine?.setPianoSoundProfile?.(pianoPrefs.character, pianoPrefs.instruments, pianoPrefs.tone);
     audioEngine?.setDroneIntervalMix?.(droneMix.pad, droneMix.tone);
     if (!audioEngine.graphBuilt && typeof audioEngine.buildAudioGraphSync === "function") {
-      audioEngine.buildAudioGraphSync(state.master.volume, state.master.muted, state.mixer);
+      audioEngine.buildAudioGraphSync(state.master.volume, state.master.muted, getPlaybackMixer());
     }
     audioEngine.setMasterVolume(state.master.volume, state.master.muted);
-    audioEngine.setMixerGains(state.mixer);
+    applyPlaybackMixer();
   } catch (_) {}
   ensureAudioReady().catch(() => {});
 }
 
 async function ensureAudioReady() {
   unlockWebAudioSync();
-  const initialMixer = audioEngine.preparePromise ? null : state.mixer;
+  const initialMixer = audioEngine.preparePromise ? null : getPlaybackMixer();
   const pianoPrefs = getActivePianoSoundSettings();
   const droneMix = getActiveDroneMixSettings();
   audioEngine?.setPianoSoundProfile?.(pianoPrefs.character, pianoPrefs.instruments, pianoPrefs.tone);
   audioEngine?.setDroneIntervalMix?.(droneMix.pad, droneMix.tone);
   await audioEngine.init(state.master.volume, state.master.muted, initialMixer);
   audioEngine.setMasterVolume(state.master.volume, state.master.muted);
-  audioEngine.setMixerGains(state.mixer);
+  applyPlaybackMixer();
   // Während des Decodierens kann im Mixer bereits ein anderer Klang gewählt worden sein.
   const currentPiano = getActivePianoSoundSettings();
   audioEngine?.setPianoSoundProfile?.(currentPiano.character, currentPiano.instruments, currentPiano.tone);

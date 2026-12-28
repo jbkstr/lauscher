@@ -38,13 +38,13 @@ module.exports = (t) => {
 
   t.suite("profile");
 
-  t.test("Migrationskette: jede Startversion endet bei Schema 28, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+  t.test("Migrationskette: jede Startversion endet bei Schema 29, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const target = getLex("PROFILE_SCHEMA_VERSION");
-    assert.strictEqual(target, 28, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    assert.strictEqual(target, 29, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
     const today = sb.getLevelStatsDay();
     const problems = [];
-    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]) {
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]) {
       const label = `Start ${JSON.stringify(start)}`;
       const raw = legacyProfile(start, today);
       const before = plain(raw);
@@ -58,6 +58,7 @@ module.exports = (t) => {
       if (v < 12) assert.deepStrictEqual(plain(out.hearingComparisons), {});
       else assert.ok(!("hearingComparisons" in out), "Schritt 12 lief trotz aktuellem Schema");
       assert.deepStrictEqual(out.pathChecks && plain(out.pathChecks), v < 28 ? {} : undefined);
+      assert.deepStrictEqual(out.instrumentMix && plain(out.instrumentMix), v < 29 ? { preset: "piano" } : undefined);
       // Schritt 2→3: Auffrisch-Plan & Prüfungs-Wiederholung nur für alte Profile
       const rec = out.levelStats["interval-melodic:2"];
       if (v < 3 && rec.length !== 8) problems.push(`${label}: sichere Stufe ohne Auffrisch-Plan (${JSON.stringify(rec)})`);

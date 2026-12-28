@@ -3539,6 +3539,7 @@ function commitProfileImport(prepared) {
     if (typeof syncMetronomeSoundUI === "function") syncMetronomeSoundUI();
     syncPianoSoundControls();
     syncDroneMixControls();
+    applyInstrumentMixFromProfile();
     resetBreakReminderTimer();
     syncBreakReminderControls();
     if (prepared.reminders && typeof applyImportedReminderPrefs === "function") {
@@ -3961,6 +3962,7 @@ function resetUserProfile() {
   if (typeof resetMetronomeStateToDefault === "function") resetMetronomeStateToDefault();
   syncPianoSoundControls();
   syncDroneMixControls();
+  applyInstrumentMixFromProfile();
   applyThemeAndAppearance();
   applyProfileDisplayChanges();
   renderProfileAccountView();
@@ -4179,6 +4181,7 @@ function performFullAppReset() {
   if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   syncPianoSoundControls();
   syncDroneMixControls();
+  applyInstrumentMixFromProfile();
 
   hideProfileExportChooser();
   disarmProfileResetConfirm();

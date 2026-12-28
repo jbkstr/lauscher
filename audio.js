@@ -1168,6 +1168,7 @@ class AudioEngine {
     this.masterMuted = false;
 
     this.stemLevels = { piano: 0.90, guitar: 0, strings: 0, brass: 0, voice: 0, bass: 0 };
+    this.stemTrims = {}; // Lautheitsausgleich je Instrument, ohne Einfluss auf den Headroom (setMixerGains)
     this.stemLoadingPromises = {};
 
     this.piano = null;
@@ -1945,7 +1946,7 @@ class AudioEngine {
         const currentLevel = Number.isFinite(this.stemLevels[stemKey])
           ? this.stemLevels[stemKey]
           : (Number.isFinite(levelMap?.[stemKey]) ? levelMap[stemKey] : 0);
-        smoothSetAudioParam(gainNode.gain, currentLevel * cfg.sampledMult, rawCtx, 0.04);
+        smoothSetAudioParam(gainNode.gain, currentLevel * cfg.sampledMult * (this.stemTrims[stemKey] ?? 1), rawCtx, 0.04);
         this.updateMultiStemCompensation(0.04);
 
         // Separater Demo-Bus für Instrumentenkunde/Theorie-Beispiele (teilt dieselben AudioBuffer im RAM)
@@ -2256,8 +2257,10 @@ class AudioEngine {
     if (Number.isFinite(toneNum)) this.droneToneGainScale = Math.max(0, Math.min(1, toneNum));
   }
 
-  setMixerGains(levels) {
+  /** trims: optionaler Lautheitsausgleich je Instrument, wenn sie einzeln spielen (js/instrument-mix.js) */
+  setMixerGains(levels, trims = null) {
     if (!levels) return;
+    this.stemTrims = trims || {};
     Object.keys(SAMPLED_STEM_CONFIG).forEach(stemKey => {
       const rawLevel = levels[stemKey];
       const level = Number.isFinite(rawLevel) ? Math.max(0, Math.min(1, rawLevel)) : (stemKey === "voice" ? 0 : undefined);
@@ -2265,7 +2268,7 @@ class AudioEngine {
         this.stemLevels[stemKey] = level;
         const gainNode = this[`${stemKey}Gain`];
         if ((this.isInitialized || this.graphBuilt) && gainNode?.gain) {
-          smoothSetAudioParam(gainNode.gain, level * this.stemGainMultipliers[stemKey], this.rawCtx, 0.04);
+          smoothSetAudioParam(gainNode.gain, level * this.stemGainMultipliers[stemKey] * (this.stemTrims[stemKey] ?? 1), this.rawCtx, 0.04);
         }
         // Wird ein noch nicht fertig geladener Stem aufgedreht, sofort bevorzugt decodieren
         if (level > 0.005 && this.graphBuilt && !this.sampledStems[stemKey]) {
@@ -4532,9 +4535,12 @@ class AudioEngine {
 
     // Ist die Bass-Spur stumm, übernimmt das Klavier den Basston als linke Hand (sonst klingen Kadenzen
     // im Standard-Mix nur in der Mittellage). Lautstärke bleibt die der Akkordtöne.
-    const pianoLeftHand = !hasBass && !harmonicVoices && bassNote && hasNotes
+    // Spielt ein anderes Instrument allein, übernimmt es den Basston genauso.
+    const bassCarrier = activeChordStems.includes("piano") ? "piano"
+      : (activeChordStems.length === 1 ? activeChordStems[0] : null);
+    const leftHandNote = !hasBass && !harmonicVoices && bassNote && hasNotes
       && timingOpts?.pianoBass !== false
-      && activeChordStems.includes("piano") && !uniqNotes.includes(bassNote)
+      && bassCarrier && !uniqNotes.includes(bassNote)
       ? bassNote
       : null;
 
@@ -4559,7 +4565,7 @@ class AudioEngine {
           const guitarVel = Math.min(1, 1.02 / Math.sqrt(guitarVoicing.length)) * velScale;
           inst.triggerAttackRelease(guitarVoicing, dur, at + stemOffset, guitarVel, env);
         } else {
-          const stemNotes = stemKey === "piano" && pianoLeftHand ? [pianoLeftHand, ...uniqNotes] : uniqNotes;
+          const stemNotes = stemKey === bassCarrier && leftHandNote ? [leftHandNote, ...uniqNotes] : uniqNotes;
           inst.triggerAttackRelease(stemNotes, dur, at + stemOffset, chordVel, env);
         }
       });

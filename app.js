@@ -1526,51 +1526,27 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof closeSingMatchVoicePopover === "function") closeSingMatchVoicePopover();
   });
 
-  function setActivePresetButton(presetKey) {
-    document.querySelectorAll("[data-preset]").forEach(b => {
-      setToggleActive(b, b.dataset.preset === presetKey);
-    });
-  }
-
   // Mixer Sliders & Presets
   ["Piano", "Guitar", "Strings", "Brass", "Voice", "Bass"].forEach(ch => {
     document.getElementById(`mix${ch}`)?.addEventListener("input", async (e) => {
       const key = ch.toLowerCase();
       state.mixer[key] = parseFloat(e.target.value);
-      renderVolumePercent(e.target, document.getElementById(`val${ch}`), state.mixer[key]);
       // Sobald ein Preset manuell verändert wird, automatisch "Benutzerdefiniert" aktivieren & Stand sichern
-      state.customMixer = { ...state.mixer };
-      state.activePreset = "custom";
-      setActivePresetButton("custom");
-      if (typeof renderFreeplayInstrumentGrid === "function") renderFreeplayInstrumentGrid();
+      adoptCustomInstrumentMix({ save: false });
       await ensureAudioReady();
-      audioEngine.setMixerGains(state.mixer);
     });
+    document.getElementById(`mix${ch}`)?.addEventListener("change", saveInstrumentMix);
   });
-
-  const MIX_PRESETS = {
-    duo:       { piano: 0.90, guitar: 0.85, strings: 0.00, brass: 0.00, voice: 0.00, bass: 0.00 },
-    ensemble:  { piano: 0.85, guitar: 0.70, strings: 0.45, brass: 0.00, voice: 0.00, bass: 0.80 },
-    orchestra: { piano: 0.35, guitar: 0.00, strings: 0.85, brass: 0.65, voice: 0.00, bass: 0.85 },
-    piano:     { piano: 0.90, guitar: 0.00, strings: 0.00, brass: 0.00, voice: 0.00, bass: 0.00 }
-  };
 
   document.querySelectorAll("[data-preset]").forEach(btn => {
     btn.addEventListener("click", async () => {
-      const presetKey = btn.dataset.preset;
-      const preset = presetKey === "custom" ? state.customMixer : MIX_PRESETS[presetKey];
-      if (!preset) return;
-      state.activePreset = presetKey;
-      setActivePresetButton(presetKey);
-      state.mixer = { voice: 0.00, ...preset };
-      syncMixerSliders();
+      if (!setInstrumentPreset(btn.dataset.preset)) return;
       await ensureAudioReady();
-      audioEngine.setMixerGains(state.mixer);
+      if (state.activePreset === "rotate") loadNextRotationStem();
     });
   });
 
-  syncMixerSliders();
-  setActivePresetButton(state.activePreset);
+  syncInstrumentMixControls();
 
   // Einstellungen: Tonart, Tempo (Schieberegler inline & Modal), Taktart
   document.querySelectorAll("[data-keymode]").forEach(btn => {

@@ -3086,9 +3086,10 @@
                 <button type="button" class="opt-btn" data-preset="ensemble" data-i18n="mixer.presetEnsemble">Ensemble</button>
                 <button type="button" class="opt-btn" data-preset="orchestra" data-i18n="mixer.presetOrchestra">Orchester (Streicher &amp; Bläser)</button>
                 <button type="button" class="opt-btn active" data-preset="piano" data-i18n="mixer.presetPiano">Solo Klavier (Standard)</button>
-                <button type="button" class="opt-btn opt-btn-wide" data-preset="custom" data-i18n="mixer.presetCustom">Benutzerdefiniert</button>
+                <button type="button" class="opt-btn" data-preset="rotate" aria-describedby="mixerPresetHint" data-i18n="mixer.presetRotate">Wechselndes Instrument</button>
+                <button type="button" class="opt-btn" data-preset="custom" data-i18n="mixer.presetCustom">Benutzerdefiniert</button>
               </div>
-              <p class="settings-hint mixer-preset-hint" data-i18n="mixer.presetHint">Eigene Regler-Änderungen werden als „Benutzerdefiniert“ übernommen.</p>
+              <p class="settings-hint mixer-preset-hint" id="mixerPresetHint" aria-live="polite" data-i18n="mixer.presetHint">Eigene Regler-Änderungen werden als „Benutzerdefiniert“ übernommen.</p>
             </div>
           </div>
         </div>
@@ -5115,6 +5116,7 @@
   <script src="js/hearing-comparison-plan.js"></script>
   <script src="js/hearing-comparison-storage.js"></script>
   <script src="js/catalogs.js"></script>
+  <script src="js/instrument-mix.js"></script>
   <script src="js/achievements.js"></script>
   <script src="js/practice-stats.js"></script>
   <script src="js/tuner-dsp.js"></script>

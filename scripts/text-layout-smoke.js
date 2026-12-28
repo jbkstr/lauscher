@@ -519,6 +519,19 @@
       });
       screens[screens.length - 1].cleanup = () => w.syncPianoSoundControls();
     }
+    // Wechselndes Instrument hat den längsten Hinweis unter den Mix-Presets; ohne Speicherung anzeigen.
+    modal("mixer-rotate", "modals", "mixerBackdrop", () => {
+      const original = B.state.activePreset;
+      try {
+        B.state.activePreset = "rotate";
+        w.syncInstrumentMixControls();
+        w.setModalVisibility("mixer");
+        w.switchMixerTab("levels");
+      } finally {
+        B.state.activePreset = original;
+      }
+    });
+    screens[screens.length - 1].cleanup = () => w.syncInstrumentMixControls();
     modal("about", "modals", "aboutBackdrop", () => w.openAboutModal());
     modal("about-help", "modals", "aboutBackdrop", () => {
       w.openAboutModal();
