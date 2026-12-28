@@ -2052,5 +2052,121 @@ registerRenderers("singAndPlay", {
       <p class="k-tip"><strong>Dica extra do Lauscher:</strong> nos exercícios <strong>Solfejo</strong> e <strong>Melodias</strong>, tente cantar a nota em voz alta <em>antes</em> de tocar na tecla. Assim ouvido, voz e mãos viram um único reflexo.</p>
     </article>
   `;
+},
+  ja: function renderSingAndPlayReferenceHTML_JA() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. なぜうまくそろわないのか</span>
+        <span class="k-ratio-chip">自動化と集中</span>
+      </div>
+      <h4>弾きながら歌うのが、はじめは難しいわけ</h4>
+      <p>
+        弾きながら歌うと、2つのまったく別の仕組みが、同じ拍を分け合います。<strong>手</strong>（動きの記憶、コードの形、ストローク）と、<strong>声</strong>（息、音の高さ、歌詞）です。作業記憶は、2つの<em>新しい</em>動きを同時に細かく管理できません。
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>少なくとも片方の手は自動で</strong> 声と手がぶつかるのは、脳がまだ両方を意識して動かしているからです。伴奏（または歌）を、階段を上るように自然にできるまで練習しましょう。
+        </div>
+        <div class="physics-fact-item">
+          <strong>音の高さより先にリズムを</strong> つまずきの多くは、音の間違いではなくリズムです！ 歌詞の音がストロークや打鍵の間に来ると、手が止まってしまいます。先に両方のリズムを整理しておきましょう。
+        </div>
+        <div class="physics-fact-item">
+          <strong>まずは「ラ」や「ルー」で</strong> 歌詞を覚えると、脳の力をたくさん使います。はじめはメロディを1つの音（ことば）で歌うと、音の高さとグルーヴに集中できます。
+        </div>
+        <div class="physics-fact-item">
+          <strong>共通の拍を1つ</strong> 足で軽く刻む拍か、メトロノームを基準にしましょう。声が手を追うのでも、手が声を待つのでもなく、<em>両方</em>が拍に合わせます。
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. 5つのステップで効果的に練習する</span>
+        <span class="k-ratio-chip">1歩ずつ進む方法</span>
+      </div>
+      <h4>どんな曲にも使える、確かな5つのステップ</h4>
+      <p>
+        毎回1小節目からやり直して、同じところでつまずく代わりに、5つのステップに分けて練習しましょう。
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. 会話テスト（手を自動に）：</strong>伴奏の形だけを1〜2分繰り返し、声に出して20まで数えたり、おしゃべりしたりできるようにします。話すと手が乱れるなら、楽器だけであと5分練習しましょう。
+        </li>
+        <li>
+          <strong>2. 歌詞をリズムで話す：</strong>コードを弾きながら、<strong>歌詞をリズムどおりに</strong>、楽な高さで話します。メロディがないので、どの音が拍に乗り、どの音が拍の間に来るかがすぐにわかります。
+        </li>
+        <li>
+          <strong>3. 目印を決める：</strong>合わせる場所を具体的に決めます。<em>「『夜』のところで親指の低音」</em>、<em>「『空』は2と3の間のアップストローク」</em>のように。脳は、具体的な目印があると、ずっと楽に動きを合わせられます！
+        </li>
+        <li>
+          <strong>4. 伴奏を減らし、1〜2小節を繰り返す：</strong>はじめは<strong>1拍目にコードを1回だけ</strong>弾いて、その上で自由に歌います。安定したら3拍目を加え、最後にストロークやアルペジオを全部戻します。いつも1〜2小節の短い繰り返しで！
+        </li>
+        <li>
+          <strong>5. スローモーション（60%）と「無音で歌う」：</strong>テンポを半分近くまで落とします。難しい入りでは、まず弾きながら頭の中で歌い、次に小さくハミング、最後に普通の声で歌います。
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. 手と声を独立させる毎日の練習</span>
+        <span class="k-ratio-chip">今すぐ試せる</span>
+      </div>
+      <h4>手と声を独立させる、6つの練習</h4>
+      <p>
+        レパートリーの前に、1つか2つを5〜8分やるだけで、ただ繰り返すよりずっと早く身につきます。
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>練習1 – 話す、数える：</strong>なめらかな4つのコード（<code>I – V – vi – IV</code>）を安定して弾きながら、文章を声に出して読むか、20から1まで逆に数えます。グルーヴは、少しも揺らさないこと。
+        </li>
+        <li>
+          <strong>練習2 – 1拍目だけ弾く：</strong>どのコードも1拍目に1回だけ弾いて（全音符）、その響きの上で1番を通して歌います。フレーズ、息づかい、落ち着いたコードチェンジの練習になります。
+        </li>
+        <li>
+          <strong>練習3 – 持続音の上で歌う：</strong>根音と5度（<code>C3 + G3</code>）を楽器で伸ばし、その上でメロディや音程を歌います。手の動きに気を取られずに、音の高さの独立を鍛えます。
+        </li>
+        <li>
+          <strong>練習4 – 先取りと「4と」の落とし穴：</strong>ポップスやソウルの歌は、半拍<em>早く</em>（<code>「4と」</code>で）入ることがよくあります。ギターやピアノのコードは1拍目で変わります。4分音符を刻みながら、ちょうど「と」で始まるフレーズを歌いましょう。
+        </li>
+        <li>
+          <strong>練習5 – 動く低音と、伸ばす声：</strong>簡単なベースの動き（例：<code>C – F – G – C</code>）を弾きながら、声は1つの音（<code>G</code>。Fの上では一瞬9度になります）を伸ばします。逆に、コードを伸ばしながら音階を上下に歌うのもよい練習です。
+        </li>
+        <li>
+          <strong>練習6 – 20秒の録音チェック：</strong>短い繰り返しをスマートフォンで録音し、すぐに聴きます。外から聴くと、抜けた拍や走ったところがすぐに見つかります。
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 練習1：話すためのグルーヴ</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ 練習3：持続音＋メロディ</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ 練習4：拍と先取り</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ 練習5：動く低音、伸ばす音</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 楽器のコツと、よくある落とし穴</span>
+        <span class="k-ratio-chip">ギター、ピアノ、声</span>
+      </div>
+      <h4>何週間もの苦労を減らす、楽器ごとのコツ</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>ギター：振り子を止めない</strong> ストロークの腕は、止まらないメトロノームの振り子です（<em>ダウン – アップ – ダウン – アップ</em>）。休符でも、歌がずれて入るところでも、腕は動かし続け、弦に触れずに空振りします。
+        </div>
+        <div class="physics-fact-item">
+          <strong>ピアノ：リズムを1つずつ重ねる</strong> はじめは<em>左手の根音を1拍目に＋歌</em>だけ。次に、右手の落ち着いた三和音を1拍目と3拍目に加えます。細かい8分音符や対旋律は、いちばん最後です。
+        </div>
+        <div class="physics-fact-item">
+          <strong>楽に歌える高さに移調する</strong> 高すぎる音で力むと、手の動きもすぐに乱れます。遠慮なく<strong>カポ</strong>を使うか、±2半音ほど移調して、声が楽に出る高さにしましょう。
+        </div>
+        <div class="physics-fact-item">
+          <strong>息つぎも音符のように決めておく</strong> つまずきは、小節の途中よりも、行と行の間でよく起こります！ サビの前に、4分音符1つ分の息つぎをわざと入れましょう。楽器はその間も落ち着いて弾き続けます。
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscherのコツ：</strong><strong>階名</strong>や<strong>メロディ</strong>の練習で、鍵盤をタップする<em>前に</em>、問題の音を声に出して歌ってみましょう。耳、声、手が1つにつながります。</p>
+    </article>
+  `;
 }
 });

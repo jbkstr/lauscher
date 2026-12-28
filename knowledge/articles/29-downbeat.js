@@ -22,7 +22,8 @@ registerArticle({
     "sv": "Var är ettan?",
     "el": "Πού είναι το ένα;",
     fi: "Missä ykkönen on?",
-    pt: "Onde está o “1”?"
+    pt: "Onde está o “1”?",
+    ja: "1拍目はどこ？"
   }),
   subtitle: text({
     "de": "Steig mitten im Groove ein und finde den Taktanfang.",
@@ -41,7 +42,8 @@ registerArticle({
     "sv": "Hoppa in mitt i groovet och hitta början på takten.",
     "el": "Μπες στη μέση του γκρουβ και βρες την αρχή του μέτρου.",
     fi: "Hyppää grooveen keskellä tahtia ja etsi ykkönen.",
-    pt: "Entre no meio de um groove e encontre o primeiro tempo do compasso."
+    pt: "Entre no meio de um groove e encontre o primeiro tempo do compasso.",
+    ja: "グルーヴの途中から入って、1拍目を見つける"
   }),
   tag: text({
     "de": "Puls & Takt",
@@ -60,7 +62,8 @@ registerArticle({
     "sv": "Puls och takt",
     "el": "Παλμός και μέτρο",
     fi: "Perussyke ja tahti",
-    pt: "Pulso e compasso"
+    pt: "Pulso e compasso",
+    ja: "拍と拍子"
   }),
   render: articleBody(html({
     de: `
@@ -843,6 +846,52 @@ registerArticle({
 
         <h3>Experimente com a sua próxima música</h3>
         <p>Primeiro bata junto sem contar. Procure um padrão de baixo que recomeça ou uma troca de acorde. Tente contar a partir do um ali e continue por alguns compassos. Ainda combina na próxima volta? Se você só ouve um pulso constante, várias contagens podem servir. Espere outra voz entrar.</p>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">聴く実験</span>
+        <h2>足はもう動いている。いつ「1」と言う？</h2>
+        <p class="article-lead">ラジオをつけると、バンドはもう演奏中。数秒で、足が拍を取り始めます。では、ちょうどいいところで「1」と言ってみましょう。新しい小節の始まりは、何でわかりますか？</p>
+        <div class="article-highlight-box">
+          <h3>小節の途中から入る</h3>
+          <p>ハイハットの明るく均等な音に合わせて、足で拍を取ります。足は動かし続けて、1拍目だと思うところだけ、手で叩きましょう。足が4回動くごとに、手は1回です。</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>グルーヴA</span><span class="demo-action">再生</span></button>
+          <p>この例は、1拍目、2拍目、3拍目、4拍目のどこから始まっていますか？ 答えを見る前に、もう一度聴いてもかまいません。</p>
+        </div>
+
+        <h3>それぞれの楽器が教えてくれること</h3>
+        <p>ここでは<strong>ハイハット</strong>が拍を示します。間隔はどれも同じです。<strong>4/4拍子</strong>では、この拍を4つずつまとめます。まとまりの最初の拍が、1拍目です。</p>
+        <p><strong>スネア</strong>は、鋭い手拍子のように聞こえます。このグルーヴでは、2拍目と4拍目に来ます。鳴るたびに、「2」と「4」を交互に言いましょう。入れ替えても、スネアには合ってしまいます。</p>
+        <p>次に、低い<strong>キックドラム</strong>を聴きましょう。1回だけの音と、続けて2回の音が交互に来ます。ピアノと同時に鳴るのは、どちらですか？</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>グルーヴAを確かめて、いっしょに数える</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>始まりは<strong>2拍目</strong>です。「2 – 3と – 4 – <strong>1</strong>」と数えましょう。低い音の2回目は、「と」に来ます。足は落ち着いて動かし続けます。4回目の足で、ピアノと1回だけのキックが重なります。</p>
+            <p>今度は、1拍目ごとに、明るい木の音が鳴ります。数字は、小節のどこにいるかを示します。</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>グルーヴAを数える</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">再生</span></button>
+          </div>
+        </details>
+
+        <h3>1拍目は、いちばん大きくないといけない？</h3>
+        <p>いいえ。1拍目とは、小節の中の場所のことです。そこで静かに弾いても、休んでもかまいません。声に出して「1、2、3、4」と数えましょう。次は「1」を心の中で言い、「2」からまた声に出します。聞こえない拍の場所は、足が覚えていてくれます。</p>
+
+        <div class="article-highlight-box">
+          <h3>1拍目にキックがないときは？</h3>
+          <p>2つ目の例は、違うところから始まります。キックドラムは、続けて2回の音だけになりました。もう一度、1拍目を手で叩きましょう。何拍目から始まっていますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>グルーヴB</span><span class="demo-action">再生</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>グルーヴBを確かめて、いっしょに数える</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>続けて2回の音が、<strong>3拍目</strong>を教えてくれます。「3と – 4 – <strong>1</strong>」と数えましょう。3回目の足で、ピアノが入ります。キックは鳴りませんが、そこが新しい小節の始まりです。</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>グルーヴBを数える</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">再生</span></button>
+          </div>
+        </details>
+
+        <h3>次の曲で試してみる</h3>
+        <p>まず、数えずに拍を取ります。ベースのパターンが始めに戻るところや、コードが変わるところに耳をすませましょう。そこを1として、何小節か数え続けます。次にめぐってきたときも、合っていますか？ 一定の拍だけのときは、いくつもの数え方が合うことがあります。そのときは、ほかの楽器が入ってくるのを待ちましょう。</p>
       </div>
     `
   }))

@@ -58,6 +58,13 @@ Full license text: see SIL Open Font License Version 1.1 below / in Lauscher San
 
 Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner)`;
 
+const LAUSCHER_OFL_JAPANESE_HEADER = `Lauscher Sans JP — Customized derivative for Lauscher (2026)
+Based on Zen Maru Gothic by Yoshimichi Ohira (https://github.com/googlefonts/zen-marugothic),
+licensed under the SIL Open Font License, Version 1.1.
+Full license text: see SIL Open Font License Version 1.1 below / in Lauscher Sans.
+
+Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)`;
+
 const LAUSCHER_OFL_1_1_TEXT = `Lauscher Sans — Customized derivative for Lauscher (2026)
 Based on Andika 7.000 by SIL International (https://software.sil.org/andika/),
 licensed under the SIL Open Font License, Version 1.1.
@@ -722,6 +729,19 @@ const LAUSCHER_LEGAL_DOCS = {
 
   <article class="legal-license-card">
     <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans JP (japanische Zeichen, abgeleitet von Zen Maru Gothic)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Japanische Zeichen der App-Schriftart (Medium + Bold, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Abgeleitet von Zen Maru Gothic, Copyright © 2021 The Zen Maru Gothic Project Authors / Yoshimichi Ohira (<a href="https://github.com/googlefonts/zen-marugothic" target="_blank" rel="noopener">github.com/<wbr>googlefonts/<wbr>zen-marugothic</a>), lizenziert unter der SIL Open Font License 1.1. <strong>Bearbeitet:</strong> Für Lauscher wurden nur die japanischen Zeichen der App-Texte und die gebräuchlichsten Kanji übernommen, die Zeilenmetriken an Lauscher Sans angeglichen und die Schrift als WOFF2 komprimiert.</p>
+    <details class="legal-license-details">
+      <summary>Lizenzhinweis anzeigen (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_JAPANESE_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
       <strong class="legal-license-name">Accurate-Salamander Grand Piano (Klavier-Samples)</strong>
       <span class="legal-license-badge">CC BY 3.0</span>
     </div>
@@ -821,6 +841,19 @@ ${LAUSCHER_MIT_BODY}</div>
     <details class="legal-license-details">
       <summary>Show license notice (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_GREEK_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Sans JP (Japanese characters, derived from Zen Maru Gothic)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Japanese characters of the app typeface (Medium + Bold, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Derived from Zen Maru Gothic, Copyright © 2021 The Zen Maru Gothic Project Authors / Yoshimichi Ohira (<a href="https://github.com/googlefonts/zen-marugothic" target="_blank" rel="noopener">github.com/<wbr>googlefonts/<wbr>zen-marugothic</a>), licensed under the SIL Open Font License 1.1. <strong>Modified:</strong> for Lauscher, only the Japanese characters used in the app and the most common kanji were kept, vertical metrics were matched to Lauscher Sans and the font was compressed as WOFF2.</p>
+    <details class="legal-license-details">
+      <summary>Show license notice (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_JAPANESE_HEADER}</div>
     </details>
   </article>
 

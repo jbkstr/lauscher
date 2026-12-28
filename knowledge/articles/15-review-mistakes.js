@@ -22,7 +22,8 @@ registerArticle({
     sv: "Varför kommer mina fel tillbaka?",
     el: "Γιατί επιστρέφουν τα λάθη μου;",
     fi: "Miksi virheeni palaavat?",
-    pt: "Por que meus erros voltam?"
+    pt: "Por que meus erros voltam?",
+    ja: "同じ間違いが、なぜ戻ってくる？"
   }),
   subtitle: text({
     "de": "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Så tar Lauscher upp det du blandar ihop – och därför fungerar övning med pauser så bra",
     el: "Πώς ο Lauscher φέρνει πίσω ό,τι μπερδεύεις και γιατί η εξάσκηση με διαλείμματα λειτουργεί τόσο καλά",
     fi: "Miten Lauscher tuo takaisin sen, minkä sekoitat – ja miksi välein kertaaminen toimii niin hyvin",
-    pt: "Como o Lauscher traz de volta o que você confunde, e por que praticar com intervalos de tempo funciona tão bem"
+    pt: "Como o Lauscher traz de volta o que você confunde, e por que praticar com intervalos de tempo funciona tão bem",
+    ja: "間違えやすいものをLauscherがもう一度出す仕組みと、間隔をあけた練習が効くわけ"
   }),
   tag: text({
     "de": "Lernen & Methode",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Lärande & metod",
     el: "Μάθηση και μέθοδος",
     fi: "Oppiminen ja menetelmä",
-    pt: "Aprendizagem e método"
+    pt: "Aprendizagem e método",
+    ja: "学び方"
   }),
   render: articleBody(html({
     de: `
@@ -1199,6 +1202,73 @@ registerArticle({
           <li><strong>Não passe correndo pelos erros:</strong> depois de uma resposta errada, use os botões de comparação A/B e ouça os dois sons com atenção.</li>
           <li><strong>Pouco e muitas vezes:</strong> várias sessões curtas ao longo da semana combinam perfeitamente com os intervalos crescentes.</li>
           <li><strong>Ouvir, não chutar:</strong> um erro sincero ajuda mais que um acerto na sorte: ele mostra exatamente do que seu ouvido ainda precisa.</li>
+        </ul>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">仕組みで学ぶ</span>
+        <h2>間違いは、自分だけの練習計画</h2>
+        <p class="article-lead">
+          もう気づいているかもしれません。さっき短6度を長6度と間違えたら、数問あとに、またその短6度が出てきます。偶然ではありません。Lauscherは間違えやすいものを覚えておき、身につくまで何度も出します。点数もカウンターもなく、裏側で静かに。
+        </p>
+
+        <h3>裏側で起きていること</h3>
+        <ul class="article-steps-list">
+          <li><strong>まず少し休む：</strong>間違えたものは、すぐには戻ってきません。早くても2〜3問あとです。前の答えを覚えているだけではなく、本当に聴き分ける必要があります。</li>
+          <li><strong>それから間隔を広げる：</strong>1回正解すると5〜8問あと、次は8〜11問あとに出てきます。間隔は少しずつ長くなります。知識が長期記憶に移るのと、同じ仕組みです。</li>
+          <li><strong>本当に身につくまで：</strong>2回、一発正解して、はじめて覚えたと数えます。何度も間違えたものは、3回必要です。</li>
+          <li><strong>もう片方も：</strong>間違えて選んだほうの答えも、1回出てきます。間違いにはいつも2つの側があるので、両方を練習します。</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>1回の練習での例：</strong></div>
+          <div>4問目：短6度を長6度と聴き間違える。✗</div>
+          <div>7問目：短6度がもう一度。今度は正解。✓</div>
+          <div>8問目：比べるために、長6度が1回出る。</div>
+          <div>14問目：もう一度短6度。また正解。✓ 覚えた！</div>
+        </div>
+
+        <h3>日をまたいで：苦手の重み</h3>
+        <p>
+          1回の練習の記憶は、アプリを開いている間だけです。難しいものが再起動で消えてしまわないように、Lauscherは小さな<strong>苦手の重み</strong>も保存します。間違えるたびに重みが増え、一発正解するたびに減ります。ふつうのランダム出題では、難しいものが最大4倍の頻度で選ばれます。
+        </p>
+        <p>
+          そして、上達は本物なので、重みは自然に薄れていきます。4日たつと、古い間違いの重みは半分になります。その間に身についたものは、自動的にふつうの出題へ戻ります。
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>働くところ</h5>
+            <p>答えの決まった、すべての練習：音程、コード、カデンツの和音の度数、モード、階名、音符読み、拍子、周波数帯域。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>あえて働かないところ</h5>
+            <p>テストは公平なランダムのままで、「聴くだけ」は採点しません。重みは端末の中だけに保存され、プロフィールのバックアップに含まれます。</p>
+          </div>
+        </div>
+
+        <h3>なぜ効くのか</h3>
+        <ul class="article-steps-list">
+          <li><strong>間隔をあけた反復：</strong>ヘルマン・エビングハウスは、19世紀にはもう忘却曲線を示していました。それ以来、記憶の研究が何度も確かめています。間をだんだん広げて繰り返したことは、一気に詰め込んだことより、ずっと長く残ります。</li>
+          <li><strong>思い出すことは、聴き直すことより強い：</strong>繰り返しは、どれも小さなテストです。自分で思い出すほうが、ただもう一度聴くより、記憶を強くします。</li>
+          <li><strong>対比が耳を鋭くする：</strong>似た響きを続けて聴くと、大切な違いそのものを耳が学びます。</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>聴いて確かめる：よくある間違い</h4>
+          <p>短6度と長6度の違いは、半音1つだけです。続けて聴いて、色に注目しましょう。やわらかく切ない？ それとも開いて明るい？</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ 短6度</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ 長6度</button>
+          </div>
+        </div>
+
+        <h3>効果をいちばん高めるコツ</h3>
+        <ul class="article-steps-list">
+          <li><strong>間違いを飛ばさない：</strong>間違えたら、A/B比較のボタンで、2つの響きをじっくり聴き比べましょう。</li>
+          <li><strong>短く、こまめに：</strong>1週間に分けた短い練習は、広がっていく間隔にぴったりです。</li>
+          <li><strong>当てずっぽうより、聴く：</strong>正直な間違いは、まぐれ当たりより役に立ちます。耳にまだ何が必要かを、はっきり示してくれるからです。</li>
         </ul>
       </div>
     `

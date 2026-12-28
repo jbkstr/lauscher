@@ -22,7 +22,8 @@ registerArticle({
     sv: "Varför är pianot ostämt med flit?",
     el: "Γιατί το πιάνο είναι επίτηδες ξεκούρδιστο;",
     fi: "Miksi piano on tarkoituksella epävireessä?",
-    pt: "Por que o piano é desafinado de propósito?"
+    pt: "Por que o piano é desafinado de propósito?",
+    ja: "ピアノは、なぜわざとずらして調律する？"
   }),
   subtitle: text({
     "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Ren och liksvävande stämning, det pythagoreiska kommat och vad ”Sweetened” betyder i stämapparaten",
     el: "Φυσικό και συγκερασμένο κούρδισμα, το πυθαγόρειο κόμμα και τι σημαίνει «Sweetened» στο κουρδιστήρι",
     fi: "Puhdas ja tasavireinen viritys, pythagoralainen komma ja mitä ”Sweetened” tarkoittaa viritysmittarissa",
-    pt: "Afinação pura e temperamento igual, a coma pitagórica e o que “Sweetened” significa no afinador"
+    pt: "Afinação pura e temperamento igual, a coma pitagórica e o que “Sweetened” significa no afinador",
+    ja: "純正律と平均律、ピタゴラスコンマ、そしてチューナーの「スウィートン」の意味"
   }),
   tag: text({
     "de": "Stimmung & Akustik",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Stämning & akustik",
     el: "Κούρδισμα και ακουστική",
     fi: "Viritys ja akustiikka",
-    pt: "Afinação e acústica"
+    pt: "Afinação e acústica",
+    ja: "音律と音響"
   }),
   render: articleBody(html({
     de: `
@@ -1369,6 +1372,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>Abrir o afinador →</button>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">音律と音響</span>
+        <h2>毎日聴いている、折り合い</h2>
+        <p class="article-lead">
+          厳密に言うと、調律したてのピアノも、ほとんどすべての音程が少しずれています。しかも、わざとです。24の長調と短調を、すべて同じ鍵盤で弾くには、それしか方法がありません。その裏には、2,000年以上も音楽家を悩ませてきた、数学の問題があります。
+        </p>
+
+        <h3>純正な音程：単純な数の比</h3>
+        <p>
+          2つの音がとくに落ち着いて響くとき、周波数は単純な比になっています。オクターブは<strong>2 : 1</strong>、5度は<strong>3 : 2</strong>、長3度は<strong>5 : 4</strong>です。倍音がぴったり重なり、うなりが出ません。
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">「協和と不協和」へ →</button>
+        </div>
+
+        <h3>問題：12の5度は、ぴったり閉じない</h3>
+        <p>
+          純正な5度を12回重ねると（C – G – D – A – E – …）、7オクターブ上のCに戻るはずです。理屈の上では。でも実際には、5度の塔はほんの少し高すぎます。(3/2)¹²は約129.75、7オクターブはちょうど2⁷ = 128です。この約23.5セント（半音のほぼ4分の1）の差が、<strong>ピタゴラスコンマ</strong>です。
+        </p>
+        <div class="article-highlight-box">
+          <h4>聴いて確かめる：コンマ</h4>
+          <p>まずふつうのC、次に2つを同時に鳴らします。純正な5度を12回重ねたC（元のオクターブに戻したもの）と、元のCです。聞こえる揺れが、どこかで消さなければならない差です。</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ 元のC</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ 5度のC＋元のC</button>
+          </div>
+        </div>
+
+        <h3>解決：すべての半音を同じ広さに</h3>
+        <p><strong>平均律</strong>は、コンマを12の5度すべてに公平に分けます。どの半音も、まったく同じ広さ（100セント）です。その結果：</p>
+        <ul class="article-steps-list">
+          <li><strong>5度：</strong>2セント弱だけ狭く、ほとんど純正です。聞こえるとしても、ゆっくりしたうなりだけです。</li>
+          <li><strong>長3度：</strong>約14セント広くなります。よく聴くと、速い揺らぎに気づきます。</li>
+          <li><strong>その代わり：</strong>どの調も同じように響き、転調や移調が自由にできます。</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>聴いて確かめる：純正律と平均律</h4>
+          <p>平均律の3度の、速い震えに耳をすませましょう。純正な3度では、音が静止しています。5度では、違いがずっと小さくなります。</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ 純正な長3度（5 : 4）</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ 平均律の長3度</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ 純正な5度（3 : 2）</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ 平均律の5度</button>
+          </div>
+        </div>
+
+        <h3>歴史をふり返る</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>ピタゴラス音律（中世）</h5>
+            <p>5度は純正ですが、3度はとても広くなります。主に5度とオクターブでできた音楽に合っていました。</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>中全音律（ルネサンスとバロック初期）</h5>
+            <p>長3度は純正ですが、使えない「狼の5度（ウルフ）」ができます。遠い調は濁って聞こえ、避けられました。</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>ウェル・テンペラメントと平均律</h5>
+            <p>バッハの<em>「平均律クラヴィーア曲集」</em>（1722年）は、24の調すべてで弾けることを示しました。日本語の題名には「平均律」とありますが、当時は調ごとにわずかな色の違いがある音律だったと考えられています。完全な平均律が広まったのは19世紀で、今の標準です。</p>
+          </div>
+        </div>
+
+        <h3>チューナーとの関係</h3>
+        <ul class="article-steps-list">
+          <li><strong>平均律：</strong>最初の設定です。どの弦も、平均律の高さに合わせます。</li>
+          <li><strong>スウィートン（ギター、「音程補正」）：</strong>フレットは平均律に合わせて並んでいますが、弦を押さえると、張力と指の力で、多くの音が少し高くなります。そこでスウィートンでは、B弦を基準に、ほとんどの弦を0.5〜2セント強下げます。ローポジションのオープンコードが、より丸く響きます。</li>
+          <li><strong>レイルズバック（ピアノ、「ストレッチ」）：</strong>ピアノの弦は硬いので、倍音が少し高くなります。そこで調律師は、オクターブを広げます。低音はより低く、高音はより高く、端では最大30セントほどです。この曲線の名前は、物理学者O. L. レイルズバックに由来します。</li>
+          <li><strong>基準の高さ：</strong>A = 440 Hzが国際標準です。日本のオーケストラやコンサートホールのピアノでは442 Hzがよく使われ、443 Hzのところもあります。バロックの合奏は、低めの415 Hzが多くなります。チューナーでは、Aの設定で変えられます。</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>チューナーを開く →</button>
         </div>
       </div>
     `

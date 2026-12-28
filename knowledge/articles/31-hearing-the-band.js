@@ -22,7 +22,8 @@ registerArticle({
     "sv": "Varför hör jag alltid bara melodin?",
     "el": "Γιατί ακούω πάντα μόνο τη μελωδία;",
     fi: "Miksi kuulen vain melodian?",
-    pt: "Por que só ouço a melodia?"
+    pt: "Por que só ouço a melodia?",
+    ja: "なぜメロディしか聞こえない？"
   }),
   subtitle: text({
     "de": "Finde Bass, Schlagzeug und Klavier im Klang der ganzen Band wieder.",
@@ -41,7 +42,8 @@ registerArticle({
     "sv": "Hitta bas, trummor och piano när hela bandet spelar.",
     "el": "Ξεχώρισε το μπάσο, τα ντραμς και το πιάνο όταν παίζει όλο το συγκρότημα.",
     fi: "Poimi basso, rummut ja piano, kun koko bändi soittaa.",
-    pt: "Destaque baixo, bateria e piano quando a banda inteira toca."
+    pt: "Destaque baixo, bateria e piano quando a banda inteira toca.",
+    ja: "バンド全体の演奏から、ベース、ドラム、ピアノを聴き取る"
   }),
   tag: text({
     "de": "Gezielt hinhören",
@@ -60,7 +62,8 @@ registerArticle({
     "sv": "Riktat lyssnande",
     "el": "Εστιασμένη ακρόαση",
     fi: "Kohdennettu kuuntelu",
-    pt: "Escuta direcionada"
+    pt: "Escuta direcionada",
+    ja: "的をしぼって聴く"
   }),
   render: articleBody(html({
     de: `
@@ -708,6 +711,44 @@ registerArticle({
         <h3>Experimente com a sua música favorita</h3>
         <p>Escolha um refrão que você sabe cantar. Na primeira vez, só bata o ritmo do baixo. Na segunda, cante junto. Onde o baixo faz algo interessante enquanto você segura uma nota longa?</p>
         <p>A direção também ajuda a destacar um instrumento. Em <strong>Palco sonoro e panorama</strong>, use fones para descobrir onde ele está entre esquerda e direita.</p>
+      </div>`,
+    ja: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">聴く実験</span>
+        <h2>最初に口ずさむのは、何？</h2>
+        <p class="article-lead">バンドの演奏を、1回鳴らしましょう。静かになったら、最初に耳に残ったものを、ハミングするか叩いてみます。</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>バンド全体</span><span class="demo-action">再生</span></button>
+        <p>だんだん低くなる、4つの高い音でしたか？ それならストリングスを追っていました。ピアノのすばやい音や、キックドラムの低い音が耳に残ったかもしれません。</p>
+
+        <h3>たくさんの声の中の、1つの声</h3>
+        <p>友だちと、にぎやかなテーブルに座っているところを思い浮かべてください。みんなが同時に話しています。そのとき、自分の名前が聞こえると、急に、いちばん端の会話も追えるようになります。</p>
+        <p>音楽でも、注意を移すことができます。音色が同じで、同じ高さか、小さな歩みで動く音は、1本の線として聞こえやすくなります。頭の中でいっしょに歌い始めると、その線についていきやすくなります。</p>
+        <p>では、ベースはどう見つける？ 耳に目印をあげましょう。Lauschebärが、ほかの楽器に少しの間休んでもらいます。</p>
+
+        <div class="article-highlight-box">
+          <h3>まずソロで、次にみんなで</h3>
+          <p>楽器を1つ選びましょう。2小節のあと、もう一度始まって、ほかの楽器も加わります。自分の声部についていきましょう。スマートフォンのスピーカーより、ヘッドホンのほうがベースを聴き取りやすくなります。</p>
+          <p><strong>ベース</strong> · 4つの低い音をいっしょにハミングしましょう。最後の音は、どちらへ跳びますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>ベース、次にバンド</span><span class="demo-action">再生</span></button>
+          <p><strong>ドラム</strong> · 低い音で膝を叩き、明るい音で手を叩きましょう。バンドが加わっても、交互に続けられますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>ドラム、次にバンド</span><span class="demo-action">再生</span></button>
+          <p><strong>ピアノ</strong> · 最初の4つの音に合わせて、指を机の上で歩かせましょう。次のまとまりが、また低いところから始まるのが聞こえますか？</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>ピアノ、次にバンド</span><span class="demo-action">再生</span></button>
+        </div>
+
+        <h3>今度は、目印なしで</h3>
+        <p>はじめに聴いたのと同じミックスです。最後までベースを追いましょう。ベースとストリングスは、最後の音で同じ方向へ動きますか？</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>もう一度バンドを聴く</span><span class="demo-action">再生</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>最後の2つの音を比べる</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>ベースは<strong>上へ</strong>跳びます。少しあとに、ストリングスがもう1歩<strong>下へ</strong>進みます。例を2回鳴らして、それぞれの動きを、1つずつ手で空中に描いてみましょう。</p>
+          </div>
+        </details>
+
+        <h3>好きな曲で試してみる</h3>
+        <p>いっしょに歌えるサビを選びます。1回目は、ベースのリズムだけを叩きます。2回目は、いっしょに歌います。自分が長い音を伸ばしている間、ベースがおもしろい動きをするのはどこですか？</p>
+        <p>方向も、楽器を聴き取る助けになります。<strong>ステレオ音場と定位</strong>の練習では、ヘッドホンで、楽器が左右のどこにあるかを聴き分けます。</p>
       </div>`
   }))
 });

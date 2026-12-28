@@ -59,7 +59,7 @@ function formatStudioDb(db, { showPlus = true, decimals = null } = {}) {
   const digits = decimals !== null ? decimals : (isInt ? 0 : 1);
   const rawNum = abs.toFixed(digits);
   const lang = typeof state !== "undefined" ? (state.settings?.language || "de") : "de";
-  const usesDot = lang === "en" || lang === "ur" || lang === "ar";
+  const usesDot = lang === "en" || lang === "ur" || lang === "ar" || lang === "ja";
   const numStr = usesDot ? rawNum : rawNum.replace(".", ",");
   const sign = n < 0 ? "\u2212" : (showPlus ? "+" : "");
   return `${sign}${numStr}\u00A0dB`;

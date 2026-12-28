@@ -19,7 +19,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
     sv: "Orkester, band & ensembler",
     el: "Ορχήστρες, μπάντες και σύνολα",
     fi: "Orkesterit, bändit ja yhtyeet",
-    pt: "Orquestras, bandas e conjuntos"
+    pt: "Orquestras, bandas e conjuntos",
+    ja: "オーケストラ、バンド、アンサンブル"
   }),
   subtitle: text({
     "de": "Warum verschiedene Instrumente zusammen nicht im Klangbrei versinken",
@@ -38,7 +39,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
     sv: "Varför dussintals instrument tillsammans låter klart i stället för grötigt",
     el: "Γιατί δεκάδες όργανα μαζί ακούγονται καθαρά και δεν γίνονται λάσπη",
     fi: "Miksi kymmenet soittimet kuulostavat yhdessä selkeiltä eivätkä puuroudu",
-    pt: "Por que dezenas de instrumentos juntos continuam claros em vez de embolar"
+    pt: "Por que dezenas de instrumentos juntos continuam claros em vez de embolar",
+    ja: "何十もの楽器が同時に鳴っても、濁らないのはなぜか"
   }),
   icon: variants({de: "inst-ensembles"}),
   intro: {
@@ -59,7 +61,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       sv: "Arrangemang & frekvensutrymme",
       el: "Ενορχήστρωση και χώρος συχνοτήτων",
       fi: "Sovitus ja taajuustila",
-      pt: "Arranjo e espaço de frequências"
+      pt: "Arranjo e espaço de frequências",
+      ja: "編曲と周波数の場所"
     }),
     tagClass: "tag-peach",
     chip: text({
@@ -79,7 +82,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       sv: "Arbetsfördelning i klangen",
       el: "Καταμερισμός εργασίας στον ήχο",
       fi: "Soinnin työnjako",
-      pt: "Divisão de tarefas no som"
+      pt: "Divisão de tarefas no som",
+      ja: "音の役割分担"
     }),
     heading: text({
       "de": "Das Geheimnis guter Besetzungen: Frequenz + Rolle",
@@ -98,7 +102,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       sv: "Hemligheten bakom bra instrumentation: frekvens + roll",
       el: "Το μυστικό της καλής ενορχήστρωσης: συχνότητα + ρόλος",
       fi: "Hyvän soitinnuksen salaisuus: taajuus + tehtävä",
-      pt: "O segredo da boa instrumentação: frequência + função"
+      pt: "O segredo da boa instrumentação: frequência + função",
+      ja: "良い楽器の組み合わせの秘密：周波数＋役割"
     }),
     body: text({
       "de": "Wenn 80 Personen im Sinfonieorchester oder 5 Musiker einer Rockband gleichzeitig spielen, muss jedes Instrument seinen eigenen <strong>Frequenzbereich</strong> (Tiefen, Mitten, Höhen) und seine eigene <strong>rhythmische oder harmonische Aufgabe</strong> übernehmen. Genau danach sind historisch alle großen Besetzungen gewachsen.",
@@ -117,7 +122,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       sv: "När 80 symfonimusiker eller 5 rockmusiker spelar samtidigt måste varje instrument ha sin egen <strong>frekvensfil</strong> (botten, mellanregister, höjd) och en tydlig <strong>rytmisk eller harmonisk uppgift</strong>. Alla klassiska ensembler har utvecklats för att lösa precis det pusslet.",
       el: "Όταν παίζουν μαζί 80 άτομα σε μια συμφωνική ορχήστρα ή 5 σε μια ροκ μπάντα, κάθε όργανο χρειάζεται τη δική του <strong>λωρίδα συχνοτήτων</strong> (χαμηλά, μεσαία, ψηλά) και έναν καθαρό <strong>ρυθμικό ή αρμονικό ρόλο</strong>. Κάθε κλασικό σύνολο εξελίχθηκε για να λύσει ακριβώς αυτόν τον γρίφο.",
       fi: "Kun 80 orkesterisoittajaa tai 5 rockbändin jäsentä soittaa yhtä aikaa, jokainen soitin tarvitsee oman <strong>taajuuskaistansa</strong> (bassot, keskialue, diskantti) ja selvän <strong>rytmisen tai harmonisen tehtävän</strong>. Jokainen klassinen kokoonpano on kehittynyt ratkaisemaan juuri tämän pulman.",
-      pt: "Quando 80 músicos de orquestra ou 5 de uma banda de rock tocam juntos, cada instrumento precisa da sua própria <strong>faixa de frequências</strong> (graves, médios, agudos) e de uma <strong>função rítmica ou harmônica</strong> clara. Toda formação clássica nasceu para resolver exatamente esse quebra-cabeça."
+      pt: "Quando 80 músicos de orquestra ou 5 de uma banda de rock tocam juntos, cada instrumento precisa da sua própria <strong>faixa de frequências</strong> (graves, médios, agudos) e de uma <strong>função rítmica ou harmônica</strong> clara. Toda formação clássica nasceu para resolver exatamente esse quebra-cabeça.",
+      ja: "80人のオーケストラでも、5人のロックバンドでも、同時に演奏するときは、それぞれの楽器に<strong>自分の周波数の場所</strong>（低音、中音、高音）と、はっきりした<strong>リズムや和声の役割</strong>が必要です。定番の編成はどれも、この難題を解くために生まれました。"
     })
   },
   items: [
@@ -139,7 +145,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Symfoniorkestern (~70–100 musiker)",
         el: "Η συμφωνική ορχήστρα (~70–100 άτομα)",
         fi: "Sinfoniaorkesteri ( 70–100 soittajaa)",
-        pt: "A orquestra sinfônica ( 70–100 músicos)"
+        pt: "A orquestra sinfônica ( 70–100 músicos)",
+        ja: "交響楽団（約70〜100人）"
       }),
       icon: variants({de: "inst-orchestra"}),
       tag: text({
@@ -159,7 +166,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "4 klassiska grupper",
         el: "4 κλασικές οικογένειες",
         fi: "4 klassista ryhmää",
-        pt: "4 famílias clássicas"
+        pt: "4 famílias clássicas",
+        ja: "伝統的な4つの楽器群"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -179,7 +187,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Kontrabas till piccolahöjd (ca 28 Hz – > 4 kHz)",
         el: "Από τα χαμηλά του κοντραμπάσου ως τη λάμψη του πίκολο (~28 Hz – > 4 kHz)",
         fi: "Kontrabasson syvyyksistä pikkolon loistoon ( 28 Hz – > 4 kHz)",
-        pt: "Do subgrave do contrabaixo ao brilho do piccolo ( 28 Hz – > 4 kHz)"
+        pt: "Do subgrave do contrabaixo ao brilho do piccolo ( 28 Hz – > 4 kHz)",
+        ja: "コントラバスの重低音からピッコロの輝きまで（約28 Hz〜4 kHz以上）"
       }),
       tuning: text({
         "de": "Einheits-Kammerton a¹ = 440 bis 443 Hz",
@@ -198,7 +207,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Gemensam kammarton a¹ = 440 till 443 Hz",
         el: "Κούρδισμα λα4 = 440–443 Hz",
         fi: "Viritysääni a¹ = 440–443 Hz",
-        pt: "Lá de concerto (A4) = 440–443 Hz"
+        pt: "Lá de concerto (A4) = 440–443 Hz",
+        ja: "チューニングのA4＝440〜443 Hz"
       }),
       role: text({
         "de": "Maximale Dynamik- & Klangfarbenpalette",
@@ -217,7 +227,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Störst dynamik & klangpalett",
         el: "Τεράστιο δυναμικό εύρος και παλέτα ορχηστρικών χρωμάτων",
         fi: "Valtava dynamiikka ja orkesterin väripaletti",
-        pt: "Enorme amplitude dinâmica e paleta de cores orquestrais"
+        pt: "Enorme amplitude dinâmica e paleta de cores orquestrais",
+        ja: "大きな強弱の幅と、多彩な音色"
       }),
       earTip: text({
         "de": "Breiter, tragender Streicher-Teppich als Basis, darüber gezielte Holzbläser-Farben und glanzvolle Blech-Höhepunkte.",
@@ -236,7 +247,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "En bred, bärande stråkbädd som grund, med tydliga träblåsfärger och strålande bleckhöjdpunkter ovanpå.",
         el: "Ένα πλατύ στρώμα εγχόρδων ως βάση και από πάνω ξεχωριστά χρώματα ξύλινων και λαμπερές κορυφώσεις χάλκινων.",
         fi: "Leveä, pitkä jousimatto perustana, sen päällä puupuhaltimien selkeät värit ja vaskien säteilevät huipennukset.",
-        pt: "Um tapete largo de cordas como base, com cores distintas das madeiras e clímax radiantes dos metais por cima."
+        pt: "Um tapete largo de cordas como base, com cores distintas das madeiras e clímax radiantes dos metais por cima.",
+        ja: "広く持続する弦の響きを土台に、個性的な木管の色彩と、輝かしい金管のクライマックスが重なります。"
       }),
       desc: text({
         "de": "Warum sitzen im Orchester über 50 Streicher neben nur je 2–4 Holz- und Blechbläsern? Weil eine einzige Trompete oder Posaune lauter schmettert als viele Violinen zusammen! Die großen Streichergruppen bilden das weiche, flächendeckende <em>Fundament</em>, während die individuell gefärbten Holzbläser Akzente setzen, das Blech glanzvolle Höhepunkte türmt und Pauke/Schlagwerk rhythmische Dramatik liefern.",
@@ -255,7 +267,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Varför sitter det över 50 stråkmusiker i orkestern men bara 2–4 av varje träblås- och bleckblåsinstrument? För att en enda trumpet eller trombon låter starkare än många fioler tillsammans! De stora stråkgrupperna bildar den mjuka, heltäckande <em>grunden</em>, medan träblåset med sina egna färger sätter accenter, blecket bygger glansfulla höjdpunkter och pukor och slagverk står för den rytmiska dramatiken.",
         el: "Γιατί κάθονται πάνω από 50 έγχορδα απέναντι σε μόλις 2–4 ξύλινα ή χάλκινα; Επειδή μία μόνο τρομπέτα διαπερνά δέκα βιολιά! Οι μεγάλες ομάδες εγχόρδων υφαίνουν το ζεστό <em>ύφασμα</em>, τα ξύλινα σχεδιάζουν ευκίνητες μελωδίες, τα χάλκινα υψώνουν μεγάλες κορυφώσεις και τα τύμπανα με τα κρουστά δίνουν δράμα.",
         fi: "Miksi yli 50 jousisoittajaa istuu vain 2–4 puhaltajan rinnalla kutakin soitinta kohti? Koska yksi trumpetti kuuluu suoraan kymmenen viulun läpi! Suuret jousiryhmät kutovat lämpimän, kannattelevan <em>kudoksen</em>, puupuhaltimet piirtävät ketteriä melodioita yksittäisinä ääninä, vasket nostavat komeat huipennukset ja patarummut ja lyömäsoittimet luovat dramatiikkaa.",
-        pt: "Por que mais de 50 músicos de cordas diante de só 2–4 de cada sopro? Porque um único trompete atravessa dez violinos sem esforço! As cordas, em grande número, tecem o <em>tapete</em> quente e contínuo; as madeiras, solistas, desenham melodias ágeis; os metais erguem clímax imponentes; e tímpanos &amp; percussão dão drama."
+        pt: "Por que mais de 50 músicos de cordas diante de só 2–4 de cada sopro? Porque um único trompete atravessa dez violinos sem esforço! As cordas, em grande número, tecem o <em>tapete</em> quente e contínuo; as madeiras, solistas, desenham melodias ágeis; os metais erguem clímax imponentes; e tímpanos &amp; percussão dão drama.",
+        ja: "弦楽器が50人以上いるのに、管楽器は種類ごとに2〜4人だけ。なぜでしょう？ トランペット1本は、10本のヴァイオリンを楽々と突き抜けるからです！ 大人数の弦楽器が、温かく続く<em>布地</em>を織り、木管が軽やかな旋律を描き、金管が大きなクライマックスを築き、ティンパニと打楽器がドラマを動かします。"
       }),
       demos: [
         {
@@ -276,7 +289,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             sv: "Stråkmatta + bleckfanfar",
             el: "Χαλί εγχόρδων + φανφάρα χάλκινων",
             fi: "Jousimatto + vaskifanfaari",
-            pt: "Tapete de cordas + fanfarra de metais"
+            pt: "Tapete de cordas + fanfarra de metais",
+            ja: "弦の響き＋金管のファンファーレ"
           }),
           ensembleKey: "ens-orchestra"
         }
@@ -300,7 +314,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Kammarmusik (stråkkvartett & blåskvintett)",
         el: "Μουσική δωματίου (κουαρτέτο εγχόρδων και κουιντέτο πνευστών)",
         fi: "Kamarimusiikki (jousikvartetti ja puhallinkvintetti)",
-        pt: "Música de câmara (quarteto de cordas e quinteto de sopros)"
+        pt: "Música de câmara (quarteto de cordas e quinteto de sopros)",
+        ja: "室内楽（弦楽四重奏と木管五重奏）"
       }),
       icon: variants({de: "inst-quartet"}),
       tag: text({
@@ -320,7 +335,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Solistisk genomskinlighet",
         el: "Διαφάνεια με σολιστικές φωνές",
         fi: "Solistinen läpikuultavuus",
-        pt: "Transparência solista"
+        pt: "Transparência solista",
+        ja: "一人ひとりが聞こえる透明感"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -340,7 +356,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "4 till 5 likvärdiga stämmor",
         el: "4–5 ισότιμες φωνές που συζητούν",
         fi: "4–5 tasavertaista ääntä",
-        pt: "4 a 5 vozes de igual importância"
+        pt: "4 a 5 vozes de igual importância",
+        ja: "4〜5つの対等な声部の対話"
       }),
       tuning: text({
         "de": "Reine Intonation im Zusammenspiel",
@@ -359,7 +376,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Ren intonation i samspelet",
         el: "Καθαρή τονική ακρίβεια μέσα από το κοινό παίξιμο",
         fi: "Puhdas intonaatio yhteissoitossa",
-        pt: "Afinação pura, ajustada em conjunto"
+        pt: "Afinação pura, ajustada em conjunto",
+        ja: "合奏の中で合わせる純正な音程"
       }),
       role: text({
         "de": "Feines Wechselgespräch wie im Chorsatz",
@@ -378,7 +396,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Fint samtal som i körsats",
         el: "Στενή συνεννόηση, όπως σε τετράφωνο τραγούδι SATB",
         fi: "Läheistä yhteissoittoa kuin neliäänisessä kuorossa (SATB)",
-        pt: "Diálogo íntimo, como no canto a quatro vozes (SATB)"
+        pt: "Diálogo íntimo, como no canto a quatro vozes (SATB)",
+        ja: "混声四部合唱のような、親密なやりとり"
       }),
       earTip: text({
         "de": "Jede einzelne Stimme bleibt glasklar verfolgbar – wie ein Gespräch unter vier gleichberechtigten Personen.",
@@ -397,7 +416,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Varje enskild stämma går hela tiden att följa kristallklart, som ett förtroligt samtal mellan fyra jämlikar.",
         el: "Κάθε φωνή ακολουθείται πεντακάθαρα, σαν ήρεμη συζήτηση ανάμεσα σε τέσσερις ισότιμους συνομιλητές.",
         fi: "Jokaista ääntä voi seurata kristallinkirkkaasti – kuin neljän tasavertaisen läheistä keskustelua.",
-        pt: "Cada voz se acompanha com clareza cristalina, como uma conversa íntima entre quatro iguais."
+        pt: "Cada voz se acompanha com clareza cristalina, como uma conversa íntima entre quatro iguais.",
+        ja: "どの声部も、はっきり追うことができます。4人の対等な親しい会話のようです。"
       }),
       desc: text({
         "de": "Im klassischen <strong>Streichquartett</strong> (2 Violinen, Viola, Cello) bilden die vier Instrumente exakt das Gegenstück zum vierstimmigen SATB-Chor: homogen im Klang, maximal durchsichtig und beweglich. Im <strong>Bläserquintett</strong> (Flöte, Oboe, Klarinette, Fagott + Waldhorn!) reizt genau das Gegenteil: fünf völlig unterschiedliche Klangfarben verschmelzen durch das vermittelnde Horn.",
@@ -416,7 +436,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "En klassisk <strong>stråkkvartett</strong> (2 violiner, viola, cello) fungerar som en fyrstämmig kör: enhetlig klang, full klarhet och livlig kontrapunkt. <strong>Blåskvintetten</strong> (flöjt, oboe, klarinett, fagott + valthorn!) gör precis tvärtom: fem starkt kontrasterande röster som det varma hornet binder ihop.",
         el: "Ένα κλασικό <strong>κουαρτέτο εγχόρδων</strong> (2 βιολιά, βιόλα, τσέλο) μοιάζει με τετράφωνη χορωδία: ενιαίο ηχόχρωμα, απόλυτη καθαρότητα και ευέλικτη αντίστιξη. Το <strong>κουιντέτο πνευστών</strong> (φλάουτο, όμποε, κλαρινέτο, φαγκότο + κόρνο!) κάνει το ακριβώς αντίθετο: πέντε διαφορετικές φωνές που τις δένει ομαλά το ζεστό κόρνο.",
         fi: "Klassinen <strong>jousikvartetti</strong> (2 viulua, alttoviulu, sello) vastaa neliäänistä kuoroa: yhtenäinen sointi, terävä selkeys ja ketterä kontrapunkti. <strong>Puhallinkvintetti</strong> (huilu, oboe, klarinetti, fagotti + käyrätorvi!) on täsmälleen päinvastainen – viisi erilaista ääntä, jotka lämmin käyrätorvi sulattaa yhteen.",
-        pt: "O <strong>quarteto de cordas</strong> clássico (2 violinos, viola, violoncelo) corresponde ao coro a quatro vozes: timbre unificado, clareza total e contraponto ágil. O <strong>quinteto de sopros</strong> (flauta, oboé, clarinete, fagote + trompa!) aposta no contrário: cinco vozes contrastantes, unidas com suavidade pela trompa quente."
+        pt: "O <strong>quarteto de cordas</strong> clássico (2 violinos, viola, violoncelo) corresponde ao coro a quatro vozes: timbre unificado, clareza total e contraponto ágil. O <strong>quinteto de sopros</strong> (flauta, oboé, clarinete, fagote + trompa!) aposta no contrário: cinco vozes contrastantes, unidas com suavidade pela trompa quente.",
+        ja: "定番の<strong>弦楽四重奏</strong>（ヴァイオリン2、ヴィオラ、チェロ）は、四部合唱によく似ています。音色がそろい、線がはっきりし、対位法も軽やかです。<strong>木管五重奏</strong>（フルート、オーボエ、クラリネット、ファゴット、そしてホルン！）はその正反対で、5つの対照的な声を、温かいホルンが1つに溶け合わせます。"
       }),
       demos: [
         {
@@ -437,7 +458,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             sv: "Stråkkvartett (4 stämmor byggs upp)",
             el: "Κουαρτέτο εγχόρδων (4 φωνές που μπαίνουν μία μία)",
             fi: "Jousikvartetti (4 ääntä kasvaa yhteen)",
-            pt: "Quarteto de cordas (4 vozes entrando)"
+            pt: "Quarteto de cordas (4 vozes entrando)",
+            ja: "弦楽四重奏（4つの声が重なる）"
           }),
           ensembleKey: "ens-quartet"
         }
@@ -461,7 +483,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Storband & jazzcombo",
         el: "Big band και κόμπο της τζαζ",
         fi: "Big band ja jazzkokoonpano",
-        pt: "Big band e combo de jazz"
+        pt: "Big band e combo de jazz",
+        ja: "ビッグバンドとジャズコンボ"
       }),
       icon: variants({de: "inst-bigband"}),
       tag: text({
@@ -481,7 +504,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Kompsektion och blåssektion",
         el: "Ρυθμική ομάδα και πνευστά",
         fi: "Rytmiryhmä ja puhallinsektio",
-        pt: "Seção rítmica e naipe de sopros"
+        pt: "Seção rítmica e naipe de sopros",
+        ja: "リズムセクションとホーンセクション"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -501,7 +525,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Tät jazzsats (blockvoicings)",
         el: "Πυκνή γραφή για ομάδες στην τζαζ (block voicings)",
         fi: "Tiivis jazzin sektiokirjoitus (block voicing)",
-        pt: "Escrita fechada de naipe (block voicings)"
+        pt: "Escrita fechada de naipe (block voicings)",
+        ja: "ジャズの密なセクション書法（ブロックヴォイシング）"
       }),
       tuning: text({
         "de": "Swing-Phrasierung & Call-and-Response",
@@ -520,7 +545,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Swingfrasering & call and response",
         el: "Φρασεολογία του swing και κάλεσμα με απάντηση",
         fi: "Swingfraseeraus sekä kutsu ja vastaus",
-        pt: "Fraseado de swing e pergunta e resposta"
+        pt: "Fraseado de swing e pergunta e resposta",
+        ja: "スウィングの歌い方とコール＆レスポンス"
       }),
       role: text({
         "de": "Antrieb durch Walking Bass/Drums + Bläser-Riffs",
@@ -539,7 +565,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Drivande walking bass & trummor under täta blåsackord",
         el: "Walking bass και ντραμς που σπρώχνουν κάτω από στοιβαγμένα πνευστά",
         fi: "Eteenpäin vievä walking bass ja rummut pinottujen puhaltimien alla",
-        pt: "Walking bass e bateria conduzem sob os sopros em bloco"
+        pt: "Walking bass e bateria conduzem sob os sopros em bloco",
+        ja: "積み重なった管楽器の下で進む、ウォーキングベースとドラム"
       }),
       earTip: text({
         "de": "Durchlaufender Swing-Puls von Becken & Walking Bass unter präzisen, synkopierten Bläser-Einwürfen.",
@@ -558,7 +585,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "En oavbruten swingpuls från ridecymbal och walking bass under täta, synkoperade blåsinsatser.",
         el: "Συνεχής παλμός swing από ride και walking bass κάτω από κοφτά, συγκοπτόμενα χτυπήματα των πνευστών.",
         fi: "Ride-symbaalin ja walking bassin jatkuva swingsyke tiiviiden, synkopoitujen puhallinaksenttien alla.",
-        pt: "Pulso contínuo de swing no prato de condução e no walking bass, sob ataques sincopados e precisos dos sopros."
+        pt: "Pulso contínuo de swing no prato de condução e no walking bass, sob ataques sincopados e precisos dos sopros.",
+        ja: "ライドシンバルとウォーキングベースの途切れないスウィングの上に、歯切れのよいシンコペーションの管楽器が飛び込みます。"
       }),
       desc: text({
         "de": "Eine klassische Bigband teilt sich klar auf: Die <strong>Rhythmusgruppe</strong> (Schlagzeug, Kontra-/E-Bass, Piano, Gitarre) liefert durchgehend Puls, Harmoniegerüst und Swing. Gegenüber steht die <strong>Horn-Section</strong> aus bis zu 5 Saxophonen, 4 Posaunen und 4 Trompeten, die sich in kompakten, reibungsreichen Jazz-Akkorden (<em>Drop-2-Voicings</em>) musikalische Bälle zuwerfen.",
@@ -577,7 +605,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Storbandet delas tydligt i två läger: <strong>kompsektionen</strong> (trummor, kontrabas/elbas, piano, gitarr) står för groove, swing och ackord utan uppehåll, medan <strong>blåssektionen</strong> (5 saxofoner, 4 tromboner, 4 trumpeter) kastar kraftiga jazzvoicings (som <em>drop 2-ackord</em>) mellan sig i medryckande call and response.",
         el: "Οι big bands χωρίζονται καθαρά στα δύο: η <strong>ρυθμική ομάδα</strong> (ντραμς, κοντραμπάσο ή μπάσο, πιάνο, κιθάρα) δίνει ασταμάτητο γκρουβ, swing και συγχορδίες, ενώ τα <strong>πνευστά</strong> (5 σαξόφωνα, 4 τρομπόνια, 4 τρομπέτες) πετούν το ένα στο άλλο δυνατά voicings της τζαζ (όπως συγχορδίες <em>drop-2</em>) σε συναρπαστικό κάλεσμα και απάντηση.",
         fi: "Big band jakautuu selvästi kahtia: <strong>rytmiryhmä</strong> (rummut, kontra- tai sähköbasso, piano, kitara) tuottaa jatkuvan grooven, swingin ja soinnut, ja <strong>puhallinsektio</strong> (5 saksofonia, 4 pasuunaa, 4 trumpettia) heittelee iskeviä jazzhajotuksia (kuten <em>drop 2 -sointuja</em>) jännittävänä kutsuna ja vastauksena.",
-        pt: "A big band se divide com clareza em duas partes: a <strong>seção rítmica</strong> (bateria, contrabaixo/baixo elétrico, piano, guitarra) garante groove, swing e harmonia sem parar, e o <strong>naipe de sopros</strong> (5 saxofones, 4 trombones, 4 trompetes) troca voicings de jazz cheios de punch (como <em>acordes drop 2</em>) em um jogo eletrizante de pergunta e resposta."
+        pt: "A big band se divide com clareza em duas partes: a <strong>seção rítmica</strong> (bateria, contrabaixo/baixo elétrico, piano, guitarra) garante groove, swing e harmonia sem parar, e o <strong>naipe de sopros</strong> (5 saxofones, 4 trombones, 4 trompetes) troca voicings de jazz cheios de punch (como <em>acordes drop 2</em>) em um jogo eletrizante de pergunta e resposta.",
+        ja: "ビッグバンドは2つに分かれます。<strong>リズムセクション</strong>（ドラム、コントラバスかエレキベース、ピアノ、ギター）は、グルーヴ、スウィング、コード進行を絶えず送り出します。<strong>ホーンセクション</strong>（サックス5、トロンボーン4、トランペット4）は、力強いジャズのヴォイシング（<em>ドロップ2</em>など）を、コール＆レスポンスで投げ合います。"
       }),
       demos: [
         {
@@ -598,7 +627,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             sv: "Storband (walking bass + blåssektion)",
             el: "Big band (walking bass + πνευστά)",
             fi: "Big band (walking bass + puhallinsektio)",
-            pt: "Big band (walking bass + naipe de sopros)"
+            pt: "Big band (walking bass + naipe de sopros)",
+            ja: "ビッグバンド（ウォーキングベース＋ホーンセクション）"
           }),
           ensembleKey: "ens-bigband"
         }
@@ -622,7 +652,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Modernt pop-, rock- & funkband",
         el: "Σύγχρονη μπάντα ποπ, ροκ και funk",
         fi: "Moderni pop-, rock- ja funkbändi",
-        pt: "Banda moderna de pop, rock e funk"
+        pt: "Banda moderna de pop, rock e funk",
+        ja: "現代のポップス、ロック、ファンクのバンド"
       }),
       icon: variants({de: "inst-rockband"}),
       tag: text({
@@ -642,7 +673,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Tydlig rollfördelning",
         el: "Ξεκάθαροι ρόλοι στον ήχο",
         fi: "Selkeä työnjako",
-        pt: "Papéis sonoros bem divididos"
+        pt: "Papéis sonoros bem divididos",
+        ja: "はっきり分けた音の居場所"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -662,7 +694,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Subbotten till sångens närvaroområde",
         el: "Από τα υπομπάσα ως τον αέρα της φωνής",
         fi: "Alabassosta laulun läsnäoloon ja ilmaan",
-        pt: "Do chão do subgrave ao ar da voz"
+        pt: "Do chão do subgrave ao ar da voz",
+        ja: "サブベースの床から、声の明るさと空気感まで"
       }),
       tuning: text({
         "de": "Tightes Timing zwischen Kick & Bass",
@@ -681,7 +714,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Tajt timing mellan bastrumma & bas",
         el: "Κλειδωμένο pocket ανάμεσα σε kick και μπάσο",
         fi: "Basari ja basso lukittuvat yhteen",
-        pt: "Pocket fechado entre bumbo e baixo"
+        pt: "Pocket fechado entre bumbo e baixo",
+        ja: "キックとベースのそろったグルーヴ"
       }),
       role: text({
         "de": "Groove, eingängige Hooks & Gesangsfokus",
@@ -700,7 +734,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Groove, hookar som fastnar & fokus på sången",
         el: "Σφιχτό γκρουβ, αξέχαστα hook και καθαρό φως στη φωνή",
         fi: "Tiivis groove, mieleen jäävät koukut ja laulu selvästi keskiössä",
-        pt: "Groove firme, ganchos marcantes e destaque claro para a voz"
+        pt: "Groove firme, ganchos marcantes e destaque claro para a voz",
+        ja: "締まったグルーヴ、耳に残るフック、声に当たるスポットライト"
       }),
       earTip: text({
         "de": "Kick & E-Bass schweißen den Boden zusammen, Snare markiert 2 & 4, Tasten/Gitarren füllen die Mitten mit Raum für Gesang.",
@@ -719,7 +754,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Bastrumma och elbas smälter ihop till ett fundament, virveln markerar 2 & 4, och klaviatur/gitarr fyller mellanregistret med plats för sången.",
         el: "Kick και ηλεκτρικό μπάσο γίνονται ένα πάτωμα, το snare χτυπά στο 2 και στο 4, πλήκτρα και κιθάρες γεμίζουν τις μεσαίες και αφήνουν χώρο για τη φωνή.",
         fi: "Basari ja sähköbasso hitsaavat pohjan yhteen, virveli merkitsee 2:n ja 4:n, ja koskettimet ja kitarat täyttävät keskialueen mutta jättävät tilaa laululle.",
-        pt: "Bumbo e baixo elétrico formam um só chão, a caixa marca os tempos 2 e 4, e teclados e guitarras preenchem os médios, com espaço para a voz."
+        pt: "Bumbo e baixo elétrico formam um só chão, a caixa marca os tempos 2 e 4, e teclados e guitarras preenchem os médios, com espaço para a voz.",
+        ja: "キックとエレキベースが土台を1つにまとめ、スネアが2拍目と4拍目を刻み、キーボードとギターが、声の場所を残しながら中音域を埋めます。"
       }),
       desc: text({
         "de": "<strong>Bassdrum + E-Bass (oder 808)</strong> teilen sich den Bassbereich (40–250 Hz) als gemeinsamer Motor. <strong>Snare & Hi-Hat</strong> spannen das rhythmische Netz. <strong>Gitarren, Klavier oder Synths</strong> besetzen den warmen Mittelbereich (300 Hz – 3 kHz) – und halten sich bei der Strophe oft zurück, um dem <strong>Gesang</strong> in der Präsenz-Mitte (1–4 kHz) Luft zu lassen.",
@@ -738,7 +774,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "<strong>Bastrumma + bas (eller 808)</strong> låser ihop botten (40–250 Hz). <strong>Virvel &amp; hi-hat</strong> ger den rytmiska ramen. <strong>Gitarrer, klaviatur eller syntar</strong> fyller det varma mellanregistret (300 Hz – 3 kHz) men drar sig tillbaka i versen, så att <strong>huvudsången</strong> (1–4 kHz) får luft.",
         el: "<strong>Kick + μπάσο (ή 808)</strong> κλειδώνουν στα χαμηλά (40–250 Hz). <strong>Snare και hi-hat</strong> ορίζουν το ρυθμικό πλαίσιο. <strong>Κιθάρες, πλήκτρα ή συνθεσάιζερ</strong> γεμίζουν τις ζεστές μεσαίες (300 Hz – 3 kHz), αλλά κάνουν πίσω στα κουπλέ για να έχει χώρο να ανασάνει η <strong>κύρια φωνή</strong> (1–4 kHz).",
         fi: "<strong>Basari + sähköbasso (tai 808)</strong> lukittuvat yhteen matalalla (40–250 Hz). <strong>Virveli ja hi-hat</strong> napsauttavat rytmin kehyksen. <strong>Kitarat, koskettimet tai syntetisaattorit</strong> täyttävät lämpimän keskialueen (300 Hz – 3 kHz) mutta väistävät säkeistöissä kohteliaasti, jotta <strong>päälaululle</strong> (1–4 kHz) jää avointa hengitystilaa.",
-        pt: "<strong>Bumbo + baixo (ou 808)</strong> travam juntos no pocket do grave (40–250 Hz). <strong>Caixa &amp; chimbal</strong> dão a moldura rítmica. <strong>Guitarras, teclados ou sintetizadores</strong> preenchem os médios quentes (300 Hz – 3 kHz) e recuam com educação nas estrofes, para deixar espaço de respiração à <strong>voz principal</strong> (1–4 kHz)."
+        pt: "<strong>Bumbo + baixo (ou 808)</strong> travam juntos no pocket do grave (40–250 Hz). <strong>Caixa &amp; chimbal</strong> dão a moldura rítmica. <strong>Guitarras, teclados ou sintetizadores</strong> preenchem os médios quentes (300 Hz – 3 kHz) e recuam com educação nas estrofes, para deixar espaço de respiração à <strong>voz principal</strong> (1–4 kHz).",
+        ja: "<strong>キック＋ベース（または808）</strong>が、低音（40〜250 Hz）でぴったりそろいます。<strong>スネアとハイハット</strong>が、リズムの枠を刻みます。<strong>ギター、キーボード、シンセ</strong>は、温かい中音域（300 Hz〜3 kHz）を埋め、Aメロでは一歩下がって、<strong>リードボーカル</strong>（1〜4 kHz）に場所を空けます。"
       }),
       demos: [
         {
@@ -759,7 +796,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             sv: "Bandgroove (trummor + bas + piano)",
             el: "Γκρουβ μπάντας (ντραμς + μπάσο + πιάνο)",
             fi: "Bändigroove (rummut + basso + piano)",
-            pt: "Groove de banda (bateria + baixo + piano)"
+            pt: "Groove de banda (bateria + baixo + piano)",
+            ja: "バンドのグルーヴ（ドラム＋ベース＋ピアノ）"
           }),
           ensembleKey: "ens-rockband"
         }
@@ -783,7 +821,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Kör & vokalensemble (SATB)",
         el: "Χορωδία και φωνητικό σύνολο (SATB)",
         fi: "Kuoro ja lauluyhtye (SATB)",
-        pt: "Coro e conjunto vocal (SATB)"
+        pt: "Coro e conjunto vocal (SATB)",
+        ja: "合唱と声のアンサンブル（混声四部）"
       }),
       icon: variants({de: "inst-choir-ensemble"}),
       tag: text({
@@ -803,7 +842,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Rösten som instrument",
         el: "Οι φωνές ως όργανο",
         fi: "Äänet soittimena",
-        pt: "Vozes como instrumento"
+        pt: "Vozes como instrumento",
+        ja: "楽器としての声"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -823,7 +863,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Bas E till sopran c³ (SATB)",
         el: "Μπάσος Μι2 έως σοπράνο Ντο6 (SATB)",
         fi: "Bassosta E sopraanon c³:een (SATB)",
-        pt: "Do baixo E2 ao soprano C6 (SATB)"
+        pt: "Do baixo E2 ao soprano C6 (SATB)",
+        ja: "バスのE2からソプラノのC6まで（混声四部）"
       }),
       tuning: text({
         "de": "Flexible reine Intonation ohne feste Tasten",
@@ -842,7 +883,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Flexibel ren intonation utan fasta tangenter",
         el: "Ευέλικτη, καθαρή τονική ακρίβεια χωρίς σταθερά πλήκτρα",
         fi: "Joustava, puhdas intonaatio ilman kiinteitä koskettimia",
-        pt: "Afinação pura flexível, sem teclas fixas"
+        pt: "Afinação pura flexível, sem teclas fixas",
+        ja: "鍵盤に縛られない、柔軟で純正な音程"
       }),
       role: text({
         "de": "Reine Akkordverschmelzung, Text & menschliche Wärme",
@@ -861,7 +903,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Tät ackordklang, text & mänsklig värme",
         el: "Ομαλό δέσιμο συγχορδιών, λόγος και ανθρώπινη ζεστασιά",
         fi: "Saumaton sointujen yhteissointi, sanat ja inhimillinen lämpö",
-        pt: "Acordes unidos, texto e calor humano"
+        pt: "Acordes unidos, texto e calor humano",
+        ja: "溶け合う和音、言葉、人の温かさ"
       }),
       earTip: text({
         "de": "Nahtlose Verschmelzung von Sopran, Alt, Tenor und Bass – im A-cappella-Klang oft reiner und strahlender als Tasteninstrumente.",
@@ -880,7 +923,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "Tät blandning av sopran, alt, tenor och bas. A cappella ofta renare och mer lysande än något klaviaturinstrument.",
         el: "Ομαλό δέσιμο σοπράνο, άλτο, τενόρου και μπάσου. A cappella συχνά πιο καθαρό και πιο λαμπερό από κάθε πληκτροφόρο.",
         fi: "Sopraanon, alton, tenorin ja basson saumaton yhteissointi – a cappella usein puhtaampi ja säteilevämpi kuin mikään kosketinsoitin.",
-        pt: "Fusão perfeita de soprano, contralto, tenor e baixo. A cappella, muitas vezes mais pura e radiante que qualquer teclado."
+        pt: "Fusão perfeita de soprano, contralto, tenor e baixo. A cappella, muitas vezes mais pura e radiante que qualquer teclado.",
+        ja: "ソプラノ、アルト、テノール、バスが1つに溶け合います。アカペラでは、どの鍵盤楽器よりも澄んで輝くことがあります。"
       }),
       desc: text({
         "de": "Ein gemischter Chor teilt sich wie ein Streichquartett in vier Lagen (<strong>Sopran, Alt, Tenor, Bass</strong>). Weil menschliche Stimmen Tonhöhen stufenlos angleichen können, rasten reine Terzen und Quinten schwebungsfrei ein – ein Effekt, den man besonders im Barbershop- und A-cappella-Gesang hört.",
@@ -899,7 +943,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         sv: "En blandad kör delas som en stråkkvartett i fyra röstlägen (<strong>sopran, alt, tenor, bas</strong>). Eftersom rösten kan ändra tonhöjd steglöst faller rena terser och kvinter på plats utan svävningar. Det hör du allra tydligast i barbershop och a cappella.",
         el: "Μια μικτή χορωδία χωρίζεται, όπως ένα κουαρτέτο εγχόρδων, σε τέσσερις εκτάσεις (<strong>σοπράνο, άλτο, τενόρος, μπάσος</strong>). Επειδή οι φωνές προσαρμόζουν το ύψος χωρίς σκαλοπάτια, οι φυσικές τρίτες και πέμπτες κλειδώνουν χωρίς διακροτήματα. Αυτή τη λάμψη την ακούς πιο έντονα στο barbershop και στο a cappella.",
         fi: "Sekakuoro jakautuu jousikvartetin tavoin neljään äänialaan (<strong>sopraano, altto, tenori, basso</strong>). Koska ihmisäänen sävelkorkeutta voi säätää portaattomasti, puhtaat terssit ja kvintit lukittuvat ilman huojuntaa – sen hohteen kuulee selvimmin barbershop- ja a cappella -laulussa.",
-        pt: "Um coro misto se divide, como o quarteto de cordas, em quatro vozes (<strong>soprano, contralto, tenor, baixo</strong>). Como a voz humana ajusta a altura de forma contínua, terças e quintas puras se encaixam sem batimentos. Esse brilho aparece com mais força no barbershop e no canto a cappella."
+        pt: "Um coro misto se divide, como o quarteto de cordas, em quatro vozes (<strong>soprano, contralto, tenor, baixo</strong>). Como a voz humana ajusta a altura de forma contínua, terças e quintas puras se encaixam sem batimentos. Esse brilho aparece com mais força no barbershop e no canto a cappella.",
+        ja: "混声合唱は、弦楽四重奏のように4つの声域（<strong>ソプラノ、アルト、テノール、バス</strong>）に分かれます。人の声は高さをなめらかに変えられるので、純正な3度や5度が、うなりなくぴったり合います。バーバーショップやアカペラで、その輝きがいちばんよくわかります。"
       }),
       demos: [
         {
@@ -920,7 +965,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
             sv: "SATB-kör (bas → sopran)",
             el: "Χορωδία SATB (μπάσος → σοπράνο)",
             fi: "SATB-kuoro (basso → sopraano)",
-            pt: "Coro SATB (baixo → soprano)"
+            pt: "Coro SATB (baixo → soprano)",
+            ja: "混声合唱（バスからソプラノへ）"
           }),
           ensembleKey: "ens-choir"
         }
@@ -945,7 +991,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
       sv: "Gyllene regler för ett genomskinligt samspel",
       el: "Χρυσοί κανόνες για διάφανο παίξιμο σε σύνολο",
       fi: "Selkeän yhteissoiton kultaiset säännöt",
-      pt: "Regras de ouro para um conjunto transparente"
+      pt: "Regras de ouro para um conjunto transparente",
+      ja: "すっきり聞こえるアンサンブルの黄金ルール"
     }),
     facts: [
       {
@@ -966,7 +1013,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           sv: "Alla får sin egen våning i frekvenshuset",
           el: "Δώσε σε κάθε όργανο τον δικό του όροφο συχνοτήτων",
           fi: "Anna jokaiselle oma taajuuskerros",
-          pt: "Um andar de frequências para cada um"
+          pt: "Um andar de frequências para cada um",
+          ja: "それぞれに周波数の居場所を"
         }),
         text: text({
           "de": "Spielen Bass, linke Klavierhand und Posaune gleichzeitig tiefe Akkorde unter 150 Hz, entsteht sofort Klangbrei. Gute Arrangements verteilen tief, mittel und hoch sauber.",
@@ -985,7 +1033,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           sv: "Om bas, pianots vänsterhand och trombon alla spelar tjocka ackord under 150 Hz blir det genast grötigt. Bra arrangemang delar upp botten, mellanregister och höjd tydligt.",
           el: "Αν μπάσο, αριστερό χέρι του πιάνου και τρομπόνι παίζουν μαζί παχιές συγχορδίες κάτω από τα 150 Hz, γίνεται αμέσως λάσπη. Οι καλές ενορχηστρώσεις μοιράζουν καθαρά χαμηλά, μεσαία και ψηλά.",
           fi: "Jos basso, pianon vasen käsi ja pasuuna soittavat kaikki tiiviitä sointuja alle 150 Hz:n alueella, tuloksena on heti puuroa. Hyvä sovitus jakaa bassot, keskialueen ja diskantin selkeästi.",
-          pt: "Se baixo, mão esquerda do piano e trombone tocarem acordes densos abaixo de 150 Hz ao mesmo tempo, tudo embola na hora. Bons arranjos separam graves, médios e agudos com clareza."
+          pt: "Se baixo, mão esquerda do piano e trombone tocarem acordes densos abaixo de 150 Hz ao mesmo tempo, tudo embola na hora. Bons arranjos separam graves, médios e agudos com clareza.",
+          ja: "ベース、ピアノの左手、トロンボーンが、150 Hzより下で同時に厚い和音を弾くと、すぐに濁ります。良い編曲は、低音、中音、高音をきれいに分けます。"
         })
       },
       {
@@ -1006,7 +1055,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           sv: "Fråga och svar (call & response)",
           el: "Ερώτηση και απάντηση (call & response)",
           fi: "Kysymys ja vastaus (call & response)",
-          pt: "Pergunta e resposta (call & response)"
+          pt: "Pergunta e resposta (call & response)",
+          ja: "問いと答え（コール＆レスポンス）"
         }),
         text: text({
           "de": "Statt dass alle gleichzeitig spielen, wechseln sich Gruppen ab: Singt die Melodie, ruhen die Bläser – in der Gesangspause antwortet das Riff.",
@@ -1025,7 +1075,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           sv: "I stället för att alla spelar hela tiden turas grupperna om: när sången bär melodin pausar blåset, och i luckorna hoppar det in.",
           el: "Αντί να παίζουν όλοι συνέχεια, οι ομάδες εναλλάσσονται: όσο η φωνή κρατά τη μελωδία, τα πνευστά κάνουν παύση και πετάγονται στα κενά.",
           fi: "Kaikki eivät soita taukoamatta, vaan ryhmät vuorottelevat: kun laulu kantaa melodiaa, puhaltimet lepäävät – ja tarttuvat vuoroonsa laulun taukojen aikana.",
-          pt: "Em vez de todos tocarem sem parar, os naipes se revezam: enquanto a voz conduz a melodia, os sopros descansam e entram nos espaços livres."
+          pt: "Em vez de todos tocarem sem parar, os naipes se revezam: enquanto a voz conduz a melodia, os sopros descansam e entram nos espaços livres.",
+          ja: "全員が弾き続けるのではなく、交代します。歌がメロディを受け持つ間、管楽器は休み、すき間に飛び込みます。"
         })
       },
       {
@@ -1046,7 +1097,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           sv: "Placering på scenen & i stereobilden",
           el: "Βάθος στη σκηνή και στη στερεοφωνία",
           fi: "Lavan ja stereokuvan syvyys",
-          pt: "Profundidade no palco e no estéreo"
+          pt: "Profundidade no palco e no estéreo",
+          ja: "舞台とステレオの奥行き"
         }),
         text: text({
           "de": "Im Konzertsaal sitzen leise Streicher vorn und lautes Blech/Schlagwerk hinten; im Studio verteilt das Stereo-Panorama Instrumente nach links, Mitte und rechts.",
@@ -1065,7 +1117,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
           sv: "I konserthuset sitter svaga stråkar längst fram och starkt bleck och slagverk längst bak. I studion sprids instrumenten till vänster, i mitten och till höger med panorering.",
           el: "Στην αίθουσα συναυλιών τα πιο σιγανά έγχορδα κάθονται μπροστά και τα δυνατά χάλκινα και κρουστά πίσω. Στο στούντιο το πανόραμα μοιράζει τα όργανα αριστερά, κέντρο και δεξιά.",
           fi: "Konserttisalissa hiljaisemmat jouset istuvat edessä, voimakkaat vasket ja lyömäsoittimet takana; studiossa panorointi jakaa soittimet vasemmalle, keskelle ja oikealle.",
-          pt: "Na sala de concerto, as cordas, mais suaves, ficam na frente, e os metais e a percussão, mais fortes, ao fundo. No estúdio, o panorama distribui os instrumentos entre esquerda, centro e direita."
+          pt: "Na sala de concerto, as cordas, mais suaves, ficam na frente, e os metais e a percussão, mais fortes, ao fundo. No estúdio, o panorama distribui os instrumentos entre esquerda, centro e direita.",
+          ja: "コンサートホールでは、音の小さい弦楽器が前に、大きい金管や打楽器が後ろに座ります。スタジオでは、ステレオの定位で、楽器を左、中央、右に広げます。"
         })
       }
     ]

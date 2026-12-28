@@ -21,7 +21,8 @@ registerColocatedTables({
       sv: { label: "Självlärd", hint: "Jag övar på egen hand" },
       el: { label: "Μόνος ή μόνη", hint: "Εξασκούμαι χωρίς δάσκαλο" },
       fi: { label: "Itseoppija", hint: "Harjoittelen omin päin" },
-      pt: { label: "Autodidata", hint: "Pratico por conta própria" }
+      pt: { label: "Autodidata", hint: "Pratico por conta própria" },
+      ja: { label: "独学", hint: "ひとりで練習しています" }
     },
     "student": {
       en: { label: "Student", hint: "I take lessons or study music" },
@@ -39,7 +40,8 @@ registerColocatedTables({
       sv: { label: "Elev / student", hint: "Jag tar lektioner eller studerar musik" },
       el: { label: "Μαθητής ή μαθήτρια", hint: "Κάνω μαθήματα ή σπουδάζω μουσική" },
       fi: { label: "Oppilas", hint: "Käyn soittotunneilla tai opiskelen musiikkia" },
-      pt: { label: "Estudante", hint: "Faço aulas ou estudo música" }
+      pt: { label: "Estudante", hint: "Faço aulas ou estudo música" },
+      ja: { label: "生徒・学生", hint: "レッスンに通う、または音楽を学んでいます" }
     },
     "teacher": {
       en: { label: "Teacher", hint: "I teach and assign exercises" },
@@ -57,7 +59,8 @@ registerColocatedTables({
       sv: { label: "Lärare", hint: "Jag undervisar och ger övningar" },
       el: { label: "Διδασκαλία", hint: "Διδάσκω και αναθέτω ασκήσεις" },
       fi: { label: "Opettaja", hint: "Opetan ja annan tehtäviä" },
-      pt: { label: "Docente", hint: "Dou aulas e passo tarefas" }
+      pt: { label: "Docente", hint: "Dou aulas e passo tarefas" },
+      ja: { label: "指導者", hint: "教えていて、課題を出します" }
     },
     "parent": {
       en: { label: "Parent / Family", hint: "I support a child’s practice" },
@@ -75,7 +78,8 @@ registerColocatedTables({
       sv: { label: "Förälder / familj", hint: "Jag stöttar ett barn som övar" },
       el: { label: "Γονείς / Οικογένεια", hint: "Στηρίζω ένα παιδί στην εξάσκηση" },
       fi: { label: "Vanhempi / perhe", hint: "Tuen lapsen harjoittelua" },
-      pt: { label: "Pais / família", hint: "Acompanho uma criança nos estudos" }
+      pt: { label: "Pais / família", hint: "Acompanho uma criança nos estudos" },
+      ja: { label: "保護者・家族", hint: "子どもの練習を応援しています" }
     },
     "ensemble": {
       en: { label: "Band / Choir", hint: "I make music together with others" },
@@ -93,7 +97,8 @@ registerColocatedTables({
       sv: { label: "Band / kör", hint: "Jag musicerar tillsammans med andra" },
       el: { label: "Μπάντα / Χορωδία", hint: "Κάνω μουσική μαζί με άλλους" },
       fi: { label: "Bändi / kuoro", hint: "Musisoin yhdessä muiden kanssa" },
-      pt: { label: "Banda / coral", hint: "Faço música com outras pessoas" }
+      pt: { label: "Banda / coral", hint: "Faço música com outras pessoas" },
+      ja: { label: "バンド・合唱", hint: "仲間と一緒に演奏しています" }
     }
   },
   profileInstruments: {
@@ -113,7 +118,8 @@ registerColocatedTables({
       sv: "Piano",
       el: "Πιάνο",
       fi: "Piano",
-      pt: "Piano"
+      pt: "Piano",
+      ja: "ピアノ"
     },
     "Gitarre": {
       en: "Guitar",
@@ -131,7 +137,8 @@ registerColocatedTables({
       sv: "Gitarr",
       el: "Κιθάρα",
       fi: "Kitara",
-      pt: "Guitarra"
+      pt: "Guitarra",
+      ja: "ギター"
     },
     "Gesang": {
       en: "Vocals",
@@ -149,7 +156,8 @@ registerColocatedTables({
       sv: "Sång",
       el: "Φωνή",
       fi: "Laulu",
-      pt: "Voz"
+      pt: "Voz",
+      ja: "歌"
     },
     "Bass": {
       en: "Bass",
@@ -167,7 +175,8 @@ registerColocatedTables({
       sv: "Bas",
       el: "Μπάσο",
       fi: "Basso",
-      pt: "Baixo"
+      pt: "Baixo",
+      ja: "ベース"
     },
     "Percussion": {
       en: "Percussion",
@@ -185,7 +194,8 @@ registerColocatedTables({
       sv: "Slagverk",
       el: "Κρουστά",
       fi: "Lyömäsoittimet",
-      pt: "Percussão"
+      pt: "Percussão",
+      ja: "打楽器"
     },
     "Streicher": {
       en: "Strings",
@@ -203,7 +213,8 @@ registerColocatedTables({
       sv: "Stråkar",
       el: "Έγχορδα",
       fi: "Jouset",
-      pt: "Cordas"
+      pt: "Cordas",
+      ja: "弦楽器"
     },
     "Bläser": {
       en: "Horns & Winds",
@@ -221,7 +232,8 @@ registerColocatedTables({
       sv: "Blåsinstrument",
       el: "Πνευστά",
       fi: "Puhaltimet",
-      pt: "Sopros"
+      pt: "Sopros",
+      ja: "管楽器"
     },
     "Produktion": {
       en: "Production",
@@ -239,7 +251,8 @@ registerColocatedTables({
       sv: "Produktion",
       el: "Παραγωγή",
       fi: "Tuotanto",
-      pt: "Produção"
+      pt: "Produção",
+      ja: "音楽制作"
     }
   },
   profileFocus: {
@@ -259,7 +272,8 @@ registerColocatedTables({
       sv: { label: "Allround", hint: "Balanserad mix av alla områden" },
       el: { label: "Απ’ όλα", hint: "Ισορροπημένο μιξ από όλες τις δεξιότητες" },
       fi: { label: "Monipuolinen", hint: "Tasapainoinen sekoitus kaikkia taitoja" },
-      pt: { label: "Um pouco de tudo", hint: "Mistura equilibrada de todas as habilidades" }
+      pt: { label: "Um pouco de tudo", hint: "Mistura equilibrada de todas as habilidades" },
+      ja: { label: "オールラウンド", hint: "すべての力をバランスよく" }
     },
     "harmony": {
       en: { label: "Chords & Harmony", hint: "Sharpen cadences & chord colors" },
@@ -277,7 +291,8 @@ registerColocatedTables({
       sv: { label: "Ackord och harmoni", hint: "Skärp kadenser och ackordfärger" },
       el: { label: "Συγχορδίες και αρμονία", hint: "Πτώσεις και χρώματα συγχορδιών" },
       fi: { label: "Soinnut ja harmonia", hint: "Terävöitä korvaasi kadensseille ja sointuväreille" },
-      pt: { label: "Acordes e harmonia", hint: "Afinar o ouvido para cadências e cores de acordes" }
+      pt: { label: "Acordes e harmonia", hint: "Afinar o ouvido para cadências e cores de acordes" },
+      ja: { label: "コードとハーモニー", hint: "終止とコードの響きを聴き分ける力を磨く" }
     },
     "melody": {
       en: { label: "Melody & Solfège", hint: "Practice scale degrees & melodic lines" },
@@ -295,7 +310,8 @@ registerColocatedTables({
       sv: { label: "Melodi och solfège", hint: "Öva skalsteg och melodilinjer" },
       el: { label: "Μελωδία και σολφέζ", hint: "Βαθμίδες της κλίμακας και μελωδικές γραμμές" },
       fi: { label: "Melodia ja solmisaatio", hint: "Harjoittele asteikon asteita ja melodialinjoja" },
-      pt: { label: "Melodia e solfejo", hint: "Praticar graus da escala e linhas melódicas" }
+      pt: { label: "Melodia e solfejo", hint: "Praticar graus da escala e linhas melódicas" },
+      ja: { label: "メロディと階名", hint: "音階の中の音と旋律の流れを練習" }
     },
     "rhythm": {
       en: { label: "Rhythm & Groove", hint: "Meter, tapping & micro-timing" },
@@ -313,7 +329,8 @@ registerColocatedTables({
       sv: { label: "Rytm och groove", hint: "Taktart, tryckrytm och mikrotiming" },
       el: { label: "Ρυθμός και γκρουβ", hint: "Μέτρο, χτύπημα και micro-timing" },
       fi: { label: "Rytmi ja groove", hint: "Tahtilajit, taputus ja mikroajoitus" },
-      pt: { label: "Ritmo e groove", hint: "Compasso, bater ritmos e microtempo" }
+      pt: { label: "Ritmo e groove", hint: "Compasso, bater ritmos e microtempo" },
+      ja: { label: "リズムとグルーヴ", hint: "拍子、タップ、細かなタイミング" }
     },
     "notation": {
       en: { label: "Notation & Reading", hint: "Treble, Bass, Alto clefs & ledger lines" },
@@ -331,7 +348,8 @@ registerColocatedTables({
       sv: { label: "Notation och läsning", hint: "G-, bas- och altklav samt hjälplinjer" },
       el: { label: "Σημειογραφία και ανάγνωση", hint: "Κλειδί του σολ, του φα, του ντο και βοηθητικές γραμμές" },
       fi: { label: "Nuotit ja nuotinluku", hint: "G-, F- ja alttoavain sekä apuviivat" },
-      pt: { label: "Notação e leitura", hint: "Claves de sol, fá e dó e linhas suplementares" }
+      pt: { label: "Notação e leitura", hint: "Claves de sol, fá e dó e linhas suplementares" },
+      ja: { label: "楽譜と読譜", hint: "ト音・ヘ音・ハ音記号と加線" }
     },
     "production": {
       en: { label: "Production & Mixing", hint: "Frequencies & EQ in pink noise" },
@@ -349,7 +367,8 @@ registerColocatedTables({
       sv: { label: "Produktion och mixning", hint: "Frekvenser och EQ i rosa brus" },
       el: { label: "Παραγωγή και μίξη", hint: "Συχνότητες και EQ σε ροζ θόρυβο" },
       fi: { label: "Tuotanto ja miksaus", hint: "Taajuudet ja EQ vaaleanpunaisessa kohinassa" },
-      pt: { label: "Produção e mixagem", hint: "Frequências e EQ no ruído rosa" }
+      pt: { label: "Produção e mixagem", hint: "Frequências e EQ no ruído rosa" },
+      ja: { label: "音楽制作とミックス", hint: "ピンクノイズで周波数とEQを聴き分ける" }
     },
     "modes": {
       en: { label: "Scales & Modes", hint: "Church modes & characteristic notes" },
@@ -367,7 +386,8 @@ registerColocatedTables({
       sv: { label: "Skalor och modus", hint: "Kyrkotonarter och karaktärstoner" },
       el: { label: "Κλίμακες και τρόποι", hint: "Εκκλησιαστικοί τρόποι και χαρακτηριστικές νότες" },
       fi: { label: "Asteikot ja moodit", hint: "Kirkkosävellajit ja tunnussävelet" },
-      pt: { label: "Escalas e modos", hint: "Modos gregos e notas características" }
+      pt: { label: "Escalas e modos", hint: "Modos gregos e notas características" },
+      ja: { label: "音階とモード", hint: "教会旋法と特性音" }
     }
   },
   mixModes: {
@@ -387,7 +407,8 @@ registerColocatedTables({
       sv: "Tabulatur • Tabbdiktat",
       el: "Ταμπλατούρα • Υπαγόρευση σε ταμπλατούρα",
       fi: "Tabulatuuri • Tabulatuuridiktaatti",
-      pt: "Tablatura • Ditado em tablatura"
+      pt: "Tablatura • Ditado em tablatura",
+      ja: "タブ譜 • タブ聴音"
     },
     "tab-place": {
       en: "Tablature • Find the frets",
@@ -405,7 +426,8 @@ registerColocatedTables({
       sv: "Tabulatur • Sätt greppen",
       el: "Ταμπλατούρα • Βρες τα τάστα",
       fi: "Tabulatuuri • Etsi otteet",
-      pt: "Tablatura • Marcar as casas"
+      pt: "Tablatura • Marcar as casas",
+      ja: "タブ譜 • フレットを探す"
     },
     "tab-chords": {
       en: "Tablature • Chords in tabs",
@@ -423,7 +445,8 @@ registerColocatedTables({
       sv: "Tabulatur • Ackord i tabbar",
       el: "Ταμπλατούρα • Συγχορδίες σε ταμπλατούρα",
       fi: "Tabulatuuri • Soinnut tabulatuurina",
-      pt: "Tablatura • Acordes na tablatura"
+      pt: "Tablatura • Acordes na tablatura",
+      ja: "タブ譜 • タブ譜のコード"
     },
     "tab-symbols": {
       en: "Tablature • Playing Symbols",
@@ -441,7 +464,8 @@ registerColocatedTables({
       sv: "Tabulatur • Speltecken",
       el: "Ταμπλατούρα • Σύμβολα παιξίματος",
       fi: "Tabulatuuri • Soittomerkit",
-      pt: "Tablatura • Sinais da tablatura"
+      pt: "Tablatura • Sinais da tablatura",
+      ja: "タブ譜 • 奏法記号"
     },
     "tab-ear": {
       en: "Tablature • Tab by ear",
@@ -459,7 +483,8 @@ registerColocatedTables({
       sv: "Tabulatur • Tabb på gehör",
       el: "Ταμπλατούρα • Ταμπλατούρα με το αυτί",
       fi: "Tabulatuuri • Tabulatuuri korvakuulolta",
-      pt: "Tablatura • Tablatura de ouvido"
+      pt: "Tablatura • Tablatura de ouvido",
+      ja: "タブ譜 • 耳でタブ譜"
     },
     "tab-read": {
       en: "Tablature • Reading tabs",
@@ -477,7 +502,8 @@ registerColocatedTables({
       sv: "Tabulatur • Läsa tabbar",
       el: "Ταμπλατούρα • Ανάγνωση ταμπλατούρας",
       fi: "Tabulatuuri • Tabulatuurin luku",
-      pt: "Tablatura • Ler tablaturas"
+      pt: "Tablatura • Ler tablaturas",
+      ja: "タブ譜 • タブ譜を読む"
     },
     "jazz-voicings": {
       en: "Jazz voicings",
@@ -495,7 +521,8 @@ registerColocatedTables({
       sv: "Jazzvoicings",
       el: "Voicings της τζαζ",
       fi: "Jazzhajotukset",
-      pt: "Voicings de jazz"
+      pt: "Voicings de jazz",
+      ja: "ジャズのヴォイシング"
     },
     "jazz-progressions": {
       en: "Jazz progressions",
@@ -513,7 +540,8 @@ registerColocatedTables({
       sv: "Jazzkadenser",
       el: "Διαδοχές της τζαζ",
       fi: "Jazzin sointukulut",
-      pt: "Progressões de jazz"
+      pt: "Progressões de jazz",
+      ja: "ジャズのコード進行"
     },
     "aural-pulse": {
       en: "Pulse and echo",
@@ -531,7 +559,8 @@ registerColocatedTables({
       sv: "Puls och eko",
       el: "Παλμός και ηχώ",
       fi: "Syke ja kaiku",
-      pt: "Pulso e eco"
+      pt: "Pulso e eco",
+      ja: "拍とこだま"
     },
     "aural-features": {
       en: "Two listening questions",
@@ -549,7 +578,8 @@ registerColocatedTables({
       sv: "Två lyssningsfrågor",
       el: "Δύο ερωτήσεις ακρόασης",
       fi: "Kaksi kuuntelukysymystä",
-      pt: "Duas perguntas de escuta"
+      pt: "Duas perguntas de escuta",
+      ja: "2つの聴きどころ"
     },
     "aural-cadence": {
       en: "Endings and chords",
@@ -567,7 +597,8 @@ registerColocatedTables({
       sv: "Slut och ackord",
       el: "Καταλήξεις και συγχορδίες",
       fi: "Lopukkeet ja soinnut",
-      pt: "Finais e acordes"
+      pt: "Finais e acordes",
+      ja: "終わり方と和音"
     },
     "jazz-phrases": {
       en: "Jazz phrases",
@@ -585,7 +616,8 @@ registerColocatedTables({
       sv: "Jazzfraser",
       el: "Φράσεις της τζαζ",
       fi: "Jazzfraasit",
-      pt: "Frases de jazz"
+      pt: "Frases de jazz",
+      ja: "ジャズのフレーズ"
     },
     "modulation": {
       en: "Identify the modulation",
@@ -603,11 +635,12 @@ registerColocatedTables({
       sv: "Känn igen modulation",
       el: "Αναγνώριση μετατροπίας",
       fi: "Tunnista modulaatio",
-      pt: "Reconhecer a modulação"
+      pt: "Reconhecer a modulação",
+      ja: "転調先を聴き取る"
     },
-    "phrase-errors": { en: "Spot the change", fr: "Repérer le changement", es: "Detectar el cambio", it: "Trova la differenza", nl: "Ontdek de verandering", da: "Find ændringen", no: "Finn endringen", pl: "Znajdź zmianę", tr: "Değişikliği bul", uk: "Знайди зміну", ur: "تبدیلی پہچانیں", ar: "اكتشف التغيير", sv: "Hitta ändringen", el: "Βρες την αλλαγή", fi: "Huomaa muutos", pt: "Achar a mudança" },
-    "phrase-features": { en: "Musical features", fr: "Caractéristiques musicales", es: "Rasgos musicales", it: "Caratteristiche musicali", nl: "Muzikale kenmerken", da: "Musikalske træk", no: "Musikalske trekk", pl: "Cechy muzyczne", tr: "Müzikal özellikler", uk: "Музичні ознаки", ur: "موسیقی کی خصوصیات", ar: "السمات الموسيقية", sv: "Musikaliska drag", el: "Μουσικά χαρακτηριστικά", fi: "Musiikin piirteet", pt: "Características musicais" },
-    "voice-listening": { en: "Hear voices", fr: "Repérer une voix", es: "Escuchar voces", it: "Riconosci le voci", nl: "Stemmen horen", da: "Hør stemmerne", no: "Hør stemmene", pl: "Wyłap głos", tr: "Sesleri ayırt et", uk: "Вирізняй голоси", ur: "آوازیں پہچانیں", ar: "تمييز الأصوات", sv: "Höra stämmor", el: "Άκου τις φωνές", fi: "Kuule stemmat", pt: "Ouvir vozes" },
+    "phrase-errors": { en: "Spot the change", fr: "Repérer le changement", es: "Detectar el cambio", it: "Trova la differenza", nl: "Ontdek de verandering", da: "Find ændringen", no: "Finn endringen", pl: "Znajdź zmianę", tr: "Değişikliği bul", uk: "Знайди зміну", ur: "تبدیلی پہچانیں", ar: "اكتشف التغيير", sv: "Hitta ändringen", el: "Βρες την αλλαγή", fi: "Huomaa muutos", pt: "Achar a mudança", ja: "変化を見つける" },
+    "phrase-features": { en: "Musical features", fr: "Caractéristiques musicales", es: "Rasgos musicales", it: "Caratteristiche musicali", nl: "Muzikale kenmerken", da: "Musikalske træk", no: "Musikalske trekk", pl: "Cechy muzyczne", tr: "Müzikal özellikler", uk: "Музичні ознаки", ur: "موسیقی کی خصوصیات", ar: "السمات الموسيقية", sv: "Musikaliska drag", el: "Μουσικά χαρακτηριστικά", fi: "Musiikin piirteet", pt: "Características musicais", ja: "音楽の特徴" },
+    "voice-listening": { en: "Hear voices", fr: "Repérer une voix", es: "Escuchar voces", it: "Riconosci le voci", nl: "Stemmen horen", da: "Hør stemmerne", no: "Hør stemmene", pl: "Wyłap głos", tr: "Sesleri ayırt et", uk: "Вирізняй голоси", ur: "آوازیں پہچانیں", ar: "تمييز الأصوات", sv: "Höra stämmor", el: "Άκου τις φωνές", fi: "Kuule stemmat", pt: "Ouvir vozes", ja: "声部を聴く" },
 
     "cadence": {
       en: "Cadences",
@@ -625,7 +658,8 @@ registerColocatedTables({
       sv: "Kadenser",
       el: "Πτώσεις",
       fi: "Kadenssit",
-      pt: "Cadências"
+      pt: "Cadências",
+      ja: "カデンツ"
     },
     "cadence-minor": {
       en: "Cadences (Minor)",
@@ -643,7 +677,8 @@ registerColocatedTables({
       sv: "Kadenser (moll)",
       el: "Πτώσεις (ελάσσονα)",
       fi: "Kadenssit (molli)",
-      pt: "Cadências (menor)"
+      pt: "Cadências (menor)",
+      ja: "カデンツ（短調）"
     },
     "cadence-endings": {
       en: "Cadence Endings",
@@ -661,7 +696,8 @@ registerColocatedTables({
       sv: "Slutfall",
       el: "Είδη πτώσεων",
       fi: "Lopukkeet",
-      pt: "Tipos de cadência"
+      pt: "Tipos de cadência",
+      ja: "終止形"
     },
     "cadence-endings-minor": {
       en: "Cadence Endings (Minor)",
@@ -679,7 +715,8 @@ registerColocatedTables({
       sv: "Slutfall (moll)",
       el: "Είδη πτώσεων (ελάσσονα)",
       fi: "Lopukkeet (molli)",
-      pt: "Tipos de cadência (menor)"
+      pt: "Tipos de cadência (menor)",
+      ja: "終止形（短調）"
     },
     "cadence-dictation": {
       en: "Chord Progression Dictation",
@@ -697,7 +734,8 @@ registerColocatedTables({
       sv: "Ackordföljdsdiktat",
       el: "Υπαγόρευση συγχορδιών",
       fi: "Sointudiktaatti",
-      pt: "Ditado de acordes"
+      pt: "Ditado de acordes",
+      ja: "和声聴音"
     },
     "interval-melodic": {
       en: "Intervals (Ascending)",
@@ -715,7 +753,8 @@ registerColocatedTables({
       sv: "Intervall (uppåt)",
       el: "Διαστήματα (ανιόντα)",
       fi: "Intervallit (nouseva)",
-      pt: "Intervalos (ascendentes)"
+      pt: "Intervalos (ascendentes)",
+      ja: "音程（上行）"
     },
     "interval-melodic-down": {
       en: "Intervals (Descending)",
@@ -733,7 +772,8 @@ registerColocatedTables({
       sv: "Intervall (nedåt)",
       el: "Διαστήματα (κατιόντα)",
       fi: "Intervallit (laskeva)",
-      pt: "Intervalos (descendentes)"
+      pt: "Intervalos (descendentes)",
+      ja: "音程（下行）"
     },
     "interval-harmonic": {
       en: "Intervals (Harmonic)",
@@ -751,7 +791,8 @@ registerColocatedTables({
       sv: "Intervall (harmoniskt)",
       el: "Διαστήματα (αρμονικά)",
       fi: "Intervallit (harmoninen)",
-      pt: "Intervalos (harmônicos)"
+      pt: "Intervalos (harmônicos)",
+      ja: "音程（同時）"
     },
     "interval-drone": {
       en: "Intervals (Root Pad)",
@@ -769,7 +810,8 @@ registerColocatedTables({
       sv: "Intervall (grundtonsmatta)",
       el: "Διαστήματα (χαλί θεμέλιου)",
       fi: "Intervallit (perussävelmatto)",
-      pt: "Intervalos (sobre a tônica)"
+      pt: "Intervalos (sobre a tônica)",
+      ja: "音程（主音パッド付き）"
     },
     "chord-arp-up": {
       en: "Chords (Arpeggio ↗)",
@@ -787,7 +829,8 @@ registerColocatedTables({
       sv: "Ackord (arpeggio ↗)",
       el: "Συγχορδίες (αρπισμός ↗)",
       fi: "Murtosoinnut ↗",
-      pt: "Acordes (arpejo ↗)"
+      pt: "Acordes (arpejo ↗)",
+      ja: "コード（分散 ↗）"
     },
     "chord-arp-down": {
       en: "Chords (Arpeggio ↘)",
@@ -805,7 +848,8 @@ registerColocatedTables({
       sv: "Ackord (arpeggio ↘)",
       el: "Συγχορδίες (αρπισμός ↘)",
       fi: "Murtosoinnut ↘",
-      pt: "Acordes (arpejo ↘)"
+      pt: "Acordes (arpejo ↘)",
+      ja: "コード（分散 ↘）"
     },
     "interval-chords": {
       en: "Chords (Simultaneous)",
@@ -823,7 +867,8 @@ registerColocatedTables({
       sv: "Ackord (samtidigt)",
       el: "Συγχορδίες (ταυτόχρονες)",
       fi: "Soinnut (yhtä aikaa)",
-      pt: "Acordes (em bloco)"
+      pt: "Acordes (em bloco)",
+      ja: "コード（同時）"
     },
     "chord-inversions": {
       en: "Chord Inversions",
@@ -841,7 +886,8 @@ registerColocatedTables({
       sv: "Ackordomvändningar",
       el: "Αναστροφές συγχορδιών",
       fi: "Sointujen käännökset",
-      pt: "Inversões de acordes"
+      pt: "Inversões de acordes",
+      ja: "コードの転回形"
     },
     "chord-type-inversion": {
       en: "Chord Quality + Inversion",
@@ -859,7 +905,8 @@ registerColocatedTables({
       sv: "Ackordtyp + omvändning",
       el: "Είδος συγχορδίας + αναστροφή",
       fi: "Sointutyyppi + käännös",
-      pt: "Tipo de acorde + inversão"
+      pt: "Tipo de acorde + inversão",
+      ja: "コードの種類＋転回形"
     },
     "solfege": {
       en: "Solfège",
@@ -877,7 +924,8 @@ registerColocatedTables({
       sv: "Solfège",
       el: "Σολφέζ",
       fi: "Solmisaatio",
-      pt: "Solfejo"
+      pt: "Solfejo",
+      ja: "階名（ドレミ）"
     },
     "melody": {
       en: "Melody Phrases",
@@ -895,7 +943,8 @@ registerColocatedTables({
       sv: "Melodifraser",
       el: "Μελωδικές φράσεις",
       fi: "Melodiafraasit",
-      pt: "Frases melódicas"
+      pt: "Frases melódicas",
+      ja: "メロディのフレーズ"
     },
     "rhythm-meter": {
       en: "Rhythm • Time Signature",
@@ -913,7 +962,8 @@ registerColocatedTables({
       sv: "Rytm • Taktart",
       el: "Ρυθμός • Ένδειξη μέτρου",
       fi: "Rytmi • Tahtilaji",
-      pt: "Ritmo • Fórmula de compasso"
+      pt: "Ritmo • Fórmula de compasso",
+      ja: "リズム • 拍子"
     },
     "rhythm-dictation": {
       en: "Rhythm • Dictation",
@@ -931,7 +981,8 @@ registerColocatedTables({
       sv: "Rytm • Diktat",
       el: "Ρυθμός • Υπαγόρευση",
       fi: "Rytmi • Diktaatti",
-      pt: "Ritmo • Ditado"
+      pt: "Ritmo • Ditado",
+      ja: "リズム • 聴音"
     },
     "rhythm-tap": {
       en: "Rhythm • Rhythm Tap",
@@ -949,7 +1000,8 @@ registerColocatedTables({
       sv: "Rytm • Tryck efter",
       el: "Ρυθμός • Χτύπημα ρυθμού",
       fi: "Rytmi • Rytmin taputus",
-      pt: "Ritmo • Bater o ritmo"
+      pt: "Ritmo • Bater o ritmo",
+      ja: "リズム • リズム打ち"
     },
     "rhythm-groove": {
       en: "Rhythm • Groove & Feel",
@@ -967,7 +1019,8 @@ registerColocatedTables({
       sv: "Rytm • Groove och känsla",
       el: "Ρυθμός • Γκρουβ και αίσθηση",
       fi: "Rytmi • Groove ja feel",
-      pt: "Ritmo • Groove e feeling"
+      pt: "Ritmo • Groove e feeling",
+      ja: "リズム • グルーヴとノリ"
     },
     "prod-tone": {
       en: "Production • Frequencies",
@@ -985,7 +1038,8 @@ registerColocatedTables({
       sv: "Produktion • Frekvenser",
       el: "Παραγωγή • Συχνότητες",
       fi: "Tuotanto • Taajuudet",
-      pt: "Produção • Frequências"
+      pt: "Produção • Frequências",
+      ja: "音楽制作 • 周波数"
     },
     "intonation": {
       en: "Intonation (sharp / flat)",
@@ -1003,7 +1057,8 @@ registerColocatedTables({
       sv: "Intonation (för högt / för lågt)",
       el: "Τονική ακρίβεια (ψηλά / χαμηλά)",
       fi: "Intonaatio (ylä- / alavireinen)",
-      pt: "Afinação (alto / baixo)"
+      pt: "Afinação (alto / baixo)",
+      ja: "イントネーション（高い・低い）"
     },
     "prod-eq-noise": {
       en: "Production • Pink Noise EQ",
@@ -1021,7 +1076,8 @@ registerColocatedTables({
       sv: "Produktion • EQ i brus",
       el: "Παραγωγή • EQ σε ροζ θόρυβο",
       fi: "Tuotanto • Kohinan EQ",
-      pt: "Produção • EQ no ruído rosa"
+      pt: "Produção • EQ no ruído rosa",
+      ja: "音楽制作 • ピンクノイズEQ"
     },
     "prod-soundstage": {
       en: "Soundstage & Panorama",
@@ -1039,7 +1095,8 @@ registerColocatedTables({
       sv: "Stereobild och panorama",
       el: "Ηχητικός χώρος και πανόραμα",
       fi: "Äänikuva ja panorointi",
-      pt: "Palco sonoro e panorama"
+      pt: "Palco sonoro e panorama",
+      ja: "ステレオ音場と定位"
     },
     "prod-eq-mix": {
       en: "EQ in Band Mix (Boost & Cut)",
@@ -1057,7 +1114,8 @@ registerColocatedTables({
       sv: "EQ i bandmix (Boost & Cut)",
       el: "EQ στη μίξη μπάντας (Boost & Cut)",
       fi: "EQ bändimiksissä (korostus ja leikkaus)",
-      pt: "EQ no mix da banda (reforço e corte)"
+      pt: "EQ no mix da banda (reforço e corte)",
+      ja: "バンドミックスのEQ（ブースト／カット）"
     },
     "prod-balance": {
       en: "Volume Balance",
@@ -1075,7 +1133,8 @@ registerColocatedTables({
       sv: "Volymbalans",
       el: "Ισορροπία έντασης",
       fi: "Voimakkuuksien tasapaino",
-      pt: "Equilíbrio de volumes"
+      pt: "Equilíbrio de volumes",
+      ja: "音量バランス"
     },
     "prod-reverb": {
       en: "Reverb Depth & Space",
@@ -1093,7 +1152,8 @@ registerColocatedTables({
       sv: "Reverbdjup & rum",
       el: "Βάθος αντήχησης και χώρος",
       fi: "Kaiun syvyys ja tila",
-      pt: "Profundidade do reverb e espaço"
+      pt: "Profundidade do reverb e espaço",
+      ja: "リバーブの奥行きと空間"
     },
     "prod-comp": {
       en: "Compression & Dynamics",
@@ -1111,7 +1171,8 @@ registerColocatedTables({
       sv: "Komprimering & dynamik",
       el: "Συμπίεση και δυναμική",
       fi: "Kompressio ja dynamiikka",
-      pt: "Compressão e dinâmica"
+      pt: "Compressão e dinâmica",
+      ja: "コンプレッションとダイナミクス"
     },
     "modes-scale": {
       en: "Modes • Scale Recognition",
@@ -1129,7 +1190,8 @@ registerColocatedTables({
       sv: "Modus • Känn igen skalan",
       el: "Τρόποι • Αναγνώριση κλίμακας",
       fi: "Moodit • Asteikon tunnistus",
-      pt: "Modos • Reconhecer a escala"
+      pt: "Modos • Reconhecer a escala",
+      ja: "モード • 音階を聴き分ける"
     },
     "modes-char": {
       en: "Modes • Characteristic Note",
@@ -1147,7 +1209,8 @@ registerColocatedTables({
       sv: "Modus • Karaktärston",
       el: "Τρόποι • Χαρακτηριστική νότα",
       fi: "Moodit • Tunnussävel",
-      pt: "Modos • Nota característica"
+      pt: "Modos • Nota característica",
+      ja: "モード • 特性音"
     },
     "modes-cadence": {
       en: "Modes • Modal Chord Loops",
@@ -1165,7 +1228,8 @@ registerColocatedTables({
       sv: "Modus • Modala ackordslingor",
       el: "Τρόποι • Τροπικές λούπες συγχορδιών",
       fi: "Moodit • Modaaliset sointuluupit",
-      pt: "Modos • Loops de acordes modais"
+      pt: "Modos • Loops de acordes modais",
+      ja: "モード • モーダルなコードループ"
     },
     "notation-treble": {
       en: "Notation • Treble Clef",
@@ -1183,7 +1247,8 @@ registerColocatedTables({
       sv: "Notation • G-klav",
       el: "Σημειογραφία • Κλειδί του σολ",
       fi: "Nuotit • G-avain",
-      pt: "Notação • Clave de sol"
+      pt: "Notação • Clave de sol",
+      ja: "楽譜 • ト音記号"
     },
     "notation-bass": {
       en: "Notation • Bass Clef",
@@ -1201,7 +1266,8 @@ registerColocatedTables({
       sv: "Notation • Basklav",
       el: "Σημειογραφία • Κλειδί του φα",
       fi: "Nuotit • F-avain",
-      pt: "Notação • Clave de fá"
+      pt: "Notação • Clave de fá",
+      ja: "楽譜 • ヘ音記号"
     },
     "notation-alto": {
       en: "Notation • Alto Clef",
@@ -1219,7 +1285,8 @@ registerColocatedTables({
       sv: "Notation • Altklav",
       el: "Σημειογραφία • Κλειδί του ντο (άλτο)",
       fi: "Nuotit • Alttoavain",
-      pt: "Notação • Clave de dó (contralto)"
+      pt: "Notação • Clave de dó (contralto)",
+      ja: "楽譜 • アルト記号"
     },
     "notation-tenor": {
       en: "Notation • Tenor Clef",
@@ -1237,7 +1304,8 @@ registerColocatedTables({
       sv: "Notation • Tenorklav",
       el: "Σημειογραφία • Κλειδί του ντο (τενόρου)",
       fi: "Nuotit • Tenoriavain",
-      pt: "Notação • Clave de dó (tenor)"
+      pt: "Notação • Clave de dó (tenor)",
+      ja: "楽譜 • テノール記号"
     },
     "notation-key-id": {
       en: "Notation • Identify the key",
@@ -1255,7 +1323,8 @@ registerColocatedTables({
       sv: "Notation • Känn igen tonarten",
       el: "Σημειογραφία • Αναγνώριση τονικότητας",
       fi: "Nuotit • Tunnista sävellaji",
-      pt: "Notação • Reconhecer a tonalidade"
+      pt: "Notação • Reconhecer a tonalidade",
+      ja: "楽譜 • 調を見分ける"
     },
     "notation-scales": {
       en: "Notation • Identify the scale",
@@ -1273,7 +1342,8 @@ registerColocatedTables({
       sv: "Notation • Känn igen skalan",
       el: "Σημειογραφία • Αναγνώριση κλίμακας",
       fi: "Nuotit • Tunnista asteikko",
-      pt: "Notação • Reconhecer a escala"
+      pt: "Notação • Reconhecer a escala",
+      ja: "楽譜 • 音階を見分ける"
     },
     "notation-meter": {
       en: "Notation • Read the meter",
@@ -1291,7 +1361,8 @@ registerColocatedTables({
       sv: "Notation • Läs taktarten",
       el: "Σημειογραφία • Ανάγνωση μέτρου",
       fi: "Nuotit • Lue tahtilaji",
-      pt: "Notação • Ler o compasso"
+      pt: "Notação • Ler o compasso",
+      ja: "楽譜 • 拍子を読む"
     },
     "notation-mixed": {
       en: "Notation • Clef Mix",
@@ -1309,7 +1380,8 @@ registerColocatedTables({
       sv: "Notation • Klavmix",
       el: "Σημειογραφία • Ανάμεικτα κλειδιά",
       fi: "Nuotit • Avaimet sekaisin",
-      pt: "Notação • Mistura de claves"
+      pt: "Notação • Mistura de claves",
+      ja: "楽譜 • 音部記号ミックス"
     },
     "notation-grand": {
       en: "Notation • Grand Staff",
@@ -1327,7 +1399,8 @@ registerColocatedTables({
       sv: "Notation • Dubbelsystem",
       el: "Σημειογραφία • Διπλό πεντάγραμμο",
       fi: "Nuotit • Kaksoisviivasto",
-      pt: "Notação • Sistema de piano"
+      pt: "Notação • Sistema de piano",
+      ja: "楽譜 • 大譜表"
     },
     "notation-interval-melodic": {
       en: "Reading intervals • Melodic",
@@ -1345,7 +1418,8 @@ registerColocatedTables({
       sv: "Läsa intervall • Melodiskt",
       el: "Ανάγνωση διαστημάτων • Μελωδικά",
       fi: "Intervallien luku • Melodinen",
-      pt: "Ler intervalos • Melódicos"
+      pt: "Ler intervalos • Melódicos",
+      ja: "音程を読む • 旋律的"
     },
     "notation-interval-harmonic": {
       en: "Reading intervals • Harmonic",
@@ -1363,7 +1437,8 @@ registerColocatedTables({
       sv: "Läsa intervall • Harmoniskt",
       el: "Ανάγνωση διαστημάτων • Αρμονικά",
       fi: "Intervallien luku • Harmoninen",
-      pt: "Ler intervalos • Harmônicos"
+      pt: "Ler intervalos • Harmônicos",
+      ja: "音程を読む • 和声的"
     },
     "notation-interval-mixed": {
       en: "Reading intervals • Mixed",
@@ -1381,7 +1456,8 @@ registerColocatedTables({
       sv: "Läsa intervall • Blandat",
       el: "Ανάγνωση διαστημάτων • Ανάμεικτα",
       fi: "Intervallien luku • Sekaisin",
-      pt: "Ler intervalos • Mistos"
+      pt: "Ler intervalos • Mistos",
+      ja: "音程を読む • ミックス"
     },
     "notation-build-melodic": {
       en: "Writing intervals • Melodic",
@@ -1399,7 +1475,8 @@ registerColocatedTables({
       sv: "Notera intervall • Melodiskt",
       el: "Γραφή διαστημάτων • Μελωδικά",
       fi: "Intervallien kirjoitus • Melodinen",
-      pt: "Escrever intervalos • Melódicos"
+      pt: "Escrever intervalos • Melódicos",
+      ja: "音程を書く • 旋律的"
     },
     "notation-build-harmonic": {
       en: "Writing intervals • Harmonic",
@@ -1417,7 +1494,8 @@ registerColocatedTables({
       sv: "Notera intervall • Harmoniskt",
       el: "Γραφή διαστημάτων • Αρμονικά",
       fi: "Intervallien kirjoitus • Harmoninen",
-      pt: "Escrever intervalos • Harmônicos"
+      pt: "Escrever intervalos • Harmônicos",
+      ja: "音程を書く • 和声的"
     },
     "notation-build-mixed": {
       en: "Writing intervals • Mixed",
@@ -1435,7 +1513,8 @@ registerColocatedTables({
       sv: "Notera intervall • Blandat",
       el: "Γραφή διαστημάτων • Ανάμεικτα",
       fi: "Intervallien kirjoitus • Sekaisin",
-      pt: "Escrever intervalos • Mistos"
+      pt: "Escrever intervalos • Mistos",
+      ja: "音程を書く • ミックス"
     },
     "notation-melody-entry": {
       en: "Melody gaps",
@@ -1453,7 +1532,8 @@ registerColocatedTables({
       sv: "Melodiluckor",
       el: "Κενά στη μελωδία",
       fi: "Melodian aukot",
-      pt: "Lacunas na melodia"
+      pt: "Lacunas na melodia",
+      ja: "メロディの穴埋め"
     },
     "notation-rhythm-entry": {
       en: "Rhythm notation",
@@ -1471,7 +1551,8 @@ registerColocatedTables({
       sv: "Notera rytm",
       el: "Γραφή ρυθμού",
       fi: "Rytmin nuotinnus",
-      pt: "Escrever ritmos"
+      pt: "Escrever ritmos",
+      ja: "リズムを書き取る"
     },
     "notation-melody-dictation": {
       en: "Free melody dictation",
@@ -1489,7 +1570,8 @@ registerColocatedTables({
       sv: "Fritt melodidiktat",
       el: "Ελεύθερη μελωδική υπαγόρευση",
       fi: "Vapaa melodiadiktaatti",
-      pt: "Ditado melódico livre"
+      pt: "Ditado melódico livre",
+      ja: "自由な旋律聴音"
     },
     "notation-two-voice": {
       en: "Two-voice dictation",
@@ -1507,7 +1589,8 @@ registerColocatedTables({
       sv: "Tvåstämmigt diktat",
       el: "Δίφωνη υπαγόρευση",
       fi: "Kaksiääninen diktaatti",
-      pt: "Ditado a duas vozes"
+      pt: "Ditado a duas vozes",
+      ja: "二声聴音"
     },
     "notation-chord-build": {
       en: "Writing chords",
@@ -1525,7 +1608,8 @@ registerColocatedTables({
       sv: "Notera ackord",
       el: "Γραφή συγχορδιών",
       fi: "Sointujen kirjoitus",
-      pt: "Escrever acordes"
+      pt: "Escrever acordes",
+      ja: "和音を書く"
     },
     "notation-chords": {
       en: "Notation • Chord Reading",
@@ -1543,7 +1627,8 @@ registerColocatedTables({
       sv: "Notation • Läsa ackord",
       el: "Σημειογραφία • Ανάγνωση συγχορδιών",
       fi: "Nuotit • Sointujen luku",
-      pt: "Notação • Ler acordes"
+      pt: "Notação • Ler acordes",
+      ja: "楽譜 • 和音を読む"
     },
     "notation-symbols": {
       en: "Notation • Symbols & Markings",
@@ -1561,7 +1646,8 @@ registerColocatedTables({
       sv: "Notation • Symboler",
       el: "Σημειογραφία • Σύμβολα και ενδείξεις",
       fi: "Nuotit • Merkit ja termit",
-      pt: "Notação • Símbolos e termos"
+      pt: "Notação • Símbolos e termos",
+      ja: "楽譜 • 記号と標語"
     }
   },
   defaultMixTitles: {
@@ -1582,7 +1668,8 @@ registerColocatedTables({
       sv: "Morgonuppvärmning",
       el: "Πρωινό ζέσταμα",
       fi: "Aamulämmittely",
-      pt: "Aquecimento da manhã"
+      pt: "Aquecimento da manhã",
+      ja: "朝のウォームアップ"
     },
     "mix_intervals": {
       de: "Intervall-Fokus",
@@ -1601,7 +1688,8 @@ registerColocatedTables({
       sv: "Intervallfokus",
       el: "Σπριντ διαστημάτων",
       fi: "Intervallikiri",
-      pt: "Foco em intervalos"
+      pt: "Foco em intervalos",
+      ja: "音程スプリント"
     },
     "mix_groove": {
       de: "Timing & Blindflug",
@@ -1620,7 +1708,8 @@ registerColocatedTables({
       sv: "Timing och i blindo",
       el: "Συγχρονισμός και χτύπημα στα τυφλά",
       fi: "Ajoitus ja sokkolento",
-      pt: "Precisão e às cegas"
+      pt: "Precisão e às cegas",
+      ja: "タイミング練習"
     }
   },
   keyNames: {
@@ -1640,7 +1729,8 @@ registerColocatedTables({
       sv: "C-dur",
       el: "Ντο μείζονα",
       fi: "C-duuri",
-      pt: "Dó maior"
+      pt: "Dó maior",
+      ja: "ハ長調"
     },
     "G": {
       en: "G Major",
@@ -1658,7 +1748,8 @@ registerColocatedTables({
       sv: "G-dur",
       el: "Σολ μείζονα",
       fi: "G-duuri",
-      pt: "Sol maior"
+      pt: "Sol maior",
+      ja: "ト長調"
     },
     "D": {
       en: "D Major",
@@ -1676,7 +1767,8 @@ registerColocatedTables({
       sv: "D-dur",
       el: "Ρε μείζονα",
       fi: "D-duuri",
-      pt: "Ré maior"
+      pt: "Ré maior",
+      ja: "ニ長調"
     },
     "F": {
       en: "F Major",
@@ -1694,7 +1786,8 @@ registerColocatedTables({
       sv: "F-dur",
       el: "Φα μείζονα",
       fi: "F-duuri",
-      pt: "Fá maior"
+      pt: "Fá maior",
+      ja: "ヘ長調"
     },
     "Bb": {
       en: "Bb Major",
@@ -1712,7 +1805,8 @@ registerColocatedTables({
       sv: "Bess-dur",
       el: "Σι♭ μείζονα",
       fi: "B-duuri",
-      pt: "Si♭ maior"
+      pt: "Si♭ maior",
+      ja: "変ロ長調"
     },
     "Eb": {
       en: "Eb Major",
@@ -1730,7 +1824,8 @@ registerColocatedTables({
       sv: "Ess-dur",
       el: "Μι♭ μείζονα",
       fi: "Es-duuri",
-      pt: "Mi♭ maior"
+      pt: "Mi♭ maior",
+      ja: "変ホ長調"
     },
     "Ab": {
       en: "Ab Major",
@@ -1748,7 +1843,8 @@ registerColocatedTables({
       sv: "Ass-dur",
       el: "Λα♭ μείζονα",
       fi: "As-duuri",
-      pt: "Lá♭ maior"
+      pt: "Lá♭ maior",
+      ja: "変イ長調"
     },
     "A": {
       en: "A Major",
@@ -1766,7 +1862,8 @@ registerColocatedTables({
       sv: "A-dur",
       el: "Λα μείζονα",
       fi: "A-duuri",
-      pt: "Lá maior"
+      pt: "Lá maior",
+      ja: "イ長調"
     },
     "E": {
       en: "E Major",
@@ -1784,7 +1881,8 @@ registerColocatedTables({
       sv: "E-dur",
       el: "Μι μείζονα",
       fi: "E-duuri",
-      pt: "Mi maior"
+      pt: "Mi maior",
+      ja: "ホ長調"
     },
     "B": {
       en: "B Major",
@@ -1802,7 +1900,8 @@ registerColocatedTables({
       sv: "B-dur",
       el: "Σι μείζονα",
       fi: "H-duuri",
-      pt: "Si maior"
+      pt: "Si maior",
+      ja: "ロ長調"
     },
     "F#": {
       en: "F# Major",
@@ -1820,7 +1919,8 @@ registerColocatedTables({
       sv: "Fiss-dur",
       el: "Φα♯ μείζονα",
       fi: "Fis-duuri",
-      pt: "Fá♯ maior"
+      pt: "Fá♯ maior",
+      ja: "嬰ヘ長調"
     },
     "Db": {
       en: "Db Major",
@@ -1838,7 +1938,8 @@ registerColocatedTables({
       sv: "Dess-dur",
       el: "Ρε♭ μείζονα",
       fi: "Des-duuri",
-      pt: "Ré♭ maior"
+      pt: "Ré♭ maior",
+      ja: "変ニ長調"
     }
   },
   minorKeyNames: {
@@ -1858,7 +1959,8 @@ registerColocatedTables({
       sv: "diss-moll",
       el: "Ρε♯ ελάσσονα",
       fi: "dis-molli",
-      pt: "Ré♯ menor"
+      pt: "Ré♯ menor",
+      ja: "嬰ニ短調"
     },
     "C": {
       en: "C minor",
@@ -1876,7 +1978,8 @@ registerColocatedTables({
       sv: "c-moll",
       el: "Ντο ελάσσονα",
       fi: "c-molli",
-      pt: "Dó menor"
+      pt: "Dó menor",
+      ja: "ハ短調"
     },
     "G": {
       en: "G minor",
@@ -1894,7 +1997,8 @@ registerColocatedTables({
       sv: "g-moll",
       el: "Σολ ελάσσονα",
       fi: "g-molli",
-      pt: "Sol menor"
+      pt: "Sol menor",
+      ja: "ト短調"
     },
     "D": {
       en: "D minor",
@@ -1912,7 +2016,8 @@ registerColocatedTables({
       sv: "d-moll",
       el: "Ρε ελάσσονα",
       fi: "d-molli",
-      pt: "Ré menor"
+      pt: "Ré menor",
+      ja: "ニ短調"
     },
     "F": {
       en: "F minor",
@@ -1930,7 +2035,8 @@ registerColocatedTables({
       sv: "f-moll",
       el: "Φα ελάσσονα",
       fi: "f-molli",
-      pt: "Fá menor"
+      pt: "Fá menor",
+      ja: "ヘ短調"
     },
     "Bb": {
       en: "Bb minor",
@@ -1948,7 +2054,8 @@ registerColocatedTables({
       sv: "bess-moll",
       el: "Σι♭ ελάσσονα",
       fi: "b-molli",
-      pt: "Si♭ menor"
+      pt: "Si♭ menor",
+      ja: "変ロ短調"
     },
     "Eb": {
       en: "Eb minor",
@@ -1966,7 +2073,8 @@ registerColocatedTables({
       sv: "ess-moll",
       el: "Μι♭ ελάσσονα",
       fi: "es-molli",
-      pt: "Mi♭ menor"
+      pt: "Mi♭ menor",
+      ja: "変ホ短調"
     },
     "Ab": {
       en: "G# minor",
@@ -1984,7 +2092,8 @@ registerColocatedTables({
       sv: "giss-moll",
       el: "Σολ♯ ελάσσονα",
       fi: "gis-molli",
-      pt: "Sol♯ menor"
+      pt: "Sol♯ menor",
+      ja: "嬰ト短調"
     },
     "A": {
       en: "A minor",
@@ -2002,7 +2111,8 @@ registerColocatedTables({
       sv: "a-moll",
       el: "Λα ελάσσονα",
       fi: "a-molli",
-      pt: "Lá menor"
+      pt: "Lá menor",
+      ja: "イ短調"
     },
     "E": {
       en: "E minor",
@@ -2020,7 +2130,8 @@ registerColocatedTables({
       sv: "e-moll",
       el: "Μι ελάσσονα",
       fi: "e-molli",
-      pt: "Mi menor"
+      pt: "Mi menor",
+      ja: "ホ短調"
     },
     "B": {
       en: "B minor",
@@ -2038,7 +2149,8 @@ registerColocatedTables({
       sv: "b-moll",
       el: "Σι ελάσσονα",
       fi: "h-molli",
-      pt: "Si menor"
+      pt: "Si menor",
+      ja: "ロ短調"
     },
     "F#": {
       en: "F# minor",
@@ -2056,7 +2168,8 @@ registerColocatedTables({
       sv: "fiss-moll",
       el: "Φα♯ ελάσσονα",
       fi: "fis-molli",
-      pt: "Fá♯ menor"
+      pt: "Fá♯ menor",
+      ja: "嬰ヘ短調"
     },
     "Db": {
       en: "C# minor",
@@ -2074,7 +2187,8 @@ registerColocatedTables({
       sv: "ciss-moll",
       el: "Ντο♯ ελάσσονα",
       fi: "cis-molli",
-      pt: "Dó♯ menor"
+      pt: "Dó♯ menor",
+      ja: "嬰ハ短調"
     }
   },
   degrees: {
@@ -2094,7 +2208,8 @@ registerColocatedTables({
       sv: { label: "Tonika", short: "Tonika" },
       el: { label: "Τονική", short: "Τονική" },
       fi: { label: "Toonika", short: "Toonika" },
-      pt: { label: "Tônica", short: "Tônica" }
+      pt: { label: "Tônica", short: "Tônica" },
+      ja: { label: "トニック", short: "トニック" }
     },
     "I7": {
       en: { label: "Tonic Dom. 7th", short: "I7" },
@@ -2112,7 +2227,8 @@ registerColocatedTables({
       sv: { label: "Tonika med liten septima", short: "I7" },
       el: { label: "Τονική με μικρή εβδόμη", short: "I7" },
       fi: { label: "Toonika ja pieni septimi", short: "I7" },
-      pt: { label: "Tônica com 7ª menor", short: "I7" }
+      pt: { label: "Tônica com 7ª menor", short: "I7" },
+      ja: { label: "トニックのセブンス", short: "I7" }
     },
     "Imaj7": {
       en: { label: "Tonic Major 7th", short: "Imaj7" },
@@ -2130,7 +2246,8 @@ registerColocatedTables({
       sv: { label: "Tonika med stor septima", short: "Imaj7" },
       el: { label: "Τονική με μεγάλη εβδόμη", short: "Imaj7" },
       fi: { label: "Toonika ja suuri septimi", short: "Imaj7" },
-      pt: { label: "Tônica com 7ª maior", short: "Imaj7" }
+      pt: { label: "Tônica com 7ª maior", short: "Imaj7" },
+      ja: { label: "トニックのメジャーセブンス", short: "Imaj7" }
     },
     "ii": {
       en: { label: "Supertonic (minor)" },
@@ -2148,7 +2265,8 @@ registerColocatedTables({
       sv: { label: "Subdominantparallell (ii)" },
       el: { label: "Επιτονική (ελάσσονα)" },
       fi: { label: "II aste (molli)" },
-      pt: { label: "Supertônica (menor)" }
+      pt: { label: "Supertônica (menor)" },
+      ja: { label: "上主和音（マイナー）" }
     },
     "iii": {
       en: { label: "Mediant (minor)" },
@@ -2166,7 +2284,8 @@ registerColocatedTables({
       sv: { label: "Dominantparallell (iii)" },
       el: { label: "Μέση (ελάσσονα)" },
       fi: { label: "III aste (molli)" },
-      pt: { label: "Mediante (menor)" }
+      pt: { label: "Mediante (menor)" },
+      ja: { label: "中音の和音（マイナー）" }
     },
     "III7": {
       en: { label: "Secondary Dom. III7", short: "III7" },
@@ -2184,7 +2303,8 @@ registerColocatedTables({
       sv: { label: "Mellandominant III7", short: "III7" },
       el: { label: "Παρενθετική δεσπόζουσα III7", short: "III7" },
       fi: { label: "Välidominantti III7", short: "III7" },
-      pt: { label: "Dominante sec. III7", short: "III7" }
+      pt: { label: "Dominante sec. III7", short: "III7" },
+      ja: { label: "副属七 III7", short: "III7" }
     },
     "IV": {
       en: { label: "Subdominant", short: "Subdom." },
@@ -2202,7 +2322,8 @@ registerColocatedTables({
       sv: { label: "Subdominant", short: "Subdom." },
       el: { label: "Υποδεσπόζουσα", short: "Υποδεσπ." },
       fi: { label: "Subdominantti", short: "Subdom." },
-      pt: { label: "Subdominante", short: "Subdom." }
+      pt: { label: "Subdominante", short: "Subdom." },
+      ja: { label: "サブドミナント", short: "サブドミ" }
     },
     "IV7": {
       en: { label: "Subdominant Dom. 7", short: "IV7" },
@@ -2220,7 +2341,8 @@ registerColocatedTables({
       sv: { label: "Subdominant med liten septima", short: "IV7" },
       el: { label: "Υποδεσπόζουσα με μικρή εβδόμη", short: "IV7" },
       fi: { label: "Subdominantti ja pieni septimi", short: "IV7" },
-      pt: { label: "Subdominante com 7ª menor", short: "IV7" }
+      pt: { label: "Subdominante com 7ª menor", short: "IV7" },
+      ja: { label: "サブドミナントのセブンス", short: "IV7" }
     },
     "iv": {
       en: { label: "Minor Subdominant" },
@@ -2238,7 +2360,8 @@ registerColocatedTables({
       sv: { label: "Mollsubdominant" },
       el: { label: "Ελάσσονα υποδεσπόζουσα" },
       fi: { label: "Mollisubdominantti" },
-      pt: { label: "Subdominante menor" }
+      pt: { label: "Subdominante menor" },
+      ja: { label: "サブドミナント・マイナー" }
     },
     "V": {
       en: { label: "Dominant", short: "Dominant" },
@@ -2256,7 +2379,8 @@ registerColocatedTables({
       sv: { label: "Dominant", short: "Dominant" },
       el: { label: "Δεσπόζουσα", short: "Δεσπόζουσα" },
       fi: { label: "Dominantti", short: "Dominantti" },
-      pt: { label: "Dominante", short: "Dominante" }
+      pt: { label: "Dominante", short: "Dominante" },
+      ja: { label: "ドミナント", short: "ドミナント" }
     },
     "V7": {
       en: { label: "Dominant 7th", short: "Dom. 7" },
@@ -2274,7 +2398,8 @@ registerColocatedTables({
       sv: { label: "Dominantseptima", short: "Dom. 7" },
       el: { label: "Δεσπόζουσα με εβδόμη", short: "Δεσπ. 7" },
       fi: { label: "Dominanttiseptimi", short: "Dom. 7" },
-      pt: { label: "Dominante com 7ª", short: "Dom. 7" }
+      pt: { label: "Dominante com 7ª", short: "Dom. 7" },
+      ja: { label: "属七の和音", short: "属七" }
     },
     "Vsus4": {
       en: { label: "Dominant Sus4", short: "Vsus4" },
@@ -2292,7 +2417,8 @@ registerColocatedTables({
       sv: { label: "Dominant med sus4", short: "Vsus4" },
       el: { label: "Δεσπόζουσα sus4", short: "Vsus4" },
       fi: { label: "Dominantti sus4", short: "Vsus4" },
-      pt: { label: "Dominante sus4", short: "Vsus4" }
+      pt: { label: "Dominante sus4", short: "Vsus4" },
+      ja: { label: "ドミナントSus4", short: "Vsus4" }
     },
     "vi": {
       en: { label: "Relative Minor (vi)" },
@@ -2310,7 +2436,8 @@ registerColocatedTables({
       sv: { label: "Tonikaparallell (vi)" },
       el: { label: "Σχετική ελάσσονα (vi)" },
       fi: { label: "Rinnakkaismolli (vi)" },
-      pt: { label: "Relativa menor (vi)" }
+      pt: { label: "Relativa menor (vi)" },
+      ja: { label: "平行短調の主和音（vi）" }
     },
     "bVI": {
       en: { label: "Modal Borrowed ♭VI", short: "♭VI" },
@@ -2328,7 +2455,8 @@ registerColocatedTables({
       sv: { label: "Lånat ♭VI", short: "♭VI" },
       el: { label: "Δανεική ♭VI", short: "♭VI" },
       fi: { label: "Modaalilaina ♭VI", short: "♭VI" },
-      pt: { label: "♭VI de empréstimo modal", short: "♭VI" }
+      pt: { label: "♭VI de empréstimo modal", short: "♭VI" },
+      ja: { label: "同主短調からの借用 ♭VI", short: "♭VI" }
     },
     "bVII": {
       en: { label: "Subtonic ♭VII", short: "♭VII" },
@@ -2346,7 +2474,8 @@ registerColocatedTables({
       sv: { label: "Lånat ♭VII", short: "♭VII" },
       el: { label: "Υποτονική ♭VII", short: "♭VII" },
       fi: { label: "Alennettu VII aste ♭VII", short: "♭VII" },
-      pt: { label: "Subtônica ♭VII", short: "♭VII" }
+      pt: { label: "Subtônica ♭VII", short: "♭VII" },
+      ja: { label: "下主和音 ♭VII", short: "♭VII" }
     },
     "V/V": {
       en: { label: "Secondary Dominant" },
@@ -2364,7 +2493,8 @@ registerColocatedTables({
       sv: { label: "Växeldominant (V/V)" },
       el: { label: "Παρενθετική δεσπόζουσα" },
       fi: { label: "Välidominantti (V/V)" },
-      pt: { label: "Dominante secundária" }
+      pt: { label: "Dominante secundária" },
+      ja: { label: "ダブルドミナント" }
     },
     "bII7": {
       en: { label: "Tritone Substitution" },
@@ -2382,7 +2512,8 @@ registerColocatedTables({
       sv: { label: "Tritonussubstitut" },
       el: { label: "Αντικατάσταση τριτόνου" },
       fi: { label: "Tritonuskorvaus" },
-      pt: { label: "Substituto tritonal" }
+      pt: { label: "Substituto tritonal" },
+      ja: { label: "裏コード" }
     },
     "i": {
       en: { label: "Minor Tonic", short: "Tonic" },
@@ -2400,7 +2531,8 @@ registerColocatedTables({
       sv: { label: "Molltonika", short: "Tonika" },
       el: { label: "Ελάσσονα τονική", short: "Τονική" },
       fi: { label: "Mollitoonika", short: "Toonika" },
-      pt: { label: "Tônica menor", short: "Tônica" }
+      pt: { label: "Tônica menor", short: "Tônica" },
+      ja: { label: "短調のトニック", short: "トニック" }
     },
     "iio": {
       en: { label: "Diminished ii" },
@@ -2418,7 +2550,8 @@ registerColocatedTables({
       sv: { label: "Förminskat ii°" },
       el: { label: "Ελαττωμένη ii" },
       fi: { label: "Vähennetty ii" },
-      pt: { label: "ii diminuto" }
+      pt: { label: "ii diminuto" },
+      ja: { label: "減三和音のii" }
     },
     "ii7b5": {
       en: { label: "Half-Diminished ii" },
@@ -2436,7 +2569,8 @@ registerColocatedTables({
       sv: { label: "Halvförminskat iiø" },
       el: { label: "Ημιελαττωμένη ii" },
       fi: { label: "Puolivähennetty ii" },
-      pt: { label: "ii meio-diminuto" }
+      pt: { label: "ii meio-diminuto" },
+      ja: { label: "半減七のii" }
     },
     "III": {
       en: { label: "Relative Major" },
@@ -2454,7 +2588,8 @@ registerColocatedTables({
       sv: { label: "Durparallell (III)" },
       el: { label: "Σχετική μείζονα" },
       fi: { label: "Rinnakkaisduuri" },
-      pt: { label: "Relativa maior" }
+      pt: { label: "Relativa maior" },
+      ja: { label: "平行長調の主和音" }
     },
     "v": {
       en: { label: "Minor Dominant" },
@@ -2472,7 +2607,8 @@ registerColocatedTables({
       sv: { label: "Molldominant" },
       el: { label: "Ελάσσονα δεσπόζουσα" },
       fi: { label: "Mollidominantti" },
-      pt: { label: "Dominante menor" }
+      pt: { label: "Dominante menor" },
+      ja: { label: "ドミナントマイナー" }
     },
     "VI": {
       en: { label: "Submediant VI (Major)" },
@@ -2490,7 +2626,8 @@ registerColocatedTables({
       sv: { label: "Sjätte steget VI (dur)" },
       el: { label: "Επιδεσπόζουσα VI (μείζονα)" },
       fi: { label: "VI aste (duuri)" },
-      pt: { label: "Submediante VI (maior)" }
+      pt: { label: "Submediante VI (maior)" },
+      ja: { label: "下中和音 VI（メジャー）" }
     },
     "VII": {
       en: { label: "Subtonic VII (Major)" },
@@ -2508,7 +2645,8 @@ registerColocatedTables({
       sv: { label: "Sjunde steget VII (dur)" },
       el: { label: "Υποτονική VII (μείζονα)" },
       fi: { label: "VII aste (duuri)" },
-      pt: { label: "Subtônica VII (maior)" }
+      pt: { label: "Subtônica VII (maior)" },
+      ja: { label: "下主和音 VII（メジャー）" }
     },
     "N6": {
       en: { label: "Neapolitan (♭II⁶)" },
@@ -2526,7 +2664,8 @@ registerColocatedTables({
       sv: { label: "Neapolitanskt (♭II⁶)" },
       el: { label: "Ναπολιτάνικη (♭II⁶)" },
       fi: { label: "Napolilainen sointu (♭II⁶)" },
-      pt: { label: "Napolitano (♭II⁶)" }
+      pt: { label: "Napolitano (♭II⁶)" },
+      ja: { label: "ナポリの六（♭II⁶）" }
     },
     // B6: Kadenz-Umkehrungen
     "I6": {
@@ -2545,7 +2684,8 @@ registerColocatedTables({
       sv: { label: "Tonika, 1:a omvändningen", short: "Ters i basen" },
       el: { label: "Τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" },
       fi: { label: "Toonika, 1. käännös", short: "Terssibasso" },
-      pt: { label: "Tônica na 1ª inversão", short: "Terça no baixo" }
+      pt: { label: "Tônica na 1ª inversão", short: "Terça no baixo" },
+      ja: { label: "トニックの第1転回形", short: "第3音がバス" }
     },
     "I64": {
       en: { label: "Cadential six-four", short: "Fifth in bass" },
@@ -2563,7 +2703,8 @@ registerColocatedTables({
       sv: { label: "Kvartsextförhållning", short: "Kvint i basen" },
       el: { label: "Πτωτική 6/4", short: "Μπάσο: 5η" },
       fi: { label: "Kadensoiva kvarttisekstisointu", short: "Kvinttibasso" },
-      pt: { label: "Quarta e sexta cadencial", short: "Quinta no baixo" }
+      pt: { label: "Quarta e sexta cadencial", short: "Quinta no baixo" },
+      ja: { label: "終止の四六の和音", short: "第5音がバス" }
     },
     "ii6": {
       en: { label: "Supertonic first inversion" },
@@ -2581,7 +2722,8 @@ registerColocatedTables({
       sv: { label: "Andra steget, 1:a omvändningen" },
       el: { label: "Επιτονική σε πρώτη αναστροφή" },
       fi: { label: "II aste, 1. käännös" },
-      pt: { label: "Supertônica na 1ª inversão" }
+      pt: { label: "Supertônica na 1ª inversão" },
+      ja: { label: "上主和音の第1転回形" }
     },
     "ii65": {
       en: { label: "Subdominant with added sixth" },
@@ -2599,7 +2741,8 @@ registerColocatedTables({
       sv: { label: "Subdominant med tillagd sext" },
       el: { label: "Υποδεσπόζουσα με πρόσθετη έκτη" },
       fi: { label: "Subdominantti ja lisätty seksti" },
-      pt: { label: "Subdominante com 6ª acrescentada" }
+      pt: { label: "Subdominante com 6ª acrescentada" },
+      ja: { label: "付加6のサブドミナント" }
     },
     "V6": {
       en: { label: "Dominant first inversion", short: "Leading tone in bass" },
@@ -2617,7 +2760,8 @@ registerColocatedTables({
       sv: { label: "Dominant, 1:a omvändningen", short: "Ledton i basen" },
       el: { label: "Δεσπόζουσα σε πρώτη αναστροφή", short: "Προσαγ. κάτω" },
       fi: { label: "Dominantti, 1. käännös", short: "Johtosävel bassossa" },
-      pt: { label: "Dominante na 1ª inversão", short: "Sensível no baixo" }
+      pt: { label: "Dominante na 1ª inversão", short: "Sensível no baixo" },
+      ja: { label: "ドミナントの第1転回形", short: "導音がバス" }
     },
     "V65": {
       en: { label: "Dominant seventh, first inversion" },
@@ -2635,7 +2779,8 @@ registerColocatedTables({
       sv: { label: "Dominantseptima, 1:a omvändningen" },
       el: { label: "Δεσπόζουσα με εβδόμη, πρώτη αναστροφή" },
       fi: { label: "Dominanttiseptimi, 1. käännös" },
-      pt: { label: "Dominante com 7ª na 1ª inversão" }
+      pt: { label: "Dominante com 7ª na 1ª inversão" },
+      ja: { label: "属七の第1転回形" }
     },
     "i6": {
       en: { label: "Minor tonic first inversion", short: "Third in bass" },
@@ -2653,7 +2798,8 @@ registerColocatedTables({
       sv: { label: "Molltonika, 1:a omvändningen", short: "Ters i basen" },
       el: { label: "Ελάσσονα τονική σε πρώτη αναστροφή", short: "Μπάσο: 3η" },
       fi: { label: "Mollitoonika, 1. käännös", short: "Terssibasso" },
-      pt: { label: "Tônica menor na 1ª inversão", short: "Terça no baixo" }
+      pt: { label: "Tônica menor na 1ª inversão", short: "Terça no baixo" },
+      ja: { label: "短調トニックの第1転回形", short: "第3音がバス" }
     },
     "i64": {
       en: { label: "Cadential six-four (minor)", short: "Fifth in bass" },
@@ -2671,7 +2817,8 @@ registerColocatedTables({
       sv: { label: "Kvartsextförhållning (moll)", short: "Kvint i basen" },
       el: { label: "Πτωτική 6/4 (ελάσσονα)", short: "Μπάσο: 5η" },
       fi: { label: "Kadensoiva kvarttisekstisointu (molli)", short: "Kvinttibasso" },
-      pt: { label: "Quarta e sexta cadencial (menor)", short: "Quinta no baixo" }
+      pt: { label: "Quarta e sexta cadencial (menor)", short: "Quinta no baixo" },
+      ja: { label: "終止の四六の和音（短調）", short: "第5音がバス" }
     },
     "iio6": {
       en: { label: "Diminished supertonic, first inversion" },
@@ -2689,7 +2836,8 @@ registerColocatedTables({
       sv: { label: "Förminskat andra steg, 1:a omvändningen" },
       el: { label: "Ελαττωμένη επιτονική, πρώτη αναστροφή" },
       fi: { label: "Vähennetty II aste, 1. käännös" },
-      pt: { label: "Supertônica diminuta na 1ª inversão" }
+      pt: { label: "Supertônica diminuta na 1ª inversão" },
+      ja: { label: "減三和音iiの第1転回形" }
     },
     "ii7b5_65": {
       en: { label: "Half-diminished seventh, first inversion" },
@@ -2707,7 +2855,8 @@ registerColocatedTables({
       sv: { label: "Halvförminskat septimackord, 1:a omvändningen" },
       el: { label: "Ημιελαττωμένη με εβδόμη, πρώτη αναστροφή" },
       fi: { label: "Puolivähennetty septimisointu, 1. käännös" },
-      pt: { label: "Meio-diminuto na 1ª inversão" }
+      pt: { label: "Meio-diminuto na 1ª inversão" },
+      ja: { label: "半減七の第1転回形" }
     }
   },
   // B6: Schlussarten (label = ausführlicher Name, short = Kachel-Name)
@@ -2728,7 +2877,8 @@ registerColocatedTables({
       sv: { label: "Helkadens", short: "Helkadens" },
       el: { label: "Τέλεια πτώση", short: "Τέλεια" },
       fi: { label: "Kokolopuke", short: "Kokolopuke" },
-      pt: { label: "Cadência autêntica", short: "Autêntica" }
+      pt: { label: "Cadência autêntica", short: "Autêntica" },
+      ja: { label: "全終止", short: "全終止" }
     },
     "half": {
       en: { label: "Half cadence", short: "Half" },
@@ -2746,7 +2896,8 @@ registerColocatedTables({
       sv: { label: "Halvkadens", short: "Halvkadens" },
       el: { label: "Μισή πτώση", short: "Μισή" },
       fi: { label: "Puolilopuke", short: "Puolilopuke" },
-      pt: { label: "Semicadência", short: "Semicadência" }
+      pt: { label: "Semicadência", short: "Semicadência" },
+      ja: { label: "半終止", short: "半終止" }
     },
     "deceptive": {
       en: { label: "Deceptive cadence", short: "Deceptive" },
@@ -2764,7 +2915,8 @@ registerColocatedTables({
       sv: { label: "Bedräglig kadens", short: "Bedräglig" },
       el: { label: "Απατηλή πτώση", short: "Απατηλή" },
       fi: { label: "Harhalopuke", short: "Harhalopuke" },
-      pt: { label: "Cadência de engano", short: "De engano" }
+      pt: { label: "Cadência de engano", short: "De engano" },
+      ja: { label: "偽終止", short: "偽終止" }
     },
     "plagal": {
       en: { label: "Plagal cadence", short: "Plagal" },
@@ -2782,7 +2934,8 @@ registerColocatedTables({
       sv: { label: "Plagal kadens", short: "Plagal" },
       el: { label: "Πλάγια πτώση", short: "Πλάγια" },
       fi: { label: "Plagaalinen lopuke", short: "Plagaalinen" },
-      pt: { label: "Cadência plagal", short: "Plagal" }
+      pt: { label: "Cadência plagal", short: "Plagal" },
+      ja: { label: "変終止", short: "変終止" }
     }
   },
   intervals: {
@@ -2802,7 +2955,8 @@ registerColocatedTables({
       sv: { label: "Ren prim", short: "Prim" },
       el: { label: "Καθαρή ταυτοφωνία", short: "Ταυτοφωνία" },
       fi: { label: "Puhdas priimi", short: "Priimi" },
-      pt: { label: "Uníssono justo", short: "Uníssono" }
+      pt: { label: "Uníssono justo", short: "Uníssono" },
+      ja: { label: "完全1度", short: "同じ音" }
     },
     "m2": {
       en: { label: "Minor 2nd", short: "min 2nd" },
@@ -2820,7 +2974,8 @@ registerColocatedTables({
       sv: { label: "Liten sekund", short: "Liten sek." },
       el: { label: "Μικρή δευτέρα", short: "μικρή 2α" },
       fi: { label: "Pieni sekunti", short: "p. sekunti" },
-      pt: { label: "Segunda menor", short: "2ª menor" }
+      pt: { label: "Segunda menor", short: "2ª menor" },
+      ja: { label: "短2度", short: "短2度" }
     },
     "M2": {
       en: { label: "Major 2nd", short: "Maj 2nd" },
@@ -2838,7 +2993,8 @@ registerColocatedTables({
       sv: { label: "Stor sekund", short: "Stor sek." },
       el: { label: "Μεγάλη δευτέρα", short: "μεγάλη 2α" },
       fi: { label: "Suuri sekunti", short: "s. sekunti" },
-      pt: { label: "Segunda maior", short: "2ª maior" }
+      pt: { label: "Segunda maior", short: "2ª maior" },
+      ja: { label: "長2度", short: "長2度" }
     },
     "m3": {
       en: { label: "Minor 3rd", short: "min 3rd" },
@@ -2856,7 +3012,8 @@ registerColocatedTables({
       sv: { label: "Liten ters", short: "Liten ters" },
       el: { label: "Μικρή τρίτη", short: "μικρή 3η" },
       fi: { label: "Pieni terssi", short: "p. terssi" },
-      pt: { label: "Terça menor", short: "3ª menor" }
+      pt: { label: "Terça menor", short: "3ª menor" },
+      ja: { label: "短3度", short: "短3度" }
     },
     "M3": {
       en: { label: "Major 3rd", short: "Maj 3rd" },
@@ -2874,7 +3031,8 @@ registerColocatedTables({
       sv: { label: "Stor ters", short: "Stor ters" },
       el: { label: "Μεγάλη τρίτη", short: "μεγάλη 3η" },
       fi: { label: "Suuri terssi", short: "s. terssi" },
-      pt: { label: "Terça maior", short: "3ª maior" }
+      pt: { label: "Terça maior", short: "3ª maior" },
+      ja: { label: "長3度", short: "長3度" }
     },
     "P4": {
       en: { label: "Perfect 4th", short: "Perf. 4th" },
@@ -2892,7 +3050,8 @@ registerColocatedTables({
       sv: { label: "Ren kvart", short: "Kvart" },
       el: { label: "Καθαρή τετάρτη", short: "καθαρή 4η" },
       fi: { label: "Puhdas kvartti", short: "Kvartti" },
-      pt: { label: "Quarta justa", short: "4ª justa" }
+      pt: { label: "Quarta justa", short: "4ª justa" },
+      ja: { label: "完全4度", short: "完全4度" }
     },
     "TT": {
       en: { label: "Tritone", short: "Tritone" },
@@ -2910,7 +3069,8 @@ registerColocatedTables({
       sv: { label: "Tritonus", short: "Tritonus" },
       el: { label: "Τρίτονο", short: "Τρίτονο" },
       fi: { label: "Tritonus", short: "Tritonus" },
-      pt: { label: "Trítono", short: "Trítono" }
+      pt: { label: "Trítono", short: "Trítono" },
+      ja: { label: "トライトーン", short: "トライ\u200Bトーン" }
     },
     "P5": {
       en: { label: "Perfect 5th", short: "Perf. 5th" },
@@ -2928,7 +3088,8 @@ registerColocatedTables({
       sv: { label: "Ren kvint", short: "Kvint" },
       el: { label: "Καθαρή πέμπτη", short: "καθαρή 5η" },
       fi: { label: "Puhdas kvintti", short: "Kvintti" },
-      pt: { label: "Quinta justa", short: "5ª justa" }
+      pt: { label: "Quinta justa", short: "5ª justa" },
+      ja: { label: "完全5度", short: "完全5度" }
     },
     "m6": {
       en: { label: "Minor 6th", short: "min 6th" },
@@ -2946,7 +3107,8 @@ registerColocatedTables({
       sv: { label: "Liten sext", short: "Liten sext" },
       el: { label: "Μικρή έκτη", short: "μικρή 6η" },
       fi: { label: "Pieni seksti", short: "p. seksti" },
-      pt: { label: "Sexta menor", short: "6ª menor" }
+      pt: { label: "Sexta menor", short: "6ª menor" },
+      ja: { label: "短6度", short: "短6度" }
     },
     "M6": {
       en: { label: "Major 6th", short: "Maj 6th" },
@@ -2964,7 +3126,8 @@ registerColocatedTables({
       sv: { label: "Stor sext", short: "Stor sext" },
       el: { label: "Μεγάλη έκτη", short: "μεγάλη 6η" },
       fi: { label: "Suuri seksti", short: "s. seksti" },
-      pt: { label: "Sexta maior", short: "6ª maior" }
+      pt: { label: "Sexta maior", short: "6ª maior" },
+      ja: { label: "長6度", short: "長6度" }
     },
     "m7": {
       en: { label: "Minor 7th", short: "min 7th" },
@@ -2982,7 +3145,8 @@ registerColocatedTables({
       sv: { label: "Liten septima", short: "Liten sept." },
       el: { label: "Μικρή εβδόμη", short: "μικρή 7η" },
       fi: { label: "Pieni septimi", short: "p. septimi" },
-      pt: { label: "Sétima menor", short: "7ª menor" }
+      pt: { label: "Sétima menor", short: "7ª menor" },
+      ja: { label: "短7度", short: "短7度" }
     },
     "M7": {
       en: { label: "Major 7th", short: "Maj 7th" },
@@ -3000,7 +3164,8 @@ registerColocatedTables({
       sv: { label: "Stor septima", short: "Stor sept." },
       el: { label: "Μεγάλη εβδόμη", short: "μεγάλη 7η" },
       fi: { label: "Suuri septimi", short: "s. septimi" },
-      pt: { label: "Sétima maior", short: "7ª maior" }
+      pt: { label: "Sétima maior", short: "7ª maior" },
+      ja: { label: "長7度", short: "長7度" }
     },
     "P8": {
       en: { label: "Perfect Octave", short: "Octave" },
@@ -3018,7 +3183,8 @@ registerColocatedTables({
       sv: { label: "Ren oktav", short: "Oktav" },
       el: { label: "Καθαρή οκτάβα", short: "Οκτάβα" },
       fi: { label: "Puhdas oktaavi", short: "Oktaavi" },
-      pt: { label: "Oitava justa", short: "Oitava" }
+      pt: { label: "Oitava justa", short: "Oitava" },
+      ja: { label: "完全8度（オクターブ）", short: "オクターブ" }
     },
     "m9": {
       en: { label: "Minor 9th", short: "min 9th" },
@@ -3036,7 +3202,8 @@ registerColocatedTables({
       sv: { label: "Liten nona", short: "Liten nona" },
       el: { label: "Μικρή ενάτη", short: "μικρή 9η" },
       fi: { label: "Pieni nooni", short: "p. nooni" },
-      pt: { label: "Nona menor", short: "9ª menor" }
+      pt: { label: "Nona menor", short: "9ª menor" },
+      ja: { label: "短9度", short: "短9度" }
     },
     "M9": {
       en: { label: "Major 9th", short: "Maj 9th" },
@@ -3054,7 +3221,8 @@ registerColocatedTables({
       sv: { label: "Stor nona", short: "Stor nona" },
       el: { label: "Μεγάλη ενάτη", short: "μεγάλη 9η" },
       fi: { label: "Suuri nooni", short: "s. nooni" },
-      pt: { label: "Nona maior", short: "9ª maior" }
+      pt: { label: "Nona maior", short: "9ª maior" },
+      ja: { label: "長9度", short: "長9度" }
     },
     "m10": {
       en: { label: "Minor 10th", short: "min 10th" },
@@ -3072,7 +3240,8 @@ registerColocatedTables({
       sv: { label: "Liten decima", short: "Liten dec." },
       el: { label: "Μικρή δεκάτη", short: "μικρή 10η" },
       fi: { label: "Pieni desimi", short: "p. desimi" },
-      pt: { label: "Décima menor", short: "10ª menor" }
+      pt: { label: "Décima menor", short: "10ª menor" },
+      ja: { label: "短10度", short: "短10度" }
     },
     "M10": {
       en: { label: "Major 10th", short: "Maj 10th" },
@@ -3090,7 +3259,8 @@ registerColocatedTables({
       sv: { label: "Stor decima", short: "Stor dec." },
       el: { label: "Μεγάλη δεκάτη", short: "μεγάλη 10η" },
       fi: { label: "Suuri desimi", short: "s. desimi" },
-      pt: { label: "Décima maior", short: "10ª maior" }
+      pt: { label: "Décima maior", short: "10ª maior" },
+      ja: { label: "長10度", short: "長10度" }
     }
   },
   chords: {
@@ -3110,7 +3280,8 @@ registerColocatedTables({
       sv: { symbol: "7", label: "Dominantseptima (1–3–5–♭7)", short: "Dom. 7" },
       el: { symbol: "7", label: "Δεσπόζουσα με εβδόμη (1–3–5–♭7)", short: "Δεσπ. 7" },
       fi: { symbol: "7", label: "Dominanttiseptimisointu (1–3–5–♭7)", short: "Dom. 7" },
-      pt: { symbol: "7", label: "Sétima da dominante (1–3–5–♭7)", short: "Dom. 7" }
+      pt: { symbol: "7", label: "Sétima da dominante (1–3–5–♭7)", short: "Dom. 7" },
+      ja: { symbol: "7", label: "属七の和音（1–3–5–♭7）", short: "属七" }
     },
     "maj": {
       en: { symbol: "maj", label: "Major Triad (1–3–5)", short: "Major" },
@@ -3128,7 +3299,8 @@ registerColocatedTables({
       sv: { symbol: "maj", label: "Durtreklang (1–3–5)", short: "Dur" },
       el: { symbol: "maj", label: "Μείζονα τρίφωνη (1–3–5)", short: "Μείζονα" },
       fi: { symbol: "maj", label: "Duurikolmisointu (1–3–5)", short: "Duuri" },
-      pt: { symbol: "maj", label: "Tríade maior (1–3–5)", short: "Maior" }
+      pt: { symbol: "maj", label: "Tríade maior (1–3–5)", short: "Maior" },
+      ja: { symbol: "maj", label: "長三和音（1–3–5）", short: "メジャー" }
     },
     "min": {
       en: { symbol: "m", label: "Minor Triad (1–♭3–5)", short: "Minor" },
@@ -3146,7 +3318,8 @@ registerColocatedTables({
       sv: { symbol: "m", label: "Molltreklang (1–♭3–5)", short: "Moll" },
       el: { symbol: "m", label: "Ελάσσονα τρίφωνη (1–♭3–5)", short: "Ελάσσονα" },
       fi: { symbol: "m", label: "Mollikolmisointu (1–♭3–5)", short: "Molli" },
-      pt: { symbol: "m", label: "Tríade menor (1–♭3–5)", short: "Menor" }
+      pt: { symbol: "m", label: "Tríade menor (1–♭3–5)", short: "Menor" },
+      ja: { symbol: "m", label: "短三和音（1–♭3–5）", short: "マイナー" }
     },
     "dim": {
       en: { symbol: "dim", label: "Diminished Triad (1–♭3–♭5)", short: "Diminished" },
@@ -3164,7 +3337,8 @@ registerColocatedTables({
       sv: { symbol: "dim", label: "Förminskad treklang (1–♭3–♭5)", short: "Förminskat" },
       el: { symbol: "dim", label: "Ελαττωμένη τρίφωνη (1–♭3–♭5)", short: "Ελαττωμένη" },
       fi: { symbol: "dim", label: "Vähennetty kolmisointu (1–♭3–♭5)", short: "Vähenn." },
-      pt: { symbol: "dim", label: "Tríade diminuta (1–♭3–♭5)", short: "Diminuto" }
+      pt: { symbol: "dim", label: "Tríade diminuta (1–♭3–♭5)", short: "Diminuto" },
+      ja: { symbol: "dim", label: "減三和音（1–♭3–♭5）", short: "減三和音" }
     },
     "aug": {
       en: { symbol: "aug", label: "Augmented Triad (1–3–♯5)", short: "Augmented" },
@@ -3182,7 +3356,8 @@ registerColocatedTables({
       sv: { symbol: "aug", label: "Överstigande treklang (1–3–♯5)", short: "Överstigande" },
       el: { symbol: "aug", label: "Αυξημένη τρίφωνη (1–3–♯5)", short: "Αυξημένη" },
       fi: { symbol: "aug", label: "Ylinouseva kolmisointu (1–3–♯5)", short: "Ylinous." },
-      pt: { symbol: "aug", label: "Tríade aumentada (1–3–♯5)", short: "Aument." }
+      pt: { symbol: "aug", label: "Tríade aumentada (1–3–♯5)", short: "Aument." },
+      ja: { symbol: "aug", label: "増三和音（1–3–♯5）", short: "増三和音" }
     },
     "sus4": {
       en: { symbol: "sus4", label: "Suspended 4th (1–4–5)", short: "Sus 4" },
@@ -3200,7 +3375,8 @@ registerColocatedTables({
       sv: { symbol: "sus4", label: "Kvartförhållning (1–4–5)", short: "Sus 4" },
       el: { symbol: "sus4", label: "Με καθυστέρηση τετάρτης (1–4–5)", short: "Sus 4" },
       fi: { symbol: "sus4", label: "Sus4-sointu (1–4–5)", short: "Sus 4" },
-      pt: { symbol: "sus4", label: "Quarta suspensa (1–4–5)", short: "Sus 4" }
+      pt: { symbol: "sus4", label: "Quarta suspensa (1–4–5)", short: "Sus 4" },
+      ja: { symbol: "sus4", label: "サスフォー（1–4–5）", short: "Sus 4" }
     },
     "maj7": {
       en: { symbol: "maj7", label: "Major 7th (1–3–5–7)", short: "Major 7" },
@@ -3218,7 +3394,8 @@ registerColocatedTables({
       sv: { symbol: "maj7", label: "Stort septimackord (1–3–5–7)", short: "Maj 7" },
       el: { symbol: "maj7", label: "Με μεγάλη εβδόμη (1–3–5–7)", short: "Maj7" },
       fi: { symbol: "maj7", label: "Suurseptimisointu (1–3–5–7)", short: "Maj 7" },
-      pt: { symbol: "maj7", label: "Sétima maior (1–3–5–7)", short: "7ª maior" }
+      pt: { symbol: "maj7", label: "Sétima maior (1–3–5–7)", short: "7ª maior" },
+      ja: { symbol: "maj7", label: "メジャーセブンス（1–3–5–7）", short: "メジャー7" }
     },
     "m7": {
       en: { symbol: "m7", label: "Minor 7th (1–♭3–5–♭7)", short: "Minor 7" },
@@ -3236,7 +3413,8 @@ registerColocatedTables({
       sv: { symbol: "m7", label: "Mollseptimackord (1–♭3–5–♭7)", short: "Moll 7" },
       el: { symbol: "m7", label: "Ελάσσονα με εβδόμη (1–♭3–5–♭7)", short: "m7" },
       fi: { symbol: "m7", label: "Molliseptimisointu (1–♭3–5–♭7)", short: "Molli 7" },
-      pt: { symbol: "m7", label: "Menor com sétima (1–♭3–5–♭7)", short: "Menor 7" }
+      pt: { symbol: "m7", label: "Menor com sétima (1–♭3–5–♭7)", short: "Menor 7" },
+      ja: { symbol: "m7", label: "マイナーセブンス（1–♭3–5–♭7）", short: "マイナー7" }
     },
     "sus2": {
       en: { symbol: "sus2", label: "Suspended 2nd (1–2–5)", short: "Sus 2" },
@@ -3254,7 +3432,8 @@ registerColocatedTables({
       sv: { symbol: "sus2", label: "Sekundförhållning (1–2–5)", short: "Sus 2" },
       el: { symbol: "sus2", label: "Με καθυστέρηση δευτέρας (1–2–5)", short: "Sus 2" },
       fi: { symbol: "sus2", label: "Sus2-sointu (1–2–5)", short: "Sus 2" },
-      pt: { symbol: "sus2", label: "Segunda suspensa (1–2–5)", short: "Sus 2" }
+      pt: { symbol: "sus2", label: "Segunda suspensa (1–2–5)", short: "Sus 2" },
+      ja: { symbol: "sus2", label: "サスツー（1–2–5）", short: "Sus 2" }
     },
     "m7b5": {
       en: { symbol: "m7♭5", label: "Half-Diminished (1–♭3–♭5–♭7)", short: "Half-Dim" },
@@ -3272,7 +3451,8 @@ registerColocatedTables({
       sv: { symbol: "m7♭5", label: "Halvförminskat (1–♭3–♭5–♭7)", short: "Halvförm." },
       el: { symbol: "m7♭5", label: "Ημιελαττωμένη (1–♭3–♭5–♭7)", short: "Ημιελατ." },
       fi: { symbol: "m7♭5", label: "Puolivähennetty septimisointu (1–♭3–♭5–♭7)", short: "Puoliväh." },
-      pt: { symbol: "m7♭5", label: "Meio-diminuto (1–♭3–♭5–♭7)", short: "Meio-dim." }
+      pt: { symbol: "m7♭5", label: "Meio-diminuto (1–♭3–♭5–♭7)", short: "Meio-dim." },
+      ja: { symbol: "m7♭5", label: "半減七（1–♭3–♭5–♭7）", short: "半減七" }
     },
     "dim7": {
       en: { symbol: "°7", label: "Diminished 7th (1–♭3–♭5–♭♭7)", short: "Dim 7" },
@@ -3290,7 +3470,8 @@ registerColocatedTables({
       sv: { symbol: "°7", label: "Förminskat septimackord (1–♭3–♭5–♭♭7)", short: "Förm. 7" },
       el: { symbol: "°7", label: "Ελαττωμένη με εβδόμη (1–♭3–♭5–♭♭7)", short: "Dim7" },
       fi: { symbol: "°7", label: "Vähennetty septimisointu (1–♭3–♭5–♭♭7)", short: "Dim 7" },
-      pt: { symbol: "°7", label: "Diminuto com sétima (1–♭3–♭5–♭♭7)", short: "Dim 7" }
+      pt: { symbol: "°7", label: "Diminuto com sétima (1–♭3–♭5–♭♭7)", short: "Dim 7" },
+      ja: { symbol: "°7", label: "減七の和音（1–♭3–♭5–♭♭7）", short: "減七" }
     },
     "mMaj7": {
       en: { symbol: "m(maj7)", label: "Minor Major 7th (1–♭3–5–7)", short: "Min-Maj7" },
@@ -3308,7 +3489,8 @@ registerColocatedTables({
       sv: { symbol: "m(maj7)", label: "Moll med stor septima (1–♭3–5–7)", short: "Moll-maj7" },
       el: { symbol: "m(maj7)", label: "Ελάσσονα με μεγάλη εβδόμη (1–♭3–5–7)", short: "m(maj7)" },
       fi: { symbol: "m(maj7)", label: "Molli ja suuri septimi (1–♭3–5–7)", short: "Molli M7" },
-      pt: { symbol: "m(maj7)", label: "Menor com sétima maior (1–♭3–5–7)", short: "Men. 7M" }
+      pt: { symbol: "m(maj7)", label: "Menor com sétima maior (1–♭3–5–7)", short: "Men. 7M" },
+      ja: { symbol: "m(maj7)", label: "マイナーメジャーセブンス（1–♭3–5–7）", short: "マイナーM7" }
     },
     "maj9": {
       en: { symbol: "maj9", label: "Major 9th (1–3–5–7–9)", short: "Major 9" },
@@ -3326,7 +3508,8 @@ registerColocatedTables({
       sv: { symbol: "maj9", label: "Dur med stor nona (1–3–5–7–9)", short: "Maj 9" },
       el: { symbol: "maj9", label: "Μείζονα με ενάτη (1–3–5–7–9)", short: "Maj9" },
       fi: { symbol: "maj9", label: "Suurnoonisointu (1–3–5–7–9)", short: "Maj 9" },
-      pt: { symbol: "maj9", label: "Maior com nona (1–3–5–7–9)", short: "Maior 9" }
+      pt: { symbol: "maj9", label: "Maior com nona (1–3–5–7–9)", short: "Maior 9" },
+      ja: { symbol: "maj9", label: "メジャーナインス（1–3–5–7–9）", short: "メジャー9" }
     },
     "7b9": {
       en: { symbol: "7♭9", label: "Dominant 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" },
@@ -3344,7 +3527,8 @@ registerColocatedTables({
       sv: { symbol: "7♭9", label: "Dominant 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" },
       el: { symbol: "7♭9", label: "Δεσπόζουσα 7♭9 (1–3–5–♭7–♭9)", short: "Δεσπ. 7♭9" },
       fi: { symbol: "7♭9", label: "Dominantti 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" },
-      pt: { symbol: "7♭9", label: "Dominante 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" }
+      pt: { symbol: "7♭9", label: "Dominante 7♭9 (1–3–5–♭7–♭9)", short: "Dom. 7♭9" },
+      ja: { symbol: "7♭9", label: "セブンス♭9（1–3–5–♭7–♭9）", short: "7♭9" }
     },
     "7s9": {
       en: { symbol: "7♯9", label: "Dominant 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
@@ -3362,7 +3546,8 @@ registerColocatedTables({
       sv: { symbol: "7♯9", label: "Dominant 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
       el: { symbol: "7♯9", label: "Δεσπόζουσα 7♯9 (1–3–5–♭7–♯9)", short: "Δεσπ. 7♯9" },
       fi: { symbol: "7♯9", label: "Dominantti 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
-      pt: { symbol: "7♯9", label: "Dominante 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" }
+      pt: { symbol: "7♯9", label: "Dominante 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
+      ja: { symbol: "7♯9", label: "セブンス♯9（1–3–5–♭7–♯9）", short: "7♯9" }
     },
     "6": {
       en: { symbol: "6", label: "Major with Major 6th (1–3–5–6)", short: "Major 6" },
@@ -3380,7 +3565,8 @@ registerColocatedTables({
       sv: { symbol: "6", label: "Dur med stor sext (1–3–5–6)", short: "Dur 6" },
       el: { symbol: "6", label: "Μείζονα με μεγάλη έκτη (1–3–5–6)", short: "Μείζονα 6" },
       fi: { symbol: "6", label: "Duuri ja suuri seksti (1–3–5–6)", short: "Duuri 6" },
-      pt: { symbol: "6", label: "Maior com sexta (1–3–5–6)", short: "Maior 6" }
+      pt: { symbol: "6", label: "Maior com sexta (1–3–5–6)", short: "Maior 6" },
+      ja: { symbol: "6", label: "メジャーシックス（1–3–5–6）", short: "メジャー6" }
     },
     "m6": {
       en: { symbol: "m6", label: "Minor with Major 6th (1–♭3–5–6)", short: "Minor 6" },
@@ -3398,7 +3584,8 @@ registerColocatedTables({
       sv: { symbol: "m6", label: "Moll med stor sext (1–♭3–5–6)", short: "Moll 6" },
       el: { symbol: "m6", label: "Ελάσσονα με μεγάλη έκτη (1–♭3–5–6)", short: "Ελάσσονα 6" },
       fi: { symbol: "m6", label: "Molli ja suuri seksti (1–♭3–5–6)", short: "Molli 6" },
-      pt: { symbol: "m6", label: "Menor com sexta (1–♭3–5–6)", short: "Menor 6" }
+      pt: { symbol: "m6", label: "Menor com sexta (1–♭3–5–6)", short: "Menor 6" },
+      ja: { symbol: "m6", label: "マイナーシックス（1–♭3–5–6）", short: "マイナー6" }
     }
   },
   chordInversions: {
@@ -3418,7 +3605,8 @@ registerColocatedTables({
       sv: { symbol: "Bas: 1", label: "Grundläge (bas: grundton)", short: "Grundläge" },
       el: { symbol: "Μπάσο: 1", label: "Ευθεία κατάσταση (μπάσο: θεμέλιος)", short: "Ευθεία κατάσταση" },
       fi: { symbol: "Basso: 1", label: "Perusmuoto (basso: pohjasävel)", short: "Perusmuoto" },
-      pt: { symbol: "Baixo: 1", label: "Estado fundamental (baixo: fundamental)", short: "Estado fund." }
+      pt: { symbol: "Baixo: 1", label: "Estado fundamental (baixo: fundamental)", short: "Estado fund." },
+      ja: { symbol: "バス：根音", label: "基本形（バス：根音）", short: "基本形" }
     },
     "inv1": {
       en: { symbol: "Bass: 3", label: "1st Inversion (Bass: 3rd)", short: "1st Inversion" },
@@ -3436,7 +3624,8 @@ registerColocatedTables({
       sv: { symbol: "Bas: 3", label: "1:a omvändningen (bas: ters)", short: "1:a omvändningen" },
       el: { symbol: "Μπάσο: 3", label: "1η αναστροφή (μπάσο: τρίτη)", short: "1η αναστροφή" },
       fi: { symbol: "Basso: 3", label: "1. käännös (basso: terssi)", short: "1. käännös" },
-      pt: { symbol: "Baixo: 3", label: "1ª inversão (baixo: terça)", short: "1ª inversão" }
+      pt: { symbol: "Baixo: 3", label: "1ª inversão (baixo: terça)", short: "1ª inversão" },
+      ja: { symbol: "バス：第3音", label: "第1転回形（バス：第3音）", short: "第1転回形" }
     },
     "inv2": {
       en: { symbol: "Bass: 5", label: "2nd Inversion (Bass: 5th)", short: "2nd Inversion" },
@@ -3454,7 +3643,8 @@ registerColocatedTables({
       sv: { symbol: "Bas: 5", label: "2:a omvändningen (bas: kvint)", short: "2:a omvändningen" },
       el: { symbol: "Μπάσο: 5", label: "2η αναστροφή (μπάσο: πέμπτη)", short: "2η αναστροφή" },
       fi: { symbol: "Basso: 5", label: "2. käännös (basso: kvintti)", short: "2. käännös" },
-      pt: { symbol: "Baixo: 5", label: "2ª inversão (baixo: quinta)", short: "2ª inversão" }
+      pt: { symbol: "Baixo: 5", label: "2ª inversão (baixo: quinta)", short: "2ª inversão" },
+      ja: { symbol: "バス：第5音", label: "第2転回形（バス：第5音）", short: "第2転回形" }
     },
     "inv3": {
       en: { symbol: "Bass: 7", label: "3rd Inversion (Bass: 7th)", short: "3rd Inversion" },
@@ -3472,7 +3662,8 @@ registerColocatedTables({
       sv: { symbol: "Bas: 7", label: "3:e omvändningen (bas: septima)", short: "3:e omvändningen" },
       el: { symbol: "Μπάσο: 7", label: "3η αναστροφή (μπάσο: εβδόμη)", short: "3η αναστροφή" },
       fi: { symbol: "Basso: 7", label: "3. käännös (basso: septimi)", short: "3. käännös" },
-      pt: { symbol: "Baixo: 7", label: "3ª inversão (baixo: sétima)", short: "3ª inversão" }
+      pt: { symbol: "Baixo: 7", label: "3ª inversão (baixo: sétima)", short: "3ª inversão" },
+      ja: { symbol: "バス：第7音", label: "第3転回形（バス：第7音）", short: "第3転回形" }
     }
   },
   solfegeStepsLabel: {
@@ -3492,7 +3683,8 @@ registerColocatedTables({
       sv: "Grundton (Do)",
       el: "Θεμέλιος (Do)",
       fi: "Perussävel (Do)",
-      pt: "Tônica (Do)"
+      pt: "Tônica (Do)",
+      ja: "主音"
     },
     "Re": {
       en: "2nd Degree (Re → Do)",
@@ -3510,7 +3702,8 @@ registerColocatedTables({
       sv: "2:a steget (Re → Do)",
       el: "2η βαθμίδα (Re → Do)",
       fi: "2. aste (Re → Do)",
-      pt: "2º grau (Re → Do)"
+      pt: "2º grau (Re → Do)",
+      ja: "第2音（主音へ）"
     },
     "Mi": {
       en: "3rd Degree (Mi → Do)",
@@ -3528,7 +3721,8 @@ registerColocatedTables({
       sv: "3:e steget (Mi → Do)",
       el: "3η βαθμίδα (Mi → Do)",
       fi: "3. aste (Mi → Do)",
-      pt: "3º grau (Mi → Do)"
+      pt: "3º grau (Mi → Do)",
+      ja: "第3音（ミ → ド）"
     },
     "Me": {
       en: "Minor 3rd (Me → Do)",
@@ -3546,7 +3740,8 @@ registerColocatedTables({
       sv: "Liten ters (Me → Do)",
       el: "Μικρή τρίτη (Me → Do)",
       fi: "Pieni terssi (Me → Do)",
-      pt: "3ª menor (Me → Do)"
+      pt: "3ª menor (Me → Do)",
+      ja: "短調の第3音（ド → ラ）"
     },
     "Fa": {
       en: "4th Degree (Fa → Do)",
@@ -3564,7 +3759,8 @@ registerColocatedTables({
       sv: "4:e steget (Fa → Do)",
       el: "4η βαθμίδα (Fa → Do)",
       fi: "4. aste (Fa → Do)",
-      pt: "4º grau (Fa → Do)"
+      pt: "4º grau (Fa → Do)",
+      ja: "第4音"
     },
     "Sol": {
       en: "5th Degree (Sol → Do)",
@@ -3582,7 +3778,8 @@ registerColocatedTables({
       sv: "5:e steget (Sol → Do)",
       el: "5η βαθμίδα (Sol → Do)",
       fi: "5. aste (Sol → Do)",
-      pt: "5º grau (Sol → Do)"
+      pt: "5º grau (Sol → Do)",
+      ja: "第5音"
     },
     "La": {
       en: "6th Degree (La → Do)",
@@ -3600,7 +3797,8 @@ registerColocatedTables({
       sv: "6:e steget (La → Do)",
       el: "6η βαθμίδα (La → Do)",
       fi: "6. aste (La → Do)",
-      pt: "6º grau (La → Do)"
+      pt: "6º grau (La → Do)",
+      ja: "第6音（ラ → ド）"
     },
     "Le": {
       en: "Minor 6th (Le → Do)",
@@ -3618,7 +3816,8 @@ registerColocatedTables({
       sv: "Liten sext (Le → Do)",
       el: "Μικρή έκτη (Le → Do)",
       fi: "Pieni seksti (Le → Do)",
-      pt: "6ª menor (Le → Do)"
+      pt: "6ª menor (Le → Do)",
+      ja: "短調の第6音（ファ → ラ）"
     },
     "Ti": {
       en: "Leading Tone (Ti → Do)",
@@ -3636,7 +3835,8 @@ registerColocatedTables({
       sv: "Ledton (Ti → Do)",
       el: "Προσαγωγέας (Ti → Do)",
       fi: "Johtosävel (Ti → Do)",
-      pt: "Sensível (Ti → Do)"
+      pt: "Sensível (Ti → Do)",
+      ja: "導音（主音へ）"
     },
     "Te": {
       en: "Minor 7th (Te → Do)",
@@ -3654,7 +3854,8 @@ registerColocatedTables({
       sv: "Liten septima (Te → Do)",
       el: "Μικρή εβδόμη (Te → Do)",
       fi: "Pieni septimi (Te → Do)",
-      pt: "7ª menor (Te → Do)"
+      pt: "7ª menor (Te → Do)",
+      ja: "短調の第7音（ソ → ラ）"
     },
     "Do_high": {
       en: "Upper Tonic (Do)",
@@ -3672,7 +3873,8 @@ registerColocatedTables({
       sv: "Övre grundton (Do)",
       el: "Πάνω τονική (Do)",
       fi: "Ylempi perussävel (Do)",
-      pt: "Tônica aguda (Do)"
+      pt: "Tônica aguda (Do)",
+      ja: "上の主音"
     }
   },
   melodyRanges: {
@@ -3692,7 +3894,8 @@ registerColocatedTables({
       sv: { label: "Do–Fa", badge: "Do–Fa" },
       el: { label: "Do–Fa", badge: "Do–Fa" },
       fi: { label: "Do–Fa", badge: "Do–Fa" },
-      pt: { label: "Do–Fa", badge: "Do–Fa" }
+      pt: { label: "Do–Fa", badge: "Do–Fa" },
+      ja: { label: "ド〜ファ", badge: "ド〜ファ" }
     },
     "sol-do": {
       en: { label: "Sol–Do", badge: "Sol–Do" },
@@ -3710,7 +3913,8 @@ registerColocatedTables({
       sv: { label: "Sol–Do", badge: "Sol–Do" },
       el: { label: "Sol–Do", badge: "Sol–Do" },
       fi: { label: "Sol–Do", badge: "Sol–Do" },
-      pt: { label: "Sol–Do", badge: "Sol–Do" }
+      pt: { label: "Sol–Do", badge: "Sol–Do" },
+      ja: { label: "ソ〜ド", badge: "ソ〜ド" }
     },
     "full": {
       en: { label: "Full Key", badge: "Do–Do" },
@@ -3728,7 +3932,8 @@ registerColocatedTables({
       sv: { label: "Hela tonarten", badge: "Do–Do" },
       el: { label: "Όλη η τονικότητα", badge: "Do–Do" },
       fi: { label: "Koko sävellaji", badge: "Do–Do" },
-      pt: { label: "Escala inteira", badge: "Do–Do" }
+      pt: { label: "Escala inteira", badge: "Do–Do" },
+      ja: { label: "調の全部の音", badge: "ド〜ド" }
     }
   },
   rhythmMeters: {
@@ -3748,7 +3953,8 @@ registerColocatedTables({
       sv: { short: "Vanlig 4/4", label: "4/4-takt (4 fjärdedelar)" },
       el: { short: "Κοινό 4/4", label: "Μέτρο 4/4 (4 τέταρτα)" },
       fi: { short: "4/4-tahti", label: "4/4-tahti (4 neljäsosaa)" },
-      pt: { short: "4/4 comum", label: "Compasso 4/4 (4 semínimas)" }
+      pt: { short: "4/4 comum", label: "Compasso 4/4 (4 semínimas)" },
+      ja: { short: "基本の4/4", label: "4/4拍子（4分音符4つ）" }
     },
     "3/4": {
       en: { short: "3/4 Waltz", label: "3/4 Time (Waltz)" },
@@ -3766,7 +3972,8 @@ registerColocatedTables({
       sv: { short: "3/4-vals", label: "3/4-takt (vals)" },
       el: { short: "3/4 βαλς", label: "Μέτρο 3/4 (βαλς)" },
       fi: { short: "3/4 Valssi", label: "3/4-tahti (valssi)" },
-      pt: { short: "3/4 valsa", label: "Compasso 3/4 (valsa)" }
+      pt: { short: "3/4 valsa", label: "Compasso 3/4 (valsa)" },
+      ja: { short: "3/4 ワルツ", label: "3/4拍子（ワルツ）" }
     },
     "2/4": {
       en: { short: "2/4 March", label: "2/4 Time (March)" },
@@ -3784,7 +3991,8 @@ registerColocatedTables({
       sv: { short: "2/4-marsch", label: "2/4-takt (marsch)" },
       el: { short: "2/4 εμβατήριο", label: "Μέτρο 2/4 (εμβατήριο)" },
       fi: { short: "2/4 Marssi", label: "2/4-tahti (marssi)" },
-      pt: { short: "2/4 marcha", label: "Compasso 2/4 (marcha)" }
+      pt: { short: "2/4 marcha", label: "Compasso 2/4 (marcha)" },
+      ja: { short: "2/4 マーチ", label: "2/4拍子（マーチ）" }
     },
     "6/8": {
       en: { short: "6/8 Swinging", label: "6/8 Time (Compound 2×3)" },
@@ -3802,7 +4010,8 @@ registerColocatedTables({
       sv: { short: "6/8 gungande", label: "6/8-takt (sammansatt 2×3)" },
       el: { short: "6/8 με λίκνισμα", label: "Μέτρο 6/8 (σύνθετο 2×3)" },
       fi: { short: "6/8 Keinuva", label: "6/8-tahti (yhdistetty 2×3)" },
-      pt: { short: "6/8 balanço", label: "Compasso 6/8 (composto, 2×3)" }
+      pt: { short: "6/8 balanço", label: "Compasso 6/8 (composto, 2×3)" },
+      ja: { short: "6/8 ゆれる", label: "6/8拍子（複合拍子 2×3）" }
     },
     "5/4": {
       en: { short: "Odd 3 + 2", label: "5/4 Time (Odd Meter 3+2)" },
@@ -3820,7 +4029,8 @@ registerColocatedTables({
       sv: { short: "Udda 3 + 2", label: "5/4-takt (udda 3+2)" },
       el: { short: "Ασύμμετρο 3 + 2", label: "Μέτρο 5/4 (ασύμμετρο 3+2)" },
       fi: { short: "Jako 3 + 2", label: "5/4-tahti (vaihtojakoinen 3+2)" },
-      pt: { short: "Ímpar 3 + 2", label: "Compasso 5/4 (ímpar, 3+2)" }
+      pt: { short: "Ímpar 3 + 2", label: "Compasso 5/4 (ímpar, 3+2)" },
+      ja: { short: "変拍子 3＋2", label: "5/4拍子（変拍子 3＋2）" }
     },
     "7/8": {
       en: { short: "Odd 2+2+3", label: "7/8 Time (Odd Meter 7/8)" },
@@ -3838,7 +4048,8 @@ registerColocatedTables({
       sv: { short: "Udda 2+2+3", label: "7/8-takt (udda 7/8)" },
       el: { short: "Ασύμμετρο 2+2+3", label: "Μέτρο 7/8 (ασύμμετρο 7/8)" },
       fi: { short: "Jako 2 + 2 + 3", label: "7/8-tahti (vaihtojakoinen 7/8)" },
-      pt: { short: "Ímpar 2+2+3", label: "Compasso 7/8 (ímpar)" }
+      pt: { short: "Ímpar 2+2+3", label: "Compasso 7/8 (ímpar)" },
+      ja: { short: "変拍子 2＋2＋3", label: "7/8拍子（変拍子）" }
     }
   },
   rhythmCells: {
@@ -3858,7 +4069,8 @@ registerColocatedTables({
       sv: { symbol: "♩", short: "Fjärdedel", label: "Fjärdedelsnot (1 slag)" },
       el: { symbol: "♩", short: "Τέταρτο", label: "Τέταρτο (1 χτύπος)" },
       fi: { symbol: "♩", short: "Neljäsosa", label: "Neljäsosanuotti (1 isku)" },
-      pt: { symbol: "♩", short: "Semínima", label: "Semínima (1 tempo)" }
+      pt: { symbol: "♩", short: "Semínima", label: "Semínima (1 tempo)" },
+      ja: { symbol: "♩", short: "4分音符", label: "4分音符（1拍）" }
     },
     "eighth2": {
       en: { symbol: "♫", short: "2 Eighths", label: "Eighth-Note Pair (1-and)" },
@@ -3876,7 +4088,8 @@ registerColocatedTables({
       sv: { symbol: "♫", short: "2 åttondelar", label: "Åttondelspar (1-och)" },
       el: { symbol: "♫", short: "2 όγδοα", label: "Ζευγάρι ογδόων (1-και)" },
       fi: { symbol: "♫", short: "8-osapari", label: "Kahdeksasosapari (1 ja)" },
-      pt: { symbol: "♫", short: "2 colcheias", label: "Par de colcheias (1 e)" }
+      pt: { symbol: "♫", short: "2 colcheias", label: "Par de colcheias (1 e)" },
+      ja: { symbol: "♫", short: "8分音符2つ", label: "8分音符2つ（1と）" }
     },
     "rest": {
       en: { symbol: "Rest", short: "Rest", label: "Quarter Rest (Silence)" },
@@ -3894,7 +4107,8 @@ registerColocatedTables({
       sv: { symbol: "Paus", short: "Paus", label: "Fjärdedelspaus (tystnad)" },
       el: { symbol: "Παύση", short: "Παύση", label: "Παύση τετάρτου (σιωπή)" },
       fi: { symbol: "Tauko", short: "Tauko", label: "Neljäsosatauko (hiljaisuus)" },
-      pt: { symbol: "Pausa", short: "Pausa", label: "Pausa de semínima (silêncio)" }
+      pt: { symbol: "Pausa", short: "Pausa", label: "Pausa de semínima (silêncio)" },
+      ja: { symbol: "休符", short: "休符", label: "4分休符（休み）" }
     },
     "offbeat": {
       en: { symbol: "and", short: "Offbeat", label: "Eighth Rest + Eighth Note (“and”)" },
@@ -3912,7 +4126,8 @@ registerColocatedTables({
       sv: { symbol: "och", short: "Offbeat", label: "Åttondelspaus + åttondel (”och”)" },
       el: { symbol: "και", short: "Off-beat", label: "Παύση ογδόου + όγδοο («και»)" },
       fi: { symbol: "ja", short: "Takapotku", label: "Kahdeksasosatauko + kahdeksasosa (”ja”)" },
-      pt: { symbol: "e", short: "Contratempo", label: "Pausa de colcheia + colcheia (“e”)" }
+      pt: { symbol: "e", short: "Contratempo", label: "Pausa de colcheia + colcheia (“e”)" },
+      ja: { symbol: "と", short: "裏拍", label: "8分休符＋8分音符（「と」）" }
     },
     "triplet": {
       en: { symbol: "3×♪", short: "Triplet", label: "Eighth-Note Triplet (3 equal)" },
@@ -3930,7 +4145,8 @@ registerColocatedTables({
       sv: { symbol: "3×♪", short: "Triol", label: "Åttondelstriol (3 lika)" },
       el: { symbol: "3×♪", short: "Τρίηχο", label: "Τρίηχο ογδόων (3 ίσα)" },
       fi: { symbol: "3×♪", short: "Trioli", label: "Kahdeksasosatrioli (3 yhtä pitkää)" },
-      pt: { symbol: "3×♪", short: "Tercina", label: "Tercina de colcheias (3 iguais)" }
+      pt: { symbol: "3×♪", short: "Tercina", label: "Tercina de colcheias (3 iguais)" },
+      ja: { symbol: "3×♪", short: "3連符", label: "8分3連符（均等に3つ）" }
     },
     "eighths16": {
       en: { symbol: "♪♬", short: "8th + two 16s", label: "Eighth + Two 16ths" },
@@ -3948,7 +4164,8 @@ registerColocatedTables({
       sv: { symbol: "♪♬", short: "8-del + två 16-delar", label: "Åttondel + två sextondelar" },
       el: { symbol: "♪♬", short: "Όγδοο + δύο 16α", label: "Όγδοο + δύο δέκατα έκτα" },
       fi: { symbol: "♪♬", short: "8 + 16 + 16", label: "Kahdeksasosa + kaksi kuudestoistaosaa" },
-      pt: { symbol: "♪♬", short: "Colch. + 2", label: "Colcheia + duas semicolcheias" }
+      pt: { symbol: "♪♬", short: "Colch. + 2", label: "Colcheia + duas semicolcheias" },
+      ja: { symbol: "♪♬", short: "8分＋16分2つ", label: "8分音符＋16分音符2つ" }
     },
     "sixteenths8": {
       en: { symbol: "♬♪", short: "Two 16s + 8th", label: "Two 16ths + Eighth" },
@@ -3966,7 +4183,8 @@ registerColocatedTables({
       sv: { symbol: "♬♪", short: "Två 16-delar + 8-del", label: "Två sextondelar + åttondel" },
       el: { symbol: "♬♪", short: "Δύο 16α + όγδοο", label: "Δύο δέκατα έκτα + όγδοο" },
       fi: { symbol: "♬♪", short: "16 + 16 + 8", label: "Kaksi kuudestoistaosaa + kahdeksasosa" },
-      pt: { symbol: "♬♪", short: "2 + colch.", label: "Duas semicolcheias + colcheia" }
+      pt: { symbol: "♬♪", short: "2 + colch.", label: "Duas semicolcheias + colcheia" },
+      ja: { symbol: "♬♪", short: "16分2つ＋8分", label: "16分音符2つ＋8分音符" }
     },
     "sixteenth4": {
       en: { symbol: "♬", short: "4× 16ths", label: "Four 16th Notes" },
@@ -3984,7 +4202,8 @@ registerColocatedTables({
       sv: { symbol: "♬", short: "4× 16-delar", label: "Fyra sextondelar" },
       el: { symbol: "♬", short: "4× 16α", label: "Τέσσερα δέκατα έκτα" },
       fi: { symbol: "♬", short: "4× 16-osa", label: "Neljä kuudestoistaosaa" },
-      pt: { symbol: "♬", short: "4 semic.", label: "Quatro semicolcheias" }
+      pt: { symbol: "♬", short: "4 semic.", label: "Quatro semicolcheias" },
+      ja: { symbol: "♬", short: "16分×4", label: "16分音符4つ" }
     },
     "dotEighth16": {
       en: { symbol: "♩.♬", short: "Long–Short", label: "Dotted Eighth + 16th" },
@@ -4002,7 +4221,8 @@ registerColocatedTables({
       sv: { symbol: "♩.♬", short: "Lång–kort", label: "Punkterad åttondel + sextondel" },
       el: { symbol: "♩.♬", short: "Μακρύ–κοντό", label: "Παρεστιγμένο όγδοο + 16ο" },
       fi: { symbol: "♩.♬", short: "Pitkä–lyhyt", label: "Pisteellinen kahdeksasosa + kuudestoistaosa" },
-      pt: { symbol: "♩.♬", short: "Longa–curta", label: "Colcheia pontuada + semicolcheia" }
+      pt: { symbol: "♩.♬", short: "Longa–curta", label: "Colcheia pontuada + semicolcheia" },
+      ja: { symbol: "♩.♬", short: "長–短", label: "付点8分音符＋16分音符" }
     },
     "sixteenDotEighth": {
       en: { symbol: "♬♩.", short: "Short–Long", label: "16th + Dotted Eighth" },
@@ -4020,7 +4240,8 @@ registerColocatedTables({
       sv: { symbol: "♬♩.", short: "Kort–lång", label: "Sextondel + punkterad åttondel" },
       el: { symbol: "♬♩.", short: "Κοντό–μακρύ", label: "16ο + παρεστιγμένο όγδοο" },
       fi: { symbol: "♬♩.", short: "Lyhyt–pitkä", label: "Kuudestoistaosa + pisteellinen kahdeksasosa" },
-      pt: { symbol: "♬♩.", short: "Curta–longa", label: "Semicolcheia + colcheia pontuada" }
+      pt: { symbol: "♬♩.", short: "Curta–longa", label: "Semicolcheia + colcheia pontuada" },
+      ja: { symbol: "♬♩.", short: "短–長", label: "16分音符＋付点8分音符" }
     },
     "sync16": {
       en: { symbol: "Sync.", short: "16th Sync.", label: "16th Rest + 16th Syncopation" },
@@ -4038,7 +4259,8 @@ registerColocatedTables({
       sv: { symbol: "Synk.", short: "16-delssynkop", label: "Sextondelspaus + sextondelssynkop" },
       el: { symbol: "Συγκ.", short: "Συγκοπή 16ων", label: "Παύση 16ου + συγκοπή 16ων" },
       fi: { symbol: "Synk.", short: "16-synkooppi", label: "Kuudestoistaosatauko + kuudestoistaosasynkooppi" },
-      pt: { symbol: "Sínc.", short: "Síncope", label: "Pausa de semicolcheia + síncope de semicolcheias" }
+      pt: { symbol: "Sínc.", short: "Síncope", label: "Pausa de semicolcheia + síncope de semicolcheias" },
+      ja: { symbol: "シンコペ", short: "16分シンコペ", label: "16分休符＋16分のシンコペーション" }
     }
   },
   rhythmTapLevels: {
@@ -4058,7 +4280,8 @@ registerColocatedTables({
       sv: "Pulsankare",
       el: "Σταθερός παλμός",
       fi: "Sykkeen ankkuri",
-      pt: "Âncora do pulso"
+      pt: "Âncora do pulso",
+      ja: "拍を保つ"
     },
     "2": {
       en: "Eighths & 3/4",
@@ -4076,7 +4299,8 @@ registerColocatedTables({
       sv: "Åttondelar och 3/4",
       el: "Όγδοα και 3/4",
       fi: "Kahdeksasosat ja 3/4",
-      pt: "Colcheias e 3/4"
+      pt: "Colcheias e 3/4",
+      ja: "8分音符と3/4"
     },
     "3": {
       en: "Syncopation & Triplets",
@@ -4094,7 +4318,8 @@ registerColocatedTables({
       sv: "Synkoper och trioler",
       el: "Συγκοπές και τρίηχα",
       fi: "Synkoopit ja triolit",
-      pt: "Síncopes e tercinas"
+      pt: "Síncopes e tercinas",
+      ja: "シンコペーションと3連符"
     },
     "4": {
       en: "Blind Mode",
@@ -4112,7 +4337,8 @@ registerColocatedTables({
       sv: "I blindo",
       el: "Στα τυφλά",
       fi: "Sokkolento",
-      pt: "Às cegas"
+      pt: "Às cegas",
+      ja: "ブラインドモード"
     }
   },
   rhythmGrooves: {
@@ -4132,7 +4358,8 @@ registerColocatedTables({
       sv: { roman: "Marsch", short: "Accent på 1 och 3", label: "Marsch (virvel på 1 och 3)" },
       el: { roman: "Εμβατήριο", short: "Τονισμός 1 και 3", label: "Εμβατήριο (snare στο 1 και 3)" },
       fi: { roman: "Marssi", short: "Paino 1 ja 3", label: "Marssi (virveli iskuilla 1 ja 3)" },
-      pt: { roman: "Marcha", short: "Acento em 1 e 3", label: "Marcha (caixa em 1 e 3)" }
+      pt: { roman: "Marcha", short: "Acento em 1 e 3", label: "Marcha (caixa em 1 e 3)" },
+      ja: { roman: "マーチ", short: "1・3拍目", label: "マーチ（スネアが1・3拍目）" }
     },
     "backbeat": {
       en: { roman: "Backbeat", short: "Pop/Rock 2 & 4", label: "Backbeat (Snare on 2 & 4)" },
@@ -4150,7 +4377,8 @@ registerColocatedTables({
       sv: { roman: "Backbeat", short: "Pop/rock 2 och 4", label: "Backbeat (virvel på 2 och 4)" },
       el: { roman: "Backbeat", short: "Pop/rock 2 και 4", label: "Backbeat (snare στο 2 και 4)" },
       fi: { roman: "Backbeat", short: "Pop/rock 2 ja 4", label: "Backbeat (virveli iskuilla 2 ja 4)" },
-      pt: { roman: "Backbeat", short: "Pop/rock 2 e 4", label: "Backbeat (caixa em 2 e 4)" }
+      pt: { roman: "Backbeat", short: "Pop/rock 2 e 4", label: "Backbeat (caixa em 2 e 4)" },
+      ja: { roman: "バックビート", short: "2・4拍目", label: "バックビート（スネアが2・4拍目）" }
     },
     "syncopation": {
       en: { roman: "Syncop.", short: "Upbeat “and”", label: "Syncopated Groove (Offbeats)" },
@@ -4168,7 +4396,8 @@ registerColocatedTables({
       sv: { roman: "Synkop.", short: "Mellanslag ”och”", label: "Synkoperad groove (offbeats)" },
       el: { roman: "Συγκοπή", short: "Στο «και»", label: "Γκρουβ με συγκοπές (off-beat)" },
       fi: { roman: "Synkop.", short: "Takapotku ”ja”", label: "Synkopoitu groove (iskujen välit)" },
-      pt: { roman: "Síncope", short: "Contratempo “e”", label: "Levada sincopada (contratempos)" }
+      pt: { roman: "Síncope", short: "Contratempo “e”", label: "Levada sincopada (contratempos)" },
+      ja: { roman: "シンコペ", short: "裏拍の「と」", label: "シンコペーション・グルーヴ（裏拍）" }
     },
     "swing": {
       en: { roman: "Swing", short: "Triplet Bounce", label: "Swing / Shuffle (Triplet feel)" },
@@ -4186,7 +4415,8 @@ registerColocatedTables({
       sv: { roman: "Swing", short: "Triolkänsla", label: "Swing / shuffle (triolkänsla)" },
       el: { roman: "Swing", short: "Αναπήδηση τρίηχου", label: "Swing / shuffle (αίσθηση τρίηχου)" },
       fi: { roman: "Swing", short: "Triolikeinunta", label: "Swing / shuffle (triolipohjainen)" },
-      pt: { roman: "Swing", short: "Balanço de tercina", label: "Swing / shuffle (sensação de tercina)" }
+      pt: { roman: "Swing", short: "Balanço de tercina", label: "Swing / shuffle (sensação de tercina)" },
+      ja: { roman: "スウィング", short: "3連のハネ", label: "スウィング・シャッフル（3連のノリ）" }
     },
     "poly32": {
       en: { roman: "3 vs 2", short: "Polyrhythm", label: "Polyrhythm (3 against 2)" },
@@ -4204,7 +4434,8 @@ registerColocatedTables({
       sv: { roman: "3 mot 2", short: "Polyrytm", label: "Polyrytm (3 mot 2)" },
       el: { roman: "3 με 2", short: "Πολυρυθμός", label: "Πολυρυθμός (3 εναντίον 2)" },
       fi: { roman: "3 vastaan 2", short: "Polyrytmi", label: "Polyrytmi (3 vastaan 2)" },
-      pt: { roman: "3 contra 2", short: "Polirritmia", label: "Polirritmia (3 contra 2)" }
+      pt: { roman: "3 contra 2", short: "Polirritmia", label: "Polirritmia (3 contra 2)" },
+      ja: { roman: "3対2", short: "ポリリズム", label: "ポリリズム（3対2）" }
     }
   },
   rhythmOffbeats: {
@@ -4224,7 +4455,8 @@ registerColocatedTables({
       sv: { roman: "1", short: "Slag 1", label: "Slag 1 (på slaget)" },
       el: { roman: "1", short: "On-beat 1", label: "Χτύπος 1 (on-beat)" },
       fi: { roman: "1", short: "Isku 1", label: "Isku 1 (iskulla)" },
-      pt: { roman: "1", short: "No tempo 1", label: "Tempo 1 (na cabeça)" }
+      pt: { roman: "1", short: "No tempo 1", label: "Tempo 1 (na cabeça)" },
+      ja: { roman: "1", short: "表拍 1", label: "1拍目（表拍）" }
     },
     "2": {
       en: { roman: "2", short: "Onbeat 2", label: "Beat 2 (Onbeat)" },
@@ -4242,7 +4474,8 @@ registerColocatedTables({
       sv: { roman: "2", short: "Slag 2", label: "Slag 2 (på slaget)" },
       el: { roman: "2", short: "On-beat 2", label: "Χτύπος 2 (on-beat)" },
       fi: { roman: "2", short: "Isku 2", label: "Isku 2 (iskulla)" },
-      pt: { roman: "2", short: "No tempo 2", label: "Tempo 2 (na cabeça)" }
+      pt: { roman: "2", short: "No tempo 2", label: "Tempo 2 (na cabeça)" },
+      ja: { roman: "2", short: "表拍 2", label: "2拍目（表拍）" }
     },
     "3": {
       en: { roman: "3", short: "Onbeat 3", label: "Beat 3 (Onbeat)" },
@@ -4260,7 +4493,8 @@ registerColocatedTables({
       sv: { roman: "3", short: "Slag 3", label: "Slag 3 (på slaget)" },
       el: { roman: "3", short: "On-beat 3", label: "Χτύπος 3 (on-beat)" },
       fi: { roman: "3", short: "Isku 3", label: "Isku 3 (iskulla)" },
-      pt: { roman: "3", short: "No tempo 3", label: "Tempo 3 (na cabeça)" }
+      pt: { roman: "3", short: "No tempo 3", label: "Tempo 3 (na cabeça)" },
+      ja: { roman: "3", short: "表拍 3", label: "3拍目（表拍）" }
     },
     "4": {
       en: { roman: "4", short: "Onbeat 4", label: "Beat 4 (Onbeat)" },
@@ -4278,7 +4512,8 @@ registerColocatedTables({
       sv: { roman: "4", short: "Slag 4", label: "Slag 4 (på slaget)" },
       el: { roman: "4", short: "On-beat 4", label: "Χτύπος 4 (on-beat)" },
       fi: { roman: "4", short: "Isku 4", label: "Isku 4 (iskulla)" },
-      pt: { roman: "4", short: "No tempo 4", label: "Tempo 4 (na cabeça)" }
+      pt: { roman: "4", short: "No tempo 4", label: "Tempo 4 (na cabeça)" },
+      ja: { roman: "4", short: "表拍 4", label: "4拍目（表拍）" }
     },
     "1+": {
       en: { roman: "1-and", short: "Offbeat", label: "1-and (Offbeat)" },
@@ -4296,7 +4531,8 @@ registerColocatedTables({
       sv: { roman: "1-och", short: "Offbeat", label: "1-och (offbeat)" },
       el: { roman: "1-και", short: "Off-beat", label: "1-και (off-beat)" },
       fi: { roman: "1 ja", short: "Takapotku", label: "1 ja (iskun välissä)" },
-      pt: { roman: "1 e", short: "Contratempo", label: "1 e (contratempo)" }
+      pt: { roman: "1 e", short: "Contratempo", label: "1 e (contratempo)" },
+      ja: { roman: "1の「と」", short: "裏拍", label: "1の裏（裏拍）" }
     },
     "2+": {
       en: { roman: "2-and", short: "Offbeat", label: "2-and (Offbeat)" },
@@ -4314,7 +4550,8 @@ registerColocatedTables({
       sv: { roman: "2-och", short: "Offbeat", label: "2-och (offbeat)" },
       el: { roman: "2-και", short: "Off-beat", label: "2-και (off-beat)" },
       fi: { roman: "2 ja", short: "Takapotku", label: "2 ja (iskun välissä)" },
-      pt: { roman: "2 e", short: "Contratempo", label: "2 e (contratempo)" }
+      pt: { roman: "2 e", short: "Contratempo", label: "2 e (contratempo)" },
+      ja: { roman: "2の「と」", short: "裏拍", label: "2の裏（裏拍）" }
     },
     "3+": {
       en: { roman: "3-and", short: "Offbeat", label: "3-and (Offbeat)" },
@@ -4332,7 +4569,8 @@ registerColocatedTables({
       sv: { roman: "3-och", short: "Offbeat", label: "3-och (offbeat)" },
       el: { roman: "3-και", short: "Off-beat", label: "3-και (off-beat)" },
       fi: { roman: "3 ja", short: "Takapotku", label: "3 ja (iskun välissä)" },
-      pt: { roman: "3 e", short: "Contratempo", label: "3 e (contratempo)" }
+      pt: { roman: "3 e", short: "Contratempo", label: "3 e (contratempo)" },
+      ja: { roman: "3の「と」", short: "裏拍", label: "3の裏（裏拍）" }
     },
     "4+": {
       en: { roman: "4-and", short: "Offbeat", label: "4-and (Offbeat)" },
@@ -4350,7 +4588,8 @@ registerColocatedTables({
       sv: { roman: "4-och", short: "Offbeat", label: "4-och (offbeat)" },
       el: { roman: "4-και", short: "Off-beat", label: "4-και (off-beat)" },
       fi: { roman: "4 ja", short: "Takapotku", label: "4 ja (iskun välissä)" },
-      pt: { roman: "4 e", short: "Contratempo", label: "4 e (contratempo)" }
+      pt: { roman: "4 e", short: "Contratempo", label: "4 e (contratempo)" },
+      ja: { roman: "4の「と」", short: "裏拍", label: "4の裏（裏拍）" }
     }
   },
   rhythmMicro: {
@@ -4370,7 +4609,8 @@ registerColocatedTables({
       sv: { roman: "↖ Tidigt", short: "Drivande", label: "Tidigt (driver före slaget)" },
       el: { roman: "↖ Νωρίς", short: "Σπρώχνει", label: "Νωρίς (σπρώχνει μπροστά από τον χτύπο)" },
       fi: { roman: "↖ Edellä", short: "Eteenpäin nojaava", label: "Edellä (nojaa iskun etupuolelle)" },
-      pt: { roman: "↖ Adiantada", short: "Empurrando", label: "Adiantada (empurra, à frente do tempo)" }
+      pt: { roman: "↖ Adiantada", short: "Empurrando", label: "Adiantada (empurra, à frente do tempo)" },
+      ja: { roman: "↖ 早い", short: "前ノリ", label: "早い（拍より前に突っ込む）" }
     },
     "pocket": {
       en: { roman: "◎ Pocket", short: "In the Pocket", label: "Dead on the Beat (“In the Pocket”)" },
@@ -4388,7 +4628,8 @@ registerColocatedTables({
       sv: { roman: "◎ Pocket", short: "I pocket", label: "Exakt på slaget (”i pocket”)" },
       el: { roman: "◎ Pocket", short: "In the pocket", label: "Ακριβώς στον χτύπο («in the pocket»)" },
       fi: { roman: "◎ Pocket", short: "Tarkalleen iskulla", label: "Tarkalleen iskulla (”in the pocket”)" },
-      pt: { roman: "◎ No tempo", short: "In the pocket", label: "Exatamente no tempo (“in the pocket”)" }
+      pt: { roman: "◎ No tempo", short: "In the pocket", label: "Exatamente no tempo (“in the pocket”)" },
+      ja: { roman: "◎ ジャスト", short: "ジャスト", label: "拍にぴったり（ジャスト）" }
     },
     "late": {
       en: { roman: "↘ Late", short: "Laid-back", label: "Late (laid-back behind the beat)" },
@@ -4406,7 +4647,8 @@ registerColocatedTables({
       sv: { roman: "↘ Sent", short: "Bakåtlutat", label: "Sent (bakåtlutat, laid back)" },
       el: { roman: "↘ Αργά", short: "Laid-back", label: "Αργά (laid-back, πίσω από τον χτύπο)" },
       fi: { roman: "↘ Jäljessä", short: "Laid-back", label: "Jäljessä (laid-back, iskun takapuolella)" },
-      pt: { roman: "↘ Atrasada", short: "Laid-back", label: "Atrasada (laid-back, atrás do tempo)" }
+      pt: { roman: "↘ Atrasada", short: "Laid-back", label: "Atrasada (laid-back, atrás do tempo)" },
+      ja: { roman: "↘ 遅い", short: "後ノリ", label: "遅い（拍の後ろにためる）" }
     }
   },
   prodFreqs: {
@@ -4426,7 +4668,8 @@ registerColocatedTables({
       sv: { symbol: "63 Hz", roman: "63 Hz", short: "Subbas", label: "63 Hz – Subbas och kicktryck" },
       el: { symbol: "63 Hz", roman: "63 Hz", short: "Υπομπάσα", label: "63 Hz – Υπομπάσα και βάρος του kick" },
       fi: { symbol: "63 Hz", roman: "63 Hz", short: "Alabasso", label: "63 Hz – alabasso ja basarin tömähdys" },
-      pt: { symbol: "63 Hz", roman: "63 Hz", short: "Subgrave", label: "63 Hz – Subgrave e peso do bumbo" }
+      pt: { symbol: "63 Hz", roman: "63 Hz", short: "Subgrave", label: "63 Hz – Subgrave e peso do bumbo" },
+      ja: { symbol: "63 Hz", roman: "63 Hz", short: "超低域", label: "63 Hz – 超低域とキックの沈み込み" }
     },
     "125": {
       en: { symbol: "125 Hz", roman: "125 Hz", short: "Bass", label: "125 Hz – Bass Punch & Warmth" },
@@ -4444,7 +4687,8 @@ registerColocatedTables({
       sv: { symbol: "125 Hz", roman: "125 Hz", short: "Bas", label: "125 Hz – Bastryck och värme" },
       el: { symbol: "125 Hz", roman: "125 Hz", short: "Μπάσα", label: "125 Hz – Δύναμη και ζεστασιά στα μπάσα" },
       fi: { symbol: "125 Hz", roman: "125 Hz", short: "Basso", label: "125 Hz – basson isku ja lämpö" },
-      pt: { symbol: "125 Hz", roman: "125 Hz", short: "Grave", label: "125 Hz – Impacto e calor do baixo" }
+      pt: { symbol: "125 Hz", roman: "125 Hz", short: "Grave", label: "125 Hz – Impacto e calor do baixo" },
+      ja: { symbol: "125 Hz", roman: "125 Hz", short: "ベース", label: "125 Hz – ベースの力強さと温かみ" }
     },
     "250": {
       en: { symbol: "250 Hz", roman: "250 Hz", short: "Low-Mids", label: "250 Hz – Low-Mids (“Mud” Zone)" },
@@ -4462,7 +4706,8 @@ registerColocatedTables({
       sv: { symbol: "250 Hz", roman: "250 Hz", short: "Lågmellan", label: "250 Hz – Lågt mellanregister (”grumligt”)" },
       el: { symbol: "250 Hz", roman: "250 Hz", short: "Χαμηλές μεσαίες", label: "250 Hz – Χαμηλές μεσαίες (ζώνη «λάσπης»)" },
       fi: { symbol: "250 Hz", roman: "250 Hz", short: "Alakeskit", label: "250 Hz – alakeskiäänet (”mutainen” alue)" },
-      pt: { symbol: "250 Hz", roman: "250 Hz", short: "Médio-grave", label: "250 Hz – Médio-graves (zona “embolada”)" }
+      pt: { symbol: "250 Hz", roman: "250 Hz", short: "Médio-grave", label: "250 Hz – Médio-graves (zona “embolada”)" },
+      ja: { symbol: "250 Hz", roman: "250 Hz", short: "中低域", label: "250 Hz – 中低域（こもりやすい帯域）" }
     },
     "500": {
       en: { symbol: "500 Hz", roman: "500 Hz", short: "Boxiness", label: "500 Hz – Lower Mids (“Boxy”)" },
@@ -4490,7 +4735,8 @@ registerColocatedTables({
       sv: { symbol: "500 Hz", roman: "500 Hz", short: "Burkigt", label: "500 Hz – Undre mellanregister (”burkigt”)" },
       el: { symbol: "500 Hz", roman: "500 Hz", short: "Ήχος κουτιού", label: "500 Hz – Κάτω μεσαίες («σαν κουτί»)" },
       fi: { symbol: "500 Hz", roman: "500 Hz", short: "Laatikko", label: "500 Hz – alemmat keskiäänet (”laatikkomainen”)" },
-      pt: { symbol: "500 Hz", roman: "500 Hz", short: "Caixote", label: "500 Hz – Médios inferiores (“som de caixote”)" }
+      pt: { symbol: "500 Hz", roman: "500 Hz", short: "Caixote", label: "500 Hz – Médios inferiores (“som de caixote”)" },
+      ja: { symbol: "500 Hz", roman: "500 Hz", short: "箱鳴り", label: "500 Hz – 中域の下側（箱鳴り）" }
     },
     "800": {
       en: { symbol: "800 Hz", roman: "800 Hz", short: "Core Mids", label: "800 Hz – Nasal Mids & Wood" },
@@ -4508,7 +4754,8 @@ registerColocatedTables({
       sv: { symbol: "800 Hz", roman: "800 Hz", short: "Kärnmellan", label: "800 Hz – Nasalt mellanregister och trä" },
       el: { symbol: "800 Hz", roman: "800 Hz", short: "Κεντρικές μεσαίες", label: "800 Hz – Ένρινες μεσαίες και ξύλο" },
       fi: { symbol: "800 Hz", roman: "800 Hz", short: "Keskialue", label: "800 Hz – nasaalit keskiäänet ja puumaisuus" },
-      pt: { symbol: "800 Hz", roman: "800 Hz", short: "Méd. centrais", label: "800 Hz – Médios nasais e madeira" }
+      pt: { symbol: "800 Hz", roman: "800 Hz", short: "Méd. centrais", label: "800 Hz – Médios nasais e madeira" },
+      ja: { symbol: "800 Hz", roman: "800 Hz", short: "中域の芯", label: "800 Hz – 鼻にかかった中域、木の響き" }
     },
     "1000": {
       en: { symbol: "1 kHz", roman: "1 kHz", short: "Core", label: "1 kHz – Center Midrange" },
@@ -4526,7 +4773,8 @@ registerColocatedTables({
       sv: { symbol: "1 kHz", roman: "1 kHz", short: "Kärna", label: "1 kHz – Mitten av mellanregistret" },
       el: { symbol: "1 kHz", roman: "1 kHz", short: "Κέντρο", label: "1 kHz – Κέντρο των μεσαίων" },
       fi: { symbol: "1 kHz", roman: "1 kHz", short: "Ydin", label: "1 kHz – keskialueen ydin" },
-      pt: { symbol: "1 kHz", roman: "1 kHz", short: "Centro", label: "1 kHz – Centro dos médios" }
+      pt: { symbol: "1 kHz", roman: "1 kHz", short: "Centro", label: "1 kHz – Centro dos médios" },
+      ja: { symbol: "1 kHz", roman: "1 kHz", short: "芯", label: "1 kHz – 中域の中心" }
     },
     "1600": {
       en: { symbol: "1.6 kHz", roman: "1.6 kHz", short: "Attack", label: "1.6 kHz – Upper-Mid Attack" },
@@ -4544,7 +4792,8 @@ registerColocatedTables({
       sv: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Attack", label: "1,6 kHz – Attack i övre mellanregistret" },
       el: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Ατάκα", label: "1,6 kHz – Ατάκα στις πάνω μεσαίες" },
       fi: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Aluke", label: "1,6 kHz – yläkeskiäänten aluke" },
-      pt: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Ataque", label: "1,6 kHz – Ataque dos médios superiores" }
+      pt: { symbol: "1,6 kHz", roman: "1,6 kHz", short: "Ataque", label: "1,6 kHz – Ataque dos médios superiores" },
+      ja: { symbol: "1.6 kHz", roman: "1.6 kHz", short: "アタック", label: "1.6 kHz – 中高域のアタック" }
     },
     "2000": {
       en: { symbol: "2 kHz", roman: "2 kHz", short: "Presence", label: "2 kHz – Vocal Focus & Presence" },
@@ -4562,7 +4811,8 @@ registerColocatedTables({
       sv: { symbol: "2 kHz", roman: "2 kHz", short: "Närvaro", label: "2 kHz – Röstfokus och närvaro" },
       el: { symbol: "2 kHz", roman: "2 kHz", short: "Παρουσία", label: "2 kHz – Εστίαση και παρουσία φωνής" },
       fi: { symbol: "2 kHz", roman: "2 kHz", short: "Läsnäolo", label: "2 kHz – laulun selkeys ja läsnäolo" },
-      pt: { symbol: "2 kHz", roman: "2 kHz", short: "Presença", label: "2 kHz – Foco da voz e presença" }
+      pt: { symbol: "2 kHz", roman: "2 kHz", short: "Presença", label: "2 kHz – Foco da voz e presença" },
+      ja: { symbol: "2 kHz", roman: "2 kHz", short: "プレゼンス", label: "2 kHz – ボーカルの焦点と存在感" }
     },
     "2500": {
       en: { symbol: "2.5 kHz", roman: "2.5 kHz", short: "Edge", label: "2.5 kHz – Bite & Cut-Through" },
@@ -4580,7 +4830,8 @@ registerColocatedTables({
       sv: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Bett", label: "2,5 kHz – Bett och genomslag" },
       el: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Αιχμή", label: "2,5 kHz – Αιχμή και διαπεραστικότητα" },
       fi: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Terävyys", label: "2,5 kHz – purevuus ja erottuvuus" },
-      pt: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Mordida", label: "2,5 kHz – Mordida e projeção" }
+      pt: { symbol: "2,5 kHz", roman: "2,5 kHz", short: "Mordida", label: "2,5 kHz – Mordida e projeção" },
+      ja: { symbol: "2.5 kHz", roman: "2.5 kHz", short: "エッジ", label: "2.5 kHz – エッジと抜けのよさ" }
     },
     "4000": {
       en: { symbol: "4 kHz", roman: "4 kHz", short: "Direct", label: "4 kHz – Definition & Consonants" },
@@ -4598,7 +4849,8 @@ registerColocatedTables({
       sv: { symbol: "4 kHz", roman: "4 kHz", short: "Direkt", label: "4 kHz – Tydlighet och konsonanter" },
       el: { symbol: "4 kHz", roman: "4 kHz", short: "Αμεσότητα", label: "4 kHz – Ευκρίνεια και σύμφωνα" },
       fi: { symbol: "4 kHz", roman: "4 kHz", short: "Suoruus", label: "4 kHz – selkeys ja konsonantit" },
-      pt: { symbol: "4 kHz", roman: "4 kHz", short: "Direto", label: "4 kHz – Definição e consoantes" }
+      pt: { symbol: "4 kHz", roman: "4 kHz", short: "Direto", label: "4 kHz – Definição e consoantes" },
+      ja: { symbol: "4 kHz", roman: "4 kHz", short: "明瞭さ", label: "4 kHz – 輪郭と子音" }
     },
     "6300": {
       en: { symbol: "6.3 kHz", roman: "6.3 kHz", short: "Sibilance", label: "6.3 kHz – Sibilance & Crispness" },
@@ -4616,7 +4868,8 @@ registerColocatedTables({
       sv: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-ljud", label: "6,3 kHz – S-ljud och skärpa" },
       el: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "Συριστικά", label: "6,3 kHz – Συριστικά και τραγανότητα" },
       fi: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-äänteet", label: "6,3 kHz – s-äänteet ja raikkaus" },
-      pt: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "Sibilância", label: "6,3 kHz – Sibilância e nitidez" }
+      pt: { symbol: "6,3 kHz", roman: "6,3 kHz", short: "Sibilância", label: "6,3 kHz – Sibilância e nitidez" },
+      ja: { symbol: "6.3 kHz", roman: "6.3 kHz", short: "歯擦音", label: "6.3 kHz – 歯擦音（サ行）とシャープさ" }
     },
     "8000": {
       en: { symbol: "8 kHz", roman: "8 kHz", short: "Sparkle", label: "8 kHz – High-End Sparkle & Sheen" },
@@ -4634,7 +4887,8 @@ registerColocatedTables({
       sv: { symbol: "8 kHz", roman: "8 kHz", short: "Glans", label: "8 kHz – Diskantglans och skimmer" },
       el: { symbol: "8 kHz", roman: "8 kHz", short: "Λάμψη", label: "8 kHz – Λάμψη στις υψηλές" },
       fi: { symbol: "8 kHz", roman: "8 kHz", short: "Kimallus", label: "8 kHz – diskantin kimallus ja kiilto" },
-      pt: { symbol: "8 kHz", roman: "8 kHz", short: "Brilho", label: "8 kHz – Brilho e reluzência dos agudos" }
+      pt: { symbol: "8 kHz", roman: "8 kHz", short: "Brilho", label: "8 kHz – Brilho e reluzência dos agudos" },
+      ja: { symbol: "8 kHz", roman: "8 kHz", short: "きらめき", label: "8 kHz – 高域のきらめきとつや" }
     },
     "12000": {
       en: { symbol: "12 kHz", roman: "12 kHz", short: "Air", label: "12 kHz – Super-Highs & “Air” Band" },
@@ -4652,7 +4906,8 @@ registerColocatedTables({
       sv: { symbol: "12 kHz", roman: "12 kHz", short: "Luft", label: "12 kHz – Högsta diskanten och ”luft”" },
       el: { symbol: "12 kHz", roman: "12 kHz", short: "Αέρας", label: "12 kHz – Πολύ υψηλές και «αέρας»" },
       fi: { symbol: "12 kHz", roman: "12 kHz", short: "Ilma", label: "12 kHz – ylin diskantti ja ”ilma”" },
-      pt: { symbol: "12 kHz", roman: "12 kHz", short: "Ar", label: "12 kHz – Superagudos e faixa de “ar”" }
+      pt: { symbol: "12 kHz", roman: "12 kHz", short: "Ar", label: "12 kHz – Superagudos e faixa de “ar”" },
+      ja: { symbol: "12 kHz", roman: "12 kHz", short: "空気感", label: "12 kHz – 超高域と空気感" }
     }
   },
   prodLevelLabels: {
@@ -4672,7 +4927,8 @@ registerColocatedTables({
       sv: { "1": "5 band (bas)", "2": "8 oktavband", "3": "12 band" },
       el: { "1": "5 ζώνες (βασικές)", "2": "8 ζώνες οκτάβας", "3": "12 ζώνες" },
       fi: { "1": "5 kaistaa (perus)", "2": "8 oktaavikaistaa", "3": "12 kaistaa" },
-      pt: { "1": "5 faixas (básico)", "2": "8 faixas de oitava", "3": "12 faixas" }
+      pt: { "1": "5 faixas (básico)", "2": "8 faixas de oitava", "3": "12 faixas" },
+      ja: { "1": "5バンド（基本）", "2": "8オクターブバンド", "3": "12バンド" }
     },
     "eq": {
       en: { "1": "Wide EQ", "2": "Octave EQ", "3": "Surgical" },
@@ -4690,7 +4946,8 @@ registerColocatedTables({
       sv: { "1": "Bred EQ", "2": "Oktav-EQ", "3": "Kirurgisk" },
       el: { "1": "Πλατύ EQ", "2": "EQ οκτάβας", "3": "Χειρουργικό" },
       fi: { "1": "Leveä EQ", "2": "Oktaavi-EQ", "3": "Kirurginen" },
-      pt: { "1": "EQ largo", "2": "EQ de oitava", "3": "Cirúrgico" }
+      pt: { "1": "EQ largo", "2": "EQ de oitava", "3": "Cirúrgico" },
+      ja: { "1": "広めのEQ", "2": "オクターブEQ", "3": "ピンポイント" }
     }
   },
   modes: {
@@ -4710,7 +4967,8 @@ registerColocatedTables({
       sv: { roman: "Jonisk", short: "Dur (1 2 3 4 5 6 7)", label: "Jonisk (durskala)" },
       el: { roman: "Ιωνικός", short: "Μείζονα (1 2 3 4 5 6 7)", label: "Ιωνικός (μείζονα κλίμακα)" },
       fi: { roman: "Jooninen", short: "Duuri (1–7)", label: "Jooninen (duuriasteikko)" },
-      pt: { roman: "Jônio", short: "Maior (1 2 3 4 5 6 7)", label: "Jônio (escala maior)" }
+      pt: { roman: "Jônio", short: "Maior (1 2 3 4 5 6 7)", label: "Jônio (escala maior)" },
+      ja: { roman: "イオニア", short: "メジャー", label: "イオニア（長音階）" }
     },
     "dorian": {
       en: { roman: "Dorian", short: "Minor w/ ♮6", label: "Dorian (1 2 ♭3 4 5 6 ♭7)" },
@@ -4728,7 +4986,8 @@ registerColocatedTables({
       sv: { roman: "Dorisk", short: "Moll med ♮6", label: "Dorisk (1 2 ♭3 4 5 6 ♭7)" },
       el: { roman: "Δώριος", short: "Ελάσσονα με ♮6", label: "Δώριος (1 2 ♭3 4 5 6 ♭7)" },
       fi: { roman: "Doorinen", short: "Molli (♮6)", label: "Doorinen (1 2 ♭3 4 5 6 ♭7)" },
-      pt: { roman: "Dórico", short: "Menor c/ ♮6", label: "Dórico (1 2 ♭3 4 5 6 ♭7)" }
+      pt: { roman: "Dórico", short: "Menor c/ ♮6", label: "Dórico (1 2 ♭3 4 5 6 ♭7)" },
+      ja: { roman: "ドリア", short: "マイナー＋♮6", label: "ドリア（1 2 ♭3 4 5 6 ♭7）" }
     },
     "phrygian": {
       en: { roman: "Phrygian", short: "Minor w/ ♭2", label: "Phrygian (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
@@ -4746,7 +5005,8 @@ registerColocatedTables({
       sv: { roman: "Frygisk", short: "Moll med ♭2", label: "Frygisk (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
       el: { roman: "Φρύγιος", short: "Ελάσσονα με ♭2", label: "Φρύγιος (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
       fi: { roman: "Fryyginen", short: "Molli (♭2)", label: "Fryyginen (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
-      pt: { roman: "Frígio", short: "Menor c/ ♭2", label: "Frígio (1 ♭2 ♭3 4 5 ♭6 ♭7)" }
+      pt: { roman: "Frígio", short: "Menor c/ ♭2", label: "Frígio (1 ♭2 ♭3 4 5 ♭6 ♭7)" },
+      ja: { roman: "フリジア", short: "マイナー＋♭2", label: "フリジア（1 ♭2 ♭3 4 5 ♭6 ♭7）" }
     },
     "lydian": {
       en: { roman: "Lydian", short: "Major w/ ♯4", label: "Lydian (1 2 3 ♯4 5 6 7)" },
@@ -4764,7 +5024,8 @@ registerColocatedTables({
       sv: { roman: "Lydisk", short: "Dur med ♯4", label: "Lydisk (1 2 3 ♯4 5 6 7)" },
       el: { roman: "Λύδιος", short: "Μείζονα με ♯4", label: "Λύδιος (1 2 3 ♯4 5 6 7)" },
       fi: { roman: "Lyydinen", short: "Duuri (♯4)", label: "Lyydinen (1 2 3 ♯4 5 6 7)" },
-      pt: { roman: "Lídio", short: "Maior c/ ♯4", label: "Lídio (1 2 3 ♯4 5 6 7)" }
+      pt: { roman: "Lídio", short: "Maior c/ ♯4", label: "Lídio (1 2 3 ♯4 5 6 7)" },
+      ja: { roman: "リディア", short: "メジャー＋♯4", label: "リディア（1 2 3 ♯4 5 6 7）" }
     },
     "mixolydian": {
       en: { roman: "Mixolydian", short: "Major w/ ♭7", label: "Mixolydian (1 2 3 4 5 6 ♭7)" },
@@ -4782,7 +5043,8 @@ registerColocatedTables({
       sv: { roman: "Mixolydisk", short: "Dur med ♭7", label: "Mixolydisk (1 2 3 4 5 6 ♭7)" },
       el: { roman: "Μιξολύδιος", short: "Μείζονα με ♭7", label: "Μιξολύδιος (1 2 3 4 5 6 ♭7)" },
       fi: { roman: "Miksolyydinen", short: "Duuri (♭7)", label: "Miksolyydinen (1 2 3 4 5 6 ♭7)" },
-      pt: { roman: "Mixolídio", short: "Maior c/ ♭7", label: "Mixolídio (1 2 3 4 5 6 ♭7)" }
+      pt: { roman: "Mixolídio", short: "Maior c/ ♭7", label: "Mixolídio (1 2 3 4 5 6 ♭7)" },
+      ja: { roman: "ミクソリディア", short: "メジャー＋♭7", label: "ミクソリディア（1 2 3 4 5 6 ♭7）" }
     },
     "aeolian": {
       en: { roman: "Aeolian", short: "Natural Minor (♭6, ♭7)", label: "Aeolian (1 2 ♭3 4 5 ♭6 ♭7)" },
@@ -4800,7 +5062,8 @@ registerColocatedTables({
       sv: { roman: "Eolisk", short: "Naturlig moll (♭6, ♭7)", label: "Eolisk (1 2 ♭3 4 5 ♭6 ♭7)" },
       el: { roman: "Αιολικός", short: "Φυσική ελάσσονα (♭6, ♭7)", label: "Αιολικός (1 2 ♭3 4 5 ♭6 ♭7)" },
       fi: { roman: "Aiolinen", short: "Molli (♭6, ♭7)", label: "Aiolinen (1 2 ♭3 4 5 ♭6 ♭7)" },
-      pt: { roman: "Eólio", short: "Menor natural (♭6, ♭7)", label: "Eólio (1 2 ♭3 4 5 ♭6 ♭7)" }
+      pt: { roman: "Eólio", short: "Menor natural (♭6, ♭7)", label: "Eólio (1 2 ♭3 4 5 ♭6 ♭7)" },
+      ja: { roman: "エオリア", short: "自然短音階（♭6, ♭7）", label: "エオリア（1 2 ♭3 4 5 ♭6 ♭7）" }
     },
     "locrian": {
       en: { roman: "Locrian", short: "Minor w/ ♭2 & ♭5", label: "Locrian (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
@@ -4818,7 +5081,8 @@ registerColocatedTables({
       sv: { roman: "Lokrisk", short: "Moll med ♭2 och ♭5", label: "Lokrisk (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
       el: { roman: "Λόκριος", short: "Ελάσσονα με ♭2 και ♭5", label: "Λόκριος (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
       fi: { roman: "Lokrinen", short: "Molli (♭2, ♭5)", label: "Lokrinen (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
-      pt: { roman: "Lócrio", short: "Menor c/ ♭2, ♭5", label: "Lócrio (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" }
+      pt: { roman: "Lócrio", short: "Menor c/ ♭2, ♭5", label: "Lócrio (1 ♭2 ♭3 4 ♭5 ♭6 ♭7)" },
+      ja: { roman: "ロクリア", short: "マイナー＋♭2と♭5", label: "ロクリア（1 ♭2 ♭3 4 ♭5 ♭6 ♭7）" }
     },
     "harm_minor": {
       en: { roman: "Harm. Minor", short: "Minor w/ ♯7", label: "Harmonic Minor (♭6 & leading 7)" },
@@ -4836,7 +5100,8 @@ registerColocatedTables({
       sv: { roman: "Harm. moll", short: "Moll med ♯7", label: "Harmonisk moll (♭6 och ledton 7)" },
       el: { roman: "Αρμ. ελάσσονα", short: "Ελάσσονα με ♮7", label: "Αρμονική ελάσσονα (♭6 και προσαγωγέας 7)" },
       fi: { roman: "Harm. molli", short: "Molli (♯7)", label: "Harmoninen molli (♭6 ja johtosävel 7)" },
-      pt: { roman: "Menor harm.", short: "Menor c/ ♮7", label: "Menor harmônica (♭6 e sensível 7)" }
+      pt: { roman: "Menor harm.", short: "Menor c/ ♮7", label: "Menor harmônica (♭6 e sensível 7)" },
+      ja: { roman: "和声的短音階", short: "マイナー＋♯7", label: "和声的短音階（♭6と導音の7）" }
     }
   },
   modeLevelLabels: {
@@ -4856,7 +5121,8 @@ registerColocatedTables({
       sv: { "1": "4 grundmodus", "2": "Alla 7 modus (C)", "3": "Alla 7 + växlande grundton" },
       el: { "1": "4 βασικοί τρόποι", "2": "Και οι 7 τρόποι (Ντο)", "3": "Και οι 7 + εναλλαγή θεμέλιου" },
       fi: { "1": "4 perusmoodia", "2": "Kaikki 7 moodia (C)", "3": "Kaikki 7 + vaihtuva perussävel" },
-      pt: { "1": "4 modos principais", "2": "Todos os 7 modos (C)", "3": "Todos os 7 + tônica variável" }
+      pt: { "1": "4 modos principais", "2": "Todos os 7 modos (C)", "3": "Todos os 7 + tônica variável" },
+      ja: { "1": "基本の4モード", "2": "7つのモードすべて（C）", "3": "7つすべて＋主音も変化" }
     },
     "char": {
       en: { "1": "Major Modes", "2": "Minor Modes", "3": "All + Harm. Minor" },
@@ -4874,7 +5140,8 @@ registerColocatedTables({
       sv: { "1": "Durmodus", "2": "Mollmodus", "3": "Alla + harm. moll" },
       el: { "1": "Μείζονες τρόποι", "2": "Ελάσσονες τρόποι", "3": "Όλοι + αρμ. ελάσσονα" },
       fi: { "1": "Duurimoodit", "2": "Mollimoodit", "3": "Kaikki + harm. molli" },
-      pt: { "1": "Modos maiores", "2": "Modos menores", "3": "Todos + menor harm." }
+      pt: { "1": "Modos maiores", "2": "Modos menores", "3": "Todos + menor harm." },
+      ja: { "1": "メジャー系モード", "2": "マイナー系モード", "3": "すべて＋和声的短音階" }
     },
     "cadence": {
       en: { "1": "4 Standard Chord Loops", "2": "All 6 Modal Chord Loops" },
@@ -4892,7 +5159,8 @@ registerColocatedTables({
       sv: { "1": "4 vanliga ackordslingor", "2": "Alla 6 modala ackordslingor" },
       el: { "1": "4 τυπικές λούπες συγχορδιών", "2": "Και οι 6 τροπικές λούπες συγχορδιών" },
       fi: { "1": "4 tavallista sointuluuppia", "2": "Kaikki 6 modaalista sointuluuppia" },
-      pt: { "1": "4 loops de acordes básicos", "2": "Todos os 6 loops modais" }
+      pt: { "1": "4 loops de acordes básicos", "2": "Todos os 6 loops modais" },
+      ja: { "1": "基本のコードループ4種", "2": "モーダルなコードループ6種すべて" }
     }
   }
 });

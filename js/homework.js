@@ -779,10 +779,10 @@ function formatHomeworkSummaryChips(hw) {
   }
   if (CHORD_ROOT_MODES.includes(hw.mode) && hw.chordRoot && hw.chordRoot !== "0") {
     chips.push(hw.chordRoot === "random"
-      ? tr("Grundton: Zufall", "Root: Random", { fi: "Pohjasävel: satunnainen", pt: "Fundamental: aleatória" })
-      : tf("Grundton: {n}", "Root: {n}", { n: getHomeworkPitchClassName(hw.chordRoot) }, { fi: "Pohjasävel: {n}", pt: "Fundamental: {n}" }));
+      ? tr("Grundton: Zufall", "Root: Random", { fi: "Pohjasävel: satunnainen", pt: "Fundamental: aleatória", ja: "根音：ランダム" })
+      : tf("Grundton: {n}", "Root: {n}", { n: getHomeworkPitchClassName(hw.chordRoot) }, { fi: "Pohjasävel: {n}", pt: "Fundamental: {n}", ja: "根音：{n}" }));
   }
-  if (hw.tabInstrument === "bass") chips.push(tr("Bass", "Bass"));
+  if (hw.tabInstrument === "bass") chips.push(tr("Bass", "Bass", { ja: "ベース" }));
   if (hw.intervalMelodicThenHarmonic) {
     chips.push(tr("Nacheinander + zusammen", "Melodic + harmonic"));
   }

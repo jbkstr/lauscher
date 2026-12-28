@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 17 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt)
+ * Standardsprache ist Deutsch ("de"); alle 18 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -146,6 +146,16 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "de",
     tagline: "Ouça com um pouco mais de atenção.",
     htmlLang: "pt-BR",
+    available: true,
+    placeholder: false
+  },
+  ja: {
+    code: "ja",
+    nativeName: "日本語",
+    defaultNotation: "intl",
+    defaultIntervalNotation: "intl",
+    tagline: "もう少し、耳をすませて。",
+    htmlLang: "ja",
     available: true,
     placeholder: false
   },
@@ -353,6 +363,17 @@ function applyFrenchTypography(text) {
     .replace(FRENCH_TYPO_AFTER_RE, "«\u202F");
   if (text.indexOf("<") === -1) return fixPart(text);
   return text.split(/(<[^>]*>)/).map((part) => (part.charAt(0) === "<" ? part : fixPart(part))).join("");
+}
+
+/**
+ * Japanisch: zusammengesetzte Texte wie „レベル 1 (入門)“ ohne Wortabstände und mit breiten Klammern schreiben.
+ * Lateinische Klammerinhalte wie „(C–E)“ bleiben, andere Sprachen kommen unverändert zurück.
+ */
+function joinJapaneseText(text) {
+  if (typeof text !== "string" || getAppLanguage() !== "ja") return text;
+  return text
+    .replace(/ ?\(([^()]*[\u3040-\u30ff\u4e00-\u9fff][^()]*)\)/g, "（$1）")
+    .replace(/([\u3040-\u30ff\u4e00-\u9fff]) (?=\d)/g, "$1");
 }
 
 /**
@@ -606,16 +627,16 @@ function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   });
 }
 
-/** Grundton eines Akkords. Finnisch und Portugiesisch unterscheiden ihn (pohjasävel, fundamental) vom Grundton einer Tonleiter (perussävel, tônica). */
+/** Grundton eines Akkords. Finnisch, Portugiesisch und Japanisch unterscheiden ihn (pohjasävel, fundamental, 根音) vom Grundton einer Tonleiter (perussävel, tônica, 主音). */
 function getChordRootLabel(enText = "Root") {
-  const own = { fi: "Pohjasävel", pt: "Fundamental" };
+  const own = { fi: "Pohjasävel", pt: "Fundamental", ja: "根音" };
   return enText === "Chord Root" ? tr("Grundton", "Chord Root", own) : tr("Grundton", "Root", own);
 }
 
 function setElementLocalizedText(el, text) {
   if (!el || typeof text !== "string") return;
   if (el.dataset?.i18nStacked === "1" || el.classList?.contains("opt-btn-stacked")) {
-    const m = text.match(/^(.*?)\s*(\([^()]+\))$/);
+    const m = text.match(/^(.*?)\s*(\([^()]+\)|（[^（）]+）)$/);
     if (m && typeof document !== "undefined" && typeof document.createElement === "function") {
       el.innerHTML = "";
       const mainSpan = document.createElement("span");
@@ -907,10 +928,10 @@ function getLocalizedSolfegeStepLabel(stepKey, deFallback) {
 function getLocalizedMelodyRange(rangeKey) {
   if (MELODY_RANGE_CONFIG[rangeKey]?.longPhrase) {
     const mode = rangeKey === "long-minor" ? tr("Harmonisch Moll", "Harmonic Minor") : tr("Dur", "Major");
-    return { ...MELODY_RANGE_CONFIG[rangeKey], label: `${tr("Lange Phrasen", "Long phrases")} · ${mode}` };
+    return { ...MELODY_RANGE_CONFIG[rangeKey], badge: getSolfegeRangeName("full", MELODY_RANGE_CONFIG[rangeKey].tonality), label: `${tr("Lange Phrasen", "Long phrases")} · ${mode}` };
   }
   if (rangeKey === "harmonic-minor") {
-    return { ...MELODY_RANGE_CONFIG[rangeKey], label: tr("Harmonisch Moll", "Harmonic Minor") };
+    return { ...MELODY_RANGE_CONFIG[rangeKey], badge: getSolfegeRangeName("full", "minor"), label: tr("Harmonisch Moll", "Harmonic Minor") };
   }
   return localizeEntryByTable(MELODY_RANGE_CONFIG[rangeKey], "melodyRanges", rangeKey);
 }

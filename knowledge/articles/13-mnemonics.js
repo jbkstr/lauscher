@@ -22,7 +22,8 @@ registerArticle({
     sv: "Minnesregler för musiken",
     el: "Μνημονικοί κανόνες",
     fi: "Musiikin muistisäännöt ja muistikikat",
-    pt: "Truques de memória para a música"
+    pt: "Truques de memória para a música",
+    ja: "音楽の覚え方と記憶のコツ"
   }),
   subtitle: text({
     "de": "Die besten Merksprüche für Quintenzirkel, Notenschlüssel, Saiten, Intervalle & Rhythmus",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Klassiska ramsor för kvintcirkeln, notläsning, lösa strängar, intervall & rytm",
     el: "Κλασικές φράσεις για τον κύκλο των πεμπτών, το πεντάγραμμο, τις χορδές, τα διαστήματα και τον ρυθμό",
     fi: "Tuttuja muistilauseita kvinttiympyrään, nuotinlukuun, vapaisiin kieliin, intervalleihin ja rytmiin",
-    pt: "Frases para lembrar o círculo das quintas, o pentagrama, as cordas soltas, os intervalos e o ritmo"
+    pt: "Frases para lembrar o círculo das quintas, o pentagrama, as cordas soltas, os intervalos e o ritmo",
+    ja: "五度圏、五線の読み方、開放弦、音程、リズムの、昔からの覚え方"
   }),
   tag: text({
     "de": "Merkhilfen & Praxis",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Minnesknep & praktik",
     el: "Μνήμη και πράξη",
     fi: "Muistin tuki ja harjoittelu",
-    pt: "Memória e prática"
+    pt: "Memória e prática",
+    ja: "覚え方と練習"
   }),
   render: articleBody(html({
     de: `
@@ -2534,6 +2537,148 @@ registerArticle({
             <h5>Palavras rítmicas &amp; fórmulas das tríades</h5>
             <p>
               <strong>Fale as subdivisões em voz alta:</strong><br> • Semínima (♩): <em>“Pão”</em> / <em>“Sol”</em><br> • Duas colcheias (♪♪): <em>“Bo-lo”</em> / <em>“U-va”</em><br> • Tercina de colcheias (3 por tempo): <em>“Pês-se-go”</em> / <em>“Mú-si-ca”</em><br> • Quatro semicolcheias (4 por tempo): <em>“Cho-co-la-te”</em> / <em>“A-ba-ca-xi”</em><br> <strong>Receita das tríades em semitons:</strong><br> • <strong>Maior = 4 + 3</strong> • <strong>Menor = 3 + 4</strong><br> • <strong>Diminuta = 3 + 3</strong> • <strong>Aumentada = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">覚え方と練習</span>
+        <h2>一生忘れない、音楽の覚え方と記憶のコツ</h2>
+        <p class="article-lead">
+          語呂や歌なら10秒で覚えられるのに、文字の並びは5分で忘れてしまう。なぜでしょう？ 人の脳は、<strong>鮮やかなイメージ、物語、語呂、リズム</strong>が得意だからです。日本でおなじみの覚え方を、1つにまとめました。
+        </p>
+
+        <h3>1. 五度圏と、♯・♭の付く順番</h3>
+        <p>
+          シャープ（<strong>♯</strong>）とフラット（<strong>♭</strong>）は、五線の上でいつもまったく同じ順番に並びます。しかも、2つの順番はちょうど逆さまです：
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>♯の付く順番：F – C – G – D – A – E – B</h5>
+            <p>
+              <strong>「<u>ファ</u>・<u>ド</u>・<u>ソ</u>・<u>レ</u>・<u>ラ</u>・<u>ミ</u>・<u>シ</u>」</strong><br>
+              <em>英語の音名では：</em><strong>F</strong>・<strong>C</strong>・<strong>G</strong>・<strong>D</strong>・<strong>A</strong>・<strong>E</strong>・<strong>B</strong>。声に出して、歌うように唱えましょう。<br> C（調号なし）から時計回りの長調：<strong>G</strong>（♯1）、<strong>D</strong>（♯2）、<strong>A</strong>（♯3）、<strong>E</strong>（♯4）、<strong>B</strong>（♯5）、<strong>F♯</strong>（♯6）。
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>♭の付く順番：B – E – A – D – G – C – F</h5>
+            <p>
+              <strong>「<u>シ</u>・<u>ミ</u>・<u>ラ</u>・<u>レ</u>・<u>ソ</u>・<u>ド</u>・<u>ファ</u>」</strong><br>
+              <em>英語の音名のコツ：</em><strong><u>BEAD</u></strong>（英語で「ビーズ」）のあとに、<strong><u>G</u></strong>・<strong><u>C</u></strong>・<strong><u>F</u></strong>と続けます！<br> 反時計回りの長調：<strong>F</strong>（♭1）、<strong>B♭</strong>（♭2）、<strong>E♭</strong>（♭3）、<strong>A♭</strong>（♭4）、<strong>D♭</strong>（♭5）、<strong>G♭</strong>（♭6）。
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>調号をすぐに読む、2つのコツ</h4>
+          <ul class="article-steps-list">
+            <li><strong>♯のとき：</strong>いちばん<em>右の♯</em>が、いつも<strong>導音（シ、第7音）</strong>です。そこから<strong>半音1つ</strong>上がれば、長調の主音です！（例：最後の♯が<em>C♯</em> → 半音上で<strong>ニ長調（D）</strong>）</li>
+            <li><strong>♭のとき：</strong><em>最後から2番目の♭</em>が、そのまま長調の主音です！（例：♭3つ＝B♭、<strong>E♭</strong>、A♭ → <strong>変ホ長調（E♭）</strong>。♭1つの<strong>ヘ長調（F）</strong>だけは、そのまま覚えましょう）</li>
+            <li><strong>平行短調：</strong>長調の主音から<strong>半音3つ分（短3度）下</strong>がります（ハ長調 → イ短調、ト長調 → ホ短調）。</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ 動く五度圏を開く</button>
+        </div>
+
+        <h3>2. 五線の線と間（ト音・ヘ音・アルト記号）</h3>
+        <p>
+          五線の覚え方は、いつも<strong>いちばん下から上へ</strong>読みます：
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>ト音記号 • 4つの間：F – A – C – E</strong>
+              <span><strong>「ファ・ラ・ド・ミ」</strong>。英語では、文字がそのままFACE（顔）になります。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ト音記号 • 5本の線：E – G – B – D – F</strong>
+              <span><em>「<strong>ミ</strong>・<strong>ソ</strong>・<strong>シ</strong>・<strong>レ</strong>・<strong>ファ</strong>」</em>（英語の音名では<em><strong>E</strong>・<strong>G</strong>・<strong>B</strong>・<strong>D</strong>・<strong>F</strong></em>）。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ヘ音記号 • 5本の線：G – B – D – F – A</strong>
+              <span><em>「<strong>ソ</strong>・<strong>シ</strong>・<strong>レ</strong>・<strong>ファ</strong>・<strong>ラ</strong>」</em>（英語の音名では<em><strong>G</strong>・<strong>B</strong>・<strong>D</strong>・<strong>F</strong>・<strong>A</strong></em>）。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ヘ音記号 • 4つの間：A – C – E – G</strong>
+              <span><em>「<strong>ラ</strong>・<strong>ド</strong>・<strong>ミ</strong>・<strong>ソ</strong>」</em>（英語の音名では<em><strong>A</strong>・<strong>C</strong>・<strong>E</strong>・<strong>G</strong></em>）。</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>3つの音部記号の目印（G、F、C）</strong>
+              <span>• <strong>ト音記号＝G：</strong>内側の渦巻きが第2線（<strong>G4</strong>、ト音）を囲みます。<br>• <strong>ヘ音記号＝F：</strong>2つの点が第4線（<strong>F3</strong>、ヘ音）をはさみます。<br>• <strong>アルト記号＝C（ハ音記号）：</strong>真ん中のくぼみが第3線＝<strong>真ん中のド（C4）</strong>を指します！</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. ギター、ベース、弦楽器、ウクレレの開放弦</h3>
+        <p>
+          弦の覚え方は、どれも<strong>いちばん低い（太い）弦から、いちばん高い（細い）弦へ</strong>読みます：
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>ギター（6本：E – A – D – G – B – E）：</strong><em>「<strong>ミ</strong>・<strong>ラ</strong>・<strong>レ</strong>・<strong>ソ</strong>・<strong>シ</strong>・<strong>ミ</strong>」</em>（英語の音名では<em><strong>E</strong>・<strong>A</strong>・<strong>D</strong>・<strong>G</strong>・<strong>B</strong>・<strong>E</strong></em>）。第6弦から第1弦の順です。</li>
+          <li><strong>エレキベースとコントラバス（4本：E – A – D – G）：</strong><em>「<strong>ミ</strong>・<strong>ラ</strong>・<strong>レ</strong>・<strong>ソ</strong>」</em>。ギターの低いほうの4本と同じ音名で、完全4度ずつです。</li>
+          <li><strong>ヴァイオリン（4本：G – D – A – E）：</strong><em>「<strong>ソ</strong>・<strong>レ</strong>・<strong>ラ</strong>・<strong>ミ</strong>」</em>。完全5度ずつ上がります！</li>
+          <li><strong>ヴィオラとチェロ（4本：C – G – D – A）：</strong><em>「<strong>ド</strong>・<strong>ソ</strong>・<strong>レ</strong>・<strong>ラ</strong>」</em>。Cから、完全5度ずつ上がります。</li>
+          <li><strong>ウクレレ（G – C – E – A）：</strong><em>「<strong>ソ</strong>・<strong>ド</strong>・<strong>ミ</strong>・<strong>ラ</strong>」</em>。英語圏では、<em>「My Dog Has Fleas」</em>という短い節で調弦を確かめます！</li>
+        </ul>
+
+        <h3>4. 曲で覚える音程（音つき）</h3>
+        <p>
+          それぞれの音程を、よく知っている曲の最初の2音と結びつけましょう：
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>短2度（半音1つ）と長2度（半音2つ）</strong>
+              <span>• <strong>短2度：</strong><em>「ジョーズ」のテーマ</em>（上行）／<em>「エリーゼのために」</em>（下行）。<br>• <strong>長2度：</strong><em>「チューリップ」</em>または<em>「かえるの合唱」</em>。</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>短3度（半音3つ）と長3度（半音4つ）</strong>
+              <span>• <strong>短3度：</strong><em>「春の小川」</em>（上行）／<em>「ちょうちょう」</em>（下行）。<br>• <strong>長3度：</strong><em>「聖者の行進」</em>（上行）／<em>「運命」の冒頭</em>（下行）。</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>完全4度（半音5つ）とトライトーン（半音6つ）</strong>
+              <span>• <strong>完全4度：</strong><em>「蛍の光」</em>または<em>「赤とんぼ」</em>。<br>• <strong>トライトーン（増4度／減5度）：</strong><em>「ザ・シンプソンズ」</em>または<em>「マリア」（ウエスト・サイド・ストーリー）</em>。</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ トライトーン</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>完全5度（半音7つ）、長6度（半音9つ）、オクターブ（半音12個）</strong>
+              <span>• <strong>完全5度：</strong><em>「スター・ウォーズ」のテーマ</em>または<em>「きらきら星」</em>。<br>• <strong>長6度：</strong><em>「マイ・ボニー」</em>。<br>• <strong>オクターブ：</strong><em>「虹の彼方に」</em>。</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
+          </div>
+        </div>
+
+        <h3>5. モード、三和音、リズムの言葉</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>7つのモードの順番（CからBまでの白鍵）</h5>
+            <p>
+              <strong><u>イ</u>オニア – <u>ド</u>リア – <u>フ</u>リジア – <u>リ</u>ディア – <u>ミ</u>クソリディア – <u>エ</u>オリア – <u>ロ</u>クリア</strong><br> 頭の文字をつなげて：<em>「<strong>イ</strong><strong>ド</strong><strong>フ</strong><strong>リ</strong><strong>ミ</strong><strong>エ</strong><strong>ロ</strong>」</em>。<br>
+              <strong>特性音で聴き分けるコツ：</strong><br> • 長調系＋明るい<strong>♯4</strong>＝<strong>リディア</strong><br> • 長調系＋ブルースのような<strong>♭7</strong>＝<strong>ミクソリディア</strong><br> • 短調系＋明るい<strong>♮6</strong>＝<strong>ドリア</strong><br> • 短調系＋異国風の<strong>♭2</strong>＝<strong>フリジア</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>リズムの言葉と、三和音の公式</h5>
+            <p>
+              <strong>拍の分け方を声に出す：</strong><br> • 4分音符（♩）：<em>「ター」</em>／<em>「パン」</em><br> • 8分音符2つ（♪♪）：<em>「タタ」</em>／<em>「モモ」</em><br> • 8分3連符（1拍に3つ）：<em>「タタタ」</em>／<em>「バナナ」</em><br> • 16分音符4つ（1拍に4つ）：<em>「タカタカ」</em>／<em>「くだもの」</em><br>
+              <strong>三和音の半音の公式：</strong><br> • <strong>長三和音＝4 + 3</strong> • <strong>短三和音＝3 + 4</strong><br> • <strong>減三和音＝3 + 3</strong> • <strong>増三和音＝4 + 4</strong>
             </p>
           </div>
         </div>

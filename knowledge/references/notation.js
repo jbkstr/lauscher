@@ -3658,5 +3658,219 @@ registerRenderers("notation", {
       </div>
     </article>
   `;
+},
+  ja: function renderNotationReferenceHTML_JA() {
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. 5本の線、五線</span>
+        <span class="k-ratio-chip">線と間</span>
+      </div>
+      <h4>音の高さと時間は、紙の上でどう表される？</h4>
+      <p>
+        楽譜は、音楽のグラフのようなものです。<strong>縦の軸</strong>は音の高さ（上に行くほど高く、下に行くほど低い）、<strong>横の軸</strong>は、左から右へ進む時間を表します。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>いつも下から数える：</strong>五線には<strong>5本の線</strong>（いちばん下が第1線、いちばん上が第5線）と、その間の<strong>4つの間（かん）</strong>があります。</li>
+        <li><strong>線 – 間 – 線と交互に：</strong>線からすぐ隣の間へ動くと、音名がちょうど<strong>1つ</strong>上がるか下がります（<code>C → D → E → F → G → A → B</code>、ド → レ → ミ → ファ → ソ → ラ → シ）。</li>
+        <li><strong>音部記号があるわけ：</strong>5本の線だけでは、音の高さは決まりません。<strong>音部記号</strong>が、ある線に基準の音を1つ決めるので、ほかの音もすべて決まります。</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. 音名とオクターブ</span>
+        <span class="k-ratio-chip" dir="ltr">C2 • C3 • C4 • C5</span>
+      </div>
+      <h4>どのC？ オクターブの番号、真ん中のド、一点ハ</h4>
+      <p>
+        7つの音名<code>C D E F G A B</code>は、鍵盤全体で繰り返されます。だから文字だけでは、並びの中の<em>どの</em>鍵盤かはわかっても、<em>どこ</em>にあるかはわかりません。オクターブを付けると、鍵盤が1つに決まります。<code>C4</code>は、ただのCではなく、真ん中のドです。
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>どのオクターブもCから始まる：</strong>オクターブの番号は、<code>C</code>から<code>B</code>まで同じで、次のCで変わります。だから<code>B3</code>は、すぐ<em>下</em>の音で、<code>C4</code>より上ではありません。</li>
+        <li><strong>国際式の表記：</strong>真ん中のドは<code>C4</code>、チューニングのラは<code>A4</code>＝440 Hzです。1オクターブ上は<code>C5</code>、1オクターブ下は<code>C3</code>。ピアノは<code>A0</code>から<code>C8</code>まであります。</li>
+        <li><strong>ヘルムホルツ式（ドイツ）と日本の音名：</strong>大文字と小文字、そして印を使います。<code>C</code>＝C2（日本では、ひらがなの「は」）、<code>c</code>＝C3（カタカナの「ハ」）、<code>c'</code>＝C4（一点ハ）、<code>c''</code>＝C5（二点ハ）、<code>c'''</code>＝C6（三点ハ）。さらに低い音は、<code>C₁</code>＝C1（下一点は）、<code>C₂</code>＝C0（下二点は）です。</li>
+        <li><strong>なぜ大文字と小文字？</strong> 昔のドイツのオルガンの記譜法に由来します。低い音は大文字、高い音は小文字で書き、オクターブが上がるごとに、文字の上に線を足しました。日本の「一点」「二点」も、同じ考え方です。小文字のコツ：印の数＋3＝オクターブの番号。</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>ヘ音記号：C2、C3、C4</h5>
+          <p>1オクターブずつ離れた3つのCです。<code>C2</code>は下第2線、<code>C3</code>は第2間、<code>C4</code>は上第1線にあります。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>ト音記号：C4、C5、C6</h5>
+          <p>続きはト音記号です。<code>C4</code>は下第1線、<code>C5</code>は第3間、<code>C6</code>は上第2線にあります。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>ピアノの全オクターブを一目で：</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>オクターブ0</strong>（<code>C₂ – B₂</code>）：ピアノのいちばん低い3つの鍵盤だけ。<code>A0</code>（27.5 Hz）から始まります。</li>
+        <li><strong>オクターブ1</strong>（<code>C₁ – B₁</code>）：とても低い音。コントラバスやエレキベースのいちばん低い<code>E1</code>（41 Hz）など。</li>
+        <li><strong>オクターブ2</strong>（<code>C – B</code>）：チェロのC線や、ギターのいちばん低い<code>E2</code>など。</li>
+        <li><strong>オクターブ3</strong>（<code>c – b</code>）：男声の中心の音域。ヴァイオリンのいちばん低い音は<code>G3</code>です。</li>
+        <li><strong>オクターブ4</strong>（<code>c' – b'</code>、一点）：真ん中のドと、チューニングの<code>A4</code>＝440 Hz。</li>
+        <li><strong>オクターブ5</strong>（<code>c'' – b''</code>、二点）：高い女声、フルート、ヴァイオリン。</li>
+        <li><strong>オクターブ6</strong>（<code>c''' – b'''</code>、三点）：ピッコロと、ソプラノの最高音。「夜の女王」は<code>F6</code>まで歌います。</li>
+        <li><strong>オクターブ7</strong>（<code>c'''' – b''''</code>、四点）：この上にあるのは、ピアノのいちばん高い鍵盤<code>C8</code>だけです。</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Lauscherでは：</strong>音符の下の表示は、設定の「音名」に従います。「国際式」では<code>C4</code>、<code>F♯5</code>、<code>B2</code>、「ドイツ式」では<code>c'</code>、<code>fis''</code>、<code>H</code>と表示します。</div>
+        <div><strong>キーボードとDAWに注意：</strong>真ん中のドを<code>C3</code>と呼び、<code>C4</code>とは呼ばないソフトや楽器があります（Ableton Liveやヤマハのキーボードなど）。MIDI番号なら間違いありません。真ん中のドは、いつも60番です。</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. 3つの主な音部記号（と特別な音部記号）</span>
+        <span class="k-ratio-chip">ト音 • ヘ音 • アルト</span>
+      </div>
+      <h4>同じ鍵盤をのぞく3つの窓</h4>
+      <p>
+        光るオレンジの線は、それぞれの音部記号の<strong>基準の音</strong>を示します。その1つの目印を覚えれば、ほかの線や間もすぐに読めます。
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>ト音記号（G）</h5>
+          <p>真ん中の渦巻きが、<strong>下から2番目の線＝G4（ソ）</strong>を囲んでいます。歌（ソプラノ／アルト）、ヴァイオリン、フルート、トランペット、ギター、ピアノの右手に使います。</p>
+          <p><strong>覚え方（下から上へ）：</strong>線は<em>E4 – G4 – B4 – D5 – F5</em>（「ミ・ソ・シ・レ・ファ」）、間は<em>F4 – A4 – C5 – E5</em>（「ファ・ラ・ド・ミ」）。</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ 基準のG4を聴く</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>ヘ音記号（F）</h5>
+          <p>2つの点が、<strong>下から4番目の線＝F3（ファ）</strong>をはさんでいます。ピアノの左手、チェロ、コントラバス、エレキベース、トロンボーン、ファゴット、低い声に使います。</p>
+          <p><strong>覚え方（下から上へ）：</strong>線は<em>G2 – B2 – D3 – F3 – A3</em>（「ソ・シ・レ・ファ・ラ」）、間は<em>A2 – C3 – E3 – G3</em>（「ラ・ド・ミ・ソ」）。</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ 基準のF3を聴く</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>アルト記号（ハ音記号）</h5>
+          <p>真ん中のくぼみが、<strong>第3線（ちょうど中央）＝真ん中のド（C4）</strong>をまっすぐ指しています。ヴィオラでいつも使う音部記号で、昔の声楽の楽譜にも出てきます。</p>
+          <p><strong>左右対称のコツ：</strong><code>C4</code>がちょうど中央にあるので、上へ<em>E4</em>（第4線）と<em>G4</em>（第5線）、下へ<em>A3</em>（第2線）と<em>F3</em>（第1線）と読めます。</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ 基準のC4を聴く</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>同じ真ん中のド（C4）が、3つの音部記号をつなぐ：</strong><strong>ト音記号</strong>では、C4は<em>下</em>第1線、<strong>アルト記号</strong>では<em>ちょうど中央（第3線）</em>、<strong>ヘ音記号</strong>では<em>上</em>第1線にあります！</div>
+        <div><strong>特別な音部記号：</strong><strong>テノール記号</strong>は、同じハ音記号を第4線に置いたもので、チェロ、ファゴット、トロンボーンの高い音域に使います。小さな8が上や下に付いたト音記号は、ピッコロやギターの音を1オクターブずらして書くので、加線が増えません。</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. 加線3本までを読む</span>
+        <span class="k-ratio-chip">加線 ±3本</span>
+      </div>
+      <h4>ゆっくり数えずに、五線の外を読む</h4>
+      <p>
+        音符が第5線より上や、第1線より下へ出ると、<strong>加線</strong>と呼ばれる短い線が、その音符のところだけ五線を延ばします。この練習では、<strong>上下それぞれ3本まで</strong>の加線を扱います。オーケストラ、バンド、ピアノの楽譜に必要な範囲です。
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>ト音記号：加線 ±3本</h5>
+          <p>左：下第3線、下第2線、下第1線（<code>F3 – A3 – C4</code>）、中央：第3線<code>B4</code>、右：上第1線、上第2線、上第3線（<code>A5 – C6 – E6</code>）。</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>ヘ音記号：低い音域と高いフレーズ</h5>
+          <p>五線の下：加線3本で、<code>E2 – C2</code>から低い<code>A1</code>まで。五線の上：真ん中のド（<code>C4</code>）を越えて、<code>E4</code>と<code>G4</code>まで。</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>五線の外の目印を2つ覚える：</strong>毎回線を数えるのではなく、第1と第2の加線を覚えましょう（ト音記号の下は<code>C4</code>と<code>A3</code>、上は<code>A5</code>と<code>C6</code>）。そこから、すぐ上やすぐ下の音を読みます。</li>
+        <li><strong>線から線、間から間への跳躍：</strong>1本の加線から次の加線へ進むと、いつも<strong>3度</strong>です（三和音の積み重ねと同じです！）。</li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. 臨時記号と音名の表記</span>
+        <span class="k-ratio-chip">♯ • ♭ • BとH</span>
+      </div>
+      <h4>黒鍵、異名同音、国際式とドイツ式の表記</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>シャープ（<code>♯</code>）：</strong>音を<strong>半音1つ</strong>上げます（鍵盤1つ右へ）。<code>F</code>が<code>F♯</code>になります。</li>
+            <li><strong>フラット（<code>♭</code>）：</strong>音を<strong>半音1つ</strong>下げます（鍵盤1つ左へ）。<code>G</code>が<code>G♭</code>になります。</li>
+            <li><strong>異名同音：</strong>ピアノでは、<code>F♯</code>と<code>G♭</code>はまったく同じ鍵盤です。楽譜での書き方で、和声がどちらへ進むかがわかります。</li>
+            <li><strong>ドイツ式と国際式：</strong>ドイツ式では、Bを<strong>H</strong>、B♭を<strong>B</strong>と書きます！ 日本でも、クラシックの現場ではドイツ式がよく使われます。<em>設定</em>でいつでも切り替えられます。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. 調号と初見読譜</span>
+        <span class="k-ratio-chip">全体の♯/♭＋♮</span>
+      </div>
+      <h4>記号が五線全体に効くとき</h4>
+      <p>
+        小節ごとに<code>♯</code>や<code>♭</code>を書く代わりに、調号を<strong>音部記号のすぐ右</strong>に書きます。同じ名前の音すべてに、<strong>どのオクターブでも</strong>自動的に効きます。取り消せるのは、ナチュラル（<code>♮</code>）だけです。
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>♯の調（順番：F♯ – C♯ – G♯ – D♯ – A♯ – E♯）</h5>
+          <p><strong>ニ長調（♯2つ）</strong>では、書かれた<code>F</code>はすべて<code>F♯</code>、<code>C</code>はすべて<code>C♯</code>として弾きます。3つ目の音符の前の<code>♮</code>だけが、白鍵の<code>F</code>に戻します。</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>♭の調（順番：B♭ – E♭ – A♭ – D♭ – G♭ – C♭）</h5>
+          <p><strong>変ホ長調（♭3つ）</strong>では、<code>B♭</code>、<code>E♭</code>、<code>A♭</code>が最初から五線全体に効きます。ナチュラル（<code>♮</code>）で取り消すまで、その線や間の音はすべて下がります。</p>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

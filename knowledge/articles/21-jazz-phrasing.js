@@ -22,7 +22,8 @@ registerArticle({
     sv: "Jazzfrasering och swing",
     el: "Φρασεολογία της τζαζ και swing",
     fi: "Jazzfraseeraus ja swing",
-    pt: "Fraseado de jazz e swing"
+    pt: "Fraseado de jazz e swing",
+    ja: "ジャズのフレージングとスウィング"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Ackordtoner, kromatiska ledtoner, synkoper och raka eller swingade åttondelar",
     el: "Νότες της συγχορδίας, χρωματικές προσεγγίσεις, συγκοπές και ίσια ή swing όγδοα",
     fi: "Sointusävelet, kromaattiset lähestymiset, synkoopit sekä suorat ja kolmimuunteiset kahdeksasosat",
-    pt: "Notas do acorde, aproximações cromáticas, síncopes e colcheias retas ou com swing"
+    pt: "Notas do acorde, aproximações cromáticas, síncopes e colcheias retas ou com swing",
+    ja: "コードの音、半音のアプローチ、シンコペーション、イーブンとスウィングの8分音符"
   }),
   tag: text({
     "de": "Jazz & Melodie",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Jazz & melodi",
     el: "Τζαζ και μελωδία",
     fi: "Jazz ja melodia",
-    pt: "Jazz e melodia"
+    pt: "Jazz e melodia",
+    ja: "ジャズとメロディ"
   }),
   render: articleBody(html({
     de: `
@@ -452,6 +455,29 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Mesma frase: swing</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Só a melodia com swing</button>
           <p><strong>Observação:</strong> a proporção 2:1 usada aqui (como semínima mais colcheia de tercina) é um modelo simplificado para o treino auditivo. No jazz ao vivo, o swing nunca é uma grade rígida: conforme o andamento, o estilo e o fraseado, pode soar mais leve, mais marcado ou mais reto. No ditado, você escreve as mesmas colcheias nos dois casos.</p>
+        </div>
+      </div>`,
+    ja: `
+      <div class="article-body">
+        <h2>コードの音と、目指す音</h2>
+        <p class="article-lead">ジャズの旋律が、音階をあてもなくさまようことは、ほとんどありません。和音の中の目印になる音、とくに3度と7度を目指します。Cmaj7の上の動機が長7度のBに着くと、すぐにあのジャズの色が聞こえます。</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Cmaj7の上の動機（目指す音はB）</button>
+          <p>まず最初の音をつかみ、次に、フレーズがコードのどの音に落ち着くかに注目しましょう。</p>
+        </div>
+        <h3>半音のアプローチとシンコペーション</h3>
+        <p>目指す音へもっと引力をかけるために、すぐ前に、調の外の半音隣の音を置くことがよくあります。Gへ向かうF♯、Eへ向かうE♭などです。また、ジャズの旋律は、裏拍（「と」）にアクセントを置き、次の拍へタイでつなぐのが大好きです。このシンコペーションが、メロディを前へ進めます。</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ シンコペーションと半音のアプローチ</button>
+        <h3>ii–V–Iの上のフレーズ</h3>
+        <p>Dm7 – G7 – Cmaj7では、ガイドトーンが半音でつながります。F（G7の7度）が、なめらかにE（Cmaj7の3度）へ下がります。書き取りのときにコードの変化を追うと、目指す音がずっと聴き取りやすくなります。</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ ii–V–Iの上のフレーズ（イーブン）</button>
+        <h3>イーブンとスウィングの8分音符：楽譜は同じ、ノリは違う</h3>
+        <p>ジャズの楽譜では、スウィングの8分音符も、ほとんどの場合ふつうの8分音符で書きます。特徴的な「長い–短い」は、演奏のときに拍の中で生まれます。休符、タイ、小節線、和音の伴奏は、拍どおりに安定しています。</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ 同じフレーズ：イーブン</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ 同じフレーズ：スウィング</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ スウィングのメロディだけ</button>
+          <p><strong>練習のためのメモ：</strong>ここで使う2:1の比（3連符の4分音符＋8分音符のような形）は、耳の練習のための簡単なモデルです。実際のジャズのスウィングは、決まった網目ではありません。テンポ、スタイル、フレーズによって、軽くも、深くも、まっすぐにもなります。書き取りでは、どちらも同じ8分音符で書きます。</p>
         </div>
       </div>`
   }))

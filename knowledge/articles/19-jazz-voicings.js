@@ -22,7 +22,8 @@ registerArticle({
     sv: "Hör jazzvoicings",
     el: "Άκου voicings της τζαζ",
     fi: "Jazzhajotusten kuuleminen",
-    pt: "Ouvir voicings de jazz"
+    pt: "Ouvir voicings de jazz",
+    ja: "ジャズのヴォイシングを聴く"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Hur tersen och septiman formar klangen och när kvinten spelar roll",
     el: "Πώς η τρίτη και η εβδόμη πλάθουν τον ήχο και πότε μετράει η πέμπτη",
     fi: "Miten terssi ja septimi muovaavat sointia ja milloin kvintillä on merkitystä",
-    pt: "Como a terça e a sétima definem o som e quando a quinta é importante"
+    pt: "Como a terça e a sétima definem o som e quando a quinta é importante",
+    ja: "3度と7度がどう響きを決めるか、5度が大切なのはいつか"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Jazzharmonik",
     el: "Αρμονία της τζαζ",
     fi: "Jazzharmonia",
-    pt: "Harmonia do jazz"
+    pt: "Harmonia do jazz",
+    ja: "ジャズの和声"
   }),
   render: articleBody(html({
     de: `
@@ -419,6 +422,27 @@ registerArticle({
           <p>É essa quinta diminuta que faz o acorde meio-diminuto se destacar.</p>
         </div>
         <p>Para praticar mais maj9, 7♭9 e 7♯9, experimente o nível 4 de “Acordes (em bloco)”.</p>
+      </div>`,
+    ja: `
+      <div class="article-body">
+        <h2>1つのコード、2つのヴォイシング</h2>
+        <p class="article-lead">ヴォイシングとは、コードの音を声部に振り分ける方法です。C7を2回聴きましょう。根音のCは、いちばん下のままです。どの音が上へ移りますか？</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7（クローズ）</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7（オープン）</button>
+          <p>3度のEが、1オクターブ上へ跳びます。すると、短7度は3度より下になります。この音は国際式でB♭、ドイツ式でBと書きます。</p>
+        </div>
+        <h3>省いてもよい音</h3>
+        <p>どちらの例にも、5度のGがありません。Cの上の長3度と短7度だけで、もうC7だとわかります。7度を半音上げるとCmaj7、長9度のDを足すとCmaj9になります。</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ 5度のないCmaj9</button>
+        <h3>半音1つが大切なとき</h3>
+        <p>次の2つのコードは、根音、短3度、短7度が同じです。ほかの音の中から、5度のGを聴き取りましょう。2つ目の例では、それが半音下がります。</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>この減5度が、ハーフディミニッシュの決め手です。</p>
+        </div>
+        <p>maj9、7♭9、7♯9をもっと練習するなら、「コード（同時）」のレベル4へどうぞ。</p>
       </div>`
   }))
 });

@@ -22,7 +22,8 @@ registerArticle({
     sv: "De bästa låtarna att känna igen intervall med",
     el: "Τα καλύτερα τραγούδια για να αναγνωρίζεις διαστήματα",
     fi: "Parhaat laulut intervallien tunnistamiseen",
-    pt: "As melhores músicas para reconhecer intervalos"
+    pt: "As melhores músicas para reconhecer intervalos",
+    ja: "音程を覚える、おすすめの曲"
   }),
   subtitle: text({
     "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Från hajmotivet till Star Wars och Simpsons",
     el: "Από το μοτίβο του «Jaws» ως το Star Wars και τους Simpsons",
     fi: "Tappajahain motiivista Tähtien sotaan ja Simpsoneihin",
-    pt: "Do motivo de Tubarão a Star Wars e Os Simpsons"
+    pt: "Do motivo de Tubarão a Star Wars e Os Simpsons",
+    ja: "「ジョーズ」から「スター・ウォーズ」「ザ・シンプソンズ」まで"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Praktisk guide",
     el: "Πρακτικός οδηγός",
     fi: "Käytännön opas",
-    pt: "Guia prático"
+    pt: "Guia prático",
+    ja: "練習のヒント"
   }),
   render: variants({
     de: () => `
@@ -1334,6 +1337,81 @@ registerArticle({
               <span>Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ Ouvir</button>
+          </div>
+        </div>
+      </div>
+    `,
+    ja: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">記憶の手がかり</span>
+        <h2>有名な出だしで、音程をすぐに見つける</h2>
+        <p class="article-lead">
+          音程をいちばん早く見分けるコツは、忘れられないメロディの最初の2音と結びつけることです。上行の音程の早見表です：
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>短2度（${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"}）</strong>
+              <span>「ジョーズ」のテーマ／「エリーゼのために」（下がって戻る形）</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>長2度（${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"}）</strong>
+              <span>「チューリップ」／「かえるの合唱」</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>短3度（${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"}）</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>長3度（${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"}）</strong>
+              <span>「聖者の行進」／「雨にぬれた朝」</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>完全4度（P4）</strong>
+              <span>「蛍の光」／「赤とんぼ」</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>トライトーン（TT）</strong>
+              <span>「ザ・シンプソンズ」／「マリア」（ウエスト・サイド・ストーリー）</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>完全5度（P5）</strong>
+              <span>「スター・ウォーズ」／「きらきら星」（2音目から3音目）</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>長6度（${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"}）</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ 聴く</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>完全8度・オクターブ（P8）</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ 聴く</button>
           </div>
         </div>
       </div>

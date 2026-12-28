@@ -22,7 +22,8 @@ registerArticle({
     sv: "Magnetism i örat: ledton & tritonus",
     el: "Μουσικός μαγνητισμός: προσαγωγέας και τρίτονο",
     fi: "Musiikin vetovoima: johtosävel ja tritonus",
-    pt: "Magnetismo musical: sensível e trítono"
+    pt: "Magnetismo musical: sensível e trítono",
+    ja: "音楽の引力：導音とトライトーン"
   }),
   subtitle: text({
     "de": "Wie zwei Halbtöne unser Gehirn nach Auflösung verlangen lassen",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Så får två halvtoner hjärnan att längta efter upplösning",
     el: "Πώς δύο ημιτόνια κάνουν το μυαλό σου να λαχταρά τη λύση",
     fi: "Miten kaksi puolisävelaskelta saa aivosi kaipaamaan purkausta",
-    pt: "Como dois semitons fazem seu cérebro pedir resolução"
+    pt: "Como dois semitons fazem seu cérebro pedir resolução",
+    ja: "2つの半音が、解決を求めさせるわけ"
   }),
   tag: text({
     "de": "Spannung & Auflösung",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Spänning & upplösning",
     el: "Ένταση και λύση",
     fi: "Jännite ja purkaus",
-    pt: "Tensão e resolução"
+    pt: "Tensão e resolução",
+    ja: "緊張と解放"
   }),
   render: articleBody(html({
     de: `
@@ -604,6 +607,38 @@ registerArticle({
           <h4>Ouça as duas notas-guia fecharem para dentro:</h4>
           <p>Primeiro, Fá e Si soam juntas em forte tensão; depois, fecham-se sobre Mi e Dó (puro alívio):</p>
           <button class="btn-tool" data-play-custom="tritone-collapse">▶ Ouvir a resolução do trítono (Fá+Si → Mi+Dó)</button>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">和声の引力</span>
+        <h2>音楽はなぜ、引力のように家へ引き寄せる？</h2>
+        <p class="article-lead">
+          調のある音楽を聴くとき、音は孤立した点ではありません。音と音の間に、磁石のような力を感じます。その大部分は、2つの小さな半音の仕組みが受け持っています。
+        </p>
+
+        <h3>1. 導音（7 → 1）</h3>
+        <p>
+          長音階では、第7音（ハ長調の<strong>B</strong>）と上の主音（<strong>C</strong>）の間は、半音1つだけです。CからBまで音階を弾いて、そこで止まってみましょう。耳が、最後の音をほしがります：
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Bで止まる音階（解決しない！）</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ B → Cの解決を聴く</button>
+        </div>
+
+        <h3>2. トライトーンの解決（V7 → I）</h3>
+        <p>
+          ドミナントのコード（Gメジャー）に短7度（<strong>F</strong>）を加えると<strong>G7</strong>になり、2つの音が<strong>トライトーン</strong>でぶつかります：
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>B</strong>（第7音）は、半音上の<strong>C</strong>へ進もうとします。</li>
+          <li><strong>F</strong>（第4音）は、半音下の<strong>E</strong>へ溶けようとします。</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>2つの導く音が、内側へ動くのを聴きましょう：</h4>
+          <p>まずFとBが鋭い緊張の中で鳴り、そのあと互いに近づいて、EとCに落ち着きます（完全な解放）：</p>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ トライトーンの解決を聴く（F+B → E+C）</button>
         </div>
       </div>
     `

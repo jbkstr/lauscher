@@ -49,7 +49,7 @@
         if (prefs && prefs.explorerMode === true) {
           document.documentElement.setAttribute("data-explorer-mode", "1");
         }
-        var lang = (prefs.language === "ar" || prefs.language === "da" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fi" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "pt" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
+        var lang = (prefs.language === "ar" || prefs.language === "da" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fi" || prefs.language === "fr" || prefs.language === "it" || prefs.language === "ja" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "pt" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
         document.documentElement.lang = (lang === "no") ? "nb" : (lang === "pt") ? "pt-BR" : lang;
         document.documentElement.dir = (lang === "ur" || lang === "ar") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);
@@ -69,6 +69,7 @@
         else if (lang === "el") document.title = "Lauscher • Άκου λίγο πιο προσεκτικά.";
         else if (lang === "fi") document.title = "Lauscher • Kuuntele hieman tarkemmin.";
         else if (lang === "pt") document.title = "Lauscher • Ouça com um pouco mais de atenção.";
+        else if (lang === "ja") document.title = "Lauscher • もう少し、耳をすませて。";
         // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
         var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");
@@ -3978,6 +3979,7 @@
               <option value="en">English</option>
               <option value="es">Español</option>
               <option value="fi">Suomi</option>
+              <option value="ja">日本語</option>
               <option value="fr">Français</option>
               <option value="it">Italiano</option>
               <option value="nl">Nederlands</option>
@@ -5062,6 +5064,7 @@
   <script type="text/plain" data-lazy-i18n="el" data-lazy-src="i18n/dist/lang-el.js"></script>
   <script type="text/plain" data-lazy-i18n="fi" data-lazy-src="i18n/dist/lang-fi.js"></script>
   <script type="text/plain" data-lazy-i18n="pt" data-lazy-src="i18n/dist/lang-pt.js"></script>
+  <script type="text/plain" data-lazy-i18n="ja" data-lazy-src="i18n/dist/lang-ja.js"></script>
   <script src="knowledge.js"></script>
   <!-- Alle Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
        Wissen/Hilfe (ensureKnowledgeLanguageLoaded in knowledge.js). So lädt ein DE-Nutzer kein EN-Wissen und der
@@ -5083,6 +5086,7 @@
   <script type="text/plain" data-lazy-lang="el" data-lazy-src="knowledge/dist/knowledge-el.js"></script>
   <script type="text/plain" data-lazy-lang="fi" data-lazy-src="knowledge/dist/knowledge-fi.js"></script>
   <script type="text/plain" data-lazy-lang="pt" data-lazy-src="knowledge/dist/knowledge-pt.js"></script>
+  <script type="text/plain" data-lazy-lang="ja" data-lazy-src="knowledge/dist/knowledge-ja.js"></script>
   <script src="version.js"></script>
   <!-- Rechtstexte (~107 KB) erst beim Öffnen von „Über Lauscher“ / Rechtliches nachladen (ensureLegalScriptLoaded) -->
   <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>

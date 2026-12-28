@@ -19,7 +19,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
     sv: "Knäppinstrument & gitarrer",
     el: "Νυκτά όργανα και κιθάρες",
     fi: "Näppäilysoittimet ja kitarat",
-    pt: "Cordas dedilhadas, violões e guitarras"
+    pt: "Cordas dedilhadas, violões e guitarras",
+    ja: "撥弦楽器とギター"
   }),
   subtitle: text({
     "de": "Nylon, Stahl, Pickups, E-Bass, Harfe & Welt-Zupfinstrumente",
@@ -38,7 +39,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
     sv: "Nylon, stål, pickuper, elbas, harpa & knäppinstrument från hela världen",
     el: "Νάιλον, ατσάλι, μαγνήτες, ηλεκτρικό μπάσο, άρπα και νυκτά όργανα του κόσμου",
     fi: "Nailon, teräs, mikrofonit, sähköbasso, harppu ja maailman näppäilysoittimet",
-    pt: "Náilon, aço, captadores, baixo elétrico, harpa e cordas do mundo"
+    pt: "Náilon, aço, captadores, baixo elétrico, harpa e cordas do mundo",
+    ja: "ナイロン弦、スチール弦、ピックアップ、エレキベース、ハープ、世界の撥弦楽器"
   }),
   icon: variants({de: "inst-plucked"}),
   familyChart: variants({de: true}),
@@ -60,7 +62,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
       sv: "När strängen knäpps",
       el: "Τσίμπημα της χορδής",
       fi: "Kielen näppäys",
-      pt: "Impulso da corda beliscada"
+      pt: "Impulso da corda beliscada",
+      ja: "はじく力"
     }),
     tagClass: "tag-sage",
     chip: text({
@@ -80,7 +83,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
       sv: "Skarp ansats & utklingning",
       el: "Απότομη αρχή και φυσικό σβήσιμο",
       fi: "Terävä aluke ja luonnollinen vaimeneminen",
-      pt: "Ataque nítido e decaimento natural"
+      pt: "Ataque nítido e decaimento natural",
+      ja: "くっきりした始まりと、自然な減衰"
     }),
     heading: text({
       "de": "Anschlagsort verändert das Obertonspektrum",
@@ -99,7 +103,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
       sv: "Var du knäpper förändrar klangen",
       el: "Το σημείο που τσιμπάς αλλάζει τον ήχο",
       fi: "Näppäyskohta muuttaa sointia",
-      pt: "O lugar do toque muda o timbre"
+      pt: "O lugar do toque muda o timbre",
+      ja: "はじく場所で音色が変わる"
     }),
     body: text({
       "de": "Wird eine Saite mit Finger, Nagel oder Plektrum gezupft, entsteht ein starker Einschwing-Impuls (Attack), und hohe Obertöne klingen danach schneller aus als die Grundschwingung. Zupft man dicht am <strong>Steg</strong> (<em>sul ponticello</em>), klingt das Instrument hart, metallisch und brillant; zupft man mittig über dem <strong>Griffbrett</strong> (<em>sul tasto</em>), klingt derselbe Ton rund, glockig und warm.",
@@ -118,7 +123,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
       sv: "När du knäpper en sträng med fingertopp, nagel eller plektrum uppstår en skarp transient (attack), och sedan klingar höga övertoner av snabbare än grundtonen. Nära <strong>stallet</strong> (<em>sul ponticello</em>) blir klangen ljus, metallisk och spänstig. Över <strong>greppbrädan</strong> (<em>sul tasto</em>) blir den rund, varm och harplik.",
       el: "Όταν τσιμπάς μια χορδή με το δάχτυλο, το νύχι ή την πένα, γεννιέται ένα απότομο χτύπημα (attack). Μετά οι ψηλοί αρμονικοί σβήνουν πιο γρήγορα από τη θεμέλιο. Κοντά στον <strong>καβαλάρη</strong> (<em>sul ponticello</em>) ο ήχος είναι φωτεινός και μεταλλικός, πάνω από την <strong>ταστιέρα</strong> (<em>sul tasto</em>) στρογγυλός και ζεστός σαν άρπα.",
       fi: "Kun kieltä näpätään sormenpäällä, kynnellä tai plektralla, syntyy iskevä aluke, jonka jälkeen korkeat yläsävelet vaimenevat nopeammin kuin perusääni. Näppää aivan <strong>tallan</strong> vierestä (<em>sul ponticello</em>), niin sointi on kirkas ja metallinen; näppää <strong>otelaudan</strong> päältä (<em>sul tasto</em>), niin se on pyöreä ja harppumaisen lämmin.",
-      pt: "Tocar a corda com a polpa do dedo, a unha ou a palheta cria um transiente marcante (ataque); depois, os harmônicos agudos somem mais rápido que a fundamental. Tocar bem junto ao <strong>cavalete</strong> (<em>sul ponticello</em>) dá um som claro e metálico; tocar com suavidade sobre o <strong>braço</strong> (<em>sul tasto</em>) dá um calor redondo, quase de harpa."
+      pt: "Tocar a corda com a polpa do dedo, a unha ou a palheta cria um transiente marcante (ataque); depois, os harmônicos agudos somem mais rápido que a fundamental. Tocar bem junto ao <strong>cavalete</strong> (<em>sul ponticello</em>) dá um som claro e metálico; tocar com suavidade sobre o <strong>braço</strong> (<em>sul tasto</em>) dá um calor redondo, quase de harpa.",
+      ja: "指先や爪、ピックで弦をはじくと、力強い音の立ち上がり（アタック）が生まれ、そのあと高い倍音が、基音より早く消えていきます。<strong>ブリッジ</strong>のすぐそば（<em>スル・ポンティチェロ</em>）ではじくと明るく金属的に、<strong>指板</strong>の上（<em>スル・タスト</em>）でやさしくはじくと、ハープのように丸く温かく響きます。"
     })
   },
   items: [
@@ -140,7 +146,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Klassisk gitarr (nylon) & western (stål)",
         el: "Κλασική κιθάρα (νάιλον) και ακουστική με ατσάλινες χορδές",
         fi: "Klassinen kitara (nailon) ja teräskielinen akustinen kitara",
-        pt: "Violão de náilon e violão de aço"
+        pt: "Violão de náilon e violão de aço",
+        ja: "クラシックギター（ナイロン弦）とアコースティックギター"
       }),
       icon: variants({de: "inst-acoustic-guitar"}),
       tag: text({
@@ -160,7 +167,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Akustiska resonanslådor",
         el: "Ακουστικά ηχεία",
         fi: "Akustiset kaikukopat",
-        pt: "Caixas de ressonância acústicas"
+        pt: "Caixas de ressonância acústicas",
+        ja: "アコースティックの共鳴胴"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -180,7 +188,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "E – b² (klingande • noteras +1 oktav)",
         el: "Μι2 – Σι5 (πραγματικός ήχος • γραμμένο +1 οκτάβα)",
         fi: "E – h² (soiva • kirjoitettu oktaavia ylemmäs)",
-        pt: "E2 – B5 (som real • escrito +1 oitava)"
+        pt: "E2 – B5 (som real • escrito +1 oitava)",
+        ja: "E2〜B5（実音 • 楽譜は1オクターブ上）"
       }),
       rangeMidi: variants({de: [40, 83]}),
       tuning: text({
@@ -200,7 +209,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Standard: E – A – d – g – b – e¹",
         el: "Κανονικό: Μι2 – Λα2 – Ρε3 – Σολ3 – Σι3 – Μι4",
         fi: "Perusviritys: E – A – d – g – h – e¹",
-        pt: "Padrão: E2 – A2 – D3 – G3 – B3 – E4"
+        pt: "Padrão: E2 – A2 – D3 – G3 – B3 – E4",
+        ja: "標準：E2 – A2 – D3 – G3 – B3 – E4"
       }),
       role: text({
         "de": "Begleitung, Fingerpicking, Flamenco & Songwriting",
@@ -219,7 +229,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Ackordkomp, fingerspel, flamenco & låtskrivande",
         el: "Συνοδεία, fingerpicking, φλαμένκο και τραγουδοποιία",
         fi: "Komppi, sormisoitto, flamenco ja laulunteko",
-        pt: "Batida, dedilhado, bossa nova, flamenco e composição"
+        pt: "Batida, dedilhado, bossa nova, flamenco e composição",
+        ja: "ストローク、指弾き、フラメンコ、弾き語り"
       }),
       earTip: text({
         "de": "Nylon klingt weich, rund und holzig; Stahlsaiten glitzern deutlich heller, länger und metallisch-präsent.",
@@ -238,7 +249,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Nylonsträngar låter mjukt, runt och träigt. Stålsträngar klingar märkbart ljusare, längre och mer metalliskt.",
         el: "Το νάιλον ακούγεται απαλό, στρογγυλό και ξύλινο, οι ατσάλινες χορδές αισθητά πιο λαμπερές, με μεγαλύτερη διάρκεια και πιο μεταλλικές.",
         fi: "Nailon kuulostaa pehmeältä, pyöreältä ja puumaiselta; teräskielet soivat selvästi kirkkaammin, pidempään ja metallisemmin.",
-        pt: "O náilon soa macio, redondo e amadeirado; o aço brilha bem mais claro, longo e metálico."
+        pt: "O náilon soa macio, redondo e amadeirado; o aço brilha bem mais claro, longo e metálico.",
+        ja: "ナイロン弦はやわらかく丸い木の響き、スチール弦はより明るく、長く、金属的にきらめきます。"
       }),
       desc: text({
         "de": "Die klassische <em>Konzertgitarre</em> mit Nylonsaiten (und umwickelten Basssaiten) überzeugt durch runde Wärme, klare Stimmtrennung und weiches Vibrato. Die <em>Westerngitarre</em> mit Stahlsaiten steht unter deutlich höherem Zug und schneidet mit hellen, glitzernden Obertönen viel lauter durch ein Arrangement (Strumming/Akustik-Pop).",
@@ -257,7 +269,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "<em>Klassiska gitarrer</em> med nylonsträngar lockar med mjuk värme, tydlig flerstämmighet och lätt anslag. <em>Westerngitarrer</em> med stålsträngar har högre spänning och skär tydligt genom mixen med briljanta, skimrande ackord.",
         el: "Οι <em>κλασικές κιθάρες</em> με νάιλον χορδές γοητεύουν με ζεστασιά, καθαρή πολυφωνία και απαλή αίσθηση. Οι <em>ακουστικές με ατσάλινες χορδές</em> έχουν μεγαλύτερη τάση και διαπερνούν πυκνές μίξεις με λαμπερές συγχορδίες.",
         fi: "Nailonkielisen <em>klassisen kitaran</em> viehätys on lempeässä lämmössä, moniäänisyyden selkeydessä ja pehmeässä kosketuksessa. <em>Teräskielisessä akustisessa kitarassa</em> kielten jännite on suurempi, ja sen kimaltelevat komppisoinnut erottuvat puhtaasti tiheästäkin miksistä.",
-        pt: "O <em>violão de náilon</em> encanta com calor macio, separação polifônica clara e toque suave. O <em>violão de aço</em> tem mais tensão e atravessa mixes densas com acordes cintilantes e cheios de brilho."
+        pt: "O <em>violão de náilon</em> encanta com calor macio, separação polifônica clara e toque suave. O <em>violão de aço</em> tem mais tensão e atravessa mixes densas com acordes cintilantes e cheios de brilho.",
+        ja: "ナイロン弦の<em>クラシックギター</em>の魅力は、まろやかな温かさ、声部の聴き取りやすさ、やわらかなタッチです。<em>スチール弦のアコースティックギター</em>は張力が強く、きらめくコードストロークで、厚いミックスの中でもくっきり聞こえます。"
       }),
       demos: [
         {
@@ -278,7 +291,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Klassisk gitarr (nylon, varm)",
             el: "Κλασική κιθάρα (νάιλον, ζεστή)",
             fi: "Klassinen kitara (nailon, lämmin)",
-            pt: "Violão clássico (náilon, quente)"
+            pt: "Violão clássico (náilon, quente)",
+            ja: "クラシックギター（ナイロン弦、温かい）"
           }),
           style: "nylon",
           notes: "E2,B2,E3,G#3,B3,E4",
@@ -304,7 +318,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Westerngitarr (stål, briljant)",
             el: "Ακουστική κιθάρα (ατσάλι, λαμπερή)",
             fi: "Teräskielinen akustinen kitara (kirkas)",
-            pt: "Violão de aço (brilhante)"
+            pt: "Violão de aço (brilhante)",
+            ja: "アコースティックギター（スチール弦、明るい）"
           }),
           style: "guitar",
           notes: "E2,B2,E3,G#3,B3,E4",
@@ -332,7 +347,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Elgitarr & effektkedja",
         el: "Ηλεκτρική κιθάρα και αλυσίδα εφέ",
         fi: "Sähkökitara ja signaaliketju",
-        pt: "Guitarra elétrica e cadeia de efeitos"
+        pt: "Guitarra elétrica e cadeia de efeitos",
+        ja: "エレキギターと信号の流れ"
       }),
       icon: variants({de: "inst-electric-guitar"}),
       tag: text({
@@ -352,7 +368,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Magnetiska pickuper + förstärkare",
         el: "Μαγνήτες + ενισχυτής",
         fi: "Magneettimikrofonit + vahvistin",
-        pt: "Captadores magnéticos + amplificador"
+        pt: "Captadores magnéticos + amplificador",
+        ja: "磁気ピックアップ＋アンプ"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -372,7 +389,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "E – e³ (klingande • noteras +1 oktav; med bending & flageoletter)",
         el: "Μι2 – Μι6 (πραγματικός ήχος • γραμμένο +1 οκτάβα, μαζί με bend και αρμονικές)",
         fi: "E – e⁴ (soiva • kirjoitettu oktaavia ylemmäs; lisäksi venytykset ja huiluäänet)",
-        pt: "E2 – E6 (som real • escrito +1 oitava; mais bends e harmônicos)"
+        pt: "E2 – E6 (som real • escrito +1 oitava; mais bends e harmônicos)",
+        ja: "E2〜E6（実音 • 楽譜は1オクターブ上。チョーキングとハーモニクスでさらに上も）"
       }),
       rangeMidi: variants({de: [40, 88]}),
       tuning: text({
@@ -392,7 +410,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "E – A – d – g – b – e¹ (ofta även drop-stämningar)",
         el: "Μι – Λα – Ρε – Σολ – Σι – Μι (και drop κουρδίσματα)",
         fi: "E – A – D – G – H – E (myös drop-viritykset)",
-        pt: "E – A – D – G – B – E (e afinações drop)"
+        pt: "E – A – D – G – B – E (e afinações drop)",
+        ja: "E – A – D – G – B – E（ドロップチューニングも）"
       }),
       role: text({
         "de": "Funk-Riffs, Clean-Chords, Rock-Riffs & singende Leads",
@@ -411,7 +430,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Funkriff, rena klanger, crunch & sjungande solon",
         el: "Ριφ της funk, καμπανιστά clean, crunch και σόλο που τραγουδούν",
         fi: "Funkriffit, helisevä puhdas sointi, särö ja laulavat soolot",
-        pt: "Riffs de funk, clean cristalino, crunch e solos cantantes"
+        pt: "Riffs de funk, clean cristalino, crunch e solos cantantes",
+        ja: "ファンクのリフ、澄んだクリーン、クランチ、歌うリード"
       }),
       earTip: text({
         "de": "Clean perlt sie glasklar und direkt; mit Overdrive/Verzerrung verdichten Obertöne den Ton zu tragenden Rock-Riffs.",
@@ -430,7 +450,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Rent spelat låter den glasklart och direkt. Med overdrive eller distorsion gör täta övertoner tonerna till sjungande rockriff.",
         el: "Clean ακούγεται κρυστάλλινη και άμεση. Με overdrive ή distortion οι πυκνοί αρμονικοί κάνουν τις νότες ροκ ριφ που τραγουδούν.",
         fi: "Puhtaana se helisee kristallinkirkkaasti ja suoraan; overdrivella tai säröllä tiheät yläsävelet muuttavat sävelet laulaviksi rockriffeiksi.",
-        pt: "Limpa, soa cristalina e direta; com overdrive ou distorção, os harmônicos densos viram riffs de rock que cantam."
+        pt: "Limpa, soa cristalina e direta; com overdrive ou distorção, os harmônicos densos viram riffs de rock que cantam.",
+        ja: "クリーンでは鐘のように澄み、音がまっすぐ届きます。オーバードライブやディストーションでは、密な倍音が、音を歌うようなロックのリフに変えます。"
       }),
       desc: text({
         "de": "Eine Massivholz-E-Gitarre besitzt fast keinen akustischen Resonanzkörper: Magnetische Spulen (<em>Pickups</em>) wandeln die Saitenschwingung in Wechselstrom um. <strong>Single Coils</strong> (Strat/Tele) klingen klar, perlend und knackig; doppelspulige <strong>Humbucker</strong> (Les Paul) unterdrücken Brummen und liefern fette, cremige Mitten. Erst Verstärker, Overdrive/Verzerrung und Effekte machen den Ton komplett.",
@@ -449,7 +470,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "En solid elgitarr ger nästan ingen egen akustisk klang: spolar (<em>pickuper</em>) omvandlar stålsträngarnas svängningar till ström. <strong>Single coils</strong> (Strat/Tele) låter spänstigt och glasklart, <strong>humbuckers</strong> (Les Paul) med dubbla spolar tar bort brummet och ger feta, krämiga mellanregister. Förstärkare, overdrive och effekter ger det liv.",
         el: "Μια ηλεκτρική κιθάρα με συμπαγές σώμα σχεδόν δεν ακούγεται μόνη της στον χώρο. Πηνία (<em>μαγνήτες</em>) μετατρέπουν τη δόνηση των ατσάλινων χορδών σε ρεύμα. Τα <strong>single coils</strong> (Strat/Tele) ακούγονται κοφτά και γυάλινα, οι <strong>humbuckers</strong> με δύο πηνία (Les Paul) σβήνουν το βουητό και δίνουν παχιές, κρεμώδεις μεσαίες. Ζωή παίρνουν όλα από τον ενισχυτή, το overdrive και τα εφέ.",
         fi: "Lankkurunkoinen sähkökitara ei itsessään juuri soi akustisesti: lankakelat (<em>mikrofonit</em>) muuttavat teräskielten värähtelyn sähköksi. <strong>Yksikelaiset mikrofonit</strong> (Strat/Tele) kuulostavat napakoilta ja lasimaisilta; kaksikelaiset <strong>humbuckerit</strong> (Les Paul) poistavat hurinan ja tuovat täyteläistä, kermaista keskialuetta – ja vahvistin, särö ja tehosteet herättävät ne eloon.",
-        pt: "Sozinha, a guitarra de corpo sólido quase não tem som acústico: bobinas de fio (<em>captadores</em>) transformam a vibração das cordas de aço em corrente elétrica. <strong>Single coils</strong> (Strat/Tele) soam estalados e vítreos; <strong>humbuckers</strong>, com duas bobinas (Les Paul), eliminam o zumbido e trazem médios densos e cremosos. Amplificador, overdrive e efeitos dão vida a tudo isso."
+        pt: "Sozinha, a guitarra de corpo sólido quase não tem som acústico: bobinas de fio (<em>captadores</em>) transformam a vibração das cordas de aço em corrente elétrica. <strong>Single coils</strong> (Strat/Tele) soam estalados e vítreos; <strong>humbuckers</strong>, com duas bobinas (Les Paul), eliminam o zumbido e trazem médios densos e cremosos. Amplificador, overdrive e efeitos dão vida a tudo isso.",
+        ja: "ソリッドボディのエレキギターは、それだけではほとんど響きません。コイル（<em>ピックアップ</em>）が、鋼の弦の振動を電流に変えます。<strong>シングルコイル</strong>（ストラト／テレ）は歯切れよくガラスのような音、2つのコイルの<strong>ハムバッカー</strong>（レスポール）は雑音を打ち消し、太くなめらかな中音域を出します。アンプ、オーバードライブ、エフェクトが加わって、音に命が吹き込まれます。"
       }),
       demos: [
         {
@@ -470,7 +492,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Elgitarr, ren (kvartvoicing)",
             el: "Ηλεκτρική κιθάρα clean (voicing σε τέταρτες)",
             fi: "Sähkökitara puhtaana (kvarttihajotus)",
-            pt: "Guitarra clean (voicing em quartas)"
+            pt: "Guitarra clean (voicing em quartas)",
+            ja: "エレキギターのクリーン（4度堆積のヴォイシング）"
           }),
           style: "eguitar-clean",
           notes: "A2,D3,G3,C4,E4",
@@ -496,7 +519,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Elgitarr, overdrive (rockriff)",
             el: "Ηλεκτρική κιθάρα overdrive (ροκ ριφ)",
             fi: "Sähkökitara säröllä (rockriffi)",
-            pt: "Guitarra com overdrive (riff de rock)"
+            pt: "Guitarra com overdrive (riff de rock)",
+            ja: "エレキギターのオーバードライブ（ロックのリフ）"
           }),
           style: "eguitar-overdrive",
           notes: "E2,G2,A2,E2,G2,B2,A2",
@@ -524,7 +548,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Elbas (4- & 5-strängad & bandlös)",
         el: "Ηλεκτρικό μπάσο (4χορδο, 5χορδο και άταστο)",
         fi: "Sähköbasso (4- ja 5-kielinen sekä nauhaton)",
-        pt: "Baixo elétrico (4 e 5 cordas e fretless)"
+        pt: "Baixo elétrico (4 e 5 cordas e fretless)",
+        ja: "エレキベース（4弦、5弦、フレットレス）"
       }),
       icon: variants({de: "inst-electric-bass"}),
       tag: text({
@@ -544,7 +569,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Länken mellan bastrumma & harmonik",
         el: "Σύνδεση ανάμεσα στο kick και την αρμονία",
         fi: "Silta basarin ja harmonian välillä",
-        pt: "Ponte entre bumbo e harmonia"
+        pt: "Ponte entre bumbo e harmonia",
+        ja: "キックドラムとハーモニーをつなぐ"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -564,7 +590,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "E₁ (eller B₂ på 5-strängad) – g¹ (klingande • noteras +1 oktav)",
         el: "Μι1 (Σι0 στο 5χορδο) – Σολ4 (πραγματικός ήχος • γραμμένο +1 οκτάβα)",
         fi: "E₁ (5-kielisessä H₂) – g¹ (soiva • kirjoitettu oktaavia ylemmäs)",
-        pt: "E1 (ou B0 com 5 cordas) – G4 (som real • escrito +1 oitava)"
+        pt: "E1 (ou B0 com 5 cordas) – G4 (som real • escrito +1 oitava)",
+        ja: "E1（5弦はB0）〜G4（実音 • 楽譜は1オクターブ上）"
       }),
       rangeMidi: variants({de: [28, 67]}),
       tuning: text({
@@ -584,7 +611,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "E₁ – A₁ – D – G",
         el: "Μι1 – Λα1 – Ρε2 – Σολ2",
         fi: "E₁ – A₁ – D – G",
-        pt: "E1 – A1 – D2 – G2"
+        pt: "E1 – A1 – D2 – G2",
+        ja: "E1 – A1 – D2 – G2"
       }),
       role: text({
         "de": "Groove-Anker mit Schlagzeug, Fundament aller Bandstile",
@@ -603,7 +631,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Groovens ankare med trummorna, harmonisk botten i alla stilar",
         el: "Άγκυρα του γκρουβ μαζί με τα ντραμς, αρμονική βάση σε όλα τα στιλ",
         fi: "Grooven ankkuri rumpujen kanssa, harmonian pohja kaikissa tyyleissä",
-        pt: "Âncora do groove com a bateria, base harmônica em todos os estilos"
+        pt: "Âncora do groove com a bateria, base harmônica em todos os estilos",
+        ja: "ドラムと組むグルーヴの要、あらゆるジャンルの低音"
       }),
       earTip: text({
         "de": "Fester, definierter Tiefen-Anschlag eine Oktave unter der Gitarre – verknüpft Rhythmus und Akkord-Grundtöne.",
@@ -622,7 +651,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Fast, tydlig ansats en oktav under gitarren. Smälter ihop rytm och ackordens grundtoner till ett ankare.",
         el: "Σφιχτή, καθαρή χαμηλή αρχή μία οκτάβα κάτω από την κιθάρα. Δένει ρυθμό και θεμελίους σε μία άγκυρα.",
         fi: "Tukeva, selkeärajainen matala aluke oktaavia kitaran alapuolella – yhdistää rytmin ja sointujen pohjasävelet yhdeksi ankkuriksi.",
-        pt: "Ataque grave firme e definido, uma oitava abaixo da guitarra. Une o ritmo e as fundamentais dos acordes em uma só âncora."
+        pt: "Ataque grave firme e definido, uma oitava abaixo da guitarra. Une o ritmo e as fundamentais dos acordes em uma só âncora.",
+        ja: "ギターより1オクターブ低い、しっかりした輪郭のある低音。リズムとコードの根音を1つにまとめます。"
       }),
       desc: text({
         "de": "Akustisch eine Oktave tiefer als die Gitarre und identisch mit dem Kontrabass gestimmt – jedoch mit Bünden für exakte Intonation. Gespielt wird mit den Fingern (warm, rund), dem Plektrum (knackig mit starkem Attack im Rock/Punk) oder per <strong>Slap & Pop</strong> (Daumenschlag + Angerissenes für Funk). Der <em>Fretless-Bass</em> verzichtet auf Bünde und ermöglicht singendes Vibrato.",
@@ -641,7 +671,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Stämd en oktav under gitarren, som en kontrabas, men med band för säker intonation. Med fingrarna klingar den runt och fylligt, med plektrum skär den tydligt genom rockmixen, <strong>slap &amp; pop</strong> (slag med tummen + ryck) tänder funken, och den <em>bandlösa basen</em> glider med sångligt vibrato.",
         el: "Μία οκτάβα κάτω από την κιθάρα και με κούρδισμα κοντραμπάσου, αλλά με τάστα για ακριβείς νότες. Με τα δάχτυλα ακούγεται στρογγυλό και γεμάτο, με πένα περνά καθαρά μέσα από ροκ μίξεις. Το <strong>slap και pop</strong> (χτύπημα με τον αντίχειρα + τράβηγμα) βάζει φωτιά στη funk και το <em>άταστο μπάσο</em> γλιστρά με βιμπράτο σαν φωνή.",
         fi: "Viritetty oktaavia kitaran alapuolelle, samoin kuin kontrabasso – mutta nauhat takaavat puhtaan vireen. Sormin näpättynä se hohtaa pyöreänä ja täyteläisenä; plektralla se puree läpi rockmiksistä; <strong>slap ja pop</strong> (peukalon isku + napsautettu kieli) sytyttää funkin; ja <em>nauhaton basso</em> liukuu sulavasti kuin laulaen vibraton kanssa.",
-        pt: "Soa uma oitava abaixo da guitarra e tem a afinação do contrabaixo acústico, mas com trastes para afinar com precisão. Tocado com os dedos, é redondo e cheio; com palheta, corta mixes de rock com clareza; o <strong>slap &amp; pop</strong> (polegar que bate + corda puxada) incendeia o funk; e o <em>baixo fretless</em> desliza com um vibrato fluido, quase vocal."
+        pt: "Soa uma oitava abaixo da guitarra e tem a afinação do contrabaixo acústico, mas com trastes para afinar com precisão. Tocado com os dedos, é redondo e cheio; com palheta, corta mixes de rock com clareza; o <strong>slap &amp; pop</strong> (polegar que bate + corda puxada) incendeia o funk; e o <em>baixo fretless</em> desliza com um vibrato fluido, quase vocal.",
+        ja: "ギターより1オクターブ低く、コントラバスと同じ調弦ですが、フレットがあるので音程がぴったり決まります。指弾きでは丸く太く、ピック弾きではロックの中でもくっきり響き、<strong>スラップ</strong>（親指で叩き、指で引っぱる）はファンクに火をつけます。<em>フレットレスベース</em>は、歌うようなヴィブラートでなめらかに滑ります。"
       }),
       demos: [
         {
@@ -662,7 +693,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Elbasgroove (oktav & kvint)",
             el: "Γκρουβ ηλεκτρικού μπάσου (οκτάβα και πέμπτη)",
             fi: "Sähköbasson groove (oktaavi ja kvintti)",
-            pt: "Groove de baixo elétrico (oitava e quinta)"
+            pt: "Groove de baixo elétrico (oitava e quinta)",
+            ja: "エレキベースのグルーヴ（オクターブと5度）"
           }),
           style: "ebass",
           notes: "E1,E1,G1,A1,B1,E2",
@@ -690,7 +722,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Konsertharpa (dubbelpedalharpa)",
         el: "Άρπα συναυλιών (με διπλά πεντάλ)",
         fi: "Konserttiharppu (kaksoispedaaliharppu)",
-        pt: "Harpa de concerto (com pedais de ação dupla)"
+        pt: "Harpa de concerto (com pedais de ação dupla)",
+        ja: "コンサートハープ（ダブルアクションのペダルハープ）"
       }),
       icon: variants({de: "inst-harp"}),
       tag: text({
@@ -710,7 +743,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "47 strängar & 7 dubbelpedaler",
         el: "47 χορδές και 7 διπλά πεντάλ",
         fi: "47 kieltä ja 7 kaksoispedaalia",
-        pt: "47 cordas e 7 pedais duplos"
+        pt: "47 cordas e 7 pedais duplos",
+        ja: "47本の弦と7本のペダル"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -730,7 +764,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Cess₁ – gess⁴ (över 6,5 oktaver)",
         el: "Ντο♭1 – Σολ♭7 (πάνω από 6,5 οκτάβες)",
         fi: "Ces₁ – ges⁴ (yli 6,5 oktaavia)",
-        pt: "C♭1 – G♭7 (mais de 6,5 oitavas)"
+        pt: "C♭1 – G♭7 (mais de 6,5 oitavas)",
+        ja: "C♭1〜G♭7（6オクターブ半）"
       }),
       rangeMidi: variants({de: [23, 102]}),
       tuning: text({
@@ -750,7 +785,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Diatonisk (röd = C, blå/svart = F)",
         el: "Διατονική (κόκκινη = ντο, μπλε/μαύρη = φα)",
         fi: "Diatoninen (punainen = C, sininen/musta = F)",
-        pt: "Diatônica (vermelha = Dó, azul/preta = Fá)"
+        pt: "Diatônica (vermelha = Dó, azul/preta = Fá)",
+        ja: "全音階（赤い弦＝C、青か黒の弦＝F）"
       }),
       role: text({
         "de": "Schimmernde Glissandi, Arpeggien & Orchester-Glanz",
@@ -769,7 +805,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Skimrande glissandon, arpeggion & orkesterglans",
         el: "Λαμπερά glissando, αρπισμοί και λάμψη στην ορχήστρα",
         fi: "Hohtavat glissandot, murtosoinnut ja orkesterin hehku",
-        pt: "Glissandos cintilantes, arpejos e brilho orquestral"
+        pt: "Glissandos cintilantes, arpejos e brilho orquestral",
+        ja: "きらめくグリッサンド、アルペジオ、オーケストラの輝き"
       }),
       earTip: text({
         "de": "Schwereloses, glockig-fließendes Perlen mit langem Nachklang – unvergleichlich bei schnellen Harfen-Glissandi.",
@@ -788,7 +825,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Tyngdlöst, klockliknande porlande med lång utklingning. Omisskännligt i svepande harpglissandon.",
         el: "Ανάλαφρο, καμπανιστό κύλισμα με μεγάλη διάρκεια, αλάνθαστο στα πλατιά glissando της άρπας.",
         fi: "Painoton, kellomainen, virtaava helinä, joka soi pitkään – harpun glissandoissa erehtymätön.",
-        pt: "Fluir leve, como de sinos, com ressonância longa. Inconfundível nos amplos glissandos de harpa."
+        pt: "Fluir leve, como de sinos, com ressonância longa. Inconfundível nos amplos glissandos de harpa.",
+        ja: "鐘のように軽やかで、流れるように長く響きます。大きく広がるグリッサンドは、すぐにハープとわかります。"
       }),
       desc: text({
         "de": "Jede der 47 Saiten einer Konzertharfe hat ihre eigene diatonische Tonstufe. Sieben Fußpedale mit je drei Einraststufen (♭, ♮, ♯) stimmen alle Oktaven eines Stammtons blitzschnell mechanisch um. So kann die Harfe sogar über alle Saiten hinweg ein schillerndes Glissando in exakt einem einzigen Akkord spielen.",
@@ -807,7 +845,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Var och en av konsertharpans 47 strängar har sitt eget diatoniska steg. Sju fotpedaler med tre lägen var (♭, ♮, ♯) stämmer blixtsnabbt om alla oktaver av en stamton på mekanisk väg. Därför kan harpan spela ett skimrande glissando över alla strängar i ett enda ackord.",
         el: "Καθεμία από τις 47 χορδές της άρπας αντιστοιχεί σε μια διατονική βαθμίδα. Επτά πεντάλ με τρεις θέσεις το καθένα (♭, ♮, ♯) αλλάζουν αμέσως το κούρδισμα μιας νότας σε όλες τις οκτάβες. Έτσι ένα λαμπερό glissando περνά από όλες τις χορδές μέσα σε μία μόνο συγχορδία.",
         fi: "Konserttiharpun 47 kielestä jokainen vastaa yhtä diatonista asteikon säveltä. Seitsemän jalkapedaalia, joissa on kolme lovea (♭, ♮, ♯), virittää mekaanisesti hetkessä saman nimiset sävelet kaikissa oktaaveissa – siksi hohtava glissando kaikkien kielten yli voi soida yhtenä sointuna.",
-        pt: "Cada uma das 47 cordas da harpa de concerto corresponde a um grau da escala diatônica. Sete pedais com três posições cada (♭, ♮, ♯) mudam mecanicamente, em um instante, todas as oitavas de uma nota. Assim, dá para fazer um glissando cintilante por todas as cordas dentro de um único acorde."
+        pt: "Cada uma das 47 cordas da harpa de concerto corresponde a um grau da escala diatônica. Sete pedais com três posições cada (♭, ♮, ♯) mudam mecanicamente, em um instante, todas as oitavas de uma nota. Assim, dá para fazer um glissando cintilante por todas as cordas dentro de um único acorde.",
+        ja: "47本の弦は、それぞれ音階の1つの音に当たります。7本のペダルには3つの段（♭、♮、♯）があり、同じ音名の弦を、すべてのオクターブで一度に変えられます。だから、すべての弦を使って、1つのコードだけのきらめくグリッサンドができるのです。"
       }),
       demos: [
         {
@@ -828,7 +867,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Harpglissando (pentatoniskt)",
             el: "Glissando άρπας (πεντατονικό)",
             fi: "Harpun glissando (pentatoninen)",
-            pt: "Glissando de harpa (pentatônica)"
+            pt: "Glissando de harpa (pentatônica)",
+            ja: "ハープのグリッサンド（ペンタトニック）"
           }),
           style: "harp",
           notes: "C3,D3,E3,G3,A3,C4,D4,E4,G4",
@@ -856,7 +896,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Ukulele, mandolin & banjo",
         el: "Γιουκαλίλι, μαντολίνο και μπάντζο",
         fi: "Ukulele, mandoliini ja banjo",
-        pt: "Ukulele, bandolim e banjo"
+        pt: "Ukulele, bandolim e banjo",
+        ja: "ウクレレ、マンドリン、バンジョー"
       }),
       icon: variants({de: "inst-banjo"}),
       tag: text({
@@ -876,7 +917,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Kompakta färger för folk & akustiskt",
         el: "Μικρά όργανα για φολκ και ακουστικά χρώματα",
         fi: "Pienet folk- ja akustiset värit",
-        pt: "Cores compactas de folk e acústico"
+        pt: "Cores compactas de folk e acústico",
+        ja: "小さなフォーク楽器の音色"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -896,7 +938,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "d – a³ (banjo från d, mandolin från g, ukulele från c¹)",
         el: "Ρε3 – Λα6 (μπάντζο από Ρε3, μαντολίνο από Σολ3, γιουκαλίλι από Ντο4)",
         fi: "d – a³ (banjo alkaen d, mandoliini g, ukulele c¹)",
-        pt: "D3 – A6 (banjo desde D3, bandolim desde G3, ukulele desde C4)"
+        pt: "D3 – A6 (banjo desde D3, bandolim desde G3, ukulele desde C4)",
+        ja: "D3〜A6（バンジョーはD3から、マンドリンはG3から、ウクレレはC4から）"
       }),
       rangeMidi: variants({de: [50, 93]}),
       tuning: text({
@@ -916,7 +959,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Ukulele: g¹–c¹–e¹–a¹ • mandolin: som violin",
         el: "Γιουκαλίλι: Σολ4–Ντο4–Μι4–Λα4 • Μαντολίνο: όπως το βιολί",
         fi: "Ukulele: g¹–c¹–e¹–a¹ • Mandoliini: kuten viulu",
-        pt: "Ukulele: G4–C4–E4–A4 • Bandolim: como o violino"
+        pt: "Ukulele: G4–C4–E4–A4 • Bandolim: como o violino",
+        ja: "ウクレレ：G4–C4–E4–A4 • マンドリン：ヴァイオリンと同じ"
       }),
       role: text({
         "de": "Sonnige Begleitung, Bluegrass, Folk & Indie-Pop",
@@ -935,7 +979,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Soligt komp, bluegrass, folk & indiepop",
         el: "Ηλιόλουστη συνοδεία, bluegrass, φολκ και indie pop",
         fi: "Aurinkoinen säestys, bluegrass, folk ja indiepop",
-        pt: "Acompanhamento ensolarado, choro, bluegrass, folk e indie pop"
+        pt: "Acompanhamento ensolarado, choro, bluegrass, folk e indie pop",
+        ja: "明るい伴奏、ブルーグラス、フォーク、インディーポップ"
       }),
       earTip: text({
         "de": "Ukulele leicht, hoch und sonnig; Mandoline silbrig mit doppelchörigem Tremolo; Banjo scharf-perkussiv dank Trommelfell.",
@@ -954,7 +999,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Ukulelen är lätt, ljus och luftig, mandolinen skimrar med tremolo på dubbla strängar och banjon smattrar ljust från sitt trumskinn.",
         el: "Το γιουκαλίλι είναι ελαφρύ, ψηλό και δροσερό, το μαντολίνο λάμπει με τρέμολο στις διπλές χορδές, το μπάντζο σκάει φωτεινά πάνω στη μεμβράνη του.",
         fi: "Ukulele on kevyt, korkea ja ilmava; mandoliini hohtaa kaksoiskielten tremolossa; banjo napsahtaa kirkkaasti rumpukalvoltaan.",
-        pt: "O ukulele é leve, agudo e solto; o bandolim cintila com o tremolo em cordas duplas; o banjo estala claro na membrana."
+        pt: "O ukulele é leve, agudo e solto; o bandolim cintila com o tremolo em cordas duplas; o banjo estala claro na membrana.",
+        ja: "ウクレレは軽く、高く、さわやか。マンドリンは複弦のトレモロできらめき、バンジョーは太鼓の皮から明るく弾けるように鳴ります。"
       }),
       desc: text({
         "de": "Die hawaiianische <strong>Ukulele</strong> nutzt 4 weiche Nylonsaiten in rückläufiger Stimmung (die oberste Saite ist hoch gestimmt!). Die <strong>Mandoline</strong> hat vier doppelchörige Stahlsaitenpaare wie eine Geige. Beim <strong>Banjo</strong> überträgt der Steg die Schwingung auf ein gespanntes Trommelfell – daher sein extrem direkter, heller Twang.",
@@ -973,7 +1019,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Hawaiianska <strong>ukulelen</strong> har 4 mjuka nylonsträngar i så kallad re-entrant stämning (den översta strängen är högt stämd!). <strong>Mandolinen</strong> har fyra dubbla par stålsträngar, stämda som på en violin. På <strong>banjon</strong> för stallet över svängningen till ett spänt trumskinn, och det ger den direkta, ljusa twangen.",
         el: "Το χαβανέζικο <strong>γιουκαλίλι</strong> έχει 4 απαλές νάιλον χορδές σε κούρδισμα re-entrant (η επάνω χορδή είναι κουρδισμένη ψηλά!). Το <strong>μαντολίνο</strong> έχει τέσσερα ζευγάρια ατσάλινες χορδές, κουρδισμένα όπως το βιολί. Στο <strong>μπάντζο</strong> ο καβαλάρης πατά πάνω σε τεντωμένη μεμβράνη και δίνει αυτόν τον πολύ άμεσο, κοφτό ήχο.",
         fi: "Havaijilaisessa <strong>ukulelessa</strong> on 4 pehmeää nailonkieltä, eivätkä ne ole korkeusjärjestyksessä (ylin kieli on viritetty korkeaksi!). <strong>Mandoliinissa</strong> on neljä teräskieliparia, jotka viritetään kuten viulu. <strong>Banjossa</strong> talla värähdyttää kireää rumpukalvoa – siitä syntyy sen hyvin suora, napakka sointi.",
-        pt: "O <strong>ukulele</strong> havaiano tem 4 cordas macias de náilon em afinação reentrante (a corda de cima é aguda!). O <strong>bandolim</strong> tem quatro pares de cordas de aço, afinados como o violino. No <strong>banjo</strong>, o cavalete transmite a vibração a uma membrana esticada, o que dá aquele som ultradireto e estalado."
+        pt: "O <strong>ukulele</strong> havaiano tem 4 cordas macias de náilon em afinação reentrante (a corda de cima é aguda!). O <strong>bandolim</strong> tem quatro pares de cordas de aço, afinados como o violino. No <strong>banjo</strong>, o cavalete transmite a vibração a uma membrana esticada, o que dá aquele som ultradireto e estalado.",
+        ja: "ハワイの<strong>ウクレレ</strong>は、やわらかいナイロン弦4本で、いちばん上の弦が高く調弦されています（リエントラント）。<strong>マンドリン</strong>は、2本ずつ4組の鋼の弦を、ヴァイオリンと同じ高さに調弦します。<strong>バンジョー</strong>では、駒がぴんと張った皮を震わせるので、あの直接的で弾けるような音になります。"
       }),
       demos: [
         {
@@ -994,7 +1041,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Ukulele (soligt plock)",
             el: "Γιουκαλίλι (ηλιόλουστο τσίμπημα)",
             fi: "Ukulele (aurinkoinen näppäily)",
-            pt: "Ukulele (toque ensolarado)"
+            pt: "Ukulele (toque ensolarado)",
+            ja: "ウクレレ（明るい音）"
           }),
           style: "ukulele",
           notes: "G4,C4,E4,A4,G4,C5",
@@ -1020,7 +1068,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Banjo (spänstig twang)",
             el: "Μπάντζο (κοφτό twang)",
             fi: "Banjo (napakka helähdys)",
-            pt: "Banjo (som estalado)"
+            pt: "Banjo (som estalado)",
+            ja: "バンジョー（歯切れのよい音）"
           }),
           style: "banjo",
           notes: "G4,D3,G3,B3,D4,B3",
@@ -1048,7 +1097,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Knäppinstrument från världen: oud, sitar & koto",
         el: "Νυκτά όργανα του κόσμου: ούτι, σιτάρ και κότο",
         fi: "Maailman näppäilysoittimia: ud, sitar ja koto",
-        pt: "Cordas do mundo: alaúde árabe (oud), sitar e koto"
+        pt: "Cordas do mundo: alaúde árabe (oud), sitar e koto",
+        ja: "世界の撥弦楽器：ウード、シタール、箏"
       }),
       icon: variants({de: "inst-oud"}),
       tag: text({
@@ -1068,7 +1118,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Strängtraditioner från hela världen",
         el: "Παραδόσεις εγχόρδων απ’ όλο τον κόσμο",
         fi: "Maailman kieliperinteet",
-        pt: "Tradições de cordas do mundo"
+        pt: "Tradições de cordas do mundo",
+        ja: "世界の弦の伝統"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -1088,7 +1139,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Ca D – g² (beroende på tradition)",
         el: "Περίπου Ρε2 – Σολ5 (ανάλογα με την παράδοση)",
         fi: "Noin D – g² (perinteen mukaan)",
-        pt: "Aprox. D2 – G5 (conforme a tradição)"
+        pt: "Aprox. D2 – G5 (conforme a tradição)",
+        ja: "およそD2〜G5（伝統による）"
       }),
       rangeMidi: variants({de: [38, 79]}),
       tuning: text({
@@ -1108,7 +1160,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Oud: utan band (maqam) • sitar: resonanssträngar",
         el: "Ούτι: χωρίς τάστα (μακάμ) • Σιτάρ: συμπαθητικές χορδές",
         fi: "Ud: nauhaton (maqam) • Sitar: myötäsoivat kielet",
-        pt: "Oud: sem trastes (maqam) • Sitar: cordas simpáticas"
+        pt: "Oud: sem trastes (maqam) • Sitar: cordas simpáticas",
+        ja: "ウード：フレットなし（マカーム） • シタール：共鳴弦"
       }),
       role: text({
         "de": "Arabische Maqam-Musik, indische Ragas & japanische Klassik",
@@ -1127,7 +1180,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Arabisk maqam, indisk raga & japansk konstmusik",
         el: "Αραβική μουσική μακάμ, ινδικά ράγκα και ιαπωνική κλασική μουσική",
         fi: "Arabialainen maqam-musiikki, intialaiset ragat ja japanilainen klassinen musiikki",
-        pt: "Música árabe de maqam, ragas indianos e música clássica japonesa"
+        pt: "Música árabe de maqam, ragas indianos e música clássica japonesa",
+        ja: "アラブのマカーム音楽、インドのラーガ、日本の伝統音楽"
       }),
       earTip: text({
         "de": "Oud klingt warm, rund und holzig-intuitiv ohne Bünde; Sitar schwirrt obertonreich über mitschwingenden Saiten.",
@@ -1146,7 +1200,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Ouden låter varm, rund och träig utan band. Sitaren surrar med skimrande övertoner över resonanssträngar.",
         el: "Το ούτι ακούγεται ζεστό, στρογγυλό και ξύλινο χωρίς τάστα. Το σιτάρ βουίζει με λαμπερούς αρμονικούς πάνω από συμπαθητικές χορδές.",
         fi: "Ud kuulostaa nauhattomana lämpimältä, pyöreältä ja puumaiselta; sitar surisee hohtavin yläsävelin myötäsoivien kielten päällä.",
-        pt: "O oud soa quente, redondo e amadeirado, sem trastes; o sitar zumbe com harmônicos cintilantes sobre cordas simpáticas."
+        pt: "O oud soa quente, redondo e amadeirado, sem trastes; o sitar zumbe com harmônicos cintilantes sobre cordas simpáticas.",
+        ja: "ウードはフレットがなく、温かく丸い木の響き。シタールは共鳴弦の上で、きらめく倍音が「ビーン」と鳴ります。"
       }),
       desc: text({
         "de": "Die bundlose arabische <strong>Oud</strong> ist die historische Vorfahrin unserer europäischen Laute – ihr glattes Griffbrett erlaubt feinste Vierteltöne und neutrale Terzen. Die indische <strong>Sitar</strong> besitzt bis zu 13 zusätzliche Resonanzsaiten, die einen schimmernden Oberton-Teppich tragen, während die japanische <strong>Koto</strong> 13 lange Seiden- oder Nylonsaiten über beweglichen Stegen zupft.",
@@ -1165,7 +1220,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         sv: "Arabiska <strong>ouden</strong>, som saknar band, är historisk förebild för den europeiska lutan. Den släta greppbrädan öppnar för kvartstoner och neutrala terser. Indiska <strong>sitaren</strong> har upp till 13 resonanssträngar som ger ett skimrande harmoniskt sken, medan Japans <strong>koto</strong> har 13 långa silkes- eller nylonsträngar som knäpps över flyttbara stall.",
         el: "Το αραβικό <strong>ούτι</strong> χωρίς τάστα είναι ο ιστορικός πρόγονος του ευρωπαϊκού λαούτου. Η λεία του ταστιέρα ανοίγει τον δρόμο για τέταρτα του τόνου και ουδέτερες τρίτες. Το ινδικό <strong>σιτάρ</strong> προσθέτει ως 13 συμπαθητικές χορδές που υφαίνουν ένα λαμπερό φωτοστέφανο, ενώ το ιαπωνικό <strong>κότο</strong> έχει 13 μακριές χορδές από μετάξι ή νάιλον πάνω σε κινητούς καβαλάρηδες.",
         fi: "Nauhaton arabialainen <strong>ud</strong> on eurooppalaisen luutun esi-isä – sileällä otelaudalla voi soittaa neljäsosasävelaskelia ja neutraaleja terssejä. Intialaisessa <strong>sitarissa</strong> on lisäksi jopa 13 myötäsoivaa kieltä, jotka kutovat hohtavan yläsävelverhon. Japanilaisessa <strong>kotossa</strong> näpätään 13 pitkää silkki- tai nailonkieltä, joilla on siirrettävät tallat.",
-        pt: "O <strong>oud</strong> árabe, sem trastes, é o antepassado histórico do alaúde europeu. Seu braço liso permite quartos de tom e terças neutras. O <strong>sitar</strong> indiano tem até 13 cordas simpáticas, que tecem um halo harmônico cintilante, enquanto o <strong>koto</strong> japonês usa 13 cordas longas de seda ou náilon sobre cavaletes móveis."
+        pt: "O <strong>oud</strong> árabe, sem trastes, é o antepassado histórico do alaúde europeu. Seu braço liso permite quartos de tom e terças neutras. O <strong>sitar</strong> indiano tem até 13 cordas simpáticas, que tecem um halo harmônico cintilante, enquanto o <strong>koto</strong> japonês usa 13 cordas longas de seda ou náilon sobre cavaletes móveis.",
+        ja: "フレットのないアラブの<strong>ウード</strong>は、ヨーロッパのリュートの祖先です。なめらかな指板で、四分音や中立3度も出せます。インドの<strong>シタール</strong>は、最大13本の共鳴弦が、きらめく倍音の余韻を織りなします。日本の<strong>箏</strong>は、13本の長い弦（絹や化学繊維）を、動かせる柱（じ）の上に張り、爪ではじきます。"
       }),
       demos: [
         {
@@ -1186,7 +1242,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
             sv: "Oud (varm maqamfigur)",
             el: "Ούτι (ζεστή φράση σε μακάμ)",
             fi: "Ud (lämmin maqam-fraasi)",
-            pt: "Oud (frase quente de maqam)"
+            pt: "Oud (frase quente de maqam)",
+            ja: "ウード（温かいマカームのフレーズ）"
           }),
           style: "oud",
           notes: "D3,Eb3,F#3,G3,A3,G3,F#3,D3",
@@ -1215,7 +1272,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
       sv: "Hör var strängen knäpps: sul tasto & sul ponticello",
       el: "Άκου το σημείο του τσιμπήματος: sul tasto και sul ponticello",
       fi: "Kuule näppäyskohdan ero: sul tasto ja sul ponticello",
-      pt: "Ouvir o lugar do toque: sul tasto e sul ponticello"
+      pt: "Ouvir o lugar do toque: sul tasto e sul ponticello",
+      ja: "はじく場所を聴き比べる：スル・タストとスル・ポンティチェロ"
     }),
     facts: [
       {
@@ -1236,7 +1294,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
           sv: "Sul tasto (över greppbrädan)",
           el: "Sul tasto (πάνω από την ταστιέρα)",
           fi: "Sul tasto (otelaudan päällä)",
-          pt: "Sul tasto (sobre o braço)"
+          pt: "Sul tasto (sobre o braço)",
+          ja: "スル・タスト（指板の上で）"
         }),
         text: text({
           "de": "Zupfst du nah an der Saitenmitte, dominieren Grundton und warme tiefe Obertöne – der Klang wird rund, glockig und weich.",
@@ -1255,7 +1314,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
           sv: "Knäpper du nära strängens mitt framhävs grundtonen och de varma låga övertonerna. Runt, klockliknande och mjukt.",
           el: "Το τσίμπημα κοντά στη μέση της χορδής τονίζει τη θεμέλιο και τους ζεστούς χαμηλούς αρμονικούς: στρογγυλό, καμπανιστό και απαλό.",
           fi: "Kun kieltä näpätään läheltä sen keskikohtaa, perusääni ja lämpimät alimmat yläsävelet korostuvat – sointi on pyöreä, kellomainen ja lempeä.",
-          pt: "Tocar mais perto do meio da corda reforça a fundamental e os harmônicos graves e quentes: redondo, como um sino, e macio."
+          pt: "Tocar mais perto do meio da corda reforça a fundamental e os harmônicos graves e quentes: redondo, como um sino, e macio.",
+          ja: "弦の真ん中近くをはじくと、基音と低い倍音が強くなり、丸く、鐘のように、やわらかく響きます。"
         })
       },
       {
@@ -1276,7 +1336,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
           sv: "Sul ponticello (nära stallet)",
           el: "Sul ponticello (δίπλα στον καβαλάρη)",
           fi: "Sul ponticello (lähellä tallaa)",
-          pt: "Sul ponticello (junto ao cavalete)"
+          pt: "Sul ponticello (junto ao cavalete)",
+          ja: "スル・ポンティチェロ（ブリッジの近くで）"
         }),
         text: text({
           "de": "Direkt am Steg lassen sich vor allem hohe Obertöne anregen – derselbe Ton klingt plötzlich hell, metallisch, schlank und durchsetzungsfähig.",
@@ -1295,7 +1356,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
           sv: "Knäpper du alldeles intill stallet väcks höga övertoner. Exakt samma ton blir ljus, metallisk, slank och skarp.",
           el: "Το τσίμπημα δίπλα στον καβαλάρη ξυπνά τους ψηλούς αρμονικούς. Η ίδια ακριβώς νότα γίνεται φωτεινή, μεταλλική, λεπτή και διαπεραστική.",
           fi: "Kun kieltä näpätään aivan tallan vierestä, korkeat yläsävelet heräävät – täsmälleen sama sävel muuttuu kirkkaaksi, metalliseksi, ohueksi ja leikkaavaksi.",
-          pt: "Tocar bem ao lado do cavalete excita os harmônicos agudos. A mesma nota fica clara, metálica, magra e cortante."
+          pt: "Tocar bem ao lado do cavalete excita os harmônicos agudos. A mesma nota fica clara, metálica, magra e cortante.",
+          ja: "ブリッジのすぐそばをはじくと、高い倍音が強くなります。まったく同じ高さの音が、明るく、金属的で、細く鋭い音になります。"
         })
       }
     ],
@@ -1318,7 +1380,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
           sv: "Sul tasto (mjukt vid greppbrädan)",
           el: "Sul tasto (απαλά στην ταστιέρα)",
           fi: "Sul tasto (pehmeä, otelaudan päällä)",
-          pt: "Sul tasto (macio, sobre o braço)"
+          pt: "Sul tasto (macio, sobre o braço)",
+          ja: "スル・タスト（指板の上でやわらかく）"
         }),
         style: "sul-tasto",
         notes: "E3,G3,B3,E4",
@@ -1344,7 +1407,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
           sv: "Sul ponticello (briljant vid stallet)",
           el: "Sul ponticello (φωτεινά στον καβαλάρη)",
           fi: "Sul ponticello (kirkas, tallan vieressä)",
-          pt: "Sul ponticello (brilhante, no cavalete)"
+          pt: "Sul ponticello (brilhante, no cavalete)",
+          ja: "スル・ポンティチェロ（ブリッジで明るく）"
         }),
         style: "sul-ponticello",
         notes: "E3,G3,B3,E4",

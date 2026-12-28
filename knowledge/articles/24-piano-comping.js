@@ -23,7 +23,8 @@ registerArticle({
     "sv": "Piano: från ackordblad till låt",
     el: "Πιάνο: από τις συγχορδίες στο τραγούδι",
     fi: "Piano: sointulapusta lauluksi",
-    pt: "Piano: da folha de cifras à música"
+    pt: "Piano: da folha de cifras à música",
+    ja: "ピアノ：コード譜から、曲らしい伴奏へ"
   }),
   subtitle: text({
     "de": "Warum Bass links und Dreiklang rechts noch nicht nach dem Song klingen",
@@ -42,7 +43,8 @@ registerArticle({
     "sv": "Varför bas till vänster och treklang till höger ännu inte låter som låten",
     el: "Γιατί το μπάσο αριστερά και οι τρίφωνες δεξιά δεν ακούγονται ακόμη σαν το τραγούδι",
     fi: "Miksi basso vasemmalla ja kolmisoinnut oikealla eivät vielä kuulosta laululta",
-    pt: "Por que baixo na esquerda e tríades na direita ainda não soam como a música"
+    pt: "Por que baixo na esquerda e tríades na direita ainda não soam como a música",
+    ja: "左手にベース、右手に三和音。それだけでは、まだあの曲に聞こえないわけ"
   }),
   tag: text({
     "de": "Klavierpraxis",
@@ -61,7 +63,8 @@ registerArticle({
     "sv": "Pianopraktik",
     el: "Πιάνο στην πράξη",
     fi: "Pianonsoiton käytäntö",
-    pt: "Prática de piano"
+    pt: "Prática de piano",
+    ja: "ピアノの実践"
   }),
   render: articleBody(html({
     de: `
@@ -2917,6 +2920,174 @@ registerArticle({
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Ferramenta: Guia de piano →</button>
           <button type="button" class="btn-tool" data-jump-ref="sing-and-play">Conhecimento: Cantar &amp; tocar →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-4chords">Artigo: O fenômeno dos 4 acordes →</button>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">実践</span>
+        <h2>コード譜から、曲らしい伴奏へ</h2>
+        <p class="article-lead">コードは知っている。左手でベース、右手で三和音を弾いているのに、まだあの曲に聞こえない。問題はコードの形ではありません。録音で聞こえるもののほとんどが、コード譜には書かれていないのです。</p>
+        <p>足りないのは、ベースの行き先、音の広げ方、リズム、フィル、盛り上がりです。ここでは、いつも同じ4つのコードの上で、1つずつ、層を重ねていきます。</p>
+        <div class="article-highlight-box comping-example">
+          <h4>どちらも、譜面はC、G、Am、F</h4>
+          <p>まず両方を聴きましょう。図では、1行が1つの鍵盤で、上が高い音、下が低い音です。四角は、いつ鳴るかを示します。コードをタップすると、その小節だけを聴けます。</p>
+          <div data-comping-figure="sheet"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">譜面のとおり</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">曲らしく</span></button>
+          </div>
+        </div>
+        <h3>1. まず聴く：誰が何を弾いている？</h3>
+        <p>録音では、たいていバンド全体が演奏しています。手は2本だけ。だから全部をまねするのではなく、いちばん大切なものを「翻訳」しましょう。</p>
+        <ul class="article-steps-list">
+          <li><strong>ベースとキックドラム</strong>は、左手に。</li>
+          <li><strong>スネアやクラップ</strong>は、右手のアクセントに。多くは2拍目と4拍目です。</li>
+          <li><strong>ハイハットやギター</strong>は、間の静かな音に。よく親指で弾きます。</li>
+          <li><strong>ストリングスやパッド</strong>は、伸ばす音とペダルに。</li>
+          <li><strong>誰でも知っているリフ</strong>は、右手のいちばん上に。</li>
+          <li><strong>歌</strong>は、弾きません。歌のために場所を空けます。</li>
+        </ul>
+        <p>サビを3回聴きましょう。1回目はベースだけ、2回目はドラムだけ、3回目はつい口ずさみたくなるところだけ。そこから、<strong>ベースライン1つ、リズム1つ、目印になるもの1つ</strong>を選びます。それ以上必要なことは、めったにありません。</p>
+        <h3>2. 左手：ベースには行き先がある</h3>
+        <p>1拍目に根音を置くだけだと、4つのばらばらのコードになります。曲の中では、ベースがそれをつなぐ線を弾いています。方法は3つあります：</p>
+        <ul class="article-steps-list">
+          <li><strong>キックドラムのリズムを借りる。</strong>とてもよくあるのは、1、2の「と」、3です。</li>
+          <li><strong>跳ばずに歩く。</strong>GのコードのベースにBを置くと、線はC、B、Aになります。コード譜ではG/Bと書きます。</li>
+          <li><strong>変わる直前に、つなぎの音を弾く。</strong>ここでは、GがAからFへ、あとでFからCへ導きます。</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>根音から、線へ</h4>
+          <p>右手は同じまま。変わるのは左手だけです。</p>
+          <div data-comping-figure="bass" data-comping-start="2"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">根音だけ</span></button>
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">ベースライン</span></button>
+          </div>
+        </div>
+        <h3>3. 右手：三和音ではなく、響き</h3>
+        <p>ポップスで素朴な三和音が聞こえることは、譜面から想像するより少ないものです。違いを生むのは3つです：</p>
+        <ul class="article-steps-list">
+          <li><strong>1つの音を動かさない。</strong>ここではGが、4つのコードすべてに合います。AmはAm7になり、3度のAがないFは、開いた広い響き（Fsus2）になります。</li>
+          <li><strong>重なる音は省く。</strong>Bがもうベースにあるなら、右手にもう一度入れる必要はありません。</li>
+          <li><strong>いちばん上の音が、いちばん大切。</strong>小さなメロディとして聞こえます。ここではC、D、C、Cです。歌とぶつかるときは、別の位置を探しましょう。</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>三和音？ それとも開いた響き？</h4>
+          <p>ベースラインは同じです。右手では、動く必要のある音だけが動きます。</p>
+          <div data-comping-figure="voicing"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="bass">▶ <span class="demo-action">三和音</span></button>
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">開いた響き</span></button>
+          </div>
+        </div>
+        <h3>4. 両手で1つのグルーヴ</h3>
+        <p>いちばん難しいのは、多くの場合ここです。右手と左手を別々に練習してから合わせる人が、たくさんいます。でもグルーヴは、手と手の<strong>間</strong>で生まれます。だから右手を分けましょう。上の音は拍の上に、親指はその間で静かに。ベースと合わせると、ハイハットのように続く8分音符になります。</p>
+        <p>まず机の上で叩きながら、「両手、親指、上、両手、両手、親指、上、親指」と言ってみましょう。なめらかにできてから、鍵盤に移ります。</p>
+        <div class="article-highlight-box comping-example">
+          <h4>伸ばす？ それともグルーヴ？</h4>
+          <p>同じ音を、小節の中で違うように配っただけです。</p>
+          <div data-comping-figure="groove"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="voicing">▶ <span class="demo-action">コードを伸ばす</span></button>
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">グルーヴつき</span></button>
+          </div>
+        </div>
+        <h3>5. コードは、思ったより早く来る</h3>
+        <p>多くのポップスでは、コードが1拍目ではなく、もう4の「と」で変わります。ベースは1拍目のままです。この小さなずれが、音楽を前へ押し出します。これがないと、曲が固く聞こえることがあります。図の点線の枠は、前の小節から伸びている音です。</p>
+        <div class="article-highlight-box comping-example">
+          <h4>1拍目に？ それとも早めに？</h4>
+          <p>小節と小節の境目に耳をすませましょう。早めの変化は、まず1か所だけで練習します。たとえばFの前です。</p>
+          <div data-comping-figure="push" data-comping-start="1"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="groove">▶ <span class="demo-action">1拍目で変わる</span></button>
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">早めに変わる</span></button>
+          </div>
+        </div>
+        <h3>6. すき間に弾く</h3>
+        <p>誰も歌っていないとき、ピアノが答えられます。3〜5音で十分で、最後の音が次のコードへ導きます。ハ長調なら、<strong>C、D、E、G、A</strong>が4つのコードすべてに合います。有名なリフがある曲なら、自分のフィルより、そのリフを使いましょう。どんなに美しいコードよりも早く、何の曲かが伝わります。</p>
+        <div class="article-highlight-box comping-example">
+          <h4>4小節目が答える</h4>
+          <p>図は、フィルのある小節です。</p>
+          <div data-comping-figure="song" data-comping-start="3"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="push">▶ <span class="demo-action">フィルなし</span></button>
+            <button type="button" class="btn-tool" data-play-comping="song">▶ <span class="demo-action">フィルつき</span></button>
+          </div>
+        </div>
+        <h3>7. Aメロとサビは、同じではない</h3>
+        <p>曲の最初から最後まで、同じ少しのコードが続くことはよくあります。それでも曲は進みます。調節するつまみは4つ。音の数、高さ、大きさ、ベースの動きの多さです。</p>
+        <ul class="article-steps-list">
+          <li><strong>イントロ：</strong>リフ、または上の音だけ。</li>
+          <li><strong>Aメロ：</strong>長いベース、少ない上の音、歌詞のための広い場所。</li>
+          <li><strong>サビの前（Bメロ）：</strong>グルーヴが入って、大きくなります。または、1拍だけ静けさを入れます。</li>
+          <li><strong>サビ：</strong>左手はオクターブ（手が小さければ1音ずつ）、右手は厚いコード、2拍目と4拍目にアクセント。</li>
+          <li><strong>最後のAメロやCメロ：</strong>もう一度、ほとんど何もない状態に。すると最後のサビが生きます。</li>
+        </ul>
+        <div class="article-highlight-box comping-example">
+          <h4>Aメロ4小節、サビ4小節</h4>
+          <p>どちらも同じコード、同じテンポです。</p>
+          <div data-comping-figure="verse"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="verse,chorus">▶ <span class="demo-action">Aメロ、続けてサビ</span></button>
+          </div>
+        </div>
+        <h3>8. その曲は、どのタイプ？</h3>
+        <p>どの曲も8分音符で揺れるわけではありません。ベースラインとヴォイシングはそのままに、リズムだけを変えましょう。ここに挙げた曲は、弾き方の例です。音の例は、この記事のために作った小さなパターンです。</p>
+        <div class="article-highlight-box comping-example">
+          <h4>16分音符の分散</h4>
+          <p>アデルの「サムワン・ライク・ユー」のように、均等なさざ波が聞こえます。右手は、長いベースの上で、下、上、真ん中、上を交互に弾きます。強くするのは、4つのまとまりの最初の音だけです。</p>
+          <div data-comping-figure="broken"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="broken">▶ <span class="demo-action">16分音符の分散</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>3、3、2</h4>
+          <p>コールドプレイの「クロックス」のように、拍とずれながらめぐるパターンです。8分音符8つを3 + 3 + 2に分け、毎回いちばん上の音を強くします。足は、一定の4分音符を刻み続けます。</p>
+          <div data-comping-figure="tresillo"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="tresillo">▶ <span class="demo-action">3、3、2</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>8分の6拍子のバラード</h4>
+          <p>レナード・コーエンの「ハレルヤ」のように、「1 2 3 4 5 6」と数えて、1と4で揺れられます。ベースは1と4、右手はコードを上がって、また下がります。</p>
+          <div data-comping-figure="six"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="six">▶ <span class="demo-action">8分の6拍子のバラード</span></button>
+          </div>
+        </div>
+        <div class="article-highlight-box comping-example">
+          <h4>ギターの曲</h4>
+          <p>元の演奏が、主にギターの曲です。三和音を伸ばす代わりに、ストロークのパターンを移しましょう。とてもよくあるのは「ダウン、ダウン・アップ、アップ・ダウン・アップ」です。右手は、1、2、2の「と」、3の「と」、4、4の「と」。3拍目にはストロークがないので、左手が埋めます。</p>
+          <div data-comping-figure="strum"></div>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-comping="strum">▶ <span class="demo-action">ギターの曲</span></button>
+          </div>
+        </div>
+        <h3>新しい曲への取り組み方</h3>
+        <ol class="article-steps-list">
+          <li><strong>聴く：</strong>上のように、サビを3回。ベースがどこで鳴るか、コードが1拍目で変わるか早めに変わるかを、譜面に書き込みます。</li>
+          <li><strong>ベース：</strong>ベースラインだけを弾きながら、メロディをハミングします。</li>
+          <li><strong>ヴォイシング：</strong>動かさなくてよい音を見つけ、いちばん上の音を書き出します。</li>
+          <li><strong>グルーヴ：</strong>2つのコードだけで、ゆっくり繰り返します。弾きながら話せるようになるまで。</li>
+          <li><strong>曲：</strong>最後まで通して弾きます。そのあとAメロの音を減らし、リフとフィルは最後に加えます。</li>
+        </ol>
+        <h3>うまくいかないとき</h3>
+        <ul class="article-steps-list">
+          <li><strong>一度に多すぎる：</strong>この順に層を減らしましょう。フィル、早めの変化、親指。ベースは残します。</li>
+          <li><strong>変わるところでグルーヴがつまずく：</strong>つなぎ目だけを練習します。小節の最後の拍と、次の小節の最初の拍です。</li>
+          <li><strong>固く聞こえる：</strong>音量を確かめましょう。響きを支えるのはベースと上の音で、親指はほとんど聞こえないくらいです。</li>
+          <li><strong>濁って聞こえる：</strong>ベースが変わるたびにペダルを上げ、すぐに踏み直します。左手の低いところでは、狭い三和音ではなく、1音、5度、オクターブを弾きます。</li>
+          <li><strong>歌うと全部くずれる：</strong>両方がいっしょにできるところまで、1つ前の層に戻ります。</li>
+          <li><strong>歌う人がいない：</strong>右手のいちばん上でメロディを弾き、拍の上で、その下にコードの音を1つか2つ加えます。間の音は、左手が受け持ちます。</li>
+          <li><strong>それでも違って聞こえる：</strong>譜面より、耳を信じましょう。インターネットのコード譜には、ベースの音や短いコードチェンジが書かれていないことがよくあります。</li>
+        </ul>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-open-tool="piano-guide">ツール：ピアノガイド →</button>
+          <button type="button" class="btn-tool" data-jump-ref="sing-and-play">解説：弾きながら歌う →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-4chords">記事：4つのコードの不思議 →</button>
         </div>
       </div>
     `

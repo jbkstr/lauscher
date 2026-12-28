@@ -22,7 +22,8 @@ registerArticle({
     sv: "Gåshudstricket: moll-iv → I",
     el: "Η κίνηση που φέρνει ανατριχίλα: iv → I",
     fi: "Kylmien väreiden sointukulku: molli-iv → I",
-    pt: "O acorde do arrepio: iv menor → I"
+    pt: "O acorde do arrepio: iv menor → I",
+    ja: "鳥肌の立つ進行：短調のivからIへ"
   }),
   subtitle: text({
     "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -41,7 +42,8 @@ registerArticle({
     sv: "Från The Beatles till Radiohead & Disney: när dur plötsligt blir bitterljuvt",
     el: "Από τους Beatles ως τους Radiohead και την Disney: η μείζονα γίνεται γλυκόπικρη",
     fi: "Beatlesista Radioheadiin ja Disneyyn: duuri muuttuu haikeaksi",
-    pt: "Dos Beatles a Radiohead e Disney: a harmonia maior fica agridoce"
+    pt: "Dos Beatles a Radiohead e Disney: a harmonia maior fica agridoce",
+    ja: "ビートルズからレディオヘッド、ディズニーまで：長調がほろ苦くなる瞬間"
   }),
   tag: text({
     "de": "Songwriting-Geheimnis",
@@ -60,7 +62,8 @@ registerArticle({
     sv: "Låtskrivarhemlighet",
     el: "Μυστικό τραγουδοποιίας",
     fi: "Laulunteon salaisuus",
-    pt: "Segredo de compositor"
+    pt: "Segredo de compositor",
+    ja: "作曲の秘密"
   }),
   render: articleBody(html({
     de: `
@@ -585,6 +588,37 @@ registerArticle({
           <li><strong>Oasis, “Don’t Look Back in Anger”</strong> (bem no fim do pré-refrão)</li>
           <li><strong>Green Day, “Wake Me Up When September Ends”</strong></li>
           <li>Inúmeros <strong>finais da Disney &amp; Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">和声の色</span>
+        <h2>ポップスでいちばん心に響くコードチェンジ？</h2>
+        <p class="article-lead">
+          晴れた夏の午後（長調のトニック<strong>I</strong>）に、明るい雲が流れてきます（サブドミナント<strong>IV</strong>）。そして一瞬だけ、光が金色の懐かしい色に変わり、また日が差します。
+        </p>
+
+        <h3>IV → iv → Iで何が起こる？</h3>
+        <p>
+          ハ長調のサブドミナントは、<strong>Fメジャーの三和音（F – A – C）</strong>です。真ん中の音<strong>A</strong>を半音下げて<strong>A♭</strong>にすると、<strong>Fマイナー（iv）</strong>になります（サブドミナント・マイナー）。この借りてきた<strong>A♭</strong>は、同主調のハ短調の音です。ハ長調の<strong>G</strong>へなめらかに下がり、ビロードのような半音の線ができます：<strong>A → A♭ → G</strong>。
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>並べて聴き比べましょう：</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ ふつう：C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ マイナーの魔法：C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>この進行を使った有名な曲</h3>
+        <ul class="article-steps-list">
+          <li><strong>ビートルズ「イン・マイ・ライフ」</strong></li>
+          <li><strong>レディオヘッド「クリープ」</strong>（曲全体が、G – B – C – Cmの繰り返し）</li>
+          <li><strong>オアシス「ドント・ルック・バック・イン・アンガー」</strong>（サビの直前）</li>
+          <li><strong>グリーン・デイ「ウェイク・ミー・アップ・ホエン・セプテンバー・エンズ」</strong></li>
+          <li>数えきれない<strong>ディズニーやピクサーのフィナーレ</strong></li>
         </ul>
       </div>
     `

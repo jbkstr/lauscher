@@ -23,7 +23,8 @@ registerArticle({
     sv: "Stämmer den här tabben?",
     el: "Είναι σωστή αυτή η ταμπλατούρα;",
     fi: "Onko tämä tabulatuuri oikein?",
-    pt: "Esta tablatura está certa?"
+    pt: "Esta tablatura está certa?",
+    ja: "このタブ譜、合っている？"
   }),
   subtitle: text({
     "de": "In fünf Schritten mit den Ohren prüfen, ob die Zahlen richtig sind",
@@ -42,7 +43,8 @@ registerArticle({
     sv: "Fem steg för att kontrollera med örat om siffrorna är rätt",
     el: "Πέντε βήματα για να ελέγχεις με το αυτί αν οι αριθμοί είναι σωστοί",
     fi: "Viisi askelta, joilla tarkistat luvut korvakuulolta",
-    pt: "Cinco passos para conferir de ouvido se os números estão certos"
+    pt: "Cinco passos para conferir de ouvido se os números estão certos",
+    ja: "数字が正しいかを耳で確かめる、5つのステップ"
   }),
   tag: text({
     "de": "Praxis",
@@ -61,7 +63,8 @@ registerArticle({
     sv: "Praktik",
     el: "Πράξη",
     fi: "Käytäntö",
-    pt: "Prática"
+    pt: "Prática",
+    ja: "実践"
   }),
   render: articleBody(html({
     de: `
@@ -1268,6 +1271,77 @@ registerArticle({
 
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-jump-ref="tablature">Teoria: Tablatura →</button>
+        </div>
+      </div>
+    `,
+    ja: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">実践</span>
+        <h2>このタブ譜、合っている？</h2>
+        <p class="article-lead">インターネットのタブ譜の多くは、ファンが耳で書いたものです。とても正確なものも、間違った数字があるものもあります。この5つのステップで、信用できるタブ譜かどうかがわかります。</p>
+
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkWritten"></div>
+          <h4>ここで使う例</h4>
+          <p>タブ譜に書かれたリフです。実際の演奏では、1か所だけ違って聞こえます。読み進める前に、見つけられますか？</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">書かれたとおり</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">弾かれたとおり</span></button>
+          </div>
+        </div>
+
+        <h3>1. チューニングとカポを確かめる</h3>
+        <p>まず、タブ譜のいちばん上を見ましょう。多くの場合、そこにチューニングとカポの位置が書かれています。<strong>全体が同じだけ高い、または低い</strong>なら、数字はおそらく正しく、カポかチューニングが抜けているだけです。</p>
+        <div class="article-highlight-box tab-example">
+          <h4>同じ形、カポありとカポなし</h4>
+          <p>2フレットにカポを付けると、リフ全体が全音1つ高くなります。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">カポなし</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkCapo">▶ <span class="demo-action">2フレットにカポ</span></button>
+          </div>
+        </div>
+
+        <h3>2. 最初の音を比べる</h3>
+        <p>最初の音だけを弾いて、声に出して歌ってみましょう。次に、録音の始まりを聴きます。同じ音ですか？ 始まりが合ってから、続きを確かめましょう。</p>
+        <div class="k-btn-row tab-example">
+          <button type="button" class="btn-tool" data-play-tab="checkStart">▶ <span class="demo-action">最初の音</span></button>
+        </div>
+
+        <h3>3. メロディを追う</h3>
+        <p>メロディをハミングしながら、タブ譜を指でなぞりましょう。指が高い弦や大きいフレットへ動くとき、メロディはふつう上がります。弦が変わるところは注意が必要です。A弦の5フレットは、開放のD弦とまったく同じ音です。</p>
+
+        <h3>4. リズムを叩く</h3>
+        <p>インターネットのタブ譜には、リズムが書かれていないことがよくあります。録音に合わせて手で叩きながら、数字を声に出しましょう。どの音が短いかがわかります。</p>
+        <div class="article-highlight-box tab-example">
+          <h4>同じ数字、違うリズム</h4>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">ここのリフ</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkRhythm">▶ <span class="demo-action">違うリズム</span></button>
+          </div>
+        </div>
+
+        <h3>5. あやしいところを1つずつ確かめる</h3>
+        <p>違って聞こえるところは、その音と、1つ前の音だけを弾きます。次に、1フレット上と1フレット下を試しましょう。1フレット違うだけか、隣の弦だった、ということがよくあります。</p>
+        <div class="article-highlight-box tab-example">
+          <div data-tab-figure="checkPlayed"></div>
+          <h4>答え</h4>
+          <p>3つ目の音が間違いでした。タブ譜ではA弦の2フレットですが、実際には3フレットを弾いています。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-tab="checkWritten">▶ <span class="demo-action">書かれたとおり</span></button>
+            <button type="button" class="btn-tool" data-play-tab="checkPlayed">▶ <span class="demo-action">弾かれたとおり</span></button>
+          </div>
+        </div>
+
+        <h3>押さえる場所が違ってもよい</h3>
+        <p>同じ音を、いくつかの場所で弾けることがよくあります。動画の人がタブ譜と違う場所を使っていても、どちらも正しいことがあります。決め手は、聞こえる音です。</p>
+
+        <div class="article-highlight-box">
+          <h4>タブ譜は、思ったより古い</h4>
+          <p>リュート奏者は、500年以上前からタブ譜を書いていました。1507年、ヴェネツィアで、フランチェスコ・スピナチーノによる最初の印刷されたリュート曲集が出版されました。当時のイタリアでは、多くの場合、いちばん高い弦が<strong>いちばん下</strong>でした。フランスでは、数字の代わりに<strong>文字</strong>を使いました。開放弦がa、1フレットがbです。1536年には、スペインのルイス・デ・ミランが、今と同じように、数字で書き、いちばん高い弦をいちばん上に置きました。日本の箏や三味線にも、弦や場所を示す独自の楽譜（文化譜など）があります。</p>
+        </div>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="tablature">理論：タブ譜 →</button>
         </div>
       </div>
     `

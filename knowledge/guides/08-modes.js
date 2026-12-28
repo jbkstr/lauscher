@@ -20,7 +20,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     sv: "Guide • Skalor & modus",
     el: "Οδηγός • Κλίμακες και τρόποι",
     fi: "Näin se toimii: Asteikot ja moodit",
-    pt: "Como funciona • Escalas e modos"
+    pt: "Como funciona • Escalas e modos",
+    ja: "仕組み • 音階とモード"
   }),
   title: text({
     "de": "So funktioniert das Training für Tonleitern & Modi",
@@ -39,7 +40,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     sv: "Så fungerar skal- & modusträningen",
     el: "Πώς λειτουργεί η εξάσκηση στις κλίμακες και τους τρόπους",
     fi: "Näin asteikko- ja moodiharjoitus toimii",
-    pt: "Como funciona o treino de escalas e modos"
+    pt: "Como funciona o treino de escalas e modos",
+    ja: "音階とモードの練習の仕組み"
   }),
   lead: text({
     "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
@@ -58,7 +60,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
     sv: "Slipp torrt pluggande av fingersättningar: hör varje kyrkotonart i levande klangfärg, förankrad på en och samma grundton eller transponerad mellan tonarter, och om du vill med en liggande grundtonsmatta av stråkar under.",
     el: "Χωρίς ξερή αποστήθιση δακτυλισμών: ακούς κάθε τρόπο με ζωντανό μουσικό χρώμα, πάνω από μία θεμέλιο ή σε διαφορετικές τονικότητες, και αν θέλεις με ένα κρατημένο χαλί εγχόρδων από κάτω.",
     fi: "Älä pänttää otteita ulkoa: kuule jokainen moodi elävänä sointivärinä – saman perussävelen päällä tai eri sävellajeihin siirrettynä, halutessasi pitkän jousimaton kannattelemana.",
-    pt: "Nada de decorar digitações a seco: ouça cada modo grego com sua cor musical viva, sobre uma tônica fixa ou em tonalidades variadas, com uma base de cordas contínua opcional por baixo."
+    pt: "Nada de decorar digitações a seco: ouça cada modo grego com sua cor musical viva, sobre uma tônica fixa ou em tonalidades variadas, com uma base de cordas contínua opcional por baixo.",
+    ja: "指板の形を丸暗記するのではなく、教会旋法の色合いを音で感じます。1つの主音の上でも、いろいろな調でも練習でき、必要ならストリングスの主音パッドを下に敷けます。"
   }),
   sections: html({
     de: `
@@ -297,6 +300,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "modes", {
       <div class="article-highlight-box">
         <h4>Base da tônica, quinta vazia &amp; comparação</h4>
         <p>Pense em paralelo, não em relativo: compare modos a partir da <strong>mesma tônica</strong> (por exemplo, <strong>Dó jônio</strong> e <strong>Dó mixolídio</strong>). Use <strong>“Base da tônica: ligada/desligada”</strong>, no alto, para sustentar um tapete quente de cordas em qualquer exercício; toque em <strong>“Quinta vazia”</strong> (ou no cartão da esquerda) quando quiser e, depois de um erro, use <strong>Sua escolha</strong> e <strong>Solução</strong> para ouvir os dois modos sobre a mesma tônica. A <strong>repetição</strong>, <strong>Só ouvir</strong> e a <strong>prova de categoria</strong> também estão disponíveis.</p>
+      </div>
+    `,
+    ja: `
+      <h3>練習の一覧</h3>
+      <ul class="article-steps-list">
+        <li><strong>モード／音階の聴き分け：</strong>まず中立的な<strong>基準の5度</strong>（主音＋5度、あえて第3音なし）が鳴り、続いて8音の音階が上行します。レベル1は基本の4つのモード（<code>イオニア、エオリア、ドリア、ミクソリディア</code>）、レベル2は<code>C</code>の上の7つすべて、レベル3では主音が変わります。</li>
+        <li><strong>特性音と色合い：</strong>基準の5度のあと、旋律の動きが、それぞれのモードの特性音（リディアの<code>♯4</code>、ミクソリディアの<code>♭7</code>、ドリアの<code>♮6</code>、フリジアの<code>♭2</code>、導音<code>♯7</code>をもつ<strong>和声短音階</strong>）を際立たせます。長調系（レベル1）、短調系（レベル2）、7つすべて＋和声短音階をランダムな主音で（レベル3）。</li>
+        <li><strong>モードの終止形とコードループ：</strong>モードらしさの出る2つのコードを聴きます（ドリア<code>i – IV</code>、ミクソリディア<code>I – ♭VII</code>、リディア<code>I – II</code>、フリジア<code>i – ♭II</code>）。<code>C</code>の上の代表的な4種類（レベル1）から、移調した6種類すべて（レベル2）へ進みます。コードループとは、2つのコードが交代しながら繰り返され、モードの色合いを示すものです。</li>
+        <li><strong>音階とモードを弾く：</strong>表示された音階を、キーボードか画面の鍵盤で、1音ずつ上へ弾きます。まず長音階と短音階、次に教会旋法、そのあと和声・旋律短音階とペンタトニックです。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>主音パッド、基準の5度、聴き比べ</h4>
+        <p>同じ主音で比べるのがコツです。<strong>同じ主音</strong>から始まるモード（<strong>Cイオニア</strong>と<strong>Cミクソリディア</strong>など）を聴き比べましょう。ステージの上の<strong>「主音パッド：オン／オフ」</strong>で、どの問題にも温かいストリングスの持続音を敷けます。<strong>「基準の5度」</strong>（または左のカード）はいつでもタップでき、間違えたときは<strong>自分の答え</strong>と<strong>正解</strong>で、同じ主音の上の両方のモードを聴き比べられます。<strong>ループ</strong>、<strong>聴くだけ</strong>、<strong>分野テスト</strong>もあります。</p>
       </div>
     `
   })

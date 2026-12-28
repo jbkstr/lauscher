@@ -19,7 +19,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     sv: "Bleckblåsinstrument",
     el: "Χάλκινα πνευστά",
     fi: "Vaskipuhaltimet",
-    pt: "Metais"
+    pt: "Metais",
+    ja: "金管楽器"
   }),
   subtitle: text({
     "de": "Naturtonreihe, Ventile, Züge & Dämpfer im Hörvergleich",
@@ -38,7 +39,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     sv: "Naturtoner, ventiler, drag & sordiner i direkt jämförelse",
     el: "Σειρά αρμονικών, βαλβίδες, ολισθητήρας και σουρντίνες σε σύγκριση",
     fi: "Luonnonsävelet, venttiilit, vetoputki ja sordiinot kuunteluvertailussa",
-    pt: "Série harmônica, pistos, vara e surdinas em comparação sonora"
+    pt: "Série harmônica, pistos, vara e surdinas em comparação sonora",
+    ja: "自然倍音列、バルブ、スライド、ミュートを聴き比べる"
   }),
   icon: variants({de: "inst-brass"}),
   familyChart: variants({de: true}),
@@ -60,7 +62,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       sv: "Läpparnas svängning",
       el: "Δόνηση των χειλιών",
       fi: "Huulten värähtely",
-      pt: "Vibração dos lábios"
+      pt: "Vibração dos lábios",
+      ja: "唇の振動"
     }),
     tagClass: "tag-lilac",
     chip: text({
@@ -80,7 +83,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       sv: "Naturtoner + mekanik",
       el: "Φυσικοί αρμονικοί + μηχανισμός",
       fi: "Luonnonsävelet + mekaniikka",
-      pt: "Harmônicos naturais + mecânica"
+      pt: "Harmônicos naturais + mecânica",
+      ja: "倍音＋管の長さ"
     }),
     heading: text({
       "de": "Nicht das Metall erzeugt den Ton – sondern die Lippen!",
@@ -99,7 +103,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       sv: "Det är inte metallen som svänger, utan läpparna!",
       el: "Δεν πάλλεται το μέταλλο, πάλλονται τα χείλη!",
       fi: "Metalli ei värähtele – huulesi värähtelevät!",
-      pt: "Não é o metal que vibra: são os lábios!"
+      pt: "Não é o metal que vibra: são os lábios!",
+      ja: "震えているのは金属ではなく、唇！"
     }),
     body: text({
       "de": "Bei Trompete, Horn, Posaune oder Tuba schwingen die zusammengepressten Lippen des Spielers direkt im Kessel- oder Trichtermundstück als schwingende Membran. Ohne Ventile kann ein Blechblasinstrument nur die jeweilige <strong>Naturtonreihe</strong> seiner Rohrlänge spielen (wie eine alte Signaltrompete). <strong>Ventile</strong> (Dreh- oder Pumpventile) oder ein <strong>Zug</strong> schalten in Sekundenbruchteilen zusätzliche Rohrschleifen zu und machen so alle 12 Halbtöne spielbar.",
@@ -118,7 +123,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       sv: "I trumpet, horn, trombon och tuba är de surrande läpparna ett levande membran mot ett skål- eller trattformat munstycke. Utan nedtryckta ventiler ger instrumentet bara rörets naturliga <strong>övertonsserie</strong> (som ett signalhorn). <strong>Ventiler</strong> eller ett <strong>drag</strong> förlänger röret blixtsnabbt och öppnar för alla 12 kromatiska toner.",
       el: "Στην τρομπέτα, το κόρνο, το τρομπόνι και την τούμπα τα χείλη λειτουργούν σαν ζωντανή μεμβράνη πάνω σε ένα επιστόμιο σε σχήμα κούπας ή χωνιού. Χωρίς πατημένη βαλβίδα ένα χάλκινο παίζει μόνο τη φυσική <strong>σειρά των αρμονικών</strong> του σωλήνα του (όπως η σάλπιγγα). Οι <strong>βαλβίδες</strong> ή ο <strong>ολισθητήρας</strong> προσθέτουν ακριβή κομμάτια σωλήνα και ανοίγουν και τις 12 χρωματικές νότες.",
       fi: "Trumpetissa, käyrätorvessa, pasuunassa ja tuubassa soittajan värähtelevät huulet toimivat elävänä kalvona kuppi- tai suppilomaista suukappaletta vasten. Ilman venttiileitä vaskipuhallin soittaa vain putkensa pituuden mukaisia <strong>luonnonsäveliä</strong> eli yläsävelsarjaa (kuten signaalitorvi). <strong>Venttiilit</strong> tai liukuva <strong>vetoputki</strong> lisäävät salamannopeasti tarkasti mitoitettua putkea ja tuovat käyttöön kaikki 12 kromaattista säveltä.",
-      pt: "No trompete, na trompa, no trombone ou na tuba, os lábios de quem toca vibram como uma membrana viva contra um bocal em forma de taça ou funil. Sem apertar nenhum pisto, o instrumento só toca a <strong>série harmônica natural</strong> do comprimento do seu tubo (como uma corneta). <strong>Pistos ou válvulas</strong>, ou a <strong>vara</strong>, acrescentam pedaços de tubo na medida certa e liberam as 12 notas cromáticas."
+      pt: "No trompete, na trompa, no trombone ou na tuba, os lábios de quem toca vibram como uma membrana viva contra um bocal em forma de taça ou funil. Sem apertar nenhum pisto, o instrumento só toca a <strong>série harmônica natural</strong> do comprimento do seu tubo (como uma corneta). <strong>Pistos ou válvulas</strong>, ou a <strong>vara</strong>, acrescentam pedaços de tubo na medida certa e liberam as 12 notas cromáticas.",
+      ja: "トランペット、ホルン、トロンボーン、テューバでは、奏者の震える唇が、カップ形やじょうご形のマウスピースの中で生きた膜のように働きます。バルブを押さなければ、管の長さで決まる自然な<strong>倍音列</strong>の音だけが鳴ります（ビューグルと同じです）。<strong>バルブ</strong>や、伸び縮みする<strong>スライド</strong>で管の長さを変えることで、12の半音すべてが出せます。"
     })
   },
   items: [
@@ -140,7 +146,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Trumpet & flygelhorn",
         el: "Τρομπέτα και φλικόρνο",
         fi: "Trumpetti ja flyygelitorvi",
-        pt: "Trompete e flugelhorn"
+        pt: "Trompete e flugelhorn",
+        ja: "トランペットとフリューゲルホルン"
       }),
       icon: variants({de: "inst-trumpet"}),
       tag: text({
@@ -160,7 +167,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Högt bleck (cylindriskt eller koniskt)",
         el: "Ψηλά χάλκινα (κυλινδρικό και κωνικό)",
         fi: "Korkeat vasket (sylinterimäinen ja kartiomainen)",
-        pt: "Metais agudos (cilíndrico e cônico)"
+        pt: "Metais agudos (cilíndrico e cônico)",
+        ja: "高音の金管（円筒管と円すい管）"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -180,7 +188,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "e – c³ (klingande)",
         el: "Μι3 – Ντο6 (πραγματικός ήχος)",
         fi: "e – c³ (soiva)",
-        pt: "E3 – C6 (som real)"
+        pt: "E3 – C6 (som real)",
+        ja: "E3〜C6（実音）"
       }),
       rangeMidi: variants({de: [52, 84]}),
       tuning: text({
@@ -200,7 +209,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Oftast i B♭ eller C",
         el: "Συνήθως σε Σι♭ ή Ντο",
         fi: "Yleensä B- tai C-vireinen",
-        pt: "Geralmente em Si♭ ou Dó"
+        pt: "Geralmente em Si♭ ou Dó",
+        ja: "多くはB♭管かC管"
       }),
       role: text({
         "de": "Fanfaren, Bigband-Lead & glanzvolle Melodien",
@@ -219,7 +229,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Fanfarglans, storbandsledare & strålande melodier",
         el: "Λάμψη φανφάρας, big band και λαμπερές μελωδίες",
         fi: "Fanfaarien loisto, big bandin johto ja säteilevät melodiat",
-        pt: "Brilho de fanfarra, solos de big band e melodias radiantes"
+        pt: "Brilho de fanfarra, solos de big band e melodias radiantes",
+        ja: "輝くファンファーレ、ビッグバンドのリード、晴れやかな旋律"
       }),
       earTip: text({
         "de": "Die Trompete strahlt hell, scharf und signalhaft; das Flügelhorn klingt bei denselben Tönen spürbar weicher, dunkler und samtiger.",
@@ -238,7 +249,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Trumpeten strålar ljust, skarpt och fanfarlikt. På samma tonhöjd låter flygelhornet märkbart mjukare, mörkare och mer sammetslent.",
         el: "Η τρομπέτα λάμπει φωτεινή, κοφτερή και πανηγυρική. Στις ίδιες ακριβώς νότες το φλικόρνο ακούγεται αισθητά πιο απαλό, σκούρο και βελούδινο.",
         fi: "Trumpetti loistaa kirkkaana, terävänä ja juhlavana; flyygelitorvi kuulostaa täsmälleen samoilla sävelillä selvästi pehmeämmältä, tummemmalta ja samettisemmalta.",
-        pt: "O trompete brilha claro, afiado e heroico; nas mesmas notas, o flugelhorn soa bem mais macio, escuro e aveludado."
+        pt: "O trompete brilha claro, afiado e heroico; nas mesmas notas, o flugelhorn soa bem mais macio, escuro e aveludado.",
+        ja: "トランペットは明るく鋭く、堂々と輝きます。フリューゲルホルンは同じ音でも、はっきりとやわらかく、暗く、ビロードのようです。"
       }),
       desc: text({
         "de": "Die Trompete hat auf fast 2/3 ihrer Länge ein eng-zylindrisches Rohr: Das macht den Klang bei Lautstärke scharf, strahlend und trompetend durchsetzungsfähig. Das verwandte <em>Flügelhorn</em> (weit-konisch) hat bei gleichem Tonumfang einen deutlich weicheren, dunkleren Jazz-Balladen-Klang.",
@@ -257,7 +269,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Ungefär två tredjedelar av trumpetens rör är smalt cylindriskt innan det vidgas. Därför blir starka toner ljusa, bitska och strålande. Syskonet <em>flygelhorn</em> vidgas hela vägen och klär samma toner i mörk, varm balladsammet från jazzen.",
         el: "Περίπου τα δύο τρίτα του σωλήνα της τρομπέτας μένουν κυλινδρικά πριν ανοίξει η καμπάνα. Γι’ αυτό οι δυνατές νότες γίνονται φωτεινές, δαγκωτές και ηλεκτρισμένες. Το αδερφάκι της, το <em>φλικόρνο</em>, ανοίγει από την αρχή ως το τέλος και ντύνει τις ίδιες νότες με σκούρο, ζεστό βελούδο για μπαλάντες της τζαζ.",
         fi: "Trumpetin putkesta noin kaksi kolmasosaa pysyy kapeana sylinterinä ennen kuin se levenee – siksi voimakkaat sävelet kuulostavat kirkkailta, purevilta ja sähköisiltä. Sisarsoitin <em>flyygelitorvi</em> levenee koko matkaltaan ja verhoaa samat sävelet jazzballadien tummaan, lämpimään samettiin.",
-        pt: "Cerca de dois terços do tubo do trompete são cilíndricos e estreitos antes de se abrir na campana. Por isso, as notas fortes ficam claras, cortantes e elétricas. Seu irmão gêmeo, o <em>flugelhorn</em>, é bem mais cônico de ponta a ponta e envolve as mesmas notas em um veludo quente e escuro de balada de jazz."
+        pt: "Cerca de dois terços do tubo do trompete são cilíndricos e estreitos antes de se abrir na campana. Por isso, as notas fortes ficam claras, cortantes e elétricas. Seu irmão gêmeo, o <em>flugelhorn</em>, é bem mais cônico de ponta a ponta e envolve as mesmas notas em um veludo quente e escuro de balada de jazz.",
+        ja: "トランペットの管は、約3分の2が細い円筒のままで、最後に広がります。そのため、強い音は明るく鋭く、刺激的です。姉妹の<em>フリューゲルホルン</em>は端から端までゆったり広がり、同じ音を、ジャズバラードのような暗く温かい響きで包みます。"
       }),
       demos: [
         {
@@ -278,7 +291,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             sv: "Trumpetfanfar (strålande)",
             el: "Φανφάρα τρομπέτας (λαμπερή)",
             fi: "Trumpettifanfaari (säteilevä)",
-            pt: "Fanfarra de trompete (radiante)"
+            pt: "Fanfarra de trompete (radiante)",
+            ja: "トランペットのファンファーレ（明るい）"
           }),
           style: "trumpet",
           notes: "C4,G4,C5,E5",
@@ -304,7 +318,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             sv: "Flygelhorn (mjukt & mörkt)",
             el: "Φλικόρνο (απαλό και σκούρο)",
             fi: "Flyygelitorvi (pehmeä ja tumma)",
-            pt: "Flugelhorn (macio e escuro)"
+            pt: "Flugelhorn (macio e escuro)",
+            ja: "フリューゲルホルン（やわらかく暗い）"
           }),
           style: "flugelhorn",
           notes: "C4,G4,C5,E5",
@@ -332,7 +347,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Valthorn (F-horn / dubbelhorn)",
         el: "Γαλλικό κόρνο (διπλό κόρνο σε Φα / Σι♭)",
         fi: "Käyrätorvi (F- / kaksoistorvi)",
-        pt: "Trompa (em Fá / trompa dupla Fá–Si♭)"
+        pt: "Trompa (em Fá / trompa dupla Fá–Si♭)",
+        ja: "ホルン（F／B♭ダブルホルン）"
       }),
       icon: variants({de: "inst-french-horn"}),
       tag: text({
@@ -352,7 +368,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Smalt koniskt + hand i klockstycket",
         el: "Στενό κωνικό + χέρι στην καμπάνα",
         fi: "Kapea kartio + käsi kellotorvessa",
-        pt: "Tubo cônico estreito + mão na campana"
+        pt: "Tubo cônico estreito + mão na campana",
+        ja: "細い円すい管＋ベルの中の手"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -372,7 +389,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "B₁ – f² (klingande)",
         el: "Σι1 – Φα5 (πραγματικός ήχος)",
         fi: "H₁ – f² (soiva)",
-        pt: "B1 – F5 (som real)"
+        pt: "B1 – F5 (som real)",
+        ja: "B1〜F5（実音）"
       }),
       rangeMidi: variants({de: [35, 77]}),
       tuning: text({
@@ -392,7 +410,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "F/B♭-dubbelhorn",
         el: "Διπλό κόρνο Φα / Σι♭",
         fi: "F / B -kaksoistorvi",
-        pt: "Trompa dupla em Fá / Si♭"
+        pt: "Trompa dupla em Fá / Si♭",
+        ja: "F／B♭ダブルホルン"
       }),
       role: text({
         "de": "Epische Filmmusik-Melodien & warme Klangbrücke",
@@ -411,7 +430,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Episka filmteman & orkesterns bindemedel",
         el: "Επικά θέματα ταινιών και συνδετική ύλη της ορχήστρας",
         fi: "Mahtipontiset elokuvateemat ja orkesterin saumaton liima",
-        pt: "Temas épicos de cinema e a cola perfeita da orquestra"
+        pt: "Temas épicos de cinema e a cola perfeita da orquestra",
+        ja: "壮大な映画音楽の主題と、オーケストラをつなぐ響き"
       }),
       earTip: text({
         "de": "Weit, edel und rund mit weichem Einschwingen – wirkt wie ein goldener Glanz zwischen Holz- und Blechbläsern.",
@@ -430,7 +450,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Vidsträckt, ädelt och runt med mjuk ansats. Glöder som guld mellan träblås och bleck.",
         el: "Πλατύ, ευγενικό και στρογγυλό, με απαλή αρχή, λάμπει σαν χρυσάφι ανάμεσα στα ξύλινα και τα χάλκινα.",
         fi: "Avara, ylväs ja pyöreä, aluke avautuu pehmeästi – hohtaa kuin kulta puu- ja vaskipuhaltimien välissä.",
-        pt: "Ampla, nobre e redonda, com ataque macio. Brilha como ouro entre madeiras e metais."
+        pt: "Ampla, nobre e redonda, com ataque macio. Brilha como ouro entre madeiras e metais.",
+        ja: "広々として気高く、丸い音。やわらかく花開くように鳴り始め、木管と金管の間で金色に輝きます。"
       }),
       desc: text({
         "de": "Entwickelt aus dem rund 3,7 Meter langen Jagdhorn und gewunden aufgewickelt. Weil es überwiegend eng-konisch in den hohen Naturtönen spielt, klingt es edel, weit und rund – es bildet die perfekte klangliche Brücke zwischen Holzbläsern und tiefem Blech. Mit der rechten Hand tief im Schalltrichter lassen sich die Höhen abrunden oder schmetternd <em>stopfen</em> (Cuivré).",
@@ -449,7 +470,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Utvecklat ur hoprullade jakthorn på ungefär 3,7 m. Eftersom hornet spelar högt upp i sin övertonsserie får det en ädel, glödande rundhet som binder ihop träblås och tungt bleck. Högerhanden i klockstycket gör tonen mörkare eller lockar fram ett metalliskt morrande (<em>stopptoner/cuivré</em>).",
         el: "Εξελίχθηκε από κουλουριασμένα κυνηγετικά κέρατα μήκους ~3,7 m. Παίζει ψηλά μέσα στη σειρά των αρμονικών και έτσι αποκτά μια ευγενική, λαμπερή στρογγυλάδα που ενώνει ξύλινα και βαριά χάλκινα. Το δεξί χέρι μέσα στην καμπάνα σκουραίνει τον ήχο ή απελευθερώνει τον μεταλλικό ήχο <em>stopped/cuivré</em>.",
         fi: "Kehittynyt noin  3,7 m pitkistä, kerälle kierretyistä metsästystorvista. Koska käyrätorvi soi luonnonsävelsarjansa yläpäässä, se saa ylvään, hohtavan pyöreyden, joka liimaa yhteen puupuhaltimet ja raskaat vasket. Oikea käsi kellotorvessa tummentaa sävyä tai vapauttaa metallisen <em>tukitun (stopped/cuivré)</em> särähdyksen.",
-        pt: "Descende de trompas de caça enroladas, com cerca de 3,7 m de tubo. Tocar na região alta da série harmônica dá à trompa uma redondeza nobre e luminosa, que une madeiras e metais pesados. Com a mão direita dentro da campana, o som escurece ou ganha o rosnado metálico do <em>bouché/cuivré</em>."
+        pt: "Descende de trompas de caça enroladas, com cerca de 3,7 m de tubo. Tocar na região alta da série harmônica dá à trompa uma redondeza nobre e luminosa, que une madeiras e metais pesados. Com a mão direita dentro da campana, o som escurece ou ganha o rosnado metálico do <em>bouché/cuivré</em>.",
+        ja: "約3.7 mの管を巻いた狩りの角笛から発展しました。倍音列の高いところを使うため、気高く輝く丸い響きになり、木管と重い金管をつなぎます。ベルに入れた右手で、音を暗くしたり、金属的な<em>ゲシュトップト／キュイヴレ</em>の鋭い音を出したりします。"
       }),
       demos: [
         {
@@ -470,7 +492,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             sv: "Hornsignal (kvint & ters)",
             el: "Κάλεσμα κόρνου (πέμπτη και τρίτη)",
             fi: "Torvikutsu (kvintti ja terssi)",
-            pt: "Chamado de trompa (quinta e terça)"
+            pt: "Chamado de trompa (quinta e terça)",
+            ja: "ホルンの呼び声（5度と3度）"
           }),
           style: "horn",
           notes: "F3,C4,F4,A4",
@@ -498,7 +521,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Trombon (tenor- & bastrombon)",
         el: "Τρομπόνι (τενόρο και μπάσο)",
         fi: "Pasuuna (tenori- ja bassopasuuna)",
-        pt: "Trombone (tenor e baixo)"
+        pt: "Trombone (tenor e baixo)",
+        ja: "トロンボーン（テナーとバス）"
       }),
       icon: variants({de: "inst-trombone"}),
       tag: text({
@@ -518,7 +542,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Steglöst drag (7 lägen)",
         el: "Ολισθητήρας χωρίς σκαλοπάτια (7 θέσεις)",
         fi: "Portaaton vetoputki (7 asemaa)",
-        pt: "Vara contínua (7 posições)"
+        pt: "Vara contínua (7 posições)",
+        ja: "切れ目のないスライド（7ポジション）"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -538,7 +563,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "E – f² (med kvartventil ner till B₁)",
         el: "Μι2 – Φα5 (με βαλβίδα Φα ως Σι1)",
         fi: "E – f² (kvarttiventtiilillä H₁:een)",
-        pt: "E2 – F5 (até B1 com a chave de Fá)"
+        pt: "E2 – F5 (até B1 com a chave de Fá)",
+        ja: "E2〜F5（F管アタッチメントつきはB1まで）"
       }),
       rangeMidi: variants({de: [40, 77]}),
       tuning: text({
@@ -558,7 +584,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Grundstämning Bess, noteras klingande (inte transponerande)",
         el: "Γράφεται όπως ηχεί (βασική νότα Σι♭)",
         fi: "Ei-transponoiva, soiva vire (perusääni B)",
-        pt: "Não transpositor, som real (fundamental Si♭)"
+        pt: "Não transpositor, som real (fundamental Si♭)",
+        ja: "移調しない実音表記（基音はB♭）"
       }),
       role: text({
         "de": "Satter Akkordsatz, Glissando & Jazz-Soli",
@@ -577,7 +604,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Fylliga ackordmattor, mjukt glissando & jazztryck",
         el: "Πλούσιες συγχορδίες, ομαλό glissando και δύναμη στην τζαζ",
         fi: "Täyteläiset sointumatot, sulavat glissandot ja jazzin iskevyys",
-        pt: "Acordes cheios, glissandos suaves e punch de jazz"
+        pt: "Acordes cheios, glissandos suaves e punch de jazz",
+        ja: "豊かな和音、なめらかなグリッサンド、ジャズの力強さ"
       }),
       earTip: text({
         "de": "Kraftvolle, klare tiefe Mitten – und unverwechselbar, sobald ein stufenloses Zug-Glissando von Ton zu Ton gleitet.",
@@ -596,7 +624,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Kraftigt, klart bleck i mellanregistret. Omisskännligt så fort draget glider steglöst från ton till ton.",
         el: "Γεμάτες, καθαρές χαμηλές μεσαίες. Και αλάνθαστο μόλις ένα glissando γλιστρήσει απρόσκοπτα από νότα σε νότα.",
         fi: "Voimakas, selkeä vasken alakeskialue – ja erehtymätön heti, kun saumaton glissando liukuu sävelestä toiseen.",
-        pt: "Médios-graves potentes e claros, inconfundíveis quando um glissando de vara desliza sem emendas de uma nota a outra."
+        pt: "Médios-graves potentes e claros, inconfundíveis quando um glissando de vara desliza sem emendas de uma nota a outra.",
+        ja: "堂々とした、明るい中低音の金管です。音から音へ切れ目なく滑るスライドのグリッサンドは、すぐにそれとわかります。"
       }),
       desc: text({
         "de": "Statt Ventilen verlängert ein leichtgängiger U-Zug das zylindrische Rohr in 7 Halbton-Positionen. Vorteil: Posaunisten können Mikrointervalle völlig rein nach Gehör korrigieren und echte stufenlose <strong>Glissandi</strong> (gleitende Übergänge von Ton zu Ton) spielen.",
@@ -615,7 +644,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "I stället för ventiler förlänger ett U-format drag det cylindriska röret i 7 lägen, ett per halvton. Trombonister kan finjustera intonationen helt på gehör och spela omisskännliga steglösa <strong>glissandon</strong>.",
         el: "Αντί για βαλβίδες, ένας ολισθητήρας σε σχήμα U μακραίνει τον κυλινδρικό σωλήνα σε 7 θέσεις ημιτονίων. Έτσι κάθε νότα διορθώνεται με το αυτί και βγαίνουν τα χαρακτηριστικά <strong>glissandi</strong> χωρίς σκαλοπάτια.",
         fi: "Venttiilien sijaan sulava U-muotoinen vetoputki pidentää sylinteriputkea 7 asemassa puolisävelaskelin. Soittaja säätää vireen tarkasti korvakuulolta ja voi soittaa erehtymättömiä, portaattomia <strong>glissandoja</strong>.",
-        pt: "Em vez de pistos, uma vara em U alonga o tubo cilíndrico ao longo de 7 posições, separadas por semitons. Quem toca ajusta a afinação só pelo ouvido e pode fazer <strong>glissandos</strong> contínuos inconfundíveis."
+        pt: "Em vez de pistos, uma vara em U alonga o tubo cilíndrico ao longo de 7 posições, separadas por semitons. Quem toca ajusta a afinação só pelo ouvido e pode fazer <strong>glissandos</strong> contínuos inconfundíveis.",
+        ja: "バルブの代わりに、なめらかなU字のスライドが、円筒管の長さを7つの半音ポジションで変えます。奏者は耳だけを頼りに音程を細かく整えられ、段差のない独特の<strong>グリッサンド</strong>もできます。"
       }),
       demos: [
         {
@@ -636,7 +666,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             sv: "Trombon (lågt mellanregister)",
             el: "Τρομπόνι (χαμηλές μεσαίες)",
             fi: "Pasuuna (alakeskialue)",
-            pt: "Trombone (médios-graves)"
+            pt: "Trombone (médios-graves)",
+            ja: "トロンボーン（中低音の金管）"
           }),
           style: "trombone",
           notes: "Bb2,F3,Bb3,D4",
@@ -662,7 +693,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             sv: "Trombonglissando (drag)",
             el: "Glissando στο τρομπόνι (ολισθητήρας)",
             fi: "Pasuunan glissando (vetoputki)",
-            pt: "Glissando de trombone (vara)"
+            pt: "Glissando de trombone (vara)",
+            ja: "トロンボーンのグリッサンド（スライド）"
           }),
           style: "trombone-gliss",
           notes: "F3,Bb3",
@@ -689,7 +721,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Tuba & eufonium",
         el: "Τούμπα και ευφώνιο",
         fi: "Tuuba ja eufonium",
-        pt: "Tuba e eufônio"
+        pt: "Tuba e eufônio",
+        ja: "テューバとユーフォニアム"
       }),
       icon: variants({de: "inst-tuba"}),
       tag: text({
@@ -709,7 +742,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Vid konisk bas",
         el: "Πλατύ κωνικό μπάσο",
         fi: "Leveän kartion basso",
-        pt: "Baixo de tubo cônico largo"
+        pt: "Baixo de tubo cônico largo",
+        ja: "太い円すい管の低音"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -729,7 +763,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "D₁ – f¹ (kontrabastuba från Bess₂)",
         el: "Ρε1 – Φα4 (κοντραμπάσο τούμπα ως Σι♭0)",
         fi: "D₁ – f¹ (kontrabassotuuba alkaen B₂)",
-        pt: "D1 – F4 (tuba contrabaixo desde B♭0)"
+        pt: "D1 – F4 (tuba contrabaixo desde B♭0)",
+        ja: "D1〜F4（コントラバステューバはB♭0まで）"
       }),
       rangeMidi: variants({de: [26, 65]}),
       tuning: text({
@@ -749,7 +784,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "I F, Ess, C eller Bess",
         el: "Σε Φα, Μι♭, Ντο ή Σι♭",
         fi: "Vireet F, Es, C tai B",
-        pt: "Feita em Fá, Mi♭, Dó ou Si♭"
+        pt: "Feita em Fá, Mi♭, Dó ou Si♭",
+        ja: "F管、E♭管、C管、B♭管"
       }),
       role: text({
         "de": "Majestätisches Bassfundament & weicher Tiefenklang",
@@ -768,7 +804,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Majestätisk tyngd & mjuka låga harmonier",
         el: "Μεγαλοπρεπές βάρος και βουτυρένιες χαμηλές αρμονίες",
         fi: "Majesteettinen pohjapaino ja voinpehmeät matalat harmoniat",
-        pt: "Peso grave majestoso e harmonias graves e macias"
+        pt: "Peso grave majestoso e harmonias graves e macias",
+        ja: "堂々とした重低音と、とろけるような低音のハーモニー"
       }),
       earTip: text({
         "de": "Satt, rund und samtig-tief ohne scharfes Schnarren – trägt das gesamte Blech wie ein weiches Fundament.",
@@ -787,7 +824,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Fyllig, rund och sammetsdjup utan vass klang. Bär hela blecksektionen som en mjuk kudde.",
         el: "Γεμάτη, στρογγυλή και βελούδινα βαθιά, χωρίς κοφτερό βούισμα. Στηρίζει όλα τα χάλκινα σαν αφράτο μαξιλάρι.",
         fi: "Täysi, pyöreä ja samettisen syvä ilman terävää surinaa – kannattelee koko vaskisektiota kuin pehmeä tyyny.",
-        pt: "Cheia, redonda e profunda como veludo, sem zumbido áspero. Sustenta todo o naipe de metais como uma almofada macia."
+        pt: "Cheia, redonda e profunda como veludo, sem zumbido áspero. Sustenta todo o naipe de metais como uma almofada macia.",
+        ja: "豊かで丸く、ビロードのように深く、とげがありません。金管全体を、厚いクッションのように支えます。"
       }),
       desc: text({
         "de": "Rund 3,7 m (F-Tuba) bis 5,5 m (B-Tuba) weit-konisches Messingrohr sorgen für einen erstaunlich warmen, runden und fülligen Bass – völlig ohne das schneidende Scheppern engerer Blechinstrumente. Im Blasorchester liefert die Tuba (oft zusammen mit dem sanft-singenden <em>Euphonium</em>) das tragende Fundament.",
@@ -806,7 +844,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         sv: "Mellan ungefär 3,7 m (F-tuba) och 5,5 m (B♭-tuba) vidgat koniskt rör ger en förbluffande varm, rund och mjuk grund utan metallisk skärpa. I blåsorkestern bildar tuban och det sjungande <em>eufoniet</em> det sammetslena fundamentet.",
         el: "Περίπου 3,7 m (τούμπα σε Φα) έως 5,5 m (σε Σι♭) πλατύς κωνικός σωλήνας που ανοίγει απαλά δίνει μια εκπληκτικά ζεστή, στρογγυλή βάση χωρίς μεταλλική τραχύτητα. Στις μπάντες πνευστών η τούμπα και το τραγουδιστό <em>ευφώνιο</em> φτιάχνουν το βελούδινο κάτω μέρος του ήχου.",
         fi: "Noin 3,7 m (F-tuuba) – 5,5 m (B-tuuba) lempeästi levenevää kartiomaista messinkiputkea tuottaa hämmästyttävän lämpimän, pyöreän ja pehmeän perustan ilman metallista terävyyttä. Puhallinorkesterissa tuuba ja laulava <em>eufonium</em> muodostavat samettisen alapään.",
-        pt: "De cerca de 3,7 m (tuba em Fá) a 5,5 m (tuba em Si♭) de tubo cônico largo resultam em uma base surpreendentemente quente, redonda e macia, sem aspereza metálica. Na banda de música, a tuba e o cantante <em>eufônio</em> (o bombardino) formam o fundo aveludado do grave."
+        pt: "De cerca de 3,7 m (tuba em Fá) a 5,5 m (tuba em Si♭) de tubo cônico largo resultam em uma base surpreendentemente quente, redonda e macia, sem aspereza metálica. Na banda de música, a tuba e o cantante <em>eufônio</em> (o bombardino) formam o fundo aveludado do grave.",
+        ja: "約3.7 m（F管）から5.5 m（B♭管）の、ゆったり広がる太い円すい管が、金属的な鋭さのない、とても温かく丸い土台を作ります。吹奏楽では、テューバと、よく歌う<em>ユーフォニアム</em>が、やわらかな低音を受け持ちます。"
       }),
       demos: [
         {
@@ -827,7 +866,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             sv: "Tubafundament (oktav + kvint)",
             el: "Βάση της τούμπας (οκτάβα + πέμπτη)",
             fi: "Tuuban perusta (oktaavi + kvintti)",
-            pt: "Base de tuba (oitava + quinta)"
+            pt: "Base de tuba (oitava + quinta)",
+            ja: "テューバの土台（オクターブ＋5度）"
           }),
           style: "tuba",
           notes: "F1,C2,F2",
@@ -856,7 +896,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       sv: "Sordiner förvandlar blecket: direkt jämförelse",
       el: "Πώς αλλάζουν τα χάλκινα με σουρντίνες, σε σύγκριση",
       fi: "Vaskien muuntaminen sordiinoilla kuunteluvertailussa",
-      pt: "Como as surdinas transformam os metais: comparação sonora"
+      pt: "Como as surdinas transformam os metais: comparação sonora",
+      ja: "ミュートで変わる金管の音を聴き比べる"
     }),
     facts: [
       {
@@ -877,7 +918,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Straight mute (rak sordin)",
           el: "Straight mute (ίσια σουρντίνα)",
           fi: "Straight mute (suora sordiino)",
-          pt: "Surdina straight (reta)"
+          pt: "Surdina straight (reta)",
+          ja: "ストレートミュート"
         }),
         text: text({
           "de": "Aus Metall oder Fiberglas: filtert die tiefen Anteile heraus und macht Trompete/Posaune metallisch-spitz und scharf (oft im Jazz & bei Schostakowitsch).",
@@ -896,7 +938,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Konformad sordin av aluminium eller fiber. Tar bort djupet och gör trumpet/trombon ljus, metallisk och skarp (jazz & filmmusik).",
           el: "Κωνική σουρντίνα από αλουμίνιο ή ίνες: κόβει τα χαμηλά και κάνει τρομπέτα και τρομπόνι φωτεινά, μεταλλικά και κοφτερά (τζαζ και μουσική ταινιών).",
           fi: "Kartiomainen alumiini- tai kuitusordiino: karsii matalat taajuudet ja tekee trumpetista ja pasuunasta kirkkaan, metallisen ja partaveitsenterävän (jazz ja elokuvamusiikki).",
-          pt: "Surdina cônica de alumínio ou fibra: tira os graves e deixa trompete e trombone claros, metálicos e afiados (jazz e cinema)."
+          pt: "Surdina cônica de alumínio ou fibra: tira os graves e deixa trompete e trombone claros, metálicos e afiados (jazz e cinema).",
+          ja: "アルミやファイバー製の円すい形のミュートです。低音を減らし、トランペットやトロンボーンを、明るく金属的で鋭い音にします（ジャズや映画音楽）。"
         })
       },
       {
@@ -917,7 +960,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Harmon- / wah-wah-sordin",
           el: "Harmon (wah-wah) mute",
           fi: "Harmon- / wah-wah-sordiino",
-          pt: "Surdina Harmon (wah-wah)"
+          pt: "Surdina Harmon (wah-wah)",
+          ja: "ハーマン（ワウワウ）ミュート"
         }),
         text: text({
           "de": "Berühmt durch Miles Davis: verschließt den Schallbecher komplett und lässt den Klang nur durch eine kleine Röhre austreten – intim, näselnd und durch Öffnen/Schließen mit der Hand entsteht der „Wah-Wah“-Effekt.",
@@ -936,7 +980,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Berömd genom Miles Davis: tätar klockstycket och lämnar bara ett litet rör öppet i mitten. Intimt och surrande, och när handen rör sig över röret uppstår det klassiska ”wah-wah”.",
           el: "Την έκανε διάσημη ο Miles Davis: κλείνει στεγανά την καμπάνα και αφήνει ανοιχτό μόνο έναν μικρό σωλήνα στη μέση. Ο ήχος γίνεται οικείος και βουερός και με το χέρι πάνω στον σωλήνα βγαίνει το κλασικό «ουά-ουά».",
           fi: "Miles Davisin tunnetuksi tekemä: sulkee kellotorven tiiviisti, ja vain pieni putki keskellä jää auki – läheinen ja suriseva. Kun kättä liikuttaa putken edessä, syntyy klassinen, ihmisääntä muistuttava ”wah-wah”.",
-          pt: "Imortalizada por Miles Davis: veda bem a campana e deixa aberto só um tubinho central. O som fica íntimo e zumbido, e a mão sobre o tubinho cria o clássico efeito vocal “wah-wah”."
+          pt: "Imortalizada por Miles Davis: veda bem a campana e deixa aberto só um tubinho central. O som fica íntimo e zumbido, e a mão sobre o tubinho cria o clássico efeito vocal “wah-wah”.",
+          ja: "マイルス・デイヴィスで有名になりました。ベルをぴったりふさぎ、中央の小さな管だけが開いています。親密でささやくような音になり、管の前で手を動かすと、おなじみの「ワウワウ」という声のような音が生まれます。"
         })
       },
       {
@@ -957,7 +1002,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Cup mute & plunger",
           el: "Cup mute και plunger",
           fi: "Cup mute ja plunger",
-          pt: "Surdina cup e plunger"
+          pt: "Surdina cup e plunger",
+          ja: "カップミュートとプランジャー"
         }),
         text: text({
           "de": "Ein Becherdämpfer rundet schrille Höhen samtig ab; mit dem <em>Plunger</em> (einfache Gummisaugglocke!) „spricht“ ein Bigband-Bläser förmlich über das Instrument.",
@@ -976,7 +1022,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "En cup mute rundar av glansen till rökig mjukhet. Storbandsmusiker får bokstavligen blecket att ”prata” genom att öppna och stänga klockstycket med en <em>plunger</em> av gummi.",
           el: "Η cup mute στρογγυλεύει τη λάμψη σε καπνισμένη απαλότητα. Στις big bands τα χάλκινα κυριολεκτικά «μιλούν», όταν ένα λαστιχένιο <em>plunger</em> ανοιγοκλείνει μπροστά στην καμπάνα.",
           fi: "Kuppisordiino pyöristää terävyyden savuiseksi pehmeydeksi; big bandin soittajat saavat torvet suorastaan ”puhumaan” avaamalla ja sulkemalla kellotorvea kumisella <em>plungerilla</em>.",
-          pt: "A surdina cup arredonda o brilho em uma maciez esfumaçada; na big band, os metais literalmente “falam” quando um <em>plunger</em> de borracha abre e fecha a campana."
+          pt: "A surdina cup arredonda o brilho em uma maciez esfumaçada; na big band, os metais literalmente “falam” quando um <em>plunger</em> de borracha abre e fecha a campana.",
+          ja: "カップミュートは、鋭さを丸めて、くすんだやわらかい音にします。ビッグバンドの奏者は、ゴムの<em>プランジャー</em>をベルにかぶせたり開いたりして、楽器に「しゃべらせ」ます。"
         })
       }
     ],
@@ -999,7 +1046,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Öppen trumpet",
           el: "Τρομπέτα χωρίς σουρντίνα",
           fi: "Avoin trumpetti",
-          pt: "Trompete aberto"
+          pt: "Trompete aberto",
+          ja: "ミュートなしのトランペット"
         }),
         style: "trumpet",
         notes: "G4,C5,E5,G5",
@@ -1025,7 +1073,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Straight mute (rak)",
           el: "Straight mute (κοφτερή)",
           fi: "Straight mute (terävä)",
-          pt: "Surdina straight (afiada)"
+          pt: "Surdina straight (afiada)",
+          ja: "ストレートミュート（鋭い）"
         }),
         style: "brass-mute",
         notes: "G4,C5,E5,G5",
@@ -1051,7 +1100,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           sv: "Harmon- / wah-wah-sordin",
           el: "Harmon / wah-wah mute",
           fi: "Harmon- / wah-wah-sordiino",
-          pt: "Surdina Harmon / wah-wah"
+          pt: "Surdina Harmon / wah-wah",
+          ja: "ハーマン／ワウワウミュート"
         }),
         style: "brass-wah",
         notes: "G4,Bb4,C5,G4",

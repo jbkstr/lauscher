@@ -22,7 +22,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Trumset • djupt fundament",
       el: "Ντραμς • Χαμηλή βάση",
       fi: "Rummut • Matala perusta",
-      pt: "Bateria • base do grave"
+      pt: "Bateria • base do grave",
+      ja: "ドラムセット • 低音の土台"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -42,7 +43,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Bastrumma / kick",
       el: "Μπάσο τύμπανο / kick",
       fi: "Basari (bassorumpu)",
-      pt: "Bumbo (kick)"
+      pt: "Bumbo (kick)",
+      ja: "バスドラム／キック"
     }),
     role: text({
       "de": "Schwerpunkt & Druck (Tieffrequenz ~50–120 Hz)",
@@ -61,7 +63,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Tyngd & tryck i magen (botten ~50–120 Hz)",
       el: "Βάρος και χτύπος στο στήθος (χαμηλή ζώνη ~50–120 Hz)",
       fi: "Paino ja isku rinnassa (matala kaista  50–120 Hz)",
-      pt: "Peso e impacto no peito (grave  50–120 Hz)"
+      pt: "Peso e impacto no peito (grave  50–120 Hz)",
+      ja: "重さと、胸に響く衝撃（低域、約50〜120 Hz）"
     }),
     earTip: text({
       "de": "Tiefer, trockener Brustkorb-Stoß auf den schweren Zählzeiten – bildet zusammen mit dem Bass das Fundament.",
@@ -80,7 +83,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Djup, torr duns på de tunga slagen. Tillsammans med basen bildar den grunden.",
       el: "Βαθύς, στεγνός χτύπος που τον νιώθεις στο στήθος στους ισχυρούς χτύπους. Μαζί με το μπάσο φτιάχνει τη χαμηλή βάση.",
       fi: "Syvä, kuiva tömähdys painollisilla iskuilla – muodostaa yhdessä basson kanssa pohjan.",
-      pt: "Golpe profundo e seco nos tempos fortes. Forma com o baixo a base do grave."
+      pt: "Golpe profundo e seco nos tempos fortes. Forma com o baixo a base do grave.",
+      ja: "強い拍に鳴る、深く乾いた衝撃です。ベースと溶け合って、低音の土台を作ります。"
     }),
     desc: text({
       "de": "Die größte Trommel des Schlagzeugs wird mit dem Fußpedal gespielt. Sie verankert schwere Zählzeiten (oft 1 & 3 oder als durchgehender 4-on-the-Floor-Puls in Dance/House) und bildet gemeinsam mit dem Bass das Fundament.",
@@ -99,7 +103,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Den största trumman i setet, spelas med fotpedal. Markerar de tunga slagen (oftast 1 & 3, eller jämnt på alla fyra i dansmusik) och låser tajt ihop med basen.",
       el: "Το πιο μεγάλο τύμπανο του σετ, παίζεται με πεντάλ. Κρατά τους ισχυρούς χτύπους (συνήθως 1 και 3 ή σταθερά και τους τέσσερις στη χορευτική μουσική) και κλειδώνει στενά με το μπάσο.",
       fi: "Rumpusetin suurin rumpu, jota soitetaan jalkapedaalilla. Ankkuroi painolliset iskut (yleensä 1 ja 3 tai tanssimusiikissa tasaisen sykkeen joka iskulla) ja lukittuu tiiviisti basson kanssa.",
-      pt: "O maior tambor da bateria, tocado com pedal. Ancora os tempos fortes (geralmente 1 e 3, ou todos os tempos na música eletrônica de pista) e se encaixa com o baixo."
+      pt: "O maior tambor da bateria, tocado com pedal. Ancora os tempos fortes (geralmente 1 e 3, ou todos os tempos na música eletrônica de pista) e se encaixa com o baixo.",
+      ja: "ドラムセットでいちばん大きな太鼓で、足のペダルで鳴らします。強い拍（たいてい1と3、ダンス音楽では一定の4つ打ち）を支え、ベースとぴったりかみ合います。"
     }),
     rhythmKey: "inst-kick",
     btnLabel: text({
@@ -119,7 +124,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på bastrummans puls",
       el: "Άκου τον παλμό του kick",
       fi: "Kuuntele basarin syke",
-      pt: "Ouvir a base do bumbo"
+      pt: "Ouvir a base do bumbo",
+      ja: "キックの拍を聴く"
     })
   },
   {
@@ -142,7 +148,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Trumset • backbeat",
       el: "Ντραμς • Backbeat",
       fi: "Rummut • Backbeat",
-      pt: "Bateria • estalo do backbeat"
+      pt: "Bateria • estalo do backbeat",
+      ja: "ドラムセット • バックビートの一打"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -162,7 +169,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Virveltrumma",
       el: "Snare",
       fi: "Virveli (pikkurumpu)",
-      pt: "Caixa (snare)"
+      pt: "Caixa (snare)",
+      ja: "スネアドラム"
     }),
     role: text({
       "de": "Klarer Akzent auf Zählzeit 2 & 4",
@@ -181,7 +189,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Tydlig accent på slag 2 & 4",
       el: "Καθαρός τονισμός στους χτύπους 2 και 4",
       fi: "Selkeä aksentti iskuilla 2 ja 4",
-      pt: "Acento nítido nos tempos 2 e 4"
+      pt: "Acento nítido nos tempos 2 e 4",
+      ja: "2・4拍目の鋭いアクセント"
     }),
     earTip: text({
       "de": "Kurzer, peitschender Teppich-Knall mitten im Frequenzbild – gibt fast jedem Pop- und Rock-Beat seinen Halt.",
@@ -200,7 +209,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Kort, piskande smäll mitt i mixen. Ger nästan alla pop- och rockbeats sin ryggrad.",
       el: "Κοφτό, σύντομο σκάσιμο ακριβώς στη μέση της μίξης, η ραχοκοκαλιά σχεδόν κάθε ρυθμού στην ποπ και στο ροκ.",
       fi: "Lyhyt, läiskähtävä metallilankojen isku aivan miksin keskellä – lähes jokaisen pop- ja rockbiitin selkäranka.",
-      pt: "Estalo curto de esteira, bem no meio da mix. Dá a espinha dorsal a quase todo beat de pop e rock."
+      pt: "Estalo curto de esteira, bem no meio da mix. Dá a espinha dorsal a quase todo beat de pop e rock.",
+      ja: "ミックスのちょうどまん中で鳴る、短く鞭のような音です。ほとんどのポップスやロックのビートの背骨になります。"
     }),
     desc: text({
       "de": "Unter dem Resonanzfell liegt ein gespannter Metall-Snareteppich. Er erzeugt beim Anschlag das scharfe, knackige Rauschen – ideal für den Pop/Rock-Backbeat, leise Ghost Notes und schnelle Wirbel.",
@@ -219,7 +229,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Metallsejaren spänd över det undre skinnet surrar vid slaget och ger den skarpa smällen i pop och rock, diskreta ghost notes och tajta virvlar.",
       el: "Μεταλλικά σύρματα τεντωμένα στην κάτω μεμβράνη πάλλονται σε κάθε χτύπημα και δίνουν το χαρακτηριστικό σκάσιμο της ποπ και του ροκ, λεπτές ghost notes και σφιχτά ρολαρίσματα.",
       fi: "Alakalvoa vasten pingotetut metalliset virvelilangat surisevat iskusta kalvoa vasten. Niistä syntyvät popin ja rockin terävä läiskähdys, hienovaraiset haamunuotit ja tiiviit pärinät.",
-      pt: "A esteira de fios de metal esticada sob a pele de baixo vibra a cada golpe e cria o estalo afiado do pop/rock, ghost notes sutis e rufos fechados."
+      pt: "A esteira de fios de metal esticada sob a pele de baixo vibra a cada golpe e cria o estalo afiado do pop/rock, ghost notes sutis e rufos fechados.",
+      ja: "太鼓の底に張られた金属の響き線が、打つたびに震えます。ポップスやロックの鋭い音、かすかなゴーストノート、細かなロールを生み出します。"
     }),
     rhythmKey: "inst-snare",
     btnLabel: text({
@@ -239,7 +250,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på virvelslag & virvel",
       el: "Άκου snare και ρολάρισμα",
       fi: "Kuuntele virveli ja pärinä",
-      pt: "Ouvir caixa e rufo"
+      pt: "Ouvir caixa e rufo",
+      ja: "スネアとロールを聴く"
     })
   },
   {
@@ -262,7 +274,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Trumset • cymbaler",
       el: "Ντραμς • Πιατίνια",
       fi: "Rummut • Iskujen jako",
-      pt: "Bateria • subdivisões"
+      pt: "Bateria • subdivisões",
+      ja: "ドラムセット • 細かな分割"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -282,7 +295,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Hi-hat & cymbaler (ride / crash)",
       el: "Hi-hat και πιατίνια (ride / crash)",
       fi: "Hi-hat ja symbaalit (ride / crash)",
-      pt: "Chimbal e pratos (condução / ataque)"
+      pt: "Chimbal e pratos (condução / ataque)",
+      ja: "ハイハットとシンバル（ライド／クラッシュ）"
     }),
     role: text({
       "de": "Feinste Unterteilung & Formteile",
@@ -301,7 +315,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Fin underdelning & markering av delar",
       el: "Λεπτή υποδιαίρεση και σήματα για τα μέρη",
       fi: "Tarkka jako ja osien merkit",
-      pt: "Subdivisão fina e mudança de seção"
+      pt: "Subdivisão fina e mudança de seção",
+      ja: "細かな刻みと場面の合図"
     }),
     earTip: text({
       "de": "Silbriges, helles Zischen ganz oben im Klangbild – geschlossen kurz und präzise, geöffnet rauschend-breit.",
@@ -320,7 +335,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Silvrigt, ljust skimmer högst upp i spektrumet. Stängd är den tajt och kort, öppen bred och frasande.",
       el: "Ασημένια, φωτεινή λάμψη στην κορυφή του φάσματος: κλειστό σφιχτό και κοφτό, ανοιχτό πλατύ και θορυβώδες.",
       fi: "Hopeinen, kirkas hohde taajuusalueen yläreunassa – suljettuna tiivis ja napakka, avoimena leveä ja roiskuva.",
-      pt: "Brilho prateado e claro no topo do espectro: seco e nítido fechado, largo e espalhado aberto."
+      pt: "Brilho prateado e claro no topo do espectro: seco e nítido fechado, largo e espalhado aberto.",
+      ja: "周波数のいちばん上で、銀色に明るくきらめきます。閉じるときりっと短く、開くと広がりのある音になります。"
     }),
     desc: text({
       "de": "Zwei mit dem Pedal aufeinanderliegende Becken (Hi-Hat) zählen durchlaufende Achtel oder Sechzehntel. Ein großes Ride-Becken trägt oft den federnden Jazz-Puls, während das Crash-Becken dramatisch den neuen Refrain einläutet.",
@@ -339,7 +355,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Två cymbaler som styrs med foten (hi-hat) tickar flytande åttondelar eller sextondelar. Den stora ridecymbalen bär jazzens skimrande swing, och crashcymbaler tänder refrängens första slag.",
       el: "Δύο πιατίνια με πεντάλ (hi-hat) μετρούν συνεχή όγδοα ή δέκατα έκτα. Το μεγάλο ride κρατά το λαμπερό swing της τζαζ, ενώ τα crash ανάβουν την αρχή του ρεφρέν.",
       fi: "Kaksi jalalla ohjattavaa symbaalia (hi-hat) naksuttaa virtaavia kahdeksas- tai kuudestoistaosia. Suuri ride-symbaali kantaa jazzin hohtavaa swingiä, ja crash-symbaalit sytyttävät kertosäkeen ykkösen.",
-      pt: "Dois pratos controlados pelo pé (chimbal) marcam colcheias ou semicolcheias contínuas. O grande prato de condução leva o swing cintilante do jazz, e os pratos de ataque incendeiam o primeiro tempo do refrão."
+      pt: "Dois pratos controlados pelo pé (chimbal) marcam colcheias ou semicolcheias contínuas. O grande prato de condução leva o swing cintilante do jazz, e os pratos de ataque incendeiam o primeiro tempo do refrão.",
+      ja: "足で操作する2枚のシンバル（ハイハット）が、流れるような8分や16分を刻みます。大きなライドシンバルはジャズのスウィングを運び、クラッシュシンバルはサビの始まりを輝かせます。"
     }),
     rhythmKey: "inst-hat",
     btnLabel: text({
@@ -359,7 +376,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på hi-hatpuls",
       el: "Άκου τον παλμό του hi-hat",
       fi: "Kuuntele hi-hatin jako",
-      pt: "Ouvir a subdivisão do chimbal"
+      pt: "Ouvir a subdivisão do chimbal",
+      ja: "ハイハットの刻みを聴く"
     })
   },
   {
@@ -382,7 +400,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Trumset • melodiska fills",
       el: "Ντραμς • Μελωδικά γεμίσματα",
       fi: "Rummut • Melodiset fillit",
-      pt: "Bateria • viradas melódicas"
+      pt: "Bateria • viradas melódicas",
+      ja: "ドラムセット • 旋律的なフィル"
     }),
     tagClass: "tag-peach",
     name: text({
@@ -402,7 +421,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Pukor (häng- & golvpuka)",
       el: "Τομ (κρεμαστά και επιδαπέδιο)",
       fi: "Tom-rummut (pikku- ja lattiatomit)",
-      pt: "Tons e surdo"
+      pt: "Tons e surdo",
+      ja: "タム（ラックタムとフロアタム）"
     }),
     role: text({
       "de": "Übergänge, Fills & Rollen",
@@ -421,7 +441,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Övergångar, fills & rullande löpningar",
       el: "Περάσματα, γεμίσματα και ρολαρίσματα",
       fi: "Siirtymät, fillit ja vyöryt",
-      pt: "Transições, viradas e rufos descendentes"
+      pt: "Transições, viradas e rufos descendentes",
+      ja: "つなぎ、フィル、転がるようなロール"
     }),
     earTip: text({
       "de": "Runde, hohle Trommelschläge ohne Rascheln, die in Stufen von hoch nach tief abfallen.",
@@ -440,7 +461,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Runda, ihåliga trumslag utan surrande sejare, som faller stegvis från högt till lågt.",
       el: "Στρογγυλά, κούφια χτυπήματα χωρίς σύρματα, που κατεβαίνουν σαν σκάλα από ψηλά προς τα χαμηλά.",
       fi: "Pyöreitä, onttoja iskuja ilman virvelin surinaa, laskeutuvat portaittain korkeasta matalaan.",
-      pt: "Golpes redondos e ocos, sem o zumbido da esteira, em degraus do agudo ao grave."
+      pt: "Golpes redondos e ocos, sem o zumbido da esteira, em degraus do agudo ao grave.",
+      ja: "響き線の音がない、丸く空洞のある太鼓の音です。高い音から低い音へ、段階的に下がっていきます。"
     }),
     desc: text({
       "de": "Mehrere unterschiedlich groß gestimmte Trommeln ohne Snareteppich. Sie erzeugen einen warmen, tonhaften Fall von hoch nach tief für Übergänge vor dem Refrain.",
@@ -459,7 +481,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Trummor i olika storlekar utan sejare. Stämda från högt till lågt rullar de nedåt i tonhöjd och leder från versen till refrängen.",
       el: "Τύμπανα σε διαφορετικά μεγέθη, χωρίς σύρματα από κάτω. Κουρδισμένα από ψηλά προς τα χαμηλά, οδηγούν από το κουπλέ στο ρεφρέν.",
       fi: "Erikokoisia rumpuja ilman virvelilankoja. Korkeasta matalaan viritettyinä ne vyöryvät alaspäin ja yhdistävät säkeistön kertosäkeeseen.",
-      pt: "Tambores de vários tamanhos, sem esteira. Afinados do agudo ao grave, descem em cascata e ligam a estrofe ao refrão."
+      pt: "Tambores de vários tamanhos, sem esteira. Afinados do agudo ao grave, descem em cascata e ligam a estrofe ao refrão.",
+      ja: "響き線のない、大きさの違う太鼓です。高い音から低い音へ調律されていて、転がるように下がりながら、Aメロからサビへつなぎます。"
     }),
     rhythmKey: "inst-toms",
     btnLabel: text({
@@ -479,7 +502,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på ett pukfill",
       el: "Άκου γέμισμα με τομ",
       fi: "Kuuntele tom-filli",
-      pt: "Ouvir virada de tons"
+      pt: "Ouvir virada de tons",
+      ja: "タムのフィルを聴く"
     })
   },
   {
@@ -502,7 +526,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Handslagverk • allround",
       el: "Κρουστά χεριού • Για όλα",
       fi: "Käsirummut • Monitaituri",
-      pt: "Percussão de mão • versátil"
+      pt: "Percussão de mão • versátil",
+      ja: "手で叩く打楽器 • 万能選手"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -522,7 +547,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Cajón (lådtrumma)",
       el: "Καχόν (ξύλινο κουτί)",
       fi: "Cajón (laatikkorumpu)",
-      pt: "Cajón"
+      pt: "Cajón",
+      ja: "カホン（箱型の太鼓）"
     }),
     role: text({
       "de": "Mobiles Mini-Schlagzeug für Akustik-Sets",
@@ -541,7 +567,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Bärbart akustiskt minitrumset",
       el: "Φορητό ακουστικό μίνι σετ",
       fi: "Kannettava akustinen minirumpusetti",
-      pt: "Minibateria acústica portátil"
+      pt: "Minibateria acústica portátil",
+      ja: "持ち運べるアコースティックなミニドラム"
     }),
     earTip: text({
       "de": "Wechsel aus warmem, holzigem Bass-Pochen (Mitte) und trockenem Holz-Snare-Klaps (oberer Rand).",
@@ -560,7 +587,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Växlar mellan varm, träig basduns i mitten och torr virvelsmäll nära överkanten.",
       el: "Εναλλαγή ανάμεσα σε ζεστό, ξύλινο χαμηλό χτύπο στη μέση και στεγνό χτύπημα τύπου snare κοντά στην επάνω άκρη.",
       fi: "Vuorottelee keskikohdan lämpimän, puumaisen bassotömähdyksen ja yläreunan kuivan, virvelimäisen läpsähdyksen välillä.",
-      pt: "Alterna entre um grave quente e amadeirado no centro e um estalo seco de caixa perto da borda de cima."
+      pt: "Alterna entre um grave quente e amadeirado no centro e um estalo seco de caixa perto da borda de cima.",
+      ja: "中央を叩いた温かく木質の低音と、上のふちを叩いた乾いたスネアのような音が交代します。"
     }),
     desc: text({
       "de": "Eine aus Peru stammende Holzkiste, auf der man sitzt: Schlägt man in die Mitte, entsteht ein tiefer Bassdruck wie bei der Kick; am oberen Rand rascheln eingebaute Saiten oder Teppiche wie eine Snare.",
@@ -579,7 +607,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "En trälåda från Peru som du sitter på. Slag nära mitten ger en djup duns som en bastrumma, och slag på överkanten får sejare på insidan att smattra.",
       el: "Ένα ξύλινο κουτί από το Περού πάνω στο οποίο κάθεσαι: στη μέση δίνει βαθύ χτύπο σαν kick, στην επάνω άκρη ενεργοποιεί τα εσωτερικά σύρματα του snare.",
       fi: "Perusta peräisin oleva puinen laatikkorumpu, jonka päällä istutaan: isku lähelle keskustaa antaa basarimaisen syvän äänen, isku yläreunaan napsauttaa sisällä olevia virvelilankoja.",
-      pt: "Uma caixa de madeira do Peru, sobre a qual a gente se senta: bater perto do centro produz um grave parecido com o bumbo; tocar na borda de cima aciona a esteira interna."
+      pt: "Uma caixa de madeira do Peru, sobre a qual a gente se senta: bater perto do centro produz um grave parecido com o bumbo; tocar na borda de cima aciona a esteira interna.",
+      ja: "ペルー生まれの、またがって座る木の箱です。中央近くを叩くとキックのような低音、上のふちを叩くと内側の響き線が鳴ります。"
     }),
     rhythmKey: "inst-cajon",
     btnLabel: text({
@@ -599,7 +628,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på cajóngroove",
       el: "Άκου γκρουβ με καχόν",
       fi: "Kuuntele cajón-groove",
-      pt: "Ouvir groove de cajón"
+      pt: "Ouvir groove de cajón",
+      ja: "カホンのグルーヴを聴く"
     })
   },
   {
@@ -622,7 +652,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Handslagverk • latin & pop",
       el: "Κρουστά χεριού • Λάτιν και ποπ",
       fi: "Käsirummut • Latin ja pop",
-      pt: "Percussão de mão • latina e pop"
+      pt: "Percussão de mão • latina e pop",
+      ja: "手で叩く打楽器 • ラテンとポップス"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -642,7 +673,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Congas & bongos",
       el: "Κόνγκας και μπόνγκος",
       fi: "Congat ja bongot",
-      pt: "Congas e bongôs"
+      pt: "Congas e bongôs",
+      ja: "コンガとボンゴ"
     }),
     role: text({
       "de": "Rollende Grooves & Verzierungen",
@@ -661,7 +693,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Rullande grooves & utsmyckningar",
       el: "Κυλιστά γκρουβ και στολίδια",
       fi: "Rullaavia grooveja ja napakoita koristeita",
-      pt: "Grooves ondulantes e enfeites precisos"
+      pt: "Grooves ondulantes e enfeites precisos",
+      ja: "転がるグルーヴと、歯切れよい飾り"
     }),
     earTip: text({
       "de": "Warme, klar erkennbare Tonhöhen-Paare aus der Handfläche – rollend und organisch statt metallisch.",
@@ -680,7 +713,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Varma trumpar med tydlig tonhöjd, spelade med händerna. Rullande och organiska i stället för metalliska.",
       el: "Ζεστά ζευγάρια με καθαρό τονικό ύψος, παιγμένα με τα χέρια. Κυλιστά και οργανικά, όχι μεταλλικά.",
       fi: "Lämpimiä, selvästi eri korkeuksille viritettyjä käsin soitettavia pareja – rullaavia ja luonnollisia, ei metallisia.",
-      pt: "Pares quentes, com altura clara, tocados com as mãos. Fluidos e orgânicos em vez de metálicos."
+      pt: "Pares quentes, com altura clara, tocados com as mãos. Fluidos e orgânicos em vez de metálicos.",
+      ja: "手で叩く、温かくはっきりした高さの組太鼓です。金属的ではなく、転がるように自然に響きます。"
     }),
     desc: text({
       "de": "Hohe, paarweise gespielte Handtrommeln aus der afro-kubanischen Musik. Congas liefern warme, singende Tumbao-Patterns; die kleineren Bongos setzen scharfe, hohe Akzente darüber.",
@@ -699,7 +733,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Höga afrokubanska handtrummor i par. Congas bär sjungande, rullande tumbaogrooves, medan de mindre bongotrummorna glittrar ovanför med skarpa, höga accenter.",
       el: "Ψηλά αφροκουβανέζικα τύμπανα σε ζευγάρια. Οι κόνγκας κρατούν τραγουδιστά, κυλιστά γκρουβ tumbao, ενώ τα μικρότερα μπόνγκος λάμπουν από πάνω με ψηλούς, κοφτούς τονισμούς.",
       fi: "Afrokuubalaisia käsirumpupareja. Congat kantavat laulavia, rullaavia tumbao-grooveja, ja pienemmät bongot kimaltelevat niiden yllä terävin, korkein aksentein.",
-      pt: "Tambores afro-cubanos em pares. As congas levam grooves de tumbao cantantes e ondulantes, enquanto os bongôs, menores, brilham por cima com acentos agudos."
+      pt: "Tambores afro-cubanos em pares. As congas levam grooves de tumbao cantantes e ondulantes, enquanto os bongôs, menores, brilham por cima com acentos agudos.",
+      ja: "アフロ・キューバ音楽の、背の高い組太鼓です。コンガは歌うように転がるトゥンバオのグルーヴを支え、小さなボンゴは、その上で鋭く高いアクセントをきらめかせます。"
     }),
     rhythmKey: "inst-conga",
     btnLabel: text({
@@ -719,7 +754,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på congatumbao",
       el: "Άκου tumbao στις κόνγκας",
       fi: "Kuuntele congan tumbao",
-      pt: "Ouvir tumbao de conga"
+      pt: "Ouvir tumbao de conga",
+      ja: "コンガのトゥンバオを聴く"
     })
   },
   {
@@ -742,7 +778,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Handslagverk & orkester",
       el: "Κρουστά χεριού και ορχήστρας",
       fi: "Käsirummut ja orkesteri",
-      pt: "Percussão de mão e orquestra"
+      pt: "Percussão de mão e orquestra",
+      ja: "手とオーケストラの打楽器"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -762,7 +799,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Djembe, darbuka & orkesterpukor",
       el: "Τζέμπε, νταρμπούκα και τύμπανι",
       fi: "Djembe, darbuka ja patarummut",
-      pt: "Djembê, derbak e tímpanos"
+      pt: "Djembê, derbak e tímpanos",
+      ja: "ジャンベ、ダルブッカ、ティンパニ"
     }),
     role: text({
       "de": "Dynamik von flüsterleise bis Orchesterdonner",
@@ -781,7 +819,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Dynamik från viskning till åska",
       el: "Δυναμική από ψίθυρο ως βροντή",
       fi: "Dynamiikka kuiskauksesta ukkoseen",
-      pt: "Dinâmica do sussurro ao trovão"
+      pt: "Dinâmica do sussurro ao trovão",
+      ja: "ささやきから雷鳴までの強弱"
     }),
     earTip: text({
       "de": "Peitschende Höhen neben sattem Tiefen-Boom; bei Pauken hörst du sogar eine eindeutige musikalische Tonhöhe.",
@@ -800,7 +839,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Piskande höga slag bredvid en fyllig djup duns. På pukor hör du till och med en klar, bestämd tonhöjd.",
       el: "Κοφτά ψηλά χτυπήματα δίπλα σε γεμάτα χαμηλά. Στα τύμπανι ακούς ακόμη και καθαρό, ορισμένο τονικό ύψος.",
       fi: "Läiskähtäviä korkeita iskuja ja täyteläinen matala bassoääni; patarummuista kuulee jopa selvän, määrätyn sävelkorkeuden.",
-      pt: "Slaps agudos e estalados ao lado de graves cheios. Nos tímpanos, dá para ouvir até uma altura musical definida."
+      pt: "Slaps agudos e estalados ao lado de graves cheios. Nos tímpanos, dá para ouvir até uma altura musical definida.",
+      ja: "鞭のような高い音と、豊かな低音。ティンパニでは、はっきりした音の高さまで聞こえます。"
     }),
     desc: text({
       "de": "Kelchtrommeln wie die westafrikanische Djembe verbinden extrem tiefe Bassschläge mit peitschenden Slaps. Im Sinfonieorchester geben stimmbare Kesselpauken rhythmischen Schlägen zusätzlich einen klaren musikalischen Ton.",
@@ -819,7 +859,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Bägarformade trummor som västafrikansk djembe förenar djupa bastoner med smällande slaps. I symfoniorkestern ger pedalstämda pukor dånande rytmer en bestämd tonhöjd.",
       el: "Τύμπανα σε σχήμα ποτηριού, όπως το δυτικοαφρικανικό τζέμπε, ενώνουν βαθιά μπάσα με χτυπήματα που σκάνε. Στη συμφωνική ορχήστρα τα τύμπανι με πεντάλ προσθέτουν καθαρό τονικό ύψος σε ρυθμούς σαν βροντή.",
       fi: "Pikarin muotoisissa rummuissa, kuten länsiafrikkalaisessa djembessä, yhdistyvät syvä bassoääni ja läiskähtävät iskut. Sinfoniaorkesterissa pedaaleilla viritettävät patarummut lisäävät jylinään selvän sävelkorkeuden.",
-      pt: "Tambores em forma de cálice, como o djembê da África Ocidental, unem graves profundos a slaps estalados. Na orquestra sinfônica, os tímpanos, afinados com pedal, somam altura definida a ritmos trovejantes."
+      pt: "Tambores em forma de cálice, como o djembê da África Ocidental, unem graves profundos a slaps estalados. Na orquestra sinfônica, os tímpanos, afinados com pedal, somam altura definida a ritmos trovejantes.",
+      ja: "西アフリカのジャンベのような杯型の太鼓は、深い低音と鋭い高音を合わせもちます。交響楽団では、ペダルで調律するティンパニが、雷のようなリズムにはっきりした音の高さを加えます。"
     }),
     rhythmKey: "inst-djembe-timpani",
     btnLabel: text({
@@ -839,7 +880,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på djembe & pukor",
       el: "Άκου τζέμπε και τύμπανι",
       fi: "Kuuntele djembe ja patarummut",
-      pt: "Ouvir djembê e tímpanos"
+      pt: "Ouvir djembê e tímpanos",
+      ja: "ジャンベとティンパニを聴く"
     })
   },
   {
@@ -862,7 +904,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Stavspel • melodiskt slagverk",
       el: "Κρουστά με μπαγκέτες • Μελωδικά",
       fi: "Laattasoittimet • Melodia",
-      pt: "Teclados de percussão • melódicos"
+      pt: "Teclados de percussão • melódicos",
+      ja: "鍵盤打楽器 • 旋律的"
     }),
     tagClass: "tag-lilac",
     name: text({
@@ -882,7 +925,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Marimba, xylofon, vibrafon & klockspel",
       el: "Μαρίμπα, ξυλόφωνο, βιμπράφωνο και μεταλλόφωνο",
       fi: "Marimba, ksylofoni, vibrafoni ja kellopeli",
-      pt: "Marimba, xilofone, vibrafone e glockenspiel"
+      pt: "Marimba, xilofone, vibrafone e glockenspiel",
+      ja: "マリンバ、シロフォン、ヴィブラフォン、グロッケンシュピール"
     }),
     role: text({
       "de": "Rhythmus mit vollständiger Melodie & Akkorden",
@@ -901,7 +945,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Rytm med hela melodier & ackord",
       el: "Ρυθμός μαζί με μελωδία και συγχορδίες",
       fi: "Rytmiä, melodiaa ja sointuja",
-      pt: "Ritmo com melodia e acordes completos"
+      pt: "Ritmo com melodia e acordes completos",
+      ja: "リズムに、旋律と和音まで"
     }),
     earTip: text({
       "de": "Marimba klingt warm-holzig und kurz; Vibraphon schimmert metallisch-weich mit schwebendem Motor-Tremolo.",
@@ -920,7 +965,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Marimban låter varm, träig och kort. Vibrafonen skimrar mjukt och metalliskt med ett svävande motortremolo.",
       el: "Η μαρίμπα ακούγεται ζεστή, ξύλινη και κοντή. Το βιμπράφωνο λάμπει απαλά και μεταλλικά με το αιωρούμενο tremolo του κινητήρα του.",
       fi: "Marimba kuulostaa lämpimältä, puumaiselta ja lyhyeltä; vibrafoni hohtaa pehmeästi ja metallisesti moottorin leijuvassa tremolossa.",
-      pt: "A marimba soa quente, amadeirada e curta; o vibrafone cintila macio e metálico, com um tremolo de motor flutuante."
+      pt: "A marimba soa quente, amadeirada e curta; o vibrafone cintila macio e metálico, com um tremolo de motor flutuante.",
+      ja: "マリンバは温かく木質で短い音。ヴィブラフォンは、漂うようなトレモロをともない、やわらかく金属的にきらめきます。"
     }),
     desc: text({
       "de": "Wie eine Klaviatur angeordnete Holz- oder Metallplatten, meist mit Resonanzröhren darunter (das Glockenspiel kommt ohne aus). <strong>Marimba</strong> (tief, warm) und <strong>Xylophon</strong> (hell, trocken) bestehen aus Hartholz; <strong>Vibraphon</strong> (mit Haltepedal & Motor-Tremolo, beliebt im Jazz) und <strong>Glockenspiel</strong> aus Metall.",
@@ -939,7 +985,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Stavar av trä eller metall ligger som en pianoklaviatur ovanför resonansrör. <strong>Marimba</strong> (djup, varm) och <strong>xylofon</strong> (ljus, torr) är av hårt trä, medan <strong>vibrafon</strong> (med pedal &amp; motortremolo, älskad i jazz) och <strong>klockspel</strong> är av metall.",
       el: "Ξύλινες ή μεταλλικές ράβδοι σε διάταξη πιάνου πάνω από ηχητικούς σωλήνες. <strong>Μαρίμπα</strong> (βαθιά, ζεστή) και <strong>ξυλόφωνο</strong> (φωτεινό, στεγνό) είναι από σκληρό ξύλο, <strong>βιμπράφωνο</strong> (με πεντάλ και tremolo από κινητήρα, αγαπημένο στην τζαζ) και <strong>μεταλλόφωνο</strong> από μέταλλο.",
       fi: "Puu- tai metallilaattoja, jotka on järjestetty kuin pianon koskettimet kaikuputkien ylle. <strong>Marimba</strong> (syvä, lämmin) ja <strong>ksylofoni</strong> (kirkas, kuiva) ovat kovapuuta; <strong>vibrafoni</strong> (kaikupedaali ja moottorin tremolo, jazzin rakastama) ja <strong>kellopeli</strong> ovat metallia.",
-      pt: "Lâminas de madeira ou metal dispostas como um teclado de piano sobre tubos ressonadores. A <strong>marimba</strong> (grave, quente) e o <strong>xilofone</strong> (claro, seco) são de madeira dura; o <strong>vibrafone</strong> (com pedal de sustentação &amp; tremolo de motor, querido no jazz) e o <strong>glockenspiel</strong> são de metal."
+      pt: "Lâminas de madeira ou metal dispostas como um teclado de piano sobre tubos ressonadores. A <strong>marimba</strong> (grave, quente) e o <strong>xilofone</strong> (claro, seco) são de madeira dura; o <strong>vibrafone</strong> (com pedal de sustentação &amp; tremolo de motor, querido no jazz) e o <strong>glockenspiel</strong> são de metal.",
+      ja: "ピアノの鍵盤のように並んだ木や金属の板の下に、共鳴管があります。<strong>マリンバ</strong>（低く温かい）と<strong>シロフォン</strong>（明るく乾いた）は堅い木、<strong>ヴィブラフォン</strong>（ペダルとモーターのトレモロつき、ジャズで大人気）と<strong>グロッケンシュピール</strong>（鉄琴）は金属でできています。"
     }),
     demos: [
       {
@@ -960,7 +1007,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
           sv: "Marimba (träarpeggio)",
           el: "Μαρίμπα (ξύλινος αρπισμός)",
           fi: "Marimba (puinen murtosointu)",
-          pt: "Marimba (arpejo de madeira)"
+          pt: "Marimba (arpejo de madeira)",
+          ja: "マリンバ（木のアルペジオ）"
         }),
         style: "marimba",
         notes: "C4,E4,G4,B4,C5,G4,E4,C4",
@@ -986,7 +1034,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
           sv: "Vibrafon (jazzskimmer)",
           el: "Βιμπράφωνο (λάμψη της τζαζ)",
           fi: "Vibrafoni (jazzin hohde)",
-          pt: "Vibrafone (brilho de jazz)"
+          pt: "Vibrafone (brilho de jazz)",
+          ja: "ヴィブラフォン（ジャズのきらめき）"
         }),
         style: "vibraphone",
         notes: "F4,A4,C5,E5,G5",
@@ -1016,7 +1065,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Taktpinnar • trä",
       el: "Κρατά τον χρόνο • Ξύλο",
       fi: "Tahdinpitäjä • Puu",
-      pt: "Marcação do tempo • madeira"
+      pt: "Marcação do tempo • madeira",
+      ja: "リズムの基準 • 木"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -1036,7 +1086,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Claves & woodblock",
       el: "Κλάβες και woodblock",
       fi: "Claves ja puublokki",
-      pt: "Claves e bloco de madeira"
+      pt: "Claves e bloco de madeira",
+      ja: "クラベスとウッドブロック"
     }),
     role: text({
       "de": "Durchdringender Kompass-Klick",
@@ -1055,7 +1106,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Genomträngande klick som håller kursen",
       el: "Διαπεραστικό κλικ-πυξίδα",
       fi: "Läpitunkeva ajoituksen kompassi",
-      pt: "Bússola rítmica que atravessa tudo"
+      pt: "Bússola rítmica que atravessa tudo",
+      ja: "くっきりと正確なタイミングの羅針盤"
     }),
     earTip: text({
       "de": "Extrem trockener, hoher Holz-Klick ohne Nachhall, der selbst durch laute Bläsersätze schneidet.",
@@ -1074,7 +1126,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Extremt torrt, högt träklick utan efterklang, som skär rakt igenom även den starkaste blåssektion.",
       el: "Εντελώς στεγνό, ψηλό ξύλινο κλικ χωρίς ουρά, που περνά ακόμη και μέσα από τα πιο δυνατά πνευστά.",
       fi: "Erittäin kuiva, korkea puun naksahdus ilman jälkisointia, leikkaa läpi voimakkaimmastakin puhallinsektiosta.",
-      pt: "Clique de madeira agudo e ultrasseco, sem cauda, que atravessa até o naipe de sopros mais forte."
+      pt: "Clique de madeira agudo e ultrasseco, sem cauda, que atravessa até o naipe de sopros mais forte.",
+      ja: "余韻のない、とても乾いた高い木の音です。大音量のホーンセクションの中でも、まっすぐ抜けて聞こえます。"
     }),
     desc: text({
       "de": "Zwei trockene Hartholz-Stäbe, die aufeinandergeschlagen werden. Trotz winziger Größe schneidet ihr heller Klick durch jede volle Bigband – in Salsa und Latin bildet die berühmte 3–2 Son-Clave das Rückgrat des ganzen Songs.",
@@ -1093,7 +1146,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Två välklingande pinnar av hårt trä slås mot varandra. De ryms i handen, men det ljusa klicket skär genom ett helt storband. De bildar 3–2-son-clave, ryggraden i salsa och latingroove.",
       el: "Δύο σκληρά ξύλα που χτυπιούνται μεταξύ τους. Χωρούν στο χέρι, αλλά ο φωτεινός τους ήχος διαπερνά μια ολόκληρη big band. Είναι η ραχοκοκαλιά της son clave 3–2 στη σάλσα και στα λάτιν γκρουβ.",
       fi: "Kaksi soivaa kovapuista kapulaa lyödään yhteen. Vaikka ne mahtuvat käteen, niiden kirkas naksahdus kuuluu koko big bandin läpi – niiden 3–2 son clave on salsan ja latingrooven selkäranka.",
-      pt: "Dois bastões ressonantes de madeira dura batidos um no outro. Cabem em uma mão, mas seu estalo claro atravessa uma big band inteira e forma a espinha dorsal da salsa e do groove latino: a clave de son 3–2."
+      pt: "Dois bastões ressonantes de madeira dura batidos um no outro. Cabem em uma mão, mas seu estalo claro atravessa uma big band inteira e forma a espinha dorsal da salsa e do groove latino: a clave de son 3–2.",
+      ja: "打ち合わせて鳴らす、よく響く2本の堅い木の棒です。片手に収まる小ささでも、明るい音がビッグバンド全体を突き抜けます。サルサやラテンのグルーヴの背骨、3–2のソン・クラーベを刻みます。"
     }),
     rhythmKey: "inst-clave",
     btnLabel: text({
@@ -1113,7 +1167,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på 3–2-son-clave",
       el: "Άκου τη son clave 3–2",
       fi: "Kuuntele 3–2 son clave",
-      pt: "Ouvir a clave de son 3–2"
+      pt: "Ouvir a clave de son 3–2",
+      ja: "3–2ソン・クラーベを聴く"
     })
   },
   {
@@ -1136,7 +1191,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Småslagverk • flöde",
       el: "Μικρά κρουστά • Ροή",
       fi: "Pienet lyömäsoittimet • Liike",
-      pt: "Pequena percussão • movimento"
+      pt: "Pequena percussão • movimento",
+      ja: "小物打楽器 • 動き"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -1156,7 +1212,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Shaker, maracas & tamburin",
       el: "Shaker, μαράκες και ντέφι",
       fi: "Shaker, marakassit ja tamburiini",
-      pt: "Shaker, maracas e pandeirola"
+      pt: "Shaker, maracas e pandeirola",
+      ja: "シェイカー、マラカス、タンバリン"
     }),
     role: text({
       "de": "Bewegung, Tempo & Teppich-Gefühl",
@@ -1175,7 +1232,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Rörelse, tempo & mjuk matta",
       el: "Κίνηση προς τα εμπρός και αέρινη υφή",
       fi: "Eteenpäin vievää liikettä ja ilmavaa kudosta",
-      pt: "Movimento, impulso e textura leve"
+      pt: "Movimento, impulso e textura leve",
+      ja: "前へ進む勢いと、軽やかな質感"
     }),
     earTip: text({
       "de": "Gleichmäßiges, feinkörniges Rascheln in den hohen Frequenzen – hält den Puls mühelos in Bewegung.",
@@ -1194,7 +1252,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Jämnt, finkornigt fras i de höga frekvenserna som håller pulsen i glidande rörelse framåt.",
       el: "Σταθερό, λεπτό θρόισμα στις ψηλές συχνότητες, που κρατά τον παλμό σε αβίαστη κίνηση.",
       fi: "Tasaista, hienojakoista kahinaa ylätaajuuksilla, pitää perussykkeen vaivattomasti liikkeessä.",
-      pt: "Chiado constante e fino no agudo, que faz o pulso deslizar sem esforço para a frente."
+      pt: "Chiado constante e fino no agudo, que faz o pulso deslizar sem esforço para a frente.",
+      ja: "高域で均等に鳴る細かな粒の音が、拍を軽やかに前へ運びます。"
     }),
     desc: text({
       "de": "Mit Sand oder Körnern gefüllte Shaker und das Tamburin mit seinen Schellen im Rahmen erzeugen fortlaufende Sechzehntel-Wellen. Beide füllen Lücken zwischen Bassdrum und Snare und verleihen selbst langsamen Stücken sofort Zug nach vorn.",
@@ -1213,7 +1272,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Shakers fyllda med små kulor väver löpande sextondelar som fyller luckorna mellan bastrumma och virvel och ger driv även åt långsamma låtar.",
       el: "Τα shaker με τους κόκκους μέσα υφαίνουν συνεχή δέκατα έκτα που γεφυρώνουν kick και snare και δίνουν αμέσως ώθηση ακόμη και σε αργά κομμάτια.",
       fi: "Helmillä täytetyt shakerit kutovat jatkuvaa kuudestoistaosien virtaa, joka yhdistää basarin ja virvelin iskut ja vie eteenpäin myös hitaassa tempossa.",
-      pt: "Chocalhos cheios de grãos tecem ondas contínuas de semicolcheias, que ligam bumbo e caixa e dão impulso até às músicas lentas."
+      pt: "Chocalhos cheios de grãos tecem ondas contínuas de semicolcheias, que ligam bumbo e caixa e dão impulso até às músicas lentas.",
+      ja: "粒の入ったシェイカーが、途切れない16分音符の波を織りなし、キックとスネアの間をつなぎます。ゆっくりした曲にも、すぐに勢いが生まれます。"
     }),
     rhythmKey: "inst-shaker",
     btnLabel: text({
@@ -1233,7 +1293,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på shakermatta",
       el: "Άκου στρώμα από shaker",
       fi: "Kuuntele shaker-kerros",
-      pt: "Ouvir camada de shaker"
+      pt: "Ouvir camada de shaker",
+      ja: "シェイカーの重なりを聴く"
     })
   },
   {
@@ -1256,7 +1317,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Småslagverk • metall",
       el: "Μικρά κρουστά • Μέταλλο",
       fi: "Pienet lyömäsoittimet • Metalli",
-      pt: "Pequena percussão • metal"
+      pt: "Pequena percussão • metal",
+      ja: "小物打楽器 • 金属"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -1276,7 +1338,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Koskälla, agogô & triangel",
       el: "Cowbell, αγκόγκο και τρίγωνο",
       fi: "Lehmänkello, agogô ja triangeli",
-      pt: "Cowbell, agogô e triângulo"
+      pt: "Cowbell, agogô e triângulo",
+      ja: "カウベル、アゴゴ、トライアングル"
     }),
     role: text({
       "de": "Prägnante Offbeats & Glanzpunkte",
@@ -1295,7 +1358,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Tydliga offbeats & glanspunkter",
       el: "Έντονα off-beat και λαμπεροί τονισμοί",
       fi: "Läpileikkaavia iskujen välejä ja kirkkaita korostuksia",
-      pt: "Contratempos marcantes e acentos claros"
+      pt: "Contratempos marcantes e acentos claros",
+      ja: "よく通る裏拍と、明るいアクセント"
     }),
     earTip: text({
       "de": "Heller, leicht gedämpfter Metall-Anschlag mit markantem Eigenklang – sofort heraushörbar.",
@@ -1314,7 +1378,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Ljust, lätt dämpat metallslag med en omisskännlig klang som hoppar rakt ut ur mixen.",
       el: "Φωτεινό, ελαφρά πνιχτό μεταλλικό χτύπημα με αλάνθαστη αντήχηση, που πετάγεται μέσα από τη μίξη.",
       fi: "Kirkas, hieman vaimennettu metallinen isku, jonka tunnusomainen sointi nousee heti esiin miksistä.",
-      pt: "Golpe metálico claro, levemente abafado, com uma ressonância inconfundível que salta da mix."
+      pt: "Golpe metálico claro, levemente abafado, com uma ressonância inconfundível que salta da mix.",
+      ja: "明るく、少し抑えた金属の一打。独特の響きが、ミックスの中からくっきり浮かび上がります。"
     }),
     desc: text({
       "de": "Helle Metallinstrumente mit starker Durchsetzungskraft – berühmt für Funk-, Disco- und Latin-Riffs oder als zweitöniges Frage-Antwort-Spiel der Agogô-Glocken.",
@@ -1333,7 +1398,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Genomträngande metallfärger, älskade i funk, disco och latinhookar, med agogôklockornas fråga och svar på två toner.",
       el: "Ψηλές μεταλλικές φωνές, αγαπημένες στη funk, στη disco και στα λάτιν hook, όπως και το δίτονο κάλεσμα και απάντηση του αγκόγκο.",
       fi: "Korkeita metalliääniä, joita funk, disko ja latin rakastavat – mukana myös kaksiäänisten agogô-kellojen kutsu ja vastaus.",
-      pt: "Vozes metálicas agudas, presentes no funk, na disco e em ritmos latinos, e também no Brasil: o agogô de duas campânulas do samba e o triângulo do forró."
+      pt: "Vozes metálicas agudas, presentes no funk, na disco e em ritmos latinos, e também no Brasil: o agogô de duas campânulas do samba e o triângulo do forró.",
+      ja: "よく通る金属の音は、ファンク、ディスコ、ラテンのフックで大人気です。2つの高さで呼びかけ合う、アゴゴベルもその1つです。"
     }),
     rhythmKey: "inst-cowbell",
     btnLabel: text({
@@ -1353,7 +1419,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på koskällsriff",
       el: "Άκου ριφ με cowbell",
       fi: "Kuuntele lehmänkelloriffi",
-      pt: "Ouvir riff de cowbell"
+      pt: "Ouvir riff de cowbell",
+      ja: "カウベルのリフを聴く"
     })
   },
   {
@@ -1376,7 +1443,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lätt att missa!",
       el: "Μην τα ξεχνάς!",
       fi: "Älä unohda näitä!",
-      pt: "Não se engane com estes!"
+      pt: "Não se engane com estes!",
+      ja: "これも忘れずに！"
     }),
     tagClass: "tag-sage",
     name: text({
@@ -1396,7 +1464,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Elbas, kontrabas & kompgitarr",
       el: "Μπάσο, κοντραμπάσο και ρυθμική κιθάρα",
       fi: "Bassokitara, kontrabasso ja komppikitara",
-      pt: "Baixo elétrico, contrabaixo e guitarra base"
+      pt: "Baixo elétrico, contrabaixo e guitarra base",
+      ja: "エレキベース、コントラバス、リズムギター"
     }),
     role: text({
       "de": "Die Brücke zwischen Rhythmus & Harmonie",
@@ -1415,7 +1484,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Bryggan mellan rytm & harmonik",
       el: "Η γέφυρα ανάμεσα στον ρυθμό και την αρμονία",
       fi: "Silta rytmin ja harmonian välillä",
-      pt: "A ponte entre ritmo e harmonia"
+      pt: "A ponte entre ritmo e harmonia",
+      ja: "リズムとハーモニーをつなぐ橋"
     }),
     earTip: text({
       "de": "Tiefe Bassnoten rasten exakt auf die Kickdrum ein, während kurze Gitarren-Chords auf 2 & 4 wie eine zweite Snare wirken.",
@@ -1434,7 +1504,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Låga bastoner låser direkt mot bastrumman, medan korta gitarrackord på slag 2 & 4 fungerar som en extra virvel.",
       el: "Οι χαμηλές νότες του μπάσου κλειδώνουν πάνω στο kick, ενώ οι κοφτές συγχορδίες της κιθάρας στο 2 και στο 4 λειτουργούν σαν δεύτερο snare.",
       fi: "Matalat bassosävelet lukittuvat suoraan basariin, ja iskujen 2 ja 4 napakat kitarasoinnut toimivat kuin toinen virveli.",
-      pt: "As notas graves do baixo se encaixam direto no bumbo, e acordes secos de guitarra nos tempos 2 e 4 funcionam como uma segunda caixa."
+      pt: "As notas graves do baixo se encaixam direto no bumbo, e acordes secos de guitarra nos tempos 2 e 4 funcionam como uma segunda caixa.",
+      ja: "低いベース音はキックとぴったり重なり、2・4拍目の歯切れよいギターのコードは、2つ目のスネアのように働きます。"
     }),
     desc: text({
       "de": "Rhythmus entsteht nicht nur auf Trommeln! Bass und Kickdrum bilden in fast jeder Band eine verschweißte Einheit (die „Rhythm Section“), und knackig abgedämpfte Akkorde auf Gitarre oder Clavinet wirken oft wie ein tonales Schlaginstrument.",
@@ -1453,7 +1524,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Groove är inte bara till för trummisar! Bastrumma och bas smälter ihop till kompsektionens motor, och korta dämpade anslag på gitarr eller Clavinet fungerar precis som slagverk med tonhöjd.",
       el: "Το γκρουβ δεν είναι μόνο για ντραμς! Kick και μπάσο γίνονται μαζί ο κινητήρας της ρυθμικής ομάδας, ενώ τα κοφτά, πνιχτά χτυπήματα σε κιθάρα ή clavinet λειτουργούν σαν κρουστά με τονικό ύψος.",
       fi: "Groove ei kuulu vain rumpaleille! Basari ja basso ovat yhdessä rytmiryhmän moottori, ja kitaran tai clavinetin napakat, vaimennetut iskut toimivat kuin sävelletyt lyömäsoittimet.",
-      pt: "Groove não é só para bateristas! Bumbo e baixo formam juntos o motor da seção rítmica, e a batida curta e abafada da guitarra ou do Clavinet funciona como percussão com altura."
+      pt: "Groove não é só para bateristas! Bumbo e baixo formam juntos o motor da seção rítmica, e a batida curta e abafada da guitarra ou do Clavinet funciona como percussão com altura.",
+      ja: "グルーヴはドラムだけのものではありません！ キックとベースがかみ合ってリズム隊の原動力になり、ギターやクラビネットの歯切れよいカッティングは、音の高さをもつ打楽器のように働きます。"
     }),
     ensembleKey: "ens-rhythm-section",
     btnLabel: text({
@@ -1473,7 +1545,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       sv: "Lyssna på hela kompsektionen",
       el: "Άκου τη ρυθμική ομάδα μαζί",
       fi: "Kuuntele rytmiryhmä yhdessä",
-      pt: "Ouvir a seção rítmica junta"
+      pt: "Ouvir a seção rítmica junta",
+      ja: "リズム隊の合奏を聴く"
     })
   }
 ]);

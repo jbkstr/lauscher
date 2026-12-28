@@ -20,7 +20,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     sv: "Guide • Tabulatur",
     el: "Οδηγός • Ταμπλατούρα",
     fi: "Näin se toimii: Tabulatuuri",
-    pt: "Como funciona • Tablatura"
+    pt: "Como funciona • Tablatura",
+    ja: "仕組み • タブ譜"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -39,7 +40,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     sv: "Så fungerar ”Läsa tabbar”",
     el: "Πώς λειτουργεί η «Ανάγνωση ταμπλατούρας»",
     fi: "Näin ”Tabulatuurin luku” toimii",
-    pt: "Como funciona “Ler tablaturas”"
+    pt: "Como funciona “Ler tablaturas”",
+    ja: "「タブ譜を読む」の仕組み"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -58,7 +60,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     sv: "En tabb visar var du ska spela. Här lär du dig att namnge strängen och tonen.",
     el: "Η ταμπλατούρα δείχνει πού πιάνεις. Εδώ μαθαίνεις να λες τη χορδή και τη νότα.",
     fi: "Tabulatuuri näyttää, mistä kohdasta soitat. Täällä opit nimeämään kielen ja sävelen.",
-    pt: "A tablatura mostra onde tocar. Aqui você aprende a dizer o nome da corda e da nota."
+    pt: "A tablatura mostra onde tocar. Aqui você aprende a dizer o nome da corda e da nota.",
+    ja: "タブ譜は、弾く場所を示します。ここでは、弦と音の名前を答えられるようになります。"
   }),
   sections: html({
     de: `
@@ -467,6 +470,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>Praticar sem som</h4>
         <p>Use <strong>Som da nota: ligado/desligado</strong>, acima das respostas, para silenciar a nota depois de cada resposta. <strong>Só ouvir</strong> toca os números um depois do outro e diz a solução.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 最初の数字を見る：</strong>答えるのは、いつも最初の太い数字です。続く薄い数字は、このあとの問題です。</li>
+        <li><strong>2. 答える：</strong>レベル1では弦をタップし、レベル2からは鍵盤で音をタップします。オクターブは問いません。</li>
+        <li><strong>3. 聴く：</strong>正解すると音が鳴り、列が進みます。先に聴きたいときは、<strong>音を聴く</strong>をタップしてください。</li>
+        <li><strong>4. 間違えたとき：</strong>答えまでの数え方が、ステージに表示されます。同じ場所が、あとでもう一度出てきます。</li>
+      </ul>
+
+      <h3>4つのレベル</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>レベル1、線と弦：</strong>いちばん上が高いe弦、いちばん下が低いE弦です。第1弦がいちばん高い弦です。</li>
+        <li data-tab-instrument="bass"><strong>レベル1、線と弦：</strong>いちばん上が高いG弦、いちばん下が低いE弦です。第1弦がいちばん高い弦です。</li>
+        <li><strong>レベル2、3フレットまでの音：</strong>開放弦から上へ数えます。1フレットが半音1つ分です。</li>
+        <li><strong>レベル3、♯と♭を含む第1ポジション：</strong>4フレットまでの、すべての音が出てきます。</li>
+        <li data-tab-instrument="guitar"><strong>レベル4、5〜12フレット：</strong>5フレットは、次に高い弦の開放弦と同じ音です（G弦だけは4フレット）。12フレットで、弦の名前と同じ音に戻ります。</li>
+        <li data-tab-instrument="bass"><strong>レベル4、5〜12フレット：</strong>5フレットは、次に高い弦の開放弦と同じ音です。12フレットで、弦の名前と同じ音に戻ります。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>音なしで練習する</h4>
+        <p>答える部分の上の<strong>音符の音：オン／オフ</strong>で、答えたあとの音を消せます。<strong>聴くだけ</strong>では、数字が順番に鳴り、答えが表示されます。</p>
       </div>
     `
   })

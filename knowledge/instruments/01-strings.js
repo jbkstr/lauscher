@@ -19,7 +19,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
     sv: "Stråkinstrument",
     el: "Έγχορδα με δοξάρι",
     fi: "Jousisoittimet",
-    pt: "Cordas friccionadas"
+    pt: "Cordas friccionadas",
+    ja: "擦弦楽器"
   }),
   subtitle: text({
     "de": "Akustik des Bogens, Orchesterfamilie, Tonumfänge & Spieltechniken",
@@ -38,7 +39,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
     sv: "Stråkens fysik, orkesterns stråkfamilj, omfång & spelsätt",
     el: "Η φυσική του δοξαριού, η οικογένεια των εγχόρδων, εκτάσεις και τεχνικές",
     fi: "Jousen fysiikka, orkesterin jousisoittimet, äänialat ja soittotavat",
-    pt: "Física do arco, família das cordas da orquestra, extensões e articulações"
+    pt: "Física do arco, família das cordas da orquestra, extensões e articulações",
+    ja: "弓の物理、オーケストラの弦楽器、音域と奏法"
   }),
   icon: variants({de: "inst-strings"}),
   familyChart: variants({de: true}),
@@ -60,7 +62,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       sv: "Fysik & konstruktion",
       el: "Φυσική και κατασκευή",
       fi: "Fysiikka ja rakenne",
-      pt: "Física e construção"
+      pt: "Física e construção",
+      ja: "物理と楽器作り"
     }),
     tagClass: "tag-peach",
     chip: text({
@@ -80,7 +83,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       sv: "Helmholtzrörelsen",
       el: "Ταλάντωση Helmholtz",
       fi: "Helmholtzin liike",
-      pt: "Movimento de Helmholtz"
+      pt: "Movimento de Helmholtz",
+      ja: "ヘルムホルツのスティック・スリップ運動"
     }),
     heading: text({
       "de": "Wie entsteht der Streicherklang?",
@@ -99,7 +103,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       sv: "Hur uppstår stråkklangen?",
       el: "Πώς κάνει το δοξάρι τις χορδές να τραγουδούν;",
       fi: "Miten jousi saa kielen soimaan?",
-      pt: "Como nasce o som das cordas com arco?"
+      pt: "Como nasce o som das cordas com arco?",
+      ja: "弓が弦を歌わせる仕組み"
     }),
     body: text({
       "de": "Ein Bogen aus Pferdehaaren wird mit <em>Kolophonium</em> (Baumharz) eingerieben. Dadurch entsteht beim Streichen ein winziger Haft-Gleit-Zyklus: Der Bogen zieht die Saite kurz mit, sie rutscht zurück, wird wieder gegriffen – Hunderte Male pro Sekunde. Der hölzerne <em>Steg</em> überträgt diese Schwingung auf die Fichtendecke des hohlen Resonanzkörpers, während im Inneren Stimmstock und Bassbalken für den charakteristischen Klang sorgen. Da Geige, Bratsche, Cello und Kontrabass keine Bünde haben, können sie absolut stufenlos und rein intonieren.",
@@ -118,7 +123,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       sv: "En stråke med tagel gnids in med <em>harts</em>. När den dras över strängen uppstår en pytteliten cykel av fäste och glidning: stråken drar med sig strängen en kort stund, den glider tillbaka och fångas igen, hundratals gånger i sekunden. <em>Stallet</em> av trä för över svängningen till granlocket på den ihåliga resonanslådan, medan ljudpinnen och basbjälken inuti ger den typiska klangen. Eftersom stråkinstrumenten saknar band kan musikerna intonera helt steglöst och rent.",
       el: "Οι τρίχες του δοξαριού, αλειμμένες με κολλώδες <em>κολοφώνιο</em>, πιάνουν και αφήνουν τη χορδή εκατοντάδες φορές το δευτερόλεπτο. Ένας σκαλιστός <em>καβαλάρης</em> από σφεντάμι μεταφέρει τις δονήσεις στο κούφιο σώμα από έλατο, που στο εσωτερικό το διαμορφώνουν η ψυχή και η μπάσα δοκός. Χωρίς τάστα, κάθε νότα διορθώνεται ελεύθερα ως την απόλυτη ακρίβεια.",
       fi: "<em>Hartsilla</em> sivelty jouhi tarttuu kieleen ja päästää sen irti satoja kertoja sekunnissa. Vaahterasta veistetty <em>talla</em> siirtää värähtelyn onttoon kuusikanteen, jota sisältä tukevat ääniristi ja bassopalkki. Koska nauhoja ei ole, soittaja säätää jokaisen sävelkorkeuden vapaasti ja voi soittaa täysin puhtaasti.",
-      pt: "A crina de cavalo, passada em <em>breu</em> pegajoso, agarra e solta a corda centenas de vezes por segundo. Um <em>cavalete</em> de bordo leva essas vibrações ao tampo oco de abeto, apoiado por dentro pela alma e pela barra harmônica. Como não há trastes, quem toca ajusta cada nota livremente até a afinação pura."
+      pt: "A crina de cavalo, passada em <em>breu</em> pegajoso, agarra e solta a corda centenas de vezes por segundo. Um <em>cavalete</em> de bordo leva essas vibrações ao tampo oco de abeto, apoiado por dentro pela alma e pela barra harmônica. Como não há trastes, quem toca ajusta cada nota livremente até a afinação pura.",
+      ja: "粘りのある<em>松脂</em>を塗った馬の尾の毛が、1秒に何百回も弦を捕まえては放し、規則正しくくっつきと滑りを繰り返します。カエデを削った<em>駒</em>がその振動をトウヒの表板へ伝え、中の魂柱と力木が響きを整えます。フレットがないので、奏者はどの音も自由に、純正な高さに合わせられます。"
     })
   },
   items: [
@@ -140,7 +146,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Violin (fiol)",
         el: "Βιολί",
         fi: "Viulu",
-        pt: "Violino"
+        pt: "Violino",
+        ja: "ヴァイオリン"
       }),
       icon: variants({de: "inst-violin"}),
       tag: text({
@@ -160,7 +167,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Stråkarnas sopran",
         el: "Η σοπράνο των εγχόρδων",
         fi: "Jousten sopraano",
-        pt: "Soprano das cordas"
+        pt: "Soprano das cordas",
+        ja: "弦楽器のソプラノ"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -180,7 +188,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "g – a⁴",
         el: "Σολ3 – Λα7",
         fi: "g – a⁴",
-        pt: "G3 – A7"
+        pt: "G3 – A7",
+        ja: "G3〜A7"
       }),
       rangeMidi: variants({de: [55, 105]}),
       tuning: text({
@@ -200,7 +209,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Kvinter: g – d¹ – a¹ – e²",
         el: "Σε πέμπτες: Σολ3 – Ρε4 – Λα4 – Μι5",
         fi: "Kvintit: g – d¹ – a¹ – e²",
-        pt: "Afinação em quintas: G3 – D4 – A4 – E5"
+        pt: "Afinação em quintas: G3 – D4 – A4 – E5",
+        ja: "5度調弦：G3 – D4 – A4 – E5"
       }),
       role: text({
         "de": "Hauptmelodie, Brillanz & Virtuosität",
@@ -219,7 +229,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Huvudmelodi, briljans & virtuositet",
         el: "Κύρια μελωδία, λάμψη και ευέλικτη δεξιοτεχνία",
         fi: "Päämelodia, loisto ja ketterä virtuoosisuus",
-        pt: "Melodia principal, brilho e virtuosismo ágil"
+        pt: "Melodia principal, brilho e virtuosismo ágil",
+        ja: "主旋律、輝き、軽快な技巧"
       }),
       earTip: text({
         "de": "Strahlend, singend und wendig in der höchsten Streicherlage; schnelle Läufe sprechen federleicht an.",
@@ -238,7 +249,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Strålande, sjungande och rörlig i stråkarnas högsta register. Snabba löpningar går lekande lätt.",
         el: "Λαμπερό, τραγουδιστό και ευκίνητο στην πιο ψηλή περιοχή των εγχόρδων. Τα γρήγορα περάσματα βγαίνουν ανάλαφρα σαν πούπουλο.",
         fi: "Säteilevä, laulava ja ketterä korkeimmalla alueella; nopeat juoksutukset syttyvät höyhenenkevyesti.",
-        pt: "Radiante, cantante e ágil no registro mais agudo das cordas; passagens rápidas respondem com leveza de pena."
+        pt: "Radiante, cantante e ágil no registro mais agudo das cordas; passagens rápidas respondem com leveza de pena.",
+        ja: "弦楽器でいちばん高い音域を受け持ち、明るく歌い、軽やかに動きます。速い走句も羽のように軽く鳴ります。"
       }),
       desc: text({
         "de": "Das höchste und beweglichste Mitglied der Familie. Im Sinfonieorchester wird sie in Violine I (oft melodietragend in hoher Lage) und Violine II (zweite Stimme, harmonische Mitte) geteilt. Durch geringes Eigengewicht sprechen schnelle Läufe blitzschnell an.",
@@ -257,7 +269,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Familjens högsta och rörligaste medlem. I orkestern delas fiolerna upp i förstafioler (ofta med höga melodier) och andrafioler (mellanstämmor och harmonik). De korta, lätta strängarna svarar direkt även i blixtsnabba passager.",
         el: "Το πιο ψηλό και πιο γρήγορο μέλος της οικογένειας. Στην ορχήστρα τα βιολιά χωρίζονται σε πρώτα (συχνά με την ψηλή μελωδία) και δεύτερα (εσωτερικές φωνές και αρμονία). Οι κοντές, ελαφριές χορδές αποκρίνονται καθαρά ακόμη και σε αστραπιαία περάσματα.",
         fi: "Perheen korkein ja liikkuvin jäsen. Orkesterissa viulut jaetaan ensiviuluihin (usein korkea päämelodia) ja toisiin viuluihin (keskiäänet ja harmonia). Lyhyet, kevyet kielet vastaavat tarkasti nopeimpiinkin kuvioihin.",
-        pt: "O membro mais agudo e veloz da família. Na orquestra, divide-se em primeiros violinos (muitas vezes com a melodia no agudo) e segundos violinos (vozes intermediárias e harmonia). As cordas curtas e leves respondem com clareza até às passagens mais rápidas."
+        pt: "O membro mais agudo e veloz da família. Na orquestra, divide-se em primeiros violinos (muitas vezes com a melodia no agudo) e segundos violinos (vozes intermediárias e harmonia). As cordas curtas e leves respondem com clareza até às passagens mais rápidas.",
+        ja: "弦楽器の中で、いちばん高く、いちばん身軽な楽器です。オーケストラでは第1ヴァイオリン（高い主旋律が多い）と第2ヴァイオリン（内声やハーモニー）に分かれます。短く軽い弦は、とても速い走句にもはっきり応えます。"
       }),
       demos: [
         {
@@ -278,7 +291,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             sv: "Violin med stråke (legato)",
             el: "Βιολί με δοξάρι (legato)",
             fi: "Viulu jousella (legato)",
-            pt: "Violino com arco (legato)"
+            pt: "Violino com arco (legato)",
+            ja: "ヴァイオリンを弓で（レガート）"
           }),
           style: "violin",
           notes: "G4,A4,B4,D5,E5,G5",
@@ -304,7 +318,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             sv: "Violin knäppt (pizzicato)",
             el: "Βιολί με το δάχτυλο (pizzicato)",
             fi: "Viulu näppäillen (pizzicato)",
-            pt: "Violino beliscado (pizzicato)"
+            pt: "Violino beliscado (pizzicato)",
+            ja: "ヴァイオリンを指で（ピッツィカート）"
           }),
           style: "pizzicato",
           notes: "G4,B4,D5,G5,D5,B4",
@@ -331,7 +346,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Viola (altfiol)",
         el: "Βιόλα",
         fi: "Alttoviulu",
-        pt: "Viola de arco"
+        pt: "Viola de arco",
+        ja: "ヴィオラ"
       }),
       icon: variants({de: "inst-viola"}),
       tag: text({
@@ -351,7 +367,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Stråkarnas alt",
         el: "Η άλτο των εγχόρδων",
         fi: "Jousten altto",
-        pt: "Contralto das cordas"
+        pt: "Contralto das cordas",
+        ja: "弦楽器のアルト"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -371,7 +388,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "c – e³",
         el: "Ντο3 – Μι6",
         fi: "c – e³",
-        pt: "C3 – E6"
+        pt: "C3 – E6",
+        ja: "C3〜E6"
       }),
       rangeMidi: variants({de: [48, 88]}),
       tuning: text({
@@ -391,7 +409,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Kvinter: c – g – d¹ – a¹",
         el: "Σε πέμπτες: Ντο3 – Σολ3 – Ρε4 – Λα4",
         fi: "Kvintit: c – g – d¹ – a¹",
-        pt: "Afinação em quintas: C3 – G3 – D4 – A4"
+        pt: "Afinação em quintas: C3 – G3 – D4 – A4",
+        ja: "5度調弦：C3 – G3 – D4 – A4"
       }),
       role: text({
         "de": "Harmonisches Herz & dunkle Gegenmelodie",
@@ -410,7 +429,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Harmoniskt hjärta & mörka motmelodier",
         el: "Ζεστή εσωτερική αρμονία και σκουρόχρωμες δεύτερες γραμμές",
         fi: "Harmonian sisäinen lämpö ja tummat vastamelodiat",
-        pt: "Calor nas vozes intermediárias e contracantos escuros"
+        pt: "Calor nas vozes intermediárias e contracantos escuros",
+        ja: "温かい内声と、渋い対旋律"
       }),
       earTip: text({
         "de": "Weicher, samtiger und leicht gedeckt-melancholischer als die Geige – das warme Bindeglied in der Mitte.",
@@ -429,7 +449,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Mjukare, mer sammetslen och lite mer beslöjad och melankolisk än violinen. Den varma länken i mitten.",
         el: "Πιο απαλή, πιο βελούδινη, λίγο πιο καλυμμένη και μελαγχολική από το βιολί. Ο ζεστός κρίκος στη μέση.",
         fi: "Pehmeämpi, samettisempi, hieman verhotumpi ja kaihoisampi kuin viulu – lämmin keskimmäinen lenkki.",
-        pt: "Mais macia, aveludada, um pouco mais velada e melancólica que o violino: o elo quente do meio."
+        pt: "Mais macia, aveludada, um pouco mais velada e melancólica que o violino: o elo quente do meio.",
+        ja: "ヴァイオリンよりやわらかく、ビロードのようで、少し陰りと哀愁があります。高音と低音をつなぐ、温かい真ん中の声です。"
       }),
       desc: text({
         "de": "Eine Quinte tiefer gestimmt als die Violine und im traditionellen <em>Altschlüssel</em> notiert. Ihr Korpus ist eigentlich etwas kleiner als für ihre tiefen Töne akustisch ideal wäre – genau das erzeugt den leicht gedeckten, samtigen, melancholisch-warmen Bratschenklang.",
@@ -448,7 +469,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Stämd en kvint lägre än violinen och skrivs traditionellt i <em>altklav</em>. Kroppen är lite mindre än vad fysiken egentligen kräver för det låga registret, och just det ger violan dess typiskt mörka, sammetslena och uttrycksfulla ton.",
         el: "Μία πέμπτη πιο χαμηλά από το βιολί, γράφεται παραδοσιακά στο <em>κλειδί του άλτο</em>. Το σώμα της είναι λίγο μικρότερο από όσο θα ήθελε η φυσική για τις χαμηλές νότες της. Αυτό της δίνει τον σκούρο, βελούδινο, εκφραστικό ήχο που την κάνει ξεχωριστή.",
         fi: "Viritetty kvinttiä matalammalle kuin viulu ja kirjoitettu perinteisesti <em>alttoavaimelle</em>. Runko on hieman pienempi kuin matala ääniala fysiikan mukaan vaatisi – siitä alttoviulu saa tunnusomaisen hämärän, samettisen ja ilmeikkään sointinsa.",
-        pt: "Afinada uma quinta abaixo do violino e tradicionalmente escrita na <em>clave de dó na 3ª linha</em>. Seu corpo é um pouco menor do que a física pediria para esse registro, e é isso que dá à viola seu timbre escuro, aveludado e expressivo."
+        pt: "Afinada uma quinta abaixo do violino e tradicionalmente escrita na <em>clave de dó na 3ª linha</em>. Seu corpo é um pouco menor do que a física pediria para esse registro, e é isso que dá à viola seu timbre escuro, aveludado e expressivo.",
+        ja: "ヴァイオリンより5度低く、楽譜はふつう<em>アルト記号</em>で書かれます。低い音域に対して胴が理想より少し小さいため、ヴィオラならではの、陰りのある表情豊かな音色になります。"
       }),
       demos: [
         {
@@ -469,7 +491,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             sv: "Viola (sammetslent legato)",
             el: "Βιόλα (βελούδινο legato)",
             fi: "Alttoviulu (samettinen legato)",
-            pt: "Viola (legato aveludado)"
+            pt: "Viola (legato aveludado)",
+            ja: "ヴィオラ（ビロードのようなレガート）"
           }),
           style: "viola",
           notes: "C3,E3,G3,A3,G3,D4",
@@ -497,7 +520,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Violoncell (cello)",
         el: "Βιολοντσέλο (τσέλο)",
         fi: "Sello",
-        pt: "Violoncelo"
+        pt: "Violoncelo",
+        ja: "チェロ（ヴィオロンチェロ）"
       }),
       icon: variants({de: "inst-cello"}),
       tag: text({
@@ -517,7 +541,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Tenor & baryton",
         el: "Τενόρος και βαρύτονος",
         fi: "Tenori ja baritoni",
-        pt: "Tenor e barítono"
+        pt: "Tenor e barítono",
+        ja: "テノールとバリトン"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -537,7 +562,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "C – a²",
         el: "Ντο2 – Λα5",
         fi: "C – a²",
-        pt: "C2 – A5"
+        pt: "C2 – A5",
+        ja: "C2〜A5"
       }),
       rangeMidi: variants({de: [36, 81]}),
       tuning: text({
@@ -557,7 +583,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Kvinter: C – G – d – a",
         el: "Σε πέμπτες: Ντο2 – Σολ2 – Ρε3 – Λα3",
         fi: "Kvintit: C – G – d – a",
-        pt: "Afinação em quintas: C2 – G2 – D3 – A3"
+        pt: "Afinação em quintas: C2 – G2 – D3 – A3",
+        ja: "5度調弦：C2 – G2 – D3 – A3"
       }),
       role: text({
         "de": "Warmes Fundament & gesangliche Solokantilenen",
@@ -576,7 +603,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Fyllig grund & lyriska solomelodier",
         el: "Πλούσια βάση και λυρικές σόλο μελωδίες",
         fi: "Täyteläinen perusta ja lyyriset soolomelodiat",
-        pt: "Base cheia e melodias líricas de solo"
+        pt: "Base cheia e melodias líricas de solo",
+        ja: "豊かな土台と、歌うようなソロ"
       }),
       earTip: text({
         "de": "Kommt der menschlichen Gesangsstimme verblüffend nahe – tief sonor und knorrig, hoch warm und leidenschaftlich.",
@@ -595,7 +623,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Förbluffande nära den mänskliga sångrösten: djup, fyllig och jordig i botten, varm och passionerad i höjden.",
         el: "Απίστευτα κοντά στην ανθρώπινη φωνή: βαθύ, ηχηρό και γήινο χαμηλά, ζεστό και παθιασμένο ψηλά.",
         fi: "Hämmästyttävän lähellä ihmisen lauluääntä – matalalla syvä, soiva ja maanläheinen, korkealla lämmin ja intohimoinen.",
-        pt: "Surpreendentemente próximo da voz humana: profundo, ressonante e terroso no grave; quente e apaixonado no agudo."
+        pt: "Surpreendentemente próximo da voz humana: profundo, ressonante e terroso no grave; quente e apaixonado no agudo.",
+        ja: "人の歌声に驚くほど近い楽器です。低音は深く豊かに響き、高音は温かく情熱的です。"
       }),
       desc: text({
         "de": "Klingt exakt eine Oktave tiefer als die Bratsche und kommt dem menschlichen Stimmumfang enorm nahe. Im Bass liefert es sonore Fülle, auf der obersten A-Saite singt es leidenschaftliche, fast tenoral-baritonale Solomelodien.",
@@ -614,7 +643,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "En hel oktav under violan och mycket nära människans röstomfång. De låga strängarna ger djup värme, medan den ljusa a-strängen sjunger gripande solon från baryton till tenor.",
         el: "Μία ολόκληρη οκτάβα κάτω από τη βιόλα και πολύ κοντά στην έκταση της ανθρώπινης φωνής. Οι χαμηλές χορδές δίνουν βαθιά ζεστασιά, ενώ η ψηλή χορδή λα τραγουδά σόλο γεμάτα λαχτάρα, από βαρύτονο ως τενόρο.",
         fi: "Tarkalleen oktaavia alttoviulua matalampi ja huomattavan lähellä ihmisäänen alaa. Matalat kielet antavat syvää lämpöä, ylin a-kieli laulaa kaihoisia sooloja baritonista tenoriin.",
-        pt: "Uma oitava completa abaixo da viola e muito próximo da extensão da voz humana. As cordas graves dão calor profundo, enquanto a corda Lá, a mais aguda, canta solos comoventes, do barítono ao tenor."
+        pt: "Uma oitava completa abaixo da viola e muito próximo da extensão da voz humana. As cordas graves dão calor profundo, enquanto a corda Lá, a mais aguda, canta solos comoventes, do barítono ao tenor.",
+        ja: "ヴィオラよりちょうど1オクターブ低く、人の声の音域によく似ています。低い弦は深い温かさを支え、いちばん高いA線は、バリトンからテノールの声のように切々と歌います。"
       }),
       demos: [
         {
@@ -635,7 +665,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             sv: "Cellokantilena (legato)",
             el: "Τσέλο, τραγουδιστή μελωδία (legato)",
             fi: "Sellon kantileena (legato)",
-            pt: "Cantilena de violoncelo (legato)"
+            pt: "Cantilena de violoncelo (legato)",
+            ja: "チェロのカンティレーナ（レガート）"
           }),
           style: "cello",
           notes: "C2,G2,E3,D3,C3,G3",
@@ -663,7 +694,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Kontrabas",
         el: "Κοντραμπάσο",
         fi: "Kontrabasso",
-        pt: "Contrabaixo acústico"
+        pt: "Contrabaixo acústico",
+        ja: "コントラバス（ウッドベース）"
       }),
       icon: variants({de: "inst-double-bass"}),
       tag: text({
@@ -683,7 +715,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Djupt fundament",
         el: "Βαθύ θεμέλιο",
         fi: "Syvyyden perusta",
-        pt: "Base profunda"
+        pt: "Base profunda",
+        ja: "いちばん低い土台"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -703,7 +736,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "E₁ (eller C₁) – g¹ (klingande)",
         el: "Μι1 (με προέκταση Ντο1) – Σολ4 (πραγματικός ήχος)",
         fi: "E₁ (tai C₁) – g¹ (soiva)",
-        pt: "E1 (ou C1 com extensão) – G4"
+        pt: "E1 (ou C1 com extensão) – G4",
+        ja: "E1（延長装置つきはC1）〜G4"
       }),
       rangeMidi: variants({de: [28, 67]}),
       tuning: text({
@@ -723,7 +757,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Kvarter: E₁ – A₁ – D – G",
         el: "Σε τέταρτες: Μι1 – Λα1 – Ρε2 – Σολ2",
         fi: "Kvartit: E₁ – A₁ – D – G",
-        pt: "Afinação em quartas: E1 – A1 – D2 – G2"
+        pt: "Afinação em quartas: E1 – A1 – D2 – G2",
+        ja: "4度調弦：E1 – A1 – D2 – G2"
       }),
       role: text({
         "de": "Orchester-Basis & Jazz Walking-Bass",
@@ -742,7 +777,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Orkesterns bas & walking bass i jazz",
         el: "Μπάσο της ορχήστρας και walking bass της τζαζ",
         fi: "Orkesterin basso ja jazzin walking bass",
-        pt: "Baixo da orquestra e walking bass do jazz"
+        pt: "Baixo da orquestra e walking bass do jazz",
+        ja: "オーケストラの低音とジャズのウォーキングベース"
       }),
       earTip: text({
         "de": "Tiefes, erdiges Grollen mit dem Bogen oder runder, holziger Puls im gezupften Jazz-Walking-Bass.",
@@ -761,7 +797,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Djupt, jordigt morrande med stråke, eller en rund och träig puls när den knäpps i en walking bass.",
         el: "Βαθύ, γήινο βουητό με το δοξάρι ή στρογγυλός, ξύλινος παλμός με το δάχτυλο σε μια γραμμή walking bass της τζαζ.",
         fi: "Jousella syvä, maanläheinen murina, jazzin walking bassissa pyöreä, puumainen isku.",
-        pt: "Um rugido profundo e terroso com o arco, ou um pulso redondo e amadeirado quando beliscado no walking bass do jazz."
+        pt: "Um rugido profundo e terroso com o arco, ou um pulso redondo e amadeirado quando beliscado no walking bass do jazz.",
+        ja: "弓では深くうなるように、ジャズのウォーキングベースのように指ではじくと、丸く木の温もりのある音になります。"
       }),
       desc: text({
         "de": "Wird wegen der großen Abstände für die linke Hand meist <em>in Quarten</em> statt Quinten gestimmt und klingt <strong>eine Oktave tiefer</strong> als notiert. Während er im Orchester meist mit dem Bogen tiefe Grundtöne trägt, dominiert im Jazz und Acoustic-Pop das gezupfte Pizzicato (Walking Bass).",
@@ -780,7 +817,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Stäms i <em>kvarter</em> i stället för kvinter, så att avstånden går att greppa, och klingar <strong>en oktav lägre</strong> än noterat. Med långsam stråke ger den orkestern stort djup, och knäppt i pizzicato driver den jazz och akustisk swing.",
         el: "Κουρδίζεται <em>σε τέταρτες</em> και όχι σε πέμπτες, για να φτάνουν τα δάχτυλα, και ηχεί <strong>μία οκτάβα πιο χαμηλά</strong> από ό,τι γράφεται. Με αργό δοξάρι δίνει στην ορχήστρα απέραντο βάθος, με pizzicato κινεί την τζαζ και το ακουστικό swing.",
         fi: "Viritetty <em>kvartein</em> eikä kvintein, jotta venytykset pysyvät soitettavina, ja soi <strong>oktaavia matalammalta</strong> kuin on kirjoitettu. Hitaasti jousella soitettuna se antaa orkesterille valtavan syvyyden; pizzicatona se kuljettaa jazzia ja akustista swingiä.",
-        pt: "Afinado <em>em quartas</em>, e não em quintas, para que a abertura dos dedos continue tocável. Soa <strong>uma oitava abaixo</strong> do que está escrito. Com arco lento, dá enorme profundidade à orquestra; em pizzicato, move o jazz e o swing acústico."
+        pt: "Afinado <em>em quartas</em>, e não em quintas, para que a abertura dos dedos continue tocável. Soa <strong>uma oitava abaixo</strong> do que está escrito. Com arco lento, dá enorme profundidade à orquestra; em pizzicato, move o jazz e o swing acústico.",
+        ja: "指の幅に無理が出ないよう、5度ではなく<em>4度</em>で調弦します。実際の音は、楽譜より<strong>1オクターブ低く</strong>響きます。弓でゆったり弾けばオーケストラに深みを与え、ピッツィカートではジャズやアコースティックのスウィングを支えます。"
       }),
       demos: [
         {
@@ -801,7 +839,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             sv: "Kontrabas arco (orkester)",
             el: "Κοντραμπάσο arco (ορχήστρα)",
             fi: "Kontrabasso arco (orkesteri)",
-            pt: "Contrabaixo com arco (orquestra)"
+            pt: "Contrabaixo com arco (orquestra)",
+            ja: "コントラバスを弓で（オーケストラ）"
           }),
           style: "contrabass",
           notes: "E1,A1,D2,G2",
@@ -827,7 +866,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             sv: "Walking bass i jazz (pizzicato)",
             el: "Walking bass της τζαζ (pizzicato)",
             fi: "Jazzin walking bass (pizzicato)",
-            pt: "Walking bass de jazz (pizzicato)"
+            pt: "Walking bass de jazz (pizzicato)",
+            ja: "ジャズのウォーキングベース（ピッツィカート）"
           }),
           style: "pizzicato",
           notes: "C2,E2,G2,A2,Bb2,A2,G2,E2",
@@ -854,7 +894,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Viola da gamba, hardingfela & elfiol",
         el: "Βιόλα ντα γκάμπα, βιολί Hardanger και ηλεκτρικό βιολί",
         fi: "Viola da gamba, hardangerinviulu ja sähköviulu",
-        pt: "Viola da gamba, violino Hardanger e violino elétrico"
+        pt: "Viola da gamba, violino Hardanger e violino elétrico",
+        ja: "ヴィオラ・ダ・ガンバ、ハーディングフェーレ、エレキヴァイオリン"
       }),
       icon: variants({de: "inst-string-modern"}),
       tag: text({
@@ -874,7 +915,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Historiskt, folkligt & elektriskt",
         el: "Ιστορικά, φολκ και ηλεκτρικά",
         fi: "Historiallinen, kansanmusiikki ja sähköinen",
-        pt: "Histórico, folk e elétrico"
+        pt: "Histórico, folk e elétrico",
+        ja: "古楽、民俗音楽、電気楽器"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -894,7 +936,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "D – e⁴ (beroende på typ)",
         el: "Ρε2 – Μι7 (ανάλογα με την κατασκευή)",
         fi: "D – e⁴ (mallin mukaan)",
-        pt: "D2 – E7 (conforme o modelo)"
+        pt: "D2 – E7 (conforme o modelo)",
+        ja: "D2〜E7（楽器による）"
       }),
       rangeMidi: variants({de: [38, 100]}),
       tuning: text({
@@ -914,7 +957,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Gamba: 6–7 strängar med band • elfiol: som violin",
         el: "Γκάμπα: 6–7 χορδές με τάστα • Ηλεκτρικό βιολί: όπως το βιολί",
         fi: "Gamba: 6–7 kieltä ja nauhat • Sähköviulu: kuten viulu",
-        pt: "Gamba: 6–7 cordas com trastes • Violino elétrico: como o violino"
+        pt: "Gamba: 6–7 cordas com trastes • Violino elétrico: como o violino",
+        ja: "ガンバ：フレットつきの6〜7弦 • エレキヴァイオリン：ヴァイオリンと同じ"
       }),
       role: text({
         "de": "Alte Musik, nordische Folktradition & Bühnen-Rock/Pop",
@@ -933,7 +977,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Tidig musik, nordisk folkmusik & rock/pop live",
         el: "Παλιά μουσική, βόρεια παράδοση και ζωντανό ροκ/ποπ",
         fi: "Vanha musiikki, pohjoismainen kansanmusiikki ja live-rock/pop",
-        pt: "Música antiga, tradição nórdica e palcos de rock/pop"
+        pt: "Música antiga, tradição nórdica e palcos de rock/pop",
+        ja: "古楽、北欧の民俗音楽、ロックやポップスのライブ"
       }),
       earTip: text({
         "de": "Gamben klingen silbrig-intim und zart; Resonanzsaiten der Hardangerfiedel erzeugen schimmernde Nachklang-Wolken; E-Geigen tragen Effekte wie eine E-Gitarre.",
@@ -952,7 +997,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Gambor låter silvriga, intima och spröda. Hardingfelans resonanssträngar lägger till ett skimrande sken. Elfioler tar emot effekter precis som en elgitarr.",
         el: "Οι γκάμπες ακούγονται ασημένιες, οικείες και εύθραυστες. Οι συμπαθητικές χορδές του Hardanger προσθέτουν ένα λαμπερό φωτοστέφανο. Τα ηλεκτρικά βιολιά δέχονται εφέ όπως μια ηλεκτρική κιθάρα.",
         fi: "Gambat kuulostavat hopeisilta, läheisiltä ja herkiltä; hardangerinviulun myötäsoivat kielet luovat hohtavan sädekehän; sähköviulu käyttää tehosteita kuin sähkökitara.",
-        pt: "A gamba soa prateada, íntima e delicada; as cordas simpáticas do violino Hardanger acrescentam um halo cintilante; o violino elétrico recebe efeitos como uma guitarra."
+        pt: "A gamba soa prateada, íntima e delicada; as cordas simpáticas do violino Hardanger acrescentam um halo cintilante; o violino elétrico recebe efeitos como uma guitarra.",
+        ja: "ガンバは銀のように繊細で親密な音、ハーディングフェーレは共鳴弦がきらめく余韻を加え、エレキヴァイオリンはエレキギターのようにエフェクトをかけられます。"
       }),
       desc: text({
         "de": "Vor der modernen Geigenfamilie dominierten <em>Gamben</em> mit 6–7 Darmsaiten und Bünden die Renaissance- und Barockmusik. In Norwegen bereichert die <em>Hardangerfiedel</em> den Klang über mitschwingende Resonanzsaiten. Moderne <em>E-Geigen</em> und <em>E-Celli</em> verzichten auf den Resonanzkasten und nutzen Tonabnehmer plus Hall, Delay oder Verzerrung.",
@@ -971,7 +1017,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         sv: "Före den moderna violinfamiljen dominerade <em>gambor</em> med 6–7 sensträngar och band under renässansen och barocken. I Norge berikar <em>hardingfelan</em> klangen med resonanssträngar som svänger med. Moderna <em>elfioler</em> och <em>elcellor</em> klarar sig utan resonanslåda och använder pickuper plus reverb, delay eller distorsion.",
         el: "Πριν από τη σύγχρονη οικογένεια του βιολιού, στην Αναγέννηση και στο μπαρόκ κυριαρχούσαν οι <em>βιόλες ντα γκάμπα</em> με 6–7 εντέρινες χορδές και δεμένα τάστα. Στη Νορβηγία το <em>βιολί Hardanger</em> εμπλουτίζει τον ήχο του με συμπαθητικές χορδές. Τα σύγχρονα <em>ηλεκτρικά βιολιά</em> και <em>τσέλα</em> αντικαθιστούν το ηχείο με μαγνήτες και με αντήχηση, delay ή overdrive.",
         fi: "Ennen nykyistä viuluperhettä renessanssi- ja barokkimusiikkia hallitsivat <em>gambat (viola da gamba)</em>, joissa on 6–7 suolikieltä ja sidotut nauhat. Norjassa <em>hardangerinviulu</em> rikastuttaa ääntään myötäsoivilla kielillä. Nykyiset <em>sähköviulut</em> ja <em>sähkösellot</em> käyttävät onton rungon sijaan mikrofoneja sekä kaikua, viivettä tai säröä.",
-        pt: "Antes da família moderna do violino, as <em>violas da gamba</em>, com 6–7 cordas de tripa e trastes amarrados, dominavam a música renascentista e barroca. Na Noruega, o <em>violino Hardanger</em> enriquece o som com cordas simpáticas que vibram junto. <em>Violinos</em> e <em>violoncelos elétricos</em> modernos dispensam o corpo oco e usam captadores com reverb, delay ou overdrive."
+        pt: "Antes da família moderna do violino, as <em>violas da gamba</em>, com 6–7 cordas de tripa e trastes amarrados, dominavam a música renascentista e barroca. Na Noruega, o <em>violino Hardanger</em> enriquece o som com cordas simpáticas que vibram junto. <em>Violinos</em> e <em>violoncelos elétricos</em> modernos dispensam o corpo oco e usam captadores com reverb, delay ou overdrive.",
+        ja: "ヴァイオリン属が広まる前、ルネサンスとバロックの時代には、6〜7本のガット弦と、巻き付けたフレットをもつ<em>ヴィオラ・ダ・ガンバ</em>が活躍しました。ノルウェーの<em>ハーディングフェーレ</em>は、共鳴弦で響きを豊かにします。現代の<em>エレキヴァイオリン</em>や<em>エレキチェロ</em>は、空洞の胴の代わりにピックアップを使い、リバーブやディレイ、オーバードライブをかけます。"
       }),
       demos: [
         {
@@ -992,7 +1039,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             sv: "Lyssna på eteriska flageoletter",
             el: "Άκου αιθέριες αρμονικές",
             fi: "Kuuntele eteerisiä huiluääniä",
-            pt: "Ouvir harmônicos etéreos"
+            pt: "Ouvir harmônicos etéreos",
+            ja: "幻想的なハーモニクスを聴く"
           }),
           style: "strings-harmonics",
           notes: "E5,B5,E6",
@@ -1021,7 +1069,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       sv: "De viktigaste spelsätten för stråkar i direkt jämförelse",
       el: "Βασικές τεχνικές των εγχόρδων σε άμεση σύγκριση",
       fi: "Tärkeimmät jousisoittotavat vertailussa",
-      pt: "As principais articulações das cordas em comparação direta"
+      pt: "As principais articulações das cordas em comparação direta",
+      ja: "弦楽器の主な奏法を聴き比べる"
     }),
     facts: [
       {
@@ -1042,7 +1091,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Arco & pizzicato",
           el: "Arco και pizzicato",
           fi: "Arco ja pizzicato",
-          pt: "Arco e pizzicato"
+          pt: "Arco e pizzicato",
+          ja: "アルコとピッツィカート"
         }),
         text: text({
           "de": "<em>Arco</em> bedeutet normal mit dem Bogen gestrichen (langer, tragender Ton). <em>Pizzicato</em> heißt mit dem Finger gezupft (kurz, perkussiv, rund).",
@@ -1061,7 +1111,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "<em>Arco</em> betyder med stråke, för sammanhängande linjer. <em>Pizzicato</em> betyder knäppt med fingret, för korta, varma och perkussiva toner.",
           el: "<em>Arco</em> σημαίνει με δοξάρι, για μακριές γραμμές. <em>Pizzicato</em> σημαίνει τσίμπημα με το δάχτυλο, για κοφτές, ζεστές νότες.",
           fi: "<em>Arco</em> tarkoittaa jousella soitettuja pitkiä linjoja; <em>pizzicato</em> tarkoittaa sormella näpättyjä lyhyitä, lämpimiä ja iskeviä säveliä.",
-          pt: "<em>Arco</em>: a corda é friccionada para linhas sustentadas. <em>Pizzicato</em>: a corda é beliscada com o dedo, em notas curtas, quentes e percussivas."
+          pt: "<em>Arco</em>: a corda é friccionada para linhas sustentadas. <em>Pizzicato</em>: a corda é beliscada com o dedo, em notas curtas, quentes e percussivas.",
+          ja: "<em>アルコ</em>は弓でなめらかに弾き、長い旋律に向きます。<em>ピッツィカート</em>は指ではじき、短く温かい、打楽器のような音になります。"
         })
       },
       {
@@ -1082,7 +1133,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Spiccato & martelé",
           el: "Spiccato και martelé",
           fi: "Spiccato ja martelé",
-          pt: "Spiccato e martelé"
+          pt: "Spiccato e martelé",
+          ja: "スピッカートとマルトレ"
         }),
         text: text({
           "de": "Springender Bogen, der von der Saite abhebt, für leichte, perlend-schnelle Figuren vs. scharf akzentuierter Bogen-„Hammerschlag“.",
@@ -1101,7 +1153,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "<em>Spiccato</em> låter stråken studsa lätt på strängen och låter pärlande. <em>Martelé</em> har en skarp ansats med tydligt bett.",
           el: "Στο <em>spiccato</em> το δοξάρι αναπηδά ελαφρά πάνω στη χορδή για λαμπερή ευκινησία, στο <em>martelé</em> η αρχή κάθε νότας είναι κοφτερή και δυνατή.",
           fi: "<em>Spiccatossa</em> jousi pomppii kevyesti kieleltä kimaltelevan ketterästi; <em>martelé</em> iskee napakasti ja terävästi.",
-          pt: "No <em>spiccato</em>, o arco salta leve sobre a corda, com agilidade cintilante; no <em>martelé</em>, cada nota ataca com mordida."
+          pt: "No <em>spiccato</em>, o arco salta leve sobre a corda, com agilidade cintilante; no <em>martelé</em>, cada nota ataca com mordida.",
+          ja: "<em>スピッカート</em>は弓を弦の上で軽く跳ねさせ、きらきらと軽快に響きます。<em>マルトレ</em>は鋭く、歯切れよく弾き始めます。"
         })
       },
       {
@@ -1122,7 +1175,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Tremolo & sul ponticello",
           el: "Tremolo και sul ponticello",
           fi: "Tremolo ja sul ponticello",
-          pt: "Tremolo e sul ponticello"
+          pt: "Tremolo e sul ponticello",
+          ja: "トレモロとスル・ポンティチェロ"
         }),
         text: text({
           "de": "Rasendes Hin- und Herstreichen erzeugt flirrende Spannung (Filmmusik). Streichen direkt am Steg (<em>sul ponticello</em>) klingt glasig und gespenstisch obertonreich.",
@@ -1141,7 +1195,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Snabba stråkdrag fram och tillbaka skapar darrande spänning (klassiskt i film). Med stråken alldeles intill stallet (<em>sul ponticello</em>) blir klangen glasartad och spöklik.",
           el: "Γρήγορες κινήσεις του δοξαριού πέρα δώθε δίνουν αγωνία που τρέμει (κλασική ένταση ταινίας). Με το δοξάρι δίπλα στον καβαλάρη (<em>sul ponticello</em>) ο ήχος γίνεται γυάλινος και απόκοσμος.",
           fi: "Nopeat edestakaiset jousenvedot luovat väräjävää jännitystä (elokuvien klassikko). Kun jousi kulkee aivan tallan vieressä (<em>sul ponticello</em>), sointi muuttuu lasimaiseksi ja aavemaiseksi.",
-          pt: "Movimentos rapidíssimos de vaivém do arco criam um suspense trêmulo (tensão clássica de cinema). Tocar bem junto ao cavalete (<em>sul ponticello</em>) deixa o som vítreo e fantasmagórico."
+          pt: "Movimentos rapidíssimos de vaivém do arco criam um suspense trêmulo (tensão clássica de cinema). Tocar bem junto ao cavalete (<em>sul ponticello</em>) deixa o som vítreo e fantasmagórico.",
+          ja: "弓を細かく往復させると、震えるような緊張感が生まれます（映画のサスペンスの定番です）。駒のすぐそば（<em>スル・ポンティチェロ</em>）で弾くと、ガラスのように冷たく、不気味な音になります。"
         })
       },
       {
@@ -1162,7 +1217,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Flageolett & con sordino",
           el: "Αρμονικές και con sordino",
           fi: "Huiluäänet ja con sordino",
-          pt: "Harmônicos e con sordino"
+          pt: "Harmônicos e con sordino",
+          ja: "ハーモニクスとコン・ソルディーノ"
         }),
         text: text({
           "de": "Leichtes Aufsetzen des Fingers an Schwingungsknoten (Halbierung/Drittelung) isoliert reine, ätherische Obertöne. Ein Dämpfer (<em>Sordino</em>) auf dem Steg macht den Klang seidig-verhalten.",
@@ -1181,7 +1237,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "En lätt beröring vid strängens svängningsnoder lockar fram kusliga, klockliknande övertoner. En sordin på stallet (<em>con sordino</em>) beslöjar tonen till silke.",
           el: "Όταν το δάχτυλο ακουμπά ελαφρά τη χορδή στα σημεία των δεσμών, ξεχωρίζουν απόκοσμοι, καμπανιστοί αρμονικοί. Μια σουρντίνα (<em>con sordino</em>) στον καβαλάρη ντύνει τον ήχο με μετάξι.",
           fi: "Kun kieltä koskettaa kevyesti solmukohdasta, siitä irtoaa eteerisiä, kellomaisia yläsäveliä. Tallaan kiinnitetty sordiino (<em>con sordino</em>) verhoaa sävyn silkiksi.",
-          pt: "Encostar de leve na corda em pontos nodais isola harmônicos etéreos, como sinos. Uma surdina no cavalete (<em>con sordino</em>) cobre o som como um véu de seda."
+          pt: "Encostar de leve na corda em pontos nodais isola harmônicos etéreos, como sinos. Uma surdina no cavalete (<em>con sordino</em>) cobre o som como um véu de seda.",
+          ja: "弦の節に軽く触れると、鐘のような神秘的な倍音だけが残ります。駒に弱音器を付ける（<em>コン・ソルディーノ</em>）と、絹をかけたような音になります。"
         })
       }
     ],
@@ -1204,7 +1261,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Arco (med stråke)",
           el: "Arco (με δοξάρι)",
           fi: "Arco (jousella)",
-          pt: "Arco (friccionado)"
+          pt: "Arco (friccionado)",
+          ja: "アルコ（弓で）"
         }),
         style: "violin",
         notes: "D4,F#4,A4,D5",
@@ -1230,7 +1288,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Spiccato (studsande)",
           el: "Spiccato (αναπηδώντας)",
           fi: "Spiccato (pomppiva)",
-          pt: "Spiccato (saltado)"
+          pt: "Spiccato (saltado)",
+          ja: "スピッカート（跳ねる弓）"
         }),
         style: "violin",
         notes: "D4,F#4,A4,D5,A4,F#4",
@@ -1256,7 +1315,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Tremolo (spänning)",
           el: "Tremolo (αγωνία)",
           fi: "Tremolo (jännitys)",
-          pt: "Tremolo (suspense)"
+          pt: "Tremolo (suspense)",
+          ja: "トレモロ（緊張感）"
         }),
         style: "strings",
         notes: "D4,F4,A4",
@@ -1282,7 +1342,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           sv: "Con sordino (dämpat)",
           el: "Con sordino (με σουρντίνα)",
           fi: "Con sordino (vaimennettu)",
-          pt: "Con sordino (com surdina)"
+          pt: "Con sordino (com surdina)",
+          ja: "コン・ソルディーノ（弱音器つき）"
         }),
         style: "strings-sordino",
         notes: "D4,F#4,A4,D5",

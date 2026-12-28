@@ -1488,5 +1488,94 @@ registerRenderers("modes", {
       </ul>
     </article>
   `;
+},
+  ja: function renderModesReferenceHTML_JA(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_JA
+    : MODES_ENCYCLOPEDIA_JA.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">基本の考え方</span>
+        <span class="k-ratio-chip">同じ鍵盤か、同じ主音か</span>
+      </div>
+      <h4>モードとは、いったい何？</h4>
+      <p>
+        <strong>モード（旋法）</strong>は、まったく同じ音の集まりを使いながら、別の音を<strong>落ち着く中心（主音）</strong>にしたときに生まれます。ピアノの白鍵（ハ長調の音）だけを弾くと、始める音ごとに、全音と半音の並びが変わります。<code>D</code>から始めれば<em>ドリア</em>、<code>E</code>なら<em>フリジア</em>、<code>F</code>なら<em>リディア</em>、<code>G</code>なら<em>ミクソリディア</em>、<code>A</code>なら<em>エオリア</em>、<code>B</code>なら<em>ロクリア</em>です。
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. 平行の関係（同じ鍵盤）</h5>
+          <p>鍵盤の場所を覚えるのに便利です。「Dドリアは、ハ長調とまったく同じ鍵盤」。ただ、はじめのうちは耳には難しいかもしれません。Cがまだ家のように聞こえるからです。</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. 同主の関係（主音が同じ！）</h5>
+          <p><strong>耳の練習の決め手：</strong>7つのモードを、すべて<code>C</code>から弾いてみましょう！ すると、たった1つの特性音で、雰囲気がすぐにわかります（例：<code>C → F♯</code>＝リディア、<code>C → B♭</code>＝ミクソリディア）。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">モードの明るさの順番</span>
+        <span class="k-ratio-chip">明るい → 暗い</span>
+      </div>
+      <h4>明るさの順に並べる（五度圏に沿って）</h4>
+      <p>
+        7つの教会旋法を、1〜7の順ではなく、明るいほうから暗いほうへ並べると、1歩ごとに<strong>音が1つだけ半音下がります</strong>。五度圏とぴったり同じ順番です。
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. リディア（♯4）</span>
+        <span class="mode-spec-chip">2. イオニア</span>
+        <span class="mode-spec-chip">3. ミクソリディア（♭7）</span>
+        <span class="mode-spec-chip">4. ドリア（♭3、♭7）</span>
+        <span class="mode-spec-chip">5. エオリア（＋♭6）</span>
+        <span class="mode-spec-chip">6. フリジア（＋♭2）</span>
+        <span class="mode-spec-chip is-dark">7. ロクリア（＋♭5）</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filter modes">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-mfilter="all">すべて（${MODES_ENCYCLOPEDIA_JA.length}）</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" aria-pressed="${familyFilter === "major"}" data-mfilter="major">長調系（3）</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" aria-pressed="${familyFilter === "minor"}" data-mfilter="minor">短調系（4）</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" aria-pressed="${familyFilter === "variant"}" data-mfilter="variant">短音階の変化形（2）</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name}（${m.rootLabel}の例）</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>特性音：</strong>${m.charNote}</p>
+          <p class="k-step-row"><strong>音階の並び：</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ 音階（${m.rootLabel}）</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ コードループ：${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">作曲とモードの和声</span>
+        <span class="k-ratio-chip">モードの中心を保つ</span>
+      </div>
+      <h4>長調に戻らずに、モードで曲を書くには</h4>
+      <ul class="k-physics-list">
+        <li><strong>元の調のトライトーンを避ける：</strong>ハ長調の音の中では、<code>F</code>と<code>B</code>がG7のトライトーンを作り、耳をまっすぐCへ引き戻します。DドリアやGミクソリディアで書くときは、G7 → Cを避けると、選んだモードが主役のままです。</li>
+        <li><strong>2つのコードのループを使う：</strong>長い4つのコードの連なりではなく、主和音と、<strong>特性音</strong>を見せる隣のコードを、ゆったり往復します（例：Cドリアの<code>Cm – F</code>は、明るい<code>A</code>を際立たせます）。</li>
+        <li><strong>持続音で支える：</strong>低音で根音と5度を伸ばすと、モードの中心がすぐに定まり、その上で旋律の色がくっきり浮かび上がります。</li>
+      </ul>
+    </article>
+  `;
 }
 });

@@ -20,7 +20,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     sv: "Guide • Notation & notläsning",
     el: "Οδηγός • Σημειογραφία και ανάγνωση",
     fi: "Näin se toimii: Nuotit ja nuotinluku",
-    pt: "Como funciona • Notação e leitura"
+    pt: "Como funciona • Notação e leitura",
+    ja: "仕組み • 楽譜と初見読譜"
   }),
   title: text({
     "de": "So funktioniert das Notenlesen-Training",
@@ -39,7 +40,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     sv: "Så fungerar notläsningsträningen",
     el: "Πώς λειτουργεί η εξάσκηση στην ανάγνωση",
     fi: "Näin nuotinlukuharjoitus toimii",
-    pt: "Como funciona o treino de leitura"
+    pt: "Como funciona o treino de leitura",
+    ja: "初見読譜の練習の仕組み"
   }),
   lead: text({
     "de": "Lies Noten, Intervalle und Akkorde in verschiedenen Schlüsseln, bilde sie selbst und schreibe nach Gehör auf, was du hörst.",
@@ -58,7 +60,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
     sv: "Läs toner, intervall och ackord i olika klaver, skriv dem själv och notera det du hör.",
     el: "Διάβασε νότες, διαστήματα και συγχορδίες σε διάφορα κλειδιά, γράψε τα κι εσύ και σημείωσε αυτό που ακούς.",
     fi: "Lue nuotteja, intervalleja ja sointuja eri avaimilla, kirjoita niitä itse ja nuotinna kuulemasi.",
-    pt: "Leia notas, intervalos e acordes em várias claves, escreva-os você mesmo e anote o que ouve."
+    pt: "Leia notas, intervalos e acordes em várias claves, escreva-os você mesmo e anote o que ouve.",
+    ja: "いろいろな音部記号で音符、音程、コードを読み、自分でも書き、聴いた音楽を書き取ります。"
   }),
   sections: html({
     de: `
@@ -824,6 +827,51 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <div class="article-highlight-box">
         <h4>Controles de som, Só ouvir &amp; prova</h4>
         <p>Acima da área de resposta, <strong>Som da nota: ligado/desligado</strong> silencia o som para praticar só a leitura. Abaixo, <strong>▶ Ouvir a nota</strong> / <strong>▶ Ouvir o acorde</strong> dá uma dica sonora opcional na prática livre; na <strong>prova de categoria</strong>, vira <strong>▶ Nota de referência</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), para não revelar as respostas. À direita, <strong>Só ouvir</strong> conduz uma leitura automática na <strong>velocidade</strong> escolhida (de <em>muito lento</em> a <em>muito rápido</em>).</p>
+      </div>
+    `,
+    ja: `
+      <h3>楽譜を読む</h3>
+      <ul class="article-steps-list">
+        <li><strong>単音：</strong><strong>ト音記号</strong>、<strong>ヘ音記号</strong>、<strong>アルト記号</strong>、<strong>テノール記号</strong>、<strong>音部記号ミックス</strong>（3音ごとに切り替わり、次の音部記号が小さく表示されます）、2段の<strong>大譜表</strong>（ト音＋ヘ音をかっこで結んだもの）で、左端の帯が問題の音を示します。下の鍵盤で弾くと、本来のオクターブで鳴り、次へ進みます。</li>
+        <li><strong>コードを読む：</strong>五線に、三和音や七の和音が重なって現れます。鍵盤の代わりに、合う<strong>コード記号のタイル</strong>（<code>E、Em、E7、Esus4</code>など）を選びます。レベル1（ト音記号の三和音）、レベル2（ヘ音記号の三和音）、レベル3（両方の音部記号で転回形）、レベル4（すべての種類と七の和音）です。</li>
+        <li><strong>音程を読む：</strong>旋律的音程は横に並び、和声的音程は縦に重なります。両方の音を含めて数えましょう。レベル3からは、長・短・完全も答えます。ランダムな調は、8組ごとに変わります。</li>
+        <li><strong>調号つきの初見読譜：</strong>五線の始めに♯や♭が付いたフレーズ全体を読みます。</li>
+        <li><strong>視唱：</strong>最初の音を聴き、自分のテンポで楽譜を歌います。マイクが音の高さを確かめます。</li>
+        <li><strong>間違いとスキップ：</strong>間違えた鍵盤やタイルには印が付き、列が止まります。線や間の位置、音部記号、転回形を、落ち着いて確かめましょう。<strong>スキップ</strong>をタップすると答えが表示され、先へ進みます。</li>
+      </ul>
+
+      <h3>楽譜を書く</h3>
+      <ul class="article-steps-list">
+        <li><strong>音程を書く：</strong>五線に2つ目の音をタップし、臨時記号を選んで確認します。</li>
+        <li><strong>和音を書く：</strong>バスの上に、足りない音を密集配置で書き足します。音を直すには、下で選んでください。</li>
+      </ul>
+
+      <h3>聴音</h3>
+      <ul class="article-steps-list">
+        <li><strong>メロディの穴埋め：</strong>メロディ全体を聴き、空いているところを選んで、五線の上で音の高さをタップします。リズムは書かれています。</li>
+        <li><strong>リズムを書き取る：</strong>1小節ずつ、線の上に自由に書きます。音符、休符、付点、タイ、3連符が使えます。</li>
+        <li><strong>自由な旋律聴音：</strong>音符の種類を選び、五線で音の高さをタップします。リズムも音も、自分で書きます。</li>
+        <li><strong>二声聴音：</strong>2つの声部が同時に鳴ります。はじめは片方だけ、あとから両方を書き取ります。</li>
+      </ul>
+
+      <h3>楽典とタブ譜</h3>
+      <ul class="article-steps-list">
+        <li><strong>調を判定する：</strong>調号から調を読み取ります。同じ調号が、長調にも短調にもなります。</li>
+        <li><strong>音階を判定する：</strong>半音の位置から、種類がわかります。</li>
+        <li><strong>拍子を読む：</strong>かぎかっこ1つが1拍です。たとえば2/2（アラ・ブレーヴェ）は2分音符2拍、4/4は4分音符4拍です。</li>
+        <li><strong>記号と演奏指示：</strong>強弱、速度、アーティキュレーション、装飾音、<strong>セーニョ</strong>や<strong>コーダ</strong>のような進行の記号です。調べるときは、解説の<strong>演奏記号と用語</strong>を開きましょう。音の例もあります。</li>
+        <li><strong>タブ譜：</strong>ギターとベースの数字やコードを読み、押さえる場所を置き、フレーズを耳で書き取ります。専用の説明があります。</li>
+      </ul>
+
+      <h3>難しさのレベルと調号</h3>
+      <ul class="article-steps-list">
+        <li><strong>単音：</strong>レベル1（5本の線と4つの間）、レベル2（<code>加線±2本</code>）、レベル3（<code>加線±3本</code>）、レベル4では臨時記号（<code>♯</code>／<code>♭</code>）が付き、調号があるときは<strong>ナチュラル（<code>♮</code>）</strong>も出てきます。音名は国際式（<code>B / B♭ / F♯</code>）かドイツ式（<code>H / B / Fis</code>）で表示できます。</li>
+        <li><strong>調号（♯/♭ 1〜6個）：</strong>楽譜の画面、または練習中の上の<strong>調</strong>の表示で、1つの調か、交代する調の組（やさしい、中くらい、12調すべて）を選びます。♯や♭は、本物の楽譜と同じく音部記号のところにだけ付きます。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>音の操作、聴くだけ、テスト</h4>
+        <p>答える部分の上にある<strong>音符の音：オン／オフ</strong>で、音をすべて消して、読むだけの静かな練習ができます。その下の<strong>▶ 音を聴く</strong>／<strong>▶ コードを聴く</strong>は、自由練習での音のヒントです。<strong>分野テスト</strong>では、答えがわからないように<strong>▶ 基準の音</strong>（<code>G4</code>／<code>F3</code>／<code>C4</code>）に変わります。右の<strong>聴くだけ</strong>では、選んだ<strong>テンポ</strong>（<em>とても遅い</em>〜<em>とても速い</em>）で、自動的に譜面が進みます。</p>
       </div>
     `
   })

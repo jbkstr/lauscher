@@ -19,7 +19,8 @@ registerColocatedPhrases({
     nl: "1 Adem",
     el: "1 Αναπνοή",
     fi: "1 Hengitys",
-    pt: "1 Respiração"
+    pt: "1 Respiração",
+    ja: "1 呼吸"
   },
   "1. Bass: Grundton einstimmen": {
     fr: "1. Basse : poser la fondamentale",
@@ -36,7 +37,8 @@ registerColocatedPhrases({
     nl: "1. Bas: zing de grondtoon in",
     el: "1. Μπάσος: κούρδισε τη θεμέλιο",
     fi: "1. Basso: viritä perussävel",
-    pt: "1. Baixo: afinar a fundamental"
+    pt: "1. Baixo: afinar a fundamental",
+    ja: "1. バス：根音を合わせる"
   },
   "2 Summen": {
     fr: "2 Bouche fermée",
@@ -53,7 +55,8 @@ registerColocatedPhrases({
     nl: "2 Neuriën",
     el: "2 Μουρμούρισμα",
     fi: "2 Hyminä",
-    pt: "2 Bocca chiusa"
+    pt: "2 Bocca chiusa",
+    ja: "2 ハミング"
   },
   "2. Tenor: Reine Quinte darüber": {
     fr: "2. Ténor : quinte juste au-dessus",
@@ -70,7 +73,8 @@ registerColocatedPhrases({
     nl: "2. Tenor: reine kwint erboven",
     el: "2. Τενόρος: καθαρή πέμπτη από πάνω",
     fi: "2. Tenori: puhdas kvintti sen yläpuolelle",
-    pt: "2. Tenor: quinta pura acima"
+    pt: "2. Tenor: quinta pura acima",
+    ja: "2. テノール：その上に純正な5度"
   },
   "3 Arpeggio": {
     fr: "3 Arpèges",
@@ -87,7 +91,8 @@ registerColocatedPhrases({
     nl: "3 Arpeggio",
     el: "3 Αρπισμός",
     fi: "3 Murtosointu",
-    pt: "3 Arpejo"
+    pt: "3 Arpejo",
+    ja: "3 アルペジオ"
   },
   "3 Tonleitern": {
     fr: "3 Gammes",
@@ -104,7 +109,8 @@ registerColocatedPhrases({
     no: "3 skalaer",
     el: "3 Κλίμακες",
     fi: "3 Asteikot",
-    pt: "3 Escalas"
+    pt: "3 Escalas",
+    ja: "3 音階"
   },
   "3 Umfang": {
     fr: "3 Ambitus",
@@ -121,7 +127,8 @@ registerColocatedPhrases({
     no: "3 toneomfang",
     el: "3 Έκταση",
     fi: "3 Ääniala",
-    pt: "3 Extensão"
+    pt: "3 Extensão",
+    ja: "3 音域"
   },
   "3. Alt: Oktave einschwingen": {
     fr: "3. Alto : fondre l’octave",
@@ -138,7 +145,8 @@ registerColocatedPhrases({
     nl: "3. Alt: voeg het octaaf toe",
     el: "3. Άλτο: ένταξη της οκτάβας",
     fi: "3. Altto: oktaavi asettuu mukaan",
-    pt: "3. Contralto: encaixar a oitava"
+    pt: "3. Contralto: encaixar a oitava",
+    ja: "3. アルト：オクターブを重ねる"
   },
   "4 Chorklang": {
     fr: "4 Chœur",
@@ -155,7 +163,8 @@ registerColocatedPhrases({
     nl: "4 Koorklank",
     el: "4 Ήχος χορωδίας",
     fi: "4 Kuorosointi",
-    pt: "4 Som de coro"
+    pt: "4 Som de coro",
+    ja: "4 合唱の響き"
   },
   "4. Sopran: Strahlende Terz!": {
     fr: "4. Soprano : tierce lumineuse !",
@@ -172,7 +181,8 @@ registerColocatedPhrases({
     nl: "4. Sopraan: stralende terts!",
     el: "4. Σοπράνο: λαμπερή τρίτη!",
     fi: "4. Sopraano: säteilevä terssi!",
-    pt: "4. Soprano: a terça brilhante!"
+    pt: "4. Soprano: a terça brilhante!",
+    ja: "4. ソプラノ：輝く第3音！"
   },
   "5-Minuten Komplett-Einsingen": {
     fr: "Échauffement complet (5 min)",
@@ -189,7 +199,8 @@ registerColocatedPhrases({
     nl: "Volledig inzingen in 5 minuten",
     el: "Πλήρες ζέσταμα 5 λεπτών",
     fi: "5 minuutin täysi äänenavaus",
-    pt: "Aquecimento completo de 5 minutos"
+    pt: "Aquecimento completo de 5 minutos",
+    ja: "5分間のフルウォーミングアップ"
   },
   "Alle 4 Phasen: Atem, Summen, Tonleitern (Dur/Moll), Arpeggios & SATB-Chorklang": {
     fr: "Les 4 phases : souffle, bouche fermée, gammes (maj./min.), arpèges & chœur SATB",
@@ -206,7 +217,8 @@ registerColocatedPhrases({
     nl: "Alle 4 fasen: adem, neuriën, toonladders (majeur/mineur), arpeggio’s & SATB-koorklank",
     el: "Και οι 4 φάσεις: αναπνοή, μουρμούρισμα, κλίμακες (μείζονα/ελάσσονα), αρπισμοί και ήχος χορωδίας SATB",
     fi: "Kaikki 4 vaihetta: hengitys, hyminä, asteikot (duuri/molli), murtosoinnut ja SATB-kuorosointi",
-    pt: "Todas as 4 fases: respiração, bocca chiusa, escalas (maior e menor), arpejos e som de coro SATB"
+    pt: "Todas as 4 fases: respiração, bocca chiusa, escalas (maior e menor), arpejos e som de coro SATB",
+    ja: "4つの段階すべて：呼吸、ハミング、音階（長調・短調）、アルペジオと混声四部の響き"
   },
   "Arpeggio & Register-Training": {
     fr: "Arpèges & Passage des registres",
@@ -223,7 +235,8 @@ registerColocatedPhrases({
     nl: "Arpeggio- & registertraining",
     el: "Αρπισμοί και φωνητικές περιοχές",
     fi: "Murtosoinnut ja rekisterit",
-    pt: "Arpejos e treino de registros"
+    pt: "Arpejos e treino de registros",
+    ja: "アルペジオと声区の練習"
   },
   "Atemstütze, Zwerchfell-Impulse, Vokalausgleich und reiner Chorklang": {
     fr: "Soutien du souffle, impulsions, homogénéité des voyelles & justesse chorale",
@@ -240,7 +253,8 @@ registerColocatedPhrases({
     nl: "Ademsteun, middenrifimpulsen, klinkers op één lijn en zuivere koorklank",
     el: "Στήριξη αναπνοής, ώθηση διαφράγματος, εξισορρόπηση φωνηέντων και καθαρός ήχος χορωδίας",
     fi: "Hengitystuki, palleaimpulssit, vokaalien tasoitus ja puhdas kuorosointi",
-    pt: "Apoio respiratório, impulsos do diafragma, igualdade das vogais e som de coro puro"
+    pt: "Apoio respiratório, impulsos do diafragma, igualdade das vogais e som de coro puro",
+    ja: "息の支え、横隔膜の動き、母音のつながり、純正な合唱の響き"
   },
   "Auf einem liegenden Ton weich von dunklem U bis hellem I übergehen, ohne dass der Klang abreißt.": {
     fr: "Passe en douceur du Ou sombre au I lumineux sur une tenue régulière sans couper le son.",
@@ -257,7 +271,8 @@ registerColocatedPhrases({
     nl: "Ga op één aangehouden toon soepel van een donkere oe naar een heldere ie, zonder dat de klank wegvalt.",
     el: "Σε μια κρατημένη νότα πέρασε απαλά από το σκοτεινό ΟΥ ως το φωτεινό Ι, χωρίς να κοπεί ο ήχος.",
     fi: "Siirry samalla pitkällä sävelellä pehmeästi tummasta U:sta kirkkaaseen I:hin niin, ettei sointi katkea.",
-    pt: "Em uma nota sustentada, passe suavemente do U escuro ao I claro, sem que o som se interrompa."
+    pt: "Em uma nota sustentada, passe suavemente do U escuro ao I claro, sem que o som se interrompa.",
+    ja: "1つの音をのばしたまま、暗い「ウ」から明るい「イ」まで、響きを途切れさせずになめらかに移りましょう。"
   },
   "Ausatmen": {
     fr: "Expirer",
@@ -274,7 +289,8 @@ registerColocatedPhrases({
     nl: "Uitademen",
     el: "Εκπνοή",
     fi: "Hengitä ulos",
-    pt: "Expirar"
+    pt: "Expirar",
+    ja: "息を吐く"
   },
   "Bauchdecke lösen & nachspüren": {
     fr: "Relâcher l’abdomen & ressentir",
@@ -291,7 +307,8 @@ registerColocatedPhrases({
     nl: "Laat je buik los & voel na",
     el: "Χαλάρωσε την κοιλιά και νιώσε το",
     fi: "Rentouta vatsa ja tunnustele",
-    pt: "Soltar o abdômen e sentir"
+    pt: "Soltar o abdômen e sentir",
+    ja: "おなかをゆるめて、余韻を感じる"
   },
   "Blind": {
     fr: "Aveugle",
@@ -308,7 +325,8 @@ registerColocatedPhrases({
     no: "Blind",
     el: "Στα τυφλά",
     fi: "Sokkona",
-    pt: "Às cegas"
+    pt: "Às cegas",
+    ja: "ブラインド"
   },
   "Bravo!": {
     fr: "Bravo !",
@@ -325,7 +343,8 @@ registerColocatedPhrases({
     no: "Bravo!",
     el: "Μπράβο!",
     fi: "Hienoa!",
-    pt: "Bravo!"
+    pt: "Bravo!",
+    ja: "よくできました！"
   },
   "Chor-Atem & Intonation": {
     fr: "Souffle choral & Justesse",
@@ -342,7 +361,8 @@ registerColocatedPhrases({
     nl: "Kooradem & intonatie",
     el: "Αναπνοή και τονική ακρίβεια στη χορωδία",
     fi: "Kuorohengitys ja intonaatio",
-    pt: "Respiração e afinação no coro"
+    pt: "Respiração e afinação no coro",
+    ja: "合唱の呼吸とハーモニー"
   },
   "Dreiklangs-Arpeggio": {
     fr: "Arpège sur la triade",
@@ -359,7 +379,8 @@ registerColocatedPhrases({
     nl: "Drieklankarpeggio",
     el: "Αρπισμός τρίφωνης",
     fi: "Kolmisoinnun murtosointu",
-    pt: "Arpejo de tríade"
+    pt: "Arpejo de tríade",
+    ja: "三和音のアルペジオ"
   },
   "EINSINGEN ABGESCHLOSSEN": {
     fr: "ÉCHAUFFEMENT TERMINÉ",
@@ -386,7 +407,8 @@ registerColocatedPhrases({
     no: "EQ-heving i rosa støy",
     el: "Ενίσχυση EQ σε ροζ θόρυβο",
     fi: "EQ-korostus vaaleanpunaisessa kohinassa",
-    pt: "Reforço de EQ no ruído rosa"
+    pt: "Reforço de EQ no ruído rosa",
+    ja: "ピンクノイズのEQブースト"
   },
   "Einatmen": {
     fr: "Inspire",
@@ -403,7 +425,8 @@ registerColocatedPhrases({
     no: "Pust inn",
     el: "Εισπνοή",
     fi: "Hengitä sisään",
-    pt: "Inspirar"
+    pt: "Inspirar",
+    ja: "息を吸う"
   },
   "Fertig ✓": {
     fr: "Terminé ✓",
@@ -420,7 +443,8 @@ registerColocatedPhrases({
     no: "Ferdig ✓",
     el: "Έτοιμο ✓",
     fi: "Valmis ✓",
-    pt: "Pronto ✓"
+    pt: "Pronto ✓",
+    ja: "完了 ✓"
   },
   "Fokus auf Beweglichkeit, Staccato-Oktaven und sanften Lagen-Ausgleich": {
     fr: "Travail d’agilité : bouche fermée, octaves détachées & descente douce",
@@ -437,7 +461,8 @@ registerColocatedPhrases({
     nl: "Focus op souplesse, staccato-octaven en soepele registerovergangen",
     el: "Εστίαση στην ευλυγισία, οκτάβες staccato και απαλή εξισορρόπηση των περιοχών",
     fi: "Pääpaino ketteryydessä, staccato-oktaaveissa ja rekisterien pehmeässä tasoituksessa",
-    pt: "Foco em agilidade, oitavas em staccato e igualdade suave entre os registros"
+    pt: "Foco em agilidade, oitavas em staccato e igualdade suave entre os registros",
+    ja: "声の軽やかさ、スタッカートのオクターブ、なめらかな声区のつながりが中心"
   },
   "Gleichmäßig ausströmen: ffff / ssss": {
     fr: "Expirer régulièrement : ffff / ssss",
@@ -454,7 +479,8 @@ registerColocatedPhrases({
     nl: "Laat de lucht gelijkmatig wegstromen: ffff / ssss",
     el: "Σταθερή εκπνοή: φφφφ / σσσσ",
     fi: "Anna ilman virrata tasaisesti: ffff / ssss",
-    pt: "Soltar o ar por igual: ffff / ssss"
+    pt: "Soltar o ar por igual: ffff / ssss",
+    ja: "均等に吐く：フー／スー"
   },
   "G–d¹": {
     fr: "G2–D4",
@@ -468,7 +494,8 @@ registerColocatedPhrases({
     sv: "G–d¹",
     el: "Σολ2–Ρε4",
     fi: "G–d¹",
-    pt: "G2–D4"
+    pt: "G2–D4",
+    ja: "G2〜D4"
   },
   "Ha – ha – ha – ha!": {
     fr: "Ha – ha – ha – ha !",
@@ -485,7 +512,8 @@ registerColocatedPhrases({
     nl: "Ha – ha – ha – ha!",
     el: "Χα – χα – χα – χα!",
     fi: "Ha – ha – ha – ha!",
-    pt: "Ha – ha – ha – ha!"
+    pt: "Ha – ha – ha – ha!",
+    ja: "ハ – ハ – ハ – ハ！"
   },
   "Halten": {
     fr: "Retenir",
@@ -502,7 +530,8 @@ registerColocatedPhrases({
     nl: "Vasthouden",
     el: "Κράτημα",
     fi: "Pidä",
-    pt: "Segurar"
+    pt: "Segurar",
+    ja: "保つ"
   },
   "Impuls": {
     fr: "Impulsion",
@@ -519,7 +548,8 @@ registerColocatedPhrases({
     no: "Puls",
     el: "Παλμός",
     fi: "Syke",
-    pt: "Impulso"
+    pt: "Impulso",
+    ja: "短く"
   },
   "Jede Stimme rastet nacheinander in den reinen Schlussakkord ein – ruhig lauschen und einschwingen.": {
     fr: "Chaque pupitre entre tour à tour dans l’accord final — écoute et fonds ton timbre dans l’accord.",
@@ -536,7 +566,8 @@ registerColocatedPhrases({
     nl: "De stemmen vallen één voor één op hun plek in het zuivere slotakkoord – luister rustig en laat de klank samensmelten.",
     el: "Κάθε φωνή κλειδώνει με τη σειρά στην καθαρή τελική συγχορδία. Άκου ήρεμα και μπες στον ήχο.",
     fi: "Stemmat asettuvat yksi kerrallaan puhtaaseen loppusointuun – kuuntele rauhassa ja viritä mukaan.",
-    pt: "As vozes se encaixam uma após a outra no acorde final puro. Ouça com calma e ajuste sua afinação."
+    pt: "As vozes se encaixam uma após a outra no acorde final puro. Ouça com calma e ajuste sua afinação.",
+    ja: "声部が1つずつ、最後の純正な和音に加わります。静かに耳をすませ、響きを合わせましょう。"
   },
   "Joo – oo – ooh": {
     fr: "Yo – oh – ouh",
@@ -553,7 +584,8 @@ registerColocatedPhrases({
     nl: "Joo – oo – ooh",
     el: "Γιου – ου – ουου",
     fi: "Joo – oo – ooh",
-    pt: "Iô – ô – uh"
+    pt: "Iô – ô – uh",
+    ja: "ヨー – オー – オー"
   },
   "Kompakt-Warmup (ca. 3 Min.)": {
     fr: "Échauffement express (~3 min)",
@@ -570,7 +602,8 @@ registerColocatedPhrases({
     nl: "Compacte warming-up (ca. 3 min.)",
     el: "Σύντομο ζέσταμα (περίπου 3 λεπτά)",
     fi: "Tiivis lämmittely (n. 3 min)",
-    pt: "Aquecimento compacto (cerca de 3 min)"
+    pt: "Aquecimento compacto (cerca de 3 min)",
+    ja: "短いウォーミングアップ（約3分）"
   },
   "Kopfklang behutsam in die entspannte Mittellage mitnehmen und weich abrunden.": {
     fr: "Ramène doucement la résonance de tête vers le médium détendu.",
@@ -587,7 +620,8 @@ registerColocatedPhrases({
     nl: "Neem de kopklank voorzichtig mee naar je ontspannen middenregister en rond zacht af.",
     el: "Φέρε προσεκτικά τον ήχο της κεφαλής στη χαλαρή μεσαία περιοχή και στρογγύλεψέ τον απαλά.",
     fi: "Tuo päärekisterin sointi varovasti rentoon keskirekisteriin ja pyöristä se pehmeästi.",
-    pt: "Leve a voz de cabeça com cuidado para o registro médio relaxado e arredonde suavemente."
+    pt: "Leve a voz de cabeça com cuidado para o registro médio relaxado e arredonde suavemente.",
+    ja: "頭声の響きを、力の抜けた中音域までそっと運び、やわらかく丸めましょう。"
   },
   "Kurz weich und offen halten": {
     fr: "Maintenir doucement sans tension",
@@ -604,7 +638,8 @@ registerColocatedPhrases({
     nl: "Kort zacht en open vasthouden",
     el: "Κράτα για λίγο απαλά και ανοιχτά",
     fi: "Pidä hetki pehmeänä ja avoimena",
-    pt: "Segure um instante, com leveza e sem travar"
+    pt: "Segure um instante, com leveza e sem travar",
+    ja: "短くやわらかく、のどを開いて保つ"
   },
   "Kurze, federnde Bauchimpulse im Puls setzen – zwischen den Takten locker einatmen.": {
     fr: "Impulsions courtes et toniques du diaphragme en rythme — reprends l’air librement entre les mesures.",
@@ -621,7 +656,8 @@ registerColocatedPhrases({
     nl: "Geef korte, verende impulsen vanuit je buik op de puls – adem tussen de maten ontspannen in.",
     el: "Κάνε σύντομες, ελαστικές ωθήσεις της κοιλιάς στον παλμό και εισέπνευσε χαλαρά ανάμεσα στα μέτρα.",
     fi: "Tee lyhyitä, joustavia vatsaimpulsseja sykkeen mukaan – hengitä tahtien välissä rennosti sisään.",
-    pt: "Faça impulsos curtos e elásticos com o abdômen, no pulso. Entre os compassos, inspire sem tensão."
+    pt: "Faça impulsos curtos e elásticos com o abdômen, no pulso. Entre os compassos, inspire sem tensão.",
+    ja: "拍に合わせて、短く弾むようにおなかを動かしましょう。小節の間に、楽に息を吸います。"
   },
   "Kurzer Start für die Unterrichtsstunde: Atem, Summen, Dreiklang & Chorklang": {
     fr: "Mise en voix rapide : respiration, bouche fermée, triade & chœur final",
@@ -638,7 +674,8 @@ registerColocatedPhrases({
     nl: "Korte start van de les: adem, neuriën, drieklank & koorklank",
     el: "Σύντομη αρχή για το μάθημα: αναπνοή, μουρμούρισμα, τρίφωνη και ήχος χορωδίας",
     fi: "Lyhyt alku soittotunnille: hengitys, hyminä, kolmisointu ja kuorosointi",
-    pt: "Começo rápido para a aula: respiração, bocca chiusa, tríade e som de coro"
+    pt: "Começo rápido para a aula: respiração, bocca chiusa, tríade e som de coro",
+    ja: "レッスン前の短い準備：呼吸、ハミング、三和音、合唱の響き"
   },
   "Lagen-Ausgleich (Abwärts)": {
     fr: "Descente & homogénéisation",
@@ -655,7 +692,8 @@ registerColocatedPhrases({
     nl: "Registerovergang (dalend)",
     el: "Εξισορρόπηση περιοχών (προς τα κάτω)",
     fi: "Rekisterien tasoitus (laskeva)",
-    pt: "Igualdade dos registros (descendente)"
+    pt: "Igualdade dos registros (descendente)",
+    ja: "声区をつなぐ（下行）"
   },
   "Leicht und präzise aus dem Zwerchfell abfedern – oben offen und ohne Druck klingen.": {
     fr: "Rebondis avec légèreté depuis le diaphragme — laisse l’octave aiguë s’ouvrir sans forcer.",
@@ -672,7 +710,8 @@ registerColocatedPhrases({
     nl: "Veer licht en precies vanuit je middenrif – laat de top open en zonder druk klinken.",
     el: "Αναπήδησε ελαφρά και με ακρίβεια από το διάφραγμα. Ψηλά ο ήχος μένει ανοιχτός και χωρίς πίεση.",
     fi: "Ponnahda palleasta kevyesti ja täsmällisesti – ylhäällä sointi on avoin ja paineeton.",
-    pt: "Impulsos leves e precisos do diafragma. No agudo, som aberto e sem pressão."
+    pt: "Impulsos leves e precisos do diafragma. No agudo, som aberto e sem pressão.",
+    ja: "横隔膜から軽く正確に弾みましょう。高い音も、のどを開いて力まずに響かせます。"
   },
   "Lösen": {
     fr: "Relâcher",
@@ -689,7 +728,8 @@ registerColocatedPhrases({
     nl: "Loslaten",
     el: "Χαλάρωμα",
     fi: "Rentouta",
-    pt: "Soltar"
+    pt: "Soltar",
+    ja: "ゆるめる"
   },
   "Ma – Me – Mi – Mo – Mu": {
     fr: "Ma – Mé – Mi – Mo – Mou",
@@ -706,7 +746,8 @@ registerColocatedPhrases({
     nl: "Ma – Mee – Mie – Mo – Moe",
     el: "Μα – Με – Μι – Μο – Μου",
     fi: "Ma – Me – Mi – Mo – Mu",
-    pt: "Ma – Me – Mi – Mo – Mu"
+    pt: "Ma – Me – Mi – Mo – Mu",
+    ja: "マ – メ – ミ – モ – ム"
   },
   "Mit einem sanften Seufzer von oben weich durch das Register gleiten – Kiefer bleibt locker.": {
     fr: "Glisse doucement de haut en bas comme un soupir détendu — mâchoire souple.",
@@ -723,7 +764,8 @@ registerColocatedPhrases({
     nl: "Glijd met een zachte zucht van boven soepel door je register – je kaak blijft los.",
     el: "Με έναν απαλό αναστεναγμό γλίστρησε από ψηλά μέσα από τη φωνή σου. Το σαγόνι μένει χαλαρό.",
     fi: "Liu’u ylhäältä pehmeällä huokauksella rekisterin läpi – leuka pysyy rentona.",
-    pt: "Com um suspiro suave, deslize do agudo pelo registro, sem pressa. A mandíbula fica solta."
+    pt: "Com um suspiro suave, deslize do agudo pelo registro, sem pressa. A mandíbula fica solta.",
+    ja: "やさしいため息のように、上から声区をなめらかに滑り下りましょう。あごは楽なままです。"
   },
   "Mjaa – Nuu": {
     fr: "Miaa – Nou",
@@ -740,7 +782,8 @@ registerColocatedPhrases({
     nl: "Mjaa – Noe",
     el: "Μια – Νου",
     fi: "Mjaa – Nuu",
-    pt: "Miá – Nu"
+    pt: "Miá – Nu",
+    ja: "ミャー – ヌー"
   },
   "Mmm / Brrrr": {
     fr: "Mmm / Brrrr",
@@ -757,7 +800,8 @@ registerColocatedPhrases({
     nl: "Mmm / Brrrr",
     el: "Μμμ / Μπρρρ",
     fi: "Mmm / Brrrr",
-    pt: "Mmm / Brrrr"
+    pt: "Mmm / Brrrr",
+    ja: "ンー／ブルルル"
   },
   "Nuu / Ahh (SATB)": {
     fr: "Nou / Ahh (SATB)",
@@ -774,7 +818,8 @@ registerColocatedPhrases({
     nl: "Noe / Aah (SATB)",
     el: "Νου / Α (SATB)",
     fi: "Nuu / Aa (SATB)",
-    pt: "Nu / Ah (SATB)"
+    pt: "Nu / Ah (SATB)",
+    ja: "ヌー／アー（混声四部）"
   },
   "Oktav-Arpeggio (federnd)": {
     fr: "Arpège à l’octave (léger)",
@@ -791,7 +836,8 @@ registerColocatedPhrases({
     nl: "Octaafarpeggio (verend)",
     el: "Αρπισμός οκτάβας (ελαστικά)",
     fi: "Oktaavin murtosointu (joustavasti)",
-    pt: "Arpejo de oitava (elástico)"
+    pt: "Arpejo de oitava (elástico)",
+    ja: "オクターブのアルペジオ（弾むように）"
   },
   "P – T – K – Sch!": {
     fr: "P – T – K – Ch !",
@@ -808,7 +854,8 @@ registerColocatedPhrases({
     nl: "P – T – K – Sj!",
     el: "Π – Τ – Κ – Σς!",
     fi: "P – T – K – Š!",
-    pt: "P – T – K – X!"
+    pt: "P – T – K – X!",
+    ja: "プ – トゥ – ク – シュ！"
   },
   "PHASE 1 • ATEM & KÖRPER": {
     fr: "PHASE 1 • SOUFFLE & CORPS",
@@ -825,7 +872,8 @@ registerColocatedPhrases({
     nl: "FASE 1 • ADEM & LICHAAM",
     el: "ΦΑΣΗ 1 • ΑΝΑΠΝΟΗ ΚΑΙ ΣΩΜΑ",
     fi: "VAIHE 1 • HENGITYS JA KEHO",
-    pt: "FASE 1 • RESPIRAÇÃO E CORPO"
+    pt: "FASE 1 • RESPIRAÇÃO E CORPO",
+    ja: "第1段階 • 呼吸と体"
   },
   "PHASE 2 • RESONANZ & STIMMSITZ": {
     fr: "PHASE 2 • RÉSONANCE & PLACEMENT",
@@ -842,7 +890,8 @@ registerColocatedPhrases({
     nl: "FASE 2 • RESONANTIE & STEMPLAATSING",
     el: "ΦΑΣΗ 2 • ΑΝΤΗΧΗΣΗ ΚΑΙ ΤΟΠΟΘΕΤΗΣΗ",
     fi: "VAIHE 2 • RESONANSSI JA ÄÄNEN SIJOITTELU",
-    pt: "FASE 2 • RESSONÂNCIA E COLOCAÇÃO DA VOZ"
+    pt: "FASE 2 • RESSONÂNCIA E COLOCAÇÃO DA VOZ",
+    ja: "第2段階 • 共鳴と響きの位置"
   },
   "PHASE 3 • ARPEGGIOS & UMFANG": {
     fr: "PHASE 3 • ARPÈGES & AMBITUS",
@@ -859,7 +908,8 @@ registerColocatedPhrases({
     nl: "FASE 3 • ARPEGGIO’S & BEREIK",
     el: "ΦΑΣΗ 3 • ΑΡΠΙΣΜΟΙ ΚΑΙ ΕΚΤΑΣΗ",
     fi: "VAIHE 3 • MURTOSOINNUT JA ÄÄNIALA",
-    pt: "FASE 3 • ARPEJOS E EXTENSÃO"
+    pt: "FASE 3 • ARPEJOS E EXTENSÃO",
+    ja: "第3段階 • アルペジオと音域"
   },
   "PHASE 4 • VOKALE & CHORKLANG": {
     fr: "PHASE 4 • VOYELLES & FONDU",
@@ -876,7 +926,8 @@ registerColocatedPhrases({
     nl: "FASE 4 • KLINKERS & KOORKLANK",
     el: "ΦΑΣΗ 4 • ΦΩΝΗΕΝΤΑ ΚΑΙ ΗΧΟΣ ΧΟΡΩΔΙΑΣ",
     fi: "VAIHE 4 • VOKAALIT JA KUOROSOINTI",
-    pt: "FASE 4 • VOGAIS E SOM DE CORO"
+    pt: "FASE 4 • VOGAIS E SOM DE CORO",
+    ja: "第4段階 • 母音と合唱の響き"
   },
   "Ruhige Bauchatmung": {
     fr: "Respiration abdominale calme",
@@ -893,7 +944,8 @@ registerColocatedPhrases({
     nl: "Rustige buikademhaling",
     el: "Ήρεμη αναπνοή με την κοιλιά",
     fi: "Rauhallinen vatsahengitys",
-    pt: "Respiração abdominal tranquila"
+    pt: "Respiração abdominal tranquila",
+    ja: "静かな腹式呼吸"
   },
   "SATB Chor-Blend & Schlusskadenz": {
     fr: "Fondu choral SATB & Cadence finale",
@@ -910,7 +962,8 @@ registerColocatedPhrases({
     nl: "SATB-koorklank & slotcadens",
     el: "Ομοιογένεια χορωδίας SATB και τελική πτώση",
     fi: "SATB-kuoron yhteissointi ja loppukadenssi",
-    pt: "Fusão das vozes SATB e cadência final"
+    pt: "Fusão das vozes SATB e cadência final",
+    ja: "混声四部の響き合わせと終止の和音"
   },
   "Schultern entspannt lassen – sanft in den Bauch einatmen und gleichmäßig auf ffff/ssss ausströmen.": {
     fr: "Relâche les épaules — inspire doucement dans le ventre et expire régulièrement sur ffff/ssss.",
@@ -927,7 +980,8 @@ registerColocatedPhrases({
     nl: "Houd je schouders ontspannen – adem zacht in naar je buik en laat de lucht gelijkmatig wegstromen op ffff/ssss.",
     el: "Άφησε τους ώμους χαλαρούς, εισέπνευσε απαλά στην κοιλιά και εξέπνευσε ομοιόμορφα με φφφφ/σσσσ.",
     fi: "Pidä hartiat rentoina – hengitä pehmeästi vatsaan ja anna ilman virrata tasaisesti ulos: ffff/ssss.",
-    pt: "Ombros relaxados: inspire suavemente para o abdômen e solte o ar por igual em ffff/ssss."
+    pt: "Ombros relaxados: inspire suavemente para o abdômen e solte o ar por igual em ffff/ssss.",
+    ja: "肩の力を抜きましょう。おなかへやさしく息を吸い、「フー」や「スー」で均等に吐きます。"
   },
   "Seufzer-Abgang (Quinte)": {
     fr: "Soupir descendant (Quinte)",
@@ -944,7 +998,8 @@ registerColocatedPhrases({
     nl: "Dalende zucht (kwint)",
     el: "Αναστεναγμός προς τα κάτω (πέμπτη)",
     fi: "Huokausliuku (kvintti)",
-    pt: "Suspiro descendente (quinta)"
+    pt: "Suspiro descendente (quinta)",
+    ja: "ため息の下行（5度）"
   },
   "Stimme ist warm & bereit!": {
     fr: "La voix est chaude et prête !",
@@ -961,7 +1016,8 @@ registerColocatedPhrases({
     no: "Stemmen er varm og klar!",
     el: "Η φωνή ζεστάθηκε!",
     fi: "Ääni on lämmin ja valmis!",
-    pt: "Voz aquecida e pronta!"
+    pt: "Voz aquecida e pronta!",
+    ja: "声が温まりました！"
   },
   "Summen & Lippenflattern": {
     fr: "Bouche fermée & Vibration des lèvres",
@@ -978,7 +1034,8 @@ registerColocatedPhrases({
     nl: "Neuriën & liptrillers",
     el: "Μουρμούρισμα και τρίλια χειλιών",
     fi: "Hyminä ja huulipärinä",
-    pt: "Bocca chiusa e vibração dos lábios"
+    pt: "Bocca chiusa e vibração dos lábios",
+    ja: "ハミングとリップロール"
   },
   "Tief in den Bauch einatmen…": {
     fr: "Inspirer profondément dans le ventre…",
@@ -995,7 +1052,8 @@ registerColocatedPhrases({
     nl: "Adem diep in naar je buik…",
     el: "Εισέπνευσε βαθιά στην κοιλιά…",
     fi: "Hengitä syvälle vatsaan…",
-    pt: "Inspire fundo, até o abdômen…"
+    pt: "Inspire fundo, até o abdômen…",
+    ja: "おなかの底まで息を吸う…"
   },
   "U → O → A → E → I": {
     fr: "Ou → O → A → É → I",
@@ -1012,7 +1070,8 @@ registerColocatedPhrases({
     nl: "Oe → O → A → E → Ie",
     el: "ΟΥ → Ο → Α → Ε → Ι",
     fi: "U → O → A → E → I",
-    pt: "U → O → A → E → I"
+    pt: "U → O → A → E → I",
+    ja: "ウ → オ → ア → エ → イ"
   },
   "Viel Freude beim Singen und Musizieren! Tippe unten auf Starten für eine neue Runde.": {
     fr: "Bonne répétition et belle musique ! Touche ci-dessous pour recommencer quand tu veux.",
@@ -1029,7 +1088,8 @@ registerColocatedPhrases({
     no: "Lykke til med syngingen og musiseringen! Trykk på Start nedenfor for en ny runde.",
     el: "Καλή πρόβα ή καλή εξάσκηση! Πάτησε κάτω για να ξεκινήσεις ξανά όποτε θέλεις.",
     fi: "Mukavia harjoituksia! Voit aloittaa alta uudelleen milloin tahansa.",
-    pt: "Bom ensaio ou bom estudo! Toque abaixo para recomeçar quando quiser."
+    pt: "Bom ensaio ou bom estudo! Toque abaixo para recomeçar quando quiser.",
+    ja: "今日の合唱や練習が楽しい時間になりますように！ 下をタップすると、いつでもやり直せます。"
   },
   "Vokal-Wandern (Chor-Blend)": {
     fr: "Voyelles liées & Fondu choral",
@@ -1046,7 +1106,8 @@ registerColocatedPhrases({
     nl: "Klinkerwandeling (koorklank)",
     el: "Ταξίδι φωνηέντων (ομοιογένεια χορωδίας)",
     fi: "Vokaalivaellus (kuoron yhteissointi)",
-    pt: "Caminho das vogais (fusão do coro)"
+    pt: "Caminho das vogais (fusão do coro)",
+    ja: "母音のつながり（響き合わせ）"
   },
   "Vokale auf demselben Stimmstrom verbinden, bei jedem Halbton frisch nach oben denken.": {
     fr: "Lie les voyelles sur un souffle continu ; pense vers le haut à chaque demi-ton.",
@@ -1063,7 +1124,8 @@ registerColocatedPhrases({
     nl: "Verbind de klinkers op dezelfde ademstroom en denk bij elke halve toon opnieuw licht omhoog.",
     el: "Σύνδεσε τα φωνήεντα στην ίδια ροή αέρα και σε κάθε ημιτόνιο σκέψου ξανά προς τα πάνω.",
     fi: "Yhdistä vokaalit samaan ilmavirtaan ja ajattele jokaisella puolisävelaskeleella uudelleen ylöspäin.",
-    pt: "Ligue as vogais no mesmo fluxo de voz e, a cada semitom, pense de novo para cima."
+    pt: "Ligue as vogais no mesmo fluxo de voz e, a cada semitom, pense de novo para cima.",
+    ja: "母音を1つの息の流れでつなげ、半音上がるたびに、新しい気持ちで上を思い描きましょう。"
   },
   "Weich nach vorne an die Lippen summen oder locker blubbern lassen (SOVT).": {
     fr: "Fredonne doucement vers les lèvres ou fais vibrer les lèvres sans effort (SOVT).",
@@ -1080,7 +1142,8 @@ registerColocatedPhrases({
     nl: "Neurie zacht voor in je mond, bij je lippen, of laat ze los trillen (SOVT).",
     el: "Μουρμούρισε απαλά μπροστά, στα χείλη, ή άφησέ τα χαλαρά να τρεμοπαίξουν (SOVT).",
     fi: "Hyräile pehmeästi eteen huulille tai anna huulten päristä rennosti (SOVT).",
-    pt: "Murmure de boca fechada, com o som à frente, nos lábios, ou deixe os lábios vibrarem soltos (SOVT)."
+    pt: "Murmure de boca fechada, com o som à frente, nos lábios, ou deixe os lábios vibrarem soltos (SOVT).",
+    ja: "唇のあたりに響きを集めてやわらかくハミングするか、唇を楽にふるわせましょう（リップロール）。"
   },
   "Zwerchfell-Impulse": {
     fr: "Impulsions du diaphragme",
@@ -1097,7 +1160,8 @@ registerColocatedPhrases({
     nl: "Middenrifimpulsen",
     el: "Ωθήσεις διαφράγματος",
     fi: "Palleaimpulssit",
-    pt: "Impulsos do diafragma"
+    pt: "Impulsos do diafragma",
+    ja: "横隔膜の動き"
   },
   "Zyklus": {
     fr: "Cycle",
@@ -1114,7 +1178,8 @@ registerColocatedPhrases({
     no: "Syklus",
     el: "Κύκλος",
     fi: "Kierto",
-    pt: "Ciclo"
+    pt: "Ciclo",
+    ja: "回"
   },
   "a–d²": {
     fr: "A3–D5",
@@ -1128,7 +1193,8 @@ registerColocatedPhrases({
     sv: "a–d²",
     el: "Λα3–Ρε5",
     fi: "a–d²",
-    pt: "A3–D5"
+    pt: "A3–D5",
+    ja: "A3〜D5"
   },
   "c¹–e²": {
     fr: "C4–E5",
@@ -1142,7 +1208,8 @@ registerColocatedPhrases({
     sv: "c¹–e²",
     el: "Ντο4–Μι5",
     fi: "c¹–e²",
-    pt: "C4–E5"
+    pt: "C4–E5",
+    ja: "C4〜E5"
   },
   "c–g¹": {
     fr: "C3–G4",
@@ -1156,7 +1223,8 @@ registerColocatedPhrases({
     sv: "c–g¹",
     el: "Ντο3–Σολ4",
     fi: "c–g¹",
-    pt: "C3–G4"
+    pt: "C3–G4",
+    ja: "C3〜G4"
   },
   "d¹–a²": {
     fr: "D4–A5",
@@ -1170,7 +1238,8 @@ registerColocatedPhrases({
     sv: "d¹–a²",
     el: "Ρε4–Λα5",
     fi: "d¹–a²",
-    pt: "D4–A5"
+    pt: "D4–A5",
+    ja: "D4〜A5"
   },
   "ffff · ssss": {
     fr: "ffff · ssss",
@@ -1187,7 +1256,8 @@ registerColocatedPhrases({
     nl: "ffff · ssss",
     el: "φφφφ · σσσσ",
     fi: "ffff · ssss",
-    pt: "ffff · ssss"
+    pt: "ffff · ssss",
+    ja: "フー · スー"
   },
   "Nochmal einsingen": {
     fr: "Refaire l’échauffement",
@@ -1214,7 +1284,8 @@ registerColocatedPhrases({
     no: "FASE 3 • SKALAER (DUR OG MOLL)",
     el: "ΦΑΣΗ 3 • ΚΛΙΜΑΚΕΣ (ΜΕΙΖΟΝΑ ΚΑΙ ΕΛΑΣΣΟΝΑ)",
     fi: "VAIHE 3 • ASTEIKOT (DUURI JA MOLLI)",
-    pt: "FASE 3 • ESCALAS (MAIOR E MENOR)"
+    pt: "FASE 3 • ESCALAS (MAIOR E MENOR)",
+    ja: "第3段階 • 音階（長調・短調）"
   },
   "Tonleitern (Dur & Moll)": {
     fr: "Gammes (Majeur & Mineur)",
@@ -1231,7 +1302,8 @@ registerColocatedPhrases({
     nl: "Toonladders (majeur & mineur)",
     el: "Κλίμακες (μείζονα και ελάσσονα)",
     fi: "Asteikot (duuri ja molli)",
-    pt: "Escalas (maior e menor)"
+    pt: "Escalas (maior e menor)",
+    ja: "音階（長調・短調）"
   },
   "Ganze Oktav-Tonleitern singen: Dur sowie natürliches, harmonisches & melodisches Moll": {
     fr: "Chanter des gammes d’octave complètes : majeur et mineur naturel, harmonique & mélodique",
@@ -1248,7 +1320,8 @@ registerColocatedPhrases({
     nl: "Zing hele octaaftoonladders: majeur en natuurlijk, harmonisch & melodisch mineur",
     el: "Τραγούδησε ολόκληρες κλίμακες μιας οκτάβας: μείζονα και φυσική, αρμονική και μελωδική ελάσσονα",
     fi: "Laula kokonaisia oktaavin asteikkoja: duuri sekä luonnollinen, harmoninen ja melodinen molli",
-    pt: "Cantar escalas de uma oitava: maior e menor natural, harmônica e melódica"
+    pt: "Cantar escalas de uma oitava: maior e menor natural, harmônica e melódica",
+    ja: "1オクターブの音階を歌います。長音階と、自然・和声・旋律短音階"
   },
   "Dur-Tonleiter (auf & ab)": {
     fr: "Gamme majeure (aller-retour)",
@@ -1265,7 +1338,8 @@ registerColocatedPhrases({
     nl: "Majeurtoonladder (op & neer)",
     el: "Μείζονα κλίμακα (πάνω και κάτω)",
     fi: "Duuriasteikko (ylös ja alas)",
-    pt: "Escala maior (subindo e descendo)"
+    pt: "Escala maior (subindo e descendo)",
+    ja: "長音階（上行・下行）"
   },
   "La – la / Do – Re – Mi": {
     fr: "La – la / Do – Ré – Mi",
@@ -1282,7 +1356,8 @@ registerColocatedPhrases({
     nl: "La – la / Do – Re – Mi",
     el: "Λα – λα / Do – Re – Mi",
     fi: "La – la / Do – Re – Mi",
-    pt: "La – la / Do – Re – Mi"
+    pt: "La – la / Do – Re – Mi",
+    ja: "ラ – ラ／ド – レ – ミ"
   },
   "Gleichmäßig legato über die ganze Oktave singen – die Halbtonschritte 3–4 und 7–8 bewusst hoch denken.": {
     fr: "Chante en legato régulier sur toute l’octave — pense les demi-tons 3–4 et 7–8 bien hauts.",
@@ -1299,7 +1374,8 @@ registerColocatedPhrases({
     nl: "Zing gelijkmatig legato over het hele octaaf – denk de halve tonen 3–4 en 7–8 bewust hoog.",
     el: "Τραγούδησε ομοιόμορφα legato σε όλη την οκτάβα. Σκέψου συνειδητά ψηλά τα ημιτόνια 3–4 και 7–8.",
     fi: "Laula tasaisesti legatossa koko oktaavin yli – ajattele puolisävelaskeleet 3–4 ja 7–8 tietoisesti korkeiksi.",
-    pt: "Cante a oitava inteira em legato uniforme e pense altos os semitons entre os graus 3–4 e 7–8."
+    pt: "Cante a oitava inteira em legato uniforme e pense altos os semitons entre os graus 3–4 e 7–8.",
+    ja: "1オクターブをレガートで均等に歌いましょう。半音のところ（3–4と7–8）は、高めを意識します。"
   },
   "Natürliches Moll (auf & ab)": {
     fr: "Mineur naturel (aller-retour)",
@@ -1316,7 +1392,8 @@ registerColocatedPhrases({
     nl: "Natuurlijk mineur (op & neer)",
     el: "Φυσική ελάσσονα (πάνω και κάτω)",
     fi: "Luonnollinen molli (ylös ja alas)",
-    pt: "Menor natural (subindo e descendo)"
+    pt: "Menor natural (subindo e descendo)",
+    ja: "自然短音階（上行・下行）"
   },
   "Na – na – na": {
     fr: "Na – na – na",
@@ -1333,7 +1410,8 @@ registerColocatedPhrases({
     nl: "Na – na – na",
     el: "Να – να – να",
     fi: "Na – na – na",
-    pt: "Na – na – na"
+    pt: "Na – na – na",
+    ja: "ナ – ナ – ナ"
   },
   "Weiche Moll-Farbe halten – auf die kleine Terz (♭3) und die entspannten Stufen ♭6 und ♭7 achten.": {
     fr: "Garde une couleur mineure douce — soigne la tierce mineure (♭3) et les degrés ♭6 et ♭7 détendus.",
@@ -1350,7 +1428,8 @@ registerColocatedPhrases({
     nl: "Houd de zachte mineurkleur vast – let op de kleine terts (♭3) en de ontspannen trappen ♭6 en ♭7.",
     el: "Κράτα το απαλό χρώμα της ελάσσονας. Πρόσεξε τη μικρή τρίτη (♭3) και τις χαλαρές βαθμίδες ♭6 και ♭7.",
     fi: "Säilytä pehmeä mollin väri – kiinnitä huomiota pieneen terssiin (♭3) ja rentoihin asteisiin ♭6 ja ♭7.",
-    pt: "Mantenha a cor suave do menor e cuide da terça menor (♭3) e dos graus relaxados ♭6 e ♭7."
+    pt: "Mantenha a cor suave do menor e cuide da terça menor (♭3) e dos graus relaxados ♭6 e ♭7.",
+    ja: "やわらかな短調の色合いを保ちましょう。短3度（♭3）と、力の抜けた♭6、♭7を意識します。"
   },
   "Harmonisches Moll (auf & ab)": {
     fr: "Mineur harmonique (aller-retour)",
@@ -1367,7 +1446,8 @@ registerColocatedPhrases({
     nl: "Harmonisch mineur (op & neer)",
     el: "Αρμονική ελάσσονα (πάνω και κάτω)",
     fi: "Harmoninen molli (ylös ja alas)",
-    pt: "Menor harmônica (subindo e descendo)"
+    pt: "Menor harmônica (subindo e descendo)",
+    ja: "和声短音階（上行・下行）"
   },
   "Ma – ma – ma": {
     fr: "Ma – ma – ma",
@@ -1384,7 +1464,8 @@ registerColocatedPhrases({
     nl: "Ma – ma – ma",
     el: "Μα – μα – μα",
     fi: "Ma – ma – ma",
-    pt: "Ma – ma – ma"
+    pt: "Ma – ma – ma",
+    ja: "マ – マ – マ"
   },
   "Zwischen ♭6 und erhöhter 7. Stufe sauber spannen – der Leitton (7) zieht eng zur Oktave.": {
     fr: "Tends proprement l’intervalle entre ♭6 et la 7e haussée — la sensible (7) attire vers l’octave.",
@@ -1401,7 +1482,8 @@ registerColocatedPhrases({
     nl: "Zing de grote stap tussen ♭6 en de verhoogde 7e trap zuiver – de leidtoon (7) trekt sterk naar het octaaf.",
     el: "Άνοιξε καθαρά ανάμεσα στην ♭6 και την υψωμένη 7η βαθμίδα. Ο προσαγωγέας (7) έλκεται στενά προς την οκτάβα.",
     fi: "Laula väli ♭6:sta korotettuun 7. asteeseen puhtaasti – johtosävel (7) vetää tiiviisti oktaaviin.",
-    pt: "Afine bem o salto entre ♭6 e o 7º grau elevado. A sensível (7) puxa para perto da oitava."
+    pt: "Afine bem o salto entre ♭6 e o 7º grau elevado. A sensível (7) puxa para perto da oitava.",
+    ja: "♭6と、半音高い第7音の間をきちんと広げましょう。導音（7）はオクターブのすぐ近くまで引き寄せられます。"
   },
   "Melodisches Moll (auf & ab)": {
     fr: "Mineur mélodique (aller-retour)",
@@ -1418,7 +1500,8 @@ registerColocatedPhrases({
     nl: "Melodisch mineur (op & neer)",
     el: "Μελωδική ελάσσονα (πάνω και κάτω)",
     fi: "Melodinen molli (ylös ja alas)",
-    pt: "Menor melódica (subindo e descendo)"
+    pt: "Menor melódica (subindo e descendo)",
+    ja: "旋律短音階（上行・下行）"
   },
   "La – le – li – lo": {
     fr: "La – lé – li – lo",
@@ -1435,7 +1518,8 @@ registerColocatedPhrases({
     nl: "La – lee – lie – lo",
     el: "Λα – λε – λι – λο",
     fi: "La – le – li – lo",
-    pt: "La – le – li – lo"
+    pt: "La – le – li – lo",
+    ja: "ラ – レ – リ – ロ"
   },
   "Aufwärts mit hoher 6. und 7. Stufe fließend öffnen, abwärts weich über ♭7 und ♭6 natürlich zurückkehren.": {
     fr: "Ouvre fluidement en montant avec les 6e et 7e haussées, puis redescends en mineur naturel par ♭7 et ♭6.",
@@ -1452,7 +1536,8 @@ registerColocatedPhrases({
     nl: "Open je klank omhoog vloeiend met verhoogde 6e en 7e trap en keer omlaag zacht en natuurlijk terug via ♭7 en ♭6.",
     el: "Προς τα πάνω άνοιξε με ροή, με ψηλή 6η και 7η βαθμίδα. Προς τα κάτω γύρισε απαλά μέσα από την ♭7 και την ♭6.",
     fi: "Nouse sujuvasti korotetun 6. ja 7. asteen kautta ja palaa alas pehmeästi luonnollisia asteita ♭7 ja ♭6 pitkin.",
-    pt: "Na subida, abra com fluidez, com 6º e 7º graus altos. Na descida, volte suavemente pela forma natural, com ♭7 e ♭6."
+    pt: "Na subida, abra com fluidez, com 6º e 7º graus altos. Na descida, volte suavemente pela forma natural, com ♭7 e ♭6.",
+    ja: "上行は高い第6音と第7音でのびやかに開き、下行は♭7と♭6を通って自然にやわらかく戻りましょう。"
   },
   "▶ Weiter": {
     fr: "▶ Reprendre",
@@ -1469,7 +1554,8 @@ registerColocatedPhrases({
     no: "▶ Fortsett",
     el: "▶ Συνέχεια",
     fi: "▶ Jatka",
-    pt: "▶ Continuar"
+    pt: "▶ Continuar",
+    ja: "▶ 続ける"
   },
   "Melodien (4–6 Töne)": {
     fr: "Mélodies (4–6 notes)",
@@ -1496,7 +1582,8 @@ registerColocatedPhrases({
     no: "{tot} / {tot} REGISTRERT",
     el: "{tot} / {tot} ΚΑΤΑΓΡΑΦΗΚΑΝ",
     fi: "{tot} / {tot} KIRJATTU",
-    pt: "{tot} / {tot} REGISTRADAS"
+    pt: "{tot} / {tot} REGISTRADAS",
+    ja: "{tot} / {tot} 記録済み"
   },
   "1× Start + {left}× nachhören": {
     fr: "1× départ + {left}× réécoute",
@@ -1513,7 +1600,8 @@ registerColocatedPhrases({
     no: "1× start + {left}× ny lytting",
     el: "1× αρχή + {left}× επανάληψη",
     fi: "1× aloitus + {left}× uudelleen",
-    pt: "1× início + {left}× repetição"
+    pt: "1× início + {left}× repetição",
+    ja: "再生1回＋聴き直し{left}回"
   },
   "4 / 4 ERFASST": {
     fr: "4 / 4 SAISIES",
@@ -1530,7 +1618,8 @@ registerColocatedPhrases({
     no: "4 / 4 REGISTRERT",
     el: "4 / 4 ΚΑΤΑΓΡΑΦΗΚΑΝ",
     fi: "4 / 4 KIRJATTU",
-    pt: "4 / 4 REGISTRADAS"
+    pt: "4 / 4 REGISTRADAS",
+    ja: "4 / 4 記録済み"
   },
   "ANTWORT ERFASST": {
     fr: "RÉPONSE ENREGISTRÉE",
@@ -1547,7 +1636,8 @@ registerColocatedPhrases({
     no: "SVAR REGISTRERT",
     el: "Η ΑΠΑΝΤΗΣΗ ΚΑΤΑΓΡΑΦΗΚΕ",
     fi: "VASTAUS KIRJATTU",
-    pt: "RESPOSTA REGISTRADA"
+    pt: "RESPOSTA REGISTRADA",
+    ja: "答えを記録しました"
   },
   "Akkord-Arpeggio (Abwärts)": {
     fr: "Accords (Arpège ↘)",
@@ -1564,7 +1654,8 @@ registerColocatedPhrases({
     no: "Akkord-arpeggio (nedover)",
     el: "Αρπισμός συγχορδίας (κατιών)",
     fi: "Murtosointu (laskeva)",
-    pt: "Arpejo do acorde (descendente)"
+    pt: "Arpejo do acorde (descendente)",
+    ja: "コードのアルペジオ（下行）"
   },
   "Akkord-Arpeggio (Aufwärts)": {
     fr: "Accords (Arpège ↗)",
@@ -1581,7 +1672,8 @@ registerColocatedPhrases({
     no: "Akkord-arpeggio (oppover)",
     el: "Αρπισμός συγχορδίας (ανιών)",
     fi: "Murtosointu (nouseva)",
-    pt: "Arpejo do acorde (ascendente)"
+    pt: "Arpejo do acorde (ascendente)",
+    ja: "コードのアルペジオ（上行）"
   },
   "Akkord-Umkehrungen": {
     fr: "Renversements d’accords",
@@ -1598,7 +1690,8 @@ registerColocatedPhrases({
     no: "Akkordomvendinger",
     el: "Αναστροφές συγχορδιών",
     fi: "Sointujen käännökset",
-    pt: "Inversões de acordes"
+    pt: "Inversões de acordes",
+    ja: "コードの転回形"
   },
   "Akkordtypen (Gleichzeitig)": {
     fr: "Types d’accords (Simultané)",
@@ -1615,7 +1708,8 @@ registerColocatedPhrases({
     no: "Akkordtyper (samtidig)",
     el: "Είδη συγχορδιών (ταυτόχρονα)",
     fi: "Sointutyypit (yhtä aikaa)",
-    pt: "Tipos de acorde (em bloco)"
+    pt: "Tipos de acorde (em bloco)",
+    ja: "コードの種類（同時）"
   },
   "Alle ({tot})": {
     fr: "Toutes ({tot})",
@@ -1632,7 +1726,8 @@ registerColocatedPhrases({
     no: "Alle ({tot})",
     el: "Όλα ({tot})",
     fi: "Kaikki ({tot})",
-    pt: "Todas ({tot})"
+    pt: "Todas ({tot})",
+    ja: "すべて（{tot}）"
   },
   "Alle {n} Prüfungen anzeigen": {
     fr: "Afficher les {n} examens",
@@ -1649,7 +1744,8 @@ registerColocatedPhrases({
     no: "Vis alle {n} prøver",
     el: "Εμφάνιση και των {n} εξετάσεων",
     fi: "Näytä kaikki {n} koetta",
-    pt: "Mostrar todas as {n} provas"
+    pt: "Mostrar todas as {n} provas",
+    ja: "{n}個のテストをすべて表示"
   },
   "Auswertung am Ende (Blind)": {
     fr: "Bilan en fin d’épreuve (aveugle)",
@@ -1666,7 +1762,8 @@ registerColocatedPhrases({
     no: "Vurdering til slutt (blind)",
     el: "Αποτέλεσμα στο τέλος",
     fi: "Tulokset lopussa (sokkona)",
-    pt: "Correção no final (às cegas)"
+    pt: "Correção no final (às cegas)",
+    ja: "最後に採点（途中の正誤は非表示）"
   },
   "Auswertung ansehen →": {
     fr: "Voir les résultats →",
@@ -1683,7 +1780,8 @@ registerColocatedPhrases({
     no: "Se resultat →",
     el: "Προβολή αποτελεσμάτων →",
     fi: "Katso tulokset →",
-    pt: "Ver resultado →"
+    pt: "Ver resultado →",
+    ja: "結果を見る →"
   },
   "Bestwert: {pct} %": {
     fr: "Record : {pct}%",
@@ -1700,7 +1798,8 @@ registerColocatedPhrases({
     no: "Beste resultat: {pct} %",
     el: "Καλύτερο: {pct} %",
     fi: "Paras: {pct} %",
-    pt: "Melhor resultado: {pct}%"
+    pt: "Melhor resultado: {pct}%",
+    ja: "最高：{pct}%"
   },
   "Charakterton (Modi)": {
     fr: "Note caractéristique (Modes)",
@@ -1717,7 +1816,8 @@ registerColocatedPhrases({
     no: "Karaktertone (modi)",
     el: "Χαρακτηριστική νότα (τρόποι)",
     fi: "Tunnussävel (moodit)",
-    pt: "Nota característica (modos)"
+    pt: "Nota característica (modos)",
+    ja: "モードの特性音"
   },
   "Dauer": {
     fr: "Durée",
@@ -1734,7 +1834,8 @@ registerColocatedPhrases({
     no: "Varighet",
     el: "Διάρκεια",
     fi: "Kesto",
-    pt: "Duração"
+    pt: "Duração",
+    ja: "所要時間"
   },
   "Deine Eingabe: {ch}": {
     fr: "Ta saisie : {ch}",
@@ -1751,7 +1852,8 @@ registerColocatedPhrases({
     no: "Ditt svar: {ch}",
     el: "Η απάντησή σου: {ch}",
     fi: "Vastauksesi: {ch}",
-    pt: "Sua resposta: {ch}"
+    pt: "Sua resposta: {ch}",
+    ja: "自分の入力：{ch}"
   },
   "Deine Wahl:": {
     fr: "Ton choix :",
@@ -1768,7 +1870,8 @@ registerColocatedPhrases({
     no: "Ditt valg:",
     el: "Η επιλογή σου:",
     fi: "Valintasi:",
-    pt: "Sua escolha:"
+    pt: "Sua escolha:",
+    ja: "自分の答え："
   },
   "Details & Audio ›": {
     fr: "Détails & Audio ›",
@@ -1795,7 +1898,8 @@ registerColocatedPhrases({
     no: "Det lønner seg å fortsette",
     el: "Αξίζει να συνεχίσεις",
     fi: "Jatkaminen kannattaa",
-    pt: "Vale a pena continuar"
+    pt: "Vale a pena continuar",
+    ja: "聴き続ける"
   },
   "ERGEBNIS: {hit} / {tot}": {
     fr: "SCORE : {hit} / {tot}",
@@ -1812,7 +1916,8 @@ registerColocatedPhrases({
     no: "RESULTAT: {hit} / {tot}",
     el: "ΑΠΟΤΕΛΕΣΜΑ: {hit} / {tot}",
     fi: "TULOS: {hit} / {tot}",
-    pt: "RESULTADO: {hit} / {tot}"
+    pt: "RESULTADO: {hit} / {tot}",
+    ja: "結果：{hit} / {tot}"
   },
   "Erfasst": {
     fr: "Enregistré",
@@ -1829,7 +1934,8 @@ registerColocatedPhrases({
     no: "Registrert",
     el: "Καταγράφηκε",
     fi: "Kirjattu",
-    pt: "Registrado"
+    pt: "Registrado",
+    ja: "記録済み"
   },
   "Frage {n} • {mod}": {
     fr: "Question {n} • {mod}",
@@ -1846,7 +1952,8 @@ registerColocatedPhrases({
     no: "Spørsmål {n} • {mod}",
     el: "Ερώτηση {n} • {mod}",
     fi: "Tehtävä {n} • {mod}",
-    pt: "Pergunta {n} • {mod}"
+    pt: "Pergunta {n} • {mod}",
+    ja: "問題{n} • {mod}"
   },
   "Fragen": {
     fr: "Questions",
@@ -1863,7 +1970,8 @@ registerColocatedPhrases({
     no: "Spørsmål",
     el: "Ερωτήσεις",
     fi: "Tehtävät",
-    pt: "Perguntas"
+    pt: "Perguntas",
+    ja: "問題"
   },
   "Fragen- & Fehler-Rückschau": {
     fr: "Revue des questions & erreurs",
@@ -1880,7 +1988,8 @@ registerColocatedPhrases({
     no: "Gjennomgang av spørsmål og feil",
     el: "Ανασκόπηση ερωτήσεων και λαθών",
     fi: "Tehtävien ja virheiden kuuntelu",
-    pt: "Revisão das perguntas e dos erros"
+    pt: "Revisão das perguntas e dos erros",
+    ja: "問題と間違いの聴き直し"
   },
   "Fragenanzahl": {
     fr: "Nombre de questions",
@@ -1897,7 +2006,8 @@ registerColocatedPhrases({
     no: "Antall spørsmål",
     el: "Πλήθος ερωτήσεων",
     fi: "Tehtävien määrä",
-    pt: "Número de perguntas"
+    pt: "Número de perguntas",
+    ja: "問題数"
   },
   "Gewählt: {ch} • Lösung: {tg}": {
     fr: "Choisi : {ch} • Solution : {tg}",
@@ -1914,7 +2024,8 @@ registerColocatedPhrases({
     no: "Valgt: {ch} • Løsning: {tg}",
     el: "Επιλογή: {ch} • Λύση: {tg}",
     fi: "Valittu: {ch} • Oikea: {tg}",
-    pt: "Escolha: {ch} • Solução: {tg}"
+    pt: "Escolha: {ch} • Solução: {tg}",
+    ja: "答え：{ch} • 正解：{tg}"
   },
   "Grooves & Mikro-Timing": {
     fr: "Grooves & Micro-timing",
@@ -1931,7 +2042,8 @@ registerColocatedPhrases({
     no: "Groover og mikrotiming",
     el: "Γκρουβ και micro-timing",
     fi: "Groovet ja mikroajoitus",
-    pt: "Grooves e microtempo"
+    pt: "Grooves e microtempo",
+    ja: "グルーヴと細かなタイミング"
   },
   "Guter Kurs": {
     fr: "Sur la bonne voie",
@@ -1948,7 +2060,8 @@ registerColocatedPhrases({
     no: "God kurs",
     el: "Καλή πορεία",
     fi: "Hyvässä vauhdissa",
-    pt: "No bom caminho"
+    pt: "No bom caminho",
+    ja: "着実に進歩しています"
   },
   "Hören: Unbegrenzt": {
     fr: "Écoute : illimitée",
@@ -1965,7 +2078,8 @@ registerColocatedPhrases({
     no: "Lytting: Ubegrenset",
     el: "Ακρόαση: απεριόριστη",
     fi: "Kuuntelu: rajaton",
-    pt: "Repetições: ilimitadas"
+    pt: "Repetições: ilimitadas",
+    ja: "聴き直し：無制限"
   },
   "Intervalle (Harmonisch)": {
     fr: "Intervalles (Harmonique)",
@@ -1982,7 +2096,8 @@ registerColocatedPhrases({
     no: "Intervaller (harmonisk)",
     el: "Διαστήματα (αρμονικά)",
     fi: "Intervallit (harmoniset)",
-    pt: "Intervalos (harmônicos)"
+    pt: "Intervalos (harmônicos)",
+    ja: "音程（同時）"
   },
   "Isolierte Frequenzen": {
     fr: "Fréquences isolées",
@@ -1999,7 +2114,8 @@ registerColocatedPhrases({
     no: "Isolerte frekvenser",
     el: "Μεμονωμένες συχνότητες",
     fi: "Yksittäiset taajuudet",
-    pt: "Frequências isoladas"
+    pt: "Frequências isoladas",
+    ja: "単独の周波数"
   },
   "Jede Prüfung schärft dein Ohr – vergleiche deine Antworten jetzt direkt in der Hör-Rückschau!": {
     fr: "Chaque examen affine ton oreille — compare tes réponses directement dans la revue audio !",
@@ -2016,7 +2132,8 @@ registerColocatedPhrases({
     no: "Hver prøve skjerper øret ditt – sammenlign svarene dine direkte i lyttegjennomgangen nå!",
     el: "Κάθε εξέταση ακονίζει το αυτί σου. Σύγκρινε τις επιλογές σου με τον ήχο στην ανασκόπηση από κάτω!",
     fi: "Jokainen koe terävöittää korvaasi – vertaa valintojasi ratkaisuihin alla olevassa kuuntelussa!",
-    pt: "Cada prova afina seu ouvido. Compare suas escolhas direto na revisão com som abaixo!"
+    pt: "Cada prova afina seu ouvido. Compare suas escolhas direto na revisão com som abaixo!",
+    ja: "テストのたびに耳は磨かれます。下の聴き直しで、自分の答えと正解をすぐに聴き比べましょう！"
   },
   "KLOPFRUNDE ERFASST": {
     fr: "FRAPPE ENREGISTRÉE",
@@ -2033,7 +2150,8 @@ registerColocatedPhrases({
     no: "KLAPPERUNDE REGISTRERT",
     el: "Ο ΓΥΡΟΣ ΚΑΤΑΓΡΑΦΗΚΕ",
     fi: "TAPUTUSKIERROS KIRJATTU",
-    pt: "RODADA DE BATIDAS REGISTRADA"
+    pt: "RODADA DE BATIDAS REGISTRADA",
+    ja: "タップを記録しました"
   },
   "Kein Prüfungsergebnis gefunden.": {
     fr: "Aucun résultat d’examen trouvé.",
@@ -2050,7 +2168,8 @@ registerColocatedPhrases({
     no: "Fant ingen prøveresultater.",
     el: "Δεν βρέθηκε αποτέλεσμα εξέτασης.",
     fi: "Koetulosta ei löytynyt.",
-    pt: "Nenhum resultado de prova encontrado."
+    pt: "Nenhum resultado de prova encontrado.",
+    ja: "テスト結果が見つかりません。"
   },
   "Kein Replay mehr": {
     fr: "Plus de réécoute",
@@ -2067,7 +2186,8 @@ registerColocatedPhrases({
     no: "Ingen flere gjentakelser",
     el: "Τέλος οι επαναλήψεις",
     fi: "Ei uusintoja jäljellä",
-    pt: "Sem repetições restantes"
+    pt: "Sem repetições restantes",
+    ja: "聴き直しはもう残っていません"
   },
   "Kirchentonarten (Tonleiter)": {
     fr: "Modes ecclésiastiques (Gamme)",
@@ -2084,7 +2204,8 @@ registerColocatedPhrases({
     no: "Kirketonearter (skala)",
     el: "Τρόποι (κλίμακα)",
     fi: "Moodit (asteikko)",
-    pt: "Modos (escala)"
+    pt: "Modos (escala)",
+    ja: "モード（音階）"
   },
   "Lauscher-Meister": {
     fr: "Maître Lauscher",
@@ -2101,7 +2222,8 @@ registerColocatedPhrases({
     no: "Lauscher-mester",
     el: "Μαεστρία στην ακρόαση",
     fi: "Kuuntelun mestari",
-    pt: "Mestre do Lauscher"
+    pt: "Mestre do Lauscher",
+    ja: "Lauscherマスター"
   },
   "Max. 2× Replay": {
     fr: "Max 2× réécoute",
@@ -2118,7 +2240,8 @@ registerColocatedPhrases({
     no: "Maks 2× gjentakelse",
     el: "Έως 2× επανάληψη",
     fi: "Enint. 2 uusintaa",
-    pt: "Máx. 2× repetição"
+    pt: "Máx. 2× repetição",
+    ja: "聴き直し2回まで"
   },
   "Max. 2× anhören": {
     fr: "Max 2× réécoute",
@@ -2135,7 +2258,8 @@ registerColocatedPhrases({
     no: "Maks 2× avspilling",
     el: "Έως 2 ακροάσεις",
     fi: "Enint. 2 uusintaa",
-    pt: "Ouvir no máx. 2×"
+    pt: "Ouvir no máx. 2×",
+    ja: "聴き直しは2回まで"
   },
   "Modales Akkordpendel": {
     fr: "Boucle modale",
@@ -2152,7 +2276,8 @@ registerColocatedPhrases({
     no: "Modal akkordpendel",
     el: "Τροπική λούπα συγχορδιών",
     fi: "Modaalinen sointuluuppi",
-    pt: "Loop de acordes modal"
+    pt: "Loop de acordes modal",
+    ja: "モードのコードループ"
   },
   "Neuer Bestwert!": {
     fr: "Nouveau record !",
@@ -2169,7 +2294,8 @@ registerColocatedPhrases({
     no: "Ny bestenotering!",
     el: "Νέο ρεκόρ!",
     fi: "Uusi ennätys!",
-    pt: "Novo recorde!"
+    pt: "Novo recorde!",
+    ja: "自己最高！"
   },
   "Noch keine Prüfung abgelegt. Öffne auf der Startseite eine Kategorie und wähle „Kategorie-Prüfung ablegen“.": {
     fr: "Aucun examen passé pour l’instant. Ouvre une catégorie sur l’accueil et choisis « Passer l’examen de la catégorie ».",
@@ -2186,7 +2312,8 @@ registerColocatedPhrases({
     no: "Ingen prøve fullført ennå. Åpne en kategori på Startside og velg «Ta kategoriprøve».",
     el: "Δεν έχεις ολοκληρώσει ακόμη καμία εξέταση. Άνοιξε μια κατηγορία στην αρχική και πάτησε «Εξέταση κατηγορίας».",
     fi: "Kokeita ei ole vielä tehty. Avaa etusivulta jokin kategoria ja napauta ”Tee kategoriakoe”.",
-    pt: "Nenhuma prova concluída ainda. Abra uma categoria no Início e toque em “Fazer a prova da categoria”."
+    pt: "Nenhuma prova concluída ainda. Abra uma categoria no Início e toque em “Fazer a prova da categoria”.",
+    ja: "まだテストを受けていません。ホームで分野を開き、「分野テストを受ける」をタップしてください。"
   },
   "Noch {left}× anhören": {
     fr: "Encore {left}× d’écoute",
@@ -2203,7 +2330,8 @@ registerColocatedPhrases({
     no: "{left}× lytting igjen",
     el: "Απομένουν {left}× ακροάσεις",
     fi: "Uusintoja jäljellä: {left}",
-    pt: "Ouvir ainda {left}×"
+    pt: "Ouvir ainda {left}×",
+    ja: "聴き直し残り{left}回"
   },
   "Nur Fehler ({n})": {
     fr: "Erreurs ({n})",
@@ -2220,7 +2348,8 @@ registerColocatedPhrases({
     no: "Bare feil ({n})",
     el: "Μόνο λάθη ({n})",
     fi: "Vain virheet ({n})",
-    pt: "Só erros ({n})"
+    pt: "Só erros ({n})",
+    ja: "間違いのみ（{n}）"
   },
   "Prüfung": {
     fr: "Examen",
@@ -2237,7 +2366,8 @@ registerColocatedPhrases({
     no: "Prøve",
     el: "Εξέταση",
     fi: "Koe",
-    pt: "Prova"
+    pt: "Prova",
+    ja: "テスト"
   },
   "Prüfung starten →": {
     fr: "Démarrer l’examen →",
@@ -2254,7 +2384,8 @@ registerColocatedPhrases({
     no: "Start prøve →",
     el: "Έναρξη εξέτασης →",
     fi: "Aloita koe →",
-    pt: "Começar prova →"
+    pt: "Começar prova →",
+    ja: "テストを始める →"
   },
   "Prüfung • {cat}": {
     fr: "Examen • {cat}",
@@ -2301,7 +2432,8 @@ registerColocatedPhrases({
     no: "Prøvealternativer",
     el: "Ρυθμίσεις εξέτασης",
     fi: "Kokeen asetukset",
-    pt: "Opções da prova"
+    pt: "Opções da prova",
+    ja: "テストの設定"
   },
   "Prüfungsstufen": {
     fr: "Niveaux d’examen",
@@ -2318,7 +2450,8 @@ registerColocatedPhrases({
     no: "Prøvenivåer",
     el: "Επίπεδα εξέτασης",
     fi: "Kokeen tasot",
-    pt: "Níveis da prova"
+    pt: "Níveis da prova",
+    ja: "テストのレベル"
   },
   "Eigene Zusammenstellung": {
     fr: "Sélection libre",
@@ -2335,7 +2468,8 @@ registerColocatedPhrases({
     no: "Eget oppsett",
     el: "Δική σου σύνθεση",
     fi: "Oma kokoonpano",
-    pt: "Seleção própria"
+    pt: "Seleção própria",
+    ja: "自由設定"
   },
   "Enthält: {list}": {
     fr: "Inclut : {list}",
@@ -2352,7 +2486,8 @@ registerColocatedPhrases({
     no: "Inneholder: {list}",
     el: "Περιέχει: {list}",
     fi: "Sisältää: {list}",
-    pt: "Contém: {list}"
+    pt: "Contém: {list}",
+    ja: "内容：{list}"
   },
   "Entdecker-Prüfung": {
     fr: "Examen Découverte",
@@ -2369,7 +2504,8 @@ registerColocatedPhrases({
     no: "Utforskerprøve",
     el: "Εξέταση εξερεύνησης",
     fi: "Löytöretkikoe",
-    pt: "Prova do Explorador"
+    pt: "Prova do Explorador",
+    ja: "探検テスト"
   },
   "Prüfungen": {
     fr: "Examens",
@@ -2386,7 +2522,8 @@ registerColocatedPhrases({
     no: "Prøver",
     el: "Εξετάσεις",
     fi: "Kokeet",
-    pt: "Provas"
+    pt: "Provas",
+    ja: "テスト"
   },
   "Durchschnitt": {
     fr: "Moyenne",
@@ -2403,7 +2540,8 @@ registerColocatedPhrases({
     no: "Gjennomsnitt",
     el: "Μέσος όρος",
     fi: "Keskiarvo",
-    pt: "Média"
+    pt: "Média",
+    ja: "平均"
   },
   "Letzte Prüfungen": {
     fr: "Derniers examens",
@@ -2420,7 +2558,8 @@ registerColocatedPhrases({
     no: "Siste prøver",
     el: "Τελευταίες εξετάσεις",
     fi: "Viimeisimmät kokeet",
-    pt: "Últimas provas"
+    pt: "Últimas provas",
+    ja: "最近のテスト"
   },
   "Modus": {
     fr: "Mode",
@@ -2434,7 +2573,8 @@ registerColocatedPhrases({
     sv: "Modus",
     el: "Λειτουργία",
     fi: "Tila",
-    pt: "Modo"
+    pt: "Modo",
+    ja: "モード"
   },
   "Tages-Überblick": {
     fr: "Résumé du jour",
@@ -2451,7 +2591,8 @@ registerColocatedPhrases({
     no: "Dagsoversikt",
     el: "Επισκόπηση ημέρας",
     fi: "Päivän yhteenveto",
-    pt: "Resumo do dia"
+    pt: "Resumo do dia",
+    ja: "日ごとの記録"
   },
   "Mit Prüfung": {
     fr: "Avec examen",
@@ -2468,7 +2609,8 @@ registerColocatedPhrases({
     no: "Med prøve",
     el: "Με εξέταση",
     fi: "Mukana koe",
-    pt: "Com prova"
+    pt: "Com prova",
+    ja: "テストあり"
   },
   "wenig": {
     fr: "peu",
@@ -2485,7 +2627,8 @@ registerColocatedPhrases({
     no: "lite",
     el: "λίγο",
     fi: "vähän",
-    pt: "pouco"
+    pt: "pouco",
+    ja: "少ない"
   },
   "viel": {
     fr: "beaucoup",
@@ -2502,7 +2645,8 @@ registerColocatedPhrases({
     no: "mye",
     el: "πολύ",
     fi: "paljon",
-    pt: "muito"
+    pt: "muito",
+    ja: "多い"
   },
   "Vorheriger Tag": {
     fr: "Jour précédent",
@@ -2519,7 +2663,8 @@ registerColocatedPhrases({
     no: "Forrige dag",
     el: "Προηγούμενη μέρα",
     fi: "Edellinen päivä",
-    pt: "Dia anterior"
+    pt: "Dia anterior",
+    ja: "前の日"
   },
   "Nächster Tag": {
     fr: "Jour suivant",
@@ -2536,7 +2681,8 @@ registerColocatedPhrases({
     no: "Neste dag",
     el: "Επόμενη μέρα",
     fi: "Seuraava päivä",
-    pt: "Próximo dia"
+    pt: "Próximo dia",
+    ja: "次の日"
   },
   "Heute": {
     fr: "Aujourd’hui",
@@ -2553,7 +2699,8 @@ registerColocatedPhrases({
     no: "I dag",
     el: "Σήμερα",
     fi: "Tänään",
-    pt: "Hoje"
+    pt: "Hoje",
+    ja: "今日"
   },
   "Prüfung an diesem Tag": {
     fr: "Examen ce jour-là",
@@ -2570,7 +2717,8 @@ registerColocatedPhrases({
     no: "Prøve denne dagen",
     el: "Εξέταση αυτής της μέρας",
     fi: "Tämän päivän koe",
-    pt: "Prova neste dia"
+    pt: "Prova neste dia",
+    ja: "この日のテスト"
   },
   "Prüfungen an diesem Tag ({n})": {
     fr: "Examens ce jour-là ({n})",
@@ -2587,7 +2735,8 @@ registerColocatedPhrases({
     no: "Prøver denne dagen ({n})",
     el: "Εξετάσεις αυτής της μέρας ({n})",
     fi: "Tämän päivän kokeet ({n})",
-    pt: "Provas neste dia ({n})"
+    pt: "Provas neste dia ({n})",
+    ja: "この日のテスト（{n}）"
   },
   "Tagesrunde geschafft": {
     fr: "Tour du jour terminé",
@@ -2604,7 +2753,8 @@ registerColocatedPhrases({
     no: "Dagens runde fullført",
     el: "Ο Γύρος της ημέρας ολοκληρώθηκε",
     fi: "Päivän kierros tehty",
-    pt: "Rodada do dia concluída"
+    pt: "Rodada do dia concluída",
+    ja: "今日の練習を完了"
   },
   "{n}× Einsingen": {
     fr: "{n}× Échauffement vocal",
@@ -2621,7 +2771,8 @@ registerColocatedPhrases({
     no: "{n}× innsynging",
     el: "{n}× ζέσταμα φωνής",
     fi: "{n}× äänenavaus",
-    pt: "{n}× aquecimento vocal"
+    pt: "{n}× aquecimento vocal",
+    ja: "ウォーミングアップ{n}回"
   },
   "Meilenstein: {title}": {
     fr: "Jalon : {title}",
@@ -2638,7 +2789,8 @@ registerColocatedPhrases({
     no: "Milepæl: {title}",
     el: "Ορόσημο: {title}",
     fi: "Saavutus: {title}",
-    pt: "Conquista: {title}"
+    pt: "Conquista: {title}",
+    ja: "実績：{title}"
   },
   "Tagesrunde starten": {
     fr: "Lancer le tour du jour",
@@ -2655,7 +2807,8 @@ registerColocatedPhrases({
     no: "Start dagens runde",
     el: "Έναρξη του Γύρου της ημέρας",
     fi: "Aloita päivän kierros",
-    pt: "Começar a rodada do dia"
+    pt: "Começar a rodada do dia",
+    ja: "今日の練習を始める"
   },
   "Aufgaben": {
     fr: "Exercices",
@@ -2672,7 +2825,8 @@ registerColocatedPhrases({
     no: "Oppgaver",
     el: "Ασκήσεις",
     fi: "Tehtävät",
-    pt: "Tarefas"
+    pt: "Tarefas",
+    ja: "問題"
   },
   "Auf Anhieb": {
     fr: "Du 1er coup",
@@ -2689,7 +2843,8 @@ registerColocatedPhrases({
     no: "Første forsøk",
     el: "Με την πρώτη",
     fi: "Heti oikein",
-    pt: "De primeira"
+    pt: "De primeira",
+    ja: "一発正解"
   },
   "Bereich": {
     fr: "Domaine",
@@ -2706,7 +2861,8 @@ registerColocatedPhrases({
     no: "Område",
     el: "Τομέας",
     fi: "Alue",
-    pt: "Área"
+    pt: "Área",
+    ja: "分野"
   },
   "Bereiche": {
     fr: "Domaines",
@@ -2723,7 +2879,8 @@ registerColocatedPhrases({
     no: "Områder",
     el: "Τομείς",
     fi: "Alueet",
-    pt: "Áreas"
+    pt: "Áreas",
+    ja: "分野"
   },
   "Geübte Bereiche": {
     fr: "Domaines travaillés",
@@ -2740,7 +2897,8 @@ registerColocatedPhrases({
     no: "Øvde områder",
     el: "Τομείς που εξασκήθηκαν",
     fi: "Harjoitellut alueet",
-    pt: "Áreas praticadas"
+    pt: "Áreas praticadas",
+    ja: "練習した分野"
   },
   "{n} Aufg.": {
     fr: "{n} ex.",
@@ -2757,7 +2915,8 @@ registerColocatedPhrases({
     no: "{n} oppg.",
     el: "{n} ασκ.",
     fi: "{n} teht.",
-    pt: "{n} tarefas"
+    pt: "{n} tarefas",
+    ja: "{n}問"
   },
   "Älterer Übungstag": {
     fr: "Jour d’entraînement antérieur",
@@ -2774,7 +2933,8 @@ registerColocatedPhrases({
     no: "Eldre øvingsdag",
     el: "Παλιότερη μέρα εξάσκησης",
     fi: "Aiempi harjoituspäivä",
-    pt: "Dia de estudo mais antigo"
+    pt: "Dia de estudo mais antigo",
+    ja: "以前の練習日"
   },
   "Rhythmus nachklopfen": {
     fr: "Reproduire le rythme",
@@ -2791,7 +2951,8 @@ registerColocatedPhrases({
     no: "Klapp etter gehør",
     el: "Χτύπημα ρυθμού",
     fi: "Rytmin taputus",
-    pt: "Bater o ritmo"
+    pt: "Bater o ritmo",
+    ja: "リズムを叩いて返す"
   },
   "Rhythmus-Diktat": {
     fr: "Dictée rythmique",
@@ -2808,7 +2969,8 @@ registerColocatedPhrases({
     no: "Rytmediktat",
     el: "Υπαγόρευση ρυθμού",
     fi: "Rytmidiktaatti",
-    pt: "Ditado rítmico"
+    pt: "Ditado rítmico",
+    ja: "リズム聴音"
   },
   "Richtig:": {
     fr: "Solution :",
@@ -2825,7 +2987,8 @@ registerColocatedPhrases({
     no: "Riktig:",
     el: "Σωστό:",
     fi: "Oikein:",
-    pt: "Certo:"
+    pt: "Certo:",
+    ja: "正解："
   },
   "Runde beendet ({hit}/{tot})": {
     fr: "Séquence terminée ({hit}/{tot})",
@@ -2842,7 +3005,8 @@ registerColocatedPhrases({
     no: "Runde fullført ({hit}/{tot})",
     el: "Ο γύρος τελείωσε ({hit}/{tot})",
     fi: "Kierros valmis ({hit}/{tot})",
-    pt: "Rodada encerrada ({hit}/{tot})"
+    pt: "Rodada encerrada ({hit}/{tot})",
+    ja: "終了（{hit}/{tot}）"
   },
   "Runde erfasst ✓": {
     fr: "Séquence enregistrée ✓",
@@ -2859,7 +3023,8 @@ registerColocatedPhrases({
     no: "Runde registrert ✓",
     el: "Ο γύρος καταγράφηκε ✓",
     fi: "Kierros kirjattu ✓",
-    pt: "Rodada registrada ✓"
+    pt: "Rodada registrada ✓",
+    ja: "記録しました ✓"
   },
   "Rückmeldung": {
     fr: "Retour",
@@ -2876,7 +3041,8 @@ registerColocatedPhrases({
     no: "Tilbakemelding",
     el: "Αποτελέσματα απαντήσεων",
     fi: "Palaute",
-    pt: "Correção"
+    pt: "Correção",
+    ja: "採点のしかた"
   },
   "Sehr starke Trefferquote! Hör dir in der Rückschau kurz die wenigen Wackler im Vergleich an.": {
     fr: "Très beau score ! Réécoute brièvement les quelques écarts dans la revue.",
@@ -2893,7 +3059,8 @@ registerColocatedPhrases({
     no: "Svært sterk treffprosent! Hør raskt på de få usikre punktene i gjennomgangen nedenfor.",
     el: "Πολύ μεγάλη ακρίβεια! Δες πιο κάτω δίπλα δίπλα τα λίγα δύσκολα σημεία.",
     fi: "Todella hyvä osumatarkkuus! Tarkista alta vielä muutama hankala kohta vertaillen.",
-    pt: "Muito preciso! Repasse com calma os poucos pontos difíceis na comparação direta abaixo."
+    pt: "Muito preciso! Repasse com calma os poucos pontos difíceis na comparação direta abaixo.",
+    ja: "とても高い正解率です！ 苦手だった数か所を、下で聴き比べておきましょう。"
   },
   "Sofort": {
     fr: "Immédiat",
@@ -2910,7 +3077,8 @@ registerColocatedPhrases({
     no: "Umiddelbart",
     el: "Αμέσως",
     fi: "Heti",
-    pt: "Na hora"
+    pt: "Na hora",
+    ja: "すぐに"
   },
   "Sofort-Feedback": {
     fr: "Retour immédiat",
@@ -2927,7 +3095,8 @@ registerColocatedPhrases({
     no: "Umiddelbar tilbakemelding",
     el: "Άμεσο αποτέλεσμα",
     fi: "Palaute heti",
-    pt: "Correção na hora"
+    pt: "Correção na hora",
+    ja: "すぐに採点"
   },
   "Souveränes Gehör! Du erkennst selbst feine Details ruhig und treffsicher.": {
     fr: "Oreille souveraine ! Tu perçois même les nuances fines avec assurance.",
@@ -2944,7 +3113,8 @@ registerColocatedPhrases({
     no: "Suverent gehør! Du gjenkjenner selv fine detaljer rolig og treffsikkert.",
     el: "Υπέροχο αυτί! Αναγνωρίζεις ήρεμα και με ακρίβεια ακόμη και λεπτές διαφορές.",
     fi: "Varma korva! Tunnistat hienotkin yksityiskohdat rauhallisesti ja täsmällisesti.",
-    pt: "Que ouvido! Você reconhece até detalhes sutis com calma e precisão."
+    pt: "Que ouvido! Você reconhece até detalhes sutis com calma e precisão.",
+    ja: "すばらしい耳です！ 細かな違いも、落ち着いて正確に聴き取っています。"
   },
   "Starker Lauscher": {
     fr: "Solide Lauscher",
@@ -2961,7 +3131,8 @@ registerColocatedPhrases({
     no: "Skarp lytter",
     el: "Οξύ αυτί",
     fi: "Tarkkakorvainen",
-    pt: "Ouvido afiado"
+    pt: "Ouvido afiado",
+    ja: "耳のいい聴き手"
   },
   "Stufe {n}": {
     fr: "Niveau {n}",
@@ -2978,7 +3149,8 @@ registerColocatedPhrases({
     no: "Trinn {n}",
     el: "Επίπεδο {n}",
     fi: "Taso {n}",
-    pt: "Nível {n}"
+    pt: "Nível {n}",
+    ja: "レベル{n}"
   },
   "Taktarten & Metrum": {
     fr: "Mesures & Métrique",
@@ -2995,7 +3167,8 @@ registerColocatedPhrases({
     no: "Taktarter og metrum",
     el: "Μέτρα και μετρική",
     fi: "Tahtilajit ja metri",
-    pt: "Tipos de compasso e métrica"
+    pt: "Tipos de compasso e métrica",
+    ja: "拍子"
   },
   "Unbegrenzt": {
     fr: "Illimité",
@@ -3012,7 +3185,8 @@ registerColocatedPhrases({
     no: "Ubegrenset",
     el: "Απεριόριστα",
     fi: "Rajaton",
-    pt: "Ilimitado"
+    pt: "Ilimitado",
+    ja: "無制限"
   },
   "Weiter zur nächsten Frage…": {
     fr: "Passage à la question suivante…",
@@ -3029,7 +3203,8 @@ registerColocatedPhrases({
     no: "Videre til neste spørsmål…",
     el: "Στην επόμενη ερώτηση…",
     fi: "Siirrytään seuraavaan tehtävään…",
-    pt: "Indo para a próxima pergunta…"
+    pt: "Indo para a próxima pergunta…",
+    ja: "次の問題へ進みます…"
   },
   "Weitere Prüfungen": {
     fr: "Autres examens",
@@ -3046,7 +3221,8 @@ registerColocatedPhrases({
     no: "Flere prøver",
     el: "Περισσότερες εξετάσεις",
     fi: "Lisää kokeita",
-    pt: "Mais provas"
+    pt: "Mais provas",
+    ja: "ほかのテスト"
   },
   "Weniger anzeigen": {
     fr: "Afficher moins",
@@ -3063,7 +3239,8 @@ registerColocatedPhrases({
     no: "Vis mindre",
     el: "Λιγότερα",
     fi: "Näytä vähemmän",
-    pt: "Mostrar menos"
+    pt: "Mostrar menos",
+    ja: "表示を減らす"
   },
   "Wiederholungs-Limit": {
     fr: "Limite de réécoute",
@@ -3080,7 +3257,8 @@ registerColocatedPhrases({
     no: "Avspillingsgrense",
     el: "Όριο επαναλήψεων",
     fi: "Uusintojen raja",
-    pt: "Limite de repetições"
+    pt: "Limite de repetições",
+    ja: "聴き直しの回数"
   },
   "Wiederholungs-Limit erreicht – wähle jetzt deine Antwort.": {
     fr: "Limite de réécoute atteinte — sélectionne ta réponse.",
@@ -3097,7 +3275,8 @@ registerColocatedPhrases({
     no: "Avspillingsgrensen er nådd – velg svaret ditt nå.",
     el: "Έφτασες το όριο επαναλήψεων. Διάλεξε τώρα την απάντησή σου.",
     fi: "Uusinnat on käytetty – valitse nyt vastauksesi.",
-    pt: "Limite de repetições alcançado. Escolha sua resposta agora."
+    pt: "Limite de repetições alcançado. Escolha sua resposta agora.",
+    ja: "聴き直しの上限です。答えを選んでください。"
   },
   "{hit}/{tot} Treffer • Ø {avg} • Extra: {extra}": {
     fr: "{hit}/{tot} réussies • Ø {avg} • Extra : {extra}",
@@ -3114,7 +3293,8 @@ registerColocatedPhrases({
     no: "{hit}/{tot} treff • Snitt {avg} • Ekstra: {extra}",
     el: "{hit}/{tot} σωστά • Μ.ό. {avg} • Επιπλέον: {extra}",
     fi: "{hit}/{tot} osumaa • Ka. {avg} • Ylimääräisiä: {extra}",
-    pt: "{hit}/{tot} acertos • Média {avg} • Extras: {extra}"
+    pt: "{hit}/{tot} acertos • Média {avg} • Extras: {extra}",
+    ja: "{hit}/{tot} 命中 • 平均{avg} • 余分：{extra}"
   },
   "{hit}/{tot} Töne richtig": {
     fr: "{hit}/{tot} notes justes",
@@ -3131,7 +3311,8 @@ registerColocatedPhrases({
     no: "{hit}/{tot} toner riktige",
     el: "{hit}/{tot} νότες σωστές",
     fi: "{hit}/{tot} säveltä oikein",
-    pt: "{hit}/{tot} notas certas"
+    pt: "{hit}/{tot} notas certas",
+    ja: "{hit}/{tot}音 正解"
   },
   "{hit}/{tot} Zählzeiten richtig": {
     fr: "{hit}/{tot} temps justes",
@@ -3148,7 +3329,8 @@ registerColocatedPhrases({
     no: "{hit}/{tot} taktslag riktige",
     el: "{hit}/{tot} χτύποι σωστοί",
     fi: "{hit}/{tot} iskua oikein",
-    pt: "{hit}/{tot} tempos certos"
+    pt: "{hit}/{tot} tempos certos",
+    ja: "{hit}/{tot}拍 正解"
   },
   "{n} Fragen": {
     fr: "{n} questions",
@@ -3165,7 +3347,8 @@ registerColocatedPhrases({
     no: "{n} spørsmål",
     el: "{n} ερωτήσεις",
     fi: "{n} tehtävää",
-    pt: "{n} perguntas"
+    pt: "{n} perguntas",
+    ja: "{n}問"
   },
   "~ Knapp": {
     fr: "~ Proche",
@@ -3182,7 +3365,8 @@ registerColocatedPhrases({
     no: "~ Nær",
     el: "~ Κοντά",
     fi: "  Lähellä",
-    pt: "  Por pouco"
+    pt: "  Por pouco",
+    ja: "~ 惜しい"
   },
   "Ø {avg} • Extra: {extra}": {
     fr: "Ø {avg} • Extra : {extra}",
@@ -3199,7 +3383,8 @@ registerColocatedPhrases({
     no: "Snitt {avg} • Ekstra: {extra}",
     el: "Μ.ό. {avg} • Επιπλέον: {extra}",
     fi: "Ka. {avg} • Ylimääräisiä: {extra}",
-    pt: "Média {avg} • Extras: {extra}"
+    pt: "Média {avg} • Extras: {extra}",
+    ja: "平均{avg} • 余分：{extra}"
   },
   "Ø {pct}%": {
     fr: "Ø {pct}%",
@@ -3226,7 +3411,8 @@ registerColocatedPhrases({
     no: "Hoppet over",
     el: "Παραλείφθηκε",
     fi: "Ohitettu",
-    pt: "Pulada"
+    pt: "Pulada",
+    ja: "スキップ"
   },
   "Prüfung wiederholen": {
     fr: "Refaire l’examen",
@@ -3243,7 +3429,8 @@ registerColocatedPhrases({
     no: "Ta prøven på nytt",
     el: "Επανάληψη εξέτασης",
     fi: "Tee koe uudelleen",
-    pt: "Repetir prova"
+    pt: "Repetir prova",
+    ja: "もう一度テストを受ける"
   },
   "A/B Vergleich": {
     fr: "Comparaison A/B",
@@ -3260,7 +3447,8 @@ registerColocatedPhrases({
     no: "A/B-sammenligning",
     el: "Σύγκριση A/B",
     fi: "A/B-vertailu",
-    pt: "Comparação A/B"
+    pt: "Comparação A/B",
+    ja: "A/B比較"
   },
   "Meine Wahl": {
     fr: "Mon choix",
@@ -3277,7 +3465,8 @@ registerColocatedPhrases({
     no: "Mitt valg",
     el: "Η επιλογή μου",
     fi: "Oma valintani",
-    pt: "Minha escolha"
+    pt: "Minha escolha",
+    ja: "自分の答え"
   },
   "Richtige Lösung": {
     fr: "Bonne réponse",
@@ -3294,7 +3483,8 @@ registerColocatedPhrases({
     no: "Riktig løsning",
     el: "Σωστή λύση",
     fi: "Oikea ratkaisu",
-    pt: "Solução correta"
+    pt: "Solução correta",
+    ja: "正解の音"
   },
   "Richtig": {
     fr: "Juste",
@@ -3311,7 +3501,8 @@ registerColocatedPhrases({
     no: "Riktig",
     el: "Σωστό",
     fi: "Oikein",
-    pt: "Certo"
+    pt: "Certo",
+    ja: "正解"
   },
   "Falsch": {
     fr: "Faux",
@@ -3328,7 +3519,8 @@ registerColocatedPhrases({
     no: "Feil",
     el: "Λάθος",
     fi: "Väärin",
-    pt: "Errado"
+    pt: "Errado",
+    ja: "まちがい"
   },
   "Zufall (alle 12)": {
     fr: "Aléatoire (les 12)",
@@ -3345,7 +3537,8 @@ registerColocatedPhrases({
     no: "Tilfeldig (alle 12)",
     el: "Τυχαία (και οι 12)",
     fi: "Satunnainen (kaikki 12)",
-    pt: "Aleatória (todas as 12)"
+    pt: "Aleatória (todas as 12)",
+    ja: "ランダム（12調すべて）"
   },
   "Tonleiter / Modus": {
     fr: "Gamme / Mode",
@@ -3362,7 +3555,8 @@ registerColocatedPhrases({
     no: "Skala / modus",
     el: "Κλίμακα / τρόπος",
     fi: "Asteikko / moodi",
-    pt: "Escala / modo"
+    pt: "Escala / modo",
+    ja: "音階・モード"
   },
   "Umfang": {
     fr: "Étendue",
@@ -3379,7 +3573,8 @@ registerColocatedPhrases({
     no: "Omfang",
     el: "Έκταση",
     fi: "Laajuus",
-    pt: "Extensão"
+    pt: "Extensão",
+    ja: "範囲"
   },
   "Intervall-Auswahl ({n}): {list}": {
     fr: "Sélection d’intervalles ({n}) : {list}",
@@ -3396,7 +3591,8 @@ registerColocatedPhrases({
     no: "Intervallutvalg ({n}): {list}",
     el: "Επιλογή διαστημάτων ({n}): {list}",
     fi: "Intervallivalikoima ({n}): {list}",
-    pt: "Seleção de intervalos ({n}): {list}"
+    pt: "Seleção de intervalos ({n}): {list}",
+    ja: "出題する音程（{n}）：{list}"
   },
   "Stufe 1 • Dur Grundlagen": {
     fr: "Niveau 1 • Bases majeur",
@@ -3413,7 +3609,8 @@ registerColocatedPhrases({
     nl: "Niveau 1 • Basis in majeur",
     el: "Επίπεδο 1 • Βάσεις μείζονας",
     fi: "Taso 1 • Duurin perusteet",
-    pt: "Nível 1 • Fundamentos do maior"
+    pt: "Nível 1 • Fundamentos do maior",
+    ja: "レベル1 • 長調の基礎"
   },
   "Stufe 2 • Dur Tonleiter-Hälften (1–4 & 5–8)": {
     fr: "Niveau 2 • Moitiés de gamme majeure (1–4 & 5–8)",
@@ -3430,7 +3627,8 @@ registerColocatedPhrases({
     nl: "Niveau 2 • Halve majeurtoonladders (1–4 & 5–8)",
     el: "Επίπεδο 2 • Μισές μείζονες κλίμακες (1–4 και 5–8)",
     fi: "Taso 2 • Duuriasteikon puoliskot (1–4 ja 5–8)",
-    pt: "Nível 2 • Metades da escala maior (1–4 e 5–8)"
+    pt: "Nível 2 • Metades da escala maior (1–4 e 5–8)",
+    ja: "レベル2 • 長音階の半分ずつ（1〜4と5〜8）"
   },
   "Unteres (1–4) & oberes (5–8) Dur-Tetrachord im Wechsel über leichte Tonarten": {
     fr: "Tétracordes majeur inférieur (1–4) et supérieur (5–8) en alternance dans les tonalités faciles",
@@ -3447,7 +3645,8 @@ registerColocatedPhrases({
     nl: "Onderste (1–4) & bovenste (5–8) majeurtetrachord afwisselend in makkelijke toonsoorten",
     el: "Κάτω (1–4) και πάνω (5–8) τετράχορδο της μείζονας εναλλάξ, σε εύκολες τονικότητες",
     fi: "Duurin alempi (1–4) ja ylempi (5–8) tetrakordi vuorotellen helpoissa sävellajeissa",
-    pt: "Tetracorde maior inferior (1–4) e superior (5–8) alternados em tonalidades fáceis"
+    pt: "Tetracorde maior inferior (1–4) e superior (5–8) alternados em tonalidades fáceis",
+    ja: "長音階の下半分（1〜4）と上半分（5〜8）を、やさしい調で交互に"
   },
   "Stufe 3 • Dur-Tonleiter (1–8)": {
     fr: "Niveau 3 • Gamme majeure (1–8)",
@@ -3464,7 +3663,8 @@ registerColocatedPhrases({
     nl: "Niveau 3 • Majeurtoonladder (1–8)",
     el: "Επίπεδο 3 • Μείζονα κλίμακα (1–8)",
     fi: "Taso 3 • Duuriasteikko (1–8)",
-    pt: "Nível 3 • Escala maior (1–8)"
+    pt: "Nível 3 • Escala maior (1–8)",
+    ja: "レベル3 • 長音階（1〜8）"
   },
   "Alle 8 diatonischen Dur-Intervalle gemischt über leichte Tonarten (inkl. Grundton-Fläche)": {
     fr: "Les 8 intervalles diatoniques majeurs mélangés en tonalités faciles (nappe incluse)",
@@ -3481,7 +3681,8 @@ registerColocatedPhrases({
     nl: "Alle 8 diatonische majeurintervallen door elkaar in makkelijke toonsoorten (incl. grondtoon-pad)",
     el: "Και τα 8 διατονικά διαστήματα της μείζονας ανάμεικτα, σε εύκολες τονικότητες (και με χαλί θεμέλιου)",
     fi: "Duuriasteikon kaikki 8 diatonista intervallia sekaisin helpoissa sävellajeissa (myös perussävelmatto)",
-    pt: "Todos os 8 intervalos diatônicos do maior, misturados, em tonalidades fáceis (incl. sobre a tônica)"
+    pt: "Todos os 8 intervalos diatônicos do maior, misturados, em tonalidades fáceis (incl. sobre a tônica)",
+    ja: "長音階に含まれる8つの音程すべてを、やさしい調で混ぜて（主音パッドを含む）"
   },
   "Moll • Stufe 1": {
     fr: "Mineur • Niveau 1",
@@ -3498,7 +3699,8 @@ registerColocatedPhrases({
     nl: "Mineur • Niveau 1",
     el: "Ελάσσονα • Επίπεδο 1",
     fi: "Molli • Taso 1",
-    pt: "Menor • Nível 1"
+    pt: "Menor • Nível 1",
+    ja: "短調 • レベル1"
   },
   "Moll • Grundlagen": {
     fr: "Mineur • Bases",
@@ -3515,7 +3717,8 @@ registerColocatedPhrases({
     nl: "Mineur • Basis",
     el: "Ελάσσονα • Βάσεις",
     fi: "Molli • Perusteet",
-    pt: "Menor • Fundamentos"
+    pt: "Menor • Fundamentos",
+    ja: "短調 • 基礎"
   },
   "Prime, kl. Terz, Quinte & Oktave (Aufwärts, Abwärts, Harmonisch & Grundton-Fläche)": {
     fr: "Unisson, tierce min., quinte et octave (asc., desc., harmonique & nappe)",
@@ -3532,7 +3735,8 @@ registerColocatedPhrases({
     nl: "Prime, kl. terts, kwint & octaaf (stijgend, dalend, harmonisch & grondtoon-pad)",
     el: "Ταυτοφωνία, μικρή τρίτη, πέμπτη και οκτάβα (ανιόντα, κατιόντα, αρμονικά και με χαλί θεμέλιου)",
     fi: "Priimi, pieni terssi, kvintti ja oktaavi (nouseva, laskeva, harmoninen ja perussävelmatto)",
-    pt: "Uníssono, 3ª menor, quinta e oitava (ascendente, descendente, harmônico e sobre a tônica)"
+    pt: "Uníssono, 3ª menor, quinta e oitava (ascendente, descendente, harmônico e sobre a tônica)",
+    ja: "1度、短3度、5度、オクターブ（上行、下行、和声的、主音パッド）"
   },
   "Moll • Stufe 2": {
     fr: "Mineur • Niveau 2",
@@ -3549,7 +3753,8 @@ registerColocatedPhrases({
     nl: "Mineur • Niveau 2",
     el: "Ελάσσονα • Επίπεδο 2",
     fi: "Molli • Taso 2",
-    pt: "Menor • Nível 2"
+    pt: "Menor • Nível 2",
+    ja: "短調 • レベル2"
   },
   "Moll • Tonleiter-Hälften (1–4 & 5–8)": {
     fr: "Mineur • Moitiés de gamme (1–4 & 5–8)",
@@ -3566,7 +3771,8 @@ registerColocatedPhrases({
     nl: "Mineur • Halve toonladders (1–4 & 5–8)",
     el: "Ελάσσονα • Μισές κλίμακες (1–4 και 5–8)",
     fi: "Molli • Asteikon puoliskot (1–4 ja 5–8)",
-    pt: "Menor • Metades da escala (1–4 e 5–8)"
+    pt: "Menor • Metades da escala (1–4 e 5–8)",
+    ja: "短調 • 音階の半分ずつ（1〜4と5〜8）"
   },
   "Unteres (1–4) & oberes (5–8) Moll-Tetrachord im Wechsel über leichte Tonarten": {
     fr: "Tétracordes mineur inférieur (1–4) et supérieur (5–8) en alternance dans les tonalités faciles",
@@ -3583,7 +3789,8 @@ registerColocatedPhrases({
     nl: "Onderste (1–4) & bovenste (5–8) mineurtetrachord afwisselend in makkelijke toonsoorten",
     el: "Κάτω (1–4) και πάνω (5–8) τετράχορδο της ελάσσονας εναλλάξ, σε εύκολες τονικότητες",
     fi: "Mollin alempi (1–4) ja ylempi (5–8) tetrakordi vuorotellen helpoissa sävellajeissa",
-    pt: "Tetracorde menor inferior (1–4) e superior (5–8) alternados em tonalidades fáceis"
+    pt: "Tetracorde menor inferior (1–4) e superior (5–8) alternados em tonalidades fáceis",
+    ja: "短音階の下半分（1〜4）と上半分（5〜8）を、やさしい調で交互に"
   },
   "Moll • Stufe 3": {
     fr: "Mineur • Niveau 3",
@@ -3600,7 +3807,8 @@ registerColocatedPhrases({
     nl: "Mineur • Niveau 3",
     el: "Ελάσσονα • Επίπεδο 3",
     fi: "Molli • Taso 3",
-    pt: "Menor • Nível 3"
+    pt: "Menor • Nível 3",
+    ja: "短調 • レベル3"
   },
   "Moll • Ganze Tonleiter (1–8)": {
     fr: "Mineur • Gamme complète (1–8)",
@@ -3617,7 +3825,8 @@ registerColocatedPhrases({
     nl: "Mineur • Hele toonladder (1–8)",
     el: "Ελάσσονα • Ολόκληρη κλίμακα (1–8)",
     fi: "Molli • Koko asteikko (1–8)",
-    pt: "Menor • Escala inteira (1–8)"
+    pt: "Menor • Escala inteira (1–8)",
+    ja: "短調 • 音階全体（1〜8）"
   },
   "Alle 8 Intervalle in Natürlich Moll inkl. kl. Terz, kl. Sexte & kl. Septime": {
     fr: "Les 8 intervalles du mineur naturel dont tierce, sixte et septième mineures",
@@ -3634,7 +3843,8 @@ registerColocatedPhrases({
     nl: "Alle 8 intervallen in natuurlijk mineur incl. kl. terts, kl. sext & kl. septiem",
     el: "Και τα 8 διαστήματα της φυσικής ελάσσονας, μαζί με μικρή τρίτη, μικρή έκτη και μικρή εβδόμη",
     fi: "Luonnollisen mollin kaikki 8 intervallia, myös pieni terssi, pieni seksti ja pieni septimi",
-    pt: "Todos os 8 intervalos do menor natural, incl. terça menor, sexta menor e sétima menor"
+    pt: "Todos os 8 intervalos do menor natural, incl. terça menor, sexta menor e sétima menor",
+    ja: "自然短音階の8つの音程すべて。短3度、短6度、短7度を含む"
   },
   "Bis zur Quinte": {
     fr: "Jusqu’à la quinte",
@@ -3651,7 +3861,8 @@ registerColocatedPhrases({
     no: "Opp til kvinten",
     el: "Έως την πέμπτη",
     fi: "Kvinttiin asti",
-    pt: "Até a quinta"
+    pt: "Até a quinta",
+    ja: "5度まで"
   },
   "Bis zur Oktave": {
     fr: "Jusqu’à l’octave",
@@ -3668,7 +3879,8 @@ registerColocatedPhrases({
     no: "Opp til oktaven",
     el: "Έως την οκτάβα",
     fi: "Oktaaviin asti",
-    pt: "Até a oitava"
+    pt: "Até a oitava",
+    ja: "オクターブまで"
   },
   "Bis zur Oktave mit Tritonus": {
     fr: "Jusqu’à l’octave avec triton",
@@ -3685,7 +3897,8 @@ registerColocatedPhrases({
     no: "Opp til oktaven med tritonus",
     el: "Έως την οκτάβα με τρίτονο",
     fi: "Oktaaviin asti, myös tritonus",
-    pt: "Até a oitava com o trítono"
+    pt: "Até a oitava com o trítono",
+    ja: "オクターブまで（トライトーンを含む）"
   },
   "Kleine Sekunde bis reine Quinte, aufwärts, abwärts & zusammen in allen Tonarten": {
     fr: "Seconde mineure à quinte juste, ascendant, descendant & harmonique dans toutes les tonalités",
@@ -3702,7 +3915,8 @@ registerColocatedPhrases({
     nl: "Kleine secunde tot en met reine kwint, stijgend, dalend & gelijktijdig in alle toonsoorten",
     el: "Από μικρή δευτέρα έως καθαρή πέμπτη, ανιόντα, κατιόντα και μαζί, σε όλες τις τονικότητες",
     fi: "Pienestä sekunnista puhtaaseen kvinttiin: nouseva, laskeva ja yhtä aikaa kaikissa sävellajeissa",
-    pt: "Da segunda menor à quinta justa, ascendentes, descendentes e simultâneos, em todas as tonalidades"
+    pt: "Da segunda menor à quinta justa, ascendentes, descendentes e simultâneos, em todas as tonalidades",
+    ja: "短2度から完全5度まで。上行、下行、同時、すべての調で"
   },
   "Alle kleinen, großen & reinen Intervalle bis zur Oktave (ohne Tritonus), aufwärts, abwärts & zusammen": {
     fr: "Tous les intervalles mineurs, majeurs & justes jusqu’à l’octave (sans triton), ascendant, descendant & harmonique",
@@ -3719,7 +3933,8 @@ registerColocatedPhrases({
     nl: "Alle kleine, grote & reine intervallen tot en met het octaaf (zonder tritonus), stijgend, dalend & gelijktijdig",
     el: "Όλα τα μικρά, μεγάλα και καθαρά διαστήματα έως την οκτάβα (χωρίς τρίτονο), ανιόντα, κατιόντα και μαζί",
     fi: "Kaikki pienet, suuret ja puhtaat intervallit oktaaviin asti (ilman tritonusta): nouseva, laskeva ja yhtä aikaa",
-    pt: "Todos os intervalos menores, maiores e justos até a oitava (sem o trítono), ascendentes, descendentes e simultâneos"
+    pt: "Todos os intervalos menores, maiores e justos até a oitava (sem o trítono), ascendentes, descendentes e simultâneos",
+    ja: "オクターブまでの短・長・完全音程すべて（トライトーンを除く）。上行、下行、同時"
   },
   "Kleine Sekunde bis Oktave inklusive Tritonus, aufwärts, abwärts & zusammen": {
     fr: "Seconde mineure à octave, triton compris, ascendant, descendant & harmonique",
@@ -3736,7 +3951,8 @@ registerColocatedPhrases({
     nl: "Kleine secunde tot en met octaaf inclusief tritonus, stijgend, dalend & gelijktijdig",
     el: "Από μικρή δευτέρα έως οκτάβα μαζί με το τρίτονο, ανιόντα, κατιόντα και μαζί",
     fi: "Pienestä sekunnista oktaaviin, myös tritonus: nouseva, laskeva ja yhtä aikaa",
-    pt: "Da segunda menor à oitava, incluindo o trítono, ascendentes, descendentes e simultâneos"
+    pt: "Da segunda menor à oitava, incluindo o trítono, ascendentes, descendentes e simultâneos",
+    ja: "短2度からオクターブまで、トライトーンを含む。上行、下行、同時"
   },
   "Nach Umfang (prüfungsnah)": {
     fr: "Par étendue (format examen)",
@@ -3753,7 +3969,8 @@ registerColocatedPhrases({
     no: "Etter omfang (eksamensnær)",
     el: "Κατά έκταση (όπως στις εξετάσεις)",
     fi: "Laajuuden mukaan (kuten kokeissa)",
-    pt: "Por extensão (como nas provas)"
+    pt: "Por extensão (como nas provas)",
+    ja: "範囲別（試験形式）"
   },
   "Genau die Intervalle, die viele Musikprüfungen verlangen – nacheinander auf- und abwärts sowie zusammen.": {
     fr: "Exactement les intervalles demandés par de nombreux examens de musique – successifs, ascendants et descendants, ainsi que simultanés.",
@@ -3770,7 +3987,8 @@ registerColocatedPhrases({
     no: "Nøyaktig de intervallene mange musikkprøver krever – etter hverandre opp- og nedover samt samtidig.",
     el: "Ακριβώς τα διαστήματα που ζητούν πολλές μουσικές εξετάσεις: το ένα μετά το άλλο, πάνω και κάτω, και μαζί.",
     fi: "Juuri ne intervallit, joita monissa musiikin kokeissa kysytään – peräkkäin ylös ja alas sekä yhtä aikaa.",
-    pt: "Exatamente os intervalos pedidos em muitas provas de música: um após o outro, para cima e para baixo, e simultâneos."
+    pt: "Exatamente os intervalos pedidos em muitas provas de música: um após o outro, para cima e para baixo, e simultâneos.",
+    ja: "多くの音楽試験で出題される音程だけを、順番に（上行・下行）、そして同時に鳴らします。"
   },
   "Stufe 4 • Dur & Moll gemischt": {
     fr: "Niveau 4 • Majeur & Mineur mélangés",
@@ -3787,7 +4005,8 @@ registerColocatedPhrases({
     nl: "Niveau 4 • Majeur & mineur gemengd",
     el: "Επίπεδο 4 • Μείζονα και ελάσσονα ανάμεικτα",
     fi: "Taso 4 • Duuri ja molli sekaisin",
-    pt: "Nível 4 • Maior e menor misturados"
+    pt: "Nível 4 • Maior e menor misturados",
+    ja: "レベル4 • 長調と短調の混合"
   },
   "Alle 11 Dur- & Moll-Intervalle direkt gemischt (kl./gr. Terz, Sexte & Septime) in allen 12 Tonarten": {
     fr: "Les 11 intervalles majeurs et mineurs mélangés (3ce, 6te & 7e min./maj.) dans les 12 tonalités",
@@ -3804,7 +4023,8 @@ registerColocatedPhrases({
     nl: "Alle 11 majeur- & mineurintervallen door elkaar (kl./gr. terts, sext & septiem) in alle 12 toonsoorten",
     el: "Και τα 11 διαστήματα μείζονας και ελάσσονας ανάμεικτα (μικρή/μεγάλη τρίτη, έκτη και εβδόμη) και στις 12 τονικότητες",
     fi: "Duurin ja mollin kaikki 11 intervallia suoraan sekaisin (pieni/suuri terssi, seksti ja septimi) kaikissa 12 sävellajissa",
-    pt: "Todos os 11 intervalos do maior e do menor misturados (terça, sexta e sétima menores e maiores) nas 12 tonalidades"
+    pt: "Todos os 11 intervalos do maior e do menor misturados (terça, sexta e sétima menores e maiores) nas 12 tonalidades",
+    ja: "長調・短調の11の音程すべてを混ぜて（長・短の3度、6度、7度）。12調すべてで"
   },
   "Stufe 5 • Chromatisch (Alle 15 Intervalle)": {
     fr: "Niveau 5 • Chromatique (les 15 intervalles)",
@@ -3821,7 +4041,8 @@ registerColocatedPhrases({
     nl: "Niveau 5 • Chromatisch (alle 15 intervallen)",
     el: "Επίπεδο 5 • Χρωματικά (και τα 15 διαστήματα)",
     fi: "Taso 5 • Kromaattinen (kaikki 15 intervallia)",
-    pt: "Nível 5 • Cromático (todos os 15 intervalos)"
+    pt: "Nível 5 • Cromático (todos os 15 intervalos)",
+    ja: "レベル5 • 半音階（15種類の音程すべて）"
   },
   "Gesamtes chromatisches Spektrum inkl. kl. Sekunde, Tritonus, kl./gr. Intervalle & Nonen": {
     fr: "Spectre chromatique complet incluant 2nde min., triton, intervalles min./maj. et neuvièmes",
@@ -3838,7 +4059,8 @@ registerColocatedPhrases({
     nl: "Het hele chromatische spectrum incl. kl. secunde, tritonus, kl./gr. intervallen & nonen",
     el: "Όλο το χρωματικό φάσμα, μαζί με μικρή δευτέρα, τρίτονο, μικρά/μεγάλα διαστήματα και ενάτες",
     fi: "Koko kromaattinen valikoima: myös pieni sekunti, tritonus, pienet ja suuret intervallit sekä noonit",
-    pt: "Espectro cromático completo, incl. segunda menor, trítono, intervalos menores e maiores e nonas"
+    pt: "Espectro cromático completo, incl. segunda menor, trítono, intervalos menores e maiores e nonas",
+    ja: "半音階のすべての音程。短2度、トライトーン、長・短の音程、9度を含む"
   },
   "Freie Wahl": {
     fr: "Libre",
@@ -3855,7 +4077,8 @@ registerColocatedPhrases({
     nl: "Vrije keuze",
     el: "Ελεύθερη επιλογή",
     fi: "Vapaa valinta",
-    pt: "Escolha livre"
+    pt: "Escolha livre",
+    ja: "自由に選択"
   },
   "Freie Tonart & Modi": {
     fr: "Tonalité & modes libres",
@@ -3872,7 +4095,8 @@ registerColocatedPhrases({
     no: "Fri toneart & modi",
     el: "Ελεύθερη τονικότητα και τρόποι",
     fi: "Oma sävellaji ja moodit",
-    pt: "Tonalidade e modos livres"
+    pt: "Tonalidade e modos livres",
+    ja: "調とモードを選ぶ"
   },
   "Prüfe deine selbst gewählte Tonart, Skala/Kirchentonart & Tonleiter-Ausschnitt unter Prüfungsbedingungen": {
     fr: "Teste la tonalité, la gamme/le mode et l’étendue de ton choix en conditions d’examen",
@@ -3889,7 +4113,8 @@ registerColocatedPhrases({
     nl: "Test je zelfgekozen toonsoort, toonladder/kerktoonladder & toonladderdeel onder examenomstandigheden",
     el: "Δοκίμασε σε συνθήκες εξέτασης την τονικότητα, την κλίμακα ή τον τρόπο και το τμήμα της κλίμακας που διάλεξες",
     fi: "Testaa itse valitsemasi sävellaji, asteikko tai moodi ja asteikon osa koeolosuhteissa",
-    pt: "Teste a tonalidade, a escala ou o modo e o trecho da escala que você escolheu em condições de prova"
+    pt: "Teste a tonalidade, a escala ou o modo e o trecho da escala que você escolheu em condições de prova",
+    ja: "自分で選んだ調、音階・教会旋法、音階の範囲を、テストと同じ条件で確かめます"
   },
   "Aktive Stufen ({n}): {list}": {
     fr: "Degrés actifs ({n}) : {list}",
@@ -3906,7 +4131,8 @@ registerColocatedPhrases({
     no: "Aktive trinn ({n}): {list}",
     el: "Ενεργές βαθμίδες ({n}): {list}",
     fi: "Käytössä olevat asteet ({n}): {list}",
-    pt: "Graus ativos ({n}): {list}"
+    pt: "Graus ativos ({n}): {list}",
+    ja: "出題する度数（{n}）：{list}"
   },
   "Anordnung der Noten": {
     fr: "Disposition des notes",
@@ -3923,7 +4149,8 @@ registerColocatedPhrases({
     no: "Plassering av notene",
     el: "Διάταξη των νοτών",
     fi: "Nuottien järjestys",
-    pt: "Disposição das notas"
+    pt: "Disposição das notas",
+    ja: "音の並べ方"
   },
   "Tongeschlecht": {
     fr: "Mode",
@@ -3940,7 +4167,8 @@ registerColocatedPhrases({
     no: "Tonekjønn",
     el: "Μείζονα ή ελάσσονα",
     fi: "Duuri vai molli",
-    pt: "Modo (maior/menor)"
+    pt: "Modo (maior/menor)",
+    ja: "長調／短調"
   },
   "Tonart": {
     fr: "Tonalité",
@@ -3957,7 +4185,8 @@ registerColocatedPhrases({
     no: "Toneart",
     el: "Τονικότητα",
     fi: "Sävellaji",
-    pt: "Tonalidade"
+    pt: "Tonalidade",
+    ja: "調"
   },
   "Tonraum": {
     fr: "Étendue",
@@ -3974,7 +4203,8 @@ registerColocatedPhrases({
     no: "Toneomfang",
     el: "Έκταση κλίμακας",
     fi: "Asteikon ala",
-    pt: "Trecho da escala"
+    pt: "Trecho da escala",
+    ja: "音階の範囲"
   },
   "Meister": {
     fr: "Maître",
@@ -3991,7 +4221,8 @@ registerColocatedPhrases({
     nl: "Meester",
     el: "Μαεστρία",
     fi: "Mestari",
-    pt: "Mestre"
+    pt: "Mestre",
+    ja: "達人"
   },
   "Moll • Stufe 4": {
     fr: "Mineur • Niveau 4",
@@ -4008,7 +4239,8 @@ registerColocatedPhrases({
     nl: "Mineur • Niveau 4",
     el: "Ελάσσονα • Επίπεδο 4",
     fi: "Molli • Taso 4",
-    pt: "Menor • Nível 4"
+    pt: "Menor • Nível 4",
+    ja: "短調 • レベル4"
   },
   "Stufe 1 • Dur Hälften (Do–Fa & Sol–Do)": {
     fr: "Niveau 1 • Moitiés majeur (Do–Fa & Sol–Do)",
@@ -4025,7 +4257,8 @@ registerColocatedPhrases({
     nl: "Niveau 1 • Majeurhelften (Do–Fa & Sol–Do)",
     el: "Επίπεδο 1 • Μισές μείζονες (Do–Fa και Sol–Do)",
     fi: "Taso 1 • Duurin puoliskot (Do–Fa ja Sol–Do)",
-    pt: "Nível 1 • Metades do maior (Do–Fa e Sol–Do)"
+    pt: "Nível 1 • Metades do maior (Do–Fa e Sol–Do)",
+    ja: "レベル1 • 長調の半分ずつ（ド〜ファとソ〜ド）"
   },
   "Untere (Do–Fa) & obere (Sol–Do) Tonleiter-Hälfte im Wechsel in C-Dur (1 Oktave)": {
     fr: "Moitiés basse (Do–Fa) et haute (Sol–Do) en alternance en Do majeur (1 octave)",
@@ -4042,7 +4275,8 @@ registerColocatedPhrases({
     nl: "Onderste (Do–Fa) & bovenste (Sol–Do) helft van de toonladder afwisselend in C-majeur (1 octaaf)",
     el: "Κάτω (Do–Fa) και πάνω (Sol–Do) μισό της κλίμακας εναλλάξ σε Ντο μείζονα (1 οκτάβα)",
     fi: "Asteikon alempi (Do–Fa) ja ylempi (Sol–Do) puolisko vuorotellen C-duurissa (1 oktaavi)",
-    pt: "Metade inferior (Do–Fa) e superior (Sol–Do) da escala, alternadas, em Dó maior (1 oitava)"
+    pt: "Metade inferior (Do–Fa) e superior (Sol–Do) da escala, alternadas, em Dó maior (1 oitava)",
+    ja: "音階の下半分（ド〜ファ）と上半分（ソ〜ド）を、ハ長調で交互に（1オクターブ）"
   },
   "Stufe 2 • Dur-Tonleiter (C-Dur, 1 Okt.)": {
     fr: "Niveau 2 • Gamme majeure (Do majeur, 1 oct.)",
@@ -4059,7 +4293,8 @@ registerColocatedPhrases({
     nl: "Niveau 2 • Majeurtoonladder (C-majeur, 1 oct.)",
     el: "Επίπεδο 2 • Μείζονα κλίμακα (Ντο μείζονα, 1 οκτ.)",
     fi: "Taso 2 • Duuriasteikko (C-duuri, 1 okt.)",
-    pt: "Nível 2 • Escala maior (Dó maior, 1 oit.)"
+    pt: "Nível 2 • Escala maior (Dó maior, 1 oit.)",
+    ja: "レベル2 • 長音階（ハ長調、1オクターブ）"
   },
   "Alle 7 Dur-Stufen (Do–Ti) mit fester C-Dur-Kadenz in einer Oktave": {
     fr: "Les 7 degrés majeurs (Do–Ti) ancrés en Do majeur sur 1 octave",
@@ -4076,7 +4311,8 @@ registerColocatedPhrases({
     nl: "Alle 7 majeurtrappen (Do–Ti) met vaste cadens in C-majeur binnen één octaaf",
     el: "Και οι 7 βαθμίδες της μείζονας (Do–Ti) με σταθερή πτώση σε Ντο μείζονα, μέσα σε μία οκτάβα",
     fi: "Duurin kaikki 7 astetta (Do–Ti) ja kiinteä C-duurikadenssi yhdessä oktaavissa",
-    pt: "Todos os 7 graus do maior (Do–Ti) com cadência fixa em Dó maior, em uma oitava"
+    pt: "Todos os 7 graus do maior (Do–Ti) com cadência fixa em Dó maior, em uma oitava",
+    ja: "長音階の7つの音すべて（ド〜シ）。ハ長調のカデンツに固定、1オクターブ"
   },
   "Stufe 3 • Dur Feste Tonart (Mehrere Okt.)": {
     fr: "Niveau 3 • Majeur tonalité fixe (plus. oct.)",
@@ -4093,7 +4329,8 @@ registerColocatedPhrases({
     nl: "Niveau 3 • Majeur, vaste toonsoort (meerdere oct.)",
     el: "Επίπεδο 3 • Μείζονα, σταθερή τονικότητα (πολλές οκτ.)",
     fi: "Taso 3 • Duuri, kiinteä sävellaji (useita okt.)",
-    pt: "Nível 3 • Maior, tonalidade fixa (várias oit.)"
+    pt: "Nível 3 • Maior, tonalidade fixa (várias oit.)",
+    ja: "レベル3 • 長調、調は固定（複数オクターブ）"
   },
   "Alle 7 Dur-Stufen in einer konstanten Nicht-C-Tonart über mehrere Oktaven": {
     fr: "Les 7 degrés majeurs dans une tonalité fixe hors Do sur plusieurs octaves",
@@ -4110,7 +4347,8 @@ registerColocatedPhrases({
     nl: "Alle 7 majeurtrappen in één vaste toonsoort anders dan C over meerdere octaven",
     el: "Και οι 7 βαθμίδες της μείζονας σε σταθερή τονικότητα εκτός Ντο, σε πολλές οκτάβες",
     fi: "Duurin kaikki 7 astetta samassa sävellajissa (muu kuin C) usean oktaavin alalla",
-    pt: "Todos os 7 graus do maior em uma tonalidade constante, diferente de Dó, em várias oitavas"
+    pt: "Todos os 7 graus do maior em uma tonalidade constante, diferente de Dó, em várias oitavas",
+    ja: "長音階の7つの音すべて。ハ長調以外の1つの調で、複数オクターブ"
   },
   "Stufe 4 • Dur Tonartwechsel (Mehrere Okt.)": {
     fr: "Niveau 4 • Modulations majeur (plus. oct.)",
@@ -4127,7 +4365,8 @@ registerColocatedPhrases({
     nl: "Niveau 4 • Majeur, wisselende toonsoort (meerdere oct.)",
     el: "Επίπεδο 4 • Μείζονα, εναλλαγή τονικότητας (πολλές οκτ.)",
     fi: "Taso 4 • Duuri, vaihtuva sävellaji (useita okt.)",
-    pt: "Nível 4 • Maior, tonalidade variável (várias oit.)"
+    pt: "Nível 4 • Maior, tonalidade variável (várias oit.)",
+    ja: "レベル4 • 長調、調が変化（複数オクターブ）"
   },
   "Jede Frage wechselt in eine neue Dur-Tonart & Oktavlage": {
     fr: "Chaque question passe dans une nouvelle tonalité majeure et une autre octave",
@@ -4144,7 +4383,8 @@ registerColocatedPhrases({
     nl: "Elke vraag gaat naar een nieuwe majeurtoonsoort & octaafligging",
     el: "Κάθε ερώτηση αλλάζει σε νέα μείζονα τονικότητα και οκτάβα",
     fi: "Jokainen tehtävä siirtyy uuteen duurisävellajiin ja oktaavialaan",
-    pt: "Cada pergunta muda para outra tonalidade maior e outra oitava"
+    pt: "Cada pergunta muda para outra tonalidade maior e outra oitava",
+    ja: "1問ごとに、新しい長調とオクターブに変わります"
   },
   "Moll • Hälften (Do–Fa & Sol–Do)": {
     fr: "Mineur • Moitiés (Do–Fa & Sol–Do)",
@@ -4161,7 +4401,8 @@ registerColocatedPhrases({
     nl: "Mineur • Helften (Do–Fa & Sol–Do)",
     el: "Ελάσσονα • Μισές (Do–Fa και Sol–Do)",
     fi: "Molli • Puoliskot (Do–Fa ja Sol–Do)",
-    pt: "Menor • Metades (Do–Fa e Sol–Do)"
+    pt: "Menor • Metades (Do–Fa e Sol–Do)",
+    ja: "短調 • 半分ずつ（ラ〜レとミ〜ラ）"
   },
   "Untere (Do–Fa) & obere (Sol–Do) Moll-Hälfte im Wechsel in c-Moll (1 Oktave)": {
     fr: "Moitiés basse (Do–Fa) et haute (Sol–Do) en alternance en Do mineur (1 octave)",
@@ -4178,7 +4419,8 @@ registerColocatedPhrases({
     nl: "Onderste (Do–Fa) & bovenste (Sol–Do) mineurhelft afwisselend in c-mineur (1 octaaf)",
     el: "Κάτω (Do–Fa) και πάνω (Sol–Do) μισό της ελάσσονας εναλλάξ σε Ντο ελάσσονα (1 οκτάβα)",
     fi: "Mollin alempi (Do–Fa) ja ylempi (Sol–Do) puolisko vuorotellen c-mollissa (1 oktaavi)",
-    pt: "Metade inferior (Do–Fa) e superior (Sol–Do) da escala menor, alternadas, em Dó menor (1 oitava)"
+    pt: "Metade inferior (Do–Fa) e superior (Sol–Do) da escala menor, alternadas, em Dó menor (1 oitava)",
+    ja: "音階の下半分（ラ〜レ）と上半分（ミ〜ラ）を、ハ短調で交互に（1オクターブ）"
   },
   "Moll • Ganze Tonleiter (c-Moll, 1 Okt.)": {
     fr: "Mineur • Gamme complète (Do mineur, 1 oct.)",
@@ -4195,7 +4437,8 @@ registerColocatedPhrases({
     nl: "Mineur • Hele toonladder (c-mineur, 1 oct.)",
     el: "Ελάσσονα • Ολόκληρη κλίμακα (Ντο ελάσσονα, 1 οκτ.)",
     fi: "Molli • Koko asteikko (c-molli, 1 okt.)",
-    pt: "Menor • Escala inteira (Dó menor, 1 oit.)"
+    pt: "Menor • Escala inteira (Dó menor, 1 oit.)",
+    ja: "短調 • 音階全体（ハ短調、1オクターブ）"
   },
   "Alle 7 Stufen in Natürlich Moll (Do–Re–Me–Fa–Sol–Le–Te) in c-Moll": {
     fr: "Les 7 degrés du mineur naturel (Do–Re–Me–Fa–Sol–Le–Te) en Do mineur",
@@ -4212,7 +4455,8 @@ registerColocatedPhrases({
     nl: "Alle 7 trappen in natuurlijk mineur (Do–Re–Me–Fa–Sol–Le–Te) in c-mineur",
     el: "Και οι 7 βαθμίδες της φυσικής ελάσσονας (Do–Re–Me–Fa–Sol–Le–Te) σε Ντο ελάσσονα",
     fi: "Luonnollisen mollin kaikki 7 astetta (Do–Re–Me–Fa–Sol–Le–Te) c-mollissa",
-    pt: "Todos os 7 graus do menor natural (Do–Re–Me–Fa–Sol–Le–Te) em Dó menor"
+    pt: "Todos os 7 graus do menor natural (Do–Re–Me–Fa–Sol–Le–Te) em Dó menor",
+    ja: "自然短音階の7つの音すべて（ラ–シ–ド–レ–ミ–ファ–ソ）。ハ短調で"
   },
   "Moll • Feste Tonart (Mehrere Okt.)": {
     fr: "Mineur • Tonalité fixe (plus. oct.)",
@@ -4229,7 +4473,8 @@ registerColocatedPhrases({
     nl: "Mineur • Vaste toonsoort (meerdere oct.)",
     el: "Ελάσσονα • Σταθερή τονικότητα (πολλές οκτ.)",
     fi: "Molli • Kiinteä sävellaji (useita okt.)",
-    pt: "Menor • Tonalidade fixa (várias oit.)"
+    pt: "Menor • Tonalidade fixa (várias oit.)",
+    ja: "短調 • 調は固定（複数オクターブ）"
   },
   "Alle 7 Moll-Stufen in einer konstanten Nicht-c-Tonart über mehrere Oktaven": {
     fr: "Les 7 degrés mineurs dans une tonalité fixe hors Do sur plusieurs octaves",
@@ -4246,7 +4491,8 @@ registerColocatedPhrases({
     nl: "Alle 7 mineurtrappen in één vaste toonsoort anders dan c over meerdere octaven",
     el: "Και οι 7 βαθμίδες της ελάσσονας σε σταθερή τονικότητα εκτός Ντο, σε πολλές οκτάβες",
     fi: "Mollin kaikki 7 astetta samassa sävellajissa (muu kuin c) usean oktaavin alalla",
-    pt: "Todos os 7 graus do menor em uma tonalidade constante, diferente de Dó, em várias oitavas"
+    pt: "Todos os 7 graus do menor em uma tonalidade constante, diferente de Dó, em várias oitavas",
+    ja: "短音階の7つの音すべて。ハ短調以外の1つの調で、複数オクターブ"
   },
   "Moll • Tonartwechsel (Mehrere Okt.)": {
     fr: "Mineur • Modulations (plus. oct.)",
@@ -4263,7 +4509,8 @@ registerColocatedPhrases({
     nl: "Mineur • Wisselende toonsoort (meerdere oct.)",
     el: "Ελάσσονα • Εναλλαγή τονικότητας (πολλές οκτ.)",
     fi: "Molli • Vaihtuva sävellaji (useita okt.)",
-    pt: "Menor • Tonalidade variável (várias oit.)"
+    pt: "Menor • Tonalidade variável (várias oit.)",
+    ja: "短調 • 調が変化（複数オクターブ）"
   },
   "Jede Frage wechselt in eine neue Moll-Tonart & Oktavlage": {
     fr: "Chaque question passe dans une nouvelle tonalité mineure et une autre octave",
@@ -4280,7 +4527,8 @@ registerColocatedPhrases({
     nl: "Elke vraag gaat naar een nieuwe mineurtoonsoort & octaafligging",
     el: "Κάθε ερώτηση αλλάζει σε νέα ελάσσονα τονικότητα και οκτάβα",
     fi: "Jokainen tehtävä siirtyy uuteen mollisävellajiin ja oktaavialaan",
-    pt: "Cada pergunta muda para outra tonalidade menor e outra oitava"
+    pt: "Cada pergunta muda para outra tonalidade menor e outra oitava",
+    ja: "1問ごとに、新しい短調とオクターブに変わります"
   },
   "Dur & Moll im Wechsel": {
     fr: "Majeur & Mineur en alternance",
@@ -4297,7 +4545,8 @@ registerColocatedPhrases({
     nl: "Majeur & mineur afwisselend",
     el: "Μείζονα και ελάσσονα εναλλάξ",
     fi: "Duuri ja molli vuorotellen",
-    pt: "Maior e menor alternados"
+    pt: "Maior e menor alternados",
+    ja: "長調と短調を交互に"
   },
   "Jede Frage wechselt zwischen Dur- (I–vi–IV–V) & Moll-Tonarten (i–VI–iv–V)": {
     fr: "Chaque question alterne entre tonalités majeures (I–vi–IV–V) et mineures (i–VI–iv–V)",
@@ -4314,7 +4563,8 @@ registerColocatedPhrases({
     nl: "De vragen wisselen tussen majeur- (I–vi–IV–V) & mineurtoonsoorten (i–VI–iv–V)",
     el: "Κάθε ερώτηση εναλλάσσεται ανάμεσα σε μείζονα (I–vi–IV–V) και ελάσσονα (i–VI–iv–V)",
     fi: "Tehtävät vuorottelevat duurin (I–vi–IV–V) ja mollin (i–VI–iv–V) sävellajeissa",
-    pt: "Cada pergunta alterna entre tonalidades maiores (I–vi–IV–V) e menores (i–VI–iv–V)"
+    pt: "Cada pergunta alterna entre tonalidades maiores (I–vi–IV–V) e menores (i–VI–iv–V)",
+    ja: "1問ごとに、長調（I–vi–IV–V）と短調（i–VI–iv–V）が入れ替わります"
   },
   "Prüfe deine selbst gewählte Dur- oder Moll-Tonart, Tonraum & Oktave unter Prüfungsbedingungen": {
     fr: "Teste la tonalité majeure ou mineure, l’étendue et l’octave choisies en conditions d’examen",
@@ -4331,7 +4581,8 @@ registerColocatedPhrases({
     nl: "Test je zelfgekozen majeur- of mineurtoonsoort, toonbereik & octaaf onder examenomstandigheden",
     el: "Δοκίμασε σε συνθήκες εξέτασης τη μείζονα ή ελάσσονα τονικότητα, την έκταση και την οκτάβα που διάλεξες",
     fi: "Testaa itse valitsemasi duuri- tai mollisävellaji, asteikon ala ja oktaavi koeolosuhteissa",
-    pt: "Teste a tonalidade maior ou menor, o trecho da escala e a oitava que você escolheu em condições de prova"
+    pt: "Teste a tonalidade maior ou menor, o trecho da escala e a oitava que você escolheu em condições de prova",
+    ja: "自分で選んだ長調か短調、音の範囲、オクターブを、テストと同じ条件で確かめます"
   },
   "NICHT GANZ": {
     fr: "PAS TOUT À FAIT",
@@ -4348,7 +4599,8 @@ registerColocatedPhrases({
     no: "IKKE HELT",
     el: "ΟΧΙ ΑΚΡΙΒΩΣ",
     fi: "EI AIVAN",
-    pt: "QUASE"
+    pt: "QUASE",
+    ja: "もう少し"
   },
   "Largo (Sehr breit)": {
     fr: "Largo (Très large)",
@@ -4365,7 +4617,8 @@ registerColocatedPhrases({
     no: "Largo (Svært bredt)",
     el: "Largo (πολύ αργά)",
     fi: "Largo (hyvin hitaasti)",
-    pt: "Largo (muito lento, amplo)"
+    pt: "Largo (muito lento, amplo)",
+    ja: "Largo（とても遅く、幅広く）"
   },
   "Adagio (Ruhig)": {
     fr: "Adagio (Calme)",
@@ -4382,7 +4635,8 @@ registerColocatedPhrases({
     no: "Adagio (Rolig)",
     el: "Adagio (αργά και εκφραστικά)",
     fi: "Adagio (rauhallisesti)",
-    pt: "Adagio (calmo)"
+    pt: "Adagio (calmo)",
+    ja: "Adagio（ゆるやかに、表情豊かに）"
   },
   "Andante (Gehend)": {
     fr: "Andante (Allant)",
@@ -4399,7 +4653,8 @@ registerColocatedPhrases({
     no: "Andante (Gående)",
     el: "Andante (σε ρυθμό βαδίσματος)",
     fi: "Andante (käyden)",
-    pt: "Andante (passo de caminhada)"
+    pt: "Andante (passo de caminhada)",
+    ja: "Andante（歩くような速さで）"
   },
   "Moderato (Mäßig)": {
     fr: "Moderato (Modéré)",
@@ -4416,7 +4671,8 @@ registerColocatedPhrases({
     no: "Moderato (Moderat)",
     el: "Moderato (μέτρια)",
     fi: "Moderato (kohtalaisesti)",
-    pt: "Moderato (moderado)"
+    pt: "Moderato (moderado)",
+    ja: "Moderato（中くらいの速さで）"
   },
   "Allegretto (Beschwingt)": {
     fr: "Allegretto (Assez animé)",
@@ -4433,7 +4689,8 @@ registerColocatedPhrases({
     no: "Allegretto (Lett og livlig)",
     el: "Allegretto (μέτρια γρήγορα)",
     fi: "Allegretto (melko vilkkaasti)",
-    pt: "Allegretto (leve e animado)"
+    pt: "Allegretto (leve e animado)",
+    ja: "Allegretto（やや速く）"
   },
   "Allegro (Lebhaft)": {
     fr: "Allegro (Vif)",
@@ -4450,7 +4707,8 @@ registerColocatedPhrases({
     no: "Allegro (Livlig)",
     el: "Allegro (γρήγορα)",
     fi: "Allegro (nopeasti)",
-    pt: "Allegro (rápido e alegre)"
+    pt: "Allegro (rápido e alegre)",
+    ja: "Allegro（速く、明るく）"
   },
   "Vivace (Sehr lebhaft)": {
     fr: "Vivace (Très vif)",
@@ -4467,7 +4725,8 @@ registerColocatedPhrases({
     no: "Vivace (Svært livlig)",
     el: "Vivace (ζωηρά)",
     fi: "Vivace (eloisasti)",
-    pt: "Vivace (muito vivo)"
+    pt: "Vivace (muito vivo)",
+    ja: "Vivace（いきいきと速く）"
   },
   "Presto (Sehr schnell)": {
     fr: "Presto (Très rapide)",
@@ -4484,7 +4743,8 @@ registerColocatedPhrases({
     no: "Presto (Svært hurtig)",
     el: "Presto (πολύ γρήγορα)",
     fi: "Presto (hyvin nopeasti)",
-    pt: "Presto (muito rápido)"
+    pt: "Presto (muito rápido)",
+    ja: "Presto（とても速く）"
   },
   "■ Metronom stoppen": {
     fr: "■ Arrêter le métronome",
@@ -4501,7 +4761,8 @@ registerColocatedPhrases({
     no: "■ Stopp metronom",
     el: "■ Διακοπή μετρονόμου",
     fi: "■ Pysäytä metronomi",
-    pt: "■ Parar metrônomo"
+    pt: "■ Parar metrônomo",
+    ja: "■ メトロノームを停止"
   },
   "Weiter tippen …": {
     fr: "Continue à taper…",
@@ -4518,7 +4779,8 @@ registerColocatedPhrases({
     no: "Fortsett å trykke …",
     el: "Συνέχισε να χτυπάς …",
     fi: "Jatka taputusta …",
-    pt: "Continue batendo …"
+    pt: "Continue batendo …",
+    ja: "そのまま叩き続けて…"
   },
   "Akzentuiert": {
     fr: "Accentué",
@@ -4535,7 +4797,8 @@ registerColocatedPhrases({
     no: "Aksentuert",
     el: "Με τονισμό",
     fi: "Aksentti",
-    pt: "Acento"
+    pt: "Acento",
+    ja: "アクセント"
   },
   "Stumm geschaltet": {
     fr: "Rendu muet",
@@ -4552,7 +4815,8 @@ registerColocatedPhrases({
     no: "Dempet",
     el: "Σε σίγαση",
     fi: "Mykistetty",
-    pt: "Mudo"
+    pt: "Mudo",
+    ja: "消音"
   },
   "Zählzeit {n}: {state}": {
     fr: "Temps {n} : {state}",
@@ -4569,7 +4833,8 @@ registerColocatedPhrases({
     no: "Taktslag {n}: {state}",
     el: "Χτύπος {n}: {state}",
     fi: "Isku {n}: {state}",
-    pt: "Tempo {n}: {state}"
+    pt: "Tempo {n}: {state}",
+    ja: "{n}拍目：{state}"
   },
   "Zählzeit {n}: {state} (tippen zum Ändern)": {
     fr: "Temps {n} : {state} (toucher pour changer)",
@@ -4586,7 +4851,8 @@ registerColocatedPhrases({
     no: "Taktslag {n}: {state} (trykk for å endre)",
     el: "Χτύπος {n}: {state} (πάτησε για αλλαγή)",
     fi: "Isku {n}: {state} (vaihda napauttamalla)",
-    pt: "Tempo {n}: {state} (toque para mudar)"
+    pt: "Tempo {n}: {state} (toque para mudar)",
+    ja: "{n}拍目：{state}（タップで切り替え）"
   },
   "Noch keine Profile gespeichert. Lege oben ein eigenes Metronom-Preset ab!": {
     fr: "Aucun profil enregistré. Crée ton préréglage de métronome ci-dessus !",
@@ -4603,7 +4869,8 @@ registerColocatedPhrases({
     no: "Ingen profiler lagret ennå. Lagre ditt eget metronom-oppsett ovenfor!",
     el: "Δεν υπάρχουν ακόμη αποθηκευμένα προφίλ. Αποθήκευσε πιο πάνω τις τωρινές ρυθμίσεις του μετρονόμου!",
     fi: "Profiileja ei ole vielä tallennettu. Tallenna yllä metronomin nykyiset asetukset!",
-    pt: "Nenhum perfil salvo ainda. Guarde acima sua configuração atual do metrônomo!"
+    pt: "Nenhum perfil salvo ainda. Guarde acima sua configuração atual do metrônomo!",
+    ja: "保存した設定はまだありません。上で、今のメトロノームの設定を保存しましょう！"
   },
   "{n} Zählzeiten": {
     fr: "{n} temps",
@@ -4620,7 +4887,8 @@ registerColocatedPhrases({
     no: "{n} taktslag",
     el: "{n} χτύποι",
     fi: "{n} iskua",
-    pt: "{n} tempos"
+    pt: "{n} tempos",
+    ja: "{n}拍"
   },
   "Aktuelle Werte in diesem Profil speichern": {
     fr: "Enregistrer les réglages actuels dans ce profil",
@@ -4637,7 +4905,8 @@ registerColocatedPhrases({
     no: "Lagre gjeldende verdier i denne profilen",
     el: "Ενημέρωση προφίλ με τις τωρινές ρυθμίσεις",
     fi: "Päivitä profiili nykyisillä asetuksilla",
-    pt: "Atualizar o perfil com os ajustes atuais"
+    pt: "Atualizar o perfil com os ajustes atuais",
+    ja: "今の設定で上書き"
   },
   "Profil aktualisieren": {
     fr: "Mettre à jour le profil",
@@ -4654,7 +4923,8 @@ registerColocatedPhrases({
     no: "Oppdater profil",
     el: "Ενημέρωση προφίλ",
     fi: "Päivitä profiili",
-    pt: "Atualizar perfil"
+    pt: "Atualizar perfil",
+    ja: "設定を上書き"
   },
   "Profil löschen": {
     fr: "Supprimer le profil",
@@ -4671,7 +4941,8 @@ registerColocatedPhrases({
     no: "Slett profil",
     el: "Διαγραφή προφίλ",
     fi: "Poista profiili",
-    pt: "Excluir perfil"
+    pt: "Excluir perfil",
+    ja: "設定を削除"
   },
   "Instrument": {
     fr: "Instrument",
@@ -4688,7 +4959,8 @@ registerColocatedPhrases({
     no: "Instrument",
     el: "Όργανο",
     fi: "Soitin",
-    pt: "Instrumento"
+    pt: "Instrumento",
+    ja: "楽器"
   },
   "Alle Töne, ruhige Anzeige": {
     fr: "Toutes les notes, affichage calme",
@@ -4705,7 +4977,8 @@ registerColocatedPhrases({
     no: "Alle toner, rolig visning",
     el: "Όλες οι νότες, ήρεμη ένδειξη",
     fi: "Kaikki sävelet, rauhallinen näyttö",
-    pt: "Todas as notas, visor estável"
+    pt: "Todas as notas, visor estável",
+    ja: "すべての音を、落ち着いた表示で"
   },
   "Alle Töne": {
     fr: "Toutes les notes",
@@ -4722,7 +4995,8 @@ registerColocatedPhrases({
     no: "Alle toner",
     el: "Όλες οι νότες",
     fi: "Kaikki sävelet",
-    pt: "Todas as notas"
+    pt: "Todas as notas",
+    ja: "すべての音"
   },
   "Tuner stoppen": {
     fr: "Arrêter l’accordeur",
@@ -4739,7 +5013,8 @@ registerColocatedPhrases({
     no: "Stopp stemmeapparat",
     el: "Διακοπή κουρδιστηριού",
     fi: "Pysäytä viritysmittari",
-    pt: "Parar o afinador"
+    pt: "Parar o afinador",
+    ja: "チューナーを停止"
   },
   "Tuner starten": {
     fr: "Démarrer l’accordeur",
@@ -4756,7 +5031,8 @@ registerColocatedPhrases({
     no: "Start stemmeapparat",
     el: "Έναρξη κουρδιστηριού",
     fi: "Käynnistä viritysmittari",
-    pt: "Iniciar o afinador"
+    pt: "Iniciar o afinador",
+    ja: "チューナーを開始"
   },
   "Das Mikrofon ist nur über HTTPS oder localhost verfügbar.": {
     fr: "Le micro n’est disponible que via HTTPS ou localhost.",
@@ -4773,7 +5049,8 @@ registerColocatedPhrases({
     no: "Mikrofonen er bare tilgjengelig over HTTPS eller localhost.",
     el: "Το μικρόφωνο είναι διαθέσιμο μόνο μέσω HTTPS ή localhost.",
     fi: "Mikrofoni on käytettävissä vain HTTPS-yhteydellä tai localhostissa.",
-    pt: "O microfone só está disponível via HTTPS ou localhost."
+    pt: "O microfone só está disponível via HTTPS ou localhost.",
+    ja: "マイクは、HTTPSかlocalhostでのみ使えます。"
   },
   "Mikrofon wird gestartet …": {
     fr: "Démarrage du micro …",
@@ -4790,7 +5067,8 @@ registerColocatedPhrases({
     no: "Starter mikrofon …",
     el: "Το μικρόφωνο ξεκινά …",
     fi: "Mikrofonia käynnistetään …",
-    pt: "Iniciando o microfone …"
+    pt: "Iniciando o microfone …",
+    ja: "マイクを起動中…"
   },
   "Spiel oder sing einen Ton …": {
     fr: "Joue ou chante une note …",
@@ -4807,7 +5085,8 @@ registerColocatedPhrases({
     no: "Spill eller syng en tone …",
     el: "Παίξε ή τραγούδησε μια νότα …",
     fi: "Soita tai laula sävel …",
-    pt: "Toque ou cante uma nota …"
+    pt: "Toque ou cante uma nota …",
+    ja: "音を鳴らすか、歌ってください…"
   },
   "Mikrofon-Zugriff verweigert – bitte in den Browser- bzw. App-Einstellungen erlauben.": {
     fr: "Accès au micro refusé – autorise-le dans les réglages du navigateur ou de l’app.",
@@ -4824,7 +5103,8 @@ registerColocatedPhrases({
     no: "Mikrofontilgang avslått – tillat den i innstillingene for nettleseren eller appen.",
     el: "Δεν επιτράπηκε η πρόσβαση στο μικρόφωνο. Δώσε άδεια στις ρυθμίσεις του προγράμματος περιήγησης ή της εφαρμογής.",
     fi: "Mikrofonin käyttö on estetty – salli se selaimen tai sovelluksen asetuksissa.",
-    pt: "Acesso ao microfone negado. Permita-o nos ajustes do navegador ou do app."
+    pt: "Acesso ao microfone negado. Permita-o nos ajustes do navegador ou do app.",
+    ja: "マイクの使用が拒否されました。ブラウザかアプリの設定で許可してください。"
   },
   "Kein Mikrofon gefunden.": {
     fr: "Aucun micro trouvé.",
@@ -4841,7 +5121,8 @@ registerColocatedPhrases({
     no: "Fant ingen mikrofon.",
     el: "Δεν βρέθηκε μικρόφωνο.",
     fi: "Mikrofonia ei löytynyt.",
-    pt: "Nenhum microfone encontrado."
+    pt: "Nenhum microfone encontrado.",
+    ja: "マイクが見つかりません。"
   },
   "Das Mikrofon konnte nicht gestartet werden.": {
     fr: "Impossible de démarrer le micro.",
@@ -4858,7 +5139,8 @@ registerColocatedPhrases({
     no: "Kunne ikke starte mikrofonen.",
     el: "Δεν ήταν δυνατή η έναρξη του μικροφώνου.",
     fi: "Mikrofonia ei voitu käynnistää.",
-    pt: "Não foi possível iniciar o microfone."
+    pt: "Não foi possível iniciar o microfone.",
+    ja: "マイクを起動できませんでした。"
   },
   "Tuner pausiert.": {
     fr: "Accordeur en pause.",
@@ -4875,7 +5157,8 @@ registerColocatedPhrases({
     no: "Stemmeapparat satt på pause.",
     el: "Το κουρδιστήρι είναι σε παύση.",
     fi: "Viritysmittari on tauolla.",
-    pt: "Afinador em pausa."
+    pt: "Afinador em pausa.",
+    ja: "チューナーを一時停止しました。"
   },
   "Referenzton …": {
     fr: "Note de référence …",
@@ -4892,7 +5175,8 @@ registerColocatedPhrases({
     no: "Referansetone …",
     el: "Νότα αναφοράς …",
     fi: "Vertailusävel …",
-    pt: "Nota de referência …"
+    pt: "Nota de referência …",
+    ja: "基準音…"
   },
   "Sauber gestimmt!": {
     fr: "Parfaitement accordé !",
@@ -4909,7 +5193,8 @@ registerColocatedPhrases({
     no: "Rent stemt!",
     el: "Σωστά κουρδισμένο!",
     fi: "Puhtaassa vireessä!",
-    pt: "Bem afinado!"
+    pt: "Bem afinado!",
+    ja: "ぴったり合っています！"
   },
   "Zu tief – etwas höher stimmen": {
     fr: "Trop bas – accorde un peu plus haut",
@@ -4926,7 +5211,8 @@ registerColocatedPhrases({
     no: "For lavt – stem litt høyere",
     el: "Πολύ χαμηλά: κούρδισε λίγο πιο ψηλά",
     fi: "Liian matala – viritä hieman ylemmäs",
-    pt: "Grave demais: suba um pouco a afinação"
+    pt: "Grave demais: suba um pouco a afinação",
+    ja: "低すぎます。少し高く合わせましょう"
   },
   "Zu hoch – etwas tiefer stimmen": {
     fr: "Trop haut – accorde un peu plus bas",
@@ -4943,7 +5229,8 @@ registerColocatedPhrases({
     no: "For høyt – stem litt lavere",
     el: "Πολύ ψηλά: κούρδισε λίγο πιο χαμηλά",
     fi: "Liian korkea – viritä hieman alemmas",
-    pt: "Agudo demais: baixe um pouco a afinação"
+    pt: "Agudo demais: baixe um pouco a afinação",
+    ja: "高すぎます。少し低く合わせましょう"
   },
   "Fast da – Ton ruhig halten …": {
     fr: "Presque – tiens la note …",
@@ -4960,7 +5247,8 @@ registerColocatedPhrases({
     no: "Nesten der – hold tonen rolig …",
     el: "Σχεδόν: κράτα τη νότα σταθερή …",
     fi: "Melkein – pidä sävel tasaisena …",
-    pt: "Quase lá: mantenha a nota estável …"
+    pt: "Quase lá: mantenha a nota estável …",
+    ja: "あと少し。音を安定させてのばしましょう…"
   },
   "Hinweis: Das Mikrofon funktioniert nur über HTTPS oder http://localhost – auf file:// oder unverschlüsseltem LAN-HTTP blockieren Browser den Zugriff.": {
     fr: "Remarque : le micro ne fonctionne que via HTTPS ou http://localhost – sur file:// ou en HTTP non chiffré sur le réseau local, les navigateurs bloquent l’accès.",
@@ -4977,7 +5265,8 @@ registerColocatedPhrases({
     no: "Merk: Mikrofonen fungerer bare via HTTPS eller http://localhost – på file:// eller ukryptert lokalnett-HTTP blokkerer nettlesere tilgangen.",
     el: "Σημείωση: το μικρόφωνο λειτουργεί μόνο μέσω HTTPS ή http://localhost. Τα προγράμματα περιήγησης μπλοκάρουν την πρόσβαση σε file:// ή σε μη κρυπτογραφημένο HTTP στο τοπικό δίκτυο.",
     fi: "Huomaa: mikrofoni toimii vain HTTPS-yhteydellä tai osoitteessa http://localhost – selaimet estävät käytön file://-osoitteissa ja salaamattomassa lähiverkon HTTP-yhteydessä.",
-    pt: "Observação: o microfone só funciona via HTTPS ou http://localhost. Em file:// ou em HTTP sem criptografia na rede local, os navegadores bloqueiam o acesso."
+    pt: "Observação: o microfone só funciona via HTTPS ou http://localhost. Em file:// ou em HTTP sem criptografia na rede local, os navegadores bloqueiam o acesso.",
+    ja: "注意：マイクは、HTTPSかhttp://localhostでのみ使えます。file://や暗号化されていないLANのHTTPでは、ブラウザが使用を止めます。"
   },
   "Bluetooth-Mikrofon aktiv – für genaueres Stimmen besser das interne Mikrofon nutzen.": {
     fr: "Micro Bluetooth actif – utilise plutôt le micro interne pour un accordage plus précis.",
@@ -4994,7 +5283,8 @@ registerColocatedPhrases({
     no: "Bluetooth-mikrofon er aktiv – bruk helst den innebygde mikrofonen for mer nøyaktig stemming.",
     el: "Είναι ενεργό μικρόφωνο Bluetooth. Για πιο ακριβές κούρδισμα χρησιμοποίησε το ενσωματωμένο μικρόφωνο.",
     fi: "Bluetooth-mikrofoni käytössä – laitteen oma mikrofoni antaa tarkemman tuloksen.",
-    pt: "Microfone Bluetooth ativo. Para afinar com mais precisão, use o microfone do aparelho."
+    pt: "Microfone Bluetooth ativo. Para afinar com mais precisão, use o microfone do aparelho.",
+    ja: "Bluetoothマイクを使用中です。より正確に合わせるには、内蔵マイクを使ってください。"
   },
   "Tippe auf „Tuner starten“ – beim ersten Mal fragt dein Gerät nach dem Mikrofon.": {
     fr: "Touche « Démarrer l’accordeur » – la première fois, ton appareil demande l’accès au micro.",
@@ -5011,7 +5301,8 @@ registerColocatedPhrases({
     no: "Trykk på «Start stemmeapparat» – første gang spør enheten din om tilgang til mikrofonen.",
     el: "Πάτησε «Έναρξη κουρδιστηριού». Την πρώτη φορά η συσκευή ζητά άδεια για το μικρόφωνο.",
     fi: "Napauta ”Käynnistä viritysmittari” – laite pyytää ensimmäisellä kerralla lupaa mikrofonin käyttöön.",
-    pt: "Toque em “Iniciar o afinador”. Na primeira vez, seu aparelho pede acesso ao microfone."
+    pt: "Toque em “Iniciar o afinador”. Na primeira vez, seu aparelho pede acesso ao microfone.",
+    ja: "「チューナーを開始」をタップしてください。初回は、マイクの使用許可を求められます。"
   },
   "Ziel: {note}": {
     fr: "Cible : {note}",
@@ -5028,7 +5319,8 @@ registerColocatedPhrases({
     no: "Mål: {note}",
     el: "Στόχος: {note}",
     fi: "Tavoite: {note}",
-    pt: "Alvo: {note}"
+    pt: "Alvo: {note}",
+    ja: "目標：{note}"
   },
   "Saite {n}: {note}": {
     fr: "Corde {n} : {note}",
@@ -5045,7 +5337,8 @@ registerColocatedPhrases({
     no: "Streng {n}: {note}",
     el: "Χορδή {n}: {note}",
     fi: "Kieli {n}: {note}",
-    pt: "Corda {n}: {note}"
+    pt: "Corda {n}: {note}",
+    ja: "第{n}弦：{note}"
   },
   "Etwa {n} Halbtöne zu tief": {
     fr: "Environ {n} demi-tons trop bas",
@@ -5062,7 +5355,8 @@ registerColocatedPhrases({
     no: "Omtrent {n} halvtoner for lavt",
     el: "Περίπου {n} ημιτόνια πολύ χαμηλά",
     fi: "Noin {n} puolisävelaskelta liian matala",
-    pt: "Cerca de {n} semitons grave demais"
+    pt: "Cerca de {n} semitons grave demais",
+    ja: "半音およそ{n}つ分低すぎます"
   },
   "Etwa {n} Halbtöne zu hoch": {
     fr: "Environ {n} demi-tons trop haut",
@@ -5079,7 +5373,8 @@ registerColocatedPhrases({
     no: "Omtrent {n} halvtoner for høyt",
     el: "Περίπου {n} ημιτόνια πολύ ψηλά",
     fi: "Noin {n} puolisävelaskelta liian korkea",
-    pt: "Cerca de {n} semitons agudo demais"
+    pt: "Cerca de {n} semitons agudo demais",
+    ja: "半音およそ{n}つ分高すぎます"
   },
   "Chromatisch": {
     fr: "Chromatique",
@@ -5093,7 +5388,8 @@ registerColocatedPhrases({
     sv: "Kromatisk",
     el: "Χρωματική",
     fi: "Kromaattinen",
-    pt: "Cromática"
+    pt: "Cromática",
+    ja: "半音階"
   },
   "Sweetened": {
     fr: "Sweetened",
@@ -5110,7 +5406,8 @@ registerColocatedPhrases({
     no: "Sweetened",
     el: "Sweetened",
     fi: "Sweetened",
-    pt: "Sweetened"
+    pt: "Sweetened",
+    ja: "Sweetened"
   },
   "Railsback": {
     fr: "Railsback",
@@ -5127,7 +5424,8 @@ registerColocatedPhrases({
     no: "Railsback",
     el: "Railsback",
     fi: "Railsback",
-    pt: "Railsback"
+    pt: "Railsback",
+    ja: "Railsback"
   },
   "Vibrato": {
     fr: "Vibrato",
@@ -5144,7 +5442,8 @@ registerColocatedPhrases({
     no: "Vibrato",
     el: "Βιμπράτο",
     fi: "Vibrato",
-    pt: "Vibrato"
+    pt: "Vibrato",
+    ja: "ヴィブラート"
   },
   "Transposition": {
     fr: "Transposition",
@@ -5161,7 +5460,8 @@ registerColocatedPhrases({
     no: "Transponering",
     el: "Μεταφορά",
     fi: "Transponointi",
-    pt: "Transposição"
+    pt: "Transposição",
+    ja: "移調"
   },
   "Intonation": {
     fr: "Intonation",
@@ -5178,7 +5478,8 @@ registerColocatedPhrases({
     no: "Intonasjon",
     el: "Τονική ακρίβεια",
     fi: "Intonaatio",
-    pt: "Afinação"
+    pt: "Afinação",
+    ja: "イントネーション"
   },
   "Gleichstufig": {
     fr: "Tempéré",
@@ -5195,7 +5496,8 @@ registerColocatedPhrases({
     no: "Likesvevende",
     el: "Συγκερασμένο",
     fi: "Tasavireinen",
-    pt: "Temperamento igual"
+    pt: "Temperamento igual",
+    ja: "平均律"
   },
   "Spreizung": {
     fr: "Écartement",
@@ -5212,7 +5514,8 @@ registerColocatedPhrases({
     no: "Strekk",
     el: "Διεύρυνση",
     fi: "Venytys",
-    pt: "Alongamento"
+    pt: "Alongamento",
+    ja: "ストレッチ"
   },
   "Vibrato-Mittelung & Transposition": {
     fr: "Moyennage vibrato & transposition",
@@ -5229,7 +5532,8 @@ registerColocatedPhrases({
     no: "Vibratomidling og transponering",
     el: "Μέσος όρος βιμπράτο και μεταφορά",
     fi: "Vibraton keskiarvo ja transponointi",
-    pt: "Média do vibrato e transposição"
+    pt: "Média do vibrato e transposição",
+    ja: "ヴィブラートの平均化と移調"
   },
   "88 Tasten & Railsback-Spreizung": {
     fr: "88 touches & courbe Railsback",
@@ -5246,7 +5550,8 @@ registerColocatedPhrases({
     no: "88 tangenter og Railsback-strekk",
     el: "88 πλήκτρα και διεύρυνση Railsback",
     fi: "88 kosketinta ja Railsback-venytys",
-    pt: "88 teclas e alongamento Railsback"
+    pt: "88 teclas e alongamento Railsback",
+    ja: "88鍵とレイルズバック曲線のストレッチ"
   },
   "E-Gitarre": {
     fr: "Guitare électrique",
@@ -5263,7 +5568,8 @@ registerColocatedPhrases({
     nl: "Elektrische gitaar",
     el: "Ηλεκτρική κιθάρα",
     fi: "Sähkökitara",
-    pt: "Guitarra"
+    pt: "Guitarra",
+    ja: "エレキギター"
   },
   "E-Bass": {
     fr: "Basse électrique",
@@ -5280,7 +5586,8 @@ registerColocatedPhrases({
     nl: "Elektrische bas",
     el: "Ηλεκτρικό μπάσο",
     fi: "Sähköbasso",
-    pt: "Baixo elétrico"
+    pt: "Baixo elétrico",
+    ja: "エレキベース"
   },
   "Mandoline": {
     fr: "Mandoline",
@@ -5297,7 +5604,8 @@ registerColocatedPhrases({
     nl: "Mandoline",
     el: "Μαντολίνο",
     fi: "Mandoliini",
-    pt: "Bandolim"
+    pt: "Bandolim",
+    ja: "マンドリン"
   },
   "Banjo": {
     fr: "Banjo",
@@ -5314,7 +5622,8 @@ registerColocatedPhrases({
     nl: "Banjo",
     el: "Μπάντζο",
     fi: "Banjo",
-    pt: "Banjo"
+    pt: "Banjo",
+    ja: "バンジョー"
   },
   "Violine": {
     fr: "Violon",
@@ -5331,7 +5640,8 @@ registerColocatedPhrases({
     nl: "Viool",
     el: "Βιολί",
     fi: "Viulu",
-    pt: "Violino"
+    pt: "Violino",
+    ja: "ヴァイオリン"
   },
   "Viola": {
     fr: "Alto",
@@ -5348,7 +5658,8 @@ registerColocatedPhrases({
     nl: "Altviool",
     el: "Βιόλα",
     fi: "Alttoviulu",
-    pt: "Viola de arco"
+    pt: "Viola de arco",
+    ja: "ヴィオラ"
   },
   "Cello": {
     fr: "Violoncelle",
@@ -5365,7 +5676,8 @@ registerColocatedPhrases({
     nl: "Cello",
     el: "Τσέλο",
     fi: "Sello",
-    pt: "Violoncelo"
+    pt: "Violoncelo",
+    ja: "チェロ"
   },
   "Standard": {
     fr: "Standard",
@@ -5382,7 +5694,8 @@ registerColocatedPhrases({
     nl: "Standaard",
     el: "Τυπικό",
     fi: "Perusviritys",
-    pt: "Padrão"
+    pt: "Padrão",
+    ja: "標準"
   },
   "Drop D": {
     fr: "Drop D",
@@ -5399,7 +5712,8 @@ registerColocatedPhrases({
     nl: "Drop D",
     el: "Drop D",
     fi: "Drop D",
-    pt: "Drop D"
+    pt: "Drop D",
+    ja: "Drop D"
   },
   "Drop C": {
     fr: "Drop C",
@@ -5416,7 +5730,8 @@ registerColocatedPhrases({
     nl: "Drop C",
     el: "Drop C",
     fi: "Drop C",
-    pt: "Drop C"
+    pt: "Drop C",
+    ja: "Drop C"
   },
   "DADGAD": {
     fr: "DADGAD",
@@ -5433,7 +5748,8 @@ registerColocatedPhrases({
     nl: "DADGAD",
     el: "DADGAD",
     fi: "DADGAD",
-    pt: "DADGAD"
+    pt: "DADGAD",
+    ja: "DADGAD"
   },
   "Open G": {
     fr: "Open G",
@@ -5450,7 +5766,8 @@ registerColocatedPhrases({
     nl: "Open G",
     el: "Open G",
     fi: "Avoin G",
-    pt: "Open G"
+    pt: "Open G",
+    ja: "オープンG"
   },
   "Open D": {
     fr: "Open D",
@@ -5467,7 +5784,8 @@ registerColocatedPhrases({
     nl: "Open D",
     el: "Open D",
     fi: "Avoin D",
-    pt: "Open D"
+    pt: "Open D",
+    ja: "オープンD"
   },
   "Double C": {
     fr: "Double C",
@@ -5484,7 +5802,8 @@ registerColocatedPhrases({
     nl: "Double C",
     el: "Double C",
     fi: "Double C",
-    pt: "Double C"
+    pt: "Double C",
+    ja: "Double C"
   },
   "7-saitig": {
     fr: "7 cordes",
@@ -5501,7 +5820,8 @@ registerColocatedPhrases({
     nl: "7-snarig",
     el: "7 χορδές",
     fi: "7-kielinen",
-    pt: "7 cordas"
+    pt: "7 cordas",
+    ja: "7弦"
   },
   "4-saitig": {
     fr: "4 cordes",
@@ -5518,7 +5838,8 @@ registerColocatedPhrases({
     nl: "4-snarig",
     el: "4 χορδές",
     fi: "4-kielinen",
-    pt: "4 cordas"
+    pt: "4 cordas",
+    ja: "4弦"
   },
   "5-saitig": {
     fr: "5 cordes",
@@ -5535,7 +5856,8 @@ registerColocatedPhrases({
     nl: "5-snarig",
     el: "5 χορδές",
     fi: "5-kielinen",
-    pt: "5 cordas"
+    pt: "5 cordas",
+    ja: "5弦"
   },
   "Solo": {
     fr: "Solo",
@@ -5552,7 +5874,8 @@ registerColocatedPhrases({
     nl: "Solo",
     el: "Σόλο",
     fi: "Soolo",
-    pt: "Solo"
+    pt: "Solo",
+    ja: "ソロ"
   },
   "Klang-Labor": {
     fr: "Labo sonore",
@@ -5569,7 +5892,8 @@ registerColocatedPhrases({
     no: "Klanglaboratorium",
     el: "Εργαστήριο ήχου",
     fi: "Sointilaboratorio",
-    pt: "Laboratório de som"
+    pt: "Laboratório de som",
+    ja: "サウンドラボ"
   },
   "Tippe auf Tasten": {
     fr: "Touche des notes",
@@ -5586,7 +5910,8 @@ registerColocatedPhrases({
     no: "Trykk på tangenter",
     el: "Πάτησε πλήκτρα",
     fi: "Napauta koskettimia",
-    pt: "Toque nas teclas"
+    pt: "Toque nas teclas",
+    ja: "鍵盤をタップして演奏"
   },
   "Greife Töne oder baue Akkorde – hier siehst du Name, Töne und Umkehrung.": {
     fr: "Joue des notes ou construis un accord — vois son nom, ses notes et son renversement en direct.",
@@ -5603,7 +5928,8 @@ registerColocatedPhrases({
     no: "Spill toner eller bygg akkorder – her ser du navn, toner og omvending.",
     el: "Παίξε νότες ή χτίσε συγχορδίες και δες ζωντανά όνομα, νότες και αναστροφή.",
     fi: "Soita säveliä tai rakenna sointuja – näet soinnun nimen, sävelet ja käännöksen heti.",
-    pt: "Toque notas ou monte acordes e veja na hora a cifra, as notas e a inversão."
+    pt: "Toque notas ou monte acordes e veja na hora a cifra, as notas e a inversão.",
+    ja: "音を鳴らしたりコードを作ったりして、コード名、構成音、転回形をその場で確かめましょう。"
   },
   "Töne erscheinen hier live beim Spielen": {
     fr: "Les notes apparaissent ici en direct",
@@ -5620,7 +5946,8 @@ registerColocatedPhrases({
     no: "Toner vises her fortløpende mens du spiller",
     el: "Εδώ εμφανίζονται ζωντανά οι νότες που παίζεις",
     fi: "Sävelet näkyvät tässä soittaessasi",
-    pt: "As notas aparecem aqui enquanto você toca"
+    pt: "As notas aparecem aqui enquanto você toca",
+    ja: "弾いた音がここに表示されます"
   },
   "Intervall": {
     fr: "Intervalle",
@@ -5637,7 +5964,8 @@ registerColocatedPhrases({
     no: "Intervall",
     el: "Διάστημα",
     fi: "Intervalli",
-    pt: "Intervalo"
+    pt: "Intervalo",
+    ja: "音程"
   },
   "Akkord": {
     fr: "Accord",
@@ -5654,7 +5982,8 @@ registerColocatedPhrases({
     no: "Akkord",
     el: "Συγχορδία",
     fi: "Sointu",
-    pt: "Acorde"
+    pt: "Acorde",
+    ja: "コード"
   },
   "Slash-Akkord": {
     fr: "Accord barré",
@@ -5671,7 +6000,8 @@ registerColocatedPhrases({
     no: "Slash-akkord",
     el: "Slash chord",
     fi: "Kauttaviivasointu",
-    pt: "Acorde com baixo"
+    pt: "Acorde com baixo",
+    ja: "分数コード"
   },
   "Freier Klang": {
     fr: "Son libre",
@@ -5688,7 +6018,8 @@ registerColocatedPhrases({
     no: "Fri klang",
     el: "Ελεύθερος ήχος",
     fi: "Vapaa sointi",
-    pt: "Som livre"
+    pt: "Som livre",
+    ja: "自由な音の重なり"
   },
   "{freq} Hz • Grundton": {
     fr: "{freq} Hz • Note",
@@ -5705,7 +6036,8 @@ registerColocatedPhrases({
     no: "{freq} Hz • Grunntone",
     el: "{freq} Hz • Νότα",
     fi: "{freq} Hz • Sävel",
-    pt: "{freq} Hz • Altura"
+    pt: "{freq} Hz • Altura",
+    ja: "{freq} Hz • 音の高さ"
   },
   "{notes} • 1 Halbton": {
     fr: "{notes} • 1 demi-ton",
@@ -5722,7 +6054,8 @@ registerColocatedPhrases({
     no: "{notes} • 1 halvtone",
     el: "{notes} • 1 ημιτόνιο",
     fi: "{notes} • 1 puolisävelaskel",
-    pt: "{notes} • 1 semitom"
+    pt: "{notes} • 1 semitom",
+    ja: "{notes} • 半音1つ"
   },
   "{notes} • {semi} Halbtöne": {
     fr: "{notes} • {semi} demi-tons",
@@ -5739,7 +6072,8 @@ registerColocatedPhrases({
     no: "{notes} • {semi} halvtoner",
     el: "{notes} • {semi} ημιτόνια",
     fi: "{notes} • {semi} puolisävelaskelta",
-    pt: "{notes} • {semi} semitons"
+    pt: "{notes} • {semi} semitons",
+    ja: "{notes} • 半音{semi}つ"
   },
   "{n} Töne • Umfang: {span} Halbtöne": {
     fr: "{n} notes • Étendue : {span} demi-tons",
@@ -5756,7 +6090,8 @@ registerColocatedPhrases({
     no: "{n} toner • Spenn: {span} halvtoner",
     el: "{n} νότες • Εύρος: {span} ημιτόνια",
     fi: "{n} säveltä • Laajuus: {span} puolisävelaskelta",
-    pt: "{n} notas • Extensão: {span} semitons"
+    pt: "{n} notas • Extensão: {span} semitons",
+    ja: "{n}音 • 幅：半音{span}つ"
   },
   "{quality} • Grundstellung": {
     fr: "{quality} • État fondamental",
@@ -5773,7 +6108,8 @@ registerColocatedPhrases({
     no: "{quality} • Grunnstilling",
     el: "{quality} • Ευθεία κατάσταση",
     fi: "{quality} • Perusmuoto",
-    pt: "{quality} • Estado fundamental"
+    pt: "{quality} • Estado fundamental",
+    ja: "{quality} • 基本形"
   },
   "{quality} • {inv} (Bass: {bass})": {
     fr: "{quality} • {inv} (Basse : {bass})",
@@ -5790,7 +6126,8 @@ registerColocatedPhrases({
     no: "{quality} • {inv} (Bass: {bass})",
     el: "{quality} • {inv} (μπάσο: {bass})",
     fi: "{quality} • {inv} (basso: {bass})",
-    pt: "{quality} • {inv} (baixo: {bass})"
+    pt: "{quality} • {inv} (baixo: {bass})",
+    ja: "{quality} • {inv}（バス：{bass}）"
   },
   "{quality} über Bass {bass}": {
     fr: "{quality} sur basse {bass}",
@@ -5807,7 +6144,8 @@ registerColocatedPhrases({
     no: "{quality} over bass {bass}",
     el: "{quality} πάνω από μπάσο {bass}",
     fi: "{quality}, bassossa {bass}",
-    pt: "{quality} sobre o baixo {bass}"
+    pt: "{quality} sobre o baixo {bass}",
+    ja: "{quality}、バスは{bass}"
   },
   "Powerchord (1–5)": {
     fr: "Power chord (1–5)",
@@ -5824,7 +6162,8 @@ registerColocatedPhrases({
     no: "Powerakkord (1–5)",
     el: "Power chord (1–5)",
     fi: "Voimasointu (1–5)",
-    pt: "Power chord (1–5)"
+    pt: "Power chord (1–5)",
+    ja: "パワーコード（1–5）"
   },
   "Dur-Sextakkord (1–3–5–6)": {
     fr: "Accord majeur 6 (1–3–5–6)",
@@ -5841,7 +6180,8 @@ registerColocatedPhrases({
     nl: "Majeur met grote sext (1–3–5–6)",
     el: "Μείζονα με έκτη (1–3–5–6)",
     fi: "Duuri ja suuri seksti (1–3–5–6)",
-    pt: "Maior com sexta (1–3–5–6)"
+    pt: "Maior com sexta (1–3–5–6)",
+    ja: "メジャーシックス（1–3–5–6）"
   },
   "Moll-Sextakkord (1–♭3–5–6)": {
     fr: "Accord mineur 6 (1–♭3–5–6)",
@@ -5858,7 +6198,8 @@ registerColocatedPhrases({
     nl: "Mineur met grote sext (1–♭3–5–6)",
     el: "Ελάσσονα με έκτη (1–♭3–5–6)",
     fi: "Molli ja suuri seksti (1–♭3–5–6)",
-    pt: "Menor com sexta (1–♭3–5–6)"
+    pt: "Menor com sexta (1–♭3–5–6)",
+    ja: "マイナーシックス（1–♭3–5–6）"
   },
   "Dur add9 (1–3–5–9)": {
     fr: "Majeur add9 (1–3–5–9)",
@@ -5875,7 +6216,8 @@ registerColocatedPhrases({
     nl: "Majeur add9 (1–3–5–9)",
     el: "Μείζονα add9 (1–3–5–9)",
     fi: "Duuri add9 (1–3–5–9)",
-    pt: "Maior add9 (1–3–5–9)"
+    pt: "Maior add9 (1–3–5–9)",
+    ja: "メジャーadd9（1–3–5–9）"
   },
   "Moll add9 (1–♭3–5–9)": {
     fr: "Mineur add9 (1–♭3–5–9)",
@@ -5892,7 +6234,8 @@ registerColocatedPhrases({
     nl: "Mineur add9 (1–♭3–5–9)",
     el: "Ελάσσονα add9 (1–♭3–5–9)",
     fi: "Molli add9 (1–♭3–5–9)",
-    pt: "Menor add9 (1–♭3–5–9)"
+    pt: "Menor add9 (1–♭3–5–9)",
+    ja: "マイナーadd9（1–♭3–5–9）"
   },
   "Dominant-9 (1–3–5–♭7–9)": {
     fr: "Dominante 9 (1–3–5–♭7–9)",
@@ -5909,7 +6252,8 @@ registerColocatedPhrases({
     nl: "Dominant 9 (1–3–5–♭7–9)",
     el: "Δεσπόζουσα 9 (1–3–5–♭7–9)",
     fi: "Dominantti 9 (1–3–5–♭7–9)",
-    pt: "Dominante com nona (1–3–5–♭7–9)"
+    pt: "Dominante com nona (1–3–5–♭7–9)",
+    ja: "ナインス（1–3–5–♭7–9）"
   },
   "Moll-9 (1–♭3–5–♭7–9)": {
     fr: "Mineur 9 (1–♭3–5–♭7–9)",
@@ -5926,7 +6270,8 @@ registerColocatedPhrases({
     nl: "Mineur 9 (1–♭3–5–♭7–9)",
     el: "Ελάσσονα 9 (1–♭3–5–♭7–9)",
     fi: "Molli 9 (1–♭3–5–♭7–9)",
-    pt: "Menor com nona (1–♭3–5–♭7–9)"
+    pt: "Menor com nona (1–♭3–5–♭7–9)",
+    ja: "マイナーナインス（1–♭3–5–♭7–9）"
   },
   "7sus4 (1–4–5–♭7)": {
     fr: "7sus4 (1–4–5–♭7)",
@@ -5943,7 +6288,8 @@ registerColocatedPhrases({
     nl: "7sus4 (1–4–5–♭7)",
     el: "7sus4 (1–4–5–♭7)",
     fi: "7sus4 (1–4–5–♭7)",
-    pt: "7sus4 (1–4–5–♭7)"
+    pt: "7sus4 (1–4–5–♭7)",
+    ja: "7sus4 (1–4–5–♭7)"
   },
   "Dur 6/9 (1–3–5–6–9)": {
     fr: "Majeur 6/9 (1–3–5–6–9)",
@@ -5960,7 +6306,8 @@ registerColocatedPhrases({
     nl: "Majeur 6/9 (1–3–5–6–9)",
     el: "Μείζονα 6/9 (1–3–5–6–9)",
     fi: "Duuri 6/9 (1–3–5–6–9)",
-    pt: "Maior 6/9 (1–3–5–6–9)"
+    pt: "Maior 6/9 (1–3–5–6–9)",
+    ja: "シックスナインス（1–3–5–6–9）"
   },
   "9sus4 (1–4–5–♭7–9)": {
     fr: "9sus4 (1–4–5–♭7–9)",
@@ -5977,7 +6324,8 @@ registerColocatedPhrases({
     nl: "9sus4 (1–4–5–♭7–9)",
     el: "9sus4 (1–4–5–♭7–9)",
     fi: "9sus4 (1–4–5–♭7–9)",
-    pt: "9sus4 (1–4–5–♭7–9)"
+    pt: "9sus4 (1–4–5–♭7–9)",
+    ja: "9sus4 (1–4–5–♭7–9)"
   },
   "Major-7♯5 (1–3–♯5–7)": {
     fr: "Majeur 7♯5 (1–3–♯5–7)",
@@ -5994,7 +6342,8 @@ registerColocatedPhrases({
     nl: "Majeur 7♯5 (1–3–♯5–7)",
     el: "Maj7♯5 (1–3–♯5–7)",
     fi: "Maj7♯5 (1–3–♯5–7)",
-    pt: "7M♯5 (1–3–♯5–7)"
+    pt: "7M♯5 (1–3–♯5–7)",
+    ja: "メジャーセブンス♯5（1–3–♯5–7）"
   },
   "Dominant-7♯5 (1–3–♯5–♭7)": {
     fr: "Dominante 7♯5 (1–3–♯5–♭7)",
@@ -6011,7 +6360,8 @@ registerColocatedPhrases({
     nl: "Dominant 7♯5 (1–3–♯5–♭7)",
     el: "Δεσπόζουσα 7♯5 (1–3–♯5–♭7)",
     fi: "Dominantti 7♯5 (1–3–♯5–♭7)",
-    pt: "Dominante 7♯5 (1–3–♯5–♭7)"
+    pt: "Dominante 7♯5 (1–3–♯5–♭7)",
+    ja: "セブンス♯5（1–3–♯5–♭7）"
   },
   "Dominant-13 (1–3–♭7–13)": {
     fr: "Dominante 13 (1–3–♭7–13)",
@@ -6028,7 +6378,8 @@ registerColocatedPhrases({
     nl: "Dominant 13 (1–3–♭7–13)",
     el: "Δεσπόζουσα 13 (1–3–♭7–13)",
     fi: "Dominantti 13 (1–3–♭7–13)",
-    pt: "Dominante com 13ª (1–3–♭7–13)"
+    pt: "Dominante com 13ª (1–3–♭7–13)",
+    ja: "サーティーンス（1–3–♭7–13）"
   },
   "Standard (E)": {
     fr: "Standard (Mi)",
@@ -6045,7 +6396,8 @@ registerColocatedPhrases({
     nl: "Standaard (E)",
     el: "Τυπικό (E)",
     fi: "Perusviritys (E)",
-    pt: "Padrão (E)"
+    pt: "Padrão (E)",
+    ja: "標準（E）"
   },
   "Halbton tiefer (E♭)": {
     fr: "Demi-ton plus bas (Mi♭)",
@@ -6062,7 +6414,8 @@ registerColocatedPhrases({
     nl: "Halve toon lager (E♭)",
     el: "Ένα ημιτόνιο κάτω (E♭)",
     fi: "Puoliaskelta alempana (Es)",
-    pt: "Meio tom abaixo (E♭)"
+    pt: "Meio tom abaixo (E♭)",
+    ja: "半音下げ（E♭）"
   },
   "Bund {f}": {
     fr: "Case {f}",
@@ -6079,7 +6432,8 @@ registerColocatedPhrases({
     no: "Bånd {f}",
     el: "Τάστο {f}",
     fi: "Nauha {f}",
-    pt: "Casa {f}"
+    pt: "Casa {f}",
+    ja: "{f}フレット"
   },
   "{note} (Grundstellung)": {
     fr: "{note} (État fondamental)",
@@ -6096,7 +6450,8 @@ registerColocatedPhrases({
     no: "{note} (grunnstilling)",
     el: "{note} (ευθεία κατάσταση)",
     fi: "{note} (perusmuoto)",
-    pt: "{note} (estado fundamental)"
+    pt: "{note} (estado fundamental)",
+    ja: "{note}（基本形）"
   },
   "Slash-Bass": {
     fr: "Basse étrangère",
@@ -6113,7 +6468,8 @@ registerColocatedPhrases({
     no: "Slash-bass",
     el: "Μπάσο slash",
     fi: "Kauttaviivabasso",
-    pt: "Baixo alternativo"
+    pt: "Baixo alternativo",
+    ja: "分数コードのバス"
   },
   "Alle Bünde (0–15)": {
     fr: "Toutes les cases (0–15)",
@@ -6130,7 +6486,8 @@ registerColocatedPhrases({
     no: "Alle bånd (0–15)",
     el: "Όλα τα τάστα (0–15)",
     fi: "Kaikki nauhat (0–15)",
-    pt: "Todas as casas (0–15)"
+    pt: "Todas as casas (0–15)",
+    ja: "全フレット（0〜15）"
   },
   "Lage {n} ({a}–{b})": {
     fr: "Pos. {n} ({a}–{b})",
@@ -6147,7 +6504,8 @@ registerColocatedPhrases({
     no: "Posisjon {n} ({a}–{b})",
     el: "Θέση {n} ({a}–{b})",
     fi: "Asema {n} ({a}–{b})",
-    pt: "Pos. {n} ({a}–{b})"
+    pt: "Pos. {n} ({a}–{b})",
+    ja: "ポジション{n}（{a}〜{b}）"
   },
   "Lage {n} (Bünde {a}–{b})": {
     fr: "Position {n} (Cases {a}–{b})",
@@ -6164,7 +6522,8 @@ registerColocatedPhrases({
     no: "Posisjon {n} (bånd {a}–{b})",
     el: "Θέση {n} (τάστα {a}–{b})",
     fi: "Asema {n} (nauhat {a}–{b})",
-    pt: "Posição {n} (casas {a}–{b})"
+    pt: "Posição {n} (casas {a}–{b})",
+    ja: "ポジション{n}（{a}〜{b}フレット）"
   },
   "Komplettes Griffbrett (Bünde 0–15)": {
     fr: "Manche complet (Cases 0–15)",
@@ -6181,7 +6540,8 @@ registerColocatedPhrases({
     no: "Hele gripebrettet (bånd 0–15)",
     el: "Όλη η ταστιέρα (τάστα 0–15)",
     fi: "Koko otelauta (nauhat 0–15)",
-    pt: "Braço inteiro (casas 0–15)"
+    pt: "Braço inteiro (casas 0–15)",
+    ja: "指板全体（0〜15フレット）"
   },
   "▶ Tonleiter spielen": {
     fr: "▶ Jouer la gamme",
@@ -6198,7 +6558,8 @@ registerColocatedPhrases({
     no: "▶ Spill skala",
     el: "▶ Παίξε την κλίμακα",
     fi: "▶ Soita asteikko",
-    pt: "▶ Tocar escala"
+    pt: "▶ Tocar escala",
+    ja: "▶ 音階を聴く"
   },
   "▶ Begleit-Akkord": {
     fr: "▶ Accord d’appui",
@@ -6215,7 +6576,8 @@ registerColocatedPhrases({
     no: "▶ Kompakkord",
     el: "▶ Συγχορδία συνοδείας",
     fi: "▶ Säestyssointu",
-    pt: "▶ Acorde de base"
+    pt: "▶ Acorde de base",
+    ja: "▶ 伴奏コード"
   },
   "Kein bequemer Griff in dieser Stimmung gefunden – tippe Töne frei an.": {
     fr: "Aucun doigté confortable trouvé dans cet accordage — touche librement les cases.",
@@ -6232,7 +6594,8 @@ registerColocatedPhrases({
     no: "Fant ingen behagelig akkord i denne stemmingen – trykk fritt på tonene.",
     el: "Δεν βρέθηκε άνετη δακτυλοθεσία σε αυτό το κούρδισμα. Πάτησε κατευθείαν τάστα.",
     fi: "Tälle viritykselle ei löytynyt mukavaa otetta – napauta nauhoja suoraan.",
-    pt: "Nenhuma posição confortável encontrada nesta afinação. Toque direto nas casas."
+    pt: "Nenhuma posição confortável encontrada nesta afinação. Toque direto nas casas.",
+    ja: "このチューニングには、押さえやすい形が見つかりません。フレットを直接タップしてください。"
   },
   "Noch keine klingenden Saiten": {
     fr: "Aucune corde active pour l’instant",
@@ -6249,7 +6612,8 @@ registerColocatedPhrases({
     no: "Ingen klingende strenger ennå",
     el: "Καμία χορδή δεν ηχεί ακόμη",
     fi: "Yksikään kieli ei vielä soi",
-    pt: "Nenhuma corda soando ainda"
+    pt: "Nenhuma corda soando ainda",
+    ja: "鳴っている弦がまだありません"
   },
   "↺ Original": {
     fr: "↺ Original",
@@ -6266,7 +6630,8 @@ registerColocatedPhrases({
     no: "↺ Tilbakestill",
     el: "↺ Αρχικό",
     fi: "↺ Alkuperäinen",
-    pt: "↺ Original"
+    pt: "↺ Original",
+    ja: "↺ リセット"
   },
   "Umkehrsuche": {
     fr: "Recherche inversée",
@@ -6283,7 +6648,8 @@ registerColocatedPhrases({
     no: "Omvendt søk",
     el: "Αντίστροφη αναζήτηση",
     fi: "Sointuhaku otteesta",
-    pt: "Busca inversa"
+    pt: "Busca inversa",
+    ja: "押さえ方からコード名を調べる"
   },
   "Tippe Bünde an": {
     fr: "Touche des cases",
@@ -6300,7 +6666,8 @@ registerColocatedPhrases({
     no: "Trykk på bånd",
     el: "Πάτησε τάστα",
     fi: "Napauta nauhoja",
-    pt: "Toque nas casas"
+    pt: "Toque nas casas",
+    ja: "フレットをタップして調べる"
   },
   "Setze Finger auf das Griffbrett – hier erscheint live der erkannte Akkord.": {
     fr: "Place des notes sur le manche — l’accord reconnu s’affiche ici en direct.",
@@ -6317,7 +6684,8 @@ registerColocatedPhrases({
     no: "Sett fingre på gripebrettet – her vises den gjenkjente akkorden fortløpende.",
     el: "Βάλε νότες στην ταστιέρα και δες ζωντανά ποια συγχορδία είναι.",
     fi: "Aseta säveliä otelaudalle, niin sointu tunnistetaan heti.",
-    pt: "Coloque notas no braço para reconhecer o acorde na hora."
+    pt: "Coloque notas no braço para reconhecer o acorde na hora.",
+    ja: "指板に音を置くと、コード名がその場で表示されます。"
   },
   "Noch keine Töne ausgewählt": {
     fr: "Aucune note sélectionnée",
@@ -6334,7 +6702,8 @@ registerColocatedPhrases({
     no: "Ingen toner valgt ennå",
     el: "Δεν επέλεξες ακόμη νότες",
     fi: "Säveliä ei ole vielä valittu",
-    pt: "Nenhuma nota escolhida ainda"
+    pt: "Nenhuma nota escolhida ainda",
+    ja: "音がまだ選ばれていません"
   },
   "Auch möglich:": {
     fr: "Aussi :",
@@ -6351,7 +6720,8 @@ registerColocatedPhrases({
     no: "Også mulig:",
     el: "Επίσης:",
     fi: "Myös mahdollinen:",
-    pt: "Também pode ser:"
+    pt: "Também pode ser:",
+    ja: "別名："
   },
   "Lage {cur} / {tot}": {
     fr: "Pos. {cur} / {tot}",
@@ -6368,7 +6738,8 @@ registerColocatedPhrases({
     no: "Posisjon {cur} / {tot}",
     el: "Θέση {cur} / {tot}",
     fi: "Asema {cur} / {tot}",
-    pt: "Pos. {cur} / {tot}"
+    pt: "Pos. {cur} / {tot}",
+    ja: "ポジション{cur} / {tot}"
   },
   "Keine Lage": {
     fr: "Aucune position",
@@ -6385,7 +6756,8 @@ registerColocatedPhrases({
     no: "Ingen posisjon",
     el: "Καμία θέση",
     fi: "Ei asemaa",
-    pt: "Nenhuma posição"
+    pt: "Nenhuma posição",
+    ja: "ポジションなし"
   },
   "Tippe auf Bünde, Leersaiten (◯) oder ✕ zum Abwandeln.": {
     fr: "Touche les cases, les cordes à vide (◯) ou ✕ pour modifier l’accord.",
@@ -6402,7 +6774,8 @@ registerColocatedPhrases({
     no: "Trykk på bånd, åpne strenger (◯) eller ✕ for å endre grepet.",
     el: "Πάτησε τάστα, ανοιχτές χορδές (◯) ή ✕ για να αλλάξεις τη συγχορδία.",
     fi: "Muuta sointua napauttamalla nauhoja, vapaita kieliä (◯) tai merkkiä ✕.",
-    pt: "Toque nas casas, nas cordas soltas (◯) ou no ✕ para mudar o acorde."
+    pt: "Toque nas casas, nas cordas soltas (◯) ou no ✕ para mudar o acorde.",
+    ja: "フレット、開放弦（◯）、✕をタップすると、コードを変えられます。"
   },
   "Tippe Bünde an – erneutes Tippen entfernt den Ton.": {
     fr: "Touche les cases — retouche une note pour la retirer.",
@@ -6419,7 +6792,8 @@ registerColocatedPhrases({
     no: "Trykk på bånd – trykk igjen for å fjerne tonen.",
     el: "Πάτησε τάστα για να βάλεις νότες, πάτησε ξανά για να τις αφαιρέσεις.",
     fi: "Aseta säveliä napauttamalla nauhoja – uusi napautus poistaa sävelen.",
-    pt: "Toque nas casas para colocar notas. Toque de novo para remover."
+    pt: "Toque nas casas para colocar notas. Toque de novo para remover.",
+    ja: "フレットをタップすると音を置き、もう一度タップすると消えます。"
   },
   "Lage {n}: Bünde {a}–{b}": {
     fr: "Pos. {n} : Cases {a}–{b}",
@@ -6436,7 +6810,8 @@ registerColocatedPhrases({
     no: "Posisjon {n}: bånd {a}–{b}",
     el: "Θέση {n}: τάστα {a}–{b}",
     fi: "Asema {n}: nauhat {a}–{b}",
-    pt: "Pos. {n}: casas {a}–{b}"
+    pt: "Pos. {n}: casas {a}–{b}",
+    ja: "ポジション{n}：{a}〜{b}フレット"
   },
   "Alle Bünde 0–15": {
     fr: "Toutes cases 0–15",
@@ -6453,7 +6828,8 @@ registerColocatedPhrases({
     no: "Alle bånd 0–15",
     el: "Όλα τα τάστα 0–15",
     fi: "Kaikki nauhat 0–15",
-    pt: "Todas as casas 0–15"
+    pt: "Todas as casas 0–15",
+    ja: "全フレット0〜15"
   },
   "Tippe auf beliebige Punkte, um die Töne anzuhören. Wische quer für Bünde 0–15.": {
     fr: "Touche un point pour entendre la note. Fais glisser pour voir les cases 0–15.",
@@ -6470,7 +6846,8 @@ registerColocatedPhrases({
     no: "Trykk på valgfrie punkter for å høre tonene. Sveip vannrett for bånd 0–15.",
     el: "Πάτησε μια κουκκίδα για να ακούσεις τη νότα. Σύρε οριζόντια για τα τάστα 0–15.",
     fi: "Napauta pistettä, niin kuulet sävelen. Pyyhkäise sivusuunnassa nauhoille 0–15.",
-    pt: "Toque em qualquer ponto para ouvir a nota. Deslize para o lado para ver as casas 0–15."
+    pt: "Toque em qualquer ponto para ouvir a nota. Deslize para o lado para ver as casas 0–15.",
+    ja: "点をタップすると音が鳴ります。横にスワイプすると、0〜15フレットを見られます。"
   },
   "Moll-Pentatonik": {
     fr: "Pentatonique mineure",
@@ -6487,7 +6864,8 @@ registerColocatedPhrases({
     nl: "Mineur pentatonisch",
     el: "Ελάσσονα πεντατονική",
     fi: "Pentatoninen molli",
-    pt: "Pentatônica menor"
+    pt: "Pentatônica menor",
+    ja: "マイナー\u200Bペンタトニック"
   },
   "Dur-Pentatonik": {
     fr: "Pentatonique majeure",
@@ -6504,7 +6882,8 @@ registerColocatedPhrases({
     nl: "Majeur pentatonisch",
     el: "Μείζονα πεντατονική",
     fi: "Pentatoninen duuri",
-    pt: "Pentatônica maior"
+    pt: "Pentatônica maior",
+    ja: "メジャー\u200Bペンタトニック"
   },
   "Moll-Blues": {
     fr: "Blues mineur",
@@ -6521,7 +6900,8 @@ registerColocatedPhrases({
     nl: "Mineurblues",
     el: "Ελάσσονα μπλουζ",
     fi: "Mollibluesasteikko",
-    pt: "Blues menor"
+    pt: "Blues menor",
+    ja: "マイナーブルース"
   },
   "Dur-Blues": {
     fr: "Blues majeur",
@@ -6538,7 +6918,8 @@ registerColocatedPhrases({
     nl: "Majeurblues",
     el: "Μείζονα μπλουζ",
     fi: "Duuribluesasteikko",
-    pt: "Blues maior"
+    pt: "Blues maior",
+    ja: "メジャーブルース"
   },
   "Dur (Ionisch)": {
     fr: "Majeur (Ionien)",
@@ -6552,7 +6933,8 @@ registerColocatedPhrases({
     sv: "Dur (jonisk)",
     el: "Μείζονα (ιωνικός)",
     fi: "Duuri (jooninen)",
-    pt: "Maior (jônio)"
+    pt: "Maior (jônio)",
+    ja: "長音階（イオニア）"
   },
   "Moll (Äolisch)": {
     fr: "Mineur naturel (Éolien)",
@@ -6569,7 +6951,8 @@ registerColocatedPhrases({
     nl: "Mineur (eolisch)",
     el: "Ελάσσονα (αιολικός)",
     fi: "Molli (aiolinen)",
-    pt: "Menor (eólio)"
+    pt: "Menor (eólio)",
+    ja: "マイナー（エオリア）"
   },
   "Harmonisch Moll": {
     fr: "Mineur harmonique",
@@ -6583,7 +6966,8 @@ registerColocatedPhrases({
     sv: "Harmonisk moll",
     el: "Αρμονική ελάσσονα",
     fi: "Harmoninen molli",
-    pt: "Menor harmônica"
+    pt: "Menor harmônica",
+    ja: "和声短音階"
   },
   "Melodisch Moll": {
     fr: "Mineur mélodique",
@@ -6597,7 +6981,8 @@ registerColocatedPhrases({
     sv: "Melodisk moll",
     el: "Μελωδική ελάσσονα",
     fi: "Melodinen molli",
-    pt: "Menor melódica"
+    pt: "Menor melódica",
+    ja: "旋律短音階"
   },
   "Phrygisch Dominant": {
     fr: "Phrygien dominant",
@@ -6614,7 +6999,8 @@ registerColocatedPhrases({
     nl: "Frygisch dominant",
     el: "Φρύγιος με μεγάλη τρίτη",
     fi: "Fryyginen dominantti",
-    pt: "Frígio dominante"
+    pt: "Frígio dominante",
+    ja: "フリジアドミナント"
   },
   "Nashville-Zahlensystem": {
     fr: "Système numérique de Nashville",
@@ -6631,7 +7017,8 @@ registerColocatedPhrases({
     no: "Nashville-tallsystemet",
     el: "Nashville Number System",
     fi: "Nashvillen numerojärjestelmä",
-    pt: "Sistema numérico de Nashville"
+    pt: "Sistema numérico de Nashville",
+    ja: "ナッシュビル・ナンバー"
   },
   "Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen": {
     fr: "Convertir tonalité réelle, case du capo & positions d’accords",
@@ -6648,7 +7035,8 @@ registerColocatedPhrases({
     no: "Regn om klingende toneart, kapo-bånd & akkordgrep direkte",
     el: "Άμεση μετατροπή τονικότητας, καποτάστου και σχημάτων συγχορδιών",
     fi: "Muunna soiva sävellaji, capon nauha ja sointuotteet heti",
-    pt: "Converta na hora tonalidade real, casa do capo e formas de acordes"
+    pt: "Converta na hora tonalidade real, casa do capo e formas de acordes",
+    ja: "実際のキー、カポの位置、コードフォームをすぐに換算"
   },
   "Tonarten-Diagramm & 12-Tonarten-Matrix": {
     fr: "Diagramme des tonalités & matrice des 12 tonalités",
@@ -6665,7 +7053,8 @@ registerColocatedPhrases({
     no: "Toneartsdiagram & 12-toneartsmatrise",
     el: "Διάγραμμα τονικότητας και πίνακας 12 τονικοτήτων",
     fi: "Sävellajikaavio ja 12 sävellajin taulukko",
-    pt: "Diagrama de graus e tabela das 12 tonalidades"
+    pt: "Diagrama de graus e tabela das 12 tonalidades",
+    ja: "調の早見図と12キーの表"
   },
   "{root}-Moll": {
     fr: "{root} mineur",
@@ -6682,7 +7071,8 @@ registerColocatedPhrases({
     no: "{root}-moll",
     el: "{root} ελάσσονα",
     fi: "{root}-molli",
-    pt: "{root} menor"
+    pt: "{root} menor",
+    ja: "{root}マイナー"
   },
   "{root}-Dur": {
     fr: "{root} majeur",
@@ -6699,7 +7089,8 @@ registerColocatedPhrases({
     no: "{root}-dur",
     el: "{root} μείζονα",
     fi: "{root}-duuri",
-    pt: "{root} maior"
+    pt: "{root} maior",
+    ja: "{root}メジャー"
   },
   "Tonika": {
     fr: "Tonique",
@@ -6713,7 +7104,8 @@ registerColocatedPhrases({
     sv: "Tonika",
     el: "Τονική",
     fi: "Toonika",
-    pt: "Tônica"
+    pt: "Tônica",
+    ja: "トニック"
   },
   "Subdominante": {
     fr: "Sous-dominante",
@@ -6730,7 +7122,8 @@ registerColocatedPhrases({
     no: "Subdominant",
     el: "Υποδεσπόζουσα",
     fi: "Subdominantti",
-    pt: "Subdominante"
+    pt: "Subdominante",
+    ja: "サブドミナント"
   },
   "Dominante": {
     fr: "Dominante",
@@ -6744,7 +7137,8 @@ registerColocatedPhrases({
     sv: "Dominant",
     el: "Δεσπόζουσα",
     fi: "Dominantti",
-    pt: "Dominante"
+    pt: "Dominante",
+    ja: "ドミナント"
   },
   "Tonika-Bereich": {
     fr: "Pôle tonique",
@@ -6761,7 +7155,8 @@ registerColocatedPhrases({
     no: "Tonika-område",
     el: "Περιοχή τονικής",
     fi: "Toonikan alue",
-    pt: "Área da tônica"
+    pt: "Área da tônica",
+    ja: "トニックのグループ"
   },
   "Subdominant-Bereich": {
     fr: "Pôle sous-dominant",
@@ -6778,7 +7173,8 @@ registerColocatedPhrases({
     no: "Subdominant-område",
     el: "Περιοχή υποδεσπόζουσας",
     fi: "Subdominantin alue",
-    pt: "Área da subdominante"
+    pt: "Área da subdominante",
+    ja: "サブドミナントのグループ"
   },
   "Dominant-Bereich": {
     fr: "Pôle dominant",
@@ -6795,7 +7191,8 @@ registerColocatedPhrases({
     no: "Dominant-område",
     el: "Περιοχή δεσπόζουσας",
     fi: "Dominantin alue",
-    pt: "Área da dominante"
+    pt: "Área da dominante",
+    ja: "ドミナントのグループ"
   },
   "Tonika-Parallele": {
     fr: "Relative de tonique",
@@ -6812,7 +7209,8 @@ registerColocatedPhrases({
     no: "Tonikaparallell",
     el: "Σχετ. τονικής",
     fi: "Toonikan rinnakkainen",
-    pt: "Relativa da tônica"
+    pt: "Relativa da tônica",
+    ja: "平行短調のトニック"
   },
   "Subdom.-Parallele": {
     fr: "Relative sous-dom.",
@@ -6829,7 +7227,8 @@ registerColocatedPhrases({
     no: "Subdominantparallell",
     el: "Σχετ. υποδ.",
     fi: "Subdom. rinnakkainen",
-    pt: "Relativa da subdom."
+    pt: "Relativa da subdom.",
+    ja: "上主音"
   },
   "Dominant-Parallele": {
     fr: "Relative de dominante",
@@ -6846,7 +7245,8 @@ registerColocatedPhrases({
     no: "Dominantparallell",
     el: "Σχετ. δεσπόζ.",
     fi: "Dominantin rinnakkainen",
-    pt: "Relativa da domin."
+    pt: "Relativa da domin.",
+    ja: "中音"
   },
   "Leitton-Dominante": {
     fr: "Accord sensible",
@@ -6863,7 +7263,8 @@ registerColocatedPhrases({
     no: "Ledetone-dominant",
     el: "Συγχορδία προσαγωγέα",
     fi: "Johtosäveldominantti",
-    pt: "Acorde da sensível"
+    pt: "Acorde da sensível",
+    ja: "導音上の和音"
   },
   "Moll-Tonika": {
     fr: "Tonique mineure",
@@ -6880,7 +7281,8 @@ registerColocatedPhrases({
     no: "Molltonika",
     el: "Ελάσσονα τονική",
     fi: "Mollitoonika",
-    pt: "Tônica menor"
+    pt: "Tônica menor",
+    ja: "短調のトニック"
   },
   "Verm. Subdom.": {
     fr: "Sous-dom. dim.",
@@ -6897,7 +7299,8 @@ registerColocatedPhrases({
     no: "Form. subdom.",
     el: "Ελατ. επιτονική",
     fi: "Väh. subdominantti",
-    pt: "Subdom. diminuta"
+    pt: "Subdom. diminuta",
+    ja: "減三和音のサブドミナント"
   },
   "Moll-Subdominante": {
     fr: "Sous-dom. mineure",
@@ -6914,7 +7317,8 @@ registerColocatedPhrases({
     no: "Mollsubdominant",
     el: "Ελάσσονα υποδεσπόζουσα",
     fi: "Mollisubdominantti",
-    pt: "Subdominante menor"
+    pt: "Subdominante menor",
+    ja: "短調のサブドミナント"
   },
   "Moll-Dominante": {
     fr: "Dominante mineure",
@@ -6931,7 +7335,8 @@ registerColocatedPhrases({
     no: "Molldominant",
     el: "Ελάσσονα δεσπόζουσα",
     fi: "Mollidominantti",
-    pt: "Dominante menor"
+    pt: "Dominante menor",
+    ja: "短調のドミナント"
   },
   "T · Tonika": {
     fr: "T · Tonique",
@@ -6948,7 +7353,8 @@ registerColocatedPhrases({
     no: "T · Tonika",
     el: "T · Τονική",
     fi: "T · Toonika",
-    pt: "T · Tônica"
+    pt: "T · Tônica",
+    ja: "T · トニック"
   },
   "Tp · Parallele zu 1": {
     fr: "Tp · Relative de 1",
@@ -6965,7 +7371,8 @@ registerColocatedPhrases({
     no: "Tp · Parallell til 1",
     el: "Tp · Σχετική της 1",
     fi: "Tp · 1:n rinnakkainen",
-    pt: "Tr · Relativa de 1"
+    pt: "Tr · Relativa de 1",
+    ja: "Tp · 1の平行和音"
   },
   "S · Subdominante": {
     fr: "S · Sous-dominante",
@@ -6982,7 +7389,8 @@ registerColocatedPhrases({
     no: "S · Subdominant",
     el: "S · Υποδεσπόζουσα",
     fi: "S · Subdominantti",
-    pt: "S · Subdominante"
+    pt: "S · Subdominante",
+    ja: "S · サブドミナント"
   },
   "Sp · Parallele zu 4": {
     fr: "Sp · Relative de 4",
@@ -6999,7 +7407,8 @@ registerColocatedPhrases({
     no: "Sp · Parallell til 4",
     el: "Sp · Σχετική της 4",
     fi: "Sp · 4:n rinnakkainen",
-    pt: "Sr · Relativa de 4"
+    pt: "Sr · Relativa de 4",
+    ja: "Sp · 4の平行和音"
   },
   "D · Dominante": {
     fr: "D · Dominante",
@@ -7016,7 +7425,8 @@ registerColocatedPhrases({
     no: "D · Dominant",
     el: "D · Δεσπόζουσα",
     fi: "D · Dominantti",
-    pt: "D · Dominante"
+    pt: "D · Dominante",
+    ja: "D · ドミナント"
   },
   "Dp · Parallele": {
     fr: "Dp · Relative",
@@ -7033,7 +7443,8 @@ registerColocatedPhrases({
     no: "Dp · Parallell",
     el: "Dp · Σχετική της 5",
     fi: "Dp · Rinnakkainen",
-    pt: "Dr · Relativa"
+    pt: "Dr · Relativa",
+    ja: "Dp · 5の平行和音"
   },
   "Đ⁷ · Leitton": {
     fr: "vii° · Sensible",
@@ -7050,7 +7461,8 @@ registerColocatedPhrases({
     no: "Đ⁷ · Ledetone",
     el: "vii° · Προσαγωγέας",
     fi: "vii° · Johtosävel",
-    pt: "vii° · Sensível"
+    pt: "vii° · Sensível",
+    ja: "vii° · 導音上"
   },
   "t · Moll-Tonika": {
     fr: "t · Tonique mineure",
@@ -7067,7 +7479,8 @@ registerColocatedPhrases({
     no: "t · Molltonika",
     el: "t · Ελάσσονα τονική",
     fi: "t · Mollitoonika",
-    pt: "t · Tônica menor"
+    pt: "t · Tônica menor",
+    ja: "t · 短調のトニック"
   },
   "s² · Vermind.": {
     fr: "ii° · Diminué",
@@ -7084,7 +7497,8 @@ registerColocatedPhrases({
     no: "s² · Forminsket",
     el: "ii° · Ελαττωμένη",
     fi: "ii° · Vähennetty",
-    pt: "ii° · Diminuto"
+    pt: "ii° · Diminuto",
+    ja: "ii° · 減三和音"
   },
   "tP · Parallele zu 1-": {
     fr: "tP · Relative de 1-",
@@ -7101,7 +7515,8 @@ registerColocatedPhrases({
     no: "tP · Parallell til 1-",
     el: "tP · Σχετική της 1-",
     fi: "tP · 1-:n rinnakkainen",
-    pt: "tR · Relativa de 1-"
+    pt: "tR · Relativa de 1-",
+    ja: "tP · 1-の平行和音"
   },
   "s · Subdominante": {
     fr: "s · Sous-dominante",
@@ -7118,7 +7533,8 @@ registerColocatedPhrases({
     no: "s · Subdominant",
     el: "s · Υποδεσπόζουσα",
     fi: "s · Subdominantti",
-    pt: "s · Subdominante"
+    pt: "s · Subdominante",
+    ja: "s · サブドミナント"
   },
   "d · Dominante": {
     fr: "d · Dominante",
@@ -7135,7 +7551,8 @@ registerColocatedPhrases({
     no: "d · Dominant",
     el: "d · Δεσπόζουσα",
     fi: "d · Dominantti",
-    pt: "d · Dominante"
+    pt: "d · Dominante",
+    ja: "d · ドミナント"
   },
   "sP · Parallele": {
     fr: "sP · Relative",
@@ -7152,7 +7569,8 @@ registerColocatedPhrases({
     no: "sP · Parallell",
     el: "sP · Σχετική της 4-",
     fi: "sP · Rinnakkainen",
-    pt: "sR · Relativa"
+    pt: "sR · Relativa",
+    ja: "sP · 4-の平行和音"
   },
   "dP · Parallele zu 5-": {
     fr: "dP · Relative de 5-",
@@ -7169,7 +7587,8 @@ registerColocatedPhrases({
     no: "dP · Parallell til 5-",
     el: "dP · Σχετική της 5-",
     fi: "dP · 5-:n rinnakkainen",
-    pt: "dR · Relativa de 5-"
+    pt: "dR · Relativa de 5-",
+    ja: "dP · 5-の平行和音"
   },
   "Obere Reihe: die 3 Hauptfunktionen Tonika (1), Subdominante (4) und Dominante (5). Darunter: ihre Moll-Parallelen (6-, 2-, 3-) und der Leittonakkord (7°) – sie teilen je zwei Töne mit ihrer Hauptstufe und können sie vertreten (3- ist zugleich Dominant-Parallele Dp zur 5 und Tonika-Gegenklang Tg zur 1).": {
     fr: "Rangée du haut : les 3 fonctions principales Tonique (1), Sous-dominante (4) et Dominante (5). En dessous : leurs relatives mineures (6-, 2-, 3-) et l’accord de sensible (7°) — chacun partage deux notes avec son accord principal et peut le remplacer (3- agit à la fois comme relative de dominante Dp de 5 et contre-relative de tonique Tg de 1).",
@@ -7186,7 +7605,8 @@ registerColocatedPhrases({
     no: "Øverste rad: de 3 hovedfunksjonene tonika (1), subdominant (4) og dominant (5). Under dem: mollparallellene deres (6-, 2-, 3-) og ledetoneakkorden (7°) – hver av dem deler to toner med sitt hovedtrinn og kan erstatte det (3- er samtidig dominantparallell Dp til 5 og tonikamediant Tg til 1).",
     el: "Πάνω σειρά: οι 3 κύριες λειτουργίες, τονική (1), υποδεσπόζουσα (4) και δεσπόζουσα (5). Από κάτω: οι σχετικές ελάσσονες (6-, 2-, 3-) και η συγχορδία του προσαγωγέα (7°). Καθεμία έχει δύο κοινές νότες με την κύρια συγχορδία της και μπορεί να την αντικαταστήσει (η 3- είναι και σχετική της δεσπόζουσας Dp προς την 5 και αντίθετη της τονικής Tg προς την 1).",
     fi: "Ylärivi: 3 päätehoa eli toonika (1), subdominantti (4) ja dominantti (5). Niiden alla: niiden mollirinnakkaiset (6-, 2-, 3-) ja johtosävelsointu (7°) – jokaisella on kaksi yhteistä säveltä päätehonsa kanssa, joten se voi toimia sen sijaissointuna (3- toimii sekä 5:n rinnakkaisena Dp että 1:n vastarinnakkaisena Tg).",
-    pt: "Linha de cima: as 3 funções principais, tônica (1), subdominante (4) e dominante (5). Abaixo delas: as relativas menores (6-, 2-, 3-) e o acorde da sensível (7°). Cada um tem duas notas em comum com seu acorde principal e pode substituí-lo (3- atua como relativa da dominante, Dr, e como antirrelativa da tônica, Ta)."
+    pt: "Linha de cima: as 3 funções principais, tônica (1), subdominante (4) e dominante (5). Abaixo delas: as relativas menores (6-, 2-, 3-) e o acorde da sensível (7°). Cada um tem duas notas em comum com seu acorde principal e pode substituí-lo (3- atua como relativa da dominante, Dr, e como antirrelativa da tônica, Ta).",
+    ja: "上の段：3つの主要和音、トニック（1）、サブドミナント（4）、ドミナント（5）。その下：それぞれの平行短和音（6-、2-、3-）と、導音上の和音（7°）です。どれも主要和音と2つの音が共通し、その代わりに使えます（3-は、5に対する代理Dpにも、1に対する代理Tgにもなります）。"
   },
   "Obere Reihe: die 3 Moll-Hauptfunktionen Tonika (1-), Subdominante (4-) und Dominante (5-). Darunter: ihre Dur-Parallelen (♭3, ♭6, ♭7) sowie die verminderte 2°, die jeweils zwei Töne mit ihrer Hauptstufe teilen.": {
     fr: "Rangée du haut : les 3 fonctions principales mineures Tonique (1-), Sous-dominante (4-) et Dominante (5-). En dessous : leurs relatives majeures (♭3, ♭6, ♭7) et le 2° diminué, qui partagent chacun deux notes avec leur accord principal.",
@@ -7203,7 +7623,8 @@ registerColocatedPhrases({
     no: "Øverste rad: de 3 hovedfunksjonene i moll – tonika (1-), subdominant (4-) og dominant (5-). Under dem: durparallellene deres (♭3, ♭6, ♭7) samt den forminskede 2°, som hver deler to toner med sitt hovedtrinn.",
     el: "Πάνω σειρά: οι 3 κύριες λειτουργίες της ελάσσονας, τονική (1-), υποδεσπόζουσα (4-) και δεσπόζουσα (5-). Από κάτω: οι σχετικές μείζονες (♭3, ♭6, ♭7) και η ελαττωμένη 2°. Καθεμία έχει δύο κοινές νότες με την κύρια συγχορδία της.",
     fi: "Ylärivi: mollin 3 päätehoa eli toonika (1-), subdominantti (4-) ja dominantti (5-). Niiden alla: niiden duuririnnakkaiset (♭3, ♭6, ♭7) ja vähennetty 2°, joilla kaikilla on kaksi yhteistä säveltä päätehonsa kanssa.",
-    pt: "Linha de cima: as 3 funções principais em menor, tônica (1-), subdominante (4-) e dominante (5-). Abaixo delas: as relativas maiores (♭3, ♭6, ♭7) e o 2° diminuto. Cada um tem duas notas em comum com seu acorde principal."
+    pt: "Linha de cima: as 3 funções principais em menor, tônica (1-), subdominante (4-) e dominante (5-). Abaixo delas: as relativas maiores (♭3, ♭6, ♭7) e o 2° diminuto. Cada um tem duas notas em comum com seu acorde principal.",
+    ja: "上の段：短調の3つの主要和音、トニック（1-）、サブドミナント（4-）、ドミナント（5-）。その下：それぞれの平行長和音（♭3、♭6、♭7）と、減三和音の2°です。どれも主要和音と2つの音が共通しています。"
   },
   "Nashville-Diagramm für {key}": {
     fr: "Diagramme Nashville pour {key}",
@@ -7220,7 +7641,8 @@ registerColocatedPhrases({
     no: "Nashville-diagram for {key}",
     el: "Διάγραμμα Nashville: {key}",
     fi: "Nashville-kaavio: {key}",
-    pt: "Diagrama de Nashville para {key}"
+    pt: "Diagrama de Nashville para {key}",
+    ja: "{key}のナッシュビル図"
   },
   "Tonart wählen": {
     fr: "Choisir la tonalité",
@@ -7237,7 +7659,8 @@ registerColocatedPhrases({
     no: "Velg toneart",
     el: "Επιλογή τονικότητας",
     fi: "Valitse sävellaji",
-    pt: "Escolher tonalidade"
+    pt: "Escolher tonalidade",
+    ja: "調を選ぶ"
   },
   "Dur (Standard)": {
     fr: "Majeur (standard)",
@@ -7254,7 +7677,8 @@ registerColocatedPhrases({
     no: "Dur (standard)",
     el: "Μείζονα (τυπικό)",
     fi: "Duuri (perusmuoto)",
-    pt: "Maior (padrão)"
+    pt: "Maior (padrão)",
+    ja: "長調（標準）"
   },
   "Moll (1-)": {
     fr: "Mineur (1-)",
@@ -7271,7 +7695,8 @@ registerColocatedPhrases({
     no: "Moll (1-)",
     el: "Ελάσσονα (1-)",
     fi: "Molli (1-)",
-    pt: "Menor (1-)"
+    pt: "Menor (1-)",
+    ja: "短調（1-）"
   },
   "Alle 12 Tonarten": {
     fr: "Les 12 tonalités",
@@ -7288,7 +7713,8 @@ registerColocatedPhrases({
     no: "Alle 12 tonearter",
     el: "Και οι 12 τονικότητες",
     fi: "Kaikki 12 sävellajia",
-    pt: "As 12 tonalidades"
+    pt: "As 12 tonalidades",
+    ja: "12の調すべて"
   },
   "Parallele Molltonart ist {rel} (Stufe 6-). Tippe auf beliebige Ziffern im Diagramm, um den Akkord sofort zu hören.": {
     fr: "La relative mineure est {rel} (degré 6-). Touche n’importe quel chiffre du diagramme pour entendre l’accord immédiatement.",
@@ -7305,7 +7731,8 @@ registerColocatedPhrases({
     no: "Parallell molltoneart er {rel} (trinn 6-). Trykk på et valgfritt tall i diagrammet for å høre akkorden med en gang.",
     el: "Η σχετική ελάσσονα είναι: {rel} (βαθμίδα 6-). Πάτησε έναν αριθμό στο διάγραμμα για να ακούσεις αμέσως τη συγχορδία.",
     fi: "Rinnakkaismolli on {rel} (aste 6-). Napauta kaaviossa mitä tahansa numeroa, niin kuulet soinnun heti.",
-    pt: "A relativa menor é {rel} (grau 6-). Toque em qualquer número do diagrama para ouvir o acorde na hora."
+    pt: "A relativa menor é {rel} (grau 6-). Toque em qualquer número do diagrama para ouvir o acorde na hora.",
+    ja: "平行短調は{rel}（度数6-）です。図の数字をタップすると、そのコードがすぐに鳴ります。"
   },
   "Moll-Referenz mit 1- als Grundton. Tipp: In Nashville-Studios werden Moll-Songs oft auch relativ zur Dur-Parallele (Start auf 6-) notiert.": {
     fr: "Référence mineure avec 1- comme tonique. Astuce : en studio à Nashville, les morceaux mineurs sont aussi souvent notés en relatif majeur (départ sur 6-).",
@@ -7322,7 +7749,8 @@ registerColocatedPhrases({
     no: "Mollreferanse med 1- som grunntone. Tips: I Nashville-studioer noteres mollsanger også ofte relativt til durparallellen (start på 6-).",
     el: "Αναφορά στην ελάσσονα με την 1- ως τονική. Συμβουλή: στα στούντιο του Νάσβιλ τα τραγούδια σε ελάσσονα γράφονται συχνά και με βάση τη σχετική μείζονα (ξεκινώντας από την 6-).",
     fi: "Mollin merkintä, jossa 1- on toonika. Vinkki: Nashvillen studioissa mollikappaleet kirjoitetaan usein myös rinnakkaisduurin mukaan (alkaen 6-:sta).",
-    pt: "Referência em menor, com 1- como tônica. Dica: nos estúdios de Nashville, músicas em menor também costumam ser escritas a partir da relativa maior (começando no 6-)."
+    pt: "Referência em menor, com 1- como tônica. Dica: nos estúdios de Nashville, músicas em menor também costumam ser escritas a partir da relativa maior (começando no 6-).",
+    ja: "1-をトニックとする短調の書き方です。ヒント：ナッシュビルのスタジオでは、短調の曲も、平行長調を基準に（6-から始めて）書くことがよくあります。"
   },
   "Funktions-Diagramm": {
     fr: "Diagramme fonctionnel",
@@ -7339,7 +7767,8 @@ registerColocatedPhrases({
     no: "Funksjonsdiagram",
     el: "Διάγραμμα λειτουργιών",
     fi: "Tehokaavio",
-    pt: "Diagrama de funções"
+    pt: "Diagrama de funções",
+    ja: "機能の図"
   },
   "Stufen-Diagramm in {key}": {
     fr: "Diagramme des degrés en {key}",
@@ -7356,7 +7785,8 @@ registerColocatedPhrases({
     no: "Trinndiagram i {key}",
     el: "Διάγραμμα βαθμίδων: {key}",
     fi: "Astekaavio: {key}",
-    pt: "Diagrama de graus em {key}"
+    pt: "Diagrama de graus em {key}",
+    ja: "{key}の度数の図"
   },
   "Nachschlage-Diagramm": {
     fr: "Tableau de référence",
@@ -7373,7 +7803,8 @@ registerColocatedPhrases({
     no: "Oppslagsdiagram",
     el: "Διάγραμμα αναφοράς",
     fi: "Hakukaavio",
-    pt: "Diagrama de consulta"
+    pt: "Diagrama de consulta",
+    ja: "早見表"
   },
   "Alle 12 Tonarten auf einen Blick": {
     fr: "Les 12 tonalités en un coup d’œil",
@@ -7390,7 +7821,8 @@ registerColocatedPhrases({
     no: "Alle 12 tonearter på ett brett",
     el: "Και οι 12 τονικότητες με μια ματιά",
     fi: "Kaikki 12 sävellajia yhdellä silmäyksellä",
-    pt: "As 12 tonalidades de uma só vez"
+    pt: "As 12 tonalidades de uma só vez",
+    ja: "12の調を一目で"
   },
   "Tippe auf eine Tonart links zum Umschalten – oder direkt auf einen Akkord zum Anhören.": {
     fr: "Touche une tonalité à gauche pour basculer – ou directement un accord pour l’écouter.",
@@ -7407,7 +7839,8 @@ registerColocatedPhrases({
     no: "Trykk på en toneart til venstre for å bytte – eller direkte på en akkord for å høre den.",
     el: "Πάτησε αριστερά μια τονικότητα για αλλαγή ή κατευθείαν μια συγχορδία για να την ακούσεις.",
     fi: "Vaihda sävellajia napauttamalla vasenta saraketta – tai kuuntele sointu napauttamalla sen ruutua.",
-    pt: "Toque em uma tonalidade à esquerda para mudar, ou direto em uma célula para ouvir o acorde."
+    pt: "Toque em uma tonalidade à esquerda para mudar, ou direto em uma célula para ouvir o acorde.",
+    ja: "左の調をタップすると切り替わります。コードのマスをタップすると、すぐに音が鳴ります。"
   },
   "Gitarren-Praxis": {
     fr: "Pratique guitare",
@@ -7424,7 +7857,8 @@ registerColocatedPhrases({
     no: "Gitarpraksis",
     el: "Πράξη στην κιθάρα",
     fi: "Kitaran käytäntöä",
-    pt: "Prática de violão"
+    pt: "Prática de violão",
+    ja: "ギターで使う"
   },
   "Kapodaster-Übersetzer": {
     fr: "Traducteur de capodastre",
@@ -7441,7 +7875,8 @@ registerColocatedPhrases({
     no: "Kapo-oversetter",
     el: "Μεταφραστής καποτάστου",
     fi: "Capomuunnin",
-    pt: "Conversor de capotraste"
+    pt: "Conversor de capotraste",
+    ja: "カポ早見"
   },
   "Klingt in": {
     fr: "Sonne en",
@@ -7458,7 +7893,8 @@ registerColocatedPhrases({
     no: "Klinger i",
     el: "Ηχεί σε",
     fi: "Soiva sävellaji",
-    pt: "Soa em"
+    pt: "Soa em",
+    ja: "実際の響き"
   },
   "Kapodaster": {
     fr: "Capodastre",
@@ -7475,7 +7911,8 @@ registerColocatedPhrases({
     nl: "Capo",
     el: "Καποτάστο",
     fi: "Capo",
-    pt: "Capotraste"
+    pt: "Capotraste",
+    ja: "カポタスト"
   },
   "Ohne Kapo": {
     fr: "Sans capo",
@@ -7492,7 +7929,8 @@ registerColocatedPhrases({
     no: "Uten Kapo",
     el: "Χωρίς καποτάστο",
     fi: "Ilman capoa",
-    pt: "Sem capo"
+    pt: "Sem capo",
+    ja: "カポなし"
   },
   "Bund {n}": {
     fr: "Case {n}",
@@ -7509,7 +7947,8 @@ registerColocatedPhrases({
     no: "Bånd {n}",
     el: "Τάστο {n}",
     fi: "Nauha {n}",
-    pt: "Casa {n}"
+    pt: "Casa {n}",
+    ja: "{n}フレット"
   },
   "Greife wie in": {
     fr: "Positions de",
@@ -7526,7 +7965,8 @@ registerColocatedPhrases({
     no: "Spill grepene fra",
     el: "Παίξε σχήματα από",
     fi: "Otteiden sävellaji",
-    pt: "Use as formas de"
+    pt: "Use as formas de",
+    ja: "押さえる形の調"
   },
   "Klingende Ausgangstonart": {
     fr: "Tonalité de départ (son réel)",
@@ -7543,7 +7983,8 @@ registerColocatedPhrases({
     no: "Klingende toneart",
     el: "Πραγματική τονικότητα",
     fi: "Soiva sävellaji",
-    pt: "Tonalidade real"
+    pt: "Tonalidade real",
+    ja: "実際に響く調"
   },
   "Kapodaster-Bund": {
     fr: "Case du capodastre",
@@ -7560,7 +8001,8 @@ registerColocatedPhrases({
     no: "Kapobånd",
     el: "Τάστο καποτάστου",
     fi: "Capon nauha",
-    pt: "Casa do capotraste"
+    pt: "Casa do capotraste",
+    ja: "カポの位置"
   },
   "= {chord}": {
     fr: "= {chord}",
@@ -7577,7 +8019,8 @@ registerColocatedPhrases({
     no: "= {chord}",
     el: "= {chord}",
     fi: "= {chord}",
-    pt: "= {chord}"
+    pt: "= {chord}",
+    ja: "= {chord}"
   },
   "Artikel: Wie das Nashville-Zahlensystem funktioniert & entstand": {
     fr: "Article : Comment fonctionne le système numérique de Nashville et son histoire",
@@ -7594,7 +8037,8 @@ registerColocatedPhrases({
     no: "Artikkel: Hvordan Nashville-tallsystemet fungerer og ble til",
     el: "Άρθρο: πώς λειτουργεί και πώς ξεκίνησε το Nashville Number System",
     fi: "Artikkeli: Miten Nashvillen numerojärjestelmä toimii ja mistä se sai alkunsa",
-    pt: "Artigo: como funciona e como surgiu o sistema numérico de Nashville"
+    pt: "Artigo: como funciona e como surgiu o sistema numérico de Nashville",
+    ja: "記事：ナッシュビル・ナンバー・システムの仕組みと始まり"
   },
   "Geschichte, Studio-Zeichen, Slash-Akkorde & Hörbeispiele": {
     fr: "Histoire, symboles de grille, accords slash & exemples audio",
@@ -7611,7 +8055,8 @@ registerColocatedPhrases({
     no: "Historie, studiotegn, slash-akkorder og lytteeksempler",
     el: "Ιστορία, σύμβολα, slash chords και ηχητικά παραδείγματα",
     fi: "Historia, merkinnät, kauttaviivasoinnut ja kuunteluesimerkit",
-    pt: "História, símbolos, acordes com baixo e exemplos com som"
+    pt: "História, símbolos, acordes com baixo e exemplos com som",
+    ja: "歴史、譜面の記号、分数コード、音の例"
   },
   // ===== Singen: Umbenennung, intensive Atemübungen & Sirenen =====
   "Singen": {
@@ -7629,7 +8074,8 @@ registerColocatedPhrases({
     no: "Sang",
     el: "Τραγούδι",
     fi: "Laulaminen",
-    pt: "Canto"
+    pt: "Canto",
+    ja: "歌う"
   },
   "2. Programm starten": {
     fr: "2. Lancer un programme",
@@ -7646,7 +8092,8 @@ registerColocatedPhrases({
     no: "2. Start program",
     el: "2. Έναρξη προγράμματος",
     fi: "2. Aloita ohjelma",
-    pt: "2. Começar a sequência"
+    pt: "2. Começar a sequência",
+    ja: "2. メニューを始める"
   },
   "Geführtes Atem-, Sirenen- & Stimmtraining mit Live-Kurve, Klavier-/Chor-Begleitung und Halbton-Steuerung": {
     fr: "Entraînement guidé du souffle, des sirènes et de la voix avec courbe en direct, piano/chœur et demi-tons",
@@ -7663,7 +8110,8 @@ registerColocatedPhrases({
     no: "Veiledet puste-, sirene- & stemmetrening med sanntidskurve, piano-/korakkompagnement og halvtonestyring",
     el: "Καθοδηγούμενη αναπνοή, σειρήνες και φωνητική εξάσκηση με ζωντανή καμπύλη, συνοδεία πιάνου/χορωδίας και έλεγχο ανά ημιτόνιο",
     fi: "Ohjattuja hengitys-, sireeni- ja lauluharjoituksia: elävä käyrä, piano- ja kuorosäestys sekä puolisävelaskelten säätö",
-    pt: "Treino guiado de respiração, sirene e voz, com curva ao vivo, acompanhamento de piano ou coro e controle por semitons"
+    pt: "Treino guiado de respiração, sirene e voz, com curva ao vivo, acompanhamento de piano ou coro e controle por semitons",
+    ja: "呼吸、サイレン、歌の練習を順番に案内。リアルタイムの曲線、ピアノ／合唱の伴奏、半音ごとの調節つき"
   },
   "▶ Singen starten": {
     fr: "▶ Commencer à chanter",
@@ -7680,7 +8128,8 @@ registerColocatedPhrases({
     no: "▶ Start synging",
     el: "▶ Έναρξη τραγουδιού",
     fi: "▶ Aloita laulu",
-    pt: "▶ Começar a cantar"
+    pt: "▶ Começar a cantar",
+    ja: "▶ 歌い始める"
   },
   "Nochmal singen": {
     fr: "Chanter encore",
@@ -7697,7 +8146,8 @@ registerColocatedPhrases({
     no: "Syng en gang til",
     el: "Τραγούδησε ξανά",
     fi: "Laula uudelleen",
-    pt: "Cantar de novo"
+    pt: "Cantar de novo",
+    ja: "もう一度歌う"
   },
   "TRAINING ABGESCHLOSSEN": {
     fr: "SÉANCE TERMINÉE",
@@ -7714,7 +8164,8 @@ registerColocatedPhrases({
     no: "TRENING FULLFØRT",
     el: "ΤΕΛΟΣ ΤΗΣ ΕΞΑΣΚΗΣΗΣ",
     fi: "HARJOITUS VALMIS",
-    pt: "TREINO CONCLUÍDO"
+    pt: "TREINO CONCLUÍDO",
+    ja: "練習完了"
   },
   "2 Sirenen": {
     fr: "2 Sirènes",
@@ -7731,7 +8182,8 @@ registerColocatedPhrases({
     no: "2 sirener",
     el: "2 Σειρήνες",
     fi: "2 Sireenit",
-    pt: "2 Sirenes"
+    pt: "2 Sirenes",
+    ja: "サイレン2種"
   },
   "PHASE 2 • SIRENEN & REGISTER-FLOW": {
     fr: "PHASE 2 • SIRÈNES & FLUIDITÉ",
@@ -7748,7 +8200,8 @@ registerColocatedPhrases({
     no: "FASE 2 • SIRENER OG REGISTERFLYT",
     el: "ΦΑΣΗ 2 • ΣΕΙΡΗΝΕΣ ΚΑΙ ΡΟΗ ΦΩΝΗΣ",
     fi: "VAIHE 2 • SIREENIT JA REKISTERIEN VIRTAUS",
-    pt: "FASE 2 • SIRENES E FLUXO DE REGISTROS"
+    pt: "FASE 2 • SIRENES E FLUXO DE REGISTROS",
+    ja: "第2段階 • 声のサイレンと流れ"
   },
   "Atem & Stütze": {
     fr: "Souffle & soutien",
@@ -7765,7 +8218,8 @@ registerColocatedPhrases({
     nl: "Adem & steun",
     el: "Αναπνοή και στήριξη",
     fi: "Hengitys ja tuki",
-    pt: "Respiração e apoio"
+    pt: "Respiração e apoio",
+    ja: "呼吸と支え"
   },
   "4–7–8 Entspannung, Farinelli-Atemleiter (4–10 s), langer Zisch-Ausatem (bis 20 s) & Stützstrom-Drill": {
     fr: "Relaxation 4–7–8, échelle de Farinelli (4–10 s), long souffle sifflé (jusqu’à 20 s) & impulsions soutenues",
@@ -7782,7 +8236,8 @@ registerColocatedPhrases({
     nl: "4–7–8-ontspanning, Farinelli-ademladder (4–10 s), lange sis-uitademing (tot 20 s) & oefening in gesteunde ademstroom",
     el: "Χαλάρωση 4–7–8, αναπνευστική σκάλα του Φαρινέλι (4–10 δευτ.), μακριά εκπνοή με σφύριγμα (έως 20 δευτ.) και άσκηση στήριξης",
     fi: "4–7–8-rentoutus, Farinellin hengitysportaat (4–10 s), pitkä suhiseva uloshengitys (enintään 20 s) ja tukiharjoitus",
-    pt: "Relaxamento 4–7–8, escala respiratória de Farinelli (4–10 s), expiração longa em S (até 20 s) e exercício de apoio"
+    pt: "Relaxamento 4–7–8, escala respiratória de Farinelli (4–10 s), expiração longa em S (até 20 s) e exercício de apoio",
+    ja: "4–7–8のリラックス呼吸、ファリネッリの呼吸階段（4〜10秒）、長い「スー」（最長20秒）、支えの練習"
   },
   "Sirenen & Register-Flow": {
     fr: "Sirènes & passage de registres",
@@ -7799,7 +8254,8 @@ registerColocatedPhrases({
     nl: "Sirenes & registerflow",
     el: "Σειρήνες και ροή φωνής",
     fi: "Sireenit ja rekisterien virtaus",
-    pt: "Sirenes e fluxo de registros"
+    pt: "Sirenes e fluxo de registros",
+    ja: "サイレンと声区の流れ"
   },
   "Stufenloses Gleiten durch das Passaggio: Quinte-Sirene, Oktav-Sirene & Achterbahn-Welle mit Live-Kurve": {
     fr: "Glissés continus à travers le passage : sirène de quinte, d’octave & vague double avec courbe en direct",
@@ -7816,7 +8272,8 @@ registerColocatedPhrases({
     nl: "Traploos glijden door het passaggio: kwintsirene, octaafsirene & achtbaangolf met live-curve",
     el: "Συνεχές γλίστρημα μέσα από το passaggio: σειρήνα πέμπτης, σειρήνα οκτάβας και κύμα-τρενάκι με ζωντανή καμπύλη",
     fi: "Portaatonta liukua passaggion läpi: kvinttisireeni, oktaavisireeni ja vuoristorata-aalto elävällä käyrällä",
-    pt: "Glissando contínuo pela passagem: sirene de quinta, sirene de oitava e onda de montanha-russa com curva ao vivo"
+    pt: "Glissando contínuo pela passagem: sirene de quinta, sirene de oitava e onda de montanha-russa com curva ao vivo",
+    ja: "声区の変わり目を、段差なく滑らかに。5度のサイレン、オクターブのサイレン、波のサイレンを、リアルタイムの曲線つきで"
   },
   "4–7–8 Entspannungsatmung": {
     fr: "Respiration relaxante 4–7–8",
@@ -7833,7 +8290,8 @@ registerColocatedPhrases({
     nl: "4–7–8-ontspanningsademhaling",
     el: "Αναπνοή χαλάρωσης 4–7–8",
     fi: "4–7–8-rentoutushengitys",
-    pt: "Respiração relaxante 4–7–8"
+    pt: "Respiração relaxante 4–7–8",
+    ja: "4–7–8のリラックス呼吸"
   },
   "4 Ein · 7 Halten · 8 Aus": {
     fr: "4 Insp. · 7 Retenir · 8 Exp.",
@@ -7850,7 +8308,8 @@ registerColocatedPhrases({
     nl: "4 in · 7 vast · 8 uit",
     el: "4 μέσα · 7 κράτημα · 8 έξω",
     fi: "4 sisään · 7 pidätä · 8 ulos",
-    pt: "4 inspirar · 7 segurar · 8 expirar"
+    pt: "4 inspirar · 7 segurar · 8 expirar",
+    ja: "吸う4 · 止める7 · 吐く8"
   },
   "Beruhigt Puls und Hochatmung vor dem Singen: 4 s ruhig einatmen, 7 s locker halten, 8 s weich ausströmen.": {
     fr: "Apaise le pouls et relâche les épaules : 4 s d’inspiration, 7 s de suspension douce, 8 s d’expiration.",
@@ -7867,7 +8326,8 @@ registerColocatedPhrases({
     nl: "Kalmeert je hartslag en hoge ademhaling voor het zingen: 4 s rustig inademen, 7 s ontspannen vasthouden, 8 s zacht laten wegstromen.",
     el: "Ηρεμεί τον παλμό και την ψηλή αναπνοή πριν από το τραγούδι: 4 δευτ. ήρεμη εισπνοή, 7 δευτ. χαλαρό κράτημα, 8 δευτ. απαλή εκπνοή.",
     fi: "Rauhoittaa sykettä ja pinnallista hengitystä ennen laulua: hengitä 4 s rauhallisesti sisään, pidätä rennosti 7 s ja anna ilman virrata pehmeästi ulos 8 s.",
-    pt: "Acalma o pulso e a respiração alta antes de cantar: inspire com calma por 4 s, segure sem tensão por 7 s e solte suavemente por 8 s."
+    pt: "Acalma o pulso e a respiração alta antes de cantar: inspire com calma por 4 s, segure sem tensão por 7 s e solte suavemente por 8 s.",
+    ja: "歌う前に、脈と浅い呼吸を落ち着かせます。4秒静かに吸い、7秒楽に保ち、8秒でやわらかく吐きましょう。"
   },
   "4 s ruhig durch die Nase in den Bauch": {
     fr: "4 s calme par le nez vers le ventre",
@@ -7884,7 +8344,8 @@ registerColocatedPhrases({
     nl: "4 s rustig door je neus naar je buik",
     el: "4 δευτ. ήρεμα από τη μύτη στην κοιλιά",
     fi: "4 s rauhallisesti nenän kautta vatsaan",
-    pt: "4 s com calma, pelo nariz, até o abdômen"
+    pt: "4 s com calma, pelo nariz, até o abdômen",
+    ja: "4秒、鼻から静かにおなかへ"
   },
   "7 s weit und entspannt halten – kein Druck": {
     fr: "7 s retenir souplement sans pression",
@@ -7901,7 +8362,8 @@ registerColocatedPhrases({
     nl: "7 s ruim en ontspannen vasthouden – geen druk",
     el: "7 δευτ. κράτα ανοιχτά και χαλαρά, χωρίς πίεση",
     fi: "7 s avarana ja rentona – ei painetta",
-    pt: "7 s com amplitude e sem tensão, sem pressão"
+    pt: "7 s com amplitude e sem tensão, sem pressão",
+    ja: "7秒、広く楽に保つ。力は入れない"
   },
   "8 s sanft und gleichmäßig auf ffff / ssss": {
     fr: "8 s d’expiration douce et régulière sur ffff / ssss",
@@ -7918,7 +8380,8 @@ registerColocatedPhrases({
     nl: "8 s zacht en gelijkmatig op ffff / ssss",
     el: "8 δευτ. απαλά και ομοιόμορφα με φφφφ / σσσσ",
     fi: "8 s pehmeästi ja tasaisesti: ffff / ssss",
-    pt: "8 s com suavidade e por igual em ffff / ssss"
+    pt: "8 s com suavidade e por igual em ffff / ssss",
+    ja: "8秒、「フー」か「スー」でやさしく均等に"
   },
   "Schultern & Bauchdecke komplett lösen": {
     fr: "Relâcher complètement épaules et ventre",
@@ -7935,7 +8398,8 @@ registerColocatedPhrases({
     nl: "Laat schouders & buik helemaal los",
     el: "Άφησε εντελώς ώμους και κοιλιά",
     fi: "Rentouta hartiat ja vatsa kokonaan",
-    pt: "Solte por completo os ombros e o abdômen"
+    pt: "Solte por completo os ombros e o abdômen",
+    ja: "肩とおなかの力をすっかり抜く"
   },
   "Farinelli-Atemleiter": {
     fr: "Échelle respiratoire de Farinelli",
@@ -7952,7 +8416,8 @@ registerColocatedPhrases({
     nl: "Farinelli-ademladder",
     el: "Αναπνευστική σκάλα του Φαρινέλι",
     fi: "Farinellin hengitysportaat",
-    pt: "Escala respiratória de Farinelli"
+    pt: "Escala respiratória de Farinelli",
+    ja: "ファリネッリの呼吸階段"
   },
   "4 → 6 → 8 → 10 Sek.": {
     fr: "4 → 6 → 8 → 10 s",
@@ -7969,7 +8434,8 @@ registerColocatedPhrases({
     nl: "4 → 6 → 8 → 10 sec.",
     el: "4 → 6 → 8 → 10 δευτ.",
     fi: "4 → 6 → 8 → 10 s",
-    pt: "4 → 6 → 8 → 10 s"
+    pt: "4 → 6 → 8 → 10 s",
+    ja: "4 → 6 → 8 → 10秒"
   },
   "Klassische Sänger-Steigerung: Einatmen, Rippen offen halten und Ausströmen werden jede Runde 2 Sekunden länger.": {
     fr: "Exercice classique des chanteurs : inspiration, suspension des côtes et expiration gagnent 2 s à chaque tour.",
@@ -7986,13 +8452,14 @@ registerColocatedPhrases({
     nl: "Klassieke opbouw voor zangers: inademen, vasthouden met open ribben en uitademen duren elke ronde 2 seconden langer.",
     el: "Κλασική κλιμάκωση για τραγουδιστές: εισπνοή, κράτημα με ανοιχτά πλευρά και εκπνοή μεγαλώνουν κατά 2 δευτερόλεπτα σε κάθε γύρο.",
     fi: "Laulajien perinteinen harjoitus: sisäänhengitys, kylkien pitäminen avoimina ja uloshengitys pitenevät joka kierroksella 2 sekuntia.",
-    pt: "Progressão clássica do canto: a cada rodada, inspirar, segurar com as costelas abertas e expirar duram 2 segundos a mais."
+    pt: "Progressão clássica do canto: a cada rodada, inspirar, segurar com as costelas abertas e expirar duram 2 segundos a mais.",
+    ja: "歌い手の伝統的な練習です。吸う、肋骨を広げたまま保つ、吐くを、1回ごとに2秒ずつ長くします。"
   },
-  "Stufe 4–4–4": { fr: "Palier 4–4–4", es: "Nivel 4–4–4", it: "Grado 4–4–4", pl: "Poziom 4–4–4", uk: "Етап 4–4–4", ur: "مرحلہ 4–4–4", tr: "Seviye 4–4–4", ar: "المستوى 4–4–4", sv: "Steg 4–4–4", da: "Runde 4–4–4", no: "Runde 4–4–4", nl: "Ronde 4–4–4", el: "Σκαλοπάτι 4–4–4", fi: "Porras 4–4–4", pt: "Etapa 4–4–4" },
-  "Stufe 6–6–6": { fr: "Palier 6–6–6", es: "Nivel 6–6–6", it: "Grado 6–6–6", pl: "Poziom 6–6–6", uk: "Етап 6–6–6", ur: "مرحلہ 6–6–6", tr: "Seviye 6–6–6", ar: "المستوى 6–6–6", sv: "Steg 6–6–6", da: "Runde 6–6–6", no: "Runde 6–6–6", nl: "Ronde 6–6–6", el: "Σκαλοπάτι 6–6–6", fi: "Porras 6–6–6", pt: "Etapa 6–6–6" },
-  "Stufe 8–8–8": { fr: "Palier 8–8–8", es: "Nivel 8–8–8", it: "Grado 8–8–8", pl: "Poziom 8–8–8", uk: "Етап 8–8–8", ur: "مرحلہ 8–8–8", tr: "Seviye 8–8–8", ar: "المستوى 8–8–8", sv: "Steg 8–8–8", da: "Runde 8–8–8", no: "Runde 8–8–8", nl: "Ronde 8–8–8", el: "Σκαλοπάτι 8–8–8", fi: "Porras 8–8–8", pt: "Etapa 8–8–8" },
-  "Stufe 10–10–10": { fr: "Palier 10–10–10", es: "Nivel 10–10–10", it: "Grado 10–10–10", pl: "Poziom 10–10–10", uk: "Етап 10–10–10", ur: "مرحلہ 10–10–10", tr: "Seviye 10–10–10", ar: "المستوى 10–10–10", sv: "Steg 10–10–10", da: "Runde 10–10–10", no: "Runde 10–10–10", nl: "Ronde 10–10–10", el: "Σκαλοπάτι 10–10–10", fi: "Porras 10–10–10", pt: "Etapa 10–10–10" },
-  "Weiten": { fr: "Suspendre", es: "Expandir", it: "Sospendi", pl: "Utrzymaj", uk: "Утримай", ur: "پھیلائیں", tr: "Genişlet", ar: "توسيع", sv: "Vidga", da: "Udvid", no: "Utvid", nl: "Verwijden", el: "Άνοιγμα", fi: "Avaa", pt: "Ampliar" },
+  "Stufe 4–4–4": { fr: "Palier 4–4–4", es: "Nivel 4–4–4", it: "Grado 4–4–4", pl: "Poziom 4–4–4", uk: "Етап 4–4–4", ur: "مرحلہ 4–4–4", tr: "Seviye 4–4–4", ar: "المستوى 4–4–4", sv: "Steg 4–4–4", da: "Runde 4–4–4", no: "Runde 4–4–4", nl: "Ronde 4–4–4", el: "Σκαλοπάτι 4–4–4", fi: "Porras 4–4–4", pt: "Etapa 4–4–4", ja: "ステップ4–4–4" },
+  "Stufe 6–6–6": { fr: "Palier 6–6–6", es: "Nivel 6–6–6", it: "Grado 6–6–6", pl: "Poziom 6–6–6", uk: "Етап 6–6–6", ur: "مرحلہ 6–6–6", tr: "Seviye 6–6–6", ar: "المستوى 6–6–6", sv: "Steg 6–6–6", da: "Runde 6–6–6", no: "Runde 6–6–6", nl: "Ronde 6–6–6", el: "Σκαλοπάτι 6–6–6", fi: "Porras 6–6–6", pt: "Etapa 6–6–6", ja: "ステップ6–6–6" },
+  "Stufe 8–8–8": { fr: "Palier 8–8–8", es: "Nivel 8–8–8", it: "Grado 8–8–8", pl: "Poziom 8–8–8", uk: "Етап 8–8–8", ur: "مرحلہ 8–8–8", tr: "Seviye 8–8–8", ar: "المستوى 8–8–8", sv: "Steg 8–8–8", da: "Runde 8–8–8", no: "Runde 8–8–8", nl: "Ronde 8–8–8", el: "Σκαλοπάτι 8–8–8", fi: "Porras 8–8–8", pt: "Etapa 8–8–8", ja: "ステップ8–8–8" },
+  "Stufe 10–10–10": { fr: "Palier 10–10–10", es: "Nivel 10–10–10", it: "Grado 10–10–10", pl: "Poziom 10–10–10", uk: "Етап 10–10–10", ur: "مرحلہ 10–10–10", tr: "Seviye 10–10–10", ar: "المستوى 10–10–10", sv: "Steg 10–10–10", da: "Runde 10–10–10", no: "Runde 10–10–10", nl: "Ronde 10–10–10", el: "Σκαλοπάτι 10–10–10", fi: "Porras 10–10–10", pt: "Etapa 10–10–10", ja: "ステップ10–10–10" },
+  "Weiten": { fr: "Suspendre", es: "Expandir", it: "Sospendi", pl: "Utrzymaj", uk: "Утримай", ur: "پھیلائیں", tr: "Genişlet", ar: "توسيع", sv: "Vidga", da: "Udvid", no: "Utvid", nl: "Verwijden", el: "Άνοιγμα", fi: "Avaa", pt: "Ampliar", ja: "広げる" },
   "4 s gleichmäßig bis in die Flanken einatmen": {
     fr: "4 s d’inspiration régulière dans les flancs",
     es: "4 s inhalando con calma hacia las costillas",
@@ -8008,7 +8475,8 @@ registerColocatedPhrases({
     nl: "4 s gelijkmatig inademen tot in je flanken",
     el: "4 δευτ. ομοιόμορφη εισπνοή ως τα πλευρά",
     fi: "4 s tasaisesti sisään kylkiin asti",
-    pt: "4 s inspirando por igual até as laterais das costelas"
+    pt: "4 s inspirando por igual até as laterais das costelas",
+    ja: "4秒、わき腹まで均等に吸う"
   },
   "4 s Rippen weit & Kehlkopf offen halten": {
     fr: "4 s garder les côtes larges et la gorge ouverte",
@@ -8025,7 +8493,8 @@ registerColocatedPhrases({
     nl: "4 s ribben wijd & keel open houden",
     el: "4 δευτ. πλευρά ανοιχτά και λάρυγγας ελεύθερος",
     fi: "4 s kyljet avoinna ja kurkunpää rentona",
-    pt: "4 s com as costelas amplas e a laringe aberta"
+    pt: "4 s com as costelas amplas e a laringe aberta",
+    ja: "4秒、肋骨を広げ、のどを開いて保つ"
   },
   "4 s ruhiger Luftstrom auf ssss": {
     fr: "4 s de flux d’air régulier sur ssss",
@@ -8042,7 +8511,8 @@ registerColocatedPhrases({
     nl: "4 s rustige luchtstroom op ssss",
     el: "4 δευτ. ήρεμη ροή αέρα με σσσσ",
     fi: "4 s rauhallinen ilmavirta: ssss",
-    pt: "4 s de ar tranquilo em ssss"
+    pt: "4 s de ar tranquilo em ssss",
+    ja: "4秒、「スー」で静かに吐く"
   },
   "Kurz entspannen vor der nächsten Stufe": {
     fr: "Relâcher brièvement avant le palier suivant",
@@ -8059,7 +8529,8 @@ registerColocatedPhrases({
     nl: "Even ontspannen voor de volgende ronde",
     el: "Χαλάρωσε λίγο πριν από το επόμενο σκαλοπάτι",
     fi: "Rentoudu hetki ennen seuraavaa porrasta",
-    pt: "Relaxe um pouco antes da próxima etapa"
+    pt: "Relaxe um pouco antes da próxima etapa",
+    ja: "次のステップの前に少し休む"
   },
   "6 s langsam und dosiert einfüllen": {
     fr: "6 s d’inspiration lente et dosée",
@@ -8076,7 +8547,8 @@ registerColocatedPhrases({
     nl: "6 s langzaam en gedoseerd inademen",
     el: "6 δευτ. γέμισε αργά και με μέτρο",
     fi: "6 s täytä hitaasti ja maltilla",
-    pt: "6 s enchendo devagar e com controle"
+    pt: "6 s enchendo devagar e com controle",
+    ja: "6秒、ゆっくり少しずつ満たす"
   },
   "6 s ruhig aufgespannt bleiben": {
     fr: "6 s rester ouvert et détendu",
@@ -8093,7 +8565,8 @@ registerColocatedPhrases({
     nl: "6 s rustig verwijd blijven",
     el: "6 δευτ. μείνε ήρεμα με ανοιχτά πλευρά",
     fi: "6 s pysy rauhallisesti avarana",
-    pt: "6 s com calma e amplitude"
+    pt: "6 s com calma e amplitude",
+    ja: "6秒、静かに広げたまま保つ"
   },
   "6 s fein dosiert auf ssss ausströmen": {
     fr: "6 s d’expiration contrôlée sur ssss",
@@ -8110,7 +8583,8 @@ registerColocatedPhrases({
     nl: "6 s fijn gedoseerd uitademen op ssss",
     el: "6 δευτ. λεπτή, ελεγχόμενη εκπνοή με σσσσ",
     fi: "6 s anna ilman virrata ohuesti: ssss",
-    pt: "6 s expirando com controle fino em ssss"
+    pt: "6 s expirando com controle fino em ssss",
+    ja: "6秒、「スー」で細く均等に吐く"
   },
   "Bauchdecke weich fallen lassen": {
     fr: "Laisser le ventre se relâcher doucement",
@@ -8127,7 +8601,8 @@ registerColocatedPhrases({
     nl: "Laat je buik zacht zakken",
     el: "Άφησε την κοιλιά να πέσει απαλά",
     fi: "Anna vatsan pehmetä",
-    pt: "Deixe o abdômen cair, solto"
+    pt: "Deixe o abdômen cair, solto",
+    ja: "おなかをやわらかくゆるめる"
   },
   "8 s fein einteilen – nicht zu früh voll sein": {
     fr: "8 s bien doser — ne pas remplir trop vite",
@@ -8144,7 +8619,8 @@ registerColocatedPhrases({
     nl: "8 s goed verdelen – niet te vroeg vol zitten",
     el: "8 δευτ. μοίρασε καλά τον αέρα, μη γεμίσεις πολύ νωρίς",
     fi: "8 s jaa ilma tarkasti – älä täyty liian aikaisin",
-    pt: "8 s bem distribuídos, sem encher cedo demais"
+    pt: "8 s bem distribuídos, sem encher cedo demais",
+    ja: "8秒、うまく配分して。早く満たしすぎない"
   },
   "8 s offen halten ohne den Hals zu schließen": {
     fr: "8 s maintenir ouvert sans fermer la gorge",
@@ -8161,7 +8637,8 @@ registerColocatedPhrases({
     nl: "8 s open houden zonder je keel te sluiten",
     el: "8 δευτ. κράτα ανοιχτά χωρίς να κλείνει ο λαιμός",
     fi: "8 s pidä avoimena kurkkua sulkematta",
-    pt: "8 s aberto, sem fechar a garganta"
+    pt: "8 s aberto, sem fechar a garganta",
+    ja: "8秒、のどを閉じずに開いて保つ"
   },
   "8 s konstanter Stützstrom auf ssss": {
     fr: "8 s de soutien constant sur ssss",
@@ -8178,7 +8655,8 @@ registerColocatedPhrases({
     nl: "8 s constante, gesteunde luchtstroom op ssss",
     el: "8 δευτ. σταθερή ροή στήριξης με σσσσ",
     fi: "8 s tasainen tuettu ilmavirta: ssss",
-    pt: "8 s de ar constante e apoiado em ssss"
+    pt: "8 s de ar constante e apoiado em ssss",
+    ja: "8秒、「スー」で一定の息を支える"
   },
   "Kurz nachatmen für die Finalrunde": {
     fr: "Respirer librement avant le dernier tour",
@@ -8195,7 +8673,8 @@ registerColocatedPhrases({
     nl: "Even op adem komen voor de laatste ronde",
     el: "Μια μικρή ανάσα πριν από τον τελικό γύρο",
     fi: "Hengähdä hetki ennen viimeistä kierrosta",
-    pt: "Respire um pouco antes da rodada final"
+    pt: "Respire um pouco antes da rodada final",
+    ja: "最後の回の前に、少し息を整える"
   },
   "10 s ultraruhig bis in Rücken & Flanken": {
     fr: "10 s très calme jusque dans le dos et les flancs",
@@ -8212,7 +8691,8 @@ registerColocatedPhrases({
     nl: "10 s heel rustig tot in je rug & flanken",
     el: "10 δευτ. πολύ ήρεμα ως την πλάτη και τα πλευρά",
     fi: "10 s erittäin rauhallisesti selkään ja kylkiin asti",
-    pt: "10 s com muita calma até as costas e as laterais"
+    pt: "10 s com muita calma até as costas e as laterais",
+    ja: "10秒、背中とわき腹まで、とても静かに"
   },
   "10 s Weite halten – Gesicht bleibt weich": {
     fr: "10 s garder l’espace — visage détendu",
@@ -8229,7 +8709,8 @@ registerColocatedPhrases({
     nl: "10 s wijd houden – je gezicht blijft zacht",
     el: "10 δευτ. κράτα το άνοιγμα, το πρόσωπο μένει χαλαρό",
     fi: "10 s säilytä avaruus – kasvot pysyvät pehmeinä",
-    pt: "10 s mantendo a amplitude, rosto relaxado"
+    pt: "10 s mantendo a amplitude, rosto relaxado",
+    ja: "10秒、広がりを保つ。顔はやわらかく"
   },
   "10 s gleichmäßig bis zum letzten Moment": {
     fr: "10 s régulier jusqu’à la dernière seconde",
@@ -8246,7 +8727,8 @@ registerColocatedPhrases({
     nl: "10 s gelijkmatig tot het laatste moment",
     el: "10 δευτ. ομοιόμορφα ως την τελευταία στιγμή",
     fi: "10 s tasaisesti viimeiseen hetkeen asti",
-    pt: "10 s por igual até o último momento"
+    pt: "10 s por igual até o último momento",
+    ja: "10秒、最後の瞬間まで均等に"
   },
   "Stark! Tief durchatmen und lösen": {
     fr: "Bravo ! Respire librement et relâche",
@@ -8263,7 +8745,8 @@ registerColocatedPhrases({
     nl: "Sterk! Adem diep door en laat los",
     el: "Μπράβο! Ανάσανε βαθιά και χαλάρωσε",
     fi: "Upeaa! Hengitä syvään ja rentoudu",
-    pt: "Muito bem! Respire fundo e solte"
+    pt: "Muito bem! Respire fundo e solte",
+    ja: "すばらしい！ 深く息をして、力を抜きましょう"
   },
   "Langer Zisch-Ausatem (Stütze)": {
     fr: "Long souffle sifflé (soutien)",
@@ -8280,7 +8763,8 @@ registerColocatedPhrases({
     nl: "Lange sis-uitademing (steun)",
     el: "Μακριά εκπνοή με σφύριγμα (στήριξη)",
     fi: "Pitkä suhiseva uloshengitys (tuki)",
-    pt: "Expiração longa em S (apoio)"
+    pt: "Expiração longa em S (apoio)",
+    ja: "長い「スー」（息の支え）"
   },
   "8 → 12 → 16 → 20 Sek.": {
     fr: "8 → 12 → 16 → 20 s",
@@ -8297,7 +8781,8 @@ registerColocatedPhrases({
     nl: "8 → 12 → 16 → 20 sec.",
     el: "8 → 12 → 16 → 20 δευτ.",
     fi: "8 → 12 → 16 → 20 s",
-    pt: "8 → 12 → 16 → 20 s"
+    pt: "8 → 12 → 16 → 20 s",
+    ja: "8 → 12 → 16 → 20秒"
   },
   "Kurz und reflexartig einatmen (2 s), dann auf „ssss“ möglichst lange und gleichmäßig ohne Druckverlust ausströmen.": {
     fr: "Inspiration courte et réflexe (2 s), puis souffle long et constant sur « ssss » sans faiblir.",
@@ -8314,14 +8799,15 @@ registerColocatedPhrases({
     nl: "Adem kort en vanzelf in (2 s) en laat de lucht daarna zo lang en gelijkmatig mogelijk wegstromen op “ssss”, zonder drukverlies.",
     el: "Σύντομη, αντανακλαστική εισπνοή (2 δευτ.) και μετά εκπνοή με «σσσσ», όσο πιο μακριά και ομοιόμορφη γίνεται, χωρίς να πέφτει η πίεση.",
     fi: "Hengitä lyhyesti ja refleksinomaisesti sisään (2 s) ja anna sitten ilman virrata ulos ”ssss”-äänteellä mahdollisimman pitkään ja tasaisesti, paine säilyttäen.",
-    pt: "Inspire de forma curta e reflexa (2 s) e depois expire em “ssss” pelo maior tempo possível, por igual e sem perder pressão."
+    pt: "Inspire de forma curta e reflexa (2 s) e depois expire em “ssss” pelo maior tempo possível, por igual e sem perder pressão.",
+    ja: "短くすばやく吸い（2秒）、「スー」とできるだけ長く、圧を保ったまま均等に吐きましょう。"
   },
-  "Ausdauer 8 s": { fr: "Endurance 8 s", es: "Resistencia 8 s", it: "Tenuta 8 s", pl: "Wytrzymałość 8 s", uk: "Витримка 8 с", ur: "برداشت 8 سیکنڈ", tr: "Dayanıklılık 8 sn", ar: "تحمّل 8 ثوانٍ", sv: "Uthållighet 8 s", da: "Udholdenhed 8 s", no: "Utholdenhet 8 s", nl: "Uithouding 8 s", el: "Αντοχή 8 δευτ.", fi: "Kestävyys 8 s", pt: "Resistência 8 s" },
-  "Ausdauer 12 s": { fr: "Endurance 12 s", es: "Resistencia 12 s", it: "Tenuta 12 s", pl: "Wytrzymałość 12 s", uk: "Витримка 12 с", ur: "برداشت 12 سیکنڈ", tr: "Dayanıklılık 12 sn", ar: "تحمّل 12 ثانية", sv: "Uthållighet 12 s", da: "Udholdenhed 12 s", no: "Utholdenhet 12 s", nl: "Uithouding 12 s", el: "Αντοχή 12 δευτ.", fi: "Kestävyys 12 s", pt: "Resistência 12 s" },
-  "Ausdauer 16 s": { fr: "Endurance 16 s", es: "Resistencia 16 s", it: "Tenuta 16 s", pl: "Wytrzymałość 16 s", uk: "Витримка 16 с", ur: "برداشت 16 سیکنڈ", tr: "Dayanıklılık 16 sn", ar: "تحمّل 16 ثانية", sv: "Uthållighet 16 s", da: "Udholdenhed 16 s", no: "Utholdenhet 16 s", nl: "Uithouding 16 s", el: "Αντοχή 16 δευτ.", fi: "Kestävyys 16 s", pt: "Resistência 16 s" },
-  "Ausdauer 20 s": { fr: "Endurance 20 s", es: "Resistencia 20 s", it: "Tenuta 20 s", pl: "Wytrzymałość 20 s", uk: "Витримка 20 с", ur: "برداشت 20 سیکنڈ", tr: "Dayanıklılık 20 sn", ar: "تحمّل 20 ثانية", sv: "Uthållighet 20 s", da: "Udholdenhed 20 s", no: "Utholdenhet 20 s", nl: "Uithouding 20 s", el: "Αντοχή 20 δευτ.", fi: "Kestävyys 20 s", pt: "Resistência 20 s" },
-  "Einfallen": { fr: "Laisser entrer", es: "Tomar aire", it: "Lascia entrare", pl: "Wdech", uk: "Вдих", ur: "سانس لیں", tr: "Nefesi al", ar: "شهيق تلقائي", sv: "Släpp in", da: "Træk vejret ind", no: "Slipp inn", nl: "Laten invallen", el: "Είσοδος αέρα", fi: "Ilma sisään", pt: "Deixar entrar" },
-  "ssss…": { fr: "ssss…", es: "ssss…", it: "ssss…", pl: "ssss…", uk: "ssss…", ur: "ssss…", tr: "ssss…", ar: "ssss…", sv: "ssss…", da: "ssss…", no: "ssss…", nl: "ssss…", el: "σσσσ…", fi: "ssss…", pt: "ssss…" },
+  "Ausdauer 8 s": { fr: "Endurance 8 s", es: "Resistencia 8 s", it: "Tenuta 8 s", pl: "Wytrzymałość 8 s", uk: "Витримка 8 с", ur: "برداشت 8 سیکنڈ", tr: "Dayanıklılık 8 sn", ar: "تحمّل 8 ثوانٍ", sv: "Uthållighet 8 s", da: "Udholdenhed 8 s", no: "Utholdenhet 8 s", nl: "Uithouding 8 s", el: "Αντοχή 8 δευτ.", fi: "Kestävyys 8 s", pt: "Resistência 8 s", ja: "持久 8秒" },
+  "Ausdauer 12 s": { fr: "Endurance 12 s", es: "Resistencia 12 s", it: "Tenuta 12 s", pl: "Wytrzymałość 12 s", uk: "Витримка 12 с", ur: "برداشت 12 سیکنڈ", tr: "Dayanıklılık 12 sn", ar: "تحمّل 12 ثانية", sv: "Uthållighet 12 s", da: "Udholdenhed 12 s", no: "Utholdenhet 12 s", nl: "Uithouding 12 s", el: "Αντοχή 12 δευτ.", fi: "Kestävyys 12 s", pt: "Resistência 12 s", ja: "持久 12秒" },
+  "Ausdauer 16 s": { fr: "Endurance 16 s", es: "Resistencia 16 s", it: "Tenuta 16 s", pl: "Wytrzymałość 16 s", uk: "Витримка 16 с", ur: "برداشت 16 سیکنڈ", tr: "Dayanıklılık 16 sn", ar: "تحمّل 16 ثانية", sv: "Uthållighet 16 s", da: "Udholdenhed 16 s", no: "Utholdenhet 16 s", nl: "Uithouding 16 s", el: "Αντοχή 16 δευτ.", fi: "Kestävyys 16 s", pt: "Resistência 16 s", ja: "持久 16秒" },
+  "Ausdauer 20 s": { fr: "Endurance 20 s", es: "Resistencia 20 s", it: "Tenuta 20 s", pl: "Wytrzymałość 20 s", uk: "Витримка 20 с", ur: "برداشت 20 سیکنڈ", tr: "Dayanıklılık 20 sn", ar: "تحمّل 20 ثانية", sv: "Uthållighet 20 s", da: "Udholdenhed 20 s", no: "Utholdenhet 20 s", nl: "Uithouding 20 s", el: "Αντοχή 20 δευτ.", fi: "Kestävyys 20 s", pt: "Resistência 20 s", ja: "持久 20秒" },
+  "Einfallen": { fr: "Laisser entrer", es: "Tomar aire", it: "Lascia entrare", pl: "Wdech", uk: "Вдих", ur: "سانس لیں", tr: "Nefesi al", ar: "شهيق تلقائي", sv: "Släpp in", da: "Træk vejret ind", no: "Slipp inn", nl: "Laten invallen", el: "Είσοδος αέρα", fi: "Ilma sisään", pt: "Deixar entrar", ja: "吸う" },
+  "ssss…": { fr: "ssss…", es: "ssss…", it: "ssss…", pl: "ssss…", uk: "ssss…", ur: "ssss…", tr: "ssss…", ar: "ssss…", sv: "ssss…", da: "ssss…", no: "ssss…", nl: "ssss…", el: "σσσσ…", fi: "ssss…", pt: "ssss…", ja: "スー…" },
   "2 s entspannt tief einfallen lassen": {
     fr: "2 s laisser l’air descendre sans effort",
     es: "2 s dejar entrar el aire profundo y suelto",
@@ -8337,7 +8823,8 @@ registerColocatedPhrases({
     nl: "2 s de lucht ontspannen en diep laten invallen",
     el: "2 δευτ. άφησε τον αέρα να πέσει βαθιά και χαλαρά",
     fi: "2 s anna ilman tulla rennosti syvälle",
-    pt: "2 s deixando o ar entrar fundo, sem tensão"
+    pt: "2 s deixando o ar entrar fundo, sem tensão",
+    ja: "2秒、力を抜いて深く吸いこむ"
   },
   "8 s völlig gleichmäßiger Luftstrom auf ssss": {
     fr: "8 s de flux parfaitement régulier sur ssss",
@@ -8354,7 +8841,8 @@ registerColocatedPhrases({
     nl: "8 s volkomen gelijkmatige luchtstroom op ssss",
     el: "8 δευτ. εντελώς ομοιόμορφη ροή αέρα με σσσσ",
     fi: "8 s täysin tasainen ilmavirta: ssss",
-    pt: "8 s de ar totalmente regular em ssss"
+    pt: "8 s de ar totalmente regular em ssss",
+    ja: "8秒、「スー」でむらなく均等に"
   },
   "Bauchdecke lösen – Luft strömt von selbst nach": {
     fr: "Relâcher le ventre — l’air revient tout seul",
@@ -8371,7 +8859,8 @@ registerColocatedPhrases({
     nl: "Laat je buik los – de lucht stroomt vanzelf binnen",
     el: "Άφησε την κοιλιά, ο αέρας μπαίνει μόνος του",
     fi: "Rentouta vatsa – ilma virtaa itsestään takaisin",
-    pt: "Solte o abdômen: o ar volta sozinho"
+    pt: "Solte o abdômen: o ar volta sozinho",
+    ja: "おなかをゆるめる。息は自然に入ってくる"
   },
   "2 s locker in die Flanken einatmen": {
     fr: "2 s d’inspiration souple dans les côtes",
@@ -8388,7 +8877,8 @@ registerColocatedPhrases({
     nl: "2 s losjes inademen naar je flanken",
     el: "2 δευτ. χαλαρή εισπνοή στα πλευρά",
     fi: "2 s hengitä rennosti kylkiin",
-    pt: "2 s inspirando solto até as laterais"
+    pt: "2 s inspirando solto até as laterais",
+    ja: "2秒、わき腹へ楽に吸う"
   },
   "12 s schmal & sparsam dosieren – Rippen weit": {
     fr: "12 s flux fin et économe — côtes ouvertes",
@@ -8405,7 +8895,8 @@ registerColocatedPhrases({
     nl: "12 s smal & zuinig doseren – ribben wijd",
     el: "12 δευτ. λεπτή, οικονομική ροή με ανοιχτά πλευρά",
     fi: "12 s ohuesti ja säästeliäästi – kyljet avoinna",
-    pt: "12 s com pouco ar e bem dosado, costelas amplas"
+    pt: "12 s com pouco ar e bem dosado, costelas amplas",
+    ja: "12秒、細く大切に使う。肋骨は広げたまま"
   },
   "Kurz entspannen vor 16 Sekunden": {
     fr: "Relâcher un instant avant les 16 secondes",
@@ -8422,7 +8913,8 @@ registerColocatedPhrases({
     nl: "Even ontspannen voor de 16 seconden",
     el: "Χαλάρωσε λίγο πριν από τα 16 δευτερόλεπτα",
     fi: "Rentoudu hetki ennen 16 sekuntia",
-    pt: "Relaxe um pouco antes dos 16 segundos"
+    pt: "Relaxe um pouco antes dos 16 segundos",
+    ja: "16秒の前に少し休む"
   },
   "2 s tief und geräuschlos einatmen": {
     fr: "2 s d’inspiration profonde et silencieuse",
@@ -8439,7 +8931,8 @@ registerColocatedPhrases({
     nl: "2 s diep en geruisloos inademen",
     el: "2 δευτ. βαθιά και αθόρυβη εισπνοή",
     fi: "2 s hengitä syvään ja äänettömästi",
-    pt: "2 s inspirando fundo e sem ruído"
+    pt: "2 s inspirando fundo e sem ruído",
+    ja: "2秒、深く、音を立てずに吸う"
   },
   "16 s halten: feiner Strahl, nicht verschenken": {
     fr: "16 s tenir : filet fin sans gaspiller l’air",
@@ -8456,7 +8949,8 @@ registerColocatedPhrases({
     nl: "16 s volhouden: fijne straal, geen lucht verspillen",
     el: "16 δευτ. κράτα λεπτή ροή, μη σπαταλάς αέρα",
     fi: "16 s pidä: ohut virta, älä tuhlaa",
-    pt: "16 s: um fio de ar fino, sem desperdiçar"
+    pt: "16 s: um fio de ar fino, sem desperdiçar",
+    ja: "16秒保つ。細い息を、むだにしない"
   },
   "Schultern lockern für die 20-s-Runde": {
     fr: "Détendre les épaules pour le tour de 20 s",
@@ -8473,7 +8967,8 @@ registerColocatedPhrases({
     nl: "Maak je schouders los voor de ronde van 20 s",
     el: "Χαλάρωσε τους ώμους για τον γύρο των 20 δευτ.",
     fi: "Rentouta hartiat 20 sekunnin kierrosta varten",
-    pt: "Solte os ombros para a rodada de 20 s"
+    pt: "Solte os ombros para a rodada de 20 s",
+    ja: "20秒の回の前に、肩をほぐす"
   },
   "2,5 s tief & weit einatmen": {
     fr: "2,5 s d’inspiration profonde et ample",
@@ -8490,7 +8985,8 @@ registerColocatedPhrases({
     nl: "2,5 s diep & ruim inademen",
     el: "2,5 δευτ. βαθιά και ανοιχτή εισπνοή",
     fi: "2,5 s hengitä syvään ja avarasti",
-    pt: "2,5 s inspirando fundo e com amplitude"
+    pt: "2,5 s inspirando fundo e com amplitude",
+    ja: "2.5秒、深く広く吸う"
   },
   "20 s Königsklasse: ruhig & gleichmäßig halten": {
     fr: "20 s maîtrise : garder un souffle calme et stable",
@@ -8507,7 +9003,8 @@ registerColocatedPhrases({
     nl: "20 s topklasse: rustig & gelijkmatig volhouden",
     el: "20 δευτ. η κορυφή: κράτα ήρεμα και ομοιόμορφα",
     fi: "20 s mestariluokka: pidä rauhallisesti ja tasaisesti",
-    pt: "20 s, a etapa máxima: com calma e por igual"
+    pt: "20 s, a etapa máxima: com calma e por igual",
+    ja: "20秒の最高難度。静かに均等に保つ"
   },
   "Hervorragend! Frei weiteratmen": {
     fr: "Excellent ! Respire librement",
@@ -8524,7 +9021,8 @@ registerColocatedPhrases({
     nl: "Uitstekend! Adem vrij verder",
     el: "Εξαιρετικά! Ανάσανε ελεύθερα",
     fi: "Erinomaista! Hengitä vapaasti",
-    pt: "Excelente! Continue respirando livremente"
+    pt: "Excelente! Continue respirando livremente",
+    ja: "お見事！ 自由に呼吸を続けましょう"
   },
   "Staccato- & Stützstrom-Wechsel": {
     fr: "Impulsions staccato & flux soutenu",
@@ -8541,7 +9039,8 @@ registerColocatedPhrases({
     nl: "Wissel staccato & gesteunde ademstroom",
     el: "Εναλλαγή staccato και σταθερής στήριξης",
     fi: "Staccaton ja tuetun ilmavirran vuorottelu",
-    pt: "Alternância de staccato e apoio"
+    pt: "Alternância de staccato e apoio",
+    ja: "スタッカートと支えた息の交代"
   },
   "F – F – F – F – FFFFF!": {
     fr: "F – F – F – F – FFFFF !",
@@ -8558,7 +9057,8 @@ registerColocatedPhrases({
     nl: "F – F – F – F – FFFFF!",
     el: "Φ – Φ – Φ – Φ – ΦΦΦΦΦ!",
     fi: "F – F – F – F – FFFFF!",
-    pt: "F – F – F – F – FFFFF!"
+    pt: "F – F – F – F – FFFFF!",
+    ja: "フ – フ – フ – フ – フー！"
   },
   "4 knackige Zwerchfell-Stöße direkt in einen stabil gehaltenen Ausatem überführen – ohne zwischendurch abzusetzen.": {
     fr: "Enchaîne 4 impulsions nettes directement dans une expiration soutenue, sans couper le souffle.",
@@ -8575,7 +9075,8 @@ registerColocatedPhrases({
     nl: "Laat 4 korte stoten vanuit je middenrif direct overgaan in een stabiele, aangehouden uitademing – zonder tussendoor te stoppen.",
     el: "Πέρασε από 4 κοφτές ωθήσεις του διαφράγματος κατευθείαν σε μια σταθερή εκπνοή, χωρίς διακοπή ανάμεσα.",
     fi: "Johda 4 napakkaa palleaimpulssia suoraan vakaasti kannateltuun uloshengitykseen – pysähtymättä välissä.",
-    pt: "Ligue 4 impulsos firmes do diafragma direto a uma expiração estável e sustentada, sem interromper no meio."
+    pt: "Ligue 4 impulsos firmes do diafragma direto a uma expiração estável e sustentada, sem interromper no meio.",
+    ja: "横隔膜を使った4回の歯切れよい息から、そのまま、安定して保つ長い息へつなげましょう。間で切らないようにします。"
   },
   "Halten: FFF!": {
     fr: "Tenir : FFF !",
@@ -8592,7 +9093,8 @@ registerColocatedPhrases({
     no: "Hold: FFF!",
     el: "Κράτημα: ΦΦΦ!",
     fi: "Pidä: FFF!",
-    pt: "Sustente: FFF!"
+    pt: "Sustente: FFF!",
+    ja: "保つ：フー！"
   },
   "Sanfte Quinte-Sirene": {
     fr: "Sirène douce de quinte",
@@ -8609,7 +9111,8 @@ registerColocatedPhrases({
     nl: "Zachte kwintsirene",
     el: "Απαλή σειρήνα πέμπτης",
     fi: "Pehmeä kvinttisireeni",
-    pt: "Sirene suave de quinta"
+    pt: "Sirene suave de quinta",
+    ja: "やさしい5度のサイレン"
   },
   "Ng / Brrrr / Wuu": {
     fr: "Ng / Brrrr / Ouu",
@@ -8626,7 +9129,8 @@ registerColocatedPhrases({
     nl: "Ng / Brrrr / Woe",
     el: "Νγκ / Μπρρρ / Γου",
     fi: "Ng / Brrrr / Vuu",
-    pt: "Ng / Brrrr / Uuu"
+    pt: "Ng / Brrrr / Uuu",
+    ja: "ング／ブルル／ウー"
   },
   "Stufenlos und weich wie eine Sirene nach oben und wieder zurück gleiten – keine Stufen, kein Druck!": {
     fr: "Glisse doucement en continu vers le haut puis vers le bas comme une sirène — sans paliers ni pression !",
@@ -8643,7 +9147,8 @@ registerColocatedPhrases({
     nl: "Glijd traploos en zacht als een sirene omhoog en weer terug – geen treden, geen druk!",
     el: "Γλίστρησε απαλά προς τα πάνω και πίσω, σαν σειρήνα, χωρίς σκαλοπάτια και χωρίς πίεση!",
     fi: "Liu’u portaattomasti ja pehmeästi kuin sireeni ylös ja takaisin – ei askelia, ei painetta!",
-    pt: "Deslize sem degraus e com leveza, como uma sirene, para cima e de volta. Nada de degraus nem de pressão!"
+    pt: "Deslize sem degraus e com leveza, como uma sirene, para cima e de volta. Nada de degraus nem de pressão!",
+    ja: "サイレンのように、段差なくやわらかく上がり、また戻りましょう。階段にせず、力も入れません！"
   },
   "Oktav-Sirene (Passaggio)": {
     fr: "Sirène d’octave (Passaggio)",
@@ -8660,7 +9165,8 @@ registerColocatedPhrases({
     nl: "Octaafsirene (passaggio)",
     el: "Σειρήνα οκτάβας (passaggio)",
     fi: "Oktaavisireeni (passaggio)",
-    pt: "Sirene de oitava (passagem)"
+    pt: "Sirene de oitava (passagem)",
+    ja: "オクターブのサイレン（声区の変わり目）"
   },
   "Ng / Wuu / Mmm": {
     fr: "Ng / Ouu / Mmm",
@@ -8677,7 +9183,8 @@ registerColocatedPhrases({
     nl: "Ng / Woe / Mmm",
     el: "Νγκ / Γου / Μμμ",
     fi: "Ng / Vuu / Mmm",
-    pt: "Ng / Uuu / Mmm"
+    pt: "Ng / Uuu / Mmm",
+    ja: "ング／ウー／ンー"
   },
   "Lass die Stimme stufenlos durch den Registerübergang (Brust → Kopf → Brust) gleiten – oben schlank und leicht bleiben.": {
     fr: "Laisse la voix glisser à travers le passage (poitrine → tête → poitrine) en restant légère dans l’aigu.",
@@ -8694,7 +9201,8 @@ registerColocatedPhrases({
     nl: "Laat je stem traploos door de registerovergang (borst → kop → borst) glijden – blijf bovenin slank en licht.",
     el: "Άφησε τη φωνή να γλιστρήσει συνεχόμενα μέσα από την αλλαγή περιοχής (στήθος → κεφαλή → στήθος). Ψηλά μένει λεπτή και ανάλαφρη.",
     fi: "Anna äänen liukua portaattomasti rekisterinvaihdon läpi (rinta → pää → rinta) – pysy ylhäällä hoikkana ja kevyenä.",
-    pt: "Deixe a voz deslizar sem degraus pela passagem de registro (peito → cabeça → peito). No agudo, som esguio e leve."
+    pt: "Deixe a voz deslizar sem degraus pela passagem de registro (peito → cabeça → peito). No agudo, som esguio e leve.",
+    ja: "声区の変わり目（胸声 → 頭声 → 胸声）を、段差なく滑らせましょう。高いところは、細く軽いままで。"
   },
   "Sirenen-Welle (Achterbahn)": {
     fr: "Vague sirène (montagnes russes)",
@@ -8711,7 +9219,8 @@ registerColocatedPhrases({
     nl: "Sirenegolf (achtbaan)",
     el: "Κύμα σειρήνας (τρενάκι)",
     fi: "Sireeniaalto (vuoristorata)",
-    pt: "Onda de sirene (montanha-russa)"
+    pt: "Onda de sirene (montanha-russa)",
+    ja: "波のサイレン（ジェットコースター）"
   },
   "Wuu ↗ ↘ ↗ ↘": {
     fr: "Ouu ↗ ↘ ↗ ↘",
@@ -8728,7 +9237,8 @@ registerColocatedPhrases({
     nl: "Woe ↗ ↘ ↗ ↘",
     el: "Γου ↗ ↘ ↗ ↘",
     fi: "Vuu ↗ ↘ ↗ ↘",
-    pt: "Uuu ↗ ↘ ↗ ↘"
+    pt: "Uuu ↗ ↘ ↗ ↘",
+    ja: "ウー ↗ ↘ ↗ ↘"
   },
   "Folge dem Leuchtpunkt geschmeidig über beide Gipfel – ideal für flexible Stimmführung durch alle Register.": {
     fr: "Suis le point lumineux avec souplesse sur les deux sommets — idéal pour la flexibilité vocale.",
@@ -8745,7 +9255,8 @@ registerColocatedPhrases({
     nl: "Volg de lichtpunt soepel over beide toppen – ideaal voor een flexibele stem door alle registers.",
     el: "Ακολούθησε ευλύγιστα τη φωτεινή κουκκίδα πάνω από τις δύο κορυφές. Ιδανικό για ευέλικτη φωνή σε όλες τις περιοχές.",
     fi: "Seuraa valopistettä notkeasti molempien huippujen yli – kehittää joustavaa äänenkäyttöä kaikissa rekistereissä.",
-    pt: "Siga o ponto luminoso com flexibilidade pelos dois picos. Ideal para uma voz ágil em todos os registros."
+    pt: "Siga o ponto luminoso com flexibilidade pelos dois picos. Ideal para uma voz ágil em todos os registros.",
+    ja: "光る点をなめらかに追って、2つの山を越えましょう。すべての声区で声をしなやかに動かす練習です。"
   },
   "Klang anhören": {
     fr: "Écouter le son",
@@ -8762,7 +9273,8 @@ registerColocatedPhrases({
     no: "Lytt til lyden",
     el: "Άκου τον ήχο",
     fi: "Kuuntele ääni",
-    pt: "Ouvir o som"
+    pt: "Ouvir o som",
+    ja: "音を鳴らす"
   },
   "Antippen zum Anhören": {
     fr: "Touche pour écouter",
@@ -8779,7 +9291,8 @@ registerColocatedPhrases({
     no: "Trykk for å lytte",
     el: "Πάτησε για να ακούσεις",
     fi: "Napauta ja kuuntele",
-    pt: "Toque para ouvir"
+    pt: "Toque para ouvir",
+    ja: "タップして聴く"
   },
   "1 Schlag": {
     fr: "1 temps",
@@ -8796,7 +9309,8 @@ registerColocatedPhrases({
     no: "1 slag",
     el: "1 χτύπος",
     fi: "1 isku",
-    pt: "1 tempo"
+    pt: "1 tempo",
+    ja: "1拍"
   },
   "Viertelnote": {
     fr: "Noire",
@@ -8813,7 +9327,8 @@ registerColocatedPhrases({
     no: "Fjerdedelsnote",
     el: "Τέταρτο",
     fi: "Neljäsosanuotti",
-    pt: "Semínima"
+    pt: "Semínima",
+    ja: "4分音符"
   },
   "Ein ruhiger Schlag – exakt synchron mit dem Grundpuls in der Mitte.": {
     fr: "Un seul coup régulier, exactement calé sur la pulsation centrale.",
@@ -8830,7 +9345,8 @@ registerColocatedPhrases({
     no: "Ett rolig slag – helt synkront med grunnpulsen i midten.",
     el: "Ένα σταθερό χτύπημα, ακριβώς πάνω στον κεντρικό παλμό.",
     fi: "Yksi tasainen isku – tarkalleen sykkeen kohdalla.",
-    pt: "Uma batida firme, bem no centro do pulso."
+    pt: "Uma batida firme, bem no centro do pulso.",
+    ja: "均等に1回。拍の中心にぴったり合います。"
   },
   "2 Achtelnoten": {
     fr: "2 croches",
@@ -8847,7 +9363,8 @@ registerColocatedPhrases({
     no: "2 åttendedelsnoter",
     el: "2 όγδοα",
     fi: "2 kahdeksasosanuottia",
-    pt: "2 colcheias"
+    pt: "2 colcheias",
+    ja: "8分音符2つ"
   },
   "Teilt den Grundschlag in zwei genau gleich lange Hälften (Onbeat + Offbeat).": {
     fr: "Divise le temps en deux moitiés parfaitement égales (temps + contretemps).",
@@ -8864,7 +9381,8 @@ registerColocatedPhrases({
     no: "Deler grunnslaget i to helt like lange halvdeler (onbeat + offbeat).",
     el: "Χωρίζει τον χτύπο σε δύο εντελώς ίσα μισά (on-beat + off-beat).",
     fi: "Jakaa iskun kahteen täysin yhtä pitkään puolikkaaseen (isku ja iskun väli).",
-    pt: "Divide o tempo em duas metades exatamente iguais (no tempo + contratempo)."
+    pt: "Divide o tempo em duas metades exatamente iguais (no tempo + contratempo).",
+    ja: "1拍を、まったく同じ長さの2つに分けます（表と裏）。"
   },
   "Achteltriole": {
     fr: "Triolet de croches",
@@ -8881,7 +9399,8 @@ registerColocatedPhrases({
     no: "Åttendedelstriol",
     el: "Τρίηχο ογδόων",
     fi: "Kahdeksasosatrioli",
-    pt: "Tercina de colcheias"
+    pt: "Tercina de colcheias",
+    ja: "8分3連符"
   },
   "Drei gleichmäßige Schläge in der Zeit eines einzelnen Viertelschlags.": {
     fr: "Trois notes régulières dans la durée d'une seule noire.",
@@ -8898,7 +9417,8 @@ registerColocatedPhrases({
     no: "Tre jevne slag i løpet av ett enkelt fjerdedelsslag.",
     el: "Τρεις ισόχρονες νότες μέσα σε έναν χτύπο τετάρτου.",
     fi: "Kolme yhtä pitkää nuottia yhden neljäsosaiskun sisällä.",
-    pt: "Três notas iguais encaixadas em um único tempo de semínima."
+    pt: "Três notas iguais encaixadas em um único tempo de semínima.",
+    ja: "4分音符1つ分の中に、同じ間隔の音が3つ入ります。"
   },
   "Achtel + 2 Sechzehntel": {
     fr: "Croche + 2 doubles croches",
@@ -8915,7 +9435,8 @@ registerColocatedPhrases({
     no: "Åttendedel + 2 sekstendedeler",
     el: "Όγδοο + 2 δέκατα έκτα",
     fi: "Kahdeksasosa + 2 kuudestoistaosaa",
-    pt: "Colcheia + 2 semicolcheias"
+    pt: "Colcheia + 2 semicolcheias",
+    ja: "8分音符＋16分音符2つ"
   },
   "Lang – kurz – kurz: klassischer vorwärtsdrängender Galopp-Rhythmus.": {
     fr: "Long – court – court : le rythme de galop classique qui porte vers l'avant.",
@@ -8932,7 +9453,8 @@ registerColocatedPhrases({
     no: "Lang – kort – kort: klassisk fremoverdrivende galopprytme.",
     el: "Μακρύ – κοντό – κοντό: το κλασικό μοτίβο καλπασμού που σπρώχνει μπροστά.",
     fi: "Pitkä – lyhyt – lyhyt: klassinen, eteenpäin vievä laukkarytmi.",
-    pt: "Longa – curta – curta: o clássico galope que empurra para a frente."
+    pt: "Longa – curta – curta: o clássico galope que empurra para a frente.",
+    ja: "長・短・短。前へ駆ける、おなじみのギャロップのリズムです。"
   },
   "2 Sechzehntel + Achtel": {
     fr: "2 doubles croches + croche",
@@ -8949,7 +9471,8 @@ registerColocatedPhrases({
     no: "2 sekstendedeler + åttendedel",
     el: "2 δέκατα έκτα + όγδοο",
     fi: "2 kuudestoistaosaa + kahdeksasosa",
-    pt: "2 semicolcheias + colcheia"
+    pt: "2 semicolcheias + colcheia",
+    ja: "16分音符2つ＋8分音符"
   },
   "Kurz – kurz – lang: umgekehrter Galopp mit zwei schnellen Startimpulsen.": {
     fr: "Court – court – long : galop inversé démarrant par deux attaques rapides.",
@@ -8966,7 +9489,8 @@ registerColocatedPhrases({
     no: "Kort – kort – lang: omvendt galopp med to raske startimpulser.",
     el: "Κοντό – κοντό – μακρύ: ανάποδος καλπασμός που ξεκινά με δύο γρήγορα χτυπήματα.",
     fi: "Lyhyt – lyhyt – pitkä: käänteinen laukkarytmi, joka alkaa kahdella nopealla iskulla.",
-    pt: "Curta – curta – longa: galope invertido, com dois impulsos rápidos no início."
+    pt: "Curta – curta – longa: galope invertido, com dois impulsos rápidos no início.",
+    ja: "短・短・長。すばやい2つの音で始まる、逆向きのギャロップです。"
   },
   "Synkope (16tel–8tel–16tel)": {
     fr: "Syncope (double–croche–double)",
@@ -8983,7 +9507,8 @@ registerColocatedPhrases({
     no: "Synkope (16-del–8-del–16-del)",
     el: "Συγκοπή (16ο–8ο–16ο)",
     fi: "Synkooppi (16-osa–8-osa–16-osa)",
-    pt: "Síncope (semicolcheia–colcheia–semicolcheia)"
+    pt: "Síncope (semicolcheia–colcheia–semicolcheia)",
+    ja: "シンコペーション（16分–8分–16分）"
   },
   "Kurz – LANG – kurz: die längste Note liegt auf dem unbetonten zweiten Sechzehntel.": {
     fr: "Court – LONG – court : la note la plus longue tombe sur la 2e double croche faible.",
@@ -9000,7 +9525,8 @@ registerColocatedPhrases({
     no: "Kort – LANG – kort: den lengste noten ligger på den ubetonte andre sekstendedelen.",
     el: "Κοντό – ΜΑΚΡΥ – κοντό: η πιο μακριά νότα πέφτει έξω από τον χτύπο, στο δεύτερο 16ο.",
     fi: "Lyhyt – PITKÄ – lyhyt: pisin nuotti alkaa iskun ulkopuolelta, toiselta kuudestoistaosalta.",
-    pt: "Curta – LONGA – curta: a nota mais longa entra fora do tempo, na segunda semicolcheia."
+    pt: "Curta – LONGA – curta: a nota mais longa entra fora do tempo, na segunda semicolcheia.",
+    ja: "短・長・短。いちばん長い音が、拍からずれた2つ目の16分に入ります。"
   },
   "Punktierte Achtel + Sechzehntel": {
     fr: "Croche pointée + double croche",
@@ -9017,7 +9543,8 @@ registerColocatedPhrases({
     no: "Punktert åttendedel + sekstendedel",
     el: "Παρεστιγμένο όγδοο + 16ο",
     fi: "Pisteellinen kahdeksasosa + kuudestoistaosa",
-    pt: "Colcheia pontuada + semicolcheia"
+    pt: "Colcheia pontuada + semicolcheia",
+    ja: "付点8分音符＋16分音符"
   },
   "Sehr lang – kurz: dreiviertel des Schlages halten, dann ein knackiger Nachschlag.": {
     fr: "Très long – court : tenir trois quarts du temps avant une attaque brève.",
@@ -9034,7 +9561,8 @@ registerColocatedPhrases({
     no: "Svært lang – kort: hold tre fjerdedeler av slaget, så et snertent etterslag.",
     el: "Πολύ μακρύ – κοντό: κρατά τρία τέταρτα του χτύπου πριν από μια κοφτή άρση.",
     fi: "Hyvin pitkä – lyhyt: kestää kolme neljännestä iskusta ennen terävää kohotahtia seuraavalle iskulle.",
-    pt: "Muito longa – curta: sustenta três quartos do tempo antes de um impulso curto."
+    pt: "Muito longa – curta: sustenta três quartos do tempo antes de um impulso curto.",
+    ja: "とても長い・短い。拍の4分の3をのばし、短い音が次へつなぎます。"
   },
   "Sechzehntel + punkt. Achtel": {
     fr: "Double croche + croche pointée",
@@ -9051,7 +9579,8 @@ registerColocatedPhrases({
     no: "Sekstendedel + punktert åttendedel",
     el: "16ο + παρεστιγμένο όγδοο",
     fi: "Kuudestoistaosa + pisteellinen kahdeksasosa",
-    pt: "Semicolcheia + colcheia pontuada"
+    pt: "Semicolcheia + colcheia pontuada",
+    ja: "16分音符＋付点8分音符"
   },
   "Umgekehrte Punktierung („Scotch Snap“): ganz kurzer Auftakt, dann sofort lang.": {
     fr: "Rythme lombard (Scotch Snap) : attaque très brève suivie d'une longue tenue.",
@@ -9068,7 +9597,8 @@ registerColocatedPhrases({
     no: "Omvendt punktering («Scotch Snap»): helt kort opptakt, så straks lang.",
     el: "Αντεστραμμένος παρεστιγμένος ρυθμός (Scotch snap): γρήγορο χτύπημα στον χτύπο και μετά κράτημα.",
     fi: "Käänteinen pisteellinen rytmi (Scotch snap): nopea isku sykkeellä, sitten pitkä sävel.",
-    pt: "Ritmo pontuado invertido (scotch snap): ataque rápido no tempo e depois nota sustentada."
+    pt: "Ritmo pontuado invertido (scotch snap): ataque rápido no tempo e depois nota sustentada.",
+    ja: "逆付点のリズム（スコッチ・スナップ）。拍の上で短く鳴らし、続けて長くのばします。"
   },
   "4 Sechzehntelnoten": {
     fr: "4 doubles croches",
@@ -9085,7 +9615,8 @@ registerColocatedPhrases({
     no: "4 sekstendedelsnoter",
     el: "4 δέκατα έκτα",
     fi: "4 kuudestoistaosanuottia",
-    pt: "4 semicolcheias"
+    pt: "4 semicolcheias",
+    ja: "16分音符4つ"
   },
   "Vier gleichmäßig schnelle Schritte – das feine 16tel-Raster für Funk & Pop.": {
     fr: "Quatre pas rapides et réguliers : la grille fine en doubles croches du funk et de la pop.",
@@ -9102,7 +9633,8 @@ registerColocatedPhrases({
     no: "Fire jevne, raske steg – det fine 16-delsmønsteret for funk & pop.",
     el: "Τέσσερις κοφτές, ίσες υποδιαιρέσεις: η μηχανή του funk, της pop και του hi-hat.",
     fi: "Neljä napakkaa, tasaista osaa – funkin, popin ja hi-hatin moottori.",
-    pt: "Quatro subdivisões iguais e nítidas: o motor do funk, do pop e do chimbal."
+    pt: "Quatro subdivisões iguais e nítidas: o motor do funk, do pop e do chimbal.",
+    ja: "歯切れのよい、均等な4分割。ファンク、ポップス、ハイハットの原動力です。"
   },
   "Merkwörter": {
     fr: "Mots repères",
@@ -9119,7 +9651,8 @@ registerColocatedPhrases({
     no: "Huskeord",
     el: "Λέξεις-βοηθοί",
     fi: "Muistisanat",
-    pt: "Palavras rítmicas"
+    pt: "Palavras rítmicas",
+    ja: "言葉"
   },
   "Zählzeiten": {
     fr: "Décompte",
@@ -9136,7 +9669,8 @@ registerColocatedPhrases({
     no: "Telletider",
     el: "Μέτρημα",
     fi: "Laskeminen",
-    pt: "Contagem"
+    pt: "Contagem",
+    ja: "数え方"
   },
   "Rhythmus-Rad starten": {
     fr: "Démarrer la roue des rythmes",
@@ -9153,7 +9687,8 @@ registerColocatedPhrases({
     no: "Start rytmehjulet",
     el: "Έναρξη τροχού ρυθμού",
     fi: "Käynnistä rytmipyörä",
-    pt: "Iniciar a roda do ritmo"
+    pt: "Iniciar a roda do ritmo",
+    ja: "リズムの輪を開始"
   },
   "Rhythmus-Rad stoppen": {
     fr: "Arrêter la roue des rythmes",
@@ -9170,7 +9705,8 @@ registerColocatedPhrases({
     no: "Stopp rytmehjulet",
     el: "Διακοπή τροχού ρυθμού",
     fi: "Pysäytä rytmipyörä",
-    pt: "Parar a roda do ritmo"
+    pt: "Parar a roda do ritmo",
+    ja: "リズムの輪を停止"
   },
   "Stopp": {
     fr: "Arrêter",
@@ -9187,7 +9723,8 @@ registerColocatedPhrases({
     no: "Stopp",
     el: "Διακοπή",
     fi: "Pysäytä",
-    pt: "Parar"
+    pt: "Parar",
+    ja: "停止"
   },
   "Abspielen": {
     fr: "Écouter",
@@ -9204,7 +9741,8 @@ registerColocatedPhrases({
     no: "Spill av",
     el: "Αναπαραγωγή",
     fi: "Soita",
-    pt: "Ouvir"
+    pt: "Ouvir",
+    ja: "再生"
   },
   "Beschriftung": {
     fr: "Syllabes",
@@ -9221,7 +9759,8 @@ registerColocatedPhrases({
     no: "Merking",
     el: "Ετικέτες",
     fi: "Tekstit",
-    pt: "Legenda"
+    pt: "Legenda",
+    ja: "読み方"
   },
   "Rhythmus-Beschriftung wählen": {
     fr: "Choisir le système de syllabes rythmiques",
@@ -9238,7 +9777,8 @@ registerColocatedPhrases({
     no: "Velg rytmemerking",
     el: "Επιλογή ετικετών ρυθμού",
     fi: "Valitse rytmin tekstit",
-    pt: "Escolher a legenda do ritmo"
+    pt: "Escolher a legenda do ritmo",
+    ja: "リズムの読み方を選ぶ"
   },
   "Interaktives Rhythmus-Rad mit 9 Unterteilungen": {
     fr: "Roue des rythmes interactive à 9 subdivisions",
@@ -9255,7 +9795,8 @@ registerColocatedPhrases({
     no: "Interaktivt rytmehjul med 9 underdelinger",
     el: "Διαδραστικός τροχός ρυθμού με 9 υποδιαιρέσεις",
     fi: "Interaktiivinen rytmipyörä ja 9 iskunjakoa",
-    pt: "Roda do ritmo interativa com 9 subdivisões"
+    pt: "Roda do ritmo interativa com 9 subdivisões",
+    ja: "9種類の分割を試せるリズムの輪"
   },
   "Auto-Tour": {
     fr: "Tour auto",
@@ -9272,7 +9813,8 @@ registerColocatedPhrases({
     no: "Auto-tur",
     el: "Αυτόματη περιήγηση",
     fi: "Automaattikierros",
-    pt: "Tour automático"
+    pt: "Tour automático",
+    ja: "自動で一周"
   },
   "Grundpuls": {
     fr: "Pulsation",
@@ -9289,7 +9831,8 @@ registerColocatedPhrases({
     no: "Grunnpuls",
     el: "Παλμός",
     fi: "Perussyke",
-    pt: "Pulso"
+    pt: "Pulso",
+    ja: "基本の拍"
   },
   "Tempo": {
     fr: "Tempo",
@@ -9306,7 +9849,8 @@ registerColocatedPhrases({
     no: "Tempo",
     el: "Τέμπο",
     fi: "Tempo",
-    pt: "Andamento"
+    pt: "Andamento",
+    ja: "テンポ"
   },
   "Tempo in BPM": {
     fr: "Tempo en BPM",
@@ -9323,7 +9867,8 @@ registerColocatedPhrases({
     no: "Tempo i BPM",
     el: "Τέμπο σε BPM",
     fi: "Tempo (BPM)",
-    pt: "Andamento em BPM"
+    pt: "Andamento em BPM",
+    ja: "テンポ（BPM）"
   },
   "Saite {n} ({name}) leer": {
     fr: "corde {n} ({name}) à vide",
@@ -9340,7 +9885,8 @@ registerColocatedPhrases({
     no: "Streng {n} ({name}) åpen",
     el: "χορδή {n} ({name}) ανοιχτή",
     fi: "kieli {n} ({name}) vapaana",
-    pt: "corda {n} ({name}) solta"
+    pt: "corda {n} ({name}) solta",
+    ja: "第{n}弦（{name}）開放弦"
   },
   "Saite {n} ({name}) Bund {f}": {
     fr: "corde {n} ({name}) case {f}",
@@ -9357,7 +9903,8 @@ registerColocatedPhrases({
     no: "Streng {n} ({name}) bånd {f}",
     el: "χορδή {n} ({name}), τάστο {f}",
     fi: "kieli {n} ({name}), nauha {f}",
-    pt: "corda {n} ({name}), casa {f}"
+    pt: "corda {n} ({name}), casa {f}",
+    ja: "第{n}弦（{name}）{f}フレット"
   },
   "Tippe Bünde oder Leersaiten an, dann steht der Griff hier als Tab.": {
     fr: "Touche des cases ou des cordes à vide pour voir l’accord ici en tablature.",
@@ -9374,7 +9921,8 @@ registerColocatedPhrases({
     no: "Trykk på bånd eller åpne strenger, så vises grepet her som tabulatur.",
     el: "Πάτησε τάστα ή ανοιχτές χορδές για να δεις εδώ τη συγχορδία ως ταμπλατούρα.",
     fi: "Napauta nauhoja tai vapaita kieliä, niin näet soinnun tässä tabulatuurina.",
-    pt: "Toque nas casas ou nas cordas soltas para ver o acorde aqui em tablatura."
+    pt: "Toque nas casas ou nas cordas soltas para ver o acorde aqui em tablatura.",
+    ja: "フレットか開放弦をタップすると、コードがここにタブ譜で表示されます。"
   },
   "Einzelner Ton": {
     fr: "Note seule",
@@ -9391,7 +9939,8 @@ registerColocatedPhrases({
     no: "Enkelttone",
     el: "Μεμονωμένη νότα",
     fi: "Yksittäinen sävel",
-    pt: "Nota isolada"
+    pt: "Nota isolada",
+    ja: "単音"
   },
   "Erst zusammen, dann einzeln": {
     fr: "D’abord ensemble, puis note par note",
@@ -9408,7 +9957,8 @@ registerColocatedPhrases({
     no: "Først sammen, så én og én",
     el: "Πρώτα μαζί, μετά μία μία",
     fi: "Ensin yhdessä, sitten yksitellen",
-    pt: "Primeiro juntas, depois uma a uma"
+    pt: "Primeiro juntas, depois uma a uma",
+    ja: "まず同時に、次に1音ずつ"
   },
   "Saite {n} ({name}) abgedämpft": {
     fr: "corde {n} ({name}) étouffée",
@@ -9425,7 +9975,8 @@ registerColocatedPhrases({
     no: "Streng {n} ({name}) dempet",
     el: "χορδή {n} ({name}) βουβή",
     fi: "kieli {n} ({name}) sammutettuna",
-    pt: "corda {n} ({name}) abafada"
+    pt: "corda {n} ({name}) abafada",
+    ja: "第{n}弦（{name}）ミュート"
   },
   "mittleres C": {
     fr: "Do central",
@@ -9442,7 +9993,8 @@ registerColocatedPhrases({
     no: "enstrøken C",
     el: "μεσαίο ντο",
     fi: "keski-C",
-    pt: "Dó central"
+    pt: "Dó central",
+    ja: "まん中のド"
   },
   "{notes} auf {beat}": {
     fr: "{notes} sur {beat}",
@@ -9459,7 +10011,8 @@ registerColocatedPhrases({
     no: "{notes} på {beat}",
     el: "{notes}, χτύπος: {beat}",
     fi: "{notes} iskulla {beat}",
-    pt: "{notes} em {beat}"
+    pt: "{notes} em {beat}",
+    ja: "{beat}に{notes}"
   },
   "Akkord {chord}. Rechte Hand: {right}. Linke Hand: {left}.": {
     fr: "Accord {chord}. Main droite : {right}. Main gauche : {left}.",
@@ -9476,7 +10029,8 @@ registerColocatedPhrases({
     no: "Akkord {chord}. Høyre hånd: {right}. Venstre hånd: {left}.",
     el: "Συγχορδία {chord}. Δεξί χέρι: {right}. Αριστερό χέρι: {left}.",
     fi: "{chord}-sointu. Oikea käsi: {right}. Vasen käsi: {left}.",
-    pt: "Acorde {chord}. Mão direita: {right}. Mão esquerda: {left}."
+    pt: "Acorde {chord}. Mão direita: {right}. Mão esquerda: {left}.",
+    ja: "{chord}のコード。右手：{right}。左手：{left}。"
   },
   "Akkord zeigen und anhören": {
     fr: "Afficher et écouter un accord",
@@ -9493,6 +10047,7 @@ registerColocatedPhrases({
     no: "Vis og hør akkord",
     el: "Δείξε και παίξε μια συγχορδία",
     fi: "Näytä ja kuuntele sointu",
-    pt: "Mostrar e ouvir um acorde"
+    pt: "Mostrar e ouvir um acorde",
+    ja: "コードを見て聴く"
   }
 });

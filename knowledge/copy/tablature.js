@@ -20,7 +20,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "1. Sex linjer, sex strängar",
     el: "1. Έξι γραμμές, έξι χορδές",
     fi: "1. Kuusi viivaa, kuusi kieltä",
-    pt: "1. Seis linhas, seis cordas"
+    pt: "1. Seis linhas, seis cordas",
+    ja: "1. 6本の線、6本の弦"
   }),
   sec1Chip: text({
     "de": "Hohe Saite oben",
@@ -39,7 +40,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Ljusa strängen överst",
     el: "Ψηλή χορδή επάνω",
     fi: "Korkea kieli ylhäällä",
-    pt: "Corda aguda em cima"
+    pt: "Corda aguda em cima",
+    ja: "高い弦が上"
   }),
   sec1Title: text({
     "de": "Ein Bild vom Griffbrett",
@@ -58,7 +60,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "En bild av greppbrädan",
     el: "Μια εικόνα της ταστιέρας",
     fi: "Kuva otelaudasta",
-    pt: "Um retrato do braço do violão"
+    pt: "Um retrato do braço do violão",
+    ja: "指板を絵にしたもの"
   }),
   sec1Lead: text({
     "de": "Eine <strong>Tabulatur</strong>, kurz <strong>Tab</strong>, zeigt dir, wo du auf der Gitarre greifst. Jede Linie steht für eine Saite: ganz oben die dünne, hohe <strong>e-Saite</strong>, ganz unten die dicke, tiefe <strong>E-Saite</strong>.",
@@ -77,7 +80,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "<strong>Tabulatur</strong>, kort <strong>tabb</strong>, visar var du ska sätta fingrarna på gitarren. Varje linje står för en sträng: överst den tunna, ljusa <strong>e-strängen</strong>, underst den tjocka, mörka <strong>E-strängen</strong>.",
     el: "Η <strong>ταμπλατούρα</strong> (<strong>tab</strong>) σου δείχνει πού πιάνεις στην κιθάρα. Κάθε γραμμή είναι μια χορδή: επάνω η λεπτή, ψηλή <strong>χορδή μι</strong>, κάτω η χοντρή, χαμηλή <strong>χορδή μι</strong>.",
     fi: "<strong>Tabulatuuri</strong> eli lyhyesti <strong>tabi</strong> näyttää, mihin asetat sormesi kitarassa. Jokainen viiva on yksi kieli: ohut, korkea <strong>e-kieli</strong> on ylimpänä, paksu, matala <strong>E-kieli</strong> alimpana.",
-    pt: "A <strong>tablatura</strong>, ou <strong>tab</strong>, mostra onde colocar os dedos no violão ou na guitarra. Cada linha representa uma corda: em cima, a <strong>corda Mi aguda (e)</strong>, fina; embaixo, a <strong>corda Mi grave (E)</strong>, grossa."
+    pt: "A <strong>tablatura</strong>, ou <strong>tab</strong>, mostra onde colocar os dedos no violão ou na guitarra. Cada linha representa uma corda: em cima, a <strong>corda Mi aguda (e)</strong>, fina; embaixo, a <strong>corda Mi grave (E)</strong>, grossa.",
+    ja: "<strong>タブラチュア</strong>、略して<strong>タブ譜</strong>は、ギターのどこを押さえるかを示します。1本の線が1本の弦です。細くて高い<strong>e弦（1弦）</strong>がいちばん上、太くて低い<strong>E弦（6弦）</strong>がいちばん下です。"
   }),
   sec1Memory: text({
     "de": "<strong>Merkbild:</strong> Leg die Gitarre flach auf den Schoß, die Saiten zeigen zur Decke. Von dir aus gesehen liegt die hohe e-Saite jetzt am weitesten weg, also oben, genau wie im Tab.",
@@ -96,7 +100,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "<strong>Tänk dig det så här:</strong> Lägg gitarren platt i knät med strängarna mot taket. Från där du sitter ligger den ljusa e-strängen nu längst bort, alltså överst, precis som i tabben.",
     el: "<strong>Φαντάσου το έτσι:</strong> Βάλε την κιθάρα ξαπλωμένη στα πόδια σου με τις χορδές προς το ταβάνι. Από εκεί που κάθεσαι, η ψηλή χορδή μι είναι τώρα η πιο μακρινή, άρα βρίσκεται επάνω, όπως ακριβώς στην ταμπλατούρα.",
     fi: "<strong>Kuvittele näin:</strong> Aseta kitara syliisi selälleen, kielet kattoa kohti. Sinusta katsottuna korkea e-kieli on nyt kauimpana, siis ylimpänä, aivan kuten tabulatuurissa.",
-    pt: "<strong>Imagine assim:</strong> deite o violão no colo, com as cordas viradas para o teto. Do seu ponto de vista, a corda Mi aguda fica agora mais longe, ou seja, em cima, igual à tablatura."
+    pt: "<strong>Imagine assim:</strong> deite o violão no colo, com as cordas viradas para o teto. Do seu ponto de vista, a corda Mi aguda fica agora mais longe, ou seja, em cima, igual à tablatura.",
+    ja: "<strong>思い浮かべてみましょう：</strong>ギターの弦を上に向けて、ひざの上に平らに置きます。高いe弦が自分からいちばん遠く、つまり上になります。タブ譜と同じです。"
   }),
   sec1FigTitle: text({
     "de": "C-Dur-Akkord: erst Ton für Ton, dann zusammen",
@@ -115,7 +120,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "C-durackord: först ton för ton, sedan tillsammans",
     el: "Συγχορδία C: νότα νότα και μετά όλες μαζί",
     fi: "C-duurisointu: sävel kerrallaan, sitten yhdessä",
-    pt: "Acorde de Dó maior: nota por nota e depois junto"
+    pt: "Acorde de Dó maior: nota por nota e depois junto",
+    ja: "Cメジャーコード：1音ずつ、次に同時に"
   }),
   sec1FigText: text({
     "de": "Von links: A-Saite im 3. Bund, D-Saite im 2. Bund, G-Saite leer, {h}-Saite im 1. Bund, hohe e-Saite leer. Ganz rechts klingen alle fünf gleichzeitig.",
@@ -134,7 +140,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Från vänster: A-strängen på band 3, D-strängen på band 2, lös G-sträng, {h}-strängen på band 1, lös ljus e-sträng. Längst till höger klingar alla fem samtidigt.",
     el: "Από αριστερά: χορδή λα στο τάστο 3, χορδή ρε στο τάστο 2, ανοιχτή χορδή σολ, χορδή {h} στο τάστο 1, ανοιχτή ψηλή χορδή μι. Τέρμα δεξιά ηχούν και οι πέντε μαζί.",
     fi: "Vasemmalta: A-kieli nauhalla 3, D-kieli nauhalla 2, vapaa G-kieli, {h}-kieli nauhalla 1, vapaa korkea e-kieli. Aivan oikealla kaikki viisi soivat yhtä aikaa.",
-    pt: "Da esquerda para a direita: corda Lá (A) na casa 3, corda Ré (D) na casa 2, corda Sol (G) solta, corda Si ({h}) na casa 1, corda Mi aguda (e) solta. No fim, à direita, as cinco soam ao mesmo tempo."
+    pt: "Da esquerda para a direita: corda Lá (A) na casa 3, corda Ré (D) na casa 2, corda Sol (G) solta, corda Si ({h}) na casa 1, corda Mi aguda (e) solta. No fim, à direita, as cinco soam ao mesmo tempo.",
+    ja: "左から：A弦の3フレット、D弦の2フレット、G弦の開放弦、{h}弦の1フレット、高いe弦の開放弦。右端では、5つすべてが同時に鳴ります。"
   }),
   sec1BtnSeq: text({
     "de": "Nacheinander",
@@ -153,7 +160,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "En i taget",
     el: "Μία μία",
     fi: "Peräkkäin",
-    pt: "Uma por uma"
+    pt: "Uma por uma",
+    ja: "1音ずつ"
   }),
   sec1BtnAll: text({
     "de": "Zusammen",
@@ -172,7 +180,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Tillsammans",
     el: "Μαζί",
     fi: "Yhtä aikaa",
-    pt: "Juntas"
+    pt: "Juntas",
+    ja: "同時に"
   }),
   sec1Points: [
     text({
@@ -192,7 +201,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "Bokstäverna till vänster är strängarnas namn. Många tabbar hoppar över dem.",
       el: "Τα γράμματα αριστερά είναι τα ονόματα των χορδών. Πολλές ταμπλατούρες τα παραλείπουν.",
       fi: "Vasemmalla olevat kirjaimet ovat kielten nimet. Monista tabulatuureista ne puuttuvat.",
-      pt: "As letras à esquerda são os nomes das cordas. Muitas tablaturas não as mostram."
+      pt: "As letras à esquerda são os nomes das cordas. Muitas tablaturas não as mostram.",
+      ja: "左の文字は弦の名前です。省略されているタブ譜もたくさんあります。"
     }),
     text({
       "de": "„TAB“ am Anfang sagt nur: Das hier ist eine Tabulatur, keine Notenzeile.",
@@ -211,7 +221,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "”TAB” i början säger bara att det här är tabulatur och inget notsystem med noter.",
       el: "Το «TAB» στην αρχή λέει μόνο ότι πρόκειται για ταμπλατούρα και όχι για πεντάγραμμο με νότες.",
       fi: "Alussa oleva ”TAB” kertoo vain, että kyseessä on tabulatuuri eikä nuottiviivasto.",
-      pt: "“TAB” no começo só avisa que se trata de uma tablatura, e não de uma pauta com notas."
+      pt: "“TAB” no começo só avisa que se trata de uma tablatura, e não de uma pauta com notas.",
+      ja: "始めの「TAB」は、音符の五線ではなくタブ譜だという印です。"
     })
   ],
   sec2Tag: text({
@@ -231,7 +242,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "2. Läsa siffror",
     el: "2. Ανάγνωση των αριθμών",
     fi: "2. Lukujen lukeminen",
-    pt: "2. Ler os números"
+    pt: "2. Ler os números",
+    ja: "2. 数字を読む"
   }),
   sec2Chip: text({
     "de": "Bund, nicht Finger",
@@ -250,7 +262,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Band, inte finger",
     el: "Τάστο, όχι δάχτυλο",
     fi: "Nauha, ei sormi",
-    pt: "Casa, não dedo"
+    pt: "Casa, não dedo",
+    ja: "指ではなくフレット"
   }),
   sec2Title: text({
     "de": "Jede Zahl ist ein Bund",
@@ -269,7 +282,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Varje siffra är ett band",
     el: "Κάθε αριθμός είναι ένα τάστο",
     fi: "Jokainen luku on nauha",
-    pt: "Cada número é uma casa"
+    pt: "Cada número é uma casa",
+    ja: "数字は1つ1つがフレット"
   }),
   sec2Lead: text({
     "de": "Die Zahl sagt dir, in welchem <strong>Bund</strong> du die Saite drückst. Bünde sind die Felder zwischen den Metallstäben am Hals. Gezählt wird vom Kopf der Gitarre aus.",
@@ -288,7 +302,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Siffran talar om på vilket <strong>band</strong> du trycker ner strängen. Banden är fälten mellan metallstavarna på halsen. Du räknar dem från gitarrens huvud.",
     el: "Ο αριθμός λέει σε ποιο <strong>τάστο</strong> πατάς τη χορδή. Τάστα λέμε τα διαστήματα ανάμεσα στα μεταλλικά ελάσματα του μπράτσου. Τα μετράς από την κεφαλή της κιθάρας.",
     fi: "Luku kertoo, miltä <strong>nauhalta</strong> painat kieltä. Nauhaväli on kaulan metallisten nauhojen väli, ja painat kieltä siinä. Laskeminen alkaa kitaran lavasta päin.",
-    pt: "O número mostra em qual <strong>casa</strong> pressionar a corda. As casas são os espaços entre as barrinhas de metal (trastes) do braço. Conte a partir da mão do violão, onde ficam as tarraxas."
+    pt: "O número mostra em qual <strong>casa</strong> pressionar a corda. As casas são os espaços entre as barrinhas de metal (trastes) do braço. Conte a partir da mão do violão, onde ficam as tarraxas.",
+    ja: "数字は、弦を押さえる<strong>フレット</strong>を示します。フレットは、ネックの上の金属の棒と棒の間です。ギターの頭のほうから数えます。"
   }),
   sec2Points: [
     text({
@@ -308,7 +323,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>3</strong> betyder: tryck på band 3. Vilket finger du tar står inte där.",
       el: "<strong>3</strong> σημαίνει: πάτα στο τάστο 3. Δεν λέει ποιο δάχτυλο θα χρησιμοποιήσεις.",
       fi: "<strong>3</strong> tarkoittaa: paina 3. nauhalta. Se ei kerro, mitä sormea käytät.",
-      pt: "<strong>3</strong> significa: pressione na casa 3. Não diz qual dedo usar."
+      pt: "<strong>3</strong> significa: pressione na casa 3. Não diz qual dedo usar.",
+      ja: "<strong>3</strong>は、3フレットを押さえるという意味です。どの指を使うかは示しません。"
     }),
     text({
       "de": "<strong>0</strong> heißt Leersaite: zupfen, ohne zu greifen.",
@@ -327,7 +343,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>0</strong> betyder lös sträng: knäpp utan att trycka.",
       el: "<strong>0</strong> σημαίνει ανοιχτή χορδή: τη χτυπάς χωρίς να πατάς.",
       fi: "<strong>0</strong> tarkoittaa vapaata kieltä: näppää sitä painamatta.",
-      pt: "<strong>0</strong> significa corda solta: toque sem pressionar."
+      pt: "<strong>0</strong> significa corda solta: toque sem pressionar.",
+      ja: "<strong>0</strong>は開放弦です。押さえずに弾きます。"
     }),
     text({
       "de": "<strong>x</strong> heißt abgedämpft: Du berührst die Saite nur, es klickt.",
@@ -346,7 +363,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>x</strong> betyder dämpad: du rör bara vid strängen, och det klickar.",
       el: "<strong>x</strong> σημαίνει βουβή: απλώς ακουμπάς τη χορδή και ακούγεται ένα «κλακ».",
       fi: "<strong>x</strong> tarkoittaa sammutettua: vain kosketat kieltä, ja se naksahtaa.",
-      pt: "<strong>x</strong> significa abafada: você só encosta na corda, e ela faz um clique."
+      pt: "<strong>x</strong> significa abafada: você só encosta na corda, e ela faz um clique.",
+      ja: "<strong>x</strong>はミュートです。弦に触れるだけで、「カツッ」と鳴ります。"
     }),
     text({
       "de": "<strong>Nebeneinander</strong> heißt nacheinander, von links nach rechts. <strong>Übereinander</strong> heißt gleichzeitig.",
@@ -365,7 +383,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>Bredvid varandra</strong> betyder efter varandra, från vänster till höger. <strong>Ovanför varandra</strong> betyder samtidigt.",
       el: "<strong>Δίπλα δίπλα</strong> σημαίνει το ένα μετά το άλλο, από αριστερά προς τα δεξιά. <strong>Το ένα πάνω από το άλλο</strong> σημαίνει ταυτόχρονα.",
       fi: "<strong>Vierekkäin</strong> tarkoittaa peräkkäin, vasemmalta oikealle. <strong>Päällekkäin</strong> tarkoittaa yhtä aikaa.",
-      pt: "<strong>Lado a lado</strong> significa uma nota depois da outra, da esquerda para a direita. <strong>Um sobre o outro</strong> significa ao mesmo tempo."
+      pt: "<strong>Lado a lado</strong> significa uma nota depois da outra, da esquerda para a direita. <strong>Um sobre o outro</strong> significa ao mesmo tempo.",
+      ja: "<strong>横に並んでいれば</strong>、左から右へ順番に弾きます。<strong>縦に重なっていれば</strong>、同時に弾きます。"
     }),
     text({
       "de": "Steht auf einer Linie keine Zahl, spielst du die Saite nicht.",
@@ -384,7 +403,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "Saknar en linje siffra spelar du inte den strängen.",
       el: "Αν σε μια γραμμή δεν υπάρχει αριθμός, αυτή τη χορδή δεν την παίζεις.",
       fi: "Jos viivalla ei ole lukua, et soita sitä kieltä.",
-      pt: "Se uma linha não tem número, essa corda não é tocada."
+      pt: "Se uma linha não tem número, essa corda não é tocada.",
+      ja: "数字のない線の弦は、弾きません。"
     })
   ],
   sec2FigTitle: text({
@@ -404,7 +424,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Ett kort riff att läsa med i",
     el: "Ένα σύντομο ριφ για να διαβάσεις μαζί",
     fi: "Lyhyt riffi luettavaksi mukana",
-    pt: "Um riff curto para acompanhar"
+    pt: "Um riff curto para acompanhar",
+    ja: "いっしょに読む短いリフ"
   }),
   sec2FigText: text({
     "de": "Es beginnt so: A-Saite zweimal leer, A-Saite im 3. Bund, D-Saite leer. Am Ende klingen zwei Saiten gleichzeitig. Die Markierung zeigt, wo du gerade bist.",
@@ -423,7 +444,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Det börjar så här: lös A-sträng två gånger, A-strängen på band 3, lös D-sträng. I slutet klingar två strängar samtidigt. Markören visar var du är.",
     el: "Ξεκινά έτσι: δύο φορές ανοιχτή χορδή λα, χορδή λα στο τάστο 3, ανοιχτή χορδή ρε. Στο τέλος ηχούν δύο χορδές μαζί. Η ένδειξη δείχνει πού βρίσκεσαι.",
     fi: "Se alkaa näin: vapaa A-kieli kahdesti, A-kieli nauhalla 3, vapaa D-kieli. Lopussa kaksi kieltä soi yhtä aikaa. Merkki näyttää, missä kohdassa ollaan.",
-    pt: "Ele começa assim: corda Lá (A) solta duas vezes, corda Lá na casa 3, corda Ré (D) solta. No final, duas cordas soam ao mesmo tempo. O marcador mostra onde você está."
+    pt: "Ele começa assim: corda Lá (A) solta duas vezes, corda Lá na casa 3, corda Ré (D) solta. No final, duas cordas soam ao mesmo tempo. O marcador mostra onde você está.",
+    ja: "始まりはこうです：A弦の開放弦を2回、A弦の3フレット、D弦の開放弦。最後は2本の弦が同時に鳴ります。今の位置は、動く印でわかります。"
   }),
   sec2Btn: text({
     "de": "Riff anhören",
@@ -442,7 +464,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Lyssna på riffet",
     el: "Άκου το ριφ",
     fi: "Kuuntele riffi",
-    pt: "Ouvir o riff"
+    pt: "Ouvir o riff",
+    ja: "リフを再生"
   }),
   sec3Tag: text({
     "de": "3. Tab, Griffbild oder Noten?",
@@ -461,7 +484,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "3. Tabb, greppbild eller noter?",
     el: "3. Ταμπλατούρα, διάγραμμα ή νότες;",
     fi: "3. Tabulatuuri, otekaavio vai nuotit?",
-    pt: "3. Tablatura, diagrama de acorde ou partitura?"
+    pt: "3. Tablatura, diagrama de acorde ou partitura?",
+    ja: "3. タブ譜、コードダイアグラム、五線譜？"
   }),
   sec3Chip: text({
     "de": "Drei Schreibweisen",
@@ -480,7 +504,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Tre skrivsätt",
     el: "Τρεις τρόποι γραφής",
     fi: "Kolme kirjoitustapaa",
-    pt: "Três formas de escrever"
+    pt: "Três formas de escrever",
+    ja: "3つの書き方"
   }),
   sec3Title: text({
     "de": "Dreimal derselbe a-Moll-Akkord",
@@ -499,7 +524,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Samma a-mollackord tre gånger",
     el: "Τρεις φορές η ίδια συγχορδία Am",
     fi: "Sama a-mollisointu kolmesti",
-    pt: "O mesmo acorde de Lá menor, três vezes"
+    pt: "O mesmo acorde de Lá menor, três vezes",
+    ja: "同じAマイナーコードを3通りで"
   }),
   sec3Lead: text({
     "de": "Tab und Noten zeigen den Akkord hier Ton für Ton, das Griffbild zeigt ihn auf einmal.",
@@ -518,7 +544,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Här visar tabben och noterna ackordet ton för ton. Greppbilden visar allt på en gång.",
     el: "Η ταμπλατούρα και οι νότες δείχνουν εδώ τη συγχορδία νότα νότα. Το διάγραμμα τη δείχνει ολόκληρη με μια ματιά.",
     fi: "Tabulatuurissa ja nuoteissa sointu on tässä sävel kerrallaan. Otekaavio näyttää sen kokonaan yhdellä kertaa.",
-    pt: "Aqui, a tablatura e a partitura mostram o acorde nota por nota. O diagrama mostra tudo de uma vez."
+    pt: "Aqui, a tablatura e a partitura mostram o acorde nota por nota. O diagrama mostra tudo de uma vez.",
+    ja: "ここでは、タブ譜と五線譜はコードを1音ずつ、コードダイアグラムは全体を一度に示しています。"
   }),
   sec3Btn: text({
     "de": "Anhören",
@@ -537,7 +564,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Lyssna",
     el: "Άκου",
     fi: "Kuuntele",
-    pt: "Ouvir"
+    pt: "Ouvir",
+    ja: "聴く"
   }),
   sec3TabTitle: text({
     "de": "Tab",
@@ -556,7 +584,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Tabb",
     el: "Ταμπλατούρα",
     fi: "Tabulatuuri",
-    pt: "Tablatura"
+    pt: "Tablatura",
+    ja: "タブ譜"
   }),
   sec3TabText: text({
     "de": "<strong>Zeigt</strong> Saite, Bund und Reihenfolge. <strong>Es fehlen</strong> die Tonnamen und oft der Rhythmus.",
@@ -575,7 +604,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "<strong>Visar</strong> sträng, band och ordning. <strong>Saknas:</strong> tonernas namn och ofta rytmen.",
     el: "<strong>Δείχνει</strong> χορδή, τάστο και σειρά. <strong>Λείπουν:</strong> τα ονόματα των νοτών και συχνά ο ρυθμός.",
     fi: "<strong>Näyttää</strong> kielen, nauhan ja järjestyksen. <strong>Puuttuu:</strong> sävelten nimet ja usein rytmi.",
-    pt: "<strong>Mostra</strong> corda, casa e ordem. <strong>Falta:</strong> o nome das notas e, muitas vezes, o ritmo."
+    pt: "<strong>Mostra</strong> corda, casa e ordem. <strong>Falta:</strong> o nome das notas e, muitas vezes, o ritmo.",
+    ja: "<strong>わかること：</strong>弦、フレット、順番。<strong>わからないこと：</strong>音の名前と、多くの場合はリズム。"
   }),
   sec3GripTitle: text({
     "de": "Griffbild",
@@ -594,7 +624,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Greppbild",
     el: "Διάγραμμα συγχορδίας",
     fi: "Otekaavio",
-    pt: "Diagrama de acorde"
+    pt: "Diagrama de acorde",
+    ja: "コードダイアグラム"
   }),
   sec3GripLabel: text({
     "de": "Griffbild a-Moll, von der tiefen E-Saite aus: nicht spielen, leer, 2. Bund, 2. Bund, 1. Bund, leer",
@@ -613,7 +644,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Greppbild för a-moll, från den mörka E-strängen: spela inte, lös, band 2, band 2, band 1, lös",
     el: "Διάγραμμα της Am, από τη χαμηλή χορδή μι: δεν παίζεται, ανοιχτή, τάστο 2, τάστο 2, τάστο 1, ανοιχτή",
     fi: "A-mollin otekaavio matalasta E-kielestä alkaen: ei soiteta, vapaa, nauha 2, nauha 2, nauha 1, vapaa",
-    pt: "Diagrama de Lá menor, a partir da corda Mi grave: não tocar, solta, casa 2, casa 2, casa 1, solta"
+    pt: "Diagrama de Lá menor, a partir da corda Mi grave: não tocar, solta, casa 2, casa 2, casa 1, solta",
+    ja: "Aマイナーのコードダイアグラム。低いE弦から：弾かない、開放弦、2フレット、2フレット、1フレット、開放弦"
   }),
   sec3GripText: text({
     "de": "<strong>Zeigt</strong> den ganzen Griff. Die Saiten stehen senkrecht, die tiefe E-Saite links, x heißt nicht spielen. <strong>Es fehlen</strong> Reihenfolge und Rhythmus.",
@@ -632,7 +664,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "<strong>Visar</strong> hela greppet. Strängarna går lodrätt med den mörka E-strängen till vänster, och x betyder spela inte. <strong>Saknas:</strong> ordning och rytm.",
     el: "<strong>Δείχνει</strong> ολόκληρο το σχήμα. Οι χορδές είναι κάθετες, αριστερά η χαμηλή μι, και το x σημαίνει ότι δεν παίζεται. <strong>Λείπουν:</strong> σειρά και ρυθμός.",
     fi: "<strong>Näyttää</strong> koko otteen. Kielet ovat pystysuorassa, matala E-kieli vasemmalla, ja x tarkoittaa, ettei kieltä soiteta. <strong>Puuttuu:</strong> järjestys ja rytmi.",
-    pt: "<strong>Mostra</strong> a posição completa. As cordas ficam na vertical, com a corda Mi grave à esquerda, e x significa não tocar. <strong>Falta:</strong> ordem e ritmo."
+    pt: "<strong>Mostra</strong> a posição completa. As cordas ficam na vertical, com a corda Mi grave à esquerda, e x significa não tocar. <strong>Falta:</strong> ordem e ritmo.",
+    ja: "<strong>わかること：</strong>押さえる形の全体。弦は縦に並び、左端が低いE弦、xは「弾かない」です。<strong>わからないこと：</strong>順番とリズム。"
   }),
   sec3NotesTitle: text({
     "de": "Noten",
@@ -651,7 +684,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Noter",
     el: "Νότες",
     fi: "Nuotit",
-    pt: "Notas"
+    pt: "Notas",
+    ja: "音符"
   }),
   sec3NotesText: text({
     "de": "<strong>Zeigen</strong> Tonhöhe und Dauer, für jedes Instrument. <strong>Es fehlt,</strong> auf welcher Saite du den Ton spielst.",
@@ -670,7 +704,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "<strong>Visar</strong> tonhöjd och längd, för alla instrument. <strong>Saknas:</strong> vilken sträng du spelar tonen på.",
     el: "<strong>Δείχνουν</strong> ύψος και διάρκεια, για κάθε όργανο. <strong>Λείπει:</strong> σε ποια χορδή παίζεις τη νότα.",
     fi: "<strong>Näyttävät</strong> sävelkorkeuden ja keston mille tahansa soittimelle. <strong>Puuttuu:</strong> millä kielellä sävel soitetaan.",
-    pt: "<strong>Mostra</strong> altura e duração, para qualquer instrumento. <strong>Falta:</strong> em qual corda tocar a nota."
+    pt: "<strong>Mostra</strong> altura e duração, para qualquer instrumento. <strong>Falta:</strong> em qual corda tocar a nota.",
+    ja: "<strong>わかること：</strong>音の高さと長さ。どの楽器でも使えます。<strong>わからないこと：</strong>どの弦で弾くか。"
   }),
   sec3Tool: text({
     "de": "Im Griffbrett siehst du jeden Griff auch als Tab. Tippe dort auf „Als Tab“.",
@@ -689,7 +724,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Greppbrädan visar också varje ackord som tabb. Tryck bara på ”Som tabb” där.",
     el: "Η ταστιέρα μπορεί να δείξει κάθε συγχορδία και ως ταμπλατούρα. Πάτησε εκεί «Ως ταμπλατούρα».",
     fi: "Otelauta-työkalu näyttää jokaisen soinnun myös tabulatuurina. Napauta siellä ”Tabulatuurina”.",
-    pt: "O braço do app também mostra qualquer acorde em tablatura. É só tocar em “Em tablatura”."
+    pt: "O braço do app também mostra qualquer acorde em tablatura. É só tocar em “Em tablatura”.",
+    ja: "指板では、どのコードもタブ譜で表示できます。「タブ譜で表示」をタップしてください。"
   }),
   sec4Tag: text({
     "de": "4. Rhythmus im Tab",
@@ -708,7 +744,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "4. Rytm i tabben",
     el: "4. Ο ρυθμός στην ταμπλατούρα",
     fi: "4. Rytmi tabulatuurissa",
-    pt: "4. Ritmo na tablatura"
+    pt: "4. Ritmo na tablatura",
+    ja: "4. タブ譜のリズム"
   }),
   sec4Chip: text({
     "de": "Mal da, mal nicht",
@@ -727,7 +764,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Ibland finns den, ibland inte",
     el: "Πότε υπάρχει, πότε όχι",
     fi: "Joskus mukana, joskus ei",
-    pt: "Às vezes tem, às vezes não"
+    pt: "Às vezes tem, às vezes não",
+    ja: "書かれていることも、いないことも"
   }),
   sec4Title: text({
     "de": "Gleiche Zahlen, anderer Rhythmus",
@@ -746,7 +784,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Samma siffror, annan rytm",
     el: "Ίδιοι αριθμοί, άλλος ρυθμός",
     fi: "Samat luvut, eri rytmi",
-    pt: "Mesmos números, ritmo diferente"
+    pt: "Mesmos números, ritmo diferente",
+    ja: "同じ数字、違うリズム"
   }),
   sec4Lead: text({
     "de": "Die Zahlen sagen dir, was du greifst, aber nicht, wie lange es klingt. Dafür findest du drei Lösungen:",
@@ -765,7 +804,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Siffrorna talar om vad du ska spela, men inte hur länge det ska klinga. Du möter tre lösningar:",
     el: "Οι αριθμοί σου λένε τι παίζεις, αλλά όχι πόσο κρατά. Θα συναντήσεις τρεις λύσεις:",
     fi: "Luvut kertovat, mitä soitat, mutta eivät, kuinka kauan. Kohtaat kolme ratkaisua:",
-    pt: "Os números dizem o que tocar, mas não quanto tempo dura. Você vai encontrar três soluções:"
+    pt: "Os números dizem o que tocar, mas não quanto tempo dura. Você vai encontrar três soluções:",
+    ja: "数字は何を弾くかを示しますが、どのくらいのばすかは示しません。書き方には3通りあります。"
   }),
   sec4Points: [
     text({
@@ -785,7 +825,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>Ingen rytm:</strong> Så ser många tabbar på nätet ut. Avståndet mellan siffrorna är på sin höjd en ledtråd.",
       el: "<strong>Χωρίς ρυθμό:</strong> Έτσι είναι πολλές ταμπλατούρες στο διαδίκτυο. Οι αποστάσεις ανάμεσα στους αριθμούς είναι το πολύ μια ένδειξη.",
       fi: "<strong>Ei rytmiä:</strong> Tällaisia monet internetin tabulatuurit ovat. Lukujen välit ovat korkeintaan vihje.",
-      pt: "<strong>Sem ritmo:</strong> muitas tablaturas da internet são assim. O espaço entre os números é, no máximo, uma pista."
+      pt: "<strong>Sem ritmo:</strong> muitas tablaturas da internet são assim. O espaço entre os números é, no máximo, uma pista.",
+      ja: "<strong>リズムなし：</strong>インターネットのタブ譜の多くがこの形です。数字の間隔は、せいぜい目安です。"
     }),
     text({
       "de": "<strong>Hälse am Tab:</strong> Striche und Balken stehen direkt an den Zahlen oder unter den Linien.",
@@ -804,7 +845,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>Skaft på tabben:</strong> Streck och balkar sitter direkt vid siffrorna eller under linjerna.",
       el: "<strong>Ουρές στην ταμπλατούρα:</strong> Οι γραμμούλες και οι δοκοί βρίσκονται δίπλα στους αριθμούς ή κάτω από τις γραμμές.",
       fi: "<strong>Varret tabulatuurissa:</strong> Varret ja palkit ovat suoraan luvuissa tai viivojen alla.",
-      pt: "<strong>Hastes na tablatura:</strong> traços e barras de ligação ficam junto aos números ou abaixo das linhas."
+      pt: "<strong>Hastes na tablatura:</strong> traços e barras de ligação ficam junto aos números ou abaixo das linhas.",
+      ja: "<strong>タブ譜に符尾：</strong>縦の棒と連桁が、数字のすぐそばか、線の下に付きます。"
     }),
     text({
       "de": "<strong>Noten darüber:</strong> Die Notenzeile zeigt den Rhythmus, der Tab den Griff.",
@@ -823,7 +865,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>Noter ovanför:</strong> Notsystemet visar rytmen, tabben visar var du spelar.",
       el: "<strong>Νότες από πάνω:</strong> Το πεντάγραμμο δείχνει τον ρυθμό και η ταμπλατούρα πού πιάνεις.",
       fi: "<strong>Nuotit yläpuolella:</strong> Nuottiviivasto näyttää rytmin, tabulatuuri soittokohdan.",
-      pt: "<strong>Partitura em cima:</strong> a pauta mostra o ritmo, e a tablatura mostra onde tocar."
+      pt: "<strong>Partitura em cima:</strong> a pauta mostra o ritmo, e a tablatura mostra onde tocar.",
+      ja: "<strong>上に五線譜：</strong>五線がリズムを、タブ譜が弾く場所を示します。"
     })
   ],
   sec4LegendTitle: text({
@@ -843,7 +886,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Så skriver Lauscher",
     el: "Έτσι τα γράφει ο Lauscher",
     fi: "Näin Lauscher kirjoittaa sen",
-    pt: "Como o Lauscher escreve"
+    pt: "Como o Lauscher escreve",
+    ja: "Lauscherの書き方"
   }),
   sec4LegendText: text({
     "de": "Von links: <strong>Viertel</strong> mit Hals, zwei <strong>Achtel</strong> mit Balken, <strong>Halbe</strong> mit Kreis und Hals, <strong>Ganze</strong> mit Kreis ohne Hals. Eine feste Regel gibt es nicht, andere Hefte schreiben es anders.",
@@ -862,7 +906,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Från vänster: <strong>fjärdedel</strong> med skaft, två <strong>åttondelar</strong> med balk, <strong>halvnot</strong> med ring och skaft, <strong>helnot</strong> med ring utan skaft. Det finns ingen fast regel, andra böcker skriver det annorlunda.",
     el: "Από αριστερά: <strong>τέταρτο</strong> με ουρά, δύο <strong>όγδοα</strong> με δοκό, <strong>μισό</strong> με κύκλο και ουρά, <strong>ολόκληρο</strong> με κύκλο χωρίς ουρά. Δεν υπάρχει σταθερός κανόνας και άλλα βιβλία τα γράφουν αλλιώς.",
     fi: "Vasemmalta: <strong>neljäsosanuotti</strong>, jossa on varsi, kaksi <strong>kahdeksasosanuottia</strong>, joilla on yhteinen palkki, <strong>puolinuotti</strong>, jossa on ympyrä ja varsi, <strong>kokonuotti</strong>, jossa on ympyrä ilman vartta. Vakiintunutta sääntöä ei ole, ja muissa kirjoissa se merkitään toisin.",
-    pt: "Da esquerda para a direita: <strong>semínima</strong> com haste, duas <strong>colcheias</strong> com barra de ligação, <strong>mínima</strong> com círculo e haste, <strong>semibreve</strong> com círculo e sem haste. Não existe regra fixa, e outros livros escrevem de outro jeito."
+    pt: "Da esquerda para a direita: <strong>semínima</strong> com haste, duas <strong>colcheias</strong> com barra de ligação, <strong>mínima</strong> com círculo e haste, <strong>semibreve</strong> com círculo e sem haste. Não existe regra fixa, e outros livros escrevem de outro jeito.",
+    ja: "左から：<strong>4分音符</strong>は縦の棒、2つの<strong>8分音符</strong>は連桁つき、<strong>2分音符</strong>は丸と棒、<strong>全音符</strong>は丸だけで棒なし。決まった規則はなく、本によって書き方が違います。"
   }),
   sec4ATitle: text({
     "de": "Rhythmus A",
@@ -881,7 +926,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Rytm A",
     el: "Ρυθμός A",
     fi: "Rytmi A",
-    pt: "Ritmo A"
+    pt: "Ritmo A",
+    ja: "リズムA"
   }),
   sec4AText: text({
     "de": "Zwei Viertel, zwei Achtel, eine Viertel.",
@@ -900,7 +946,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Två fjärdedelar, två åttondelar, en fjärdedel.",
     el: "Δύο τέταρτα, δύο όγδοα, ένα τέταρτο.",
     fi: "Kaksi neljäsosanuottia, kaksi kahdeksasosanuottia, yksi neljäsosanuotti.",
-    pt: "Duas semínimas, duas colcheias, uma semínima."
+    pt: "Duas semínimas, duas colcheias, uma semínima.",
+    ja: "4分音符2つ、8分音符2つ、4分音符1つ。"
   }),
   sec4ABtn: text({
     "de": "Rhythmus A anhören",
@@ -919,7 +966,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Lyssna på rytm A",
     el: "Άκου τον ρυθμό A",
     fi: "Kuuntele rytmi A",
-    pt: "Ouvir o ritmo A"
+    pt: "Ouvir o ritmo A",
+    ja: "リズムAを再生"
   }),
   sec4BTitle: text({
     "de": "Rhythmus B",
@@ -938,7 +986,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Rytm B",
     el: "Ρυθμός B",
     fi: "Rytmi B",
-    pt: "Ritmo B"
+    pt: "Ritmo B",
+    ja: "リズムB"
   }),
   sec4BText: text({
     "de": "Vier Achtel, dann eine Halbe.",
@@ -957,7 +1006,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Fyra åttondelar, sedan en halvnot.",
     el: "Τέσσερα όγδοα και μετά ένα μισό.",
     fi: "Neljä kahdeksasosanuottia, sitten puolinuotti.",
-    pt: "Quatro colcheias e depois uma mínima."
+    pt: "Quatro colcheias e depois uma mínima.",
+    ja: "8分音符4つ、そのあと2分音符。"
   }),
   sec4BBtn: text({
     "de": "Rhythmus B anhören",
@@ -976,7 +1026,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Lyssna på rytm B",
     el: "Άκου τον ρυθμό B",
     fi: "Kuuntele rytmi B",
-    pt: "Ouvir o ritmo B"
+    pt: "Ouvir o ritmo B",
+    ja: "リズムBを再生"
   }),
   sec4Tip: text({
     "de": "<strong>Tipp:</strong> Erst hören, dann spielen. Hast du den Klang im Ohr, musst du dem Tab nur noch die Griffe entnehmen.",
@@ -995,7 +1046,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "<strong>Tips:</strong> Lyssna först, spela sedan. När du har klangen i örat behöver tabben bara visa var du hittar den.",
     el: "<strong>Συμβουλή:</strong> Πρώτα άκου και μετά παίξε. Όταν έχεις τον ήχο στο αυτί, η ταμπλατούρα χρειάζεται μόνο να σου δείξει πού θα τον βρεις.",
     fi: "<strong>Vinkki:</strong> Kuuntele ensin, soita sitten. Kun sointi on korvassasi, tabulatuurin tarvitsee enää näyttää, mistä sen löydät.",
-    pt: "<strong>Dica:</strong> ouça primeiro, toque depois. Quando o som já está no ouvido, a tablatura só precisa mostrar onde ele fica."
+    pt: "<strong>Dica:</strong> ouça primeiro, toque depois. Quando o som já está no ouvido, a tablatura só precisa mostrar onde ele fica.",
+    ja: "<strong>コツ：</strong>まず聴いて、それから弾きましょう。響きが耳に入っていれば、タブ譜は場所を確かめるだけで済みます。"
   }),
   sec4Article: text({
     "de": "Artikel: Stimmt dieser Tab? →",
@@ -1014,7 +1066,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Artikel: Stämmer den här tabben? →",
     el: "Άρθρο: Είναι σωστή αυτή η ταμπλατούρα; →",
     fi: "Artikkeli: Onko tämä tabulatuuri oikein? →",
-    pt: "Artigo: Esta tablatura está certa? →"
+    pt: "Artigo: Esta tablatura está certa? →",
+    ja: "記事：このタブ譜は正しい？ →"
   }),
   sec5Tag: text({
     "de": "5. Spielzeichen",
@@ -1033,7 +1086,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "5. Speltecken",
     el: "5. Σύμβολα παιξίματος",
     fi: "5. Soittomerkit",
-    pt: "5. Sinais da tablatura"
+    pt: "5. Sinais da tablatura",
+    ja: "5. 奏法記号"
   }),
   sec5Chip: text({
     "de": "Gedruckt und im Internet",
@@ -1052,7 +1106,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "I tryck och på nätet",
     el: "Έντυπα και στο διαδίκτυο",
     fi: "Painettuna ja internetissä",
-    pt: "No papel e na internet"
+    pt: "No papel e na internet",
+    ja: "印刷譜とネット"
   }),
   sec5Title: text({
     "de": "Wie ein Ton gespielt wird",
@@ -1071,7 +1126,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Hur en ton spelas",
     el: "Πώς παίζεται μια νότα",
     fi: "Miten sävel soitetaan",
-    pt: "Como uma nota é tocada"
+    pt: "Como uma nota é tocada",
+    ja: "音の弾き方"
   }),
   sec5Lead: text({
     "de": "Zeichen an den Zahlen verraten die Spieltechnik. Oben siehst du jeweils das gedruckte Zeichen, neben dem Namen die Schreibweise in Internet-Tabs.",
@@ -1090,7 +1146,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Tecken vid siffrorna visar speltekniken. Bilden visar det tryckta tecknet, och bredvid namnet ser du hur tabbar på nätet skriver det.",
     el: "Τα σύμβολα δίπλα στους αριθμούς δείχνουν την τεχνική. Στην εικόνα βλέπεις το τυπωμένο σημάδι και δίπλα στο όνομα πώς το γράφουν οι ταμπλατούρες του διαδικτύου.",
     fi: "Lukujen merkit kertovat soittotavan. Kuvassa on painettu merkki, ja nimen vieressä näet, miten se kirjoitetaan nettitabulatuureissa.",
-    pt: "Sinais junto aos números indicam a técnica. A imagem mostra o sinal impresso, e ao lado do nome você vê como as tablaturas da internet o escrevem."
+    pt: "Sinais junto aos números indicam a técnica. A imagem mostra o sinal impresso, e ao lado do nome você vê como as tablaturas da internet o escrevem.",
+    ja: "数字のそばの記号は、奏法を示します。図は印刷譜の記号、名前の横はネットのタブ譜での書き方です。"
   }),
   sec5Hammer: text({
     "de": "Nur den ersten Ton zupfen. Für den zweiten schlägst du einen Finger auf die Saite.",
@@ -1109,7 +1166,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Knäpp bara den första tonen. Till den andra slår du ner ett finger på strängen.",
     el: "Χτύπα μόνο την πρώτη νότα. Για τη δεύτερη πέσε με ένα δάχτυλο πάνω στη χορδή.",
     fi: "Näppää vain ensimmäinen sävel. Toisen saat iskemällä sormen kielelle.",
-    pt: "Toque só a primeira nota. Para a segunda, martele um dedo na corda."
+    pt: "Toque só a primeira nota. Para a segunda, martele um dedo na corda.",
+    ja: "最初の音だけを弾きます。2つ目の音は、指で弦を上から叩いて鳴らします。"
   }),
   sec5Pull: text({
     "de": "Nur den ersten Ton zupfen. Dann ziehst du den Finger ab, und der tiefere Ton klingt.",
@@ -1128,7 +1186,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Knäpp bara den första tonen. Dra sedan bort fingret, så klingar den lägre tonen.",
     el: "Χτύπα μόνο την πρώτη νότα. Μετά τράβα το δάχτυλο και ηχεί η χαμηλότερη νότα.",
     fi: "Näppää vain ensimmäinen sävel. Vedä sitten sormi pois, niin alempi sävel soi.",
-    pt: "Toque só a primeira nota. Depois puxe o dedo da corda, e a nota mais grave soa."
+    pt: "Toque só a primeira nota. Depois puxe o dedo da corda, e a nota mais grave soa.",
+    ja: "最初の音だけを弾きます。そのあと指を離すと、低いほうの音が鳴ります。"
   }),
   sec5Slide: text({
     "de": "Der Finger rutscht auf der Saite zum nächsten Bund, aufwärts oder abwärts.",
@@ -1147,7 +1206,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Fingret glider längs strängen till nästa band, uppåt eller nedåt.",
     el: "Το δάχτυλο γλιστρά πάνω στη χορδή ως το επόμενο τάστο, προς τα πάνω ή προς τα κάτω.",
     fi: "Sormi liukuu kieltä pitkin seuraavalle nauhalle, ylös tai alas.",
-    pt: "O dedo desliza pela corda até a próxima casa, para cima ou para baixo."
+    pt: "O dedo desliza pela corda até a próxima casa, para cima ou para baixo.",
+    ja: "指を弦の上で、次のフレットまで上か下へ滑らせます。"
   }),
   sec5Bend: text({
     "de": "Die Saite zur Seite ziehen, bis der Ton höher klingt. ½ heißt: einen Halbton höher.",
@@ -1166,7 +1226,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Tryck strängen åt sidan tills tonen stiger. ½ betyder en halvton högre.",
     el: "Σπρώξε τη χορδή στο πλάι ώσπου να ανέβει η νότα. Το ½ σημαίνει ένα ημιτόνιο πιο ψηλά.",
     fi: "Työnnä kieltä sivulle, kunnes sävel nousee. ½ tarkoittaa puolisävelaskelta ylemmäs.",
-    pt: "Empurre a corda para o lado até a nota subir. ½ significa um semitom mais agudo."
+    pt: "Empurre a corda para o lado até a nota subir. ½ significa um semitom mais agudo.",
+    ja: "弦を横に押して、音を高くします。½は半音1つ分です。"
   }),
   sec5Vibrato: text({
     "de": "Der Greiffinger bewegt die Saite leicht, der Ton bebt.",
@@ -1185,7 +1246,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Greppfingret rör strängen lite, och tonen svajar.",
     el: "Το δάχτυλο στην ταστιέρα κουνά λίγο τη χορδή και η νότα τρέμει.",
     fi: "Otekäden sormi liikuttaa kieltä kevyesti, ja sävel värisee.",
-    pt: "O dedo que pressiona balança um pouco a corda, e a nota ondula."
+    pt: "O dedo que pressiona balança um pouco a corda, e a nota ondula.",
+    ja: "押さえている指で弦を軽く動かし、音を揺らします。"
   }),
   sec5Palm: text({
     "de": "Der Handballen liegt am Steg leicht auf den Saiten. Es klingt kurz und dumpf.",
@@ -1204,7 +1266,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Anslagshandens kant vilar lätt på strängarna vid stallet. Det låter kort och dovt.",
     el: "Το πλάι της παλάμης ακουμπά ελαφρά τις χορδές στη γέφυρα. Ο ήχος είναι κοφτός και πνιχτός.",
     fi: "Plektrakäden syrjä lepää kevyesti kielillä tallan kohdalla. Ääni on lyhyt ja vaimea.",
-    pt: "O lado da mão que toca descansa de leve sobre as cordas, junto ao cavalete. O som fica curto e abafado."
+    pt: "O lado da mão que toca descansa de leve sobre as cordas, junto ao cavalete. O som fica curto e abafado.",
+    ja: "弾くほうの手の側面を、ブリッジのところで弦に軽くのせます。短く、こもった音になります。"
   }),
   sec5MuteName: text({
     "de": "Abgedämpft",
@@ -1223,7 +1286,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Dämpad ton",
     el: "Βουβή νότα",
     fi: "Sammutettu sävel",
-    pt: "Nota abafada"
+    pt: "Nota abafada",
+    ja: "ミュート音"
   }),
   sec5Mute: text({
     "de": "Die Greifhand berührt die Saite nur. Es klickt, ohne klaren Ton.",
@@ -1242,7 +1306,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Grepphanden rör bara vid strängen. Du hör ett klick, ingen klar ton.",
     el: "Το χέρι στην ταστιέρα απλώς ακουμπά τη χορδή. Ακούς ένα «κλακ» και όχι καθαρή νότα.",
     fi: "Otekäsi vain koskettaa kieltä. Kuulet naksahduksen, et selkeää säveltä.",
-    pt: "A mão do braço só encosta na corda. Você ouve um clique, não uma nota clara."
+    pt: "A mão do braço só encosta na corda. Você ouve um clique, não uma nota clara.",
+    ja: "押さえるほうの手で弦に触れるだけです。はっきりした音ではなく、「カツッ」という音がします。"
   }),
   sec5Note: text({
     "de": "Internet-Tabs sind nicht einheitlich. Oft steht am Anfang oder Ende eine Zeichenerklärung.",
@@ -1261,7 +1326,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Tabbar på nätet är inte enhetliga. I början eller slutet finns ofta en teckenförklaring.",
     el: "Οι ταμπλατούρες του διαδικτύου δεν είναι όλες ίδιες. Συχνά υπάρχει υπόμνημα για τα σύμβολα στην αρχή ή στο τέλος.",
     fi: "Nettitabulatuurit eivät ole yhtenäisiä. Merkkien selitys on usein alussa tai lopussa.",
-    pt: "As tablaturas da internet não seguem um padrão único. Muitas vezes há uma legenda dos sinais no começo ou no fim."
+    pt: "As tablaturas da internet não seguem um padrão único. Muitas vezes há uma legenda dos sinais no começo ou no fim.",
+    ja: "ネットのタブ譜の書き方はまちまちです。始めか終わりに、記号の凡例が付いていることがよくあります。"
   }),
   sec6Tag: text({
     "de": "6. Stimmung und Kapodaster",
@@ -1280,7 +1346,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "6. Stämning och capo",
     el: "6. Κούρδισμα και καποτάστο",
     fi: "6. Viritys ja capo",
-    pt: "6. Afinação e capotraste"
+    pt: "6. Afinação e capotraste",
+    ja: "6. チューニングとカポ"
   }),
   sec6Chip: text({
     "de": "Steht meist am Anfang",
@@ -1299,7 +1366,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Står oftast i början",
     el: "Συνήθως στην αρχή",
     fi: "Yleensä alussa",
-    pt: "Costuma estar no começo"
+    pt: "Costuma estar no começo",
+    ja: "たいてい上に書かれている"
   }),
   sec6Title: text({
     "de": "Erst stimmen, dann greifen",
@@ -1318,7 +1386,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Stäm först, greppa sedan",
     el: "Πρώτα κούρδισε, μετά παίξε",
     fi: "Viritä ensin, soita sitten",
-    pt: "Primeiro afinar, depois tocar"
+    pt: "Primeiro afinar, depois tocar",
+    ja: "まず合わせて、それから弾く"
   }),
   sec6Lead: text({
     "de": "Steht nichts dabei, gilt die <strong>Standardstimmung</strong>, von tief nach hoch: E A D G {h} e. Eine andere Stimmung oder ein Kapodaster steht meist am Anfang des Tabs.",
@@ -1337,7 +1406,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Står inget angivet gäller <strong>standardstämning</strong>, från mörk till ljus: E A D G {h} e. En annan stämning eller ett capo står oftast i början av tabben.",
     el: "Αν δεν γράφει κάτι, ισχύει το <strong>κανονικό κούρδισμα</strong>, από τη χαμηλή προς την ψηλή χορδή: E A D G {h} e. Άλλο κούρδισμα ή καποτάστο γράφεται συνήθως στην αρχή της ταμπλατούρας.",
     fi: "Jos mitään ei ole merkitty, tabulatuuri käyttää <strong>perusviritystä</strong>, matalasta korkeaan: E A D G {h} e. Toisenlainen viritys tai capo merkitään yleensä tabulatuurin alkuun.",
-    pt: "Se não houver nenhuma indicação, vale a <strong>afinação padrão</strong>, do grave para o agudo: E A D G {h} e (Mi, Lá, Ré, Sol, Si, Mi). Outra afinação ou um capotraste costumam ser indicados no começo da tablatura."
+    pt: "Se não houver nenhuma indicação, vale a <strong>afinação padrão</strong>, do grave para o agudo: E A D G {h} e (Mi, Lá, Ré, Sol, Si, Mi). Outra afinação ou um capotraste costumam ser indicados no começo da tablatura.",
+    ja: "何も書かれていなければ、<strong>標準チューニング</strong>です。低いほうからE A D G {h} e。違うチューニングやカポは、たいていタブ譜の始めに書かれています。"
   }),
   sec6FigTitle: "Drop D",
   sec6FigText: text({
@@ -1357,7 +1427,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Den mörka E-strängen är stämd en helton lägre, till D. Då kan du spela tunga ackord på de tre mörkaste strängarna med bara ett finger.",
     el: "Η χαμηλή χορδή μι κατεβαίνει έναν τόνο, στο ρε. Έτσι παίζεις δυνατές συγχορδίες στις τρεις πιο χαμηλές χορδές με ένα μόνο δάχτυλο.",
     fi: "Matala E-kieli viritetään kokosävelaskel alemmas D:hen. Silloin voit soittaa kolmella alimmalla kielellä voimakkaita sointuja yhdellä sormella.",
-    pt: "A corda Mi grave é afinada um tom abaixo, em Ré. Assim, dá para tocar acordes cheios de força nas três cordas mais graves com um dedo só."
+    pt: "A corda Mi grave é afinada um tom abaixo, em Ré. Assim, dá para tocar acordes cheios de força nas três cordas mais graves com um dedo só.",
+    ja: "低いE弦を全音下げてDにします。いちばん低い3本の弦のパワーコードを、指1本で弾けるようになります。"
   }),
   sec6Points: [
     text({
@@ -1377,7 +1448,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>Med capo</strong> räknas siffrorna från capot: 0 är strängen från capot, 2 är det andra bandet efter det.",
       el: "<strong>Με καποτάστο</strong> οι αριθμοί μετρούν από το καποτάστο: το 0 είναι η χορδή από το καποτάστο και μετά, το 2 είναι το δεύτερο τάστο μετά από αυτό.",
       fi: "<strong>Capon kanssa</strong> luvut lasketaan caposta: 0 on capon kohdalta soiva kieli, 2 on toinen nauha sen jälkeen.",
-      pt: "<strong>Com capotraste,</strong> os números contam a partir dele: 0 é a corda a partir do capotraste, 2 é a segunda casa depois dele."
+      pt: "<strong>Com capotraste,</strong> os números contam a partir dele: 0 é a corda a partir do capotraste, 2 é a segunda casa depois dele.",
+      ja: "<strong>カポを付けたとき、</strong>数字はカポから数えます。0はカポから始まる弦、2はカポから2つ目のフレットです。"
     }),
     text({
       "de": "Sitzt der Kapo im 2. Bund, klingt alles zwei Halbtöne höher. Die Zahlen bleiben gleich.",
@@ -1396,7 +1468,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "Med capo på band 2 klingar allt två halvtoner högre. Siffrorna förblir desamma.",
       el: "Με το καποτάστο στο 2ο τάστο όλα ηχούν δύο ημιτόνια πιο ψηλά. Οι αριθμοί μένουν ίδιοι.",
       fi: "Kun capo on 2. nauhalla, kaikki kuulostaa kaksi puolisävelaskelta korkeammalta. Luvut pysyvät samoina.",
-      pt: "Com o capotraste na casa 2, tudo soa dois semitons mais agudo. Os números continuam os mesmos."
+      pt: "Com o capotraste na casa 2, tudo soa dois semitons mais agudo. Os números continuam os mesmos.",
+      ja: "カポを2フレットに付けると、すべてが半音2つ分高く響きます。数字はそのままです。"
     })
   ],
   sec7Tag: text({
@@ -1416,7 +1489,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "7. Bas och andra instrument",
     el: "7. Μπάσο και άλλα όργανα",
     fi: "7. Basso ja muut soittimet",
-    pt: "7. Baixo e outros instrumentos"
+    pt: "7. Baixo e outros instrumentos",
+    ja: "7. ベースとほかの楽器"
   }),
   sec7Chip: text({
     "de": "Linien = Saiten",
@@ -1435,7 +1509,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Linjer = strängar",
     el: "Γραμμές = χορδές",
     fi: "Viivat = kielet",
-    pt: "Linhas = cordas"
+    pt: "Linhas = cordas",
+    ja: "線＝弦"
   }),
   sec7Title: text({
     "de": "Vier Saiten, vier Linien",
@@ -1454,7 +1529,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Fyra strängar, fyra linjer",
     el: "Τέσσερις χορδές, τέσσερις γραμμές",
     fi: "Neljä kieltä, neljä viivaa",
-    pt: "Quatro cordas, quatro linhas"
+    pt: "Quatro cordas, quatro linhas",
+    ja: "4本の弦、4本の線"
   }),
   sec7Lead: text({
     "de": "Tabs gibt es für viele Zupfinstrumente, meist mit einer Linie je Saite. Beim <strong>Bass</strong> sind es vier: oben die hohe G-Saite, unten die tiefe E-Saite.",
@@ -1473,7 +1549,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Många knäppinstrument använder tabbar, oftast med en linje per sträng. En <strong>bastabb</strong> har fyra: överst den ljusa G-strängen, underst den mörka E-strängen.",
     el: "Ταμπλατούρα υπάρχει για πολλά νυκτά όργανα, συνήθως με μία γραμμή ανά χορδή. Στο <strong>μπάσο</strong> είναι τέσσερις: επάνω η ψηλή χορδή σολ, κάτω η χαμηλή χορδή μι.",
     fi: "Monilla näppäilysoittimilla käytetään tabulatuuria, yleensä yksi viiva kieltä kohti. <strong>Basson</strong> tabulatuurissa viivoja on neljä: korkea G-kieli ylimpänä, matala E-kieli alimpana.",
-    pt: "Muitos instrumentos de cordas dedilhadas usam tablatura, geralmente com uma linha por corda. A do <strong>baixo</strong> tem quatro: em cima a corda Sol (G), a mais aguda; embaixo a corda Mi (E), a mais grave."
+    pt: "Muitos instrumentos de cordas dedilhadas usam tablatura, geralmente com uma linha por corda. A do <strong>baixo</strong> tem quatro: em cima a corda Sol (G), a mais aguda; embaixo a corda Mi (E), a mais grave.",
+    ja: "弦をはじく楽器の多くで、タブ譜が使われます。たいてい、1本の線が1本の弦です。<strong>ベース</strong>のタブ譜には4本の線があり、いちばん上が高いG弦、いちばん下が低いE弦です。"
   }),
   sec7FigTitle: text({
     "de": "Basslauf in C-Dur",
@@ -1492,7 +1569,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Basgång i C-dur",
     el: "Γραμμή μπάσου σε Ντο μείζονα",
     fi: "Bassokuljetus C-duurissa",
-    pt: "Linha de baixo em Dó maior"
+    pt: "Linha de baixo em Dó maior",
+    ja: "ハ長調のベースライン"
   }),
   sec7FigText: text({
     "de": "Auf dem Handy hörst du die tiefen Töne mit Kopfhörern besser.",
@@ -1511,7 +1589,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "I mobilen hör du de låga tonerna bättre med hörlurar.",
     el: "Στο κινητό οι χαμηλές νότες ακούγονται καλύτερα με ακουστικά.",
     fi: "Puhelimella matalat sävelet kuulet paremmin kuulokkeilla.",
-    pt: "No celular, com fones, as notas graves ficam mais fáceis de ouvir."
+    pt: "No celular, com fones, as notas graves ficam mais fáceis de ouvir.",
+    ja: "スマートフォンでは、ヘッドホンを使うと低い音がよく聞こえます。"
   }),
   sec7Btn: text({
     "de": "Basslauf anhören",
@@ -1530,7 +1609,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Lyssna på basgången",
     el: "Άκου τη γραμμή του μπάσου",
     fi: "Kuuntele bassokuljetus",
-    pt: "Ouvir a linha de baixo"
+    pt: "Ouvir a linha de baixo",
+    ja: "ベースラインを再生"
   }),
   sec7Points: [
     text({
@@ -1550,7 +1630,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>Ukulele:</strong> också fyra linjer, nerifrån G C E A. G är oftast högt stämt, så den understa linjen är inte den mörkaste strängen.",
       el: "<strong>Γιουκαλίλι:</strong> κι αυτό με τέσσερις γραμμές, από κάτω G C E A. Η G κουρδίζεται συνήθως ψηλά, γι’ αυτό η κάτω γραμμή δεν είναι η πιο χαμηλή χορδή.",
       fi: "<strong>Ukulele:</strong> myös neljä viivaa, alhaalta G C E A. G viritetään yleensä korkeaksi, joten alin viiva ei ole matalin kieli.",
-      pt: "<strong>Ukulele:</strong> também quatro linhas, de baixo para cima G C E A (Sol, Dó, Mi, Lá). O Sol costuma ser afinado no agudo, então a linha de baixo não é a corda mais grave."
+      pt: "<strong>Ukulele:</strong> também quatro linhas, de baixo para cima G C E A (Sol, Dó, Mi, Lá). O Sol costuma ser afinado no agudo, então a linha de baixo não é a corda mais grave.",
+      ja: "<strong>ウクレレ：</strong>こちらも4本の線で、下からG C E A。Gはたいてい高く合わせるので、いちばん下の線がいちばん低い弦とは限りません。"
     }),
     text({
       "de": "<strong>Eine Oktave tiefer:</strong> Gitarre und Bass klingen eine Oktave tiefer, als ihre Noten geschrieben sind. Beim Tab spielt das keine Rolle, denn er zeigt den Griff.",
@@ -1569,7 +1650,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
       sv: "<strong>En oktav lägre:</strong> Gitarr och bas klingar en oktav lägre än noterna är skrivna. För tabbar spelar det ingen roll, eftersom de visar var du spelar.",
       el: "<strong>Μία οκτάβα πιο χαμηλά:</strong> Η κιθάρα και το μπάσο ηχούν μία οκτάβα πιο χαμηλά από τις γραμμένες νότες τους. Για την ταμπλατούρα δεν έχει σημασία, γιατί δείχνει πού πιάνεις.",
       fi: "<strong>Oktaavia matalampi:</strong> Kitara ja basso soivat oktaavia matalammalta kuin niiden nuotit on kirjoitettu. Tabulatuurissa sillä ei ole väliä, koska se näyttää soittokohdan.",
-      pt: "<strong>Uma oitava abaixo:</strong> violão, guitarra e baixo soam uma oitava abaixo do que está escrito na partitura. Para a tablatura isso não importa, porque ela mostra onde tocar."
+      pt: "<strong>Uma oitava abaixo:</strong> violão, guitarra e baixo soam uma oitava abaixo do que está escrito na partitura. Para a tablatura isso não importa, porque ela mostra onde tocar.",
+      ja: "<strong>1オクターブ低い：</strong>ギターとベースは、五線譜に書かれた音より1オクターブ低く響きます。タブ譜は弾く場所を示すので、違いはありません。"
     })
   ],
   linkTitle: text({
@@ -1589,7 +1671,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Tabbar för gitarr och bas",
     el: "Ταμπλατούρες για κιθάρα και μπάσο",
     fi: "Tabulatuurit kitaralle ja bassolle",
-    pt: "Tablaturas para violão, guitarra e baixo"
+    pt: "Tablaturas para violão, guitarra e baixo",
+    ja: "ギターとベースのタブ譜"
   }),
   linkText: text({
     "de": "Neben Noten gibt es die Tabulatur: Linien stehen für Saiten, Zahlen für Bünde.",
@@ -1608,7 +1691,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Förutom noter finns tabulatur: linjer står för strängar, siffror för band.",
     el: "Εκτός από τις νότες υπάρχει και η ταμπλατούρα: οι γραμμές είναι χορδές, οι αριθμοί είναι τάστα.",
     fi: "Nuottien lisäksi on tabulatuuri: viivat ovat kieliä, luvut nauhoja.",
-    pt: "Além da partitura, existe a tablatura: as linhas representam as cordas, e os números, as casas."
+    pt: "Além da partitura, existe a tablatura: as linhas representam as cordas, e os números, as casas.",
+    ja: "五線譜のほかに、タブ譜もあります。線は弦、数字はフレットを示します。"
   }),
   linkBtn: text({
     "de": "Wissen: Tabulatur →",
@@ -1627,6 +1711,7 @@ registerData("TABLATURE_REFERENCE_COPY", {
     sv: "Kunskap: Tabulatur →",
     el: "Γνώσεις: Ταμπλατούρα →",
     fi: "Tietopankki: Tabulatuuri →",
-    pt: "Teoria: Tablatura →"
+    pt: "Teoria: Tablatura →",
+    ja: "理論：タブ譜 →"
   })
 });

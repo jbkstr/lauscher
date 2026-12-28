@@ -20,7 +20,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     sv: "Guide • Solfège",
     el: "Οδηγός • Σολφέζ",
     fi: "Näin se toimii: Solmisaatio",
-    pt: "Como funciona • Solfejo"
+    pt: "Como funciona • Solfejo",
+    ja: "仕組み • 階名"
   }),
   title: text({
     "de": "So funktioniert das Solfège-Training",
@@ -39,7 +40,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     sv: "Så fungerar solfègeträningen",
     el: "Πώς λειτουργεί το λειτουργικό σολφέζ",
     fi: "Näin funktionaalinen solmisaatio toimii",
-    pt: "Como funciona o solfejo relativo"
+    pt: "Como funciona o solfejo relativo",
+    ja: "階名の練習の仕組み"
   }),
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
@@ -58,7 +60,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     sv: "Rörligt do bygger upp ditt relativa gehör i både dur och moll: du lär dig känna igen varje skalsteg (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te eller siffror) på dess egen spänning och dragning i tonarten.",
     el: "Το σχετικό σολφέζ (κινητό Do) χτίζει τη σχετική σου ακοή σε μείζονα και ελάσσονα: μαθαίνεις να αναγνωρίζεις κάθε βαθμίδα (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ή αριθμούς) από τη χαρακτηριστική της ένταση και έλξη μέσα στην τονικότητα.",
     fi: "Liikkuvan do:n solmisaatio rakentaa suhteellista sävelkorvaa duurissa ja mollissa: opit tunnistamaan jokaisen sävelasteen (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te tai asteiden numerot) sille ominaisesta jännitteestä ja vedosta sävellajissa.",
-    pt: "O solfejo relativo (dó móvel) desenvolve o ouvido relativo em maior e menor: você aprende a reconhecer cada grau da escala (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou números) pela tensão e pela atração próprias dele dentro da tonalidade."
+    pt: "O solfejo relativo (dó móvel) desenvolve o ouvido relativo em maior e menor: você aprende a reconhecer cada grau da escala (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou números) pela tensão e pela atração próprias dele dentro da tonalidade.",
+    ja: "移動ドの階名は、長調でも短調でも、相対的な音感を育てます。調の中のそれぞれの音（長調はド〜シ、短調はラ〜ソ、または音階の番号）を、その音ならではの緊張と引力で聴き分けられるようになります。"
   }),
   sections: html({
     de: `
@@ -518,6 +521,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>Ajudas, cantar junto, nomes &amp; prova</h4>
         <p>No alto, o botão <strong>Cantar junto</strong> (com pausa opcional para murmurar) convida você a cantar de volta até Do / 1, e <strong>BPM</strong> fica logo ao lado. Acima do teclado estão o <strong>selo da tonalidade</strong> (toque para ouvir a tríade da tônica maior ou menor), <strong>Tônica (Do)</strong> e <strong>Repetir a nota</strong>. Abaixo, o <strong>botão de repetição</strong> repete a nota-alvo a cada 3 segundos, e <strong>Só ouvir</strong> revela e resolve automaticamente. Alterne quando quiser entre <strong>sílabas</strong> e <strong>números</strong> (<code>1–7</code> / <code>♭3, ♭6, ♭7</code>) ou ative <strong>Avançar automaticamente</strong> nos <strong>Ajustes</strong>. E faça a <strong>prova de categoria</strong>: maior, menor, metades, maior &amp; menor misturados ou a sua tonalidade própria.</p>
+      </div>
+    `,
+    ja: `
+      <h3>1回の流れ</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. 調を示すカデンツ：</strong>短い進行で、調が耳に定まります。長調は<code>I – vi – IV – V</code>、短調は<code>i – VI – iv – V</code>です。</li>
+        <li><strong>2. 問題の音：</strong>短い間のあと、選んだ範囲の中から音が1つ鳴ります。</li>
+        <li><strong>3. 鍵盤で答える：</strong>使う鍵盤にだけ名前が付いています（長調：<em>ド–レ–ミ–ファ–ソ–ラ–シ–ド</em>、短調：<em>ラ–シ–ド–レ–ミ–ファ–ソ–ラ</em>、または<em>音階の番号</em>）。両端に1つずつ余分な鍵盤があり、使わない鍵盤は薄く表示されます。</li>
+        <li><strong>4. 間違えても静か、自然な解決：</strong>間違えた鍵盤は音を出さずに印が付くので、調の感覚が乱れません。正しい鍵盤は光り、主音へ自然に解決します（下半分の音、<code>ド〜ファ</code>は下へ、上半分の音、<code>ソ〜シ</code>は上へ。短調ではラ〜レが下へ、ミ〜ソが上へ）。</li>
+      </ul>
+
+      <h3>音階の音を歌う</h3>
+      <p>ここでは自分で歌います。カデンツのあとに表示された音階の音を、声で合わせましょう。Lauscherがマイクで聴き取ります。</p>
+
+      <h3>長調、短調、選んだ調（レベルの進み方）</h3>
+      <ul class="article-steps-list">
+        <li><strong>レベル1・2 – 音階の半分ずつ（4音）：</strong>鍵盤4つだけのやさしい始まりです。まず下半分（長調は<code>ド〜ファ</code>、短調はラ〜レ）、次に上半分（長調は<code>ソ〜ド</code>、短調はミ〜ラ）。調は<code>ハ長調</code>か<code>ハ短調</code>に固定です。</li>
+        <li><strong>レベル3・4 – 音階全体（1オクターブ）：</strong>7つの音すべてを、<code>ハ長調</code>／<code>ハ短調</code>に固定して（レベル3）、または練習中ずっと同じランダムな調で（レベル4）。</li>
+        <li><strong>レベル5・6 – 複数オクターブ：</strong>問題の音が、低いオクターブや高いオクターブにも移ります。<code>ハ長調</code>／<code>ハ短調</code>に固定（レベル5）、または1つのランダムな調で（レベル6）。</li>
+        <li><strong>レベル7・8 – 調の変化：</strong>1問解くたびに、新しい調へ移ります。まず1オクターブの中で（レベル7）、次に複数オクターブで（レベル8）。</li>
+        <li><strong>長調も短調も同じように：</strong>すべてのレベルを、長調と自然短音階の両方で練習できます。</li>
+        <li><strong>調を選ぶ（長調・短調）：</strong>長調か短調、12の調のどれか（またはランダム）、音階の範囲（<code>ド〜ファ</code>、<code>ソ〜ド</code>、<code>音階全体</code>）、音域を自由に選べます。始める前にも、練習中に右上の表示をタップしても変えられます。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>補助、いっしょに歌う、表示、テスト</h4>
+        <p>上の<strong>いっしょに歌う</strong>（ハミングの間も選べます）は、主音まで歌って戻るための誘いです。その横で<strong>BPM</strong>を変えられます。鍵盤の上には、<strong>調の表示</strong>（タップで主和音）、<strong>主音</strong>、<strong>音をもう一度</strong>があります。下の<strong>ループ</strong>は問題の音を3秒ごとに繰り返し、<strong>聴くだけ</strong>は自動で答えを表示して解決します。<strong>階名</strong>と<strong>番号</strong>（<code>1〜7</code>／<code>♭3、♭6、♭7</code>）、<strong>自動で次へ</strong>は、<strong>設定</strong>でいつでも切り替えられます。<strong>分野テスト</strong>では、長調、短調、音階の半分、長短の混合、自分で選んだ調を確かめられます。</p>
       </div>
     `
   })

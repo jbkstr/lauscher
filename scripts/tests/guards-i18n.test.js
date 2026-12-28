@@ -8,13 +8,57 @@
 // Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
 "use strict";
 
-const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt"];
+const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
 const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
 
 const placeholderKey = (s) => [...new Set([...String(s).matchAll(PLACEHOLDER_RE)].map(m => m[1]))].sort().join(",");
 const isLangMap = (o) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).filter(k => LANGS.includes(k)).length >= 3;
+
+// Zeichenvorrat einer WOFF2-Datei aus ihrer cmap-Tabelle (Formate 4 und 12)
+function readWoff2Codepoints(buf) {
+  let pos = 48;
+  const readBase128 = () => {
+    let value = 0;
+    for (;;) {
+      const byte = buf[pos++];
+      value = value * 128 + (byte & 0x7f);
+      if (!(byte & 0x80)) return value;
+    }
+  };
+  // Nummern der bekannten Tabellen laut WOFF2-Spezifikation: 0 = cmap, 10 = glyf, 11 = loca
+  let offset = 0, cmapAt = -1;
+  for (let n = buf.readUInt16BE(12); n > 0; n--) {
+    const flags = buf[pos++];
+    const tag = flags & 0x3f, version = flags >> 6;
+    if (tag === 0x3f) pos += 4;
+    const origLength = readBase128();
+    const isTransformed = tag === 10 || tag === 11 ? version !== 3 : version !== 0;
+    const length = isTransformed ? readBase128() : origLength;
+    if (tag === 0) cmapAt = offset;
+    offset += length;
+  }
+  const data = require("zlib").brotliDecompressSync(buf.subarray(pos, pos + buf.readUInt32BE(20)));
+  const cmap = data.subarray(cmapAt);
+  const covered = new Set();
+  for (let i = 0; i < cmap.readUInt16BE(2); i++) {
+    const sub = cmap.subarray(cmap.readUInt32BE(4 + i * 8 + 4));
+    const format = sub.readUInt16BE(0);
+    if (format === 12) {
+      for (let g = 0; g < sub.readUInt32BE(12); g++) {
+        for (let cp = sub.readUInt32BE(16 + g * 12); cp <= sub.readUInt32BE(20 + g * 12); cp++) covered.add(cp);
+      }
+    } else if (format === 4) {
+      const segX2 = sub.readUInt16BE(6);
+      for (let s = 0; s < segX2; s += 2) {
+        const end = sub.readUInt16BE(14 + s), start = sub.readUInt16BE(16 + segX2 + s);
+        for (let cp = start; cp <= end && cp < 0xffff; cp++) covered.add(cp);
+      }
+    }
+  }
+  return covered;
+}
 
 function collectLeaves(value, prefix, out) {
   if (typeof value === "string") out[prefix] = value;
@@ -392,6 +436,26 @@ module.exports = (t) => {
     }
     assert.ok(checked > 5000, `zu wenige Texte geprüft (${checked})`);
     assert.deepStrictEqual(issues, [], "„Weiter“-Pfeil zeigt gegen die Leserichtung (← verwenden):\n  " + issues.slice(0, 20).join("\n  "));
+  });
+
+  // Fehlt ein Zeichen in der Schrift, springt der Browser mitten im Wort auf eine Systemschrift.
+  t.test("Japanische Schrift deckt alle Zeichen der App-Texte ab", { tier: "fast", isolate: false }, () => {
+    const css = fs.readFileSync(path.join(ROOT, "css/tokens-themes.css"), "utf8");
+    const ranges = /LauscherSansJP-Medium\.woff2[^}]*?unicode-range:\s*([^;]+);/.exec(css)[1]
+      .split(",").map(r => r.trim().slice(2).split("-").map(hex => parseInt(hex, 16)));
+    const text = ["i18n/dist/lang-ja.js", "knowledge/dist/knowledge-ja.js"]
+      .map(rel => fs.readFileSync(path.join(ROOT, rel), "utf8")).join("");
+    const chars = [...new Set(text)];
+    const isCjk = cp => (cp >= 0x2E80 && cp <= 0x9FFF) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0xFF00 && cp <= 0xFFEF);
+    const japanese = chars.filter(char => isCjk(char.codePointAt(0)));
+    assert.ok(japanese.length > 1000, `zu wenige japanische Zeichen gefunden (${japanese.length})`);
+    const outside = japanese.filter(char => !ranges.some(([from, to]) => char.codePointAt(0) >= from && char.codePointAt(0) <= to));
+    assert.deepStrictEqual(outside, [], "Zeichen außerhalb von unicode-range in css/tokens-themes.css");
+    for (const style of ["Medium", "Bold"]) {
+      const covered = readWoff2Codepoints(fs.readFileSync(path.join(ROOT, `css/fonts/LauscherSansJP/LauscherSansJP-${style}.woff2`)));
+      const missing = japanese.filter(char => !covered.has(char.codePointAt(0)));
+      assert.deepStrictEqual(missing, [], `LauscherSansJP-${style}: Zeichen fehlen, scripts/build-japanese-font.py neu ausführen`);
+    }
   });
 };
 

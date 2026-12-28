@@ -309,4 +309,26 @@ registerCircle({
       "VI": "Submediante",
       "VII": "Subtônica"
     }
+  },
+  ja: {
+    "major": {
+      "I": "トニック",
+      "ii": "II度",
+      "iii": "III度",
+      "IV": "サブドミナント",
+      "V": "ドミナント",
+      "V7": "属七",
+      "vi": "平行短調",
+      "vii°": "導音（減）"
+    },
+    "minor": {
+      "i": "トニック",
+      "ii°": "II度（減）",
+      "III": "平行長調",
+      "iv": "サブドミナント",
+      "v": "自然短音階のV",
+      "V7": "和声短音階のV7",
+      "VI": "VI度",
+      "VII": "VII度"
+    }
   }}, "circleRoles");

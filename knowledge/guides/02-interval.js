@@ -20,7 +20,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     sv: "Guide • Intervall",
     el: "Οδηγός • Διαστήματα",
     fi: "Näin se toimii: Intervallit",
-    pt: "Como funciona • Intervalos"
+    pt: "Como funciona • Intervalos",
+    ja: "仕組み • 音程"
   }),
   title: text({
     "de": "So funktioniert das Intervalltraining",
@@ -39,7 +40,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     sv: "Så fungerar intervallträningen",
     el: "Πώς λειτουργεί η εξάσκηση στα διαστήματα",
     fi: "Näin intervalliharjoitus toimii",
-    pt: "Como funciona o treino de intervalos"
+    pt: "Como funciona o treino de intervalos",
+    ja: "音程の練習の仕組み"
   }),
   lead: text({
     "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es den eigenen Bereich <strong>Akkorde</strong>!)",
@@ -58,7 +60,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     sv: "Träna örat på rena tvåtonsavstånd: melodiskt uppåt, melodiskt nedåt, samtidigt som samklang och som ton över en liggande stråkmatta. I de melodiska övningarna och grundtonsövningarna byts starttonen varje omgång inom ett klart mellanregister på pianot. (Letar du efter hela ackord &amp; omvändningar? De har en egen modul: <strong>Ackord</strong>!)",
     el: "Εξάσκησε το αυτί σου σε καθαρές αποστάσεις δύο νοτών: ανιούσες, κατιούσες, ταυτόχρονες και πάνω από ένα κρατημένο χαλί εγχόρδων. Στις μελωδικές ασκήσεις και στο χαλί θεμέλιου η αρχική νότα αλλάζει σε κάθε γύρο, μέσα σε μια καθαρή μεσαία περιοχή του πιάνου. (Ψάχνεις ολόκληρες συγχορδίες και αναστροφές; Έχουν τη δική τους ενότητα, τις <strong>Συγχορδίες</strong>!)",
     fi: "Harjoitat korvaasi puhtailla kahden sävelen etäisyyksillä – melodisina ylös ja alas, yhtä aikaa soivina kaksisointuina ja sävelinä pitkän jousimaton päällä. Melodisissa ja perussävelmaton harjoituksissa lähtösävel vaihtuu joka kierroksella pianon selkeällä keskialueella. (Etsitkö kokonaisia sointuja ja käännöksiä? Niillä on oma <strong>Soinnut</strong>-osionsa!)",
-    pt: "Treine a distância entre duas notas: melódica ascendente, melódica descendente, harmônica (juntas) e notas sobre uma base de cordas contínua. Nos exercícios melódicos e com base, a nota inicial muda a cada rodada, sempre na região média e clara do piano. (Procura acordes completos &amp; inversões? Eles têm uma área própria: <strong>Acordes</strong>!)"
+    pt: "Treine a distância entre duas notas: melódica ascendente, melódica descendente, harmônica (juntas) e notas sobre uma base de cordas contínua. Nos exercícios melódicos e com base, a nota inicial muda a cada rodada, sempre na região média e clara do piano. (Procura acordes completos &amp; inversões? Eles têm uma área própria: <strong>Acordes</strong>!)",
+    ja: "2つの音の幅だけに集中して耳を育てます。順番に上がる音、順番に下がる音、同時に鳴る2音、ストリングスのパッドの上の音があります。順番に鳴る練習とパッドの練習では、最初の音が毎回、ピアノの中音域の中で変わります。（和音や転回形の練習は、<strong>コード</strong>の分野にあります！）"
   }),
   sections: html({
     de: `
@@ -1001,6 +1004,60 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>Cantar junto, comparar &amp; prova</h4>
         <p>O botão <strong>Cantar junto</strong>, no alto (com pausa opcional para murmurar), convida você a sentir a distância com a voz. Embaixo, <strong>Nota inicial</strong> toca de novo a primeira nota quando você quiser; depois de um erro, <strong>Sua escolha</strong> e <strong>Solução</strong> tocam os dois intervalos a partir da mesma nota inicial e na mesma direção. Use a <strong>repetição</strong> para tocar sem parar (ative <strong>Avançar automaticamente</strong> nos Ajustes para ir direto à próxima pergunta depois de um acerto), experimente <strong>Só ouvir</strong> para revisar com calma ou faça a <strong>prova de categoria</strong>: maior, menor, os dois misturados, cromática, por extensão ou na sua tonalidade própria.</p>
+      </div>
+    `,
+    ja: `
+      <h3>音程を聴く</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>旋律的音程（上行）</h5>
+          <p>2つの音が順番に上がります。1小節目がランダムな最初の音（<code>F3〜E4</code>）、2小節目で上への跳躍を答えます。</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>旋律的音程（下行）</h5>
+          <p>2つの音が順番に下がります。1小節目はランダムな高い音（<code>F#4〜F5</code>）から始まり、2小節目で下への跳躍を答えます。耳にとって手ごわい練習です！</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>和声的音程</h5>
+          <p>2つの音が同時に鳴ります。溶け合いとうなりに注目しましょう。正解すると、両方の音が表示されます（<code>C4 + G4</code>など）。</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>主音パッドの上の音程（ストリングス ➔ ピアノ）</h5>
+          <p>温かい<strong>ストリングスのパッド</strong>が、主音を鳴らし続けます。少しあとに、その上で<strong>ピアノ</strong>が問題の音を弾きます。<strong>主音パッド</strong>（標準50%）と<strong>音程</strong>の音量は、いつでも別々に調整できます。</p>
+        </div>
+      </div>
+
+      <h3>ほかの練習</h3>
+      <ul class="article-steps-list">
+        <li><strong>音の合い具合：</strong>持続音の上に、もう1つの音が鳴ります。低い、合っている、高いのどれでしょう？</li>
+        <li><strong>音程を読む：</strong>五線に2つの音符が表示されます。合う音程を選びます。</li>
+        <li><strong>音程を歌う：</strong>最初の音が鳴ったら、表示された音程を歌います。Lauscherがマイクで聴き取ります。</li>
+        <li><strong>音程を弾く：</strong>表示された音程を、キーボードか画面の鍵盤で弾きます。</li>
+      </ul>
+
+      <h3>レベル：長調、短調、範囲別、半音階、自由設定</h3>
+      <ul class="article-steps-list">
+        <li><strong>入門（長調のレベル1／短調1）：</strong>三和音の柱となる4つの音程。1度（<code>P1</code>）、長3度（長調の<code>M3</code>）または短3度（短調の<code>m3</code>）、完全5度（<code>P5</code>）、オクターブ（<code>P8</code>）です。</li>
+        <li><strong>下半分1〜4（長調のレベル2／短調2）：</strong>音階の下半分の4つの音程。1度（<code>P1</code>）、長2度（<code>M2</code>）、長3度または短3度（<code>M3</code> / <code>m3</code>）、完全4度（<code>P4</code>）です。</li>
+        <li><strong>上半分5〜8（長調のレベル3／短調3）：</strong>音階の上半分の4つの音程。完全5度（<code>P5</code>）、長6度または短6度（<code>M6</code> / <code>m6</code>）、長7度または短7度（<code>M7</code> / <code>m7</code>）、オクターブ（<code>P8</code>）です。</li>
+        <li><strong>音階全体（長調のレベル4／短調4）：</strong>1度からオクターブまで、長音階または自然短音階に含まれる8つの音程すべてです。</li>
+        <li><strong>範囲別：</strong>多くの試験と同じく、1度を除いた決まった範囲です。まず5度まで、次にオクターブまで、最後にトライトーンも加わります。</li>
+        <li><strong>レベル5 – 半音階：</strong>1度から長9度（<code>M9</code>）まで、15種類の音程すべて。長・短の音程とトライトーン（<code>TT</code>）を含みます。</li>
+        <li><strong>調とモードを選ぶ（音程カスタム練習）：</strong><strong>主音</strong>を固定する（<code>C</code>〜<code>B</code>）か<strong>ランダム</strong>にし、<strong>音階や教会旋法</strong>（<em>長音階／イオニア</em>、<em>自然・和声・旋律短音階</em>、<em>ドリア</em>、<em>フリジア</em>、<em>リディア</em>、<em>ミクソリディア</em>、<em>ロクリア</em>、<em>半音階</em>）と、<strong>範囲</strong>（<em>入門</em>、<em>1〜4</em>、<em>5〜8</em>、<em>1〜8</em>）を選びます。または、1度から長10度（<code>M10</code>）までの音程を、2〜8個自由に組み合わせられます。主音、音階、範囲は、練習中も右上の表示から変えられます。</li>
+      </ul>
+
+      <h3>音程の記号の仕組み</h3>
+      <ul class="article-steps-list">
+        <li><strong>文字＝種類（色合い）、数字＝音階上の距離（<code>1</code>〜<code>9</code>）：</strong>数字は、最初の音から音名を数えた数です（<code>1</code>＝1度、<code>2</code>＝2度、<code>3</code>＝3度…<code>9</code>＝9度）。前に付く文字が、半音の数をはっきりさせます。</li>
+        <li><strong><code>P</code>＝完全：</strong>1度（<code>P1</code>）、4度（<code>P4</code>）、5度（<code>P5</code>）、オクターブ（<code>P8</code>）に使います。完全音程には長・短の区別がなく、澄んだ響きで溶け合います。</li>
+        <li><strong><code>M</code>と<code>m</code>（国際式）、または<code>G</code>と<code>k</code>（ドイツ式）：</strong>2度（<code>2</code>）、3度（<code>3</code>）、6度（<code>6</code>）、7度（<code>7</code>）、9度（<code>9</code>）に使います。<br> – <strong>大文字の<code>M</code></strong>（<em>メジャー</em>、ドイツ式の<strong><code>G</code></strong>＝<em>Groß</em>）は「長」で、広く明るいほうです（<code>M3</code> / <code>G3</code>＝長3度、半音4つなど）。<br> – <strong>小文字の<code>m</code></strong>（<em>マイナー</em>、ドイツ式の<strong><code>k</code></strong>＝<em>klein</em>）は「短」で、いつも<strong>半音1つ狭く</strong>、温かく、または張りつめて響きます（<code>m3</code> / <code>k3</code>＝短3度、半音3つなど）。<code>m</code>と<code>M</code>の違いに注意しましょう。まったく違う響きです！</li>
+        <li><strong><code>TT</code>＝トライトーン：</strong>半音6つ分の緊張に満ちた音程です。<code>P4</code>と<code>P5</code>の間で、オクターブをちょうど半分に分けます。</li>
+      </ul>
+      <p><em>表記の切り替え：</em><strong>国際式（P / M / m）</strong>と<strong>ドイツ式（P / G / k）</strong>は、<strong>設定 → 音楽の表記 → 音程の記号</strong>で、いつでも切り替えられます。</p>
+
+      <div class="article-highlight-box">
+        <h4>いっしょに歌う、聴き比べる、テスト</h4>
+        <p>上の<strong>いっしょに歌う</strong>（ハミングの間も選べます）は、音の幅を声で感じるための誘いです。下の<strong>最初の音</strong>で、始まりの音をいつでも聴き直せます。間違えたときは、<strong>自分の答え</strong>と<strong>正解</strong>で、同じ最初の音から同じ向きに両方の音程を聴き比べられます。<strong>ループ</strong>で繰り返し（設定で<strong>自動で次へ</strong>をオンにすると、正解したらすぐ次の問題へ進みます）、<strong>聴くだけ</strong>でゆったり復習、<strong>分野テスト</strong>で、長調、短調、両方の混合、半音階、範囲別、または自分で選んだ調を確かめられます。</p>
       </div>
     `
   })

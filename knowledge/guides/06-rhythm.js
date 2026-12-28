@@ -20,7 +20,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     sv: "Guide • Rytm",
     el: "Οδηγός • Ρυθμός",
     fi: "Näin se toimii: Rytmi",
-    pt: "Como funciona • Ritmo"
+    pt: "Como funciona • Ritmo",
+    ja: "仕組み • リズム"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -39,7 +40,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     sv: "Så fungerar rytmträningen",
     el: "Πώς λειτουργεί η εξάσκηση στον ρυθμό",
     fi: "Näin rytmiharjoitus toimii",
-    pt: "Como funciona o treino de ritmo"
+    pt: "Como funciona o treino de ritmo",
+    ja: "リズムの練習の仕組み"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -58,7 +60,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid.",
     el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις.",
     fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa.",
-    pt: "Treine pulso e compasso, ditado rítmico, eco e leitura rítmica à primeira vista &amp; sensação de groove. Tudo escrito com clareza em uma pauta de percussão de uma linha, com andamento (BPM) ajustável na hora."
+    pt: "Treine pulso e compasso, ditado rítmico, eco e leitura rítmica à primeira vista &amp; sensação de groove. Tudo escrito com clareza em uma pauta de percussão de uma linha, com andamento (BPM) ajustável na hora.",
+    ja: "拍と拍子、リズム聴音、叩いて返す練習、楽譜を見て叩く練習、グルーヴの感覚を育てます。1本線の打楽器の譜で見やすく表示され、テンポ（BPM）はいつでも変えられます。"
   }),
   sections: html({
     de: `
@@ -348,6 +351,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>Dicas de prática &amp; prova de categoria</h4>
         <p>Comece <strong>Bater o ritmo</strong> com o <strong>clique ligado</strong>, em torno de 80–95 BPM, e ative <strong>Avançar automaticamente</strong> embaixo, à esquerda, se quiser. Quando seu pulso interno estiver firme, experimente o modo <strong>às cegas</strong>, <strong>bater pela partitura sem metrônomo</strong>, <strong>Só ouvir</strong> ou a <strong>prova de categoria</strong>.</p>
+      </div>
+    `,
+    ja: `
+      <h3>練習の一覧</h3>
+      <ul class="article-steps-list">
+        <li><strong>拍子：</strong>打楽器の2小節（<code>1</code>拍目にアクセント）を聴いて、<code>4/4</code>と<code>3/4</code>（レベル1）、<code>2/4</code>と<code>6/8</code>（レベル2）、変拍子の<code>5/4</code>と<code>7/8</code>（レベル3）を聴き分けます。<strong>4分音符の拍</strong>で、いつでも基準の拍を確かめられます。</li>
+        <li><strong>リズム聴音：</strong>1小節のカウントのあと、クラベスでリズムが鳴ります。レベル4までは、1つのリズムを1拍ずつ解きます。4分音符、8分音符、休符から、裏拍、3連符、16分音符、シンコペーションへ進みます。レベル5からは数小節を聴き、小節ごとに合う楽譜を選びます。<strong>メトロノーム（1–4）</strong>、<strong>拍をもう一度</strong>または<strong>小節をもう一度</strong>、<strong>自動で次へ</strong>が助けになります。</li>
+        <li><strong>拍とこだま：</strong>すべての枠が埋まるまで、拍に合わせて叩きます。進むと、拍子を答えたり、2小節をまねして返したりします。</li>
+        <li><strong>リズムを叩いて返す：</strong>Lauscherがカウントして手本を鳴らし、続けて<strong>タップパッド</strong>（または<code>スペースキー</code>）で叩いて返します。<strong>クリック：オン／オフ</strong>と<strong>手本を再生</strong>が助けになります。レベル4（<em>ブラインドモード</em>）では、叩く番の間、クリックが消えます。</li>
+        <li><strong>楽譜のリズムを叩く：</strong>ここには音のお手本がありません。五線のリズムを読み、1小節のカウントのあと、メトロノームに合わせて叩きます（レベル4：<em>メトロノームなし</em>）。</li>
+        <li><strong>タイムライン：</strong>叩いたあと、拍ごとに<code>ぴったり</code>、<code>惜しい</code>、<code>抜け</code>、<code>余分</code>のどれだったかがわかります。</li>
+        <li><strong>グルーヴ、アクセント、細かなタイミング：</strong>レベル1では<em>グルーヴの種類</em>（行進、バックビート、シンコペーション、スウィング、3対2）、レベル2では<em>カウベルの裏拍アクセント</em>（<code>1</code>〜<code>4と</code>）、レベル3では<em>細かなタイミング（±55 ms）</em>、レベル4では<em>上級のタイミング（±28 ms）</em>（前ノリ、ジャスト、後ノリ）を聴き分けます。</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>練習のコツと分野テスト</h4>
+        <p><strong>リズムを叩いて返す</strong>は、<strong>クリックをオン</strong>にして、80〜95 BPMほどから始めましょう。<strong>自動で次へ</strong>は左下で切り替えられます。拍が安定してきたら、<strong>ブラインドモード</strong>、<strong>メトロノームなしで楽譜のリズムを叩く</strong>練習、<strong>聴くだけ</strong>、<strong>分野テスト</strong>に挑戦しましょう。</p>
       </div>
     `
   })

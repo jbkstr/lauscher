@@ -20,7 +20,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     sv: "Guide • Melodier",
     el: "Οδηγός • Μελωδίες",
     fi: "Näin se toimii: Melodiat",
-    pt: "Como funciona • Melodias"
+    pt: "Como funciona • Melodias",
+    ja: "仕組み • メロディ"
   }),
   title: text({
     "de": "So funktioniert das Melodie-Training",
@@ -39,7 +40,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     sv: "Så fungerar meloditräningen",
     el: "Πώς λειτουργεί η εξάσκηση στις μελωδίες",
     fi: "Näin melodiaharjoitus toimii",
-    pt: "Como funciona o treino de melodias"
+    pt: "Como funciona o treino de melodias",
+    ja: "メロディの練習の仕組み"
   }),
   lead: text({
     "de": "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Nach einer kurzen Kadenz und einem Takt Einzähler hörst du eine Phrase und löst sie Ton für Ton. Dazu kommen Übungen zum Vergleichen, zum Heraushören einzelner Stimmen und zum Singen.",
@@ -58,7 +60,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     sv: "Kombinera ditt solfègeöra med riktig musikalisk frasering direkt i ett notsystem med fem linjer: efter en kort kadens och en takts inräkning hör du en fras och löser den ton för ton. I andra övningar jämför du fraser, följer enskilda stämmor och sjunger.",
     el: "Συνδύασε το αυτί του σολφέζ με αληθινές μουσικές φράσεις, κατευθείαν στο πεντάγραμμο: μετά από μια σύντομη πτώση και ένα μέτρο προμέτρημα ακούς μια φράση και τη λύνεις νότα νότα. Σε άλλες ασκήσεις συγκρίνεις φράσεις, ακολουθείς μία φωνή και τραγουδάς.",
     fi: "Yhdistät solmisaatiokorvasi oikeisiin musiikillisiin fraaseihin suoraan viiden viivan nuottiviivastolla: lyhyen kadenssin ja yhden tahdin sisäänlaskun jälkeen kuulet fraasin ja ratkaiset sen sävel kerrallaan. Muissa harjoituksissa vertaat fraaseja, seuraat yksittäisiä stemmoja ja laulat.",
-    pt: "Junte o ouvido de solfejo com frases musicais de verdade, direto na pauta de 5 linhas: depois de uma cadência curta e um compasso de contagem, você ouve uma frase e a resolve nota por nota. Outros exercícios são para comparar frases, seguir uma voz e cantar."
+    pt: "Junte o ouvido de solfejo com frases musicais de verdade, direto na pauta de 5 linhas: depois de uma cadência curta e um compasso de contagem, você ouve uma frase e a resolve nota por nota. Outros exercícios são para comparar frases, seguir uma voz e cantar.",
+    ja: "階名を聴き取る耳を、本物のフレーズと五線に結びつけます。短いカデンツと1小節のカウントのあとにフレーズが流れ、1音ずつ解いていきます。ほかの練習では、フレーズを比べたり、1つの声部を追ったり、歌ったりします。"
   }),
   sections: html({
     de: `
@@ -620,6 +623,39 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Frases de jazz:</strong> motivos curtos de jazz, de reconhecer e completar até o ditado em swing.</li>
         <li><strong>Cantar uma das vozes:</strong> ouça várias vozes e depois cante sozinho a que foi pedida. Só conta a ordem das alturas.</li>
         <li><strong>Cantar melodias:</strong> o Lauscher toca uma melodia curta, e você a repete cantando. O microfone dá retorno sobre cada nota.</li>
+      </ul>
+    `,
+    ja: `
+      <h3>メロディを耳で解く</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. カデンツ、カウント、五線：</strong>決まった4つのコード（<code>I – vi – IV – V</code>）で調が耳に定まり、1小節のカウントのあと、短いフレーズが五線に現れます。</li>
+        <li><strong>2. 選べる3つの形：</strong>分野の画面で、<strong>リズムつきのメロディ</strong>（音の長さは五線に表示され、高さだけを答える）、<strong>旋律聴音</strong>（鍵盤で高さを、<em>さらに</em>下で長さ（<code>1/8</code>、<code>1/4</code>、<code>1/4.</code>、<code>1/2</code>）を、好きな順番で答える）、<strong>均等（基礎）</strong>（均等な2分音符で、やさしく始める）から選びます。</li>
+        <li><strong>3. 五線の上で1音ずつ：</strong>1音が解けると、五線の下に<strong>階名</strong>（または音階の番号<code>1〜7</code>）が表示され、次の「？」へ進みます。</li>
+        <li><strong>4. もう一度聴く、音符をタップする：</strong><strong>▶ 再生</strong>をタップすると、解いた音を残したまま、フレーズ全体を何度でも聴けます。<strong>音をもう一度</strong>（または五線の、解いた音符や今の音符をタップ）では、その音だけを短い拍とともに聴けます。</li>
+      </ul>
+
+      <h3>レベル、調、操作</h3>
+      <ul class="article-steps-list">
+        <li><strong>レベル1 – ド〜ファ：</strong>音階の下半分（<code>ド、レ、ミ、ファ</code>）の短いフレーズ。</li>
+        <li><strong>レベル2 – ソ〜ド：</strong>緊張のある上半分（<code>ソ、ラ、シ、ド</code>）を中心にした短いフレーズ。</li>
+        <li><strong>レベル3 – 音階全体：</strong>7つの階名すべて（<code>ド</code>から<code>ド</code>まで）。</li>
+        <li><strong>レベル4 – 和声短音階：</strong>導音（<code>ソ♯</code>）をもつ短音階。</li>
+        <li><strong>レベル5・6 – 長いフレーズ：</strong>音の数が増え、三和音の跳躍も加わります。まず長調、次に和声短音階です。</li>
+        <li><strong>調と音域：</strong>レベル一覧の上で、<strong>ハ長調／ハ短調</strong>か<strong>ランダムな調</strong>、<strong>1オクターブ</strong>か<strong>複数オクターブ</strong>を選びます。進み具合は、組み合わせごとに別々に数えます。レベルにある「ほかに練習したもの」は、すでに練習したほかの組み合わせです。</li>
+        <li><strong>補助：</strong>五線の上で<strong>調</strong>、<strong>拍：オン／オフ</strong>、<strong>テンポ（BPM）</strong>を、下で<strong>主音</strong>、<strong>自動で次へ</strong>（左下）、<strong>聴くだけ</strong>、<strong>分野テスト</strong>を使えます。</li>
+      </ul>
+
+      <h3>フレーズを比べ、特徴を聴き取る</h3>
+      <p><strong>違いを見つける：</strong>AとBを比べます。レベル3では2拍ずつで1小節になります。レベル5で流れるのは1つだけ。左から数えて、楽譜の間違った音を見つけましょう。</p>
+      <p><strong>音楽の特徴：</strong>フレーズはだんだん強くなりますか、弱くなりますか？ 音のすき間からアーティキュレーションを、音の始まりの間隔から速さの変化を聴き取ります。長調か短調かは、最後の音の上の3度が手がかりです。</p>
+
+      <h3>複数の声部、ジャズ、歌</h3>
+      <ul class="article-steps-list">
+        <li><strong>声部を聴き取る：</strong>いくつかの声部が同時に鳴ります。指定された声部の楽譜を選びます。</li>
+        <li><strong>2つの問い：</strong>1つのフレーズを聴き、両方の問いに答えてから確認します。</li>
+        <li><strong>ジャズのフレーズ：</strong>短いジャズの動機を、聴き分け、続きを補い、最後はスウィングを書き取ります。</li>
+        <li><strong>声部を歌って返す：</strong>いくつかの声部を聴き、指定された声部だけを歌います。確かめるのは音の順番と高さだけです。</li>
+        <li><strong>メロディを歌う：</strong>Lauscherが鳴らす短いメロディを、歌って返します。マイクが1音ずつ確かめます。</li>
       </ul>
     `
   })

@@ -22,7 +22,8 @@ registerArticle({
     "sv": "Hur hittar du tonarten på gehör?",
     "el": "Πώς βρίσκεις την τονικότητα με το αυτί;",
     fi: "Miten sävellajin kuulee?",
-    pt: "Como descobrir a tonalidade de ouvido?"
+    pt: "Como descobrir a tonalidade de ouvido?",
+    ja: "耳で調を見つけるには？"
   }),
   subtitle: text({
     "de": "Den Grundton summen und Dur von Moll unterscheiden",
@@ -41,7 +42,8 @@ registerArticle({
     "sv": "Nynna grundtonen och hör skillnad på dur och moll",
     "el": "Σιγοτραγούδησε την τονική και ξεχώρισε τη μείζονα από την ελάσσονα",
     fi: "Hyräile kotisävel ja erota duuri mollista",
-    pt: "Murmure a nota de casa e distinga maior e menor"
+    pt: "Murmure a nota de casa e distinga maior e menor",
+    ja: "「家」の音をハミングして、長調と短調を聴き分ける"
   }),
   tag: text({
     "de": "Tonart hören",
@@ -60,7 +62,8 @@ registerArticle({
     "sv": "Hitta tonarten",
     "el": "Βρες την τονικότητα",
     fi: "Sävellajin kuuleminen",
-    pt: "Ouvir a tonalidade"
+    pt: "Ouvir a tonalidade",
+    ja: "調を見つける"
   }),
   render: articleBody(html({
     de: `
@@ -980,6 +983,60 @@ registerArticle({
         <p>Pause logo antes do fim de um verso do refrão. Murmure a nota com que você terminaria o verso. Procure-a no piano, tecla por tecla. Você não precisa de ouvido absoluto para isso. Monte sobre essa nota uma tríade maior e uma menor e compare cada uma com o ponto em que o refrão repousa.</p>
         <p>Teste um segundo ponto da música. Uma melodia também pode terminar na terça ou na quinta. Nem uma lista de todas as notas resolve sempre a dúvida: Dó maior e Lá menor natural têm as mesmas sete notas. O que conta é se você quer sempre voltar para Dó ou para Lá.</p>
         <p>As duas parecem possíveis? Alguns loops de acordes deixam a questão em aberto. E, se a nota de casa parece outra na estrofe e no refrão, talvez a tonalidade tenha mudado.</p>
+      </div>`,
+    ja: `
+      <div class="article-body finding-key">
+        <span class="k-card-tag tag-sage">聴く実験</span>
+        <h2>この旋律、どう終わらせる？</h2>
+        <p class="article-lead">フルートとピアノは、終わりの直前で止まります。気持ちよく終わる音を、ハミングしてみましょう。音の名前は、このあとでわかります。</p>
+
+        <div class="article-highlight-box">
+          <h3>自分の音と合わせる</h3>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-open">▶ 終わりのない旋律</button>
+          </div>
+          <p>ハミングを続けながら、この音を1つずつ鳴らしましょう。自分の音と同じなのは、どれですか？ 1オクターブ高くても低くてもかまいません。</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="D4">▶ D</button>
+            <button type="button" class="btn-tool" data-play-solo-note="E4">▶ E</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>どの音が「家」に感じる？</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>フルートはEで止まります。そのEをハミングし続けていましたか？ 全音1つ下がって、<strong>D</strong>にしてみましょう。着いた瞬間、ピアノの緊張がほどけるのを聴いてください。Dは<strong>主音</strong>、この調の「家」の音です。</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ 終わりを確かめる</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>メジャーかマイナーか</h3>
+        <p>2つの終わり方で、同じ「家」の音をハミングしましょう。フルートは、どちらもDに着きます。最後のコードの、いちばん高いピアノの音に注目してください。</p>
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-major">▶ ニ長調</button>
+          <button type="button" class="btn-tool" data-play-melody-demo="finding-key-first-minor">▶ ニ短調</button>
+        </div>
+        <p>F♯は、始まりにもう聞こえます。<strong>ニ長調</strong>の終わりでは、それが戻ってきます。2つ目の終わりでは、このF♯だけが半音下がってFになります。Dの上の長3度が、短3度に変わるのです。最後のコードの色は変わりますが、ハミングしている音は同じです。</p>
+
+        <div class="article-highlight-box">
+          <h3>今度は手がかりなしで</h3>
+          <p>フルートはEから始まります。最後はどこに着きたいですか？ 終わりの音をハミングして、楽器で探しましょう。最初のピアノのコードを、もう一度聴きます。メジャーですか、マイナーですか？</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-open">▶ 2つ目の旋律</button>
+          </div>
+          <details class="knowledge-card k-accordion">
+            <summary class="k-accordion-summary"><strong>調の答えを見る</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="k-accordion-body">
+              <p>フルートの最後の音G♯から、半音上がって<strong>A</strong>へ。ピアノは最初のコードに戻ります。A、C、Eは<strong>イ短調</strong>です。イ長調なら、CがC♯になります。</p>
+              <button type="button" class="btn-tool" data-play-melody-demo="finding-key-second-minor">▶ Aでいっしょにハミング</button>
+            </div>
+          </details>
+        </div>
+
+        <h3>曲で試してみる</h3>
+        <p>サビの1行が終わる直前で止めます。その行を終わらせたい音をハミングして、ピアノで1つずつ鍵盤を試して見つけましょう。絶対音感はいりません。その音の上にメジャーとマイナーの三和音を作り、サビが落ち着くところと、それぞれ比べてみましょう。</p>
+        <p>曲の別の場所でも試しましょう。メロディは、第3音や第5音で終わることもあります。使われている音をすべて並べても、まだ決められないことがあります。ハ長調とイ短調（自然短音階）は、同じ7つの音だからです。大切なのは、何度も帰りたくなるのがCかAかです。</p>
+        <p>どちらもありそう？ コードのループには、答えを開いたままにするものもあります。Aメロとサビで「家」に感じる音が違うなら、転調しているのかもしれません。</p>
       </div>`
   }))
 });
