@@ -1,16 +1,22 @@
 ---
 paths:
   - "js/profile.js"
+  - "js/profile-backup.js"
+  - "js/custom-theme-editor.js"
   - "js/state.js"
   - "js/catalogs.js"
   - "js/achievements.js"
   - "js/categories.js"
+  - "js/categories-progress.js"
+  - "js/categories-quickmix.js"
   - "js/practice-insights.js"
   - "js/practice-stats.js"
   - "js/practice-mix.js"
   - "js/onboarding.js"
   - "js/welcome-music.js"
   - "js/exam.js"
+  - "js/exam-setup.js"
+  - "js/exam-review.js"
 ---
 
 # Daten, Profil & Speicher

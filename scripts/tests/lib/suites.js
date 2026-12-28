@@ -51,11 +51,11 @@ const SUITES = {
   },
   "progress": {
     title: "Übungstage, Stufen-Stand, Auffrischen, Wochenziel & Schnellstart",
-    files: ["js/categories.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
+    files: ["js/categories.js", "js/categories-progress.js", "js/categories-intervals.js", "js/categories-quickmix.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
   },
   "daily-round": {
     title: "Tagesrunde, Hörpausen und Schlussmusik",
-    files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js", "js/listening-pause*.js"]
+    files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js", "js/listening-pause*.js", "js/audio-studio.js"]
   },
   "hearing-comparison": {
     title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung, Einstiege, Ergebnis und Nachhören)",
@@ -63,7 +63,7 @@ const SUITES = {
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
-    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js"]
+    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/exam-review.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]
   },
   "answers": {
     title: "Antwort-Auswertung aller Mechaniken",
@@ -143,7 +143,7 @@ const SUITES = {
   },
   "exam": {
     title: "Prüfungsmodus",
-    files: ["js/exam.js"]
+    files: ["js/exam.js", "js/exam-setup.js", "js/exam-review.js"]
   },
   "homework": {
     title: "Hausaufgaben- & Mix-Links, QR-Code",
@@ -155,11 +155,11 @@ const SUITES = {
   },
   "explorer": {
     title: "Entdecker-Modus & Eltern-PIN",
-    files: ["js/explorer.js"]
+    files: ["js/explorer.js", "js/categories-quickmix.js"]
   },
   "practice-mix": {
     title: "Gemerkte Übungen & Übe-Mixe",
-    files: ["js/practice-mix.js"]
+    files: ["js/practice-mix.js", "js/categories-quickmix.js"]
   },
   "learning-paths": {
     title: "Lernpfade",
@@ -171,7 +171,7 @@ const SUITES = {
   },
   "studio-mix": {
     title: "Studio-Übungen auf Band-Loops (DSP & Kern)",
-    files: ["js/studio-shared.js", "js/studio-eq.js", "js/studio-balance.js", "js/studio-reverb.js", "js/studio-comp.js", "js/soundstage.js", "audio.js"]
+    files: ["js/studio-shared.js", "js/studio-eq.js", "js/studio-balance.js", "js/studio-reverb.js", "js/studio-comp.js", "js/soundstage.js", "audio.js", "js/audio-studio.js"]
   },
   "intonation": {
     title: "Intonations-Trainer",
@@ -207,18 +207,18 @@ const SUITES = {
   },
   "a11y-focus": {
     title: "Fokus beim Seitenwechsel und Neuaufbau, Listentasten, Namen & Zustände",
-    files: ["js/a11y-focus.js", "js/exercise-stage.js", "js/profile.js"]
+    files: ["js/a11y-focus.js", "js/exercise-stage.js", "js/profile.js", "js/profile-dropdowns.js"]
   },
 
   // ---------- Daten & Profil ----------
   "profile": {
     title: "Profil, Sicherung, Migrationen & Speicherfehler",
-    files: ["js/profile.js", "js/catalogs.js", "js/hearing-comparison-storage.js", "js/state.js"]
+    files: ["js/profile.js", "js/profile-dropdowns.js", "js/profile-backup.js", "js/catalogs.js", "js/hearing-comparison-storage.js", "js/state.js"]
   },
   "practice-stats": {
     title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
-    files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/themes-mascot.js",
-      "js/onboarding.js", "js/reminders.js", "js/daily-round.js", "js/categories.js"]
+    files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/profile-backup.js", "js/themes-mascot.js",
+      "js/onboarding.js", "js/reminders.js", "js/daily-round.js", "js/categories.js", "js/categories-progress.js"]
   },
   "achievements": {
     title: "Meilensteine, Titel & Bonus-Themes",
@@ -226,7 +226,7 @@ const SUITES = {
   },
   "themes": {
     title: "Themes, Hell/Dunkel & eigene Farben",
-    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "index.html", "css/color-vision.css"]
+    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "js/custom-theme-editor.js", "index.html", "css/color-vision.css"]
   },
   "reminders": {
     title: "Lokale Übe-Erinnerungen",
@@ -280,7 +280,7 @@ const SUITES = {
   // ---------- Audio & Werkzeuge ----------
   "audio": {
     title: "Audio-Engine (Voice-Budget, Klavierklang, Raumklang)",
-    files: ["audio.js", "js/phrasing.js", "js/state.js"]
+    files: ["audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js", "js/phrasing.js", "js/state.js"]
   },
   "instrument-mix": {
     title: "Klangwahl merken und wechselndes Instrument je Aufgabe",
@@ -339,11 +339,11 @@ const SUITES = {
   },
   "tab-techniques": {
     title: "Technik-Klänge im Tab – Tonhöhenverlauf, gebundene Töne, Bending, Vibrato, gedämpfte Klänge",
-    files: ["audio.js", "js/tablature.js", "js/tab-phrases.js"]
+    files: ["audio.js", "js/audio-voices.js", "js/tablature.js", "js/tab-phrases.js"]
   },
   "warmup": {
     title: "Einsingen",
-    files: ["js/warmup.js"]
+    files: ["js/warmup.js", "js/audio-demos.js"]
   },
   "mascot": {
     title: "Maskottchen-Effekte",

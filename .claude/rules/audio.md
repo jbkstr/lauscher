@@ -1,6 +1,9 @@
 ---
 paths:
   - "audio.js"
+  - "js/audio-voices.js"
+  - "js/audio-demos.js"
+  - "js/audio-studio.js"
   - "js/playback.js"
   - "js/tuner.js"
   - "js/tuner-dsp.js"
