@@ -51,6 +51,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
   "art-nashville-number-system": "cadence",
   "art-gravity": "solfege",
   "art-functional": "solfege",
+  "art-kodaly-method": "solfege",
   "art-finding-key": "solfege",
   "art-matching-pitch": { category: "solfege", sectionId: "sing-degree" },
   "art-physics-waves": "interval",

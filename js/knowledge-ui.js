@@ -395,6 +395,7 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
       "art-music-history",
       "art-musical-genres",
       "art-functional",
+      "art-kodaly-method",
       "art-finding-key",
       "art-matching-pitch",
       "art-review-mistakes",
@@ -2108,6 +2109,60 @@ function buildFindingKeySteps(variant) {
   return steps.sort((a, b) => a.ms - b.ms);
 }
 
+// Hörbeispiele für den Kodály-Artikel: Ruf So–Mi, Pentatonik, Dur-Tonleiter und relatives Motiv.
+function buildKodalyDemoSteps(variant) {
+  if (variant === "somi") {
+    return [
+      { ms: 0, notes: ["G4"], dur: 0.56 },
+      { ms: 580, notes: ["E4"], dur: 0.9 }
+    ];
+  }
+  if (variant === "solasomi") {
+    return [
+      { ms: 0, notes: ["G4"], dur: 0.44 },
+      { ms: 460, notes: ["A4"], dur: 0.44 },
+      { ms: 920, notes: ["G4"], dur: 0.44 },
+      { ms: 1380, notes: ["E4"], dur: 0.9 }
+    ];
+  }
+  if (variant === "pentatonic") {
+    const notes = ["C4", "D4", "E4", "G4", "A4", "C5"];
+    return notes.map((note, i) => ({
+      ms: i * 440,
+      notes: [note],
+      dur: i === notes.length - 1 ? 0.95 : 0.42,
+      bass: (i === 0 || i === notes.length - 1) ? "C3" : null
+    }));
+  }
+  if (variant === "major") {
+    const notes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
+    return notes.map((note, i) => ({
+      ms: i * 380,
+      notes: [note],
+      dur: i === notes.length - 1 ? 0.95 : 0.36,
+      bass: (i === 0 || i === notes.length - 1) ? "C3" : null
+    }));
+  }
+  if (variant === "rel-c" || variant === "rel-f") {
+    const isF = variant === "rel-f";
+    const chord = isF ? ["F3", "A3", "C4"] : ["C3", "E3", "G3"];
+    const bass = isF ? "F2" : "C3";
+    const motif = isF
+      ? ["F4", "A4", "C5", "D5", "C5", "A4", "F4"]
+      : ["C4", "E4", "G4", "A4", "G4", "E4", "C4"];
+    const steps = [{ ms: 0, notes: chord, dur: 0.85, bass, mode: "cadence" }];
+    motif.forEach((note, i) => {
+      steps.push({
+        ms: 1050 + i * 380,
+        notes: [note],
+        dur: i === motif.length - 1 ? 0.95 : 0.36
+      });
+    });
+    return steps;
+  }
+  return [];
+}
+
 // Vier Einsen pro Hörversuch. Der Einstieg verschiebt nur den Ausschnitt, nicht den Takt.
 function buildDownbeatDemo(secondGroove, counted) {
   const beatMs = 600;
@@ -2584,6 +2639,8 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
         if (duration) followKnowledgeDemo(btn, currentId, baseAt, duration, beats * 60000 / band.bpm);
       } else if (kind.startsWith("finding-key-")) {
         playSteps(buildFindingKeySteps(kind.slice("finding-key-".length)));
+      } else if (kind.startsWith("kodaly-")) {
+        playSteps(buildKodalyDemoSteps(kind.slice("kodaly-".length)));
       } else if (kind === "downbeat-a" || kind === "downbeat-b") {
         const demo = buildDownbeatDemo(kind === "downbeat-b", btn.hasAttribute("data-counted"));
         audioEngine.playRhythmSequence(demo.drums, baseAt);

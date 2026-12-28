@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 28.12.2026, Claude 2 · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 28.12.2026, Gemini · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Gemini | Wissensartikel „Die Kodály-Methode“ (`34-kodaly-method.js`) mit Hörbeispielen (So–Mi, Pentatonik, Transposition, Rhythmussilben), Einbindung in Wissens-Hub und Solfège-CTA. In allen 21 Sprachen übersetzt und im Browser gemessen. | [169](https://github.com/jbkstr/lauscher/pull/169) |
 | 28.12.2026 | Claude 2 | „Heute nur hören“ und Hörpausen: Name des Klangs fast doppelt so groß, Lauschebär kleiner. In 21 Sprachen gemessen. | [168](https://github.com/jbkstr/lauscher/pull/168) |
 | 28.12.2026 | Claude 2 | Kurztest „Kannst du das schon?“ je Lernpfad-Etappe: prüft offene Übungen mit wenigen Aufgaben und hakt ab, was sitzt (`js/path-check.js`, Profilfeld `pathChecks`, Schema 28). Der Linktext wechselt je Etappe. In allen 21 Sprachen. | [166](https://github.com/jbkstr/lauscher/pull/166), [167](https://github.com/jbkstr/lauscher/pull/167) |
 | 28.12.2026 | Codex | Übungsköpfe in allen 16 Studio-Stufen korrigiert, Hinweise in allen 21 Sprachen. Screenshot-Bibliothek 3.2 mit 40 Motiven und 320 Aufnahmen (DE/EN). Die Store-Gestaltung folgt separat. | [165](https://github.com/jbkstr/lauscher/pull/165) |
 | 28.12.2026 | Claude 2 | Lernpfade erkennen Vorkenntnisse an: Eine sichere höhere Stufe erledigt niedrigere Stufen derselben Übung, wenn sie deren Stoff vollständig enthält (`LEARNING_PATH_INCLUDED_LEVELS`). In allen 21 Sprachen. | [164](https://github.com/jbkstr/lauscher/pull/164) |
-| 28.12.2026 | Claude 2 | Release 0.66.0-beta (Build 85) mit sieben neuen Sprachen. Vor dem Release überlaufende Beschriftungen auf Niederländisch, Arabisch und Japanisch behoben. 990 Logiktests, Audio-Audit, alle Übungen und das Textlayout in 21 Sprachen geprüft. | [163](https://github.com/jbkstr/lauscher/pull/163) |
 
 ## Gerade in Arbeit
 
