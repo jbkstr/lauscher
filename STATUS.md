@@ -18,7 +18,8 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+Codex · `codex/store-grafiken-build85` · Screenshot-Bibliothek 3.1 für Build 85 (DE/EN).
+288 Aufnahmen in vier Formaten geprüft, Melodiediktat und QR-Beispiel korrigiert, Studioübersicht und Shepard-Tonleiter ergänzt. Store-Gestaltung folgt separat.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -44,6 +45,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Größere Änderungen**
 
+- [ ] Lautstärke-Balance, Stufe 4 zeigt im Übungskopf „Tonpaar (Gleichzeitig)“ und fragt nach einem Intervall. Beschriftung der Band-Mix-Übungen prüfen, danach die Regler als eigenes Motiv aufnehmen.
 - [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
 
 **Übersetzungen**
@@ -57,7 +59,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## Fahrplan und Ideen
 
-- **Zeigen:** Roh-Screenshot-Bibliothek 3.0 ist da (`scripts/capture-screenshots.py`, 34 kuratierte Shots + Galerie). Offen sind neue Store-Grafiken (altes `build-store-graphics.py` entfernt) sowie kurze Showcase-Videos mit echtem App-Ton.
+- **Zeigen:** Roh-Screenshot-Bibliothek 3.1 (`scripts/capture-screenshots.py`, 36 Motive + Galerie). Offen sind neue Store-Grafiken und kurze Showcase-Videos mit echtem App-Ton.
 - **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell

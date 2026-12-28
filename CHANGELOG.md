@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- Screenshot library 3.1 adds the band mixing overview and the three layers of the Shepard scale. The melody dictation example now shows feedback for the second of four bars.
+
 ## 0.66.0-beta (Build 85) – 2026-12-28
 
 **Added**
