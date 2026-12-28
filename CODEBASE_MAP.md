@@ -114,19 +114,22 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–435` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5230 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5233 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L612), `#viewCategory` (L905), `#viewPaths` (L912), `#viewPathDetail` (L915), `#viewCategoryHelp` (L922), `#viewExamSetup` (L929), `#viewTools` (L936), `#viewKnowledge` (L1085), `#viewKnowledgeDetail` (L1534), `#viewSpace` (L1541), `#viewExercise` (L1766), `#viewExamResult` (L2052), `#viewWarmup` (L2059), `#viewMetronome` (L2160), `#viewTuner` (L2295), `#viewFreeplay` (L2383), `#viewFretboard` (L2485), `#viewCircle` (L2663), `#viewCapo` (L2670), `#viewNashville` (L2677), `#viewDrone` (L2698), `#viewTranspose` (L2797), `#viewPianoGuide` (L2804)
 - **Modals:** `#exerciseTutorialBackdrop` (L2030), `#mixerBackdrop` (L3021), `#settingsBackdrop` (L3172), `#breakReminderBackdrop` (L4100), `#themeUnlockBackdrop` (L4117), `#homeworkShareBackdrop` (L4136), `#homeworkStartBackdrop` (L4180), `#settingsReceiveBackdrop` (L4204), `#whySoundBackdrop` (L4228), `#hearingComparisonBackdrop` (L4247), `#dailyRoundBackdrop` (L4288), `#explorerPinBackdrop` (L4364), `#accountSheetBackdrop` (L4404), `#profileImportBackdrop` (L4687), `#aboutBackdrop` (L4739)
 - **Kern-Anker:** `#startupSplash` (L159), `#welcomeOnboarding` (L198), `#exerciseModuleCard` (L1793), `#bottomNav` (L2951), `#a11yAnnouncer` (L5033)
-- **Skript-Ladeliste:** ab `L171` (176 `<script>`-Tags)
+- **Skript-Ladeliste:** ab `L171` (179 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
 - **`js/mascot-fx.js`** (482 Z.): `MASCOT_FX_ANCHORS` (L27), `getMascotFxPoseKey` (L457), `getMascotFxAnchor` (L461), `renderMascotFx` (L466), `renderSplashMascotFx` (L471), `playMascotFxResonance` (L476), `playMascotFxNod` (L480)
 - **`js/icons.js`** (388 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L353), `hydrateLauscherIcons` (L363)
 - **`js/phrasing.js`** (242 Z.): `phraseSampleLevel` (L32), `intervalPhrasing` (L58), `intervalNoteOptions` (L64), `phraseRoomResponse` (L72), `intervalRoomDb` (L97), `intervalLevelDb` (L107), `sequencePhrasing` (L121)
-- **`audio.js`** (5990 Z.): `triRand01` (L19), `safeStopAudioNode` (L27), `buildPitchCurve` (L137), `buildNativeReverbIR` (L248), `buildLoopedPinkNoiseBuffer` (L306), `buildWhiteNoiseBuffer` (L351), `startSamplePackBundleLoading` (L5943)
+- **`js/audio-voices.js`** (1091 Z.): `triRand01` (L14), `safeStopAudioNode` (L22), `safeDisconnectAudioNode` (L30), `buildPitchCurve` (L132), `buildNativeReverbIR` (L243), `buildLoopedPinkNoiseBuffer` (L301), `buildWhiteNoiseBuffer` (L346)
+- **`audio.js`** (2348 Z.): `AudioEngine` (L20), `getSamplePackPlaceholder` (L2255), `hasSamplePackBundlePlaceholder` (L2260), `ensureSamplePackBundleLoaded` (L2264), `startSamplePackBundleLoading` (L2301), `isSamplePackBundlePending` (L2315), `waitForSamplePackBundle` (L2319)
+- **`js/audio-demos.js`** (1266 Z.): –
+- **`js/audio-studio.js`** (1318 Z.): `CLOSING_MUSIC_TRACKS` (L15), `evenOutSwell` (L25), `CLOSING_MUSIC_PERC_LEVELS` (L35)
 - **`i18n.js`** (1140 Z.): `registerLanguageBundle` (L276), `registerColocatedStatic` (L313), `registerColocatedQuotes` (L329), `registerColocatedTables` (L347), `registerColocatedPhrases` (L368), `applyFrenchTypography` (L388), `applyKoreanTypography` (L423)
 - **`knowledge.js`** (2141 Z.): `registerKnowledgeBundle` (L9), `loadSingleKnowledgeLangScript` (L36), `pickLocalizedKnowledgeData` (L108), `renderRelatedArticleLink` (L124), `renderMusicalFormDemo` (L131), `renderMusicalFormArticle` (L144), `renderMusicHistoryArticle` (L193)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)

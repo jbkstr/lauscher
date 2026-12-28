@@ -55,7 +55,7 @@ const SUITES = {
   },
   "daily-round": {
     title: "Tagesrunde, Hörpausen und Schlussmusik",
-    files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js", "js/listening-pause*.js"]
+    files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js", "js/listening-pause*.js", "js/audio-studio.js"]
   },
   "hearing-comparison": {
     title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung, Einstiege, Ergebnis und Nachhören)",
@@ -63,7 +63,7 @@ const SUITES = {
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
-    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js"]
+    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]
   },
   "answers": {
     title: "Antwort-Auswertung aller Mechaniken",
@@ -171,7 +171,7 @@ const SUITES = {
   },
   "studio-mix": {
     title: "Studio-Übungen auf Band-Loops (DSP & Kern)",
-    files: ["js/studio-shared.js", "js/studio-eq.js", "js/studio-balance.js", "js/studio-reverb.js", "js/studio-comp.js", "js/soundstage.js", "audio.js"]
+    files: ["js/studio-shared.js", "js/studio-eq.js", "js/studio-balance.js", "js/studio-reverb.js", "js/studio-comp.js", "js/soundstage.js", "audio.js", "js/audio-studio.js"]
   },
   "intonation": {
     title: "Intonations-Trainer",
@@ -280,7 +280,7 @@ const SUITES = {
   // ---------- Audio & Werkzeuge ----------
   "audio": {
     title: "Audio-Engine (Voice-Budget, Klavierklang, Raumklang)",
-    files: ["audio.js", "js/phrasing.js", "js/state.js"]
+    files: ["audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js", "js/phrasing.js", "js/state.js"]
   },
   "instrument-mix": {
     title: "Klangwahl merken und wechselndes Instrument je Aufgabe",
@@ -339,11 +339,11 @@ const SUITES = {
   },
   "tab-techniques": {
     title: "Technik-Klänge im Tab – Tonhöhenverlauf, gebundene Töne, Bending, Vibrato, gedämpfte Klänge",
-    files: ["audio.js", "js/tablature.js", "js/tab-phrases.js"]
+    files: ["audio.js", "js/audio-voices.js", "js/tablature.js", "js/tab-phrases.js"]
   },
   "warmup": {
     title: "Einsingen",
-    files: ["js/warmup.js"]
+    files: ["js/warmup.js", "js/audio-demos.js"]
   },
   "mascot": {
     title: "Maskottchen-Effekte",

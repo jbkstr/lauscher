@@ -18,9 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
-
-Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
+- **Monolithen aufteilen** (`code_refactoring_recommendations`): Fertig: `audio.js` (`audio-voices`, `audio-demos`, `audio-studio`). Offen: `js/categories.js`, `js/exam.js`, `js/profile.js`.
 
 ## Offen am Mac
 

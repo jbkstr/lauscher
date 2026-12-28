@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.66.0-beta-b85-59c1dc91fe8e";
+const CACHE_NAME = "lauscher-0.66.0-beta-b85-c773986be42a";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -34,7 +34,10 @@ const PRECACHE_URLS = [
   "./samples/mascot-bundle.js",
   "./js/icons.js",
   "./js/phrasing.js",
+  "./js/audio-voices.js",
   "./audio.js",
+  "./js/audio-demos.js",
+  "./js/audio-studio.js",
   "./i18n.js",
   "./i18n/dist/lang-de.js",
   "./i18n/dist/lang-en.js",
@@ -168,7 +171,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=9f0eca06aea9",
+  "./index.html": "./index.html?h=dd3e8507e31d",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -192,7 +195,10 @@ const PRECACHE_KEYS = {
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
   "./js/icons.js": "./js/icons.js?h=478bd4dc030d",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
-  "./audio.js": "./audio.js?h=23abcb92cf1e",
+  "./js/audio-voices.js": "./js/audio-voices.js?h=0ff7d439b33b",
+  "./audio.js": "./audio.js?h=d44c08615a71",
+  "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
+  "./js/audio-studio.js": "./js/audio-studio.js?h=e185ef7bac82",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=f5e8f502f68e",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=5a822886bd76",
