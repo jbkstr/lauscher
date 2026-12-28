@@ -1086,6 +1086,13 @@ module.exports = (t) => {
 
   t.test("Generischer Lazy-Modul-Loader: Deduplizierung, Fehler-Retry, Abhängigkeiten & Idempotenz", { tier: "fast" }, async () => {
     const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const specs = getLex("LAZY_MODULE_SPECS");
+    for (const key of Object.keys(specs)) {
+      assert.ok(
+        new RegExp(`data-lazy-module="${key}"\\s+data-lazy-src="[^"]+\\.js"`).test(indexHtml),
+        `LAZY_MODULE_SPECS["${key}"] braucht einen data-lazy-module-Platzhalter in index.html`
+      );
+    }
     assert.ok(
       indexHtml.includes('data-lazy-module="tutorial-recipes" data-lazy-src="js/tutorial-recipes.js"'),
       "js/tutorial-recipes.js muss als data-lazy-module-Platzhalter in index.html stehen"
@@ -1101,12 +1108,11 @@ module.exports = (t) => {
 
     try {
       vm.runInContext(`
-        LAZY_MODULE_SPECS["__test_dep"] = { check: () => globalThis.__testDepLoaded === true, label: "Test-Dep" };
+        LAZY_MODULE_SPECS["__test_dep"] = { check: () => globalThis.__testDepLoaded === true };
         LAZY_MODULE_SPECS["__test_main"] = {
           deps: ["__test_dep"],
           check: () => globalThis.__testMainLoaded === true,
-          init: () => { globalThis.__testInitCalls = (globalThis.__testInitCalls || 0) + 1; },
-          label: "Test-Main"
+          init: () => { globalThis.__testInitCalls = (globalThis.__testInitCalls || 0) + 1; }
         };
         _lazyModuleLoads.delete("__test_dep");
         _lazyModuleLoads.delete("__test_main");

@@ -144,60 +144,59 @@ function closeAboutSubPane() {
 
 const LAZY_MODULE_SPECS = {
   legal: {
-    check: () => typeof getLegalDocument === "function",
-    label: "Rechtstexte"
+    check: () => typeof getLegalDocument === "function"
   },
   "tutorial-recipes": {
-    check: () => typeof TUTORIAL_RECIPES !== "undefined",
-    label: "Tutorial-Rezepte"
+    check: () => typeof TUTORIAL_RECIPES !== "undefined"
   },
   warmup: {
     check: () => typeof renderWarmupView === "function",
-    init: () => { if (typeof initWarmupEventListeners === "function") initWarmupEventListeners(); },
-    label: "Einsingen"
+    init: () => { if (typeof initWarmupEventListeners === "function") initWarmupEventListeners(); }
   },
   metronome: {
     check: () => typeof renderMetronomeView === "function",
-    init: () => { if (typeof initMetronomeEventListeners === "function") initMetronomeEventListeners(); },
-    label: "Metronom"
+    init: () => { if (typeof initMetronomeEventListeners === "function") initMetronomeEventListeners(); }
   },
   tuner: {
-    check: () => typeof renderTunerPreviewView === "function",
-    label: "Stimmgerät"
+    check: () => typeof renderTunerPreviewView === "function"
   },
   freeplay: {
     check: () => typeof renderFreeplayView === "function",
-    init: () => { if (typeof initFreeplayEventListeners === "function") initFreeplayEventListeners(); },
-    label: "Freies Spiel"
+    init: () => { if (typeof initFreeplayEventListeners === "function") initFreeplayEventListeners(); }
   },
   "piano-guide": {
     deps: ["freeplay"],
-    check: () => typeof renderPianoGuideView === "function",
-    label: "Klaviatur"
+    check: () => typeof renderPianoGuideView === "function"
   },
   nashville: {
-    check: () => typeof renderNashvilleView === "function",
-    label: "Nashville"
+    check: () => typeof renderNashvilleView === "function"
   },
   capo: {
     deps: ["nashville"],
-    check: () => typeof renderCapoView === "function",
-    label: "Kapodaster"
+    check: () => typeof renderCapoView === "function"
   },
   transpose: {
     deps: ["nashville"],
-    check: () => typeof renderTransposeView === "function",
-    label: "Transponieren"
+    check: () => typeof renderTransposeView === "function"
   },
   drone: {
     deps: ["freeplay"],
     check: () => typeof renderDroneView === "function",
-    init: () => { if (typeof initDroneEventListeners === "function") initDroneEventListeners(); },
-    label: "Bordun"
+    init: () => { if (typeof initDroneEventListeners === "function") initDroneEventListeners(); }
   },
   "rhythm-wheel": {
-    check: () => typeof mountRhythmWheel === "function",
-    label: "Rhythmus-Rad"
+    check: () => typeof mountRhythmWheel === "function"
+  },
+  "knowledge-ui": {
+    check: () => typeof renderKnowledgeHub === "function"
+  },
+  "custom-theme-editor": {
+    check: () => typeof renderCustomThemeSection === "function",
+    init: () => { if (typeof initCustomThemeEditorEventListeners === "function") initCustomThemeEditorEventListeners(); }
+  },
+  "exam-review": {
+    check: () => typeof renderExamResultView === "function",
+    init: () => { if (typeof initExamReviewEventListeners === "function") initExamReviewEventListeners(); }
   }
 };
 
@@ -211,7 +210,10 @@ const VIEW_LAZY_MODULE_MAP = {
   nashville: "nashville",
   capo: "capo",
   transpose: "transpose",
-  drone: "drone"
+  drone: "drone",
+  knowledge: "knowledge-ui",
+  circle: "knowledge-ui",
+  "exam-result": "exam-review"
 };
 
 let _lazyViewLoadGen = 0;
@@ -237,7 +239,7 @@ function runLazyModuleInitOnce(key) {
     try {
       spec.init();
     } catch (err) {
-      console.warn(`Lazy-Modul-Init (${spec.label || key}):`, err);
+      console.warn(`Lazy-Modul-Init (${key}):`, err);
     }
   }
 }
@@ -310,8 +312,110 @@ function openWarmupView(presetId = "full-5min", options = {}) {
   switchView("warmup");
 }
 
+const KNOWLEDGE_TAB_ORDER = ["theory", "articles", "instruments"];
+
+function setKnowledgeTab(tabKey) {
+  const prevTab = state.activeKnowledgeTab;
+  const nextTab = KNOWLEDGE_TAB_ORDER.includes(tabKey) ? tabKey : "theory";
+  state.activeKnowledgeTab = nextTab;
+
+  const tabEls = {
+    theory: document.getElementById("knowledgeTabTheory"),
+    articles: document.getElementById("knowledgeTabArticles"),
+    instruments: document.getElementById("knowledgeTabInstruments")
+  };
+  Object.entries(tabEls).forEach(([k, el]) => {
+    el?.classList.toggle("hidden", k !== nextTab);
+    clearTabEnterAnimation(el);
+  });
+
+  if (prevTab !== nextTab && state.currentView === "knowledge") {
+    const prevIdx = KNOWLEDGE_TAB_ORDER.indexOf(prevTab);
+    const nextIdx = KNOWLEDGE_TAB_ORDER.indexOf(nextTab);
+    triggerTabEnterAnimation(tabEls[nextTab], nextIdx >= prevIdx ? "next" : "prev");
+  }
+
+  document.querySelectorAll("[data-ktab]").forEach(btn => {
+    const active = btn.dataset.ktab === nextTab;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+
+  if (state.currentView === "knowledge") {
+    state.updateHeaderSubtext();
+    if (!appHistoryState.isApplying) replaceAppHistory(null);
+  }
+}
+
+function openCircleOfFifthsView(returnView = "tools") {
+  state.circleReturnView = returnView;
+  switchView("circle");
+}
+
+function openKnowledgeRef(refKey, options = {}) {
+  if (typeof openKnowledgeRefImpl === "function") {
+    openKnowledgeRefImpl(refKey, options);
+    return;
+  }
+  const gen = options.refreshOnly ? _lazyViewLoadGen : ++_lazyViewLoadGen;
+  ensureLazyModuleLoaded("knowledge-ui").then((ok) => {
+    if (!ok || typeof openKnowledgeRefImpl !== "function") return;
+    if (!options.refreshOnly && _lazyViewLoadGen !== gen) return;
+    openKnowledgeRefImpl(refKey, options);
+  });
+}
+
+function openKnowledgeArticle(articleId, options = {}) {
+  if (typeof openKnowledgeArticleImpl === "function") {
+    openKnowledgeArticleImpl(articleId, options);
+    return;
+  }
+  const gen = options.refreshOnly ? _lazyViewLoadGen : ++_lazyViewLoadGen;
+  ensureLazyModuleLoaded("knowledge-ui").then((ok) => {
+    if (!ok || typeof openKnowledgeArticleImpl !== "function") return;
+    if (!options.refreshOnly && _lazyViewLoadGen !== gen) return;
+    openKnowledgeArticleImpl(articleId, options);
+  });
+}
+
+function openExamResultView(examId, options = {}) {
+  const historyList = Array.isArray(state?.profile?.examHistory) ? state.profile.examHistory : [];
+  const entry = options.entryObj || historyList.find(e => e.id === examId) || historyList[0] || null;
+  if (!entry) return;
+
+  state.activeExamResultId = entry.id;
+  state.activeExamResultObj = entry;
+  state.examSetupCategory = entry.categoryKey;
+  state.examResultReturnView = options.returnView || state.examResultReturnView || "exam-setup";
+  state.examResultReviewFilter = "all";
+  state.activeExamIsNewBest = Boolean(options.isNewBest);
+  state.activeExamRefreshPassed = Boolean(options.refreshPassed);
+
+  if (typeof renderExamResultView === "function") {
+    runLazyModuleInitOnce("exam-review");
+    renderExamResultView();
+  }
+  switchView("exam-result", {
+    skipHistoryPush: Boolean(options.fromHistory),
+    fromHistory: Boolean(options.fromHistory),
+    examCompletedTransition: true
+  });
+  document.getElementById("examResultTitle")?.focus?.({ preventScroll: true });
+}
+
 function renderLazyViewAfterLoad(targetView) {
-  if (targetView === "warmup" && typeof renderWarmupView === "function") {
+  if (targetView === "knowledge") {
+    if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
+      requestKnowledgeLanguage(state.settings.language);
+    } else if (typeof renderKnowledgeHub === "function") {
+      renderKnowledgeHub();
+    }
+  } else if (targetView === "circle" && typeof renderCircleOfFifthsView === "function") {
+    renderCircleOfFifthsView();
+  } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
+    renderExamResultView();
+    document.getElementById("examResultTitle")?.focus?.({ preventScroll: true });
+  } else if (targetView === "warmup" && typeof renderWarmupView === "function") {
     if (typeof WARMUP_PRESETS !== "undefined" && !WARMUP_PRESETS.some(p => p.id === state.warmup?.presetId)) {
       state.warmup.presetId = "full-5min";
     }
@@ -959,6 +1063,14 @@ function openMixerModal() {
 function openSettingsModal(subKey = null) {
   const prevModal = getOpenModalName();
   if (typeof syncMasterVolumeControls === "function") syncMasterVolumeControls();
+  if (isLazyModuleLoaded("custom-theme-editor")) {
+    runLazyModuleInitOnce("custom-theme-editor");
+    if (typeof renderSettingsCustomThemes === "function") renderSettingsCustomThemes();
+  } else {
+    ensureLazyModuleLoaded("custom-theme-editor").then((ok) => {
+      if (ok && typeof renderSettingsCustomThemes === "function") renderSettingsCustomThemes();
+    });
+  }
   if (prevModal !== "settings") {
     if (typeof closeSettingsSubView === "function") closeSettingsSubView();
     setModalVisibility("settings");
@@ -2808,11 +2920,25 @@ function switchView(targetView, options = {}) {
     }
   } else if (targetView === "space") {
     renderProfileAccountView();
+    if (isLazyModuleLoaded("custom-theme-editor")) {
+      runLazyModuleInitOnce("custom-theme-editor");
+    } else {
+      ensureLazyModuleLoaded("custom-theme-editor").then((ok) => {
+        if (ok && typeof renderCustomThemeSection === "function") renderCustomThemeSection();
+      });
+    }
+    if (isLazyModuleLoaded("exam-review")) {
+      runLazyModuleInitOnce("exam-review");
+    } else {
+      ensureLazyModuleLoaded("exam-review").then((ok) => {
+        if (ok && typeof renderExamHistoryCard === "function") renderExamHistoryCard();
+      });
+    }
   } else if (targetView === "category" && typeof refreshCategoryNodeProgress === "function") {
     refreshCategoryNodeProgress();
   } else if (targetView === "paths" && typeof renderLearningPathsView === "function") {
     renderLearningPathsView();
-  } else if (targetView === "knowledge") {
+  } else if (!lazyViewPending && targetView === "knowledge") {
     if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
       requestKnowledgeLanguage(state.settings.language);
     } else if (typeof renderKnowledgeHub === "function" && !document.getElementById("articlesNavList")?.children?.length) {
@@ -2823,7 +2949,7 @@ function switchView(targetView, options = {}) {
       requestKnowledgeLanguage(state.settings.language);
     }
     renderLearningPathDetailView();
-  } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
+  } else if (!lazyViewPending && targetView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();
   } else if (!lazyViewPending && targetView === "warmup" && typeof renderWarmupView === "function") {
     renderWarmupView();
@@ -2835,7 +2961,7 @@ function switchView(targetView, options = {}) {
     renderFreeplayView();
   } else if (!lazyViewPending && targetView === "fretboard" && typeof renderFretboardView === "function") {
     renderFretboardView();
-  } else if (targetView === "circle" && typeof renderCircleOfFifthsView === "function") {
+  } else if (!lazyViewPending && targetView === "circle" && typeof renderCircleOfFifthsView === "function") {
     renderCircleOfFifthsView();
   } else if (!lazyViewPending && targetView === "capo" && typeof renderCapoView === "function") {
     renderCapoView();

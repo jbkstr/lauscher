@@ -1227,8 +1227,28 @@ function openAccountSheet(kind) {
     renderSpaceAchievementsCollection();
   } else if (kind === "day" && typeof renderPracticeDaySheet === "function") {
     renderPracticeDaySheet();
-  } else if (kind === "exams" && typeof renderExamHistoryCard === "function") {
-    renderExamHistoryCard();
+  } else if (kind === "exams") {
+    if (typeof renderExamHistoryCard === "function") {
+      if (typeof runLazyModuleInitOnce === "function") runLazyModuleInitOnce("exam-review");
+      renderExamHistoryCard();
+    } else if (typeof ensureLazyModuleLoaded === "function") {
+      ensureLazyModuleLoaded("exam-review").then((ok) => {
+        if (ok && _accountSheetKind === "exams" && typeof renderExamHistoryCard === "function") {
+          renderExamHistoryCard();
+        }
+      });
+    }
+  } else if (kind === "theme") {
+    if (typeof renderCustomThemeSection === "function") {
+      if (typeof runLazyModuleInitOnce === "function") runLazyModuleInitOnce("custom-theme-editor");
+      renderCustomThemeSection();
+    } else if (typeof ensureLazyModuleLoaded === "function") {
+      ensureLazyModuleLoaded("custom-theme-editor").then((ok) => {
+        if (ok && _accountSheetKind === "theme" && typeof renderCustomThemeSection === "function") {
+          renderCustomThemeSection();
+        }
+      });
+    }
   } else if (kind === "mix") {
     populateMixCreatorControls();
     if (typeof renderMixBuilderSheet === "function") renderMixBuilderSheet();
@@ -1259,7 +1279,7 @@ function handleAccountSheetHidden() {
   if (!_accountSheetKind) return;
   const kind = _accountSheetKind;
   _accountSheetKind = null;
-  if (state.customThemeEditor?.open) {
+  if (state.customThemeEditor?.open && typeof closeCustomThemeEditor === "function") {
     closeCustomThemeEditor(true);
   }
   closeFieldDropdown();
@@ -1489,7 +1509,7 @@ function renderProfileAccountView(options = {}) {
   if (typeof syncHarmonyLabelsSettingsUI === "function") syncHarmonyLabelsSettingsUI();
   syncLanguageControls(state.settings.language);
 
-  renderExamHistoryCard();
+  if (typeof renderExamHistoryCard === "function") renderExamHistoryCard();
   if (typeof renderProfileTitleSelector === "function") renderProfileTitleSelector();
   if (typeof renderSpaceAchievementsCard === "function") renderSpaceAchievementsCard();
   if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
@@ -1499,7 +1519,7 @@ function renderProfileAccountView(options = {}) {
   if (typeof syncCategoryDetailsUI === "function") syncCategoryDetailsUI();
   renderProfileMixes();
   renderMixCreatorDropdowns();
-  renderCustomThemeSection();
+  if (typeof renderCustomThemeSection === "function") renderCustomThemeSection();
   if (typeof syncHomeworkRoleCopy === "function") syncHomeworkRoleCopy();
 }
 
@@ -2014,7 +2034,7 @@ function performFullAppReset() {
   renderHomeQuickMixBar();
   if (typeof resetMetronomeStateToDefault === "function") resetMetronomeStateToDefault();
   state.updateQuickStartLabel();
-  renderKnowledgeHub();
+  if (typeof renderKnowledgeHub === "function") renderKnowledgeHub();
   generateExercise();
   // Damit ein Neustart mitten im Onboarding es nicht überspringt, „Onboarding offen“ ausdrücklich speichern
   saveVisualPrefs(state.settings.appearance, state.settings.theme, "de", true, true, false);

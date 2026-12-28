@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-79f5e869d336";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-7af436a84ed5";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -63,7 +63,6 @@ const PRECACHE_URLS = [
   "./js/navigation.js",
   "./js/home-staff.js",
   "./js/a11y-focus.js",
-  "./js/knowledge-ui.js",
   "./js/categories-progress.js",
   "./js/categories-notation.js",
   "./js/categories-intervals.js",
@@ -107,7 +106,6 @@ const PRECACHE_URLS = [
   "./js/tutorial.js",
   "./js/profile-dropdowns.js",
   "./js/profile.js",
-  "./js/custom-theme-editor.js",
   "./js/profile-backup.js",
   "./app.js",
   "./js/pitch-capture.js",
@@ -132,7 +130,6 @@ const PRECACHE_URLS = [
   "./js/onboarding.js",
   "./js/exam-setup.js",
   "./js/exam.js",
-  "./js/exam-review.js",
   "./js/hearing-comparison.js",
   "./js/practice-insights.js",
   "./js/musical-encore.js",
@@ -168,7 +165,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=386e131eb4e3",
+  "./index.html": "./index.html?h=6ea3209d8012",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -210,7 +207,7 @@ const PRECACHE_KEYS = {
   "./js/achievements.js": "./js/achievements.js?h=445d08f60061",
   "./js/practice-stats.js": "./js/practice-stats.js?h=78826988206b",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
-  "./js/state.js": "./js/state.js?h=9c5c1291bb2d",
+  "./js/state.js": "./js/state.js?h=0145322d7968",
   "./js/notation.js": "./js/notation.js?h=173c09ef0ccc",
   "./js/notation-theory.js": "./js/notation-theory.js?h=a8ecd1a66450",
   "./js/modulation.js": "./js/modulation.js?h=f8ffa0078ee0",
@@ -218,10 +215,9 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=2031b53d3887",
-  "./js/navigation.js": "./js/navigation.js?h=8ddc5a8e76a3",
+  "./js/navigation.js": "./js/navigation.js?h=2be4fb3cfc14",
   "./js/home-staff.js": "./js/home-staff.js?h=9a790043a98f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=108100cb93c6",
-  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=1bfb0f0f267d",
   "./js/categories-progress.js": "./js/categories-progress.js?h=ce5b50e3034b",
   "./js/categories-notation.js": "./js/categories-notation.js?h=b98b2ef9344a",
   "./js/categories-intervals.js": "./js/categories-intervals.js?h=82ed50a892e1",
@@ -264,10 +260,9 @@ const PRECACHE_KEYS = {
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=50191b5f6c17",
   "./js/tutorial.js": "./js/tutorial.js?h=351a44754851",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=aa01ac869900",
-  "./js/profile.js": "./js/profile.js?h=fac3a6a27eec",
-  "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=eee284a72ad5",
+  "./js/profile.js": "./js/profile.js?h=a292b51dca94",
   "./js/profile-backup.js": "./js/profile-backup.js?h=375520cffb91",
-  "./app.js": "./app.js?h=488137cf5470",
+  "./app.js": "./app.js?h=f17384b54317",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
   "./js/sing-match.js": "./js/sing-match.js?h=01bbabec97aa",
   "./js/sing-melody.js": "./js/sing-melody.js?h=fa0ebe970206",
@@ -290,7 +285,6 @@ const PRECACHE_KEYS = {
   "./js/onboarding.js": "./js/onboarding.js?h=40ab904165f5",
   "./js/exam-setup.js": "./js/exam-setup.js?h=29a54a867714",
   "./js/exam.js": "./js/exam.js?h=94a916efe316",
-  "./js/exam-review.js": "./js/exam-review.js?h=88bf02361deb",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=afb2f047ab69",
   "./js/practice-insights.js": "./js/practice-insights.js?h=b04704539a18",
   "./js/musical-encore.js": "./js/musical-encore.js?h=82b17b002110",
@@ -310,7 +304,7 @@ const PRECACHE_KEYS = {
   "./js/homework.js": "./js/homework.js?h=8769cc49036c",
   "./js/explorer.js": "./js/explorer.js?h=c045e002a6ce",
   "./js/settings-share.js": "./js/settings-share.js?h=5f293575d098",
-  "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=11edffba508f",
+  "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=247ae38f24b8",
   "./js/why-sound.js": "./js/why-sound.js?h=ce8a8a8ab7ba",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",
   "./css/fonts/LauscherSans/LauscherSans-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold.woff2?h=2c06d943a745",
@@ -377,8 +371,10 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=6cb6cbc3be30",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=d30da02692d4",
   "./legal.js": "./legal.js?h=dfe243396db8",
+  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=45b628a8c8a0",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=0e25443bfb89",
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=14ad4d749322",
+  "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=995f13f29a70",
   "./js/warmup.js": "./js/warmup.js?h=6b8b4bc33b68",
   "./js/metronome.js": "./js/metronome.js?h=c9902e7391c8",
   "./js/tuner.js": "./js/tuner.js?h=8a9bcf5bd53a",
@@ -388,6 +384,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/drone.js": "./js/drone.js?h=dc5c981308cc",
   "./js/transpose.js": "./js/transpose.js?h=399e47c0fbdf",
   "./js/piano-guide.js": "./js/piano-guide.js?h=63f32cb8cbf1",
+  "./js/exam-review.js": "./js/exam-review.js?h=092b3296784c",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",

@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig: Basis-Loader + `tutorial-recipes` (191 KB) + 10 Werkzeuge/Warmup (`warmup`, `metronome`, `tuner`, `freeplay`, `piano-guide`, `nashville`, `capo`, `transpose`, `drone`, `rhythm-wheel`, ~495 KB). Offen: `knowledge-ui`, `custom-theme-editor`, `exam-setup`/`exam-review`, Browser-Prüfung.
+- **Lazy-Loading großer App-Module** (`lazy_load_modules_lauscher`, Gemini): Fertig: Basis-Loader + 14 Lazy-Module (~960 KB: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`; `fretboard`/`exam-setup` bleiben wegen breiter Kern-Kopplung im Core). Offen: vollständiger `finish.py`, Browser- & Kaltstart-Lazy-Prüfung.
 
 ## Offen am Mac
 

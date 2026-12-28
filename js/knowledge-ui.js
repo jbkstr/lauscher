@@ -613,44 +613,6 @@ function mountKnowledgeDetailsToggles() {
 }
 
 /**
- * Schaltet im Wissens-Bereich zwischen „Theorie & Artikel“ und „Instrumentenkunde“ um
- */
-const KNOWLEDGE_TAB_ORDER = ["theory", "articles", "instruments"];
-
-function setKnowledgeTab(tabKey) {
-  const prevTab = state.activeKnowledgeTab;
-  const nextTab = KNOWLEDGE_TAB_ORDER.includes(tabKey) ? tabKey : "theory";
-  state.activeKnowledgeTab = nextTab;
-
-  const tabEls = {
-    theory: document.getElementById("knowledgeTabTheory"),
-    articles: document.getElementById("knowledgeTabArticles"),
-    instruments: document.getElementById("knowledgeTabInstruments")
-  };
-  Object.entries(tabEls).forEach(([k, el]) => {
-    el?.classList.toggle("hidden", k !== nextTab);
-    clearTabEnterAnimation(el);
-  });
-
-  if (prevTab !== nextTab && state.currentView === "knowledge") {
-    const prevIdx = KNOWLEDGE_TAB_ORDER.indexOf(prevTab);
-    const nextIdx = KNOWLEDGE_TAB_ORDER.indexOf(nextTab);
-    triggerTabEnterAnimation(tabEls[nextTab], nextIdx >= prevIdx ? "next" : "prev");
-  }
-
-  document.querySelectorAll("[data-ktab]").forEach(btn => {
-    const active = btn.dataset.ktab === nextTab;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-selected", active ? "true" : "false");
-  });
-
-  if (state.currentView === "knowledge") {
-    state.updateHeaderSubtext();
-    if (!appHistoryState.isApplying) replaceAppHistory(null);
-  }
-}
-
-/**
  * Öffnet eine der Referenz- oder Instrumentenkunde-Unterseiten im Wissens-Bereich
  */
 // Solfège & Tonstufen: zuletzt gewählte Tonart (Dur/Moll) für diese Sitzung
@@ -1514,7 +1476,7 @@ const KNOWLEDGE_REF_RENDERERS = Object.freeze({
   "arranging": renderKnowledgeRefArranging
 });
 
-function openKnowledgeRef(refKey, options = {}) {
+function openKnowledgeRefImpl(refKey, options = {}) {
   const container = document.getElementById("knowledgeDetailContent");
   if (!container) return;
   if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
@@ -1525,7 +1487,7 @@ function openKnowledgeRef(refKey, options = {}) {
     if (typeof ensureKnowledgeLanguageLoaded === "function") {
       ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
         if (state.activeKnowledgeDetail?.kind === "ref" && state.activeKnowledgeDetail.key === refKey) {
-          openKnowledgeRef(refKey, options);
+          openKnowledgeRefImpl(refKey, options);
         }
       });
     }
@@ -1566,7 +1528,7 @@ function openKnowledgeRef(refKey, options = {}) {
   }
 }
 
-function openKnowledgeArticle(articleId, options = {}) {
+function openKnowledgeArticleImpl(articleId, options = {}) {
   if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
     if (!options.refreshOnly) {
       state.knowledgeReturnView = options.returnView || "knowledge";
@@ -1575,7 +1537,7 @@ function openKnowledgeArticle(articleId, options = {}) {
     if (typeof ensureKnowledgeLanguageLoaded === "function") {
       ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
         if (state.activeKnowledgeDetail?.kind === "article" && state.activeKnowledgeDetail.id === articleId) {
-          openKnowledgeArticle(articleId, options);
+          openKnowledgeArticleImpl(articleId, options);
         }
       });
     }
@@ -1613,11 +1575,6 @@ function openKnowledgeArticle(articleId, options = {}) {
   if (!options.refreshOnly) {
     switchView("knowledge-detail");
   }
-}
-
-function openCircleOfFifthsView(returnView = "tools") {
-  state.circleReturnView = returnView;
-  switchView("circle");
 }
 
 function renderCircleOfFifthsView() {

@@ -8,28 +8,6 @@
 
 "use strict";
 
-function openExamResultView(examId, options = {}) {
-  const historyList = Array.isArray(state?.profile?.examHistory) ? state.profile.examHistory : [];
-  const entry = options.entryObj || historyList.find(e => e.id === examId) || historyList[0] || null;
-  if (!entry) return;
-
-  state.activeExamResultId = entry.id;
-  state.activeExamResultObj = entry;
-  state.examSetupCategory = entry.categoryKey;
-  state.examResultReturnView = options.returnView || state.examResultReturnView || "exam-setup";
-  state.examResultReviewFilter = "all";
-  state.activeExamIsNewBest = Boolean(options.isNewBest);
-  state.activeExamRefreshPassed = Boolean(options.refreshPassed);
-
-  renderExamResultView();
-  switchView("exam-result", {
-    skipHistoryPush: Boolean(options.fromHistory),
-    fromHistory: Boolean(options.fromHistory),
-    examCompletedTransition: true
-  });
-  document.getElementById("examResultTitle")?.focus?.({ preventScroll: true });
-}
-
 /** Rhythmus der Rückschau als Notenbild. Ältere Einträge ohne gespeicherte Kacheln behalten ihren Text. */
 function buildExamRhythmReviewHTML(cellKeys) {
   if (!Array.isArray(cellKeys) || !cellKeys.length || !cellKeys.every(key => Object.hasOwn(RHYTHM_DICTATION_CELLS, key))) return "";
@@ -876,4 +854,24 @@ function confirmClearExamHistory() {
   }
   renderExamHistoryCard();
   if (typeof closeAccountSheet === "function") closeAccountSheet();
+}
+
+let _examReviewEventsBound = false;
+
+function initExamReviewEventListeners() {
+  if (_examReviewEventsBound) return;
+  _examReviewEventsBound = true;
+  document.getElementById("clearExamHistoryBtn")?.addEventListener("click", () => {
+    handleClearExamHistoryClick();
+  });
+  document.getElementById("confirmClearExamHistoryBtn")?.addEventListener("click", () => {
+    confirmClearExamHistory();
+  });
+  document.getElementById("cancelClearExamHistoryBtn")?.addEventListener("click", () => {
+    cancelClearExamHistory();
+  });
+  document.getElementById("toggleAllExamHistoryBtn")?.addEventListener("click", () => {
+    state.examHistoryShowAll = !state.examHistoryShowAll;
+    renderExamHistoryCard();
+  });
 }
