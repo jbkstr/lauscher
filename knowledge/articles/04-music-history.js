@@ -114,7 +114,7 @@ registerArticle({
       examples: "Årstallene giver en grov fingerpeg for vestlig kunstmusik. Stiler overlapper hinanden. Knapperne spiller korte eksempler skrevet specielt for denne artikel. Værkerne som nævnes er forslag til videre lytning.",
       since: "Siden 1945",
       listen: "Lyt for eksempel til",
-      medieval: ["Middelalderen", "Hildegard von Bingen skrev sange til gudstjenesten i sit kloster. Selv når mange synger den samme melodi sammen, hører du én enkelt melodilinje. Det kaldes monofoni. I middelalderen voksede også musik med flere selvstendige stemmer frem.", "Én melodi"],
+      medieval: ["Middelalderen", "Hildegard von Bingen skrev sange til gudstjenesten i sit kloster. Selv når mange synger den samme melodi sammen, hører du én enkelt melodilinje. Det kaldes monofoni. I middelalderen voksede også musik med flere selvstændige stemmer frem.", "Én melodi"],
       renaissance: ["Renessansen", "Trykte noder hjalp musikstykker med at spred sig vidt og bredt. I motettene til Josquin des Prez tager stemmerne op musikalske ideer fra hinanden. Lyt til hvordan den dybere stemme efterligner starten til den lysere. Det kaldes imitation.", "To stemmer"],
       baroque: ["Barokken", "De første offentlige operahusene åbnet i Venezia. Fra Vivaldi til Bach brugte komponister ofte basso continuo. Instrumenter som cembalo eller lut spillede akkorder over en baslinje. Her flytter et kort motiv sig trinvis nedad over bassen. Det kaldes en sekvens.", "Sekvens"],
       classical: ["Wienerklassicismen", "Haydn, Mozart og Beethoven formet koncertlivet i Wien. Lyt til de brudte akkorder i akkompagnementet. Melodien over starter to gange på samme måte. Hvilken afslutning lyder som et spørgsmål, og hvilken som et svar?", "Spørgsmål og svar"],

@@ -407,8 +407,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
           <p>Begge toner klinger samtidig som en toklang. Du lytter efter sammensmeltning eller friktion – efter rigtigt svar vises begge toner øverst (f.eks. <code>C4 + G4</code>).</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>Intervaller over bordun (strygere ➔ piano)</h5>
-          <p>En varm <strong>strygerklang</strong> lægger ud grundtonen som et klangtæppe. Efter en kort forsinkelse spiller <strong>pianoet</strong> den søgte tone over – med de to skyder <strong>Bordun</strong> (standard 50 %) og <strong>Interval</strong> justerer du lydstyrkeforholdet når som helst.</p>
+          <h5>Intervaller over bordun (strygere ➔ klaver)</h5>
+          <p>En varm <strong>strygerklang</strong> lægger ud grundtonen som et klangtæppe. Efter en kort forsinkelse spiller <strong>klaveret</strong> den søgte tone over – med de to skyder <strong>Bordun</strong> (standard 50 %) og <strong>Interval</strong> justerer du lydstyrkeforholdet når som helst.</p>
         </div>
       </div>
 

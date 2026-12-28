@@ -251,7 +251,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-place", {
       <h3>Sådan går en runde</h3>
       <ul class="article-steps-list">
         <li><strong>1. Læse:</strong> Scenen angiver en tone eller akkord. Gribebrættet ligger som i taben, med den lyse streng øverst.</li>
-        <li><strong>2. Sette ind:</strong> Tryk på streng og bånd. Hver tone klinger. Ved akkorder gør et andre tryk tonen om til en <strong>X</strong>: denne streng spiller du ikke. Det tredje tryk tømmer feltet igen. Et andet bånd på samme streng flytter fingeren.</li>
+        <li><strong>2. Sætte ind:</strong> Tryk på streng og bånd. Hver tone klinger. Ved akkorder gør endnu et tryk tonen om til en <strong>X</strong>: denne streng spiller du ikke. Det tredje tryk tømmer feltet igen. Et andet bånd på samme streng flytter fingeren.</li>
         <li><strong>3. Vurdere:</strong> Toner tæller med det samme. Ved akkorder trykker du på <strong>Tjek</strong> så snart dit greb er klart.</li>
         <li><strong>4. Fejl:</strong> Kun det som ikke passer bliver markeret. Med <strong>Facit</strong> hører du hvordan akkorden skal lyde. Med <strong>Næste</strong> får du se løsningen.</li>
       </ul>

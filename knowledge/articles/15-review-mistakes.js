@@ -464,10 +464,10 @@ registerArticle({
         <span class="k-card-tag tag-sage">Systematisk læring</span>
         <h2>Dine fejl er din personlige øvningsplan</h2>
         <p class="article-lead">
-          Måske du allerede har lagt mærke til det: Tog du lige en lille sekst for at være en stor, dukker præcis den lille sekst op igen nogle opgaver senere. Det er ingen tilfældighed. Lauscher husker hvad du forveksler, og henter det tilbage helt til det sidder – uden point, uden tællere, helt ubemærket i baggrunden.
+          Forvekslede du en lille og en stor sekst? Så kan den lille sekst dukke op igen efter nogle få opgaver. Lauscher husker, hvilke intervaller du forveksler, og lader dig prøve igen. Når du får lidt afstand til dit første svar, kan du lytte til intervallet med friske ører.
         </p>
 
-        <h3>Hvad som sker i baggrunden</h3>
+        <h3>Hvad der sker i baggrunden</h3>
         <ul class="article-steps-list">
           <li><strong>Først en kort pause:</strong> Et forvekslet element kommer aldrig umiddelbart tilbage, men tidligst 2–3 opgaver senere. Sådan må du faktisk kende det igen i stedet for kun at huske det forrige svar.</li>
           <li><strong>Derefter med stigende afstand:</strong> Efter første træf venter det 5–8 opgaver, derefter 8–11. Hvert mellemrum bliver lidt større – præcis sådan flyttes viden over i langtidshukommelsen.</li>

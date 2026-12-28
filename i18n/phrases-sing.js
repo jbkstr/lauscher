@@ -450,7 +450,7 @@ registerColocatedPhrases({
     ar: "أصبت – أعلى بقليل جدًا.",
     nl: "Raak – een fractie te hoog.",
     sv: "Träff – en aning för högt.",
-    da: "Truffet – en tanke for højt.",
+    da: "Du ramte tonen lidt for højt.",
     no: "Truffet – en tanke for høyt.",
     el: "Το πέτυχες, λίγο ψηλά."
   },
@@ -465,7 +465,7 @@ registerColocatedPhrases({
     ar: "أصبت – أخفض بقليل جدًا.",
     nl: "Raak – een fractie te laag.",
     sv: "Träff – en aning för lågt.",
-    da: "Truffet – en tanke for lavt.",
+    da: "Du ramte tonen lidt for lavt.",
     no: "Truffet – en tanke for lavt.",
     el: "Το πέτυχες, λίγο χαμηλά."
   },
@@ -885,7 +885,7 @@ registerColocatedPhrases({
     ar: "ميكروفون البلوتوث نشط – الميكروفون المدمج أدق.",
     nl: "Bluetooth-microfoon actief – de ingebouwde microfoon is nauwkeuriger.",
     sv: "Bluetooth-mikrofon aktiv – den inbyggda mikrofonen är noggrannare.",
-    da: "Bluetooth-mikrofon er aktiv – den indebygde mikrofon er mere præcis.",
+    da: "Bluetooth-mikrofon er aktiv – den indbyggede mikrofon er mere præcis.",
     no: "Bluetooth-mikrofon er aktiv – den innebygde mikrofonen er mer nøyaktig.",
     el: "Είναι ενεργό μικρόφωνο Bluetooth. Το ενσωματωμένο είναι πιο ακριβές."
   },

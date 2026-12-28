@@ -247,7 +247,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoniske farver</span>
         <h2>Pophistoriens vakreste akkordskifte?</h2>
         <p class="article-lead">
-          Forestil dig en varm sommerdag (durtonika <strong>I</strong>), en lys sky driver forbi (subdominant <strong>IV</strong>) – og pludselig farves himlen gylden og vemodig et lille øjeblik før solen skifter gennem igen.
+          Spil først tonika i dur (<strong>I</strong>) og derefter subdominanten (<strong>IV</strong>). Læg mærke til, hvad der sker, når du nu spiller subdominanten i mol. Kan du finde den ene tone, der er blevet sænket?
         </p>
 
         <h3>Hvad sker i IV → iv → I?</h3>
@@ -263,7 +263,7 @@ registerArticle({
           </div>
         </div>
 
-        <h3>Kendte lyder med præcis denne effekt</h3>
+        <h3>Sange, hvor du kan høre molsubdominanten</h3>
         <ul class="article-steps-list">
           <li><strong>The Beatles – »In My Life«</strong></li>
           <li><strong>Radiohead – »Creep«</strong> (hele verset og omkvædet: G – H – C – Cm)</li>

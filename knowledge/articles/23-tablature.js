@@ -488,7 +488,7 @@ registerArticle({
       <div class="article-body">
         <span class="k-card-tag tag-peach">Praksis</span>
         <h2>Stemmer denne taben?</h2>
-        <p class="article-lead">Tabs på internet er ofte skrevet ned af fans efter øret. Nogle er meget nøjagtige, mens andre har fejl tal. Med fem trin finder du ud om du kan stole på en tab.</p>
+        <p class="article-lead">Mange tabulaturer på nettet er skrevet af folk, der har lyttet sig frem til tonerne. Nogle rammer præcist, andre indeholder fejl. Her får du fem trin til selv at tjekke en tabulatur.</p>
 
         <div class="article-highlight-box tab-example">
           <div data-tab-figure="checkWritten"></div>
@@ -521,7 +521,7 @@ registerArticle({
         <p>Nyn melodien og følg taben med fingeren. Flytter fingeren sig til en lysere streng eller et højere bånd, går melodien som regel opad. Pas på ved strengeskifte: 5. bånd på A-strengen klinger præcis ens som den åbn D-strengen.</p>
 
         <h3>4. Klap rytmen</h3>
-        <p>I mange internet-tabs mangler rytmen. Klap den med til indspillingen og si tallene højt samtidig. Sådan mærker du hvilke toner som er korte.</p>
+        <p>I mange internet-tabs mangler rytmen. Klap den med til indspillingen og sig tallene højt samtidig. Sådan mærker du hvilke toner som er korte.</p>
         <div class="article-highlight-box tab-example">
           <h4>Samme tal, anden rytme</h4>
           <div class="k-btn-row">
@@ -543,7 +543,7 @@ registerArticle({
         </div>
 
         <h3>Dit greb kan også være anderledes</h3>
-        <p>Den samme tone findes ofte flere steder. Tager nogle et andet greb i en video end det som står i taben, kan begge alligevel ha lige. Det afgørende er hvad du hører.</p>
+        <p>Du kan ofte spille den samme tone flere steder på gribebrættet. Hvis en guitarist i en video bruger et andet greb end det, der står i tabulaturen, kan begge dele være rigtige. Lyt efter, om tonehøjden passer.</p>
 
         <div class="article-highlight-box">
           <h4>Tabs er ældre end du tror</h4>

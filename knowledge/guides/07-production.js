@@ -171,7 +171,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
 
       <div class="article-highlight-box">
         <h4>Hovedtelefoner, høreværn &amp; prøve</h4>
-        <p>Til <strong>Stereobillede &amp; panorama</strong> anbefales lukkede eller åbn <strong>hovedtelefoner</strong> (eller præcis opstillede studiomonitorer); bandmixøvelserne er i tillæg kalibreret så forskelerne høres tydelig også på farten med mobilenheder. En indebygd -14 dBFS beskyttelseslimiter, niveauudjævnning rundt 2–4 kHz og bløde overganger hindrer trettende topper. Efter fejl svar hjælper <strong>Hvorfor? (med løsning)</strong>, direkte <strong>Neutral</strong>-sammenligning samt i stereobilledet et skånsomt <strong>fokusløft</strong> på målinstrumentet. Når du føler dig tryg, kan du teste dig i <strong>Kategoriprøven</strong> – helt op til studiomixprøverne på <strong>Niveau 5 (EQ &amp; balance)</strong> og <strong>Niveau 6 (Rum &amp; dynamik)</strong>.</p>
+        <p>Til <strong>Stereobillede &amp; panorama</strong> anbefales lukkede eller åbn <strong>hovedtelefoner</strong> (eller præcis opstillede studiomonitorer); bandmixøvelserne er i tillæg kalibreret så forskellene høres tydelig også på farten med mobilenheder. En indbygget -14 dBFS beskyttelseslimiter, niveauudjævnning rundt 2–4 kHz og bløde overganger hindrer trettende topper. Efter fejl svar hjælper <strong>Hvorfor? (med løsning)</strong>, direkte <strong>Neutral</strong>-sammenligning samt i stereobilledet et skånsomt <strong>fokusløft</strong> på målinstrumentet. Når du føler dig tryg, kan du teste dig i <strong>Kategoriprøven</strong> – helt op til studiomixprøverne på <strong>Niveau 5 (EQ &amp; balance)</strong> og <strong>Niveau 6 (Rum &amp; dynamik)</strong>.</p>
       </div>
     `,
     no: `

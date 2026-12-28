@@ -1014,12 +1014,12 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-lilac">Kulturer, stemning og mikrotonalitet</span>
-        <h2>12-tonerutenettet er en opfindelse – ikke en naturlov</h2>
+        <h2>Tolv lige store halvtoner er én måde at dele oktaven på</h2>
         <p class="article-lead">
-          Vokser man op med piano, guitar eller vestlig popmusik, føles 12 faste halvtoner per oktav let som den naturlige grundordning for all musik. Et blik udover i verden viser derimod det modsatte: Andre kulturer finfordeler oktaven i 22 eller 53 trin, bøjer toner lige gennem sprækkerne mellem klavertangenterne, stemmer hele orkestre med bevidst svævning – eller fortæller timeslange dramaer helt uden vestlige akkordfølger.
+          Hvis du er vokset op med klaver, guitar eller vestlig popmusik, kan det virke indlysende at dele oktaven i tolv lige store halvtoner. Andre musiktraditioner giver dig helt andre lytteoplevelser. Læg f.eks. mærke til små forskelle i tonehøjde, glidende overgange mellem toner og svævninger mellem instrumenter.
         </p>
 
-        <h3>1. Det vestlige kompromis: Hvorfor vi »stemte pianoet lille skævt«</h3>
+        <h3>1. Det vestlige kompromis: Hvorfor vi »stemte klaveret lille skævt«</h3>
         <p>
           I fysikken svinger de reneste intervaller i enkle heltalsforhold (<em>ren stemning</em>): En ren kvint svinger i præcis <code>3:2</code> (ca. 701,96 cent), og en ren stor terts i <code>5:4</code> (386,31 cent). Stabler man derimod tolv rene kvinter oven på hinanden, lander man ikke præcis syv oktaver højere – det bliver et lille overskud på omtrent <strong>23,5 cent</strong> (det <em>pythagoræiske komma</em>). På et fast tangentinstrument betyder det at dersom du stemmer én toneart krystalklart rent, vil fjerne tonearter klinge smertefuldt surt.
         </p>
@@ -1027,26 +1027,26 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Det vestlige valg (1800-tallet → i dag)</h5>
-            <p>Efter århundreder med forskellige <em>veltempererede</em> stemninger (som hos Bach, der hver toneart beholdt sit eget særpræg) vant <strong>12-toners ligesvævende stemning (12-TET)</strong> frem: Alle 12 halvtoner er matematisk låst til præcis <code>100 cent</code>. Øret betaler en subtil akustisk pris for dette – hver stor terts er rundt <strong>+14 cent</strong> for høj og hver kvint <strong>−2 cent</strong> for trang – men belønningen er fri modulation mellem alle 12 tonearter og mægtig flerstemmig harmonik (<em>vertikal</em> arkitektur).</p>
+            <p>I forskellige <em>veltempererede</em> stemninger kan samme interval klinge lidt forskelligt fra toneart til toneart. I <strong>ligesvævende stemning (12-TET)</strong> er alle tolv halvtoner præcis <code>100 cent</code>. Sammenlignet med rene intervaller er den store terts ca. <strong>14 cent højere</strong> og kvinten ca. <strong>2 cent lavere</strong>. Til gengæld kan du flytte en melodi op eller ned uden at ændre afstandene mellem tonerne. Prøv at spille den i to tonearter, og lyt til den <em>samme</em> vending begge gange.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Vejen mange andre musiktraditioner valgte</h5>
-            <p>Traditioner som bygger på mesterlig melodisk fortellerkunst (<em>horisontal</em> arkitektur) over en liggende grundtone (<em>bordun / drone</em>), behøver aldrig at modulere akkorder gennem kvintcirklen. Ved at give slip på lige store halvtoner beholder de klokkerene overtoner, udtryksfulde mikro-nuancer mellem tangenterne og rige klangverdener (<em>Maqamat</em>, <em>Ragaer</em>, <em>Dastgāh</em>).</p>
+            <p>Traditioner som bygger på mesterlig melodisk fortællekunst (<em>horisontal</em> arkitektur) over en liggende grundtone (<em>bordun / drone</em>), behøver aldrig at modulere akkorder gennem kvintcirklen. Ved at give slip på lige store halvtoner beholder de klokkerene overtoner, udtryksfulde mikro-nuancer mellem tangenterne og rige klangverdener (<em>Maqamat</em>, <em>Ragaer</em>, <em>Dastgāh</em>).</p>
           </div>
         </div>
 
         <div class="article-highlight-box">
-          <h4>Lyttelaboratorium: Ren naturtreklang mod vestlig 12-TET-piano</h4>
+          <h4>Lyttelaboratorium: Ren naturtreklang mod vestlig 12-TET-klaver</h4>
           <p>Hør først den fysisk rene durtreklangen (<code>4:5:6</code> – kvint <code>3:2</code>, stor terts <code>5:4</code>) – og lige efterpå den samme C-durakkord i ligesvævende stemning (12-TET). Læg mærke til den svage flimring i 12-TET-tertsen!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Ren naturtreklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Ligesvævende 12-TET (piano)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Ligesvævende 12-TET (klaver)</button>
           </div>
         </div>
 
         <h3>2. Hvad betyder egentlig »mikrotonalitet«? (Cent og komma)</h3>
         <p>
-          For at måle tonehøjder udenfor det vestlige klaviatur deler akustikere hver oktav i præcis <strong>1 200 cent</strong>. Hver almindelig halvtone på pianoet tilsvarer præcis <code>100 cent</code> – men mellem disse mærker skjuler det sig et helt univers:
+          For at måle tonehøjder udenfor det vestlige klaviatur deler akustikere hver oktav i præcis <strong>1 200 cent</strong>. Hver almindelig halvtone på klaveret svarer til præcis <code>100 cent</code> – men mellem disse mærker skjuler det sig et helt univers:
         </p>
 
         <div class="physics-fact-grid">
@@ -1060,7 +1060,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Kommaet (ca. 22–24 cent)</strong>
-            I tyrkisk Makam-teori deles en heltone ind i <strong>9 holdrianske kommaer</strong> (ca. 22,6 cent hver) – det giver et finmasket rutenet på <strong>53 trin per oktav</strong>!
+            I tyrkisk Makam-teori deles en heltone ind i <strong>9 holdrianske kommaer</strong> (ca. 22,6 cent hver) – det giver et finmasket gitter på <strong>53 trin per oktav</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>Tone som bevægelse, ikke punkt</strong>
@@ -1073,7 +1073,7 @@ registerArticle({
           Fra Marokko via Kairo, Bagdad og Teheran til Istanbul ligger hjertet af den klassiske kunstmusik ikke i akkordfølger, men i fint afstemte melodiske veje: <strong>Maqamat</strong> (arabisk), <strong>Makamlar</strong> (tyrkisk) og <strong>Dastgāh-hā</strong> (persisk, med kvarttonetegnene <em>Koron</em> og <em>Sori</em>). I stedet for at se en syvtoners skala som rent råmateriale tænker man i små 3- til 5-toners byggesten kaldt <strong>Jins</strong> (flertal <em>Ajnas</em>). En Maqam bestemmer både intonationsnuancer, foretrukket melodisk forløb (<em>Sayr</em> – hvor frasen starter, hviler og løser sig op) og emotionel stemning.
         </p>
         <p>
-          Det mest kendte kendetegnet er de <strong>neutrale intervallerne</strong> – særlig den <em>neutrale tertsen</em> rundt <strong>350 cent</strong> (midt mellem en lille terts på 300 cent og en stor terts på 400 cent!). På et vestlig piano findes simpelthen ikke denne tone; på båndløse strengeinstrumenter som <em>Oud</em> eller langfløjten <em>Ney</em> stråler den derimod med en varm, lysende dybde som bærer århundreder af repertoire.
+          Lyt efter de <strong>neutrale intervaller</strong>. En <em>neutral terts</em> på ca. <strong>350 cent</strong> ligger midt mellem en lille og en stor terts i ligesvævende stemning. Den præcise tonehøjde afhænger af den musikalske sammenhæng. På et almindeligt klaver har du ingen tangent til denne tone. På en båndløs lut som <em>oud</em> eller en fløjte som <em>ney</em> kan musikeren forme intervallet undervejs.
         </p>
 
         <div class="article-highlight-box">
@@ -1091,7 +1091,7 @@ registerArticle({
           I nordindisk og pakistansk klassisk tradition – fra <em>Khyal</em>-sang og åndelig <em>Qawwali</em> til sitar, sarangi og bansuri – hviler hele det musikalske lærred over én sammenhængende, overtonerig klangflade: den glitrende bordun fra <strong>tanpuraen</strong> (almindeligvis grundtone <code>Sa</code> og kvint <code>Pa</code>). Fordi harmonikken ikke stadig skifter grundtone, er nødvendigt ingen tempererede kompromisser.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 shrutier (mikrotonale ankerpunkt):</strong> Selv om en <em>Raga</em> som regel bruger 5, 6 eller 7 hovedtrin (<em>Svara</em>), hentes intonationen fra <strong>22 fine mikrotonale positioner (shrutier)</strong> i oktaven. Den dybt sænkede <code>Ati-Komal Re</code> i Raga Bhairav ligger rundt 90 cent over grundtonen <code>Sa</code> – lidt nærmere end pianoets lille sekund (100 cent) – og skaber lige den højtidelige stemning ved solopgang.</li>
+          <li><strong>22 shrutier (mikrotonale ankerpunkt):</strong> Selv om en <em>Raga</em> som regel bruger 5, 6 eller 7 hovedtrin (<em>Svara</em>), hentes intonationen fra <strong>22 fine mikrotonale positioner (shrutier)</strong> i oktaven. Den dybt sænkede <code>Ati-Komal Re</code> i Raga Bhairav ligger rundt 90 cent over grundtonen <code>Sa</code> – lidt nærmere end klaverets lille sekund (100 cent) – og skaber lige den højtidelige stemning ved solopgang.</li>
           <li><strong>Rummet mellem tonerne (Meend, Andolan og Gamak):</strong> På sitar eller i sang opleves en lige, ubevægelig tone ofte som nøgen. Den virkelige kunst ligger i <em>Meend</em> (sømløse glidninger mellem toner), <em>Andolan</em> (langsom, meditativ svingning rundt en mikrotone) og <em>Gamak</em> (kraftfulde forsiringsbuer). Musikken lever lige meget i de buede broer mellem tonerne som i selve måltonerne.</li>
           <li><strong>Raga og tid på døgnet:</strong> En Raga er en hel musikalsk personlighed med regler for opgang (<em>Aroha</em>) og nedgang (<em>Avaroha</em>), en hovedhviletone (<em>Vadi</em>) og til og med sin egen tid på døgnet (morgen-ragaer som <em>Bhairav</em> mod midnats-ragaer som <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (cyklisk tid):</strong> I stedet for at marchere lige fremover gennem taktstreger kredser rytmen på <em>tabla</em> i lukkede cyklusser – for eksempel 16 slag (<em>Teental</em>), 10 slag (<em>Jhaptal</em>) eller 7 slag (<em>Rupak</em>) – som altid vender hjem til eneren, den magnetiske <strong>Sam</strong>.</li>
@@ -1129,8 +1129,8 @@ registerArticle({
         <h3>6. Afrika syd for Sahara og Øst-Asia: Polyrytmik, blue notes og stilhedens kunst</h3>
         <ul class="article-steps-list">
           <li><strong>Afrika syd for Sahara – sammenvævede cyklusser og tidslinjemønstre:</strong> Der europæiske symfonier bygger vertikale akkordharmonier, væver traditionelle vest- og centralafrikanske ensembler imponerende arkitektoniske rytmenet. Flere musikere spiller forskellige grundpulser samtidig (<strong>3 mod 4</strong> eller <strong>3 mod 2</strong> – ægte <em>polyrytmik</em>), holdt sammen af et asymmetrisk jernklokkemønster kaldt en <strong>Bell Timeline</strong> (for eksempel den klassiske 12/8-figuren <code>x . x . x x . x . x . x</code>). Ingen enkeltstemme dominerer; fælles sammenspil (interlocking) og kald-og-svar (<em>Call &amp; Response</em>) skaber helheden.</li>
-          <li><strong>Hvordan Vest-Afrika formet blues, jazz og pop (blue notes!):</strong> Da slavebundne afrikanske musikere mødte vestlige guitarer, pianoer og messingblæsere i Nord-Amerika, passet ikke deres fleksible, let sænkede tertser, kvinter og septimer ind på faste bånd og pianotangenter. Dette mødet fødte de mikrotonale <strong>blue notes</strong> – selve det følelsesmæssige hjerteslag i blues, gospel, jazz, soul og rock frem til i dag.</li>
-          <li><strong>Øst-Asia – klangfarve, fingertryk og »Ma«:</strong> Klassisk kinesisk musik (<em>Guqin</em>-citer med over 100 anslags- og glidetekniker) og japansk musik (bambusfløjten <em>Shakuhachi</em>) tager ofte udgangspunkt i fem toner (pentatonik), men lægger enorme nuancer i tonebøjning, pustelyder og estetikken rundt <strong>Ma (間)</strong> – den spændingsfyldte stilhed <em>mellem</em> tonerne som bærer lige stor vægt som selve klangen.</li>
+          <li><strong>Hvordan Vest-Afrika formet blues, jazz og pop (blue notes!):</strong> Da slavebundne afrikanske musikere mødte vestlige guitarer, klaverer og messingblæsere i Nord-Amerika, passet ikke deres fleksible, let sænkede tertser, kvinter og septimer ind på faste bånd og klavertangenter. Dette mødet fødte de mikrotonale <strong>blue notes</strong> – selve det følelsesmæssige hjerteslag i blues, gospel, jazz, soul og rock frem til i dag.</li>
+          <li><strong>Øst-Asia – klangfarve, fingertryk og »Ma«:</strong> Klassisk kinesisk musik (<em>Guqin</em>-citer med over 100 anslags- og glidetekniker) og japansk musik (bambusfløjten <em>Shakuhachi</em>) tager ofte udgangspunkt i fem toner (pentatonik), men lægger enorme nuancer i tonebøjning, åndedrætslyde og estetikken rundt <strong>Ma (間)</strong> – den spændingsfyldte stilhed <em>mellem</em> tonerne som bærer lige stor vægt som selve klangen.</li>
         </ul>
 
         <div class="k-btn-row">

@@ -15,7 +15,7 @@ registerColocatedPhrases({
     ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …",
     nl: "Zoeken naar keyboards en digitale piano's via Bluetooth …",
     sv: "Söker efter Bluetooth-keyboard och digitalpianon …",
-    da: "Søger efter keyboard og digitalpianoer via Bluetooth …",
+    da: "Søger efter keyboard og digitalklaverer via Bluetooth …",
     no: "Søker etter keyboard og digitalpianoer via Bluetooth …",
     el: "Αναζήτηση για keyboard και ψηφιακά πιάνα Bluetooth …"
   },
@@ -705,7 +705,7 @@ registerColocatedPhrases({
     ar: "اعزف الفواصل",
     nl: "Intervallen spelen",
     sv: "Spela intervall",
-    da: "Spille intervaller",
+    da: "Spil intervaller",
     no: "Spille intervaller",
     el: "Παίξε διαστήματα"
   },
@@ -870,7 +870,7 @@ registerColocatedPhrases({
     ar: "النغمات صحيحة، لكن في {inv} يجب أن تكون {bass} هي الأخفض!",
     nl: "Juiste tonen, maar voor {inv} moet {bass} helemaal onderaan liggen!",
     sv: "Rätt toner, men för {inv} måste den lägsta tonen vara {bass}!",
-    da: "Rigtige toner, men for {inv} må {bass} ligge nederst!",
+    da: "Tonerne er rigtige. I {inv} skal {bass} ligge nederst.",
     no: "Riktige toner, men for {inv} må {bass} ligge nederst!",
     el: "Σωστές νότες, αλλά για {inv} η πιο χαμηλή νότα πρέπει να είναι {bass}!"
   },
@@ -1674,7 +1674,7 @@ registerColocatedPhrases({
     ar: "اعزف الوتر المعروض (مع الانقلابات والأوتار الرباعية) على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة.",
     nl: "Speel het getoonde akkoord (incl. omkeringen & vierklanken) op je keyboard of digitale piano – of zonder instrument op het schermklavier.",
     sv: "Spela det visade ackordet (inklusive omvändningar och septimackord) på ditt keyboard eller digitalpiano – eller på skärmens klaviatur om du inte har något.",
-    da: "Tag den viste akkord (inkl. omvendinger & firklange) på keyboard eller digitalpiano – uden instrument på skærmklaviaturet.",
+    da: "Tag den viste akkord (inkl. omvendinger & firklange) på keyboard eller digitalklaver – uden instrument på skærmklaviaturet.",
     no: "Ta den viste akkorden (inkl. omvendinger & firklanger) på keyboard eller digitalpiano – uten instrument på skjermklaviaturet.",
     el: "Παίξε τη συγχορδία που εμφανίζεται (μαζί με αναστροφές και εβδόμες) στο keyboard ή στο ψηφιακό πιάνο σου, ή στα πλήκτρα της οθόνης."
   },
@@ -1884,7 +1884,7 @@ registerColocatedPhrases({
     ar: "اعزف إجاباتك مباشرة على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة.",
     nl: "Speel je antwoorden direct op je keyboard, digitale piano of het schermklavier.",
     sv: "Spela dina svar direkt på ditt keyboard, digitalpiano eller skärmens klaviatur.",
-    da: "Spil dine svar direkte på keyboard, digitalpiano eller skærmklaviaturet.",
+    da: "Spil dine svar direkte på keyboard, digitalklaver eller skærmklaviaturet.",
     no: "Spill svarene dine direkte på keyboard, digitalpiano eller skjermklaviaturet.",
     el: "Παίξε τις απαντήσεις σου απευθείας στο keyboard, στο ψηφιακό πιάνο ή στα πλήκτρα της οθόνης."
   },
@@ -1958,7 +1958,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Temeller",
     ar: "عزف المسافات • الأساسيات",
     sv: "Spela intervall • Grunder",
-    da: "Spille intervaller • Grundlag",
+    da: "Spil intervaller • Grundøvelser",
     no: "Spille intervaller • Grunnlag",
     nl: "Intervallen spelen • Basis",
     el: "Παίξε διαστήματα • Βάσεις"
@@ -1988,7 +1988,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Tam Oktav",
     ar: "عزف المسافات • أوكتاف كامل",
     sv: "Spela intervall • Alla intervall inom oktaven",
-    da: "Spille intervaller • Alle op til oktaven",
+    da: "Spil intervaller • Op til oktaven",
     no: "Spille intervaller • Alle opp til oktaven",
     nl: "Intervallen spelen • Alle tot het octaaf",
     el: "Παίξε διαστήματα • Όλα έως την οκτάβα"
@@ -2018,7 +2018,7 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Pro (Dokuzlular dahil)",
     ar: "عزف المسافات • محترف (مع التاسعة)",
     sv: "Spela intervall • Proffs (inkl. nonor)",
-    da: "Spille intervaller • Professionel (inkl. noner)",
+    da: "Spil intervaller • Med noner",
     no: "Spille intervaller • Proff (inkl. noner)",
     nl: "Intervallen spelen • Pro (incl. nonen)",
     el: "Παίξε διαστήματα • Για προχωρημένους (με ενάτες)"
@@ -2469,7 +2469,7 @@ registerColocatedPhrases({
     ar: "مدرّج البيانو المزدوج بالمفتاحين معًا: من النغمات المفردة إلى الثنائيات بكلتا اليدين والكوردات الموزّعة على اليدين.",
     nl: "Pianosysteem met beide sleutels tegelijk: van losse noten via tweehandige tweeklanken tot akkoorden verdeeld over beide handen.",
     sv: "Pianosystem med båda klaverna samtidigt: från enskilda noter till tvåhandsklanger och ackord fördelade på båda händerna.",
-    da: "Pianosystem med begge nøgler samtidig: fra enkeltoner via tohånds toklange til akkorder fordelt på begge hænder.",
+    da: "Klaversystem med begge nøgler samtidig: fra enkeltoner via tohånds toklange til akkorder fordelt på begge hænder.",
     no: "Pianosystem med begge nøklene samtidig: fra enkeltoner via tohendige toklanger til akkorder fordelt på begge hender.",
     el: "Διπλό πεντάγραμμο πιάνου με τα δύο κλειδιά μαζί: από μεμονωμένες νότες ως διφωνίες με δύο χέρια και συγχορδίες μοιρασμένες στα δύο χέρια."
   },

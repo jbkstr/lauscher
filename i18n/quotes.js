@@ -715,7 +715,7 @@ registerColocatedQuotes({
     es: "¿Qué notas cambia la armadura? Repásalas una a una.",
     it: "Quali note cambia l’armatura di chiave? Passale in rassegna una alla volta.",
     nl: "Welke noten veranderen door de vaste voortekens? Ga ze een voor een na.",
-    da: "Hvilke toner ændres af de faste fortegn? Tag én om gangen.",
+    da: "Hvilke toner ændres af de faste fortegn? Tag én ad gangen.",
     no: "Hvilke toner endres av de faste fortegnene? Ta én om gangen.",
     pl: "Które dźwięki zmieniają znaki przykluczowe? Sprawdź je po kolei.",
     uk: "Які ноти змінюють ключові знаки? Перевір їх по черзі.",

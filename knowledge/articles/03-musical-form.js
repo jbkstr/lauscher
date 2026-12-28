@@ -413,7 +413,7 @@ registerArticle({
       heading: "Når kommer begyndelsen tilbage?",
       lead: "Musikalsk form er måden delene i et stykke hænger sammen på. Nyn begyndelsen og lyt derefter efter gentagelse, variation og kontrast. Hvad kommer tilbage præcis sådan du husker det? Hvad ændrer sig? Hvad lyder helt nyt?",
       periodTitle: "Fra motiv til periode",
-      period: "Et motiv er en kort, genkendelig idé. Flere motiver kan danne en frase du kan synge på ét pust. Lyt til de samme tre toner i starten af hver halvdel i denne periode. Forsætningen lader et spørgsmål stå åbent. Eftersætningen svarer med en stærkere kadence.",
+      period: "Et motiv er en kort, genkendelig idé. Flere motiver kan danne en frase du kan synge i ét åndedrag. Lyt til de samme tre toner i starten af hver halvdel i denne periode. Forsætningen lader et spørgsmål stå åbent. Eftersætningen svarer med en stærkere kadence.",
       periodPlay: "▶ Lyt til spørgsmål og svar",
       letters: "For større dele bruger vi bogstaver. Første del er A. Kommer den uændret tilbage, skriver du A igen. En ændret tilbagekomst er A′ og en ny del er B. Hver del i disse miniaturer varer i to takter.",
       binary: ["Todelt form", "A stiger i to spring og vender tilbage til starttonen. B begynder højt og synker i tre længere toner. Her slutter musikken med B."],

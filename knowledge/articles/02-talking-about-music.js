@@ -12,7 +12,7 @@ registerArticle({
     "es": "¿Cómo hablar de música?",
     "it": "Come parlare di musica?",
     "nl": "Hoe praat je over muziek?",
-    "da": "Hvordan snakker man om musik?",
+    "da": "Hvordan taler man om musik?",
     "no": "Hvordan snakker man om musikk?",
     "pl": "Jak rozmawiać o muzyce?",
     "tr": "Müzik hakkında nasıl konuşulur?",
@@ -1080,9 +1080,9 @@ registerArticle({
     da: `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Oplevelse og sprog</span>
-        <h2>Snak om musik uden at behøve noder eller fagord</h2>
+        <h2>Sæt ord på musik uden noder og fagudtryk</h2>
         <p class="article-lead">
-          En sang rører dig dybt, gør dig urolig eller maler et tydeligt billede i dit hoved – men straks nogle spørg: <em>»Vel, hvad syntes du?«</em>, bliver svaret ofte et hjælpeløst <em>»Ganske fint«</em> eller <em>»Ikke helt min klare«</em>. Hvorfor er det så svært at sette ord på det vi hører – og hvordan bliver det helt naturlig?
+          En sang kan røre dig, gøre dig urolig eller få dig til at se noget for dig. Alligevel er det svært at svare, når nogen spørger <em>»Hvad syntes du om den?«</em> Måske får du kun sagt <em>»Den var fin«</em> eller <em>»Den var ikke lige mig«</em>. Hvordan kan du fortælle mere om det, du hørte?
         </p>
 
         <p>
@@ -1095,7 +1095,7 @@ registerArticle({
 
         <h3>1. Den vigtigste grundregel: Fra dom til oplevelse</h3>
         <p>
-          En dom som <em>»Det er kedelig«</em>, <em>»Det er rart«</em> eller <em>»Det er rigtig godt«</em> lukker samtalen fordi ingen ved hvad som faktisk skete i dit øre. En <strong>oplevelse</strong> derimod inviterer andre til at lytte med. Denne enkle øvelse i tre trin hjælper dig:
+          En dom som <em>»Det er kedelig«</em>, <em>»Det er rart«</em> eller <em>»Det er rigtig godt«</em> lukker samtalen fordi ingen ved hvad der faktisk skete i dit øre. En <strong>oplevelse</strong> derimod inviterer andre til at lytte med. Denne enkle øvelse i tre trin hjælper dig:
         </p>
         <ul class="article-steps-list">
           <li><strong>Hvor i stykket?</strong> Forankre indtrykket i tid: <em>»Helt i starten«</em>, <em>»Idet det vokser i styrke«</em>, <em>»Lige før slutningen«</em> eller <em>»Ved det pludselige brud«</em>.</li>
@@ -1126,7 +1126,7 @@ registerArticle({
             <p>Hvad gør din krop (eller hvad får den lyst til at gøre)? Ord fulde af liv: <em>fremoverdrivende, spændstig, slæbende, marcherende, snublende, svajende, kredsende, forpustet, tilbagelænet, nølende</em>. Spørg dig selv: <em>Trækker musikken mig med – eller holder den mig igen?</em></p>
           </div>
           <div class="k-compare-box is-peach">
-            <h5>E. Spænding, pust og forløb</h5>
+            <h5>E. Spænding, åndedræt og forløb</h5>
             <p>Hvert stykke fortæller en lille rejse: <em>tag fart, vente, vippepunkt, befrielse, brat stans, tilbagetrekning, et åbent spørgsmål, at lande, efterklang</em>. Sætninger som <em>»Der holder jeg pusten inde i mig«</em> eller <em>»Der slipper endelig presset«</em> rammer blink.</p>
           </div>
           <div class="k-compare-box is-lilac">
@@ -1152,7 +1152,7 @@ registerArticle({
           </div>
         </div>
 
-        <h3>3. Hvad som hjælper samtalen – og hvad som bremser den</h3>
+        <h3>3. Hvad hjælper samtalen, og hvad bremser den?</h3>
         <p>
           Enkelte velmente udtryk gør desværre samtalen trang med det samme eller skaber misforståelser – særlig når folk med forskellig baggrund snakker sammen.
         </p>
@@ -1160,7 +1160,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-peach">
             <h5>Lidt hjælpsomt og uklart</h5>
-            <p><strong>Tomme mærkelapper:</strong> »Bra / dårlig / billig / professionelt / umusikalsk.« De fælder kun en dom, og lader den anden lure på hvad som egentlig rørte eller forstyret dig.</p>
+            <p><strong>Tomme mærkelapper:</strong> »Bra / dårlig / billig / professionelt / umusikalsk.« De fælder kun en dom, og lader den anden lure på hvad der egentlig rørte eller forstyret dig.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Tydelig og inviterende</h5>
@@ -1176,7 +1176,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Persondommer og båser</h5>
-            <p>»Han har ingen indlevelse« eller »Typisk elevatormusik / ren kommers.« At sette mærkelapper på folk eller genrer gør samtalen defensiv med det samme.</p>
+            <p>»Han har ingen indlevelse« eller »Typisk elevatormusik / ren kommercialisme.« At sætte mærkelapper på folk eller genrer gør samtalen defensiv med det samme.</p>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Peg på øjeblik og kontrast</h5>
@@ -1186,7 +1186,7 @@ registerArticle({
 
         <h3>4. Oversætteren: Fra »ligesom…« til klare sætninger</h3>
         <p>
-          Ofte skal det kun et lille skub til for at gøre en vag magefølelse om til en rammende sætning. Disse seks hverdags­eksemplerne viser hvor enkelt det er:
+          Prøv at beskrive det sted i musikken, hvor du fik en bestemt fornemmelse. Her er seks eksempler på, hvordan du kan gøre.
         </p>
 
         <div class="song-cheat-grid">
@@ -1231,7 +1231,7 @@ registerArticle({
         <h3>5. Tip til forskellige situationer</h3>
         <ul class="article-steps-list">
           <li><strong>Efter en koncert eller når du lytter med venner:</strong> Skift <em>»Kunne du lide det?«</em> med spørgsmål som <em>»Hvilket øjeblik husker du bedst?«</em>, <em>»Hvilken tid på døgnet eller filmscene passer til dette?«</em> eller <em>»Hvor fanget musikken dig – og hvor mistet du tråden?«</em></li>
-          <li><strong>I kor, band eller spilletimer:</strong> Spejl det som allerede fungerer før du ønsker dig en ændring (<em>»Versene lyder allerede nydelig vart og tilbagetrukket – i sidste del ønsker jeg mig endnu mere glød og løft«</em>). Og når du selv lærer eller synger: Våg at si <em>»Der føles det trangt/tungt/jagende for mig«</em> – præcis sådanne ærlige indtryk kan lærere omsætte direkte til god hjælp!</li>
+          <li><strong>I kor, band eller spilletimer:</strong> Spejl det som allerede fungerer før du ønsker dig en ændring (<em>»Versene lyder allerede nydelig vart og tilbagetrukket – i sidste del ønsker jeg mig endnu mere glød og løft«</em>). Og når du selv lærer eller synger: Våg at sige <em>»Der føles det trangt/tungt/jagende for mig«</em> – præcis sådanne ærlige indtryk kan lærere omsætte direkte til god hjælp!</li>
           <li><strong>Når to mennesker hører helt forskellige ting:</strong> Det som lyder <em>trøstende</em> for dig, kan opleves som <em>vemodig</em> eller kølig for en anden. I musik findes det ikke noget rigtigt eller galt ved følelser – egne minder, kultur og dagsform lytter altid med. Det er lige forskellene som gør samtalen spændende.</li>
         </ul>
 

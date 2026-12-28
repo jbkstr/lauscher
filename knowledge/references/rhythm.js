@@ -386,7 +386,7 @@ registerRenderers("rhythm", {
         <span class="k-card-tag tag-peach">1. Puls &amp; taktarter</span>
         <span class="k-ratio-chip">Metrum</span>
       </div>
-      <h4>Hvad som holder ethvert musikstykke sammen i takt</h4>
+      <h4>Hvad der holder ethvert musikstykke sammen i takt</h4>
       <p>
         Næsten all musik trækker vejret på en jævn hjerterytme: <strong>pulsen (eller slaget)</strong>. Hvor hurtigt pulsen går, måles i <strong>BPM</strong> (<em>Beats per Minute</em>, slag per minut). En <strong>taktart</strong> samler slagene i faste, gentagne takter – tydeligst mærkbart på det betonede <strong>første slaget</strong>.
       </p>

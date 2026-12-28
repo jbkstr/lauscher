@@ -383,7 +383,7 @@ registerRenderers("singAndPlay", {
       </div>
       <h4>Hvorfor det føles så svært at synge og spille samtidig i starten</h4>
       <p>
-        I det øjeblik du spiller og synger samtidig, deler to helt forskellige systemer præcis den samme puls: <strong>hænderne</strong> dine (muskelhukommelse, akkordgreb, anslag) og <strong>stemmen</strong> din (pust, tonehøjde, tekst). Arbejdshukommelsen kan simpelthen ikke styre to <em>helt nye</em> mønstre samtidig.
+        Når du spiller og synger samtidig, skal du holde en fælles puls. Dine <strong>hænder</strong> skal finde akkordgrebene og spille rytmen. Din <strong>stemme</strong> skal ramme tonerne og forme ordene. Det kan være svært at lære to <em>helt nye</em> mønstre på én gang. Øv dem først hver for sig.
       </p>
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
@@ -444,7 +444,7 @@ registerRenderers("singAndPlay", {
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>Øvelse 1 – Snakke- &amp; tælletjek:</strong> Spil en blød fireakkordsprogression (<code>I – V – vi – IV</code>) med jævnt guitar- eller pianomønster mens du læser højt et afsnit eller tæller baglæns fra 20 til 1. Regel: groovet får ikke vakle en millimeter.
+          <strong>Øvelse 1 – Snakke- &amp; tælletjek:</strong> Spil en blød fireakkordsprogression (<code>I – V – vi – IV</code>) med jævnt guitar- eller klavermønster mens du læser højt et afsnit eller tæller baglæns fra 20 til 1. Regel: groovet får ikke vakle en millimeter.
         </li>
         <li>
           <strong>Øvelse 2 – Slag-1-anker:</strong> Spil hver akkord én gang på slag 1 (som holdt helnode) og syng hele verset over den åbn klangen. Sådan træner du frasering, åndedrætskontrol og bløde akkordskifter uden hastværk.
@@ -453,7 +453,7 @@ registerRenderers("singAndPlay", {
           <strong>Øvelse 3 – Bordun-intonation:</strong> Hold en åben grundtone + kvint som bordun (<code>C3 + G3</code>) på instrumentet mens du synger melodier eller intervaller over. Træner renhed uden forstyrelse fra akkordskifter.
         </li>
         <li>
-          <strong>Øvelse 4 – Foregribelse &amp; »4-og«-fælden:</strong> Pop- og soulvokal kommer ofte ind et halvt slag <em>tidligere</em> (på <code>4-og</code>) mens guitar eller piano skifter stramt på slag 1. Klap jævne fjerdedele og syng fraser som starter præcis på »og«.
+          <strong>Øvelse 4 – Foregribelse &amp; »4-og«-fælden:</strong> Pop- og soulvokal kommer ofte ind et halvt slag <em>tidligere</em> (på <code>4-og</code>) mens guitar eller klaver skifter stramt på slag 1. Klap jævne fjerdedele og syng fraser som starter præcis på »og«.
         </li>
         <li>
           <strong>Øvelse 5 – Bevægelig bas vs. holdt sangtone:</strong> Loop en enkel baslinje (f.eks. <code>C – F – G – C</code>) mens stemmen holder én stabilt tone (<code>G</code>, kort en none over F) – eller snu det: hold én fast akkord og syng skalaer blødt op og ned.
@@ -473,7 +473,7 @@ registerRenderers("singAndPlay", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-lilac">4. Instrumenttips &amp; almindelige fejl</span>
-        <span class="k-ratio-chip">Guitar, piano &amp; stemme</span>
+        <span class="k-ratio-chip">Guitar, klaver &amp; stemme</span>
       </div>
       <h4>Instrumentspecifikke tip som sparer dig for uger med frustration</h4>
       <div class="physics-fact-grid">
@@ -482,12 +482,12 @@ registerRenderers("singAndPlay", {
           Slaghånden fungerer som en uafbrudt metronompendel (<em>Ned – Op – Ned – Op</em>). Stop aldrig underarmen, heller ikke ved pauser eller synkoperede sangoptakter – kun spring over strengene i luften.
         </div>
         <div class="physics-fact-item">
-          <strong>Piano: byg én rytme ad gangen</strong>
+          <strong>Klaver: byg én rytme ad gangen</strong>
           Start rent med <em>grundtoner i venstre hånd på slag 1 + sang</em>. Læg så til rolige treklange i højre hånd på 1 og 3. Travle ottendedelskomp eller modmelodier kommer helt til slut.
         </div>
         <div class="physics-fact-item">
           <strong>Transponér til et behagelig beliggenhed</strong>
-          At presse sig op til ubehagelig høje sangtoner ødelægger håndkoordineringen umiddelbart. Ikke nøl med at sette på en <strong>capo</strong> eller transponere ±2 halvtoner så stemmen bærer afslappet.
+          At presse sig op til ubehagelig høje sangtoner ødelægger håndkoordineringen umiddelbart. Ikke nøl med at sætte på en <strong>capo</strong> eller transponere ±2 halvtoner så stemmen bærer afslappet.
         </div>
         <div class="physics-fact-item">
           <strong>Planlæg pusten som noder</strong>

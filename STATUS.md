@@ -20,7 +20,7 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
-- Codex · `codex/danish-proofreading` · Dänische Grammatik, Fachwörter, Kadenz- und Rhythmusaufgaben überarbeitet. Offen sind weitere Wissenstexte, Übungen und Browserprüfung.
+- Codex · `codex/danish-proofreading` · Dänische Übungen und Wissenstexte lektoriert, u. a. Kadenzen, Rhythmus, Notenlesen, Intonation und Gesang. Offen sind Abgleich mit main, vollständiger Build, Browserprüfung und Synchronisierung.
 
 ## Offen am Mac
 

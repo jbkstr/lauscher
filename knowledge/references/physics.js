@@ -760,7 +760,7 @@ registerRenderers("physics", {
       </div>
       <h4>Klang-fingeraftryk: hvad skjuler sig egentlig i én tone?</h4>
       <p>
-        Når et piano og en guitar spiller præcis samme <code>C4</code>, hører du forskellen på brøkdelen af et sekund – selv om grundtonen er identisk! Hemmeligheden er <strong>frekvensspekteret</strong>: hver ægte tone består af en hel buket sinusbølger som klinger samtidig.
+        Når et klaver og en guitar spiller præcis samme <code>C4</code>, hører du forskellen på brøkdelen af et sekund – selv om grundtonen er identisk! Hemmeligheden er <strong>frekvensspekteret</strong>: hver ægte tone består af en hel buket sinusbølger som klinger samtidig.
       </p>
       <p>
         Se på et spekter (som en EQ-graf i din musikapp) som et røntgenbillede af lyd: helt til venstre står grundtonen (<code>1×</code>), og til højre strækker de hurtigere overtoner sig udover (<code>2×</code> til <code>10×</code>). Vælg en klang under for at se og høre opskriften:
@@ -769,7 +769,7 @@ registerRenderers("physics", {
       <div class="freq-spec-box">
         <div class="k-btn-row">
           <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Ren sinustone:</strong> Kun én enkelt søjle ved 1× – nul overtoner. Lyder krystalrent, næsten sterilt, uden højere frekvenser som farver klangen.">▶ Sinusbølge (C4)</button>
-          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Stærk grundtone støttet af runde nedre overtoner som fader blødt ud opad – det giver pianoet sin fyldige, varme klang.">▶ Pianosample (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Klaver (sample):</strong> Stærk grundtone støttet af runde nedre overtoner som fader blødt ud opad – det giver klaveret sin fyldige, varme klang.">▶ Klaverlyd (C4)</button>
           <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (sample):</strong> Klimprede strenge sender mærkbart mere energi ind i de midterste og øvre søjlerne – der kommer den lyse kant og plekteranslaget fra.">▶ Guitarsample (C4)</button>
           <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strygere (sample):</strong> Buen holder selv høje overtoner (6×–10×) i stadig bevægelse – noget som giver en silkeblød glans som bærer let gennem en mix.">▶ Strygersample (C4)</button>
         </div>
@@ -799,7 +799,7 @@ registerRenderers("physics", {
         </div>
         <div class="physics-fact-chip">
           <strong>Mellemtone &amp; varme (250 Hz – 2 kHz)</strong>
-          <span>Vokal, pianoklang, guitarakkorder. Dette område giver fylde – presser du for meget, lyder det hurtigt boksagtig.</span>
+          <span>Vokal, klaverklang, guitarakkorder. Dette område giver fylde – presser du for meget, lyder det hurtigt boksagtig.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Præsens &amp; skarphed (2 – 6 kHz)</strong>
@@ -807,7 +807,7 @@ registerRenderers("physics", {
         </div>
         <div class="physics-fact-chip">
           <strong>Luft &amp; glans (6 – 20 kHz)</strong>
-          <span>Bækkensus, pust i vokal, fin gnist helt op til den øvre grænse for menneskelig hørelse.</span>
+          <span>Bækkensus, åndedræt i vokal, fin gnist helt op til den øvre grænse for menneskelig hørelse.</span>
         </div>
       </div>
     </article>
@@ -841,7 +841,7 @@ registerRenderers("physics", {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">4. Naturens indebygde skala</span>
+        <span class="k-card-tag tag-peach">4. Naturens indbyggede skala</span>
         <span class="k-ratio-chip">1× til 12× grundtone</span>
       </div>
       <h4>Stående bølger &amp; den harmoniske overtonerække (1.–12.)</h4>
@@ -892,12 +892,12 @@ registerRenderers("physics", {
         <span class="k-card-tag tag-peach">6. Stemning &amp; klaverkompromiset</span>
         <span class="k-ratio-chip">+23,5 cent forskel</span>
       </div>
-      <h4>Hvorfor ikke ét eneste piano på jorden er »helt rent«</h4>
+      <h4>Hvorfor ikke ét eneste klaver på jorden er »helt rent«</h4>
       <p>
-        Et mærkelig lune i matematikken: stabler du 12 matematisk rene kvinter (3:2) efter hinanden, skyter du forbi 7 rene oktaver med omtrent <strong>23,5 cent</strong>! Stemmer du et piano strengt rent for c-dur, lyder fjerne tonearter som fis-dur smertefuldt surt.
+        Et mærkelig lune i matematikken: stabler du 12 matematisk rene kvinter (3:2) efter hinanden, skyter du forbi 7 rene oktaver med omtrent <strong>23,5 cent</strong>! Stemmer du et klaver strengt rent for c-dur, lyder fjerne tonearter som fis-dur smertefuldt surt.
       </p>
       <p>
-        Den smarte løsning bag moderne musik er <strong>ligesvævende temperatur</strong>: oktaven deles i 12 helt lige små trin. Nu fungerer hver sang i alle tonearter – selv om den store terts (C–E) på pianoet ligger <strong>14 cent højere</strong> end i ren naturstemning. Sammenlign teoretisk ren stemning med ægte studiopianosamples:
+        Den smarte løsning bag moderne musik er <strong>ligesvævende temperatur</strong>: oktaven deles i 12 helt lige små trin. Nu fungerer hver sang i alle tonearter – selv om den store terts (C–E) på klaveret ligger <strong>14 cent højere</strong> end i ren naturstemning. Sammenlign teoretisk ren stemning med ægte studiopianosamples:
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
@@ -907,10 +907,10 @@ registerRenderers("physics", {
           <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Ren C-durtreklang</button>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>Piano / ligesvævende (+14 ct)</h5>
+          <h5>Klaver / ligesvævende (+14 ct)</h5>
           <p>Ægte studiopianosamples: let skimmer – rent spilbar i alle 12 tonearter:</p>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Pianoters (sample C4 + E4)</button>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Piano c-dur (sample)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Klaverterts (sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Klaver c-dur (sample)</button>
         </div>
       </div>
     </article>

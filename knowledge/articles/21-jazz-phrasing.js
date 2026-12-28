@@ -198,7 +198,7 @@ registerArticle({
     da: `
       <div class="article-body">
         <h2>Akkordtoner og måltoner</h2>
-        <p class="article-lead">En jazzmelodi vandrer sjældent planløst gennem skalaen. Den styrer mod hørbare ankerpunkter i akkorden – fremfor alt terts og septim. Når et motiv over Cmaj7 lander på den store septim H, hører du umiddelbart den typiske jazzklang.</p>
+        <p class="article-lead">En jazzmelodi vandrer sjældent planløst gennem skalaen. Den styrer mod hørbare ankerpunkter i akkorden – især terts og septim. Når et motiv over Cmaj7 lander på den store septim H, hører du umiddelbart den typiske jazzklang.</p>
         <div class="article-highlight-box">
           <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motiv over Cmaj7 (måltone H)</button>
           <p>Start med at lytte til den første tone og tjek hvilken akkordtone frasen hviler på.</p>
@@ -215,7 +215,7 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Samme frase: lige</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Samme frase: swing</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ Swing-melodi alene</button>
-          <p><strong>Vigtig for praksis:</strong> 2:1-forholdet som bruges her (som en triol af fjerdedel og ottendedel) er en forenklet øvningsvariant for hørelære. I ægte jazzmusik er swing aldrig et stift rutenet – afhængig af tempo, stil og udtryk bliver den lettere, mere afslappet eller skarpere. I diktat noterer du uanset de samme skrevne ottendedele.</p>
+          <p><strong>Vigtig for praksis:</strong> 2:1-forholdet som bruges her (som en triol af fjerdedel og ottendedel) er en forenklet øvningsvariant for hørelære. I ægte jazzmusik er swing aldrig et stift gitter – afhængig af tempo, stil og udtryk bliver den lettere, mere afslappet eller skarpere. I diktat noterer du uanset de samme skrevne ottendedele.</p>
         </div>
       </div>`,
     no: `

@@ -572,7 +572,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Lytning og hukommelse</span>
         <h2>En evig løkke som din hjerne bygger selv</h2>
         <p class="article-lead">
-          Du hører nogle få takter af en sang i forbifarten – og timer senere går præcis den linje stadig i ring i dit hoved. Inden musikpsykologi kaldes dette <strong>ufrivillig musikalsk forestilling</strong>, og i hverdagen simpelthen en <strong>ørehænger</strong>. At en melodi fester sig så godt, er ingen fejl i systemet, men samspillet mellem <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong>.
+          Du hører et par takter af en sang i forbifarten. Flere timer senere kører den samme lille stump stadig rundt i hovedet. Musikpsykologer kalder det en <strong>ufrivillig musikalsk forestilling</strong>. Til daglig taler vi om en <strong>ørehænger</strong>. Lyt efter, hvordan <strong>gentagelse</strong>, <strong>forventning</strong> og <strong>musikalsk hukommelse</strong> spiller sammen.
         </p>
 
         <h3>1. Gentagelse: hvorfor hjernen elsker mønstre</h3>
@@ -617,13 +617,13 @@ registerArticle({
           Grunden til at du kan høre en melodi i hovedet uden højttalere, er den <strong>fonologiske løkken</strong> i arbejdshukommelsen. Det er den samme korte huskelappen du bruger for at huske et telefonnummer ved at gentage det inde i dig – kun for tonehøjder, klangfarver og rytmer.
         </p>
         <p>
-          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, pust og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
+          Her samarbejder lytning og bevægelse tæt: selv stille nynnen i tankerne vækker motoriske områder for stemme, åndedræt og puls. Når en melodi først ligger godt gemt i langtidshukommelsen, dukker den let op når opmærksomheden går på tomgang – mens du børster tænder, går tur, bader eller skal sove.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Almindelige udløsere i hverdagen</h5>
-            <p>Et enkelt ord fra sangteksten, en lignende rytme som fodtrin eller blinklys, et kendt sted eller simpelthen rolige rutiner uden meget tankearbeid.</p>
+            <p>Et enkelt ord fra sangteksten, en lignende rytme som fodtrin eller blinklys, et kendt sted eller simpelthen rolige rutiner uden meget tankearbejde.</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Din fordel i hørelæren</h5>

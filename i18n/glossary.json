@@ -230,7 +230,7 @@
       },
       "tone": "du, roligt og opmuntrende. Giv én konkret lytteopgave ad gangen.",
       "brand": "Lauscher / Lauschebär",
-      "avoid": ["treblæser*", "treblæseinstrument*", "pauger*", "sagtan*", "akkordgrep*", "trintalet", "spørgsmåler*", "nivå*", "helslutninge", "kadenc", "bordunn", "fjerdedelsnodene", "ottendedeler*", "solfègenivå*", "treklik", "indbygde", "genkending", "dynamiken", "afvik", "indtryket"],
+      "avoid": ["treblæser*", "treblæseinstrument*", "pauger*", "sagtan*", "akkordgrep*", "trintalet", "spørgsmåler*", "nivå*", "helslutninge", "kadenc", "bordunn", "fjerdedelsnodene", "ottendedeler*", "solfègenivå*", "treklik", "indbygde", "genkending", "dynamiken", "afvik", "indtryket", "indebygd*", "tilsvarer", "pustestøtte*", "registerflyt", "sammenstøt", "måltonentonen", "måltonenstemmen", "stålstrenger", "nylonstrenger", "pianostrenger", "rhoveds"],
       "notes": "Dänische Rechtschreibung, Anführungszeichen »…«. Klang: tone, Notenbild: node. Intervalle: stor/lille, Tongeschlecht: dur/mol. Niveau für Schwierigkeit, trin für Tonleiterstufen."
     }
   },

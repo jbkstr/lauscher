@@ -262,7 +262,7 @@ registerColocatedPhrases({
     ar: "مازورة عدّ تمهيدي، مازورة نموذجية – ثم تنقر الإيقاع مباشرة على اللوحة",
     nl: "1 maat aftellen, 1 maat voorbeeld – daarna tik je het ritme direct na op de pad",
     sv: "1 takts inräkning, 1 takts förlaga – tryck sedan rytmen direkt på plattan",
-    da: "1 takt optælling, 1 takt mønster – så klapper du rytmen efter på feltet",
+    da: "1 takt indtælling, 1 takt mønster – så klapper du rytmen efter på feltet",
     no: "1 takt opptelling, 1 takt mønster – så klapper du rytmen etter på paden",
     el: "1 μέτρο προμέτρημα, 1 μέτρο ρυθμός, και μετά χτύπα τον ρυθμό στην επιφάνεια"
   },
@@ -1903,7 +1903,7 @@ registerColocatedPhrases({
     ar: "التعرّف على الترددات (نغمة نقية / جيبية)",
     nl: "Frequenties herkennen (zuivere toon / sinus)",
     sv: "Känn igen frekvenser (ren ton / sinus)",
-    da: "Genkende frekvenser (ren tone / sinus)",
+    da: "Genkend frekvenser (sinustoner)",
     no: "Gjenkjenne frekvenser (ren tone / sinus)",
     el: "Αναγνώριση συχνότητας (ημίτονο)"
   },
@@ -2810,7 +2810,7 @@ registerColocatedPhrases({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
-    da: "Piano",
+    da: "Klaver",
     no: "Piano",
     el: "Πιάνο"
   },
@@ -2824,7 +2824,7 @@ registerColocatedPhrases({
     tr: "Piyano + Ses",
     ar: "بيانو + صوت",
     sv: "Piano + röst",
-    da: "Piano + stemme",
+    da: "Klaver + stemme",
     no: "Piano + stemme",
     nl: "Piano + stem",
     el: "Πιάνο + φωνή"
@@ -4435,7 +4435,7 @@ registerColocatedPhrases({
     ar: "الغناء والعزف",
     nl: "Zingen & spelen",
     sv: "Sjunga och spela",
-    da: "Synge & spille",
+    da: "Syng og spil",
     no: "Synge & spille",
     el: "Τραγούδι και παίξιμο"
   },
@@ -5170,7 +5170,7 @@ registerColocatedPhrases({
     ar: "المستوى 3: شبكة احترافية",
     nl: "Niveau 3: Pro-raster",
     sv: "Nivå 3: Proffsraster",
-    da: "Niveau 3: Professionel-rutenet",
+    da: "Niveau 3: Professionel-gitter",
     no: "Nivå 3: Proff-rutenett",
     el: "Επίπεδο 3: Επαγγελματικό πλέγμα"
   },
@@ -8208,7 +8208,7 @@ registerColocatedPhrases({
     tr: "Ayrıca kolay tonalitelerde Lidyen ve Frigyen",
     ar: "إضافةً إلى الليدي والفريجي في سلالم سهلة",
     sv: "Dessutom lydisk och frygisk i lätta tonarter",
-    da: "I tillæg lydisk & frygisk i lette tonearter",
+    da: "Nu også lydisk og frygisk i enkle tonearter",
     no: "I tillegg lydisk & frygisk i lette tonearter",
     nl: "Daarnaast lydisch & frygisch in makkelijke toonsoorten",
     el: "Επιπλέον λύδιος και φρύγιος σε εύκολες τονικότητες"
@@ -8449,7 +8449,7 @@ registerColocatedPhrases({
     ar: "يحدّد مفتاح صول النغمة g' (G4) على الخط الثاني من الأسفل – الأساس للبيانو (اليد اليمنى)، الغناء، الكمان، الفلوت &amp; الجيتار.",
     nl: "De G-sleutel markeert g' (G4) op de 2e lijn van onderen – de basis voor piano (rechterhand), zang, viool, fluit &amp; gitaar.",
     sv: "Markerar G4 på 2:a linjen nerifrån – viktig för pianots högerhand, sång, violin, flöjt &amp; gitarr.",
-    da: "G-nøglen markerer g' (G4) på 2. linje nedenfra – grundlaget for piano (højre hånd), sang, violin, fløjte &amp; guitar.",
+    da: "G-nøglen markerer g' (G4) på 2. linje nedenfra – grundlaget for klaver (højre hånd), sang, violin, fløjte &amp; guitar.",
     no: "G-nøkkelen markerer g' (G4) på 2. linje nedenfra – grunnlaget for piano (høyre hånd), sang, fiolin, fløyte &amp; gitar.",
     el: "Δείχνει το σολ (G4) στη 2η γραμμή από κάτω. Απαραίτητο για το δεξί χέρι στο πιάνο, για φωνή, βιολί, φλάουτο και κιθάρα."
   },
@@ -8479,7 +8479,7 @@ registerColocatedPhrases({
     ar: "يحدّد مفتاح فا النغمة f (F3) على الخط الرابع بين النقطتين – القياسي للباص، التشيلو، الترومبون &amp; البيانو (اليد اليسرى).",
     nl: "De F-sleutel markeert f (F3) op de 4e lijn tussen de twee punten – standaard voor bas, cello, trombone &amp; piano (linkerhand).",
     sv: "Markerar F3 på 4:e linjen mellan de två punkterna – standard för bas, cello, trombon &amp; pianots vänsterhand.",
-    da: "F-nøglen markerer f (F3) på 4. linje mellem de to prikker – standard for bas, cello, trombone &amp; piano (venstre hånd).",
+    da: "F-nøglen markerer f (F3) på 4. linje mellem de to prikker – standard for bas, cello, trombone &amp; klaver (venstre hånd).",
     no: "F-nøkkelen markerer f (F3) på 4. linje mellom de to prikkene – standard for bass, cello, trombone &amp; piano (venstre hånd).",
     el: "Δείχνει το φα (F3) στην 4η γραμμή, ανάμεσα στις δύο τελείες. Συνηθισμένο για μπάσο, τσέλο, τρομπόνι και το αριστερό χέρι στο πιάνο."
   },
@@ -9731,7 +9731,7 @@ registerColocatedPhrases({
     ar: "قراءة التآلفات",
     nl: "Akkoorden lezen",
     sv: "Läsa ackord",
-    da: "Læse akkorder",
+    da: "Læs akkorder",
     no: "Lese akkorder",
     el: "Ανάγνωση συγχορδιών"
   },
@@ -9761,7 +9761,7 @@ registerColocatedPhrases({
     ar: "يظهر الإيقاع على المدرج الموسيقي – دون عزف مسبق. بعد مازورة عدّ تمهيدي تنقره مع المترونوم على اللوحة.",
     nl: "Het ritme staat op de notenbalk – zonder voorspelen. Na 1 maat aftellen tik je het mee met de metronoom op de pad.",
     sv: "Rytmen står i noterna – utan förlaga. Efter en inräkningstakt trycker du den på plattan tillsammans med metronomen.",
-    da: "Rytmen står i nodesystemet – uden afspilning. Efter 1 takt optælling trykker du den på feltet til metronomen.",
+    da: "Rytmen står i nodesystemet – uden afspilning. Efter 1 takt indtælling trykker du den på feltet til metronomen.",
     no: "Rytmen står i notesystemet – uten avspilling. Etter 1 takt opptelling trykker du den på paden til metronomen.",
     el: "Ο ρυθμός είναι γραμμένος στο πεντάγραμμο, χωρίς επίδειξη. Μετά από 1 μέτρο προμέτρημα, χτύπα τον στην επιφάνεια μαζί με τον μετρονόμο."
   },
@@ -9851,7 +9851,7 @@ registerColocatedPhrases({
     ar: "بعد العدّ التمهيدي تحافظ على سرعة الإيقاع وحدك",
     nl: "Na het aftellen houd je zelf het tempo vast",
     sv: "Efter inräkningen håller du tempot själv",
-    da: "Efter optællingen holder du tempoet selv",
+    da: "Efter indtællingen holder du tempoet selv",
     no: "Etter opptellingen holder du tempoet selv",
     el: "Μετά το προμέτρημα κρατάς μόνος ή μόνη τον χρόνο"
   },
@@ -10857,7 +10857,7 @@ registerColocatedPhrases({
     ar: "استمع إلى العدّ التمهيدي، ثم انقر مع إيقاع النقرات.",
     nl: "Luister naar het aftellen en tik daarna mee op de klikken.",
     sv: "Lyssna på inräkningen och tryck sedan med i klicken.",
-    da: "Lyt til optællingen, og tryk derefter i takt med klikkene.",
+    da: "Lyt til indtællingen, og tryk derefter i takt med klikkene.",
     no: "Lytt til opptellingen, og trykk deretter i takt med klikkene.",
     el: "Άκου το προμέτρημα και μετά χτύπα μαζί με τα κλικ."
   }
@@ -11169,7 +11169,7 @@ registerColocatedPhrases({
     ar: "يرجى إدخال رمز PIN للأهل أو المعلم المكوّن من 4 أرقام للمتابعة.",
     nl: "Voer de 4-cijferige pincode voor ouders of docenten in om door te gaan.",
     sv: "Ange den 4-siffriga PIN-koden från förälder eller lärare för att fortsätta.",
-    da: "Skriv ind den 4-cifrede forældre- eller lærer-PIN-en for at fortsette.",
+    da: "Skriv ind den 4-cifrede forældre- eller lærer-PIN-en for at fortsætte.",
     no: "Skriv inn den 4-sifrede foreldre- eller lærer-PIN-en for å fortsette.",
     el: "Γράψε το τετραψήφιο PIN των γονιών ή του δασκάλου για να συνεχίσεις."
   },
@@ -12852,7 +12852,7 @@ registerColocatedPhrases({
     ar: "يعرض حتى 3 من خلطاتك الخاصة مباشرة على الشاشة الرئيسية.",
     nl: "Toont maximaal 3 van je eigen oefenmixen direct op de Startpagina.",
     sv: "Visar upp till 3 av dina egna övningsmixar direkt på startsidan.",
-    da: "Viser op til 3 af dine egne øvningsmixer direkte på forsiden.",
+    da: "Vis op til tre af dine egne øvelsesmix på forsiden.",
     no: "Viser opptil 3 av dine egne øvingsmikser direkte på startsiden.",
     el: "Δείχνει έως 3 δικά σου μιξ εξάσκησης κατευθείαν στην αρχική."
   },
@@ -12882,7 +12882,7 @@ registerColocatedPhrases({
     ar: "لا توجد خلطات خاصة بك بعد — ادمج عدة تمارين أدناه لإنشاء أول سلسلة تدريب.",
     nl: "Nog geen eigen mixen – combineer hieronder meerdere oefeningen tot je eerste oefenreeks.",
     sv: "Inga egna mixar än – koppla ihop flera övningar nedan till din första övningskedja.",
-    da: "Ingen egne mix endnu – sæt sammen flere øvelser nedenfor til din første øverække.",
+    da: "Du har ingen egne mix endnu. Sæt øvelser sammen nedenfor, og lav dit første mix.",
     no: "Ingen egne mikser ennå – sett sammen flere øvelser nedenfor til din første øvingsrekke.",
     el: "Δεν υπάρχουν ακόμη δικά σου μιξ. Συνδύασε πιο κάτω πολλές ασκήσεις στην πρώτη σου σειρά εξάσκησης."
   },
@@ -13108,7 +13108,7 @@ registerColocatedPhrases({
     ar: "جاهز للكورال",
     nl: "Klaar voor het koor",
     sv: "Redo för kören",
-    da: "Korsanger-klar",
+    da: "Klar til kor",
     no: "Korsanger-klar",
     el: "Έτοιμο για χορωδία"
   },
@@ -13123,7 +13123,7 @@ registerColocatedPhrases({
     ar: "السلّم كمرتكز، وفواصل نظيفة، وضبط جيد للنغمة – لكل من يريد الغناء في الكورال بثقة أكبر.",
     nl: "De toonladder als anker, zuivere intervallen en goede intonatie – voor iedereen die zekerder in een koor wil zingen.",
     sv: "Skalan som ankare, rena intervall och god intonation – för dig som vill sjunga säkrare i kör.",
-    da: "Skalaen som anker, rene intervaller og god intonation – for alle som vil synge tryggere i kor.",
+    da: "Øv dig i at synge rene intervaller og holde din stemme i koret med skalaen som støtte.",
     no: "Skalaen som anker, rene intervaller og god intonasjon – for alle som vil synge tryggere i kor.",
     el: "Η κλίμακα ως άγκυρα, καθαρά διαστήματα και καλή τονική ακρίβεια, για όποιον θέλει να τραγουδά με περισσότερη σιγουριά σε χορωδία."
   },
@@ -13198,7 +13198,7 @@ registerColocatedPhrases({
     ar: "أغانٍ بالسمع",
     nl: "Nummers op gehoor",
     sv: "Låtar på gehör",
-    da: "Lyder på gehør",
+    da: "Spil sange efter gehør",
     no: "Låter på gehør",
     el: "Τραγούδια με το αυτί"
   },
@@ -13258,7 +13258,7 @@ registerColocatedPhrases({
     ar: "تتبّع الألحان",
     nl: "Melodieën volgen",
     sv: "Känna in melodier",
-    da: "Følge melodier",
+    da: "Følg melodien",
     no: "Følge melodier",
     el: "Στα ίχνη της μελωδίας"
   },
@@ -13273,7 +13273,7 @@ registerColocatedPhrases({
     ar: "التحكم في الإيقاع",
     nl: "Ritme in de vingers",
     sv: "Koll på rytmen",
-    da: "Kontrol på rytmen",
+    da: "Få styr på rytmen",
     no: "Kontroll på rytmen",
     el: "Ο ρυθμός στο χέρι σου"
   },
@@ -13558,7 +13558,7 @@ registerColocatedPhrases({
     ar: "تمييز تغيّر السلم بالسمع",
     nl: "Toonsoortwisselingen horen",
     sv: "Höra tonartsbyten",
-    da: "Høre toneartskifte",
+    da: "Hør, når tonearten skifter",
     no: "Høre toneartskifte",
     el: "Άκου αλλαγές τονικότητας"
   },
@@ -13768,7 +13768,7 @@ registerColocatedPhrases({
     ar: "سماع الثلاثيات",
     nl: "Drieklanken horen",
     sv: "Höra treklanger",
-    da: "Høre treklange",
+    da: "Genkend treklange",
     no: "Høre treklanger",
     el: "Άκου τρίφωνες"
   },
@@ -15038,7 +15038,7 @@ registerColocatedPhrases({
     ar: "هل أنت مستعد للجولة السمعية الثانية؟",
     nl: "Klaar voor de tweede ronde?",
     sv: "Redo för andra omgången?",
-    da: "Klar for andre runde?",
+    da: "Klar til anden runde?",
     no: "Klar for andre runde?",
     el: "Έτοιμο το αυτί για τον δεύτερο έλεγχο;"
   },
@@ -15113,7 +15113,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية · كبير أم صغير؟",
     nl: "Tweede ronde · Majeur of mineur?",
     sv: "Andra omgången · Dur eller moll?",
-    da: "Andre runde · Dur eller mol?",
+    da: "Anden runde · Dur eller mol?",
     no: "Andre runde · Dur eller moll?",
     el: "Δεύτερος έλεγχος · Μείζονα ή ελάσσονα;"
   },
@@ -15623,7 +15623,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية",
     nl: "Tweede ronde",
     sv: "Andra omgången",
-    da: "Andre runde",
+    da: "Anden runde",
     no: "Andre runde",
     el: "Δεύτερος έλεγχος"
   },
@@ -16883,7 +16883,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية · ثالثة صغيرة أم كبيرة؟",
     nl: "Tweede ronde · Kleine of grote terts?",
     sv: "Andra omgången · Liten eller stor ters?",
-    da: "Andre runde · Lille eller stor terts?",
+    da: "Anden runde · Lille eller stor terts?",
     no: "Andre runde · Liten eller stor ters?",
     el: "Δεύτερος έλεγχος · Μικρή ή μεγάλη τρίτη;"
   },
@@ -17363,7 +17363,7 @@ registerColocatedPhrases({
     ar: "تمييز موتيفات الجاز",
     nl: "Jazzmotieven herkennen",
     sv: "Känn igen jazzmotiv",
-    da: "Genkende jazzmotiver",
+    da: "Genkend jazzmotiver",
     no: "Gjenkjenne jazzmotiver",
     el: "Αναγνώριση μοτίβων της τζαζ"
   },
@@ -17723,7 +17723,7 @@ registerColocatedPhrases({
     ar: "فعّل البيانو أو الغيتار أو الوتريات في المازج.",
     nl: "Schakel in de mixer piano, gitaar of strijkers in.",
     sv: "Aktivera piano, gitarr eller stråkar i mixern.",
-    da: "Aktiver piano, guitar eller strygere i mixeren.",
+    da: "Aktiver klaver, guitar eller strygere i mixeren.",
     no: "Aktiver piano, gitar eller strykere i mikseren.",
     el: "Άνοιξε πιάνο, κιθάρα ή έγχορδα στον μίκτη."
   },
@@ -18008,7 +18008,7 @@ registerColocatedPhrases({
     ar: "اسمع الموتيفات ودوّن العبارات",
     nl: "Motieven horen, frasen noteren",
     sv: "Hör motiv, notera fraser",
-    da: "Høre motiver, notere fraser",
+    da: "Genkend motiver, og skriv fraser ned",
     no: "Høre motiver, notere fraser",
     el: "Άκου μοτίβα, γράψε φράσεις"
   },
@@ -19448,7 +19448,7 @@ registerColocatedPhrases({
     ar: "حققت هدفك الأسبوعي (عدد الأيام: {goal}). كل ما يأتي بعد ذلك إضافة ممتعة.",
     nl: "Je weekdoel ({goal} dagen) is gehaald. Alles daarbovenop is een toegift.",
     sv: "Du har nått ditt veckomål ({goal} dagar). Allt därutöver är extranummer.",
-    da: "Dit ugemål ({goal} dage) er nået. Alt udover det er ekstranummer.",
+    da: "Du har nået dit ugemål på {goal} dage. Alt herfra er ekstra.",
     no: "Ukesmålet ditt ({goal} dager) er nådd. Alt utover det er ekstranummer.",
     el: "Έφτασες τον εβδομαδιαίο στόχο σου ({goal} μέρες). Ό,τι έρθει παραπάνω είναι encore."
   },
@@ -19643,7 +19643,7 @@ registerColocatedPhrases({
     ar: "نصيحة: اربط جولتك اليومية بأمر ثابت، مثل ما بعد الفطور أو قبل العزف. هكذا تصبح عادة بسهولة أكبر.",
     nl: "Tip: koppel je dagronde aan iets vasts, zoals na het ontbijt of voordat je speelt. Zo wordt het makkelijker een gewoonte.",
     sv: "Tips: koppla dagens runda till något fast, till exempel efter frukosten eller innan du spelar. Då blir det lättare en vana.",
-    da: "Tip: Knyt dagens runde til noget fast, som efter frokost eller før du spiller. Da bliver det lettere en vane.",
+    da: "Knyt din øvetid til noget, du allerede gør, f.eks. efter frokost eller før du spiller. Så bliver det lettere at huske.",
     no: "Tips: Knytt dagens runde til noe fast, som etter frokost eller før du spiller. Da blir det lettere en vane.",
     el: "Συμβουλή: σύνδεσε τον Γύρο της ημέρας με κάτι σταθερό, όπως μετά το πρωινό ή πριν παίξεις. Έτσι γίνεται πιο εύκολα συνήθεια."
   },
@@ -20453,7 +20453,7 @@ registerColocatedPhrases({
     ar: "هل تُسمع نغمة أطول تحت اللحن؟",
     nl: "Klinkt er onder de melodie nog een langere toon mee?",
     sv: "Klingar en längre ton under melodin?",
-    da: "Klinger det også en længere tone under melodien?",
+    da: "Hører du også en længere tone under melodien?",
     no: "Klinger det også en lengre tone under melodien?",
     el: "Ηχεί κάτω από τη μελωδία μια πιο μακριά νότα;"
   },
@@ -20498,7 +20498,7 @@ registerColocatedPhrases({
     ar: "الجولة الثانية ابتداءً من {date}",
     nl: "Tweede ronde vanaf {date}",
     sv: "Andra omgången från {date}",
-    da: "Andre runde fra {date}",
+    da: "Anden runde fra {date}",
     no: "Andre runde fra {date}",
     el: "Δεύτερος έλεγχος από τις {date}"
   },
@@ -20897,7 +20897,7 @@ registerColocatedPhrases({
     es: "Reconocer tamaños de sala, colas de reverb y nivel de compresión en la mezcla de banda",
     it: "Riconosci dimensioni della stanza, code di riverbero e intensità di compressione nel mix della band",
     nl: "Ruimtegroottes, galmstaarten en compressiesterkte in de bandmix herkennen",
-    da: "Genkende rumstørrelser, klanghaler og kompressionsgrad i bandmixet",
+    da: "Genkend rummets størrelse, efterklangen og graden af kompression i et bandmix",
     no: "Gjenkjenne romstørrelser, klanghaler og kompresjonsstyrke i bandmiksen",
     pl: "Rozpoznawaj wielkość przestrzeni, ogony pogłosu i siłę kompresji w miksie zespołu",
     uk: "Розпізнавати розмір приміщення, хвости реверберації та силу компресії в міксі гурту",

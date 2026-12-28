@@ -609,9 +609,9 @@ registerRenderers("keys", {
         <span class="k-card-tag tag-sage">6. Transponerende instrumenter &amp; toneartsfarve</span>
         <span class="k-ratio-chip">Ensemblepraksis</span>
       </div>
-      <h4>Hvorfor blæseinstrumenter læser andre fortegn end pianoet</h4>
+      <h4>Hvorfor blæseinstrumenter læser andre fortegn end klaveret</h4>
       <p>
-        Mens piano, strygere og tværfløjte læser i <strong>klingende tonehøjde (i C)</strong>, transponerer mange blæseinstrumenter så de samme noterede grebene fungerer ens på store og små størrelser:
+        Mens klaver, strygere og tværfløjte læser i <strong>klingende tonehøjde (i C)</strong>, transponerer mange blæseinstrumenter så de samme noterede grebene fungerer ens på store og små størrelser:
       </p>
       <ul class="k-physics-list">
         <li><strong>B-instrumenter (trompet, klarinet, tenorsaxofon):</strong> En noteret <code>C</code> klinger som klingende <code>B</code> (en stor sekund lavere på trompet og klarinet; tenorsaxofon klinger endnu én oktav lavere, en stor none). Når bandet spiller i <code>b-dur (2♭)</code>, læser trompeten kun <code>c-dur (0 fort.)</code>!</li>

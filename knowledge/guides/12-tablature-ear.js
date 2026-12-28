@@ -231,7 +231,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
         <li><strong>Niveau 1, op eller ned:</strong> Tre eller fire toner. Det afgørende er hvor melodien stiger og hvor den falder.</li>
         <li><strong>Niveau 2, på båndet præcis:</strong> Fem toner. Ét tal ligger ét til to bånd fejl, eller to toner er byttet om.</li>
         <li><strong>Niveau 3, riff med rytme:</strong> Én takt efter fire stille indtællingsslag. Haler og bjælker viser hvilke toner som er korte.</li>
-        <li><strong>Niveau 4, finde fejlen:</strong> Nu findes det kun én tab, og ét tal i den er fejl. Find tonen som lyder anderledes. Den første stemmer altid. Efter en fejl sammenligner du <strong>Som i taben</strong> med <strong>Spillet</strong>.</li>
+        <li><strong>Niveau 4, finde fejlen:</strong> Nu er der kun én tab, og ét tal i den er fejl. Find tonen som lyder anderledes. Den første stemmer altid. Efter en fejl sammenligner du <strong>Som i taben</strong> med <strong>Spillet</strong>.</li>
       </ul>
 
       <div class="article-highlight-box">

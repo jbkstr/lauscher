@@ -2465,7 +2465,7 @@ registerColocatedStatic({
     ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي",
     nl: "Pianoakkoorden, omkeringen, toonladders & omgekeerd zoeken",
     sv: "Pianoackord, omvändningar, skalor och omvänd ackordsökning",
-    da: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøgning",
+    da: "Klaverakkorder, omvendinger, skalaer og omvendt akkordsøgning",
     no: "Pianoakkorder, omvendinger, skalaer og omvendt akkordsøk",
     el: "Συγχορδίες πιάνου, αναστροφές, κλίμακες και αντίστροφη αναζήτηση"
   },
@@ -3655,7 +3655,7 @@ registerColocatedStatic({
     ar: "بيانو منفرد",
     nl: "Solopiano",
     sv: "Solopiano",
-    da: "Solo piano",
+    da: "Solo klaver",
     no: "Solo piano",
     el: "Σόλο πιάνο"
   },
@@ -5491,7 +5491,7 @@ registerColocatedStatic({
     ar: "البيانو، الهاربسيكورد، الأورغن والبيانو الكهربائي",
     nl: "Piano, klavecimbel, orgel & e-piano",
     sv: "Piano, cembalo, orgel och elpiano",
-    da: "Piano, cembalo, orgel og elpiano",
+    da: "Klaver, cembalo, orgel og elklaver",
     no: "Piano, cembalo, orgel og elpiano",
     el: "Πιάνο, τσέμπαλο, εκκλησιαστικό όργανο και ηλεκτρικό πιάνο"
   },
@@ -7378,7 +7378,7 @@ registerColocatedStatic({
     ar: "المقام الحالي (اضغط لسماع تآلف القرار)",
     nl: "Huidige toonsoort (tik voor tonica-akkoord)",
     sv: "Aktuell tonart (tryck för tonikaackord)",
-    da: "Aktuelle toneart (tryk for tonikaakkord)",
+    da: "Valgt toneart (tryk for at høre tonika)",
     no: "Gjeldende toneart (trykk for tonikaakkord)",
     el: "Τρέχουσα τονικότητα (πάτησε για τη συγχορδία της τονικής)"
   },
@@ -7956,7 +7956,7 @@ registerColocatedStatic({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
-    da: "Piano",
+    da: "Klaver",
     no: "Piano",
     el: "Πιάνο"
   },
@@ -7973,7 +7973,7 @@ registerColocatedStatic({
     ar: "بيانو + صوت",
     nl: "Piano + stem",
     sv: "Piano + röst",
-    da: "Piano + stemme",
+    da: "Klaver + stemme",
     no: "Piano + stemme",
     el: "Πιάνο + φωνή"
   },
@@ -8313,7 +8313,7 @@ registerColocatedStatic({
     ar: "نبرة البيانو",
     nl: "Pianoklank",
     sv: "Pianoklang",
-    da: "Pianoklang",
+    da: "Klaverklang",
     no: "Pianoklang",
     el: "Ήχος πιάνου"
   },
@@ -8449,7 +8449,7 @@ registerColocatedStatic({
     ar: "بيانو",
     nl: "Piano",
     sv: "Piano",
-    da: "Piano",
+    da: "Klaver",
     no: "Piano",
     el: "Πιάνο"
   },
@@ -8568,7 +8568,7 @@ registerColocatedStatic({
     ar: "ثنائي (بيانو وجيتار)",
     nl: "Duo (Piano & Gitaar)",
     sv: "Duo (piano och gitarr)",
-    da: "Duo (piano og guitar)",
+    da: "Duo (klaver og guitar)",
     no: "Duo (piano og gitar)",
     el: "Ντουέτο (πιάνο και κιθάρα)"
   },
@@ -8619,7 +8619,7 @@ registerColocatedStatic({
     ar: "بيانو منفرد (افتراضي)",
     nl: "Solo piano (standaard)",
     sv: "Solopiano (standard)",
-    da: "Solo piano (standard)",
+    da: "Solo klaver (standard)",
     no: "Solo piano (standard)",
     el: "Σόλο πιάνο (τυπικό)"
   },
@@ -9078,7 +9078,7 @@ registerColocatedStatic({
     ar: "اهتزاز واحد للإجابة الصحيحة واهتزازان للإجابة الخاطئة. لا اهتزاز عند استخدام إدخال MIDI.",
     nl: "Eén puls bij een juist antwoord, twee bij een fout antwoord. Geen trilling bij MIDI-invoer.",
     sv: "En puls för rätt svar, två för fel. Ingen vibration vid MIDI-inmatning.",
-    da: "Ét støt ved rigtigt svar, to ved galt. Ingen vibration ved MIDI-inddata.",
+    da: "Ét kort signal ved rigtigt svar, to ved forkert svar. Ingen vibration ved MIDI-input.",
     no: "Ett støt ved riktig svar, to ved galt. Ingen vibrasjon ved MIDI-inndata.",
     el: "Μία δόνηση για σωστό, δύο για λάθος. Χωρίς δόνηση με είσοδο MIDI."
   },
@@ -11713,7 +11713,7 @@ registerColocatedStatic({
     ar: "صُمّم Lauscher لتتمكن من البدء فوراً دون خبرة سابقة. إليك الأساسيات في نظرة واحدة.",
     nl: "Lauscher is zo opgebouwd dat je zonder voorkennis meteen aan de slag kunt. Hier vind je de basis in één oogopslag.",
     sv: "Lauscher är gjord så att du kan komma igång direkt utan förkunskaper. Här är det viktigaste i korthet.",
-    da: "Lauscher er bygget op så du kan sette i gang med det samme uden forkundskaber. Her finder du det vigtigste på ét sted.",
+    da: "Lauscher er bygget op så du kan sætte i gang med det samme uden forkundskaber. Her finder du det vigtigste på ét sted.",
     no: "Lauscher er bygget opp slik at du kan sette i gang med én gang uten forkunnskaper. Her finner du det viktigste på ett sted.",
     el: "Ο Lauscher είναι φτιαγμένος ώστε να ξεκινάς αμέσως, χωρίς προηγούμενες γνώσεις. Εδώ είναι τα βασικά με μια ματιά."
   },
@@ -12053,7 +12053,7 @@ registerColocatedStatic({
     ar: "الآلات، نغمة البيانو وصدى الغرفة",
     nl: "Instrumenten, pianoklank & ruimtegalm",
     sv: "Instrument, pianoklang och\u00a0rumsklang",
-    da: "Instrumenter, pianoklang og rumklang",
+    da: "Instrumenter, klaverklang og rumklang",
     no: "Instrumenter, pianoklang og romklang",
     el: "Όργανα, ήχος πιάνου και\u00a0αντήχηση χώρου"
   },
@@ -12257,7 +12257,7 @@ registerColocatedStatic({
     ar: "الكيبورد والبيانو الرقمي (USB وبلوتوث)",
     nl: "Keyboard & digitale piano (USB & Bluetooth)",
     sv: "Keyboard och digitalpiano (USB och Bluetooth)",
-    da: "Keyboard og digitalpiano (USB og Bluetooth)",
+    da: "Keyboard og digitalklaver (USB og Bluetooth)",
     no: "Keyboard og digitalpiano (USB og Bluetooth)",
     el: "Keyboard και ψηφιακό πιάνο (USB και Bluetooth)"
   },
@@ -12274,7 +12274,7 @@ registerColocatedStatic({
     ar: "وصّل البيانو الرقمي أو لوحة المفاتيح للعزف مباشرة داخل التمارين.",
     nl: "Verbind je digitale piano of keyboard om direct in de oefeningen mee te spelen.",
     sv: "Anslut ditt digitalpiano eller keyboard för att spela direkt i övningarna.",
-    da: "Forbind til el-pianoet eller dit keyboard for at spille med direkte i øvelserne.",
+    da: "Forbind til el-klaveret eller dit keyboard for at spille med direkte i øvelserne.",
     no: "Koble til el-pianoet eller keyboardet ditt for å spille med direkte i øvelsene.",
     el: "Σύνδεσε το ψηφιακό πιάνο ή το keyboard σου για να παίζεις απευθείας στις ασκήσεις."
   },
@@ -12427,7 +12427,7 @@ registerColocatedStatic({
     ar: "كتم الصوت المدمج للآلة",
     nl: "Eigen geluid van instrument dempen",
     sv: "Tysta instrumentets eget ljud",
-    da: "Dæmp instrumentets indebygde lyd",
+    da: "Dæmp instrumentets indbyggede lyd",
     no: "Demp instrumentets innebygde lyd",
     el: "Σίγαση του ήχου του οργάνου"
   },
@@ -12988,7 +12988,7 @@ registerColocatedStatic({
     ar: "أنصاف نغمات أو مفاتيح أو خانات",
     nl: "Halve tonen, pianotoetsen of frets",
     sv: "Halvtoner, pianotangenter eller band",
-    da: "Halvtoner, pianotangenter eller bånd",
+    da: "Halvtoner, klavertangenter eller bånd",
     no: "Halvtoner, pianotangenter eller bånd",
     el: "Ημιτόνια, πλήκτρα πιάνου ή τάστα"
   },
@@ -13056,7 +13056,7 @@ registerColocatedStatic({
     ar: "لوحة المفاتيح والبيانو الرقمي",
     nl: "Keyboard & digitale piano",
     sv: "Keyboard och digitalpiano",
-    da: "Keyboard og el-piano",
+    da: "Keyboard og elklaver",
     no: "Keyboard og el-piano",
     el: "Keyboard και ηλεκτρικό πιάνο"
   },
@@ -13498,7 +13498,7 @@ registerColocatedStatic({
     ar: "لست متأكدًا أيها يناسبك؟ جرّبها كلها واختر السمة التي تميّز فيها بين الخانتين بأكبر سهولة.",
     nl: "Niet zeker welk thema past? Tik ze allemaal aan en kies het thema waarbij je de twee vlakken het makkelijkst uit elkaar houdt.",
     sv: "Osäker på vilket som passar? Tryck på alla i tur och ordning och behåll det där rutorna är lättast att skilja åt.",
-    da: "Usikker på hvad som passer? Tryk på alle og vælg det tema der du lettest skiller de to felter.",
+    da: "Usikker på hvad der passer? Tryk på alle og vælg det tema der du lettest skiller de to felter.",
     no: "Usikker på hva som passer? Trykk på alle og velg det temaet der du lettest skiller de to feltene.",
     el: "Δεν ξέρεις ποιο σου ταιριάζει; Πάτησε καθένα με τη σειρά και κράτησε εκείνο όπου ξεχωρίζεις πιο εύκολα τα δύο πλακίδια."
   },
@@ -14359,7 +14359,7 @@ registerColocatedStatic({
     es: "Configurarlo yo",
     it: "Imposto da me",
     nl: "Zelf instellen",
-    da: "Still ind selv",
+    da: "Vælg selv",
     no: "Still inn selv",
     pl: "Ustawię samodzielnie",
     uk: "Налаштую самостійно",
@@ -14688,7 +14688,7 @@ registerColocatedStatic({
     ar: "مساعدة المسافة (أنصاف نغمات أو مفاتيح البيانو أو عتبات الجيتار)",
     nl: "Afstandshulp (halve tonen, pianotoetsen of gitaarfrets)",
     sv: "Avståndshjälp (halvtoner, pianotangenter eller gitarrband)",
-    da: "Afstandshjælp (halvtoner, pianotangenter eller guitarbånd)",
+    da: "Afstandshjælp (halvtoner, klavertangenter eller guitarbånd)",
     no: "Avstandshjelp (halvtoner, pianotangenter eller gitarbånd)",
     el: "Βοήθημα απόστασης (ημιτόνια, πλήκτρα πιάνου ή τάστα κιθάρας)"
   },
@@ -14790,7 +14790,7 @@ registerColocatedStatic({
     ar: "مفاتيح البيانو",
     nl: "Pianotoetsen",
     sv: "Pianotangenter",
-    da: "Pianotangenter",
+    da: "Klavertangenter",
     no: "Pianotangenter",
     el: "Πλήκτρα πιάνου"
   },

@@ -12,7 +12,7 @@ registerArticle({
     "es": "¿Por qué el piano está desafinado a propósito?",
     "it": "Perché il pianoforte è stonato di proposito?",
     "nl": "Waarom is de piano opzettelijk ontstemd?",
-    "da": "Hvorfor er pianoet stemt lidt falskt med vilje?",
+    "da": "Hvorfor er klaveret stemt lidt falskt med vilje?",
     "no": "Hvorfor er pianoet stemt litt falskt med vilje?",
     "pl": "Dlaczego fortepian jest celowo rozstrojony?",
     "tr": "Piyano neden bilerek akortsuz?",
@@ -524,12 +524,12 @@ registerArticle({
         <span class="k-card-tag tag-sage">Stemning &amp; akustik</span>
         <h2>Et kompromis du hører hver eneste dag</h2>
         <p class="article-lead">
-          Strengt taget er et nystemt piano ganske lidt ustemt i næsten alle intervaller – og det helt med vilje. Kun sådan går det an at spille i alle 24 dur- og moltonearter på det samme klaviatur. Bag dette ligger et regneproblem som har optat musikere i over 2 000 år.
+          Strengt taget er et nystemt klaver ganske lidt ustemt i næsten alle intervaller – og det helt med vilje. Kun sådan går det an at spille i alle 24 dur- og moltonearter på det samme klaviatur. Bag dette ligger et regneproblem som har optat musikere i over 2 000 år.
         </p>
 
         <h3>Rene intervaller: enkle talforhold</h3>
         <p>
-          Når to toner klinger ekstra rolig sammen, står frekvenserne deres i et enkelt forhold: oktav <strong>2 : 1</strong>, kvint <strong>3 : 2</strong>, stor terts <strong>5 : 4</strong>. Overtonerne deres passer da præcis oven på hinanden, og ingenting svæver.
+          I rent stemte intervaller står tonernes frekvenser i enkle forhold til hinanden. For oktaven er forholdet <strong>2 : 1</strong>, for kvinten <strong>3 : 2</strong> og for den store terts <strong>5 : 4</strong>. Nogle af de to toners overtoner falder sammen. Lyt efter, om du kan høre færre svævninger.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-article-link="art-physics-waves">Til artiklen »Konsonans &amp; dissonans« →</button>
@@ -588,7 +588,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Ligesvævende:</strong> standardindstillingen. Hver streng stemmes til sin ligesvævende tonehøjde.</li>
           <li><strong>Sweetened (guitar, under »Intonation«):</strong> Båndene er sat efter ligesvævende stemning, men når du griber, trækker strengespænding og fingertryk mange toner lidt op. Sweetened-stemningen stemmer derfor de fleste strenge 0,5 til godt 2 cent dybere, mens H-strengen forbliver referencen. Åbn akkorder i første position klinger dermed rundere.</li>
-          <li><strong>Railsback (piano, under »Spredning«):</strong> Pianostrenger er stive, og overtonerne deres ligger lidt for højt. Pianostemmere spreder derfor oktaverne: bassen dybere, diskanten højere – helt op mod 30 cent i yderkanterne. Kurven er opkaldt efter fysikeren O. L. Railsback.</li>
+          <li><strong>Railsback-kurven (klaver, under »Spredning«)</strong> Klaverstrenge er stive, så deres overtoner ligger lidt højere end forventet. Derfor stemmer klaverstemmeren ofte de dybe toner lidt dybere og de høje lidt højere. Lyt til, hvordan det påvirker oktaverne.</li>
           <li><strong>Kammertone:</strong> 440 Hz for A er international standard. Mange orkestre stemmer lidt højere til 442 eller 443 Hz, barokensembler ofte dybere til 415 Hz. I tuneren stiller du ind værdien med A-kontrollen.</li>
         </ul>
         <div class="k-btn-row">

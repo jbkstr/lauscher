@@ -274,7 +274,7 @@ registerArticle({
         </div>
 
         <h3>Båndene og kælenavnene deres</h3>
-        <p>Hver knap spiller rosa støj, først neutral og derefter med en tydelig forhøjelse i det bånd – præcis som i EQ-øvelsen. Læg mærke til hvad som ændrer sig og lag dit eget ord for det.</p>
+        <p>Hver knap afspiller først neutral rosa støj og derefter den samme støj med et fremhævet frekvensbånd. Lyt efter forskellen, og beskriv den med dine egne ord.</p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
@@ -289,7 +289,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Mellemtone: krop &amp; kerne</h5>
-            <p>Hjertet i guitar, piano og stemme. For meget lyder nasalt, blikkagtig eller som en telefon; for lidt lyder hult. Dette afgør om et instrument forbliver genkendelig.</p>
+            <p>Hjertet i guitar, klaver og stemme. For meget lyder nasalt, blikkagtig eller som en telefon; for lidt lyder hult. Dette afgør om et instrument forbliver genkendelig.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
           </div>
           <div class="k-compare-box is-sage">
@@ -299,7 +299,7 @@ registerArticle({
           </div>
           <div class="k-compare-box is-peach">
             <h5>Diskant: glans &amp; luft</h5>
-            <p>Rundt 6–8 kHz ligger S-lyder og bækkener (for meget: skarpt og hvislende), og over det ligger glansen og »luften« som gør at en mix lyder åben og rik.</p>
+            <p>Rundt 6–8 kHz ligger s-lyde og bækkener (for meget: skarpt og hvislende), og over det ligger glansen og »luften« som gør at en mix lyder åben og rik.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
           </div>
         </div>
@@ -314,7 +314,7 @@ registerArticle({
 
         <h3>Tag vare på ørerne</h3>
         <p>
-          Frekvenstræning fungerer bedst på lavt lydstyrke. Når det er højt, virker bas og diskant stærkere end de er, og ørerne bliver fort trætte. Sæt lydstyrken så du stadig kan føre en almindelig samtale ved siden af, og tag en kort pause efter 20–30 minutter.
+          Frekvenstræning fungerer bedst ved lav lydstyrke. Når det er højt, virker bas og diskant stærkere end de er, og ørerne bliver fort trætte. Sæt lydstyrken så du stadig kan føre en almindelig samtale ved siden af, og tag en kort pause efter 20–30 minutter.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Til opslagsværket Produktion →</button>

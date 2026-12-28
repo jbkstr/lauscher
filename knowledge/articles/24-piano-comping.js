@@ -13,7 +13,7 @@ registerArticle({
     "es": "Piano: de la hoja de acordes a la canción",
     "it": "Pianoforte: dal foglio degli accordi alla canzone",
     "nl": "Piano: van akkoordenblad naar song",
-    "da": "Piano: fra akkordark til sang",
+    "da": "Klaver: fra akkordark til sang",
     "no": "Piano: fra akkordark til låt",
     "pl": "Fortepian: od kartki z akordami do piosenki",
     "tr": "Piyano: akor kâğıdından şarkıya",
@@ -47,7 +47,7 @@ registerArticle({
     "es": "Práctica de piano",
     "it": "Pratica al pianoforte",
     "nl": "Pianopraktijk",
-    "da": "Pianopraksis",
+    "da": "Klaverspil",
     "no": "Pianopraksis",
     "pl": "Praktyka fortepianowa",
     "tr": "Piyano uygulaması",
@@ -1070,11 +1070,11 @@ registerArticle({
       <div class="article-body">
         <span class="k-card-tag tag-peach">Praksis</span>
         <h2>Fra akkordark til sang</h2>
-        <p class="article-lead">Du kan akkorderne. Du spiller bas i venstre hånd og treklang i højre, og alligevel lyder det ikke helt som sangen. Dine greb er ikke problemet. Akkordarket udelader det meste af det du hører på indspillingen.</p>
+        <p class="article-lead">Du kender akkorderne og spiller bas med venstre hånd og treklange med højre. Hvorfor lyder det stadig anderledes end på indspilningen? Et akkordskema fortæller kun en del af det, musikerne spiller.</p>
         <p>Det som mangler, er hvor bassen er på vej, hvordan tonerne fordeles, rytmen, fyldet og opbygningen. Her kommer de én efter én, lag for lag, hele tiden over de samme fire akkorder.</p>
         <div class="article-highlight-box comping-example">
           <h4>Begge gange står det C, G, Am, F på arket</h4>
-          <p>Lyt til begge versioner først. I figuren er hver rad én tangent, fra lyst til dybt, og boksene viser når den klinger. Tryk på en akkord for at høre kun den takt.</p>
+          <p>Lyt først til begge versioner. I figuren svarer hver række til én tangent. De høje toner står øverst. Felterne viser, hvornår tonerne klinger. Tryk på en akkord for at høre takten alene.</p>
           <div data-comping-figure="sheet"></div>
           <div class="k-btn-row">
             <button type="button" class="btn-tool" data-play-comping="sheet">▶ <span class="demo-action">Som på arket</span></button>
@@ -1082,7 +1082,7 @@ registerArticle({
           </div>
         </div>
         <h3>1. Lyt først: hvem spiller hvad?</h3>
-        <p>På indspillingen er det som regel et helt band. Du har to hænder. Ikke prøv at kopiere alt. Overset det vigtigste.</p>
+        <p>På indspilningen hører du som regel et helt band. Du har to hænder. Lyt efter det, der kendetegner akkompagnementet, og vælg, hvilke stemmer du selv vil spille.</p>
         <ul class="article-steps-list">
           <li><strong>Bas og stortromme</strong> bliver venstre hånd.</li>
           <li><strong>Lilletromme eller klap</strong> bliver accenter i højre hånd, almindeligvis på 2 og 4.</li>
@@ -1148,7 +1148,7 @@ registerArticle({
           </div>
         </div>
         <h3>6. Spil ind i pauserne</h3>
-        <p>Når ingen synger, kan pianoet svare. Tre til fem toner er nok, og den sidste leder ind i næste akkord. I c-dur passer <strong>C, D, E, G og A</strong> over alle fire akkorder. Hvis sangen har et kendt riff, brug det i stedet for et eget fill. Det fortæller folk hvilken sang det er hurtigere end nogle pen akkord.</p>
+        <p>Når ingen synger, kan klaveret svare. Tre til fem toner er nok, og den sidste leder ind i næste akkord. I c-dur passer <strong>C, D, E, G og A</strong> over alle fire akkorder. Hvis sangen har et kendt riff, brug det i stedet for et eget fill. Det fortæller folk hvilken sang det er hurtigere end nogle pen akkord.</p>
         <div class="article-highlight-box comping-example">
           <h4>Den fjerde takt svarer</h4>
           <p>Figuren viser takten med filen.</p>
@@ -1176,7 +1176,7 @@ registerArticle({
           </div>
         </div>
         <h3>8. Hvilken type sang spiller du?</h3>
-        <p>Ikke alle lyder vugger i ottendedele. Behold baslinjen og akkordlægningen, og skift kun rytme. Sangene som nævnes her står for en spillemåde. Eksemplerne er små mønstre vi har laget selv.</p>
+        <p>Ikke alle sange har den samme rytme. Behold baslinjen og akkordernes beliggenhed, og variér rytmen. Sangtitlerne giver dig et eksempel på hver spillemåde. Lyttemønstrene er lavet til denne øvelse.</p>
         <div class="article-highlight-box comping-example">
           <h4>Brudte sekstendedele</h4>
           <p>Du hører en jævn rislen, som i »Someone Like You« af Adele. Højre hånd veksler bund, top, midt, top over en lang bastone. Kun den første tone i hver gruppe på fire betones.</p>
@@ -1225,7 +1225,7 @@ registerArticle({
           <li><strong>Det lyder mudret:</strong> løft pedalen på hver nye bastone og tryk den ned lige efterpå. Og lavt i venstre hånd spiller du enkeltoner, kvinter eller oktaver i stedet for tætte treklange.</li>
           <li><strong>Alt falder fra hinanden når du synger:</strong> gå ét lag tilbage til begge fungerer sammen.</li>
           <li><strong>Ingen synger:</strong> spil melodien øverst i højre hånd, med én eller to akkordtoner under på slagene. Venstre hånd tager tonerne imellem.</li>
-          <li><strong>Det lyder stadig fejl:</strong> stol mere på øret end på arket. Akkordark fra nettet udelader ofte bastoner og hurtige skifter.</li>
+          <li><strong>Det lyder stadig forkert:</strong> stol mere på øret end på arket. Akkordark fra nettet udelader ofte bastoner og hurtige skifter.</li>
         </ul>
         <div class="k-btn-row">
           <button type="button" class="btn-tool" data-open-tool="piano-guide">Værktøjer: Klaviaturopslag →</button>

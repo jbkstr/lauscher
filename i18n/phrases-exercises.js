@@ -3052,7 +3052,7 @@ registerColocatedPhrases({
     ar: "تظهر علامات تحويل إضافية بدءًا من المستوى الرابع.",
     nl: "Vanaf niveau 4 komen er extra toevallige voortekens bij.",
     sv: "Från nivå 4 kan enskilda noter också ha tillfälliga förtecken.",
-    da: "Fra niveau 4 kommer det til ekstra tilfældige fortegn.",
+    da: "Fra niveau 4 kan der også komme løse fortegn.",
     no: "Fra nivå 4 kommer det til ekstra tilfeldige fortegn.",
     el: "Από το επίπεδο 4, μεμονωμένες νότες μπορεί να έχουν και αλλοιώσεις."
   },
@@ -3847,7 +3847,7 @@ registerColocatedPhrases({
     ar: "شبكة من 4 نبضات",
     nl: "4-telsraster",
     sv: "Raster med 4 slag",
-    da: "4-slags rutenet",
+    da: "4-slags gitter",
     no: "4-slags rutenett",
     el: "Πλέγμα 4 χτύπων"
   },
@@ -6673,7 +6673,7 @@ registerColocatedPhrases({
     ar: "العدّ التمهيدي: {n}",
     nl: "Aftellen: {n}",
     sv: "Inräkning: {n}",
-    da: "Optælling: {n}",
+    da: "Indtælling: {n}",
     no: "Opptelling: {n}",
     el: "Προμέτρημα: {n}"
   },
@@ -7123,7 +7123,7 @@ registerColocatedPhrases({
     ar: "كيف شعرت بنبض الغروف؟ اختر بالأسفل.",
     nl: "Hoe voelde die groove voor je? Kies je antwoord hieronder.",
     sv: "Hur kändes groovet? Välj svar nedan.",
-    da: "Hvordan pustet groovet for dig? Vælg nedenfor.",
+    da: "Hvordan føltes rytmen? Vælg et svar nedenfor.",
     no: "Hvordan pustet grooven for deg? Velg nedenfor.",
     el: "Πώς ένιωσες αυτό το γκρουβ; Διάλεξε από κάτω."
   },
@@ -9388,7 +9388,7 @@ registerColocatedPhrases({
     ar: "تابع قراءة الإيقاع – بعد العدّ التمهيدي ستنقره مع المترونوم",
     nl: "Lees het ritme mee — na het aftellen tik je het mee met de metronoom",
     sv: "Läs med – efter inräkningen trycker du med metronomen",
-    da: "Læs med i rytmen – efter optællingen trykker du den til metronomen",
+    da: "Læs med i rytmen – efter indtællingen trykker du den til metronomen",
     no: "Les med i rytmen – etter opptellingen trykker du den til metronomen",
     el: "Διάβαζε μαζί. Μετά το προμέτρημα χτύπα με τον μετρονόμο"
   },
@@ -9688,7 +9688,7 @@ registerColocatedPhrases({
     ar: "وتريات ➔ بيانو",
     nl: "Strijkers ➔ Piano",
     sv: "Stråkar ➔ piano",
-    da: "Strygere ➔ Piano",
+    da: "Strygere ➔ Klaver",
     no: "Strykere ➔ Piano",
     el: "Έγχορδα ➔ Πιάνο"
   },
@@ -9778,7 +9778,7 @@ registerColocatedPhrases({
     ar: "البيانو • مطلوب",
     nl: "PIANO • GEZOCHT",
     sv: "PIANO • SÖKT",
-    da: "PIANO • MÅL",
+    da: "KLAVER • MÅL",
     no: "PIANO • MÅL",
     el: "ΠΙΑΝΟ • ΣΤΟΧΟΣ"
   },
@@ -10138,7 +10138,7 @@ registerColocatedPhrases({
     ar: "يا {name}، كيف شعرت بنبض الغروف؟ اختر بالأسفل.",
     nl: "{name}, hoe voelde die groove voor je? Kies je antwoord hieronder.",
     sv: "{name}, hur kändes groovet? Välj svar nedan.",
-    da: "{name}, hvordan pustet groovet for dig? Vælg nedenfor.",
+    da: "{name}, hvordan føltes rytmen? Vælg et svar nedenfor.",
     no: "{name}, hvordan pustet grooven for deg? Velg nedenfor.",
     el: "{name}, πώς ένιωσες αυτό το γκρουβ; Διάλεξε από κάτω."
   },
@@ -12208,7 +12208,7 @@ registerColocatedPhrases({
     ar: "تمييز الترددات (موجة جيبية)",
     nl: "Frequenties herkennen (sinus)",
     sv: "Känn igen frekvenser (sinus)",
-    da: "Genkende frekvenser (sinus)",
+    da: "Genkend frekvenser (sinustoner)",
     no: "Gjenkjenne frekvenser (sinus)",
     el: "Αναγνώριση συχνότητας (ημίτονο)"
   },
@@ -14656,7 +14656,7 @@ registerColocatedPhrases({
     fr: "d’affilée", es: "seguidos", it: "di fila", pl: "z rzędu",
     uk: "поспіль", ur: "مسلسل", tr: "üst üste", ar: "متتالية",
     nl: "op rij", sv: "i rad",
-    da: "på rad",
+    da: "på række",
     no: "på rad", el: "στη σειρά"
   },
   "Wo sitzt der Ton? Do (1) ist dein Start-Anker:": {
@@ -15455,7 +15455,7 @@ registerColocatedPhrases({
     ar: "هكذا تتوزع الآلات الثلاث: {lbl}. اختر كل آلة بالأعلى ثم انقر منطقتها.",
     nl: "Zo zijn de 3 instrumenten verdeeld: {lbl}. Kies hierboven elk instrument en tik op de bijbehorende zone.",
     sv: "Här ligger de 3 instrumenten: {lbl}. Välj varje instrument ovan och tryck på dess zon.",
-    da: "Sådan fordeler de 3 instrumenter sig: {lbl}. Vælg hvert instrument øverst og tryk på sonen det tilhører.",
+    da: "Sådan fordeler de 3 instrumenter sig: {lbl}. Vælg hvert instrument øverst og tryk på zonen det tilhører.",
     no: "Slik fordeler de 3 instrumentene seg: {lbl}. Velg hvert instrument øverst og trykk på sonen det tilhører.",
     el: "Εδώ βρίσκονται τα 3 όργανα: {lbl}. Διάλεξε επάνω κάθε όργανο και πάτησε τη ζώνη του."
   },
@@ -15519,7 +15519,7 @@ registerColocatedPhrases({
     ar: "فوق البوردون تُعزف نغمة ثانية – هل هي منخفضة أم مضبوطة أم مرتفعة؟ يشحذ الأذن لسماع الخفقان، كما يحتاجه عازفو الوتريات والنفخ والجوقات.",
     nl: "Boven een bourdon klinkt een tweede toon – is die te laag, zuiver of te hoog? Scherpt je gehoor voor zwevingen, precies zoals strijkers, blazers en koorzangers dat nodig hebben.",
     sv: "Över en bordun klingar en andra ton – är den för låg, ren eller för hög? Tränar örat att höra svävningar, precis som stråkmusiker, blåsare och körsångare behöver.",
-    da: "Over en bordun klinger en andre tone – er den for lav, ren eller for høj? Skærper øret for svævninger, sådan strygere, blæsere og kor behøver.",
+    da: "Lyt til en tone over en bordun. Er tonen for lav, ren eller for høj? Øv dig i at høre svævninger, og sammenlign derefter med den rene klang.",
     no: "Over en bordun klinger en andre tone – er den for lav, ren eller for høy? Skjerper øret for svevninger, slik strykere, blåsere og kor trenger.",
     el: "Πάνω από έναν ισοκράτη ηχεί μια δεύτερη νότα. Είναι χαμηλά, σωστά ή ψηλά; Εξασκεί το αυτί στα διακροτήματα, όπως το χρειάζονται έγχορδα, πνευστά και χορωδίες."
   },
@@ -15579,7 +15579,7 @@ registerColocatedPhrases({
     ar: "المستوى {lvl}: {lbl}",
     nl: "Niveau {lvl}: {lbl}",
     sv: "Nivå {lvl}: {lbl}",
-    da: "Trin {lvl}: {lbl}",
+    da: "Niveau {lvl} – {lbl}",
     no: "Trinn {lvl}: {lbl}",
     el: "Επίπεδο {lvl}: {lbl}"
   },
@@ -15594,7 +15594,7 @@ registerColocatedPhrases({
     ar: "«مضبوط» هنا يعني ضبطًا نقيًا بالنسبة إلى المرجع (الثالثة 5:4، الخامسة 3:2) – هكذا يضبط عازفو الوتريات والنفخ والجوقات نغماتهم فوق نغمة ممتدة. مع سماعات الرأس تسمع الخفقان بأوضح صورة.",
     nl: "“Zuiver” betekent hier rein gestemd ten opzichte van de referentietoon (terts 5:4, kwint 3:2) – zo intoneren strijkers, blazers en koren boven een aangehouden toon. Met een koptelefoon hoor je de zweving het duidelijkst.",
     sv: "”Rent” betyder rent stämt mot referenstonen (ters 5:4, kvint 3:2) – så som stråkar, blåsare och körer intonerar mot en liggande ton. Svävningarna hörs bäst i hörlurar.",
-    da: "»Ren« betyder her rent stemt i forhold til referencen (terts 5:4, kvint 3:2) – sådan intonerer strygere, blæsere og kor over en liggende tone. Med hovedtelefoner hører du svævningen tydeligst.",
+    da: "Her betyder »ren«, at intervallet er rent stemt i forhold til referencen. En stor terts har frekvensforholdet 5:4, en ren kvint 3:2. Brug gerne hovedtelefoner, så du lettere kan høre svævningerne.",
     no: "«Ren» betyr her rent stemt i forhold til referansen (ters 5:4, kvint 3:2) – slik intonerer strykere, blåsere og kor over en liggende tone. Med hodetelefoner hører du svevningen tydeligst.",
     el: "«Σωστά» σημαίνει φυσικό κούρδισμα ως προς την αναφορά (τρίτη 5:4, πέμπτη 3:2), όπως κουρδίζουν έγχορδα, πνευστά και χορωδίες πάνω σε κρατημένη νότα. Με ακουστικά ακούς πιο εύκολα τα διακροτήματα."
   },
@@ -15924,7 +15924,7 @@ registerColocatedPhrases({
     ar: "أنصت إلى الخفقان: منخفض أم مضبوط أم مرتفع؟",
     nl: "Luister naar de zweving: te laag, zuiver of te hoog?",
     sv: "Lyssna efter svävningarna: för lågt, rent eller för högt?",
-    da: "Lyt efter svævningen: for lav, ren eller for høj?",
+    da: "Er tonen for lav, ren eller for høj? Sammenlign med den rene klang.",
     no: "Lytt etter svevningen: for lav, ren eller for høy?",
     el: "Πρόσεξε τα διακροτήματα: χαμηλά, σωστά ή ψηλά;"
   },
@@ -15963,7 +15963,7 @@ registerColocatedPhrases({
     fr: "petit pas", es: "paso pequeño", it: "piccolo passo", pl: "mały krok",
     uk: "малий крок", ur: "چھوٹا قدم", tr: "küçük adım", ar: "خطوة صغيرة",
     nl: "kleine stap", sv: "litet steg",
-    da: "lidt trin",
+    da: "lille trin",
     no: "lite steg", el: "μικρό βήμα"
   },
   "großer Sprung": {
@@ -16005,7 +16005,7 @@ registerColocatedPhrases({
     fr: "Juste · calme", es: "Afinado · suave", it: "Intonato · calmo", pl: "Czysto · spokojnie",
     uk: "Чисто · спокійно", ur: "درست · پرسکون", tr: "Temiz · sakin", ar: "مضبوط · هادئ",
     nl: "Zuiver · rustig", sv: "Rent · lugnt",
-    da: "Rent · rolig",
+    da: "Ren og rolig",
     no: "Rent · rolig", el: "Σωστά · ήρεμα"
   },
   "Verstimmt · Wabern": {
@@ -16026,7 +16026,7 @@ registerColocatedPhrases({
     ar: "دندِن بهدوء من النغمة الأولى إلى الثانية – قريبة أم بعيدة؟",
     nl: "Neurie zachtjes van de eerste naar de tweede toon – dichtbij of ver?",
     sv: "Nynna mjukt från ton 1 till ton 2 – nära eller långt?",
-    da: "Nyn stille fra første til andre tone – nær eller langt?",
+    da: "Nyn fra den første tone til den anden. Hvor stor er afstanden?",
     no: "Nynn stille fra første til andre tone – nær eller langt?",
     el: "Μουρμούρισε σιγά από τη νότα 1 ως τη νότα 2. Κοντά ή μακριά;"
   },
@@ -16326,7 +16326,7 @@ registerColocatedPhrases({
     ar: "تلميح: أنصت جيدًا – بلا خفقان، النغمة تندمج بهدوء.",
     nl: "Tip: luister goed – geen zweving, de toon versmelt rustig.",
     sv: "Tips: Lyssna noga – inga svävningar, tonen smälter in jämnt.",
-    da: "Tip: Lyt nøje – ingen svævning, tonen smelter rolig sammen.",
+    da: "Tip – Lyt efter, om tonerne smelter sammen uden tydelige svævninger.",
     no: "Tips: Lytt nøye – ingen svevning, tonen smelter rolig sammen.",
     el: "Συμβουλή: άκου προσεκτικά. Κανένα διακρότημα, η νότα δένει ομαλά."
   },
@@ -16341,7 +16341,7 @@ registerColocatedPhrases({
     ar: "تلميح: استمع أولًا لـ «مضبوط» ثم للتمرين – النغمة أخفض قليلًا.",
     nl: "Tip: luister eerst naar “Zuiver”, daarna naar de opdracht – de toon hangt er iets onder.",
     sv: "Tips: Hör ”Rent” först och sedan uppgiften – tonen ligger strax under.",
-    da: "Tip: Hør »Rent« først, derefter opgaven – tonen ligger lidt under.",
+    da: "Tip – Lyt først til »Rent« og derefter til opgaven. Tonen ligger lidt lavere.",
     no: "Tips: Hør «Rent» først, deretter oppgaven – tonen ligger litt under.",
     el: "Συμβουλή: άκου πρώτα το «Σωστά» και μετά την άσκηση. Η νότα βρίσκεται ελάχιστα πιο χαμηλά."
   },
@@ -16356,7 +16356,7 @@ registerColocatedPhrases({
     ar: "تلميح: استمع أولًا لـ «مضبوط» ثم للتمرين – النغمة أعلى قليلًا.",
     nl: "Tip: luister eerst naar “Zuiver”, daarna naar de opdracht – de toon trekt iets omhoog.",
     sv: "Tips: Hör ”Rent” först och sedan uppgiften – tonen drar strax över.",
-    da: "Tip: Hør »Rent« først, derefter opgaven – tonen trækker lidt opad.",
+    da: "Tip – Lyt først til »Rent« og derefter til opgaven. Tonen ligger lidt højere.",
     no: "Tips: Hør «Rent» først, deretter oppgaven – tonen trekker litt oppover.",
     el: "Συμβουλή: άκου πρώτα το «Σωστά» και μετά την άσκηση. Η νότα τραβά ελάχιστα πιο ψηλά."
   },
@@ -16371,7 +16371,7 @@ registerColocatedPhrases({
     ar: "هادئ تمامًا بلا خفقان – هكذا تمامًا يبدو الضبط النقي!",
     nl: "Helemaal rustig zonder zweving – precies zo klinkt reine stemming!",
     sv: "Helt lugnt utan svävningar – det är ren intonation!",
-    da: "Helt rolig uden svævning – præcis sådan lyder ren stemning!",
+    da: "Tonerne klinger roligt sammen. Sådan lyder intervallet, når det er rent stemt.",
     no: "Helt rolig uten svevning – akkurat slik låter ren stemming!",
     el: "Απόλυτα ομαλά και χωρίς διακροτήματα. Αυτή είναι η καθαρή τονική ακρίβεια!"
   },
@@ -16386,7 +16386,7 @@ registerColocatedPhrases({
     ar: "أحسنت في تمييز المنخفض! الخفقان الخفيف يكشف النشاز فورًا.",
     nl: "Te laag herkend! De lichte zweving verraadt de ontstemming meteen.",
     sv: "För lågt, rätt hört! De mjuka svävningarna avslöjar det direkt.",
-    da: "For lav genkendt! Den lette svævning afslører ustemtheden med det samme.",
+    da: "Rigtigt, tonen var for lav. Sammenlign med den rene tone, og hør, hvordan tonehøjden stiger.",
     no: "For lav gjenkjent! Den lette svevningen avslører ustemtheten med en gang.",
     el: "Αναγνώρισες ότι είναι πολύ χαμηλά! Το ελαφρύ διακρότημα προδίδει αμέσως το ξεκούρδισμα."
   },
@@ -16401,7 +16401,7 @@ registerColocatedPhrases({
     ar: "أحسنت في تمييز المرتفع! بمجرد أن يهدأ الصوت يكون الضبط صحيحًا.",
     nl: "Te hoog herkend! Zodra het rustig wordt, klopt de stemming.",
     sv: "För högt, rätt hört! Så fort det blir lugnt och jämnt är det rent.",
-    da: "For høj genkendt! Så snart det bliver rolig, stemmer det.",
+    da: "Rigtigt, tonen var for høj. Lyt til, hvordan den falder på plads, når den sænkes.",
     no: "For høy gjenkjent! Så snart det blir rolig, stemmer det.",
     el: "Αναγνώρισες ότι είναι πολύ ψηλά! Μόλις ηρεμήσει ο ήχος, είναι σωστά."
   },
@@ -16440,7 +16440,7 @@ registerColocatedPhrases({
     ar: "لا تحتاج لمعرفة النوتة – أذنك تشعر بالمسافة تلقائيًا!",
     nl: "Je hoeft geen noten te kunnen lezen – je oor voelt de afstand vanzelf al!",
     sv: "Du behöver inte kunna noter – örat känner redan avståndet!",
-    da: "Du behøver ikke at kunne noder – dit øre kender afstanden helt af sig selv!",
+    da: "Nyn de to toner efter hinanden. Læg mærke til, hvor stort et spring du synger.",
     no: "Du trenger ikke å kunne noter – øret ditt kjenner avstanden helt av seg selv!",
     el: "Δεν χρειάζεται να διαβάζεις νότες, το αυτί σου νιώθει ήδη την απόσταση!"
   },
@@ -16578,7 +16578,7 @@ registerColocatedPhrases({
     ar: "كانت هذه {lbl}! انقر بنفسك على البطاقة المضيئة بالأسفل.",
     nl: "Dat was {lbl}! Tik hieronder zelf op de oplichtende tegel.",
     sv: "Det var {lbl}! Tryck själv på den lysande plattan nedan.",
-    da: "Det var {lbl}! Tryk selv på den lysende felt nedenfor.",
+    da: "Det var {lbl}! Tryk på det fremhævede felt nedenfor.",
     no: "Det var {lbl}! Trykk selv på den lysende ruten nedenfor.",
     el: "Ήταν: {lbl}! Πάτησε από κάτω το φωτισμένο πλακίδιο."
   },
@@ -16804,7 +16804,7 @@ registerColocatedPhrases({
     fr: "Écouter régulier vs. double", es: "Escuchar regular vs. doble", it: "Ascolta regolare vs. doppio", pl: "Posłuchaj: równo kontra podwójnie",
     uk: "Послухай: рівно проти подвійно", ur: "ہموار بمقابلہ دوہرا سنیں", tr: "Düzenli ve ikili farkını dinle", ar: "استمع للمنتظم مقابل المزدوج",
     nl: "Rustig vs. dubbel horen", sv: "Hör lugnt och dubbelt",
-    da: "Høre rolig mod dobbelt",
+    da: "Sammenlign enkle og dobbelte slag",
     no: "Høre rolig mot dobbelt", el: "Άκου ήρεμα και διπλά"
   },
   "Hör dir beide Bausteine im Vergleich an – so erkennst du schnelle Schläge sofort.": {
@@ -16876,7 +16876,7 @@ registerColocatedPhrases({
     ar: "عدّ بهدوء: 1 – 2 – 3 – 4 يمنحك إطارًا ثابتًا.",
     nl: "Zachtjes meetellen: 1 – 2 – 3 – 4 geeft je een vast houvast.",
     sv: "Räkna tyst med: 1 – 2 – 3 – 4 ger dig en stadig ram.",
-    da: "Tæl stille med: 1 – 2 – 3 – 4 giver dig en stabilt ramme.",
+    da: "Tæl »én, to, tre, fire« i et jævnt tempo.",
     no: "Tell stille med: 1 – 2 – 3 – 4 gir deg en stødig ramme.",
     el: "Μέτρα σιγά: 1 – 2 – 3 – 4, ένα σταθερό πλαίσιο."
   },
@@ -16972,7 +16972,7 @@ registerColocatedPhrases({
     ar: "المازورة 1: عدّ ← المازورة 2: انقر مباشرة من النوتة.",
     nl: "Maat 1: Aftellen → Maat 2: meteen van blad tikken.",
     sv: "Takt 1: inräkning → takt 2: tryck direkt från noterna.",
-    da: "Takt 1: optælling → takt 2: klap lige fra nodebladet.",
+    da: "Takt 1: indtælling → takt 2: klap lige fra nodebladet.",
     no: "Takt 1: opptelling → takt 2: klapp rett fra notebladet.",
     el: "Μέτρο 1: προμέτρημα → Μέτρο 2: χτύπα κατευθείαν από τις νότες."
   },
@@ -16987,7 +16987,7 @@ registerColocatedPhrases({
     ar: "عدّ أولًا ← ثم استمع للنمط ← ثم دورك للنقر!",
     nl: "Eerst aftellen → dan patroon horen → dan tik jij!",
     sv: "Först inräkning → hör mönstret → sedan din tur!",
-    da: "Først optælling → så høre mønster → så din tur!",
+    da: "Først indtælling → så høre mønster → så din tur!",
     no: "Først opptelling → så høre mønster → så din tur!",
     el: "Πρώτα προμέτρημα → άκου το μοτίβο → μετά η σειρά σου!"
   },
@@ -17032,7 +17032,7 @@ registerColocatedPhrases({
     fr: "Juste ou « battements » ?", es: "¿Afinado o «batimiento»?", it: "Intonato o «battimenti»?", pl: "Czysto czy „dudnienie”?",
     uk: "Чисто чи «биття»?", ur: "درست یا «لرزش»؟", tr: "Temiz mi, “vurum” mu?", ar: "مضبوط أم «خفقان»؟",
     nl: "Zuiver of “golven”?", sv: "Rent eller ”wobblande”?",
-    da: "Rent eller »svævning«?",
+    da: "Ren klang eller svævninger?",
     no: "Rent eller «svevning»?", el: "Ομαλά ή με «τρέμουλο»;"
   },
   "Wenn zwei Töne perfekt zusammenpassen, klingt es ruhig und glatt. Ist ein Ton verstimmt, hörst du ein leichtes „Wabern“ (Schwebung).": {
@@ -17046,7 +17046,7 @@ registerColocatedPhrases({
     ar: "عندما تنسجم نغمتان تمامًا يبدو الصوت هادئًا وسلسًا، وعند النشاز تسمع خفقانًا خفيفًا.",
     nl: "Als twee tonen perfect samenklinken, klinkt het rustig en glad. Is een toon ontstemd, dan hoor je een licht “golven” (zweving).",
     sv: "När två toner passar perfekt ihop känns klangen lugn och jämn. Är en av dem ostämd hör du ett mjukt ”wobblande” (svävningar).",
-    da: "Når to toner passer perfekt sammen, lyder det rolig og jævnt. Er én tone ustemt, hører du en let »bølgebevægelse« (svævning).",
+    da: "Når to toner ligger tæt i frekvens, kan du høre lydstyrken bølge op og ned. Det kaldes svævninger. Lyt efter den samme uro, når tonernes overtoner næsten falder sammen.",
     no: "Når to toner passer perfekt sammen, låter det rolig og jevnt. Er én tone ustemt, hører du en lett «bølging» (svevning).",
     el: "Όταν δύο νότες ταιριάζουν ακριβώς, ο ήχος είναι ήρεμος και ομαλός. Αν μία είναι ξεκούρδιστη, ακούς ένα ελαφρύ «τρέμουλο» (διακρότημα)."
   },
@@ -17061,7 +17061,7 @@ registerColocatedPhrases({
     ar: "اعتمد على هذا الإحساس بالهدوء أو الاضطراب – ستسمعه فورًا!",
     nl: "Vertrouw op dat rustige of onrustige gevoel – je hoort het meteen!",
     sv: "Lita på känslan av lugnt eller oroligt – det hörs direkt!",
-    da: "Stol på denne rolige eller urolige følelsen – man hører det med det samme!",
+    da: "Lyt først efter, om klangen er jævn, eller om den pulserer.",
     no: "Stol på denne rolige eller urolige følelsen – man hører det med en gang!",
     el: "Εμπιστεύσου την αίσθηση ήρεμο ή ανήσυχο, την ακούς αμέσως!"
   },
@@ -17069,7 +17069,7 @@ registerColocatedPhrases({
     fr: "Écouter Juste vs. Battements", es: "Escuchar Afinado vs. Batimiento", it: "Ascolta Intonato vs. Battimenti", pl: "Posłuchaj: Czysto kontra Dudnienie",
     uk: "Послухай: Чисто проти Биття", ur: "درست بمقابلہ لرزش سنیں", tr: "Temiz ve Vurum farkını dinle", ar: "استمع للمضبوط مقابل الخفقان",
     nl: "Zuiver vs. zweving horen", sv: "Hör rent mot svävande",
-    da: "Hør rent vs. svævning",
+    da: "Sammenlign de to stemninger",
     no: "Hør rent vs. svevning", el: "Άκου σωστά και διακρότημα"
   },
   "Tippe beide an – hörst du das ruhige Verschmelzen vs. das Wabern?": {
@@ -17083,7 +17083,7 @@ registerColocatedPhrases({
     ar: "انقر على كليهما – هل تسمع الاندماج الهادئ مقابل الخفقان؟",
     nl: "Tik op allebei – hoor je het rustige versmelten vs. het golven?",
     sv: "Tryck på båda – hör du den lugna klangen mot wobblandet?",
-    da: "Tryk på begge – hører du den rolige sammensmeltning mod svævningen?",
+    da: "Afspil begge eksempler. I hvilket af dem kan du høre, at lydstyrken bølger?",
     no: "Trykk på begge – hører du den rolige sammensmeltingen mot svevningen?",
     el: "Πάτησε και τα δύο: ακούς το ομαλό δέσιμο και το τρέμουλο;"
   },
@@ -17098,7 +17098,7 @@ registerColocatedPhrases({
     ar: "هذا الخفقان تحديدًا هو بوصلتك في كل تمرين تنغيم!",
     nl: "Precies dat golven is jouw kompas bij elke intonatie-opdracht!",
     sv: "Just det wobblandet är din kompass i varje intonationsuppgift!",
-    da: "Præcis denne svævning er dit kompas i hver intonationsopgave!",
+    da: "Svævninger kan afsløre en afvigelse. For at høre, hvilken vej tonen skal flyttes, kan du sammenligne med den rene klang.",
     no: "Akkurat denne svevningen er kompasset ditt i hver intonasjonsoppgave!",
     el: "Αυτό ακριβώς το τρέμουλο είναι η πυξίδα σου σε κάθε άσκηση τονικής ακρίβειας!"
   },
@@ -17113,7 +17113,7 @@ registerColocatedPhrases({
     fr: "calme · onde lisse", es: "suave · onda lisa", it: "calmo · onda liscia", pl: "spokojna · gładka fala",
     uk: "спокійна · рівна хвиля", ur: "پرسکون · ہموار لہر", tr: "sakin · pürüzsüz dalga", ar: "هادئ · موجة سلسة",
     nl: "rustig · gladde golf", sv: "lugnt · jämn våg",
-    da: "rolig · jævn bølge",
+    da: "rolig og jævn",
     no: "rolig · jevn bølge", el: "ήρεμα · ομαλό κύμα"
   },
   "Verstimmt (−32 ct)": {
@@ -17134,7 +17134,7 @@ registerColocatedPhrases({
     fr: "Ton astuce d’intonation", es: "Tu truco de afinación", it: "Il tuo trucco d’intonazione", pl: "Twój trik intonacyjny",
     uk: "Твоя підказка для інтонації", ur: "آپ کا انٹونیشن گر", tr: "Entonasyon ipucun", ar: "حيلتك لدقة التنغيم",
     nl: "Jouw intonatietruc", sv: "Ditt intonationsknep",
-    da: "Dit intonationstrick",
+    da: "Sådan tjekker du intonationen",
     no: "Ditt intonasjonstriks", el: "Το κόλπο σου για την τονική ακρίβεια"
   },
   "Erst prüfen: Ist der Klang ruhig (sauber) oder wabernd?": {
@@ -17148,7 +17148,7 @@ registerColocatedPhrases({
     ar: "تحقق أولًا: هل الصوت هادئ (مضبوط) أم يخفق؟",
     nl: "Eerst checken: is de klank rustig (zuiver) of golvend?",
     sv: "Kontrollera först: är klangen lugn (rent) eller wobblar den?",
-    da: "Tjek først: Er klangen rolig (ren) eller svævende?",
+    da: "Lyt først efter, om klangen er rolig eller pulserer.",
     no: "Sjekk først: Er klangen rolig (ren) eller svevende?",
     el: "Πρώτα έλεγξε: είναι ο ήχος ομαλός (σωστά) ή τρέμει;"
   },
@@ -17163,7 +17163,7 @@ registerColocatedPhrases({
     ar: "إن كان يخفق: هل تنخفض النغمة (منخفضة) أم ترتفع (مرتفعة)؟",
     nl: "Als het golft: hangt de toon naar beneden (te laag) of trekt hij omhoog (te hoog)?",
     sv: "Om den wobblar: hänger tonen lågt (för lågt) eller drar den uppåt (för högt)?",
-    da: "Hvis det svæver: Hænger tonen nedad (for lav) eller trækker den opad (for høj)?",
+    da: "Prøv at nynne den rene tone. Skal måltonen hæves eller sænkes for at passe til den?",
     no: "Hvis det svever: Henger tonen nedover (for lav) eller trekker den oppover (for høy)?",
     el: "Αν τρέμει: πέφτει η νότα προς τα κάτω (χαμηλά) ή τραβά προς τα πάνω (ψηλά);"
   },
@@ -17178,7 +17178,7 @@ registerColocatedPhrases({
     ar: "استمع للنغمة فوق البوردون – هل تشعر بالخفقان؟ قارنها مع «مضبوط»!",
     nl: "Luister naar de doeltoon boven de bourdon – voel je het golven? Vergelijk gerust met “Zuiver”!",
     sv: "Hör måltonen över bordunen – känner du wobblandet? Jämför gärna med ”Rent” också!",
-    da: "Hør måltonentonen over bordunen – kender du svævningen? Sammenlign gerne med »Rent«!",
+    da: "Lyt til måltonen over bordunen. Sammenlign med »Rent«. Ligger måltonen højere eller lavere?",
     no: "Hør måltonen over bordunen – kjenner du svevningen? Sammenlign gjerne med «Rent»!",
     el: "Άκου τη νότα-στόχο πάνω από τον ισοκράτη. Νιώθεις το τρέμουλο; Σύγκρινε και με το «Σωστά»!"
   },
@@ -17186,7 +17186,7 @@ registerColocatedPhrases({
     fr: "Comparer avec Juste", es: "Comparar afinado", it: "Confronta intonato", pl: "Porównaj z czystym",
     uk: "Порівняти з чистим", ur: "درست سے موازنہ", tr: "Temiz ile karşılaştır", ar: "قارن بالمضبوط",
     nl: "Zuiver vergelijken", sv: "Jämför med rent",
-    da: "Sammenlign rent",
+    da: "Hør ren stemning",
     no: "Sammenlign rent", el: "Σύγκριση με το σωστό"
   },
   "Der Ton hängt deutlich darunter: Tippe unten selbst auf „Zu tief“!": {
@@ -17200,7 +17200,7 @@ registerColocatedPhrases({
     ar: "النغمة أخفض بوضوح: انقر بنفسك على «منخفض» بالأسفل!",
     nl: "De toon hangt er duidelijk onder: tik hieronder zelf op “Te laag”!",
     sv: "Tonen ligger märkbart för lågt: tryck själv på ”För lågt” nedan!",
-    da: "Tonen ligger tydelig under: Tryk selv på »For lav« nedenfor!",
+    da: "Måltonen ligger lavere end den rene tone. Tryk på »For lav«.",
     no: "Tonen ligger tydelig under: Trykk selv på «For lav» nedenfor!",
     el: "Η νότα είναι αισθητά πιο χαμηλά: πάτησε από κάτω «Πολύ χαμηλά»!"
   },
@@ -17208,7 +17208,7 @@ registerColocatedPhrases({
     fr: "Trop bas reconnu ✓", es: "Bajo reconocido ✓", it: "Calante riconosciuto ✓", pl: "Za nisko rozpoznane ✓",
     uk: "Занизько розпізнано ✓", ur: "نیچا پہچان لیا ✓", tr: "Pes tanındı ✓", ar: "تم تمييز المنخفض ✓",
     nl: "Te laag herkend ✓", sv: "För lågt igenkänt ✓",
-    da: "For lav genkendt ✓",
+    da: "Du hørte, at tonen var for lav ✓",
     no: "For lav gjenkjent ✓", el: "Αναγνώρισες: Πολύ χαμηλά ✓"
   },
   "Hör den direkten Vergleich (zu tief → sauber)! Jetzt starten 2 Aufgaben mit Stützrädern.": {
@@ -17222,7 +17222,7 @@ registerColocatedPhrases({
     ar: "استمع للمقارنة المباشرة (منخفض ← مضبوط)! الآن تبدأ مهمتان بمساعدة لطيفة.",
     nl: "Luister naar de directe vergelijking (te laag → zuiver)! Nu starten 2 opdrachten met zijwieltjes.",
     sv: "Hör den direkta jämförelsen (för lågt → rent)! Nu följer 2 uppgifter med lite extra stöd.",
-    da: "Hør den direkte sammenligning (for lav → rent)! Nu starter 2 opgaver med lidt støtte.",
+    da: "Lyt til forskellen mellem den lave og den rene tone. Du får hjælp til de første to opgaver.",
     no: "Hør den direkte sammenligningen (for lav → rent)! Nå starter 2 oppgaver med litt støtte.",
     el: "Άκου την άμεση σύγκριση (πολύ χαμηλά → σωστά)! Τώρα έρχονται 2 ασκήσεις με μικρή βοήθεια."
   },
@@ -17237,7 +17237,7 @@ registerColocatedPhrases({
     fr: "Comment ça marche : Intonation", es: "Cómo funciona: Afinación", it: "Come funziona: Intonazione", pl: "Jak to działa: Intonacja",
     uk: "Як це працює: Інтонація", ur: "طریقہ کار: انٹونیشن", tr: "Nasıl çalışır: Entonasyon", ar: "كيف يعمل: دقة التنغيم",
     nl: "Zo werkt: Intonatie", sv: "Så fungerar det: Intonation",
-    da: "Sådan fungerer: Intonation",
+    da: "Sådan øver du intonation",
     no: "Slik fungerer: Intonasjon", el: "Πώς λειτουργεί: Τονική ακρίβεια"
   },
   "Höre den Zielton über dem Bezug und entscheide, ob er zu tief, sauber oder zu hoch klingt.": {
@@ -17251,7 +17251,7 @@ registerColocatedPhrases({
     ar: "استمع للنغمة فوق المرجع وحدد هل هي منخفضة أم مضبوطة أم مرتفعة.",
     nl: "Luister naar de doeltoon boven de referentietoon en bepaal of hij te laag, zuiver of te hoog klinkt.",
     sv: "Lyssna på måltonen över referensen och avgör om den är för låg, ren eller för hög.",
-    da: "Hør på måltonen over referencen og afgør om den lyder for lav, ren eller for høj.",
+    da: "Lyt til måltonen og referencen. Er måltonen for lav, ren eller for høj?",
     no: "Hør på måltonen over referansen og avgjør om den låter for lav, ren eller for høy.",
     el: "Άκου τη νότα-στόχο πάνω από την αναφορά και αποφάσισε: πολύ χαμηλά, σωστά ή πολύ ψηλά."
   },
@@ -17259,7 +17259,7 @@ registerColocatedPhrases({
     fr: "Écoute les battements – calme signifie juste.", es: "Escucha el batimiento: suave significa afinado.", it: "Ascolta i battimenti: calmo significa intonato.", pl: "Słuchaj dudnienia – spokój oznacza czystość.",
     uk: "Слухай биття — спокій означає чисто.", ur: "لرزش پر دھیان دیں – پرسکون کا مطلب درست ہے۔", tr: "Vurumu dinle – sakin olması temiz demektir.", ar: "أنصت للخفقان – الهدوء يعني الضبط.",
     nl: "Let op zweving (“golven”) — rustig betekent zuiver.", sv: "Lyssna efter svävningar (”wobblande”) – jämnt betyder rent.",
-    da: "Lyt efter svævning (»bølgebevægelse«) – rolig klang betyder ren.",
+    da: "Lyt efter svævninger. Sammenlign med den rene tone for at høre retningen.",
     no: "Lytt etter svevning («bølging») – rolig klang betyr ren.", el: "Πρόσεξε τα διακροτήματα («τρέμουλο»). Ομαλά σημαίνει σωστά."
   },
   "Die passende Antwort ist {lbl} – tippe unten auf die hervorgehobene Kachel.": {
@@ -17421,7 +17421,7 @@ registerColocatedPhrases({
     fr: "Mesure 1 · Décompte", es: "Compás 1 · Cuenta", it: "Battuta 1 · Conteggio", pl: "Takt 1 · Odliczanie",
     uk: "Такт 1 · Відлік", ur: "بار 1 · گنتی", tr: "1. ölçü · Sayma", ar: "المازورة 1 · العدّ",
     nl: "Maat 1 · Aftellen", sv: "Takt 1 · Inräkning",
-    da: "Takt 1 · Optælling",
+    da: "Takt 1 · Indtælling",
     no: "Takt 1 · Opptelling", el: "Μέτρο 1 · Προμέτρημα"
   },
   "Takt 2 · Hier klopfen": {
@@ -17456,7 +17456,7 @@ registerColocatedPhrases({
     fr: "Décompte : {n}", es: "Cuenta: {n}", it: "Conteggio: {n}", pl: "Odliczanie: {n}",
     uk: "Відлік: {n}", ur: "گنتی: {n}", tr: "Sayma: {n}", ar: "العدّ: {n}",
     nl: "Aftellen: {n}", sv: "Inräkning: {n}",
-    da: "Optælling: {n}",
+    da: "Indtælling: {n}",
     no: "Opptelling: {n}", el: "Προμέτρημα: {n}"
   },
   "Jetzt im Takt mitklopfen!": {
@@ -17569,7 +17569,7 @@ registerColocatedPhrases({
     ar: "تبدأ النغمة الأولى من الأعلى، ثم تهبط الثانية: خطوة صغيرة أم قفزة عميقة للأسفل.",
     nl: "De eerste toon begint hoog – daarna zakt de tweede toon omlaag: een klein stapje of een diepe sprong naar beneden.",
     sv: "Den första tonen börjar högt – sedan faller den andra: bara ett litet steg eller ett djupt språng nedåt.",
-    da: "Den første tone starter højt – derefter falder den anden nedad: kun et lille trin eller et dybt spring ned.",
+    da: "Lyt til den første tone, og syng med ned til den anden. Er der kun ét trin eller et større spring?",
     no: "Den første tonen starter høyt – deretter faller den andre nedover: bare et lite trinn eller et dypt sprang ned.",
     el: "Η πρώτη νότα ξεκινά ψηλά και μετά η δεύτερη πέφτει προς τα κάτω: μόνο ένα μικρό βήμα ή ένα βαθύ πήδημα."
   },
@@ -17584,7 +17584,7 @@ registerColocatedPhrases({
     ar: "تعزف النغمتان معًا في اللحظة نفسها. إن تقاربتا يحدث احتكاك، وإن تباعدتا يبدو الصوت منفتحًا.",
     nl: "Beide tonen klinken precies tegelijk. Liggen ze dicht bij elkaar, dan ontstaat er wrijving – liggen ze ver uit elkaar, dan klinkt het open.",
     sv: "Båda tonerna klingar exakt samtidigt. Nära varandra skapar de spänning – långt ifrån varandra låter de öppet och klart.",
-    da: "Begge toner klinger præcis samtidig. Ligger de tæt på hinanden, opstår friktion – ligger de langt fra hinanden, lyder det åbent.",
+    da: "Du hører begge toner samtidig. Prøv at skelne den dybe tone fra den høje. Nyn dem så én ad gangen.",
     no: "Begge toner klinger nøyaktig samtidig. Ligger de tett på hverandre, oppstår friksjon – ligger de langt fra hverandre, låter det åpent.",
     el: "Οι δύο νότες ηχούν ακριβώς ταυτόχρονα. Κοντά η μία στην άλλη δημιουργούν τριβή, μακριά ακούγονται ανοιχτά και καθαρά."
   },
@@ -17599,7 +17599,7 @@ registerColocatedPhrases({
     ar: "في الأسفل تمتد نغمة أساسية هادئة، وفوقها تطفو النغمة المستهدفة – قريبة منها أو عالية فوقها.",
     nl: "Onderin ligt een rustige grondtoon als klanktapijt. Daarboven klinkt de doeltoon – dicht boven het vlak of er hoog boven.",
     sv: "En stadig grundtonsmatta ligger under. Måltonen svävar ovanför – nära mattan eller högt över den.",
-    da: "Nederst ligger en rolig grundtone som et klangtæppe. Over den klinger måltonen – tæt over tæppet eller højt over det.",
+    da: "Du hører en grundtone, der bliver ved med at klinge. Det er bordunen. Lyt efter, hvor højt klavertonen ligger over den.",
     no: "Nederst ligger en rolig grunntone som et klangteppe. Over den klinger måltonen – tett over teppet eller høyt over det.",
     el: "Από κάτω κρατά μια σταθερή θεμέλιος. Η νότα-στόχος αιωρείται από πάνω, κοντά στο χαλί ή πολύ ψηλότερα."
   },
@@ -17622,14 +17622,14 @@ registerColocatedPhrases({
     fr: "Compare serré vs. ouvert !", es: "¡Compara tenso vs. abierto!", it: "Confronta stretto vs. aperto!", pl: "Porównaj: ciasno vs. otwarcie!",
     uk: "Порівняй: тісно чи відкрито!", ur: "تنگ بمقابلہ کھلا موازنہ کریں!", tr: "Dar ve açık farkını karşılaştır!", ar: "قارن بين الضيق والمنفتح!",
     nl: "Nauw vs. open vergelijken!", sv: "Jämför trångt och öppet!",
-    da: "Sammenlign tæt mod åbent!",
+    da: "Lyt til en tæt og en åben klang",
     no: "Sammenlign tett mot åpent!", el: "Σύγκρινε στενά και ανοιχτά!"
   },
   "Kurz vs. tief abwärts hören!": {
     fr: "Écoute descente courte vs. profonde !", es: "¡Oye bajada corta vs. profunda!", it: "Ascolta discesa breve vs. ampia!", pl: "Posłuchaj: krótko vs. głęboko w dół!",
     uk: "Послухай: трохи чи глибоко вниз!", ur: "ہلکی بمقابلہ گہری اترائی سنیں!", tr: "Kısa ve derin inişi dinle!", ar: "اسمع الهبوط القصير مقابل العميق!",
     nl: "Kort vs. diep omlaag horen!", sv: "Hör kort och djupt nedåt!",
-    da: "Hør kort mod dybt nedad!",
+    da: "Sammenlign to spring nedad",
     no: "Hør kort mot dypt nedover!", el: "Άκου μικρή και μεγάλη πτώση!"
   },
   "Super! Hörst du die enge Reibung gegen den weiten, ruhigen Klang?": {
@@ -17701,7 +17701,7 @@ registerColocatedPhrases({
     ar: "اشعر بالمزيج أولًا: هل فيه احتكاك ضيق أم انفتاح واسع؟",
     nl: "Voel eerst de klank: schuurt het nauw of klinkt het wijd & open?",
     sv: "Känn först klangen: trång friktion eller vid och öppen?",
-    da: "Mærk klangen først: gnider det tæt sammen eller lyder det vidt og åbent?",
+    da: "Lyt først til samklangen. Prøv derefter at nynne de to toner hver for sig.",
     no: "Kjenn klangen først: gnisser det tett sammen eller låter det vidt og åpent?",
     el: "Νιώσε πρώτα το δέσιμο: στενή τριβή ή πλατύ και ανοιχτό;"
   },
@@ -17716,7 +17716,7 @@ registerColocatedPhrases({
     ar: "افصلهما في ذهنك: دندِن النغمة المنخفضة أولًا ثم المرتفعة.",
     nl: "Splits in je hoofd: neurie eerst de lage en dan de hoge toon kort na.",
     sv: "Dela upp i huvudet: nynna den låga tonen, sedan den höga.",
-    da: "Skeln i hovedet: nyn først den dybe tone, derefter den lyse.",
+    da: "Syng først den dybe tone og derefter den høje. Hvor stor er afstanden?",
     no: "Skill i hodet: nynn først den dype tonen, deretter den lyse.",
     el: "Χώρισέ το στο μυαλό σου: μουρμούρισε την κάτω νότα και μετά την πάνω."
   },
@@ -17731,7 +17731,7 @@ registerColocatedPhrases({
     ar: "دندِن نحو الأسفل: اهبط بهدوء من النغمة العالية إلى النغمة المستهدفة.",
     nl: "Omlaag neuriën: neurie zachtjes van de hoge starttoon omlaag naar de doeltoon.",
     sv: "Nynna nedåt: nynna mjukt från den höga starten ner till målet.",
-    da: "Nyn nedad: nyn stille fra den høje starttone ned til måltonen.",
+    da: "Nyn fra den høje udgangstone ned til måltonen.",
     no: "Nynn nedover: nynn stille fra den høye starttonen ned til måltonen.",
     el: "Μουρμούρισε προς τα κάτω: σιγά, από την ψηλή αρχή ως τη νότα-στόχο."
   },
@@ -17761,7 +17761,7 @@ registerColocatedPhrases({
     ar: "استند على النغمة الأساسية بالأسفل واشعر بارتفاع النغمة فوقها.",
     nl: "Rust op het vlak: laat de grondtoon onderin liggen en voel de hoogte erboven.",
     sv: "Vila på mattan: håll grundtonen nere och känn höjden ovanför.",
-    da: "Hvil på tæppet: lad grundtonen ligge nederst og mærk højden over den.",
+    da: "Hold grundtonen i tankerne, mens du lytter til klavertonen.",
     no: "Hvil på teppet: la grunntonen ligge nederst og kjenn høyden over den.",
     el: "Στηρίξου στο χαλί: κράτα κάτω τη θεμέλιο και νιώσε το ύψος από πάνω."
   },
@@ -17776,7 +17776,7 @@ registerColocatedPhrases({
     ar: "اربط بينهما: دندِن ذهنيًا صعودًا من النغمة الأساسية إلى المستهدفة.",
     nl: "Kort verbinden: neurie in gedachten vanaf het vlak omhoog naar de doeltoon.",
     sv: "Överbrygga avståndet: nynna i tankarna från mattan upp till måltonen.",
-    da: "Forbind sammen: nyn i tankerne op fra klangtæppet til måltonen.",
+    da: "Forestil dig, at du synger fra bordunen op til måltonen.",
     no: "Koble sammen: nynn i tankene opp fra klangteppet til måltonen.",
     el: "Γεφύρωσε το κενό: μουρμούρισε στο μυαλό σου από το χαλί προς τα πάνω ως τη νότα-στόχο."
   },
@@ -17791,7 +17791,7 @@ registerColocatedPhrases({
     ar: "دندِن بهدوء صعودًا من النغمة الأولى إلى الثانية.",
     nl: "Kort meeneuriën: neurie zachtjes van de eerste naar de tweede toon omhoog.",
     sv: "Nynna med: nynna mjukt uppåt från den första tonen till den andra.",
-    da: "Nyn med: nyn stille opad fra første til andre tone.",
+    da: "Nyn fra den første tone op til den anden.",
     no: "Nynn med: nynn stille oppover fra første til andre tone.",
     el: "Μουρμούρισε μαζί: σιγά, από την πρώτη νότα προς τα πάνω ως τη δεύτερη."
   },
@@ -17821,7 +17821,7 @@ registerColocatedPhrases({
     ar: "استمع للمزيج – احتكاك ضيق أم انفتاح واسع؟",
     nl: "Luister naar de samenklank – nauw met wrijving of wijd en open?",
     sv: "Lyssna på samklangen – trång med friktion eller vid och öppen?",
-    da: "Hør samklangen – tæt med friktion eller vid og åben?",
+    da: "Lyt til begge toner samtidig. Ligger de tæt på hinanden eller langt fra hinanden?",
     no: "Hør samklangen – tett med friksjon eller vid og åpen?",
     el: "Άκου το δέσιμο: στενό με τριβή ή πλατύ και ανοιχτό;"
   },
@@ -17836,7 +17836,7 @@ registerColocatedPhrases({
     ar: "استمع للنغمتين الهابطتين – خطوة قصيرة أم قفزة عميقة؟",
     nl: "Luister naar de twee tonen omlaag – kleine stap of diepe sprong?",
     sv: "Lyssna på de två tonerna nedåt – kort steg eller djupt språng?",
-    da: "Hør de to toner nedad – lidt trin eller dybt spring?",
+    da: "Hvor langt går melodien ned? Ét trin eller et større spring?",
     no: "Hør de to tonene nedover – lite steg eller dypt sprang?",
     el: "Άκου τις δύο νότες που κατεβαίνουν: μικρό βήμα ή βαθύ πήδημα;"
   },
@@ -17851,7 +17851,7 @@ registerColocatedPhrases({
     ar: "استمع للنغمة فوق الأساس – قريبة أم عالية فوقها؟",
     nl: "Luister naar de doeltoon boven het vlak – dichtbij of ver erboven?",
     sv: "Lyssna på måltonen över mattan – nära eller högt ovanför?",
-    da: "Hør måltonentonen over tæppet – nær eller højt over?",
+    da: "Hvor højt ligger måltonen over bordunen?",
     no: "Hør måltonen over teppet – nær eller høyt over?",
     el: "Άκου τη νότα-στόχο πάνω από το χαλί: κοντά ή πολύ ψηλότερα;"
   },
@@ -17866,7 +17866,7 @@ registerColocatedPhrases({
     ar: "استمع للنغمتين الصاعدتين – خطوة صغيرة أم قفزة كبيرة؟",
     nl: "Luister naar de twee tonen omhoog – kleine stap of grote sprong?",
     sv: "Lyssna på de två tonerna uppåt – litet steg eller stort språng?",
-    da: "Hør de to toner opad – lidt trin eller stort spring?",
+    da: "Lyt til de to toner. Går melodien ét trin op eller et større spring?",
     no: "Hør de to tonene oppover – lite steg eller stort sprang?",
     el: "Άκου τις δύο νότες που ανεβαίνουν: μικρό βήμα ή μεγάλο πήδημα;"
   },
@@ -17881,7 +17881,7 @@ registerColocatedPhrases({
     ar: "هل المزيج ضيق (احتكاك) أم واسع ومنفتح؟",
     nl: "Klinkt de samenklank nauw (wrijving) of wijd & open?",
     sv: "Låter samklangen trång (friktion) eller vid och öppen?",
-    da: "Lyder samklangen tæt (friktion) eller vid og åben?",
+    da: "Ligger de to toner tæt på hinanden eller langt fra hinanden?",
     no: "Låter samklangen tett (friksjon) eller vid og åpen?",
     el: "Ο ήχος είναι στενός (τριβή) ή πλατύς και ανοιχτός;"
   },
@@ -17896,7 +17896,7 @@ registerColocatedPhrases({
     ar: "هل تهبط النغمة الثانية قليلًا أم بعمق؟",
     nl: "Zakt de tweede toon maar kort of diep omlaag?",
     sv: "Faller den andra tonen bara lite eller djupt ner?",
-    da: "Falder den anden tone kun lidt eller dybt nedad?",
+    da: "Hvor langt falder den anden tone?",
     no: "Faller den andre tonen bare litt eller dypt nedover?",
     el: "Η δεύτερη νότα πέφτει μόνο λίγο ή πολύ βαθιά;"
   },
@@ -17911,7 +17911,7 @@ registerColocatedPhrases({
     ar: "هل تطفو النغمة قريبة من الأساس أم عالية فوقه؟",
     nl: "Zweeft de toon dicht boven het vlak of hoog erboven?",
     sv: "Svävar tonen nära mattan eller högt ovanför?",
-    da: "Svæver tonen tæt over klangtæppet eller højt der ope?",
+    da: "Hvor stor er afstanden fra bordunen til den øverste tone?",
     no: "Svever tonen tett over klangteppet eller høyt der oppe?",
     el: "Η νότα αιωρείται κοντά στο χαλί ή πολύ ψηλότερα;"
   },
@@ -17926,7 +17926,7 @@ registerColocatedPhrases({
     ar: "هل تصعد النغمة الثانية قليلًا أم عاليًا؟",
     nl: "Stijgt de tweede toon maar een klein stukje of ver omhoog?",
     sv: "Går den andra tonen upp lite eller hoppar den högt?",
-    da: "Stiger den anden tone kun lidt eller langt opad?",
+    da: "Hvor langt stiger den anden tone?",
     no: "Stiger den andre tonen bare litt eller langt oppover?",
     el: "Η δεύτερη νότα ανεβαίνει λίγο ή πηδά ψηλά;"
   },
@@ -18249,7 +18249,7 @@ registerColocatedPhrases({
     fr: "Clic (grille)", es: "Clic (rejilla)", it: "Click (griglia)", pl: "Klik (siatka)",
     uk: "Клік (сітка)", ur: "کلک (گرڈ)", tr: "Tık (ızgara)", ar: "النقرة (الشبكة)",
     nl: "Klik (raster)", sv: "Klick (raster)",
-    da: "Klik (rutenet)",
+    da: "Klik (gitter)",
     no: "Klikk (rutenett)", el: "Κλικ (πλέγμα)"
   },
   "Genau drauf": {
@@ -18610,7 +18610,7 @@ registerColocatedPhrases({
     ar: "قبل كل نغمة تسمع قفلة قصيرة تحدد «البيت» (دو)، ومن خلالها تشعر بمكان النغمة المفردة.",
     nl: "Vóór elke doeltoon hoor je kort de toonsoortcadens. Die laat je horen waar “thuis” (Do) ligt – zo voel je de plek van die ene toon.",
     sv: "Före varje målton hör du en kort kadens. Den förankrar ”hemma” (Do) – så att du känner var den enskilda tonen hör hemma.",
-    da: "Før hver opgave hører du en kort kadence. Find grundtonen Do, og hold den i tankerne. Lyt så efter, hvor måltonen ligger i forhold til Do.",
+    da: "Lyt til den korte kadence før hver opgave. Nyn grundtonen, og hold den i tankerne. Hvor ligger måltonen i forhold til grundtonen?",
     no: "Før hver måltone hører du en kort kadens i tonearten. Den viser deg hvor «hjemme» (Do) er – slik kjenner du plassen til den enkelte tonen.",
     el: "Πριν από κάθε νότα-στόχο ακούς μια σύντομη πτώση. Στεριώνει το «σπίτι» (Do) κι έτσι νιώθεις πού ανήκει η μία νότα."
   },
@@ -18724,7 +18724,7 @@ registerColocatedPhrases({
     fr: "Chante vers la maison : redescends mentalement pas à pas jusqu’à Do.", es: "Canta a casa: camina mentalmente paso a paso desde la nota hasta Do.", it: "Torna a casa cantando: scendi a mente passo dopo passo verso Do.", pl: "Wróć do domu: zanuć w myślach krok po kroku od celu do Do.",
     uk: "Проспівай додому: подумки пройди крок за кроком від ноти до До.", ur: "گھر واپس گائیں: ذہن میں ہدف سُر سے قدم بہ قدم Do تک آئیں۔", tr: "Eve doğru söyle: zihninde hedef sesten adım adım Do’ya yürü.", ar: "غنِّ عائدًا للبيت: تحرك ذهنيًا خطوة بخطوة من النغمة إلى دو.",
     nl: "Naar huis zingen: neurie in je hoofd stap voor stap vanaf de doeltoon terug naar Do.", sv: "Gå hem: nynna i tankarna steg för steg från måltonen tillbaka till Do.",
-    da: "Syng i tankerne fra måltonen tilbage til Do, ét trin ad gangen.",
+    da: "Nyn i tankerne fra måltonen tilbage til grundtonen, ét trin ad gangen.",
     no: "Syng hjem: Nynn i hodet trinn for trinn fra måltonen tilbake til Do.", el: "Γύρνα στο σπίτι: μουρμούρισε στο μυαλό σου βήμα βήμα από τη νότα-στόχο πίσω στο Do."
   },
   "Hör die kurze Kadenz und danach den einzelnen Zielton – wo liegt er im Vergleich zu Zuhause?": {
@@ -18759,7 +18759,7 @@ registerColocatedPhrases({
     fr: "Garde « la maison » (Do) à l’oreille et ramène la note chez elle.", es: "Mantén «casa» (Do) en tu oído y lleva la nota de vuelta.", it: "Tieni «casa» (Do) nell’orecchio e riporta la nota a casa.", pl: "Trzymaj „dom” (Do) w uchu i poprowadź dźwięk z powrotem.",
     uk: "Тримай «дім» (До) у вусі й веди звук додому.", ur: "«گھر» (Do) کو کان میں رکھیں اور سُر کو واپس لائیں۔", tr: "“Evi” (Do) kulağında tut ve sesi eve yürüt.", ar: "أبقِ «البيت» (دو) في أذنك وأعد النغمة إليه.",
     nl: "Houd “thuis” (Do) in je oor en leid de doeltoon terug naar huis.", sv: "Behåll ”hemma” (Do) i örat och gå tillbaka från tonen.",
-    da: "Hold Do i tankerne, og syng fra måltonen tilbage til Do.",
+    da: "Hold grundtonen i tankerne, og syng fra måltonen tilbage til den.",
     no: "Behold «hjemme» (Do) i øret og før måltonen hjem.", el: "Κράτα το «σπίτι» (Do) στο αυτί και φέρε τη νότα πίσω."
   },
   "Tipp: Der Ton ruht komplett entspannt auf Zuhause!": {
@@ -19996,7 +19996,7 @@ registerColocatedPhrases({
     fr: "Entendre la mélodie comme une courbe", es: "Escuchar la melodía como una curva", it: "Ascoltare la melodia come una curva", pl: "Słuchaj melodii jak linii",
     uk: "Чуй мелодію як лінію", ur: "دھن کو ایک لہر کی طرح سنیں", tr: "Melodiyi bir eğri gibi duy", ar: "اسمع اللحن كمنحنى متصاعد أو هابط",
     nl: "Melodie als een lijn horen", sv: "Hör melodin som en kurva",
-    da: "Høre melodi som en kurve",
+    da: "Følg melodiens bevægelse",
     no: "Høre melodi som en kurve", el: "Άκου τη μελωδία σαν καμπύλη"
   },
   "Statt einzelner isolierter Töne hörst du eine kleine Bewegung: Geht die Melodie hoch, bleibt sie liegen oder fällt sie wieder ab?": {
@@ -20367,7 +20367,7 @@ registerColocatedPhrases({
     fr: "Dans la dictée, tu assembles simplement les 4 blocs dans l’ordre – comme un petit puzzle !", es: "En el dictado simplemente encajas los 4 bloques en orden, ¡como un pequeño puzle!", it: "Nel dettato incastri semplicemente i 4 blocchi uno dopo l’altro, come un piccolo puzzle!", pl: "W dyktandzie po prostu układasz 4 klocki po kolei – jak małe puzzle!",
     uk: "У диктанті ти просто складаєш ці 4 блоки по черзі — як маленький пазл!", ur: "املا میں آپ ان 4 بلاکس کو ترتیب سے جوڑتے ہیں – بالکل ایک چھوٹے پزل کی طرح!", tr: "Diktede bu 4 bloğu sırayla birleştirirsin – küçük bir yapboz gibi!", ar: "في الإملاء تركّب هذه المكعبات الأربعة بالترتيب – مثل أحجية صغيرة!",
     nl: "Bij het dictee leg je de 4 bouwstenen gewoon op volgorde naast elkaar – als een kleine puzzel!", sv: "I diktatet sätter du helt enkelt ihop de 4 byggstenarna i ordning – som ett litet pussel!",
-    da: "I diktatet sætter du kun sammen de 4 byggeklodserne i rækkefølge – som et lille puslespil!",
+    da: "I diktatet sætter du de fire rytmiske byggesten i den rækkefølge, du hører dem.",
     no: "I diktatet setter du bare sammen de 4 byggeklossene i rekkefølge – som et lite puslespill!", el: "Στην υπαγόρευση κουμπώνεις απλώς τα 4 τουβλάκια με τη σειρά, σαν μικρό παζλ!"
   },
   "Die 3 Grund-Bausteine hören!": {
@@ -20444,7 +20444,7 @@ registerColocatedPhrases({
     fr: "Entendre les silences : si un temps reste muet, c’est là que va le silence.", es: "Escucha los silencios: si un tiempo queda mudo, ahí va un silencio.", it: "Senti le pause: se un battito resta silenzioso, lì va la pausa.", pl: "Słuchaj pauz: jeśli na którejś mierze jest cicho, tam wstaw pauzę.",
     uk: "Чуй паузи: якщо на якійсь долі тихо, саме там стоїть пауза.", ur: "وقفے سنیں: اگر کسی بیٹ پر خاموشی رہے تو وہاں وقفہ آتا ہے۔", tr: "Esleri duy: bir vuruşta ses çıkmıyorsa oraya es gelir.", ar: "اسمع السكتات: عندما تبقى النبضة صامتة فهناك سكتة.",
     nl: "Rusten horen: als het op een tel stil blijft, hoort daar de rust.", sv: "Hör pauserna: om ett slag är tyst medan pulsen tickar är det en paus.",
-    da: "Høre pauser: Når det er stille på et slag, skal pausen stå der.",
+    da: "Hold pulsen, mens du lytter. På hvilket slag er der en pause?",
     no: "Høre pauser: Når det er stille på et slag, skal pausen stå der.", el: "Άκου τις παύσεις: όταν ένας χτύπος μένει σιωπηλός ενώ ο παλμός συνεχίζει, είναι παύση."
   },
   "▶ 1× gemeinsam puzzeln": {
@@ -20465,7 +20465,7 @@ registerColocatedPhrases({
     fr: "Après le décompte, tu entends les 4 temps – juste après, tu les remplis pas à pas ci-dessous !", es: "Tras la cuenta previa oyes los 4 tiempos: ¡enseguida los irás rellenando paso a paso abajo!", it: "Dopo il conteggio senti i 4 battiti: subito dopo li compilerai passo passo qui sotto!", pl: "Po odliczeniu słyszysz 4 miary – zaraz wpiszesz je krok po kroku poniżej!",
     uk: "Після відліку ти почуєш 4 долі — зараз заповниш їх крок за кроком нижче!", ur: "گنتی کے بعد آپ 4 بیٹس سنیں گے – ابھی آپ انہیں قدم بہ قدم نیچے بھریں گے!", tr: "Giriş sayımından sonra 4 vuruşu duyacaksın – birazdan aşağıya adım adım yerleştireceksin!", ar: "بعد العدّ التمهيدي تسمع النبضات الأربع – وبعدها ستملؤها خطوة بخطوة بالأسفل!",
     nl: "Na het aftellen hoor je de 4 tellen – zo meteen vul je ze stap voor stap hieronder in!", sv: "Efter inräkningen hör du alla 4 slagen – strax fyller du i dem steg för steg nedan!",
-    da: "Efter optællingen hører du fire slag. Indtast rytmen ét slag ad gangen.",
+    da: "Efter indtællingen hører du fire slag. Indtast rytmen ét slag ad gangen.",
     no: "Etter opptellingen hører du de 4 taktslagene – straks fyller du dem inn trinn for trinn nedenfor!", el: "Μετά το προμέτρημα ακούς και τους 4 χτύπους. Σε λίγο θα τους συμπληρώσεις από κάτω έναν έναν!"
   },
   "Schlag {n} von {tot} – tippe die Kachel!": {
@@ -21256,7 +21256,7 @@ registerColocatedPhrases({
     fr: "Tout près – vise un peu plus haut ! Réessaie ou touche « Écouter la cible ».", es: "¡Muy cerca: apunta un poco más alto! Prueba otra vez o toca «Escuchar objetivo».", it: "Quasi ci sei: punta un po’ più in alto! Riprova o tocca «Ascolta obiettivo».", pl: "Już blisko – celuj trochę wyżej! Spróbuj jeszcze raz lub stuknij „Podsłuchaj cel”.",
     uk: "Уже близько — візьми трохи вище! Спробуй ще або натисни «Послухати ціль».", ur: "بالکل قریب – ذرا سا اوپر نشانہ لگائیں! دوبارہ کوشش کریں یا «ہدف سنیں» دبائیں۔", tr: "Çok yaklaştın – biraz daha tiz hedefle! Tekrar dene veya \"Hedefi dinle\"ye dokun.", ar: "قريب جدًا – ارتفع قليلًا! جرّب مرة أخرى أو انقر على «معاينة الهدف».",
     nl: "Al dichtbij — mik iets hoger! Probeer het gerust nog eens of tik op “Doeltoon voorbeluisteren”.", sv: "Nära – sikta lite högre! Försök igen eller tryck på ”Hör måltonen”.",
-    da: "Næsten! Syng lidt højere i tonehøjde. Prøv igen, eller tryk på »Prøvelyt måltonen«.",
+    da: "Næsten! Prøv en lidt højere tone, eller tryk på »Prøvelyt måltonen«.",
     no: "Ganske nære – sikt litt høyere! Prøv gjerne igjen, eller trykk på «Forhåndslytt måltonen».", el: "Πολύ κοντά, στόχευσε λίγο πιο ψηλά! Δοκίμασε ξανά ή πάτησε «Άκου τη νότα-στόχο»."
   },
   "Schon nah dran – etwas tiefer zielen! Probier’s gern nochmal oder tippe auf „Zielton vorhören“.": {
@@ -21410,7 +21410,7 @@ registerColocatedPhrases({
     fr: "Parfait ! Écoute tranquillement d’abord, puis tiens la note cible sans forcer.", es: "¡Así mismo! Escucha primero con calma y luego mantén tu nota con soltura.", it: "Proprio così! Ascolta con calma e poi tieni la nota senza sforzo.", pl: "Dokładnie tak! Najpierw spokojnie posłuchaj, potem luźno przytrzymaj dźwięk.",
     uk: "Саме так! Спершу спокійно послухай, а потім легко потримай цільову ноту.", ur: "بالکل ایسے ہی! پہلے سکون سے سنیں، پھر ہدف سُر کو نرمی سے تھامے رکھیں۔", tr: "Aynen böyle! Önce sakin dinle, sonra hedef notayı rahatça tut.", ar: "هكذا تمامًا! استمع بهدوء أولًا، ثم ثبّت النغمة المستهدفة باسترخاء.",
     nl: "Precies zo! Eerst rustig luisteren, daarna de doeltoon kort en ontspannen aanhouden.", sv: "Precis så! Lyssna lugnt först och håll sedan måltonen mjukt.",
-    da: "Præcis sådan! Lyt rolig først, og hold derefter måltonen kort og afslappet.",
+    da: "Præcis sådan! Lyt roligt først, og hold derefter måltonen kort og afslappet.",
     no: "Akkurat slik! Lytt rolig først, og hold deretter måltonen kort og avslappet.", el: "Έτσι ακριβώς! Πρώτα άκου ήρεμα και μετά κράτα χαλαρά τη νότα-στόχο."
   },
   "1. Lauscher: Kadenz + Do": {
@@ -21487,7 +21487,7 @@ registerColocatedPhrases({
     fr: "Attends « À toi » : tant que le piano joue, le micro patiente pour ne mesurer que ta voix.", es: "Espera a «Tu turno»: mientras suena el piano, el micro hace una pausa para medir solo tu voz.", it: "Aspetta «Tocca a te»: finché suona il piano il microfono attende, così misura solo la tua voce.", pl: "Poczekaj na „Teraz ty”: gdy gra pianino, mikrofon czeka, by mierzyć wyłącznie twój głos.",
     uk: "Дочекайся «Тепер ти»: поки звучить піаніно, мікрофон чекає, щоб слухати лише твій голос.", ur: "«اب آپ کی باری» کا انتظار کریں: جب تک پیانو بجتا ہے مائیک رکا رہتا ہے تاکہ صرف آپ کی آواز ناپے۔", tr: "\"Sıra sende\"yi bekle: piyano çalarken mikrofon bekler, böylece sadece senin sesini ölçer.", ar: "انتظر «دورك الآن»: أثناء عزف البيانو يتوقف الميكروفون مؤقتًا ليقيس صوتك وحدك.",
     nl: "Wacht op “Nu jij”: zolang de piano klinkt, luistert de microfoon even niet mee, zodat hij alleen jouw stem meet.", sv: "Vänta på ”Din tur”: medan pianot spelar pausar mikrofonen, så att den bara hör din röst.",
-    da: "Vent på »Din tur«: Så længe pianoet klinger, pauser mikrofonen kort så den kun måler din stemme.",
+    da: "Vent på »Din tur«. Mikrofonen holder pause, mens klaveret spiller, så den kun måler din stemme.",
     no: "Vent på «Din tur»: Så lenge pianoet klinger, pauser mikrofonen kort slik at den bare måler stemmen din.", el: "Περίμενε το «Σειρά σου»: όσο παίζει το πιάνο, το μικρόφωνο σταματά για να ακούει μόνο τη φωνή σου."
   },
   "1 Sekunde ruhig halten: Sing oder summe einfach auf „la“ oder „mm“ – die Oktave spielt keine Rolle!": {
@@ -21550,7 +21550,7 @@ registerColocatedPhrases({
     fr: "Écoute d’abord, puis tiens la note ~1 seconde calmement (peu importe l’octave).", es: "Escucha primero y luego mantén la nota ~1 segundo con calma (cualquier octava).", it: "Ascolta prima, poi tieni la nota ~1 secondo con calma (qualsiasi ottava).", pl: "Najpierw posłuchaj, potem przytrzymaj dźwięk spokojnie przez ~1 sekundę (oktawa dowolna).",
     uk: "Спершу послухай, а потім спокійно потримай ноту ~1 секунду (октава будь-яка).", ur: "پہلے سنیں، پھر سُر کو ~1 سیکنڈ آرام سے تھامے رکھیں (آکٹیو کوئی بھی)۔", tr: "Önce dinle, sonra notayı ~1 saniye sakin tut (oktav fark etmez).", ar: "استمع أولًا، ثم ثبّت النغمة بهدوء لنحو ثانية (الأوكتاف لا يهم).",
     nl: "Even luisteren, houd de noot daarna ~1 seconde rustig aan (octaaf maakt niet uit).", sv: "Lyssna först och håll sedan tonen stadigt i ca 1 sekund (valfri oktav).",
-    da: "Lyt kort, og hold derefter tonen rolig i ~1 sekund (oktav spiller ingen rolle).",
+    da: "Lyt først. Hold så tonen roligt i cirka ét sekund. Vælg den oktav, der passer til din stemme.",
     no: "Lytt kort, og hold deretter tonen rolig i ~1 sekund (oktav spiller ingen rolle).", el: "Πρώτα άκου και μετά κράτα τη νότα σταθερά ~1 δευτερόλεπτο (σε όποια οκτάβα θέλεις)."
   },
   "Startton": {
@@ -21564,7 +21564,7 @@ registerColocatedPhrases({
     fr: "Astuce : monte doucement dans ta tête de Do jusqu’à {target}.", es: "Consejo: sube suavemente en tu cabeza desde Do hasta {target}.", it: "Consiglio: sali piano nella testa da Do fino a {target}.", pl: "Wskazówka: policz w myślach po cichu od Do w górę do {target}.",
     uk: "Підказка: проспівай подумки гаму від До вгору до {target}.", ur: "مشورہ: ذہن میں آہستہ سے Do سے {target} تک اوپر گنگنائیں۔", tr: "İpucu: Aklından sessizce Do’dan {target} sesine kadar çık.", ar: "تلميح: اصعد في ذهنك بهدوء من Do حتى {target}.",
     nl: "Tip: Neurie in gedachten zachtjes omhoog van Do naar {target}.", sv: "Tips: Gå tyst i huvudet uppåt från Do till {target}.",
-    da: "Tip: Gå stille opad i hovedet fra Do til {target}.",
+    da: "Tip – Syng i tankerne fra Do til {target}.",
     no: "Tips: Gå stille oppover i hodet fra Do til {target}.", el: "Συμβουλή: ανέβα σιωπηλά στο μυαλό σου από το Do ως το {target}."
   },
   "abwärts": {
@@ -21585,7 +21585,7 @@ registerColocatedPhrases({
     fr: "Astuce : imagine d’abord brièvement le saut {dir} dans ta tête avant de chanter.", es: "Consejo: imagina un instante el salto {dir} en tu cabeza antes de cantar.", it: "Consiglio: immagina un attimo il salto {dir} nella testa prima di cantare.", pl: "Wskazówka: najpierw wyobraź sobie krótko skok {dir}, zanim zaśpiewasz.",
     uk: "Підказка: спершу на мить уяви стрибок {dir} у голові, перш ніж співати.", ur: "مشورہ: گانے سے پہلے ایک لمحے کے لیے {dir} چھلانگ کو ذہن میں سوچ لیں۔", tr: "İpucu: Söylemeden önce {dir} sıçramayı kısaca zihninde canlandır.", ar: "تلميح: تخيّل القفزة {dir} في ذهنك للحظة قبل أن تغني.",
     nl: "Tip: Stel je de sprong {dir} eerst even in gedachten voor voordat je zingt.", sv: "Tips: Föreställ dig språnget {dir} i huvudet en kort stund innan du sjunger.",
-    da: "Tip: Forestil dig springet {dir} kort i hovedet først, før du synger.",
+    da: "Tip – Forestil dig først springet {dir}. Syng det bagefter.",
     no: "Tips: Se for deg spranget {dir} kort i hodet først, før du synger.", el: "Συμβουλή: πριν τραγουδήσεις, φαντάσου για μια στιγμή το πήδημα {dir}."
   },
   "Super gesungen! Deine Stimme und dein Gehör arbeiten perfekt zusammen.": {
@@ -21599,28 +21599,28 @@ registerColocatedPhrases({
     fr: "Comprendre : Jouer les accords", es: "Entender: Tocar acordes", it: "Capire: Suonare gli accordi", pl: "Jak działa: Granie akordów",
     uk: "Розуміння: Гра акордів", ur: "کورڈز بجانا سمجھنا", tr: "Akor çalmayı anlamak", ar: "فهم عزف التآلفات",
     nl: "Akkoorden spelen begrijpen", sv: "Förstå Spela ackord",
-    da: "Forstå at spille akkorder",
+    da: "Sådan spiller du akkorder",
     no: "Forstå å spille akkorder", el: "Κατανόηση: Παίξε συγχορδίες"
   },
   "Tonleitern spielen verstehen": {
     fr: "Comprendre : Jouer les gammes", es: "Entender: Tocar escalas", it: "Capire: Suonare le scale", pl: "Jak działa: Granie gam",
     uk: "Розуміння: Гра гам", ur: "اسکیلز بجانا سمجھنا", tr: "Gam çalmayı anlamak", ar: "فهم عزف السلالم",
     nl: "Toonladders spelen begrijpen", sv: "Förstå Spela skalor",
-    da: "Forstå at spille skalaer",
+    da: "Sådan spiller du skalaer",
     no: "Forstå å spille skalaer", el: "Κατανόηση: Παίξε κλίμακες"
   },
   "Intervalle spielen verstehen": {
     fr: "Comprendre : Jouer les intervalles", es: "Entender: Tocar intervalos", it: "Capire: Suonare gli intervalli", pl: "Jak działa: Granie interwałów",
     uk: "Розуміння: Гра інтервалів", ur: "انٹرولز بجانا سمجھنا", tr: "Aralık çalmayı anlamak", ar: "فهم عزف المسافات",
     nl: "Intervallen spelen begrijpen", sv: "Förstå Spela intervall",
-    da: "Forstå at spille intervaller",
+    da: "Sådan spiller du intervaller",
     no: "Forstå å spille intervaller", el: "Κατανόηση: Παίξε διαστήματα"
   },
   "Akkord in richtiger Lage greifen": {
     fr: "Jouer l’accord dans le bon renversement", es: "Tocar el acorde en la inversión correcta", it: "Suona l’accordo nel rivolto giusto", pl: "Zagraj akord we właściwym przewrocie",
     uk: "Зіграй акорд у потрібному оберненні", ur: "کورڈ کو درست الٹ میں بجائیں", tr: "Akoru doğru çevrimde bas", ar: "اعزف التآلف بالانقلاب الصحيح",
     nl: "Akkoord in de juiste omkering spelen", sv: "Greppa ackordet i rätt läge",
-    da: "Spil akkorden i rigtig omvending",
+    da: "Spil akkorden i den viste omvending",
     no: "Spill akkorden i riktig omvending", el: "Παίξε τη συγχορδία στη σωστή αναστροφή"
   },
   "Akkord aktiv auf Tasten greifen": {
@@ -21648,7 +21648,7 @@ registerColocatedPhrases({
     fr: "Ici, tu ne joues pas seulement les bonnes notes de l’accord, tu places aussi la bonne basse tout à gauche.", es: "Aquí no solo tocas las notas correctas del acorde, también cuidas qué nota grave queda más a la izquierda.", it: "Qui non suoni solo le note giuste dell’accordo, ma controlli soprattutto la nota più bassa (basso) tutta a sinistra.", pl: "Tutaj nie tylko grasz właściwe dźwięki akordu, ale pilnujesz szczególnie najniższego dźwięku (basu) z lewej.",
     uk: "Тут ти не лише береш правильні ноти акорду, а й стежиш за найнижчим звуком (басом) зліва.", ur: "یہاں آپ صرف کورڈ کے درست سُر ہی نہیں بجاتے، بلکہ بالکل بائیں طرف سب سے گہرے بیس سُر کا بھی خاص خیال رکھتے ہیں۔", tr: "Burada sadece doğru akor seslerini değil, en soldaki en pes sesi (bas notası) de doğru yerleştirmeye dikkat edersin.", ar: "هنا لا تعزف نغمات التآلف الصحيحة فحسب، بل تهتم خاصةً بوضع النغمة الأعمق (الباص) في أقصى اليسار.",
     nl: "Hier speel je niet alleen de juiste akkoordtonen, maar let je ook extra op de laagste noot (basnoot) helemaal links.", sv: "Här spelar du inte bara rätt ackordtoner – du lägger också den sökta bastonen längst ner.",
-    da: "Her spiller du ikke kun de rigtige akkordtoner, men passer også ekstra godt på den dybeste tone (bastonen) helt til venstre.",
+    da: "Find alle akkordtonerne. Se derefter på omvendingen. Hvilken tone skal ligge nederst?",
     no: "Her spiller du ikke bare de riktige akkordtonene, men passer også ekstra godt på den dypeste tonen (basstonen) helt til venstre.", el: "Εδώ δεν παίζεις μόνο τις σωστές νότες της συγχορδίας, βάζεις και το ζητούμενο μπάσο κάτω κάτω."
   },
   "Du siehst oben den gesuchten Akkordnamen und spielst alle dazugehörigen Töne – am MIDI-Keyboard gleichzeitig oder am Bildschirm einfach nacheinander angetippt!": {
@@ -21683,7 +21683,7 @@ registerColocatedPhrases({
     fr: "Fonctionne aussi bien avec un vrai clavier MIDI que directement sur le clavier à l’écran – essaie les deux !", es: "Funciona igual de bien con un teclado MIDI real que directamente en el teclado de pantalla.", it: "Funziona sia con una vera tastiera MIDI che direttamente sulla tastiera sullo schermo – provale entrambe!", pl: "Działa zarówno z prawdziwą klawiaturą MIDI, jak i na klawiaturze ekranowej – wypróbuj oba!",
     uk: "Працює і зі справжньою MIDI-клавіатурою, і просто на екранній клавіатурі — спробуй обидва варіанти!", ur: "اصلی MIDI کی بورڈ اور اسکرین کی بورڈ دونوں پر یکساں آسانی سے کام کرتا ہے!", tr: "Hem gerçek MIDI klavyeyle hem de ekran klavyesinde sorunsuz çalışır – ikisini de dene!", ar: "يعمل بسلاسة مع لوحة MIDI حقيقية أو مباشرة على لوحة الشاشة!",
     nl: "Werkt net zo goed met een echt MIDI-keyboard als rechtstreeks op het schermklavier – probeer beide!", sv: "Fungerar lika bra med ett riktigt MIDI-keyboard som direkt på klaviaturen på skärmen!",
-    da: "Fungerer lige fint med et ægte MIDI-keyboard som direkte på skærmklaviaturet – prøv begge dele!",
+    da: "Du kan bruge et MIDI-keyboard eller klaviaturet på skærmen.",
     no: "Fungerer like fint med et ekte MIDI-keyboard som direkte på skjermklaviaturet – prøv begge deler!", el: "Λειτουργεί άμεσα με αληθινό πληκτρολόγιο MIDI ή απευθείας με τα πλήκτρα της οθόνης!"
   },
   "Grundstellung vs. 1. Umkehrung!": {
@@ -23045,7 +23045,7 @@ registerColocatedPhrases({
     ar: "يضيف البيضاء المنقوطة والسوداء المنقوطة",
     nl: "Extra: gepunteerde halve & kwartnoten",
     sv: "Dessutom punkterad halvnot och fjärdedel",
-    da: "I tillæg punkterede halv- og fjerdedelsnoder",
+    da: "Nu også punkterede halvnoder og fjerdedelsnoder",
     no: "I tillegg punkterte halv- og fjerdedelsnoter",
     el: "Επιπλέον παρεστιγμένα μισά και τέταρτα"
   },
@@ -23600,7 +23600,7 @@ registerColocatedPhrases({
     ar: "دوّن المازورة {n}:",
     nl: "Maat {n} noteren:",
     sv: "Notera takt {n}:",
-    da: "Noder takt {n}:",
+    da: "Notér takt {n}:",
     no: "Noter takt {n}:",
     el: "Γράψε το μέτρο {n}:"
   },
@@ -24410,7 +24410,7 @@ registerColocatedPhrases({
     ar: "دوّن المازورة 1 (C4–D4–E4 كسوداء، سوداء، بيضاء) والمازورة 2 (D4–C4 كبيضاء، بيضاء). ثم اضغط على «تحقّق».",
     nl: "Noteer maat 1 (C4–D4–E4 als kwartnoot, kwartnoot, halve noot) en maat 2 (D4–C4 als halve noot, halve noot). Druk daarna op “Controleren”.",
     sv: "Notera takt 1 (C4–D4–E4 som fjärdedel, fjärdedel, halvnot) och takt 2 (D4–C4 som halvnot, halvnot). Tryck sedan på ”Kontrollera”.",
-    da: "Noder takt 1 (c'–d'–e' som fjerdedel, fjerdedel, halvnode) og takt 2 (d'–c' som halvnode, halvnode). Tryk derefter på »Tjek«.",
+    da: "Skriv c' og d' som fjerdedelsnoder og e' som halvnode i første takt. Skriv d' og c' som halvnoder i anden takt. Tryk derefter på »Tjek«.",
     no: "Noter takt 1 (c'–d'–e' som fjerdedel, fjerdedel, halvnote) og takt 2 (d'–c' som halvnote, halvnote). Trykk deretter på «Sjekk».",
     el: "Γράψε το μέτρο 1 (Ντο4–Ρε4–Μι4 ως τέταρτο, τέταρτο, μισό) και το μέτρο 2 (Ρε4–Ντο4 ως μισό, μισό). Μετά πάτησε «Έλεγχος»."
   },
@@ -24425,7 +24425,7 @@ registerColocatedPhrases({
     ar: "مراجعة سريعة: {name}",
     nl: "Even opfrissen: {name}",
     sv: "Dags att lyssna igen: {name}",
-    da: "Høre igen igen: {name}",
+    da: "Lyt igen – {name}",
     no: "Høre på nytt igjen: {name}",
     el: "Ώρα για μια γρήγορη επανάληψη: {name}"
   },
@@ -24755,7 +24755,7 @@ registerColocatedPhrases({
     ar: "إضافة بيمول أو إزالة دييز",
     nl: "Een mol toevoegen of een kruis verwijderen",
     sv: "Lägg till ett b-förtecken eller ta bort ett kors",
-    da: "Tilføj én b eller fjern ét kryds",
+    da: "Tilføj ét b eller fjern ét kryds",
     no: "Legg til én b eller fjern ett kryss",
     el: "Πρόσθεσε μία ύφεση ή αφαίρεσε μία δίεση"
   },
@@ -24965,7 +24965,7 @@ registerColocatedPhrases({
     ar: "استمع بهدوء وتذكّر كيف يصعد اللحن ويهبط.",
     nl: "Luister rustig naar de toonreeks en onthoud het verloop.",
     sv: "Lyssna lugnt på frasen och lägg kurvan på minnet.",
-    da: "Lyt rolig til tonefølgen og mærk dig forløbet.",
+    da: "Lyt roligt til tonefølgen og mærk dig forløbet.",
     no: "Lytt rolig til tonefølgen og merk deg forløpet.",
     el: "Άκου ήρεμα τη φράση και θυμήσου το σχήμα της."
   },
@@ -25355,7 +25355,7 @@ registerColocatedPhrases({
     ar: "فعّل البيانو أو الغيتار أو الوتريات في المازج لسماع جميع الأصوات.",
     nl: "Zet in de mixer piano, gitaar of strijkers aan om alle stemmen te horen.",
     sv: "Slå på piano, gitarr eller stråkar i mixern för att höra alla stämmor.",
-    da: "Aktivér piano, guitar eller strygere i mixeren for at høre alle stemmer.",
+    da: "Aktivér klaver, guitar eller strygere i mixeren for at høre alle stemmer.",
     no: "Slå på piano, gitar eller strykere i mikseren for å høre alle stemmer.",
     el: "Ενεργοποίησε στον μίκτη πιάνο, κιθάρα ή έγχορδα για να ακούς όλες τις φωνές."
   },
@@ -25370,7 +25370,7 @@ registerColocatedPhrases({
     ar: "الباص فقط مفعّل في المازج. يرجى تفعيل آلة كوردات.",
     nl: "In de mixer is alleen de bas actief. Schakel een akkoordinstrument in.",
     sv: "Bara basen är aktiv i mixern. Slå på ett ackordinstrument.",
-    da: "Kun bas er aktiv i mixeren. Aktivér et akkordinstrument i tillæg.",
+    da: "Kun bassen er aktiv. Vælg også et akkordinstrument i mixeren.",
     no: "Bare bass er aktiv i mikseren. Slå på et akkordinstrument i tillegg.",
     el: "Στον μίκτη είναι ενεργό μόνο το μπάσο. Ενεργοποίησε ένα όργανο συγχορδιών."
   },
@@ -26075,7 +26075,7 @@ registerColocatedPhrases({
     ar: "استمع إلى صوتين معًا ودوّن أولًا أحد الصوتين الخارجيين على شبكة ثابتة، ثم دوّن الصوتين بحرية مع الإيقاع والسكتات والأربطة.",
     nl: "Luister naar twee stemmen samen en noteer eerst één buitenstem in een vast raster, daarna beide stemmen vrij met ritme, rusten en overbindingen.",
     sv: "Hör två stämmor samtidigt och notera först en ytterstämma i ett fast raster, sedan båda stämmorna fritt med rytm, pauser och bindebågar.",
-    da: "Hør to stemmer samtidig og noder først én yderstemme i fast rutenet, derefter begge stemmer frit med rytme, pauser og bindebuer.",
+    da: "Hør to stemmer samtidig og noder først én yderstemme i fast gitter, derefter begge stemmer frit med rytme, pauser og bindebuer.",
     no: "Hør to stemmer samtidig og noter først én ytterstemme i fast rutenett, deretter begge stemmene fritt med rytme, pauser og bindebuer.",
     el: "Άκου δύο φωνές μαζί και γράψε πρώτα μία ακραία φωνή σε σταθερό πλέγμα και μετά και τις δύο ελεύθερα, με ρυθμό, παύσεις και συζεύξεις διαρκείας."
   },
@@ -26120,7 +26120,7 @@ registerColocatedPhrases({
     ar: "الصوتان معًا (شبكة)",
     nl: "Beide stemmen (raster)",
     sv: "Båda stämmorna (raster)",
-    da: "Begge stemmer (rutenet)",
+    da: "Begge stemmer (gitter)",
     no: "Begge stemmer (rutenett)",
     el: "Και οι δύο φωνές (πλέγμα)"
   },
@@ -26195,7 +26195,7 @@ registerColocatedPhrases({
     ar: "مازورة كبيرة · شبكة ثابتة",
     nl: "1 maat majeur · vast raster",
     sv: "1 takt dur · fast raster",
-    da: "1 takt dur · fast rutenet",
+    da: "1 takt dur · fast gitter",
     no: "1 takt dur · fast rutenett",
     el: "1 μέτρο, μείζονα · έτοιμο πλέγμα"
   },
@@ -26525,7 +26525,7 @@ registerColocatedPhrases({
     ar: "فعّل البيانو أو الغيتار أو الوتريات في المازج لسماع الصوتين معًا.",
     nl: "Schakel in de mixer piano, gitaar of strijkers bij om beide stemmen te horen.",
     sv: "Slå på piano, gitarr eller stråkar i mixern för att höra båda stämmorna.",
-    da: "Aktivér piano, guitar eller strygere i mixeren for at høre begge stemmer.",
+    da: "Aktivér klaver, guitar eller strygere i mixeren for at høre begge stemmer.",
     no: "Slå på piano, gitar eller strykere i mikseren for å høre begge stemmene.",
     el: "Ενεργοποίησε στον μίκτη πιάνο, κιθάρα ή έγχορδα για να ακούς και τις δύο φωνές."
   },
@@ -27675,7 +27675,7 @@ registerColocatedPhrases({
     ar: "فعّل البيانو أو الجيتار أو الوتريات في المازج لسماع الكوردات.",
     nl: "Schakel in de mixer piano, gitaar of strijkers in om de akkoorden te horen.",
     sv: "Slå på piano, gitarr eller stråkar i mixern för att höra ackorden.",
-    da: "Aktivér piano, guitar eller strygere i mixeren for at høre akkorderne.",
+    da: "Aktivér klaver, guitar eller strygere i mixeren for at høre akkorderne.",
     no: "Slå på piano, gitar eller strykere i mikseren for å høre akkordene.",
     el: "Ενεργοποίησε στον μίκτη πιάνο, κιθάρα ή έγχορδα για να ακούσεις τις συγχορδίες."
   },
@@ -28585,7 +28585,7 @@ registerColocatedPhrases({
     ar: "استماع إلى الجمل",
     nl: "Naar frasen luisteren",
     sv: "Lyssna på fraser",
-    da: "Lytte til fraser",
+    da: "Lyt til fraser",
     no: "Lytte til fraser",
     el: "Ακρόαση φράσεων"
   },
@@ -28645,7 +28645,7 @@ registerColocatedPhrases({
     ar: "تمييز التغيّرات",
     nl: "Veranderingen horen",
     sv: "Höra förändringar",
-    da: "Høre ændringer",
+    da: "Hør ændringerne",
     no: "Høre endringer",
     el: "Ακρόαση αλλαγών"
   },
@@ -30880,7 +30880,7 @@ registerColocatedPhrases({
     ar: "انقر مع الإيقاع: على أي نبضة تأتي نغمتان سريعتان؟",
     nl: "Tik mee: op welke tel komen er twee snelle noten?",
     sv: "Slå takten: på vilket slag kommer två snabba toner?",
-    da: "Klap med: På hvilket slag kommer det to hurtige toner?",
+    da: "Klap pulsen. På hvilket slag hører du to hurtige toner?",
     no: "Klapp med: På hvilket slag kommer det to raske toner?",
     el: "Χτύπα μαζί: σε ποιον χτύπο έρχονται δύο γρήγορες νότες;"
   },
@@ -31180,7 +31180,7 @@ registerColocatedPhrases({
     ar: "اسمع إن كان التابلاتشر صحيحًا",
     nl: "Horen of een tab klopt",
     sv: "Hör om en tabb stämmer",
-    da: "Høre om en tab stemmer",
+    da: "Hør, om tabulaturen passer",
     no: "Høre om en tab stemmer",
     el: "Άκου αν μια ταμπλατούρα είναι σωστή"
   },
@@ -31457,7 +31457,7 @@ registerColocatedPhrases({
     ar: "عزف الوتر دون الضغط عليه",
     nl: "Snaar spelen zonder in te drukken",
     sv: "Spela strängen utan att greppa den",
-    da: "Spille strengen uden at gribe",
+    da: "Spil på den løse streng",
     no: "Spille strengen uten å gripe",
     el: "Παίξε τη χορδή χωρίς να πατάς τάστο"
   },
@@ -31592,7 +31592,7 @@ registerColocatedPhrases({
     ar: "النغمة الثانية بطرق الوتر بإصبع على الرقبة",
     nl: "Tweede noot door een vinger op de snaar te slaan",
     sv: "Den andra tonen kommer av att ett greppfinger slår ner på strängen",
-    da: "Andre tone kommer ved at en gribefinger slår ned på strengen",
+    da: "Du får den anden tone ved at slå en finger ned på strengen på gribebrættet.",
     no: "Andre tone kommer ved at en gripefinger slår ned på strengen",
     el: "Η δεύτερη νότα έρχεται από ένα δάχτυλο που χτυπά τη χορδή"
   },
@@ -32372,7 +32372,7 @@ registerColocatedPhrases({
     ar: "انظر ماذا يوجد على الخط: صفر أم x أم عدة أرقام معًا.",
     nl: "Kijk wat er op de lijn staat: een nul, een x of meerdere cijfers tegelijk.",
     sv: "Titta på vad som står på linjen: en nolla, ett x eller flera siffror på en gång.",
-    da: "Se hvad som står på linjen: et nultal, en x eller flere tal samtidig.",
+    da: "Se hvad der står på linjen: et nultal, en x eller flere tal samtidig.",
     no: "Se hva som står på linjen: et nulltall, en x eller flere tall samtidig.",
     el: "Κοίτα τι υπάρχει στη γραμμή: μηδέν, x ή πολλοί αριθμοί μαζί."
   },
@@ -32417,7 +32417,7 @@ registerColocatedPhrases({
     ar: "اتبع السهم حتى نهايته. البُعد الكامل يساوي حاجزين.",
     nl: "Volg de pijl tot het eind. Een hele toonafstand is twee frets.",
     sv: "Följ pilen till slutet. En helton är två band.",
-    da: "Følg pilen helt til enden. En heltone tilsvarer to bånd.",
+    da: "Følg pilen helt til enden. To bånd på samme streng svarer til en hel tone.",
     no: "Følg pilen helt til enden. En heltone tilsvarer to bånd.",
     el: "Ακολούθησε το βέλος ως το τέλος. Ένας τόνος είναι όσο δύο τάστα."
   },
@@ -32462,7 +32462,7 @@ registerColocatedPhrases({
     ar: "T وtr علامتان مختلفتان. وحدها tr تتطلب نغمتين.",
     nl: "T en tr zijn twee verschillende tekens. Alleen bij tr horen er twee tonen bij.",
     sv: "T och tr är två olika tecken. Bara tr handlar om två toner.",
-    da: "T og tr er to forskellige tegn. Kun ved tr hører det to toner til.",
+    da: "T og tr betyder to forskellige ting. Kun ved tr skifter du hurtigt mellem to toner.",
     no: "T og tr er to ulike tegn. Bare ved tr hører det to toner til.",
     el: "T και tr είναι δύο διαφορετικά σύμβολα. Μόνο το tr αφορά δύο νότες."
   },
@@ -32507,7 +32507,7 @@ registerColocatedPhrases({
     ar: "شرح العلامات يخبرك أيّهما المقصود.",
     nl: "Welke van toepassing is, staat in de legenda.",
     sv: "Vilket som gäller står i teckenförklaringen.",
-    da: "Hvad som gælder, står i tegnforklaringen.",
+    da: "Hvad der gælder, står i tegnforklaringen.",
     no: "Hva som gjelder, står i tegnforklaringen.",
     el: "Τι ισχύει, το λέει το υπόμνημα της ταμπλατούρας."
   },
@@ -33432,7 +33432,7 @@ registerColocatedPhrases({
     ar: "الأرقام نفسها أعلى بخط واحد، فأصبح تآلفًا آخر.",
     nl: "Dezelfde cijfers liggen één lijn hoger. Meteen is het een ander akkoord.",
     sv: "Samma siffror sitter en linje högre, och då är det ett annat ackord.",
-    da: "De samme tal ligger én linje højere. Da bliver det allerede en anden akkord.",
+    da: "De samme tal ligger én linje højere. Så bliver det allerede en anden akkord.",
     no: "De samme tallene ligger én linje høyere. Da blir det allerede en annen akkord.",
     el: "Οι ίδιοι αριθμοί βρίσκονται μία γραμμή πιο πάνω και είναι άλλη συγχορδία."
   },
@@ -33462,7 +33462,7 @@ registerColocatedPhrases({
     ar: "انظر أولًا إلى الرقم الأسفل. في هذه التآلفات هو النغمة الأساسية.",
     nl: "Kijk eerst naar het onderste cijfer. Bij deze akkoorden is dat de grondtoon.",
     sv: "Titta först på den nedersta siffran. I de här greppen är den grundtonen.",
-    da: "Se først på det nederste tal. I disse grebene er det grundtone.",
+    da: "Find først det nederste tal. I disse greb viser det grundtonen.",
     no: "Se først på det nederste tallet. I disse grepene er det grunntonen.",
     el: "Κοίτα πρώτα τον χαμηλότερο αριθμό. Σε αυτές τις συγχορδίες είναι η θεμέλιος."
   },
@@ -33672,7 +33672,7 @@ registerColocatedPhrases({
     ar: "سماع المكتوب",
     nl: "Horen wat er staat",
     sv: "Höra det som står",
-    da: "Høre det som står",
+    da: "Spil efter tabulaturen",
     no: "Høre det som står",
     el: "Άκου αυτό που γράφει"
   },
@@ -33717,7 +33717,7 @@ registerColocatedPhrases({
     ar: "تعلّم معنى الأقواس والأسهم والحروف في التابلاتشر وكيف يكون صوتها.",
     nl: "Leer wat boogjes, pijlen en letters in een tab betekenen en hoe ze klinken.",
     sv: "Lär dig vad bågar, pilar och bokstäver i en tabb betyder och hur de låter.",
-    da: "Lær hvad buer, piler og bogstaver i taben betyder og hvordan de lyder.",
+    da: "Lær, hvad buer, pile og bogstaver i tabulaturen betyder, og hør de forskellige spilleteknikker.",
     no: "Lær hva buer, piler og bokstaver i taben betyr og hvordan de låter.",
     el: "Μάθε τι σημαίνουν τα τόξα, τα βέλη και τα γράμματα στην ταμπλατούρα και πώς ακούγονται."
   },
@@ -34002,7 +34002,7 @@ registerColocatedPhrases({
     ar: "الاستماع إلى طريقة العزف والعثور على العلامة",
     nl: "Horen hoe er gespeeld wordt en het teken vinden",
     sv: "Hör hur det spelas och hitta tecknet",
-    da: "Høre hvordan det spilles, og finde tegnet",
+    da: "Lyt efter spilleteknikken, og find det rigtige tegn.",
     no: "Høre hvordan det spilles, og finne tegnet",
     el: "Άκου πώς παίζεται και βρες το σύμβολο"
   },
@@ -36762,7 +36762,7 @@ registerColocatedPhrases({
     ar: "لم تصل أي نقرة. انقر بعد العدّ التمهيدي.",
     nl: "Geen tikken ontvangen. Tik mee na het aftellen.",
     sv: "Inga tryck registrerades. Haka på efter inräkningen.",
-    da: "Ingen slag registreret. Klap med efter optællingen.",
+    da: "Ingen slag registreret. Klap med efter indtællingen.",
     no: "Ingen slag registrert. Klapp med etter opptellingen.",
     el: "Δεν ήρθε κανένα χτύπημα. Μπες μετά το προμέτρημα."
   },
@@ -37557,7 +37557,7 @@ registerColocatedPhrases({
     ar: "قراءة النوتات",
     nl: "Noten lezen",
     sv: "Läsa noter",
-    da: "Læse noder",
+    da: "Læs noder",
     no: "Lese noter",
     el: "Ανάγνωση μουσικής"
   },
@@ -37737,7 +37737,7 @@ registerColocatedPhrases({
     ar: "سماع النغمة المطلوبة",
     nl: "Doeltoon beluisteren",
     sv: "Lyssna på måltonen",
-    da: "Hør måltonentonen",
+    da: "Hør måltonen",
     no: "Hør måltonen",
     el: "Άκου τη νότα-στόχο"
   },
@@ -37797,7 +37797,7 @@ registerColocatedPhrases({
     ar: "النقرة الثانية: X، يبقى الوتر صامتًا. النقرة الثالثة: يفرغ الموضع من جديد. والنقر على حاجز آخر ينقل الإصبع.",
     nl: "Tweede tik: X, de snaar blijft stil. Derde tik: weer leeg. Een andere fret verplaatst de vinger.",
     sv: "Andra trycket: X, strängen är tyst. Tredje trycket: tomt igen. Ett annat band flyttar fingret.",
-    da: "Andre tryk: X, strengen forbliver stum. Tredje tryk: tom igen. Et andet bånd flytter fingeren.",
+    da: "Andet tryk: X, strengen forbliver stum. Tredje tryk: tom igen. Et andet bånd flytter fingeren.",
     no: "Andre trykk: X, strengen forblir stum. Tredje trykk: tom igjen. Et annet bånd flytter fingeren.",
     el: "Δεύτερο πάτημα: X, η χορδή μένει σιωπηλή. Τρίτο πάτημα: πάλι κενή. Άλλο τάστο μετακινεί το δάχτυλο."
   },
@@ -37821,7 +37821,7 @@ registerColocatedPhrases({
     es: "Quien escanea el código QR o abre el enlace ve primero qué va a cambiar y después decide. El enlace no contiene nombres, progreso ni resultados. Si Lauscher está instalado como app, el enlace se puede pegar allí en Ajustes → «Pegar enlace».",
     it: "Chi scansiona il codice QR o apre il link vede prima che cosa cambia e poi decide. Il link non contiene nomi, progressi né risultati. Se Lauscher è installato come app, il link si può incollare lì in Impostazioni → «Incolla link».",
     nl: "Wie de QR-code scant of de link opent, ziet eerst wat er verandert en beslist dan zelf. De link bevat geen naam, voortgang of resultaten. Is Lauscher als app geïnstalleerd, dan kun je de link daar plakken via Instellingen → ‘Link plakken’.",
-    da: "Den som skanner QR-koden eller åbner linket, ser først hvad som ændres, og bestemmer så selv. Linket indeholder ikke navn, fremgang eller resultater. Hvis Lauscher er installeret som app, kan linket limes ind der under Indstillinger → »Indsæt link«.",
+    da: "Den som skanner QR-koden eller åbner linket, ser først hvad der ændres, og bestemmer så selv. Linket indeholder ikke navn, fremgang eller resultater. Hvis Lauscher er installeret som app, kan linket limes ind der under Indstillinger → »Indsæt link«.",
     no: "Den som skanner QR-koden eller åpner lenken, ser først hva som endres, og bestemmer så selv. Lenken inneholder ikke navn, fremgang eller resultater. Hvis Lauscher er installert som app, kan lenken limes inn der under Innstillinger → «Lim inn lenke».",
     pl: "Kto zeskanuje kod QR lub otworzy link, najpierw zobaczy, co się zmieni, a potem sam zdecyduje. Link nie zawiera imienia, postępów ani wyników. Jeśli Lauscher jest zainstalowany jako aplikacja, link można w niej wkleić: Ustawienia → „Wklej link”.",
     uk: "Той, хто сканує QR-код або відкриває посилання, спершу бачить, що зміниться, а потім вирішує сам. У посиланні немає імені, прогресу чи результатів. Якщо Lauscher установлено як застосунок, посилання можна вставити там: Налаштування → «Вставити посилання».",
@@ -40026,7 +40026,7 @@ registerColocatedPhrases({
     es: "Escuchar el EQ en mezcla de banda",
     it: "Sentire l’EQ nel mix della band",
     nl: "EQ horen in de bandmix",
-    da: "Høre EQ i bandmix",
+    da: "Hør EQ i et bandmix",
     no: "Høre EQ i bandmiks",
     pl: "Słuchanie EQ w miksie zespołu",
     uk: "Як чути EQ у міксі гурту",
@@ -40986,7 +40986,7 @@ registerColocatedPhrases({
     es: "En realidad está algo más alto que tu elección.",
     it: "In realtà è un po’ più alto della tua scelta.",
     nl: "In werkelijkheid staat het iets harder dan jouw keuze.",
-    da: "I virkeligheden er det lille stærkere end du valgte.",
+    da: "Instrumentet er lidt kraftigere, end du valgte.",
     no: "I virkeligheten er det litt sterkere enn du valgte.",
     pl: "W rzeczywistości jest nieco głośniej niż twój typ.",
     uk: "Насправді звук трохи гучніший, ніж твій варіант.",
@@ -41001,7 +41001,7 @@ registerColocatedPhrases({
     es: "En realidad está algo más bajo que tu elección.",
     it: "In realtà è un po’ più basso della tua scelta.",
     nl: "In werkelijkheid staat het iets zachter dan jouw keuze.",
-    da: "I virkeligheden er det lille svagere end du valgte.",
+    da: "Instrumentet er lidt svagere, end du valgte.",
     no: "I virkeligheten er det litt svakere enn du valgte.",
     pl: "W rzeczywistości jest nieco ciszej niż twój typ.",
     uk: "Насправді звук трохи тихіший, ніж твій варіант.",
@@ -41136,7 +41136,7 @@ registerColocatedPhrases({
     es: "Escuchar el balance de volumen",
     it: "Sentire il bilanciamento del volume",
     nl: "Volumebalans horen",
-    da: "Høre lydstyrkebalance",
+    da: "Sammenlign lydstyrker",
     no: "Høre lydstyrkebalanse",
     pl: "Słuchanie balansu głośności",
     uk: "Як чути баланс гучності",
@@ -42321,7 +42321,7 @@ registerColocatedPhrases({
     es: "Escuchar profundidad y espacio",
     it: "Sentire profondità di riverbero e spazio",
     nl: "Galmdiepte & ruimte horen",
-    da: "Høre klangdybde & rum",
+    da: "Hør rummets størrelse og dybde",
     no: "Høre klangdybde & rom",
     pl: "Słuchanie głębi pogłosu i przestrzeni",
     uk: "Як чути глибину реверберації та простір",
@@ -43956,7 +43956,7 @@ registerColocatedPhrases({
     es: "Unos +3 dB duplican la potencia acústica: el instrumento destaca con claridad sobre la banda.",
     it: "Circa +3 dB corrispondono al doppio della potenza acustica — lo strumento si stacca chiaramente dalla band.",
     nl: "Ongeveer +3 dB komt overeen met het dubbele akoestische vermogen – het instrument komt duidelijk los van de band.",
-    da: "Rundt +3 dB tilsvarer dobbelt lydeffekt – instrumentet skiller sig klart ud foran bandet.",
+    da: "Rundt +3 dB svarer til dobbelt lydeffekt – instrumentet skiller sig klart ud foran bandet.",
     no: "Rundt +3 dB tilsvarer dobbel lydeffekt – instrumentet skiller seg klart ut foran bandet.",
     pl: "Około +3 dB odpowiada podwójnej mocy akustycznej — instrument wyraźnie wybija się przed zespół.",
     uk: "Близько +3 дБ відповідають подвійній акустичній потужності — інструмент чітко виділяється перед гуртом.",
@@ -43986,7 +43986,7 @@ registerColocatedPhrases({
     es: "Unos +6 dB duplican el nivel de señal: el instrumento domina al frente de la mezcla.",
     it: "Circa +6 dB raddoppiano il livello del segnale — lo strumento domina proprio davanti nel mix.",
     nl: "Rond +6 dB verdubbelt het signaalniveau – het instrument staat dominant helemaal vooraan in de mix.",
-    da: "Rundt +6 dB dobler signalniveauet – instrumentet står dominant helt fremst i mixet.",
+    da: "Rundt +6 dB dobler signalniveauet – instrumentet står dominant helt fremme i mixet.",
     no: "Rundt +6 dB dobler signalnivået – instrumentet står dominant helt fremst i miksen.",
     pl: "Około +6 dB podwaja amplitudę sygnału — instrument dominuje całkiem z przodu miksu.",
     uk: "Близько +6 дБ подвоюють рівень сигналу — інструмент домінує на самому передньому плані міксу.",
@@ -44076,7 +44076,7 @@ registerColocatedPhrases({
     es: "Señal directa sin reverb: el instrumento parece al alcance de la mano, justo al frente.",
     it: "Segnale diretto senza riverbero: lo strumento sembra vicinissimo, proprio davanti nel mix.",
     nl: "Direct signaal zonder galm: het instrument klinkt tastbaar dichtbij helemaal vooraan in de mix.",
-    da: "Direkte signal uden klang: instrumentet virker nært nok til at tage på helt fremst i mixet.",
+    da: "Direkte signal uden klang: instrumentet virker nært nok til at tage på helt fremme i mixet.",
     no: "Direkte signal uten klang: instrumentet virker nært nok til å ta på helt fremst i miksen.",
     pl: "Sygnał bezpośredni bez pogłosu: instrument wydaje się na wyciągnięcie ręki tuż z przodu miksu.",
     uk: "Прямий сигнал без реверберації: інструмент звучить на відстані простягнутої руки на передньому плані.",

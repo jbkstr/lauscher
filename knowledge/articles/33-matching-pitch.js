@@ -349,14 +349,14 @@ registerArticle({
           <details class="knowledge-card k-accordion">
             <summary class="k-accordion-summary"><strong>Hvor ender de to tonepar?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
             <div class="k-accordion-body">
-              <p>I par <strong>A</strong> går det opad, og i par <strong>B</strong> går det nedad. Begge ender på samme tone. Fortsæt at nynne den anden tone i A mens du spiller af B. Den første tone i B ligger over din stemme. Har du holdt tonehøjden, rammer den anden tone din stemme præcis.</p>
+              <p>I par <strong>A</strong> går det opad, og i par <strong>B</strong> går det nedad. Begge ender på samme tone. Fortsæt med at nynne den anden tone i A mens du spiller af B. Den første tone i B ligger over din stemme. Har du holdt tonehøjden, rammer den anden tone din stemme præcis.</p>
               <button type="button" class="btn-tool" data-play-freqs="220" data-osc="triangle">▶ Sammenlign med måltonen</button>
             </div>
           </details>
         </div>
 
         <h3>Hvorfor får du til at høre tonen før du klarer at synge den?</h3>
-        <p>For at si »højere« behøver du kun at <strong>sammenligne</strong> to toner. For at synge en tone du har hørt, må du også kunne <strong>forestille dig</strong> tonehøjden når det er stille. Så må stemmen <strong>sette ind</strong> i præcis den tonehøjde fra første »mmm«. Du kan høre med det samme at du startet for lavt, og alligevel behøve lidt tid til at finde tonen.</p>
+        <p>For at afgøre, hvilken tone der er højest, skal du kunne <strong>sammenligne</strong> to toner. Når du synger efter, skal du også kunne <strong>forestille dig</strong> tonen i stilheden og <strong>sætte ind</strong> i den rigtige tonehøjde. Måske hører du straks, at du begynder for dybt, selv om det tager lidt tid at finde tonen med stemmen.</p>
         <p>Prøv igen. Denne gang nynner du med mens tonen stadig klinger. Tag en kort pause og sæt ind igen når det er stille. Når det går let, kan du vente et ekstra åndedrag før du begynder.</p>
 
         <h3>Lidt for højt eller en hel oktav op?</h3>

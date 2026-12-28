@@ -381,21 +381,21 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Trille</strong> <code>5tr7</code>: Du veksler hurtigt mellem to toner.</li>
         <li><strong>Nedslag</strong> <code>d</code>: Du slår an nedad, mod gulvet. På tryk er tegnet kantede og åbent nederst.</li>
         <li><strong>Opslag</strong> <code>u</code>: Du slår an opad. På tryk ser tegnet ud som en V.</li>
-        <li><strong>Tal i parentes</strong> <code>(5)</code>: Tonen klinger kun videre, eller du spiller den svagt. Hvad som menes, står i tegnforklaringen.</li>
+        <li><strong>Tal i parentes</strong> <code>(5)</code>: Tonen klinger kun videre, eller du spiller den svagt. Hvad der menes, står i tegnforklaringen.</li>
       </ul>
 
       <h3>Niveau 3: Efter gehør</h3>
       <ul class="article-steps-list">
         <li><strong>Lyt:</strong> Alle svar begynder på samme bånd. Lyt nøje og vælg tegnet som passer.</li>
         <li><strong>Opad:</strong> Ved hammer-on hopper den anden tone op uden nyt anslag, ved slide glider den bånd for bånd, og ved bend stiger den trinløst.</li>
-        <li><strong>Nedad:</strong> Hører du et nyt anslag? Da er begge toner slået an. Ved pull-off hopper tonen lige ned. Ved slide hører du kort tonen på båndet imellem.</li>
+        <li><strong>Nedad:</strong> Hører du et nyt anslag? Så er begge toner slået an. Ved pull-off hopper tonen lige ned. Ved slide hører du kort tonen på båndet imellem.</li>
         <li><strong>Én tone:</strong> Bliver den stående, dirrer den, eller stiger den med ét eller to bånd?</li>
         <li><strong>Sammenligne:</strong> Efter en fejl spiller du af begge lydene med <strong>Dit valg</strong> og <strong>Facit</strong>.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Ingen fast norm</h4>
-        <p>Tabs er ikke ensartede. Det samme tegn kan se anderledes ud eller betyde noget andet. Ofte står det en tegnforklaring i starten eller slutningen, og den gælder.</p>
+        <p>Tabs er ikke ensartede. Det samme tegn kan se anderledes ud eller betyde noget andet. Ofte står der en tegnforklaring i starten eller slutningen, og den gælder.</p>
       </div>
     `,
     no: `

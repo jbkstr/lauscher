@@ -863,7 +863,7 @@ registerArticle({
             <strong>Neal Matthews Jr. &amp; The Jordanaires (sent på 1950-tallet):</strong> Som korister for Elvis Presley og utallige countrystjerner stod The Jordanaires daglig overfor skiftende vokalister og stadig nye tonearter. For at tilpasse firestemmige vokalarrangementer lynhurtigt begyndte Neal Matthews at notere harmonierne som enkle tal i skalaen i stedet for faste bogstaver.
           </li>
           <li>
-            <strong>Charlie McCoy &amp; studiehåndværket (1960-tallet):</strong> Mundharmonikavirtuosen og multiinstrumentalisten <strong>Charlie McCoy</strong> tog op princippet tidlig på 1960-tallet og videreudviklede det for komplette rytmesektioner (guitar, bas, piano, pedal steel, trommer). I de stramme 3-timersøvelser til studioeliten (kendt som <em>Nashville A-Team</em>) måtte ofte tre til fire lyder spilles ind per øvepas – helt uden færdige partiturer.
+            <strong>Charlie McCoy &amp; studiehåndværket (1960-tallet):</strong> Mundharmonikavirtuosen og multiinstrumentalisten <strong>Charlie McCoy</strong> tog op princippet tidlig på 1960-tallet og videreudviklede det for komplette rytmesektioner (guitar, bas, klaver, pedal steel, trommer). I de stramme 3-timersøvelser til studioeliten (kendt som <em>Nashville A-Team</em>) måtte ofte tre til fire sange spilles ind per øvepas – helt uden færdige partiturer.
           </li>
           <li>
             <strong>Fra hemmelig kode til verdensstandard:</strong> Fordi ét enkelt talark fungerer umiddelbart i hvilken som helst toneart, erobret systemet langt mere end kun countrystudier – i dag bruges det af pop-, rock-, gospel-, lovsang- og liveband over hele verden.
@@ -892,7 +892,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>7° — Det formindskede trin (eller 5/7)</strong>
-              <span>Det 7. trinnet er af natur formindsket (i c-dur: <strong>H° / B°</strong>). I pop og country dukker i stedet omvendingen <strong>5/7</strong> (G over bastone H) ekstremt ofte op!</span>
+              <span>I dur er treklangen på 7. trin formindsket. I c-dur hedder den <strong>H° (internationalt B°)</strong>. I pop og country møder du også <strong>5/7</strong>. Det er en G-durakkord med H i bassen, altså G/H.</span>
             </div>
           </div>
         </div>
@@ -933,13 +933,13 @@ registerArticle({
         </div>
         <ul class="article-steps-list">
           <li>
-            <strong>1 tal = 1 hel takt:</strong> Står det <code>1  4  5  1</code>, får hver akkord én hel takt (almindeligvis 4 slag).
+            <strong>1 tal = 1 hel takt:</strong> Står der <code>1  4  5  1</code>, får hver akkord én hel takt (almindeligvis 4 slag).
           </li>
           <li>
             <strong>Understregning = Split Bar (delt takt):</strong> Står to tal understreget sammen (<u>4 &nbsp; 5</u>), deler de én takt (2 slag hver).
           </li>
           <li>
-            <strong>Mol-lyder i studio:</strong> Mange Nashville-musikere tænker også i mol-lyder ud fra den <em>parallelle durskalaen</em>. En sang i a-mol står da ofte under »Key: C« som <strong>6- – 4 – 1 – 5</strong> – sådan forbliver alle kendte talmønstre umiddelbart tilgængelige.
+            <strong>Sange i mol</strong> Mange musikere i Nashville tager udgangspunkt i den <em>parallelle durtoneart</em>. En sang i a-mol kan derfor være noteret med c-dur som udgangspunkt og akkordfølgen <strong>6- – 4 – 1 – 5</strong>. Tallet 6- står her for Am.
           </li>
         </ul>
 
@@ -968,7 +968,7 @@ registerArticle({
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>♭7 (B / B♭) — Rock- &amp; sydstatscountry-farve</strong>
+              <strong>♭7 i c-dur – B (internationalt B♭) i rock og country</strong>
               <span>Lånt fra mixolydisk (f.eks. <strong>1 – ♭7 – 4 – 1</strong> som i Sweet Home Alabama eller utallige rockehymner).</span>
             </div>
           </div>

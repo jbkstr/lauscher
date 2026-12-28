@@ -662,22 +662,22 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Harmoni &amp; notation</span>
         <h2>Én tangent, to navn</h2>
         <p class="article-lead">
-          Mellem F og G på pianoet ligger det én enkelt svart tangent. Nogle gange hedder den Fis, anden gange Ges. Toner som klinger ens, men skrives forskellig, kaldes <strong>enharmonisk lige</strong>. At bytte ud det ene navn med det andet kaldes <strong>enharmonisk forveksling</strong>.
+          Mellem F og G er der én sort tangent. Tonen kan hedde Fis eller Ges. På et ligesvævende klaver er de to toner <strong>enharmonisk ens</strong>. Når du skriver den samme klang med et andet tonenavn, kaldes det en <strong>enharmonisk omtydning</strong>.
         </p>
 
         <h3>Disse toner deler samme tangent</h3>
         <ul class="article-steps-list">
           <li><strong>Sorte tangenter:</strong> Cis = Des, Dis = Es, Fis = Ges, Gis = As, Ais = B. Det dansk-tyske B hedder internationalt B♭.</li>
-          <li><strong>Hvide tangenter:</strong> Eis = F, Fes = E, His = C, Ces = H. Også hvide tangenter kan altså ha fortegn.</li>
+          <li><strong>Hvide tangenter</strong> Eis = F, Fes = E, His = C, Ces = H. Et fortegn kan altså også føre til en hvid tangent.</li>
           <li><strong>Dobbelte fortegn:</strong> Fisis (F med dobbeltkryds) = G, Hesses (H med dobbelt-b) = A.</li>
         </ul>
 
         <h3>Hvorfor ét navn ikke er nok</h3>
         <p>
-          Dur- og molskalaer bruger hvert stamtonenavne præcis én gang. d-dur hedder derfor D – E – <strong>Fis</strong> – G – A – H – Cis. Med Ges ville det stået to forskellige G-er i skalaen og ingen F i det hele taget. I des-dur er det omvendt: Des – Es – F – <strong>Ges</strong> – As – B – C. Her ville Fis ødelagt mønsteret.
+          Dur- og molskalaer bruger hvert stamtonenavne præcis én gang. d-dur hedder derfor D – E – <strong>Fis</strong> – G – A – H – Cis. Med Ges ville det stået to forskellige G’er i skalaen og ingen F i det hele taget. I des-dur er det omvendt: Des – Es – F – <strong>Ges</strong> – As – B – C. Her ville Fis ødelagt mønsteret.
         </p>
         <p>
-          Det samme gælder for akkorder. Treklange bygges af tertser, altså af hver anden stamtone. c-mol skrives C – Es – G. C – Dis – G klinger ens på pianoet, men ser ikke længere ud som en treklang.
+          Det samme gælder for akkorder. Treklange bygges af tertser, altså af hver anden stamtone. c-mol skrives C – Es – G. C – Dis – G klinger ens på klaveret, men ser ikke længere ud som en treklang.
         </p>
 
         <h3>Skrivemåden viser retningen</h3>
@@ -728,7 +728,7 @@ registerArticle({
 
         <h3>Klinger det virkelig altid ens?</h3>
         <p>
-          På piano og keyboard gør det det, for ligesvævende temperatur gør alle halvtoner lige store. I ren stemning derimod: Går man op to rene store tertser fra C, havner man på en Gis. As ligger én ren stor terts under den øvre C-en og er rundt 41 cent højere, altså næsten en halv halvtone.
+          På et ligesvævende klaver er Gis og As den samme tangent. Prøv nu at tænke i rene tertser. Går du to rene store tertser op fra C, får du Gis. Går du en ren stor terts ned fra det høje C, får du As. I denne stemning ligger As ca. 41 cent højere end Gis, næsten en halv halvtone.
         </p>
         <div class="article-highlight-box">
           <h4>Lyttetjek: ren Gis mod ren As</h4>

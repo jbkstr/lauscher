@@ -366,7 +366,7 @@ registerArticle({
         </div>
 
         <h3>Går det an at gå ned også?</h3>
-        <p>Gå den anden vejen i trappen. I hvilken ende må en stemme nu blive svagere for at vi skal kunne fortsette nedad?</p>
+        <p>Gå nu ned ad trappen. I hvilken ende skal en stemme gradvist blive svagere, for at du kan blive ved med at høre bevægelsen nedad?</p>
         <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>Ned trappen</span><span class="demo-action">Afspil</span></button>
         <details class="knowledge-card k-accordion">
           <summary class="k-accordion-summary"><strong>Tjek retningen</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>

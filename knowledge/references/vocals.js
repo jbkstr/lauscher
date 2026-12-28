@@ -401,8 +401,8 @@ registerRenderers("vocals", {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">
-          <strong>1. Kraftkilden (pust &amp; pustestøtte)</strong>
-          Når du trækker vejret ind, sænker <em>mellemgulvet</em> sig blødt for at give plads til lungerne. Under sang styrer mage- og ribbensmusklerne et jævnt <em>subglottisk lufttryk</em> (»pustestøtte«) i stedet for at klemme igen halsen.
+          <strong>1. Åndedræt og støtte</strong>
+          Når du trækker vejret ind, sænker <em>mellemgulvet</em> sig, og brystkassen udvider sig. Når du synger, hjælper musklerne i maven og mellem ribbenene dig med at regulere trykket under stemmelæberne. Det kaldes det <em>subglottiske tryk</em>.
         </div>
         <div class="physics-fact-item">
           <strong>2. Svingningskilden (strubehoved &amp; stemmebånd)</strong>
@@ -446,7 +446,7 @@ registerRenderers("vocals", {
         </div>
         <div class="physics-fact-item">
           <strong>Belting (pop, musical, gospel)</strong>
-          Tager med sig bryststemmens kraftfulde fylde op i højden med energisk pustestøtte og klar vokalforming – en direkte, stærk klang, almindeligvis op til rundt D5–F5 (kvinder) eller A4–C5 (men).
+          Tager med sig bryststemmens kraftfulde fylde op i højden med energisk åndedrætsstøtte og klar vokalformning – en direkte, stærk klang, almindeligvis op til rundt D5–F5 (kvinder) eller A4–C5 (men).
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
@@ -507,8 +507,8 @@ registerRenderers("vocals", {
         <span class="k-card-tag tag-lilac">Intonation &amp; lytning</span>
         <span class="k-ratio-chip">Ren stemning</span>
       </div>
-      <h4>Hvorfor et a cappella-kor kan lyde renere end et piano</h4>
-      <p>Pianoer er stemt i <strong>12-toners ligesvævende stemning</strong>: de store tertser ligger omtrent 14 cent for højt (næsten en syvendedels halvtone) for at alle tolv tonearter skal fungere. Sangere er ikke låst til faste bånd eller hammere.</p>
+      <h4>Hvorfor et a cappella-kor kan lyde renere end et klaver</h4>
+      <p>Klaverer er stemt i <strong>12-toners ligesvævende stemning</strong>: de store tertser ligger omtrent 14 cent for højt (næsten en syvendedels halvtone) for at alle tolv tonearter skal fungere. Sangere er ikke låst til faste bånd eller hammere.</p>
       <p>Uden akkompagnement tilpasser gode korstemmer sig intuitivt til rene <strong>naturstemte frekvensforhold</strong> (2:1 ren oktav, 3:2 ren kvint, 5:4 stor terts). Så snart en stor terts klikker på plads uden svævning, forstærker fælles overtoner hinanden – og hele akkorden blomstrer pludselig fyldigere og klarere op (»barbershop ring«).</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Byg op stemme for stemme (bas → sop)</button>

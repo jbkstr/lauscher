@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.65.0-beta-b84-83dfba8190c1";
+const CACHE_NAME = "lauscher-0.65.0-beta-b84-66d0c823312d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -204,7 +204,7 @@ const PRECACHE_KEYS = {
   "./js/achievements.js": "./js/achievements.js?h=445d08f60061",
   "./js/practice-stats.js": "./js/practice-stats.js?h=78826988206b",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
-  "./js/state.js": "./js/state.js?h=ef6f8842363f",
+  "./js/state.js": "./js/state.js?h=db629dea4af1",
   "./js/notation.js": "./js/notation.js?h=8b5da51f502e",
   "./js/notation-theory.js": "./js/notation-theory.js?h=05e36df80da5",
   "./js/modulation.js": "./js/modulation.js?h=f8ffa0078ee0",
@@ -336,7 +336,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=b81caca1fd23",
   "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=52dd42d87ce6",
   "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=026533af48ef",
-  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=2668e9aff387",
+  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=d5aeb3daa16e",
   "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=7e3b3f988783",
   "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=e304b23c6da9",
   "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=ff530c80a3b0",
@@ -351,7 +351,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=62f9cc2175c4",
   "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=654b8d4be134",
   "./knowledge/dist/knowledge-nl.js": "./knowledge/dist/knowledge-nl.js?h=b093875b0772",
-  "./knowledge/dist/knowledge-da.js": "./knowledge/dist/knowledge-da.js?h=a811ac3dacca",
+  "./knowledge/dist/knowledge-da.js": "./knowledge/dist/knowledge-da.js?h=1ca5a162b392",
   "./knowledge/dist/knowledge-no.js": "./knowledge/dist/knowledge-no.js?h=cb683fb65f59",
   "./knowledge/dist/knowledge-pl.js": "./knowledge/dist/knowledge-pl.js?h=3b235cbf9d7d",
   "./knowledge/dist/knowledge-tr.js": "./knowledge/dist/knowledge-tr.js?h=b9869c8825fe",
