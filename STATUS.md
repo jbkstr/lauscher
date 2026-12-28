@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **„Keyboard verbinden …“ öffnet gleich „Keyboard & E-Piano“** (Claude 2, Zweig `claude/project-thread-g0nn2f`): fertig und im Browser geprüft, `openSettingsModal("midi")` öffnet die Unter-Ansicht. Es fehlt nur der Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
