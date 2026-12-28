@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 28.12.2026, Codex · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 28.12.2026, Claude 1 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Claude 1 | Release 0.67.0-beta (Build 86) mit allem seit Build 85, iPhone- und Android-Projekte abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.67.0-beta) |
 | 28.12.2026 | Codex | „Wechselndes Instrument“ gleicht die Lautheit nach Tonlage und Spielweise an, auch bei klingenden Antworten. Die Gitarre behält alle vorgegebenen Akkordtöne und Lagen. | [176](https://github.com/jbkstr/lauscher/pull/176) |
 | 28.12.2026 | Claude 2 | „Wechselndes Instrument“ unter Lautstärke: jede Aufgabe mit einem anderen Instrument (`js/instrument-mix.js`). Die Klangwahl bleibt nach dem Neustart erhalten (Profil-Schema 29). In allen 21 Sprachen. | [175](https://github.com/jbkstr/lauscher/pull/175) |
 | 28.12.2026 | Claude 2 | Übungsnamen: Übe-Überblick, Mixe, Hausaufgaben und Prüfungen nennen jede Übung wie ihre Übungsseite, in allen 21 Sprachen. Quelle sind `label` in `js/catalogs.js` und `mixModes` in `i18n/tables.js`, ein Test vergleicht alles. A11y-Prüfung: Fehlalarm beim Kontrast im Konto behoben. | [174](https://github.com/jbkstr/lauscher/pull/174) |
 | 28.12.2026 | Claude 2 | Das Werkzeug „Tuner“ heißt auf Deutsch jetzt überall „Stimmgerät“ (App, Wissen, Rechtstexte, Glossar mit `avoid`). Andere Sprachen unverändert. | [173](https://github.com/jbkstr/lauscher/pull/173) |
-| 28.12.2026 | Claude 2 | „Keyboard verbinden …“ in Übungen und der Keyboard-Knopf im Freien Spiel öffnen gleich „Keyboard & E-Piano“ (`openSettingsModal("midi")`). | [172](https://github.com/jbkstr/lauscher/pull/172) |
 
 ## Gerade in Arbeit
 
@@ -24,21 +24,21 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
-- [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen, davor Sync
+- [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] Kurztest unter einer Lernpfad-Etappe mit VoiceOver und TalkBack durchgehen, vom Textlink bis zur Ergebnisseite.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
-- [ ] Android: alle 5 Homescreen-Widgets testen, davor Sync (Kalt-/Warmstart, Größe ändern 2×2/4×1/4×2/4×3, Gerät hell/dunkel bei geschlossener App, Ecken, Theme-Wechsel, Statistik aus/ein, Datumswechsel, Widget-Auswahl, Einstellungen je Widget, TalkBack, RTL)
-- [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, davor Sync
+- [ ] Android: alle 5 Homescreen-Widgets testen (Kalt-/Warmstart, Größe ändern 2×2/4×1/4×2/4×3, Gerät hell/dunkel bei geschlossener App, Ecken, Theme-Wechsel, Statistik aus/ein, Datumswechsel, Widget-Auswahl, Einstellungen je Widget, TalkBack, RTL)
+- [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören
 - [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone und Android: „Vergleich nach Fehlern abspielen“ einschalten und in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: „Wechselndes Instrument“ in Intervallen, Akkorden, Kadenzen und Melodien anhören (gleich laut, in jeder Lage erkennbar), auf einem älteren iPhone länger üben und auf Abstürze achten (N-07), dazu die Auswahl mit VoiceOver und TalkBack
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: klingende Antwort in den neun Melodie- und Rhythmusübungen anhören, besonders den Übergang in „Puls und Echo“ und beim Nachklopfen, auch mit Bluetooth-Kopfhörern
-- [ ] „Einstellungen teilen“ auf iPhone und Android: QR-Code scannen, Link in der installierten App einfügen, davor Sync
+- [ ] „Einstellungen teilen“ auf iPhone und Android: QR-Code scannen, Link in der installierten App einfügen
 - [ ] VoiceOver auf einem echten iPhone, besonders im Willkommens-Assistenten, auf der Melodien-Seite und in den geänderten Übungen und Einführungen
 - [ ] iPhone und Android: Melodiediktat Stufe 5 mit Haltebogen über den Taktstrich anhören, ganz und mit „Takt nochmal“. Dabei Größe des Notenbilds und Tippen in der zweiten Zeile ansehen.
 
