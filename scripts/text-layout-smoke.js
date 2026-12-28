@@ -734,7 +734,7 @@
       // Kurztest: Hinweis nach dem Test an allen Etappen, Ergebnis mit bestandener, enthaltener und offener Übung
       const pathCheck = (id, prepare) => screens.push({ id, group: "paths",
         async open() {
-          this._prev = w.state.profile.pathChecks;
+          this._prev = B.state.profile.pathChecks;
           const path = w.getLearningPathById("entrance-ear");
           w.openLearningPathDetail(path.id);
           prepare(path);
@@ -742,16 +742,16 @@
           return shellRoots(d);
         },
         cleanup() {
-          w.state.profile.pathChecks = this._prev;
+          B.state.profile.pathChecks = this._prev;
           w.clearPathCheckResult();
         } });
       pathCheck("paths:check-tried", (path) => {
         const today = w.getLevelStatsDay();
-        w.state.profile.pathChecks = Object.fromEntries(w.getLearningPathProgress(path).entries
+        B.state.profile.pathChecks = Object.fromEntries(w.getLearningPathProgress(path).entries
           .filter((entry) => entry.step.kind === "practice").map((entry) => [w.getLearningPathStepKey(entry.step), [today, 0]]));
       });
       pathCheck("paths:check-result", () => {
-        w.state.pathCheckResult = { pathId: "entrance-ear", stageIdx: 4, results: [
+        B.state.pathCheckResult = { pathId: "entrance-ear", stageIdx: 4, results: [
           { nodeKey: "chord-inversions:2", passed: true },
           { nodeKey: "chord-inversions:5", firstTry: 5, tasks: 6, passed: true },
           { nodeKey: "chord-inversions:6", firstTry: 3, tasks: 6, passed: false }

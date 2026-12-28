@@ -147,6 +147,7 @@ function formatPathCheckDone({ results }) {
 /** Alle Übungen getestet: Die Pfad-Seite zeigt gleich das Ergebnis */
 function completePathCheck(r) {
   state.pathCheckResult = r.check;
+  announceForScreenReader(`${formatPathCheckDone(r.check)}. ${getPathCheckResultText(r.check)}`);
 }
 
 /** Vorzeitig verlassen: Was fertig getestet ist, zählt */
@@ -210,7 +211,7 @@ function renderPathCheckResult(container, path, check) {
     const score = tasks ? tf("{n} von {total}", "{n} of {total}", { n: firstTry, total: tasks }) : "";
     const mark = passed ? `<span class="node-progress-mark is-mastered" aria-hidden="true">${NODE_MASTERED_CHECK_SVG}</span><span class="visually-hidden">, ${escapeHtml(tr("Erledigt", "Done"))}</span>` : "";
     return `
-      <button type="button" class="subpage-node-btn lp-step-row${passed ? " is-mastered" : ""}" data-lp-step="${escapeHtml(key)}">
+      <button type="button" class="subpage-node-btn lp-step-row lp-check-row${passed ? " is-mastered" : ""}" data-lp-step="${escapeHtml(key)}">
         <span class="node-circle circle-sage node-circle-icon" aria-hidden="true">${LEARNING_PATH_ICONS.practice}</span>
         <span class="node-title">${escapeHtml(getLearningPathStepTitle(step))}</span>
         <span class="node-sub">${escapeHtml(getLearningPathStepSub(step))}</span>

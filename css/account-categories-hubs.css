@@ -3947,6 +3947,20 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
 }
 
+/* Schmale Handys: Ergebnis unter den Titel, sonst bricht „Akkordumkehrungen“ mitten im Wort */
+@media (max-width: 389px) {
+  #viewPathDetail .lp-check-row {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  #viewPathDetail .lp-check-row .node-row-trail {
+    order: 1;
+    flex: 1 0 100%;
+    padding-inline-start: calc(40px + 0.6rem);
+  }
+}
+
 #viewPathDetail .lp-stage.is-current .subpage-section-title {
   color: var(--sage-strong);
 }
