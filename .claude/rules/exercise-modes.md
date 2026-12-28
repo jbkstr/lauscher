@@ -57,6 +57,11 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - Neue Übungen mit festem Antwort-Pool: `reviewScope`/`reviewKey` am Aufgabenobjekt setzen, Ziel über `pickTargetKeyWithSessionReview` (oder `pickSessionReviewKey` + `filterCoolingSessionReviewKeys` + `pickWeightedReviewItem`) wählen und die Antwort per `noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey)` melden.
 - **„Gerade knifflig“ & Vergleichs-Drill** (js/practice-insights.js): aus `profile.reviewConfusions` (`getTrickySpots`, Startseite `#homeTrickyHint`); der Drill (`state.focusDrill`) greift über `pickFocusDrillKey` in `pickSessionReviewKey` und endet nach `FOCUS_DRILL_TASKS` gelösten Aufgaben.
 
+## Vergleich nach Fehlern (js/playback.js)
+
+- `playWrongAnswerCompareSide(side)` spielt eine Seite des Hörpaars und **liefert ihre Klangdauer in ms** (0 = nichts gespielt). Der Hook `playCompare(ex, diag, side)` muss sie ebenfalls zurückgeben, sonst bleibt der automatische Vergleich nach der eigenen Wahl stehen.
+- „Vergleich nach Fehlern abspielen“ (`settings.playWrongAnswerCompare`, Darstellungs-Einstellungen, anfangs aus): `autoPlayWrongAnswerCompare` spielt erst die eigene Wahl, dann den gesuchten Klang. Nur im Fehlerzweig von `handleDefaultAnswer`, nie in Prüfungen, Demos oder stumm. Jeder Abbruch läuft über `playbackId` oder `_playRequestGen`. Eine laufende Schleife („Wiederholen“) geht danach weiter.
+
 ## Klingende Antwort (js/musical-moments.js, js/musical-moments-harmony.js)
 
 - Nach einer richtigen Antwort klingen die Töne der Aufgabe kurz nach und kommen in einem Akkord an, in dem sie zu Hause sind. Übungen liefern das über den Hook `successEcho(ex, { fullness, pick })` → `{ events: [{ at, dur, notes (MIDI), velocity, releaseSec }], caption?, endSec? }`; ohne Hook bleibt es still. Bisher Intervalle, Kadenzen, Schlussarten, Modulation, Modi, Melodien und Rhythmen. Den Ablauf macht `handleDefaultAnswer`; Übungen mit eigenem Antwortweg rufen `prepareSuccessEcho` und dann `continueWithSuccessEcho(ex, echo, wartezeitOhneKlang, advance, { autoNext, startAtSec })` auf (Melodie, Diktat, Nachklopfen, `finishAural`). Ein Echo kann außerdem `percussion: [[s, art, stärke]]`, `steps` (Kacheln leuchten mit) und je Ton `level` liefern.

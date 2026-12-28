@@ -2905,6 +2905,7 @@ function exportUserProfileJSON() {
       language: state.settings.language,
       autoNextAfterCorrect: state.settings.autoNextAfterCorrect !== false,
       playCorrectAnswerAudio: state.settings.playCorrectAnswerAudio !== false,
+      playWrongAnswerCompare: shouldPlayWrongAnswerCompare(),
       explorerMode: Boolean(state.settings.explorerMode)
     },
     ...(reminderPrefs ? { reminders: reminderPrefs } : {}),
@@ -2922,6 +2923,9 @@ function resolveImportedDisplayPrefs(display) {
   const nextAnswerAudio = typeof display?.playCorrectAnswerAudio === "boolean"
     ? display.playCorrectAnswerAudio
     : (s.playCorrectAnswerAudio !== false);
+  const nextWrongCompare = typeof display?.playWrongAnswerCompare === "boolean"
+    ? display.playWrongAnswerCompare
+    : (s.playWrongAnswerCompare === true);
   const nextAppearance = VALID_APPEARANCES.includes(display?.appearance)
     ? display.appearance
     : s.appearance;
@@ -2956,6 +2960,7 @@ function resolveImportedDisplayPrefs(display) {
     language: nextLanguage,
     autoNextAfterCorrect: nextAutoNext,
     playCorrectAnswerAudio: nextAnswerAudio,
+    playWrongAnswerCompare: nextWrongCompare,
     explorerMode: nextExplorerMode
   };
 }
@@ -2969,6 +2974,9 @@ function applyImportedDisplayPrefs(display) {
   }
   if (resolved.playCorrectAnswerAudio !== (state.settings.playCorrectAnswerAudio !== false)) {
     setPlayCorrectAnswerAudioPreference(resolved.playCorrectAnswerAudio);
+  }
+  if (resolved.playWrongAnswerCompare !== shouldPlayWrongAnswerCompare()) {
+    setWrongAnswerComparePreference(resolved.playWrongAnswerCompare);
   }
   state.settings.appearance = resolved.appearance;
   state.settings.explorerMode = resolved.explorerMode;
@@ -3406,6 +3414,7 @@ function commitProfileImport(prepared) {
     autoNextAfterCorrect: state.settings.autoNextAfterCorrect,
     singMatchAutoNext: state.settings.singMatchAutoNext,
     playCorrectAnswerAudio: state.settings.playCorrectAnswerAudio,
+    playWrongAnswerCompare: state.settings.playWrongAnswerCompare,
     explorerMode: state.settings.explorerMode
   };
   const storageKeys = [PERSONAL_PROFILE_STORAGE_KEY, CUSTOM_THEMES_STORAGE_KEY, VISUAL_PREFS_STORAGE_KEY];
@@ -3481,7 +3490,8 @@ function commitProfileImport(prepared) {
         resolvedDisplay.playCorrectAnswerAudio,
         state.settings.onboardingDone,
         resolvedDisplay.explorerMode,
-        state.settings.explorerPinHash || ""
+        state.settings.explorerPinHash || "",
+        resolvedDisplay.playWrongAnswerCompare
       );
       writes.push([VISUAL_PREFS_STORAGE_KEY, JSON.stringify(visualPayload)]);
     }
@@ -4104,6 +4114,7 @@ function performFullAppReset() {
   state.settings.language = "de";
   state.settings.autoNextAfterCorrect = true;
   state.settings.playCorrectAnswerAudio = true;
+  state.settings.playWrongAnswerCompare = false;
   state.settings.solfegeAutoNext = true;
   state.settings.melodyAutoNext = true;
   state.settings.rhythmDictationAutoNext = true;

@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“: neuer Schalter, anfangs aus. Nach einem Fehler klingt erst die eigene Wahl, dann der gesuchte Klang (`autoPlayWrongAnswerCompare` in `js/playback.js`). In allen 21 Sprachen. | [171](https://github.com/jbkstr/lauscher/pull/171) |
 | 28.12.2026 | Claude 2 | Erklärung zur Barrierefreiheit (`ACCESSIBILITY.md`, EN + DE): Ziel, Prüfstand, bekannte Einschränkungen, Meldewege. Bei neuen oder behobenen Barrieren mitpflegen. | [170](https://github.com/jbkstr/lauscher/pull/170) |
 | 28.12.2026 | Gemini | Wissensartikel „Die Kodály-Methode“ (`34-kodaly-method.js`) mit Hörbeispielen (So–Mi, Pentatonik, Transposition, Rhythmussilben), Einbindung in Wissens-Hub und Solfège-CTA. In allen 21 Sprachen übersetzt und im Browser gemessen. | [169](https://github.com/jbkstr/lauscher/pull/169) |
 | 28.12.2026 | Claude 2 | „Heute nur hören“ und Hörpausen: Name des Klangs fast doppelt so groß, Lauschebär kleiner. In 21 Sprachen gemessen. | [168](https://github.com/jbkstr/lauscher/pull/168) |
 | 28.12.2026 | Claude 2 | Kurztest „Kannst du das schon?“ je Lernpfad-Etappe: prüft offene Übungen mit wenigen Aufgaben und hakt ab, was sitzt (`js/path-check.js`, Profilfeld `pathChecks`, Schema 28). Der Linktext wechselt je Etappe. In allen 21 Sprachen. | [166](https://github.com/jbkstr/lauscher/pull/166), [167](https://github.com/jbkstr/lauscher/pull/167) |
-| 28.12.2026 | Codex | Übungsköpfe in allen 16 Studio-Stufen korrigiert, Hinweise in allen 21 Sprachen. Screenshot-Bibliothek 3.2 mit 40 Motiven und 320 Aufnahmen (DE/EN). Die Store-Gestaltung folgt separat. | [165](https://github.com/jbkstr/lauscher/pull/165) |
 
 ## Gerade in Arbeit
 
@@ -33,6 +33,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, davor Sync
 - [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
+- [ ] iPhone und Android: „Vergleich nach Fehlern abspielen“ einschalten und in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: klingende Antwort in den neun Melodie- und Rhythmusübungen anhören, besonders den Übergang in „Puls und Echo“ und beim Nachklopfen, auch mit Bluetooth-Kopfhörern
 - [ ] „Einstellungen teilen“ auf iPhone und Android: QR-Code scannen, Link in der installierten App einfügen, davor Sync
