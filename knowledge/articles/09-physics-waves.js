@@ -25,7 +25,8 @@ registerArticle({
     fi: "Konsonanssi ja dissonanssi: tanssivat ääniaallot",
     pt: "Consonância e dissonância: ondas sonoras que dançam",
     ja: "協和と不協和：踊る音の波",
-    ko: "협화와 불협화: 공기의 물결이 춤출 때"
+    ko: "협화와 불협화: 공기의 물결이 춤출 때",
+    hu: "Konszonancia és disszonancia: amikor a léghullámok táncolnak"
   }),
   subtitle: text({
     "de": "Vom Spektrum über die kritische Bandbreite bis zur Magie des Kontexts",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Yksinkertaisista lukusuhteista kriittiseen kaistaan ja musiikilliseen yhteyteen",
     pt: "Das proporções simples à banda crítica e ao contexto musical",
     ja: "比率の単純さから、臨界帯域、音楽の前後関係まで",
-    ko: "협화의 스펙트럼부터 임계 대역, 맥락의 마법까지"
+    ko: "협화의 스펙트럼부터 임계 대역, 맥락의 마법까지",
+    hu: "A spektrumtól a kritikus sávszélességen át az összefüggés varázsáig"
   }),
   tag: text({
     "de": "Physik & Akustik",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Fysiikka ja akustiikka",
     pt: "Física e acústica",
     ja: "物理と音響",
-    ko: "물리와 음향"
+    ko: "물리와 음향",
+    hu: "Fizika és akusztika"
   }),
   render: articleBody(html({
     de: `
@@ -2384,6 +2387,122 @@ registerArticle({
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ 따로: C4 + B4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ 코드 안에서: Cmaj7 (C–E–G–B)</button>
+          </div>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Fizika és pszichoakusztika</span>
+        <h2>A disszonancia nem „hibás” – hanem feszültség!</h2>
+        <p class="article-lead">
+          A <strong>konszonanciáról</strong> gyakran a „szép”, a <strong>disszonanciáról</strong> a „hibás” jut eszünkbe. Valójában ez a két pólus teszi egyáltalán elbeszélővé a zenét: a konszonancia a <em>megérkezés és a pihenés</em>, a disszonancia az <em>elindulás, az inger és a hajtóerő</em> a következő hangzás felé.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Gyors próba: a feszültség oldást kíván</h4>
+          <p>Hallgass meg egy akkordmenetet, amely csupán nyugalomban időzik – és közvetlenül mellette egy késleltetés súrlódását, amely felszabadítóan oldódik:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Csak konszonancia (mozdulatlan)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Súrlódás → oldás</button>
+          </div>
+        </div>
+
+        <h3>1. Nem fekete-fehér: a négyfokozatú spektrum</h3>
+        <p>
+          Már Püthagorasz felfedezte a felosztott húron: minél kisebb egész számokból áll egy frekvenciaarány, annál erősebben olvad egységgé a két hang. A zeneelmélet négy finom fokozatot különböztet meg:
+        </p>
+
+        <div class="spectrum-list">
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>1. Tökéletes konszonancia (a legteljesebb összeolvadás)</span>
+              <span>1:1 · 2:1 · 3:2 · 4:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
+            <div class="spectrum-sub">Oktáv (2:1), kvint (3:2) és kvart (4:3): olyan sima és stabil, hogy alig hallani ki belőle két külön szólamot – ideális power chordokhoz, nyitott bordunhangzásokhoz vagy záróakkordokhoz.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktáv (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Kvint (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Kvart (4:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>2. Tökéletlen konszonancia (meleg és színes)</span>
+              <span>5:4 · 6:5 · 5:3</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
+            <div class="spectrum-sub">Nagy és kis terc, valamint a szextek: elég önállóak ahhoz, hogy élővé tegyék a dúr és a moll színeit. Érdekesség: a korai középkorban a terc még disszonanciának számított – csak a reneszánszban lett belőle a konszonancia szíve!</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Nagy terc (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Kis terc (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Nagy szext (5:3)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>3. Enyhe disszonancia (lágy inger és áramlás)</span>
+              <span>9:8 · 16:9</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
+            <div class="spectrum-sub">A nagy szekund és a kis szeptim kellemes, mozgékony súrlódást kelt – nélkülözhetetlen a jazz szeptimakkordjaihoz, a blueshoz és a modern balladákhoz.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Nagy szekund (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Kis szeptim (16:9)</button>
+            </div>
+          </div>
+
+          <div class="spectrum-row">
+            <div class="spectrum-head">
+              <span>4. Éles disszonancia (nagy energia és érdesség)</span>
+              <span>16:15 · 15:8 · 45:32</span>
+            </div>
+            <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
+            <div class="spectrum-sub">A kis szekund, a nagy szeptim és a tritónusz gyors lebegéssel ütközik össze – mint a cápa a vízben, vagy a vezetőhang közvetlenül a feloldódása előtt.</div>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Tritónusz (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Nagy szeptim (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Kis szekund (16:15)</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>2. Mi történik közben biológiailag a belső fülben?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kritikus sávszélesség (csiga):</strong> a fülünk csigájában (az alaphártyán) a különböző frekvenciák receptorai egymás mellett helyezkednek el. Ha két hang túl közel van egymáshoz (kb. 15–20% frekvenciakülönbség alatt), pontosan ugyanazok a szőrsejtek kerülnek egyszerre nyomás alá – ezt érdes vibrálásnak („érdességnek”) érezzük.</li>
+          <li><strong>A basszushatás (lower interval limit):</strong> a mély basszusban a hertztávolságok rendkívül közel kerülnek egymáshoz! A <code>C2</code> (65 Hz) és az <code>E2</code> (82 Hz) között csak 17 Hz van – az egyébként „barátságos” nagy terc itt ugyanabba a kritikus sávba esik, és összemosódik. Középfekvésben (<code>C4 + E4</code>, több mint 67 Hz távolság) ugyanez a hangköz ragyogóan tiszta.</li>
+          <li><strong>Súrlódó felhangok (Helmholtz-hatás):</strong> minden természetes hang halk felhangokat hoz magával. A <code>C4 + H4</code> esetén (nagy szeptim) a C4 1. felhangja a <code>C5</code> – és ez mindössze egyetlen félhanggal a <code>H4</code> fölött súrlódik!</li>
+        </ul>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Szűk és érdes (mély regiszter)</h5>
+            <p>Két hang tolong a belső fül ugyanazon kritikus sávjában:</p>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Nagy terc a basszusban (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Kis szekund a basszusban (C2+Desz2)</button>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Világos és szétváló (közép / tág)</h5>
+            <p>Ugyanaz a hangköz magasabb vagy tágabb fekvésben tisztán szétválik:</p>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Nagy terc középen (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Tágan kifeszítve (C3+Desz5)</button>
+          </div>
+        </div>
+
+        <h3>3. Az összefüggés varázsa: hogyan lesz a súrlódásból fény</h3>
+        <p>
+          Hogy egy hang élesnek vagy varázslatosnak hat-e, azt nemcsak a fizika dönti el, hanem a zenei emlékezeted és a kísérő hangok is. Játssz le két hangot önmagában – majd hallgasd meg pontosan ugyanazt a hangközt egy teljes akkordba ágyazva:
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Kísérlet: a nagy szeptim, C + H (15:8)</h4>
+          <p>Önmagában a <strong>C4 + H4</strong> hegyesen súrlódik a fülben. De ha közéjük tesszük az E4 és a G4 hangot (<strong>Cmaj7</strong>), az agyunk meleg, kerek akkordot hall – az élesség aranyló jazzfénnyé változik!</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Önmagában: C4 + H4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ Összefüggésben: Cmaj7 (C–E–G–H)</button>
           </div>
         </div>
       </div>

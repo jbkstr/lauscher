@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miten musiikista puhutaan?",
     pt: "Como se fala sobre música?",
     ja: "音楽について、どう話す？",
-    ko: "음악을 어떻게 말로 나눌까요?"
+    ko: "음악을 어떻게 말로 나눌까요?",
+    hu: "Hogyan beszélgessünk a zenéről?"
   }),
   subtitle: text({
     "de": "Empfindungen, Bilder & Wahrnehmung einfach teilen – ganz ohne Fachsprache",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Tunteiden, mielikuvien ja vaikutelmien kuvailua yksinkertaisesti – musiikin teoriaa ei tarvita",
     pt: "Compartilhar sensações, imagens e impressões com palavras simples, sem saber teoria",
     ja: "感じたこと、イメージ、印象を、やさしい言葉で。楽典の知識はいりません",
-    ko: "느낌, 이미지, 들은 것을 쉽게 나누기. 전문 용어는 필요 없어요"
+    ko: "느낌, 이미지, 들은 것을 쉽게 나누기. 전문 용어는 필요 없어요",
+    hu: "Érzések, képek és észlelések egyszerű megosztása – szaknyelv nélkül"
   }),
   tag: text({
     "de": "Kommunikation & Hören",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Kuuntelu ja keskustelu",
     pt: "Escuta e conversa",
     ja: "聴くことと、話すこと",
-    ko: "듣기와 대화"
+    ko: "듣기와 대화",
+    hu: "Kommunikáció és hallgatás"
   }),
   render: articleBody(html({
     de: `
@@ -3462,6 +3465,176 @@ registerArticle({
             <li><strong>공간:</strong> 좁고 가까운가요? 아니면 넓고 열려 있고 시원한가요?</li>
             <li><strong>움직임:</strong> 앞으로 밀고 가나요, 흔들흔들하나요, 덜컥거리나요? 아니면 가만히 있나요?</li>
             <li><strong>흐름:</strong> 어느 순간에 곡의 느낌이 갑자기 달라지나요?</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Észlelés és nyelv</span>
+        <h2>Zenéről beszélni kotta és szakszavak nélkül</h2>
+        <p class="article-lead">
+          Egy dal mélyen megérint, nyugtalanná tesz, vagy egy bizonyos képet varázsol a lelki szemeid elé – de amint valaki megkérdezi: <em>„Na, hogy tetszett?”</em>, gyakran csak egy tanácstalan <em>„Valahogy szép volt”</em> vagy <em>„Nekem annyira nem jött be”</em> marad. Miért olyan nehéz beszélni arról, amit hallottunk – és hogyan lesz egészen könnyű?
+        </p>
+
+        <p>
+          Sokan azért hallgatnak a zenéről, mert azt hiszik, előbb kottát, szakkifejezéseket vagy hangszerneveket kell ismerniük, hogy hozzászólhassanak. Pontosan ez nem igaz. A hétköznapokban – közös zenehallgatáskor, koncert után, órán vagy próbán – ritkán a technikai <strong>miértről</strong> van szó. A <strong>mi</strong> a döntő: mit érzel? Mit veszel észre? Hogyan változik számodra a hangzás a darab során?
+        </p>
+
+        <div class="k-song-ref">
+          <strong>Fontos különbség:</strong> a profik, filmzeneszerzők, zenekarok és karvezetők is túlnyomórészt <em>érzésekben, képekben és testi benyomásokban</em> beszélnek munka közben. Egy olyan mondat, mint <em>„Az elején olyan, mint a sűrű köd, a közepétől pedig hirtelen felszakad az ég”</em>, zeneileg gyakran sokkal többet mond bármilyen száraz címkénél.
+        </div>
+
+        <h3>1. A legfontosabb alapszabály: az ítélettől az észlelésig</h3>
+        <p>
+          Egy olyan ítélet, mint <em>„Ez unalmas”</em>, <em>„Ez hamis”</em> vagy <em>„Ez szuper”</em>, lezárja a beszélgetést, mert senki sem tudja meg, mi történt valójában a füledben. Az <strong>észlelés</strong> viszont meghívja a többieket, hogy veled hallgassák. Ebben egy egyszerű, háromlépéses híd segít:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Hol a darabban?</strong> Röviden helyezd el időben a benyomásodat: <em>„Rögtön az elején”</em>, <em>„Amint hangosabb lesz”</em>, <em>„Kevéssel a vége előtt”</em> vagy <em>„Annál a hirtelen törésnél”</em>.</li>
+          <li><strong>Mi történik ott velem?</strong> Maradj tudatosan a saját nézőpontodnál: <em>„Rám úgy hat…”</em>, <em>„Ott azt érzem…”</em>, <em>„Az én fülemnek ott…”</em>.</li>
+          <li><strong>Mire emlékeztet ez az érzés?</strong> Használj egészen hétköznapi szavakat a tér, a hőmérséklet, a mozgás vagy a hangulat világából: <em>„szűk”</em>, <em>„meleg”</em>, <em>„hajszolt”</em>, <em>„mint egy mély lélegzet”</em>.</li>
+        </ul>
+
+        <h3>2. Hat egyszerű észlelési mező a hétköznapokra</h3>
+        <p>
+          Nincs szükséged óriási szakszókincsre. Szinte minden, amit a zene kivált belőlünk, leírható hat egészen hétköznapi érzékelési síkon, amelyeket valóban mindenki azonnal ért:
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>A. Hangulat és érzelmi tónus</h5>
+            <p>Lépj egyet tovább a „szomorú” és a „vidám” szavaknál: inkább <em>vigasztaló, borongós, vágyakozó, oltalmazó, megbékélt, büszke, játékos, gúnyos, nyughatatlan, titokzatos, sebezhető</em> vagy <em>keserédes</em>? Különösen pontos leszel, ha keverékeket nevezel meg: <em>„Első hallásra könnyed, de komoly felhanggal.”</em></p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>B. Tér, közelség és sűrűség</h5>
+            <p>Mennyire telt és mennyire közeli az adott pillanat? Hasznos szavak: <em>szűk, sűrű, tömör, túlzsúfolt, súlyos</em>, illetve <em>tágas, levegős, áttetsző, letisztult, törékeny</em> – valamint <em>egészen közeli (mintha valaki a füledbe súgna)</em>, illetve <em>távoli / mint egy nagy csarnokban</em>.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>C. Szín, melegség és felület</h5>
+            <p>Képzeld el, hogy meg tudod érinteni vagy látod a hangzást: <em>meleg, arany, bársonyos, matt, füstös, földes, puha</em> – vagy inkább <em>hűvös, ezüstös, üveges, világos, rikító, hegyes, szögletes, szemcsés, érdes, bádogos</em>? A súly is segít: <em>ólomnehéz</em>, illetve <em>pehelykönnyű</em>.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>D. Mozgás és testi sodrás</h5>
+            <p>Mit csinál a tested (vagy mit csinálna szívesen)? Csupa élettel teli szó: <em>előretörő, ruganyos, vonszolódó, menetelő, botladozó, tántorgó, körbejáró, lélegzetelállító, hátradőlő, tétova</em>. És: <em>magával ragad – vagy lefékez?</em></p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>E. Feszültség, lélegzés és folyamat</h5>
+            <p>Minden darab egy kis utazást mesél el: <em>nekifutás, várakozás, fordulópont, felszabadulás, hirtelen megtorpanás, visszahúzódás, nyitott kérdés, megérkezés, utórezgés</em>. Az olyan mondatok, mint <em>„Ott belül visszatartom a lélegzetem”</em> vagy <em>„Ott végre enged a nyomás”</em>, telitalálatok.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>F. A szólamok együttélése</h5>
+            <p>Hangszernevek nélkül is leírhatod az összjátékot: <em>„Egy hang előlép és mesél, a többi szőnyegként hordozza”</em>, <em>„mint egy kérdés-felelet játék”</em>, <em>„mind egy irányba húznak”</em> vagy <em>„hirtelen mindenki egyszerre beszél”</em>.</p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Hallgatási próba: érezd ugyanazt a különbséget egyetlen szakszó nélkül</h4>
+          <p>Ennél a három rövid párnál ne a „helyes hangokra” figyelj, csak arra, melyik <strong>hétköznapi szó</strong> születik meg benned ösztönösen:</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Szűk és tömör</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Tágas és levegős</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Meleg és puha</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Világos és hegyes</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Előretörő</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Lebegő és nyugodt</button>
+          </div>
+        </div>
+
+        <h3>3. Mi segít a beszélgetésben – és mi akasztja meg?</h3>
+        <p>
+          Néhány jó szándékú kifejezés sajnos azonnal beszűkíti a beszélgetést, vagy félreértést okoz – főleg, ha különböző előképzettségű emberek ülnek együtt.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Inkább hátráltat és homályos</h5>
+            <p><strong>Üres minősítések:</strong> „Jó / rossz / gagyi / profi / zeneietlen.” Csak ítéletet közölnek, de a másik fél teljes homályban marad afelől, mi érintett meg vagy mi zavart.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Segít és összeköt</h5>
+            <p><strong>Konkrét hatás leírása:</strong> „Az elején a nyugodt jellege azonnal magával visz – a középrészben viszont túl hajszolt és rikító lesz nekem a hangulat.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Találomra bedobott álszakszavak</h5>
+            <p>Olyan szavak, mint „hamis”, „atonális”, „túlvezérelt”, „túl sok dinamika” vagy „ferde”, amikor valójában azt érted rajta, hogy „súrlódik”, „túl éles lesz” vagy „hiányzik belőle a melegség” – a profik ezeken technikailag gyakran egészen mást értenek.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Őszinte képes beszéd</h5>
+            <p>Inkább maradj természetes: „Nem ismerem a szakszót, de azon a ponton olyan, mintha két dolog egy pillanatra egymáshoz súrlódna, mielőtt újra lágy lesz.”</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Személyre szóló ítéletek és skatulyák</h5>
+            <p>„Nincs benne érzés” vagy „Tipikus liftzene / merő üzlet.” Ez leértékel, és egy csoportot vagy beszélgetést azonnal védekezésre késztet.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Pillanat és kontraszt megnevezése</h5>
+            <p>„Számomra ez az egész rész olyan egyenletesen folyik, hogy hiányzik egy kis horog vagy perem, amibe kapaszkodhatnék.”</p>
+          </div>
+        </div>
+
+        <h3>4. A fordító: a „valahogy…” szótól a világos mondatokig</h3>
+        <p>
+          Gyakran csak egy kis lökés hiányzik ahhoz, hogy egy homályos megérzésből találó mondat legyen. Ez a hat hétköznapi példa megmutatja, milyen egyszerű:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ehelyett: „Valahogy furán / ferdén szól.”</strong>
+              <span>Jobb: „Ott számomra valami egy pillanatra súrlódik – nyugtalan, szinte mintha az egyensúlyát keresné.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ehelyett: „Tök unalmas.”</strong>
+              <span>Jobb: „Számomra sokáig ugyanabban a hangulatban marad; egy idő után várok egy kis törést vagy elmozdulást.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ehelyett: „Egyszerűen csodaszép.”</strong>
+              <span>Jobb: „Az átmenetnél számomra igazán kitágul a tér – hirtelen mélyet tudok lélegezni.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ehelyett: „Valahogy túl gyors.”</strong>
+              <span>Jobb: „Úgy érzem, ott egymásra torlódnak az események – hajszoltnak hat, még ha a tempó ugyanaz marad is.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ehelyett: „Túl hangos / idegesítő!”</strong>
+              <span>Jobb: „A hangos részben minden nagyon összezsúfolódik, és a fülemnek kemény és metsző lesz.”</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ehelyett: „Hát, szomorú.”</strong>
+              <span>Jobb: „Nem kétségbeesett, inkább csendes, visszatekintő és egy kicsit vigasztaló, mint egy késő este.”</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>5. Ötletek különböző helyzetekre</h3>
+        <ul class="article-steps-list">
+          <li><strong>Koncert után vagy barátokkal zenét hallgatva:</strong> ne csak azt kérdezd: <em>„Hogy tetszett?”</em>, hanem ezt: <em>„Melyik pillanat maradt meg benned?”</em>, <em>„Melyik napszak vagy filmjelenet illik hozzá szerinted?”</em> vagy <em>„Hol veszített el a zene – és hol ragadott meg?”</em></li>
+          <li><strong>Kórusban, zenekarban vagy órán:</strong> ha te adsz visszajelzést, előbb tükrözd vissza a már meglévő hatást, és csak utána kérj mást (<em>„A versszak már csodálatosan gyengéd és visszafogott – az utolsó részben még több ragyogást és bátorságot szeretnék”</em>). Ha pedig te tanulsz vagy énekelsz: nyugodtan merd kimondani, hogy <em>„Ott szűknek/nehéznek/hajszoltnak érzem”</em> – a tanárok pontosan az ilyen őszinte benyomásokkal tudnak azonnal továbbdolgozni!</li>
+          <li><strong>Ha két ember egészen mást hall:</strong> ami neked <em>vigasztaló</em>, azt más talán <em>mélabúsnak</em> vagy <em>hűvösnek</em> érzi. A zenében az érzéseknek nincs helyes vagy helytelen változata – a saját emlékeink, a kultúránk és a napi formánk is mindig velünk hallgat. Éppen a különbségek teszik izgalmassá a beszélgetést.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Puska a következő zenei beszélgetésedhez (4 egyszerű kérdés)</h4>
+          <p>Ha egyszer nem találod a szavakat, válassz ki egyszerűen <strong>egyet</strong> ebből a négy kérdésből:</p>
+          <ul class="article-steps-list">
+            <li><strong>Szín és érzés:</strong> inkább meleg, puha, sötét – vagy világos, hűvös, hegyes?</li>
+            <li><strong>Tér:</strong> szűknek és közelinek hat – vagy tágasnak, nyitottnak és levegősnek?</li>
+            <li><strong>Mozgás:</strong> előretör, ringatózik, megakad – vagy nyugodtan áll?</li>
+            <li><strong>Folyamat:</strong> melyik pillanat változtatja meg hirtelen a darab érzését?</li>
           </ul>
         </div>
       </div>

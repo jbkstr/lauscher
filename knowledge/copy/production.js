@@ -22,7 +22,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "1. Taajuuskartta",
     pt: "1. Mapa de frequências",
     ja: "1. 周波数の地図",
-    ko: "1. 주파수 지도"
+    ko: "1. 주파수 지도",
+    hu: "1. Frekvenciatérkép"
   }),
   sec1Chip: "63 Hz → 12 kHz",
   sec1Title: text({
@@ -45,7 +46,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Taajuusspektri: missä mikin soitin asuu",
     pt: "O espectro de frequências: onde cada instrumento mora",
     ja: "周波数の世界：どの楽器がどこに？",
-    ko: "주파수 스펙트럼: 악기마다 사는 곳"
+    ko: "주파수 스펙트럼: 악기마다 사는 곳",
+    hu: "A frekvenciaspektrum: hol van otthon az egyes hangszer"
   }),
   sec1Lead: text({
     "de": "Unser Gehör erfasst ungefähr <strong>20 Hz bis 20 kHz</strong> – aber wir nehmen Tonhöhen und Frequenzen <strong>logarithmisch in Oktaven</strong> wahr: Eine Verdopplung der Frequenz (z. B. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) klingt jeweils nach einem gleich großen Schritt nach oben. Genau deshalb nutzen EQ-Trainings <strong>Rosa Rauschen (Pink Noise)</strong>: Es verteilt exakt gleich viel Energie auf jede Oktave. Tippe auf jedes Band, um die Anhebung im Rauschen oder den reinen Referenzton zu hören:",
@@ -67,7 +69,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Ihmisen kuulo kattaa noin <strong>20 Hz – 20 kHz</strong> – ja kuulemme sävelkorkeuden ja taajuudet <strong>logaritmisesti, oktaaveina</strong>: jokainen kaksinkertaistuminen (esim. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) kuulostaa yhtä suurelta askeleelta ylöspäin. Siksi EQ-harjoituksissa käytetään <strong>vaaleanpunaista kohinaa</strong>: siinä on yhtä paljon energiaa jokaisessa oktaavissa. Napauta kaistaa, niin kuulet sen EQ-korostuksen vaaleanpunaisessa kohinassa tai puhtaana siniäänenä:",
     pt: "O ouvido humano alcança cerca de <strong>20 Hz a 20 kHz</strong>, e percebemos altura e frequências <strong>de forma logarítmica, em oitavas</strong>: cada duplicação (por exemplo, <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) soa como um passo igual para cima. Por isso, treinos de EQ usam <strong>ruído rosa</strong>: ele tem a mesma energia em cada oitava. Toque em uma faixa para ouvir o reforço de EQ no ruído rosa ou o tom puro de referência:",
     ja: "人の耳に聞こえるのは、およそ<strong>20 Hz〜20 kHz</strong>です。音の高さや周波数は<strong>オクターブごと、対数的に</strong>感じられ、2倍になるたびに（<code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>など）、同じ幅だけ上がったように聞こえます。だからEQの練習には<strong>ピンクノイズ</strong>を使います。どのオクターブにも同じ量のエネルギーがあるからです。帯域をタップして、ピンクノイズのEQブーストか、純粋な基準の音を聴いてみましょう：",
-    ko: "우리 귀는 대략 <strong>20 Hz에서 20 kHz</strong>까지 들어요. 하지만 음높이와 주파수는 <strong>로그 척도로, 옥타브 단위로</strong> 느껴요. 주파수가 두 배가 될 때마다(예: <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) 똑같은 크기의 한 걸음으로 들려요. 그래서 EQ 연습에서는 <strong>핑크 노이즈</strong>를 써요. 옥타브마다 꼭 같은 에너지가 들어 있거든요. 대역을 눌러 노이즈에서 키운 소리나 순수한 기준음을 들어 보세요:"
+    ko: "우리 귀는 대략 <strong>20 Hz에서 20 kHz</strong>까지 들어요. 하지만 음높이와 주파수는 <strong>로그 척도로, 옥타브 단위로</strong> 느껴요. 주파수가 두 배가 될 때마다(예: <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) 똑같은 크기의 한 걸음으로 들려요. 그래서 EQ 연습에서는 <strong>핑크 노이즈</strong>를 써요. 옥타브마다 꼭 같은 에너지가 들어 있거든요. 대역을 눌러 노이즈에서 키운 소리나 순수한 기준음을 들어 보세요:",
+    hu: "A hallásunk nagyjából <strong>20 Hz és 20 kHz</strong> között működik – de a hangmagasságot és a frekvenciát <strong>logaritmikusan, oktávokban</strong> érzékeljük: a frekvencia megduplázása (pl. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) mindig ugyanakkora lépésnek hallatszik felfelé. Éppen ezért használ az EQ-gyakorlat <strong>rózsazajt (pink noise)</strong>: ez pontosan ugyanannyi energiát oszt minden oktávra. Koppints egy sávra, hogy meghallgasd a kiemelést a zajban vagy a tiszta referenciahangot:"
   }),
   btnEqAb: "▶ EQ A/B",
   btnTone: text({
@@ -90,7 +93,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ Ääni",
     pt: "▶ Tom",
     ja: "▶ 音",
-    ko: "▶ 음"
+    ko: "▶ 음",
+    hu: "▶ Hang"
   }),
   bands: [
     {
@@ -115,7 +119,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "63 Hz • Alabasso",
         pt: "63 Hz • Subgrave",
         ja: "63 Hz • サブベース",
-        ko: "63 Hz • 서브 베이스"
+        ko: "63 Hz • 서브 베이스",
+        hu: "63 Hz • Szubbasszus"
       }),
       range: "20 – 80 Hz",
       desc: text({
@@ -138,7 +143,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Enemmän tunnetaan kuin kuullaan: syvän basarin paino, 808-alabasso ja elokuvateatterin jylinä. Liika syö nopeasti pelivaran ja kumisee pienissä kaiuttimissa.",
         pt: "Mais sentido que ouvido: peso profundo do bumbo, sub de 808 e tremor de cinema. Em excesso, consome rápido o headroom e embola em caixas pequenas.",
         ja: "聞こえるというより、体で感じる帯域です。深いキックの重さ、808のサブ、映画館の地響き。多すぎると余裕がすぐになくなり、小さなスピーカーではぼんやり響きます。",
-        ko: "들린다기보다 몸으로 느껴져요. 킥의 깊은 바탕, 808 서브, 극장의 묵직함이에요. 지나치면 헤드룸을 바로 다 잡아먹고 작은 스피커에서는 웅웅거려요."
+        ko: "들린다기보다 몸으로 느껴져요. 킥의 깊은 바탕, 808 서브, 극장의 묵직함이에요. 지나치면 헤드룸을 바로 다 잡아먹고 작은 스피커에서는 웅웅거려요.",
+        hu: "Inkább érezni, mint hallani: a lábdob mély alapja, 808-as szub és moziszerű erő. Ha túl sok, azonnal felemészti az egész tartalékot, és kis hangszórókon dübörög."
       })
     },
     {
@@ -163,7 +169,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "125 Hz • Basso ja isku",
         pt: "125 Hz • Grave e punch",
         ja: "125 Hz • 低音とパンチ",
-        ko: "125 Hz • 베이스와 힘"
+        ko: "125 Hz • 베이스와 힘",
+        hu: "125 Hz • Basszus és nyomás"
       }),
       range: "80 – 180 Hz",
       desc: text({
@@ -186,7 +193,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Bassokitaran, basarin rungon ja matalan miesäänen lämpö ja voima. Ratkaisee, tuntuuko alapää tiukalta vai pöhöttyneeltä.",
         pt: "Calor e impacto físico do baixo, corpo do bumbo e vozes masculinas graves. Decide se o grave soa firme ou inchado.",
         ja: "ベース、キックの胴鳴り、低い男声の温かさと力強さ。低音が引き締まって聞こえるか、膨らみすぎるかが、ここで決まります。",
-        ko: "베이스 기타, 킥의 몸통, 낮은 남자 목소리의 따뜻함과 몸에 와닿는 힘이에요. 바탕이 든든한지 벙벙한지가 여기서 정해져요."
+        ko: "베이스 기타, 킥의 몸통, 낮은 남자 목소리의 따뜻함과 몸에 와닿는 힘이에요. 바탕이 든든한지 벙벙한지가 여기서 정해져요.",
+        hu: "A basszusgitár, a lábdob teste és a mély férfihang melegsége és ereje. Itt dől el, hogy hordoz-e az alap, vagy dübörög."
       })
     },
     {
@@ -211,7 +219,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "250 Hz • Täyteläisyys / muta",
         pt: "250 Hz • Corpo / embolado",
         ja: "250 Hz • 厚み／こもり",
-        ko: "250 Hz • 풍성함 / 뭉개짐"
+        ko: "250 Hz • 풍성함 / 뭉개짐",
+        hu: "250 Hz • Teltség / sár"
       }),
       range: "180 – 350 Hz",
       desc: text({
@@ -234,7 +243,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Täyteläisyyttä kitaroille, pianolle ja laululle – mutta myös klassinen <strong>muta-alue</strong>, kun liian moni raita kasautuu. Kevyet leikkaukset selkeyttävät miksin heti.",
         pt: "Corpo de guitarras, piano e vozes, mas também a clássica <strong>zona do embolado</strong> quando pistas demais se acumulam. Cortes suaves limpam a mix na hora.",
         ja: "ギター、ピアノ、歌の豊かさ。ただし、トラックが重なりすぎると<strong>こもりやすい帯域</strong>でもあります。少し抑えるだけで、ミックスがすぐにすっきりします。",
-        ko: "기타, 피아노, 노래의 몸통이에요. 하지만 트랙이 너무 많이 쌓이면 가장 흔한 <strong>뭉개짐 구역</strong>이 돼요. 살짝 줄이면 바로 정리돼요."
+        ko: "기타, 피아노, 노래의 몸통이에요. 하지만 트랙이 너무 많이 쌓이면 가장 흔한 <strong>뭉개짐 구역</strong>이 돼요. 살짝 줄이면 바로 정리돼요.",
+        hu: "A gitárok, a zongora és az ének teste – egyben a leggyakoribb <strong>sáros sáv</strong>, ha túl sok hangszer halmozódik itt. Egy finom vágás azonnal rendet tesz."
       })
     },
     {
@@ -259,7 +269,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "500 Hz • Puu ja pahvi",
         pt: "500 Hz • Madeira e caixote",
         ja: "500 Hz • 木の響きと箱鳴り",
-        ko: "500 Hz • 나무와 상자"
+        ko: "500 Hz • 나무와 상자",
+        hu: "500 Hz • Fa és karton"
       }),
       range: "350 – 750 Hz",
       desc: text({
@@ -282,7 +293,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Akustisten soittimien puumainen lämpö; liioiteltuna miksi kuulostaa nopeasti ontolta, laatikkomaiselta tai pahviselta.",
         pt: "Calor amadeirado em instrumentos acústicos. Em excesso, a mix logo soa oca, encaixotada, com cara de papelão.",
         ja: "アコースティック楽器の、木のような温かさ。多すぎると、空洞、箱、段ボールのような響きになります。",
-        ko: "어쿠스틱 악기의 나무 같은 따뜻함이에요. 지나치면 믹스가 바로 텅 비고 먹먹하게, ‘종이 상자 속에서 나는 것처럼’ 들려요."
+        ko: "어쿠스틱 악기의 나무 같은 따뜻함이에요. 지나치면 믹스가 바로 텅 비고 먹먹하게, ‘종이 상자 속에서 나는 것처럼’ 들려요.",
+        hu: "Fás melegség az akusztikus hangszereknél; ha túl sok, a keverék azonnal üreges, papírszerű lesz, „mintha kartondobozból szólna”."
       })
     },
     {
@@ -307,7 +319,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "1 kHz • Ydin ja nenä",
         pt: "1 kHz • Núcleo e nasal",
         ja: "1 kHz • 芯と鼻にかかった音",
-        ko: "1 kHz • 중심과 코"
+        ko: "1 kHz • 중심과 코",
+        hu: "1 kHz • Mag és orr"
       }),
       range: text({
         "de": "750 Hz – 1,5 kHz",
@@ -329,7 +342,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "750 Hz – 1,5 kHz",
         pt: "750 Hz – 1,5 kHz",
         ja: "750 Hz〜1.5 kHz",
-        ko: "750 Hz – 1.5 kHz"
+        ko: "750 Hz – 1.5 kHz",
+        hu: "750 Hz – 1,5 kHz"
       }),
       desc: text({
         "de": "Zentraler Ankerpunkt fast jeder Melodie – trägt auch auf winzigen Handy-Lautsprechern. Zuviel davon wirkt schnell nasal oder quäkend.",
@@ -351,7 +365,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Lähes jokaisen melodian keskeinen ankkuri – kuuluu jopa puhelimen pienestä kaiuttimesta. Liika muuttuu nasaaliksi tai honottavaksi.",
         pt: "Âncora central de quase toda melodia: aparece até no alto-falante minúsculo do celular. Em excesso, soa nasal, como uma buzina.",
         ja: "ほとんどすべてのメロディの中心です。スマートフォンの小さなスピーカーでも、しっかり聞こえます。多すぎると、鼻にかかった音になります。",
-        ko: "거의 모든 멜로디의 중심이에요. 아주 작은 휴대폰 스피커에서도 잘 들려요. 지나치면 금방 콧소리나 꽥꽥거리는 소리가 돼요."
+        ko: "거의 모든 멜로디의 중심이에요. 아주 작은 휴대폰 스피커에서도 잘 들려요. 지나치면 금방 콧소리나 꽥꽥거리는 소리가 돼요.",
+        hu: "Szinte minden dallam központi támpontja – egy egészen kis telefonhangszórón is átjön. Ha túl sok, hamar orrhangú vagy kvákogó lesz."
       })
     },
     {
@@ -376,7 +391,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "2 kHz • Läsnäolo ja isku",
         pt: "2 kHz • Presença e ataque",
         ja: "2 kHz • 存在感とアタック",
-        ko: "2 kHz • 존재감과 어택"
+        ko: "2 kHz • 존재감과 어택",
+        hu: "2 kHz • Jelenlét és attack"
       }),
       range: text({
         "de": "1,5 – 3 kHz",
@@ -398,7 +414,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "1,5 – 3 kHz",
         pt: "1,5 – 3 kHz",
         ja: "1.5〜3 kHz",
-        ko: "1.5 – 3 kHz"
+        ko: "1.5 – 3 kHz",
+        hu: "1,5–3 kHz"
       }),
       desc: text({
         "de": "Sprachverständlichkeit, Plektrum-Anschlag, Snare-Knack und Durchsetzungskraft. In diesem Bereich ist das menschliche Ohr besonders empfindlich.",
@@ -420,7 +437,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Laulun selkeys, plektran isku, virvelin läiskähdys ja tarkkuus. Ihmiskorva on tällä alueella erityisen herkkä.",
         pt: "Clareza da voz, ataque da palheta, estalo da caixa e foco. O ouvido humano é especialmente sensível nessa zona.",
         ja: "歌のはっきりした発音、ピックの立ち上がり、スネアの鋭さ、音の輪郭。人の耳が特に敏感な帯域です。",
-        ko: "말의 또렷함, 피크가 닿는 소리, 스네어의 딱 하는 소리, 뚫고 나오는 힘이에요. 사람의 귀는 이 영역에 특히 예민해요."
+        ko: "말의 또렷함, 피크가 닿는 소리, 스네어의 딱 하는 소리, 뚫고 나오는 힘이에요. 사람의 귀는 이 영역에 특히 예민해요.",
+        hu: "Beszédérthetőség, pengető koppanása, a pergő csattanása és átütőerő. Ebben a tartományban különösen érzékeny az emberi fül."
       })
     },
     {
@@ -445,7 +463,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "4 kHz • Suoruus ja purevuus",
         pt: "4 kHz • Mordida e definição",
         ja: "4 kHz • 鋭さと近さ",
-        ko: "4 kHz • 직접감과 날카로움"
+        ko: "4 kHz • 직접감과 날카로움",
+        hu: "4 kHz • Közvetlenség és harapás"
       }),
       range: text({
         "de": "3 – 5,5 kHz",
@@ -467,7 +486,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "3 – 5,5 kHz",
         pt: "3 – 5,5 kHz",
         ja: "3〜5.5 kHz",
-        ko: "3 – 5.5 kHz"
+        ko: "3 – 5.5 kHz",
+        hu: "3–5,5 kHz"
       }),
       desc: text({
         "de": "Konsonanten, Gitarren-Biss und Nähe „vor der Nase“. Vorsichtig dosieren: Zu viel lässt die Ohren schnell ermüden.",
@@ -489,7 +509,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Konsonantit, kitaran terä ja vahva läheisyys. Käytä harkiten – liika väsyttää korvan nopeasti.",
         pt: "Consoantes, corte da guitarra e proximidade direta. Use com cuidado: em excesso, cansa o ouvido rapidamente.",
         ja: "子音、ギターの鋭さ、すぐ近くにいるような感じ。多すぎると耳がすぐに疲れるので、控えめに使いましょう。",
-        ko: "자음, 기타의 날, ‘바로 코앞’의 가까움이에요. 조심해서 쓰세요. 지나치면 귀가 금방 지쳐요."
+        ko: "자음, 기타의 날, ‘바로 코앞’의 가까움이에요. 조심해서 쓰세요. 지나치면 귀가 금방 지쳐요.",
+        hu: "Mássalhangzók, a gitár harapása és az „orrunk előtti” közelség. Óvatosan adagold: a túl sok hamar elfárasztja a fület."
       })
     },
     {
@@ -514,7 +535,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "8 kHz • Kirkkaus ja kiilto",
         pt: "8 kHz • Brilho",
         ja: "8 kHz • 輝きとつや",
-        ko: "8 kHz • 선명함과 윤기"
+        ko: "8 kHz • 선명함과 윤기",
+        hu: "8 kHz • Csillogás és fény"
       }),
       range: "6 – 10 kHz",
       desc: text({
@@ -537,7 +559,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Terävät s-äänteet (sihinä noin 6–7 kHz), symbaalien hohde sekä akustisen kitaran ja laulun raikas studiokiilto.",
         pt: "Sons de S nítidos (sibilância em torno de 6–7 kHz), cintilar dos pratos e brilho fresco de estúdio no violão e na voz.",
         ja: "はっきりしたサ行の音（歯擦音は6〜7 kHzあたり）、シンバルのきらめき、アコースティックギターと歌の新鮮なスタジオのつや。",
-        ko: "날카로운 ‘ㅅ’ 소리(6–7 kHz 부근의 치찰음), 심벌의 반짝임, 어쿠스틱 기타와 노래의 신선한 스튜디오 윤기예요."
+        ko: "날카로운 ‘ㅅ’ 소리(6–7 kHz 부근의 치찰음), 심벌의 반짝임, 어쿠스틱 기타와 노래의 신선한 스튜디오 윤기예요.",
+        hu: "Éles sz-hangok (sziszegés 6–7 kHz körül), a cintányérok csillogása és friss stúdiófény az akusztikus gitáron és az éneken."
       })
     },
     {
@@ -562,7 +585,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "12 kHz • Ilma (air)",
         pt: "12 kHz • Ar",
         ja: "12 kHz • 空気感",
-        ko: "12 kHz • 공기감 (에어)"
+        ko: "12 kHz • 공기감 (에어)",
+        hu: "12 kHz • Levegő (air)"
       }),
       range: "10 – 16 kHz",
       desc: text({
@@ -585,7 +609,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Avointa, silkkistä ”ilmaa” koko miksin yllä – kuin raottaisi ikkunaa, ilman terävyyttä.",
         pt: "“Ar” aberto e sedoso acima de toda a mix, como abrir uma fresta da janela sem deixar o som áspero.",
         ja: "ミックス全体の上に広がる、開けた絹のような「空気」。きつさを加えずに、窓を開けたような感じになります。",
-        ko: "믹스 전체 위에 열려 있는 비단 같은 ‘에어’예요. 날카롭지 않으면서 막 창문을 연 것 같아요."
+        ko: "믹스 전체 위에 열려 있는 비단 같은 ‘에어’예요. 날카롭지 않으면서 막 창문을 연 것 같아요.",
+        hu: "Nyitott, selymes „air”-csillogás az egész keverék fölött – mint egy frissen kinyitott ablak, élesség nélkül."
       })
     }
   ],
@@ -609,7 +634,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "2. Taajuuskorjaimen (EQ) ymmärtäminen",
     pt: "2. Entender o EQ",
     ja: "2. EQを理解する",
-    ko: "2. 이퀄라이저(EQ) 이해하기"
+    ko: "2. 이퀄라이저(EQ) 이해하기",
+    hu: "2. Az equalizer (EQ) megértése"
   }),
   sec2Chip: text({
     "de": "Filter • Q-Faktor • Cut vs. Boost",
@@ -631,7 +657,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Suotimet • Q-arvo • Leikkaus vai korostus",
     pt: "Filtros • fator Q • corte ou reforço",
     ja: "フィルター • Q幅 • カットとブースト",
-    ko: "필터 • Q값 • 컷과 부스트"
+    ko: "필터 • Q값 • 컷과 부스트",
+    hu: "Szűrő • Q-tényező • Vágás és kiemelés"
   }),
   sec2Title: text({
     "de": "Die 4 Filterformen und die Regel „Erst aufräumen, dann färben“",
@@ -653,7 +680,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Neljä suodinmuotoa ja ”siivoa ennen kuin väritä”",
     pt: "Os 4 tipos de filtro e “limpar antes de colorir”",
     ja: "4つのフィルターの形と、「色づけの前に掃除」",
-    ko: "필터 모양 4가지와 ‘먼저 정리하고 그다음 색칠하기’"
+    ko: "필터 모양 4가지와 ‘먼저 정리하고 그다음 색칠하기’",
+    hu: "A 4 szűrőforma és az „előbb takaríts, aztán színezz” szabálya"
   }),
   sec2Lead: text({
     "de": "Ein <strong>Equalizer</strong> ist im Grunde ein feinfühliger Lautstärkeregler für einzelne Frequenzbereiche. Wer die vier Grundformen kennt, hört Eingriffe sofort gezielt heraus:",
@@ -675,7 +703,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "<strong>Taajuuskorjain</strong> on oikeastaan tarkka voimakkuussäädin tietyille taajuusalueille. Kun tunnet neljä perusmuotoa, kuulet jokaisen säädön heti:",
     pt: "Um <strong>equalizador</strong> é, no fundo, um controle de volume preciso para certas faixas de frequência. Quem conhece as quatro formas básicas ouve cada ajuste na hora:",
     ja: "<strong>イコライザー</strong>は、特定の周波数帯のための精密な音量つまみです。4つの基本の形を知れば、どんな操作もすぐに聴き取れます。",
-    ko: "<strong>이퀄라이저</strong>는 간단히 말해 주파수 영역마다 있는 섬세한 음량 조절기예요. 기본 모양 네 가지를 알면 무엇을 바꿨는지 바로 골라 들을 수 있어요:"
+    ko: "<strong>이퀄라이저</strong>는 간단히 말해 주파수 영역마다 있는 섬세한 음량 조절기예요. 기본 모양 네 가지를 알면 무엇을 바꿨는지 바로 골라 들을 수 있어요:",
+    hu: "Az <strong>equalizer</strong> alapjában véve egy finom hangerőszabályzó az egyes frekvenciatartományokhoz. Aki ismeri a négy alapformát, azonnal célzottan meghallja a beavatkozásokat:"
   }),
   sec2Items: [
     text({
@@ -698,7 +727,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>Low cut (ylipäästösuodin):</strong> Poistaa kaiken rajataajuuden alapuolelta. Miksauksen tärkein siivousväline – poistaa käsittelyäänet ja matalan sotkun laulusta, kitaroista, jousista ja symbaaleista.",
       pt: "<strong>Low-cut (filtro passa-altas):</strong> remove tudo abaixo de uma frequência de corte. É a ferramenta de limpeza número 1 da mixagem: tira ruídos de manuseio e acúmulo de graves de vozes, guitarras, cordas e pratos.",
       ja: "<strong>ローカット（ハイパスフィルター）：</strong>決めた周波数より下を取り除きます。ミックスでいちばん使われる掃除の道具で、歌、ギター、弦楽器、シンバルから、足音のような雑音や余分な低音を取り除きます。",
-      ko: "<strong>로우컷 (하이패스 필터):</strong> 정한 주파수보다 낮은 것을 모두 잘라 내요. 믹스에서 가장 중요한 정리 필터예요. 노래, 기타, 현악기, 심벌에서 만지는 소리, 발소리, 쓸데없는 저음을 없애요."
+      ko: "<strong>로우컷 (하이패스 필터):</strong> 정한 주파수보다 낮은 것을 모두 잘라 내요. 믹스에서 가장 중요한 정리 필터예요. 노래, 기타, 현악기, 심벌에서 만지는 소리, 발소리, 쓸데없는 저음을 없애요.",
+      hu: "<strong>Low-cut (felüláteresztő szűrő):</strong> levág mindent egy határfrekvencia alatt. A keverés legfontosabb takarítószűrője – eltávolítja a fogászajt, a lépészajt és a basszusszemetet az énekről, a gitárokról, a vonósokról és a cintányérokról."
     }),
     text({
       "de": "<strong>High-Cut (Low-Pass-Filter):</strong> Dämpft alles oberhalb einer Grenzfrequenz. Macht grelle Spuren weicher oder schiebt Hintergrund-Flächen dezent nach hinten.",
@@ -720,7 +750,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>High cut (alipäästösuodin):</strong> Pehmentää kaikkea rajataajuuden yläpuolella. Hillitsee teräviä raitoja tai siirtää taustamattoja lempeästi taaemmas.",
       pt: "<strong>High-cut (filtro passa-baixas):</strong> suaviza tudo acima de uma frequência de corte. Doma pistas ásperas ou coloca pads de fundo mais para trás.",
       ja: "<strong>ハイカット（ローパスフィルター）：</strong>決めた周波数より上をやわらげます。きつい音を抑えたり、背景のパッドをそっと奥へ下げたりします。",
-      ko: "<strong>하이컷 (로우패스 필터):</strong> 정한 주파수보다 높은 것을 모두 줄여요. 쏘는 트랙을 부드럽게 하거나 배경 패드를 은은하게 뒤로 보내요."
+      ko: "<strong>하이컷 (로우패스 필터):</strong> 정한 주파수보다 높은 것을 모두 줄여요. 쏘는 트랙을 부드럽게 하거나 배경 패드를 은은하게 뒤로 보내요.",
+      hu: "<strong>High-cut (aluláteresztő szűrő):</strong> tompít mindent egy határfrekvencia fölött. Lágyabbá teszi az éles sávokat, vagy finoman hátrébb tolja a háttérszőnyegeket."
     }),
     text({
       "de": "<strong>Bell / Glockenfilter &amp; Q-Faktor:</strong> Hebt oder senkt rund um eine gewählte Frequenz. Der <strong>Q-Faktor</strong> bestimmt die Breite: Ein <em>kleines Q</em> (z. B. <code>0,7</code>) formt breit und musikalisch; ein <em>hohes Q</em> (z. B. <code>4–6</code>) arbeitet schmal und chirurgisch gegen einzelne Störfrequenzen.",
@@ -742,7 +773,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>Kellosuodin ja Q-arvo:</strong> Korostaa tai leikkaa valitun taajuuden ympäriltä. <strong>Q-arvo</strong> määrää leveyden: <em>pieni Q</em> (esim. <code>0,7</code>) muotoilee leveästi ja musikaalisesti; <em>suuri Q</em> (esim. <code>4–6</code>) vaikuttaa kapeasti ja kirurgisesti yksittäisiin resonansseihin.",
       pt: "<strong>Filtro bell &amp; fator Q:</strong> reforça ou corta em torno de uma frequência escolhida. O <strong>fator Q</strong> define a largura: um <em>Q baixo</em> (por exemplo, <code>0,7</code>) atua de forma larga e musical; um <em>Q alto</em> (por exemplo, <code>4–6</code>) atua de forma estreita e cirúrgica em ressonâncias específicas.",
       ja: "<strong>ベル型フィルターとQ幅：</strong>選んだ周波数のまわりを、持ち上げたり抑えたりします。<strong>Q</strong>が幅を決めます。<em>低いQ</em>（<code>0.7</code>など）は広く音楽的に、<em>高いQ</em>（<code>4〜6</code>など）は狭く、特定の共鳴だけに働きます。",
-      ko: "<strong>벨 필터와 Q값:</strong> 고른 주파수 둘레를 키우거나 줄여요. <strong>Q값</strong>이 폭을 정해요. <em>작은 Q</em>(예: <code>0.7</code>)는 넓고 음악적으로, <em>큰 Q</em>(예: <code>4–6</code>)는 좁고 수술하듯 거슬리는 주파수 하나를 다뤄요."
+      ko: "<strong>벨 필터와 Q값:</strong> 고른 주파수 둘레를 키우거나 줄여요. <strong>Q값</strong>이 폭을 정해요. <em>작은 Q</em>(예: <code>0.7</code>)는 넓고 음악적으로, <em>큰 Q</em>(예: <code>4–6</code>)는 좁고 수술하듯 거슬리는 주파수 하나를 다뤄요.",
+      hu: "<strong>Bell / harangszűrő és Q-tényező:</strong> egy kiválasztott frekvencia körül emel ki vagy vág. A <strong>Q-tényező</strong> határozza meg a szélességet: a <em>kis Q</em> (pl. <code>0,7</code>) szélesen és zeneien formál; a <em>nagy Q</em> (pl. <code>4–6</code>) keskenyen és sebészi pontossággal dolgozik egyes zavaró frekvenciák ellen."
     }),
     text({
       "de": "<strong>Low- &amp; High-Shelf (Kuhschwanz):</strong> Hebt oder senkt den kompletten Bass- oder Höhenbereich gleichmäßig wie ein sanftes Plateau (z. B. +2 dB „Air“-Shelf ab 10 kHz).",
@@ -764,7 +796,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>Ala- ja ylähyllysuodin:</strong> Nostaa tai laskee koko basso- tai diskanttialuetta tasaisesti kuin tasankoa (esim. +2 dB:n ”ilmahylly” 10 kHz:n yläpuolella).",
       pt: "<strong>Low shelf &amp; high shelf:</strong> sobe ou desce toda a região grave ou aguda como um platô (por exemplo, um shelf de “ar” de +2 dB acima de 10 kHz).",
       ja: "<strong>ローシェルフとハイシェルフ：</strong>低域や高域の全体を、台地のようになめらかに上げ下げします（たとえば10 kHzより上を＋2 dB上げて「空気感」を出す）。",
-      ko: "<strong>로우 셸프와 하이 셸프:</strong> 저음 전체나 고음 전체를 완만한 고원처럼 고르게 키우거나 줄여요(예: 10 kHz부터 +2 dB ‘에어’ 셸프)."
+      ko: "<strong>로우 셸프와 하이 셸프:</strong> 저음 전체나 고음 전체를 완만한 고원처럼 고르게 키우거나 줄여요(예: 10 kHz부터 +2 dB ‘에어’ 셸프).",
+      hu: "<strong>Low és high shelf (polcszűrő):</strong> az egész mély vagy magas tartományt egyenletesen emeli vagy csökkenti, mint egy szelíd fennsík (pl. +2 dB „air” polc 10 kHz-től)."
     }),
     text({
       "de": "<strong>Cut before Boost &amp; Maskierung:</strong> Wenn zwei Instrumente um denselben Bereich kämpfen (z. B. Kick und Bass bei 80–120 Hz), klingt sanftes <em>Absenken</em> auf der Nebenrolle fast immer sauberer als endloses Hochdrehen der Hauptrolle.",
@@ -786,7 +819,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>Leikkaus ennen korostusta ja peittyminen:</strong> Kun kaksi soitinta kilpailee samasta kaistasta (esim. basari ja basso noin 80–120 Hz), säestävän soittimen kevyt <em>leikkaaminen</em> kuulostaa lähes aina selkeämmältä kuin johtavan loputon korostaminen.",
       pt: "<strong>Cortar antes de reforçar &amp; mascaramento:</strong> quando dois instrumentos disputam a mesma faixa (por exemplo, bumbo e baixo em torno de 80–120 Hz), <em>cortar</em> de leve o acompanhamento quase sempre soa mais limpo do que reforçar sem parar o instrumento principal.",
       ja: "<strong>ブーストの前にカット、そしてマスキング：</strong>2つの楽器が同じ帯域を取り合うとき（80〜120 Hzのキックとベースなど）は、主役を延々と持ち上げるより、脇役をそっと<em>抑える</em>ほうが、たいていずっとすっきり聞こえます。",
-      ko: "<strong>부스트보다 컷 먼저, 그리고 마스킹:</strong> 두 악기가 같은 영역을 두고 다툴 때(예: 80–120 Hz의 킥과 베이스)는 주인공을 끝없이 키우기보다 조연을 살짝 <em>줄이는</em> 쪽이 거의 언제나 더 깨끗해요."
+      ko: "<strong>부스트보다 컷 먼저, 그리고 마스킹:</strong> 두 악기가 같은 영역을 두고 다툴 때(예: 80–120 Hz의 킥과 베이스)는 주인공을 끝없이 키우기보다 조연을 살짝 <em>줄이는</em> 쪽이 거의 언제나 더 깨끗해요.",
+      hu: "<strong>Előbb vágj, aztán emelj – és az elfedés:</strong> ha két hangszer ugyanazért a tartományért harcol (pl. a lábdob és a basszus 80–120 Hz között), a mellékszereplő finom <em>csökkentése</em> szinte mindig tisztább, mint a főszereplő végtelen felhúzása."
     })
   ],
   sec2BtnLowcut: text({
@@ -809,7 +843,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ A/B: low cut (380 Hz)",
     pt: "▶ A/B: low-cut (380 Hz)",
     ja: "▶ A/B：ローカット（380 Hz）",
-    ko: "▶ A/B: 로우컷 (380 Hz)"
+    ko: "▶ A/B: 로우컷 (380 Hz)",
+    hu: "▶ A/B: low-cut (380 Hz)"
   }),
   sec2BtnHighcut: text({
     "de": "▶ A/B: High-Cut (1,15 kHz)",
@@ -831,7 +866,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ A/B: high cut (1,15 kHz)",
     pt: "▶ A/B: high-cut (1,15 kHz)",
     ja: "▶ A/B：ハイカット（1.15 kHz）",
-    ko: "▶ A/B: 하이컷 (1.15 kHz)"
+    ko: "▶ A/B: 하이컷 (1.15 kHz)",
+    hu: "▶ A/B: high-cut (1,15 kHz)"
   }),
   sec2BtnWideQ: text({
     "de": "▶ A/B: Breiter Q (0,75)",
@@ -853,7 +889,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ A/B: leveä Q (0,75)",
     pt: "▶ A/B: Q largo (0,75)",
     ja: "▶ A/B：広いQ（0.75）",
-    ko: "▶ A/B: 넓은 Q (0.75)"
+    ko: "▶ A/B: 넓은 Q (0.75)",
+    hu: "▶ A/B: széles Q (0,75)"
   }),
   sec2BtnNarrowQ: text({
     "de": "▶ A/B: Schmaler Q (4,6)",
@@ -875,7 +912,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ A/B: kapea Q (4,6)",
     pt: "▶ A/B: Q estreito (4,6)",
     ja: "▶ A/B：狭いQ（4.6）",
-    ko: "▶ A/B: 좁은 Q (4.6)"
+    ko: "▶ A/B: 좁은 Q (4.6)",
+    hu: "▶ A/B: keskeny Q (4,6)"
   }),
   sec2BtnCutMid: text({
     "de": "▶ A/B: Mitten-Cut (−11 dB bei 500 Hz)",
@@ -897,7 +935,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ A/B: keskialueen leikkaus (−11 dB, 500 Hz)",
     pt: "▶ A/B: corte de médios (−11 dB em 500 Hz)",
     ja: "▶ A/B：中域のカット（500 Hzで−11 dB）",
-    ko: "▶ A/B: 중음 컷 (500 Hz에서 −11 dB)"
+    ko: "▶ A/B: 중음 컷 (500 Hz에서 −11 dB)",
+    hu: "▶ A/B: középvágás (−11 dB 500 Hz-en)"
   }),
   sec3Tag: text({
     "de": "3. Stereobild & Panorama",
@@ -919,7 +958,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "3. Stereokuva ja panorointi",
     pt: "3. Imagem estéreo e panorama",
     ja: "3. ステレオ音場とパンニング",
-    ko: "3. 스테레오 이미지와 패닝"
+    ko: "3. 스테레오 이미지와 패닝",
+    hu: "3. Sztereókép és panoráma"
   }),
   sec3Chip: text({
     "de": "Links • Mitte • Rechts",
@@ -941,7 +981,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Vasen • Keskellä • Oikea",
     pt: "Esquerda • centro • direita",
     ja: "左 • 中央 • 右",
-    ko: "왼쪽 • 가운데 • 오른쪽"
+    ko: "왼쪽 • 가운데 • 오른쪽",
+    hu: "Bal • Közép • Jobb"
   }),
   sec3Title: text({
     "de": "Breite schaffen, ohne dass der Mix auseinanderfällt",
@@ -963,7 +1004,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Leveyttä ilman, että vakaus kärsii",
     pt: "Criar largura sem perder estabilidade",
     ja: "安定を失わずに、広がりを作る",
-    ko: "믹스가 흩어지지 않게 폭 만들기"
+    ko: "믹스가 흩어지지 않게 폭 만들기",
+    hu: "Szélesség anélkül, hogy a keverék szétesne"
   }),
   sec3Lead: text({
     "de": "Im <strong>Panorama</strong> verteilen wir Instrumente zwischen ganz links (<code>L 100 %</code>), der Mitte (<code>C 0 %</code>) und ganz rechts (<code>R 100 %</code>). Höre den Unterschied am besten mit Kopfhörern oder zwei Lautsprechern:",
@@ -985,7 +1027,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "<strong>Panoroinnilla</strong> soittimet sijoitetaan mihin tahansa äärivasemmalta (<code>V 100 %</code>) keskeltä (<code>K 0 %</code>) äärioikealle (<code>O 100 %</code>). Kuuntele kuulokkeilla tai stereokaiuttimilla, niin kuulet levityksen:",
     pt: "Com o <strong>panorama (pan)</strong>, colocamos instrumentos em qualquer ponto entre todo à esquerda (<code>L 100%</code>), o centro (<code>C 0%</code>) e todo à direita (<code>R 100%</code>). Ouça com fones ou caixas estéreo para perceber a largura:",
     ja: "<strong>パンニング</strong>では、楽器を左端（<code>L 100%</code>）から中央（<code>C 0%</code>）、右端（<code>R 100%</code>）まで、自由な位置に置けます。ヘッドホンかステレオスピーカーで、広がりを聴いてみましょう：",
-    ko: "<strong>패닝</strong>으로 악기를 맨 왼쪽(<code>L 100%</code>), 가운데(<code>C 0%</code>), 맨 오른쪽(<code>R 100%</code>) 사이에 놓아요. 헤드폰이나 스피커 두 개로 들으면 차이가 가장 잘 들려요:"
+    ko: "<strong>패닝</strong>으로 악기를 맨 왼쪽(<code>L 100%</code>), 가운데(<code>C 0%</code>), 맨 오른쪽(<code>R 100%</code>) 사이에 놓아요. 헤드폰이나 스피커 두 개로 들으면 차이가 가장 잘 들려요:",
+    hu: "A <strong>panorámában</strong> a hangszereket a teljesen bal (<code>L 100%</code>), a közép (<code>C 0%</code>) és a teljesen jobb (<code>R 100%</code>) között osztjuk el. A különbséget fejhallgatóval vagy két hangszóróval hallod a legjobban:"
   }),
   sec3LeftTitle: text({
     "de": "Was in die Mitte (Center) gehört",
@@ -1007,7 +1050,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Mikä kuuluu keskelle",
     pt: "O que fica no centro",
     ja: "中央に置くもの",
-    ko: "가운데(센터)에 놓을 것"
+    ko: "가운데(센터)에 놓을 것",
+    hu: "Ami középre (center) való"
   }),
   sec3LeftText: text({
     "de": "<strong>Kick, Bass, Snare und Hauptgesang</strong> bilden die stabile Achse im Zentrum. Tiefe Frequenzen haben viel Energie – hart links/rechts gepannt wirken sie instabil und verlieren auf Mono-Anlagen Druck.",
@@ -1029,7 +1073,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "<strong>Basari, basso, virveli ja päälaulu</strong> muodostavat vahvan selkärangan keskelle. Matalissa taajuuksissa on valtavasti energiaa – aivan reunaan panoroituina ne tuntuvat epätasapainoisilta ja menettävät voimansa monolaitteissa.",
     pt: "<strong>Bumbo, baixo, caixa e voz principal</strong> formam a espinha dorsal estável no meio. Graves carregam muita energia: jogados todo para um lado, soam desequilibrados e perdem punch em sistemas mono.",
     ja: "<strong>キック、ベース、スネア、主役の歌</strong>が、まん中のしっかりした背骨になります。低い音はエネルギーが大きいので、片側に寄せると釣り合いが悪くなり、モノラルで再生すると力を失います。",
-    ko: "<strong>킥, 베이스, 스네어, 메인 보컬</strong>이 가운데의 든든한 축이에요. 낮은 주파수는 에너지가 커서, 왼쪽이나 오른쪽 끝에 놓으면 불안정하게 들리고 모노 장비에서는 힘을 잃어요."
+    ko: "<strong>킥, 베이스, 스네어, 메인 보컬</strong>이 가운데의 든든한 축이에요. 낮은 주파수는 에너지가 커서, 왼쪽이나 오른쪽 끝에 놓으면 불안정하게 들리고 모노 장비에서는 힘을 잃어요.",
+    hu: "<strong>A lábdob, a basszus, a pergő és a főének</strong> alkotja a stabil középtengelyt. A mély frekvenciáknak sok energiájuk van – erősen balra vagy jobbra húzva bizonytalanná válnak, és monó rendszereken veszítenek az erejükből."
   }),
   sec3RightTitle: text({
     "de": "Was nach Links &amp; Rechts darf",
@@ -1051,7 +1096,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Mikä saa levittäytyä sivuille",
     pt: "O que pode ir para os lados",
     ja: "左右に広げられるもの",
-    ko: "왼쪽 &amp; 오른쪽에 놓아도 되는 것"
+    ko: "왼쪽 &amp; 오른쪽에 놓아도 되는 것",
+    hu: "Ami balra és jobbra kerülhet"
   }),
   sec3RightText: text({
     "de": "<strong>Begleitgitarren, Klavier/Keys, Chöre, Percussion und Gegenmelodien</strong> schaffen auf den Seiten Luft für den Gesang. Spiegelbildliche Partner (z. B. Gitarre links, Klavier rechts) halten die Waage.",
@@ -1073,7 +1119,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "<strong>Komppikitarat, piano ja koskettimet, taustalaulut, lyömäsoittimet ja vastamelodiat</strong> avaavat tilaa päälaulun ympärille. Vastinparit (esim. kitara vasemmalla, piano oikealla) pitävät stereokuvan tasapainossa.",
     pt: "<strong>Guitarras base, piano/teclados, vozes de apoio, percussão e contracantos</strong> abrem espaço em torno da voz principal. Pares espelhados (por exemplo, guitarra à esquerda, piano à direita) mantêm o equilíbrio estéreo.",
     ja: "<strong>リズムギター、ピアノ／キーボード、コーラス、パーカッション、対旋律</strong>が、主役のまわりに空間を作ります。左にギター、右にピアノのように対にすると、左右の釣り合いがとれます。",
-    ko: "<strong>반주 기타, 피아노/키보드, 코러스, 퍼커션, 대선율</strong>은 양옆에서 노래에 숨 쉴 자리를 줘요. 거울처럼 마주 보는 짝(예: 왼쪽 기타, 오른쪽 피아노)이 균형을 잡아요."
+    ko: "<strong>반주 기타, 피아노/키보드, 코러스, 퍼커션, 대선율</strong>은 양옆에서 노래에 숨 쉴 자리를 줘요. 거울처럼 마주 보는 짝(예: 왼쪽 기타, 오른쪽 피아노)이 균형을 잡아요.",
+    hu: "<strong>A kísérőgitárok, a zongora és a billentyűk, a kórusok, az ütősök és az ellendallamok</strong> a széleken levegőt adnak az éneknek. A tükörképszerű párok (pl. gitár balra, zongora jobbra) egyensúlyban tartják a mérleget."
   }),
   sec3Note: text({
     "de": "<strong>Mono-Kompatibilität prüfen:</strong> Club-Anlagen, Bluetooth-Boxen und Handys mischen Links und Rechts oft zu <em>Mono</em> zusammen. Klingt ein extrem breiter Effekt in Mono plötzlich hohl oder dünn, löschen sich Phasenanteile gegenseitig aus.",
@@ -1095,7 +1142,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "<strong>Tarkista monoyhteensopivuus:</strong> Klubien äänentoisto, Bluetooth-kaiuttimet ja puhelimet yhdistävät vasemman ja oikean usein <em>monoksi</em>. Jos erittäin leveä tehoste muuttuu monona yhtäkkiä ontoksi tai ohueksi, sen osat kumoavat toisensa eri vaiheissa.",
     pt: "<strong>Teste a compatibilidade mono:</strong> sistemas de casas de show, caixas Bluetooth e celulares muitas vezes somam esquerda e direita em <em>mono</em>. Se um efeito superlargo de repente soa oco ou fino em mono, suas componentes de fase estão se cancelando.",
     ja: "<strong>モノラルでも確かめる：</strong>クラブの音響、Bluetoothスピーカー、スマートフォンでは、左右が<em>モノラル</em>に合わさることがよくあります。とても広い効果がモノラルで急に空洞になったり細くなったりしたら、位相が打ち消し合っています。",
-    ko: "<strong>모노에서도 괜찮은지 확인하기:</strong> 클럽 장비, 블루투스 스피커, 휴대폰은 왼쪽과 오른쪽을 흔히 <em>모노</em>로 합쳐요. 아주 넓은 효과가 모노에서 갑자기 텅 비거나 얇게 들리면 위상이 서로 지워지고 있는 거예요."
+    ko: "<strong>모노에서도 괜찮은지 확인하기:</strong> 클럽 장비, 블루투스 스피커, 휴대폰은 왼쪽과 오른쪽을 흔히 <em>모노</em>로 합쳐요. 아주 넓은 효과가 모노에서 갑자기 텅 비거나 얇게 들리면 위상이 서로 지워지고 있는 거예요.",
+    hu: "<strong>Ellenőrizd a monó kompatibilitást:</strong> a klubhangosítás, a Bluetooth-hangszórók és a telefonok a bal és a jobb oldalt gyakran <em>monóvá</em> keverik össze. Ha egy rendkívül széles effekt monóban hirtelen üreges vagy vékony lesz, a fázisrészek kioltják egymást."
   }),
   sec3BtnMono: text({
     "de": "▶ 1. Enger Mono-Mix (alles Mitte)",
@@ -1117,7 +1165,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ 1. Kapea monomiksi (kaikki keskellä)",
     pt: "▶ 1. Mix mono estreita (tudo no centro)",
     ja: "▶ 1. 狭いモノラルミックス（すべて中央）",
-    ko: "▶ 1. 좁은 모노 믹스 (모두 가운데)"
+    ko: "▶ 1. 좁은 모노 믹스 (모두 가운데)",
+    hu: "▶ 1. Szűk monó keverék (minden középen)"
   }),
   sec3BtnStereo: text({
     "de": "▶ 2. Breiter Stereo-Mix (Gitarre L · Klavier R)",
@@ -1139,7 +1188,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ 2. Leveä stereomiksi (kitara V · piano O)",
     pt: "▶ 2. Mix estéreo larga (guitarra L · piano R)",
     ja: "▶ 2. 広いステレオミックス（ギター左 · ピアノ右）",
-    ko: "▶ 2. 넓은 스테레오 믹스 (기타 L · 피아노 R)"
+    ko: "▶ 2. 넓은 스테레오 믹스 (기타 L · 피아노 R)",
+    hu: "▶ 2. Széles sztereó keverék (gitár L · zongora R)"
   }),
   sec3BtnPanSweep: text({
     "de": "▶ 3. Panorama-Fahrt (Links → Mitte → Rechts)",
@@ -1161,7 +1211,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ 3. Panoroinnin liuku (vasen → keskellä → oikea)",
     pt: "▶ 3. Varredura de pan (esquerda → centro → direita)",
     ja: "▶ 3. パンの移動（左 → 中央 → 右）",
-    ko: "▶ 3. 패닝 움직임 (왼쪽 → 가운데 → 오른쪽)"
+    ko: "▶ 3. 패닝 움직임 (왼쪽 → 가운데 → 오른쪽)",
+    hu: "▶ 3. Panorámamozgás (bal → közép → jobb)"
   }),
   sec4Tag: text({
     "de": "4. Tiefenstaffelung (Nah & Fern)",
@@ -1183,7 +1234,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "4. Syvyys edestä taakse",
     pt: "4. Profundidade: perto e longe",
     ja: "4. 前後の奥行き",
-    ko: "4. 깊이 만들기 (가까이와 멀리)"
+    ko: "4. 깊이 만들기 (가까이와 멀리)",
+    hu: "4. Mélységi rétegek (közel és távol)"
   }),
   sec4Chip: text({
     "de": "Hall • Delay • Direktschall",
@@ -1205,7 +1257,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Kaiku • Viive • Suora ääni",
     pt: "Reverb • delay • som direto",
     ja: "リバーブ • ディレイ • 直接音",
-    ko: "리버브 • 딜레이 • 직접음"
+    ko: "리버브 • 딜레이 • 직접음",
+    hu: "Zengés • Delay • Közvetlen hang"
   }),
   sec4Title: text({
     "de": "Die dritte Dimension: Was vorne steht und was im Hintergrund schwebt",
@@ -1227,7 +1280,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Kolmas ulottuvuus: lähellä edessä vai leijumassa takana",
     pt: "A terceira dimensão: bem na frente ou flutuando ao fundo",
     ja: "3つ目の次元：すぐ手前か、奥に漂うか",
-    ko: "세 번째 차원: 앞에 서 있는 것과 뒤에 떠 있는 것"
+    ko: "세 번째 차원: 앞에 서 있는 것과 뒤에 떠 있는 것",
+    hu: "A harmadik dimenzió: mi áll elöl, és mi lebeg a háttérben"
   }),
   sec4Lead: text({
     "de": "Ein lebendiger Mix hat drei Achsen: <strong>Höhe</strong> (Frequenzen), <strong>Breite</strong> (Panorama) und <strong>Tiefe</strong> (vorne ↔ hinten). Unser Gehirn misst Entfernung im Raum anhand von drei einfachen Hinweisen:",
@@ -1249,7 +1303,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Elävässä miksissä on kolme akselia: <strong>korkeus</strong> (taajuudet), <strong>leveys</strong> (panorointi) ja <strong>syvyys</strong> (edessä ↔ takana). Aivomme arvioivat etäisyyttä kolmen yksinkertaisen vihjeen avulla:",
     pt: "Uma mix viva tem três eixos: <strong>altura</strong> (frequências), <strong>largura</strong> (panorama) e <strong>profundidade</strong> (frente ↔ fundo). Nosso cérebro avalia a distância por três pistas simples:",
     ja: "立体的なミックスには3つの軸があります。<strong>高さ</strong>（周波数）、<strong>広がり</strong>（パンニング）、<strong>奥行き</strong>（手前 ↔ 奥）です。脳は、3つの単純な手がかりから距離を判断します。",
-    ko: "살아 있는 믹스에는 축이 세 개 있어요. <strong>높이</strong>(주파수), <strong>폭</strong>(패닝), <strong>깊이</strong>(앞 ↔ 뒤)예요. 뇌는 간단한 단서 세 가지로 거리를 재요:"
+    ko: "살아 있는 믹스에는 축이 세 개 있어요. <strong>높이</strong>(주파수), <strong>폭</strong>(패닝), <strong>깊이</strong>(앞 ↔ 뒤)예요. 뇌는 간단한 단서 세 가지로 거리를 재요:",
+    hu: "Egy élő keveréknek három tengelye van: <strong>magasság</strong> (frekvenciák), <strong>szélesség</strong> (panoráma) és <strong>mélység</strong> (elöl ↔ hátul). Az agyunk a térbeli távolságot három egyszerű jelből méri fel:"
   }),
   sec4Steps: [
     text({
@@ -1272,7 +1327,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>1. Kuiva ja märkä (kaiku):</strong> Mitä enemmän suoraa, kuivaa ääntä kuuluu, sitä lähempänä soittaja tuntuu olevan. Runsas <em>kaiku</em> työntää äänen heti kauemmas tilaan.",
       pt: "<strong>1. Som seco ou com reverb (dry/wet):</strong> quanto mais som direto e seco chega, mais perto parece quem toca. Um <em>reverb</em> forte empurra o som na hora para o fundo da sala.",
       ja: "<strong>1. ドライとウェット（リバーブ）：</strong>直接届くドライな音が多いほど、演奏者が近くに感じられます。<em>リバーブ</em>を多くかけると、音はすぐに空間の奥へ下がります。",
-      ko: "<strong>1. 드라이와 리버브 (Dry/Wet):</strong> 직접 오는 드라이한 소리가 많을수록 연주자가 가까이 있는 것처럼 들려요. <em>리버브</em>가 많으면 소리가 바로 뒤로 물러나요."
+      ko: "<strong>1. 드라이와 리버브 (Dry/Wet):</strong> 직접 오는 드라이한 소리가 많을수록 연주자가 가까이 있는 것처럼 들려요. <em>리버브</em>가 많으면 소리가 바로 뒤로 물러나요.",
+      hu: "<strong>1. Száraz vagy zengő (dry/wet):</strong> minél több közvetlen, száraz hang érkezik, annál közelebb áll előtted a zenész. A sok zengés (<em>reverb</em>) azonnal hátrébb tolja a jelet a térben."
     }),
     text({
       "de": "<strong>2. Helligkeit (Höhen-Dämpfung):</strong> Luft schluckt auf Distanz hohe Frequenzen. Ein höhenreiches Signal wirkt nah; ein leicht abgedunkeltes Signal (High-Cut) wirkt entfernter.",
@@ -1294,7 +1350,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>2. Kirkkaus (diskantin vaimeneminen):</strong> Ilma vaimentaa korkeita taajuuksia matkan varrella. Kirkas ääni tuntuu läheiseltä, kevyesti tummennettu (high cut) kaukaisemmalta.",
       pt: "<strong>2. Brilho (queda dos agudos):</strong> com a distância, o ar absorve as frequências agudas. Um som brilhante parece perto; um som levemente escurecido (high-cut) parece mais longe.",
       ja: "<strong>2. 明るさ（高域の減り方）：</strong>空気は、距離が長いほど高い周波数を吸収します。明るい音は近くに、少し暗くした音（ハイカット）は遠くに感じられます。",
-      ko: "<strong>2. 밝기 (고음의 줄어듦):</strong> 멀어지면 공기가 높은 주파수를 삼켜요. 고음이 많은 소리는 가깝게, 살짝 어두운 소리(하이컷)는 멀게 들려요."
+      ko: "<strong>2. 밝기 (고음의 줄어듦):</strong> 멀어지면 공기가 높은 주파수를 삼켜요. 고음이 많은 소리는 가깝게, 살짝 어두운 소리(하이컷)는 멀게 들려요.",
+      hu: "<strong>2. Világosság (a magasak csillapítása):</strong> a levegő távolról elnyeli a magas frekvenciákat. A magasakban gazdag jel közelinek hat; az enyhén sötétített (high-cut) jel távolabbinak."
     }),
     text({
       "de": "<strong>3. Pre-Delay &amp; Delay statt Dauer-Hall:</strong> Ein kurzes <em>Pre-Delay</em> (20–50 ms vor der Hallfahne) lässt Gesang trotz Raumgefühl klar vorne stehen. Rhythmische <em>Delays</em> (Echos) erzeugen oft mehr Tiefe bei deutlich weniger Matsch als große Hallfahnen.",
@@ -1316,7 +1373,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>3. Esiviive ja viive loputtoman kaiun sijaan:</strong> Lyhyt <em>esiviive</em> (20–50 ms ennen kaikua) pitää laulun edessä ja lisää silti tilaa. Rytmiset <em>viiveet</em> luovat usein selkeämpää syvyyttä kuin valtavat kaikupilvet.",
       pt: "<strong>3. Pre-delay &amp; delay em vez de reverb sem fim:</strong> um <em>pre-delay</em> curto (20–50 ms antes da cauda do reverb) mantém a voz na frente e ainda assim cria espaço. <em>Delays</em> rítmicos costumam dar uma profundidade mais limpa que reverbs enormes.",
       ja: "<strong>3. 延々と続くリバーブの代わりに、プリディレイとディレイ：</strong>短い<em>プリディレイ</em>（残響の前の20〜50 ms）で、歌を手前に残したまま空間を加えられます。リズムに合わせた<em>ディレイ</em>のほうが、大きなリバーブよりすっきりした奥行きになることもよくあります。",
-      ko: "<strong>3. 끝없는 리버브 대신 프리딜레이와 딜레이:</strong> 짧은 <em>프리딜레이</em>(잔향이 시작되기 전 20–50 ms)가 있으면 공간감이 있어도 노래가 또렷하게 앞에 서 있어요. 리듬에 맞춘 <em>딜레이</em>(메아리)는 긴 잔향보다 훨씬 덜 뭉개지면서 더 깊은 느낌을 줄 때가 많아요."
+      ko: "<strong>3. 끝없는 리버브 대신 프리딜레이와 딜레이:</strong> 짧은 <em>프리딜레이</em>(잔향이 시작되기 전 20–50 ms)가 있으면 공간감이 있어도 노래가 또렷하게 앞에 서 있어요. 리듬에 맞춘 <em>딜레이</em>(메아리)는 긴 잔향보다 훨씬 덜 뭉개지면서 더 깊은 느낌을 줄 때가 많아요.",
+      hu: "<strong>3. Pre-delay és delay az állandó zengés helyett:</strong> egy rövid <em>pre-delay</em> (20–50 ms a lecsengés előtt) térérzet mellett is tisztán elöl tartja az éneket. A ritmikus <em>delay</em> (visszhang) gyakran több mélységet ad, jóval kevesebb sárral, mint a hosszú lecsengés."
     })
   ],
   sec4BtnDry: text({
@@ -1339,7 +1397,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ Lähellä ja suoraan (kuiva, edessä)",
     pt: "▶ Perto e direto (seco, na frente)",
     ja: "▶ 近くて直接的（ドライ、手前）",
-    ko: "▶ 가깝고 직접적으로 (드라이, 믹스 앞쪽)"
+    ko: "▶ 가깝고 직접적으로 (드라이, 믹스 앞쪽)",
+    hu: "▶ Közeli és közvetlen (száraz, elöl a keverékben)"
   }),
   sec4BtnWet: text({
     "de": "▶ Fern & weich (leiser, viel Raumhall)",
@@ -1361,7 +1420,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "▶ Kaukana ja pehmeästi (hiljaisempi, runsas kaiku)",
     pt: "▶ Longe e suave (mais baixo, reverb generoso)",
     ja: "▶ 遠くてやわらか（小さめ、豊かなリバーブ）",
-    ko: "▶ 멀고 부드럽게 (더 작게, 리버브 많이)"
+    ko: "▶ 멀고 부드럽게 (더 작게, 리버브 많이)",
+    hu: "▶ Távoli és lágy (halkabb, sok térzengés)"
   }),
   sec5Tag: text({
     "de": "5. Dynamik, Kompressor & Headroom",
@@ -1383,7 +1443,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "5. Dynamiikka, kompressori ja pelivara",
     pt: "5. Dinâmica, compressão e headroom",
     ja: "5. ダイナミクス、コンプレッション、ヘッドルーム",
-    ko: "5. 다이내믹, 컴프레서, 헤드룸"
+    ko: "5. 다이내믹, 컴프레서, 헤드룸",
+    hu: "5. Dinamika, kompresszor és headroom"
   }),
   sec5Chip: "Threshold • Ratio • Attack • Release",
   sec5Title: text({
@@ -1406,7 +1467,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Voimakkuuden hallinta musiikkia litistämättä",
     pt: "Controlar o volume sem esmagar a música",
     ja: "音楽をつぶさずに、音量を整える",
-    ko: "음악을 납작하게 누르지 않고 크기 다스리기"
+    ko: "음악을 납작하게 누르지 않고 크기 다스리기",
+    hu: "A jelszint megszelídítése anélkül, hogy összenyomnánk a zenét"
   }),
   sec5Lead: text({
     "de": "<strong>Dynamik</strong> ist der Unterschied zwischen leisen und lauten Stellen. Ein <strong>Kompressor</strong> ist wie ein blitzschneller, automatischer Lautstärkeregler, der laute Spitzen sanft einfängt, damit leise Details besser hörbar bleiben:",
@@ -1428,7 +1490,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "<strong>Dynamiikka</strong> on hiljaisten ja voimakkaiden hetkien välinen ero. <strong>Kompressori</strong> toimii kuin salamannopea automaattinen liukusäädin, joka hillitsee voimakkaita huippuja lempeästi, jotta hiljaiset yksityiskohdat pysyvät kuuluvissa:",
     pt: "<strong>Dinâmica</strong> é a distância entre os momentos fracos e fortes. Um <strong>compressor</strong> funciona como um fader automático ultrarrápido: doma com suavidade os picos fortes para que os detalhes discretos continuem audíveis:",
     ja: "<strong>ダイナミクス</strong>とは、静かなところと大きなところの差です。<strong>コンプレッサー</strong>は、とても速い自動フェーダーのように大きな山をそっと抑え、静かな細部が聞こえるようにします。",
-    ko: "<strong>다이내믹</strong>은 작은 부분과 큰 부분의 차이예요. <strong>컴프레서</strong>는 번개처럼 빠른 자동 음량 조절기 같아요. 튀는 큰 소리를 부드럽게 잡아서 작은 부분이 더 잘 들리게 해 줘요:"
+    ko: "<strong>다이내믹</strong>은 작은 부분과 큰 부분의 차이예요. <strong>컴프레서</strong>는 번개처럼 빠른 자동 음량 조절기 같아요. 튀는 큰 소리를 부드럽게 잡아서 작은 부분이 더 잘 들리게 해 줘요:",
+    hu: "A <strong>dinamika</strong> a halk és a hangos részek közötti különbség. A <strong>kompresszor</strong> olyan, mint egy villámgyors, önműködő hangerőszabályzó: finoman elkapja a hangos csúcsokat, hogy a halk részletek jobban hallhatók maradjanak:"
   }),
   sec5Facts: [
     {
@@ -1452,7 +1515,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Threshold (kynnys)",
         pt: "Threshold (limiar)",
         ja: "スレッショルド",
-        ko: "스레숄드 (기준값)"
+        ko: "스레숄드 (기준값)",
+        hu: "Threshold (küszöb)"
       }),
       text: text({
         "de": "Ab welchem Pegel (z. B. −18 dBFS) der Kompressor überhaupt eingreift. Alles darunter bleibt unberührt.",
@@ -1474,7 +1538,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Taso (esim. −18 dBFS), josta kompressori alkaa toimia. Kaikki hiljaisempi kulkee läpi koskemattomana.",
         pt: "O nível (por exemplo, −18 dBFS) a partir do qual o compressor age. O que estiver abaixo passa sem mudança.",
         ja: "コンプレッサーが働き始める音量です（−18 dBFSなど）。それより小さい音は、そのまま通ります。",
-        ko: "컴프레서가 작동하기 시작하는 크기예요(예: −18 dBFS). 그보다 작은 소리는 건드리지 않아요."
+        ko: "컴프레서가 작동하기 시작하는 크기예요(예: −18 dBFS). 그보다 작은 소리는 건드리지 않아요.",
+        hu: "Milyen jelszinttől (pl. −18 dBFS) avatkozik be egyáltalán a kompresszor. Ami alatta van, érintetlen marad."
       })
     },
     {
@@ -1498,7 +1563,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Ratio (suhde)",
         pt: "Ratio (razão)",
         ja: "レシオ（比率）",
-        ko: "레시오 (비율)"
+        ko: "레시오 (비율)",
+        hu: "Ratio (arány)"
       }),
       text: text({
         "de": "Wie stark Pegel über der Schwelle gedrückt werden: <code>2:1</code> ist sanft, <code>4:1</code> straff, ab <code>10:1</code> spricht man von einem Limiter.",
@@ -1520,7 +1586,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Kuinka voimakkaasti kynnyksen ylittäviä huippuja vaimennetaan: <code>2:1</code> on lempeä, <code>4:1</code> napakka ja <code>10:1+</code> toimii kuin limitteri.",
         pt: "A intensidade da redução dos picos acima do threshold: <code>2:1</code> é suave, <code>4:1</code> é firme e <code>10:1+</code> age como um limiter.",
         ja: "スレッショルドを超えた分を、どのくらい強く抑えるかです。<code>2:1</code>はやさしく、<code>4:1</code>はしっかり、<code>10:1以上</code>はリミッターのように働きます。",
-        ko: "기준값을 넘은 소리를 얼마나 세게 누를지 정해요. <code>2:1</code>은 부드럽고 <code>4:1</code>은 단단해요. <code>10:1</code>부터는 리미터라고 불러요."
+        ko: "기준값을 넘은 소리를 얼마나 세게 누를지 정해요. <code>2:1</code>은 부드럽고 <code>4:1</code>은 단단해요. <code>10:1</code>부터는 리미터라고 불러요.",
+        hu: "Mennyire nyomja le a küszöb fölötti jelszintet: a <code>2:1</code> szelíd, a <code>4:1</code> feszes, <code>10:1</code>-től limiterről beszélünk."
       })
     },
     {
@@ -1544,7 +1611,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Attack (tarttumisaika)",
         pt: "Attack (ataque)",
         ja: "アタック（反応の速さ）",
-        ko: "어택 (반응 시간)"
+        ko: "어택 (반응 시간)",
+        hu: "Attack (felfutási idő)"
       }),
       text: text({
         "de": "Wie schnell er zupackt: <em>Schnell</em> (1–5 ms) glättet harte Spitzen; <em>langsam</em> (20–40 ms) lässt den ersten Anschlag (Punch) durch.",
@@ -1566,7 +1634,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Kuinka nopeasti kompressori tarttuu: <em>nopea</em> (1–5 ms) tasoittaa terävät alut; <em>hidas</em> (20–40 ms) päästää ensimmäisen iskun läpi.",
         pt: "A rapidez com que ele age: <em>rápido</em> (1–5 ms) alisa transientes afiados; <em>lento</em> (20–40 ms) deixa passar o punch inicial.",
         ja: "どのくらい速く働くかです。<em>速い</em>（1〜5 ms）と鋭い立ち上がりがなめらかになり、<em>遅い</em>（20〜40 ms）と最初の一打が抜けてきます。",
-        ko: "얼마나 빨리 잡는지예요. <em>빠르게</em>(1–5 ms) 하면 딱딱한 피크가 매끈해지고, <em>느리게</em>(20–40 ms) 하면 첫 어택(펀치)이 살아남아요."
+        ko: "얼마나 빨리 잡는지예요. <em>빠르게</em>(1–5 ms) 하면 딱딱한 피크가 매끈해지고, <em>느리게</em>(20–40 ms) 하면 첫 어택(펀치)이 살아남아요.",
+        hu: "Milyen gyorsan kap el: a <em>gyors</em> (1–5 ms) elsimítja a kemény csúcsokat; a <em>lassú</em> (20–40 ms) átengedi az első ütést (punch)."
       })
     },
     {
@@ -1590,7 +1659,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Release (vapautumisaika)",
         pt: "Release (liberação)",
         ja: "リリース（戻る速さ）",
-        ko: "릴리스 (풀리는 시간)"
+        ko: "릴리스 (풀리는 시간)",
+        hu: "Release (elengedési idő)"
       }),
       text: text({
         "de": "Wie schnell der Pegel wieder normal wird – am musikalischsten im Groove des Songtempos.",
@@ -1612,7 +1682,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
         fi: "Kuinka nopeasti voimakkuus palaa normaaliksi – musikaalisinta on, kun se hengittää kappaleen grooven tahdissa.",
         pt: "A rapidez com que o volume volta ao normal. Soa mais musical quando respira no groove da música.",
         ja: "元の音量に戻る速さです。曲のグルーヴに合わせて息をするように戻ると、いちばん音楽的に聞こえます。",
-        ko: "크기가 얼마나 빨리 원래대로 돌아오는지예요. 노래의 빠르기와 그루브에 맞출 때 가장 음악적이에요."
+        ko: "크기가 얼마나 빨리 원래대로 돌아오는지예요. 노래의 빠르기와 그루브에 맞출 때 가장 음악적이에요.",
+        hu: "Milyen gyorsan tér vissza a jelszint a szokásoshoz – akkor a legzeneibb, ha a dal tempójának groove-jához igazodik."
       })
     }
   ],
@@ -1636,7 +1707,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "<strong>Pelivara ja digitaalinen särö (<code>0 dBFS</code>):</strong> Digitaalisessa äänessä <code>0 dBFS</code> on ehdoton katto – kaikki sen yli säröytyy rumasti (clipping). Jätä miksatessa noin <code>−6 dBFS</code> pelivaraa; vasta lopun siisti <strong>limitteri</strong> nostaa lopullisen voimakkuuden turvallisesti.",
     pt: "<strong>Headroom &amp; clipping digital (<code>0 dBFS</code>):</strong> no áudio digital, <code>0 dBFS</code> é um teto absoluto: tudo acima distorce com aspereza (clipping). Deixe cerca de <code>−6 dBFS</code> de headroom durante a mixagem; só um <strong>limiter</strong> limpo no final aumenta o volume com segurança.",
     ja: "<strong>ヘッドルームとデジタルクリップ（<code>0 dBFS</code>）：</strong>デジタル音声では、<code>0 dBFS</code>が絶対的な天井です。それを超えると、ひどく歪みます（クリップ）。ミックス中は<code>−6 dBFS</code>ほどの余裕を残し、最後にきれいな<strong>リミッター</strong>で、安全に音量を上げましょう。",
-    ko: "<strong>헤드룸과 디지털 클리핑 (<code>0 dBFS</code>):</strong> 디지털 세계에서 <code>0 dBFS</code>는 단단한 천장이에요. 이를 넘으면 심하게 찌그러져요(클리핑). 믹싱할 때는 전체 합에 <code>−6 dBFS</code>쯤 여유(헤드룸)를 두세요. 전체 크기는 마지막에 잘 맞춘 <strong>리미터</strong>로 안전하게 올려요."
+    ko: "<strong>헤드룸과 디지털 클리핑 (<code>0 dBFS</code>):</strong> 디지털 세계에서 <code>0 dBFS</code>는 단단한 천장이에요. 이를 넘으면 심하게 찌그러져요(클리핑). 믹싱할 때는 전체 합에 <code>−6 dBFS</code>쯤 여유(헤드룸)를 두세요. 전체 크기는 마지막에 잘 맞춘 <strong>리미터</strong>로 안전하게 올려요.",
+    hu: "<strong>Headroom és digitális clipping (<code>0 dBFS</code>):</strong> a digitális világban a <code>0 dBFS</code> a kemény plafon – ami fölötte van, durván torzul (clipping). Keveréskor hagyj nyugodtan <code>−6 dBFS</code> tartalékot (headroomot) az összegsávon; csak a végén, egy tisztán beállított <strong>limiter</strong> emeli meg biztonságosan az összhangosságot."
   }),
   sec6Tag: text({
     "de": "6. Abhör-Praxis & Gehörschutz",
@@ -1658,7 +1730,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "6. Kuuntelutavat ja kuulon suojelu",
     pt: "6. Monitoração e cuidado com os ouvidos",
     ja: "6. 音量と耳のケア",
-    ko: "6. 모니터링과 청력 보호"
+    ko: "6. 모니터링과 청력 보호",
+    hu: "6. Lehallgatási gyakorlat és hallásvédelem"
   }),
   sec6Chip: text({
     "de": "Fletcher-Munson & Pausen",
@@ -1680,7 +1753,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Fletcher-Munson ja tauot",
     pt: "Fletcher-Munson e pausas",
     ja: "等ラウドネス曲線と休憩",
-    ko: "플레처–먼슨과 휴식"
+    ko: "플레처–먼슨과 휴식",
+    hu: "Fletcher–Munson és szünetek"
   }),
   sec6Title: text({
     "de": "Warum leises Hören deine Ohren und deine Mixe schützt",
@@ -1702,7 +1776,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Miksi hiljainen kuuntelu suojelee sekä korviasi että miksejäsi",
     pt: "Por que ouvir baixinho protege seus ouvidos e suas mixes",
     ja: "小さな音で聴くことが、耳もミックスも守る理由",
-    ko: "작게 듣는 것이 귀와 믹스를 지켜 주는 까닭"
+    ko: "작게 듣는 것이 귀와 믹스를 지켜 주는 까닭",
+    hu: "Miért védi a füledet és a keveréseidet a halk hallgatás"
   }),
   sec6Steps: [
     text({
@@ -1725,7 +1800,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>Voimakkuuden harha (Fletcher-Munson-käyrä):</strong> Kun ääni on voimakkaampi, ihmiskorva kuulee automaattisesti enemmän bassoa ja diskanttia. Siksi ”1 dB voimakkaampi” kuulostaa lähes aina paremmalta – säädä A/B-vertailussa voimakkuudet aina samoiksi!",
       pt: "<strong>A armadilha do volume (curva de Fletcher-Munson):</strong> em volume mais alto, o ouvido percebe automaticamente mais graves e agudos. Por isso, “1 dB mais alto” quase sempre nos engana e parece melhor. Compare A/B sempre com o mesmo volume!",
       ja: "<strong>音量の落とし穴（フレッチャー・マンソン曲線）：</strong>音量が大きいと、耳は低音と高音を自然に多く感じます。だから「1 dB大きい」だけで、ほとんどいつも「こちらのほうがいい」と錯覚します。A/Bで比べるときは、必ず音量をそろえましょう！",
-      ko: "<strong>크기의 함정 (등청감 곡선, 플레처–먼슨 / ISO 226):</strong> 소리가 커지면 사람의 귀는 저음과 고음을 저절로 더 크게 느껴요. 그래서 A/B 비교에서 ‘1 dB 더 큰’ 쪽이 거의 언제나 더 좋게 들려요. 비교할 때는 꼭 크기를 맞추세요!"
+      ko: "<strong>크기의 함정 (등청감 곡선, 플레처–먼슨 / ISO 226):</strong> 소리가 커지면 사람의 귀는 저음과 고음을 저절로 더 크게 느껴요. 그래서 A/B 비교에서 ‘1 dB 더 큰’ 쪽이 거의 언제나 더 좋게 들려요. 비교할 때는 꼭 크기를 맞추세요!",
+      hu: "<strong>A hangosságcsapda (azonos hangosságú görbék, Fletcher–Munson / ISO 226):</strong> nagyobb hangerőnél az emberi fül önkéntelenül erősebben érzékeli a mélyeket és a magasakat. Ezért az A/B tesztben az „1 dB-lel hangosabb” szinte mindig jobbnak tűnik – összehasonlításkor tehát mindig egyenlítsd ki a hangerőt!"
     }),
     text({
       "de": "<strong>Leise gegenhören:</strong> Drehe den Mix kurz auf Zimmerlautstärke herunter. Bleiben Gesang, Snare und Hauptmelodie klar verständlich, stimmt die Balance.",
@@ -1747,7 +1823,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>Tarkista hiljaisella:</strong> Laske miksi hiljaisen keskustelun tasolle. Jos laulu, virveli ja päämelodia erottuvat yhä selvästi, tasapaino toimii.",
       pt: "<strong>Teste em volume baixo:</strong> abaixe a mix até o nível de uma conversa tranquila. Se voz, caixa e melodia principal continuarem claras, seu equilíbrio funciona.",
       ja: "<strong>小さな音で確かめる：</strong>静かな会話くらいまで音量を下げましょう。それでも歌、スネア、主旋律がはっきり聞こえれば、バランスはうまくいっています。",
-      ko: "<strong>작게도 들어 보기:</strong> 믹스를 잠깐 방 안에서 이야기하는 크기로 줄여 보세요. 노래, 스네어, 주선율이 여전히 또렷하면 균형이 맞는 거예요."
+      ko: "<strong>작게도 들어 보기:</strong> 믹스를 잠깐 방 안에서 이야기하는 크기로 줄여 보세요. 노래, 스네어, 주선율이 여전히 또렷하면 균형이 맞는 거예요.",
+      hu: "<strong>Halk ellenőrzés:</strong> tekerd le a keveréket röviden szobai hangerőre. Ha az ének, a pergő és a fődallam tisztán érthető marad, rendben van az egyensúly."
     }),
     text({
       "de": "<strong>Gehörschutz &amp; Pausen:</strong> Nach 30–45 Minuten konzentriertem Hören gewöhnen sich die Ohren an zu grelle Höhen oder zu viel Bass. Schon 5 Minuten echte Stille kalibrieren dein Gehör neu – und bewahren deine Hörgesundheit langfristig.",
@@ -1769,7 +1846,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       fi: "<strong>Kuulon suojelu ja tuoreet korvat:</strong> 30–45 minuutin keskittyneen kuuntelun jälkeen korvat tottuvat terävään diskanttiin tai raskaaseen bassoon. Jo 5 minuutin todellinen hiljaisuus palauttaa kuulohavaintosi – ja suojelee kuuloasi koko elämän.",
       pt: "<strong>Cuidado &amp; ouvidos descansados:</strong> depois de 30–45 minutos de escuta concentrada, o ouvido se acostuma com agudos ásperos ou graves pesados. Só 5 minutos de silêncio de verdade renovam a percepção e protegem sua audição por toda a vida.",
       ja: "<strong>耳のケアと新鮮な耳：</strong>30〜45分集中して聴くと、耳はきつい高音や強い低音に慣れてしまいます。5分間の本当の静けさで感覚が戻り、一生使う耳も守れます。",
-      ko: "<strong>청력 보호와 휴식:</strong> 30–45분 집중해서 들으면 귀가 지나친 고음이나 저음에 익숙해져요. 진짜 고요한 5분만으로도 귀가 새로 맞춰져요. 그리고 오래도록 청력을 지켜 줘요."
+      ko: "<strong>청력 보호와 휴식:</strong> 30–45분 집중해서 들으면 귀가 지나친 고음이나 저음에 익숙해져요. 진짜 고요한 5분만으로도 귀가 새로 맞춰져요. 그리고 오래도록 청력을 지켜 줘요.",
+      hu: "<strong>Hallásvédelem és szünetek:</strong> 30–45 perc összpontosított hallgatás után a fül hozzászokik a túl éles magasakhoz vagy a túl sok basszushoz. Már 5 perc valódi csend újrakalibrálja a hallásodat – és hosszú távon megőrzi a füled egészségét."
     })
   ],
   sec6JumpArticle: text({
@@ -1792,7 +1870,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Artikkeli: Vatsa, reuna ja ilma →",
     pt: "Artigo: Corpo, mordida e ar →",
     ja: "記事：音の芯、輪郭、空気感 →",
-    ko: "글: 배, 엣지, 에어 →"
+    ko: "글: 배, 엣지, 에어 →",
+    hu: "Cikk: Test, él és levegő →"
   }),
   sec6JumpPhysics: text({
     "de": "Zu Physik & Klang →",
@@ -1814,7 +1893,8 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Fysiikkaan ja ääneen →",
     pt: "Para Física e som →",
     ja: "物理と音へ →",
-    ko: "물리와 소리로 가기 →"
+    ko: "물리와 소리로 가기 →",
+    hu: "Fizika és hangzás →"
   }),
   sec6JumpArranging: text({
     "de": "Zu Arrangieren →",
@@ -1836,6 +1916,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     fi: "Sovittamiseen →",
     pt: "Para Arranjo →",
     ja: "編曲へ →",
-    ko: "편곡으로 가기 →"
+    ko: "편곡으로 가기 →",
+    hu: "Hangszerelés →"
   })
 });

@@ -1,6 +1,6 @@
 /**
  * Lauscher • Mehrsprachigkeit (i18n) – Runtime-Engine & ko-lokalisierte Registrierung
- * Standardsprache ist Deutsch ("de"); alle 20 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja, cs, ko)
+ * Standardsprache ist Deutsch ("de"); alle 21 aktiven Sprachen (de, en, fr, es, it, nl, da, no, pl, tr, uk, ur, ar, sv, el, fi, pt, ja, cs, ko, hu)
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
@@ -106,6 +106,16 @@ const APP_LANGUAGES = {
     defaultIntervalNotation: "de",
     tagline: "Poslouchej o kousek pozorněji.",
     htmlLang: "cs",
+    available: true,
+    placeholder: false
+  },
+  hu: {
+    code: "hu",
+    nativeName: "Magyar",
+    defaultNotation: "de",
+    defaultIntervalNotation: "de",
+    tagline: "Fülelj egy kicsit jobban.",
+    htmlLang: "hu",
     available: true,
     placeholder: false
   },
@@ -382,6 +392,18 @@ function applyFrenchTypography(text) {
     .replace(FRENCH_TYPO_AFTER_RE, "«\u202F");
   if (text.indexOf("<") === -1) return fixPart(text);
   return text.split(/(<[^>]*>)/).map((part) => (part.charAt(0) === "<" ? part : fixPart(part))).join("");
+}
+
+/** „D Dorisch“. Ungarisch verbindet Tonnamen und Tongeschlecht mit Bindestrich („D-dór“, aber „D összhangzatos moll“). */
+function formatScaleTitle(root, scaleName) {
+  if (getAppLanguage() !== "hu") return `${root} ${scaleName}`;
+  const name = scaleName.charAt(0).toLowerCase() + scaleName.slice(1);
+  return /^(dúr|moll|ión|dór|fríg|líd|mixolíd|eol|lokriszi)(?![a-zà-ž])/.test(name) ? `${root}-${name}` : `${root} ${name}`;
+}
+
+/** „Stufe 4“ für zusammengesetzte Texte. Ungarisch stellt die Zahl voran („4. szint“). */
+function formatLevelName(level) {
+  return getAppLanguage() === "hu" ? tf("Stufe {n}", "Level {n}", { n: level }) : `${tr("Stufe", "Level")} ${level}`;
 }
 
 /**
@@ -661,10 +683,36 @@ function pickPluralForm(count, forms) {
  */
 function tf(deTemplate, enTemplate, vars = {}, extraMap = null) {
   const tpl = tr(deTemplate, enTemplate, extraMap);
-  return resolveKoreanParticles(String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
+  return resolveSentenceForms(String(tpl).replace(/\{([a-zA-Z0-9_]+)(?:\|([^{}]+))?\}/g, (_m, k, forms) => {
     if (!Object.prototype.hasOwnProperty.call(vars, k)) return "";
     return forms ? pickPluralForm(vars[k], forms.split("|")).replace("#", String(vars[k])) : String(vars[k]);
   }));
+}
+
+/** Wortformen, die erst nach dem Einsetzen feststehen: koreanische Partikeln und der ungarische Artikel. */
+function resolveSentenceForms(text) {
+  return resolveHungarianArticles(resolveKoreanParticles(text));
+}
+
+/**
+ * Beginnt das gesprochene Wort auf Ungarisch mit einem Vokal? Tonnamen (F-dúr, Esz), Akkordsymbole (Fm7),
+ * römische Stufen (V = ötödik) und Zahlen (1, 5) zählen so, wie man sie liest.
+ */
+function startsWithHungarianVowel(text) {
+  const word = String(text).replace(/<[^>]*>/g, "").replace(/^[\s„”»«"'’(\[\u2060\u2066-\u2069]+/, "");
+  const number = /^\d+/.exec(word)?.[0];
+  if (number) return number[0] === "5" || (number[0] === "1" && number.length % 3 === 1);
+  const roman = /^[IViv]+(?![A-Za-zÀ-ž])/.exec(word)?.[0].toUpperCase();
+  if (roman) return roman === "I" || roman === "V";
+  if (/^[FLMNRSXYflmnrsxy](?:m|maj|min|dim|aug|sus|add)?(?![A-Za-zÀ-ž])/.test(word)) return true;
+  return /^[aáeéiíoóöőuúüű]/i.test(word);
+}
+
+/** Ungarisch: „a(z) {key}“ nach dem Einsetzen auf „a“ oder „az“ kürzen. */
+function resolveHungarianArticles(text) {
+  if (getAppLanguage() !== "hu" || !text.includes("(z)")) return text;
+  return text.replace(/(^|[^A-Za-zÀ-ž])([Aa])\(z\)(?=\s)/g, (match, before, article, offset) =>
+    `${before}${article}${startsWithHungarianVowel(text.slice(offset + match.length)) ? "z" : ""}`);
 }
 
 const KOREAN_PARTICLE_PATTERN = /([^\s])(은\(는\)|이\(가\)|을\(를\)|과\(와\)|\(으\)로|이에요\(예요\)|이었어요\(였어요\)|이어야\(여야\))/g;
@@ -976,9 +1024,12 @@ function formatBrazilianIntervalSymbol(sym) {
 // Tschechisch schreibt alle Kürzel klein und kennzeichnet auch reine Intervalle: č5, v3, m3, zv4, zm5.
 const INTERVAL_CZECH_PREFIXES = { P: "č", M: "v", m: "m", A: "zv", d: "zm" };
 
+// Ungarisch: tiszta (T), nagy (N), kis (k), bővített (b), szűkített (sz), also T5, N3, k3, b4, sz5.
+const INTERVAL_HUNGARIAN_PREFIXES = { P: "T", M: "N", m: "k", A: "b", d: "sz" };
+
 /**
  * Formats an interval symbol according to the user's interval notation preference
- * ('de' -> P / G / k, in Finnish P / s / p, in Portuguese 5J / 3M / 3m, in Czech č / v / m, 'intl' -> P / M / m).
+ * ('de' -> P / G / k, in Finnish P / s / p, in Portuguese 5J / 3M / 3m, in Czech č / v / m, in Hungarian T / N / k, 'intl' -> P / M / m).
  */
 function formatIntervalSymbol(keyOrSym) {
   const sym = String(keyOrSym || "");
@@ -986,6 +1037,9 @@ function formatIntervalSymbol(keyOrSym) {
   if (useGerman && getAppLanguage() === "pt") return formatBrazilianIntervalSymbol(sym);
   if (useGerman && getAppLanguage() === "cs") {
     return sym.replace(/^([PMmAd])(?=\d+$)/, (_m, quality) => INTERVAL_CZECH_PREFIXES[quality]);
+  }
+  if (useGerman && getAppLanguage() === "hu") {
+    return sym.replace(/^([PMmAd])(?=\d+$)/, (_m, quality) => INTERVAL_HUNGARIAN_PREFIXES[quality]);
   }
   const national = useGerman ? INTERVAL_GERMAN_SYMBOLS[sym] : null;
   if (!national) return sym;

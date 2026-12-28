@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     fi: "Näin se toimii: Solmisaatio",
     pt: "Como funciona • Solfejo",
     ja: "仕組み • 階名",
-    ko: "안내 • 계이름"
+    ko: "안내 • 계이름",
+    hu: "Útmutató • Szolmizáció"
   }),
   title: text({
     "de": "So funktioniert das Solfège-Training",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     fi: "Näin funktionaalinen solmisaatio toimii",
     pt: "Como funciona o solfejo relativo",
     ja: "階名の練習の仕組み",
-    ko: "계이름 연습은 이렇게 해요"
+    ko: "계이름 연습은 이렇게 해요",
+    hu: "Így működik a szolmizációs gyakorlat"
   }),
   lead: text({
     "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
     fi: "Liikkuvan do:n solmisaatio rakentaa suhteellista sävelkorvaa duurissa ja mollissa: opit tunnistamaan jokaisen sävelasteen (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te tai asteiden numerot) sille ominaisesta jännitteestä ja vedosta sävellajissa.",
     pt: "O solfejo relativo (dó móvel) desenvolve o ouvido relativo em maior e menor: você aprende a reconhecer cada grau da escala (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou números) pela tensão e pela atração próprias dele dentro da tonalidade.",
     ja: "移動ドの階名は、長調でも短調でも、相対的な音感を育てます。調の中のそれぞれの音（長調はド〜シ、短調はラ〜ソ、または音階の番号）を、その音ならではの緊張と引力で聴き分けられるようになります。",
-    ko: "계이름(이동도법)은 장조와 단조의 상대음감을 길러 줘요. 조 안에서 음마다 지닌 긴장과 돌아가려는 힘으로 그 음을 알아듣는 법을 배워요. 장조는 도~시, 단조는 라~솔이에요. 음도 숫자로 바꿔도 돼요."
+    ko: "계이름(이동도법)은 장조와 단조의 상대음감을 길러 줘요. 조 안에서 음마다 지닌 긴장과 돌아가려는 힘으로 그 음을 알아듣는 법을 배워요. 장조는 도~시, 단조는 라~솔이에요. 음도 숫자로 바꿔도 돼요.",
+    hu: "A szolmizáció a relatív hallást fejleszti dúrban és mollban: megtanulod minden hangfokot (dúrban dó–ti, mollban lá–szó, vagy fokszámok) a hangnemen belüli jellegzetes feszültségéről és oldási vágyáról felismerni."
   }),
   sections: html({
     de: `
@@ -608,6 +611,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
       <div class="article-highlight-box">
         <h4>도움 기능, 따라 부르기, 표기 &amp; 테스트</h4>
         <p>위쪽의 <strong>따라 부르기</strong>(원하면 허밍할 틈도)는 으뜸음까지 따라 부르게 이끌어 줘요. 그 오른쪽에서 <strong>템포(BPM)</strong>를 조절해요. 건반 위에는 <strong>조 버튼</strong>(장조나 단조의 으뜸화음을 들려줘요), <strong>으뜸음</strong>, <strong>음 다시 듣기</strong>가 있어요. 아래쪽의 <strong>반복 재생 버튼</strong>은 문제 음을 3초마다 되풀이하고, <strong>듣기만</strong>은 해결까지 자동으로 들려줘요. <strong>계이름</strong>과 <strong>숫자</strong>(<code>1–7</code>, 단조는 <code>♭3, ♭6, ♭7</code>), <strong>자동으로 다음</strong>은 <strong>앱 설정</strong>에서 바꿔요. <strong>분야별 테스트</strong>는 장조, 단조, 절반씩, 장조와 단조 번갈아, 직접 고른 조에 있어요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Így zajlik minden egyes feladat</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Bevezető kadencia:</strong> az elején a választott tempóban megszólal egy viszonyító kadencia – dúrban <code>I – vi – IV – V</code>, mollban <code>i – VI – iv – V</code> –, hogy a hallásod biztosan elhelyezkedjen a hangnemben.</li>
+        <li><strong>2. Keresett hang:</strong> egy világos szünet után pontosan egy fokot hallasz az aktív hangtartományból.</li>
+        <li><strong>3. Válasz a klaviatúrán:</strong> csak az adott gyakorlat aktív hangjain van felirat (dúr: <em>dó–ré–mi–fá–szó–lá–ti–dó</em>, moll: <em>lá–ti–dó–ré–mi–fá–szó–lá</em> vagy tetszés szerint <em>fokszámok</em>), mindkét szélen egy-egy keretező billentyűvel; az inaktív billentyűk elsötétülnek.</li>
+        <li><strong>4. Visszajelzés és oldás:</strong> a téves billentyűt hangtalanul jelöljük hibásnak, hogy a hangelképzelésed szilárd maradjon. A helyes billentyű felragyog, és magától lejátssza az oldást vissza az alaphangra (a skála alsó feléből lefelé, a felső feléből felfelé).</li>
+      </ul>
+
+      <h3>Fokok eltalálása</h3>
+      <p>Itt te magad énekelsz: a kadencia után megjelenik egy fok, és a hangoddal kell eltalálnod. A Lauscher a mikrofonon át hallgat.</p>
+
+      <h3>Dúr, moll és saját hangnem (a szintek felépítése)</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. és 2. szint – A skála fele (4-4 hang):</strong> szelíd kezdés csak 4 aktív billentyűvel: előbb az alsó fél (dúrban <code>dó–fá</code>, mollban <code>lá–ré</code>), aztán a felső fél (dúrban <code>szó–dó</code>, mollban <code>mi–lá</code>), rögzített hangnemben (<code>C-dúr</code>, illetve <code>c-moll</code>).</li>
+        <li><strong>3. és 4. szint – Teljes skála (1 oktáv):</strong> mind a 7 fok <code>C-dúrban</code> / <code>c-mollban</code> (3. szint), illetve egy véletlenszerűen kiválasztott, az egész gyakorlás alatt rögzített másik hangnemben (4. szint).</li>
+        <li><strong>5. és 6. szint – Több oktáv:</strong> a célhang mélyebb vagy magasabb oktávokba is ugrik – rögzítetten <code>C-dúrban</code> / <code>c-mollban</code> (5. szint), illetve egy rögzített véletlen hangnemben (6. szint).</li>
+        <li><strong>7. és 8. szint – Hangnemváltás:</strong> minden helyes válasz után új hangnem jön – előbb egy oktávon belül (7. szint), aztán több oktávon át (8. szint).</li>
+        <li><strong>Teljes egészében dúrban és mollban:</strong> minden szint ugyanúgy elérhető dúrban és természetes mollban.</li>
+        <li><strong>Saját hangnem (dúr és moll):</strong> válaszd meg szabadon a hangnemet (dúr/moll, mind a 12 alaphang vagy véletlen), a hangtartományt (<code>alsó fél</code>, <code>felső fél</code>, <code>teljes hangnem</code>) és az oktávfekvést – indulás előtt, vagy bármikor közvetlenül a gyakorlat jobb felső, megkoppintható jelvényén.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Segítségek, Éneklés közben, írásmód és vizsga</h4>
+        <p>Felül az <strong>Éneklés közben</strong> (választható dúdolási szünettel) arra hív, hogy énekelj vissza az alaphangig; tőle jobbra állítod be a <strong>tempót (BPM)</strong>. A klaviatúra fölött vár a <strong>hangnemgomb</strong> (megszólaltatja a dúr vagy a moll tonikai akkordot), a <strong>Tonika (alaphang)</strong> és a <strong>Hang újra</strong>. Alul az <strong>Ismétlés gomb</strong> 3 másodpercenként megismétli a célhangot, a <strong>Csak hallgatás</strong> magától megoldja oldással együtt. A <strong>szolmizációs nevek</strong> és a <strong>fokszámok</strong> (<code>1–7</code>, illetve <code>♭3, ♭6, ♭7</code>) között, valamint az <strong>automatikus továbblépést</strong> az <strong>alkalmazásbeállításokban</strong> kapcsolhatod át – a <strong>kategóriavizsga</strong> pedig a dúrt, a mollt, a skála két felét, a dúr és a moll váltakozását, valamint a saját hangnemedet kérdezi.</p>
       </div>
     `
   })

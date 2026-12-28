@@ -375,4 +375,26 @@ registerCircle({
       "VI": "VI도",
       "VII": "VII도"
     }
+  },
+  hu: {
+    "major": {
+      "I": "Tonika",
+      "ii": "II. fok",
+      "iii": "Mediáns",
+      "IV": "Szubdomináns",
+      "V": "Domináns",
+      "V7": "Dom. szeptim",
+      "vi": "Párh. moll",
+      "vii°": "VII. fok (szűk.)"
+    },
+    "minor": {
+      "i": "Moll tonika",
+      "ii°": "II. fok (szűk.)",
+      "III": "Párh. dúr",
+      "iv": "Moll szubdom.",
+      "v": "Term. domináns",
+      "V7": "Összh. dom. 7",
+      "VI": "Szubmediáns",
+      "VII": "Szubtonika"
+    }
   }}, "circleRoles");

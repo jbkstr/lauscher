@@ -765,7 +765,7 @@ function getFretboardVoicingShortLabel(v) {
   return v.posFret === 0
     ? tr("Offen", "Open", {
       fr: "Ouvert", es: "Abierto", it: "Aperto", nl: "Open", da: "Åben", no: "Åpen", pl: "Otwarty", cs: "Otevřený",
-      tr: "Açık", uk: "Відкритий", ur: "کھلا", ar: "مفتوح", sv: "Öppet", el: "Ανοιχτά", fi: "Avoinna", pt: "Em aberto", ja: "未達成", ko: "남은 것"
+      tr: "Açık", uk: "Відкритий", ur: "کھلا", ar: "مفتوح", sv: "Öppet", el: "Ανοιχτά", fi: "Avoinna", pt: "Em aberto", ja: "未達成", ko: "남은 것", hu: "Nyitott"
     })
     : tf("Bund {f}", "Fret {f}", { f: v.posFret });
 }
@@ -1197,7 +1197,7 @@ function renderFretboardStage() {
       typeBadge.className = "k-card-tag tag-sage";
     }
     modBadge?.classList.add("hidden");
-    if (titleEl) titleEl.textContent = `${rootName} ${scaleName}`;
+    if (titleEl) titleEl.textContent = formatScaleTitle(rootName, scaleName);
     if (subEl) subEl.textContent = `${scale.degrees.join(" – ")} • ${posTxt}`;
     altRow?.classList.add("hidden");
     inspectBtn?.classList.add("hidden");

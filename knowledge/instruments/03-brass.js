@@ -22,7 +22,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     fi: "Vaskipuhaltimet",
     pt: "Metais",
     ja: "金管楽器",
-    ko: "금관악기"
+    ko: "금관악기",
+    hu: "Rézfúvós hangszerek"
   }),
   subtitle: text({
     "de": "Naturtonreihe, Ventile, Züge & Dämpfer im Hörvergleich",
@@ -44,7 +45,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
     fi: "Luonnonsävelet, venttiilit, vetoputki ja sordiinot kuunteluvertailussa",
     pt: "Série harmônica, pistos, vara e surdinas em comparação sonora",
     ja: "自然倍音列、バルブ、スライド、ミュートを聴き比べる",
-    ko: "자연배음열, 밸브, 슬라이드, 약음기를 귀로 비교하기"
+    ko: "자연배음열, 밸브, 슬라이드, 약음기를 귀로 비교하기",
+    hu: "Természetes hangsor, szelepek, tolócső és hangfogók hangzó összehasonlításban"
   }),
   icon: variants({de: "inst-brass"}),
   familyChart: variants({de: true}),
@@ -69,7 +71,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       fi: "Huulten värähtely",
       pt: "Vibração dos lábios",
       ja: "唇の振動",
-      ko: "입술의 떨림"
+      ko: "입술의 떨림",
+      hu: "Ajakrezgés"
     }),
     tagClass: "tag-lilac",
     chip: text({
@@ -92,7 +95,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       fi: "Luonnonsävelet + mekaniikka",
       pt: "Harmônicos naturais + mecânica",
       ja: "倍音＋管の長さ",
-      ko: "자연배음 + 장치"
+      ko: "자연배음 + 장치",
+      hu: "Természetes hangok + mechanika"
     }),
     heading: text({
       "de": "Nicht das Metall erzeugt den Ton – sondern die Lippen!",
@@ -114,7 +118,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       fi: "Metalli ei värähtele – huulesi värähtelevät!",
       pt: "Não é o metal que vibra: são os lábios!",
       ja: "震えているのは金属ではなく、唇！",
-      ko: "소리를 내는 것은 금속이 아니라 입술이에요!"
+      ko: "소리를 내는 것은 금속이 아니라 입술이에요!",
+      hu: "Nem a fém kelti a hangot – hanem az ajkak!"
     }),
     body: text({
       "de": "Bei Trompete, Horn, Posaune oder Tuba schwingen die zusammengepressten Lippen des Spielers direkt im Kessel- oder Trichtermundstück als schwingende Membran. Ohne Ventile kann ein Blechblasinstrument nur die jeweilige <strong>Naturtonreihe</strong> seiner Rohrlänge spielen (wie eine alte Signaltrompete). <strong>Ventile</strong> (Dreh- oder Pumpventile) oder ein <strong>Zug</strong> schalten in Sekundenbruchteilen zusätzliche Rohrschleifen zu und machen so alle 12 Halbtöne spielbar.",
@@ -136,7 +141,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       fi: "Trumpetissa, käyrätorvessa, pasuunassa ja tuubassa soittajan värähtelevät huulet toimivat elävänä kalvona kuppi- tai suppilomaista suukappaletta vasten. Ilman venttiileitä vaskipuhallin soittaa vain putkensa pituuden mukaisia <strong>luonnonsäveliä</strong> eli yläsävelsarjaa (kuten signaalitorvi). <strong>Venttiilit</strong> tai liukuva <strong>vetoputki</strong> lisäävät salamannopeasti tarkasti mitoitettua putkea ja tuovat käyttöön kaikki 12 kromaattista säveltä.",
       pt: "No trompete, na trompa, no trombone ou na tuba, os lábios de quem toca vibram como uma membrana viva contra um bocal em forma de taça ou funil. Sem apertar nenhum pisto, o instrumento só toca a <strong>série harmônica natural</strong> do comprimento do seu tubo (como uma corneta). <strong>Pistos ou válvulas</strong>, ou a <strong>vara</strong>, acrescentam pedaços de tubo na medida certa e liberam as 12 notas cromáticas.",
       ja: "トランペット、ホルン、トロンボーン、テューバでは、奏者の震える唇が、カップ形やじょうご形のマウスピースの中で生きた膜のように働きます。バルブを押さなければ、管の長さで決まる自然な<strong>倍音列</strong>の音だけが鳴ります（ビューグルと同じです）。<strong>バルブ</strong>や、伸び縮みする<strong>スライド</strong>で管の長さを変えることで、12の半音すべてが出せます。",
-      ko: "트럼펫, 호른, 트롬본, 튜바에서는 맞댄 입술이 컵이나 깔때기 모양의 마우스피스 안에서 진동막처럼 떨려요. 밸브가 없으면 금관악기는 관 길이에 따른 <strong>자연배음열</strong>만 연주할 수 있어요(옛날 신호 나팔처럼요). <strong>밸브</strong>(로터리나 피스톤)나 <strong>슬라이드</strong>가 순식간에 관을 더 이어 주어서 반음 12개를 모두 연주할 수 있어요."
+      ko: "트럼펫, 호른, 트롬본, 튜바에서는 맞댄 입술이 컵이나 깔때기 모양의 마우스피스 안에서 진동막처럼 떨려요. 밸브가 없으면 금관악기는 관 길이에 따른 <strong>자연배음열</strong>만 연주할 수 있어요(옛날 신호 나팔처럼요). <strong>밸브</strong>(로터리나 피스톤)나 <strong>슬라이드</strong>가 순식간에 관을 더 이어 주어서 반음 12개를 모두 연주할 수 있어요.",
+      hu: "A trombitán, a kürtön, a harsonán vagy a tubán a játékos összeszorított ajkai közvetlenül a csésze vagy tölcsér alakú fúvókában rezegnek, mint egy membrán. Szelepek nélkül a rézfúvós hangszer csak a csőhosszához tartozó <strong>természetes hangsort</strong> tudja megszólaltatni (mint egy régi jelzőtrombita). A <strong>szelepek</strong> (forgó- vagy dugattyús szelepek) vagy a <strong>tolócső</strong> a másodperc törtrésze alatt iktatnak be további csőszakaszokat, így mind a 12 félhang játszhatóvá válik."
     })
   },
   items: [
@@ -161,7 +167,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Trumpetti ja flyygelitorvi",
         pt: "Trompete e flugelhorn",
         ja: "トランペットとフリューゲルホルン",
-        ko: "트럼펫과 플뤼겔호른"
+        ko: "트럼펫과 플뤼겔호른",
+        hu: "Trombita és szárnykürt"
       }),
       icon: variants({de: "inst-trumpet"}),
       tag: text({
@@ -184,7 +191,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Korkeat vasket (sylinterimäinen ja kartiomainen)",
         pt: "Metais agudos (cilíndrico e cônico)",
         ja: "高音の金管（円筒管と円すい管）",
-        ko: "높은 금관 (원통형과 원뿔형)"
+        ko: "높은 금관 (원통형과 원뿔형)",
+        hu: "Magas rézfúvós (hengeres és kúpos)"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -207,7 +215,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "e – c³ (soiva)",
         pt: "E3 – C6 (som real)",
         ja: "E3〜C6（実音）",
-        ko: "E3 – C6 (실음)"
+        ko: "E3 – C6 (실음)",
+        hu: "e – c³ (hangzó)"
       }),
       rangeMidi: variants({de: [52, 84]}),
       tuning: text({
@@ -230,7 +239,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Yleensä B- tai C-vireinen",
         pt: "Geralmente em Si♭ ou Dó",
         ja: "多くはB♭管かC管",
-        ko: "대개 B♭조 또는 C조"
+        ko: "대개 B♭조 또는 C조",
+        hu: "Többnyire B vagy C"
       }),
       role: text({
         "de": "Fanfaren, Bigband-Lead & glanzvolle Melodien",
@@ -252,7 +262,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Fanfaarien loisto, big bandin johto ja säteilevät melodiat",
         pt: "Brilho de fanfarra, solos de big band e melodias radiantes",
         ja: "輝くファンファーレ、ビッグバンドのリード、晴れやかな旋律",
-        ko: "팡파르, 빅 밴드 리드, 화려한 선율"
+        ko: "팡파르, 빅 밴드 리드, 화려한 선율",
+        hu: "Fanfárok, big band-vezérszólam és ragyogó dallamok"
       }),
       earTip: text({
         "de": "Die Trompete strahlt hell, scharf und signalhaft; das Flügelhorn klingt bei denselben Tönen spürbar weicher, dunkler und samtiger.",
@@ -274,7 +285,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Trumpetti loistaa kirkkaana, terävänä ja juhlavana; flyygelitorvi kuulostaa täsmälleen samoilla sävelillä selvästi pehmeämmältä, tummemmalta ja samettisemmalta.",
         pt: "O trompete brilha claro, afiado e heroico; nas mesmas notas, o flugelhorn soa bem mais macio, escuro e aveludado.",
         ja: "トランペットは明るく鋭く、堂々と輝きます。フリューゲルホルンは同じ音でも、はっきりとやわらかく、暗く、ビロードのようです。",
-        ko: "트럼펫은 신호처럼 밝고 날카롭게 빛나요. 플뤼겔호른은 같은 음도 훨씬 부드럽고 어둡고 벨벳 같아요."
+        ko: "트럼펫은 신호처럼 밝고 날카롭게 빛나요. 플뤼겔호른은 같은 음도 훨씬 부드럽고 어둡고 벨벳 같아요.",
+        hu: "A trombita világosan, élesen, jelzésszerűen ragyog; a szárnykürt ugyanazokon a hangokon érezhetően lágyabb, sötétebb és bársonyosabb."
       }),
       desc: text({
         "de": "Die Trompete hat auf fast 2/3 ihrer Länge ein eng-zylindrisches Rohr: Das macht den Klang bei Lautstärke scharf, strahlend und trompetend durchsetzungsfähig. Das verwandte <em>Flügelhorn</em> (weit-konisch) hat bei gleichem Tonumfang einen deutlich weicheren, dunkleren Jazz-Balladen-Klang.",
@@ -296,7 +308,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Trumpetin putkesta noin kaksi kolmasosaa pysyy kapeana sylinterinä ennen kuin se levenee – siksi voimakkaat sävelet kuulostavat kirkkailta, purevilta ja sähköisiltä. Sisarsoitin <em>flyygelitorvi</em> levenee koko matkaltaan ja verhoaa samat sävelet jazzballadien tummaan, lämpimään samettiin.",
         pt: "Cerca de dois terços do tubo do trompete são cilíndricos e estreitos antes de se abrir na campana. Por isso, as notas fortes ficam claras, cortantes e elétricas. Seu irmão gêmeo, o <em>flugelhorn</em>, é bem mais cônico de ponta a ponta e envolve as mesmas notas em um veludo quente e escuro de balada de jazz.",
         ja: "トランペットの管は、約3分の2が細い円筒のままで、最後に広がります。そのため、強い音は明るく鋭く、刺激的です。姉妹の<em>フリューゲルホルン</em>は端から端までゆったり広がり、同じ音を、ジャズバラードのような暗く温かい響きで包みます。",
-        ko: "트럼펫은 길이의 거의 3분의 2가 좁은 원통형이에요. 그래서 크게 불면 날카롭고 눈부시게 뚫고 나와요. 친척인 <em>플뤼겔호른</em>(넓은 원뿔형)은 음역은 같지만 훨씬 부드럽고 어두워서 재즈 발라드에 어울려요."
+        ko: "트럼펫은 길이의 거의 3분의 2가 좁은 원통형이에요. 그래서 크게 불면 날카롭고 눈부시게 뚫고 나와요. 친척인 <em>플뤼겔호른</em>(넓은 원뿔형)은 음역은 같지만 훨씬 부드럽고 어두워서 재즈 발라드에 어울려요.",
+        hu: "A trombita csöve a hosszának csaknem 2/3-án szűk és hengeres: ettől hangosan éles, sugárzó és átütő a hangja. A rokon <em>szárnykürt</em> (tágan kúpos) ugyanilyen hangterjedelem mellett jóval lágyabb, sötétebb, jazzballadákhoz illő hangú."
       }),
       demos: [
         {
@@ -320,7 +333,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             fi: "Trumpettifanfaari (säteilevä)",
             pt: "Fanfarra de trompete (radiante)",
             ja: "トランペットのファンファーレ（明るい）",
-            ko: "트럼펫 팡파르 (눈부시게)"
+            ko: "트럼펫 팡파르 (눈부시게)",
+            hu: "Trombitafanfár (ragyogó)"
           }),
           style: "trumpet",
           notes: "C4,G4,C5,E5",
@@ -349,7 +363,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             fi: "Flyygelitorvi (pehmeä ja tumma)",
             pt: "Flugelhorn (macio e escuro)",
             ja: "フリューゲルホルン（やわらかく暗い）",
-            ko: "플뤼겔호른 (부드럽고 어둡게)"
+            ko: "플뤼겔호른 (부드럽고 어둡게)",
+            hu: "Szárnykürt (lágy és sötét)"
           }),
           style: "flugelhorn",
           notes: "C4,G4,C5,E5",
@@ -380,7 +395,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Käyrätorvi (F- / kaksoistorvi)",
         pt: "Trompa (em Fá / trompa dupla Fá–Si♭)",
         ja: "ホルン（F／B♭ダブルホルン）",
-        ko: "호른 (F조 호른 / 더블 호른)"
+        ko: "호른 (F조 호른 / 더블 호른)",
+        hu: "Vadászkürt (F-kürt / duplakürt)"
       }),
       icon: variants({de: "inst-french-horn"}),
       tag: text({
@@ -403,7 +419,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Kapea kartio + käsi kellotorvessa",
         pt: "Tubo cônico estreito + mão na campana",
         ja: "細い円すい管＋ベルの中の手",
-        ko: "좁은 원뿔형 + 벨 속의 손"
+        ko: "좁은 원뿔형 + 벨 속의 손",
+        hu: "Szűk, kúpos + kéz a tölcsérben"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -426,7 +443,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "H₁ – f² (soiva)",
         pt: "B1 – F5 (som real)",
         ja: "B1〜F5（実音）",
-        ko: "B1 – F5 (실음)"
+        ko: "B1 – F5 (실음)",
+        hu: "H₁ – f² (hangzó)"
       }),
       rangeMidi: variants({de: [35, 77]}),
       tuning: text({
@@ -449,7 +467,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "F / B -kaksoistorvi",
         pt: "Trompa dupla em Fá / Si♭",
         ja: "F／B♭ダブルホルン",
-        ko: "F조/B♭조 더블 호른"
+        ko: "F조/B♭조 더블 호른",
+        hu: "F / B duplakürt"
       }),
       role: text({
         "de": "Epische Filmmusik-Melodien & warme Klangbrücke",
@@ -471,7 +490,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Mahtipontiset elokuvateemat ja orkesterin saumaton liima",
         pt: "Temas épicos de cinema e a cola perfeita da orquestra",
         ja: "壮大な映画音楽の主題と、オーケストラをつなぐ響き",
-        ko: "웅장한 영화 음악 선율, 소리를 잇는 따뜻한 다리"
+        ko: "웅장한 영화 음악 선율, 소리를 잇는 따뜻한 다리",
+        hu: "Epikus filmzenei dallamok és meleg hangzó híd"
       }),
       earTip: text({
         "de": "Weit, edel und rund mit weichem Einschwingen – wirkt wie ein goldener Glanz zwischen Holz- und Blechbläsern.",
@@ -493,7 +513,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Avara, ylväs ja pyöreä, aluke avautuu pehmeästi – hohtaa kuin kulta puu- ja vaskipuhaltimien välissä.",
         pt: "Ampla, nobre e redonda, com ataque macio. Brilha como ouro entre madeiras e metais.",
         ja: "広々として気高く、丸い音。やわらかく花開くように鳴り始め、木管と金管の間で金色に輝きます。",
-        ko: "넓고 고귀하고 둥글며 부드럽게 시작해요. 목관과 금관 사이의 금빛 광택 같아요."
+        ko: "넓고 고귀하고 둥글며 부드럽게 시작해요. 목관과 금관 사이의 금빛 광택 같아요.",
+        hu: "Tágas, nemes és kerek, lágy megszólalással – mint aranyló fény a fa- és a rézfúvósok között."
       }),
       desc: text({
         "de": "Entwickelt aus dem rund 3,7 Meter langen Jagdhorn und gewunden aufgewickelt. Weil es überwiegend eng-konisch in den hohen Naturtönen spielt, klingt es edel, weit und rund – es bildet die perfekte klangliche Brücke zwischen Holzbläsern und tiefem Blech. Mit der rechten Hand tief im Schalltrichter lassen sich die Höhen abrunden oder schmetternd <em>stopfen</em> (Cuivré).",
@@ -515,7 +536,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Kehittynyt noin  3,7 m pitkistä, kerälle kierretyistä metsästystorvista. Koska käyrätorvi soi luonnonsävelsarjansa yläpäässä, se saa ylvään, hohtavan pyöreyden, joka liimaa yhteen puupuhaltimet ja raskaat vasket. Oikea käsi kellotorvessa tummentaa sävyä tai vapauttaa metallisen <em>tukitun (stopped/cuivré)</em> särähdyksen.",
         pt: "Descende de trompas de caça enroladas, com cerca de 3,7 m de tubo. Tocar na região alta da série harmônica dá à trompa uma redondeza nobre e luminosa, que une madeiras e metais pesados. Com a mão direita dentro da campana, o som escurece ou ganha o rosnado metálico do <em>bouché/cuivré</em>.",
         ja: "約3.7 mの管を巻いた狩りの角笛から発展しました。倍音列の高いところを使うため、気高く輝く丸い響きになり、木管と重い金管をつなぎます。ベルに入れた右手で、音を暗くしたり、金属的な<em>ゲシュトップト／キュイヴレ</em>の鋭い音を出したりします。",
-        ko: "3.7 m쯤 되는 사냥 나팔에서 발전했고 관을 둥글게 감아 놓았어요. 대부분 좁은 원뿔형 관으로 높은 자연배음을 연주해서 고귀하고 넓고 둥글게 들려요. 그래서 목관악기와 낮은 금관을 완벽하게 이어 줘요. 오른손을 벨 깊숙이 넣어 고음을 부드럽게 하거나 <em>막아서</em>(퀴브레) 금속처럼 쨍하게 울릴 수 있어요."
+        ko: "3.7 m쯤 되는 사냥 나팔에서 발전했고 관을 둥글게 감아 놓았어요. 대부분 좁은 원뿔형 관으로 높은 자연배음을 연주해서 고귀하고 넓고 둥글게 들려요. 그래서 목관악기와 낮은 금관을 완벽하게 이어 줘요. 오른손을 벨 깊숙이 넣어 고음을 부드럽게 하거나 <em>막아서</em>(퀴브레) 금속처럼 쨍하게 울릴 수 있어요.",
+        hu: "A nagyjából 3,7 méter hosszú, feltekert vadászkürtből fejlődött ki. Mivel túlnyomórészt szűken kúpos csővel, a magas természetes hangokon játszik, nemesen, tágasan és kereken szól – tökéletes hangzó híd a fafúvósok és a mély rezek között. A tölcsérbe mélyen betett jobb kézzel a magasak lekerekíthetők, vagy harsogóan <em>fojthatók</em> (cuivré)."
       }),
       demos: [
         {
@@ -539,7 +561,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             fi: "Torvikutsu (kvintti ja terssi)",
             pt: "Chamado de trompa (quinta e terça)",
             ja: "ホルンの呼び声（5度と3度）",
-            ko: "호른 신호 (5도와 3도)"
+            ko: "호른 신호 (5도와 3도)",
+            hu: "Kürthívás (kvint és terc)"
           }),
           style: "horn",
           notes: "F3,C4,F4,A4",
@@ -570,7 +593,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Pasuuna (tenori- ja bassopasuuna)",
         pt: "Trombone (tenor e baixo)",
         ja: "トロンボーン（テナーとバス）",
-        ko: "트롬본 (테너와 베이스)"
+        ko: "트롬본 (테너와 베이스)",
+        hu: "Harsona (tenor- és basszusharsona)"
       }),
       icon: variants({de: "inst-trombone"}),
       tag: text({
@@ -593,7 +617,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Portaaton vetoputki (7 asemaa)",
         pt: "Vara contínua (7 posições)",
         ja: "切れ目のないスライド（7ポジション）",
-        ko: "끊김 없는 슬라이드 (7포지션)"
+        ko: "끊김 없는 슬라이드 (7포지션)",
+        hu: "Fokozatmentes tolócső (7 pozíció)"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -616,7 +641,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "E – f² (kvarttiventtiilillä H₁:een)",
         pt: "E2 – F5 (até B1 com a chave de Fá)",
         ja: "E2〜F5（F管アタッチメントつきはB1まで）",
-        ko: "E2 – F5 (F 어태치먼트로 B1까지)"
+        ko: "E2 – F5 (F 어태치먼트로 B1까지)",
+        hu: "E – f² (kvartszeleppel H₁-ig)"
       }),
       rangeMidi: variants({de: [40, 77]}),
       tuning: text({
@@ -639,7 +665,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Ei-transponoiva, soiva vire (perusääni B)",
         pt: "Não transpositor, som real (fundamental Si♭)",
         ja: "移調しない実音表記（基音はB♭）",
-        ko: "기본 조율은 B♭, 악보는 실음 (이조하지 않음)"
+        ko: "기본 조율은 B♭, 악보는 실음 (이조하지 않음)",
+        hu: "Alaphangolása B, hangzó magasságban írják (nem transzponál)"
       }),
       role: text({
         "de": "Satter Akkordsatz, Glissando & Jazz-Soli",
@@ -661,7 +688,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Täyteläiset sointumatot, sulavat glissandot ja jazzin iskevyys",
         pt: "Acordes cheios, glissandos suaves e punch de jazz",
         ja: "豊かな和音、なめらかなグリッサンド、ジャズの力強さ",
-        ko: "꽉 찬 화음, 글리산도, 재즈 솔로"
+        ko: "꽉 찬 화음, 글리산도, 재즈 솔로",
+        hu: "Telt akkordok, glissando és jazzszólók"
       }),
       earTip: text({
         "de": "Kraftvolle, klare tiefe Mitten – und unverwechselbar, sobald ein stufenloses Zug-Glissando von Ton zu Ton gleitet.",
@@ -683,7 +711,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Voimakas, selkeä vasken alakeskialue – ja erehtymätön heti, kun saumaton glissando liukuu sävelestä toiseen.",
         pt: "Médios-graves potentes e claros, inconfundíveis quando um glissando de vara desliza sem emendas de uma nota a outra.",
         ja: "堂々とした、明るい中低音の金管です。音から音へ切れ目なく滑るスライドのグリッサンドは、すぐにそれとわかります。",
-        ko: "힘차고 또렷한 중저음이에요. 슬라이드가 음에서 음으로 끊김 없이 미끄러지면 바로 알 수 있어요."
+        ko: "힘차고 또렷한 중저음이에요. 슬라이드가 음에서 음으로 끊김 없이 미끄러지면 바로 알 수 있어요.",
+        hu: "Erőteljes, tiszta mélyközép – és összetéveszthetetlen, amint fokozatmentes glissandóval siklik hangról hangra."
       }),
       desc: text({
         "de": "Statt Ventilen verlängert ein leichtgängiger U-Zug das zylindrische Rohr in 7 Halbton-Positionen. Vorteil: Posaunisten können Mikrointervalle völlig rein nach Gehör korrigieren und echte stufenlose <strong>Glissandi</strong> (gleitende Übergänge von Ton zu Ton) spielen.",
@@ -705,7 +734,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Venttiilien sijaan sulava U-muotoinen vetoputki pidentää sylinteriputkea 7 asemassa puolisävelaskelin. Soittaja säätää vireen tarkasti korvakuulolta ja voi soittaa erehtymättömiä, portaattomia <strong>glissandoja</strong>.",
         pt: "Em vez de pistos, uma vara em U alonga o tubo cilíndrico ao longo de 7 posições, separadas por semitons. Quem toca ajusta a afinação só pelo ouvido e pode fazer <strong>glissandos</strong> contínuos inconfundíveis.",
         ja: "バルブの代わりに、なめらかなU字のスライドが、円筒管の長さを7つの半音ポジションで変えます。奏者は耳だけを頼りに音程を細かく整えられ、段差のない独特の<strong>グリッサンド</strong>もできます。",
-        ko: "밸브 대신 잘 미끄러지는 U자 슬라이드가 원통형 관을 반음씩 7개 포지션으로 늘여요. 덕분에 트롬본 연주자는 아주 작은 음정도 귀로 들으며 순정하게 맞추고, 진짜 끊김 없는 <strong>글리산도</strong>(음에서 음으로 미끄러지기)를 연주할 수 있어요."
+        ko: "밸브 대신 잘 미끄러지는 U자 슬라이드가 원통형 관을 반음씩 7개 포지션으로 늘여요. 덕분에 트롬본 연주자는 아주 작은 음정도 귀로 들으며 순정하게 맞추고, 진짜 끊김 없는 <strong>글리산도</strong>(음에서 음으로 미끄러지기)를 연주할 수 있어요.",
+        hu: "Szelepek helyett egy könnyen járó, U alakú tolócső hosszabbítja meg a hengeres csövet 7, félhangonkénti pozícióban. Előnye: a harsonások a mikrohangközöket hallás után teljesen tisztára igazíthatják, és valódi, fokozatmentes <strong>glissandót</strong> (hangról hangra sikló átmenetet) játszhatnak."
       }),
       demos: [
         {
@@ -729,7 +759,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             fi: "Pasuuna (alakeskialue)",
             pt: "Trombone (médios-graves)",
             ja: "トロンボーン（中低音の金管）",
-            ko: "트롬본 (중저음)"
+            ko: "트롬본 (중저음)",
+            hu: "Harsona (mélyközép)"
           }),
           style: "trombone",
           notes: "Bb2,F3,Bb3,D4",
@@ -758,7 +789,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             fi: "Pasuunan glissando (vetoputki)",
             pt: "Glissando de trombone (vara)",
             ja: "トロンボーンのグリッサンド（スライド）",
-            ko: "트롬본 글리산도 (슬라이드)"
+            ko: "트롬본 글리산도 (슬라이드)",
+            hu: "Harsonaglissando (tolócső)"
           }),
           style: "trombone-gliss",
           notes: "F3,Bb3",
@@ -788,7 +820,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Tuuba ja eufonium",
         pt: "Tuba e eufônio",
         ja: "テューバとユーフォニアム",
-        ko: "튜바와 유포니움"
+        ko: "튜바와 유포니움",
+        hu: "Tuba és eufónium"
       }),
       icon: variants({de: "inst-tuba"}),
       tag: text({
@@ -811,7 +844,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Leveän kartion basso",
         pt: "Baixo de tubo cônico largo",
         ja: "太い円すい管の低音",
-        ko: "넓은 원뿔형 베이스"
+        ko: "넓은 원뿔형 베이스",
+        hu: "Tágan kúpos basszus"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -834,7 +868,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "D₁ – f¹ (kontrabassotuuba alkaen B₂)",
         pt: "D1 – F4 (tuba contrabaixo desde B♭0)",
         ja: "D1〜F4（コントラバステューバはB♭0まで）",
-        ko: "D1 – F4 (콘트라베이스 튜바는 B♭0부터)"
+        ko: "D1 – F4 (콘트라베이스 튜바는 B♭0부터)",
+        hu: "D₁ – f¹ (kontrabasszustuba B₂-től)"
       }),
       rangeMidi: variants({de: [26, 65]}),
       tuning: text({
@@ -857,7 +892,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Vireet F, Es, C tai B",
         pt: "Feita em Fá, Mi♭, Dó ou Si♭",
         ja: "F管、E♭管、C管、B♭管",
-        ko: "F조, E♭조, C조, B♭조"
+        ko: "F조, E♭조, C조, B♭조",
+        hu: "F, Esz, C vagy B"
       }),
       role: text({
         "de": "Majestätisches Bassfundament & weicher Tiefenklang",
@@ -879,7 +915,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Majesteettinen pohjapaino ja voinpehmeät matalat harmoniat",
         pt: "Peso grave majestoso e harmonias graves e macias",
         ja: "堂々とした重低音と、とろけるような低音のハーモニー",
-        ko: "위엄 있는 저음의 바탕과 부드럽고 깊은 소리"
+        ko: "위엄 있는 저음의 바탕과 부드럽고 깊은 소리",
+        hu: "Fenséges basszusalap és lágy, mély hangzás"
       }),
       earTip: text({
         "de": "Satt, rund und samtig-tief ohne scharfes Schnarren – trägt das gesamte Blech wie ein weiches Fundament.",
@@ -901,7 +938,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Täysi, pyöreä ja samettisen syvä ilman terävää surinaa – kannattelee koko vaskisektiota kuin pehmeä tyyny.",
         pt: "Cheia, redonda e profunda como veludo, sem zumbido áspero. Sustenta todo o naipe de metais como uma almofada macia.",
         ja: "豊かで丸く、ビロードのように深く、とげがありません。金管全体を、厚いクッションのように支えます。",
-        ko: "꽉 차고 둥글고 벨벳처럼 깊으며 거칠게 떨지 않아요. 금관 전체를 부드러운 바탕처럼 받쳐요."
+        ko: "꽉 차고 둥글고 벨벳처럼 깊으며 거칠게 떨지 않아요. 금관 전체를 부드러운 바탕처럼 받쳐요.",
+        hu: "Telt, kerek és bársonyosan mély, éles berregés nélkül – puha alapként tartja az egész rézkart."
       }),
       desc: text({
         "de": "Rund 3,7 m (F-Tuba) bis 5,5 m (B-Tuba) weit-konisches Messingrohr sorgen für einen erstaunlich warmen, runden und fülligen Bass – völlig ohne das schneidende Scheppern engerer Blechinstrumente. Im Blasorchester liefert die Tuba (oft zusammen mit dem sanft-singenden <em>Euphonium</em>) das tragende Fundament.",
@@ -923,7 +961,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
         fi: "Noin 3,7 m (F-tuuba) – 5,5 m (B-tuuba) lempeästi levenevää kartiomaista messinkiputkea tuottaa hämmästyttävän lämpimän, pyöreän ja pehmeän perustan ilman metallista terävyyttä. Puhallinorkesterissa tuuba ja laulava <em>eufonium</em> muodostavat samettisen alapään.",
         pt: "De cerca de 3,7 m (tuba em Fá) a 5,5 m (tuba em Si♭) de tubo cônico largo resultam em uma base surpreendentemente quente, redonda e macia, sem aspereza metálica. Na banda de música, a tuba e o cantante <em>eufônio</em> (o bombardino) formam o fundo aveludado do grave.",
         ja: "約3.7 m（F管）から5.5 m（B♭管）の、ゆったり広がる太い円すい管が、金属的な鋭さのない、とても温かく丸い土台を作ります。吹奏楽では、テューバと、よく歌う<em>ユーフォニアム</em>が、やわらかな低音を受け持ちます。",
-        ko: "3.7 m(F조 튜바)에서 5.5 m(B♭조 튜바)쯤 되는 넓은 원뿔형 황동관이 놀랄 만큼 따뜻하고 둥글고 풍성한 저음을 내요. 관이 좁은 금관악기처럼 날카롭게 쨍그랑거리지 않아요. 취주악단에서는 튜바가 (부드럽게 노래하는 <em>유포니움</em>과 함께일 때가 많아요) 바탕을 받쳐요."
+        ko: "3.7 m(F조 튜바)에서 5.5 m(B♭조 튜바)쯤 되는 넓은 원뿔형 황동관이 놀랄 만큼 따뜻하고 둥글고 풍성한 저음을 내요. 관이 좁은 금관악기처럼 날카롭게 쨍그랑거리지 않아요. 취주악단에서는 튜바가 (부드럽게 노래하는 <em>유포니움</em>과 함께일 때가 많아요) 바탕을 받쳐요.",
+        hu: "A nagyjából 3,7 m (F-tuba) és 5,5 m (B-tuba) közötti, tágan kúpos sárgarézcső meglepően meleg, kerek és telt basszust ad – teljesen a szűkebb rézfúvósok metsző csörgése nélkül. A fúvószenekarban a tuba (gyakran a szelíden éneklő <em>eufóniummal</em> együtt) adja a hordozó alapot."
       }),
       demos: [
         {
@@ -947,7 +986,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
             fi: "Tuuban perusta (oktaavi + kvintti)",
             pt: "Base de tuba (oitava + quinta)",
             ja: "テューバの土台（オクターブ＋5度）",
-            ko: "튜바의 바탕음 (옥타브 + 5도)"
+            ko: "튜바의 바탕음 (옥타브 + 5도)",
+            hu: "Tubaalap (oktáv + kvint)"
           }),
           style: "tuba",
           notes: "F1,C2,F2",
@@ -979,7 +1019,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
       fi: "Vaskien muuntaminen sordiinoilla kuunteluvertailussa",
       pt: "Como as surdinas transformam os metais: comparação sonora",
       ja: "ミュートで変わる金管の音を聴き比べる",
-      ko: "약음기(뮤트)로 달라지는 소리를 귀로 비교하기"
+      ko: "약음기(뮤트)로 달라지는 소리를 귀로 비교하기",
+      hu: "A hangzás átváltozása hangfogóval (mute), hangzó összehasonlításban"
     }),
     facts: [
       {
@@ -1003,7 +1044,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Straight mute (suora sordiino)",
           pt: "Surdina straight (reta)",
           ja: "ストレートミュート",
-          ko: "스트레이트 뮤트"
+          ko: "스트레이트 뮤트",
+          hu: "Straight mute (egyenes hangfogó)"
         }),
         text: text({
           "de": "Aus Metall oder Fiberglas: filtert die tiefen Anteile heraus und macht Trompete/Posaune metallisch-spitz und scharf (oft im Jazz & bei Schostakowitsch).",
@@ -1025,7 +1067,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Kartiomainen alumiini- tai kuitusordiino: karsii matalat taajuudet ja tekee trumpetista ja pasuunasta kirkkaan, metallisen ja partaveitsenterävän (jazz ja elokuvamusiikki).",
           pt: "Surdina cônica de alumínio ou fibra: tira os graves e deixa trompete e trombone claros, metálicos e afiados (jazz e cinema).",
           ja: "アルミやファイバー製の円すい形のミュートです。低音を減らし、トランペットやトロンボーンを、明るく金属的で鋭い音にします（ジャズや映画音楽）。",
-          ko: "금속이나 유리섬유로 만들어요. 낮은 성분을 걸러서 트럼펫과 트롬본을 금속처럼 뾰족하고 날카롭게 해요(재즈와 쇼스타코비치에 자주 나와요)."
+          ko: "금속이나 유리섬유로 만들어요. 낮은 성분을 걸러서 트럼펫과 트롬본을 금속처럼 뾰족하고 날카롭게 해요(재즈와 쇼스타코비치에 자주 나와요).",
+          hu: "Fémből vagy üvegszálból: kiszűri a mély összetevőket, a trombitát és a harsonát fémesen hegyessé és élessé teszi (gyakori a jazzben és Sosztakovicsnál)."
         })
       },
       {
@@ -1049,7 +1092,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Harmon- / wah-wah-sordiino",
           pt: "Surdina Harmon (wah-wah)",
           ja: "ハーマン（ワウワウ）ミュート",
-          ko: "하몬 / 와와 뮤트"
+          ko: "하몬 / 와와 뮤트",
+          hu: "Harmon / wah-wah mute"
         }),
         text: text({
           "de": "Berühmt durch Miles Davis: verschließt den Schallbecher komplett und lässt den Klang nur durch eine kleine Röhre austreten – intim, näselnd und durch Öffnen/Schließen mit der Hand entsteht der „Wah-Wah“-Effekt.",
@@ -1071,7 +1115,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Miles Davisin tunnetuksi tekemä: sulkee kellotorven tiiviisti, ja vain pieni putki keskellä jää auki – läheinen ja suriseva. Kun kättä liikuttaa putken edessä, syntyy klassinen, ihmisääntä muistuttava ”wah-wah”.",
           pt: "Imortalizada por Miles Davis: veda bem a campana e deixa aberto só um tubinho central. O som fica íntimo e zumbido, e a mão sobre o tubinho cria o clássico efeito vocal “wah-wah”.",
           ja: "マイルス・デイヴィスで有名になりました。ベルをぴったりふさぎ、中央の小さな管だけが開いています。親密でささやくような音になり、管の前で手を動かすと、おなじみの「ワウワウ」という声のような音が生まれます。",
-          ko: "마일스 데이비스로 유명해졌어요. 벨을 완전히 막고 작은 관으로만 소리를 내보내요. 친밀한 콧소리가 나고, 손으로 열고 닫으면 ‘와와’ 효과가 생겨요."
+          ko: "마일스 데이비스로 유명해졌어요. 벨을 완전히 막고 작은 관으로만 소리를 내보내요. 친밀한 콧소리가 나고, 손으로 열고 닫으면 ‘와와’ 효과가 생겨요.",
+          hu: "Miles Davis tette híressé: teljesen elzárja a tölcsért, és a hangot csak egy kis csövön engedi ki – bensőséges, orrhangú, a kézzel nyitva-zárva pedig megszületik a „wah-wah” hatás."
         })
       },
       {
@@ -1095,7 +1140,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Cup mute ja plunger",
           pt: "Surdina cup e plunger",
           ja: "カップミュートとプランジャー",
-          ko: "컵 뮤트와 플런저"
+          ko: "컵 뮤트와 플런저",
+          hu: "Cup mute és plunger"
         }),
         text: text({
           "de": "Ein Becherdämpfer rundet schrille Höhen samtig ab; mit dem <em>Plunger</em> (einfache Gummisaugglocke!) „spricht“ ein Bigband-Bläser förmlich über das Instrument.",
@@ -1117,7 +1163,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Kuppisordiino pyöristää terävyyden savuiseksi pehmeydeksi; big bandin soittajat saavat torvet suorastaan ”puhumaan” avaamalla ja sulkemalla kellotorvea kumisella <em>plungerilla</em>.",
           pt: "A surdina cup arredonda o brilho em uma maciez esfumaçada; na big band, os metais literalmente “falam” quando um <em>plunger</em> de borracha abre e fecha a campana.",
           ja: "カップミュートは、鋭さを丸めて、くすんだやわらかい音にします。ビッグバンドの奏者は、ゴムの<em>プランジャー</em>をベルにかぶせたり開いたりして、楽器に「しゃべらせ」ます。",
-          ko: "컵 뮤트는 날카로운 고음을 벨벳처럼 둥글게 해요. <em>플런저</em>(평범한 고무 뚫어뻥이에요!)를 쓰면 빅 밴드 연주자가 악기로 정말 ‘말’을 해요."
+          ko: "컵 뮤트는 날카로운 고음을 벨벳처럼 둥글게 해요. <em>플런저</em>(평범한 고무 뚫어뻥이에요!)를 쓰면 빅 밴드 연주자가 악기로 정말 ‘말’을 해요.",
+          hu: "A csészés hangfogó bársonyosan lekerekíti a rikító magasakat; a <em>plungerrel</em> (egyszerű gumi vécépumpafej!) a big band fúvósa szinte „beszél” a hangszeren keresztül."
         })
       }
     ],
@@ -1143,7 +1190,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Avoin trumpetti",
           pt: "Trompete aberto",
           ja: "ミュートなしのトランペット",
-          ko: "뮤트 없는 트럼펫"
+          ko: "뮤트 없는 트럼펫",
+          hu: "Trombita hangfogó nélkül"
         }),
         style: "trumpet",
         notes: "G4,C5,E5,G5",
@@ -1172,7 +1220,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Straight mute (terävä)",
           pt: "Surdina straight (afiada)",
           ja: "ストレートミュート（鋭い）",
-          ko: "스트레이트 뮤트 (뾰족하게)"
+          ko: "스트레이트 뮤트 (뾰족하게)",
+          hu: "Straight mute (hegyes)"
         }),
         style: "brass-mute",
         notes: "G4,C5,E5,G5",
@@ -1201,7 +1250,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "brass", {
           fi: "Harmon- / wah-wah-sordiino",
           pt: "Surdina Harmon / wah-wah",
           ja: "ハーマン／ワウワウミュート",
-          ko: "하몬 / 와와 뮤트"
+          ko: "하몬 / 와와 뮤트",
+          hu: "Harmon / wah-wah mute"
         }),
         style: "brass-wah",
         notes: "G4,Bb4,C5,G4",

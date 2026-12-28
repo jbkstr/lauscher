@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜",
-    ko: "안내 • 타브 악보"
+    ko: "안내 • 타브 악보",
+    hu: "Útmutató • Tabulatúra"
   }),
   title: text({
     "de": "So funktioniert „Akkorde im Tab“",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     fi: "Näin ”Soinnut tabulatuurina” toimii",
     pt: "Como funciona “Acordes na tablatura”",
     ja: "「タブ譜のコード」の仕組み",
-    ko: "‘타브 속 코드’는 이렇게 해요"
+    ko: "‘타브 속 코드’는 이렇게 해요",
+    hu: "Így működnek az „Akkordok a tabban”"
   }),
   lead: text({
     "de": "Ein Akkord steht im Tab als Zahlenbild. Hier lernst du, dieses Bild auf einen Blick zu erkennen, statt jede Zahl einzeln zu lesen.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
     fi: "Tabulatuurissa sointu on lukujen kuvio. Täällä opit tunnistamaan sen yhdellä silmäyksellä etkä lue jokaista lukua erikseen.",
     pt: "Na tablatura, um acorde é um desenho de números. Aqui você aprende a reconhecer esse desenho de relance, em vez de ler número por número.",
     ja: "タブ譜では、コードは数字の並びです。数字を1つずつ読むのではなく、並びを一目で見分けられるようになりましょう。",
-    ko: "코드는 타브에서 숫자로 된 그림이에요. 숫자를 하나씩 읽지 않고 그림을 한눈에 알아보는 법을 배워요."
+    ko: "코드는 타브에서 숫자로 된 그림이에요. 숫자를 하나씩 읽지 않고 그림을 한눈에 알아보는 법을 배워요.",
+    hu: "A tabban az akkord egy számkép. Itt megtanulod, hogy ezt a képet egyetlen pillantással felismerd, ne számonként olvasd."
   }),
   sections: html({
     de: `
@@ -648,6 +651,35 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
       <div class="article-highlight-box">
         <h4>코드 하나, 여러 가지 폼</h4>
         <p>코드마다 짚을 수 있는 자리가 여러 군데 있어요. 레벨 1~3에서는 언제나 같은 폼이, 레벨 4에서는 몇몇 코드가 두 자리에서 나와요. 다른 폼은 ‘도구’의 지판에서 찾을 수 있어요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Így zajlik egy kör</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Nézd meg:</strong> az egymás fölötti számokat együtt, az egymás mellettieket egymás után pengeted. Ahol a vonalon nincs szám, az a húr nem szól.</li>
+        <li><strong>2. Hallgasd meg, ha szeretnéd:</strong> az <strong>Akkord meghallgatása</strong> lejátssza a fogást. Így azt is hallod, dúrnak vagy mollnak hangzik-e.</li>
+        <li><strong>3. Válaszolj:</strong> koppints a megfelelő névre. Utána a feladatmező megnevezi a fogás hangjait.</li>
+        <li><strong>4. Hiba:</strong> a feladatmező megmondja, miről ismernéd fel a választott akkordot. <strong>A te választásod</strong> és a <strong>Keresett</strong> gombbal hangzásban is összehasonlíthatod a kettőt.</li>
+      </ul>
+
+      <h3>A négy szint</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint, nyitott fogások:</strong> nyolc fogás üres húrokkal, előbb együtt, aztán hangonként.</li>
+        <li><strong>2. szint, szeptimakkordok:</strong> nyolc nyitott fogás szeptimmel. Ez feszültséget visz a hangzásba.</li>
+        <li><strong>3. szint, felbontva:</strong> az 1. és 2. szint fogásai pengetésmintaként. Rakd össze fejben a számokat újra egyetlen fogássá.</li>
+        <li><strong>4. szint, barré és power chordok:</strong> itt eltolhatod a formát, és a név vele vándorol. A power chordban csak alaphang és kvint van, ezért se nem dúr, se nem moll.</li>
+      </ul>
+
+      <h3>Erre érdemes figyelned</h3>
+      <ul class="article-steps-list">
+        <li><strong>A legalsó szám:</strong> ebben a gyakorlatban minden fogás legmélyebb hangja az alaphang.</li>
+        <li><strong>Ugyanazok a számok, más húrok:</strong> az E-dúr és az a-moll számképe csaknem azonos. Az a-mollnál egy vonallal feljebb van.</li>
+        <li><strong>Dúr vagy moll:</strong> a különbség egyetlen szám, egyetlen bundnyi eltéréssel.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Egy akkord, sok fogás</h4>
+        <p>Minden akkordot több helyen is le lehet fogni. Az 1–3. szinten mindig ugyanazt a fogást látod, a 4. szinten néhány akkordot két helyen is. Továbbiakat az „Eszközök” között, a fogólapon találsz.</p>
       </div>
     `
   })

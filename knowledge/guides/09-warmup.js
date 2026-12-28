@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     fi: "Näin se toimii: Laulaminen",
     pt: "Como funciona • Aquecimento vocal",
     ja: "仕組み • 発声練習",
-    ko: "안내 • 노래"
+    ko: "안내 • 노래",
+    hu: "Útmutató • Éneklés"
   }),
   title: text({
     "de": "So funktioniert das Singen- & Stimmtraining",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     fi: "Näin ohjattu äänenavaus toimii",
     pt: "Como funciona o aquecimento vocal guiado",
     ja: "発声ウォーミングアップの仕組み",
-    ko: "노래와 발성 연습은 이렇게 해요"
+    ko: "노래와 발성 연습은 이렇게 해요",
+    hu: "Így működik az ének- és hangképző gyakorlat"
   }),
   lead: text({
     "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
     fi: "Tehty kuoroharjoituksiin, laulutunneille ja kotiharjoitteluun: valitse yksi 5 äänialasta (SATB) ja käynnistä yksi 7 ohjelmasta – mukana hengityksen tahdittava pallo, elävä koskettimisto ja sävellajin säätö lennossa.",
     pt: "Feito para ensaio de coro, aula de canto e estudo em casa: escolha uma das 5 extensões vocais (SATB) e comece uma das 7 rotinas estruturadas, com guia de respiração, teclado ao vivo e controle imediato da tonalidade.",
     ja: "合唱の練習、歌のレッスン、家での練習のために作られています。5つの声域（混声四部など）から選び、7つのメニューのどれかを始めます。呼吸を導く円、鍵盤の表示、すぐに変えられる調の操作つきです。",
-    ko: "합창 연습, 개인 레슨, 연습 전 준비에 딱 맞아요. 먼저 5가지 음역(SATB) 가운데 하나를 고르고, 짜임새 있는 7가지 프로그램 가운데 하나를 시작하세요. 집중 호흡 연습과 끊김 없는 사이렌부터 음계, 아르페지오, 합창 소리까지 있어요."
+    ko: "합창 연습, 개인 레슨, 연습 전 준비에 딱 맞아요. 먼저 5가지 음역(SATB) 가운데 하나를 고르고, 짜임새 있는 7가지 프로그램 가운데 하나를 시작하세요. 집중 호흡 연습과 끊김 없는 사이렌부터 음계, 아르페지오, 합창 소리까지 있어요.",
+    hu: "Ideális kóruspróbához, magánórához vagy gyakorlás előttre: válassz először egyet az 5 hangterjedelemből (SATB), és indíts el egyet a 7 felépített program közül – az intenzív légzőgyakorlatoktól és a fokozatmentes szirénáktól a skálákig, az arpeggiókig és a kórushangzásig."
   }),
   sections: html({
     de: `
@@ -348,6 +351,20 @@ registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
       <div class="article-highlight-box">
         <h4>실시간 조절 &amp; 건반</h4>
         <p>위쪽에서 언제든지 <strong>음역(SATB)</strong>, <strong>소리</strong>(피아노, 피아노 + 목소리, 목소리), <strong>템포</strong>를 바꿔요. <strong>단계 버튼</strong>으로 원하는 부분으로 바로 건너뛰어요. 아래쪽에서는 연습마다 <strong>‘−1 / +1 반음’</strong>과 <strong>‘다시’</strong>로 바로 맞출 수 있어요. <strong>실시간 건반</strong>에서 기준음을 하나씩 직접 눌러도 돼요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>A 7 program és a 4 szakasz</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 választható program:</strong> időd és célod szerint indítsd el ezek egyikét: <strong>Arpeggio és regisztergyakorlat</strong>, <strong>Skálák (dúr és moll)</strong>, <strong>Légzés és támasz</strong> (4–7–8 ellazulás, Farinelli-légzőlétra 4–10 s, hosszú sziszegő kilégzés 20 s-ig és staccato támaszgyakorlat), <strong>Szirénák és regiszterváltás</strong> (fokozatmentes siklás élő görbével), <strong>Gyors bemelegítés (kb. 3 perc)</strong>, <strong>5 perces teljes beéneklés</strong> vagy <strong>Kóruslégzés és intonáció</strong>.</li>
+        <li><strong>1. szakasz – Légzés és test:</strong> az animált légzőgömb élő másodperc-visszaszámlálással biztosan végigvezet a hasi légzésen, a 4–7–8-on, a Farinelli-fokozáson, a kitartó sziszegésen és a rekeszimpulzusokon.</li>
+        <li><strong>2. szakasz – Rezonancia és szirénák:</strong> szelíd dúdolás / ajakpergetés (<code>mmm / brrr</code>), fokozatmentes <strong>szirénagörbék</strong> (kvint, oktáv, hullámvasút) a simulékony regiszterváltáshoz (passaggio) és sóhajtó ereszkedések nyitják meg lágyan a rezonanciateret.</li>
+        <li><strong>3. és 4. szakasz – Skálák, arpeggiók és kórushangzás:</strong> egész oktávnyi skálák <strong>dúrban, valamint természetes, összhangzatos és dallamos mollban</strong>, továbbá hármashangzat- és oktávarpeggiók lépkednek félhangonként, <strong>középfekvéshez, szopránhoz, althoz, tenorhoz vagy basszushoz</strong> igazítva; ezt magánhangzó-vándorlás (<code>U → O → Á → E → I</code>) és rétegenként felépülő SATB záróakkord követi.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Élő vezérlés és klaviatúra</h4>
+        <p>A felső chipekkel bármikor válthatsz a <strong>hangterjedelem (SATB)</strong>, a <strong>hangzás</strong> (zongora, zongora + énekhang vagy énekhang) és a <strong>tempó</strong> között; a <strong>szakaszgombokkal</strong> célzottan ugorhatsz az egyes részekhez. Alul minden gyakorlat közvetlenül igazítható a <strong>„−1 / +1 félhang”</strong> és az <strong>„Újra”</strong> gombbal – vagy az <strong>élő klaviatúrán</strong> magad is megszólaltathatsz egyes referenciahangokat.</p>
       </div>
     `
   })

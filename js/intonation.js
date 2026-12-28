@@ -247,11 +247,11 @@ function refreshIntonationExerciseLabels(ex) {
 function getIntonationSummaryText(includeCategory = true) {
   const lvl = clampIntonationLevel(state?.settings?.intonationDifficulty);
   const prefix = includeCategory ? tr("Intervalle: Intonation", "Intervals: Intonation") : tr("Intonation", "Intonation");
-  return `${prefix} • ${tr("Stufe", "Level")} ${lvl} (${getIntonationLevelLabel(lvl)})`;
+  return `${prefix} • ${formatLevelName(lvl)} (${getIntonationLevelLabel(lvl)})`;
 }
 
 function getIntonationModuleBadgeText(ex) {
-  return `${tr("Stufe", "Level")} ${ex?.level || 1} • ${getIntonationCentsRangeLabel(ex?.level || 1)}`;
+  return `${formatLevelName(ex?.level || 1)} • ${getIntonationCentsRangeLabel(ex?.level || 1)}`;
 }
 
 // ---------- WIEDERGABE ----------

@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     fi: "Näin se toimii: Kadenssit",
     pt: "Como funciona • Cadências",
     ja: "仕組み • カデンツ",
-    ko: "안내 • 화음 진행"
+    ko: "안내 • 화음 진행",
+    hu: "Útmutató • Kadenciák"
   }),
   title: text({
     "de": "So funktioniert das Kadenz-Training",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     fi: "Näin kadenssiharjoitus toimii",
     pt: "Como funciona o treino de cadências",
     ja: "カデンツの練習の仕組み",
-    ko: "화음 진행 연습은 이렇게 해요"
+    ko: "화음 진행 연습은 이렇게 해요",
+    hu: "Így működik a kadenciagyakorlat"
   }),
   lead: text({
     "de": "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen. Dazu kommen Schlussarten, Modulationen, Jazzverbindungen und Diktate.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
     fi: "Et arvaile irrallisia sointuja, vaan kuulet kokonaisen neljän tahdin sointukulun yhteydessään – sekä <strong>duurissa</strong> että <strong>mollissa</strong> – ja tunnistat kysymysmerkin kohdalta puuttuvan harmonisen tehon. Lisäksi harjoittelet lopukkeita, modulaatioita, jazzin sointukulkuja ja diktaatteja.",
     pt: "Em vez de adivinhar acordes isolados, você ouve uma progressão completa de quatro compassos no contexto, em <strong>maior</strong> e <strong>menor</strong>, e identifica a função harmônica que falta no ponto de interrogação. Também pratica finais de cadência, modulações, progressões de jazz e ditados.",
     ja: "コードを1つだけ当てるのではなく、流れの中で4小節の進行を聴き、<strong>長調</strong>と<strong>短調</strong>の両方で、「？」に入る和音の働きを聴き取ります。終止形、転調、ジャズの進行、聴音も練習できます。",
-    ko: "화음을 하나씩 떼어 짐작하지 않고, <strong>장조</strong>와 <strong>단조</strong>의 네 마디 화음 진행 전체를 흐름 속에서 듣고 물음표 자리의 화음을 알아맞혀요. 종지의 종류, 조바꿈, 재즈 진행, 받아쓰기도 있어요."
+    ko: "화음을 하나씩 떼어 짐작하지 않고, <strong>장조</strong>와 <strong>단조</strong>의 네 마디 화음 진행 전체를 흐름 속에서 듣고 물음표 자리의 화음을 알아맞혀요. 종지의 종류, 조바꿈, 재즈 진행, 받아쓰기도 있어요.",
+    hu: "Itt nem egyes akkordokat találgatsz elszigetelten, hanem teljes, négyütemes akkordmeneteket hallasz összefüggésben – <strong>dúrban</strong> és <strong>mollban</strong> –, és meghatározod a kérdőjelnél keresett akkordfokot. Ehhez jönnek a zárlatok, a modulációk, a jazzmenetek és a diktálások."
   }),
   sections: html({
     de: `
@@ -1088,6 +1091,57 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <div class="article-highlight-box">
         <h4>조절, 듣기만 &amp; 테스트</h4>
         <p>문제 화면 위쪽에서 <strong>조</strong>와 <strong>템포(BPM)</strong>를 골라요. 아래쪽의 <strong>으뜸화음 (I)</strong> / <strong>으뜸화음 (i)</strong>과 <strong>코드 다시 듣기</strong>가 바로 기준을 잡아 줘요. 왼쪽 <strong>반복 재생 버튼</strong>은 끝없이 되풀이하고, 오른쪽 <strong>듣기만</strong>은 자동으로 넘어가요. 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>로 두 화음을 견주어 들을 수 있고, <strong>베이스음 듣기</strong>는 베이스만 들려줘요. <strong>분야별 테스트</strong>에서는 문제마다 기회가 한 번이에요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>A hiányzó akkord megtalálása (dúr és moll)</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Dúr • Keresd az utolsó akkordot</h5>
+          <p>Az 1–3. ütem látható, és megalapozza a dúr hangnemet. Mind a négy ütemet hallod, és meghatározod a <strong>4. ütem</strong> hiányzó akkordját.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Dúr • Véletlen ütem (1–4)</h5>
+          <p>A kérdőjel véletlenszerűen az 1., a 2., a 3. vagy a 4. ütemre vándorol. Akkor is mindig marad egy látható tonika (<strong>I</strong>), ha az 1. ütemet keresed.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Moll • Keresd az utolsó akkordot</h5>
+          <p>Ugyanezek a hallásfeladatok valódi moll hangnemekben (pl. <code>i–iv–V</code>): hallgass meg három ütemnyi összefüggést, és válaszd ki a <strong>4. ütem</strong> hiányzó moll funkcióját.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Moll • Véletlen ütem (1–4)</h5>
+          <p>A kérdőjel valahol az 1–4. ütemben áll; a biztos tájékozódáshoz mindig marad legalább egy látható moll tonika (<strong>i</strong>) a kottában.</p>
+        </div>
+      </div>
+
+      <h3>Nehézségi szintek (dúr és moll)</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint – Alapok (I–V / i–V):</strong> a négy alappillér: dúrban <code>I, IV, V, vi</code>, mollban <code>i, iv, V, VI</code>.</li>
+        <li><strong>2. szint – Diatonikus (ii–vi / ii°–VII):</strong> minden fő fok a hangnem saját hangjaiból (dúrban a <code>ii</code> és a <code>iii</code> is; mollban a <code>ii°, III, v, V, VII</code> is).</li>
+        <li><strong>3. szint – Bővített (V/V / N6):</strong> a <code>V7</code> és a <code>V/V</code> mellékdomináns mellett mollban megjelenik a nápolyi akkord, az <code>N6</code>.</li>
+        <li><strong>4. szint – Jazz és tritónusz (♭II7 / iiø7):</strong> a teljes kör, egészen a tritónuszhelyettesítésig (<code>♭II7</code>) és a moll <code>ii–V</code> menetig (<code>iiø7</code>).</li>
+        <li><strong>5. szint – Fordítások (I⁶, I⁶₄–V, V⁶₅ …):</strong> az akkordot <em>és</em> a helyzetet is meg kell határozni: szextakkordok (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), kvintszextakkordok (<code>ii⁶₅</code>, <code>V⁶₅</code>) és a domináns előtti késleltető kvartszext, az <code>I⁶₄</code> – négyszólamú szerkesztésben, vezetett basszusszólammal (mollban: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
+      </ul>
+
+      <h3>Zárlatok felismerése</h3>
+      <p>Itt a 3. és a 4. ütem rejtve van. Te határozod meg, <strong>hogyan végződik a frázis</strong>. <strong>Egész zárlat</strong> (<code>V → I</code>, megérkezett), <strong>félzárlat</strong> (<code>… → V</code>, nyitott), <strong>álzárlat</strong> (<code>V → vi</code>, illetve <code>V → VI</code>, meglepő) és <strong>plagális zárlat</strong> (<code>IV → I</code>, illetve <code>iv → i</code>, mint egy „ámen”). Az 1. szint egész és félzárlattal kezdődik, a 4. szint mind a négyet vegyíti fordításokkal és késleltető kvartszexttel. Mollban mindig a vezetőhangos dúr domináns szól.</p>
+
+      <h3>Moduláció felismerése</h3>
+      <p>Négy akkord megszilárdítja a kiinduló hangnemet. További négy új hangnembe vezet. C-dúrból a domináns G-dúrba, a szubdomináns F-dúrba, a párhuzamos hangnem a-mollba vezet. A-mollból a célok: e-moll, d-moll és C-dúr. Az utolsó két akkord megerősíti az új tonikát.</p>
+
+      <h3>További gyakorlatok</h3>
+      <ul class="article-steps-list">
+        <li><strong>Zárlatok és akkordok:</strong> a tonika után a zárlatot hallod. Előbb a zárlat fajtáját határozd meg, aztán az akkordokat.</li>
+        <li><strong>Jazz-akkordmenetek:</strong> hallgasd meg a tonikát, majd a menetet. Írd be a hiányzó akkordokat, a <code>ii–V–I</code> menettől a tritónuszhelyettesítésig.</li>
+        <li><strong>Akkordmenet-diktálás:</strong> jegyezz le négyszólamú akkordmeneteket. Kezdetben elegendők a jelek, később jön hozzá a helyzet, a basszus és a felső szólam.</li>
+      </ul>
+
+      <h3>Fokok vagy funkciók?</h3>
+      <p>A fokválasztó fölött (vagy a beállításokban az „Akkordjelölés” alatt) válthatsz a római számok (<code>I – IV – V</code>) és a funkciós jelek között (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, mollban <code>t – s – D</code>). Az alsó indexben álló szám a basszushangot nevezi meg (<code>T₃</code> = terc a basszusban). A haladásod közben változatlan marad.</p>
+
+      <div class="article-highlight-box">
+        <h4>Vezérlés, Csak hallgatás és vizsga</h4>
+        <p>A feladatmező tetején kiválasztod a <strong>hangnemet</strong> és a <strong>tempót (BPM)</strong>. Alul a <strong>Tonika (I)</strong> / <strong>Tonika (i)</strong> és az <strong>Akkord még egyszer</strong> gomb ad közvetlen támpontot; balra az <strong>Ismétlés gomb</strong> kapcsolja be a végtelen ismétlést, jobbra a <strong>Csak hallgatás</strong> az önműködő lejátszást. Tévedés után <strong>A te választásod</strong> és a <strong>Keresett</strong> gombbal összehasonlíthatod a két akkordot, a <strong>Basszushang meghallgatása</strong> pedig csak a basszust játssza le. A <strong>kategóriavizsgában</strong> kérdésenként egy próbálkozásod van.</p>
       </div>
     `
   })

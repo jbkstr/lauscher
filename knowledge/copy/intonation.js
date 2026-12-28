@@ -22,7 +22,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "1. Mitä intonaatio on?",
     pt: "1. O que é afinação?",
     ja: "1. 音の合い具合（イントネーション）とは？",
-    ko: "1. 인토네이션이란?"
+    ko: "1. 인토네이션이란?",
+    hu: "1. Mi az intonáció?"
   }),
   sec1Chip: text({
     "de": "Cent & Feinabstimmung",
@@ -44,7 +45,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Sentit ja hienosäätö",
     pt: "Cents e ajuste fino",
     ja: "セントと細かな調整",
-    ko: "센트와 미세 조정"
+    ko: "센트와 미세 조정",
+    hu: "Cent és finomhangolás"
   }),
   sec1Title: text({
     "de": "Mehr als „richtig oder falsch“ – die Kunst des exakten Treffens",
@@ -66,7 +68,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Enemmän kuin ”oikein tai väärin” – taito osua säveleen puhtaasti",
     pt: "Mais que “certo ou errado”: a arte de acertar a altura com precisão",
     ja: "「合っているか、いないか」だけではない、音を正確に捉える技",
-    ko: "‘맞다, 틀리다’를 넘어, 정확히 맞추는 기술"
+    ko: "‘맞다, 틀리다’를 넘어, 정확히 맞추는 기술",
+    hu: "Több, mint „helyes vagy hibás” – a pontos eltalálás művészete"
   }),
   sec1Lead: text({
     "de": "<strong>Intonation</strong> bedeutet, einen Ton nicht nur ungefähr, sondern im Klangzusammenhang exakt sauber zu treffen – bezogen auf einen Grundton, einen Akkord oder das Ensemble. Feine Abweichungen messen Musiker:innen in <strong>Cent</strong>: 100 Cent sind genau ein Halbton, 1.200 Cent eine Oktave.",
@@ -88,7 +91,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "<strong>Intonaatio</strong> tarkoittaa osumista säveleen täsmälleen oikein musiikillisessa yhteydessä – suhteessa perussäveleen, sointuun tai yhtyeeseen, ei vain yksinään. Muusikot mittaavat pieniä poikkeamia <strong>sentteinä</strong>: 100 senttiä on yksi puolisävelaskel ja 1 200 senttiä yksi oktaavi.",
     pt: "<strong>Afinar</strong> é acertar bem a altura no contexto musical: em relação a uma tônica, a um acorde ou ao conjunto, e não só isoladamente. Pequenos desvios são medidos em <strong>cents</strong>: 100 cents são um semitom, e 1.200 cents, uma oitava.",
     ja: "<strong>イントネーション</strong>とは、音楽の中で音の高さを正確に捉えることです。単独の音としてだけでなく、根音、和音、合奏とのつながりの中で合わせます。細かな高さのずれは<strong>セント</strong>で測ります。100セントが半音1つ、1,200セントが1オクターブです。",
-    ko: "<strong>인토네이션</strong>은 음을 대강 맞추는 것이 아니라, 으뜸음이나 화음, 합주의 울림 속에서 정확히 맞추는 거예요. 작은 차이는 <strong>센트</strong>로 재요. 100센트가 꼭 반음 하나, 1,200센트가 한 옥타브예요."
+    ko: "<strong>인토네이션</strong>은 음을 대강 맞추는 것이 아니라, 으뜸음이나 화음, 합주의 울림 속에서 정확히 맞추는 거예요. 작은 차이는 <strong>센트</strong>로 재요. 100센트가 꼭 반음 하나, 1,200센트가 한 옥타브예요.",
+    hu: "Az <strong>intonáció</strong> azt jelenti, hogy egy hangot nemcsak nagyjából, hanem az együtthangzásban pontosan tisztán találunk el – egy alaphanghoz, egy akkordhoz vagy az együtteshez képest. A finom eltéréseket a zenészek <strong>centben</strong> mérik: 100 cent pontosan egy félhang, 1200 cent egy oktáv."
   }),
   sec1LeftTitle: text({
     "de": "Zu tief (flat, − Cent)",
@@ -110,7 +114,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Liian matala (alavireinen, − senttiä)",
     pt: "Baixo demais (flat, − cents)",
     ja: "低すぎる（−セント）",
-    ko: "너무 낮음 (플랫, − 센트)"
+    ko: "너무 낮음 (플랫, − 센트)",
+    hu: "Túl mély (flat, − cent)"
   }),
   sec1LeftText: text({
     "de": "Klingt matt, schwer oder „hängend“. Im Chor, bei Streichern und Bläsern passiert das oft bei sinkender Körperspannung oder in absteigenden Linien.",
@@ -132,7 +137,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Kuulostaa himmeältä, raskaalta tai ”roikkuvalta”. Kuorossa, jousissa ja puhaltimissa näin käy useimmin, kun hengitystuki heikkenee tai linja laskee.",
     pt: "Soa opaco, pesado ou “caído”. No canto coral, nas cordas e nos sopros, acontece mais quando o apoio respiratório cede ou em linhas descendentes.",
     ja: "鈍く、重く、「ぶら下がった」ように聞こえます。合唱、弦楽器、管楽器では、息の支えがゆるんだときや、下行の旋律で起こりやすくなります。",
-    ko: "흐릿하고 무겁고 처져 들려요. 합창, 현악기, 관악기에서는 몸의 긴장이 풀리거나 멜로디가 내려갈 때 자주 생겨요."
+    ko: "흐릿하고 무겁고 처져 들려요. 합창, 현악기, 관악기에서는 몸의 긴장이 풀리거나 멜로디가 내려갈 때 자주 생겨요.",
+    hu: "Fakó, nehéz vagy „lógó” hangzás. Kórusban, vonósoknál és fúvósoknál gyakran akkor fordul elő, ha enged a testtartás, vagy ereszkedik a dallam."
   }),
   sec1RightTitle: text({
     "de": "Zu hoch (sharp, + Cent)",
@@ -154,7 +160,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Liian korkea (ylävireinen, + senttiä)",
     pt: "Alto demais (sharp, + cents)",
     ja: "高すぎる（＋セント）",
-    ko: "너무 높음 (샵, + 센트)"
+    ko: "너무 높음 (샵, + 센트)",
+    hu: "Túl magas (sharp, + cent)"
   }),
   sec1RightText: text({
     "de": "Klingt eng, gedrückt oder schrill. Entsteht häufig bei zu viel Druck, Luft oder Anspannung – besonders in hohen Lagen und bei lauten Stellen.",
@@ -176,7 +183,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Kuulostaa kireältä, puristetulta tai liian kirkkaalta. Syynä on usein liika jännitys, ilmanpaine tai puristusvoima – etenkin korkealla ja voimakkaasti soitettaessa.",
     pt: "Soa apertado, forçado ou estridente. Costuma vir de excesso de tensão, pressão de ar ou força nos dedos, sobretudo no agudo e em trechos fortes.",
     ja: "締めつけたように、張りつめて、または鋭く聞こえます。力み、息の圧、握る力が強すぎることが多く、特に高い音域や大きな音で起こりやすくなります。",
-    ko: "좁고 눌리고 날카롭게 들려요. 힘이나 숨, 긴장이 지나칠 때 자주 생겨요. 높은 음역과 큰 소리에서 특히 그래요."
+    ko: "좁고 눌리고 날카롭게 들려요. 힘이나 숨, 긴장이 지나칠 때 자주 생겨요. 높은 음역과 큰 소리에서 특히 그래요.",
+    hu: "Szűk, szorított vagy éles hangzás. Gyakran a túl sok nyomás, levegő vagy feszültség okozza – különösen magas fekvésben és hangos részeknél."
   }),
   sec1BtnFlat: text({
     "de": "▶ Zu tief (−25 ct)",
@@ -198,7 +206,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Liian matala (−25 ct)",
     pt: "▶ Baixo demais (−25 ct)",
     ja: "▶ 低すぎる（−25セント）",
-    ko: "▶ 너무 낮음 (−25 ct)"
+    ko: "▶ 너무 낮음 (−25 ct)",
+    hu: "▶ Túl mély (−25 ct)"
   }),
   sec1BtnClean: text({
     "de": "▶ Sauber (0 ct)",
@@ -220,7 +229,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Puhdas (0 ct)",
     pt: "▶ Afinado (0 ct)",
     ja: "▶ 合っている（0セント）",
-    ko: "▶ 정확 (0 ct)"
+    ko: "▶ 정확 (0 ct)",
+    hu: "▶ Tiszta (0 ct)"
   }),
   sec1BtnSharp: text({
     "de": "▶ Zu hoch (+25 ct)",
@@ -242,7 +252,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Liian korkea (+25 ct)",
     pt: "▶ Alto demais (+25 ct)",
     ja: "▶ 高すぎる（+25セント）",
-    ko: "▶ 너무 높음 (+25 ct)"
+    ko: "▶ 너무 높음 (+25 ct)",
+    hu: "▶ Túl magas (+25 ct)"
   }),
   sec2Tag: text({
     "de": "2. Schwebungen hören",
@@ -264,7 +275,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "2. Huojunnan kuuleminen",
     pt: "2. Ouvir batimentos",
     ja: "2. うなりを聴き取る",
-    ko: "2. 맥놀이 듣기"
+    ko: "2. 맥놀이 듣기",
+    hu: "2. A lebegés meghallása"
   }),
   sec2Chip: text({
     "de": "Akustischer Kompass",
@@ -286,7 +298,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Akustinen kompassi",
     pt: "Bússola acústica",
     ja: "耳に備わった羅針盤",
-    ko: "귀에 있는 나침반"
+    ko: "귀에 있는 나침반",
+    hu: "Akusztikus iránytű"
   }),
   sec2Title: text({
     "de": "Warum das Ohr Verstimmungen als „Wabern“ spürt",
@@ -308,7 +321,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Miksi korvasi kuulee epäpuhtaan sävelen ”aaltoiluna”",
     pt: "Por que o ouvido sente notas desafinadas como uma “ondulação”",
     ja: "ずれた音が「ゆらゆら」聞こえる理由",
-    ko: "어긋난 음이 ‘일렁이게’ 느껴지는 까닭"
+    ko: "어긋난 음이 ‘일렁이게’ 느껴지는 까닭",
+    hu: "Miért érzi a fül „hullámzásnak” a hamisságot"
   }),
   sec2Lead: text({
     "de": "Sind zwei Töne minimal gegeneinander verstimmt, verstärken und schwächen sich ihre Schallwellen abwechselnd – ein rhythmisches Pulsieren entsteht: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird das Wogen langsamer und verschwindet schließlich ganz. Wie schnell, hängt auch von der Tonhöhe ab: Bei a¹ (440 Hz) ergeben 30 Cent etwa 8 Schwebungen pro Sekunde, 10 Cent etwa 2,5 – eine Oktave tiefer nur halb so viele.",
@@ -330,7 +344,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Kun kaksi säveltä on hieman eri vireessä, niiden ääniaallot vuoroin vahvistavat ja vaimentavat toisiaan. Syntyy rytmistä sykintää, jota kutsutaan <strong>huojunnaksi</strong>. Mitä kauempana sävelet ovat toisistaan, sitä nopeampaa se on. Kun sävel liukuu vireeseen, aallot hidastuvat ja katoavat tasaiseen hohteeseen. Nopeus riippuu myös sävelkorkeudesta: yksiviivaisen A:n (440 Hz) kohdalla 30 senttiä tuottaa noin 8 huojahdusta sekunnissa ja 10 senttiä noin 2,5 – oktaavia alempana vain puolet siitä.",
     pt: "Quando duas notas estão levemente desafinadas entre si, suas ondas sonoras ora se reforçam, ora se cancelam, criando uma pulsação rítmica chamada <strong>batimento</strong>. Quanto maior a distância, mais rápida a ondulação. Conforme a nota entra na afinação, as ondas ficam mais lentas e somem em um brilho estável. A velocidade também depende da altura: em A4 (440 Hz), 30 cents dão cerca de 8 batimentos por segundo e 10 cents, cerca de 2,5. Uma oitava abaixo, só a metade.",
     ja: "2つの音の高さが少しずれていると、音の波が強め合ったり打ち消し合ったりして、規則的な脈打ちが生まれます。これが<strong>うなり</strong>です。ずれが大きいほど、うなりは速くなります。音が合ってくると、うなりはゆっくりになり、やがて安定した響きに変わります。速さは音の高さによっても違います。A4（440 Hz）では30セントのずれで1秒に約8回、10セントで約2.5回。1オクターブ低いと、その半分になります。",
-    ko: "두 음이 아주 조금 어긋나면 음파가 번갈아 서로 커지게도 하고 작아지게도 해요. 그래서 규칙적으로 울렁이는 <strong>맥놀이</strong>가 생겨요. 차이가 클수록 빠르게 떨려요. 음이 깨끗한 자리에 가까워지면 울렁임이 느려지다가 마침내 사라져요. 얼마나 빠른지는 음높이에도 달려 있어요. A4(440 Hz)에서 30센트는 1초에 약 8번, 10센트는 약 2.5번이에요. 한 옥타브 아래에서는 절반이에요."
+    ko: "두 음이 아주 조금 어긋나면 음파가 번갈아 서로 커지게도 하고 작아지게도 해요. 그래서 규칙적으로 울렁이는 <strong>맥놀이</strong>가 생겨요. 차이가 클수록 빠르게 떨려요. 음이 깨끗한 자리에 가까워지면 울렁임이 느려지다가 마침내 사라져요. 얼마나 빠른지는 음높이에도 달려 있어요. A4(440 Hz)에서 30센트는 1초에 약 8번, 10센트는 약 2.5번이에요. 한 옥타브 아래에서는 절반이에요.",
+    hu: "Ha két hang egy egészen kicsit eltér egymástól, a hanghullámaik felváltva erősítik és gyengítik egymást – ritmikus lüktetés keletkezik: ez a <strong>lebegés</strong>. Minél nagyobb a távolság, annál gyorsabb a vibrálás. Ahogy a hang a tiszta helyére kerül, a hullámzás lelassul, végül teljesen eltűnik. A sebesség a hangmagasságtól is függ: az a¹ hangnál (440 Hz) 30 cent másodpercenként kb. 8 lebegést ad, 10 cent kb. 2,5-öt – egy oktávval mélyebben csak feleannyit."
   }),
   sec2Facts: [
     {
@@ -354,7 +369,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "±30–35 ct (selvä)",
         pt: "±30–35 ct (claro)",
         ja: "±30〜35セント（はっきり）",
-        ko: "±30–35 ct (뚜렷하게)"
+        ko: "±30–35 ct (뚜렷하게)",
+        hu: "±30–35 ct (erős)"
       }),
       desc: text({
         "de": "Schnelles, unruhiges Flirren – leicht zu hören und ideal für den Einstieg.",
@@ -376,7 +392,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Nopeaa, levotonta värinää – helppo huomata ja ihanteellinen aluksi.",
         pt: "Ondulação rápida e inquieta: fácil de notar e ideal para começar.",
         ja: "速く落ち着かないうなり。気づきやすく、始めるのにぴったりです。",
-        ko: "빠르고 어지러운 떨림이에요. 듣기 쉬워서 처음 시작하기에 딱 맞아요."
+        ko: "빠르고 어지러운 떨림이에요. 듣기 쉬워서 처음 시작하기에 딱 맞아요.",
+        hu: "Gyors, nyugtalan vibrálás – könnyen hallható, és ideális kezdésnek."
       })
     },
     {
@@ -400,7 +417,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "±15–20 ct (keskitaso)",
         pt: "±15–20 ct (médio)",
         ja: "±15〜20セント（中くらい）",
-        ko: "±15–20 ct (보통)"
+        ko: "±15–20 ct (보통)",
+        hu: "±15–20 ct (közepes)"
       }),
       desc: text({
         "de": "Klar hörbares Pulsieren wie ein sanftes Tremolo über dem Klang.",
@@ -422,7 +440,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Selvää sykintää, kuin kevyt tremolo äänen päällä.",
         pt: "Pulsação nítida, como um tremolo suave por cima do som.",
         ja: "響きの上にやわらかなトレモロが重なったような、はっきりした脈打ちです。",
-        ko: "소리 위에 부드러운 트레몰로가 얹힌 것처럼 또렷하게 울렁여요."
+        ko: "소리 위에 부드러운 트레몰로가 얹힌 것처럼 또렷하게 울렁여요.",
+        hu: "Tisztán hallható lüktetés, mint egy szelíd tremoló a hangzás fölött."
       })
     },
     {
@@ -446,7 +465,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "±5–10 ct (hieno)",
         pt: "±5–10 ct (fino)",
         ja: "±5〜10セント（細かい）",
-        ko: "±5–10 ct (섬세하게)"
+        ko: "±5–10 ct (섬세하게)",
+        hu: "±5–10 ct (finom)"
       }),
       desc: text({
         "de": "Langsames, träges Wogen – der Feinbereich für Chor, Orchester und Studio.",
@@ -468,7 +488,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Hidasta, laiskaa aaltoilua – kuorojen, orkesterien ja studiotyön tarkkuusalue.",
         pt: "Ondas lentas e preguiçosas: a zona de precisão de coros, orquestras e estúdios.",
         ja: "ゆっくりとした膨らみ。合唱、オーケストラ、スタジオで求められる細かさです。",
-        ko: "느리고 무거운 일렁임이에요. 합창, 오케스트라, 스튜디오에 필요한 섬세한 영역이에요."
+        ko: "느리고 무거운 일렁임이에요. 합창, 오케스트라, 스튜디오에 필요한 섬세한 영역이에요.",
+        hu: "Lassú, lomha hullámzás – a kórus, a zenekar és a stúdió finom tartománya."
       })
     },
     {
@@ -492,7 +513,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "0 ct (lukittunut)",
         pt: "0 ct (encaixado)",
         ja: "0セント（ぴったり）",
-        ko: "0 ct (딱 맞음)"
+        ko: "0 ct (딱 맞음)",
+        hu: "0 ct (a helyén)"
       }),
       desc: text({
         "de": "Ruhiges Leuchten und spürbare Resonanz – der Ton „rastet ein“.",
@@ -514,7 +536,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Rauhallinen hohde ja avoin sointi – sävel ”loksahtaa paikalleen”.",
         pt: "Brilho calmo e ressonância aberta: a nota “encaixa” no lugar.",
         ja: "静かな輝きと、開けた響き。音が「すっとはまり」ます。",
-        ko: "고요하게 빛나고 울림이 몸으로 느껴져요. 음이 ‘딱 맞아떨어져요’."
+        ko: "고요하게 빛나고 울림이 몸으로 느껴져요. 음이 ‘딱 맞아떨어져요’.",
+        hu: "Nyugodt ragyogás és érezhető rezonancia – a hang „a helyére kattan”."
       })
     }
   ],
@@ -538,7 +561,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Nopea värinä (+30 ct)",
     pt: "▶ Ondulação rápida (+30 ct)",
     ja: "▶ 速いうなり（+30セント）",
-    ko: "▶ 빠른 떨림 (+30 ct)"
+    ko: "▶ 빠른 떨림 (+30 ct)",
+    hu: "▶ Erős vibrálás (+30 ct)"
   }),
   sec2BtnSlow: text({
     "de": "▶ Langsames Wogen (+10 ct)",
@@ -560,7 +584,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Hidas aaltoilu (+10 ct)",
     pt: "▶ Ondas lentas (+10 ct)",
     ja: "▶ ゆっくりしたうなり（+10セント）",
-    ko: "▶ 느린 일렁임 (+10 ct)"
+    ko: "▶ 느린 일렁임 (+10 ct)",
+    hu: "▶ Lassú hullámzás (+10 ct)"
   }),
   sec2BtnLocked: text({
     "de": "▶ Eingerastet (0 ct)",
@@ -582,7 +607,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Lukittunut (0 ct)",
     pt: "▶ Encaixado (0 ct)",
     ja: "▶ ぴったり（0セント）",
-    ko: "▶ 딱 맞음 (0 ct)"
+    ko: "▶ 딱 맞음 (0 ct)",
+    hu: "▶ A helyén (0 ct)"
   }),
   sec3Tag: text({
     "de": "3. Reine vs. gleichstufige Stimmung",
@@ -604,7 +630,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "3. Puhdas vai tasavireinen",
     pt: "3. Afinação pura e temperamento igual",
     ja: "3. 純正律と平均律",
-    ko: "3. 순정률과 평균율"
+    ko: "3. 순정률과 평균율",
+    hu: "3. Tiszta és egyenletes hangolás"
   }),
   sec3Chip: text({
     "de": "Warum 5 : 4 einrastet",
@@ -626,7 +653,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Miksi 5 : 4 lukittuu",
     pt: "Por que 5 : 4 se encaixa",
     ja: "5 : 4がぴったりはまる理由",
-    ko: "5 : 4가 딱 맞는 까닭"
+    ko: "5 : 4가 딱 맞는 까닭",
+    hu: "Miért kattan a helyére az 5:4"
   }),
   sec3Title: text({
     "de": "Im Akkord klingt „rein“ anders als am Klavier",
@@ -648,7 +676,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Soinnussa ”puhdas” kuulostaa erilaiselta kuin pianossa",
     pt: "No acorde, “afinado” soa diferente do piano",
     ja: "和音の中の「合っている」は、ピアノとは違う",
-    ko: "화음 속의 ‘순정’은 피아노와 다르게 들려요"
+    ko: "화음 속의 ‘순정’은 피아노와 다르게 들려요",
+    hu: "Az akkordban a „tiszta” mást jelent, mint a zongorán"
   }),
   sec3Lead: text({
     "de": "Ein Klavier nutzt die <strong>gleichstufige Stimmung</strong> (jeder Halbton genau 100 Cent), damit alle 24 Tonarten gleichermaßen funktionieren. Stimmen, Streicher und Bläser können jeden Ton flexibel anpassen und stimmen Akkorde <strong>rein</strong>, sodass sich die Obertöne ohne Schwebung treffen:",
@@ -670,7 +699,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Piano on <strong>tasavireinen</strong> (jokainen puolisävelaskel on täsmälleen 100 senttiä), jotta kaikki 24 sävellajia toimivat yhtä hyvin. Laulajat, jousisoittajat ja puhaltajat voivat säätää jokaista säveltä soiton aikana ja virittää soinnut <strong>puhtaiksi</strong>, jolloin yläsävelet osuvat yhteen ilman huojuntaa:",
     pt: "O piano usa o <strong>temperamento igual</strong> (cada semitom tem exatamente 100 cents), para que as 24 tonalidades funcionem igualmente bem. Vozes, cordas e sopros podem ajustar cada nota ao vivo e afinar acordes em <strong>afinação pura</strong>, de modo que os harmônicos se alinhem sem batimentos:",
     ja: "ピアノは<strong>平均律</strong>（どの半音もちょうど100セント）なので、24の調すべてが同じように使えます。声、弦楽器、管楽器は、音を1つずつその場で調整できるので、倍音がうなりなく重なるよう、和音を<strong>純正律</strong>に合わせられます。",
-    ko: "피아노는 <strong>평균율</strong>을 써요(반음이 모두 꼭 100센트). 그래야 24개 조가 모두 똑같이 통해요. 목소리, 현악기, 관악기는 음을 자유롭게 조절할 수 있어서 화음을 <strong>순정</strong>으로 맞춰요. 그러면 배음이 맥놀이 없이 만나요:"
+    ko: "피아노는 <strong>평균율</strong>을 써요(반음이 모두 꼭 100센트). 그래야 24개 조가 모두 똑같이 통해요. 목소리, 현악기, 관악기는 음을 자유롭게 조절할 수 있어서 화음을 <strong>순정</strong>으로 맞춰요. 그러면 배음이 맥놀이 없이 만나요:",
+    hu: "A zongora <strong>egyenletes hangolást</strong> használ (minden félhang pontosan 100 cent), hogy mind a 24 hangnem egyformán működjön. Az énekhang, a vonósok és a fúvósok minden hangot rugalmasan igazíthatnak, és az akkordokat <strong>tisztán</strong> intonálják, így a felhangok lebegés nélkül találkoznak:"
   }),
   sec3Ratios: [
     {
@@ -694,7 +724,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Oktaavi (2 : 1)",
         pt: "Oitava (2 : 1)",
         ja: "オクターブ（2 : 1）",
-        ko: "옥타브 (2 : 1)"
+        ko: "옥타브 (2 : 1)",
+        hu: "Oktáv (2:1)"
       }),
       offset: "0 ct",
       desc: text({
@@ -717,7 +748,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Sama molemmissa järjestelmissä – täysin tyyni, avoin ja kitkaton.",
         pt: "Idêntica nos dois sistemas: totalmente calma, aberta e sem atrito.",
         ja: "どちらの音律でも同じです。とても静かで、開けて、ぶつかりがありません。",
-        ko: "두 조율에서 똑같아요. 완전히 고요하고 열려 있고 부딪침이 없어요."
+        ko: "두 조율에서 똑같아요. 완전히 고요하고 열려 있고 부딪침이 없어요.",
+        hu: "Mindkét hangolásban azonos – teljesen nyugodt, nyitott, súrlódás nélküli."
       })
     },
     {
@@ -741,7 +773,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Puhdas kvintti (3 : 2)",
         pt: "Quinta justa pura (3 : 2)",
         ja: "純正な5度（3 : 2）",
-        ko: "순정 완전5도 (3 : 2)"
+        ko: "순정 완전5도 (3 : 2)",
+        hu: "Tiszta kvint (3:2)"
       }),
       offset: "+2 ct",
       desc: text({
@@ -764,7 +797,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Vain 2 senttiä suurempi kuin pianossa – jokaisen yhtyeen vakaa selkäranka.",
         pt: "Só 2 cents minúsculos maior que no piano: a espinha dorsal estável de qualquer conjunto.",
         ja: "ピアノよりわずか2セント広いだけ。どんな合奏でも、安定した背骨になります。",
-        ko: "피아노보다 겨우 2센트 넓어요. 합주를 받쳐 주는 안정된 척추예요."
+        ko: "피아노보다 겨우 2센트 넓어요. 합주를 받쳐 주는 안정된 척추예요.",
+        hu: "Csak parányi 2 centtel tágabb, mint a zongorán – az együttes stabil gerince."
       })
     },
     {
@@ -788,7 +822,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Suuri terssi (5 : 4)",
         pt: "Terça maior (5 : 4)",
         ja: "長3度（5 : 4）",
-        ko: "장3도 (5 : 4)"
+        ko: "장3도 (5 : 4)",
+        hu: "Nagy terc (5:4)"
       }),
       offset: "−14 ct",
       desc: text({
@@ -811,7 +846,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Selvästi matalampi kuin pianossa! Duurisoinnussa juuri tämä pieni rentoutuminen luo lämpimän, hohtavan lukittumisen.",
         pt: "Bem mais baixa que no piano! No acorde maior, esse leve relaxamento cria o encaixe quente e luminoso.",
         ja: "ピアノよりはっきり低めです！ 長三和音では、このわずかなゆるみが、温かく輝く一体感を生みます。",
-        ko: "피아노보다 확실히 낮아요! 장화음에서 바로 이것이 따뜻하고 환하게 ‘딱 맞는 느낌’을 만들어요."
+        ko: "피아노보다 확실히 낮아요! 장화음에서 바로 이것이 따뜻하고 환하게 ‘딱 맞는 느낌’을 만들어요.",
+        hu: "Érezhetően mélyebb, mint a zongorán! A dúr akkordban pontosan ez adja a meleg, ragyogó „helyére kattanást”."
       })
     },
     {
@@ -835,7 +871,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Pieni terssi (6 : 5)",
         pt: "Terça menor (6 : 5)",
         ja: "短3度（6 : 5）",
-        ko: "단3도 (6 : 5)"
+        ko: "단3도 (6 : 5)",
+        hu: "Kis terc (6:5)"
       }),
       offset: "+16 ct",
       desc: text({
@@ -858,7 +895,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Selvästi korkeampi kuin pianossa – antaa mollisoinnuille kirkkaan levon sumuisen jännitteen sijaan.",
         pt: "Bem mais alta que no piano: dá aos acordes menores uma calma clara em vez de uma tensão turva.",
         ja: "ピアノよりはっきり高めです。短三和音に、濁った緊張ではなく、澄んだ落ち着きを与えます。",
-        ko: "피아노보다 확실히 높아요. 단화음에 답답한 느낌 대신 맑은 고요를 줘요."
+        ko: "피아노보다 확실히 높아요. 단화음에 답답한 느낌 대신 맑은 고요를 줘요.",
+        hu: "Érezhetően magasabb, mint a zongorán – a moll akkordoknak tompa nyomás helyett világos nyugalmat ad."
       })
     }
   ],
@@ -882,7 +920,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "<strong>Hyvä tietää harjoitellessa:</strong> Intonaatioharjoituksessa ”puhdas” tarkoittaa <em>puhdasta viritystä</em> suhteessa bordunaan tai sointuun – juuri niin kuorot, jousikvartetit ja puhallinyhtyeet virittävät oikeasti.",
     pt: "<strong>Importante para o treino:</strong> no Treino de afinação, a <em>afinação pura</em> em relação ao bordão ou ao acorde conta como “afinado”, do jeito que coros, quartetos de cordas e naipes de sopro afinam na vida real.",
     ja: "<strong>練習のために知っておきたいこと：</strong>「音の合い具合」の練習では、持続音や和音に対して<em>純正な音程</em>が「合っている」とされます。合唱、弦楽四重奏、管楽器のセクションが、実際に合わせるときと同じです。",
-    ko: "<strong>연습할 때 중요한 점:</strong> 그래서 인토네이션 연습에서는 지속음이나 화음에 <em>순정으로</em> 맞은 것을 ‘정확’으로 봐요. 현악기, 관악기, 합창이 실제로 맞추는 방법과 똑같아요."
+    ko: "<strong>연습할 때 중요한 점:</strong> 그래서 인토네이션 연습에서는 지속음이나 화음에 <em>순정으로</em> 맞은 것을 ‘정확’으로 봐요. 현악기, 관악기, 합창이 실제로 맞추는 방법과 똑같아요.",
+    hu: "<strong>Fontos a gyakorlathoz:</strong> az intonációs gyakorlatban ezért a bordunhoz vagy az akkordhoz <em>tisztán hangolt</em> hang számít „tisztának” – pontosan úgy, ahogy a vonósok, a fúvósok és a kórusok a gyakorlatban intonálnak."
   }),
   sec3BtnThirdEt: text({
     "de": "▶ Dur-Terz gleichstufig (+14 ct)",
@@ -904,7 +943,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Suuri terssi tasavireisenä (+14 ct)",
     pt: "▶ 3ª maior no temperamento igual (+14 ct)",
     ja: "▶ 平均律の長3度（+14セント）",
-    ko: "▶ 평균율 장3도 (+14 ct)"
+    ko: "▶ 평균율 장3도 (+14 ct)",
+    hu: "▶ Dúr terc, egyenletes (+14 ct)"
   }),
   sec3BtnThirdJust: text({
     "de": "▶ Dur-Terz rein (5 : 4)",
@@ -926,7 +966,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Suuri terssi puhtaana (5 : 4)",
     pt: "▶ 3ª maior pura (5 : 4)",
     ja: "▶ 純正な長3度（5 : 4）",
-    ko: "▶ 순정 장3도 (5 : 4)"
+    ko: "▶ 순정 장3도 (5 : 4)",
+    hu: "▶ Dúr terc, tiszta (5:4)"
   }),
   sec3BtnChordCompare: text({
     "de": "▶ Dur-Akkord: gleichstufig → rein",
@@ -948,7 +989,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Duurisointu: tasavireinen → puhdas",
     pt: "▶ Acorde maior: temperado → puro",
     ja: "▶ 長三和音：平均律 → 純正律",
-    ko: "▶ 장화음: 평균율 → 순정"
+    ko: "▶ 장화음: 평균율 → 순정",
+    hu: "▶ Dúr akkord: egyenletes → tiszta"
   }),
   sec4Tag: text({
     "de": "4. Intonation im Zusammenklang",
@@ -970,7 +1012,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "4. Intonaatio yhteissoinnissa",
     pt: "4. Afinação conforme o contexto",
     ja: "4. 場面によって変わる音程",
-    ko: "4. 함께 울릴 때의 인토네이션"
+    ko: "4. 함께 울릴 때의 인토네이션",
+    hu: "4. Intonáció az együtthangzásban"
   }),
   sec4Chip: text({
     "de": "Harmonie & Melodie",
@@ -992,7 +1035,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Harmonia ja melodia",
     pt: "Harmonia e melodia",
     ja: "ハーモニーとメロディ",
-    ko: "화성과 멜로디"
+    ko: "화성과 멜로디",
+    hu: "Harmónia és dallam"
   }),
   sec4Title: text({
     "de": "Dieselbe Note braucht je nach Rolle eine andere Feinabstimmung",
@@ -1014,7 +1058,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Sama sävel viritetään eri tavalla sen tehtävän mukaan",
     pt: "A mesma nota pede ajustes finos diferentes conforme o seu papel",
     ja: "同じ音でも、役割によって細かな合わせ方が変わる",
-    ko: "같은 음도 역할에 따라 미세하게 달리 맞춰요"
+    ko: "같은 음도 역할에 따라 미세하게 달리 맞춰요",
+    hu: "Ugyanaz a hang szerepétől függően más finomhangolást kíván"
   }),
   sec4Lead: text({
     "de": "Gute Intonation ist nicht starr – Musizierende balancieren ständig zwischen <strong>vertikalem</strong> (Akkord-) und <strong>horizontalem</strong> (Melodie-)Hören:",
@@ -1036,7 +1081,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Hyvä intonaatio ei ole koskaan jäykkä – muusikot tasapainottavat jatkuvasti <strong>pystysuoraa</strong> (soinnut) ja <strong>vaakasuoraa</strong> (melodia) kuuntelua:",
     pt: "Afinar bem nunca é algo rígido. Quem toca ou canta equilibra o tempo todo a escuta <strong>vertical</strong> (do acorde) e a <strong>horizontal</strong> (da melodia):",
     ja: "よい音程は、決して固定されたものではありません。演奏者は、<strong>縦</strong>（和音）と<strong>横</strong>（旋律）の聴き方をいつも釣り合わせています。",
-    ko: "좋은 인토네이션은 고정되어 있지 않아요. 연주자는 늘 <strong>세로</strong>(화음) 듣기와 <strong>가로</strong>(멜로디) 듣기 사이에서 균형을 잡아요:"
+    ko: "좋은 인토네이션은 고정되어 있지 않아요. 연주자는 늘 <strong>세로</strong>(화음) 듣기와 <strong>가로</strong>(멜로디) 듣기 사이에서 균형을 잡아요:",
+    hu: "A jó intonáció nem merev – a zenélők folyton egyensúlyoznak a <strong>függőleges</strong> (akkordbeli) és a <strong>vízszintes</strong> (dallami) hallás között:"
   }),
   sec4Items: [
     text({
@@ -1059,7 +1105,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>Sointujen terssit (pystysuora):</strong> Laske pitkien duurisointujen suurta terssiä hieman (−14 ct) ja nosta mollisointujen pientä terssiä kevyesti (+16 ct), kunnes värinä katoaa.",
       pt: "<strong>Terças do acorde (vertical):</strong> em acordes sustentados, relaxe um pouco as terças maiores (−14 ct) e eleve de leve as terças menores (+16 ct), até a ondulação sumir.",
       ja: "<strong>和音の第3音（縦）：</strong>のばした長三和音では長3度を少し低め（−14セント）に、短三和音では短3度を少し高め（+16セント）にすると、うなりが消えます。",
-      ko: "<strong>화음의 3음 (세로):</strong> 길게 울리는 장화음에서는 장3도 음을 살짝 낮추고(−14 ct), 단화음에서는 단3도 음을 부드럽게 올려요(+16 ct). 떨림이 사라질 때까지요."
+      ko: "<strong>화음의 3음 (세로):</strong> 길게 울리는 장화음에서는 장3도 음을 살짝 낮추고(−14 ct), 단화음에서는 단3도 음을 부드럽게 올려요(+16 ct). 떨림이 사라질 때까지요.",
+      hu: "<strong>Akkordtercek (függőlegesen):</strong> kitartott dúr akkordokban kissé lazítsd a nagy tercet (−14 ct), moll akkordokban emeld meg finoman a kis tercet (+16 ct), amíg a vibrálás el nem tűnik."
     }),
     text({
       "de": "<strong>Leittöne (horizontal):</strong> In einer Melodie zieht der Leitton (z. B. H vor C) oft ein Stück nach oben zum Zielton – das erhöht die melodische Spannung.",
@@ -1081,7 +1128,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>Johtosävelet (vaakasuora):</strong> Melodiassa johtosävel (esim. H ennen C:tä) nojaa usein hieman ylöspäin kohti kohdesäveltään, mikä lisää ilmeikästä vetoa.",
       pt: "<strong>Sensíveis (horizontal):</strong> em linhas melódicas, a sensível (por exemplo, Si indo para Dó) costuma ficar um pouquinho mais alta, inclinada para a nota de chegada, para aumentar a atração.",
       ja: "<strong>導音（横）：</strong>旋律の中では、導音（Cへ進むBなど）を目標の音へ少し寄せて高めにとると、表情豊かな引力が生まれます。",
-      ko: "<strong>이끎음 (가로):</strong> 멜로디에서 이끎음(예: C 앞의 B)은 흔히 목표 음 쪽으로 조금 올라가요. 그러면 멜로디의 긴장이 커져요."
+      ko: "<strong>이끎음 (가로):</strong> 멜로디에서 이끎음(예: C 앞의 B)은 흔히 목표 음 쪽으로 조금 올라가요. 그러면 멜로디의 긴장이 커져요.",
+      hu: "<strong>Vezetőhangok (vízszintesen):</strong> egy dallamban a vezetőhang (pl. H a C előtt) gyakran kissé felfelé húz a célhanghoz – ez növeli a dallami feszültséget."
     }),
     text({
       "de": "<strong>Grundton &amp; Quinte als Anker:</strong> Bass und Quinte tragen das Fundament. Stehen sie ruhig, finden Terzen und Sexten fast von selbst ihren Platz.",
@@ -1103,7 +1151,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>Pohjasävel ja kvintti ankkureina:</strong> Basso ja kvintti rakentavat harmonian lattian. Kun ne ovat kivenlujasti paikallaan, terssit ja sekstit asettuvat lähes itsestään.",
       pt: "<strong>Fundamental &amp; quinta como âncoras:</strong> o baixo e a quinta formam o chão harmônico. Quando estão firmes, as terças e sextas se encaixam quase sozinhas.",
       ja: "<strong>根音と5度をよりどころに：</strong>バスと5度が、ハーモニーの床を作ります。ここがどっしり安定すれば、3度や6度はほとんど自然にはまります。",
-      ko: "<strong>기준이 되는 근음과 5음:</strong> 베이스와 5음이 바탕을 받쳐요. 이 둘이 고요하면 3도와 6도는 거의 저절로 제자리를 찾아요."
+      ko: "<strong>기준이 되는 근음과 5음:</strong> 베이스와 5음이 바탕을 받쳐요. 이 둘이 고요하면 3도와 6도는 거의 저절로 제자리를 찾아요.",
+      hu: "<strong>Alaphang és kvint mint támpont:</strong> a basszus és a kvint tartja az alapot. Ha ezek nyugodtan állnak, a tercek és a szextek szinte maguktól megtalálják a helyüket."
     }),
     text({
       "de": "<strong>Lautstärke &amp; Lage:</strong> Beim lauter Werden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören.",
@@ -1125,7 +1174,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>Voimakkuus ja korkeus:</strong> Crescendo ja korkeat sävelet nostavat helposti laulajan tai soittimen ylävireiseksi – pysy rentona ja kuuntele alaspäin bassoa.",
       pt: "<strong>Volume &amp; registro:</strong> crescendos e notas agudas facilmente puxam vozes e instrumentos para cima. Mantenha o corpo solto e ouça para baixo, na direção do baixo.",
       ja: "<strong>音量と音域：</strong>クレシェンドや高い音では、声も楽器も高くなりがちです。体の力を抜いて、バスのほうへ耳を向けましょう。",
-      ko: "<strong>크기와 음역:</strong> 소리가 커지거나 높은 음역으로 가면 많은 목소리와 악기가 위로 올라가요. 일부러 힘을 빼고 아래쪽 소리를 들으세요."
+      ko: "<strong>크기와 음역:</strong> 소리가 커지거나 높은 음역으로 가면 많은 목소리와 악기가 위로 올라가요. 일부러 힘을 빼고 아래쪽 소리를 들으세요.",
+      hu: "<strong>Hangerő és fekvés:</strong> hangosodáskor vagy magas fekvésben sok hang és hangszer felfelé csúszik – maradj tudatosan laza, és hallgass lefelé."
     })
   ],
   sec4BtnChordSharp: text({
@@ -1148,7 +1198,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Duurisointu: terssi liian korkea (+18 ct yli puhtaan)",
     pt: "▶ Acorde maior: 3ª alta demais (+18 ct acima da pura)",
     ja: "▶ 長三和音：第3音が高すぎる（純正より+18セント）",
-    ko: "▶ 장화음: 3음이 너무 높음 (순정보다 +18 ct)"
+    ko: "▶ 장화음: 3음이 너무 높음 (순정보다 +18 ct)",
+    hu: "▶ Dúr akkord: túl magas terc (+18 ct a tiszta fölött)"
   }),
   sec4BtnChordJust: text({
     "de": "▶ Dur-Akkord: rein gestimmt",
@@ -1170,7 +1221,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Duurisointu: puhtaaksi viritetty",
     pt: "▶ Acorde maior: afinação pura",
     ja: "▶ 長三和音：純正",
-    ko: "▶ 장화음: 순정 조율"
+    ko: "▶ 장화음: 순정 조율",
+    hu: "▶ Dúr akkord: tisztán hangolva"
   }),
   sec4BtnMinorJust: text({
     "de": "▶ Moll-Akkord: rein gestimmt",
@@ -1192,7 +1244,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "▶ Mollisointu: puhtaaksi viritetty",
     pt: "▶ Acorde menor: afinação pura",
     ja: "▶ 短三和音：純正",
-    ko: "▶ 단화음: 순정 조율"
+    ko: "▶ 단화음: 순정 조율",
+    hu: "▶ Moll akkord: tisztán hangolva"
   }),
   sec5Tag: text({
     "de": "5. Typische Fallen in der Praxis",
@@ -1214,7 +1267,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "5. Käytännön tyypilliset sudenkuopat",
     pt: "5. Armadilhas típicas na prática",
     ja: "5. 演奏で起こりやすい落とし穴",
-    ko: "5. 실제로 자주 빠지는 함정"
+    ko: "5. 실제로 자주 빠지는 함정",
+    hu: "5. Tipikus csapdák a gyakorlatban"
   }),
   sec5Chip: text({
     "de": "Stimme, Streicher, Bläser",
@@ -1236,7 +1290,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Laulu, jouset, puhaltimet",
     pt: "Voz, cordas, sopros",
     ja: "声、弦楽器、管楽器",
-    ko: "목소리, 현악기, 관악기"
+    ko: "목소리, 현악기, 관악기",
+    hu: "Énekhang, vonósok, fúvósok"
   }),
   sec5Title: text({
     "de": "Worauf unterschiedliche Instrumente besonders achten",
@@ -1258,7 +1313,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Mihin eri soittimissa kannattaa kiinnittää huomiota",
     pt: "O que cada instrumento precisa observar",
     ja: "楽器ごとに気をつけること",
-    ko: "악기마다 특히 주의할 점"
+    ko: "악기마다 특히 주의할 점",
+    hu: "Mire figyelnek különösen az egyes hangszerek"
   }),
   sec5Lead: text({
     "de": "Jedes Instrument hat eigene Intonations-Tücken – wer sie kennt, korrigiert blitzschnell nach Gehör:",
@@ -1280,7 +1336,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Jokaisella soittimella on intonaatiossa omat oikkunsa – kun tunnet ne, korjaat kuulemasi hetkessä:",
     pt: "Cada instrumento tem suas manias de afinação. Quem as conhece corrige de ouvido em uma fração de segundo:",
     ja: "どの楽器にも、それぞれ音程の癖があります。知っておけば、耳ですばやく調整できます。",
-    ko: "악기마다 고유한 인토네이션의 함정이 있어요. 알고 있으면 귀로 재빨리 고칠 수 있어요:"
+    ko: "악기마다 고유한 인토네이션의 함정이 있어요. 알고 있으면 귀로 재빨리 고칠 수 있어요:",
+    hu: "Minden hangszernek megvannak a maga intonációs csapdái – aki ismeri őket, hallás után villámgyorsan javít:"
   }),
   sec5Tips: [
     {
@@ -1304,7 +1361,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Laulu ja kuoro",
         pt: "Canto &amp; coro",
         ja: "声・合唱",
-        ko: "노래 &amp; 합창"
+        ko: "노래 &amp; 합창",
+        hu: "Ének és kórus"
       }),
       desc: text({
         "de": "Absteigende Linien und lange Haltetöne sinken oft ab; große Terzen im Schlussakkord dafür lieber entspannt und nicht hochdrücken.",
@@ -1326,7 +1384,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Laskevat fraasit ja pitkät sävelet vajoavat helposti alavireisiksi; päätöksen suuri terssi kannattaa taas pitää rentona eikä puristaa sitä ylävireiseksi.",
         pt: "Frases descendentes e notas longas sustentadas tendem a cair. Já nas terças maiores finais, mantenha a nota relaxada em vez de empurrá-la para cima.",
         ja: "下行の旋律や長くのばす音は、下がりがちです。反対に、最後の長三和音の第3音は、上へ押さずに力を抜いて保ちましょう。",
-        ko: "내려가는 선과 길게 끄는 음은 처지기 쉬워요. 마지막 화음의 장3도 음은 밀어 올리지 말고 편안하게 두는 편이 나아요."
+        ko: "내려가는 선과 길게 끄는 음은 처지기 쉬워요. 마지막 화음의 장3도 음은 밀어 올리지 말고 편안하게 두는 편이 나아요.",
+        hu: "Az ereszkedő dallamok és a hosszú kitartott hangok gyakran lesüllyednek; a záróakkord nagy terceit viszont inkább lazán, felfelé nyomás nélkül énekeld."
       })
     },
     {
@@ -1350,7 +1409,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Jouset (viulu, sello …)",
         pt: "Cordas (violino, violoncelo …)",
         ja: "弦楽器（ヴァイオリン、チェロなど）",
-        ko: "현악기 (바이올린, 첼로 …)"
+        ko: "현악기 (바이올린, 첼로 …)",
+        hu: "Vonósok (hegedű, cselló…)"
       }),
       desc: text({
         "de": "Leere Saiten als reine Quinten-Referenz nutzen und beim Lagenwechsel den Zielton erst innerlich hören, dann greifen.",
@@ -1372,7 +1432,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Käytä vapaita kieliä puhtaiden kvinttien vertailukohtana ja kuule kohdesävel mielessäsi ennen asemanvaihtoa.",
         pt: "Use as cordas soltas como referência de quintas puras e ouça por dentro a nota de chegada antes de mudar de posição.",
         ja: "開放弦を純正な5度の基準にし、ポジションを移る前に、目標の音を心の中で聴きましょう。",
-        ko: "개방현을 순정 완전5도의 기준으로 삼고, 포지션을 옮길 때는 목표 음을 먼저 마음속으로 들은 다음 짚으세요."
+        ko: "개방현을 순정 완전5도의 기준으로 삼고, 포지션을 옮길 때는 목표 음을 먼저 마음속으로 들은 다음 짚으세요.",
+        hu: "Használd az üres húrokat tiszta kvintes viszonyításnak, és fekvésváltáskor előbb belül halld a célhangot, csak aztán fogd le."
       })
     },
     {
@@ -1396,7 +1457,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Puhaltimet (puu- ja vaskipuhaltimet)",
         pt: "Sopros (madeiras &amp; metais)",
         ja: "管楽器（木管・金管）",
-        ko: "관악기 (목관 &amp; 금관)"
+        ko: "관악기 (목관 &amp; 금관)",
+        hu: "Fúvósok (fa és réz)"
       }),
       desc: text({
         "de": "Ansatz, Luftführung und Raumtemperatur verschieben einzelne Töne – regelmäßiges Üben mit Bordun schult den automatischen Ausgleich.",
@@ -1418,7 +1480,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Ansatsi, ilmavirta ja huoneen lämpötila siirtävät yksittäisiä säveliä – kun harjoittelet asteikkoja bordunan päällä, korjaaminen muuttuu refleksiksi.",
         pt: "Embocadura, coluna de ar e temperatura da sala deslocam certas notas. Praticar escalas sobre um bordão cria um reflexo automático de correção.",
         ja: "アンブシュア、息の流れ、室温で、特定の音がずれます。持続音に合わせて音階を練習すると、自然に直せるようになります。",
-        ko: "앙부쉬르, 호흡, 실내 온도에 따라 음 하나하나가 달라져요. 지속음과 함께 꾸준히 연습하면 저절로 맞추게 돼요."
+        ko: "앙부쉬르, 호흡, 실내 온도에 따라 음 하나하나가 달라져요. 지속음과 함께 꾸준히 연습하면 저절로 맞추게 돼요.",
+        hu: "A befúvás, a levegővezetés és a terem hőmérséklete egyes hangokat eltol – a bordunnal való rendszeres gyakorlás megtanít az önkéntelen kiegyenlítésre."
       })
     },
     {
@@ -1442,7 +1505,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Kitara ja nauhat",
         pt: "Violão, guitarra &amp; trastes",
         ja: "ギターとフレット",
-        ko: "기타 &amp; 프렛"
+        ko: "기타 &amp; 프렛",
+        hu: "Gitár és bundok"
       }),
       desc: text({
         "de": "Zu fester Griffdruck oder seitliches Ziehen macht Töne zu hoch; Saiten direkt hinter dem Bundstäbchen mit leichtem Druck greifen.",
@@ -1464,7 +1528,8 @@ registerData("INTONATION_REFERENCE_COPY", {
         fi: "Liian kova painaminen tai kielen vetäminen sivulle nostaa säveltä; paina kieltä aivan nauhan takaa mahdollisimman kevyesti.",
         pt: "Apertar demais ou puxar a corda para o lado deixa a nota alta. Pressione logo atrás do traste, com o mínimo de força.",
         ja: "強く押さえすぎたり、弦を横に引っぱったりすると音が高くなります。フレットのすぐ後ろを、最小限の力で押さえましょう。",
-        ko: "너무 세게 누르거나 줄을 옆으로 당기면 음이 높아져요. 프렛 바로 뒤를 가볍게 누르세요."
+        ko: "너무 세게 누르거나 줄을 옆으로 당기면 음이 높아져요. 프렛 바로 뒤를 가볍게 누르세요.",
+        hu: "A túl erős lefogás vagy az oldalirányú húzás túl magassá teszi a hangot; közvetlenül a bund mögött, enyhe nyomással fogd le a húrt."
       })
     }
   ],
@@ -1488,7 +1553,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "6. Harjoittelun kompassi tarkoille korville",
     pt: "6. Bússola de prática para ouvidos finos",
     ja: "6. 繊細な耳を育てる羅針盤",
-    ko: "6. 섬세한 귀를 위한 연습 나침반"
+    ko: "6. 섬세한 귀를 위한 연습 나침반",
+    hu: "6. Gyakorlási iránytű finom füleknek"
   }),
   sec6Chip: text({
     "de": "Praxis-Strategie",
@@ -1510,7 +1576,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Harjoittelustrategia",
     pt: "Estratégia de treino",
     ja: "練習の進め方",
-    ko: "연습 전략"
+    ko: "연습 전략",
+    hu: "Gyakorlási stratégia"
   }),
   sec6Title: text({
     "de": "In 4 Schritten zu sicherer Intonation",
@@ -1532,7 +1599,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "4 askelta varmaan intonaatioon",
     pt: "4 passos para afinar com segurança",
     ja: "確かな音程への4つの手順",
-    ko: "안정된 인토네이션까지 4단계"
+    ko: "안정된 인토네이션까지 4단계",
+    hu: "4 lépésben a biztos intonációhoz"
   }),
   sec6Lead: text({
     "de": "Intonation ist kein angeborenes Talent, sondern gezielte Gewöhnung – schon wenige Minuten täglich über einem ruhigen Bezugston verändern das Hören spürbar:",
@@ -1554,7 +1622,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Tarkka intonaatio ei ole synnynnäinen lahja, vaan harjoiteltu tottumus. Jo muutama minuutti päivässä vakaata vertailusäveltä vasten terävöittää kuuloasi selvästi:",
     pt: "Ouvir afinação fina não é um dom de nascença: é familiaridade treinada. Poucos minutos por dia com uma referência estável já afiam bastante o ouvido:",
     ja: "細かな音程の感覚は、生まれつきの才能ではなく、練習で身につく慣れです。安定した基準の音に合わせて、1日数分続けるだけで、耳ははっきりと鋭くなります。",
-    ko: "인토네이션은 타고난 재능이 아니라 꾸준한 익숙해짐이에요. 고요한 기준음 위에서 날마다 몇 분만 연습해도 듣는 귀가 확실히 달라져요:"
+    ko: "인토네이션은 타고난 재능이 아니라 꾸준한 익숙해짐이에요. 고요한 기준음 위에서 날마다 몇 분만 연습해도 듣는 귀가 확실히 달라져요:",
+    hu: "Az intonáció nem veleszületett tehetség, hanem célzott hozzászokás – napi néhány perc egy nyugodt viszonyítási hang fölött már érezhetően megváltoztatja a hallást:"
   }),
   sec6Steps: [
     text({
@@ -1577,7 +1646,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>1. Anna perustan asettua ensin:</strong> Kuuntele bordunaa tai sointua hetki ennen kuin arvioit – etsi rauhallista ”lukittumista”, älä irrallista sävelkorkeutta.",
       pt: "<strong>1. Deixe a base assentar primeiro:</strong> absorva o bordão ou o acorde por um momento antes de julgar. Procure a calma do “encaixe”, não uma altura isolada.",
       ja: "<strong>1. まず土台を味わう：</strong>判断する前に、持続音や和音を少しの間聴きましょう。1つの音だけではなく、「すっとはまる」静けさに注目します。",
-      ko: "<strong>1. 먼저 바탕 소리에 잠기기:</strong> 판단하기 전에 지속음이나 화음에 천천히 귀 기울여 보세요. 따로 떨어진 음높이가 아니라 고요하게 ‘딱 맞는’ 느낌을 찾으세요."
+      ko: "<strong>1. 먼저 바탕 소리에 잠기기:</strong> 판단하기 전에 지속음이나 화음에 천천히 귀 기울여 보세요. 따로 떨어진 음높이가 아니라 고요하게 ‘딱 맞는’ 느낌을 찾으세요.",
+      hu: "<strong>1. Előbb hagyd hatni az alapot:</strong> hallgass bele tudatosan a bordunba vagy az akkordba, mielőtt ítélsz – a nyugodt „helyére kattanást” keresd, ne egy elszigetelt hangmagasságot."
     }),
     text({
       "de": "<strong>2. Leise mitsummen:</strong> Bei Unsicherheit zuerst den Bezugston und dann den Zielton kurz mitsummen – oft spürt der Körper sofort, ob der Ton nach oben oder unten will.",
@@ -1599,7 +1669,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>2. Hyräile hiljaa mukana:</strong> Jos olet epävarma, hyräile ensin vertailusävel ja sitten kohdesävel – äänesi tuntee usein heti, haluaako se ylös vai alas.",
       pt: "<strong>2. Murmure baixinho junto:</strong> na dúvida, murmure a referência e depois a nota-alvo. Muitas vezes a voz sente na hora se quer subir ou descer.",
       ja: "<strong>2. 小さくハミングする：</strong>迷ったら、まず基準の音を、次に問題の音をハミングしましょう。上へ動きたいか、下へ動きたいか、声がすぐに感じ取ることがよくあります。",
-      ko: "<strong>2. 작게 함께 흥얼거리기:</strong> 잘 모르겠으면 먼저 기준음을, 그다음 목표 음을 짧게 흥얼거려 보세요. 음이 위로 가고 싶은지 아래로 가고 싶은지 몸이 바로 느낄 때가 많아요."
+      ko: "<strong>2. 작게 함께 흥얼거리기:</strong> 잘 모르겠으면 먼저 기준음을, 그다음 목표 음을 짧게 흥얼거려 보세요. 음이 위로 가고 싶은지 아래로 가고 싶은지 몸이 바로 느낄 때가 많아요.",
+      hu: "<strong>2. Dúdold halkan:</strong> ha bizonytalan vagy, dúdold el röviden előbb a viszonyítási hangot, aztán a célhangot – a tested gyakran azonnal érzi, hogy a hang felfelé vagy lefelé kívánkozik."
     }),
     text({
       "de": "<strong>3. Kopfhörer &amp; mittlere Lautstärke:</strong> Gerade bei ±5–15 Cent sind feine Schwebungen über Kopfhörer deutlich klarer als über kleine Handylautsprecher.",
@@ -1621,7 +1692,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>3. Käytä kuulokkeita kohtuullisella voimakkuudella:</strong> Etenkin ±5–15 sentin erossa hieno huojunta kuuluu kuulokkeilla paljon selvemmin kuin puhelimen pienestä kaiuttimesta.",
       pt: "<strong>3. Use fones em volume moderado:</strong> sobretudo com ±5–15 cents, os batimentos sutis são muito mais claros nos fones do que no alto-falante minúsculo do celular.",
       ja: "<strong>3. ヘッドホンを、ほどよい音量で：</strong>特に±5〜15セントでは、小さなスマートフォンのスピーカーより、ヘッドホンのほうが、かすかなうなりがずっとはっきり聞こえます。",
-      ko: "<strong>3. 헤드폰과 적당한 크기:</strong> ±5–15센트의 섬세한 맥놀이는 작은 휴대폰 스피커보다 헤드폰에서 훨씬 또렷해요."
+      ko: "<strong>3. 헤드폰과 적당한 크기:</strong> ±5–15센트의 섬세한 맥놀이는 작은 휴대폰 스피커보다 헤드폰에서 훨씬 또렷해요.",
+      hu: "<strong>3. Fejhallgató és közepes hangerő:</strong> éppen ±5–15 centnél fejhallgatóval sokkal tisztábban hallod a finom lebegést, mint egy telefon kis hangszóróján."
     }),
     text({
       "de": "<strong>4. Bordun + Trainer kombinieren:</strong> Spiele oder singe langsame Tonleitern zum Werkzeug <em>Bordun &amp; Stimmton</em> und verfeinere dein Urteil im <em>Intonations-Trainer</em> von Stufe 1 bis 5.",
@@ -1643,7 +1715,8 @@ registerData("INTONATION_REFERENCE_COPY", {
       fi: "<strong>4. Yhdistä borduna ja harjoitus:</strong> Soita tai laula hitaita asteikkoja työkalun <em>Borduna ja vertailusävel</em> päälle ja terävöitä sitten arviointikykyäsi <em>intonaatioharjoituksessa</em> tasolta 1 tasolle 5.",
       pt: "<strong>4. Combine o bordão com o treino:</strong> toque ou cante escalas lentas sobre a ferramenta <em>Bordão e nota de referência</em>; depois afie seu julgamento do nível 1 ao 5 no <em>Treino de afinação</em>.",
       ja: "<strong>4. 持続音と練習を組み合わせる：</strong>ツールの<em>持続音と基準音</em>に合わせて、ゆっくり音階を弾くか歌いましょう。そのあと、<em>音の合い具合</em>の練習のレベル1から5で、聴き分ける力を磨きます。",
-      ko: "<strong>4. 지속음과 연습을 함께:</strong> <em>지속음과 기준음</em> 도구에 맞춰 느린 음계를 연주하거나 노래하고, <em>인토네이션 연습</em>의 레벨 1부터 5까지로 귀를 다듬으세요."
+      ko: "<strong>4. 지속음과 연습을 함께:</strong> <em>지속음과 기준음</em> 도구에 맞춰 느린 음계를 연주하거나 노래하고, <em>인토네이션 연습</em>의 레벨 1부터 5까지로 귀를 다듬으세요.",
+      hu: "<strong>4. Bordun és gyakorló együtt:</strong> játssz vagy énekelj lassú skálákat a <em>Bordun és kamarahang</em> eszközhöz, és finomítsd az ítéletedet az <em>intonációs gyakorlatban</em> az 1. szinttől az 5.-ig."
     })
   ],
   sec6JumpIntervals: text({
@@ -1666,7 +1739,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Intervalleihin →",
     pt: "Para Intervalos →",
     ja: "音程へ →",
-    ko: "음정으로 가기 →"
+    ko: "음정으로 가기 →",
+    hu: "Hangközök →"
   }),
   sec6JumpVocals: text({
     "de": "Zu Gesang &amp; Stimme →",
@@ -1688,7 +1762,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Lauluun ja ääneen →",
     pt: "Para Canto &amp; voz →",
     ja: "声と歌へ →",
-    ko: "노래와 목소리로 가기 →"
+    ko: "노래와 목소리로 가기 →",
+    hu: "Ének és hang →"
   }),
   sec6JumpPhysics: text({
     "de": "Zu Physik &amp; Klang →",
@@ -1710,7 +1785,8 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Fysiikkaan ja ääneen →",
     pt: "Para Física &amp; som →",
     ja: "物理と音へ →",
-    ko: "물리와 소리로 가기 →"
+    ko: "물리와 소리로 가기 →",
+    hu: "Fizika és hangzás →"
   }),
   sec6JumpTemperament: text({
     "de": "Artikel: Stimmung &amp; Komma →",
@@ -1732,6 +1808,7 @@ registerData("INTONATION_REFERENCE_COPY", {
     fi: "Artikkeli: Viritys ja komma →",
     pt: "Artigo: Temperamento &amp; coma →",
     ja: "記事：音律とコンマ →",
-    ko: "글: 조율과 콤마 →"
+    ko: "글: 조율과 콤마 →",
+    hu: "Cikk: Hangolás és komma →"
   })
 });

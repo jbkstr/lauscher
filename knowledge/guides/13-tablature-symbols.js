@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜",
-    ko: "안내 • 타브 악보"
+    ko: "안내 • 타브 악보",
+    hu: "Útmutató • Tabulatúra"
   }),
   title: text({
     "de": "So funktionieren „Spielzeichen“",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     fi: "Näin ”Soittomerkit” toimii",
     pt: "Como funciona “Sinais da tablatura”",
     ja: "「奏法記号」の仕組み",
-    ko: "‘타브 기호’는 이렇게 해요"
+    ko: "‘타브 기호’는 이렇게 해요",
+    hu: "Így működnek a „Játékjelek”"
   }),
   lead: text({
     "de": "Zahlen sagen, wo du greifst. Zeichen sagen, wie der Ton gespielt wird. Hier lernst du beide Formen: gedruckt und so, wie sie in Internet-Tabs stehen.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
     fi: "Luvut kertovat, mihin asetat sormesi. Merkit kertovat, miten soitat sävelen. Täällä opit molemmat muodot: painetun ja sen, miltä merkit näyttävät nettitabulatuureissa.",
     pt: "Os números dizem onde tocar. Os sinais dizem como tocar a nota. Aqui você aprende as duas formas: a impressa e a das tablaturas da internet.",
     ja: "数字は押さえる場所を、記号は弾き方を示します。ここでは、印刷譜の形と、ネットのタブ譜での形の両方を覚えます。",
-    ko: "숫자는 어디를 짚는지, 기호는 어떻게 연주하는지 알려 줘요. 여기서는 인쇄된 모양과 인터넷 타브의 모양을 모두 배워요."
+    ko: "숫자는 어디를 짚는지, 기호는 어떻게 연주하는지 알려 줘요. 여기서는 인쇄된 모양과 인터넷 타브의 모양을 모두 배워요.",
+    hu: "A számok megmondják, hol fogj le. A jelek megmondják, hogyan szólaltasd meg a hangot. Itt mindkét formájukat megtanulod: a nyomtatottat és azt, ahogy az internetes tabokban állnak."
   }),
   sections: html({
     de: `
@@ -1048,6 +1051,55 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
       <div class="article-highlight-box">
         <h4>정해진 표준은 없어요</h4>
         <p>타브는 통일되어 있지 않아요. 같은 기호가 다르게 생겼거나 다른 뜻일 수 있어요. 맨 앞이나 끝에 기호 설명이 있을 때가 많고, 그 설명을 따르면 돼요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Így zajlik egy kör</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Olvasd el:</strong> hol egy jelet látsz, és a jelentését keresed, hol fordítva. A <strong>Tipp</strong> gomb segítséget ad.</li>
+        <li><strong>2. Válaszolj:</strong> utána a jel neve megjelenik a feladatmezőben, és hallod, hogyan szól. Előbb mindkettő elárulná a megoldást.</li>
+        <li><strong>3. Hiba:</strong> megtudod, melyik jelhez tartozik a választásod, és újra megpróbálhatod. Később mindkettő visszatér.</li>
+      </ul>
+
+      <h3>1. szint: alapjelek</h3>
+      <ul class="article-steps-list">
+        <li><strong>Üres húr</strong> <code>0</code>: megszólaltatod a húrt lefogás nélkül.</li>
+        <li><strong>Tompított hang</strong> <code>x</code>: a fogó kéz csak érinti a húrt. Kattan, tiszta hang nélkül.</li>
+        <li><strong>Számok egymás fölött:</strong> minden hangot egyszerre pengetsz meg.</li>
+        <li><strong>Ráütés (hammer-on)</strong> <code>5h7</code>: csak az első hangot pengeted meg. A másodikhoz egy fogó ujj rácsap a húrra.</li>
+        <li><strong>Visszapengetés (pull-off)</strong> <code>7p5</code>: elhúzod az ujjad, és a mélyebb hang szól.</li>
+        <li><strong>Csúszás (slide)</strong> <code>5/7</code> és <code>7&#92;5</code>: az ujj a húron a következő bundra csúszik, felfelé vagy lefelé.</li>
+        <li><strong>Nyújtás (bend)</strong> <code>7b8</code>: oldalra húzod a húrt, amíg a hang meg nem emelkedik.</li>
+        <li><strong>Vibrató</strong> <code>7~</code>: a fogó ujj enyhén mozgatja a húrt, a hang remeg.</li>
+      </ul>
+
+      <h3>2. szint: további jelek</h3>
+      <ul class="article-steps-list">
+        <li><strong>Félhangos nyújtás</strong> <code>7b8</code>: a nyílon ½ áll. Egy félhanggal húzod feljebb, annyival, mint egy bund.</li>
+        <li><strong>Egészhangos nyújtás</strong> <code>7b9</code>: a nyílon „full” áll. Egy egészhanggal húzod feljebb, annyival, mint két bund.</li>
+        <li><strong>Nyújtás és visszaengedés</strong> <code>7b9r7</code>: felhúzod, aztán visszaengeded a húrt.</li>
+        <li><strong>Palm mute</strong> <code>PM---</code>: a kézél a húrlábnál lazán a húrokon fekszik. A hang rövid és tompa. A szaggatott vonal mutatja, meddig tart.</li>
+        <li><strong>Let ring</strong> <code>let ring---</code>: a hangok tovább szólnak és átfedik egymást.</li>
+        <li><strong>Üveghang</strong> <code>&lt;12&gt;</code>: pontosan a bundpálca fölött érinted meg a húrt, és nem nyomod le. A hang világos, mint egy harang.</li>
+        <li><strong>Tapping</strong> <code>12t</code>: a pengető kéz egyik ujja a bundra csap.</li>
+        <li><strong>Trilla</strong> <code>5tr7</code>: gyorsan váltogatsz két hang között.</li>
+        <li><strong>Lefelé pengetés</strong> <code>d</code>: lefelé, a föld felé pengetsz. Nyomtatásban a jel szögletes és alul nyitott.</li>
+        <li><strong>Felfelé pengetés</strong> <code>u</code>: felfelé pengetsz. Nyomtatásban a jel olyan, mint egy V.</li>
+        <li><strong>Szám zárójelben</strong> <code>(5)</code>: a hang csak tovább szól, vagy halkan játszod. Hogy melyik érvényes, az a jelmagyarázatban áll.</li>
+      </ul>
+
+      <h3>3. szint: hallás után</h3>
+      <ul class="article-steps-list">
+        <li><strong>Hallgatás:</strong> minden válasz ugyanazon a bundon kezdődik. Figyelj jól, és válaszd ki a megfelelő jelet.</li>
+        <li><strong>Felfelé:</strong> ráütésnél a második hang pengetés nélkül ugrik fel, csúszásnál bundról bundra siklik, nyújtásnál fokozatok nélkül emelkedik.</li>
+        <li><strong>Lefelé:</strong> hallasz egy második pengetést? Akkor két külön megszólaltatásról van szó. Visszapengetésnél a hang közvetlenül leugrik. Csúszásnál röviden hallod a közbülső bundot is.</li>
+        <li><strong>Egyetlen hang:</strong> mozdulatlan marad, remeg, vagy egy-két bundnyit emelkedik?</li>
+        <li><strong>Összehasonlítás:</strong> hiba után <strong>A te választásod</strong> és a <strong>Keresett</strong> gombbal mindkét hangzást lejátszhatod.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Nincs kötelező szabvány</h4>
+        <p>A tabok nem egységesek. Ugyanaz a jel másként is kinézhet, vagy mást is jelenthet. Az elején vagy a végén gyakran van jelmagyarázat, és az érvényes.</p>
       </div>
     `
   })

@@ -93,12 +93,12 @@ function formatHearingComparisonQuality(quality, topic = "majorMinor") {
   if (normalizeHearingComparisonTopic(topic) === "minorMajorThird") {
     return (quality === "major3" || quality === "major") ? tr("Große Terz", "Major 3rd") : tr("Kleine Terz", "Minor 3rd");
   }
-  return quality === "major" ? tr("Dur", "Major", { ja: "メジャー", ko: "메이저" }) : tr("Moll", "Minor", { ja: "マイナー", ko: "마이너" });
+  return quality === "major" ? tr("Dur", "Major", { ja: "メジャー", ko: "메이저", hu: "Dúr" }) : tr("Moll", "Minor", { ja: "マイナー", ko: "마이너", hu: "Moll" });
 }
 
 function formatHearingComparisonRootName(id) {
   const idx = ((Number(id) || 0) % 12 + 12) % 12;
-  const useGerman = ["de", "da", "sv", "no", "fi", "cs"].includes(state.settings?.language) && state.profile?.notation !== "intl";
+  const useGerman = ["de", "da", "sv", "no", "fi", "cs", "hu"].includes(state.settings?.language) && state.profile?.notation !== "intl";
   const names = useGerman ? HEARING_COMPARISON_ROOT_NAMES_DE : HEARING_COMPARISON_ROOT_NAMES_EN;
   return localizeGermanNoteName(names[idx]);
 }
@@ -1142,8 +1142,8 @@ function renderHearingComparison(session) {
   const showChoices = testWaiting || testPlaying || reviewWaiting || reviewPlaying;
   const choicesEnabled = testWaiting || reviewWaiting;
   el("Choices").classList.toggle("hidden", !showChoices);
-  el("Major").textContent = isThirds ? tr("Kleine Terz", "Minor 3rd") : tr("Dur", "Major", { ja: "メジャー", ko: "메이저" });
-  el("Minor").textContent = isThirds ? tr("Große Terz", "Major 3rd") : tr("Moll", "Minor", { ja: "マイナー", ko: "마이너" });
+  el("Major").textContent = isThirds ? tr("Kleine Terz", "Minor 3rd") : tr("Dur", "Major", { ja: "メジャー", ko: "메이저", hu: "Dúr" });
+  el("Minor").textContent = isThirds ? tr("Große Terz", "Major 3rd") : tr("Moll", "Minor", { ja: "マイナー", ko: "마이너", hu: "Moll" });
   el("Major").disabled = el("Minor").disabled = !choicesEnabled;
   el("Choices").setAttribute("aria-hidden", String(!choicesEnabled));
 

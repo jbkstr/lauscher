@@ -24,7 +24,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "1. aste (perussävel)",
       pt: "1º grau (tônica)",
       ja: "第1音（主音）",
-      ko: "제1음 (으뜸음)"
+      ko: "제1음 (으뜸음)",
+      hu: "1. fok (alaphang)"
     }),
     semitones: 0,
     resolvePath: [0],
@@ -48,7 +49,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "On jo mollin toonikalla (Do toistuu ja vahvistaa vakauden)",
       pt: "Já repousa na tônica menor (Do se repete para confirmar a estabilidade)",
       ja: "短調の主音ラに落ち着いています（安定を確かめるため、ラをもう一度鳴らします）",
-      ko: "벌써 단조의 으뜸음 라에 편안히 있어요 (확인하도록 라를 한 번 더 울려요)"
+      ko: "벌써 단조의 으뜸음 라에 편안히 있어요 (확인하도록 라를 한 번 더 울려요)",
+      hu: "Már a moll tonikán nyugszik (a lá megerősítésként még egyszer megszólal)"
     }),
     color: "sage",
     character: text({
@@ -71,7 +73,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Vakava koti, tumma lepopiste",
       pt: "Casa séria, ponto de repouso escuro",
       ja: "まじめな家、暗い落ち着きどころ",
-      ko: "진지한 집, 어두운 쉼터"
+      ko: "진지한 집, 어두운 쉼터",
+      hu: "Komoly otthon, sötét nyugvópont"
     }),
     desc: text({
       "de": "Auch in Moll bleibt Do der Grundton, auf den alles zurückfällt. Der Moll-Dreiklang Do – Me – Sol färbt dieses Zuhause dunkler und ernster als in Dur.",
@@ -93,7 +96,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Myös mollissa Do on perussävel, johon kaikki palaa. Mollikolmisointu Do – Me – Sol värittää tämän kodin tummemmaksi ja vakavammaksi kuin duurissa.",
       pt: "Também em menor, Do é a tônica à qual tudo volta. A tríade menor Do – Me – Sol pinta essa casa com cores mais escuras e sérias que em maior.",
       ja: "短調では、ラがすべての帰り着く主音です。主和音のラ – ド – ミが、この家を長調より暗く、まじめな色に染めます。",
-      ko: "단조에서는 라가 모든 음이 돌아오는 으뜸음이에요. 으뜸화음 라 – 도 – 미가 이 집을 장조보다 어둡고 진지하게 물들여요."
+      ko: "단조에서는 라가 모든 음이 돌아오는 으뜸음이에요. 으뜸화음 라 – 도 – 미가 이 집을 장조보다 어둡고 진지하게 물들여요.",
+      hu: "Mollban a lá az alaphang, amelyre minden visszahull. A moll hármashangzat, a lá – dó – mi, sötétebbre és komolyabbra színezi ezt az otthont, mint dúrban a dó – mi – szó."
     })
   },
   {
@@ -118,7 +122,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "2. aste",
       pt: "2º grau (supertônica)",
       ja: "第2音（上主音）",
-      ko: "제2음"
+      ko: "제2음",
+      hu: "2. fok"
     }),
     semitones: 2,
     resolvePath: [2, 0],
@@ -142,7 +147,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Purkautuu alas toonikalle: Re → Do",
       pt: "Resolve descendo até a tônica: Re → Do",
       ja: "主音へ下行して解決：シ → ラ",
-      ko: "으뜸음으로 내려가며 해결: 시 → 라"
+      ko: "으뜸음으로 내려가며 해결: 시 → 라",
+      hu: "Oldás lefelé a tonikára: Ti → Lá"
     }),
     color: "peach",
     character: text({
@@ -165,7 +171,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Levoton, etsivä, kuin huokaus",
       pt: "Inquieto, à procura, como um suspiro",
       ja: "落ち着かない、探すよう、ため息のよう",
-      ko: "불안하고, 찾는 듯하고, 한숨 같음"
+      ko: "불안하고, 찾는 듯하고, 한숨 같음",
+      hu: "Nyugtalan, kereső, mint egy sóhaj"
     }),
     desc: text({
       "de": "Re liegt einen Ganzton über Do. Weil direkt darüber das tiefere Me folgt, wirkt Re in Moll enger und unruhiger – es sinkt zurück ins Do.",
@@ -187,7 +194,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Re on kokosävelaskeleen Do:n yläpuolella. Koska matala Me on heti sen yläpuolella, Re tuntuu mollissa tiukemmalta ja levottomammalta – se vajoaa takaisin Do:hon.",
       pt: "Re fica um tom acima de Do. Como o Me, mais baixo que o Mi, está logo acima, Re soa mais apertado e inquieto em menor e desce de volta para Do.",
       ja: "シは、主音ラの全音上にあります。すぐ半音上にドがあるので、長調の第2音より窮屈で落ち着かなく感じられ、ラへ沈んで戻ります。",
-      ko: "시는 으뜸음 라보다 온음 위에 있어요. 바로 반음 위에 도가 있어서 장조의 제2음보다 좁고 불안하게 느껴져요. 그래서 다시 라로 가라앉아요."
+      ko: "시는 으뜸음 라보다 온음 위에 있어요. 바로 반음 위에 도가 있어서 장조의 제2음보다 좁고 불안하게 느껴져요. 그래서 다시 라로 가라앉아요.",
+      hu: "A ti egy egészhanggal van a lá fölött. Mivel közvetlenül fölötte, csak félhangnyira ott a dó, mollban a 2. fok szűkebbnek és nyugtalanabbnak hat – visszahull a lára."
     })
   },
   {
@@ -212,7 +220,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "♭3. aste (pieni terssi)",
       pt: "♭3º grau (terça menor)",
       ja: "第3音（短3度）",
-      ko: "♭제3음 (단3도)"
+      ko: "♭제3음 (단3도)",
+      hu: "♭3. fok (moll terc)"
     }),
     semitones: 3,
     resolvePath: [3, 2, 0],
@@ -236,7 +245,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Astelee asteikkoa alas: Me → Re → Do",
       pt: "Desce pela escala: Me → Re → Do",
       ja: "音階を下行：ド → シ → ラ",
-      ko: "음계를 따라 내려가며 해결: 도 → 시 → 라"
+      ko: "음계를 따라 내려가며 해결: 도 → 시 → 라",
+      hu: "Oldás lefelé a skálán: Dó → Ti → Lá"
     }),
     color: "lilac",
     character: text({
@@ -259,7 +269,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Kaihoisa, tumma ja lämmin, mietteliäs",
       pt: "Melancólico, escuro e quente, pensativo",
       ja: "哀愁のある、暗く温かい、もの思いにふけるよう",
-      ko: "쓸쓸하고, 어둡고 따뜻하며, 생각에 잠긴 듯함"
+      ko: "쓸쓸하고, 어둡고 따뜻하며, 생각에 잠긴 듯함",
+      hu: "Melankolikus, sötéten meleg, elgondolkodó"
     }),
     desc: text({
       "de": "Me ist die kleine Terz und macht die Tonart zu Moll – genau einen Halbton tiefer als Mi in Dur. Dieser eine Ton färbt den ganzen Klang traurig oder nachdenklich.",
@@ -281,7 +292,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Me on se pieni terssi, joka tekee sävellajista mollin – täsmälleen puolisävelaskelen duurin Mi:n alapuolella. Tämä yksi sävel värittää koko soinnin surulliseksi tai mietteliääksi.",
       pt: "Me é a terça menor, que faz a tonalidade ser menor: exatamente um semitom abaixo do Mi em maior. Essa única nota dá a todo o som uma cor triste ou pensativa.",
       ja: "ドは、主音ラから短3度上の音で、この調を短調にしている音です。長調の第3音よりちょうど半音低く、この1音だけで、全体が悲しく、もの思いにふけるような色になります。",
-      ko: "도는 으뜸음 라보다 단3도 위에 있고, 이 조를 단조로 만드는 음이에요. 장조의 제3음보다 꼭 반음 낮아요. 이 한 음이 소리 전체를 슬프거나 생각에 잠긴 듯 물들여요."
+      ko: "도는 으뜸음 라보다 단3도 위에 있고, 이 조를 단조로 만드는 음이에요. 장조의 제3음보다 꼭 반음 낮아요. 이 한 음이 소리 전체를 슬프거나 생각에 잠긴 듯 물들여요.",
+      hu: "A dó itt a kis terc, és ettől moll a hangnem – pontosan egy félhanggal mélyebb, mint a dúr nagy terce ugyanarról az alaphangról. Ez az egyetlen hang szomorúra vagy elgondolkodóra színezi az egész hangzást."
     })
   },
   {
@@ -306,7 +318,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "4. aste (subdominantti)",
       pt: "4º grau (subdominante)",
       ja: "第4音（下属音）",
-      ko: "제4음 (완전4도)"
+      ko: "제4음 (완전4도)",
+      hu: "4. fok (kvart)"
     }),
     semitones: 5,
     resolvePath: [5, 3, 2, 0],
@@ -330,7 +343,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Purkautuu alas toonikalle: Fa → Me → Re → Do",
       pt: "Resolve descendo até a tônica: Fa → Me → Re → Do",
       ja: "主音へ下行して解決：レ → ド → シ → ラ",
-      ko: "으뜸음으로 내려가며 해결: 레 → 도 → 시 → 라"
+      ko: "으뜸음으로 내려가며 해결: 레 → 도 → 시 → 라",
+      hu: "Oldás lefelé a tonikára: Ré → Dó → Ti → Lá"
     }),
     color: "peach",
     character: text({
@@ -353,7 +367,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Raskas, surumielinen, alaspäin vetävä",
       pt: "Pesado, lamentoso, puxado para baixo",
       ja: "重い、悲しげ、下へ引かれる",
-      ko: "무겁고, 탄식하는 듯하고, 아래로 끌림"
+      ko: "무겁고, 탄식하는 듯하고, 아래로 끌림",
+      hu: "Súlyos, panaszos, lefelé húzó"
     }),
     desc: text({
       "de": "Fa liegt in Moll einen Ganzton über Me. Er trägt die Moll-Subdominante (iv) und sinkt über Me und Re zurück nach Do.",
@@ -375,7 +390,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Mollissa Fa on kokosävelaskeleen Me:n yläpuolella. Se kannattelee mollisubdominanttia (iv) ja vajoaa Me:n ja Re:n kautta takaisin Do:hon.",
       pt: "Em menor, Fa fica um tom acima de Me. Ele sustenta a subdominante menor (iv) e desce por Me e Re de volta a Do.",
       ja: "短調では、レはドの全音上にあります。短調のサブドミナント（iv）を支え、ドとシを通ってラへ沈んでいきます。",
-      ko: "단조에서 레는 도보다 온음 위에 있어요. 단조의 버금딸림화음(iv)을 받치고, 도와 시를 지나 라로 가라앉아요."
+      ko: "단조에서 레는 도보다 온음 위에 있어요. 단조의 버금딸림화음(iv)을 받치고, 도와 시를 지나 라로 가라앉아요.",
+      hu: "A ré mollban egy egészhanggal van a dó fölött. Ő hordozza a moll szubdominánst (iv), és a dón meg a tin át hull vissza a lára."
     })
   },
   {
@@ -400,7 +416,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "5. aste (dominantti)",
       pt: "5º grau (dominante)",
       ja: "第5音（属音）",
-      ko: "제5음 (완전5도)"
+      ko: "제5음 (완전5도)",
+      hu: "5. fok (kvint)"
     }),
     semitones: 7,
     resolvePath: [7, 8, 10, 12],
@@ -424,7 +441,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Nousee ylös ylemmälle toonikalle: Sol → Le → Te → Do",
       pt: "Sobe até a tônica aguda: Sol → Le → Te → Do",
       ja: "上の主音へ上行：ミ → ファ → ソ → ラ",
-      ko: "위의 으뜸음으로 올라가며 해결: 미 → 파 → 솔 → 라"
+      ko: "위의 으뜸음으로 올라가며 해결: 미 → 파 → 솔 → 라",
+      hu: "Oldás felfelé a felső tonikára: Mi → Fá → Szó → Lá"
     }),
     color: "sage",
     character: text({
@@ -447,7 +465,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Vakaa, avoin, toinen ankkuri",
       pt: "Estável, aberto, segunda âncora",
       ja: "安定した、開けた、第2のよりどころ",
-      ko: "안정되고, 열려 있음. 두 번째 닻"
+      ko: "안정되고, 열려 있음. 두 번째 닻",
+      hu: "Szilárd, nyitott, második horgony"
     }),
     desc: text({
       "de": "Die Quinte ist in Dur und Moll gleich. Ab Sol zieht die Linie durch die obere Hälfte der Moll-Tonleiter hinauf zum hohen Do.",
@@ -469,7 +488,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Kvintti on duurissa ja mollissa sama. Sol:sta linja nousee molliasteikon yläosan kautta korkeaan Do:hon.",
       pt: "A quinta é igual em maior e menor. De Sol, a linha sobe pela metade superior da escala menor até o Do agudo.",
       ja: "主音から5度上という関係は、長調でも短調でも同じです。ミからは、短音階の上半分を通って、高いラまで上がります。",
-      ko: "으뜸음에서 완전5도 위라는 관계는 장조와 단조가 같아요. 미부터는 단음계의 위쪽 절반을 지나 높은 라까지 올라가요."
+      ko: "으뜸음에서 완전5도 위라는 관계는 장조와 단조가 같아요. 미부터는 단음계의 위쪽 절반을 지나 높은 라까지 올라가요.",
+      hu: "A kvint ugyanakkora dúrban és mollban. A mitől a dallamvonal a moll skála felső felén át a magas láig emelkedik."
     })
   },
   {
@@ -494,7 +514,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "♭6. aste (pieni seksti)",
       pt: "♭6º grau (sexta menor)",
       ja: "第6音（短6度）",
-      ko: "♭제6음 (단6도)"
+      ko: "♭제6음 (단6도)",
+      hu: "♭6. fok (kis szext)"
     }),
     semitones: 8,
     resolvePath: [8, 10, 12],
@@ -518,7 +539,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Nousee ylös ylemmälle toonikalle: Le → Te → Do",
       pt: "Sobe até a tônica aguda: Le → Te → Do",
       ja: "上の主音へ上行：ファ → ソ → ラ",
-      ko: "위의 으뜸음으로 올라가며 해결: 파 → 솔 → 라"
+      ko: "위의 으뜸음으로 올라가며 해결: 파 → 솔 → 라",
+      hu: "Oldás felfelé a felső tonikára: Fá → Szó → Lá"
     }),
     color: "lilac",
     character: text({
@@ -541,7 +563,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Kaipaava, kipeä, dramaattinen",
       pt: "Saudoso, dolorido, dramático",
       ja: "あこがれるよう、痛切、劇的",
-      ko: "그립고, 아프고, 극적임"
+      ko: "그립고, 아프고, 극적임",
+      hu: "Vágyakozó, fájdalmas, drámai"
     }),
     desc: text({
       "de": "Le liegt nur einen Halbton über Sol und zieht deshalb stark zurück nach unten (Le → Sol) – typisch für klagende Moll-Melodien. Hier hörst du den Weg nach oben über Te zum hohen Do.",
@@ -563,7 +586,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Le on vain puolisävelaskeleen Sol:n yläpuolella, joten se vetää voimakkaasti takaisin alas (Le → Sol) – tyypillistä surullisille mollimelodioille. Tässä kuulet tien ylöspäin Te:n kautta korkeaan Do:hon.",
       pt: "Le fica só um semitom acima de Sol e por isso puxa com força de volta para baixo (Le → Sol), típico de melodias menores lamentosas. Aqui você ouve o caminho para cima, por Te, até o Do agudo.",
       ja: "ファはミのわずか半音上なので、下へ強く引かれます（ファ → ミ）。悲しげな短調のメロディによく見られる動きです。ここでは、ソを通って高いラへ上がる道を聴きます。",
-      ko: "파는 미보다 반음 하나만 높아서 아래로 세게 끌려요(파 → 미). 슬픈 단조 멜로디에 흔한 움직임이에요. 여기서는 솔을 지나 높은 라로 올라가는 길을 들어요."
+      ko: "파는 미보다 반음 하나만 높아서 아래로 세게 끌려요(파 → 미). 슬픈 단조 멜로디에 흔한 움직임이에요. 여기서는 솔을 지나 높은 라로 올라가는 길을 들어요.",
+      hu: "A fá csak egy félhanggal van a mi fölött, ezért erősen visszahúz lefelé (Fá → Mi) – a panaszos moll dallamok jellegzetessége. Itt a felfelé vezető utat hallod, a szón át a magas láig."
     })
   },
   {
@@ -588,7 +612,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "♭7. aste (pieni septimi)",
       pt: "♭7º grau (sétima menor)",
       ja: "第7音（短7度）",
-      ko: "♭제7음 (단7도)"
+      ko: "♭제7음 (단7도)",
+      hu: "♭7. fok (kis szeptim)"
     }),
     semitones: 10,
     resolvePath: [10, 12],
@@ -612,7 +637,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Purkautuu ylös ylemmälle toonikalle: Te → Do",
       pt: "Resolve subindo para a tônica aguda: Te → Do",
       ja: "上の主音へ上行して解決：ソ → ラ",
-      ko: "위의 으뜸음으로 올라가며 해결: 솔 → 라"
+      ko: "위의 으뜸음으로 올라가며 해결: 솔 → 라",
+      hu: "Oldás felfelé a felső tonikára: Szó → Lá"
     }),
     color: "peach",
     character: text({
@@ -635,7 +661,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Pehmeä, modaalinen, ilman johtosävelen painetta",
       pt: "Suave, modal, sem a pressão da sensível",
       ja: "やわらかい、モーダル、導音の引力がない",
-      ko: "부드럽고, 선법 같고, 이끎음의 압박이 없음"
+      ko: "부드럽고, 선법 같고, 이끎음의 압박이 없음",
+      hu: "Lágy, modális, vezetőhang-nyomás nélkül"
     }),
     desc: text({
       "de": "Te liegt einen Ganzton unter dem oberen Do und drängt deshalb viel weniger als Ti in Dur. Für einen starken Schluss erhöht harmonisches Moll diese Stufe wieder zu Ti – den hörst du im Dur-Akkord V der Kadenz.",
@@ -657,7 +684,8 @@ registerData("SOLFEGE_STEPS_MINOR", [
       fi: "Te on kokosävelaskeleen ylemmän Do:n alapuolella, joten se vetää paljon vähemmän kuin duurin Ti. Vahvaa lopetusta varten harmoninen molli korottaa tämän asteen takaisin Ti:ksi – kuulet sen kadenssin duurimuotoisessa V asteen soinnussa.",
       pt: "Te fica um tom abaixo do Do agudo e por isso empurra bem menos que o Ti em maior. Para um final forte, a menor harmônica eleva esse grau de novo a Ti: você o ouve no acorde V maior da cadência.",
       ja: "ソは高いラの全音下にあるので、長調の導音シほど強くは引かれません。力強く終えるために、和声短音階ではこの音を半音上げてソ♯にします。カデンツのメジャーのVの和音で、その響きが聞こえます。",
-      ko: "솔은 높은 라보다 온음 아래에 있어서 장조의 이끎음 시만큼 세게 끌리지 않아요. 힘 있게 끝맺으려고 화성단음계에서는 이 음을 반음 올려 솔♯으로 만들어요. 화음 진행의 장화음 V에서 그 소리가 들려요."
+      ko: "솔은 높은 라보다 온음 아래에 있어서 장조의 이끎음 시만큼 세게 끌리지 않아요. 힘 있게 끝맺으려고 화성단음계에서는 이 음을 반음 올려 솔♯으로 만들어요. 화음 진행의 장화음 V에서 그 소리가 들려요.",
+      hu: "A szó egy egészhanggal van a felső lá alatt, ezért sokkal kevésbé sürget, mint dúrban a ti. Az erős záráshoz az összhangzatos moll felemeli ezt a fokot: a szóból szi lesz – ezt hallod a kadencia V. fokú dúr akkordjában."
     })
   }
 ]);

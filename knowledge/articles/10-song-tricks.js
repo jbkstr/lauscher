@@ -25,7 +25,8 @@ registerArticle({
     fi: "Parhaat laulut intervallien tunnistamiseen",
     pt: "As melhores músicas para reconhecer intervalos",
     ja: "音程を覚える、おすすめの曲",
-    ko: "음정을 외우기 좋은 노래들"
+    ko: "음정을 외우기 좋은 노래들",
+    hu: "A legjobb dalkezdetek a hangközökhöz"
   }),
   subtitle: text({
     "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Tappajahain motiivista Tähtien sotaan ja Simpsoneihin",
     pt: "Do motivo de Tubarão a Star Wars e Os Simpsons",
     ja: "「ジョーズ」から「スター・ウォーズ」「ザ・シンプソンズ」まで",
-    ko: "뻐꾸기 소리부터 스타워즈, 심슨 가족까지"
+    ko: "뻐꾸기 소리부터 스타워즈, 심슨 가족까지",
+    hu: "A kakukkhívástól a Star Warson át a Simpson családig"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Käytännön opas",
     pt: "Guia prático",
     ja: "練習のヒント",
-    ko: "실전 안내"
+    ko: "실전 안내",
+    hu: "Gyakorlati útmutató"
   }),
   render: variants({
     de: () => `
@@ -1559,6 +1562,81 @@ registerArticle({
               <span>Somewhere Over the Rainbow</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P8">▶ 듣기</button>
+          </div>
+        </div>
+      </div>
+    `,
+    hu: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Emlékeztetők a gyakorláshoz</span>
+        <h2>Hangközök felismerése dalkezdetekről</h2>
+        <p class="article-lead">
+          Egy hangközt úgy ismersz fel leggyorsabban, ha a fejedben van egy ismerős dal, amely pontosan ezzel az ugrással kezdődik. Itt a puska a legfontosabb felfelé lépő hangközökhöz:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kis szekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "k2"})</strong>
+              <span>A cápa (főtéma)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Nagy szekund (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "N2"})</strong>
+              <span>János bácsi / Happy Birthday</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kis terc (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "k3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Nagy terc (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "N3"})</strong>
+              <span>Boci, boci tarka / Oh When the Saints</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tiszta kvart (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("P4") : "T4"})</strong>
+              <span>Harry Potter / Nászinduló</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritónusz (TT)</strong>
+              <span>A Simpson család („The Simp-sons”)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tiszta kvint (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("P5") : "T5"})</strong>
+              <span>Star Wars / Ábécédé, rajtam kezdé</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Nagy szext (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "N6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Meghallgatás</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tiszta oktáv (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("P8") : "T8"})</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Meghallgatás</button>
           </div>
         </div>
       </div>

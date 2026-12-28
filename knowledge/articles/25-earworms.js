@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi saamme korvamatoja?",
     pt: "Por que uma música gruda na cabeça?",
     ja: "なぜ曲が頭から離れない？",
-    ko: "노래가 왜 머릿속에서 맴돌까요?"
+    ko: "노래가 왜 머릿속에서 맴돌까요?",
+    hu: "Miért ragad a fülünkbe egy dallam?"
   }),
   subtitle: text({
     "de": "Wie Wiederholung, Erwartung und musikalisches Gedächtnis Melodien im Kopf kreisen lassen",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miten toisto, odotus ja musiikkimuisti pitävät melodian pyörimässä päässäsi",
     pt: "Como repetição, expectativa e memória musical fazem uma melodia girar na cabeça",
     ja: "繰り返し、予想、音楽の記憶が、頭の中でメロディをめぐらせる仕組み",
-    ko: "반복, 기대, 음악 기억이 어떻게 멜로디를 머릿속에서 돌게 할까요"
+    ko: "반복, 기대, 음악 기억이 어떻게 멜로디를 머릿속에서 돌게 할까요",
+    hu: "Hogyan forgatja a fejünkben a dallamokat az ismétlés, az elvárás és a zenei emlékezet"
   }),
   tag: text({
     "de": "Hören & Gedächtnis",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Kuuntelu ja muisti",
     pt: "Escuta e memória",
     ja: "聴くことと記憶",
-    ko: "듣기와 기억"
+    ko: "듣기와 기억",
+    hu: "Hallás és emlékezet"
   }),
   render: articleBody(html({
     de: `
@@ -1769,6 +1772,91 @@ registerArticle({
           <button type="button" class="btn-tool" data-jump-ref="melody">멜로디 자료로 가기 →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-gravity">글: 귓속의 자석 →</button>
           <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">글: 틀린 문제가 왜 다시 나올까요? →</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Hallás és emlékezet</span>
+        <h2>Egy végtelen hurok, amelyet maga az agyad épít</h2>
+        <p class="article-lead">
+          Elhaladtodban hallasz pár ütemet egy dalból – és órákkal később még mindig pontosan ez a sor jár a fejedben. A zenepszichológiában ennek <strong>akaratlan zenei képzelet</strong> a neve, a hétköznapokban egyszerűen <strong>fülbemászó dallam</strong>. Hogy egy dallam ilyen makacsul megragad, az nem a rendszer hibája, hanem az <strong>ismétlés</strong>, az <strong>elvárás</strong> és a <strong>zenei emlékezet</strong> összjátéka.
+        </p>
+
+        <h3>1. Ismétlés: miért szereti az agyad a mintákat</h3>
+        <p>
+          A fülbemászó dallam szinte sosem egy egész dal, hanem egy tömör részlet – többnyire egy refrén vagy egy rövid, két-négy ütemes motívum. Pontosan az ilyen építőelemeket tudja az agyad egyetlen mozdulattal megragadni és újra meg újra lejátszani:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Rövid, énekelhető dallamvonal:</strong> a jellegzetes fülbemászó dallamok túlnyomórészt kis, jól énekelhető lépésekben mozognak (szekundokban és tercekben). A füled könnyedén követi a vonalat, mint egy kimondott mondatot.</li>
+          <li><strong>Egyetlen jellegzetes horog:</strong> ami túl sima, hamar unalmas lesz, ami túl ugrálós, alig jegyezhető meg. Különösen fülbemászó egy dallam, ha egy nyugodt vonalra <em>egyetlen</em> feltűnő ugrást vagy kis ritmikai eltolást tesz.</li>
+          <li><strong>Ismétlés kis csavarral:</strong> ha ugyanaz a motívum közvetlenül utána még egyszer visszatér – kissé eltolva vagy más célhanggal –, azonnal ismerős lesz, és közben izgalmas is marad.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Halláspróba: melyik ragad meg inkább?</h4>
+          <p>A két példa hangneme és tempója ugyanaz. Az első egy visszatérő motívumra épül, világos felfelé ugrással; a második ismétlés nélkül vándorol tág ugrásokkal:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-hook">▶ Fülbemászó hurok (motívum + horog)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-wandering">▶ Kontraszt: ismétlés nélkül</button>
+          </div>
+        </div>
+
+        <h3>2. Elvárás: a nyitott hurok sodrása</h3>
+        <p>
+          Az agyad sosem csak passzívan hallgatja a zenét – folyton egy lépéssel előre találgat. Várja a következő ütést, a skála következő fokát, és mindenekelőtt a harmóniai oldást vissza az alaphangra (a <strong>tonikára</strong>).
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Ami befejezetlen, jobban jelen marad:</strong> ha egy ismerős frázis feszült fokon szakad meg – például a dominánson vagy a vezetőhangon –, a fülnek hiányzik a nyugvópont. Az elintézetlen feladatokra jellemző <strong>Zeigarnik-hatáshoz</strong> hasonlóan az agy a nyitott zenei gondolatokat tovább tartja ébren, mint a szépen lezártakat.</li>
+          <li><strong>Az észrevétlen visszaugrás:</strong> sok poprefrén és négyakkordos kör a végén egyáltalán nem érkezik tartósan nyugodt záró tonikára, hanem harmóniailag és ritmikailag közvetlenül visszavezet az első ütembe. A vége készíti elő az elejét – egy megépített végtelen hurok.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Érezd a sodrást: nyitva vagy megérkezve?</h4>
+          <p>Hallgasd meg előbb a nyitott változatot: a domináns fölött, a <strong>H</strong> vezetőhangon szakad meg, így a hiányzó <strong>C</strong>-t a fejed szinte magától kiegészíti. Aztán hallgasd meg ugyanazt a frázist nyugodt befejezéssel:</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-open-loop">▶ Nyitott vég (továbbhajt)</button>
+            <button type="button" class="btn-tool" data-play-melody-demo="earworm-closed">▶ Lezárt befejezés (megérkezik)</button>
+          </div>
+        </div>
+
+        <h3>3. Zenei emlékezet: a belső hallási hurok</h3>
+        <p>
+          Hogy hangszóró nélkül is hallasz egy dallamot a fejedben, az a munkamemória <strong>fonológiai hurkának</strong> köszönhető. Ez ugyanaz a rövid átmeneti tár, amellyel egy telefonszámot hangtalanul ismételgetve megjegyzel – csak éppen hangmagasságokhoz, hangszínekhez és ritmusokhoz.
+        </p>
+        <p>
+          A hallás és a mozgás közben szorosan együttműködik: már a puszta belső énekléskor is aktiválódnak a hangért, a légzésért és az ütemért felelős mozgatóterületek. És minél többször kapcsolódott össze egy dallam a hosszú távú memóriában, annál könnyebben elindul, amint a figyelmed épp nincs teljesen lefoglalva – fogmosás, séta, zuhanyozás közben vagy közvetlenül elalvás előtt.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Jellegzetes kiváltók a hétköznapokban</h5>
+            <p>Egyetlen szó a dalszövegből, egy lépésekhez vagy indexkattogáshoz hasonló ritmus, egy ismerős hely vagy egyszerűen a nyugodt rutin, amikor az agy üresben jár.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Az előnyöd a hallásfejlesztésben</h5>
+            <p>Pontosan ez a belső hallási hurok teszi lehetővé a <strong>belső hallást</strong> (audiációt) – a hangközök, fokok és dallamok előzetes elképzelését. Akinek fülébe másznak a dallamok, annak már nagyon éber a zenei emlékezete.</p>
+          </div>
+        </div>
+
+        <h3>4. A fülbemászó dallam haszna – és hogyan szabadulj meg tőle</h3>
+        <p>
+          Ahelyett, hogy bosszankodnál egy makacs dallamon, használd egyenesen kis hallási gyakorlatnak: melyik hangköz adja a jellegzetes horgot? Emelkedik a vonal a végén, vagy nyugodtan visszaesik az alaphangra? Gyakran már ez a tudatos odafigyelés is elég, hogy megtörje a hurkot.
+        </p>
+        <p>
+          Ha egy dallam mégsem akar továbbállni, négy egyszerű út segít:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Hallgasd meg egyszer a valódi végéig:</strong> add meg az agyadnak a hiányzó oldást. Amint a dal rendesen véget ér, a nyitott elvárás gyakran magától lezárul.</li>
+          <li><strong>Foglald le mással a belső hurkot:</strong> egy rövid szórejtvény, a hangos olvasás vagy néhány számtanfeladat ugyanazt a munkamemóriát használja, és kiszorítja a dallamot.</li>
+          <li><strong>Játssz le egy rövid ellenmotívumot:</strong> egy egyszerű, világosan lezárt dallam felülírhatja a munkamemóriában beragadt nyomot.</li>
+          <li><strong>Ne nyomd el görcsösen:</strong> aki kényszeríti magát, hogy ne gondoljon a dalra, folyton ellenőrzi, ott van-e még – és közben minden alkalommal újraindítja a hurkot.</li>
+        </ul>
+
+        <div class="k-btn-row">
+          <button type="button" class="btn-tool" data-jump-ref="melody">Tovább a dallam segédletéhez →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-gravity">Cikk: Mágnesesség a fülben →</button>
+          <button type="button" class="btn-tool" data-open-article-link="art-review-mistakes">Cikk: Miért térnek vissza a hibáim? →</button>
         </div>
       </div>
     `

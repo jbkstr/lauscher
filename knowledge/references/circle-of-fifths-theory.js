@@ -2089,5 +2089,111 @@ registerRenderers("circleOfFifthsTheory", {
       </div>
     </details>
   `;
+},
+  hu: function renderCircleOfFifthsTheoryHTML_HU() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Az alapötlet</span>
+        <span class="k-ratio-chip">Kvint 3:2 • 12 központ</span>
+      </div>
+      <h4>Mi a kvintkör – és miért zárul körré?</h4>
+      <p>
+        Az oktáv (<code>2:1</code>) után a <strong>tiszta kvint (3:2)</strong> a zene legszorosabb akusztikai rokonsága. Ha <strong>C-ről</strong> indulva lépésenként egy-egy kvinttel feljebb mész (<code>C → G → D → A → E → H → Fisz…</code>), minden lépésnél pontosan egy hang emelkedik félhanggal, hogy létrejöjjön az új vezetőhang – az óramutató járásával megegyező irányban mindig egy <strong>kereszt (♯)</strong> jön hozzá. Ha visszafelé, kvintenként lefelé haladsz (ez ugyanaz, mint kvartonként felfelé: <code>C → F → B → Esz → Asz → Desz → Gesz</code>), minden lépésnél leszállítunk egy hangot – mindig egy új <strong>bé (♭)</strong> születik.
+      </p>
+      <p>
+        Mindkét irányban 6 lépés után a keresztes és a bés oldal <strong>6 óránál (Fisz / Gesz)</strong> találkozik, mert a 6♯ és a 6♭ az egyenletesen temperált hangolásban pontosan ugyanazokra a billentyűkre esik. 12 kvint után újra C-nél vagy (<strong>enharmonikus azonosság</strong>). Ahelyett, hogy 12 különálló skálát magolnál be, egyetlen zenei iránytűt kapsz!
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Jobbra (+1 ♯) • Kvintlépés felfelé</h5>
+          <p><code>C → G → D → A → E → H → Fisz</code><br>A hangzás kinyílik és kivilágosodik. Emlékeztető a dúrokhoz: <em>„Gyere, Dalolj Az Erdőben Halkan Fütyülve!”</em>. A ♯-ek sorrendje: <code>fisz – cisz – gisz – disz – aisz – eisz</code>.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Balra (+1 ♭) • Kvartlépés felfelé</h5>
+          <p><code>C → F → B → Esz → Asz → Desz → Gesz</code><br>A szín lágyabb és oldottabb lesz. Emlékeztető a dúrokhoz: <em>„Fáradt Béka Este Alszik, Délben Guggol.”</em>. A ♭-k sorrendje: <code>b – esz – asz – desz – gesz – cesz</code>.</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-peach">2. Kezelés és olvasás</span>
+            <span class="k-ratio-chip">20 másodperc alatt olvasható</span>
+          </div>
+          <h4>Hogyan olvasd és használd a kvintkört a mindennapokban?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Külső gyűrű = dúr, belső gyűrű = párhuzamos moll:</strong> minden cikkely egy kívül álló dúr hangnemet párosít a belül lévő <strong>párhuzamos mollal</strong> (<code>C / a</code>, <code>G / e</code>, <code>D / h</code>…). A kettőnek <em>pontosan ugyanaz a 7 hangja és ugyanaz az előjegyzése</em> – a moll csupán 3 félhanggal mélyebben nyugszik (a dúr 6. fokán, a <em>lá</em> hangon).</li>
+          <li><strong>Az 1 másodperces keresztfogás (♯):</strong> vedd az <em>utolsó keresztet</em> a kottában, és menj <strong>egy félhanggal feljebb</strong> → már meg is van a dúr alaphang (pl. 2♯: <code>fisz, cisz</code> → a <code>cisz</code> fölött van a <strong>D-dúr</strong>).</li>
+          <li><strong>Az 1 másodperces béfogás (♭):</strong> az <em>utolsó előtti bé</em> közvetlenül elárulja a dúr hangnemet! (pl. 3♭: <code>b, esz, asz</code> → az utolsó előtti ♭ = <strong>Esz-dúr</strong>; csak az <code>1♭ = F-dúr</code> az, amit külön kell megjegyezni).</li>
+          <li><strong>Bal, közép, jobb – olvasd úgy, mint egy térképet:</strong> a választott kiindulópontod az <code>I</code> (tonika). Bal szomszédja mindig a <strong>szubdomináns (IV)</strong>, jobb szomszédja mindig a <strong>domináns (V)</strong>!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-lilac">3. Mit ad neked a gyakorlatban</span>
+            <span class="k-ratio-chip">A gyakorlati aha-élmény</span>
+          </div>
+          <h4>Miért térül meg azonnal a kvintkör megértése</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <div class="physics-fact-grid">
+          <div class="physics-fact-item">
+            <strong>1. A dal mind a 6 akkordja egy pillantásra</strong>
+            Nézd meg a kerék tetején kijelölt hármas szomszédságot: a tonikád a bal és a jobb szomszédjával együtt azonnal megadja <strong>a hangnem mind a 6 fő akkordját</strong> (kívül <code>IV – I – V</code>, belül <code>ii – vi – iii</code>)! Számtalan pop-, rock-, folk- és filmzene mozog pontosan ezen a cikkelyen belül.
+          </div>
+          <div class="physics-fact-item">
+            <strong>2. Könnyed transzponálás és kápóhasználat</strong>
+            Túl magas egy dal az énekléshez? Gondolatban told arrébb az egész hármas akkordcsomagot egy vagy két mezővel – a belső viszonyok ugyanazok maradnak (a <code>C–G–Am–F</code> egy mezővel jobbra <code>G–D–Em–C</code>, két mezővel balra <code>B–F–Gm–Esz</code> lesz).
+          </div>
+          <div class="physics-fact-item">
+            <strong>3. Természetes hangnemváltás (moduláció)</strong>
+            A kör közvetlen szomszédai <strong>7 hangból 6-ban</strong> megegyeznek – ideális az észrevétlen, folyékony átmenethez a refrénbe vagy a bridge-be. A kör átellenes végére ugorva (6 lépés / tritónuszpólus) viszont a lehető legnagyobb ellentétet kapod.
+          </div>
+          <div class="physics-fact-item">
+            <strong>4. Hallásfejlesztés és a harmóniák előrehallása</strong>
+            A híres jazz- és popláncok, mint a <code>iii – vi – ii – V – I</code> (<strong>kvinteséses szekvencia</strong>), pontosan mezőről mezőre vándorolnak <em>az óramutató járásával ellentétesen</em> a tonika felé! A füled így tanulja meg az akkordmenetek geometriai nehézkedését.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="knowledge-card k-accordion">
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">4. Gyakorlatok és fogások</span>
+            <span class="k-ratio-chip">Próbáld ki azonnal</span>
+          </div>
+          <h4>4 hatékony gyakorlat a kvintkörrel</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <ul class="k-physics-list">
+          <li><strong>Lépj ki a „csak C és G” kényelméből:</strong> egy új dallamfordulatot, skálát vagy kadenciát minden nap vigyél egy mezővel tovább az óramutató járása szerint (<code>C → G → D → A…</code>) vagy a meleg bés hangnemeken át (<code>F → B → Esz → Asz</code>). 12 alkalom után az egész fogólap vagy az összes billentyű a tiéd.</li>
+          <li><strong>A kvintesés vonzásának hallása (<code>vi – ii – V7 – I</code>):</strong> számolj az óramutatóval ellentétesen vissza 12 óráig: minden akkord egy kvinttel lefelé oldódik a következőre – a zenetörténet egyik legerősebb mintája.</li>
+          <li><strong>A mellékdomináns (V/V) megértése:</strong> szeretnél C-dúrban a <code>G (V)</code> előtt egy kicsit ragyogóbban jobbra húzni? Egy kitérő a jobb oldali szomszéd mezőre behozza a <code>fiszt</code>, és a nyugodt <code>Dm (ii)</code> akkordból hajtó <code>D-dúrt / D7-et</code> csinál G felé!</li>
+          <li><strong>Hangulatiránytű dalszerzéshez:</strong> a <strong>balra (♭ felé)</strong> tett lépések lágyabbak, nyugodtabbak, földelőbbek (szubdomináns / IV), a <strong>jobbra (♯ felé)</strong> tett lépések húzást, világosságot és előrehajtó erőt hoznak.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Kvintesés meghallgatása (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Jobbra lendülés meghallgatása (C–D (V/V)–G–C)</button>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

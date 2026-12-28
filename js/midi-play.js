@@ -249,23 +249,22 @@ function getMidiIntervalDirectionLabel(dir = state?.settings?.midiIntervalDirect
 }
 
 function getMidiPlaySummaryText(mode, includeCategory = true) {
-  const lvlWord = tr("Stufe", "Level");
   if (mode === "midi-chord") {
     const lvl = parseInt(state?.settings?.midiChordDifficulty, 10) || 1;
-    const detail = `${lvlWord} ${lvl} (${getMidiChordLevelLabel(lvl)})`;
+    const detail = `${formatLevelName(lvl)} (${getMidiChordLevelLabel(lvl)})`;
     return includeCategory ? `${getMidiPlayModeTitle(mode)} • ${detail}` : detail;
   }
   if (mode === "midi-scale") {
     const lvl = parseInt(state?.settings?.midiScaleDifficulty, 10) || 1;
-    const detail = `${lvlWord} ${lvl} (${getMidiScaleLevelLabel(lvl)})`;
+    const detail = `${formatLevelName(lvl)} (${getMidiScaleLevelLabel(lvl)})`;
     return includeCategory ? `${getMidiPlayModeTitle(mode)} • ${detail}` : detail;
   }
   const lvl = parseInt(state?.settings?.midiIntervalDifficulty, 10) || 1;
   const lvlText = typeof getSingIntervalLevelLabel === "function"
     ? getSingIntervalLevelLabel(lvl)
-    : `${lvlWord} ${lvl}`;
+    : formatLevelName(lvl);
   const dirText = getMidiIntervalDirectionLabel();
-  const detail = `${lvlWord} ${lvl} (${lvlText} • ${dirText})`;
+  const detail = `${formatLevelName(lvl)} (${lvlText} • ${dirText})`;
   return includeCategory ? `${getMidiPlayModeTitle(mode)} • ${detail}` : detail;
 }
 

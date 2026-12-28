@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi kuulen vain melodian?",
     pt: "Por que só ouço a melodia?",
     ja: "なぜメロディしか聞こえない？",
-    ko: "왜 늘 멜로디만 들릴까요?"
+    ko: "왜 늘 멜로디만 들릴까요?",
+    hu: "Miért csak a dallamot hallom mindig?"
   }),
   subtitle: text({
     "de": "Finde Bass, Schlagzeug und Klavier im Klang der ganzen Band wieder.",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Poimi basso, rummut ja piano, kun koko bändi soittaa.",
     pt: "Destaque baixo, bateria e piano quando a banda inteira toca.",
     ja: "バンド全体の演奏から、ベース、ドラム、ピアノを聴き取る",
-    ko: "밴드 전체의 소리에서 베이스, 드럼, 피아노를 찾아보세요."
+    ko: "밴드 전체의 소리에서 베이스, 드럼, 피아노를 찾아보세요.",
+    hu: "Találd meg a basszust, a dobot és a zongorát az egész zenekar hangzásában."
   }),
   tag: text({
     "de": "Gezielt hinhören",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Kohdennettu kuuntelu",
     pt: "Escuta direcionada",
     ja: "的をしぼって聴く",
-    ko: "골라서 듣기"
+    ko: "골라서 듣기",
+    hu: "Célzott odafigyelés"
   }),
   render: articleBody(html({
     de: `
@@ -831,6 +834,44 @@ registerArticle({
         <h3>좋아하는 노래에서는</h3>
         <p>따라 부를 수 있는 후렴을 고르세요. 한 번 들으면서 베이스의 리듬만 두드리세요. 두 번째에는 다시 따라 부르세요. 긴 음을 부르는 동안 베이스가 재미있는 일을 하는 곳은 어디인가요?</p>
         <p>방향도 악기를 다시 찾는 데 도움이 돼요. <strong>스테레오 이미지와 패닝</strong>에서는 헤드폰으로 악기가 왼쪽과 오른쪽 사이 어디에 있는지 들을 수 있어요.</p>
+      </div>`,
+    hu: `
+      <div class="article-body hearing-the-band">
+        <span class="k-card-tag tag-sage">Hallási kísérlet</span>
+        <h2>Mit fogsz elsőként utánadúdolni?</h2>
+        <p class="article-lead">Hagyd játszani egyszer a zenekart. Amikor csend lesz, dúdold vagy kopogd el az elsőt, ami a füledben maradt.</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>Az egész zenekar</span><span class="demo-action">Lejátszás</span></button>
+        <p>Négy magas hang volt, amely egyre mélyebbre lép? Akkor a vonósokat követted. De az is lehet, hogy a gyors zongorahangok vagy a nagydob dübörgése ragadott meg.</p>
+
+        <h3>Egy szólam a sok közül</h3>
+        <p>Képzeld el, hogy barátokkal ülsz egy zsúfolt asztalnál. Mindenki egyszerre beszél. Aztán meghallod a nevedet, és hirtelen követni tudod a beszélgetést az asztal másik végén.</p>
+        <p>Zenehallgatás közben is irányíthatod a figyelmedet. A hasonló hangszínű hangokat, amelyek azonos magasságban maradnak vagy kis lépésekben mozognak, könnyen összefüggő vonalnak hallod. Ha belül már vele énekelsz, gyakran vele is maradsz.</p>
+        <p>Hogyan találod meg hát a basszust? Adj a fülednek valamit, amit felismerhet. Lauschebär ehhez rövid időre elhallgattatja a zenekart.</p>
+
+        <div class="article-highlight-box">
+          <h3>Előbb egyedül, aztán együtt</h3>
+          <p>Válassz egy hangszert. Két ütem után elölről kezdi, és a többiek is belépnek. Maradj a saját szólamodnál. Fejhallgatóval a basszust gyakran jobban hallod, mint a telefon hangszóróján.</p>
+          <p><strong>Basszus</strong> · Dúdold a négy mély hangot. Merre ugrik az utolsó hang?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-bass"><span>Basszus, aztán zenekar</span><span class="demo-action">Lejátszás</span></button>
+          <p><strong>Dob</strong> · A mély dobbanásra üss a térdedre, a világosabb ütésre tapsolj. A zenekarral együtt is sikerül a váltás?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-drums"><span>Dob, aztán zenekar</span><span class="demo-action">Lejátszás</span></button>
+          <p><strong>Zongora</strong> · Járasd végig az ujjaidat az asztalon az első négy hanggal. Hallod, hogy a következő csoport megint mélyebbről indul?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-piano"><span>Zongora, aztán zenekar</span><span class="demo-action">Lejátszás</span></button>
+        </div>
+
+        <h3>Most előny nélkül</h3>
+        <p>Itt a zenekar pontosan úgy játszik, mint az elején. Ezúttal kövesd a basszust a végéig. Az utolsó hangnál ugyanabba az irányba megy a basszus és a vonósok?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="band-mix"><span>A zenekar még egyszer</span><span class="demo-action">Lejátszás</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Az utolsó két hang összehasonlítása</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>A basszus <strong>felfelé</strong> ugrik. Nem sokkal később a vonósok még egyet lépnek <strong>lefelé</strong>. Játszd le kétszer a részletet, és rajzold a kezeddel a levegőbe előbb az egyik, aztán a másik mozgást.</p>
+          </div>
+        </details>
+
+        <h3>A kedvenc dalodnál</h3>
+        <p>Válassz egy refrént, amelyet te is tudsz énekelni. Hallgasd meg egyszer, és közben csak a basszus ritmusát kopogd. Másodszorra énekelj megint. Hol csinál a basszus valami izgalmasat, miközben te hosszú hangot tartasz?</p>
+        <p>Az irány is segíthet újra megtalálni egy hangszert. A <strong>Sztereókép és panoráma</strong> gyakorlatban fejhallgatóval hallod, hol játszik a bal és a jobb oldal között.</p>
       </div>`
   }))
 });

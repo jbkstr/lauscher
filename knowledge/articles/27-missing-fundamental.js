@@ -25,7 +25,8 @@ registerArticle({
     fi: "Sävel, jota ei ole",
     pt: "A nota que nem está lá",
     ja: "そこにない音",
-    ko: "실제로는 없는 음"
+    ko: "실제로는 없는 음",
+    hu: "A hang, amely ott sincs"
   }),
   subtitle: text({
     "de": "Was hörst du, wenn Lauschebär den tiefsten Ton wegnimmt?",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Mitä kuulet, kun Lauschebär ottaa pois alimman äänen?",
     pt: "O que você ouve quando o Lauschebär tira a nota mais grave?",
     ja: "Lauschebärがいちばん低い音を取り去ると、何が聞こえる？",
-    ko: "라쿤이 가장 낮은 음을 빼면 무엇이 들릴까요?"
+    ko: "라쿤이 가장 낮은 음을 빼면 무엇이 들릴까요?",
+    hu: "Mit hallasz, ha Lauschebär elveszi a legmélyebb hangot?"
   }),
   tag: text({
     "de": "Psychoakustik",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Psykoakustiikka",
     pt: "Psicoacústica",
     ja: "心理音響",
-    ko: "심리 음향"
+    ko: "심리 음향",
+    hu: "Pszichoakusztika"
   }),
   render: articleBody(html({
     de: `
@@ -1026,6 +1029,54 @@ registerArticle({
         <p>660과 1100 Hz가 없으면 바퀴가 두 개만 남아요. 한 바퀴가 한 번 돌 때 다른 바퀴는 벌써 두 번 돌아요. 그래서 두 점은 절반의 시간 만에 다시 맨 위에 와요. 이제 무늬는 1초에 440번 되풀이돼요. 앞에서 낮은 A를 들었다면 여기서는 <strong>한 옥타브 위로</strong> 뛰는 소리가 들릴 수 있어요.</p>
         <h3>휴대폰에서 나오는 베이스</h3>
         <p>작은 스피커에서 이런 경험을 했을지도 몰라요. 베이스 라인의 가장 낮은 음을 거의 내지 못하는데도 따라 흥얼거릴 수 있어요. 베이스가 어디로 움직이는지 듣는 데는 배음만으로 충분할 때가 많아요.</p>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Hallási kísérlet</span>
+        <h2>Tovább tudod dúdolni ugyanazt a hangot?</h2>
+        <p class="article-lead">Lauschebär öt szinuszhangot kevert egyetlen hangzássá. Másodszorra elhagyja a legmélyebbet. Előbb mérsékelt hangerővel hallgasd. Ha szeretnéd, használj fejhallgatót.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Előbb hallgasd, aztán dúdold</h3>
+          <p>Hallgasd meg az 1. hangzást, és dúdold el azt a hangot, amelyik a füledben marad. Most játszd le a 2. hangzást. Feljebb kell menned a hangoddal?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220,440,660,880,1100">▶ 1. hangzás</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 2. hangzás</button>
+          </div>
+        </div>
+
+        <p>Másodszorra talán vékonyabb, világosabb hangzást hallasz, és mégis tovább tudsz dúdolni ugyanazon a hangmagasságon. Ekkor számodra főként a <strong>hangszín</strong> változott meg. Ha egyes magas hangokat hallasz ki belőle, próbáld meg rögtön még egyszer az összehasonlítást, a mély hanggal mint támponttal.</p>
+
+        <h3>Melyik hang hiányzik?</h3>
+        <p>Az 1. hangzásban a legmélyebb hang másodpercenként 220-szor rezeg. Ez az <strong>alaphang</strong>, egy 220 Hz-es A. Fölötte négy <strong>felhang</strong> szól: 440, 660, 880 és 1100 Hz. A 2. hangzásban Lauschebär csak ezt a négyet játssza.</p>
+        <div class="article-highlight-box fundamental-demo">
+          <h3>A 2. hangzás szétbontása</h3>
+          <p>Hallgasd meg előbb a hiányzó hangot. Aztán figyeld meg, milyen magas külön-külön a négy felhang. Felismered újra a mély A-t, amikor mind a négy együtt szól?</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-freqs="220">▶ 220 Hz egyedül</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100" data-seq-step="850" data-dur="0.5">▶ Felhangok külön</button>
+            <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ Felhangok együtt</button>
+          </div>
+        </div>
+
+        <h3>Honnan jön a mély A?</h3>
+        <p>Képzelj el négy kereket, mindegyiknek egy-egy piros pont van a peremén. Minden pont felül indul. Mire az első kerék kétszer körbefordul, a többi pontosan három-, négy- és ötször fordul. Ekkor megint minden pont felül van.</p>
+        <p>A négy felhang pontosan két-, három-, négy- és ötször olyan gyorsan rezeg, mint a hiányzó alaphang. Közös mintájuk <strong>másodpercenként 220-szor</strong> ismétlődik. A hallásod ebben felismerheti a 220 Hz-es hangmagasságot, bár az alkalmazás nem játszik ilyen frekvenciájú szinuszhangot. Ez a <strong>hiányzó alaphang</strong> jelensége.</p>
+
+        <div class="article-highlight-box fundamental-demo">
+          <h3>Ezúttal is ilyen mély marad az A?</h3>
+          <p>Hasonlítsd össze a 2. és a 3. hangzást. A legmélyebb megszólaló hang itt is 440 Hz. Az oszlopok alatt a hertzben mért frekvenciák állnak. A szaggatott vonal azt mutatja, hol hiányzik egy hang.</p>
+          <button type="button" class="btn-tool" data-play-freqs="440,660,880,1100">▶ 2. hangzás · Négy felhang
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span>660</span><span>880</span><span>1100</span></span>
+          </button>
+          <button type="button" class="btn-tool" data-play-freqs="440,880">▶ 3. hangzás · Csak 440 és 880 Hz
+            <span class="partial-strip" dir="ltr" aria-hidden="true"><span class="absent">–</span><span>440</span><span class="absent">–</span><span>880</span><span class="absent">–</span></span>
+          </button>
+        </div>
+
+        <p>A 660 és az 1100 Hz nélkül csak két kerék marad. Mire az egyik kerék egyszer körbefordul, a másik már két kört tett meg. A két pont tehát már feleannyi idő után újra felül van. A minta most másodpercenként 440-szer ismétlődik. Ha előtte a mély A-t hallottad, itt <strong>egy oktávnyi ugrást hallhatsz felfelé</strong>.</p>
+        <h3>Basszus a telefonból</h3>
+        <p>Talán ismered ezt egy kis hangszóróról. Egy basszusmenet legmélyebb hangjait alig adja vissza, és mégis együtt tudod vele dúdolni. Gyakran elegendők a felhangok ahhoz, hogy halljuk, merre mozog a basszus.</p>
       </div>
     `
   }))

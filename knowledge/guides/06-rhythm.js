@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     fi: "Näin se toimii: Rytmi",
     pt: "Como funciona • Ritmo",
     ja: "仕組み • リズム",
-    ko: "안내 • 리듬"
+    ko: "안내 • 리듬",
+    hu: "Útmutató • Ritmus"
   }),
   title: text({
     "de": "So funktioniert das Rhythmus-Training",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     fi: "Näin rytmiharjoitus toimii",
     pt: "Como funciona o treino de ritmo",
     ja: "リズムの練習の仕組み",
-    ko: "리듬 연습은 이렇게 해요"
+    ko: "리듬 연습은 이렇게 해요",
+    hu: "Így működik a ritmusgyakorlat"
   }),
   lead: text({
     "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa.",
     pt: "Treine pulso e compasso, ditado rítmico, eco e leitura rítmica à primeira vista &amp; sensação de groove. Tudo escrito com clareza em uma pauta de percussão de uma linha, com andamento (BPM) ajustável na hora.",
     ja: "拍と拍子、リズム聴音、叩いて返す練習、楽譜を見て叩く練習、グルーヴの感覚を育てます。1本線の打楽器の譜で見やすく表示され、テンポ（BPM）はいつでも変えられます。",
-    ko: "박과 박자 감각, 리듬 받아쓰기, 따라 치기 &amp; 악보 보고 치기, 그루브 타이밍을 연습해요. 한 줄 악보에 보기 쉽게 적혀 있고 빠르기(BPM)를 조절할 수 있어요."
+    ko: "박과 박자 감각, 리듬 받아쓰기, 따라 치기 &amp; 악보 보고 치기, 그루브 타이밍을 연습해요. 한 줄 악보에 보기 쉽게 적혀 있고 빠르기(BPM)를 조절할 수 있어요.",
+    hu: "Gyakorold a lüktetést és az ütemérzéket, a ritmusdiktálást, a visszakopogást és a lapról kopogást, valamint a groove időzítését – áttekinthetően lekottázva az egyvonalas rendszerben, szabályozható tempóval (BPM)."
   }),
   sections: html({
     de: `
@@ -408,6 +411,23 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
       <div class="article-highlight-box">
         <h4>연습 도움말 &amp; 분야별 테스트</h4>
         <p><strong>탭 패드</strong>에서 <strong>클릭</strong>을 켜고 80–95 BPM으로 시작하고, 필요하면 왼쪽 아래에서 <strong>자동으로 다음</strong>을 켜세요. 마음속 박이 자리 잡으면 <strong>블라인드 모드</strong>, <strong>메트로놈 없이 악보의 리듬 치기</strong>, <strong>듣기만 모드</strong>, <strong>분야별 테스트</strong>로 확인해 보세요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>A gyakorlatok áttekintése</h3>
+      <ul class="article-steps-list">
+        <li><strong>Ütemfajta és metrum felismerése:</strong> hallgass meg két ütemnyi ütőhangszert (hangsúlyos <code>1</code>-gyel), és különböztesd meg a <code>4/4</code>-et és a <code>3/4</code>-et (1. szint), a <code>2/4</code>-et és a <code>6/8</code>-ot (2. szint), valamint a páratlan <code>5/4</code>-et és <code>7/8</code>-ot (3. szint). Alul a <strong>Negyedlüktetés</strong> bármikor megadja az alapmetrumot.</li>
+        <li><strong>Ritmusdiktálás:</strong> 1 ütem beszámolás után megszólal egy ritmus klávén. A 4. szintig ütésről ütésre oldasz meg egy mintát: a negyedektől, nyolcadoktól és szünetektől az offbeateken és triolákon át a tizenhatodokig és szinkópákig. Az 5. szinttől több ütemet hallasz, és mindegyikhez kiválasztod a megfelelő kottaképet. Ebben segít a <strong>Metronóm (1–4)</strong>, az <strong>Ütés még egyszer</strong> vagy az <strong>Ütem még egyszer</strong> és az <strong>automatikus továbblépés</strong>.</li>
+        <li><strong>Lüktetés és visszhang:</strong> koppints a lüktetésre, amíg minden mező be nem telik. Később az ütemet is meghatározod hozzá, vagy két ütemet kopogsz vissza.</li>
+        <li><strong>Ritmus visszakopogása:</strong> hallod a beszámolást és a mintát, majd visszakopogod a ritmust a <strong>kopogófelületen</strong> (vagy a <code>szóközzel</code>). A <strong>Kattanás: be/ki</strong> és a <strong>Lejátszás</strong> segít, a 4. szinten (<em>vakrepülés</em>) a te köröd alatt elhallgat a kattanás.</li>
+        <li><strong>Ritmuskopogás kottából:</strong> itt nincs előzetes lejátszás. A ritmust közvetlenül a kottából olvasod le, és 1 ütem beszámolás után a metronómra kopogod el (4. szint: <em>metronóm nélkül</em>).</li>
+        <li><strong>Idővonal:</strong> a kopogás után minden ütésnél látod, hogy <code>pontos</code>, <code>majdnem</code>, <code>kimaradt</code> vagy <code>fölösleges</code> volt-e.</li>
+        <li><strong>Groove, hangsúlyok és mikroidőzítés:</strong> az 1. szint <em>groove-stílusokat</em> különböztet meg (induló, backbeat, szinkópa, swing, 3 a 2 ellen), a 2. szint a kolomp <em>offbeat-hangsúlyát</em> keresi (<code>1</code>–<code>4+</code>), a 3. szint a <em>mikroidőzítést (±55 ms)</em>, a 4. szint a <em>profi időzítést (±28 ms)</em> gyakoroltatja (túl korán, pontosan „in the pocket” vagy laid-back).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tippek a gyakorláshoz és kategóriavizsga</h4>
+        <p>A <strong>kopogófelületen</strong> bekapcsolt <strong>kattanással</strong>, 80–95 BPM-en kezdj, és szükség esetén balra lent kapcsold be az <strong>automatikus továbblépést</strong>. Ha a belső lüktetésed már biztos, tedd próbára magad <strong>vakrepülésben</strong>, <strong>metronóm nélküli lapról kopogásban</strong>, a <strong>Csak hallgatás módban</strong> vagy a <strong>kategóriavizsgában</strong>.</p>
       </div>
     `
   })

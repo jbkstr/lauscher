@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi virheeni palaavat?",
     pt: "Por que meus erros voltam?",
     ja: "同じ間違いが、なぜ戻ってくる？",
-    ko: "틀린 문제가 왜 다시 나올까요?"
+    ko: "틀린 문제가 왜 다시 나올까요?",
+    hu: "Miért térnek vissza a hibáim?"
   }),
   subtitle: text({
     "de": "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miten Lauscher tuo takaisin sen, minkä sekoitat – ja miksi välein kertaaminen toimii niin hyvin",
     pt: "Como o Lauscher traz de volta o que você confunde, e por que praticar com intervalos de tempo funciona tão bem",
     ja: "間違えやすいものをLauscherがもう一度出す仕組みと、間隔をあけた練習が効くわけ",
-    ko: "Lauscher가 헷갈린 것을 골라 되풀이하는 방법, 그리고 나누어 연습하면 효과가 좋은 까닭"
+    ko: "Lauscher가 헷갈린 것을 골라 되풀이하는 방법, 그리고 나누어 연습하면 효과가 좋은 까닭",
+    hu: "Hogyan ismétli célzottan a Lauscher az összetévesztett hangzásokat – és miért hat olyan jól az elosztott gyakorlás"
   }),
   tag: text({
     "de": "Lernen & Methode",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Oppiminen ja menetelmä",
     pt: "Aprendizagem e método",
     ja: "学び方",
-    ko: "배움과 방법"
+    ko: "배움과 방법",
+    hu: "Tanulás és módszer"
   }),
   render: articleBody(html({
     de: `
@@ -1409,6 +1412,73 @@ registerArticle({
           <li><strong>틀린 문제를 그냥 넘기지 않기:</strong> 틀린 다음에는 A/B 비교 버튼으로 두 소리를 천천히 들어 보세요.</li>
           <li><strong>짧게 자주:</strong> 일주일에 여러 번 나누어 짧게 하면 넓어지는 간격과 딱 맞아요.</li>
           <li><strong>찍지 말고 듣기:</strong> 솔직하게 틀린 것이 운 좋게 맞힌 것보다 도움이 돼요. 귀에 무엇이 더 필요한지 정확히 보여 주니까요.</li>
+        </ul>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Tanulás rendszerrel</span>
+        <h2>A hibáid a személyes gyakorlási terved</h2>
+        <p class="article-lead">
+          Talán már feltűnt: ha az imént egy kis szextet nagynak hallottál, néhány feladattal később pontosan ez a kis szext bukkan fel újra. Ez nem véletlen. A Lauscher megjegyzi, mit tévesztesz össze, és addig hozza vissza, amíg biztosan nem megy – pontok és kijelzés nélkül, csak úgy mellékesen.
+        </p>
+
+        <h3>Mi történik közben a háttérben</h3>
+        <ul class="article-steps-list">
+          <li><strong>Előbb egy rövid szünet:</strong> az összetévesztett elem soha nem jön vissza azonnal, legkorábban 2–3 feladattal később. Így valóban fel kell ismerned, nem csupán az előző válaszra emlékezned.</li>
+          <li><strong>Aztán növekvő távolsággal:</strong> az első találat után 5–8 feladatot vár, utána 8–11-et. Minden távolság kicsit nagyobb – pontosan így vándorol a tudás a hosszú távú memóriába.</li>
+          <li><strong>Amíg valóban biztos nem lesz:</strong> csak 2 elsőre eltalált válasz után számít megtanultnak. Ha többször is összetévesztetted, 3 kell hozzá.</li>
+          <li><strong>A másik oldal is:</strong> a tévesen választott válasz is sorra kerül egyszer. Az összetévesztésnek mindig két oldala van – te mindkettőt gyakorlod.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Így nézhet ki ez egy gyakorláson belül:</strong></div>
+          <div>4. feladat: a kis szextet nagynak hallod. ✗</div>
+          <div>7. feladat: újra a kis szext – ezúttal helyesen. ✓</div>
+          <div>8. feladat: összehasonlításul egyszer megszólal a nagy szext.</div>
+          <div>14. feladat: még egyszer a kis szext – ismét helyesen. ✓ Megtanultad!</div>
+        </div>
+
+        <h3>Napokon át: a gyengeségeid súlyai</h3>
+        <p>
+          A folyamatban lévő gyakorlás emlékezete csak addig él, amíg az alkalmazás nyitva van. Hogy a nehéz dolgok egy újraindítás után ne tűnjenek el egyszerűen, a Lauscher kis <strong>gyengeségsúlyokat</strong> is vezet: minden hiba növeli egy elem súlyát, minden elsőre eltalált válasz csökkenti. Így az egészen szokásos véletlenszerű válogatásban a nehéz jelöltek akár négyszer olyan gyakran kerülnek elő.
+        </p>
+        <p>
+          És mivel a fejlődés valódi, a súlyok maguktól elhalványulnak: négy nap múlva egy régi hiba már csak feleannyit számít. Amit időközben megtanultál, az tehát magától visszakerül a szokásos középmezőnybe.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Ahol működik</h5>
+            <p>Minden gyakorlatban, amelynek rögzített válaszai vannak: hangközök, akkordok, kadenciafokok, móduszok, szolmizáció, kottaolvasás, ütemfajták és frekvenciasávok.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ahol tudatosan nem</h5>
+            <p>A vizsgákban minden méltányosan véletlenszerű marad, a „Csak hallgatás” módban pedig semmit sem értékelünk. A súlyok csak helyben, az eszközödön vannak, és veled tartanak, ha elmented a profilod.</p>
+          </div>
+        </div>
+
+        <h3>Miért működik ez ilyen jól</h3>
+        <ul class="article-steps-list">
+          <li><strong>Elosztott ismétlés:</strong> Hermann Ebbinghaus már a 19. században leírta a felejtési görbét. Azóta az emlékezetkutatás újra meg újra igazolja: amit növekvő szünetekkel ismétlünk, azt sokkal tovább megjegyezzük, mint amit egyszerre bemagolunk.</li>
+          <li><strong>Felidézés a puszta hallgatás helyett:</strong> minden ismétlés egy kis teszt. Az aktív emlékezés jobban megerősíti az emléknyomot, mint az egyszerű újrahallgatás.</li>
+          <li><strong>A kontraszt élesíti a fület:</strong> ha a hasonló hangzásokat közvetlenül egymás mellett hallod, a füled épp azt a különbséget tanulja meg, amelyik számít.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Halláspróba: egy tipikus összetévesztés</h4>
+          <p>A kis és a nagy szext között csak egy félhang a különbség. Hallgasd meg őket egymás után, és figyelj a színükre: lágy és borongós – vagy nyitott és ragyogó?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Kis szext</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Nagy szext</button>
+          </div>
+        </div>
+
+        <h3>Így hozod ki belőle a legtöbbet</h3>
+        <ul class="article-steps-list">
+          <li><strong>Ne kattintsd el a hibát:</strong> téves válasz után használd az A/B összehasonlító gombokat, és hallgasd meg tudatosan mindkét hangzást.</li>
+          <li><strong>Inkább röviden és gyakran:</strong> a hétre elosztott több rövid gyakorlás tökéletesen illik a növekvő távolságokhoz.</li>
+          <li><strong>Hallgass, ne találgass:</strong> egy őszinte hiba többet segít, mint egy szerencsés találat – pontosan megmutatja, hol kell még táplálék a fülednek.</li>
         </ul>
       </div>
     `

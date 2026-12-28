@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     fi: "Näin se toimii: Soinnut",
     pt: "Como funciona • Acordes",
     ja: "仕組み • コード",
-    ko: "안내 • 코드"
+    ko: "안내 • 코드",
+    hu: "Útmutató • Akkordok"
   }),
   title: text({
     "de": "So funktioniert das Akkordtraining",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     fi: "Näin sointuharjoitus toimii",
     pt: "Como funciona o treino de acordes",
     ja: "コードの練習の仕組み",
-    ko: "코드 연습은 이렇게 해요"
+    ko: "코드 연습은 이렇게 해요",
+    hu: "Így működik az akkordgyakorlat"
   }),
   lead: text({
     "de": "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
     fi: "Opit tunnistamaan sointutyypit heti, soivatpa ne sävel kerrallaan (murtosointuna ylös tai alas) tai yhtä aikaa – ja kuulemaan, mikä soinnun sävel on bassossa.",
     pt: "Aprenda a reconhecer na hora os tipos de acorde, tocados nota por nota (arpejo ascendente ou descendente) ou todos juntos, e a perceber qual nota do acorde está no baixo.",
     ja: "1音ずつ（上行・下行のアルペジオ）でも、同時に鳴っても、コードの種類をすぐに聴き分ける力を育てます。どの音がバスにあるかも聴き取れるようになります。",
-    ko: "코드의 색을 펼친 아르페지오(상행과 하행)로도, 한꺼번에 울리는 소리로도 연습해요. 그리고 어느 코드톤이 맨 아래 베이스에 있는지 골라 듣는 법을 배워요."
+    ko: "코드의 색을 펼친 아르페지오(상행과 하행)로도, 한꺼번에 울리는 소리로도 연습해요. 그리고 어느 코드톤이 맨 아래 베이스에 있는지 골라 듣는 법을 배워요.",
+    hu: "Gyakorold az akkordszíneket arpeggióként felbontva (felfelé és lefelé) és teljes együtthangzásként is – és tanuld meg célzottan meghallani, melyik akkordhang van legalul, a basszusban."
   }),
   sections: html({
     de: `
@@ -1388,6 +1391,72 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <div class="article-highlight-box">
         <h4>연습 도움말</h4>
         <p><strong>근음</strong> 버튼은 언제든지 지금 문제의 근음을 들려줘요. 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>로 두 코드를 같은 근음 위에서 들을 수 있고, 자리바꿈에서는 <strong>베이스음 듣기</strong>가 가장 낮은 성부만 따로 들려줘요. <strong>반복 재생</strong>, <strong>듣기만</strong>, <strong>분야별 테스트</strong>도 활용해 보세요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>A gyakorlatok</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Akkordarpeggio (felfelé ↗)</h5>
+          <p>Az akkordhangok egymás után, alulról felfelé szólnak. Így kristálytisztán kihallod a terceket, a kvinteket és a szeptimeket – találat után az alkalmazás röviden egyszerre is megszólaltatja az akkordot.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Akkordarpeggio (lefelé ↘)</h5>
+          <p>Az akkord felülről lefelé bomlik ki. Ideális, hogy az akkordszerkezetet a megszokott olvasásiránnyal szemben is biztosan felismerd – a megoldás után a teljes akkord egyszerre szól.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkordok (együtt)</h5>
+          <p>Három–öt hang szól egyszerre. Az összhatásra figyelsz – helyes válasz után egy arpeggio tisztán szétteríti az összes hangot (pl. <code>C4 · E4 · G4 · H4</code>).</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkordfordítások</h5>
+          <p>Ismerd fel, melyik akkordhang van legalul, a basszusban: <code>basszus: 1</code> (alaphelyzet), <code>basszus: 3</code> (1. fordítás), <code>basszus: 5</code> (2. fordítás) vagy <code>basszus: 7</code> (3. fordítás). A basszushang mindig középfekvésben marad, hogy a hangszín alapján dönts, ne az abszolút hangmagasság szerint.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkordtípus + helyzet</h5>
+          <p>Határozd meg egyszerre mindkettőt: koppints az akkordtípusra és a helyzetre tetszőleges sorrendben – akkor értékelünk, ha mindkettőt kiválasztottad. A lehetetlen párok, mint a hármashangzat + 3. fordítás, le vannak tiltva; hiba után a helyes rész kiválasztva marad.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Jazzfelrakások</h5>
+          <p>Hallgasd a tercet, a szeptimet és a színezőhangokat változó fekvésekben, és határozd meg az akkordtípust.</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Akkordok játszása</h5>
+          <p>Fogd le a jelzett akkordot a billentyűzeteden vagy a képernyő-billentyűzeten, később fordításokkal és szeptimakkordokkal is.</p>
+        </div>
+      </div>
+
+      <h3>Nehézségi szintek: akkordtípusok</h3>
+      <ul class="article-steps-list">
+        <li><strong>Belépő – Dúr vagy moll:</strong> csak ez a két hangszín, világos vagy lágy. Ideális, mielőtt a szűkített és a bővített is hozzájönne.</li>
+        <li><strong>1. szint – Egyszerű hármashangzatok:</strong> a négy alapszín: dúr (<code>maj</code>), moll (<code>m</code>), szűkített (<code>dim</code>) és bővített (<code>aug</code>).</li>
+        <li><strong>2. szint – Szeptim és sus:</strong> továbbá kvartkésleltetés (<code>sus4</code>), domináns szeptimakkord (<code>7</code>), nagy szeptimakkord (<code>maj7</code>) és moll szeptimakkord (<code>m7</code>).</li>
+        <li><strong>3. szint – Bővebb négyeshangzatok:</strong> <code>sus2</code>, félszűkített (<code>m7♭5</code>), szűkített (<code>°7</code>) és moll nagy szeptimmel (<code>m(maj7)</code>).</li>
+        <li><strong>4. szint – Jazz és színezőhangok:</strong> mind a 15 akkordtípus, egészen az olyan színes jazzfeszültségekig, mint a <code>maj9</code>, a <code>7♭9</code> és a <code>7♯9</code>.</li>
+        <li><strong>5. szint – Vizsgaszerűen, négy szólamban:</strong> dúr, moll, bővített, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code>, valamint dúr és moll nagy szexttel (<code>6</code>, <code>m6</code>, sixte ajoutée) – alaphelyzetben, négy szólamban, szűk fekvésben g és c³ között.</li>
+      </ul>
+
+      <h3>Nehézségi szintek: akkordfordítások</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint – Dúr hármashangzat (3):</strong> alaphelyzet (<code>basszus: 1</code>), szextakkord / 1. fordítás (<code>basszus: 3</code>) és kvartszextakkord / 2. fordítás (<code>basszus: 5</code>).</li>
+        <li><strong>2. szint – Dúr és moll (3):</strong> mindhárom helyzet világos dúr és lágy moll hármashangzatokkal is.</li>
+        <li><strong>3. szint – Szeptimakkordok (4):</strong> négyszólamú szeptimakkordok (<code>7</code>, <code>maj7</code>, <code>m7</code>) a 3. fordítással együtt, szeptimmel a basszusban (<code>basszus: 7</code>).</li>
+        <li><strong>4. szint – Dúr, moll és szűkített (3):</strong> most már a szűkített hármashangzat is. A bővített szándékosan hiányzik: fordításai úgy szólnak, mint más bővített hármashangzatok alaphelyzetben.</li>
+        <li><strong>5. szint – Négy szólam, szűk fekvés:</strong> basszus és három felső szólam egy oktávon belül; a basszushangot kettőzzük.</li>
+        <li><strong>6. szint – Négy szólam, tág fekvés:</strong> a felső szólamok több mint egy oktávra terülnek szét – mint a kórusletétben.</li>
+      </ul>
+
+      <h3>Nehézségi szintek: akkordtípus + helyzet</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint – Hármashangzatok:</strong> dúr, moll és szűkített alaphelyzetben, 1. vagy 2. fordításban.</li>
+        <li><strong>2. szint – Négyszólamú hármashangzatok:</strong> ugyanazok az akkordok szűk és tág fekvésben.</li>
+        <li><strong>3. szint – Szeptimakkordok:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> és <code>ø7</code>, a 3. fordítással együtt.</li>
+        <li><strong>4. szint – Hármas- és négyeshangzatok:</strong> mind a hét akkordtípus vegyesen, szűk és tág fekvésben.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tippek a gyakorláshoz</h4>
+        <p>Az <strong>Alaphang</strong> gomb bármikor lejátssza az aktuális feladat alaphangját; sikertelen próbálkozás után <strong>A te választásod</strong> és a <strong>Keresett</strong> gombbal ugyanarra az alapra építve hallod a két akkordot, fordításoknál a <strong>Basszushang meghallgatása</strong> a legmélyebb szólamot is külön megszólaltatja. Használd az <strong>Ismétlést</strong>, a <strong>Csak hallgatás</strong> módot és a <strong>kategóriavizsgát</strong> is.</p>
       </div>
     `
   })

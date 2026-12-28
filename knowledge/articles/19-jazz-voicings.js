@@ -25,7 +25,8 @@ registerArticle({
     fi: "Jazzhajotusten kuuleminen",
     pt: "Ouvir voicings de jazz",
     ja: "ジャズのヴォイシングを聴く",
-    ko: "재즈 보이싱 듣기"
+    ko: "재즈 보이싱 듣기",
+    hu: "Jazzfelrakások hallás után"
   }),
   subtitle: text({
     "de": "Wie Terz und Septime den Klang prägen und wann die Quinte entscheidet",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miten terssi ja septimi muovaavat sointia ja milloin kvintillä on merkitystä",
     pt: "Como a terça e a sétima definem o som e quando a quinta é importante",
     ja: "3度と7度がどう響きを決めるか、5度が大切なのはいつか",
-    ko: "3음과 7음이 소리를 어떻게 정하는지, 5음은 언제 결정적인지"
+    ko: "3음과 7음이 소리를 어떻게 정하는지, 5음은 언제 결정적인지",
+    hu: "Hogyan formálja a terc és a szeptim a hangzást, és mikor dönt a kvint"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Jazzharmonia",
     pt: "Harmonia do jazz",
     ja: "ジャズの和声",
-    ko: "재즈 화성"
+    ko: "재즈 화성",
+    hu: "Jazzharmónia"
   }),
   render: articleBody(html({
     de: `
@@ -491,6 +494,27 @@ registerArticle({
           <p>감5도가 되어야 비로소 하프 디미니쉬드 코드로 들려요.</p>
         </div>
         <p>maj9, 7♭9, 7♯9는 ‘코드 (동시에)’ 연습의 레벨 4에서도 연습할 수 있어요.</p>
+      </div>`,
+    hu: `
+      <div class="article-body">
+        <h2>Egy akkord, két fekvés</h2>
+        <p class="article-lead">A felrakás az akkordhangok elosztása a szólamok között. Hallgasd meg kétszer a C7-et. A C alaphang a basszusban marad. Melyik hang vándorol felfelé?</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 szűk fekvésben</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,10,16" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ C7 tág fekvésben</button>
+          <p>Az E terc egy oktávval feljebb ugrik. Így a kis szeptim a terc alá kerül. Magyar neve B, nemzetközi jelölése B♭.</p>
+        </div>
+        <h3>Mit hagyhatsz el</h3>
+        <p>Mindkét példa megvan a G kvint nélkül. A C fölött már a nagy tercből és a kis szeptimből hallod, hogy C7. Ha a szeptimet egy félhanggal felemeled, Cmaj7 lesz belőle. A D nagy nónával pedig Cmaj9.</p>
+        <button type="button" class="btn-tool" data-play-chord-offsets="0,4,11,14" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cmaj9 kvint nélkül</button>
+        <h3>Amikor egy félhang dönt</h3>
+        <p>A következő két hangzásban az alaphang, a kis terc és a kis szeptim ugyanaz marad. Kövesd a G kvintet a többi hang között. A második példában egy félhanggal lejjebb kerül.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,6,10" data-chord-root="48" data-chord-bass="48" data-chord-play-mode="exact">▶ Cm7♭5</button>
+          <p>Csak a szűkített kvint teszi hallhatóvá a félszűkített akkordot.</p>
+        </div>
+        <p>A maj9, a 7♭9 és a 7♯9 akkordot az „Akkordok (együtt)” gyakorlat 4. szintjén is gyakorolhatod.</p>
       </div>`
   }))
 });

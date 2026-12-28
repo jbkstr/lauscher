@@ -22,7 +22,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
     fi: "Jousisoittimet",
     pt: "Cordas friccionadas",
     ja: "擦弦楽器",
-    ko: "찰현악기"
+    ko: "찰현악기",
+    hu: "Vonós hangszerek"
   }),
   subtitle: text({
     "de": "Akustik des Bogens, Orchesterfamilie, Tonumfänge & Spieltechniken",
@@ -44,7 +45,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
     fi: "Jousen fysiikka, orkesterin jousisoittimet, äänialat ja soittotavat",
     pt: "Física do arco, família das cordas da orquestra, extensões e articulações",
     ja: "弓の物理、オーケストラの弦楽器、音域と奏法",
-    ko: "활의 음향, 현악기 가족, 음역, 연주법"
+    ko: "활의 음향, 현악기 가족, 음역, 연주법",
+    hu: "A vonó akusztikája, zenekari család, hangterjedelmek és játéktechnikák"
   }),
   icon: variants({de: "inst-strings"}),
   familyChart: variants({de: true}),
@@ -69,7 +71,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       fi: "Fysiikka ja rakenne",
       pt: "Física e construção",
       ja: "物理と楽器作り",
-      ko: "물리와 구조"
+      ko: "물리와 구조",
+      hu: "Fizika és felépítés"
     }),
     tagClass: "tag-peach",
     chip: text({
@@ -92,7 +95,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       fi: "Helmholtzin liike",
       pt: "Movimento de Helmholtz",
       ja: "ヘルムホルツのスティック・スリップ運動",
-      ko: "헬름홀츠 진동"
+      ko: "헬름홀츠 진동",
+      hu: "Helmholtz-rezgés"
     }),
     heading: text({
       "de": "Wie entsteht der Streicherklang?",
@@ -114,7 +118,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       fi: "Miten jousi saa kielen soimaan?",
       pt: "Como nasce o som das cordas com arco?",
       ja: "弓が弦を歌わせる仕組み",
-      ko: "현악기 소리는 어떻게 생길까요?"
+      ko: "현악기 소리는 어떻게 생길까요?",
+      hu: "Hogyan születik a vonóshangzás?"
     }),
     body: text({
       "de": "Ein Bogen aus Pferdehaaren wird mit <em>Kolophonium</em> (Baumharz) eingerieben. Dadurch entsteht beim Streichen ein winziger Haft-Gleit-Zyklus: Der Bogen zieht die Saite kurz mit, sie rutscht zurück, wird wieder gegriffen – Hunderte Male pro Sekunde. Der hölzerne <em>Steg</em> überträgt diese Schwingung auf die Fichtendecke des hohlen Resonanzkörpers, während im Inneren Stimmstock und Bassbalken für den charakteristischen Klang sorgen. Da Geige, Bratsche, Cello und Kontrabass keine Bünde haben, können sie absolut stufenlos und rein intonieren.",
@@ -136,7 +141,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       fi: "<em>Hartsilla</em> sivelty jouhi tarttuu kieleen ja päästää sen irti satoja kertoja sekunnissa. Vaahterasta veistetty <em>talla</em> siirtää värähtelyn onttoon kuusikanteen, jota sisältä tukevat ääniristi ja bassopalkki. Koska nauhoja ei ole, soittaja säätää jokaisen sävelkorkeuden vapaasti ja voi soittaa täysin puhtaasti.",
       pt: "A crina de cavalo, passada em <em>breu</em> pegajoso, agarra e solta a corda centenas de vezes por segundo. Um <em>cavalete</em> de bordo leva essas vibrações ao tampo oco de abeto, apoiado por dentro pela alma e pela barra harmônica. Como não há trastes, quem toca ajusta cada nota livremente até a afinação pura.",
       ja: "粘りのある<em>松脂</em>を塗った馬の尾の毛が、1秒に何百回も弦を捕まえては放し、規則正しくくっつきと滑りを繰り返します。カエデを削った<em>駒</em>がその振動をトウヒの表板へ伝え、中の魂柱と力木が響きを整えます。フレットがないので、奏者はどの音も自由に、純正な高さに合わせられます。",
-      ko: "말총으로 만든 활에 <em>로진</em>(송진)을 발라요. 그러면 활을 그을 때 붙었다 미끄러지는 아주 작은 되풀이가 생겨요. 활이 줄을 잠깐 끌고 가면 줄은 미끄러져 돌아오고, 다시 붙잡혀요. 1초에 수백 번이나요. 나무 <em>브리지</em>가 이 진동을 속이 빈 울림통의 가문비나무 앞판에 전하고, 안에서는 울림기둥과 베이스 바가 현악기다운 소리를 만들어요. 바이올린, 비올라, 첼로, 더블베이스에는 프렛이 없어서 음높이를 끊김 없이 자유롭고 순정하게 맞출 수 있어요."
+      ko: "말총으로 만든 활에 <em>로진</em>(송진)을 발라요. 그러면 활을 그을 때 붙었다 미끄러지는 아주 작은 되풀이가 생겨요. 활이 줄을 잠깐 끌고 가면 줄은 미끄러져 돌아오고, 다시 붙잡혀요. 1초에 수백 번이나요. 나무 <em>브리지</em>가 이 진동을 속이 빈 울림통의 가문비나무 앞판에 전하고, 안에서는 울림기둥과 베이스 바가 현악기다운 소리를 만들어요. 바이올린, 비올라, 첼로, 더블베이스에는 프렛이 없어서 음높이를 끊김 없이 자유롭고 순정하게 맞출 수 있어요.",
+      hu: "A lószőrből készült vonót <em>gyantával</em> (kolofóniummal) kenik be. Vonózáskor ettől apró tapadás–csúszás ciklus jön létre: a vonó egy pillanatra magával húzza a húrt, az visszacsúszik, aztán a vonó újra elkapja – másodpercenként több százszor. A fából készült <em>húrláb</em> (a vonósoknál egyszerűen „láb”) átadja ezt a rezgést az üreges hangszertest lucfenyő tetejének, a belsejében pedig a lélek és a gerenda gondoskodik a jellegzetes hangzásról. Mivel a hegedűn, a brácsán, a csellón és a nagybőgőn nincsenek bundok, teljesen fokozatmentesen és tisztán lehet rajtuk intonálni."
     })
   },
   items: [
@@ -161,7 +167,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Viulu",
         pt: "Violino",
         ja: "ヴァイオリン",
-        ko: "바이올린"
+        ko: "바이올린",
+        hu: "Hegedű"
       }),
       icon: variants({de: "inst-violin"}),
       tag: text({
@@ -184,7 +191,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Jousten sopraano",
         pt: "Soprano das cordas",
         ja: "弦楽器のソプラノ",
-        ko: "현악기의 소프라노"
+        ko: "현악기의 소프라노",
+        hu: "A vonósok szopránja"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -207,7 +215,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "g – a⁴",
         pt: "G3 – A7",
         ja: "G3〜A7",
-        ko: "G3 – A7"
+        ko: "G3 – A7",
+        hu: "g – a⁴"
       }),
       rangeMidi: variants({de: [55, 105]}),
       tuning: text({
@@ -230,7 +239,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Kvintit: g – d¹ – a¹ – e²",
         pt: "Afinação em quintas: G3 – D4 – A4 – E5",
         ja: "5度調弦：G3 – D4 – A4 – E5",
-        ko: "5도 조율: G3 – D4 – A4 – E5"
+        ko: "5도 조율: G3 – D4 – A4 – E5",
+        hu: "Kvintek: g – d¹ – a¹ – e²"
       }),
       role: text({
         "de": "Hauptmelodie, Brillanz & Virtuosität",
@@ -252,7 +262,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Päämelodia, loisto ja ketterä virtuoosisuus",
         pt: "Melodia principal, brilho e virtuosismo ágil",
         ja: "主旋律、輝き、軽快な技巧",
-        ko: "주선율, 화려함, 뛰어난 기교"
+        ko: "주선율, 화려함, 뛰어난 기교",
+        hu: "Fődallam, ragyogás és virtuozitás"
       }),
       earTip: text({
         "de": "Strahlend, singend und wendig in der höchsten Streicherlage; schnelle Läufe sprechen federleicht an.",
@@ -274,7 +285,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Säteilevä, laulava ja ketterä korkeimmalla alueella; nopeat juoksutukset syttyvät höyhenenkevyesti.",
         pt: "Radiante, cantante e ágil no registro mais agudo das cordas; passagens rápidas respondem com leveza de pena.",
         ja: "弦楽器でいちばん高い音域を受け持ち、明るく歌い、軽やかに動きます。速い走句も羽のように軽く鳴ります。",
-        ko: "현악기 가운데 가장 높은 음역에서 빛나고 노래하듯 민첩해요. 빠른 패시지도 깃털처럼 가볍게 반응해요."
+        ko: "현악기 가운데 가장 높은 음역에서 빛나고 노래하듯 민첩해요. 빠른 패시지도 깃털처럼 가볍게 반응해요.",
+        hu: "Sugárzó, éneklő és fürge a legmagasabb vonósfekvésben; a gyors futamok pehelykönnyen szólalnak meg."
       }),
       desc: text({
         "de": "Das höchste und beweglichste Mitglied der Familie. Im Sinfonieorchester wird sie in Violine I (oft melodietragend in hoher Lage) und Violine II (zweite Stimme, harmonische Mitte) geteilt. Durch geringes Eigengewicht sprechen schnelle Läufe blitzschnell an.",
@@ -296,7 +308,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Perheen korkein ja liikkuvin jäsen. Orkesterissa viulut jaetaan ensiviuluihin (usein korkea päämelodia) ja toisiin viuluihin (keskiäänet ja harmonia). Lyhyet, kevyet kielet vastaavat tarkasti nopeimpiinkin kuvioihin.",
         pt: "O membro mais agudo e veloz da família. Na orquestra, divide-se em primeiros violinos (muitas vezes com a melodia no agudo) e segundos violinos (vozes intermediárias e harmonia). As cordas curtas e leves respondem com clareza até às passagens mais rápidas.",
         ja: "弦楽器の中で、いちばん高く、いちばん身軽な楽器です。オーケストラでは第1ヴァイオリン（高い主旋律が多い）と第2ヴァイオリン（内声やハーモニー）に分かれます。短く軽い弦は、とても速い走句にもはっきり応えます。",
-        ko: "가족 가운데 가장 높고 날렵한 악기예요. 교향악단에서는 제1바이올린(높은 음역에서 선율을 맡을 때가 많아요)과 제2바이올린(둘째 성부, 화성의 가운데)으로 나뉘어요. 가벼워서 빠른 패시지에도 순식간에 반응해요."
+        ko: "가족 가운데 가장 높고 날렵한 악기예요. 교향악단에서는 제1바이올린(높은 음역에서 선율을 맡을 때가 많아요)과 제2바이올린(둘째 성부, 화성의 가운데)으로 나뉘어요. 가벼워서 빠른 패시지에도 순식간에 반응해요.",
+        hu: "A család legmagasabb és legmozgékonyabb tagja. A szimfonikus zenekarban első hegedűre (gyakran dallamvivő, magas fekvésben) és második hegedűre (második szólam, harmóniai közép) oszlik. Kis súlya miatt a gyors futamok villámgyorsan megszólalnak rajta."
       }),
       demos: [
         {
@@ -320,7 +333,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             fi: "Viulu jousella (legato)",
             pt: "Violino com arco (legato)",
             ja: "ヴァイオリンを弓で（レガート）",
-            ko: "활로 켠 바이올린 (레가토)"
+            ko: "활로 켠 바이올린 (레가토)",
+            hu: "Hegedű vonóval (legato)"
           }),
           style: "violin",
           notes: "G4,A4,B4,D5,E5,G5",
@@ -349,7 +363,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             fi: "Viulu näppäillen (pizzicato)",
             pt: "Violino beliscado (pizzicato)",
             ja: "ヴァイオリンを指で（ピッツィカート）",
-            ko: "손가락으로 뜯은 바이올린 (피치카토)"
+            ko: "손가락으로 뜯은 바이올린 (피치카토)",
+            hu: "Hegedű pengetve (pizzicato)"
           }),
           style: "pizzicato",
           notes: "G4,B4,D5,G5,D5,B4",
@@ -379,7 +394,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Alttoviulu",
         pt: "Viola de arco",
         ja: "ヴィオラ",
-        ko: "비올라"
+        ko: "비올라",
+        hu: "Brácsa (mélyhegedű)"
       }),
       icon: variants({de: "inst-viola"}),
       tag: text({
@@ -402,7 +418,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Jousten altto",
         pt: "Contralto das cordas",
         ja: "弦楽器のアルト",
-        ko: "현악기의 알토"
+        ko: "현악기의 알토",
+        hu: "A vonósok altja"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -425,7 +442,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "c – e³",
         pt: "C3 – E6",
         ja: "C3〜E6",
-        ko: "C3 – E6"
+        ko: "C3 – E6",
+        hu: "c – e³"
       }),
       rangeMidi: variants({de: [48, 88]}),
       tuning: text({
@@ -448,7 +466,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Kvintit: c – g – d¹ – a¹",
         pt: "Afinação em quintas: C3 – G3 – D4 – A4",
         ja: "5度調弦：C3 – G3 – D4 – A4",
-        ko: "5도 조율: C3 – G3 – D4 – A4"
+        ko: "5도 조율: C3 – G3 – D4 – A4",
+        hu: "Kvintek: c – g – d¹ – a¹"
       }),
       role: text({
         "de": "Harmonisches Herz & dunkle Gegenmelodie",
@@ -470,7 +489,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Harmonian sisäinen lämpö ja tummat vastamelodiat",
         pt: "Calor nas vozes intermediárias e contracantos escuros",
         ja: "温かい内声と、渋い対旋律",
-        ko: "화성의 중심과 어두운 대선율"
+        ko: "화성의 중심과 어두운 대선율",
+        hu: "Harmóniai szív és sötét ellendallam"
       }),
       earTip: text({
         "de": "Weicher, samtiger und leicht gedeckt-melancholischer als die Geige – das warme Bindeglied in der Mitte.",
@@ -492,7 +512,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Pehmeämpi, samettisempi, hieman verhotumpi ja kaihoisampi kuin viulu – lämmin keskimmäinen lenkki.",
         pt: "Mais macia, aveludada, um pouco mais velada e melancólica que o violino: o elo quente do meio.",
         ja: "ヴァイオリンよりやわらかく、ビロードのようで、少し陰りと哀愁があります。高音と低音をつなぐ、温かい真ん中の声です。",
-        ko: "바이올린보다 부드럽고 벨벳 같으며 살짝 가라앉은 듯 쓸쓸해요. 가운데를 따뜻하게 이어 줘요."
+        ko: "바이올린보다 부드럽고 벨벳 같으며 살짝 가라앉은 듯 쓸쓸해요. 가운데를 따뜻하게 이어 줘요.",
+        hu: "Lágyabb, bársonyosabb és kissé fátyolosabb, melankolikusabb a hegedűnél – meleg összekötő kapocs a középső fekvésben."
       }),
       desc: text({
         "de": "Eine Quinte tiefer gestimmt als die Violine und im traditionellen <em>Altschlüssel</em> notiert. Ihr Korpus ist eigentlich etwas kleiner als für ihre tiefen Töne akustisch ideal wäre – genau das erzeugt den leicht gedeckten, samtigen, melancholisch-warmen Bratschenklang.",
@@ -514,7 +535,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Viritetty kvinttiä matalammalle kuin viulu ja kirjoitettu perinteisesti <em>alttoavaimelle</em>. Runko on hieman pienempi kuin matala ääniala fysiikan mukaan vaatisi – siitä alttoviulu saa tunnusomaisen hämärän, samettisen ja ilmeikkään sointinsa.",
         pt: "Afinada uma quinta abaixo do violino e tradicionalmente escrita na <em>clave de dó na 3ª linha</em>. Seu corpo é um pouco menor do que a física pediria para esse registro, e é isso que dá à viola seu timbre escuro, aveludado e expressivo.",
         ja: "ヴァイオリンより5度低く、楽譜はふつう<em>アルト記号</em>で書かれます。低い音域に対して胴が理想より少し小さいため、ヴィオラならではの、陰りのある表情豊かな音色になります。",
-        ko: "바이올린보다 완전5도 낮게 조율하고, 전통적으로 <em>알토표</em>에 적어요. 몸통은 낮은 음에 음향적으로 이상적인 크기보다 사실 조금 작아요. 바로 그 점이 살짝 가려진 듯 벨벳 같고 쓸쓸하면서 따뜻한 비올라의 소리를 만들어요."
+        ko: "바이올린보다 완전5도 낮게 조율하고, 전통적으로 <em>알토표</em>에 적어요. 몸통은 낮은 음에 음향적으로 이상적인 크기보다 사실 조금 작아요. 바로 그 점이 살짝 가려진 듯 벨벳 같고 쓸쓸하면서 따뜻한 비올라의 소리를 만들어요.",
+        hu: "Egy kvinttel mélyebbre hangolják, mint a hegedűt, és hagyományosan <em>altkulcsban</em> írják. A teste valójában kicsit kisebb annál, ami mély hangjaihoz akusztikailag ideális volna – éppen ettől lesz enyhén fátyolos, bársonyos, melankolikusan meleg a brácsa hangja."
       }),
       demos: [
         {
@@ -538,7 +560,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             fi: "Alttoviulu (samettinen legato)",
             pt: "Viola (legato aveludado)",
             ja: "ヴィオラ（ビロードのようなレガート）",
-            ko: "비올라 (벨벳 같은 레가토)"
+            ko: "비올라 (벨벳 같은 레가토)",
+            hu: "Brácsa (bársonyos legato)"
           }),
           style: "viola",
           notes: "C3,E3,G3,A3,G3,D4",
@@ -569,7 +592,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Sello",
         pt: "Violoncelo",
         ja: "チェロ（ヴィオロンチェロ）",
-        ko: "첼로"
+        ko: "첼로",
+        hu: "Cselló (gordonka)"
       }),
       icon: variants({de: "inst-cello"}),
       tag: text({
@@ -592,7 +616,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Tenori ja baritoni",
         pt: "Tenor e barítono",
         ja: "テノールとバリトン",
-        ko: "테너와 바리톤"
+        ko: "테너와 바리톤",
+        hu: "Tenor és bariton"
       }),
       tagClass: "tag-lilac",
       range: text({
@@ -615,7 +640,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "C – a²",
         pt: "C2 – A5",
         ja: "C2〜A5",
-        ko: "C2 – A5"
+        ko: "C2 – A5",
+        hu: "C – a²"
       }),
       rangeMidi: variants({de: [36, 81]}),
       tuning: text({
@@ -638,7 +664,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Kvintit: C – G – d – a",
         pt: "Afinação em quintas: C2 – G2 – D3 – A3",
         ja: "5度調弦：C2 – G2 – D3 – A3",
-        ko: "5도 조율: C2 – G2 – D3 – A3"
+        ko: "5도 조율: C2 – G2 – D3 – A3",
+        hu: "Kvintek: C – G – d – a"
       }),
       role: text({
         "de": "Warmes Fundament & gesangliche Solokantilenen",
@@ -660,7 +687,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Täyteläinen perusta ja lyyriset soolomelodiat",
         pt: "Base cheia e melodias líricas de solo",
         ja: "豊かな土台と、歌うようなソロ",
-        ko: "따뜻한 바탕과 노래하는 독주 선율"
+        ko: "따뜻한 바탕과 노래하는 독주 선율",
+        hu: "Meleg alap és éneklő szólódallamok"
       }),
       earTip: text({
         "de": "Kommt der menschlichen Gesangsstimme verblüffend nahe – tief sonor und knorrig, hoch warm und leidenschaftlich.",
@@ -682,7 +710,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Hämmästyttävän lähellä ihmisen lauluääntä – matalalla syvä, soiva ja maanläheinen, korkealla lämmin ja intohimoinen.",
         pt: "Surpreendentemente próximo da voz humana: profundo, ressonante e terroso no grave; quente e apaixonado no agudo.",
         ja: "人の歌声に驚くほど近い楽器です。低音は深く豊かに響き、高音は温かく情熱的です。",
-        ko: "사람의 노랫소리에 놀랄 만큼 가까워요. 낮은 음은 깊고 거칠게 울리고, 높은 음은 따뜻하고 열정적이에요."
+        ko: "사람의 노랫소리에 놀랄 만큼 가까워요. 낮은 음은 깊고 거칠게 울리고, 높은 음은 따뜻하고 열정적이에요.",
+        hu: "Meglepően közel áll az emberi énekhanghoz – mélyen zengő és érdes, magasan meleg és szenvedélyes."
       }),
       desc: text({
         "de": "Klingt exakt eine Oktave tiefer als die Bratsche und kommt dem menschlichen Stimmumfang enorm nahe. Im Bass liefert es sonore Fülle, auf der obersten A-Saite singt es leidenschaftliche, fast tenoral-baritonale Solomelodien.",
@@ -704,7 +733,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Tarkalleen oktaavia alttoviulua matalampi ja huomattavan lähellä ihmisäänen alaa. Matalat kielet antavat syvää lämpöä, ylin a-kieli laulaa kaihoisia sooloja baritonista tenoriin.",
         pt: "Uma oitava completa abaixo da viola e muito próximo da extensão da voz humana. As cordas graves dão calor profundo, enquanto a corda Lá, a mais aguda, canta solos comoventes, do barítono ao tenor.",
         ja: "ヴィオラよりちょうど1オクターブ低く、人の声の音域によく似ています。低い弦は深い温かさを支え、いちばん高いA線は、バリトンからテノールの声のように切々と歌います。",
-        ko: "비올라보다 꼭 한 옥타브 낮고, 사람의 음역에 아주 가까워요. 낮은 음에서는 깊고 풍부하게 울리고, 가장 높은 A줄에서는 테너나 바리톤처럼 열정적인 독주 선율을 노래해요."
+        ko: "비올라보다 꼭 한 옥타브 낮고, 사람의 음역에 아주 가까워요. 낮은 음에서는 깊고 풍부하게 울리고, 가장 높은 A줄에서는 테너나 바리톤처럼 열정적인 독주 선율을 노래해요.",
+        hu: "Pontosan egy oktávval mélyebben szól, mint a brácsa, és rendkívül közel áll az emberi hang terjedelméhez. Basszusként zengő teltséget ad, a legfelső A-húron szenvedélyes, szinte tenor-baritonos szólódallamokat énekel."
       }),
       demos: [
         {
@@ -728,7 +758,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             fi: "Sellon kantileena (legato)",
             pt: "Cantilena de violoncelo (legato)",
             ja: "チェロのカンティレーナ（レガート）",
-            ko: "첼로 칸틸레나 (레가토)"
+            ko: "첼로 칸틸레나 (레가토)",
+            hu: "Csellókantiléna (legato)"
           }),
           style: "cello",
           notes: "C2,G2,E3,D3,C3,G3",
@@ -759,7 +790,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Kontrabasso",
         pt: "Contrabaixo acústico",
         ja: "コントラバス（ウッドベース）",
-        ko: "더블베이스 (콘트라베이스)"
+        ko: "더블베이스 (콘트라베이스)",
+        hu: "Nagybőgő"
       }),
       icon: variants({de: "inst-double-bass"}),
       tag: text({
@@ -782,7 +814,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Syvyyden perusta",
         pt: "Base profunda",
         ja: "いちばん低い土台",
-        ko: "저음의 바탕"
+        ko: "저음의 바탕",
+        hu: "A mélység alapja"
       }),
       tagClass: "tag-peach",
       range: text({
@@ -805,7 +838,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "E₁ (tai C₁) – g¹ (soiva)",
         pt: "E1 (ou C1 com extensão) – G4",
         ja: "E1（延長装置つきはC1）〜G4",
-        ko: "E1 (저음 확장 시 C1) – G4 (실음)"
+        ko: "E1 (저음 확장 시 C1) – G4 (실음)",
+        hu: "E₁ (ill. C₁) – g¹ (hangzó)"
       }),
       rangeMidi: variants({de: [28, 67]}),
       tuning: text({
@@ -828,7 +862,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Kvartit: E₁ – A₁ – D – G",
         pt: "Afinação em quartas: E1 – A1 – D2 – G2",
         ja: "4度調弦：E1 – A1 – D2 – G2",
-        ko: "4도 조율: E1 – A1 – D2 – G2"
+        ko: "4도 조율: E1 – A1 – D2 – G2",
+        hu: "Kvartok: E₁ – A₁ – D – G"
       }),
       role: text({
         "de": "Orchester-Basis & Jazz Walking-Bass",
@@ -850,7 +885,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Orkesterin basso ja jazzin walking bass",
         pt: "Baixo da orquestra e walking bass do jazz",
         ja: "オーケストラの低音とジャズのウォーキングベース",
-        ko: "오케스트라의 토대와 재즈 워킹 베이스"
+        ko: "오케스트라의 토대와 재즈 워킹 베이스",
+        hu: "A zenekar alapja és walking bass a jazzben"
       }),
       earTip: text({
         "de": "Tiefes, erdiges Grollen mit dem Bogen oder runder, holziger Puls im gezupften Jazz-Walking-Bass.",
@@ -872,7 +908,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Jousella syvä, maanläheinen murina, jazzin walking bassissa pyöreä, puumainen isku.",
         pt: "Um rugido profundo e terroso com o arco, ou um pulso redondo e amadeirado quando beliscado no walking bass do jazz.",
         ja: "弓では深くうなるように、ジャズのウォーキングベースのように指ではじくと、丸く木の温もりのある音になります。",
-        ko: "활로 켜면 깊고 묵직하게 우르릉거리고, 재즈 워킹 베이스로 뜯으면 둥글고 나무 같은 맥박이 돼요."
+        ko: "활로 켜면 깊고 묵직하게 우르릉거리고, 재즈 워킹 베이스로 뜯으면 둥글고 나무 같은 맥박이 돼요.",
+        hu: "Mély, földes morajlás vonóval, vagy kerek, fás lüktetés a pengetett walking bassben."
       }),
       desc: text({
         "de": "Wird wegen der großen Abstände für die linke Hand meist <em>in Quarten</em> statt Quinten gestimmt und klingt <strong>eine Oktave tiefer</strong> als notiert. Während er im Orchester meist mit dem Bogen tiefe Grundtöne trägt, dominiert im Jazz und Acoustic-Pop das gezupfte Pizzicato (Walking Bass).",
@@ -894,7 +931,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Viritetty <em>kvartein</em> eikä kvintein, jotta venytykset pysyvät soitettavina, ja soi <strong>oktaavia matalammalta</strong> kuin on kirjoitettu. Hitaasti jousella soitettuna se antaa orkesterille valtavan syvyyden; pizzicatona se kuljettaa jazzia ja akustista swingiä.",
         pt: "Afinado <em>em quartas</em>, e não em quintas, para que a abertura dos dedos continue tocável. Soa <strong>uma oitava abaixo</strong> do que está escrito. Com arco lento, dá enorme profundidade à orquestra; em pizzicato, move o jazz e o swing acústico.",
         ja: "指の幅に無理が出ないよう、5度ではなく<em>4度</em>で調弦します。実際の音は、楽譜より<strong>1オクターブ低く</strong>響きます。弓でゆったり弾けばオーケストラに深みを与え、ピッツィカートではジャズやアコースティックのスウィングを支えます。",
-        ko: "왼손이 짚는 간격이 넓어서 대개 5도가 아니라 <em>4도로</em> 조율하고, 악보보다 <strong>한 옥타브 낮게</strong> 울려요. 오케스트라에서는 주로 활로 낮은 근음을 받치고, 재즈와 어쿠스틱 팝에서는 손가락으로 뜯는 피치카토(워킹 베이스)가 중심이에요."
+        ko: "왼손이 짚는 간격이 넓어서 대개 5도가 아니라 <em>4도로</em> 조율하고, 악보보다 <strong>한 옥타브 낮게</strong> 울려요. 오케스트라에서는 주로 활로 낮은 근음을 받치고, 재즈와 어쿠스틱 팝에서는 손가락으로 뜯는 피치카토(워킹 베이스)가 중심이에요.",
+        hu: "A bal kéz nagy távolságai miatt többnyire kvintek helyett <em>kvartokban</em> hangolják, és <strong>egy oktávval mélyebben</strong> szól az írottnál. Míg a zenekarban többnyire vonóval, mély alaphangokkal tartja a hangzást, a jazzben és az akusztikus popban a pengetett pizzicato (walking bass) uralkodik."
       }),
       demos: [
         {
@@ -918,7 +956,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             fi: "Kontrabasso arco (orkesteri)",
             pt: "Contrabaixo com arco (orquestra)",
             ja: "コントラバスを弓で（オーケストラ）",
-            ko: "더블베이스 아르코 (오케스트라)"
+            ko: "더블베이스 아르코 (오케스트라)",
+            hu: "Nagybőgő arco (zenekar)"
           }),
           style: "contrabass",
           notes: "E1,A1,D2,G2",
@@ -947,7 +986,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             fi: "Jazzin walking bass (pizzicato)",
             pt: "Walking bass de jazz (pizzicato)",
             ja: "ジャズのウォーキングベース（ピッツィカート）",
-            ko: "재즈 워킹 베이스 (피치카토)"
+            ko: "재즈 워킹 베이스 (피치카토)",
+            hu: "Jazzes walking bass (pizzicato)"
           }),
           style: "pizzicato",
           notes: "C2,E2,G2,A2,Bb2,A2,G2,E2",
@@ -977,7 +1017,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Viola da gamba, hardangerinviulu ja sähköviulu",
         pt: "Viola da gamba, violino Hardanger e violino elétrico",
         ja: "ヴィオラ・ダ・ガンバ、ハーディングフェーレ、エレキヴァイオリン",
-        ko: "비올라 다 감바, 하르당에르 피들, 전자 바이올린"
+        ko: "비올라 다 감바, 하르당에르 피들, 전자 바이올린",
+        hu: "Viola da gamba, hardangerhegedű és elektromos hegedű"
       }),
       icon: variants({de: "inst-string-modern"}),
       tag: text({
@@ -1000,7 +1041,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Historiallinen, kansanmusiikki ja sähköinen",
         pt: "Histórico, folk e elétrico",
         ja: "古楽、民俗音楽、電気楽器",
-        ko: "고악기, 민속 악기, 전자 악기"
+        ko: "고악기, 민속 악기, 전자 악기",
+        hu: "Historikus, népzenei és elektromos"
       }),
       tagClass: "tag-sage",
       range: text({
@@ -1023,7 +1065,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "D – e⁴ (mallin mukaan)",
         pt: "D2 – E7 (conforme o modelo)",
         ja: "D2〜E7（楽器による）",
-        ko: "D2 – E7 (악기에 따라 다름)"
+        ko: "D2 – E7 (악기에 따라 다름)",
+        hu: "D – e⁴ (építésmódtól függően)"
       }),
       rangeMidi: variants({de: [38, 100]}),
       tuning: text({
@@ -1046,7 +1089,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Gamba: 6–7 kieltä ja nauhat • Sähköviulu: kuten viulu",
         pt: "Gamba: 6–7 cordas com trastes • Violino elétrico: como o violino",
         ja: "ガンバ：フレットつきの6〜7弦 • エレキヴァイオリン：ヴァイオリンと同じ",
-        ko: "감바: 6~7줄, 프렛 있음 • 전자 바이올린: 바이올린과 같음"
+        ko: "감바: 6~7줄, 프렛 있음 • 전자 바이올린: 바이올린과 같음",
+        hu: "Gamba: 6–7 húr, bundokkal • Elektromos hegedű: mint a hegedű"
       }),
       role: text({
         "de": "Alte Musik, nordische Folktradition & Bühnen-Rock/Pop",
@@ -1068,7 +1112,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Vanha musiikki, pohjoismainen kansanmusiikki ja live-rock/pop",
         pt: "Música antiga, tradição nórdica e palcos de rock/pop",
         ja: "古楽、北欧の民俗音楽、ロックやポップスのライブ",
-        ko: "고음악, 북유럽 민속 음악, 무대의 록과 팝"
+        ko: "고음악, 북유럽 민속 음악, 무대의 록과 팝",
+        hu: "Régi zene, északi népzenei hagyomány és színpadi rock/pop"
       }),
       earTip: text({
         "de": "Gamben klingen silbrig-intim und zart; Resonanzsaiten der Hardangerfiedel erzeugen schimmernde Nachklang-Wolken; E-Geigen tragen Effekte wie eine E-Gitarre.",
@@ -1090,7 +1135,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Gambat kuulostavat hopeisilta, läheisiltä ja herkiltä; hardangerinviulun myötäsoivat kielet luovat hohtavan sädekehän; sähköviulu käyttää tehosteita kuin sähkökitara.",
         pt: "A gamba soa prateada, íntima e delicada; as cordas simpáticas do violino Hardanger acrescentam um halo cintilante; o violino elétrico recebe efeitos como uma guitarra.",
         ja: "ガンバは銀のように繊細で親密な音、ハーディングフェーレは共鳴弦がきらめく余韻を加え、エレキヴァイオリンはエレキギターのようにエフェクトをかけられます。",
-        ko: "감바는 은은하고 친밀하며 여려요. 하르당에르 피들의 공명현은 반짝이는 여운을 구름처럼 만들고, 전자 바이올린은 일렉트릭 기타처럼 이펙트를 쓸 수 있어요."
+        ko: "감바는 은은하고 친밀하며 여려요. 하르당에르 피들의 공명현은 반짝이는 여운을 구름처럼 만들고, 전자 바이올린은 일렉트릭 기타처럼 이펙트를 쓸 수 있어요.",
+        hu: "A gambák ezüstösen bensőségesek és gyengédek; a hardangerhegedű rezonánshúrjai csillogó utózengést keltenek; az elektromos hegedű ugyanúgy viseli az effekteket, mint az elektromos gitár."
       }),
       desc: text({
         "de": "Vor der modernen Geigenfamilie dominierten <em>Gamben</em> mit 6–7 Darmsaiten und Bünden die Renaissance- und Barockmusik. In Norwegen bereichert die <em>Hardangerfiedel</em> den Klang über mitschwingende Resonanzsaiten. Moderne <em>E-Geigen</em> und <em>E-Celli</em> verzichten auf den Resonanzkasten und nutzen Tonabnehmer plus Hall, Delay oder Verzerrung.",
@@ -1112,7 +1158,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         fi: "Ennen nykyistä viuluperhettä renessanssi- ja barokkimusiikkia hallitsivat <em>gambat (viola da gamba)</em>, joissa on 6–7 suolikieltä ja sidotut nauhat. Norjassa <em>hardangerinviulu</em> rikastuttaa ääntään myötäsoivilla kielillä. Nykyiset <em>sähköviulut</em> ja <em>sähkösellot</em> käyttävät onton rungon sijaan mikrofoneja sekä kaikua, viivettä tai säröä.",
         pt: "Antes da família moderna do violino, as <em>violas da gamba</em>, com 6–7 cordas de tripa e trastes amarrados, dominavam a música renascentista e barroca. Na Noruega, o <em>violino Hardanger</em> enriquece o som com cordas simpáticas que vibram junto. <em>Violinos</em> e <em>violoncelos elétricos</em> modernos dispensam o corpo oco e usam captadores com reverb, delay ou overdrive.",
         ja: "ヴァイオリン属が広まる前、ルネサンスとバロックの時代には、6〜7本のガット弦と、巻き付けたフレットをもつ<em>ヴィオラ・ダ・ガンバ</em>が活躍しました。ノルウェーの<em>ハーディングフェーレ</em>は、共鳴弦で響きを豊かにします。現代の<em>エレキヴァイオリン</em>や<em>エレキチェロ</em>は、空洞の胴の代わりにピックアップを使い、リバーブやディレイ、オーバードライブをかけます。",
-        ko: "오늘날의 바이올린 가족이 나오기 전, 르네상스와 바로크 음악에서는 거트현 6~7줄과 프렛이 있는 <em>감바</em>가 중심이었어요. 노르웨이의 <em>하르당에르 피들</em>은 함께 울리는 공명현으로 소리를 풍성하게 해요. 오늘날의 <em>전자 바이올린</em>과 <em>전자 첼로</em>는 울림통 대신 픽업을 쓰고 리버브, 딜레이, 디스토션을 더해요."
+        ko: "오늘날의 바이올린 가족이 나오기 전, 르네상스와 바로크 음악에서는 거트현 6~7줄과 프렛이 있는 <em>감바</em>가 중심이었어요. 노르웨이의 <em>하르당에르 피들</em>은 함께 울리는 공명현으로 소리를 풍성하게 해요. 오늘날의 <em>전자 바이올린</em>과 <em>전자 첼로</em>는 울림통 대신 픽업을 쓰고 리버브, 딜레이, 디스토션을 더해요.",
+        hu: "A modern hegedűcsalád előtt a reneszánsz és a barokk zenében a 6–7 bélhúros, bundozott <em>gambák</em> voltak meghatározók. Norvégiában a <em>hardangerhegedű</em> együtt rezgő rezonánshúrokkal gazdagítja a hangzást. A modern <em>elektromos hegedűk</em> és <em>elektromos csellók</em> elhagyják a rezonáló testet, helyette hangszedőt, zengetést, delayt vagy torzítást használnak."
       }),
       demos: [
         {
@@ -1136,7 +1183,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
             fi: "Kuuntele eteerisiä huiluääniä",
             pt: "Ouvir harmônicos etéreos",
             ja: "幻想的なハーモニクスを聴く",
-            ko: "신비로운 하모닉스 듣기"
+            ko: "신비로운 하모닉스 듣기",
+            hu: "Éteri üveghangok meghallgatása"
           }),
           style: "strings-harmonics",
           notes: "E5,B5,E6",
@@ -1168,7 +1216,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
       fi: "Tärkeimmät jousisoittotavat vertailussa",
       pt: "As principais articulações das cordas em comparação direta",
       ja: "弦楽器の主な奏法を聴き比べる",
-      ko: "현악기의 중요한 연주법을 귀로 비교하기"
+      ko: "현악기의 중요한 연주법을 귀로 비교하기",
+      hu: "A vonósok fontos játéktechnikái hangzó összehasonlításban"
     }),
     facts: [
       {
@@ -1192,7 +1241,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Arco ja pizzicato",
           pt: "Arco e pizzicato",
           ja: "アルコとピッツィカート",
-          ko: "아르코와 피치카토"
+          ko: "아르코와 피치카토",
+          hu: "Arco és pizzicato"
         }),
         text: text({
           "de": "<em>Arco</em> bedeutet normal mit dem Bogen gestrichen (langer, tragender Ton). <em>Pizzicato</em> heißt mit dem Finger gezupft (kurz, perkussiv, rund).",
@@ -1214,7 +1264,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "<em>Arco</em> tarkoittaa jousella soitettuja pitkiä linjoja; <em>pizzicato</em> tarkoittaa sormella näpättyjä lyhyitä, lämpimiä ja iskeviä säveliä.",
           pt: "<em>Arco</em>: a corda é friccionada para linhas sustentadas. <em>Pizzicato</em>: a corda é beliscada com o dedo, em notas curtas, quentes e percussivas.",
           ja: "<em>アルコ</em>は弓でなめらかに弾き、長い旋律に向きます。<em>ピッツィカート</em>は指ではじき、短く温かい、打楽器のような音になります。",
-          ko: "<em>아르코</em>는 보통처럼 활로 켜는 것이에요(길게 이어지는 음). <em>피치카토</em>는 손가락으로 뜯는 것이에요(짧고 타악기처럼 둥근 음)."
+          ko: "<em>아르코</em>는 보통처럼 활로 켜는 것이에요(길게 이어지는 음). <em>피치카토</em>는 손가락으로 뜯는 것이에요(짧고 타악기처럼 둥근 음).",
+          hu: "Az <em>arco</em> a szokásos, vonóval játszott hang (hosszú, hordozó). A <em>pizzicato</em> azt jelenti: ujjal pengetve (rövid, ütős, kerek)."
         })
       },
       {
@@ -1238,7 +1289,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Spiccato ja martelé",
           pt: "Spiccato e martelé",
           ja: "スピッカートとマルトレ",
-          ko: "스피카토와 마르텔레"
+          ko: "스피카토와 마르텔레",
+          hu: "Spiccato és martelé"
         }),
         text: text({
           "de": "Springender Bogen, der von der Saite abhebt, für leichte, perlend-schnelle Figuren vs. scharf akzentuierter Bogen-„Hammerschlag“.",
@@ -1260,7 +1312,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "<em>Spiccatossa</em> jousi pomppii kevyesti kieleltä kimaltelevan ketterästi; <em>martelé</em> iskee napakasti ja terävästi.",
           pt: "No <em>spiccato</em>, o arco salta leve sobre a corda, com agilidade cintilante; no <em>martelé</em>, cada nota ataca com mordida.",
           ja: "<em>スピッカート</em>は弓を弦の上で軽く跳ねさせ、きらきらと軽快に響きます。<em>マルトレ</em>は鋭く、歯切れよく弾き始めます。",
-          ko: "스피카토는 활이 줄에서 튀어 올라 가볍고 구슬처럼 빠른 음형에 어울리고, 마르텔레는 망치로 치듯 활을 날카롭게 강조해요."
+          ko: "스피카토는 활이 줄에서 튀어 올라 가볍고 구슬처럼 빠른 음형에 어울리고, 마르텔레는 망치로 치듯 활을 날카롭게 강조해요.",
+          hu: "Az egyiknél a vonó elpattan a húrról, könnyű, pergő, gyors figurákhoz; a másik élesen hangsúlyos vonó-„kalapácsütés”."
         })
       },
       {
@@ -1284,7 +1337,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Tremolo ja sul ponticello",
           pt: "Tremolo e sul ponticello",
           ja: "トレモロとスル・ポンティチェロ",
-          ko: "트레몰로와 술 폰티첼로"
+          ko: "트레몰로와 술 폰티첼로",
+          hu: "Tremolo és sul ponticello"
         }),
         text: text({
           "de": "Rasendes Hin- und Herstreichen erzeugt flirrende Spannung (Filmmusik). Streichen direkt am Steg (<em>sul ponticello</em>) klingt glasig und gespenstisch obertonreich.",
@@ -1306,7 +1360,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Nopeat edestakaiset jousenvedot luovat väräjävää jännitystä (elokuvien klassikko). Kun jousi kulkee aivan tallan vieressä (<em>sul ponticello</em>), sointi muuttuu lasimaiseksi ja aavemaiseksi.",
           pt: "Movimentos rapidíssimos de vaivém do arco criam um suspense trêmulo (tensão clássica de cinema). Tocar bem junto ao cavalete (<em>sul ponticello</em>) deixa o som vítreo e fantasmagórico.",
           ja: "弓を細かく往復させると、震えるような緊張感が生まれます（映画のサスペンスの定番です）。駒のすぐそば（<em>スル・ポンティチェロ</em>）で弾くと、ガラスのように冷たく、不気味な音になります。",
-          ko: "활을 아주 빠르게 오가면 아른거리는 긴장이 생겨요(영화 음악). 브리지 바로 옆에서 켜면(<em>술 폰티첼로</em>) 배음이 많아 유리 같고 으스스한 소리가 나요."
+          ko: "활을 아주 빠르게 오가면 아른거리는 긴장이 생겨요(영화 음악). 브리지 바로 옆에서 켜면(<em>술 폰티첼로</em>) 배음이 많아 유리 같고 으스스한 소리가 나요.",
+          hu: "A sebes oda-vissza vonózás vibráló feszültséget kelt (filmzene). A közvetlenül a lábnál húzott vonó (<em>sul ponticello</em>) üvegesen, kísértetiesen, felhangokban gazdagon szól."
         })
       },
       {
@@ -1330,7 +1385,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Huiluäänet ja con sordino",
           pt: "Harmônicos e con sordino",
           ja: "ハーモニクスとコン・ソルディーノ",
-          ko: "하모닉스와 콘 소르디노"
+          ko: "하모닉스와 콘 소르디노",
+          hu: "Üveghang (flageolett) és con sordino"
         }),
         text: text({
           "de": "Leichtes Aufsetzen des Fingers an Schwingungsknoten (Halbierung/Drittelung) isoliert reine, ätherische Obertöne. Ein Dämpfer (<em>Sordino</em>) auf dem Steg macht den Klang seidig-verhalten.",
@@ -1352,7 +1408,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Kun kieltä koskettaa kevyesti solmukohdasta, siitä irtoaa eteerisiä, kellomaisia yläsäveliä. Tallaan kiinnitetty sordiino (<em>con sordino</em>) verhoaa sävyn silkiksi.",
           pt: "Encostar de leve na corda em pontos nodais isola harmônicos etéreos, como sinos. Uma surdina no cavalete (<em>con sordino</em>) cobre o som como um véu de seda.",
           ja: "弦の節に軽く触れると、鐘のような神秘的な倍音だけが残ります。駒に弱音器を付ける（<em>コン・ソルディーノ</em>）と、絹をかけたような音になります。",
-          ko: "진동의 마디(줄의 절반이나 3분의 1)에 손가락을 살짝 대면 맑고 신비로운 배음만 남아요. 브리지에 약음기(<em>소르디노</em>)를 끼우면 소리가 비단처럼 은은해져요."
+          ko: "진동의 마디(줄의 절반이나 3분의 1)에 손가락을 살짝 대면 맑고 신비로운 배음만 남아요. 브리지에 약음기(<em>소르디노</em>)를 끼우면 소리가 비단처럼 은은해져요.",
+          hu: "Ha az ujj a rezgés csomópontjainál (a húr felénél, harmadánál) csak finoman érinti a húrt, tiszta, éteri felhangok szólalnak meg. A lábra tett hangfogó (<em>sordino</em>) selymesen visszafogottá teszi a hangzást."
         })
       }
     ],
@@ -1378,7 +1435,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Arco (jousella)",
           pt: "Arco (friccionado)",
           ja: "アルコ（弓で）",
-          ko: "아르코 (활로 켜기)"
+          ko: "아르코 (활로 켜기)",
+          hu: "Arco (vonóval)"
         }),
         style: "violin",
         notes: "D4,F#4,A4,D5",
@@ -1407,7 +1465,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Spiccato (pomppiva)",
           pt: "Spiccato (saltado)",
           ja: "スピッカート（跳ねる弓）",
-          ko: "스피카토 (튀는 활)"
+          ko: "스피카토 (튀는 활)",
+          hu: "Spiccato (pattogó)"
         }),
         style: "violin",
         notes: "D4,F#4,A4,D5,A4,F#4",
@@ -1436,7 +1495,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Tremolo (jännitys)",
           pt: "Tremolo (suspense)",
           ja: "トレモロ（緊張感）",
-          ko: "트레몰로 (긴장감)"
+          ko: "트레몰로 (긴장감)",
+          hu: "Tremolo (feszültség)"
         }),
         style: "strings",
         notes: "D4,F4,A4",
@@ -1465,7 +1525,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
           fi: "Con sordino (vaimennettu)",
           pt: "Con sordino (com surdina)",
           ja: "コン・ソルディーノ（弱音器つき）",
-          ko: "콘 소르디노 (약음기)"
+          ko: "콘 소르디노 (약음기)",
+          hu: "Con sordino (hangfogóval)"
         }),
         style: "strings-sordino",
         notes: "D4,F#4,A4,D5",

@@ -26,7 +26,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Niin hiljaa kuin mahdollista",
       pt: "O mais suave possível",
       ja: "できるだけ弱く",
-      ko: "될 수 있는 대로 여리게"
+      ko: "될 수 있는 대로 여리게",
+      hu: "A lehető leghalkabban"
     },
     desc: {
       de: "Pianississimo: die extremste Leise-Stufe – gerade noch hörbar, schwebend und zart.",
@@ -48,7 +49,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pianississimo: tavallisista voimakkuuksista hiljaisin – tuskin kuuluva, hauras ja henkäyksenomainen.",
       pt: "Pianississimo: a dinâmica mais suave de uso comum, quase inaudível, frágil e sussurrada.",
       ja: "ピアニッシシモ：ふつう使われる中で、いちばん弱い強弱記号です。かろうじて聞こえる、繊細な息のような音です。",
-      ko: "피아니시시모: 가장 여린 단계예요. 겨우 들릴 만큼 떠 있는 듯 섬세해요."
+      ko: "피아니시시모: 가장 여린 단계예요. 겨우 들릴 만큼 떠 있는 듯 섬세해요.",
+      hu: "Pianissisimo: a leghalkabb fokozat – éppen hogy hallható, lebegő és törékeny."
     },
     tip: {
       de: "Drei p = dreifach leise (noch unter pp).",
@@ -70,7 +72,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kolme p-kirjainta = kolminkertaisesti hiljaa (hiljempaa kuin pp).",
       pt: "Três p = três vezes suave (ainda mais suave que pp).",
       ja: "pが3つ＝ppよりさらに弱く。",
-      ko: "p 세 개 = 아주아주 여리게 (pp보다 더 여리게)."
+      ko: "p 세 개 = 아주아주 여리게 (pp보다 더 여리게).",
+      hu: "Három p = háromszorosan halk (még a pp alatt)."
     }
   },
   "pp": {
@@ -94,7 +97,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyvin hiljaa",
       pt: "Muito suave",
       ja: "とても弱く",
-      ko: "매우 여리게"
+      ko: "매우 여리게",
+      hu: "Nagyon halkan"
     },
     desc: {
       de: "Pianissimo: deutlich leiser als piano – ideal für zarte, intime oder geheimnisvolle Stellen.",
@@ -116,7 +120,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pianissimo: selvästi hiljempaa kuin piano – intiimeihin, herkkiin tai kuiskaaviin kohtiin.",
       pt: "Pianissimo: claramente mais suave que piano, usado em trechos íntimos, delicados ou sussurrados.",
       ja: "ピアニッシモ：ピアノよりはっきり弱い音です。親密で繊細な場面や、神秘的な場面で使われます。",
-      ko: "피아니시모: 피아노보다 뚜렷이 더 여려요. 섬세하고 친밀하거나 신비로운 곳에 어울려요."
+      ko: "피아니시모: 피아노보다 뚜렷이 더 여려요. 섬세하고 친밀하거나 신비로운 곳에 어울려요.",
+      hu: "Pianissimo: jóval halkabb, mint a piano – ideális gyengéd, bensőséges vagy titokzatos részekhez."
     },
     tip: {
       de: "Italienische Steigerung auf -issimo = „sehr“.",
@@ -138,7 +143,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Italian pääte -issimo tarkoittaa ”hyvin”.",
       pt: "A terminação italiana -issimo significa “muito”.",
       ja: "イタリア語の語尾「-issimo」は「とても」という意味です。",
-      ko: "이탈리아어 어미 -issimo는 ‘매우’라는 뜻이에요."
+      ko: "이탈리아어 어미 -issimo는 ‘매우’라는 뜻이에요.",
+      hu: "Olasz fokozás: az -issimo végződés jelentése „nagyon”."
     }
   },
   "p": {
@@ -162,7 +168,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hiljaa",
       pt: "Suave",
       ja: "弱く",
-      ko: "여리게"
+      ko: "여리게",
+      hu: "Halkan"
     },
     desc: {
       de: "Piano: ruhig und zurückhaltend, aber klar geformt – die wichtigste Leise-Grundstufe.",
@@ -184,7 +191,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Piano: pehmeää ja hillittyä, mutta silti selkeää ja keskittynyttä – hiljaisten voimakkuuksien perusmerkintä.",
       pt: "Piano: delicado e contido, mas claro e com foco. É a dinâmica suave básica.",
       ja: "ピアノ：やさしく控えめに、それでも芯のあるはっきりした音で。弱い音の基本です。",
-      ko: "피아노: 차분하고 절제됐지만 모양은 또렷해요. 여린 소리의 가장 중요한 기본 단계예요."
+      ko: "피아노: 차분하고 절제됐지만 모양은 또렷해요. 여린 소리의 가장 중요한 기본 단계예요.",
+      hu: "Piano: nyugodt és visszafogott, de tisztán formált – a legfontosabb halk alapfokozat."
     },
     tip: {
       de: "Daher stammt auch das Wort „Pianoforte“ (Klavier = leise und laut).",
@@ -206,7 +214,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tästä tulee soittimen nimi ”pianoforte” (hiljaa ja voimakkaasti).",
       pt: "Daí vem o nome “pianoforte” (piano = suave e forte).",
       ja: "楽器の「ピアノ」の名前は、「ピアノフォルテ」（弱くも強くも）から来ています。",
-      ko: "악기 이름 ‘피아노포르테’(여리게와 세게)도 여기서 왔어요."
+      ko: "악기 이름 ‘피아노포르테’(여리게와 세게)도 여기서 왔어요.",
+      hu: "Innen ered a „pianoforte” szó is (zongora = halk és hangos)."
     }
   },
   "mp": {
@@ -230,7 +239,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Melko hiljaa",
       pt: "Moderadamente suave",
       ja: "やや弱く",
-      ko: "조금 여리게"
+      ko: "조금 여리게",
+      hu: "Közepesen halkan"
     },
     desc: {
       de: "Mezzopiano: etwas lauter als piano, aber noch sanft – typisch für ruhige Begleitungen.",
@@ -252,7 +262,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Mezzopiano: hieman voimakkaammin kuin piano, silti pehmeästi – yleinen rauhallisissa säestyksissä.",
       pt: "Mezzo piano: um pouco mais forte que piano, ainda delicado. Comum em acompanhamentos tranquilos.",
       ja: "メゾ・ピアノ：ピアノより少し強く、それでもやわらかい音です。落ち着いた伴奏によく使われます。",
-      ko: "메조 피아노: 피아노보다 조금 크지만 아직 부드러워요. 차분한 반주에 흔해요."
+      ko: "메조 피아노: 피아노보다 조금 크지만 아직 부드러워요. 차분한 반주에 흔해요.",
+      hu: "Mezzopiano: kicsit hangosabb, mint a piano, de még gyengéd – jellemző a nyugodt kíséretekre."
     },
     tip: {
       de: "Mezzo = halb / mittel; mp liegt direkt unter mf.",
@@ -274,7 +285,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Mezzo = puoli/keski; mp on juuri mf:n alapuolella.",
       pt: "Mezzo = meio; mp fica logo abaixo de mf.",
       ja: "メゾ＝半分・中くらい。mpは、mfのすぐ下です。",
-      ko: "메조 = 반, 중간. mp는 mf 바로 아래예요."
+      ko: "메조 = 반, 중간. mp는 mf 바로 아래예요.",
+      hu: "Mezzo = fél / közepes; az mp közvetlenül az mf alatt van."
     }
   },
   "mf": {
@@ -298,7 +310,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Melko voimakkaasti",
       pt: "Moderadamente forte",
       ja: "やや強く",
-      ko: "조금 세게"
+      ko: "조금 세게",
+      hu: "Közepesen hangosan"
     },
     desc: {
       de: "Mezzoforte: natürliche, gut tragende Grundlautstärke – oft der neutrale Ausgangspunkt.",
@@ -320,7 +333,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Mezzoforte: luonnollinen, täysi puhevoimakkuus – usein tasapainoinen perustaso.",
       pt: "Mezzo forte: sonoridade natural e cheia, como a voz falada. Muitas vezes é o nível padrão equilibrado.",
       ja: "メゾ・フォルテ：ふつうに話すときのような、自然で豊かな音量です。基本の音量としてよく使われます。",
-      ko: "메조 포르테: 자연스럽고 잘 울리는 기본 크기예요. 출발점이 될 때가 많아요."
+      ko: "메조 포르테: 자연스럽고 잘 울리는 기본 크기예요. 출발점이 될 때가 많아요.",
+      hu: "Mezzoforte: természetes, jól hordozó alaphangerő – gyakran ez a semleges kiindulópont."
     },
     tip: {
       de: "Kräftiger als mp, aber mit Luft nach oben für echtes f.",
@@ -342,7 +356,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Täyteläisempi kuin mp, mutta jättää vielä tilaa todelliselle f:lle.",
       pt: "Mais cheio que mp, mas ainda com folga até o verdadeiro f.",
       ja: "mpより豊かで、fまではまだ余裕があります。",
-      ko: "mp보다 힘 있지만, 진짜 f까지는 아직 여유가 있어요."
+      ko: "mp보다 힘 있지만, 진짜 f까지는 아직 여유가 있어요.",
+      hu: "Erősebb, mint az mp, de marad még hely az igazi f-hez."
     }
   },
   "f": {
@@ -366,7 +381,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Voimakkaasti",
       pt: "Forte",
       ja: "強く",
-      ko: "세게"
+      ko: "세게",
+      hu: "Hangosan, erősen"
     },
     desc: {
       de: "Forte: voller, kraftvoller und tragender Ton ohne zu verkrampfen.",
@@ -388,7 +404,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Forte: täyttä, energistä ja kantavaa sointia ilman pakottamista.",
       pt: "Forte: som cheio, enérgico e projetado, sem forçar.",
       ja: "フォルテ：力強く、よく響く音です。無理に押しつけず、のびやかに鳴らします。",
-      ko: "포르테: 억지로 힘주지 않은 풍성하고 힘찬 소리예요."
+      ko: "포르테: 억지로 힘주지 않은 풍성하고 힘찬 소리예요.",
+      hu: "Forte: telt, erőteljes és hordozó hang, görcsösség nélkül."
     },
     tip: {
       de: "Forte heißt wörtlich „stark“, nicht „schrill“.",
@@ -410,7 +427,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Forte tarkoittaa kirjaimellisesti ”vahva”, ei kova.",
       pt: "Forte significa mesmo “forte”, não áspero.",
       ja: "フォルテはもともと「強い」という意味で、「荒い」ではありません。",
-      ko: "포르테는 본래 ‘강하다’는 뜻이에요. ‘날카롭다’가 아니에요."
+      ko: "포르테는 본래 ‘강하다’는 뜻이에요. ‘날카롭다’가 아니에요.",
+      hu: "A forte szó szerint „erős”, nem pedig „éles”."
     }
   },
   "ff": {
@@ -434,7 +452,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyvin voimakkaasti",
       pt: "Muito forte",
       ja: "とても強く",
-      ko: "매우 세게"
+      ko: "매우 세게",
+      hu: "Nagyon hangosan"
     },
     desc: {
       de: "Fortissimo: sehr kraftvoller Höhepunkt mit maximaler Fülle und Präsenz.",
@@ -456,7 +475,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Fortissimo: mahtava huipennus, täynnä sointia ja läsnäoloa.",
       pt: "Fortissimo: um clímax poderoso, cheio e com presença marcante.",
       ja: "フォルティッシモ：豊かな響きと存在感のある、力強い頂点です。",
-      ko: "포르티시모: 가장 풍성하고 또렷한, 힘찬 절정이에요."
+      ko: "포르티시모: 가장 풍성하고 또렷한, 힘찬 절정이에요.",
+      hu: "Fortissimo: nagyon erőteljes csúcspont, teljes hangzással és jelenléttel."
     },
     tip: {
       de: "Zwei f = große Steigerung über f.",
@@ -478,7 +498,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kaksi f-kirjainta = selvä nousu f:stä.",
       pt: "Dois f = um grande passo acima de f.",
       ja: "fが2つ＝fよりはっきり強く。",
-      ko: "f 두 개 = f보다 훨씬 더 세게."
+      ko: "f 두 개 = f보다 훨씬 더 세게.",
+      hu: "Két f = nagy fokozás az f fölött."
     }
   },
   "fff": {
@@ -502,7 +523,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Niin voimakkaasti kuin mahdollista",
       pt: "O mais forte possível",
       ja: "できるだけ強く",
-      ko: "될 수 있는 대로 세게"
+      ko: "될 수 있는 대로 세게",
+      hu: "A lehető leghangosabban"
     },
     desc: {
       de: "Fortississimo: äußerste Klanggewalt für große dramatische Gipfelpunkte.",
@@ -524,7 +546,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Fortississimo: suurin mahdollinen sointivoima äärimmäisiin huippukohtiin.",
       pt: "Fortississimo: potência sonora máxima, reservada para picos dramáticos extremos.",
       ja: "フォルティッシシモ：最大の音量です。特に劇的な頂点のためにとっておきます。",
-      ko: "포르티시시모: 극적인 정점에 쓰는 가장 큰 울림이에요."
+      ko: "포르티시시모: 극적인 정점에 쓰는 가장 큰 울림이에요.",
+      hu: "Fortississimo: a hangzás legnagyobb ereje a nagy drámai csúcspontokhoz."
     },
     tip: {
       de: "Gegenpol zu ppp – wird sparsam für echte Höhepunkte eingesetzt.",
@@ -546,7 +569,8 @@ const NOTATION_TERMS_I18N = {
       fi: "ppp:n vastakohta – säästetään suurimpiin huippuihin.",
       pt: "O oposto de ppp, guardado para os maiores clímax.",
       ja: "pppの反対。いちばん大きな山場で使います。",
-      ko: "ppp의 정반대예요. 진짜 절정에만 아껴서 써요."
+      ko: "ppp의 정반대예요. 진짜 절정에만 아껴서 써요.",
+      hu: "A ppp ellenpárja – takarékosan, valódi csúcspontokon használják."
     }
   },
   "cresc": {
@@ -570,7 +594,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Voimistuen vähitellen",
       pt: "Aumentando aos poucos a intensidade",
       ja: "だんだん強く",
-      ko: "점점 세게"
+      ko: "점점 세게",
+      hu: "Fokozatosan erősödve"
     },
     desc: {
       de: "Crescendo (cresc. oder öffnende Gabel <): Die Lautstärke schwillt gleichmäßig an, bis zum nächsten Dynamikzeichen.",
@@ -592,7 +617,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Crescendo (cresc. tai aukeava kiila <): voimakkuus kasvaa tasaisesti kohti seuraavaa dynamiikkamerkintää.",
       pt: "Crescendo (cresc. ou sinal que se abre <): a intensidade aumenta de forma contínua até a próxima indicação de dinâmica.",
       ja: "クレシェンド（cresc.、または開いていく記号<）：次の強弱記号に向かって、音量が少しずつ大きくなります。",
-      ko: "크레셴도(cresc. 또는 벌어지는 쐐기 <): 다음 셈여림표까지 소리가 고르게 커져요."
+      ko: "크레셴도(cresc. 또는 벌어지는 쐐기 <): 다음 셈여림표까지 소리가 고르게 커져요.",
+      hu: "Crescendo (cresc. vagy nyíló villa <): a hangerő egyenletesen nő a következő dinamikai jelig."
     },
     tip: {
       de: "Die Gabel öffnet sich nach rechts – genau wie der Klang breiter wird.",
@@ -614,7 +640,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kiila aukeaa oikealle – aivan kuten sointi laajenee.",
       pt: "O sinal se abre para a direita, assim como o som se expande.",
       ja: "記号が右へ開くように、音も広がっていきます。",
-      ko: "쐐기가 오른쪽으로 벌어져요. 소리가 넓어지는 모양 그대로예요."
+      ko: "쐐기가 오른쪽으로 벌어져요. 소리가 넓어지는 모양 그대로예요.",
+      hu: "A villa jobbra nyílik – pontosan úgy, ahogy a hangzás is szélesedik."
     }
   },
   "decresc": {
@@ -638,7 +665,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hiljentyen vähitellen",
       pt: "Diminuindo aos poucos a intensidade",
       ja: "だんだん弱く",
-      ko: "점점 여리게"
+      ko: "점점 여리게",
+      hu: "Fokozatosan halkulva"
     },
     desc: {
       de: "Decrescendo / Diminuendo (decresc., dim. oder schließende Gabel >): Der Klang nimmt kontrolliert an Lautstärke ab.",
@@ -660,7 +688,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Decrescendo / diminuendo (decresc., dim. tai sulkeutuva kiila >): voimakkuus vähenee tasaisesti.",
       pt: "Decrescendo / diminuendo (decresc., dim. ou sinal que se fecha >): a intensidade diminui suavemente.",
       ja: "デクレシェンド／ディミヌエンド（decresc.、dim.、または閉じていく記号>）：音量がなめらかに小さくなります。",
-      ko: "데크레셴도 / 디미누엔도(decresc., dim. 또는 닫히는 쐐기 >): 소리를 조절하며 점점 줄여요."
+      ko: "데크레셴도 / 디미누엔도(decresc., dim. 또는 닫히는 쐐기 >): 소리를 조절하며 점점 줄여요.",
+      hu: "Decrescendo / diminuendo (decresc., dim. vagy záródó villa >): a hang irányítottan veszít az erejéből."
     },
     tip: {
       de: "Nicht verwechseln mit dem kleinen Akzent > über einer einzelnen Note!",
@@ -682,7 +711,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Älä sekoita pitkää kiilaa yksittäisen nuotin lyhyeen aksenttiin >!",
       pt: "Não confunda o sinal longo com um acento curto > sobre uma única nota!",
       ja: "長い記号と、1つの音に付く短いアクセント>を混同しないようにしましょう！",
-      ko: "음표 하나 위의 작은 악센트 >와 헷갈리지 마세요!"
+      ko: "음표 하나 위의 작은 악센트 >와 헷갈리지 마세요!",
+      hu: "Ne téveszd össze az egyetlen hang fölötti kis > hangsúlyjellel!"
     }
   },
   "sfz": {
@@ -706,7 +736,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Äkillinen vahva korostus",
       pt: "Acento forte e súbito",
       ja: "その音を特に強く",
-      ko: "갑자기 특히 세게"
+      ko: "갑자기 특히 세게",
+      hu: "Hirtelen erős hangsúllyal"
     },
     desc: {
       de: "Sforzando (sfz oder sf): Ein einzelner Ton oder Akkord bekommt einen plötzlichen, scharfen Kraftstoß.",
@@ -728,7 +759,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sforzando (sfz tai sf): yksittäinen sävel tai sointu saa äkillisen, terävän voimapurkauksen.",
       pt: "Sforzando (sfz ou sf): uma única nota ou acorde recebe um impulso repentino e intenso.",
       ja: "スフォルツァンド（sfz、sf）：1つの音や和音だけを、急に鋭く強調します。",
-      ko: "스포르찬도(sfz 또는 sf): 음이나 화음 하나에 갑자기 날카로운 힘을 실어요."
+      ko: "스포르찬도(sfz 또는 sf): 음이나 화음 하나에 갑자기 날카로운 힘을 실어요.",
+      hu: "Sforzando (sfz vagy sf): egyetlen hang vagy akkord hirtelen, éles erőlökést kap."
     },
     tip: {
       de: "Wirkt nur auf den markierten Ton – danach gilt die bisherige Lautstärke weiter.",
@@ -750,7 +782,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Koskee vain merkittyä nuottia; sen jälkeen palataan aiempaan voimakkuuteen.",
       pt: "Vale só para a nota marcada; logo depois volta a dinâmica anterior.",
       ja: "付いた音だけに有効です。そのあとは、すぐに元の強弱に戻ります。",
-      ko: "표시된 음에만 효력이 있어요. 그다음에는 원래 셈여림으로 돌아가요."
+      ko: "표시된 음에만 효력이 있어요. 그다음에는 원래 셈여림으로 돌아가요.",
+      hu: "Csak a megjelölt hangra hat – utána a korábbi hangerő érvényes."
     }
   },
   "fp": {
@@ -774,7 +807,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Voimakas aluke, heti hiljaa",
       pt: "Ataque forte, logo suave",
       ja: "強く、すぐに弱く",
-      ko: "세게, 곧 여리게"
+      ko: "세게, 곧 여리게",
+      hu: "Hangos indítás, azonnal halkan"
     },
     desc: {
       de: "Fortepiano: Der Ton startet kräftig (f) und fällt unmittelbar danach auf leise (p) zurück.",
@@ -796,7 +830,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Fortepiano: sävel alkaa voimakkaasti (f) ja putoaa heti hiljaiseksi (p).",
       pt: "Fortepiano: a nota começa forte (f) e cai imediatamente para suave (p).",
       ja: "フォルテピアノ：強く（f）鳴らし、すぐに弱く（p）します。",
-      ko: "포르테 피아노: 음을 힘차게(f) 시작하고 바로 여리게(p) 떨어뜨려요."
+      ko: "포르테 피아노: 음을 힘차게(f) 시작하고 바로 여리게(p) 떨어뜨려요.",
+      hu: "Fortepiano: a hang erősen (f) indul, majd közvetlenül utána halkra (p) esik vissza."
     },
     tip: {
       de: "Bei Streichern/Bläsern fällt derselbe gehaltene Ton direkt ab; am Klavier klingt der folgende Takt leise weiter.",
@@ -818,7 +853,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Jouset ja puhaltimet hiljenevät samalla pitkällä sävelellä; pianossa seuraavat sävelet jatkuvat hiljaa.",
       pt: "Cordas e sopros reduzem na mesma nota sustentada; no piano, são as notas seguintes que ficam suaves.",
       ja: "弦楽器や管楽器では、のばした同じ音の中で弱くします。ピアノでは、続く音を弱く弾きます。",
-      ko: "현악기와 관악기는 끌고 있는 음이 바로 여려져요. 피아노는 그 뒤를 여리게 이어 가요."
+      ko: "현악기와 관악기는 끌고 있는 음이 바로 여려져요. 피아노는 그 뒤를 여리게 이어 가요.",
+      hu: "Vonósoknál és fúvósoknál ugyanaz a kitartott hang halkul el rögtön; zongorán a folytatás szól halkan."
     }
   },
   "rfz": {
@@ -842,7 +878,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Lyhyen fraasin vahvistus",
       pt: "Reforço de um grupo de notas",
       ja: "数音をまとめて急に強く",
-      ko: "짧은 음 묶음을 세게"
+      ko: "짧은 음 묶음을 세게",
+      hu: "Rövid frázis megerősítése"
     },
     desc: {
       de: "Rinforzando (rfz oder rf): Verstärkt nicht nur einen Einzelton, sondern eine kurze Gruppe von Noten kräftig.",
@@ -864,7 +901,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Rinforzando (rfz tai rf): vahvistaa lyhyttä sävelryhmää äkillisellä painolla (leveämpi kuin sfz).",
       pt: "Rinforzando (rfz ou rf): reforça um pequeno grupo de notas com peso repentino (mais amplo que sfz).",
       ja: "リンフォルツァンド（rfz、rf）：短い音のまとまりを、急に力をこめて強調します（sfzより幅広く）。",
-      ko: "린포르찬도(rfz 또는 rf): 음 하나만이 아니라 짧은 음 묶음을 힘 있게 강조해요."
+      ko: "린포르찬도(rfz 또는 rf): 음 하나만이 아니라 짧은 음 묶음을 힘 있게 강조해요.",
+      hu: "Rinforzando (rfz vagy rf): nemcsak egyetlen hangot, hanem egy rövid hangcsoportot erősít meg határozottan."
     },
     tip: {
       de: "sfz = ein einzelner Akzent, rfz = kurzes Anschwellen mehrerer Töne.",
@@ -886,7 +924,8 @@ const NOTATION_TERMS_I18N = {
       fi: "sfz = yksi korostettu sävel, rfz = nopea aalto usean sävelen yli.",
       pt: "sfz = uma nota acentuada, rfz = um impulso rápido sobre várias notas.",
       ja: "sfz＝1つの音を強調、rfz＝いくつかの音をまとめて急に強く。",
-      ko: "sfz = 음 하나의 악센트, rfz = 여러 음이 짧게 부풀어 오름."
+      ko: "sfz = 음 하나의 악센트, rfz = 여러 음이 짧게 부풀어 오름.",
+      hu: "sfz = egyetlen hangsúly, rfz = több hang rövid megerősödése."
     }
   },
   "subito-p": {
@@ -910,7 +949,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Äkkiä hiljaa",
       pt: "De repente suave",
       ja: "急に弱く",
-      ko: "갑자기 여리게"
+      ko: "갑자기 여리게",
+      hu: "Hirtelen halkan"
     },
     desc: {
       de: "Subito piano (sub. p): Ohne Übergang von einer lauten Stelle direkt ins Leise springen – ein beliebter Überraschungseffekt.",
@@ -932,7 +972,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Subito piano (sub. p): putoaa äkkiä voimakkaasta hiljaiseen ilman häivytystä – klassinen dramaattinen yllätys.",
       pt: "Subito piano (sub. p): passa de forte a suave de uma vez, sem transição. Uma surpresa dramática clássica.",
       ja: "スビト・ピアノ（sub. p）：徐々にではなく、いきなり弱くします。はっとさせる、おなじみの効果です。",
-      ko: "수비토 피아노(sub. p): 큰 소리에서 곧바로 여린 소리로 뛰어요. 놀라움을 주는 인기 있는 효과예요."
+      ko: "수비토 피아노(sub. p): 큰 소리에서 곧바로 여린 소리로 뛰어요. 놀라움을 주는 인기 있는 효과예요.",
+      hu: "Subito piano (sub. p): átmenet nélkül, a hangos részből egyenesen halkba ugrik – kedvelt meglepetés."
     },
     tip: {
       de: "Subito = „plötzlich“ (gibt es auch als subito f).",
@@ -954,7 +995,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Subito = ”äkkiä” (myös muodossa subito f).",
       pt: "Subito = “de repente” (também existe subito f).",
       ja: "スビト＝「急に」（subito fもあります）。",
-      ko: "수비토 = ‘갑자기’ (subito f도 있어요)."
+      ko: "수비토 = ‘갑자기’ (subito f도 있어요).",
+      hu: "Subito = „hirtelen” (létezik subito f is)."
     }
   },
   "morendo": {
@@ -978,7 +1020,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sammuen",
       pt: "Morrendo / extinguindo-se",
       ja: "消えていくように",
-      ko: "사라지듯이"
+      ko: "사라지듯이",
+      hu: "Elhalóan"
     },
     desc: {
       de: "Morendo („sterbend“) bzw. al niente („ins Nichts“): Der Ton wird immer leiser und oft auch etwas ruhiger, bis er völlig verklingt.",
@@ -1000,7 +1043,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Morendo (”kuollen”) / al niente (”olemattomiin”): voimakkuus hiipuu, usein hieman hidastuen, hiljaisuuteen asti.",
       pt: "Morendo (“morrendo”) / al niente (“até o nada”): o som some aos poucos até o silêncio, muitas vezes desacelerando um pouco.",
       ja: "モレンド（「死ぬように」）／アル・ニエンテ（「無へ」）：音量が消えていき、しばしば少しずつ遅くなりながら、静けさに至ります。",
-      ko: "모렌도(‘죽어 가듯이’)나 알 니엔테(‘무로’): 소리가 점점 여려지고 흔히 조금 느려지다가 완전히 사라져요."
+      ko: "모렌도(‘죽어 가듯이’)나 알 니엔테(‘무로’): 소리가 점점 여려지고 흔히 조금 느려지다가 완전히 사라져요.",
+      hu: "Morendo („elhalva”), illetve al niente („a semmibe”): a hang egyre halkabb, gyakran kicsit nyugodtabb is lesz, míg teljesen el nem hal."
     },
     tip: {
       de: "Kommt besonders oft an ruhigen Satz- oder Stückenden vor.",
@@ -1022,7 +1066,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tavallinen osien ja kappaleiden hiljaisissa lopuissa.",
       pt: "Comum em finais tranquilos de movimentos ou peças.",
       ja: "静かに終わる楽章や曲の最後によく見られます。",
-      ko: "차분한 악장이나 곡의 끝에 특히 자주 나와요."
+      ko: "차분한 악장이나 곡의 끝에 특히 자주 나와요.",
+      hu: "Különösen gyakori nyugodt tételek vagy darabok végén."
     }
   },
 
@@ -1048,7 +1093,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyvin hitaasti ja leveästi",
       pt: "Muito lento e amplo",
       ja: "とても遅く、幅広く",
-      ko: "아주 느리고 폭넓게"
+      ko: "아주 느리고 폭넓게",
+      hu: "Nagyon lassan, szélesen"
     },
     desc: {
       de: "Largo (ca. 40–60 BPM): sehr langsames, würdevolles und breites Tempo – noch etwas getragener als Adagio.",
@@ -1070,7 +1116,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Largo (n. 40–60 BPM): hyvin hidas, juhlava ja leveä – vielä laajempi kuin adagio.",
       pt: "Largo (cerca de 40–60 BPM): muito lento, solene e amplo, ainda mais expandido que o Adagio.",
       ja: "ラルゴ（およそ40〜60 BPM）：とても遅く、荘重で幅広い速さです。アダージョよりさらにゆったりしています。",
-      ko: "라르고(약 40–60 BPM): 아주 느리고 위엄 있고 폭넓은 빠르기예요. 아다지오보다도 조금 더 느긋해요."
+      ko: "라르고(약 40–60 BPM): 아주 느리고 위엄 있고 폭넓은 빠르기예요. 아다지오보다도 조금 더 느긋해요.",
+      hu: "Largo (kb. 40–60 BPM): nagyon lassú, méltóságteljes és széles tempó – még az adagiónál is vontatottabb."
     },
     tip: {
       de: "Verwandt: Grave = sehr schwer und feierlich langsam.",
@@ -1092,7 +1139,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sukua: grave = hyvin raskaasti, vakavasti ja hitaasti.",
       pt: "Parente próximo: Grave = muito pesado, solene e lento.",
       ja: "近い用語：グラーヴェ＝とても重々しく、厳かに、遅く。",
-      ko: "비슷한 말: 그라베 = 아주 무겁고 장엄하게 느리게."
+      ko: "비슷한 말: 그라베 = 아주 무겁고 장엄하게 느리게.",
+      hu: "Rokona: grave = nagyon súlyosan, ünnepélyesen lassan."
     }
   },
   "adagio": {
@@ -1116,7 +1164,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hitaasti ja rauhallisesti",
       pt: "Lento e tranquilo",
       ja: "ゆるやかに",
-      ko: "느리고 침착하게"
+      ko: "느리고 침착하게",
+      hu: "Lassan, nyugodtan"
     },
     desc: {
       de: "Adagio (ca. 60–72 BPM): ruhevoll, gesanglich und ausdrucksstark – das klassische Tempo langsamer Sätze.",
@@ -1138,7 +1187,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Adagio (n. 60–72 BPM): rauhallinen, laulava ja ilmeikäs – hitaiden osien klassinen tempo.",
       pt: "Adagio (cerca de 60–72 BPM): calmo, cantado e expressivo. É o andamento clássico dos movimentos lentos.",
       ja: "アダージョ（およそ60〜72 BPM）：静かに、歌うように、表情豊かに。緩徐楽章の代表的な速さです。",
-      ko: "아다지오(약 60–72 BPM): 차분하고 노래하듯 표현이 풍부해요. 느린 악장의 대표적인 빠르기예요."
+      ko: "아다지오(약 60–72 BPM): 차분하고 노래하듯 표현이 풍부해요. 느린 악장의 대표적인 빠르기예요.",
+      hu: "Adagio (kb. 60–72 BPM): nyugodt, éneklő és kifejező – a lassú tételek klasszikus tempója."
     },
     tip: {
       de: "Wörtlich „mit Behagen“ (ad agio) – nicht gehetzt, aber im Fluss.",
@@ -1160,7 +1210,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kirjaimellisesti ”kaikessa rauhassa” – kiireetön, mutta virtaava.",
       pt: "Literalmente “à vontade”: sem pressa, mas fluindo.",
       ja: "もとの意味は「くつろいで」。急がず、それでも流れるように。",
-      ko: "본래 ‘편안하게’(ad agio)라는 뜻이에요. 서두르지 않지만 흐름은 이어져요."
+      ko: "본래 ‘편안하게’(ad agio)라는 뜻이에요. 서두르지 않지만 흐름은 이어져요.",
+      hu: "Szó szerint „kényelmesen” (ad agio) – nem siet, de folyamatosan halad."
     }
   },
   "andante": {
@@ -1184,7 +1235,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Käyden (rauhallinen askel)",
       pt: "Andando (passo tranquilo)",
       ja: "歩くような速さで",
-      ko: "느리게, 걷는 빠르기로"
+      ko: "느리게, 걷는 빠르기로",
+      hu: "Lépésben, nyugodtan haladva"
     },
     desc: {
       de: "Andante (ca. 76–96 BPM): entspanntes Schritttempo – flüssig voranschreitend, weder schwerfällig noch eilig.",
@@ -1206,7 +1258,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Andante (n. 76–96 BPM): rento kävelytahti – etenee tasaisesti kiirehtimättä.",
       pt: "Andante (cerca de 76–96 BPM): passo relaxado, que avança de forma constante e sem correr.",
       ja: "アンダンテ（およそ76〜96 BPM）：ゆったりと歩く速さです。急がず、着実に進みます。",
-      ko: "안단테(약 76–96 BPM): 편안하게 걷는 빠르기예요. 무겁지도 급하지도 않게 앞으로 흘러가요."
+      ko: "안단테(약 76–96 BPM): 편안하게 걷는 빠르기예요. 무겁지도 급하지도 않게 앞으로 흘러가요.",
+      hu: "Andante (kb. 76–96 BPM): kényelmes lépéstempó – folyamatosan halad, se nem nehézkes, se nem sietős."
     },
     tip: {
       de: "Von italienisch „andare“ = gehen.",
@@ -1228,7 +1281,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Italian sanasta ”andare” = kävellä.",
       pt: "Do italiano “andare” = andar.",
       ja: "イタリア語の「andare」＝「歩く、行く」から来ています。",
-      ko: "이탈리아어 ‘andare’ = 걷다에서 왔어요."
+      ko: "이탈리아어 ‘andare’ = 걷다에서 왔어요.",
+      hu: "Az olasz „andare” = menni szóból."
     }
   },
   "moderato": {
@@ -1252,7 +1306,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kohtalaisesti (keskitempo)",
       pt: "Moderado (andamento médio)",
       ja: "中くらいの速さで",
-      ko: "보통 빠르게"
+      ko: "보통 빠르게",
+      hu: "Mérsékelten (közepes tempó)"
     },
     desc: {
       de: "Moderato (ca. 98–116 BPM): ausgewogene Mittelgeschwindigkeit zwischen Andante und Allegro.",
@@ -1274,7 +1329,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Moderato (n. 98–116 BPM): tasapainoinen keskitempo andanten ja allegron välissä.",
       pt: "Moderato (cerca de 98–116 BPM): andamento médio e equilibrado, entre Andante e Allegro.",
       ja: "モデラート（およそ98〜116 BPM）：アンダンテとアレグロの間の、釣り合いのとれた速さです。",
-      ko: "모데라토(약 98–116 BPM): 안단테와 알레그로 사이의 균형 잡힌 빠르기예요."
+      ko: "모데라토(약 98–116 BPM): 안단테와 알레그로 사이의 균형 잡힌 빠르기예요.",
+      hu: "Moderato (kb. 98–116 BPM): kiegyensúlyozott középtempó az andante és az allegro között."
     },
     tip: {
       de: "Auch als Zusatz üblich: Allegro moderato = mäßig schnell.",
@@ -1296,7 +1352,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Usein tarkentavana sanana: allegro moderato = kohtalaisen nopeasti.",
       pt: "Muitas vezes combinado: Allegro moderato = moderadamente rápido.",
       ja: "ほかの用語と組み合わせることも多く、アレグロ・モデラート＝ほどよく速く、となります。",
-      ko: "덧붙여 쓰기도 해요. Allegro moderato = 적당히 빠르게."
+      ko: "덧붙여 쓰기도 해요. Allegro moderato = 적당히 빠르게.",
+      hu: "Kiegészítésként is gyakori: allegro moderato = mérsékelten gyors."
     }
   },
   "allegretto": {
@@ -1320,7 +1377,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Melko vilkkaasti ja kevyesti",
       pt: "Moderadamente rápido e leve",
       ja: "やや速く",
-      ko: "조금 빠르게"
+      ko: "조금 빠르게",
+      hu: "Mérsékelten gyorsan, könnyedén"
     },
     desc: {
       de: "Allegretto (ca. 112–124 BPM): etwas ruhiger als Allegro, mit leichtfüßigem, tänzerischem Charakter.",
@@ -1342,7 +1400,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Allegretto (n. 112–124 BPM): hieman allegroa maltillisempi, kevytjalkainen ja joustava.",
       pt: "Allegretto (cerca de 112–124 BPM): um pouco mais suave que o Allegro, leve e gracioso.",
       ja: "アレグレット（およそ112〜124 BPM）：アレグロより少しおだやかで、軽やかに弾みます。",
-      ko: "알레그레토(약 112–124 BPM): 알레그로보다 조금 느리고, 가볍고 춤추는 듯해요."
+      ko: "알레그레토(약 112–124 BPM): 알레그로보다 조금 느리고, 가볍고 춤추는 듯해요.",
+      hu: "Allegretto (kb. 112–124 BPM): kicsit nyugodtabb az allegrónál, könnyed, táncos jellegű."
     },
     tip: {
       de: "Die Endung -etto verniedlicht („kleines Allegro“).",
@@ -1364,7 +1423,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pääte -etto merkitsee ”pientä” (”pieni allegro”).",
       pt: "A terminação -etto indica diminutivo (“um pequeno Allegro”).",
       ja: "語尾の「-etto」は「少し」の意味で、「小さなアレグロ」です。",
-      ko: "어미 -etto는 ‘작은’이라는 느낌을 줘요(‘작은 알레그로’)."
+      ko: "어미 -etto는 ‘작은’이라는 느낌을 줘요(‘작은 알레그로’).",
+      hu: "Az -etto kicsinyítő képző („kis allegro”)."
     }
   },
   "allegro": {
@@ -1388,7 +1448,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Nopeasti, reippaasti ja vilkkaasti",
       pt: "Rápido, alegre e vivo",
       ja: "速く、明るく",
-      ko: "빠르고 활기차게"
+      ko: "빠르고 활기차게",
+      hu: "Gyorsan, vidáman, élénken"
     },
     desc: {
       de: "Allegro (ca. 120–152 BPM): zügig, frisch und energiegeladen – eines der häufigsten Tempi überhaupt.",
@@ -1410,7 +1471,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Allegro (n. 120–152 BPM): ripeä, kirkas ja energinen – yksi yleisimmistä tempoista.",
       pt: "Allegro (cerca de 120–152 BPM): ágil, claro e enérgico. É um dos andamentos mais comuns.",
       ja: "アレグロ（およそ120〜152 BPM）：速く、明るく、生き生きと。とてもよく使われる速さの1つです。",
-      ko: "알레그로(약 120–152 BPM): 빠르고 산뜻하고 힘이 넘쳐요. 가장 흔한 빠르기 가운데 하나예요."
+      ko: "알레그로(약 120–152 BPM): 빠르고 산뜻하고 힘이 넘쳐요. 가장 흔한 빠르기 가운데 하나예요.",
+      hu: "Allegro (kb. 120–152 BPM): gyors, friss és energikus – az egyik leggyakoribb tempó."
     },
     tip: {
       de: "Ursprünglich bedeutet allegro „fröhlich, heiter“ – heute steht es vor allem für rasches Tempo.",
@@ -1432,7 +1494,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Merkitsi alun perin ”iloista”; nykyään se tarkoittaa ennen kaikkea reipasta tempoa.",
       pt: "Originalmente significava “alegre”; hoje indica sobretudo um andamento rápido.",
       ja: "もとは「陽気な」という意味。今は主に、速いテンポを表します。",
-      ko: "본래는 ‘즐겁게, 쾌활하게’라는 뜻이었어요. 지금은 주로 빠른 속도를 나타내요."
+      ko: "본래는 ‘즐겁게, 쾌활하게’라는 뜻이었어요. 지금은 주로 빠른 속도를 나타내요.",
+      hu: "Az allegro eredetileg „vidámat, derűset” jelent – ma elsősorban gyors tempót jelöl."
     }
   },
   "vivace": {
@@ -1456,7 +1519,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Eloisasti ja tulisen nopeasti",
       pt: "Vivo e fogoso",
       ja: "いきいきと速く",
-      ko: "빠르고 생기 있게"
+      ko: "빠르고 생기 있게",
+      hu: "Élénken, tüzesen, gyorsan"
     },
     desc: {
       de: "Vivace (ca. 148–172 BPM): spritzig, energiegeladen und schneller als normales Allegro.",
@@ -1478,7 +1542,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Vivace (n. 148–172 BPM): säkenöivä, eloisa ja nopeampi kuin tavallinen allegro.",
       pt: "Vivace (cerca de 148–172 BPM): cintilante, cheio de vida e mais rápido que um Allegro comum.",
       ja: "ヴィヴァーチェ（およそ148〜172 BPM）：きらめくように活発で、ふつうのアレグロより速い演奏です。",
-      ko: "비바체(약 148–172 BPM): 톡톡 튀고 힘이 넘쳐요. 보통의 알레그로보다 빨라요."
+      ko: "비바체(약 148–172 BPM): 톡톡 튀고 힘이 넘쳐요. 보통의 알레그로보다 빨라요.",
+      hu: "Vivace (kb. 148–172 BPM): szikrázó, energikus és gyorsabb a szokásos allegrónál."
     },
     tip: {
       de: "Verbindet hohes Tempo mit funkelnder Lebendigkeit.",
@@ -1500,7 +1565,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Yhdistää nopeuden ja säkenöivän elinvoiman.",
       pt: "Une velocidade e muita vitalidade.",
       ja: "速さと、いきいきとした生命力を合わせもつ用語です。",
-      ko: "빠른 속도와 반짝이는 생기가 함께 있어요."
+      ko: "빠른 속도와 반짝이는 생기가 함께 있어요.",
+      hu: "A gyors tempót csillogó élénkséggel köti össze."
     }
   },
   "presto": {
@@ -1524,7 +1590,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyvin nopeasti",
       pt: "Muito rápido",
       ja: "とても速い",
-      ko: "매우 빠르게"
+      ko: "매우 빠르게",
+      hu: "Nagyon gyorsan"
     },
     desc: {
       de: "Presto (ca. 168–200 BPM): rasant und virtuos – nur Prestissimo („so schnell wie möglich“) liegt noch darüber.",
@@ -1546,7 +1613,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Presto (n. 168–200 BPM): kiitävä ja virtuoosinen – nopeampi on vain prestissimo (”niin nopeasti kuin mahdollista”).",
       pt: "Presto (cerca de 168–200 BPM): veloz e virtuosístico. Só o Prestissimo (“o mais rápido possível”) o supera.",
       ja: "プレスト（およそ168〜200 BPM）：駆けるように速く、華やかに。これより速いのはプレスティッシモ（「できるだけ速く」）だけです。",
-      ko: "프레스토(약 168–200 BPM): 아주 빠르고 화려해요. 이보다 빠른 것은 프레스티시모(‘될 수 있는 대로 빠르게’)뿐이에요."
+      ko: "프레스토(약 168–200 BPM): 아주 빠르고 화려해요. 이보다 빠른 것은 프레스티시모(‘될 수 있는 대로 빠르게’)뿐이에요.",
+      hu: "Presto (kb. 168–200 BPM): sebes és virtuóz – csak a prestissimo („a lehető leggyorsabban”) gyorsabb nála."
     },
     tip: {
       de: "Bei schnellen Presto-Stücken denkt man oft in ganzen Takten statt einzelnen Schlägen.",
@@ -1568,7 +1636,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Nopeissa prestojaksoissa muusikot tuntevat usein kokonaisia tahteja yksittäisten iskujen sijaan.",
       pt: "Em trechos rápidos em Presto, os músicos costumam sentir compassos inteiros, não cada tempo.",
       ja: "速いプレストでは、1拍ずつではなく、1小節をひとまとまりに感じることがよくあります。",
-      ko: "빠른 프레스토 곡에서는 박 하나하나보다 마디 단위로 느낄 때가 많아요."
+      ko: "빠른 프레스토 곡에서는 박 하나하나보다 마디 단위로 느낄 때가 많아요.",
+      hu: "A gyors presto darabokban gyakran nem ütésekben, hanem egész ütemekben gondolkodunk."
     }
   },
   "ritardando": {
@@ -1592,7 +1661,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hidastuen vähitellen",
       pt: "Desacelerando aos poucos",
       ja: "だんだん遅く",
-      ko: "점점 느리게"
+      ko: "점점 느리게",
+      hu: "Fokozatosan lassulva"
     },
     desc: {
       de: "Ritardando (rit.) bzw. Rallentando (rall.): Das Tempo bremst fließend ab – besonders typisch vor Phrasenenden und Schlüssen.",
@@ -1614,7 +1684,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ritardando (rit.) / rallentando (rall.): tempo hidastuu tasaisesti – tavallinen ennen lopukkeita ja lopetuksia.",
       pt: "Ritardando (rit.) / rallentando (rall.): o andamento diminui suavemente. Comum antes de cadências e finais.",
       ja: "リタルダンド（rit.）／ラレンタンド（rall.）：速さがなめらかに落ちていきます。終止形や曲の終わりの前によく見られます。",
-      ko: "리타르단도(rit.)나 랄렌탄도(rall.): 빠르기가 매끄럽게 줄어요. 프레이즈 끝과 곡의 끝 앞에 특히 흔해요."
+      ko: "리타르단도(rit.)나 랄렌탄도(rall.): 빠르기가 매끄럽게 줄어요. 프레이즈 끝과 곡의 끝 앞에 특히 흔해요.",
+      hu: "Ritardando (rit.), illetve rallentando (rall.): a tempó folyamatosan lassul – különösen frázisvégek és zárlatok előtt jellemző."
     },
     tip: {
       de: "Wird durch „a tempo“ wieder aufgehoben.",
@@ -1636,7 +1707,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kumoutuu, kun nuotissa lukee ”a tempo”.",
       pt: "Deixa de valer quando aparece “a tempo”.",
       ja: "「a tempo」が出てきたら、元の速さに戻ります。",
-      ko: "‘a tempo’가 나오면 원래 빠르기로 돌아가요."
+      ko: "‘a tempo’가 나오면 원래 빠르기로 돌아가요.",
+      hu: "Az „a tempo” oldja fel."
     }
   },
   "accelerando": {
@@ -1660,7 +1732,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Nopeutuen vähitellen",
       pt: "Acelerando aos poucos",
       ja: "だんだん速く",
-      ko: "점점 빠르게"
+      ko: "점점 빠르게",
+      hu: "Fokozatosan gyorsulva"
     },
     desc: {
       de: "Accelerando (accel.): Das Tempo zieht kontinuierlich an und baut Vorwärtsdrang und Spannung auf.",
@@ -1682,7 +1755,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Accelerando (accel.): tempo kiihtyy tasaisesti ja kasvattaa jännitystä.",
       pt: "Accelerando (accel.): o andamento aumenta de forma contínua e cria impulso e tensão.",
       ja: "アッチェレランド（accel.）：速さが少しずつ増し、勢いと高揚感が生まれます。",
-      ko: "아첼레란도(accel.): 빠르기가 계속 붙으면서 앞으로 나아가는 힘과 긴장이 쌓여요."
+      ko: "아첼레란도(accel.): 빠르기가 계속 붙으면서 앞으로 나아가는 힘과 긴장이 쌓여요.",
+      hu: "Accelerando (accel.): a tempó folyamatosan gyorsul, előre hajt, és feszültséget épít."
     },
     tip: {
       de: "Verwandt: stringendo = drängend schneller werden.",
@@ -1704,7 +1778,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sukua: stringendo = kiirehtien ja tiivistyen eteenpäin.",
       pt: "Parente próximo: stringendo = avançando com urgência.",
       ja: "近い用語：ストリンジェンド＝せきこむように、だんだん速く。",
-      ko: "비슷한 말: stringendo = 몰아치듯 점점 빠르게."
+      ko: "비슷한 말: stringendo = 몰아치듯 점점 빠르게.",
+      hu: "Rokona: stringendo = sürgetve gyorsítani."
     }
   },
   "a-tempo": {
@@ -1728,7 +1803,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Paluu alkuperäiseen tempoon",
       pt: "Volta ao andamento original",
       ja: "もとの速さで",
-      ko: "본디 빠르기로"
+      ko: "본디 빠르기로",
+      hu: "Vissza az alaptempóhoz"
     },
     desc: {
       de: "A tempo: Hebt ein vorheriges ritardando, accelerando oder rubato auf und kehrt exakt ins Ausgangstempo zurück.",
@@ -1750,7 +1826,8 @@ const NOTATION_TERMS_I18N = {
       fi: "A tempo: kumoaa edeltävän ritardandon, accelerandon tai rubaton ja palaa aiempaan tempoon.",
       pt: "A tempo: cancela um ritardando, accelerando ou rubato anterior e volta à velocidade de antes.",
       ja: "ア・テンポ：直前のリタルダンド、アッチェレランド、ルバートを終えて、前の速さに戻します。",
-      ko: "아 템포: 앞에 나온 리타르단도, 아첼레란도, 루바토를 끝내고 정확히 원래 빠르기로 돌아가요."
+      ko: "아 템포: 앞에 나온 리타르단도, 아첼레란도, 루바토를 끝내고 정확히 원래 빠르기로 돌아가요.",
+      hu: "A tempo: feloldja a megelőző ritardandót, accelerandót vagy rubatót, és pontosan a kiinduló tempóhoz tér vissza."
     },
     tip: {
       de: "Tempo I (Tempo primo) kehrt ganz zum ersten Anfangstempo des Stückes zurück.",
@@ -1772,7 +1849,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tempo I (tempo primo) palaa kappaleen alkutempoon saakka.",
       pt: "Tempo I (Tempo primo) volta até o andamento inicial da peça.",
       ja: "テンポ・プリモ（Tempo I）は、曲の最初の速さまで戻します。",
-      ko: "Tempo I(템포 프리모)은 곡의 맨 처음 빠르기로 돌아가라는 뜻이에요."
+      ko: "Tempo I(템포 프리모)은 곡의 맨 처음 빠르기로 돌아가라는 뜻이에요.",
+      hu: "A Tempo I (tempo primo) a darab legelső tempójához tér vissza."
     }
   },
   "rubato": {
@@ -1796,7 +1874,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Joustava, ilmaiseva ajankäyttö",
       pt: "Tempo livre e expressivo",
       ja: "速さを自由にゆらして",
-      ko: "빠르기를 자유롭게"
+      ko: "빠르기를 자유롭게",
+      hu: "Szabadon lélegző tempó"
     },
     desc: {
       de: "Tempo rubato („geraubte Zeit“): Der Spieler dehnt und beschleunigt kleine Phrasen feinfühlig, während der Grundpuls im Inneren weiteratmet.",
@@ -1818,7 +1897,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tempo rubato (”varastettu aika”): hienovaraista kiirehtimistä ja viivyttelyä ilmaisun vuoksi, kun perussyke säilyy taustalla.",
       pt: "Tempo rubato (“tempo roubado”): pequenos avanços e recuos expressivos, mantendo um pulso de base.",
       ja: "テンポ・ルバート（「盗まれた時間」）：土台の拍を保ちながら、表情のために、時間を細かく伸び縮みさせます。",
-      ko: "템포 루바토(‘빼앗긴 시간’): 마음속 기본 박은 계속 숨 쉬는 가운데, 작은 프레이즈를 섬세하게 늘이고 당겨요."
+      ko: "템포 루바토(‘빼앗긴 시간’): 마음속 기본 박은 계속 숨 쉬는 가운데, 작은 프레이즈를 섬세하게 늘이고 당겨요.",
+      hu: "Tempo rubato („elrabolt idő”): a játékos érzékenyen nyújtja és sietteti a kis frázisokat, miközben belül az alaplüktetés tovább lélegzik."
     },
     tip: {
       de: "Besonders typisch für romantische Klaviermusik (z. B. Chopin).",
@@ -1840,7 +1920,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Romanttisen pianomusiikin tuntomerkki (kuten Chopinilla).",
       pt: "Marca registrada da música romântica para piano (como em Chopin).",
       ja: "ショパンなど、ロマン派のピアノ音楽の特徴です。",
-      ko: "낭만주의 피아노 음악(예: 쇼팽)에 특히 흔해요."
+      ko: "낭만주의 피아노 음악(예: 쇼팽)에 특히 흔해요.",
+      hu: "Különösen jellemző a romantikus zongorazenére (pl. Chopin)."
     }
   },
   "piu-mosso": {
@@ -1864,7 +1945,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Heti hieman liikkuvammin",
       pt: "Mais movido (mais rápido)",
       ja: "それまでより速く",
-      ko: "바로 조금 더 빠르게"
+      ko: "바로 조금 더 빠르게",
+      hu: "Azonnal mozgékonyabban"
     },
     desc: {
       de: "Più mosso („mehr bewegt“): Ab dieser Stelle direkt ein spürbar flotteres Tempo einschlagen. Gegenstück: meno mosso (ruhiger).",
@@ -1886,7 +1968,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Più mosso (”enemmän liikettä”): siirry heti selvästi eloisampaan tempoon. Vastakohta: meno mosso (rauhallisemmin).",
       pt: "Più mosso (“mais movido”): passa na hora para um andamento claramente mais vivo. Oposto: meno mosso (mais calmo).",
       ja: "ピウ・モッソ（「もっと動いて」）：そこからすぐに、はっきり速くします。反対はメノ・モッソ（より遅く）です。",
-      ko: "피우 모소(‘더 움직여서’): 여기서부터 바로 눈에 띄게 빠른 속도로 연주해요. 반대말: meno mosso(더 느리게)."
+      ko: "피우 모소(‘더 움직여서’): 여기서부터 바로 눈에 띄게 빠른 속도로 연주해요. 반대말: meno mosso(더 느리게).",
+      hu: "Più mosso („mozgékonyabban”): ettől a helytől rögtön érezhetően frissebb tempó. Ellenpárja: meno mosso (nyugodtabban)."
     },
     tip: {
       de: "Anders als accelerando wechselt più mosso sofort auf die neue Stufe.",
@@ -1908,7 +1991,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Toisin kuin accelerando, più mosso vaihtaa tempon heti eikä vähitellen.",
       pt: "Ao contrário do accelerando, o più mosso muda na hora, não aos poucos.",
       ja: "アッチェレランドと違い、徐々にではなく、すぐに速さを変えます。",
-      ko: "아첼레란도와 달리 피우 모소는 바로 새 빠르기로 바뀌어요."
+      ko: "아첼레란도와 달리 피우 모소는 바로 새 빠르기로 바뀌어요.",
+      hu: "Az accelerandóval ellentétben a più mosso azonnal vált az új tempóra."
     }
   },
   "meno-mosso": {
@@ -1932,7 +2016,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Heti hieman rauhallisemmin",
       pt: "Menos movido (mais lento)",
       ja: "それまでより遅く",
-      ko: "바로 조금 더 느리게"
+      ko: "바로 조금 더 느리게",
+      hu: "Azonnal nyugodtabban"
     },
     desc: {
       de: "Meno mosso („weniger bewegt“): Ab diesem Takt sofort in ein ruhigeres, breiteres Tempo wechseln.",
@@ -1954,7 +2039,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Meno mosso (”vähemmän liikettä”): asetu tästä tahdista alkaen heti rauhallisempaan tempoon.",
       pt: "Meno mosso (“menos movido”): a partir deste compasso, o andamento fica imediatamente mais calmo e lento.",
       ja: "メノ・モッソ（「より少なく動いて」）：その小節からすぐに、落ち着いた遅めの速さにします。",
-      ko: "메노 모소(‘덜 움직여서’): 이 마디부터 바로 더 차분하고 폭넓은 빠르기로 바꿔요."
+      ko: "메노 모소(‘덜 움직여서’): 이 마디부터 바로 더 차분하고 폭넓은 빠르기로 바꿔요.",
+      hu: "Meno mosso („kevésbé mozgékonyan”): ettől az ütemtől azonnal nyugodtabb, szélesebb tempóra váltunk."
     },
     tip: {
       de: "più = mehr, meno = weniger (gilt auch für più f / meno f).",
@@ -1976,7 +2062,8 @@ const NOTATION_TERMS_I18N = {
       fi: "più = enemmän, meno = vähemmän (myös più f / meno f).",
       pt: "più = mais, meno = menos (também em più f / meno f).",
       ja: "ピウ＝もっと多く、メノ＝より少なく（più f、meno fのようにも使います）。",
-      ko: "più = 더, meno = 덜 (più f / meno f에도 똑같아요)."
+      ko: "più = 더, meno = 덜 (più f / meno f에도 똑같아요).",
+      hu: "più = több, meno = kevesebb (a più f / meno f jelzésnél is)."
     }
   },
   "fermata": {
@@ -2000,7 +2087,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Fermaatti",
       pt: "Fermata",
       ja: "フェルマータ",
-      ko: "늘임표"
+      ko: "늘임표",
+      hu: "Korona"
     },
     short: {
       de: "Ton oder Pause frei dehnen",
@@ -2022,7 +2110,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pidennä säveltä tai taukoa vapaasti",
       pt: "Prolongar livremente nota ou pausa",
       ja: "音符や休符をほどよくのばす",
-      ko: "음이나 쉼표를 자유롭게 늘이기"
+      ko: "음이나 쉼표를 자유롭게 늘이기",
+      hu: "Hang vagy szünet szabad nyújtása"
     },
     desc: {
       de: "Fermate (Bogen mit Punkt): Hält den Puls an und dehnt die markierte Note oder Pause nach Geschmack (oft ca. 1,5–2× so lang).",
@@ -2044,7 +2133,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Fermaatti (kaari ja piste): pysäyttää sykkeen ja pidentää merkittyä säveltä tai taukoa vapaasti (usein  1,5–2-kertaiseksi).",
       pt: "Fermata (arco com ponto): suspende a contagem e prolonga livremente a nota ou a pausa marcada (muitas vezes  1,5–2× a duração).",
       ja: "フェルマータ（弧と点）：拍を止め、付いている音符や休符を自由に長くのばします（1.5〜2倍ほどのことが多い）。",
-      ko: "늘임표(점이 있는 활 모양, 페르마타): 박을 멈추고 표시된 음표나 쉼표를 알맞게 늘여요(흔히 약 1.5~2배)."
+      ko: "늘임표(점이 있는 활 모양, 페르마타): 박을 멈추고 표시된 음표나 쉼표를 알맞게 늘여요(흔히 약 1.5~2배).",
+      hu: "Korona (fermata, ív ponttal): megállítja a lüktetést, és ízlés szerint megnyújtja a jelölt hangot vagy szünetet (gyakran kb. 1,5–2×-esére)."
     },
     tip: {
       de: "Im Ensemble gibt der Dirigent oder Konzertmeister das gemeinsame Weitergehen an.",
@@ -2066,7 +2156,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Yhteissoitossa kapellimestari tai johtava soittaja näyttää, milloin jatketaan.",
       pt: "Em conjunto, quem rege ou lidera indica quando todos seguem.",
       ja: "合奏では、指揮者やリーダーの合図で次へ進みます。",
-      ko: "합주에서는 지휘자나 악장이 다시 시작하는 때를 알려 줘요."
+      ko: "합주에서는 지휘자나 악장이 다시 시작하는 때를 알려 줘요.",
+      hu: "Együttesben a karmester vagy a koncertmester jelzi a közös továbblépést."
     }
   },
   "breath-mark": {
@@ -2090,7 +2181,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hengitysmerkki / cesura",
       pt: "Respiração / cesura",
       ja: "ブレス記号／カエスーラ",
-      ko: "숨표 / 체수라"
+      ko: "숨표 / 체수라",
+      hu: "Levegővétel jele / cezúra"
     },
     short: {
       de: "Kurze Atempause / Einschnitt",
@@ -2112,7 +2204,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Lyhyt hengitys / katko",
       pt: "Respiração curta / breve interrupção",
       ja: "短い息つぎ／短い区切り",
-      ko: "잠깐 숨 쉬기 / 짧은 끊음"
+      ko: "잠깐 숨 쉬기 / 짧은 끊음",
+      hu: "Rövid levegővétel / megszakítás"
     },
     desc: {
       de: "Atemzeichen (Komma ,) trennt Phrasen durch eine winzige Atempause; die Zäsur (//) bewirkt einen deutlichen kurzen Komplett-Stopp („Eisenbahnschienen“).",
@@ -2134,7 +2227,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hengitysmerkki (pilkku ,) tekee fraasiin pienen kohotuksen; cesura (//) on selvä, lyhyt pysähdys (”junanraiteet”).",
       pt: "A marca de respiração (vírgula ,) insere um pequeno respiro entre as frases; a cesura (//) cria uma parada breve e clara.",
       ja: "ブレス記号（,）は、フレーズの小さな息つぎです。カエスーラ（//）は、はっきりと短く流れを止めます。",
-      ko: "숨표(쉼표 모양 ,)는 아주 짧은 숨으로 프레이즈를 나눠요. 체수라(//)는 뚜렷하게 잠깐 완전히 멈추라는 뜻이에요(‘기찻길’)."
+      ko: "숨표(쉼표 모양 ,)는 아주 짧은 숨으로 프레이즈를 나눠요. 체수라(//)는 뚜렷하게 잠깐 완전히 멈추라는 뜻이에요(‘기찻길’).",
+      hu: "A levegővétel jele (vessző ,) parányi szünettel választja el a frázisokat; a cezúra (//) határozott, rövid, teljes megállást kér."
     },
     tip: {
       de: "Das Atemzeichen nimmt seine kurze Zeit vom Ende der vorherigen Note, nicht vom nächsten Schlag.",
@@ -2156,7 +2250,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hengitysmerkki lainaa pienen aukkonsa edellisen sävelen lopusta.",
       pt: "A respiração tira seu pequeno espaço do final da nota anterior.",
       ja: "ブレス記号の小さなすき間は、直前の音の終わりから取ります。",
-      ko: "숨표는 다음 박이 아니라 앞 음표의 끝에서 짧은 시간을 빌려요."
+      ko: "숨표는 다음 박이 아니라 앞 음표의 끝에서 짧은 시간을 빌려요.",
+      hu: "A levegővétel az előző hang végéből vesz el egy keveset, nem a következő ütésből."
     }
   },
   "dolce": {
@@ -2180,7 +2275,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Suloisesti ja hellästi",
       pt: "Doce e delicado",
       ja: "甘く、やさしく",
-      ko: "부드럽고 달콤하게"
+      ko: "부드럽고 달콤하게",
+      hu: "Gyengéden, édesen, kedvesen"
     },
     desc: {
       de: "Dolce: weicher, warmer und liebevoller Anschlag – eher klangliche Farbe als bloße Lautstärke.",
@@ -2202,7 +2298,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Dolce: lämmin, hellä ja pehmeä sointi – kuvaa luonnetta ja kosketusta, ei vain voimakkuutta.",
       pt: "Dolce: som quente, terno e delicado. Descreve caráter e toque, não só a intensidade.",
       ja: "ドルチェ：温かく、やさしく、やわらかな音色で。音量だけでなく、性格やタッチを表します。",
-      ko: "돌체: 부드럽고 따뜻하고 다정하게 연주해요. 크기보다는 소리의 색깔이에요."
+      ko: "돌체: 부드럽고 따뜻하고 다정하게 연주해요. 크기보다는 소리의 색깔이에요.",
+      hu: "Dolce: lágyabb, melegebb, szeretetteljes megszólaltatás – inkább hangszín, mint puszta hangerő."
     },
     tip: {
       de: "Oft gekoppelt mit cantabile (= gesanglich spielen).",
@@ -2224,7 +2321,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Usein yhdessä sanan cantabile (= laulavasti) kanssa.",
       pt: "Muitas vezes aparece com cantabile (= cantado).",
       ja: "カンタービレ（＝歌うように）とよく組み合わされます。",
-      ko: "칸타빌레(= 노래하듯이)와 함께 자주 나와요."
+      ko: "칸타빌레(= 노래하듯이)와 함께 자주 나와요.",
+      hu: "Gyakran társul a cantabile (= énekelve) jelzéssel."
     }
   },
   "cantabile": {
@@ -2248,7 +2346,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Laulavasti",
       pt: "Cantado e fluente",
       ja: "歌うように",
-      ko: "노래하듯이"
+      ko: "노래하듯이",
+      hu: "Énekelve, folyamatosan"
     },
     desc: {
       de: "Cantabile: Die Melodie soll wie eine tragende Gesangsstimme klingen – verbunden, warm und mit klarem Bogen.",
@@ -2270,7 +2369,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Cantabile: muotoile melodia kuin lyyrinen lauluääni – pehmeästi, sitoen ja ilmeikkäästi.",
       pt: "Cantabile: conduza a melodia como uma voz que canta, ligada, fluente e expressiva.",
       ja: "カンタービレ：旋律を歌声のように、なめらかに、つなげて、表情豊かに奏でます。",
-      ko: "칸타빌레: 멜로디가 노래하는 목소리처럼 들리게 해요. 이어지고 따뜻하며 또렷한 선이 있어요."
+      ko: "칸타빌레: 멜로디가 노래하는 목소리처럼 들리게 해요. 이어지고 따뜻하며 또렷한 선이 있어요.",
+      hu: "Cantabile: a dallam úgy szóljon, mint egy hordozó énekhang – kötötten, melegen, világos ívvel."
     },
     tip: {
       de: "Von italienisch „cantare“ = singen.",
@@ -2292,7 +2392,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Italian sanasta ”cantare” = laulaa.",
       pt: "Do italiano “cantare” = cantar.",
       ja: "イタリア語の「cantare」＝「歌う」から来ています。",
-      ko: "이탈리아어 ‘cantare’ = 노래하다에서 왔어요."
+      ko: "이탈리아어 ‘cantare’ = 노래하다에서 왔어요.",
+      hu: "Az olasz „cantare” = énekelni szóból."
     }
   },
   "maestoso": {
@@ -2316,7 +2417,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Majesteettisesti ja ylväästi",
       pt: "Majestoso e solene",
       ja: "荘厳に、堂々と",
-      ko: "장엄하게"
+      ko: "장엄하게",
+      hu: "Méltóságteljesen, fenségesen"
     },
     desc: {
       de: "Maestoso: groß, würdevoll und breit ausgespielt – oft bei feierlichen Eröffnungen oder großen Hymnen.",
@@ -2338,7 +2440,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Maestoso: suurenmoinen, ylevä ja leveä – tavallinen juhlavissa aluissa ja arvokkaissa teemoissa.",
       pt: "Maestoso: grandioso, nobre e amplo. Comum em aberturas solenes e temas imponentes.",
       ja: "マエストーソ：堂々と、気高く、幅広く。儀式的な始まりや、壮麗な主題によく見られます。",
-      ko: "마에스토소: 크고 위엄 있고 폭넓게 연주해요. 엄숙한 시작이나 큰 찬가에 자주 나와요."
+      ko: "마에스토소: 크고 위엄 있고 폭넓게 연주해요. 엄숙한 시작이나 큰 찬가에 자주 나와요.",
+      hu: "Maestoso: nagyszabású, méltóságteljes és széles játék – gyakran ünnepélyes nyitányokban vagy nagy himnuszokban."
     },
     tip: {
       de: "Verwandt mit „pesante“ (schwer, gewichtig), aber strahlender.",
@@ -2360,7 +2463,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sukua sanalle ”pesante” (raskaasti), mutta loisteliaampi ja kirkkaampi.",
       pt: "Parente de “pesante” (pesado), mas mais nobre e luminoso.",
       ja: "「ペザンテ」（重々しく）に近いものの、もっと壮大で輝かしい表現です。",
-      ko: "‘pesante’(무겁게)와 비슷하지만 더 빛나요."
+      ko: "‘pesante’(무겁게)와 비슷하지만 더 빛나요.",
+      hu: "A „pesante” (nehézkesen, súlyosan) rokona, de ragyogóbb."
     }
   },
   "scherzando": {
@@ -2384,7 +2488,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Leikkisästi ja vitsikkäästi",
       pt: "Brincalhão e jocoso",
       ja: "おどけて、たわむれるように",
-      ko: "익살맞게, 재치 있게"
+      ko: "익살맞게, 재치 있게",
+      hu: "Tréfásan, játékosan"
     },
     desc: {
       de: "Scherzando: leicht, witzig, federnd und mit einem Augenzwinkern vorgetragen.",
@@ -2406,7 +2511,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Scherzando: kevyt, nokkela, pomppiva ja leikkisästi säkenöivä.",
       pt: "Scherzando: leve, espirituoso, saltitante e com um brilho brincalhão.",
       ja: "スケルツァンド：軽く、機知に富んで、弾むように、いたずらっぽく奏でます。",
-      ko: "스케르찬도: 가볍고 재치 있고 통통 튀게, 살짝 장난스럽게 연주해요."
+      ko: "스케르찬도: 가볍고 재치 있고 통통 튀게, 살짝 장난스럽게 연주해요.",
+      hu: "Scherzando: könnyedén, szellemesen, rugalmasan, egy kacsintással előadva."
     },
     tip: {
       de: "Daher heißt auch der heitere Satztyp „Scherzo“.",
@@ -2428,7 +2534,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Samaa juurta kuin eloisan osan nimi ”scherzo”.",
       pt: "Daí vem também o nome do movimento animado “Scherzo”.",
       ja: "活発な楽章の名前「スケルツォ」と同じ語源です。",
-      ko: "쾌활한 악장 ‘스케르초’도 여기서 온 이름이에요."
+      ko: "쾌활한 악장 ‘스케르초’도 여기서 온 이름이에요.",
+      hu: "Innen kapta nevét a derűs tételtípus, a „scherzo” is."
     }
   },
   "leggiero": {
@@ -2452,7 +2559,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kevyesti ja ketterästi",
       pt: "Leve e ágil",
       ja: "軽やかに",
-      ko: "가볍고 날렵하게"
+      ko: "가볍고 날렵하게",
+      hu: "Könnyedén, légiesen"
     },
     desc: {
       de: "Leggiero (oder leggero): federnd, unbeschwert und ohne schweres Gewicht in den Tönen.",
@@ -2474,7 +2582,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Leggiero (tai leggero): ilmava, ketterä ja vaivaton, ilman raskasta painoa sävelillä.",
       pt: "Leggiero (ou leggero): aéreo, ágil e sem esforço, sem peso nas notas.",
       ja: "レッジェーロ：ふわりと、すばやく、力を抜いて。音に重さをかけません。",
-      ko: "레지에로(또는 leggero): 튀듯이 가볍게, 음에 무게를 싣지 않아요."
+      ko: "레지에로(또는 leggero): 튀듯이 가볍게, 음에 무게를 싣지 않아요.",
+      hu: "Leggiero (vagy leggero): rugalmasan, gondtalanul, súly nélküli hangokkal."
     },
     tip: {
       de: "Gegenteil von pesante (= schwer, gewichtig).",
@@ -2496,7 +2605,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Vastakohta: pesante (= raskaasti, painokkaasti).",
       pt: "Oposto de pesante (= pesado, com peso).",
       ja: "反対はペザンテ（＝重々しく）です。",
-      ko: "pesante(= 무겁게)의 반대말이에요."
+      ko: "pesante(= 무겁게)의 반대말이에요.",
+      hu: "A pesante (= nehézkesen, súlyosan) ellentéte."
     }
   },
   "sotto-voce": {
@@ -2520,7 +2630,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Puoliääneen / kuin kuiskaten",
       pt: "A meia-voz / como um sussurro",
       ja: "声をひそめて",
-      ko: "소리를 낮추어, 속삭이듯이"
+      ko: "소리를 낮추어, 속삭이듯이",
+      hu: "Félhangosan, mintha suttognánk"
     },
     desc: {
       de: "Sotto voce („unter der Stimme“): gedämpft, geheimnisvoll und zurückgenommen – als würde man vertraulich flüstern.",
@@ -2542,7 +2653,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sotto voce (”äänen alla”): vaimea, hiljainen ja intiimi – kuin sivuun puhuttu repliikki.",
       pt: "Sotto voce (“sob a voz”): abafado, sussurrado e íntimo, como quem fala baixinho.",
       ja: "ソット・ヴォーチェ（「声の下で」）：抑えた、ささやくような、親密な音で。ひそひそ話のような表現です。",
-      ko: "소토 보체(‘목소리 아래에서’): 소리를 죽여 신비롭고 조심스럽게, 몰래 속삭이듯 연주해요."
+      ko: "소토 보체(‘목소리 아래에서’): 소리를 죽여 신비롭고 조심스럽게, 몰래 속삭이듯 연주해요.",
+      hu: "Sotto voce („a hang alatt”): tompítottan, titokzatosan, visszafogottan – mintha bizalmasan suttognánk."
     },
     tip: {
       de: "Gilt nicht nur für Sänger, sondern auch für Streicher und Klavier!",
@@ -2564,7 +2676,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ei vain laulajille, vaan myös jousille ja pianolle!",
       pt: "Não vale só para o canto, mas também para cordas e piano!",
       ja: "歌だけでなく、弦楽器やピアノにも使われます！",
-      ko: "노래만이 아니라 현악기와 피아노에도 써요!"
+      ko: "노래만이 아니라 현악기와 피아노에도 써요!",
+      hu: "Nemcsak énekesekre érvényes, hanem vonósokra és zongorára is!"
     }
   },
 
@@ -2590,7 +2703,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Lyhyesti ja irrallaan",
       pt: "Curto e destacado",
       ja: "短く切って",
-      ko: "짧게 끊어서"
+      ko: "짧게 끊어서",
+      hu: "Röviden, elválasztva"
     },
     desc: {
       de: "Staccato (Punkt über/unter dem Notenkopf): Der Ton wird kurz abgestoßen (oft etwa halbe klingende Dauer) – zwischen den Tönen entsteht Luft.",
@@ -2612,7 +2726,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Staccato (piste nuotinpään ylä- tai alapuolella): soita sävelet napakasti irrallaan (noin puolet pituudesta), niin että väliin jää selvä aukko.",
       pt: "Staccato (ponto acima ou abaixo da cabeça da nota): toque cada nota curta e destacada (cerca de metade da duração), com um espaço claro entre as notas.",
       ja: "スタッカート（符頭の上か下の点）：1音ずつ短く切って（およそ半分の長さ）、音の間にすき間を作ります。",
-      ko: "스타카토(음표 머리 위/아래의 점): 음을 짧게 끊어 연주해요(흔히 절반쯤의 길이). 음 사이에 틈이 생겨요."
+      ko: "스타카토(음표 머리 위/아래의 점): 음을 짧게 끊어 연주해요(흔히 절반쯤의 길이). 음 사이에 틈이 생겨요.",
+      hu: "Staccato (pont a kottafej fölött vagy alatt): a hangot röviden elpattintjuk (gyakran nagyjából fele ideig szól) – a hangok között levegő támad."
     },
     tip: {
       de: "Achtung: Punkt ÜBER/UNTER dem Kopf = staccato; Punkt RECHTS daneben = punktierte Note (+50 % Länge)!",
@@ -2634,7 +2749,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Varo: piste YLÄ- tai ALAPUOLELLA = staccato; piste OIKEALLA = pisteellinen rytmi (+50 % pituutta)!",
       pt: "Atenção: ponto ACIMA/ABAIXO = staccato; ponto à DIREITA = nota pontuada (+50% de duração)!",
       ja: "注意：点が上か下＝スタッカート、点が右＝付点（長さが1.5倍）！",
-      ko: "조심: 머리 위/아래의 점 = 스타카토, 오른쪽 옆의 점 = 점음표(길이 +50%)!"
+      ko: "조심: 머리 위/아래의 점 = 스타카토, 오른쪽 옆의 점 = 점음표(길이 +50%)!",
+      hu: "Figyelem: pont a kottafej FÖLÖTT/ALATT = staccato; pont tőle JOBBRA = pontozott hang (+50% hossz)!"
     }
   },
   "staccatissimo": {
@@ -2658,7 +2774,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Erittäin lyhyesti ja terävästi",
       pt: "Extremamente curto e incisivo",
       ja: "とても短く鋭く",
-      ko: "아주 짧고 날카롭게"
+      ko: "아주 짧고 날카롭게",
+      hu: "Rendkívül röviden, hegyesen"
     },
     desc: {
       de: "Staccatissimo (spitzer Keil über/unter der Note): Noch kürzer, trockener und spitzer als normales Staccato.",
@@ -2680,7 +2797,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Staccatissimo (terävä kiila nuotin ylä- tai alapuolella): vielä lyhyempi, napakampi ja terävämpi kuin tavallinen staccato.",
       pt: "Staccatissimo (cunha acima ou abaixo da nota): ainda mais curto, seco e incisivo que o staccato comum.",
       ja: "スタッカティッシモ（くさび形の記号）：ふつうのスタッカートより、さらに短く、鋭く切ります。",
-      ko: "스타카티시모(음표 위/아래의 뾰족한 쐐기): 보통 스타카토보다 더 짧고 더 건조하고 더 날카로워요."
+      ko: "스타카티시모(음표 위/아래의 뾰족한 쐐기): 보통 스타카토보다 더 짧고 더 건조하고 더 날카로워요.",
+      hu: "Staccatissimo (hegyes ék a hang fölött vagy alatt): még rövidebb, szárazabb és hegyesebb, mint a szokásos staccato."
     },
     tip: {
       de: "Die Spitze des Keils zeigt immer zur Note.",
@@ -2702,7 +2820,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kiilan kärki osoittaa aina nuottia kohti.",
       pt: "A ponta da cunha sempre aponta para a nota.",
       ja: "くさびの先は、いつも音符のほうを向いています。",
-      ko: "쐐기의 뾰족한 끝은 언제나 음표를 가리켜요."
+      ko: "쐐기의 뾰족한 끝은 언제나 음표를 가리켜요.",
+      hu: "Az ék hegye mindig a hang felé mutat."
     }
   },
   "tenuto": {
@@ -2726,7 +2845,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pidä täysi arvo ja nojaa",
       pt: "Sustentar por inteiro com apoio",
       ja: "音の長さを十分に保って",
-      ko: "음의 길이를 충분히 지켜서"
+      ko: "음의 길이를 충분히 지켜서",
+      hu: "Teljesen kitartva, súllyal"
     },
     desc: {
       de: "Tenuto (waagerechter Strich über/unter der Note): Den Ton über seine volle Dauer tragen und sanft gewichtsvoll hervorheben.",
@@ -2748,7 +2868,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tenuto (vaakaviiva nuotin ylä- tai alapuolella): pidä sävel koko merkityn arvon mittaisena ja anna sille kevyt paino.",
       pt: "Tenuto (traço horizontal acima ou abaixo da nota): sustente a nota por toda a duração escrita, com um leve apoio.",
       ja: "テヌート（音符の上か下の横線）：書かれた長さいっぱいに保ち、軽く重みをのせます。",
-      ko: "테누토(음표 위/아래의 가로줄): 음을 제 길이만큼 충분히 끌고 부드러운 무게로 강조해요."
+      ko: "테누토(음표 위/아래의 가로줄): 음을 제 길이만큼 충분히 끌고 부드러운 무게로 강조해요.",
+      hu: "Tenuto (vízszintes vonal a hang fölött vagy alatt): a hangot teljes értékéig hordozzuk, és gyengéd súllyal kiemeljük."
     },
     tip: {
       de: "Das genaue Gegenteil von Staccato: breit und getragen statt kurz.",
@@ -2770,7 +2891,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Staccaton vastakohta: leveä ja täyspitkä lyhyen sijaan.",
       pt: "O oposto do staccato: amplo e com a duração completa, em vez de curto.",
       ja: "スタッカートの反対。短くではなく、幅広くたっぷりと。",
-      ko: "스타카토의 정반대예요. 짧지 않고 폭넓게 끌어요."
+      ko: "스타카토의 정반대예요. 짧지 않고 폭넓게 끌어요.",
+      hu: "A staccato pontos ellentéte: rövid helyett széles és kitartott."
     }
   },
   "portato": {
@@ -2794,7 +2916,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pehmeästi erotellen (puolilegato)",
       pt: "Suavemente separado (meio legato)",
       ja: "やわらかく区切って",
-      ko: "부드럽게 끊어서 (반 레가토)"
+      ko: "부드럽게 끊어서 (반 레가토)",
+      hu: "Lágyan elválasztva (félig legato)"
     },
     desc: {
       de: "Portato / Non-legato (Punkte oder Striche unter einem Bogen): Die Töne bleiben weich verbunden, werden aber sanft voneinander abgesetzt.",
@@ -2816,7 +2939,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Portato (pisteitä tai viivoja legatokaaren alla): sävelet kuuluvat yhteen, mutta artikuloidaan pehmeästi erikseen.",
       pt: "Portato (pontos ou traços sob uma ligadura): as notas ficam unidas, mas levemente articuladas uma a uma.",
       ja: "ポルタート（スラーの下に点や線）：音をやさしくつなげながら、1音ずつやわらかく区切ります。",
-      ko: "포르타토 / 논 레가토(이음줄 아래의 점이나 가로줄): 음들이 부드럽게 이어지면서도 살짝씩 나뉘어요."
+      ko: "포르타토 / 논 레가토(이음줄 아래의 점이나 가로줄): 음들이 부드럽게 이어지면서도 살짝씩 나뉘어요.",
+      hu: "Portato / non legato (pontok vagy vonalak egy ív alatt): a hangok lágyan összetartoznak, de finoman elválnak egymástól."
     },
     tip: {
       de: "Klingt wie ein sanftes „da-da-da“ statt scharfem „t-t-t“.",
@@ -2838,7 +2962,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kuulostaa pehmeältä ”da-da-da”, ei napakalta ”t-t-t”.",
       pt: "Soa como um suave “da-da-da”, não como um seco “t-t-t”.",
       ja: "歯切れのよい「タタタ」ではなく、やわらかい「ダーダーダー」のような感じです。",
-      ko: "날카로운 ‘틱–틱–틱’이 아니라 부드러운 ‘다–다–다’처럼 들려요."
+      ko: "날카로운 ‘틱–틱–틱’이 아니라 부드러운 ‘다–다–다’처럼 들려요.",
+      hu: "Úgy szól, mint egy lágy „da-da-da” az éles „t-t-t” helyett."
     }
   },
   "accent": {
@@ -2862,7 +2987,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Aksentti",
       pt: "Acento",
       ja: "アクセント",
-      ko: "악센트"
+      ko: "악센트",
+      hu: "Hangsúlyjel"
     },
     short: {
       de: "Note kräftig betonen",
@@ -2884,7 +3010,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Korosta säveltä",
       pt: "Acentuar bem a nota",
       ja: "その音を強調して",
-      ko: "그 음을 세게"
+      ko: "그 음을 세게",
+      hu: "A hang erős hangsúlyozása"
     },
     desc: {
       de: "Akzent (> über/unter einer Note): Diese Note hebt sich durch klaren, kräftigen Anschlag deutlich von den Nachbarnoten ab.",
@@ -2906,7 +3033,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Aksentti (> nuotin ylä- tai alapuolella): antaa merkitylle sävelelle selvästi vahvemman alukkeen kuin sen naapureille.",
       pt: "Acento (> acima ou abaixo de uma nota): dá à nota marcada um ataque mais claro e forte que o das notas vizinhas.",
       ja: "アクセント（音符の上か下の>）：付いた音を、まわりの音よりはっきり強く打ち出します。",
-      ko: "악센트(음표 위/아래의 >): 또렷하고 힘찬 첫소리로 그 음이 옆 음들보다 두드러져요."
+      ko: "악센트(음표 위/아래의 >): 또렷하고 힘찬 첫소리로 그 음이 옆 음들보다 두드러져요.",
+      hu: "Hangsúlyjel (> a hang fölött vagy alatt): ez a hang tiszta, erőteljes megszólaltatással világosan kiemelkedik a szomszédai közül."
     },
     tip: {
       de: "Klein über einer Note = Akzent; lang über mehrere Takte = Decrescendo-Gabel.",
@@ -2928,7 +3056,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pieni yhden nuotin kohdalla = aksentti; iskujen yli venytettynä = decrescendokiila.",
       pt: "Pequeno sobre uma nota = acento; esticado sobre vários tempos = decrescendo.",
       ja: "1つの音に付く小さな記号＝アクセント。何拍にもわたる長い記号＝デクレシェンド。",
-      ko: "음표 하나 위에 작게 = 악센트, 여러 마디에 길게 = 데크레셴도 쐐기."
+      ko: "음표 하나 위에 작게 = 악센트, 여러 마디에 길게 = 데크레셴도 쐐기.",
+      hu: "Kicsiben egy hang fölött = hangsúly; hosszan, több ütemen át = decrescendo villa."
     }
   },
   "marcato": {
@@ -2952,7 +3081,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyvin terävästi korostaen",
       pt: "Acento muito forte e incisivo",
       ja: "とても強く、鋭く",
-      ko: "아주 날카롭고 세게"
+      ko: "아주 날카롭고 세게",
+      hu: "Nagyon éles, erős hangsúly"
     },
     desc: {
       de: "Marcato (Dach ^ über der Note): Kräftiger und bissiger als ein normaler Akzent (>), oft auch etwas kürzer abgestoßen.",
@@ -2974,7 +3104,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Marcato (hattu ^ nuotin yläpuolella): voimakkaampi ja iskevämpi kuin tavallinen aksentti (>), usein hieman irrallaan.",
       pt: "Marcato (telhadinho ^ acima da nota): mais forte e percussivo que o acento comum (>), muitas vezes um pouco destacado.",
       ja: "マルカート（音符の上の山形^）：ふつうのアクセント（>）より強く鋭く、少し切り気味に奏でます。",
-      ko: "마르카토(음표 위의 지붕 모양 ^): 보통 악센트(>)보다 더 세고 매서우며, 흔히 조금 더 짧게 끊어요."
+      ko: "마르카토(음표 위의 지붕 모양 ^): 보통 악센트(>)보다 더 세고 매서우며, 흔히 조금 더 짧게 끊어요.",
+      hu: "Marcato (tető ^ a hang fölött): erősebb és harapósabb a szokásos hangsúlynál (>), gyakran kicsit rövidebb is."
     },
     tip: {
       de: "Sieht aus wie ein steiles Dach – genauso „spitz“ klingt der Anschlag.",
@@ -2996,7 +3127,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Näyttää terävältä katolta – ja kuulostaa yhtä iskevältä.",
       pt: "Parece um telhado pontudo e soa igualmente incisivo.",
       ja: "とがった屋根の形そのままに、鋭い響きです。",
-      ko: "가파른 지붕처럼 생겼어요. 소리도 그만큼 ‘뾰족해요’."
+      ko: "가파른 지붕처럼 생겼어요. 소리도 그만큼 ‘뾰족해요’.",
+      hu: "Úgy néz ki, mint egy meredek tető – a megszólaltatás is ugyanilyen „hegyes”."
     }
   },
   "legato-slur": {
@@ -3020,7 +3152,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Legatokaari",
       pt: "Ligadura de expressão (legato)",
       ja: "スラー（レガート）",
-      ko: "이음줄 (레가토)"
+      ko: "이음줄 (레가토)",
+      hu: "Legatoív"
     },
     short: {
       de: "Weich gebunden (Legato)",
@@ -3042,7 +3175,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pehmeästi sitoen (legato)",
       pt: "Notas bem ligadas (legato)",
       ja: "なめらかにつなげて",
-      ko: "부드럽게 이어서 (레가토)"
+      ko: "부드럽게 이어서 (레가토)",
+      hu: "Lágyan összekötve (legato)"
     },
     desc: {
       de: "Bindebogen / Phrasierungsbogen (Bogen über verschiedenen Tonhöhen): Die Töne gehen lückenlos und gesanglich ineinander über (legato).",
@@ -3064,7 +3198,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Legatokaari (kaari erikorkuisten nuottien yli): soita sävelet pehmeästi toisiinsa sitoen, ilman kuuluvaa aukkoa.",
       pt: "Ligadura de expressão (linha curva sobre alturas diferentes): toque as notas bem ligadas, sem interrupção audível (legato).",
       ja: "スラー（高さの違う音符にかかる弧線）：音の間を切らずに、なめらかにつなげて奏でます（レガート）。",
-      ko: "이음줄 / 프레이즈 줄(높이가 다른 음 위의 곡선): 음들이 틈 없이 노래하듯 이어져요(레가토)."
+      ko: "이음줄 / 프레이즈 줄(높이가 다른 음 위의 곡선): 음들이 틈 없이 노래하듯 이어져요(레가토).",
+      hu: "Legatoív / frazeálóív (ív különböző magasságú hangok fölött): a hangok hézag nélkül, énekelve kapcsolódnak egymásba (legato)."
     },
     tip: {
       de: "Merke: Verschiedene Tonhöhen = Bindebogen (legato). Gleiche Tonhöhe = Haltebogen!",
@@ -3086,7 +3221,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sääntö: eri sävelkorkeudet = legatokaari. Sama sävelkorkeus = sidekaari!",
       pt: "Regra: alturas diferentes = ligadura de expressão (legato). Mesma altura = ligadura de prolongamento!",
       ja: "見分け方：違う高さ＝スラー（レガート）、同じ高さ＝タイ！",
-      ko: "기억하세요: 높이가 다른 음 = 이음줄(레가토). 높이가 같은 음 = 붙임줄!"
+      ko: "기억하세요: 높이가 다른 음 = 이음줄(레가토). 높이가 같은 음 = 붙임줄!",
+      hu: "Jegyezd meg: különböző hangmagasság = legatoív. Azonos hangmagasság = átkötés!"
     }
   },
   "tie": {
@@ -3110,7 +3246,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sidekaari",
       pt: "Ligadura de prolongamento",
       ja: "タイ",
-      ko: "붙임줄"
+      ko: "붙임줄",
+      hu: "Átkötés"
     },
     short: {
       de: "Notenwerte addieren (Haltebogen)",
@@ -3132,7 +3269,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Yhdistä aika-arvot (sidekaari)",
       pt: "Somar durações (ligadura de prolongamento)",
       ja: "タイ：音の長さをつなげる",
-      ko: "음길이 더하기 (붙임줄)"
+      ko: "음길이 더하기 (붙임줄)",
+      hu: "Hangértékek összeadása (átkötés)"
     },
     desc: {
       de: "Haltebogen (Bogen zwischen zwei exakt gleichen Tonhöhen): Der zweite Ton wird NICHT neu angeschlagen – beide Notenwerte verschmelzen zu einem langen Ton.",
@@ -3154,7 +3292,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Sidekaari (kaari kahden samankorkuisen nuotin välillä): ÄLÄ soita toista nuottia uudelleen – anna sävelen soida yhteenlasketun ajan.",
       pt: "Ligadura de prolongamento (linha curva entre duas notas de mesma altura): NÃO ataque a segunda nota de novo; sustente pela duração somada.",
       ja: "タイ（同じ高さの2つの音符を結ぶ弧線）：2つ目の音は弾き直さず、合わせた長さだけのばします。",
-      ko: "붙임줄(높이가 똑같은 두 음 사이의 곡선): 두 번째 음은 다시 치지 않아요. 두 음길이가 하나의 긴 음이 돼요."
+      ko: "붙임줄(높이가 똑같은 두 음 사이의 곡선): 두 번째 음은 다시 치지 않아요. 두 음길이가 하나의 긴 음이 돼요.",
+      hu: "Átkötés (ív két pontosan azonos magasságú hang között): a második hangot NEM szólaltatjuk meg újra – a két hangérték egyetlen hosszú hanggá olvad össze."
     },
     tip: {
       de: "Oft über einen Taktstrich hinweg, um lange Töne oder Synkopen zu notieren.",
@@ -3176,7 +3315,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ylittää usein tahtiviivan, kun kirjoitetaan pitkiä säveliä tai synkooppeja.",
       pt: "Costuma atravessar a barra de compasso para escrever notas longas ou síncopes.",
       ja: "小節線をこえる長い音や、シンコペーションを書くときによく使います。",
-      ko: "긴 음이나 당김음을 적으려고 세로줄을 넘어 자주 써요."
+      ko: "긴 음이나 당김음을 적으려고 세로줄을 넘어 자주 써요.",
+      hu: "Gyakran ütemvonalon át, hosszú hangok vagy szinkópák lejegyzésére."
     }
   },
   "trill": {
@@ -3200,7 +3340,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Trilli",
       pt: "Trinado",
       ja: "トリル",
-      ko: "트릴"
+      ko: "트릴",
+      hu: "Trilla"
     },
     short: {
       de: "Schneller Wechsel zum Oberton",
@@ -3222,7 +3363,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Nopea vuorottelu ylemmän sävelen kanssa",
       pt: "Alternância rápida com a nota acima",
       ja: "すぐ上の音と速く交互に",
-      ko: "위 음과 빠르게 번갈아"
+      ko: "위 음과 빠르게 번갈아",
+      hu: "Gyors váltakozás a felső szomszéddal"
     },
     desc: {
       de: "Triller (tr oder tr~~~): Rascher, gleichmäßiger Wechsel zwischen der notierten Hauptnote und der nächsthöheren Tonleiterstufe.",
@@ -3244,7 +3386,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Trilli (tr tai tr   ): nopea, tasainen vuorottelu kirjoitetun sävelen ja sen yläpuolisen asteikkosävelen välillä.",
       pt: "Trinado (tr ou tr   ): alternância rápida e regular entre a nota escrita e o grau da escala logo acima.",
       ja: "トリル（tr、tr~~~）：書かれた音と、音階のすぐ上の音を、速く均等に交互に奏でます。",
-      ko: "트릴(떤꾸밈음, tr 또는 tr~~~): 적힌 음과 음계에서 바로 위의 음을 빠르고 고르게 번갈아 연주해요."
+      ko: "트릴(떤꾸밈음, tr 또는 tr~~~): 적힌 음과 음계에서 바로 위의 음을 빠르고 고르게 번갈아 연주해요.",
+      hu: "Trilla (tr vagy tr~~~): gyors, egyenletes váltakozás a lekottázott főhang és a skála következő, magasabb hangja között."
     },
     tip: {
       de: "Eine Wellenlinie zeigt genau an, wie lange getrillert wird.",
@@ -3266,7 +3409,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Aaltoviiva näyttää tarkasti, kuinka pitkään trilli jatkuu.",
       pt: "A linha ondulada mostra exatamente até onde vai o trinado.",
       ja: "波線は、トリルをどこまで続けるかを示します。",
-      ko: "물결선은 트릴을 얼마나 오래 하는지 정확히 보여 줘요."
+      ko: "물결선은 트릴을 얼마나 오래 하는지 정확히 보여 줘요.",
+      hu: "A hullámvonal pontosan mutatja, meddig tart a trilla."
     }
   },
   "mordent": {
@@ -3290,7 +3434,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Mordentti / ylämordentti",
       pt: "Mordente superior / inferior",
       ja: "モルデント／プラルトリラー",
-      ko: "모르덴트 / 프랄트릴러"
+      ko: "모르덴트 / 프랄트릴러",
+      hu: "Mordent / praller"
     },
     short: {
       de: "Kurzer Wechsel zur Nachbarnote",
@@ -3312,7 +3457,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Nopea vaihto naapurisäveleen",
       pt: "Ornamento rápido com a nota vizinha",
       ja: "隣の音へすばやく1回動く装飾",
-      ko: "옆 음으로 잠깐 갔다 오기"
+      ko: "옆 음으로 잠깐 갔다 오기",
+      hu: "Rövid váltás a szomszéd hangra"
     },
     desc: {
       de: "Pralltriller (ohne Strich: Hauptnote–oberer Nachbar–Hauptnote) und Mordent (mit senkrechtem Strich: Hauptnote–unterer Nachbar–Hauptnote).",
@@ -3334,7 +3480,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ylämordentti (ei pystyviivaa: pääsävel–yläsivusävel–pääsävel) ja alamordentti (pystyviiva: pääsävel–alasivusävel–pääsävel).",
       pt: "Mordente superior (sem traço vertical: principal–superior–principal) e mordente inferior (com traço vertical: principal–inferior–principal).",
       ja: "プラルトリラー（縦線なし）は「主音→上→主音」、モルデント（縦線あり）は「主音→下→主音」と動きます。",
-      ko: "프랄트릴러(세로줄 없음: 본음–위 음–본음)와 모르덴트(잔결꾸밈음, 세로줄 있음: 본음–아래 음–본음)."
+      ko: "프랄트릴러(세로줄 없음: 본음–위 음–본음)와 모르덴트(잔결꾸밈음, 세로줄 있음: 본음–아래 음–본음).",
+      hu: "Praller (vonal nélkül: főhang–felső szomszéd–főhang) és mordent (függőleges vonallal: főhang–alsó szomszéd–főhang)."
     },
     tip: {
       de: "Eselsbrücke: Der Strich geht nach UNTEN durch → unterer Mordent!",
@@ -3356,7 +3503,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Muistikikka: viiva leikkaa ALASPÄIN merkin läpi → alamordentti!",
       pt: "Truque: o traço corta para BAIXO → mordente inferior!",
       ja: "覚え方：縦線が下へ突き抜けている → 下の音へ動くモルデント！",
-      ko: "기억하기: 줄이 아래로 뚫고 지나가면 → 아래 음으로 가는 모르덴트!"
+      ko: "기억하기: 줄이 아래로 뚫고 지나가면 → 아래 음으로 가는 모르덴트!",
+      hu: "Emlékeztető: a vonal LEFELÉ megy át rajta → alsó mordent!"
     }
   },
   "turn": {
@@ -3380,7 +3528,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Gruppetto (kaksoislyönti)",
       pt: "Grupeto",
       ja: "ターン",
-      ko: "돈꾸밈음 (턴)"
+      ko: "돈꾸밈음 (턴)",
+      hu: "Gruppetto (doppelschlag)"
     },
     short: {
       de: "Doppelschlag (um die Note)",
@@ -3402,7 +3551,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Gruppetto (sävelen ympäri)",
       pt: "Grupeto (em torno da nota)",
       ja: "ターン（音のまわりを回る）",
-      ko: "돈꾸밈음 (본음 둘레로)"
+      ko: "돈꾸밈음 (본음 둘레로)",
+      hu: "Gruppetto (a hang körül)"
     },
     desc: {
       de: "Doppelschlag / Gruppetto (liegendes S): Umspielt den Hauptton fließend – oberer Nachbar → Hauptton → unterer Nachbar → Hauptton.",
@@ -3424,7 +3574,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Gruppetto (makaava S): kiertää sulavasti sävelen ympäri – ylempi naapuri → pääsävel → alempi naapuri → pääsävel.",
       pt: "Grupeto (um S deitado): contorna a nota com suavidade: vizinha superior → principal → vizinha inferior → principal.",
       ja: "ターン（横向きのS）：音のまわりをなめらかに回ります。上の音→元の音→下の音→元の音。",
-      ko: "돈꾸밈음 / 그루페토(누운 S): 본음 둘레를 매끄럽게 돌아요. 위 음 → 본음 → 아래 음 → 본음."
+      ko: "돈꾸밈음 / 그루페토(누운 S): 본음 둘레를 매끄럽게 돌아요. 위 음 → 본음 → 아래 음 → 본음.",
+      hu: "Gruppetto / doppelschlag (fekvő S): folyamatosan körülírja a főhangot – felső szomszéd → főhang → alsó szomszéd → főhang."
     },
     tip: {
       de: "Die Kurve des Zeichens malt exakt die Melodielinie: erst hoch, dann runter, zurück.",
@@ -3446,7 +3597,8 @@ const NOTATION_TERMS_I18N = {
       fi: "S-kaari piirtää melodian reitin: ylös, alas ja takaisin.",
       pt: "A curva do S desenha o caminho da melodia: para cima, para baixo e de volta.",
       ja: "S字の曲線が、上がって、下がって、戻る動きをそのまま描いています。",
-      ko: "기호의 곡선이 멜로디의 선을 그대로 그려요. 먼저 위로, 그다음 아래로, 그리고 다시 돌아와요."
+      ko: "기호의 곡선이 멜로디의 선을 그대로 그려요. 먼저 위로, 그다음 아래로, 그리고 다시 돌아와요.",
+      hu: "A jel íve pontosan a dallamvonalat rajzolja: előbb fel, aztán le, majd vissza."
     }
   },
   "grace-note": {
@@ -3470,7 +3622,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Etuhele",
       pt: "Apojatura",
       ja: "前打音",
-      ko: "앞꾸밈음"
+      ko: "앞꾸밈음",
+      hu: "Előke"
     },
     short: {
       de: "Kurzer Vorschlag vor Zielton",
@@ -3492,7 +3645,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Lyhyt etuhele ennen pääsäveltä",
       pt: "Nota ornamental antes da principal",
       ja: "主な音の前の飾りの音",
-      ko: "본음 앞의 짧은 꾸밈음"
+      ko: "본음 앞의 짧은 꾸밈음",
+      hu: "Rövid előke a főhang előtt"
     },
     desc: {
       de: "Vorschlag: Klein gedruckte Verzierungsnote. Mit Querstrich (Acciaccatura) blitzschnell vor/auf dem Schlag; ohne Strich (Appoggiatura) melodiös betont.",
@@ -3514,7 +3668,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Etuhele: pieni koristesävel. Yliviivattu (acciaccatura) soitetaan salamannopeasti; viivaton (appoggiatura) nojaa ilmeikkäästi iskulle.",
       pt: "Pequena nota ornamental. Com traço (acciaccatura, apojatura breve), é tocada muito rápido; sem traço (appoggiatura, apojatura longa), apoia-se com expressão no tempo.",
       ja: "前打音：小さく書かれた飾りの音です。斜線つき（短前打音）はごく短く、斜線なし（長前打音）は拍の上で表情をつけてもたれかかるように奏でます。",
-      ko: "앞꾸밈음: 작게 적힌 꾸밈음이에요. 빗금이 있으면(짧은앞꾸밈음, acciaccatura) 박 앞이나 위에서 번개처럼 짧게, 빗금이 없으면(긴앞꾸밈음, appoggiatura) 노래하듯 강조해요."
+      ko: "앞꾸밈음: 작게 적힌 꾸밈음이에요. 빗금이 있으면(짧은앞꾸밈음, acciaccatura) 박 앞이나 위에서 번개처럼 짧게, 빗금이 없으면(긴앞꾸밈음, appoggiatura) 노래하듯 강조해요.",
+      hu: "Előke: kisebb kottafejjel írt díszítőhang. Áthúzva (acciaccatura) villámgyors, az ütés előtt vagy az ütésen; áthúzás nélkül (appoggiatura) dallamos és hangsúlyos."
     },
     tip: {
       de: "Der kleine Vorschlag zählt nicht extra zur Taktlänge – er „leiht“ sich seine Zeit.",
@@ -3536,7 +3691,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Etuheleet eivät lisää tahtiin iskuja – ne lainaavat aikaa.",
       pt: "A apojatura não soma tempos ao compasso: ela toma emprestado o tempo da nota vizinha.",
       ja: "前打音で小節の拍は増えません。まわりの音から時間を借ります。",
-      ko: "작은 앞꾸밈음은 마디의 길이에 따로 넣지 않아요. 시간을 ‘빌려’ 써요."
+      ko: "작은 앞꾸밈음은 마디의 길이에 따로 넣지 않아요. 시간을 ‘빌려’ 써요.",
+      hu: "A kis előke nem számít külön az ütem hosszába – „kölcsönveszi” az idejét."
     }
   },
   "arpeggio": {
@@ -3560,7 +3716,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Vyörytä soinnun sävelet peräkkäin",
       pt: "Tocar o acorde nota por nota",
       ja: "和音の音を順に鳴らす",
-      ko: "화음을 펼쳐서 굴리기"
+      ko: "화음을 펼쳐서 굴리기",
+      hu: "Akkord hangjai egymás után"
     },
     desc: {
       de: "Arpeggio (senkrechte Wellenlinie vor einem Akkord): Die Töne klingen rasch nacheinander (standardmäßig von unten nach oben) statt exakt gleichzeitig – wie auf einer Harfe.",
@@ -3582,7 +3739,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Arpeggio (pystysuora aaltoviiva ennen sointua): vyörytä soinnun sävelet nopeasti peräkkäin (yleensä alhaalta ylös), kuin harpulla.",
       pt: "Arpejo (linha ondulada vertical antes de um acorde): toque as notas do acorde rapidamente uma depois da outra (em geral de baixo para cima), como na harpa.",
       ja: "アルペジオ（和音の前の縦の波線）：和音の音を、ハープのようにすばやく順番に鳴らします（ふつうは下から上へ）。",
-      ko: "아르페지오(화음 앞의 세로 물결선): 음들을 정확히 동시에 내지 않고 재빨리 차례로(보통 아래에서 위로) 내요. 하프처럼요."
+      ko: "아르페지오(화음 앞의 세로 물결선): 음들을 정확히 동시에 내지 않고 재빨리 차례로(보통 아래에서 위로) 내요. 하프처럼요.",
+      hu: "Arpeggio (függőleges hullámvonal az akkord előtt): a hangok nem pontosan egyszerre, hanem gyorsan egymás után szólnak (alapesetben alulról felfelé) – mint a hárfán."
     },
     tip: {
       de: "Zeigt ein Pfeil nach unten, wird der Akkord von oben nach unten abgerollt.",
@@ -3604,7 +3762,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Alaspäin osoittava nuoli aaltoviivassa vyöryttää soinnun ylhäältä alas.",
       pt: "Uma seta para baixo na linha ondulada inverte a direção: de cima para baixo.",
       ja: "波線に下向きの矢印があれば、上から下へ鳴らします。",
-      ko: "화살표가 아래를 가리키면 위에서 아래로 굴려요."
+      ko: "화살표가 아래를 가리키면 위에서 아래로 굴려요.",
+      hu: "Ha a nyíl lefelé mutat, az akkordot felülről lefelé bontjuk fel."
     }
   },
   "glissando": {
@@ -3628,7 +3787,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Liu’u saumattomasti kohdesäveleen",
       pt: "Deslizar até a nota de chegada",
       ja: "目標の音まで滑るように",
-      ko: "목표 음까지 미끄러지듯"
+      ko: "목표 음까지 미끄러지듯",
+      hu: "Folyamatos siklás a célhangig"
     },
     desc: {
       de: "Glissando (schräge Linie/Welle mit „gliss.“): Schnelles Gleiten über alle dazwischenliegenden Töne hinweg bis zur Zielnote.",
@@ -3650,7 +3810,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Glissando (vino viiva tai aalto ja ”gliss.”): nopea liuku kaikkien sävelten yli lähtösävelestä kohdesäveleen.",
       pt: "Glissando (linha reta ou ondulada com “gliss.”): deslize rápido por todas as alturas entre o início e o fim.",
       ja: "グリッサンド（斜めの線か波線と「gliss.」）：始めの音から終わりの音まで、間の音を通りながらすばやく滑ります。",
-      ko: "글리산도(‘gliss.’가 적힌 비스듬한 선이나 물결선): 사이에 있는 모든 음을 지나 목표 음까지 빠르게 미끄러져요."
+      ko: "글리산도(‘gliss.’가 적힌 비스듬한 선이나 물결선): 사이에 있는 모든 음을 지나 목표 음까지 빠르게 미끄러져요.",
+      hu: "Glissando (ferde vonal vagy hullám „gliss.” felirattal): gyors siklás az összes közbeeső hangon át a célhangig."
     },
     tip: {
       de: "Auf Posaune/Geige stufenlos, auf Klavier/Harfe als rascher Tasten- oder Saitenlauf.",
@@ -3672,7 +3833,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pasuunalla ja viululla portaaton; pianolla ja harpulla nopea pyyhkäisy koskettimien tai kielten yli.",
       pt: "Contínuo no trombone e no violino; no piano e na harpa, uma passada rápida por teclas ou cordas.",
       ja: "トロンボーンやヴァイオリンでは切れ目なく、ピアノやハープでは鍵盤や弦の上をすばやく滑らせます。",
-      ko: "트롬본과 바이올린은 끊김 없이, 피아노와 하프는 건반이나 줄을 재빨리 훑어서 연주해요."
+      ko: "트롬본과 바이올린은 끊김 없이, 피아노와 하프는 건반이나 줄을 재빨리 훑어서 연주해요.",
+      hu: "Harsonán és hegedűn fokozatmentes, zongorán és hárfán gyors futam a billentyűkön vagy a húrokon."
     }
   },
   "tremolo": {
@@ -3696,7 +3858,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyvin nopea toisto / väreily",
       pt: "Repetição muito rápida / tremular",
       ja: "細かく速い反復",
-      ko: "아주 빠르게 되풀이하기"
+      ko: "아주 빠르게 되풀이하기",
+      hu: "Nagyon gyors hangismétlés"
     },
     desc: {
       de: "Tremolo (schräge Balken am Notenhals oder zwischen 2 Tönen): Flirrend schnelle Wiederholung eines Tons oder Wechsels zwischen zwei Tönen.",
@@ -3718,7 +3881,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tremolo (vinot palkit nuotin varressa tai kahden nuotin välissä): yhden sävelen väreilevä, nopea toisto tai kahden sävelen nopea vuorottelu.",
       pt: "Tremolo (traços inclinados na haste ou entre duas notas): repetição rápida e vibrante de uma nota ou alternância entre duas.",
       ja: "トレモロ（符尾の斜線、または2つの音符の間の斜線）：1つの音を細かく速く反復するか、2つの音をすばやく交互に奏でます。",
-      ko: "트레몰로(음표 기둥이나 두 음 사이의 빗금): 한 음을 떨리듯 빠르게 되풀이하거나 두 음을 빠르게 번갈아 연주해요."
+      ko: "트레몰로(음표 기둥이나 두 음 사이의 빗금): 한 음을 떨리듯 빠르게 되풀이하거나 두 음을 빠르게 번갈아 연주해요.",
+      hu: "Tremolo (ferde gerendák a hangszáron vagy két hang között): egy hang vibrálóan gyors ismétlése vagy két hang gyors váltogatása."
     },
     tip: {
       de: "Drei Balken bedeuten meist „so schnell und flirrend wie möglich“ (unmeasured tremolo).",
@@ -3740,7 +3904,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kolme viivaa tarkoittaa yleensä ”niin nopeasti ja väreilevästi kuin mahdollista” (ilman laskettua rytmiä).",
       pt: "Três traços geralmente significam “o mais rápido e vibrante possível” (sem medida exata).",
       ja: "斜線3本は、たいてい「できるだけ速く細かく」という意味です（回数は決めません）。",
-      ko: "빗금이 세 개면 대개 ‘될 수 있는 대로 빠르게 떨듯이’라는 뜻이에요."
+      ko: "빗금이 세 개면 대개 ‘될 수 있는 대로 빠르게 떨듯이’라는 뜻이에요.",
+      hu: "A három gerenda többnyire azt jelenti: „a lehető leggyorsabban, vibrálva” (nem kimért tremolo)."
     }
   },
   "octave-8va": {
@@ -3764,7 +3929,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Soita oktaavia ylempää",
       pt: "Tocar uma oitava acima",
       ja: "1オクターブ高く",
-      ko: "한 옥타브 높게"
+      ko: "한 옥타브 높게",
+      hu: "Egy oktávval magasabban"
     },
     desc: {
       de: "Ottava alta (8va ---- über dem System): Alle Noten unter der gestrichelten Linie klingen eine volle Oktave höher als notiert – spart unlesbare Hilfslinien!",
@@ -3786,7 +3952,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ottava alta (8va ---- viivaston yläpuolella): soita kaikki katkoviivan alla olevat nuotit oktaavia ylempää – säästää monta apuviivaa.",
       pt: "Ottava alta (8va ---- acima do pentagrama): toque todas as notas sob a linha tracejada uma oitava acima. Evita muitas linhas suplementares.",
       ja: "オッターヴァ・アルタ（五線の上の8va ----）：破線の範囲のすべての音を、1オクターブ高く奏でます。加線が増えるのを防げます。",
-      ko: "오타바 알타(오선 위의 8va ----): 점선 아래의 모든 음을 적힌 것보다 한 옥타브 높게 연주해요. 읽기 힘든 덧줄을 줄여 줘요!"
+      ko: "오타바 알타(오선 위의 8va ----): 점선 아래의 모든 음을 적힌 것보다 한 옥타브 높게 연주해요. 읽기 힘든 덧줄을 줄여 줘요!",
+      hu: "Ottava alta (8va ---- a vonalrendszer fölött): a szaggatott vonal alatti minden hang egy teljes oktávval magasabban szól a leírtnál – megspórolja az olvashatatlan pótvonalakat!"
     },
     tip: {
       de: "Am Ende der Klammer – oder beim Wort „loco“ – spielt man wieder normal wie notiert.",
@@ -3808,7 +3975,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kun katkoviiva päättyy – tai nuotissa lukee ”loco” – palaa kirjoitettuun korkeuteen.",
       pt: "Quando a linha termina, ou aparece “loco”, volte à altura escrita.",
       ja: "破線が終わるか「loco」が出てきたら、書かれた高さに戻ります。",
-      ko: "점선이 끝나거나 ‘loco’가 나오면 다시 적힌 대로 연주해요."
+      ko: "점선이 끝나거나 ‘loco’가 나오면 다시 적힌 대로 연주해요.",
+      hu: "A kapocs végén – vagy a „loco” szónál – újra úgy játszunk, ahogy le van írva."
     }
   },
   "octave-8vb": {
@@ -3832,7 +4000,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Soita oktaavia alempaa",
       pt: "Tocar uma oitava abaixo",
       ja: "1オクターブ低く",
-      ko: "한 옥타브 낮게"
+      ko: "한 옥타브 낮게",
+      hu: "Egy oktávval mélyebben"
     },
     desc: {
       de: "Ottava bassa (8vb ---- unter dem System): Alle Noten über der gestrichelten Linie klingen eine volle Oktave tiefer. „loco“ hebt die Versetzung wieder auf.",
@@ -3854,7 +4023,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ottava bassa (8vb ---- viivaston alapuolella): soita merkityt nuotit oktaavia alempaa. ”loco” kumoaa siirron.",
       pt: "Ottava bassa (8vb ---- abaixo do pentagrama): toque as notas marcadas uma oitava abaixo. “loco” cancela a mudança.",
       ja: "オッターヴァ・バッサ（五線の下の8vb ----）：範囲のすべての音を、1オクターブ低く奏でます。「loco」で元に戻ります。",
-      ko: "오타바 바사(오선 아래의 8vb ----): 점선 위의 모든 음을 한 옥타브 낮게 연주해요. ‘loco’가 나오면 원래대로 돌아가요."
+      ko: "오타바 바사(오선 아래의 8vb ----): 점선 위의 모든 음을 한 옥타브 낮게 연주해요. ‘loco’가 나오면 원래대로 돌아가요.",
+      hu: "Ottava bassa (8vb ---- a vonalrendszer alatt): a szaggatott vonal fölötti minden hang egy teljes oktávval mélyebben szól. A „loco” feloldja az áthelyezést."
     },
     tip: {
       de: "Merke: a = alta (oben), b = bassa (unten).",
@@ -3876,7 +4046,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Helppo muistaa: a = alta (yllä), b = bassa (alla).",
       pt: "Fácil de lembrar: a = alta (acima), b = bassa (abaixo).",
       ja: "覚え方：a＝alta（上）、b＝bassa（下）。",
-      ko: "기억하세요: a = alta(위), b = bassa(아래)."
+      ko: "기억하세요: a = alta(위), b = bassa(아래).",
+      hu: "Jegyezd meg: a = alta (fent), b = bassa (lent)."
     }
   },
   "pedal": {
@@ -3900,7 +4071,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pedaalimerkki",
       pt: "Sinal de pedal",
       ja: "ペダル記号",
-      ko: "페달 기호"
+      ko: "페달 기호",
+      hu: "Pedáljelek"
     },
     short: {
       de: "Klavier-Haltepedal treten / lösen",
@@ -3922,7 +4094,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Paina ja vapauta kaikupedaali",
       pt: "Pisar e soltar o pedal de sustentação",
       ja: "ダンパーペダルを踏む・離す",
-      ko: "피아노 오른쪽 페달 밟기 / 떼기"
+      ko: "피아노 오른쪽 페달 밟기 / 떼기",
+      hu: "A zengetőpedál lenyomása / felengedése"
     },
     desc: {
       de: "Ped. (Haltepedal drücken) bis * (Pedal loslassen) – modern auch als eckige Linie mit Kerbe für den Pedalwechsel.",
@@ -3944,7 +4117,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ped. (paina kaikupedaali) aina merkkiin * (vapauta pedaali) asti – voidaan merkitä myös vaakaviivalla, jossa lovet näyttävät pedaalin vaihdot.",
       pt: "Ped. (pisar no pedal de sustentação) até * (soltar o pedal). Também se escreve como colchete horizontal com recortes para as trocas de pedal.",
       ja: "Ped.（ダンパーペダルを踏む）から*（離す）まで。踏み替えの切れ込みが入った横線で書かれることもあります。",
-      ko: "Ped.(페달 밟기)부터 *(페달 떼기)까지예요. 요즘은 페달을 바꿔 밟는 곳에 홈이 있는 꺾은 선으로도 적어요."
+      ko: "Ped.(페달 밟기)부터 *(페달 떼기)까지예요. 요즘은 페달을 바꿔 밟는 곳에 홈이 있는 꺾은 선으로도 적어요.",
+      hu: "Ped. (zengetőpedál lenyomása) és * (pedál felengedése) – ma szögletes vonallal is jelölik, bevágással a pedálváltásnál."
     },
     tip: {
       de: "Ohne Pedalwechsel verschwimmen verschiedene Harmonien ineinander.",
@@ -3966,7 +4140,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kun vaihdat pedaalin jokaisella uudella harmonialla, soinnut pysyvät selkeinä ja puhtaina.",
       pt: "Trocar o pedal a cada nova harmonia mantém os acordes claros e limpos.",
       ja: "和音が変わるたびに踏み替えると、響きが濁りません。",
-      ko: "페달을 바꿔 밟지 않으면 서로 다른 화음이 섞여 흐려져요."
+      ko: "페달을 바꿔 밟지 않으면 서로 다른 화음이 섞여 흐려져요.",
+      hu: "Pedálváltás nélkül a különböző harmóniák összemosódnak."
     }
   },
   "pizzicato": {
@@ -3990,7 +4165,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Näppäile kieliä (jousen sijaan)",
       pt: "Beliscar as cordas (sem arco)",
       ja: "弦を指ではじく（弓を使わない）",
-      ko: "줄을 손가락으로 뜯기"
+      ko: "줄을 손가락으로 뜯기",
+      hu: "Húrok pengetése (vonó nélkül)"
     },
     desc: {
       de: "Pizzicato (pizz.): Streichinstrumente zupfen die Saiten mit den Fingern statt mit dem Bogen. Das Wort „arco“ bedeutet: wieder mit dem Bogen streichen!",
@@ -4012,7 +4188,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pizzicato (pizz.): jousisoittajat näppäilevät kieliä sormilla. ”arco” kehottaa palaamaan jousella soittoon.",
       pt: "Pizzicato (pizz.): nos instrumentos de arco, as cordas são beliscadas com os dedos. “arco” indica voltar a tocar com o arco.",
       ja: "ピッツィカート（pizz.）：弦楽器で、弦を指ではじきます。「arco」が出てきたら、弓に戻ります。",
-      ko: "피치카토(pizz.): 현악기에서 활 대신 손가락으로 줄을 뜯어요. ‘arco’가 나오면 다시 활로 연주해요!"
+      ko: "피치카토(pizz.): 현악기에서 활 대신 손가락으로 줄을 뜯어요. ‘arco’가 나오면 다시 활로 연주해요!",
+      hu: "Pizzicato (pizz.): a vonósok vonó helyett ujjal pengetik a húrokat. Az „arco” szó jelentése: újra vonóval!"
     },
     tip: {
       de: "Merkpaar: pizz. = zupfen ↔ arco = Bogen.",
@@ -4034,7 +4211,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tärkeä pari: pizz. = näppäillen ↔ arco = jousella.",
       pt: "Par importante: pizz. = beliscar ↔ arco = com arco.",
       ja: "覚えたい組み合わせ：pizz.＝はじく ↔ arco＝弓で。",
-      ko: "짝으로 기억하기: pizz. = 뜯기 ↔ arco = 활."
+      ko: "짝으로 기억하기: pizz. = 뜯기 ↔ arco = 활.",
+      hu: "Szópár: pizz. = pengetve ↔ arco = vonóval."
     }
   },
   "con-sordino": {
@@ -4058,7 +4236,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Soita sordiinolla",
       pt: "Tocar com surdina",
       ja: "弱音器を付けて",
-      ko: "약음기를 끼고"
+      ko: "약음기를 끼고",
+      hu: "Játék hangfogóval"
     },
     desc: {
       de: "Con sordino (con sord.): Mit Dämpfer auf Steg (Streicher) oder im Schalltrichter (Blechbläser) – weicher, samtiger Klang. Aufhebung: senza sordino.",
@@ -4080,7 +4259,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Con sordino (con sord.): aseta sordiino, joka pehmentää ja värittää sointia (jouset tai vasket). ”senza sordino” kumoaa sen.",
       pt: "Con sordino (con sord.): use a surdina para suavizar e colorir o som (cordas ou metais). “senza sordino” cancela.",
       ja: "コン・ソルディーノ（con sord.）：弦楽器や金管楽器に弱音器を付け、音をやわらかく変化させます。「senza sordino」で外します。",
-      ko: "콘 소르디노(con sord.): 현악기는 줄받침에, 금관악기는 나팔에 약음기를 끼워요. 부드럽고 벨벳 같은 소리예요. 끝낼 때: senza sordino."
+      ko: "콘 소르디노(con sord.): 현악기는 줄받침에, 금관악기는 나팔에 약음기를 끼워요. 부드럽고 벨벳 같은 소리예요. 끝낼 때: senza sordino.",
+      hu: "Con sordino (con sord.): hangfogóval a húrlábon (vonósok) vagy a tölcsérben (rézfúvósok) – lágyabb, bársonyosabb hangzás. Feloldása: senza sordino."
     },
     tip: {
       de: "con = mit, senza = ohne.",
@@ -4102,7 +4282,8 @@ const NOTATION_TERMS_I18N = {
       fi: "con = kanssa, senza = ilman.",
       pt: "con = com, senza = sem.",
       ja: "con＝〜を付けて、senza＝〜なしで。",
-      ko: "con = 함께, senza = 없이."
+      ko: "con = 함께, senza = 없이.",
+      hu: "con = -val/-vel, senza = nélkül."
     }
   },
   "tutti-solo": {
@@ -4126,7 +4307,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kaikki yhdessä vai yksi soittaja",
       pt: "Todos juntos ou uma só voz",
       ja: "全員で／1人で",
-      ko: "다 함께와 한 사람만"
+      ko: "다 함께와 한 사람만",
+      hu: "Mindenki együtt vagy egyetlen szólam"
     },
     desc: {
       de: "Solo = eine einzelne Stimme tritt hervor; Tutti = das ganze Ensemble/Orchester spielt wieder zusammen. Divisi (div.) teilt eine Gruppe auf mehrere Stimmen auf (Aufhebung: unis.).",
@@ -4148,7 +4330,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Solo = yksi soittaja on esillä; tutti = koko yhtye soittaa taas yhdessä. Divisi (div.) jakaa soitinryhmän useaan stemmaan (kumotaan merkinnällä unis.).",
       pt: "Solo = uma pessoa conduz; Tutti = todo o conjunto volta a tocar junto. Divisi (div.) divide um naipe em várias vozes (cancelado por unis.).",
       ja: "ソロ＝1人が主役になります。トゥッティ＝全員で再び演奏します。ディヴィジ（div.）では、パートがいくつかに分かれます（unis.で元に戻ります）。",
-      ko: "솔로 = 한 성부가 앞으로 나서요. 투티 = 합주단이나 오케스트라 전체가 다시 함께 연주해요. 디비지(div.)는 한 무리를 여러 성부로 나눠요(끝낼 때: unis.)."
+      ko: "솔로 = 한 성부가 앞으로 나서요. 투티 = 합주단이나 오케스트라 전체가 다시 함께 연주해요. 디비지(div.)는 한 무리를 여러 성부로 나눠요(끝낼 때: unis.).",
+      hu: "Solo = egyetlen szólam lép előtérbe; tutti = az egész együttes vagy zenekar újra együtt játszik. A divisi (div.) több szólamra osztja a csoportot (feloldása: unis.)."
     },
     tip: {
       de: "Tutti bedeutet wörtlich „alle“.",
@@ -4170,7 +4353,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tutti tarkoittaa italiaksi kirjaimellisesti ”kaikki”.",
       pt: "Tutti significa literalmente “todos” em italiano.",
       ja: "トゥッティは、イタリア語で「全員」という意味です。",
-      ko: "투티는 이탈리아어로 ‘모두’라는 뜻이에요."
+      ko: "투티는 이탈리아어로 ‘모두’라는 뜻이에요.",
+      hu: "A tutti szó szerint azt jelenti: „mindenki”."
     }
   },
   "attacca": {
@@ -4194,7 +4378,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Jatka suoraan ilman taukoa",
       pt: "Seguir direto (sem pausa)",
       ja: "休まずすぐ次へ",
-      ko: "쉬지 않고 바로 이어서"
+      ko: "쉬지 않고 바로 이어서",
+      hu: "Szünet nélkül tovább"
     },
     desc: {
       de: "Attacca (am Ende eines Satzes oder Abschnitts): Der nächste Satz beginnt unmittelbar ohne Unterbrechung.",
@@ -4216,7 +4401,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Attacca (osan tai jakson lopussa): siirry seuraavaan osaan suoraan ilman taukoa.",
       pt: "Attacca (no fim de um movimento ou seção): comece o movimento seguinte imediatamente, sem pausa.",
       ja: "アタッカ（楽章や部分の終わり）：間を置かずに、すぐ次の楽章へ進みます。",
-      ko: "아타카(악장이나 부분의 끝): 다음 악장이 끊김 없이 바로 시작돼요."
+      ko: "아타카(악장이나 부분의 끝): 다음 악장이 끊김 없이 바로 시작돼요.",
+      hu: "Attacca (egy tétel vagy szakasz végén): a következő tétel közvetlenül, megszakítás nélkül kezdődik."
     },
     tip: {
       de: "Verhindert Applaus- oder Atempausen zwischen eng verbundenen Sätzen.",
@@ -4238,7 +4424,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pitää dramaattisen jännitteen katkeamattomana osien välillä.",
       pt: "Mantém a tensão entre movimentos ligados.",
       ja: "続く楽章の間で、劇的な緊張を途切れさせません。",
-      ko: "서로 이어진 악장 사이에 박수나 쉼이 끼어들지 않게 해요."
+      ko: "서로 이어진 악장 사이에 박수나 쉼이 끼어들지 않게 해요.",
+      hu: "Megakadályozza a tapsot vagy a szünetet a szorosan összetartozó tételek között."
     }
   },
   "simile": {
@@ -4262,7 +4449,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Jatka samalla tavalla",
       pt: "Continuar do mesmo modo",
       ja: "同じように続けて",
-      ko: "같은 방식으로 계속"
+      ko: "같은 방식으로 계속",
+      hu: "Folytatás ugyanígy"
     },
     desc: {
       de: "Simile (sim.): Behalte die gerade eingeführte Spielweise (z. B. Staccato, Pedalwechsel oder Bogenmuster) weiter bei, auch wenn sie nicht mehr über jeder Note steht.",
@@ -4284,7 +4472,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Simile (sim.): jatka samaa artikulaatiota, pedaalin käyttöä tai kuviota, vaikka merkintöjä ei enää painetakaan nuottiin.",
       pt: "Simile (sim.): continue com a articulação, o pedal ou o padrão que acabou de aparecer, mesmo que os sinais não sejam mais escritos.",
       ja: "シーミレ（sim.）：記号が書かれなくなっても、それまでの奏法、ペダル、音型を同じように続けます。",
-      ko: "시밀레(sim.): 앞에서 보여 준 주법(예: 스타카토, 페달, 활 쓰기)을 음표마다 적혀 있지 않아도 계속 이어 가요."
+      ko: "시밀레(sim.): 앞에서 보여 준 주법(예: 스타카토, 페달, 활 쓰기)을 음표마다 적혀 있지 않아도 계속 이어 가요.",
+      hu: "Simile (sim.): tartsd meg az imént bevezetett játékmódot (pl. staccato, pedálváltás vagy vonásnem), akkor is, ha már nem áll ott minden hang fölött."
     },
     tip: {
       de: "Hält das Notenbild sauber und übersichtlich!",
@@ -4306,7 +4495,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pitää nuottikuvan siistinä!",
       pt: "Deixa a partitura limpa e organizada!",
       ja: "楽譜がすっきりして読みやすくなります！",
-      ko: "덕분에 악보가 깔끔하고 보기 쉬워요!"
+      ko: "덕분에 악보가 깔끔하고 보기 쉬워요!",
+      hu: "Tisztán és áttekinthetően tartja a kottát!"
     }
   },
 
@@ -4332,7 +4522,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kertausmerkit",
       pt: "Ritornelo",
       ja: "反復記号（リピート）",
-      ko: "도돌이표"
+      ko: "도돌이표",
+      hu: "Ismétlőjel"
     },
     short: {
       de: "Abschnitt wiederholen",
@@ -4354,7 +4545,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kertaa jakso",
       pt: "Repetir a seção",
       ja: "その部分を繰り返す",
-      ko: "그 부분을 되풀이하기"
+      ko: "그 부분을 되풀이하기",
+      hu: "A szakasz ismétlése"
     },
     desc: {
       de: "Wiederholungszeichen (Doppelstrich mit 2 Punkten |: … :|): Beim Erreichen von :| springst du zurück zum öffnenden |: (oder ganz an den Anfang, wenn keins steht).",
@@ -4376,7 +4568,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kertausmerkit (tahtiviiva ja kaksi pistettä |: … :|): kun tulet merkkiin :|, palaa alkumerkkiin |: (tai aivan alkuun, jos sitä ei ole).",
       pt: "Ritornelo (barra dupla com dois pontos |:\u00a0…\u00a0:|): ao chegar em :|, volte ao |: de abertura (ou ao início da peça, se não houver nenhum).",
       ja: "反復記号（点が2つ付いた複縦線 |: … :|）：:| まで来たら、|: に戻ります（なければ曲の始めへ）。",
-      ko: "도돌이표(점 2개가 있는 겹세로줄 |: … :|): :|에 닿으면 앞의 |:로 돌아가요(없으면 맨 처음으로 가요)."
+      ko: "도돌이표(점 2개가 있는 겹세로줄 |: … :|): :|에 닿으면 앞의 |:로 돌아가요(없으면 맨 처음으로 가요).",
+      hu: "Ismétlőjel (kettős vonal 2 ponttal |: … :|): a :| jelhez érve visszaugrasz a nyitó |: jelhez (vagy egészen az elejére, ha nincs ilyen)."
     },
     tip: {
       de: "Die Punkte zeigen immer in Richtung des zu wiederholenden Abschnitts!",
@@ -4398,7 +4591,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kaksi pistettä osoittavat aina sisäänpäin, kerrattavaa jaksoa kohti!",
       pt: "Os dois pontos sempre ficam virados para dentro, para a seção repetida!",
       ja: "2つの点は、いつも繰り返す部分の内側を向いています！",
-      ko: "점은 언제나 되풀이할 부분 쪽을 향해요!"
+      ko: "점은 언제나 되풀이할 부분 쪽을 향해요!",
+      hu: "A pontok mindig az ismétlendő szakasz felé mutatnak!"
     }
   },
   "volta-brackets": {
@@ -4422,7 +4616,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Maalimerkinnät",
       pt: "Casas de repetição",
       ja: "1番括弧・2番括弧",
-      ko: "도돌이 괄호"
+      ko: "도돌이 괄호",
+      hu: "Prima és seconda volta"
     },
     short: {
       de: "1. & 2. Durchgang (Klammern)",
@@ -4444,7 +4639,8 @@ const NOTATION_TERMS_I18N = {
       fi: "1. ja 2. maali",
       pt: "1ª e 2ª casas (repetição)",
       ja: "1番括弧・2番括弧",
-      ko: "1번과 2번 괄호"
+      ko: "1번과 2번 괄호",
+      hu: "1. és 2. befejezés (kapuk)"
     },
     desc: {
       de: "Voltenklammern (1. und 2. Haus): Im ersten Durchgang spielst du Klammer 1 und wiederholst; im zweiten Durchgang überspringst du Klammer 1 komplett und gehst direkt in Klammer 2.",
@@ -4466,7 +4662,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Maalit (1. ja 2. maali): soita ensimmäisellä kerralla 1. maali ja kertaa; toisella kerralla ohita 1. maali kokonaan ja hyppää suoraan 2. maaliin.",
       pt: "Casas 1 e 2: na primeira vez, toque a casa 1 e repita; na segunda vez, pule toda a casa 1 e vá direto para a casa 2.",
       ja: "1番括弧と2番括弧：1回目は1番括弧を演奏して戻ります。2回目は1番括弧を飛ばして、そのまま2番括弧へ進みます。",
-      ko: "도돌이 괄호(1번과 2번): 처음에는 1번 괄호를 연주하고 되돌아가요. 두 번째에는 1번 괄호를 통째로 건너뛰고 바로 2번 괄호로 가요."
+      ko: "도돌이 괄호(1번과 2번): 처음에는 1번 괄호를 연주하고 되돌아가요. 두 번째에는 1번 괄호를 통째로 건너뛰고 바로 2번 괄호로 가요.",
+      hu: "Prima és seconda volta (1. és 2. kapu): elsőre az 1. kaput játszod, és ismételsz; másodjára az 1. kaput teljesen átugrod, és közvetlenül a 2. kapura mész."
     },
     tip: {
       de: "Klassischer Ablauf: A → B (1.) → A → C (2.).",
@@ -4488,7 +4685,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tyypillinen reitti: A → B (1.) → A → C (2.).",
       pt: "Caminho clássico: A → B (1ª) → A → C (2ª).",
       ja: "よくある順番：A → B（1番）→ A → C（2番）。",
-      ko: "전형적인 순서: A → B (1번) → A → C (2번)."
+      ko: "전형적인 순서: A → B (1번) → A → C (2번).",
+      hu: "Klasszikus menete: A → B (1.) → A → C (2.)."
     }
   },
   "double-barline": {
@@ -4512,7 +4710,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kaksoistahtiviiva",
       pt: "Barra dupla",
       ja: "複縦線",
-      ko: "겹세로줄"
+      ko: "겹세로줄",
+      hu: "Kettős ütemvonal"
     },
     short: {
       de: "Neuer Formabschnitt beginnt",
@@ -4534,7 +4733,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Uusi jakso alkaa",
       pt: "Começa uma nova seção",
       ja: "部分の区切り",
-      ko: "새로운 부분의 시작"
+      ko: "새로운 부분의 시작",
+      hu: "Új formai szakasz kezdődik"
     },
     desc: {
       de: "Doppelstrich (zwei gleich dünne Linien ||): Gliedert das Stück optisch in neue Formteile, Tonart- oder Taktwechsel – beendet das Stück aber NICHT.",
@@ -4556,7 +4756,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kaksoistahtiviiva (kaksi ohutta viivaa ||): erottaa jaksot, sävellajin tai tahtilajin vaihdokset – EI päätä kappaletta.",
       pt: "Barra dupla (duas linhas finas ||): separa visualmente seções, mudanças de tonalidade ou de compasso. NÃO encerra a peça.",
       ja: "複縦線（細い線2本 ||）：曲の部分、調、拍子が変わるところを示します。曲の終わりではありません。",
-      ko: "겹세로줄(굵기가 같은 가는 줄 두 개 ||): 새로운 부분, 조나 박자가 바뀌는 곳을 눈에 띄게 나눠요. 하지만 곡이 끝나는 것은 아니에요."
+      ko: "겹세로줄(굵기가 같은 가는 줄 두 개 ||): 새로운 부분, 조나 박자가 바뀌는 곳을 눈에 띄게 나눠요. 하지만 곡이 끝나는 것은 아니에요.",
+      hu: "Kettős ütemvonal (két egyforma vékony vonal ||): szemmel láthatóan új formarészekre, hangnem- vagy ütemváltásokra tagolja a darabot – de NEM fejezi be."
     },
     tip: {
       de: "Dünn + dünn = neuer Abschnitt; dünn + DICK = Schlussstrich!",
@@ -4578,7 +4779,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ohut + ohut = uusi jakso; ohut + PAKSU = lopullinen loppu!",
       pt: "Fina + fina = nova seção; fina + GROSSA = fim!",
       ja: "細い＋細い＝部分の区切り、細い＋太い＝終わり！",
-      ko: "가는 줄 + 가는 줄 = 새로운 부분, 가는 줄 + 굵은 줄 = 끝세로줄!"
+      ko: "가는 줄 + 가는 줄 = 새로운 부분, 가는 줄 + 굵은 줄 = 끝세로줄!",
+      hu: "Vékony + vékony = új szakasz; vékony + VASTAG = záróvonal!"
     }
   },
   "final-barline": {
@@ -4602,7 +4804,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Loppuviiva",
       pt: "Barra final",
       ja: "終止線",
-      ko: "끝세로줄"
+      ko: "끝세로줄",
+      hu: "Záróvonal"
     },
     short: {
       de: "Endgültiges Stückende",
@@ -4624,7 +4827,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kappaleen lopullinen loppu",
       pt: "Fim definitivo da peça",
       ja: "曲の終わり",
-      ko: "곡의 완전한 끝"
+      ko: "곡의 완전한 끝",
+      hu: "A darab végleges vége"
     },
     desc: {
       de: "Schlussstrich (dünne Linie + dicke Linie): Zeigt eindeutig das vollständige Ende eines Stückes oder Satzes an.",
@@ -4646,7 +4850,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Loppuviiva (ohut viiva + paksu viiva): merkitsee yksiselitteisesti kappaleen tai osan päättymisen.",
       pt: "Barra final (uma linha fina + uma grossa): marca de forma inequívoca o fim completo de uma peça ou de um movimento.",
       ja: "終止線（細い線と太い線）：曲や楽章の完全な終わりを示します。",
-      ko: "끝세로줄(가는 줄 + 굵은 줄): 곡이나 악장이 완전히 끝났음을 분명히 보여 줘요."
+      ko: "끝세로줄(가는 줄 + 굵은 줄): 곡이나 악장이 완전히 끝났음을 분명히 보여 줘요.",
+      hu: "Záróvonal (vékony + vastag vonal): egyértelműen jelzi egy darab vagy tétel teljes végét."
     },
     tip: {
       de: "Keine Punkte dran → einfach zu Ende (nicht wiederholen).",
@@ -4668,7 +4873,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Ei pisteitä → yksinkertaisesti loppu (ei kertausta).",
       pt: "Sem pontos ao lado → simplesmente acabou (sem repetição).",
       ja: "点が付いていない → 繰り返さずに終わりです。",
-      ko: "점이 없으면 → 그대로 끝이에요(되풀이하지 않아요)."
+      ko: "점이 없으면 → 그대로 끝이에요(되풀이하지 않아요).",
+      hu: "Nincsenek mellette pontok → egyszerűen vége (nincs ismétlés)."
     }
   },
   "sim-bar": {
@@ -4692,7 +4898,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tahdin toisto",
       pt: "Repetição de compasso",
       ja: "小節の反復",
-      ko: "마디 반복표"
+      ko: "마디 반복표",
+      hu: "Ütemismétlés"
     },
     short: {
       de: "Vorherigen Takt wiederholen",
@@ -4714,7 +4921,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Toista edellinen tahti",
       pt: "Repetir o compasso anterior",
       ja: "前の小節をもう一度",
-      ko: "바로 앞 마디 되풀이하기"
+      ko: "바로 앞 마디 되풀이하기",
+      hu: "Az előző ütem ismétlése"
     },
     desc: {
       de: "Taktwiederholung / „Faulenzer“ (schräger Strich mit 2 Punkten im Takt): Spiele exakt denselben Inhalt wie im direkt vorhergehenden Takt noch einmal.",
@@ -4736,7 +4944,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Yhden tahdin toisto (vinoviiva ja kaksi pistettä tahdin keskellä): soita täsmälleen samat sävelet ja rytmi kuin edellisessä tahdissa.",
       pt: "Repetição de compasso (traço com dois pontos no centro do compasso): toque exatamente as mesmas notas e o mesmo ritmo do compasso anterior.",
       ja: "1小節の反復（小節のまん中に、2つの点が付いた斜線）：直前の小節と、まったく同じ音とリズムを演奏します。",
-      ko: "마디 반복표(마디 안에 점 2개가 있는 빗금): 바로 앞 마디와 똑같은 내용을 한 번 더 연주해요."
+      ko: "마디 반복표(마디 안에 점 2개가 있는 빗금): 바로 앞 마디와 똑같은 내용을 한 번 더 연주해요.",
+      hu: "Ütemismétlő jel (ferde vonal 2 ponttal az ütemben): játszd el még egyszer pontosan ugyanazt, ami a közvetlenül előtte lévő ütemben áll."
     },
     tip: {
       de: "Besonders beliebt in Pop-, Jazz- und Schlagzeug-/Bass-Sheets!",
@@ -4758,7 +4967,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyvin yleinen popin, jazzin, rumpujen ja basson nuoteissa!",
       pt: "Muito comum em partituras de pop, jazz, bateria e baixo!",
       ja: "ポップス、ジャズ、ドラム、ベースの譜面でよく見られます！",
-      ko: "팝, 재즈, 드럼과 베이스 악보에서 특히 자주 써요!"
+      ko: "팝, 재즈, 드럼과 베이스 악보에서 특히 자주 써요!",
+      hu: "Különösen kedvelt pop-, jazz-, dob- és basszuskottákban!"
     }
   },
   "multi-rest": {
@@ -4782,7 +4992,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Monen tahdin tauko",
       pt: "Pausa de vários compassos",
       ja: "長休符",
-      ko: "여러 마디 쉼표"
+      ko: "여러 마디 쉼표",
+      hu: "Többütemnyi szünet"
     },
     short: {
       de: "Mehrere Takte pausieren",
@@ -4804,7 +5015,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Pidä taukoa usean tahdin ajan",
       pt: "Vários compassos em silêncio",
       ja: "何小節も休む",
-      ko: "여러 마디 쉬기"
+      ko: "여러 마디 쉬기",
+      hu: "Több ütem szünet"
     },
     desc: {
       de: "Mehrtaktpause (dicker waagerechter Balken mit Zahl darüber, z. B. 8): Du pausierst exakt die angegebene Anzahl voller Takte.",
@@ -4826,7 +5038,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Monen tahdin tauko (paksu vaakapalkki, jonka yläpuolella on luku, esim. 8): pidä taukoa täsmälleen näin monta kokonaista tahtia.",
       pt: "Pausa de vários compassos (barra horizontal grossa com um número acima, ex.: 8): fique em silêncio exatamente por esse número de compassos inteiros.",
       ja: "長休符（太い横線と、その上の数字。たとえば8）：書かれた数の小節だけ、まるごと休みます。",
-      ko: "여러 마디 쉼표(위에 숫자가 있는 굵은 가로 막대, 예: 8): 적힌 수만큼 마디를 꼭 맞게 쉬어요."
+      ko: "여러 마디 쉼표(위에 숫자가 있는 굵은 가로 막대, 예: 8): 적힌 수만큼 마디를 꼭 맞게 쉬어요.",
+      hu: "Többütemnyi szünet (vastag vízszintes gerenda, fölötte számmal, pl. 8): pontosan a megadott számú teljes ütemig szünetet tartasz."
     },
     tip: {
       de: "Profi-Tipp: Zähle „1-2-3-4, 2-2-3-4, 3-2-3-4 …“, damit du den Einsatz nicht verpasst!",
@@ -4848,7 +5061,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Käytännön vinkki: laske ”1-2-3-4, 2-2-3-4, 3-2-3-4…”, niin et koskaan myöhästy omasta sisääntulostasi!",
       pt: "Dica profissional: conte “1-2-3-4, 2-2-3-4, 3-2-3-4…” para nunca perder a entrada!",
       ja: "コツ：「1-2-3-4、2-2-3-4、3-2-3-4…」と数えると、入りそびれません！",
-      ko: "전문가의 팁: ‘1-2-3-4, 2-2-3-4, 3-2-3-4’처럼 세면 들어갈 곳을 놓치지 않아요!"
+      ko: "전문가의 팁: ‘1-2-3-4, 2-2-3-4, 3-2-3-4’처럼 세면 들어갈 곳을 놓치지 않아요!",
+      hu: "Profi tipp: számolj így: „1-2-3-4, 2-2-3-4, 3-2-3-4 …”, hogy ne maradj le a belépésről!"
     }
   },
   "gp-tacet": {
@@ -4872,7 +5086,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kenraalitauko / tacet",
       pt: "Pausa geral / tacet",
       ja: "ゲネラルパウゼ／タチェット",
-      ko: "게네랄파우제 / 타체트"
+      ko: "게네랄파우제 / 타체트",
+      hu: "Generálpauza / tacet"
     },
     short: {
       de: "Alle schweigen / Stimme pausiert",
@@ -4894,7 +5109,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kaikki vaikenevat / stemma tauolla",
       pt: "Todos em silêncio / a voz não toca",
       ja: "全員の休止／そのパートは休み",
-      ko: "모두 쉬기 / 한 성부 쉬기"
+      ko: "모두 쉬기 / 한 성부 쉬기",
+      hu: "Mindenki hallgat / a szólam szünetel"
     },
     desc: {
       de: "Generalpause (G.P.): Das gesamte Ensemble schweigt gleichzeitig. „tacet“ heißt, dass dein Instrument für einen ganzen Satz oder Abschnitt komplett pausiert.",
@@ -4916,7 +5132,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Kenraalitauko (G.P.): koko yhtye vaikenee täysin. ”tacet” tarkoittaa, ettei oma soittimesi soita kokonaisen osan tai jakson aikana.",
       pt: "Pausa geral (G.P.): todo o conjunto fica em silêncio. “tacet” significa que seu instrumento não toca durante um movimento ou uma seção inteira.",
       ja: "ゲネラルパウゼ（G.P.）：全員がいっせいに静まり返ります。「tacet」は、その楽章や部分をまるごと休むという意味です。",
-      ko: "게네랄파우제(G.P.): 합주단 전체가 동시에 쉬어요. ‘tacet’은 한 악장이나 부분 동안 그 악기가 통째로 쉰다는 뜻이에요."
+      ko: "게네랄파우제(G.P.): 합주단 전체가 동시에 쉬어요. ‘tacet’은 한 악장이나 부분 동안 그 악기가 통째로 쉰다는 뜻이에요.",
+      hu: "Generálpauza (G.P.): az egész együttes egyszerre hallgat. A „tacet” azt jelenti, hogy a hangszered egy egész tételen vagy szakaszon át szünetel."
     },
     tip: {
       de: "Lateinisch „tacet“ = „er/sie schweigt“.",
@@ -4938,7 +5155,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Latinan ”tacet” = ”vaikenee”.",
       pt: "Do latim “tacet” = “cala-se”.",
       ja: "ラテン語の「tacet」＝「黙っている」。",
-      ko: "라틴어 ‘tacet’ = ‘침묵한다’."
+      ko: "라틴어 ‘tacet’ = ‘침묵한다’.",
+      hu: "A latin „tacet” jelentése: „hallgat”."
     }
   },
   "da-capo": {
@@ -4962,7 +5180,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Paluu aivan alkuun",
       pt: "Voltar ao começo da peça",
       ja: "曲の始めに戻る",
-      ko: "곡의 맨 처음으로"
+      ko: "곡의 맨 처음으로",
+      hu: "Vissza a darab elejére"
     },
     desc: {
       de: "Da Capo (D.C., wörtlich „vom Kopf“): Springe ganz zurück an Takt 1 des Stückes und spiele ab dort noch einmal.",
@@ -4984,7 +5203,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Da capo (D.C., kirjaimellisesti ”päästä alkaen”): hyppää aivan kappaleen 1. tahtiin ja soita sieltä uudelleen.",
       pt: "Da Capo (D.C., literalmente “da cabeça”): volte até o compasso 1 da peça e toque de novo a partir dali.",
       ja: "ダ・カーポ（D.C.、もとは「頭から」）：曲の第1小節まで戻り、もう一度演奏します。",
-      ko: "다 카포(D.C., 본래 뜻은 ‘머리부터’): 곡의 1마디로 완전히 돌아가 거기서부터 다시 연주해요."
+      ko: "다 카포(D.C., 본래 뜻은 ‘머리부터’): 곡의 1마디로 완전히 돌아가 거기서부터 다시 연주해요.",
+      hu: "Da capo (D.C., szó szerint „a fejétől”): ugorj vissza egészen a darab 1. üteméhez, és onnan játssz még egyszer."
     },
     tip: {
       de: "D.C. springt IMMER ganz nach vorne (Takt 1) – im Gegensatz zu D.S. (Segno)!",
@@ -5006,7 +5226,8 @@ const NOTATION_TERMS_I18N = {
       fi: "D.C. vie AINA tahtiin 1 – toisin kuin D.S., joka vie segnomerkkiin!",
       pt: "O D.C. SEMPRE volta ao compasso 1, ao contrário do D.S., que volta ao sinal Segno!",
       ja: "D.C.は必ず第1小節へ。セーニョへ戻るD.S.とは違います！",
-      ko: "D.C.는 언제나 맨 앞(1마디)으로 가요. D.S.(세뇨)와 달라요!"
+      ko: "D.C.는 언제나 맨 앞(1마디)으로 가요. D.S.(세뇨)와 달라요!",
+      hu: "A D.C. MINDIG a legelejére (1. ütem) ugrik – ellentétben a D.S.-sel (segno)!"
     }
   },
   "dal-segno": {
@@ -5030,7 +5251,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Paluu segnomerkkiin",
       pt: "Voltar ao sinal Segno",
       ja: "セーニョの記号に戻る",
-      ko: "세뇨 기호로 돌아가기"
+      ko: "세뇨 기호로 돌아가기",
+      hu: "Vissza a segno jelhez"
     },
     desc: {
       de: "Dal Segno (D.S., „vom Zeichen“): Springe nicht an Takt 1, sondern exakt dorthin zurück, wo das verzierte S-Zeichen (Segno) im Notenbild steht.",
@@ -5052,7 +5274,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Dal segno (D.S., ”merkistä alkaen”): älä palaa tahtiin 1, vaan hyppää nuotissa olevaan koristeelliseen, S-kirjainta muistuttavaan segnomerkkiin.",
       pt: "Dal Segno (D.S., “do sinal”): não volte ao compasso 1, e sim ao sinal Segno na partitura, um S ornamentado.",
       ja: "ダル・セーニョ（D.S.、「記号から」）：第1小節ではなく、S字のような飾り記号、セーニョまで戻ります。",
-      ko: "달 세뇨(D.S., ‘기호부터’): 1마디가 아니라 장식된 S 모양 기호(세뇨)가 있는 곳으로 정확히 돌아가요."
+      ko: "달 세뇨(D.S., ‘기호부터’): 1마디가 아니라 장식된 S 모양 기호(세뇨)가 있는 곳으로 정확히 돌아가요.",
+      hu: "Dal segno (D.S., „a jeltől”): ne az 1. ütemhez ugorj, hanem pontosan oda vissza, ahol a díszes S jel (segno) áll a kottában."
     },
     tip: {
       de: "Ideal, wenn ein Stück ein kurzes Intro hat, das nicht wiederholt werden soll!",
@@ -5074,7 +5297,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Juuri oikea ratkaisu, kun kappaleessa on intro, jota ei haluta kerrata!",
       pt: "Perfeito quando a música tem uma introdução que não deve ser repetida!",
       ja: "前奏を繰り返さない曲にぴったりです！",
-      ko: "되풀이하지 않을 짧은 도입부가 있는 곡에 딱 맞아요!"
+      ko: "되풀이하지 않을 짧은 도입부가 있는 곡에 딱 맞아요!",
+      hu: "Ideális, ha a darabnak rövid bevezetője van, amelyet nem kell megismételni!"
     }
   },
   "segno": {
@@ -5098,7 +5322,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Dal segnon (D.S.) paluukohta",
       pt: "Ponto de retorno do Dal Segno",
       ja: "ダル・セーニョの戻り先",
-      ko: "달 세뇨(D.S.)의 도착점"
+      ko: "달 세뇨(D.S.)의 도착점",
+      hu: "A dal segno (D.S.) célpontja"
     },
     desc: {
       de: "Segno (durchgestrichenes S mit zwei Punkten): Beim ersten Durchgang spielst du einfach darüber hinweg; später springst du bei „D.S.“ genau hierher zurück.",
@@ -5120,7 +5345,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Segno (koristeellinen S, vinoviiva ja kaksi pistettä): soita ensimmäisellä kerralla suoraan sen ohi; kun myöhemmin tulee ”D.S.”, hyppää täsmälleen tähän kohtaan.",
       pt: "Segno (S ornamentado e cortado, com dois pontos): na primeira vez, passe direto; mais tarde, ao ver “D.S.”, volte exatamente a este ponto.",
       ja: "セーニョ（斜線と2つの点が付いたS字）：1回目はそのまま通り過ぎます。あとで「D.S.」が出てきたら、ここへ戻ります。",
-      ko: "세뇨(점 두 개와 빗금이 있는 S): 처음에는 그냥 지나쳐 연주하고, 나중에 ‘D.S.’가 나오면 바로 여기로 돌아와요."
+      ko: "세뇨(점 두 개와 빗금이 있는 S): 처음에는 그냥 지나쳐 연주하고, 나중에 ‘D.S.’가 나오면 바로 여기로 돌아와요.",
+      hu: "Segno (áthúzott S két ponttal): elsőre egyszerűen továbbjátszol rajta; később a „D.S.” jelzésnél pontosan ide ugrasz vissza."
     },
     tip: {
       de: "„Segno“ heißt auf Italienisch schlicht „Zeichen“.",
@@ -5142,7 +5368,8 @@ const NOTATION_TERMS_I18N = {
       fi: "”Segno” tarkoittaa italiaksi yksinkertaisesti ”merkki”.",
       pt: "“Segno” significa simplesmente “sinal” em italiano.",
       ja: "「segno」は、イタリア語で「記号、しるし」という意味です。",
-      ko: "‘Segno’는 이탈리아어로 그저 ‘기호’라는 뜻이에요."
+      ko: "‘Segno’는 이탈리아어로 그저 ‘기호’라는 뜻이에요.",
+      hu: "A „segno” olaszul egyszerűen „jelet” jelent."
     }
   },
   "coda": {
@@ -5166,7 +5393,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Hyppy loppujaksoon (coda)",
       pt: "Saltar para a parte final (coda)",
       ja: "終わりの部分（コーダ）へ飛ぶ",
-      ko: "끝부분(코다)으로 건너뛰기"
+      ko: "끝부분(코다)으로 건너뛰기",
+      hu: "Ugrás a zárórészre (coda)"
     },
     desc: {
       de: "Coda (Oval mit Fadenkreuz): Kennzeichnet den Ausstiegspunkt („al Coda“ / „to Coda“) UND den eigenen Schlussabschnitt am Ende des Notenblatts. Wird erst nach dem D.C.-/D.S.-Rücksprung ausgelöst!",
@@ -5188,7 +5416,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Coda (soikio ja risti): merkitsee sekä lähtökohdan (”to Coda”) ETTÄ sivun alareunan erillisen loppujakson. Vaikuttaa vasta D.C.- tai D.S.-paluun JÄLKEEN!",
       pt: "Coda (oval com uma cruz): marca tanto o ponto de saída (“to Coda”) QUANTO a parte final separada no fim da partitura. Só vale DEPOIS da volta por D.C. ou D.S.!",
       ja: "コーダ（十字の付いた丸）：飛び出す場所（「to Coda」）と、最後に置かれた終わりの部分の両方を示します。使うのは、D.C.やD.S.で戻ったあとだけです！",
-      ko: "코다(십자가 겹친 타원): 건너뛰는 곳(‘al Coda’ / ‘to Coda’)과 악보 끝의 마무리 부분을 모두 나타내요. D.C.나 D.S.로 돌아간 다음에만 효력이 있어요!"
+      ko: "코다(십자가 겹친 타원): 건너뛰는 곳(‘al Coda’ / ‘to Coda’)과 악보 끝의 마무리 부분을 모두 나타내요. D.C.나 D.S.로 돌아간 다음에만 효력이 있어요!",
+      hu: "Coda (ovális célkereszttel): jelöli a kilépési pontot („al Coda” / „to Coda”) ÉS a külön zárórészt is a kotta végén. Csak a D.C.- vagy D.S.-visszaugrás után lép életbe!"
     },
     tip: {
       de: "Wichtigste Falle: Beim allerersten Durchgang das erste Coda-Zeichen ignorieren und normal weiterspielen!",
@@ -5210,7 +5439,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Tärkeä sääntö: ohita ensimmäinen codamerkki ensimmäisellä soittokerralla ja jatka eteenpäin!",
       pt: "Regra importante: na primeira passagem, ignore o primeiro sinal de coda e siga em frente!",
       ja: "大切な決まり：1回目は、最初のコーダ記号を無視して先へ進みましょう！",
-      ko: "가장 흔한 함정: 맨 처음에는 첫 번째 코다 기호를 무시하고 그대로 이어 연주하세요!"
+      ko: "가장 흔한 함정: 맨 처음에는 첫 번째 코다 기호를 무시하고 그대로 이어 연주하세요!",
+      hu: "A legfontosabb csapda: a legelső alkalommal ne törődj az első coda jellel, játssz tovább!"
     }
   },
   "fine": {
@@ -5234,7 +5464,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Loppu (paluun jälkeen)",
       pt: "Fim (depois da volta)",
       ja: "終わり（戻ったあと）",
-      ko: "끝 (되돌아간 다음)"
+      ko: "끝 (되돌아간 다음)",
+      hu: "Vége (visszaugrás után)"
     },
     desc: {
       de: "Fine („Ende“): Markiert das tatsächliche Stückende mitten im Notenblatt – gilt aber erst, nachdem du per D.C. al Fine oder D.S. al Fine zurückgesprungen bist.",
@@ -5256,7 +5487,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Fine (”loppu”): merkitsee todellisen lopun keskellä nuottia – kappale päättyy tähän vasta, kun olet palannut D.C.:n tai D.S. al Finen kautta.",
       pt: "Fine (“fim”): marca o verdadeiro final no meio da partitura. A peça só termina ali depois de você ter voltado por D.C. ou D.S. al Fine.",
       ja: "フィーネ（「終わり」）：楽譜の途中にある、本当の終わりです。D.C.やD.S. al Fineで戻ったあとにだけ、ここで終わります。",
-      ko: "피네(‘끝’): 악보 중간에 있는 진짜 끝을 나타내요. D.C. al Fine나 D.S. al Fine로 되돌아간 다음에만 효력이 있어요."
+      ko: "피네(‘끝’): 악보 중간에 있는 진짜 끝을 나타내요. D.C. al Fine나 D.S. al Fine로 되돌아간 다음에만 효력이 있어요.",
+      hu: "Fine („vége”): a darab tényleges végét jelöli a kotta közepén – de csak akkor érvényes, ha már visszaugrottál (D.C. al Fine vagy D.S. al Fine)."
     },
     tip: {
       de: "Beim ersten Mal liest man einfach über „Fine“ hinweg!",
@@ -5278,7 +5510,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Soita ”Fine”-merkinnän ohi, kun näet sen ensimmäisen kerran!",
       pt: "Na primeira vez, passe direto pelo “Fine”!",
       ja: "1回目の「Fine」は、そのまま通り過ぎましょう！",
-      ko: "처음에는 ‘Fine’를 그냥 지나쳐 읽어요!"
+      ko: "처음에는 ‘Fine’를 그냥 지나쳐 읽어요!",
+      hu: "Elsőre egyszerűen továbbolvasunk a „Fine” fölött!"
     }
   },
   "dc-al-fine": {
@@ -5302,7 +5535,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Alkuun, sitten ”Fineen” asti",
       pt: "Ao começo, depois até “Fine”",
       ja: "始めに戻り、「Fine」で終わる",
-      ko: "처음으로, 그다음 ‘Fine’까지"
+      ko: "처음으로, 그다음 ‘Fine’까지",
+      hu: "Az elejére, majd a „Finéig”"
     },
     desc: {
       de: "Da Capo al Fine: Springe ganz an den Anfang (Takt 1) zurück und spiele bis zur Markierung „Fine“ – dort ist Schluss.",
@@ -5324,7 +5558,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Da capo al Fine: palaa tahtiin 1 ja soita sanaan ”Fine” asti, johon kappale päättyy.",
       pt: "Da Capo al Fine: volte ao compasso 1 e toque até a palavra “Fine”, onde a peça termina.",
       ja: "ダ・カーポ・アル・フィーネ：第1小節に戻り、「Fine」まで演奏して終わります。",
-      ko: "다 카포 알 피네: 맨 처음(1마디)으로 돌아가 ‘Fine’ 표시까지 연주해요. 거기서 끝나요."
+      ko: "다 카포 알 피네: 맨 처음(1마디)으로 돌아가 ‘Fine’ 표시까지 연주해요. 거기서 끝나요.",
+      hu: "Da capo al Fine: ugorj vissza egészen az elejére (1. ütem), és játssz a „Fine” jelzésig – ott a vége."
     },
     tip: {
       de: "Typisch für dreiteilige A–B–A-Liedformen (Menuett, Trio, Pop-Formen).",
@@ -5346,7 +5581,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Perinteinen lyhennys kolmiosaiselle A–B–A-muodolle: A-osaa ei tarvitse painaa uudelleen.",
       pt: "Atalho clássico para a forma ternária A–B–A, sem imprimir a parte A de novo.",
       ja: "A–B–Aの三部形式を、Aをもう一度書かずに示せる便利な書き方です。",
-      ko: "세도막 A–B–A 형식(미뉴에트, 트리오, 팝 형식)에 흔해요."
+      ko: "세도막 A–B–A 형식(미뉴에트, 트리오, 팝 형식)에 흔해요.",
+      hu: "Jellemző a háromrészes A–B–A dalformákra (menüett, trió, popformák)."
     }
   },
   "ds-al-coda": {
@@ -5370,7 +5606,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Segnoon, sitten codaan",
       pt: "Ao Segno, depois para a coda",
       ja: "セーニョに戻り、コーダへ飛ぶ",
-      ko: "세뇨로, 그다음 코다로"
+      ko: "세뇨로, 그다음 코다로",
+      hu: "A segnóhoz, majd a codára"
     },
     desc: {
       de: "Dal Segno al Coda: Springe zurück zum Segno-Zeichen, spiele bis „al Coda / to Coda“ und springe von dort direkt in den Coda-Schlussteil!",
@@ -5392,7 +5629,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Dal segno al Coda: palaa segnomerkkiin, soita kohtaan ”to Coda” asti ja hyppää sitten suoraan loppujaksoon, codaan!",
       pt: "Dal Segno al Coda: volte ao sinal Segno, toque até “to Coda” e salte direto para a coda!",
       ja: "ダル・セーニョ・アル・コーダ：セーニョに戻って「to Coda」まで演奏し、そこから最後のコーダへ飛びます！",
-      ko: "달 세뇨 알 코다: 세뇨 기호로 돌아가 ‘al Coda / to Coda’까지 연주하고, 거기서 바로 코다로 건너뛰어요!"
+      ko: "달 세뇨 알 코다: 세뇨 기호로 돌아가 ‘al Coda / to Coda’까지 연주하고, 거기서 바로 코다로 건너뛰어요!",
+      hu: "Dal segno al Coda: ugorj vissza a segno jelhez, játssz az „al Coda / to Coda” jelzésig, és onnan ugorj közvetlenül a coda zárórészre!"
     },
     tip: {
       de: "Der häufigste Wegweiser in Pop-, Film- und Musical-Noten!",
@@ -5414,7 +5652,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Popin, elokuvamusiikin ja musikaalien nuoteissa kaikkein yleisin esitysjärjestys!",
       pt: "É o roteiro mais comum em partituras de pop, cinema e musicais!",
       ja: "ポップス、映画音楽、ミュージカルの楽譜で、いちばんよく見る形です！",
-      ko: "팝, 영화, 뮤지컬 악보에서 가장 흔한 길잡이예요!"
+      ko: "팝, 영화, 뮤지컬 악보에서 가장 흔한 길잡이예요!",
+      hu: "A leggyakoribb útjelző a pop-, film- és musicalkottákban!"
     }
   },
   "dc-al-coda": {
@@ -5438,7 +5677,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Alkuun, sitten codaan",
       pt: "Ao começo, depois para a coda",
       ja: "始めに戻り、コーダへ飛ぶ",
-      ko: "처음으로, 그다음 코다로"
+      ko: "처음으로, 그다음 코다로",
+      hu: "Az elejére, majd a codára"
     },
     desc: {
       de: "Da Capo al Coda: Springe ganz an den Anfang (Takt 1), spiele bis zum Coda-Ausstieg und springe dann direkt in den Schlussblock (Coda).",
@@ -5460,7 +5700,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Da capo al Coda: palaa aivan tahtiin 1, soita codamerkkiin asti ja hyppää sitten loppujaksoon, codaan.",
       pt: "Da Capo al Coda: volte ao compasso 1, toque até o sinal de saída da coda e salte para a parte final.",
       ja: "ダ・カーポ・アル・コーダ：第1小節に戻ってコーダ記号まで演奏し、そこから最後のコーダへ飛びます。",
-      ko: "다 카포 알 코다: 맨 처음(1마디)으로 돌아가 코다로 나가는 곳까지 연주하고, 바로 끝부분(코다)으로 건너뛰어요."
+      ko: "다 카포 알 코다: 맨 처음(1마디)으로 돌아가 코다로 나가는 곳까지 연주하고, 바로 끝부분(코다)으로 건너뛰어요.",
+      hu: "Da capo al Coda: ugorj egészen az elejére (1. ütem), játssz a coda kilépési pontjáig, majd ugorj közvetlenül a zárórészre (coda)."
     },
     tip: {
       de: "Gleich wie D.S. al Coda – nur startest du den Rücksprung bei Takt 1 statt beim Segno.",
@@ -5482,7 +5723,8 @@ const NOTATION_TERMS_I18N = {
       fi: "Aivan kuten D.S. al Coda – paitsi että palaat tahtiin 1 etkä segnoon.",
       pt: "Igual ao D.S. al Coda, só que você volta ao compasso 1, não ao Segno.",
       ja: "D.S. al Codaと同じ流れですが、戻るのはセーニョではなく第1小節です。",
-      ko: "D.S. al Coda와 같아요. 다만 세뇨가 아니라 1마디로 돌아가요."
+      ko: "D.S. al Coda와 같아요. 다만 세뇨가 아니라 1마디로 돌아가요.",
+      hu: "Ugyanaz, mint a D.S. al Coda – csak itt a visszaugrás az 1. ütemhez visz, nem a segnóhoz."
     }
   }
 };
@@ -5509,7 +5751,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Kertausmerkit (|: … :|)",
       pt: "Ritornelo (|: … :|)",
       ja: "反復記号（|: … :|）",
-      ko: "도돌이표 (|: … :|)"
+      ko: "도돌이표 (|: … :|)",
+      hu: "Ismétlőjel (|: … :|)"
     },
     prompt: {
       de: "In welcher Reihenfolge werden die Abschnitte gespielt?",
@@ -5531,7 +5774,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Missä järjestyksessä jaksot soitetaan?",
       pt: "Em que ordem as partes são tocadas?",
       ja: "どの順番で演奏しますか？",
-      ko: "어떤 순서로 연주할까요?"
+      ko: "어떤 순서로 연주할까요?",
+      hu: "Milyen sorrendben játsszuk a szakaszokat?"
     },
     desc: {
       de: "B und C stehen zwischen |: und :| – sie werden zweimal gespielt, bevor es weiter zu D geht.",
@@ -5553,7 +5797,8 @@ const NOTATION_FLOW_I18N = {
       fi: "B ja C ovat merkkien |: ja :| välissä – ne kerrataan kerran ennen kuin jatketaan D:hen.",
       pt: "B e C ficam entre |: e :|, então são repetidas uma vez antes de seguir para D.",
       ja: "BとCは|:と:|の間にあります。もう一度繰り返してから、Dへ進みます。",
-      ko: "B와 C가 |:와 :| 사이에 있어요. 두 번 연주한 다음 D로 넘어가요."
+      ko: "B와 C가 |:와 :| 사이에 있어요. 두 번 연주한 다음 D로 넘어가요.",
+      hu: "A B és a C a |: és a :| között áll – kétszer játsszuk őket, mielőtt a D következne."
     }
   },
   "flow-volta": {
@@ -5577,7 +5822,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Maalit (1. ja 2. maali)",
       pt: "Casas de repetição (1ª e 2ª)",
       ja: "1番括弧・2番括弧",
-      ko: "도돌이 괄호 (1번과 2번)"
+      ko: "도돌이 괄호 (1번과 2번)",
+      hu: "Prima és seconda volta (1. és 2. kapu)"
     },
     prompt: {
       de: "Welche Spielreihenfolge ergibt sich mit Klammer 1. und 2.?",
@@ -5599,7 +5845,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Mikä soittojärjestys syntyy 1. ja 2. maalista?",
       pt: "Que ordem resulta das casas 1 e 2?",
       ja: "1番括弧と2番括弧があると、どんな順番になりますか？",
-      ko: "1번과 2번 괄호가 있으면 어떤 순서로 연주할까요?"
+      ko: "1번과 2번 괄호가 있으면 어떤 순서로 연주할까요?",
+      hu: "Milyen játéksorrend adódik az 1. és a 2. kapuval?"
     },
     desc: {
       de: "Erst A → B (1. Klammer), dann zurück zu A, Klammer 1 überspringen und direkt in C (2. Klammer).",
@@ -5621,7 +5868,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Ensin A → B (1. maali), sitten takaisin A:han, 1. maalin yli ja suoraan C:hen (2. maali).",
       pt: "Primeiro A → B (casa 1), depois de volta a A, pulando a casa 1 e indo direto para C (casa 2).",
       ja: "まずA → B（1番括弧）、次にAへ戻り、1番括弧を飛ばして、そのままC（2番括弧）へ進みます。",
-      ko: "먼저 A → B(1번 괄호), 그다음 A로 돌아가 1번 괄호를 건너뛰고 바로 C(2번 괄호)로 가요."
+      ko: "먼저 A → B(1번 괄호), 그다음 A로 돌아가 1번 괄호를 건너뛰고 바로 C(2번 괄호)로 가요.",
+      hu: "Előbb A → B (1. kapu), aztán vissza az A-hoz, az 1. kaput átugorva egyenesen a C-hez (2. kapu)."
     }
   },
   "flow-dc-fine": {
@@ -5645,7 +5893,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Da capo al Fine (D.C. al Fine)",
       pt: "Da Capo al Fine (D.C. al Fine)",
       ja: "ダ・カーポ・アル・フィーネ（D.C. al Fine）",
-      ko: "Da Capo al Fine (D.C. al Fine)"
+      ko: "Da Capo al Fine (D.C. al Fine)",
+      hu: "Da capo al Fine (D.C. al Fine)"
     },
     prompt: {
       de: "Wie lautet der vollständige Ablauf mit D.C. al Fine?",
@@ -5667,7 +5916,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Mikä on koko soittojärjestys, kun nuotissa on D.C. al Fine?",
       pt: "Qual é a ordem completa com D.C. al Fine?",
       ja: "D.C. al Fineでは、全体をどの順番で演奏しますか？",
-      ko: "D.C. al Fine의 전체 순서는 무엇일까요?"
+      ko: "D.C. al Fine의 전체 순서는 무엇일까요?",
+      hu: "Mi a teljes sorrend D.C. al Fine esetén?"
     },
     desc: {
       de: "Erst A → B → C („Fine“ ignorieren!), bei D.C. ganz zurück zu A und bei „Fine“ nach B beenden.",
@@ -5689,7 +5939,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Soita A → B → C (ohita ”Fine” 1. kerralla), palaa D.C.:n kohdalla A:han ja lopeta B:n jälkeen kohtaan ”Fine”.",
       pt: "Toque A → B → C (ignore “Fine” na primeira vez), volte a A no D.C. e termine em “Fine”, depois de B.",
       ja: "A → B → Cと演奏し（1回目の「Fine」は無視）、D.C.でAに戻り、Bのあとの「Fine」で終わります。",
-      ko: "먼저 A → B → C(‘Fine’는 무시!), D.C.에서 맨 처음 A로 돌아가 B 다음의 ‘Fine’에서 끝나요."
+      ko: "먼저 A → B → C(‘Fine’는 무시!), D.C.에서 맨 처음 A로 돌아가 B 다음의 ‘Fine’에서 끝나요.",
+      hu: "Előbb A → B → C (a „Finével” ne törődj!), a D.C.-nél egészen vissza az A-hoz, és a B utáni „Finénél” vége."
     }
   },
   "flow-ds-fine": {
@@ -5713,7 +5964,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Dal segno al Fine (D.S. al Fine)",
       pt: "Dal Segno al Fine (D.S. al Fine)",
       ja: "ダル・セーニョ・アル・フィーネ（D.S. al Fine）",
-      ko: "Dal Segno al Fine (D.S. al Fine)"
+      ko: "Dal Segno al Fine (D.S. al Fine)",
+      hu: "Dal segno al Fine (D.S. al Fine)"
     },
     prompt: {
       de: "Wie lautet der Ablauf mit Segno und D.S. al Fine?",
@@ -5735,7 +5987,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Mikä on soittojärjestys, kun nuotissa on segno ja D.S. al Fine?",
       pt: "Qual é a ordem com Segno e D.S. al Fine?",
       ja: "セーニョとD.S. al Fineがあると、どの順番になりますか？",
-      ko: "세뇨와 D.S. al Fine가 있으면 어떤 순서일까요?"
+      ko: "세뇨와 D.S. al Fine가 있으면 어떤 순서일까요?",
+      hu: "Mi a sorrend segnóval és D.S. al Fine jelzéssel?"
     },
     desc: {
       de: "Erst A → B → C → D, bei D.S. zurück zum Segno bei B (Intro A entfällt!), und nach C bei „Fine“ Schluss.",
@@ -5757,7 +6010,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Soita A → B → C → D, palaa B:n kohdalla olevaan segnoon (ilman introa A) ja lopeta C:n jälkeen kohtaan ”Fine”.",
       pt: "Toque A → B → C → D, volte ao Segno em B (sem a introdução A) e termine em “Fine”, depois de C.",
       ja: "A → B → C → Dと演奏し、Bのセーニョに戻り（前奏のAは飛ばす）、Cのあとの「Fine」で終わります。",
-      ko: "먼저 A → B → C → D, D.S.에서 B의 세뇨로 돌아가고(도입부 A는 빠져요!), C 다음의 ‘Fine’에서 끝나요."
+      ko: "먼저 A → B → C → D, D.S.에서 B의 세뇨로 돌아가고(도입부 A는 빠져요!), C 다음의 ‘Fine’에서 끝나요.",
+      hu: "Előbb A → B → C → D, a D.S.-nél vissza a B-nél álló segnóhoz (az A bevezető kimarad!), és a C utáni „Finénél” vége."
     }
   },
   "flow-ds-coda": {
@@ -5781,7 +6035,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Dal segno al Coda (D.S. al Coda)",
       pt: "Dal Segno al Coda (D.S. al Coda)",
       ja: "ダル・セーニョ・アル・コーダ（D.S. al Coda）",
-      ko: "Dal Segno al Coda (D.S. al Coda)"
+      ko: "Dal Segno al Coda (D.S. al Coda)",
+      hu: "Dal segno al Coda (D.S. al Coda)"
     },
     prompt: {
       de: "Welcher Ablauf entsteht durch Segno, D.S. al Coda & Coda?",
@@ -5803,7 +6058,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Minkä järjestyksen segno, D.S. al Coda ja coda muodostavat?",
       pt: "Que ordem resulta de Segno, D.S. al Coda e coda?",
       ja: "セーニョ、D.S. al Coda、コーダがあると、どの順番になりますか？",
-      ko: "세뇨, D.S. al Coda, 코다가 있으면 어떤 순서가 될까요?"
+      ko: "세뇨, D.S. al Coda, 코다가 있으면 어떤 순서가 될까요?",
+      hu: "Milyen sorrend adódik a segno, a D.S. al Coda és a coda jelzéssel?"
     },
     desc: {
       de: "Erst A → B → C (ersten Coda-Ausstieg ignorieren!), dann bei D.S. zurück zum Segno bei B, am Ende von B in die Coda D springen!",
@@ -5825,7 +6081,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Ensin A → B → C (ohita ”to Coda” 1. kerralla), palaa B:n kohdalla olevaan segnoon ja hyppää B:n lopusta suoraan codaan D!",
       pt: "Primeiro A → B → C (ignore “to Coda” na primeira vez), volte ao Segno em B e, no fim de B, salte direto para a coda D!",
       ja: "まずA → B → C（1回目の「to Coda」は無視）、Bのセーニョに戻り、Bの終わりからコーダのDへ飛びます！",
-      ko: "먼저 A → B → C(첫 번째 코다 표시는 무시!), 그다음 D.S.에서 B의 세뇨로 돌아가 B의 끝에서 코다 D로 건너뛰어요!"
+      ko: "먼저 A → B → C(첫 번째 코다 표시는 무시!), 그다음 D.S.에서 B의 세뇨로 돌아가 B의 끝에서 코다 D로 건너뛰어요!",
+      hu: "Előbb A → B → C (az első coda-kilépéssel ne törődj!), aztán a D.S.-nél vissza a B-nél álló segnóhoz, és a B végén ugrás a D codára!"
     }
   },
   "flow-dc-coda": {
@@ -5849,7 +6106,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Da capo al Coda (D.C. al Coda)",
       pt: "Da Capo al Coda (D.C. al Coda)",
       ja: "ダ・カーポ・アル・コーダ（D.C. al Coda）",
-      ko: "Da Capo al Coda (D.C. al Coda)"
+      ko: "Da Capo al Coda (D.C. al Coda)",
+      hu: "Da capo al Coda (D.C. al Coda)"
     },
     prompt: {
       de: "In welcher Reihenfolge spielst du bei D.C. al Coda?",
@@ -5871,7 +6129,8 @@ const NOTATION_FLOW_I18N = {
       fi: "Missä järjestyksessä soitat, kun nuotissa on D.C. al Coda?",
       pt: "Em que ordem se toca com D.C. al Coda?",
       ja: "D.C. al Codaでは、どの順番で演奏しますか？",
-      ko: "D.C. al Coda에서는 어떤 순서로 연주할까요?"
+      ko: "D.C. al Coda에서는 어떤 순서로 연주할까요?",
+      hu: "Milyen sorrendben játszol D.C. al Coda esetén?"
     },
     desc: {
       de: "Erst A → B → C, bei D.C. ganz zurück an den Anfang A und am Ende von A direkt in die Coda D springen!",
@@ -5893,26 +6152,27 @@ const NOTATION_FLOW_I18N = {
       fi: "Ensin A → B → C, palaa D.C.:n kohdalla tahtiin 1 (A) ja hyppää A:n lopusta suoraan codaan D!",
       pt: "Primeiro A → B → C, no D.C. volte ao compasso 1 (A) e, no fim de A, salte direto para a coda D!",
       ja: "まずA → B → C、D.C.で第1小節（A）に戻り、Aの終わりからコーダのDへ飛びます！",
-      ko: "먼저 A → B → C, D.C.에서 맨 처음 A로 돌아가 A의 끝에서 바로 코다 D로 건너뛰어요!"
+      ko: "먼저 A → B → C, D.C.에서 맨 처음 A로 돌아가 A의 끝에서 바로 코다 D로 건너뛰어요!",
+      hu: "Előbb A → B → C, a D.C.-nél egészen vissza az elejére, az A-hoz, és az A végén ugrás közvetlenül a D codára!"
     }
   }
 };
 
 const NOTATION_REF_UI_I18N = {
   filterAll: {
-    de: "Alle", en: "All", fr: "Tout", es: "Todo", it: "Tutto", nl: "Alle", da: "Alle", no: "Alle", pl: "Wszystkie", cs: "Vše", uk: "Усі", ur: "سب", tr: "Tümü", ar: "الكل", sv: "Alla", el: "Όλα", fi: "Kaikki", pt: "Todas", ja: "すべて", ko: "모두"
+    de: "Alle", en: "All", fr: "Tout", es: "Todo", it: "Tutto", nl: "Alle", da: "Alle", no: "Alle", pl: "Wszystkie", cs: "Vše", uk: "Усі", ur: "سب", tr: "Tümü", ar: "الكل", sv: "Alla", el: "Όλα", fi: "Kaikki", pt: "Todas", ja: "すべて", ko: "모두", hu: "Mind"
   },
   filterDynamics: {
-    de: "Dynamik", en: "Dynamics", fr: "Nuances", es: "Dinámica", it: "Dinamica", nl: "Dynamiek", da: "Dynamik", no: "Dynamikk", pl: "Dynamika", cs: "Dynamika", uk: "Динаміка", ur: "آواز کی سطح", tr: "Gürlük", ar: "الشدة الصوتية", sv: "Dynamik", el: "Δυναμική", fi: "Dynamiikka", pt: "Dinâmica", ja: "強弱", ko: "셈여림"
+    de: "Dynamik", en: "Dynamics", fr: "Nuances", es: "Dinámica", it: "Dinamica", nl: "Dynamiek", da: "Dynamik", no: "Dynamikk", pl: "Dynamika", cs: "Dynamika", uk: "Динаміка", ur: "آواز کی سطح", tr: "Gürlük", ar: "الشدة الصوتية", sv: "Dynamik", el: "Δυναμική", fi: "Dynamiikka", pt: "Dinâmica", ja: "強弱", ko: "셈여림", hu: "Dinamika"
   },
   filterTempo: {
-    de: "Tempo & Charakter", en: "Tempo & Character", fr: "Tempo & caractère", es: "Tempo y carácter", it: "Tempo e carattere", nl: "Tempo & karakter", da: "Tempo & karakter", no: "Tempo & karakter", pl: "Tempo i charakter", cs: "Tempo a charakter", uk: "Темп і характер", ur: "رفتار اور انداز", tr: "Tempo ve Karakter", ar: "السرعة والطابع", sv: "Tempo och karaktär", el: "Τέμπο και χαρακτήρας", fi: "Tempo ja luonne", pt: "Andamento e caráter", ja: "速度と曲想", ko: "빠르기와 표현"
+    de: "Tempo & Charakter", en: "Tempo & Character", fr: "Tempo & caractère", es: "Tempo y carácter", it: "Tempo e carattere", nl: "Tempo & karakter", da: "Tempo & karakter", no: "Tempo & karakter", pl: "Tempo i charakter", cs: "Tempo a charakter", uk: "Темп і характер", ur: "رفتار اور انداز", tr: "Tempo ve Karakter", ar: "السرعة والطابع", sv: "Tempo och karaktär", el: "Τέμπο και χαρακτήρας", fi: "Tempo ja luonne", pt: "Andamento e caráter", ja: "速度と曲想", ko: "빠르기와 표현", hu: "Tempó és karakter"
   },
   filterArticulation: {
-    de: "Artikulation & Spiel", en: "Articulation & Play", fr: "Articulation & jeu", es: "Articulación y toque", it: "Articolazione e stile", nl: "Articulatie & spel", da: "Artikulation & spil", no: "Artikulasjon & spill", pl: "Artykulacja i gra", cs: "Artikulace a hra", uk: "Артикуляція й гра", ur: "ادائیگی اور اسلوب", tr: "Artikülasyon ve Çalım", ar: "الأداء والعزف", sv: "Artikulation och spelsätt", el: "Άρθρωση και παίξιμο", fi: "Artikulaatio ja soitto", pt: "Articulação e execução", ja: "アーティキュレーションと奏法", ko: "아티큘레이션과 주법"
+    de: "Artikulation & Spiel", en: "Articulation & Play", fr: "Articulation & jeu", es: "Articulación y toque", it: "Articolazione e stile", nl: "Articulatie & spel", da: "Artikulation & spil", no: "Artikulasjon & spill", pl: "Artykulacja i gra", cs: "Artikulace a hra", uk: "Артикуляція й гра", ur: "ادائیگی اور اسلوب", tr: "Artikülasyon ve Çalım", ar: "الأداء والعزف", sv: "Artikulation och spelsätt", el: "Άρθρωση και παίξιμο", fi: "Artikulaatio ja soitto", pt: "Articulação e execução", ja: "アーティキュレーションと奏法", ko: "아티큘레이션과 주법", hu: "Artikuláció és játékmód"
   },
   filterNavigation: {
-    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", nl: "Vorm & verloop", da: "Forløb & form", no: "Forløp & form", pl: "Przebieg i forma", cs: "Průběh a forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب", sv: "Förlopp och form", el: "Μορφή και πορεία", fi: "Muoto ja kertaukset", pt: "Forma e roteiros", ja: "形式と演奏順序", ko: "연주 순서와 형식"
+    de: "Ablauf & Form", en: "Form & Roadmaps", fr: "Structure & reprises", es: "Estructura y saltos", it: "Struttura e ritornelli", nl: "Vorm & verloop", da: "Forløb & form", no: "Forløp & form", pl: "Przebieg i forma", cs: "Průběh a forma", uk: "Форма й повтори", ur: "ترتیب اور علامات", tr: "Akış ve Form", ar: "التسلسل والقالب", sv: "Förlopp och form", el: "Μορφή και πορεία", fi: "Muoto ja kertaukset", pt: "Forma e roteiros", ja: "形式と演奏順序", ko: "연주 순서와 형식", hu: "Sorrend és forma"
   },
   searchPlaceholder: {
     de: "Begriff oder Symbol suchen (z. B. Coda, sfz, rit., legato)…",
@@ -5934,10 +6194,11 @@ const NOTATION_REF_UI_I18N = {
     fi: "Hae termiä tai merkkiä (esim. coda, sfz, rit., legato)…",
     pt: "Termo ou símbolo (ex.: coda, sfz, rit., legato)…",
     ja: "用語や記号を検索（例：Coda、sfz、rit.、legato）…",
-    ko: "용어나 기호 찾기 (예: Coda, sfz, rit., legato)…"
+    ko: "용어나 기호 찾기 (예: Coda, sfz, rit., legato)…",
+    hu: "Keress fogalmat vagy jelet (pl. coda, sfz, rit., legato)…"
   },
   searchClear: {
-    de: "Zurücksetzen", en: "Clear", fr: "Effacer", es: "Limpiar", it: "Cancella", nl: "Wissen", da: "Tøm", no: "Tøm", pl: "Wyczyść", cs: "Vymazat", uk: "Очистити", ur: "صاف کریں", tr: "Sıfırla", ar: "مسح", sv: "Rensa", el: "Καθαρισμός", fi: "Tyhjennä", pt: "Limpar", ja: "消去", ko: "지우기"
+    de: "Zurücksetzen", en: "Clear", fr: "Effacer", es: "Limpiar", it: "Cancella", nl: "Wissen", da: "Tøm", no: "Tøm", pl: "Wyczyść", cs: "Vymazat", uk: "Очистити", ur: "صاف کریں", tr: "Sıfırla", ar: "مسح", sv: "Rensa", el: "Καθαρισμός", fi: "Tyhjennä", pt: "Limpar", ja: "消去", ko: "지우기", hu: "Törlés"
   },
   noResults: {
     de: "Kein passender Begriff gefunden. Probier ein kürzeres Stichwort wie „coda“, „p“, „rit.“ oder „legato“.",
@@ -5959,16 +6220,17 @@ const NOTATION_REF_UI_I18N = {
     fi: "Sopivaa termiä ei löytynyt. Kokeile lyhyempää hakusanaa, kuten ”coda”, ”p”, ”rit.” tai ”legato”.",
     pt: "Nenhum termo encontrado. Tente uma palavra mais curta, como “coda”, “p”, “rit.” ou “legato”.",
     ja: "用語が見つかりませんでした。「coda」「p」「rit.」「legato」など、短い言葉でお試しください。",
-    ko: "맞는 용어를 찾지 못했어요. ‘coda’, ‘p’, ‘rit.’, ‘legato’처럼 더 짧은 말로 찾아보세요."
+    ko: "맞는 용어를 찾지 못했어요. ‘coda’, ‘p’, ‘rit.’, ‘legato’처럼 더 짧은 말로 찾아보세요.",
+    hu: "Nincs megfelelő fogalom. Próbálj rövidebb keresőszót, például „coda”, „p”, „rit.” vagy „legato”."
   },
   listenBtn: {
-    de: "▶ Anhören", en: "▶ Listen", fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", nl: "▶ Beluisteren", da: "▶ Lyt", no: "▶ Lytt", pl: "▶ Posłuchaj", cs: "▶ Poslechnout", uk: "▶ Послухати", ur: "▶ سنیں", tr: "▶ Dinle", ar: "▶ استماع", sv: "▶ Lyssna", el: "▶ Άκου", fi: "▶ Kuuntele", pt: "▶ Ouvir", ja: "▶ 聴く", ko: "▶ 듣기"
+    de: "▶ Anhören", en: "▶ Listen", fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", nl: "▶ Beluisteren", da: "▶ Lyt", no: "▶ Lytt", pl: "▶ Posłuchaj", cs: "▶ Poslechnout", uk: "▶ Послухати", ur: "▶ سنیں", tr: "▶ Dinle", ar: "▶ استماع", sv: "▶ Lyssna", el: "▶ Άκου", fi: "▶ Kuuntele", pt: "▶ Ouvir", ja: "▶ 聴く", ko: "▶ 듣기", hu: "▶ Meghallgatás"
   },
   groupCount: {
-    de: "Begriffe: {n}", en: "Terms: {n}", fr: "Termes : {n}", es: "Términos: {n}", it: "Termini: {n}", nl: "Termen: {n}", da: "Begreber: {n}", no: "Begreper: {n}", pl: "Pojęcia: {n}", cs: "Pojmy: {n}", uk: "Терміни: {n}", ur: "اصطلاحات: {n}", tr: "Terim: {n}", ar: "المصطلحات: {n}", sv: "Begrepp: {n}", el: "Όροι: {n}", fi: "Termejä: {n}", pt: "Termos: {n}", ja: "用語：{n}", ko: "용어: {n}"
+    de: "Begriffe: {n}", en: "Terms: {n}", fr: "Termes : {n}", es: "Términos: {n}", it: "Termini: {n}", nl: "Termen: {n}", da: "Begreber: {n}", no: "Begreper: {n}", pl: "Pojęcia: {n}", cs: "Pojmy: {n}", uk: "Терміни: {n}", ur: "اصطلاحات: {n}", tr: "Terim: {n}", ar: "المصطلحات: {n}", sv: "Begrepp: {n}", el: "Όροι: {n}", fi: "Termejä: {n}", pt: "Termos: {n}", ja: "用語：{n}", ko: "용어: {n}", hu: "Fogalmak: {n}"
   },
   introTag: {
-    de: "Nachschlagewerk", en: "Reference Guide", fr: "Guide de référence", es: "Guía de referencia", it: "Guida di riferimento", nl: "Naslagwerk", da: "Opslagsværk", no: "Oppslagsverk", pl: "Kompendium", cs: "Přehled pojmů", uk: "Довідник", ur: "حوالہ گائیڈ", tr: "Başvuru Rehberi", ar: "دليل مرجعي", sv: "Uppslagsverk", el: "Υλικό αναφοράς", fi: "Hakuteos", pt: "Guia de referência", ja: "早見ガイド", ko: "찾아보기"
+    de: "Nachschlagewerk", en: "Reference Guide", fr: "Guide de référence", es: "Guía de referencia", it: "Guida di riferimento", nl: "Naslagwerk", da: "Opslagsværk", no: "Oppslagsverk", pl: "Kompendium", cs: "Přehled pojmů", uk: "Довідник", ur: "حوالہ گائیڈ", tr: "Başvuru Rehberi", ar: "دليل مرجعي", sv: "Uppslagsverk", el: "Υλικό αναφοράς", fi: "Hakuteos", pt: "Guia de referência", ja: "早見ガイド", ko: "찾아보기", hu: "Segédlet"
   },
   introChip: {
     de: "Dynamik • Tempo • Artikulation • Ablauf",
@@ -5990,7 +6252,8 @@ const NOTATION_REF_UI_I18N = {
     fi: "Dynamiikka • Tempo • Artikulaatio • Muoto",
     pt: "Dinâmica • Andamento • Articulação • Forma",
     ja: "強弱 • 速度 • アーティキュレーション • 形式",
-    ko: "셈여림 • 빠르기 • 아티큘레이션 • 연주 순서"
+    ko: "셈여림 • 빠르기 • 아티큘레이션 • 연주 순서",
+    hu: "Dinamika • Tempó • Artikuláció • Sorrend"
   },
   introTitle: {
     de: "Mehr als nur Tonhöhen: So erwachen Noten zum Leben",
@@ -6012,7 +6275,8 @@ const NOTATION_REF_UI_I18N = {
     fi: "Muutakin kuin sävelkorkeuksia: näin nuotit heräävät eloon",
     pt: "Mais que alturas: como as notas escritas ganham vida",
     ja: "音の高さだけではない：楽譜が生き生きと響くまで",
-    ko: "음높이만이 아니에요. 음표는 이렇게 살아나요"
+    ko: "음높이만이 아니에요. 음표는 이렇게 살아나요",
+    hu: "Több, mint hangmagasság: így kel életre a kotta"
   },
   introBody: {
     de: "Notenköpfe zeigen Tonhöhe und Rhythmus – erst Dynamik, Tempo, Artikulation und Ablaufzeichen verraten, wie laut, schnell, gebunden oder in welcher Reihenfolge Musik gespielt wird. Die meisten Begriffe stammen historisch aus dem Italienischen und gelten weltweit in jeder Partitur.",
@@ -6034,10 +6298,11 @@ const NOTATION_REF_UI_I18N = {
     fi: "Nuotinpäät kertovat sävelkorkeuden ja rytmin. Vasta dynamiikka, tempo, artikulaatio ja kertausmerkinnät kertovat, kuinka voimakkaasti, nopeasti, sitoen tai missä järjestyksessä musiikki etenee. Useimmat termit ovat italiaa ja toimivat yhteisenä kielenä nuoteissa kaikkialla maailmassa.",
     pt: "As cabeças das notas mostram altura e ritmo. Já a dinâmica, o andamento, a articulação e os sinais de roteiro dizem com que intensidade, velocidade e ligação, e em que ordem, a música acontece. A maioria dos termos vem do italiano e funciona como uma língua universal em partituras do mundo todo.",
     ja: "符頭は、音の高さとリズムを示します。どのくらい強く、速く、つなげて、どの順番で演奏するかは、強弱、速度、アーティキュレーション、進行の記号が教えてくれます。用語の多くはイタリア語で、世界中の楽譜に通じる共通語です。",
-    ko: "음표 머리는 음높이와 리듬을 보여 줘요. 셈여림, 빠르기, 아티큘레이션, 연주 순서 기호가 있어야 비로소 얼마나 크게, 얼마나 빠르게, 얼마나 이어서, 어떤 순서로 연주하는지 알 수 있어요. 대부분의 용어는 이탈리아어에서 왔고 전 세계 악보에서 똑같이 쓰여요."
+    ko: "음표 머리는 음높이와 리듬을 보여 줘요. 셈여림, 빠르기, 아티큘레이션, 연주 순서 기호가 있어야 비로소 얼마나 크게, 얼마나 빠르게, 얼마나 이어서, 어떤 순서로 연주하는지 알 수 있어요. 대부분의 용어는 이탈리아어에서 왔고 전 세계 악보에서 똑같이 쓰여요.",
+    hu: "A kottafejek a hangmagasságot és a ritmust mutatják – a dinamika, a tempó, az artikuláció és a sorrendet jelölő jelek árulják el, milyen hangosan, gyorsan, kötve vagy milyen sorrendben szóljon a zene. A legtöbb fogalom történetileg az olaszból ered, és a világ minden partitúrájában érvényes."
   },
   dynScaleTag: {
-    de: "1. Dynamik-Leiter", en: "1. Dynamics Ladder", fr: "1. Échelle des nuances", es: "1. Escala dinámica", it: "1. Scala dinamica", nl: "1. Dynamiekladder", da: "1. Dynamikstige", no: "1. Dynamikkstige", pl: "1. Skala dynamiki", cs: "1. Žebříček dynamiky", uk: "1. Шкала динаміки", ur: "1. آواز کی سیڑھی", tr: "1. Gürlük Merdiveni", ar: "1. سلم الشدة الصوتية", sv: "1. Dynamikskala", el: "1. Κλίμακα δυναμικής", fi: "1. Dynamiikan portaat", pt: "1. Escada da dinâmica", ja: "1. 強弱の階段", ko: "1. 셈여림 계단"
+    de: "1. Dynamik-Leiter", en: "1. Dynamics Ladder", fr: "1. Échelle des nuances", es: "1. Escala dinámica", it: "1. Scala dinamica", nl: "1. Dynamiekladder", da: "1. Dynamikstige", no: "1. Dynamikkstige", pl: "1. Skala dynamiki", cs: "1. Žebříček dynamiky", uk: "1. Шкала динаміки", ur: "1. آواز کی سیڑھی", tr: "1. Gürlük Merdiveni", ar: "1. سلم الشدة الصوتية", sv: "1. Dynamikskala", el: "1. Κλίμακα δυναμικής", fi: "1. Dynamiikan portaat", pt: "1. Escada da dinâmica", ja: "1. 強弱の階段", ko: "1. 셈여림 계단", hu: "1. Dinamikai létra"
   },
   dynScaleTitle: {
     de: "Von flüsterleise (ppp) bis Klanggewalt (fff)",
@@ -6059,7 +6324,8 @@ const NOTATION_REF_UI_I18N = {
     fi: "Kuiskauksen hiljaisesta (ppp) täyteen voimaan (fff)",
     pt: "Do sussurro (ppp) à força total (fff)",
     ja: "ささやくような音（ppp）から、最大の音（fff）まで",
-    ko: "속삭임(ppp)부터 가장 큰 울림(fff)까지"
+    ko: "속삭임(ppp)부터 가장 큰 울림(fff)까지",
+    hu: "A suttogástól (ppp) a hangzás teljes erejéig (fff)"
   },
   dynScaleBtn: {
     de: "▶ Dynamik-Leiter (pp → ff) hören",
@@ -6081,10 +6347,11 @@ const NOTATION_REF_UI_I18N = {
     fi: "▶ Kuuntele dynamiikan portaat (pp → ff)",
     pt: "▶ Ouvir a escada da dinâmica (pp → ff)",
     ja: "▶ 強弱の階段を聴く（pp → ff）",
-    ko: "▶ 셈여림 계단 (pp → ff) 듣기"
+    ko: "▶ 셈여림 계단 (pp → ff) 듣기",
+    hu: "▶ Dinamikai létra (pp → ff) meghallgatása"
   },
   tempoScaleTag: {
-    de: "2. Tempo-Spektrum", en: "2. Tempo Spectrum", fr: "2. Spectre des tempos", es: "2. Espectro de tempo", it: "2. Spettro dei tempi", nl: "2. Tempospectrum", da: "2. Fra langsomt til hurtigt", no: "2. Tempospekter", pl: "2. Spektrum temp", cs: "2. Spektrum temp", uk: "2. Спектр темпів", ur: "2. رفتار کا پیمانہ", tr: "2. Tempo Yelpazesi", ar: "2. طيف السرعات الإيقاعية", sv: "2. Tempospektrum", el: "2. Φάσμα τέμπο", fi: "2. Tempojen kirjo", pt: "2. Espectro dos andamentos", ja: "2. 速度の幅", ko: "2. 빠르기의 범위"
+    de: "2. Tempo-Spektrum", en: "2. Tempo Spectrum", fr: "2. Spectre des tempos", es: "2. Espectro de tempo", it: "2. Spettro dei tempi", nl: "2. Tempospectrum", da: "2. Fra langsomt til hurtigt", no: "2. Tempospekter", pl: "2. Spektrum temp", cs: "2. Spektrum temp", uk: "2. Спектр темпів", ur: "2. رفتار کا پیمانہ", tr: "2. Tempo Yelpazesi", ar: "2. طيف السرعات الإيقاعية", sv: "2. Tempospektrum", el: "2. Φάσμα τέμπο", fi: "2. Tempojen kirjo", pt: "2. Espectro dos andamentos", ja: "2. 速度の幅", ko: "2. 빠르기의 범위", hu: "2. Tempóskála"
   },
   tempoScaleTitle: {
     de: "Dieselbe Melodie in 6 klassischen Grundtempi",
@@ -6106,10 +6373,11 @@ const NOTATION_REF_UI_I18N = {
     fi: "Sama melodia kuudessa klassisessa perustempossa",
     pt: "A mesma melodia em 6 andamentos clássicos",
     ja: "同じメロディを、6つの代表的な速さで",
-    ko: "같은 멜로디를 대표적인 기본 빠르기 6가지로"
+    ko: "같은 멜로디를 대표적인 기본 빠르기 6가지로",
+    hu: "Ugyanaz a dallam 6 klasszikus alaptempóban"
   },
   flowGuideTag: {
-    de: "4. Navigieren im Notenblatt", en: "4. Navigating a Score", fr: "4. Naviguer dans la partition", es: "4. Navegar por la partitura", it: "4. Orientarsi nello spartito", nl: "4. Navigeren in de bladmuziek", da: "4. Finde frem i et nodebillede", no: "4. Finne fram i et notebilde", pl: "4. Nawigacja w nutach", cs: "4. Orientace v notách", uk: "4. Навігація в партитурі", ur: "4. نوٹیشن میں راستہ", tr: "4. Nota Sayfasında Yol Bulma", ar: "4. التنقل في المدونة الموسيقية", sv: "4. Hitta rätt i noterna", el: "4. Πλοήγηση στην παρτιτούρα", fi: "4. Näin luovit nuotissa", pt: "4. Navegar pela partitura", ja: "4. 楽譜の進み方", ko: "4. 악보에서 길 찾기"
+    de: "4. Navigieren im Notenblatt", en: "4. Navigating a Score", fr: "4. Naviguer dans la partition", es: "4. Navegar por la partitura", it: "4. Orientarsi nello spartito", nl: "4. Navigeren in de bladmuziek", da: "4. Finde frem i et nodebillede", no: "4. Finne fram i et notebilde", pl: "4. Nawigacja w nutach", cs: "4. Orientace v notách", uk: "4. Навігація в партитурі", ur: "4. نوٹیشن میں راستہ", tr: "4. Nota Sayfasında Yol Bulma", ar: "4. التنقل في المدونة الموسيقية", sv: "4. Hitta rätt i noterna", el: "4. Πλοήγηση στην παρτιτούρα", fi: "4. Näin luovit nuotissa", pt: "4. Navegar pela partitura", ja: "4. 楽譜の進み方", ko: "4. 악보에서 길 찾기", hu: "4. Tájékozódás a kottában"
   },
   flowGuideTitle: {
     de: "So funktionieren Wiederholungen, Volten, Segno & Coda",
@@ -6131,10 +6399,11 @@ const NOTATION_REF_UI_I18N = {
     fi: "Miten kertaukset, maalit, segno ja coda toimivat vaihe vaiheelta",
     pt: "Como funcionam repetições, casas, Segno e coda, passo a passo",
     ja: "反復記号、1番・2番括弧、セーニョ、コーダの仕組みを順番に",
-    ko: "도돌이표, 도돌이 괄호, 세뇨, 코다는 이렇게 작동해요"
+    ko: "도돌이표, 도돌이 괄호, 세뇨, 코다는 이렇게 작동해요",
+    hu: "Így működik az ismétlés, a prima/seconda volta, a segno és a coda"
   },
   flowOrderLabel: {
-    de: "Spielreihenfolge:", en: "Play order:", fr: "Ordre de jeu :", es: "Orden de ejecución:", it: "Ordine di esecuzione:", nl: "Speelvolgorde:", da: "Spillerækkefølge:", no: "Spillerekkefølge:", pl: "Kolejność gry:", cs: "Pořadí hry:", uk: "Порядок гри:", ur: "بجانے کی ترتیب:", tr: "Çalım sırası:", ar: "ترتيب العزف:", sv: "Spelordning:", el: "Σειρά παιξίματος:", fi: "Soittojärjestys:", pt: "Ordem de execução:", ja: "演奏順序：", ko: "연주 순서:"
+    de: "Spielreihenfolge:", en: "Play order:", fr: "Ordre de jeu :", es: "Orden de ejecución:", it: "Ordine di esecuzione:", nl: "Speelvolgorde:", da: "Spillerækkefølge:", no: "Spillerekkefølge:", pl: "Kolejność gry:", cs: "Pořadí hry:", uk: "Порядок гри:", ur: "بجانے کی ترتیب:", tr: "Çalım sırası:", ar: "ترتيب العزف:", sv: "Spelordning:", el: "Σειρά παιξίματος:", fi: "Soittojärjestys:", pt: "Ordem de execução:", ja: "演奏順序：", ko: "연주 순서:", hu: "Játéksorrend:"
   },
   practiceCta: {
     de: "Direkt üben: Symbole & Spielanweisungen →",
@@ -6156,7 +6425,8 @@ const NOTATION_REF_UI_I18N = {
     fi: "Harjoittele nyt: Merkit ja termit →",
     pt: "Praticar agora: Símbolos e termos →",
     ja: "今すぐ練習：記号と演奏指示 →",
-    ko: "바로 연습하기: 기호와 나타냄말 →"
+    ko: "바로 연습하기: 기호와 나타냄말 →",
+    hu: "Gyakorlás most: jelek és előadói utasítások →"
   },
   backToClefsLink: {
     de: "Auch im Wissens-Hub: Notenschrift, Schlüssel & Vorzeichen →",
@@ -6178,18 +6448,19 @@ const NOTATION_REF_UI_I18N = {
     fi: "Myös tietopankissa: Nuottiviivasto, avaimet ja etumerkinnät →",
     pt: "Também em Conhecimento: pentagrama, claves e armaduras →",
     ja: "解説の関連記事：五線、音部記号、調号 →",
-    ko: "지식에서 함께 보기: 악보, 음자리표, 임시표 →"
+    ko: "지식에서 함께 보기: 악보, 음자리표, 임시표 →",
+    hu: "A Tudástárban is: hangjegyírás, kulcsok és módosítójelek →"
   },
   secDynamics: {
-    de: "Dynamik & Lautstärke", en: "Dynamics & Volume", fr: "Nuances et volume", es: "Dinámica y volumen", it: "Dinamica e volume", nl: "Dynamiek & volume", da: "Dynamik & lydstyrke", no: "Dynamikk & lydstyrke", pl: "Dynamika i głośność", cs: "Dynamika a hlasitost", uk: "Динаміка та гучність", ur: "آواز کی سطح (ڈائنامکس)", tr: "Gürlük ve Ses Düzeyi", ar: "الشدة ومستوى الصوت", sv: "Dynamik och styrka", el: "Δυναμική και ένταση", fi: "Dynamiikka ja voimakkuus", pt: "Dinâmica e intensidade", ja: "強弱と音量", ko: "셈여림"
+    de: "Dynamik & Lautstärke", en: "Dynamics & Volume", fr: "Nuances et volume", es: "Dinámica y volumen", it: "Dinamica e volume", nl: "Dynamiek & volume", da: "Dynamik & lydstyrke", no: "Dynamikk & lydstyrke", pl: "Dynamika i głośność", cs: "Dynamika a hlasitost", uk: "Динаміка та гучність", ur: "آواز کی سطح (ڈائنامکس)", tr: "Gürlük ve Ses Düzeyi", ar: "الشدة ومستوى الصوت", sv: "Dynamik och styrka", el: "Δυναμική και ένταση", fi: "Dynamiikka ja voimakkuus", pt: "Dinâmica e intensidade", ja: "強弱と音量", ko: "셈여림", hu: "Dinamika és hangerő"
   },
   secTempo: {
-    de: "Tempo, Agogik & Ausdruck", en: "Tempo, Agogics & Character", fr: "Tempo, agogique et caractère", es: "Tempo, agógica y carácter", it: "Tempo, agogica e carattere", nl: "Tempo, agogiek & expressie", da: "Tempo, agogik & karakter", no: "Tempo, agogikk & karakter", pl: "Tempo, agogika i charakter", cs: "Tempo, agogika a výraz", uk: "Темп, агогіка й характер", ur: "رفتار اور تاثرات", tr: "Tempo, Agogik ve İfade", ar: "السرعة والمرونة الزمنية والتعبير", sv: "Tempo, agogik och uttryck", el: "Τέμπο, αγωγική και χαρακτήρας", fi: "Tempo, agogiikka ja ilmaisu", pt: "Andamento, agógica e caráter", ja: "速度、緩急、曲想", ko: "빠르기, 템포 변화, 표현"
+    de: "Tempo, Agogik & Ausdruck", en: "Tempo, Agogics & Character", fr: "Tempo, agogique et caractère", es: "Tempo, agógica y carácter", it: "Tempo, agogica e carattere", nl: "Tempo, agogiek & expressie", da: "Tempo, agogik & karakter", no: "Tempo, agogikk & karakter", pl: "Tempo, agogika i charakter", cs: "Tempo, agogika a výraz", uk: "Темп, агогіка й характер", ur: "رفتار اور تاثرات", tr: "Tempo, Agogik ve İfade", ar: "السرعة والمرونة الزمنية والتعبير", sv: "Tempo, agogik och uttryck", el: "Τέμπο, αγωγική και χαρακτήρας", fi: "Tempo, agogiikka ja ilmaisu", pt: "Andamento, agógica e caráter", ja: "速度、緩急、曲想", ko: "빠르기, 템포 변화, 표현", hu: "Tempó, agogika és kifejezés"
   },
   secArticulation: {
-    de: "Artikulation, Verzierungen & Spielweisen", en: "Articulation, Ornaments & Playing Styles", fr: "Articulation, ornements et modes de jeu", es: "Articulación, adornos y modos de toque", it: "Articolazione, abbellimenti e tecniche", nl: "Articulatie, versieringen & speelwijzen", da: "Artikulation, udsmykninger & spillemåder", no: "Artikulasjon, forsiringer & spillemåter", pl: "Artykulacja, ozdobniki i sposoby gry", cs: "Artikulace, ozdoby a způsoby hry", uk: "Артикуляція, мелізми та прийоми гри", ur: "ادائیگی، سجاوٹ اور بجانے کے انداز", tr: "Artikülasyon, Süslemeler ve Çalım Teknikleri", ar: "الأداء والزخارف وأساليب العزف", sv: "Artikulation, ornament och spelsätt", el: "Άρθρωση, στολίδια και τρόποι παιξίματος", fi: "Artikulaatio, koristeet ja soittotavat", pt: "Articulação, ornamentos e modos de tocar", ja: "アーティキュレーション、装飾音、奏法", ko: "아티큘레이션, 꾸밈음, 주법"
+    de: "Artikulation, Verzierungen & Spielweisen", en: "Articulation, Ornaments & Playing Styles", fr: "Articulation, ornements et modes de jeu", es: "Articulación, adornos y modos de toque", it: "Articolazione, abbellimenti e tecniche", nl: "Articulatie, versieringen & speelwijzen", da: "Artikulation, udsmykninger & spillemåder", no: "Artikulasjon, forsiringer & spillemåter", pl: "Artykulacja, ozdobniki i sposoby gry", cs: "Artikulace, ozdoby a způsoby hry", uk: "Артикуляція, мелізми та прийоми гри", ur: "ادائیگی، سجاوٹ اور بجانے کے انداز", tr: "Artikülasyon, Süslemeler ve Çalım Teknikleri", ar: "الأداء والزخارف وأساليب العزف", sv: "Artikulation, ornament och spelsätt", el: "Άρθρωση, στολίδια και τρόποι παιξίματος", fi: "Artikulaatio, koristeet ja soittotavat", pt: "Articulação, ornamentos e modos de tocar", ja: "アーティキュレーション、装飾音、奏法", ko: "아티큘레이션, 꾸밈음, 주법", hu: "Artikuláció, díszítések és játékmódok"
   },
   secNavigation: {
-    de: "Ablauf, Taktstriche & Sprungzeichen", en: "Form, Barlines & Jump Signs", fr: "Structure, barres et renvois", es: "Estructura, barras y saltos", it: "Struttura, stanghette e rimandi", nl: "Verloop, maatstrepen & sprongtekens", da: "Form, taktstreger & springtegn", no: "Form, taktstreker & hopptegn", pl: "Forma, kreski taktowe i znaki skoku", cs: "Průběh, taktové čáry a značky skoků", uk: "Форма, тактові риски та знаки переходів", ur: "ترتیب، بار لائنز اور چھلانگ کی علامات", tr: "Akış, Ölçü Çizgileri ve Atlama İşaretleri", ar: "التسلسل وخطوط المازورة وعلامات القفز", sv: "Förlopp, taktstreck och hopptecken", el: "Μορφή, διαστολές και σημάδια μετάβασης", fi: "Muoto, tahtiviivat ja hyppymerkit", pt: "Forma, barras e sinais de salto", ja: "形式、小節線、進行の記号", ko: "연주 순서, 세로줄, 도약 기호"
+    de: "Ablauf, Taktstriche & Sprungzeichen", en: "Form, Barlines & Jump Signs", fr: "Structure, barres et renvois", es: "Estructura, barras y saltos", it: "Struttura, stanghette e rimandi", nl: "Verloop, maatstrepen & sprongtekens", da: "Form, taktstreger & springtegn", no: "Form, taktstreker & hopptegn", pl: "Forma, kreski taktowe i znaki skoku", cs: "Průběh, taktové čáry a značky skoků", uk: "Форма, тактові риски та знаки переходів", ur: "ترتیب، بار لائنز اور چھلانگ کی علامات", tr: "Akış, Ölçü Çizgileri ve Atlama İşaretleri", ar: "التسلسل وخطوط المازورة وعلامات القفز", sv: "Förlopp, taktstreck och hopptecken", el: "Μορφή, διαστολές και σημάδια μετάβασης", fi: "Muoto, tahtiviivat ja hyppymerkit", pt: "Forma, barras e sinais de salto", ja: "形式、小節線、進行の記号", ko: "연주 순서, 세로줄, 도약 기호", hu: "Sorrend, ütemvonalak és ugrásjelek"
   }
 };

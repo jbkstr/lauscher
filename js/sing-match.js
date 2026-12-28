@@ -141,25 +141,24 @@ function getSingIntervalDirectionLabel(dir = state?.settings?.singIntervalDirect
 }
 
 function getSingMatchSummaryText(mode, includeCategory = true) {
-  const lvlWord = tr("Stufe", "Level");
   if (mode === "sing-degree") {
     const lvl = parseInt(state.settings.singDegreeDifficulty, 10) || 1;
-    const text = `${lvlWord} ${lvl} (${getSingDegreeLevelLabel(lvl)})`;
+    const text = `${formatLevelName(lvl)} (${getSingDegreeLevelLabel(lvl)})`;
     return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
   }
   if (mode === "sing-sight" || mode === "sing-voice") {
     const lvl = getExerciseModeCurrentLevel(mode);
-    const text = `${lvlWord} ${lvl} (${getExerciseModeLevelLabel(mode, lvl)})`;
+    const text = `${formatLevelName(lvl)} (${getExerciseModeLevelLabel(mode, lvl)})`;
     return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
   }
   if (mode === "sing-melody") {
     const lvl = parseInt(state.settings.singMelodyDifficulty, 10) || 1;
     const lbl = typeof getSingMelodyLevelLabel === "function" ? getSingMelodyLevelLabel(lvl) : "";
-    const text = lbl ? `${lvlWord} ${lvl} (${lbl})` : `${lvlWord} ${lvl}`;
+    const text = lbl ? `${formatLevelName(lvl)} (${lbl})` : formatLevelName(lvl);
     return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
   }
   const lvl = parseInt(state.settings.singIntervalDifficulty, 10) || 1;
-  const text = `${lvlWord} ${lvl} (${getSingIntervalLevelLabel(lvl)}) • ${getSingIntervalDirectionLabel()}`;
+  const text = `${formatLevelName(lvl)} (${getSingIntervalLevelLabel(lvl)}) • ${getSingIntervalDirectionLabel()}`;
   return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
 }
 

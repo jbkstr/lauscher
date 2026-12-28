@@ -44,7 +44,7 @@ function getSoundstageInstrumentLabel(instId) {
     case "brass":   return tr("Bläser", "Brass");
     case "strings": return tr("Streicher", "Strings");
     case "voice":   return tr("Chor", "Choir");
-    case "bass":    return tr("Bass", "Bass", { ja: "ベース", ko: "베이스" });
+    case "bass":    return tr("Bass", "Bass", { ja: "ベース", ko: "베이스", hu: "Basszus" });
     case "perc":    return tr("Percussion", "Percussion");
     case "drums":   return tr("Drums", "Drums");
     default:        return String(instId || "");

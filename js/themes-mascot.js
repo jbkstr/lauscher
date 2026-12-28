@@ -1078,7 +1078,8 @@ function notifyStorageSaveFailed() {
       fi: "Asetuksia ei voitu tallentaa – tallennustila on täynnä tai estetty. Tee varmuuskopio toiminnolla ”Varmuuskopioi profiili”.",
       pt: "Não foi possível salvar os ajustes: o armazenamento está cheio ou bloqueado. Faça backup do seu perfil com “Fazer backup do perfil”.",
       ja: "設定を保存できませんでした。保存容量がいっぱいか、保存が制限されています。「プロフィールをバックアップ」で保存してください。",
-      ko: "설정을 저장하지 못했어요. 저장 공간이 가득 찼거나 막혀 있어요. ‘프로필 백업’으로 프로필을 백업해 두세요."
+      ko: "설정을 저장하지 못했어요. 저장 공간이 가득 찼거나 막혀 있어요. ‘프로필 백업’으로 프로필을 백업해 두세요.",
+      hu: "A beállításokat nem sikerült menteni – a tárhely megtelt vagy zárolva van. Mentsd a profilodat a „Profil mentése” gombbal."
     }
   ), "error", 6500);
 }

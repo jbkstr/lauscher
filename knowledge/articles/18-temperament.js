@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi piano on tarkoituksella epävireessä?",
     pt: "Por que o piano é desafinado de propósito?",
     ja: "ピアノは、なぜわざとずらして調律する？",
-    ko: "피아노는 왜 일부러 어긋나게 조율할까요?"
+    ko: "피아노는 왜 일부러 어긋나게 조율할까요?",
+    hu: "Miért hangoljuk el szándékosan a zongorát?"
   }),
   subtitle: text({
     "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Puhdas ja tasavireinen viritys, pythagoralainen komma ja mitä ”Sweetened” tarkoittaa viritysmittarissa",
     pt: "Afinação pura e temperamento igual, a coma pitagórica e o que “Sweetened” significa no afinador",
     ja: "純正律と平均律、ピタゴラスコンマ、そしてチューナーの「スウィートン」の意味",
-    ko: "순정률과 평균율, 피타고라스 콤마, 그리고 튜너의 ‘Sweetened’가 뜻하는 것"
+    ko: "순정률과 평균율, 피타고라스 콤마, 그리고 튜너의 ‘Sweetened’가 뜻하는 것",
+    hu: "Tiszta és egyenletes hangolás, a püthagoraszi komma, és mit jelent a hangolóban a „Sweetened”"
   }),
   tag: text({
     "de": "Stimmung & Akustik",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Viritys ja akustiikka",
     pt: "Afinação e acústica",
     ja: "音律と音響",
-    ko: "조율과 음향"
+    ko: "조율과 음향",
+    hu: "Hangolás és akusztika"
   }),
   render: articleBody(html({
     de: `
@@ -1609,6 +1612,83 @@ registerArticle({
         </ul>
         <div class="k-btn-row">
           <button class="btn-tool" data-open-tuner>튜너 열기 →</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Hangolás és akusztika</span>
+        <h2>Egy kompromisszum, amelyet nap mint nap hallasz</h2>
+        <p class="article-lead">
+          Egy frissen hangolt zongora szigorúan véve szinte minden hangközében egy egészen kicsit hamis – méghozzá teljesen szándékosan. Csak így lehet ugyanazon a billentyűzeten mind a 24 dúr és moll hangnemben játszani. Emögött egy számtani probléma áll, amely több mint 2000 éve foglalkoztatja a zenészeket.
+        </p>
+
+        <h3>Tiszta hangközök: egyszerű számarányok</h3>
+        <p>
+          Ha két hang különösen nyugodtan szól együtt, a frekvenciáik egyszerű arányban állnak: oktáv <strong>2:1</strong>, kvint <strong>3:2</strong>, nagy terc <strong>5:4</strong>. Ekkor a felhangjaik pontosan egymásra illenek, és semmi sem lebeg.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Tovább a „Konszonancia és disszonancia” cikkhez →</button>
+        </div>
+
+        <h3>A probléma: tizenkét kvint nem ér körbe</h3>
+        <p>
+          Ha tizenkét tiszta kvintet rakunk egymásra (C – G – D – A – E – …), újra C-re érkezünk, hét oktávval feljebb. Elvileg. Valójában a kvinttorony egy kicsivel túl magas: a (3/2)¹² nagyjából 129,75, hét oktáv viszont pontosan 2⁷ = 128. Ennek a nagyjából 23,5 centes – majdnem negyed félhangnyi – résnek a neve <strong>püthagoraszi komma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Halláspróba: a komma</h4>
+          <p>Előbb a szokásos C, aztán a kettő egyszerre: a tizenkét tiszta kvint végén álló C (visszahozva a kiinduló oktávba) az eredetivel együtt. A hullámzás az a rés, amelynek valahol el kell tűnnie a rendszerben.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Eredeti C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Kvintekből kapott C + eredeti C</button>
+          </div>
+        </div>
+
+        <h3>A megoldás: minden félhang egyforma</h3>
+        <p>Az <strong>egyenletes hangolás</strong> igazságosan elosztja a kommát mind a tizenkét kvint között. Minden félhang pontosan egyforma (100 cent). A következmények:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kvintek:</strong> csak alig 2 centtel szűkebbek – gyakorlatilag tiszták. Legfeljebb lassú lebegést hallasz.</li>
+          <li><strong>Nagy tercek:</strong> nagyjából 14 centtel tágabbak. Aki jól figyel, gyors vibrálást vesz észre a hangzásban.</li>
+          <li><strong>Cserébe:</strong> minden hangnem egyformán jól szól, és korlátlanul lehet modulálni vagy transzponálni.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Halláspróba: tiszta és egyenletes</h4>
+          <p>Figyelj a gyors vibrálásra az egyenletes hangolású tercnél – a tiszta tercnél a hangzás nyugodtan áll. A kvinteknél sokkal kisebb a különbség.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Tiszta nagy terc (5:4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Egyenletes hangolású nagy terc</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Tiszta kvint (3:2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Egyenletes hangolású kvint</button>
+          </div>
+        </div>
+
+        <h3>Pillantás a történelembe</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Püthagoraszi (középkor)</h5>
+            <p>Tiszta kvintek, cserébe nagyon éles tercek – ez illett egy olyan zenéhez, amely főként kvintekre és oktávokra épült.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Középhangos (reneszánsz és kora barokk)</h5>
+            <p>Tiszta nagy tercek, cserébe egy használhatatlan „farkaskvint”. A távoli hangnemek hamisan szóltak, ezért kerülték őket.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Jól temperált és egyenletes</h5>
+            <p>Bach <em>Das Wohltemperierte Klavier</em> című gyűjteménye (1722) megmutatta, hogy mind a 24 hangnemben lehet játszani – még enyhe színkülönbségekkel. A teljesen egyenletes hangolás a 19. században terjedt el, és ma ez a szabvány.</p>
+          </div>
+        </div>
+
+        <h3>Mi köze ehhez a hangolónak</h3>
+        <ul class="article-steps-list">
+          <li><strong>Egyenletes:</strong> az alapbeállítás. Minden húrt az egyenletes hangolás szerinti magasságára hangolunk.</li>
+          <li><strong>Sweetened (gitár, az „Intonáció” alatt):</strong> a bundok egyenletes hangolás szerint vannak elhelyezve, de lefogáskor a húrfeszesség és az ujjnyomás sok hangot kissé felfelé húz. A Sweetened hangolás ezért a legtöbb húrt 0,5–2 centtel mélyebbre hangolja, a viszonyítási alap a H-húr marad. Az első fekvés nyitott akkordjai így kerekebbek.</li>
+          <li><strong>Railsback (zongora, a „Széthúzás” alatt):</strong> a zongorahúrok merevek, felhangjaik kissé magasabban vannak az elvártnál. A zongorahangolók ezért széthúzzák az oktávokat: a basszust mélyebbre, a diszkantot magasabbra – a széleken akár 30 centtel. A görbe O. L. Railsback fizikus nevét viseli.</li>
+          <li><strong>Kamarahang:</strong> az A 440 Hz a nemzetközi szabvány. Sok zenekar kissé magasabbra, 442 vagy 443 Hz-re hangol, a barokk együttesek gyakran mélyebbre, 415 Hz-re. A hangolóban az értéket az A-szabályozóval állítod be.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Hangoló megnyitása →</button>
         </div>
       </div>
     `

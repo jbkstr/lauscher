@@ -25,7 +25,8 @@ registerArticle({
     fi: "Asteikko, joka ei lopu koskaan",
     pt: "A escala que nunca termina",
     ja: "終わらない音階",
-    ko: "끝없이 올라가는 음계"
+    ko: "끝없이 올라가는 음계",
+    hu: "A skála, amely sosem ér véget"
   }),
   subtitle: text({
     "de": "Hör die Shepard-Tonleiter und entdecke, wie drei Stimmen eine endlose Treppe bilden.",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Kuuntele Shepardin asteikko ja selvitä, miten kolme ääntä rakentaa loputtomat portaat.",
     pt: "Ouça a escala de Shepard e descubra como três vozes constroem uma escada sem fim.",
     ja: "シェパード・トーンを聴いて、3つの声が終わりのない階段を作る仕組みを見つける",
-    ko: "셰퍼드 음계를 듣고, 세 성부가 어떻게 끝없는 계단을 만드는지 알아보세요."
+    ko: "셰퍼드 음계를 듣고, 세 성부가 어떻게 끝없는 계단을 만드는지 알아보세요.",
+    hu: "Hallgasd meg a Shepard-skálát, és fedezd fel, hogyan alkot három szólam végtelen lépcsőt."
   }),
   tag: text({
     "de": "Hörillusion",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Kuuloharha",
     pt: "Ilusão auditiva",
     ja: "音の錯覚",
-    ko: "청각 착각"
+    ko: "청각 착각",
+    hu: "Hallási illúzió"
   }),
   render: articleBody(html({
     de: `
@@ -991,6 +994,52 @@ registerArticle({
         <h3>다음에 음악을 들을 때</h3>
         <p>후렴 앞에서 길게 올라가는 부분이 나오면 베이스에 귀 기울여 보세요. 멜로디와 함께 올라가나요, 가만히 있나요, 아니면 중간에 더 낮은 곳에서 다시 시작하나요? 그 부분을 두 번 듣고 매번 다른 성부를 따라가 보세요.</p>
         <p>주파수 연습에서는 사인파 하나하나로 낮은 음역, 가운데 음역, 높은 음역을 구별하는 연습을 할 수 있어요.</p>
+      </div>`,
+    hu: `
+      <div class="article-body shepard">
+        <span class="k-card-tag tag-sage">Hallási kísérlet</span>
+        <h2>Milyen magasra jut a skála?</h2>
+        <p class="article-lead">Lauschebär hangokból épített lépcsőt. Hunyd be a szemed, és minden lépésnél emeld egy kicsit a kezed. Hol van a kezed, amikor az utolsó hang elhal?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-up"><span>A hanglépcső</span><span class="demo-action">Lejátszás</span></button>
+        <p>Mennyivel magasabb az utolsó hang az elsőnél? Próbáld megbecsülni a távolságot. Egy kis lépés, egy oktáv vagy akár több is?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-ends"><span>Csak az eleje és a vége</span><span class="demo-action">Lejátszás</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Milyen messzire jutottál?</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Újra a kiindulópontnál vagy. Tizenkét félhanglépés után megint pontosan a kezdő hangzást hallod. Ebben a példában háromszor tetted meg a kört. Ha a kezed most magasan van, működött az érzékcsalódás.</p>
+          </div>
+        </details>
+
+        <h3>Ki veszi át a következő fokot?</h3>
+        <p>Képzeld el, hogy három ember ugyanazt a dallamot énekli. Az egyik hang mélyen, a második egy oktávval feljebb, a harmadik még egy oktávval magasabban. Együtt emelkednek félhangról félhangra.</p>
+        <p>Most a legmagasabb hang egyre halkul. Közben alulról egy halk hang egyre tisztábban áttör. Így követni tudod az emelkedést, bár a hangzás egésze ugyanabban a magasságban marad. Ennek a hallási illúziónak a neve <strong>Shepard-skála</strong>.</p>
+
+        <div class="article-highlight-box">
+          <h3>Hallgasd meg a három réteget</h3>
+          <p>Lauschebär ehhez tiszta szinuszhangokat használ. Minden oszlop a kör egy hangzását jelöli. A magassága azt mutatja, milyen hangosan van bekeverve az adott réteg. Először a felsőre figyelj.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-high"><span>Fent</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Lejátszás</span></button>
+          <p>A hangok emelkednek, és közben szinte észrevétlenül eltűnnek. Mikortól nem hallod már őket?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-low"><span>Lent</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Lejátszás</span></button>
+          <p>Itt csenddel kezdődik. Hallod, ahogy a mély hangok előretolakodnak?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-middle"><span>Középen</span><span class="shepard-levels" dir="ltr" aria-hidden="true"></span><span class="demo-action">Lejátszás</span></button>
+          <p>Ez a szólam félúton a legerősebb. Összeköti a másik kettőt.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-round"><span>Egy kör együtt</span><span class="demo-action">Lejátszás</span></button>
+          <p>A végén az alsó szólam pontosan olyan magas és olyan hangos, mint az elején a középső. A középső átvette a felső helyét. Ezzel kezdődhet a következő kör.</p>
+        </div>
+
+        <h3>Lefelé is működik?</h3>
+        <p>Fordítsd meg a lépcsőt. Melyik végén kell most halkulnia egy szólamnak, hogy az ereszkedés mindig folytatódhasson?</p>
+        <button type="button" class="btn-tool form-demo" data-play-melody-demo="shepard-down"><span>A lépcső lefelé</span><span class="demo-action">Lejátszás</span></button>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Az irány ellenőrzése</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>Ezúttal a legmélyebb szólam tűnik el. Felül egy új lép be. Ha meghallod a váltást, legközelebb csak a két egymást követő hangzás távolságát kövesd.</p>
+          </div>
+        </details>
+
+        <h3>A következő zenehallgatáskor</h3>
+        <p>A következő hosszú, refrén előtti emelkedésnél figyelj a basszusra. A dallammal együtt emelkedik, fekve marad, vagy közben mélyebbről újrakezdi? Hallgasd meg kétszer a részletet, és mindkétszer más szólamot kövess.</p>
+        <p>A frekvenciagyakorlatban egyes szinuszhangokkal gyakorolhatod a mély, a közepes és a magas fekvés megkülönböztetését.</p>
       </div>`
   }))
 });

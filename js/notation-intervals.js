@@ -60,7 +60,7 @@ function getNotationIntervalChoice(key) {
   const number = key.slice(1);
   const symbol = key.startsWith("N") ? number
     : state.profile.intervalNotation === "intl" ? key
-      : getAppLanguage() === "cs" ? formatIntervalSymbol(key)
+      : ["cs", "hu"].includes(getAppLanguage()) ? formatIntervalSymbol(key)
         : getAppLanguage() === "pt" ? number + key[0] // brasilianisch 4A, 5d
           : key.replace("A", "ü").replace("d", "v");
   const short = {

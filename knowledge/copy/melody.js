@@ -22,7 +22,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "1. Askel, hyppy ja kaari",
     pt: "1. Graus conjuntos, saltos e contorno",
     ja: "1. 順次進行、跳躍、旋律の線",
-    ko: "1. 걸음, 도약, 윤곽"
+    ko: "1. 걸음, 도약, 윤곽",
+    hu: "1. Lépés, ugrás és dallamvonal"
   }),
   sec1Chip: text({
     "de": "Warum Melodien im Ohr bleiben",
@@ -44,7 +45,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Miksi melodiat jäävät mieleen",
     pt: "Por que melodias grudam no ouvido",
     ja: "メロディが耳に残る理由",
-    ko: "멜로디가 귀에 남는 까닭"
+    ko: "멜로디가 귀에 남는 까닭",
+    hu: "Miért maradnak a dallamok a fülünkben"
   }),
   sec1Title: text({
     "de": "Was eine unvergessliche Melodie ausmacht",
@@ -66,7 +68,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Mikä tekee melodiasta unohtumattoman",
     pt: "O que torna uma melodia inesquecível",
     ja: "忘れられないメロディの秘密",
-    ko: "잊을 수 없는 멜로디는 무엇이 다를까요?"
+    ko: "잊을 수 없는 멜로디는 무엇이 다를까요?",
+    hu: "Mitől felejthetetlen egy dallam"
   }),
   sec1Lead: text({
     "de": "Die stärksten Melodien der Musikgeschichte klingen mühelos singbar – und das ist kein Zufall. Sie folgen einem einfachen Gleichgewicht aus <strong>ruhigen Tonschritten</strong> (Sekunden) und wenigen, gezielten <strong>Sprüngen</strong> als emotionalem Ausrufezeichen:",
@@ -88,7 +91,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Musiikin hienoimmat melodiat tuntuvat vaivattomilta laulaa – eikä se ole sattumaa. Niissä ovat tasapainossa <strong>sulavat askeleet</strong> (sekunnit) ja muutama hyvin sijoitettu <strong>hyppy</strong> tunteen huutomerkkinä:",
     pt: "As maiores melodias parecem fáceis de cantar, e isso não é por acaso. Elas equilibram <strong>graus conjuntos fluentes</strong> (segundas) com alguns <strong>saltos</strong> bem colocados, como pontos de exclamação emocionais:",
     ja: "すぐれたメロディは、苦もなく歌えるように聞こえます。偶然ではありません。<strong>なめらかな順次進行</strong>（2度）と、感情の「！」になる、いくつかの<strong>跳躍</strong>が釣り合っているのです。",
-    ko: "음악사에서 가장 힘 있는 멜로디는 힘들이지 않고 부를 수 있어요. 우연이 아니에요. <strong>차분한 걸음</strong>(2도)과, 감정의 느낌표처럼 꼭 필요한 곳에만 쓰는 <strong>도약</strong>이 단순한 균형을 이뤄요:"
+    ko: "음악사에서 가장 힘 있는 멜로디는 힘들이지 않고 부를 수 있어요. 우연이 아니에요. <strong>차분한 걸음</strong>(2도)과, 감정의 느낌표처럼 꼭 필요한 곳에만 쓰는 <strong>도약</strong>이 단순한 균형을 이뤄요:",
+    hu: "A zenetörténet legerősebb dallamai könnyedén énekelhetők – és ez nem véletlen. Egyszerű egyensúlyt követnek: <strong>nyugodt lépések</strong> (szekundok) és kevés, célzott <strong>ugrás</strong>, mint érzelmi felkiáltójel:"
   }),
   sec1LeftTitle: text({
     "de": "Schritte tragen den Fluss",
@@ -110,7 +114,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Askeleet kantavat virtaa",
     pt: "Graus conjuntos levam o fluxo",
     ja: "順次進行が流れを運ぶ",
-    ko: "걸음은 흐름을 이끌어요"
+    ko: "걸음은 흐름을 이끌어요",
+    hu: "A lépések viszik a folyamatot"
   }),
   sec1LeftText: text({
     "de": "Bewegt sich eine Melodie überwiegend stufenweise (z. B. <code>Do – Re – Mi – Fa – Sol</code>), folgt das Ohr ihr mühelos wie einem gesprochenen Satz. Schritte erzeugen Nähe und Sanglichkeit.",
@@ -132,7 +137,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Kun melodia liikkuu enimmäkseen asteittain (esim. <code>Do – Re – Mi – Fa – Sol</code>), korva seuraa sitä vaivattomasti kuin luonnollista puhetta. Askeleet luovat lämpöä ja laulettavuutta.",
     pt: "Quando a melodia anda quase só por grau conjunto (por exemplo, <code>Do – Re – Mi – Fa – Sol</code>), o ouvido a segue sem esforço, como a fala natural. Os graus conjuntos trazem calor e facilidade para cantar.",
     ja: "メロディが主に隣の音へ進むと（<code>ド – レ – ミ – ファ – ソ</code>など）、耳は自然な話し声のように、楽に追いかけられます。順次進行は、温かさと歌いやすさを生みます。",
-    ko: "멜로디가 주로 한 음씩 움직이면(예: <code>도 – 레 – 미 – 파 – 솔</code>) 귀는 말 한마디처럼 편안하게 따라가요. 순차 진행은 친근하고 부르기 쉬운 느낌을 줘요."
+    ko: "멜로디가 주로 한 음씩 움직이면(예: <code>도 – 레 – 미 – 파 – 솔</code>) 귀는 말 한마디처럼 편안하게 따라가요. 순차 진행은 친근하고 부르기 쉬운 느낌을 줘요.",
+    hu: "Ha egy dallam túlnyomórészt lépésekben mozog (pl. <code>dó – ré – mi – fá – szó</code>), a fül könnyedén követi, mint egy kimondott mondatot. A lépések közelséget és énekelhetőséget teremtenek."
   }),
   sec1RightTitle: text({
     "de": "Sprünge setzen Höhepunkte",
@@ -154,7 +160,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Hypyt luovat kohokohtia",
     pt: "Saltos criam pontos altos",
     ja: "跳躍が山場を作る",
-    ko: "도약은 절정을 만들어요"
+    ko: "도약은 절정을 만들어요",
+    hu: "Az ugrások tűzik ki a csúcspontokat"
   }),
   sec1RightText: text({
     "de": "Ein großer Sprung nach oben (Quarte, Quinte, Sexte oder Oktave) öffnet plötzlich den Raum und sorgt für Gänsehaut – besonders wirkungsvoll, wenn die Melodie danach <strong>stufenweise in Gegenrichtung</strong> wieder ausgleicht.",
@@ -176,7 +183,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Suuri hyppy ylöspäin (kvartti, kvintti, seksti tai oktaavi) avaa taivaan yhtäkkiä ja nostaa kylmät väreet – etenkin, kun melodia sen jälkeen <strong>tasapainottaa hypyn asteittain vastakkaiseen suuntaan</strong>.",
     pt: "Um salto amplo para cima (4ª, 5ª, 6ª ou oitava) abre o céu de repente e arrepia, sobretudo quando a melodia <strong>compensa depois por grau conjunto na direção contrária</strong>.",
     ja: "上への広い跳躍（4度、5度、6度、オクターブ）は、空がぱっと開けるようで、鳥肌が立ちます。そのあと<strong>反対の向きに順次進行で戻る</strong>と、特に効果的です。",
-    ko: "위로 크게 뛰면(4도, 5도, 6도, 옥타브) 갑자기 공간이 열리고 소름이 돋아요. 그다음 멜로디가 <strong>반대쪽으로 한 음씩</strong> 되돌아올 때 효과가 가장 커요."
+    ko: "위로 크게 뛰면(4도, 5도, 6도, 옥타브) 갑자기 공간이 열리고 소름이 돋아요. 그다음 멜로디가 <strong>반대쪽으로 한 음씩</strong> 되돌아올 때 효과가 가장 커요.",
+    hu: "Egy nagy ugrás felfelé (kvart, kvint, szext vagy oktáv) hirtelen kitárja a teret, és libabőrt okoz – különösen akkor hatásos, ha a dallam utána <strong>ellenkező irányba, lépésekben</strong> egyenlíti ki."
   }),
   sec1Contours: text({
     "de": "<strong>Die 4 klassischen Melodiekonturen:</strong> <em>Bogen</em> (steigt zum Höhepunkt und fällt ruhig ab – der Evergreen), <em>Welle</em> (pendelt sanft auf und ab), <em>Aufstieg</em> (baut Spannung zum Refrain auf) und <em>Abstieg</em> (seufzend, entspannend).",
@@ -198,7 +206,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "<strong>Neljä klassista melodian kaarta:</strong> <em>kaari</em> (nousee huippuun ja laskeutuu rauhassa – ajaton klassikko), <em>aalto</em> (keinuu lempeästi), <em>nouseva</em> (kerää energiaa kertosäettä kohti) ja <em>laskeva</em> (huokaava, vapauttava).",
     pt: "<strong>Os 4 contornos melódicos clássicos:</strong> <em>arco</em> (sobe até um ápice e desce com calma, o clássico atemporal), <em>onda</em> (oscila com suavidade), <em>ascendente</em> (acumula energia rumo ao refrão) e <em>descendente</em> (suspira e solta).",
     ja: "<strong>4つの代表的な旋律の線：</strong><em>アーチ形</em>（頂点まで上がり、静かに戻る。時代をこえた定番）、<em>波形</em>（やさしくうねる）、<em>上行形</em>（サビへ向けて盛り上がる）、<em>下行形</em>（ため息のように、ほどけていく）。",
-    ko: "<strong>대표적인 멜로디 윤곽 4가지:</strong> <em>아치</em>(절정까지 올라갔다가 차분히 내려와요. 가장 오래 사랑받는 모양이에요), <em>물결</em>(부드럽게 오르내려요), <em>오르막</em>(후렴을 향해 긴장을 쌓아요), <em>내리막</em>(한숨 쉬듯 편안해져요)."
+    ko: "<strong>대표적인 멜로디 윤곽 4가지:</strong> <em>아치</em>(절정까지 올라갔다가 차분히 내려와요. 가장 오래 사랑받는 모양이에요), <em>물결</em>(부드럽게 오르내려요), <em>오르막</em>(후렴을 향해 긴장을 쌓아요), <em>내리막</em>(한숨 쉬듯 편안해져요).",
+    hu: "<strong>A 4 klasszikus dallamvonal:</strong> <em>boltív</em> (csúcspontig emelkedik, majd nyugodtan ereszkedik – az örökzöld), <em>hullám</em> (szelíden ringatózik fel és le), <em>emelkedő</em> (feszültséget épít a refrénig) és <em>ereszkedő</em> (sóhajtó, megnyugtató)."
   }),
   sec1BtnStepwise: text({
     "de": "▶ Singbare Bogen-Melodie (Schritte + gezielter Sprung)",
@@ -220,7 +229,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Laulettava kaarimelodia (askelia + tasapainotettu hyppy)",
     pt: "▶ Melodia cantável em arco (graus conjuntos + salto equilibrado)",
     ja: "▶ 歌いやすいアーチ形のメロディ（順次進行＋跳躍）",
-    ko: "▶ 부르기 쉬운 아치형 멜로디 (걸음 + 꼭 필요한 도약)"
+    ko: "▶ 부르기 쉬운 아치형 멜로디 (걸음 + 꼭 필요한 도약)",
+    hu: "▶ Énekelhető, boltíves dallam (lépések + célzott ugrás)"
   }),
   sec1BtnJumpy: text({
     "de": "▶ Kontrast: Nur weite Sprünge (unruhig & schwer zu merken)",
@@ -242,7 +252,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Vastakohta: vain suuria hyppyjä (levoton ja vaikea muistaa)",
     pt: "▶ Contraste: só saltos amplos (inquieto e difícil de lembrar)",
     ja: "▶ 対照例：広い跳躍だけ（落ち着かず、覚えにくい）",
-    ko: "▶ 비교: 큰 도약만 (어수선하고 외우기 어려워요)"
+    ko: "▶ 비교: 큰 도약만 (어수선하고 외우기 어려워요)",
+    hu: "▶ Kontraszt: csak tág ugrások (nyugtalan és nehezen megjegyezhető)"
   }),
   sec2Tag: text({
     "de": "2. Motiv, Variation & Sequenz",
@@ -264,7 +275,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "2. Motiivi, muuntelu ja sekvenssi",
     pt: "2. Motivo, variação e sequência",
     ja: "2. 動機、変奏、反復進行",
-    ko: "2. 동기, 변주, 동형진행"
+    ko: "2. 동기, 변주, 동형진행",
+    hu: "2. Motívum, variáció és szekvencia"
   }),
   sec2Chip: text({
     "de": "Aus 3 Tönen wird ein Song",
@@ -286,7 +298,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "3 sävelestä syntyy laulu",
     pt: "De 3 notas nasce uma música",
     ja: "3つの音が歌になる",
-    ko: "세 음이 노래가 돼요"
+    ko: "세 음이 노래가 돼요",
+    hu: "3 hangból dal születik"
   }),
   sec2Title: text({
     "de": "Wiederholung mit kleiner Änderung: Das Geheimnis von Ohrwürmern",
@@ -308,7 +321,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Toistoa pienellä muutoksella: korvamatojen salaisuus",
     pt: "Repetir com um toque novo: o segredo das melodias que grudam",
     ja: "ひとひねりした繰り返し：耳に残る曲の秘密",
-    ko: "조금씩 바꾸며 되풀이하기: 귀에 맴도는 멜로디의 비밀"
+    ko: "조금씩 바꾸며 되풀이하기: 귀에 맴도는 멜로디의 비밀",
+    hu: "Ismétlés kis változással: a fülbemászó dallamok titka"
   }),
   sec2Lead: text({
     "de": "Ein <strong>Motiv</strong> ist die kleinste erkennbare musikalische Idee – oft nur 3 bis 5 Töne mit einem griffigen Rhythmus (denke an das legendäre <em>Ta-ta-ta-taaa</em> aus Beethovens 5. Sinfonie). Gute Melodien werfen nicht alle zwei Takte neue Ideen in den Raum, sondern <strong>entwickeln ein einziges Motiv</strong> weiter:",
@@ -330,7 +344,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "<strong>Motiivi</strong> on pienin tunnistettava musiikillinen siemen – usein vain 3–5 säveltä ja tarttuva rytmi (ajattele Beethovenin kuuluisaa aihetta <em>ta-ta-ta-taaa</em>). Hienot melodiat eivät heitä uutta ajatusta kahden tahdin välein, vaan <strong>kehittelevät yhtä vahvaa motiivia</strong>:",
     pt: "Um <strong>motivo</strong> é a menor semente musical reconhecível, muitas vezes só 3 a 5 notas com um ritmo marcante (pense no famoso <em>tá-tá-tá-táaa</em> de Beethoven). Grandes melodias não jogam ideias novas a cada dois compassos; elas <strong>desenvolvem um único motivo forte</strong>:",
     ja: "<strong>動機</strong>（モティーフ）は、それとわかる音楽の最小の種です。たいてい、覚えやすいリズムをもつ3〜5音だけでできています（ベートーヴェンの有名な<em>「ダダダダーン」</em>がそうです）。すぐれたメロディは、2小節ごとに新しい考えを出したりしません。<strong>1つの強い動機を発展させる</strong>のです。",
-    ko: "<strong>동기(모티프)</strong>는 알아들을 수 있는 가장 작은 음악 생각이에요. 흔히 3~5개의 음에 귀에 잘 붙는 리듬이 있어요(베토벤 “운명” 교향곡의 전설적인 <em>따따따 딴–</em>을 떠올려 보세요). 좋은 멜로디는 두 마디마다 새 생각을 던지지 않고 <strong>동기 하나를 발전시켜요</strong>:"
+    ko: "<strong>동기(모티프)</strong>는 알아들을 수 있는 가장 작은 음악 생각이에요. 흔히 3~5개의 음에 귀에 잘 붙는 리듬이 있어요(베토벤 “운명” 교향곡의 전설적인 <em>따따따 딴–</em>을 떠올려 보세요). 좋은 멜로디는 두 마디마다 새 생각을 던지지 않고 <strong>동기 하나를 발전시켜요</strong>:",
+    hu: "A <strong>motívum</strong> a legkisebb felismerhető zenei gondolat – gyakran csak 3–5 hang egy megragadó ritmussal (gondolj a legendás <em>ta-ta-ta-táá</em> motívumra Beethoven 5. szimfóniájából). A jó dallamok nem dobnak be kétütemenként új ötletet, hanem <strong>egyetlen motívumot fejlesztenek</strong> tovább:"
   }),
   sec2Items: [
     text({
@@ -353,7 +368,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>Täsmällinen toisto:</strong> Korva rakastaa tunnistamista. Kun kuulet motiivin kahdesti, se jää heti mieleen.",
       pt: "<strong>Repetição exata:</strong> o ouvido adora reconhecer. Ouvir um motivo duas vezes já o fixa na memória.",
       ja: "<strong>そのままの繰り返し：</strong>耳は、聞き覚えのあるものが大好きです。動機を2回聴くと、すぐに記憶に残ります。",
-      ko: "<strong>그대로 되풀이하기:</strong> 귀는 다시 알아듣는 것을 좋아해요! 동기를 두 번 들려주면 바로 기억에 자리 잡아요."
+      ko: "<strong>그대로 되풀이하기:</strong> 귀는 다시 알아듣는 것을 좋아해요! 동기를 두 번 들려주면 바로 기억에 자리 잡아요.",
+      hu: "<strong>Szó szerinti ismétlés:</strong> a fül szereti a viszontlátást! Ha egy motívumot kétszer hozunk, azonnal rögzül az emlékezetben."
     }),
     text({
       "de": "<strong>Sequenz (Stufenweise Versetzung):</strong> Dasselbe Motiv wandert eine Tonstufe höher oder tiefer weiter (z. B. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). So entsteht Vorwärtsdrang bei maximaler Vertrautheit.",
@@ -375,7 +391,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>Sekvenssi (siirto askelittain):</strong> Sama motiivi nousee tai laskee askel kerrallaan (esim. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). Se vie eteenpäin ja tuntuu silti heti tutulta.",
       pt: "<strong>Sequência (transposição grau por grau):</strong> o mesmo motivo sobe ou desce passo a passo (por exemplo, <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>) e cria impulso com familiaridade imediata.",
       ja: "<strong>反復進行（ゼクエンツ）：</strong>同じ動機が、一歩ずつ上がったり下がったりします（<code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>など）。聞き覚えがあるのに、前へ進む力が生まれます。",
-      ko: "<strong>동형진행 (한 음씩 옮기기):</strong> 같은 동기가 한 음 위나 아래로 옮겨 가요(예: <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). 익숙함을 그대로 지키면서 앞으로 나아가는 힘이 생겨요."
+      ko: "<strong>동형진행 (한 음씩 옮기기):</strong> 같은 동기가 한 음 위나 아래로 옮겨 가요(예: <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). 익숙함을 그대로 지키면서 앞으로 나아가는 힘이 생겨요.",
+      hu: "<strong>Szekvencia (lépésenkénti áthelyezés):</strong> ugyanaz a motívum egy fokkal feljebb vagy lejjebb vándorol (pl. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). Így a legnagyobb ismerősség mellett születik előrelendület."
     }),
     text({
       "de": "<strong>Rhythmische Variation:</strong> Dieselben Töne mit neuem Rhythmus (Synkope, Punktierung oder Pause) klingen sofort frisch, bleiben aber verwandt.",
@@ -397,7 +414,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>Rytmin muuntelu:</strong> Täsmälleen samat sävelet uudella rytmillä (synkooppi, pisteellinen aika-arvo tai tauko) tuntuvat tuoreilta mutta yhteenkuuluvilta.",
       pt: "<strong>Variação rítmica:</strong> exatamente as mesmas notas com um ritmo novo (síncope, nota pontuada ou pausa) soam frescas e continuam ligadas ao original.",
       ja: "<strong>リズムの変化：</strong>まったく同じ音を、新しいリズム（シンコペーション、付点、休符）で奏でます。つながりを保ちながら、新鮮に聞こえます。",
-      ko: "<strong>리듬 바꾸기:</strong> 같은 음도 새 리듬(당김음, 점음표, 쉼표)을 만나면 바로 새롭게 들리면서도 한 식구로 남아요."
+      ko: "<strong>리듬 바꾸기:</strong> 같은 음도 새 리듬(당김음, 점음표, 쉼표)을 만나면 바로 새롭게 들리면서도 한 식구로 남아요.",
+      hu: "<strong>Ritmikai variáció:</strong> ugyanazok a hangok új ritmusban (szinkópa, pontozás vagy szünet) azonnal frissek, mégis rokonok maradnak."
     }),
     text({
       "de": "<strong>Höhepunkt (Climax):</strong> Beim dritten Anlauf bricht die Melodie aus dem Muster aus und erreicht ihren höchsten oder ausdrucksstärksten Ton.",
@@ -419,7 +437,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>Huippu:</strong> Kolmannella kerralla melodia murtautuu kaavasta ja saavuttaa korkeimman tai ilmeikkäimmän kohtansa.",
       pt: "<strong>Clímax:</strong> na terceira vez, a melodia rompe o padrão e chega ao seu ponto mais agudo ou mais expressivo.",
       ja: "<strong>頂点：</strong>3回目で型を破り、いちばん高い音、いちばん表情豊かな音へ到達します。",
-      ko: "<strong>절정 (클라이맥스):</strong> 세 번째 시도에서 멜로디가 무늬를 벗어나 가장 높거나 가장 표현이 풍부한 음에 닿아요."
+      ko: "<strong>절정 (클라이맥스):</strong> 세 번째 시도에서 멜로디가 무늬를 벗어나 가장 높거나 가장 표현이 풍부한 음에 닿아요.",
+      hu: "<strong>Csúcspont (climax):</strong> a harmadik nekifutásra a dallam kitör a mintából, és eléri legmagasabb vagy legkifejezőbb hangját."
     })
   ],
   sec2BtnSeq: text({
@@ -442,7 +461,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Melodinen sekvenssi (sama motiivi nousee askel kerrallaan)",
     pt: "▶ Sequência melódica (mesmo motivo subindo grau por grau)",
     ja: "▶ 反復進行（同じ動機が一歩ずつ上がる）",
-    ko: "▶ 동기의 동형진행 (같은 모양이 위로)"
+    ko: "▶ 동기의 동형진행 (같은 모양이 위로)",
+    hu: "▶ Motívumszekvencia (ugyanaz az alakzat emelkedik)"
   }),
   sec2BtnVar: text({
     "de": "▶ Motiv + rhythmische Variation (gleiche Töne, neuer Groove)",
@@ -464,7 +484,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Motiivi + rytmin muuntelu (samat sävelet, uusi groove)",
     pt: "▶ Motivo + variação rítmica (mesmas notas, groove novo)",
     ja: "▶ 動機＋リズムの変化（同じ音、新しいグルーヴ）",
-    ko: "▶ 동기 + 리듬 바꾸기 (같은 음, 새 그루브)"
+    ko: "▶ 동기 + 리듬 바꾸기 (같은 음, 새 그루브)",
+    hu: "▶ Motívum + ritmikai variáció (ugyanazok a hangok, új groove)"
   }),
   sec3Tag: text({
     "de": "3. Phrasierung & Frage–Antwort",
@@ -486,7 +507,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "3. Fraseeraus ja kysymys–vastaus",
     pt: "3. Fraseado e pergunta e resposta",
     ja: "3. フレーズと、問いと答え",
-    ko: "3. 프레이징과 묻고 답하기"
+    ko: "3. 프레이징과 묻고 답하기",
+    hu: "3. Frazeálás és kérdés–felelet"
   }),
   sec3Chip: text({
     "de": "Vordersatz • Nachsatz • Atem",
@@ -508,7 +530,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Etusäe • Jälkisäe • Hengitys",
     pt: "Antecedente • consequente • respiração",
     ja: "前楽節 • 後楽節 • 息つぎ",
-    ko: "앞 악구 • 뒤 악구 • 숨"
+    ko: "앞 악구 • 뒤 악구 • 숨",
+    hu: "Előtag • Utótag • Lélegzet"
   }),
   sec3Title: text({
     "de": "Satzzeichen der Musik: Warum Pausen genauso wichtig sind wie Töne",
@@ -530,7 +553,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Musiikin välimerkit: miksi tauot ovat yhtä tärkeitä kuin sävelet",
     pt: "A pontuação da música: por que as pausas contam tanto quanto as notas",
     ja: "音楽の句読点：休符が音符と同じくらい大切な理由",
-    ko: "음악의 문장 부호: 쉼이 음만큼 중요한 까닭"
+    ko: "음악의 문장 부호: 쉼이 음만큼 중요한 까닭",
+    hu: "A zene írásjelei: miért ugyanolyan fontos a szünet, mint a hang"
   }),
   sec3Lead: text({
     "de": "Eine Melodie ohne Pausen klingt wie ein Text ohne Punkt und Komma. Meist gruppieren sich Melodien in 2- oder 4-taktige <strong>Phrasen</strong>, die wie ein Gespräch aus <strong>Frage (Vordersatz)</strong> und <strong>Antwort (Nachsatz)</strong> funktionieren:",
@@ -552,7 +576,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Melodia ilman taukoja on kuin teksti ilman pisteitä ja pilkkuja. Useimmat melodiat jakautuvat 2 tai 4 tahdin <strong>fraaseihin</strong>, jotka keskustelevat kuin <strong>kysymys (etusäe)</strong> ja <strong>vastaus (jälkisäe)</strong>:",
     pt: "Uma melodia sem pausas soa como uma frase sem ponto nem vírgula. A maioria das melodias se organiza em <strong>frases</strong> de 2 ou 4 compassos que conversam como <strong>pergunta (antecedente)</strong> e <strong>resposta (consequente)</strong>:",
     ja: "休符のないメロディは、句読点のない文章のようです。ほとんどのメロディは2小節か4小節の<strong>フレーズ</strong>にまとまり、<strong>問い（前楽節）</strong>と<strong>答え（後楽節）</strong>のように語り合います。",
-    ko: "쉼이 없는 멜로디는 마침표도 쉼표도 없는 글과 같아요. 멜로디는 대개 2마디나 4마디 <strong>프레이즈(악구)</strong>로 묶이고, 대화처럼 <strong>질문(앞 악구)</strong>과 <strong>대답(뒤 악구)</strong>으로 움직여요:"
+    ko: "쉼이 없는 멜로디는 마침표도 쉼표도 없는 글과 같아요. 멜로디는 대개 2마디나 4마디 <strong>프레이즈(악구)</strong>로 묶이고, 대화처럼 <strong>질문(앞 악구)</strong>과 <strong>대답(뒤 악구)</strong>으로 움직여요:",
+    hu: "Egy dallam szünetek nélkül olyan, mint egy szöveg pont és vessző nélkül. A dallamok többnyire 2 vagy 4 ütemes <strong>frázisokba</strong> rendeződnek, amelyek úgy működnek, mint egy beszélgetés <strong>kérdéssel (előtag)</strong> és <strong>felelettel (utótag)</strong>:"
   }),
   sec3Steps: [
     text({
@@ -575,7 +600,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>1. Musiikillinen kysymys (puolilopuke):</strong> Päättyy purkautumattomaan dominantin säveleen (<code>V</code> – usein <code>Re</code> tai <code>Ti</code>). Korva tuntee heti: ”Vielä tulee jotain!”",
       pt: "<strong>1. A pergunta musical (semicadência):</strong> termina em uma nota da dominante, sem resolução (<code>V</code>, muitas vezes <code>Re</code> ou <code>Ti</code>). O ouvido sente na hora: “Ainda vem mais!”",
       ja: "<strong>1. 音楽の問い（半終止）：</strong>解決しないドミナントの音で終わります（<code>V</code>。<code>レ</code>や<code>シ</code>がよく使われます）。「まだ続きがある！」と、耳がすぐに感じます。",
-      ko: "<strong>1. 음악의 질문 (반종지):</strong> 딸림화음의 긴장된 음에서 끝나요(<code>V</code>. 흔히 <code>레</code>나 <code>시</code>). 귀는 바로 “아직 뭔가 더 나와!” 하고 느껴요."
+      ko: "<strong>1. 음악의 질문 (반종지):</strong> 딸림화음의 긴장된 음에서 끝나요(<code>V</code>. 흔히 <code>레</code>나 <code>시</code>). 귀는 바로 “아직 뭔가 더 나와!” 하고 느껴요.",
+      hu: "<strong>1. A zenei kérdés (félzárlat):</strong> a domináns (<code>V</code>) egyik feszült hangján végződik – gyakran a <code>ré</code> vagy a <code>ti</code> hangon. A fül azonnal érzi: „Itt még jön valami!”"
     }),
     text({
       "de": "<strong>2. Das Atemloch (Pause):</strong> Ein kurzer Moment Stille lässt die Frage wirken, gibt der Stimme Luft und öffnet Platz für ein kleines Begleit-Fill.",
@@ -597,7 +623,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>2. Hengitystauko:</strong> Lyhyt hiljaisuus antaa kysymyksen vaikuttaa, laulajan hengittää ja bändin soittaa nopean väliaiheen.",
       pt: "<strong>2. O espaço para respirar (pausa):</strong> um instante de silêncio deixa a pergunta ecoar, dá ar a quem canta e abre espaço para uma virada rápida da banda.",
       ja: "<strong>2. 息つぎの間（休符）：</strong>短い静けさが問いを響かせ、歌い手に息を、バンドにはフィルを入れる余地を与えます。",
-      ko: "<strong>2. 숨 쉴 자리 (쉼):</strong> 잠깐의 고요가 질문을 살려 주고, 목소리에 숨을 주고, 반주의 작은 필인이 들어갈 자리를 열어 줘요."
+      ko: "<strong>2. 숨 쉴 자리 (쉼):</strong> 잠깐의 고요가 질문을 살려 주고, 목소리에 숨을 주고, 반주의 작은 필인이 들어갈 자리를 열어 줘요.",
+      hu: "<strong>2. A lélegzetvételnyi rés (szünet):</strong> egy rövid pillanatnyi csend hagyja hatni a kérdést, levegőt ad a hangnak, és helyet nyit egy kis kísérőfordulatnak."
     }),
     text({
       "de": "<strong>3. Die musikalische Antwort (Ganzschluss):</strong> Greift den Anfang der Frage auf, biegt aber am Schluss ruhig auf den Grundton (<code>I</code> / <code>Do</code>) ab – das Gefühl von „Angekommen“.",
@@ -619,7 +646,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>3. Musiikillinen vastaus (kokolopuke):</strong> Toistaa kysymyksen alun ja kaartuu sitten levollisesti kotiin toonikalle (<code>I</code> / <code>Do</code>) – täydellisesti perillä.",
       pt: "<strong>3. A resposta musical (cadência autêntica):</strong> retoma o começo da pergunta e volta em paz para a tônica (<code>I</code> / <code>Do</code>): chegada completa.",
       ja: "<strong>3. 音楽の答え（全終止）：</strong>問いの始まりをなぞってから、静かに家へ、主和音（<code>I</code>／<code>ド</code>）へ向かいます。すっかり落ち着いた終わりです。",
-      ko: "<strong>3. 음악의 대답 (정격종지):</strong> 질문의 처음을 이어받지만, 끝에서는 차분히 으뜸음(<code>I</code> / <code>도</code>)으로 돌아가요. ‘도착했다’는 느낌이에요."
+      ko: "<strong>3. 음악의 대답 (정격종지):</strong> 질문의 처음을 이어받지만, 끝에서는 차분히 으뜸음(<code>I</code> / <code>도</code>)으로 돌아가요. ‘도착했다’는 느낌이에요.",
+      hu: "<strong>3. A zenei felelet (egész zárlat):</strong> átveszi a kérdés elejét, a végén azonban nyugodtan az alaphangra (<code>I</code> / <code>dó</code>) kanyarodik – ez a „megérkeztünk” érzés."
     })
   ],
   sec3BtnQuestion: text({
@@ -642,7 +670,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Avoin kysymys (jää V asteelle)",
     pt: "▶ Pergunta aberta (fica suspensa no V)",
     ja: "▶ 開いた問い（Vで宙に浮いて終わる）",
-    ko: "▶ 열린 질문 (V에서 팽팽하게 끝나요)"
+    ko: "▶ 열린 질문 (V에서 팽팽하게 끝나요)",
+    hu: "▶ Nyitott kérdés (feszülten az V-ön végződik)"
   }),
   sec3BtnAnswer: text({
     "de": "▶ Geschlossene Antwort (landet ruhig auf I)",
@@ -664,7 +693,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Sulkeutuva vastaus (purkautuu rauhassa I asteelle)",
     pt: "▶ Resposta fechada (resolve com calma no I)",
     ja: "▶ 閉じた答え（Iへ静かに解決する）",
-    ko: "▶ 닫힌 대답 (I에 차분히 내려앉아요)"
+    ko: "▶ 닫힌 대답 (I에 차분히 내려앉아요)",
+    hu: "▶ Lezárt felelet (nyugodtan az I-re érkezik)"
   }),
   sec3BtnPeriod: text({
     "de": "▶ Komplette Frage–Antwort-Periode",
@@ -686,7 +716,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Kokonainen kysymys–vastaus-periodi",
     pt: "▶ Período completo de pergunta e resposta",
     ja: "▶ 問いと答えの全体",
-    ko: "▶ 묻고 답하는 악절 전체"
+    ko: "▶ 묻고 답하는 악절 전체",
+    hu: "▶ Teljes kérdés–felelet periódus"
   }),
   sec4Tag: text({
     "de": "4. Akkordtöne vs. Spannungstöne",
@@ -708,7 +739,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "4. Sointusävelet ja jännitesävelet",
     pt: "4. Notas do acorde e notas de tensão",
     ja: "4. 和音の音と、緊張の音",
-    ko: "4. 코드톤과 긴장음"
+    ko: "4. 코드톤과 긴장음",
+    hu: "4. Akkordhangok és feszültséghangok"
   }),
   sec4Chip: text({
     "de": "Melodie trifft Harmonie",
@@ -730,7 +762,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Melodia kohtaa harmonian",
     pt: "A melodia encontra a harmonia",
     ja: "メロディとハーモニーの出会い",
-    ko: "멜로디가 화성을 만날 때"
+    ko: "멜로디가 화성을 만날 때",
+    hu: "A dallam találkozik a harmóniával"
   }),
   sec4Title: text({
     "de": "Wie sich Melodietöne an den Akkorden darunter reiben und lösen",
@@ -752,7 +785,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Miten melodian sävelet hankaavat sointuja vasten ja purkautuvat niihin",
     pt: "Como as notas da melodia friccionam com os acordes e se resolvem",
     ja: "メロディの音が、コードとぶつかり、解決する仕組み",
-    ko: "멜로디 음이 아래의 화음과 어떻게 부딪치고 풀릴까요?"
+    ko: "멜로디 음이 아래의 화음과 어떻게 부딪치고 풀릴까요?",
+    hu: "Hogyan súrlódnak és oldódnak a dallamhangok az alattuk szóló akkordokon"
   }),
   sec4Lead: text({
     "de": "Über jedem Akkord haben die 7 Töne der Tonleiter ganz unterschiedliche Rollen – wer diesen Unterschied hört, durchschaut sofort den emotionalen Kern einer Melodie:",
@@ -774,7 +808,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Asteikon 7 astetta toimivat soinnun päällä hyvin eri tavoin – kun kuulet eron, löydät jokaisen melodian tunteen ytimen:",
     pt: "Sobre qualquer acorde, os 7 graus da escala têm papéis bem diferentes. Ouvir essa diferença abre o coração emocional de cada melodia:",
     ja: "どのコードの上でも、音階の7つの音はそれぞれまったく違う役割をもちます。その違いを聴き取れると、メロディの感情の核が見えてきます。",
-    ko: "화음마다 음계의 일곱 음은 전혀 다른 역할을 해요. 이 차이가 들리면 멜로디에 담긴 감정의 알맹이가 바로 보여요:"
+    ko: "화음마다 음계의 일곱 음은 전혀 다른 역할을 해요. 이 차이가 들리면 멜로디에 담긴 감정의 알맹이가 바로 보여요:",
+    hu: "Minden akkord fölött egészen más szerepet játszik a skála 7 hangja – aki hallja ezt a különbséget, azonnal átlátja egy dallam érzelmi magját:"
   }),
   sec4Items: [
     text({
@@ -797,7 +832,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>Sointusävelet (<code>1, 3, 5</code> – vakaat ankkurit):</strong> Soivan soinnun omat sävelet. Kun melodia laskeutuu niille (etenkin painollisilla iskuilla), se kuulostaa tukevalta, selkeältä ja varmalta.",
       pt: "<strong>Notas do acorde (<code>1, 3, 5</code>: âncoras estáveis):</strong> notas que pertencem ao acorde do momento. Pousar nelas (sobretudo no tempo forte) soa firme, claro e seguro.",
       ja: "<strong>和音の音（<code>1、3、5</code>、安定したよりどころ）：</strong>今のコードに含まれる音です。特に強い拍でここに着くと、どっしりとして、はっきり、自信に満ちて聞こえます。",
-      ko: "<strong>코드톤 (<code>1, 3, 5</code>, 안정된 기준):</strong> 지금 울리는 화음에 바로 들어 있는 음이에요. 멜로디가 여기에 내려앉으면(센박에서 특히) 맑고 단단하고 안정되게 들려요."
+      ko: "<strong>코드톤 (<code>1, 3, 5</code>, 안정된 기준):</strong> 지금 울리는 화음에 바로 들어 있는 음이에요. 멜로디가 여기에 내려앉으면(센박에서 특히) 맑고 단단하고 안정되게 들려요.",
+      hu: "<strong>Akkordhangok (<code>1, 3, 5</code> – stabil támpontok):</strong> közvetlenül az éppen szóló akkordhoz tartoznak. Ha egy dallam rájuk érkezik (különösen hangsúlyos ütésen), világosan, szilárdan és biztosan szól."
     }),
     text({
       "de": "<strong>Durchgangstöne &amp; Wechselnoten:</strong> Liegen meist auf unbetonten Schlägen und verbinden zwei Akkordtöne geschmeidig miteinander (z. B. <code>C – D – E</code> über C-Dur: <code>D</code> führt elegant von <code>C</code> nach <code>E</code>).",
@@ -819,7 +855,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>Loma- ja sivusävelet:</strong> Osuvat yleensä painottomille iskuille ja yhdistävät kaksi sointusäveltä sulavasti (esim. <code>C – D – E</code> C-duurisoinnun päällä: <code>D</code> liukuu <code>C</code>:stä <code>E</code>:hen).",
       pt: "<strong>Notas de passagem &amp; bordaduras:</strong> costumam cair nos tempos fracos e ligam suavemente notas do acorde (por exemplo, <code>C – D – E</code> sobre Dó maior: <code>D</code> desliza de <code>C</code> para <code>E</code>).",
       ja: "<strong>経過音と刺繍音：</strong>たいてい弱い拍にあり、2つの和音の音をなめらかにつなぎます（たとえばCメジャーの上の<code>C – D – E</code>。<code>D</code>が<code>C</code>から<code>E</code>へなめらかに運びます）。",
-      ko: "<strong>경과음과 보조음:</strong> 대개 여린박에 있으면서 두 코드톤을 매끄럽게 이어 줘요(예: C 메이저 위의 <code>C – D – E</code>. <code>D</code>가 <code>C</code>에서 <code>E</code>로 우아하게 이끌어요)."
+      ko: "<strong>경과음과 보조음:</strong> 대개 여린박에 있으면서 두 코드톤을 매끄럽게 이어 줘요(예: C 메이저 위의 <code>C – D – E</code>. <code>D</code>가 <code>C</code>에서 <code>E</code>로 우아하게 이끌어요).",
+      hu: "<strong>Átmenő- és váltóhangok:</strong> többnyire hangsúlytalan helyen állnak, és simán kötnek össze két akkordhangot (pl. <code>C – D – E</code> a C-dúr fölött: a <code>D</code> elegánsan vezet <code>C</code>-ről <code>E</code>-re)."
     }),
     text({
       "de": "<strong>Vorhalt (Appoggiatura) – der Gänsehaut-Trick:</strong> Ein akkordfremder Ton steht mutig genau auf dem <em>betonten</em> Taktschlag (z. B. <code>A</code> über C-Dur) und löst sich erst danach um einen Schritt in den Akkordton (<code>G</code>) auf. Genau diese kurze Reibung erzeugt Sehnsucht!",
@@ -841,7 +878,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>Appoggiatura eli nojasävel (kylmien väreiden kikka):</strong> Sointuun kuulumaton sävel osuu rohkeasti <em>painolliselle</em> iskulle (esim. <code>A</code> C-duurisoinnun päällä) ja purkautuu askeleen alaspäin sointusäveleen (<code>G</code>). Tästä lyhyestä kitkasta syntyy selvä kaipuu!",
       pt: "<strong>Apojatura (o truque do arrepio):</strong> uma nota estranha ao acorde cai com coragem no tempo <em>forte</em> (por exemplo, <code>A</code> sobre Dó maior) e se resolve um grau abaixo, na nota do acorde (<code>G</code>). Esse breve atrito cria uma saudade inconfundível!",
       ja: "<strong>倚音（鳥肌の技）：</strong>和音に含まれない音が、<em>強い</em>拍に大胆に現れ（Cメジャーの上の<code>A</code>など）、一歩下の和音の音（<code>G</code>）へ解決します。この短いぶつかりが、忘れがたいあこがれを生みます！",
-      ko: "<strong>걸림음 (아포자투라), 소름 돋는 비결:</strong> 화음에 없는 음이 당당하게 바로 <em>센박</em>에 서 있다가(예: C 메이저 위의 <code>A</code>), 그다음에야 한 음 움직여 코드톤(<code>G</code>)으로 풀려요. 바로 이 짧은 부딪침이 그리움을 만들어요!"
+      ko: "<strong>걸림음 (아포자투라), 소름 돋는 비결:</strong> 화음에 없는 음이 당당하게 바로 <em>센박</em>에 서 있다가(예: C 메이저 위의 <code>A</code>), 그다음에야 한 음 움직여 코드톤(<code>G</code>)으로 풀려요. 바로 이 짧은 부딪침이 그리움을 만들어요!",
+      hu: "<strong>Késleltetés (appoggiatura) – a libabőrös trükk:</strong> egy akkordidegen hang bátran pontosan a <em>hangsúlyos</em> ütésre áll (pl. <code>A</code> a C-dúr fölött), és csak utána oldódik egy lépéssel az akkordhangra (<code>G</code>). Pontosan ez a rövid súrlódás kelt vágyakozást!"
     })
   ],
   sec4BtnChordTones: text({
@@ -864,7 +902,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Vain sointusävelet (vakaa, yksinkertainen)",
     pt: "▶ Só notas do acorde (estável, simples)",
     ja: "▶ 和音の音だけ（安定、簡素）",
-    ko: "▶ 코드톤만 (안정되지만 밋밋해요)"
+    ko: "▶ 코드톤만 (안정되지만 밋밋해요)",
+    hu: "▶ Csak akkordhangok (stabil, de egyszerű)"
   }),
   sec4BtnPassing: text({
     "de": "▶ Mit Durchgangstönen & Vorhalt (lebendig & gefühlvoll)",
@@ -886,7 +925,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "▶ Loma- ja nojasävelin (ilmeikäs ja elävä)",
     pt: "▶ Com notas de passagem e apojatura (expressivo e vivo)",
     ja: "▶ 経過音と倚音つき（表情豊かに、生き生きと）",
-    ko: "▶ 경과음과 걸림음 더하기 (생생하고 감성적으로)"
+    ko: "▶ 경과음과 걸림음 더하기 (생생하고 감성적으로)",
+    hu: "▶ Átmenőhangokkal és késleltetéssel (élő és érzelmes)"
   }),
   sec5Tag: text({
     "de": "5. Songformen & Spannungsbogen",
@@ -908,7 +948,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "5. Laulun muodot ja jännitteen kaari",
     pt: "5. Formas da canção e arco dramático",
     ja: "5. 楽曲形式と曲の流れ",
-    ko: "5. 노래 형식과 긴장의 흐름"
+    ko: "5. 노래 형식과 긴장의 흐름",
+    hu: "5. Dalformák és feszültségív"
   }),
   sec5Chip: text({
     "de": "Intro • Strophe • Refrain • Bridge",
@@ -930,7 +971,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Intro • Säkeistö • Kertosäe • Väliosa",
     pt: "Introdução • estrofe • refrão • ponte",
     ja: "イントロ • Aメロ • サビ • Cメロ",
-    ko: "인트로 • 벌스 • 후렴 • 브리지"
+    ko: "인트로 • 벌스 • 후렴 • 브리지",
+    hu: "Intro • Versszak • Refrén • Bridge"
   }),
   sec5Title: text({
     "de": "Die Architektur ganzer Songs",
@@ -952,7 +994,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Kokonaisen laulun arkkitehtuuri",
     pt: "A arquitetura de músicas completas",
     ja: "曲全体の設計図",
-    ko: "노래 한 곡의 설계도"
+    ko: "노래 한 곡의 설계도",
+    hu: "Egész dalok építészete"
   }),
   sec5Lead: text({
     "de": "Ein ganzer Song entsteht, indem man kontrastierende Melodieteile zu einem dramaturgischen Bogen verbindet. Diese sechs Bausteine begegnen dir in fast jedem Pop-, Rock- und Folk-Stück:",
@@ -974,7 +1017,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Kokonainen laulu yhdistää erilaisia melodisia osia matkaksi. Nämä kuusi rakennuspalaa löytyvät lähes jokaisesta pop-, rock- ja kansanlaulusta:",
     pt: "Uma canção completa combina seções melódicas contrastantes em uma viagem. Estes seis blocos aparecem em quase toda música de pop, rock e folk:",
     ja: "1曲の歌は、対照的なメロディの部分を組み合わせて、1つの旅になります。次の6つの部品は、ほとんどのポップス、ロック、フォークの曲に登場します。日本のJ-POPでは、Aメロ・Bメロ・サビと呼ばれます。",
-    ko: "서로 대비되는 멜로디 부분을 극적인 흐름으로 이으면 노래 한 곡이 돼요. 거의 모든 팝, 록, 포크 곡에서 이 여섯 가지를 만나요:"
+    ko: "서로 대비되는 멜로디 부분을 극적인 흐름으로 이으면 노래 한 곡이 돼요. 거의 모든 팝, 록, 포크 곡에서 이 여섯 가지를 만나요:",
+    hu: "Egy egész dal úgy születik, hogy ellentétes dallamrészeket kötünk össze egyetlen drámai ívvé. Ezzel a hat építőelemmel szinte minden pop-, rock- és folkdalban találkozol:"
   }),
   sec5Parts: [
     {
@@ -998,7 +1042,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Intro",
         pt: "Introdução",
         ja: "イントロ",
-        ko: "인트로"
+        ko: "인트로",
+        hu: "Intro"
       }),
       role: text({
         "de": "Eröffnung & Atmosphäre",
@@ -1020,7 +1065,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Avaus ja tunnelma",
         pt: "Abertura e clima",
         ja: "始まりと雰囲気",
-        ko: "시작과 분위기"
+        ko: "시작과 분위기",
+        hu: "Nyitás és hangulat"
       }),
       desc: text({
         "de": "Stellt Tempo, Tonart und Klangfarbe vor – oft mit dem zentralen Riff oder Akkordmuster, noch ohne Gesang.",
@@ -1042,7 +1088,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Asettaa tempon, sävellajin ja sointimaailman – esittelee usein pääriffin tai sointukierron ennen laulua.",
         pt: "Define andamento, tonalidade e mundo sonoro. Muitas vezes apresenta o riff principal ou o loop de acordes antes da voz.",
         ja: "テンポ、調、音の世界を示します。歌が入る前に、中心となるリフやコードのループを聴かせることもよくあります。",
-        ko: "빠르기, 조성, 음색을 소개해요. 흔히 중심 리프나 코드 무늬가 나오고 노래는 아직 없어요."
+        ko: "빠르기, 조성, 음색을 소개해요. 흔히 중심 리프나 코드 무늬가 나오고 노래는 아직 없어요.",
+        hu: "Bemutatja a tempót, a hangnemet és a hangszínt – gyakran a központi riffel vagy akkordmintával, még ének nélkül."
       })
     },
     {
@@ -1066,7 +1113,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Säkeistö",
         pt: "Estrofe (verse)",
         ja: "Aメロ（ヴァース）",
-        ko: "벌스 (절)"
+        ko: "벌스 (절)",
+        hu: "Versszak (verse)"
       }),
       role: text({
         "de": "Geschichte & Aufbau",
@@ -1088,7 +1136,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Tarina ja pohjustus",
         pt: "História e preparação",
         ja: "物語と準備",
-        ko: "이야기와 준비"
+        ko: "이야기와 준비",
+        hu: "Történet és építkezés"
       }),
       desc: text({
         "de": "Erzählt den Text und bewegt sich meist in ruhigerer, tieferer Gesangslage, damit später noch Luft nach oben bleibt.",
@@ -1110,7 +1159,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Kertoo tarinan ja liikkuu yleensä rauhallisemmalla, matalammalla alueella, jotta myöhemmin on tilaa nousta.",
         pt: "Conta a história e costuma ficar em um registro mais calmo e grave, para sobrar espaço para crescer depois.",
         ja: "物語を語ります。あとで盛り上がれるように、落ち着いた低めの音域で歌われることがほとんどです。",
-        ko: "가사로 이야기를 들려줘요. 대개 더 차분하고 낮은 음역에서 움직여서 나중에 올라갈 자리를 남겨 둬요."
+        ko: "가사로 이야기를 들려줘요. 대개 더 차분하고 낮은 음역에서 움직여서 나중에 올라갈 자리를 남겨 둬요.",
+        hu: "Elmeséli a szöveget, és többnyire nyugodtabb, mélyebb énekfekvésben mozog, hogy később legyen még hová emelkedni."
       })
     },
     {
@@ -1134,7 +1184,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Esikertosäe",
         pt: "Pré-refrão",
         ja: "Bメロ（プレコーラス）",
-        ko: "프리코러스"
+        ko: "프리코러스",
+        hu: "Pre-chorus"
       }),
       role: text({
         "de": "Spannungsrampe",
@@ -1156,7 +1207,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Jännitteen nousu",
         pt: "Rampa de tensão",
         ja: "緊張を高める坂道",
-        ko: "긴장의 오르막"
+        ko: "긴장의 오르막",
+        hu: "Feszültségrámpa"
       }),
       desc: text({
         "de": "Kurzer Übergangsteil (2–4 Takte), der harmonisch und melodisch anzieht und maximale Vorfreude auf den Refrain erzeugt.",
@@ -1178,7 +1230,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Lyhyt 2–4 tahdin nostatus, joka tiivistää harmoniaa ja melodiaa ja kasvattaa kertosäkeen odotuksen huippuunsa.",
         pt: "Uma subida curta de 2 a 4 compassos que aperta harmonia e melodia e aumenta ao máximo a expectativa pelo refrão.",
         ja: "2〜4小節ほどの短い部分です。ハーモニーとメロディを引き締めて、サビへの期待を最高まで高めます。",
-        ko: "짧게 이어 주는 부분(2–4마디)이에요. 화성과 멜로디가 팽팽해지며 후렴에 대한 기대를 가장 크게 키워요."
+        ko: "짧게 이어 주는 부분(2–4마디)이에요. 화성과 멜로디가 팽팽해지며 후렴에 대한 기대를 가장 크게 키워요.",
+        hu: "Rövid átvezető rész (2–4 ütem), amely harmóniailag és dallamilag is felpörög, és a lehető legnagyobb várakozást kelti a refrén iránt."
       })
     },
     {
@@ -1202,7 +1255,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Kertosäe",
         pt: "Refrão (chorus)",
         ja: "サビ（コーラス）",
-        ko: "후렴 (코러스)"
+        ko: "후렴 (코러스)",
+        hu: "Refrén (chorus)"
       }),
       role: text({
         "de": "Höhepunkt & Hook",
@@ -1224,7 +1278,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Huippu ja koukku",
         pt: "Clímax e gancho",
         ja: "頂点と決めのメロディ",
-        ko: "절정과 훅"
+        ko: "절정과 훅",
+        hu: "Csúcspont és hook"
       }),
       desc: text({
         "de": "Das emotionale Zentrum des Songs: eingängigste Melodie, meist höhere Lage, klarer Rhythmus und volleres Arrangement.",
@@ -1246,7 +1301,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Laulun sydän: tarttuvin melodia, usein korkeampi alue, selkeä rytmi ja täydempi sovitus.",
         pt: "O coração emocional da música: a melodia mais marcante, muitas vezes mais aguda, com ritmo claro e arranjo mais cheio.",
         ja: "曲の感情の中心です。いちばん耳に残るメロディ、高めの音域、はっきりしたリズム、厚みのある編曲が特徴です。",
-        ko: "노래의 감정이 모이는 중심이에요. 가장 귀에 붙는 멜로디, 대개 더 높은 음역, 또렷한 리듬, 꽉 찬 편곡이 있어요."
+        ko: "노래의 감정이 모이는 중심이에요. 가장 귀에 붙는 멜로디, 대개 더 높은 음역, 또렷한 리듬, 꽉 찬 편곡이 있어요.",
+        hu: "A dal érzelmi központja: a legfülbemászóbb dallam, többnyire magasabb fekvés, világos ritmus és teltebb hangszerelés."
       })
     },
     {
@@ -1270,7 +1326,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Väliosa (C-osa)",
         pt: "Ponte (parte C)",
         ja: "Cメロ（ブリッジ）",
-        ko: "브리지"
+        ko: "브리지",
+        hu: "Bridge (C rész)"
       }),
       role: text({
         "de": "Kontrast & Wendepunkt",
@@ -1292,7 +1349,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Vastakohta ja käännekohta",
         pt: "Contraste e virada",
         ja: "対照と転換点",
-        ko: "대비와 전환점"
+        ko: "대비와 전환점",
+        hu: "Kontraszt és fordulópont"
       }),
       desc: text({
         "de": "Bricht nach dem 2. Refrain bewusst aus (neue Akkorde, neue Melodiekontur), damit der finale Refrain wieder richtig zündet.",
@@ -1314,7 +1372,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Irtautuu tarkoituksella 2. kertosäkeen jälkeen (uudet soinnut, uusi melodian kaari), jotta viimeinen kertosäe osuu taas täysillä.",
         pt: "Foge de propósito do padrão depois do 2º refrão (acordes novos, contorno novo), para o último refrão bater com força outra vez.",
         ja: "2回目のサビのあとで、わざと流れを変えます（新しいコード、新しい旋律の線）。最後のサビが、もう一度力強く響くようになります。",
-        ko: "두 번째 후렴 다음에 일부러 틀을 벗어나요(새 코드, 새 멜로디 윤곽). 그래야 마지막 후렴이 다시 확 타올라요."
+        ko: "두 번째 후렴 다음에 일부러 틀을 벗어나요(새 코드, 새 멜로디 윤곽). 그래야 마지막 후렴이 다시 확 타올라요.",
+        hu: "A 2. refrén után tudatosan kitör (új akkordok, új dallamvonal), hogy a befejező refrén ismét igazán hasson."
       })
     },
     {
@@ -1338,7 +1397,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Outro",
         pt: "Final (outro)",
         ja: "アウトロ",
-        ko: "아웃트로"
+        ko: "아웃트로",
+        hu: "Outro"
       }),
       role: text({
         "de": "Ausklang & Schlussbild",
@@ -1360,7 +1420,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Rauhoittuminen ja loppu",
         pt: "Conclusão e encerramento",
         ja: "解決と終わり",
-        ko: "여운과 마무리"
+        ko: "여운과 마무리",
+        hu: "Lecsengés és zárókép"
       }),
       desc: text({
         "de": "Führt die Energie ruhig zurück, wiederholt die Hook oder setzt einen überraschenden Schlussakkord.",
@@ -1382,7 +1443,8 @@ registerData("MELODY_REFERENCE_COPY", {
         fi: "Laskee energiaa lempeästi, toistaa koukkua tai päättyy mieleen jäävään loppusointuun.",
         pt: "Reduz a energia aos poucos, repete o gancho ou chega a um acorde final marcante.",
         ja: "勢いを静かに収めたり、サビのメロディを繰り返したり、印象的なコードで終わったりします。",
-        ko: "에너지를 차분히 되돌리거나, 훅을 되풀이하거나, 뜻밖의 마지막 코드를 놓아요."
+        ko: "에너지를 차분히 되돌리거나, 훅을 되풀이하거나, 뜻밖의 마지막 코드를 놓아요.",
+        hu: "Nyugodtan visszavezeti az energiát, megismétli a hookot, vagy meglepő záróakkordot tesz a végére."
       })
     }
   ],
@@ -1406,7 +1468,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Muoto-oppi",
     pt: "Forma musical",
     ja: "楽曲形式",
-    ko: "음악 형식"
+    ko: "음악 형식",
+    hu: "Formatan"
   }),
   sec5Note: text({
     "de": "<strong>Zwei große Klassiker der Formenlehre:</strong> Moderne Songs nutzen meist die <strong>Strophe–Refrain-Form</strong> (z. B. <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). Jazz-Standards, Musicals und viele Beatles-Songs (z. B. „Yesterday“) nutzen die <strong>AABA-Form</strong>: zweimal das Hauptthema (<code>A</code>), ein kontrastierender Mittelteil (<code>B</code> / Bridge) und die Rückkehr zu <code>A</code>.",
@@ -1428,7 +1491,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "<strong>Kaksi ajatonta muotoa:</strong> Nykykappaleissa on useimmiten <strong>säkeistö–kertosäe-muoto</strong> (esim. <code>intro – S1 – K – S2 – K – väliosa – K – outro</code>). Jazzstandardit, musikaalit ja monet Beatlesin klassikot (kuten ”Yesterday”) käyttävät <strong>AABA-muotoa</strong>: pääteema kahdesti (<code>A</code>), vastakkainen keskiosa (<code>B</code> eli väliosa) ja paluu <code>A</code>:han.",
     pt: "<strong>Dois modelos atemporais de forma:</strong> músicas modernas usam sobretudo a <strong>forma estrofe–refrão</strong> (por exemplo, <code>Intro – E1 – R – E2 – R – Ponte – R – Final</code>). Standards de jazz, musicais e muitos clássicos dos Beatles (como “Yesterday”) usam a <strong>forma AABA</strong>: o tema principal duas vezes (<code>A</code>), uma seção central contrastante (<code>B</code> / ponte) e a volta ao <code>A</code>.",
     ja: "<strong>時代をこえた2つの形：</strong>最近の曲の多くは<strong>ヴァース・コーラス形式</strong>です（例：<code>イントロ – A – サビ – A – サビ – C – サビ – アウトロ</code>）。ジャズスタンダード、ミュージカル、ビートルズの名曲の多く（「イエスタデイ」など）は<strong>AABA形式</strong>で、主題を2回（<code>A</code>）、対照的な中間部（<code>B</code>／ブリッジ）、そして<code>A</code>へ戻ります。",
-    ko: "<strong>형식의 두 가지 고전:</strong> 요즘 노래는 대개 <strong>벌스–후렴 형식</strong>을 써요(예: <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). 재즈 스탠더드, 뮤지컬, 비틀스의 많은 노래(예: “Yesterday”)는 <strong>AABA 형식</strong>이에요. 주제(<code>A</code>)가 두 번, 대비되는 가운데 부분(<code>B</code> / 브리지), 그리고 다시 <code>A</code>로 돌아와요."
+    ko: "<strong>형식의 두 가지 고전:</strong> 요즘 노래는 대개 <strong>벌스–후렴 형식</strong>을 써요(예: <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). 재즈 스탠더드, 뮤지컬, 비틀스의 많은 노래(예: “Yesterday”)는 <strong>AABA 형식</strong>이에요. 주제(<code>A</code>)가 두 번, 대비되는 가운데 부분(<code>B</code> / 브리지), 그리고 다시 <code>A</code>로 돌아와요.",
+    hu: "<strong>A formatan két nagy klasszikusa:</strong> a modern dalok többnyire a <strong>versszak–refrén formát</strong> használják (pl. <code>intro – V1 – R – V2 – R – bridge – R – outro</code>). A jazz-sztenderdek, a musicalek és sok Beatles-dal (pl. a „Yesterday”) az <strong>AABA formát</strong>: kétszer a főtéma (<code>A</code>), egy ellentétes középrész (<code>B</code> / bridge), majd visszatérés az <code>A</code>-hoz."
   }),
   sec6Tag: text({
     "de": "6. Gehörbildungs-Kompass fürs Melodiediktat",
@@ -1450,7 +1514,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "6. Sävelkorvan kompassi melodioille",
     pt: "6. Bússola de treino auditivo para melodias",
     ja: "6. メロディを聴き取る羅針盤",
-    ko: "6. 멜로디 받아쓰기를 위한 나침반"
+    ko: "6. 멜로디 받아쓰기를 위한 나침반",
+    hu: "6. Hallási iránytű a dallamdiktáláshoz"
   }),
   sec6Chip: text({
     "de": "4-Schritte-Methode",
@@ -1472,7 +1537,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Neljän askeleen menetelmä",
     pt: "Método de 4 passos",
     ja: "4つの手順",
-    ko: "4단계 방법"
+    ko: "4단계 방법",
+    hu: "4 lépéses módszer"
   }),
   sec6Title: text({
     "de": "So merkst und erkennst du Melodien im Training sicher",
@@ -1494,7 +1560,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Näin muistat ja kirjoitat melodioita varmasti",
     pt: "Como guardar e transcrever melodias com segurança",
     ja: "メロディを確実に覚えて書き取るには",
-    ko: "연습에서 멜로디를 확실히 외우고 알아듣는 방법"
+    ko: "연습에서 멜로디를 확실히 외우고 알아듣는 방법",
+    hu: "Így jegyzed meg és ismered fel biztosan a dallamokat"
   }),
   sec6Steps: [
     text({
@@ -1517,7 +1584,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>1. Tunne ensin kaari, älä yksittäisiä säveliä:</strong> Piirrä maisema mielessäsi – missä linja nousee, laskee tai hyppää?",
       pt: "<strong>1. Sinta primeiro o contorno, não notas soltas:</strong> desenhe a silhueta na cabeça. Onde a linha sobe, desce ou salta?",
       ja: "<strong>1. 1音ずつではなく、まず線を感じる：</strong>頭の中で山並みをなぞりましょう。どこで上がり、下がり、跳びますか？",
-      ko: "<strong>1. 음 하나하나보다 윤곽 먼저:</strong> 선이 어디서 올라가고, 내려가고, 뛰는지 머릿속으로 함께 그려 보세요. 작은 산줄기처럼요."
+      ko: "<strong>1. 음 하나하나보다 윤곽 먼저:</strong> 선이 어디서 올라가고, 내려가고, 뛰는지 머릿속으로 함께 그려 보세요. 작은 산줄기처럼요.",
+      hu: "<strong>1. Előbb a dallamvonal, ne az egyes hangok:</strong> rajzold fejben, hol emelkedik, ereszkedik vagy ugrik a vonal – pontosan úgy, mint egy kis hegylánc."
     }),
     text({
       "de": "<strong>2. Startton &amp; Zielton in der Tonart verankern:</strong> Höre nach der Referenzkadenz zuerst, auf welcher Solfège-Stufe (<code>Do, Mi, Sol …</code>) die Phrase beginnt und wo sie landet.",
@@ -1539,7 +1607,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>2. Ankkuroi ensimmäinen ja viimeinen sävel sävellajiin:</strong> Kuuntele heti alun kadenssin jälkeen, miltä solmisaatioasteelta (<code>Do, Mi, Sol …</code>) fraasi alkaa ja mihin se päättyy.",
       pt: "<strong>2. Ancore a primeira e a última nota na tonalidade:</strong> logo depois da cadência de referência, ouça com qual grau (<code>Do, Mi, Sol …</code>) a frase começa e onde ela pousa.",
       ja: "<strong>2. 最初と最後の音を、調の中に位置づける：</strong>カデンツを聴いたらすぐに、フレーズがどの階名（<code>ド、ミ、ソ…</code>）で始まり、どこに着くかを聴き取りましょう。",
-      ko: "<strong>2. 첫 음과 끝 음을 조성 안에 놓기:</strong> 조성을 알려 주는 화음 진행을 들은 다음, 프레이즈가 어느 계이름(<code>도, 미, 솔 …</code>)에서 시작해 어디에 내려앉는지 먼저 들으세요."
+      ko: "<strong>2. 첫 음과 끝 음을 조성 안에 놓기:</strong> 조성을 알려 주는 화음 진행을 들은 다음, 프레이즈가 어느 계이름(<code>도, 미, 솔 …</code>)에서 시작해 어디에 내려앉는지 먼저 들으세요.",
+      hu: "<strong>2. Rögzítsd a hangnemben a kezdőhangot és a célhangot:</strong> a viszonyító kadencia után először azt figyeld meg, melyik szolmizációs hangon (<code>dó, mi, szó…</code>) kezdődik a frázis, és hová érkezik."
     }),
     text({
       "de": "<strong>3. Rhythmus vom Ton trennen:</strong> Klopfe oder sprich im Kopf erst das rhythmische Muster (Achtel, Viertel, Punktierung) und fülle dann die Tonhöhen ein.",
@@ -1561,7 +1630,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>3. Erota rytmi sävelkorkeudesta:</strong> Taputa tai lausu ensin rytmi (kahdeksasosat, neljäsosat, pisteelliset) ja sijoita sitten sävelkorkeudet siihen.",
       pt: "<strong>3. Separe o ritmo das alturas:</strong> primeiro bata ou fale o padrão rítmico (colcheias, semínimas, notas pontuadas); depois encaixe as alturas.",
       ja: "<strong>3. リズムと音の高さを分ける：</strong>まずリズムを叩くか口で言い（8分、4分、付点）、それから音の高さを当てはめます。",
-      ko: "<strong>3. 리듬과 음높이 나누기:</strong> 먼저 리듬 무늬(8분음표, 4분음표, 점음표)를 두드리거나 머릿속으로 말하고, 그다음 음높이를 채우세요."
+      ko: "<strong>3. 리듬과 음높이 나누기:</strong> 먼저 리듬 무늬(8분음표, 4분음표, 점음표)를 두드리거나 머릿속으로 말하고, 그다음 음높이를 채우세요.",
+      hu: "<strong>3. Válaszd külön a ritmust a hangmagasságtól:</strong> kopogd vagy mondd el fejben előbb a ritmusképletet (nyolcad, negyed, pontozás), aztán töltsd fel hangmagasságokkal."
     }),
     text({
       "de": "<strong>4. Sofort innerlich mitsingen:</strong> Wer eine Phrase nach einmaligem Hören lautlos nachsingen kann, hat sie im Kurzzeitgedächtnis gespeichert und kann jeden Ton in Ruhe prüfen.",
@@ -1583,7 +1653,8 @@ registerData("MELODY_REFERENCE_COPY", {
       fi: "<strong>4. Laula se heti mielessäsi:</strong> Kun pystyt hyräilemään fraasin mielessäsi yhden kuuntelun jälkeen, se on työmuistissasi ja voit tutkia jokaista säveltä rauhassa.",
       pt: "<strong>4. Cante por dentro logo em seguida:</strong> se você consegue murmurar a frase mentalmente depois de ouvir uma vez, ela já está na memória de trabalho, e dá para examinar cada nota com calma.",
       ja: "<strong>4. すぐに心の中で歌い返す：</strong>1回聴いたフレーズを心の中でハミングできれば、記憶に残っています。落ち着いて1音ずつ確かめられます。",
-      ko: "<strong>4. 바로 마음속으로 따라 부르기:</strong> 한 번 듣고 소리 없이 따라 부를 수 있으면 단기 기억에 담긴 거예요. 그러면 음 하나하나를 차분히 확인할 수 있어요."
+      ko: "<strong>4. 바로 마음속으로 따라 부르기:</strong> 한 번 듣고 소리 없이 따라 부를 수 있으면 단기 기억에 담긴 거예요. 그러면 음 하나하나를 차분히 확인할 수 있어요.",
+      hu: "<strong>4. Rögtön énekeld belül:</strong> aki egyetlen hallgatás után hangtalanul utána tud énekelni egy frázist, annak már ott van a rövid távú memóriájában, és nyugodtan ellenőrizheti minden hangját."
     })
   ],
   sec6JumpSolfege: text({
@@ -1606,7 +1677,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Solmisaatioon ja sävelasteisiin →",
     pt: "Para Solfejo e graus →",
     ja: "階名へ →",
-    ko: "계이름과 음도로 가기 →"
+    ko: "계이름과 음도로 가기 →",
+    hu: "Szolmizáció és fokok →"
   }),
   sec6JumpIntervals: text({
     "de": "Zu Intervallen →",
@@ -1628,7 +1700,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Intervalleihin →",
     pt: "Para Intervalos →",
     ja: "音程へ →",
-    ko: "음정으로 가기 →"
+    ko: "음정으로 가기 →",
+    hu: "Hangközök →"
   }),
   sec6JumpRhythm: text({
     "de": "Zu Rhythmus & Takte →",
@@ -1650,7 +1723,8 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Rytmiin ja tahtilajeihin →",
     pt: "Para Ritmo e compassos →",
     ja: "リズムと拍子へ →",
-    ko: "리듬과 박자로 가기 →"
+    ko: "리듬과 박자로 가기 →",
+    hu: "Ritmus és ütemek →"
   }),
   sec6JumpArranging: text({
     "de": "Zu Arrangieren →",
@@ -1672,6 +1746,7 @@ registerData("MELODY_REFERENCE_COPY", {
     fi: "Sovittamiseen →",
     pt: "Para Arranjo →",
     ja: "編曲へ →",
-    ko: "편곡으로 가기 →"
+    ko: "편곡으로 가기 →",
+    hu: "Hangszerelés →"
   })
 });

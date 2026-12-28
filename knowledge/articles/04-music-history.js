@@ -25,7 +25,8 @@ registerArticle({
     fi: "Musiikin historia ja aikakaudet",
     pt: "História da música e períodos",
     ja: "音楽史と時代",
-    ko: "음악사와 시대"
+    ko: "음악사와 시대",
+    hu: "Zenetörténet és korszakok"
   }),
   subtitle: text({
     "de": "Sieben Stationen vom Mittelalter bis heute mit Hörbeispielen und Werktipps",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Seitsemän pysähdystä keskiajalta nykypäivään, mukana kuuntelunäytteitä ja teoksia, joihin tutustua",
     pt: "Sete paradas da Idade Média até hoje, com exemplos para ouvir e obras para descobrir",
     ja: "中世から今日までの7つの駅。聴く例と、おすすめの作品つき",
-    ko: "중세부터 오늘까지 일곱 정거장. 들어 볼 예와 추천 작품이 있어요"
+    ko: "중세부터 오늘까지 일곱 정거장. 들어 볼 예와 추천 작품이 있어요",
+    hu: "Hét állomás a középkortól napjainkig hangzó példákkal és műajánlókkal"
   }),
   tag: text({
     "de": "Hören & Lernen",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Kuuntelu ja oppiminen",
     pt: "Ouvir e aprender",
     ja: "聴く・学ぶ",
-    ko: "듣기와 배우기"
+    ko: "듣기와 배우기",
+    hu: "Hallgatás és tanulás"
   }),
   render: variants({
     de: () => renderMusicHistoryArticle({
@@ -411,6 +414,23 @@ registerArticle({
       tipTitle: "특징 하나로는 부족해요",
       tip: "바로크와 미니멀 음악을 견주어 보세요. 두 예 모두 반복이 들려요. 음형이 다른 음높이로 옮겨 가나요, 아니면 길어지나요? 먼저 들리는 것을 말로 나타낸 다음 시대를 정해 보세요.",
       world: "세계의 음악 체계"
+    }),
+    hu: () => renderMusicHistoryArticle({
+      heading: "Hány szólamot hallasz?",
+      lead: "Hallgasd meg az első két példát közvetlenül egymás után. A dallam ugyanaz marad. Mi változik, amikor belép egy második szólam?",
+      examples: "Az évszámok nagyjából eligazítanak a nyugati műzenében. A stílusok átfedik egymást. A gombok rövid, külön ide írt példákat játszanak le. A megnevezett műveket utána magad is felfedezheted.",
+      since: "1945 óta",
+      listen: "Hallgasd meg",
+      medieval: ["Középkor", "Hildegard von Bingen a kolostorban az istentiszteletre komponált énekeket. Ha sokan éneklik is ugyanazt a dallamot, csak egy szólamot hallasz. Ennek neve egyszólamúság (monofónia). A középkorban alakult ki a többszólamúság is.", "Egy dallam"],
+      renaissance: ["Reneszánsz", "A kottanyomtatás segített a zenét messzire eljuttatni. Josquin des Prez motettáiban az egyik szólam átveszi a másik dallamát. Figyeld meg a példában, hogyan utánozza a mélyebb szólam a magasabb kezdetét. Ezt imitációnak hívjuk.", "Két szólam"],
+      baroque: ["Barokk", "Velencében nyíltak meg az első nyilvános operaházak. Vivalditól Bachig gyakran a számozott basszus (basso continuo) adta az alapot. A basszusszólam fölött például egy csembaló vagy egy lant játszott akkordokat. Itt ugyanaz a kis figura vándorol lépésenként lefelé a basszus fölött. Ez a szekvencia.", "Szekvencia"],
+      classical: ["Bécsi klasszika", "Haydn, Mozart és Beethoven formálta Bécs hangversenyéletét. Figyelj a felbontott akkordokból álló kíséretre. Fölötte a dallam kétszer egyformán kezdődik. Melyik zárlat hangzik kérdésnek, melyik feleletnek?", "Kérdés és felelet"],
+      romantic: ["Romantika", "A szalonokban és hangversenytermekben a zongora énekelte a dallamokat. Clara Schumann és Frédéric Chopin maguk is felléptek zongoristaként. Kövesd a felső szólamot. Félhanglépésekben ereszkedik, mielőtt a végén újra felemelkedik.", "Kromatikus vonal"],
+      modern: ["Korai modernizmus", "Párizsban a zeneszerzők hangszínekkel és ritmussal kísérleteztek. Stravinsky „Tavaszi áldozat” című balettjében meglepnek a hangsúlyok. Számolj itt nyolc egyenletes ütést. A hangsúlyok két hármas és egy kettes csoportra osztják őket. Bartók és Kodály közben népdalokból merített új zenei nyelvet.", "Hangsúlyok 3 + 3 + 2"],
+      contemporary: ["A háború utántól máig", "Elektronikus zene, minimálzene és sok más stílus él egymás mellett. Steve Reich ismétlődő mintákkal dolgozik. Caroline Shaw „Partita for 8 Voices” című műve éneket, beszédet és suttogást köt össze. Itt minden ismétléskor egy új hang jön hozzá.", "Növekvő minta"],
+      tipTitle: "Egyetlen jegy ritkán elég",
+      tip: "Hasonlítsd össze a barokkot és a minimálzenét. Mindkét példában ismétléseket hallasz. A figura más hangmagasságra vándorol, vagy hosszabb lesz? Előbb írd le, mit hallasz, és csak aztán sorold be egy korszakba.",
+      world: "A világ zenei rendszerei"
     })
   })
 });

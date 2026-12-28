@@ -682,5 +682,39 @@ registerRenderers("intervalNamingGuide", {
       </div>
     </details>
   `;
+},
+  hu: function getIntervalNamingGuideHTML_HU() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Aktív: T / N / k" : "Aktív: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Rendszer és rövidítések</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Hogyan nevezzük meg a hangközöket (betű + szám)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Minden hangközrövidítés egyszerre két dolgot árul el: a <strong>szám</strong> a skálán belüli lépést nevezi meg, az előtte álló <strong>betű</strong> a pontos nagyságot félhangokban.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. A szám (<code>1</code>–<code>9</code>) a törzshangok lépéseit számolja:</strong> <code>1</code> = prím (ugyanaz a hang), <code>2</code> = szekund, <code>3</code> = terc, <code>4</code> = kvart, <code>5</code> = kvint, <code>6</code> = szext, <code>7</code> = szeptim, <code>8</code> = oktáv, <code>9</code> = nóna.</li>
+          <li><strong>2. Tiszta hangközök (<code>T</code>, nemzetközileg <code>P</code> = <em>perfect</em>):</strong> a <code>T1</code>, <code>T4</code>, <code>T5</code> és <code>T8</code> csak egyféle – egyszerű számarányokban rezegnek, „nagy” és „kis” nélkül.</li>
+          <li><strong>3. Nagy és kis hangközök (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> ennek az öt hangköznek két-két változata van, pontosan <strong>1 félhang különbséggel</strong>:<br>
+            – <strong>Magyar (<code>T / N / k</code>):</strong> nagybetűs <strong><code>N</code></strong> (<em>nagy</em>) a tágabb, világosabb alakhoz, kisbetűs <strong><code>k</code></strong> (<em>kis</em>) az egy félhanggal szűkebbhez (pl. <code>N2</code> és <code>k2</code>, <code>N3</code> és <code>k3</code>).<br>
+            – <strong>Nemzetközi (<code>P / M / m</code>):</strong> nagybetűs <strong><code>M</code></strong> (<em>major</em>) és kisbetűs <strong><code>m</code></strong> (<em>minor</em>) – itt egyedül a kis- és nagybetű dönt 1 félhangról és egy egészen más karakterről!</li>
+          <li><strong>4. Tritónusz (<code>TT</code>):</strong> pontosan <strong>6 félhangnál</strong> osztja ketté az oktávot, a <code>T4</code> és a <code>T5</code> között (bővített kvart / szűkített kvint).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Aktív írásmód:</strong> szekund: <code>${sym("m2")}</code> (1 fh.) és <code>${sym("M2")}</code> (2 fh.) · terc: <code>${sym("m3")}</code> (3 fh.) és <code>${sym("M3")}</code> (4 fh.)</div>
+          <div><strong>Átváltás:</strong> az <strong>Alkalmazásbeállítások → Zenei írásmód → Hangközök jelölése</strong> alatt bármikor válthatsz a <strong>Magyar (T / N / k)</strong> és a <strong>Nemzetközi (P / M / m)</strong> között.</div>
+        </div>
+      </div>
+    </details>
+  `;
 }
 });

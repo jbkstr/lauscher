@@ -25,7 +25,8 @@ registerArticle({
     fi: "Jazzfraseeraus ja swing",
     pt: "Fraseado de jazz e swing",
     ja: "ジャズのフレージングとスウィング",
-    ko: "재즈 프레이징과 스윙"
+    ko: "재즈 프레이징과 스윙",
+    hu: "Jazzfrazeálás és swing"
   }),
   subtitle: text({
     "de": "Akkordtöne, Annäherungen, Synkopen und gerade vs. geswingte Achtel",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Sointusävelet, kromaattiset lähestymiset, synkoopit sekä suorat ja kolmimuunteiset kahdeksasosat",
     pt: "Notas do acorde, aproximações cromáticas, síncopes e colcheias retas ou com swing",
     ja: "コードの音、半音のアプローチ、シンコペーション、イーブンとスウィングの8分音符",
-    ko: "코드톤, 어프로치, 당김음, 스트레이트와 스윙 8분음표"
+    ko: "코드톤, 어프로치, 당김음, 스트레이트와 스윙 8분음표",
+    hu: "Akkordhangok, megközelítések, szinkópák, egyenes és swingelt nyolcadok"
   }),
   tag: text({
     "de": "Jazz & Melodie",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Jazz ja melodia",
     pt: "Jazz e melodia",
     ja: "ジャズとメロディ",
-    ko: "재즈와 멜로디"
+    ko: "재즈와 멜로디",
+    hu: "Jazz és dallam"
   }),
   render: articleBody(html({
     de: `
@@ -530,6 +533,29 @@ registerArticle({
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ 같은 프레이즈: 스윙</button>
           <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ 스윙 멜로디만</button>
           <p><strong>실전에서 중요한 점:</strong> 여기서 쓰는 2:1 비율(4분음표와 8분음표로 된 셋잇단음표 느낌)은 음감 훈련을 위해 단순하게 만든 것이에요. 진짜 재즈의 스윙은 굳은 격자가 아니에요. 빠르기, 스타일, 표현에 따라 더 가볍거나 느긋하거나 날카로워져요. 받아쓰기에서는 두 경우 모두 똑같은 8분음표로 적어요.</p>
+        </div>
+      </div>`,
+    hu: `
+      <div class="article-body">
+        <h2>Akkordhangok és célhangok</h2>
+        <p class="article-lead">Egy jazzdallam ritkán vándorol céltalanul a skálán. Az akkord hallható támpontjai felé tart – mindenekelőtt a terc és a szeptim felé. Ha egy motívum Cmaj7 fölött a H nagy szeptimre érkezik, azonnal hallod a jellegzetes jazzszínt.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="chord-target:straight">▶ Motívum Cmaj7 fölött (célhang: H)</button>
+          <p>Hallgatáskor indulj az első hangtól, és figyeld meg, melyik akkordhangon pihen meg a frázis.</p>
+        </div>
+        <h3>Kromatikus megközelítő hangok és szinkópák</h3>
+        <p>Hogy izgalmasabban érjünk el egy célhangot, gyakran egy skálaidegen hangot teszünk elé egy félhanggal alulról vagy felülről – például Fiszt a G elé vagy Eszt az E elé. Közben a jazzfrázisok szívesen hangsúlyozzák a könnyű ütemrészeket (az „és” helyeket), és átkötik őket a következő ütésre. Az ilyen szinkópák előrelendületet adnak a dallamnak.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Szinkópa és kromatikus megközelítés</button>
+        <h3>Frazeálás a ii–V–I fölött</h3>
+        <p>A Dm7 – G7 – Cmaj7 menetben a vezérhangok félhanglépéssel váltanak: az F (a G7 szeptimje) közvetlenül az E-re (a Cmaj7 tercére) esik. Ha diktáláskor előbb az akkordokat követed, sok célhang szinte magától adódik.</p>
+        <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Egyenes frázis a ii–V–I fölött</button>
+        <h3>Egyenes nyolcadok és swing – ugyanaz a kotta, más játék</h3>
+        <p>A jazzben a swingnyolcadokat szinte mindig szokásos, egyenes nyolcadokként jegyzik le. A jellegzetes hosszú–rövid érzet csak játék közben, ugyanazon az ütésen belül születik meg. A szünetek, az átkötések, az ütemhatárok és a kíséret közben megtartják rögzített metrikai helyüket.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:straight">▶ Ugyanaz a frázis: egyenesen</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing">▶ Ugyanaz a frázis: swinggel</button>
+          <button type="button" class="btn-tool" data-play-jazz-phrase="swing-compare:swing:solo">▶ A swingdallam egyedül</button>
+          <p><strong>Fontos a gyakorlathoz:</strong> az itt használt 2:1 arány (mint egy negyedből és nyolcadból álló triola) a hallásfejlesztéshez egyszerűsített gyakorlóváltozat. A valódi jazzben a swing nem merev rács – tempótól, stílustól és kifejezéstől függően könnyedebb, lazább vagy élesebb. A diktálásban mindkét esetben ugyanazokat a leírt nyolcadokat jegyzed le.</p>
         </div>
       </div>`
   }))

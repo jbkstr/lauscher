@@ -1067,7 +1067,7 @@ function handleVoiceListeningPlaybackStatus(ex, status, isSolo) {
   } else {
     setVoiceListeningStageText(
       tr("GANZER SATZ", "FULL TEXTURE"),
-      ex.isSolved ? `${voiceName} · ${ex.targetItem.symbol}` : `${tr("Gesucht", "Target", { ja: "出題", ko: "문제" })}: ${voiceName}`,
+      ex.isSolved ? `${voiceName} · ${ex.targetItem.symbol}` : `${tr("Gesucht", "Target", { ja: "出題", ko: "문제", hu: "Keresett" })}: ${voiceName}`,
       ex.isSolved
         ? tr("Verfolge die Zielstimme jetzt im Gesamtklang.", "Now follow the target voice inside the full texture.")
         : `${ex.keyName} · ${getVoiceListeningPromptText(ex.targetVoiceId)}`
@@ -1415,7 +1415,7 @@ function renderVoiceListeningCategoryLevels(container, title, desc) {
         ${levels.map(lvl => `
           <button class="subpage-node-btn" data-launch-voice-listening="${lvl}">
             <div class="node-circle ${lvl <= 2 ? "circle-sage" : lvl <= 4 ? "circle-peach" : "circle-lilac"}">${lvl}</div>
-            <span class="node-title">${escapeHtml(`${tr("Stufe", "Level")} ${lvl} · ${getVoiceListeningLevelLabel(lvl)}`)}</span>
+            <span class="node-title">${escapeHtml(`${formatLevelName(lvl)} · ${getVoiceListeningLevelLabel(lvl)}`)}</span>
             <span class="node-sub">${escapeHtml(getVoiceListeningLevelDesc(lvl))}</span>
           </button>
         `).join("")}

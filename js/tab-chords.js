@@ -246,7 +246,7 @@ function getTabChordSymbol(key) {
 
 function getTabChordQualityName(key) {
   return {
-    maj: tr("Dur", "Major", { ja: "メジャー", ko: "메이저" }), min: tr("Moll", "Minor", { ja: "マイナー", ko: "마이너" }), 7: tr("Dominantseptakkord", "Dominant seventh"),
+    maj: tr("Dur", "Major", { ja: "メジャー", ko: "메이저", hu: "Dúr" }), min: tr("Moll", "Minor", { ja: "マイナー", ko: "마이너", hu: "Moll" }), 7: tr("Dominantseptakkord", "Dominant seventh"),
     m7: tr("Mollseptakkord", "Minor seventh"), 5: tr("Powerchord", "Power chord")
   }[parseTabChord(key).quality];
 }

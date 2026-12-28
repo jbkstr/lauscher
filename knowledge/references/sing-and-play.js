@@ -2396,5 +2396,129 @@ registerRenderers("singAndPlay", {
       <p class="k-tip"><strong>Lauscher 요령:</strong> <strong>계이름</strong>이나 <strong>멜로디</strong> 연습에서 건반을 누르기 <em>전에</em> 문제 음을 소리 내어 불러 보세요. 귀, 목소리, 손이 하나로 이어져요.</p>
     </article>
   `;
+},
+  hu: function renderSingAndPlayReferenceHTML_HU() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">1. Az összehangolás elve</span>
+        <span class="k-ratio-chip">Robotpilóta és fókusz</span>
+      </div>
+      <h4>Miért botladozik eleinte az egyidejű éneklés és játék</h4>
+      <p>
+        Ha egyszerre játszol és énekelsz, két teljesen különböző rendszer osztozik ugyanazon az ütemen: a <strong>kezed</strong> (finommozgás, fogásváltás, pengetés vagy billentés) és a <strong>hangod</strong> (légzés, hangmagasság, szöveg). A munkamemóriánk azonban nem tud egyszerre két <em>új</em> folyamatot tudatosan irányítani.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Legalább az egyik rendszer robotpilótán</strong>
+          Ha a két szólam „összeakad”, az agyad még mindkettőn tudatosan gondolkodik. A megoldás: előbb a kíséretet (vagy előbb az éneket) sajátítsd el annyira, hogy magától menjen, mint a lépcsőzés.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Előbb a ritmus, aztán a hangmagasság</strong>
+          A legtöbb elakadás ritmikai, nem hamis hang! Amint egy szótag két pengetés közé esik, a kéz megtorpan – hacsak az időzítést előbb külön össze nem kapcsoltad.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Előbb dúdolj egy „la” vagy „du” szótagra</strong>
+          A dalszöveg rengeteg nyelvi figyelmet köt le. Ha egy részt előbb egyetlen szótagra énekelsz, teljes figyelmed marad az intonációra és a groove-ra.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Közös lüktetés a testben</strong>
+          Egy szelíden járó láb vagy egy belső metronóm a közös karmester – nem a hang igazodik a kézhez vagy fordítva, hanem <em>mindkettő</em> a lüktetéshez.
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Hatékony gyakorlás 5 lépésben</span>
+        <span class="k-ratio-chip">Gyakorlati módszer</span>
+      </div>
+      <h4>A bevált ötlépéses módszer minden dalhoz</h4>
+      <p>
+        Ahelyett, hogy az egész dalt újra meg újra elölről próbálnád, és mindig ugyanott botlanál meg, bontsd az összjátékot röviden öt világos fokozatra:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. A beszélgetéspróba (a kéz automatizálása):</strong> 1–2 percig csak a kíséretmintát játszd, amíg közben lazán el nem tudsz számolni 20-ig, vagy rövid beszélgetést folytatni. Ha beszéd közben a kéz megakad, a hangszernek előbb még 5 nyugodt perc kell egyedül.
+        </li>
+        <li>
+          <strong>2. Ritmus beszéddel, ének helyett:</strong> játszd végig az akkordjaidat, és <strong>mondd rá a szöveget pontos ritmusban</strong>, kényelmes beszédhangon. A dallam terhe nélkül azonnal érzed, mely szótagok esnek az ütésekre és közéjük.
+        </li>
+        <li>
+          <strong>3. Kapcsolódási pontok jelölése („szótag találkozik ütéssel”):</strong> írj fel vagy gondolj magadban világos kapcsolódásokat: <em>„Az »éj« szónál fogom a basszushangot”</em> vagy <em>„A »szép« szótag pontosan a 2 és a 3 közötti felfelé pengetésre jön”</em>. Az agy pontos találkozási pontokon tanul!
+        </li>
+        <li>
+          <strong>4. A kíséret erős leegyszerűsítése és 1 ütemes ismétlések:</strong> előbb csak <strong>egyetlen akkordot játssz az 1. ütésre</strong>, és énekeld fölötte végig a frázist. Csak ha ez könnyedén megy, jöjjön hozzá a 3. ütés, később a teljes pengetés- vagy kíséretminta – mindig csak 1–2 ütem ismétlésével!
+        </li>
+        <li>
+          <strong>5. Lassítás (60%) és „néma éneklés”:</strong> csökkentsd jócskán a tempót. A nehéz belépéseknél egy menetben csak fejben, némán gondold végig a dallamot, a következőben dúdold halkan, aztán énekeld szabadon.
+        </li>
+      </ul>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">3. Konkrét gyakorlatok a mindennapokra</span>
+        <span class="k-ratio-chip">Csináld velünk</span>
+      </div>
+      <h4>6 célzott összehangoló és függetlenítő gyakorlat</h4>
+      <p>
+        Már 5–8 perc egy-két ilyen gyakorlattal a dalod előtt érezhetően gyorsabban hat, mint a puszta ismételgetés:
+      </p>
+      <ul class="k-physics-list">
+        <li>
+          <strong>1. gyakorlat – Beszéd- és számolópróba:</strong> játssz egy egyszerű kadenciát (<code>I – V – vi – IV</code>) egyenletes pengetéssel vagy zongoramintával, és közben olvass fel hangosan néhány sort, vagy számolj vissza 20-tól 1-ig. A cél: a groove egy hajszálnyit se inogjon.
+        </li>
+        <li>
+          <strong>2. gyakorlat – Egyetlen akkord horgonynak:</strong> minden akkordot pontosan egyszer szólaltass meg az 1. ütésen (egészkottaként), és a tovább zengő hangzásra énekeld szabadon a versszakot. Ez teret ad a kifejezésnek, a légzésnek és a pontos akkordváltásnak, időnyomás nélkül.
+        </li>
+        <li>
+          <strong>3. gyakorlat – Kitartott alaphang (bordun):</strong> a hangszereden csak az üres alaphangot és a kvintet (<code>C3 + G3</code>) tartsd, és énekelj fölötte egy kis dallamot vagy hangközöket. Tökéletes a hangbiztonsághoz, fogásváltás nélkül.
+        </li>
+        <li>
+          <strong>4. gyakorlat – Előrehozott belépés és offbeat („4 és”-csapda):</strong> a popban és a soulban az ének gyakran fél ütéssel az 1 <em>előtt</em> (a <code>4 és</code>-re) lép be, miközben a gitár vagy a zongora pontosan az 1-en vált. Kopogj egyenes negyedeket, és célzottan csak „és”-re induló frázisokat mondj vagy énekelj.
+        </li>
+        <li>
+          <strong>5. gyakorlat – Vándorló basszus és kitartott énekhang:</strong> játssz a basszusban nyugodt menetet (pl. <code>C – F – G – C</code>), miközben a hangod végig ugyanazt a támaszhangot (<code>G</code>) tartja – az F fölött rövid időre nónaként súrlódik, éppen ezt a feszültséget kell kibírni –, vagy fordítva: tarts egyetlen akkordot, és énekelj hozzá skálahangokat fel és le.
+        </li>
+        <li>
+          <strong>6. gyakorlat – 20 másodperces telefonfelvétel:</strong> vegyél fel a telefonoddal pontosan egy rövid ismétlést. Visszahallgatva azonnal leleplezed, hol tűnik el titokban egy ütés, vagy hol csúszik el egy belépés.
+        </li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1. gyakorlat: kadencia beszédhez</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ 3. gyakorlat: bordun + dallam</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ 4. gyakorlat: lüktetés és előrehozás</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ 5. gyakorlat: a basszus vándorol, a hang marad</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Hangszeres tippek és buktatók</span>
+        <span class="k-ratio-chip">Gitár, zongora és ének</span>
+      </div>
+      <h4>Mire figyelj különösen a hangszereden</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Gitár: az inga törvénye</strong>
+          A pengető kezed mechanikus inga (<em>le – fel – le – fel</em>): énekszünetnél vagy szinkópánál is egyenletesen leng tovább az alkarod a rácsban – csak célzottan kihagysz húrokat, de nem állsz meg.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Zongora: rétegenként építkezz</strong>
+          Kezdd csak a <em>bal kézzel (alaphang az 1-en) + énekkel</em>. Aztán vedd hozzá a jobb kéz nyugodt hármashangzatait az 1-en és a 3-on. Az összetett nyolcad-groove-ok vagy ellendallamok a legvégén jönnek.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Válaszd ki a megfelelő hangnemet</strong>
+          Ha küzdened kell a magas hangokért, a kezek összehangolása azonnal szétesik. Ne félj a <strong>kápótól</strong> vagy a ±2 félhangos transzponálástól, hogy a hangod ellazultan szóljon.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tervezd be a levegővételt</strong>
+          Gyakran nem egy sor <em>közben</em> botlunk meg, hanem a következő belépése előtt. Tervezz be tudatosan egy negyednyi levegővételi szünetet a refrén elé, miközben a hangszer biztosan visz tovább.
+        </div>
+      </div>
+      <p class="k-tip"><strong>Lauscher-tipp útközbenre:</strong> a <strong>Szolmizáció</strong> vagy a <strong>Dallamok</strong> gyakorlatainál előbb énekeld el hangosan a keresett célhangot, és csak aztán koppints – így a hallás, a hang és a fogás közvetlenül összekapcsolódik.</p>
+    </article>
+  `;
 }
 });

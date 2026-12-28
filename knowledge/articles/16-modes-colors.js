@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi doorinen kuulostaa Santanalta?",
     pt: "Por que o dórico lembra Santana?",
     ja: "ドリアは、なぜサンタナのように聞こえる？",
-    ko: "도리안은 왜 산타나처럼 들릴까요?"
+    ko: "도리안은 왜 산타나처럼 들릴까요?",
+    hu: "Miért idézi a dór Santanát?"
   }),
   subtitle: text({
     "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Yksi ainoa sävel ratkaisee: näin tunnistat moodit niiden tunnussävelestä",
     pt: "Uma única nota faz a diferença: como reconhecer os modos pela nota característica",
     ja: "違いはたった1音。特性音でモードを聴き分ける方法",
-    ko: "단 한 음이 차이를 만들어요. 특징음으로 선법을 알아보는 방법"
+    ko: "단 한 음이 차이를 만들어요. 특징음으로 선법을 알아보는 방법",
+    hu: "Egyetlen hang teszi a különbséget: így ismered fel a móduszokat a karakterhangjukról"
   }),
   tag: text({
     "de": "Modi & Klangfarbe",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Moodit ja sointiväri",
     pt: "Modos e cor sonora",
     ja: "モードと色",
-    ko: "선법과 색깔"
+    ko: "선법과 색깔",
+    hu: "Móduszok és hangszín"
   }),
   render: articleBody(html({
     de: `
@@ -1848,6 +1851,95 @@ registerArticle({
             <li><strong>장조인지 단조인지 먼저 정하기:</strong> 으뜸음 위의 3음만 들어도 고를 것이 바로 절반으로 줄어요.</li>
             <li><strong>으뜸음 지속음 켜기:</strong> 계속 울리는 으뜸음 위에서는 특징음의 부딪침이 훨씬 또렷하게 들려요.</li>
             <li><strong>으뜸음을 함께 흥얼거리기:</strong> 어느 음이 ‘낯설지만 아름답게’ 느껴지는지 살펴보세요. 거의 언제나 그것이 특징음이에요.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Móduszok hallás után</span>
+        <h2>Hét szín ugyanabból a hét hangból</h2>
+        <p class="article-lead">
+          Játssz a zongorán csak a fehér billentyűkön – egyszer C-től C-ig, egyszer D-től D-ig. Pontosan ugyanazok a hangok, az egyik mégis gyerekdalra emlékeztet, a másik pedig Santana <em>„Oye Como Va”</em> című számára. Az ok: az alaphanggal együtt az otthon is elmozdul, így a félhanglépések más helyre kerülnek. Pontosan ez adja minden módusz színét.
+        </p>
+
+        <h3>A trükk: mindig a dúrhoz vagy a mollhoz viszonyíts</h3>
+        <p>
+          Senki sem hét skálát hall kívülről. A gyakorlott fül inkább két kérdést tesz fel: <strong>dúrnak vagy mollnak hangzik az alapakkord?</strong> Majd: <strong>melyik az az egyetlen hang, amelyik eltér a szokásos dúrtól vagy molltól?</strong> Ennek a neve <strong>karakterhang</strong> – ez a módusz egész személyisége.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Líd = dúr ♯4-gyel</h5>
+            <p>A felemelt kvart elveszi a dúr talajhoz kötöttségét: lebegő, ámuló, filmszerű. Jellemző John Williams filmzenéire, a <em>Simpson család</em> főcímdalára és Joe Satrianira.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Jellegzetes fordulat</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Akkordinga: I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolíd = dúr ♭7-tel</h5>
+            <p>A leszállított szeptim földszagúvá, lazává és rockossá teszi a dúrt – a sürgető vezetőhang nélkül. Hallható a <em>„Sweet Home Alabama”</em> és a <em>„Norwegian Wood”</em> című dalban, valamint számtalan rock- és folkriffben.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Jellegzetes fordulat</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Akkordinga: I – ♭VII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dór = moll ♮6-tal</h5>
+            <p>A nagy szext megvilágítja a mollt: laza, groove-os, egy kicsit reménykedő. Az <em>„Oye Como Va”</em>, Miles Davis <em>„So What”</em> című darabja és a <em>„Scarborough Fair”</em> ebből él.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Jellegzetes fordulat</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Akkordinga: i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Fríg = moll ♭2-vel</h5>
+            <p>A közvetlenül az alaphang fölötti kis szekund sötét, spanyolos és fenyegető – a flamenco és a metálriffek kedvence.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Jellegzetes fordulat</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Akkordinga: i – ♭II</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Szomszédok egyetlen különbséggel</h3>
+        <p>A legtöbb tévesztés két olyan módusz között történik, amelyek csak egyetlen hangban különböznek. Hallgasd meg a párokat közvetlenül egymás után, mindig a C alaphangról:</p>
+        <p><strong>Ión ↔ líd:</strong> csak a kvart (F vagy Fisz)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-ión</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C-líd</button>
+        </div>
+        <p><strong>Ión ↔ mixolíd:</strong> csak a szeptim (H vagy B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-ión</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-mixolíd</button>
+        </div>
+        <p><strong>Eol ↔ dór:</strong> csak a szext (Asz vagy A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eol</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C-dór</button>
+        </div>
+        <p><strong>Eol ↔ fríg:</strong> csak a szekund (D vagy Desz)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-eol</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-fríg</button>
+        </div>
+
+        <h3>A világostól a sötétig</h3>
+        <p>
+          Ha a hét móduszt aszerint rendezzük, hány hangjuk van leszállítva a lídhez képest, létra rajzolódik ki a legvilágosabb hangzástól a legsötétebbig: <strong>líd → ión → mixolíd → dór → eol → fríg → lokriszi</strong>. Minden lépés jobbra pontosan egy hangot szállít le. A lokriszi van legalul: szűkített kvintje miatt nincs stabil alapakkordja, és szinte csak a metálban és a jazzben bukkan fel.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Tovább a móduszok segédletéhez →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tippek a móduszok gyakorlásához</h4>
+          <ul class="article-steps-list">
+            <li><strong>Előbb dúr vagy moll:</strong> az alaphang fölötti terc azonnal megfelezi a választékot.</li>
+            <li><strong>Kapcsold be a kitartott alaphangot:</strong> egy kitartott alaphang fölött sokkal tisztábban hallod a karakterhang minden súrlódását.</li>
+            <li><strong>Dúdold az alaphangot:</strong> figyeld meg, melyik hang „idegen, de szép”. Szinte mindig az a karakterhang.</li>
           </ul>
         </div>
       </div>

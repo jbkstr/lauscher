@@ -313,7 +313,7 @@ function getCadenceDictationInversionChoices(level, tonality, currentDegreeKey) 
 
 function getCadenceDictationFieldName(field) {
   if (field === "lower") return tr("Bass", "Bass");
-  if (field === "upper") return tr("Oberstimme", "Soprano");
+  if (field === "upper") return tr("Oberstimme", "Soprano", { hu: "Szoprán" });
   if (field === "inversion") return tr("Stellung", "Inversion");
   return tr("Symbol", "Symbol");
 }
@@ -1243,7 +1243,7 @@ function buildCadenceStaffBand(ex, voiceId, { sectionIdx, yShift, bandTop, bandH
        <line x1="${(barEndX - 1.5).toFixed(1)}" y1="64" x2="${(barEndX - 1.5).toFixed(1)}" y2="112" stroke="currentColor" stroke-width="3.2"/>`
     : `<line class="melody-barline" x1="${barEndX.toFixed(1)}" y1="64" x2="${barEndX.toFixed(1)}" y2="112" stroke="currentColor" stroke-width="1.4"/>`;
 
-  const voiceLabel = voiceId === "upper" ? tr("Oberstimme", "Soprano") : tr("Bass", "Bass");
+  const voiceLabel = voiceId === "upper" ? tr("Oberstimme", "Soprano", { hu: "Szoprán" }) : tr("Bass", "Bass");
 
   const cls = [
     "cd-staff-band",
@@ -2012,7 +2012,7 @@ function renderCadenceDictationCategoryLevels(container, title, desc) {
         ${levels.map(lvl => `
           <button class="subpage-node-btn" data-launch-cadence-dictation="${lvl}">
             <div class="node-circle ${lvl <= 2 ? "circle-sage" : lvl <= 4 ? "circle-peach" : "circle-lilac"}">${lvl}</div>
-            <span class="node-title">${escapeHtml(`${tr("Stufe", "Level")} ${lvl} · ${cadenceDictationLevelLabel(lvl)}`)}</span>
+            <span class="node-title">${escapeHtml(`${formatLevelName(lvl)} · ${cadenceDictationLevelLabel(lvl)}`)}</span>
             <span class="node-sub">${escapeHtml(cadenceDictationLevelSub(lvl))}</span>
           </button>
         `).join("")}

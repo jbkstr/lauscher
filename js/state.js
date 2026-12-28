@@ -438,12 +438,11 @@ class AppState {
   }
 
   buildModeSummaryText(includeCategory) {
-    const lvlWord = tr("Stufe", "Level");
     if (isCadenceEndingMode(this.settings.mode)) {
       const minorTag = isMinorCadenceEndingMode(this.settings.mode) ? ` • ${tr("Moll", "Minor")}` : "";
       const lvl = getExerciseModeCurrentLevel(this.settings.mode, this.settings);
       const names = getCadenceEndingLevelShortLabels();
-      const diffText = `${lvlWord} ${lvl} (${names[lvl] || names[1]})`;
+      const diffText = `${formatLevelName(lvl)} (${names[lvl] || names[1]})`;
       return includeCategory
         ? `${tr("Kadenzen", "Cadences")} • ${tr("Schlussarten", "Cadence Endings")}${minorTag} • ${diffText}`
         : `${tr("Schlussarten", "Cadence Endings")} • ${diffText}${minorTag}`;
@@ -453,7 +452,7 @@ class AppState {
       const posShort = this.settings.cadencePos === "random"
         ? tr("Zufallstakt", "Random Bar")
         : tr("Takt 4", "Bar 4");
-      const diffText = `${lvlWord} ${this.settings.difficulty} (${getCadenceLevelTag(this.settings.difficulty)})`;
+      const diffText = `${formatLevelName(this.settings.difficulty)} (${getCadenceLevelTag(this.settings.difficulty)})`;
       return includeCategory
         ? `${tr("Kadenzen", "Cadences")}${minorTag} • ${diffText} • ${posShort}`
         : `${posShort} • ${diffText}${minorTag}`;
@@ -488,12 +487,12 @@ class AppState {
     if (this.settings.mode === "rhythm-meter") {
       const lvl = this.settings.rhythmMeterDifficulty || 1;
       const prefix = includeCategory ? tr("Rhythmus: Taktart", "Rhythm: Meter") : tr("Taktart", "Meter");
-      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-meter", lvl) || tr("Basis", "Basics")})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${getRhythmLevelTag("rhythm-meter", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "rhythm-dictation") {
       const lvl = getExerciseModeCurrentLevel("rhythm-dictation", this.settings);
       const prefix = includeCategory ? tr("Rhythmus: Diktat", "Rhythm: Dictation") : tr("Diktat", "Dictation");
-      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-dictation", lvl) || tr("Basis", "Basics")})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${getRhythmLevelTag("rhythm-dictation", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "rhythm-tap") {
       const lvl = this.settings.rhythmTapDifficulty || 1;
@@ -502,17 +501,17 @@ class AppState {
       const prefix = isRead
         ? (includeCategory ? tr("Rhythmus: Vom Blatt tappen", "Rhythm: Tap from Notation") : tr("Vom Blatt tappen", "Tap from Notation"))
         : (includeCategory ? tr("Rhythmus: Nachklopfen", "Rhythm: Rhythm Tap") : tr("Nachklopfen", "Rhythm Tap"));
-      return `${prefix} • ${lvlWord} ${lvl} (${lvlObj?.label || tr("Puls-Anker", "Pulse Anchor")})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${lvlObj?.label || tr("Puls-Anker", "Pulse Anchor")})`;
     }
     if (this.settings.mode === "rhythm-groove") {
       const lvl = this.settings.rhythmGrooveDifficulty || 1;
       const prefix = includeCategory ? tr("Rhythmus: Groove & Timing", "Rhythm: Groove & Timing") : tr("Groove & Timing", "Groove & Timing");
-      return `${prefix} • ${lvlWord} ${lvl} (${getRhythmLevelTag("rhythm-groove", lvl) || tr("Basis", "Basics")})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${getRhythmLevelTag("rhythm-groove", lvl) || tr("Basis", "Basics")})`;
     }
     if (this.settings.mode === "prod-tone") {
       const lvl = this.settings.prodToneDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: Frequenzen", "Production: Frequencies") : tr("Frequenzen", "Frequencies");
-      return `${prefix} • ${lvlWord} ${lvl} (${getLocalizedProdLevelLabel("tone", lvl)})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${getLocalizedProdLevelLabel("tone", lvl)})`;
     }
     if (this.settings.mode === "prod-eq-noise") {
       const names = {
@@ -522,7 +521,7 @@ class AppState {
       };
       const lvl = this.settings.prodEqNoiseDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: EQ im Noise", "Production: Pink Noise EQ") : tr("EQ im Noise", "Pink Noise EQ");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Breiter EQ", "Wide EQ")})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${names[lvl] || tr("Breiter EQ", "Wide EQ")})`;
     }
     if (this.settings.mode === "prod-soundstage") {
       const names = {
@@ -533,46 +532,46 @@ class AppState {
       };
       const lvl = this.settings.prodSoundstageDifficulty || 1;
       const prefix = includeCategory ? tr("Stereobild & Panorama", "Soundstage & Panorama") : tr("Stereobild & Panorama", "Soundstage & Panorama");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("5 Zonen", "5 Zones")})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${names[lvl] || tr("5 Zonen", "5 Zones")})`;
     }
     if (this.settings.mode === "prod-eq-mix") {
       const lvl = this.settings.prodEqMixDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: EQ im Band-Mix", "Production: EQ in Band Mix") : tr("EQ im Band-Mix", "EQ in Band Mix");
       const lbl = typeof getProdEqMixLevelLabel === "function" ? getProdEqMixLevelLabel(lvl) : "";
-      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
+      return `${prefix} • ${formatLevelName(lvl)}${lbl ? ` (${lbl})` : ""}`;
     }
     if (this.settings.mode === "prod-balance") {
       const lvl = this.settings.prodBalanceDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: Lautstärke-Balance", "Production: Volume Balance") : tr("Lautstärke-Balance", "Volume Balance");
       const lbl = typeof getProdBalanceLevelLabel === "function" ? getProdBalanceLevelLabel(lvl) : "";
-      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
+      return `${prefix} • ${formatLevelName(lvl)}${lbl ? ` (${lbl})` : ""}`;
     }
     if (this.settings.mode === "prod-reverb") {
       const lvl = this.settings.prodReverbDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: Halltiefe & Raum", "Production: Reverb Depth & Space") : tr("Halltiefe & Raum", "Reverb Depth & Space");
       const lbl = typeof getProdReverbLevelLabel === "function" ? getProdReverbLevelLabel(lvl) : "";
-      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
+      return `${prefix} • ${formatLevelName(lvl)}${lbl ? ` (${lbl})` : ""}`;
     }
     if (this.settings.mode === "prod-comp") {
       const lvl = this.settings.prodCompDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: Kompression & Dynamik", "Production: Compression & Dynamics") : tr("Kompression & Dynamik", "Compression & Dynamics");
       const lbl = typeof getProdCompLevelLabel === "function" ? getProdCompLevelLabel(lvl) : "";
-      return `${prefix} • ${lvlWord} ${lvl}${lbl ? ` (${lbl})` : ""}`;
+      return `${prefix} • ${formatLevelName(lvl)}${lbl ? ` (${lbl})` : ""}`;
     }
     if (this.settings.mode === "modes-scale") {
       const lvl = this.settings.modesScaleDifficulty || 1;
       const prefix = includeCategory ? tr("Modi: Tonleitern", "Modes: Scales") : tr("Tonleitern", "Scales");
-      return `${prefix} • ${lvlWord} ${lvl} (${getLocalizedModeLevelLabel("scale", lvl)})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${getLocalizedModeLevelLabel("scale", lvl)})`;
     }
     if (this.settings.mode === "modes-char") {
       const lvl = this.settings.modesCharDifficulty || 1;
       const prefix = includeCategory ? tr("Modi: Charakterton", "Modes: Color Note") : tr("Charakterton", "Color Note");
-      return `${prefix} • ${lvlWord} ${lvl} (${getLocalizedModeLevelLabel("char", lvl)})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${getLocalizedModeLevelLabel("char", lvl)})`;
     }
     if (this.settings.mode === "modes-cadence") {
       const lvl = this.settings.modesCadenceDifficulty || 1;
       const prefix = includeCategory ? tr("Modi: Kadenzen", "Modes: Chord Loops") : tr("Kadenzen & Akkordpendel", "Modal Chord Loops");
-      return `${prefix} • ${lvlWord} ${lvl} (${getLocalizedModeLevelLabel("cadence", lvl)})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${getLocalizedModeLevelLabel("cadence", lvl)})`;
     }
     if (isNotationMode(this.settings.mode)) {
       if (isNotationTheoryMode(this.settings.mode)) {
@@ -619,7 +618,7 @@ class AppState {
           : (this.settings.mode === "notation-grand" && typeof getNotationGrandLevelTag === "function"
             ? getNotationGrandLevelTag(lvl)
             : (lvlNames[lvl] || String(lvl))));
-      return `${prefix} • ${lvlWord} ${lvl} (${lvlText})${keyTag}`;
+      return `${prefix} • ${formatLevelName(lvl)} (${lvlText})${keyTag}`;
     }
     if (isChordQualityMode(this.settings.mode)) {
       const chordDiffNames = getChordQualityLevelShortLabels();
@@ -637,27 +636,27 @@ class AppState {
       const lvl = this.settings.chordDifficulty || 1;
       const chordTypeLabel = chordTypeLabels[this.settings.mode] || tr("Akkorde", "Chords");
       if (isExerciseEntryLevel(this.settings.mode, lvl)) return `${chordTypeLabel} • ${getLevelDisplayForMix(this.settings.mode, lvl)}`;
-      return `${chordTypeLabel} • ${lvlWord} ${lvl} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
+      return `${chordTypeLabel} • ${formatLevelName(lvl)} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
     }
     if (this.settings.mode === "chord-inversions") {
       const invDiffNames = getChordInversionLevelShortLabels();
       const lvl = this.settings.chordInversionDifficulty || 1;
       const prefix = includeCategory ? tr("Akkordumkehrungen", "Chord Inversions") : tr("Umkehrungen", "Inversions");
-      return `${prefix} • ${lvlWord} ${lvl} (${invDiffNames[lvl] || tr("Dur-Dreiklang", "Major Triad")})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${invDiffNames[lvl] || tr("Dur-Dreiklang", "Major Triad")})`;
     }
     if (this.settings.mode === "chord-type-inversion") {
       const names = getChordTypeInversionLevelShortLabels();
       const lvl = getExerciseModeCurrentLevel("chord-type-inversion", this.settings);
       const prefix = includeCategory ? tr("Akkordtyp + Stellung", "Chord quality + inversion") : tr("Typ + Stellung", "Quality + inversion");
-      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || names[1]})`;
+      return `${prefix} • ${formatLevelName(lvl)} (${names[lvl] || names[1]})`;
     }
     const intLvl = parseInt(this.settings.intervalDifficulty, 10) || 1;
     const intDiffNames = {
-      1: `${lvlWord} 1 (${tr("Einsteiger", "Beginner")})`,
-      2: `${lvlWord} 2 (${tr("Dur 1–4", "Major 1–4")})`,
-      3: `${lvlWord} 3 (${tr("Dur 5–8", "Major 5–8")})`,
-      4: `${lvlWord} 4 (${tr("Dur-Tonleiter", "Major Scale")})`,
-      5: `${lvlWord} 5 (${tr("Alle Intervalle", "All Intervals")})`,
+      1: `${formatLevelName(1)} (${tr("Einsteiger", "Beginner")})`,
+      2: `${formatLevelName(2)} (${tr("Dur 1–4", "Major 1–4")})`,
+      3: `${formatLevelName(3)} (${tr("Dur 5–8", "Major 5–8")})`,
+      4: `${formatLevelName(4)} (${tr("Dur-Tonleiter", "Major Scale")})`,
+      5: `${formatLevelName(5)} (${tr("Alle Intervalle", "All Intervals")})`,
       6: `${tr("Moll", "Minor")} 1 (${tr("Einsteiger", "Beginner")})`,
       7: `${tr("Moll", "Minor")} 2 (${tr("Moll 1–4", "Minor 1–4")})`,
       8: `${tr("Moll", "Minor")} 3 (${tr("Moll 5–8", "Minor 5–8")})`,
@@ -781,7 +780,7 @@ class AppState {
     } else if (this.currentView === "piano-guide") {
       mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
         fr: "Clavier", es: "Teclado", it: "Tastiera", nl: "Klavier", da: "Klaviatur", no: "Klaviatur", pl: "Klawiatura", cs: "Klaviatura",
-        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου", fi: "Koskettimisto", pt: "Teclado", ja: "ピアノガイド", ko: "건반"
+        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو", sv: "Klaviatur", el: "Πλήκτρα πιάνου", fi: "Koskettimisto", pt: "Teclado", ja: "ピアノガイド", ko: "건반", hu: "Billentyűzet"
       });
       el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
         fr: "Accords au piano, renversements, gammes & recherche inverse",
@@ -800,7 +799,8 @@ class AppState {
         fi: "Pianosoinnut, käännökset, asteikot ja sointujen tunnistus",
         pt: "Acordes de piano, inversões, escalas e identificador de acordes",
         ja: "ピアノコード、転回形、音階、コードの逆引き",
-        ko: "피아노 코드, 자리바꿈, 음계, 코드 찾기"
+        ko: "피아노 코드, 자리바꿈, 음계, 코드 찾기",
+        hu: "Zongoraakkordok, fordítások, skálák és akkordkereső"
       });
     } else if (this.currentView === "circle") {
       mainTitle.textContent = tr("Quintenzirkel", "Circle of Fifths");
@@ -813,7 +813,7 @@ class AppState {
         fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento", nl: "Bourdon & stemtoon", da: "Bordun & referencetone", no: "Bordun & referansetone",
         pl: "Burdon i Kamerton",
         cs: "Bordun a ladicí tón", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
-        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς", fi: "Borduna ja viritysääni", pt: "Bordão e nota de referência", ja: "ドローンと基準音", ko: "지속음과 기준음"
+        ur: "ڈرون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية", sv: "Bordun och stämton", el: "Ισοκράτης και τόνος αναφοράς", fi: "Borduna ja viritysääni", pt: "Bordão e nota de referência", ja: "ドローンと基準音", ko: "지속음과 기준음", hu: "Bordun és hangolóhang"
       });
       el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
         fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
@@ -832,14 +832,15 @@ class AppState {
         fi: "Jatkuva perussävel, puhdas kvintti ja viritysääni A4 harjoittelun tueksi",
         pt: "Tônica contínua, quinta justa e Lá (A4) de referência para praticar",
         ja: "主音のドローン、純正5度、A4の基準音で練習をサポート",
-        ko: "연습할 때 쓰는 으뜸음 지속음, 순정5도, 기준음"
+        ko: "연습할 때 쓰는 으뜸음 지속음, 순정5도, 기준음",
+        hu: "Folyamatos alaphang, tiszta kvint és kamarahang a gyakorláshoz"
       });
     } else if (this.currentView === "transpose") {
       mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
         fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori", nl: "Transponerende instrumenten", da: "Transponerende instrumenter", no: "Transponerende instrumenter",
         pl: "Instrumenty transponujące",
         cs: "Transponující nástroje", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
-        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet", pt: "Instrumentos transpositores", ja: "移調楽器", ko: "이조 악기"
+        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet", pt: "Instrumentos transpositores", ja: "移調楽器", ko: "이조 악기", hu: "Transzponáló hangszerek"
       });
       el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
@@ -858,7 +859,8 @@ class AppState {
         fi: "Soiva ja kirjoitettu sävellaji B-, Es-, F-, A- ja G-vireisille soittimille",
         pt: "Tonalidade real e escrita para instrumentos em Si♭, Mi♭, Fá, Lá e Sol",
         ja: "B♭、E♭、F、A、G管の実音の調と記譜の調",
-        ko: "B♭, E♭, F, A, G조 악기의 실음 조성과 기보 조성"
+        ko: "B♭, E♭, F, A, G조 악기의 실음 조성과 기보 조성",
+        hu: "Hangzó és írott hangnem B-, Esz-, F-, A- és G-hangszerekhez"
       });
     } else if (this.currentView === "nashville") {
       mainTitle.textContent = tr("Nashville-Zahlensystem", "Nashville Number System");
@@ -1652,8 +1654,8 @@ const SOLFEGE_DEGREE_NUMBERS = {
   "Ti": "7", "Te": "♭7"
 };
 /**
- * Japanisch und Koreanisch singen mit beweglichem Do in eigener Schrift. In Moll liegt der Grundton
- * wie in den dortigen Lehrplänen auf La (ラ, 라), intern bleiben Do, Re, Me … die Schlüssel.
+ * Japanisch, Koreanisch und Ungarisch singen mit beweglichem Do in eigener Schreibung. In Moll liegt der Grundton
+ * wie in den dortigen Lehrplänen auf La (ラ, 라, Lá nach Kodály), intern bleiben Do, Re, Me … die Schlüssel.
  */
 const SOLFEGE_NAMES_BY_LANG = {
   ja: {
@@ -1663,6 +1665,10 @@ const SOLFEGE_NAMES_BY_LANG = {
   ko: {
     major: { Do: "도", Re: "레", Mi: "미", Fa: "파", Sol: "솔", La: "라", Ti: "시" },
     minor: { Do: "라", Re: "시", Me: "도", Mi: "도♯", Fa: "레", Sol: "미", Le: "파", La: "파♯", Te: "솔", Ti: "솔♯" }
+  },
+  hu: {
+    major: { Do: "Dó", Re: "Ré", Mi: "Mi", Fa: "Fá", Sol: "Szó", La: "Lá", Ti: "Ti" },
+    minor: { Do: "Lá", Re: "Ti", Me: "Dó", Mi: "Di", Fa: "Ré", Sol: "Mi", Le: "Fá", La: "Fi", Te: "Szó", Ti: "Szi" }
   }
 };
 const SOLFEGE_RANGE_DASH_BY_LANG = { ja: "〜", ko: "\u2060~\u2060" };
@@ -1760,7 +1766,6 @@ function getMelodyStyleLabel(style) {
 
 function getSolfegeLevelSummaryLabel(level = state?.settings?.solfegeDifficulty || 1) {
   const lvl = parseInt(level, 10) || 1;
-  const lvlWord = tr("Stufe", "Level");
   const minorWord = tr("Moll", "Minor");
   if (lvl === 18) return tr("Harmonisch Moll", "Harmonic Minor");
   if (lvl === 17) {
@@ -1775,14 +1780,14 @@ function getSolfegeLevelSummaryLabel(level = state?.settings?.solfegeDifficulty 
     return `${tr("Eigene Tonart", "Custom Key")} (${keyText}, ${octText})`;
   }
   const labels = {
-    1: `${lvlWord} 1 (${tr("Do–Fa, C-Dur", "Do–Fa, C Major")})`,
-    2: `${lvlWord} 2 (${tr("Sol–Do, C-Dur", "Sol–Do, C Major")})`,
-    3: `${lvlWord} 3 (${tr("C-Dur, 1 Oktave", "C Major, 1 Octave")})`,
-    4: `${lvlWord} 4 (${tr("Feste Zufallstonart, 1 Okt.", "Fixed Random Key, 1 Oct.")})`,
-    5: `${lvlWord} 5 (${tr("C-Dur, mehrere Oktaven", "C Major, Multi-Octave")})`,
-    6: `${lvlWord} 6 (${tr("Feste Zufallstonart, mehrere Okt.", "Fixed Random Key, Multi-Oct.")})`,
-    7: `${lvlWord} 7 (${tr("Tonartwechsel, 1 Oktave", "Changing Keys, 1 Octave")})`,
-    8: `${lvlWord} 8 (${tr("Tonartwechsel, mehrere Okt.", "Changing Keys, Multi-Oct.")})`,
+    1: `${formatLevelName(1)} (${tr("Do–Fa, C-Dur", "Do–Fa, C Major")})`,
+    2: `${formatLevelName(2)} (${tr("Sol–Do, C-Dur", "Sol–Do, C Major")})`,
+    3: `${formatLevelName(3)} (${tr("C-Dur, 1 Oktave", "C Major, 1 Octave")})`,
+    4: `${formatLevelName(4)} (${tr("Feste Zufallstonart, 1 Okt.", "Fixed Random Key, 1 Oct.")})`,
+    5: `${formatLevelName(5)} (${tr("C-Dur, mehrere Oktaven", "C Major, Multi-Octave")})`,
+    6: `${formatLevelName(6)} (${tr("Feste Zufallstonart, mehrere Okt.", "Fixed Random Key, Multi-Oct.")})`,
+    7: `${formatLevelName(7)} (${tr("Tonartwechsel, 1 Oktave", "Changing Keys, 1 Octave")})`,
+    8: `${formatLevelName(8)} (${tr("Tonartwechsel, mehrere Okt.", "Changing Keys, Multi-Oct.")})`,
     9: `${minorWord} 1 (${tr("Do–Fa, c-Moll", "Do–Fa, C Minor")})`,
     10: `${minorWord} 2 (${tr("Sol–Do, c-Moll", "Sol–Do, C Minor")})`,
     11: `${minorWord} 3 (${tr("c-Moll, 1 Oktave", "C Minor, 1 Octave")})`,
@@ -1857,7 +1862,7 @@ function getHarmonicMinorSolfegeRow() {
   return ["Do", "Re", "Me", "Fa", "Sol", "Le", "Ti"].map(s => getSolfegeSyllableName(s, "minor")).join(" · ");
 }
 
-/** Japanisch und Koreanisch: Bereichsangaben in übersetzten Texten („ド〜ファ“, „도~파“) für Moll auf La als Grundton umstellen. */
+/** Japanisch, Koreanisch und Ungarisch: Bereichsangaben in übersetzten Texten („ド〜ファ“, „도~파“) für Moll auf La als Grundton umstellen. */
 function adaptSolfegeRangeText(text, tonality) {
   if (tonality !== "minor" || !SOLFEGE_NAMES_BY_LANG[getAppLanguage()]) return text;
   return ["do-fa", "sol-do", "full"].reduce(

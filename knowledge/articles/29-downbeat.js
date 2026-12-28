@@ -25,7 +25,8 @@ registerArticle({
     fi: "Missä ykkönen on?",
     pt: "Onde está o “1”?",
     ja: "1拍目はどこ？",
-    ko: "첫 박은 어디일까요?"
+    ko: "첫 박은 어디일까요?",
+    hu: "Hol van az egy?"
   }),
   subtitle: text({
     "de": "Steig mitten im Groove ein und finde den Taktanfang.",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Hyppää grooveen keskellä tahtia ja etsi ykkönen.",
     pt: "Entre no meio de um groove e encontre o primeiro tempo do compasso.",
     ja: "グルーヴの途中から入って、1拍目を見つける",
-    ko: "그루브 한가운데로 들어가서 마디의 시작을 찾아보세요."
+    ko: "그루브 한가운데로 들어가서 마디의 시작을 찾아보세요.",
+    hu: "Szállj be a groove közepén, és találd meg az ütem elejét."
   }),
   tag: text({
     "de": "Puls & Takt",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Perussyke ja tahti",
     pt: "Pulso e compasso",
     ja: "拍と拍子",
-    ko: "박과 박자"
+    ko: "박과 박자",
+    hu: "Lüktetés és ütem"
   }),
   render: articleBody(html({
     de: `
@@ -990,6 +993,52 @@ registerArticle({
 
         <h3>다음에 듣는 노래에서는?</h3>
         <p>처음에는 세지 말고 박만 타세요. 그다음 베이스 무늬가 처음부터 다시 시작하는 곳이나 코드가 바뀌는 곳을 들어 보세요. 거기를 ‘하나’로 놓고 몇 마디 세어 보세요. 다음 바퀴에도 맞나요? 고른 박만 들릴 때는 여러 가지로 셀 수 있어요. 다른 성부가 들어올 때까지 기다려 보세요.</p>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Hallási kísérlet</span>
+        <h2>A lábad már mozog. De mikor mondod, hogy „egy”?</h2>
+        <p class="article-lead">Bekapcsolod a rádiót. A zenekar már régen játszik, és néhány másodperc múlva te is ringatózol. Próbáld meg most a megfelelő pillanatban kimondani, hogy „egy”. Mi árulja el, hol kezdődik új ütem?</p>
+        <div class="article-highlight-box">
+          <h3>Szállj be az ütem közepén</h3>
+          <p>Mozogj a lábcin egyenletes, világos ütéseire. A lábad menjen tovább, a kezeddel pedig csak a sejtett egyre kopogj. Négy lábütésre egy kézzel kopogott ütés jut.</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a"><span>A groove</span><span class="demo-action">Lejátszás</span></button>
+          <p>Az egyen, a kettőn, a hármon vagy a négyen kezdődik a részlet? Nyugodtan hallgasd meg még egyszer, mielőtt megnézed.</p>
+        </div>
+
+        <h3>Mit árulnak el az egyes hangszerek</h3>
+        <p>Itt a <strong>lábcin</strong> adja a lüktetést. Az ütések egyforma távolságra jönnek egymástól. A <strong>4/4-es ütemben</strong> mindig négy ilyen ütést fogsz össze egy csoporttá. Minden csoport első ütése az egy.</p>
+        <p>A <strong>pergő</strong> úgy szól, mint egy erőteljes taps. Ebben a groove-ban a kettőn és a négyen van. Mondd minden tapsra felváltva, hogy „kettő” és „négy”. Ha felcseréled a kettőt, a pergőhöz akkor is illik.</p>
+        <p>Most figyelj a mély <strong>lábdobra</strong>. Egyszer egyetlen ütést játszik, máskor kettőt szorosan egymás után. Melyik esik egybe a zongorával?</p>
+
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>Az A groove megoldása és számolása</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>A <strong>kettőn</strong> szállsz be. Számolj így: „kettő – három és – négy – <strong>egy</strong>”. Az „és”-nél hallod a második mély ütést. A lábad ugyanabban a tempóban marad. A zongorát csak a negyedik lábütésnél hallod az egyetlen lábdobütéssel együtt.</p>
+            <p>Most egy világos fahang jelöl minden egyet. A számok megmutatják, hol tartasz az ütemben.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-a" data-counted><span>Az A groove számolása</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Lejátszás</span></button>
+          </div>
+        </details>
+
+        <h3>Az egynek kell a leghangosabb ütésnek lennie?</h3>
+        <p>Nem. Az egy egy hely az ütemben. Egy zenekar játszhat ott halkan, sőt akár szünetet is tarthat. Számolj egyszer hangosan: „egy, kettő, három, négy”. A következő menetben az egyet csak gondolod, és csak a „kettőnél” szólalsz meg újra. A lábad szabadon tartja a hiányzó egy helyét.</p>
+
+        <div class="article-highlight-box">
+          <h3>Még egy próba lábdob nélkül az egyen</h3>
+          <p>A második részlet máshol kezdődik. A lábdob már csak a dupla ütést játssza. Kopogj megint az egyre. Melyik ütésen lép be a felvétel?</p>
+          <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b"><span>B groove</span><span class="demo-action">Lejátszás</span></button>
+        </div>
+        <details class="knowledge-card k-accordion">
+          <summary class="k-accordion-summary"><strong>A B groove megoldása és számolása</strong><span class="k-accordion-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="k-accordion-body">
+            <p>A dupla ütés elárulja a <strong>hármat</strong>. Számolj így: „három és – négy – <strong>egy</strong>”. A zongora már a harmadik lábütésnél belép. Ott kezdődik az új ütem, bár a lábdob hallgat.</p>
+            <button type="button" class="btn-tool form-demo" data-play-melody-demo="downbeat-b" data-counted><span>A B groove számolása</span><span dir="ltr" class="form-parts" aria-hidden="true"><span class="form-part tag-peach">1</span><span class="form-part tag-sage">2</span><span class="form-part tag-sage">3</span><span class="form-part tag-sage">4</span></span><span class="demo-action">Lejátszás</span></button>
+          </div>
+        </details>
+
+        <h3>És a következő dalodnál?</h3>
+        <p>Először csak mozogj rá, számolás nélkül. Aztán figyeld meg, hol kezdődik elölről egy basszusminta, vagy hol vált az akkord. Próbáld oda tenni az egyet, és számolj tovább néhány ütemet. Illik a következő kör is? Ha csak egyenletes lüktetés hallható, több számolás is jó lehet. Várd meg, amíg belép még egy szólam.</p>
       </div>
     `
   }))

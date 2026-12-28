@@ -25,7 +25,8 @@ registerArticle({
     fi: "Jazzin sointukulkujen kuuleminen",
     pt: "Ouvir progressões de jazz",
     ja: "ジャズのコード進行を聴く",
-    ko: "재즈 코드 연결 듣기"
+    ko: "재즈 코드 연결 듣기",
+    hu: "Jazzmenetek hallás után"
   }),
   subtitle: text({
     "de": "Vom ii–V–I zum Turnaround und zur Tritonussubstitution",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Kulusta ii–V–I turnaroundeihin ja tritonuskorvaukseen",
     pt: "Do ii–V–I ao turnaround e à substituição tritonal",
     ja: "ii–V–Iから、ターンアラウンドと裏コードまで",
-    ko: "ii–V–I에서 턴어라운드와 트라이톤 대리까지"
+    ko: "ii–V–I에서 턴어라운드와 트라이톤 대리까지",
+    hu: "A ii–V–I menettől a turnaroundig és a tritónuszhelyettesítésig"
   }),
   tag: text({
     "de": "Jazzharmonik",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Jazzharmonia",
     pt: "Harmonia do jazz",
     ja: "ジャズの和声",
-    ko: "재즈 화성"
+    ko: "재즈 화성",
+    hu: "Jazzharmónia"
   }),
   render: articleBody(html({
     de: `
@@ -511,6 +514,28 @@ registerArticle({
         <p>G7을 D♭7(♭II7)로 바꿔 보세요. 근음 G와 D♭은 트라이톤만큼 떨어져 있어요. G7에서 긴장을 만드는 두 음 B와 F는 소리에 그대로 남아요. D♭7에서는 B를 C♭이라고 적어요. 3음과 7음이 서로 역할을 바꿔요. 베이스는 D에서 D♭을 거쳐 C까지 반음 두 걸음으로 내려가요.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+      </div>`,
+    hu: `
+      <div class="article-body">
+        <h2>Két út C-dúrba</h2>
+        <p class="article-lead">Figyeld a basszust. D-n vagy F-en kezdődik? Mindkét menet G7-en át vezet vissza a Cmaj7 tonikára. Itt közvetlenül hallod a meneteket. A gyakorlatban tájékozódásul előbb a tonika szólal meg.</p>
+        <div class="article-highlight-box">
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-two">▶ Dm7 – G7 – Cmaj7</button>
+          <button type="button" class="btn-tool" data-play-jazz-progression="major-four">▶ Fmaj7 – G7 – Cmaj7</button>
+          <p>A Dm7 a második fokon áll. Az ii7–V7–Imaj7 kapcsolat rövid neve ii–V–I. A Dm7 F hangja a G7-ben fekve marad, majd egy félhanggal az E-re süllyed. A második példában a basszus a negyedik fokról indul.</p>
+        </div>
+        <h3>Mollban</h3>
+        <p>A D fölött most F, Asz és C szól. Az Asz szűkített kvint a Dm7-ből félszűkített akkordot formál (iiø7). Hasonlítsd össze az Fm7-tel (iv7). A G7 itt egyszerű c-moll hármashangzatra oldódik.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
+        <h3>A turnaround visszavezet az elejére</h3>
+        <p>Hallgasd meg a menetet kétszer egymás után. A G7-en nyitva maradó vég újra a Cmaj7 felé húz. A második példában az Am7 terce C-ről Ciszre emelkedik. Így lesz a vi7-ből az A7 mellékdomináns (VI7), amely a Dm7 felé tör.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
+        <h3>Tritónuszhelyettesítés</h3>
+        <p>Cseréld a G7-et Desz7-re (♭II7). A G és a Desz alaphang egy tritónusznyira van egymástól. A G7 két feszültséghangja, a H és az F megmarad a hangzásban. A Desz7-ben a H neve már Cesz. A terc és a szeptim szerepet cserél. A basszus két félhanglépéssel megy D-ről Deszen át C-re.</p>
+        <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Desz7 – Cmaj7</button>
       </div>`
   }))
 });

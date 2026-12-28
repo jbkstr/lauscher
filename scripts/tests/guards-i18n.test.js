@@ -8,7 +8,7 @@
 // Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
 "use strict";
 
-const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko"];
+const LANGS = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko", "hu"];
 // Exakt die Platzhalter-Syntax von tf() (i18n.js)
 const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)(?:\|[^{}]+)?\}/g;
 const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
@@ -324,13 +324,57 @@ module.exports = (t) => {
     assert.equal(sb.resolveKoreanParticles("C은(는)"), "C은(는)");
   });
 
-  t.test("Tonsilben: Japanisch und Koreanisch singen in Moll mit La als Grundton", { tier: "fast" }, ctx => {
+  t.test("Ungarischer Artikel richtet sich nach dem gesprochenen Anlaut, auch bei Tonnamen, Akkorden, Stufen und Zahlen", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    state.settings.language = "hu";
+    for (const [word, article] of [
+      ["Esz-dúr", "az"], ["F-dúr", "az"], ["Fisz-dúr", "a"], ["Asz", "az"], ["C-dúr", "a"], ["H", "a"], ["Fm7", "az"], ["Gm7", "a"],
+      ["I", "az"], ["IV", "a"], ["V7", "az"], ["vi", "a"], ["1", "az"], ["5", "az"], ["12", "a"], ["50", "az"], ["3", "a"],
+      ["„Akkordok”", "az"], ["<strong>ütem</strong>", "az"], ["„Ritmus”", "a"]
+    ]) {
+      assert.equal(sb.resolveHungarianArticles(`a(z) ${word}`), `${article} ${word}`);
+      assert.equal(sb.resolveHungarianArticles(`Hallgasd: A(z) ${word}`), `Hallgasd: ${article === "az" ? "Az" : "A"} ${word}`);
+    }
+    assert.equal(sb.tf("Bei „{topic}“ ist eine sichere Stufe wieder dran. {n} Aufgaben genügen zum Auffrischen.", "", { topic: "Akkordok", n: 5 }).startsWith("Az „Akkordok” "), true);
+    state.settings.language = "de";
+    assert.equal(sb.resolveHungarianArticles("a(z) C"), "a(z) C");
+  });
+
+  t.test("Ungarisch: „a(z)“ steht nur vor Platzhaltern", { tier: "fast", isolate: false }, () => {
+    const issues = [];
+    for (const rel of ["i18n/dist/lang-hu.js", "knowledge/dist/knowledge-hu.js"]) {
+      const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      for (const m of src.matchAll(/\b[Aa]\(z\)(?! (?:<[^>]*>)*[„(]?(?:<[^>]*>)*[{$])/g)) issues.push(`${rel}: ${src.slice(m.index, m.index + 50)}`);
+    }
+    assert.deepStrictEqual(issues, [], "Artikel fest wählen:\n  " + issues.join("\n  "));
+  });
+
+  t.test("Ungarische Notation: Tonnamen, Intervallkürzel und Rhythmussilben nach Kodály", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    state.settings.language = "hu";
+    assert.equal(sb.getKeyDisplayName("Eb", "major"), "Esz-dúr");
+    assert.equal(sb.getKeyDisplayName("F#", "minor"), "fisz-moll");
+    assert.equal(sb.getKeyDisplayName("Bb", "major"), "B-dúr");
+    assert.equal(sb.getKeyDisplayName("B", "minor"), "h-moll");
+    assert.deepStrictEqual(["P5", "M3", "m3", "A4", "d5"].map(sym => sb.formatIntervalSymbol(sym)), ["T5", "N3", "k3", "b4", "sz5"]);
+    assert.equal(sb.formatLevelName(4), "4. szint");
+    assert.equal(sb.formatScaleTitle("D", "Dór"), "D-dór");
+    assert.equal(sb.formatScaleTitle("D", "Dúr (ión)"), "D-dúr (ión)");
+    assert.equal(sb.formatScaleTitle("D", "Összhangzatos moll"), "D összhangzatos moll");
+    assert.equal(sb.getRhythmWheelFigureLabel({ kodaly: "Ta" }, "kodaly", "hu"), "Tá");
+    state.settings.language = "de";
+    assert.equal(sb.formatLevelName(4), "Stufe 4");
+    assert.equal(sb.formatScaleTitle("D", "Dorisch"), "D Dorisch");
+  });
+
+  t.test("Tonsilben: Japanisch, Koreanisch und Ungarisch singen in Moll mit La als Grundton", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     const row = tonality => ["Do", "Re", tonality === "minor" ? "Me" : "Mi", "Fa", "Sol", tonality === "minor" ? "Le" : "La", "Ti"]
       .map(s => sb.getSolfegeSyllableName(s, tonality)).join(" ");
     for (const [lang, major, minor, range] of [
       ["ja", "ド レ ミ ファ ソ ラ シ", "ラ シ ド レ ミ ファ ソ♯", "ラ〜レ"],
       ["ko", "도 레 미 파 솔 라 시", "라 시 도 레 미 파 솔♯", "라\u2060~\u2060레"],
+      ["hu", "Dó Ré Mi Fá Szó Lá Ti", "Lá Ti Dó Ré Mi Fá Szi", "Lá–Ré"],
       ["de", "Do Re Mi Fa Sol La Ti", "Do Re Me Fa Sol Le Ti", "Do–Fa"]
     ]) {
       state.settings.language = lang;

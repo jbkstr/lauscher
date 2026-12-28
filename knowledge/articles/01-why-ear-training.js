@@ -25,7 +25,8 @@ registerArticle({
     fi: "Miksi sävelkorvaa kannattaa harjoittaa?",
     pt: "Por que treinar a percepção musical?",
     ja: "なぜ耳を育てるの？",
-    ko: "음감 훈련은 왜 필요할까요?"
+    ko: "음감 훈련은 왜 필요할까요?",
+    hu: "Miért érdemes hallást fejleszteni?"
   }),
   subtitle: text({
     "de": "Was trainierte Ohren dir bringen, für wen sie geeignet sind und wie du startest",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Mitä harjoitettu korva mahdollistaa, ketä se auttaa eniten ja miten pääset alkuun",
     pt: "O que o ouvido treinado proporciona, para quem é e como começar",
     ja: "よく聴ける耳が開く扉、向いている人、始め方",
-    ko: "훈련된 귀가 주는 것, 어떤 사람에게 맞는지, 어떻게 시작하는지"
+    ko: "훈련된 귀가 주는 것, 어떤 사람에게 맞는지, 어떻게 시작하는지",
+    hu: "Mit ad neked a gyakorlott fül, kinek való, és hogyan kezdj hozzá"
   }),
   tag: text({
     "de": "Grundlagen & Motivation",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Perusteet ja motivaatio",
     pt: "Fundamentos e motivação",
     ja: "基礎とモチベーション",
-    ko: "기초와 동기"
+    ko: "기초와 동기",
+    hu: "Alapok és motiváció"
   }),
   render: articleBody(html({
     de: `
@@ -1169,6 +1172,61 @@ registerArticle({
           <li><strong>가끔 길게보다 짧게 자주:</strong> 일주일에 나흘, 5분에서 10분씩 하는 쪽이 일요일에 두 시간 몰아서 하는 것보다 훨씬 나아요.</li>
           <li><strong>적극적으로 함께하기:</strong> 찾는 음을 작게 흥얼거리고, 발로 박을 두드리고, 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>를 견주어 들어 보세요.</li>
           <li><strong>부담 대신 호기심:</strong> 틀려도 맞힌 것만큼 뇌가 훈련돼요. 바로 견주어 들어야 귀가 작은 차이를 배워요.</li>
+        </ul>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Miért hallásfejlesztés?</span>
+        <h2>Híd a fejed és a zene között</h2>
+        <p class="article-lead">
+          Talán ismerős: van egy dallam a fejedben, vagy szól az egyik kedvenc dalod – a hangszereden mégis sokáig kell próbálgatnod, mire megtalálod a megfelelő hangokat. A <strong>hallásfejlesztés</strong> pontosan ezt a kapcsolatot erősíti: amit a füled észlel, azt azonnal mintaként, feszültségként és ritmusként érted.
+        </p>
+
+        <h3>Mit ad neked a hallásfejlesztés egészen konkrétan?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Dallamok és dalok gyorsabb leszedése hallás után:</strong> nem hangonként találgatsz, hanem azonnal felismered az ugrásokat (<em>„Ez egy kvint felfelé!”</em>) és a jellegzetes akkordmeneteket (<em>„Ez I–V–vi–IV!”</em>).</li>
+          <li><strong>Szabadabb játék, improvizáció és zeneszerzés:</strong> aki tudja, milyen érzés egy szubdomináns, egy vezetőhang vagy egy szinkópa, az közös zenéléskor, dalíráskor vagy a DAW-ban biztosan megtalálja a következő odaillő hangzást.</li>
+          <li><strong>Tisztább éneklés és biztosabb együttjáték:</strong> a füled hamarabb észreveszi, hogy egy hang valóban tiszta-e, hogyan olvad össze két szólam, és hol van egy zenekarban a közös lüktetés.</li>
+          <li><strong>Kotta és akkordjelek belső hallása:</strong> egy akkordos lap vagy egy dallam többé nem néma szöveg – olvasás közben belül már hallod, mi következik.</li>
+        </ul>
+
+        <h3>Kinek való ez a gyakorlás?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Kezdőknek és kíváncsiaknak (kb. 8 éves kortól)</h5>
+            <p>Nem kellenek hozzá évekig tartó zeneórák, sem tökéletes kottaismeret. Játékosan tanulsz: hallgatsz, összehasonlítasz és rácsodálkozol – és a kezdetektől valódi hangzásérzéket építesz.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Hangszereseknek és énekeseknek</h5>
+            <p>Ideális, ha gitározol, zongorázol, fúvós hangszeren játszol vagy énekelsz, szeretnél függetlenebb lenni a kottától, és közvetlenül érezni a harmóniai összefüggéseket a zenekarban vagy a kórusban.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dalszerzőknek, beatkészítőknek és producereknek</h5>
+            <p>A DAW-ban a gyakorlott hallás segít felismerni a kadenciákat, basszusmeneteket, groove-okat, valamint a lábdob, a pergő és az ütősök szerepét a frekvenciák között.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Haladóknak és vizsgára készülőknek</h5>
+            <p>A tritónuszhelyettesítésig, az összes kromatikus hangközig és a szolmizáció szabad hangnemváltásaiig vezető szintekkel célzottan gyakorolhatsz igényes anyagot is.</p>
+          </div>
+        </div>
+
+        <h3>A legnagyobb tévhit: kell-e hozzá „abszolút hallás”?</h3>
+        <p>
+          <strong>Nem!</strong> Abszolút hallása (vagyis hogy egyetlen hangot minden viszonyítás nélkül meg tudjon nevezni) csak nagyon kevés embernek van – és a zenei hétköznapokban alig van rá szükség. Szinte minden zene a <strong>relatív (funkciós) hallásra</strong> épül: hogyan viszonyulnak a hangok és az akkordok <em>egymáshoz</em>?
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Azonnali bizonyíték: a füled magától felismeri a viszonyokat</h4>
+          <p>Mindegy, hogy C-dúrban vagy F-dúrban: amint összefüggést hallasz, a füled érzi a domináns (<strong>V</strong>) feszültségét és a hazaérkezést a tonikára (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Teljes kadencia (I – IV – V7 – I) meghallgatása</button>
+        </div>
+
+        <h3>Így fejlődsz érezhetően (a 10 perces szabály)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Inkább gyakran röviden, mint ritkán hosszan:</strong> heti négy napon 5–10 perc jóval többet ér, mint egy kétórás vasárnapi maraton.</li>
+          <li><strong>Vegyél részt benne aktívan:</strong> dúdold halkan a keresett hangot, kopogd a lábaddal a lüktetést, vagy tévedés után hasonlítsd össze <strong>A te választásod</strong> és a <strong>Keresett</strong> hangzást.</li>
+          <li><strong>Kíváncsiság nyomás helyett:</strong> minden hiba ugyanúgy edzi az agyadat, mint a találat – a fül csak a közvetlen összehasonlításból tanulja meg a finom különbségeket.</li>
         </ul>
       </div>
     `

@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜",
-    ko: "안내 • 타브 악보"
+    ko: "안내 • 타브 악보",
+    hu: "Útmutató • Tabulatúra"
   }),
   title: text({
     "de": "So funktioniert „Tabs lesen“",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     fi: "Näin ”Tabulatuurin luku” toimii",
     pt: "Como funciona “Ler tablaturas”",
     ja: "「タブ譜を読む」の仕組み",
-    ko: "‘타브 읽기’는 이렇게 해요"
+    ko: "‘타브 읽기’는 이렇게 해요",
+    hu: "Így működik a „Tabok olvasása”"
   }),
   lead: text({
     "de": "Ein Tab zeigt dir, wo du greifst. Hier lernst du, dazu Saite und Ton zu nennen.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
     fi: "Tabulatuuri näyttää, mistä kohdasta soitat. Täällä opit nimeämään kielen ja sävelen.",
     pt: "A tablatura mostra onde tocar. Aqui você aprende a dizer o nome da corda e da nota.",
     ja: "タブ譜は、弾く場所を示します。ここでは、弦と音の名前を答えられるようになります。",
-    ko: "타브는 어디를 짚는지 보여 줘요. 여기서는 그 줄과 음을 말하는 법을 배워요."
+    ko: "타브는 어디를 짚는지 보여 줘요. 여기서는 그 줄과 음을 말하는 법을 배워요.",
+    hu: "A tab megmutatja, hol kell lefognod. Itt megtanulod megnevezni hozzá a húrt és a hangot."
   }),
   sections: html({
     de: `
@@ -548,6 +551,30 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature", {
       <div class="article-highlight-box">
         <h4>소리 없이 연습하기</h4>
         <p>답 위의 <strong>음표 소리: 켜짐/꺼짐</strong>으로 답한 뒤의 소리를 끌 수 있어요. <strong>듣기만</strong>은 숫자를 차례로 들려주고 정답을 말해 줘요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Így zajlik egy kör</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Nézd meg az első számot:</strong> mindig az első, erős szám a kérdés. A mögötte álló halvány számok jönnek utána.</li>
+        <li><strong>2. Válaszolj:</strong> az 1. szinten a húrra koppintasz, a 2. szinttől a hangra a klaviatúrán. Az oktáv nem számít.</li>
+        <li><strong>3. Hallgasd meg:</strong> a helyes válasz után megszólal a hang, és a sor továbblép. A <strong>Hang meghallgatása</strong> gombbal már előbb is hallhatod.</li>
+        <li><strong>4. Hiba:</strong> a feladatmező megmutatja, hogyan számolsz el a megoldásig. Ugyanaz a hely később még egyszer előkerül.</li>
+      </ul>
+
+      <h3>A négy szint</h3>
+      <ul class="article-steps-list">
+        <li data-tab-instrument="guitar"><strong>1. szint, vonal és húr:</strong> felül van a magas e-húr, alul a mély E-húr. Az 1. húr a legmagasabb.</li>
+        <li data-tab-instrument="bass"><strong>1. szint, vonal és húr:</strong> felül van a magas G-húr, alul a mély E-húr. Az 1. húr a legmagasabb.</li>
+        <li><strong>2. szint, hangok a 3. bundig:</strong> számolj az üres húrtól felfelé, minden bund egy félhang.</li>
+        <li><strong>3. szint, első fekvés ♯ és ♭ jelekkel:</strong> most a 4. bundig minden hang hozzájön.</li>
+        <li data-tab-instrument="guitar"><strong>4. szint, 5–12. bund:</strong> az 5. bund úgy szól, mint a következő magasabb üres húr, a G-húron már a 4. bund. A 12. bundnál elölről kezdődik a húr neve.</li>
+        <li data-tab-instrument="bass"><strong>4. szint, 5–12. bund:</strong> az 5. bund úgy szól, mint a következő magasabb üres húr. A 12. bundnál elölről kezdődik a húr neve.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Gyakorlás hang nélkül</h4>
+        <p>A válaszok fölötti <strong>Hang: be/ki</strong> gombbal kikapcsolod a válasz utáni hangot. A <strong>Csak hallgatás</strong> egymás után lejátssza a számokat, és megmondja a megoldást.</p>
       </div>
     `
   })

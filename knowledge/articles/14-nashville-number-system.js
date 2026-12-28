@@ -25,7 +25,8 @@ registerArticle({
     fi: "Nashvillen numerojärjestelmä",
     pt: "O sistema numérico de Nashville",
     ja: "ナッシュビル・ナンバー・システム",
-    ko: "내슈빌 넘버 시스템"
+    ko: "내슈빌 넘버 시스템",
+    hu: "A Nashville-számrendszer"
   }),
   subtitle: text({
     "de": "Wie Ziffern statt Akkordnamen ganze Bands sekundenschnell transponieren lassen",
@@ -47,7 +48,8 @@ registerArticle({
     fi: "Miten asteiden numerot auttavat koko studiobändiä transponoimaan sekunneissa",
     pt: "Como números para os graus permitem que uma banda de estúdio inteira transponha em segundos",
     ja: "度数の数字だけで、スタジオのバンド全員が数秒で移調できるわけ",
-    ko: "코드 이름 대신 숫자를 쓰면 밴드 전체가 몇 초 만에 조를 옮길 수 있는 까닭"
+    ko: "코드 이름 대신 숫자를 쓰면 밴드 전체가 몇 초 만에 조를 옮길 수 있는 까닭",
+    hu: "Hogyan transzponálnak egész zenekarok pillanatok alatt, ha akkordnevek helyett számokat írnak"
   }),
   tag: text({
     "de": "Praxis & Studio",
@@ -69,7 +71,8 @@ registerArticle({
     fi: "Studio ja käytäntö",
     pt: "Estúdio e prática",
     ja: "スタジオと実践",
-    ko: "스튜디오와 실전"
+    ko: "스튜디오와 실전",
+    hu: "Gyakorlat és stúdió"
   }),
   render: articleBody(html({
     de: `
@@ -2795,6 +2798,156 @@ registerArticle({
           </p>
           <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ 내슈빌 표 도구 열기</button>
           <button class="btn-tool" type="button" data-open-capo-tool="1">▶ 카포 변환기 열기</button>
+        </div>
+      </div>
+    `,
+    hu: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Stúdiógyakorlat és összhangzattan</span>
+        <h2>A Nashville-számrendszer (Nashville Number System)</h2>
+        <p class="article-lead">
+          Képzelj el egy stúdiófelvételt: öt zenész életében először hall egy új dalt, három perc alatt felír egy lapra számokat, például <strong>1 – 5 – 6- – 4</strong> – és amikor az énekes hirtelen így szól: <em>„Próbáljuk meg egy egészhanggal mélyebben!”</em>, senkinek sem kell egyetlen számot sem átírnia. Pontosan erre találták ki a <strong>Nashville Number Systemet</strong>.
+        </p>
+
+        <h3>1. Hogyan született a rendszer?</h3>
+        <p>
+          A rendszer gyökerei az <strong>1950-es évek végi Nashville-be</strong>, a legendás <em>Music Row</em> környékére nyúlnak vissza:
+        </p>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Neal Matthews Jr. és a The Jordanaires (az 1950-es évek vége):</strong> Elvis Presley és számtalan countrysztár vokalistáiként a Jordanaires tagjai nap mint nap más énekesekkel és folyton változó hangnemekkel dolgoztak. Hogy a négyszólamú vokálokat villámgyorsan átalakíthassák, Neal Matthews a harmóniákat nem rögzített betűkkel, hanem a skála egyszerű számaival kezdte jelölni.
+          </li>
+          <li>
+            <strong>Charlie McCoy és a stúdiómesterség (1960-as évek):</strong> a szájharmonika-virtuóz és multiinstrumentalista <strong>Charlie McCoy</strong> az 1960-as évek elején átvette az elvet, és teljes ritmusszekciókra (gitár, basszus, zongora, pedal steel, dob) fejlesztette tovább. A stúdióelit (a <em>Nashville A-Team</em>) feszes, háromórás felvételein gyakran alkalmanként három-négy dalt kellett feljátszani – kész partitúra nélkül.
+          </li>
+          <li>
+            <strong>Titkos kódból világszintű szabvány:</strong> mivel egyetlen számos lap bármelyik hangnemben azonnal működik, a rendszer rég nemcsak a countrystúdiókat hódította meg, hanem a pop-, rock-, gospel-, dicsőítő és élő zenekarokat is világszerte.
+          </li>
+        </ul>
+
+        <h3>2. Hogyan működik?</h3>
+        <p>
+          Az alapötlet meglepően egyszerű: abszolút akkordnevek (mint <em>G, C, D, Em</em>) helyett a <strong>dúr skálán belüli fokot</strong> írod fel arab számmal, <strong>1-től 7-ig</strong>. A lap tetején csak egyszer szerepel a kívánt hangnem (pl. <strong>Key: G</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1 · 4 · 5 — A három dúr fok (tonika, szubdomináns, domináns)</strong>
+              <span>Alapalakjukban nincs mellettük külön jel: C-dúrban ezek a <strong>C (1)</strong>, az <strong>F (4)</strong> és a <strong>G (5)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2- · 3- · 6- — A három moll fok</strong>
+              <span>Egy kis mínuszjel (<strong>-</strong>) vagy <strong>m</strong> jelöli a mollt: C-dúrban tehát <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> és <strong>Am (6-)</strong>.</span>
+            </div>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>7° — A szűkített fok (vagy 5/7)</strong>
+              <span>A 7. fok természeténél fogva szűkített (C-dúrban: <strong>H°</strong>, nemzetközi jelöléssel <strong>B°</strong>). A popban és a countryban helyette rendkívül gyakran az <strong>5/7</strong> fordítás bukkan fel (G akkord H basszushanggal)!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Különbség a római számokhoz képest (I – V – vi – IV)</h4>
+          <p>
+            Zeneileg az <strong>I – V – vi – IV</strong> és az <strong>1 – 5 – 6- – 4</strong> pontosan ugyanazt jelenti. A római számok a klasszikus összhangzattanból származnak – a lázas stúdiómunkában azonban az arab számokat sokkal gyorsabb kézzel leírni, és két méterről is azonnal egyértelműek a kottatartón (senki sem keveri össze a <code>4</code> és a <code>6-</code> jelet, míg az <code>iv</code> és a <code>vi</code> félhomályban hasonló!).
+          </p>
+        </div>
+
+        <h3>3. A legfontosabb jelek a lapon (stúdiós gyorsírás)</h3>
+        <div class="nns-legend-grid">
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">2- / 6-</span>
+            <span class="nns-legend-desc">Mínusz (vagy m) = moll akkord</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1/3</span>
+            <span class="nns-legend-desc">Perjel = akkord más basszushang fölött</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym nns-legend-underline">4 &nbsp; 5</span>
+            <span class="nns-legend-desc">Aláhúzva = 2 akkord egy ütemben (split bar)</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">1◇</span>
+            <span class="nns-legend-desc">Gyémánt = egyszer megütni és kicsengetni</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">7°</span>
+            <span class="nns-legend-desc">Kör = szűkített hármashangzat</span>
+          </div>
+          <div class="nns-legend-item">
+            <span class="nns-legend-sym">^ / &lt;</span>
+            <span class="nns-legend-desc">Push = előrehozott belépés (szinkópa)</span>
+          </div>
+        </div>
+        <ul class="article-steps-list">
+          <li>
+            <strong>1 szám = 1 teljes ütem:</strong> ha <code>1  4  5  1</code> áll ott, minden akkord egy teljes ütemet kap (többnyire 4 ütést).
+          </li>
+          <li>
+            <strong>Aláhúzás = split bar (osztott ütem):</strong> ha két szám közösen van aláhúzva (<u>4 &nbsp; 5</u>), egy ütemen osztoznak (2-2 ütés).
+          </li>
+          <li>
+            <strong>Moll dalok a stúdióban:</strong> sok nashville-i zenész a moll dalokat is a <em>párhuzamos dúr skálából</em> gondolja végig. Egy a-moll dal ekkor gyakran a „Key: C” alatt szerepel, <strong>6- – 4 – 1 – 5</strong> alakban – így minden megszokott számminta azonnal kéznél marad.
+          </li>
+        </ul>
+
+        <h3>4. Jellegzetes stúdiószínek és törtakkordok</h3>
+        <p>
+          A 7 alapfokon túl szinte minden modern country-, pop- vagy gospellapon találkozol ezzel a hat stúdióklasszikussal (példa <strong>C-dúrban</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>1/3 (C/E) — Első fordítás, terccel a basszusban</strong>
+              <span>Az <strong>1 → 1/3 → 4</strong> menetet (C → C/E → F) csodálatosan folyékony basszusmenettel (C → E → F) köti össze.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4/5 (F/G) — A gospel és a pop késleltetése (9sus4-hangzás)</strong>
+              <span>Meleg, lebegő és nemes hangzás a záróakkord előtt – a 80-as és 90-es évek ezernyi balladájának ismertetőjele.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>5/7 (G/H) — Átmenő basszus (h)</strong>
+              <span>A stúdióban nagyon gyakran a szűkített 7° helyett áll, és a lépcsőzetes basszussal (<strong>1 → 5/7 → 6-</strong>) lágyan vezet lefelé.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>♭7 (B / B♭) — Rock- és southern country szín</strong>
+              <span>A mixolídból kölcsönzött akkord (pl. <strong>1 – ♭7 – 4 – 1</strong>, mint a <em>Sweet Home Alabama</em> című dalban vagy számtalan rockhimnuszban).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>4- (Fm) — A moll szubdomináns</strong>
+              <span>Egy rövid <strong>4 → 4- → 1</strong> váltás (F → Fm → C) azonnal borongós mozihangulatot varázsol a refrénbe.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>2 (D-dúr a Dm helyett) — Váltódomináns az 5-höz</strong>
+              <span>Ha a 2. fok mínusz nélkül, dúr akkordként szerepel, erős lendülettel húz közvetlenül az <strong>5</strong> felé (D → G → C).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Nézz utána az interaktív diagramon</h4>
+          <p>
+            A <strong>Nashville-számrendszer eszközben</strong> mind a 12 hangnemre rákoppinthatsz, és minden fokot azonnal meghallgathatsz – a különálló <strong>Kápóátszámítóban</strong> pedig közvetlenül átszámíthatod a hangzó hangnemet, a bundot és a lefogott formákat:
+          </p>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Nashville-diagram megnyitása</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Kápóátszámító megnyitása</button>
         </div>
       </div>
     `

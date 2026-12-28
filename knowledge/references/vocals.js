@@ -2467,5 +2467,134 @@ registerRenderers("vocals", {
       </div>
     </article>
   `;
+},
+  hu: function renderVocalsReferenceHTML_HU() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Az emberi hang</span>
+        <span class="k-ratio-chip">Az első hangszer</span>
+      </div>
+      <h4>Hogyan működik az emberi hang?</h4>
+      <p>Az énekhang három mechanikai-akusztikai rendszert egyesít egyetlen testben. A gitárral vagy a fuvolával ellentétben a „háza” rugalmas: ezredmásodpercek alatt egyszerre változtathatjuk a hangmagasságot, a hangerőt, a felhangtartalmat és a beszédhangokat (magán- és mássalhangzókat).</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. A motor (légzés és támasz)</strong>
+          Belégzéskor a <em>rekeszizom</em> kupolája lesüllyed, és helyet teremt a tüdőnek. Énekléskor a has- és a bordaközi izmok adagolva szabályozzák a <em>hangrés alatti légnyomást</em> („légtámasz”), a torok összeszorítása nélkül.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. A hangkeltő (gége és hangrés)</strong>
+          A gégében két <em>hangszalag</em> feszül. Az alulról érkező légnyomás szétnyitja, a feszülésük és a <em>Bernoulli-hatás</em> pedig újra zárja őket (másodpercenként 100–1000-szer). Így felhangokban gazdag nyers jel keletkezik.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. A rezonátor (toldalékcső és formánsok)</strong>
+          A garat, a száj- és az orrüreg megszűri ezt a nyers jelet. A nyelvvel, az állkapoccsal, az ajkakkal és a lágy szájpaddal <em>formánsokat</em> (rezonanciacsúcsokat) tolunk el: így különböztetjük meg a sötét „u”-t a világos „i”-től.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Az énekesformáns (~3000 Hz)</strong>
+          A mély garat tágításával a képzett klasszikus hangok 2,8–3,2 kHz köré gyűjtik az energiát. Mivel a zenekar ebben a sávban halkul, egy operaénekes szólóhangja teljesen erősítés nélkül is áthatol 80 hangszeren!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Magánhangzós hangzás akkordként</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Regiszterek és technikák</span>
+        <span class="k-ratio-chip">Hangszínek</span>
+      </div>
+      <h4>Hangregiszterek és énektechnikák</h4>
+      <p>Attól függően, hogy mely izmok mennyire feszítik a hangszalagokat, és hogy teljes izomtömegük vagy csak a finom nyálkahártyaszéleik rezegnek, alapvetően megváltozik a hang karaktere:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Mellhang (modális regiszter, M1)</strong>
+          A hangszalagok teljes tömege együtt rezeg. Az eredmény meleg, földelt, felhanggazdag hang – ez a szokásos beszédhangunk és az erő alapja a mély és középső fekvésben.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Fejhang és falzett (M2)</strong>
+          A hangszalagok megnyúlnak és elvékonyodnak; főleg a finom széleik rezegnek. Könnyebb, lebegőbb, fuvolaszerűbb (férfiaknál elkülönülő <em>falzettként</em>, nőknél zökkenőmentesen lírai fejhangként).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kevert hang (mix / voix mixte)</strong>
+          Áthidalja a <em>passaggiót</em> (a mell- és a fejregiszter közötti váltási pontot). Kiegyensúlyozott izomfeszüléssel az átmenet végig szilárd, hirtelen átbillenés nélkül.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musical, gospel)</strong>
+          A mellhang uralmának meghosszabbítása a magasabb fekvésbe, erős törzstámasszal és igazított magánhangzókkal – hangos, közvetlen, erős jelenlétű – többnyire kb. d²–f²-ig (nők), illetve a¹–c²-ig (férfiak).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrató</strong>
+          A frekvencia és a hangerő természetes, szabályos ingadozása, nagyjából 5–7 Hz-cel, ellazult torokkal. Melegséget ad a hosszú hangoknak, és könnyebben kihallhatóvá teszi az énekest az együttesből.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat és felhangéneklés</strong>
+          A <em>scat</em> (jazz) ritmikus szótagokkal („shoo-be-doo”) fúvósszólókat utánoz. <em>Felhangénekléskor</em> a szájüreg egy mély alaphang fölött olyan hegyes rezonanciákat formál, hogy a felhangok második, fütyülő dallamként hallhatóvá válnak!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Kórusletét (SATB)</span>
+        <span class="k-ratio-chip">Hangfajok és felépítés</span>
+      </div>
+      <h4>Hogyan oszlik fel egy kórus: SATB és hangfajok</h4>
+      <p>A vegyes karok világszerte szokásos összeállítása az <strong>SATB</strong> – a négy fő szólam nevéből, felülről lefelé. Nagyobb kórusokban mind a négy csoportot gyakran tovább osztják I-re (magasabb, világosabb) és II-re (mélyebb, sötétebb), így nyolcszólamú lesz: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Szoprán (S) • terjedelem kb. c¹–c³</strong>
+          A legmagasabb női vagy fiúhang. Többnyire a fődallamot viszi, a felső szólamokat vezeti, és ragyogást, fényt ad az akkordnak.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • terjedelem kb. f–e²</strong>
+          A mély női hang (vagy mély fiú-, illetve kontratenorfekvés). A harmónia szívét adja (terceket, szeptimeket, súrlódó késleltetéseket), és tömöríti a hangzást a szoprán alatt.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • terjedelem kb. c–a¹</strong>
+          A magas férfihang (egy oktávval mélyebben szól, mint ahogy gyakran violinkulcsban írják!). Összeköti a férfi- és a női regisztert, lírai ellendallamokat vagy ragyogó csúcshangokat énekel.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Basszus (B) • terjedelem kb. E–e¹</strong>
+          A legmélyebb férfihang, a kórus akusztikai alapja. A basszus adja meg a harmónia alaphangját – ha a basszus tisztán intonál, minden más szólam a helyére kattan fölötte.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzoszoprán, bariton és kontratenor</strong>
+          Három fontos köztes hangfaj: <em>mezzoszoprán</em> (a–a², meleg, a szoprán és az alt között), <em>bariton</em> (G–g¹, a leggyakoribb férfihang a tenor és a basszus között) és <em>kontratenor</em> (férfi altfekvés képzett falzettel).
+        </div>
+        <div class="physics-fact-item">
+          <strong>További kórusfajták</strong>
+          A <em>női kar (SSAA)</em> és a <em>férfikar (TTBB / barbershop)</em> szűkebb fekvésben énekel, különösen sűrű felhang-összeolvadással. Az egynemű kar a magyar kóruskultúra egyik legfontosabb hagyománya. A modern <em>a cappella popban</em> a dobot egy ütőhangszert utánzó énekes (beatbox) helyettesíti.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Szoprán fekvés</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Alt fekvés</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenor fekvés</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Basszusalap</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonáció és hallás</span>
+        <span class="k-ratio-chip">Tiszta hangolás</span>
+      </div>
+      <h4>Miért tisztább az a cappella kórus, mint a zongora</h4>
+      <p>A zongorát <strong>egyenletesen temperált</strong> módon hangolják: nagy tercei nagyjából 14 centtel (körülbelül egy hetednyi félhanggal) magasabbak a tisztánál, hogy mind a tizenkét hangnemben játszani lehessen. Az énekeseket azonban nem kötik rögzített billentyűk.</p>
+      <p>Ha a kórus hangszer nélkül énekel, a szólamok maguktól a természetes, <strong>tiszta frekvenciaarányokhoz</strong> (oktáv 2:1, kvint 3:2, nagy terc 5:4) igazodnak. Amint egy terc valóban lebegés nélkül, tisztán szól, a közös felhangok erősítik egymást – a kórus hirtelen nyugodtabban, teltebben és ragyogóbban szól. Erre épül Kodály kétszólamú énekgyakorlatainak tiszta intonációja is.</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ A szólamok felépülése (basszus → szoprán)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Teljes SATB-kórushangzás</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Az „Éneklés” terület megnyitása</button>
+      </div>
+    </article>
+  `;
 }
 });

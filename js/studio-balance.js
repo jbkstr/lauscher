@@ -499,7 +499,7 @@ function renderProdBalanceAnswerUI(ex) {
   if (isSolved && !state.exam?.active) {
     const items = lvl >= 3
       ? [
-          { id: "mix", label: tr("Mein Mix", "My Mix", { fi: "Oma miksini", pt: "Meu mix", ja: "自分のミックス", ko: "내 믹스" }) },
+          { id: "mix", label: tr("Mein Mix", "My Mix", { fi: "Oma miksini", pt: "Meu mix", ja: "自分のミックス", ko: "내 믹스", hu: "Saját mixem" }) },
           { id: "neutral", label: tr("Referenz (0\u00A0dB)", "Reference (0\u00A0dB)") }
         ]
       : [

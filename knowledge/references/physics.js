@@ -4548,5 +4548,238 @@ registerRenderers("physics", {
       </div>
     </article>
   `;
+},
+  hu: function renderPhysicsReferenceHTML_HU() {
+  return `
+    <!-- 1. Wie Schall entsteht & was Sinuskurven sind -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Hogyan születik a hang</span>
+        <span class="k-ratio-chip">kb. 343 m/s</span>
+      </div>
+      <h4>A levegő rezgésétől a szinuszgörbéig</h4>
+      <p>
+        Ha megpengetsz egy gitárhúrt vagy dúdolni kezdesz, valami nagyon gyorsan ide-oda rezeg. Ez a remegés apró levegőrészecskéket lök meg – és mint a hullám a vízen, nyomáshullám terjed szét nagyjából <strong>343 méter per másodperc</strong> sebességgel. Amikor eléri a füledet, a dobhártyád pontosan ugyanabban az ütemben rezeg, és az agyad zenét csinál belőle.
+      </p>
+      <p>
+        Képzelj el egy hintát, amely teljesen egyenletesen, rántás nélkül leng előre-hátra: ha ezt a szelíd mozgást az időben felrajzolod, <strong>szinuszgörbe</strong> lesz belőle. Ez minden hang ősi építőköve, és pontosan <strong>egyetlen frekvenciája</strong> van, semmi ráadás. A valódi hangszerek sokkal „göcsörtösebben” rezegnek, mert egyszerre sok további hullámot kevernek.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Tiszta szinuszgörbe (1 frekvencia)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Egészen kerek S-görbe csipkék nélkül – sima és semleges, mint egy hangvilla vagy egy halk fütty.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Valódi hang (alaphang + felhangok)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Sok szinuszgörbe rakódik egymásra. Ezek a csipkék és horpadások adják minden hangszer karakterét.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = a rezgés tempója</strong>
+          <span>A <code>65 Hz</code> (mély <code>C2</code>) másodpercenként 65-ször rezeg – valóban <strong>5,24 méter</strong> hosszú hullám a térben! A <code>440 Hz</code> (<code>A4</code>) már csak <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Oktáv = kétszeres tempó</strong>
+          <span>A fülünk arányokban gondolkodik: a <code>220 → 440 Hz</code> (+220 Hz) és a <code>440 → 880 Hz</code> (+440 Hz) ugrás pontosan egyformának hangzik – mindkettő 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitúdó = hangerő</strong>
+          <span>Hogy a hullám mekkorát leng ki (decibelben, dB-ben mérve), az hangosabbá vagy halkabbá teszi a hangot. A tempót (a hangmagasságot) ez nem érinti.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Hullámforma = hangszín</strong>
+          <span>Sima hullám = lágy, mint a fuvola. Csipkés hullám = harapós és felhanggazdag, mint a torzított elektromos gitár vagy a trombita.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Hallgass bele – oktávugrás és különböző hullámformák C4-en (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Tiszta szinuszgörbe</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Háromszög (lágyabb)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Fűrészfog (harapós)</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Das Frequenzspektrum -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. A frekvenciaspektrum</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>A hang ujjlenyomata: mi rejtőzik egyetlen hangban?</h4>
+      <p>
+        Ha egy zongora és egy gitár pontosan ugyanazt a <code>C4</code> hangot játssza, azonnal hallod a különbséget – pedig a fő frekvencia azonos! A titok a <strong>frekvenciaspektrumban</strong> van: minden természetes hang valójában egyszerre szóló szinuszgörbék egész csapata.
+      </p>
+      <p>
+        A spektrum (vagy a zenelejátszó vizualizációja) röntgenképként mutatja, mely frekvenciák milyen hangosan szólnak bele: a bal szélen áll az alaphang (<code>1×</code>), tőle jobbra világítanak gyorsabb testvérei (a felhangok, <code>2×</code>–<code>10×</code>). Válassz egy hangzást, és hallgasd meg azonnal a különbséget:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" aria-pressed="true" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Tiszta szinuszhang:</strong> egyetlen oszlop 1×-nél – nulla felhang. Nagyon sima, szinte steril, mert nem színezik magasabb frekvenciák.">▶ Szinuszhang (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Zongora (hangminta):</strong> erős alaphang, hozzá kerek alsó felhangok, amelyek felfelé szelíden elhalkulnak – ezért telt és meleg a zongora.">▶ Zongora-hangminta (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitár (hangminta):</strong> a megpengetett húr jóval több energiát ad a középső és felső oszlopoknak – innen a ragyogás és a pengetés „pattanása”.">▶ Gitár-hangminta (C4)</button>
+          <button class="k-filter-pill" aria-pressed="false" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Vonósok (hangminta):</strong> a vonó a magas felhangokat (6×–10×) is folyamatosan gerjeszti. Ezért csillognak selymesen a vonósok, és ezért hallatszanak ki jól a keverékből.">▶ Vonós-hangminta (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Tiszta szinuszhang:</strong> egyetlen oszlop 1×-nél – nulla felhang. Nagyon sima, szinte steril, mert nem színezik magasabb frekvenciák.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Szub és basszus (20 – 250 Hz)</strong>
+          <span>Lábdob, basszusgitár és alap. Ezeket a hosszú hullámokat gyakran előbb a gyomrodban érzed.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Közép és melegség (250 Hz – 2 kHz)</strong>
+          <span>Itt él az ének, a zongora teste és a gitárakkordok. Ha túl sok van belőle, a hangzás hamar „fazékhangú” lesz.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Jelenlét és él (2 – 6 kHz)</strong>
+          <span>Mássalhangzók, mint a „t” és a „k”, pengetőkattanás és tisztaság. Itt különösen érzékeny a fülünk.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Levegő és csillogás (6 – 20 kHz)</strong>
+          <span>Cintányércsillogás, finom lélegzet és selymes térhangzás egészen az emberi hallás felső határáig.</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Interaktives 3-Spur-Wellenlabor -->
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Interaktív hullámlabor</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Hullám megállítása</button>
+      </div>
+      <h4>Hullámhosszok és kevert hullámok élőben</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        A szaggatott vonalak az <strong>alaphang (zöld) 1-1 teljes hullámát</strong> jelölik. Alatta a <strong>2. hang (narancssárga)</strong> rezeg – legalul, a 3. sávban pedig a két hullám valódi <strong>összegét</strong> látod, pontosan úgy, ahogy a dobhártyádat nyomja.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_HU["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" aria-pressed="true" data-wave-ratio="2,1" data-wave-semi="12">Oktáv (2:1)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="3,2" data-wave-semi="7">Kvint (3:2)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="4,3" data-wave-semi="5">Kvart (4:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,4" data-wave-semi="4">N. terc (5:4)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="6,5" data-wave-semi="3">K. terc (6:5)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="5,3" data-wave-semi="9">N. szext (5:3)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="45,32" data-wave-semi="6">Tritónusz (45:32)</button>
+        <button class="k-filter-pill" aria-pressed="false" data-wave-ratio="16,15" data-wave-semi="1">K. szekund (16:15)</button>
+      </div>
+    </div>
+
+    <!-- 4. Stehende Wellen & erweiterte Obertonreihe (1-12) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. A zene természeti törvénye</span>
+        <span class="k-ratio-chip">Az alaphang 1×–12×-ese</span>
+      </div>
+      <h4>Állóhullámok és a felhangsor (1–12. részhang)</h4>
+      <p>
+        Ha megpengetsz egy két végén rögzített húrt, a végei mozdulatlanok maradnak. Ezért egyszerre rezeg egészben, felekben (kétszer olyan gyorsan), harmadokban (háromszor olyan gyorsan), negyedekben… Így minden egyes hangban a természettől fogva rejtett felhangok egész létrája születik!
+      </p>
+      <p>
+        Koppints a csempékre! Különösen izgalmas a lilával jelölt <strong>7.</strong> és <strong>11.</strong> hang (utóbbi a „havasi kürt fája”): két billentyű <em>között</em> vannak (a 7. nagyjából 31 centtel a b alatt) – maga a hamisítatlan természet.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_HU.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">${ot.num}. részhang</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Miért hangzik a dúr olyan magától értetődően:</strong> a <strong>4 : 5 : 6</strong> részhangok maguktól ragyogó dúr hármashangzatot adnak. A tiszta moll hármashangzat csak jóval feljebb, <strong>10 : 12 : 15</strong>-nél bukkan fel!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_HU.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Teljes sor (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Dúr mag (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Moll mag (10:12:15)</button>
+      </div>
+    </article>
+
+    <!-- 5. Schwebung (Beats) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Akusztikai lebegés</span>
+        <span class="k-ratio-chip">Különbség Hz-ben = lüktetés/mp</span>
+      </div>
+      <h4>Amikor a hullámok „pumpálnak”: hangolás hallás után</h4>
+      <p>
+        Ha két húr csaknem egyforma magasan szól, a hullámhegyeik hol összefutnak (kétszer olyan hangos), hol kevéssel később pontosan egymás ellen dolgoznak (egy pillanatra halk). Ezt a hallható hullámzást („vau-vau-vau”) <strong>lebegésnek</strong> hívjuk. Hogy másodpercenként hányszor lüktet, azt pontosan a <strong>hertzben mért különbség</strong> árulja el! Ha a két húr tökéletesen össze van hangolva, a hullámzás teljesen megnyugszik.
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · teljesen nyugodt)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2×/mp)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · gyors vibrálás)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · érdes súrlódás)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reine Stimmung vs. Gleichstufige Klavier-Stimmung -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Hangolás és a zongora kompromisszuma</span>
+        <span class="k-ratio-chip">+23,5 cent rés</span>
+      </div>
+      <h4>Miért nincs a világon „teljesen tiszta” hangolású zongora</h4>
+      <p>
+        A fizika furcsa tréfája: ha 12 tökéletes kvintet (3:2) raksz egymásra, éppen csak egy kicsit túl magasra érsz – nagyjából <strong>23,5 centtel</strong> 7 pontos oktáv fölé! Ha a hangoló a C-dúrt teljesen tisztára hangolná, a távoli hangnemek, például a Fisz-dúr, borzalmasan hamisak lennének.
+      </p>
+      <p>
+        Mai zenénk okos kompromisszuma az <strong>egyenletesen temperált hangolás</strong>: az oktávot egyszerűen 12 pontosan egyforma lépésre osztjuk. Így minden dal minden hangnemben működik – cserébe a nagy terc (C–E) minden zongorán <strong>14 centtel magasabb</strong>, mint a tiszta természetes terc. Hallgasd meg a különbséget az elméleti tiszta hangolás és egy valódi zongora hangmintája között:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Tiszta, természetes hangolás (5:4)</h5>
+          <p>Nulla lebegés – simán összeolvad, de nem működik minden hangnemben:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Tiszta terc (5:4 · sima)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Tiszta C-dúr hármashangzat</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Zongora / temperált (+14 cent)</h5>
+          <p>Valódi stúdiózongora-hangminták: enyhe csillogás – cserébe mind a 12 hangnemben játszható:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Zongoraterc (hangminta, C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Zongora, C-dúr (hangminta)</button>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

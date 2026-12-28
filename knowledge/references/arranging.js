@@ -2941,5 +2941,167 @@ registerRenderers("arranging", {
       </div>
     </article>
   `;
+},
+  hu: function renderArrangingReferenceHTML_HU() {
+
+  return `
+    <!-- 1. Was ist Arrangieren? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Mi a hangszerelés?</span>
+        <span class="k-ratio-chip">Vázlat → teljes mű</span>
+      </div>
+      <h4>A művészet, amely egy ötletből teli hangzású élményt épít</h4>
+      <p>
+        Ha a <strong>kompozíció</strong> egy dal alaprajza (vagyis a dallam, az alapakkordok és a szöveg egyetlen egyszerű lapon), akkor a <strong>hangszerelés</strong> az egész építészet, a térrendezés, a világítás és a színek: <em>ki mikor mit játszik, melyik oktávban, milyen ritmussal, dinamikával és hangszínnel?</em>
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Összeállítás és hangszerelés</strong>
+          Mely hangszerek vagy szólamok viszik a dallamot, a basszust, a harmóniaszőnyeget és a ritmust – és hogyan olvadnak össze a hangszíneik?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Forma és feszültségív</strong>
+          Hogyan nő egy darab a bensőséges introtól a versszakon és a pre-choruson át a nagy refrénig, a bridge-ig és a befejezésig?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Regiszter és felrakás</strong>
+          Hogyan osztod el a hangokat a mély basszustól a csillogó magasakig a frekvenciaspektrumban, hogy minden hangszernek legyen levegője?
+        </div>
+        <div class="physics-fact-item">
+          <strong>Párbeszéd, szövet és szünetek</strong>
+          Mikor játszik mindenki együtt (<em>tutti</em>), mikor felel egyetlen hangszer az énekszünetekben, és mikor kelt libabőrt a csend?
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Wozu dient ein Arrangement – und wofür benutzt man es? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Célja és felhasználása</span>
+        <span class="k-ratio-chip">Miért hangszerelünk</span>
+      </div>
+      <h4>Mire való a hangszerelés – és mire használják a zenében?</h4>
+      <p>
+        Ugyanaz a dal, pontosan ugyanazzal a négy akkorddal megszólalhat <strong>törékeny zongoraballadaként</strong>, <strong>hajtós funkszámként</strong>, <strong>négyszólamú a cappella kórusletétként</strong> vagy <strong>epikus filmzenekari műként</strong>. A stílusról, az érzelemről és a hatásról a hangszerelés dönt:
+      </p>
+      <ul class="article-steps-list">
+        <li>
+          <strong>1. Irányítani a figyelmet, és helyet adni a fő mondanivalónak:</strong> az emberi hallás legfeljebb <strong>2–3 egyidejű zenei réteget</strong> tud tudatosan követni. A jó hangszerelés szabaddá teszi a középpontot a fődallamnak (vagy az éneknek), ahelyett hogy tíz versengő sáv alá temetné.
+        </li>
+        <li>
+          <strong>2. Érzelmet és műfaji karaktert közvetíteni:</strong> a meleg vonósfelületek tágasságot és vágyódást, a rövid fúvósközbevetések (<em>brass stabs</em>) ütőerőt, a pengetett akusztikus gitár bensőséges közelséget ad.
+        </li>
+        <li>
+          <strong>3. Megelőzni a hallás elfáradását (a „hagymaelv”):</strong> ha minden hangszer az első másodperctől a végéig szólna, a fül 30 másodperc után telítődne. Hangszerelni annyi, mint célzottan rétegeket felépíteni és lebontani, hogy a 2. versszak vagy az utolsó refrén még meglepetést okozhasson.
+        </li>
+        <li>
+          <strong>4. Adott együttesre szabni a zenét:</strong> legyen az iskolai zenekar, vonósnégyes, kórus (SATB), big band, nagyzenekar vagy szólógitár – hangszereléskor pontosan a meglévő hangszerekre, a hangterjedelmükre és a játékosok erősségeire ülteted át a dalt.
+        </li>
+        <li>
+          <strong>5. Átvezetéseket és zenei „ragasztót” formálni:</strong> felütések, dobfillek, basszusfutamok, fokozások (<em>crescendo / swell</em>) vagy hirtelen megállások (<em>break</em>) olyan természetesen kötik össze a versszakot és a refrént, hogy minden váltás magától értetődőnek hat.
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. Die 4 musikalischen Rollen (Schichten-Modell) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. A 4 rétegű modell</span>
+        <span class="k-ratio-chip">Szereposztás</span>
+      </div>
+      <h4>Minden áttetsző hangszerelés 4 építőköve</h4>
+      <p>
+        Popprodukció, jazzcombo vagy szimfonikus zenekar – szinte minden sikerült hangszerelés <strong>négy világosan elkülönülő feladatkörre</strong> osztja a hangszereit:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>1. Vezető szólam / fókusz (előtér):</strong> ének vagy szólóhangszer. A dallamot és az érzelmi vezetést viszi. Minden más ezt a vonalat szolgálja.</li>
+        <li><strong>2. Alap (basszus és groove):</strong> a basszus (basszusgitár, nagybőgő, tuba, a zongorista bal keze) és a dob, illetve az ütők ritmikai és harmóniai talajjá olvadnak össze. A basszus a legmélyebb hanggal dönt arról, hogyan halljuk az egész fölötte álló akkordot!</li>
+        <li><strong>3. Harmóniaszőnyeg (pad és kíséret):</strong> kitartott vonósok, kórusok, orgona- vagy szintipadek, illetve ritmikus gitár- vagy zongorakíséret töltik ki harmóniai melegséggel a középfekvést.</li>
+        <li><strong>4. Ellendallam, díszítés és „ear candy” (fillek és ellenpont):</strong> kis dallami feleletek, magas fénypontok vagy közbevetések – szinte mindig pontosan ott, ahol a fődallam éppen levegőt vesz.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Csupasz vázlat (csak dallam és alaphang)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Kész hangszerelés (groove + basszus + szőnyeg + fill)</button>
+      </div>
+    </article>
+
+    <!-- 4. Register, Voicing & Frequenz-Architektur -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">4. Regiszter és felrakások</span>
+        <span class="k-ratio-chip">Tisztaság sár helyett</span>
+      </div>
+      <h4>Miért kristálytiszta az egyik hangszerelés – és miért „sáros” a másik</h4>
+      <p>
+        A kezdők leggyakoribb hangszerelési hibája: a zongora, a gitár és a vonósok mind egyszerre teljes akkordokat játszanak, pontosan ugyanabban a középső oktávban (<code>C3–C4</code>). A felhangok egymásra rakódnak, és elfedik az éneket.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>A felhangszabály (alul tágan, felül szűken):</strong> a mély regiszterben, <code>C3</code> alatt a szomszédos hangok a fülünk számára ugyanabba a frekvenciacsoportba esnek (kritikus sávszélesség). A szűk tercek vagy szekundok a basszusban azonnal zavarosak és dübörgők (<em>low interval limit</em>). Ezért a pincébe csak <strong>alaphangok, oktávok és kvintek</strong> valók – a tercek, a szeptimek és a színezőhangok (<code>9, 11, 13</code>) a közép- és magas fekvésben ragyognak!</li>
+        <li><strong>Szűk fekvés (close voicing) és tág fekvés (open / drop 2):</strong> ha egy szűk négyeshangzat második legmagasabb hangját egy oktávval mélyebbre teszed (<em>drop 2</em>), az akkord azonnal szélesre, melegre és áttetszőre nyílik a fúvósok, a vonósok vagy a kórus számára.</li>
+        <li><strong>Ritmikai munkamegosztás:</strong> ha két hangszer hasonló regiszterben játszik, ritmikailag egészítsék ki egymást – például a vonóspad nyugodt egészkottákat tart, miközben az akusztikus gitár rövid tizenhatod-hangsúlyokat tesz.</li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Sáros: szűk tercek mélyen a basszusban</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Kristálytiszta: nyitott stúdiófelrakás (alul tág, felül színes)</button>
+      </div>
+    </article>
+
+    <!-- 5. Dramaturgie, Dialog & Kontrapunkt -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Feszültség és párbeszéd</span>
+        <span class="k-ratio-chip">Kérdés-felelet • Drop</span>
+      </div>
+      <h4>Hogyan marad élő egy dal 3–4 percen át</h4>
+      <ul class="article-steps-list">
+        <li>
+          <strong>Kérdés és felelet (call and response):</strong> ha az ének egy sor végén két ütést szünetel, pontosan ebben a résben felel egy kis fúvós-, gitár- vagy zongoramotívum. A hangszerek nem egymás ellen játszanak, hanem beszélgetnek.
+        </li>
+        <li>
+          <strong>Ellenmozgás (ellenpont, ellendallam):</strong> a jó mellékszólam nem fut mereven párhuzamosan a fődallammal, hanem <em>ellentétesen</em> mozog (ha a dallam emelkedik, az ellenszólam ereszkedik), vagy nyugodt hangokat tart, amíg a dallam ugrik.
+        </li>
+        <li>
+          <strong>Erő az elhagyásból (a „drop”-elv):</strong> egy hangszerelés leghatásosabb pillanata gyakran nem <em>több</em> hangszerből, hanem hirtelen <strong>ritkításból</strong> születik – például amikor a 2. versszak elején vagy az utolsó refrén előtt hirtelen csak a basszus és az ének marad, mielőtt az együttes újra teljesen belép.
+        </li>
+        <li>
+          <strong>Regiszternyitás a refrénben:</strong> ha a refrénben a basszus egy oktávval lejjebb megy, és közben magas oktávszólam vagy világos cintányér is belép, a hangkép panorámaként tágul ki.
+        </li>
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Kérdés-felelet (a dallam hív, a kíséret felel)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Ellenmozgásos ellenpont (a szólamok szétnyílnak)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reharmonisation & 5-Punkte-Praxischeck -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">6. Újraharmonizálás és gyakorlati ellenőrzés</span>
+        <span class="k-ratio-chip">Új fény ugyanazokra a hangokra</span>
+      </div>
+      <h4>Ugyanaz a dallam teljesen új harmóniai köntösben</h4>
+      <p>
+        A hangszerelés egyik legerősebb eszköze az <strong>újraharmonizálás</strong> (reharmonizáció): a dallam hangról hangra ugyanaz marad, de alatta kicseréled az akkordokat – például az egyszerű <code>C-dúrt (I)</code> meleg <code>Fmaj7-re (IVmaj7)</code>, fájdalmas <code>f-moll6-ra (iv6)</code> vagy <code>a-moll9-re (vi9)</code>. Ugyanaz a dallam azonnal más érzelmi történetet mesél.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Dallam (E–D–C) egyszerű dúr fölött (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Pontosan ugyanaz a dallam, filmszerűen újraharmonizálva</button>
+      </div>
+      <div class="k-meta-box">
+        <div><strong>5 kérdéses ellenőrzőlista minden saját hangszereléshez:</strong></div>
+        <div>1. <strong>Kinél van éppen a szó?</strong> Egyszerre legfeljebb <em>egy</em> elem álljon teljes reflektorfényben.</div>
+        <div>2. <strong>Hol vannak a lélegzetvételnyi rések?</strong> A filleket és az ellendallamokat célzottan a fődallam szüneteibe tedd.</div>
+        <div>3. <strong>Tiszta a mély tartomány?</strong> <code>C3</code> alatt ne rakj egymásra szűk terceket – ott az alaphang, a kvint és az oktáv uralkodik.</div>
+        <div>4. <strong>Azonnal hallani a versszak és a refrén különbségét?</strong> Használj ellentéteket a regiszterben, a ritmusban és a hangszerek számában.</div>
+        <div>5. <strong>A némítási próba (mute-teszt):</strong> némíts le próbaképpen egy sávot. Ha semmi sem hiányzik a dalból, csak töltelék volt – adj neki világos feladatot, vagy bátran hagyd el!</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Zenekar és együttesek →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Kadenciák és harmóniák →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Fizika és felhangok →</button>
+      </div>
+    </article>
+  `;
 }
 });

@@ -4303,5 +4303,228 @@ registerRenderers("notation", {
       </div>
     </article>
   `;
+},
+  hu: function renderNotationReferenceHTML_HU() {
+
+  const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const accSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 0 },
+    { step: 1, accidental: 1 },
+    { step: 2, accidental: -1 },
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
+  ], { width: 320, showLabels: true }) : "";
+  const keySigSharpSvg = staffFn ? staffFn("treble", [
+    { step: 1, accidental: 1 },
+    { step: 5, accidental: 1 },
+    { step: 1, accidental: 0 }
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
+  const keySigFlatSvg = staffFn ? staffFn("treble", [
+    { step: 4, accidental: -1 },
+    { step: 7, accidental: -1 },
+    { step: 3, accidental: 0 }
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+
+  return `
+    <!-- 1. Aufbau des 5-Linien-Systems -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Az ötvonalas rendszer</span>
+        <span class="k-ratio-chip">Vonalak és vonalközök</span>
+      </div>
+      <h4>Hogyan válik láthatóvá a zene papíron</h4>
+      <p>
+        A kottaírás úgy működik, mint egy koordináta-rendszer: a <strong>függőleges tengely</strong> a hangmagasságot adja meg (feljebb = magasabb hang, lejjebb = mélyebb hang), a <strong>vízszintes tengelyt</strong> pedig szövegként, balról jobbra, időben haladva olvasod.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Mindig alulról felfelé számolj:</strong> a szokásos vonalrendszer <strong>5 vonalból</strong> (1 = legalsó, 5 = legfelső) és a köztük lévő <strong>4 vonalközből</strong> áll.</li>
+        <li><strong>Felváltva vonal – vonalköz – vonal:</strong> minden lépés egy vonalközből a következő vonalra (vagy fordítva) pontosan <strong>egy törzshanggal</strong> visz tovább (<code>C → D → E → F → G → A → H</code>, nemzetközileg B).</li>
+        <li><strong>Miért kell kulcs:</strong> kulcs nélkül a vonalak és a vonalközök névtelenek – a kulcs rögzít <em>egy biztos viszonyítási pontot</em> egy meghatározott vonalon.</li>
+      </ul>
+    </article>
+
+    <!-- 2. Notennamen & Oktaven -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">2. Hangnevek és oktávok</span>
+        <span class="k-ratio-chip" dir="ltr">C • c • c' • c''</span>
+      </div>
+      <h4>Melyik C-ről van szó? Nagy, kis és „vonalas” oktávok</h4>
+      <p>
+        A hét törzshang, a <code>C D E F G A H</code>, az egész klaviatúrán ismétlődik. A „C” <strong>hangnév</strong> ezért csak annyit mond, <em>melyik</em> billentyűről van szó a mintán belül – azt nem, hogy <em>hol</em> van. Pontosan egy billentyűt csak az <strong>oktávot is megadó hangnév</strong> jelöl ki: a <code>c'</code> nem akármelyik C, hanem a klaviatúra középső C-je.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Az oktáv mindig C-nél kezdődik:</strong> minden oktávtartomány <code>C-től</code> <code>H-ig</code> tart. Az írásmód csak a következő C-nél vált – a <code>h</code> ezért közvetlenül a <code>c'</code> <em>alatt</em> van, nem fölötte.</li>
+        <li><strong>Nagybetű = mély, kisbetű = magasabb:</strong> a <strong>nagy oktávot</strong> azért hívjuk így, mert hangjait nagybetűvel írjuk (<code>C D E … H</code>). A fölötte lévő oktávot kisbetűvel írjuk (<code>c d e … h</code>) – ez a <strong>kis oktáv</strong>.</li>
+        <li><strong>A „vonalas” azt jelenti: számold a vonásokat.</strong> A középső C-től minden magasabb oktáv eggyel több vonást kap: <code>c'</code> = <em>egyvonalas c</em>, <code>c''</code> = <em>kétvonalas c</em>, <code>c'''</code> = <em>háromvonalas c</em>. Vonások helyett felső indexbe írt számokat is láthatsz (<code>c¹</code>, <code>c²</code>, <code>c³</code>). A nevek a régi német orgonatabulatúrából származnak, ahol valóban vonásokat húztak a betűk fölé.</li>
+        <li><strong>A nagy oktáv alatt:</strong> lefelé a <strong>kontraoktáv</strong> (<code>C₁</code>, így is írják: <code>,C</code>) és a <strong>szubkontraoktáv</strong> (<code>C₂</code>) következik. Itt vannak a zongora, a nagybőgő és az orgona legmélyebb hangjai.</li>
+        <li><strong>Így mondjuk ki:</strong> <code>g'</code> = „egyvonalas g”, <code>fisz''</code> = „kétvonalas fisz”, <code>a</code> = „kis a”, <code>H</code> = „nagy H”, <code>E₁</code> = „kontra E”.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Basszuskulcs: nagy C, kis c, c'</h5>
+          <p>Három C oktávtávolságra: <code>C</code> az alsó 2. pótvonalon, <code>c</code> a 2. vonalközben és <code>c'</code> a felső 1. pótvonalon.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ c</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Violinkulcs: c', c'', c'''</h5>
+          <p>Violinkulcsban folytatódik: <code>c'</code> az alsó 1. pótvonalon, <code>c''</code> a 3. vonalközben és <code>c'''</code> a felső 2. pótvonalon.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ c''</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ c'''</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>A klaviatúra összes oktávja áttekintésben:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Szubkontraoktáv</strong> <code>C₂ – H₂</code> (nemzetközileg <code>C0 – B0</code>): csak a zongora három legmélyebb billentyűje, <code>A₂-től</code> (27,5 Hz).</li>
+        <li><strong>Kontraoktáv</strong> <code>C₁ – H₁</code> (<code>C1 – B1</code>): a legmélyebb basszushangok, pl. a nagybőgő és a basszusgitár <code>E₁</code> hangja (41 Hz).</li>
+        <li><strong>Nagy oktáv</strong> <code>C – H</code> (<code>C2 – B2</code>): pl. a cselló mély C-húrja és a gitár mély <code>E</code> hangja.</li>
+        <li><strong>Kis oktáv</strong> <code>c – h</code> (<code>C3 – B3</code>): a férfihangok fő tartománya; a hegedű legmélyebb hangja a <code>g</code>.</li>
+        <li><strong>Egyvonalas oktáv</strong> <code>c' – h'</code> (<code>C4 – B4</code>): a középső C és a kamarahang, <code>a'</code> = 440 Hz.</li>
+        <li><strong>Kétvonalas oktáv</strong> <code>c'' – h''</code> (<code>C5 – B5</code>): magas női hangok, fuvola és hegedű.</li>
+        <li><strong>Háromvonalas oktáv</strong> <code>c''' – h'''</code> (<code>C6 – B6</code>): piccolo és a szoprán csúcshangjai – az Éj királynője <code>f'''-ig</code> énekel.</li>
+        <li><strong>Négyvonalas oktáv</strong> <code>c'''' – h''''</code> (<code>C7 – B7</code>), fölötte már csak a <code>c'''''</code> (<code>C8</code>), a zongora legmagasabb billentyűje.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Két írásmód, ugyanaz a hang:</strong> Magyarországon – a német nyelvterülethez hasonlóan – a vonásokkal kiegészített nagy- és kisbetűk a szokásosak (Helmholtz-féle írásmód). Nemzetközileg számokkal jelölik az oktávokat, amelyek szintén C-nél váltanak: <code>C = C2</code>, <code>c = C3</code>, <code>c' = C4</code>, <code>c'' = C5</code>. Ökölszabály kisbetűknél: vonások száma + 3 = az oktáv száma.</div>
+        <div><strong>Ebben az alkalmazásban:</strong> a hangjegyek alatti feliratok az alkalmazásbeállítások „Hangnevek írásmódja” beállítását követik: magyar írásmódnál <code>c'</code>, <code>fisz''</code>, <code>H</code>, nemzetközinél <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
+        <div><strong>Vigyázz a billentyűs hangszereknél és a DAW-oknál:</strong> egyes programok és hangszerek (pl. Ableton Live vagy a Yamaha billentyűsei) a középső C-t nem <code>C4-nek</code>, hanem <code>C3-nak</code> nevezik. A MIDI-szám egyértelmű: a középső C mindig a 60-as hang.</div>
+      </div>
+    </article>
+
+    <!-- 3. Die 3 wichtigsten Notenschlüssel (+ Spezialfälle) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. A kulcsok áttekintése</span>
+        <span class="k-ratio-chip">Violin • Basszus • Alt</span>
+      </div>
+      <h4>Három nézőpont ugyanarra a klaviatúrára</h4>
+      <p>
+        A narancssárgával jelölt vonal mindig a kulcs <strong>viszonyító hangját, a támaszhangot</strong> mutatja. Ebből az egyetlen ismert hangból minden másik vonal másodpercek alatt levezethető.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${trebleAnchorSvg}
+          <h5>Violinkulcs (G-kulcs)</h5>
+          <p>A spirál az <strong>alulról 2. vonalat = g' (G4)</strong> öleli körül. Szokásos a dallamhangszereknél (hegedű, fuvola, trombita), az énekben (szoprán/alt) és a zongorista jobb kezénél.</p>
+          <p><strong>Emlékeztető a vonalakhoz (alulról felfelé):</strong> <em>e' – g' – h' – d'' – f''</em> („Egy Gólya Hajnalban Dalolva Fürdik.”); vonalközök: <em>f' – a' – c'' – e''</em> („Fáradt A Cica Este.”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Támaszhang: g' (G4)</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${bassAnchorSvg}
+          <h5>Basszuskulcs (F-kulcs)</h5>
+          <p>A két pont az <strong>alulról 4. vonalat = kis f (F3)</strong> fogja közre. Szokásos a zongorista bal kezénél, csellónál, nagybőgőnél, basszusgitárnál, harsonánál, fagottnál és mély férfihangoknál.</p>
+          <p><strong>Emlékeztető a vonalakhoz (alulról felfelé):</strong> <em>G – H – d – f – a</em> („Gazdag Húsleves Délben Friss Asztalon.”); vonalközök: <em>A – c – e – g</em> („Apró Cinke Este Gubbaszt.”).</p>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Támaszhang: f (F3)</button>
+        </div>
+        <div class="notation-knowledge-card">
+          ${altoAnchorSvg}
+          <h5>Altkulcs (C-kulcs)</h5>
+          <p>A jel közepe pontosan a <strong>3. (középső) vonalra = egyvonalas c' (C4 / középső C)</strong> mutat. A brácsa fő kulcsa, régen a kórusletéteké is.</p>
+          <p><strong>Szimmetriafogás:</strong> mivel a középső <code>C4</code> pontosan a közepén ül, a <em>c'</em> a 3., az <em>e'</em> a 4., a <em>g'</em> az 5. vonalon van, lefelé pedig az <em>a</em> a 2., az <em>f</em> az 1. vonalon.</p>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Támaszhang: c' (C4)</button>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <div><strong>Ugyanaz a középső C (C4) köti össze mind a három rendszert:</strong> <strong>violinkulcsban</strong> a c' az <em>alsó</em> 1. pótvonalon, <strong>altkulcsban</strong> pontosan <em>középen (3. vonal)</em>, <strong>basszuskulcsban</strong> pedig a <em>felső</em> 1. pótvonalon van!</div>
+        <div><strong>További különleges kulcsok (kitekintés):</strong> a <strong>tenorkulcs</strong> ugyanazt a C-kulcsot egy vonallal feljebb, a 4. vonalra teszi (gyakori a magas cselló-, fagott- vagy harsonarészeknél). Az oktáváló kulcsok (violinkulcs alatta vagy fölötte kis 8-assal) kényelmesen egy egész oktávval tolják el a gitárt vagy a piccolót, pótvonal-káosz nélkül.</div>
+      </div>
+    </article>
+
+    <!-- 4. Bis zu 3 Hilfslinien oben & unten -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Pótvonalak biztos olvasása</span>
+        <span class="k-ratio-chip">±3 pótvonalig</span>
+      </div>
+      <h4>Ki az ötvonalas ketrecből – számolás nélkül</h4>
+      <p>
+        Ha egy hang magasabb az 5. vonalnál vagy mélyebb az 1. vonalnál, a rendszert csak ennél a hangnál rövid <strong>pótvonalakkal</strong> hosszabbítjuk meg. Ebben az alkalmazásban <strong>mindkét irányban 3 pótvonalig</strong> gyakorolsz – pontosan abban a tartományban, amely az együttes-, zenekari és zongorairodalomban naponta előfordul.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${ledgerSvg}
+          <h5>Violinkulcs: 3 pótvonal alulról felfelé</h5>
+          <p>Az ábra bal oldalán az alsó 3., 2. és 1. pótvonal (<code>f – a – c'</code>), középen a célvonal, <code>h'</code>, jobb oldalán a felső 1., 2. és 3. pótvonal (<code>a'' – c''' – e'''</code>) látható.</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${ledgerBassSvg}
+          <h5>Basszuskulcs: mély regiszterek és magas fekvések</h5>
+          <p>Lefelé 3 pótvonal az <code>E – C</code> hangokon át a kontra A-ig (<code>A₁</code> = <code>A1</code>) ér, felfelé a középső <code>c'</code> után az <code>e'</code> és a <code>g'</code> következik a dallamos cselló- vagy balkézjátékhoz.</p>
+        </div>
+      </div>
+      <ul class="k-physics-list">
+        <li><strong>Tájékozódási pont számolgatás helyett:</strong> irányonként jegyezz meg két biztos „bóját” – violinkulcsban például alul a <code>c'</code> (1. pótvonal) és az <code>a</code> (2. pótvonal), felül az <code>a''</code> (1. pótvonal) és a <code>c'''</code> (2. pótvonal). A közvetlenül fölöttük vagy alattuk lévő hangot szomszédos lépésként olvasod.</li>
+        <li><strong>Vonal- és vonalközminták felismerése:</strong> <em>vonaltól vonalig</em> vagy <em>vonalköztől vonalközig</em> mindig terc van (mint a hármashangzatban!), vonaltól vonalközig szekund. Ez legalább a felét megspórolja a számolásnak.</li>
+      </ul>
+    </article>
+
+    <!-- 5. Vorzeichen & Schreibweisen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">5. Módosítójelek és írásmód</span>
+        <span class="k-ratio-chip">♯ • ♭ • H és B</span>
+      </div>
+      <h4>Fekete billentyűk, enharmónia és a H/B csapdája</h4>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${accSvg}
+          <div class="k-btn-row" style="margin-top:0.25rem;">
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / Fisz</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4 / B</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          <ul class="k-physics-list">
+            <li><strong>Kereszt (<code>♯</code>):</strong> pontosan <strong>1 félhanggal</strong> felemeli a törzshangot (egy billentyűvel jobbra). Az <code>F</code> hangból <code>Fisz</code> / <code>F♯</code> lesz.</li>
+            <li><strong>Bé (<code>♭</code>):</strong> pontosan <strong>1 félhanggal</strong> leszállítja a törzshangot (egy billentyűvel balra). A <code>G</code> hangból <code>Gesz</code> / <code>G♭</code> lesz.</li>
+            <li><strong>Enharmonikus azonosság:</strong> a klaviatúrán például a <code>Fisz (F♯)</code> és a <code>Gesz (G♭)</code> pontosan ugyanaz a fekete billentyű – a kottában azonban a hangnemtől függően más-más fokot látsz!</li>
+            <li><strong>Vigyázz, magyar és nemzetközi:</strong> magyarul a C alatti fehér billentyű neve <strong>H</strong>, a leszállított fekete billentyűé <strong>B</strong>. Nemzetközileg (pl. angolul) a fehér billentyű neve <strong>B</strong>, a feketéé <strong>B♭</strong> – franciául, olaszul vagy spanyolul viszont <strong>si</strong> és <strong>si♭</strong>. Az <em>alkalmazásbeállításokban</em> bármikor átválthatsz.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. Generalvorzeichen & Tonarten vom Blatt -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Hangnemek és előjegyzés</span>
+        <span class="k-ratio-chip">Lapról olvasás ♮ jellel</span>
+      </div>
+      <h4>Ha a módosítójelek az egész darabra érvényesek</h4>
+      <p>
+        Ahelyett, hogy minden egyes hang elé <code>♯</code> vagy <code>♭</code> kerülne, a hangnem állandó módosítójelei közvetlenül <strong>a sor elején, a kulcs mellett</strong> állnak. Ezt a hangot <strong>minden oktávban</strong> módosítják, amíg egy feloldójel (<code>♮</code>) közbe nem lép.
+      </p>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${keySigSharpSvg}
+          <h5>Keresztes hangnemek (sorrend: Fisz – Cisz – Gisz – Disz – Aisz – Eisz)</h5>
+          <p><strong>D-dúrban (2♯)</strong> minden <code>F</code> hangból <code>Fisz</code>, minden <code>C</code> hangból <code>Cisz</code> lesz – csak az utolsó hang előtti <code>♮</code> teszi újra fehérré az <code>F-et</code>!</p>
+        </div>
+        <div class="notation-knowledge-card">
+          ${keySigFlatSvg}
+          <h5>Bés hangnemek (sorrend: B – Esz – Asz – Desz – Gesz – Cesz)</h5>
+          <p><strong>Esz-dúrban (3♭)</strong> a <code>B</code>, az <code>Esz</code> és az <code>Asz</code> a sor elején áll, és magától átalakítja az összes megfelelő hangot – amíg egy <code>♮</code> fel nem oldja (mint az utolsó hang előtt: asz helyett a).</p>
+        </div>
+      </div>
+    </article>
+  `;
 }
 });

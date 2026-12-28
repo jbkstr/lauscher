@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     fi: "Näin se toimii: Tabulatuuri",
     pt: "Como funciona • Tablatura",
     ja: "仕組み • タブ譜",
-    ko: "안내 • 타브 악보"
+    ko: "안내 • 타브 악보",
+    hu: "Útmutató • Tabulatúra"
   }),
   title: text({
     "de": "So funktioniert „Tab nach Gehör“",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     fi: "Näin ”Tabulatuuri korvakuulolta” toimii",
     pt: "Como funciona “Tablatura de ouvido”",
     ja: "「耳で選ぶタブ譜」の仕組み",
-    ko: "‘귀로 찾는 타브’는 이렇게 해요"
+    ko: "‘귀로 찾는 타브’는 이렇게 해요",
+    hu: "Így működik a „Tab hallás után”"
   }),
   lead: text({
     "de": "Du hörst eine kurze Phrase und prüfst, welcher Tab dazu passt. So merkst du auch bei Tabs aus dem Internet, ob eine Zahl nicht stimmt.",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
     fi: "Kuulet lyhyen fraasin ja tarkistat, mikä tabulatuuri sopii siihen. Samalla tavalla huomaat, jos netistä löytyneessä tabulatuurissa on väärä luku.",
     pt: "Você ouve uma frase curta e verifica qual tablatura combina com ela. É assim também que se percebe quando um número em uma tablatura da internet está errado.",
     ja: "短いフレーズを聴き、合うタブ譜を確かめます。インターネットのタブ譜の数字が間違っていることにも、気づけるようになります。",
-    ko: "짧은 프레이즈를 듣고 어느 타브가 맞는지 확인해요. 그러면 인터넷 타브에서도 틀린 숫자를 알아차릴 수 있어요."
+    ko: "짧은 프레이즈를 듣고 어느 타브가 맞는지 확인해요. 그러면 인터넷 타브에서도 틀린 숫자를 알아차릴 수 있어요.",
+    hu: "Hallasz egy rövid frázist, és megnézed, melyik tab illik hozzá. Így az internetes taboknál is észreveszed, ha egy szám nem stimmel."
   }),
   sections: html({
     de: `
@@ -608,6 +611,33 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-ear", {
       <div class="article-highlight-box" data-tab-instrument="bass">
         <h4>낮은 음을 잘 들으려면</h4>
         <p>헤드폰을 쓰는 것이 가장 좋아요. 휴대폰 스피커에서는 낮은 베이스음이 작게만 나와요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Így zajlik egy kör</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Hallgasd meg:</strong> koppints a <strong>Lejátszás</strong> gombra. Mindhárom tab ugyanazon a helyen kezdődik. A <strong>Kezdőhang</strong> csak az első hangot játssza, a <strong>Frázis</strong> az egészet még egyszer.</li>
+        <li><strong>2. Hasonlítsd össze:</strong> keresd meg azokat a helyeket, ahol a tabok különböznek, és pontosan oda figyelj.</li>
+        <li><strong>3. Válaszolj:</strong> koppints a megfelelő tabra. Utána a frázis még egyszer megszólal, és a jelölés vele halad. Egy koppintással azonnal továbbléphetsz.</li>
+        <li><strong>4. Hiba:</strong> az eltérő számot bekeretezzük. <strong>A te választásod</strong> és a <strong>Keresett</strong> gombbal összehasonlíthatod a kettőt. Ugyanaz a frázis később még egyszer előkerül.</li>
+      </ul>
+
+      <h3>A négy szint</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. szint, fel vagy le:</strong> három vagy négy hang. Az a döntő, hol emelkedik és hol ereszkedik a dallam.</li>
+        <li><strong>2. szint, bundra pontosan:</strong> öt hang. Egy szám egy-két bunddal mellé van, vagy két hang felcserélődött.</li>
+        <li><strong>3. szint, riffek ritmussal:</strong> egy ütem négy halk beszámoló ütéssel. A szárak és a gerendák mutatják, melyik hangok rövidek.</li>
+        <li><strong>4. szint, hibakeresés:</strong> most csak egy tab van, és egy szám hibás benne. Találd meg a hangot, amelyik másként szól. Az első mindig helyes. Hiba után összehasonlítod az <strong>Ahogy a tabban áll</strong> és az <strong>Ahogy szólt</strong> változatot.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Túl gyors?</h4>
+        <p>Vedd lassabbra a tempót. A dúdolás is segít: aki elénekel egy hangot, könnyebben észreveszi, magasabb vagy mélyebb-e a következő.</p>
+      </div>
+
+      <div class="article-highlight-box" data-tab-instrument="bass">
+        <h4>A mély hangok jobb hallása</h4>
+        <p>Lehetőleg használj fejhallgatót. A telefon hangszórójából a mély basszushangok csak halkan jönnek.</p>
       </div>
     `
   })

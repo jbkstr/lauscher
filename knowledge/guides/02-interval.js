@@ -23,7 +23,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     fi: "Näin se toimii: Intervallit",
     pt: "Como funciona • Intervalos",
     ja: "仕組み • 音程",
-    ko: "안내 • 음정"
+    ko: "안내 • 음정",
+    hu: "Útmutató • Hangközök"
   }),
   title: text({
     "de": "So funktioniert das Intervalltraining",
@@ -45,7 +46,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     fi: "Näin intervalliharjoitus toimii",
     pt: "Como funciona o treino de intervalos",
     ja: "音程の練習の仕組み",
-    ko: "음정 연습은 이렇게 해요"
+    ko: "음정 연습은 이렇게 해요",
+    hu: "Így működik a hangközgyakorlat"
   }),
   lead: text({
     "de": "Hier schärfst du dein Gehör für einzelne Tonabstände zwischen zwei Tönen – aufwärts, abwärts, gleichzeitig und über eine gehaltene Streicher-Fläche. Bei melodischen Intervallen und der Fläche wechselt der Ausgangston bei jeder Aufgabe in einer gut hörbaren mittleren Lage. (Für ganze Akkorde und Umkehrungen gibt es den eigenen Bereich <strong>Akkorde</strong>!)",
@@ -67,7 +69,8 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
     fi: "Harjoitat korvaasi puhtailla kahden sävelen etäisyyksillä – melodisina ylös ja alas, yhtä aikaa soivina kaksisointuina ja sävelinä pitkän jousimaton päällä. Melodisissa ja perussävelmaton harjoituksissa lähtösävel vaihtuu joka kierroksella pianon selkeällä keskialueella. (Etsitkö kokonaisia sointuja ja käännöksiä? Niillä on oma <strong>Soinnut</strong>-osionsa!)",
     pt: "Treine a distância entre duas notas: melódica ascendente, melódica descendente, harmônica (juntas) e notas sobre uma base de cordas contínua. Nos exercícios melódicos e com base, a nota inicial muda a cada rodada, sempre na região média e clara do piano. (Procura acordes completos &amp; inversões? Eles têm uma área própria: <strong>Acordes</strong>!)",
     ja: "2つの音の幅だけに集中して耳を育てます。順番に上がる音、順番に下がる音、同時に鳴る2音、ストリングスのパッドの上の音があります。順番に鳴る練習とパッドの練習では、最初の音が毎回、ピアノの中音域の中で変わります。（和音や転回形の練習は、<strong>コード</strong>の分野にあります！）",
-    ko: "두 음 사이의 거리를 듣는 귀를 길러요. 위로, 아래로, 동시에, 그리고 길게 울리는 현악기 지속음 위에서 들어요. 가락 음정과 지속음 연습에서는 문제마다 첫 음이 듣기 좋은 가운데 음역 안에서 바뀌어요. (코드와 자리바꿈은 따로 <strong>코드</strong>에 있어요!)"
+    ko: "두 음 사이의 거리를 듣는 귀를 길러요. 위로, 아래로, 동시에, 그리고 길게 울리는 현악기 지속음 위에서 들어요. 가락 음정과 지속음 연습에서는 문제마다 첫 음이 듣기 좋은 가운데 음역 안에서 바뀌어요. (코드와 자리바꿈은 따로 <strong>코드</strong>에 있어요!)",
+    hu: "Itt két hang egyes távolságaira élesíted a hallásodat – felfelé, lefelé, egyszerre és kitartott vonósszőnyeg fölött. A melodikus hangközöknél és a hangszőnyegnél a kiindulóhang minden feladatban változik, jól hallható középfekvésben. (Az egész akkordoknak és a fordításoknak saját területük van: <strong>Akkordok</strong>!)"
   }),
   sections: html({
     de: `
@@ -1174,6 +1177,62 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
       <div class="article-highlight-box">
         <h4>함께 노래하기, 비교 &amp; 테스트</h4>
         <p>위쪽의 <strong>따라 부르기</strong>(원하면 허밍할 틈도)는 목소리로 거리를 느끼게 도와줘요. 아래쪽의 <strong>첫 음</strong>은 언제든지 첫 음을 들려줘요. 틀린 다음에는 <strong>고른 답</strong>과 <strong>문제</strong>가 똑같은 첫 음에서, 같은 방향으로 두 음정을 들려줘요. <strong>반복 재생</strong>은 문제를 끝없이 되풀이하고(설정의 <strong>자동으로 다음</strong>은 맞히면 바로 다음 문제로 가요), <strong>듣기만</strong>은 정답까지 자동으로 이어 들려줘요. <strong>분야별 테스트</strong>는 장조, 단조, 둘 다 섞기, 반음계, 범위별, 직접 고른 조에 있어요.</p>
+      </div>
+    `,
+    hu: `
+      <h3>Hangközök hallás után</h3>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Melodikus hangközök (felfelé)</h5>
+          <p>Két hang szól egymás után felfelé: az 1. ütem a véletlenszerű kiindulóhangot mutatja (<code>F3–E4</code> fekvésben), a 2. ütem a magasabb célhangra vezető ugrást kérdezi.</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Melodikus hangközök (lefelé)</h5>
+          <p>Két hang szól egymás után lefelé: az 1. ütem egy véletlenszerű magasabb kiindulóhangról indul (<code>Fisz4–F5</code> fekvésben), a 2. ütem a lefelé mért távolságot kérdezi – klasszikus hallási kihívás!</p>
+        </div>
+        <div class="k-compare-box is-sage">
+          <h5>Harmonikus hangközök</h5>
+          <p>A két hang egyszerre, együtthangzásként szól. Az összeolvadásra vagy a súrlódásra figyelsz – helyes válasz után felül mindkét hang megjelenik (pl. <code>C4 + G4</code>).</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>Hangközök kitartott alaphang fölött (vonósok ➔ zongora)</h5>
+          <p>Egy meleg <strong>vonósszőnyeg</strong> teríti le az alaphangot. Rövid késéssel a <strong>zongora</strong> játssza fölötte a keresett hangot – a <strong>Kitartott alaphang</strong> (alapértéke 50%) és a <strong>Hangköz</strong> szabályzóval bármikor beállíthatod a hangerőarányt.</p>
+        </div>
+      </div>
+
+      <h3>További gyakorlatok</h3>
+      <ul class="article-steps-list">
+        <li><strong>Intonáció:</strong> egy kitartott hang fölött megszólal egy második. Túl mély, tiszta vagy túl magas?</li>
+        <li><strong>Hangközök olvasása:</strong> két hang áll a vonalrendszerben. Válaszd ki a megfelelő hangközt.</li>
+        <li><strong>Hangközök eltalálása:</strong> megszólal a kiindulóhang, te pedig elénekled a jelzett hangközt. A Lauscher a mikrofonon át hallgat.</li>
+        <li><strong>Hangközök játszása:</strong> játszd el a jelzett hangközt a billentyűzeteden vagy a képernyő-billentyűzeten.</li>
+      </ul>
+
+      <h3>Szintek: dúr, moll, terjedelem, kromatikus és szabad választás</h3>
+      <ul class="article-steps-list">
+        <li><strong>Kezdő (1. szint dúrban / Moll 1):</strong> négy jellegzetes hármashangzat-támpont (felfelé, lefelé, egyszerre vagy hangszőnyeg fölött): prím (<code>T1</code>), nagy terc (<code>N3</code>, dúrban), illetve kis terc (<code>k3</code>, mollban), tiszta kvint (<code>T5</code>) és oktáv (<code>T8</code>).</li>
+        <li><strong>Alsó fél, 1–4 (2. szint dúrban / Moll 2):</strong> az alsó tetrachord 4 hangközzel: prím (<code>T1</code>), nagy szekund (<code>N2</code>), nagy, illetve kis terc (<code>N3</code> / <code>k3</code>) és tiszta kvart (<code>T4</code>).</li>
+        <li><strong>Felső fél, 5–8 (3. szint dúrban / Moll 3):</strong> a felső tetrachord 4 hangközzel: tiszta kvint (<code>T5</code>), nagy, illetve kis szext (<code>N6</code> / <code>k6</code>), nagy, illetve kis szeptim (<code>N7</code> / <code>k7</code>) és oktáv (<code>T8</code>).</li>
+        <li><strong>Teljes skála (4. szint: dúr skála / Moll 4: moll skála):</strong> mind a 8 diatonikus hangköz a kiindulóhangtól az oktávig, dúrban, illetve természetes mollban.</li>
+        <li><strong>Terjedelem szerint:</strong> rögzített válogatás prím nélkül, mint sok vizsgán: előbb a kvintig, aztán az oktávig, végül tritónusszal.</li>
+        <li><strong>5. szint – Kromatikus:</strong> mind a 15 hangköz a prímtől a nagy nónáig (<code>N9</code>), az összes kis és nagy hangközzel és a tritónusszal (<code>TT</code>) együtt.</li>
+        <li><strong>Szabad hangnem és móduszok (saját hangközgyakorlat):</strong> válassz rögzített <strong>alaphangot</strong> (<code>C</code>-től <code>H</code>-ig) vagy <strong>véletlent</strong>, egy <strong>skálát vagy modális hangsort</strong> (<em>dúr/ión</em>, <em>természetes/összhangzatos/dallamos moll</em>, <em>dór</em>, <em>fríg</em>, <em>líd</em>, <em>mixolíd</em>, <em>lokriszi</em>, <em>kromatikus</em>), <strong>terjedelmet</strong> (<em>kezdő</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>), vagy állíts össze magadnak 2–8 hangközt – a prímtől a nagy decimáig (<code>N10</code>). Az alaphangot, a skálát és a terjedelmet gyakorlás közben is átválthatod a jobb felső jelvényen.</li>
+      </ul>
+
+      <h3>Hogyan működnek a hangközök rövidítései</h3>
+      <ul class="article-steps-list">
+        <li><strong>Betű = hangszín (minőség), szám = lépésszám (<code>1</code>–<code>9</code>):</strong> a szám a törzshangokat számolja a kiindulóhangtól a célhangig (pl. <code>1</code> = prím, <code>2</code> = szekund, <code>3</code> = terc, … egészen a <code>9</code> = nónáig). A betű árulja el a pontos nagyságot félhangokban.</li>
+        <li><strong><code>T</code> (nemzetközileg <code>P</code>) = tiszta (angolul <em>perfect</em>):</strong> a prímre (<code>T1</code>), a kvartra (<code>T4</code>), a kvintre (<code>T5</code>) és az oktávra (<code>T8</code>) érvényes. Ezeknek nincs „nagy” és „kis” változatuk – akusztikailag különösen stabilan és tisztán olvadnak össze.</li>
+        <li><strong><code>N</code> és <code>k</code> (magyar) vagy <code>M</code> és <code>m</code> (nemzetközi):</strong> a szekundnál (<code>2</code>), a tercnél (<code>3</code>), a szextnél (<code>6</code>), a szeptimnél (<code>7</code>) és a nónánál (<code>9</code>) áll:<br>
+          – A <strong>nagybetűs <code>N</code></strong> (<em>nagy</em>), nemzetközileg <strong><code>M</code></strong> (<em>major</em>), a nagyobb, világosabb változatot jelöli (pl. <code>N3</code> / <code>M3</code> = nagy terc, 4 félhang).<br>
+          – A <strong>kisbetűs <code>k</code></strong> (<em>kis</em>), nemzetközileg <strong><code>m</code></strong> (<em>minor</em>), pontosan <strong>1 félhanggal szűkebb</strong>, és lágyabb vagy feszültebb (pl. <code>k3</code> / <code>m3</code> = kis terc, 3 félhang). A nemzetközi írásmódban különösen figyelj a kis <code>m</code> és a nagy <code>M</code> különbségére!</li>
+        <li><strong><code>TT</code> = tritónusz:</strong> a jellegzetes, 6 félhangos ugrás pontosan a kvart (<code>T4</code>) és a kvint (<code>T5</code>) között.</li>
+      </ul>
+      <p><em>Írásmód váltása:</em> az <strong>Alkalmazásbeállítások → Zenei írásmód → Hangközök jelölése</strong> alatt bármikor választhatsz a <strong>Magyar (T / N / k)</strong> és a <strong>Nemzetközi (P / M / m)</strong> között.</p>
+
+      <div class="article-highlight-box">
+        <h4>Éneklés közben, összehasonlítás és vizsga</h4>
+        <p>A felső <strong>Éneklés közben</strong> chip (választható dúdolási szünettel) segít, hogy a hangoddal is megérezd a távolságot. Alul a <strong>Kiindulóhang</strong> bármikor lejátssza a kezdőhangot; tévedés után <strong>A te választásod</strong> és a <strong>Keresett</strong> mindkét hangközt pontosan erről a kiindulóhangról és azonos irányban szólaltatja meg. Az <strong>Ismétléssel</strong> végtelenül ismételheted a feladatot (a beállításokban az <strong>automatikus továbblépés</strong> találat után közvetlenül a következőre vált), a <strong>Csak hallgatás</strong> módban a menet magától fut a megoldással együtt – <strong>kategóriavizsga</strong> pedig van dúrhoz, mollhoz, a kettőhöz vegyesen, kromatikusan, terjedelem szerint és a szabad hangnemedhez is.</p>
       </div>
     `
   })
