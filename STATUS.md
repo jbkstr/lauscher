@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 28.12.2026 | Claude 2 | Kurztest „Kannst du das schon?“ je Lernpfad-Etappe: prüft offene Übungen mit wenigen Aufgaben und hakt ab, was sitzt (`js/path-check.js`, Profilfeld `pathChecks`, Schema 28). In allen 21 Sprachen. | [166](https://github.com/jbkstr/lauscher/pull/166) |
+| 28.12.2026 | Claude 2 | Kurztest „Kannst du das schon?“ je Lernpfad-Etappe: prüft offene Übungen mit wenigen Aufgaben und hakt ab, was sitzt (`js/path-check.js`, Profilfeld `pathChecks`, Schema 28). Der Linktext wechselt je Etappe. In allen 21 Sprachen. | [166](https://github.com/jbkstr/lauscher/pull/166), [167](https://github.com/jbkstr/lauscher/pull/167) |
 | 28.12.2026 | Codex | Übungsköpfe in allen 16 Studio-Stufen korrigiert, Hinweise in allen 21 Sprachen. Screenshot-Bibliothek 3.2 mit 40 Motiven und 320 Aufnahmen (DE/EN). Die Store-Gestaltung folgt separat. | [165](https://github.com/jbkstr/lauscher/pull/165) |
 | 28.12.2026 | Claude 2 | Lernpfade erkennen Vorkenntnisse an: Eine sichere höhere Stufe erledigt niedrigere Stufen derselben Übung, wenn sie deren Stoff vollständig enthält (`LEARNING_PATH_INCLUDED_LEVELS`). In allen 21 Sprachen. | [164](https://github.com/jbkstr/lauscher/pull/164) |
 | 28.12.2026 | Claude 2 | Release 0.66.0-beta (Build 85) mit sieben neuen Sprachen. Vor dem Release überlaufende Beschriftungen auf Niederländisch, Arabisch und Japanisch behoben. 990 Logiktests, Audio-Audit, alle Übungen und das Textlayout in 21 Sprachen geprüft. | [163](https://github.com/jbkstr/lauscher/pull/163) |
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Acht Linktexte für den Kurztest** (Claude 2, Zweig `claude/project-thread-0rcdl5`): Der Wortlaut wechselt je Etappe (`PATH_CHECK_LINK_LABELS`). Fertig auf DE und EN mit Test, es fehlen sieben Texte in 19 Sprachen und die Freigabe zum Pull Request.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
