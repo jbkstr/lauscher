@@ -20,12 +20,12 @@
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
-- Codex · `codex/touch-layout-fixes` · Umbruch in Transposition und Rhythmuseingabe, Tippflächen und Bordun-Lautstärkefeld überarbeitet. Lokale Schnellprüfung und erste Browserprüfungen bestanden. Offen sind abschließende sprachübergreifende Layout- und A11y-Prüfung, Build und Sync.
+- Codex · `codex/touch-layout-fixes` · Drei Umbruch- und 18 Tippflächenwarnungen aus PR 155 behoben. Transponieren, Rhythmuseingabe, Intervall- und Tabulaturansichten geprüft (18 Sprachen); Build mit 978 Logiktests und Native-Sync bestanden. Offen: PR-Freigabe und Gerätetests.
 
 ## Offen am Mac
 
 - [ ] Android, davor Sync: App 30 Minuten oder länger im Hintergrund lassen und über Symbol, letzte Apps und Widget zurückkehren, auch nach Bildschirm aus. Die App muss ohne Berührung erscheinen, hell und dunkel.
-- [ ] Dänisch, Finnisch, Portugiesisch und Japanisch: Sprachwahl und Widgets auf iPhone und Android ansehen. Für Portugiesisch und Japanisch vorher Sync.
+- [ ] Dänisch, Finnisch, Portugiesisch und Japanisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
