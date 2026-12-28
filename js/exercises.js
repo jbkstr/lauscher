@@ -1414,6 +1414,8 @@ function syncExerciseModuleHeaderControls(ex, flags) {
     document.getElementById("loopToggleBtn")?.classList.add("btn-active");
   }
   state._lastAutoLoopMode = ex.type;
+  const compactTouchControls = /^(?:interval-(?:melodic(?:-down)?|harmonic|drone)|notation-interval-.+|solfege|intonation|prod-comp)$/.test(ex.type);
+  document.getElementById("viewExercise")?.classList.toggle("compact-touch-controls", compactTouchControls);
 
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-solfege", isSolfege || isMelody);
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-melody", isMelody || isRhythmDict || isRhythmTap);
@@ -1514,9 +1516,11 @@ function syncExerciseModuleHeaderControls(ex, flags) {
   const droneMixStrip = document.getElementById("droneMixStrip");
   if (droneMixStrip) {
     const isDroneEx = ex.type === "interval-drone";
-    // Modi: Lautstärke der Grundton-Fläche steht im Popover des Flächen-Chips, nicht dauerhaft in der Übung
-    droneMixStrip.classList.toggle("hidden", !isDroneEx);
-    droneMixStrip.classList.remove("is-pad-only");
+    // Die Lautstärkeregler liegen in einem schwebenden Pillen-Fenster, damit die Bühne auch auf kleinen Geräten Platz behält.
+    droneMixStrip.classList.add("hidden");
+    const droneMixBtn = document.getElementById("droneMixBtn");
+    droneMixBtn?.classList.toggle("hidden", !isDroneEx);
+    droneMixBtn?.classList.remove("chip-open");
     if (isDroneEx) syncDroneMixControls();
   }
   const badgeEl = document.getElementById("targetBarBadge");

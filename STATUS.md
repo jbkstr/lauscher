@@ -4,17 +4,18 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 28.12.2026, Claude 2 · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 28.12.2026, Codex · veröffentlicht ist `0.65.0-beta` (Build 84), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Codex | Umbruch- und Tippflächenwarnungen aus PR 155 behoben, weitere Tippflächen beim Transponieren vergrößert. Kompakte Übungen und Texte mit 19 Sprachen geprüft, 980 Logiktests bestanden. | [160](https://github.com/jbkstr/lauscher/pull/160) |
 | 28.12.2026 | Claude 2 | Tschechisch für App, Wissen und Android-Widgets mit H/B, „C dur/a moll“, Kürzeln v3/m3/č5, tschechischen Liedbeispielen und eigenen Merksprüchen. Wissenstexte und längere App-Texte ein zweites Mal gelesen, alle Ansichten und Übungen auf Tschechisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [158](https://github.com/jbkstr/lauscher/pull/158) |
 | 28.12.2026 | Claude 2 | Niederländisch: 16 verschobene Akkordnamen berichtigt. Finnisch, Portugiesisch und Griechisch: Moll-Knöpfe im Tonarten-Atlas spielen Moll, Jazz-Beispiele auf Finnisch und Griechisch in der beschriebenen Lage. Zwei Tests melden solche Fehler künftig. | [159](https://github.com/jbkstr/lauscher/pull/159) |
 | 28.12.2026 | Claude 2 | Japanisch für App, Wissen und Android-Widgets mit eigener Schrift (Lauscher Sans JP), Silben mit ラ als Moll-Grundton, ハ長調 statt Buchstaben bei Tonarten und in Japan üblichen Merksprüchen. Alle Ansichten und Übungen auf Japanisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [157](https://github.com/jbkstr/lauscher/pull/157) |
 | 28.12.2026 | Claude 1 | Brasilianisches Portugiesisch für App, Wissen und Android-Widgets mit Dó/Ré/Mi, Kürzeln 3m/3M/5J, Funktionssymbolen Tr/Ta, brasilianischen Liedbeispielen und eigenen Merksprüchen. Alle Ansichten und Übungen auf Portugiesisch im Browser gemessen. Keine Durchsicht durch Muttersprachler. | [156](https://github.com/jbkstr/lauscher/pull/156) |
-| 28.12.2026 | Codex | Dänisches Lektorat für 1.044 Einträge in Übungen und Wissen. Glossar erweitert, Browser und Native-Sync geprüft. Drei Umbruchwarnungen und 18 Warnungen zu Tippflächen bleiben. | [155](https://github.com/jbkstr/lauscher/pull/155) |
+| 28.12.2026 | Codex | Dänisches Lektorat für 1.044 Einträge in Übungen und Wissen. Glossar erweitert, Browser und Native-Sync geprüft. Umbruch- und Tippflächenwarnungen in PR 160 behoben. | [155](https://github.com/jbkstr/lauscher/pull/155) |
 
 ## Gerade in Arbeit
 
@@ -25,7 +26,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 ## Offen am Mac
 
 - [ ] Android, davor Sync: App 30 Minuten oder länger im Hintergrund lassen und über Symbol, letzte Apps und Widget zurückkehren, auch nach Bildschirm aus. Die App muss ohne Berührung erscheinen, hell und dunkel.
-- [ ] Dänisch, Finnisch, Portugiesisch, Japanisch und Tschechisch: Sprachwahl und Widgets auf iPhone und Android ansehen. Für Portugiesisch, Japanisch und Tschechisch vorher Sync.
+- [ ] Dänisch, Finnisch, Portugiesisch, Japanisch und Tschechisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.

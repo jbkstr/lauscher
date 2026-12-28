@@ -1806,6 +1806,7 @@
               <button id="singDirChipBtn" type="button" class="module-chip-btn chip-peach hidden">↗</button>
               <button id="midiDirChipBtn" type="button" class="module-chip-btn chip-peach hidden">↗</button>
               <button id="exerciseMidiChipBtn" type="button" class="module-chip-btn chip-lilac midi-status-chip hidden" aria-expanded="false" aria-controls="inlineMidiPopover">MIDI</button>
+              <button id="droneMixBtn" type="button" class="module-chip-btn chip-sage hidden" aria-controls="droneMixStrip" aria-expanded="false" aria-label="Lautstärke" data-i18n-aria="header.mixerTitle" title="Lautstärke" data-i18n-title="header.mixerTitle"><svg width="16" height="16" data-icon="ui-volume" aria-hidden="true"></svg><span data-i18n="header.mixerTitle">Lautstärke</span></button>
               <button id="moduleBpmBtn" class="module-chip-btn chip-lilac" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle" aria-controls="inlineBpmPopover" aria-expanded="false">90 BPM</button>
             </div>
           </div>
@@ -1878,7 +1879,7 @@
 
         <div id="barsGrid" class="bars-grid"></div>
 
-        <div id="droneMixStrip" class="drone-mix-strip hidden">
+        <div id="droneMixStrip" class="drone-mix-strip module-inline-popover pop-accent-sage hidden">
           <label class="drone-mix-control" for="dronePadVolSlider">
             <span class="drone-mix-head">
               <span class="drone-mix-label" data-i18n="ex.dronePadVol">Grundton-Fläche</span>

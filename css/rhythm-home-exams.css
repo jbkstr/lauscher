@@ -2231,9 +2231,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
-  margin-top: 0.58rem;
-  padding-top: 0.54rem;
-  border-top: 1px solid var(--border-soft);
 }
 
 .drone-mix-strip.hidden {
