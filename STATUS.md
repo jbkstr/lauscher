@@ -4,21 +4,23 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 28.12.2026, Codex · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 28.12.2026, Gemini · veröffentlicht ist `0.66.0-beta` (Build 85), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 28.12.2026 | Gemini | Vier große Kern-Dateien modularisiert: `audio.js`, `js/categories.js`, `js/exam.js` und `js/profile.js` verhaltenskompatibel in 15 fokussierte Module aufgeteilt (inkl. Suite-Katalog, Regel-Dateikarte & Native-Sync). | [178](https://github.com/jbkstr/lauscher/pull/178) |
 | 28.12.2026 | Codex | „Wechselndes Instrument“ gleicht die Lautheit nach Tonlage und Spielweise an, auch bei klingenden Antworten. Die Gitarre behält alle vorgegebenen Akkordtöne und Lagen. | [176](https://github.com/jbkstr/lauscher/pull/176) |
 | 28.12.2026 | Claude 2 | „Wechselndes Instrument“ unter Lautstärke: jede Aufgabe mit einem anderen Instrument (`js/instrument-mix.js`). Die Klangwahl bleibt nach dem Neustart erhalten (Profil-Schema 29). In allen 21 Sprachen. | [175](https://github.com/jbkstr/lauscher/pull/175) |
 | 28.12.2026 | Claude 2 | Übungsnamen: Übe-Überblick, Mixe, Hausaufgaben und Prüfungen nennen jede Übung wie ihre Übungsseite, in allen 21 Sprachen. Quelle sind `label` in `js/catalogs.js` und `mixModes` in `i18n/tables.js`, ein Test vergleicht alles. A11y-Prüfung: Fehlalarm beim Kontrast im Konto behoben. | [174](https://github.com/jbkstr/lauscher/pull/174) |
 | 28.12.2026 | Claude 2 | Das Werkzeug „Tuner“ heißt auf Deutsch jetzt überall „Stimmgerät“ (App, Wissen, Rechtstexte, Glossar mit `avoid`). Andere Sprachen unverändert. | [173](https://github.com/jbkstr/lauscher/pull/173) |
-| 28.12.2026 | Claude 2 | „Keyboard verbinden …“ in Übungen und der Keyboard-Knopf im Freien Spiel öffnen gleich „Keyboard & E-Piano“ (`openSettingsModal("midi")`). | [172](https://github.com/jbkstr/lauscher/pull/172) |
 
 ## Gerade in Arbeit
 
-- **Monolithen aufteilen** (`code_refactoring_recommendations`): Alle 4 Pakete fertig (`audio.js`, `js/categories.js`, `js/exam.js`, `js/profile.js` in 15 fokussierte Module). Bereit für PR nach Freigabe.
+Zurzeit nichts.
+
+Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
