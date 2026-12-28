@@ -19,7 +19,7 @@
 ## Gerade in Arbeit
 
 Codex · `codex/store-grafiken-build85` · Screenshot-Bibliothek und Band-Mix-Übungen.
-288 Aufnahmen geprüft. Übungsköpfe in allen 16 Studio-Stufen korrigiert und Hinweise für alle 21 Sprachen ergänzt. Hall-Stufe 4 zeigt Instrument und Position im Hochformat untereinander. Offen ist die abschließende Galerieprüfung.
+Übungsköpfe in allen 16 Studio-Stufen korrigiert und Hinweise für alle 21 Sprachen ergänzt. Galerie 3.2 enthält 40 Motive mit 320 Aufnahmen (DE/EN). Die Store-Gestaltung folgt separat.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -58,7 +58,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## Fahrplan und Ideen
 
-- **Zeigen:** Roh-Screenshot-Bibliothek 3.1 (`scripts/capture-screenshots.py`, 36 Motive + Galerie). Offen sind neue Store-Grafiken und kurze Showcase-Videos mit echtem App-Ton.
+- **Zeigen:** Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie). Offen sind neue Store-Grafiken und kurze Showcase-Videos mit echtem App-Ton.
 - **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell

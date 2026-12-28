@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Lauscher • Automatisierte Screenshot-Bibliothek 3.1 (App, iPad & Webapp, DE & EN + weitere Sprachen)
+Lauscher • Automatisierte Screenshot-Bibliothek 3.2 (App, iPad & Webapp, DE & EN + weitere Sprachen)
 
 Startet einen lokalen statischen Webserver und steuert Google Chrome im
 Headless-Modus direkt über das Chrome DevTools Protocol (CDP) – ganz ohne
@@ -156,7 +156,7 @@ SHOTS = [
         "caption_en": "The notes below the listening tip show today’s practice time. The “Songs by Ear” learning path and daily round follow below.",
         "marketing_tag": "Hero / Store",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "02",
@@ -270,7 +270,7 @@ SHOTS = [
         "caption_en": "Self-written bars on the SVG staff with per-bar checking (bar 1 confirmed, targeted hint for bar 2) and notation toolbar.",
         "marketing_tag": "Free Dictation / Store",
         "store_candidate": True,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "10",
@@ -644,7 +644,7 @@ SHOTS = [
         "caption_en": "The Analog Studio exercise menu shows EQ, volume balance, reverb and compression in a band mix.",
         "marketing_tag": "Studio",
         "store_candidate": False,
-        "is_new": True,
+        "is_new": False,
     },
     {
         "id": "36",
@@ -658,6 +658,63 @@ SHOTS = [
         "caption_en": "The bars show how each of the three voices fades in or out as the scale climbs. Listen to each voice separately.",
         "marketing_tag": "Listening Examples",
         "store_candidate": False,
+        "is_new": False,
+    },
+    # --- 8. Studio im Band-Mix ---
+    {
+        "id": "37",
+        "slug": "studio_balance_analog_dark",
+        "category": "exercises",
+        "theme": "analogstudio",
+        "appearance": "dark",
+        "title_de": "Lautstärke-Balance mit zwei Reglern",
+        "title_en": "Volume Balance with Two Faders",
+        "caption_de": "Beide Spuren stimmen mit der Referenz überein. Das Mischpult zeigt, wie weit die Regler dafür bewegt wurden.",
+        "caption_en": "Both tracks match the reference. The mixing desk shows how far each fader moved.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "38",
+        "slug": "studio_eq_analog_light",
+        "category": "exercises",
+        "theme": "analogstudio",
+        "appearance": "light",
+        "title_de": "EQ im Band-Mix",
+        "title_en": "EQ in a Band Mix",
+        "caption_de": "Die EQ-Kurve zeigt nach der Lösung, welches Frequenzband angehoben oder abgesenkt wurde.",
+        "caption_en": "After a correct answer, the EQ curve shows which frequency band was boosted or cut.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "39",
+        "slug": "studio_reverb_ambient_dark",
+        "category": "exercises",
+        "theme": "ambient",
+        "appearance": "dark",
+        "title_de": "Halltiefe und Raum mit drei Instrumenten",
+        "title_en": "Reverb and Depth with Three Instruments",
+        "caption_de": "Die Bühne zeigt, welches Instrument vorn, in der Mitte und hinten zu hören ist.",
+        "caption_en": "The stage shows which instrument sounds close, which sits in the middle and which sounds far away.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
+        "is_new": True,
+    },
+    {
+        "id": "40",
+        "slug": "studio_compression_jazz_dark",
+        "category": "exercises",
+        "theme": "abenddaemmerung",
+        "appearance": "dark",
+        "title_de": "Kompression im A/B-Vergleich",
+        "title_en": "Comparing Compression in Mixes A and B",
+        "caption_de": "Die Auflösung zeigt den komprimierten Mix und die Kennlinie des Kompressors.",
+        "caption_en": "The answer reveals which mix was compressed and shows the compressor curve.",
+        "marketing_tag": "Studio / Store",
+        "store_candidate": True,
         "is_new": True,
     },
 ]
@@ -1704,6 +1761,40 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         }}
         layers.scrollIntoView({{ block: "center", behavior: "instant" }});
         customScrollApplied = true;
+
+      }} else if (["37", "38", "39", "40"].includes(shotId)) {{
+        const [mode, level] = {{
+          "37": ["prod-balance", 4],
+          "38": ["prod-eq-mix", 2],
+          "39": ["prod-reverb", 4],
+          "40": ["prod-comp", 1]
+        }}[shotId];
+        state.setProdLevel(mode, level);
+        switchView("exercise", {{ skipHistoryPush: true }});
+        await raf2();
+        const ex = state.currentExercise;
+        if (ex.type !== mode || ex.level !== level) throw new Error(shotId + ": Falsche Studioaufgabe");
+        if (mode === "prod-balance") {{
+          for (const track of ex.targetTracks) {{
+            const slider = document.getElementById("studioBalSlider_" + track.id);
+            slider.value = track.targetFaderDb;
+            slider.dispatchEvent(new Event("input", {{ bubbles: true }}));
+          }}
+          handleProdBalanceFaderSubmit();
+        }} else if (mode === "prod-eq-mix") {{
+          handleProdEqMixDirectionPick(ex.direction);
+          handleProdEqMixBandPick(ex.bandKey);
+        }} else if (mode === "prod-reverb") {{
+          ex.multiAssignments = Object.fromEntries(ex.targetTracks.map(t => [t.id, t.reverbKey]));
+          handleProdReverbMultiSubmit();
+        }} else {{
+          handleProdCompAnswer(ex.targetItem.key);
+        }}
+        if (!ex.solved || document.getElementById("moduleTitleText").textContent !== getLocalizedExamModeName(mode)
+            || document.getElementById("inputPromptText").textContent !== getStudioBandPrompt(ex)
+            || document.getElementById("barsGrid").offsetHeight) {{
+          throw new Error(shotId + ": Studio-Auflösung oder Übungskopf fehlerhaft");
+        }}
       }}
 
       if (!customScrollApplied) {{
@@ -1798,7 +1889,7 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lauscher • Screenshot-Bibliothek 3.1 ({meta['version']['name']})</title>
+  <title>Lauscher • Screenshot-Bibliothek 3.2 ({meta['version']['name']})</title>
   <style>
     :root {{
       --bg: #FAF7F2;
@@ -2083,7 +2174,7 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
 <body>
   <header>
     <div>
-      <h1>Lauscher • Screenshot-Bibliothek 3.1</h1>
+      <h1>Lauscher • Screenshot-Bibliothek 3.2</h1>
       <div class="meta">Version {meta['version']['name']} (Build {meta['version']['build']}) • Commit <code>{meta['gitCommit']}</code> • Erstellt: {meta['generatedAt']}</div>
     </div>
     <div class="header-actions">
@@ -2536,7 +2627,7 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     generate_gallery_html(manifest, out_dir)
-    print(f"\n✓ Screenshot-Bibliothek 3.1 erstellt: {out_dir}")
+    print(f"\n✓ Screenshot-Bibliothek 3.2 erstellt: {out_dir}")
     print(f"  → {len(items)} PNGs, manifest.json & gallery.html")
     if qa_warnings:
         print(f"\n⚠ Prüfhinweise während der Aufnahme ({len(qa_warnings)}):")
@@ -2545,7 +2636,7 @@ def capture_matrix(chrome_bin: str, out_dir: Path, langs: list[str], platforms: 
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Erzeugt die Lauscher Screenshot-Bibliothek 3.1 (DE & EN, App, iPad & Webapp).")
+    parser = argparse.ArgumentParser(description="Erzeugt die Lauscher Screenshot-Bibliothek 3.2 (DE & EN, App, iPad & Webapp).")
     parser.add_argument("--out", default="screenshots", help="Zielordner (Standard: screenshots)")
     parser.add_argument("--langs", default="de,en", help="Sprachen kommagetrennt (Standard: de,en)")
     parser.add_argument(

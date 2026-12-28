@@ -95,7 +95,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–673` THEMES FÜR FARBSEHSCHWÄCHEN (data-theme="cvd-…", Auswahl unter App-Einstellungen → „T…
 
-## `css/exercise-fit-touch.css` (8270 Zeilen)
+## `css/exercise-fit-touch.css` (8294 Zeilen)
 
 - `L2–2365` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
 - `L2366–3337` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
@@ -108,7 +108,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L7883–7928` KOPFZEILE: INHALT LÄUFT WEICH AUS
 - `L7929–7987` UMSCHALTER: AUSWAHL ALS GLASPILLE
 - `L7988–8051` SUCHFELDER: GLASPILLE MIT LUPE
-- `L8052–8270` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L8052–8294` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (435 Zeilen)
 
