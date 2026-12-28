@@ -20,6 +20,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Fixed**
 - Improved touch targets in compact exercise layouts and volume settings. Drone interval volume controls open in a dedicated popover; long transposition labels wrap as complete buttons, and rhythm-entry titles avoid automatic hyphenation.
 - Dutch: chord names now match the chords. Sixteen of the seventeen names were shifted by one, so a minor triad was labeled “Majeurdrieklank”.
+- Japanese: long instrument names in the range charts under “Knowledge” no longer run into the bars. Arabic: the answers in “Compression & Dynamics”, level 4, now fit their buttons.
 - Dutch: the question in “Identify the key” no longer touches the Demo button on narrow phones.
 - Finnish, Portuguese and Greek: the minor buttons in the key atlas now play the minor cadence instead of the major one.
 - Finnish and Greek: the examples in “Hearing jazz voicings” now play the exact voicing described in the text.
