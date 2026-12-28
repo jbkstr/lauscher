@@ -193,5 +193,6 @@ function playNotationInterval(notes, melodic) {
 registerExerciseMode(["notation-interval-melodic", "notation-interval-harmonic", "notation-interval-mixed"], {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
+  refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-intervals"
 });

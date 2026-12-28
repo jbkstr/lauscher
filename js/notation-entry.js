@@ -428,5 +428,6 @@ function advanceNotationBuild(ex) {
 registerExerciseMode(["notation-build-melodic", "notation-build-harmonic", "notation-build-mixed"], {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: (ctx) => playNotationSequence(ctx),
+  refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-build"
 });

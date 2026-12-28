@@ -3882,6 +3882,7 @@ function playNotationTheorySequence({ ex, currentId, listenOnlyCycleToken }) {
 registerExerciseMode("cadence", {
   generate: ({ rootMidi }) => generateCadenceExercise(rootMidi, "major"),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshCadenceExerciseLabels,
   tutorialGroup: "cadence",
   streakScope: (mode, s) => `${mode}:${s.difficulty}:${s.cadencePos}`
 });
@@ -3889,6 +3890,7 @@ registerExerciseMode("cadence", {
 registerExerciseMode("cadence-minor", {
   generate: ({ rootMidi }) => generateCadenceExercise(rootMidi, "minor"),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshCadenceExerciseLabels,
   tutorialGroup: "cadence",
   streakScope: (mode, s) => `${mode}:${s.difficulty}:${s.cadencePos}`
 });
@@ -3896,18 +3898,21 @@ registerExerciseMode("cadence-minor", {
 registerExerciseMode("cadence-endings", {
   generate: ({ rootMidi }) => generateCadenceEndingExercise(rootMidi, "major"),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshCadenceEndingExerciseLabels,
   tutorialGroup: "cadence-ending"
 });
 
 registerExerciseMode("cadence-endings-minor", {
   generate: ({ rootMidi }) => generateCadenceEndingExercise(rootMidi, "minor"),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshCadenceEndingExerciseLabels,
   tutorialGroup: "cadence-ending"
 });
 
 registerExerciseMode(["interval-melodic", "interval-melodic-down"], {
   generate: ({ rootMidi, mode }) => generateIntervalExercise(rootMidi, mode),
   play: playIntervalMelodicSequence,
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval",
   streakScope: (mode, s) => `${mode}:${getExerciseModeCurrentLevel(mode, s)}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`
 });
@@ -3915,49 +3920,62 @@ registerExerciseMode(["interval-melodic", "interval-melodic-down"], {
 registerExerciseMode("interval-harmonic", {
   generate: ({ rootMidi, mode }) => generateIntervalExercise(rootMidi, mode),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval"
 });
 
 registerExerciseMode("interval-drone", {
   generate: ({ rootMidi, mode }) => generateIntervalExercise(rootMidi, mode),
   play: playIntervalDroneSequence,
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval"
 });
 
 registerExerciseMode("interval-custom", {
   generate: ({ rootMidi }) => generateIntervalExercise(rootMidi, "interval-custom"),
   play: (ctx) => (ctx.ex?.type === "interval-harmonic" ? playHarmonicBarsSequence(ctx) : playIntervalMelodicSequence(ctx)),
+  refreshLabels: refreshIntervalExerciseLabels,
   tutorialGroup: "interval",
   streakScope: (_mode, s) => `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`
 });
 
 registerExerciseMode(["chord-arp-up", "chord-arp-down"], {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi, mode }) => generateChordExercise(rootMidi, mode),
   play: playChordArpeggioSequence,
+  refreshLabels: refreshChordQualityExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("interval-chords", {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi, mode }) => generateChordExercise(rootMidi, mode),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshChordQualityExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("chord-inversions", {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi }) => generateChordInversionExercise(rootMidi),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshChordInversionsExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("chord-type-inversion", {
+  resolveKey: resolveChordExerciseKey,
   generate: ({ rootMidi }) => generateChordTypeInversionExercise(rootMidi),
   play: playHarmonicBarsSequence,
+  refreshLabels: refreshChordTypeInversionExerciseLabels,
   tutorialGroup: "chord"
 });
 
 registerExerciseMode("solfege", {
+  resolveKey: resolveSolfegeExerciseKey,
   generate: ({ rootMidi }) => generateSolfegeExercise(rootMidi),
   play: playSolfegeSequence,
+  refreshLabels: refreshSolfegeExerciseLabels,
   tutorialGroup: "solfege",
   streakScope: (_mode, s) => (
     String(s.solfegeDifficulty) === "17"
@@ -3967,8 +3985,10 @@ registerExerciseMode("solfege", {
 });
 
 registerExerciseMode("melody", {
+  resolveKey: resolveMelodyExerciseKey,
   generate: ({ rootMidi }) => generateMelodyExercise(rootMidi),
   play: playMelodySequence,
+  refreshLabels: refreshMelodyExerciseLabels,
   tutorialGroup: (ex) => (ex?.melodyStyle === "dictation" ? "melody-dictation" : "melody"),
   streakScope: (_mode, s) => `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}`
 });
@@ -3976,18 +3996,21 @@ registerExerciseMode("melody", {
 registerExerciseMode("rhythm-meter", {
   generate: () => generateRhythmMeterExercise(),
   play: playRhythmMeterSequence,
+  refreshLabels: refreshRhythmMeterExerciseLabels,
   tutorialGroup: "rhythm-choice"
 });
 
 registerExerciseMode("rhythm-dictation", {
   generate: () => generateRhythmDictationExercise(),
   play: playRhythmDictationSequence,
+  refreshLabels: refreshRhythmDictationExerciseLabels,
   tutorialGroup: "rhythm-dictation"
 });
 
 registerExerciseMode("rhythm-tap", {
   generate: () => generateRhythmTapExercise(),
   play: playRhythmTapSequence,
+  refreshLabels: refreshRhythmTapExerciseLabels,
   tutorialGroup: "rhythm-tap",
   streakScope: (mode, s) => `rhythm-tap:${getExerciseModeCurrentLevel(mode, s)}:${s.rhythmTapReadMode ? "read" : "ear"}`
 });
@@ -3995,47 +4018,55 @@ registerExerciseMode("rhythm-tap", {
 registerExerciseMode("rhythm-groove", {
   generate: () => generateRhythmGrooveExercise(),
   play: playRhythmGrooveSequence,
+  refreshLabels: refreshRhythmGrooveExerciseLabels,
   tutorialGroup: "rhythm-choice"
 });
 
 registerExerciseMode("prod-tone", {
   generate: () => generateProdToneExercise(),
   play: playProdToneSequence,
+  refreshLabels: refreshProdToneExerciseLabels,
   tutorialGroup: "production"
 });
 
 registerExerciseMode("prod-eq-noise", {
   generate: () => generateProdEqNoiseExercise(),
   play: playProdEqNoiseSequence,
+  refreshLabels: refreshProdEqNoiseExerciseLabels,
   tutorialGroup: "production"
 });
 
 registerExerciseMode("modes-scale", {
   generate: () => generateModesScaleExercise(),
   play: playModesSequence,
+  refreshLabels: refreshModesExerciseLabels,
   tutorialGroup: "modes"
 });
 
 registerExerciseMode("modes-char", {
   generate: () => generateModesCharExercise(),
   play: playModesSequence,
+  refreshLabels: refreshModesExerciseLabels,
   tutorialGroup: "modes"
 });
 
 registerExerciseMode("modes-cadence", {
   generate: () => generateModesCadenceExercise(),
   play: playModesSequence,
+  refreshLabels: refreshModesExerciseLabels,
   tutorialGroup: "modes"
 });
 
 registerExerciseMode(["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-mixed", "notation-grand"], {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: playNotationSequence,
+  refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: (ex) => (ex?.isChordReading ? "notation-chords" : "notation-keys")
 });
 
 registerExerciseMode("notation-chords", {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: playNotationSequence,
+  refreshLabels: refreshNotationQueueLocalization,
   tutorialGroup: "notation-chords"
 });

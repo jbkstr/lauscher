@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Gemini (`exercise_mode_registry_refactoring`):** `registerExerciseMode()`-Muster vollenden. Fertig: Schritt 1 (`refreshExerciseLocalization` + `resolveKey`). Offen: `syncExerciseModuleTitlesAndPrompts`, `getTutorialMeta`, `handleDefaultAnswer`, Wächter & Doku.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

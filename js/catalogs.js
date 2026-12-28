@@ -641,6 +641,7 @@ function getExerciseModeSpec(mode) {
  */
 const EXERCISE_MODE_HOOK_NAMES = Object.freeze([
   "generate",
+  "resolveKey",
   "play",
   "playCompare",
   "successEcho",
@@ -657,6 +658,11 @@ const EXERCISE_MODE_HOOK_NAMES = Object.freeze([
   "usesMinorKeySignature",
   "levelLabel"
 ]);
+
+// Historischer Aufgabentyp-Alias: „cadence-endings“ und „cadence-endings-minor“ erzeugen ex.type === "cadence-ending"
+const EXERCISE_TYPE_MODE_ALIASES = Object.freeze({
+  "cadence-ending": "cadence-endings"
+});
 
 const EXERCISE_MODE_HANDLERS = Object.create(null);
 
@@ -688,7 +694,10 @@ function registerExerciseMode(modeOrModes, handlers) {
 }
 
 function getExerciseModeHandlers(mode) {
-  const key = String(mode || "");
+  const rawKey = String(mode || "");
+  const key = Object.prototype.hasOwnProperty.call(EXERCISE_TYPE_MODE_ALIASES, rawKey)
+    ? EXERCISE_TYPE_MODE_ALIASES[rawKey]
+    : rawKey;
   return Object.prototype.hasOwnProperty.call(EXERCISE_MODE_HANDLERS, key)
     ? EXERCISE_MODE_HANDLERS[key]
     : null;
