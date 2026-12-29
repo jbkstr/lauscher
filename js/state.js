@@ -41,7 +41,7 @@ class AppState {
       chordDifficulty: 1,
       chordInversionDifficulty: 1,
       chordTypeInversionDifficulty: 1, // „Akkordtyp + Stellung“ (chord-type-inversion), Stufen 1–4
-      chordRoot: "0",            // Akkordübungen: Grundton – Tonklasse 0–11 als String (Standard "0" = C) oder "random"
+      chordRoot: "0",            // Akkordübungen: Grundton – Tonklasse 0–11 als String (Standard "0" = C, im Einstieg „Automatisch“), "C" oder "random"
       solfegeDifficulty: 1,
       solfegeCustomKey: "C",         // "C", "G", ..., "F" oder "random"
       solfegeCustomTonality: "major",// "major" | "minor"

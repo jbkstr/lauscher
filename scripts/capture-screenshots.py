@@ -1001,6 +1001,7 @@ def build_init_script(lang: str, native_mock: bool) -> str:
         singAlongIntroDone: true,
         modesRootHintSeen: true,
         chordRootHintSeen: true,
+        chordRootChangeSeen: true,
         cadenceKeyHintSeen: true,
         showAchievements: false,
         showProgressHints: true,
@@ -1174,6 +1175,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
         state.profile.singAlongIntroDone = true;
         state.profile.modesRootHintSeen = true;
         state.profile.chordRootHintSeen = true;
+        state.profile.chordRootChangeSeen = true;
         state.profile.cadenceKeyHintSeen = true;
         state.profile.showAchievements = false;
         state.profile.showProgressHints = true;

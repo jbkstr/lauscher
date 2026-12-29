@@ -256,7 +256,7 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
     if (offerListeningAid(ex, advanceToNextExercise) || offerPathDayEnd(ex)) return;
     generateExercise();
     if (shouldAutoContinue) {
-      playSequence();
+      playNextExercise();
     }
   };
 
