@@ -76,6 +76,25 @@ module.exports = t => {
     assert.equal(sb.shouldOfferPathDayEnd(), false, "freies Üben");
   });
 
+  t.test("Tagesabschluss: in „Musiklehre & Gehör · Grundstufe“ bei den Hörschritten, höchstens einmal je App-Start", ctx => {
+    const { state, dom } = setupDayEnd(ctx);
+    const listed = getLex("PATH_DAY_END_STEPS")["theory-ear-1"];
+    const required = steps("theory-ear-1").filter(s => !s.optional).map(s => sb.getLearningPathStepKey(s));
+    assert.ok(listed.every(key => required.includes(key)), "nur Pflichtschritte des Pfads");
+    for (const key of listed) {
+      assert.equal(sb.launchLearningPathStep("theory-ear-1", key), true);
+      state.profile.levelStats = { [key]: [20, 0xfffff, sb.getLevelStatsDay(), 1, 0] };
+      assert.equal(sb.shouldOfferPathDayEnd(), true, key);
+      state.profile.levelStats = { [key]: [20, 0xfffff, sb.getLevelStatsDay(), 2, 1] };
+      assert.equal(sb.shouldOfferPathDayEnd(), false, `${key}: schon sicher`);
+    }
+    sb.renderPathDayEnd();
+    assert.equal(dom.el("pathDayEndTitle").textContent, "Bravo!");
+    state.profile.levelStats = { "interval-melodic:11": [20, 0xfffff, sb.getLevelStatsDay(), 1, 0] };
+    state.pathDayEndShown = true;
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+  });
+
   t.test("Tagesabschluss: ein gleichzeitig freigeschaltetes Theme unterbricht den Antwortklang nicht", { lex: ["_roundEndMilestones"] }, ctx => {
     const { state } = setupDayEnd(ctx);
     // Außerhalb einer Tagesrunde gibt es keinen laufenden Rückblick, der die Freischaltung einsammelt.

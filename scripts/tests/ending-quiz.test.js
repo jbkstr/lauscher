@@ -1,4 +1,4 @@
-// Letzten Akkord heraushören (js/ending-quiz.js): Phrasen, Angebot, Ablauf, Abbruch und Rückkehr.
+// In der Zugabe selbst heraushören (js/ending-quiz.js): letzter Akkord und erste Terz, Phrasen, Angebot, Ablauf, Abbruch und Rückkehr.
 "use strict";
 
 const { installAudioSpy } = require("./lib/audio-spy.js");
@@ -9,6 +9,7 @@ module.exports = t => {
   t.suite("ending-quiz");
   const opts = { tier: "standard", lex: ["encoreSession", "encoreFromPath", "encoreTopic", "encoreIndex", "_modalA11yOpenName", "_modalReturnFocusEl"] };
   const phrases = getLex("ENDING_PHRASES");
+  const openings = getLex("OPENING_PHRASES");
   const noteToMidi = getLex("noteToMidi");
   const pitchClass = note => ((note % 12) + 12) % 12;
   const plain = value => JSON.parse(JSON.stringify(value));
@@ -77,25 +78,70 @@ module.exports = t => {
     }
   });
 
+  t.test("Melodieanfänge: beide Fassungen sind bis auf den zweiten Melodieton gleich, sonst kommt keine der Terzen vor", { tier: "fast" }, () => {
+    for (const phrase of openings) {
+      const major = plain(sb.buildOpeningPhrase(phrase, "major"));
+      const minor = plain(sb.buildOpeningPhrase(phrase, "minor"));
+      const without = events => events.map(event => event.isAsked ? { ...event, notes: 0 } : event);
+      assert.deepEqual(without(major), without(minor), phrase.id);
+      assert.deepEqual(major.filter(e => e.isAsked).map(e => e.notes), [[phrase.root + 4]], phrase.id);
+      assert.deepEqual(minor.filter(e => e.isAsked).map(e => e.notes), [[phrase.root + 3]], phrase.id);
+      for (const event of major.filter(e => !e.isAsked)) for (const note of event.notes) {
+        assert.ok(![3, 4].includes(pitchClass(note - phrase.root)), `${phrase.id}: Ton ${note} gehört zu einer der beiden Terzen`);
+      }
+      // Bis die Terz verklingt, liegt nur eine leere Quinte darunter
+      const asked = major.find(e => e.isAsked);
+      const under = major.filter(e => !e.isAsked && e.at < asked.at + asked.dur).flatMap(e => e.notes.map(n => pitchClass(n - phrase.root)));
+      assert.ok(under.every(pc => pc === 0 || pc === 7), `${phrase.id}: ${under}`);
+      const start = plain(sb.buildOpeningStart(phrase, "minor"));
+      assert.ok(start.every(e => e.at + e.dur <= asked.at + Math.max(asked.dur, 1.1) + 1e-9), `${phrase.id}: Der Anfang endet gemeinsam`);
+      assert.deepEqual(start.filter(e => e.isAsked).map(e => e.notes), [[phrase.root + 3]]);
+    }
+  });
+
+  t.test("Melodieanfänge: Lage, Länge und Überschneidungen bleiben spielbar, jeder beginnt auf einem eigenen Ton", { tier: "fast" }, () => {
+    assert.ok(openings.length >= 6 && openings.length <= 8);
+    assert.equal(new Set([...phrases, ...openings].map(p => p.id)).size, phrases.length + openings.length);
+    assert.equal(new Set(openings.map(p => pitchClass(p.root))).size, openings.length);
+    const seconds = phrase => phrase.beat * phrase.third[1];
+    for (const phrase of openings) for (const quality of ["major", "minor"]) {
+      const events = sb.buildOpeningPhrase(phrase, quality);
+      const end = Math.max(...events.map(e => e.at + e.dur));
+      assert.ok(end >= 4.5 && end <= 6.5, `${phrase.id}: ${end.toFixed(2)} s`);
+      assert.ok(seconds(phrase) >= .4, `${phrase.id}: Die Terz klingt ${seconds(phrase)} s`);
+      const busy = new Map();
+      for (const event of events) for (const note of event.notes) {
+        assert.ok(note >= 40 && note <= 84, `${phrase.id}: Ton ${note}`);
+        assert.ok((busy.get(note) ?? -1) <= event.at + 1e-9, `${phrase.id}: Ton ${note} schlägt bei ${event.at} neu an, während er klingt`);
+        busy.set(note, event.at + event.dur);
+      }
+      const tune = [[...phrase.first, 0], [...phrase.third, quality === "major" ? 4 : 3], ...phrase.melody];
+      tune.reduce((prev, next) => {
+        assert.ok(Math.abs(next[2] - prev[2]) <= 12 && prev[0] + prev[1] <= next[0] + 1e-9, `${phrase.id}: Melodie bei Schlag ${next[0]}`);
+        return next;
+      });
+    }
+  });
+
   t.test("Auswahl: erst alle Phrasen, dann neu gemischt, nie zweimal hintereinander. Die Lösung hängt nicht am Stück", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     sb.playEndingPhrase = () => {};
-    for (const seed of [1, 2, 3, 4, 5]) {
+    for (const [topic, list] of [["majorMinor", phrases], ["minorMajorThird", openings]]) for (const seed of [1, 2, 3, 4, 5]) {
       const rng = createRng(seed);
       Math.random = () => rng();
       state.endingPhrasesHeard = [];
       const count = 800;
       const drawn = Array.from({ length: count }, () => {
-        sb.startEndingQuestion();
+        sb.startEndingQuestion(topic);
         return [state.endingQuiz.phrase.id, state.endingQuiz.quality];
       });
-      assert.equal(new Set(drawn.slice(0, phrases.length).map(([id]) => id)).size, phrases.length);
+      assert.equal(new Set(drawn.slice(0, list.length).map(([id]) => id)).size, list.length);
       drawn.reduce((prev, next) => { assert.notEqual(prev[0], next[0]); return next; });
       const major = drawn.filter(([, quality]) => quality === "major").length / count;
       assert.ok(Math.abs(major - .5) < .08, `Startwert ${seed}: Dur ${major}`);
       const repeats = drawn.filter((d, i) => i && d[1] === drawn[i - 1][1]).length / (count - 1);
       assert.ok(Math.abs(repeats - .5) < .08, `Startwert ${seed}: Wiederholung ${repeats}`);
-      for (const { id } of phrases) {
+      for (const { id } of list) {
         const own = drawn.filter(d => d[0] === id);
         const share = own.filter(d => d[1] === "major").length / own.length;
         assert.ok(share > .25 && share < .75, `Startwert ${seed}, ${id}: Dur ${share}`);
@@ -130,24 +176,30 @@ module.exports = t => {
     engine.getRawAudioContext = () => ({ get currentTime() { return ctx.clock.now() / 1000; } });
     const real = sb.getLearningPathStepStatus;
     sb.getLearningPathStepStatus = (step, ...rest) =>
-      step.mode === "interval-chords" && step.level === 1 ? (unlocked ? "done" : "started") : real(step, ...rest);
+      ["interval-chords:1", "interval-melodic:11"].includes(`${step.mode}:${step.level}`) ? (unlocked ? "done" : "started") : real(step, ...rest);
     const hidden = name => dom.el(name).classList.contains("hidden");
     const steps = () => spy.calls.filter(c => c.name === "playStep");
     return { state, timers, dom, el: dom.el, engine, spy, hidden, steps };
   }
 
-  t.test("Angebot: erst nach den gleichzeitigen Dreiklängen auf Stufe 1, nur bei Dur und Moll, nie in Prüfungen", opts, ctx => {
+  t.test("Angebot: erst nach dem passenden Übungsschritt, je Thema einzeln, nie in Prüfungen", opts, ctx => {
     const locked = setup(ctx, { unlocked: false });
-    sb.renderMusicalEncore(true, "majorMinor");
-    assert.equal(locked.hidden("encoreQuizBtn"), true);
-    sb.openEndingQuiz();
-    assert.ok(!locked.state.endingQuiz);
+    for (const topic of ["majorMinor", "minorMajorThird"]) {
+      sb.renderMusicalEncore(true, topic);
+      assert.equal(locked.hidden("encoreQuizBtn"), true);
+      sb.openEndingQuiz();
+      assert.ok(!locked.state.endingQuiz);
+    }
 
     const env = setup(ctx);
     sb.renderMusicalEncore(true, "majorMinor");
     assert.equal(env.hidden("encoreQuizBtn"), false);
     sb.renderMusicalEncore(true, "minorMajorThird");
-    assert.equal(env.hidden("encoreQuizBtn"), true);
+    assert.equal(env.hidden("encoreQuizBtn"), false);
+    sb.getLearningPathStepStatus = step => step.mode === "interval-chords" ? "done" : "started";
+    sb.renderMusicalEncore(true, "minorMajorThird");
+    assert.equal(env.hidden("encoreQuizBtn"), true, "Dreiklänge schalten die Terzen nicht frei");
+    sb.getLearningPathStepStatus = () => "done";
     env.state.exam = { active: true };
     sb.openEndingQuiz();
     assert.ok(!env.state.endingQuiz);
@@ -156,19 +208,19 @@ module.exports = t => {
   t.test("Angebot: der Schritt zählt auch über eine höhere Stufe und den Kurztest", opts, ctx => {
     const state = ctx.resetAppState();
     const key = "interval-chords:1";
-    assert.equal(sb.isEndingQuizUnlocked(), false);
+    assert.equal(sb.isEndingQuizUnlocked("majorMinor"), false);
     const real = sb.getPracticeNodeStatus;
     sb.getPracticeNodeStatus = k => k === key ? "started" : real(k);
-    assert.equal(sb.isEndingQuizUnlocked(), false, "angefangen reicht nicht");
+    assert.equal(sb.isEndingQuizUnlocked("majorMinor"), false, "angefangen reicht nicht");
     sb.getPracticeNodeStatus = k => k === key ? "mastered" : real(k);
-    assert.equal(sb.isEndingQuizUnlocked(), true);
+    assert.equal(sb.isEndingQuizUnlocked("majorMinor"), true);
     sb.getPracticeNodeStatus = real;
     sb.isPathCheckPassed = k => k === key;
-    assert.equal(sb.isEndingQuizUnlocked(), true);
+    assert.equal(sb.isEndingQuizUnlocked("majorMinor"), true);
     sb.isPathCheckPassed = () => false;
     state.profile.levelStats = { "interval-chords:2": {} };
     sb.getPracticeNodeStatus = k => k === "interval-chords:2" ? "mastered" : null;
-    assert.equal(sb.isEndingQuizUnlocked(), true);
+    assert.equal(sb.isEndingQuizUnlocked("majorMinor"), true);
   });
 
   t.test("Ablauf: Antworten erst nach dem letzten Akkord, vorher nichts verraten, danach Schluss, Vergleich, Terz und ganze Phrase", opts, ctx => {
@@ -225,6 +277,47 @@ module.exports = t => {
     assert.equal(el("endingQuizMajor").disabled, true);
     assert.equal(JSON.stringify(state.profile), profile, "nichts im Profil");
     assert.equal(JSON.stringify(state.settings), settings);
+  });
+
+  t.test("Ablauf bei den Terzen: Antworten ab dem zweiten Ton, vorher nichts verraten, danach Anfang, Vergleich und ganze Phrase", opts, ctx => {
+    const { state, timers, el, hidden, steps, spy } = setup(ctx);
+    const profile = JSON.stringify([state.profile, state.settings]);
+    for (let round = 0; round < openings.length; round++) {
+      sb.renderMusicalEncore(true, "minorMajorThird");
+      sb.openEndingQuiz();
+      const quiz = state.endingQuiz;
+      assert.equal(quiz.topic, "minorMajorThird");
+      assert.equal(el("dailyRoundHeading").textContent, "Kleine oder große Terz?");
+      assert.match(el("endingQuizHeading").textContent, /^Beginnt die Melodie/);
+      assert.equal(el("endingQuizSound").textContent, "");
+      timers.advance(quiz.phrase.third[0] * quiz.phrase.beat * 1000 - 50);
+      assert.equal(el("endingQuizMinor").disabled, true);
+      timers.advance(400);
+      assert.equal(el("endingQuizMinor").disabled, false);
+      const wrong = quiz.quality === "major" ? "minor" : "major";
+      sb.answerEndingQuiz(wrong);
+      assert.equal(sb.isMusicalEncorePlaying(), false);
+      assert.equal(hidden("endingQuizReveal"), false);
+      assert.equal(el("endingQuizRevealLabel").textContent, "Dieses Intervall");
+      assert.equal(el("endingQuizRevealValue").textContent, quiz.quality === "major" ? "Große Terz" : "Kleine Terz");
+      const { root } = quiz.phrase;
+      for (const [button, expected, status] of [
+        ["endingQuizPlayMajor", sb.buildOpeningStart(quiz.phrase, "major").map(e => e.notes), /großer Terz/],
+        ["endingQuizPlayMinor", sb.buildOpeningStart(quiz.phrase, "minor").map(e => e.notes), /kleiner Terz/],
+        ["endingQuizDifference", [[root], [root + 4], [root], [root + 3]], /Zuerst die große/],
+        ["endingQuizAgain", sb.buildOpeningPhrase(quiz.phrase, quiz.quality).map(e => e.notes), /^$/]
+      ]) {
+        spy.reset();
+        el(button).click();
+        assert.match(el("endingQuizSound").textContent, status);
+        timers.advance(12000);
+        assert.deepEqual(plain(steps().map(c => c.args[0].map(noteToMidi))), plain(expected), `${quiz.phrase.id} ${button}`);
+        assert.equal(sb.isMusicalEncorePlaying(), false);
+      }
+      el("endingQuizNext").click();
+      assert.equal(state.endingQuiz.topic, "minorMajorThird", "das Thema bleibt");
+    }
+    assert.equal(JSON.stringify([state.profile, state.settings]), profile);
   });
 
   t.test("Überspringen und Wiederholen: neue Phrase ohne Antwort, nach dem ersten Hören bleibt die Antwort frei", opts, ctx => {

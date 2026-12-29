@@ -591,41 +591,51 @@
         ]
       });
     });
-    modal("paths:day-end", "modals", "pathDayEndBackdrop", () => {
+    for (const [id, pathId] of [["day-end", "songs-by-ear"], ["day-end-theory", "theory-ear-1"]]) modal(`paths:${id}`, "modals", "pathDayEndBackdrop", () => {
+      const run = B.state.learningPathRun;
+      B.state.learningPathRun = { pathId };
       w.renderPathDayEnd();
+      B.state.learningPathRun = run;
       w.setModalVisibility("pathDayEnd");
     });
     // Hörhilfe: Vergleich, Aufgabe, danebengelegen und richtig nach der letzten Aufgabe
     const listeningAid = (id, aid) => modal(`listening-aid:${id}`, "modals", "listeningAidBackdrop", () => {
-      B.state.listeningAid = { ex: null, spot: null, baseMidi: 60, rootMidi: 60, index: 0, quality: "minor", answer: null, sound: null, status: "", ...aid };
+      B.state.listeningAid = { ex: null, spot: null, baseMidi: 60, rootMidi: 60, kind: "majorMinor", index: 0, target: "min", answer: null, sound: null, status: "", ...aid };
       w.renderListeningAid(B.state.listeningAid);
       w.setModalVisibility("listeningAid");
     });
     listeningAid("compare", { phase: "compare", status: w.tr("Zuerst Dur, dann Moll.", "First major, then minor.") });
     listeningAid("task", { phase: "task", index: 1 });
-    listeningAid("missed", { phase: "answered", index: 1, answer: "major" });
-    listeningAid("done", { phase: "answered", index: 3, answer: "minor" });
+    listeningAid("missed", { phase: "answered", index: 1, answer: "maj" });
+    listeningAid("done", { phase: "answered", index: 3, answer: "min" });
+    listeningAid("fifth-compare", { kind: "fourthFifth", phase: "compare", status: "…" });
+    listeningAid("fifth-task", { kind: "fourthFifth", phase: "task", index: 1, target: "P4" });
+    listeningAid("fifth-missed", { kind: "fourthFifth", phase: "answered", index: 1, target: "P4", answer: "P5" });
     modal("daily-round:encore", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "majorMinor");
     });
-    // Letzten Akkord heraushören: Zugabe mit Angebot, Frage, danebengelegen und richtig
+    // Letzten Akkord und erste Terz heraushören: Zugabe mit Angebot, Frage, danebengelegen und richtig
     const endingQuiz = (id, quiz) => modal(`daily-round:ending-${id}`, "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
-      w.renderMusicalEncore(id === "missed", "majorMinor");
+      const topic = id.startsWith("thirds-") ? "minorMajorThird" : "majorMinor";
+      w.renderMusicalEncore(id.endsWith("missed"), topic);
       if (!quiz) {
         w.document.getElementById("encoreQuizBtn").classList.remove("hidden");
         w.showDailyRoundPane("encore");
         return;
       }
       w.showDailyRoundPane("ending");
-      B.state.endingQuiz = { quality: "minor", answer: null, heard: true, ...quiz, status: quiz.status?.() || "" };
+      B.state.endingQuiz = { topic, quality: "minor", answer: null, heard: true, ...quiz, status: quiz.status?.() || "" };
       w.renderEndingQuiz();
     });
     endingQuiz("offer", null);
     endingQuiz("task", { heard: false });
     endingQuiz("missed", { answer: "major", status: () => w.tr("Die Terz sinkt um einen Halbton.", "The third drops by a semitone.") });
     endingQuiz("done", { answer: "minor", status: () => w.tr("Bitte schalte den Ton und ein Akkordinstrument im Mixer ein.", "Please turn on sound and a chord instrument in the mixer.") });
+    endingQuiz("thirds-offer", null);
+    endingQuiz("thirds-task", {});
+    endingQuiz("thirds-missed", { answer: "major", status: () => w.tr("Zuerst die große, dann die kleine Terz vom selben Ausgangston.", "First the major third, then the minor third from the same starting note.") });
     modal("daily-round:encore-thirds", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "minorMajorThird");

@@ -1295,13 +1295,18 @@ function clearLearningPathRun() {
   state.pathNextHint = null;
 }
 
-// Pilot nur im regulären Pfadschritt. Das Profil und die Wertung bleiben unverändert.
+// Nur im regulären Pfadschritt. Das Profil und die Wertung bleiben unverändert.
 const PATH_DAY_END_ENABLED = true;
+// Hörschritte mit dem Hinweis auf den zweiten Übungstag. Übungen mit eigener Auflösung (Diktate, Klopfen) erreichen ihn nicht.
+const PATH_DAY_END_STEPS = Object.freeze({
+  "songs-by-ear": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`],
+  "theory-ear-1": ["rhythm-meter:1", "interval-melodic:1", "interval-melodic:2", "interval-melodic:7", "interval-melodic:11"]
+});
 
-/** Läuft gerade der Einstieg „Dur oder Moll“ als regulärer Schritt von „Songs nach Gehör“, mit Fortschrittshinweisen? */
-function isSongsByEarEntryRun() {
+/** Läuft gerade einer dieser Schritte ({ pfad: [schritt, …] }) regulär im Lernpfad, mit Fortschrittshinweisen? */
+function isLearningPathStepRun(stepsByPath) {
   const run = state.learningPathRun;
-  return run?.pathId === "songs-by-ear" && run.stepKey === `chord-arp-up:${CHORD_ENTRY_LEVEL}`
+  return Boolean(stepsByPath[run?.pathId]?.includes(run.stepKey))
     && state.currentView === "exercise" && isProgressHintsEnabled()
     && !state.listenOnly?.active && !state.focusDrill && Boolean(getCurrentLearningPathRunEntry());
 }
@@ -1313,7 +1318,7 @@ function isExerciseNoticeVisible() {
 }
 
 function shouldOfferPathDayEnd() {
-  if (!PATH_DAY_END_ENABLED || state.pathDayEndShown || !isSongsByEarEntryRun()) return false;
+  if (!PATH_DAY_END_ENABLED || state.pathDayEndShown || !isLearningPathStepRun(PATH_DAY_END_STEPS)) return false;
   const { entry } = getCurrentLearningPathRunEntry();
   if (getLearningPathStepStatus(entry.step) !== "started") return false;
   const stats = getPracticeNodeStats(state.learningPathRun.stepKey);
@@ -1323,7 +1328,9 @@ function shouldOfferPathDayEnd() {
 
 function renderPathDayEnd() {
   rotateMascotSlot("pathDayEndMascot", "happy", { slot: "break", animate: false });
-  document.getElementById("pathDayEndTitle").textContent = tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!");
+  document.getElementById("pathDayEndTitle").textContent = state.learningPathRun?.pathId === "songs-by-ear"
+    ? tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!")
+    : tr("Bravo!", "Great job!");
   document.getElementById("pathDayEndBody").textContent = tr(
     "Für das Häkchen fehlt dir noch ein zweiter Übungstag.",
     "You need a second day of practice to earn the checkmark."

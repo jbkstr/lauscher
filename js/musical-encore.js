@@ -184,7 +184,7 @@ function renderMusicalEncore(fromPath, topic = "majorMinor") {
     : tr("Nur ein Ton ändert sich. Welcher Schluss gefällt dir besser?", "Just one note changes. Which ending do you prefer?");
   const quizBtn = document.getElementById("encoreQuizBtn");
   quizBtn.textContent = tr("▶ Jetzt selbst probieren", "▶ Try it myself");
-  quizBtn.classList.toggle("hidden", isThirds || !isEndingQuizUnlocked());
+  quizBtn.classList.toggle("hidden", !isEndingQuizUnlocked(encoreTopic));
   document.getElementById("encoreBack").classList.toggle("hidden", fromPath);
   document.getElementById("encoreBack").textContent = tr("Zurück zum Rückblick", "Back to recap");
   document.getElementById("encoreDone").textContent = fromPath

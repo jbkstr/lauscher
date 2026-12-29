@@ -933,7 +933,7 @@ function showDailyRoundPane(pane) {
         ? tr("Zwei Melodieanfänge", "Two melody openings")
         : tr("Zwei Schlüsse", "Two endings");
     } else if (pane === "ending") {
-      heading.textContent = tr("Dur oder Moll?", "Major or minor?");
+      heading.textContent = ENCORE_QUIZZES[encoreTopic].heading();
     } else if (pane === "pause") {
       heading.textContent = getListeningPauseHeading();
     } else if (pane === "summary" || pane === "closing") {

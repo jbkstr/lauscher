@@ -360,9 +360,10 @@ function cancelFocusDrill() {
   showLevelChangesToast(drill);
 }
 
-/** „Vergleichen“ bei „Gerade knifflig“: Für Dur und Moll am Einstieg kommt zuerst die Hörhilfe (js/listening-aid.js) */
+/** „Vergleichen“ bei „Gerade knifflig“: Für Dur und Moll am Einstieg sowie Quarte und Quinte kommt zuerst die Hörhilfe (js/listening-aid.js) */
 function openTrickySpot(spot) {
-  if (isListeningAidSpot(spot) && openListeningAid({ spot })) return true;
+  const kind = getListeningAidForSpot(spot);
+  if (kind && openListeningAid({ kind, spot })) return true;
   return startFocusDrill(spot);
 }
 

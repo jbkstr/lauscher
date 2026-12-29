@@ -17,10 +17,10 @@ class AppState {
     this.exerciseReturnView = "home";
     this.pathDayEndShown = false; // nur bis zum nächsten App-Start
     this.pathDayEnd = null;
-    this.listeningAidShown = false; // Hörhilfe (js/listening-aid.js), nur bis zum nächsten App-Start
-    this.listeningAidLog = [];      // letzte Aufgaben im Dur/Moll-Einstieg: true = zuerst verwechselt
+    this.listeningAidShown = {};   // Hörhilfe (js/listening-aid.js) je Paar, nur bis zum nächsten App-Start
+    this.listeningAidLog = {};     // je Paar die letzten Aufgaben dazu: true = zuerst verwechselt
     this.listeningAid = null;
-    this.endingQuiz = null;        // Letzten Akkord heraushören (js/ending-quiz.js)
+    this.endingQuiz = null;        // In der Zugabe selbst heraushören (js/ending-quiz.js)
     this.endingPhrasesHeard = [];  // Phrasen, die seit dem App-Start schon dran waren
     this.pathNextHint = null; // „Schritt geschafft“ mit „Weiter“, siehe repeatLearningPathNextHint
 

@@ -426,6 +426,32 @@ module.exports = (t) => {
     }
   });
 
+  // Aufgabenprüfung zu Quarte und Quinte: „Intervalle bis zur Quinte“ in „Musiklehre & Gehör · Grundstufe“
+  t.test("Intervalle bis zur Quinte: Lösung aus den Tönen eindeutig, gleich häufig, unabhängig vom Ausgangston", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const noteToMidi = getLex("noteToMidi");
+    setModeLevel(state, "interval-melodic", 11);
+    const bySemitones = { 1: "m2", 2: "M2", 3: "m3", 4: "M3", 5: "P4", 7: "P5" };
+    const count = 2400;
+    const near = (hits, n, expected, label) => assert.ok(
+      Math.abs(hits / n - expected) < 4 * Math.sqrt(expected * (1 - expected) / n), `${label}: ${hits} von ${n} (Seed ${ctx.seed})`);
+    const drawn = Array.from({ length: count }, (_, i) => {
+      const ex = generate(`interval-melodic L11 #${i}`);
+      const [low, high] = ex.targetItem.notes.map(noteToMidi);
+      assert.strictEqual(bySemitones[high - low], ex.targetItem.key);
+      assert.strictEqual([...ex.choices].sort().join(), "M2,M3,P4,P5,m2,m3");
+      assert.ok(low >= 53 && low <= 64, `Lage ${low}`);
+      return { key: ex.targetItem.key, low };
+    });
+    for (const key of Object.values(bySemitones)) near(drawn.filter(d => d.key === key).length, count, 1 / 6, key);
+    near(drawn.filter((d, i) => i && d.key === drawn[i - 1].key).length, count, 1 / 6, "direkte Wiederholung");
+    const pair = drawn.filter(d => d.key === "P4" || d.key === "P5");
+    for (let low = 53; low <= 64; low++) {
+      const here = pair.filter(d => d.low === low);
+      near(here.filter(d => d.key === "P4").length, here.length, 0.5, `Quarte auf ${low}`);
+    }
+  });
+
   t.test("Dur oder Moll: Wiederholung von Fehlern lohnt keine feste Strategie, und in Prüfungen wirkt sie nicht", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     const noteAnswer = getLex("noteSessionReviewAnswer");
