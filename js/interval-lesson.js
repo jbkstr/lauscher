@@ -197,7 +197,7 @@ function getIntervalLessonView(lesson) {
       grid: buildIntervalLessonGrid(step.keys, { attr: "data-lesson-play" }),
       actions: [
         skip,
-        { label: tr("▶ Jetzt selbst probieren", "▶ Try it myself"), cls: primary, onClick: () => startIntervalLessonTask() },
+        { label: tr("▶ Jetzt selbst probieren", "▶ Try it myself"), cls: primary, onClick: () => startIntervalLessonTask() },
         lesson.autoOffered && lesson.step === 0 && {
           label: tr("Nicht mehr automatisch zeigen", "Don’t show automatically"), cls: "ex-tutorial-btn is-ghost", slot: "meta",
           onClick: () => {
@@ -232,7 +232,7 @@ function getIntervalLessonView(lesson) {
     }),
     actions: [
       isRight ? !isLast && skip : { label: tr("Noch ein Beispiel", "One more example"), cls: secondary, onClick: () => startIntervalLessonTask({ extra: true }) },
-      { label: isLast ? tr("▶ Aufgabe 1 starten", "▶ Start task 1") : tr("Weiter →", "Next →"), cls: primary, onClick: () => continueIntervalLesson() }
+      { label: isLast ? tr("▶ Aufgabe 1 starten", "▶ Start task 1") : tr("Weiter →", "Next →"), cls: primary, onClick: () => continueIntervalLesson() }
     ]
   };
 }
