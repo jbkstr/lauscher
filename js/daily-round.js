@@ -913,6 +913,10 @@ function renderDailyRoundMascot(mood) {
 function showDailyRoundPane(pane) {
   document.getElementById("encorePane")?.classList.toggle("hidden", pane !== "encore");
   if (pane !== "encore") stopMusicalEncore();
+  document.getElementById("endingQuizPane")?.classList.toggle("hidden", pane !== "ending");
+  // Mit dem Angebot zum Selbsthören braucht die Zugabe den Platz des Maskottchens
+  document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-encore-quiz",
+    pane === "encore" && !document.getElementById("encoreQuizBtn").classList.contains("hidden"));
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-start-pane", pane === "start");
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-closing-pane", pane === "closing");
   document.getElementById("closingMusicPane")?.classList.toggle("hidden", pane !== "closing");
@@ -928,6 +932,8 @@ function showDailyRoundPane(pane) {
       heading.textContent = typeof encoreTopic !== "undefined" && encoreTopic === "minorMajorThird"
         ? tr("Zwei Melodieanfänge", "Two melody openings")
         : tr("Zwei Schlüsse", "Two endings");
+    } else if (pane === "ending") {
+      heading.textContent = tr("Dur oder Moll?", "Major or minor?");
     } else if (pane === "pause") {
       heading.textContent = getListeningPauseHeading();
     } else if (pane === "summary" || pane === "closing") {
@@ -1112,6 +1118,7 @@ function initDailyRound() {
     try { localStorage.removeItem(key); } catch (_) {}
   }
   initMusicalEncore();
+  initEndingQuiz();
   initListeningPause();
   document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());
   document.querySelectorAll("[data-daily-round-length]").forEach(btn => {

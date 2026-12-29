@@ -21,6 +21,7 @@ const ENCORE_THIRD_PIECES = [
 let encoreTopic = "majorMinor";
 let encoreIndex = 0;
 let encoreSession = null;
+let encoreFromPath = false;
 
 function getEncorePieces(topic = encoreTopic) {
   return topic === "minorMajorThird" ? ENCORE_THIRD_PIECES : ENCORE_PIECES;
@@ -38,11 +39,11 @@ function isMusicalEncorePlaying() {
 
 function stopMusicalEncore() {
   if (!encoreSession) return;
-  clearTimeout(encoreSession.timer);
+  const { timer, setStatus } = encoreSession;
+  clearTimeout(timer);
   encoreSession = null;
   audioEngine.stopPlayback();
-  const status = document.getElementById("encoreStatus");
-  if (status) status.textContent = "";
+  setStatus("");
 }
 
 function buildEncoreEvents(piece, choice, topic = "majorMinor") {
@@ -86,57 +87,71 @@ function buildEncoreEvents(piece, choice, topic = "majorMinor") {
   return events.sort((a, b) => a.at - b.at);
 }
 
-async function playMusicalEncore(choice) {
+/**
+ * Spielt Ereignisse ({ at, dur, notes, velocity, level? }) für Zugabe und Schlussfrage (js/ending-quiz.js).
+ * setStatus bekommt den Text, sobald der Klang beginnt, danach "" oder den Grund, warum nichts zu hören ist.
+ * onEvent meldet jedes Ereignis, wenn es zu hören ist.
+ */
+async function playEncoreEvents(events, { setStatus, text = "", onEvent = null }) {
   stopMusicalEncore();
-  const status = document.getElementById("encoreStatus");
-  const topic = encoreTopic;
-  const pieces = getEncorePieces(topic);
-  const session = encoreSession = {};
+  const session = encoreSession = { setStatus };
   try {
     prepareAudioNonBlocking();
     if (!audioEngine.isInitialized) await ensureAudioReady();
     if (session !== encoreSession) return;
     if (state.master.muted || !state.master.volume || !audioEngine.getActiveChordStems().length) {
       encoreSession = null;
-      status.textContent = tr("Bitte schalte den Ton und ein Akkordinstrument im Mixer ein.", "Please turn on sound and a chord instrument in the mixer.");
+      setStatus(tr("Bitte schalte den Ton und ein Akkordinstrument im Mixer ein.", "Please turn on sound and a chord instrument in the mixer."));
       return;
     }
     audioEngine.stopPlayback();
     const clock = audioEngine.getRawAudioContext();
     const start = clock.currentTime + audioEngine.getScheduleLookaheadSec();
-    const events = buildEncoreEvents(pieces[encoreIndex % pieces.length], choice, topic);
     // Nur kurz vorausplanen. So bleiben alle Stimmen bis zum Abbruch stoppbar.
     let index = 0;
+    let heard = 0;
     const schedule = () => {
       if (session !== encoreSession) return;
+      while (onEvent && heard < index && start + events[heard].at <= clock.currentTime) onEvent(events[heard++]);
       while (index < events.length && start + events[index].at <= clock.currentTime + .25) {
         const event = events[index++];
         audioEngine.playStep(event.notes.map(n => midiToNote(n)), event.dur, null, "encore",
-          { atTime: start + event.at, exactVoices: true, velocity: event.velocity });
+          { atTime: start + event.at, exactVoices: true, velocity: event.velocity, level: event.level });
       }
       const last = events[events.length - 1];
-      session.timer = index < events.length
+      session.timer = index < events.length || (onEvent && heard < events.length)
         ? setTimeout(schedule, 80)
         : setTimeout(stopMusicalEncore, (start + last.at + last.dur + 1.2 - clock.currentTime) * 1000);
     };
     schedule();
-    if (topic === "minorMajorThird") {
-      status.textContent = choice === "thirds"
-        ? tr("Zuerst die große, dann die kleine Terz vom selben Ausgangston.", "First the major third, then the minor third from the same starting note.")
-        : choice === "both" ? tr("Zuerst große, dann kleine Terz.", "First major third, then minor third.")
-        : choice === "major" ? tr("Anfang mit großer Terz", "Opening with a major third")
-        : tr("Anfang mit kleiner Terz", "Opening with a minor third");
-    } else {
-      status.textContent = choice === "thirds"
-        ? tr("Die Terz sinkt um einen Halbton.", "The third drops by a semitone.")
-        : choice === "both" ? tr("Zuerst Dur, dann Moll.", "First major, then minor.")
-        : choice === "major" ? tr("Schluss in Dur", "Major ending") : tr("Schluss in Moll", "Minor ending");
-    }
+    setStatus(text);
   } catch (_) {
     if (session !== encoreSession) return;
     stopMusicalEncore();
-    status.textContent = tr("Bitte starte die Wiedergabe erneut.", "Please try playing again.");
+    setStatus(tr("Bitte starte die Wiedergabe erneut.", "Please try playing again."));
   }
+}
+
+function getEncoreStatusText(choice, topic) {
+  if (topic === "minorMajorThird") {
+    return choice === "thirds"
+      ? tr("Zuerst die große, dann die kleine Terz vom selben Ausgangston.", "First the major third, then the minor third from the same starting note.")
+      : choice === "both" ? tr("Zuerst große, dann kleine Terz.", "First major third, then minor third.")
+      : choice === "major" ? tr("Anfang mit großer Terz", "Opening with a major third")
+      : tr("Anfang mit kleiner Terz", "Opening with a minor third");
+  }
+  return choice === "thirds"
+    ? tr("Die Terz sinkt um einen Halbton.", "The third drops by a semitone.")
+    : choice === "both" ? tr("Zuerst Dur, dann Moll.", "First major, then minor.")
+    : choice === "major" ? tr("Schluss in Dur", "Major ending") : tr("Schluss in Moll", "Minor ending");
+}
+
+function playMusicalEncore(choice) {
+  const pieces = getEncorePieces();
+  return playEncoreEvents(buildEncoreEvents(pieces[encoreIndex % pieces.length], choice, encoreTopic), {
+    setStatus: text => { document.getElementById("encoreStatus").textContent = text; },
+    text: getEncoreStatusText(choice, encoreTopic)
+  });
 }
 
 function openMusicalEncore(fromPath, topic = "majorMinor") {
@@ -148,6 +163,7 @@ function openMusicalEncore(fromPath, topic = "majorMinor") {
 function renderMusicalEncore(fromPath, topic = "majorMinor") {
   encoreTopic = topic === "minorMajorThird" ? "minorMajorThird" : "majorMinor";
   encoreIndex = 0;
+  encoreFromPath = Boolean(fromPath);
   const pane = document.getElementById("encorePane");
   const isThirds = encoreTopic === "minorMajorThird";
   const labels = isThirds
@@ -166,6 +182,9 @@ function renderMusicalEncore(fromPath, topic = "majorMinor") {
   document.getElementById("encorePrompt").textContent = isThirds
     ? tr("Nur der zweite Ton ändert sich. Welcher Anfang gefällt dir besser?", "Just the second note changes. Which opening do you prefer?")
     : tr("Nur ein Ton ändert sich. Welcher Schluss gefällt dir besser?", "Just one note changes. Which ending do you prefer?");
+  const quizBtn = document.getElementById("encoreQuizBtn");
+  quizBtn.textContent = tr("▶ Jetzt selbst probieren", "▶ Try it myself");
+  quizBtn.classList.toggle("hidden", isThirds || !isEndingQuizUnlocked());
   document.getElementById("encoreBack").classList.toggle("hidden", fromPath);
   document.getElementById("encoreBack").textContent = tr("Zurück zum Rückblick", "Back to recap");
   document.getElementById("encoreDone").textContent = fromPath
@@ -176,17 +195,19 @@ function renderMusicalEncore(fromPath, topic = "majorMinor") {
   pane.querySelector("[data-encore]").focus();
 }
 
+function returnFromEncoreToSummary() {
+  stopMusicalEncore();
+  showDailyRoundPane("summary");
+  document.getElementById("dailyRoundEncoreBtn").focus();
+}
+
 function initMusicalEncore() {
   document.getElementById("dailyRoundEncoreBtn")?.addEventListener("click", () => {
     const topic = (typeof _dailyRoundLastSummary !== "undefined" && _dailyRoundLastSummary?.encoreTopic) || "majorMinor";
     openMusicalEncore(false, topic);
   });
   document.getElementById("encoreDone")?.addEventListener("click", () => setModalVisibility(null));
-  document.getElementById("encoreBack")?.addEventListener("click", () => {
-    stopMusicalEncore();
-    showDailyRoundPane("summary");
-    document.getElementById("dailyRoundEncoreBtn").focus();
-  });
+  document.getElementById("encoreBack")?.addEventListener("click", returnFromEncoreToSummary);
   document.querySelectorAll("[data-encore]").forEach(btn => btn.addEventListener("click", () => {
     const choice = btn.dataset.encore;
     const pieces = getEncorePieces();

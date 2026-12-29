@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Hear the last chord for yourself: once the block triads of “Songs by Ear” (level 1) are done, the major/minor encore offers “Try it myself”. Eight newly composed phrases in different keys and styles each end on a major or minor chord, and nothing before it gives the answer away. Afterwards you can compare both endings, hear just the changed third or replay the whole phrase. Nothing is scored or stored.
 - Listening help for major and minor: if you keep mixing them up in the “Songs by Ear” starter, Lauscher offers a voluntary comparison. Hear both chords broken from the same root, then just the first two notes, and try three short tasks on other roots. They don’t count toward your progress, and “Keep practicing” returns to your unchanged exercise. “Tricky right now” on the home screen opens the same comparison before its practice round.
 
 **Improved**

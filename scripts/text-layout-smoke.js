@@ -609,6 +609,23 @@
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "majorMinor");
     });
+    // Letzten Akkord heraushören: Zugabe mit Angebot, Frage, danebengelegen und richtig
+    const endingQuiz = (id, quiz) => modal(`daily-round:ending-${id}`, "modals", "dailyRoundBackdrop", () => {
+      w.setModalVisibility("dailyRound");
+      w.renderMusicalEncore(id === "missed", "majorMinor");
+      if (!quiz) {
+        w.document.getElementById("encoreQuizBtn").classList.remove("hidden");
+        w.showDailyRoundPane("encore");
+        return;
+      }
+      w.showDailyRoundPane("ending");
+      B.state.endingQuiz = { quality: "minor", answer: null, heard: true, ...quiz, status: quiz.status?.() || "" };
+      w.renderEndingQuiz();
+    });
+    endingQuiz("offer", null);
+    endingQuiz("task", { heard: false });
+    endingQuiz("missed", { answer: "major", status: () => w.tr("Die Terz sinkt um einen Halbton.", "The third drops by a semitone.") });
+    endingQuiz("done", { answer: "minor", status: () => w.tr("Bitte schalte den Ton und ein Akkordinstrument im Mixer ein.", "Please turn on sound and a chord instrument in the mixer.") });
     modal("daily-round:encore-thirds", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "minorMajorThird");
