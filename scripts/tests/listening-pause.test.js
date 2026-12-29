@@ -5,7 +5,7 @@
 
 module.exports = (t) => {
   const { assert, sb, getLex } = t;
-  const LEX = { lex: ["listeningPauseHistory", "listeningPause", "listeningWakeLock", "_dailyRoundListenOnly", "_dailyRoundPendingPlan",
+  const LEX = { lex: ["listeningPauseHistory", "listeningPause", "_dailyRoundListenOnly", "_dailyRoundPendingPlan",
     "_dailyRoundLastEndedAt", "_dailyRoundSuppressPlayOnce", "closingMusicHistory", "closingMusicSession", "_roundEndMilestones", "_dailyRoundLastSummary"] };
   const pieces = () => getLex("LISTENING_PAUSES");
   const perform = (piece, seed) => getLex("performListeningPause")(piece, { seed });

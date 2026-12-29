@@ -259,6 +259,7 @@ registerExerciseMode(JAZZ_VOICINGS, {
   play: ({ ex }) => playJazzVoicing(ex, ex.targetVoicing, { prompt: true }),
   playCompare: (ex, diag, side) => playJazzVoicing(ex, ex.voicings.find(v => v.key === diag[side].key)),
   playReference: ex => playJazzVoicing(ex, ex.targetVoicing, { help: true }),
+  listenOnlyReveal: ex => playJazzVoicing(ex, ex.targetVoicing, { help: true }),
   referenceButtonLabel: "",
   render: renderJazzExercise,
   evaluate: evaluateJazzAnswer,

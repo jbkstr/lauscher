@@ -37,6 +37,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 - `instrument-mix.js`: Klangwahl (Mix-Presets im Profil) und wechselndes Instrument je Aufgabe (`getPlaybackMixer`).
 - `state.js`: `AppState`, `state`, `audioEngine`, Theme-/Sprach-/Settings-Sync, `applyPracticeProgressToSettings`.
 - `session-registry.js`: zentrale Audio- & Sitzungs-Registry (`registerAudioSession`, `stopRegisteredAudioSessions`, `hasActiveRegisteredSession`, `getRegisteredAudioSessions`) für Hintergrund-Stopp und PWA-Update-Sperre.
+- `screen-wake.js`: Bildschirm anlassen (`keepScreenAwake(wer, true/false)`, eine Sperre für alle, höchstens eine Stunde) für „Nur hören“ und „Heute nur hören“. Der Tuner hat seine eigene.
 - `achievements.js`: Meilensteine, Titel & Bonus-Themes. Zum Testen: [dev/lauscher-dev-profile.json](../../dev/lauscher-dev-profile.json) über „Profil laden“ schaltet alles frei (nach neuen Meilensteinen `python3 scripts/build-dev-profile.py`).
 - `navigation.js`: Routing (`switchView`), History, Modals (`setModalVisibility`, `MODAL_BACKDROP_IDS`), Popovers (`PILL_POPOVER_PAIRS`, `hasOpenTransientPopover`, `bindOutsideDismiss`), Capacitor-Brücke, Tab-Swipe, Über-/Rechts-Fenster, Startseiten-Zitate.
 - `a11y-focus.js`: Seitenwechsel (Fenstertitel, Fokus am Seitenanfang), Fokus-Wächter beim Neuaufbau, Tasten für Aufklapplisten, Sprunglink, abschaltbare Einzeltasten, `setToggleActive`, `nameWithVisibleText`.

@@ -3,8 +3,8 @@
 // dazu die Abwechslung: Spielweisen pausieren, das zweite Zuhause kommt erst bei vertrauten Intervallen. Der Schluss bleibt ruhig:
 // Nach dem Schlussakkord wird es nie schneller, eine Serie füllt den Klang statt ihn zu beschleunigen, und alles klingt gemeinsam
 // sanft aus. Und der Ablauf nach einer richtigen Antwort: Stille vor der nächsten Aufgabe, höchstens 1,1 s länger als ohne Klang,
-// Tipp geht sofort weiter, Verlassen der Übung lässt nichts nachlaufen, und Prüfung, Nur-Hören, ausgeschalteter oder stummer Ton
-// bleiben wie bisher.
+// Tipp geht sofort weiter, Verlassen der Übung lässt nichts nachlaufen, und Prüfung, ausgeschalteter oder stummer Ton bleiben wie
+// bisher. In „Nur hören“ ist die klingende Antwort die Lösung für alle, die nicht aufs Display schauen.
 "use strict";
 
 const { installAudioSpy } = require("./lib/audio-spy.js");
@@ -384,15 +384,75 @@ module.exports = (t) => {
     assert.equal(other.msUntilNext(), SILENT_ADVANCE_MS);
   });
 
-  t.test("Prüfung und Nur-Hören-Modus bleiben ohne klingende Antwort", LEX, (ctx) => {
+  t.test("Prüfung bleibt ohne klingende Antwort", LEX, (ctx) => {
     const exam = setup(ctx);
     exam.state.exam = { active: true };
     assert.equal(sb.prepareSuccessEcho(exam.state.currentExercise, 0), null);
-    const listen = setup(ctx);
-    listen.state.listenOnly = { ...listen.state.listenOnly, active: true, token: 1 };
-    assert.equal(sb.prepareSuccessEcho(listen.state.currentExercise, 0), null);
-    sb.handleAnswer(listen.state.currentExercise.targetItem.key, null, { fromListenOnly: true });
-    assert.equal(listen.echoCalls().length, 0);
+  });
+
+  /** Löst die Aufgabe wie „Nur hören“ auf. Danach soll msUntilNext() die Zeit bis zur nächsten Aufgabe messen */
+  function setupListenOnlyReveal(ctx, options) {
+    const env = setup(ctx, options);
+    sb.playSequence = async () => {};
+    env.state.listenOnly = { active: true, token: 1, timerId: null, phase: "think" };
+    env.spy.reset();
+    return { ...env, reveal: () => sb.revealListenOnlyAnswer(env.state.listenOnly.token) };
+  }
+
+  t.test("Nur hören: Die Lösung klingt in jeder Übung mit klingender Antwort, danach Ruhe vor der nächsten Aufgabe", LEX, (ctx) => {
+    const modes = [...Object.keys(MODES), "cadence", "cadence-endings", "modulation", "modes-scale", "melody", "phrase-errors",
+      "phrase-features", "rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove"];
+    for (const mode of modes) {
+      const { state, reveal, echoCalls, msUntilNext } = setupListenOnlyReveal(ctx, { mode });
+      const streak = state.streakState?.count || 0;
+      reveal();
+      const calls = echoCalls();
+      assert.ok(calls.length > 0, `${mode}: Lösung bleibt stumm`);
+      assert.equal(state.streakState?.count || 0, streak, `${mode}: zählt nicht`);
+      const lastStart = Math.max(...calls.map(c => c.args[4].atTime)) * 1000 - ctx.clock.now();
+      const ms = msUntilNext(20000);
+      assert.ok(ms < 20000 && ms >= lastStart + getLex("LISTEN_ONLY_SOUND_REST_MS"), `${mode}: nächste Aufgabe nach ${ms} ms, letzter Einsatz ${lastStart} ms`);
+    }
+  });
+
+  t.test("Nur hören: Eigene Intervalle, Intonation und Jazz-Voicings lassen die Lösung auf ihre Art hören", LEX, (ctx) => {
+    for (const mode of ["interval-custom", "intonation", "jazz-voicings"]) {
+      const { state, reveal, spy, msUntilNext } = setupListenOnlyReveal(ctx, { mode });
+      for (const cents of mode === "intonation" ? [0, 20] : [null]) {
+        if (cents !== null) state.currentExercise.cents = cents;
+        spy.reset();
+        reveal();
+        const ms = msUntilNext(20000);
+        assert.ok(spy.soundCalls().length > 0, `${mode} ${cents ?? ""}: Lösung bleibt stumm`);
+        assert.ok(ms > 2000 && ms < 20000, `${mode}: nächste Aufgabe nach ${ms} ms`);
+        state.listenOnly.phase = "think";
+      }
+    }
+  });
+
+  t.test("Nur hören: Tipp überspringt den Nachklang, Beenden lässt nichts nachlaufen, der Schalter gilt auch hier", LEX, (ctx) => {
+    for (const mode of ["interval-melodic", "melody"]) {
+      const env = setupListenOnlyReveal(ctx, { mode });
+      const ex = env.state.currentExercise;
+      env.reveal();
+      env.timers.advance(700);
+      assert.equal(sb.skipSuccessEcho(), true);
+      const next = env.state.currentExercise;
+      assert.notEqual(next, ex, `${mode}: gleich weiter`);
+      env.timers.advance(20000);
+      assert.equal(env.state.currentExercise, next, `${mode}: der alte Timer schaltet nicht noch einmal weiter`);
+      env.state.listenOnly.phase = "think";
+      env.reveal();
+      sb.setListenOnlyMode(false);
+      env.timers.advance(20000);
+      assert.equal(env.state.currentExercise, next, `${mode}: beendet`);
+
+      const off = setupListenOnlyReveal(ctx, { mode });
+      off.state.settings.playCorrectAnswerAudio = false;
+      off.reveal();
+      assert.equal(off.echoCalls().length, 0);
+      assert.ok(off.msUntilNext(5000) < 5000);
+    }
   });
 
   t.test("Ein Tipp geht sofort weiter, ein Doppeltipp nicht; danach läuft nichts nach", LEX, (ctx) => {

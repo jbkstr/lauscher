@@ -143,6 +143,10 @@ function scheduleCorrectAnswerReveal(ex, { isListenOnly, listenOnlyToken, succes
 
   if (successEcho) {
     const echoMs = playSuccessEcho(ex, successEcho, advanceToNextExercise);
+    if (isListenOnly) {
+      scheduleListenOnlyStep(advanceToNextExercise, Math.max(listenOnlyPostRevealMs, echoMs + LISTEN_ONLY_SOUND_REST_MS), listenOnlyToken);
+      return;
+    }
     scheduleSimpleRevealAdvance(audioEngine.playbackId, Math.max(showedIntervalVisual ? 1850 : answerDelayMs, echoMs));
     return;
   }
@@ -176,7 +180,10 @@ function scheduleCorrectAnswerReveal(ex, { isListenOnly, listenOnlyToken, succes
     return;
   }
   if (isListenOnly) {
-    scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
+    // Übungen ohne klingende Antwort können die Lösung auf ihre Art hören lassen
+    const reveal = shouldPlayCorrectAnswerAudio() ? getExerciseModeHandler(ex.type, "listenOnlyReveal") : null;
+    const revealMs = reveal?.(ex) || 0;
+    scheduleListenOnlyStep(advanceToNextExercise, revealMs ? Math.max(listenOnlyPostRevealMs, revealMs + LISTEN_ONLY_SOUND_REST_MS) : listenOnlyPostRevealMs, listenOnlyToken);
     return;
   }
   const defaultDelayMs = ex.type === "notation-meter"
@@ -233,7 +240,7 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
   }
   document.getElementById("stageSubtext").textContent = getPersonalizedCorrectStageSubtext(tr("RICHTIG!", "CORRECT!"));
   document.getElementById("stageMainText").textContent = ex.targetItem.roman || ex.targetItem.symbol;
-  const successEcho = isListenOnly ? null : prepareSuccessEcho(ex, streakRes.count);
+  const successEcho = prepareSuccessEcho(ex, isListenOnly ? 0 : streakRes.count);
   document.getElementById("stageFunctionText").textContent = formatCorrectStageRevealText(ex, successEcho);
   const showedIntervalVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "reveal" }))
     || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "reveal" }));
@@ -1921,6 +1928,7 @@ async function repeatSolfegeTargetTone() {
 const LISTEN_ONLY_REVEAL_DELAY_MS = 2000;
 const LISTEN_ONLY_POST_REVEAL_MS = 1350;
 const LISTEN_ONLY_MULTI_POST_REVEAL_MS = 1800;
+const LISTEN_ONLY_SOUND_REST_MS = 1000;      // Stille nach der hörbaren Lösung: So klingt die nächste Aufgabe auch ohne Blick aufs Display wie ein neuer Anfang
 const LISTEN_ONLY_EQ_FLAT_MS = 2400;
 const LISTEN_ONLY_EQ_BOOST_MS = 2800;
 const LISTEN_ONLY_PROD_REVEAL_DELAY_MS = 2500;
@@ -2020,6 +2028,18 @@ function scheduleNextListenOnlyExercise(delayMs, token) {
   }, delayMs, token);
 }
 
+/** Melodie, Diktat und Nachklopfen: Die Lösung klingt nach, dann kommt die nächste Aufgabe (Tipp auf die Bühne überspringt) */
+function finishListenOnlyReveal(ex, token) {
+  const advance = () => {
+    if (!state.listenOnly?.active || state.listenOnly.token !== token || state.currentExercise !== ex) return;
+    generateExercise();
+    startListenOnlyCycle();
+  };
+  const echo = prepareSuccessEcho(ex);
+  const echoMs = echo ? playSuccessEcho(ex, echo, advance) + LISTEN_ONLY_SOUND_REST_MS : 0;
+  scheduleListenOnlyStep(advance, Math.max(LISTEN_ONLY_MULTI_POST_REVEAL_MS, echoMs), token);
+}
+
 function revealMelodyListenOnly(ex, token) {
   state.listenOnly.phase = "reveal";
   state.melodyCompleted = true;
@@ -2059,7 +2079,7 @@ function revealMelodyListenOnly(ex, token) {
   document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
   updatePlayButtonUI(false);
 
-  scheduleNextListenOnlyExercise(LISTEN_ONLY_MULTI_POST_REVEAL_MS, token);
+  finishListenOnlyReveal(ex, token);
 }
 
 function revealRhythmDictationListenOnly(ex, token) {
@@ -2098,7 +2118,7 @@ function revealRhythmDictationListenOnly(ex, token) {
   document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
   updatePlayButtonUI(false);
 
-  scheduleNextListenOnlyExercise(LISTEN_ONLY_MULTI_POST_REVEAL_MS, token);
+  finishListenOnlyReveal(ex, token);
 }
 
 function revealRhythmTapListenOnly(ex, token) {
@@ -2139,7 +2159,7 @@ function revealRhythmTapListenOnly(ex, token) {
   }
   updatePlayButtonUI(false);
 
-  scheduleNextListenOnlyExercise(LISTEN_ONLY_MULTI_POST_REVEAL_MS, token);
+  finishListenOnlyReveal(ex, token);
 }
 
 function revealListenOnlyAnswer(token) {
@@ -2324,6 +2344,7 @@ function setListenOnlyMode(enabled, options = {}) {
 
   if (!nextActive || state.currentView !== "exercise") {
     state.listenOnly.active = false;
+    keepScreenAwake("listen-only", false);
     clearTransientExerciseWrongMarks();
     document.getElementById("inlineNotationPacePopover")?.classList.add("hidden");
     document.getElementById("moduleNotationPaceBtn")?.classList.remove("chip-open");
@@ -2338,6 +2359,7 @@ function setListenOnlyMode(enabled, options = {}) {
     stopExerciseTutorial({ keepPlayback: true });
   }
   state.listenOnly.active = true;
+  keepScreenAwake("listen-only", true);
   if (isNotationMode(state.currentExercise?.type)) {
     syncNotationPaceUI();
     document.getElementById("inlineNotationKeyPopover")?.classList.add("hidden");

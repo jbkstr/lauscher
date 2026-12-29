@@ -53,6 +53,10 @@ const SUITES = {
     title: "Übungstage, Stufen-Stand, Auffrischen, Wochenziel & Schnellstart",
     files: ["js/categories.js", "js/categories-progress.js", "js/categories-intervals.js", "js/categories-quickmix.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
   },
+  "screen-wake": {
+    title: "Bildschirm anlassen beim Nur-Hören",
+    files: ["js/screen-wake.js", "js/playback.js", "js/listening-pause.js"]
+  },
   "daily-round": {
     title: "Tagesrunde, Hörpausen und Schlussmusik",
     files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js", "js/listening-pause*.js", "js/audio-studio.js"]
