@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-67a8d5aa0e41";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-351449a580f1";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -247,7 +247,7 @@ const PRECACHE_KEYS = {
   "./js/musical-moments.js": "./js/musical-moments.js?h=6d5f32d63506",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
   "./js/musical-moments-melody.js": "./js/musical-moments-melody.js?h=a41432c0d913",
-  "./js/musical-moments-rhythm.js": "./js/musical-moments-rhythm.js?h=341e3ebc0786",
+  "./js/musical-moments-rhythm.js": "./js/musical-moments-rhythm.js?h=bf40a9886151",
   "./js/stage-moments.js": "./js/stage-moments.js?h=4a63341273e4",
   "./js/musical-moments-mastery.js": "./js/musical-moments-mastery.js?h=765883ae7c56",
   "./js/notation-melody-entry.js": "./js/notation-melody-entry.js?h=a95304a50b15",
@@ -257,7 +257,7 @@ const PRECACHE_KEYS = {
   "./js/jazz-harmony.js": "./js/jazz-harmony.js?h=819ad52789d3",
   "./js/jazz-voicings.js": "./js/jazz-voicings.js?h=f8112e437975",
   "./js/jazz-progressions.js": "./js/jazz-progressions.js?h=0de669310815",
-  "./js/melody-chords.js": "./js/melody-chords.js?h=3c5c71012a13",
+  "./js/melody-chords.js": "./js/melody-chords.js?h=6ae1c4dbdf19",
   "./js/voice-listening.js": "./js/voice-listening.js?h=fc2f47197ba4",
   "./js/jazz-phrases.js": "./js/jazz-phrases.js?h=00a30b0dafee",
   "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=aab0b57af4f2",
@@ -313,7 +313,7 @@ const PRECACHE_KEYS = {
   "./js/welcome-music.js": "./js/welcome-music.js?h=db7ec09c4ae4",
   "./js/daily-round.js": "./js/daily-round.js?h=52b518134b2f",
   "./js/practice-mix.js": "./js/practice-mix.js?h=92b969ba9f97",
-  "./js/learning-paths.js": "./js/learning-paths.js?h=998122190fee",
+  "./js/learning-paths.js": "./js/learning-paths.js?h=1c800180d95c",
   "./js/path-check.js": "./js/path-check.js?h=c76b6fc77b85",
   "./js/path-marks.js": "./js/path-marks.js?h=dfe6365849bd",
   "./js/reminders.js": "./js/reminders.js?h=08db0311b515",

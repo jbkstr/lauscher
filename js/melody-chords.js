@@ -146,7 +146,9 @@ function buildMelodyChords(id, keyCode = "C") {
 function generateMelodyChords() {
   const level = Number(getExerciseModeCurrentLevel(MELODY_CHORDS));
   const ids = MELODY_CHORDS_TUNES.filter(tune => tune.level === level).map(tune => tune.id);
-  return buildMelodyChords(pickTargetKeyWithSessionReview(MELODY_CHORDS, ids, getLastTargetKeyForType(MELODY_CHORDS)), state.currentKey);
+  // Nie dieselbe Melodie direkt noch einmal, sonst steht nach „Überspringen“ die eben gezeigte Lösung wieder da
+  const last = getLastTargetKeyForType(MELODY_CHORDS);
+  return buildMelodyChords(pickTargetKeyWithSessionReview(MELODY_CHORDS, ids.filter(id => id !== last), last), state.currentKey);
 }
 
 /** Eine zweite Begleitung: überall, wo mehr als ein Akkord passt, ein anderer. null, wenn es keine gibt */

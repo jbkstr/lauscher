@@ -170,6 +170,19 @@ module.exports = t => {
     assert.notEqual(state.currentExercise.reviewKey, ex.reviewKey);
   });
 
+  t.test("Dieselbe Melodie kommt nie zweimal hintereinander, weder nach dem Überspringen noch nach der Lösung", ctx => {
+    for (const level of [1, 2, 3, 4]) {
+      const { state } = setup(ctx, `mc${level}_01`);
+      for (let i = 0; i < 80; i++) {
+        const ex = state.currentExercise;
+        ex.draft = list(ex.degrees);
+        sb.finishMelodyChords(ex, i % 2 === 0);
+        sb.advanceMelodyChords(ex);
+        assert.notEqual(state.currentExercise.reviewKey, ex.reviewKey, `Stufe ${level}`);
+      }
+    }
+  });
+
   t.test("Weiter geht es erst nach der ganzen Begleitung, beim Anhören der anderen gar nicht", ctx => {
     const { ex, state, timers } = setup(ctx);
     state.settings.autoNextAfterCorrect = true;

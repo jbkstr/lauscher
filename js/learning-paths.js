@@ -839,14 +839,18 @@ function getLearningPathStepOptionLabel(step) {
   return parts.join(" · ");
 }
 
+// Schlüssel hängen nur vom Schritt ab. Nach jeder gelösten Aufgabe werden alle Pfade geprüft, deshalb einmal berechnen
+const _learningPathStepKeys = new WeakMap();
+
 /** Eindeutiger Schlüssel eines Schritts (Übung: Fortschritts-Schlüssel der Stufe) */
 function getLearningPathStepKey(step) {
   if (!step) return null;
   if (step.kind === "practice") {
-    const settings = getLearningPathStepSettings(step);
-    return settings && typeof getPracticeNodeKeyFromSettings === "function"
-      ? getPracticeNodeKeyFromSettings(settings)
-      : null;
+    if (!_learningPathStepKeys.has(step)) {
+      const settings = getLearningPathStepSettings(step);
+      _learningPathStepKeys.set(step, settings ? getPracticeNodeKeyFromSettings(settings) : null);
+    }
+    return _learningPathStepKeys.get(step);
   }
   if (step.kind === "exam") return `exam:${step.category}:${step.preset}`;
   if (step.kind === "article") return `article:${step.id}`;
@@ -933,9 +937,13 @@ function doesPathLevelInclude(higherKey, lowerKey) {
 
 /** Ist eine Stufe sicher oder im Kurztest bestanden, die alles aus dieser Stufe enthält? ignoreKey: diese Stufe nicht mitzählen */
 function isPathLevelIncludedInMastered(nodeKey, ignoreKey = null) {
+  if (!nodeKey) return false;
+  // Nur Stufen derselben Übung kommen infrage, das spart bei vielen geübten Stufen fast alle Vergleiche
+  const prefix = `${nodeKey.split(":")[0]}:`;
+  const includesNode = key => key.startsWith(prefix) && doesPathLevelInclude(key, nodeKey);
   return Object.keys(state?.profile?.levelStats || {}).some(key =>
-    key !== ignoreKey && doesPathLevelInclude(key, nodeKey) && getPracticeNodeStatus(key) === "mastered")
-    || Object.keys(getPathChecks()).some(key => isPathCheckPassed(key) && doesPathLevelInclude(key, nodeKey));
+    key !== ignoreKey && includesNode(key) && getPracticeNodeStatus(key) === "mastered")
+    || Object.keys(getPathChecks()).some(key => isPathCheckPassed(key) && includesNode(key));
 }
 
 /** Stand eines Schritts: "done", "started" oder null. ignoreKey: so tun, als wäre diese Stufe nicht sicher */
