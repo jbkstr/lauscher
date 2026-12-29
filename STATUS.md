@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- Codex, `codex/karten-und-abstaende` · Ruhende Taktkarten, Abstände in Mix- und Farbeditor und Einrückung der Wissenslisten korrigiert. Release-Vergleich bestanden. Offen sind der zugängliche Name am Rhythmus-Rad und die Abschlussprüfungen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

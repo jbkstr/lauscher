@@ -2187,10 +2187,8 @@ button.account-row:focus-visible {
   flex: 1 1 auto;
 }
 
+/* Mix- und Farbeditor bestimmen ihre Abstände jeweils selbst. */
 #accountSheetBackdrop .account-mix-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -5646,10 +5644,18 @@ button.account-row:focus-visible {
   color: var(--raccoon-dark);
 }
 
+#viewKnowledgeDetail .k-physics-list {
+  padding-inline-start: 1.1rem;
+}
+
+#viewKnowledgeDetail .article-steps-list,
+#viewCategoryHelp .article-steps-list {
+  padding-inline-start: 1.15rem;
+}
+
 #viewKnowledgeDetail .article-steps-list,
 #viewKnowledgeDetail .k-physics-list,
 #viewCategoryHelp .article-steps-list {
-  padding-inline-start: 1.15rem;
   display: flex;
   flex-direction: column;
   font-size: 0.83rem;
