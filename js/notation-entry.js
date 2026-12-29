@@ -1,4 +1,4 @@
-/** Lauscher • Noteneingabe für Intervalle, Akkorde und Melodielücken. */
+/** Lauscher • Noteneingabe für Intervalle, Akkorde, Tonleitern und Melodielücken. */
 "use strict";
 
 function notationBuildTitle() {
@@ -17,6 +17,7 @@ function notationBuildPool(level) {
 function populateNotationBuild(ex) {
   if (ex.isMelodyEntry) return populateMelodyEntry(ex);
   if (ex.isChordBuilding) return populateChordEntry(ex);
+  if (ex.isScaleBuilding) return populateScaleEntry(ex);
   const { level, keySignatureId } = ex;
   const clefId = level >= 6 ? NOTATION_INTERVAL_CLEFS[Math.floor(Math.random() * NOTATION_INTERVAL_CLEFS.length)]
     : level === 5 ? "bass" : "treble";
@@ -73,6 +74,7 @@ function updateNotationEntryQueue(ex) {
   target.tones = target.tones.map(n => getNotationNoteFromStaffStep(clefId, n.staffStep, n.accidental, keySignatureId));
   ex.keyName = getLocalizedNotationClefName(clefId);
   if (ex.isChordBuilding) return updateChordEntryQueue(ex);
+  if (ex.isScaleBuilding) return updateScaleEntryQueue(ex);
   const [start, goal] = target.tones;
   target.displayName = getNotationIntervalChoice(target.key).label;
   ex.entryNote = ex.entryStep == null ? null : notationEntryNote(clefId, keySignatureId, ex.entryStep, ex.entrySign);
@@ -83,7 +85,7 @@ function updateNotationEntryQueue(ex) {
 
 function notationBuildPrompt(ex) {
   if (ex.isMelodyEntry) return melodyEntryPrompt();
-  if (ex.isChordBuilding) return ex.targetItem.displayName;
+  if (ex.isChordBuilding || ex.isScaleBuilding) return ex.targetItem.displayName;
   const [a, b] = ex.targetItem.tones;
   const direction = b.staffStep > a.staffStep ? tr("Aufwärts", "Ascending") : tr("Abwärts", "Descending");
   return ex.targetItem.displayName + " · " + direction;
@@ -95,11 +97,13 @@ function notationEntrySigns(ex) {
   if (ex?.isMelodyEntry && ex.tonality === "minor" && ["B", "F#"].includes(ex.keySignatureId)) {
     signs.push(["double-sharp", "entry-double-sharp", tr("Doppelkreuz", "Double sharp")]);
   }
-  return signs;
+  // Ohne Generalvorzeichen gibt es nichts aufzulösen.
+  return ex?.isScaleBuilding ? signs.filter(([sign]) => sign !== "nat") : signs;
 }
 
 function notationEntryDescription(ex) {
   if (ex.isMelodyEntry) return melodyEntryDescription(ex);
+  if (ex.isScaleBuilding) return scaleEntryDescription(ex);
   if (ex.isChordBuilding) {
     const t = ex.targetItem;
     const notes = ex.entryResult ? t.tones : [t.tones[0], ...ex.entrySlots.map(s => s.note).filter(Boolean)];
@@ -127,6 +131,7 @@ function getWrittenIntervalKey(ex, pool = notationBuildPool(ex.level)) {
 
 function notationEntryFeedback(ex) {
   if (ex.isMelodyEntry && !ex.entryResult) return melodyEntryFeedback(ex);
+  if (ex.isScaleBuilding && !ex.entryResult) return scaleEntryFeedback(ex);
   switch (ex.entryError || ex.entryResult) {
     case "missing": return tf("{note} fehlt", "{note} is missing", { note: ex.errorNote.displayName });
     case "duplicate": return tf("{note} ist doppelt", "{note} is repeated", { note: ex.errorNote.displayName });
@@ -148,6 +153,7 @@ function notationEntryFeedback(ex) {
 function renderNotationBuildStage(ex) {
   document.getElementById("centralStageCard").classList.add("has-entry-question");
   if (ex.isMelodyEntry) return renderMelodyEntryStage(ex);
+  if (ex.isScaleBuilding) return renderScaleEntryStage(ex);
   if (ex.isChordBuilding) {
     const t = ex.targetItem;
     document.getElementById("stageSubtext").textContent = tr("enge Lage", "close voicing");
@@ -172,6 +178,7 @@ function bindNotationEntryStaff(ex, panel) {
     const matrix = svg.getScreenCTM();
     if (!matrix) return;
     const point = new window.DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    if (ex.isScaleBuilding) return selectScaleEntryNoteAt(ex, point.x);
     const step = Math.round((point.y - notationStepToY(0)) / (notationStepToY(1) - notationStepToY(0)));
     if (ex.isMelodyEntry) {
       const label = event.target.closest("[data-melody-gap]");
@@ -191,6 +198,8 @@ function bindNotationEntryStaff(ex, panel) {
 
 function changeNotationEntry(ex, step, sign) {
   if (ex !== state.currentExercise || ex.entryResult) return;
+  // Bei Tonleitern steht die Notenzeile fest, nur das Zeichen ist offen.
+  if (ex.isScaleBuilding) step = ex.entrySlots[ex.entryIndex].step;
   ex.entryStep = step == null ? null : Math.max(-4, Math.min(12, step));
   ex.entrySign = sign;
   if (ex.isChordBuilding) ex.replaceEntry = false;
@@ -201,7 +210,7 @@ function changeNotationEntry(ex, step, sign) {
   updateNotationEntryQueue(ex);
   renderNotationStaffPanel(ex);
   syncNotationEntryControls(ex);
-  announceForScreenReader(ex.isMelodyEntry ? melodyEntryFeedback(ex) : notationEntryDescription(ex));
+  announceForScreenReader(ex.isMelodyEntry || ex.isScaleBuilding ? notationEntryFeedback(ex) : notationEntryDescription(ex));
 }
 
 function syncNotationEntryControls(ex) {
@@ -272,7 +281,7 @@ function renderNotationEntryControls(ex, grid) {
   };
   grid.classList.remove("grid-chord-combo", "has-interval-help");
   const row = document.createElement("div");
-  row.className = "entry-controls";
+  row.className = "entry-controls" + (ex.isScaleBuilding ? " scale-entry-controls" : "");
   row.dir = "ltr";
   row.setAttribute("role", "group");
   row.setAttribute("aria-label", notationBuildPrompt(ex));
@@ -287,8 +296,13 @@ function renderNotationEntryControls(ex, grid) {
     parent.appendChild(btn);
     return btn;
   };
-  add("entry-down", tr("Abwärts", "Descending"), () => step(-1));
-  add("entry-up", tr("Aufwärts", "Ascending"), () => step(1));
+  if (ex.isScaleBuilding) {
+    add("entry-prev", tr("Vorherige Note", "Previous note"), () => stepScaleEntryNote(ex, -1));
+    add("entry-next", tr("Nächste Note", "Next note"), () => stepScaleEntryNote(ex, 1));
+  } else {
+    add("entry-down", tr("Abwärts", "Descending"), () => step(-1));
+    add("entry-up", tr("Aufwärts", "Ascending"), () => step(1));
+  }
   const footer = document.createElement("div");
   for (const [sign, icon, label] of notationEntrySigns(ex)) {
     if (sign === "double-sharp" && ex.entryResult) continue;
@@ -311,7 +325,7 @@ function renderNotationEntryControls(ex, grid) {
     if (resolved) advanceNotationBuild(ex);
     else finishNotationBuild(ex, false);
   });
-  const arrows = event => {
+  const arrows = ex.isScaleBuilding ? createScaleEntryKeyHandler(ex) : event => {
     if (ex.isMelodyEntry && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
       event.preventDefault();
       const count = ex.entrySlots.length;
@@ -331,7 +345,7 @@ function renderNotationEntryControls(ex, grid) {
   };
   row.addEventListener("keydown", arrows);
   footer.addEventListener("keydown", arrows);
-  footer.appendChild(ex.entrySlots && !resolved ? createNotationEntrySlots(ex) : hint);
+  footer.appendChild(ex.entrySlots && !resolved && !ex.isScaleBuilding ? createNotationEntrySlots(ex) : hint);
   footer.appendChild(check);
   grid.appendChild(row);
   grid.appendChild(footer);
@@ -343,7 +357,7 @@ function finishNotationBuild(ex, skip) {
   if (ex.isTutorialDemo && _exTutorial.phase !== "guided-act") return;
   const chord = ex.isChordBuilding && !skip ? evaluateChordEntry(ex.targetItem.tones, ex.entrySlots) : null;
   ex.errorNote = chord?.note;
-  const result = skip ? "skip" : ex.isMelodyEntry ? evaluateMelodyEntry(ex)
+  const result = skip ? "skip" : ex.isMelodyEntry ? evaluateMelodyEntry(ex) : ex.isScaleBuilding ? evaluateScaleEntry(ex)
     : chord ? chord.result : evaluateNotationEntry(ex.targetItem.tones, ex.entryNote);
   if (result === "empty") return;
   const correct = result === "correct" || result === "redundant";
@@ -353,7 +367,7 @@ function finishNotationBuild(ex, skip) {
       recordExerciseWrongAnswer(ex);
       noteSessionReviewAnswer(ex, false, ex.entrySlots ? null : getWrittenIntervalKey(ex));
     }
-    if (ex.isMelodyEntry) renderNotationStaffPanel(ex);
+    if (ex.isMelodyEntry || ex.isScaleBuilding) renderNotationStaffPanel(ex);
     document.getElementById("notationStaffPanel")?.classList.add("is-wrong");
     syncNotationEntryControls(ex);
     announceForScreenReader(notationEntryFeedback(ex));
@@ -393,7 +407,7 @@ function finishNotationBuild(ex, skip) {
   document.querySelector("[data-entry-check]")?.focus({ preventScroll: true });
   announceForScreenReader(notationEntryFeedback(ex) + " " + notationEntryDescription(ex));
   queueFitExerciseLayout(false);
-  if (!ex.isMelodyEntry || !withAudio) scheduleNotationBuildAdvance(ex, withAudio);
+  if (!(ex.isMelodyEntry || ex.isScaleBuilding) || !withAudio) scheduleNotationBuildAdvance(ex, withAudio);
 }
 
 // Die Wartezeit umfasst die ganze Hörvorlage. Der Timer gehört zur
@@ -401,8 +415,8 @@ function finishNotationBuild(ex, skip) {
 function scheduleNotationBuildAdvance(ex, withAudio) {
   if (!state.settings.autoNextAfterCorrect || ex.isTutorialDemo || !["correct", "redundant"].includes(ex.entryResult)) return;
   const target = ex.targetItem;
-  const audioDelay = ex.isMelodyEntry ? melodyEntryDurationMs(ex) + 400 : 1550;
-  const delay = (withAudio ? audioDelay : 1000) + (ex.entryResult === "redundant" ? 600 : 0);
+  const audioDelay = ex.isMelodyEntry ? melodyEntryDurationMs(ex) + 400 : ex.isScaleBuilding ? scaleEntryDurationMs(ex) + 400 : 1550;
+  const delay = (withAudio ? audioDelay : ex.isScaleBuilding ? SCALE_ENTRY_REVEAL_MS : 1000) + (ex.entryResult === "redundant" ? 600 : 0);
   audioEngine.registerTimer(() => {
     if (state.currentView !== "exercise" || state.exam?.active || !state.settings.autoNextAfterCorrect) return;
     if (ex.targetItem === target) advanceNotationBuild(ex);
@@ -411,6 +425,7 @@ function scheduleNotationBuildAdvance(ex, withAudio) {
 
 function playNotationEntrySolution(ex) {
   if (ex.isMelodyEntry) return playMelodyEntry({ ex });
+  if (ex.isScaleBuilding) return playScaleEntry({ ex });
   const { playNotes, melodic } = ex.targetItem;
   if (ex.isChordBuilding) audioEngine.playStep(playNotes, 1.05, null, "interval");
   else playNotationInterval(playNotes, melodic);

@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “Writing scales” in Reading Music: eight notes are already on the staff, and you add the sharps and flats that turn them into the scale you’re asked for. Listen to your draft at any time before you check it. If a note is wrong, Lauscher names the step it should be, such as “A semitone comes after D”. Six levels cover major, natural minor, harmonic and melodic minor (ascending and descending), the church modes and the bass clef.
 - Compare major and minor in the Piano Guide: switch a chord from major to minor or back, then flip between “Before” and “Now” in the same position. A diamond marks the note that changed on the key, in the note list and on the staff, and a short sentence says which notes stayed. Switching between major and minor now also keeps the chosen inversion.
 - “First Year on an Instrument” now offers the voluntary major/minor comparison from “Songs by Ear” if you keep mixing the two up, and its listening steps tell you when only a second day of practice is missing for the checkmark.
 - “Imagine the fifth” in Intervals trains your inner ear without a microphone: hear a single starting note, imagine or softly hum the fifth above it for as long as you like, then compare with one note and decide whether it was the fifth. Afterwards you hear the fifth and, if it was different, the note you were given. Six tasks per round from changing starting notes, nothing is scored or stored.
@@ -28,6 +29,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The Rhythm Wheel’s accessible name includes the visible center label. Holding Enter or Space no longer toggles playback repeatedly.
 - Restored neutral backgrounds on idle bar cards and the highlighted target in rhythm dictation.
 - Restored spacing in the mix and theme editors and list indentation in knowledge references, including right-to-left layouts.
+- With high contrast or the color vision themes, the hint after a mistake in the writing and dictation exercises is no longer covered by a dashed line.
 - Two-voice dictation keeps its full-size prompt on tablets with enough space and 44 px touch controls even at the first compact layout level.
 - Tool controls now appear once they are ready, so opening scales on the fretboard no longer throws an error and the metronome responds to the first tap. If a view fails to load, you can retry in place, including on the exam results page.
 - Drone now uses and saves the reference pitch even when opened before the tuner.

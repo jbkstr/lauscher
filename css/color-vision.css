@@ -631,8 +631,9 @@
 
 /* --- 3. Formen ---
    Kacheln, Tasten und Notenfelder tragen ihren farbigen Ring als box-shadow: Er weicht der gestrichelten Linie an derselben Stelle.
-   Felder mit eigener Auswahl (Takt- und Positionsknöpfe) behalten ihn, dort liegt die Linie innen daneben. */
-:root[data-theme^="cvd-"] :is(.btn-wrong, .key-wrong, .is-wrong, .is-error, .rhythm-tap-missed):not(svg *, :focus-visible) {
+   Felder mit eigener Auswahl (Takt- und Positionsknöpfe) behalten ihn, dort liegt die Linie innen daneben.
+   Der Hinweissatz .entry-feedback sagt den Fehler schon in Worten, eine Linie läge auf der Schrift. */
+:root[data-theme^="cvd-"] :is(.btn-wrong, .key-wrong, .is-wrong, .is-error, .rhythm-tap-missed):not(svg *, .entry-feedback, :focus-visible) {
   outline: 2px dashed currentColor;
   outline-offset: -4px;
 }

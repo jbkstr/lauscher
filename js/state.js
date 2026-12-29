@@ -592,6 +592,7 @@ class AppState {
         "notation-mixed":   tr("Alle Schlüssel gemischt", "Mixed Clefs"),
         "notation-grand":   tr("Doppelsystem", "Grand Staff"),
         "notation-chord-build": chordEntryTitle(),
+        "notation-scale-build": scaleEntryTitle(),
         "notation-melody-entry": melodyEntryTitle(),
         "notation-rhythm-entry": rhythmEntryTitle(),
         "notation-melody-dictation": melodyDictationTitle(),
@@ -1331,7 +1332,7 @@ function shouldPlayCorrectAnswerAudio() {
 
 /** Übungen mit dem Schalter „Notenton“: Note oder Zahl lesen, danach klingt der Ton */
 function hasAnswerSoundToggle(mode) {
-  return isNotationStaffMode(mode) || mode === "tab-read";
+  return isNotationStaffMode(mode) || isScaleBuildMode(mode) || mode === "tab-read";
 }
 
 function syncAnswerSoundToggleUI() {

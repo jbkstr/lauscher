@@ -303,6 +303,15 @@ function buildNotationSectionsCatalog() {
       }))
     },
     {
+      mode: "notation-scale-build",
+      title: scaleEntryTitle(), desc: scaleEntryHint(),
+      levels: getExerciseModeSpec("notation-scale-build").levels.map(lvl => ({
+        lvl,
+        title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: scaleEntryLevelLabel(lvl) }),
+        sub: scaleEntryLevelSub(lvl)
+      }))
+    },
+    {
       mode: "notation-chords",
       title: tr("Akkorde lesen", "Chord Reading"),
       desc: tr(
@@ -342,7 +351,7 @@ const NOTATION_MENU_GROUPS = Object.freeze([
     items: ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-mixed", "notation-grand",
       "notation-keys", "notation-intervals", "notation-chords", "sing-sight"]
   },
-  { id: "write", label: () => tr("Selbst bilden", "Writing Notes"), items: ["notation-build", "notation-chord-build"] },
+  { id: "write", label: () => tr("Selbst bilden", "Writing Notes"), items: ["notation-build", "notation-chord-build", "notation-scale-build"] },
   {
     id: "dictation", label: () => tr("Diktate", "Dictation"),
     items: ["notation-melody-entry", "notation-rhythm-entry", "notation-melody-dictation", "notation-two-voice"]
@@ -472,6 +481,11 @@ function buildNotationTypeMenuItems() {
     {
       id: "notation-chord-build", title: chordEntryTitle(), desc: chordEntryHint(),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-chord-build").levels.length }),
+      isBeginner: false
+    },
+    {
+      id: "notation-scale-build", title: scaleEntryTitle(), desc: scaleEntryHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-scale-build").levels.length }),
       isBeginner: false
     },
     {

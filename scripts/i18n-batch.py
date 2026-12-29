@@ -98,6 +98,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/notation-rhythm-entry.js": "i18n/phrases-exercises.js",
     "js/notation-melody-dictation.js": "i18n/phrases-exercises.js",
     "js/notation-chord-entry.js": "i18n/phrases-exercises.js",
+    "js/notation-scale-entry.js": "i18n/phrases-exercises.js",
     "js/notation-theory.js": "i18n/phrases-exercises.js",
     "js/soundstage.js": "i18n/phrases-exercises.js",
     "js/studio-shared.js": "i18n/phrases-exercises.js",

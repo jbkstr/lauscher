@@ -473,6 +473,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "notation-scale-build": Object.freeze({
+    label: "Tonleitern bilden", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "notation-chords": Object.freeze({
     label: "Akkorde lesen", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
@@ -598,7 +604,12 @@ function isNotationBuildMode(mode) {
 }
 
 function isNotationEntryMode(mode) {
-  return isNotationBuildMode(mode) || mode === "notation-chord-build" || mode === "notation-melody-entry";
+  return isNotationBuildMode(mode) || mode === "notation-chord-build" || mode === "notation-melody-entry" || isScaleBuildMode(mode);
+}
+
+/** „Tonleitern bilden“: Jede Aufgabe bringt ihre Tonart selbst mit, deshalb ohne einstellbares Generalvorzeichen */
+function isScaleBuildMode(mode) {
+  return mode === "notation-scale-build";
 }
 
 const NOTATION_INTERVAL_MODES = Object.freeze(
@@ -3084,7 +3095,7 @@ function sanitizeExerciseConfig(raw, options = {}) {
 
   const supportsNotationKeyMode = typeof isNotationStaffMode === "function"
     ? isNotationStaffMode(mode)
-    : (mode.startsWith("notation-") && !isNotationTheoryMode(mode) && mode !== "notation-symbols" && mode !== "notation-rhythm-entry" && mode !== "notation-two-voice");
+    : (mode.startsWith("notation-") && !isNotationTheoryMode(mode) && !isScaleBuildMode(mode) && mode !== "notation-symbols" && mode !== "notation-rhythm-entry" && mode !== "notation-two-voice");
   if (supportsNotationKeyMode && raw.notationKeyMode) {
     const nkm = typeof normalizeNotationKeyMode === "function"
       ? normalizeNotationKeyMode(raw.notationKeyMode)
