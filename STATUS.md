@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 29.12.2026, Claude 1 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Zufallsabhängige Logiktests** (Claude 1, Zweig `claude/project-thread-vtnnj8`): Alle Suiten mit 30 Startwerten geprüft, Testfehler behoben und die langsamsten Tests beschleunigt, nur unter `scripts/tests/`. Fertig, es fehlt die Freigabe für den PR.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -37,6 +37,12 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 ## Offene Punkte
 
 Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A19 und B1 bis B12.
+
+**Fehler in der App** (beim Prüfen der Tests gefunden, noch nicht behoben)
+
+- [ ] „Puls und Echo“: Endet die Runde mit einem etwas zu frühen Tipp, setzt der Groove bis zu 90 ms neben dem Schlag ein (`endAuralRound` rundet auf den vorigen Schlag, `getNextPulseSec` liefert dann 0)
+- [ ] „Welcher Akkord passt?“: In etwa 1 von 12 Fällen kommt dieselbe Melodie sofort noch einmal, auch direkt nach der gezeigten Lösung (`generateMelodyChords`). Bis dahin scheitert der Test „Der letzte Akkord bleibt stehen …“ bei manchen Startwerten zu Recht
+- [ ] Jede gelöste Aufgabe berechnet alle Lernpfade neu: im Browser rund 40 ms bei 160 geübten Stufen, vierfach gebremst rund 190 ms (`evaluateAchievementUnlocks`, `isPathLevelIncludedInMastered`)
 
 **Größere Änderungen**
 

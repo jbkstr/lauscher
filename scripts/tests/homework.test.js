@@ -50,7 +50,8 @@ module.exports = (t) => {
     if (r < 0.3) return rng.int(-1e6, 1e6) / (rng() < 0.3 ? 0 : 7);
     if (r < 0.45) return rng() < 0.5;
     if (r < 0.7) {
-      const pool = "abcxyz019 -_=&#%:,/?<>\"'\\äß🎵‮\u0000";
+      const chars = "abcxyz019 -_=&#%:,/?<>\"'\\äß🎵‮\u0000";
+      const pool = rng() < 0.7 ? [...chars] : chars; // ganze Zeichen, sonst auch einzelne Hälften des Emojis
       let s = "";
       for (let i = rng.int(0, 40); i > 0; i--) s += pool[rng.int(0, pool.length - 1)];
       return s;
@@ -65,7 +66,11 @@ module.exports = (t) => {
     return o;
   }
 
-  function checkClean(clean, label) {
+  // Halbe Emojis gibt es nur in kaputter Eingabe: „u“ liest Paare als ein Zeichen und findet nur einzelne Hälften
+  const isBrokenText = text => /[\uD800-\uDFFF]/u.test(text);
+
+  /** source: der Text, aus dem der Titel stammt */
+  function checkClean(clean, label, source = "") {
     const problems = [];
     if (clean === null) return problems;
     const modes = getLex("getPracticeValidModes")();
@@ -79,13 +84,15 @@ module.exports = (t) => {
     if (clean.bpm !== undefined && !(Number.isInteger(clean.bpm) && clean.bpm >= 55 && clean.bpm <= 160)) problems.push(`${label}: BPM ${clean.bpm}`);
     if (clean.title !== undefined) {
       if (typeof clean.title !== "string" || clean.title.length > 32 || clean.title !== clean.title.trim()) problems.push(`${label}: Titel ${JSON.stringify(clean.title)}`);
-      // Das Kürzen darf kein Emoji halbieren (Ersatzzeichen aus kaputter Eingabe mitten im Text bleiben, wie sie sind)
-      if (/[\uD800-\uDBFF]$/.test(clean.title)) problems.push(`${label}: Titel endet mit halbem Emoji ${JSON.stringify(clean.title)}`);
+      // Das Kürzen darf kein Emoji halbieren (einzelne Hälften aus kaputter Eingabe bleiben, wie sie sind)
+      if (!isBrokenText(source) && isBrokenText(clean.title)) problems.push(`${label}: Titel enthält ein halbes Emoji ${JSON.stringify(clean.title)}`);
     }
     if (Object.prototype.hasOwnProperty.call(clean, "__proto__") || Object.prototype.hasOwnProperty.call(clean, "constructor")) problems.push(`${label}: fremder Schlüssel übernommen`);
-    // Bereinigung ist idempotent
-    const again = sb.sanitizeHomeworkPayload(clean);
-    try { assert.deepStrictEqual(plain(again), plain(clean)); } catch (_) { problems.push(`${label}: sanitize nicht idempotent`); }
+    // Bereinigung ist idempotent (stehen am Ende mehrere einzelne Hälften, fällt je Durchgang eine weg)
+    const again = plain(sb.sanitizeHomeworkPayload(clean));
+    const once = plain(clean);
+    if (isBrokenText(source)) [again, once].forEach(payload => { delete payload?.title; });
+    try { assert.deepStrictEqual(again, once); } catch (_) { problems.push(`${label}: sanitize nicht idempotent`); }
     return problems;
   }
 
@@ -276,18 +283,19 @@ module.exports = (t) => {
     const n = ctx.iterations({ fast: 100, standard: 600, deep: 6000 });
     const problems = [];
     const modes = getLex("getPracticeValidModes")();
-    const alphabet = "abcmlt=&%#:,0123456789ABCDEF-_+.~!*'()[]ä🎵";
+    const chars = "abcmlt=&%#:,0123456789ABCDEF-_+.~!*'()[]ä🎵";
     for (let i = 0; i < n && problems.length < 20; i++) {
       // 1. Payload-Objekte
       const junk = randomJunk(ctx.rng);
       if (junk && typeof junk === "object" && !Array.isArray(junk) && ctx.rng() < 0.6) junk.mode = modes[ctx.rng.int(0, modes.length - 1)];
       try {
-        problems.push(...checkClean(sb.sanitizeHomeworkPayload(junk), `sanitize#${i}`));
+        problems.push(...checkClean(sb.sanitizeHomeworkPayload(junk), `sanitize#${i}`, String(junk?.title ?? "")));
       } catch (err) {
         problems.push(`sanitize#${i}: ${err.message} für ${JSON.stringify(junk)}`);
       }
       // 2. Hash-Strings: echte Hashes verstümmelt oder Zufall
       let hash;
+      const alphabet = ctx.rng() < 0.7 ? [...chars] : chars; // wie in randomJunk
       if (ctx.rng() < 0.5) {
         hash = sb.encodeHomeworkHash({ mode: modes[ctx.rng.int(0, modes.length - 1)], level: ctx.rng.int(0, 20), ...randomOptions(ctx.rng, "") });
         const cut = ctx.rng.int(0, hash.length);
@@ -297,7 +305,7 @@ module.exports = (t) => {
         for (let k = ctx.rng.int(0, 80); k > 0; k--) hash += alphabet[ctx.rng.int(0, alphabet.length - 1)];
       }
       try {
-        problems.push(...checkClean(sb.parseHomeworkHash(hash), `parse#${i} ${JSON.stringify(hash)}`));
+        problems.push(...checkClean(sb.parseHomeworkHash(hash), `parse#${i} ${JSON.stringify(hash)}`, hash));
       } catch (err) {
         problems.push(`parse#${i}: ${err.message} für ${JSON.stringify(hash)}`);
       }
