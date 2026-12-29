@@ -29,6 +29,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Web updates no longer reuse older tool and knowledge scripts from the browser cache. This also repairs affected offline copies and restores background stopping for the metronome.
 - Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
 - MIDI scale step and notation match evaluation no longer treats an explicit `null` anchor or target field as MIDI note `0`.
+- In Urdu and Arabic, the root buttons in the Piano Guide now show the accidental after the note name (E♭ instead of ♭E).
 
 ## 0.67.0-beta (Build 86) – 2026-12-28
 

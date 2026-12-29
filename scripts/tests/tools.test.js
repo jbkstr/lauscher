@@ -278,6 +278,11 @@ module.exports = (t) => {
     assert.deepEqual([el("pgCompareBeforeChord").textContent, el("pgCompareNowChord").textContent], ["C", "Cm"]);
     pg.qualityId = pg.compare.before;
     assert.equal(show(), "E wird zu Es. C und G bleiben liegen.", "der Satz bleibt beim Umschalten stehen");
+    state.settings.language = "ar";
+    state.profile.notation = "intl";
+    assert.ok(show().includes("\u2066E♭\u2069"), "Arabisch: Vorzeichen bleibt hinter dem Tonnamen");
+    state.settings.language = "de";
+    state.profile.notation = "de";
     sb.setPianoGuideQuality(pg, "maj");
     assert.deepEqual({ ...pg.compare }, { before: "maj", now: "min" }, "derselbe Akkord noch einmal");
     pg.qualityId = "min";

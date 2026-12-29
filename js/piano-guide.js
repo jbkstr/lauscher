@@ -417,9 +417,9 @@ function renderPianoGuideComparison(comparison) {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
-  const name = offset => comparison.now.tones.find(t => t.offset === offset).noteName;
+  const name = offset => isolateKeyNameNote(comparison.now.tones.find(t => t.offset === offset).noteName);
   const sentence = tf("{from} wird zu {to}. {root} und {fifth} bleiben liegen.", "{from} becomes {to}. {root} and {fifth} stay the same.", {
-    from: comparison.from.noteName, to: comparison.to.noteName, root: name(0), fifth: name(7)
+    from: isolateKeyNameNote(comparison.from.noteName), to: isolateKeyNameNote(comparison.to.noteName), root: name(0), fifth: name(7)
   });
   // Nur bei neuem Inhalt schreiben, sonst sagen Bildschirmleser den Satz bei jedem Umschalten noch einmal
   if (text.textContent !== sentence) text.textContent = sentence;
@@ -579,7 +579,7 @@ function renderPianoGuideRootGrid(hostId, activePc, activeLetter = null) {
   host.innerHTML = Array.from({ length: 12 }, (_, pc) => {
     const active = pc === activePc;
     const label = formatFreeplayNote(pc, active && activeLetter !== null ? { [pc]: activeLetter } : FREEPLAY_ROOT_LETTERS);
-    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-root="${pc}">${escapeHtml(label)}</button>`;
+    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-root="${pc}">${escapeHtml(isolateKeyNameNote(label))}</button>`;
   }).join("");
 }
 
