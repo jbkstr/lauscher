@@ -16,6 +16,7 @@ Nur Python-Standardbibliothek.
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import re
 import sys
 from pathlib import Path
@@ -33,16 +34,31 @@ HTML_ID_RE = re.compile(r'<([a-z0-9]+)\b[^>]*\bid="([^"]+)"', re.I)
 HTML_LANDMARK_RE = re.compile(
     r"^(view[A-Z].*|.*Backdrop|.*Modal|startupSplash|welcomeOnboarding|bottomNav|exerciseModuleCard|a11yAnnouncer)$"
 )
+HTML_SETTINGS_SUB_RE = re.compile(r'\bdata-settings-sub="([^"]+)"')
+HTML_SETTINGS_BLOCK_RE = re.compile(r'<div\b[^>]*\bclass="[^"]*\bsettings-block\b[^"]*"[^>]*>', re.I)
+HTML_HEADING_RE = re.compile(r"<(?:h4|b)\b[^>]*>(.*?)</(?:h4|b)>", re.I)
+HTML_SECTION_OR_FORM_ID_RE = re.compile(r'<(section|form)\b[^>]*\bid="([^"]+)"', re.I)
+HTML_PANEL_ID_RE = re.compile(r'<div\b[^>]*\bid="([^"]*(?:Form|Pane|Panel))"', re.I)
+HTML_TAG_STRIP_RE = re.compile(r"<[^>]+>")
 SCRIPT_SRC_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 
 JS_DECL_RE = re.compile(
     r"^(?:async\s+)?function\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*\("
     r"|^class\s+([A-Za-z_$][A-Za-z0-9_$]*)\b"
     r"|^const\s+([A-Z][A-Z0-9_]{3,})\s*="
+    r"|^const\s+([a-z_$][A-Za-z0-9_$]*)\s*=\s*(?:"
+    r"(?:async\s+)?(?:\([^)]*\)|[A-Za-z_$][A-Za-z0-9_$]*)\s*=>"
+    r"|(?:async\s+)?function\b"
+    r"|\(\s*(?:async\s+)?\("
+    r"|new\s+[A-Z]"
+    r"|\{"
+    r"|Object\.freeze\s*\("
+    r"|create[A-Z]"
+    r")"
 )
 # Bevorzugte Einstiegspunkt-Präfixe für kompakte Auswahl in großen JS-Dateien
 JS_PRIORITY_RE = re.compile(
-    r"^(init|open|close|render|switch|generate|play|handle|build|start|stop|evaluate|save|load|export|import|migrate|apply|fit|sync|register|pick|note|getExerciseMode|setModal|showUndo|showAppToast|announce)"
+    r"^(init|open|close|render|switch|generate|play|perform|handle|build|start|stop|evaluate|save|load|export|import|migrate|apply|fit|sync|register|pick|note|getExerciseMode|setModal|showUndo|showAppToast|announce)"
 )
 
 
@@ -115,6 +131,82 @@ def extract_html_landmarks(index_path: Path) -> tuple[int, list[tuple[int, str, 
     return len(lines), landmarks, scripts_start, scripts
 
 
+def _clean_html_label(raw: str) -> str:
+    text = HTML_TAG_STRIP_RE.sub("", raw)
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+def extract_html_modal_subsections(
+    index_path: Path,
+    landmarks: list[tuple[int, str, str]] | None = None,
+    min_span: int = 200,
+) -> dict[str, list[tuple[int, str]]]:
+    """Findet Unter-Sektionen in großen Modals (z. B. #settingsBackdrop, #aboutBackdrop)."""
+    lines = index_path.read_text(encoding="utf-8").splitlines()
+    if landmarks is None:
+        _, landmarks, _, _ = extract_html_landmarks(index_path)
+
+    result: dict[str, list[tuple[int, str]]] = {}
+    for idx, (start_ln, eid, _tag) in enumerate(landmarks):
+        if not eid.endswith(("Backdrop", "Modal")):
+            continue
+        end_ln = landmarks[idx + 1][0] - 1 if idx + 1 < len(landmarks) else len(lines)
+        if end_ln - start_ln + 1 < min_span:
+            continue
+
+        subs: list[tuple[int, str]] = []
+        seen_lines: set[int] = set()
+        has_settings_blocks = False
+
+        for cur_ln in range(start_ln + 1, end_ln + 1):
+            line = lines[cur_ln - 1]
+
+            m_sub = HTML_SETTINGS_SUB_RE.search(line)
+            if m_sub:
+                subs.append((cur_ln, f"sub:{m_sub.group(1)}"))
+                seen_lines.add(cur_ln)
+                has_settings_blocks = True
+                continue
+
+            if HTML_SETTINGS_BLOCK_RE.search(line):
+                has_settings_blocks = True
+                label = ""
+                label_ln = cur_ln
+                for look_ln in range(cur_ln, min(end_ln, cur_ln + 10) + 1):
+                    m_h = HTML_HEADING_RE.search(lines[look_ln - 1])
+                    if m_h:
+                        label = _clean_html_label(m_h.group(1))
+                        label_ln = look_ln
+                        break
+                if not label:
+                    m_id = HTML_ID_RE.search(line)
+                    if m_id:
+                        label = f"#{m_id.group(2)}"
+                if label and label_ln not in seen_lines:
+                    subs.append((label_ln, label))
+                    seen_lines.add(label_ln)
+                continue
+
+            m_sf = HTML_SECTION_OR_FORM_ID_RE.search(line)
+            if m_sf and cur_ln not in seen_lines:
+                # Sub-Panel-Formulare in #settingsBackdrop nicht doppelt melden
+                if not (has_settings_blocks and m_sf.group(1).lower() == "form"):
+                    subs.append((cur_ln, f"#{m_sf.group(2)}"))
+                    seen_lines.add(cur_ln)
+                continue
+
+            m_panel = HTML_PANEL_ID_RE.search(line)
+            if m_panel and cur_ln not in seen_lines and not has_settings_blocks:
+                panel_id = m_panel.group(1)
+                if panel_id not in ("settingsMainPane", "settingsSubPane"):
+                    subs.append((cur_ln, f"#{panel_id}"))
+                    seen_lines.add(cur_ln)
+
+        if subs:
+            result[eid] = subs
+    return result
+
+
 def extract_js_entries(js_path: Path, max_symbols: int = 8) -> tuple[int, list[tuple[int, str]]]:
     lines = js_path.read_text(encoding="utf-8").splitlines()
     all_decls: list[tuple[int, str]] = []
@@ -122,19 +214,20 @@ def extract_js_entries(js_path: Path, max_symbols: int = 8) -> tuple[int, list[t
         m = JS_DECL_RE.match(line)
         if not m:
             continue
-        name = m.group(1) or m.group(2) or m.group(3)
+        name = m.group(1) or m.group(2) or m.group(3) or m.group(4)
         if name:
             all_decls.append((idx, name))
 
     if len(all_decls) <= max_symbols:
         return len(lines), all_decls
 
-    # Priorisiere zentrale Einstiegs-Funktionen & Klassen vor großen Katalogen/Konstanten, behalte Reihenfolge
+    # Priorisiere zentrale Einstiegs-Funktionen, Klassen & öffentliche Objekte vor Konstanten/_-Caches
     scored: list[tuple[int, int, str]] = []
     for idx, name in all_decls:
-        is_const = name.isupper()
+        is_upper_const = name.isupper()
+        is_private = name.startswith("_")
         is_prio = bool(JS_PRIORITY_RE.match(name))
-        score = 3 if is_prio else (2 if not is_const else 1)
+        score = 3 if is_prio else (2 if not is_upper_const and not is_private else 1)
         scored.append((score, idx, name))
     top_indices = {idx for _score, idx, _name in sorted(scored, key=lambda x: (-x[0], x[1]))[:max_symbols]}
     picked = [(idx, name) for idx, name in all_decls if idx in top_indices]
@@ -172,6 +265,10 @@ def build_map_markdown(root: Path) -> str:
         out.append("- **Views:** " + ", ".join(f"`#{eid}` (L{ln})" for ln, eid, _ in views))
     if modals:
         out.append("- **Modals:** " + ", ".join(f"`#{eid}` (L{ln})" for ln, eid, _ in modals))
+        modal_subs = extract_html_modal_subsections(root / "index.html", landmarks)
+        for modal_id, subs in modal_subs.items():
+            sub_txt = ", ".join(f"`{label}` (L{ln})" for ln, label in subs)
+            out.append(f"  - **`#{modal_id}` Unter-Sektionen:** {sub_txt}")
     if other:
         out.append("- **Kern-Anker:** " + ", ".join(f"`#{eid}` (L{ln})" for ln, eid, _ in other))
     if scripts_start:

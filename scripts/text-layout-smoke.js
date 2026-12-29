@@ -381,6 +381,13 @@
         w.ensureLazyModuleLoaded = ensureLazyModuleLoaded;
       }
     });
+    // Klaviatur nach dem Wechsel von Dur zu Moll: „Vorher“ und „Jetzt“, in der Umkehrung mit den längsten Namen
+    view("tool:piano-guide-compare", "tools", () => {
+      Object.assign(w.getPianoGuideState(), { tab: "chords", rootPc: 6, rootLetter: null, qualityId: "maj", inversion: 1, compare: null });
+      w.openPianoGuideView("tools");
+      d.querySelector('[data-pg-quality="min"]').click();
+      w.stopPianoGuideSession();
+    });
     view("tool:warmup", "tools", () => w.openWarmupView("full-5min", { returnView: "tools" }));
 
     B.knowledgeTabs.forEach((tab) => view(`knowledge:${tab}`, "knowledge", () => {
@@ -604,14 +611,33 @@
         ]
       });
     });
-    for (const [id, pathId] of [["day-end", "songs-by-ear"], ["day-end-theory", "theory-ear-1"]]) modal(`paths:${id}`, "modals", "pathDayEndBackdrop", () => {
+    for (const [id, pathId] of [["day-end", "songs-by-ear"], ["day-end-first-year", "first-year"], ["day-end-theory", "theory-ear-1"]]) modal(`paths:${id}`, "modals", "pathDayEndBackdrop", () => {
       const run = B.state.learningPathRun;
-      B.state.learningPathRun = { pathId };
+      B.state.learningPathRun = { pathId, stepKey: pathId === "theory-ear-1" ? "interval-melodic:1" : "chord-arp-up:6" };
       w.renderPathDayEnd();
       B.state.learningPathRun = run;
       w.setModalVisibility("pathDayEnd");
     });
+    // „So bekommst du Häkchen“ (js/path-marks.js), in einem Pfad mit Prüfungen und Artikeln
+    modal("paths:marks", "modals", "pathMarksBackdrop", () => {
+      const viewed = B.state.learningPathViewId;
+      B.state.learningPathViewId = "theory-ear-1";
+      w.setModalVisibility("pathMarks");
+      B.state.learningPathViewId = viewed;
+    });
     // Hörhilfe: Vergleich, Aufgabe, danebengelegen und richtig nach der letzten Aufgabe
+    // „Stell dir die Quinte vor“ (js/inner-hearing.js), ohne Klang gestellt
+    const innerHearing = (id, task) => modal(`inner-hearing:${id}`, "modals", "innerHearingBackdrop", async () => {
+      await w.ensureLazyModulesLoaded(["inner-hearing"]);
+      B.state.innerHearing = { plan: [], rootMidi: 60, candidate: "M3", answer: null, isHeard: true, sound: null, problem: "", ...task };
+      w.renderInnerHearing();
+      w.setModalVisibility("innerHearing");
+    });
+    innerHearing("intro", { phase: "intro", index: 0 });
+    innerHearing("imagine", { phase: "imagine", index: 1 });
+    innerHearing("compare", { phase: "compare", index: 1 });
+    innerHearing("missed", { phase: "answered", index: 2, candidate: "m6", answer: true });
+    innerHearing("done", { phase: "answered", index: 6, candidate: "P5", answer: true });
     // Hörlektion der Intervalle (js/interval-lesson.js): Karte über der Übung, ohne Klang gestellt
     const intervalLesson = (id, step, data) => screens.push({ id: `interval-lesson:${id}`, group: "modals",
       async open() {

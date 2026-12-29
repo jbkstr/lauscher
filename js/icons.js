@@ -87,6 +87,8 @@ const LAUSCHER_ICON_PATHS = (() => {
       `<path d="M17 4V21" stroke-width="1.5"/><rect x="19" y="4" width="2.4" height="17" rx=".4" fill="currentColor" stroke="none"/>`,
     "type-drone": dot(12, 7.5, 2.5) + `<path d="M12 11.2V14" stroke-dasharray=".01 2.6" stroke-width="1.8"/><rect x="3" y="16.8" width="18" height="3.4" rx="1.7" fill="currentColor" stroke="none"/>`,
     "type-intonation": `<path d="M4 12H20" stroke-width="1.2" opacity=".55"/><path d="M5 14.5V20.5M2.8 18.3L5 20.5L7.2 18.3M19 9.5V3.5M16.8 5.7L19 3.5L21.2 5.7"/>` + dot(12, 12, 2.8),
+    // Ausgangston, darüber der vorgestellte Ton
+    "type-imagine": dot(12, 18, 2.8) + `<path d="M12 13.6V11.4" stroke-dasharray=".01 2.6" stroke-width="1.8"/><circle cx="12" cy="6" r="3.2" stroke-width="1.6" stroke-dasharray="2.1 1.9"/>`,
     "type-bars-last": dot(4, 16, 1.7) + dot(8.5, 16, 1.7) + dot(13, 16, 1.7) + `<path d="M17.5 21V3.5"/><path d="M17.5 4H22L20.3 7L22 10H17.5Z" fill="currentColor" stroke-width="1.4"/>`,
     "type-shuffle": `<path d="M3 7h2.8c4.4 0 6.4 10 10.8 10H21M3 17h2.8c1.7 0 3-1.5 4.1-3.4M13.9 10.4c1.1-1.9 2.4-3.4 4.1-3.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/>`,
     "type-ladder-accent": `<path d="M7 3V21M17 3V21M7 7.5H17M7 16.5H17"/><path d="M7 12H17" stroke-width="1.4" opacity=".6"/>` + dot(12, 12, 2.8),

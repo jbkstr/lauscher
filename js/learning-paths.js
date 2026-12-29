@@ -1300,6 +1300,7 @@ const PATH_DAY_END_ENABLED = true;
 // Hörschritte mit dem Hinweis auf den zweiten Übungstag. Übungen mit eigener Auflösung (Diktate, Klopfen) erreichen ihn nicht.
 const PATH_DAY_END_STEPS = Object.freeze({
   "songs-by-ear": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`],
+  "first-year": ["rhythm-meter:1", "interval-melodic:1", "interval-harmonic:1", `chord-arp-up:${CHORD_ENTRY_LEVEL}`],
   "theory-ear-1": ["rhythm-meter:1", "interval-melodic:1", "interval-melodic:2", "interval-melodic:7", "interval-melodic:11"]
 });
 
@@ -1328,7 +1329,7 @@ function shouldOfferPathDayEnd() {
 
 function renderPathDayEnd() {
   rotateMascotSlot("pathDayEndMascot", "happy", { slot: "break", animate: false });
-  document.getElementById("pathDayEndTitle").textContent = state.learningPathRun?.pathId === "songs-by-ear"
+  document.getElementById("pathDayEndTitle").textContent = state.learningPathRun?.stepKey === `chord-arp-up:${CHORD_ENTRY_LEVEL}`
     ? tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!")
     : tr("Bravo!", "Great job!");
   document.getElementById("pathDayEndBody").textContent = tr(
@@ -1698,6 +1699,7 @@ function renderLearningPathDetailView() {
   }).join("");
 
   const footerRows = [
+    buildPathMarksRowHtml(),
     isActive ? `
       <button type="button" class="category-footer-row" data-lp-stop="1">
         <span class="category-footer-tile t-peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span>
@@ -1737,24 +1739,6 @@ function renderLearningPathDetailView() {
     ${stagesHtml}
     <div class="subpage-section">
       <div class="subpage-nodes-grid lp-footer-grid">${footerRows}</div>
-      <p class="subpage-section-desc lp-rule-note">${escapeHtml(tf(
-        "So zählt der Fortschritt: Eine Übung bekommt ihr Häkchen nach mindestens {solved} Aufgaben an {days} verschiedenen Tagen, wenn von den letzten {window} mindestens {first} auf Anhieb richtig waren. Sind es später weniger als {keep} von {window}, verschwindet es wieder. Prüfungen zählen ab {pass} %, Artikel nach dem ersten Lesen.",
-        "How progress counts: an exercise earns its checkmark after at least {solved} tasks on {days} different days, with at least {first} of the last {window} right first time. If that later drops below {keep} of {window}, the checkmark goes away again. Exams count from {pass} %, articles once you’ve read them.",
-        {
-          solved: NODE_MASTERED_MIN_SOLVED,
-          days: NODE_MASTERED_MIN_DAYS,
-          window: LEVEL_STATS_WINDOW,
-          first: NODE_MASTERED_MIN_FIRST_TRY,
-          keep: NODE_MASTERED_KEEP_FIRST_TRY,
-          pass: EXAM_PASS_PERCENT
-        }
-      ))} ${escapeHtml(tr(
-        "Sitzt eine höhere Stufe, die alles aus einer niedrigeren enthält, ist die niedrigere mit erledigt.",
-        "Once you’ve mastered a higher level that includes everything from a lower one, the lower one counts as done too."
-      ))} ${PATH_CHECK_ENABLED && !isExplorerModeEnabled() ? escapeHtml(tr(
-        "Im Kurztest unter einer Etappe kannst du abhaken, was du schon kannst. Dafür muss fast jede Aufgabe auf Anhieb stimmen.",
-        "Use the quick test below a stage to check off what you already know. For that, almost every task has to be right first time."
-      )) : ""}</p>
     </div>`;
 
   finishLearningPathRows(container);
@@ -1782,6 +1766,7 @@ function renderLearningPathDetailView() {
   container.querySelectorAll("[data-lp-check]").forEach(btn => {
     btn.addEventListener("click", () => startPathCheck(path.id, Number(btn.dataset.lpCheck)));
   });
+  container.querySelector("[data-lp-marks]")?.addEventListener("click", openPathMarks);
   container.querySelector("[data-lp-stop]")?.addEventListener("click", () => stopActiveLearningPath());
   container.querySelector("[data-lp-overview]")?.addEventListener("click", () => openLearningPathsOverview());
   state.updateHeaderSubtext();
@@ -1885,6 +1870,7 @@ function refreshLearningPathSurfaces() {
 }
 
 function initLearningPaths() {
+  initPathMarks();
   document.getElementById("pathDayEndHome")?.addEventListener("click", () => choosePathDayEnd("home"));
   document.getElementById("pathDayEndPath")?.addEventListener("click", () => choosePathDayEnd("path-detail"));
   document.getElementById("pathDayEndContinue")?.addEventListener("click", () => choosePathDayEnd("continue"));

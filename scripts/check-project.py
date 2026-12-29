@@ -6,7 +6,7 @@ Verwendung:
     python3 scripts/check-project.py             # Komplettprüfung inkl. Bundle-Check
     python3 scripts/check-project.py --no-bundle # Ohne Bundle-Check (z. B. vor Rebuild)
     python3 scripts/check-project.py --strict    # Auch i18n/Knowledge-Hinweise als Fehler werten
-    python3 scripts/check-project.py --dev       # DE+EN-first: fehlende 8 Zielsprachen nur als Hinweis werten
+    python3 scripts/check-project.py --dev       # DE+EN-first: fehlende 19 Zielsprachen nur als Hinweis werten
     python3 scripts/check-project.py --no-tests  # Ohne Logik-Tests (statische Wächter laufen trotzdem, < 1 s)
     python3 scripts/check-project.py --tier=deep # Logik-Tests inkl. Tiefen-Fuzzing (vor Releases)
     python3 scripts/check-project.py --no-contrast # Ohne WCAG-Kontrastprüfung gegen die Baseline (~3 s)
@@ -324,7 +324,7 @@ for (const lang of ["en", ...langs]) {
   }
 }
 
-// 5. Scan tr("de", "en") / tf("de", "en", ...) calls in app scripts without inline 8-lang map
+// 5. Scan tr("de", "en") / tf("de", "en", ...) calls in app scripts without inline 19-lang map
 function extractCallSkeleton(src, openParenIdx) {
   let out = "";
   let depth = 0;
@@ -638,7 +638,7 @@ def main() -> int:
                         help="Test-Tier für run-tests.js (Standard: standard; vor Releases: deep)")
     parser.add_argument("--strict", action="store_true", help="Alle Hinweise (tr/tf & Knowledge-Lücken) als Fehler werten")
     parser.add_argument("--dev", "--allow-missing-i18n", dest="dev", action="store_true",
-                        help="DE+EN-first: fehlende Einträge in den 8 Zielsprachen (fr…ar) nur als Hinweis statt Fehler werten")
+                        help="DE+EN-first: fehlende Einträge in den 19 Zielsprachen (fr…ar) nur als Hinweis statt Fehler werten")
     parser.add_argument("--no-contrast", action="store_true", help="WCAG-Kontrastprüfung (check-css-contrast.py) überspringen")
     args = parser.parse_args()
     if args.dev and args.strict:

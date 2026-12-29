@@ -6,6 +6,7 @@
 //  • typeof-Wachen in diesen Knotenfunktionen zeigen auf existierende Funktionen (Umbenennung fiele sonst still durch)
 //  • Weiches Scrollen läuft über getScrollBehavior() und achtet damit auf „Bewegung reduzieren“
 //  • Jede App-Datei aus index.html gehört zu mindestens einer Test-Suite (Grundlage für scripts/test-scope.py)
+//  • Globale App-Skripte starten mit "use strict" (erste 25 Z.), CSP/kein ESM/kein CDN, Regel-Globs & STATUS.md ≤ 80 Z.
 "use strict";
 
 // Stopp-Funktionen, die bewusst NICHT im Hintergrund-Stopp hängen (mit Begründung)
@@ -430,5 +431,136 @@ module.exports = (t) => {
       }
     }
     assert.strictEqual(sb.getLegalDocument("licenses", "de").isDraft, false);
+  });
+
+  t.test('Globale App-Skripte: "use strict" in den ersten 25 Zeilen', { tier: "fast", isolate: false }, () => {
+    const rootJs = fs.readdirSync(ROOT)
+      .filter(f => f.endsWith(".js") && f !== "sw.js" && f !== "tone.js");
+    const moduleJs = fs.readdirSync(path.join(ROOT, "js"))
+      .filter(f => f.endsWith(".js"))
+      .map(f => `js/${f}`);
+    const htmlJs = [...html.matchAll(/(?:src|data-lazy-src)="([^"]+\.js)"/g)]
+      .map(m => m[1])
+      .filter(rel => !/^(?:samples\/|i18n\/dist\/|knowledge\/dist\/|tone\.js$|https?:|\/\/)/.test(rel));
+    const files = sorted([...rootJs, ...moduleJs, ...htmlJs]);
+    assert.ok(files.length >= 100, `zu wenige globale App-Skripte gefunden (${files.length})`);
+
+    const strictRe = /^\s*["']use strict["'];?\s*$/m;
+    const missing = [];
+    for (const rel of files) {
+      const head = read(rel).split(/\r?\n/).slice(0, 25).join("\n");
+      if (!strictRe.test(head)) missing.push(rel);
+    }
+    assert.deepStrictEqual(missing, [], `Globale App-Skripte ohne "use strict" in den ersten 25 Zeilen:\n${missing.join("\n")}`);
+  });
+
+  t.test("CSP & Offline-Disziplin: kein eval, new Function, ES-Module, Blob-Worker oder CDN", { tier: "fast", isolate: false }, () => {
+    const rootJs = fs.readdirSync(ROOT).filter(f => f.endsWith(".js") && f !== "sw.js" && f !== "tone.js");
+    const moduleJs = fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`);
+    const jsFiles = sorted([...rootJs, ...moduleJs]);
+    const cdnHostRe = /https?:\/\/(?:[\w-]+\.)?(?:jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|esm\.sh|skypack\.dev)\b/i;
+    const issues = [];
+
+    for (const rel of jsFiles) {
+      const lines = read(rel).split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        if (/^\s*(?:\/\/|\*)/.test(line)) return;
+        const where = `${rel}:${idx + 1}`;
+        if (/\beval\s*\(/.test(line)) issues.push(`${where}: eval() verboten (CSP)`);
+        if (/\bnew\s+Function\s*\(/.test(line)) issues.push(`${where}: new Function() verboten (CSP)`);
+        if (/^\s*(?:import|export)\s+(?:[\w*{]|default\b|type\b)/.test(line)) issues.push(`${where}: ES-Modul-Syntax verboten`);
+        if (/\bnew\s+(?:Shared)?Worker\s*\([^)]*(?:createObjectURL|blob:)/i.test(line)) issues.push(`${where}: Blob-Worker verboten (CSP)`);
+        if (/\bimportScripts\s*\(/.test(line)) issues.push(`${where}: importScripts() verboten`);
+        if (cdnHostRe.test(line)) issues.push(`${where}: externe CDN-URL verboten`);
+      });
+    }
+
+    const htmlPages = ["index.html", "imprint.html", "privacy.html", "terms.html", "licenses.html"]
+      .filter(f => fs.existsSync(path.join(ROOT, f)));
+    for (const rel of htmlPages) {
+      const lines = read(rel).split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        const where = `${rel}:${idx + 1}`;
+        if (/<script\b[^>]*\btype\s*=\s*["']module["']/i.test(line)) issues.push(`${where}: <script type="module"> verboten`);
+        if (/<script\b[^>]*\bsrc\s*=\s*["'](?:https?:)?\/\//i.test(line)) issues.push(`${where}: externes <script> verboten`);
+        if (/<link\b[^>]*\brel\s*=\s*["'][^"']*(?:stylesheet|preload|modulepreload)[^"']*["'][^>]*\bhref\s*=\s*["'](?:https?:)?\/\//i.test(line)) {
+          issues.push(`${where}: externes Stylesheet/Preload verboten`);
+        }
+        if (cdnHostRe.test(line)) issues.push(`${where}: externe CDN-URL verboten`);
+      });
+    }
+
+    for (const cssPath of require("./lib/css.js").stylesheetPaths(ROOT)) {
+      const lines = read(cssPath).split(/\r?\n/);
+      lines.forEach((line, idx) => {
+        if (/^\s*(?:\/\*|\*)/.test(line)) return;
+        const where = `${cssPath}:${idx + 1}`;
+        if (/@import\s+url\(\s*["']?(?:https?:)?\/\//i.test(line)) issues.push(`${where}: externes CSS @import verboten`);
+        if (cdnHostRe.test(line)) issues.push(`${where}: externe CDN-URL in CSS verboten`);
+      });
+    }
+
+    assert.deepStrictEqual(issues, [], `CSP-/Offline-Verstöße gefunden:\n${issues.join("\n")}`);
+  });
+
+  t.test("Regel-Integrität: alle paths:-Globs in .claude/rules/*.md matchen existierende Dateien", { tier: "fast", isolate: false }, () => {
+    const rulesDir = path.join(ROOT, ".claude", "rules");
+    const ruleFiles = fs.readdirSync(rulesDir).filter(f => f.endsWith(".md")).sort();
+    assert.ok(ruleFiles.length >= 15, `zu wenige Regeldateien in .claude/rules/ (${ruleFiles.length})`);
+
+    const skipDirs = new Set([".git", "__pycache__", "node_modules", "daw-sampling", "screenshots", "docs"]);
+    const repoFiles = [];
+    (function walk(dir, prefix) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.isSymbolicLink()) continue;
+        const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+        if (entry.isDirectory()) {
+          if (!skipDirs.has(entry.name)) walk(path.join(dir, entry.name), rel);
+        } else if (entry.isFile()) {
+          repoFiles.push(rel);
+        }
+      }
+    })(ROOT, "");
+
+    const ruleGlobToRe = (pat) => new RegExp(
+      "^" + pat.split("**").map(part =>
+        part.split("*").map(seg => seg.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join("[^/]*")
+      ).join(".*") + "$"
+    );
+
+    const problems = [];
+    for (const file of ruleFiles) {
+      const raw = read(`.claude/rules/${file}`);
+      const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(raw);
+      if (!fm) {
+        problems.push(`${file}: YAML-Frontmatter mit paths: fehlt`);
+        continue;
+      }
+      const globs = [];
+      for (const line of fm[1].split(/\r?\n/)) {
+        const m = /^\s*-\s*["']?(.+?)["']?\s*$/.exec(line);
+        if (m) globs.push(m[1]);
+      }
+      if (!globs.length) {
+        problems.push(`${file}: keine paths:-Einträge im Frontmatter`);
+        continue;
+      }
+      const seen = new Set();
+      for (const pat of globs) {
+        if (seen.has(pat)) problems.push(`${file}: doppelter Glob „${pat}“`);
+        seen.add(pat);
+        const rx = ruleGlobToRe(pat);
+        if (!repoFiles.some(f => rx.test(f))) {
+          problems.push(`${file}: toter Glob „${pat}“ (passt auf keine Datei)`);
+        }
+      }
+    }
+    assert.deepStrictEqual(problems, [], `Fehlerhafte paths:-Globs in .claude/rules/:\n${problems.join("\n")}`);
+  });
+
+  t.test("STATUS.md bleibt kompakt (höchstens 80 Zeilen)", { tier: "fast", isolate: false }, () => {
+    const raw = read("STATUS.md");
+    const lines = raw.replace(/\r?\n$/, "").split(/\r?\n/);
+    assert.ok(lines.length <= 80, `STATUS.md hat ${lines.length} Zeilen (Limit aus AGENTS.md: höchstens 80 Zeilen)`);
   });
 };

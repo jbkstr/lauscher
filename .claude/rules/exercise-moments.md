@@ -1,0 +1,49 @@
+---
+paths:
+  - "js/musical-moments.js"
+  - "js/musical-moments-harmony.js"
+  - "js/musical-moments-melody.js"
+  - "js/musical-moments-rhythm.js"
+  - "js/musical-moments-mastery.js"
+  - "js/musical-encore.js"
+  - "js/stage-moments.js"
+  - "js/exercises.js"
+  - "js/playback.js"
+---
+
+# Klingende Antwort, Stufen-Musik & Bühnen-Momente
+
+Siehe auch [exercise-modes.md](exercise-modes.md) für Registry, Fehlerwiederholung und Fehlerrückmeldung.
+
+## Klingende Antwort (js/musical-moments.js, js/musical-moments-harmony.js)
+
+- Nach einer richtigen Antwort klingen die Töne der Aufgabe kurz nach und kommen in einem Akkord an, in dem sie zu Hause sind. Übungen liefern das über den Hook `successEcho(ex, { fullness, pick })` → `{ events: [{ at, dur, notes (MIDI), velocity, releaseSec }], caption?, endSec? }`; ohne Hook bleibt es still. Bisher Intervalle, Kadenzen, Schlussarten, Modulation, Modi, Melodien und Rhythmen. Den Ablauf macht `handleDefaultAnswer`; Übungen mit eigenem Antwortweg rufen `prepareSuccessEcho` und dann `continueWithSuccessEcho(ex, echo, wartezeitOhneKlang, advance, { autoNext, startAtSec })` auf (Melodie, Diktat, Nachklopfen, `finishAural`). Ein Echo kann außerdem `percussion: [[s, art, stärke]]`, `steps` (Kacheln leuchten mit) und je Ton `level` liefern.
+- **Akkordfolgen** (`js/musical-moments-harmony.js`): Zuerst klingt der gesuchte Akkord im Satz der Aufgabe, dann ein Weg aus `CADENCE_ECHO_WAYS` zum Grundakkord (Stimmführung `voiceCadenceProgression`). Neue Kadenzstufen dort eintragen, ein Test meldet fehlende. Halb- und Trugschluss werden aufgelöst, die Modulation kommt in der neuen Tonart an, Modi spielen Wendung oder Akkordpendel aus `MODE_ECHO_MOVES`. Gemeinsame Bausteine: `createEchoScore`, `buildEchoRun`, `addEchoArrival`.
+- **Melodien** (`js/musical-moments-melody.js`; `melody`, `phrase-errors`, `phrase-features`, `aural-features`, Echo-Motive in `aural-pulse`): `buildMelodyEcho` spielt genau die gelöste Melodie und begleitet sie. `harmonizeMelody` sucht je Schlag den passenden Akkord, `voiceMelodyEcho` setzt Bass und zwei Mittelstimmen darunter. Drei Begleitungen wechseln (`MELODY_ECHO_FIGURES`). Offene Enden gehen einen Schritt zum Grundakkord (`MELODY_ECHO_LANDINGS`). Angepeilt sind 3,6 s, lange Melodien laufen zügiger als in der Aufgabe, aber kein Ton kürzer als 0,19 s. Merkmale wie lauter oder langsamer bleiben hörbar (`LISTENING_ECHO_SHADES`). Begleitungen, Längen und Grooves vom Nutzer am 26.12.2026 nach Hörprobe freigegeben, Änderungen am Klang nur nach neuer Hörprobe.
+- **Rhythmen** (`js/musical-moments-rhythm.js`; `rhythm-meter`, `rhythm-dictation`, `rhythm-tap`, `rhythm-groove`, `aural-pulse`): ein Takt als Groove mit Klavier und Schlagwerk über einem von fünf Akkordwegen (`RHYTHM_ECHO_WAYS`). In Diktat und Nachklopfen spielt das Klavier genau die Einsätze der Aufgabe, die Clave verdoppelt sie. Nach dem Nachklopfen und in „Puls und Echo“ setzt er auf dem nächsten Schlag ein (`getNextPulseSec`), auch wenn die Runde mit dem achten Treffer mitten im Takt endet (`ex.pulseEndSec`). Solange er klingt, startet ein überzähliger Schlag keine neue Runde.
+- **Lautstärke:** `level` je Ton macht leiser, ohne die Klangfarbe zu ändern. Gemessen liegt die Begleitung 3,5 bis 7 dB unter der Melodie, der Groove 3 bis 6,5 dB über den Schlägen der Aufgabe.
+- **Abwechslung:** `pick(itemKey, contexts)` → `{ style, context }` wählt Umgebung und Spielweise, Standard ist `pickSuccessEchoScene`: Jede der sechs Spielweisen (`ECHO_STYLES`) pausiert drei Antworten, zuerst kommt die, die für diese Aufgabe am seltensten dran war. Weitere Übungen geben ihre eigenen Umgebungen hinein. Tests legen die Wahl über `pick` fest.
+- **Zwei Zuhause je Intervall** (`INTERVAL_ECHO_HOMES`): eines in Dur, eines in Moll, das vertraute steht vorn. Das zweite kommt erst dazu, wenn das Intervall rund fünfmal gelöst ist (`INTERVAL_FAMILIAR_COUNT`, geschätzt aus `profile.levelStats` aller vier Übungen, ohne eigenes Profilfeld) und sich seine Tonart nennen lässt.
+- Nie in Prüfungen, im Hörvergleich und im Nur-Hören-Modus. Keine Wertung, nichts wird gespeichert, jede richtige Antwort klingt (nur Spielweise und Tonart wechseln). Schalter ist `playCorrectAnswerAudio`: „Klang bei richtiger Antwort“ in den Einstellungen und „Notenton“ beim Notenlesen. Aus oder stumm heißt: Wartezeit wie ohne Klang.
+- **Ruhiger Schluss** (nach dem Hörtest vom 22.12.2026, vorher wirkte er abgehackt und treibend): Nach dem Schlussakkord wird es nie schneller. Der nächste Einsatz folgt frühestens nach einer Achtel (0,24 s), oder der Akkord perlt als ein Griff (`strum`, höchstens 0,055 s je Ton). Abstände von 0,1 bis 0,2 s wirken gehetzt. Eine Serie bringt mehr Töne im selben Einsatz, nie weitere Einsätze. In Akkordfolgen ist kein Schritt kürzer als der vorige (`PROGRESSION_STEPS`).
+- **Ausklang:** Ab `endSec` verklingen alle Töne gemeinsam über `ECHO_FADE_SEC` (1 s), Akkordwechsel gehen mit `ECHO_PEDAL_SEC` ineinander über. Beides steht als `releaseSec` an jedem Ton, `createEchoScore` rechnet es aus. Ohne Angabe gilt der kurze Ausklang des eingestellten Klavierklangs (0,42 s), der den letzten Ton abschneidet.
+- Danach bleibt es rund 0,4 bis 0,5 s still, erst dann kommt die nächste Aufgabe (`ECHO_TAIL_MS`, mit viel Hall `ECHO_ROOM_TAIL_MS`). Sie kommt 1,1 s später als ohne Klang (1,05 s), bei drei Akkorden 1,4 s, mit viel Hall jeweils 0,4 s mehr. Diese Wartezeit hat der Nutzer ausdrücklich gelobt, mehr Ruhe also nur innerhalb dieser Zeit schaffen. Tipp auf Bühne, Kachel oder „Weiter“ überspringt (`skipSuccessEcho`). Die Sitzung hängt nur an `audioEngine.playbackId`, jedes `stopPlayback()` beendet sie mit.
+- Tonsatz: Anschlag zwischen 0,41 und 0,94 (sonst lädt das Klavier eine weitere Anschlagsstufe), Bass mindestens eine Quinte unter dem tiefsten Klangton, kein Ton schlägt zweimal dicht hintereinander an. Die Suite `musical-moments` zählt alle Fälle durch. Die Tonart steht nur im Text, wenn beide Töne so geschrieben sind, wie sie dort heißen (`getIntervalEchoKeyName`: Stufe und Vorzeichen, F–Ges ist Ges-Dur, F–Fis nicht Fis-Dur).
+
+## Musik zu „Sitzt jetzt sicher“ (js/musical-moments-mastery.js)
+
+- Zeigt die Bühne einen Stufen-Wechsel (`getStageMomentChange`), ersetzt ein kurzes komponiertes Stück die klingende Antwort (`prepareLevelMusic` in `prepareSuccessEcho`). Vom Nutzer am 22.12.2026 nach Hörprobe gewählt: alle vier Charaktere im Wechsel (`LEVEL_MUSIC_CHARACTERS`: Aufblühen, Kleines Lied, Choral, Spieluhr). Noten nur nach neuer Hörprobe ändern. Schalter `LEVEL_MUSIC_ENABLED`.
+- Bisher für Intervalle, Akkorde (samt Umkehrungen und Jazz-Voicings), Kadenzen, Schlussarten und Modulation (`getLevelMusicScene`). Übrige Übungen, Tagesrunde, Übe-Mix und Vergleichs-Drill behalten ihre gewohnte Antwort.
+- **Nur Klänge der Stufe:** `LEVEL_MUSIC_PHRASES` enthält je Klangvorrat vier Stücke. Moll-Stufen klingen in Moll (`toMinorLevelNote`), Septakkorde nur, wo sie geübt wurden, ii und iii nur ab der passenden Kadenzstufe. Das Stück steht in der Tonart der gelösten Aufgabe.
+- **Wechsel** ohne eigenes Profilfeld: Reihenfolge aus der Zahl sicherer und aufgefrischter Stufen (`pickLevelMusicCharacter`), dadurch auch nach einem Neustart fortgesetzt. Die Spieluhr klingt nur auf dem Klavier allein.
+- Dauer 3,2 bis 3,5 s, nächste Aufgabe nach rund 4,5 s, mit viel Hall rund 5 s. So lange bleibt auch der Bühnentext stehen (`STAGE_MOMENT_MAX_EXTRA_MS`).
+
+## Momente auf der Bühne (js/stage-moments.js)
+
+- **„Sitzt jetzt sicher“, „Sitzt weiter sicher“ (Auffrischung bestanden), „Sitzt dauerhaft“:** `recordPracticeNodeResult` erkennt den Wechsel (`getLevelChangeKind`) und gibt ihn an `noteLevelChange`. Jeder Wechsel hat genau einen Empfänger: Tagesrunde, Übe-Mix und Vergleichs-Drill nennen ihn im Rückblick (`getLevelChangeLines`, nur Stufen, die am Ende noch sicher sind; endet die Runde ohne Rückblick, im Toast), sonst nennt ihn die Bühne. Kein Fenster, kein Profilfeld.
+- **Ablauf:** 0,45 s „RICHTIG!“, dann drei eigene Zeilen (`#stageMomentKicker`, `#stageMomentName`, `#stageMomentLevel`), nach 3,2 s die nächste Aufgabe (mit Musik zur Stufe nach rund 4,5 s). Ein Tipp auf die Bühne geht sofort weiter. Übungen mit eigenem Weiter-Timer geben ihre Wartezeit durch `holdForStageMoment(ms)`, sonst kommt die nächste Aufgabe zu früh (Test „Alle Mechaniken: „Sitzt jetzt sicher“ …“ in answers.test.js). Ohne Moment bleibt die Wartezeit unverändert. Nur das Notenlesen läuft im eigenen Takt weiter.
+- **Platz:** Die Zeilen tragen die Klassen der gewohnten und verdichten sich mit. Fehlt eine, rückt der Text auf. Lange Stufennamen werden gekürzt statt abgeschnitten (`getLevelNameVariants`, gemessen mit `isStageLineCut`). In den Toast kommt der Wechsel, wenn die Bühne keinen Platz hat oder er weniger als 0,7 s zu sehen war, etwa weil „Weiter“ getippt wurde oder ein Fenster ihn verdeckt.
+- **„Vorhin verwechselt, jetzt erkannt“** gehört zu `review-comeback`: einmal je Verwechslung beim ersten Treffer danach (`ex.isComeback`, gesetzt in `noteSessionReviewAnswer` und `noteNotationReviewAnswer`). Der Satz steht als dritte Bühnenzeile, wo er ganz hineinpasst, dazu klingt die Antwort so voll wie zehn richtige in Folge (`COMEBACK_ECHO_FULLNESS`). Die Serie beginnt nach dem Fehler trotzdem bei null. Wird dabei auch die Stufe sicher, hat das Vorrang.
+- Ohne „Fortschrittshinweise“, in Prüfungen, im Hörvergleich und im Nur-Hören-Modus entfallen die Texte (`canShowStageMoment`). Ist nur der Klang aus, bleiben sie. Ansage über `#a11yMomentAnnouncer`, damit sie „Richtig: …“ nicht verdrängt.
+- Die Serie („✦ 5 in Folge“ und das Lob dazu, `renderStageStreakUI`) hängt am selben Schalter. Gezählt wird sie immer, für Erfolge und Klang. Hilfeknöpfe warnen nicht vor dem Verlust der Serie.
+- Neue Übung mit eigenen Stufennamen: `describePracticeNode` (js/categories.js) muss den Schlüssel aus `levelStats` richtig benennen.

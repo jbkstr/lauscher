@@ -5,6 +5,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Compare major and minor in the Piano Guide: switch a chord from major to minor or back, then flip between “Before” and “Now” in the same position. A diamond marks the note that changed on the key, in the note list and on the staff, and a short sentence says which notes stayed. Switching between major and minor now also keeps the chosen inversion.
+- “First Year on an Instrument” now offers the voluntary major/minor comparison from “Songs by Ear” if you keep mixing the two up, and its listening steps tell you when only a second day of practice is missing for the checkmark.
+- “Imagine the fifth” in Intervals trains your inner ear without a microphone: hear a single starting note, imagine or softly hum the fifth above it for as long as you like, then compare with one note and decide whether it was the fifth. Afterwards you hear the fifth and, if it was different, the note you were given. Six tasks per round from changing starting notes, nothing is scored or stored.
 - Listening lesson for your first intervals: the introduction to “Melodic (Ascending)” level 1 now lets you hear unison, major third, fifth and octave before you name them. Compare two at a time, then all four, and pick out six hidden examples from changing starting notes. Nothing counts toward your progress, and you can start right away at any point. It also opens when you come from a learning path.
 - Learning support for “Theory & Ear · Foundation”: if you keep mixing up fourths and fifths in “up to the fifth”, Lauscher offers a voluntary comparison. Hear both from the same starting note, hear which of the two notes is at rest, and try three short tasks that don’t count. “Tricky right now” on the home screen opens it for rising fourths and fifths, too. The listening steps of this path now also tell you when only a second day of practice is missing for the checkmark.
 - Hear the opening third for yourself: once “up to the fifth” is done, the minor/major third encore offers “Try it myself” with eight newly composed melody openings. Nothing is scored or stored.
@@ -12,6 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Listening help for major and minor: if you keep mixing them up in the “Songs by Ear” starter, Lauscher offers a voluntary comparison. Hear both chords broken from the same root, then just the first two notes, and try three short tasks on other roots. They don’t count toward your progress, and “Keep practicing” returns to your unchanged exercise. “Tricky right now” on the home screen opens the same comparison before its practice round.
 
 **Improved**
+- Learning paths now show how checkmarks work in pictures instead of a long paragraph: “How to earn checkmarks” at the end of a path opens a window with an example over two practice days, plus exams, articles and shortcuts.
 - Rising, falling and block chords no longer stay on C, from the major/minor starter up to the highest level: the first five tasks use C, the next ten switch between C, F and G, and after that every root comes up. A short note announces the change. If you’ve practiced before, you start where you left off. The root menu now offers “Automatic” and a fixed C for these exercises, and roots you choose yourself stay as they are.
 - Longer notes at the top of the screen use the available width instead of breaking into many short lines.
 - Learning paths no longer lose the thread: “Keep practicing” on the home screen (and the Android widget) resumes an open path step inside the path, the next step is always named with its level, the “Step done” prompt returns after a theme unlock, and articles opened from a path end with the next required step.
@@ -26,6 +30,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Web updates no longer reuse older tool and knowledge scripts from the browser cache. This also repairs affected offline copies and restores background stopping for the metronome.
 - Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
 - MIDI scale step and notation match evaluation no longer treats an explicit `null` anchor or target field as MIDI note `0`.
+- In Urdu and Arabic, the root buttons in the Piano Guide now show the accidental after the note name (E♭ instead of ♭E).
 
 ## 0.67.0-beta (Build 86) – 2026-12-28
 

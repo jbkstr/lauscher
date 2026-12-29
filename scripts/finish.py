@@ -8,7 +8,7 @@ und vollständiger Fehlerausgabe bei Abbruch.
 Verwendung:
     python3 scripts/finish.py                # Nötige Builds + passender check-project.py
     python3 scripts/finish.py --quick        # Schnelllauf während der Arbeit (betroffene Suiten, ohne Bundle/Kontrast)
-    python3 scripts/finish.py --dev          # DE+EN-first: fehlende 8 Zielsprachen vorläufig nur als Hinweis werten
+    python3 scripts/finish.py --dev          # DE+EN-first: fehlende 19 Zielsprachen vorläufig nur als Hinweis werten
     python3 scripts/finish.py --sync         # Zusätzlich Android- & iOS-Sync (--no-open --skip-build)
     python3 scripts/finish.py --sync-only    # Nur Android- & iOS-Sync (--no-open --skip-build, nach vorherigem finish.py)
     python3 scripts/finish.py --strict       # --strict bei check-project.py erzwingen (bei Textänderungen automatisch)
@@ -291,7 +291,7 @@ def main() -> int:
     parser.add_argument("--sync", action="store_true", help="Zusätzlich sync-android.sh & sync-ios.sh (--no-open --skip-build) ausführen")
     parser.add_argument("--sync-only", action="store_true", help="Nur sync-android.sh & sync-ios.sh (--no-open --skip-build) ausführen")
     parser.add_argument("--strict", action="store_true", help="--strict bei check-project.py erzwingen")
-    parser.add_argument("--dev", action="store_true", help="DE+EN-first: fehlende 8 Zielsprachen (fr…ar) nur als Hinweis werten")
+    parser.add_argument("--dev", action="store_true", help="DE+EN-first: fehlende 19 Zielsprachen (fr…ar) nur als Hinweis werten")
     parser.add_argument("--all-tests", action="store_true", help="Alle Logik-Tests erzwingen (auch ohne JS-Änderungen)")
     parser.add_argument("--no-bundle", action="store_true", help="Mobile-Bundle weder neu bauen noch prüfen")
     parser.add_argument("--no-contrast", action="store_true", help="WCAG-Kontrastprüfung überspringen")
