@@ -64,6 +64,37 @@ module.exports = (t) => {
 
   t.suite("playback");
 
+  t.test("Dreiklänge: Zeit, Dauer und Anschlag verraten die Lösung nicht, nur die Tonhöhe unterscheidet sich", async (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    const noteToMidi = getLex("noteToMidi");
+    for (const [mode, level] of [["chord-arp-up", getLex("CHORD_ENTRY_LEVEL")], ["chord-arp-up", 1], ["interval-chords", 1]]) {
+      setModeLevel(state, mode, level);
+      const heard = new Map();
+      for (let i = 0; i < 60 && heard.size < getLex("CHORD_LEVEL_POOLS")[level].length; i++) {
+        sb.generateExercise();
+        const key = state.currentExercise.targetItem.key;
+        if (heard.has(key)) continue;
+        spy.reset();
+        const start = ctx.clock.now();
+        sb.playSequence();
+        for (let k = 0; k < 8; k++) await Promise.resolve();
+        timers.advance(12000);
+        const steps = spy.soundCalls().filter(c => c.name === "playStep");
+        heard.set(key, {
+          midis: steps.flatMap(c => c.args[0].map(noteToMidi)),
+          form: JSON.stringify(steps.map(c => [c.at - start, c.args[0].length, ...c.args.slice(1)]),
+            (field, value) => field === "atTime" ? Math.round((value - steps[0].args[4].atTime) * 1000) : value)
+        });
+      }
+      assert.strictEqual(heard.size, getLex("CHORD_LEVEL_POOLS")[level].length, `${mode} L${level}`);
+      assert.strictEqual(new Set([...heard.values()].map(h => h.form)).size, 1, `${mode} L${level}: gleiche Form für alle Antworten`);
+      const { midis: major } = heard.get("maj");
+      const { midis: minor } = heard.get("min");
+      assert.ok(major.length >= 3, "es klingt etwas");
+      assert.deepStrictEqual(minor.map((midi, i) => major[i] - midi), major.map((_, i) => i % 3 === 1 ? 1 : 0), "allein die Terz liegt tiefer");
+    }
+  });
+
   // ---------- „Vergleich nach Fehlern abspielen“ ----------
 
   /** Aufgabe erzeugen, falsch antworten und die Klangaufrufe danach liefern */

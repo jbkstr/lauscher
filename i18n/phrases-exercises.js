@@ -61019,5 +61019,26 @@ registerColocatedPhrases({
     cs: "Procvičit něco jiného",
     ko: "다른 내용 연습하기",
     hu: "Mást gyakorlok"
+  },
+  "Achte auf den Schritt vom ersten zum mittleren Ton. Bei Moll ist er kleiner.": {
+    fr: "Écoute surtout l’écart entre la première note et celle du milieu. Il est plus petit en mineur.",
+    es: "Fíjate en el paso de la primera nota a la del medio. En menor es más pequeño.",
+    it: "Ascolta il passo dalla prima nota a quella centrale. In minore è più piccolo.",
+    nl: "Let op de stap van de eerste naar de middelste toon. Bij mineur is die kleiner.",
+    da: "Læg mærke til afstanden fra den første til den midterste tone. I mol er den mindre.",
+    no: "Lytt til steget fra den første til den midterste tonen. I moll er det mindre.",
+    pl: "Zwróć uwagę na krok od pierwszego do środkowego dźwięku. W moll jest mniejszy.",
+    uk: "Зверни увагу на крок від першого до середнього тону. У мінорі він менший.",
+    ur: "پہلے سے درمیانی سُر تک کے فاصلے پر دھیان دیں۔ مائنر میں یہ کم ہوتا ہے۔",
+    tr: "İlk sesten ortadaki sese geçişe dikkat et. Minörde bu adım daha küçüktür.",
+    ar: "ركّز على المسافة من النغمة الأولى إلى النغمة الوسطى. تكون أصغر في التآلف الصغير.",
+    sv: "Lyssna på steget från den första till den mellersta tonen. I moll är det mindre.",
+    el: "Πρόσεξε την απόσταση από την πρώτη ως τη μεσαία νότα. Στην ελάσσονα είναι μικρότερη.",
+    fi: "Kiinnitä huomiota askeleeseen ensimmäisestä keskimmäiseen säveleen. Mollissa se on pienempi.",
+    pt: "Preste atenção no passo da primeira nota até a do meio. No acorde menor, ele é mais curto.",
+    ja: "最初の音からまん中の音までの幅に注目しましょう。マイナーではその幅が狭くなります。",
+    cs: "Všímej si kroku od prvního k prostřednímu tónu. V moll je menší.",
+    ko: "첫 음에서 가운데 음까지의 간격에 귀 기울여 보세요. 마이너에서는 그 간격이 더 좁아요.",
+    hu: "Figyeld a lépést az első hangtól a középsőig. Mollban ez kisebb."
   }
 });

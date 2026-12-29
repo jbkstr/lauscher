@@ -253,7 +253,7 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
       startListenOnlyCycle();
       return;
     }
-    if (offerPathDayEnd(ex)) return;
+    if (offerListeningAid(ex, advanceToNextExercise) || offerPathDayEnd(ex)) return;
     generateExercise();
     if (shouldAutoContinue) {
       playSequence();
@@ -357,6 +357,24 @@ function playMelodicIntervalPair(refNote, secondNote, options = {}) {
     return timing.cycleMs;
   }
   return timing.stepMs + Math.round(timing.note2DurSec * 1000) + 120;
+}
+
+/** Gebrochener Akkord zum Vergleichen, Töne in Spielreihenfolge. Liefert die Klangdauer in ms. */
+function playChordArpeggioNotes(notes) {
+  const playbackId = audioEngine.playbackId;
+  const timing = getChordArpeggioPromptTiming(notes.length, state.activeBpm);
+  notes.forEach((note, idx) => {
+    const dur = idx === notes.length - 1 ? timing.lastNoteDurSec : timing.noteDurSec;
+    const play = () => audioEngine.playStep([note], dur, null, "cadence", { phrase: sequencePhrasing("arpeggio", idx, notes.length) });
+    if (idx === 0) {
+      play();
+      return;
+    }
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId === playbackId) play();
+    }, idx * timing.stepMs);
+  });
+  return timing.cycleMs;
 }
 
 /**
@@ -466,20 +484,7 @@ function playWrongAnswerCompareSide(side) {
     const notes = isChosen ? chosenOffsets.map(s => midiToNote(baseRoot + s)) : (def.notes || []);
     showChordVisual();
     if (isChordArpeggioMode(ex.type)) {
-      const seq = ex.type === "chord-arp-down" ? [...notes].reverse() : notes;
-      const timing = getChordArpeggioPromptTiming(seq.length, state.activeBpm);
-      seq.forEach((note, idx) => {
-        const dur = idx === seq.length - 1 ? timing.lastNoteDurSec : timing.noteDurSec;
-        if (idx === 0) {
-          audioEngine.playStep([note], dur, null, "cadence", { phrase: sequencePhrasing("arpeggio", idx, seq.length) });
-          return;
-        }
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== cmpId) return;
-          audioEngine.playStep([note], dur, null, "cadence", { phrase: sequencePhrasing("arpeggio", idx, seq.length) });
-        }, idx * timing.stepMs);
-      });
-      return timing.cycleMs;
+      return playChordArpeggioNotes(ex.type === "chord-arp-down" ? [...notes].reverse() : notes);
     }
     audioEngine.playStep(notes, 1.2, null, "cadence");
     return 1300;

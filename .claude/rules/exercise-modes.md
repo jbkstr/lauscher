@@ -61,6 +61,7 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - Beides nur beim Üben, nie in Prüfungen und nicht im Nur-Hören-Modus.
 - Neue Übungen mit festem Antwort-Pool: `reviewScope`/`reviewKey` am Aufgabenobjekt setzen, Ziel über `pickTargetKeyWithSessionReview` (oder `pickSessionReviewKey` + `filterCoolingSessionReviewKeys` + `pickWeightedReviewItem`) wählen und die Antwort per `noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey)` melden.
 - **„Gerade knifflig“ & Vergleichs-Drill** (js/practice-insights.js): aus `profile.reviewConfusions` (`getTrickySpots`, Startseite `#homeTrickyHint`); der Drill (`state.focusDrill`) greift über `pickFocusDrillKey` in `pickSessionReviewKey` und endet nach `FOCUS_DRILL_TASKS` gelösten Aufgaben.
+- **Hörhilfe für Dur und Moll** (js/listening-aid.js, Fenster `#listeningAidBackdrop`): Pilot im Einstieg „Dur oder Moll“ von „Songs nach Gehör“, Angebot nach 3 Verwechslungen in 6 Aufgaben, höchstens einmal je App-Start. Bei „Gerade knifflig“ mit Dur und Moll öffnet `openTrickySpot` sie vor dem Drill. Hilfsaufgaben ändern nur den Grundton und zählen nirgends mit, alles steht nur in `state.listeningAid*`. Nach einer Antwort kommt sie vor dem Hinweis auf den zweiten Übungstag, nie beides zugleich.
 
 ## Vergleich nach Fehlern (js/playback.js)
 

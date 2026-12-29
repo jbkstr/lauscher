@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Listening help for major and minor: if you keep mixing them up in the “Songs by Ear” starter, Lauscher offers a voluntary comparison. Hear both chords broken from the same root, then just the first two notes, and try three short tasks on other roots. They don’t count toward your progress, and “Keep practicing” returns to your unchanged exercise. “Tricky right now” on the home screen opens the same comparison before its practice round.
+
 **Improved**
 - Learning paths no longer lose the thread: “Keep practicing” on the home screen (and the Android widget) resumes an open path step inside the path, the next step is always named with its level, the “Step done” prompt returns after a theme unlock, and articles opened from a path end with the next required step.
 - The “Songs by Ear” major/minor starter now explains when a second practice day is needed and offers a choice to finish, return to the path, or keep practicing.

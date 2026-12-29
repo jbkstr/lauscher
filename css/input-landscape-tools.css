@@ -1726,7 +1726,8 @@ html.is-pinch-zoomed .view-container {
   }
 }
 @media (max-height: 420px) {
-  #hearingComparisonBackdrop .modal-header {
+  #hearingComparisonBackdrop .modal-header,
+  #listeningAidBackdrop .modal-header {
     padding-block: 0.4rem;
   }
   .hearing-comparison-body {

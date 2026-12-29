@@ -1298,14 +1298,25 @@ function clearLearningPathRun() {
 // Pilot nur im regulären Pfadschritt. Das Profil und die Wertung bleiben unverändert.
 const PATH_DAY_END_ENABLED = true;
 
-function shouldOfferPathDayEnd() {
+/** Läuft gerade der Einstieg „Dur oder Moll“ als regulärer Schritt von „Songs nach Gehör“, mit Fortschrittshinweisen? */
+function isSongsByEarEntryRun() {
   const run = state.learningPathRun;
-  if (!PATH_DAY_END_ENABLED || run?.pathId !== "songs-by-ear" || run.stepKey !== `chord-arp-up:${CHORD_ENTRY_LEVEL}`
-      || state.currentView !== "exercise" || state.pathDayEndShown || !isProgressHintsEnabled()
-      || state.listenOnly?.active || state.focusDrill) return false;
-  const hit = getCurrentLearningPathRunEntry();
-  if (!hit || getLearningPathStepStatus(hit.entry.step) !== "started") return false;
-  const stats = getPracticeNodeStats(run.stepKey);
+  return run?.pathId === "songs-by-ear" && run.stepKey === `chord-arp-up:${CHORD_ENTRY_LEVEL}`
+    && state.currentView === "exercise" && isProgressHintsEnabled()
+    && !state.listenOnly?.active && !state.focusDrill && Boolean(getCurrentLearningPathRunEntry());
+}
+
+/** Serienlob oder Toast noch zu sehen: Ein Fenster nach der Antwort wartet, bis man sie lesen konnte. */
+function isExerciseNoticeVisible() {
+  return Boolean(state.streakState?.activeNoticeMilestone)
+    || !document.getElementById("appToast").classList.contains("hidden");
+}
+
+function shouldOfferPathDayEnd() {
+  if (!PATH_DAY_END_ENABLED || state.pathDayEndShown || !isSongsByEarEntryRun()) return false;
+  const { entry } = getCurrentLearningPathRunEntry();
+  if (getLearningPathStepStatus(entry.step) !== "started") return false;
+  const stats = getPracticeNodeStats(state.learningPathRun.stepKey);
   return stats.days < NODE_MASTERED_MIN_DAYS && stats.lastDay === getLevelStatsDay()
     && getNodeMasteryProgress(stats).remaining === 0;
 }
@@ -1328,7 +1339,7 @@ function offerPathDayEnd(ex) {
   if (state.pathDayEnd) return true;
   if (!shouldOfferPathDayEnd()) return false;
   if (getOpenModalName() || document.hidden) return true;
-  if (state.streakState?.activeNoticeMilestone || !document.getElementById("appToast").classList.contains("hidden")) {
+  if (isExerciseNoticeVisible()) {
     audioEngine.registerTimer(() => {
       if (state.currentExercise === ex) offerPathDayEnd(ex);
     }, 200);
@@ -1360,7 +1371,12 @@ function choosePathDayEnd(target) {
 function resumeAfterPathDayEnd() {
   const pending = state.pathDayEnd;
   state.pathDayEnd = null;
-  if (!pending || state.currentView !== "exercise" || state.currentExercise !== pending.ex) return;
+  if (pending) resumeExerciseAfterDialog(pending);
+}
+
+/** Nächste Aufgabe nach einem Fenster, das den Aufgabenwechsel angehalten hat ({ ex, resume }). */
+function resumeExerciseAfterDialog(pending) {
+  if (state.currentView !== "exercise" || state.currentExercise !== pending.ex) return;
   generateExercise();
   if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playSequence();
   // Die Antworttasten wurden neu aufgebaut. Gehaltenes Enter darf keine davon auslösen.

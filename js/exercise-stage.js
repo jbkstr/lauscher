@@ -724,6 +724,7 @@ function recordExerciseStreakSuccess(ex) {
   playExerciseHaptics(ex, true);
   // Stand pro Stufe (profile.levelStats): gelöst, und ob ohne Fehlversuch
   if (typeof recordPracticeNodeResult === "function") recordPracticeNodeResult(!ex.hadWrongAttempt);
+  noteListeningAidSolved(ex);
   if (typeof noteFocusDrillSolved === "function") noteFocusDrillSolved(ex);
   if (typeof noteDailyRoundSolved === "function") noteDailyRoundSolved(ex);
   if (typeof notePracticeMixSolved === "function") notePracticeMixSolved(ex);
