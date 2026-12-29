@@ -12,37 +12,6 @@
 // =====================================================
 "use strict";
 
-function getTunerPrefs() {
-  const raw = state.profile?.tuner || {};
-  let instrument = TUNER_INSTRUMENTS[raw.instrument] ? raw.instrument : null;
-  if (!instrument) {
-    // Erstes Öffnen: Instrument aus dem Musiker-Profil ableiten
-    const insts = state.profile?.instruments || [];
-    instrument = insts.includes("Gitarre") ? "guitar"
-      : (insts.includes("Bass") ? "ebass"
-        : (insts.includes("Klavier") ? "piano"
-          : (insts.includes("Bläser") ? "winds"
-            : (insts.includes("Streicher") ? "violin"
-              : (insts.includes("Gesang") ? "voice" : "chromatic")))));
-  }
-  const tunings = TUNER_INSTRUMENTS[instrument].tunings;
-  const tuning = tunings ? (tunings[raw.tuning] ? raw.tuning : Object.keys(tunings)[0]) : "";
-  const a4 = Math.max(TUNER_A4_MIN, Math.min(TUNER_A4_MAX, Math.round(Number(raw.a4) || TUNER_A4_DEFAULT)));
-  const mode = raw.mode === "single" ? "single" : "auto";
-  const targetMidi = Number.isFinite(Number(raw.targetMidi)) ? Math.max(21, Math.min(108, Math.round(Number(raw.targetMidi)))) : 69;
-  const displayMode = raw.displayMode === "strobe" ? "strobe" : "gauge";
-  const transposition = TUNER_TRANSPOSITIONS[raw.transposition] ? raw.transposition : "C";
-  const guitarSweetened = Boolean(raw.guitarSweetened);
-  const pianoStretch = Boolean(raw.pianoStretch);
-  return { instrument, tuning, a4, mode, targetMidi, displayMode, transposition, guitarSweetened, pianoStretch };
-}
-
-function setTunerPrefs(patch) {
-  if (!state.profile) return;
-  state.profile.tuner = { ...getTunerPrefs(), ...patch };
-  saveUserProfile(state.profile);
-}
-
 // Aktive Saiten (oder leer bei Chromatisch/Klavier/Bläser/Gesang)
 function getTunerStrings(prefs = getTunerPrefs()) {
   const inst = TUNER_INSTRUMENTS[prefs.instrument];

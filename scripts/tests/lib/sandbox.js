@@ -83,7 +83,7 @@ function createStubElement() {
   return el;
 }
 
-function loadAppSandbox() {
+function loadAppSandbox({ lazyModules = null } = {}) {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const scriptRe = /<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*><\/script>/g;
   const scripts = [];
@@ -92,6 +92,9 @@ function loadAppSandbox() {
     const src = match[1];
     if (/^(https?:|\/\/|data:)/i.test(src)) continue;
     if (src.startsWith("samples/")) continue;
+    // Standardmäßig alle Module laden. Für Kaltstarts nur die angeforderten.
+    const lazyKey = match[0].match(/\bdata-lazy-module="([^"]+)"/)?.[1];
+    if (lazyModules && lazyKey && !lazyModules.includes(lazyKey)) continue;
     scripts.push(src);
   }
 

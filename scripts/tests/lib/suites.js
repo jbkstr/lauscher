@@ -296,12 +296,12 @@ const SUITES = {
   },
   "tuner": {
     title: "Tuner-DSP & Pitch-Erkennung",
-    files: ["js/tuner.js", "js/tuner-dsp.js", "scripts/check-audio-pitch.js"]
+    files: ["js/tuner.js", "js/tuner-dsp.js", "js/profile.js", "scripts/check-audio-pitch.js"]
   },
   "tools": {
     title: "Werkzeuge (Bordun, Transponieren, Klaviatur, Griffbrett, Klang-Labor, Metronom, Kapodaster, Nashville)",
     files: [
-      "js/drone.js", "js/transpose.js", "js/piano-guide.js", "js/fretboard.js", "js/freeplay.js",
+      "js/drone.js", "js/profile.js", "js/tuner-dsp.js", "js/transpose.js", "js/piano-guide.js", "js/fretboard.js", "js/freeplay.js",
       "js/metronome.js", "js/capo.js", "js/nashville.js", "js/tempo-display.js", "js/rhythm-wheel.js"
     ]
   },
