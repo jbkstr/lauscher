@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- `codex/lernbegleitung-p1` · „Songs nach Gehör“ zeigt im Dur/Moll-Einstieg, wann noch ein zweiter Übungstag fehlt. DE+EN, Tests, Browserprüfung und Native-Sync fertig. Offen sind 19 Zielsprachen sowie VoiceOver, TalkBack und ein Verständnistest.
+- `codex/lernbegleitung-p1` · „Songs nach Gehör“ zeigt im Dur/Moll-Einstieg, wann noch ein zweiter Übungstag fehlt. Alle 21 Sprachen umgesetzt. Offen sind VoiceOver, TalkBack und ein Verständnistest.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
