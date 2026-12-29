@@ -906,6 +906,7 @@ def build_init_script(lang: str, native_mock: bool) -> str:
         "language": lang,
         "autoNextAfterCorrect": False,
         "playCorrectAnswerAudio": False,
+        "playWrongAnswerCompare": False,
         "onboardingDone": True,
         "explorerMode": False,
         "explorerPinHash": "",
@@ -1204,6 +1205,7 @@ def build_shot_js(shot_id: str, lang: str, theme: str, appearance: str) -> str:
       state.settings.appearance = {json.dumps(appearance)};
       state.settings.autoNextAfterCorrect = false;
       state.settings.playCorrectAnswerAudio = false;
+      state.settings.playWrongAnswerCompare = false;
       state.settings.onboardingDone = true;
       await ensureI18nReady({json.dumps(lang)});
       if (typeof refreshLanguageDependentUI === "function") {{

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-351449a580f1";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-7446f470357f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -174,7 +174,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=02e68da87075",
+  "./index.html": "./index.html?h=be9638fece45",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -209,7 +209,7 @@ const PRECACHE_KEYS = {
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=df7fd656e9e4",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=e3890b341253",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=b5aea2ea9199",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=97aeab2b1430",
@@ -217,7 +217,7 @@ const PRECACHE_KEYS = {
   "./js/achievements.js": "./js/achievements.js?h=80d22274cf2f",
   "./js/practice-stats.js": "./js/practice-stats.js?h=78826988206b",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
-  "./js/state.js": "./js/state.js?h=ce7fe073fc84",
+  "./js/state.js": "./js/state.js?h=8dcf03846511",
   "./js/notation.js": "./js/notation.js?h=8a8a9d7273d2",
   "./js/notation-theory.js": "./js/notation-theory.js?h=96fc2092e361",
   "./js/modulation.js": "./js/modulation.js?h=42f5ba651cac",
@@ -243,7 +243,7 @@ const PRECACHE_KEYS = {
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
   "./js/exercise-stage.js": "./js/exercise-stage.js?h=de911d8ad1c7",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=90ecc909dc44",
-  "./js/playback.js": "./js/playback.js?h=733def395524",
+  "./js/playback.js": "./js/playback.js?h=4a79f89680d8",
   "./js/musical-moments.js": "./js/musical-moments.js?h=6d5f32d63506",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
   "./js/musical-moments-melody.js": "./js/musical-moments-melody.js?h=a41432c0d913",
@@ -272,8 +272,8 @@ const PRECACHE_KEYS = {
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=2d205a6448ed",
   "./js/tutorial.js": "./js/tutorial.js?h=9377ce4ea492",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
-  "./js/profile.js": "./js/profile.js?h=e5e998b5e074",
-  "./js/profile-backup.js": "./js/profile-backup.js?h=bce174faa112",
+  "./js/profile.js": "./js/profile.js?h=2daee1c5b1c7",
+  "./js/profile-backup.js": "./js/profile-backup.js?h=bcba31ee9f81",
   "./app.js": "./app.js?h=2283f0c942b5",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
   "./js/sing-match.js": "./js/sing-match.js?h=fcb08e0c94a7",

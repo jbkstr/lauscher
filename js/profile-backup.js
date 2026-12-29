@@ -63,7 +63,7 @@ function resolveImportedDisplayPrefs(display) {
     : (s.playCorrectAnswerAudio !== false);
   const nextWrongCompare = typeof display?.playWrongAnswerCompare === "boolean"
     ? display.playWrongAnswerCompare
-    : (s.playWrongAnswerCompare === true);
+    : (s.playWrongAnswerCompare !== false);
   const nextAppearance = VALID_APPEARANCES.includes(display?.appearance)
     ? display.appearance
     : s.appearance;

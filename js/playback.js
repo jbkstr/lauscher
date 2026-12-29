@@ -535,7 +535,7 @@ function playWrongAnswerCompareSide(side) {
   return 1350;
 }
 
-// ---------- „Vergleich nach Fehlern abspielen“ (Einstellungen, anfangs aus) ----------
+// ---------- „Vergleich nach Fehlern abspielen“ (Einstellungen, anfangs an) ----------
 
 // Kurze Stille vor dem Vergleich und zwischen beiden Seiten, damit die Klänge nicht ineinanderlaufen
 const WRONG_COMPARE_LEAD_MS = 280;

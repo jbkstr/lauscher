@@ -108,11 +108,12 @@ module.exports = (t) => {
   }
   const stepNotes = (spy) => spy.soundCalls().filter(c => c.name === "playStep").map(c => [...c.args[0]]);
 
-  t.test("Vergleich nach Fehlern: anfangs aus, eingeschaltet erst die eigene Wahl, dann der gesuchte Klang", (ctx) => {
+  t.test("Vergleich nach Fehlern: anfangs an, erst die eigene Wahl, dann der gesuchte Klang", (ctx) => {
     const { state, timers, engine, spy } = setup(ctx);
     const dom = ctx.dom();
     state.setMode("interval-harmonic");
-    assert.strictEqual(state.settings.playWrongAnswerCompare, false, "anfangs aus");
+    assert.strictEqual(state.settings.playWrongAnswerCompare, true, "anfangs an");
+    state.settings.playWrongAnswerCompare = false;
     sb.generateExercise();
     answerWrong(state, spy);
     timers.advance(10000);
@@ -133,6 +134,26 @@ module.exports = (t) => {
     assert.strictEqual(stepNotes(spy).length, 2, "genau ein Durchgang");
     assert.ok(!dom.el("btnDiagTarget").classList.contains("is-sounding"));
     assert.ok(!ex.isSolved);
+  });
+
+  t.test("Vergleich nach Fehlern: ohne gespeicherte Wahl an, gespeichertes Aus und An bleiben", (ctx) => {
+    ctx.resetAppState();
+    const storage = sb.localStorage;
+    const visualKey = getLex("VISUAL_PREFS_STORAGE_KEY");
+    const stored = extra => storage.setItem(visualKey, JSON.stringify({ language: "de", onboardingDone: true, ...extra }));
+    const load = () => sb.loadVisualPrefs().playWrongAnswerCompare;
+    storage.removeItem(visualKey);
+    assert.strictEqual(load(), true, "neues Profil");
+    stored({});
+    assert.strictEqual(load(), true, "älteres Profil ohne gespeicherten Wert");
+    stored({ playWrongAnswerCompare: true });
+    assert.strictEqual(load(), true);
+    stored({ playWrongAnswerCompare: false });
+    assert.strictEqual(load(), false, "gespeichertes Aus bleibt");
+    sb.setWrongAnswerComparePreference(false);
+    assert.strictEqual(load(), false, "ausgeschaltet übersteht den Neustart");
+    sb.setWrongAnswerComparePreference(true);
+    assert.strictEqual(load(), true);
   });
 
   t.test("Vergleich nach Fehlern: neue Antwort, Stopp, Grundton-Hilfe und Hintergrund brechen ab", (ctx) => {

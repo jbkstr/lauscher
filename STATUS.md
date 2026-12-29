@@ -18,7 +18,10 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+**„Vergleich nach Fehlern abspielen“ anfangs an** (Claude 2, Zweig `claude/project-thread-qoya5d`)
+
+- Fertig: Standard umgestellt, gespeichertes „aus“ bleibt, Tests ergänzt, im Browser geprüft. Keine neuen Texte.
+- Fehlt: Pull Request nach Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -34,6 +37,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 
 ## Offene Punkte

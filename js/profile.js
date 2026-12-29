@@ -1990,7 +1990,7 @@ function performFullAppReset() {
   state.settings.language = "de";
   state.settings.autoNextAfterCorrect = true;
   state.settings.playCorrectAnswerAudio = true;
-  state.settings.playWrongAnswerCompare = false;
+  state.settings.playWrongAnswerCompare = true;
   state.settings.solfegeAutoNext = true;
   state.settings.melodyAutoNext = true;
   state.settings.rhythmDictationAutoNext = true;
