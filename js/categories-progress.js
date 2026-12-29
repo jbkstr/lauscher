@@ -50,6 +50,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchVoiceListening) return `voice-listening:${d.launchVoiceListening}`;
   if (d.launchJazzPhrases) return `jazz-phrases:${d.launchJazzPhrases}`;
   if (d.launchJazzProgression) return `jazz-progressions:${d.launchJazzProgression}`;
+  if (d.launchMelodyChords) return `melody-chords:${d.launchMelodyChords}`;
   if (d.launchCadenceDictation) return `cadence-dictation:${d.launchCadenceDictation}`;
   if (d.launchRhythm) return `${d.launchRhythm}${d.rhythmRead === "1" ? "-read" : ""}:${d.rhythmLvl}`;
   if (d.launchProd) return `${d.launchProd}:${d.prodLvl}`;

@@ -121,6 +121,10 @@ const SUITES = {
     title: "Jazzverbindungen, Stimmführung und Eingabe",
     files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
   },
+  "melody-chords": {
+    title: "Welcher Akkord passt? Melodien, passende Akkorde und Begleitung",
+    files: ["js/melody-chords.js", "js/musical-moments-melody.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
+  },
   "aural": {
     title: "Gestuftes Hören, Mittippen und Stimmen nachsingen",
     files: ["js/aural.js", "js/sing-voice.js", "js/sing-match.js", "js/voice-listening.js", "js/playback.js", "js/learning-paths.js", "js/catalogs.js", "js/categories.js", "audio.js"]

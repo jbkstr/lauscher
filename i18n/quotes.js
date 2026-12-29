@@ -586,7 +586,7 @@ registerColocatedQuotes({
   },
   "hero.movement": {
     badge: "hero.listen",
-    modes: ["cadence", "cadence-minor", "cadence-dictation", "jazz-progressions", "modes-cadence", "modulation"],
+    modes: ["cadence", "cadence-minor", "cadence-dictation", "jazz-progressions", "melody-chords", "modes-cadence", "modulation"],
     de: "Ich folge dem Bass. Wo bleibt er liegen, wo bewegt er sich?",
     en: "I’m following the bass. Where does it stay put, and where does it move?",
     fr: "Je suis la basse. Où reste-t-elle sur place ? Où bouge-t-elle ?",

@@ -139,6 +139,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "melody-chords": Object.freeze({
+    label: "Welcher Akkord passt?", category: "cadence", kind: "mix",
+    levelSettingKey: "melodyChordsLevel", practiceNodeLevelKey: "melodyChordsLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "cadence-dictation": Object.freeze({
     label: "Akkordfolgen-Diktat", category: "cadence", kind: "mix",
     levelSettingKey: "cadenceDictationLevel", practiceNodeLevelKey: "cadenceDictationLevel",
@@ -2405,7 +2411,7 @@ function sanitizeDroneMix(raw) {
 // 26 = eigene Stufe für „Tab-Diktat“, 27 = eigene Stufen für Studio-Übungen auf Band-Loops,
 // 28 = bestandene Kurztests aus den Lernpfaden (pathChecks).
 // 29 = gemerkte Klangwahl (instrumentMix, js/instrument-mix.js).
-const PROFILE_SCHEMA_VERSION = 29;
+const PROFILE_SCHEMA_VERSION = 30;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2629,6 +2635,12 @@ function migrateUserProfileSchema(raw, options = {}) {
   if (version < 29) {
     if (!out.instrumentMix) out.instrumentMix = { preset: "piano" };
     version = 29;
+  }
+  if (version < 30) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { melodyChordsLevel: 1, ...out.practice };
+    }
+    version = 30;
   }
   out.schemaVersion = version;
   return out;

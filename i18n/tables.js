@@ -605,6 +605,28 @@ registerColocatedTables({
       ko: "재즈 보이싱",
       hu: "Jazzfelrakások"
     },
+    "melody-chords": {
+      en: "Which chord fits?",
+      fr: "Quel accord convient ?",
+      es: "¿Qué acorde encaja?",
+      it: "Quale accordo si adatta?",
+      nl: "Welk akkoord past?",
+      da: "Hvilken akkord passer?",
+      no: "Hvilken akkord passer?",
+      pl: "Który akord pasuje?",
+      cs: "Který akord se hodí?",
+      tr: "Hangi akor uyar?",
+      uk: "Який акорд пасує?",
+      ur: "کون سا کورڈ موزوں ہے؟",
+      ar: "أي تآلف يناسب؟",
+      sv: "Vilket ackord passar?",
+      el: "Ποια συγχορδία ταιριάζει;",
+      fi: "Mikä sointu sopii?",
+      pt: "Que acorde encaixa?",
+      ja: "合うコードはどれ？",
+      ko: "어떤 코드가 어울릴까요?",
+      hu: "Melyik akkord illik ide?"
+    },
     "jazz-progressions": {
       en: "Jazz progressions",
       fr: "Progressions jazz",

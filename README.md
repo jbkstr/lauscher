@@ -32,7 +32,7 @@ Every category has graded levels, listening aids (A/B comparison, root/bass reve
 
 1. **Intervals** – melodic (ascending/descending) and harmonic intervals, root-pad drone training, custom interval pools, the **Intonation Trainer** (just vs. detuned intervals and cent deviations), plus **Sing Intervals** (microphone) and **Play Intervals** (MIDI or on-screen keyboard).
 2. **Chords** – chord quality and inversions from triads to seventh chords and extensions, jazz voicings, plus **Play Chords** with bass-note checking for inversions.
-3. **Cadences** – harmonic functions and progressions in major and minor (secondary dominants, tritone substitution, Neapolitan), selectable meter and target bar, cadence types, modulation, jazz progressions and chord progression dictation.
+3. **Cadences** – harmonic functions and progressions in major and minor (secondary dominants, tritone substitution, Neapolitan), selectable meter and target bar, cadence types, modulation, finding chords for a melody, jazz progressions and chord progression dictation.
 4. **Solfège** – all 7 scale degrees (`Do–Ti` / `1–7`) in a harmonic context on an interactive keyboard, plus **Sing Degrees**.
 5. **Scales & Modes** – church modes, harmonic/melodic minor and pentatonics, characteristic colour tones, modal vamps, plus **Play Scales & Modes**.
 6. **Melodies** – from short tetrachords to longer phrases, spotting wrong notes, picking out and singing single voices, jazz phrases and **Sing Melodies**.

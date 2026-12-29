@@ -69,6 +69,7 @@ function buildAutoQuickMixSequences() {
   pushLevels("cadence", "modulation", "modulation", getExerciseModeSpec("modulation").levels);
   pushLevels("cadence", "major-endings", "cadence-endings", [1, 2, 3, 4]);
   pushLevels("cadence", "minor-endings", "cadence-endings-minor", [1, 2, 3, 4]);
+  pushLevels("cadence", "melody-chords", "melody-chords", getExerciseModeSpec("melody-chords").levels);
   pushLevels("cadence", "jazz-progressions", "jazz-progressions", getExerciseModeSpec("jazz-progressions").levels);
   pushLevels("cadence", "cadence-dictation", "cadence-dictation", getExerciseModeSpec("cadence-dictation").levels);
 

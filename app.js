@@ -664,6 +664,12 @@ document.addEventListener("DOMContentLoaded", () => {
       else finishJazzProgression(ex, true);
       return;
     }
+    if (state.currentExercise?.type === "melody-chords") {
+      const ex = state.currentExercise;
+      if (ex.entryResult) advanceMelodyChords(ex);
+      else finishMelodyChords(ex, true);
+      return;
+    }
     if (state.currentExercise?.type === "jazz-phrases") {
       skipJazzPhrase();
       return;
@@ -725,6 +731,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (state.currentExercise?.type === "jazz-progressions") {
       const ex = state.currentExercise;
       playJazzProgression(ex, "single");
+      return;
+    }
+    if (state.currentExercise?.type === "melody-chords") {
+      playMelodyChords(state.currentExercise, "bar");
       return;
     }
     if (state.currentExercise?.type === "jazz-phrases") {

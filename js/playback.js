@@ -1977,7 +1977,7 @@ function clearTransientExerciseWrongMarks() {
 }
 
 // „Nur Hören“ braucht eine Aufgabe mit fertiger Antwort zum Vorspielen; geführte Abläufe haben ihren eigenen Takt
-const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "tab-ear", "tab-symbols", "tab-chords", "tab-place", "tab-dictation"]);
+const LISTEN_ONLY_UNAVAILABLE_MODES = new Set(["voice-listening", "notation-two-voice", "cadence-dictation", "jazz-progressions", "jazz-phrases", "melody-chords", "tab-ear", "tab-symbols", "tab-chords", "tab-place", "tab-dictation"]);
 
 function isListenOnlyUnavailable(ex = state.currentExercise) {
   return Boolean(state.exam?.active || state.dailyRound?.active || state.practiceMix?.active
@@ -3714,7 +3714,7 @@ async function playSequence(options = {}) {
   const listenGuard = () => listenOnlyCycleToken === null || Boolean(state.listenOnly?.active && state.listenOnly.token === listenOnlyCycleToken);
   const reqGen = ++_playRequestGen;
   const startPlaybackId = audioEngine?.playbackId;
-  if (isAuralMode(ex.type) || ex.type === "jazz-voicings" || ex.type === "jazz-progressions" || ex.type === "jazz-phrases" || isPhraseListeningMode(ex.type) || isTabMode(ex.type) || startsExerciseSilently(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) {
+  if (isAuralMode(ex.type) || ex.type === "jazz-voicings" || ex.type === "jazz-progressions" || ex.type === "jazz-phrases" || ex.type === "melody-chords" || isPhraseListeningMode(ex.type) || isTabMode(ex.type) || startsExerciseSilently(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) {
     prepareAudioNonBlocking();
     if (state.currentView !== "exercise" || state.currentExercise !== ex || !listenGuard()) return;
   } else if (!(await ensureAudioReadyFor({ exercise: ex, guard: listenGuard, reqGen }))) {
@@ -3778,7 +3778,7 @@ function stopPlayback(options = {}) {
 
   const tapFinished = state.currentExercise?.type === "rhythm-tap" && state.currentExercise?.tapEvaluated && !tapAborted;
   const symbolSolved = Boolean(state.currentExercise?.isNotationSymbols && state.currentExercise?.isSolved);
-  if (!options?.preserveStage && !state.solfegeAnswered && !state.melodyCompleted && !state.rhythmDictationCompleted && !tapFinished && !symbolSolved && !isAuralMode(state.currentExercise?.type) && state.currentExercise?.type !== "jazz-progressions" && state.currentExercise?.type !== "jazz-phrases") {
+  if (!options?.preserveStage && !state.solfegeAnswered && !state.melodyCompleted && !state.rhythmDictationCompleted && !tapFinished && !symbolSolved && !isAuralMode(state.currentExercise?.type) && state.currentExercise?.type !== "jazz-progressions" && state.currentExercise?.type !== "jazz-phrases" && state.currentExercise?.type !== "melody-chords") {
     resetCentralStage();
   }
   const totalBars = state.currentExercise?.bars?.length ?? 4;
@@ -3841,6 +3841,7 @@ function updatePlayButtonUI(isPlaying) {
     document.getElementById("tonicRefBtn")?.classList.remove("btn-active");
     document.querySelectorAll("[data-jazz-pos].is-playing").forEach(el => el.classList.remove("is-playing"));
   }
+  if (!isPlaying && state.currentExercise?.type === "melody-chords") markMelodyChordBar(null);
   if (!isPlaying && state.currentExercise?.isCadenceDictation) clearCadenceDictationMarks(state.currentExercise);
   if (!isPlaying && state.currentExercise?.isMelodyDictation) setDictationTonicPlaying(state.currentExercise, false);
   if (!isPlaying && state.currentExercise?.playingBar != null) clearDictationBarMark(state.currentExercise);

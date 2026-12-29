@@ -371,6 +371,11 @@
       w.finishJazzProgression(ex);
       return true;
     }
+    if (ex.type === "melody-chords") {
+      ex.draft = ex.degrees.map((d, i) => ex.given[i] ? d : ex.pool.find(key => !ex.fits[i].includes(key)) || d);
+      w.finishMelodyChords(ex);
+      return true;
+    }
     if (ex.type === "jazz-phrases") {
       if (ex.level === 1) {
         const wrongOpt = ex.options.find(o => !o.isCorrect);
@@ -486,6 +491,11 @@
     if (ex.type === "jazz-progressions") {
       ex.draft = ex.degrees.slice();
       w.finishJazzProgression(ex);
+      return true;
+    }
+    if (ex.type === "melody-chords") {
+      ex.draft = ex.degrees.slice();
+      w.finishMelodyChords(ex);
       return true;
     }
     if (ex.type === "voice-listening" && ex.correctOptionKey != null) {
