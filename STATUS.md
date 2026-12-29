@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+Lernbegleitung P6 auf `claude/project-thread-cbmfxc` (Claude 2): Hörhilfe Quarte/Quinte, Terzen in der Zugabe. Offen: Browser, Hörprobe, PR.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

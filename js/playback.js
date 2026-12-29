@@ -271,7 +271,10 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
 }
 
 function handleDefaultWrongAnswer(ex, selectedKey, btnElement, { isListenOnly }) {
-  if (!isListenOnly) recordExerciseWrongAnswer(ex);
+  if (!isListenOnly) {
+    recordExerciseWrongAnswer(ex);
+    noteListeningAidMiss(ex, selectedKey);
+  }
   btnElement?.classList.add("btn-wrong");
   // „Typ + Stellung“: Teil-Rückmeldung – der richtige Teil bleibt gewählt, nur der falsche wird rot
   const comboWrongRes = ex.type === "chord-type-inversion" && typeof applyChordComboWrongFeedback === "function"

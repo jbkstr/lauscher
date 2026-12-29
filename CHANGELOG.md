@@ -5,6 +5,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Learning support for “Theory & Ear · Foundation”: if you keep mixing up fourths and fifths in “up to the fifth”, Lauscher offers a voluntary comparison. Hear both from the same starting note, hear which of the two notes is at rest, and try three short tasks that don’t count. “Tricky right now” on the home screen opens it for rising fourths and fifths, too. The listening steps of this path now also tell you when only a second day of practice is missing for the checkmark.
+- Hear the opening third for yourself: once “up to the fifth” is done, the minor/major third encore offers “Try it myself” with eight newly composed melody openings. Nothing is scored or stored.
 - Hear the last chord for yourself: once the block triads of “Songs by Ear” (level 1) are done, the major/minor encore offers “Try it myself”. Eight newly composed phrases in different keys and styles each end on a major or minor chord, and nothing before it gives the answer away. Afterwards you can compare both endings, hear just the changed third or replay the whole phrase. Nothing is scored or stored.
 - Listening help for major and minor: if you keep mixing them up in the “Songs by Ear” starter, Lauscher offers a voluntary comparison. Hear both chords broken from the same root, then just the first two notes, and try three short tasks on other roots. They don’t count toward your progress, and “Keep practicing” returns to your unchanged exercise. “Tricky right now” on the home screen opens the same comparison before its practice round.
 
