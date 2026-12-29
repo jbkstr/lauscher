@@ -18,7 +18,10 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+**Erster Klang vor den Fragen der Einführung** (Claude 2, Zweig `claude/project-thread-qoya5d`)
+
+- Fertig: Nach der Sprachwahl spielt die Einführung zwei Töne und fragt „Geht es nach oben oder nach unten?“ (`js/welcome-first-sound.js`, Deutsch und Englisch). Logik-Tests, Layout und Bedienbarkeit bestanden.
+- Fehlt: 19 Zielsprachen für `welcome.firstSound*` und den geänderten Satz `welcome.begStep3Sub`, Pull Request nach Freigabe, danach Teststand für den Anfängertest erneuern.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -30,6 +33,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07)
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
+- [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 

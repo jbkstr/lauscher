@@ -257,6 +257,54 @@ registerColocatedStatic({
     ko: "답을 맞힌 뒤에도 직접 다음 음을 재생할 때까지 기다려요.",
     hu: "Minden megoldás után megvárja, amíg te indítod el a következő hangot."
   },
+  "welcome.firstSoundTitle": {
+    de: "Geht es nach oben oder nach unten?",
+    en: "Does it go up or down?"
+  },
+  "welcome.firstSoundSub": {
+    de: "Dein erster Klang: Hör dir zwei Töne an und entscheide nach Gefühl.",
+    en: "Your first sound: listen to two notes and trust your ears."
+  },
+  "welcome.firstSoundPlay": {
+    de: "Zwei Töne anhören",
+    en: "Play two notes"
+  },
+  "welcome.firstSoundAgain": {
+    de: "Noch einmal hören",
+    en: "Listen again"
+  },
+  "welcome.firstSoundUp": {
+    de: "Nach oben",
+    en: "Up"
+  },
+  "welcome.firstSoundDown": {
+    de: "Nach unten",
+    en: "Down"
+  },
+  "welcome.firstSoundHint": {
+    de: "Nichts zu hören? Stell dein Gerät lauter.",
+    en: "Can’t hear anything? Turn up the volume on your device."
+  },
+  "welcome.firstSoundFailed": {
+    de: "Der Ton hat nicht gestartet. Tippe bitte noch einmal.",
+    en: "The sound didn’t start. Please tap again."
+  },
+  "welcome.firstSoundRightUp": {
+    de: "Genau! Der zweite Ton liegt höher. Das war deine erste Hörübung.",
+    en: "Exactly! The second note is higher. That was your first listening exercise."
+  },
+  "welcome.firstSoundRightDown": {
+    de: "Genau! Der zweite Ton liegt tiefer. Das war deine erste Hörübung.",
+    en: "Exactly! The second note is lower. That was your first listening exercise."
+  },
+  "welcome.firstSoundWrongUp": {
+    de: "Der zweite Ton liegt höher. Tippe auf beide Pfeile und hör den Unterschied.",
+    en: "The second note is higher. Tap both arrows and hear the difference."
+  },
+  "welcome.firstSoundWrongDown": {
+    de: "Der zweite Ton liegt tiefer. Tippe auf beide Pfeile und hör den Unterschied.",
+    en: "The second note is lower. Tap both arrows and hear the difference."
+  },
   "welcome.profileTitle": {
     de: "Dein Musiker-Profil",
     en: "Your Musician Profile",
@@ -1178,8 +1226,8 @@ registerColocatedStatic({
     hu: "Ne ijedj meg az elején!"
   },
   "welcome.begStep3Sub": {
-    de: "Ein ehrlicher Hinweis, bevor du deinen ersten Ton abspielst:",
-    en: "An honest note of encouragement before you play your first note:",
+    de: "Ein ehrlicher Hinweis, bevor du loslegst:",
+    en: "An honest note of encouragement before you begin:",
     fr: "Un mot d’encouragement sincère avant de jouer ta première note :",
     es: "Unas palabras de ánimo sinceras antes de tocar tu primera nota:",
     it: "Un incoraggiamento sincero prima di ascoltare la tua prima nota:",

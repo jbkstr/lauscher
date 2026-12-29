@@ -13,6 +13,7 @@ paths:
   - "js/practice-stats.js"
   - "js/practice-mix.js"
   - "js/onboarding.js"
+  - "js/welcome-first-sound.js"
   - "js/welcome-music.js"
   - "js/exam.js"
   - "js/exam-setup.js"
@@ -38,6 +39,7 @@ paths:
 - Ob der Assistent kommt, entscheidet `isFirstRunOnboardingNeeded()` (js/catalogs.js) – schon ein gespeichertes Profil gilt als „eingerichtet“. Beim App-Start darf deshalb vor dem Assistenten nichts speichern: Die Start-Aufgabe in app.js läuft in `runWithoutProfilePersist(...)` (dann ist `saveUserProfile` ein No-op).
 - Die Sprachwahl im Assistenten zeigt das Motto jeder Sprache aus `APP_LANGUAGES[code].tagline` (i18n.js), weil die übrigen Sprachpakete erst nach der Wahl laden; muss `app.tagline` in i18n/static.js entsprechen (Logik-Test). Per JS erzeugte Assistenten-Karten zeichnet `refreshLanguageDependentUI` nach dem Nachladen neu.
 - Im Profil-Schritt lädt „Sicherung laden“ (`#welcomeRestoreBtn`, `openProfileBackupFilePicker`) eine Sicherung über das normale Lade-Fenster (`#profileImportBackdrop.is-welcome`, z-index über dem Assistenten); nach Erfolg schließt `finishWelcomeOnboardingAfterRestore` den Assistenten.
+- **Erster Klang** (`js/welcome-first-sound.js`, Schalter `WELCOME_FIRST_SOUND_ENABLED`): freiwillige Hörfrage „Geht es nach oben oder nach unten?“ gleich nach der Sprachwahl, vor Profil und Statistik. Spielt nur auf Tipp, zählt nirgends mit und speichert nichts. Nach der Antwort spielen beide Pfeile ihre Richtung zum Vergleichen. Mit geteilten Einstellungen entfällt der Schritt.
 - **Begrüßungsmusik** (`js/welcome-music.js`, Schalter `WELCOME_MUSIC_ENABLED`): „Aus einem Ton“ auf dem letzten Bildschirm, vom Nutzer nach Hörprobe gewählt. Noten und Vortrag nur nach neuer Hörprobe ändern (`PERFORMANCE_TOOLS` teilt sie mit der Schlussmusik, Klang über `audioEngine.playClosingMusic`). Sie muss verklungen sein, bevor der Balken (`WELCOME_AUTO_ADVANCE_MS`, gleich lang wie `welcomeAutoProgress` im CSS) zur Startseite wechselt. Musik und Balken beginnen gemeinsam (`startWelcomeGreeting`) und warten höchstens 1,5 s auf die Instrumente, die `prepareWelcomeMusic` ab dem zweiten Schritt lädt. Jedes Verlassen des Schritts blendet sie weich aus.
 
 ## Eigene Themes

@@ -67,6 +67,7 @@
       get state() { return typeof state !== "undefined" ? state : null; },
       get audioEngine() { return typeof audioEngine !== "undefined" ? audioEngine : null; },
       get intervalLesson() { return typeof _intervalLesson !== "undefined" ? _intervalLesson : null; },
+      get welcomeFirstSound() { return typeof _welcomeFirstSound !== "undefined" ? _welcomeFirstSound : {}; },
       registry: typeof EXERCISE_MODE_REGISTRY !== "undefined" ? EXERCISE_MODE_REGISTRY : {},
       categories: typeof CATEGORY_PAGE_BUILDERS !== "undefined" ? Object.keys(CATEGORY_PAGE_BUILDERS) : [],
       examCategories: typeof EXAM_CATEGORY_LEVELS !== "undefined" ? Object.keys(EXAM_CATEGORY_LEVELS) : [],
@@ -333,6 +334,10 @@
         closeWelcome(w);
       } });
     welcome("language", "welcomeStepLang");
+    const firstSound = { target: "up", started: true, canAnswer: true };
+    welcome("first-sound", "welcomeStepFirstSound");
+    welcome("first-sound-right", "welcomeStepFirstSound", () => Object.assign(B.welcomeFirstSound, firstSound, { answer: "up" }));
+    welcome("first-sound-wrong", "welcomeStepFirstSound", () => Object.assign(B.welcomeFirstSound, firstSound, { target: "down", answer: "up" }));
     welcome("profile", "welcomeStepProfile");
     welcome("start", "welcomeStepFocus");
     welcome("start-new", "welcomeStepFocus", () => w.chooseWelcomeStart("new"));

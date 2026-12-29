@@ -5,6 +5,7 @@
 
 const WELCOME_WIZARD_BASE_STEPS = [
   "welcomeStepLang",
+  ...(WELCOME_FIRST_SOUND_ENABLED ? ["welcomeStepFirstSound"] : []),
   "welcomeStepProfile",
   "welcomeStepFocus"
 ];
@@ -23,6 +24,7 @@ const WELCOME_WIZARD_BEGINNER_STEPS = [
 
 const ALL_WELCOME_WIZARD_STEPS = [
   "welcomeStepLang",
+  "welcomeStepFirstSound",
   "welcomeStepProfile",
   "welcomeStepFocus",
   "welcomeStepShared",
@@ -106,6 +108,7 @@ function pauseWelcomeOnboardingForBackground() {
     clearTimeout(_welcomeOnboardingState.autoTimer);
     _welcomeOnboardingState.autoTimer = null;
   }
+  stopWelcomeFirstSound();
   const activeSteps = getActiveWelcomeWizardSteps();
   const activeStepId = activeSteps[_welcomeOnboardingState.currentStep];
   if (activeStepId === "welcomeStepGreet") {
@@ -401,7 +404,9 @@ function bindWelcomeOnboardingControls() {
     completeWelcomeOnboarding();
   });
 
+  bindWelcomeFirstSoundControls();
   [
+    "welcomeFirstSoundBackBtn", "welcomeFirstSoundNextBtn",
     "welcomeProfileBackBtn", "welcomeProfileNextBtn",
     "welcomeFocusBackBtn", "welcomeFocusNextBtn",
     "welcomeBeginner1BackBtn", "welcomeBeginner1NextBtn",
@@ -461,6 +466,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
   const nextStepId = activeSteps[nextIdx];
 
   clearWelcomeOnboardingTimers();
+  stopWelcomeFirstSound();
   fadeOutWelcomeMusic();
   if (nextIdx > 0) prepareWelcomeMusic();
   _welcomeOnboardingState.currentStep = nextIdx;
@@ -469,6 +475,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
   document.getElementById("welcomeAutoFill")?.classList.remove("is-counting");
 
   renderWelcomeProgress(nextIdx);
+  if (nextStepId === "welcomeStepFirstSound") renderWelcomeFirstSoundStep();
   if (nextStepId === "welcomeStepProfile") renderWelcomeProfileStep();
   if (nextStepId === "welcomeStepFocus") {
     renderWelcomeFocusStep();
@@ -595,6 +602,7 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
   if (!restored && !getPracticeStatsChoice()) storePracticeStatsChoice(false);
   _welcomeOnboardingState.exiting = true;
   clearWelcomeOnboardingTimers();
+  stopWelcomeFirstSound();
   fadeOutWelcomeMusic();
 
   const overlay = document.getElementById("welcomeOnboarding");
@@ -678,6 +686,7 @@ function openFirstRunOnboarding() {
   _welcomeOnboardingState.beginnerIntroOptIn = false;
   _welcomeOnboardingState.beginnerPresetApplied = false;
   _welcomeOnboardingState.shared = null;
+  resetWelcomeFirstSound();
   const sharedFromUrl = takePendingSharedSettings();
   if (sharedFromUrl) setWelcomeSharedSettings(sharedFromUrl, { fromUrl: true });
   _welcomeOnboardingState.selecting = false;

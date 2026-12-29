@@ -198,9 +198,9 @@
   <div id="welcomeOnboarding" class="welcome-onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeLangTitle">
     <div class="welcome-shell">
       <div id="welcomeProgressHeader" class="welcome-progress-header">
-        <span id="welcomeProgressText" class="welcome-progress-text">Schritt 1 von 5</span>
+        <span id="welcomeProgressText" class="welcome-progress-text">Schritt 1 von 6</span>
         <div class="welcome-progress-track" aria-hidden="true">
-          <div id="welcomeProgressFill" class="welcome-progress-fill" style="width: 20%;"></div>
+          <div id="welcomeProgressFill" class="welcome-progress-fill" style="width: 17%;"></div>
         </div>
       </div>
 
@@ -213,6 +213,38 @@
         <h1 id="welcomeLangTitle" class="welcome-brand-title">Lauscher</h1>
         <p id="welcomeLangSub" class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
         <div id="welcomeLangList" class="welcome-lang-list" role="group" aria-labelledby="welcomeLangSub"></div>
+      </div>
+
+      <!-- Seite 2: Erster Klang, eine freiwillige Hörfrage vor allen Einstellungen (js/welcome-first-sound.js) -->
+      <div id="welcomeStepFirstSound" class="welcome-step hidden">
+        <div class="splash-mascot-stage welcome-first-sound-stage" aria-hidden="true">
+          <div id="welcomeFirstSoundMascot" class="splash-mascot"></div>
+        </div>
+        <div class="welcome-first-sound-intro">
+          <h2 id="welcomeFirstSoundTitle" class="welcome-step-title" data-i18n="welcome.firstSoundTitle">Geht es nach oben oder nach unten?</h2>
+          <p id="welcomeFirstSoundSub" class="welcome-step-sub" data-i18n="welcome.firstSoundSub">Dein erster Klang: Hör dir zwei Töne an und entscheide nach Gefühl.</p>
+        </div>
+
+        <button type="button" id="welcomeFirstSoundPlayBtn" class="btn-primary-action welcome-first-sound-play"><span aria-hidden="true">▶</span> <span id="welcomeFirstSoundPlayText" data-i18n="welcome.firstSoundPlay">Zwei Töne anhören</span></button>
+        <div class="welcome-first-sound-choices" role="group" aria-labelledby="welcomeFirstSoundTitle">
+          <button type="button" id="welcomeFirstSoundUpBtn" class="welcome-choice-card welcome-first-sound-choice" disabled>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg>
+            <strong data-i18n="welcome.firstSoundUp">Nach oben</strong>
+          </button>
+          <button type="button" id="welcomeFirstSoundDownBtn" class="welcome-choice-card welcome-first-sound-choice" disabled>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14"/><path d="M19 9v10H9"/></svg>
+            <strong data-i18n="welcome.firstSoundDown">Nach unten</strong>
+          </button>
+        </div>
+        <div class="welcome-first-sound-feedback">
+          <p id="welcomeFirstSoundHint" class="welcome-first-sound-hint" data-i18n="welcome.firstSoundHint">Nichts zu hören? Stell dein Gerät lauter.</p>
+          <p id="welcomeFirstSoundResult" class="welcome-first-sound-result" role="status"></p>
+        </div>
+
+        <div class="welcome-nav-row">
+          <button type="button" id="welcomeFirstSoundBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
+          <button type="button" id="welcomeFirstSoundNextBtn" class="btn-secondary-action welcome-next-btn" data-welcome-nav="next" data-i18n="ex.skipLabel">Überspringen</button>
+        </div>
       </div>
 
       <!-- Seite 2: Eigenes Musiker-Profil -->
@@ -394,7 +426,7 @@
       <div id="welcomeStepBeginner3" class="welcome-step hidden">
         <span class="k-card-tag tag-lilac welcome-beginner-step-pill" data-i18n="welcome.begStep3Tag">Einsteiger-Tour • 3 / 3</span>
         <h2 id="welcomeBeginner3Title" class="welcome-step-title" data-i18n="welcome.begStep3Title">Lass dich am Anfang nicht erschlagen!</h2>
-        <p id="welcomeBeginner3Sub" class="welcome-step-sub" data-i18n="welcome.begStep3Sub">Ein ehrlicher Hinweis, bevor du deinen ersten Ton abspielst:</p>
+        <p id="welcomeBeginner3Sub" class="welcome-step-sub" data-i18n="welcome.begStep3Sub">Ein ehrlicher Hinweis, bevor du loslegst:</p>
 
         <div class="welcome-panel welcome-beginner-panel">
           <div class="welcome-beginner-card welcome-beginner-encourage-card">
@@ -5342,6 +5374,7 @@
   <script type="text/plain" data-lazy-module="transpose" data-lazy-src="js/transpose.js"></script>
   <script type="text/plain" data-lazy-module="piano-guide" data-lazy-src="js/piano-guide.js"></script>
   <script src="js/piano-comping.js"></script>
+  <script src="js/welcome-first-sound.js"></script>
   <script src="js/onboarding.js"></script>
   <script src="js/exam-setup.js"></script>
   <script src="js/exam.js"></script>

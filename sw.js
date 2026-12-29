@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-b1e0bd54f92e";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-3056b3b85774";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -129,6 +129,7 @@ const PRECACHE_URLS = [
   "./js/fretboard.js",
   "./js/intonation.js",
   "./js/piano-comping.js",
+  "./js/welcome-first-sound.js",
   "./js/onboarding.js",
   "./js/exam-setup.js",
   "./js/exam.js",
@@ -171,7 +172,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=4bebcae4e8fb",
+  "./index.html": "./index.html?h=b294232ccddd",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -180,16 +181,16 @@ const PRECACHE_KEYS = {
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=429dcdb09f95",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=68a02b2e4b81",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=5f72a27a8179",
-  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=0183f489b955",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=2c778d1d9b21",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1e72e9f4d2e4",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=0a87ccd54645",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=86cf83bb6dce",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=1ac8eeafb02a",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=de5f67958d5e",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=e794ab917404",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=a19d4a2daa42",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=facd9cbc4d59",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=737af1aa9d10",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
@@ -201,12 +202,12 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=680d6207a9dd",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=863b41b0c955",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=811d47eb8144",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=514228d84073",
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=df7fd656e9e4",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=1b15b213f4b0",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=e3890b341253",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=d1c0dbde0f2a",
@@ -290,7 +291,8 @@ const PRECACHE_KEYS = {
   "./js/fretboard.js": "./js/fretboard.js?h=b4f80458cd50",
   "./js/intonation.js": "./js/intonation.js?h=60876ac19752",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
-  "./js/onboarding.js": "./js/onboarding.js?h=c156a051602d",
+  "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
+  "./js/onboarding.js": "./js/onboarding.js?h=4421dc0758b7",
   "./js/exam-setup.js": "./js/exam-setup.js?h=29a54a867714",
   "./js/exam.js": "./js/exam.js?h=94a916efe316",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
