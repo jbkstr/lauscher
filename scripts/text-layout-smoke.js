@@ -599,6 +599,13 @@
       B.state.learningPathRun = run;
       w.setModalVisibility("pathDayEnd");
     });
+    // „So bekommst du Häkchen“ (js/path-marks.js), in einem Pfad mit Prüfungen und Artikeln
+    modal("paths:marks", "modals", "pathMarksBackdrop", () => {
+      const viewed = B.state.learningPathViewId;
+      B.state.learningPathViewId = "theory-ear-1";
+      w.setModalVisibility("pathMarks");
+      B.state.learningPathViewId = viewed;
+    });
     // Hörhilfe: Vergleich, Aufgabe, danebengelegen und richtig nach der letzten Aufgabe
     // „Stell dir die Quinte vor“ (js/inner-hearing.js), ohne Klang gestellt
     const innerHearing = (id, task) => modal(`inner-hearing:${id}`, "modals", "innerHearingBackdrop", async () => {

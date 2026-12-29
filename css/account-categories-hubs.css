@@ -4094,7 +4094,7 @@ button.account-row:focus-visible {
   color: var(--status-warn-text);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #pathMarksBackdrop) .node-progress-mark {
   position: static;
   margin: 0;
   flex: none;
@@ -4104,7 +4104,7 @@ button.account-row:focus-visible {
   pointer-events: none;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #pathMarksBackdrop) .node-progress-mark.is-mastered {
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -4117,19 +4117,19 @@ button.account-row:focus-visible {
 }
 
 /* Auffrischen fällig (Wiederholen mit wachsenden Abständen): Häkchen bleibt, wird nur hohl & blasser */
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered.is-refresh {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #pathMarksBackdrop) .node-progress-mark.is-mastered.is-refresh {
   background-color: var(--surface-white);
   color: var(--sage-strong);
   box-shadow: inset 0 0 0 2px var(--sage-strong);
   opacity: 0.8;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered svg {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #pathMarksBackdrop) .node-progress-mark.is-mastered svg {
   width: 13px;
   height: 13px;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-started {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #pathMarksBackdrop) .node-progress-mark.is-started {
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -4888,16 +4888,254 @@ button.account-row:focus-visible {
   border-radius: 12px;
 }
 
-#viewPathDetail .lp-rule-note {
-  margin: 0.15rem 0 0;
-}
-
 #viewPaths .lp-intro {
   margin: 0.15rem 0 0.65rem;
 }
 
-#viewPathDetail .lp-footer-grid + .lp-rule-note {
-  margin-top: 0.7rem;
+/* Fenster „So bekommst du Häkchen“ (js/path-marks.js) */
+.path-marks-body {
+  gap: 1rem;
+}
+
+.pm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pm-heading {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.pm-card {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.pm-practice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem;
+}
+
+.pm-days {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.pm-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.65rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+}
+
+.pm-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: 22px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.pm-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.pm-day .pm-dots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+}
+
+.pm-dot {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--raccoon-muted);
+  border-radius: 50%;
+  color: var(--raccoon-muted);
+}
+
+.pm-dot.is-right {
+  border-color: var(--sage-strong);
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
+.pm-dot svg {
+  width: 10px;
+  height: 10px;
+}
+
+.pm-need,
+.pm-keep {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+}
+
+.pm-need {
+  font-weight: 700;
+}
+
+.pm-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: -0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pm-fact {
+  min-width: 0;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--raccoon-mid);
+  overflow-wrap: break-word;
+}
+
+.pm-fact strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--sage-strong);
+}
+
+/* Schmale Handys: Zahl und Text nebeneinander, sonst brechen lange Wörter */
+@media (max-width: 374px) {
+  .pm-day {
+    padding: 0.55rem 0.45rem;
+  }
+
+  .pm-dot {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pm-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .pm-fact {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .pm-fact strong {
+    flex: none;
+    min-width: 1.9rem;
+  }
+}
+
+.pm-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.pm-row + .pm-row {
+  border-top: 1px solid var(--border-soft);
+}
+
+.pm-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: var(--icon-ink);
+}
+
+.pm-tile.t-sage { background: var(--sage); }
+.pm-tile.t-peach { background: var(--peach); }
+.pm-tile.t-lilac { background: var(--lilac); }
+
+.pm-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.pm-row-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.pm-row-sub {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--raccoon-mid);
+}
+
+.pm-row .pm-dots,
+.pm-chips,
+.pm-meter {
+  margin-top: 0.25rem;
+}
+
+.pm-meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  overflow: hidden;
+}
+
+.pm-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--sage-strong);
+}
+
+.pm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--raccoon-muted);
+}
+
+.pm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--sage-soft);
+  color: var(--status-ok-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -192,11 +192,11 @@
 
     /* Balken, Leisten und Schalter: Umriss + Füllung */
     :is(.account-switch, .category-details-mini-switch, .ach-next-bar, .metro-pendulum-track, .warmup-progress-track, .exam-progress-track,
-      .welcome-progress-track, .spectrum-bar-track, .inst-range-track, .freeplay-inst-bar, .sing-pad-level):not(:focus-visible) {
+      .welcome-progress-track, .pm-meter, .spectrum-bar-track, .inst-range-track, .freeplay-inst-bar, .sing-pad-level):not(:focus-visible) {
       outline: 1px solid var(--hc-ink) !important;
       outline-offset: 0 !important;
     }
-    :is(.ach-next-bar > span, .warmup-progress-fill, .exam-progress-fill, .welcome-progress-fill, .spectrum-bar-fill, .inst-range-fill,
+    :is(.ach-next-bar > span, .warmup-progress-fill, .exam-progress-fill, .welcome-progress-fill, .pm-meter > span, .spectrum-bar-fill, .inst-range-fill,
       .freeplay-inst-bar-fill, .sing-pad-level > span) {
       forced-color-adjust: none !important;
       background: var(--hc-accent) !important;

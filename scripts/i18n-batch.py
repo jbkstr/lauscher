@@ -116,6 +116,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/practice-insights.js": "i18n/phrases-exercises.js",
     "js/learning-paths.js": "i18n/phrases-exercises.js",
     "js/path-check.js": "i18n/phrases-exercises.js",
+    "js/path-marks.js": "i18n/phrases-exercises.js",
     "js/homework.js": "i18n/phrases-exercises.js",
     "js/settings-share.js": "i18n/phrases-core.js",
     "js/explorer.js": "i18n/phrases-exercises.js",
