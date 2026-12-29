@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Charaktermodell 1.0 (`codex/lauschebaer-charaktermodell`): PDF und Zeichenvorgaben fertig. Freistellung und Skalierung in Klein- und HD-Posen korrigiert. Offen sind die Übernahme des aktualisierten Gemini-Skills und die zeichnerische Angleichung.
+Charaktermodell 1.0 (`codex/lauschebaer-charaktermodell`): PDF, Zeichenvorgaben, Freistellung und Skalierung fertig. Zählpfote (`standard_thinking_10`) und Ohren (`metal_question_08`) korrigiert. Offen sind die Übernahme des aktualisierten Gemini-Skills und die weitere zeichnerische Angleichung.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

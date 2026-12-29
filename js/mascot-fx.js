@@ -93,7 +93,7 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "13lbxjr9lu": [79, 14, 1], // question 5
   "bz04ap88y": [95, 15, 1], // question 6
   "1izco8j886": [93, 14, 1], // question 7
-  "bqt4f3856": [81, 18, 1], // question 8
+  "1l3cle8tq": [81, 14, 1], // question 8
   // Metal HD · listening
   "1vmonhhqz7": [86, 22, 1], // listening 1
   "hwiu5drhz": [84, 25, 1], // listening 2
@@ -108,7 +108,7 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "1bo4wkhwvj": [79, 14, 1], // question 5
   "cuzx8rp4f": [94, 16, 1], // question 6
   "1c3ebefp2b": [92, 14, 1], // question 7
-  "10r2ch8pjf": [81, 18, 1], // question 8
+  "1d439a0rb3": [81, 14, 1], // question 8
 });
 
 const MascotFx = (() => {
