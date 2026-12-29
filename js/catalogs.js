@@ -2411,7 +2411,8 @@ function sanitizeDroneMix(raw) {
 // 26 = eigene Stufe für „Tab-Diktat“, 27 = eigene Stufen für Studio-Übungen auf Band-Loops,
 // 28 = bestandene Kurztests aus den Lernpfaden (pathChecks).
 // 29 = gemerkte Klangwahl (instrumentMix, js/instrument-mix.js).
-const PROFILE_SCHEMA_VERSION = 30;
+// 30 = eigene Stufe für „Welcher Akkord passt?“, 31 = begrüßte Pause (achievements.stats.returnGreetedFor).
+const PROFILE_SCHEMA_VERSION = 31;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2641,6 +2642,13 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { melodyChordsLevel: 1, ...out.practice };
     }
     version = 30;
+  }
+  if (version < 31) {
+    const { achievements } = out;
+    if (achievements?.stats && typeof achievements.stats === "object") {
+      out.achievements = { ...achievements, stats: { returnGreetedFor: "", ...achievements.stats } };
+    }
+    version = 31;
   }
   out.schemaVersion = version;
   return out;

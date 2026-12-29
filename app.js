@@ -1636,6 +1636,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPracticeStats();
   if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();
   if (typeof initDailyRound === "function") initDailyRound();
+  if (typeof initHomeReturn === "function") initHomeReturn();
   if (typeof initLearningPaths === "function") initLearningPaths();
   initExerciseHaptics();
   if (typeof initLocalReminders === "function") initLocalReminders();

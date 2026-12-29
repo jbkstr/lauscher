@@ -3164,6 +3164,10 @@ function pickHeroQuote(mode, firstStart, advance = false) {
 }
 
 function renderHeroQuote(mode, firstStart, advance = false) {
+  if (renderHomeReturnQuote(advance)) {
+    renderHomeStaff();
+    return;
+  }
   const previous = state.currentQuoteIndex;
   pickHeroQuote(mode, firstStart, advance);
   const index = state.currentQuoteIndex;

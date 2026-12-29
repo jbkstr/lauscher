@@ -20774,6 +20774,10 @@ registerColocatedStatic({
     ko: "단계별로 안내하는 코스: 악기를 배우는 첫해",
     hu: "Vezetett út szakaszokban: Első év a hangszerrel"
   },
+  "home.returnTitle": {
+    de: "Drei leichte Aufgaben",
+    en: "Three easy tasks"
+  },
   "home.dailyRoundTitle": {
     de: "Tagesrunde",
     en: "Daily round",

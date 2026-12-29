@@ -586,6 +586,7 @@ function renderHomeProfileGreeting() {
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
   renderPracticeStatsNotice();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
+  if (typeof renderHomeReturnRow === "function") renderHomeReturnRow();
   if (typeof renderHomeLearningPathRow === "function") renderHomeLearningPathRow();
 }
 

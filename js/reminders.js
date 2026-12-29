@@ -260,19 +260,29 @@ function noteReminderPracticeToday() {
   scheduleLocalRemindersContentRefresh();
 }
 
+/** Ausgeschaltete Übungsstatistik: Was früher gespeichert wurde, ist nicht mehr aktuell und bleibt außen vor */
+function getReminderStats() {
+  const savedStats = state?.profile?.achievements?.stats || {};
+  return isPracticeStatsEnabled() ? savedStats : { lastDailyRoundDay: savedStats.lastDailyRoundDay };
+}
+
+/** Letzter Tag mit Übung ("" = keiner bekannt), auch für die Begrüßung nach einer Pause (js/home-return.js) */
+function getLastPracticeDay(todayKey) {
+  const stats = getReminderStats();
+  return [
+    getReminderPracticeDays(stats, todayKey).pop() || "",
+    getReminderLastProgressDay(stats, state?.profile?.examHistory, todayKey),
+    _localReminderPracticedDay === todayKey ? todayKey : ""
+  ].sort().pop();
+}
+
 function getCurrentReminderContext(nowDate = new Date()) {
   const todayKey = formatReminderLocalDateKey(nowDate);
-  const savedStats = state?.profile?.achievements?.stats || {};
-  // Ausgeschaltete Übungsstatistik: Was früher gespeichert wurde, ist nicht mehr aktuell und bleibt außen vor
-  const stats = isPracticeStatsEnabled() ? savedStats : { lastDailyRoundDay: savedStats.lastDailyRoundDay };
+  const stats = getReminderStats();
   const examHistory = Array.isArray(state?.profile?.examHistory) ? state.profile.examHistory : [];
 
   const practiceDays = getReminderPracticeDays(stats, todayKey);
-  const lastPracticeDay = [
-    practiceDays[practiceDays.length - 1] || "",
-    getReminderLastProgressDay(stats, examHistory, todayKey),
-    _localReminderPracticedDay === todayKey ? todayKey : ""
-  ].sort().pop();
+  const lastPracticeDay = getLastPracticeDay(todayKey);
   // Nur bestandene Prüfungen nennen: Lob ohne Grundlage hilft nicht. Kombi-Prüfungen haben kein eigenes Thema.
   const passedExam = examHistory.find(entry => entry?.completedAt && getLocalDateKey(entry.completedAt) === lastPracticeDay
     && isExamPassed(entry.percent) && entry.categoryKey !== "mixed");

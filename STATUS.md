@@ -18,7 +18,10 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+**Freundliche Rückkehr nach einer langen Pause** (Claude 2, Zweig `claude/project-thread-qoya5d`)
+
+- Fertig: Ab sieben Tagen ohne Übung begrüßt Lauschebär einmal auf der Startseite und bietet drei leichte Aufgaben aus einer vertrauten Stufe an (`js/home-return.js`, Profilschema 31, Deutsch und Englisch).
+- Fehlt: 19 Zielsprachen (5 Phrasen, `home.returnTitle`, „Zum Ankommen · {title}“), Pull Request nach Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

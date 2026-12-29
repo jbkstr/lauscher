@@ -61,6 +61,10 @@ const SUITES = {
     title: "Tagesrunde, Hörpausen und Schlussmusik",
     files: ["js/daily-round.js", "js/musical-encore.js", "js/closing-music*.js", "js/listening-pause*.js", "js/audio-studio.js"]
   },
+  "home-return": {
+    title: "Begrüßung und leichte Aufgaben nach einer langen Pause",
+    files: ["js/home-return.js", "js/reminders.js", "js/daily-round.js", "js/navigation.js"]
+  },
   "hearing-comparison": {
     title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung, Einstiege, Ergebnis und Nachhören)",
     files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile.js", "js/navigation.js", "js/onboarding.js", "js/learning-paths.js", "js/practice-insights.js", "js/musical-encore.js", "js/daily-round.js", "app.js"]

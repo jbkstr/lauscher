@@ -42,6 +42,11 @@ paths:
 - **Erster Klang** (`js/welcome-first-sound.js`, Schalter `WELCOME_FIRST_SOUND_ENABLED`): freiwillige Hörfrage „Geht es nach oben oder nach unten?“ gleich nach der Sprachwahl, vor Profil und Statistik. Spielt nur auf Tipp, zählt nirgends mit und speichert nichts. Nach der Antwort spielen beide Pfeile ihre Richtung zum Vergleichen. Mit geteilten Einstellungen entfällt der Schritt.
 - **Begrüßungsmusik** (`js/welcome-music.js`, Schalter `WELCOME_MUSIC_ENABLED`): „Aus einem Ton“ auf dem letzten Bildschirm, vom Nutzer nach Hörprobe gewählt. Noten und Vortrag nur nach neuer Hörprobe ändern (`PERFORMANCE_TOOLS` teilt sie mit der Schlussmusik, Klang über `audioEngine.playClosingMusic`). Sie muss verklungen sein, bevor der Balken (`WELCOME_AUTO_ADVANCE_MS`, gleich lang wie `welcomeAutoProgress` im CSS) zur Startseite wechselt. Musik und Balken beginnen gemeinsam (`startWelcomeGreeting`) und warten höchstens 1,5 s auf die Instrumente, die `prepareWelcomeMusic` ab dem zweiten Schritt lädt. Jedes Verlassen des Schritts blendet sie weich aus.
 
+## Rückkehr nach einer Pause
+
+- `js/home-return.js` (Schalter `HOME_RETURN_ENABLED`): Ab sieben Tagen ohne Übung (`getLastPracticeDay`, auch ohne Übungsstatistik) begrüßt Lauschebär einmal in der Sprechblase, darunter steht „Drei leichte Aufgaben“ (`#homeReturnBtn`). Nie die Länge der Pause nennen, nie an Verpasstes erinnern.
+- `achievements.stats.returnGreetedFor` hält den letzten Übungstag vor der begrüßten Pause fest, nie den Tag des Öffnens. Die Begrüßung endet mit der ersten Aufgabe oder dem nächsten App-Start.
+
 ## Eigene Themes
 
 - Einzige Quelle ist `profile.customThemes` (Grundfarben). `lauschebaer_custom_themes_v1` ist nur ein abgeleiteter Darstellungs-Cache (`cssVars`, `isDark`, `metaBg`) für das Inline-Skript im `<head>` und wird beim Laden nicht gelesen (nur von der Migration aus Schema 1).
