@@ -641,6 +641,7 @@ function stopExerciseTutorial(options = {}) {
   const hadCard = _exTutorial.active;
   const wasCuratedDemo = Boolean(_exTutorial.demoEx?.isTutorialDemo || state.currentExercise?.isTutorialDemo);
   const wasSingDemo = Boolean(_exTutorial.active && getTutorialRecipe(_exTutorial.groupId)?.guided?.mode === "sing-demo");
+  if (typeof endIntervalLesson === "function") endIntervalLesson();
   _exTutorial.token += 1;
   _exTutorial.loadGen += 1;
   _exTutorial.active = false;
@@ -720,8 +721,10 @@ function dismissExerciseTutorialByUser() {
     || _exTutorial.phase === "guided-listen"
     || _exTutorial.phase === "guided-act"
     || _exTutorial.phase === "guided-done"
-    || _exTutorial.phase === "guided-lupe";
-  if (_exTutorial.groupId && (_exTutorial.phase === "intro" || _exTutorial.phase === "lens")) {
+    || _exTutorial.phase === "guided-lupe"
+    // Die Hörlektion lässt die Aufgabe dahinter unberührt. Nur eine schon gelöste wird ersetzt.
+    || (_exTutorial.phase === "lesson" && isCurrentExerciseSolved(state.currentExercise));
+  if (_exTutorial.groupId && ["intro", "lens", "lesson"].includes(_exTutorial.phase)) {
     markTutorialGroupSeen(_exTutorial.groupId);
   }
   stopExerciseTutorial({ refreshExercise: shouldRefresh });
@@ -810,6 +813,10 @@ function openExerciseTutorialIntro(ex = state?.currentExercise, explicitGroupId 
 async function startExerciseTutorialManually() {
   const ex = state?.currentExercise;
   if (!ex || state.currentView !== "exercise" || state.exam?.active) return;
+  if (_exTutorial.phase === "lesson") {
+    dismissExerciseTutorialByUser();
+    return;
+  }
   if (isExerciseTutorialActive()) {
     const refresh = _exTutorial.phase !== "intro" && _exTutorial.phase !== "lens";
     stopExerciseTutorial({ refreshExercise: refresh });
@@ -1554,7 +1561,12 @@ function openExerciseTutorialLens(ex, groupId, step = 0, options = {}) {
   };
   syncExerciseDemoButtonUI();
   syncSingAlongForTutorial(true);
-  renderTutorialLensStep();
+  if (typeof isIntervalLessonExercise === "function" && isIntervalLessonExercise(ex)) {
+    _exTutorial.phase = "lesson";
+    startIntervalLesson({ autoOffered: Boolean(options.autoOffered) });
+  } else {
+    renderTutorialLensStep();
+  }
   focusTutorialCard();
 }
 
@@ -3129,6 +3141,10 @@ function initExerciseTutorialUI() {
     e.stopPropagation();
     startExerciseTutorialManually();
   });
+  // Gehaltenes Enter darf in der Hörlektion keine Antwort auf die nächste Aufgabe geben
+  document.getElementById("exerciseTutorialCard")?.addEventListener("keydown", (e) => {
+    if (_exTutorial.phase === "lesson" && e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault();
+  });
   document.getElementById("exTutorialCloseBtn")?.addEventListener("click", (e) => {
     e.stopPropagation();
     dismissExerciseTutorialByUser();
@@ -3154,6 +3170,7 @@ if (typeof registerAudioSession === "function") {
     order: 240,
     stop: () => {
       if (isExerciseTutorialRunning()) stopExerciseTutorial();
+      else if (_exTutorial.phase === "lesson") stopIntervalLessonPlayback(); // die Karte bleibt für danach offen
     },
     isActive: () => Boolean(isExerciseTutorialActive() || isExerciseTutorialRunning())
   });

@@ -10,15 +10,16 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Claude 2 | „Melodisch (Aufwärts)“, Stufe 1: Eine Hörlektion ersetzt die Einführung. Erst Prime und Oktave, dann große Terz und Quinte, dann alle vier vergleichen und sechsmal verdeckt heraushören. Zählt nirgends mit, gilt auch in den Lernpfaden (21 Sprachen). | [192](https://github.com/jbkstr/lauscher/pull/192) |
 | 29.12.2026 | Codex | PWA lädt Module über versionierte URLs und ersetzt falsch gespeicherte Kopien. Bordun liest und speichert den Kammerton schon vor dem ersten Öffnen des Stimmgeräts. | [191](https://github.com/jbkstr/lauscher/pull/191) |
 | 29.12.2026 | Claude 2 | Akkorde aufwärts, abwärts und gleichzeitig: Der Grundton bleibt auf jeder Stufe zuerst fünf Aufgaben lang C, wechselt dann zehn Aufgaben zwischen C, F und G und danach frei. Einmalige Ankündigung, „Automatisch“ in der Grundton-Auswahl (21 Sprachen). | [189](https://github.com/jbkstr/lauscher/pull/189), [190](https://github.com/jbkstr/lauscher/pull/190) |
 | 29.12.2026 | Claude 2 | „Musiklehre & Gehör · Grundstufe“: Hörhilfe für Quarte und Quinte, in der Zugabe kleine oder große Terz am Anfang acht neuer Melodien selbst heraushören, Hinweis auf den zweiten Übungstag bei den Hörschritten (21 Sprachen). Musik angehört und für gut befunden. | [188](https://github.com/jbkstr/lauscher/pull/188) |
 | 29.12.2026 | Claude 2 | „Songs nach Gehör“: Nach den gleichzeitigen Dreiklängen bietet die Zugabe an, den letzten Akkord von acht neuen Phrasen selbst herauszuhören. Ohne Wertung, 21 Sprachen. Musik angehört und für gut befunden. | [187](https://github.com/jbkstr/lauscher/pull/187) |
-| 29.12.2026 | Claude 2 | Hörhilfe für Dur und Moll: Nach wiederholten Verwechslungen im Einstieg von „Songs nach Gehör“ und bei „Gerade knifflig“ gibt es einen freiwilligen Hörvergleich mit drei Aufgaben, die nicht mitzählen (21 Sprachen). Neue Prüfungen für Dreiklänge. | [186](https://github.com/jbkstr/lauscher/pull/186) |
 
 ## Gerade in Arbeit
 
 Zurzeit nichts.
+
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
@@ -26,13 +27,12 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] Lernbegleitung: Anfängertest in zwei Runden durchführen (zuerst zwei bis drei Personen, insgesamt etwa fünf), Teststände und Bögen für beide liegen lokal bereit
 - [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
+- [ ] iPhone und Android: Hörlektion in „Melodisch (Aufwärts)“, Stufe 1 über Kopfhörer und Lautsprecher anhören und mit VoiceOver und TalkBack durchgehen, dazu im Anfängertest mit der alten Einführung vergleichen.
 - [ ] iPhone und Android: Kurztest unter einer Lernpfad-Etappe (vom Textlink bis zur Ergebnisseite) sowie in „Songs nach Gehör“ und „Musiklehre & Gehör · Grundstufe“ die Hörhilfe, die je acht neuen Phrasen in der Zugabe (beides auch anhören) und den Hinweis auf den zweiten Übungstag mit VoiceOver und TalkBack durchgehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
-- [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
-- [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
+- [ ] iPhone und Android, mit Kopfhörern und Lautsprecher: Shepard-Tonleiter aufwärts und abwärts anhören, besonders die Übergänge zwischen den Runden, und in „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band.
 - [ ] Android: alle 5 Homescreen-Widgets testen (Kalt-/Warmstart, Größe ändern 2×2/4×1/4×2/4×3, Gerät hell/dunkel bei geschlossener App, Ecken, Theme-Wechsel, Statistik aus/ein, Datumswechsel, Widget-Auswahl, Einstellungen je Widget, TalkBack, RTL)
-- [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören
-- [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
+- [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, dazu Intervalle und kurze Phrasen, besonders die Lautstärke beider Töne bei Streichern und Chor
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone und Android: „Vergleich nach Fehlern abspielen“ einschalten und in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: „Wechselndes Instrument“ in Intervallen, Akkorden, Kadenzen und Melodien anhören (gleich laut, in jeder Lage erkennbar), auf einem älteren iPhone länger üben und auf Abstürze achten (N-07), dazu die Auswahl mit VoiceOver und TalkBack
@@ -53,9 +53,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Übersetzungen**
 
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
-- [ ] Japanisch: Durchsicht durch jemanden mit Japanisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
-- [ ] Koreanisch: Durchsicht durch jemanden mit Koreanisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
-- [ ] Ungarisch: Durchsicht durch jemanden mit Ungarisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
+- [ ] Japanisch, Koreanisch und Ungarisch: Durchsicht durch jemanden mit der jeweiligen Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 
