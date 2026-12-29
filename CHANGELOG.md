@@ -39,6 +39,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - With high contrast or the color vision themes, the hint after a mistake in the writing and dictation exercises is no longer covered by a dashed line.
 - Two-voice dictation keeps its full-size prompt on tablets with enough space and 44 px touch controls even at the first compact layout level.
 - Tool controls now appear once they are ready, so opening scales on the fretboard no longer throws an error and the metronome responds to the first tap. If a view fails to load, you can retry in place, including on the exam results page.
+- In “Pulse and echo”, the groove after a solved round starts on the beat even if your last tap was slightly early.
+- “Which chord fits?” no longer repeats the same melody right after you solved or skipped it.
+- Less delay after each correct answer if you have practiced many levels: learning path progress is now worked out about ten times faster.
 - Drone now uses and saves the reference pitch even when opened before the tuner.
 - Web updates no longer reuse older tool and knowledge scripts from the browser cache. This also repairs affected offline copies and restores background stopping for the metronome.
 - Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
