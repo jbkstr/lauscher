@@ -4,24 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Claude 1 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“ ist anfangs an, ein gespeichertes „aus“ bleibt. | [209](https://github.com/jbkstr/lauscher/pull/209) |
 | 29.12.2026 | Claude 2 | Freundliche Rückkehr: Nach mindestens sieben Tagen Pause begrüßt Lauschebär einmal auf der Startseite und bietet drei leichte Aufgaben an (21 Sprachen, Profilschema 31). | [208](https://github.com/jbkstr/lauscher/pull/208) |
 | 29.12.2026 | Claude 1 | Groove bei „Puls und Echo“ setzt immer auf dem Schlag ein, „Welcher Akkord passt?“ wiederholt keine Melodie direkt, weniger Rechenzeit nach jeder gelösten Aufgabe. | [207](https://github.com/jbkstr/lauscher/pull/207) |
 | 29.12.2026 | Claude 1 | Logiktests hängen nicht mehr vom Startwert ab und laufen in 77 statt 102 s. | [206](https://github.com/jbkstr/lauscher/pull/206) |
 | 29.12.2026 | Claude 1 | 17 Darstellungsfehler auf schmalen Handys behoben (Instrumentennamen, Japanisch, Koreanisch, Arabisch, Urdu, Klavierbegleitung). Die Textprüfung misst die Wissensartikel wieder mit. | [205](https://github.com/jbkstr/lauscher/pull/205) |
-| 29.12.2026 | Claude 2 | Neue Übung „Welcher Akkord passt?“ unter Kadenzen: Melodie hören und Begleitakkorde wählen, vier Stufen, mehrere Lösungen gelten (21 Sprachen). | [202](https://github.com/jbkstr/lauscher/pull/202) |
 
 ## Gerade in Arbeit
 
-**„Vergleich nach Fehlern abspielen“ anfangs an** (Claude 2, Zweig `claude/project-thread-qoya5d`)
-
-- Fertig: Standard umgestellt, gespeichertes „aus“ bleibt, Tests ergänzt, im Browser geprüft. Keine neuen Texte.
-- Fehlt: Pull Request nach Freigabe.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
