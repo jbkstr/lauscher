@@ -381,7 +381,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=d30da02692d4",
   "./legal.js": "./legal.js?h=f844ba22a7fb",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
-  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=f7186d71d2e3&v=2",
+  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=bfad457824d8&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=4b4ec95a8655&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=98ba8ee267aa&v=2",
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=14ad4d749322&v=2",
