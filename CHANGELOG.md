@@ -27,6 +27,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Consolidated overlapping CSS layers across exercises, warmup, mixer, exams, account, settings, categories, knowledge, and tools (−2,345 lines) without changing visual appearance, themes, landscape layout, or accessibility.
 
 **Fixed**
+- The Rhythm Wheel’s accessible name includes the visible center label. Holding Enter or Space no longer toggles playback repeatedly.
+- Restored neutral backgrounds on idle bar cards and the highlighted target in rhythm dictation.
+- Restored spacing in the mix and theme editors and list indentation in knowledge references, including right-to-left layouts.
 - With high contrast or the color vision themes, the hint after a mistake in the writing and dictation exercises is no longer covered by a dashed line.
 - Two-voice dictation keeps its full-size prompt on tablets with enough space and 44 px touch controls even at the first compact layout level.
 - Tool controls now appear once they are ready, so opening scales on the fretboard no longer throws an error and the metronome responds to the first tap. If a view fails to load, you can retry in place, including on the exam results page.

@@ -438,7 +438,7 @@ function renderRhythmWheelSvg() {
     : tr("Rhythmus-Rad starten", "Start Rhythm Wheel");
 
   centerLayer.innerHTML = (
-    `<g class="rw-hub-hit" data-rw-hub role="button" tabindex="0" aria-label="${escapeHtml(hubAria)}">` +
+    `<g class="rw-hub-hit" data-rw-hub role="button" tabindex="0" aria-label="${escapeHtml(nameWithVisibleText(hubWord, hubAria))}">` +
       `<circle class="rw-hub-wave" data-rw-hub-wave cx="${cx}" cy="${cy}" r="47" fill="none" stroke="var(--sage-strong)" stroke-width="2.5" />` +
       `<g class="rw-hub-inner" data-rw-hub-inner>` +
         `<circle cx="${cx}" cy="${cy}" r="49" fill="var(--surface-white)" stroke="${_rwState.running ? "var(--sage-strong)" : "var(--border-strong)"}" stroke-width="${_rwState.running ? "2.6" : "1.8"}" />` +
@@ -490,7 +490,7 @@ function renderRhythmWheelSvg() {
     hubEl.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        onHubActivate();
+        if (!e.repeat) onHubActivate();
       }
     });
   }
