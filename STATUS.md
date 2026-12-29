@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Gemini | Regel-Diät & Drift-Bereinigung: `.claude/rules/exercise-modes.md` in 5 fokussierte Regeln aufgeteilt (Auto-Load `catalogs.js` −50 %, `categories.js` −39 %), alle 44 offenen `js/`-Dateien per `paths:` abgedeckt, `AGENTS.md` gestrafft & `registerAudioSession()` aktualisiert, Sprachzahlen (21/19) & Test-Laufzeiten vereinheitlicht. | — |
 | 29.12.2026 | Gemini | CSS-Schichten in 5 Paketen verhaltenskompatibel konsolidiert (Mixer & Prüfungen, Konto & Einstellungen, Kategorien/Wissen/Werkzeuge, Übungsbühne & Einsingen, Abschluss-Aufräumen; 47.646 → 45.301 Zeilen, −2.345 Zeilen, Kontrast- & A11y-Prüfungen grün, Native-Sync). | — |
 | 29.12.2026 | Gemini | `registerExerciseMode()`-Muster vollendet (`refreshLabels` + `resolveKey`, `syncHeader`, `tutorialMeta`, `handleDefaultAnswer`-Strategie-Helfer, `EXERCISE_TYPE_MODE_ALIASES`, Architektur-Wächter, Regeln & Native-Sync). | [182](https://github.com/jbkstr/lauscher/pull/182) |
 | 29.12.2026 | Gemini | Modulare Logik- und DSP-Tests ergänzt (`tuner.test.js`, `sing-match.test.js`, `exercises.test.js`, `audio-voices.test.js`, Ausbau `midi`/`profile`/`themes`) inkl. zweier Bugfixes in MIDI-Auswertung und Entdecker-Modus-Import; Voll- und Deep-Check grün. | [181](https://github.com/jbkstr/lauscher/pull/181) |
 | 28.12.2026 | Gemini | Generisches Lazy-Loading (`ensureLazyModuleLoaded` in `js/navigation.js`) für 14 große Module (~939 KB JS: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`), SW-Runtime-Vorwärmung, Mobile-Bundle & Native-Sync. | [180](https://github.com/jbkstr/lauscher/pull/180) |
-| 28.12.2026 | Gemini | Zentrale Audio-Session-Registry (`js/session-registry.js`, 23 Sitzungen) für Hintergrund-/Unterbrechungs-Stopp und PWA-Update-Sperre sowie gemeinsamer Outside-Dismiss-Helfer (`bindOutsideDismiss`) für Popovers und Menüs (inkl. Wächter, Tests & Native-Sync). | [179](https://github.com/jbkstr/lauscher/pull/179) |
 
 ## Gerade in Arbeit
 
