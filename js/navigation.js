@@ -35,6 +35,12 @@ function getOpenModalName() {
   if (about && !about.classList.contains("modal-hidden")) return "about";
   const breakModal = document.getElementById("breakReminderBackdrop");
   if (breakModal && !breakModal.classList.contains("modal-hidden")) return "break";
+  const pathDayEnd = document.getElementById("pathDayEndBackdrop");
+  if (pathDayEnd && !pathDayEnd.classList.contains("modal-hidden")) return "pathDayEnd";
+  const listeningAid = document.getElementById("listeningAidBackdrop");
+  if (listeningAid && !listeningAid.classList.contains("modal-hidden")) return "listeningAid";
+  const innerHearing = document.getElementById("innerHearingBackdrop");
+  if (innerHearing && !innerHearing.classList.contains("modal-hidden")) return "innerHearing";
   const themeUnlock = document.getElementById("themeUnlockBackdrop");
   if (themeUnlock && !themeUnlock.classList.contains("modal-hidden")) return "themeUnlock";
   const hwShare = document.getElementById("homeworkShareBackdrop");
@@ -146,7 +152,15 @@ const LAZY_MODULE_SPECS = {
   legal: {
     check: () => typeof getLegalDocument === "function"
   },
+  "inner-hearing": {
+    check: () => typeof openInnerHearing === "function",
+    init: () => initInnerHearing()
+  },
+  "interval-lesson": {
+    check: () => typeof isIntervalLessonExercise === "function"
+  },
   "tutorial-recipes": {
+    deps: ["interval-lesson"],
     check: () => typeof TUTORIAL_RECIPES !== "undefined"
   },
   warmup: {
@@ -1089,6 +1103,9 @@ const MODAL_BACKDROP_IDS = {
   settings: "settingsBackdrop",
   about: "aboutBackdrop",
   break: "breakReminderBackdrop",
+  pathDayEnd: "pathDayEndBackdrop",
+  listeningAid: "listeningAidBackdrop",
+  innerHearing: "innerHearingBackdrop",
   themeUnlock: "themeUnlockBackdrop",
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
@@ -1294,6 +1311,9 @@ function setModalVisibility(modalName) {
   document.getElementById("settingsBackdrop")?.classList.toggle("modal-hidden", modalName !== "settings");
   document.getElementById("aboutBackdrop")?.classList.toggle("modal-hidden", modalName !== "about");
   document.getElementById("themeUnlockBackdrop")?.classList.toggle("modal-hidden", modalName !== "themeUnlock");
+  document.getElementById("pathDayEndBackdrop")?.classList.toggle("modal-hidden", modalName !== "pathDayEnd");
+  document.getElementById("listeningAidBackdrop")?.classList.toggle("modal-hidden", modalName !== "listeningAid");
+  document.getElementById("innerHearingBackdrop")?.classList.toggle("modal-hidden", modalName !== "innerHearing");
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
   document.getElementById("settingsReceiveBackdrop")?.classList.toggle("modal-hidden", modalName !== "settingsReceive");
@@ -1349,7 +1369,15 @@ function setModalVisibility(modalName) {
       startBreakReminderTicker();
     }
   }
+  const leavingThemeUnlock = _modalA11yOpenName === "themeUnlock" && modalName !== "themeUnlock";
+  const leavingPathDayEnd = _modalA11yOpenName === "pathDayEnd" && modalName !== "pathDayEnd";
+  const leavingListeningAid = _modalA11yOpenName === "listeningAid" && modalName !== "listeningAid";
+  const leavingInnerHearing = _modalA11yOpenName === "innerHearing" && modalName !== "innerHearing";
   syncModalAccessibility(modalName);
+  if (leavingPathDayEnd) resumeAfterPathDayEnd();
+  if (leavingListeningAid) leaveListeningAid();
+  if (leavingInnerHearing) leaveInnerHearing();
+  if (leavingThemeUnlock && !modalName) repeatLearningPathNextHint();
 }
 
 // Pillen-Fenster ([Fenster-ID, Pillen-ID]) – einzige Liste für Schließen, Android-„Zurück“, Escape und aria-expanded.
@@ -1695,7 +1723,7 @@ function applyHistorySnapshot(snapshot) {
         openExamResultView(snapshot.activeExamResultId, { fromHistory: true, returnView: snapshot.examResultReturnView });
       } else if (targetView === "knowledge-detail" && snapshot.knowledgeDetail) {
         if (snapshot.knowledgeDetail.kind === "article") {
-          openKnowledgeArticle(snapshot.knowledgeDetail.id);
+          openKnowledgeArticle(snapshot.knowledgeDetail.id, { pathId: snapshot.knowledgeDetail.pathId });
         } else {
           openKnowledgeRef(snapshot.knowledgeDetail.key);
         }
@@ -1706,7 +1734,10 @@ function applyHistorySnapshot(snapshot) {
 
     // Vorwärts im Browserverlauf darf einen verworfenen Durchgang nicht wieder öffnen.
     const expiredComparison = snapshot.modal === "hearingComparison" && !isHearingComparisonActive();
-    setModalVisibility(expiredComparison ? null : snapshot.modal || null);
+    const expiredDayEnd = snapshot.modal === "pathDayEnd" && !state.pathDayEnd;
+    const expiredAid = (snapshot.modal === "listeningAid" && !state.listeningAid)
+      || (snapshot.modal === "innerHearing" && !state.innerHearing);
+    setModalVisibility(expiredComparison || expiredDayEnd || expiredAid ? null : snapshot.modal || null);
   } finally {
     appHistoryState.isApplying = false;
   }

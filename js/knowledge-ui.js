@@ -1529,11 +1529,13 @@ function openKnowledgeRefImpl(refKey, options = {}) {
 }
 
 function openKnowledgeArticleImpl(articleId, options = {}) {
+  // Aus einem Lernpfad geöffnet: bleibt beim Neuzeichnen und im Verlauf erhalten
+  const pathId = (options.refreshOnly ? state.activeKnowledgeDetail?.pathId : options.pathId) || null;
   if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
     if (!options.refreshOnly) {
       state.knowledgeReturnView = options.returnView || "knowledge";
     }
-    state.activeKnowledgeDetail = { kind: "article", id: articleId };
+    state.activeKnowledgeDetail = { kind: "article", id: articleId, pathId };
     if (typeof ensureKnowledgeLanguageLoaded === "function") {
       ensureKnowledgeLanguageLoaded(state?.settings?.language || "de", () => {
         if (state.activeKnowledgeDetail?.kind === "article" && state.activeKnowledgeDetail.id === articleId) {
@@ -1556,7 +1558,7 @@ function openKnowledgeArticleImpl(articleId, options = {}) {
   if (!options.refreshOnly) {
     state.knowledgeReturnView = options.returnView || "knowledge";
   }
-  state.activeKnowledgeDetail = { kind: "article", id: articleId };
+  state.activeKnowledgeDetail = { kind: "article", id: articleId, pathId };
   if (!options.refreshOnly && articleId && typeof recordAchievementEvent === "function") {
     recordAchievementEvent({ type: "knowledge-seen", key: `article:${articleId}` });
   }
@@ -1570,7 +1572,7 @@ function openKnowledgeArticleImpl(articleId, options = {}) {
   setupPianoCompingExamples(container);
   bindKnowledgeAudioButtons(container);
   if (typeof appendKnowledgeTrainEarCta === "function") {
-    appendKnowledgeTrainEarCta(container, { kind: "article", id: articleId });
+    appendKnowledgeTrainEarCta(container, { kind: "article", id: articleId, pathId });
   }
   if (!options.refreshOnly) {
     switchView("knowledge-detail");

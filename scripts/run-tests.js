@@ -23,6 +23,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
@@ -1498,6 +1499,33 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   const r2 = await secondResp;
   assert.equal(r2.body, r1.body);
   assert.equal(fetchCalls, beforeFetches + 1, "Zweiter Abruf eines Runtime-Assets muss aus dem Runtime-Cache kommen");
+
+  // Ein alter Worker konnte Release-Code unter dem aktuellen Inhalts-Hash ablegen.
+  // Vorladen und erster Aufruf müssen die versionierte Adresse vom Netz holen.
+  const runtime = makeCache("lauscher-runtime");
+  for (const [rel, warm] of [["./js/knowledge-ui.js", true], ["./js/metronome.js", false]]) {
+    const key = runtimeKeys[rel];
+    const hash = createHash("sha256").update(fs.readFileSync(path.join(ROOT, rel))).digest("hex").slice(0, 12);
+    await runtime.put(rel + "?h=" + hash, { ok: true, body: "alter Code" });
+    const before = fetchCalls;
+    const load = () => {
+      let response;
+      listeners.fetch({
+        request: { method: "GET", url: new URL(rel, swCtx.self.location).href },
+        respondWith(p) { response = p; }
+      });
+      return response;
+    };
+    if (warm) {
+      let pending;
+      listeners.message({ data: { type: "WARM_RUNTIME", urls: [rel] }, waitUntil(p) { pending = p; } });
+      await pending;
+      assert.equal((await runtime.match(key))?.body, "resp:" + key, rel + " muss den aktuellen Code vorladen");
+    }
+    assert.equal((await load()).body, "resp:" + key, rel + " muss den aktuellen Code ausliefern");
+    assert.equal((await load()).body, "resp:" + key);
+    assert.equal(fetchCalls, before + 1, rel + " soll nur einmal vom Netz laden");
+  }
 });
 
 // =====================================================

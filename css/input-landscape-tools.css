@@ -1479,6 +1479,13 @@ html.is-pinch-zoomed .view-container {
   min-height: 54px;
   font-size: 1.02rem;
 }
+/* „▶ Moll“ bleibt auch in langen Sprachen auf 320 px einzeilig */
+#endingQuizPane .opt-btn,
+#listeningAidBackdrop .opt-btn,
+#innerHearingBackdrop .opt-btn {
+  padding-inline: 0.35rem;
+}
+#endingQuizPane .opt-btn:disabled,
 .hearing-comparison-body .opt-btn:disabled {
   opacity: 0.55;
 }
@@ -1726,7 +1733,9 @@ html.is-pinch-zoomed .view-container {
   }
 }
 @media (max-height: 420px) {
-  #hearingComparisonBackdrop .modal-header {
+  #hearingComparisonBackdrop .modal-header,
+  #listeningAidBackdrop .modal-header,
+  #innerHearingBackdrop .modal-header {
     padding-block: 0.4rem;
   }
   .hearing-comparison-body {
@@ -1756,8 +1765,12 @@ html.is-pinch-zoomed .view-container {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
 }
+.encore-options.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
 .encore-options .opt-btn,
 #encorePane button,
+#endingQuizPane button,
 .lp-encore,
 #dailyRoundEncoreBtn {
   min-height: 44px;
@@ -1781,6 +1794,7 @@ html.is-pinch-zoomed .view-container {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.daily-round-dialog.is-encore-quiz .daily-round-mascot,
 .daily-round-dialog.is-start-pane .daily-round-mascot {
   display: none;
 }

@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 29.12.2026 | Gemini | Regel-Diät & Drift-Bereinigung: `.claude/rules/exercise-modes.md` in 5 fokussierte Regeln aufgeteilt (Auto-Load `catalogs.js` −50 %, `categories.js` −39 %), alle 44 offenen `js/`-Dateien per `paths:` abgedeckt, `AGENTS.md` gestrafft & `registerAudioSession()` aktualisiert, Sprachzahlen (21/19) & Test-Laufzeiten vereinheitlicht. | — |
-| 29.12.2026 | Gemini | CSS-Schichten in 5 Paketen verhaltenskompatibel konsolidiert (Mixer & Prüfungen, Konto & Einstellungen, Kategorien/Wissen/Werkzeuge, Übungsbühne & Einsingen, Abschluss-Aufräumen; 47.646 → 45.301 Zeilen, −2.345 Zeilen, Kontrast- & A11y-Prüfungen grün, Native-Sync). | — |
-| 29.12.2026 | Gemini | `registerExerciseMode()`-Muster vollendet (`refreshLabels` + `resolveKey`, `syncHeader`, `tutorialMeta`, `handleDefaultAnswer`-Strategie-Helfer, `EXERCISE_TYPE_MODE_ALIASES`, Architektur-Wächter, Regeln & Native-Sync). | [182](https://github.com/jbkstr/lauscher/pull/182) |
-| 29.12.2026 | Gemini | Modulare Logik- und DSP-Tests ergänzt (`tuner.test.js`, `sing-match.test.js`, `exercises.test.js`, `audio-voices.test.js`, Ausbau `midi`/`profile`/`themes`) inkl. zweier Bugfixes in MIDI-Auswertung und Entdecker-Modus-Import; Voll- und Deep-Check grün. | [181](https://github.com/jbkstr/lauscher/pull/181) |
-| 28.12.2026 | Gemini | Generisches Lazy-Loading (`ensureLazyModuleLoaded` in `js/navigation.js`) für 14 große Module (~939 KB JS: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`), SW-Runtime-Vorwärmung, Mobile-Bundle & Native-Sync. | [180](https://github.com/jbkstr/lauscher/pull/180) |
+| 29.12.2026 | Gemini | Regel-Diät & Drift-Bereinigung: `.claude/rules/exercise-modes.md` in 5 fokussierte Regeln aufgeteilt (Auto-Load `catalogs.js` −50 %, `categories.js` −39 %), offene `js/`-Dateien per `paths:` abgedeckt, `AGENTS.md` gestrafft & `registerAudioSession()` aktualisiert, Sprachzahlen (21/19) & Test-Laufzeiten vereinheitlicht. | — |
+| 29.12.2026 | Claude 2 | „Intervalle“: neue Karte „Stell dir die Quinte vor“. Ausgangston hören, Quinte vorstellen oder summen, mit einem Ton vergleichen. Ohne Mikrofon und Wertung (21 Sprachen). | [193](https://github.com/jbkstr/lauscher/pull/193) |
+| 29.12.2026 | Claude 2 | „Melodisch (Aufwärts)“, Stufe 1: Eine Hörlektion ersetzt die Einführung. Erst Prime und Oktave, dann große Terz und Quinte, dann alle vier vergleichen und sechsmal verdeckt heraushören. Zählt nirgends mit, gilt auch in den Lernpfaden (21 Sprachen). | [192](https://github.com/jbkstr/lauscher/pull/192) |
+| 29.12.2026 | Codex | PWA lädt Module über versionierte URLs und ersetzt falsch gespeicherte Kopien. Bordun liest und speichert den Kammerton schon vor dem ersten Öffnen des Stimmgeräts. | [191](https://github.com/jbkstr/lauscher/pull/191) |
+| 29.12.2026 | Claude 2 | Akkorde aufwärts, abwärts und gleichzeitig: Der Grundton bleibt auf jeder Stufe zuerst fünf Aufgaben lang C, wechselt dann zehn Aufgaben zwischen C, F und G und danach frei. Einmalige Ankündigung, „Automatisch“ in der Grundton-Auswahl (21 Sprachen). | [189](https://github.com/jbkstr/lauscher/pull/189), [190](https://github.com/jbkstr/lauscher/pull/190) |
 
 ## Gerade in Arbeit
 
@@ -24,15 +24,15 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] Lernbegleitung: Anfängertest in zwei Runden durchführen (zuerst zwei bis drei Personen, insgesamt etwa fünf), Teststände und Bögen für beide liegen lokal bereit
 - [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
-- [ ] Kurztest unter einer Lernpfad-Etappe mit VoiceOver und TalkBack durchgehen, vom Textlink bis zur Ergebnisseite.
+- [ ] iPhone und Android: Hörlektion in „Melodisch (Aufwärts)“, Stufe 1 über Kopfhörer und Lautsprecher anhören und mit VoiceOver und TalkBack durchgehen, dazu im Anfängertest mit der alten Einführung vergleichen. „Stell dir die Quinte vor“ ebenso anhören und durchgehen.
+- [ ] iPhone und Android: Kurztest unter einer Lernpfad-Etappe (vom Textlink bis zur Ergebnisseite) sowie in „Songs nach Gehör“ und „Musiklehre & Gehör · Grundstufe“ die Hörhilfe, die je acht neuen Phrasen in der Zugabe (beides auch anhören) und den Hinweis auf den zweiten Übungstag mit VoiceOver und TalkBack durchgehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
-- [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
-- [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.
+- [ ] iPhone und Android, mit Kopfhörern und Lautsprecher: Shepard-Tonleiter aufwärts und abwärts anhören, besonders die Übergänge zwischen den Runden, und in „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band.
 - [ ] Android: alle 5 Homescreen-Widgets testen (Kalt-/Warmstart, Größe ändern 2×2/4×1/4×2/4×3, Gerät hell/dunkel bei geschlossener App, Ecken, Theme-Wechsel, Statistik aus/ein, Datumswechsel, Widget-Auswahl, Einstellungen je Widget, TalkBack, RTL)
-- [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören
-- [ ] iPhone und Android: Intervalle und kurze Phrasen anhören, besonders die Lautstärke beider Töne bei Streichern und Chor
+- [ ] iPhone und Android: Hörbeispiele hinter „Warum? (mit Lösung)“ in Rhythmus, Produktion und Solfège anhören, dazu Intervalle und kurze Phrasen, besonders die Lautstärke beider Töne bei Streichern und Chor
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone und Android: „Vergleich nach Fehlern abspielen“ einschalten und in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: „Wechselndes Instrument“ in Intervallen, Akkorden, Kadenzen und Melodien anhören (gleich laut, in jeder Lage erkennbar), auf einem älteren iPhone länger üben und auf Abstürze achten (N-07), dazu die Auswahl mit VoiceOver und TalkBack
@@ -53,9 +53,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Übersetzungen**
 
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
-- [ ] Japanisch: Durchsicht durch jemanden mit Japanisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
-- [ ] Koreanisch: Durchsicht durch jemanden mit Koreanisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
-- [ ] Ungarisch: Durchsicht durch jemanden mit Ungarisch als Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
+- [ ] Japanisch, Koreanisch und Ungarisch: Durchsicht durch jemanden mit der jeweiligen Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 

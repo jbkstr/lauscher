@@ -360,7 +360,14 @@ function cancelFocusDrill() {
   showLevelChangesToast(drill);
 }
 
-function startFocusDrill(spot) {
+/** „Vergleichen“ bei „Gerade knifflig“: Für Dur und Moll am Einstieg sowie Quarte und Quinte kommt zuerst die Hörhilfe (js/listening-aid.js) */
+function openTrickySpot(spot) {
+  const kind = getListeningAidForSpot(spot);
+  if (kind && openListeningAid({ kind, spot })) return true;
+  return startFocusDrill(spot);
+}
+
+function startFocusDrill(spot, { skipHistoryPush = false } = {}) {
   if (!spot || state.exam?.active) return false;
   const cfg = getFocusScopeConfig(spot.scope);
   const level = getFocusDrillLevel(spot.scope, spot.keys);
@@ -383,7 +390,7 @@ function startFocusDrill(spot) {
     nodeKey: getPracticeNodeKeyFromSettings() || ""
   };
   state.exerciseReturnView = state.currentView === "space" ? "space" : "home";
-  switchView("exercise");
+  switchView("exercise", { skipHistoryPush });
   if (labels && typeof showAppToast === "function") {
     showAppToast(tf("Vergleich: {pair}", "Comparison: {pair}", { pair: getTrickySpotPairText(labels) }), "success");
   }
@@ -1197,7 +1204,7 @@ function renderSpaceTrickyList() {
       </li>`;
   }).join("");
   list.querySelectorAll("[data-tricky-idx]").forEach(btn => {
-    btn.addEventListener("click", () => startFocusDrill(spots[Number(btn.dataset.trickyIdx)]));
+    btn.addEventListener("click", () => openTrickySpot(spots[Number(btn.dataset.trickyIdx)]));
   });
 }
 
@@ -1376,7 +1383,7 @@ function initPracticeInsights() {
   if (homeBtn && homeBtn.dataset.trickyBound !== "1") {
     homeBtn.dataset.trickyBound = "1";
     homeBtn.addEventListener("click", () => {
-      if (homeBtn._trickySpot) startFocusDrill(homeBtn._trickySpot);
+      if (homeBtn._trickySpot) openTrickySpot(homeBtn._trickySpot);
     });
   }
   syncProgressHintsSettingsUI();

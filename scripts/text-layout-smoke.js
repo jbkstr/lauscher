@@ -66,6 +66,7 @@
     window.__lauscherTextSmokeBridge = {
       get state() { return typeof state !== "undefined" ? state : null; },
       get audioEngine() { return typeof audioEngine !== "undefined" ? audioEngine : null; },
+      get intervalLesson() { return typeof _intervalLesson !== "undefined" ? _intervalLesson : null; },
       registry: typeof EXERCISE_MODE_REGISTRY !== "undefined" ? EXERCISE_MODE_REGISTRY : {},
       categories: typeof CATEGORY_PAGE_BUILDERS !== "undefined" ? Object.keys(CATEGORY_PAGE_BUILDERS) : [],
       examCategories: typeof EXAM_CATEGORY_LEVELS !== "undefined" ? Object.keys(EXAM_CATEGORY_LEVELS) : [],
@@ -386,6 +387,8 @@
       });
       refs.forEach((key) => view(`knowledge-ref:${key}`, "knowledge-detail", () => w.openKnowledgeRef(key)));
       articles.forEach((id) => view(`knowledge-article:${id}`, "knowledge-detail", () => w.openKnowledgeArticle(id)));
+      // Aus einem Lernpfad geöffnet: zusätzliche Karte „Als Nächstes“ am Artikelende
+      view("knowledge-path-article", "knowledge-detail", () => w.openKnowledgeArticle("art-song-tricks", { pathId: "songs-by-ear" }));
     } catch (e) { /* Wissens-Hub nicht verfügbar */ }
 
     B.categories.forEach((cat) => {
@@ -589,10 +592,88 @@
         ]
       });
     });
+    for (const [id, pathId] of [["day-end", "songs-by-ear"], ["day-end-theory", "theory-ear-1"]]) modal(`paths:${id}`, "modals", "pathDayEndBackdrop", () => {
+      const run = B.state.learningPathRun;
+      B.state.learningPathRun = { pathId };
+      w.renderPathDayEnd();
+      B.state.learningPathRun = run;
+      w.setModalVisibility("pathDayEnd");
+    });
+    // Hörhilfe: Vergleich, Aufgabe, danebengelegen und richtig nach der letzten Aufgabe
+    // „Stell dir die Quinte vor“ (js/inner-hearing.js), ohne Klang gestellt
+    const innerHearing = (id, task) => modal(`inner-hearing:${id}`, "modals", "innerHearingBackdrop", async () => {
+      await w.ensureLazyModulesLoaded(["inner-hearing"]);
+      B.state.innerHearing = { plan: [], rootMidi: 60, candidate: "M3", answer: null, isHeard: true, sound: null, problem: "", ...task };
+      w.renderInnerHearing();
+      w.setModalVisibility("innerHearing");
+    });
+    innerHearing("intro", { phase: "intro", index: 0 });
+    innerHearing("imagine", { phase: "imagine", index: 1 });
+    innerHearing("compare", { phase: "compare", index: 1 });
+    innerHearing("missed", { phase: "answered", index: 2, candidate: "m6", answer: true });
+    innerHearing("done", { phase: "answered", index: 6, candidate: "P5", answer: true });
+    // Hörlektion der Intervalle (js/interval-lesson.js): Karte über der Übung, ohne Klang gestellt
+    const intervalLesson = (id, step, data) => screens.push({ id: `interval-lesson:${id}`, group: "modals",
+      async open() {
+        this._prev = { ...B.state.settings };
+        await w.ensureLazyModulesLoaded(["tutorial-recipes"]);
+        Object.assign(B.state.settings, { mode: "interval-melodic", intervalDifficulty: 1 });
+        w.switchView("exercise");
+        w.generateExercise();
+        w.openExerciseTutorialLens(B.state.currentExercise, "interval", 0, { autoOffered: true });
+        w.openIntervalLessonStep(step);
+        Object.assign(B.intervalLesson, data);
+        w.renderIntervalLesson();
+        return modalRoots(d, "exerciseTutorialCard");
+      },
+      cleanup() {
+        w.stopExerciseTutorial();
+        Object.assign(B.state.settings, this._prev);
+        w.switchView("home");
+      } });
+    intervalLesson("compare", 0, {});
+    intervalLesson("compare-four", 2, {});
+    intervalLesson("task", 1, { phase: "task", index: 2, target: "P5", canAnswer: true, isNewRoot: true });
+    intervalLesson("task-four", 2, { phase: "task", index: 2, target: "P5", canAnswer: true, isNewRoot: true });
+    intervalLesson("missed", 1, { phase: "answered", index: 1, target: "M3", answer: "P5" });
+    intervalLesson("done", 2, { phase: "answered", index: 3, target: "P8", answer: "P8" });
+    const listeningAid = (id, aid) => modal(`listening-aid:${id}`, "modals", "listeningAidBackdrop", () => {
+      B.state.listeningAid = { ex: null, spot: null, baseMidi: 60, rootMidi: 60, kind: "majorMinor", index: 0, target: "min", answer: null, sound: null, status: "", ...aid };
+      w.renderListeningAid(B.state.listeningAid);
+      w.setModalVisibility("listeningAid");
+    });
+    listeningAid("compare", { phase: "compare", status: w.tr("Zuerst Dur, dann Moll.", "First major, then minor.") });
+    listeningAid("task", { phase: "task", index: 1 });
+    listeningAid("missed", { phase: "answered", index: 1, answer: "maj" });
+    listeningAid("done", { phase: "answered", index: 3, answer: "min" });
+    listeningAid("fifth-compare", { kind: "fourthFifth", phase: "compare", status: "…" });
+    listeningAid("fifth-task", { kind: "fourthFifth", phase: "task", index: 1, target: "P4" });
+    listeningAid("fifth-missed", { kind: "fourthFifth", phase: "answered", index: 1, target: "P4", answer: "P5" });
     modal("daily-round:encore", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "majorMinor");
     });
+    // Letzten Akkord und erste Terz heraushören: Zugabe mit Angebot, Frage, danebengelegen und richtig
+    const endingQuiz = (id, quiz) => modal(`daily-round:ending-${id}`, "modals", "dailyRoundBackdrop", () => {
+      w.setModalVisibility("dailyRound");
+      const topic = id.startsWith("thirds-") ? "minorMajorThird" : "majorMinor";
+      w.renderMusicalEncore(id.endsWith("missed"), topic);
+      if (!quiz) {
+        w.document.getElementById("encoreQuizBtn").classList.remove("hidden");
+        w.showDailyRoundPane("encore");
+        return;
+      }
+      w.showDailyRoundPane("ending");
+      B.state.endingQuiz = { topic, quality: "minor", answer: null, heard: true, ...quiz, status: quiz.status?.() || "" };
+      w.renderEndingQuiz();
+    });
+    endingQuiz("offer", null);
+    endingQuiz("task", { heard: false });
+    endingQuiz("missed", { answer: "major", status: () => w.tr("Die Terz sinkt um einen Halbton.", "The third drops by a semitone.") });
+    endingQuiz("done", { answer: "minor", status: () => w.tr("Bitte schalte den Ton und ein Akkordinstrument im Mixer ein.", "Please turn on sound and a chord instrument in the mixer.") });
+    endingQuiz("thirds-offer", null);
+    endingQuiz("thirds-task", {});
+    endingQuiz("thirds-missed", { answer: "major", status: () => w.tr("Zuerst die große, dann die kleine Terz vom selben Ausgangston.", "First the major third, then the minor third from the same starting note.") });
     modal("daily-round:encore-thirds", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "minorMajorThird");

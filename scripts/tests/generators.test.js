@@ -373,6 +373,121 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems.slice(0, 30), [], problems.slice(0, 30).join("\n"));
   });
 
+  // Aufgabenprüfung zu Dur/Moll: Einstieg und Dreiklänge auf Stufe 1, reproduzierbar über den Seed des Laufs
+  const TRIAD_BY_STEPS = { "4,7": "maj", "3,7": "min", "3,6": "dim", "4,8": "aug" };
+  const TRIAD_CASES = [["chord-arp-up", "CHORD_ENTRY_LEVEL"], ["chord-arp-up", 1], ["interval-chords", 1]];
+
+  function sampleTriads(state, [mode, levelRef], chordRoot, count, afterTask = () => {}) {
+    const level = typeof levelRef === "string" ? getLex(levelRef) : levelRef;
+    setModeLevel(state, mode, level);
+    state.settings.chordRoot = chordRoot;
+    return Array.from({ length: count }, (_, i) => {
+      const ex = generate(`${mode} L${level} Grundton ${chordRoot} #${i}`);
+      afterTask(ex);
+      return ex;
+    });
+  }
+
+  t.test("Dreiklänge: Die Töne allein ergeben die Lösung, und sie steht immer zur Wahl", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const noteToMidi = getLex("noteToMidi");
+    for (const triads of TRIAD_CASES) {
+      for (const chordRoot of ["0", "random"]) {
+        for (const ex of sampleTriads(state, triads, chordRoot, 60)) {
+          const [root, ...upper] = ex.targetItem.notes.map(noteToMidi);
+          const heard = TRIAD_BY_STEPS[upper.map(midi => midi - root).join(",")];
+          assert.strictEqual(heard, ex.targetItem.key, `${ex.type} ${ex.targetItem.notes}`);
+          assert.ok(ex.choices.includes(heard));
+          assert.ok(root >= 56 && upper[1] <= 76, `Lage ${ex.targetItem.notes}`);
+        }
+      }
+    }
+  });
+
+  t.test("Dreiklänge: neutral gezogen sind alle gleich häufig, unabhängig vom Grundton und auch zweimal hintereinander", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const near = (hits, n, expected, label) => assert.ok(
+      Math.abs(hits / n - expected) < 4 * Math.sqrt(expected * (1 - expected) / n), `${label}: ${hits} von ${n} (Seed ${ctx.seed})`);
+    for (const triads of TRIAD_CASES) {
+      const keys = [];
+      const roots = [];
+      sampleTriads(state, triads, "random", 800).forEach(ex => {
+        keys.push(ex.targetItem.key);
+        roots.push(ex.targetItem.rootMidi);
+      });
+      const pool = [...state.currentExercise.choices];
+      const label = triads.join(" ");
+      pool.forEach(key => near(keys.filter(k => k === key).length, keys.length, 1 / pool.length, `${label} ${key}`));
+      near(keys.filter((k, i) => i && k === keys[i - 1]).length, keys.length, 1 / pool.length, `${label} direkte Wiederholung`);
+      new Set(roots).forEach(root => {
+        const here = keys.filter((k, i) => roots[i] === root);
+        near(here.filter(k => k === "maj").length, here.length, 1 / pool.length, `${label} Dur auf ${root}`);
+      });
+    }
+  });
+
+  // Aufgabenprüfung zu Quarte und Quinte: „Intervalle bis zur Quinte“ in „Musiklehre & Gehör · Grundstufe“
+  t.test("Intervalle bis zur Quinte: Lösung aus den Tönen eindeutig, gleich häufig, unabhängig vom Ausgangston", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const noteToMidi = getLex("noteToMidi");
+    setModeLevel(state, "interval-melodic", 11);
+    const bySemitones = { 1: "m2", 2: "M2", 3: "m3", 4: "M3", 5: "P4", 7: "P5" };
+    const count = 2400;
+    const near = (hits, n, expected, label) => assert.ok(
+      Math.abs(hits / n - expected) < 4 * Math.sqrt(expected * (1 - expected) / n), `${label}: ${hits} von ${n} (Seed ${ctx.seed})`);
+    const drawn = Array.from({ length: count }, (_, i) => {
+      const ex = generate(`interval-melodic L11 #${i}`);
+      const [low, high] = ex.targetItem.notes.map(noteToMidi);
+      assert.strictEqual(bySemitones[high - low], ex.targetItem.key);
+      assert.strictEqual([...ex.choices].sort().join(), "M2,M3,P4,P5,m2,m3");
+      assert.ok(low >= 53 && low <= 64, `Lage ${low}`);
+      return { key: ex.targetItem.key, low };
+    });
+    for (const key of Object.values(bySemitones)) near(drawn.filter(d => d.key === key).length, count, 1 / 6, key);
+    near(drawn.filter((d, i) => i && d.key === drawn[i - 1].key).length, count, 1 / 6, "direkte Wiederholung");
+    const pair = drawn.filter(d => d.key === "P4" || d.key === "P5");
+    for (let low = 53; low <= 64; low++) {
+      const here = pair.filter(d => d.low === low);
+      near(here.filter(d => d.key === "P4").length, here.length, 0.5, `Quarte auf ${low}`);
+    }
+  });
+
+  t.test("Dur oder Moll: Wiederholung von Fehlern lohnt keine feste Strategie, und in Prüfungen wirkt sie nicht", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const noteAnswer = getLex("noteSessionReviewAnswer");
+    let last = "maj";
+    let missed = "maj";
+    const other = key => key === "maj" ? "min" : "maj";
+    const strategies = {
+      "immer Dur": () => "maj",
+      "abwechselnd zur vorigen Lösung": () => other(last),
+      "zuletzt verfehlte Lösung": () => missed
+    };
+    for (const [name, guess] of Object.entries(strategies)) {
+      state.profile.reviewWeights = {};
+      let hits = 0;
+      sampleTriads(state, TRIAD_CASES[0], "0", 500, ex => {
+        const answer = guess();
+        const key = ex.targetItem.key;
+        if (answer === key) hits += 1;
+        else {
+          noteAnswer(ex, false, answer);
+          missed = key;
+        }
+        noteAnswer(ex, true);
+        last = key;
+      });
+      assert.ok(hits / 500 < 0.6, `${name}: ${hits} von 500 auf Anhieb (Seed ${ctx.seed})`);
+    }
+    state.profile.reviewWeights = { "chord-arp-up": { min: [4, sb.getReviewWeightDay()] } };
+    const countMinor = () => sampleTriads(state, TRIAD_CASES[0], "0", 400).filter(ex => ex.targetItem.key === "min").length;
+    assert.ok(countMinor() > 280, "beim Üben kommt das Schwierige öfter");
+    state.exam = { ...state.exam, active: true };
+    const inExam = countMinor();
+    state.exam.active = false;
+    assert.ok(inExam > 160 && inExam < 240, `Prüfung bleibt neutral (${inExam} von 400)`);
+  });
+
   t.test("Determinismus: gleicher Seed → identische Aufgabenfolge", { tier: "fast" }, (ctx) => {
     const sequence = () => ctx.isolate(() => {
       const state = ctx.resetAppState();

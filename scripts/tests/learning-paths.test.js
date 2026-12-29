@@ -7,6 +7,171 @@ module.exports = t => {
   const steps = id => Array.from(sb.getLearningPathSteps(sb.getLearningPathById(id)), e => e.step);
   const levels = (id, mode) => steps(id).filter(s => s.mode === mode).map(s => s.level);
 
+  const entryKey = `chord-arp-up:${getLex("CHORD_ENTRY_LEVEL")}`;
+  function setupDayEnd(ctx) {
+    const state = ctx.resetAppState();
+    const timers = ctx.useFakeTimers();
+    const dom = ctx.dom();
+    dom.el("appToast").classList.add("hidden");
+    sb.getOpenModalName = () => null;
+    sb.switchView = view => { state.currentView = view; };
+    sb.pushAppHistory = sb.replaceAppHistory = () => {};
+    sb.launchLearningPathStep("songs-by-ear", entryKey);
+    state.currentExercise = { type: "chord-arp-up", isSolved: true };
+    state.settings.loop = false;
+    state.profile.levelStats[entryKey] = [20, 0xfffff, sb.getLevelStatsDay(), 1, 0];
+    return { state, timers, dom };
+  }
+
+  t.test("Tagesabschluss: 19 Aufgaben, 16/20, 17/20 und die verschobene Wertung am zweiten Tag", ctx => {
+    const { state } = setupDayEnd(ctx);
+    const today = sb.getLevelStatsDay();
+    const all = state.profile.levelStats;
+    all[entryKey] = [19, 0x7ffff, today, 1, 0];
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+    all[entryKey] = [20, 0xffff0, today, 1, 0];
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+    all[entryKey] = [20, 0xffff8, today, 1, 0];
+    assert.equal(sb.shouldOfferPathDayEnd(), true);
+    assert.equal(sb.getPracticeNodeStats(entryKey).mastered, false);
+    sb.getLevelStatsDay = () => today + 1;
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+    sb.recordPracticeNodeResult(false);
+    assert.equal(sb.getPracticeNodeStats(entryKey).recentFirstTry, 16);
+    assert.equal(sb.getPracticeNodeStats(entryKey).mastered, false);
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+    const messages = [];
+    sb.noteLevelChange = () => false;
+    sb.showAppToast = (msg, variant, ms, opts) => messages.push(opts);
+    all[entryKey] = [20, 0xffff8, today, 1, 0];
+    sb.recordPracticeNodeResult(true);
+    assert.equal(sb.getPracticeNodeStats(entryKey).mastered, true);
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+    assert.equal(messages[0].actionLabel, "Weiter");
+    messages[0].onAction();
+    assert.equal(state.learningPathRun.stepKey, "chord-arp-up:1");
+  });
+
+  t.test("Tagesabschluss: nur offener Dur/Moll-Einstieg im laufenden Song-Pfad", ctx => {
+    const { state } = setupDayEnd(ctx);
+    assert.equal(sb.shouldOfferPathDayEnd(), true);
+    for (const prop of ["exam", "dailyRound", "practiceMix", "listenOnly", "focusDrill"]) {
+      const prev = state[prop];
+      state[prop] = { active: true };
+      assert.equal(sb.shouldOfferPathDayEnd(), false, prop);
+      state[prop] = prev;
+    }
+    state.profile.showProgressHints = false;
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+    state.profile.showProgressHints = true;
+    state.profile.levelStats["chord-arp-up:1"] = [20, 0xfffff, sb.getLevelStatsDay(), 2, 1];
+    assert.equal(sb.shouldOfferPathDayEnd(), false, "über eine höhere Stufe erledigt");
+    delete state.profile.levelStats["chord-arp-up:1"];
+    state.settings.chordDifficulty = 1;
+    assert.equal(sb.shouldOfferPathDayEnd(), false, "Stufenwechsel");
+    state.settings.chordDifficulty = getLex("CHORD_ENTRY_LEVEL");
+    state.learningPathRun.pathId = "first-year";
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+    sb.clearLearningPathRun();
+    assert.equal(sb.shouldOfferPathDayEnd(), false, "freies Üben");
+  });
+
+  t.test("Tagesabschluss: in „Musiklehre & Gehör · Grundstufe“ bei den Hörschritten, höchstens einmal je App-Start", ctx => {
+    const { state, dom } = setupDayEnd(ctx);
+    const listed = getLex("PATH_DAY_END_STEPS")["theory-ear-1"];
+    const required = steps("theory-ear-1").filter(s => !s.optional).map(s => sb.getLearningPathStepKey(s));
+    assert.ok(listed.every(key => required.includes(key)), "nur Pflichtschritte des Pfads");
+    for (const key of listed) {
+      assert.equal(sb.launchLearningPathStep("theory-ear-1", key), true);
+      state.profile.levelStats = { [key]: [20, 0xfffff, sb.getLevelStatsDay(), 1, 0] };
+      assert.equal(sb.shouldOfferPathDayEnd(), true, key);
+      state.profile.levelStats = { [key]: [20, 0xfffff, sb.getLevelStatsDay(), 2, 1] };
+      assert.equal(sb.shouldOfferPathDayEnd(), false, `${key}: schon sicher`);
+    }
+    sb.renderPathDayEnd();
+    assert.equal(dom.el("pathDayEndTitle").textContent, "Bravo!");
+    state.profile.levelStats = { "interval-melodic:11": [20, 0xfffff, sb.getLevelStatsDay(), 1, 0] };
+    state.pathDayEndShown = true;
+    assert.equal(sb.shouldOfferPathDayEnd(), false);
+  });
+
+  t.test("Tagesabschluss: ein gleichzeitig freigeschaltetes Theme unterbricht den Antwortklang nicht", { lex: ["_roundEndMilestones"] }, ctx => {
+    const { state } = setupDayEnd(ctx);
+    // Außerhalb einer Tagesrunde gibt es keinen laufenden Rückblick, der die Freischaltung einsammelt.
+    sb.takeRoundEndMilestones();
+    const log = [];
+    sb.applyThemeAndAppearance = () => {};
+    sb.evaluateAchievementUnlocks = () => [{ id: "first" }];
+    sb.getNewlyUnlockedBonusTheme = () => getLex("ACHIEVEMENT_BONUS_THEMES")[0];
+    sb.showBonusThemeUnlockToast = theme => log.push(["toast", theme.id]);
+    sb.scheduleBonusThemeUnlockReveal = theme => log.push(["modal", theme.id]);
+    const event = { type: "exercise-solved", mode: "chord-arp-up", firstTry: true };
+    sb.recordAchievementEvent(event);
+    state.pathDayEndShown = true;
+    sb.recordAchievementEvent(event);
+    assert.deepEqual(log, [["toast", "konzertsaal"], ["modal", "konzertsaal"]]);
+  });
+
+  for (const auto of [true, false]) {
+    t.test(`Tagesabschluss: Rückmeldung abwarten, einmal bis 40/40, Auto-Weiter ${auto}`, ctx => {
+      const { state, dom, timers } = setupDayEnd(ctx);
+      const ex = state.currentExercise;
+      state.settings.autoNextAfterCorrect = auto;
+      const log = [];
+      sb.generateExercise = () => log.push("next");
+      sb.playSequence = () => log.push("play");
+      sb.prepareAudioNonBlocking = () => {};
+      sb.setModalVisibility = name => log.push(name);
+      sb.closeActiveModal = () => sb.resumeAfterPathDayEnd();
+      state.streakState.activeNoticeMilestone = 20;
+      assert.equal(sb.offerPathDayEnd(ex), true);
+      timers.advance(500);
+      dom.el("appToast").classList.remove("hidden");
+      state.streakState.activeNoticeMilestone = 0;
+      timers.advance(1000);
+      assert.deepEqual(log, []);
+      dom.el("appToast").classList.add("hidden");
+      timers.advance(10000);
+      assert.deepEqual(log, ["pathDayEnd"]);
+      sb.choosePathDayEnd("continue");
+      assert.deepEqual(log, auto ? ["pathDayEnd", "next", "play"] : ["pathDayEnd", "next"]);
+      assert.equal(state.settings.autoNextAfterCorrect, auto);
+      for (let i = 0; i < 20; ++i) {
+        sb.recordPracticeNodeResult(true);
+        assert.equal(sb.offerPathDayEnd(ex), false);
+      }
+      assert.equal(sb.getPracticeNodeStats(entryKey).solved, 40);
+    });
+  }
+
+  t.test("Tagesabschluss: Zurück ohne Ton, beide Ausgänge und kein verspätetes Fenster", ctx => {
+    const { state, dom, timers } = setupDayEnd(ctx);
+    const ex = state.currentExercise;
+    const log = [];
+    sb.setModalVisibility = name => log.push(name);
+    dom.el("appToast").classList.remove("hidden");
+    sb.offerPathDayEnd(ex);
+    state.currentExercise = {};
+    dom.el("appToast").classList.add("hidden");
+    timers.advance(500);
+    assert.deepEqual(log, []);
+    state.currentExercise = ex;
+    sb.generateExercise = () => log.push("next");
+    sb.playSequence = () => log.push("play");
+    sb.offerPathDayEnd(ex);
+    sb.resumeAfterPathDayEnd();
+    assert.deepEqual(log, ["pathDayEnd", "next"]);
+    for (const target of ["home", "path-detail"]) {
+      state.currentView = "exercise";
+      state.pathDayEndShown = false;
+      sb.offerPathDayEnd(ex);
+      sb.choosePathDayEnd(target);
+      assert.equal(state.currentView, target);
+      assert.equal(state.pathDayEnd, null);
+      assert.equal(state.learningPathViewId, "songs-by-ear");
+    }
+  });
+
   const practice = (mode, level, extra = {}) => ({ kind: "practice", mode, level, ...extra });
   const activePath = (...stages) => {
     const path = { id: "test-path", stages: stages.map(steps => ({ steps })) };
@@ -624,6 +789,143 @@ module.exports = t => {
     assert.deepEqual(button().slice(0, 2), ["Weiter mit", "Kadenzen"]);
     assert.equal(sb.getHomeFirstPathStep(), null);
     assert.equal(sb.launchHomeFirstPathStep(), false);
+  });
+
+  function setupHomeResume(ctx) {
+    const state = ctx.resetAppState();
+    const views = [];
+    sb.switchView = (view, options) => { views.push([view, state.exerciseReturnView, { ...options }]); state.currentView = view; };
+    sb.prepareAudioNonBlocking = () => {};
+    sb.setActiveLearningPathId("songs-by-ear");
+    state.profile.hasPracticed = true;
+    state.currentView = "home";
+    state.settings.mode = "chord-arp-up";
+    state.settings.chordDifficulty = getLex("CHORD_ENTRY_LEVEL");
+    state.learningPathRun = null;
+    return { state, views };
+  }
+
+  t.test("Weiterüben: offener Pfadschritt läuft am zweiten Tag im Pfad weiter und bietet „Weiter“ an", ctx => {
+    const { state, views } = setupHomeResume(ctx);
+    const today = sb.getLevelStatsDay();
+    state.profile.levelStats[entryKey] = [20, 0xfffff, today - 1, 1, 0];
+    const settings = JSON.stringify(state.settings);
+    sb.startHomePractice();
+    assert.deepEqual(views.at(-1), ["exercise", "home", {}]);
+    assert.deepEqual({ ...state.learningPathRun }, { pathId: "songs-by-ear", stepKey: entryKey });
+    assert.equal(JSON.stringify(state.settings), settings, "eigene Einstellungen bleiben");
+    assert.match(sb.getLearningPathHeaderText(), /Etappe 1 • 1\/4$/);
+    const messages = [];
+    sb.noteLevelChange = () => true;
+    sb.showAppToast = (msg, variant, ms, opts) => messages.push([msg, opts]);
+    sb.recordPracticeNodeResult(true);
+    assert.equal(messages[0][0], "Schritt geschafft");
+    messages[0][1].onAction();
+    assert.equal(state.learningPathRun.stepKey, "chord-arp-up:1");
+  });
+
+  t.test("Weiterüben: ohne Pfad, bei erledigten, freiwilligen und fremden Übungen wie bisher", ctx => {
+    const { state, views } = setupHomeResume(ctx);
+    const today = sb.getLevelStatsDay();
+    const start = () => { state.learningPathRun = null; sb.startHomePractice({ animate: false }); return state.learningPathRun; };
+    assert.equal(start()?.stepKey, entryKey, "auch vor dem ersten Ergebnis");
+    assert.deepEqual(views.at(-1), ["exercise", "home", { animate: false }]);
+    state.settings.chordDifficulty = 1;
+    assert.equal(start()?.stepKey, "chord-arp-up:1", "vorgezogener Pflichtschritt");
+    state.settings.chordDifficulty = 3;
+    assert.equal(start(), null, "Stufe außerhalb des Pfads");
+    state.settings.mode = "interval-melodic";
+    state.settings.intervalDifficulty = 1;
+    assert.equal(start(), null, "freiwilliger Schritt");
+    state.settings.mode = "chord-arp-up";
+    state.settings.chordDifficulty = getLex("CHORD_ENTRY_LEVEL");
+    for (const prop of ["exam", "dailyRound", "practiceMix"]) {
+      const prev = state[prop];
+      state[prop] = { active: true };
+      assert.equal(sb.resumeLearningPathRun(), false, prop);
+      state[prop] = prev;
+    }
+    state.profile.levelStats[entryKey] = [20, 0xfffff, today, 2, 1];
+    assert.equal(start(), null, "erledigter Schritt");
+    delete state.profile.levelStats[entryKey];
+    sb.setActiveLearningPathId("");
+    assert.equal(start(), null, "ohne Pfad");
+    assert.equal(views.at(-1)[0], "exercise");
+  });
+
+  t.test("Nächster Pfadschritt steht mit Stufe auf der Startseite und der Pfadseite", ctx => {
+    const { state } = setupHomeResume(ctx);
+    const dom = ctx.dom();
+    seedStep(state.profile, steps("songs-by-ear")[0]);
+    sb.renderHomeLearningPathRow();
+    assert.match(dom.el("homePathSub").textContent, /^Etappe 1 von 5 · Weiter: Akkord-Arpeggio .+ · Stufe\s1$/);
+    assert.ok(dom.el("homePathRow").getAttribute("aria-label").includes("Stufe\u00a01"));
+    state.learningPathViewId = "songs-by-ear";
+    sb.renderLearningPathDetailView();
+    assert.match(dom.el("pathDetailContent").innerHTML, /▶\sWeiter: [^<]*Stufe\s1<\/button>/);
+    // Aufeinanderfolgende Schritte heißen nie gleich
+    for (const path of getLex("LEARNING_PATHS")) {
+      const names = steps(path.id).map(step => sb.getLearningPathStepNextTitle(step));
+      names.forEach((name, i) => assert.notEqual(name, names[i + 1], path.id));
+    }
+  });
+
+  t.test("„Schritt geschafft“ kommt nach dem Theme-Fenster einmal wieder, aber nur im selben Schritt", ctx => {
+    const { state } = setupHomeResume(ctx);
+    const dom = ctx.dom();
+    const toast = dom.el("appToast");
+    const shown = [];
+    sb.showAppToast = (...args) => shown.push(["show", ...args]);
+    sb.queueAppToast = (...args) => shown.push(["queue", ...args]);
+    const finish = () => {
+      state.learningPathRun = { pathId: "songs-by-ear", stepKey: entryKey };
+      state.currentView = "exercise";
+      seedStep(state.profile, steps("songs-by-ear")[0]);
+      sb.noteLearningPathNodeResult(entryKey, false, true, true);
+      shown.length = 0;
+    };
+    finish();
+    toast.classList.remove("has-action");
+    sb.repeatLearningPathNextHint();
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown.length, 1);
+    assert.deepEqual([shown[0][0], shown[0][1], shown[0][4].actionLabel], ["queue", "Schritt geschafft", "Weiter"]);
+    finish();
+    toast.classList.add("has-action");
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown[0][0], "show", "noch sichtbar: Zeit beginnt neu");
+    finish();
+    state.learningPathRun.stepKey = "chord-arp-up:1";
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown.length, 0, "schon weitergegangen");
+    finish();
+    sb.clearLearningPathRun();
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown.length, 0, "Übung verlassen");
+  });
+
+  t.test("Pflichtartikel aus dem Pfad: nächster Pflichtschritt vor der freiwilligen Übung", ctx => {
+    const { state } = setupHomeResume(ctx);
+    const songs = steps("songs-by-ear");
+    songs.slice(0, 3).forEach(step => seedStep(state.profile, step));
+    const opened = [];
+    sb.openKnowledgeArticle = (id, options) => opened.push([id, { ...options }]);
+    sb.launchLearningPathStep("songs-by-ear", "article:art-song-tricks");
+    assert.deepEqual(opened.pop(), ["art-song-tricks", { returnView: "path-detail", pathId: "songs-by-ear" }]);
+    seedStep(state.profile, songs[3]);
+    const next = sb.getArticleNextPathStep("songs-by-ear", "art-song-tricks");
+    assert.equal(next.stepKey, "article:art-4chords");
+    const html = sb.getPathNextCtaHtml(next);
+    assert.match(html, /Als Nächstes/);
+    assert.ok(html.includes("4-Akkorde"));
+    assert.equal(sb.getArticleNextPathStep(null, "art-song-tricks"), null, "aus dem Wissensbereich");
+    assert.equal(sb.getArticleNextPathStep("songs-by-ear", "art-jazz-phrasing"), null, "verlinkter anderer Artikel");
+    songs.forEach(step => seedStep(state.profile, step));
+    assert.equal(sb.getArticleNextPathStep("songs-by-ear", "art-song-tricks"), null, "Pfad fertig");
+    const target = getLex("KNOWLEDGE_ARTICLE_TRAIN_CATEGORY")["art-song-tricks"];
+    assert.match(sb.getTrainEarCtaHtml(target), /btn-primary-action/);
+    assert.doesNotMatch(sb.getTrainEarCtaHtml(target), /lp-optional-badge/);
+    assert.match(sb.getTrainEarCtaHtml(target, { isOptional: true }), /lp-optional-badge[\s\S]*btn-secondary-action/);
   });
 
   t.test("Startseite ohne Pfad: Bis zur ersten Übung folgt der Hauptknopf den Schwerpunkten, auch nach einem Neustart", ctx => {

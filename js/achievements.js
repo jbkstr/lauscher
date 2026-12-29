@@ -985,8 +985,8 @@ function applyRevealedBonusTheme() {
   if (!themeId || typeof setThemePreference !== "function") return;
   setThemePreference(themeId);
   const def = ACHIEVEMENT_BONUS_THEMES.find(t => t.id === themeId);
-  if (def && typeof showAppToast === "function") {
-    showAppToast(`✦ ${formatAchievementUI(def.nameKey)}`, "success", 2600);
+  if (def && typeof queueAppToast === "function") {
+    queueAppToast(`✦ ${formatAchievementUI(def.nameKey)}`, "success", 2600);
   }
 }
 
@@ -1364,8 +1364,9 @@ function recordAchievementEvent(event) {
     if (newTheme && typeof applyThemeAndAppearance === "function") applyThemeAndAppearance();
     if (newTheme && state.profile.showAchievements !== false
         && !collectRoundEndMilestones([`${formatAchievementUI("bonusToast")} ${formatAchievementUI(newTheme.nameKey)}`])) {
-      // Eigener Freischalt-Moment mit Vorschau statt nur eines Toasts
-      scheduleBonusThemeUnlockReveal(newTheme);
+      // Das Bonusfenster würde den Antwort-Timer vor der Wahl zum Tagesabschluss stoppen.
+      if (state.currentExercise?.isSolved && shouldOfferPathDayEnd()) showBonusThemeUnlockToast(newTheme);
+      else scheduleBonusThemeUnlockReveal(newTheme);
     } else {
       showNewAchievementsToast(newlyUnlocked);
     }

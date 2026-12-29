@@ -15,6 +15,15 @@ class AppState {
     this.knowledgeTitle = "Wissen";
     this.knowledgeSub = "Theorie & Hörbeispiele";
     this.exerciseReturnView = "home";
+    this.pathDayEndShown = false; // nur bis zum nächsten App-Start
+    this.pathDayEnd = null;
+    this.listeningAidShown = {};   // Hörhilfe (js/listening-aid.js) je Paar, nur bis zum nächsten App-Start
+    this.listeningAidLog = {};     // je Paar die letzten Aufgaben dazu: true = zuerst verwechselt
+    this.listeningAid = null;
+    this.innerHearing = null;      // „Stell dir die Quinte vor“ (js/inner-hearing.js)
+    this.endingQuiz = null;        // In der Zugabe selbst heraushören (js/ending-quiz.js)
+    this.endingPhrasesHeard = [];  // Phrasen, die seit dem App-Start schon dran waren
+    this.pathNextHint = null; // „Schritt geschafft“ mit „Weiter“, siehe repeatLearningPathNextHint
 
     const initialVisual = loadVisualPrefs();
 
@@ -33,7 +42,7 @@ class AppState {
       chordDifficulty: 1,
       chordInversionDifficulty: 1,
       chordTypeInversionDifficulty: 1, // „Akkordtyp + Stellung“ (chord-type-inversion), Stufen 1–4
-      chordRoot: "0",            // Akkordübungen: Grundton – Tonklasse 0–11 als String (Standard "0" = C) oder "random"
+      chordRoot: "0",            // Akkordübungen: Grundton – Tonklasse 0–11 als String (Standard "0" = C, teils „Automatisch“), "C" oder "random"
       solfegeDifficulty: 1,
       solfegeCustomKey: "C",         // "C", "G", ..., "F" oder "random"
       solfegeCustomTonality: "major",// "major" | "minor"

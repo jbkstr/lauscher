@@ -593,9 +593,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Weiterüben-Zeile in der Hero-Karte der Startseite
   document.getElementById("quickStartBtn")?.addEventListener("click", () => {
-    if (launchHomeFirstPathStep()) return;
-    state.exerciseReturnView = "home";
-    switchView("exercise");
+    startHomePractice();
   });
 
   // Transport-Steuerung in der Übung
@@ -1623,6 +1621,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initAchievementsSystem();
   }
   initHearingComparison();
+  initListeningAid();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
   initPracticeStats();
   if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();

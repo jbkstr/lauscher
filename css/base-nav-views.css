@@ -1698,6 +1698,7 @@ main:focus,
   top: calc(70px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
   transform: translateX(-50%) translateY(-10px);
   z-index: 1200;
+  width: max-content; /* sonst nutzt der Text rechts von left: 50% nur die halbe Breite */
   max-width: min(
     calc(100vw - 2rem - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)) - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))),
     380px

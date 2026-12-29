@@ -91,8 +91,8 @@ function focusViewStart(view = getActiveViewElement(), { showRing = false } = {}
 
 // ---------- Neuaufbau nach einem Tipp ----------
 const VIEW_FOCUS_GUARD_SCOPE = 'main, [role="dialog"]';
-// Übungen und Hörvergleich steuern ihren Fokus selbst (rememberControlFocus bzw. eigene Regeln)
-const VIEW_FOCUS_GUARD_EXEMPT = "#viewExercise, #hearingComparisonBackdrop";
+// Übungen, Hörvergleich, Hörhilfe, inneres Hören und Schlussfrage steuern ihren Fokus selbst (rememberControlFocus bzw. eigene Regeln)
+const VIEW_FOCUS_GUARD_EXEMPT = "#viewExercise, #hearingComparisonBackdrop, #listeningAidBackdrop, #innerHearingBackdrop, #endingQuizPane";
 const VIEW_FOCUS_GUARD_KEYS = new Set(["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"]);
 // Sofort nach dem Neuaufbau und noch einmal, falls er auf Ton, Mikrofon oder eine Animation gewartet hat
 const VIEW_FOCUS_GUARD_CHECKS_MS = [0, 350];

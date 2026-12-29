@@ -61,6 +61,18 @@ const SUITES = {
     title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung, Einstiege, Ergebnis und Nachhören)",
     files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile.js", "js/navigation.js", "js/onboarding.js", "js/learning-paths.js", "js/practice-insights.js", "js/musical-encore.js", "js/daily-round.js", "app.js"]
   },
+  "listening-aid": {
+    title: "Hörhilfe für Dur und Moll sowie Quarte und Quinte (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
+    files: ["js/listening-aid.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/exercise-stage.js", "js/navigation.js"]
+  },
+  "inner-hearing": {
+    title: "Stell dir die Quinte vor (Aufgabenplan, Ablauf, Klang, Abbruch, getrennte Wertung)",
+    files: ["js/inner-hearing.js", "js/categories-intervals.js", "js/navigation.js"]
+  },
+  "ending-quiz": {
+    title: "In der Zugabe selbst heraushören (Phrasen, Angebot, Ablauf, Rückkehr)",
+    files: ["js/ending-quiz.js", "js/musical-encore.js", "js/daily-round.js", "js/learning-paths.js", "js/navigation.js"]
+  },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
     files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/exam-review.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]
@@ -191,7 +203,7 @@ const SUITES = {
   },
   "tutorial": {
     title: "Vormach-Tutorials & Demo-System",
-    files: ["js/tutorial.js", "js/tutorial-recipes.js"]
+    files: ["js/tutorial.js", "js/tutorial-recipes.js", "js/interval-lesson.js"]
   },
   "exercise-ui": {
     title: "Übungs-UI, Transportleiste & Pillen-Fenster",
@@ -288,12 +300,12 @@ const SUITES = {
   },
   "tuner": {
     title: "Tuner-DSP & Pitch-Erkennung",
-    files: ["js/tuner.js", "js/tuner-dsp.js", "scripts/check-audio-pitch.js"]
+    files: ["js/tuner.js", "js/tuner-dsp.js", "js/profile.js", "scripts/check-audio-pitch.js"]
   },
   "tools": {
     title: "Werkzeuge (Bordun, Transponieren, Klaviatur, Griffbrett, Klang-Labor, Metronom, Kapodaster, Nashville)",
     files: [
-      "js/drone.js", "js/transpose.js", "js/piano-guide.js", "js/fretboard.js", "js/freeplay.js",
+      "js/drone.js", "js/profile.js", "js/tuner-dsp.js", "js/transpose.js", "js/piano-guide.js", "js/fretboard.js", "js/freeplay.js",
       "js/metronome.js", "js/capo.js", "js/nashville.js", "js/tempo-display.js", "js/rhythm-wheel.js"
     ]
   },

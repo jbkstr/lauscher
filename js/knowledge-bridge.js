@@ -551,7 +551,7 @@ function getTrainEarTargetLabel(categoryKey, sectionId = null) {
   return typeof getCategoryTitle === "function" ? getCategoryTitle(categoryKey) : categoryKey;
 }
 
-function getTrainEarCtaHtml(target) {
+function getTrainEarCtaHtml(target, { isOptional = false } = {}) {
   const resolved = resolveTrainEarTarget(target);
   if (!resolved) return "";
   const { category: categoryKey, sectionId } = resolved;
@@ -577,10 +577,23 @@ function getTrainEarCtaHtml(target) {
         </svg>
       </div>
       <div class="train-ear-cta-text">
-        <strong>${heading}</strong>
+        <strong>${heading}${isOptional ? ` <span class="lp-optional-badge">${escapeHtml(tr("Optional", "Optional"))}</span>` : ""}</strong>
         <span>${escapeHtml(getTrainEarTargetLabel(categoryKey, sectionId))}</span>
       </div>
-      <button type="button" class="btn-primary-action train-ear-cta-btn" data-train-ear-category="${escapeHtml(categoryKey)}"${sectionAttr}>${btnLabel}</button>
+      <button type="button" class="${isOptional ? "btn-secondary-action" : "btn-primary-action"} train-ear-cta-btn" data-train-ear-category="${escapeHtml(categoryKey)}"${sectionAttr}>${btnLabel}</button>
+    </aside>`;
+}
+
+/** Artikel aus einem Lernpfad: Der nächste Pflichtschritt steht vor der freiwilligen Übung zum Artikel. */
+function getPathNextCtaHtml(next) {
+  return `
+    <aside class="knowledge-card train-ear-cta">
+      <div class="train-ear-cta-icon" aria-hidden="true">${LEARNING_PATH_ICONS.route}</div>
+      <div class="train-ear-cta-text">
+        <strong>${escapeHtml(tr("Als Nächstes", "Up next"))}</strong>
+        <span>${escapeHtml(next.title)}</span>
+      </div>
+      <button type="button" class="btn-primary-action train-ear-cta-btn" data-path-next="1">${escapeHtml(tr("Weiter", "Next"))}</button>
     </aside>`;
 }
 
@@ -592,8 +605,17 @@ function appendKnowledgeTrainEarCta(container, detail) {
   const target = detail.kind === "article"
     ? KNOWLEDGE_ARTICLE_TRAIN_CATEGORY[detail.id]
     : KNOWLEDGE_REF_TRAIN_CATEGORY[detail.key];
-  const html = getTrainEarCtaHtml(target);
+  const next = detail.kind === "article" ? getArticleNextPathStep(detail.pathId, detail.id) : null;
+  const html = (next ? getPathNextCtaHtml(next) : "") + getTrainEarCtaHtml(target, { isOptional: Boolean(next) });
   if (html) container.insertAdjacentHTML("beforeend", html);
+  if (next) {
+    container.querySelector("[data-path-next]")?.addEventListener("click", () => {
+      if (typeof stopPlayback === "function") stopPlayback();
+      launchLearningPathStep(next.pathId, next.stepKey);
+      // Folgt ein weiterer Artikel, bleibt die Ansicht dieselbe
+      document.getElementById("viewKnowledgeDetail").scrollTop = 0;
+    });
+  }
 }
 
 function openTrainEarCategory(categoryKey, sectionId = null) {

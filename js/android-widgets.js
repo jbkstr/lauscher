@@ -594,9 +594,7 @@ function openAndroidWidgetTarget(rawTarget) {
   const arg = colonIdx >= 0 ? target.slice(colonIdx + 1) : "";
 
   if (kind === "continue") {
-    if (typeof launchHomeFirstPathStep === "function" && launchHomeFirstPathStep()) return true;
-    state.exerciseReturnView = "home";
-    if (typeof switchView === "function") switchView("exercise", { animate: false });
+    startHomePractice({ animate: false });
     return true;
   }
 

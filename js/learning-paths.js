@@ -1088,6 +1088,25 @@ function getLearningPathStepSub(step) {
   return "";
 }
 
+/**
+ * Schritt mit Stufe, kurz genug für Startseite und Knöpfe („Akkord-Arpeggio (Aufwärts ↗) · Stufe 1“). Mehrere Schritte
+ * hintereinander üben oft dasselbe und unterscheiden sich nur darin. Der Inhalt der Stufe in Klammern entfällt.
+ */
+function getLearningPathStepNextTitle(step) {
+  const title = getLearningPathStepTitle(step);
+  if (step?.kind !== "practice") return title;
+  const level = getLevelDisplayForMix(step.mode, step.level).replace(/\s*[(（].*[)）]$/u, "").replace(/ (?=\d+$)/, "\u00a0");
+  return [title, level, getLearningPathStepOptionLabel(step)].filter(Boolean).join(" · ");
+}
+
+/** Artikel aus einem Pfad geöffnet: nächster offener Pflichtschritt für die Karte am Artikelende, sonst null */
+function getArticleNextPathStep(pathId, articleId) {
+  const path = pathId ? getLearningPathById(pathId) : null;
+  if (!path || !getLearningPathSteps(path).some(e => e.step.kind === "article" && e.step.id === articleId)) return null;
+  const { next } = getLearningPathProgress(path);
+  return next ? { pathId, stepKey: getLearningPathStepKey(next.step), title: getLearningPathStepNextTitle(next.step) } : null;
+}
+
 function formatLearningPathStageLine(progress) {
   if (progress.complete) return tr("Alle Etappen geschafft", "All stages complete");
   return tf("Etappe {n} von {total}", "Stage {n} of {total}", { n: progress.stageIdx + 1, total: progress.stageCount });
@@ -1138,6 +1157,31 @@ function launchHomeFirstPathStep() {
   return Boolean(first) && launchLearningPathStep(first.path.id, getLearningPathStepKey(first.step), { returnView: "home" });
 }
 
+/**
+ * „Weiterüben“ auf der Startseite und im Android-Widget. Steht die zuletzt geübte Stufe im aktiven Pfad noch als
+ * Pflichtschritt offen, läuft sie als dieser Schritt weiter: mit Etappe in der Kopfzeile und „Weiter“, sobald sie sitzt.
+ * Tempo, Tonart und andere eigene Einstellungen bleiben dabei, anders als beim Start über die Pfadseite.
+ */
+function startHomePractice(options = {}) {
+  if (launchHomeFirstPathStep()) return;
+  resumeLearningPathRun();
+  state.exerciseReturnView = "home";
+  switchView("exercise", options);
+}
+
+function resumeLearningPathRun() {
+  const path = getActiveLearningPath();
+  if (!path || state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
+  const stepKey = getPracticeNodeKeyFromSettings();
+  if (!stepKey) return false;
+  const isOpenStep = getLearningPathProgress(path).entries
+    .some(e => !e.optional && e.status !== "done" && getLearningPathStepKey(e.step) === stepKey);
+  if (!isOpenStep) return false;
+  state.learningPathRun = { pathId: path.id, stepKey };
+  state.learningPathViewId = path.id;
+  return true;
+}
+
 /** Pfad beenden (Rückgängig per Toast) */
 function stopActiveLearningPath() {
   const path = getActiveLearningPath();
@@ -1176,7 +1220,7 @@ function launchLearningPathStep(pathId, stepKey, { returnView = "path-detail" } 
 
   if (step.kind === "article") {
     if (typeof openKnowledgeArticle === "function") {
-      openKnowledgeArticle(step.id, { returnView });
+      openKnowledgeArticle(step.id, { returnView, pathId: path.id });
     }
     return true;
   }
@@ -1248,6 +1292,102 @@ function getLearningPathHeaderText() {
 
 function clearLearningPathRun() {
   state.learningPathRun = null;
+  state.pathNextHint = null;
+}
+
+// Nur im regulären Pfadschritt. Das Profil und die Wertung bleiben unverändert.
+const PATH_DAY_END_ENABLED = true;
+// Hörschritte mit dem Hinweis auf den zweiten Übungstag. Übungen mit eigener Auflösung (Diktate, Klopfen) erreichen ihn nicht.
+const PATH_DAY_END_STEPS = Object.freeze({
+  "songs-by-ear": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`],
+  "theory-ear-1": ["rhythm-meter:1", "interval-melodic:1", "interval-melodic:2", "interval-melodic:7", "interval-melodic:11"]
+});
+
+/** Läuft gerade einer dieser Schritte ({ pfad: [schritt, …] }) regulär im Lernpfad, mit Fortschrittshinweisen? */
+function isLearningPathStepRun(stepsByPath) {
+  const run = state.learningPathRun;
+  return Boolean(stepsByPath[run?.pathId]?.includes(run.stepKey))
+    && state.currentView === "exercise" && isProgressHintsEnabled()
+    && !state.listenOnly?.active && !state.focusDrill && Boolean(getCurrentLearningPathRunEntry());
+}
+
+/** Serienlob oder Toast noch zu sehen: Ein Fenster nach der Antwort wartet, bis man sie lesen konnte. */
+function isExerciseNoticeVisible() {
+  return Boolean(state.streakState?.activeNoticeMilestone)
+    || !document.getElementById("appToast").classList.contains("hidden");
+}
+
+function shouldOfferPathDayEnd() {
+  if (!PATH_DAY_END_ENABLED || state.pathDayEndShown || !isLearningPathStepRun(PATH_DAY_END_STEPS)) return false;
+  const { entry } = getCurrentLearningPathRunEntry();
+  if (getLearningPathStepStatus(entry.step) !== "started") return false;
+  const stats = getPracticeNodeStats(state.learningPathRun.stepKey);
+  return stats.days < NODE_MASTERED_MIN_DAYS && stats.lastDay === getLevelStatsDay()
+    && getNodeMasteryProgress(stats).remaining === 0;
+}
+
+function renderPathDayEnd() {
+  rotateMascotSlot("pathDayEndMascot", "happy", { slot: "break", animate: false });
+  document.getElementById("pathDayEndTitle").textContent = state.learningPathRun?.pathId === "songs-by-ear"
+    ? tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!")
+    : tr("Bravo!", "Great job!");
+  document.getElementById("pathDayEndBody").textContent = tr(
+    "Für das Häkchen fehlt dir noch ein zweiter Übungstag.",
+    "You need a second day of practice to earn the checkmark."
+  );
+  document.getElementById("pathDayEndHome").textContent = tr("Für heute fertig", "Done for today");
+  document.getElementById("pathDayEndPath").textContent = tr("Etwas anderes üben", "Practice something else");
+  document.getElementById("pathDayEndContinue").textContent = tr("Weiterüben", "Keep practicing");
+}
+
+// Erst nach dem Antwortklang aufrufen. Auch den letzten Toast ganz ausblenden lassen.
+// Derselbe abbrechbare Timer wie beim normalen Weitergehen schützt vor einem späten Dialog.
+function offerPathDayEnd(ex) {
+  if (state.pathDayEnd) return true;
+  if (!shouldOfferPathDayEnd()) return false;
+  if (getOpenModalName() || document.hidden) return true;
+  if (isExerciseNoticeVisible()) {
+    audioEngine.registerTimer(() => {
+      if (state.currentExercise === ex) offerPathDayEnd(ex);
+    }, 200);
+    return true;
+  }
+  state.pathDayEndShown = true;
+  state.pathDayEnd = { ex, resume: false };
+  renderPathDayEnd();
+  setModalVisibility("pathDayEnd");
+  pushAppHistory("pathDayEnd");
+  return true;
+}
+
+function choosePathDayEnd(target) {
+  if (!state.pathDayEnd) return;
+  if (target === "continue") {
+    if (state.settings.autoNextAfterCorrect || state.settings.loop) prepareAudioNonBlocking();
+    state.pathDayEnd.resume = true;
+    closeActiveModal();
+    return;
+  }
+  state.pathDayEnd = null;
+  setModalVisibility(null);
+  switchView(target, { skipHistoryPush: true });
+  replaceAppHistory(null);
+}
+
+// Escape und Zurück stellen die nächste Aufgabe still bereit.
+function resumeAfterPathDayEnd() {
+  const pending = state.pathDayEnd;
+  state.pathDayEnd = null;
+  if (pending) resumeExerciseAfterDialog(pending);
+}
+
+/** Nächste Aufgabe nach einem Fenster, das den Aufgabenwechsel angehalten hat ({ ex, resume }). */
+function resumeExerciseAfterDialog(pending) {
+  if (state.currentView !== "exercise" || state.currentExercise !== pending.ex) return;
+  generateExercise();
+  if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playNextExercise();
+  // Die Antworttasten wurden neu aufgebaut. Gehaltenes Enter darf keine davon auslösen.
+  focusViewStart(document.getElementById("centralStageCard"));
 }
 
 /**
@@ -1279,10 +1419,23 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage = 
     showAppToast(stepText, "success");
     return;
   }
-  showAppToast(stepText, "success", 6500, {
+  const hint = { stepKey: nodeKey, toast: [stepText, "success", 6500, {
     actionLabel: tr("Weiter", "Next"),
     onAction: () => continueLearningPath(pathId)
-  });
+  }] };
+  state.pathNextHint = hint;
+  showAppToast(...hint.toast);
+}
+
+/** Lag das Fenster für ein neues Theme über „Schritt geschafft“, kommt der Hinweis mit „Weiter“ danach noch einmal. */
+function repeatLearningPathNextHint() {
+  const hint = state.pathNextHint;
+  state.pathNextHint = null;
+  if (!hint || state.currentView !== "exercise" || state.learningPathRun?.stepKey !== hint.stepKey) return;
+  const toast = document.getElementById("appToast");
+  // Steht er noch da, beginnt seine Zeit neu. Eine andere Meldung darf erst ausreden.
+  if (toast?.classList.contains("has-action")) showAppToast(...hint.toast);
+  else queueAppToast(...hint.toast);
 }
 
 // ---------- 6. ANSICHTEN ----------
@@ -1472,7 +1625,7 @@ function renderLearningPathDetailView() {
         )
       : tr("Geschafft! Alle Pflichtschritte sitzen.", "Done! All required steps are mastered."))}</p>`;
   } else {
-    const nextTitle = getLearningPathStepTitle(progress.next.step);
+    const nextTitle = getLearningPathStepNextTitle(progress.next.step);
     const label = isActive
       ? tf("Weiter: {step}", "Continue: {step}", { step: nextTitle })
       : (progress.done > 0
@@ -1660,7 +1813,7 @@ function renderHomeLearningPathRow() {
   const progress = getLearningPathProgress(active);
   const sub = progress.complete
     ? tr("Geschafft! Lust auf einen neuen Pfad?", "Done! Fancy a new path?")
-    : `${formatLearningPathStageLine(progress)} · ${tf("Weiter: {step}", "Next: {step}", { step: getLearningPathStepTitle(progress.next.step) })}`;
+    : `${formatLearningPathStageLine(progress)} · ${tf("Weiter: {step}", "Next: {step}", { step: getLearningPathStepNextTitle(progress.next.step) })}`;
   const titleEl = document.getElementById("homePathTitle");
   const subEl = document.getElementById("homePathSub");
   const barEl = document.getElementById("homePathBar");
@@ -1732,6 +1885,9 @@ function refreshLearningPathSurfaces() {
 }
 
 function initLearningPaths() {
+  document.getElementById("pathDayEndHome")?.addEventListener("click", () => choosePathDayEnd("home"));
+  document.getElementById("pathDayEndPath")?.addEventListener("click", () => choosePathDayEnd("path-detail"));
+  document.getElementById("pathDayEndContinue")?.addEventListener("click", () => choosePathDayEnd("continue"));
   document.getElementById("homePathRow")?.addEventListener("click", () => {
     const active = getActiveLearningPath();
     if (active) openLearningPathDetail(active.id);

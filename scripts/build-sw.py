@@ -131,6 +131,14 @@ def file_hash(root: Path, rel: str) -> str:
     return hashlib.sha256((root / rel).read_bytes()).hexdigest()[:12]
 
 
+def runtime_cache_key(root: Path, rel: str) -> str:
+    # Frühere Worker konnten alten Modulcode unter dem neuen Hash ablegen.
+    # Nur für diese Module den Schlüssel wechseln, damit activate die alten
+    # Einträge entfernt und z. B. große Sample-Bundles erhalten bleiben.
+    suffix = "&v=2" if rel.startswith("js/") else ""
+    return f"./{rel}?h={file_hash(root, rel)}{suffix}"
+
+
 SW_TEMPLATE = r"""// Lauscher • Service Worker (automatisch erzeugt von scripts/build-sw.py – nicht von Hand bearbeiten)
 //
 // Zwei hash-versionierte Caches:
@@ -145,7 +153,8 @@ const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = __PRECACHE_URLS__;
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = __PRECACHE_KEYS__;
-// Lazy-Asset → inhalts-versionierter Cache-Schlüssel
+// Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
+// Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.
 const RUNTIME_CACHE_KEYS = __RUNTIME_CACHE_KEYS__;
 
 const PRECACHE_KEY_BY_HREF = new Map(
@@ -206,7 +215,7 @@ self.addEventListener("message", (event) => {
         if (!runtimeKey) continue;
         if (await runtime.match(runtimeKey)) continue;
         try {
-          const response = await fetch(rel);
+          const response = await fetch(runtimeKey);
           if (response && response.ok) await runtime.put(runtimeKey, response);
         } catch (_) {}
       }
@@ -280,7 +289,7 @@ self.addEventListener("fetch", (event) => {
       const runtime = await caches.open(RUNTIME_CACHE_NAME);
       const cached = await runtime.match(runtimeKey);
       if (cached) return cached;
-      const response = await fetch(request);
+      const response = await fetch(runtimeKey);
       if (response && response.ok) {
         runtime.put(runtimeKey, response.clone()).catch(() => {});
       }
@@ -316,7 +325,7 @@ def main() -> int:
     rels = collect_assets(root)
     core_rels, runtime_rels = split_sw_assets(root, rels)
     precache_keys = {f"./{rel}": f"./{rel}?h={file_hash(root, rel)}" for rel in core_rels}
-    runtime_keys = {f"./{rel}": f"./{rel}?h={file_hash(root, rel)}" for rel in runtime_rels}
+    runtime_keys = {f"./{rel}": runtime_cache_key(root, rel) for rel in runtime_rels}
     version_tag = read_version_tag(root)
     digest = compute_content_hash(root, core_rels)
     cache_name = f"lauscher-{version_tag}-{digest}"

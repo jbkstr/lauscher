@@ -29,6 +29,23 @@ module.exports = (t) => {
 
   t.suite("tools");
 
+  t.test("Bordun als erstes Werkzeug liest und speichert den Kammerton ohne Stimmgerät", { tier: "fast" }, () => {
+    const app = t.loadAppSandbox({ lazyModules: ["freeplay", "drone"] });
+    const state = t.vm.runInContext("state", app);
+    assert.equal(app.isLazyModuleLoaded("tuner"), false);
+    assert.equal(app.getDroneA4Hz(), 440);
+    state.profile.tuner = { a4: 443, instrument: "guitar", displayMode: "strobe" };
+    assert.equal(app.getDroneA4Hz(), 443);
+    app.stepDroneA4Hz(1);
+    const saved = app.loadUserProfile().tuner;
+    assert.equal(saved.a4, 444);
+    assert.equal(saved.instrument, "guitar");
+    assert.equal(saved.displayMode, "strobe");
+    assert.equal(app.getIntonationA4Hz(), 444);
+    app.stepDroneA4Hz(-1);
+    assert.equal(app.loadUserProfile().tuner.a4, 443);
+  });
+
   t.test("Tonarten-Katalog (NNS_KEYS): 12 Tonarten, Dur & natürliches Moll korrekt buchstabiert, Vorzeichen passen", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const keys = getLex("NNS_KEYS");
