@@ -2,6 +2,7 @@
 paths:
   - "sw.js"
   - "app.js"
+  - "js/session-registry.js"
   - "manifest.webmanifest"
   - "icons/**"
   - "scripts/build-sw.py"
