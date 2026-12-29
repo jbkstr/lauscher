@@ -2244,8 +2244,14 @@
   width: 100%;
   max-width: 390px;
   height: auto;
-  max-height: 174px;
   margin-inline: auto;
+}
+/* Ab 640 px gilt die gemeinsame Notenhöhe. Ein höheres System würde auf
+   Tablets die ganze Aufgabe unnötig in die erste Verdichtungsstufe drücken. */
+@media (max-width: 639px) {
+  .tv-dict-svg {
+    max-height: 174px;
+  }
 }
 .tv-staff-band .tv-band-bg {
   fill: var(--surface-card);
@@ -2479,6 +2485,10 @@
   min-height: 36px;
 }
 @media (pointer: coarse) {
+  #viewExercise.fit-1 .tv-voice-btn,
+  #viewExercise.fit-1 .tv-bar-btn,
+  #viewExercise.fit-1 .tv-compare-btn,
+  #viewExercise.fit-1 .tv-help-btn,
   #viewExercise.fit-2 .tv-voice-btn,
   #viewExercise.fit-2 .tv-bar-btn,
   #viewExercise.fit-2 .tv-compare-btn,

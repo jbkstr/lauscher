@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Codex, `codex/mittlere-regressionen` · Griffbrett und Metronom warten auf ihre Module. Bei Ladefehlern ist ein neuer Versuch direkt in der Ansicht möglich. Offen sind das Tablet-Layout des zweistimmigen Diktats und die Abschlussprüfungen.
+- Codex, `codex/mittlere-regressionen` · Griffbrett und Metronom warten auf ihre Module. Bei Ladefehlern ist ein neuer Versuch direkt in der Ansicht möglich. Zweistimmiges Diktat auf Tablets wieder in voller Größe. Projekt- und Browserprüfungen bestanden, Apps synchronisiert. Offen sind die Entscheidung zu 19 Zielsprachen für zwei Lademeldungen und der PR.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
