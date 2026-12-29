@@ -11,10 +11,10 @@
 | Wann | Wer | Was | PR |
 |---|---|---|---|
 | 29.12.2026 | Claude 2 | Neue Übung „Welcher Akkord passt?“ unter Kadenzen: Melodie hören und Begleitakkorde wählen, vier Stufen, mehrere Lösungen gelten (21 Sprachen). | [202](https://github.com/jbkstr/lauscher/pull/202) |
+| 29.12.2026 | Claude 2 | Einführung mit erstem Klang vor den Fragen: zwei Töne, „nach oben oder nach unten?“, danach Vergleich beider Richtungen (21 Sprachen). | [204](https://github.com/jbkstr/lauscher/pull/204) |
 | 29.12.2026 | Claude 2 | „Nur hören“ ohne Blick aufs Display: Die Lösung klingt nach der Denkpause, der Bildschirm bleibt bis zu eine Stunde an. Keine neuen Texte. | [203](https://github.com/jbkstr/lauscher/pull/203) |
 | 29.12.2026 | Codex | Neutrale Taktkarten, Abstände im Mix- und Farbeditor und Einrückung der Wissenslisten wiederhergestellt. Rhythmus-Rad mit sichtbarem Text im zugänglichen Namen und Schutz gegen Tastenwiederholung. | [201](https://github.com/jbkstr/lauscher/pull/201) |
 | 29.12.2026 | Claude 2 | Neue Übung „Tonleitern bilden“ unter Notation mit sechs Stufen, vom Dur bis zu Kirchentonarten und Bassschlüssel (21 Sprachen). | [200](https://github.com/jbkstr/lauscher/pull/200) |
-| 29.12.2026 | Codex | Griffbrett und Metronom warten auf ihre Module. Bei Ladefehlern ist ein neuer Versuch direkt in der Ansicht möglich (21 Sprachen). Zweistimmiges Diktat auf Tablets wieder in voller Größe. | [199](https://github.com/jbkstr/lauscher/pull/199) |
 
 ## Gerade in Arbeit
 
@@ -24,13 +24,14 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
-- [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher Ton und Handy im WLAN prüfen
+- [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07)
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
-- [ ] iPhone und Android: „Tonleitern bilden“ und „Welcher Akkord passt?“ anhören und mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 
 ## Offene Punkte
