@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Lernbegleitung vor den Anfängertests** (Claude 2, Zweig `claude/project-thread-7f4izi`). Fertig in DE+EN: „Erstes Instrumentenjahr“ mit Hörhilfe zu Dur und Moll und Hinweis auf den zweiten Übungstag, Klaviatur mit „Vorher“ und „Jetzt“ zwischen Dur und Moll. Es fehlen: 3 neue Texte in 19 Sprachen, danach PR (beides nach Rückfrage).
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -28,7 +28,8 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] iPhone und Android: Hörlektion in „Melodisch (Aufwärts)“, Stufe 1 über Kopfhörer und Lautsprecher anhören und mit VoiceOver und TalkBack durchgehen, dazu im Anfängertest mit der alten Einführung vergleichen. „Stell dir die Quinte vor“ ebenso anhören und durchgehen.
-- [ ] iPhone und Android: Kurztest unter einer Lernpfad-Etappe (vom Textlink bis zur Ergebnisseite) sowie in „Songs nach Gehör“ und „Musiklehre & Gehör · Grundstufe“ die Hörhilfe, die je acht neuen Phrasen in der Zugabe (beides auch anhören) und den Hinweis auf den zweiten Übungstag mit VoiceOver und TalkBack durchgehen.
+- [ ] iPhone und Android: Kurztest unter einer Lernpfad-Etappe (vom Textlink bis zur Ergebnisseite) sowie in „Songs nach Gehör“, „Erstes Instrumentenjahr“ und „Musiklehre & Gehör · Grundstufe“ die Hörhilfe, die je acht neuen Phrasen in der Zugabe (beides auch anhören) und den Hinweis auf den zweiten Übungstag mit VoiceOver und TalkBack durchgehen.
+- [ ] iPhone und Android: In „Klaviatur“ zwischen Dur und Moll wechseln, „Vorher“ und „Jetzt“ anhören und mit VoiceOver und TalkBack durchgehen.
 - [ ] iPhone und Android: Fenster „So bekommst du Häkchen“ am Ende einer Lernpfad-Seite mit VoiceOver und TalkBack durchgehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android, mit Kopfhörern und Lautsprecher: Shepard-Tonleiter aufwärts und abwärts anhören, besonders die Übergänge zwischen den Runden, und in „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band.

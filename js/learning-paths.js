@@ -1300,6 +1300,7 @@ const PATH_DAY_END_ENABLED = true;
 // Hörschritte mit dem Hinweis auf den zweiten Übungstag. Übungen mit eigener Auflösung (Diktate, Klopfen) erreichen ihn nicht.
 const PATH_DAY_END_STEPS = Object.freeze({
   "songs-by-ear": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`],
+  "first-year": ["rhythm-meter:1", "interval-melodic:1", "interval-harmonic:1", `chord-arp-up:${CHORD_ENTRY_LEVEL}`],
   "theory-ear-1": ["rhythm-meter:1", "interval-melodic:1", "interval-melodic:2", "interval-melodic:7", "interval-melodic:11"]
 });
 
@@ -1328,7 +1329,7 @@ function shouldOfferPathDayEnd() {
 
 function renderPathDayEnd() {
   rotateMascotSlot("pathDayEndMascot", "happy", { slot: "break", animate: false });
-  document.getElementById("pathDayEndTitle").textContent = state.learningPathRun?.pathId === "songs-by-ear"
+  document.getElementById("pathDayEndTitle").textContent = state.learningPathRun?.stepKey === `chord-arp-up:${CHORD_ENTRY_LEVEL}`
     ? tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!")
     : tr("Bravo!", "Great job!");
   document.getElementById("pathDayEndBody").textContent = tr(

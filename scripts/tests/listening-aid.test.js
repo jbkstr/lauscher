@@ -73,7 +73,24 @@ module.exports = t => {
     assert.equal(other.state.listeningAid, null);
   });
 
-  t.test("Anlass: nur im laufenden Einstieg des Song-Pfads und nie in Prüfung, Runde, Mix, Nur-Hören oder Drill", opts, async ctx => {
+  t.test("Anlass: im selben Einstieg von „Erstes Instrumentenjahr“, danach zurück in diesen Pfad", opts, async ctx => {
+    const env = setup(ctx);
+    const { state } = env;
+    assert.equal(sb.launchLearningPathStep("first-year", entryKey), true);
+    state.settings.loop = false;
+    state.settings.autoNextAfterCorrect = false;
+    if (!state.currentExercise) sb.generateExercise();
+    for (let i = 0; i < 3; i++) await solve(env, true);
+    assert.equal(sb.getOpenModalName(), "listeningAid");
+    assert.equal(state.listeningAid.kind, "majorMinor");
+    sb.continueFromListeningAid();
+    assert.equal(state.listeningAid, null);
+    assert.deepEqual({ ...state.learningPathRun }, { pathId: "first-year", stepKey: entryKey });
+    assert.equal(sb.launchLearningPathStep("first-year", "interval-melodic:1"), true);
+    assert.equal(sb.getListeningAidForRun({ reviewScope: "chord-arp-up" }), null, "nur im Dur/Moll-Schritt");
+  });
+
+  t.test("Anlass: nur im laufenden Pfadschritt und nie in Prüfung, Runde, Mix, Nur-Hören oder Drill", opts, async ctx => {
     const { state } = setup(ctx);
     const ex = { ...state.currentExercise, hadWrongAttempt: true, listeningAidMiss: true };
     state.listeningAidLog = { majorMinor: [true, true, true] };

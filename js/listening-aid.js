@@ -2,7 +2,7 @@
  * Lauscher • Hörhilfe für zwei verwechselte Klänge (js/listening-aid.js)
  *
  * Freiwilliger Hörvergleich nach wiederholten Verwechslungen, je Paar ein Eintrag in LISTENING_AIDS:
- * - majorMinor: Dur und Moll im Einstieg von „Songs nach Gehör“
+ * - majorMinor: Dur und Moll im Einstieg von „Songs nach Gehör“ und „Erstes Instrumentenjahr“
  * - fourthFifth: Quarte und Quinte aufwärts in „Musiklehre & Gehör · Grundstufe“, Stufe „bis zur Quinte“
  * Angeboten wird sie nach der Antwort im laufenden Pfadschritt (offerListeningAid) und hinter „Gerade knifflig“ für
  * dasselbe Paar (openTrickySpot, js/practice-insights.js). Ablauf im Fenster #listeningAidBackdrop:
@@ -30,7 +30,7 @@ const LISTENING_AID_THIRDS = Object.freeze({ maj: 4, min: 3 });
 const LISTENING_AIDS = Object.freeze({
   majorMinor: Object.freeze({
     scope: "chord-arp-up", keys: Object.freeze(["maj", "min"]), spotLevel: CHORD_ENTRY_LEVEL,
-    steps: Object.freeze({ "songs-by-ear": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`] }),
+    steps: Object.freeze({ "songs-by-ear": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`], "first-year": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`] }),
     roots: () => getChordAidRootKeys().map(key => HARMONIC_DATA.roots[key].midi),
     defaultRoot: () => HARMONIC_DATA.roots[resolveChordRootKey()].midi,
     label: key => formatHearingComparisonQuality(key === "maj" ? "major" : "minor"),

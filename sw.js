@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-33bd450f6178";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-ba340c86d375";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -169,7 +169,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=ad130ed32d26",
+  "./index.html": "./index.html?h=66170fa81026",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -182,12 +182,12 @@ const PRECACHE_KEYS = {
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=7370b14a7f7f",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=0a87ccd54645",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=86cf83bb6dce",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=753d4ebb1f8e",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=1ac8eeafb02a",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=eb138549265a",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=0d09da786856",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=1410daa5c561",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=552043833bdf",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=737af1aa9d10",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
@@ -292,7 +292,7 @@ const PRECACHE_KEYS = {
   "./js/exam.js": "./js/exam.js?h=94a916efe316",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
   "./js/practice-insights.js": "./js/practice-insights.js?h=800d8c8a7403",
-  "./js/listening-aid.js": "./js/listening-aid.js?h=011022d97cf6",
+  "./js/listening-aid.js": "./js/listening-aid.js?h=b283ae04d6cc",
   "./js/musical-encore.js": "./js/musical-encore.js?h=0b64c4d1b48a",
   "./js/ending-quiz.js": "./js/ending-quiz.js?h=46d532b36636",
   "./js/closing-music-score.js": "./js/closing-music-score.js?h=3d041f2bdf56",
@@ -304,7 +304,7 @@ const PRECACHE_KEYS = {
   "./js/welcome-music.js": "./js/welcome-music.js?h=db7ec09c4ae4",
   "./js/daily-round.js": "./js/daily-round.js?h=33efbe0de541",
   "./js/practice-mix.js": "./js/practice-mix.js?h=92b969ba9f97",
-  "./js/learning-paths.js": "./js/learning-paths.js?h=822f5c684306",
+  "./js/learning-paths.js": "./js/learning-paths.js?h=998122190fee",
   "./js/path-check.js": "./js/path-check.js?h=c76b6fc77b85",
   "./js/path-marks.js": "./js/path-marks.js?h=dfe6365849bd",
   "./js/reminders.js": "./js/reminders.js?h=e813b89d0049",
@@ -389,12 +389,12 @@ const RUNTIME_CACHE_KEYS = {
   "./js/warmup.js": "./js/warmup.js?h=5bb3157ff7ea&v=2",
   "./js/metronome.js": "./js/metronome.js?h=ecda9864c672&v=2",
   "./js/tuner.js": "./js/tuner.js?h=af2eb4dacee2&v=2",
-  "./js/freeplay.js": "./js/freeplay.js?h=9697ba74b923&v=2",
+  "./js/freeplay.js": "./js/freeplay.js?h=a3faa923a41d&v=2",
   "./js/nashville.js": "./js/nashville.js?h=cac05331b418&v=2",
   "./js/capo.js": "./js/capo.js?h=bac24eda82df&v=2",
   "./js/drone.js": "./js/drone.js?h=b30a016f307a&v=2",
   "./js/transpose.js": "./js/transpose.js?h=399e47c0fbdf&v=2",
-  "./js/piano-guide.js": "./js/piano-guide.js?h=03c7dedb6a49&v=2",
+  "./js/piano-guide.js": "./js/piano-guide.js?h=b079034550b0&v=2",
   "./js/exam-review.js": "./js/exam-review.js?h=092b3296784c&v=2",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",

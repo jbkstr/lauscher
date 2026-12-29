@@ -236,6 +236,64 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
 
+  t.test("Klaviatur: Dur und Moll unterscheiden sich in jeder Umkehrung nur in der Terz, auch nach vielen Wechseln", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    for (let root = 0; root < 12; root++) for (let inv = 0; inv < 3; inv++) {
+      const [maj, min] = ["maj", "min"].map(id => sb.computePianoChordVoicing(root, id, inv));
+      const diffs = maj.midis.map((m, i) => m - min.midis[i]).filter(Boolean);
+      assert.deepEqual([...diffs], [1], `Grundton ${root}, Umkehrung ${inv}: ${maj.midis} / ${min.midis}`);
+    }
+    const pg = sb.getPianoGuideState();
+    Object.assign(pg, { tab: "chords", rootPc: 8, qualityId: "maj", inversion: 1, compare: null });
+    assert.equal(sb.getPianoGuideComparison(pg), null, "ohne Wechsel kein Vergleich");
+    const start = [...sb.computePianoChordVoicing(8, "maj", 1).midis];
+    sb.setPianoGuideQuality(pg, "min");
+    for (let i = 0; i < 10; i++) {
+      pg.qualityId = pg.compare[i % 2 ? "now" : "before"];
+      const cmp = sb.getPianoGuideComparison(pg);
+      assert.equal(cmp.side, i % 2 ? "now" : "before");
+      assert.deepEqual([...cmp.before.midis], start);
+      assert.equal(cmp.from.midi - cmp.to.midi, 1);
+      assert.equal(cmp.changed, i % 2 ? cmp.to : cmp.from);
+    }
+    assert.equal(pg.inversion, 1, "die Umkehrung bleibt");
+  });
+
+  t.test("Klaviatur: „Vorher“ und „Jetzt“ folgen dem letzten Wechsel, jeder andere Akkordtyp beendet den Vergleich", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const { el } = ctx.dom();
+    state.settings.language = "de";
+    state.profile.notation = "de";
+    const pg = sb.getPianoGuideState();
+    Object.assign(pg, { tab: "chords", rootPc: 0, rootLetter: null, qualityId: "maj", inversion: 0, compare: null });
+    const show = () => {
+      sb.renderPianoGuideComparison(sb.getPianoGuideComparison(pg));
+      return el("pgCompareText").textContent;
+    };
+    assert.equal(show(), "");
+    assert.ok(el("pgCompareBtns").classList.contains("hidden"));
+    sb.setPianoGuideQuality(pg, "min");
+    assert.equal(show(), "E wird zu Es. C und G bleiben liegen.");
+    assert.ok(!el("pgCompareBtns").classList.contains("hidden"));
+    assert.deepEqual([el("pgCompareBeforeChord").textContent, el("pgCompareNowChord").textContent], ["C", "Cm"]);
+    pg.qualityId = pg.compare.before;
+    assert.equal(show(), "E wird zu Es. C und G bleiben liegen.", "der Satz bleibt beim Umschalten stehen");
+    sb.setPianoGuideQuality(pg, "maj");
+    assert.deepEqual({ ...pg.compare }, { before: "maj", now: "min" }, "derselbe Akkord noch einmal");
+    pg.qualityId = "min";
+    sb.setPianoGuideQuality(pg, "maj");
+    assert.equal(show(), "Es wird zu E. C und G bleiben liegen.");
+    pg.tab = "scales";
+    assert.equal(show(), "", "nur im Akkord-Reiter");
+    pg.tab = "chords";
+    pg.inversion = 2;
+    sb.setPianoGuideQuality(pg, "7");
+    assert.equal(pg.compare, null);
+    assert.equal(pg.inversion, 0);
+    sb.setPianoGuideQuality(pg, "min");
+    assert.equal(pg.compare, null, "von C7 nach Cm ändert sich mehr als ein Ton");
+  });
+
   t.test("„Warum?“-Karten: für jede mögliche falsche Antwort aller Übungen mit „Warum?“ vollständig (de & en), Hörbeispiele spielen", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     ctx.useFakeTimers();
