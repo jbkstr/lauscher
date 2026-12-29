@@ -88,6 +88,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Intervalle bilden:</strong> Tippe die zweite Note ins System, wähle ihr Vorzeichen und prüfe sie.</li>
         <li><strong>Akkorde bilden:</strong> Setze die fehlenden Töne in enger Lage über den Bass. Zum Ändern wählst du unten einen Ton aus.</li>
+        <li><strong>Tonleitern bilden:</strong> Die acht Noten stehen schon da. Setze die Kreuze und Bes, die noch fehlen, und höre dir deine Leiter vor dem Prüfen an.</li>
       </ul>
 
       <h3>Diktate</h3>
@@ -133,6 +134,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Writing intervals:</strong> Tap the second note onto the staff, choose its accidental and check it.</li>
         <li><strong>Writing chords:</strong> Add the missing notes in close position above the bass. To change a note, select it below.</li>
+        <li><strong>Writing scales:</strong> The eight notes are already there. Add the missing sharps and flats, and listen to your scale before you check it.</li>
       </ul>
 
       <h3>Dictation</h3>

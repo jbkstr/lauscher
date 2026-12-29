@@ -130,6 +130,21 @@ module.exports = (t) => {
         }
       };
     }
+    if (ex.isScaleBuilding) {
+      return {
+        name: type,
+        correct() {
+          ex.entrySlots.forEach((slot, i) => {
+            sb.selectNotationEntrySlot(ex, i);
+            sb.setScaleEntrySign(ex, ex.targetItem.tones[slot.index].accidental);
+          });
+          sb.finishNotationBuild(ex, false);
+        },
+        wrong() {
+          sb.finishNotationBuild(ex, false);
+        }
+      };
+    }
     if (ex.isNotationEntry) {
       const submit = note => {
         sb.changeNotationEntry(ex, note.staffStep, note.shownAccidental);

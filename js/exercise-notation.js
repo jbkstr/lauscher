@@ -282,7 +282,7 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
 
   if (moduleTitleEl) {
     if (ex.isNotationEntry) {
-      moduleTitleEl.textContent = ex.isMelodyEntry ? melodyEntryTitle() : ex.isChordBuilding ? chordEntryTitle() : notationBuildTitle();
+      moduleTitleEl.textContent = ex.isMelodyEntry ? melodyEntryTitle() : ex.isScaleBuilding ? scaleEntryTitle() : ex.isChordBuilding ? chordEntryTitle() : notationBuildTitle();
     } else if (ex.isIntervalReading) {
       moduleTitleEl.textContent = getNotationIntervalTitle();
     } else if (ex.isChordReading) {
@@ -312,6 +312,7 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   if (inputPromptText) {
     if (ex.isNotationEntry) {
       inputPromptText.textContent = ex.isMelodyEntry ? melodyEntryPrompt()
+        : ex.isScaleBuilding ? tr("Welche Noten brauchen ein Vorzeichen?", "Which notes need an accidental?")
         : ex.isChordBuilding ? getNotationInversionLabel(ex.targetItem.inversion)
         : ex.level <= 2 ? tr("Nur leitereigene Töne", "Only notes in the key") : ex.keyName;
     } else if (ex.isIntervalReading) {
@@ -385,7 +386,7 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
   panel.className = `notation-staff-panel${ex.notationPanelState ? " " + ex.notationPanelState : ""}`;
   panel.id = "notationStaffPanel";
 
-  const svg = ex.isMelodyEntry ? buildMelodyStaffSVG(ex) : ex.isGrandStaff
+  const svg = ex.isMelodyEntry ? buildMelodyStaffSVG(ex) : ex.isScaleBuilding ? buildScaleEntryStaffSVG(ex) : ex.isGrandStaff
     ? buildNotationGrandStaffSVG(ex.notationQueue, {
         keySignatureId: keySigId,
         highlightFirst: true,

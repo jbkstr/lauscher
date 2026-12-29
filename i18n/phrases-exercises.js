@@ -4,6 +4,27 @@
  */
 
 registerColocatedPhrases({
+  "Tonleitern bilden": {
+    fr: "Former une gamme",
+    es: "Escribir escalas",
+    it: "Scrivere scale",
+    nl: "Toonladders schrijven",
+    da: "Byg skalaer",
+    no: "Bygge skalaer",
+    pl: "Budowanie gam",
+    cs: "Tvoření stupnic",
+    tr: "Gam kurma",
+    uk: "Побудова гам",
+    ur: "اسکیل بنائیں",
+    ar: "كتابة السلالم",
+    sv: "Skriva skalor",
+    el: "Γραφή κλιμάκων",
+    fi: "Asteikkojen kirjoitus",
+    pt: "Formar escalas",
+    ja: "音階を書く",
+    ko: "음계 만들기",
+    hu: "Skálák építése"
+  },
   // C1b: Akkorde bilden
   "Akkorde bilden": {
     fr: "Former un accord",

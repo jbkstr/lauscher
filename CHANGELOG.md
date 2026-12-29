@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “Writing scales” in Reading Music: eight notes are already on the staff, and you add the sharps and flats that turn them into the scale you’re asked for. Listen to your draft at any time before you check it. If a note is wrong, Lauscher names the step it should be, such as “A semitone comes after D”. Six levels cover major, natural minor, harmonic and melodic minor (ascending and descending), the church modes and the bass clef.
 - Compare major and minor in the Piano Guide: switch a chord from major to minor or back, then flip between “Before” and “Now” in the same position. A diamond marks the note that changed on the key, in the note list and on the staff, and a short sentence says which notes stayed. Switching between major and minor now also keeps the chosen inversion.
 - “First Year on an Instrument” now offers the voluntary major/minor comparison from “Songs by Ear” if you keep mixing the two up, and its listening steps tell you when only a second day of practice is missing for the checkmark.
 - “Imagine the fifth” in Intervals trains your inner ear without a microphone: hear a single starting note, imagine or softly hum the fifth above it for as long as you like, then compare with one note and decide whether it was the fifth. Afterwards you hear the fifth and, if it was different, the note you were given. Six tasks per round from changing starting notes, nothing is scored or stored.
@@ -25,6 +26,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Consolidated overlapping CSS layers across exercises, warmup, mixer, exams, account, settings, categories, knowledge, and tools (−2,345 lines) without changing visual appearance, themes, landscape layout, or accessibility.
 
 **Fixed**
+- With high contrast or the color vision themes, the hint after a mistake in the writing and dictation exercises is no longer covered by a dashed line.
 - Drone now uses and saves the reference pitch even when opened before the tuner.
 - Web updates no longer reuse older tool and knowledge scripts from the browser cache. This also repairs affected offline copies and restores background stopping for the metronome.
 - Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).

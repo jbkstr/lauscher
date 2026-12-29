@@ -95,7 +95,7 @@ const SUITES = {
   },
   "notation": {
     title: "Notensystem-SVG, Doppelsystem & Notationssymbole",
-    files: ["js/notation.js", "js/notation-intervals.js", "js/notation-entry.js", "js/notation-melody-entry.js", "js/notation-rhythm-entry.js", "js/notation-melody-dictation.js", "js/notation-two-voice.js", "js/notation-chord-entry.js", "js/notation-theory.js", "js/notation-terms.js", "js/exercise-notation.js", "js/categories-notation.js"]
+    files: ["js/notation.js", "js/notation-intervals.js", "js/notation-entry.js", "js/notation-melody-entry.js", "js/notation-rhythm-entry.js", "js/notation-melody-dictation.js", "js/notation-two-voice.js", "js/notation-chord-entry.js", "js/notation-scale-entry.js", "js/notation-theory.js", "js/notation-terms.js", "js/exercise-notation.js", "js/categories-notation.js"]
   },
   "entry-editor": {
     title: "Noten-Editoren: Fokus nach dem Neuaufbau, Pfeiltasten, ✓/✗-Marken und Ansagen",

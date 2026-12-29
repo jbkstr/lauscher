@@ -213,7 +213,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "notation-alto": "type-clef-alto", "notation-tenor": "type-clef-tenor",
     "notation-mixed": "type-clef-mixed", "notation-grand": "type-grand-staff",
     "notation-intervals": "type-interval-read", "notation-build": "type-up",
-    "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3",
+    "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3", "notation-scale-build": "cat-ladder",
     "notation-melody-entry": "type-dictation", "notation-rhythm-entry": "type-notes-rhythm",
     "sing-sight": "type-mic", "notation-melody-dictation": "type-dictation", "notation-two-voice": "type-dictation",
     "notation-keys": "type-key-signature", "notation-key-id": "type-key-signature",

@@ -1417,6 +1417,16 @@
   font-weight: 700;
 }
 
+/* Tonleitern bilden – Spalte der gewählten Note, Tonnummern und Winkel für die Halbtonschritte. */
+.entry-controls.scale-entry-controls { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.scale-entry-cursor { fill: var(--sage-soft); stroke: var(--sage-strong); stroke-width: 1.6; }
+.scale-entry-cursor.is-wrong { fill: var(--bg-base); stroke: var(--status-err-text); stroke-dasharray: 5 3; }
+/* Der Hinweis gilt nur der markierten Note, die übrigen bleiben neutral. */
+#notationStaffPanel.is-wrong .scale-entry-cursor ~ .notation-notes-layer .notation-note-group.is-target { color: var(--raccoon-dark); }
+.scale-entry-number { fill: var(--raccoon-dark); font-size: 14px; }
+.scale-entry-number.is-active { font-weight: 800; }
+.scale-entry-semitone { fill: none; stroke: var(--lilac-strong); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Melodielücken – Ziffern unter dem System entsprechen der Lückenauswahl. */
 #notationStaffPanel .melody-staff-svg { direction: ltr; }
 #notationStaffPanel .melody-staff-note { cursor: inherit; }
