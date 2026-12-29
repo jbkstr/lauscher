@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Lernbegleitung vor den Anfängertests** (Claude 2, Zweig `claude/project-thread-7f4izi`). Fertig in 21 Sprachen, wartet als PR 198 auf den Merge.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
