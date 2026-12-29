@@ -624,7 +624,7 @@ registerColocatedTables({
       fi: "Mikä sointu sopii?",
       pt: "Que acorde encaixa?",
       ja: "合うコードはどれ？",
-      ko: "어떤 화음이 어울릴까?",
+      ko: "어떤 코드가 어울릴까요?",
       hu: "Melyik akkord illik ide?"
     },
     "jazz-progressions": {

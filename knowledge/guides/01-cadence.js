@@ -216,6 +216,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Autres exercices</h3>
       <ul class="article-steps-list">
         <li><strong>Cadences et accords :</strong> Tu entends la tonique, puis la cadence. Trouve d’abord le type de cadence, puis les accords.</li>
+        <li><strong>Quel accord convient ?</strong> Écoute une courte mélodie et choisis un accord pour chaque mesure. « Écouter » joue aussi tes accords. Souvent, plusieurs conviennent, et après la vérification tu peux écouter un autre accompagnement.</li>
         <li><strong>Progressions jazz :</strong> Écoute la tonique, puis la progression. Complète les accords manquants, de <code>ii–V–I</code> à la substitution tritonique.</li>
         <li><strong>Dictée d’enchaînements d’accords :</strong> Note des enchaînements à quatre voix. Au début, les symboles suffisent. Plus tard s’ajoutent le renversement, la basse et la voix supérieure.</li>
       </ul>
@@ -267,6 +268,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Más ejercicios</h3>
       <ul class="article-steps-list">
         <li><strong>Cadencias y acordes:</strong> Oyes la tónica y después la cadencia. Elige primero el tipo de cadencia y luego los acordes.</li>
+        <li><strong>¿Qué acorde encaja?</strong> Escucha una melodía corta y elige un acorde para cada compás. «Escuchar» incluye tus acordes. A menudo encajan varios, y después de comprobar puedes escuchar otro acompañamiento.</li>
         <li><strong>Progresiones de jazz:</strong> Escucha la tónica y después la progresión. Completa los acordes que faltan, desde <code>ii–V–I</code> hasta la sustitución tritonal.</li>
         <li><strong>Dictado de progresiones:</strong> Escribe progresiones a cuatro voces. Al principio bastan los símbolos, después se añaden la inversión, el bajo y la voz superior.</li>
       </ul>
@@ -318,6 +320,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Altri esercizi</h3>
       <ul class="article-steps-list">
         <li><strong>Cadenze e accordi:</strong> Senti la tonica e poi la cadenza. Scegli prima il tipo di cadenza, poi gli accordi.</li>
+        <li><strong>Quale accordo si adatta?</strong> Ascolta una breve melodia e scegli un accordo per ogni battuta. «Riproduci» include i tuoi accordi. Spesso se ne adattano diversi, e dopo la verifica puoi ascoltare un altro accompagnamento.</li>
         <li><strong>Progressioni jazz:</strong> Ascolta la tonica e poi la progressione. Completa gli accordi mancanti, da <code>ii–V–I</code> alla sostituzione di tritono.</li>
         <li><strong>Dettato di progressioni:</strong> Scrivi progressioni a quattro voci. All’inizio bastano i simboli, poi si aggiungono rivolto, basso e voce superiore.</li>
       </ul>
@@ -369,6 +372,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Meer oefeningen</h3>
       <ul class="article-steps-list">
         <li><strong>Sluitingen en akkoorden:</strong> Je hoort eerst de tonica, daarna het slot. Benoem eerst het type cadens, daarna de akkoorden.</li>
+        <li><strong>Welk akkoord past?</strong> Luister naar een korte melodie en kies bij elke maat een akkoord. “Afspelen” speelt jouw akkoorden mee. Vaak passen er meerdere, en na het controleren kun je een andere begeleiding beluisteren.</li>
         <li><strong>Jazzprogressies:</strong> Luister naar de tonica en daarna naar de progressie. Vul de ontbrekende akkoorden in, van <code>ii–V–I</code> tot de tritonussubstitutie.</li>
         <li><strong>Akkoordprogressiedictee:</strong> Noteer vierstemmige akkoordprogressies. In het begin volstaan de symbolen, later voeg je omkering, bas en sopraan toe.</li>
       </ul>
@@ -420,6 +424,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Flere øvelser</h3>
       <ul class="article-steps-list">
         <li><strong>Kadence og akkorder:</strong> Efter tonika hører du slutningen. Bestem først kadencetypen, derefter akkorderne.</li>
+        <li><strong>Hvilken akkord passer?</strong> Lyt til en kort melodi, og vælg en akkord til hver takt. »Afspil« tager dine akkorder med. Ofte passer flere, og når du har tjekket, kan du høre et andet akkompagnement.</li>
         <li><strong>Jazzprogressioner:</strong> Hør tonika og derefter akkordfølgen. Fyld ind de manglende akkorder, fra <code>ii–V–I</code> til tritonussubstitution.</li>
         <li><strong>Akkordfølge-diktat:</strong> Noder firstemmige akkordfølger. I starten holder det med symbolerne, senere kommer stilling, bas og overstemme i tillæg.</li>
       </ul>
@@ -471,6 +476,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Flere øvelser</h3>
       <ul class="article-steps-list">
         <li><strong>Kadens og akkorder:</strong> Etter tonika hører du slutningen. Bestem først kadenstypen, deretter akkordene.</li>
+        <li><strong>Hvilken akkord passer?</strong> Lytt til en kort melodi og velg en akkord til hver takt. «Spill av» tar med akkordene dine. Ofte passer flere, og når du har sjekket, kan du høre et annet akkompagnement.</li>
         <li><strong>Jazzprogresjoner:</strong> Hør tonika og deretter akkordrekken. Fyll inn de manglende akkordene, fra <code>ii–V–I</code> til tritonussubstitusjon.</li>
         <li><strong>Akkordrekke-diktat:</strong> Noter firstemmige akkordrekker. I starten holder det med symbolene, senere kommer stilling, bass og overstemme i tillegg.</li>
       </ul>
@@ -522,6 +528,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Inne ćwiczenia</h3>
       <ul class="article-steps-list">
         <li><strong>Kadencje i akordy:</strong> Słyszysz tonikę, a potem kadencję. Najpierw wybierz rodzaj kadencji, potem akordy.</li>
+        <li><strong>Który akord pasuje?</strong> Posłuchaj krótkiej melodii i wybierz akord do każdego taktu. „Odtwórz” gra też twoje akordy. Często pasuje kilka, a po sprawdzeniu możesz posłuchać innego akompaniamentu.</li>
         <li><strong>Progresje jazzowe:</strong> Posłuchaj toniki, a potem progresji. Uzupełnij brakujące akordy, od <code>ii–V–I</code> po substytucję trytonową.</li>
         <li><strong>Dyktando pochodów akordów:</strong> Zapisuj czterogłosowe pochody akordów. Na początku wystarczą symbole, później dochodzą przewrót, bas i głos górny.</li>
       </ul>
@@ -573,6 +580,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Další cvičení</h3>
       <ul class="article-steps-list">
         <li><strong>Závěr a akordy:</strong> Po tónice slyšíš závěr. Urči nejdřív druh závěru, potom akordy.</li>
+        <li><strong>Který akord se hodí?</strong> Poslechni si krátkou melodii a ke každému taktu zvol akord. „Přehrát“ zahraje i tvoje akordy. Často se jich hodí víc a po kontrole si můžeš poslechnout jiný doprovod.</li>
         <li><strong>Jazzové spoje:</strong> Poslechni si tóniku a potom postup. Doplň chybějící akordy, od <code>ii–V–I</code> až po tritónovou substituci.</li>
         <li><strong>Diktát akordových postupů:</strong> Zapisuj čtyřhlasé akordové postupy. Na začátku stačí značky, později přibude obrat, bas a vrchní hlas.</li>
       </ul>
@@ -624,6 +632,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Diğer alıştırmalar</h3>
       <ul class="article-steps-list">
         <li><strong>Kadanslar ve akorlar:</strong> Önce toniği, sonra kadansı duyarsın. Önce kadans türünü, sonra akorları seç.</li>
+        <li><strong>Hangi akor uyar?</strong> Kısa bir melodi dinle ve her ölçüye bir akor seç. “Çal”, seçtiğin akorları da çalar. Çoğu zaman birkaçı uyar, kontrol ettikten sonra başka bir eşlik dinleyebilirsin.</li>
         <li><strong>Caz yürüyüşleri:</strong> Önce toniği, sonra yürüyüşü dinle. <code>ii–V–I</code>’den triton ikamesine kadar eksik akorları tamamla.</li>
         <li><strong>Akor dizisi diktesi:</strong> Dört sesli akor dizilerini yaz. Başta semboller yeterlidir, sonra çevrim, bas ve üst ses eklenir.</li>
       </ul>
@@ -675,6 +684,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Інші вправи</h3>
       <ul class="article-steps-list">
         <li><strong>Каданси й акорди:</strong> Ти чуєш тоніку, а потім каданс. Спершу вибери вид кадансу, потім акорди.</li>
+        <li><strong>Який акорд пасує?</strong> Послухай коротку мелодію і вибери акорд до кожного такту. «Слухати» відтворює і твої акорди. Часто пасує кілька, а після перевірки можна послухати інший супровід.</li>
         <li><strong>Джазові послідовності:</strong> Послухай тоніку, а потім послідовність. Доповни пропущені акорди, від <code>ii–V–I</code> до тритонової заміни.</li>
         <li><strong>Диктант акордових послідовностей:</strong> Записуй чотириголосі послідовності. Спочатку досить символів, згодом додаються обернення, бас і верхній голос.</li>
       </ul>
@@ -726,6 +736,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>مزید مشقیں</h3>
       <ul class="article-steps-list">
         <li><strong>اختتام اور کورڈ:</strong> آپ پہلے ٹانک اور پھر اختتام سنتے ہیں۔ پہلے کیڈنس کی قسم چنیں، پھر کورڈز۔</li>
+        <li><strong>کون سا کورڈ موزوں ہے؟</strong> ایک مختصر دھن سنیں اور ہر بار کے لیے ایک کورڈ چنیں۔ «چلائیں» آپ کے کورڈ بھی ساتھ بجاتا ہے۔ اکثر کئی کورڈ موزوں ہوتے ہیں، اور جانچنے کے بعد آپ دوسری سنگت سن سکتے ہیں۔</li>
         <li><strong>جاز پروگریشنز:</strong> پہلے ٹانک اور پھر پروگریشن سنیں۔ غائب کورڈز مکمل کریں، <code>ii–V–I</code> سے لے کر ٹرائی ٹون سبسٹی ٹیوشن تک۔</li>
         <li><strong>کورڈ پروگریشن املا:</strong> چار آوازوں کی پروگریشنز لکھیں۔ شروع میں علامتیں کافی ہیں، بعد میں اُلٹاؤ، باس اور اوپری آواز بھی شامل ہوتی ہیں۔</li>
       </ul>
@@ -777,6 +788,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>تمارين أخرى</h3>
       <ul class="article-steps-list">
         <li><strong>القفلات والتآلفات:</strong> تسمع القرار ثم القفلة. حدّد نوع القفلة أولاً، ثم التآلفات.</li>
+        <li><strong>أي تآلف يناسب؟</strong> استمع إلى لحن قصير واختر تآلفًا لكل مازورة. «تشغيل» يعزف تآلفاتك أيضًا. غالبًا ما يناسب أكثر من واحد، وبعد التحقّق يمكنك الاستماع إلى مرافقة أخرى.</li>
         <li><strong>تتابعات الجاز:</strong> استمع إلى القرار ثم إلى التتابع. أكمل التآلفات الناقصة، من <code>ii–V–I</code> إلى استبدال التريتون.</li>
         <li><strong>إملاء تتابعات الكوردات:</strong> دوّن تتابعات من أربعة أصوات. في البداية تكفي الرموز، ثم يُضاف الانقلاب والباص والصوت الأعلى.</li>
       </ul>
@@ -828,6 +840,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Fler övningar</h3>
       <ul class="article-steps-list">
         <li><strong>Slut och ackord:</strong> Efter tonikan hör du slutet. Bestäm först slutfallet, sedan ackorden.</li>
+        <li><strong>Vilket ackord passar?</strong> Lyssna på en kort melodi och välj ett ackord till varje takt. ”Spela” tar med dina ackord. Ofta passar flera, och efter kontrollen kan du lyssna på ett annat ackompanjemang.</li>
         <li><strong>Jazzkadenser:</strong> Hör tonikan och sedan följden. Fyll i ackorden som saknas, från <code>ii–V–I</code> till tritonussubstitution.</li>
         <li><strong>Ackordföljdsdiktat:</strong> Notera fyrstämmiga ackordföljder. I början räcker symbolerna, senare tillkommer läge, bas och överstämma.</li>
       </ul>
@@ -879,6 +892,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Περισσότερες ασκήσεις</h3>
       <ul class="article-steps-list">
         <li><strong>Καταλήξεις και συγχορδίες:</strong> Ακούς την τονική και μετά την κατάληξη. Πες πρώτα το είδος της πτώσης και μετά τις συγχορδίες.</li>
+        <li><strong>Ποια συγχορδία ταιριάζει;</strong> Άκου μια σύντομη μελωδία και διάλεξε μια συγχορδία για κάθε μέτρο. Η «Αναπαραγωγή» παίζει και τις συγχορδίες σου. Συχνά ταιριάζουν περισσότερες και μετά τον έλεγχο μπορείς να ακούσεις μια άλλη συνοδεία.</li>
         <li><strong>Διαδοχές της τζαζ:</strong> Άκου την τονική και μετά τη διαδοχή. Συμπλήρωσε τις συγχορδίες που λείπουν, από το <code>ii–V–I</code> ως την αντικατάσταση τριτόνου.</li>
         <li><strong>Υπαγόρευση συγχορδιών:</strong> Γράψε τετράφωνες διαδοχές συγχορδιών. Στην αρχή αρκούν τα σύμβολα, αργότερα προσθέτεις αναστροφή, μπάσο και σοπράνο.</li>
       </ul>
@@ -930,6 +944,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Muita harjoituksia</h3>
       <ul class="article-steps-list">
         <li><strong>Lopukkeet ja soinnut:</strong> Kuulet ensin toonikan ja sitten lopun. Nimeä ensin lopuketyyppi, sitten soinnut.</li>
+        <li><strong>Mikä sointu sopii?</strong> Kuuntele lyhyt melodia ja valitse jokaiseen tahtiin sointu. ”Soita” ottaa mukaan myös valitsemasi soinnut. Usein useampi sopii, ja tarkistuksen jälkeen voit kuunnella toisen säestyksen.</li>
         <li><strong>Jazzin sointukulut:</strong> Kuuntele toonika ja sitten sointukulku. Täydennä puuttuvat soinnut kulusta <code>ii–V–I</code> tritonuskorvaukseen asti.</li>
         <li><strong>Sointudiktaatti:</strong> Kirjoita neliäänisiä sointukulkuja. Aluksi riittävät sointumerkit, myöhemmin lisäät käännöksen, basson ja sopraanon.</li>
       </ul>
@@ -981,6 +996,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Mais exercícios</h3>
       <ul class="article-steps-list">
         <li><strong>Finais e acordes:</strong> você ouve a tônica e depois o final. Identifique primeiro o tipo de cadência e depois os acordes.</li>
+        <li><strong>Que acorde encaixa?</strong> Ouça uma melodia curta e escolha um acorde para cada compasso. “Ouvir” toca também os seus acordes. Muitas vezes mais de um encaixa e, depois de conferir, você pode ouvir outro acompanhamento.</li>
         <li><strong>Progressões de jazz:</strong> ouça a tônica e depois a progressão. Complete os acordes que faltam, do <code>ii–V–I</code> à substituição tritonal.</li>
         <li><strong>Ditado de acordes:</strong> escreva progressões a quatro vozes. No começo bastam os símbolos; depois entram inversão, baixo e soprano.</li>
       </ul>
@@ -1032,6 +1048,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>ほかの練習</h3>
       <ul class="article-steps-list">
         <li><strong>終止形と和音：</strong>まず主和音、次に終わりの部分が鳴ります。先に終止形の種類を、次に和音を答えます。</li>
+        <li><strong>合うコードはどれ？</strong>短いメロディを聴いて、小節ごとに伴奏のコードを選びます。「再生」では選んだコードも一緒に鳴ります。合うコードは1つとは限らず、確認のあとで別の伴奏も聴けます。</li>
         <li><strong>ジャズの進行：</strong>まずトニックを、次に進行を聴きます。<code>ii–V–I</code>から裏コードまで、抜けているコードを埋めます。</li>
         <li><strong>和声聴音：</strong>四声体の和音進行を書き取ります。はじめは記号だけ、あとから転回形、バス、ソプラノも加わります。</li>
       </ul>
@@ -1083,6 +1100,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>다른 연습</h3>
       <ul class="article-steps-list">
         <li><strong>종지와 화음:</strong> 으뜸화음 다음에 끝맺음이 들려요. 먼저 종지의 종류를, 그다음 화음을 알아맞혀요.</li>
+        <li><strong>어떤 코드가 어울릴까요?</strong> 짧은 멜로디를 듣고 마디마다 반주 코드를 고르세요. ‘재생’을 누르면 고른 코드도 함께 들려요. 여러 개가 어울릴 때가 많고, 확인한 뒤에 다른 반주도 들어 볼 수 있어요.</li>
         <li><strong>재즈 진행:</strong> 으뜸화음을 듣고 그다음 진행을 들으세요. <code>ii–V–I</code>부터 트라이톤 대리까지 빠진 코드를 채워요.</li>
         <li><strong>화음 진행 받아쓰기:</strong> 4성부 화음 진행을 적어요. 처음에는 기호만으로 충분하고, 나중에는 자리바꿈, 베이스, 맨 위 성부가 더해져요.</li>
       </ul>
@@ -1134,6 +1152,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>További gyakorlatok</h3>
       <ul class="article-steps-list">
         <li><strong>Zárlatok és akkordok:</strong> a tonika után a zárlatot hallod. Előbb a zárlat fajtáját határozd meg, aztán az akkordokat.</li>
+        <li><strong>Melyik akkord illik ide?</strong> Hallgass meg egy rövid dallamot, és válassz minden ütemhez egy akkordot. A „Lejátszás” a te akkordjaidat is megszólaltatja. Gyakran több is illik, és az ellenőrzés után meghallgathatsz egy másik kíséretet.</li>
         <li><strong>Jazz-akkordmenetek:</strong> hallgasd meg a tonikát, majd a menetet. Írd be a hiányzó akkordokat, a <code>ii–V–I</code> menettől a tritónuszhelyettesítésig.</li>
         <li><strong>Akkordmenet-diktálás:</strong> jegyezz le négyszólamú akkordmeneteket. Kezdetben elegendők a jelek, később jön hozzá a helyzet, a basszus és a felső szólam.</li>
       </ul>
