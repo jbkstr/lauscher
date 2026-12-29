@@ -24,7 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
-- [ ] Lernbegleitung: Anfängertest in zwei Runden durchführen (zuerst zwei bis drei Personen, insgesamt etwa fünf), Teststände und Bögen für beide liegen lokal bereit
+- [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher Ton und Handy im WLAN prüfen
 - [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] iPhone und Android: Hörlektion in „Melodisch (Aufwärts)“, Stufe 1 über Kopfhörer und Lautsprecher anhören und mit VoiceOver und TalkBack durchgehen, dazu im Anfängertest mit der alten Einführung vergleichen. „Stell dir die Quinte vor“ ebenso anhören und durchgehen.
