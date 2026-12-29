@@ -976,6 +976,12 @@
   line-height: 1.42;
 }
 
+/* Zweite Zeile der Studio-Kacheln schneidet Überstehendes ab, arabische Unterlängen brauchen dort mehr Höhe */
+[dir="rtl"] .degree-btn.ss-zone-btn .ss-zone-sub {
+  padding-block: 0.25em;
+  line-height: 1.42;
+}
+
 [data-lang="ur"] .opt-btn,
 [data-lang="ur"] .k-filter-pill,
 [data-lang="ur"] .module-chip-btn,
@@ -1003,12 +1009,18 @@
   line-break: strict;
 }
 
-[data-lang="ja"] :is(h1, h2, h3, h4, h5, button, [role="button"], [class*="title"], [class*="label"], [class*="heading"], [class*="chip"], .stage-main, .stage-desc, .hero-quote-text, #headerMainTitle) {
+[data-lang="ja"] :is(h1, h2, h3, h4, h5, button, [role="button"], [class*="title"], [class*="label"], [class*="heading"], [class*="chip"], .stage-main, .stage-desc, .hero-quote-text, .input-prompt, #headerMainTitle) {
   word-break: auto-phrase;
 }
 
 [data-lang="ja"] :is(p, li, dd) {
   word-break: normal;
+}
+
+/* Kurze Wissens-Schildchen: Umbruch nur an Satzzeichen und Leerstellen, damit Katakana-Wörter auch in Safari ganz bleiben */
+[data-lang="ja"] :is(.inst-meta-pill, .k-card-tag) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 /* Dichte Kanji brauchen in langen Wissenstexten mehr Zeilenabstand als lateinische Buchstaben */
