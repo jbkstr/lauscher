@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 29.12.2026 | Claude 2 | Hörhilfe für Dur und Moll: Nach wiederholten Verwechslungen im Einstieg von „Songs nach Gehör“ und bei „Gerade knifflig“ gibt es einen freiwilligen Hörvergleich mit drei Aufgaben, die nicht mitzählen (21 Sprachen). Neue Prüfungen für Dreiklänge. | — |
+| 29.12.2026 | Claude 2 | Hörhilfe für Dur und Moll: Nach wiederholten Verwechslungen im Einstieg von „Songs nach Gehör“ und bei „Gerade knifflig“ gibt es einen freiwilligen Hörvergleich mit drei Aufgaben, die nicht mitzählen (21 Sprachen). Neue Prüfungen für Dreiklänge. | [186](https://github.com/jbkstr/lauscher/pull/186) |
 | 29.12.2026 | Claude 2 | Lernpfade verlieren den Faden nicht mehr: „Weiterüben“ läuft im Pfad weiter, der nächste Schritt steht mit Stufe da und kommt nach einem Theme-Fenster wieder, Artikel aus dem Pfad enden mit dem nächsten Pflichtschritt. | [185](https://github.com/jbkstr/lauscher/pull/185) |
 | 29.12.2026 | Codex, Claude 2 | „Songs nach Gehör“ erklärt im Dur/Moll-Einstieg, wann für das Häkchen nur noch ein zweiter Übungstag fehlt, und bietet Aufhören, etwas anderes oder Weiterüben an (21 Sprachen). | [184](https://github.com/jbkstr/lauscher/pull/184) |
 | 29.12.2026 | Gemini | CSS-Schichten in 5 Paketen verhaltenskompatibel konsolidiert (Mixer & Prüfungen, Konto & Einstellungen, Kategorien/Wissen/Werkzeuge, Übungsbühne & Einsingen, Abschluss-Aufräumen; 47.646 → 45.301 Zeilen, −2.345 Zeilen, Kontrast- & A11y-Prüfungen grün, Native-Sync). | — |
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Hörhilfe für Dur und Moll auf `claude/project-thread-6aw3fn`. Fertig: Funktion, Texte, Logik-Tests. Fehlt: Prüfung im Browser und Pull Request.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

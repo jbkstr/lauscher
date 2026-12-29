@@ -1479,6 +1479,10 @@ html.is-pinch-zoomed .view-container {
   min-height: 54px;
   font-size: 1.02rem;
 }
+/* „▶ Moll“ bleibt auch in langen Sprachen auf 320 px einzeilig */
+#listeningAidBackdrop .opt-btn {
+  padding-inline: 0.35rem;
+}
 .hearing-comparison-body .opt-btn:disabled {
   opacity: 0.55;
 }
