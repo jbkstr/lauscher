@@ -21,13 +21,13 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1132–1888` SOLFÈGE KLAVIATUR (H bis D)
 - `L1889–1941` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
 
-## `css/modals-onboarding.css` (2255 Zeilen)
+## `css/modals-onboarding.css` (2256 Zeilen)
 
 - `L2–98` MODALS & DIALOGE
-- `L99–1080` LAUTSTÄRKE & MIXER (#mixerBackdrop) & GEMEINSAME MASTER-LAUTSTÄRKE
-- `L1081–1244` STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
-- `L1245–2059` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
-- `L2060–2255` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
+- `L99–1081` LAUTSTÄRKE & MIXER (#mixerBackdrop) & GEMEINSAME MASTER-LAUTSTÄRKE
+- `L1082–1245` STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
+- `L1246–2060` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
+- `L2061–2256` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
 ## `css/rhythm-home-exams.css` (6419 Zeilen)
 
@@ -40,18 +40,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5660–5827` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
 - `L5828–6419` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (5955 Zeilen)
+## `css/tools-exercise-layout.css` (5966 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–911` METRONOM-ANSICHT (#viewMetronome)
-- `L912–1065` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
-- `L1066–1600` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
-- `L1601–2328` FESTE ÜBUNGSHÖHE (vor allem mobil)
-- `L2329–2419` MELODIE IM NOTENSYSTEM
-- `L2420–3494` CHROMATISCHER TUNER (#viewTuner)
-- `L3495–4070` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4071–5197` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5198–5955` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L912–1076` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
+- `L1077–1611` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
+- `L1612–2339` FESTE ÜBUNGSHÖHE (vor allem mobil)
+- `L2340–2430` MELODIE IM NOTENSYSTEM
+- `L2431–3505` CHROMATISCHER TUNER (#viewTuner)
+- `L3506–4081` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
+- `L4082–5208` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5209–5966` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4241 Zeilen)
 
