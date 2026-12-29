@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-c31d15987ffa";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-f996d42c88fa";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -166,7 +166,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=669333fdcf7e",
+  "./index.html": "./index.html?h=67e81aa0c25b",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -176,7 +176,7 @@ const PRECACHE_KEYS = {
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=db5acf3a7461",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=dbb7519c0063",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=0183f489b955",
-  "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=240c2228ad82",
+  "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=dda3b29d9f63",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=0a87ccd54645",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=72febc2620a6",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=f5c782572e45",
@@ -234,7 +234,7 @@ const PRECACHE_KEYS = {
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
   "./js/exercise-stage.js": "./js/exercise-stage.js?h=0aa9d031df3d",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=b078f07dc44f",
-  "./js/playback.js": "./js/playback.js?h=6131627b343c",
+  "./js/playback.js": "./js/playback.js?h=612e4d7e67b3",
   "./js/musical-moments.js": "./js/musical-moments.js?h=cd56c8de8f71",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
   "./js/musical-moments-melody.js": "./js/musical-moments-melody.js?h=a41432c0d913",
@@ -299,7 +299,7 @@ const PRECACHE_KEYS = {
   "./js/welcome-music.js": "./js/welcome-music.js?h=db7ec09c4ae4",
   "./js/daily-round.js": "./js/daily-round.js?h=5b65079f1508",
   "./js/practice-mix.js": "./js/practice-mix.js?h=92b969ba9f97",
-  "./js/learning-paths.js": "./js/learning-paths.js?h=71dcc87476e1",
+  "./js/learning-paths.js": "./js/learning-paths.js?h=571d2e0649b6",
   "./js/path-check.js": "./js/path-check.js?h=c76b6fc77b85",
   "./js/reminders.js": "./js/reminders.js?h=e813b89d0049",
   "./js/android-widgets.js": "./js/android-widgets.js?h=b9faca8dfab2",

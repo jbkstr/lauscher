@@ -1266,10 +1266,11 @@ function shouldOfferPathDayEnd() {
 }
 
 function renderPathDayEnd() {
-  document.getElementById("pathDayEndTitle").textContent = tr("Dur und Moll gut erkannt!", "Well done telling major and minor apart!");
+  rotateMascotSlot("pathDayEndMascot", "happy", { slot: "break", animate: false });
+  document.getElementById("pathDayEndTitle").textContent = tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!");
   document.getElementById("pathDayEndBody").textContent = tr(
-    "Für das Häkchen brauchst du noch einen zweiten Übungstag. Hör dir die Akkorde an einem anderen Tag noch einmal an.",
-    "You need a second day of practice to earn the checkmark. Try listening to the chords again another day."
+    "Für das Häkchen fehlt dir noch ein zweiter Übungstag.",
+    "You need a second day of practice to earn the checkmark."
   );
   document.getElementById("pathDayEndHome").textContent = tr("Für heute fertig", "Done for today");
   document.getElementById("pathDayEndPath").textContent = tr("Etwas anderes üben", "Practice something else");
@@ -1279,6 +1280,7 @@ function renderPathDayEnd() {
 // Erst nach dem Antwortklang aufrufen. Auch den letzten Toast ganz ausblenden lassen.
 // Derselbe abbrechbare Timer wie beim normalen Weitergehen schützt vor einem späten Dialog.
 function offerPathDayEnd(ex) {
+  if (state.pathDayEnd) return true;
   if (!shouldOfferPathDayEnd()) return false;
   if (getOpenModalName() || document.hidden) return true;
   if (state.streakState?.activeNoticeMilestone || !document.getElementById("appToast").classList.contains("hidden")) {
@@ -1316,6 +1318,8 @@ function resumeAfterPathDayEnd() {
   if (!pending || state.currentView !== "exercise" || state.currentExercise !== pending.ex) return;
   generateExercise();
   if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playSequence();
+  // Die Antworttasten wurden neu aufgebaut. Gehaltenes Enter darf keine davon auslösen.
+  focusViewStart(document.getElementById("centralStageCard"));
 }
 
 /**

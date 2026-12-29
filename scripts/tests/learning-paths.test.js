@@ -76,6 +76,23 @@ module.exports = t => {
     assert.equal(sb.shouldOfferPathDayEnd(), false, "freies Üben");
   });
 
+  t.test("Tagesabschluss: ein gleichzeitig freigeschaltetes Theme unterbricht den Antwortklang nicht", { lex: ["_roundEndMilestones"] }, ctx => {
+    const { state } = setupDayEnd(ctx);
+    // Außerhalb einer Tagesrunde gibt es keinen laufenden Rückblick, der die Freischaltung einsammelt.
+    sb.takeRoundEndMilestones();
+    const log = [];
+    sb.applyThemeAndAppearance = () => {};
+    sb.evaluateAchievementUnlocks = () => [{ id: "first" }];
+    sb.getNewlyUnlockedBonusTheme = () => getLex("ACHIEVEMENT_BONUS_THEMES")[0];
+    sb.showBonusThemeUnlockToast = theme => log.push(["toast", theme.id]);
+    sb.scheduleBonusThemeUnlockReveal = theme => log.push(["modal", theme.id]);
+    const event = { type: "exercise-solved", mode: "chord-arp-up", firstTry: true };
+    sb.recordAchievementEvent(event);
+    state.pathDayEndShown = true;
+    sb.recordAchievementEvent(event);
+    assert.deepEqual(log, [["toast", "konzertsaal"], ["modal", "konzertsaal"]]);
+  });
+
   for (const auto of [true, false]) {
     t.test(`Tagesabschluss: Rückmeldung abwarten, einmal bis 40/40, Auto-Weiter ${auto}`, ctx => {
       const { state, dom, timers } = setupDayEnd(ctx);

@@ -1975,7 +1975,26 @@
 
 #pathDayEndBackdrop button {
   min-height: 44px;
+  font-size: 0.88rem;
+  font-weight: 700;
   white-space: normal;
+}
+
+@media (max-height: 510px) {
+  #pathDayEndMascot {
+    display: none;
+  }
+  #pathDayEndBackdrop .modal-dialog {
+    max-width: 520px;
+    padding: 0.65rem 1rem;
+  }
+  #pathDayEndBody {
+    max-width: none;
+  }
+  #pathDayEndBackdrop .break-reminder-actions {
+    margin-top: 0.55rem;
+    gap: 0.3rem;
+  }
 }
 
 .break-disable-link {
