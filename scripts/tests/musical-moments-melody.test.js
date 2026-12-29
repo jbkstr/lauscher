@@ -376,7 +376,9 @@ module.exports = (t) => {
       const { ex, engine, state } = env;
       state.master.volume = 1;
       state.master.muted = false;
-      const start = sb.getAudioClockSec() - ex.tapEndMs / 1000;
+      // Die App prüft das Ende alle 10 bis 60 ms, die Runde endet also kurz nach dem letzten Schlag. Genau auf dem Schlag
+      // entschiede sonst der Rundungsfehler, ob er noch zählt
+      const start = sb.getAudioClockSec() - (ex.tapEndMs + ctx.rng.int(1, 60)) / 1000;
       const beatSec = ex.beat / 1000;
       const taps = [...ex.expected].slice(0, level === 1 ? 8 : undefined);
       ex.pulseSession = { start, extra: 0, taps, id: engine.playbackId, ready: true, feedback: "", score: sb.scoreAuralTaps(ex, taps) };

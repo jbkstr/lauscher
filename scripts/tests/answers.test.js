@@ -531,6 +531,10 @@ module.exports = (t) => {
     return [...new Set([spec.levels[0], spec.levels[Math.floor(spec.levels.length / 2)], spec.levels[spec.levels.length - 1]])];
   }
 
+  // Jede Stufe beginnt ohne die Ergebnisse der vorigen. Sonst vergleicht jede Antwort alle Schritte der Lernpfade mit immer
+  // mehr geübten Stufen, was hier nichts prüft und die Tests um ein Vielfaches verlangsamt
+  const forgetLevels = (state) => { state.profile.levelStats = {}; };
+
   t.suite("answers");
 
   t.test("Alle Mechaniken: richtig auf Anhieb → gelöst & Serie +1; danach weitere Tipps wirkungslos", { tier: "standard" }, async (ctx) => {
@@ -543,6 +547,7 @@ module.exports = (t) => {
       for (const level of levelsOf(spec)) {
         for (const style of mode === "melody" ? ["rhythmic", "dictation"] : [null]) {
           if (style) state.settings.melodyStyle = style;
+          forgetLevels(state);
           setModeLevel(state, mode, level);
           sb.generateExercise();
           const ex = state.currentExercise;
@@ -586,6 +591,7 @@ module.exports = (t) => {
       for (const level of levelsOf(spec)) {
         for (const style of mode === "melody" ? ["rhythmic", "dictation"] : [null]) {
           if (style) state.settings.melodyStyle = style;
+          forgetLevels(state);
           setModeLevel(state, mode, level);
           sb.generateExercise();
           const ex = state.currentExercise;
@@ -642,6 +648,7 @@ module.exports = (t) => {
       const mech = mechanicFor(ex);
       const nodeKey = sb.getPracticeNodeKeyFromSettings();
       if (!mech || !nodeKey) return null;
+      forgetLevels(state);
       // Noch weit von „sicher“ entfernt oder genau eine Aufgabe davor
       state.profile.levelStats[nodeKey] = withChange ? [19, 0x7FFFF, day - 1, 1, 0, 0, 0, 0] : [1, 1, day, 1, 0, 0, 0, 0];
       let nextAt = null;

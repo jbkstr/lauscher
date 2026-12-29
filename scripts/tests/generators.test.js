@@ -329,8 +329,18 @@ module.exports = (t) => {
     let generated = 0;
     const modes = registryEntries();
     assert.ok(modes.length >= 36, `Registry unvollständig (${modes.length})`);
+    // „Vorhin verwechselt, jetzt erkannt“ prüft alle Erfolge und Lernpfade. Einmal je Stufe läuft das echt mit, öfter
+    // brächte es für die Aufgaben nichts Neues und kostete mehr Zeit als alle Generatoren zusammen
+    const recordAchievementEvent = sb.recordAchievementEvent;
+    let isAchievementDue = true;
+    sb.recordAchievementEvent = (event) => {
+      if (!isAchievementDue) return [];
+      isAchievementDue = false;
+      return recordAchievementEvent(event);
+    };
     for (const [mode, spec] of modes) {
       for (const level of spec.levels) {
+        isAchievementDue = true;
         setModeLevel(state, mode, level);
         for (let i = 0; i < runs; i++) {
           const label = `${mode} L${level} #${i}`;
@@ -404,14 +414,18 @@ module.exports = (t) => {
     }
   });
 
+  // Fünf Standardabweichungen: Bei rund 70 Vergleichen je Lauf schlüge die Prüfung mit vier etwa bei jedem 200. Startwert
+  // grundlos an, mit fünf bei etwa jedem 10.000. Die Stichproben sind dafür so groß, dass sie Abweichungen gleich fein bemerkt
+  const nearShare = ctx => (hits, n, expected, label) => assert.ok(
+    Math.abs(hits / n - expected) < 5 * Math.sqrt(expected * (1 - expected) / n), `${label}: ${hits} von ${n} (Seed ${ctx.seed})`);
+
   t.test("Dreiklänge: neutral gezogen sind alle gleich häufig, unabhängig vom Grundton und auch zweimal hintereinander", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
-    const near = (hits, n, expected, label) => assert.ok(
-      Math.abs(hits / n - expected) < 4 * Math.sqrt(expected * (1 - expected) / n), `${label}: ${hits} von ${n} (Seed ${ctx.seed})`);
+    const near = nearShare(ctx);
     for (const triads of TRIAD_CASES) {
       const keys = [];
       const roots = [];
-      sampleTriads(state, triads, "random", 800).forEach(ex => {
+      sampleTriads(state, triads, "random", 1250).forEach(ex => {
         keys.push(ex.targetItem.key);
         roots.push(ex.targetItem.rootMidi);
       });
@@ -432,9 +446,8 @@ module.exports = (t) => {
     const noteToMidi = getLex("noteToMidi");
     setModeLevel(state, "interval-melodic", 11);
     const bySemitones = { 1: "m2", 2: "M2", 3: "m3", 4: "M3", 5: "P4", 7: "P5" };
-    const count = 2400;
-    const near = (hits, n, expected, label) => assert.ok(
-      Math.abs(hits / n - expected) < 4 * Math.sqrt(expected * (1 - expected) / n), `${label}: ${hits} von ${n} (Seed ${ctx.seed})`);
+    const count = 3750;
+    const near = nearShare(ctx);
     const drawn = Array.from({ length: count }, (_, i) => {
       const ex = generate(`interval-melodic L11 #${i}`);
       const [low, high] = ex.targetItem.notes.map(noteToMidi);
