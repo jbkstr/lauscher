@@ -9,6 +9,7 @@ Mit dem Nutzer Deutsch sprechen. Gehörbildung & Musiktheorie mit Waschbär „L
 - Frischer Checkout/Worktree: `scripts/samples.sh pull`. `docs/` nur lokal, Ideen in `docs/ideas.md`.
 - Gezielt suchen: `python3 scripts/context.py` (`--file`, `--symbol`, `--mode`, `--selector`, `--search [--path]`, `--changed`, `--diff`, `--glossary [LANG…]`). Nur passende Abschnitte lesen, Großdateien nie ganz ausgeben, Logs kürzen, Gelesenes wiederverwenden; am Ende `git status --short`.
 - **2-Versuche-Regel & Kompakt-Bericht:** Nach 2 Fehlversuchen innehalten, Ursache prüfen oder rückfragen. Abschlussberichte knapp halten, ohne Datei-/Artifact-Inhalte zu wiederholen.
+- Architekturgründe (nur bei Bedarf): [DECISIONS.md](DECISIONS.md). Projekt-Skills (on-demand, `.agents/skills/` / `.claude/skills/`): `new-exercise-mode`, `batch-translate`, `a11y-acceptance`, `release-lauscher`.
 - Regeln per `python3 scripts/context.py --rules PFAD…` / `--topic NAME…` (`--topics`). In `app.js`/`js/navigation.js` ggf. `ui-design`, `audio`, `native-apps`, `data-storage`, `pwa-deploy` prüfen:
   - `architecture` (Dateikarte); `exercise-modes` + `exercise-{moments,tablature,sing-audio,rhythm-dictation}` (Übungen/Hausaufgaben; neue Modi + `architecture`); `learning-paths` (Tagesrunde/Lernpfade).
   - `ui-design` (A11y/Wegweiser): `#viewExercise` scrollt nie; `:hover` nur `@media (hover: hover)`.
