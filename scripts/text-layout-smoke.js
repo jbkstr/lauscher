@@ -595,6 +595,16 @@
       w.renderPathDayEnd();
       w.setModalVisibility("pathDayEnd");
     });
+    // Hörhilfe: Vergleich, Aufgabe, danebengelegen und richtig nach der letzten Aufgabe
+    const listeningAid = (id, aid) => modal(`listening-aid:${id}`, "modals", "listeningAidBackdrop", () => {
+      B.state.listeningAid = { ex: null, spot: null, baseMidi: 60, rootMidi: 60, index: 0, quality: "minor", answer: null, sound: null, status: "", ...aid };
+      w.renderListeningAid(B.state.listeningAid);
+      w.setModalVisibility("listeningAid");
+    });
+    listeningAid("compare", { phase: "compare", status: w.tr("Zuerst Dur, dann Moll.", "First major, then minor.") });
+    listeningAid("task", { phase: "task", index: 1 });
+    listeningAid("missed", { phase: "answered", index: 1, answer: "major" });
+    listeningAid("done", { phase: "answered", index: 3, answer: "minor" });
     modal("daily-round:encore", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "majorMinor");

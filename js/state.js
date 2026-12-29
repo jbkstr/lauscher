@@ -17,6 +17,9 @@ class AppState {
     this.exerciseReturnView = "home";
     this.pathDayEndShown = false; // nur bis zum nächsten App-Start
     this.pathDayEnd = null;
+    this.listeningAidShown = false; // Hörhilfe (js/listening-aid.js), nur bis zum nächsten App-Start
+    this.listeningAidLog = [];      // letzte Aufgaben im Dur/Moll-Einstieg: true = zuerst verwechselt
+    this.listeningAid = null;
     this.pathNextHint = null; // „Schritt geschafft“ mit „Weiter“, siehe repeatLearningPathNextHint
 
     const initialVisual = loadVisualPrefs();

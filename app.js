@@ -1621,6 +1621,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initAchievementsSystem();
   }
   initHearingComparison();
+  initListeningAid();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
   initPracticeStats();
   if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();

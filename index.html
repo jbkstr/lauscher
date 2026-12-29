@@ -690,7 +690,7 @@
           <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
 
-        <!-- Gerade knifflig: stärkstes Verwechslungs-Paar, startet den Vergleichs-Drill (js/practice-insights.js) -->
+        <!-- Gerade knifflig: stärkstes Verwechslungs-Paar, startet den Vergleichs-Drill (js/practice-insights.js), für Dur/Moll zuerst die Hörhilfe -->
         <button id="homeTrickyHint" type="button" class="home-tricky-row hidden">
           <span class="home-tricky-text">
             <span id="homeTrickyContext" class="home-tricky-context"></span>
@@ -4129,6 +4129,41 @@
     </div>
   </div>
 
+  <!-- Hörhilfe für Dur und Moll nach wiederholten Verwechslungen (js/listening-aid.js) -->
+  <div id="listeningAidBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true"
+       aria-labelledby="listeningAidTitle" aria-describedby="listeningAidMessage">
+    <div class="modal-dialog hearing-comparison-dialog">
+      <div class="modal-header">
+        <h3 id="listeningAidTitle"></h3>
+        <button id="listeningAidClose" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body hearing-comparison-body">
+        <div id="listeningAidStatus" role="status" aria-atomic="true" tabindex="-1">
+          <p id="listeningAidHeading" class="daily-round-headline"></p>
+          <div id="listeningAidReveal" class="hc-reveal hidden">
+            <div class="hc-reveal-row"><span id="listeningAidRevealLabel" class="hc-reveal-label"></span><span id="listeningAidRevealValue" class="hc-reveal-val"></span></div>
+          </div>
+          <p id="listeningAidMessage" class="daily-round-intro"></p>
+        </div>
+        <div id="listeningAidChoices" class="encore-options hidden">
+          <button type="button" class="opt-btn" id="listeningAidMajor"></button>
+          <button type="button" class="opt-btn" id="listeningAidMinor"></button>
+        </div>
+        <div id="listeningAidCompare" class="hc-compare">
+          <div class="encore-options">
+            <button type="button" class="opt-btn" id="listeningAidPlayMajor"></button>
+            <button type="button" class="opt-btn" id="listeningAidPlayMinor"></button>
+          </div>
+          <button type="button" class="btn-secondary-action" id="listeningAidDifference"></button>
+        </div>
+        <button type="button" class="btn-secondary-action hidden" id="listeningAidAgain"></button>
+        <p id="listeningAidSound" class="hc-compare-status" role="status"></p>
+        <button type="button" class="btn-primary-action" id="listeningAidNext"></button>
+        <button type="button" class="btn-secondary-action" id="listeningAidPractice"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Freischalt-Moment: neues Bonus-Theme (Texte setzt js/achievements.js) -->
   <div id="themeUnlockBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="themeUnlockName">
     <div class="modal-dialog theme-unlock-dialog">
@@ -5234,6 +5269,7 @@
   <script type="text/plain" data-lazy-module="exam-review" data-lazy-src="js/exam-review.js"></script>
   <script src="js/hearing-comparison.js"></script>
   <script src="js/practice-insights.js"></script>
+  <script src="js/listening-aid.js"></script>
   <script src="js/musical-encore.js"></script>
   <script src="js/closing-music-score.js"></script>
   <script src="js/closing-music-performance.js"></script>

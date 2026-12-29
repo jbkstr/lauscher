@@ -37,6 +37,8 @@ function getOpenModalName() {
   if (breakModal && !breakModal.classList.contains("modal-hidden")) return "break";
   const pathDayEnd = document.getElementById("pathDayEndBackdrop");
   if (pathDayEnd && !pathDayEnd.classList.contains("modal-hidden")) return "pathDayEnd";
+  const listeningAid = document.getElementById("listeningAidBackdrop");
+  if (listeningAid && !listeningAid.classList.contains("modal-hidden")) return "listeningAid";
   const themeUnlock = document.getElementById("themeUnlockBackdrop");
   if (themeUnlock && !themeUnlock.classList.contains("modal-hidden")) return "themeUnlock";
   const hwShare = document.getElementById("homeworkShareBackdrop");
@@ -1092,6 +1094,7 @@ const MODAL_BACKDROP_IDS = {
   about: "aboutBackdrop",
   break: "breakReminderBackdrop",
   pathDayEnd: "pathDayEndBackdrop",
+  listeningAid: "listeningAidBackdrop",
   themeUnlock: "themeUnlockBackdrop",
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
@@ -1298,6 +1301,7 @@ function setModalVisibility(modalName) {
   document.getElementById("aboutBackdrop")?.classList.toggle("modal-hidden", modalName !== "about");
   document.getElementById("themeUnlockBackdrop")?.classList.toggle("modal-hidden", modalName !== "themeUnlock");
   document.getElementById("pathDayEndBackdrop")?.classList.toggle("modal-hidden", modalName !== "pathDayEnd");
+  document.getElementById("listeningAidBackdrop")?.classList.toggle("modal-hidden", modalName !== "listeningAid");
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
   document.getElementById("settingsReceiveBackdrop")?.classList.toggle("modal-hidden", modalName !== "settingsReceive");
@@ -1355,8 +1359,10 @@ function setModalVisibility(modalName) {
   }
   const leavingThemeUnlock = _modalA11yOpenName === "themeUnlock" && modalName !== "themeUnlock";
   const leavingPathDayEnd = _modalA11yOpenName === "pathDayEnd" && modalName !== "pathDayEnd";
+  const leavingListeningAid = _modalA11yOpenName === "listeningAid" && modalName !== "listeningAid";
   syncModalAccessibility(modalName);
   if (leavingPathDayEnd) resumeAfterPathDayEnd();
+  if (leavingListeningAid) leaveListeningAid();
   if (leavingThemeUnlock && !modalName) repeatLearningPathNextHint();
 }
 
@@ -1715,7 +1721,8 @@ function applyHistorySnapshot(snapshot) {
     // Vorwärts im Browserverlauf darf einen verworfenen Durchgang nicht wieder öffnen.
     const expiredComparison = snapshot.modal === "hearingComparison" && !isHearingComparisonActive();
     const expiredDayEnd = snapshot.modal === "pathDayEnd" && !state.pathDayEnd;
-    setModalVisibility(expiredComparison || expiredDayEnd ? null : snapshot.modal || null);
+    const expiredAid = snapshot.modal === "listeningAid" && !state.listeningAid;
+    setModalVisibility(expiredComparison || expiredDayEnd || expiredAid ? null : snapshot.modal || null);
   } finally {
     appHistoryState.isApplying = false;
   }

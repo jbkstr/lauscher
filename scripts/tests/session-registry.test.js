@@ -219,6 +219,7 @@ module.exports = (t) => {
     const byId = new Map(entries.map((e) => [e.id, e]));
     const expectedIds = [
       "hearing-comparison",
+      "listening-aid",
       "musical-encore",
       "closing-music",
       "listening-pause",
@@ -257,7 +258,7 @@ module.exports = (t) => {
 
     // Alle PWA-blockierenden Sitzungen liefern isActive-Funktion
     const expectedPwaBlockers = [
-      "hearing-comparison", "musical-encore", "closing-music", "listening-pause",
+      "hearing-comparison", "listening-aid", "musical-encore", "closing-music", "listening-pause",
       "playback", "studio-mix", "metronome", "rhythm-wheel", "warmup",
       "tuner", "drone", "sing-match", "listen-only", "tutorial"
     ];
