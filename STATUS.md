@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- Claude 2 · Neue Übung „Welcher Akkord passt?“ (Kadenzen, vier Stufen) auf Zweig `claude/project-thread-ma44gj`. DE+EN fertig, offen sind Freigabe, 19 Sprachen und das Anhören am Gerät.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

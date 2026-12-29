@@ -112,6 +112,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>Weitere Übungen</h3>
       <ul class="article-steps-list">
         <li><strong>Schluss und Akkorde:</strong> Nach der Tonika hörst du den Schluss. Bestimme erst die Schlussart, dann die Akkorde.</li>
+        <li><strong>Welcher Akkord passt?</strong> Höre eine kurze Melodie und wähle zu jedem Takt einen Begleitakkord. „Abspielen“ nimmt deine Akkorde mit. Oft passen mehrere, nach dem Prüfen kannst du eine andere Begleitung anhören.</li>
         <li><strong>Jazzverbindungen:</strong> Höre die Tonika und dann die Folge. Trage die fehlenden Akkorde ein, von <code>ii–V–I</code> bis zur Tritonussubstitution.</li>
         <li><strong>Akkordfolgen-Diktat:</strong> Notiere vierstimmige Akkordfolgen. Am Anfang genügen die Symbole, später kommen Stellung, Bass und Oberstimme dazu.</li>
       </ul>
@@ -163,6 +164,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "cadence", {
       <h3>More exercises</h3>
       <ul class="article-steps-list">
         <li><strong>Endings and chords:</strong> You hear the tonic, then the ending. Name the cadence type first, then the chords.</li>
+        <li><strong>Which chord fits?</strong> Listen to a short melody and choose a chord for each bar. “Play” includes the chords you have chosen. Often more than one fits, and after checking you can listen to another accompaniment.</li>
         <li><strong>Jazz progressions:</strong> Listen to the tonic, then the progression. Fill in the missing chords, from <code>ii–V–I</code> to the tritone substitution.</li>
         <li><strong>Chord Progression Dictation:</strong> Notate four-part chord progressions. At first the symbols are enough, later you add inversion, bass and soprano.</li>
       </ul>

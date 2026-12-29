@@ -329,6 +329,7 @@ function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null, i
           notes: chord.midis.map(midiToNote), bass: chord.bassMidi == null ? null : midiToNote(chord.bassMidi),
           chordIndex: i,
           ...(Number.isFinite(chord.velocity) ? { velocity: chord.velocity } : {}),
+          ...(Number.isFinite(chord.level) ? { level: chord.level } : {}),
           ...(chord.legato !== undefined ? { legato: chord.legato } : {})
         }];
       }).sort((a, b) => a.start - b.start);
@@ -478,6 +479,7 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
     } else if (step.swung) {
       playOpts.velocity = step.swingPos === "short" ? 0.92 : 0.86;
     }
+    if (Number.isFinite(step.level)) playOpts.level = step.level;
     if (step.articulation === "staccato") playOpts.staccato = true;
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== id || !state.isPlaying) return;

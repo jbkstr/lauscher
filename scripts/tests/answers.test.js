@@ -286,6 +286,17 @@ module.exports = (t) => {
         }
       };
     }
+    if (type === "melody-chords") {
+      const fill = pick => {
+        ex.draft = ex.degrees.map((d, i) => (ex.given[i] ? d : pick(d, i)));
+        sb.finishMelodyChords(ex);
+      };
+      return {
+        name: type,
+        async correct() { fill(d => d); },
+        async wrong() { fill((d, i) => ex.pool.find(key => !ex.fits[i].includes(key)) || d); }
+      };
+    }
     if (type === "jazz-phrases") {
       return {
         name: type,

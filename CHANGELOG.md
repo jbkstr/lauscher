@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “Which chord fits?” in Cadences: listen to a four-bar melody and choose a chord for each bar. Often more than one is right, and all of them count. Play always includes the chords you have already chosen, so you can hear how they fit before you check. If one doesn’t, Lauscher names the notes that are not in it, and once you are done you can listen to another accompaniment. Four levels go from two chords in major to five chords and minor.
 - “Writing scales” in Reading Music: eight notes are already on the staff, and you add the sharps and flats that turn them into the scale you’re asked for. Listen to your draft at any time before you check it. If a note is wrong, Lauscher names the step it should be, such as “A semitone comes after D”. Six levels cover major, natural minor, harmonic and melodic minor (ascending and descending), the church modes and the bass clef.
 - Compare major and minor in the Piano Guide: switch a chord from major to minor or back, then flip between “Before” and “Now” in the same position. A diamond marks the note that changed on the key, in the note list and on the staff, and a short sentence says which notes stayed. Switching between major and minor now also keeps the chosen inversion.
 - “First Year on an Instrument” now offers the voluntary major/minor comparison from “Songs by Ear” if you keep mixing the two up, and its listening steps tell you when only a second day of practice is missing for the checkmark.

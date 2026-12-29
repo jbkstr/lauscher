@@ -30,6 +30,7 @@ paths:
   - "js/jazz-phrases.js"
   - "js/jazz-progressions.js"
   - "js/jazz-voicings.js"
+  - "js/melody-chords.js"
   - "js/modulation.js"
   - "js/phrase-listening.js"
   - "js/voice-listening.js"

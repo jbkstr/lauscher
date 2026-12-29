@@ -3178,6 +3178,20 @@
 .jazz-positions .cd-pos-card.is-selected .cd-pos-num {
   text-decoration: underline;
 }
+/* Welcher Akkord passt? · Stufe klein unter dem Akkordnamen */
+.mc-degree {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--raccoon-muted);
+}
+.cd-segment-btn.mc-choice {
+  flex-direction: column;
+  gap: 1px;
+}
+.cd-segment-btn[aria-pressed="true"] .mc-degree {
+  color: inherit;
+}
 @media (orientation: landscape) and (max-height: 480px) {
   #viewExercise > .bottom-dock:has(.jazz-entry) {
     display: grid;

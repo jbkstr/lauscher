@@ -188,7 +188,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   cadence: {
     "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle",
     modulation: "type-pendulum", "major-endings": "type-cadence-ending", "minor-endings": "type-cadence-ending",
-    "aural-cadence": "type-stack2", "jazz-progressions": "type-stack2", "cadence-dictation": "type-dictation"
+    "aural-cadence": "type-stack2", "jazz-progressions": "type-stack2", "melody-chords": "type-melody-chords", "cadence-dictation": "type-dictation"
   },
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
@@ -598,6 +598,11 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     renderJazzProgressionLevels(container);
     return;
   }
+  if (activeSection === "melody-chords") {
+    state.activeCategorySectionTitle = getLocalizedMixModeLabel(activeSection);
+    renderMelodyChordsLevels(container);
+    return;
+  }
   if (activeSection === "cadence-dictation") {
     const title = getLocalizedMixModeLabel("cadence-dictation");
     state.activeCategorySectionTitle = title;
@@ -616,6 +621,11 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("modulation").levels.length })
     });
     menuItems.push(auralSection("aural-cadence"));
+    menuItems.push({
+      id: "melody-chords", title: getLocalizedMixModeLabel("melody-chords"), desc: melodyChordsHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("melody-chords").levels.length }),
+      isBeginner: false
+    });
     menuItems.push({
       id: "jazz-progressions", title: getLocalizedMixModeLabel("jazz-progressions"),
       desc: jazzProgressionHint(),
