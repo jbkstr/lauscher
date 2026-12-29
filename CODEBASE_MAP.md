@@ -77,14 +77,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L6012–6302` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L6303–6476` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (8133 Zeilen)
+## `css/account-categories-hubs.css` (8128 Zeilen)
 
 - `L2–2516` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
 - `L2517–3590` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
 - `L3591–4664` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
-- `L4665–5152` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L5153–6863` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L6864–8133` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L4665–5147` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+- `L5148–6858` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L6859–8128` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/tablature.css` (935 Zeilen)
 
@@ -253,7 +253,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/practice-mix.js`** (1198 Z.): `applyFullExerciseConfigToState` (L45), `getExerciseModeLocalizedName` (L130), `saveExerciseToProfile` (L259), `applyPracticeMixStepSettings` (L370), `stopPracticeMixTicker` (L397), `startPracticeMixTicker` (L412), `startPracticeMix` (L509)
 - **`js/learning-paths.js`** (1883 Z.): `startHomePractice` (L1165), `stopActiveLearningPath` (L1186), `renderPathDayEnd` (L1329), `noteLearningPathNodeResult` (L1398), `buildLearningPathTile` (L1443), `renderWelcomePathChoices` (L1489), `buildLearningPathProgressBar` (L1521)
 - **`js/path-check.js`** (264 Z.): `savePathCheckResult` (L46), `notePathCheckPractice` (L59), `buildPathCheckSteps` (L90), `startPathCheck` (L107), `buildPathCheckEntryHtml` (L177), `closePathCheckResult` (L196), `renderPathCheckResult` (L216)
-- **`js/path-marks.js`** (146 Z.): `buildPathMarksRowHtml` (L14), `buildPathMarksDots` (L26), `buildPathMarksDaysHtml` (L41), `buildPathMarksRow` (L60), `renderPathMarks` (L73), `openPathMarks` (L136), `initPathMarks` (L141)
+- **`js/path-marks.js`** (150 Z.): `buildPathMarksRowHtml` (L14), `buildPathMarksDots` (L26), `buildPathMarksDaysHtml` (L41), `buildPathMarksRow` (L60), `renderPathMarks` (L73), `openPathMarks` (L140), `initPathMarks` (L145)
 - **`js/reminders.js`** (1093 Z.): `noteReminderPracticeToday` (L256), `buildReminderFirstMessages` (L317), `buildReminderNextDayMessages` (L331), `buildReminderExamMessage` (L346), `buildReminderRefreshMessage` (L355), `buildReminderComebackMessages` (L364), `buildReminderFarewellMessage` (L378)
 - **`js/android-widgets.js`** (755 Z.): `buildWidgetPaletteFromTokens` (L204), `buildAndroidWidgetThemePalettes` (L253), `buildWidgetContinueSection` (L278), `buildWidgetLearningPathSection` (L319), `buildWidgetDailyRoundSection` (L358), `buildWidgetTrickySection` (L399), `buildWidgetOverviewSection` (L424)
 - **`js/homework.js`** (1313 Z.): `generateQrMatrix` (L282), `renderQrCodeSvg` (L389), `buildHomeworkPayloadFromCurrentExercise` (L471), `buildHomeworkPayloadFromMix` (L511), `buildHomeworkPayloadFromSavedExercise` (L523), `buildHomeworkShareUrl` (L679), `applyHomeworkConfigAndLaunch` (L813)

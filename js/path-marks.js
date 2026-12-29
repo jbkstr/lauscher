@@ -87,7 +87,7 @@ function renderPathMarks() {
   const others = [
     kinds.has("exam") ? buildPathMarksRow({
       tile: "t-peach", icon: LEARNING_PATH_ICONS.exam, title: tr("Prüfung", "Exam"),
-      sub: tf("bestanden ab {n} %", "passed from {n} %", { n: EXAM_PASS_PERCENT }),
+      sub: tf("bestanden ab {n} %", "passed from {n} %", { n: EXAM_PASS_PERCENT }),
       visual: `<span class="pm-meter" aria-hidden="true"><span style="width: ${EXAM_PASS_PERCENT}%"></span></span>`
     }) : "",
     kinds.has("article") ? buildPathMarksRow({
@@ -118,7 +118,11 @@ function renderPathMarks() {
       ${html}
     </section>`;
 
-  body.innerHTML = section(tr("Übungen", "Exercises"), `
+  // Der Phrasen-Schlüssel „Übungen“ heißt in diesen Sprachen wie der Reiter („Startseite“)
+  const exercisesTitle = tr("Übungen", "Exercises", {
+    fr: "Exercices", es: "Ejercicios", it: "Esercizi", pl: "Ćwiczenia", uk: "Вправи", ur: "مشقیں"
+  });
+  body.innerHTML = section(exercisesTitle, `
       <div class="pm-card pm-practice">
         ${buildPathMarksDaysHtml()}
         <p class="pm-need">${escapeHtml(tr("Das brauchst du mindestens:", "What you need at least:"))}</p>

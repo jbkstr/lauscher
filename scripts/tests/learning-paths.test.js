@@ -1247,7 +1247,7 @@ module.exports = t => {
     const html = show("theory-ear-1");
     assert.match(html, /<strong>20<\/strong>.*<strong>2<\/strong>.*<strong>17<\/strong>/s);
     assert.match(html, /solange 15 der letzten 20/);
-    assert.match(html, /bestanden ab 80 %/);
+    assert.match(html, /bestanden ab 80\u00a0%/);
     assert.match(html, /Wissensartikel/);
     assert.match(html, /Kurztest/);
     assert.doesNotMatch(show("entrance-ear"), /Wissensartikel/);
