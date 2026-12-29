@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- A friendly return after a longer break: if you haven’t practiced for a week or more, Lauschebär welcomes you back once on the home screen and offers three easy tasks from a level you already know. There is nothing to catch up on, and the length of the break is never mentioned.
 - “Which chord fits?” in Cadences: listen to a four-bar melody and choose a chord for each bar. Often more than one is right, and all of them count. Play always includes the chords you have already chosen, so you can hear how they fit before you check. If one doesn’t, Lauscher names the notes that are not in it, and once you are done you can listen to another accompaniment. Four levels go from two chords in major to five chords and minor.
 - Your first sound comes before the first question: right after choosing a language, Lauscher plays two notes and asks whether they go up or down. Afterwards you can compare both directions. You can skip it, and nothing is scored or stored.
 - “Writing scales” in Reading Music: eight notes are already on the staff, and you add the sharps and flats that turn them into the scale you’re asked for. Listen to your draft at any time before you check it. If a note is wrong, Lauscher names the step it should be, such as “A semitone comes after D”. Six levels cover major, natural minor, harmonic and melodic minor (ascending and descending), the church modes and the bass clef.

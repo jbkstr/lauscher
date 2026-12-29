@@ -482,6 +482,34 @@
         } });
     }
 
+    // Nach einer langen Pause: Begrüßung und „Drei leichte Aufgaben“ (js/home-return.js), danach ihr Rückblick
+    const withReturn = (id, group, fn) => screens.push({ id, group,
+      async open() {
+        const { profile } = B.state;
+        this._prev = { levelStats: profile.levelStats, hasPracticed: profile.hasPracticed, achievements: profile.achievements, choice: w.getPracticeStatsChoice() };
+        const lastDay = w.getLevelStatsDay() - 12;
+        profile.levelStats = { "interval-melodic:1": [20, 0xFFFFF, lastDay, 2, 1, 0, 0, 0] };
+        profile.hasPracticed = true;
+        profile.achievements = w.createDefaultAchievementsData();
+        w.forgetPracticeStatsChoice();
+        w.switchView("home");
+        w.renderHomeProfileGreeting();
+        return fn();
+      },
+      cleanup() {
+        if (!this._prev) return;
+        const { choice, ...profile } = this._prev;
+        Object.assign(B.state.profile, profile);
+        if (choice) w.storePracticeStatsChoice(choice === "on");
+        w.setModalVisibility(null);
+        w.renderHomeProfileGreeting();
+      } });
+    withReturn("home:return", "main", () => shellRoots(d));
+    withReturn("home:return-summary", "modals", () => {
+      w.openDailyRoundSummary({ completed: true, isReturn: true, done: 3, firstTry: 2, notes: [] });
+      return modalRoots(d, "dailyRoundBackdrop");
+    });
+
     // Freiwillige Übungsstatistik: Startseiten-Hinweis, Konto und Einstellungen mit bisherigen Daten, Lade-Fenster mit Schalter
     const withPracticeStats = (id, group, { choice, stats }, fn) => screens.push({ id, group,
       async open() {

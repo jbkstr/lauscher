@@ -689,6 +689,16 @@
 
         <!-- Weiterüben, Tagesrunde & „Gerade knifflig“ als eine gruppierte Karte (Zeilen mit Trennlinie) -->
         <div class="home-action-group">
+        <!-- Nach einer langen Pause: drei leichte Aufgaben zum Ankommen (js/home-return.js) -->
+        <button id="homeReturnBtn" type="button" class="home-daily-row home-return-row hidden">
+          <span class="home-daily-icon" aria-hidden="true"><svg data-icon="eighth-note"></svg></span>
+          <span class="home-daily-text">
+            <span class="home-daily-title" data-i18n="home.returnTitle">Drei leichte Aufgaben</span>
+            <span id="homeReturnSub" class="home-daily-sub"></span>
+          </span>
+          <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
+
         <!-- Weiterüben: zuletzt geübte Übung (bzw. Einstieg für neue Nutzer), Text füllt state.updateQuickStartLabel() -->
         <button id="quickStartBtn" type="button" class="home-continue-row">
           <span class="home-continue-text">
@@ -5399,6 +5409,7 @@
   <script src="js/path-check.js"></script>
   <script src="js/path-marks.js"></script>
   <script src="js/reminders.js"></script>
+  <script src="js/home-return.js"></script>
   <script src="js/android-widgets.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>
