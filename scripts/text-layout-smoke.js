@@ -400,10 +400,10 @@
       w.setKnowledgeTab(tab);
     }));
     // Wissens-Seiten aus den Kacheln des Hubs sammeln (alle Reiter)
+    const articles = new Set();
     try {
       w.switchView("knowledge");
       const refs = new Set();
-      const articles = new Set();
       B.knowledgeTabs.forEach((tab) => {
         w.setKnowledgeTab(tab);
         d.querySelectorAll("#viewKnowledge [data-open-ref]").forEach((el) => el.dataset.openRef && refs.add(el.dataset.openRef));
@@ -414,6 +414,8 @@
       // Aus einem Lernpfad geöffnet: zusätzliche Karte „Als Nächstes“ am Artikelende
       view("knowledge-path-article", "knowledge-detail", () => w.openKnowledgeArticle("art-song-tricks", { pathId: "songs-by-ear" }));
     } catch (e) { /* Wissens-Hub nicht verfügbar */ }
+    // Ohne Artikelliste blieben alle Artikel still ungeprüft, das muss als Fehler auffallen
+    if (!articles.size) view("knowledge-article:fehlt", "knowledge-detail", () => { throw new Error("Keine Wissensartikel im Hub gefunden"); });
 
     B.categories.forEach((cat) => {
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
@@ -1828,6 +1830,8 @@
             const kt0 = Date.now();
             while (Date.now() - kt0 < 8000 && !B.knowledgeLoaded("de")) await sleep(60);
           }
+          // Die Kacheln des Wissens-Hubs entstehen erst mit dem nachgeladenen Modul
+          await w.ensureLazyModuleLoaded?.("knowledge-ui");
           screens = buildScreens(w, opts);
           report.plan = { langs, groups: [...new Set(screens.map((s) => s.group))], viewports: opts.viewports.map((v) => v.join("×")), screens: screens.map((s) => s.id) };
           report.total = opts.viewports.length * langs.length * screens.length;

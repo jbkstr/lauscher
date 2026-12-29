@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 29.12.2026, Claude 1 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Claude 1 | 17 Darstellungsfehler auf schmalen Handys behoben (Instrumentennamen, Japanisch, Koreanisch, Arabisch, Urdu, Klavierbegleitung). Die Textprüfung misst die Wissensartikel wieder mit. | [205](https://github.com/jbkstr/lauscher/pull/205) |
 | 29.12.2026 | Claude 2 | Neue Übung „Welcher Akkord passt?“ unter Kadenzen: Melodie hören und Begleitakkorde wählen, vier Stufen, mehrere Lösungen gelten (21 Sprachen). | [202](https://github.com/jbkstr/lauscher/pull/202) |
 | 29.12.2026 | Claude 2 | Einführung mit erstem Klang vor den Fragen: zwei Töne, „nach oben oder nach unten?“, danach Vergleich beider Richtungen (21 Sprachen). | [204](https://github.com/jbkstr/lauscher/pull/204) |
 | 29.12.2026 | Claude 2 | „Nur hören“ ohne Blick aufs Display: Die Lösung klingt nach der Denkpause, der Bildschirm bleibt bis zu eine Stunde an. Keine neuen Texte. | [203](https://github.com/jbkstr/lauscher/pull/203) |
 | 29.12.2026 | Codex | Neutrale Taktkarten, Abstände im Mix- und Farbeditor und Einrückung der Wissenslisten wiederhergestellt. Rhythmus-Rad mit sichtbarem Text im zugänglichen Namen und Schutz gegen Tastenwiederholung. | [201](https://github.com/jbkstr/lauscher/pull/201) |
-| 29.12.2026 | Claude 2 | Neue Übung „Tonleitern bilden“ unter Notation mit sechs Stufen, vom Dur bis zu Kirchentonarten und Bassschlüssel (21 Sprachen). | [200](https://github.com/jbkstr/lauscher/pull/200) |
 
 ## Gerade in Arbeit
 

@@ -29,6 +29,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Consolidated overlapping CSS layers across exercises, warmup, mixer, exams, account, settings, categories, knowledge, and tools (−2,345 lines) without changing visual appearance, themes, landscape layout, or accessibility.
 
 **Fixed**
+- On narrow phones, long instrument names in the range comparison no longer break in the middle of a word. The name now sits above its bar, so the bars are wider and easier to compare, too.
+- In the piano accompaniment article, the labels for the right and left hand no longer break in the middle of a word in Spanish, Ukrainian and Greek.
+- In Japanese, labels in knowledge articles and exercise prompts no longer split katakana words across two lines.
+- In Arabic and Urdu, the second line on the studio answer tiles is no longer cut off at the bottom.
 - The Rhythm Wheel’s accessible name includes the visible center label. Holding Enter or Space no longer toggles playback repeatedly.
 - Restored neutral backgrounds on idle bar cards and the highlighted target in rhythm dictation.
 - Restored spacing in the mix and theme editors and list indentation in knowledge references, including right-to-left layouts.
