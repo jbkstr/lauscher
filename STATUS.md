@@ -10,18 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Claude 2 | Freundliche Rückkehr: Nach mindestens sieben Tagen Pause begrüßt Lauschebär einmal auf der Startseite und bietet drei leichte Aufgaben an (21 Sprachen, Profilschema 31). | [208](https://github.com/jbkstr/lauscher/pull/208) |
 | 29.12.2026 | Claude 1 | Groove bei „Puls und Echo“ setzt immer auf dem Schlag ein, „Welcher Akkord passt?“ wiederholt keine Melodie direkt, weniger Rechenzeit nach jeder gelösten Aufgabe. | [207](https://github.com/jbkstr/lauscher/pull/207) |
 | 29.12.2026 | Claude 1 | Logiktests hängen nicht mehr vom Startwert ab und laufen in 77 statt 102 s. | [206](https://github.com/jbkstr/lauscher/pull/206) |
 | 29.12.2026 | Claude 1 | 17 Darstellungsfehler auf schmalen Handys behoben (Instrumentennamen, Japanisch, Koreanisch, Arabisch, Urdu, Klavierbegleitung). Die Textprüfung misst die Wissensartikel wieder mit. | [205](https://github.com/jbkstr/lauscher/pull/205) |
 | 29.12.2026 | Claude 2 | Neue Übung „Welcher Akkord passt?“ unter Kadenzen: Melodie hören und Begleitakkorde wählen, vier Stufen, mehrere Lösungen gelten (21 Sprachen). | [202](https://github.com/jbkstr/lauscher/pull/202) |
-| 29.12.2026 | Claude 2 | Einführung mit erstem Klang vor den Fragen: zwei Töne, „nach oben oder nach unten?“, danach Vergleich beider Richtungen (21 Sprachen). | [204](https://github.com/jbkstr/lauscher/pull/204) |
 
 ## Gerade in Arbeit
 
-**Freundliche Rückkehr nach einer langen Pause** (Claude 2, Zweig `claude/project-thread-qoya5d`)
-
-- Fertig: Ab sieben Tagen ohne Übung begrüßt Lauschebär einmal auf der Startseite und bietet drei leichte Aufgaben aus einer vertrauten Stufe an (`js/home-return.js`, Profilschema 31, Deutsch und Englisch).
-- Fehlt: 19 Zielsprachen (5 Phrasen, `home.returnTitle`, „Zum Ankommen · {title}“), Pull Request nach Freigabe.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -36,6 +33,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 
 ## Offene Punkte
