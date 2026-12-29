@@ -1223,11 +1223,36 @@ module.exports = t => {
       const row = key => html.split('data-lp-step="').find(part => part.startsWith(`${key}"`));
       assert.match(row("solfege:1"), /, Erledigt</);
       assert.match(row("solfege:3"), /, Sitzt sicher</);
-      assert.match(html, /ist die niedrigere mit erledigt/);
+      assert.match(html, /data-lp-marks="1"/);
     } finally {
       sb.showAppToast = showAppToast;
       getLex("state").learningPathRun = null;
     }
+  });
+
+  t.test("Fenster „So bekommst du Häkchen“: Zahlen aus der Wertung, nur Schritt-Arten des Pfads", ctx => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const show = pathId => {
+      state.learningPathViewId = pathId;
+      sb.renderPathMarks();
+      return dom.el("pathMarksBody").innerHTML;
+    };
+    const days = sb.getPathMarksExampleDays();
+    const results = Array.from(days).flatMap(day => Array.from(day));
+    assert.equal(days.length, getLex("NODE_MASTERED_MIN_DAYS"));
+    assert.equal(results.length, getLex("LEVEL_STATS_WINDOW"));
+    assert.equal(results.filter(Boolean).length, getLex("NODE_MASTERED_MIN_FIRST_TRY"), "Das Beispiel erreicht das Häkchen gerade so");
+
+    const html = show("theory-ear-1");
+    assert.match(html, /<strong>20<\/strong>.*<strong>2<\/strong>.*<strong>17<\/strong>/s);
+    assert.match(html, /solange 15 der letzten 20/);
+    assert.match(html, /bestanden ab 80 %/);
+    assert.match(html, /Wissensartikel/);
+    assert.match(html, /Kurztest/);
+    assert.doesNotMatch(show("entrance-ear"), /Wissensartikel/);
+    state.settings.explorerMode = true;
+    assert.doesNotMatch(show("theory-ear-1"), /Kurztest/);
   });
 
   // Kurztest (js/path-check.js): Ablauf ohne echte Aufgaben, jede Antwort meldet sich wie im Übe-Mix
@@ -1531,7 +1556,7 @@ module.exports = t => {
     assert.match(sb.getLearningPathHeaderText(), /Etappe 3 • Optional$/);
   });
 
-  t.test("Pfad-Schritte sagen, was die Stufe übt, und die Häkchen-Regel nennt die echten Grenzen", ctx => {
+  t.test("Pfad-Schritte sagen, was die Stufe übt", ctx => {
     ctx.resetAppState();
     const bare = [];
     for (const path of getLex("LEARNING_PATHS")) {
@@ -1544,15 +1569,6 @@ module.exports = t => {
     assert.equal(sb.getLearningPathStepSub(practice("cadence", 4)), "Stufe 4 (Jazz & Tritonus)");
     assert.equal(sb.getLearningPathStepSub(practice("rhythm-groove", 1)), "Stufe 1 (Groove-Stile)");
     assert.equal(sb.getLearningPathStepSub(practice("sing-degree", 1)), "Stufe 1 (Do, Mi, Sol)");
-
-    const dom = ctx.dom();
-    sb.state = getLex("state");
-    getLex("state").learningPathViewId = "choir-fit";
-    sb.renderLearningPathDetailView();
-    const html = dom.el("pathDetailContent").innerHTML;
-    assert.match(html, /mindestens 20 Aufgaben an 2 verschiedenen Tagen, wenn von den letzten 20 mindestens 17 auf Anhieb/);
-    assert.match(html, /weniger als 15 von 20/);
-    assert.match(html, /ab 80\u00a0%/);
   });
 
   // ---------- Überführte Bestandstests (ehemals scripts/run-tests.js) ----------

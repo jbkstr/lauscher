@@ -37,6 +37,8 @@ function getOpenModalName() {
   if (breakModal && !breakModal.classList.contains("modal-hidden")) return "break";
   const pathDayEnd = document.getElementById("pathDayEndBackdrop");
   if (pathDayEnd && !pathDayEnd.classList.contains("modal-hidden")) return "pathDayEnd";
+  const pathMarks = document.getElementById("pathMarksBackdrop");
+  if (pathMarks && !pathMarks.classList.contains("modal-hidden")) return "pathMarks";
   const listeningAid = document.getElementById("listeningAidBackdrop");
   if (listeningAid && !listeningAid.classList.contains("modal-hidden")) return "listeningAid";
   const innerHearing = document.getElementById("innerHearingBackdrop");
@@ -1104,6 +1106,7 @@ const MODAL_BACKDROP_IDS = {
   about: "aboutBackdrop",
   break: "breakReminderBackdrop",
   pathDayEnd: "pathDayEndBackdrop",
+  pathMarks: "pathMarksBackdrop",
   listeningAid: "listeningAidBackdrop",
   innerHearing: "innerHearingBackdrop",
   themeUnlock: "themeUnlockBackdrop",
@@ -1312,6 +1315,7 @@ function setModalVisibility(modalName) {
   document.getElementById("aboutBackdrop")?.classList.toggle("modal-hidden", modalName !== "about");
   document.getElementById("themeUnlockBackdrop")?.classList.toggle("modal-hidden", modalName !== "themeUnlock");
   document.getElementById("pathDayEndBackdrop")?.classList.toggle("modal-hidden", modalName !== "pathDayEnd");
+  document.getElementById("pathMarksBackdrop")?.classList.toggle("modal-hidden", modalName !== "pathMarks");
   document.getElementById("listeningAidBackdrop")?.classList.toggle("modal-hidden", modalName !== "listeningAid");
   document.getElementById("innerHearingBackdrop")?.classList.toggle("modal-hidden", modalName !== "innerHearing");
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
@@ -1355,6 +1359,7 @@ function setModalVisibility(modalName) {
       renderTapLatencySettings();
     }
   }
+  if (modalName === "pathMarks") renderPathMarks();
   if (modalName === "about") {
     renderAboutModalContent();
   }

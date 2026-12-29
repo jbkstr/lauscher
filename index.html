@@ -4129,6 +4129,17 @@
     </div>
   </div>
 
+  <!-- „So bekommst du Häkchen“: wann ein Lernpfad-Schritt als geschafft zählt (js/path-marks.js) -->
+  <div id="pathMarksBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="pathMarksTitle">
+    <div class="modal-dialog path-marks-dialog">
+      <div class="modal-header">
+        <h3 id="pathMarksTitle"></h3>
+        <button id="closePathMarksBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div id="pathMarksBody" class="modal-body path-marks-body"></div>
+    </div>
+  </div>
+
   <!-- „Stell dir die Quinte vor“ (js/inner-hearing.js) -->
   <div id="innerHearingBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true"
        aria-labelledby="innerHearingTitle" aria-describedby="innerHearingMessage">
@@ -5341,6 +5352,7 @@
   <script src="js/practice-mix.js"></script>
   <script src="js/learning-paths.js"></script>
   <script src="js/path-check.js"></script>
+  <script src="js/path-marks.js"></script>
   <script src="js/reminders.js"></script>
   <script src="js/android-widgets.js"></script>
   <script src="js/homework.js"></script>

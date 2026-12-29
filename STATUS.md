@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- Claude 2, Zweig `claude/project-thread-wsulk3`: Lernpfade, Fenster „So bekommst du Häkchen“ statt Regeltext am Seitenende (`js/path-marks.js`). Fertig auf Deutsch und Englisch. Es fehlen die 19 übrigen Sprachen und das Ja des Nutzers zum PR.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

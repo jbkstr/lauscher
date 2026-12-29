@@ -51,6 +51,7 @@ JS_GROUPS = {
     "hearing-comparison-plan": ["modals", "paths", "account"],
     "hearing-comparison-storage": ["modals", "paths", "account"],
     "learning-paths": ["paths", "welcome", "main", "account"],
+    "path-marks": ["modals", "paths"],
     "homework": ["modals"],
     "settings-share": ["settings", "modals", "welcome"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
