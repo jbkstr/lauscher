@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Gemini · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 29.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Codex, Claude 2 | „Songs nach Gehör“ erklärt im Dur/Moll-Einstieg, wann für das Häkchen nur noch ein zweiter Übungstag fehlt, und bietet Aufhören, etwas anderes oder Weiterüben an (21 Sprachen). | [184](https://github.com/jbkstr/lauscher/pull/184) |
 | 29.12.2026 | Gemini | CSS-Schichten in 5 Paketen verhaltenskompatibel konsolidiert (Mixer & Prüfungen, Konto & Einstellungen, Kategorien/Wissen/Werkzeuge, Übungsbühne & Einsingen, Abschluss-Aufräumen; 47.646 → 45.301 Zeilen, −2.345 Zeilen, Kontrast- & A11y-Prüfungen grün, Native-Sync). | — |
 | 29.12.2026 | Gemini | `registerExerciseMode()`-Muster vollendet (`refreshLabels` + `resolveKey`, `syncHeader`, `tutorialMeta`, `handleDefaultAnswer`-Strategie-Helfer, `EXERCISE_TYPE_MODE_ALIASES`, Architektur-Wächter, Regeln & Native-Sync). | [182](https://github.com/jbkstr/lauscher/pull/182) |
 | 29.12.2026 | Gemini | Modulare Logik- und DSP-Tests ergänzt (`tuner.test.js`, `sing-match.test.js`, `exercises.test.js`, `audio-voices.test.js`, Ausbau `midi`/`profile`/`themes`) inkl. zweier Bugfixes in MIDI-Auswertung und Entdecker-Modus-Import; Voll- und Deep-Check grün. | [181](https://github.com/jbkstr/lauscher/pull/181) |
 | 28.12.2026 | Gemini | Generisches Lazy-Loading (`ensureLazyModuleLoaded` in `js/navigation.js`) für 14 große Module (~939 KB JS: `tutorial-recipes`, 10 Werkzeuge/Warmup, `knowledge-ui`, `custom-theme-editor`, `exam-review`), SW-Runtime-Vorwärmung, Mobile-Bundle & Native-Sync. | [180](https://github.com/jbkstr/lauscher/pull/180) |
-| 28.12.2026 | Gemini | Zentrale Audio-Session-Registry (`js/session-registry.js`, 23 Sitzungen) für Hintergrund-/Unterbrechungs-Stopp und PWA-Update-Sperre sowie gemeinsamer Outside-Dismiss-Helfer (`bindOutsideDismiss`) für Popovers und Menüs (inkl. Wächter, Tests & Native-Sync). | [179](https://github.com/jbkstr/lauscher/pull/179) |
 
 ## Gerade in Arbeit
 
@@ -26,7 +26,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 - [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
-- [ ] Kurztest unter einer Lernpfad-Etappe mit VoiceOver und TalkBack durchgehen, vom Textlink bis zur Ergebnisseite.
+- [ ] iPhone und Android: Kurztest unter einer Lernpfad-Etappe (vom Textlink bis zur Ergebnisseite) und Hinweis auf den zweiten Übungstag in „Songs nach Gehör“ mit VoiceOver und TalkBack durchgehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android: Shepard-Tonleiter aufwärts und abwärts über Kopfhörer und Lautsprecher anhören, besonders die Übergänge zwischen den Runden.
 - [ ] iPhone und Android: In „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band mit Kopfhörern und Lautsprecher anhören.

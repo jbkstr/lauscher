@@ -222,6 +222,10 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
   const streakRes = isListenOnly
     ? { count: state.streakState?.count || 0, isMilestone: false }
     : recordExerciseStreakSuccess(ex);
+  // Beim Tagesabschluss genügt neben dem Meilenstein der Serienzähler in der Kopfzeile.
+  if (streakRes.isMilestone && shouldOfferPathDayEnd() && !document.getElementById("appToast").classList.contains("hidden")) {
+    document.getElementById("stageStreakNotice").classList.add("hidden");
+  }
   setCentralStageMode("stage-playing");
   updateStageMascot("happy");
   if (!isListenOnly) {
@@ -249,6 +253,7 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
       startListenOnlyCycle();
       return;
     }
+    if (offerPathDayEnd(ex)) return;
     generateExercise();
     if (shouldAutoContinue) {
       playSequence();

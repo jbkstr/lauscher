@@ -35,6 +35,8 @@ function getOpenModalName() {
   if (about && !about.classList.contains("modal-hidden")) return "about";
   const breakModal = document.getElementById("breakReminderBackdrop");
   if (breakModal && !breakModal.classList.contains("modal-hidden")) return "break";
+  const pathDayEnd = document.getElementById("pathDayEndBackdrop");
+  if (pathDayEnd && !pathDayEnd.classList.contains("modal-hidden")) return "pathDayEnd";
   const themeUnlock = document.getElementById("themeUnlockBackdrop");
   if (themeUnlock && !themeUnlock.classList.contains("modal-hidden")) return "themeUnlock";
   const hwShare = document.getElementById("homeworkShareBackdrop");
@@ -1089,6 +1091,7 @@ const MODAL_BACKDROP_IDS = {
   settings: "settingsBackdrop",
   about: "aboutBackdrop",
   break: "breakReminderBackdrop",
+  pathDayEnd: "pathDayEndBackdrop",
   themeUnlock: "themeUnlockBackdrop",
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
@@ -1294,6 +1297,7 @@ function setModalVisibility(modalName) {
   document.getElementById("settingsBackdrop")?.classList.toggle("modal-hidden", modalName !== "settings");
   document.getElementById("aboutBackdrop")?.classList.toggle("modal-hidden", modalName !== "about");
   document.getElementById("themeUnlockBackdrop")?.classList.toggle("modal-hidden", modalName !== "themeUnlock");
+  document.getElementById("pathDayEndBackdrop")?.classList.toggle("modal-hidden", modalName !== "pathDayEnd");
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
   document.getElementById("settingsReceiveBackdrop")?.classList.toggle("modal-hidden", modalName !== "settingsReceive");
@@ -1349,7 +1353,9 @@ function setModalVisibility(modalName) {
       startBreakReminderTicker();
     }
   }
+  const leavingPathDayEnd = _modalA11yOpenName === "pathDayEnd" && modalName !== "pathDayEnd";
   syncModalAccessibility(modalName);
+  if (leavingPathDayEnd) resumeAfterPathDayEnd();
 }
 
 // Pillen-Fenster ([Fenster-ID, Pillen-ID]) – einzige Liste für Schließen, Android-„Zurück“, Escape und aria-expanded.
@@ -1706,7 +1712,8 @@ function applyHistorySnapshot(snapshot) {
 
     // Vorwärts im Browserverlauf darf einen verworfenen Durchgang nicht wieder öffnen.
     const expiredComparison = snapshot.modal === "hearingComparison" && !isHearingComparisonActive();
-    setModalVisibility(expiredComparison ? null : snapshot.modal || null);
+    const expiredDayEnd = snapshot.modal === "pathDayEnd" && !state.pathDayEnd;
+    setModalVisibility(expiredComparison || expiredDayEnd ? null : snapshot.modal || null);
   } finally {
     appHistoryState.isApplying = false;
   }
