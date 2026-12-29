@@ -65,6 +65,10 @@ const SUITES = {
     title: "Hörhilfe für Dur und Moll sowie Quarte und Quinte (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
     files: ["js/listening-aid.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/exercise-stage.js", "js/navigation.js"]
   },
+  "inner-hearing": {
+    title: "Stell dir die Quinte vor (Aufgabenplan, Ablauf, Klang, Abbruch, getrennte Wertung)",
+    files: ["js/inner-hearing.js", "js/categories-intervals.js", "js/navigation.js"]
+  },
   "ending-quiz": {
     title: "In der Zugabe selbst heraushören (Phrasen, Angebot, Ablauf, Rückkehr)",
     files: ["js/ending-quiz.js", "js/musical-encore.js", "js/daily-round.js", "js/learning-paths.js", "js/navigation.js"]

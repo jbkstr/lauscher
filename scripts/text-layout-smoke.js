@@ -600,6 +600,18 @@
       w.setModalVisibility("pathDayEnd");
     });
     // Hörhilfe: Vergleich, Aufgabe, danebengelegen und richtig nach der letzten Aufgabe
+    // „Stell dir die Quinte vor“ (js/inner-hearing.js), ohne Klang gestellt
+    const innerHearing = (id, task) => modal(`inner-hearing:${id}`, "modals", "innerHearingBackdrop", async () => {
+      await w.ensureLazyModulesLoaded(["inner-hearing"]);
+      B.state.innerHearing = { plan: [], rootMidi: 60, candidate: "M3", answer: null, isHeard: true, sound: null, problem: "", ...task };
+      w.renderInnerHearing();
+      w.setModalVisibility("innerHearing");
+    });
+    innerHearing("intro", { phase: "intro", index: 0 });
+    innerHearing("imagine", { phase: "imagine", index: 1 });
+    innerHearing("compare", { phase: "compare", index: 1 });
+    innerHearing("missed", { phase: "answered", index: 2, candidate: "m6", answer: true });
+    innerHearing("done", { phase: "answered", index: 6, candidate: "P5", answer: true });
     // Hörlektion der Intervalle (js/interval-lesson.js): Karte über der Übung, ohne Klang gestellt
     const intervalLesson = (id, step, data) => screens.push({ id: `interval-lesson:${id}`, group: "modals",
       async open() {

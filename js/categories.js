@@ -192,7 +192,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   },
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
-    "interval-drone": "type-drone", "intonation": "type-intonation", "interval-custom": "type-custom",
+    "interval-drone": "type-drone", "intonation": "type-intonation", "inner-hearing": "type-imagine", "interval-custom": "type-custom",
     "notation-intervals": "type-interval-read", "sing-interval": "type-mic", "midi-interval": "type-play"
   },
   chords: {
@@ -377,6 +377,11 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
   container.querySelectorAll("[data-open-cat-section]").forEach(btn => {
     btn.addEventListener("click", () => {
       const sectionId = btn.dataset.openCatSection;
+      const item = visibleItems.find(entry => entry.id === sectionId);
+      if (item?.onOpen) {
+        item.onOpen();
+        return;
+      }
       openCategoryPage(sectionId === "notation-intervals" ? "notation" : categoryKey, { sectionId });
     });
   });
