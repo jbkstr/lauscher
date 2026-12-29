@@ -2804,8 +2804,8 @@ const PRACTICE_LEVEL_KEYS = (() => {
 
 const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String(pc));
 
-// Akkordübungen mit wählbarem Grundton (state.settings.chordRoot). Standard "0" = C, im Einstieg „Dur oder Moll“
-// „Automatisch“ (getChordEntryRootKeys, js/generators.js). "C" = dort fest C.
+// Akkordübungen mit wählbarem Grundton (state.settings.chordRoot). Standard "0" = C, bei Akkorden aufwärts, abwärts und
+// gleichzeitig „Automatisch“ (getChordAutoRootKeys, js/generators.js). "C" = dort fest C.
 const CHORD_ROOT_FIXED_C = "C";
 const CHORD_ROOT_MODES = Object.freeze(["jazz-voicings", "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
 const RHYTHM_DICTATION_GUIDED_MODES = Object.freeze(["rhythm-dictation", "notation-rhythm-entry", "notation-melody-dictation"]);

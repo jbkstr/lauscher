@@ -25,6 +25,7 @@ module.exports = t => {
     engine.activeTimers = [];
     const spy = installAudioSpy(engine, { now: () => ctx.clock.now() });
     engine.getActiveChordStems = () => ["piano"];
+    state.profile.exerciseTutorials = false; // ein offenes Tutorial bliebe für die nächsten Tests aktiv
     sb.launchLearningPathStep("songs-by-ear", entryKey);
     state.settings.loop = false;
     state.settings.autoNextAfterCorrect = false;

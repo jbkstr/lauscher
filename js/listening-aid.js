@@ -31,7 +31,7 @@ const LISTENING_AIDS = Object.freeze({
   majorMinor: Object.freeze({
     scope: "chord-arp-up", keys: Object.freeze(["maj", "min"]), spotLevel: CHORD_ENTRY_LEVEL,
     steps: Object.freeze({ "songs-by-ear": [`chord-arp-up:${CHORD_ENTRY_LEVEL}`] }),
-    roots: () => getChordEntryAidRootKeys().map(key => HARMONIC_DATA.roots[key].midi),
+    roots: () => getChordAidRootKeys().map(key => HARMONIC_DATA.roots[key].midi),
     defaultRoot: () => HARMONIC_DATA.roots[resolveChordRootKey()].midi,
     label: key => formatHearingComparisonQuality(key === "maj" ? "major" : "minor"),
     title: () => tr("Dur und Moll vergleichen", "Compare major and minor"),
