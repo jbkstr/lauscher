@@ -772,6 +772,143 @@ module.exports = t => {
     assert.equal(sb.launchHomeFirstPathStep(), false);
   });
 
+  function setupHomeResume(ctx) {
+    const state = ctx.resetAppState();
+    const views = [];
+    sb.switchView = (view, options) => { views.push([view, state.exerciseReturnView, { ...options }]); state.currentView = view; };
+    sb.prepareAudioNonBlocking = () => {};
+    sb.setActiveLearningPathId("songs-by-ear");
+    state.profile.hasPracticed = true;
+    state.currentView = "home";
+    state.settings.mode = "chord-arp-up";
+    state.settings.chordDifficulty = getLex("CHORD_ENTRY_LEVEL");
+    state.learningPathRun = null;
+    return { state, views };
+  }
+
+  t.test("Weiterüben: offener Pfadschritt läuft am zweiten Tag im Pfad weiter und bietet „Weiter“ an", ctx => {
+    const { state, views } = setupHomeResume(ctx);
+    const today = sb.getLevelStatsDay();
+    state.profile.levelStats[entryKey] = [20, 0xfffff, today - 1, 1, 0];
+    const settings = JSON.stringify(state.settings);
+    sb.startHomePractice();
+    assert.deepEqual(views.at(-1), ["exercise", "home", {}]);
+    assert.deepEqual({ ...state.learningPathRun }, { pathId: "songs-by-ear", stepKey: entryKey });
+    assert.equal(JSON.stringify(state.settings), settings, "eigene Einstellungen bleiben");
+    assert.match(sb.getLearningPathHeaderText(), /Etappe 1 • 1\/4$/);
+    const messages = [];
+    sb.noteLevelChange = () => true;
+    sb.showAppToast = (msg, variant, ms, opts) => messages.push([msg, opts]);
+    sb.recordPracticeNodeResult(true);
+    assert.equal(messages[0][0], "Schritt geschafft");
+    messages[0][1].onAction();
+    assert.equal(state.learningPathRun.stepKey, "chord-arp-up:1");
+  });
+
+  t.test("Weiterüben: ohne Pfad, bei erledigten, freiwilligen und fremden Übungen wie bisher", ctx => {
+    const { state, views } = setupHomeResume(ctx);
+    const today = sb.getLevelStatsDay();
+    const start = () => { state.learningPathRun = null; sb.startHomePractice({ animate: false }); return state.learningPathRun; };
+    assert.equal(start()?.stepKey, entryKey, "auch vor dem ersten Ergebnis");
+    assert.deepEqual(views.at(-1), ["exercise", "home", { animate: false }]);
+    state.settings.chordDifficulty = 1;
+    assert.equal(start()?.stepKey, "chord-arp-up:1", "vorgezogener Pflichtschritt");
+    state.settings.chordDifficulty = 3;
+    assert.equal(start(), null, "Stufe außerhalb des Pfads");
+    state.settings.mode = "interval-melodic";
+    state.settings.intervalDifficulty = 1;
+    assert.equal(start(), null, "freiwilliger Schritt");
+    state.settings.mode = "chord-arp-up";
+    state.settings.chordDifficulty = getLex("CHORD_ENTRY_LEVEL");
+    for (const prop of ["exam", "dailyRound", "practiceMix"]) {
+      const prev = state[prop];
+      state[prop] = { active: true };
+      assert.equal(sb.resumeLearningPathRun(), false, prop);
+      state[prop] = prev;
+    }
+    state.profile.levelStats[entryKey] = [20, 0xfffff, today, 2, 1];
+    assert.equal(start(), null, "erledigter Schritt");
+    delete state.profile.levelStats[entryKey];
+    sb.setActiveLearningPathId("");
+    assert.equal(start(), null, "ohne Pfad");
+    assert.equal(views.at(-1)[0], "exercise");
+  });
+
+  t.test("Nächster Pfadschritt steht mit Stufe auf der Startseite und der Pfadseite", ctx => {
+    const { state } = setupHomeResume(ctx);
+    const dom = ctx.dom();
+    seedStep(state.profile, steps("songs-by-ear")[0]);
+    sb.renderHomeLearningPathRow();
+    assert.match(dom.el("homePathSub").textContent, /^Etappe 1 von 5 · Weiter: Akkord-Arpeggio .+ · Stufe\s1$/);
+    assert.ok(dom.el("homePathRow").getAttribute("aria-label").includes("Stufe\u00a01"));
+    state.learningPathViewId = "songs-by-ear";
+    sb.renderLearningPathDetailView();
+    assert.match(dom.el("pathDetailContent").innerHTML, /▶\sWeiter: [^<]*Stufe\s1<\/button>/);
+    // Aufeinanderfolgende Schritte heißen nie gleich
+    for (const path of getLex("LEARNING_PATHS")) {
+      const names = steps(path.id).map(step => sb.getLearningPathStepNextTitle(step));
+      names.forEach((name, i) => assert.notEqual(name, names[i + 1], path.id));
+    }
+  });
+
+  t.test("„Schritt geschafft“ kommt nach dem Theme-Fenster einmal wieder, aber nur im selben Schritt", ctx => {
+    const { state } = setupHomeResume(ctx);
+    const dom = ctx.dom();
+    const toast = dom.el("appToast");
+    const shown = [];
+    sb.showAppToast = (...args) => shown.push(["show", ...args]);
+    sb.queueAppToast = (...args) => shown.push(["queue", ...args]);
+    const finish = () => {
+      state.learningPathRun = { pathId: "songs-by-ear", stepKey: entryKey };
+      state.currentView = "exercise";
+      seedStep(state.profile, steps("songs-by-ear")[0]);
+      sb.noteLearningPathNodeResult(entryKey, false, true, true);
+      shown.length = 0;
+    };
+    finish();
+    toast.classList.remove("has-action");
+    sb.repeatLearningPathNextHint();
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown.length, 1);
+    assert.deepEqual([shown[0][0], shown[0][1], shown[0][4].actionLabel], ["queue", "Schritt geschafft", "Weiter"]);
+    finish();
+    toast.classList.add("has-action");
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown[0][0], "show", "noch sichtbar: Zeit beginnt neu");
+    finish();
+    state.learningPathRun.stepKey = "chord-arp-up:1";
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown.length, 0, "schon weitergegangen");
+    finish();
+    sb.clearLearningPathRun();
+    sb.repeatLearningPathNextHint();
+    assert.equal(shown.length, 0, "Übung verlassen");
+  });
+
+  t.test("Pflichtartikel aus dem Pfad: nächster Pflichtschritt vor der freiwilligen Übung", ctx => {
+    const { state } = setupHomeResume(ctx);
+    const songs = steps("songs-by-ear");
+    songs.slice(0, 3).forEach(step => seedStep(state.profile, step));
+    const opened = [];
+    sb.openKnowledgeArticle = (id, options) => opened.push([id, { ...options }]);
+    sb.launchLearningPathStep("songs-by-ear", "article:art-song-tricks");
+    assert.deepEqual(opened.pop(), ["art-song-tricks", { returnView: "path-detail", pathId: "songs-by-ear" }]);
+    seedStep(state.profile, songs[3]);
+    const next = sb.getArticleNextPathStep("songs-by-ear", "art-song-tricks");
+    assert.equal(next.stepKey, "article:art-4chords");
+    const html = sb.getPathNextCtaHtml(next);
+    assert.match(html, /Als Nächstes/);
+    assert.ok(html.includes("4-Akkorde"));
+    assert.equal(sb.getArticleNextPathStep(null, "art-song-tricks"), null, "aus dem Wissensbereich");
+    assert.equal(sb.getArticleNextPathStep("songs-by-ear", "art-jazz-phrasing"), null, "verlinkter anderer Artikel");
+    songs.forEach(step => seedStep(state.profile, step));
+    assert.equal(sb.getArticleNextPathStep("songs-by-ear", "art-song-tricks"), null, "Pfad fertig");
+    const target = getLex("KNOWLEDGE_ARTICLE_TRAIN_CATEGORY")["art-song-tricks"];
+    assert.match(sb.getTrainEarCtaHtml(target), /btn-primary-action/);
+    assert.doesNotMatch(sb.getTrainEarCtaHtml(target), /lp-optional-badge/);
+    assert.match(sb.getTrainEarCtaHtml(target, { isOptional: true }), /lp-optional-badge[\s\S]*btn-secondary-action/);
+  });
+
   t.test("Startseite ohne Pfad: Bis zur ersten Übung folgt der Hauptknopf den Schwerpunkten, auch nach einem Neustart", ctx => {
     const state = ctx.resetAppState();
     ctx.dom();

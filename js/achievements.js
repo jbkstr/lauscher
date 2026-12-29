@@ -985,8 +985,8 @@ function applyRevealedBonusTheme() {
   if (!themeId || typeof setThemePreference !== "function") return;
   setThemePreference(themeId);
   const def = ACHIEVEMENT_BONUS_THEMES.find(t => t.id === themeId);
-  if (def && typeof showAppToast === "function") {
-    showAppToast(`✦ ${formatAchievementUI(def.nameKey)}`, "success", 2600);
+  if (def && typeof queueAppToast === "function") {
+    queueAppToast(`✦ ${formatAchievementUI(def.nameKey)}`, "success", 2600);
   }
 }
 
