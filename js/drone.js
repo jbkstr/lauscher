@@ -51,11 +51,7 @@ function droneText(key, fallback) {
 }
 
 function getDroneA4Hz() {
-  if (typeof getTunerPrefs === "function") {
-    const prefs = getTunerPrefs();
-    if (prefs && Number.isFinite(prefs.a4)) return prefs.a4;
-  }
-  return 440;
+  return getTunerPrefs().a4;
 }
 
 function isDroneRunning() {
@@ -166,12 +162,8 @@ function stopDroneSession() {
 }
 
 function stepDroneA4Hz(delta) {
-  const minHz = typeof TUNER_A4_MIN === "number" ? TUNER_A4_MIN : 415;
-  const maxHz = typeof TUNER_A4_MAX === "number" ? TUNER_A4_MAX : 466;
-  const next = Math.max(minHz, Math.min(maxHz, getDroneA4Hz() + delta));
-  if (typeof setTunerPrefs === "function") {
-    setTunerPrefs({ a4: next });
-  }
+  const next = Math.max(TUNER_A4_MIN, Math.min(TUNER_A4_MAX, getDroneA4Hz() + delta));
+  setTunerPrefs({ a4: next });
   applyDroneChange();
 }
 
@@ -326,8 +318,8 @@ function syncDroneView() {
   if (a4Val) a4Val.textContent = `A = ${a4Hz} Hz`;
   const a4Down = document.getElementById("droneA4DownBtn");
   const a4Up = document.getElementById("droneA4UpBtn");
-  if (a4Down) a4Down.disabled = a4Hz <= (typeof TUNER_A4_MIN === "number" ? TUNER_A4_MIN : 415);
-  if (a4Up) a4Up.disabled = a4Hz >= (typeof TUNER_A4_MAX === "number" ? TUNER_A4_MAX : 466);
+  if (a4Down) a4Down.disabled = a4Hz <= TUNER_A4_MIN;
+  if (a4Up) a4Up.disabled = a4Hz >= TUNER_A4_MAX;
 
   const volPct = Math.round(ds.volume * 100);
   const slider = document.getElementById("droneVolumeSlider");

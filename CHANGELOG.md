@@ -20,6 +20,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Consolidated overlapping CSS layers across exercises, warmup, mixer, exams, account, settings, categories, knowledge, and tools (−2,345 lines) without changing visual appearance, themes, landscape layout, or accessibility.
 
 **Fixed**
+- Drone now uses and saves the reference pitch even when opened before the tuner.
+- Web updates no longer reuse older tool and knowledge scripts from the browser cache. This also repairs affected offline copies and restores background stopping for the metronome.
 - Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
 - MIDI scale step and notation match evaluation no longer treats an explicit `null` anchor or target field as MIDI note `0`.
 

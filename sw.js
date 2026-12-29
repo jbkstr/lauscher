@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-b954a7e6140e";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-7a06beca8620";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -264,7 +264,7 @@ const PRECACHE_KEYS = {
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=2d205a6448ed",
   "./js/tutorial.js": "./js/tutorial.js?h=b9543f3da219",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
-  "./js/profile.js": "./js/profile.js?h=5e8b13e399a8",
+  "./js/profile.js": "./js/profile.js?h=e918c82513d3",
   "./js/profile-backup.js": "./js/profile-backup.js?h=bce174faa112",
   "./app.js": "./app.js?h=44df1e1955fc",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
@@ -324,7 +324,8 @@ const PRECACHE_KEYS = {
   "./icons/icon-512.png": "./icons/icon-512.png?h=55ed5eeb46a7",
   "./css/icons/app-icon.jpg": "./css/icons/app-icon.jpg?h=68aae3184005"
 };
-// Lazy-Asset → inhalts-versionierter Cache-Schlüssel
+// Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
+// Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.
 const RUNTIME_CACHE_KEYS = {
   "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=0a5da5bed804",
   "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=279afc3161c9",
@@ -377,20 +378,20 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=6cb6cbc3be30",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=d30da02692d4",
   "./legal.js": "./legal.js?h=f844ba22a7fb",
-  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a",
-  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=f7186d71d2e3",
-  "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=14ad4d749322",
-  "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=995f13f29a70",
-  "./js/warmup.js": "./js/warmup.js?h=5bb3157ff7ea",
-  "./js/metronome.js": "./js/metronome.js?h=ecda9864c672",
-  "./js/tuner.js": "./js/tuner.js?h=745e99be4473",
-  "./js/freeplay.js": "./js/freeplay.js?h=9697ba74b923",
-  "./js/nashville.js": "./js/nashville.js?h=cac05331b418",
-  "./js/capo.js": "./js/capo.js?h=bac24eda82df",
-  "./js/drone.js": "./js/drone.js?h=5498abdcf779",
-  "./js/transpose.js": "./js/transpose.js?h=399e47c0fbdf",
-  "./js/piano-guide.js": "./js/piano-guide.js?h=03c7dedb6a49",
-  "./js/exam-review.js": "./js/exam-review.js?h=092b3296784c",
+  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
+  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=f7186d71d2e3&v=2",
+  "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=14ad4d749322&v=2",
+  "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=995f13f29a70&v=2",
+  "./js/warmup.js": "./js/warmup.js?h=5bb3157ff7ea&v=2",
+  "./js/metronome.js": "./js/metronome.js?h=ecda9864c672&v=2",
+  "./js/tuner.js": "./js/tuner.js?h=af2eb4dacee2&v=2",
+  "./js/freeplay.js": "./js/freeplay.js?h=9697ba74b923&v=2",
+  "./js/nashville.js": "./js/nashville.js?h=cac05331b418&v=2",
+  "./js/capo.js": "./js/capo.js?h=bac24eda82df&v=2",
+  "./js/drone.js": "./js/drone.js?h=b30a016f307a&v=2",
+  "./js/transpose.js": "./js/transpose.js?h=399e47c0fbdf&v=2",
+  "./js/piano-guide.js": "./js/piano-guide.js?h=03c7dedb6a49&v=2",
+  "./js/exam-review.js": "./js/exam-review.js?h=092b3296784c&v=2",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",
@@ -465,7 +466,7 @@ self.addEventListener("message", (event) => {
         if (!runtimeKey) continue;
         if (await runtime.match(runtimeKey)) continue;
         try {
-          const response = await fetch(rel);
+          const response = await fetch(runtimeKey);
           if (response && response.ok) await runtime.put(runtimeKey, response);
         } catch (_) {}
       }
@@ -539,7 +540,7 @@ self.addEventListener("fetch", (event) => {
       const runtime = await caches.open(RUNTIME_CACHE_NAME);
       const cached = await runtime.match(runtimeKey);
       if (cached) return cached;
-      const response = await fetch(request);
+      const response = await fetch(runtimeKey);
       if (response && response.ok) {
         runtime.put(runtimeKey, response.clone()).catch(() => {});
       }

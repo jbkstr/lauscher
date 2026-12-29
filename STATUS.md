@@ -4,22 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 29.12.2026, Codex · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Codex | PWA lädt Module über versionierte URLs und ersetzt falsch gespeicherte Kopien. Bordun liest und speichert den Kammerton schon vor dem ersten Öffnen des Stimmgeräts. | [191](https://github.com/jbkstr/lauscher/pull/191) |
 | 29.12.2026 | Claude 2 | Akkorde aufwärts, abwärts und gleichzeitig: Der Grundton bleibt auf jeder Stufe zuerst fünf Aufgaben lang C, wechselt dann zehn Aufgaben zwischen C, F und G und danach frei. Einmalige Ankündigung, „Automatisch“ in der Grundton-Auswahl (21 Sprachen). | [189](https://github.com/jbkstr/lauscher/pull/189), [190](https://github.com/jbkstr/lauscher/pull/190) |
 | 29.12.2026 | Claude 2 | „Musiklehre & Gehör · Grundstufe“: Hörhilfe für Quarte und Quinte, in der Zugabe kleine oder große Terz am Anfang acht neuer Melodien selbst heraushören, Hinweis auf den zweiten Übungstag bei den Hörschritten (21 Sprachen). Musik angehört und für gut befunden. | [188](https://github.com/jbkstr/lauscher/pull/188) |
 | 29.12.2026 | Claude 2 | „Songs nach Gehör“: Nach den gleichzeitigen Dreiklängen bietet die Zugabe an, den letzten Akkord von acht neuen Phrasen selbst herauszuhören. Ohne Wertung, 21 Sprachen. Musik angehört und für gut befunden. | [187](https://github.com/jbkstr/lauscher/pull/187) |
 | 29.12.2026 | Claude 2 | Hörhilfe für Dur und Moll: Nach wiederholten Verwechslungen im Einstieg von „Songs nach Gehör“ und bei „Gerade knifflig“ gibt es einen freiwilligen Hörvergleich mit drei Aufgaben, die nicht mitzählen (21 Sprachen). Neue Prüfungen für Dreiklänge. | [186](https://github.com/jbkstr/lauscher/pull/186) |
-| 29.12.2026 | Claude 2 | Lernpfade verlieren den Faden nicht mehr: „Weiterüben“ läuft im Pfad weiter, der nächste Schritt steht mit Stufe da und kommt nach einem Theme-Fenster wieder, Artikel aus dem Pfad enden mit dem nächsten Pflichtschritt. | [185](https://github.com/jbkstr/lauscher/pull/185) |
 
 ## Gerade in Arbeit
 
 Zurzeit nichts.
-
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
