@@ -1,6 +1,6 @@
 # Lauscher – Marken- & Stilleitfaden für Bildmaterial
 
-Stand: 2026-12-13 · gilt für Maskottchen-Bilder (Standard & Metal-Theme) und weitere Illustrationen
+Stand: 2026-12-29 · gilt für Maskottchen-Bilder (Standard & Metal-Theme) und weitere Illustrationen
 
 ---
 
@@ -17,20 +17,35 @@ Ein Waschbär (auf Deutsch „Waschbär“ + „lauschen“ = „Lauschebär“)
 
 **Persönlichkeit:** neugierig, aufmerksam, warmherzig, geduldig, mit leisem Humor. Ein Übe-Kumpel, kein Lehrer und kein Clown.
 
-### 2.1 Anatomie (verbindlich, in jedem Bild gleich)
+### 2.1 Charaktermodell 1.0
+
+Das [verbindliche Charaktermodell](character-model.pdf) legt die Figur für Standard und Metal fest. Die Namen folgen dem HD-Katalog. Die Seitenzahlen in der Tabelle beziehen sich auf `lauscher-references.pdf`.
+
+| Referenz | Seite | Verbindlich für |
+|---|---|---|
+| `standard_idle_01` | 3 | Hauptreferenz für Gesicht, Proportionen, Fell, Farben und Strich |
+| `standard_listening_01` | 4 | Geneigter Kopf, entspannte Lider und offene Pfote am Ohr |
+| `standard_happy_01` | 5 | Offene Pfoten, lachende Augen und Mund mit rosa Zunge |
+| `metal_idle_01` | 11 | Offene Lederweste, Nieten, Armbänder und Handzeichen |
+
+Bei Abweichungen hat die Hauptreferenz Vorrang. Andere Bilder liefern Pose, Blickrichtung und Requisiten. Das vereinfachte Logo bleibt ein Sonderfall. Für eine neue Geste dürfen sich Haltung, Mimik und Blick ändern. Alter, Gesichtsform und Körperbau bleiben erkennbar gleich.
+
+**Richtmaße der frontalen Standpose.** Von der höchsten Ohrspitze bis zur Fußsohle sind es 100 Einheiten. Davon entfallen rund 41 auf die Kopfhöhe einschließlich Ohren. Die Wangen sind zusammen 52 Einheiten breit, die Augenmitten liegen 17 auseinander, die Nase ist 6 breit. Bei Neigung und Drehung folgen Augen, Maske und Schnauze der Kopfhaltung. Sitzende und liegende Figuren behalten ihre Proportionen auch bei anderer Bildhöhe.
+
+#### Anatomie
 
 | Merkmal | Festlegung |
 |---|---|
-| Körperbau | aufrecht auf den Hinterbeinen, rundlich-kompakt, leicht verniedlicht (Kopf ≈ 35–40 % der Körperhöhe) |
+| Körperbau | breite Wangen, kurzer Hals, runder Bauch, kurze kräftige Beine, Füße im Stand leicht nach außen |
 | Fell | warmes Grau-Beige (≈ `#B9A793` hell, `#8F7D6C` Schatten), feine Fellstriche an Wangen und Brust |
 | Bauch, Schnauze, Augenbrauen-Bogen | Creme (≈ `#F4E8D5`) |
-| Augenmaske | dunkles Grau-Braun, weich auslaufend, umschließt beide Augen |
-| Augen | groß, rund, fast schwarz mit kleinem weißem Glanzpunkt |
+| Augenmaske | zwei weich zu den Wangen auslaufende graubraune Flächen, heller Nasensteg und cremefarbene Bögen |
+| Augen | offen rund und dunkelbraun mit sichtbarem Augenweiß und kleinem weißem Glanzpunkt |
 | Nase | kleine dunkle, abgerundete Dreiecksnase |
 | Mund | kleiner Strich-Mund; beim Freuen offen mit rosa Zunge |
-| Ohren | groß, rund-spitz, innen **Koralle/Lachs** (≈ `#D9805F`), außen creme gerandet |
-| Schwanz | buschig, **4–5 dunkle Ringe** (≈ `#654B3B`) im Wechsel mit hellem Grau-Beige, endet dunkel |
-| Pfoten / Hände | dunkel Graubraun, vier rundliche Finger, ausdrucksstark (winken, zeigen, Daumen hoch) |
+| Ohren | zwei rund zulaufende Spitzen mit kleinen Fellzacken am Ansatz, innen **Koralle/Lachs** (≈ `#D9805F`), außen creme gerandet |
+| Schwanz | tief angesetzt und buschig, **vier dunkle Abschnitte einschließlich Spitze** (≈ `#654B3B`) im Wechsel mit hellem Grau-Beige. Bei Verdeckung dürfen weniger sichtbar sein |
+| Pfoten / Hände | dunkel Graubraun, je Vorderpfote drei runde Finger und ein Daumen. Beim Greifen können sich Finger verdecken |
 | Kleidung | im Standard-Look **keine** (Ausnahme: Bonus-Theme „Metal“ mit eigener Lederweste) |
 
 ### 2.2 Zeichenstil („Tusche & Aquarell“)
@@ -53,7 +68,7 @@ Die App wählt das Bild nach Stimmung. Pro Stimmung gibt es mehrere Varianten, d
 | `listening` | Audio läuft, Lauscher hört zu | Pfote ans Ohr, Kopf schief, Augen zu, Kopfhörer |
 | `happy` | richtige Antwort, Erfolg | Arme hoch, Augen zugekniffen vor Freude, Hüpfer, Pokal/Stern |
 | `awaiting` | wartet auf die Antwort des Nutzers | Pfoten vor der Brust, erwartungsvoll, entspannt liegend/sitzend |
-| `question` | falsche Antwort, unsicher | Kopfkratzen, Lupe, Pfote am Kinn, fragender Blick |
+| `question` | falsche Antwort, unsicher | fragender Blick, leicht gehobene Braue, Pfote am Kinn oder Lupe. Freundlich bleiben, kein ausgelassenes Lachen |
 | `thinking` | grübeln, Teilerfolg | Schulterzucken, Pfote am Kinn, Blick nach oben |
 | `break` | Pausen-Erinnerung | Tasse Tee, schlafen, Meditation, auf Kissen liegen |
 | `logo` | Brustbild (Kopf + Schultern), frontal | ruhiges Lächeln, symmetrisch |
@@ -77,7 +92,7 @@ Die App wählt das Bild nach Stimmung. Pro Stimmung gibt es mehrere Varianten, d
 5. **Oben rechts Platz lassen:** Bei `listening`, `question` und `awaiting` blendet die App im oberen rechten Viertel eigene Symbole ein (Schallwellen, „?“, Sprechblase). Dort keine wichtigen Bildteile.
 6. **Unten rechts frei:** Gemini setzt je nach Abo ein kleines sichtbares Wasserzeichen unten rechts. Die Figur sollte dort nicht hinreichen, damit es beim Freistellen wegfällt.
 7. **Kein Text, keine Buchstaben, keine Zahlen, keine Markenlogos** (die App ist in 12 Sprachen; Instrumente immer markenlos).
-8. **Gleiche Figur, gleiche Proportionen, gleiche Farben** wie in den Referenzen. Bei Zweifel lieber näher am Original bleiben.
+8. **Gleiche Figur, gleiche Proportionen, gleiche Farben** wie in den Referenzen. Für die Figur gilt `standard_idle_01` gemäß Abschnitt 2.1.
 
 ## 3. Sonderfall: Bonus-Theme „Metal“
 
@@ -115,9 +130,10 @@ Für Szenen mit Hintergrund gilt: Hintergrund ebenfalls im Aquarell-Stil, sehr z
 ## 6. Abnahme-Checkliste (vor jeder Abgabe prüfen)
 
 - [ ] Ist es eindeutig **derselbe Waschbär** (Maske, Koralle-Ohren, geringelter Schwanz, creme Bauch)?
+- [ ] Bei offenen Pfoten je vier Finger einschließlich Daumen und bei freiem Schwanz vier dunkle Abschnitte einschließlich Spitze?
 - [ ] Tusche-Kontur warm-dunkelbraun und leicht unregelmäßig, Aquarell-Füllung, keine 3D-/Vektor-Optik?
 - [ ] Ganzkörper, nichts abgeschnitten, quadratisch, mittig?
-- [ ] Echt transparenter Hintergrund (auch in Lücken), ohne Schatten und ohne gemaltes Schachbrett? Helle Teile der Figur (Augenweiß, Bauch, Notenblatt) deckend?
+- [ ] Auf Weiß, Dunkel und Türkis geprüft? Hintergrund und Lücken transparent, ohne Schatten oder gemaltes Schachbrett? Augenweiß, Zähne, Bauch und Notenblatt deckend?
 - [ ] Bei 48 px noch erkennbar (Gesicht, Geste, Prop)?
 - [ ] Oben rechts und unten rechts genug frei?
 - [ ] Kein Text, keine Logos, keine Markeninstrumente?

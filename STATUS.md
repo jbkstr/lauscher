@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+Charaktermodell 1.0 (`codex/lauschebaer-charaktermodell`): Vier Referenzen, PDF und Zeichenvorgaben fertig. Bestehende Grafiken bleiben unverändert. Offen ist die Übernahme des aktualisierten Gemini-Skills.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
