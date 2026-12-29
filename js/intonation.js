@@ -540,6 +540,8 @@ registerExerciseMode("intonation", {
   generate: () => generateIntonationExercise(),
   play: ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
   playCompare: (ex, diag, side) => playIntonationComparisonSide(ex, diag.chosen?.key, side),
+  // Immer die saubere Fassung: Klingt sie wie eben, war der Ton schon sauber
+  listenOnlyReveal: ex => (ex.cents ? playIntonationCleanReveal(ex) : playIntonationCueForExercise(ex, 0, { targetDelaySec: 0.6, targetDurSec: 1.6 })),
   syncHeader({ ex }) {
     return {
       barsGridClass: "cols-2",

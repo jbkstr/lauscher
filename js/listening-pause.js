@@ -200,7 +200,7 @@ function playListeningPause() {
   session.phase = "loading";
   session.loadUntil = Date.now() + LISTENING_PAUSE_LOAD_MAX_MS;
   session.startedAt = Date.now();
-  if (session.kind === "session") requestListeningWakeLock();
+  if (session.kind === "session") keepScreenAwake("listening-session", true);
   tryListeningPausePiece();
 }
 
@@ -291,7 +291,7 @@ function endListeningSession() {
     return;
   }
   listeningPause.phase = "done";
-  releaseListeningWakeLock();
+  keepScreenAwake("listening-session", false);
   recordAchievementEvent({ type: "listening-session", seconds: heardSec });
   renderHomeDailyRoundRow();
   renderDailyRoundMascot("happy");
@@ -312,7 +312,7 @@ function cancelListeningPause() {
   const playing = listeningPause.phase === "playing";
   clearListeningPauseTimers();
   listeningPause = null;
-  releaseListeningWakeLock();
+  keepScreenAwake("listening-session", false);
   if (playing) audioEngine.stopPlayback();
   return true;
 }
@@ -351,26 +351,8 @@ function interruptListeningPause() {
   clearListeningPauseTimers();
   if (listeningPause.phase === "playing") audioEngine.stopPlayback();
   Object.assign(listeningPause, { phase: "ready", cell: null });
-  releaseListeningWakeLock();
+  keepScreenAwake("listening-session", false);
   renderListeningPause();
-}
-
-// ---------- Bildschirm anlassen ----------
-let listeningWakeLock = null;               // drei Minuten ohne Tipp: Sonst sperrt sich das Handy und die Musik bricht ab
-
-async function requestListeningWakeLock() {
-  try {
-    if (listeningWakeLock || !navigator.wakeLock?.request) return;
-    const lock = await navigator.wakeLock.request("screen");
-    // Inzwischen beendet: gleich wieder freigeben, sonst bleibt der Bildschirm an
-    if (listeningWakeLock || !isListeningPausePlaying()) await lock.release();
-    else listeningWakeLock = lock;
-  } catch (_) {}
-}
-
-function releaseListeningWakeLock() {
-  try { listeningWakeLock?.release?.()?.catch?.(() => {}); } catch (_) {}
-  listeningWakeLock = null;
 }
 
 // ---------- Anzeige ----------

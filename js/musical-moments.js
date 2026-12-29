@@ -235,6 +235,13 @@ function buildIntervalSuccessEcho(ex, { fullness = 0, pick = pickSuccessEchoScen
 }
 
 registerExerciseMode([...INTERVAL_ECHO_MODES], { successEcho: buildIntervalSuccessEcho });
+// Eigene Auswahl: beim Üben still, in „Nur hören“ ist der Klang die Lösung
+registerExerciseMode("interval-custom", {
+  listenOnlyReveal: ex => {
+    const echo = buildIntervalSuccessEcho(ex);
+    return echo ? playSuccessEcho(ex, echo) : 0;
+  }
+});
 
 // ---------- Auswählen, abspielen, überspringen ----------
 let recentEchoStyles = [];            // zuletzt gespielte Spielweisen, die neueste hinten
@@ -265,7 +272,7 @@ function getSuccessEchoFullness(streakCount) {
  * gerade eine Stufe, ist es deren Musik (js/musical-moments-mastery.js), auch in Übungen ohne eigenen Hook.
  */
 function prepareSuccessEcho(ex, streakCount = 0) {
-  if (!SUCCESS_ECHO_ENABLED || !ex || state.exam?.active || state.listenOnly?.active || !shouldPlayCorrectAnswerAudio()) return null;
+  if (!SUCCESS_ECHO_ENABLED || !ex || state.exam?.active || !shouldPlayCorrectAnswerAudio()) return null;
   // Ohne hörbaren Akkordklang (stumm, Mixer aus, Ton noch nie gestartet) geht es ohne Wartezeit weiter
   if (!audioEngine.isInitialized || state.master.muted || !(state.master.volume > 0) || !audioEngine.getActiveChordStems().length) return null;
   const levelMusic = prepareLevelMusic(ex);
