@@ -493,6 +493,7 @@ function generateExercise() {
   if (state.profile?.hasPracticed !== false) rememberPracticeProgress();
   if (typeof afterDailyRoundExerciseGenerated === "function") afterDailyRoundExerciseGenerated(state.currentExercise);
   if (typeof afterPracticeMixExerciseGenerated === "function") afterPracticeMixExerciseGenerated(state.currentExercise);
+  announceChordRootChange(state.currentExercise);
 }
 
 // Moll-Kadenzen: gleiche Stufen-Logik wie Dur, Stufen bezogen auf die Moll-Tonika.
@@ -1993,6 +1994,12 @@ function getModesRootSettingLabel(setting = getModesRootSetting()) {
 // ---------- Akkordübungen: wählbarer Grundton ----------
 // Tonklasse → Tonart-Schlüssel aus HARMONIC_DATA.roots (Lage & Schreibweise wie in den Prüfungen)
 const CHORD_ROOT_KEY_BY_PC = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+const CHORD_ENTRY_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords"]);
+const CHORD_ENTRY_ONLY_C_TASKS = 5;     // so viele gelöste Aufgaben bleibt der Einstieg bei C
+const CHORD_ENTRY_NEAR_TASKS = 10;      // so viele danach wechselt er zwischen C, F und G
+const CHORD_ENTRY_NEAR_KEYS = Object.freeze(["C", "F", "G"]);
+const CHORD_ROOT_CHANGE_TOAST_MS = 7000;
+const CHORD_ROOT_CHANGE_READ_MS = 2500;
 
 function isChordRootSelectableMode(mode) {
   return CHORD_ROOT_MODES.includes(mode);
@@ -2000,12 +2007,78 @@ function isChordRootSelectableMode(mode) {
 
 function getChordRootSetting() {
   const v = String(state.settings.chordRoot ?? "0");
-  return v === "random" || /^(?:[0-9]|1[01])$/.test(v) ? v : "0";
+  return v === "random" || v === CHORD_ROOT_FIXED_C || /^(?:[0-9]|1[01])$/.test(v) ? v : "0";
+}
+
+/** Einstieg „Dur oder Moll“: Dort heißt der Standard „Automatisch“, der Grundton beginnt bei C und wechselt dann. */
+function isChordEntryLevel(mode = state.settings.mode) {
+  return CHORD_ENTRY_MODES.includes(mode) && getExerciseModeCurrentLevel(mode) === CHORD_ENTRY_LEVEL;
+}
+
+/**
+ * Grundtöne im Einstieg nach den bisher gelösten Aufgaben (die am weitesten geübte der drei Spielweisen zählt):
+ * erst nur C, dann C, F und G, danach alle. Wer die Stufe schon kann oder im Kurztest prüft, hört gleich alle.
+ */
+function getChordEntryRootKeys() {
+  const allKeys = Object.keys(HARMONIC_DATA.roots);
+  const nodeKeys = CHORD_ENTRY_MODES.map(mode => `${mode}:${CHORD_ENTRY_LEVEL}`);
+  if (isPathCheckActive() || nodeKeys.some(key => isPathCheckPassed(key) || isPathLevelIncludedInMastered(key))) return allKeys;
+  const solved = Math.max(...nodeKeys.map(key => getPracticeNodeStats(key)?.solved || 0));
+  if (solved < CHORD_ENTRY_ONLY_C_TASKS) return ["C"];
+  return solved < CHORD_ENTRY_ONLY_C_TASKS + CHORD_ENTRY_NEAR_TASKS ? [...CHORD_ENTRY_NEAR_KEYS] : allKeys;
+}
+
+/** Solange der Grundton im Einstieg eingeführt wird, bleibt auch die Hörhilfe bei C, F und G */
+function getChordEntryAidRootKeys() {
+  const allKeys = Object.keys(HARMONIC_DATA.roots);
+  return getChordRootSetting() === "0" && getChordEntryRootKeys().length < allKeys.length ? [...CHORD_ENTRY_NEAR_KEYS] : allKeys;
+}
+
+/**
+ * Der Grundton wechselt erst, wenn das einmal angekündigt ist. Steht gerade eine andere Meldung oder „Grundton wählbar“
+ * da oder folgt eine, bleibt es noch bei C. Im Kurztest gilt das nicht.
+ */
+function canChangeChordEntryRoot() {
+  if (state.profile?.chordRootChangeSeen || isPathCheckActive()) return true;
+  const isBlockStart = (state.dailyRound?.active && !state.dailyRound.doneInBlock) || (state.practiceMix?.active && !state.practiceMix.doneInStep);
+  return state.currentView === "exercise" && !state.listenOnly?.active && !isBlockStart
+    && !isExerciseTutorialActive() && !isExerciseNoticeVisible() && Boolean(state.profile?.chordRootHintSeen);
+}
+
+/** Ankündigung bei der ersten Aufgabe, die nicht mehr auf C steht (Aufruf am Ende von generateExercise) */
+function announceChordRootChange(ex) {
+  if (state.profile?.chordRootChangeSeen !== false || state.exam?.active || isPathCheckActive()
+    || !isChordEntryLevel(ex?.type) || getChordRootSetting() !== "0" || state.currentKey === "C") return;
+  state.profile.chordRootChangeSeen = true;
+  saveUserProfile(state.profile);
+  ex.announcesRootChange = true;
+  showAppToast(tr(
+    "Ab jetzt wechselt der Grundton. Achte nur darauf, ob es nach Dur oder Moll klingt.",
+    "From now on, the root changes. Just listen for whether it sounds major or minor."
+  ), "info", CHORD_ROOT_CHANGE_TOAST_MS);
+}
+
+/** Nächste Aufgabe von selbst vorspielen. Kündigt sie den wechselnden Grundton an, bleibt zuerst Zeit zum Lesen. */
+function playNextExercise() {
+  const ex = state.currentExercise;
+  if (!ex?.announcesRootChange) {
+    playSequence();
+    return;
+  }
+  audioEngine.registerTimer(() => {
+    if (state.currentExercise === ex && !ex.isSolved && !state.isPlaying && state.currentView === "exercise" && !getOpenModalName()) playSequence();
+  }, CHORD_ROOT_CHANGE_READ_MS);
 }
 
 function resolveChordRootKey(prevKey = null) {
   const setting = getChordRootSetting();
   if (setting === "random") return pickRandomAnyKey(prevKey);
+  if (setting === CHORD_ROOT_FIXED_C) return "C";
+  if (setting === "0" && isChordEntryLevel()) {
+    const keys = canChangeChordEntryRoot() ? getChordEntryRootKeys() : ["C"];
+    const pool = keys.filter(key => key !== prevKey);
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : keys[0];
+  }
   const key = CHORD_ROOT_KEY_BY_PC[Number(setting)];
   return HARMONIC_DATA.roots[key] ? key : "C";
 }
@@ -2018,7 +2091,8 @@ function getChordRootKeyDisplayName(key) {
 
 function getChordRootSettingLabel(setting = getChordRootSetting()) {
   if (setting === "random") return tr("Zufall", "Random");
-  return getChordRootKeyDisplayName(CHORD_ROOT_KEY_BY_PC[Number(setting)]);
+  if (setting === "0" && isChordEntryLevel()) return getModesRootSettingLabel("auto");
+  return getChordRootKeyDisplayName(setting === CHORD_ROOT_FIXED_C ? "C" : CHORD_ROOT_KEY_BY_PC[Number(setting)]);
 }
 
 /** Badge der Akkordübungen: aktueller Grundton als Knopf („Grundton Es ▾“ bzw. „Zufall • Es ▾“). */
@@ -2163,8 +2237,12 @@ function renderModesRootPopover() {
     return;
   }
   if (isChordRootSelectableMode(exType)) {
-    const currentChordRoot = getChordRootSetting();
-    const chordRootOptions = [...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
+    // Nur im Einstieg unterscheiden sich „Automatisch“ und ein festes C
+    const hasAutoRoot = isChordEntryLevel(exType);
+    const currentChordRoot = !hasAutoRoot && getChordRootSetting() === CHORD_ROOT_FIXED_C ? "0" : getChordRootSetting();
+    const chordRootOptions = ["0", ...(hasAutoRoot ? [CHORD_ROOT_FIXED_C] : []), ...Array.from({ length: 11 }, (_, i) => String(i + 1)), "random"];
+    const chordRootAutoHint = hasAutoRoot
+      ? `<span class="modes-root-hint">${escapeHtml(tr("„Automatisch“: erst C, dann wechselnd.", "“Automatic”: C at first, then changing."))}</span>` : "";
     const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", nl: "Grondtoon:", da: "Grundtone:", no: "Grunntone:", pl: "Dźwięk podstawowy:", cs: "Základní tón:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:", sv: "Grundton:", el: "Θεμέλιος:", fi: "Pohjasävel:", pt: "Fundamental:", ja: "根音：", ko: "근음:", hu: "Alaphang:" });
     const chordRootHint = tr(
       "„Zufall“: nach jeder Aufgabe ein neuer Grundton.",
@@ -2195,7 +2273,7 @@ function renderModesRootPopover() {
       <div class="popover-pills-row modes-root-pills">
         ${chordRootOptions.map(opt => `<button type="button" class="popover-pill-btn${opt === currentChordRoot ? " active" : ""}" data-chord-root="${opt}" aria-pressed="${opt === currentChordRoot}">${escapeHtml(getChordRootSettingLabel(opt))}</button>`).join("")}
       </div>
-      <span class="modes-root-hint">${escapeHtml(chordRootHint)}</span>`;
+      ${chordRootAutoHint}<span class="modes-root-hint">${escapeHtml(chordRootHint)}</span>`;
     pop.querySelectorAll("[data-chord-root]").forEach(btn => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();

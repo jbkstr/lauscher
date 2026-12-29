@@ -314,7 +314,18 @@ module.exports = t => {
   });
 
   t.test("Hilfsaufgaben: Dur und Moll unabhängig vom Grundton, direkte Wiederholungen bleiben möglich", opts, async ctx => {
-    setup(ctx);
+    const { state } = setup(ctx);
+    // Solange der Einstieg den Grundton erst einführt, bleibt auch die Hörhilfe bei C, F und G
+    for (const [solved, baseMidi] of [[0, 60], [5, 65], [14, 67]]) {
+      state.profile.levelStats = solved ? { [entryKey]: [solved, 0, 1, 1, 0, 0, 0, 0] } : {};
+      const intro = { kind: "majorMinor", baseMidi, rootMidi: baseMidi };
+      for (let i = 0; i < 40; i++) {
+        const { rootMidi } = sb.pickListeningAidTask(intro);
+        assert.ok([60, 65, 67].includes(rootMidi) && rootMidi !== intro.rootMidi, `${solved} gelöst: ${rootMidi}`);
+        intro.rootMidi = rootMidi;
+      }
+    }
+    state.profile.levelStats = { [entryKey]: [15, 0, 1, 1, 0, 0, 0, 0] };
     const aid = { kind: "majorMinor", baseMidi: 60, rootMidi: 60 };
     const byRoot = new Map();
     let major = 0;

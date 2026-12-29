@@ -1385,7 +1385,7 @@ function resumeAfterPathDayEnd() {
 function resumeExerciseAfterDialog(pending) {
   if (state.currentView !== "exercise" || state.currentExercise !== pending.ex) return;
   generateExercise();
-  if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playSequence();
+  if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playNextExercise();
   // Die Antworttasten wurden neu aufgebaut. Gehaltenes Enter darf keine davon auslösen.
   focusViewStart(document.getElementById("centralStageCard"));
 }

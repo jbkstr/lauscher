@@ -2687,6 +2687,7 @@ function createDefaultProfile() {
     seenTutorials: [],
     modesRootHintSeen: false,
     chordRootHintSeen: false,
+    chordRootChangeSeen: false,
     cadenceKeyHintSeen: false,
     tuner: {},
     fretboardTab: false,
@@ -2803,7 +2804,9 @@ const PRACTICE_LEVEL_KEYS = (() => {
 
 const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String(pc));
 
-// Akkordübungen mit wählbarem Grundton (state.settings.chordRoot, Standard "0" = C)
+// Akkordübungen mit wählbarem Grundton (state.settings.chordRoot). Standard "0" = C, im Einstieg „Dur oder Moll“
+// „Automatisch“ (getChordEntryRootKeys, js/generators.js). "C" = dort fest C.
+const CHORD_ROOT_FIXED_C = "C";
 const CHORD_ROOT_MODES = Object.freeze(["jazz-voicings", "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
 const RHYTHM_DICTATION_GUIDED_MODES = Object.freeze(["rhythm-dictation", "notation-rhythm-entry", "notation-melody-dictation"]);
 const EXERCISE_CONFIG_ALLOWED_KEY_MODES = Object.freeze(["fixed", "easy", "all"]);
@@ -2829,7 +2832,7 @@ const PRACTICE_OPTION_RULES = {
   melodyPulse: "bool",
   modesRootPad: "bool",
   modesRoot: ["auto", "random", ...PRACTICE_PITCH_CLASS_VALUES],
-  chordRoot: ["random", ...PRACTICE_PITCH_CLASS_VALUES],
+  chordRoot: ["random", CHORD_ROOT_FIXED_C, ...PRACTICE_PITCH_CLASS_VALUES],
   rhythmTapReadMode: "bool",
   rhythmTapClick: "bool",
   rhythmDictationGuided: "bool",
@@ -3351,6 +3354,7 @@ function sanitizeUserProfile(raw) {
       : [],
     modesRootHintSeen: Boolean(raw.modesRootHintSeen),
     chordRootHintSeen: Boolean(raw.chordRootHintSeen),
+    chordRootChangeSeen: Boolean(raw.chordRootChangeSeen),
     cadenceKeyHintSeen: Boolean(raw.cadenceKeyHintSeen),
     tuner: sanitizeTunerPrefs(raw.tuner),
     fretboardTab: raw.fretboardTab === true,
