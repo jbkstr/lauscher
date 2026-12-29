@@ -178,8 +178,8 @@ function buildOpeningPhrase(phrase, quality) {
   const { beat, root, first, third } = phrase;
   return [
     ...buildQuizPhraseEvents(phrase, { chord: .56, single: .44, tune: .7 }),
-    { at: first[0] * beat, dur: first[1] * beat, notes: [root], velocity: .78 },
-    { at: third[0] * beat, dur: third[1] * beat, notes: [root + ENDING_THIRDS[quality]], velocity: .78, isAsked: true }
+    { at: first[0] * beat, dur: first[1] * beat, notes: [root], velocity: .76 },
+    { at: third[0] * beat, dur: third[1] * beat, notes: [root + ENDING_THIRDS[quality]], velocity: .88, isAsked: true }
   ].sort((a, b) => a.at - b.at);
 }
 
