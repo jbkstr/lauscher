@@ -575,7 +575,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("openNashvilleBtn")?.addEventListener("click", () => {
     openNashvilleView("tools");
   });
-  initFretboardEventListeners();
 
   // Wissens-Hub: Reiter (Theorie & Artikel / Instrumentenkunde) & Kacheln
   document.querySelectorAll("[data-ktab]").forEach(btn => {
