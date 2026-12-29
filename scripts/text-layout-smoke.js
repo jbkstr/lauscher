@@ -386,6 +386,8 @@
       });
       refs.forEach((key) => view(`knowledge-ref:${key}`, "knowledge-detail", () => w.openKnowledgeRef(key)));
       articles.forEach((id) => view(`knowledge-article:${id}`, "knowledge-detail", () => w.openKnowledgeArticle(id)));
+      // Aus einem Lernpfad geöffnet: zusätzliche Karte „Als Nächstes“ am Artikelende
+      view("knowledge-path-article", "knowledge-detail", () => w.openKnowledgeArticle("art-song-tricks", { pathId: "songs-by-ear" }));
     } catch (e) { /* Wissens-Hub nicht verfügbar */ }
 
     B.categories.forEach((cat) => {
