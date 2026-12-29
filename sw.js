@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-753ec89abb97";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-580e68dd3782";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -184,10 +184,10 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=5f72a27a8179",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=641e66f07032",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1e72e9f4d2e4",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=375dd650b996",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=df7e1ccf6bcd",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=86cf83bb6dce",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=de5f67958d5e",
-  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=e794ab917404",
+  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=c50fbdc0b79f",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=9a0c6cb4df47",
@@ -383,9 +383,9 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-el.js": "./knowledge/dist/knowledge-el.js?h=76f5778b6a7d",
   "./knowledge/dist/knowledge-fi.js": "./knowledge/dist/knowledge-fi.js?h=17ad19103c02",
   "./knowledge/dist/knowledge-pt.js": "./knowledge/dist/knowledge-pt.js?h=28d4106f5639",
-  "./knowledge/dist/knowledge-ja.js": "./knowledge/dist/knowledge-ja.js?h=32eb1887e033",
+  "./knowledge/dist/knowledge-ja.js": "./knowledge/dist/knowledge-ja.js?h=654098c4cf33",
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=6c27257ae303",
-  "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=9757307b7f1c",
+  "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=c7f43bad3cde",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=fe44f495c56d",
   "./legal.js": "./legal.js?h=f844ba22a7fb",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",

@@ -978,6 +978,7 @@
 
 /* Zweite Zeile der Studio-Kacheln schneidet Überstehendes ab, arabische Unterlängen brauchen dort mehr Höhe */
 [dir="rtl"] .degree-btn.ss-zone-btn .ss-zone-sub {
+  padding-block: 0.25em;
   line-height: 1.42;
 }
 
