@@ -20776,7 +20776,26 @@ registerColocatedStatic({
   },
   "home.returnTitle": {
     de: "Drei leichte Aufgaben",
-    en: "Three easy tasks"
+    en: "Three easy tasks",
+    fr: "Trois exercices faciles",
+    es: "Tres ejercicios fáciles",
+    it: "Tre esercizi facili",
+    nl: "Drie makkelijke opdrachten",
+    da: "Tre lette opgaver",
+    no: "Tre lette oppgaver",
+    pl: "Trzy łatwe zadania",
+    uk: "Три легкі завдання",
+    ur: "تین آسان سوالات",
+    tr: "Üç kolay soru",
+    ar: "ثلاثة أسئلة سهلة",
+    sv: "Tre lätta uppgifter",
+    el: "Τρεις εύκολες ασκήσεις",
+    fi: "Kolme helppoa tehtävää",
+    pt: "Três tarefas fáceis",
+    ja: "やさしい問題を3問",
+    cs: "Tři lehké úlohy",
+    ko: "쉬운 문제 3개",
+    hu: "Három könnyű feladat"
   },
   "home.dailyRoundTitle": {
     de: "Tagesrunde",
