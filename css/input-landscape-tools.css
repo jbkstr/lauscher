@@ -1481,7 +1481,8 @@ html.is-pinch-zoomed .view-container {
 }
 /* „▶ Moll“ bleibt auch in langen Sprachen auf 320 px einzeilig */
 #endingQuizPane .opt-btn,
-#listeningAidBackdrop .opt-btn {
+#listeningAidBackdrop .opt-btn,
+#innerHearingBackdrop .opt-btn {
   padding-inline: 0.35rem;
 }
 #endingQuizPane .opt-btn:disabled,
@@ -1733,7 +1734,8 @@ html.is-pinch-zoomed .view-container {
 }
 @media (max-height: 420px) {
   #hearingComparisonBackdrop .modal-header,
-  #listeningAidBackdrop .modal-header {
+  #listeningAidBackdrop .modal-header,
+  #innerHearingBackdrop .modal-header {
     padding-block: 0.4rem;
   }
   .hearing-comparison-body {
@@ -1762,6 +1764,9 @@ html.is-pinch-zoomed .view-container {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
+}
+.encore-options.is-single {
+  grid-template-columns: minmax(0, 1fr);
 }
 .encore-options .opt-btn,
 #encorePane button,

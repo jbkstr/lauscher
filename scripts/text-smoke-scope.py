@@ -46,7 +46,7 @@ JS_GROUPS = {
     **dict.fromkeys(["closing-music", "closing-music-score", "closing-music-performance",
                      "listening-pause", "listening-pause-score", "listening-pause-performance"], ["modals"]),
     "hearing-comparison": ["modals", "paths", "account"],
-    **dict.fromkeys(["listening-aid", "interval-lesson"], ["modals"]),
+    **dict.fromkeys(["listening-aid", "interval-lesson", "inner-hearing"], ["modals"]),
     **dict.fromkeys(["musical-encore", "ending-quiz"], ["modals"]),
     "hearing-comparison-plan": ["modals", "paths", "account"],
     "hearing-comparison-storage": ["modals", "paths", "account"],

@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+**„Stell dir die Quinte vor“** (Claude 2, Zweig `claude/project-thread-unl5si`): Karte auf der Seite „Intervalle“, ohne Mikrofon und Wertung. Fertig sind Ablauf, Klang, Tests, Deutsch und Englisch. Es fehlen Höreindruck, 19 Übersetzungen und Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

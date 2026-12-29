@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-abcbb28fe090";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-71a37536b7a8";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -168,7 +168,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=96f870b77442",
+  "./index.html": "./index.html?h=317168b06da7",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=1541f83b89dc",
   "./privacy.html": "./privacy.html?h=b80a3133aa72",
@@ -181,7 +181,7 @@ const PRECACHE_KEYS = {
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=7370b14a7f7f",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=0a87ccd54645",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=86cf83bb6dce",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=9fef195302b3",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=753d4ebb1f8e",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=0213d6912bfc",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=1d8d0ec3728f",
@@ -190,7 +190,7 @@ const PRECACHE_KEYS = {
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=737af1aa9d10",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
-  "./js/icons.js": "./js/icons.js?h=478bd4dc030d",
+  "./js/icons.js": "./js/icons.js?h=7630992c7cba",
   "./js/session-registry.js": "./js/session-registry.js?h=84e21c6355f4",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
   "./js/audio-voices.js": "./js/audio-voices.js?h=0ff7d439b33b",
@@ -211,7 +211,7 @@ const PRECACHE_KEYS = {
   "./js/achievements.js": "./js/achievements.js?h=ff396c2ab4ca",
   "./js/practice-stats.js": "./js/practice-stats.js?h=78826988206b",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
-  "./js/state.js": "./js/state.js?h=e5cc56983294",
+  "./js/state.js": "./js/state.js?h=c3b33c78f5a7",
   "./js/notation.js": "./js/notation.js?h=173c09ef0ccc",
   "./js/notation-theory.js": "./js/notation-theory.js?h=96fc2092e361",
   "./js/modulation.js": "./js/modulation.js?h=42f5ba651cac",
@@ -219,13 +219,13 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
-  "./js/navigation.js": "./js/navigation.js?h=9462c94fd8ea",
+  "./js/navigation.js": "./js/navigation.js?h=d440b3b80f15",
   "./js/home-staff.js": "./js/home-staff.js?h=9a790043a98f",
-  "./js/a11y-focus.js": "./js/a11y-focus.js?h=0df9e2e7685b",
+  "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=646f81e35f5f",
   "./js/categories-notation.js": "./js/categories-notation.js?h=b98b2ef9344a",
-  "./js/categories-intervals.js": "./js/categories-intervals.js?h=82ed50a892e1",
-  "./js/categories.js": "./js/categories.js?h=e40aa05058bf",
+  "./js/categories-intervals.js": "./js/categories-intervals.js?h=4f0bcd351dd3",
+  "./js/categories.js": "./js/categories.js?h=4337f5013188",
   "./js/categories-quickmix.js": "./js/categories-quickmix.js?h=1ddbe2ad87dd",
   "./js/generators.js": "./js/generators.js?h=5ef5fea150ca",
   "./js/notation-intervals.js": "./js/notation-intervals.js?h=d90e22cfad97",
@@ -380,6 +380,7 @@ const RUNTIME_CACHE_KEYS = {
   "./legal.js": "./legal.js?h=f844ba22a7fb",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=f7186d71d2e3&v=2",
+  "./js/inner-hearing.js": "./js/inner-hearing.js?h=4b4ec95a8655&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=98ba8ee267aa&v=2",
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=14ad4d749322&v=2",
   "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=995f13f29a70&v=2",

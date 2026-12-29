@@ -8,6 +8,8 @@
 
 "use strict";
 
+const INNER_HEARING_ENABLED = true; // „Stell dir die Quinte vor“ (js/inner-hearing.js)
+
 function buildIntervalCategoryCatalog() {
   const INTERVAL_PLAY_SECTIONS = [
     {
@@ -73,6 +75,18 @@ function buildIntervalCategoryCatalog() {
       meta: tr("5 Stufen • 35 bis 5 Cent", "5 Levels • 35 down to 5 cents"),
       isBeginner: false
     },
+    ...(INNER_HEARING_ENABLED ? [{
+      id: "inner-hearing",
+      group: groupListen,
+      title: tr("Stell dir die Quinte vor", "Imagine the fifth"),
+      desc: tr(
+        "Hör einen Ton, stell dir die Quinte darüber vor und vergleiche dann. Ohne Mikrofon.",
+        "Hear a note, imagine the fifth above it, then compare. No microphone needed."
+      ),
+      meta: tr("Ohne Wertung", "Not scored"),
+      isBeginner: false,
+      onOpen: () => ensureLazyModuleLoaded("inner-hearing").then(ok => { if (ok) openInnerHearing(); }) // Fenster statt Unterseite
+    }] : []),
     { ...getNotationIntervalMenuItem(), group: groupActiveFree },
     {
       id: "interval-custom",
@@ -620,7 +634,7 @@ function renderIntervalStandardSubpage(container, selectedIntItem, INTERVAL_PLAY
 
 function renderIntervalCategoryPage(container, activeSection, categoryKey) {
   const { INTERVAL_PLAY_SECTIONS, INTERVAL_TYPE_ITEMS, getSectionCardGroups } = buildIntervalCategoryCatalog();
-  const selectedIntItem = activeSection ? INTERVAL_TYPE_ITEMS.find(t => t.id === activeSection) : null;
+  const selectedIntItem = activeSection ? INTERVAL_TYPE_ITEMS.find(t => t.id === activeSection && !t.onOpen) : null;
   if (!selectedIntItem) {
     state.activeCategorySection = null;
     renderCategoryTypeMenu(container, categoryKey, INTERVAL_TYPE_ITEMS);

@@ -4129,6 +4129,35 @@
     </div>
   </div>
 
+  <!-- „Stell dir die Quinte vor“ (js/inner-hearing.js) -->
+  <div id="innerHearingBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true"
+       aria-labelledby="innerHearingTitle" aria-describedby="innerHearingMessage">
+    <div class="modal-dialog hearing-comparison-dialog">
+      <div class="modal-header">
+        <h3 id="innerHearingTitle"></h3>
+        <button id="innerHearingClose" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body hearing-comparison-body">
+        <div id="innerHearingStatus" role="status" aria-atomic="true" tabindex="-1">
+          <p id="innerHearingHeading" class="daily-round-headline"></p>
+          <p id="innerHearingMessage" class="daily-round-intro"></p>
+        </div>
+        <div id="innerHearingChoices" class="encore-options hidden">
+          <button type="button" class="opt-btn" id="innerHearingYes"></button>
+          <button type="button" class="opt-btn" id="innerHearingNo"></button>
+        </div>
+        <div id="innerHearingSounds" class="encore-options hidden">
+          <button type="button" class="opt-btn" id="innerHearingPlayFifth"></button>
+          <button type="button" class="opt-btn" id="innerHearingPlayHeard"></button>
+        </div>
+        <button type="button" class="btn-secondary-action" id="innerHearingReplay"></button>
+        <p id="innerHearingSound" class="hc-compare-status" role="status"></p>
+        <button type="button" class="btn-primary-action hidden" id="innerHearingDone"></button>
+        <button type="button" class="btn-primary-action" id="innerHearingNext"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Hörhilfe für zwei wiederholt verwechselte Klänge (js/listening-aid.js) -->
   <div id="listeningAidBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true"
        aria-labelledby="listeningAidTitle" aria-describedby="listeningAidMessage">
@@ -5236,6 +5265,7 @@
   <script src="js/musical-moments-rhythm.js"></script>
   <script src="js/stage-moments.js"></script>
   <script src="js/musical-moments-mastery.js"></script>
+  <script type="text/plain" data-lazy-module="inner-hearing" data-lazy-src="js/inner-hearing.js"></script>
   <script type="text/plain" data-lazy-module="interval-lesson" data-lazy-src="js/interval-lesson.js"></script>
   <script type="text/plain" data-lazy-module="tutorial-recipes" data-lazy-src="js/tutorial-recipes.js"></script>
   <script src="js/notation-melody-entry.js"></script>
