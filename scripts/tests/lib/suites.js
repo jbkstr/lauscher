@@ -65,6 +65,10 @@ const SUITES = {
     title: "Hörhilfe für Dur und Moll (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
     files: ["js/listening-aid.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/exercise-stage.js", "js/navigation.js"]
   },
+  "ending-quiz": {
+    title: "Letzten Akkord heraushören (Phrasen, Angebot, Ablauf, Rückkehr)",
+    files: ["js/ending-quiz.js", "js/musical-encore.js", "js/daily-round.js", "js/learning-paths.js", "js/navigation.js"]
+  },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
     files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/exam-review.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]

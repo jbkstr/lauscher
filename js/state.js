@@ -20,6 +20,8 @@ class AppState {
     this.listeningAidShown = false; // Hörhilfe (js/listening-aid.js), nur bis zum nächsten App-Start
     this.listeningAidLog = [];      // letzte Aufgaben im Dur/Moll-Einstieg: true = zuerst verwechselt
     this.listeningAid = null;
+    this.endingQuiz = null;        // Letzten Akkord heraushören (js/ending-quiz.js)
+    this.endingPhrasesHeard = [];  // Phrasen, die seit dem App-Start schon dran waren
     this.pathNextHint = null; // „Schritt geschafft“ mit „Weiter“, siehe repeatLearningPathNextHint
 
     const initialVisual = loadVisualPrefs();

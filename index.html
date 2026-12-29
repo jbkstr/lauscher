@@ -4369,9 +4369,36 @@
           <button type="button" class="btn-secondary-action" data-encore="thirds"></button>
           <p id="encoreStatus" class="daily-round-intro" role="status"></p>
           <button type="button" class="btn-secondary-action" data-encore="next"></button>
+          <button type="button" class="btn-secondary-action hidden" id="encoreQuizBtn"></button>
           <div class="daily-round-actions">
             <button type="button" class="btn-primary-action" id="encoreDone"></button>
             <button type="button" class="btn-secondary-action" id="encoreBack"></button>
+          </div>
+        </div>
+        <!-- Letzten Akkord einer unbekannten Phrase selbst heraushören (js/ending-quiz.js) -->
+        <div id="endingQuizPane" class="daily-round-pane hidden">
+          <div id="endingQuizStatus" role="status" aria-atomic="true" tabindex="-1">
+            <p id="endingQuizHeading" class="daily-round-headline"></p>
+            <div id="endingQuizReveal" class="hc-reveal hidden">
+              <div class="hc-reveal-row"><span id="endingQuizRevealLabel" class="hc-reveal-label"></span><span id="endingQuizRevealValue" class="hc-reveal-val"></span></div>
+            </div>
+          </div>
+          <div id="endingQuizChoices" class="encore-options">
+            <button type="button" class="opt-btn" id="endingQuizMajor"></button>
+            <button type="button" class="opt-btn" id="endingQuizMinor"></button>
+          </div>
+          <div id="endingQuizCompare" class="hc-compare hidden">
+            <div class="encore-options">
+              <button type="button" class="opt-btn" id="endingQuizPlayMajor"></button>
+              <button type="button" class="opt-btn" id="endingQuizPlayMinor"></button>
+            </div>
+            <button type="button" class="btn-secondary-action" id="endingQuizDifference"></button>
+          </div>
+          <button type="button" class="btn-secondary-action" id="endingQuizAgain"></button>
+          <p id="endingQuizSound" class="hc-compare-status" role="status"></p>
+          <div class="daily-round-actions">
+            <button type="button" class="btn-primary-action" id="endingQuizNext"></button>
+            <button type="button" class="btn-secondary-action" id="endingQuizBack"></button>
           </div>
         </div>
         <!-- Hörpause zwischen zwei Teilen und „Heute nur hören“ (js/listening-pause.js) -->
@@ -5271,6 +5298,7 @@
   <script src="js/practice-insights.js"></script>
   <script src="js/listening-aid.js"></script>
   <script src="js/musical-encore.js"></script>
+  <script src="js/ending-quiz.js"></script>
   <script src="js/closing-music-score.js"></script>
   <script src="js/closing-music-performance.js"></script>
   <script src="js/closing-music.js"></script>

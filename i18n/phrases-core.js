@@ -28627,5 +28627,26 @@ registerColocatedPhrases({
     ja: "今日、{minutes}分以上練習しました。",
     ko: "오늘 {minutes}분 이상 연습했어요.",
     hu: "Ma legalább {minutes} perc gyakorlás."
+  },
+  "Klingt der letzte Akkord in Dur oder in Moll?": {
+    fr: "Le dernier accord sonne-t-il majeur ou mineur ?",
+    es: "¿El último acorde suena mayor o menor?",
+    it: "L’ultimo accordo suona maggiore o minore?",
+    nl: "Klinkt het laatste akkoord in majeur of in mineur?",
+    da: "Lyder den sidste akkord som dur eller mol?",
+    no: "Høres den siste akkorden ut som dur eller moll?",
+    pl: "Czy ostatni akord brzmi durowo czy mollowo?",
+    uk: "Останній акорд звучить мажорно чи мінорно?",
+    ur: "آخری کورڈ میجر لگتا ہے یا مائنر؟",
+    tr: "Son akor majör mü, minör mü duyuluyor?",
+    ar: "هل يبدو التآلف الأخير ماجور أم مينور؟",
+    sv: "Låter det sista ackordet som dur eller moll?",
+    el: "Η τελευταία συγχορδία ακούγεται μείζονα ή ελάσσονα;",
+    fi: "Kuulostaako viimeinen sointu duurilta vai mollilta?",
+    pt: "O último acorde soa maior ou menor?",
+    ja: "最後のコードはメジャー？ それともマイナー？",
+    cs: "Zní poslední akord durově, nebo mollově?",
+    ko: "마지막 코드는 메이저로 들리나요, 마이너로 들리나요?",
+    hu: "Az utolsó akkord dúrnak vagy mollnak hangzik?"
   }
 });
