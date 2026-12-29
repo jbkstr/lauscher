@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Darstellungsfehler auf schmalen Handys** (Claude 1, Zweig `claude/project-thread-eygxed`): behoben sind umbrechende Instrumentennamen, japanische Schildchen und Aufgabentexte sowie angeschnittene arabische Schrift. Es fehlen die Gegenprüfung mit Apple-Schriften und der Pull Request.
+- **Darstellungsfehler auf schmalen Handys** (Claude 1, Zweig `claude/project-thread-eygxed`): behoben sind umbrechende Instrumentennamen, japanische Schildchen und Aufgabentexte sowie angeschnittene arabische Schrift. In 21 Sprachen und mit Apple-Schriften geprüft. Es fehlt nur der Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
