@@ -29,6 +29,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Consolidated overlapping CSS layers across exercises, warmup, mixer, exams, account, settings, categories, knowledge, and tools (−2,345 lines) without changing visual appearance, themes, landscape layout, or accessibility.
 
 **Fixed**
+- Restored opaque eyes and teeth on affected raccoon poses, preserved fine musical notes and corrected inconsistent sizing in six poses.
 - The Rhythm Wheel’s accessible name includes the visible center label. Holding Enter or Space no longer toggles playback repeatedly.
 - Restored neutral backgrounds on idle bar cards and the highlighted target in rhythm dictation.
 - Restored spacing in the mix and theme editors and list indentation in knowledge references, including right-to-left layouts.

@@ -39,16 +39,16 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "gfuocw81y": [71, 28, 1], // listening 11
   "1dt3vfq70m": [9, 20, -1], // listening 12
   // Standard 168 px · question
-  "gpultb9um": [85, 14, 1], // question 1
+  "10zkehc9ym": [85, 14, 1], // question 1
   "1htqxob74m": [78, 14, 1], // question 2
-  "1xb8rco89u": [94, 14, 1], // question 3
-  "p6elib76u": [74, 14, 1], // question 4
+  "1jj0afa8au": [94, 14, 1], // question 3
+  "152jydo77a": [74, 14, 1], // question 4
   "i9fnl57j2": [87, 14, 1], // question 5
   "1a9mjlr8xe": [91, 14, 1], // question 6
   "1rcebva7se": [90, 14, 1], // question 7
   "p215l1922": [91, 14, 1], // question 8
   "1qdaf4793a": [91, 14, 1], // question 9
-  "1me6ere6ye": [27, 14, -1], // question 10
+  "1a70veq8fu": [21, 14, -1], // question 10
   "n0ybjx86q": [100, 14, 1], // question 11
   "ood2e37qa": [84, 14, 1], // question 12
   "12xwe9n74q": [77, 14, 1], // question 13
@@ -67,14 +67,14 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "ptmuvwo1f": [8, 20, -1], // listening 11
   // Standard HD · question
   "14ka93ko1b": [78, 14, 1], // question 1
-  "1uijflsq9r": [94, 14, 1], // question 2
-  "hu20lfos3": [75, 14, 1], // question 3
+  "1vf10jdpuv": [94, 14, 1], // question 2
+  "1je20wuocn": [75, 14, 1], // question 3
   "scmym7nbb": [86, 14, 1], // question 4
   "1ekag02rfr": [91, 14, 1], // question 5
   "j9yfuompz": [90, 14, 1], // question 6
   "120chf0rzz": [91, 14, 1], // question 7
   "z49szir1b": [91, 14, 1], // question 8
-  "k3wcv9ln3": [31, 14, -1], // question 9
+  "1e5cy61pcj": [21, 14, -1], // question 9
   "1ngfl38t1v": [100, 14, 1], // question 10
   "14y3tu4rd3": [84, 14, 1], // question 11
   "1kfdhgtpn7": [77, 14, 1], // question 12
@@ -86,10 +86,10 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "cqt6qrbpi": [31, 30, -1], // listening 4
   "1bv7j5pcwm": [71, 22, 1], // listening 5
   // Metal 168 px · question
-  "9rzg42bau": [95, 14, 1], // question 1
-  "1iqrnz9acm": [76, 14, 1], // question 2
-  "wv5vjxb6e": [76, 14, 1], // question 3
-  "d2w4dha9y": [81, 14, 1], // question 4
+  "17dv97xbfm": [95, 14, 1], // question 1
+  "44wo74ahi": [76, 14, 1], // question 2
+  "18omp9sbay": [76, 14, 1], // question 3
+  "4ysk4oaee": [81, 14, 1], // question 4
   "13lbxjr9lu": [79, 14, 1], // question 5
   "bz04ap88y": [95, 15, 1], // question 6
   "1izco8j886": [93, 14, 1], // question 7
@@ -101,10 +101,10 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "3no5nxsof": [31, 30, -1], // listening 4
   "1ea5byrufz": [71, 22, 1], // listening 5
   // Metal HD · question
-  "1chk4qftrz": [98, 14, 1], // question 1
-  "mbf8ums87": [92, 14, 1], // question 2
-  "14imex9u8f": [85, 14, 1], // question 3
-  "pv03b3qhv": [81, 14, 1], // question 4
+  "1210ao3tsr": [98, 14, 1], // question 1
+  "lwt27trxb": [92, 14, 1], // question 2
+  "1f6myeubb": [85, 14, 1], // question 3
+  "1fiy3e3q8v": [81, 14, 1], // question 4
   "1bo4wkhwvj": [79, 14, 1], // question 5
   "cuzx8rp4f": [94, 16, 1], // question 6
   "1c3ebefp2b": [92, 14, 1], // question 7

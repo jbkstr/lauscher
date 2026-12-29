@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-c950658feac0";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-03ba5181eccd";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -193,8 +193,8 @@ const PRECACHE_KEYS = {
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=9a0c6cb4df47",
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
-  "./js/mascot-fx.js": "./js/mascot-fx.js?h=737af1aa9d10",
-  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=87453b50cd2c",
+  "./js/mascot-fx.js": "./js/mascot-fx.js?h=28e35bbe24bc",
+  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=3f036549d8f5",
   "./js/icons.js": "./js/icons.js?h=f90ff04c63e3",
   "./js/session-registry.js": "./js/session-registry.js?h=84e21c6355f4",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
@@ -337,9 +337,9 @@ const PRECACHE_KEYS = {
 // Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
 // Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.
 const RUNTIME_CACHE_KEYS = {
-  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=0a5da5bed804",
-  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=279afc3161c9",
-  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=e148bbcc74dd",
+  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=90714e6714f2",
+  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=58ff1b013c02",
+  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=6668e2181258",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
   "./samples/percussion-bundle.js": "./samples/percussion-bundle.js?h=330c2f47200a",
   "./samples/guitar-bundle.js": "./samples/guitar-bundle.js?h=6aedc8876231",
