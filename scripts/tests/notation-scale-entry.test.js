@@ -83,6 +83,14 @@ module.exports = t => {
     assert.equal(pairs("melodic:A"), "2–3 7–8");
     assert.equal(pairs("lydian:G"), "4–5 7–8");
     assert.equal(sb.scaleEntryRule("major:G"), "Halbtonschritte: 3–4, 7–8");
+    assert.equal(sb.scaleEntryLtr("Es – F"), "Es – F");
+    const language = sb.getAppLanguage;
+    try {
+      sb.getAppLanguage = () => "ar";
+      assert.equal(sb.scaleEntryLtr("B♭"), "\u2066B♭\u2069");
+    } finally {
+      sb.getAppLanguage = language;
+    }
   });
 
   t.test("Tonleitern bilden: Hinweis nennt den ersten falschen Schritt, Halbtöne erscheinen ab Stufe 3 erst nach einem Fehler", ctx => {

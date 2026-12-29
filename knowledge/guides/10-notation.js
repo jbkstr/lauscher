@@ -180,6 +180,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Former un intervalle :</strong> Touche la portée pour placer la deuxième note, choisis son altération et vérifie.</li>
         <li><strong>Former un accord :</strong> Place les notes manquantes au-dessus de la basse, en position serrée. Pour modifier une note, sélectionne-la en bas.</li>
+        <li><strong>Former une gamme :</strong> Les huit notes sont déjà là. Ajoute les dièses et les bémols qui manquent, et écoute ta gamme avant de la vérifier.</li>
       </ul>
 
       <h3>Dictées</h3>
@@ -225,6 +226,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Escribir intervalos:</strong> Coloca la segunda nota en el pentagrama, elige su alteración y compruébala.</li>
         <li><strong>Escribir acordes:</strong> Añade las notas que faltan sobre el bajo en posición cerrada. Para cambiar una nota, selecciónala abajo.</li>
+        <li><strong>Escribir escalas:</strong> Las ocho notas ya están puestas. Añade los sostenidos y bemoles que faltan y escucha tu escala antes de comprobarla.</li>
       </ul>
 
       <h3>Dictados</h3>
@@ -270,6 +272,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Scrivere intervalli:</strong> Tocca il pentagramma per inserire la seconda nota, scegli la sua alterazione e verifica.</li>
         <li><strong>Scrivere accordi:</strong> Aggiungi le note mancanti sopra il basso in posizione stretta. Per cambiare una nota, selezionala in basso.</li>
+        <li><strong>Scrivere scale:</strong> Le otto note ci sono già. Aggiungi i diesis e i bemolli che mancano e ascolta la tua scala prima di verificarla.</li>
       </ul>
 
       <h3>Dettati</h3>
@@ -315,6 +318,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Intervallen schrijven:</strong> Tik de tweede noot op de notenbalk, kies het voorteken en controleer het.</li>
         <li><strong>Akkoorden schrijven:</strong> Zet de ontbrekende noten in nauwe ligging boven de bas. Om een noot te wijzigen, selecteer je deze hieronder.</li>
+        <li><strong>Toonladders schrijven:</strong> De acht noten staan er al. Zet de kruisen en mollen die nog ontbreken en luister naar je toonladder voordat je hem controleert.</li>
       </ul>
 
       <h3>Dictees</h3>
@@ -360,6 +364,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Byg intervaller:</strong> Tryk ind den anden node i systemet, vælg dens fortegn og tjek den.</li>
         <li><strong>Byg akkorder:</strong> Sæt ind de manglende toner i tæt beliggenhed over bassen. For at skifte vælger du en tone nedenfor.</li>
+        <li><strong>Byg skalaer:</strong> De otte noder står der allerede. Sæt de krydser og b’er, der mangler, og hør din skala, før du tjekker den.</li>
       </ul>
 
       <h3>Diktat</h3>
@@ -405,6 +410,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Bygge intervaller:</strong> Trykk inn den andre noten i systemet, velg fortegnet dens og sjekk den.</li>
         <li><strong>Bygge akkorder:</strong> Sett inn de manglende tonene i tett leie over bassen. For å endre velger du en tone nedenfor.</li>
+        <li><strong>Bygge skalaer:</strong> De åtte notene står der allerede. Sett inn kryssene og b-ene som mangler, og hør på skalaen din før du sjekker den.</li>
       </ul>
 
       <h3>Diktat</h3>
@@ -450,6 +456,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Budowanie interwałów:</strong> Wstaw drugą nutę na pięciolinię, wybierz jej znak i sprawdź.</li>
         <li><strong>Budowanie akordów:</strong> Uzupełnij brakujące dźwięki nad basem w układzie skupionym. Aby zmienić nutę, wybierz ją na dole.</li>
+        <li><strong>Budowanie gam:</strong> Osiem nut jest już zapisanych. Dodaj brakujące krzyżyki i bemole i posłuchaj swojej gamy, zanim ją sprawdzisz.</li>
       </ul>
 
       <h3>Dyktanda</h3>
@@ -495,6 +502,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Tvoření intervalů:</strong> Klepnutím umísti druhou notu do osnovy, zvol její posuvku a zkontroluj ji.</li>
         <li><strong>Tvoření akordů:</strong> Doplň chybějící tóny v úzké harmonii nad bas. Když chceš něco změnit, vyber tón dole.</li>
+        <li><strong>Tvoření stupnic:</strong> Osm not už je zapsaných. Doplň chybějící křížky a béčka a poslechni si svou stupnici, než ji zkontroluješ.</li>
       </ul>
 
       <h3>Diktáty</h3>
@@ -540,6 +548,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Aralık kurma:</strong> İkinci notayı dizeğe yerleştir, değiştirici işaretini seç ve kontrol et.</li>
         <li><strong>Akor kurma:</strong> Eksik sesleri basın üzerine dar konumda ekle. Bir notayı değiştirmek için onu altta seç.</li>
+        <li><strong>Gam kurma:</strong> Sekiz nota zaten yazılı. Eksik diyez ve bemolleri ekle, kontrol etmeden önce gamını dinle.</li>
       </ul>
 
       <h3>Dikteler</h3>
@@ -585,6 +594,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Побудова інтервалів:</strong> Постав другу ноту на стан, вибери її знак і перевір.</li>
         <li><strong>Побудова акордів:</strong> Додай пропущені звуки над басом у тісному розташуванні. Щоб змінити ноту, вибери її внизу.</li>
+        <li><strong>Побудова гам:</strong> Вісім нот уже записані. Додай дієзи та бемолі, яких бракує, і послухай свою гаму, перш ніж перевірити її.</li>
       </ul>
 
       <h3>Диктанти</h3>
@@ -630,6 +640,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>وقفے بنائیں:</strong> دوسرا نوٹ اسٹاف پر رکھیں، اس کی علامت چنیں اور جانچیں۔</li>
         <li><strong>کورڈ بنائیں:</strong> باس کے اوپر غائب سُر قریبی ترتیب میں لگائیں۔ کسی نوٹ کو بدلنے کے لیے اسے نیچے چنیں۔</li>
+        <li><strong>اسکیل بنائیں:</strong> آٹھوں نوٹ پہلے سے موجود ہیں۔ جو شارپ اور فلیٹ باقی ہیں وہ لگائیں، اور جانچنے سے پہلے اپنا اسکیل سنیں۔</li>
       </ul>
 
       <h3>املا</h3>
@@ -675,6 +686,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>كتابة المسافات:</strong> ضع النغمة الثانية على المدرج، واختر علامة تحويلها ثم تحقق منها.</li>
         <li><strong>كتابة التآلفات:</strong> أضف النغمات الناقصة فوق الباص في وضع متقارب. ولتغيير نغمة، حدّدها في الأسفل.</li>
+        <li><strong>كتابة السلالم:</strong> النغمات الثماني موجودة بالفعل. أضف علامات الدييز والبيمول الناقصة، واستمع إلى سلمك قبل التحقّق منه.</li>
       </ul>
 
       <h3>الإملاءات</h3>
@@ -720,6 +732,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Skriva intervall:</strong> Tryck in den andra noten i systemet, välj dess förtecken och kontrollera den.</li>
         <li><strong>Skriva ackord:</strong> Sätt ut de toner som saknas i sammanträngt läge ovanför basen. Vill du ändra något väljer du en ton längst ner.</li>
+        <li><strong>Skriva skalor:</strong> De åtta noterna står redan där. Sätt ut de kors och b-förtecken som saknas och lyssna på din skala innan du kontrollerar den.</li>
       </ul>
 
       <h3>Diktat</h3>
@@ -765,6 +778,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Γραφή διαστημάτων:</strong> Βάλε τη δεύτερη νότα στο πεντάγραμμο, διάλεξε την αλλοίωση και έλεγξέ τη.</li>
         <li><strong>Γραφή συγχορδιών:</strong> Συμπλήρωσε τις νότες που λείπουν σε κλειστή θέση πάνω από το μπάσο. Για να αλλάξεις μια νότα, διάλεξέ τη από κάτω.</li>
+        <li><strong>Γραφή κλιμάκων:</strong> Οι οκτώ νότες είναι ήδη στη θέση τους. Βάλε τις διέσεις και τις υφέσεις που λείπουν και άκου την κλίμακά σου πριν την ελέγξεις.</li>
       </ul>
 
       <h3>Υπαγόρευση</h3>
@@ -810,6 +824,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Intervallien kirjoitus:</strong> Napauta toinen nuotti viivastolle, valitse sen etumerkki ja tarkista.</li>
         <li><strong>Sointujen kirjoitus:</strong> Lisää puuttuvat sävelet ahtaassa asettelussa basson yläpuolelle. Kun haluat muuttaa nuottia, valitse se alta.</li>
+        <li><strong>Asteikkojen kirjoitus:</strong> Kahdeksan nuottia on jo paikoillaan. Lisää puuttuvat ylennykset ja alennukset ja kuuntele asteikkosi ennen kuin tarkistat sen.</li>
       </ul>
 
       <h3>Diktaatti</h3>
@@ -855,6 +870,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Formar intervalos:</strong> toque na pauta para colocar a segunda nota, escolha o acidente e confira.</li>
         <li><strong>Formar acordes:</strong> complete as notas que faltam em posição fechada acima do baixo. Para mudar uma nota, selecione-a embaixo.</li>
+        <li><strong>Formar escalas:</strong> as oito notas já estão na pauta. Acrescente os sustenidos e bemóis que faltam e ouça sua escala antes de conferir.</li>
       </ul>
 
       <h3>Ditado</h3>
@@ -900,6 +916,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>音程を書く：</strong>五線に2つ目の音をタップし、臨時記号を選んで確認します。</li>
         <li><strong>和音を書く：</strong>バスの上に、足りない音を密集配置で書き足します。音を直すには、下で選んでください。</li>
+        <li><strong>音階を書く：</strong>8つの音符はもう並んでいます。足りないシャープとフラットを付け、確認する前に書いた音階を聴いてみましょう。</li>
       </ul>
 
       <h3>聴音</h3>
@@ -945,6 +962,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>음정 만들기:</strong> 두 번째 음표를 오선에 놓고 임시표를 고른 다음 확인하세요.</li>
         <li><strong>화음 만들기:</strong> 베이스 위에 빠진 음을 밀집배치로 놓으세요. 고치려면 아래에서 음을 고르세요.</li>
+        <li><strong>음계 만들기:</strong> 여덟 음표는 이미 놓여 있어요. 빠진 올림표와 내림표를 붙이고, 확인하기 전에 직접 쓴 음계를 들어 보세요.</li>
       </ul>
 
       <h3>받아쓰기</h3>
@@ -990,6 +1008,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Hangközök építése:</strong> koppintsd a második hangot a vonalrendszerbe, válaszd ki a módosítójelét, és ellenőrizd.</li>
         <li><strong>Akkordok építése:</strong> tedd a hiányzó hangokat szűk fekvésben a basszus fölé. Módosításhoz alul válassz ki egy hangot.</li>
+        <li><strong>Skálák építése:</strong> a nyolc hang már ott van. Tedd ki a hiányzó kereszteket és béket, és hallgasd meg a skáládat, mielőtt ellenőrzöd.</li>
       </ul>
 
       <h3>Diktálások</h3>

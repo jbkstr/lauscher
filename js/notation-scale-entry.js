@@ -77,9 +77,14 @@ function scaleEntryPool(level) {
   });
 }
 
+// Sonst stünden auf Arabisch und Urdu „♭B“ und die Notenreihe rückwärts da.
+function scaleEntryLtr(text) {
+  return ["ur", "ar"].includes(getAppLanguage()) ? `\u2066${text}\u2069` : text;
+}
+
 function scaleEntryDisplayName(key) {
   const { scale, letter, accidental } = parseScaleEntryKey(key);
-  const root = formatSpelledNotationNote(letter, accidental, 4, false);
+  const root = scaleEntryLtr(formatSpelledNotationNote(letter, accidental, 4, false));
   if (!["major", "natural", "harmonic", "melodic", "melodic-down"].includes(scale)) return formatScaleTitle(root, notationScaleLabel(scale));
   const minor = scale !== "major";
   const code = key.split(":")[1];
@@ -187,7 +192,7 @@ function scaleEntryDegree(ex, index) {
 }
 
 function scaleEntryNoteLabel(ex, slot) {
-  return tf("Ton {n}", "Note {n}", { n: scaleEntryDegree(ex, slot.index) }) + " · " + slot.note.shortName;
+  return tf("Ton {n}", "Note {n}", { n: scaleEntryDegree(ex, slot.index) }) + " · " + scaleEntryLtr(slot.note.shortName);
 }
 
 function scaleEntryFeedback(ex) {
@@ -195,7 +200,7 @@ function scaleEntryFeedback(ex) {
   if (ex.entryError !== "step") return scaleEntryNoteLabel(ex, slot);
   const { tones } = ex.targetItem;
   const before = tones[slot.index - 1];
-  const note = before.shortName;
+  const note = scaleEntryLtr(before.shortName);
   switch (Math.abs(tones[slot.index].midi - before.midi)) {
     case 1: return tf("Nach {note} folgt ein Halbton.", "A semitone comes after {note}.", { note });
     case 2: return tf("Nach {note} folgt ein Ganzton.", "A whole tone comes after {note}.", { note });
@@ -240,7 +245,7 @@ function renderScaleEntryStage(ex) {
   const { key, tones, displayName } = ex.targetItem;
   const solved = Boolean(ex.entryResult);
   document.getElementById("stageSubtext").textContent = solved ? displayName : tr("Schreibe diese Tonleiter", "Write this scale");
-  document.getElementById("stageMainText").textContent = solved ? tones.map(n => n.shortName).join(" – ") : displayName;
+  document.getElementById("stageMainText").textContent = solved ? scaleEntryLtr(tones.map(n => n.shortName).join(" – ")) : displayName;
   document.getElementById("stageFunctionText").textContent = isScaleEntryRuleShown(ex) ? scaleEntryRule(key)
     : tr("Wo liegen die Halbtonschritte?", "Where are the semitones?");
   renderStageStreakUI();
@@ -358,10 +363,10 @@ registerExerciseMode("notation-scale-build", {
       contrastSvg: id => buildScaleEntryLensSvg("major:G", id !== "plain"),
       contrastOptions: () => [
         { id: "plain", tone: "peach", title: tr("Ohne Kreuz", "Without the sharp"),
-          sub: formatSpelledNotationNote("F", 0, 5, false) + " – " + formatSpelledNotationNote("G", 0, 5, false),
+          sub: scaleEntryLtr(formatSpelledNotationNote("F", 0, 5, false) + " – " + formatSpelledNotationNote("G", 0, 5, false)),
           play: () => playScaleEntryLens(false) },
         { id: "sharp", tone: "sage", title: tr("Mit Kreuz", "With the sharp"),
-          sub: formatSpelledNotationNote("F", 1, 5, false) + " – " + formatSpelledNotationNote("G", 0, 5, false),
+          sub: scaleEntryLtr(formatSpelledNotationNote("F", 1, 5, false) + " – " + formatSpelledNotationNote("G", 0, 5, false)),
           play: () => playScaleEntryLens(true) }
       ],
       trickTitle: scaleEntryTitle,
@@ -380,7 +385,7 @@ registerExerciseMode("notation-scale-build", {
       actTitle: () => scaleEntryDisplayName("major:G"),
       actText: () => tr("Ton 7 ist schon gewählt. Setze das Kreuz und drücke „Prüfen“.", "Note 7 is already selected. Add the sharp and press “Check”."),
       doneTitle: () => tr("Richtig!", "Correct!"),
-      doneText: ex => ex.targetItem.tones.map(n => n.shortName).join(" – "),
+      doneText: ex => scaleEntryLtr(ex.targetItem.tones.map(n => n.shortName).join(" – ")),
       playConfirmation: ex => playScaleEntry({ ex })
     },
     scaffold: {

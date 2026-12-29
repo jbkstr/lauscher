@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Codex · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 29.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Tonleitern bilden** (Claude 2, Zweig `claude/project-thread-rt8bm7`): neue Übung `notation-scale-build` in `js/notation-scale-entry.js` mit sechs Stufen, Einführung, Anleitung und Tests auf Deutsch und Englisch. Es fehlen die 19 Übersetzungen.
+- **Tonleitern bilden** (Claude 2, Zweig `claude/project-thread-rt8bm7`): fertig in 21 Sprachen, wartet auf Freigabe zum Merge.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
