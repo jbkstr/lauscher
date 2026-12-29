@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+Codex · `codex/pwa-bordun` · PWA-Update und Kammerton. Update ab Build 86 und Bereinigung falsch gespeicherter Module in Chrome online und offline geprüft. Offen sind Bordun und Abschlussprüfung.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
