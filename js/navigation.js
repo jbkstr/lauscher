@@ -1353,9 +1353,11 @@ function setModalVisibility(modalName) {
       startBreakReminderTicker();
     }
   }
+  const leavingThemeUnlock = _modalA11yOpenName === "themeUnlock" && modalName !== "themeUnlock";
   const leavingPathDayEnd = _modalA11yOpenName === "pathDayEnd" && modalName !== "pathDayEnd";
   syncModalAccessibility(modalName);
   if (leavingPathDayEnd) resumeAfterPathDayEnd();
+  if (leavingThemeUnlock && !modalName) repeatLearningPathNextHint();
 }
 
 // Pillen-Fenster ([Fenster-ID, Pillen-ID]) – einzige Liste für Schließen, Android-„Zurück“, Escape und aria-expanded.
@@ -1701,7 +1703,7 @@ function applyHistorySnapshot(snapshot) {
         openExamResultView(snapshot.activeExamResultId, { fromHistory: true, returnView: snapshot.examResultReturnView });
       } else if (targetView === "knowledge-detail" && snapshot.knowledgeDetail) {
         if (snapshot.knowledgeDetail.kind === "article") {
-          openKnowledgeArticle(snapshot.knowledgeDetail.id);
+          openKnowledgeArticle(snapshot.knowledgeDetail.id, { pathId: snapshot.knowledgeDetail.pathId });
         } else {
           openKnowledgeRef(snapshot.knowledgeDetail.key);
         }

@@ -17,6 +17,7 @@ class AppState {
     this.exerciseReturnView = "home";
     this.pathDayEndShown = false; // nur bis zum nächsten App-Start
     this.pathDayEnd = null;
+    this.pathNextHint = null; // „Schritt geschafft“ mit „Weiter“, siehe repeatLearningPathNextHint
 
     const initialVisual = loadVisualPrefs();
 

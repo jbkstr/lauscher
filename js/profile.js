@@ -1611,9 +1611,9 @@ function hideAppToast() {
 }
 
 /** Wie showAppToast, wartet aber, bis ein sichtbarer Hinweis (etwa „Schritt geschafft“ mit „Weiter“) weg ist. */
-function queueAppToast(msg, variant, durationMs) {
-  if (document.getElementById("appToast")?.classList.contains("is-visible")) _appToastQueue.push([msg, variant, durationMs]);
-  else showAppToast(msg, variant, durationMs);
+function queueAppToast(...toast) {
+  if (document.getElementById("appToast")?.classList.contains("is-visible")) _appToastQueue.push(toast);
+  else showAppToast(...toast);
 }
 
 // Einheitliches Muster für destruktive Aktionen:
