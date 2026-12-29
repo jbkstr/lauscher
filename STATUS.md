@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Gemini | Projekt-Skills & `DECISIONS.md`: 4 modulare On-Demand-Skills (`new-exercise-mode`, `batch-translate`, `a11y-acceptance`, `release-lauscher`) unter `.agents/skills/` (mit Symlink `.claude/skills` für Claude Code), kompaktes `DECISIONS.md` und 1-Zeilen-Verweis in `AGENTS.md`. | — |
 | 29.12.2026 | Gemini | Entwickler-Werkzeuge, Wächter & Claude-Hook: `context.py` mit Worktree-Fallback & `--include-content`, `build-map.py` mit Modal-Untersektionen & camelCase-`const`, `test-scope.py` dynamisch an `registerExerciseMode()` gekoppelt, 4 neue Architektur-Wächter (`"use strict"`, CSP, Regel-Globs, `STATUS.md` ≤ 80 Z.) und `.claude/settings.json`-`PreToolUse`-Hook gegen Hand-Edits an generierten Dateien. | [195](https://github.com/jbkstr/lauscher/pull/195) |
 | 29.12.2026 | Gemini | Regel-Diät & Drift-Bereinigung: `.claude/rules/exercise-modes.md` in 5 fokussierte Regeln aufgeteilt (Auto-Load `catalogs.js` −50 %, `categories.js` −39 %), offene `js/`-Dateien per `paths:` abgedeckt, `AGENTS.md` gestrafft & `registerAudioSession()` aktualisiert, Sprachzahlen (21/19) & Test-Laufzeiten vereinheitlicht. | [194](https://github.com/jbkstr/lauscher/pull/194) |
 | 29.12.2026 | Claude 2 | „Intervalle“: neue Karte „Stell dir die Quinte vor“. Ausgangston hören, Quinte vorstellen oder summen, mit einem Ton vergleichen. Ohne Mikrofon und Wertung (21 Sprachen). | [193](https://github.com/jbkstr/lauscher/pull/193) |
 | 29.12.2026 | Claude 2 | „Melodisch (Aufwärts)“, Stufe 1: Eine Hörlektion ersetzt die Einführung. Erst Prime und Oktave, dann große Terz und Quinte, dann alle vier vergleichen und sechsmal verdeckt heraushören. Zählt nirgends mit, gilt auch in den Lernpfaden (21 Sprachen). | [192](https://github.com/jbkstr/lauscher/pull/192) |
-| 29.12.2026 | Codex | PWA lädt Module über versionierte URLs und ersetzt falsch gespeicherte Kopien. Bordun liest und speichert den Kammerton schon vor dem ersten Öffnen des Stimmgeräts. | [191](https://github.com/jbkstr/lauscher/pull/191) |
 
 ## Gerade in Arbeit
 
