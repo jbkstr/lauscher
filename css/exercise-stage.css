@@ -476,11 +476,8 @@
   max-width: 100%;
 }
 
-.bar-target {
-  background-color: var(--peach-soft);
-  box-shadow: inset 0 0 0 1.5px var(--peach);
-}
-
+/* Auf einzelnen Taktkarten markiert nur die Schrift das Ziel.
+   Im durchgehenden Rhythmussystem hebt sich auch die Fläche ab. */
 .bar-card.bar-target .bar-tag,
 .bar-card.bar-target .bar-roman,
 .bar-card.bar-target .bar-label {

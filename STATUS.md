@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 29.12.2026, Codex · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Codex | Neutrale Taktkarten, Abstände im Mix- und Farbeditor und Einrückung der Wissenslisten wiederhergestellt. Rhythmus-Rad mit sichtbarem Text im zugänglichen Namen und Schutz gegen Tastenwiederholung. | [201](https://github.com/jbkstr/lauscher/pull/201) |
 | 29.12.2026 | Claude 2 | Neue Übung „Tonleitern bilden“ unter Notation mit sechs Stufen, vom Dur bis zu Kirchentonarten und Bassschlüssel (21 Sprachen). | [200](https://github.com/jbkstr/lauscher/pull/200) |
 | 29.12.2026 | Codex | Griffbrett und Metronom warten auf ihre Module. Bei Ladefehlern ist ein neuer Versuch direkt in der Ansicht möglich (21 Sprachen). Zweistimmiges Diktat auf Tablets wieder in voller Größe. | [199](https://github.com/jbkstr/lauscher/pull/199) |
 | 29.12.2026 | Claude 2 | „Erstes Instrumentenjahr“ mit Hörhilfe zu Dur und Moll und Hinweis auf den zweiten Übungstag, Klaviatur mit „Vorher“ und „Jetzt“ zwischen Dur und Moll (21 Sprachen). | [198](https://github.com/jbkstr/lauscher/pull/198) |
 | 29.12.2026 | Claude 2 | Lernpfade: Das Fenster „So bekommst du Häkchen“ zeigt die Wertung in Bildern und ersetzt den Regeltext am Seitenende (21 Sprachen). | [197](https://github.com/jbkstr/lauscher/pull/197) |
-| 29.12.2026 | Gemini | Projekt-Skills & `DECISIONS.md`: 4 modulare On-Demand-Skills (`new-exercise-mode`, `batch-translate`, `a11y-acceptance`, `release-lauscher`) unter `.agents/skills/` (mit Symlink `.claude/skills` für Claude Code), kompaktes `DECISIONS.md` und 1-Zeilen-Verweis in `AGENTS.md`. | [196](https://github.com/jbkstr/lauscher/pull/196) |
 
 ## Gerade in Arbeit
 

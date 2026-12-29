@@ -15,11 +15,11 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1367–1821` GEMEINSAME FORMULARFELDER & AUSWAHLLISTEN
 - `L1822–1893` GEMEINSAME FILTER-PILLEN & TAGS
 
-## `css/exercise-stage.css` (1944 Zeilen)
+## `css/exercise-stage.css` (1941 Zeilen)
 
-- `L2–1134` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
-- `L1135–1891` SOLFÈGE KLAVIATUR (H bis D)
-- `L1892–1944` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
+- `L2–1131` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
+- `L1132–1888` SOLFÈGE KLAVIATUR (H bis D)
+- `L1889–1941` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
 
 ## `css/modals-onboarding.css` (2158 Zeilen)
 
@@ -29,16 +29,16 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1245–1962` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
 - `L1963–2158` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
-## `css/rhythm-home-exams.css` (6418 Zeilen)
+## `css/rhythm-home-exams.css` (6419 Zeilen)
 
-- `L2–1360` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
-- `L1361–2964` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
-- `L2965–3768` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
-- `L3769–3955` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
-- `L3956–4060` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
-- `L4061–5658` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
-- `L5659–5826` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
-- `L5827–6418` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
+- `L2–1361` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
+- `L1362–2965` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
+- `L2966–3769` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
+- `L3770–3956` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
+- `L3957–4061` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
+- `L4062–5659` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
+- `L5660–5827` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
+- `L5828–6419` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
 ## `css/tools-exercise-layout.css` (5955 Zeilen)
 
@@ -77,14 +77,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L6012–6302` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L6303–6558` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (8128 Zeilen)
+## `css/account-categories-hubs.css` (8134 Zeilen)
 
-- `L2–2516` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
-- `L2517–3590` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
-- `L3591–4664` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
-- `L4665–5147` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L5148–6858` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L6859–8128` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L2–2514` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
+- `L2515–3588` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
+- `L3589–4662` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
+- `L4663–5145` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+- `L5146–6864` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L6865–8134` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/tablature.css` (935 Zeilen)
 
