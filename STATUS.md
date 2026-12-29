@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 29.12.2026 | Claude 2 | Lernpfade: Das Fenster „So bekommst du Häkchen“ zeigt die Wertung in Bildern und ersetzt den Regeltext am Seitenende (21 Sprachen). | PRLINK |
+| 29.12.2026 | Claude 2 | Lernpfade: Das Fenster „So bekommst du Häkchen“ zeigt die Wertung in Bildern und ersetzt den Regeltext am Seitenende (21 Sprachen). | [197](https://github.com/jbkstr/lauscher/pull/197) |
 | 29.12.2026 | Gemini | Projekt-Skills & `DECISIONS.md`: 4 modulare On-Demand-Skills (`new-exercise-mode`, `batch-translate`, `a11y-acceptance`, `release-lauscher`) unter `.agents/skills/` (mit Symlink `.claude/skills` für Claude Code), kompaktes `DECISIONS.md` und 1-Zeilen-Verweis in `AGENTS.md`. | [196](https://github.com/jbkstr/lauscher/pull/196) |
 | 29.12.2026 | Gemini | Entwickler-Werkzeuge, Wächter & Claude-Hook: `context.py` mit Worktree-Fallback & `--include-content`, `build-map.py` mit Modal-Untersektionen & camelCase-`const`, `test-scope.py` dynamisch an `registerExerciseMode()` gekoppelt, 4 neue Architektur-Wächter (`"use strict"`, CSP, Regel-Globs, `STATUS.md` ≤ 80 Z.) und `.claude/settings.json`-`PreToolUse`-Hook gegen Hand-Edits an generierten Dateien. | [195](https://github.com/jbkstr/lauscher/pull/195) |
 | 29.12.2026 | Gemini | Regel-Diät & Drift-Bereinigung: `.claude/rules/exercise-modes.md` in 5 fokussierte Regeln aufgeteilt (Auto-Load `catalogs.js` −50 %, `categories.js` −39 %), offene `js/`-Dateien per `paths:` abgedeckt, `AGENTS.md` gestrafft & `registerAudioSession()` aktualisiert, Sprachzahlen (21/19) & Test-Laufzeiten vereinheitlicht. | [194](https://github.com/jbkstr/lauscher/pull/194) |
