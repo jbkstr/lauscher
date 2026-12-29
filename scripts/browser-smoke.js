@@ -196,6 +196,13 @@
       : (isLandscape && view.clientHeight <= 480 ? B.minStageLandscapeShort : B.minStage);
     const stageH = stageHidden ? null : stageWrap.clientHeight;
     const problems = [];
+    // Im flachen Querformat (bis 540 px Höhe) teilen sich die Tasten die verfügbare Rasterhöhe.
+    if (B.state.currentExercise?.isTwoVoiceDictation && w.matchMedia("(pointer: coarse) and (min-height: 541px)").matches) {
+      const keys = view.querySelectorAll(".tv-voice-btn, .tv-bar-btn, .tv-help-btn");
+      if ([...keys].some(key => key.offsetHeight && key.offsetHeight < 44)) {
+        problems.push("Zweistimmiges Diktat: Stimm-, Takt- oder Hilfetaste unter 44 px");
+      }
+    }
     if (B.state.settings.mode === "sing-sight") {
       const notes = d.querySelectorAll("#barsGrid .sing-sight-staff .notation-note-group");
       if (!notes.length || notes.length !== B.state.currentExercise?.singTask?.targetMidis?.length ||
@@ -460,6 +467,16 @@
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
     if (!ex) return false;
     if (w.isStudioBandMode(ex.type)) return answerStudio(w, ex, true);
+    if (ex.isTwoVoiceDictation) {
+      for (const voiceId of ex.requiredVoices) {
+        const solution = w.resolveTwoVoiceDraftBars(ex, voiceId, { showSolution: true });
+        ex.editor.drafts[voiceId] = solution.map(bar =>
+          w.cloneVoiceDictationBar(bar.map(ev => ({ ...ev, sign: ev.note?.shownAccidental || 0 }))));
+      }
+      w.finishTwoVoiceDictation(ex, false);
+      if (ex.entryResult !== "correct") throw new Error("Zweistimmiges Diktat: Musterlösung nicht als richtig gewertet");
+      return true;
+    }
     if (w.isAuralMode(ex.type)) {
       if (ex.expected) return false;
       ex.draft = ex.answer.slice();
@@ -500,7 +517,7 @@
       if (ex.isChord) w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
       return true;
     }
-    if (!ex.targetItem || !Array.isArray(ex.choices) || ex.isNotationEntry || ex.isTwoVoiceDictation || ex.isCadenceDictation) return false;
+    if (!ex.targetItem || !Array.isArray(ex.choices) || ex.isNotationEntry || ex.isCadenceDictation) return false;
     if (ex.isTabKeyboard || (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading)) {
       const pcs = ex.targetItem.isChord && Array.isArray(ex.targetItem.pcs) ? ex.targetItem.pcs : [ex.targetItem.pc];
       pcs.forEach((pc) => w.document.querySelector(`#solfegeKeyboardWrap button[data-pc="${pc}"]`)?.click());

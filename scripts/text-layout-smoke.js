@@ -369,6 +369,18 @@
         B.state.profile.fretboardTab = before;
       });
     });
+    // Auch nach einem erfolgreichen Abruf den Fehlerzustand mit echtem Wiederholungs-Knopf messen.
+    view("tool:load-error", "tools", () => {
+      const { isLazyModuleLoaded, ensureLazyModuleLoaded } = w;
+      try {
+        w.isLazyModuleLoaded = key => key !== "capo" && isLazyModuleLoaded(key);
+        w.ensureLazyModuleLoaded = key => key === "capo" ? Promise.resolve(false) : ensureLazyModuleLoaded(key);
+        w.openCapoView();
+      } finally {
+        w.isLazyModuleLoaded = isLazyModuleLoaded;
+        w.ensureLazyModuleLoaded = ensureLazyModuleLoaded;
+      }
+    });
     // Klaviatur nach dem Wechsel von Dur zu Moll: „Vorher“ und „Jetzt“, in der Umkehrung mit den längsten Namen
     view("tool:piano-guide-compare", "tools", () => {
       Object.assign(w.getPianoGuideState(), { tab: "chords", rootPc: 6, rootLetter: null, qualityId: "maj", inversion: 1, compare: null });
