@@ -1250,6 +1250,74 @@ function clearLearningPathRun() {
   state.learningPathRun = null;
 }
 
+// Pilot nur im regulären Pfadschritt. Das Profil und die Wertung bleiben unverändert.
+const PATH_DAY_END_ENABLED = true;
+
+function shouldOfferPathDayEnd() {
+  const run = state.learningPathRun;
+  if (!PATH_DAY_END_ENABLED || run?.pathId !== "songs-by-ear" || run.stepKey !== `chord-arp-up:${CHORD_ENTRY_LEVEL}`
+      || state.currentView !== "exercise" || state.pathDayEndShown || !isProgressHintsEnabled()
+      || state.listenOnly?.active || state.focusDrill) return false;
+  const hit = getCurrentLearningPathRunEntry();
+  if (!hit || getLearningPathStepStatus(hit.entry.step) !== "started") return false;
+  const stats = getPracticeNodeStats(run.stepKey);
+  return stats.days < NODE_MASTERED_MIN_DAYS && stats.lastDay === getLevelStatsDay()
+    && getNodeMasteryProgress(stats).remaining === 0;
+}
+
+function renderPathDayEnd() {
+  document.getElementById("pathDayEndTitle").textContent = tr("Dur und Moll gut erkannt!", "Well done telling major and minor apart!");
+  document.getElementById("pathDayEndBody").textContent = tr(
+    "Für das Häkchen brauchst du noch einen zweiten Übungstag. Hör dir die Akkorde an einem anderen Tag noch einmal an.",
+    "You need a second day of practice to earn the checkmark. Try listening to the chords again another day."
+  );
+  document.getElementById("pathDayEndHome").textContent = tr("Für heute fertig", "Done for today");
+  document.getElementById("pathDayEndPath").textContent = tr("Etwas anderes üben", "Practice something else");
+  document.getElementById("pathDayEndContinue").textContent = tr("Weiterüben", "Keep practicing");
+}
+
+// Erst nach dem Antwortklang aufrufen. Auch den letzten Toast ganz ausblenden lassen.
+// Derselbe abbrechbare Timer wie beim normalen Weitergehen schützt vor einem späten Dialog.
+function offerPathDayEnd(ex) {
+  if (!shouldOfferPathDayEnd()) return false;
+  if (getOpenModalName() || document.hidden) return true;
+  if (state.streakState?.activeNoticeMilestone || !document.getElementById("appToast").classList.contains("hidden")) {
+    audioEngine.registerTimer(() => {
+      if (state.currentExercise === ex) offerPathDayEnd(ex);
+    }, 200);
+    return true;
+  }
+  state.pathDayEndShown = true;
+  state.pathDayEnd = { ex, resume: false };
+  renderPathDayEnd();
+  setModalVisibility("pathDayEnd");
+  pushAppHistory("pathDayEnd");
+  return true;
+}
+
+function choosePathDayEnd(target) {
+  if (!state.pathDayEnd) return;
+  if (target === "continue") {
+    if (state.settings.autoNextAfterCorrect || state.settings.loop) prepareAudioNonBlocking();
+    state.pathDayEnd.resume = true;
+    closeActiveModal();
+    return;
+  }
+  state.pathDayEnd = null;
+  setModalVisibility(null);
+  switchView(target, { skipHistoryPush: true });
+  replaceAppHistory(null);
+}
+
+// Escape und Zurück stellen die nächste Aufgabe still bereit.
+function resumeAfterPathDayEnd() {
+  const pending = state.pathDayEnd;
+  state.pathDayEnd = null;
+  if (!pending || state.currentView !== "exercise" || state.currentExercise !== pending.ex) return;
+  generateExercise();
+  if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playSequence();
+}
+
 /**
  * Nach jeder gezählten Aufgabe (recordPracticeNodeResult): Wird die Stufe des laufenden Pfad-Schritts
  * gerade sicher, gibt es einen Toast mit „Weiter“ zum nächsten offenen Schritt. „Sitzt sicher“ steht dort nur,
@@ -1732,6 +1800,9 @@ function refreshLearningPathSurfaces() {
 }
 
 function initLearningPaths() {
+  document.getElementById("pathDayEndHome")?.addEventListener("click", () => choosePathDayEnd("home"));
+  document.getElementById("pathDayEndPath")?.addEventListener("click", () => choosePathDayEnd("path-detail"));
+  document.getElementById("pathDayEndContinue")?.addEventListener("click", () => choosePathDayEnd("continue"));
   document.getElementById("homePathRow")?.addEventListener("click", () => {
     const active = getActiveLearningPath();
     if (active) openLearningPathDetail(active.id);

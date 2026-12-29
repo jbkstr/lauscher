@@ -249,6 +249,7 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
       startListenOnlyCycle();
       return;
     }
+    if (offerPathDayEnd(ex)) return;
     generateExercise();
     if (shouldAutoContinue) {
       playSequence();

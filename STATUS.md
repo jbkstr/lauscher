@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- `codex/lernbegleitung-p1` · Lernpfad „Songs nach Gehör“: Hinweis zum zweiten Übungstag mit drei Ausgängen im Dur/Moll-Einstieg umgesetzt. Offen sind Tests, Barrierefreiheit, Sprachpakete und Native-Sync.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

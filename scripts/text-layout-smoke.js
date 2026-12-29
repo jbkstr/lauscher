@@ -589,6 +589,10 @@
         ]
       });
     });
+    modal("paths:day-end", "modals", "pathDayEndBackdrop", () => {
+      w.renderPathDayEnd();
+      w.setModalVisibility("pathDayEnd");
+    });
     modal("daily-round:encore", "modals", "dailyRoundBackdrop", () => {
       w.setModalVisibility("dailyRound");
       w.renderMusicalEncore(false, "majorMinor");

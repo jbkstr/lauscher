@@ -15,6 +15,8 @@ class AppState {
     this.knowledgeTitle = "Wissen";
     this.knowledgeSub = "Theorie & Hörbeispiele";
     this.exerciseReturnView = "home";
+    this.pathDayEndShown = false; // nur bis zum nächsten App-Start
+    this.pathDayEnd = null;
 
     const initialVisual = loadVisualPrefs();
 

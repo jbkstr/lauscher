@@ -1969,6 +1969,15 @@
   justify-content: center;
 }
 
+#pathDayEndBackdrop .modal-dialog {
+  overflow-y: auto;
+}
+
+#pathDayEndBackdrop button {
+  min-height: 44px;
+  white-space: normal;
+}
+
 .break-disable-link {
   margin-top: 0.12rem;
   background: none;
