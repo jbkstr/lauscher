@@ -4567,7 +4567,7 @@ const NOTATION_TERMS_I18N = {
       el: "Σημεία επανάληψης (διαστολή με δύο τελείες |: … :|): όταν φτάσεις στο :|, γύρισε στο |: που άνοιξε (ή στην αρχή, αν δεν υπάρχει).",
       fi: "Kertausmerkit (tahtiviiva ja kaksi pistettä |: … :|): kun tulet merkkiin :|, palaa alkumerkkiin |: (tai aivan alkuun, jos sitä ei ole).",
       pt: "Ritornelo (barra dupla com dois pontos |:\u00a0…\u00a0:|): ao chegar em :|, volte ao |: de abertura (ou ao início da peça, se não houver nenhum).",
-      ja: "反復記号（点が2つ付いた複縦線 |: … :|）：:| まで来たら、|: に戻ります（なければ曲の始めへ）。",
+      ja: "反復記号（点が2つ付いた複縦線 |:\u00a0…\u00a0:|）。「:|」まで来たら、「|:」に戻ります（なければ曲の始めへ）。",
       ko: "도돌이표(점 2개가 있는 겹세로줄 |: … :|): :|에 닿으면 앞의 |:로 돌아가요(없으면 맨 처음으로 가요).",
       hu: "Ismétlőjel (kettős vonal 2 ponttal |: … :|): a :| jelhez érve visszaugrasz a nyitó |: jelhez (vagy egészen az elejére, ha nincs ilyen)."
     },

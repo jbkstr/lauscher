@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-c950658feac0";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-753ec89abb97";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -182,9 +182,9 @@ const PRECACHE_KEYS = {
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=429dcdb09f95",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=68a02b2e4b81",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=5f72a27a8179",
-  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=2c778d1d9b21",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=641e66f07032",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1e72e9f4d2e4",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=0a87ccd54645",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=375dd650b996",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=86cf83bb6dce",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=de5f67958d5e",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=e794ab917404",
@@ -364,7 +364,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=c9ee5f2dfea9",
   "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=128066c771a1",
   "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=3911505f6eb9",
-  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=c3bafa8a615f",
+  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=6c29d9526853",
   "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=e956ca0b1740",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=67ad732661e0",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=c3e935e10123",
