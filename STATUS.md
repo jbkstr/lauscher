@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Claude 2 | Neue Übung „Tonleitern bilden“ unter Notation mit sechs Stufen, vom Dur bis zu Kirchentonarten und Bassschlüssel (21 Sprachen). | [200](https://github.com/jbkstr/lauscher/pull/200) |
 | 29.12.2026 | Codex | Griffbrett und Metronom warten auf ihre Module. Bei Ladefehlern ist ein neuer Versuch direkt in der Ansicht möglich (21 Sprachen). Zweistimmiges Diktat auf Tablets wieder in voller Größe. | [199](https://github.com/jbkstr/lauscher/pull/199) |
 | 29.12.2026 | Claude 2 | „Erstes Instrumentenjahr“ mit Hörhilfe zu Dur und Moll und Hinweis auf den zweiten Übungstag, Klaviatur mit „Vorher“ und „Jetzt“ zwischen Dur und Moll (21 Sprachen). | [198](https://github.com/jbkstr/lauscher/pull/198) |
 | 29.12.2026 | Claude 2 | Lernpfade: Das Fenster „So bekommst du Häkchen“ zeigt die Wertung in Bildern und ersetzt den Regeltext am Seitenende (21 Sprachen). | [197](https://github.com/jbkstr/lauscher/pull/197) |
 | 29.12.2026 | Gemini | Projekt-Skills & `DECISIONS.md`: 4 modulare On-Demand-Skills (`new-exercise-mode`, `batch-translate`, `a11y-acceptance`, `release-lauscher`) unter `.agents/skills/` (mit Symlink `.claude/skills` für Claude Code), kompaktes `DECISIONS.md` und 1-Zeilen-Verweis in `AGENTS.md`. | [196](https://github.com/jbkstr/lauscher/pull/196) |
-| 29.12.2026 | Gemini | Entwickler-Werkzeuge, Wächter & Claude-Hook: `context.py` mit Worktree-Fallback & `--include-content`, `build-map.py` mit Modal-Untersektionen & camelCase-`const`, `test-scope.py` dynamisch an `registerExerciseMode()` gekoppelt, 4 neue Architektur-Wächter (`"use strict"`, CSP, Regel-Globs, `STATUS.md` ≤ 80 Z.) und `.claude/settings.json`-`PreToolUse`-Hook gegen Hand-Edits an generierten Dateien. | [195](https://github.com/jbkstr/lauscher/pull/195) |
 
 ## Gerade in Arbeit
 
-- **Tonleitern bilden** (Claude 2, Zweig `claude/project-thread-rt8bm7`): fertig in 21 Sprachen, wartet auf Freigabe zum Merge.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
