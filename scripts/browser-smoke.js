@@ -517,6 +517,14 @@
       if (ex.isChord) w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
       return true;
     }
+    if (ex.isScaleBuilding) {
+      ex.entrySlots.forEach((slot, i) => {
+        w.selectNotationEntrySlot(ex, i);
+        w.setScaleEntrySign(ex, ex.targetItem.tones[slot.index].accidental);
+      });
+      w.document.querySelector("#degreeButtonsGrid [data-entry-check]").click();
+      return true;
+    }
     if (!ex.targetItem || !Array.isArray(ex.choices) || ex.isNotationEntry || ex.isCadenceDictation) return false;
     if (ex.isTabKeyboard || (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading)) {
       const pcs = ex.targetItem.isChord && Array.isArray(ex.targetItem.pcs) ? ex.targetItem.pcs : [ex.targetItem.pc];

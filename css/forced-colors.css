@@ -412,7 +412,7 @@
       background: GrayText !important;
     }
 
-    :is(.btn-wrong, .key-wrong, .is-wrong, .is-invalid, .is-error, .rhythm-tap-missed, [aria-invalid="true"]):not(svg *):not(:focus-visible) {
+    :is(.btn-wrong, .key-wrong, .is-wrong, .is-invalid, .is-error, .rhythm-tap-missed, [aria-invalid="true"]):not(svg *):not(.entry-feedback, :focus-visible) {
       outline: 3px dashed currentColor !important;
       outline-offset: -4px !important;
     }

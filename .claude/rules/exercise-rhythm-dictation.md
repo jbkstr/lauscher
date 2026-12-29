@@ -6,6 +6,7 @@ paths:
   - "js/notation.js"
   - "js/notation-entry.js"
   - "js/notation-chord-entry.js"
+  - "js/notation-scale-entry.js"
   - "js/notation-melody-entry.js"
   - "js/notation-melody-dictation.js"
   - "js/notation-rhythm-entry.js"

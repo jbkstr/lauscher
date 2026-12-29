@@ -232,7 +232,7 @@ function isNotationTwoVoiceMode(mode = state?.settings?.mode) {
 }
 
 function isNotationStaffMode(mode = state?.settings?.mode) {
-  return isNotationMode(mode) && !isNotationSymbolsMode(mode) && !isNotationTheoryMode(mode) && !isNotationRhythmEntryMode(mode) && !isNotationTwoVoiceMode(mode);
+  return isNotationMode(mode) && !isNotationSymbolsMode(mode) && !isNotationTheoryMode(mode) && !isScaleBuildMode(mode) && !isNotationRhythmEntryMode(mode) && !isNotationTwoVoiceMode(mode);
 }
 
 function getNotationClefFromMode(mode = state?.settings?.mode) {
@@ -603,7 +603,7 @@ function buildNotationNoteGlyph(item, nx, opts = {}) {
       (item?.isChord || opts.highlightFound) &&
       (foundMidis ? foundMidis.has(Number(t.midi)) : found.has(Number(t.pc)))
     );
-    const fill = t.entryActive ? "var(--sage-strong)" : t.entryDraft ? "none" : isFound ? "var(--sage-strong, #2E6F4E)" : "currentColor";
+    const fill = t.entryWrong ? "var(--status-err-text)" : t.entryActive ? "var(--sage-strong)" : t.entryDraft ? "none" : isFound ? "var(--sage-strong, #2E6F4E)" : "currentColor";
     return `<ellipse${t.entryDraft ? ' stroke="currentColor" stroke-width="2.4"' : ""}${isFound ? ' class="notation-chord-found"' : ""} cx="${hx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="7.0" ry="5.1" transform="rotate(-18 ${hx.toFixed(1)} ${ty.toFixed(1)})" fill="${fill}"/>`;
   }).join("");
 
@@ -855,8 +855,8 @@ function buildNotationStaffSVG(notes, options = {}) {
   let vbTop = 0;
   let vbHeight = height;
   if (options.fixedStaff) {
-    vbTop = 22;
-    vbHeight = 132;
+    vbTop = options.fixedStaff.top ?? 22;
+    vbHeight = options.fixedStaff.height ?? 132;
   } else if (options.level != null || options.compact) {
     const isEmptyCompact = Boolean(options.compact && list.length === 0);
     const lvl = Number(options.level) || 1;
@@ -869,6 +869,7 @@ function buildNotationStaffSVG(notes, options = {}) {
   }
 
   return `<svg class="${clsName}" viewBox="0 ${vbTop} ${width} ${vbHeight}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(options.ariaLabel || tr("Notensystem", "Musical staff"))}">
+    ${options.underlayHtml || ""}
     ${staffLinesHtml}
     ${anchorHighlightHtml}
     ${clefMarkup}

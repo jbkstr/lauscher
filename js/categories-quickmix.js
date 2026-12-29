@@ -121,7 +121,7 @@ function buildAutoQuickMixSequences() {
 
   // Notenlesen & Symbole
   // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)
-  ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", ...NOTATION_THEORY_MODES, "notation-mixed", "notation-grand", "notation-chords", "notation-chord-build", "notation-melody-entry", "notation-symbols"].forEach(mode => {
+  ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", ...NOTATION_THEORY_MODES, "notation-mixed", "notation-grand", "notation-chords", "notation-chord-build", "notation-scale-build", "notation-melody-entry", "notation-symbols"].forEach(mode => {
     pushLevels("notation", mode, mode, EXERCISE_MODE_REGISTRY[mode]?.levels || [1, 2, 3, 4]);
   });
 

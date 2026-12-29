@@ -72,6 +72,8 @@ const LAUSCHER_ICON_PATHS = (() => {
     "entry-flat": `<path d="M8 3v18c4-2 8-5 8-8.5 0-4-5-4-8 .5"/>`,
     "entry-natural": `<path d="M8.5 3v14l7-2V7l-7 2m7 6v6"/>`,
     "entry-down": `<path d="M12 4v16m-6-6 6 6 6-6"/>`,
+    "entry-prev": `<path d="M20 12H4m6-6-6 6 6 6"/>`,
+    "entry-next": `<path d="M4 12h16m-6-6 6 6-6 6"/>`,
     "entry-up": `<path d="M12 20V4m-6 6 6-6 6 6"/>`,
     "type-up": dot(5, 18.5, 2.5) + dot(12, 11.5, 2.5) + `<path d="M15.2 8.3L20 3.5M16.2 3.5H20V7.3"/>`,
     "type-arp-up": dot(4, 19.5, 2.1) + dot(9, 14.5, 2.1) + dot(14, 9.5, 2.1) + `<path d="M17 6.5L20.5 3M17.2 3H20.5V6.3"/>`,

@@ -611,7 +611,7 @@ registerColocatedQuotes({
   },
   "hero.center": {
     badge: "hero.listen",
-    modes: ["solfege", "modes-scale", "modes-char", "modes-cadence", "modulation"],
+    modes: ["solfege", "modes-scale", "modes-char", "modes-cadence", "modulation", "notation-scale-build"],
     de: "Halt den Grundton im Kopf. Wie klingt der nächste Ton dazu?",
     en: "Keep the tonic in mind. How does the next note sound against it?",
     fr: "Garde la tonique en tête. Comment sonne la note suivante avec elle ?",
