@@ -4541,6 +4541,8 @@ input[type="range"].metro-mix-slider {
   margin-top: calc(-1 * var(--head-h));
   padding-top: calc(var(--head-h) + var(--view-pad-top, 0px));
   scroll-padding-top: calc(var(--head-h) + 0.5rem);
+  /* Vollständig ausgeblendete Inhalte dürfen hinter der Kopfzeile keine Trefferfläche behalten. */
+  clip-path: inset(calc(var(--head-h) - var(--head-fade) * 0.4) 0 0);
   -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--head-h) - var(--head-fade) * 0.4), rgba(0, 0, 0, 0.28) calc(var(--head-h) + var(--head-fade) * 0.3), #000 calc(var(--head-h) + var(--head-fade) * 1.2));
   mask-image: linear-gradient(to bottom, transparent calc(var(--head-h) - var(--head-fade) * 0.4), rgba(0, 0, 0, 0.28) calc(var(--head-h) + var(--head-fade) * 0.3), #000 calc(var(--head-h) + var(--head-fade) * 1.2));
   transition: --head-fade 180ms ease;

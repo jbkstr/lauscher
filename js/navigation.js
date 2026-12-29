@@ -411,6 +411,48 @@ function openExamResultView(examId, options = {}) {
   document.getElementById("examResultTitle")?.focus?.({ preventScroll: true });
 }
 
+// Erst nach dem Laden sind alle Knöpfe verdrahtet. Der erneute Versuch bleibt
+// in derselben Ansicht und erzeugt keinen weiteren Eintrag im Verlauf.
+function clearLazyViewStatus(view) {
+  if (!view?.classList.contains("lazy-view-pending")) return;
+  view.classList.remove("lazy-view-pending");
+  view.querySelector(".lazy-view-status")?.remove();
+}
+
+function loadViewModule(view, targetView, key, generation) {
+  const status = document.createElement("div");
+  status.className = "lazy-view-status";
+  status.setAttribute("role", "status");
+  view.classList.add("lazy-view-pending");
+  view.appendChild(status);
+  const dock = targetView === "warmup" ? document.getElementById("warmupDockBar") : null;
+  dock?.classList.add("hidden");
+
+  async function load() {
+    status.textContent = tr("Ansicht wird geladen…", "Loading view…");
+    const ok = await ensureLazyModuleLoaded(key);
+    if (_lazyViewLoadGen !== generation || state.currentView !== targetView) return;
+    if (!ok) {
+      status.textContent = tr("Die Ansicht konnte nicht geladen werden.", "This view could not be loaded.");
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn-primary-action";
+      retry.textContent = tr("Erneut versuchen", "Try again");
+      retry.addEventListener("click", () => {
+        focusViewStart(view, { showRing: retry.matches(":focus-visible") });
+        load();
+      }, { once: true });
+      status.appendChild(retry);
+      return;
+    }
+    clearLazyViewStatus(view);
+    dock?.classList.remove("hidden");
+    state.updateHeaderSubtext();
+    renderLazyViewAfterLoad(targetView);
+  }
+  return load();
+}
+
 function renderLazyViewAfterLoad(targetView) {
   if (targetView === "knowledge") {
     if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded() && typeof requestKnowledgeLanguage === "function") {
@@ -2857,6 +2899,7 @@ function switchView(targetView, options = {}) {
 
   const prevEl = prevView ? views[prevView] : null;
   const nextEl = views[targetView];
+  clearLazyViewStatus(prevEl);
   const animDir = options.swipeDir || inferTransitionDirection(prevView, targetView);
   const shouldAnimateLeave = Boolean(
     prevView &&
@@ -2930,11 +2973,7 @@ function switchView(targetView, options = {}) {
       runLazyModuleInitOnce(lazyViewMod);
     } else {
       lazyViewPending = true;
-      ensureLazyModuleLoaded(lazyViewMod).then((ok) => {
-        if (!ok || _lazyViewLoadGen !== viewLoadGen || state.currentView !== targetView) return;
-        state.updateHeaderSubtext();
-        renderLazyViewAfterLoad(targetView);
-      });
+      loadViewModule(nextEl, targetView, lazyViewMod, viewLoadGen);
     }
   }
 

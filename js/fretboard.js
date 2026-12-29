@@ -1756,6 +1756,9 @@ function renderFretboardNeck() {
 }
 
 function renderFretboardView(options = {}) {
+  // Auch eine Profilaktualisierung kann während des Ladens hier ankommen.
+  if (!isLazyModuleLoaded("freeplay")) return;
+  initFretboardEventListeners();
   const tuning = getFretboardTuning();
 
   // Tab-Buttons & Parameter-Karten synchronisieren

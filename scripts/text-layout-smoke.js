@@ -369,6 +369,18 @@
         B.state.profile.fretboardTab = before;
       });
     });
+    // Auch nach einem erfolgreichen Abruf den Fehlerzustand mit echtem Wiederholungs-Knopf messen.
+    view("tool:load-error", "tools", () => {
+      const { isLazyModuleLoaded, ensureLazyModuleLoaded } = w;
+      try {
+        w.isLazyModuleLoaded = key => key !== "capo" && isLazyModuleLoaded(key);
+        w.ensureLazyModuleLoaded = key => key === "capo" ? Promise.resolve(false) : ensureLazyModuleLoaded(key);
+        w.openCapoView();
+      } finally {
+        w.isLazyModuleLoaded = isLazyModuleLoaded;
+        w.ensureLazyModuleLoaded = ensureLazyModuleLoaded;
+      }
+    });
     view("tool:warmup", "tools", () => w.openWarmupView("full-5min", { returnView: "tools" }));
 
     B.knowledgeTabs.forEach((tab) => view(`knowledge:${tab}`, "knowledge", () => {

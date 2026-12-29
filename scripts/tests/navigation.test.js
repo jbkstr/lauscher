@@ -533,6 +533,48 @@ module.exports = (t) => {
       }
     });
 
+  t.test("Nachgeladene Ansichten: erst nach Erfolg freigeben, Fehler vor Ort wiederholen, späte Antwort ignorieren",
+    { tier: "fast" }, async (ctx) => {
+      const { state, dom } = setupDom(ctx);
+      state.currentView = "home";
+      const pending = [];
+      spy("isLazyModuleLoaded", () => false);
+      const loads = spy("ensureLazyModuleLoaded", () => new Promise(resolve => pending.push(resolve)));
+      const renders = spy("renderLazyViewAfterLoad");
+      let retry;
+      sb.document.createElement = tag => {
+        const el = looseEl();
+        if (tag === "button") {
+          el.matches = () => false;
+          el.addEventListener = (name, fn) => { if (name === "click") retry = fn; };
+        }
+        return el;
+      };
+      spy("focusViewStart");
+      const view = dom.el("viewFretboard");
+      sb.switchView("fretboard", { animate: false });
+      assert.equal(loads[0][0], "freeplay");
+      assert.ok(view.classList.contains("lazy-view-pending"));
+      pending.shift()(false);
+      await new Promise(setImmediate);
+      assert.ok(view.classList.contains("lazy-view-pending"));
+      assert.equal(renders.length, 0);
+      assert.equal(typeof retry, "function");
+      retry();
+      pending.shift()(true);
+      await new Promise(setImmediate);
+      assert.ok(!view.classList.contains("lazy-view-pending"));
+      assert.deepEqual(renders, [["fretboard"]]);
+
+      sb.switchView("metronome", { animate: false });
+      assert.ok(dom.el("viewMetronome").classList.contains("lazy-view-pending"));
+      sb.switchView("home", { animate: false });
+      pending.shift()(true);
+      await new Promise(setImmediate);
+      assert.equal(state.currentView, "home");
+      assert.equal(renders.length, 1);
+    });
+
   t.test("switchView: jede Ansicht exklusiv sichtbar; Verlassen stoppt die Sitzung der Ansicht genau einmal, Neuzeichnen nicht",
     { tier: "standard" }, (ctx) => {
       const body = functionBody(NAV_SRC(), "switchView");

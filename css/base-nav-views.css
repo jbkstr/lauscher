@@ -420,6 +420,23 @@ main:focus,
   scrollbar-width: none;
 }
 
+main.lazy-view-pending > :not(.lazy-view-status) {
+  display: none !important;
+}
+
+.lazy-view-status {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.lazy-view-status .btn-primary-action {
+  min-height: 44px;
+  font: inherit;
+}
+
 .view-container::-webkit-scrollbar {
   display: none;
 }
