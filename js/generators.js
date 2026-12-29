@@ -1994,10 +1994,10 @@ function getModesRootSettingLabel(setting = getModesRootSetting()) {
 // ---------- Akkordübungen: wählbarer Grundton ----------
 // Tonklasse → Tonart-Schlüssel aus HARMONIC_DATA.roots (Lage & Schreibweise wie in den Prüfungen)
 const CHORD_ROOT_KEY_BY_PC = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
-const CHORD_ENTRY_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords"]);
-const CHORD_ENTRY_ONLY_C_TASKS = 5;     // so viele gelöste Aufgaben bleibt der Einstieg bei C
-const CHORD_ENTRY_NEAR_TASKS = 10;      // so viele danach wechselt er zwischen C, F und G
-const CHORD_ENTRY_NEAR_KEYS = Object.freeze(["C", "F", "G"]);
+const CHORD_ROOT_AUTO_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords"]);
+const CHORD_ROOT_ONLY_C_TASKS = 5;     // so viele gelöste Aufgaben bleibt der Grundton bei C
+const CHORD_ROOT_NEAR_TASKS = 10;      // so viele danach wechselt er zwischen C, F und G
+const CHORD_ROOT_NEAR_KEYS = Object.freeze(["C", "F", "G"]);
 const CHORD_ROOT_CHANGE_TOAST_MS = 7000;
 const CHORD_ROOT_CHANGE_READ_MS = 2500;
 
@@ -2010,35 +2010,35 @@ function getChordRootSetting() {
   return v === "random" || v === CHORD_ROOT_FIXED_C || /^(?:[0-9]|1[01])$/.test(v) ? v : "0";
 }
 
-/** Einstieg „Dur oder Moll“: Dort heißt der Standard „Automatisch“, der Grundton beginnt bei C und wechselt dann. */
-function isChordEntryLevel(mode = state.settings.mode) {
-  return CHORD_ENTRY_MODES.includes(mode) && getExerciseModeCurrentLevel(mode) === CHORD_ENTRY_LEVEL;
+/** Akkorde aufwärts, abwärts und gleichzeitig: Der Standard heißt dort „Automatisch“, der Grundton beginnt bei C und wechselt dann. */
+function isChordRootAutoMode(mode = state.settings.mode) {
+  return CHORD_ROOT_AUTO_MODES.includes(mode);
 }
 
 /**
- * Grundtöne im Einstieg nach den bisher gelösten Aufgaben (die am weitesten geübte der drei Spielweisen zählt):
- * erst nur C, dann C, F und G, danach alle. Wer die Stufe schon kann oder im Kurztest prüft, hört gleich alle.
+ * Grundtöne von „Automatisch“ nach den bisher gelösten Aufgaben (die am weitesten geübte Stufe der drei Übungen zählt):
+ * erst nur C, dann C, F und G, danach alle. Wer eine Stufe schon kann oder im Kurztest prüft, hört gleich alle.
  */
-function getChordEntryRootKeys() {
+function getChordAutoRootKeys() {
   const allKeys = Object.keys(HARMONIC_DATA.roots);
-  const nodeKeys = CHORD_ENTRY_MODES.map(mode => `${mode}:${CHORD_ENTRY_LEVEL}`);
-  if (isPathCheckActive() || nodeKeys.some(key => isPathCheckPassed(key) || isPathLevelIncludedInMastered(key))) return allKeys;
+  const nodeKeys = CHORD_ROOT_AUTO_MODES.flatMap(mode => EXERCISE_MODE_REGISTRY[mode].levels.map(level => `${mode}:${level}`));
+  if (isPathCheckActive() || nodeKeys.some(key => isPathCheckPassed(key) || getPracticeNodeStatus(key) === "mastered")) return allKeys;
   const solved = Math.max(...nodeKeys.map(key => getPracticeNodeStats(key)?.solved || 0));
-  if (solved < CHORD_ENTRY_ONLY_C_TASKS) return ["C"];
-  return solved < CHORD_ENTRY_ONLY_C_TASKS + CHORD_ENTRY_NEAR_TASKS ? [...CHORD_ENTRY_NEAR_KEYS] : allKeys;
+  if (solved < CHORD_ROOT_ONLY_C_TASKS) return ["C"];
+  return solved < CHORD_ROOT_ONLY_C_TASKS + CHORD_ROOT_NEAR_TASKS ? [...CHORD_ROOT_NEAR_KEYS] : allKeys;
 }
 
-/** Solange der Grundton im Einstieg eingeführt wird, bleibt auch die Hörhilfe bei C, F und G */
-function getChordEntryAidRootKeys() {
+/** Solange der wechselnde Grundton eingeführt wird, bleibt auch die Hörhilfe bei C, F und G */
+function getChordAidRootKeys() {
   const allKeys = Object.keys(HARMONIC_DATA.roots);
-  return getChordRootSetting() === "0" && getChordEntryRootKeys().length < allKeys.length ? [...CHORD_ENTRY_NEAR_KEYS] : allKeys;
+  return getChordRootSetting() === "0" && getChordAutoRootKeys().length < allKeys.length ? [...CHORD_ROOT_NEAR_KEYS] : allKeys;
 }
 
 /**
  * Der Grundton wechselt erst, wenn das einmal angekündigt ist. Steht gerade eine andere Meldung oder „Grundton wählbar“
  * da oder folgt eine, bleibt es noch bei C. Im Kurztest gilt das nicht.
  */
-function canChangeChordEntryRoot() {
+function canChangeChordRoot() {
   if (state.profile?.chordRootChangeSeen || isPathCheckActive()) return true;
   const isBlockStart = (state.dailyRound?.active && !state.dailyRound.doneInBlock) || (state.practiceMix?.active && !state.practiceMix.doneInStep);
   return state.currentView === "exercise" && !state.listenOnly?.active && !isBlockStart
@@ -2048,13 +2048,17 @@ function canChangeChordEntryRoot() {
 /** Ankündigung bei der ersten Aufgabe, die nicht mehr auf C steht (Aufruf am Ende von generateExercise) */
 function announceChordRootChange(ex) {
   if (state.profile?.chordRootChangeSeen !== false || state.exam?.active || isPathCheckActive()
-    || !isChordEntryLevel(ex?.type) || getChordRootSetting() !== "0" || state.currentKey === "C") return;
+    || !isChordRootAutoMode(ex?.type) || getChordRootSetting() !== "0" || state.currentKey === "C") return;
   state.profile.chordRootChangeSeen = true;
   saveUserProfile(state.profile);
   ex.announcesRootChange = true;
-  showAppToast(tr(
+  const isMajorMinor = getExerciseModeCurrentLevel(ex.type) === CHORD_ENTRY_LEVEL;
+  showAppToast(isMajorMinor ? tr(
     "Ab jetzt wechselt der Grundton. Achte nur darauf, ob es nach Dur oder Moll klingt.",
     "From now on, the root changes. Just listen for whether it sounds major or minor."
+  ) : tr(
+    "Ab jetzt wechselt der Grundton. Achte nur auf den Klang des Akkords.",
+    "From now on, the root changes. Just focus on how the chord sounds."
   ), "info", CHORD_ROOT_CHANGE_TOAST_MS);
 }
 
@@ -2074,8 +2078,8 @@ function resolveChordRootKey(prevKey = null) {
   const setting = getChordRootSetting();
   if (setting === "random") return pickRandomAnyKey(prevKey);
   if (setting === CHORD_ROOT_FIXED_C) return "C";
-  if (setting === "0" && isChordEntryLevel()) {
-    const keys = canChangeChordEntryRoot() ? getChordEntryRootKeys() : ["C"];
+  if (setting === "0" && isChordRootAutoMode()) {
+    const keys = canChangeChordRoot() ? getChordAutoRootKeys() : ["C"];
     const pool = keys.filter(key => key !== prevKey);
     return pool.length ? pool[Math.floor(Math.random() * pool.length)] : keys[0];
   }
@@ -2091,7 +2095,7 @@ function getChordRootKeyDisplayName(key) {
 
 function getChordRootSettingLabel(setting = getChordRootSetting()) {
   if (setting === "random") return tr("Zufall", "Random");
-  if (setting === "0" && isChordEntryLevel()) return getModesRootSettingLabel("auto");
+  if (setting === "0" && isChordRootAutoMode()) return getModesRootSettingLabel("auto");
   return getChordRootKeyDisplayName(setting === CHORD_ROOT_FIXED_C ? "C" : CHORD_ROOT_KEY_BY_PC[Number(setting)]);
 }
 
@@ -2237,8 +2241,8 @@ function renderModesRootPopover() {
     return;
   }
   if (isChordRootSelectableMode(exType)) {
-    // Nur im Einstieg unterscheiden sich „Automatisch“ und ein festes C
-    const hasAutoRoot = isChordEntryLevel(exType);
+    // Nur wo der Grundton von selbst wechselt, unterscheiden sich „Automatisch“ und ein festes C
+    const hasAutoRoot = isChordRootAutoMode(exType);
     const currentChordRoot = !hasAutoRoot && getChordRootSetting() === CHORD_ROOT_FIXED_C ? "0" : getChordRootSetting();
     const chordRootOptions = ["0", ...(hasAutoRoot ? [CHORD_ROOT_FIXED_C] : []), ...Array.from({ length: 11 }, (_, i) => String(i + 1)), "random"];
     const chordRootAutoHint = hasAutoRoot

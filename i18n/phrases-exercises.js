@@ -61082,5 +61082,26 @@ registerColocatedPhrases({
     cs: "„Automaticky“: nejdřív C, potom se střídá.",
     ko: "‘자동’: 처음에는 C, 그다음에는 바뀌어요.",
     hu: "„Automatikus”: először C, aztán változik."
+  },
+  "Ab jetzt wechselt der Grundton. Achte nur auf den Klang des Akkords.": {
+    fr: "À partir de maintenant, la tonique change. Concentre-toi seulement sur le son de l’accord.",
+    es: "A partir de ahora, la tónica cambia. Fíjate solo en cómo suena el acorde.",
+    it: "Da ora la tonica cambia. Concentrati solo su come suona l’accordo.",
+    nl: "Vanaf nu wisselt de grondtoon. Let alleen op hoe het akkoord klinkt.",
+    da: "Fra nu af skifter grundtonen. Lyt kun efter, hvordan akkorden lyder.",
+    no: "Fra nå av skifter grunntonen. Lytt bare etter hvordan akkorden høres ut.",
+    pl: "Od teraz dźwięk podstawowy się zmienia. Zwracaj uwagę tylko na brzmienie akordu.",
+    uk: "Відтепер тоніка змінюється. Зосередься лише на звучанні акорду.",
+    ur: "اب سے بنیادی سُر بدلتا رہے گا۔ بس کورڈ کی آواز پر توجہ دیں۔",
+    tr: "Bundan sonra kök ses değişiyor. Yalnızca akorun nasıl duyulduğuna dikkat et.",
+    ar: "من الآن تتغيّر النغمة الأساسية. ركّز فقط على صوت التآلف.",
+    sv: "Från och med nu växlar grundtonen. Lyssna bara efter hur ackordet låter.",
+    el: "Από εδώ και πέρα η θεμέλιος αλλάζει. Πρόσεχε μόνο πώς ακούγεται η συγχορδία.",
+    fi: "Tästä lähtien pohjasävel vaihtuu. Kuuntele vain, miltä sointu kuulostaa.",
+    pt: "A partir de agora, a fundamental muda. Preste atenção só em como o acorde soa.",
+    ja: "ここから根音が変わります。コードの響きだけに注目しましょう。",
+    cs: "Odteď se základní tón mění. Poslouchej jen, jak akord zní.",
+    ko: "이제부터 근음이 바뀌어요. 코드가 어떻게 들리는지에만 집중해 보세요.",
+    hu: "Mostantól változik az alaphang. Csak arra figyelj, hogyan szól az akkord."
   }
 });
