@@ -3,6 +3,7 @@ paths:
   - "js/catalogs.js"
   - "js/generators.js"
   - "js/exercises.js"
+  - "js/interval-lesson.js"
   - "js/playback.js"
   - "js/exam.js"
   - "js/exam-setup.js"
@@ -167,3 +168,4 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - **Moll ohne übermäßige Sekunde:** In harmonischem Moll folgen ♭6 und ♯7 nie direkt aufeinander, in keiner Richtung und Lage. Gilt für Melodien, Melodielücken, `notation-melody-dictation` und `notation-two-voice-dictation`. Schritte über `getLongMelodyMoves(…, isHarmonicMinor)`, Vorlagen prüft `validateTwoVoiceTemplate`. Der Leitton bleibt Teil der Aufgaben.
 - **MIDI-Spielübungen:** siehe [native-apps.md](native-apps.md).
 - **Tutorials** (js/tutorial.js + deklarative Rezepte in js/tutorial-recipes.js): interaktive Vormach-Tutorials pro Übungsmechanik (`#exerciseTutorialBackdrop`, `openExerciseTutorialIntro`). Ein offenes Tutorial (`inset: -4px`) erhöht `scrollHeight` um 4 px – vor Layout-Messungen schließen. Gesehene Gruppen stehen in `profile.seenTutorials` (Grenze `SEEN_TUTORIALS_MAX`, muss über der Zahl der Gruppen liegen). Wer Karte (`#exerciseTutorialCard`) oder Kasten (`#stageTutorialCoach`) neu zeichnet oder schließt, umschließt das mit `const restoreFocus = rememberTutorialFocus()` … `restoreFocus()`, sonst geht der Tastaturfokus verloren.
+- **Hörlektion der Intervalle** (js/interval-lesson.js, Phase `"lesson"` in der Einführungskarte): ersetzt bei `interval-melodic` mit genau Prime, großer Terz, Quinte und Oktave (`isIntervalLessonExercise`) die Hör-Brille und die geführte Probe, auch im Lernpfad. Drei Schritte, sechs verdeckte Aufgaben, danach wie bisher zwei Aufgaben mit Tipps. Fasst `state.currentExercise` nie an, deshalb zählt nichts mit. Ausschalten per `INTERVAL_LESSON_ENABLED`. Layout: `browser-check.py --screen interval-lesson`.

@@ -120,6 +120,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/settings-share.js": "i18n/phrases-core.js",
     "js/explorer.js": "i18n/phrases-exercises.js",
     "js/tutorial.js": "i18n/phrases-exercises.js",
+    "js/interval-lesson.js": "i18n/phrases-exercises.js",
     "js/tutorial-recipes.js": "i18n/phrases-exercises.js",
     "js/interval-help.js": "i18n/phrases-exercises.js",
     "js/tempo-display.js": "i18n/phrases-exercises.js",

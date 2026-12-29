@@ -194,7 +194,7 @@
 .ex-tutorial-actions-row:not(.is-single) > .ex-tutorial-btn.is-secondary {
   flex: 0 1 auto;
   min-width: 7.4rem;
-  max-width: 45%;
+  max-width: max(45%, 8.8rem);
 }
 
 .ex-tutorial-actions-row:not(.is-single) > .ex-tutorial-btn.is-primary {
@@ -461,6 +461,31 @@
 
 .ex-lens-contrast-grid.is-three .ex-lens-contrast-sub {
   grid-area: sub;
+}
+
+/* Hörlektion (js/interval-lesson.js): Antworten ohne Hören-Pille, gleich hohe Kacheln */
+.ex-lens-contrast-grid.is-lesson .ex-lens-contrast-btn {
+  justify-content: center;
+  min-height: 60px;
+}
+
+.ex-lens-contrast-grid.is-lesson .ex-lens-contrast-btn:only-child {
+  grid-column: 1 / -1;
+}
+
+.ex-lens-contrast-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ex-lens-note.is-empty {
+  display: none;
+}
+
+.ex-lens-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }
 
 .ex-lens-play-pill,
@@ -1471,6 +1496,10 @@
     padding: 0.44rem 0.56rem;
     gap: 0.1rem;
   }
+  .ex-lens-contrast-grid.is-lesson .ex-lens-contrast-btn {
+    min-height: 52px;
+    padding-block: 0.3rem;
+  }
   .ex-lens-contrast-grid.is-three .ex-lens-contrast-btn {
     padding-block: 0.38rem;
     padding-inline: 0.62rem 1.8rem;
@@ -1510,7 +1539,7 @@
     gap: 0.2rem;
   }
   .ex-tutorial-card.is-lens-mode .ex-tutorial-btn:not(.is-ghost) {
-    min-height: 2.05rem;
+    min-height: 2.25rem;
     padding: 0.34rem 0.72rem;
   }
   .ex-lens-visual {
@@ -1545,6 +1574,23 @@
   }
   .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body > .ex-lens-tricks {
     grid-column: 1 / -1;
+  }
+  /* Hörlektion ohne Bild: volle Breite, alle Abstände in einer flachen Reihe */
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body > .ex-lens-lesson {
+    grid-column: 1 / -1;
+  }
+  .ex-lens-contrast-grid.is-lesson {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .ex-lens-contrast-grid.is-lesson .ex-lens-contrast-btn {
+    min-height: 44px;
+    padding: 0.28rem 0.5rem;
+  }
+  .ex-lens-contrast-grid.is-lesson .ex-lens-play-pill {
+    padding-block: 0;
   }
   .ex-lens-visual.is-compact .ex-lens-svg {
     max-height: 104px;

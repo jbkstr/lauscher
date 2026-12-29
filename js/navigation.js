@@ -150,7 +150,11 @@ const LAZY_MODULE_SPECS = {
   legal: {
     check: () => typeof getLegalDocument === "function"
   },
+  "interval-lesson": {
+    check: () => typeof isIntervalLessonExercise === "function"
+  },
   "tutorial-recipes": {
+    deps: ["interval-lesson"],
     check: () => typeof TUTORIAL_RECIPES !== "undefined"
   },
   warmup: {

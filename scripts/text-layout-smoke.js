@@ -66,6 +66,7 @@
     window.__lauscherTextSmokeBridge = {
       get state() { return typeof state !== "undefined" ? state : null; },
       get audioEngine() { return typeof audioEngine !== "undefined" ? audioEngine : null; },
+      get intervalLesson() { return typeof _intervalLesson !== "undefined" ? _intervalLesson : null; },
       registry: typeof EXERCISE_MODE_REGISTRY !== "undefined" ? EXERCISE_MODE_REGISTRY : {},
       categories: typeof CATEGORY_PAGE_BUILDERS !== "undefined" ? Object.keys(CATEGORY_PAGE_BUILDERS) : [],
       examCategories: typeof EXAM_CATEGORY_LEVELS !== "undefined" ? Object.keys(EXAM_CATEGORY_LEVELS) : [],
@@ -599,6 +600,31 @@
       w.setModalVisibility("pathDayEnd");
     });
     // Hörhilfe: Vergleich, Aufgabe, danebengelegen und richtig nach der letzten Aufgabe
+    // Hörlektion der Intervalle (js/interval-lesson.js): Karte über der Übung, ohne Klang gestellt
+    const intervalLesson = (id, step, data) => screens.push({ id: `interval-lesson:${id}`, group: "modals",
+      async open() {
+        this._prev = { ...B.state.settings };
+        await w.ensureLazyModulesLoaded(["tutorial-recipes"]);
+        Object.assign(B.state.settings, { mode: "interval-melodic", intervalDifficulty: 1 });
+        w.switchView("exercise");
+        w.generateExercise();
+        w.openExerciseTutorialLens(B.state.currentExercise, "interval", 0, { autoOffered: true });
+        w.openIntervalLessonStep(step);
+        Object.assign(B.intervalLesson, data);
+        w.renderIntervalLesson();
+        return modalRoots(d, "exerciseTutorialCard");
+      },
+      cleanup() {
+        w.stopExerciseTutorial();
+        Object.assign(B.state.settings, this._prev);
+        w.switchView("home");
+      } });
+    intervalLesson("compare", 0, {});
+    intervalLesson("compare-four", 2, {});
+    intervalLesson("task", 1, { phase: "task", index: 2, target: "P5", canAnswer: true, isNewRoot: true });
+    intervalLesson("task-four", 2, { phase: "task", index: 2, target: "P5", canAnswer: true, isNewRoot: true });
+    intervalLesson("missed", 1, { phase: "answered", index: 1, target: "M3", answer: "P5" });
+    intervalLesson("done", 2, { phase: "answered", index: 3, target: "P8", answer: "P8" });
     const listeningAid = (id, aid) => modal(`listening-aid:${id}`, "modals", "listeningAidBackdrop", () => {
       B.state.listeningAid = { ex: null, spot: null, baseMidi: 60, rootMidi: 60, kind: "majorMinor", index: 0, target: "min", answer: null, sound: null, status: "", ...aid };
       w.renderListeningAid(B.state.listeningAid);
