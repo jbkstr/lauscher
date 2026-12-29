@@ -29,6 +29,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Consolidated overlapping CSS layers across exercises, warmup, mixer, exams, account, settings, categories, knowledge, and tools (−2,345 lines) without changing visual appearance, themes, landscape layout, or accessibility.
 
 **Fixed**
+- Matched the raccoon's eyes, facial markings and forehead fur across Standard and Metal poses while keeping each expression and gesture.
 - Corrected the raccoon's counting paw and restored both ears in the Metal pose with the pencil and sheet music.
 - Restored opaque eyes and teeth on affected raccoon poses, preserved fine musical notes and corrected inconsistent sizing in six poses.
 - The Rhythm Wheel’s accessible name includes the visible center label. Holding Enter or Space no longer toggles playback repeatedly.
