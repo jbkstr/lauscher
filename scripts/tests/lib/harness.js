@@ -306,6 +306,7 @@ function createHarness(env) {
     "if (typeof lastMelodicRootMidi !== 'undefined') lastMelodicRootMidi = null;",
     "if (typeof lastSingMatchRootMidi !== 'undefined') lastSingMatchRootMidi = null;",
     "if (typeof _lastMidiPlayKey !== 'undefined') _lastMidiPlayKey = null;",
+    "if (typeof _exTutorial !== 'undefined') _exTutorial.active = false;",
     "if (typeof solfegeOctaveBag !== 'undefined') solfegeOctaveBag = [];",
     "if (typeof lastSolfegeOctaveBand !== 'undefined') lastSolfegeOctaveBand = null;",
     "if (typeof _notationSymbolsRecentIds !== 'undefined') _notationSymbolsRecentIds.length = 0;",

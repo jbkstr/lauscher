@@ -641,7 +641,7 @@ module.exports = (t) => {
     assert.deepEqual(spy.soundCalls().map(c => c.name), [], "Nach Stopp keine nachlaufenden Töne");
   });
 
-  // ---------- Einstieg „Dur oder Moll“: Grundton in drei Schritten ----------
+  // ---------- Grundton in drei Schritten ----------
 
   const ENTRY = getLex("CHORD_ENTRY_LEVEL");
   const ENTRY_MODES = ["chord-arp-up", "chord-arp-down", "interval-chords"];
@@ -665,7 +665,7 @@ module.exports = (t) => {
   };
   const ALL_ROOTS = Object.keys(getLex("HARMONIC_DATA").roots).sort().join();
 
-  t.test("Einstieg Dur/Moll: erst nur C, nach 5 Aufgaben C, F und G, nach 15 alle Grundtöne", { tier: "fast" }, ctx => {
+  t.test("Grundton der Akkorde: erst nur C, nach 5 Aufgaben C, F und G, nach 15 alle Grundtöne", { tier: "fast" }, ctx => {
     for (const mode of ENTRY_MODES) {
       for (const [solved, expected] of [[0, "C"], [4, "C"], [5, "C,F,G"], [14, "C,F,G"], [15, ALL_ROOTS], [75, ALL_ROOTS]]) {
         const { all, repeats } = drawRoots(setupEntry(ctx, mode, solved));
@@ -677,6 +677,17 @@ module.exports = (t) => {
     const state = setupEntry(ctx, "chord-arp-up", 15);
     state.settings.mode = "interval-chords";
     assert.equal(drawRoots(state).all, ALL_ROOTS);
+    // Wer mit Stufe 1 beginnt, bekommt dieselbe Einführung. Wer im Einstieg weiter ist, beginnt dort nicht wieder bei C
+    for (const mode of ENTRY_MODES) {
+      for (const level of [1, 2, 3, 4, 5]) {
+        for (const [key, solved, expected] of [[`${mode}:${level}`, 4, "C"], [`${mode}:${level}`, 5, "C,F,G"], [`chord-arp-up:${ENTRY}`, 15, ALL_ROOTS]]) {
+          const later = setupEntry(ctx, mode);
+          later.settings.chordDifficulty = level;
+          later.profile.levelStats = { [key]: [solved, 0, 1, 1, 0, 0, 0, 0] };
+          assert.equal(drawRoots(later).all, expected, `${mode} L${level}, ${key} nach ${solved}`);
+        }
+      }
+    }
     // Wer eine höhere Stufe sicher kann oder den Kurztest bestanden hat, ebenso wenig
     const known = setupEntry(ctx);
     known.profile.levelStats = { "chord-arp-up:1": [40, 1048575, 1, 2, 1, 0, 0, 0] };
@@ -686,19 +697,21 @@ module.exports = (t) => {
     assert.equal(drawRoots(checked).all, ALL_ROOTS);
   });
 
-  t.test("Einstieg Dur/Moll: selbst gewählter Grundton bleibt, andere Stufen bleiben bei C, Prüfungen unverändert", { tier: "fast" }, ctx => {
+  t.test("Grundton der Akkorde: selbst gewählter Grundton bleibt, Umkehrungen und Jazz bleiben bei C, Prüfungen unverändert", { tier: "fast" }, ctx => {
     for (const [setting, expected] of [["C", "C"], ["2", "D"], ["random", ALL_ROOTS]]) {
       const state = setupEntry(ctx, "chord-arp-up", 30);
       state.settings.chordRoot = setting;
       assert.equal(drawRoots(state).all, expected);
     }
     const state = setupEntry(ctx, "chord-arp-up", 30);
-    state.settings.chordDifficulty = 1;
-    for (const setting of ["0", "C"]) {
-      state.settings.chordRoot = setting;
-      assert.equal(drawRoots(state).all, "C");
+    for (const mode of ["chord-inversions", "chord-type-inversion", "jazz-voicings"]) {
+      state.settings.mode = mode;
+      for (const setting of ["0", "C"]) {
+        state.settings.chordRoot = setting;
+        assert.equal(drawRoots(state, 40).all, "C", mode);
+      }
     }
-    state.settings.chordDifficulty = ENTRY;
+    state.settings.mode = "chord-arp-up";
     state.settings.chordRoot = "0";
     state.settings.keyMode = "fixed";
     state.exam = { ...state.exam, active: true };
@@ -714,7 +727,7 @@ module.exports = (t) => {
     assert.deepEqual(["0", "C", "2", "random"].map(value => sb.getChordRootSettingLabel(value)), ["Automatisch", "C", "D", "Zufall"]);
   });
 
-  t.test("Einstieg Dur/Moll: Der wechselnde Grundton wird genau einmal angekündigt, vor dem Klang", { tier: "standard" }, ctx => {
+  t.test("Grundton der Akkorde: Der wechselnde Grundton wird genau einmal angekündigt, vor dem Klang", { tier: "standard" }, ctx => {
     const state = setupEntry(ctx, "chord-arp-up", 4);
     state.profile.chordRootChangeSeen = false;
     const timers = ctx.useFakeTimers();
@@ -761,6 +774,14 @@ module.exports = (t) => {
       assert.equal(toasts.length, 1);
       sb.playNextExercise();
       assert.equal(plays, 2, "danach ohne Wartezeit");
+
+      // Ab Stufe 1 gibt es mehr als Dur und Moll
+      state.settings.chordDifficulty = 1;
+      state.profile.chordRootChangeSeen = false;
+      state.currentKey = "C";
+      sb.generateExercise();
+      assert.equal(toasts.length, 2);
+      assert.match(toasts[1], /Achte nur auf den Klang des Akkords/);
     } finally {
       Object.assign(sb, saved);
     }
