@@ -369,6 +369,13 @@
         B.state.profile.fretboardTab = before;
       });
     });
+    // Klaviatur nach dem Wechsel von Dur zu Moll: „Vorher“ und „Jetzt“, in der Umkehrung mit den längsten Namen
+    view("tool:piano-guide-compare", "tools", () => {
+      Object.assign(w.getPianoGuideState(), { tab: "chords", rootPc: 6, rootLetter: null, qualityId: "maj", inversion: 1, compare: null });
+      w.openPianoGuideView("tools");
+      d.querySelector('[data-pg-quality="min"]').click();
+      w.stopPianoGuideSession();
+    });
     view("tool:warmup", "tools", () => w.openWarmupView("full-5min", { returnView: "tools" }));
 
     B.knowledgeTabs.forEach((tab) => view(`knowledge:${tab}`, "knowledge", () => {
@@ -592,9 +599,9 @@
         ]
       });
     });
-    for (const [id, pathId] of [["day-end", "songs-by-ear"], ["day-end-theory", "theory-ear-1"]]) modal(`paths:${id}`, "modals", "pathDayEndBackdrop", () => {
+    for (const [id, pathId] of [["day-end", "songs-by-ear"], ["day-end-first-year", "first-year"], ["day-end-theory", "theory-ear-1"]]) modal(`paths:${id}`, "modals", "pathDayEndBackdrop", () => {
       const run = B.state.learningPathRun;
-      B.state.learningPathRun = { pathId };
+      B.state.learningPathRun = { pathId, stepKey: pathId === "theory-ear-1" ? "interval-melodic:1" : "chord-arp-up:6" };
       w.renderPathDayEnd();
       B.state.learningPathRun = run;
       w.setModalVisibility("pathDayEnd");

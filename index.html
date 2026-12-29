@@ -2861,6 +2861,15 @@
 
         <!-- Umkehrungen (Akkord-Modus) -->
         <div id="pgInversionPills" class="fb-voicing-pills" role="group"></div>
+
+        <!-- Nach einem Wechsel zwischen Dur und Moll: beide Akkorde vergleichen -->
+        <div id="pgCompare" class="pg-compare">
+          <div id="pgCompareBtns" class="pg-compare-btns hidden" role="group">
+            <button type="button" class="pg-compare-btn" data-pg-compare="before"><span id="pgCompareBeforeLabel">Vorher:</span> <span id="pgCompareBeforeChord" class="pg-compare-chord" dir="ltr"></span></button>
+            <button type="button" class="pg-compare-btn" data-pg-compare="now"><span id="pgCompareNowLabel">Jetzt:</span> <span id="pgCompareNowChord" class="pg-compare-chord" dir="ltr"></span></button>
+          </div>
+          <p id="pgCompareText" class="pg-compare-text" role="status"></p>
+        </div>
       </section>
 
       <!-- 3a. Parameter: Akkorde -->

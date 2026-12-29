@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 29.12.2026 | Claude 2 | „Erstes Instrumentenjahr“ mit Hörhilfe zu Dur und Moll und Hinweis auf den zweiten Übungstag, Klaviatur mit „Vorher“ und „Jetzt“ zwischen Dur und Moll (21 Sprachen). | [198](https://github.com/jbkstr/lauscher/pull/198) |
 | 29.12.2026 | Claude 2 | Lernpfade: Das Fenster „So bekommst du Häkchen“ zeigt die Wertung in Bildern und ersetzt den Regeltext am Seitenende (21 Sprachen). | [197](https://github.com/jbkstr/lauscher/pull/197) |
 | 29.12.2026 | Gemini | Projekt-Skills & `DECISIONS.md`: 4 modulare On-Demand-Skills (`new-exercise-mode`, `batch-translate`, `a11y-acceptance`, `release-lauscher`) unter `.agents/skills/` (mit Symlink `.claude/skills` für Claude Code), kompaktes `DECISIONS.md` und 1-Zeilen-Verweis in `AGENTS.md`. | [196](https://github.com/jbkstr/lauscher/pull/196) |
 | 29.12.2026 | Gemini | Entwickler-Werkzeuge, Wächter & Claude-Hook: `context.py` mit Worktree-Fallback & `--include-content`, `build-map.py` mit Modal-Untersektionen & camelCase-`const`, `test-scope.py` dynamisch an `registerExerciseMode()` gekoppelt, 4 neue Architektur-Wächter (`"use strict"`, CSP, Regel-Globs, `STATUS.md` ≤ 80 Z.) und `.claude/settings.json`-`PreToolUse`-Hook gegen Hand-Edits an generierten Dateien. | [195](https://github.com/jbkstr/lauscher/pull/195) |
 | 29.12.2026 | Gemini | Regel-Diät & Drift-Bereinigung: `.claude/rules/exercise-modes.md` in 5 fokussierte Regeln aufgeteilt (Auto-Load `catalogs.js` −50 %, `categories.js` −39 %), offene `js/`-Dateien per `paths:` abgedeckt, `AGENTS.md` gestrafft & `registerAudioSession()` aktualisiert, Sprachzahlen (21/19) & Test-Laufzeiten vereinheitlicht. | [194](https://github.com/jbkstr/lauscher/pull/194) |
-| 29.12.2026 | Claude 2 | „Intervalle“: neue Karte „Stell dir die Quinte vor“. Ausgangston hören, Quinte vorstellen oder summen, mit einem Ton vergleichen. Ohne Mikrofon und Wertung (21 Sprachen). | [193](https://github.com/jbkstr/lauscher/pull/193) |
 
 ## Gerade in Arbeit
 
@@ -24,11 +24,12 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
-- [ ] Lernbegleitung: Anfängertest in zwei Runden durchführen (zuerst zwei bis drei Personen, insgesamt etwa fünf), Teststände und Bögen für beide liegen lokal bereit
+- [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher Ton und Handy im WLAN prüfen
 - [ ] iPhone und Android: Tages-Überblick im Übe-Kalender mit VoiceOver und TalkBack durchgehen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl und Widgets auf iPhone und Android ansehen.
 - [ ] iPhone und Android: Hörlektion in „Melodisch (Aufwärts)“, Stufe 1 über Kopfhörer und Lautsprecher anhören und mit VoiceOver und TalkBack durchgehen, dazu im Anfängertest mit der alten Einführung vergleichen. „Stell dir die Quinte vor“ ebenso anhören und durchgehen.
-- [ ] iPhone und Android: Kurztest unter einer Lernpfad-Etappe (vom Textlink bis zur Ergebnisseite) sowie in „Songs nach Gehör“ und „Musiklehre & Gehör · Grundstufe“ die Hörhilfe, die je acht neuen Phrasen in der Zugabe (beides auch anhören) und den Hinweis auf den zweiten Übungstag mit VoiceOver und TalkBack durchgehen.
+- [ ] iPhone und Android: Kurztest unter einer Lernpfad-Etappe (vom Textlink bis zur Ergebnisseite) sowie in „Songs nach Gehör“, „Erstes Instrumentenjahr“ und „Musiklehre & Gehör · Grundstufe“ die Hörhilfe, die je acht neuen Phrasen in der Zugabe (beides auch anhören) und den Hinweis auf den zweiten Übungstag mit VoiceOver und TalkBack durchgehen.
+- [ ] iPhone und Android: In „Klaviatur“ zwischen Dur und Moll wechseln, „Vorher“ und „Jetzt“ anhören und mit VoiceOver und TalkBack durchgehen.
 - [ ] iPhone und Android: Fenster „So bekommst du Häkchen“ am Ende einer Lernpfad-Seite mit VoiceOver und TalkBack durchgehen.
 - [ ] Startseite mit VoiceOver und TalkBack auf echten Geräten prüfen, besonders die Beschreibung nach 1, 5 und 15 Übeminuten.
 - [ ] iPhone und Android, mit Kopfhörern und Lautsprecher: Shepard-Tonleiter aufwärts und abwärts anhören, besonders die Übergänge zwischen den Runden, und in „Warum höre ich immer nur die Melodie?“ die Übergänge vom Solo zur Band.

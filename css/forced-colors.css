@@ -206,6 +206,8 @@
     :is(.metro-pendulum-orb, .fb-string-wire, .drone-ring-core, .tonic-dot, .listen-only-dot, .vl-lane-dot, .ss-cast-dot, .meter-dot,
       .ex-tutorial-dot, .practice-cal-exam-dot, .practice-cal-legend-dot, .daily-round-week-dot.is-practiced, .cd-dot:is(.is-filled, .is-ok, .is-warn, .is-err)),
     .metro-pdot.is-accent,
+    .pg-changed-mark,
+    .pg-compare-text:not(:empty)::before,
     .is-connected .midi-dot,
     .metro-legend-item:is(.is-accent, .is-normal) .metro-legend-dot {
       forced-color-adjust: none !important;
@@ -336,7 +338,7 @@
     :is(button, a, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"], .bar-card, .midi-step-dot, .lupe-dot, .aural-slot):not(svg *):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
       [aria-current]:not([aria-current="false"]), .active, .is-active, .is-selected, .is-on, .is-current, .is-playing, .is-pressed, .is-hit,
       .btn-active, .btn-correct, .key-correct, .key-exam-recorded, .exam-choice-recorded, .bar-active, .is-correct, .is-ok, .is-done, .is-recorded,
-      .rhythm-tap-exact) :not(svg, svg *, .tonic-dot, .listen-only-dot, .meter-dot, .cd-dot, .midi-dot, .practice-cal-exam-dot, .ss-cast-dot, .category-details-mini-switch, .theme-swatches,
+      .rhythm-tap-exact) :not(svg, svg *, .tonic-dot, .listen-only-dot, .meter-dot, .cd-dot, .midi-dot, .pg-changed-mark, .practice-cal-exam-dot, .ss-cast-dot, .category-details-mini-switch, .theme-swatches,
       .theme-swatches *),
     :is(button, .bar-card):not(svg *):is(.btn-correct, .key-correct, .is-correct, .is-ok, .welcome-choice-card.active)::after {
       background: transparent !important;

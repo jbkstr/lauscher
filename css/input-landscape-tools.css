@@ -6434,6 +6434,88 @@ html.is-pinch-zoomed .view-container {
   display: none;
 }
 
+/* Dur und Moll vergleichen: „Vorher“ und „Jetzt“ unter den Umkehrungen */
+.pg-compare {
+  margin-top: -0.56rem; /* hebt den Kartenabstand auf, solange nichts zu vergleichen ist */
+}
+
+.pg-compare-btns {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.pg-compare-btns.hidden {
+  display: none;
+}
+
+.pg-compare-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.pg-compare-btn:active {
+  transform: scale(0.97);
+}
+
+.pg-compare-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.pg-compare-chord {
+  display: inline-block;
+  font-weight: 800;
+}
+
+.pg-compare-text {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--raccoon-dark);
+}
+
+.pg-compare-text:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+/* Raute am geänderten Ton: auf der Taste, in der Tonliste und vor dem Satz. Im Notenbild zeichnet sie js/freeplay.js. */
+.pg-changed-mark,
+.pg-compare-text:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--lilac-strong);
+  box-shadow: 0 0 0 1.5px var(--surface-white);
+  transform: rotate(45deg);
+}
+
+.pg-compare-text:not(:empty)::before {
+  margin-inline: 2px 0.5rem;
+}
+
+.freeplay-note-pill .pg-changed-mark {
+  margin-inline: 2px 3px;
+}
+
+.pg-kb .pg-changed-mark {
+  margin-bottom: 0.45rem;
+  pointer-events: none;
+}
+
 #viewExercise #barsGrid.sing-sight-grid {
   display: flex;
   justify-content: center;

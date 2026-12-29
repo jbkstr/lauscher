@@ -3,7 +3,8 @@
 // Klavier-Pendant zum Gitarren-Griffbrett mit demselben Aufbau
 // (Reiter → Bühne → Instrument → Parameter):
 //   1. Akkorde & Umkehrungen (alle Griffbrett-Akkordtypen, Grundstellung bis
-//      3. Umkehrung, Slash-Notation, Fingersatz rechte Hand, Akkord & Arpeggio)
+//      3. Umkehrung, Slash-Notation, Fingersatz rechte Hand, Akkord & Arpeggio),
+//      nach einem Wechsel zwischen Dur und Moll „Vorher“ und „Jetzt“ mit markiertem Ton
 //   2. Akkord finden (Tasten frei antippen → Live-Erkennung wie im Freien Spiel)
 //   3. Tonleitern & Modi (Charaktertöne, Schrittformel, Auf-/Abwärts & Begleitakkord)
 // Das Markup steht statisch in index.html. Nutzt FB_CHORD_QUALITIES & FB_SCALES
@@ -16,6 +17,8 @@ const PG_MAX_MIDI = 76; // E5 (29 Tasten = 17 weiße Tasten: jede 9er-Umkehrung 
 const PG_BLACK_PCS = new Set([1, 3, 6, 8, 10]);
 const PG_WHITE_KEY_COUNT = 17;
 const PG_REVERSE_MAX_NOTES = 7;
+const PG_COMPARE_ENABLED = true;
+const PG_COMPARE_QUALITIES = Object.freeze(["maj", "min"]);
 
 const PG_ASCII_NOTES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 
@@ -48,6 +51,7 @@ function getPianoGuideState() {
       rootLetter: null,    // Stammbuchstabe aus „Akkord finden“ (Des statt Cis), sonst wie auf dem Grundton-Knopf
       qualityId: "maj",    // ID aus FB_CHORD_QUALITIES
       inversion: 0,        // 0..3
+      compare: null,       // { before, now }: Akkordtypen des letzten Wechsels zwischen Dur und Moll
       scaleId: "major",    // ID aus FB_SCALES
       labelMode: "notes",  // "notes" | "intervals" | "fingers"
       reverseMidis: []     // sortierte MIDI-Nummern
@@ -195,7 +199,9 @@ function computePianoChordVoicing(rootPc, qualityId, inversionIdx = 0, rootLette
   } else {
     const bassOff = ordered[safeInv];
     const bassPcVal = (safeRoot + bassOff) % 12;
-    const bassMidi = PG_MIN_MIDI + bassPcVal;
+    let bassMidi = PG_MIN_MIDI + bassPcVal;
+    // As/C eine Oktave höher: So liegt es direkt über As-Moll/Ces, nur die Terz unterscheidet beide
+    if (q.id === "maj" && bassOff === 4 && bassMidi === PG_MIN_MIDI) bassMidi += 12;
     notes = ordered.map(off => {
       if (off === bassOff) return { midi: bassMidi, offset: off };
       const delta = ((off - bassOff) % 12 + 12) % 12 || 12;
@@ -366,6 +372,75 @@ function identifyPianoChordsFromMidis(selectedMidis) {
   return candidates.slice(0, 6);
 }
 
+// ---------- Dur und Moll vergleichen ----------
+
+/** Neuer Akkordtyp. Zwischen Dur und Moll bleibt die Umkehrung stehen, damit sich nur die Terz ändert. */
+function setPianoGuideQuality(pg, qualityId) {
+  const isChange = qualityId !== pg.qualityId;
+  if (PG_COMPARE_ENABLED && isChange && [pg.qualityId, qualityId].every(id => PG_COMPARE_QUALITIES.includes(id))) {
+    pg.compare = { before: pg.qualityId, now: qualityId };
+  } else {
+    if (isChange) pg.compare = null;
+    pg.inversion = 0;
+  }
+  pg.qualityId = qualityId;
+}
+
+/**
+ * Beide Akkorde des Vergleichs, jedes Mal neu aus Grundton und Umkehrung berechnet. Sie unterscheiden sich nur in der Terz.
+ * changed ist der geänderte Ton des Akkords, der gerade zu sehen ist.
+ */
+function getPianoGuideComparison(pg) {
+  if (!pg.compare || pg.tab !== "chords") return null;
+  const [before, now] = [pg.compare.before, pg.compare.now].map(id => computePianoChordVoicing(pg.rootPc, id, pg.inversion, pg.rootLetter));
+  const third = voicing => voicing.tones.find(t => t.offset === 3 || t.offset === 4);
+  const side = pg.qualityId === pg.compare.before ? "before" : "now";
+  return { before, now, side, from: third(before), to: third(now), changed: third(side === "before" ? before : now) };
+}
+
+function renderPianoGuideComparison(comparison) {
+  const btns = document.getElementById("pgCompareBtns");
+  const text = document.getElementById("pgCompareText");
+  if (!btns || !text) return;
+  btns.classList.toggle("hidden", !comparison);
+  if (!comparison) {
+    text.textContent = "";
+    return;
+  }
+  btns.setAttribute("aria-label", tr("Dur und Moll vergleichen", "Compare major and minor"));
+  document.getElementById("pgCompareBeforeLabel").textContent = tr("Vorher:", "Before:");
+  document.getElementById("pgCompareNowLabel").textContent = tr("Jetzt:", "Now:");
+  document.getElementById("pgCompareBeforeChord").textContent = comparison.before.slashSymbol;
+  document.getElementById("pgCompareNowChord").textContent = comparison.now.slashSymbol;
+  btns.querySelectorAll("[data-pg-compare]").forEach(btn => {
+    const active = btn.dataset.pgCompare === comparison.side;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  const name = offset => isolateKeyNameNote(comparison.now.tones.find(t => t.offset === offset).noteName);
+  const sentence = tf("{from} wird zu {to}. {root} und {fifth} bleiben liegen.", "{from} becomes {to}. {root} and {fifth} stay the same.", {
+    from: isolateKeyNameNote(comparison.from.noteName), to: isolateKeyNameNote(comparison.to.noteName), root: name(0), fifth: name(7)
+  });
+  // Nur bei neuem Inhalt schreiben, sonst sagen Bildschirmleser den Satz bei jedem Umschalten noch einmal
+  if (text.textContent !== sentence) text.textContent = sentence;
+}
+
+/** Spielt den gewählten Akkord. Beim Wechsel zwischen Dur und Moll klingt der andere nicht mehr hinein. */
+function playPianoGuideSelectedChord(pg) {
+  if (pg.compare) audioEngine.stopPlayback();
+  playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
+}
+
+/** Über den Parametern kommt oder geht eine Zeile: Der gerade getippte Knopf bleibt unter dem Finger. */
+function keepPianoGuideParamsInPlace(render) {
+  const view = document.getElementById("viewPianoGuide");
+  const card = document.getElementById("pgChordParamsCard");
+  const before = card.getBoundingClientRect().top;
+  render();
+  const shift = card.getBoundingClientRect().top - before;
+  if (shift) view.scrollTop += shift;
+}
+
 // ---------- Klang ----------
 
 function playPianoGuideNote(midi, durSec = 1.0) {
@@ -434,7 +509,7 @@ function flashPianoGuideKey(midi, ms = 260) {
 
 /**
  * Baut die Klaviatur C3–E5 (17 weiße Tasten) im Stil des Freien Spiels.
- * keyMeta: Map midi → { role: "root" | "tone" | "char", label }
+ * keyMeta: Map midi → { role: "root" | "tone" | "char", label, isChanged }
  * Immer LTR (Klaviatur verläuft auch in RTL-Sprachen von tief links nach hoch rechts).
  */
 function renderPianoGuideKeyboard(keyMeta, letters = FREEPLAY_ROOT_LETTERS) {
@@ -451,21 +526,23 @@ function renderPianoGuideKeyboard(keyMeta, letters = FREEPLAY_ROOT_LETTERS) {
     const roleCls = meta
       ? (meta.role === "root" ? " is-active is-root-key" : (meta.role === "char" ? " is-active is-char-key" : " is-active"))
       : "";
-    const ariaName = formatFreeplayNote(midi, letters, true);
+    const mark = meta?.isChanged ? `<span class="pg-changed-mark" aria-hidden="true"></span>` : "";
+    const noteName = formatFreeplayNote(midi, letters, true);
+    const ariaName = meta ? nameWithVisibleText(meta.label, noteName) : noteName; // „♭3: Es3“ bei Stufen und Fingern
 
     if (!PG_BLACK_PCS.has(pc)) {
       const isC = pc === 0;
       const label = meta ? meta.label : (isC ? `C${Math.floor(midi / 12) - 1}` : "");
       whites.push(`
         <button type="button" class="freeplay-kb-white pg-key${isC ? " is-c-key" : ""}${roleCls}" data-pg-midi="${midi}" aria-label="${escapeHtml(ariaName)}" aria-pressed="${Boolean(meta)}">
-          ${label ? `<span class="freeplay-kb-white-label${label.length > 4 ? " is-long" : ""}">${escapeHtml(label)}</span>` : ""}
+          ${mark}${label ? `<span class="freeplay-kb-white-label${label.length > 4 ? " is-long" : ""}">${escapeHtml(label)}</span>` : ""}
         </button>`);
       whiteIdx++;
     } else {
       const label = meta ? meta.label : "";
       blacks.push(`
         <button type="button" class="freeplay-kb-black pg-key${roleCls}" data-pg-midi="${midi}" style="left:${((whiteIdx / PG_WHITE_KEY_COUNT) * 100).toFixed(3)}%;width:${blackWidthPct.toFixed(3)}%" aria-label="${escapeHtml(ariaName)}" aria-pressed="${Boolean(meta)}">
-          ${label ? `<span class="freeplay-kb-black-label">${escapeHtml(label)}</span>` : ""}
+          ${mark}${label ? `<span class="freeplay-kb-black-label">${escapeHtml(label)}</span>` : ""}
         </button>`);
     }
   }
@@ -502,7 +579,7 @@ function renderPianoGuideRootGrid(hostId, activePc, activeLetter = null) {
   host.innerHTML = Array.from({ length: 12 }, (_, pc) => {
     const active = pc === activePc;
     const label = formatFreeplayNote(pc, active && activeLetter !== null ? { [pc]: activeLetter } : FREEPLAY_ROOT_LETTERS);
-    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-root="${pc}">${escapeHtml(label)}</button>`;
+    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-root="${pc}">${escapeHtml(isolateKeyNameNote(label))}</button>`;
   }).join("");
 }
 
@@ -538,7 +615,7 @@ function renderPianoGuideNotePills(items) {
   }
   row.innerHTML = items.map(it => `
     <button type="button" class="freeplay-note-pill${it.isRoot ? " is-root" : ""}" data-pg-pill-midi="${it.midi}" dir="ltr">
-      <span>${escapeHtml(it.label)}</span>
+      ${it.isChanged ? `<span class="pg-changed-mark" aria-hidden="true"></span>` : ""}<span>${escapeHtml(it.label)}</span>
       ${it.role ? `<span class="freeplay-note-pill-role">${escapeHtml(it.role)}</span>` : ""}
     </button>
   `).join("");
@@ -577,6 +654,8 @@ function renderPianoGuideChordsTab(pg) {
   pg.inversion = voicing.inversion;
   const qLabel = typeof getFretboardQualityLabel === "function" ? getFretboardQualityLabel(voicing.quality) : (voicing.quality.de || "");
   const fingers = voicing.fingering.split(" – ");
+  const comparison = getPianoGuideComparison(pg);
+  const changedMidi = comparison?.changed.midi ?? null;
 
   setPianoGuideStage({
     badge: voicing.inversion > 0 ? tr("Umkehrung", "Inversion") : tr("Akkord", "Chord"),
@@ -589,7 +668,7 @@ function renderPianoGuideChordsTab(pg) {
   voicing.tones.forEach((t, idx) => {
     const label = pg.labelMode === "intervals" ? t.intervalLabel
       : (pg.labelMode === "fingers" ? (fingers[idx] || "") : t.noteName);
-    keyMeta.set(t.midi, { role: t.isRoot ? "root" : "tone", label });
+    keyMeta.set(t.midi, { role: t.isRoot ? "root" : "tone", label, isChanged: t.midi === changedMidi });
   });
   renderPianoGuideKeyboard(keyMeta, voicing.letters);
 
@@ -597,11 +676,13 @@ function renderPianoGuideChordsTab(pg) {
     midi: t.midi,
     label: formatFreeplayNote(t.midi, voicing.letters, true),
     role: t.intervalLabel,
-    isRoot: t.isRoot
+    isRoot: t.isRoot,
+    isChanged: t.midi === changedMidi
   })));
   if (typeof renderFreeplayMiniStaff === "function") {
-    renderFreeplayMiniStaff(voicing.midis, voicing.rootPc, voicing.letters, "pgStaffBox");
+    renderFreeplayMiniStaff(voicing.midis, voicing.rootPc, voicing.letters, "pgStaffBox", { changedMidi });
   }
+  renderPianoGuideComparison(comparison);
 
   setPianoGuideActions({
     primary: pgText("freeplay.playChord", "▶ Akkord"),
@@ -763,6 +844,7 @@ function renderPianoGuideView(options = {}) {
   document.getElementById("pgReverseParamsCard")?.classList.toggle("hidden", pg.tab !== "reverse");
   document.getElementById("pgScaleParamsCard")?.classList.toggle("hidden", pg.tab !== "scales");
   if (pg.tab !== "reverse") document.getElementById("pgAltRow")?.classList.add("hidden");
+  if (pg.tab !== "chords") renderPianoGuideComparison(null);
 
   const hint = document.getElementById("pgKbHint");
   if (hint) {
@@ -794,6 +876,7 @@ function jumpPianoGuideToChord(rootPc, rootLetter, qualityId, inversion) {
   pg.rootPc = ((rootPc % 12) + 12) % 12;
   pg.rootLetter = rootLetter;
   pg.qualityId = qualityId || "maj";
+  pg.compare = null;
   pg.inversion = Math.max(0, parseInt(inversion, 10) || 0);
   pg.tab = "chords";
   renderPianoGuideView();
@@ -845,25 +928,35 @@ function initPianoGuideEventListeners() {
     if (el.dataset.pgRoot) {
       clearPianoGuideTimers();
       const pc = Number(el.dataset.pgRoot);
-      if (pc !== pg.rootPc) pg.rootLetter = null;
+      if (pc !== pg.rootPc) {
+        pg.rootLetter = null;
+        pg.compare = null;
+      }
       pg.rootPc = pc;
-      renderPianoGuideView();
-      if (pg.tab === "chords") playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
+      keepPianoGuideParamsInPlace(() => renderPianoGuideView());
+      if (pg.tab === "chords") playPianoGuideSelectedChord(pg);
       return;
     }
     if (el.dataset.pgQuality) {
       clearPianoGuideTimers();
-      pg.qualityId = el.dataset.pgQuality;
-      pg.inversion = 0;
-      renderPianoGuideView();
-      playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
+      setPianoGuideQuality(pg, el.dataset.pgQuality);
+      keepPianoGuideParamsInPlace(() => renderPianoGuideView());
+      playPianoGuideSelectedChord(pg);
+      return;
+    }
+    if (el.dataset.pgCompare) {
+      if (!pg.compare) return;
+      clearPianoGuideTimers();
+      pg.qualityId = pg.compare[el.dataset.pgCompare];
+      renderPianoGuideView({ autoScroll: false });
+      playPianoGuideSelectedChord(pg);
       return;
     }
     if (el.dataset.pgInv) {
       clearPianoGuideTimers();
       pg.inversion = Number(el.dataset.pgInv);
       renderPianoGuideView();
-      playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
+      playPianoGuideSelectedChord(pg);
       return;
     }
     if (el.dataset.pgScale) {

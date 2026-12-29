@@ -5,6 +5,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Compare major and minor in the Piano Guide: switch a chord from major to minor or back, then flip between “Before” and “Now” in the same position. A diamond marks the note that changed on the key, in the note list and on the staff, and a short sentence says which notes stayed. Switching between major and minor now also keeps the chosen inversion.
+- “First Year on an Instrument” now offers the voluntary major/minor comparison from “Songs by Ear” if you keep mixing the two up, and its listening steps tell you when only a second day of practice is missing for the checkmark.
 - “Imagine the fifth” in Intervals trains your inner ear without a microphone: hear a single starting note, imagine or softly hum the fifth above it for as long as you like, then compare with one note and decide whether it was the fifth. Afterwards you hear the fifth and, if it was different, the note you were given. Six tasks per round from changing starting notes, nothing is scored or stored.
 - Listening lesson for your first intervals: the introduction to “Melodic (Ascending)” level 1 now lets you hear unison, major third, fifth and octave before you name them. Compare two at a time, then all four, and pick out six hidden examples from changing starting notes. Nothing counts toward your progress, and you can start right away at any point. It also opens when you come from a learning path.
 - Learning support for “Theory & Ear · Foundation”: if you keep mixing up fourths and fifths in “up to the fifth”, Lauscher offers a voluntary comparison. Hear both from the same starting note, hear which of the two notes is at rest, and try three short tasks that don’t count. “Tricky right now” on the home screen opens it for rising fourths and fifths, too. The listening steps of this path now also tell you when only a second day of practice is missing for the checkmark.
@@ -27,6 +29,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Web updates no longer reuse older tool and knowledge scripts from the browser cache. This also repairs affected offline copies and restores background stopping for the metronome.
 - Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
 - MIDI scale step and notation match evaluation no longer treats an explicit `null` anchor or target field as MIDI note `0`.
+- In Urdu and Arabic, the root buttons in the Piano Guide now show the accidental after the note name (E♭ instead of ♭E).
 
 ## 0.67.0-beta (Build 86) – 2026-12-28
 

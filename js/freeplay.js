@@ -650,7 +650,11 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, letters = FREEPLAY_
         ? `<text x="${cx - 3.8}" y="${y + (n.acc < 0 ? 2.4 : 3.2)}" font-size="10.5" font-weight="800" text-anchor="end" fill="${fill}">${accGlyph}</text>`
         : `<text x="${cx - (n.acc === -2 ? 16.5 : 12)}" y="${y + 3.6}" font-size="11" font-weight="800" fill="${fill}">${accGlyph}</text>`;
     }
-    return `${accSvg}<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(-18 ${cx} ${y})" fill="${fill}"/>`;
+    // options.changedMidi: Raute neben dem geänderten Ton, wie auf der Taste (js/piano-guide.js)
+    const mark = n.midi === options?.changedMidi
+      ? `<rect class="freeplay-mini-changed" x="${cx + 11}" y="${y - 3}" width="6" height="6" transform="rotate(45 ${cx + 14} ${y})" fill="var(--lilac-strong)"/>`
+      : "";
+    return `${accSvg}<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(-18 ${cx} ${y})" fill="${fill}"/>${mark}`;
   }).join("");
 
   box.innerHTML = `<svg viewBox="0 0 ${width} 76" direction="ltr" aria-hidden="true">${linesSvg}${clefSvg}${ledgersSvg}${notesSvg}</svg>`;
