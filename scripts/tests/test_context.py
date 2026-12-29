@@ -1,4 +1,6 @@
 """Regressionstests für die Kontextabfragen in einem isolierten Git-Arbeitsbaum."""
+import importlib
+import json
 import subprocess
 import sys
 import tempfile
@@ -6,6 +8,7 @@ import unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
+REPO_ROOT = SCRIPTS.parent
 
 
 class ContextTest(unittest.TestCase):
@@ -189,6 +192,172 @@ class ContextTest(unittest.TestCase):
         no_out = self.query("--glossary", "no")
         self.assertIn('no="Øvelse"', no_out)
         self.assertIn("Norsk", no_out)
+
+    def test_worktree_filesystem_fallback(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            # Simuliert einen sandboxed Git-Worktree, dessen .git außerhalb der Sandbox liegt
+            (root / ".git").write_text("gitdir: /nonexistent/sandbox-blocked/worktree\n", encoding="utf-8")
+            (root / ".gitignore").write_text(
+                "docs/\nsamples/*\n!samples/mascot-bundle.js\n*.apk\n",
+                encoding="utf-8",
+            )
+            for rel, content in [
+                ("js/demo.js", "function demoEntry() { return 'worktree-ok'; }\n"),
+                ("css/demo.css", ".demo-pill { color: red; }\n"),
+                ("docs/secret.md", "worktree-ok\n"),
+                ("samples/piano.bin", "worktree-ok\n"),
+                ("samples/mascot-bundle.js", "worktree-ok\n"),
+                ("build.apk", "worktree-ok\n"),
+            ]:
+                dest = root / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(content, encoding="utf-8")
+
+            def run_in_broken_wt(*args):
+                code = ("import sys,pathlib; sys.path.insert(0,sys.argv.pop(1)); "
+                        "import context; context.ROOT=pathlib.Path.cwd(); context.main()")
+                return subprocess.check_output([sys.executable, "-c", code, str(SCRIPTS), *args],
+                                               cwd=root, text=True)
+
+            search_out = run_in_broken_wt("--search", "worktree-ok")
+            self.assertIn("js/demo.js:1:", search_out)
+            self.assertNotIn("docs/secret.md", search_out)
+            self.assertNotIn("samples/piano.bin", search_out)
+            self.assertNotIn("samples/mascot-bundle.js", search_out)
+            self.assertNotIn("build.apk", search_out)
+            # Mit --include-generated wird die per ! negierte Datei gefunden, ignorierte bleiben draußen
+            gen_out = run_in_broken_wt("--search", "worktree-ok", "--include-generated")
+            self.assertIn("samples/mascot-bundle.js:1:", gen_out)
+            self.assertNotIn("samples/piano.bin", gen_out)
+            self.assertNotIn("docs/secret.md", gen_out)
+
+            self.assertIn("demoEntry", run_in_broken_wt("--file", "js/demo.js"))
+            self.assertIn("js/demo.js:1:", run_in_broken_wt("--symbol", "demoEntry"))
+            self.assertIn("css/demo.css:1:", run_in_broken_wt("--selector", ".demo-pill"))
+
+    def test_search_content_focus_and_include_content(self):
+        self.put("js/feature.js", "const token = 'uniqueNeedle';\n")
+        self.put("i18n/static.js", "const T = { k: 'uniqueNeedle' };\n")
+        self.put("knowledge/chords.js", "const K = 'uniqueNeedle';\n")
+
+        # Standard: i18n/ und knowledge/ werden bei --search übersprungen
+        default_out = self.query("--search", "uniqueNeedle")
+        self.assertIn("js/feature.js:1:", default_out)
+        self.assertNotIn("i18n/static.js", default_out)
+        self.assertNotIn("knowledge/chords.js", default_out)
+        self.assertIn("--include-content", default_out)
+
+        # Mit --include-content werden Sprach- und Wissensquellen einbezogen
+        with_content = self.query("--search", "uniqueNeedle", "--include-content")
+        self.assertIn("js/feature.js:1:", with_content)
+        self.assertIn("i18n/static.js:1:", with_content)
+        self.assertIn("knowledge/chords.js:1:", with_content)
+
+        # Explizites --path auf i18n/ oder knowledge/ funktioniert auch ohne --include-content
+        explicit_path = self.query("--search", "uniqueNeedle", "--path", "i18n")
+        self.assertIn("i18n/static.js:1:", explicit_path)
+        self.assertNotIn("js/feature.js", explicit_path)
+
+    def test_build_map_modal_subsections_and_camel_const(self):
+        self.put(
+            "js/camel.js",
+            '"use strict";\n'
+            "const _internalCache = new Map();\n"
+            "const performDemoMusic = (() => {\n  return 1;\n})();\n"
+            "const formatHelper = (x) => x + 1;\n"
+            "const audioHub = new AudioHub();\n"
+            "const PUBLIC_CONST = 42;\n",
+        )
+        # Symbolsuche erkennt camelCase-const-Funktionen & -Objekte als Definitionen
+        for sym in ("performDemoMusic", "formatHelper", "audioHub"):
+            out = self.query("--symbol", sym)
+            self.assertIn("Definitionen", out)
+            self.assertIn(f"js/camel.js:", out)
+        file_out = self.query("--file", "js/camel.js")
+        for sym in ("performDemoMusic", "formatHelper", "audioHub", "_internalCache", "PUBLIC_CONST"):
+            self.assertIn(sym, file_out)
+
+        # Große Modals in index.html erhalten Unter-Sektionen
+        filler = "\n".join(f"<!-- filler {i} -->" for i in range(210))
+        self.put(
+            "index.html",
+            '<div id="settingsBackdrop" class="modal-backdrop">\n'
+            '  <div class="settings-block">\n'
+            '    <h4>Lautstärke &amp; Klang</h4>\n'
+            '  </div>\n'
+            f"{filler}\n"
+            '  <div class="settings-sub-panel hidden" data-settings-sub="midi"></div>\n'
+            '</div>\n'
+            '<main id="viewSpace"></main>\n',
+        )
+        html_out = self.query("--file", "index.html", "--full")
+        self.assertIn("div #settingsBackdrop", html_out)
+        self.assertIn("↳ Lautstärke & Klang", html_out)
+        self.assertIn("↳ sub:midi", html_out)
+
+    def test_dynamic_test_scope_discovery(self):
+        if str(SCRIPTS) not in sys.path:
+            sys.path.insert(0, str(SCRIPTS))
+        scope = importlib.import_module("test-scope")
+
+        # Echte Modusdateien, die früher in handgepflegten Listen fehlten, werden dynamisch erkannt
+        for rel in ("js/studio-eq.js", "js/musical-moments.js", "js/modulation.js", "js/notation-melody-dictation.js"):
+            self.assertIsNotNone(scope.EXERCISE_LAYOUT_RE.match(rel), f"EXERCISE_LAYOUT_RE fehlt: {rel}")
+            self.assertIsNotNone(scope.AUDIO_RE.match(rel), f"AUDIO_RE fehlt: {rel}")
+
+        # Neue Modusdatei in isoliertem Verzeichnis wird ohne Handpflege erkannt
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            (root / "js").mkdir()
+            (root / "js" / "fresh-mode.js").write_text(
+                '"use strict";\nregisterExerciseMode("fresh-mode", { play: () => {} });\n',
+                encoding="utf-8",
+            )
+            (root / "js" / "visual-only-mode.js").write_text(
+                '"use strict";\nregisterExerciseMode("visual-only", { render: () => {} });\n',
+                encoding="utf-8",
+            )
+            layout_re, audio_re = scope.build_dynamic_scope_regexes(str(root))
+            self.assertIsNotNone(layout_re.match("js/fresh-mode.js"))
+            self.assertIsNotNone(audio_re.match("js/fresh-mode.js"))
+            self.assertIsNotNone(layout_re.match("js/visual-only-mode.js"))
+            self.assertIsNone(audio_re.match("js/visual-only-mode.js"))
+
+    def test_claude_generated_file_hook(self):
+        hook = SCRIPTS / "claude-guard-generated.py"
+        settings_path = REPO_ROOT / ".claude" / "settings.json"
+        settings = json.loads(settings_path.read_text(encoding="utf-8"))
+        self.assertIn("PreToolUse", settings.get("hooks", {}))
+
+        def run_hook(file_path):
+            payload = json.dumps({"tool_name": "Edit", "tool_input": {"file_path": file_path}})
+            return subprocess.run(
+                [sys.executable, str(hook)],
+                input=payload,
+                text=True,
+                capture_output=True,
+                cwd=REPO_ROOT,
+                check=False,
+            )
+
+        blocked = [
+            ("sw.js", "build-sw.py"),
+            ("i18n/dist/lang-de.js", "build-i18n.py"),
+            ("knowledge/dist/knowledge-de.js", "build-knowledge.py"),
+            ("lauscher-mobile.html", "build-mobile-bundle.py"),
+            ("samples/piano-bundle.js", "samples.sh"),
+            ("CODEBASE_MAP.md", "build-map.py"),
+            (str(REPO_ROOT / "sw.js"), "build-sw.py"),
+        ]
+        for rel, expected_cmd in blocked:
+            res = run_hook(rel)
+            self.assertEqual(res.returncode, 2, f"{rel} sollte blockiert werden (Exit 2)")
+            self.assertIn(expected_cmd, res.stderr)
+
+        for allowed in ("js/catalogs.js", "app.js", "STATUS.md", str(REPO_ROOT / "js" / "playback.js")):
+            res = run_hook(allowed)
+            self.assertEqual(res.returncode, 0, f"{allowed} sollte erlaubt sein: {res.stderr}")
 
 
 if __name__ == "__main__":

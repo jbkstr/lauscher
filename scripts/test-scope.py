@@ -42,13 +42,82 @@ WEB_RE = re.compile(
 JS_LOGIC_RE = re.compile(r"^(app\.js|audio\.js|i18n\.js|knowledge\.js|js/.+\.js)$")
 TEXT_RE = re.compile(r"^(i18n/[^/]+\.js|knowledge\.js|knowledge/.+\.js|legal\.js)$")
 CSS_RE = re.compile(r"^css/.+\.css$")
-AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match|sing-melody|sing-sight|aural|sing-voice|jazz-harmony|jazz-voicings|jazz-progressions|jazz-phrases|tab-read|tab-ear|tab-phrases|tab-symbols|tab-chords|tab-input|tab-place|tab-dictation|tablature|voice-dictation|voice-listening|notation-two-voice|cadence-dictation|intonation|soundstage|drone|metronome|midi-play)\.js|samples/.+)$")
-EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(jazz-voicings|jazz-progressions|jazz-phrases|tab-read|tab-ear|tab-symbols|tab-chords|tab-input|tab-place|tab-dictation|exercises|exercise-stage|exercise-notation|playback|notation|notation-two-voice|cadence-dictation|sing-match|sing-melody|sing-sight|aural|sing-voice|voice-listening|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-lesson|interval-help|mascot-fx)\.js)$")
+REGISTER_MODE_RE = re.compile(r"\bregisterExerciseMode\s*\(")
+MODE_AUDIO_MARKER_RE = re.compile(r"\b(?:play\s*:|play\s*\(|audioEngine|ensureAudioReady|successEcho)")
+REGISTRY_KEY_RE = re.compile(r'^\s*"([a-z0-9-]+)"\s*:\s*Object\.freeze\(\{', re.M)
+STATIC_AUDIO_PATTERNS = (
+    r"audio\.js",
+    r"samples/.+",
+    r"js/audio-[^/]+\.js",
+    r"js/(?:playback|tuner|tuner-dsp|pitch-capture|tablature|voice-dictation|drone|metronome|session-registry|warmup|welcome-music)\.js",
+    r"js/(?:closing-music|listening-pause)[^/]*\.js",
+)
+STATIC_EXERCISE_LAYOUT_PATTERNS = (
+    r"css/.+\.css",
+    r"index\.html",
+    r"js/(?:exercises|exercise-stage|exercise-notation|playback|notation|tutorial|tutorial-recipes|interval-lesson|interval-help|mascot-fx|tab-input)\.js",
+)
+
+
+def discover_exercise_mode_files(root=ROOT):
+    """Ermittelt Übungsmodus-Dateien dynamisch aus registerExerciseMode() und EXERCISE_MODE_REGISTRY."""
+    js_dir = os.path.join(root, "js")
+    layout_files, audio_files = set(), set()
+    if not os.path.isdir(js_dir):
+        return [], []
+
+    registry_ids = set()
+    catalogs_path = os.path.join(js_dir, "catalogs.js")
+    if os.path.isfile(catalogs_path):
+        try:
+            with open(catalogs_path, encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
+        except OSError:
+            text = ""
+        start = text.find("const EXERCISE_MODE_REGISTRY")
+        if start >= 0:
+            end = text.find("});", start)
+            block = text[start:end if end > start else start + 25000]
+            registry_ids = set(REGISTRY_KEY_RE.findall(block))
+
+    for name in sorted(os.listdir(js_dir)):
+        if not name.endswith(".js") or name == "catalogs.js":
+            continue
+        rel = f"js/{name}"
+        full = os.path.join(js_dir, name)
+        if not os.path.isfile(full):
+            continue
+        try:
+            with open(full, encoding="utf-8", errors="replace") as fh:
+                src = fh.read()
+        except OSError:
+            continue
+        if not (REGISTER_MODE_RE.search(src) or name[:-3] in registry_ids):
+            continue
+        layout_files.add(rel)
+        if MODE_AUDIO_MARKER_RE.search(src):
+            audio_files.add(rel)
+
+    return sorted(layout_files), sorted(audio_files)
+
+
+def build_dynamic_scope_regexes(root=ROOT):
+    """Baut EXERCISE_LAYOUT_RE & AUDIO_RE dynamisch aus Kernlisten + entdeckten Modusdateien."""
+    layout_files, audio_files = discover_exercise_mode_files(root)
+    layout_parts = list(STATIC_EXERCISE_LAYOUT_PATTERNS) + [re.escape(p) for p in layout_files]
+    audio_parts = list(STATIC_AUDIO_PATTERNS) + [re.escape(p) for p in audio_files]
+    return (
+        re.compile(r"^(?:" + "|".join(layout_parts) + r")$"),
+        re.compile(r"^(?:" + "|".join(audio_parts) + r")$"),
+    )
+
+
+EXERCISE_LAYOUT_RE, AUDIO_RE = build_dynamic_scope_regexes(ROOT)
 TEST_INFRA_RE = re.compile(r"^scripts/(run-tests\.js|tests/lib/.+)$")
 TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
 # context.py samt Hilfsmodulen und Test. Der Test nutzt den echten Suite-Katalog, daher zählen auch Testdateien dazu.
 CONTEXT_TOOL_RE = re.compile(
-    r"^scripts/((context|build-map|stylesheets|test-scope|glossary)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
+    r"^scripts/((context|build-map|stylesheets|test-scope|glossary|claude-guard-generated)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
 )
 GLOSSARY_TOOL_RE = re.compile(
     r"^(i18n/glossary\.json|scripts/(glossary|i18n-batch|knowledge-batch)\.py|scripts/tests/test_glossary\.py)$"

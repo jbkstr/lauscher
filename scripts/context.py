@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from importlib import import_module
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -13,18 +14,112 @@ scope = import_module("test-scope")
 mapping = import_module("build-map")
 glossary = import_module("glossary")
 ROOT = Path(scope.ROOT)
+CONTENT_PREFIXES = ("i18n/", "knowledge/")
+FALLBACK_SKIP_DIRS = {".git", "__pycache__", "node_modules", ".vscode", ".idea"}
+FALLBACK_SKIP_FILES = {".DS_Store"}
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT)
+    return subprocess.check_output(["git", *args], cwd=ROOT, stderr=subprocess.PIPE)
 
 
 def names(*args):
     return set(git(*args).decode().split("\0")) - {""}
 
 
+def _compile_gitignore_rule(raw_line):
+    line = raw_line.strip()
+    if not line or line.startswith("#"):
+        return None
+    negated = line.startswith("!")
+    if negated:
+        line = line[1:]
+    dir_only = line.endswith("/")
+    if dir_only:
+        line = line[:-1]
+    if not line:
+        return None
+    anchored = line.startswith("/") or "/" in line
+    if line.startswith("/"):
+        line = line[1:]
+    parts = line.split("**")
+    body = ".*".join(
+        "[^/]*".join(
+            "[^/]".join(re.escape(ch) for ch in seg.split("?"))
+            for seg in part.split("*")
+        )
+        for part in parts
+    )
+    prefix = "^" if anchored else "(?:^|/)"
+    suffix = "(?:/.*)?$" if dir_only else "$"
+    return (negated, dir_only, line, re.compile(prefix + body + suffix))
+
+
+def _load_gitignore_rules(root):
+    gitignore = root / ".gitignore"
+    if not gitignore.is_file():
+        return []
+    rules = []
+    for line in gitignore.read_text(encoding="utf-8", errors="replace").splitlines():
+        rule = _compile_gitignore_rule(line)
+        if rule:
+            rules.append(rule)
+    return rules
+
+
+def _is_gitignored(rel, is_dir, rules):
+    ignored = False
+    for negated, dir_only, _raw, rx in rules:
+        if dir_only and not is_dir and "/" not in rel:
+            continue
+        if rx.search(rel):
+            ignored = not negated
+    return ignored
+
+
+def walk_workspace_files(root):
+    """Dateisystem-Fallback für sandboxed Git-Worktrees, wenn `git ls-files` fehlschlägt."""
+    rules = _load_gitignore_rules(root)
+    negated_prefixes = [raw.split("/", 1)[0] for neg, _d, raw, _rx in rules if neg and "/" in raw]
+    found = set()
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel_dir = Path(dirpath).relative_to(root).as_posix()
+        rel_dir = "" if rel_dir == "." else rel_dir
+        kept_dirs = []
+        for d in sorted(dirnames):
+            if d in FALLBACK_SKIP_DIRS:
+                continue
+            rel_sub = f"{rel_dir}/{d}" if rel_dir else d
+            full_sub = Path(dirpath) / d
+            if full_sub.is_symlink():
+                continue
+            if _is_gitignored(rel_sub, True, rules) and d not in negated_prefixes:
+                continue
+            kept_dirs.append(d)
+        dirnames[:] = kept_dirs
+        for fname in filenames:
+            if fname in FALLBACK_SKIP_FILES or fname.startswith("._"):
+                continue
+            rel_file = f"{rel_dir}/{fname}" if rel_dir else fname
+            if _is_gitignored(rel_file, False, rules):
+                continue
+            found.add(rel_file)
+    return found
+
+
+def workspace_files():
+    try:
+        return names("ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return walk_workspace_files(ROOT)
+
+
 def generated(path):
     return path == mapping.OUT_REL or any(rx.match(path) for rx, _ in scope.GENERATED)
+
+
+def is_content(path):
+    return path.startswith(CONTENT_PREFIXES) and not generated(path)
 
 
 def selected(paths, args):
@@ -355,7 +450,12 @@ def outline(path, args):
         size, entries = mapping.extract_css_sections(file)
     elif file.suffix == ".html":
         size, marks, _, _ = mapping.extract_html_landmarks(file)
-        entries = [(n, f"{tag} #{name}") for n, name, tag in marks]
+        modal_subs = mapping.extract_html_modal_subsections(file, marks)
+        entries = []
+        for n, name, tag in marks:
+            entries.append((n, f"{tag} #{name}"))
+            for sub_ln, sub_label in modal_subs.get(name, []):
+                entries.append((sub_ln, f"  ↳ {sub_label}"))
     else:
         size, entries = len(file.read_bytes().splitlines()), []
     print(f"{path} ({size} Zeilen)")
@@ -434,6 +534,8 @@ def lookup(paths, args):
                 + (f" (+{len(hits) - 16} weitere)" if len(hits) > 16 else "")
                 for p, hits in references.items())
     show(rows, args)
+    if args.search and getattr(args, "skipped_content", 0) and not args.full:
+        print(f"Hinweis: {args.skipped_content} Dateien in i18n/ & knowledge/ übersprungen (--include-content oder --path).")
     if args.search and not args.regex and not references and ("|" in term or ".*" in term):
         print("Hinweis: --search sucht wörtlich (kein Regex). Für Muster/Alternativen --regex ergänzen.")
     if args.mode and not references:
@@ -468,6 +570,7 @@ def main():
                          help="Verbindliches Musik- und UI-Glossar abrufen (optional Sprachcodes, z. B. de en no)")
     parser.add_argument("--commit", help="Für --changed/--diff: Commit gegen ersten Elterncommit")
     parser.add_argument("--include-generated", action="store_true", help="Erzeugte Dateien einbeziehen")
+    parser.add_argument("--include-content", action="store_true", help="Für --search: Sprach-/Wissensquellen (i18n/, knowledge/) einbeziehen")
     parser.add_argument("--path", action="append", help="Suche auf Datei oder Verzeichnis begrenzen (wiederholbar)")
     parser.add_argument("--regex", action="store_true", help="Für --search: Suchbegriff als regulären Ausdruck auswerten")
     parser.add_argument("--limit", type=int, help="Zeilen je Block (Text 8, CSS 12, sonst 24)")
@@ -480,6 +583,8 @@ def main():
         parser.error("--path nur bei Suchabfragen verwenden")
     if args.regex and not args.search:
         parser.error("--regex erfordert --search")
+    if args.include_content and not args.search:
+        parser.error("--include-content erfordert --search")
     if args.limit < 1 or "" in vars(args).values() or any(not v.strip() for v in (args.rules or args.topic or args.glossary or [])):
         parser.error("Positive Grenze und nicht leere Suchbegriffe erforderlich.")
     if args.commit and not (args.diff or args.changed):
@@ -507,7 +612,7 @@ def main():
     if args.diff or args.changed:
         changes(args)
         return
-    paths = selected(names("ls-files", "-z", "--cached", "--others", "--exclude-standard"), args)
+    paths = selected(workspace_files(), args)
     if args.path:
         prefixes = [prefix.rstrip("/") for prefix in args.path]
         paths = [p for p in paths if any(p == prefix or p.startswith(prefix + "/") for prefix in prefixes)]
@@ -515,6 +620,15 @@ def main():
             print("Hinweis: Kein Pfad im Arbeitsbaum unter: " + ", ".join(args.path))
             return
     paths = [p for p in paths if not (ROOT / p).is_symlink() and (ROOT / p).is_file()]
+    explicit_content_path = bool(args.path) and any(
+        p.rstrip("/") in ("i18n", "knowledge") or p.startswith(CONTENT_PREFIXES)
+        for p in args.path
+    )
+    if args.search and not args.include_content and not explicit_content_path:
+        args.skipped_content = sum(1 for p in paths if is_content(p))
+        paths = [p for p in paths if not is_content(p)]
+    else:
+        args.skipped_content = 0
     if args.file:
         if args.file not in paths:
             parser.error("Datei fehlt oder ist ausgeschlossen (Projektpfad und --include-generated prüfen).")
