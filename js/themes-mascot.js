@@ -68,7 +68,7 @@ function getMascotVariantsForMood(mood = "idle") {
 // Die kleinen 168-px-Posen reichen bis ~56 CSS-px auf 3×-Displays (Tutorial);
 // diese Slots (inkl. Übungsbühnen-Sticker „stage“ & Einsing-Bühne „warmup“) ziehen ihre Posen
 // aus dem HD-Pool, sobald er geladen ist und die Stimmung dort vorkommt.
-const MASCOT_HD_SLOTS = new Set(["hero", "space", "stage", "warmup", "break", "welcomeGreet", "dailyRound", "homework"]);
+const MASCOT_HD_SLOTS = new Set(["hero", "space", "stage", "warmup", "break", "welcomeGreet", "welcomeFirstSound", "dailyRound", "homework"]);
 let _mascotHdBundleLoad = null;
 let _mascotMetalBundleLoad = null;
 let _mascotMetalHdBundleLoad = null;

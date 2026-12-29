@@ -3439,6 +3439,45 @@ html.is-pinch-zoomed .view-container {
     gap: 0.42rem;
   }
 
+  /* Erster Klang: links Frage, rechts Klang & Antworten, damit die Pfeile über der Weiter-Leiste stehen */
+  #welcomeStepFirstSound {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 1.2rem;
+    justify-items: center;
+    align-items: center;
+  }
+
+  #welcomeStepFirstSound > .welcome-first-sound-stage {
+    --splash-mascot-size: clamp(72px, 26svh, 110px);
+    grid-area: 1 / 1;
+    margin-bottom: 0.2rem;
+  }
+
+  #welcomeStepFirstSound > .welcome-first-sound-intro {
+    grid-area: 2 / 1 / 4 / 2;
+    align-self: start;
+  }
+
+  #welcomeStepFirstSound > .welcome-first-sound-play {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+
+  #welcomeStepFirstSound > .welcome-first-sound-choices {
+    grid-area: 2 / 2;
+  }
+
+  #welcomeStepFirstSound > .welcome-first-sound-feedback {
+    grid-area: 3 / 2;
+    margin-top: 0.45rem;
+  }
+
+  #welcomeStepFirstSound > .welcome-nav-row {
+    grid-column: 1 / -1;
+  }
+
   #welcomeStepFocus .welcome-panel {
     gap: 0.55rem;
     padding: 0.68rem;

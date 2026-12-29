@@ -875,7 +875,7 @@ module.exports = (t) => {
       return el;
     };
     const langTitle = heading("welcomeLangTitle");
-    const profileTitle = heading("welcomeProfileTitle");
+    const soundTitle = heading("welcomeFirstSoundTitle");
     sb.switchView = () => {};
     sb.saveVisualPrefs = () => {};
     sb.consumePendingHomeworkIfAny = () => false;
@@ -888,8 +888,8 @@ module.exports = (t) => {
     assert.strictEqual(langTitle.getAttribute("tabindex"), "-1", "Überschrift programmatisch fokussierbar");
 
     sb.goToWelcomeStep(1, { immediate: true });
-    assert.strictEqual(overlay.getAttribute("aria-labelledby"), "welcomeProfileTitle", "Name folgt dem Schritt");
-    assert.ok(profileTitle.focusCalls > 0, "Fokus wandert mit");
+    assert.strictEqual(overlay.getAttribute("aria-labelledby"), "welcomeFirstSoundTitle", "Name folgt dem Schritt");
+    assert.ok(soundTitle.focusCalls > 0, "Fokus wandert mit");
 
     sb.setModalVisibility("profileImport");
     assert.strictEqual(overlay.inert, true, "Lade-Fenster darüber: Assistent inert");
