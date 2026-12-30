@@ -28,6 +28,7 @@ import base64
 import colorsys
 import hashlib
 import io
+import json
 import re
 import sys
 from pathlib import Path
@@ -368,10 +369,10 @@ def _bands(px):
 
 def color_match(hd: Image.Image, ref: Image.Image = None, target=None) -> Image.Image:
     """Gleicht Ohren/Wangen und Fell-Mitteltöne der HD-Pose an die kleine Bestands-Pose an.
-    Ohne Bestands-Pose (neue Posen) gibt target = (ohren, fell) das Farbziel vor (siehe build-mascot-small.py)."""
+    Ein explizites target = (ohren, fell) hat Vorrang vor den aus ref gemessenen Farbwerten."""
     clamp = lambda x, lo, hi: max(lo, min(hi, x))
     e_hd, f_hd = _bands(hd.resize(ref.size, Image.LANCZOS).getdata() if ref else hd.getdata())
-    e_ref, f_ref = _bands(ref.getdata()) if ref else target
+    e_ref, f_ref = target if target is not None else _bands(ref.getdata())
     ear = (0.0, 1.0, 1.0)
     fur = (1.0, 1.0)
     if e_hd and e_ref:
@@ -408,7 +409,28 @@ def hd_placement(fig_w: int, fig_h: int, fill: float, ref: Image.Image):
     return side, clampi(round(cx - fig_w / 2), 0, side - fig_w), clampi(round(bottom - fig_h), 0, side - fig_h)
 
 
-def render_hd(im: Image.Image, fill: float, ref: Image.Image, size: int = HD_SIZE, quality: int = WEBP_QUALITY, name: str = "") -> bytes:
+# Lokale Retuschen im fertigen 384-px-Ausschnitt. colors.json enthält je Pose
+# den SHA-256-Präfix der zugehörigen Vorlage und die mit _bands gemessenen
+# HSV-Farbziele des Kleinbilds vor der Retusche. So färbt z. B. ein geänderter
+# Schwanz beim HD-Neubau nicht das Gesicht mit um.
+DETAIL_DIR = ROOT / "design" / "mascot-details"
+HD_DETAILS = json.loads((DETAIL_DIR / "colors.json").read_text(encoding="utf-8"))
+
+
+def finish_hd_colors(image: Image.Image, ref: Image.Image, name: str, source: Path) -> Image.Image:
+    info = HD_DETAILS.get(name)
+    if not info or not source or hashlib.sha256(source.read_bytes()).hexdigest()[:16] != info["source"]:
+        return color_match(image, ref)
+    result = color_match(image, ref, target=(info["ear"], info["fur"]))
+    with Image.open(DETAIL_DIR / f"{name}.png") as detail:
+        # Nur die Farbe mischen, sämtliche Freistellungen beibehalten.
+        result.paste(detail, mask=detail.getchannel("A"))
+        result.putalpha(image.getchannel("A"))
+    return result
+
+
+def render_hd(im: Image.Image, fill: float, ref: Image.Image, size: int = HD_SIZE, quality: int = WEBP_QUALITY,
+              name: str = "", source: Path = None) -> bytes:
     def hole_is_background(center, bbox):
         side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref)
         sc = ref.width / side
@@ -425,7 +447,8 @@ def render_hd(im: Image.Image, fill: float, ref: Image.Image, size: int = HD_SIZ
     side, x, y = hd_placement(fig.width, fig.height, fill, ref)
     canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     canvas.paste(fig, (x, y), fig)
-    small = color_match(canvas.resize((size, size), Image.LANCZOS), ref)
+    image = canvas.resize((size, size), Image.LANCZOS)
+    small = finish_hd_colors(image, ref, name, source) if size == HD_SIZE else color_match(image, ref)
     buf = io.BytesIO()
     small.save(buf, "WEBP", quality=quality, method=6)
     return buf.getvalue()
@@ -576,7 +599,7 @@ def main():
         e = best[key]
         im = load_original(e["file"])
         name = template_name(e["pool"], e["mood"], e["idx"])
-        webp = render_hd(im, e["fill"], pose_image(e["uri"]), name=name)
+        webp = render_hd(im, e["fill"], pose_image(e["uri"]), name=name, source=e["file"])
         total += len(webp)
         label = f"{name} ← {e['file'].name}"
         if name in SPLASH_POSES:

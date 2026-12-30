@@ -22,6 +22,7 @@ OPAQUE = {
     "standard_question_04": [(73, 53)],
     "metal_happy_05": [(87, 65)],
     "metal_idle_09": [(31, 45), (32, 44)],
+    "metal_listening_01": [(37, 126)],  # sichtbarer Schwanz wie in HD
     "metal_awaiting_01": [(104, 47)],
     "metal_awaiting_02": [(55, 54)],
     "metal_awaiting_03": [(96, 44)],
@@ -44,6 +45,7 @@ OPAQUE = {
 }
 
 CLEAR = {
+    "metal_listening_01": [(123, 68)],  # zwischen erhobener Pfote und Wange
     "standard_awaiting_06": [(145, 125), (155, 125)],
     "hd_standard_awaiting_05": [(330, 284), (358, 284)],
     "metal_idle_06": [(77, 99), (78, 100)],

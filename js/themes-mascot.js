@@ -31,6 +31,18 @@ function normalizeMascotMoodKey(mood = "idle") {
   return "idle";
 }
 
+// Die lachende Pose mit offenen Armen gehört zur Freude. Ihre Bildschlüssel
+// bleiben auch bei unterschiedlicher Reihenfolge der beiden Bundles eindeutig.
+const MASCOT_LAUGHING_POSES = new Set(["quiyau9me", "1qfosbdorf"]);
+
+function standardMascotVariants(map, key) {
+  const list = Array.isArray(map?.[key]) ? map[key].filter(Boolean) : [];
+  if (key !== "question" && key !== "happy") return list;
+  const laughing = map?.question?.find(uri => MASCOT_LAUGHING_POSES.has(getMascotFxPoseKey(uri)));
+  if (!laughing) return list;
+  return key === "question" ? list.filter(uri => uri !== laughing) : list.concat(laughing);
+}
+
 function getMascotVariantsForMood(mood = "idle") {
   const key = normalizeMascotMoodKey(mood);
   if (isMetalMascotThemeActive()) {
@@ -51,7 +63,7 @@ function getMascotVariantsForMood(mood = "idle") {
     const logoUri = map?.logo || map?.listening || map?.idle || "";
     return logoUri ? [logoUri] : [];
   }
-  const list = variantsMap && Array.isArray(variantsMap[key]) ? variantsMap[key].filter(Boolean) : [];
+  const list = standardMascotVariants(variantsMap, key);
   if (list.length > 0) return list;
   if (!map) return [];
   const fallback = map[key]
@@ -117,10 +129,11 @@ function isMascotMetalHdBundleReady() {
 
 function getMascotHdVariantsForMood(key) {
   if (key === "logo") return [];
-  const map = isMetalMascotThemeActive()
-    ? (isMascotMetalHdBundleReady() ? LAUSCHER_MASCOT_METAL_HD_VARIANTS : null)
-    : (isMascotHdBundleReady() ? LAUSCHER_MASCOT_HD_VARIANTS : null);
-  return map && Array.isArray(map[key]) ? map[key].filter(Boolean) : [];
+  if (isMetalMascotThemeActive()) {
+    const map = isMascotMetalHdBundleReady() ? LAUSCHER_MASCOT_METAL_HD_VARIANTS : null;
+    return Array.isArray(map?.[key]) ? map[key].filter(Boolean) : [];
+  }
+  return standardMascotVariants(isMascotHdBundleReady() ? LAUSCHER_MASCOT_HD_VARIANTS : null, key);
 }
 
 function wantsMascotHd(options) {
@@ -249,7 +262,7 @@ const HERO_SEATED_POSES = new Set([
   "1p8zbu6qwf", "gfuocw81y", // Kopfhörer
   "16c2c8loln", "5lx1z47ha", // lauschend
   "13pzu1wrgb", "1tr21qmb5m", "2ewcfrpw7", "1ny4uwe87m", // Metal, sitzend
-  "1vmonhhqz7", "142rthdbq2", "1ea5byrufz", "1bv7j5pcwm" // Metal, lauschend
+  "1vmonhhqz7", "15hup02dae", "1ea5byrufz", "1bv7j5pcwm" // Metal, lauschend
 ]);
 
 function getMascotAssetUri(mood = "idle", options = null) {

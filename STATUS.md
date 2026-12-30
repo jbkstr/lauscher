@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Codex · `codex/lauschebaer-kritische-bildfehler` · Die sechs kritischen Freistellungsfehler sind in sechs Kleinbildern und vier HD-Fassungen korrigiert und mit Prüfungen abgesichert. Weitere Motive und Stilfragen bleiben bis zur Entscheidung offen.
+Codex · `codex/lauschebaer-kritische-bildfehler` · Sechs kritische und elf hoch priorisierte Befunde korrigiert. Fell und Requisiten lokal ausgebessert, Metal-Lauschpose angeglichen, lachende Pose der Freude zugeordnet. Weitere Änderungen bleiben bis zur Entscheidung offen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
