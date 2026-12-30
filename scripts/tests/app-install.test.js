@@ -81,7 +81,7 @@ module.exports = (t) => {
   });
 
   t.test("Als App: Die Schritte passen zu Browser und Speicher", { tier: "fast" }, (ctx) => {
-    withDevice(ctx, { ua: UA.ios27 }, () => assert.deepEqual(icons("ios"), ["menu", "add", "check", "phone"]));
+    withDevice(ctx, { ua: UA.ios27 }, () => assert.deepEqual(icons("ios"), ["menu", "expand", "add", "check", "phone"], "iOS 27: zuerst „Mehr anzeigen“"));
     withDevice(ctx, { ua: UA.ios26 }, () => assert.deepEqual(icons("ios"), ["more", "add", "check", "phone"]));
     withDevice(ctx, { ua: UA.ios18 }, () => assert.deepEqual(icons("ios"), ["share", "add", "check", "phone"]));
     withDevice(ctx, { ua: UA.iosChrome }, () => assert.deepEqual(icons("ios"), ["share", "add", "check", "phone"]));

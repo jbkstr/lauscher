@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | Anleitung für den Home-Bildschirm: auf dem iPhone mit iOS 27 gibt es einen eigenen Schritt „Mehr anzeigen“. In allen 21 Sprachen. | [235](https://github.com/jbkstr/lauscher/pull/235) |
 | 30.12.2026 | Claude 1 | Lauscher als App: Android-Downloadseite `lauscher.app/android` online, das Über-Fenster führt dorthin. Nach der ersten Übungsrunde fragt Lauscher am Handy, ob es beim Hinzufügen zum Startbildschirm helfen soll (`js/app-install.js`). In allen 21 Sprachen, die Downloadseite auf Deutsch und Englisch. | [234](https://github.com/jbkstr/lauscher/pull/234) |
 | 30.12.2026 | Claude 1 | Feste Adressen zeigen auf `lauscher.app`: Links und QR-Codes für Hausaufgaben und Einstellungen, „Lauscher teilen“ (statt Android-Download), „Webversion“, Rechtstexte, README und LICENSE. Verteilte alte Links gelten weiter. In allen 21 Sprachen. | [233](https://github.com/jbkstr/lauscher/pull/233) |
 | 30.12.2026 | Claude 1 | Umzugskarte: `lauscher.app` steht groß in einem eigenen Feld. Der Hinweis erscheint jetzt allen auf der alten Adresse. In allen 21 Sprachen. | [232](https://github.com/jbkstr/lauscher/pull/232) |
 | 30.12.2026 | Claude 1 | `lauscher.app`: Kopfzeile `no-transform` untersagt Cloudflare, Skripte in die Seiten einzufügen (Web Analytics, Bot Fight Mode). | [231](https://github.com/jbkstr/lauscher/pull/231) |
-| 30.12.2026 | Claude 1 | Umzug: „Fortschritt mitnehmen“ übergibt das Profil von der alten an die neue Adresse (Hinweis noch aus). Beim ersten Besuch lädt das Klavier früher und ersetzt den Ersatzton. In allen 21 Sprachen. | [230](https://github.com/jbkstr/lauscher/pull/230) |
 
 ## Gerade in Arbeit
 
@@ -24,7 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
-- [ ] iPhone, iPad und Android: Anleitung „Zum Home-Bildschirm“ Schritt für Schritt durchspielen, mit Sicherung und in Safari sowie Chrome. APK über `lauscher.app/android` installieren, auch auf einem Samsung
+- [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` installieren, auch auf einem Samsung
 - [ ] Neues App-Icon auf iPhone und Android auf dem Homescreen prüfen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
