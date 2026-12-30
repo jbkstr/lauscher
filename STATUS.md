@@ -18,7 +18,10 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+**Zwei Leseübungen vom automatischen Vergleich ausnehmen** (Claude 2, Zweig `claude/project-thread-qoya5d`)
+
+- Fertig: „Tonleiter erkennen“ und „Taktart lesen“ bleiben nach einem Fehler still, Hinweis in den Einstellungen in 21 Sprachen.
+- Fehlt: Pull Request nach Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
