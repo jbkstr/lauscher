@@ -17,6 +17,7 @@ module.exports = (t) => {
     macSafari: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
     windowsChrome: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
     windowsEdge: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+    androidFirefox: "Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0",
     macFirefox: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:146.0) Gecko/20100101 Firefox/146.0"
   };
 
@@ -127,6 +128,26 @@ module.exports = (t) => {
         assert.equal(!androidBtn.classList.contains("hidden"), android, label);
         assert.equal(!dom.el("aboutInstallEntry").classList.contains("hidden"), guide || android, label);
       });
+    }
+  });
+
+  t.test("Als App: Manifest für Firefox auf Android entspricht manifest.webmanifest, nur in den Theme-Farben", { tier: "fast" }, (ctx) => {
+    const fs = require("fs");
+    const path = require("path");
+    const root = path.join(__dirname, "..", "..");
+    const base = "https://lauscher.app/";
+    const file = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
+    const abs = value => new URL(value, base).href;
+    const expected = {
+      ...file, start_url: abs(file.start_url), scope: abs(file.scope),
+      background_color: "#191C21", theme_color: "#191C21",
+      icons: file.icons.map(icon => ({ ...icon, src: abs(icon.src) }))
+    };
+    assert.deepEqual(JSON.parse(JSON.stringify(sb.buildThemedManifest("#191C21", base))), expected);
+    const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    assert.ok(/manifest-src 'self' data:;/.test(html), "ohne data: blockiert die CSP das Manifest");
+    for (const [ua, expectedResult] of [[UA.androidFirefox, true], [UA.android, false], [UA.macFirefox, false], [UA.ios27, false]]) {
+      withDevice(ctx, { ua }, () => assert.equal(sb.isFirefoxOnAndroid(), expectedResult, ua));
     }
   });
 };

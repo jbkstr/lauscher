@@ -7,6 +7,7 @@
  *   Fortschritt deshalb als Sicherung mit, ebenso aus Firefox am Computer, der den Umweg über Chrome oder Edge braucht.
  *   Chrome und Edge behalten den Speicher, auf Android auch Firefox.
  * - Welcher Browser läuft, liest die Anleitung nur aus navigator.userAgent. Das wird weder gespeichert noch verschickt.
+ * - Firefox auf Android bekommt ein Manifest in den Farben des Themes, damit die Systemleisten passen (applyFirefoxThemeManifest).
  * - Auf der alten Adresse (js/web-move.js) erscheint nichts davon, installiert wird erst auf lauscher.app.
  */
 "use strict";
@@ -431,3 +432,52 @@ function openPendingAppInstallGuide() {
   _appInstallGuidePending = false;
   openAppInstallGuide();
 }
+
+// ---------- Systemleisten in Firefox auf Android ----------
+/**
+ * Firefox auf Android färbt Status- und Navigationsleiste der installierten App nur nach dem Manifest: Die Statusleiste
+ * nimmt theme_color, die Navigationsleiste wird je nach background_color schwarz oder weiß. <meta name="theme-color">
+ * beachtet es dort nicht. Es liest das Manifest einmal je Seitenaufruf nach DOMContentLoaded, merkt sich geänderte Farben
+ * (nur bei gleicher start_url) und nutzt sie beim nächsten Öffnen der App.
+ * Inhalt wie manifest.webmanifest, der Test „Als App: Manifest für Firefox“ hält beide gleich.
+ * baseUrl ist der Ordner der App mit Schrägstrich am Ende: Im data:-Manifest gehen keine relativen Adressen.
+ */
+function buildThemedManifest(color, baseUrl) {
+  const icon = (src, size, purpose) => ({ src: baseUrl + src, sizes: `${size}x${size}`, type: "image/png", purpose });
+  return {
+    name: "Lauscher",
+    short_name: "Lauscher",
+    description: "Gehörbildung und Musiktheorie – kostenlos, lokal und offline.",
+    lang: "de",
+    start_url: baseUrl,
+    scope: baseUrl,
+    display: "standalone",
+    orientation: "any",
+    background_color: color,
+    theme_color: color,
+    icons: [
+      icon("icons/icon-192.png", 192, "any"),
+      icon("icons/icon-512.png", 512, "any"),
+      icon("icons/icon-maskable-192.png", 192, "maskable"),
+      icon("icons/icon-maskable-512.png", 512, "maskable")
+    ]
+  };
+}
+
+function isFirefoxOnAndroid() {
+  const ua = typeof navigator === "undefined" ? "" : String(navigator.userAgent || "");
+  return /Android/.test(ua) && /Firefox\//.test(ua);
+}
+
+/** Muss vor DOMContentLoaded laufen, die Farbe hat das Skript im <head> schon gesetzt. */
+function applyFirefoxThemeManifest() {
+  if (!isFirefoxOnAndroid()) return false;
+  const link = document.querySelector('link[rel="manifest"]');
+  const color = document.getElementById("metaThemeColor")?.getAttribute("content") || "";
+  if (!link || !/^#[0-9a-fA-F]{6}$/.test(color)) return false;
+  const json = JSON.stringify(buildThemedManifest(color, new URL("./", window.location.href).href));
+  link.setAttribute("href", `data:application/manifest+json,${encodeURIComponent(json)}`);
+  return true;
+}
+
+applyFirefoxThemeManifest();
