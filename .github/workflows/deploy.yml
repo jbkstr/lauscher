@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      github-pages: ${{ steps.old-address.outputs.ready }}
+      github-pages: ${{ steps.old-address.outputs.artifact }}
     steps:
       - name: Quellcode holen
         uses: actions/checkout@v7
@@ -104,11 +104,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         if: steps.pages.outputs.active == 'true'
         with:
+          # Je Versuch ein eigener Name: Bei zwei gleichnamigen Paketen bricht deploy-pages nach „Re-run“ ab
+          name: github-pages-${{ github.run_attempt }}
           path: _site
 
       - id: old-address
         if: steps.pages.outputs.active == 'true'
-        run: echo "ready=true" >> "$GITHUB_OUTPUT"
+        run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       - name: Dateien für Cloudflare ergänzen
         run: |
@@ -133,39 +135,44 @@ jobs:
       - name: Neue Fassung auf lauscher.app prüfen
         run: |
           set -euo pipefail
-          # Beim ersten Mal braucht das Zertifikat einige Minuten
-          for try in $(seq 20); do
+          file=$(jq -r .file _apk/android/apk.json)
+          sha=$(jq -r .sha256 _apk/android/apk.json)
+          check() {
+            local page source
             # release.js mitprüfen: Nach einem Android-Release ändert sich nur diese Datei
-            if curl -fsS --max-time 20 https://lauscher.app/sw.js -o live-sw.js && cmp -s live-sw.js _site/sw.js &&
-               curl -fsS --max-time 20 https://lauscher.app/android-page/release.js -o live-release.js && cmp -s live-release.js _site/android-page/release.js; then
-              # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
-              # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
-              for page in "" privacy.html android; do
-                curl -fsS --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live.html
-                file="${page:-index.html}"
-                [ "$page" = android ] && file=android.html
-                if ! cmp -s live.html "_site/$file"; then
-                  echo "::error::Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics und Bot Fight Mode ausschalten."
-                  diff "_site/$file" live.html | cut -c1-300 | head -5 || true
-                  exit 1
-                fi
-              done
-              file=$(jq -r .file _apk/android/apk.json)
-              curl -fsS --max-time 120 "https://lauscher.app/android/$file" -o live.apk
-              echo "$(jq -r .sha256 _apk/android/apk.json)  live.apk" | sha256sum --check --quiet || { echo "::error::Die APK auf lauscher.app ist beschädigt."; exit 1; }
+            for page in sw.js android-page/release.js; do
+              curl -fsS --max-time 20 "https://lauscher.app/$page" -o live && cmp -s live "_site/$page" ||
+                { problem="lauscher.app/$page zeigt den neuen Stand nicht."; return 1; }
+            done
+            # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
+            # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
+            for page in "" privacy.html android; do
+              source="${page:-index.html}"
+              [ "$page" != android ] || source=android.html
+              curl -fsS --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
+                { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics und Bot Fight Mode ausschalten."; return 1; }
+            done
+            curl -fsS --max-time 120 "https://lauscher.app/android/$file" -o live && echo "$sha  live" | sha256sum --check --status ||
+              { problem="Die APK $file lässt sich auf lauscher.app nicht laden oder ist beschädigt."; return 1; }
+          }
+          # Direkt nach dem Hochladen antworten einzelne Cloudflare-Server noch mit der vorigen Fassung. Deshalb alles wiederholen,
+          # auch wenn ein Teil schon stimmt
+          for try in $(seq 12); do
+            if check; then
               echo "✓ lauscher.app zeigt den neuen Stand unverändert, die APK $file lässt sich laden."
               exit 0
             fi
+            echo "Versuch $try: $problem"
             sleep 15
           done
-          echo "::error::lauscher.app zeigt den neuen Stand nicht."
+          echo "::error::$problem"
           exit 1
 
   github-pages:
     name: Alte Adresse (GitHub Pages)
     needs: web
     # Auch wenn bei Cloudflare etwas schiefging: Die Website selbst ist dann schon gebaut und geprüft
-    if: ${{ !cancelled() && needs.web.outputs.github-pages == 'true' }}
+    if: ${{ !cancelled() && needs.web.outputs.github-pages }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -176,3 +183,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.web.outputs.github-pages }}
