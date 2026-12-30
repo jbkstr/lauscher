@@ -5,8 +5,9 @@
   <!-- Content-Security-Policy: Die App lädt nichts von fremden Servern – das schreibt die CSP fest (auch gegen
        manipulierte Theme-Werte wie url(https://…)). 'unsafe-inline' bleibt nötig: Inline-Skripte im <head>,
        das Mobile-Bundle (alles inline) und Capacitors eingefügtes Bridge-Skript. data: für Maskottchen,
-       eingebettete Fonts im Bundle und den stummen iOS-Entsperr-Ton; blob: für den Profil-Download. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+       eingebettete Fonts im Bundle und den stummen iOS-Entsperr-Ton; blob: für den Profil-Download.
+       manifest-src data: für das Manifest in den Theme-Farben (applyFirefoxThemeManifest, js/app-install.js). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Lauscher • Genauer hinhören.</title>
   <link rel="canonical" href="https://lauscher.app/">

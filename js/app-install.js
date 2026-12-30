@@ -7,6 +7,7 @@
  *   Fortschritt deshalb als Sicherung mit, ebenso aus Firefox am Computer, der den Umweg über Chrome oder Edge braucht.
  *   Chrome und Edge behalten den Speicher, auf Android auch Firefox.
  * - Welcher Browser läuft, liest die Anleitung nur aus navigator.userAgent. Das wird weder gespeichert noch verschickt.
+ * - Firefox auf Android bekommt ein Manifest in den Farben des Themes, damit die Systemleisten passen (applyFirefoxThemeManifest).
  * - Auf der alten Adresse (js/web-move.js) erscheint nichts davon, installiert wird erst auf lauscher.app.
  */
 "use strict";
@@ -431,3 +432,116 @@ function openPendingAppInstallGuide() {
   _appInstallGuidePending = false;
   openAppInstallGuide();
 }
+
+// ---------- Systemleisten und Icon in Firefox auf Android ----------
+/**
+ * Leisten: Firefox auf Android färbt Status- und Navigationsleiste der installierten App nur nach dem Manifest: Die
+ * Statusleiste nimmt theme_color, die Navigationsleiste wird je nach background_color schwarz oder weiß.
+ * <meta name="theme-color"> beachtet es dort nicht. Es liest das Manifest einmal je Seitenaufruf nach DOMContentLoaded,
+ * merkt sich Änderungen (nur bei gleicher start_url), lädt dabei das Icon neu und nutzt die Farben beim nächsten Öffnen.
+ * Icon: Unter derselben Adresse verwendet Firefox das Icon nur einmal je Programmstart, danach erscheint der
+ * Android-Platzhalter (https://bugzilla.mozilla.org/show_bug.cgi?id=2106885). Deshalb hängt an den Adressen ein Zusatz:
+ * im Browser bei jedem Laden ein neuer, in der installierten App nur bei neuer Farbe, sonst gälte jeder Start als Änderung.
+ * War das Icon dabei nicht erreichbar, zeigt Firefox stattdessen einen Buchstaben. Dann bekommt es beim nächsten Öffnen
+ * eine neue Adresse, bis es einmal geklappt hat (confirmFirefoxIcon).
+ */
+const FIREFOX_MANIFEST_STORAGE_KEY = "lauschebaer_firefox_manifest_v1"; // { color, icon, ok } der installierten App
+const FIREFOX_ICON_CHECK_MS = 2000; // so lange wartet auch Firefox auf die Verbindung
+
+/**
+ * Inhalt wie manifest.webmanifest, dazu theme_color (fehlt dort wegen Chrome). Der Test „Als App: Manifest für Firefox“ hält beide gleich.
+ * baseUrl ist der Ordner der App mit Schrägstrich am Ende: Im data:-Manifest gehen keine relativen Adressen.
+ */
+function buildThemedManifest(color, baseUrl, iconTag) {
+  const icon = (src, size, purpose) => ({ src: `${baseUrl}${src}?i=${iconTag}`, sizes: `${size}x${size}`, type: "image/png", purpose });
+  return {
+    name: "Lauscher",
+    short_name: "Lauscher",
+    description: "Gehörbildung und Musiktheorie – kostenlos, lokal und offline.",
+    lang: "de",
+    start_url: baseUrl,
+    scope: baseUrl,
+    display: "standalone",
+    orientation: "any",
+    background_color: color,
+    theme_color: color,
+    icons: [
+      icon("icons/icon-192.png", 192, "any"),
+      icon("icons/icon-512.png", 512, "any"),
+      icon("icons/icon-maskable-192.png", 192, "maskable"),
+      icon("icons/icon-maskable-512.png", 512, "maskable")
+    ]
+  };
+}
+
+function isFirefoxOnAndroid() {
+  const ua = typeof navigator === "undefined" ? "" : String(navigator.userAgent || "");
+  return /Android/.test(ua) && /Firefox\//.test(ua);
+}
+
+function loadFirefoxManifestChoice() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FIREFOX_MANIFEST_STORAGE_KEY));
+    return /^#[0-9a-fA-F]{6}$/.test(raw?.color) && Number.isInteger(raw.icon)
+      ? { color: raw.color, icon: raw.icon, ok: raw.ok === true } : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function storeFirefoxManifestChoice(choice) {
+  try {
+    localStorage.setItem(FIREFOX_MANIFEST_STORAGE_KEY, JSON.stringify(choice));
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/** { color, icon, ok } für dieses Laden. null: Manifest weglassen, dann behält Firefox Farben und Icon der installierten App. */
+function chooseFirefoxManifest(color) {
+  const stored = isStandaloneWebApp() ? loadFirefoxManifestChoice() : null;
+  // Ohne Netz bekäme Firefox das Icon nicht und ersetzte es durch einen Buchstaben
+  if (navigator.onLine === false) return stored;
+  if (stored?.ok && stored.color === color) return stored;
+  let icon = Math.floor(Math.random() * 10000);
+  if (icon === stored?.icon) icon += 1;
+  const next = { color, icon, ok: false };
+  if (!isStandaloneWebApp()) return next;
+  return storeFirefoxManifestChoice(next) ? next : null; // ohne Speicher gälte jeder Start als Änderung
+}
+
+/** Merkt sich, ob das Icon gerade erreichbar war. HEAD, weil der Service Worker GET aus seinem Cache beantwortet. */
+async function confirmFirefoxIcon(choice, iconUrl) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), FIREFOX_ICON_CHECK_MS);
+  try {
+    const response = await fetch(iconUrl, { method: "HEAD", cache: "no-store", signal: abort.signal });
+    if (response.ok) storeFirefoxManifestChoice({ ...choice, ok: true });
+  } catch (_) {
+    // nicht erreichbar: beim nächsten Öffnen neu versuchen
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Muss vor DOMContentLoaded laufen, die Farbe hat das Skript im <head> schon gesetzt. */
+function applyFirefoxThemeManifest() {
+  if (!isFirefoxOnAndroid()) return;
+  const link = document.querySelector('link[rel="manifest"]');
+  const color = document.getElementById("metaThemeColor")?.getAttribute("content") || "";
+  if (!link || !/^#[0-9a-fA-F]{6}$/.test(color)) return;
+  const choice = chooseFirefoxManifest(color);
+  if (!choice) {
+    link.remove();
+    return;
+  }
+  const manifest = buildThemedManifest(choice.color, new URL("./", window.location.href).href, choice.icon);
+  link.setAttribute("href", `data:application/manifest+json,${encodeURIComponent(JSON.stringify(manifest))}`);
+  if (isStandaloneWebApp() && !choice.ok && navigator.onLine !== false) {
+    // Firefox lädt das Icon ebenfalls erst nach dem Start
+    window.addEventListener("load", () => confirmFirefoxIcon(choice, manifest.icons[3].src), { once: true });
+  }
+}
+
+applyFirefoxThemeManifest();
