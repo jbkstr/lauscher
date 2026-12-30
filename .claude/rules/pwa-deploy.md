@@ -34,8 +34,11 @@ Die Pflicht-Build-Schritte stehen in [AGENTS.md](../../AGENTS.md); hier die Hint
 - Bewusst ohne Pfadfilter: Als Pflicht-Check bliebe ein übersprungener Lauf ewig „ausstehend“. Der Job-Name „Projekt-Check“ ist der Name, den die Regel für `main` verlangt.
 - Ändern sich die Build-Schritte in `pages.yml`, hier mitziehen (und umgekehrt).
 
-## Deployment (GitHub Pages)
+## Deployment (GitHub Pages und lauscher.app)
 
 - GitHub Action [.github/workflows/pages.yml](../../.github/workflows/pages.yml) bei jedem Push auf `main`: holt die Samples per Deploy-Key (Secret `SAMPLES_DEPLOY_KEY`, nur Lesezugriff auf `jbkstr/lauscher-samples`), baut `i18n/dist/`, `knowledge/dist/` und `sw.js`, führt den Projekt-Check aus (`--no-bundle`; schlägt er fehl, geht nichts live) und veröffentlicht **nur eine Allowlist**: genau die Dateien, die `collect_assets()` in [scripts/build-sw.py](../../scripts/build-sw.py) findet (alles aus index.html inkl. `data-lazy-src`, Rechtstext-Seiten, Manifest, Fonts, Icons) plus `sw.js`.
 - `scripts/`, `design/`, `docs/`, `.claude/`, `*.md` usw. gehen nie online (der Workflow bricht sonst ab). Neue Web-Dateien, die nicht über index.html geladen werden, in `collect_assets()` aufnehmen, sonst fehlen sie online.
+- **lauscher.app (Cloudflare):** Der Job `cloudflare` in `pages.yml` lädt dieselben geprüften Dateien mit `wrangler` hoch ([.github/cloudflare/](../../.github/cloudflare/), reine Dateien ohne Server-Code). Er läuft nur, wenn die Secrets `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` hinterlegt sind, und prüft danach, ob `lauscher.app` den neuen Stand zeigt. `html_handling` bleibt `none`: Sonst leitet Cloudflare `/index.html` und `/privacy.html` um, und umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben.
+- **Seitenaufrufe ohne Eintrag im Precache** (z. B. `/android`) beantwortet der Service Worker mit der App. Neue Einzelseiten deshalb unter ihrer sichtbaren Adresse in `sw.js` aufnehmen lassen.
+- **Neue Adresse = leerer Speicher:** Profil und Fortschritt liegen je Webadresse im Browser. Vor dem Umleiten der alten Adresse braucht es eine Übernahme.
 - Status: `gh run list --workflow pages.yml`. Repo `github.com/jbkstr/lauscher`, Web-App `https://jbkstr.github.io/lauscher/` (plus `privacy.html`, `terms.html`, `licenses.html`).

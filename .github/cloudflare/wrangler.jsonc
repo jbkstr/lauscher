@@ -1,0 +1,16 @@
+// Lauscher • Web-App auf lauscher.app (Cloudflare Workers, nur statische Dateien, kein eigener Server-Code).
+// Hochgeladen wird genau der Ordner _site, den .github/workflows/pages.yml baut und prüft.
+{
+  "name": "lauscher",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "lauscher.app", "custom_domain": true }],
+  "assets": {
+    "directory": "../../_site",
+    // Dateien unter ihrem echten Namen ausliefern. Die Voreinstellung leitet /index.html und /privacy.html um,
+    // und umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben (die App bliebe leer).
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

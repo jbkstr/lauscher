@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | Web-App zusätzlich auf `lauscher.app` (Cloudflare), mit denselben Dateien wie GitHub Pages. Impressum und Datenschutz nennen beide Adressen. Entwurf der Android-Downloadseite, noch nicht online. | [229](https://github.com/jbkstr/lauscher/pull/229) |
 | 30.12.2026 | Claude 1 | Karte „Für deine Stunde“: Nach einer Hausaufgabe mit Umfang zeigt der Rückblick, was auf Anhieb gelang und was noch knifflig ist. Auf Wunsch bleibt sie auf der Startseite. In allen 21 Sprachen. | [228](https://github.com/jbkstr/lauscher/pull/228) |
 | 30.12.2026 | Claude 1 | Hausaufgaben: Beim Teilen lassen sich Umfang („10 Aufgaben“, „5 Min.“) und ein kurzer Hinweis mitgeben. Beim ersten Öffnen kommt die Aufgabe gleich nach der Sprachwahl, die übrige Einführung beim nächsten Start. In allen 21 Sprachen. | [227](https://github.com/jbkstr/lauscher/pull/227) |
 | 30.12.2026 | Claude 1 | Lernpfade ergänzt, alles freiwillig: „Songs nach Gehör“ mit vier Artikeln samt Aufgabe am eigenen Lied, „Chorsänger-Fit“ mit Violin- und Bassschlüssel und „Vom Blatt singen“ (Stufe 1 bis 3). | [226](https://github.com/jbkstr/lauscher/pull/226) |
 | 30.12.2026 | Codex | App-Icon A3b auf Salbeigrün für Web, PWA, iOS und Android samt Store-Dateien. | [225](https://github.com/jbkstr/lauscher/pull/225) |
-| 30.12.2026 | Claude 1 | Texte zu „Auswahl“ und „Nur diese beiden üben“ in allen 19 Zielsprachen, lange japanische Namen zerbrechen auf den Kacheln nicht mehr. | [224](https://github.com/jbkstr/lauscher/pull/224) |
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand (Secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Neue Adresse noch nicht verbreiten: Der Fortschritt aus der alten Web-App kommt dort noch nicht mit. Fehlt: Test auf echten Geräten, Übernahme des Fortschritts, danach feste Adressen (`LAUSCHER_WEB_URL`, `LAUSCHER_SHARE_URL`, `js/homework.js`, `legal.js`, README, LICENSE) umstellen und die alte Adresse umleiten. **Downloadseite für Android** (Entwurf DE+EN): `android.html` mit `android-page/`, geplant als `lauscher.app/android`. Version, Prüfsumme und Adresse der APK stehen nur in `android-page/release.js`. Fehlt: Rückmeldung von Jens, Aufnahme in `collect_assets()` und den Service Worker (vorher geht die Seite nicht online), Links im Über-Fenster, automatisches Eintragen beim Release.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

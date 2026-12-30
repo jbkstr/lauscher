@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v2.png">
+  <title>Lauscher für Android</title>
+  <meta name="description" content="Lauscher als APK für Android laden und ohne Play Store installieren, Schritt für Schritt erklärt.">
+  <!-- Downloadseite für die Android-APK (geplant als lauscher.app/android). ENTWURF: steht noch nicht in
+       collect_assets() (scripts/build-sw.py) und geht deshalb nicht online.
+       Version, Größe, Prüfsumme und Adresse der APK stehen nur in android-page/release.js.
+       Deutsch und Englisch stehen nebeneinander im HTML (.de / .en), damit die Seite auch ohne JavaScript lesbar ist. -->
+  <style>
+    @font-face { font-family: "Lauscher Sans"; src: url("css/fonts/LauscherSans/LauscherSans-Regular.woff2") format("woff2"); font-weight: 100 499; font-display: swap; }
+    @font-face { font-family: "Lauscher Sans"; src: url("css/fonts/LauscherSans/LauscherSans-Medium.woff2") format("woff2"); font-weight: 500 649; font-display: swap; }
+    @font-face { font-family: "Lauscher Sans"; src: url("css/fonts/LauscherSans/LauscherSans-SemiBold.woff2") format("woff2"); font-weight: 650 749; font-display: swap; }
+    @font-face { font-family: "Lauscher Sans"; src: url("css/fonts/LauscherSans/LauscherSans-Bold.woff2") format("woff2"); font-weight: 750 1000; font-display: swap; }
+    @font-face { font-family: "Lauscher Display"; src: url("css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+
+    /* Farben wie Theme „Waldlichtung & Salbei“ (css/tokens-themes.css) */
+    :root {
+      color-scheme: light;
+      --bg: #FAF7F2; --card: #FFFFFF; --warm: #F3EFE6;
+      --field: #B8E0C8; --staff: rgba(42, 102, 72, 0.3);
+      --ink: #3D405B; --body: #4A4D66; --muted: #5E6278;
+      --green: #2A6648; --green-soft: #E5F4EB;
+      --terra: #9C4A1A; --terra-soft: #FFF0E5;
+      --line: rgba(61, 64, 91, 0.14);
+      --btn: #3D405B; --btn-ink: #FFFFFF;
+      --off: #7C8093; --float: 0 18px 40px rgba(36, 60, 50, 0.24);
+    }
+    /* DUNKEL-ANFANG */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #191C21; --card: #272B32; --warm: #22262C;
+        --field: #283C33; --staff: rgba(143, 215, 176, 0.26);
+        --ink: #ECEDF3; --body: #D0D3DE; --muted: #B8BDCB;
+        --green: #8FD7B0; --green-soft: #283C33;
+        --terra: #FFC099; --terra-soft: #3D2D27;
+        --line: rgba(236, 237, 243, 0.16);
+        --btn: #8FD7B0; --btn-ink: #16201B;
+        --off: #9DA3B5; --float: 0 18px 40px rgba(8, 10, 14, 0.5);
+      }
+    }
+    /* DUNKEL-ENDE */
+
+    * { box-sizing: border-box; min-width: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    html[lang="de"] .en, html[lang="en"] .de { display: none; }
+    body { margin: 0; background: var(--bg); color: var(--body); font: 400 1.0625rem/1.55 "Lauscher Sans", system-ui, sans-serif; overflow-x: clip; }
+    h1, h2 { margin: 0; color: var(--ink); font-family: "Lauscher Display", "Lauscher Sans", system-ui, sans-serif; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.3rem, 1.5rem + 3.2vw, 3.5rem); }
+    h2 { font-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.2rem); }
+    h3 { margin: 0; color: var(--ink); font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: var(--green); font-weight: 600; text-underline-offset: 3px; }
+    b { color: var(--ink); font-weight: 700; }
+    img { display: block; max-width: 100%; height: auto; }
+    .band { padding-inline: max(20px, calc((100vw - 1120px) / 2)); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+
+    /* Kopf */
+    .hero { position: relative; background: var(--field); overflow: hidden; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; position: relative; z-index: 2; }
+    .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font: 700 1.25rem "Lauscher Display", "Lauscher Sans", sans-serif; text-decoration: none; }
+    .brand img { border-radius: 10px; }
+    .langs { display: flex; gap: 4px; }
+    .langs a { display: grid; place-items: center; min-height: 44px; padding-inline: 12px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+    .langs a[aria-current="true"] { background: var(--card); font-weight: 700; }
+    .pitch { position: relative; z-index: 2; display: grid; gap: 18px; align-content: center; justify-items: start; padding-block: 20px 32px; }
+    .lead { max-width: 33em; font-size: 1.1875rem; color: var(--ink); }
+    .get { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 12px 28px; border-radius: 16px; background: var(--btn); color: var(--btn-ink); font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+    .get svg { flex: none; }
+    .facts { color: var(--ink); font-size: 1rem; }
+    .facts span { white-space: nowrap; }
+    .ios { display: none; padding: 12px 16px; border-radius: 12px; background: var(--card); }
+    html[data-os="ios"] .ios { display: block; }
+    .scan { display: none; }
+    .staff { position: absolute; inset-inline: 0; bottom: 14%; width: 100%; height: 190px; color: var(--staff); }
+    .stage { position: relative; height: 330px; z-index: 1; }
+    .phone { position: absolute; top: 0; left: 50%; width: 270px; margin-left: -92px; padding: 9px; border-radius: 40px; background: #23252F; box-shadow: var(--float); }
+    .phone div { overflow: hidden; border-radius: 32px; background: #FAF7F2; }
+    .phone div::before { content: ""; display: block; width: 11px; height: 11px; margin: 9px auto 7px; border-radius: 50%; background: #23252F; }
+    .bear { position: absolute; bottom: -12px; left: 50%; width: 168px; margin-left: -186px; }
+
+    /* Schritte */
+    .steps { padding-block: clamp(44px, 6vw, 76px); }
+    .steps > p { max-width: 42em; margin-top: 12px; }
+    .steps ol { display: grid; gap: 36px; margin: 32px 0 0; padding: 0; list-style: none; counter-reset: s; }
+    .steps li { display: grid; gap: 16px; align-content: start; counter-increment: s; }
+    .steps h3::before { content: counter(s) ". "; }
+    .steps li p { margin-top: 6px; }
+    .view { display: grid; align-content: center; gap: 12px; height: 232px; padding: 14px; border-radius: 20px; background: var(--field); color: #3D405B; font-size: 0.9375rem; line-height: 1.4; }
+    .sheet { padding: 14px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 6px 18px rgba(36, 60, 50, 0.16); }
+    .sheet b, .bar b { color: #3D405B; }
+    .bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: #FFFFFF; }
+    .bar > span:first-child { flex: 1; }
+    .url { border-radius: 99px; color: #5E6278; }
+    .app { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .app img { border-radius: 9px; }
+    .btns { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 12px; color: #5E6278; font-size: 0.875rem; font-weight: 600; }
+    .tap { flex: none; padding: 6px 12px; border-radius: 99px; background: #9C4A1A; color: #FFFFFF; font-weight: 700; }
+    .switch { flex: none; position: relative; width: 48px; height: 28px; border-radius: 99px; background: #9C4A1A; }
+    .switch::after { content: ""; position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; }
+    .note { margin-top: 32px !important; color: var(--muted); }
+
+    /* Danach */
+    .after { background: var(--warm); }
+    .after > div { display: grid; gap: 32px; padding-block: clamp(40px, 5vw, 64px); }
+    .after p { margin-top: 10px; }
+    .path { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--ink); font-weight: 600; }
+    .path li:not(:last-child)::after { content: "›"; margin-left: 8px; color: var(--muted); }
+    .thumb { display: none; }
+
+    /* Fragen */
+    .faq { padding-block: clamp(44px, 6vw, 76px); }
+    .faq dl { display: grid; gap: 28px 48px; margin: 28px 0 0; }
+    .faq dt { color: var(--ink); font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+    .faq dd { margin: 6px 0 0; }
+    .sum { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .sum > p { max-width: 46em; margin-top: 8px; }
+    .hash { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px; }
+    .hash output { flex: 1 1 320px; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+    button { min-height: 44px; padding: 8px 18px; border: 1.5px solid var(--off); border-radius: 12px; background: var(--card); color: var(--ink); font: 600 1rem "Lauscher Sans", system-ui, sans-serif; cursor: pointer; }
+    code { font: inherit; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+    footer { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 18px 28px; border-top: 1px solid var(--line); }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    @media (max-width: 379px) { .langs { gap: 0; } .langs a { padding-inline: 8px; font-size: 1rem; } }
+    @media (min-width: 620px) {
+      .steps ol { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+      .faq dl { grid-template-columns: 1fr 1fr; }
+      .after > div { grid-template-columns: 1fr 1fr; gap: 48px; }
+    }
+    @media (min-width: 760px) {
+      .main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; min-height: 540px; }
+      .pitch { padding-block: 28px 56px; }
+      .stage { height: auto; }
+      .phone { width: 236px; top: 32px; left: auto; right: 0; margin: 0; }
+      .bear { width: 190px; left: auto; right: 176px; margin: 0; }
+      .staff { -webkit-mask-image: linear-gradient(90deg, transparent 50%, #000 72%); mask-image: linear-gradient(90deg, transparent 50%, #000 72%); }
+    }
+    @media (min-width: 760px) and (hover: hover) {
+      html:not([data-os="android"]) .scan { display: flex; align-items: center; gap: 16px; max-width: 25em; margin-top: 6px; color: var(--ink); }
+      .scan svg { flex: none; border-radius: 12px; }
+    }
+    @media (min-width: 1000px) {
+      .main { min-height: 600px; }
+      .phone { width: 308px; right: 24px; }
+      .bear { width: 290px; right: 262px; }
+      .after > div { grid-template-columns: 1fr 1fr 190px; align-items: end; }
+      .after section { align-self: start; }
+      .thumb { display: block; margin-bottom: calc(-1 * clamp(40px, 5vw, 64px) - 6px); }
+    }
+    @media (min-width: 1140px) { .steps ol { grid-template-columns: repeat(4, 1fr); } }
+    @media (hover: hover) {
+      .get:hover { text-decoration: underline; text-underline-offset: 4px; }
+      button:hover { border-color: var(--ink); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (forced-colors: active) {
+      .get, .tap, .switch, .view, .sheet, .bar, .langs a[aria-current="true"] { border: 1px solid; }
+      .switch::after { background: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <svg class="staff" viewBox="0 0 1200 190" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 60C260 150 430 10 690 50S1040 130 1200 30"/><path vector-effect="non-scaling-stroke" d="M0 77C260 163 430 29 690 67S1040 142 1200 49"/><path vector-effect="non-scaling-stroke" d="M0 94C260 176 430 48 690 84S1040 154 1200 68"/><path vector-effect="non-scaling-stroke" d="M0 111C260 189 430 67 690 101S1040 166 1200 87"/><path vector-effect="non-scaling-stroke" d="M0 128C260 202 430 86 690 118S1040 178 1200 106"/></svg>
+    <div class="band top">
+      <a class="brand" href="./"><img src="css/icons/app-icon.jpg" alt="" width="40" height="40">Lauscher</a>
+      <nav class="langs" aria-label="Sprache / Language">
+        <a href="?lang=de" data-lang="de" lang="de" aria-current="true">Deutsch</a>
+        <a href="?lang=en" data-lang="en" lang="en">English</a>
+      </nav>
+    </div>
+    <div class="band main">
+      <div class="pitch">
+        <h1><span class="de">Lauscher für Android</span><span class="en" lang="en">Lauscher for Android</span></h1>
+        <p class="de lead">Ruhiges Gehörtraining mit Waschbär Lauschebär, ohne Werbung und Tracking. Lade die App hier direkt herunter, ganz ohne Play Store.</p><p class="en lead" lang="en">Calm ear training with a raccoon by your side, no ads, no tracking. Download the app right here, no Play Store needed.</p>
+        <a class="get" id="download" href="https://github.com/jbkstr/lauscher/releases"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="de">APK herunterladen</span><span class="en" lang="en">Download APK</span></a>
+        <p class="facts" id="facts" hidden></p>
+        <p class="de ios">Du bist gerade mit iPhone oder iPad hier. Darauf läuft die APK nicht, aber die <a href="./">Web-App</a>.</p><p class="en ios" lang="en">You’re on an iPhone or iPad. The APK won’t run there, but the <a href="./">web app</a> will.</p>
+        <div class="scan"><svg viewBox="0 0 35 35" width="116" height="116" shape-rendering="crispEdges" role="img" aria-label="QR-Code: lauscher.app/android"><rect width="35" height="35" fill="#fff"/><path d="M3,3h7v1h-7zM13,3h2v1h-2zM16,3h1v1h-1zM19,3h4v1h-4zM25,3h7v1h-7zM3,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM17,4h3v1h-3zM21,4h3v1h-3zM25,4h1v1h-1zM31,4h1v1h-1zM3,5h1v1h-1zM5,5h3v1h-3zM9,5h1v1h-1zM14,5h4v1h-4zM19,5h1v1h-1zM21,5h1v1h-1zM23,5h1v1h-1zM25,5h1v1h-1zM27,5h3v1h-3zM31,5h1v1h-1zM3,6h1v1h-1zM5,6h3v1h-3zM9,6h1v1h-1zM12,6h1v1h-1zM15,6h4v1h-4zM21,6h2v1h-2zM25,6h1v1h-1zM27,6h3v1h-3zM31,6h1v1h-1zM3,7h1v1h-1zM5,7h3v1h-3zM9,7h1v1h-1zM11,7h3v1h-3zM17,7h1v1h-1zM21,7h2v1h-2zM25,7h1v1h-1zM27,7h3v1h-3zM31,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM20,8h4v1h-4zM25,8h1v1h-1zM31,8h1v1h-1zM3,9h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h7v1h-7zM13,10h2v1h-2zM16,10h2v1h-2zM19,10h2v1h-2zM23,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM12,11h1v1h-1zM15,11h1v1h-1zM17,11h2v1h-2zM20,11h1v1h-1zM22,11h2v1h-2zM27,11h1v1h-1zM30,11h1v1h-1zM3,12h1v1h-1zM7,12h1v1h-1zM12,12h4v1h-4zM17,12h2v1h-2zM20,12h2v1h-2zM24,12h2v1h-2zM28,12h1v1h-1zM31,12h1v1h-1zM7,13h1v1h-1zM9,13h2v1h-2zM12,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM20,13h2v1h-2zM23,13h1v1h-1zM25,13h2v1h-2zM29,13h3v1h-3zM3,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM18,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM25,14h2v1h-2zM30,14h1v1h-1zM6,15h1v1h-1zM9,15h1v1h-1zM12,15h3v1h-3zM19,15h2v1h-2zM24,15h3v1h-3zM28,15h1v1h-1zM30,15h2v1h-2zM3,16h2v1h-2zM6,16h3v1h-3zM15,16h2v1h-2zM18,16h2v1h-2zM23,16h3v1h-3zM28,16h1v1h-1zM31,16h1v1h-1zM3,17h1v1h-1zM8,17h2v1h-2zM14,17h2v1h-2zM17,17h4v1h-4zM23,17h1v1h-1zM26,17h3v1h-3zM30,17h2v1h-2zM7,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM16,18h2v1h-2zM19,18h4v1h-4zM24,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM9,19h5v1h-5zM15,19h1v1h-1zM17,19h2v1h-2zM20,19h1v1h-1zM24,19h3v1h-3zM28,19h1v1h-1zM30,19h2v1h-2zM4,20h1v1h-1zM6,20h2v1h-2zM11,20h3v1h-3zM15,20h1v1h-1zM17,20h2v1h-2zM23,20h3v1h-3zM28,20h2v1h-2zM31,20h1v1h-1zM3,21h1v1h-1zM6,21h1v1h-1zM8,21h4v1h-4zM14,21h1v1h-1zM16,21h1v1h-1zM21,21h1v1h-1zM24,21h4v1h-4zM30,21h2v1h-2zM4,22h1v1h-1zM10,22h2v1h-2zM13,22h1v1h-1zM18,22h1v1h-1zM20,22h3v1h-3zM26,22h1v1h-1zM28,22h1v1h-1zM30,22h1v1h-1zM3,23h1v1h-1zM5,23h1v1h-1zM7,23h1v1h-1zM9,23h2v1h-2zM12,23h1v1h-1zM14,23h1v1h-1zM19,23h2v1h-2zM23,23h5v1h-5zM11,24h1v1h-1zM13,24h4v1h-4zM18,24h3v1h-3zM22,24h2v1h-2zM27,24h1v1h-1zM29,24h3v1h-3zM3,25h7v1h-7zM12,25h1v1h-1zM17,25h3v1h-3zM22,25h2v1h-2zM25,25h1v1h-1zM27,25h2v1h-2zM30,25h2v1h-2zM3,26h1v1h-1zM9,26h1v1h-1zM12,26h6v1h-6zM19,26h2v1h-2zM23,26h1v1h-1zM27,26h2v1h-2zM30,26h1v1h-1zM3,27h1v1h-1zM5,27h3v1h-3zM9,27h1v1h-1zM11,27h1v1h-1zM13,27h2v1h-2zM17,27h2v1h-2zM21,27h1v1h-1zM23,27h5v1h-5zM30,27h1v1h-1zM3,28h1v1h-1zM5,28h3v1h-3zM9,28h1v1h-1zM12,28h7v1h-7zM22,28h2v1h-2zM26,28h2v1h-2zM29,28h1v1h-1zM3,29h1v1h-1zM5,29h3v1h-3zM9,29h1v1h-1zM11,29h2v1h-2zM14,29h1v1h-1zM17,29h1v1h-1zM20,29h1v1h-1zM22,29h1v1h-1zM24,29h1v1h-1zM26,29h3v1h-3zM31,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM14,30h3v1h-3zM18,30h1v1h-1zM22,30h3v1h-3zM26,30h1v1h-1zM30,30h1v1h-1zM3,31h7v1h-7zM11,31h1v1h-1zM13,31h2v1h-2zM17,31h1v1h-1zM19,31h1v1h-1zM23,31h1v1h-1zM26,31h1v1h-1zM30,31h2v1h-2z" fill="#1a1a1a"/></svg><p class="de">Du sitzt am Computer? Scanne den Code, dann öffnet sich diese Seite auf deinem Handy.</p><p class="en" lang="en">On a computer? Scan the code to open this page on your phone.</p></div>
+      </div>
+      <div class="stage">
+        <div class="phone"><div><img class="de" src="android-page/home-de.webp" width="720" height="1558" alt="Startseite von Lauscher mit Lauschebär, Tagesrunde und Übungen"><img class="en" lang="en" src="android-page/home-en.webp" width="720" height="1558" alt="Lauscher home screen with the raccoon, daily round and exercises"></div></div>
+        <img class="bear" src="android-page/bear-listening.webp" width="576" height="576" alt="">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band steps" aria-labelledby="how">
+      <h2 id="how"><span class="de">So installierst du die App</span><span class="en" lang="en">How to install the app</span></h2>
+      <p class="de">Das dauert ein paar Minuten. Schritt 2 und 3 kommen nur beim ersten Mal vor.</p><p class="en" lang="en">It takes a few minutes. Steps 2 and 3 only come up the first time.</p>
+      <ol>
+        <li>
+          <div class="view" aria-hidden="true"><div class="bar url">lauscher.app/android</div><div class="bar"><span><b class="fname">lauscher.apk</b><br><span class="size">29&nbsp;MB</span></span><span class="tap"><span class="de">Öffnen</span><span class="en" lang="en">Open</span></span></div></div>
+          <div>
+            <h3><span class="de">APK laden und öffnen</span><span class="en" lang="en">Download and open the APK</span></h3>
+            <p class="de">Tipp oben auf „APK herunterladen“. Fragt der Browser nach, ob du die Datei behalten möchtest, bestätige das. Tipp danach auf „Öffnen“. Du findest die Datei auch in der Dateien-App unter „Downloads“.</p><p class="en" lang="en">Tap “Download APK” above. If your browser asks whether you want to keep the file, confirm. Then tap “Open”. You can also find the file in your Files app under “Downloads”.</p>
+          </div>
+        </li>
+        <li>
+          <div class="view" aria-hidden="true"><div class="sheet"><span class="de">Unbekannte Apps aus dieser Quelle sind auf deinem Smartphone nicht erlaubt.</span><span class="en" lang="en">Your phone isn’t allowed to install unknown apps from this source.</span><div class="btns"><span class="de">Abbrechen</span><span class="en" lang="en">Cancel</span><span class="de tap">Einstellungen</span><span class="en tap" lang="en">Settings</span></div></div></div>
+          <div>
+            <h3><span class="de">Zu den Einstellungen gehen</span><span class="en" lang="en">Go to the settings</span></h3>
+            <p class="de">Beim ersten Mal hält Android die Installation an. Das ist normal bei Apps, die nicht aus dem Play Store kommen. Tipp auf „Einstellungen“.</p><p class="en" lang="en">The first time, Android pauses the installation. That’s normal for apps that don’t come from the Play Store. Tap “Settings”.</p>
+          </div>
+        </li>
+        <li>
+          <div class="view" aria-hidden="true"><div class="sheet"><b><span class="de">Unbekannte Apps installieren</span><span class="en" lang="en">Install unknown apps</span></b></div><div class="bar"><span><span class="de">Dieser Quelle vertrauen</span><span class="en" lang="en">Allow from this source</span></span><span class="switch"></span></div></div>
+          <div>
+            <h3><span class="de">Installation erlauben</span><span class="en" lang="en">Allow the installation</span></h3>
+            <p class="de">Schalte „Dieser Quelle vertrauen“ ein und geh einen Schritt zurück. Die Erlaubnis gilt nur für die App, mit der du die Datei geöffnet hast, zum Beispiel deinen Browser.</p><p class="en" lang="en">Turn on “Allow from this source” and go back one step. This only applies to the app you opened the file with, for example your browser.</p>
+          </div>
+        </li>
+        <li>
+          <div class="view" aria-hidden="true"><div class="sheet"><div class="app"><img src="css/icons/app-icon.jpg" alt="" width="36" height="36"><b>Lauscher</b></div><span class="de">Möchtest du diese App installieren?</span><span class="en" lang="en">Do you want to install this app?</span><div class="btns"><span class="de">Abbrechen</span><span class="en" lang="en">Cancel</span><span class="de tap">Installieren</span><span class="en tap" lang="en">Install</span></div></div></div>
+          <div>
+            <h3><span class="de">Installieren</span><span class="en" lang="en">Install</span></h3>
+            <p class="de">Tipp auf „Installieren“ und danach auf „Öffnen“. Bietet Google Play Protect an, die App zu prüfen, kannst du zustimmen. Dafür werden Daten der App an Google gesendet.</p><p class="en" lang="en">Tap “Install”, then “Open”. If Google Play Protect offers to scan the app, you can agree. This sends data about the app to Google.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="de note">Die Bilder sind vereinfacht. Je nach Hersteller und Android-Version heißen die Knöpfe etwas anders.</p><p class="en note" lang="en">The pictures are simplified. Button names vary slightly by manufacturer and Android version.</p>
+    </section>
+
+    <div class="band after"><div>
+      <section>
+        <h2><span class="de">Erlaubnis wieder ausschalten</span><span class="en" lang="en">Turn the permission off again</span></h2>
+        <p class="de">Lauscher braucht sie nach der Installation nicht mehr. Schalte „Dieser Quelle vertrauen“ für deinen Browser hier wieder aus:</p><p class="en" lang="en">Lauscher no longer needs it once installed. Turn “Allow from this source” off again for your browser here:</p>
+        <ul class="path de"><li>Einstellungen</li><li>Apps</li><li>Spezieller App-Zugriff</li><li>Unbekannte Apps installieren</li></ul>
+        <ul class="path en" lang="en"><li>Settings</li><li>Apps</li><li>Special app access</li><li>Install unknown apps</li></ul>
+      </section>
+      <section>
+        <h2><span class="de">Updates holst du dir hier</span><span class="en" lang="en">Come back here for updates</span></h2>
+        <p class="de">Die App aktualisiert sich nicht von selbst. Lade die neue APK von dieser Seite und installiere sie einfach über die alte. <b>Dein Fortschritt bleibt dabei erhalten.</b></p><p class="en" lang="en">The app doesn’t update itself. Download the new APK from this page and simply install it over the old one. <b>Your progress is kept.</b></p>
+        <p class="de">Deinstalliere Lauscher vorher nicht, sonst wird dein Fortschritt gelöscht.</p><p class="en" lang="en">Don’t uninstall Lauscher first, or your progress will be deleted.</p>
+      </section>
+      <img class="thumb" src="android-page/bear-thumbs-up.webp" width="384" height="384" alt="">
+    </div></div>
+
+    <section class="band faq" aria-labelledby="questions">
+      <h2 id="questions"><span class="de">Fragen und Antworten</span><span class="en" lang="en">Questions and answers</span></h2>
+      <dl>
+        <div><dt><span class="de">Warum warnt Android vor der Installation?</span><span class="en" lang="en">Why does Android show a warning?</span></dt><dd class="de">Android warnt bei Apps, die nicht aus dem Play Store kommen. Der Hinweis kommt bei allen solchen Apps und bedeutet nicht, dass mit Lauscher etwas nicht stimmt. Lade die APK trotzdem immer nur von dieser Seite.</dd><dd class="en" lang="en">Android warns you about apps that don’t come from the Play Store. The message appears for all of them and doesn’t mean there’s anything wrong with Lauscher. Still, only ever download the APK from this page.</dd></div>
+        <div><dt><span class="de">Mein Samsung blockiert die Installation. Was nun?</span><span class="en" lang="en">My Samsung blocks the installation. What now?</span></dt><dd class="de">Auf vielen Galaxy-Geräten ist die „Automatische Sperre“ aktiv. Schalte sie unter „Einstellungen“, „Sicherheit und Datenschutz“, „Automatische Sperre“ aus, installiere Lauscher und schalte sie wieder ein.</dd><dd class="en" lang="en">Many Galaxy devices have “Auto Blocker” turned on. Turn it off under “Settings”, “Security and privacy”, “Auto Blocker”, install Lauscher, then turn it back on.</dd></div>
+        <div><dt><span class="de">Läuft Lauscher auf meinem Gerät?</span><span class="en" lang="en">Will Lauscher run on my device?</span></dt><dd class="de">Du brauchst Android <span class="min">7.0</span> oder neuer. Bleibt die App auf einem älteren Gerät leer oder sieht sie seltsam aus, aktualisiere im Play Store „Android System WebView“ und „Chrome“.</dd><dd class="en" lang="en">You need Android <span class="min">7.0</span> or later. If the app stays blank or looks odd on an older device, update “Android System WebView” and “Chrome” in the Play Store.</dd></div>
+        <div><dt><span class="de">Welche Daten fallen beim Download an?</span><span class="en" lang="en">What data does the download involve?</span></dt><dd class="de">Die Datei liegt bei GitHub. GitHub verarbeitet dabei Verbindungsdaten wie deine IP-Adresse. Die App selbst kommt ohne Konto, Werbung und Tracking aus. Mehr steht in der <a href="privacy.html">Datenschutzerklärung</a>.</dd><dd class="en" lang="en">The file is hosted on GitHub, which processes connection data such as your IP address. Lauscher itself has no account, ads or tracking. The <a href="privacy.html?lang=en">privacy policy</a> has the details.</dd></div>
+        <div><dt><span class="de">Geht es auch ohne Installation?</span><span class="en" lang="en">Can I use it without installing anything?</span></dt><dd class="de">Ja. Die <a href="./">Web-App</a> läuft im Browser und nach dem ersten Laden auch ohne Internet.</dd><dd class="en" lang="en">Yes. The <a href="./">web app</a> runs in your browser and also works offline once it has loaded.</dd></div>
+        <div><dt><span class="de">Gibt es Lauscher für iPhone und iPad?</span><span class="en" lang="en">Is Lauscher available for iPhone and iPad?</span></dt><dd class="de">Dort nutzt du die <a href="./">Web-App</a>. Öffne sie in Safari, tipp auf „Teilen“ und dann auf „Zum Home-Bildschirm“.</dd><dd class="en" lang="en">Use the <a href="./">web app</a> there. Open it in Safari, tap “Share”, then “Add to Home Screen”.</dd></div>
+      </dl>
+      <div class="sum" id="sum" hidden>
+        <h3><span class="de">Prüfsumme (SHA-256)</span><span class="en" lang="en">Checksum (SHA-256)</span></h3>
+        <p class="de">Damit kannst du am Computer kontrollieren, ob die Datei unverändert bei dir angekommen ist. Mac: <code>shasum -a 256 Datei.apk</code>, Windows: <code>certutil -hashfile Datei.apk SHA256</code></p><p class="en" lang="en">Use this on a computer to check that the file reached you unchanged. Mac: <code>shasum -a 256 file.apk</code>, Windows: <code>certutil -hashfile file.apk SHA256</code></p>
+        <div class="hash"><output id="hash"></output><button type="button" id="copy"><span class="de">Kopieren</span><span class="en" lang="en">Copy</span></button></div>
+        <p id="copied" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band">
+    <a href="./"><span class="de">Zur Web-App</span><span class="en" lang="en">Open the web app</span></a>
+    <a href="imprint.html" data-legal><span class="de">Impressum</span><span class="en" lang="en">Legal notice</span></a>
+    <a href="privacy.html" data-legal><span class="de">Datenschutz</span><span class="en" lang="en">Privacy</span></a>
+    <a href="terms.html" data-legal><span class="de">Nutzungsbedingungen</span><span class="en" lang="en">Terms of use</span></a>
+    <a href="licenses.html" data-legal><span class="de">Lizenzen</span><span class="en" lang="en">Licenses</span></a>
+  </footer>
+
+  <script src="android-page/release.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var root = document.documentElement;
+      var release = window.LAUSCHER_ANDROID_RELEASE;
+      var $ = function (id) { return document.getElementById(id); };
+      var ua = navigator.userAgent;
+      // iPadOS meldet sich als Mac, hat aber einen Touchscreen
+      root.dataset.os = /Android/.test(ua) ? "android" : /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "other";
+
+      function setLang(lang) {
+        var en = lang === "en";
+        root.lang = lang;
+        document.title = en ? "Lauscher for Android" : "Lauscher für Android";
+        document.querySelectorAll(".langs a").forEach(function (a) {
+          if (a.dataset.lang === lang) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+        document.querySelectorAll("[data-legal]").forEach(function (a) {
+          a.href = a.getAttribute("href").split("?")[0] + (en ? "?lang=en" : "");
+        });
+        $("copied").textContent = "";
+        if (!release) return;
+        var size = Math.round(release.bytes / 1e6) + "\u00a0MB";
+        var day = new Date(release.date + "T12:00:00").toLocaleDateString(en ? "en-GB" : "de-DE", { day: "numeric", month: "long", year: "numeric" });
+        var facts = ["Version\u00a0" + release.version, day, size, (en ? "Android\u00a0" + release.minAndroid + " or later" : "ab Android\u00a0" + release.minAndroid)];
+        $("facts").replaceChildren();
+        facts.forEach(function (text, i) {
+          var span = document.createElement("span");
+          span.textContent = text + (i < facts.length - 1 ? " ·" : "");
+          $("facts").append(span, " ");
+        });
+        $("facts").hidden = false;
+        document.querySelectorAll(".size").forEach(function (el) { el.textContent = size; });
+      }
+
+      if (release) {
+        $("download").href = release.url;
+        $("hash").textContent = release.sha256;
+        $("sum").hidden = false;
+        document.querySelectorAll(".min").forEach(function (el) { el.textContent = release.minAndroid; });
+      }
+
+      document.querySelectorAll(".langs a").forEach(function (a) {
+        a.addEventListener("click", function (event) {
+          event.preventDefault();
+          setLang(a.dataset.lang);
+          try { history.replaceState(null, "", "?lang=" + a.dataset.lang); } catch (err) { /* Vorschau ohne eigene Adresse */ }
+        });
+      });
+
+      $("copy").addEventListener("click", function () {
+        var en = root.lang === "en";
+        var done = function (ok) {
+          $("copied").textContent = ok ? (en ? "Checksum copied." : "Prüfsumme kopiert.") : (en ? "Copying didn’t work. Please select the text." : "Kopieren ging nicht. Markiere den Text bitte selbst.");
+        };
+        try { navigator.clipboard.writeText(release.sha256).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
+      });
+
+      var wanted = new URLSearchParams(location.search).get("lang");
+      setLang(wanted === "de" || wanted === "en" ? wanted : /^de/i.test(navigator.language || "de") ? "de" : "en");
+    })();
+  </script>
+</body>
+</html>
