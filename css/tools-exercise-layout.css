@@ -4204,38 +4204,38 @@
 }
 
 :root[data-theme="analogstudio"] {
-  --fb-board-bg: #ECEAE4;
-  --fb-board-box-bg: rgba(179, 218, 203, 0.30);
-  --fb-nut-bg: #DFDDD6;
+  --fb-board-bg: #EEEFEF;
+  --fb-board-box-bg: rgba(195, 218, 211, 0.34);
+  --fb-nut-bg: #DFE1E2;
   --fb-nut-wire: #4A4E55;
   --fb-fret-wire: rgba(27, 29, 32, 0.26);
   --fb-string-color: #82868C;
   --fb-string-wound: #5A5E65;
   --fb-inlay-color: rgba(27, 29, 32, 0.13);
-  --fb-root-bg: #C64814;
-  --fb-tone-bg: #165C47;
-  --fb-char-bg: #254C73;
-  --fb-barre-bg: rgba(216, 83, 28, 0.20);
-  --fb-barre-border: rgba(198, 72, 20, 0.48);
+  --fb-root-bg: #2E3339;
+  --fb-tone-bg: #235949;
+  --fb-char-bg: #34506C;
+  --fb-barre-bg: rgba(46, 51, 57, 0.16);
+  --fb-barre-border: rgba(46, 51, 57, 0.44);
 }
 
 :root[data-theme="analogstudio"][data-appearance="dark"] {
   --fb-board-bg: #1B1D20;
-  --fb-board-box-bg: rgba(98, 216, 168, 0.12);
+  --fb-board-box-bg: rgba(154, 214, 192, 0.12);
   --fb-nut-bg: #282B30;
   --fb-nut-wire: #C8C8C2;
   --fb-fret-wire: rgba(238, 237, 233, 0.20);
   --fb-string-color: #A0A19B;
   --fb-string-wound: #CBCBC5;
-  --fb-inlay-color: rgba(240, 118, 48, 0.20);
-  --fb-root-bg: #F07630;
-  --fb-root-fg: #140A05;
-  --fb-tone-bg: #62D8A8;
+  --fb-inlay-color: rgba(235, 240, 245, 0.13);
+  --fb-root-bg: #E4DFD2;
+  --fb-root-fg: #1B1D20;
+  --fb-tone-bg: #9AD6C0;
   --fb-tone-fg: #0B1F18;
-  --fb-char-bg: #90B9E6;
+  --fb-char-bg: #B1CBE6;
   --fb-char-fg: #0E1A28;
-  --fb-barre-bg: rgba(240, 118, 48, 0.20);
-  --fb-barre-border: rgba(240, 118, 48, 0.50);
+  --fb-barre-bg: rgba(228, 223, 210, 0.18);
+  --fb-barre-border: rgba(228, 223, 210, 0.46);
 }
 
 :root[data-theme="klangkosmos"],

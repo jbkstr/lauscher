@@ -1050,8 +1050,8 @@ function applyThemeAndAppearance() {
 
       const statusEl = typeof card.querySelector === "function" ? card.querySelector(".theme-status") : null;
       if (statusEl) {
-        if (isLocked && typeof formatAchievementUI === "function") {
-          statusEl.textContent = formatAchievementUI("lockAt", { n: bonusInfo.requiredCount });
+        if (isLocked) {
+          statusEl.textContent = bonusInfo.lockText;
         } else {
           statusEl.textContent = isSelected ? tr("Aktiv", "Active") : "";
         }
@@ -1098,8 +1098,8 @@ function setThemePreference(nextTheme) {
   if (typeof getBonusThemeLockInfo === "function") {
     const bonusInfo = getBonusThemeLockInfo(nextTheme);
     if (bonusInfo.isBonus && !bonusInfo.unlocked) {
-      if (typeof showAppToast === "function" && typeof formatAchievementUI === "function") {
-        showAppToast(formatAchievementUI("lockNeedMore", { n: bonusInfo.remaining }), "info", 3200);
+      if (typeof showAppToast === "function") {
+        showAppToast(bonusInfo.needMoreText, "info", 3200);
       }
       return;
     }

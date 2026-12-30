@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 2 | Analog-Studio ist als „Gebürstetes Metall“ neu gestaltet und kommt jetzt mit 3 von 5 Produktions-Meilensteinen (neu: „Mix-Meister“), Klangkosmos ab 25 statt 32. Wer Analog-Studio schon hatte, behält es (Schema 33). | |
 | 30.12.2026 | Claude 2 | Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10) und als „Samt & Rampenlicht“ neu gestaltet. Wer Konzertsaal schon hatte, behält ihn (Schema 32). | [216](https://github.com/jbkstr/lauscher/pull/216) |
 | 30.12.2026 | Claude 1 | Favicon ist ein Squircle. Web-Icons heißen neu (`…-v2.png`), damit Lesezeichen das aktuelle Bild laden. | [214](https://github.com/jbkstr/lauscher/pull/214) |
 | 30.12.2026 | Claude 1 | Release 0.68.0-beta (Build 87) mit allem seit Build 86, iPhone- und Android-Projekte abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.68.0-beta) |
 | 30.12.2026 | Claude 1 | Notenlinien auf der Startseite laufen auf Tablet und im Web über die volle Breite, Handy unverändert. | [212](https://github.com/jbkstr/lauscher/pull/212) |
-| 30.12.2026 | Codex | Charaktermodell 1.0 für Lauschebär dokumentiert. Freistellung, Größe, Zählpfote und Metal-Ohren korrigiert, Gesichter, Körperbau, Pfoten und Schwänze angeglichen. | [210](https://github.com/jbkstr/lauscher/pull/210) |
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- Analog-Studio neu gestaltet (Zweig `claude/project-thread-3wxia2`): Code, Deutsch und Englisch fertig und geprüft. Es fehlen die Übersetzungen in 19 Sprachen und der Pull Request, beides nach Ja von Jens.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -37,7 +37,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
-- [ ] iPhone und Android: Konzertsaal hell und dunkel ansehen, auch wie flüssig Scrollen und der Vorhang beim Freischalten laufen
+- [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 
 ## Offene Punkte
 

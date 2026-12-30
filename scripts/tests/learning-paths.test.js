@@ -104,7 +104,7 @@ module.exports = t => {
     const log = [];
     sb.applyThemeAndAppearance = () => {};
     sb.evaluateAchievementUnlocks = () => [{ id: "first" }];
-    sb.getNewlyUnlockedBonusTheme = () => getLex("ACHIEVEMENT_BONUS_THEMES")[0];
+    sb.getNewlyUnlockedBonusThemes = () => [getLex("ACHIEVEMENT_BONUS_THEMES")[0]];
     sb.showBonusThemeUnlockToast = theme => log.push(["toast", theme.id]);
     sb.scheduleBonusThemeUnlockReveal = theme => log.push(["modal", theme.id]);
     const event = { type: "exercise-solved", mode: "chord-arp-up", firstTry: true };

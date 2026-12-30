@@ -8,6 +8,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - *Midnight Jazz* is now the first bonus theme, unlocked with 5 milestones, and *Concert Hall* follows with 10. If you already have Concert Hall, you keep it.
 - *Concert Hall* has a new look: velvet curtain folds behind your exercises, burgundy and gold, and spotlights that grow brighter while music plays. Dark mode is a gala evening in red velvet, light mode a matinee in champagne. When you unlock it, the curtain opens and a spotlight falls on a grand piano.
 - The icon in browser tabs and bookmarks is now a squircle, like the app icon, instead of a circle. The icon files have new names, so browsers load the current ear instead of keeping an older one.
+- *Analog Studio* has a calmer new look: finely brushed metal in silver or graphite, soft light and no more signal dots. The stage glows warmly while music plays. When you unlock it, a metal dial clicks into place three times, once for each chord.
+- *Analog Studio* is now earned in production: any 3 of the 5 production milestones unlock it, and the list in your account shows which ones count. *Sound Cosmos* now follows with 25 milestones instead of 32. If you already have Analog Studio, you keep it.
+- New milestone “Mix Master” for a mastered level in all four band-mix exercises.
 
 **Fixed**
 - Restored fur details and clean edges around the raccoon's tail, barrier, instrument case and guitar. The small listening pose in Metal now matches the larger one. The laughing pose with open arms appears when celebrating, never after a mistake.

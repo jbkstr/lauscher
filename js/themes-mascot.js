@@ -1341,28 +1341,28 @@ const THEME_PALETTE_META = {
   },
   analogstudio: {
     light: {
-      bg: "#E3E1DB",
-      swatches: ["#E3E1DB", "#C64814", "#22252A", "#165C47"],
+      bg: "#D9DBDC",
+      swatches: ["#D9DBDC", "#2E3339", "#8C949B", "#235949"],
       grid: "rgba(27, 29, 32, 0.24)",
       zeroLine: "rgba(27, 29, 32, 0.12)",
-      track1Label: "#94360C",
-      track2Label: "#165C47",
-      track3Label: "#1E2024",
-      wave1: "#C64814",
-      wave2: "#22B873",
-      wave3: "#254C73"
+      track1Label: "#87401F",
+      track2Label: "#235949",
+      track3Label: "#1F2226",
+      wave1: "#5F6870",
+      wave2: "#2F8A6B",
+      wave3: "#34506C"
     },
     dark: {
-      bg: "#111214",
-      swatches: ["#111214", "#F07630", "#62D8A8", "#90B9E6"],
+      bg: "#23262A",
+      swatches: ["#23262A", "#E4DFD2", "#9DA4AB", "#9AD6C0"],
       grid: "rgba(238, 237, 233, 0.22)",
       zeroLine: "rgba(238, 237, 233, 0.12)",
-      track1Label: "#FF9E64",
-      track2Label: "#62D8A8",
-      track3Label: "#EEEDE9",
-      wave1: "#F07630",
-      wave2: "#62D8A8",
-      wave3: "#90B9E6"
+      track1Label: "#EDB799",
+      track2Label: "#9AD6C0",
+      track3Label: "#F1F1EE",
+      wave1: "#E4DFD2",
+      wave2: "#9AD6C0",
+      wave3: "#B1CBE6"
     }
   },
   klangkosmos: {

@@ -5,7 +5,7 @@
   "appVersion": "Dev-Profil",
   "progressStored": true,
   "profile": {
-    "schemaVersion": 32,
+    "schemaVersion": 33,
     "name": "Dev",
     "hasPracticed": true,
     "showAchievements": true,
@@ -39,6 +39,7 @@
         "soundstage-ear": 1765368000000,
         "soundstage-architect": 1765368000000,
         "studio-mix-console": 1765368000000,
+        "studio-mix-complete": 1765368000000,
         "peak-challenge": 1765368000000,
         "comeback-ear": 1765368000000,
         "three-clefs": 1765368000000,
