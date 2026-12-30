@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """Erzeugt alle App-Icons aus den beiden Icon-Mastern in design/.
 
-Master (2048 × 2048 px, Gemini-Ausgabe vom 11.12.2026):
-  design/app-icon.jpg              komplettes Icon: Ohr mit Schatten auf Salbei-Verlauf
-  design/app-icon-transparent.png  nur das Ohr, transparent, deckungsgleich zu app-icon.jpg
+Master (1254 × 1254 px, A3b Salbei):
+  design/app-icon.png              komplettes Icon: Ohr mit Schatten auf Salbei-Verlauf
+  design/app-icon-transparent.png  nur das Ohr, transparent, deckungsgleich zu app-icon.png
 
 Erzeugt:
-  icons/icon-192.png, icons/icon-512.png   PWA-Manifest (any + maskable; das Ohr liegt in der 80-%-Sicherheitszone)
-  icons/apple-touch-icon-v2.png            180 px (Safari-Favoriten, iOS-Home-Bildschirm)
+  icons/icon-*.png                         PWA-Manifest: 192 und 512 px, jeweils normal und maskierbar
+  icons/apple-touch-icon-v3.png            180 px (Safari-Favoriten, iOS-Home-Bildschirm)
   css/icons/app-icon.jpg                   288 px (Über-Fenster, Rechtsseiten)
-  icons/favicon-32-v2.png, icons/favicon-64-v2.png   Squircle wie im Über-Fenster, Ohr etwas größer als im App-Icon
+  icons/favicon-32-v3.png, icons/favicon-64-v3.png   Squircle wie im Über-Fenster, Ohr etwas größer als im App-Icon
   design/app-icon-ios-1024.png             iOS-App-Icon (RGB ohne Alpha), sync-ios.sh kopiert es
   design/android-launcher/res/…            adaptives Android-Launcher-Icon (Hintergrund, Vordergrund, Monochrom,
                                            Legacy- und runde Icons), sync-android.sh kopiert es ins Android-Projekt
   design/android-launcher/ic_launcher-playstore.png   512 px für die Play-Console
 
-Wo das Ohr kleiner oder anders platziert sein muss (Android-Sicherheitszone, runde Icons), wird das Bild neu
-zusammengesetzt: Hintergrund als Fit des Salbei-Verlaufs aus app-icon.jpg (quadratisches Polynom), Schatten aus
+Für adaptive, maskierbare und Tab-Icons wird das Bild neu
+zusammengesetzt: Hintergrund als Fit des Salbei-Verlaufs aus app-icon.png (quadratisches Polynom), Schatten aus
 der Alpha-Maske nachgebildet (an die Vorlage angepasst), darüber das transparente Ohr.
 
 Aufruf: python3 scripts/build-app-icons.py
@@ -26,34 +26,30 @@ import sys
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageChops, ImageDraw, ImageFilter
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter, PngImagePlugin
 except ImportError:
     sys.exit("Fehler: Pillow fehlt (python3 -m pip install pillow).")
 
 ROOT = Path(__file__).resolve().parent.parent
 DESIGN = ROOT / "design"
 ICONS = ROOT / "icons"
-MASTER_FULL = DESIGN / "app-icon.jpg"
+MASTER_FULL = DESIGN / "app-icon.png"
 MASTER_EAR = DESIGN / "app-icon-transparent.png"
 ANDROID = DESIGN / "android-launcher"
 
 # Salbei-Verlauf der Vorlage als Polynom in u, v ∈ [-0.5, 0.5] (Bildmitte = 0):
 # Wert = c0 + c1·u + c2·v + c3·u² + c4·v² + c5·u·v, je Kanal R, G, B (Fit über die freie Fläche, Restfehler ≈ 1).
 BG_COEF = (
-    (180.61, -21.34, -27.64, -7.52, -3.91, 11.84),
-    (199.96, -16.67, -20.27, -7.22, -5.94, 8.90),
-    (185.03, -20.18, -24.35, -8.25, -6.27, 5.03),
+    (166.93, -34.24, -32.08, 1.85, 1.90, 2.55),
+    (208.75, -24.65, -22.55, 0.34, 1.04, -0.13),
+    (186.84, -27.89, -25.64, -1.55, -1.03, -2.69),
 )
 # Schatten als Anteil der Ohr-Bildgröße: (dx, dy, Weichheit, Deckkraft) – nah und hart plus weit und sehr leicht
-SHADOWS = ((4 / 256, 7 / 256, 3 / 256, 0.34), (8 / 256, 14 / 256, 24 / 256, 0.023))
-# Ohr-Abstand von der Bildmitte (Anteil der Bildgröße) und Mittelpunkt/Radius des kleinsten umschließenden Kreises
-EAR_MAX_R_FROM_CENTER = 0.384
-EAR_CIRCLE_CENTER = (0.5386, 0.4976)
-EAR_CIRCLE_R = 0.3657
+SHADOWS = ((0.006, 0.012, 0.009, 0.21), (0.010, 0.016, 0.019, 0.11))
 
 # Browser merken sich Tab- und Lesezeichen-Icons unter ihrer Adresse. Ändert sich das Motiv, hier hochzählen und die
 # <link>-Zeilen in index.html und den Rechtstext-Seiten anpassen, sonst zeigen Lesezeichen weiter das alte Bild.
-WEB_ICON_REV = "v2"
+WEB_ICON_REV = "v3"
 
 WORK = 1024  # Arbeitsauflösung für zusammengesetzte Bilder
 
@@ -139,7 +135,10 @@ def down(img, size):
 
 def save_png(img, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path, optimize=True)
+    # sRGB-Chunk: expliziter Farbraum ohne zeitabhängiges ICC-Profil.
+    info = PngImagePlugin.PngInfo()
+    info.add(b"sRGB", b"\x00")
+    img.save(path, optimize=True, pnginfo=info)
     print(f"  {path.relative_to(ROOT)}  {img.size[0]}×{img.size[1]}")
 
 
@@ -149,11 +148,18 @@ def save_webp(img, path):
     print(f"  {path.relative_to(ROOT)}  {img.size[0]}×{img.size[1]}")
 
 
-def round_icon(ear, size, fill=0.88):
-    """Kreisrunde Variante: Ohr zentriert im kleinsten umschließenden Kreis, der `fill` des Durchmessers einnimmt."""
-    scale = fill * 0.5 / EAR_CIRCLE_R
-    img = compose(ear, WORK, scale, anchor=EAR_CIRCLE_CENTER)
-    return down(mask_shape(img, "circle"), size)
+def ear_radius(ear):
+    """Größter Abstand der Außenkante zur Bildmitte, relativ zur Kantenlänge."""
+    alpha = ear.getchannel("A")
+    size = ear.width
+    radius = 0
+    for y in range(size):
+        bounds = alpha.crop((0, y, size, y + 1)).getbbox()
+        if bounds:
+            dx = max(size / 2 - bounds[0], bounds[2] - size / 2)
+            dy = abs(y + 0.5 - size / 2) + 0.5
+            radius = max(radius, math.hypot(dx, dy))
+    return radius / size
 
 
 def favicon(ear, size, fill=0.84):
@@ -178,12 +184,18 @@ def main():
             sys.exit(f"Fehler: Master fehlt: {p.relative_to(ROOT)}")
     full = Image.open(MASTER_FULL).convert("RGB")
     ear = Image.open(MASTER_EAR).convert("RGBA")
-    if full.size != ear.size:
-        sys.exit("Fehler: app-icon.jpg und app-icon-transparent.png müssen gleich groß und deckungsgleich sein.")
+    if full.size != ear.size or full.width != full.height or full.width < 1024:
+        sys.exit("Fehler: Beide Master müssen gleich groß und quadratisch sein (mindestens 1024 px).")
+    radius = ear_radius(ear)
+    if not radius:
+        sys.exit("Fehler: Leere Ohrmaske.")
 
     print("Web & PWA:")
+    # 40 % sicherer Radius abzüglich 1 % Reserve für die Abtastung am Rand.
+    maskable = compose(ear, WORK, min(1, 0.39 / radius)).convert("RGB")
     for size in (192, 512):
         save_png(down(full, size), ICONS / f"icon-{size}.png")
+        save_png(down(maskable, size), ICONS / f"icon-maskable-{size}.png")
     save_png(down(full, 180), ICONS / f"apple-touch-icon-{WEB_ICON_REV}.png")
     small = down(full, 288)
     (ROOT / "css/icons").mkdir(parents=True, exist_ok=True)
@@ -197,17 +209,16 @@ def main():
 
     print("Android:")
     # Adaptives Icon: 108-dp-Ebenen, der Launcher zeigt davon die mittleren 72 dp (Maske Kreis, Squircle o. ä.).
-    # Das Ohr bekommt in diesen 72 dp denselben Anteil wie im iOS-Icon (Master auf 72/108 verkleinert, Rand bis 0,256) –
-    # es liegt damit gut in der 66-dp-Sicherheitszone (Radius 0,306), auch bei knappen Masken bleibt Luft.
-    fg_scale = 72 / 108
+    # Größe wie bei iOS, begrenzt auf die 66-dp-Sicherheitszone mit 0,5 dp Reserve pro Seite.
+    fg_scale = min(72, 32.5 / radius) / 108
     ear_layer, ear_px = place_ear(ear, WORK, fg_scale)
     fg = Image.new("RGBA", (WORK, WORK), (0, 0, 0, 0))
     fg.alpha_composite(shadow_layer(ear_layer, ear_px))
     fg.alpha_composite(ear_layer)
     bg = background(WORK, span=108 / 72)  # Verlauf wie im iOS-Icon über die sichtbaren 72 dp
     mono = monochrome(ear_layer)
-    legacy = mask_shape(compose(ear, WORK, 1.0), "rounded", 0.18)
-    legacy_round = round_icon(ear, WORK, fill=0.86)
+    legacy = mask_shape(full, "rounded", 0.18)
+    legacy_round = mask_shape(full, "circle")
     densities = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
     for name, f in densities.items():
         res = ANDROID / "res" / f"mipmap-{name}"
@@ -232,7 +243,8 @@ def main():
     for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
         (anydpi / name).write_text(adaptive, encoding="utf-8")
         print(f"  {(anydpi / name).relative_to(ROOT)}")
-    save_png(down(full, 512), ANDROID / "ic_launcher-playstore.png")
+    # Google Play: 32-Bit-PNG, vollständig deckend, ohne vorgegebene Eckmaske.
+    save_png(down(full, 512).convert("RGBA"), ANDROID / "ic_launcher-playstore.png")
     print("✓ App-Icons erzeugt")
 
 
