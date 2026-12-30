@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- Analog-Studio neu gestaltet (Zweig `claude/project-thread-3wxia2`): Code, Deutsch und Englisch fertig und geprüft. Es fehlen die Übersetzungen in 19 Sprachen und der Pull Request, beides nach Ja von Jens.
+Derzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
