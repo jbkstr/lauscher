@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 30.12.2026 | Claude 1 | Lauscher als App: Android-Downloadseite `lauscher.app/android` online, das Über-Fenster führt dorthin. Nach der ersten Übungsrunde fragt Lauscher am Handy, ob es beim Hinzufügen zum Startbildschirm helfen soll (`js/app-install.js`). In allen 21 Sprachen, die Downloadseite auf Deutsch und Englisch. | PRNUM |
+| 30.12.2026 | Claude 1 | Lauscher als App: Android-Downloadseite `lauscher.app/android` online, das Über-Fenster führt dorthin. Nach der ersten Übungsrunde fragt Lauscher am Handy, ob es beim Hinzufügen zum Startbildschirm helfen soll (`js/app-install.js`). In allen 21 Sprachen, die Downloadseite auf Deutsch und Englisch. | [234](https://github.com/jbkstr/lauscher/pull/234) |
 | 30.12.2026 | Claude 1 | Feste Adressen zeigen auf `lauscher.app`: Links und QR-Codes für Hausaufgaben und Einstellungen, „Lauscher teilen“ (statt Android-Download), „Webversion“, Rechtstexte, README und LICENSE. Verteilte alte Links gelten weiter. In allen 21 Sprachen. | [233](https://github.com/jbkstr/lauscher/pull/233) |
 | 30.12.2026 | Claude 1 | Umzugskarte: `lauscher.app` steht groß in einem eigenen Feld. Der Hinweis erscheint jetzt allen auf der alten Adresse. In allen 21 Sprachen. | [232](https://github.com/jbkstr/lauscher/pull/232) |
 | 30.12.2026 | Claude 1 | `lauscher.app`: Kopfzeile `no-transform` untersagt Cloudflare, Skripte in die Seiten einzufügen (Web Analytics, Bot Fight Mode). | [231](https://github.com/jbkstr/lauscher/pull/231) |
