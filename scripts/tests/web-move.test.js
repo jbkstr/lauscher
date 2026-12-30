@@ -40,13 +40,14 @@ module.exports = (t) => {
   }
   const fakeWindow = () => { const sent = []; return { sent, postMessage: (data, target) => sent.push({ data, target }) }; };
 
-  t.test("Umzug: Fremde Adressen, Apps und die abgeschaltete alte Adresse zeigen nichts", { tier: "fast" }, (ctx) => {
-    for (const site of [{ origin: "http://localhost:8000", hash: "#umzug" }, { origin: "capacitor://localhost", hash: "#umzug" }, { origin: OLD }]) {
+  t.test("Umzug: Fremde Adressen und Apps zeigen nichts, die alte Adresse zeigt den Hinweis allen", { tier: "fast" }, (ctx) => {
+    for (const site of [{ origin: "http://localhost:8000", hash: "#umzug" }, { origin: "capacitor://localhost", hash: "#umzug" }]) {
       withSite(ctx, site, ({ isVisible, listeners }) => {
         assert.ok(!isVisible("homeMoveNotice"), site.origin);
         assert.strictEqual(listeners.message, undefined, site.origin);
       });
     }
+    withSite(ctx, { origin: OLD }, ({ isVisible }) => assert.ok(isVisible("homeMoveNotice"), "auch ohne #umzug"));
   });
 
   t.test("Umzug, alte Adresse: übergibt die Sicherung einmal und nur dem geöffneten Fenster", { tier: "fast" }, (ctx) => {

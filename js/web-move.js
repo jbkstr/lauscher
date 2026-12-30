@@ -8,8 +8,8 @@
  */
 "use strict";
 
-// Hinweis auf der alten Adresse für alle. Solange false, erscheint er nur zum Testen über …/lauscher/#umzug
-const WEB_MOVE_NOTICE_ENABLED = false;
+// Hinweis auf der alten Adresse für alle, bei jedem Start. Bei false erscheint er nur zum Testen über …/lauscher/#umzug
+const WEB_MOVE_NOTICE_ENABLED = true;
 const WEB_MOVE_OLD_ORIGIN = "https://jbkstr.github.io";
 const WEB_MOVE_NEW_ORIGIN = "https://lauscher.app";
 const WEB_MOVE_HASH = "#umzug";
