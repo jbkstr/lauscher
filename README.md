@@ -171,7 +171,7 @@ The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mi
 ## Deployment & Native Apps
 
 - **Pull requests:** [`.github/workflows/check.yml`](.github/workflows/check.yml) builds the packages and runs the project check and the tooling tests on every pull request. It uses placeholders instead of the private samples, so it needs no credentials.
-- **GitHub Pages:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It fetches the samples with a read-only deploy key, runs the project check and publishes the app. Nothing goes live if the check fails.
+- **GitHub Pages:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It fetches the samples with a read-only deploy key, runs the project check and publishes the app. Once the Cloudflare credentials are set, the same files also go to `lauscher.app` ([`.github/cloudflare/`](.github/cloudflare/)). Nothing goes live if the check fails.
 - **Android:** the Capacitor project lives outside this repo. [`scripts/sync-android.sh`](scripts/sync-android.sh) copies the web files, installs the native plugins (raw-audio tuner, MIDI, local reminders, file system, share) and syncs the project.
 - **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including CoreMIDI for USB & Bluetooth LE MIDI on iOS/iPadOS/Apple Silicon macOS, local reminders and audio-session integration) and syncs the Xcode project.
 - **Versions:** bumped only with `python3 scripts/bump-version.py`; see [`CHANGELOG.md`](CHANGELOG.md).

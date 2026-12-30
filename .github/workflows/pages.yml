@@ -1,4 +1,5 @@
-# Lauscher • Web-App auf GitHub Pages veröffentlichen.
+# Lauscher • Web-App veröffentlichen: auf GitHub Pages und, sobald die Zugangsdaten hinterlegt sind,
+# mit denselben Dateien auf lauscher.app (Cloudflare, Einstellungen in .github/cloudflare/).
 # Die Audio-Samples liegen im privaten Repo jbkstr/lauscher-samples und werden nur hier beim Bauen
 # der Website eingesetzt (Zugriff per Deploy-Key im Secret SAMPLES_DEPLOY_KEY, nur Lesezugriff).
 name: Pages
@@ -96,3 +97,72 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Unabhängig von „deploy“: Ein Fehler bei Cloudflare hält die Seite auf GitHub Pages nicht auf und umgekehrt.
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Zugangsdaten vorhanden?
+        id: access
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::lauscher.app übersprungen: CLOUDFLARE_API_TOKEN und CLOUDFLARE_ACCOUNT_ID fehlen."
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.access.outputs.ready == 'true'
+        with:
+          sparse-checkout: .github/cloudflare
+          persist-credentials: false
+
+      - name: Geprüfte Website übernehmen
+        if: steps.access.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name github-pages --dir _artifact
+          mkdir _site
+          tar -xf _artifact/artifact.tar -C _site
+          cp .github/cloudflare/_redirects _site/
+          test -s _site/index.html && test -s _site/sw.js
+
+      - uses: actions/setup-node@v6
+        if: steps.access.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Auf lauscher.app veröffentlichen
+        if: steps.access.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          npm_config_ignore_scripts: "true"
+        run: npx --yes wrangler@4.177.0 deploy --config .github/cloudflare/wrangler.jsonc
+
+      - name: Neue Fassung auf lauscher.app prüfen
+        if: steps.access.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          # Beim ersten Mal braucht das Zertifikat einige Minuten
+          for try in $(seq 20); do
+            if curl -fsS --max-time 20 https://lauscher.app/sw.js -o live-sw.js && cmp -s live-sw.js _site/sw.js; then
+              curl -fsS --max-time 20 -o /dev/null https://lauscher.app/
+              echo "✓ lauscher.app zeigt den neuen Stand."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::lauscher.app zeigt den neuen Stand nicht."
+          exit 1

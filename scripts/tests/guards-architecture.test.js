@@ -417,6 +417,15 @@ module.exports = (t) => {
     }
   });
 
+  t.test("lauscher.app liefert Seiten ohne Umleitung aus", { tier: "fast" }, () => {
+    const dir = path.join(ROOT, ".github/cloudflare");
+    const config = JSON.parse(fs.readFileSync(path.join(dir, "wrangler.jsonc"), "utf8").replace(/^\s*\/\/.*$/gm, ""));
+    // Umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben
+    assert.strictEqual(config.assets.html_handling, "none");
+    assert.ok(!config.main, "nur statische Dateien, kein Server-Code");
+    assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
+  });
+
   t.test("Entwurfs-Hinweis der Rechtstexte gilt je Dokument", { tier: "fast" }, () => {
     const drafts = getLex("LAUSCHER_LEGAL_DRAFT");
     for (const kind of ["imprint", "privacy", "terms"]) {

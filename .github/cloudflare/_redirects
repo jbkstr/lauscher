@@ -1,0 +1,2 @@
+# Ohne automatische HTML-Behandlung kennt Cloudflare keine Startseite: „/“ zeigt index.html, die Adresse bleibt.
+/ /index.html 200
