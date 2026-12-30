@@ -104,14 +104,14 @@ module.exports = t => {
     const log = [];
     sb.applyThemeAndAppearance = () => {};
     sb.evaluateAchievementUnlocks = () => [{ id: "first" }];
-    sb.getNewlyUnlockedBonusTheme = () => getLex("ACHIEVEMENT_BONUS_THEMES")[0];
+    sb.getNewlyUnlockedBonusThemes = () => [getLex("ACHIEVEMENT_BONUS_THEMES")[0]];
     sb.showBonusThemeUnlockToast = theme => log.push(["toast", theme.id]);
     sb.scheduleBonusThemeUnlockReveal = theme => log.push(["modal", theme.id]);
     const event = { type: "exercise-solved", mode: "chord-arp-up", firstTry: true };
     sb.recordAchievementEvent(event);
     state.pathDayEndShown = true;
     sb.recordAchievementEvent(event);
-    assert.deepEqual(log, [["toast", "konzertsaal"], ["modal", "konzertsaal"]]);
+    assert.deepEqual(log, [["toast", "mitternacht"], ["modal", "mitternacht"]]);
   });
 
   for (const auto of [true, false]) {
@@ -172,6 +172,71 @@ module.exports = t => {
       assert.equal(state.pathDayEnd, null);
       assert.equal(state.learningPathViewId, "songs-by-ear");
     }
+  });
+
+  t.test("Nachhören: Dauer wie geübt, höchstens zehn Minuten, im Fenster danach ohne den Knopf", ctx => {
+    const { state, dom } = setupDayEnd(ctx);
+    const minutes = () => sb.getPathAfterListeningMinutes();
+    state.pathPracticeTime = null;
+    assert.equal(minutes(), 3, "ohne gemessene Übezeit");
+    sb.notePathPracticeTime(entryKey, 1000);
+    for (let i = 1; i <= 12; ++i) sb.notePathPracticeTime(entryKey, 1000 + i * 30000);
+    assert.equal(minutes(), 6);
+    sb.notePathPracticeTime(entryKey, 9e6);
+    assert.equal(state.pathPracticeTime.ms, 405000, "eine lange Pause zählt höchstens 45 s");
+    state.pathPracticeTime.ms = 40 * 60000;
+    assert.equal(minutes(), 10);
+    sb.notePathPracticeTime("interval-melodic:1", 9e6);
+    assert.equal(minutes(), 3, "Übezeit eines anderen Schritts zählt nicht");
+
+    state.pathDayEnd = { ex: state.currentExercise, resume: false };
+    sb.renderPathDayEnd();
+    assert.equal(dom.el("pathDayEndListen").classList.contains("hidden"), false);
+    assert.match(dom.el("pathDayEndListenHint").textContent, /noch 3 Minuten/);
+    state.pathDayEnd.listened = true;
+    sb.renderPathDayEnd();
+    assert.equal(dom.el("pathDayEndTitle").textContent, "Fertig nachgehört!");
+    assert.equal(dom.el("pathDayEndListen").classList.contains("hidden"), true);
+    assert.equal(dom.el("pathDayEndListenHint").textContent, "");
+  });
+
+  t.test("Nachhören: startet „Nur hören“, endet erst vor der nächsten Aufgabe und ändert keine Wertung", ctx => {
+    const { state, dom } = setupDayEnd(ctx);
+    dom.el("appToast").classList.add("hidden");
+    const ex = state.currentExercise;
+    const log = [];
+    const now = () => ctx.clock.now();
+    state.pathPracticeTime = { stepKey: entryKey, ms: 5 * 60000, at: now() };
+    const stats = JSON.stringify(state.profile.levelStats);
+    sb.generateExercise = () => { state.currentExercise = { type: "chord-arp-up" }; log.push("next"); };
+    sb.playSequence = () => log.push("play");
+    sb.prepareAudioNonBlocking = () => log.push("audio");
+    sb.ensureAudioReadyFor = () => new Promise(() => {});
+    sb.setModalVisibility = name => log.push(name);
+    sb.closeActiveModal = () => sb.resumeAfterPathDayEnd();
+    sb.offerPathDayEnd(ex);
+    sb.choosePathDayEnd("listen");
+    assert.deepEqual(log, ["pathDayEnd", "audio", "next"]);
+    assert.equal(state.listenOnly.active, true);
+    assert.equal(state.pathAfterListening.endsAt, now() + 5 * 60000);
+    ctx.clock.set(state.pathAfterListening.endsAt - 1);
+    assert.equal(sb.finishPathAfterListeningIfDue(), false);
+    ctx.clock.set(state.pathAfterListening.endsAt);
+    sb.startListenOnlyCycle();
+    assert.equal(state.listenOnly.active, false);
+    assert.equal(state.pathAfterListening, null);
+    assert.equal(state.pathDayEnd.listened, true);
+    assert.equal(log.at(-1), "pathDayEnd");
+    assert.equal(JSON.stringify(state.profile.levelStats), stats);
+    // Wer selbst antwortet oder „Nur hören“ ausschaltet, übt normal weiter. Es kommt kein Fenster hinterher.
+    state.pathDayEnd = null;
+    sb.startPathAfterListening(3);
+    sb.setListenOnlyMode(false);
+    assert.equal(state.pathAfterListening, null);
+    sb.setListenOnlyMode(true);
+    ctx.clock.set(now() + 60 * 60000);
+    assert.equal(sb.finishPathAfterListeningIfDue(), false, "normales „Nur hören“ endet nicht von selbst");
+    sb.setListenOnlyMode(false);
   });
 
   const practice = (mode, level, extra = {}) => ({ kind: "practice", mode, level, ...extra });

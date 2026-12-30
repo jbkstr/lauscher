@@ -2598,6 +2598,7 @@ const KNOWLEDGE_ARTICLES_HU = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Elosztott ismétlés:</strong> Hermann Ebbinghaus már a 19. században leírta a felejtési görbét. Azóta az emlékezetkutatás újra meg újra igazolja: amit növekvő szünetekkel ismétlünk, azt sokkal tovább megjegyezzük, mint amit egyszerre bemagolunk.</li>
           <li><strong>Felidézés a puszta hallgatás helyett:</strong> minden ismétlés egy kis teszt. Az aktív emlékezés jobban megerősíti az emléknyomot, mint az egyszerű újrahallgatás.</li>
+          <li><strong>Utána hallgasd tovább háttérben:</strong> valószínűleg a kettő együtt hat a legjobban. Gyakorlás után kapcsold be a „Csak hallgatás” módot, és hagyd, hogy ugyanazok a hangzások még néhány percig szóljanak, miközben mást csinálsz.</li>
           <li><strong>A kontraszt élesíti a fület:</strong> ha a hasonló hangzásokat közvetlenül egymás mellett hallod, a füled épp azt a különbséget tanulja meg, amelyik számít.</li>
         </ul>
 

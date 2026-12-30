@@ -21,7 +21,7 @@ module.exports = (t) => {
     const uiI18n = getLex("ACHIEVEMENTS_UI_I18N");
     const langs = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "uk", "ur", "tr", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko", "hu"];
 
-    assert.equal(catalog.length, 62, "Erwartet 62 Meilensteine im Katalog");
+    assert.equal(catalog.length, 63, "Erwartet 63 Meilensteine im Katalog");
     assert.deepEqual(Array.from(catalog.filter(item => item.retired), item => item.id), ["day-time-60", "day-time-120", "solved-50"]);
     assert.equal(bonusThemes.length, 4, "Erwartet 4 Bonus-Themes");
 
@@ -66,7 +66,7 @@ module.exports = (t) => {
     assert.deepEqual(Array.from(missing), [], "Dev-Profil veraltet – python3 scripts/build-dev-profile.py ausführen");
     const count = Object.keys(unlocked).length;
     for (const bt of getLex("ACHIEVEMENT_BONUS_THEMES")) {
-      assert.ok(count >= bt.requiredCount, `Bonus-Theme ${bt.id} im Dev-Profil nicht frei`);
+      assert.ok((bt.milestones ? bt.milestones.filter(id => unlocked[id] > 0).length : count) >= bt.requiredCount, `Bonus-Theme ${bt.id} im Dev-Profil nicht frei`);
     }
     assert.ok(prepared.profile.selectedTitleId, "Dev-Profil ohne gewählten Titel");
     assert.equal(prepared.meta.isNewer, false, "Dev-Profil hat ein neueres Schema als die App");
@@ -108,11 +108,11 @@ module.exports = (t) => {
       const nextUp = sb.getNextUpAchievements(appState.profile.achievements, 2);
       assert.ok(Array.isArray(nextUp) && nextUp.length > 0, "Next-Up-Liste befüllt");
 
-      // Bonus-Theme-Schwellen (5, 10, 20, 32)
-      assert.equal(sb.getBonusThemeLockInfo("konzertsaal").requiredCount, 5);
-      assert.equal(sb.getBonusThemeLockInfo("mitternacht").requiredCount, 10);
-      assert.equal(sb.getBonusThemeLockInfo("analogstudio").requiredCount, 20);
-      assert.equal(sb.getBonusThemeLockInfo("klangkosmos").requiredCount, 32);
+      // Bonus-Theme-Schwellen (5, 10, 25 und 3 aus der Produktion)
+      assert.equal(sb.getBonusThemeLockInfo("mitternacht").requiredCount, 5);
+      assert.equal(sb.getBonusThemeLockInfo("konzertsaal").requiredCount, 10);
+      assert.equal(sb.getBonusThemeLockInfo("analogstudio").requiredCount, 3);
+      assert.equal(sb.getBonusThemeLockInfo("klangkosmos").requiredCount, 25);
 
       sb.recordAchievementEvent({ type: "exercise-solved", mode: "prod-soundstage", isSoundstagePerfectMulti: true, streak: 1 });
       assert.ok(appState.profile.achievements.unlocked["soundstage-architect"], "soundstage-architect nach fehlerfreier Stufe 4");
@@ -151,6 +151,7 @@ module.exports = (t) => {
     "prod-studio-ear": [["prod-tone:1", "prod-eq-noise:1"], ["prod-tone:1", "prod-tone:2", "prod-soundstage:1"]],
     "soundstage-ear": [["prod-soundstage:1"], ["prod-tone:3"]],
     "studio-mix-console": [["prod-eq-mix:1", "prod-comp:2"], ["prod-eq-mix:1", "prod-eq-mix:2", "prod-soundstage:1"]],
+    "studio-mix-complete": [["prod-eq-mix:1", "prod-balance:2", "prod-reverb:1", "prod-comp:4"], ["prod-eq-mix:1", "prod-balance:2", "prod-reverb:1", "prod-soundstage:1", "prod-tone:1"]],
     "peak-challenge": [["modes-cadence:2"], ["modes-cadence:1", "interval-melodic:13", "solfege:18", "cadence:4:random"]],
     "three-clefs": [["notation-treble:1", "notation-bass:2:easy", "notation-alto:1:hard"], ["notation-treble:1", "notation-bass:2:easy", "notation-tenor:1", "notation-mixed:1"]],
     "score-pilot": [["notation-symbols:4"], ["notation-symbols:1", "notation-symbols:2", "notation-symbols:3"]],
@@ -243,13 +244,74 @@ module.exports = (t) => {
     sb.syncRetroactiveAchievements({ save: false });
     ["day-time-60", "day-time-120", "solved-50"].forEach(id => assert.equal(data.unlocked[id], undefined, id));
     ["day-time-30", "solved-250", "solved-1000"].forEach(id => assert.ok(data.unlocked[id], id));
-    assert.equal(sb.getVisibleAchievements(data).length, 59);
+    assert.equal(sb.getVisibleAchievements(data).length, 60);
 
     const before = sb.getUnlockedAchievementCount();
     data.unlocked["day-time-120"] = 1700000000000;
-    assert.equal(sb.getVisibleAchievements(data).length, 60);
+    assert.equal(sb.getVisibleAchievements(data).length, 61);
     assert.equal(sb.getUnlockedAchievementCount(), before + 1, "Ein Bonus-Theme darf sich nicht wieder sperren");
     assert.equal(sb.sanitizeAchievementsData(plain(data)).unlocked["day-time-120"], 1700000000000);
+  });
+
+  t.test("Bonus-Themes: Mitternachts-Jazz kommt zuerst, Konzertsaal bleibt allen, die ihn mit 5 Meilensteinen hatten", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const ids = Array.from(getLex("ACHIEVEMENTS_CATALOG"), item => item.id);
+    const old = n => ({ schemaVersion: 31, name: "Mira", achievements: { unlocked: Object.fromEntries(ids.slice(0, n).map(id => [id, 1700000000000])), stats: {} } });
+    const use = raw => { state.profile = sb.sanitizeUserProfile(sb.migrateUserProfileSchema(raw)); };
+    const open = () => Array.from(getLex("ACHIEVEMENT_BONUS_THEMES"), t => t.id).filter(id => sb.getBonusThemeLockInfo(id).unlocked);
+    const newThemes = id => Array.from(sb.getNewlyUnlockedBonusThemes([{ id }]), theme => theme.id);
+
+    use(old(4));
+    assert.deepEqual(open(), []);
+    state.profile.achievements.unlocked[ids[4]] = 1700000000000;
+    assert.deepEqual(open(), ["mitternacht"]);
+    assert.deepEqual(newThemes(ids[4]), ["mitternacht"]);
+
+    use(old(5));
+    assert.deepEqual(open(), ["mitternacht", "konzertsaal"]);
+    // Sichern und Laden erhalten das Theme, auch aus einer alten Sicherung
+    use(sb.prepareProfileImport(sb.exportUserProfileJSON()).profile);
+    assert.deepEqual(open(), ["mitternacht", "konzertsaal"]);
+    use(sb.prepareProfileImport(JSON.stringify({ app: "Lauschebaer", version: 2, profile: old(7) })).profile);
+    assert.deepEqual(open(), ["mitternacht", "konzertsaal"]);
+    // Beim 10. Meilenstein wird Konzertsaal dann nicht noch einmal gefeiert
+    ids.slice(0, 10).forEach(id => { state.profile.achievements.unlocked[id] = 1700000000000; });
+    assert.deepEqual(newThemes(ids[9]), []);
+  });
+
+  t.test("Analog-Studio: 3 von 5 Produktions-Meilensteinen, die Gesamtzahl zählt nicht, wer es mit 20 hatte, behält es", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const production = Array.from(getLex("ACHIEVEMENT_PRODUCTION_IDS"));
+    const catalog = Array.from(getLex("ACHIEVEMENTS_CATALOG"), item => item.id);
+    assert.equal(production.filter(id => catalog.includes(id)).length, 5);
+    const others = catalog.filter(id => !production.includes(id));
+    const load = (list, schemaVersion = 33) => {
+      state.profile = sb.sanitizeUserProfile(sb.migrateUserProfileSchema({ schemaVersion, name: "Mira", achievements: { unlocked: Object.fromEntries(list.map(id => [id, 1700000000000])), stats: {} } }));
+    };
+    const info = () => sb.getBonusThemeLockInfo("analogstudio");
+    const newThemes = (...list) => Array.from(sb.getNewlyUnlockedBonusThemes(list.map(id => ({ id }))), theme => theme.id);
+
+    load(others);
+    assert.equal(info().unlocked, false, "Die Gesamtzahl reicht nicht");
+    assert.equal(info().currentCount, 0);
+    assert.ok(info().lockText.startsWith("0/3"));
+    load(production.slice(0, 2));
+    assert.deepEqual([info().unlocked, info().remaining], [false, 1]);
+    // Ohne die beiden Stereo-Meilensteine erreichbar
+    load(production.filter(id => !id.startsWith("soundstage")));
+    assert.equal(info().unlocked, true);
+    assert.deepEqual(newThemes("studio-mix-complete"), ["analogstudio"]);
+    assert.deepEqual(newThemes(others[0]), []);
+    // Bringt derselbe Meilenstein zwei Themes, geht keines verloren
+    load([...others.slice(0, 7), ...production.slice(0, 3)]);
+    assert.deepEqual(newThemes(production[2]), ["analogstudio", "konzertsaal"]);
+
+    load(others.slice(0, 19), 32);
+    assert.equal(info().unlocked, false);
+    load(others.slice(0, 20), 32);
+    assert.equal(info().unlocked, true, "Wer es mit 20 hatte, behält es");
+    load(others.slice(0, 20), 31);
+    assert.deepEqual(Array.from(state.profile.achievements.keptThemes), ["konzertsaal", "analogstudio"]);
   });
 
   t.test("Klang-Meister: bleibt allen erhalten, die ihn hatten, sonst gibt es ihn für sichere Stufen in fünf Kategorien", { practiceStats: true, tier: "fast" }, (ctx) => {

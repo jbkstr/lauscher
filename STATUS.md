@@ -4,21 +4,23 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Claude 1 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Codex | Lauschebär zeigt die strenge Notenrolle nur beim Grübeln. Lauschbögen bei Stimmgabel und Metronom versetzt und losen Dampf an der Metal-Tasse entfernt. | [219](https://github.com/jbkstr/lauscher/pull/219) |
+| 30.12.2026 | Claude 2 | „Noch nachhören“ nach dem ersten Übungstag eines Pfadschritts: „Nur hören“ mit derselben Stufe, endet von selbst nach 3 bis 10 Minuten. Tipp dazu im Artikel „Warum kommen meine Fehler wieder?“. | [218](https://github.com/jbkstr/lauscher/pull/218) |
+| 30.12.2026 | Claude 2 | Analog-Studio ist als „Gebürstetes Metall“ neu gestaltet und kommt jetzt mit 3 von 5 Produktions-Meilensteinen (neu: „Mix-Meister“), Klangkosmos ab 25 statt 32. Wer Analog-Studio schon hatte, behält es (Schema 33). | [217](https://github.com/jbkstr/lauscher/pull/217) |
+| 30.12.2026 | Claude 2 | Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10) und als „Samt & Rampenlicht“ neu gestaltet. Wer Konzertsaal schon hatte, behält ihn (Schema 32). | [216](https://github.com/jbkstr/lauscher/pull/216) |
 | 30.12.2026 | Claude 1 | Favicon ist ein Squircle. Web-Icons heißen neu (`…-v2.png`), damit Lesezeichen das aktuelle Bild laden. | [214](https://github.com/jbkstr/lauscher/pull/214) |
 | 30.12.2026 | Claude 1 | Release 0.68.0-beta (Build 87) mit allem seit Build 86, iPhone- und Android-Projekte abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.68.0-beta) |
 | 30.12.2026 | Claude 1 | Notenlinien auf der Startseite laufen auf Tablet und im Web über die volle Breite, Handy unverändert. | [212](https://github.com/jbkstr/lauscher/pull/212) |
-| 30.12.2026 | Codex | Charaktermodell 1.0 für Lauschebär dokumentiert. Freistellung, Größe, Zählpfote und Metal-Ohren korrigiert, Gesichter, Körperbau, Pfoten und Schwänze angeglichen. | [210](https://github.com/jbkstr/lauscher/pull/210) |
-| 30.12.2026 | Claude 2 | „Tonleiter erkennen“ und „Taktart lesen“ bleiben nach einem Fehler still (`WRONG_COMPARE_SILENT_MODES`), Hinweis in 21 Sprachen. | [211](https://github.com/jbkstr/lauscher/pull/211) |
 
 ## Gerade in Arbeit
 
-Codex · `codex/lauschebaer-kritische-bildfehler` · Strenge Notenrolle bei Fehlern ausgenommen, zwei Lauschbögen versetzt und losen Dampf an der Metal-Tasse entfernt. Sichtprüfung auf Hell und Dunkel abgeschlossen. Freigabe steht aus.
+Derzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -32,11 +34,13 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
+- [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
+- [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 
 ## Offene Punkte
 

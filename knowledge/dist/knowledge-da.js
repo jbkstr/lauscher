@@ -2576,6 +2576,7 @@ const KNOWLEDGE_ARTICLES_DA = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Fordelt repetition:</strong> Allerede Herman Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden da har hukommelsesforskning bekræftet det igen og igen: Det vi repeterer med stigende pauser, husker vi meget længere end det vi terper i ét stræk.</li>
           <li><strong>Hente frem i stedet for kun at lytte:</strong> Hver repetition er en lille test. Aktiv genkaldelse styrker hukommelsessporet mere end kun at høre noget igen.</li>
+          <li><strong>Lyt bagefter videre ved siden af:</strong> De to dele virker nok bedst sammen. Slå »Lyt kun« til efter øvningen, og lad de samme klange køre et par minutter mere, mens du laver noget andet.</li>
           <li><strong>Kontrast skærper øret:</strong> At høre lignende klange lige op mod hinanden lærer dit øre præcis den forskel som betyder noget.</li>
         </ul>
 

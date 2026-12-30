@@ -2487,6 +2487,7 @@ const KNOWLEDGE_ARTICLES_IT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Ripetizione distanziata:</strong> Hermann Ebbinghaus descrisse già nell’Ottocento la curva dell’oblio. Da allora la ricerca sulla memoria lo conferma più e più volte: ciò che ripetiamo con pause crescenti lo ricordiamo molto più a lungo di ciò che studiamo tutto d’un fiato.</li>
           <li><strong>Richiamare invece di riascoltare:</strong> Ogni ripetizione è un piccolo test. Ricordare attivamente rafforza la traccia nella memoria più del semplice riascolto.</li>
+          <li><strong>Poi continuare ad ascoltare in sottofondo:</strong> Probabilmente le due cose funzionano meglio insieme. Dopo l’esercizio attiva «Solo ascolto» e lascia scorrere gli stessi suoni ancora per qualche minuto mentre fai altro.</li>
           <li><strong>Il contrasto affina l’orecchio:</strong> Ascoltare suoni simili uno accanto all’altro insegna al tuo orecchio proprio la differenza che conta.</li>
         </ul>
 

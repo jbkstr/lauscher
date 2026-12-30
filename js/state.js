@@ -17,6 +17,8 @@ class AppState {
     this.exerciseReturnView = "home";
     this.pathDayEndShown = false; // nur bis zum nächsten App-Start
     this.pathDayEnd = null;
+    this.pathPracticeTime = null;   // Übezeit am Pfadschritt fürs Nachhören, nur im Arbeitsspeicher
+    this.pathAfterListening = null; // läuft gerade das Nachhören: { endsAt }
     this.listeningAidShown = {};   // Hörhilfe (js/listening-aid.js) je Paar, nur bis zum nächsten App-Start
     this.listeningAidLog = {};     // je Paar die letzten Aufgaben dazu: true = zuerst verwechselt
     this.listeningAid = null;
@@ -1050,8 +1052,8 @@ function applyThemeAndAppearance() {
 
       const statusEl = typeof card.querySelector === "function" ? card.querySelector(".theme-status") : null;
       if (statusEl) {
-        if (isLocked && typeof formatAchievementUI === "function") {
-          statusEl.textContent = formatAchievementUI("lockAt", { n: bonusInfo.requiredCount });
+        if (isLocked) {
+          statusEl.textContent = bonusInfo.lockText;
         } else {
           statusEl.textContent = isSelected ? tr("Aktiv", "Active") : "";
         }
@@ -1098,8 +1100,8 @@ function setThemePreference(nextTheme) {
   if (typeof getBonusThemeLockInfo === "function") {
     const bonusInfo = getBonusThemeLockInfo(nextTheme);
     if (bonusInfo.isBonus && !bonusInfo.unlocked) {
-      if (typeof showAppToast === "function" && typeof formatAchievementUI === "function") {
-        showAppToast(formatAchievementUI("lockNeedMore", { n: bonusInfo.remaining }), "info", 3200);
+      if (typeof showAppToast === "function") {
+        showAppToast(bonusInfo.needMoreText, "info", 3200);
       }
       return;
     }

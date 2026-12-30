@@ -2515,6 +2515,7 @@ const KNOWLEDGE_ARTICLES_PT = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Repetição espaçada:</strong> Hermann Ebbinghaus descreveu a curva do esquecimento já no século XIX. Desde então, a pesquisa sobre memória a confirmou muitas vezes: o que repetimos com pausas crescentes fica por muito mais tempo do que o que decoramos de uma vez.</li>
           <li><strong>Lembrar vale mais que ouvir de novo:</strong> cada repetição é um pequeno teste. Lembrar ativamente fortalece a memória mais que simplesmente ouvir outra vez.</li>
+          <li><strong>Depois, continuar ouvindo ao fundo:</strong> os dois juntos provavelmente funcionam melhor. Depois de praticar, ative “Só ouvir” e deixe os mesmos sons tocando por mais alguns minutos enquanto você faz outra coisa.</li>
           <li><strong>O contraste afia o ouvido:</strong> ouvir sons parecidos lado a lado ensina ao ouvido exatamente a diferença que importa.</li>
         </ul>
 
