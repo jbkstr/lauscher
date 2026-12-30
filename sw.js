@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-fd5f3e9e2922";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-c8ef3c88b360";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -167,21 +167,23 @@ const PRECACHE_URLS = [
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2",
   "./css/fonts/LauscherSans/LauscherSans-Regular.woff2",
   "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2",
-  "./icons/apple-touch-icon-v2.png",
-  "./icons/favicon-32-v2.png",
-  "./icons/favicon-64-v2.png",
+  "./icons/apple-touch-icon-v3.png",
+  "./icons/favicon-32-v3.png",
+  "./icons/favicon-64-v3.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/icon-maskable-192.png",
+  "./icons/icon-maskable-512.png",
   "./css/icons/app-icon.jpg"
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=e89e31bab2fd",
-  "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
-  "./imprint.html": "./imprint.html?h=2e5cc5e3c136",
-  "./privacy.html": "./privacy.html?h=d404b7d601bf",
-  "./terms.html": "./terms.html?h=fe80c268d907",
-  "./licenses.html": "./licenses.html?h=cde163ac65eb",
+  "./index.html": "./index.html?h=6e7e18f19052",
+  "./manifest.webmanifest": "./manifest.webmanifest?h=6da264a908a1",
+  "./imprint.html": "./imprint.html?h=b4b5dc5fa5c4",
+  "./privacy.html": "./privacy.html?h=d91f7c28df50",
+  "./terms.html": "./terms.html?h=dbb9201a0fe1",
+  "./licenses.html": "./licenses.html?h=2d062cbb622b",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=d752cb59318f",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
@@ -333,12 +335,14 @@ const PRECACHE_KEYS = {
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium.woff2?h=62368201a9fb",
   "./css/fonts/LauscherSans/LauscherSans-Regular.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular.woff2?h=67798f85f1c6",
   "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2?h=2dc100f15875",
-  "./icons/apple-touch-icon-v2.png": "./icons/apple-touch-icon-v2.png?h=71242a908b27",
-  "./icons/favicon-32-v2.png": "./icons/favicon-32-v2.png?h=dfd19f653e37",
-  "./icons/favicon-64-v2.png": "./icons/favicon-64-v2.png?h=75d53b4198ef",
-  "./icons/icon-192.png": "./icons/icon-192.png?h=c3c5d1bd9acb",
-  "./icons/icon-512.png": "./icons/icon-512.png?h=55ed5eeb46a7",
-  "./css/icons/app-icon.jpg": "./css/icons/app-icon.jpg?h=68aae3184005"
+  "./icons/apple-touch-icon-v3.png": "./icons/apple-touch-icon-v3.png?h=edbe1444bef6",
+  "./icons/favicon-32-v3.png": "./icons/favicon-32-v3.png?h=445a6fb515f0",
+  "./icons/favicon-64-v3.png": "./icons/favicon-64-v3.png?h=da256ecfa1dc",
+  "./icons/icon-192.png": "./icons/icon-192.png?h=8ba7e736da4c",
+  "./icons/icon-512.png": "./icons/icon-512.png?h=41d473aed300",
+  "./icons/icon-maskable-192.png": "./icons/icon-maskable-192.png?h=aa954ad0af19",
+  "./icons/icon-maskable-512.png": "./icons/icon-maskable-512.png?h=e02ccc9c1c3a",
+  "./css/icons/app-icon.jpg": "./css/icons/app-icon.jpg?h=2cb9e685316c"
 };
 // Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
 // Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.
@@ -353,25 +357,25 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=0428e8535b0f",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=5681ed3e86c4",
-  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=dd6124135278",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=5e22f305e0e6",
-  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=6ff41d9431b8",
-  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=a0d6e21eb74c",
-  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=bb56b1b59eae",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=3726123547d8",
-  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=1759f7698641",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=c22950d44d49",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=0eb1d4eb06fc",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=0d79e839440f",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=7ab771f74e13",
-  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=ba18c60589d1",
-  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=29522930ad80",
-  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=4011a4241539",
-  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=e94610a6ec36",
-  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=c0e78879d3d3",
-  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=b99d104bb3e4",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=e8212ad617ab",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=ce9531020aec",
+  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=c8988446eb88",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=5e7e9023efa5",
+  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=910f9ff01ba5",
+  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=49c06a7d808d",
+  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=20df09bd2a58",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=2187cddbc052",
+  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=1e56f4460ecd",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=2c4b552d5436",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=42c24d1d1802",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=93b81b5c3eae",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=76b593744320",
+  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=66eaaf3ac477",
+  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=a9046508126d",
+  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=3adb6ce71ada",
+  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=1b51bfdbedf0",
+  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=9dd8c7f346f0",
+  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=0dc2b89653cb",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=00af1499485c",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=f9968eb92af4",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=d22763793ce0",
