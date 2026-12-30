@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Auf `codex/app-icon-salbei` ersetzt A3b auf Salbeigrün das App-Icon. Web-, PWA-, Android-, iOS- und Store-Dateien sind erzeugt. Offen sind Abschlussprüfung und nativer Sync.
+Auf `codex/app-icon-salbei` ist A3b auf Salbeigrün für Web, PWA, Android, iOS und beide Stores fertig. Projektcheck und Browserprüfung bestanden, native Projekte synchronisiert. Offen sind die Sichtprüfung auf Geräten und die Freigabe für den PR.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
