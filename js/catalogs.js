@@ -2412,7 +2412,8 @@ function sanitizeDroneMix(raw) {
 // 28 = bestandene Kurztests aus den Lernpfaden (pathChecks).
 // 29 = gemerkte Klangwahl (instrumentMix, js/instrument-mix.js).
 // 30 = eigene Stufe für „Welcher Akkord passt?“, 31 = begrüßte Pause (achievements.stats.returnGreetedFor).
-const PROFILE_SCHEMA_VERSION = 31;
+// 32 = Konzertsaal braucht 10 statt 5 Meilensteine (achievements.keptThemes).
+const PROFILE_SCHEMA_VERSION = 32;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2649,6 +2650,13 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.achievements = { ...achievements, stats: { returnGreetedFor: "", ...achievements.stats } };
     }
     version = 31;
+  }
+  if (version < 32) {
+    // Wer „Konzertsaal“ mit 5 Meilensteinen schon hat, behält ihn
+    if (Object.values(out.achievements?.unlocked || {}).filter(ts => Number(ts) > 0).length >= 5) {
+      out.achievements = { ...out.achievements, keptThemes: ["konzertsaal"] };
+    }
+    version = 32;
   }
   out.schemaVersion = version;
   return out;
