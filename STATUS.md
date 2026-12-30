@@ -4,21 +4,21 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Claude 1 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 30.12.2026 | Claude 2 | Nur selbst gewählte Antworten üben: Pille „Auswahl“ in 24 Hörübungen (`js/answer-selection.js`) und „Nur diese beiden üben“ nach einem Fehler. Bisher auf Deutsch und Englisch. | [223](https://github.com/jbkstr/lauscher/pull/223) |
+| 30.12.2026 | Claude 1 | Texte zu „Auswahl“ und „Nur diese beiden üben“ in allen 19 Zielsprachen, lange japanische Namen zerbrechen auf den Kacheln nicht mehr. | offen |
+| 30.12.2026 | Claude 2 | Nur selbst gewählte Antworten üben: Pille „Auswahl“ in 24 Hörübungen (`js/answer-selection.js`) und „Nur diese beiden üben“ nach einem Fehler. | [223](https://github.com/jbkstr/lauscher/pull/223) |
 | 30.12.2026 | Codex | Bei vier Lauschposen bleiben die Hörbögen frei und am Bühnenrand sichtbar. Beim HD-Nachladen behält Lauschebär seine Geste während des Zuhörens und der Rückmeldung. | [222](https://github.com/jbkstr/lauscher/pull/222) |
 | 30.12.2026 | Claude 2 | Leichterer Einstieg: Auf- und abwärts beginnen Intervalle bei C (5 Aufgaben), dann C, F und G (10), dann alle, auch in der Hörlektion. Einmaliger Rat nach vielen Fehlern bei „Dur oder Moll“ (`js/major-minor-break.js`), zwei Texte der Einsteiger-Tour berichtigt (Schema 34). | [221](https://github.com/jbkstr/lauscher/pull/221) |
 | 30.12.2026 | Codex | Beim grübelnden Metal-Lauschebären ist die Gitarrenrückseite in Kleinbild und HD zu sehen. | [220](https://github.com/jbkstr/lauscher/pull/220) |
-| 30.12.2026 | Codex | Lauschebär zeigt die strenge Notenrolle nur beim Grübeln. Lauschbögen bei Stimmgabel und Metronom versetzt und losen Dampf an der Metal-Tasse entfernt. | [219](https://github.com/jbkstr/lauscher/pull/219) |
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- Übersetzungen zu „Auswahl“ (Claude 1), Zweig `claude/project-thread-1a3f2v`: fertig und geprüft, es fehlen nur Pull Request und Merge nach dem Ja.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -52,7 +52,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Übersetzungen**
 
-- [ ] Pille „Auswahl“ und „Nur diese beiden üben“: acht `tr()`/`tf()`-Texte in den 19 Zielsprachen ergänzen (übernimmt der andere Account). Liste per `python3 scripts/check-project.py --no-tests`, bis dahin erscheint dort Englisch
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
 - [ ] Japanisch, Koreanisch und Ungarisch: Durchsicht durch jemanden mit der jeweiligen Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
 
