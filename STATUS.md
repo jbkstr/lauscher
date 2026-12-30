@@ -10,16 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | App-Anleitung am Computer mit eigenen Schritten für Chrome, Edge, Safari und Firefox. Aus Firefox nimmt man den Fortschritt jetzt als Sicherung mit. In allen 21 Sprachen. | [236](https://github.com/jbkstr/lauscher/pull/236) |
 | 30.12.2026 | Claude 1 | Anleitung für den Home-Bildschirm: auf dem iPhone mit iOS 27 gibt es einen eigenen Schritt „Mehr anzeigen“. In allen 21 Sprachen. | [235](https://github.com/jbkstr/lauscher/pull/235) |
 | 30.12.2026 | Claude 1 | Lauscher als App: Android-Downloadseite `lauscher.app/android` online, das Über-Fenster führt dorthin. Nach der ersten Übungsrunde fragt Lauscher am Handy, ob es beim Hinzufügen zum Startbildschirm helfen soll (`js/app-install.js`). In allen 21 Sprachen, die Downloadseite auf Deutsch und Englisch. | [234](https://github.com/jbkstr/lauscher/pull/234) |
 | 30.12.2026 | Claude 1 | Feste Adressen zeigen auf `lauscher.app`: Links und QR-Codes für Hausaufgaben und Einstellungen, „Lauscher teilen“ (statt Android-Download), „Webversion“, Rechtstexte, README und LICENSE. Verteilte alte Links gelten weiter. In allen 21 Sprachen. | [233](https://github.com/jbkstr/lauscher/pull/233) |
 | 30.12.2026 | Claude 1 | Umzugskarte: `lauscher.app` steht groß in einem eigenen Feld. Der Hinweis erscheint jetzt allen auf der alten Adresse. In allen 21 Sprachen. | [232](https://github.com/jbkstr/lauscher/pull/232) |
-| 30.12.2026 | Claude 1 | `lauscher.app`: Kopfzeile `no-transform` untersagt Cloudflare, Skripte in die Seiten einzufügen (Web Analytics, Bot Fight Mode). | [231](https://github.com/jbkstr/lauscher/pull/231) |
 
 ## Gerade in Arbeit
 
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Als Nächstes die alte Adresse umleiten.
-- **App-Anleitung am Computer** (Claude 1, Zweig `claude/project-thread-tr2a43`): eigene Schritte für Chrome, Edge, Safari und Firefox, fertig in allen 21 Sprachen. Wartet auf die Freigabe von Jens.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
