@@ -19,7 +19,6 @@
 ## Gerade in Arbeit
 
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Als Nächstes die alte Adresse umleiten.
-- **Lauscher als App** (Claude 1, Zweig `claude/project-thread-tr2a43`): fertig und übersetzt, der Pull Request wartet auf die Freigabe von Jens.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
