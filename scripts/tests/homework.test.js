@@ -544,7 +544,7 @@ module.exports = (t) => {
 
   t.test("Start mit Umfang: läuft als Runde, zeigt den Hinweis und stellt eigene Einstellungen wieder her", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
-    ctx.dom();
+    const dom = ctx.dom();
     const toasts = [];
     const summaries = [];
     ["setModalVisibility", "clearHomeworkUrlHash", "switchView", "playSequence", "prepareAudioNonBlocking", "replaceAppHistory"].forEach(name => { sb[name] = () => {}; });
@@ -567,6 +567,13 @@ module.exports = (t) => {
       assert.strictEqual(summaries[0].firstTry, 2);
       assert.deepStrictEqual(plain(summaries[0].homework), plain(hw), "„Noch eine Runde“ startet dieselbe Hausaufgabe");
       assert.strictEqual(state.settings.mode, "chord-arp-up");
+      // Überschrift am Ende: eigener Satz ohne Titel, mit Titel dessen Name
+      state.settings.language = "es";
+      sb.openDailyRoundSummary(summaries[0]);
+      assert.strictEqual(dom.el("dailyRoundHeading").textContent, "¡Tarea completada!");
+      state.settings.language = "de";
+      sb.openDailyRoundSummary({ ...summaries[0], mixTitle: "Woche 3", homework: { ...hw, title: "Woche 3" } });
+      assert.strictEqual(dom.el("dailyRoundHeading").textContent, "Woche 3 geschafft!");
     } finally {
       state.practiceMix = null;
     }

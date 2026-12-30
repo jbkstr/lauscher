@@ -943,7 +943,9 @@ function showDailyRoundPane(pane) {
     } else if (pane === "summary" || pane === "closing") {
       if (isMixSummary) {
         heading.textContent = _dailyRoundLastSummary.completed
-          ? (_dailyRoundLastSummary.mixTitle
+          ? (_dailyRoundLastSummary.homework && !_dailyRoundLastSummary.homework.title
+              ? tr("Hausaufgabe geschafft!", "Homework done!") // eigener Satz: Das Geschlecht passt sonst in manchen Sprachen nicht
+              : _dailyRoundLastSummary.mixTitle
               ? tf("{name} geschafft!", "{name} done!", { name: _dailyRoundLastSummary.mixTitle })
               : tr("Mix geschafft!", "Mix done!"))
           : _dailyRoundLastSummary.homework ? tr("Runde beendet", "Round ended") : tr("Mix beendet", "Mix ended");
