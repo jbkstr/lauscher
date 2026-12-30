@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 30.12.2026 | Claude 2 | Analog-Studio ist als „Gebürstetes Metall“ neu gestaltet und kommt jetzt mit 3 von 5 Produktions-Meilensteinen (neu: „Mix-Meister“), Klangkosmos ab 25 statt 32. Wer Analog-Studio schon hatte, behält es (Schema 33). | |
+| 30.12.2026 | Claude 2 | Analog-Studio ist als „Gebürstetes Metall“ neu gestaltet und kommt jetzt mit 3 von 5 Produktions-Meilensteinen (neu: „Mix-Meister“), Klangkosmos ab 25 statt 32. Wer Analog-Studio schon hatte, behält es (Schema 33). | [217](https://github.com/jbkstr/lauscher/pull/217) |
 | 30.12.2026 | Claude 2 | Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10) und als „Samt & Rampenlicht“ neu gestaltet. Wer Konzertsaal schon hatte, behält ihn (Schema 32). | [216](https://github.com/jbkstr/lauscher/pull/216) |
 | 30.12.2026 | Claude 1 | Favicon ist ein Squircle. Web-Icons heißen neu (`…-v2.png`), damit Lesezeichen das aktuelle Bild laden. | [214](https://github.com/jbkstr/lauscher/pull/214) |
 | 30.12.2026 | Claude 1 | Release 0.68.0-beta (Build 87) mit allem seit Build 86, iPhone- und Android-Projekte abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.68.0-beta) |
