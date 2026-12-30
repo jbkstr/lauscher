@@ -15,7 +15,9 @@ module.exports = (t) => {
     android: "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
     androidWebView: "Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36",
     macSafari: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
-    windowsChrome: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+    windowsChrome: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    windowsEdge: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
+    macFirefox: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:146.0) Gecko/20100101 Firefox/146.0"
   };
 
   function withDevice(ctx, { ua, origin = "https://lauscher.app", standalone = false, practiced = false }, run) {
@@ -92,10 +94,14 @@ module.exports = (t) => {
       assert.equal(steps[0].backup, true);
       assert.match(steps.at(-1).text, /Sicherung laden|Load backup/);
     });
-    withDevice(ctx, { ua: UA.macSafari, practiced: true }, () => assert.deepEqual(icons("desktop"), ["save", "add", "check", "phone"]));
+    withDevice(ctx, { ua: UA.macSafari, practiced: true }, () => assert.deepEqual(icons("desktop"), ["save", "share", "add", "check", "phone"]));
     // Gemeinsamer Speicher: keine Sicherung nötig
     withDevice(ctx, { ua: UA.android, practiced: true }, () => assert.deepEqual(icons("android"), ["dots", "add", "check"]));
-    withDevice(ctx, { ua: UA.windowsChrome, practiced: true }, () => assert.deepEqual(icons("desktop"), ["browser", "add"]));
+    withDevice(ctx, { ua: UA.windowsChrome, practiced: true }, () => assert.deepEqual(icons("desktop"), ["add", "check"]));
+    withDevice(ctx, { ua: UA.windowsEdge, practiced: true }, () => assert.deepEqual(icons("desktop"), ["add"]));
+    // Firefox am Computer: Umweg über Chrome oder Edge, der Fortschritt kommt nur mit einer Sicherung mit
+    withDevice(ctx, { ua: UA.macFirefox }, () => assert.deepEqual(icons("desktop"), ["browser", "add"]));
+    withDevice(ctx, { ua: UA.macFirefox, practiced: true }, () => assert.deepEqual(icons("desktop"), ["save", "browser", "add", "phone"]));
   });
 
   t.test("Als App: Das Über-Fenster empfiehlt je Gerät den passenden Weg", { tier: "fast" }, (ctx) => {

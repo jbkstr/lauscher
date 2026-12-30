@@ -921,12 +921,14 @@
       "iphone-26": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
       "iphone-app": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 400.0",
       android: "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
-      desktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0"
+      desktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0",
+      "desktop-chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+      "desktop-safari": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15"
     };
     for (const [device, ua] of Object.entries(appDevices)) {
       for (const view of ["ask", "guide", "about"]) {
         if (view === "ask" && !["iphone-27", "android"].includes(device)) continue;
-        if (view === "about" && ["iphone-26", "iphone-app"].includes(device)) continue;
+        if (view === "about" && ["iphone-26", "iphone-app", "desktop-chrome", "desktop-safari"].includes(device)) continue;
         let savedStats = null;
         screens.push({ id: `app-install:${view}-${device}`, group: "modals",
           async open() {

@@ -4,7 +4,9 @@
  * - Über-Fenster: hervorgehobener Eintrag zur Anleitung, auf Android und am Computer dazu die Downloadseite der Android-App.
  * - Die Frage kommt höchstens zweimal. „Nein danke“ und die geöffnete Anleitung beenden sie dauerhaft, der Eintrag im Über bleibt.
  * - Auf iPhone, iPad und in Safari am Mac hat die installierte Web-App einen eigenen Speicher. Wer schon geübt hat, nimmt den
- *   Fortschritt deshalb als Sicherung mit. Chrome, Edge und Firefox behalten den Speicher.
+ *   Fortschritt deshalb als Sicherung mit, ebenso aus Firefox am Computer, der den Umweg über Chrome oder Edge braucht.
+ *   Chrome und Edge behalten den Speicher, auf Android auch Firefox.
+ * - Welcher Browser läuft, liest die Anleitung nur aus navigator.userAgent. Das wird weder gespeichert noch verschickt.
  * - Auf der alten Adresse (js/web-move.js) erscheint nichts davon, installiert wird erst auf lauscher.app.
  */
 "use strict";
@@ -59,13 +61,21 @@ function getSafariVersion() {
   return Number(ua.match(/Version\/(\d+)/)?.[1]) || 0;
 }
 
+/** Browser am Computer: "safari" | "chrome" | "edge" | "other" (kann Lauscher nicht installieren, z. B. Firefox) */
+function getDesktopInstallBrowser() {
+  if (getSafariVersion()) return "safari";
+  const ua = String(navigator.userAgent || "");
+  if (/Edg\//.test(ua)) return "edge";
+  return /Chrome\//.test(ua) && !/OPR\//.test(ua) ? "chrome" : "other";
+}
+
 /** Lässt sich die Web-Version hier noch installieren? */
 function canOfferAppInstall() {
   return Boolean(getAppInstallPlatform()) && !isStandaloneWebApp() && getWebMoveRole() !== "old";
 }
 
 function hasSeparateInstallStorage(platform = getAppInstallPlatform()) {
-  return platform === "ios" || (platform === "desktop" && getSafariVersion() > 0);
+  return platform === "ios" || (platform === "desktop" && !_appInstallEvent && ["safari", "other"].includes(getDesktopInstallBrowser()));
 }
 
 function hasProgressToKeep() {
@@ -237,11 +247,16 @@ function getAppInstallSteps(platform = getAppInstallPlatform()) {
       steps.push({ icon: "add", text: tr("Wähl „Zum Startbildschirm hinzufügen“ oder „App installieren“.", "Choose “Add to Home screen” or “Install app”.") });
       steps.push({ icon: "check", text: tr("Bestätige mit „Installieren“ oder „Hinzufügen“.", "Confirm with “Install” or “Add”.") });
     }
-  } else if (getSafariVersion()) {
-    steps.push({ icon: "add", text: tr("Öffne in der Menüleiste „Ablage“ und wähl „Zum Dock hinzufügen“.", "Open “File” in the menu bar and choose “Add to Dock”.") });
+  } else if (getDesktopInstallBrowser() === "safari") {
+    steps.push({ icon: "share", text: tr("Klick oben rechts auf das Teilen-Symbol.", "Click the Share icon at the top right.") });
+    steps.push({ icon: "add", text: tr("Wähl „Zum Dock hinzufügen“.", "Choose “Add to Dock”.") });
     steps.push({ icon: "check", text: tr("Bestätige mit „Hinzufügen“.", "Confirm with “Add”.") });
+  } else if (!_appInstallEvent && getDesktopInstallBrowser() === "chrome") {
+    steps.push({ icon: "add", text: tr("Klick rechts in der Adresszeile auf „Installieren“. Fehlt der Knopf, ist Lauscher vielleicht schon installiert.",
+      "Click “Install” on the right of the address bar. If the button is missing, Lauscher may already be installed.") });
+    steps.push({ icon: "check", text: tr("Bestätige mit „Installieren“ oder „Hinzufügen“.", "Confirm with “Install” or “Add”.") });
   } else if (!_appInstallEvent) {
-    steps.push({ icon: "browser", text: tr("Öffne lauscher.app in Chrome oder Edge.", "Open lauscher.app in Chrome or Edge.") });
+    if (getDesktopInstallBrowser() === "other") steps.push({ icon: "browser", text: tr("Öffne lauscher.app in Chrome oder Edge.", "Open lauscher.app in Chrome or Edge.") });
     steps.push({ icon: "add", text: tr("Klick rechts in der Adresszeile auf das Installieren-Symbol und bestätige.", "Click the install icon on the right of the address bar and confirm.") });
   }
   if (takeBackup) {
@@ -267,14 +282,21 @@ function renderAppInstallGuide(platform) {
     </li>`).join("");
   list.classList.toggle("hidden", !steps.length);
   const canPrompt = Boolean(_appInstallEvent) && !embedded;
-  document.getElementById("appInstallNowBtn").classList.toggle("hidden", !canPrompt);
+  const nowBtn = document.getElementById("appInstallNowBtn");
+  nowBtn.textContent = platform === "desktop" ? tr("Jetzt installieren", "Install now") : getStaticI18nText("appInstall.nowBtn");
+  nowBtn.classList.toggle("hidden", !canPrompt);
   document.getElementById("appInstallDoneBtn").classList.toggle("hidden", canPrompt); // sonst wirkt „Fertig“ wie schon erledigt
   const keepsStorage = !embedded && !hasSeparateInstallStorage(platform);
   const note = document.getElementById("appInstallGuideNote");
-  note.textContent = keepsStorage
-    ? tr("Dein Fortschritt aus diesem Browser ist in der installierten Web-App gleich da.", "Your progress from this browser will be there in the installed web app.")
-    : "";
-  note.classList.toggle("hidden", !keepsStorage);
+  const notes = [];
+  if (canPrompt && platform === "desktop" && getDesktopInstallBrowser() === "chrome") {
+    notes.push(tr("Oder klick rechts in der Adresszeile auf „Installieren“.", "Or click “Install” on the right of the address bar."));
+  }
+  if (keepsStorage) {
+    notes.push(tr("Dein Fortschritt aus diesem Browser ist in der installierten Web-App gleich da.", "Your progress from this browser will be there in the installed web app."));
+  }
+  note.textContent = notes.join(getAppLanguage() === "ja" ? "" : " ");
+  note.classList.toggle("hidden", !notes.length);
 }
 
 /** view: "ask" (Frage) oder "guide" (Anleitung) */
