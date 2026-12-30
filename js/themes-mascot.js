@@ -217,6 +217,9 @@ function refreshVisibleHdMascots() {
     const el = document.getElementById(id);
     if (!el || !el.innerHTML.trim()) return;
     const curMood = el.querySelector?.("svg[data-mascot-mood]")?.getAttribute("data-mascot-mood") || mood;
+    // Mitten im Ton oder in der Rückmeldung weder neu würfeln noch die
+    // Zeichenanimation neu starten. Der nächste Bühnenaufruf nutzt bereits HD.
+    if ((slot === "stage" || slot === "warmup") && curMood !== "idle") return;
     rotateMascotSlot(el, curMood, { slot, forceRotate: true, animate: true });
   });
 }

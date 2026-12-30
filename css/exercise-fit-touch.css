@@ -16,7 +16,7 @@
     width: 96px;
     height: 96px;
     top: -1.35rem;
-    inset-inline-start: -0.95rem;
+    inset-inline-start: var(--stage-sticker-inset, -0.95rem);
   }
   :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
   :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main,
@@ -36,7 +36,7 @@
     width: 80px;
     height: 80px;
     top: -1.1rem;
-    inset-inline-start: -0.8rem;
+    inset-inline-start: var(--stage-sticker-inset, -0.8rem);
   }
   :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.has-interval-visual .stage-sub,
   :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.has-interval-visual .stage-main,

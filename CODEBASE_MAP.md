@@ -15,11 +15,11 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1368–1822` GEMEINSAME FORMULARFELDER & AUSWAHLLISTEN
 - `L1823–1894` GEMEINSAME FILTER-PILLEN & TAGS
 
-## `css/exercise-stage.css` (1941 Zeilen)
+## `css/exercise-stage.css` (1955 Zeilen)
 
-- `L2–1131` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
-- `L1132–1888` SOLFÈGE KLAVIATUR (H bis D)
-- `L1889–1941` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
+- `L2–1145` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
+- `L1146–1902` SOLFÈGE KLAVIATUR (H bis D)
+- `L1903–1955` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
 
 ## `css/modals-onboarding.css` (2256 Zeilen)
 
@@ -122,7 +122,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
-- **`js/mascot-fx.js`** (482 Z.): `MASCOT_FX_ANCHORS` (L27), `getMascotFxPoseKey` (L457), `getMascotFxAnchor` (L461), `renderMascotFx` (L466), `renderSplashMascotFx` (L471), `playMascotFxResonance` (L476), `playMascotFxNod` (L480)
+- **`js/mascot-fx.js`** (486 Z.): `MASCOT_FX_ANCHORS` (L27), `getMascotFxPoseKey` (L461), `getMascotFxAnchor` (L465), `renderMascotFx` (L470), `renderSplashMascotFx` (L475), `playMascotFxResonance` (L480), `playMascotFxNod` (L484)
 - **`js/icons.js`** (393 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L358), `hydrateLauscherIcons` (L368)
 - **`js/session-registry.js`** (99 Z.): `_registeredAudioSessions` (L13), `registerAudioSession` (L16), `unregisterAudioSession` (L55), `getRegisteredAudioSessions` (L61), `stopRegisteredAudioSessions` (L74), `hasActiveRegisteredSession` (L87)
 - **`js/phrasing.js`** (242 Z.): `phraseLevelCache` (L31), `phraseSampleLevel` (L32), `intervalPhrasing` (L58), `intervalNoteOptions` (L64), `phraseRoomCache` (L71), `phraseRoomResponse` (L72), `intervalRoomDb` (L97)
@@ -135,7 +135,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (971 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L958)
 - **`js/music-utils.js`** (279 Z.): `normalizePitchClass` (L20), `midiToFreq` (L26), `freqToMidi` (L31), `midiToNote` (L38), `noteToMidi` (L49), `pickRootLetter` (L167), `pickRootLetterForTones` (L176)
-- **`js/themes-mascot.js`** (1775 Z.): `loadMascotMetalBundle` (L94), `loadMascotMetalHdBundle` (L145), `loadMascotHdBundle` (L174), `pickNextMascotVariantIndex` (L224), `startMascotAmbientRotation` (L386), `renderSplashMascotInto` (L426), `pickReadableInk` (L823)
+- **`js/themes-mascot.js`** (1778 Z.): `loadMascotMetalBundle` (L94), `loadMascotMetalHdBundle` (L145), `loadMascotHdBundle` (L174), `pickNextMascotVariantIndex` (L227), `startMascotAmbientRotation` (L389), `renderSplashMascotInto` (L429), `pickReadableInk` (L826)
 - **`js/hearing-comparison-plan.js`** (107 Z.): `isHearingComparisonTopic` (L33), `getHearingComparisonTopicSpec` (L37), `isHearingComparisonVariant` (L41), `isHearingComparisonPlan` (L46), `createHearingComparisonPlan` (L58), `getHearingComparisonTask` (L74), `evaluateHearingComparison` (L98)
 - **`js/hearing-comparison-storage.js`** (145 Z.): `isHearingComparisonDay` (L6), `sanitizeHearingComparisonRun` (L11), `isHearingComparisonPair` (L19), `sanitizeHearingComparisons` (L26), `getHearingComparisonStatus` (L42), `formatHearingComparisonDay` (L49), `beginHearingComparisonAttempt` (L62)
 - **`js/catalogs.js`** (3766 Z.): `startsExerciseSilently` (L643), `getExerciseModeSpec` (L648), `registerExerciseMode` (L689), `getExerciseModeHandlers` (L716), `getExerciseModeHandler` (L726), `getExerciseModeLevelLabel` (L740), `getExerciseModeLevelSettingKey` (L782)

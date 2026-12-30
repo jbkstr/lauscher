@@ -31,10 +31,10 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "41vext762": [83, 22, 1], // listening 3
   "en1rj26y2": [82, 20, 1], // listening 4
   "5lx1z47ha": [71, 20, 1], // listening 5
-  "1ijevdp9ui": [18, 24, -1], // listening 6
-  "7h85b09jq": [102, 30, 1], // listening 7
+  "1ijevdp9ui": [16, 24, -1], // listening 6
+  "7h85b09jq": [105, 31, 1], // listening 7
   "12h9dfneq6": [71, 18, 1], // listening 8
-  "qc72ai876": [3, 32, -1], // listening 9
+  "qc72ai876": [-1, 29, -1], // listening 9
   "15np6od8ua": [15, 22, -1], // listening 10
   "1wlu3ya91i": [71, 28, 1], // listening 11
   "cux61c96q": [9, 20, -1], // listening 12
@@ -58,10 +58,10 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "7ml0raohz": [84, 27, 1], // listening 2
   "1n1lwhnn8z": [82, 19, 1], // listening 3
   "16c2c8loln": [71, 20, 1], // listening 4
-  "10ubdx8o4n": [19, 24, -1], // listening 5
-  "19advy2tln": [102, 30, 1], // listening 6
+  "10ubdx8o4n": [17, 24, -1], // listening 5
+  "19advy2tln": [105, 31, 1], // listening 6
   "473dr3mnf": [71, 18, 1], // listening 7
-  "1hb0q9fk5z": [3, 32, -1], // listening 8
+  "1hb0q9fk5z": [-1, 29, -1], // listening 8
   "2iijz5m23": [15, 22, -1], // listening 9
   "131mv4gpvz": [71, 28, 1], // listening 10
   "1uit40flwr": [8, 20, -1], // listening 11
@@ -84,7 +84,7 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "g697afbv6": [84, 25, 1], // listening 2
   "cfcvebbte": [68, 20, 1], // listening 3
   "1w39egdc36": [31, 30, -1], // listening 4
-  "1bv7j5pcwm": [71, 22, 1], // listening 5
+  "1bv7j5pcwm": [79, 17, 1], // listening 5
   // Metal 168 px · question
   "17dv97xbfm": [95, 14, 1], // question 1
   "44wo74ahi": [76, 14, 1], // question 2
@@ -99,7 +99,7 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "hwiu5drhz": [84, 25, 1], // listening 2
   "141n3ccsyj": [67, 20, 1], // listening 3
   "3no5nxsof": [31, 30, -1], // listening 4
-  "1ea5byrufz": [71, 22, 1], // listening 5
+  "1ea5byrufz": [79, 17, 1], // listening 5
   // Metal HD · question
   "1210ao3tsr": [98, 14, 1], // question 1
   "lwt27trxb": [92, 14, 1], // question 2
@@ -333,7 +333,11 @@ const MascotFx = (() => {
     const m = { svg: makeLayer(host, size), size, side: a.side, ear: [px(a.x), px(a.y)], free: [px(a.x), px(a.y)] };
     if (mood === "question") fxQuestion(m);
     else if (options.variant === "notes") fxNotes(m, { delay: options.delay ?? 0 });
-    else fxArcs(m, { loop: 3 });
+    else {
+      // Bei den beiden liegenden Posen ragen schon die inneren Bögen über den Bildrand.
+      if (a.x < 0 || a.x > 100) m.svg.setAttribute("data-arc-edge", a.x < 0 ? "left" : "right");
+      fxArcs(m, { loop: 3 });
+    }
     return true;
   }
 
