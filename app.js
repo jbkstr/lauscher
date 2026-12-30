@@ -1631,6 +1631,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   initHearingComparison();
   initListeningAid();
+  initMajorMinorBreak();
   initScreenWake();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
   initPracticeStats();

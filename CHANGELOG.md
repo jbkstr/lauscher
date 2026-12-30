@@ -6,8 +6,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - “Listen a little longer” after your first day of practice in a learning path: Lauscher lets the same sounds play on in Listen Only for as long as you practiced (3 to 10 minutes) and stops by itself. Nothing is scored. “Why Do My Mistakes Keep Coming Back?” now suggests the same for any exercise.
+- If “Major or minor” is still mostly guesswork after 20 tasks (fewer than 15 right on the first try), Lauscher says once that many people find this hard at first and suggests practicing melodies or rhythm before coming back. You can also just keep going.
 
 **Improved**
+- Ascending and descending intervals now start gently: the first 5 tasks all begin on C, the next 10 on C, F or G, and only then on any note. The listening lesson for the first four intervals follows the same steps. If you have practiced further than that, nothing changes, and neither do exams or your own interval training.
+- The beginner’s tour now recommends 5 to 10 calm minutes on several days a week instead of 5 minutes every few days. It also says that telling major from minor is hard for many people at first, and what to listen for.
 - *Midnight Jazz* is now the first bonus theme, unlocked with 5 milestones, and *Concert Hall* follows with 10. If you already have Concert Hall, you keep it.
 - *Concert Hall* has a new look: velvet curtain folds behind your exercises, burgundy and gold, and spotlights that grow brighter while music plays. Dark mode is a gala evening in red velvet, light mode a matinee in champagne. When you unlock it, the curtain opens and a spotlight falls on a grand piano.
 - The icon in browser tabs and bookmarks is now a squircle, like the app icon, instead of a circle. The icon files have new names, so browsers load the current ear instead of keeping an older one.

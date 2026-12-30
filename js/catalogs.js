@@ -2414,7 +2414,7 @@ function sanitizeDroneMix(raw) {
 // 30 = eigene Stufe für „Welcher Akkord passt?“, 31 = begrüßte Pause (achievements.stats.returnGreetedFor).
 // 32 = Konzertsaal braucht 10 statt 5 Meilensteine (achievements.keptThemes),
 // 33 = Analog-Studio braucht 3 Produktions-Meilensteine statt 20 beliebiger (achievements.keptThemes).
-const PROFILE_SCHEMA_VERSION = 33;
+const PROFILE_SCHEMA_VERSION = 34;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2667,6 +2667,14 @@ function migrateUserProfileSchema(raw, options = {}) {
     }
     version = 33;
   }
+  if (version < 34) {
+    // Früher wechselte der Ausgangston der Intervalle von Anfang an. Wer sie schon geübt hat, braucht dazu keine Ankündigung
+    const { levelStats } = out;
+    if (levelStats && typeof levelStats === "object" && Object.keys(levelStats).some(key => /^interval-melodic(-down)?:/.test(key))) {
+      out.intervalRootChangeSeen = true;
+    }
+    version = 34;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -2737,6 +2745,8 @@ function createDefaultProfile() {
     modesRootHintSeen: false,
     chordRootHintSeen: false,
     chordRootChangeSeen: false,
+    intervalRootChangeSeen: false,
+    majorMinorBreakSeen: false,
     cadenceKeyHintSeen: false,
     tuner: {},
     fretboardTab: false,
@@ -3404,6 +3414,8 @@ function sanitizeUserProfile(raw) {
     modesRootHintSeen: Boolean(raw.modesRootHintSeen),
     chordRootHintSeen: Boolean(raw.chordRootHintSeen),
     chordRootChangeSeen: Boolean(raw.chordRootChangeSeen),
+    intervalRootChangeSeen: Boolean(raw.intervalRootChangeSeen),
+    majorMinorBreakSeen: Boolean(raw.majorMinorBreakSeen),
     cadenceKeyHintSeen: Boolean(raw.cadenceKeyHintSeen),
     tuner: sanitizeTunerPrefs(raw.tuner),
     fretboardTab: raw.fretboardTab === true,

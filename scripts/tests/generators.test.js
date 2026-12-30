@@ -440,11 +440,101 @@ module.exports = (t) => {
     }
   });
 
+  // ---------- Ausgangston der melodischen Intervalle in drei Schritten ----------
+
+  const MELODIC = ["interval-melodic", "interval-melodic-down"];
+  const FREE_ROOTS = { "interval-melodic": Array.from({ length: 12 }, (_, i) => 53 + i), "interval-melodic-down": Array.from({ length: 12 }, (_, i) => 66 + i) };
+  const NEAR_ROOTS = { "interval-melodic": [53, 55, 60], "interval-melodic-down": [67, 72, 77] };
+  const ONLY_C = { "interval-melodic": [60], "interval-melodic-down": [72] };
+
+  function setupMelodicRoots(ctx, mode, stats = {}, level = 1) {
+    const state = ctx.resetAppState();
+    ctx.dom().el("appToast").classList.add("hidden");
+    ctx.dom().el("welcomeOnboarding").classList.add("hidden");
+    setModeLevel(state, mode, level);
+    state.profile.intervalRootChangeSeen = true;
+    state.profile.levelStats = Object.fromEntries(Object.entries(stats).map(([key, solved]) => [key, [solved, 0, 1, 1, 0, 0, 0, 0]]));
+    return state;
+  }
+  function drawMelodicRoots(count = 240) {
+    const roots = Array.from({ length: count }, (_, i) => generate(`Ausgangston #${i}`).effectiveRootMidi);
+    return { all: [...new Set(roots)].sort((a, b) => a - b), repeats: roots.some((r, i) => i && r === roots[i - 1]) };
+  }
+
+  t.test("Ausgangston der Intervalle: erst nur C, nach 5 Aufgaben C, F und G, nach 15 alle", { tier: "fast" }, (ctx) => {
+    for (const mode of MELODIC) {
+      for (const [solved, expected] of [[0, ONLY_C], [4, ONLY_C], [5, NEAR_ROOTS], [14, NEAR_ROOTS], [15, FREE_ROOTS], [75, FREE_ROOTS]]) {
+        setupMelodicRoots(ctx, mode, solved ? { [`${mode}:1`]: solved } : {});
+        const { all, repeats } = drawMelodicRoots();
+        assert.deepStrictEqual(all, expected[mode], `${mode} nach ${solved}`);
+        assert.strictEqual(repeats, expected === ONLY_C, `${mode} nach ${solved}: jede Aufgabe ein anderer Ausgangston`);
+      }
+      // Andere Stufe oder Richtung fängt nicht wieder bei C an, gleichzeitige Intervalle zählen nicht mit
+      setupMelodicRoots(ctx, mode, { "interval-melodic:1": 15 }, 7);
+      assert.deepStrictEqual(drawMelodicRoots().all, FREE_ROOTS[mode]);
+      setupMelodicRoots(ctx, mode, { "interval-harmonic:1": 40 });
+      assert.deepStrictEqual(drawMelodicRoots(30).all, ONLY_C[mode]);
+      // Wer eine Stufe sicher kann oder den Kurztest bestanden hat, übt gleich mit allen
+      setupMelodicRoots(ctx, mode).profile.levelStats = { "interval-melodic:2": [40, 1048575, 1, 2, 1, 0, 0, 0] };
+      assert.deepStrictEqual(drawMelodicRoots().all, FREE_ROOTS[mode]);
+      setupMelodicRoots(ctx, mode).profile.pathChecks = { "interval-melodic:1": [1, 20] };
+      assert.deepStrictEqual(drawMelodicRoots().all, FREE_ROOTS[mode]);
+    }
+  });
+
+  t.test("Ausgangston der Intervalle: Prüfung, eigenes Training und Grundton-Fläche bleiben wie bisher", { tier: "fast" }, (ctx) => {
+    const exam = setupMelodicRoots(ctx, "interval-melodic");
+    exam.exam = { ...exam.exam, active: true };
+    assert.deepStrictEqual(drawMelodicRoots().all, FREE_ROOTS["interval-melodic"]);
+    exam.exam.active = false;
+    const custom = setupMelodicRoots(ctx, "interval-melodic", {}, 10);
+    assert.deepStrictEqual(drawMelodicRoots().all, FREE_ROOTS["interval-melodic"], "„Zufall“ ist dort gewählt");
+    custom.settings.intervalCustomRoot = "2";
+    assert.deepStrictEqual(drawMelodicRoots(20).all, [62]);
+    setupMelodicRoots(ctx, "interval-drone");
+    assert.deepStrictEqual(drawMelodicRoots().all, FREE_ROOTS["interval-melodic"]);
+  });
+
+  t.test("Ausgangston der Intervalle: Der Wechsel wird genau einmal angekündigt, vorher bleibt es bei C", { tier: "standard" }, (ctx) => {
+    const state = setupMelodicRoots(ctx, "interval-melodic", { "interval-melodic:1": 4 });
+    state.profile.intervalRootChangeSeen = false;
+    const toast = ctx.dom().el("appToast");
+    const toasts = [];
+    const original = sb.showAppToast;
+    sb.showAppToast = msg => toasts.push(msg);
+    const staysOnC = label => {
+      assert.deepStrictEqual(drawMelodicRoots(12).all, [60], label);
+      assert.strictEqual(toasts.length, 0, label);
+    };
+    try {
+      state.currentView = "exercise";
+      staysOnC("vor der sechsten Aufgabe");
+      state.profile.levelStats["interval-melodic:1"][0] = 5;
+      state.currentView = "home";
+      staysOnC("außerhalb der Übung");
+      state.currentView = "exercise";
+      toast.classList.remove("hidden");
+      staysOnC("unter einer anderen Meldung");
+      toast.classList.add("hidden");
+      const ex = generate("Ankündigung");
+      assert.notStrictEqual(ex.effectiveRootMidi, 60);
+      assert.strictEqual(ex.announcesRootChange, true, "playNextExercise lässt Zeit zum Lesen");
+      assert.match(toasts[0], /Ab jetzt wechselt der Ausgangston/);
+      assert.strictEqual(sb.sanitizeUserProfile(state.profile).intervalRootChangeSeen, true, "gilt auch nach einem Neustart");
+      drawMelodicRoots(20);
+      assert.strictEqual(toasts.length, 1);
+    } finally {
+      sb.showAppToast = original;
+    }
+  });
+
   // Aufgabenprüfung zu Quarte und Quinte: „Intervalle bis zur Quinte“ in „Musiklehre & Gehör · Grundstufe“
   t.test("Intervalle bis zur Quinte: Lösung aus den Tönen eindeutig, gleich häufig, unabhängig vom Ausgangston", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     const noteToMidi = getLex("noteToMidi");
     setModeLevel(state, "interval-melodic", 11);
+    state.profile.intervalRootChangeSeen = true;
+    state.profile.levelStats = { "interval-melodic:1": [15, 0, 1, 1, 0, 0, 0, 0] }; // ab hier wechselt der Ausgangston frei
     const bySemitones = { 1: "m2", 2: "M2", 3: "m3", 4: "M3", 5: "P4", 7: "P5" };
     const count = 3750;
     const near = nearShare(ctx);

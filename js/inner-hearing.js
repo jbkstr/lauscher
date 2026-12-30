@@ -14,7 +14,7 @@
 "use strict";
 
 const INNER_HEARING_TASKS = 6;
-const INNER_HEARING_ROOTS = Object.freeze(Array.from({ length: 12 }, (_, i) => 53 + i)); // wie pickMelodicRootMidi aufwärts
+const INNER_HEARING_ROOTS = Object.freeze(Array.from({ length: 12 }, (_, i) => 53 + i)); // wie getMelodicRootMidis aufwärts
 const INNER_HEARING_INTRO_ROOT = 60;
 const INNER_HEARING_TONE_SEC = 1.6;   // Ausgangston und Vergleichston klingen gleich lang
 const INNER_HEARING_BPM = 72;

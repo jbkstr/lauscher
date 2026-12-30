@@ -51,7 +51,7 @@ const LISTENING_AIDS = Object.freeze({
   fourthFifth: Object.freeze({
     scope: "interval-melodic", keys: Object.freeze(["P4", "P5"]), spotLevel: null,
     steps: Object.freeze({ "theory-ear-1": ["interval-melodic:11"] }),
-    roots: () => Array.from({ length: 12 }, (_, i) => 53 + i), // wie pickMelodicRootMidi aufwärts
+    roots: () => getMelodicRootMidis(false),
     defaultRoot: () => 60,
     label: key => key === "P4" ? tr("Quarte", "Fourth") : tr("Quinte", "Fifth"),
     title: () => tf("Vergleich: {pair}", "Comparison: {pair}", { pair: `${tr("Quarte", "Fourth")} ↔ ${tr("Quinte", "Fifth")}` }),
