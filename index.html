@@ -5010,6 +5010,37 @@
     </div>
   </div>
 
+  <!-- Lauscher als App nutzen: Frage nach der ersten Übungsrunde und Anleitung (js/app-install.js) -->
+  <div id="appInstallBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="appInstallHeading">
+    <div class="modal-dialog app-install-dialog">
+      <div class="modal-header">
+        <h3 id="appInstallHeading"></h3>
+        <button id="closeAppInstallBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body app-install-body">
+        <div id="appInstallAsk" class="app-install-pane app-install-ask">
+          <div id="appInstallMascot" class="homework-start-mascot" aria-hidden="true"></div>
+          <p id="appInstallAskText"></p>
+          <p id="appInstallAskNote"></p>
+          <div class="app-install-actions">
+            <button id="appInstallAndroidBtn" type="button" class="btn-primary-action hidden" data-i18n="appInstall.androidBtn">Android-App laden</button>
+            <button id="appInstallGuideBtn" type="button" class="btn-primary-action"></button>
+            <div class="app-install-decline">
+              <button id="appInstallLaterBtn" type="button" class="theme-unlock-later" data-i18n="homework.laterBtn">Später</button>
+              <button id="appInstallNeverBtn" type="button" class="theme-unlock-later" data-i18n="appInstall.neverBtn">Nein danke</button>
+            </div>
+          </div>
+        </div>
+        <div id="appInstallGuide" class="app-install-pane hidden">
+          <button id="appInstallNowBtn" type="button" class="btn-primary-action hidden" data-i18n="appInstall.nowBtn">Jetzt hinzufügen</button>
+          <ol id="appInstallSteps" class="app-install-steps"></ol>
+          <p id="appInstallGuideNote" class="app-install-note hidden"></p>
+          <button id="appInstallDoneBtn" type="button" class="btn-secondary-action" data-i18n="appInstall.doneBtn">Fertig</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Eigenständiges Modal: Über Lauscher -->
   <div id="aboutBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
     <div class="modal-dialog about-modal-dialog">
@@ -5027,6 +5058,35 @@
           <span class="about-app-tagline" data-i18n="app.tagline">Genauer hinhören.</span>
           <span id="aboutVersionBadge" class="about-version-badge">Version 0.9.0-beta</span>
           <p class="about-app-desc" data-i18n="about.description">Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Stimmgerät, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.</p>
+        </div>
+
+        <!-- Lauscher als App: Beschriftung und Reihenfolge je Gerät (renderAboutInstallEntry, js/app-install.js) -->
+        <div id="aboutInstallEntry" class="about-install-entry hidden">
+          <button type="button" class="about-link-btn hidden" data-about-action="get-app">
+            <span class="about-link-icon badge-sage" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>
+              </svg>
+            </span>
+            <span class="about-link-copy">
+              <span class="about-link-label" data-i18n="about.linkGetApp">Hol dir die App</span>
+              <span id="aboutGetAppSub" class="about-link-sub"></span>
+            </span>
+            <span class="about-link-chevron" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="about-link-btn hidden" data-about-action="install-guide">
+            <span class="about-link-icon badge-sage" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+                <path d="M12 8.5v6M9 11.5h6"/>
+              </svg>
+            </span>
+            <span class="about-link-copy">
+              <span id="aboutInstallLabel" class="about-link-label"></span>
+              <span id="aboutInstallSub" class="about-link-sub"></span>
+            </span>
+            <span class="about-link-chevron" aria-hidden="true">›</span>
+          </button>
         </div>
 
         <div class="about-help-entry">
@@ -5140,17 +5200,6 @@
                 </svg>
               </span>
               <span class="about-link-label" data-i18n="about.linkWebVersion">Webversion</span>
-              <span class="about-link-chevron" aria-hidden="true">›</span>
-            </button>
-
-            <button type="button" class="about-link-btn" data-about-action="get-app">
-              <span class="about-link-icon badge-lilac" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
-                  <line x1="10.5" y1="18" x2="13.5" y2="18"/>
-                </svg>
-              </span>
-              <span class="about-link-label" data-i18n="about.linkGetApp">Hol dir die App</span>
               <span class="about-link-chevron" aria-hidden="true">›</span>
             </button>
 
@@ -5522,6 +5571,7 @@
   <script src="js/homework.js"></script>
   <script src="js/lesson-card.js"></script>
   <script src="js/web-move.js"></script>
+  <script src="js/app-install.js"></script>
   <script src="js/explorer.js"></script>
   <script src="js/settings-share.js"></script>
   <script src="js/knowledge-bridge.js"></script>

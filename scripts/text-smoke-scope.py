@@ -56,6 +56,7 @@ JS_GROUPS = {
     "homework": ["modals"],
     "lesson-card": ["modals", "main"],
     "web-move": ["main"],
+    "app-install": ["modals"],
     "settings-share": ["settings", "modals", "welcome"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],

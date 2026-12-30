@@ -68,6 +68,11 @@ Android Studio legt sie unter `~/Documents/lauscher-android/android/app/release/
    ```bash
    ls -l ~/Documents/lauscher-android/android/app/release/lauscher-0.20.0-beta-buildN-release.apk
    ```
+   Dann die Downloadseite `lauscher.app/android` auf diese Datei umstellen (Version, Datum, Größe, Prüfsumme, Adresse) und den geänderten `android-page/release.js` committen:
+   ```bash
+   python3 scripts/android-release.py ~/Documents/lauscher-android/android/app/release/lauscher-0.20.0-beta-buildN-release.apk
+   ```
+   Der Download dort funktioniert erst, wenn das GitHub-Release steht. Schritt 3 bis 5 deshalb gleich nach dem Merge erledigen.
 2. **Release-Stand per Pull Request nach `main`** (der Merge löst das GitHub-Pages-Deployment aus). `main` nimmt keine direkten Pushes an, der „Projekt-Check“ muss bestanden sein. Pull Request erst nach Ja des Nutzers öffnen und mergen:
    ```bash
    git push -u origin HEAD
@@ -98,6 +103,7 @@ Android Studio legt sie unter `~/Documents/lauscher-android/android/app/release/
 6. **Kontrolle & Abschluss**
    - `gh release view v0.20.0-beta` (Asset muss gelistet sein).
    - `gh run list --workflow pages.yml --limit 1` (Deployment läuft / ist grün).
+   - Auf `https://lauscher.app/android` Version prüfen und die APK einmal laden.
    - Dem Nutzer den Release-Link `https://github.com/jbkstr/lauscher/releases/tag/v0.20.0-beta` nennen.
 
 ## Nie tun

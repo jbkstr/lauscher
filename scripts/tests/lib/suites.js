@@ -181,6 +181,10 @@ const SUITES = {
     title: "Umzug der Web-App: Fortschritt an die neue Adresse übergeben",
     files: ["js/web-move.js", "js/profile-backup.js"]
   },
+  "app-install": {
+    title: "Web-Version als App: Frage nach dem Üben, Anleitung je Browser, Eintrag im Über",
+    files: ["js/app-install.js"]
+  },
   "settings-share": {
     title: "Einstellungen teilen, übernehmen & Link einfügen",
     files: ["js/settings-share.js", "js/homework.js", "js/onboarding.js", "js/explorer.js"]

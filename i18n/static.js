@@ -22291,5 +22291,21 @@ registerColocatedStatic({
     ja: "バックアップに、練習した日と時間が含まれています。このスイッチをオンにすると、それらも読み込みます。今後の練習日は、設定で統計をオンにしてから保存されます。",
     ko: "백업에 연습한 날과 시간이 들어 있어요. 스위치를 켜면 함께 불러와요. 새로운 연습 기록은 설정에서 통계를 켠 뒤에만 저장돼요.",
     hu: "A mentés gyakorlási napokat és időket is tartalmaz. A kapcsolóval ezeket is betöltheted. Új gyakorlási napokat a Lauscher csak akkor ment, ha a beállításokban bekapcsolod a statisztikát."
+  },
+  "appInstall.androidBtn": {
+    de: "Android-App laden",
+    en: "Get the Android app"
+  },
+  "appInstall.neverBtn": {
+    de: "Nein danke",
+    en: "No thanks"
+  },
+  "appInstall.nowBtn": {
+    de: "Jetzt hinzufügen",
+    en: "Add now"
+  },
+  "appInstall.doneBtn": {
+    de: "Fertig",
+    en: "Done"
   }
 });

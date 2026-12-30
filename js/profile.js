@@ -1814,6 +1814,7 @@ function resetUserProfile() {
   }
   clearProfileRescueCopy();
   clearLessonCard();
+  clearAppInstallChoice();
   const hadStatsOn = isPracticeStatsEnabled();
   storePracticeStatsChoice(false);
   saveUserProfile(state.profile, { forceOverwrite: true });
@@ -2014,6 +2015,7 @@ function performFullAppReset() {
   }
   clearProfileRescueCopy();
   clearLessonCard();
+  clearAppInstallChoice();
   forgetPracticeStatsChoice();
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();

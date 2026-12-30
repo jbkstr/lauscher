@@ -1,0 +1,126 @@
+// Web-Version als App (js/app-install.js): Wann die Frage kommt, welche Anleitung zu welchem Browser gehört
+// und was im Über-Fenster steht.
+"use strict";
+
+module.exports = (t) => {
+  const { assert, sb } = t;
+  t.suite("app-install");
+
+  const UA = {
+    ios27: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+    ios26: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+    ios18: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+    iosChrome: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143.0.0.0 Mobile/15E148 Safari/604.1",
+    iosInstagram: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 400.0",
+    android: "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+    androidWebView: "Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36",
+    macSafari: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
+    windowsChrome: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+  };
+
+  function withDevice(ctx, { ua, origin = "https://lauscher.app", standalone = false, practiced = false }, run) {
+    const state = ctx.resetAppState();
+    const saved = { navigator: sb.navigator, location: sb.window.location };
+    sb.navigator = { userAgent: ua, platform: "", maxTouchPoints: 0, standalone };
+    sb.window.location = { origin, hash: "", pathname: "/", search: "" };
+    state.settings.explorerMode = false;
+    state.profile.levelStats = practiced ? { "interval:interval-melodic:1": [5, 31, 1, 1, 0] } : {};
+    sb.clearAppInstallChoice();
+    try {
+      run(state);
+    } finally {
+      sb.clearAppInstallChoice();
+      sb.navigator = saved.navigator;
+      sb.window.location = saved.location;
+    }
+  }
+  const solve = (n) => { for (let i = 0; i < n; i += 1) sb.noteAppInstallPractice(); };
+  const icons = (platform) => [...sb.getAppInstallSteps(platform)].map(step => step.icon);
+
+  t.test("Als App: Die Frage kommt erst nach der ersten Übungsrunde und nur auf Handy und Tablet", { tier: "fast" }, (ctx) => {
+    for (const ua of [UA.ios27, UA.android]) {
+      withDevice(ctx, { ua }, () => {
+        assert.equal(sb.shouldAskAppInstall(), false, "nie ohne Üben");
+        solve(4);
+        assert.equal(sb.shouldAskAppInstall(), false);
+        solve(1);
+        assert.equal(sb.shouldAskAppInstall(), true);
+      });
+    }
+    for (const device of [
+      { ua: UA.macSafari }, { ua: UA.windowsChrome }, { ua: UA.iosInstagram }, { ua: UA.androidWebView },
+      { ua: UA.ios27, standalone: true }, { ua: UA.ios27, origin: "https://jbkstr.github.io" }
+    ]) {
+      withDevice(ctx, device, () => {
+        solve(9);
+        assert.equal(sb.shouldAskAppInstall(), false, JSON.stringify(device));
+      });
+    }
+    withDevice(ctx, { ua: UA.ios27 }, (state) => {
+      solve(9);
+      state.settings.explorerMode = true;
+      assert.equal(sb.shouldAskAppInstall(), false, "nicht im Entdecker-Modus");
+    });
+  });
+
+  t.test("Als App: „Später“ fragt höchstens noch einmal, „Nein danke“ nie wieder", { tier: "fast" }, (ctx) => {
+    withDevice(ctx, { ua: UA.ios27 }, () => {
+      const today = sb.getLevelStatsDay();
+      solve(9);
+      sb.storeAppInstallChoice({ asks: 1, day: today, done: false });
+      assert.equal(sb.shouldAskAppInstall(), false, "nicht am selben Tag");
+      sb.storeAppInstallChoice({ asks: 1, day: today - 3, done: false });
+      assert.equal(sb.shouldAskAppInstall(), true);
+      sb.storeAppInstallChoice({ asks: 2, day: today - 90, done: false });
+      assert.equal(sb.shouldAskAppInstall(), false, "nie ein drittes Mal");
+      sb.storeAppInstallChoice({ asks: 1, day: today - 90, done: false });
+      sb.finishAppInstallPrompt();
+      assert.equal(sb.shouldAskAppInstall(), false);
+      assert.deepEqual({ ...sb.loadAppInstallChoice() }, { asks: 1, day: today - 90, done: true });
+    });
+  });
+
+  t.test("Als App: Die Schritte passen zu Browser und Speicher", { tier: "fast" }, (ctx) => {
+    withDevice(ctx, { ua: UA.ios27 }, () => assert.deepEqual(icons("ios"), ["menu", "add", "check", "phone"]));
+    withDevice(ctx, { ua: UA.ios26 }, () => assert.deepEqual(icons("ios"), ["more", "add", "check", "phone"]));
+    withDevice(ctx, { ua: UA.ios18 }, () => assert.deepEqual(icons("ios"), ["share", "add", "check", "phone"]));
+    withDevice(ctx, { ua: UA.iosChrome }, () => assert.deepEqual(icons("ios"), ["share", "add", "check", "phone"]));
+    withDevice(ctx, { ua: UA.iosInstagram }, () => assert.deepEqual(icons("ios"), ["browser"], "eingebettet zuerst in Safari öffnen"));
+    // Eigener Speicher: mit Fortschritt zuerst sichern und am Ende laden
+    withDevice(ctx, { ua: UA.ios27, practiced: true }, () => {
+      const steps = [...sb.getAppInstallSteps("ios")];
+      assert.equal(steps[0].backup, true);
+      assert.match(steps.at(-1).text, /Sicherung laden|Load backup/);
+    });
+    withDevice(ctx, { ua: UA.macSafari, practiced: true }, () => assert.deepEqual(icons("desktop"), ["save", "add", "check", "phone"]));
+    // Gemeinsamer Speicher: keine Sicherung nötig
+    withDevice(ctx, { ua: UA.android, practiced: true }, () => assert.deepEqual(icons("android"), ["dots", "add", "check"]));
+    withDevice(ctx, { ua: UA.windowsChrome, practiced: true }, () => assert.deepEqual(icons("desktop"), ["browser", "add"]));
+  });
+
+  t.test("Als App: Das Über-Fenster empfiehlt je Gerät den passenden Weg", { tier: "fast" }, (ctx) => {
+    const cases = [
+      [{ ua: UA.ios27 }, true, false], [{ ua: UA.android }, true, true], [{ ua: UA.windowsChrome }, true, true],
+      [{ ua: UA.ios27, standalone: true }, false, false], [{ ua: UA.android, standalone: true }, false, true],
+      [{ ua: UA.ios27, origin: "https://jbkstr.github.io" }, false, false], [{ ua: UA.android, origin: "https://jbkstr.github.io" }, false, true]
+    ];
+    for (const [device, guide, android] of cases) {
+      withDevice(ctx, device, () => {
+        const dom = ctx.dom();
+        const guideBtn = dom.el("guideStub");
+        const androidBtn = dom.el("androidStub");
+        const query = sb.document.querySelector;
+        sb.document.querySelector = (sel) => sel.includes("install-guide") ? guideBtn : sel.includes("get-app") ? androidBtn : null;
+        try {
+          sb.renderAboutInstallEntry();
+        } finally {
+          sb.document.querySelector = query;
+        }
+        const label = JSON.stringify(device);
+        assert.equal(!guideBtn.classList.contains("hidden"), guide, label);
+        assert.equal(!androidBtn.classList.contains("hidden"), android, label);
+        assert.equal(!dom.el("aboutInstallEntry").classList.contains("hidden"), guide || android, label);
+      });
+    }
+  });
+};

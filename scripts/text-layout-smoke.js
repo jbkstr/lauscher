@@ -915,6 +915,36 @@
     });
     modal("homework-start:assignment", "modals", "homeworkStartBackdrop", () => w.openHomeworkStartModal(homework));
 
+    // Lauscher als App: Geräte und Browser über ihre Kennung nachstellen
+    const appDevices = {
+      "iphone-27": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1",
+      "iphone-26": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+      "iphone-app": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 400.0",
+      android: "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+      desktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0"
+    };
+    for (const [device, ua] of Object.entries(appDevices)) {
+      for (const view of ["ask", "guide", "about"]) {
+        if (view === "ask" && !["iphone-27", "android"].includes(device)) continue;
+        if (view === "about" && ["iphone-26", "iphone-app"].includes(device)) continue;
+        let savedStats = null;
+        screens.push({ id: `app-install:${view}-${device}`, group: "modals",
+          async open() {
+            Object.defineProperty(w.navigator, "userAgent", { value: ua, configurable: true });
+            savedStats = B.state.profile.levelStats;
+            B.state.profile.levelStats = { ...savedStats, "interval:interval-melodic:1": [5, 31, 1, 1, 0] };
+            if (view === "about") w.openAboutModal();
+            else w.openAppInstallModal(view);
+            return modalRoots(d, view === "about" ? "aboutBackdrop" : "appInstallBackdrop");
+          },
+          cleanup() {
+            delete w.navigator.userAgent;
+            B.state.profile.levelStats = savedStats;
+            w.setModalVisibility(null);
+          } });
+      }
+    }
+
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).
     if (B.learningPaths.length) {

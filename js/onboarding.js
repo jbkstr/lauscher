@@ -741,6 +741,7 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
     if (typeof consumePendingHomeworkIfAny === "function") {
       consumePendingHomeworkIfAny();
     }
+    openPendingAppInstallGuide();
   }, exitDuration);
 }
 
@@ -880,6 +881,7 @@ function initStartupSplash() {
       return;
     }
 
+    openPendingAppInstallGuide();
     if (!splash) return;
 
     splash.classList.remove("splash-out");

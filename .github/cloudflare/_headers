@@ -3,5 +3,7 @@
 # Nur für HTML: Die Angabe schaltet auch die Komprimierung ab, Skripte und Klänge sollen klein bleiben.
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/android
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /*.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform

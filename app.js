@@ -1007,6 +1007,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   initLessonCard();
   initWebMove();
+  initAppInstall();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
   if (typeof initCrossTabProfileSync === "function") initCrossTabProfileSync();

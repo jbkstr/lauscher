@@ -1203,6 +1203,31 @@
   flex-shrink: 0;
 }
 
+/* Lauscher als App: der empfohlene Weg zuerst und farbig (js/app-install.js) */
+.about-install-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.44rem;
+}
+
+.about-install-entry.hidden {
+  display: none;
+}
+
+.about-install-entry .about-link-btn {
+  min-height: 52px;
+}
+
+.about-install-entry .about-link-btn.is-recommended {
+  background-color: var(--sage-soft);
+  border-color: var(--sage-strong);
+}
+
+.about-install-entry .is-recommended .about-link-sub,
+.about-install-entry .is-recommended .about-link-chevron {
+  color: inherit;
+}
+
 .about-placeholder-notice {
   margin-top: 0.65rem;
   margin-bottom: 0;
