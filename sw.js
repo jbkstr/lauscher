@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-3c0801dbcbe6";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-58e15d733dd8";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -194,7 +194,7 @@ const PRECACHE_KEYS = {
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=9a0c6cb4df47",
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
-  "./js/mascot-fx.js": "./js/mascot-fx.js?h=52f66102e9fc",
+  "./js/mascot-fx.js": "./js/mascot-fx.js?h=abfed631942b",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=aef81c12ca83",
   "./js/icons.js": "./js/icons.js?h=f90ff04c63e3",
   "./js/session-registry.js": "./js/session-registry.js?h=84e21c6355f4",
@@ -209,7 +209,7 @@ const PRECACHE_KEYS = {
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=368769c5512b",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=7bd4d3db6edb",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=398123b1eac0",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=97aeab2b1430",
@@ -339,9 +339,9 @@ const PRECACHE_KEYS = {
 // Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
 // Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.
 const RUNTIME_CACHE_KEYS = {
-  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=5812df50706d",
+  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=d65a6796ab3e",
   "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=dc22a0a6b254",
-  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=b27edfbea8e2",
+  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=5465d145483a",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
   "./samples/percussion-bundle.js": "./samples/percussion-bundle.js?h=330c2f47200a",
   "./samples/guitar-bundle.js": "./samples/guitar-bundle.js?h=6aedc8876231",

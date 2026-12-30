@@ -8,6 +8,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The icon in browser tabs and bookmarks is now a squircle, like the app icon, instead of a circle. The icon files have new names, so browsers load the current ear instead of keeping an older one.
 
 **Fixed**
+- Kept the stern sheet-music pose out of incorrect-answer feedback, moved the listening arcs clear of the ears on the tuning fork and metronome poses, and softened the steam above the Metal raccoon's mug.
 - Restored fur details and clean edges around the raccoon's tail, barrier, instrument case and guitar. The small listening pose in Metal now matches the larger one. The laughing pose with open arms appears when celebrating, never after a mistake.
 - Closed transparent gaps in the raccoon's sheet music, belly, hourglass, vest, eyebrow and book, and removed a stray fragment beside the studded wristband.
 

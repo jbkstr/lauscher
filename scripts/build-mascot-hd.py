@@ -399,11 +399,11 @@ def color_match(hd: Image.Image, ref: Image.Image = None, target=None) -> Image.
     return res
 
 
-def hd_placement(fig_w: int, fig_h: int, fill: float, ref: Image.Image):
+def hd_placement(fig_w: int, fig_h: int, fill: float, ref: Image.Image, ref_box=None):
     """Seitenlänge und Lage der Figur: wie die kleine Pose (Bestand ist unten bündig gesetzt),
     Mitte der Figur waagerecht und Unterkante gleich."""
     side = round(max(fig_w, fig_h) / fill)
-    rb = alpha_bbox(ref.getchannel("A"))
+    rb = ref_box or alpha_bbox(ref.getchannel("A"))
     cx = (rb[0] + rb[2]) / 2 / ref.width * side
     bottom = rb[3] / ref.height * side
     return side, clampi(round(cx - fig_w / 2), 0, side - fig_w), clampi(round(bottom - fig_h), 0, side - fig_h)
@@ -417,12 +417,15 @@ DETAIL_DIR = ROOT / "design" / "mascot-details"
 HD_DETAILS = json.loads((DETAIL_DIR / "colors.json").read_text(encoding="utf-8"))
 
 
-def finish_hd_colors(image: Image.Image, ref: Image.Image, name: str, source: Path) -> Image.Image:
-    info = HD_DETAILS.get(name)
-    if not info or not source or hashlib.sha256(source.read_bytes()).hexdigest()[:16] != info["source"]:
+def finish_hd_colors(image: Image.Image, ref: Image.Image, name: str, info) -> Image.Image:
+    if not info:
         return color_match(image, ref)
     result = color_match(image, ref, target=(info["ear"], info["fur"]))
     with Image.open(DETAIL_DIR / f"{name}.png") as detail:
+        # Beim Tassendampf auch den losen Rest im Alphakanal des Ausschnitts ersetzen.
+        if "replace_rgba_at" in info:
+            result.paste(detail, tuple(info["replace_rgba_at"]))
+            return result
         # Nur die Farbe mischen, sämtliche Freistellungen beibehalten.
         result.paste(detail, mask=detail.getchannel("A"))
         result.putalpha(image.getchannel("A"))
@@ -431,24 +434,30 @@ def finish_hd_colors(image: Image.Image, ref: Image.Image, name: str, source: Pa
 
 def render_hd(im: Image.Image, fill: float, ref: Image.Image, size: int = HD_SIZE, quality: int = WEBP_QUALITY,
               name: str = "", source: Path = None) -> bytes:
+    info = HD_DETAILS.get(name) if size == HD_SIZE else None
+    if info and (not source or hashlib.sha256(source.read_bytes()).hexdigest()[:16] != info["source"]):
+        info = None
+    # Der entfernte Dampf bestimmte den rechten Rand des Kleinbilds. HD soll nicht verrutschen.
+    ref_box = info.get("ref_box") if info else None
+
     def hole_is_background(center, bbox):
-        side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref)
+        side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref, ref_box)
         sc = ref.width / side
         return ref_alpha_at(ref, (center[0] - bbox[0] + x) * sc, (center[1] - bbox[1] + y) * sc) < 128
 
     def background_points(bbox):
-        side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref)
+        side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref, ref_box)
         return [(px / 100 * side - x + bbox[0], py / 100 * side - y + bbox[1]) for px, py, *_ in BACKGROUND_HOLES.get(name, ())]
 
     alpha = cutout(im, hole_is_background, background_points, name)
     rgba = im.copy()
     rgba.putalpha(alpha)
     fig = rgba.crop(alpha_bbox(alpha))
-    side, x, y = hd_placement(fig.width, fig.height, fill, ref)
+    side, x, y = hd_placement(fig.width, fig.height, fill, ref, ref_box)
     canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     canvas.paste(fig, (x, y), fig)
     image = canvas.resize((size, size), Image.LANCZOS)
-    small = finish_hd_colors(image, ref, name, source) if size == HD_SIZE else color_match(image, ref)
+    small = finish_hd_colors(image, ref, name, info)
     buf = io.BytesIO()
     small.save(buf, "WEBP", quality=quality, method=6)
     return buf.getvalue()

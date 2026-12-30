@@ -114,6 +114,41 @@ module.exports = (t) => {
     }
   });
 
+  runTest("Notenrolle bleibt beim Grübeln, entfällt aber bei Fehlern – auch beim Wechsel derselben Stimmung", () => {
+    for (const hd of [false, true]) {
+      const ctx = loadMascotPools();
+      vm.runInContext(fs.readFileSync(path.join(ROOT, "js/themes-mascot.js"), "utf8"), ctx);
+      // Vor dem Nachladen verwendet auch die Bühne das Kleinbild.
+      if (!hd) {
+        ctx.LAUSCHER_MASCOT_HD_VARIANTS = undefined;
+        ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS = undefined;
+      }
+      let wrong = false;
+      ctx.document = { getElementById: id => id === "centralStageCard"
+        ? { classList: { contains: cls => wrong && cls === "stage-wrong" } } : null };
+      const pool = (hd ? ctx.LAUSCHER_MASCOT_HD_VARIANTS : ctx.LAUSCHER_MASCOT_VARIANTS).thinking;
+      const stern = pool[hd ? 7 : 8];
+      const draw = (slot, keepIfSameMood = false) => ctx.getMascotAssetUri("thinking", { slot, keepIfSameMood });
+      const cycle = (slot, size) => new Set(Array.from({ length: size }, () => draw(slot)));
+      assert.deepEqual(cycle("stage", pool.length), new Set(pool));
+      assert.ok(pool.some(() => draw("stage") === stern));
+      assert.ok(draw("stage", true) === stern);
+      wrong = true;
+      const next = draw("stage", true);
+      assert.ok(next !== stern && next === draw("stage", true));
+      const allowed = new Set(pool.filter(uri => uri !== stern));
+      const rest = cycle("stage", allowed.size - 1);
+      rest.add(next);
+      assert.deepEqual(rest, allowed);
+      assert.deepEqual(cycle("welcomeFirstSound", allowed.size), allowed);
+      assert.deepEqual(cycle("tutorial", ctx.LAUSCHER_MASCOT_VARIANTS.thinking.length - 1),
+        new Set(ctx.LAUSCHER_MASCOT_VARIANTS.thinking.filter((_, i) => i !== 8)));
+      ctx.state = { settings: { theme: "metal" } };
+      const metal = (hd ? ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS : ctx.LAUSCHER_MASCOT_METAL_VARIANTS).thinking;
+      assert.deepEqual(cycle("stage", metal.length), new Set(metal));
+    }
+  });
+
   runTest("Maskottchen-Effekte: jede Lausch- & Frage-Pose hat einen Anker (js/mascot-fx.js)", () => {
     const ctx = loadMascotPools();
     const anchors = ctx.MASCOT_FX_ANCHORS;

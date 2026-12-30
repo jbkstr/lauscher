@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Codex · [PR #215](https://github.com/jbkstr/lauscher/pull/215) · `codex/lauschebaer-kritische-bildfehler` · 17 Korrekturen an Freistellung, Fell, Requisiten und Posenwahl. Die unabhängige Sichtprüfung steht noch aus.
+Codex · `codex/lauschebaer-kritische-bildfehler` · Strenge Notenrolle bei Fehlern ausgenommen, zwei Lauschbögen versetzt und losen Dampf an der Metal-Tasse entfernt. Sichtprüfung auf Hell und Dunkel abgeschlossen. Freigabe steht aus.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
