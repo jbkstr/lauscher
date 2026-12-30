@@ -895,6 +895,16 @@
     modal("settings-share:receive", "modals", "settingsReceiveBackdrop", () => w.openSettingsReceiveModal(sharedSettings, { fromUrl: true }));
 
     modal("homework-share:assignment", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(homework));
+    const lessonCard = { homework: w.sanitizeHomeworkPayload({ ...homework, title: "J. S. Bach, BWV 846" }), done: 10, firstTry: 6, tricky: [
+      { scope: "interval-melodic", keys: ["M3", "P4"], count: 2 }, { scope: "interval-melodic", keys: ["m2", "M2"], count: 1 }] };
+    modal("lesson-card:summary", "modals", "dailyRoundBackdrop", () => {
+      w.openDailyRoundSummary({ kind: "mix", mixTitle: w.tr("Hausaufgabe", "Homework"), homework, completed: true, done: 10, firstTry: 6, lessonCard });
+    });
+    modal("lesson-card:saved", "modals", "lessonCardBackdrop", () => {
+      w.storeLessonCard(lessonCard);
+      w.openLessonCard();
+      w.storeLessonCard(null);
+    });
     modal("homework-start:assignment", "modals", "homeworkStartBackdrop", () => w.openHomeworkStartModal(homework));
 
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).

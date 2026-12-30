@@ -1043,7 +1043,8 @@ function openDailyRoundSummary(summary) {
   let details = [];
   if (isMix) {
     highlight = DAILY_ROUND_HIGHLIGHTS_ENABLED && hintsOn ? (summary.highlight || "") : "";
-    details = [...(highlight ? summary.moreHighlights || [] : []), ...(summary.notes || [])];
+    // Übung, Umfang und Trefferzahl stehen nach einer Hausaufgabe auf der Karte „Für deine Stunde“
+    details = [...(highlight ? summary.moreHighlights || [] : []), ...(summary.lessonCard ? [] : summary.notes || [])];
   } else {
     const lines = hintsOn ? (summary.notes || []) : [];
     highlight = DAILY_ROUND_HIGHLIGHTS_ENABLED ? (lines[0] || "") : "";
@@ -1055,7 +1056,11 @@ function openDailyRoundSummary(summary) {
     encore.classList.toggle("hidden", !MUSICAL_ENCORE_ENABLED || !summary.hasEncore);
     encore.textContent = getEncoreLabel(summary.encoreTopic || "majorMinor");
   }
-  if (headline) headline.textContent = highlight || tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done });
+  renderLessonCardInSummary(summary.lessonCard);
+  if (headline) {
+    headline.textContent = highlight || (summary.lessonCard ? "" : tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done }));
+    headline.classList.toggle("hidden", !headline.textContent);
+  }
   // Gesamtstand über alle Teile: Die Hinweise unten loben nur einzelne Teile ohne Fehlversuch
   // („Aufwärmen: alles auf Anhieb richtig“) – ohne diese Zeile wirkte das, als wäre alles fehlerfrei gewesen.
   const firstTryEl = document.getElementById("dailyRoundSummaryFirstTry");
@@ -1067,7 +1072,7 @@ function openDailyRoundSummary(summary) {
           done: summary.done
         })
       : "";
-    firstTryEl.classList.toggle("hidden", !hasFirstTry);
+    firstTryEl.classList.toggle("hidden", !hasFirstTry || Boolean(summary.lessonCard));
   }
   const notes = document.getElementById("dailyRoundSummaryNotes");
   if (notes) {

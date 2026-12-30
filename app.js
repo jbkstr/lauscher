@@ -993,6 +993,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const homeworkStartModal = document.getElementById("homeworkStartBackdrop");
   const explorerPinModal = document.getElementById("explorerPinBackdrop");
   if (typeof initHomeworkControls === "function") initHomeworkControls();
+  initLessonCard();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
   if (typeof initCrossTabProfileSync === "function") initCrossTabProfileSync();

@@ -579,6 +579,148 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Karte „Für deine Stunde“: sammelt nur in der Hausaufgabe, nennt Verwechslungen und lässt Gelerntes weg", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    ["setModalVisibility", "clearHomeworkUrlHash", "switchView", "playSequence", "prepareAudioNonBlocking", "replaceAppHistory", "showAppToast"].forEach(name => { sb[name] = () => {}; });
+    const summaries = [];
+    sb.finishRoundWithMusic = (_r, summary) => { summaries.push(summary); };
+    const scope = "interval-melodic";
+    const answer = (key, wrong = []) => {
+      const ex = { type: scope, practiceMixTask: true, reviewScope: scope, reviewKey: key, hadWrongAttempt: wrong.length > 0 };
+      wrong.forEach(chosen => sb.noteSessionReviewAnswer(ex, false, chosen));
+      sb.noteSessionReviewAnswer(ex, true);
+      sb.notePracticeMixSolved(ex);
+    };
+    const run = (hash, play) => {
+      assert.strictEqual(sb.applyHomeworkConfigAndLaunch(sb.parseHomeworkHash(hash)), true);
+      play();
+      sb.completePracticeMix();
+      return plain(summaries.at(-1).lessonCard);
+    };
+    try {
+      const card = run("#hw=m=interval-melodic&l=6&n=8", () => {
+        answer("M3", ["P4", "P5"]); // nur der erste Versuch zählt
+        answer("P4", ["M3"]);       // andere Richtung, dasselbe Paar
+        answer("M2", ["m2"]);
+        answer("M2");
+        answer("M2");               // sitzt wieder
+        answer("P5", ["P8"]);
+        answer("P5");
+        answer("P5", [null]);       // Fehler ohne gewählte Antwort: das Paar steht schon da
+      });
+      assert.strictEqual(card.done, 8);
+      assert.strictEqual(card.firstTry, 3);
+      assert.deepStrictEqual(card.tricky, [{ scope, keys: ["M3", "P4"], count: 2 }, { scope, keys: ["P5", "P8"], count: 1 }]);
+      const html = sb.buildLessonCardHtml(card);
+      const label = key => sb.getLocalizedIntervalDef(key).label;
+      assert.ok(html.includes(`<li>${label("M3")} ↔ ${label("P4")} · 2×</li>`), html);
+      assert.match(html, /Auf Anhieb richtig: 3 von 8/);
+      assert.match(html, /8 Aufgaben/);
+
+      // Alles richtig: kein Abschnitt „Noch knifflig“
+      assert.ok(!sb.buildLessonCardHtml(run("#hw=m=interval-melodic&l=2&n=2", () => { answer("M2"); answer("m2"); })).includes("Noch knifflig"));
+
+      // Notenlesen: gelesene Note mit Oktave, auch nach „Überspringen“
+      const staff = run("#hw=m=notation-treble&l=1&n=1", () => {
+        const ex = { type: "notation-treble", level: 1, practiceMixTask: true, hadWrongAttempt: true };
+        const item = sb.getNotationNoteFromStaffStep("treble", 4);
+        sb.noteNotationReviewAnswer(ex, item, false);
+        sb.noteNotationReviewAnswer(ex, item, true);
+        sb.countPracticeMixTask(ex, { solved: true, forceStaffNotation: true });
+      });
+      assert.strictEqual(staff.tricky.length, 1);
+      assert.ok(sb.buildLessonCardHtml(staff).includes(`<li>${sb.escapeHtml(sb.getNotationNoteFromStaffStep("treble", 4).octaveName)}</li>`));
+
+      // Ohne Fortschrittshinweise keine kniffligen Paare, die Trefferzahl bleibt
+      state.profile.showProgressHints = false;
+      const quiet = run("#hw=m=interval-melodic&l=2&n=1", () => answer("M2", ["m2"]));
+      assert.deepStrictEqual(quiet.tricky, []);
+      assert.strictEqual(quiet.firstTry, 0);
+      state.profile.showProgressHints = true;
+
+      // Eigener Übe-Mix und abgebrochene Hausaufgabe: keine Karte
+      sb.startPracticeMix({ title: "Mix", steps: [{ mode: scope, level: 2, limitType: "tasks", limitValue: 1 }] });
+      answer("M2", ["m2"]);
+      assert.strictEqual(state.practiceMix.lessonLog, undefined);
+      sb.completePracticeMix();
+      assert.strictEqual(summaries.at(-1).lessonCard, null);
+      sb.applyHomeworkConfigAndLaunch(sb.parseHomeworkHash("#hw=m=interval-melodic&l=2&n=5"));
+      answer("M2");
+      assert.strictEqual(sb.buildPracticeMixSummary(state.practiceMix, { completed: false }).lessonCard, null);
+    } finally {
+      state.practiceMix = null;
+    }
+  });
+
+  t.test("Karte „Für deine Stunde“: bleibt nur auf Wunsch, eine je Gerät, ohne Datum und nicht in der Sicherung", { tier: "fast" }, (ctx) => {
+    const KEY = getLex("LESSON_CARD_STORAGE_KEY");
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const toasts = [];
+    sb.setModalVisibility = () => {};
+    sb.showAppToast = (msg, kind) => { toasts.push([msg, kind]); };
+    let undo = null;
+    sb.showUndoToast = (_msg, fn) => { undo = fn; };
+    const make = (title) => sb.sanitizeLessonCard({
+      homework: { mode: "interval-melodic", level: 2, limitType: "tasks", limitValue: 10, title },
+      done: 10, firstTry: 7, tricky: [{ scope: "interval-melodic", keys: ["M2", "m2"], count: 1 }]
+    });
+    const show = (lessonCard) => sb.openDailyRoundSummary({ kind: "mix", mixTitle: "Hausaufgabe", homework: lessonCard.homework, completed: true, done: 10, firstTry: 7, notes: ["Intervalle: 10 Aufgaben"], lessonCard });
+    const hidden = id => dom.el(id).classList.contains("hidden");
+    const title = () => sb.loadLessonCard()?.homework.title;
+    try {
+      sb.clearLessonCard();
+      const evil = "<img src=x onerror=1>";
+      show(make(evil));
+      assert.strictEqual(sb.localStorage.getItem(KEY), null, "ohne Tipp wird nichts gespeichert");
+      assert.ok(!hidden("lessonSummary") && hidden("dailyRoundSummaryFirstTry") && hidden("dailyRoundSummaryNotes") && hidden("homeLessonRow"));
+      assert.ok(!dom.el("lessonSummaryCard").innerHTML.includes("<img"));
+      sb.toggleLessonCardSaved();
+      assert.strictEqual(title(), evil);
+      assert.strictEqual(dom.el("lessonSaveBtn").getAttribute("aria-pressed"), "true");
+      assert.ok(!hidden("homeLessonRow"));
+      assert.deepStrictEqual(Object.keys(JSON.parse(sb.localStorage.getItem(KEY))).sort(), ["done", "firstTry", "homework", "tricky"], "weder Datum noch Übezeit");
+      assert.ok(!JSON.stringify(state.profile).includes("onerror"), "nicht im Profil und damit nicht in der Sicherung");
+
+      // Die nächste Karte ersetzt sie, beides lässt sich zurücknehmen
+      show(make("B"));
+      sb.toggleLessonCardSaved();
+      assert.strictEqual(title(), "B");
+      sb.toggleLessonCardSaved();
+      assert.strictEqual(title(), evil);
+      sb.toggleLessonCardSaved();
+      undo();
+      assert.strictEqual(title(), evil);
+      assert.strictEqual(dom.el("lessonSaveBtn").getAttribute("aria-pressed"), "false");
+
+      // Löschen mit „Rückgängig“, Reset endgültig
+      sb.deleteLessonCard();
+      assert.strictEqual(sb.loadLessonCard(), null);
+      assert.ok(hidden("homeLessonRow"));
+      undo();
+      assert.strictEqual(title(), evil);
+      sb.clearLessonCard();
+      assert.strictEqual(sb.localStorage.getItem(KEY), null);
+
+      // Tagesrunde und eigener Mix: gewohnter Rückblick
+      sb.openDailyRoundSummary({ completed: true, done: 6, firstTry: 5, notes: [] });
+      assert.ok(hidden("lessonSummary") && !hidden("dailyRoundSummaryFirstTry") && !hidden("dailyRoundSummaryHeadline"));
+
+      // Unlesbares fällt weg
+      const ok = plain(make("ok"));
+      for (const bad of ["{", "null", "[]", "5", JSON.stringify({ ...ok, homework: null }), JSON.stringify({ ...ok, firstTry: 11 }), JSON.stringify({ ...ok, done: "10" }),
+        JSON.stringify({ ...ok, homework: { mode: "interval-melodic", level: 2 } })]) {
+        sb.localStorage.setItem(KEY, bad);
+        assert.strictEqual(sb.loadLessonCard(), null, bad);
+      }
+      sb.localStorage.setItem(KEY, JSON.stringify({ ...ok, tricky: [null, { scope: "__proto__", keys: ["x"], count: 1 }, { scope: "a", keys: ["b", "c", "d"], count: 1 }] }));
+      assert.ok(!sb.buildLessonCardHtml(sb.loadLessonCard()).includes("Noch knifflig"));
+    } finally {
+      sb.clearLessonCard();
+    }
+  });
+
   t.test("Erster Start mit Hausaufgabe: Aufgabe gleich nach der Sprache, der Rest der Einführung beim nächsten Start", { tier: "fast" }, (ctx) => {
     const wizard = getLex("_welcomeOnboardingState"); // const-Objekt: Felder von Hand zurücksetzen
     const saved = { ...wizard };

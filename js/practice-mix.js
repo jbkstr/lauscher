@@ -797,6 +797,7 @@ function buildPracticeMixSummary(r, { completed }) {
     mixId: r.mixId,
     mixTitle: r.mixTitle,
     homework: r.homework || null,
+    lessonCard: completed ? buildLessonCard(r) : null, // Karte „Für deine Stunde“ (js/lesson-card.js)
     returnView: r.returnView || "home",
     completed,
     done: r.done,

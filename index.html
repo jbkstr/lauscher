@@ -751,6 +751,16 @@
           <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
 
+        <!-- Für deine Stunde: gemerkte Karte nach einer Hausaufgabe (js/lesson-card.js) -->
+        <button id="homeLessonRow" type="button" class="home-daily-row hidden">
+          <span class="home-daily-icon" aria-hidden="true"><svg data-icon="lesson-card"></svg></span>
+          <span class="home-daily-text">
+            <span class="home-daily-title" data-i18n="lessonCard.title">Für deine Stunde</span>
+            <span id="homeLessonSub" class="home-daily-sub"></span>
+          </span>
+          <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+        </button>
+
         <!-- Gerade knifflig: stärkstes Verwechslungs-Paar, startet den Vergleichs-Drill (js/practice-insights.js), für Dur/Moll und Quarte/Quinte zuerst die Hörhilfe -->
         <button id="homeTrickyHint" type="button" class="home-tricky-row hidden">
           <span class="home-tricky-text">
@@ -4370,6 +4380,23 @@
     </div>
   </div>
 
+  <!-- Eigenständiges Modal: gemerkte Karte für die nächste Stunde (js/lesson-card.js) -->
+  <div id="lessonCardBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="lessonCardHeading">
+    <div class="modal-dialog homework-modal-dialog homework-start-dialog">
+      <div class="modal-header">
+        <h3 id="lessonCardHeading" data-i18n="lessonCard.title">Für deine Stunde</h3>
+        <button id="closeLessonCardBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body homework-modal-body homework-start-body">
+        <div id="lessonCardContent" class="homework-summary-card is-centered"></div>
+        <p class="lesson-card-hint" data-i18n="lessonCard.keepHint">Die Karte bleibt nur auf diesem Gerät, bis du sie löschst.</p>
+        <div class="homework-start-actions">
+          <button id="deleteLessonCardBtn" type="button" class="btn-secondary-action" data-i18n="lessonCard.deleteBtn">Karte löschen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Eigenständiges Modal: Hausaufgaben-Startkarte für Schülerinnen -->
   <div id="homeworkStartBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="homeworkStartHeading">
     <div class="modal-dialog homework-modal-dialog homework-start-dialog">
@@ -4572,6 +4599,13 @@
           <p id="dailyRoundSummaryFirstTry" class="daily-round-first-try hidden"></p>
           <button type="button" id="dailyRoundEncoreBtn" class="btn-secondary-action hidden"></button>
           <ul id="dailyRoundSummaryNotes" class="daily-round-notes"></ul>
+          <!-- Nach einer Hausaufgabe: Karte für die nächste Stunde (js/lesson-card.js) -->
+          <section id="lessonSummary" class="lesson-summary hidden" aria-labelledby="lessonSummaryTitle">
+            <h4 id="lessonSummaryTitle" class="lesson-summary-title" data-i18n="lessonCard.title">Für deine Stunde</h4>
+            <div id="lessonSummaryCard" class="homework-summary-card is-centered"></div>
+            <button id="lessonSaveBtn" type="button" class="btn-secondary-action" aria-pressed="false" aria-describedby="lessonSaveHint" data-i18n="lessonCard.saveBtn">Für die Stunde merken</button>
+            <p id="lessonSaveHint" class="lesson-card-hint" data-i18n="lessonCard.saveHint">Zum Zeigen in der nächsten Stunde. Die Karte bleibt nur auf diesem Gerät.</p>
+          </section>
           <div id="dailyRoundWeekWrap" class="daily-round-week-wrap">
             <span class="account-label" data-i18n="dailyRound.weekLabel">Deine Woche</span>
             <ol id="dailyRoundWeek" class="daily-round-week"></ol>
@@ -5471,6 +5505,7 @@
   <script src="js/home-return.js"></script>
   <script src="js/android-widgets.js"></script>
   <script src="js/homework.js"></script>
+  <script src="js/lesson-card.js"></script>
   <script src="js/explorer.js"></script>
   <script src="js/settings-share.js"></script>
   <script src="js/knowledge-bridge.js"></script>

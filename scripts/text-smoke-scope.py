@@ -54,6 +54,7 @@ JS_GROUPS = {
     "learning-paths": ["paths", "welcome", "main", "account"],
     "path-marks": ["modals", "paths"],
     "homework": ["modals"],
+    "lesson-card": ["modals", "main"],
     "settings-share": ["settings", "modals", "welcome"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],
