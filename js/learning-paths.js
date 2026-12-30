@@ -1335,15 +1335,75 @@ function shouldOfferPathDayEnd() {
     && getNodeMasteryProgress(stats).remaining === 0;
 }
 
+// ---------- NACHHÖREN: nach dem Üben dieselben Klänge mit „Nur hören“ weiterlaufen lassen ----------
+
+const PATH_AFTER_LISTENING_ENABLED = true;
+// So lange wie an diesem Schritt geübt, gerundet auf Minuten. Pausen zwischen zwei Aufgaben zählen nur bis zur Obergrenze.
+const PATH_AFTER_LISTENING_MIN_MINUTES = 3;
+const PATH_AFTER_LISTENING_MAX_MINUTES = 10;
+const PATH_AFTER_LISTENING_MAX_GAP_MS = 45000;
+
+/** Übezeit am laufenden Schritt, nur im Arbeitsspeicher und unabhängig von der freiwilligen Übungsstatistik */
+function notePathPracticeTime(nodeKey, now = Date.now()) {
+  const last = state.pathPracticeTime;
+  state.pathPracticeTime = last?.stepKey === nodeKey
+    ? { stepKey: nodeKey, ms: last.ms + Math.min(Math.max(0, now - last.at), PATH_AFTER_LISTENING_MAX_GAP_MS), at: now }
+    : { stepKey: nodeKey, ms: 0, at: now };
+}
+
+function getPathAfterListeningMinutes() {
+  const practiced = state.pathPracticeTime;
+  const ms = practiced && practiced.stepKey === state.learningPathRun?.stepKey ? practiced.ms : 0;
+  return Math.min(PATH_AFTER_LISTENING_MAX_MINUTES, Math.max(PATH_AFTER_LISTENING_MIN_MINUTES, Math.round(ms / 60000)));
+}
+
+function canOfferPathAfterListening() {
+  return PATH_AFTER_LISTENING_ENABLED && !state.pathDayEnd?.listened && !isListenOnlyUnavailable();
+}
+
+function startPathAfterListening(minutes) {
+  setListenOnlyMode(true);
+  if (state.listenOnly?.active) state.pathAfterListening = { endsAt: Date.now() + minutes * 60000 };
+}
+
+/** Vor jeder neuen Aufgabe in „Nur hören“: Ist die Zeit um, endet das Nachhören hier, nie mitten in einem Klang. */
+function finishPathAfterListeningIfDue() {
+  if (!state.pathAfterListening || Date.now() < state.pathAfterListening.endsAt) return false;
+  setListenOnlyMode(false);
+  if (getOpenModalName() || !getCurrentLearningPathRunEntry()) {
+    showAppToast(tr("Nachhören ist fertig.", "You’ve finished listening."), "success");
+    return true;
+  }
+  state.pathDayEnd = { ex: state.currentExercise, resume: false, listened: true };
+  renderPathDayEnd();
+  setModalVisibility("pathDayEnd");
+  pushAppHistory("pathDayEnd");
+  return true;
+}
+
 function renderPathDayEnd() {
+  const listened = Boolean(state.pathDayEnd?.listened);
+  const canListen = canOfferPathAfterListening();
   rotateMascotSlot("pathDayEndMascot", "happy", { slot: "break", animate: false });
-  document.getElementById("pathDayEndTitle").textContent = state.learningPathRun?.stepKey === `chord-arp-up:${CHORD_ENTRY_LEVEL}`
-    ? tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!")
-    : tr("Bravo!", "Great job!");
+  document.getElementById("pathDayEndTitle").textContent = listened
+    ? tr("Fertig nachgehört!", "Listening finished!")
+    : state.learningPathRun?.stepKey === `chord-arp-up:${CHORD_ENTRY_LEVEL}`
+      ? tr("Dur und Moll gut erkannt!", "You recognized major and minor chords!")
+      : tr("Bravo!", "Great job!");
   document.getElementById("pathDayEndBody").textContent = tr(
     "Für das Häkchen fehlt dir noch ein zweiter Übungstag.",
     "You need a second day of practice to earn the checkmark."
   );
+  const listenHint = document.getElementById("pathDayEndListenHint");
+  listenHint.classList.toggle("hidden", !canListen);
+  listenHint.textContent = canListen ? tf(
+    "Tipp: Lass dieselben Klänge noch {n} Minuten nebenbei laufen. Du musst nichts antworten, es endet von selbst.",
+    "Tip: Let the same sounds play in the background for {n} more minutes. No need to answer, it stops by itself.",
+    { n: getPathAfterListeningMinutes() }
+  ) : "";
+  const listenBtn = document.getElementById("pathDayEndListen");
+  listenBtn.classList.toggle("hidden", !canListen);
+  listenBtn.textContent = tr("Noch nachhören", "Listen a little longer");
   document.getElementById("pathDayEndHome").textContent = tr("Für heute fertig", "Done for today");
   document.getElementById("pathDayEndPath").textContent = tr("Etwas anderes üben", "Practice something else");
   document.getElementById("pathDayEndContinue").textContent = tr("Weiterüben", "Keep practicing");
@@ -1377,6 +1437,12 @@ function choosePathDayEnd(target) {
     closeActiveModal();
     return;
   }
+  if (target === "listen") {
+    prepareAudioNonBlocking();
+    state.pathDayEnd.listenMinutes = getPathAfterListeningMinutes();
+    closeActiveModal();
+    return;
+  }
   state.pathDayEnd = null;
   setModalVisibility(null);
   switchView(target, { skipHistoryPush: true });
@@ -1390,11 +1456,12 @@ function resumeAfterPathDayEnd() {
   if (pending) resumeExerciseAfterDialog(pending);
 }
 
-/** Nächste Aufgabe nach einem Fenster, das den Aufgabenwechsel angehalten hat ({ ex, resume }). */
+/** Nächste Aufgabe nach einem Fenster, das den Aufgabenwechsel angehalten hat ({ ex, resume, listenMinutes? }). */
 function resumeExerciseAfterDialog(pending) {
   if (state.currentView !== "exercise" || state.currentExercise !== pending.ex) return;
   generateExercise();
-  if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playNextExercise();
+  if (pending.listenMinutes) startPathAfterListening(pending.listenMinutes);
+  else if (pending.resume && (state.settings.autoNextAfterCorrect || state.settings.loop)) playNextExercise();
   // Die Antworttasten wurden neu aufgebaut. Gehaltenes Enter darf keine davon auslösen.
   focusViewStart(document.getElementById("centralStageCard"));
 }
@@ -1405,6 +1472,7 @@ function resumeExerciseAfterDialog(pending) {
  * wenn es nicht schon die Bühne sagt (isOnStage, js/stage-moments.js).
  */
 function noteLearningPathNodeResult(nodeKey, wasMastered, mastered, isOnStage = false) {
+  notePathPracticeTime(nodeKey);
   if (!mastered || wasMastered) return;
   const hit = getCurrentLearningPathRunEntry();
   if (!hit || getLearningPathStepKey(hit.entry.step) !== nodeKey) return;
@@ -1880,6 +1948,7 @@ function refreshLearningPathSurfaces() {
 function initLearningPaths() {
   initPathMarks();
   document.getElementById("pathDayEndHome")?.addEventListener("click", () => choosePathDayEnd("home"));
+  document.getElementById("pathDayEndListen")?.addEventListener("click", () => choosePathDayEnd("listen"));
   document.getElementById("pathDayEndPath")?.addEventListener("click", () => choosePathDayEnd("path-detail"));
   document.getElementById("pathDayEndContinue")?.addEventListener("click", () => choosePathDayEnd("continue"));
   document.getElementById("homePathRow")?.addEventListener("click", () => {

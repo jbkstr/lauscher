@@ -653,6 +653,13 @@
       B.state.learningPathRun = run;
       w.setModalVisibility("pathDayEnd");
     });
+    modal("paths:day-end-listened", "modals", "pathDayEndBackdrop", () => {
+      const { pathDayEnd } = B.state;
+      B.state.pathDayEnd = { ex: null, resume: false, listened: true };
+      w.renderPathDayEnd();
+      B.state.pathDayEnd = pathDayEnd;
+      w.setModalVisibility("pathDayEnd");
+    });
     // „So bekommst du Häkchen“ (js/path-marks.js), in einem Pfad mit Prüfungen und Artikeln
     modal("paths:marks", "modals", "pathMarksBackdrop", () => {
       const viewed = B.state.learningPathViewId;

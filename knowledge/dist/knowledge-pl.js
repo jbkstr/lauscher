@@ -2491,6 +2491,7 @@ const KNOWLEDGE_ARTICLES_PL = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Powtórki rozłożone w czasie:</strong> Hermann Ebbinghaus opisał krzywą zapominania już w XIX wieku. Od tamtej pory badania nad pamięcią wciąż to potwierdzają: to, co powtarzamy w rosnących odstępach, pamiętamy znacznie dłużej niż to, czego uczymy się na jeden raz.</li>
           <li><strong>Przypominanie zamiast ponownego słuchania:</strong> Każda powtórka to mały test. Aktywne przypominanie wzmacnia ślad w pamięci bardziej niż samo ponowne słuchanie.</li>
+          <li><strong>Potem słuchaj dalej w tle:</strong> Najlepiej działa prawdopodobnie jedno i drugie razem. Po ćwiczeniu włącz „Tylko słuchaj” i niech te same dźwięki pobrzmią jeszcze kilka minut, gdy zajmujesz się czymś innym.</li>
           <li><strong>Kontrast wyostrza słuch:</strong> Słuchanie podobnych dźwięków tuż obok siebie uczy twoje ucho właśnie tej różnicy, która ma znaczenie.</li>
         </ul>
 

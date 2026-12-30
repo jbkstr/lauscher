@@ -2487,6 +2487,7 @@ const KNOWLEDGE_ARTICLES_TR = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Aralıklı tekrar:</strong> Hermann Ebbinghaus unutma eğrisini daha 19. yüzyılda tanımladı. Bellek araştırmaları o zamandan beri bunu defalarca doğruluyor: giderek artan aralıklarla tekrarlanan şey, tek seferde çalışılandan çok daha uzun süre akılda kalır.</li>
           <li><strong>Yeniden dinlemek yerine hatırlamak:</strong> Her tekrar küçük bir sınavdır. Aktif olarak hatırlamak, bellekteki izi yalnızca yeniden dinlemekten daha çok güçlendirir.</li>
+          <li><strong>Ardından arka planda dinlemeye devam etmek:</strong> İkisi birlikte muhtemelen en iyi sonucu verir. Çalıştıktan sonra “Sadece Dinle”yi aç ve sen başka bir şey yaparken aynı sesler birkaç dakika daha çalsın.</li>
           <li><strong>Karşıtlık kulağı keskinleştirir:</strong> Benzer sesleri yan yana duymak, kulağına tam da önemli olan farkı öğretir.</li>
         </ul>
 

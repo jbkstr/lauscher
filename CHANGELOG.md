@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- “Listen a little longer” after your first day of practice in a learning path: Lauscher lets the same sounds play on in Listen Only for as long as you practiced (3 to 10 minutes) and stops by itself. Nothing is scored. “Why Do My Mistakes Keep Coming Back?” now suggests the same for any exercise.
+
 **Improved**
 - *Midnight Jazz* is now the first bonus theme, unlocked with 5 milestones, and *Concert Hall* follows with 10. If you already have Concert Hall, you keep it.
 - *Concert Hall* has a new look: velvet curtain folds behind your exercises, burgundy and gold, and spotlights that grow brighter while music plays. Dark mode is a gala evening in red velvet, light mode a matinee in champagne. When you unlock it, the curtain opens and a spotlight falls on a grand piano.

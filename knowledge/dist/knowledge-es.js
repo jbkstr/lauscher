@@ -2487,6 +2487,7 @@ const KNOWLEDGE_ARTICLES_ES = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Repetición espaciada:</strong> Hermann Ebbinghaus ya describió la curva del olvido en el siglo XIX. Desde entonces, la investigación sobre la memoria lo confirma una y otra vez: lo que repetimos con pausas crecientes lo retenemos mucho más tiempo que lo que estudiamos de un tirón.</li>
           <li><strong>Recordar en vez de volver a escuchar:</strong> Cada repetición es una pequeña prueba. Recordar activamente refuerza la huella en la memoria más que volver a oír algo.</li>
+          <li><strong>Después, seguir escuchando de fondo:</strong> Lo que mejor funciona es probablemente combinar ambas cosas. Después de practicar, activa «Solo escuchar» y deja sonar los mismos sonidos unos minutos más mientras haces otra cosa.</li>
           <li><strong>El contraste afina el oído:</strong> Escuchar sonidos parecidos uno junto al otro enseña a tu oído justo la diferencia que importa.</li>
         </ul>
 
