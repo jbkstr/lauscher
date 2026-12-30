@@ -13,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - If “Major or minor” is still mostly guesswork after 20 tasks (fewer than 15 right on the first try), Lauscher says once that many people find this hard at first and suggests practicing melodies or rhythm before coming back. You can also just keep going.
 
 **Improved**
+- On your first visit to the web app, the piano now loads earlier. If it is still on its way when you tap play, Lauscher briefly waits and tells you so instead of starting with a substitute tone.
 - If you open Lauscher for the first time through a homework link, the task now comes right after choosing a language. The rest of the welcome follows the next time you open the app, or first if you prefer.
 - “Songs by Ear” now leads to your own songs: four optional articles at the end of stages 2 to 5 each finish with a small task on a song you choose, from tapping along with the bass to finding the key. Everything you have already completed stays checked.
 - “Choir Singer Ready” now includes reading music: optional steps for treble and bass clef, followed by the first three levels of “Sight-Singing”. Your progress stays as it is.

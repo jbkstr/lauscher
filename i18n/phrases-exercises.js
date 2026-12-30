@@ -63770,5 +63770,26 @@ registerColocatedPhrases({
     cs: "Domácí úkol hotový!",
     ko: "숙제 완료!",
     hu: "Kész a házi feladat!"
+  },
+  "Die Instrumente werden noch geladen …": {
+    fr: "Les instruments sont encore en cours de chargement …",
+    es: "Los instrumentos aún se están cargando …",
+    it: "Gli strumenti si stanno ancora caricando …",
+    nl: "De instrumenten worden nog geladen …",
+    da: "Instrumenterne indlæses stadig …",
+    no: "Instrumentene lastes fortsatt inn …",
+    pl: "Instrumenty jeszcze się wczytują …",
+    uk: "Інструменти ще завантажуються …",
+    ur: "ساز ابھی لوڈ ہو رہے ہیں …",
+    tr: "Enstrümanlar hâlâ yükleniyor …",
+    ar: "ما زالت الآلات قيد التحميل …",
+    sv: "Instrumenten läses fortfarande in …",
+    el: "Τα όργανα φορτώνονται ακόμη …",
+    fi: "Soittimia ladataan vielä …",
+    pt: "Os instrumentos ainda estão carregando …",
+    ja: "楽器を読み込んでいます …",
+    cs: "Nástroje se ještě načítají …",
+    ko: "악기를 아직 불러오고 있어요 …",
+    hu: "A hangszerek még töltődnek …"
   }
 });

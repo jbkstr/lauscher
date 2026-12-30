@@ -2298,6 +2298,22 @@ function ensureSamplePackBundleLoaded(key) {
   return entry.promise;
 }
 
+/**
+ * Holt das Klavier schon während des Seitenstarts mit niedriger Priorität aus dem Netz, ohne es auszuführen. Sonst
+ * begänne der größte Klang (gut 3 MB) beim ersten Besuch erst nach allen Skripten, und der erste Ton käme vom Ersatzklang.
+ */
+function preloadPianoSampleBundle() {
+  const src = getSamplePackPlaceholder("piano")?.getAttribute("data-lazy-src");
+  if (!src || !document.head) return;
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "script";
+  link.setAttribute("fetchpriority", "low");
+  link.href = src;
+  document.head.appendChild(link);
+}
+preloadPianoSampleBundle();
+
 function startSamplePackBundleLoading(keys = null) {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};

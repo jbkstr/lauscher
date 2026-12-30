@@ -1430,6 +1430,35 @@ async function ensureAudioReady() {
   audioEngine?.setDroneIntervalMix?.(droneMix.pad, droneMix.tone);
 }
 
+// Beim ersten Besuch über ein langsames Netz ist das Klavier beim ersten Tipp noch unterwegs. Dann lieber kurz warten und
+// das zeigen, als mit dem Ersatzklang zu beginnen. Scheitert der Abruf (offline), geht es sofort mit dem Ersatzklang weiter.
+const SAMPLE_WAIT_MAX_MS = 20000;
+const SAMPLE_WAIT_NOTICE_MS = 500;
+let _firstInstrumentsWait = null;
+
+/** Promise, solange die Instrumente unterwegs sind, sonst null (dann beginnt die Wiedergabe ohne Umweg). */
+function waitForFirstInstruments() {
+  if (audioEngine.wave1SamplesReady || !audioEngine.wave1SamplesPromise) return null;
+  if (_firstInstrumentsWait) return _firstInstrumentsWait;
+  const text = tr("Die Instrumente werden noch geladen …", "The instruments are still loading …");
+  let noticeShown = false;
+  let maxTimer = null;
+  const noticeTimer = setTimeout(() => {
+    noticeShown = true;
+    showAppToast(text, "info", SAMPLE_WAIT_MAX_MS);
+  }, SAMPLE_WAIT_NOTICE_MS);
+  _firstInstrumentsWait = Promise.race([
+    audioEngine.wave1SamplesPromise,
+    new Promise(resolve => { maxTimer = setTimeout(resolve, SAMPLE_WAIT_MAX_MS); })
+  ]).catch(() => {}).then(() => {
+    clearTimeout(noticeTimer);
+    clearTimeout(maxTimer);
+    _firstInstrumentsWait = null;
+    if (noticeShown && document.getElementById("appToast")?.textContent === text) hideAppToast();
+  });
+  return _firstInstrumentsWait;
+}
+
 /**
  * Wartet auf ein startbereites Audio-System und prüft danach, ob Ansicht,
  * Aufgabe, Anforderungs-Zähler und Zusatzbedingungen noch gültig sind.
@@ -1454,6 +1483,9 @@ async function ensureAudioReadyFor(exOrOptions = null) {
   if (opts.requireWrongAnswer && !expectedWrong) return false;
   if (!opts.onlyIfUninitialized || !audioEngine.isInitialized) {
     await ensureAudioReady();
+    // Einzelne Tasten (Klang-Labor, Griffbrett) warten nicht, sonst klängen danach alle Tipps auf einmal
+    const pending = trackGen || typeof opts.guard === "function" ? waitForFirstInstruments() : null;
+    if (pending) await pending;
   }
   if (trackGen && reqGen !== _playRequestGen) return false;
   if (startPlaybackId !== undefined && audioEngine?.playbackId !== startPlaybackId) return false;
