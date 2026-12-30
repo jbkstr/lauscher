@@ -628,7 +628,8 @@ main.lazy-view-pending > :not(.lazy-view-status) {
 }
 
 /* Der Bär sitzt auf der Kartenkante. Die Notenlinie bleibt unter der Blase,
-   auch wenn deren Text wächst. Sie beginnt beim Bären und läuft unter der Blase aus. */
+   auch wenn deren Text wächst. Sie beginnt beim Bären und läuft bis zum Kartenrand aus
+   (js/home-staff.js verlängert die viewBox, die Höhe folgt daraus). */
 .hero-top {
   --hero-bear-size: clamp(104px, 33vw, 132px);
   display: flex;
@@ -643,7 +644,7 @@ main.lazy-view-pending > :not(.lazy-view-status) {
   position: absolute;
   inset-inline-start: 0;
   bottom: 0;
-  width: min(100%, 380px);
+  width: 100%;
   height: auto;
   pointer-events: none;
   z-index: -1;

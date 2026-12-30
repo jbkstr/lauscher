@@ -7,13 +7,13 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1–400` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
 - `L401–1464` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `css/base-nav-views.css` (1893 Zeilen)
+## `css/base-nav-views.css` (1894 Zeilen)
 
 - `L2–40` SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
 - `L41–392` TOP APP BAR
-- `L393–1366` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L1367–1821` GEMEINSAME FORMULARFELDER & AUSWAHLLISTEN
-- `L1822–1893` GEMEINSAME FILTER-PILLEN & TAGS
+- `L393–1367` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1368–1822` GEMEINSAME FORMULARFELDER & AUSWAHLLISTEN
+- `L1823–1894` GEMEINSAME FILTER-PILLEN & TAGS
 
 ## `css/exercise-stage.css` (1941 Zeilen)
 
@@ -152,7 +152,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/tempo-display.js`** (124 Z.): `isTempoBpmDisplayEnabled` (L14), `getTempoStepWord` (L22), `syncTempoPopoverUI` (L59), `syncExerciseTempoUI` (L68), `syncWarmupTempoUI` (L79), `syncTempoDisplaySettingsUI` (L95), `initTempoDisplayControls` (L118)
 - **`js/notation-terms.js`** (1355 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L755)
 - **`js/navigation.js`** (3186 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L79), `openAboutHelp` (L117), `closeAboutHelp` (L129), `closeAboutSubPane` (L137), `openTunerView` (L263), `openMetronomeView` (L268)
-- **`js/home-staff.js`** (127 Z.): `HOME_STAFF_ENABLED` (L4), `homeStaffProgress` (L26), `refreshHomeStaff` (L32), `updateHomeStaffProgress` (L36), `nextHomeStaffMotif` (L58), `homeStaffHeight` (L63), `renderHomeStaff` (L70)
+- **`js/home-staff.js`** (153 Z.): `observeHomeStaffWidth` (L31), `homeStaffProgress` (L45), `refreshHomeStaff` (L51), `updateHomeStaffProgress` (L55), `nextHomeStaffMotif` (L77), `homeStaffHeight` (L82), `renderHomeStaff` (L89)
 - **`js/a11y-focus.js`** (277 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L258), `initA11yFocus` (L271)
 - **`js/knowledge-ui.js`** (3955 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L500), `renderKnowledgeHub` (L525), `renderKnowledgeRefIntervals` (L622), `renderKnowledgeRefChords` (L706), `renderKnowledgeRefCadences` (L767), `renderKnowledgeRefPhysics` (L831)
 - **`js/rhythm-wheel.js`** (870 Z.): `getRhythmWheelCurrentLang` (L209), `getRhythmWheelDefaultLabelMode` (L214), `buildRhythmWheelNotationSvg` (L255), `renderRhythmWheelSvg` (L394), `renderRhythmWheelInfoStrip` (L511), `startRhythmWheel` (L684), `stopRhythmWheel` (L719)

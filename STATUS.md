@@ -19,7 +19,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Notenlinien auf der Startseite, Claude 1** (`claude/project-thread-uv4s5p`): Auf Tablet und im Web laufen die Linien jetzt über die volle Breite (`js/home-staff.js`), Handy unverändert. Fertig und geprüft, es fehlt die Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.67.0-beta-b86-377c44b0c9b3";
+const CACHE_NAME = "lauscher-0.67.0-beta-b86-0e14ced8f056";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -181,7 +181,7 @@ const PRECACHE_KEYS = {
   "./terms.html": "./terms.html?h=db038c85757f",
   "./licenses.html": "./licenses.html?h=564777bd7874",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=429dcdb09f95",
-  "./css/base-nav-views.css": "./css/base-nav-views.css?h=68a02b2e4b81",
+  "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=5f72a27a8179",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=641e66f07032",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1e72e9f4d2e4",
@@ -226,7 +226,7 @@ const PRECACHE_KEYS = {
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
   "./js/navigation.js": "./js/navigation.js?h=dd41c2c724de",
-  "./js/home-staff.js": "./js/home-staff.js?h=9a790043a98f",
+  "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=7168626d1a05",
   "./js/categories-notation.js": "./js/categories-notation.js?h=83251bee25cb",
