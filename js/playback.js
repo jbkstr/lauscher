@@ -260,7 +260,7 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
       startListenOnlyCycle();
       return;
     }
-    if (offerListeningAid(ex, advanceToNextExercise) || offerPathDayEnd(ex)) return;
+    if (offerListeningAid(ex, advanceToNextExercise) || offerMajorMinorBreak(ex, advanceToNextExercise) || offerPathDayEnd(ex)) return;
     generateExercise();
     if (shouldAutoContinue) {
       playNextExercise();

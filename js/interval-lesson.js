@@ -5,7 +5,8 @@
  * Probe der Einführung. Alle anderen Intervall-Einführungen bleiben beim Rezept in js/tutorial-recipes.js.
  * Läuft in der Einführungskarte (#exerciseTutorialCard) als Phase "lesson" von js/tutorial.js, je Schritt aus INTERVAL_LESSON_STEPS:
  * - "compare": die Klänge des Schritts vom selben Ausgangston anhören
- * - "task": einen davon verdeckt hören und selbst wählen. Ab der zweiten Aufgabe wechselt der Ausgangston.
+ * - "task": einen davon verdeckt hören und selbst wählen. Der Ausgangston bleibt am Anfang bei C und wechselt erst,
+ *   wenn er es auch in der Übung tut (getMelodicRootStage, js/generators.js). Dann ab der zweiten Aufgabe zu Terz und Quinte.
  * - "answered": Lösung, nach einem Fehler beide Klänge zum Vergleichen
  * Danach folgen wie bisher zwei normale Aufgaben mit Tipps. Die Lektion rührt state.currentExercise nicht an, deshalb zählt
  * hier nichts mit: weder Übungsstand noch Serie, Schwächen-Gewichte, Tagesrunde oder Lernpfad.
@@ -16,7 +17,6 @@
 const INTERVAL_LESSON_ENABLED = true;
 const INTERVAL_LESSON_KEYS = Object.freeze(["P1", "M3", "P5", "P8"]);
 const INTERVAL_LESSON_START_ROOT = 60;
-const INTERVAL_LESSON_ROOTS = Object.freeze(Array.from({ length: 12 }, (_, i) => 53 + i)); // wie pickMelodicRootMidi aufwärts
 const INTERVAL_LESSON_TONES = Object.freeze({ P1: "sage", M3: "peach", P5: "lilac", P8: "sage" });
 
 const INTERVAL_LESSON_STEPS = Object.freeze([
@@ -63,7 +63,8 @@ function pickIntervalLessonTargets({ keys, tasks }) {
 }
 
 function pickIntervalLessonRoot(prevMidi) {
-  return pickIntervalLessonItem(INTERVAL_LESSON_ROOTS.filter(midi => midi !== prevMidi));
+  const others = getMelodicRootMidis(false, getMelodicRootStage()).filter(midi => midi !== prevMidi);
+  return others.length ? pickIntervalLessonItem(others) : prevMidi;
 }
 
 /** Aufruf aus openExerciseTutorialLens (js/tutorial.js), dort ist die Karte schon vorbereitet */
@@ -85,8 +86,9 @@ function startIntervalLessonTask({ extra = false } = {}) {
   const lesson = _intervalLesson;
   if (!lesson) return;
   // Nur die allererste Aufgabe behält den Ausgangston aus dem Vergleich, ebenso die erste zu Terz und Quinte
-  const isNewRoot = extra || lesson.index > 0 || INTERVAL_LESSON_STEPS[lesson.step].keys.length > 2;
-  if (isNewRoot) lesson.rootMidi = pickIntervalLessonRoot(lesson.rootMidi);
+  const prevRootMidi = lesson.rootMidi;
+  if (extra || lesson.index > 0 || INTERVAL_LESSON_STEPS[lesson.step].keys.length > 2) lesson.rootMidi = pickIntervalLessonRoot(prevRootMidi);
+  const isNewRoot = lesson.rootMidi !== prevRootMidi;
   lesson.target = extra ? pickIntervalLessonItem(INTERVAL_LESSON_STEPS[lesson.step].keys) : lesson.targets[lesson.index++];
   Object.assign(lesson, { phase: "task", answer: null, isExtra: extra, isNewRoot, canAnswer: false, activeKey: null });
   playIntervalLesson(lesson.target);

@@ -768,7 +768,7 @@ module.exports = (t) => {
       assert.equal(sb.sanitizeUserProfile(state.profile).chordRootChangeSeen, true, "gilt auch nach einem Neustart");
       sb.playNextExercise();
       assert.equal(plays, 0, "erst lesen");
-      timers.advance(getLex("CHORD_ROOT_CHANGE_READ_MS") + 10);
+      timers.advance(getLex("ROOT_CHANGE_READ_MS") + 10);
       assert.equal(plays, 1);
       sb.generateExercise();
       assert.equal(toasts.length, 1);

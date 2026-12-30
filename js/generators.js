@@ -494,6 +494,7 @@ function generateExercise() {
   if (typeof afterDailyRoundExerciseGenerated === "function") afterDailyRoundExerciseGenerated(state.currentExercise);
   if (typeof afterPracticeMixExerciseGenerated === "function") afterPracticeMixExerciseGenerated(state.currentExercise);
   announceChordRootChange(state.currentExercise);
+  announceMelodicRootChange(state.currentExercise);
 }
 
 // Moll-Kadenzen: gleiche Stufen-Logik wie Dur, Stufen bezogen auf die Moll-Tonika.
@@ -917,16 +918,20 @@ function pickIntervalRootLetter(rootMidi, keys, directionSign = 1) {
   ), 0));
 }
 
-function pickMelodicRootMidi(isDown) {
+/** stage: Ausgangstöne nach getAutoRootStage, ohne Angabe alle zwölf */
+function getMelodicRootMidis(isDown, stage = AUTO_ROOT_STAGE_ALL) {
   // Sinnvoller mittlerer Tonraum (auf dem Handy & im Ensemble klar hörbar, max. None innerhalb E3–Fis5):
   // Aufwärts: F3 (53) – E4 (64), Abwärts: Fis4 (66) – F5 (77)
   const minMidi = isDown ? 66 : 53;
-  const maxMidi = isDown ? 77 : 64;
-  const candidates = [];
-  for (let m = minMidi; m <= maxMidi; m++) {
-    if (m !== lastMelodicRootMidi) candidates.push(m);
-  }
-  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  const all = Array.from({ length: 12 }, (_, i) => minMidi + i);
+  if (stage === AUTO_ROOT_STAGE_ALL) return all;
+  const pcs = stage === AUTO_ROOT_STAGE_ONLY_C ? [0] : AUTO_ROOT_NEAR_KEYS.map(key => HARMONIC_DATA.roots[key].midi % 12);
+  return all.filter(midi => pcs.includes(midi % 12));
+}
+
+function pickMelodicRootMidi(isDown, midis = getMelodicRootMidis(isDown)) {
+  const candidates = midis.filter(midi => midi !== lastMelodicRootMidi);
+  const picked = candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : midis[0];
   lastMelodicRootMidi = picked;
   return picked;
 }
@@ -1139,7 +1144,9 @@ function generateIntervalExercise(rootMidi, intervalMode) {
   const isExplorer = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
   const playHarmonicAfter = Boolean(isMelodic && state.settings.intervalMelodicThenHarmonic && !isExplorer);
 
-  let effectiveRootMidi = (isMelodic || isDrone) ? pickMelodicRootMidi(isMelodicDown) : rootMidi;
+  let effectiveRootMidi = rootMidi;
+  if (isMelodic) effectiveRootMidi = pickMelodicRootMidi(isMelodicDown, getMelodicRootMidis(isMelodicDown, getMelodicTaskRootStage(lvl)));
+  else if (isDrone) effectiveRootMidi = pickMelodicRootMidi(false);
   let refLetter = null;
   if (lvl === 10 && (!state.exam?.active || state.exam?.useCustomIntervalRoot)) {
     const customRoot = String(state.settings.intervalCustomRoot ?? "random");
@@ -1995,11 +2002,16 @@ function getModesRootSettingLabel(setting = getModesRootSetting()) {
 // Tonklasse → Tonart-Schlüssel aus HARMONIC_DATA.roots (Lage & Schreibweise wie in den Prüfungen)
 const CHORD_ROOT_KEY_BY_PC = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 const CHORD_ROOT_AUTO_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords"]);
-const CHORD_ROOT_ONLY_C_TASKS = 5;     // so viele gelöste Aufgaben bleibt der Grundton bei C
-const CHORD_ROOT_NEAR_TASKS = 10;      // so viele danach wechselt er zwischen C, F und G
-const CHORD_ROOT_NEAR_KEYS = Object.freeze(["C", "F", "G"]);
-const CHORD_ROOT_CHANGE_TOAST_MS = 7000;
-const CHORD_ROOT_CHANGE_READ_MS = 2500;
+const MELODIC_ROOT_AUTO_MODES = Object.freeze(["interval-melodic", "interval-melodic-down"]);
+// Grundton der Akkorde und Ausgangston der melodischen Intervalle beginnen bei C und wechseln erst mit etwas Übung
+const AUTO_ROOT_ONLY_C_TASKS = 5;     // so viele gelöste Aufgaben bleibt es bei C
+const AUTO_ROOT_NEAR_TASKS = 10;      // so viele danach wechselt es zwischen C, F und G
+const AUTO_ROOT_NEAR_KEYS = Object.freeze(["C", "F", "G"]);
+const AUTO_ROOT_STAGE_ONLY_C = 0;
+const AUTO_ROOT_STAGE_NEAR = 1;
+const AUTO_ROOT_STAGE_ALL = 2;
+const ROOT_CHANGE_TOAST_MS = 7000;
+const ROOT_CHANGE_READ_MS = 2500;
 
 function isChordRootSelectableMode(mode) {
   return CHORD_ROOT_MODES.includes(mode);
@@ -2016,36 +2028,67 @@ function isChordRootAutoMode(mode = state.settings.mode) {
 }
 
 /**
- * Grundtöne von „Automatisch“ nach den bisher gelösten Aufgaben (die am weitesten geübte Stufe der drei Übungen zählt):
+ * Wie weit der Ton schon wechselt, nach den bisher gelösten Aufgaben (die am weitesten geübte Stufe dieser Übungen zählt):
  * erst nur C, dann C, F und G, danach alle. Wer eine Stufe schon kann oder im Kurztest prüft, hört gleich alle.
  */
-function getChordAutoRootKeys() {
-  const allKeys = Object.keys(HARMONIC_DATA.roots);
-  const nodeKeys = CHORD_ROOT_AUTO_MODES.flatMap(mode => EXERCISE_MODE_REGISTRY[mode].levels.map(level => `${mode}:${level}`));
-  if (isPathCheckActive() || nodeKeys.some(key => isPathCheckPassed(key) || getPracticeNodeStatus(key) === "mastered")) return allKeys;
+function getAutoRootStage(modes) {
+  const nodeKeys = modes.flatMap(mode => EXERCISE_MODE_REGISTRY[mode].levels.map(level => `${mode}:${level}`));
+  if (isPathCheckActive() || nodeKeys.some(key => isPathCheckPassed(key) || getPracticeNodeStatus(key) === "mastered")) return AUTO_ROOT_STAGE_ALL;
   const solved = Math.max(...nodeKeys.map(key => getPracticeNodeStats(key)?.solved || 0));
-  if (solved < CHORD_ROOT_ONLY_C_TASKS) return ["C"];
-  return solved < CHORD_ROOT_ONLY_C_TASKS + CHORD_ROOT_NEAR_TASKS ? [...CHORD_ROOT_NEAR_KEYS] : allKeys;
+  if (solved < AUTO_ROOT_ONLY_C_TASKS) return AUTO_ROOT_STAGE_ONLY_C;
+  return solved < AUTO_ROOT_ONLY_C_TASKS + AUTO_ROOT_NEAR_TASKS ? AUTO_ROOT_STAGE_NEAR : AUTO_ROOT_STAGE_ALL;
+}
+
+function getChordAutoRootKeys() {
+  const stage = getAutoRootStage(CHORD_ROOT_AUTO_MODES);
+  if (stage === AUTO_ROOT_STAGE_ONLY_C) return ["C"];
+  return stage === AUTO_ROOT_STAGE_NEAR ? [...AUTO_ROOT_NEAR_KEYS] : Object.keys(HARMONIC_DATA.roots);
+}
+
+function getMelodicRootStage() {
+  return getAutoRootStage(MELODIC_ROOT_AUTO_MODES);
+}
+
+/** Prüfungen und das eigene Training (Stufe 10, dort ist „Zufall“ gewählt) nutzen von Anfang an alle Ausgangstöne */
+function getMelodicTaskRootStage(level) {
+  if (state.exam?.active || level === 10) return AUTO_ROOT_STAGE_ALL;
+  const stage = getMelodicRootStage();
+  const canChange = stage !== AUTO_ROOT_STAGE_ONLY_C && (state.profile?.intervalRootChangeSeen || isPathCheckActive() || canAnnounceRootChange());
+  return canChange ? stage : AUTO_ROOT_STAGE_ONLY_C;
 }
 
 /** Solange der wechselnde Grundton eingeführt wird, bleibt auch die Hörhilfe bei C, F und G */
 function getChordAidRootKeys() {
   const allKeys = Object.keys(HARMONIC_DATA.roots);
-  return getChordRootSetting() === "0" && getChordAutoRootKeys().length < allKeys.length ? [...CHORD_ROOT_NEAR_KEYS] : allKeys;
+  return getChordRootSetting() === "0" && getChordAutoRootKeys().length < allKeys.length ? [...AUTO_ROOT_NEAR_KEYS] : allKeys;
 }
 
-/**
- * Der Grundton wechselt erst, wenn das einmal angekündigt ist. Steht gerade eine andere Meldung oder „Grundton wählbar“
- * da oder folgt eine, bleibt es noch bei C. Im Kurztest gilt das nicht.
- */
-function canChangeChordRoot() {
-  if (state.profile?.chordRootChangeSeen || isPathCheckActive()) return true;
+/** Passt die einmalige Ankündigung zu dieser Aufgabe? Steht gerade eine andere Meldung da oder folgt eine, bleibt es noch bei C. */
+function canAnnounceRootChange() {
   const isBlockStart = (state.dailyRound?.active && !state.dailyRound.doneInBlock) || (state.practiceMix?.active && !state.practiceMix.doneInStep);
   return state.currentView === "exercise" && !state.listenOnly?.active && !isBlockStart
-    && !isExerciseTutorialActive() && !isExerciseNoticeVisible() && Boolean(state.profile?.chordRootHintSeen);
+    && !isExerciseTutorialActive() && !isExerciseNoticeVisible();
+}
+
+/** Der Grundton wechselt erst, wenn das einmal angekündigt ist, und nie vor dem Hinweis „Grundton wählbar“. Im Kurztest gilt das nicht. */
+function canChangeChordRoot() {
+  return Boolean(state.profile?.chordRootChangeSeen || isPathCheckActive() || (state.profile?.chordRootHintSeen && canAnnounceRootChange()));
 }
 
 /** Ankündigung bei der ersten Aufgabe, die nicht mehr auf C steht (Aufruf am Ende von generateExercise) */
+function announceMelodicRootChange(ex) {
+  if (state.profile?.intervalRootChangeSeen !== false || state.exam?.active || isPathCheckActive()
+    || !MELODIC_ROOT_AUTO_MODES.includes(ex?.type) || Number(state.settings.intervalDifficulty) === 10 || ex.effectiveRootMidi % 12 === 0) return;
+  state.profile.intervalRootChangeSeen = true;
+  saveUserProfile(state.profile);
+  ex.announcesRootChange = true;
+  showAppToast(tr(
+    "Ab jetzt wechselt der Ausgangston. Achte nur auf den Abstand.",
+    "From now on, the starting note changes. Just listen for the distance."
+  ), "info", ROOT_CHANGE_TOAST_MS);
+}
+
+/** Dasselbe für den Grundton der Akkorde */
 function announceChordRootChange(ex) {
   if (state.profile?.chordRootChangeSeen !== false || state.exam?.active || isPathCheckActive()
     || !isChordRootAutoMode(ex?.type) || getChordRootSetting() !== "0" || state.currentKey === "C") return;
@@ -2059,10 +2102,10 @@ function announceChordRootChange(ex) {
   ) : tr(
     "Ab jetzt wechselt der Grundton. Achte nur auf den Klang des Akkords.",
     "From now on, the root changes. Just focus on how the chord sounds."
-  ), "info", CHORD_ROOT_CHANGE_TOAST_MS);
+  ), "info", ROOT_CHANGE_TOAST_MS);
 }
 
-/** Nächste Aufgabe von selbst vorspielen. Kündigt sie den wechselnden Grundton an, bleibt zuerst Zeit zum Lesen. */
+/** Nächste Aufgabe von selbst vorspielen. Kündigt sie den wechselnden Grund- oder Ausgangston an, bleibt zuerst Zeit zum Lesen. */
 function playNextExercise() {
   const ex = state.currentExercise;
   if (!ex?.announcesRootChange) {
@@ -2071,7 +2114,7 @@ function playNextExercise() {
   }
   audioEngine.registerTimer(() => {
     if (state.currentExercise === ex && !ex.isSolved && !state.isPlaying && state.currentView === "exercise" && !getOpenModalName()) playSequence();
-  }, CHORD_ROOT_CHANGE_READ_MS);
+  }, ROOT_CHANGE_READ_MS);
 }
 
 function resolveChordRootKey(prevKey = null) {

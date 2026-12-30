@@ -70,8 +70,8 @@ const SUITES = {
     files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile.js", "js/navigation.js", "js/onboarding.js", "js/learning-paths.js", "js/practice-insights.js", "js/musical-encore.js", "js/daily-round.js", "app.js"]
   },
   "listening-aid": {
-    title: "Hörhilfe für Dur und Moll sowie Quarte und Quinte (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
-    files: ["js/listening-aid.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/exercise-stage.js", "js/navigation.js"]
+    title: "Hörhilfe für Dur und Moll sowie Quarte und Quinte, Rat nach vielen Fehlern (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
+    files: ["js/listening-aid.js", "js/major-minor-break.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/exercise-stage.js", "js/navigation.js"]
   },
   "inner-hearing": {
     title: "Stell dir die Quinte vor (Aufgabenplan, Ablauf, Klang, Abbruch, getrennte Wertung)",

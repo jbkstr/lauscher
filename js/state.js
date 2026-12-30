@@ -22,6 +22,7 @@ class AppState {
     this.listeningAidShown = {};   // Hörhilfe (js/listening-aid.js) je Paar, nur bis zum nächsten App-Start
     this.listeningAidLog = {};     // je Paar die letzten Aufgaben dazu: true = zuerst verwechselt
     this.listeningAid = null;
+    this.majorMinorBreak = null;   // Rat nach vielen Fehlern bei Dur und Moll (js/major-minor-break.js)
     this.innerHearing = null;      // „Stell dir die Quinte vor“ (js/inner-hearing.js)
     this.endingQuiz = null;        // In der Zugabe selbst heraushören (js/ending-quiz.js)
     this.endingPhrasesHeard = [];  // Phrasen, die seit dem App-Start schon dran waren

@@ -417,7 +417,7 @@ function describePracticeNode(nodeKey) {
   return { title, level: [level, detail].filter(Boolean).join(" • ") };
 }
 
-function launchAutoQuickMixItem(item, returnView = state.currentView === "home" ? "home" : "space") {
+function launchAutoQuickMixItem(item, returnView = state.currentView === "home" ? "home" : "space", viewOptions = {}) {
   if (!item || !item.mode) return;
   if (typeof markSessionActivity === "function") markSessionActivity();
   const mode = item.mode;
@@ -445,7 +445,7 @@ function launchAutoQuickMixItem(item, returnView = state.currentView === "home" 
     }
   }
   state.exerciseReturnView = returnView;
-  switchView("exercise");
+  switchView("exercise", viewOptions);
 }
 
 

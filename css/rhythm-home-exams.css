@@ -1970,11 +1970,13 @@
   justify-content: center;
 }
 
-#pathDayEndBackdrop .modal-dialog {
+#pathDayEndBackdrop .modal-dialog,
+#majorMinorBreakBackdrop .modal-dialog {
   overflow-y: auto;
 }
 
-#pathDayEndBackdrop button {
+#pathDayEndBackdrop button,
+#majorMinorBreakBackdrop button {
   min-height: 44px;
   font-size: 0.88rem;
   font-weight: 700;
@@ -1982,24 +1984,29 @@
 }
 
 @media (max-height: 510px) {
-  #pathDayEndMascot {
+  #pathDayEndMascot,
+  #majorMinorBreakMascot {
     display: none;
   }
-  #pathDayEndBackdrop .modal-dialog {
+  #pathDayEndBackdrop .modal-dialog,
+  #majorMinorBreakBackdrop .modal-dialog {
     max-width: 520px;
     padding: 0.65rem 1rem;
   }
   #pathDayEndBody,
+  #majorMinorBreakBody,
   #pathDayEndListenHint {
     max-width: none;
   }
-  #pathDayEndBackdrop .break-reminder-actions {
+  #pathDayEndBackdrop .break-reminder-actions,
+  #majorMinorBreakBackdrop .break-reminder-actions {
     margin-top: 0.55rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.4rem;
   }
-  #pathDayEndListen.hidden ~ #pathDayEndContinue {
+  #pathDayEndListen.hidden ~ #pathDayEndContinue,
+  #majorMinorBreakContinue {
     grid-column: 1 / -1;
   }
 }

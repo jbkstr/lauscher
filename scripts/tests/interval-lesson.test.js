@@ -59,9 +59,30 @@ module.exports = t => {
     sb.stopExerciseTutorial({ refreshExercise: false });
   });
 
+  const practiceRoots = state => {
+    state.profile.levelStats = { "interval-melodic:2": [15, 0, 1, 1, 0, 0, 0, 0] };
+  };
+
+  t.test("Hörlektion: Der Ausgangston bleibt für Neulinge bei C, ohne Hinweis auf einen neuen", opts, async ctx => {
+    const env = setup(ctx);
+    for (const step of [0, 1, 2]) {
+      sb.openIntervalLessonStep(step);
+      for (let i = 0; i < getLex("INTERVAL_LESSON_STEPS")[step].tasks; i++) {
+        sb.startIntervalLessonTask();
+        assert.equal(lesson().rootMidi, 60);
+        assert.equal(lesson().isNewRoot, false);
+        await solve(env);
+      }
+      sb.startIntervalLessonTask({ extra: true });
+      assert.equal(lesson().rootMidi, 60, "auch beim freiwilligen Beispiel");
+      await solve(env);
+    }
+  });
+
   t.test("Hörlektion: sechs Entscheidungen, danach zwei Aufgaben mit Tipps und nichts gewertet", opts, async ctx => {
     const env = setup(ctx);
     const { state } = env;
+    practiceRoots(state); // wer schon geübt hat und die Lektion noch einmal öffnet
     const before = state.currentExercise;
     const stats = JSON.stringify(state.profile.levelStats || {});
     const weights = JSON.stringify([state.sessionReview, state.profile.reviewWeights]);
@@ -116,6 +137,7 @@ module.exports = t => {
 
   t.test("Hörlektion: Antworten erst mit dem Klang, nach einem Fehler vergleichen und freiwillig ein weiteres Beispiel", opts, async ctx => {
     const env = setup(ctx);
+    practiceRoots(env.state);
     sb.startIntervalLessonTask();
     sb.answerIntervalLesson("P1");
     assert.equal(lesson().phase, "task", "vor dem ersten Ton zählt kein Tipp");

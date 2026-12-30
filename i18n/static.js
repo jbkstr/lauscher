@@ -1293,8 +1293,8 @@ registerColocatedStatic({
     hu: "2. Akkordok (dúr vagy moll) és ritmus"
   },
   "welcome.begTip2Desc": {
-    de: "Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
-    en: "In the chord starter level ‘Major or minor’, just trust your gut feeling: does it sound bright (Major) or soft and reflective (Minor)? Under ‘Rhythm’, you can also tap simple bars back on the tap pad.",
+    de: "Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Vielen fällt genau das am Anfang schwer. Achte dann auf den Schritt vom ersten zum mittleren Ton. Bei Moll ist er kleiner. Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.",
+    en: "In the chord starter level ‘Major or minor’, just trust your gut feeling: does it sound bright (Major) or soft and reflective (Minor)? Many people find this hard at first. If you do, focus on the step from the first to the middle note. It’s smaller in minor. Under ‘Rhythm’, you can also tap simple bars back on the tap pad.",
     fr: "Dans les accords, « Initiation : Majeur ou mineur » ne demande que ton ressenti : le son est-il plutôt clair (majeur) ou doux et pensif (mineur) ? Dans « Rythme », tu peux aussi reproduire des mesures simples sur le pad.",
     es: "En los acordes, «Nivel inicial: Mayor o menor» solo te pide intuición: ¿suena más bien brillante (mayor) o suave y pensativo (menor)? En «Ritmo» también puedes reproducir compases sencillos en el pad.",
     it: "Negli accordi, in «Livello iniziale: Maggiore o minore» conta solo l’istinto: suona piuttosto luminoso (maggiore) o morbido e riflessivo (minore)? In «Ritmo» puoi anche battere semplici misure sul tap-pad.",
@@ -1546,8 +1546,8 @@ registerColocatedStatic({
     hu: "A titok: nyugodtan, de rendszeresen"
   },
   "welcome.begEncourage2Desc": {
-    de: "Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Schon 5 ruhige Minuten alle paar Tage reichen aus. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.",
-    en: "Your musical ear grows just like learning a language — through small, steady habits. Even 5 calm minutes every few days is enough. There is zero score pressure in Lauscher: every wrong guess is simply a free listening comparison for your ear.",
+    de: "Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Gut sind 5 bis 10 ruhige Minuten an mehreren Tagen pro Woche. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.",
+    en: "Your musical ear grows just like learning a language — through small, steady habits. Aim for 5 to 10 calm minutes on several days a week. There is zero score pressure in Lauscher: every wrong guess is simply a free listening comparison for your ear.",
     fr: "L’oreille musicale se développe comme une langue, par petites touches régulières. 5 minutes calmes tous les quelques jours suffisent. Dans Lauscher, il n’y a aucune pression de score : chaque erreur est une comparaison audio gratuite pour ton oreille.",
     es: "El oído musical se desarrolla como un idioma, con pequeños pasos regulares. Bastan 5 minutos tranquilos cada pocos días. En Lauscher no hay presión de puntuación: cada error es una comparación sonora gratuita para tu oído.",
     it: "L’orecchio musicale cresce come una lingua, attraverso piccole abitudini regolari. Bastano 5 minuti tranquilli ogni due o tre giorni. In Lauscher non c’è nessuna pressione da punteggio: ogni errore è solo un confronto gratuito per il tuo orecchio.",

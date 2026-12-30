@@ -710,6 +710,10 @@
       w.renderListeningAid(B.state.listeningAid);
       w.setModalVisibility("listeningAid");
     });
+    modal("major-minor-break", "modals", "majorMinorBreakBackdrop", () => {
+      w.renderMajorMinorBreak();
+      w.setModalVisibility("majorMinorBreak");
+    });
     listeningAid("compare", { phase: "compare", status: w.tr("Zuerst Dur, dann Moll.", "First major, then minor.") });
     listeningAid("task", { phase: "task", index: 1 });
     listeningAid("missed", { phase: "answered", index: 1, answer: "maj" });

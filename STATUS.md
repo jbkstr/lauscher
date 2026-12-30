@@ -20,7 +20,7 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- **Einstieg bei Intervallen und Dur/Moll erleichtern** (Claude 2, Zweig `claude/project-thread-hmcewo`): Fertig sind der feste Ausgangston am Anfang (5 Aufgaben C, 10 mit C, F und G, dann alle, auch in der Hörlektion), der einmalige Rat nach vielen Fehlern bei „Dur oder Moll“ (`js/major-minor-break.js`) und zwei Texte der Einsteiger-Tour auf Deutsch und Englisch (Schema 34). Es fehlen 19 Sprachen. `welcome.begTip2Desc` und `welcome.begEncourage2Desc` meldet kein Skript, sie müssen von Hand nachgezogen werden, im Dänischen dabei von der Terz zum Klanggefühl angleichen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -35,6 +35,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
 - [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
