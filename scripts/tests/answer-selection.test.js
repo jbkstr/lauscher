@@ -290,6 +290,8 @@ module.exports = t => {
         assert.ok(width >= 4.4 && width <= 9, `${label}: Kachelbreite ${width}`);
       });
     }
+    // Katakana sind doppelt so breit: Auf 360 px zerbrach der Name sonst auf zwei Zeilen
+    assert.ok(sb.getAnswerSelectionTileMin([{ symbol: "ミクソリディア", short: "" }]) > 6.5);
   });
 
   t.test("Auswahl: Pille und Fenster zeigen Stand, Hinweis und zuletzt verwechselte Paare", { tier: "standard" }, ctx => {

@@ -134,7 +134,9 @@ function getAnswerSelectionItem(ex, key) {
 
 /** Mindestbreite der Kacheln in rem, damit auch das längste Wort nicht zerbricht (geschätzt nach Schriftgröße) */
 function getAnswerSelectionTileMin(items) {
-  const longest = text => Math.max(...String(text).split(/[\s\u00AD-]+/).map(word => word.length));
+  // Katakana sind doppelt so breit wie lateinische Buchstaben, Kanji dürfen umbrechen und zählen einfach
+  const width = word => word.length + (word.match(/[\u30A0-\u30FF]/g) || []).length * 0.95;
+  const longest = text => Math.max(...String(text).split(/[\s\u00AD\u200B-]+/).map(width));
   const widest = Math.max(...items.map(item => Math.max(longest(item.symbol) * 0.53, longest(item.short) * 0.42)));
   return Math.min(9, Math.max(4.4, widest + 0.6));
 }
@@ -192,7 +194,7 @@ function syncAnswerSelectionUI(ex = state.currentExercise) {
   }
   const label = tr("Auswahl", "Answers");
   const count = getSelectedAnswers(ex.answerPool)?.length || 0;
-  chip.textContent = count ? tf("{n} von {total}", "{n} of {total}", { n: count, total: ex.answerPool.length }) : label;
+  chip.textContent = count ? tf("{n} von {total}", "{n} of {total}", { n: count, total: ex.answerPool.length }, { ja: "{total}個中{n}個" }) : label;
   if (count) chip.setAttribute("aria-label", `${label}: ${chip.textContent}`);
   else chip.removeAttribute("aria-label");
   chip.title = tr("Antworten auswählen", "Choose answers");
