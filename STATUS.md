@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 30.12.2026 | Claude 1 | Repository auf `lauscher.app` ausgerichtet: Anleitung für alle Assistenten, Workflow `deploy.yml` (vorher `pages.yml`) läuft auch ohne GitHub Pages und mit privatem Repo. `lauscher.app/android` übernimmt die APK nach jedem Release selbst und liefert sie direkt aus. | [237](https://github.com/jbkstr/lauscher/pull/237) |
+| 30.12.2026 | Claude 1 | Repository auf `lauscher.app` ausgerichtet: Anleitung für alle Assistenten, Workflow `deploy.yml` (vorher `pages.yml`) läuft auch ohne GitHub Pages und mit privatem Repo. `lauscher.app/android` übernimmt die APK nach jedem Release selbst und liefert sie direkt aus. Die Kontrolle nach dem Hochladen wartet, bis alle Cloudflare-Server die neue Fassung zeigen. | [237](https://github.com/jbkstr/lauscher/pull/237) |
 | 30.12.2026 | Claude 1 | App-Anleitung am Computer mit eigenen Schritten für Chrome, Edge, Safari und Firefox. Aus Firefox nimmt man den Fortschritt jetzt als Sicherung mit. In allen 21 Sprachen. | [236](https://github.com/jbkstr/lauscher/pull/236) |
 | 30.12.2026 | Claude 1 | Anleitung für den Home-Bildschirm: auf dem iPhone mit iOS 27 gibt es einen eigenen Schritt „Mehr anzeigen“. In allen 21 Sprachen. | [235](https://github.com/jbkstr/lauscher/pull/235) |
 | 30.12.2026 | Claude 1 | Lauscher als App: Android-Downloadseite `lauscher.app/android` online, das Über-Fenster führt dorthin. Nach der ersten Übungsrunde fragt Lauscher am Handy, ob es beim Hinzufügen zum Startbildschirm helfen soll (`js/app-install.js`). In allen 21 Sprachen, die Downloadseite auf Deutsch und Englisch. | [234](https://github.com/jbkstr/lauscher/pull/234) |
