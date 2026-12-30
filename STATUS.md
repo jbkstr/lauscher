@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Charaktermodell 1.0 (`codex/lauschebaer-charaktermodell`): PDF, Zeichenvorgaben, Freistellung und Skalierung fertig. Zählpfote und Metal-Ohren korrigiert. Gesichter in 67 HD- und 83 kleinen Bildern angeglichen. Die vier Modellreferenzen sind unverändert. Offen sind die Übernahme des aktualisierten Gemini-Skills und die weitere Angleichung außerhalb der Gesichter.
+Charaktermodell 1.0 (`codex/lauschebaer-charaktermodell`): PDF, Zeichenvorgaben, Freistellung und Skalierung fertig. Zählpfote und Metal-Ohren korrigiert. Gesichter in 67 HD- und 83 kleinen Bildern angeglichen, Körperbau, Pfoten und Schwänze in 59 HD- und 58 kleinen Bildern. Die vier Modellreferenzen sind unverändert. Offen ist die Übernahme des aktualisierten Gemini-Skills.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
