@@ -341,9 +341,9 @@ const PRECACHE_KEYS = {
 // Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
 // Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.
 const RUNTIME_CACHE_KEYS = {
-  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=d65a6796ab3e",
+  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=36683e5b016f",
   "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=dc22a0a6b254",
-  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=5465d145483a",
+  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=ae83d4f573c2",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
   "./samples/percussion-bundle.js": "./samples/percussion-bundle.js?h=330c2f47200a",
   "./samples/guitar-bundle.js": "./samples/guitar-bundle.js?h=6aedc8876231",
