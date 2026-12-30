@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | Aus Firefox auf Android installiert: Status- und Navigationsleiste folgen dem Theme statt immer hell zu bleiben (Manifest in Theme-Farben, `js/app-install.js`), nach einem Wechsel ab dem zweiten Öffnen. Das App-Icon bleibt auch beim erneuten Hinzufügen erhalten. | offen |
 | 30.12.2026 | Claude 1 | Repository auf `lauscher.app` ausgerichtet: Anleitung für alle Assistenten, Workflow `deploy.yml` (vorher `pages.yml`) läuft auch ohne GitHub Pages und mit privatem Repo. `lauscher.app/android` übernimmt die APK nach jedem Release selbst und liefert sie direkt aus. Die Kontrolle nach dem Hochladen wartet, bis alle Cloudflare-Server die neue Fassung zeigen. | [237](https://github.com/jbkstr/lauscher/pull/237) |
 | 30.12.2026 | Claude 1 | App-Anleitung am Computer mit eigenen Schritten für Chrome, Edge, Safari und Firefox. Aus Firefox nimmt man den Fortschritt jetzt als Sicherung mit. In allen 21 Sprachen. | [236](https://github.com/jbkstr/lauscher/pull/236) |
 | 30.12.2026 | Claude 1 | Anleitung für den Home-Bildschirm: auf dem iPhone mit iOS 27 gibt es einen eigenen Schritt „Mehr anzeigen“. In allen 21 Sprachen. | [235](https://github.com/jbkstr/lauscher/pull/235) |
 | 30.12.2026 | Claude 1 | Lauscher als App: Android-Downloadseite `lauscher.app/android` online, das Über-Fenster führt dorthin. Nach der ersten Übungsrunde fragt Lauscher am Handy, ob es beim Hinzufügen zum Startbildschirm helfen soll (`js/app-install.js`). In allen 21 Sprachen, die Downloadseite auf Deutsch und Englisch. | [234](https://github.com/jbkstr/lauscher/pull/234) |
-| 30.12.2026 | Claude 1 | Feste Adressen zeigen auf `lauscher.app`: Links und QR-Codes für Hausaufgaben und Einstellungen, „Lauscher teilen“ (statt Android-Download), „Webversion“, Rechtstexte, README und LICENSE. Verteilte alte Links gelten weiter. In allen 21 Sprachen. | [233](https://github.com/jbkstr/lauscher/pull/233) |
 
 ## Gerade in Arbeit
 
@@ -25,6 +25,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 ## Offen am Gerät (in der Web-App auf lauscher.app, am Handy vom Home-Bildschirm)
 
 - [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung
+- [ ] Android, aus Firefox installiert: Leisten nach einem Theme-Wechsel und das App-Icon beim zweiten Hinzufügen auf einem echten Gerät prüfen
 - [ ] Neues App-Icon auf iPhone und Android auf dem Homescreen prüfen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen

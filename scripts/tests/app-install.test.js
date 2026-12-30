@@ -21,10 +21,10 @@ module.exports = (t) => {
     macFirefox: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:146.0) Gecko/20100101 Firefox/146.0"
   };
 
-  function withDevice(ctx, { ua, origin = "https://lauscher.app", standalone = false, practiced = false }, run) {
+  function withDevice(ctx, { ua, origin = "https://lauscher.app", standalone = false, practiced = false, onLine = true }, run) {
     const state = ctx.resetAppState();
     const saved = { navigator: sb.navigator, location: sb.window.location };
-    sb.navigator = { userAgent: ua, platform: "", maxTouchPoints: 0, standalone };
+    sb.navigator = { userAgent: ua, platform: "", maxTouchPoints: 0, standalone, onLine };
     sb.window.location = { origin, hash: "", pathname: "/", search: "" };
     state.settings.explorerMode = false;
     state.profile.levelStats = practiced ? { "interval:interval-melodic:1": [5, 31, 1, 1, 0] } : {};
@@ -141,13 +141,41 @@ module.exports = (t) => {
     const expected = {
       ...file, start_url: abs(file.start_url), scope: abs(file.scope),
       background_color: "#191C21", theme_color: "#191C21",
-      icons: file.icons.map(icon => ({ ...icon, src: abs(icon.src) }))
+      icons: file.icons.map(icon => ({ ...icon, src: `${abs(icon.src)}?i=7` }))
     };
-    assert.deepEqual(JSON.parse(JSON.stringify(sb.buildThemedManifest("#191C21", base))), expected);
+    assert.deepEqual(JSON.parse(JSON.stringify(sb.buildThemedManifest("#191C21", base, 7))), expected);
     const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
     assert.ok(/manifest-src 'self' data:;/.test(html), "ohne data: blockiert die CSP das Manifest");
     for (const [ua, expectedResult] of [[UA.androidFirefox, true], [UA.android, false], [UA.macFirefox, false], [UA.ios27, false]]) {
       withDevice(ctx, { ua }, () => assert.equal(sb.isFirefoxOnAndroid(), expectedResult, ua));
+    }
+  });
+
+  t.test("Als App: Firefox auf Android bekommt nur bei neuer Farbe ein geändertes Manifest und offline nie", { tier: "fast" }, (ctx) => {
+    const key = "lauschebaer_firefox_manifest_v1";
+    const choose = color => JSON.parse(JSON.stringify(sb.chooseFirefoxManifest(color)));
+    const ua = UA.androidFirefox;
+    sb.localStorage.removeItem(key);
+    try {
+      withDevice(ctx, { ua }, () => {
+        assert.equal(choose("#191C21").color, "#191C21");
+        assert.equal(sb.localStorage.getItem(key), null, "im Browser nichts merken");
+      });
+      withDevice(ctx, { ua, onLine: false }, () => assert.equal(choose("#191C21"), null));
+      withDevice(ctx, { ua, standalone: true, onLine: false }, () => assert.equal(choose("#191C21"), null, "offline ohne Vorgabe kein Manifest"));
+      withDevice(ctx, { ua, standalone: true }, () => {
+        const dark = choose("#191C21");
+        assert.deepEqual(choose("#191C21"), dark, "gleiche Farbe, gleiches Manifest");
+        sb.navigator.onLine = false;
+        assert.deepEqual(choose("#FAF7F2"), dark, "offline bleibt das bisherige");
+        sb.navigator.onLine = true;
+        const light = choose("#FAF7F2");
+        assert.equal(light.color, "#FAF7F2");
+        assert.notEqual(light.icon, dark.icon, "neue Farbe, neue Icon-Adresse");
+        assert.deepEqual(choose("#FAF7F2"), light);
+      });
+    } finally {
+      sb.localStorage.removeItem(key);
     }
   });
 };

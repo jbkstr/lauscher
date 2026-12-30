@@ -433,17 +433,24 @@ function openPendingAppInstallGuide() {
   openAppInstallGuide();
 }
 
-// ---------- Systemleisten in Firefox auf Android ----------
+// ---------- Systemleisten und Icon in Firefox auf Android ----------
 /**
- * Firefox auf Android färbt Status- und Navigationsleiste der installierten App nur nach dem Manifest: Die Statusleiste
- * nimmt theme_color, die Navigationsleiste wird je nach background_color schwarz oder weiß. <meta name="theme-color">
- * beachtet es dort nicht. Es liest das Manifest einmal je Seitenaufruf nach DOMContentLoaded, merkt sich geänderte Farben
- * (nur bei gleicher start_url) und nutzt sie beim nächsten Öffnen der App.
+ * Leisten: Firefox auf Android färbt Status- und Navigationsleiste der installierten App nur nach dem Manifest: Die
+ * Statusleiste nimmt theme_color, die Navigationsleiste wird je nach background_color schwarz oder weiß.
+ * <meta name="theme-color"> beachtet es dort nicht. Es liest das Manifest einmal je Seitenaufruf nach DOMContentLoaded,
+ * merkt sich Änderungen (nur bei gleicher start_url), lädt dabei das Icon neu und nutzt die Farben beim nächsten Öffnen.
+ * Icon: Unter derselben Adresse verwendet Firefox das Icon nur einmal je Programmstart, danach erscheint der
+ * Android-Platzhalter (https://bugzilla.mozilla.org/show_bug.cgi?id=2106885). Deshalb hängt an den Adressen ein Zusatz:
+ * im Browser bei jedem Laden ein neuer, in der installierten App nur bei neuer Farbe, sonst gälte jeder Start als Änderung.
+ */
+const FIREFOX_MANIFEST_STORAGE_KEY = "lauschebaer_firefox_manifest_v1"; // { color, icon } der installierten App
+
+/**
  * Inhalt wie manifest.webmanifest, der Test „Als App: Manifest für Firefox“ hält beide gleich.
  * baseUrl ist der Ordner der App mit Schrägstrich am Ende: Im data:-Manifest gehen keine relativen Adressen.
  */
-function buildThemedManifest(color, baseUrl) {
-  const icon = (src, size, purpose) => ({ src: baseUrl + src, sizes: `${size}x${size}`, type: "image/png", purpose });
+function buildThemedManifest(color, baseUrl, iconTag) {
+  const icon = (src, size, purpose) => ({ src: `${baseUrl}${src}?i=${iconTag}`, sizes: `${size}x${size}`, type: "image/png", purpose });
   return {
     name: "Lauscher",
     short_name: "Lauscher",
@@ -469,15 +476,46 @@ function isFirefoxOnAndroid() {
   return /Android/.test(ua) && /Firefox\//.test(ua);
 }
 
+function loadFirefoxManifestChoice() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FIREFOX_MANIFEST_STORAGE_KEY));
+    return /^#[0-9a-fA-F]{6}$/.test(raw?.color) && Number.isInteger(raw.icon) ? { color: raw.color, icon: raw.icon } : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/** { color, icon } für dieses Laden. null: Manifest weglassen, dann behält Firefox Farben und Icon der installierten App. */
+function chooseFirefoxManifest(color) {
+  const stored = isStandaloneWebApp() ? loadFirefoxManifestChoice() : null;
+  // Ohne Netz bekäme Firefox das Icon nicht und ersetzte es durch einen Buchstaben
+  if (navigator.onLine === false) return stored;
+  if (stored?.color === color) return stored;
+  let icon = Math.floor(Math.random() * 10000);
+  if (icon === stored?.icon) icon += 1;
+  const next = { color, icon };
+  if (!isStandaloneWebApp()) return next;
+  try {
+    localStorage.setItem(FIREFOX_MANIFEST_STORAGE_KEY, JSON.stringify(next));
+    return next;
+  } catch (_) {
+    return null; // ohne Speicher gälte jeder Start als Änderung
+  }
+}
+
 /** Muss vor DOMContentLoaded laufen, die Farbe hat das Skript im <head> schon gesetzt. */
 function applyFirefoxThemeManifest() {
-  if (!isFirefoxOnAndroid()) return false;
+  if (!isFirefoxOnAndroid()) return;
   const link = document.querySelector('link[rel="manifest"]');
   const color = document.getElementById("metaThemeColor")?.getAttribute("content") || "";
-  if (!link || !/^#[0-9a-fA-F]{6}$/.test(color)) return false;
-  const json = JSON.stringify(buildThemedManifest(color, new URL("./", window.location.href).href));
-  link.setAttribute("href", `data:application/manifest+json,${encodeURIComponent(json)}`);
-  return true;
+  if (!link || !/^#[0-9a-fA-F]{6}$/.test(color)) return;
+  const choice = chooseFirefoxManifest(color);
+  if (!choice) {
+    link.remove();
+    return;
+  }
+  const manifest = buildThemedManifest(choice.color, new URL("./", window.location.href).href, choice.icon);
+  link.setAttribute("href", `data:application/manifest+json,${encodeURIComponent(JSON.stringify(manifest))}`);
 }
 
 applyFirefoxThemeManifest();
