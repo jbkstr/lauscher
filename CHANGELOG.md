@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.68.0-beta (Build 87) – 2026-12-30
 
 **Added**
 - A friendly return after a longer break: if you haven’t practiced for a week or more, Lauschebär welcomes you back once on the home screen and offers three easy tasks from a level you already know. There is nothing to catch up on, and the length of the break is never mentioned.
