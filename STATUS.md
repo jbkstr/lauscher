@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+Codex · `codex/lauschebaer-kritische-bildfehler` · Die sechs kritischen Freistellungsfehler sind in sechs Kleinbildern und vier HD-Fassungen korrigiert und mit Prüfungen abgesichert. Weitere Motive und Stilfragen bleiben bis zur Entscheidung offen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

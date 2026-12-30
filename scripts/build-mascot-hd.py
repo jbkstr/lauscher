@@ -26,6 +26,7 @@ Braucht Pillow mit WebP (python3 -m pip install pillow).
 import argparse
 import base64
 import colorsys
+import hashlib
 import io
 import re
 import sys
@@ -70,7 +71,7 @@ BACKGROUND_HOLES = {
     "hd_standard_listening_05": [(37.9, 44.9)],
     "hd_standard_happy_06": [(10.6, 30.1)],
     "hd_standard_happy_07": [(70.5, 24.7)],
-    "hd_standard_awaiting_05": [(71.1, 67.1), (86.3, 69.9), (92.6, 74.8), (86.9, 75.8), (87.7, 78.2)],
+    "hd_standard_awaiting_05": [(71.1, 67.1), (85.9, 74.0), (93.2, 74.0)],
     "hd_standard_awaiting_06": [(75.2, 23.1)],
     "hd_standard_awaiting_08": [(24.6, 41.6)],
     "hd_standard_question_04": [(34.1, 34.8), (37.8, 44.5)],
@@ -160,6 +161,50 @@ def has_real_alpha(im: Image.Image) -> bool:
     return clear >= ALPHA_MIN_CLEAR and sum(edge) / len(edge) <= ALPHA_MAX_EDGE
 
 
+def repair_source_alpha(im: Image.Image, path: Path) -> None:
+    """Lokale Masken für die Originale vom 30.12.2026, gemeinsam für HD und Kleinbild.
+
+    Nur exakt diese PNGs bearbeiten, damit die Koordinaten bei einer Neuzeichnung
+    unter demselben Namen nicht versehentlich auf ein anderes Motiv wirken.
+    """
+    sources = {
+        "hd_standard_idle_08": "8e7961715635037b",
+        "hd_standard_awaiting_04": "c2175de19d5d7928",
+        "hd_standard_awaiting_05": "6deb0060f166ec1c",
+        "hd_metal_idle_06": "d7df7548a559fc3f",
+    }
+    name = path.stem
+    if name not in sources or hashlib.sha256(path.read_bytes()).hexdigest()[:16] != sources[name]:
+        return
+
+    def backing(box, color):
+        patch = im.crop(box)
+        base = Image.new("RGBA", patch.size, color)
+        base.alpha_composite(patch)
+        im.paste(base, box)
+
+    if name == "hd_standard_idle_08":
+        backing((1115, 1286, 1195, 1356), "#faf1e2")  # Notenpapier
+    elif name == "hd_standard_awaiting_04":
+        backing((1166, 1223, 1197, 1255), "#f7ebda")  # Bauch zwischen den Pfoten
+    elif name == "hd_standard_awaiting_05":
+        # Nur die Innenseite des Glases hinterlegen. Der Rahmen bleibt frei.
+        box = (1648, 1621, 1711, 1844)
+        glass = im.crop(box)
+        mask = Image.new("L", glass.size)
+        draw = ImageDraw.Draw(mask)
+        draw.polygon([(0, 0), (0, 33), (3, 46), (13, 69), (28, 69), (28, 0)], fill=255)
+        draw.polygon([(18, 222), (18, 191), (24, 172), (42, 142), (62, 142), (62, 222)], fill=255)
+        # Oben links ist die braune Kontur im RGB-Kanal noch erhalten.
+        glass.putalpha(glass.getchannel("A").point(lambda a: min(255, 3 * a)))
+        base = Image.new("RGBA", glass.size, "#fffaf2")
+        base.alpha_composite(glass)
+        im.paste(base, box, mask)
+    elif name == "hd_metal_idle_06":
+        im.paste((255, 255, 255, 0), (410, 627, 442, 651))  # Splitter vor dem Armband
+        backing((440, 673, 451, 698), "#452f25")  # Spalt am Westensaum
+
+
 def load_original(path: Path) -> Image.Image:
     """Gemini-Original laden: RGBA bei echtem Alphakanal, sonst RGB (weißer Hintergrund). Unter voll durchsichtigen
     Pixeln steht danach Weiß wie bei den weißen Originalen, damit beim Verkleinern keine fremde Farbe einblutet."""
@@ -169,6 +214,7 @@ def load_original(path: Path) -> Image.Image:
     im = im.convert("RGBA")
     out = Image.new("RGBA", im.size, (255, 255, 255, 0))
     out.paste(im, mask=im.getchannel("A").point(lambda a: 255 if a else 0))
+    repair_source_alpha(out, path)
     return out
 
 

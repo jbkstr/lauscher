@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-8c7f5555d51a";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-822c183fcc64";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -195,7 +195,7 @@ const PRECACHE_KEYS = {
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=aea5eac087d9",
-  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=a88b203b5a58",
+  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=84de1f0fd805",
   "./js/icons.js": "./js/icons.js?h=f90ff04c63e3",
   "./js/session-registry.js": "./js/session-registry.js?h=84e21c6355f4",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
@@ -339,9 +339,9 @@ const PRECACHE_KEYS = {
 // Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
 // Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.
 const RUNTIME_CACHE_KEYS = {
-  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=a5ae1d817669",
-  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=2aef3a00ba3a",
-  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=4c0b518fafa5",
+  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=600762784588",
+  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=e5120a6a1da6",
+  "./samples/mascot-metal-hd-bundle.js": "./samples/mascot-metal-hd-bundle.js?h=f5cb11bb0c55",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
   "./samples/percussion-bundle.js": "./samples/percussion-bundle.js?h=330c2f47200a",
   "./samples/guitar-bundle.js": "./samples/guitar-bundle.js?h=6aedc8876231",

@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- Closed transparent gaps in the raccoon's sheet music, belly, hourglass, vest, eyebrow and book, and removed a stray fragment beside the studded wristband.
+
 ## 0.68.0-beta (Build 87) – 2026-12-30
 
 **Added**
