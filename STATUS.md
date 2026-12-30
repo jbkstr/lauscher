@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Codex | Bei vier Lauschposen bleiben die Hörbögen frei und am Bühnenrand sichtbar. Beim HD-Nachladen behält Lauschebär seine Geste während des Zuhörens und der Rückmeldung. | [222](https://github.com/jbkstr/lauscher/pull/222) |
 | 30.12.2026 | Claude 2 | Leichterer Einstieg: Auf- und abwärts beginnen Intervalle bei C (5 Aufgaben), dann C, F und G (10), dann alle, auch in der Hörlektion. Einmaliger Rat nach vielen Fehlern bei „Dur oder Moll“ (`js/major-minor-break.js`), zwei Texte der Einsteiger-Tour berichtigt (Schema 34). | [221](https://github.com/jbkstr/lauscher/pull/221) |
 | 30.12.2026 | Codex | Beim grübelnden Metal-Lauschebären ist die Gitarrenrückseite in Kleinbild und HD zu sehen. | [220](https://github.com/jbkstr/lauscher/pull/220) |
 | 30.12.2026 | Codex | Lauschebär zeigt die strenge Notenrolle nur beim Grübeln. Lauschbögen bei Stimmgabel und Metronom versetzt und losen Dampf an der Metal-Tasse entfernt. | [219](https://github.com/jbkstr/lauscher/pull/219) |
 | 30.12.2026 | Claude 2 | „Noch nachhören“ nach dem ersten Übungstag eines Pfadschritts: „Nur hören“ mit derselben Stufe, endet von selbst nach 3 bis 10 Minuten. Tipp dazu im Artikel „Warum kommen meine Fehler wieder?“. | [218](https://github.com/jbkstr/lauscher/pull/218) |
-| 30.12.2026 | Claude 2 | Analog-Studio ist als „Gebürstetes Metall“ neu gestaltet und kommt jetzt mit 3 von 5 Produktions-Meilensteinen (neu: „Mix-Meister“), Klangkosmos ab 25 statt 32. Wer Analog-Studio schon hatte, behält es (Schema 33). | [217](https://github.com/jbkstr/lauscher/pull/217) |
 
 ## Gerade in Arbeit
 
-Codex · `codex/lauschebaer-lernmoment` · Vier Lauschposen haben freie Hörbögen. HD lädt ohne Posenwechsel im Lernmoment. Posenrotation, Browser und Projekt geprüft, beide Apps synchronisiert. PR-Freigabe offen.
+Derzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
