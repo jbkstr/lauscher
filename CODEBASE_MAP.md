@@ -53,14 +53,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4083–5209` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
 - `L5210–5967` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
-## `css/tutorials-notation-themes.css` (4087 Zeilen)
+## `css/tutorials-notation-themes.css` (4092 Zeilen)
 
 - `L2–1618` VORMACHEN-DEMO / INTERAKTIVES ÜBUNGS-TUTORIAL
 - `L1619–2050` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
 - `L2051–2439` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
 - `L2440–2746` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
 - `L2747–3013` SIGNATURE-THEME (5 MEILENSTEINE): MITTERNACHTS-JAZZ
-- `L3014–4087` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
+- `L3014–4092` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
 ## `css/input-landscape-tools.css` (6597 Zeilen)
 
