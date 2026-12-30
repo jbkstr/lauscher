@@ -31,8 +31,8 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "41vext762": [83, 22, 1], // listening 3
   "en1rj26y2": [82, 20, 1], // listening 4
   "5lx1z47ha": [71, 20, 1], // listening 5
-  "1ijevdp9ui": [24, 24, -1], // listening 6
-  "7h85b09jq": [95, 30, 1], // listening 7
+  "1ijevdp9ui": [18, 24, -1], // listening 6
+  "7h85b09jq": [102, 30, 1], // listening 7
   "12h9dfneq6": [71, 18, 1], // listening 8
   "qc72ai876": [3, 32, -1], // listening 9
   "15np6od8ua": [15, 22, -1], // listening 10
@@ -58,8 +58,8 @@ const MASCOT_FX_ANCHORS = Object.freeze({
   "7ml0raohz": [84, 27, 1], // listening 2
   "1n1lwhnn8z": [82, 19, 1], // listening 3
   "16c2c8loln": [71, 20, 1], // listening 4
-  "10ubdx8o4n": [25, 24, -1], // listening 5
-  "19advy2tln": [95, 30, 1], // listening 6
+  "10ubdx8o4n": [19, 24, -1], // listening 5
+  "19advy2tln": [102, 30, 1], // listening 6
   "473dr3mnf": [71, 18, 1], // listening 7
   "1hb0q9fk5z": [3, 32, -1], // listening 8
   "2iijz5m23": [15, 22, -1], // listening 9

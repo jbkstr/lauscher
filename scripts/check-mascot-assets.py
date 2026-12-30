@@ -45,6 +45,8 @@ OPAQUE = {
 }
 
 CLEAR = {
+    "metal_break_02": [(129, 66), (138, 57)],  # kein abgelöster Dampf neben der Tasse
+    "hd_metal_break_02": [(299, 154), (296, 157)],
     "metal_listening_01": [(123, 68)],  # zwischen erhobener Pfote und Wange
     "standard_awaiting_06": [(145, 125), (155, 125)],
     "hd_standard_awaiting_05": [(330, 284), (358, 284)],

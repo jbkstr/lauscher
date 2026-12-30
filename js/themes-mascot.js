@@ -265,6 +265,16 @@ const HERO_SEATED_POSES = new Set([
   "1vmonhhqz7", "15hup02dae", "1ea5byrufz", "1bv7j5pcwm" // Metal, lauschend
 ]);
 
+// Die gerunzelte Stirn über der Notenrolle passt zum Grübeln, wirkt bei Fehlern aber vorwurfsvoll.
+const MASCOT_STERN_THINKING_POSES = new Set(["1gn8kf2926", "qbpqvjnpb"]);
+
+function isMascotCorrection(slot) {
+  // In der Hörlektion und beim ersten Klang steht „thinking“ nur für eine falsche Antwort.
+  if (slot === "tutorial" || slot === "welcomeFirstSound") return true;
+  return slot === "stage" && typeof document !== "undefined"
+    && document.getElementById("centralStageCard")?.classList.contains("stage-wrong");
+}
+
 function getMascotAssetUri(mood = "idle", options = null) {
   const key = normalizeMascotMoodKey(mood);
   const useMetal = isMetalMascotThemeActive();
@@ -272,10 +282,12 @@ function getMascotAssetUri(mood = "idle", options = null) {
   const useHd = hdVariants.length > 0;
   const pool = useHd ? hdVariants : getMascotVariantsForMood(key);
   const seated = options?.slot === "hero" ? pool.filter(uri => HERO_SEATED_POSES.has(getMascotFxPoseKey(uri))) : [];
-  const variants = seated.length ? seated : pool;
   const effectiveMetal = useMetal && (useHd
     ? (typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_HD_VARIANTS))
     : isMascotMetalBundleReady());
+  const correction = key === "thinking" && !effectiveMetal && isMascotCorrection(options?.slot);
+  const variants = correction ? pool.filter(uri => !MASCOT_STERN_THINKING_POSES.has(getMascotFxPoseKey(uri)))
+    : seated.length ? seated : pool;
   if (variants.length === 0) return "";
   if (variants.length === 1) {
     if (options?.slot) {
@@ -290,12 +302,12 @@ function getMascotAssetUri(mood = "idle", options = null) {
 
   if (slotName && keepIfSameMood && !forceRotate) {
     const existing = _mascotRotationState.slots[slotName];
-    if (existing && existing.mood === key && existing.isMetal === effectiveMetal && existing.isHd === useHd && existing.uri) {
+    if (existing && existing.mood === key && existing.isMetal === effectiveMetal && existing.isHd === useHd && variants.includes(existing.uri)) {
       return existing.uri;
     }
   }
 
-  const bagKey = (useHd ? "hd:" : "") + (effectiveMetal ? "metal:" : "std:") + key + (seated.length ? ":hero" : "");
+  const bagKey = (useHd ? "hd:" : "") + (effectiveMetal ? "metal:" : "std:") + key + (seated.length ? ":hero" : correction ? ":correction" : "");
   const idx = pickNextMascotVariantIndex(bagKey, variants.length);
   const uri = variants[idx] || variants[0];
   if (slotName) {
