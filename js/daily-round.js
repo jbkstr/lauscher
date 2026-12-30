@@ -943,10 +943,12 @@ function showDailyRoundPane(pane) {
     } else if (pane === "summary" || pane === "closing") {
       if (isMixSummary) {
         heading.textContent = _dailyRoundLastSummary.completed
-          ? (_dailyRoundLastSummary.mixTitle
+          ? (_dailyRoundLastSummary.homework && !_dailyRoundLastSummary.homework.title
+              ? tr("Hausaufgabe geschafft!", "Homework done!") // eigener Satz: Das Geschlecht passt sonst in manchen Sprachen nicht
+              : _dailyRoundLastSummary.mixTitle
               ? tf("{name} geschafft!", "{name} done!", { name: _dailyRoundLastSummary.mixTitle })
               : tr("Mix geschafft!", "Mix done!"))
-          : tr("Mix beendet", "Mix ended");
+          : _dailyRoundLastSummary.homework ? tr("Runde beendet", "Round ended") : tr("Mix beendet", "Mix ended");
       } else {
         heading.textContent = _dailyRoundLastSummary?.completed
           ? (_dailyRoundLastSummary.isReturn ? tr("Gut angekommen!", "You’re back in!") : tr("Tagesrunde geschafft!", "Daily round done!"))
@@ -964,7 +966,7 @@ function showDailyRoundPane(pane) {
   }
   const againBtn = document.getElementById("dailyRoundAgainBtn");
   if (againBtn) {
-    againBtn.textContent = isMixSummary
+    againBtn.textContent = isMixSummary && !_dailyRoundLastSummary.homework
       ? tr("Mix wiederholen", "Repeat mix")
       : (_dailyRoundLastSummary?.isReturn ? tr("Weiter mit der Tagesrunde", "Go on to the daily round") : "")
         || (getStaticI18nText("dailyRound.againBtn") || tr("Noch eine Runde", "Another round"));
@@ -1143,6 +1145,10 @@ function initDailyRound() {
     if (!isClosingMusicActive()) setModalVisibility(null);
   });
   document.getElementById("dailyRoundAgainBtn")?.addEventListener("click", () => {
+    if (_dailyRoundLastSummary?.homework) {
+      applyHomeworkConfigAndLaunch(_dailyRoundLastSummary.homework);
+      return;
+    }
     if (_dailyRoundLastSummary?.kind === "mix" && _dailyRoundLastSummary.mixId && typeof startPracticeMixById === "function") {
       setModalVisibility(null);
       startPracticeMixById(_dailyRoundLastSummary.mixId, _dailyRoundLastSummary.returnView || "home");

@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | Hausaufgaben: Beim Teilen lassen sich Umfang („10 Aufgaben“, „5 Min.“) und ein kurzer Hinweis mitgeben. Beim ersten Öffnen kommt die Aufgabe gleich nach der Sprachwahl, die übrige Einführung beim nächsten Start. In allen 21 Sprachen. | [227](https://github.com/jbkstr/lauscher/pull/227) |
 | 30.12.2026 | Claude 1 | Lernpfade ergänzt, alles freiwillig: „Songs nach Gehör“ mit vier Artikeln samt Aufgabe am eigenen Lied, „Chorsänger-Fit“ mit Violin- und Bassschlüssel und „Vom Blatt singen“ (Stufe 1 bis 3). | [226](https://github.com/jbkstr/lauscher/pull/226) |
 | 30.12.2026 | Codex | App-Icon A3b auf Salbeigrün für Web, PWA, iOS und Android samt Store-Dateien. | [225](https://github.com/jbkstr/lauscher/pull/225) |
 | 30.12.2026 | Claude 1 | Texte zu „Auswahl“ und „Nur diese beiden üben“ in allen 19 Zielsprachen, lange japanische Namen zerbrechen auf den Kacheln nicht mehr. | [224](https://github.com/jbkstr/lauscher/pull/224) |
 | 30.12.2026 | Claude 2 | Nur selbst gewählte Antworten üben: Pille „Auswahl“ in 24 Hörübungen (`js/answer-selection.js`) und „Nur diese beiden üben“ nach einem Fehler. | [223](https://github.com/jbkstr/lauscher/pull/223) |
-| 30.12.2026 | Codex | Bei vier Lauschposen bleiben die Hörbögen frei und am Bühnenrand sichtbar. Beim HD-Nachladen behält Lauschebär seine Geste während des Zuhörens und der Rückmeldung. | [222](https://github.com/jbkstr/lauscher/pull/222) |
 
 ## Gerade in Arbeit
 
@@ -25,7 +25,6 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 ## Offen am Mac
 
 - [ ] Neues App-Icon auf iPhone und Android auf dem Homescreen prüfen.
-
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
@@ -41,6 +40,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
+- [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte und Teilen-Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 

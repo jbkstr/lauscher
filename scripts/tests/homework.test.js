@@ -463,4 +463,183 @@ module.exports = (t) => {
     const hw = sb.sanitizeHomeworkPayload({ mode: hidden, level: registry[hidden].levels[0] });
     assert.strictEqual(Boolean(sb.applyHomeworkConfigAndLaunch(hw)), true, `${hidden} ohne Entdecker-Modus nicht startbar`);
   });
+
+  t.test("Umfang und Hinweis: Rundlauf, Grenzen und schon verteilte Links", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const S = (raw) => plain(sb.sanitizeHomeworkPayload(raw));
+    const roundTrip = (raw) => plain(sb.parseHomeworkHash(sb.encodeHomeworkHash(raw)));
+    const base = { mode: "interval-melodic", level: 2 };
+    const note = "Erst mitsummen, dann antworten";
+    for (const extra of [{ limitType: "tasks", limitValue: 10 }, { limitType: "minutes", limitValue: 5 }, { note }, { homework: true }, { limitType: "tasks", limitValue: 10, note }]) {
+      assert.deepStrictEqual(roundTrip({ ...base, ...extra }), S({ ...base, ...extra }));
+      assert.ok(sb.isHomeworkAssignment(roundTrip({ ...base, ...extra })), JSON.stringify(extra));
+    }
+    assert.match(sb.encodeHomeworkHash({ ...base, limitType: "tasks", limitValue: 10 }), /&n=10$/);
+    assert.match(sb.encodeHomeworkHash({ ...base, limitType: "minutes", limitValue: 5 }), /&min=5$/);
+    // Schon verteilte Links bleiben Zeichen für Zeichen gleich und starten ohne Umfang
+    assert.strictEqual(sb.encodeHomeworkHash(base), "#hw=m=interval-melodic&l=2");
+    assert.deepStrictEqual(plain(sb.parseHomeworkHash("#hw=m=interval-melodic&l=2&t=Woche+3")), { ...base, title: "Woche 3" });
+    assert.ok(!sb.isHomeworkAssignment(sb.parseHomeworkHash("#mix=interval-melodic:2")));
+    // Unbrauchbarer Umfang fällt weg, zu großer gilt als Höchstwert, die Übung bleibt
+    for (const bad of ["0", "-3", "abc", "1.5", "", "1e2"]) assert.deepStrictEqual(plain(sb.parseHomeworkHash(`#hw=m=interval-melodic&l=2&n=${bad}`)), base, bad);
+    assert.strictEqual(sb.parseHomeworkHash("#hw=m=interval-melodic&l=2&n=999").limitValue, getLex("MIX_STEP_MAX_LIMIT"));
+    assert.deepStrictEqual(S({ ...base, limitType: "hours", limitValue: 3 }), base);
+    // Hinweis: eine Zeile, 60 Zeichen, keine umgedrehte Leserichtung, kein halbes Emoji
+    assert.strictEqual(S({ ...base, note: "  Erst\n\tsummen\u202e, dann\u0000 los  " }).note, "Erst summen, dann los");
+    assert.strictEqual(S({ ...base, note: "x".repeat(59) + "🎵" }).note, "x".repeat(59));
+    for (const bad of [{}, ["a"], 5, null, "   ", "\u202e"]) assert.strictEqual(S({ ...base, note: bad }).note, undefined);
+    // Lange Schriften überstehen auch die doppelte Kodierung mancher Messenger
+    const japanese = { ...base, title: "宿".repeat(32), note: "題".repeat(60) };
+    assert.strictEqual(roundTrip(japanese).note, japanese.note);
+    assert.strictEqual(sb.parseHomeworkHash("#hw=" + encodeURIComponent(sb.encodeHomeworkHash(japanese).slice(4))).note, japanese.note);
+    // Lernpfade tragen einen Hinweis, aber keinen Umfang
+    const pathHw = roundTrip({ kind: "path", path: getLex("LEARNING_PATHS")[0].id, stage: 1, note, limitType: "tasks", limitValue: 5 });
+    assert.strictEqual(pathHw.note, note);
+    assert.strictEqual(pathHw.limitValue, undefined);
+    // Der Umfang eines Übe-Mixes wird nicht ungefragt zur Hausaufgabe
+    assert.ok(!sb.isHomeworkAssignment(sb.buildHomeworkPayloadFromMix({ title: "Mix", steps: [{ ...base, limitType: "tasks", limitValue: 5 }] })));
+  });
+
+  t.test("Umfang und Hinweis: Deutscher Satz mit 60 Zeichen passt bei jeder Übung in den QR-Code", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const note = "Übe täglich fünf Minuten: erst mitsummen, dann antworten!!!!".slice(0, 60);
+    for (const [mode, spec] of Object.entries(getLex("EXERCISE_MODE_REGISTRY"))) {
+      const url = sb.buildHomeworkShareUrl({ mode, level: spec.levels[spec.levels.length - 1], bpm: 120, limitType: "minutes", limitValue: 10, note });
+      assert.ok(sb.renderQrCodeSvg(url).startsWith("<svg"), `${mode}: ${Buffer.byteLength(url, "utf8")} Byte`);
+    }
+  });
+
+  t.test("Teilen-Fenster: Umfang und Hinweis ändern Link und Karte, fremder Text bleibt Text", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    sb.setModalVisibility = () => {};
+    sb.pushAppHistory = () => {};
+    sb.clearHomeworkUrlHash = () => {};
+    const link = () => sb.parseHomeworkHash(dom.el("homeworkShareUrlInput").value.split("lauscher/")[1]);
+    sb.openHomeworkShareModal({ mode: "interval-melodic", level: 2 });
+    assert.strictEqual(link().limitValue, undefined);
+    sb.setHomeworkShareLimit({ limitType: "tasks", limitValue: 10 });
+    sb.updateHomeworkShareData({ note: "Erst mitsummen" });
+    assert.strictEqual(link().limitValue, 10);
+    assert.strictEqual(link().note, "Erst mitsummen");
+    assert.match(dom.el("homeworkShareSummaryChips").innerHTML, /10 Aufgaben/);
+    sb.setHomeworkShareLimit(null);
+    assert.strictEqual(link().limitValue, undefined);
+    assert.strictEqual(link().note, "Erst mitsummen", "der Hinweis bleibt");
+    // Eine Lehrkraft teilt auch ohne Umfang eine Hausaufgabe
+    state.profile.role = "teacher";
+    sb.openHomeworkShareModal({ mode: "interval-melodic", level: 2 });
+    assert.strictEqual(link().homework, true);
+    // Empfang: Überschrift aus dem Link, Hinweis nie als HTML
+    state.profile.role = "self";
+    const evil = "<img src=x onerror=alert(1)>";
+    sb.openHomeworkStartModal({ mode: "interval-melodic", level: 2, note: evil });
+    assert.strictEqual(dom.el("homeworkStartHeading").textContent, "Deine Hausaufgabe");
+    assert.strictEqual(dom.el("homeworkStartNoteText").textContent, evil);
+    assert.ok(!dom.el("homeworkStartNote").classList.contains("hidden"));
+    sb.openHomeworkStartModal({ mode: "interval-melodic", level: 2 });
+    assert.strictEqual(dom.el("homeworkStartHeading").textContent, "Geteilte Übung");
+    assert.ok(dom.el("homeworkStartNote").classList.contains("hidden"));
+  });
+
+  t.test("Start mit Umfang: läuft als Runde, zeigt den Hinweis und stellt eigene Einstellungen wieder her", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const toasts = [];
+    const summaries = [];
+    ["setModalVisibility", "clearHomeworkUrlHash", "switchView", "playSequence", "prepareAudioNonBlocking", "replaceAppHistory"].forEach(name => { sb[name] = () => {}; });
+    sb.showAppToast = (msg) => { toasts.push(msg); };
+    sb.finishRoundWithMusic = (_r, summary) => { summaries.push(summary); };
+    state.settings.mode = "chord-arp-up";
+    const hw = sb.parseHomeworkHash("#hw=m=interval-melodic&l=2&n=3&h=Erst+mitsummen");
+    try {
+      assert.strictEqual(sb.applyHomeworkConfigAndLaunch(hw), true);
+      assert.ok(sb.isPracticeMixActive());
+      assert.strictEqual(state.settings.mode, "interval-melodic");
+      assert.strictEqual(state.settings.intervalDifficulty, 2);
+      assert.strictEqual(toasts.at(-1), "Erst mitsummen");
+      assert.match(sb.getPracticeMixHeaderText(), /^Hausaufgabe • 1 \/ 3$/);
+      for (let i = 0; i < 3; i++) sb.notePracticeMixSolved({ type: "interval-melodic", practiceMixTask: true, hadWrongAttempt: i === 0 });
+      sb.completePracticeMix();
+      assert.strictEqual(summaries.length, 1);
+      assert.strictEqual(summaries[0].mixTitle, "Hausaufgabe");
+      assert.strictEqual(summaries[0].done, 3);
+      assert.strictEqual(summaries[0].firstTry, 2);
+      assert.deepStrictEqual(plain(summaries[0].homework), plain(hw), "„Noch eine Runde“ startet dieselbe Hausaufgabe");
+      assert.strictEqual(state.settings.mode, "chord-arp-up");
+      // Überschrift am Ende: eigener Satz ohne Titel, mit Titel dessen Name
+      state.settings.language = "es";
+      sb.openDailyRoundSummary(summaries[0]);
+      assert.strictEqual(dom.el("dailyRoundHeading").textContent, "¡Tarea completada!");
+      state.settings.language = "de";
+      sb.openDailyRoundSummary({ ...summaries[0], mixTitle: "Woche 3", homework: { ...hw, title: "Woche 3" } });
+      assert.strictEqual(dom.el("dailyRoundHeading").textContent, "Woche 3 geschafft!");
+    } finally {
+      state.practiceMix = null;
+    }
+  });
+
+  t.test("Erster Start mit Hausaufgabe: Aufgabe gleich nach der Sprache, der Rest der Einführung beim nächsten Start", { tier: "fast" }, (ctx) => {
+    const wizard = getLex("_welcomeOnboardingState"); // const-Objekt: Felder von Hand zurücksetzen
+    const saved = { ...wizard };
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    ctx.useFakeTimers();
+    ["prepareAudioNonBlocking", "prepareWelcomeMusic", "saveVisualPrefs", "setLanguagePreference", "showAppToast"].forEach(name => { sb[name] = () => {}; });
+    const launched = [];
+    sb.applyHomeworkConfigAndLaunch = (hw) => { launched.push(hw); return true; };
+    const steps = () => Array.from(sb.getActiveWelcomeWizardSteps());
+    const hw = sb.sanitizeHomeworkPayload({ mode: "interval-melodic", level: 2, limitType: "tasks", limitValue: 10 });
+    state.settings.onboardingDone = false;
+    state.profile.hasPracticed = false;
+    try {
+      sb.clearPendingHomework();
+      sb.openFirstRunOnboarding();
+      const own = steps();
+      assert.ok(!own.includes("welcomeStepHomework"));
+
+      sb.keepHomeworkForLater(hw);
+      sb.openFirstRunOnboarding();
+      assert.strictEqual(wizard.currentStep, 0, "die Sprache kommt zuerst");
+      assert.deepStrictEqual(steps(), [own[0], "welcomeStepHomework", ...own.slice(1)]);
+
+      // „Erst einrichten“: gewohnte Schritte, die Aufgabe wartet
+      sb.goToWelcomeStep(1, { immediate: true });
+      assert.ok(dom.el("welcomeProgressHeader").classList.contains("hidden"));
+      sb.postponeWelcomeHomework();
+      assert.deepStrictEqual(steps(), own);
+      assert.strictEqual(wizard.currentStep, 1);
+      assert.ok(!dom.el("welcomeProgressHeader").classList.contains("hidden"));
+      assert.deepStrictEqual(plain(sb.getPendingHomework()), plain(hw));
+
+      // „Loslegen“: startet sofort, das Einrichten steht noch aus
+      sb.offerHomeworkInWelcome(hw);
+      assert.strictEqual(steps()[wizard.currentStep], "welcomeStepHomework");
+      sb.launchWelcomeHomework();
+      sb.launchWelcomeHomework();
+      assert.strictEqual(launched.length, 1, "Doppeltipp startet nur einmal");
+      assert.strictEqual(sb.getPendingHomework(), null);
+      assert.ok(dom.el("welcomeOnboarding").classList.contains("hidden"));
+      assert.strictEqual(state.settings.onboardingDone, false);
+
+      // Nächster Start: ohne Sprachwahl weiter
+      state.profile.hasPracticed = true;
+      sb.openFirstRunOnboarding();
+      assert.strictEqual(wizard.currentStep, 1);
+      assert.deepStrictEqual(steps(), own);
+
+      // Im Entdecker-Modus gesperrt: erst nach dem Einrichten als Karte
+      state.settings.explorerMode = true;
+      const blocked = Object.keys(getLex("EXERCISE_MODE_REGISTRY")).map(mode => sb.sanitizeHomeworkPayload({ mode, level: getLex("EXERCISE_MODE_REGISTRY")[mode].levels[0] }))
+        .find(entry => entry && !sb.isHomeworkAllowedInExplorer(entry));
+      sb.keepHomeworkForLater(blocked);
+      sb.openFirstRunOnboarding();
+      assert.deepStrictEqual(steps(), own);
+      assert.ok(sb.getPendingHomework());
+    } finally {
+      sb.clearPendingHomework();
+      sb.clearWelcomeOnboardingTimers();
+      Object.assign(wizard, saved);
+    }
+  });
 };
