@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Lauscher’s web app is also available at lauscher.app. “Take progress with me” hands your profile from the old address to the new one directly in your browser, without a server, and asks before anything is replaced.
 - “For your lesson”: after homework with an amount, Lauscher sums up what you practiced, how many tasks were right on the first try and what is still tricky, for example “major 3rd ↔ perfect 4th”. Tap “Save for my lesson” and the card waits on the home screen for your next lesson. It works without practice statistics, contains no dates or practice times and stays on your device.
 - Homework with an amount and a note: when you share an exercise, you can now add “10 tasks” or “5 min” and a short sentence such as “Hum along first, then answer”. Lauscher counts along, ends by itself with “Homework done!” and restores the previous settings afterwards. Learning paths can carry a note, too. Links you have already shared keep working.
 - Practice only the answers you choose: the new “Answers” chip in intervals, chords, inversions, cadences, scale degrees, scales and modes, meter, groove, intonation and frequencies lets you tap two, three or more answers. Only these come up and only these are shown, each equally often. Your most recent mix-ups are one tap away. After a mistake, “Why does it sound like that?” offers “Practice just these two”. These tasks are easier, so they don’t count toward “Mastered”, and the next time you open the exercise all answers are back.
@@ -12,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - If “Major or minor” is still mostly guesswork after 20 tasks (fewer than 15 right on the first try), Lauscher says once that many people find this hard at first and suggests practicing melodies or rhythm before coming back. You can also just keep going.
 
 **Improved**
+- On your first visit to the web app, the piano now loads earlier. If it is still on its way when you tap play, Lauscher briefly waits and tells you so instead of starting with a substitute tone.
 - If you open Lauscher for the first time through a homework link, the task now comes right after choosing a language. The rest of the welcome follows the next time you open the app, or first if you prefer.
 - “Songs by Ear” now leads to your own songs: four optional articles at the end of stages 2 to 5 each finish with a small task on a song you choose, from tapping along with the bass to finding the key. Everything you have already completed stays checked.
 - “Choir Singer Ready” now includes reading music: optional steps for treble and bass clef, followed by the first three levels of “Sight-Singing”. Your progress stays as it is.

@@ -772,6 +772,20 @@
         </div>
       </section>
 
+      <!-- Umzug nach lauscher.app: nur auf der alten Web-Adresse (js/web-move.js) -->
+      <section id="homeMoveNotice" class="home-stats-notice hidden" aria-labelledby="homeMoveTitle">
+        <h2 id="homeMoveTitle" class="home-stats-notice-title" data-i18n="home.moveTitle">Lauscher zieht um</h2>
+        <p data-i18n="home.moveText">Die neue Adresse ist lauscher.app. Dein Browser speichert den Fortschritt für jede Adresse getrennt, deshalb nimmst du ihn am besten gleich mit.</p>
+        <p id="homeMoveHow" data-i18n="home.moveHow">Lauscher öffnet die neue Adresse in einem neuen Tab und übergibt deinen Stand direkt im Browser. Er kommt dabei auf keinen Server, und hier bleibt alles erhalten.</p>
+        <p id="homeMoveHowInstalled" class="hidden" data-i18n="home.moveHowInstalled">Speichere zuerst eine Sicherung. Öffne dann lauscher.app im Browser und füge Lauscher dort neu zum Startbildschirm hinzu. Beim ersten Start wählst du „Sicherung laden“.</p>
+        <p id="homeMoveStatus" class="hidden" role="status"></p>
+        <div class="home-stats-notice-actions">
+          <button id="homeMoveBtn" type="button" class="btn-tool" data-i18n="home.moveBtn">Fortschritt mitnehmen</button>
+          <button id="homeMoveBackupBtn" type="button" class="btn-tool" data-i18n="home.moveBackupBtn">Sicherung speichern</button>
+          <button id="homeMoveLaterBtn" type="button" class="btn-tool" data-i18n="home.moveLaterBtn">Später</button>
+        </div>
+      </section>
+
       <!-- Einmaliger Hinweis für bestehende Profile: Übungsstatistik ist jetzt freiwillig (js/practice-stats.js) -->
       <section id="homePracticeStatsNotice" class="home-stats-notice hidden" aria-labelledby="homePracticeStatsNoticeTitle">
         <h2 id="homePracticeStatsNoticeTitle" class="home-stats-notice-title" data-i18n="home.statsNoticeTitle">Übungsstatistik: Du entscheidest</h2>
@@ -5506,6 +5520,7 @@
   <script src="js/android-widgets.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/lesson-card.js"></script>
+  <script src="js/web-move.js"></script>
   <script src="js/explorer.js"></script>
   <script src="js/settings-share.js"></script>
   <script src="js/knowledge-bridge.js"></script>

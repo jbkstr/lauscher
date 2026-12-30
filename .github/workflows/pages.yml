@@ -158,8 +158,17 @@ jobs:
           # Beim ersten Mal braucht das Zertifikat einige Minuten
           for try in $(seq 20); do
             if curl -fsS --max-time 20 https://lauscher.app/sw.js -o live-sw.js && cmp -s live-sw.js _site/sw.js; then
-              curl -fsS --max-time 20 -o /dev/null https://lauscher.app/
-              echo "✓ lauscher.app zeigt den neuen Stand."
+              # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (z. B. Web Analytics), aber nur
+              # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
+              for page in "" privacy.html; do
+                curl -fsS --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live.html
+                if ! cmp -s live.html "_site/${page:-index.html}"; then
+                  echo "::error::Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard Web Analytics für lauscher.app ausschalten."
+                  diff "_site/${page:-index.html}" live.html | cut -c1-300 | head -5 || true
+                  exit 1
+                fi
+              done
+              echo "✓ lauscher.app zeigt den neuen Stand unverändert."
               exit 0
             fi
             sleep 15

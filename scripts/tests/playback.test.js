@@ -969,5 +969,48 @@ module.exports = (t) => {
     assert.ok(groupsSeen.size >= 12, `zu wenige Tutorial-Mechaniken erreicht (${[...groupsSeen].join(", ")})`);
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
-};
 
+  t.test("Erster Klang: wartet auf unterwegs befindliche Instrumente, einzelne Tasten und Offline-Betrieb nicht", { tier: "fast" }, async (ctx) => {
+    const { timers, engine } = setup(ctx);
+    const flush = async () => { for (let i = 0; i < 12; i++) await Promise.resolve(); };
+    const toasts = [];
+    sb.showAppToast = (text) => { toasts.push(text); };
+    const saved = { ready: engine.wave1SamplesReady, promise: engine.wave1SamplesPromise };
+    const ask = async (options) => {
+      const result = { value: undefined };
+      sb.ensureAudioReadyFor(options).then(ok => { result.value = ok; });
+      await flush();
+      return result;
+    };
+    const guarded = { trackGen: false, guard: () => true };
+    try {
+      let arrive;
+      engine.wave1SamplesReady = false;
+      engine.wave1SamplesPromise = new Promise(resolve => { arrive = resolve; });
+      const first = await ask(guarded);
+      assert.strictEqual(first.value, undefined, "wartet auf das Klavier");
+      assert.strictEqual((await ask({ trackGen: false })).value, true, "einzelne Tasten klingen sofort");
+      timers.advance(600);
+      assert.strictEqual(toasts.length, 1, "nach kurzer Zeit erscheint ein Hinweis");
+      engine.wave1SamplesReady = true;
+      arrive();
+      await flush();
+      assert.strictEqual(first.value, true);
+
+      engine.wave1SamplesReady = false;
+      engine.wave1SamplesPromise = new Promise(() => {});
+      const stuck = await ask(guarded);
+      timers.advance(21000);
+      await flush();
+      assert.strictEqual(stuck.value, true, "nach der Höchstzeit spielt der Ersatzklang");
+
+      engine.wave1SamplesPromise = Promise.reject(new Error("offline"));
+      toasts.length = 0;
+      assert.strictEqual((await ask(guarded)).value, true, "gescheiterter Abruf hält nicht auf");
+      assert.strictEqual(toasts.length, 0);
+    } finally {
+      engine.wave1SamplesReady = saved.ready;
+      engine.wave1SamplesPromise = saved.promise;
+    }
+  });
+};

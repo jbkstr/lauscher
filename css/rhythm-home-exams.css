@@ -1405,7 +1405,8 @@
   }
 }
 
-/* Einmaliger Hinweis: Übungsstatistik ist freiwillig (js/practice-stats.js). Beide Antworten sehen gleich aus. */
+/* Einmaliger Hinweis: Übungsstatistik ist freiwillig (js/practice-stats.js). Beide Antworten sehen gleich aus.
+   Dieselbe Karte nutzt der Umzugshinweis (#homeMoveNotice, js/web-move.js). */
 .home-stats-notice {
   display: flex;
   flex-direction: column;
@@ -1444,6 +1445,11 @@
   justify-content: center;
   text-align: center;
   white-space: normal;
+}
+
+/* Umzug: Der Hauptweg steht allein in der ersten Zeile */
+.home-stats-notice-actions > #homeMoveBtn {
+  flex-basis: 100%;
 }
 
 .home-action-group .home-continue-pill {

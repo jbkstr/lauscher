@@ -228,10 +228,22 @@ function initPwaServiceWorker() {
       }
     }).catch(() => {});
   };
+  // Beim allerersten Besuch lädt der Service Worker die ganze App noch einmal. Das Klavier geht vor, sonst teilen sich
+  // beide das Netz und der erste Ton käme vom Ersatzklang.
+  const registerAfterPiano = () => {
+    if (navigator.serviceWorker.controller) {
+      register();
+      return;
+    }
+    Promise.race([
+      waitForSamplePackBundle("piano"),
+      new Promise(resolve => setTimeout(resolve, SAMPLE_WAIT_MAX_MS))
+    ]).then(register, register);
+  };
   if (document.readyState === "complete") {
-    register();
+    registerAfterPiano();
   } else {
-    window.addEventListener("load", register, { once: true });
+    window.addEventListener("load", registerAfterPiano, { once: true });
   }
 }
 
@@ -994,6 +1006,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const explorerPinModal = document.getElementById("explorerPinBackdrop");
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   initLessonCard();
+  initWebMove();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
   if (typeof initCrossTabProfileSync === "function") initCrossTabProfileSync();
@@ -1582,7 +1595,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (wave1 && typeof wave1.then === "function") {
         Promise.race([
           wave1.catch(() => {}),
-          new Promise(resolve => setTimeout(resolve, 2500))
+          new Promise(resolve => setTimeout(resolve, SAMPLE_WAIT_MAX_MS))
         ]).then(startHdMascot);
       } else {
         startHdMascot();
