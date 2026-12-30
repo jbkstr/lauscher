@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-59f3c2924a91";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-3c0801dbcbe6";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -165,21 +165,21 @@ const PRECACHE_URLS = [
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2",
   "./css/fonts/LauscherSans/LauscherSans-Regular.woff2",
   "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2",
-  "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png",
-  "./icons/favicon-64.png",
+  "./icons/apple-touch-icon-v2.png",
+  "./icons/favicon-32-v2.png",
+  "./icons/favicon-64-v2.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./css/icons/app-icon.jpg"
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=6be3abe1cb55",
+  "./index.html": "./index.html?h=9c2d5d2b45d1",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
-  "./imprint.html": "./imprint.html?h=1541f83b89dc",
-  "./privacy.html": "./privacy.html?h=b80a3133aa72",
-  "./terms.html": "./terms.html?h=db038c85757f",
-  "./licenses.html": "./licenses.html?h=564777bd7874",
+  "./imprint.html": "./imprint.html?h=2e5cc5e3c136",
+  "./privacy.html": "./privacy.html?h=d404b7d601bf",
+  "./terms.html": "./terms.html?h=fe80c268d907",
+  "./licenses.html": "./licenses.html?h=cde163ac65eb",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=429dcdb09f95",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=5f72a27a8179",
@@ -329,9 +329,9 @@ const PRECACHE_KEYS = {
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium.woff2?h=62368201a9fb",
   "./css/fonts/LauscherSans/LauscherSans-Regular.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular.woff2?h=67798f85f1c6",
   "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2?h=2dc100f15875",
-  "./icons/apple-touch-icon.png": "./icons/apple-touch-icon.png?h=71242a908b27",
-  "./icons/favicon-32.png": "./icons/favicon-32.png?h=1363a5cddb17",
-  "./icons/favicon-64.png": "./icons/favicon-64.png?h=6908ade21bb7",
+  "./icons/apple-touch-icon-v2.png": "./icons/apple-touch-icon-v2.png?h=71242a908b27",
+  "./icons/favicon-32-v2.png": "./icons/favicon-32-v2.png?h=dfd19f653e37",
+  "./icons/favicon-64-v2.png": "./icons/favicon-64-v2.png?h=75d53b4198ef",
   "./icons/icon-192.png": "./icons/icon-192.png?h=c3c5d1bd9acb",
   "./icons/icon-512.png": "./icons/icon-512.png?h=55ed5eeb46a7",
   "./css/icons/app-icon.jpg": "./css/icons/app-icon.jpg?h=68aae3184005"

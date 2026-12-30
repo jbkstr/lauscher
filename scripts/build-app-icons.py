@@ -7,9 +7,9 @@ Master (2048 × 2048 px, Gemini-Ausgabe vom 11.12.2026):
 
 Erzeugt:
   icons/icon-192.png, icons/icon-512.png   PWA-Manifest (any + maskable; das Ohr liegt in der 80-%-Sicherheitszone)
-  icons/apple-touch-icon.png               180 px
+  icons/apple-touch-icon-v2.png            180 px (Safari-Favoriten, iOS-Home-Bildschirm)
   css/icons/app-icon.jpg                   288 px (Über-Fenster, Rechtsseiten)
-  icons/favicon-32.png, icons/favicon-64.png   runde Variante: Ohr füllt den Kreis
+  icons/favicon-32-v2.png, icons/favicon-64-v2.png   Squircle wie im Über-Fenster, Ohr etwas größer als im App-Icon
   design/app-icon-ios-1024.png             iOS-App-Icon (RGB ohne Alpha), sync-ios.sh kopiert es
   design/android-launcher/res/…            adaptives Android-Launcher-Icon (Hintergrund, Vordergrund, Monochrom,
                                            Legacy- und runde Icons), sync-android.sh kopiert es ins Android-Projekt
@@ -21,6 +21,7 @@ der Alpha-Maske nachgebildet (an die Vorlage angepasst), darüber das transparen
 
 Aufruf: python3 scripts/build-app-icons.py
 """
+import math
 import sys
 from pathlib import Path
 
@@ -49,6 +50,10 @@ SHADOWS = ((4 / 256, 7 / 256, 3 / 256, 0.34), (8 / 256, 14 / 256, 24 / 256, 0.02
 EAR_MAX_R_FROM_CENTER = 0.384
 EAR_CIRCLE_CENTER = (0.5386, 0.4976)
 EAR_CIRCLE_R = 0.3657
+
+# Browser merken sich Tab- und Lesezeichen-Icons unter ihrer Adresse. Ändert sich das Motiv, hier hochzählen und die
+# <link>-Zeilen in index.html und den Rechtstext-Seiten anpassen, sonst zeigen Lesezeichen weiter das alte Bild.
+WEB_ICON_REV = "v2"
 
 WORK = 1024  # Arbeitsauflösung für zusammengesetzte Bilder
 
@@ -101,13 +106,22 @@ def compose(ear, size, scale, center=(0.5, 0.5), anchor=(0.5, 0.5), with_bg=True
 
 
 def mask_shape(img, shape, radius_frac=0.0):
-    """Rund oder mit abgerundeten Ecken freistellen (4-fach überabgetastet)."""
+    """Rund, als Squircle oder mit abgerundeten Ecken freistellen (4-fach überabgetastet)."""
     w = img.size[0]
     big = w * 4
     m = Image.new("L", (big, big), 0)
     d = ImageDraw.Draw(m)
     if shape == "circle":
         d.ellipse((0, 0, big - 1, big - 1), fill=255)
+    elif shape == "squircle":
+        # Superellipse |x|⁵ + |y|⁵ = 1, dieselbe Form wie #lauscherSquircle in index.html
+        half = (big - 1) / 2
+        points = []
+        for i in range(720):
+            t = 2 * math.pi * i / 720
+            c, s = math.cos(t), math.sin(t)
+            points.append((half + half * math.copysign(abs(c) ** 0.4, c), half + half * math.copysign(abs(s) ** 0.4, s)))
+        d.polygon(points, fill=255)
     else:
         d.rounded_rectangle((0, 0, big - 1, big - 1), radius=round(big * radius_frac), fill=255)
     m = m.resize((w, w), Image.LANCZOS)
@@ -142,6 +156,13 @@ def round_icon(ear, size, fill=0.88):
     return down(mask_shape(img, "circle"), size)
 
 
+def favicon(ear, size, fill=0.84):
+    """Squircle für Tab und Lesezeichen: Ohr mittig, Höhe = `fill` der Kante und damit größer als im App-Icon (bei 16 px erkennbar)."""
+    left, top, right, bottom = (v / ear.size[0] for v in ear.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
+    img = compose(ear, WORK, fill / (bottom - top), anchor=((left + right) / 2, (top + bottom) / 2))
+    return down(mask_shape(img, "squircle"), size)
+
+
 def monochrome(ear_layer):
     """Android-Themensymbol: Navy deckend, Koralle halb, Creme frei – so bleibt die Ohrmuschel erkennbar."""
     lum = ear_layer.convert("RGB").convert("L")
@@ -163,13 +184,13 @@ def main():
     print("Web & PWA:")
     for size in (192, 512):
         save_png(down(full, size), ICONS / f"icon-{size}.png")
-    save_png(down(full, 180), ICONS / "apple-touch-icon.png")
+    save_png(down(full, 180), ICONS / f"apple-touch-icon-{WEB_ICON_REV}.png")
     small = down(full, 288)
     (ROOT / "css/icons").mkdir(parents=True, exist_ok=True)
     small.save(ROOT / "css/icons/app-icon.jpg", quality=90, optimize=True, progressive=True)
     print("  css/icons/app-icon.jpg  288×288")
     for size in (32, 64):
-        save_png(round_icon(ear, size), ICONS / f"favicon-{size}.png")
+        save_png(favicon(ear, size), ICONS / f"favicon-{size}-{WEB_ICON_REV}.png")
 
     print("iOS:")
     save_png(down(full, 1024).convert("RGB"), DESIGN / "app-icon-ios-1024.png")
