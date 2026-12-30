@@ -539,6 +539,14 @@
       return shellRoots(d);
     };
     withPracticeStats("practice-stats:notice", "main", { choice: null, stats: true }, showShell("home", "homePracticeStatsNotice"));
+    for (const installed of [false, true]) {
+      screens.push({ id: `web-move:${installed ? "installed" : "notice"}`, group: "main",
+        async open() {
+          w.showWebMoveNotice(installed);
+          return showShell("home", "homeMoveNotice")();
+        },
+        cleanup() { w.hideWebMoveNotice(); } });
+    }
     withPracticeStats("practice-stats:account-off", "account", { choice: "off", stats: false }, showShell("space", "spaceOverviewCard"));
     withPracticeStats("practice-stats:account-kept", "account", { choice: "off", stats: true }, showShell("space", "spaceOverviewCard"));
     withPracticeStats("practice-stats:account-on", "account", { choice: "on", stats: true }, showShell("space", "spaceOverviewCard"));

@@ -21832,6 +21832,34 @@ registerColocatedStatic({
     ko: "통계가 없어도 학습 진도는 그대로 저장돼요. 설정에서 언제든 바꿀 수 있어요.",
     hu: "A haladásod statisztika nélkül is megmarad. A döntésedet bármikor megváltoztathatod a beállításokban."
   },
+  "home.moveTitle": {
+    de: "Lauscher zieht um",
+    en: "Lauscher is moving"
+  },
+  "home.moveText": {
+    de: "Die neue Adresse ist lauscher.app. Dein Browser speichert den Fortschritt für jede Adresse getrennt, deshalb nimmst du ihn am besten gleich mit.",
+    en: "The new address is lauscher.app. Your browser stores progress separately for each address, so it’s best to take yours with you now."
+  },
+  "home.moveHow": {
+    de: "Lauscher öffnet die neue Adresse in einem neuen Tab und übergibt deinen Stand direkt im Browser. Er kommt dabei auf keinen Server, und hier bleibt alles erhalten.",
+    en: "Lauscher opens the new address in a new tab and hands over your progress directly in the browser. It never reaches a server, and everything stays here as well."
+  },
+  "home.moveHowInstalled": {
+    de: "Speichere zuerst eine Sicherung. Öffne dann lauscher.app im Browser und füge Lauscher dort neu zum Startbildschirm hinzu. Beim ersten Start wählst du „Sicherung laden“.",
+    en: "Save a backup first. Then open lauscher.app in your browser and add Lauscher to your home screen again from there. The first time you open it, choose “Load backup”."
+  },
+  "home.moveBtn": {
+    de: "Fortschritt mitnehmen",
+    en: "Take progress with me"
+  },
+  "home.moveBackupBtn": {
+    de: "Sicherung speichern",
+    en: "Save a backup"
+  },
+  "home.moveLaterBtn": {
+    de: "Später",
+    en: "Later"
+  },
   "home.statsNoticeTitle": {
     de: "Übungsstatistik: Du entscheidest",
     en: "Practice statistics: you decide",

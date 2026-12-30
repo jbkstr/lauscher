@@ -177,6 +177,10 @@ const SUITES = {
     title: "Hausaufgaben- & Mix-Links, QR-Code, Karte für die Stunde",
     files: ["js/homework.js", "js/lesson-card.js"]
   },
+  "web-move": {
+    title: "Umzug der Web-App: Fortschritt an die neue Adresse übergeben",
+    files: ["js/web-move.js", "js/profile-backup.js"]
+  },
   "settings-share": {
     title: "Einstellungen teilen, übernehmen & Link einfügen",
     files: ["js/settings-share.js", "js/homework.js", "js/onboarding.js", "js/explorer.js"]

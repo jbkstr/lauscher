@@ -728,6 +728,7 @@ function finishProfileImport(prepared) {
     showAppToast(`✓ ${tr("Profil geladen", "Profile loaded")}`, "success");
     // Sicherung im Willkommens-Assistenten geladen (z. B. nach Neuinstallation): Einrichtung ist damit erledigt
     if (typeof finishWelcomeOnboardingAfterRestore === "function") finishWelcomeOnboardingAfterRestore();
+    if (prepared.fromWebMove) confirmWebMoveDone(); // js/web-move.js
   } else {
     reportProfileImportError(result.error);
   }

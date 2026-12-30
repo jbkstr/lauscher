@@ -994,6 +994,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const explorerPinModal = document.getElementById("explorerPinBackdrop");
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   initLessonCard();
+  initWebMove();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
   if (typeof initCrossTabProfileSync === "function") initCrossTabProfileSync();
