@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Claude 1 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Codex · [PR #215](https://github.com/jbkstr/lauscher/pull/215) · `codex/lauschebaer-kritische-bildfehler` · 17 Korrekturen an Freistellung, Fell, Requisiten und Posenwahl. Die unabhängige Sichtprüfung steht noch aus.
+Claude 2 · `claude/project-thread-gnos3s` · Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10). Wer Konzertsaal schon hatte, behält ihn (Schema 32). Fertig und getestet. Offen: Neu-Design für Konzertsaal, drei Entwürfe liegen bei Jens zur Auswahl.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
