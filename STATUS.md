@@ -18,7 +18,8 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- **Downloadseite für Android** (Claude 1, Zweig `claude/project-thread-oqwjll`, Entwurf auf Deutsch und Englisch): `android.html` mit `android-page/`, geplant als `lauscher.app/android`. Version, Prüfsumme und Adresse der APK stehen nur in `android-page/release.js`.
+  Fehlt noch: Rückmeldung von Jens zum Entwurf, Domain und Ort der APK, Aufnahme in `collect_assets()` (vorher geht die Seite nicht online), Links im Über-Fenster und in der README, automatisches Eintragen beim Release, Rechtstexte zur neuen Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
