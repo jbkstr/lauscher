@@ -249,6 +249,12 @@ def cutout(im: Image.Image, hole_is_background=None, background_points=None, lab
     nur Rauschen und das Wasserzeichen unten rechts fallen weg."""
     if im.mode == "RGBA":
         alpha = im.getchannel("A").point(lambda a: 0 if a < ALPHA_FLOOR else a)
+        # Manche transparenten PNGs haben in der äußersten Pixelzeile bzw. -spalte
+        # schwache Streifen. Sie blähen den Motivrahmen in beiden Größen auf.
+        w, h = alpha.size
+        for edge in ((0, 0, w, 1), (0, h - 1, w, h), (0, 0, 1, h), (w - 1, 0, w, h)):
+            if alpha.crop(edge).getextrema()[1] < 128:
+                alpha.paste(0, edge)
         remove_corner_watermark(alpha)
         if background_points and background_points(alpha_bbox(alpha)):
             print(f"  Hinweis: {label} hat echten Alphakanal – BACKGROUND_HOLES-Punkte werden nicht gebraucht.")
@@ -282,7 +288,15 @@ def cutout(im: Image.Image, hole_is_background=None, background_points=None, lab
         print(f"  Warnung: {label} – BACKGROUND_HOLES-Punkt Nr. {i + 1} trifft keine weiße Fläche.")
     # weißen Saum entfernen: Maske minimal schrumpfen, dann weich auslaufen lassen
     k = max(3, round(w / 700) * 2 + 1)
-    return alpha.filter(ImageFilter.MinFilter(k)).filter(ImageFilter.GaussianBlur(w / 1400))
+    trimmed = alpha.filter(ImageFilter.MinFilter(k))
+    if label in ("hd_standard_thinking_05", "hd_standard_thinking_06"):
+        # Die feinen Noten links vom Ohr sind schmaler als der Saumfilter.
+        # Nur dort die bereits freigestellte Maske ohne Schrumpfen übernehmen.
+        region = Image.new("L", im.size)
+        ImageDraw.Draw(region).polygon([(round(x*w), round(y*h)) for x, y in
+                                        ((.15, .26), (.26, .26), (.32, .35), (.31, .43), (.15, .43))], fill=255)
+        trimmed.paste(alpha, mask=region)
+    return trimmed.filter(ImageFilter.GaussianBlur(w / 1400))
 
 
 def ref_alpha_at(ref: Image.Image, x: float, y: float) -> float:

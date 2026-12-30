@@ -6,7 +6,8 @@ Mit diesem Paket kann Gemini neue Bilder von Lauscher erstellen (neue Posen im S
 
 | Datei | Wofür |
 |---|---|
-| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Standard & Metal, Checkliste, Dateinamen) und `lauscher-references.pdf` (alle Referenzbilder, eine pro Seite, 22 Seiten). |
+| [Charaktermodell 1.0](lauscher-art-director/character-model.pdf) | Verbindliche Zeichenvorlage für beide Looks. Grundform, Detailansichten, Farben, Gestik und Abnahme auf drei Seiten. Die vier Referenzen bleiben fest, auch wenn der Posenkatalog neu gebaut wird. |
+| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Standard & Metal, Checkliste, Dateinamen) sowie `character-model.pdf` (verbindliche Figur) und `lauscher-references.pdf` (alle Referenzbilder, eine pro Seite, 22 Seiten). |
 | `task-prompts.md` | Fertige Prompts zum Kopieren: neue Varianten, neue Stimmungen, Szenen, Nachbessern, Übergabe. Kann zusätzlich in den Skill. |
 | `references/` | Die Referenzbilder aus der PDF als einzelne Bilddateien, **zum Anhängen im Chat**: Modellblatt, Übersichtsbögen aller Posen, Abgabe-Probe (`delivery-check.png`), Farbpalette, App-Icon, Screenshots sowie die 8 Grundstimmungen (`ref_*.png`) und 7 Metal-Grundposen (`metal_ref_*.png`), 512 × 512 px auf Weiß. Weiß statt transparent, weil manche Bild-KIs angehängte Transparenz als Schwarz lesen. Aus den HD-Posen (384 px) gebaut, nur das Logo-Brustbild ist noch klein und daher weich. |
 | `poses/standard/*.jpg`, `poses/metal/*.jpg` | Alle Posen der App einzeln (512 px auf Weiß), benannt wie im Übersichtsbogen, z. B. `standard_listening_03.jpg` |
@@ -32,12 +33,12 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
 
 **Bilddateien** (PNG/JPG) nimmt der Skill-Upload nicht an, nur PDF, CSV, PY, TXT und MD. Deshalb stecken alle Bild-Referenzen in `lauscher-references.pdf`. Neue Referenzbilder also nicht einzeln hochladen, sondern per `build-gemini-references.py` in die PDF aufnehmen.
 
-**Ohne Skill:** In einem neuen Chat den Text von `SKILL.md` (ohne den Kopf zwischen den `---`-Zeilen) als erste Nachricht schicken und `brand-style-guide.md` sowie `lauscher-references.pdf` anhängen. Das musst du dann in jedem neuen Chat wiederholen.
+**Ohne Skill:** In einem neuen Chat den Text von `SKILL.md` (ohne den Kopf zwischen den `---`-Zeilen) als erste Nachricht schicken und `character-model.pdf`, `brand-style-guide.md` sowie `lauscher-references.pdf` anhängen. Das musst du dann in jedem neuen Chat wiederholen.
 
 ## Arbeiten
 
 1. Neuen Chat öffnen, mit `/` den Skill wählen und mit dem **Einstiegs-Prompt** aus `task-prompts.md` (Abschnitt 0) prüfen, ob Gemini den Kontext verstanden hat.
-2. Für jede Bildaufgabe **1–3 passende Einzelbilder anhängen**, am besten die weißen `ref_*.png` aus `references/` oder weitere Posen aus `poses/`. Im Chat werden Bilder angenommen. Die PDF im Skill nutzt Gemini als Kontext, direkt angehängte Bilder hält es aber deutlich genauer ein.
+2. Für jede Bildaufgabe **`references/ref_idle.png` als Hauptreferenz anhängen**, dazu je nach Aufgabe bis zu zwei Beispiele für Geste oder Kleidung. Im Chat werden Bilder angenommen. Die PDF im Skill nutzt Gemini als Kontext, direkt angehängte Bilder hält es aber deutlich genauer ein.
    - **Erst testen:** Google dokumentiert nicht, ob die Bildgenerierung mit aktivem Skill voll funktioniert (Canvas, Deep Research, Video und Musik gehen mit Skills ausdrücklich nicht). Klappt die Bildgenerierung nicht, den Weg „Ohne Skill“ nehmen.
 3. Ein Bild pro Runde erzeugen lassen, bewerten, gezielt nachbessern (Abschnitt 3).
 4. Einen langen Chat pro Serie verwenden, damit Gemini die bisherigen Bilder als Referenz im Verlauf behält.

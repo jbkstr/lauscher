@@ -31,6 +31,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Consolidated overlapping CSS layers across exercises, warmup, mixer, exams, account, settings, categories, knowledge, and tools (−2,345 lines) without changing visual appearance, themes, landscape layout, or accessibility.
 
 **Fixed**
+- Refined the raccoon's proportions, paws and striped tail across Standard and Metal poses, keeping the gestures and how the raccoon holds each instrument.
+- Matched the raccoon's eyes, facial markings and forehead fur across Standard and Metal poses while keeping each expression and gesture.
+- Corrected the raccoon's counting paw and restored both ears in the Metal pose with the pencil and sheet music.
+- Restored opaque eyes and teeth on affected raccoon poses, preserved fine musical notes and corrected inconsistent sizing in six poses.
 - On narrow phones, long instrument names in the range comparison no longer break in the middle of a word. The name now sits above its bar, so the bars are wider and easier to compare, too.
 - In the piano accompaniment article, the labels for the right and left hand no longer break in the middle of a word in Spanish, Ukrainian and Greek.
 - In Japanese, labels in knowledge articles and exercise prompts no longer split katakana words across two lines.

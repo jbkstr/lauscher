@@ -4,12 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Codex · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Codex | Charaktermodell 1.0 für Lauschebär dokumentiert. Freistellung, Größe, Zählpfote und Metal-Ohren korrigiert, Gesichter, Körperbau, Pfoten und Schwänze angeglichen. | [210](https://github.com/jbkstr/lauscher/pull/210) |
 | 30.12.2026 | Claude 2 | „Tonleiter erkennen“ und „Taktart lesen“ bleiben nach einem Fehler still (`WRONG_COMPARE_SILENT_MODES`), Hinweis in 21 Sprachen. | [211](https://github.com/jbkstr/lauscher/pull/211) |
 | 30.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“ ist anfangs an, ein gespeichertes „aus“ bleibt. | [209](https://github.com/jbkstr/lauscher/pull/209) |
 | 29.12.2026 | Claude 2 | Freundliche Rückkehr: Nach mindestens sieben Tagen Pause begrüßt Lauschebär einmal auf der Startseite und bietet drei leichte Aufgaben an (21 Sprachen, Profilschema 31). | [208](https://github.com/jbkstr/lauscher/pull/208) |
@@ -24,6 +25,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft

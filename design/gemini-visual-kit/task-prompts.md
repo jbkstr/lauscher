@@ -1,12 +1,12 @@
 # Fertige Prompts für Gemini
 
-Zum Kopieren in einen Chat mit dem Skill `lauscher-art-director` (per `/` bzw. `@` auswählen oder einfach drauflos schreiben). Text in `[eckigen Klammern]` anpassen. Hänge bei Bildaufgaben immer **1–3 passende Einzelbilder** aus `poses/` an, denn angehängte Bilder hält Gemini am genauesten ein.
+Zum Kopieren in einen Chat mit dem Skill `lauscher-art-director` (per `/` bzw. `@` auswählen oder einfach drauflos schreiben). Text in `[eckigen Klammern]` anpassen. Hänge bei Bildaufgaben zuerst **`references/ref_idle.png`** für Figur und Stil an. Ergänze bei Bedarf bis zu zwei Beispiele für Haltung oder Kleidung.
 
 ---
 
 ## 0. Einstieg (erste Nachricht in einem neuen Chat)
 
-> Lies den Stilleitfaden und schau dir das Modellblatt in `lauscher-references.pdf` an. Fasse mir in 5 Stichpunkten zusammen, was Lauscher ausmacht und worauf du bei jedem Bild achtest. Noch kein Bild erzeugen.
+> Lies `character-model.pdf` und den Stilleitfaden. Schau dir die vier Referenzen auf den Seiten 3, 4, 5 und 11 in `lauscher-references.pdf` an. Fasse mir in 5 Stichpunkten zusammen, was Lauscher ausmacht und worauf du bei jedem Bild achtest. Noch kein Bild erzeugen.
 
 So prüfst du, ob Gemini den Kontext verstanden hat, bevor Quota in Bilder fließt.
 
@@ -14,9 +14,9 @@ So prüfst du, ob Gemini den Kontext verstanden hat, bevor Quota in Bilder flie�
 
 ## 1. Neue Variante einer Grundstimmung (Standard-Look)
 
-Anhängen: `references/ref_[stimmung].png` und eine zweite Variante derselben Stimmung aus `poses/standard/`.
+Anhängen: `references/ref_idle.png` und für die Geste `references/ref_[stimmung].png`.
 
-> Erstelle eine neue Variante für die Stimmung **[awaiting]** im Standard-Look. Idee: [Lauscher sitzt im Schneidersitz und tippt erwartungsvoll mit einer Pfote auf sein Knie]. Halte dich genau an Figur und Stil der angehängten Bilder. Transparenter Hintergrund. Dateiname: `standard_[awaiting]_[9].png`.
+> Erstelle eine neue Variante für die Stimmung **[awaiting]** im Standard-Look. Idee: [Lauscher sitzt im Schneidersitz und tippt erwartungsvoll mit einer Pfote auf sein Knie]. Halte dich für Figur und Stil an `standard_idle_01` aus dem Charaktermodell. Transparenter Hintergrund. Dateiname: `standard_[awaiting]_[9].png`.
 
 Bestand (Stand 10.12.2026 abends, Standard / Metal): `question` 13 / 8, `idle` 11 / 9, `listening` 11 / 5, `happy` 11 / 7, `thinking` 10 / 8, `awaiting` 10 / 7, `break` 8 / 7. Ab etwa 10 Varianten fällt weitere Abwechslung kaum noch auf; im Standard-Look sind die Grundstimmungen damit gut abgedeckt. Die Nummer im Dateinamen ist nur ein Zähler; den Platz in der App vergibt der Einbau.
 
@@ -29,7 +29,7 @@ Die Ideenliste vom 10.12. ist umgesetzt (Bauchlage, Muschel-Ohr, Kopfhörer, Dir
 
 Die Stimmungen `celebrate`, `encourage`, `singing`, `pointing` und `empty` (Tabelle im Leitfaden, Abschnitt 2.3) gibt es in der App noch nicht. Claude Code baut sie ein, sobald Bilder da sind. Für den Anfang reichen 3–4 Varianten je Stimmung. Anhängen: `references/ref_idle.png` und eine Pose mit ähnlicher Körperhaltung aus `poses/standard/`.
 
-> Erstelle ein Bild für die neue Stimmung **[celebrate]** im Standard-Look: [Lauscher hält stolz einen kleinen goldenen Pokal mit Notenschlüssel-Griff hoch, um ihn herum ein paar Noten wie Konfetti]. Halte dich genau an Figur und Stil der angehängten Bilder. Transparenter Hintergrund. Dateiname: `standard_[celebrate]_[1].png`.
+> Erstelle ein Bild für die neue Stimmung **[celebrate]** im Standard-Look: [Lauscher hält stolz einen kleinen goldenen Pokal mit Notenschlüssel-Griff hoch, um ihn herum ein paar Noten wie Konfetti]. Halte dich für Figur und Stil an `standard_idle_01` aus dem Charaktermodell. Transparenter Hintergrund. Dateiname: `standard_[celebrate]_[1].png`.
 
 Ideen:
 - `celebrate`: Pokal hochhalten; Orden an der Brust und stolz die Brust rausstrecken; Arme hoch im Noten-Konfetti; verbeugt sich wie nach einem Konzert
@@ -42,7 +42,7 @@ Ideen:
 
 ## 2. Illustration / Szene
 
-Anhängen: 1 passende Pose aus `poses/` (das Modellblatt steckt schon im Skill)
+Anhängen: `references/ref_idle.png` und eine passende Pose aus `poses/`.
 
 > Erstelle eine Illustration für [den Moment, in dem das Bonus-Theme „Konzertsaal“ freigeschaltet wird]: [Lauscher verbeugt sich auf einer kleinen Bühne mit rotem Vorhang, warmes Bühnenlicht]. Querformat [16:9]. Hintergrund im selben Aquarell-Stil, sehr hell und zurückhaltend, viel Weißraum, Lauscher deutlich im Vordergrund. Kein Text. Dateiname: `scene_[unlock_concert].png`.
 

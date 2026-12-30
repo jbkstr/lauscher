@@ -70,7 +70,9 @@ def render_small(im: Image.Image, ref: Image.Image = None, target=None, name: st
     w, h = max(1, round(fig.width * sc)), max(1, round(fig.height * sc))
     fig = fig.convert("RGBa").resize((w, h), Image.LANCZOS).convert("RGBA")
     canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-    canvas.paste(fig, (round(ox), round(oy)), fig)
+    # Die Figur bringt ihren Alphakanal schon mit. Als zusätzliche Maske
+    # würde er die Deckkraft quadrieren und dünne Noten verschwinden lassen.
+    canvas.paste(fig, (round(ox), round(oy)))
     return hd.color_match(canvas, ref, target=target)
 
 
