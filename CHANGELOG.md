@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.69.0-beta (Build 88) – 2026-12-30
 
 **Added**
 - Lauscher works best as an app, and the web version now helps you get there. After your first round of practice on a phone or tablet, Lauscher asks once whether you’d like a short guide for adding it to your home screen, with steps that match your browser. On iPhone and iPad, it also shows you how to bring your progress along. “Later” asks one more time at most, “No thanks” never again, and the guide always stays in “About Lauscher”.
