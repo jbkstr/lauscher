@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+- **Favicon als Squircle** (Claude 1, Zweig `claude/project-thread-qpjrtv`): Tab- und Lesezeichen-Icon sind ein Squircle und heißen neu (`…-v2.png`), damit Browser das alte Bild nicht weiter zeigen. Fertig und geprüft, es fehlt das Ja zum Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- The icon in browser tabs and bookmarks is now a squircle, like the app icon, instead of a circle. The icon files have new names, so browsers load the current ear instead of keeping an older one.
+
 ## 0.68.0-beta (Build 87) – 2026-12-30
 
 **Added**
