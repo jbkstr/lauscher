@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 2 | Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10) und als „Samt & Rampenlicht“ neu gestaltet. Wer Konzertsaal schon hatte, behält ihn (Schema 32). | [216](https://github.com/jbkstr/lauscher/pull/216) |
 | 30.12.2026 | Claude 1 | Favicon ist ein Squircle. Web-Icons heißen neu (`…-v2.png`), damit Lesezeichen das aktuelle Bild laden. | [214](https://github.com/jbkstr/lauscher/pull/214) |
 | 30.12.2026 | Claude 1 | Release 0.68.0-beta (Build 87) mit allem seit Build 86, iPhone- und Android-Projekte abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.68.0-beta) |
 | 30.12.2026 | Claude 1 | Notenlinien auf der Startseite laufen auf Tablet und im Web über die volle Breite, Handy unverändert. | [212](https://github.com/jbkstr/lauscher/pull/212) |
 | 30.12.2026 | Codex | Charaktermodell 1.0 für Lauschebär dokumentiert. Freistellung, Größe, Zählpfote und Metal-Ohren korrigiert, Gesichter, Körperbau, Pfoten und Schwänze angeglichen. | [210](https://github.com/jbkstr/lauscher/pull/210) |
-| 30.12.2026 | Claude 2 | „Tonleiter erkennen“ und „Taktart lesen“ bleiben nach einem Fehler still (`WRONG_COMPARE_SILENT_MODES`), Hinweis in 21 Sprachen. | [211](https://github.com/jbkstr/lauscher/pull/211) |
 
 ## Gerade in Arbeit
 
-Claude 2 · `claude/project-thread-gnos3s` · Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10). Wer Konzertsaal schon hatte, behält ihn (Schema 32). Fertig und getestet. Konzertsaal ist als „Samt & Rampenlicht“ neu gestaltet. Fertig in 21 Sprachen, wartet auf den Merge.
+Derzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
