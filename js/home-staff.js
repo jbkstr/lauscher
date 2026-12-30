@@ -4,6 +4,10 @@
 const HOME_STAFF_ENABLED = true;
 const HOME_STAFF_WAVE_MS = 1800;
 const HOME_STAFF_MINUTES = [1, 5, 15];
+// Handy: 360 SVG-Einheiten, auf die volle Breite skaliert. Ab 380 px wächst nicht
+// die Zeichnung, sondern das Notensystem: gleiche Noten, mehr Linie und Abstand.
+const HOME_STAFF_UNITS = 360;
+const HOME_STAFF_FULL_PX = 380;
 // Wellenlänge und Lage des ersten Wellenbergs in SVG-Einheiten, Noten von links
 // nach rechts (in RTL gespiegelt). Ohne Fortschrittsanzeige ein oder zwei Noten.
 const HOME_STAFF_MOTIFS = [
@@ -21,6 +25,21 @@ let homeStaffMotif = null;
 let homeStaffFrame = 0;
 let homeStaffHeights = null;
 let homeStaffMidnight = null;
+let homeStaffUnits = HOME_STAFF_UNITS;
+let homeStaffObserver = null;
+
+function observeHomeStaffWidth(staff) {
+  if (homeStaffObserver || typeof ResizeObserver !== "function") return;
+  homeStaffObserver = new ResizeObserver(entries => {
+    const width = entries[entries.length - 1].contentRect.width;
+    if (!width) return; // andere Ansicht offen
+    const units = Math.max(HOME_STAFF_UNITS, Math.round(width * HOME_STAFF_UNITS / HOME_STAFF_FULL_PX));
+    if (units === homeStaffUnits) return;
+    homeStaffUnits = units;
+    renderHomeStaff();
+  });
+  homeStaffObserver.observe(staff);
+}
 
 // null = rein dekorativ. Auch alte Statistikdaten bleiben dann unberücksichtigt.
 function homeStaffProgress(now) {
@@ -74,13 +93,20 @@ function renderHomeStaff(advance = false) {
   const motif = homeStaffMotif;
   const notes = document.getElementById("heroStaffNotes").children;
   const rtl = document.documentElement.dir === "rtl";
-  const progressCount = updateHomeStaffProgress(document.getElementById("heroStaff"));
+  const staff = document.getElementById("heroStaff");
+  observeHomeStaffWidth(staff);
+  const units = homeStaffUnits;
+  staff.setAttribute("viewBox", "0 0 " + units + " 120");
+  const last = Math.ceil(units / 20);
+  // Vielfache von 20, damit jede Note auf einem Stützpunkt der Linie sitzt.
+  const noteStep = Math.max(40, 20 * Math.floor((units - 240) / 60));
+  const progressCount = updateHomeStaffProgress(staff);
   const count = progressCount ?? motif.count;
   if (homeStaffFrame) cancelAnimationFrame(homeStaffFrame);
   homeStaffFrame = 0;
   // Auch bei schnellem Weitertippen vom gerade sichtbaren Bild ausgehen.
   const from = homeStaffHeights;
-  const target = Array.from({ length: 19 }, (_, i) => homeStaffHeight(motif, i * 20));
+  const target = Array.from({ length: last + 1 }, (_, i) => homeStaffHeight(motif, i * 20));
   const opacity = Array.from(notes, note => Number(note.getAttribute("opacity")));
   for (let i = 0; i < notes.length; i++) {
     notes[i].setAttribute("href", HOME_STAFF_GLYPHS[motif.notes[i]]);
@@ -90,7 +116,7 @@ function renderHomeStaff(advance = false) {
     const mix = t * t * (3 - 2 * t);
     const amplitude = 3 * Math.sin(Math.PI * t);
     homeStaffHeights = t === 1 ? target : target.map((end, i) => {
-      const distance = (i * 20 - 360 * t) / 46;
+      const distance = (i * 20 - units * t) / 46;
       return from[i] + mix * (end - from[i]) - amplitude * Math.exp(-distance * distance / 2);
     });
     // Glatte quadratische Bögen. Alle drei Linien nutzen denselben Pfad.
@@ -102,9 +128,9 @@ function renderHomeStaff(advance = false) {
       const mid = (y + heights[i + 1]) / 2;
       path += " Q" + x + " " + y.toFixed(2) + " " + (x + 10) + " " + mid.toFixed(2);
     }
-    curve.setAttribute("d", path + " T370 " + heights[18].toFixed(2));
+    curve.setAttribute("d", path + " T" + (last * 20 + 10) + " " + heights[last].toFixed(2));
     for (let i = 0; i < notes.length; i++) {
-      const x = 180 + i * 40;
+      const x = 180 + i * noteStep;
       const alpha = opacity[i] * (1 - mix) + (i < count ? mix : 0);
       notes[i].setAttribute("opacity", alpha);
       if (!alpha) continue;

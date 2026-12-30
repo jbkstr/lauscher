@@ -81,7 +81,7 @@ module.exports = (t) => {
   t.suite("navigation");
 
   t.test("Startseite: Motive wechseln nur beim Blättern, Welle endet und berücksichtigt reduzierte Bewegung",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights"] }, ctx => {
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver"] }, ctx => {
       const { state, dom } = setupDom(ctx);
       state.currentView = "home";
       const notes = dom.el("heroStaffNotes").children;
@@ -113,8 +113,46 @@ module.exports = (t) => {
       assert.match(notes[0].getAttribute("transform"), /scale\(-1 1\)/);
     });
 
+  t.test("Startseite: Notenlinien füllen breite Ansichten, das Handy bleibt bei 360 Einheiten",
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffUnits", "homeStaffObserver"] }, ctx => {
+      const { state, dom } = setupDom(ctx);
+      state.currentView = "home";
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      let resize;
+      getLex("homeStaffObserver = null"); // andere Tests öffnen die Startseite schon vorher
+      const original = sb.ResizeObserver;
+      sb.ResizeObserver = class { constructor(fn) { resize = width => fn([{ contentRect: { width } }]); } observe() {} };
+      try {
+        sb.renderHomeStaff();
+        const viewBox = () => dom.el("heroStaff").getAttribute("viewBox");
+        const end = () => Number(dom.el("heroStaffCurve").getAttribute("d").match(/ T(\d+) /)[1]);
+        const phone = dom.el("heroStaffCurve").getAttribute("d");
+        for (const width of [0, 220, 363, 380]) {
+          resize(width);
+          assert.equal(viewBox(), "0 0 360 120", width + " px");
+          assert.equal(dom.el("heroStaffCurve").getAttribute("d"), phone);
+        }
+        for (const width of [420, 560, 677, 900]) {
+          resize(width);
+          const units = Number(viewBox().split(" ")[2]);
+          assert.equal(units, Math.round(width * 360 / 380));
+          assert.ok(end() >= units, "Linie endet vor dem Rand bei " + width + " px");
+          for (const note of notes) {
+            if (note.getAttribute("opacity") !== "1") continue;
+            const x = Number(note.getAttribute("transform").match(/translate\((\d+) /)[1]);
+            assert.ok(x <= units - 60, "Note zu nah am Rand bei " + width + " px");
+          }
+        }
+        resize(363);
+        assert.equal(dom.el("heroStaffCurve").getAttribute("d"), phone);
+      } finally {
+        sb.ResizeObserver = original;
+      }
+    });
+
   t.test("Notenzahl: aktive Minuten heute, keine alten Daten bei ausgeschalteter Statistik, Wechsel um Mitternacht",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffMidnight"] }, ctx => {
+    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffMidnight", "homeStaffObserver"] }, ctx => {
       const { state, dom, timers } = setupDom(ctx);
       state.currentView = "home";
       state.profile.showProgressHints = true;
