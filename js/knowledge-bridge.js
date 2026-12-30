@@ -446,7 +446,10 @@ function openWhySoundModal() {
   }
   const { kind, targetKey, chosenKey } = getWhySoundPick(ex);
   const pairBtn = document.getElementById("whySoundPairBtn");
-  pairBtn?.classList.toggle("hidden", !canPracticeAnswerPair(ex, [targetKey, chosenKey]));
+  if (pairBtn) {
+    pairBtn.textContent = tr("Nur diese beiden üben", "Practice just these two");
+    pairBtn.classList.toggle("hidden", !canPracticeAnswerPair(ex, [targetKey, chosenKey]));
+  }
   const targetCard = buildWhySoundCard(kind, targetKey, ex);
   const chosenCard = buildWhySoundCard(kind, chosenKey, ex);
   if (!targetCard || !chosenCard) return;

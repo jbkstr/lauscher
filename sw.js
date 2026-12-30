@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-3dc970bc1ca1";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-b9c624490d7a";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -176,7 +176,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=a3d6a21d23fe",
+  "./index.html": "./index.html?h=e89e31bab2fd",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=2e5cc5e3c136",
   "./privacy.html": "./privacy.html?h=d404b7d601bf",
@@ -206,8 +206,8 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=f2bf00af6662",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=04a160979a57",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=e8c0ba9638b4",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=e4d014f4e3fe",
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=368769c5512b",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
@@ -304,7 +304,7 @@ const PRECACHE_KEYS = {
   "./js/practice-insights.js": "./js/practice-insights.js?h=800d8c8a7403",
   "./js/listening-aid.js": "./js/listening-aid.js?h=5c19c0b8e6dd",
   "./js/major-minor-break.js": "./js/major-minor-break.js?h=0eb040882296",
-  "./js/answer-selection.js": "./js/answer-selection.js?h=b286c822d201",
+  "./js/answer-selection.js": "./js/answer-selection.js?h=5d234e1440ef",
   "./js/musical-encore.js": "./js/musical-encore.js?h=0b64c4d1b48a",
   "./js/ending-quiz.js": "./js/ending-quiz.js?h=46d532b36636",
   "./js/closing-music-score.js": "./js/closing-music-score.js?h=3d041f2bdf56",
@@ -326,7 +326,7 @@ const PRECACHE_KEYS = {
   "./js/homework.js": "./js/homework.js?h=8769cc49036c",
   "./js/explorer.js": "./js/explorer.js?h=1f9f3970232f",
   "./js/settings-share.js": "./js/settings-share.js?h=5f293575d098",
-  "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=439aa9494a73",
+  "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=d79c33b24e83",
   "./js/why-sound.js": "./js/why-sound.js?h=ce8a8a8ab7ba",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",
   "./css/fonts/LauscherSans/LauscherSans-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold.woff2?h=2c06d943a745",

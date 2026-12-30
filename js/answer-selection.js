@@ -195,6 +195,7 @@ function syncAnswerSelectionUI(ex = state.currentExercise) {
   chip.textContent = count ? tf("{n} von {total}", "{n} of {total}", { n: count, total: ex.answerPool.length }) : label;
   if (count) chip.setAttribute("aria-label", `${label}: ${chip.textContent}`);
   else chip.removeAttribute("aria-label");
+  chip.title = tr("Antworten auswählen", "Choose answers");
   chip.classList.toggle("is-limited", count > 0);
   if (pop.classList.contains("hidden")) return;
   // Die neue Aufgabe kann die Mitsing-Einführung mitbringen: Sie wartet, bis dieses Fenster zu ist
