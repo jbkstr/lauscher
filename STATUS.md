@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Claude 2 · `claude/project-thread-gnos3s` · Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10). Wer Konzertsaal schon hatte, behält ihn (Schema 32). Fertig und getestet. Konzertsaal ist als „Goldener Saal“ neu gestaltet. Offen: neue Kurzbeschreibung (`taglineConcert`) in 19 Zielsprachen, Freigabe für den PR.
+Claude 2 · `claude/project-thread-gnos3s` · Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10). Wer Konzertsaal schon hatte, behält ihn (Schema 32). Fertig und getestet. Konzertsaal ist als „Samt & Rampenlicht“ neu gestaltet. Offen: neue Kurzbeschreibung (`taglineConcert`) in 19 Zielsprachen, Freigabe für den PR.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

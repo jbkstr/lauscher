@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-aaadce5a16c5";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-fbfb99ca79a7";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -174,19 +174,19 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=648270fac857",
+  "./index.html": "./index.html?h=ed0955990bb3",
   "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
   "./imprint.html": "./imprint.html?h=2e5cc5e3c136",
   "./privacy.html": "./privacy.html?h=d404b7d601bf",
   "./terms.html": "./terms.html?h=fe80c268d907",
   "./licenses.html": "./licenses.html?h=cde163ac65eb",
-  "./css/tokens-themes.css": "./css/tokens-themes.css?h=c404bc55e323",
+  "./css/tokens-themes.css": "./css/tokens-themes.css?h=3a7ba8bc51d8",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=5f72a27a8179",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=641e66f07032",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1e72e9f4d2e4",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=c3a3d96e71dc",
-  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=f2c8359dfadd",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=fa118f0fda27",
+  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=d8025e96481d",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=de5f67958d5e",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=c50fbdc0b79f",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
@@ -204,12 +204,12 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=1de20c9a4e64",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=57f08fb64f27",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=7366f9d250aa",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=c4eaca117e8c",
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=368769c5512b",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=5833b23ed800",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=a9ea88599353",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=666c96af90e4",

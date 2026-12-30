@@ -4148,39 +4148,39 @@
 }
 
 :root[data-theme="konzertsaal"] {
-  --fb-board-bg: #F8EED4;
+  --fb-board-bg: #F7ECDD;
   --fb-board-box-bg: rgba(232, 218, 192, 0.34);
-  --fb-nut-bg: #EEDFB8;
-  --fb-nut-wire: #6D4B08;
-  --fb-fret-wire: rgba(170, 122, 30, 0.28);
+  --fb-nut-bg: #EFDCC2;
+  --fb-nut-wire: #6F4B10;
+  --fb-fret-wire: rgba(150, 96, 52, 0.28);
   --fb-string-color: #8E8272;
   --fb-string-wound: #645849;
-  --fb-inlay-color: rgba(192, 143, 44, 0.18);
-  --fb-root-bg: #7A5208;
-  --fb-root-fg: #FFF3D2;
-  --fb-tone-bg: #1F4F69;
-  --fb-char-bg: #8A3822;
-  --fb-barre-bg: rgba(192, 143, 44, 0.20);
-  --fb-barre-border: rgba(170, 122, 30, 0.48);
+  --fb-inlay-color: rgba(185, 133, 40, 0.18);
+  --fb-root-bg: #8A1A2D;
+  --fb-root-fg: #FFEBC2;
+  --fb-tone-bg: #1F5A43;
+  --fb-char-bg: #6F4B10;
+  --fb-barre-bg: rgba(185, 133, 40, 0.20);
+  --fb-barre-border: rgba(150, 96, 52, 0.48);
 }
 
 :root[data-theme="konzertsaal"][data-appearance="dark"] {
-  --fb-board-bg: #241A0F;
-  --fb-board-box-bg: rgba(255, 214, 120, 0.13);
-  --fb-nut-bg: #322514;
-  --fb-nut-wire: #EFC25C;
-  --fb-fret-wire: rgba(255, 214, 120, 0.22);
+  --fb-board-bg: #2E0F18;
+  --fb-board-box-bg: rgba(244, 200, 120, 0.13);
+  --fb-nut-bg: #3D1622;
+  --fb-nut-wire: #EFC46A;
+  --fb-fret-wire: rgba(244, 200, 120, 0.22);
   --fb-string-color: #ABA296;
   --fb-string-wound: #D4CBBF;
-  --fb-inlay-color: rgba(255, 214, 120, 0.18);
-  --fb-root-bg: #F2C860;
-  --fb-root-fg: #241703;
-  --fb-tone-bg: #9BD2EE;
-  --fb-tone-fg: #0E2430;
-  --fb-char-bg: #FFBE9F;
+  --fb-inlay-color: rgba(244, 200, 120, 0.18);
+  --fb-root-bg: #EFC46A;
+  --fb-root-fg: #2A0910;
+  --fb-tone-bg: #93DDBB;
+  --fb-tone-fg: #10241D;
+  --fb-char-bg: #FFB9AE;
   --fb-char-fg: #26140F;
-  --fb-barre-bg: rgba(255, 214, 120, 0.20);
-  --fb-barre-border: rgba(255, 214, 120, 0.50);
+  --fb-barre-bg: rgba(244, 200, 120, 0.20);
+  --fb-barre-border: rgba(244, 200, 120, 0.50);
 }
 
 :root[data-theme="mitternacht"],

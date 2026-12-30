@@ -616,42 +616,41 @@
   --tactile-edge: rgba(35, 39, 47, 0.13);
 }
 
-/* Bonus-Theme (Hell – Matinee): Konzertsaal „Goldener Saal“
-   Cremeweißer Stuck, Blattgold als Primär-Signatur, dazu Taubenblau und Apricot wie im Deckengemälde.
-   Roter Flügelfilz exklusiv an der Klaviatur. */
+/* Bonus-Theme (Hell – Matinee): Konzertsaal „Samt & Rampenlicht“
+   Champagnerfarbene Vorhangfalten, Bordeaux als Primär-Signatur mit goldener Schrift, Gold & Flaschengrün daneben. */
 :root[data-theme="konzertsaal"] {
-  --bg-base: #F8F0DC;
-  --surface-white: #FFFDF7;
+  --bg-base: #F7EEE1;
+  --surface-white: #FFFBF6;
   --surface-card: var(--surface-white);
-  --surface-warm: #F4E8CB;
+  --surface-warm: #F5E8D9;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #ECDCB4;
+  --surface-hover: #EDDAC6;
 
-  /* Taubenblau, Apricot/Terrakotta & Blattgold */
-  --sage: #CBDDE6;
-  --sage-soft: #EAF2F6;
-  --sage-strong: #1F4F69;
+  /* Flaschengrün, Samtrot & Gold */
+  --sage: #CFE0D3;
+  --sage-soft: #ECF4EC;
+  --sage-strong: #1F5A43;
 
-  --peach: #F2CDBB;
-  --peach-soft: #FBEDE4;
-  --peach-strong: #8A3822;
+  --peach: #F3C9BE;
+  --peach-soft: #FCECE5;
+  --peach-strong: #8E2433;
 
-  --lilac: #F2DC9F;
-  --lilac-soft: #FCF3D8;
-  --lilac-strong: #6D4B08;
+  --lilac: #F0DDB4;
+  --lilac-soft: #FBF2DD;
+  --lilac-strong: #6F4B10;
 
-  --icon-ink: #2A1F10;
-  --raccoon-dark: #2A1F10;
-  --raccoon-mid: #5A4A30;
-  --raccoon-muted: #66563B; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(170, 122, 30, 0.18);
-  --border-strong: rgba(170, 122, 30, 0.36);
+  --icon-ink: #33101A;
+  --raccoon-dark: #33101A;
+  --raccoon-mid: #5F3A40;
+  --raccoon-muted: #6E4A4E; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(150, 40, 56, 0.13);
+  --border-strong: rgba(150, 40, 56, 0.28);
   --tint-subtle: rgba(27, 24, 22, 0.06);
   --tint-subtle-soft: rgba(27, 24, 22, 0.038);
 
-  --btn-primary-bg: #8A5E0C;
-  --btn-primary-fg: #FFF6DC;
-  --dot-idle-bg: #DCCB9E;
+  --btn-primary-bg: #8A1A2D;
+  --btn-primary-fg: #FFEBC2;
+  --dot-idle-bg: #DCC3AE;
   --piano-white-active-bg: #FDFBF6;
   --piano-white-active-ink: #1B1816;
   --piano-black-bg-top: #312B28;
@@ -680,23 +679,20 @@
   --tactile-edge-solid: rgba(27, 24, 22, 0.28);
 
   /* Konzertsaal-Signatur */
-  --concert-bg-top: #FFF9EA;
-  --concert-bg-bot: #EFD9A2;
-  --concert-gold: #C08F2C;
-  --concert-gold-text: #80560A;
-  --concert-gold-inlay: linear-gradient(90deg, rgba(192, 143, 44, 0) 6%, rgba(192, 143, 44, 0.66) 50%, rgba(192, 143, 44, 0) 94%);
-  --concert-gold-inlay-strong: linear-gradient(90deg, rgba(192, 143, 44, 0) 4%, rgba(192, 143, 44, 0.95) 50%, rgba(192, 143, 44, 0) 96%);
-  --concert-rim: rgba(190, 140, 40, 0.34);
+  --concert-bg-top: #FBF4E9;
+  --concert-bg-bot: #EBD9C2;
+  --concert-gold: #B98528;
+  --concert-gold-text: #8A5A10;
+  --concert-gold-inlay: linear-gradient(90deg, rgba(185, 133, 40, 0) 6%, rgba(185, 133, 40, 0.62) 50%, rgba(185, 133, 40, 0) 94%);
+  --concert-gold-inlay-strong: linear-gradient(90deg, rgba(185, 133, 40, 0) 6%, rgba(185, 133, 40, 0.95) 50%, rgba(185, 133, 40, 0) 94%);
+  --concert-rim: rgba(176, 120, 52, 0.24);
   --concert-sheen: rgba(255, 255, 255, 0.92);
-  --concert-lacquer: linear-gradient(180deg, #F8DC8E 0%, #E0AC40 100%);
+  --concert-lacquer: linear-gradient(180deg, #A3253A 0%, #741425 100%);
   --concert-felt: #8C1D2C;
   --concert-felt-deep: #580F1B;
-  --concert-paper: #FFFAEC;
-  --concert-leaf: #E9BE58;
-  --concert-on-gold: #2A1B04;
-  --concert-gold-edge: #9A6C12; /* ≥ 3:1 gegen Seite und Karte, die Goldfläche selbst ist dafür zu hell */
-  --concert-switch-on-bg: #8A5E0C;
-  --concert-switch-on-knob: #FFF6DC;
+  --concert-paper: #FFF8EC;
+  --concert-switch-on-bg: #8A1A2D;
+  --concert-switch-on-knob: #F3D99E;
 }
 
 /* Bonus-Theme (Hell – Tageslicht-Regie): Analog-Studio „Taktile Studio-Konsole“
@@ -966,46 +962,46 @@
   --status-err-text: #EA8888;
 }
 
-/* Bonus-Theme (Dunkel – Abendkonzert): Konzertsaal „Goldener Saal“
-   Warmes Dunkelbraun im Kerzenlicht, Blattgold als Primär-Signatur, Nachtblau und Terrakotta als Nebenfarben. */
+/* Bonus-Theme (Dunkel – Gala): Konzertsaal „Samt & Rampenlicht“
+   Schwerer roter Samt im Scheinwerferlicht, Gold als Primär-Signatur, Flaschengrün als ruhige Nebenfarbe. */
 :root[data-theme="konzertsaal"][data-appearance="dark"] {
-  --bg-base: #17110A;
-  --surface-white: #241A0F;
+  --bg-base: #1C070D;
+  --surface-white: #2E0F18;
   --surface-card: var(--surface-white);
-  --surface-warm: #322514;
+  --surface-warm: #3D1622;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #40301B;
+  --surface-hover: #4C1E2B;
 
-  /* Taubenblau, Apricot/Terrakotta & Blattgold */
-  --sage: #224356;
-  --sage-soft: #172C38;
-  --sage-strong: #9BD2EE;
+  /* Flaschengrün, Samtrot & Gold */
+  --sage: #24513F;
+  --sage-soft: #18352B;
+  --sage-strong: #93DDBB;
 
-  --peach: #66301F;
-  --peach-soft: #3A1E13;
-  --peach-strong: #FFBE9F;
+  --peach: #7A2434;
+  --peach-soft: #4A1522;
+  --peach-strong: #FFB9AE;
 
-  --lilac: #664A12;
-  --lilac-soft: #3D2C0E;
-  --lilac-strong: #FFDB84;
+  --lilac: #5E4518;
+  --lilac-soft: #3C2A14;
+  --lilac-strong: #F6D488;
 
-  --icon-ink: #FFF5DF;
-  --raccoon-dark: #FFF5DF;
-  --raccoon-mid: #DECBA6;
-  --raccoon-muted: #BDA97F; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(255, 214, 120, 0.17);
-  --border-strong: rgba(255, 214, 120, 0.36);
+  --icon-ink: #FFF3E0;
+  --raccoon-dark: #FFF1DE;
+  --raccoon-mid: #E4C5BC;
+  --raccoon-muted: #C9A29D; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(244, 200, 120, 0.15);
+  --border-strong: rgba(244, 200, 120, 0.32);
   --tint-subtle: rgba(230, 198, 130, 0.08);
   --tint-subtle-soft: rgba(230, 198, 130, 0.05);
-  --btn-primary-bg: #F2C860;
-  --btn-primary-fg: #241703;
-  --on-strong-accent: #241703;
+  --btn-primary-bg: #EFC46A;
+  --btn-primary-fg: #2A0910;
+  --on-strong-accent: #2A0910;
   --mute-bg: #3A1B20;
   --mute-border: rgba(240, 144, 154, 0.42);
-  --dot-idle-bg: #4E3C20;
+  --dot-idle-bg: #5A2C37;
 
   --piano-white-active-bg: #EFE9DF;
-  --piano-white-active-ink: #241703;
+  --piano-white-active-ink: #2A0910;
   --piano-black-bg-top: #2A2522;
   --piano-black-bg-bottom: #090807;
   --piano-black-border: #050404;
@@ -1033,22 +1029,20 @@
   --tactile-edge: rgba(0, 0, 0, 0.52);
   --tactile-edge-solid: rgba(0, 0, 0, 0.68);
 
-  --concert-bg-top: #2B1E0E;
-  --concert-bg-bot: #0F0A05;
-  --concert-gold: #FFCF6B;
-  --concert-gold-text: #FFDB84;
-  --concert-gold-inlay: linear-gradient(90deg, rgba(255, 214, 120, 0) 6%, rgba(255, 214, 120, 0.56) 50%, rgba(255, 214, 120, 0) 94%);
-  --concert-gold-inlay-strong: linear-gradient(90deg, rgba(255, 214, 120, 0) 4%, rgba(255, 214, 120, 0.95) 50%, rgba(255, 214, 120, 0) 96%);
-  --concert-rim: rgba(255, 214, 120, 0.24);
-  --concert-sheen: rgba(255, 232, 170, 0.22);
-  --concert-lacquer: linear-gradient(180deg, #FFE7A3 0%, #E0AB3E 100%);
+  --concert-bg-top: #2A0A12;
+  --concert-bg-bot: #120408;
+  --concert-gold: #F0C877;
+  --concert-gold-text: #F6D488;
+  --concert-gold-inlay: linear-gradient(90deg, rgba(244, 200, 120, 0) 6%, rgba(244, 200, 120, 0.56) 50%, rgba(244, 200, 120, 0) 94%);
+  --concert-gold-inlay-strong: linear-gradient(90deg, rgba(244, 200, 120, 0) 6%, rgba(244, 200, 120, 0.95) 50%, rgba(244, 200, 120, 0) 94%);
+  --concert-rim: rgba(244, 200, 120, 0.20);
+  --concert-sheen: rgba(255, 224, 160, 0.20);
+  --concert-lacquer: linear-gradient(180deg, #FBDD95 0%, #D79F3F 100%);
   --concert-felt: #A82638;
   --concert-felt-deep: #64111D;
-  --concert-paper: #20170D;
-  --concert-leaf: #F2C860;
-  --concert-on-gold: #241703;
-  --concert-switch-on-bg: #F2C860;
-  --concert-switch-on-knob: #241703;
+  --concert-paper: #26101A;
+  --concert-switch-on-bg: #EFC46A;
+  --concert-switch-on-knob: #2A0910;
   color-scheme: dark;
 }
 
