@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Codex · `codex/lauschebaer-lernmoment` · Hörbögen, Bühnenrand und HD-Wechsel angepasst, Posenrotation getestet. Offen sind Abschlussprüfung und Freigabe.
+Codex · `codex/lauschebaer-lernmoment` · Vier Lauschposen haben freie Hörbögen. HD lädt ohne Posenwechsel im Lernmoment. Posenrotation, Browser und Projekt geprüft, beide Apps synchronisiert. PR-Freigabe offen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
