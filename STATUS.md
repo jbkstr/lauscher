@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 30.12.2026 | Claude 1 | Aus Firefox auf Android installiert: Status- und Navigationsleiste folgen dem Theme statt immer hell zu bleiben (Manifest in Theme-Farben, `js/app-install.js`), nach einem Wechsel ab dem zweiten Öffnen. Das App-Icon bleibt auch beim erneuten Hinzufügen erhalten. | offen |
+| 30.12.2026 | Claude 1 | Aus Firefox auf Android installiert: Status- und Navigationsleiste folgen dem Theme statt immer hell zu bleiben (Manifest in Theme-Farben, `js/app-install.js`), nach einem Wechsel ab dem zweiten Öffnen. Das App-Icon bleibt auch beim erneuten Hinzufügen erhalten. | [239](https://github.com/jbkstr/lauscher/pull/239) |
 | 30.12.2026 | Claude 1 | Repository auf `lauscher.app` ausgerichtet: Anleitung für alle Assistenten, Workflow `deploy.yml` (vorher `pages.yml`) läuft auch ohne GitHub Pages und mit privatem Repo. `lauscher.app/android` übernimmt die APK nach jedem Release selbst und liefert sie direkt aus. Die Kontrolle nach dem Hochladen wartet, bis alle Cloudflare-Server die neue Fassung zeigen. | [237](https://github.com/jbkstr/lauscher/pull/237) |
 | 30.12.2026 | Claude 1 | App-Anleitung am Computer mit eigenen Schritten für Chrome, Edge, Safari und Firefox. Aus Firefox nimmt man den Fortschritt jetzt als Sicherung mit. In allen 21 Sprachen. | [236](https://github.com/jbkstr/lauscher/pull/236) |
 | 30.12.2026 | Claude 1 | Anleitung für den Home-Bildschirm: auf dem iPhone mit iOS 27 gibt es einen eigenen Schritt „Mehr anzeigen“. In allen 21 Sprachen. | [235](https://github.com/jbkstr/lauscher/pull/235) |
