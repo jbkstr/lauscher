@@ -7,13 +7,15 @@ Mit diesem Paket kann Gemini neue Bilder von Lauscher erstellen (neue Posen im S
 | Datei | Wofür |
 |---|---|
 | [Charaktermodell 1.0](lauscher-art-director/character-model.pdf) | Verbindliche Zeichenvorlage für beide Looks. Grundform, Detailansichten, Farben, Gestik und Abnahme auf drei Seiten. Die vier Referenzen bleiben fest, auch wenn der Posenkatalog neu gebaut wird. |
-| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Standard & Metal, Checkliste, Dateinamen) sowie `character-model.pdf` (verbindliche Figur) und `lauscher-references.pdf` (alle Referenzbilder, eine pro Seite, 22 Seiten). |
+| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Standard & Metal, Checkliste, Dateinamen) sowie `character-model.pdf` (verbindliche Figur) und `lauscher-references.pdf` (23 Seiten mit Referenzbildern und Anwendungsbeispielen). |
 | `task-prompts.md` | Fertige Prompts zum Kopieren: neue Varianten, neue Stimmungen, Szenen, Nachbessern, Übergabe. Kann zusätzlich in den Skill. |
-| `references/` | Die Referenzbilder aus der PDF als einzelne Bilddateien, **zum Anhängen im Chat**: Modellblatt, Übersichtsbögen aller Posen, Abgabe-Probe (`delivery-check.png`), Farbpalette, App-Icon, Screenshots sowie die 8 Grundstimmungen (`ref_*.png`) und 7 Metal-Grundposen (`metal_ref_*.png`), 512 × 512 px auf Weiß. Weiß statt transparent, weil manche Bild-KIs angehängte Transparenz als Schwarz lesen. Aus den HD-Posen (384 px) gebaut, nur das Logo-Brustbild ist noch klein und daher weich. |
-| `poses/standard/*.jpg`, `poses/metal/*.jpg` | Alle Posen der App einzeln (512 px auf Weiß), benannt wie im Übersichtsbogen, z. B. `standard_listening_03.jpg` |
+| `references/` | Die Referenzbilder aus der PDF als einzelne Bilddateien, **zum Anhängen im Chat**: Modellblatt, Übersichtsbögen aller Posen, Abgabe-Probe (`delivery-check.png`), Ausdruck im Lernmoment (`learning-moments.png`), Farbpalette, App-Icon, Screenshots sowie die 8 Grundstimmungen (`ref_*.png`) und 7 Metal-Grundposen (`metal_ref_*.png`), 512 × 512 px auf Weiß. Weiß statt transparent, weil manche Bild-KIs angehängte Transparenz als Schwarz lesen. Aus den HD-Posen (384 px) gebaut, nur das Logo-Brustbild ist noch klein und daher weich. |
+| `poses/standard/*.jpg`, `poses/metal/*.jpg` | Alle 125 HD-Posen einzeln (512 px auf Weiß), benannt wie im Übersichtsbogen, z. B. `standard_listening_03.jpg` |
 | `redraw-hd.md` | **Anleitung: bestehende Posen in HD neu zeichnen lassen** (Vorlagen mit Namen in `design/gemini-redraw/templates/`, Prompt, Checkliste, Rückweg ins HD-Bundle). |
 
-**Aktualisieren:** `python3 scripts/build-gemini-references.py` baut PDF, `references/` und `poses/` aus den aktuellen HD-Posen neu (nach dem Einbau neuer Posen). Mit `--screens <ordner>` ersetzt es auch die Screenshots (`home-light.png`, `exercise-light.png`, `home-metal.png`, 390 × 844 @2x). Danach den Skill in Gemini per **Replace skill** neu hochladen.
+**Stand nach PR #222.** Seite 10 zeigt 74 Standard-Posen und Seite 18 zeigt 51 Metal-Posen. Die Reihen folgen dem Einsatz in der App. So steht `standard_question_11` bei `happy`, behält aber seinen Dateinamen. Seite 22 zeigt die aktuelle App, Seite 23 die Mimik in vier Lernmomenten.
+
+**Aktualisieren:** `python3 scripts/build-gemini-references.py` baut PDF, `references/` und `poses/` aus den aktuellen HD-Posen und App-Farben neu. Auch nach Retuschen oder Änderungen der Stimmungszuordnung neu bauen. Bei geänderten Zuordnungen die Gruppierung in `load_hd()` mit `js/themes-mascot.js` abgleichen. Mit `--screens <ordner>` ersetzt es auch die Screenshots (`home-light.png`, `exercise-light.png`, `home-metal.png`, 390 × 844 @2x). Danach den Skill in Gemini per **Replace skill** neu hochladen.
 
 ## Einrichten (einmalig, ca. 2 Minuten)
 
@@ -48,8 +50,7 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
 - **Transparenz:** Seit Nano Banana 3 erzeugt Gemini PNGs mit echtem Alphakanal. Der Leitfaden verlangt deshalb einen transparenten Hintergrund; das Build-Skript übernimmt den Alphakanal direkt (sauberere Kanten, Lücken zwischen Arm und Körper sind gleich richtig). Ältere bzw. weiße Bilder stellt es wie bisher frei. Ein **gemaltes** Schachbrettmuster (Grau-Weiß-Karos, die beim Öffnen in Vorschau deckend sind) ist keine Transparenz: Bild neu anfordern. Das Skript warnt in dem Fall auch.
 - **Herunterladen:** über den Download-Knopf als PNG, nicht per Kopieren oder Screenshot (dabei geht die Transparenz verloren).
 - **Wasserzeichen:** Je nach Abo setzt Gemini ein kleines sichtbares Symbol unten rechts. Deshalb soll die Figur dort nicht hinreichen; beim Freistellen fällt es weg. Zusätzlich steckt ein unsichtbares SynthID-Wasserzeichen im Bild, das stört nicht.
-- **Auflösung:** Gemini liefert meist ca. 1024 px. In der App werden die Bilder auf ca. 168 px verkleinert. Was bei 48 px nicht mehr erkennbar ist, bringt nichts.
-- Die Referenzbilder sind klein (128–168 px), weil es von den Posen keine größeren Originale im Repo gibt. Wie man sie in HD neu zeichnen lässt, steht in [redraw-hd.md](redraw-hd.md). Liegen die Originale noch irgendwo (z. B. in einem früheren Gemini- oder ChatGPT-Chat), sind sie als Anhang noch besser.
+- **Auflösung.** Neue Posen möglichst mit 1024 × 1024 px abgeben. Die App nutzt Kleinbilder bis 168 px, HD-Bilder mit 384 px und ausgewählte Startbilder mit 576 px. Prüfe Geste und Mimik bei 42, 64 und 96 CSS-Pixeln. Die Einzelbilder auf Weiß dienen als Zeichenvorlagen.
 
 ## Zurück ins Projekt
 

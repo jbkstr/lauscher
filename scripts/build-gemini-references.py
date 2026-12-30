@@ -6,13 +6,15 @@ Erzeugt:
   references/mascot-model-sheet.png      Modellblatt der 8 Grundstimmungen
   references/mascot-standard-all.png     alle Standard-Posen, eine Zeile pro Stimmung, mit Namen
   references/mascot-metal-all.png        alle Metal-Posen, ebenso
-  references/delivery-check.png          Abgabe-Probe: transparent auf hellem & dunklem Grund, Größenprobe 48/96 px
+  references/delivery-check.png          Abgabe-Probe für Transparenz und Größen von 42 bis 129 px
+  references/color-palette.png           Figur, Icon und aktuelle App-Farben
+  references/learning-moments.png        Ausdruck beim Zuhören, Fragen, Vergleichen und Freuen
   references/app-screenshots.png         nur mit --screens: drei Handy-Screenshots nebeneinander
   poses/<standard|metal>/<look>_<stimmung>_<nr>.jpg   jede Pose einzeln, 512 px auf Weiß (zum Anhängen im Chat)
   lauscher-art-director/lauscher-references.pdf       alles als eine PDF (Skills nehmen keine PNG/JPG an)
 
 Quelle sind samples/mascot-hd-bundle.js (384 px, Reihenfolge = Platz in der Varianten-Liste) und für das Logo-
-Brustbild samples/mascot-bundle.js (nur klein vorhanden). Farbpalette und App-Icon bleiben, wie sie sind.
+Brustbild samples/mascot-bundle.js (nur klein vorhanden). App-Icon und Charaktermodell bleiben unverändert.
 Weiß statt transparent, weil manche Bild-KIs angehängte Transparenz als Schwarz lesen.
 
 Aufruf:
@@ -28,7 +30,7 @@ import sys
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageColor, ImageDraw, ImageFont
 except ImportError:
     sys.exit("Fehler: Pillow fehlt (python3 -m pip install pillow).")
 
@@ -37,7 +39,7 @@ KIT = ROOT / "design" / "gemini-visual-kit"
 REFS = KIT / "references"
 POSES = KIT / "poses"
 PDF = KIT / "lauscher-art-director" / "lauscher-references.pdf"
-FONT_DIR = ROOT / "fonts" / "Andika"
+FONT_DIR = ROOT / "scripts" / "android" / "res" / "font"
 MOODS = ["idle", "listening", "happy", "awaiting", "question", "thinking", "break"]
 MOOD_INFO = {
     "logo": "Brustbild / Logo",
@@ -45,8 +47,8 @@ MOOD_INFO = {
     "listening": "Audio läuft, hört zu",
     "happy": "Richtige Antwort",
     "awaiting": "Wartet auf Antwort",
-    "question": "Falsch / unsicher",
-    "thinking": "Grübelt, Teilerfolg",
+    "question": "Offene Frage, sucht den Ton",
+    "thinking": "Grübelt oder vergleicht",
     "break": "Pause-Erinnerung",
 }
 BG = (243, 239, 232)        # warmes Papier wie die übrigen Referenzbögen
@@ -60,7 +62,8 @@ SCREEN_NAMES = [("home-light", "Startseite (Theme Waldlichtung, hell)"),
 
 
 def font(size: int, bold: bool = False):
-    return ImageFont.truetype(str(FONT_DIR / ("Andika-Bold.ttf" if bold else "Andika-Regular.ttf")), size)
+    weight = "bold" if bold else "regular"
+    return ImageFont.truetype(str(FONT_DIR / f"lauscher_sans_{weight}.ttf"), size)
 
 
 def decode(uri: str) -> Image.Image:
@@ -68,7 +71,7 @@ def decode(uri: str) -> Image.Image:
 
 
 def load_hd():
-    """{'standard'|'metal': {stimmung: [(name, bild), …]}} in Bundle-Reihenfolge."""
+    """Nach Einsatz in der App gruppieren, dabei die HD-Dateinamen beibehalten."""
     src = (ROOT / "samples" / "mascot-hd-bundle.js").read_text(encoding="utf-8")
     metal_hd = ROOT / "samples" / "mascot-metal-hd-bundle.js"
     if metal_hd.is_file():
@@ -76,6 +79,10 @@ def load_hd():
     out = {"standard": {m: [] for m in MOODS}, "metal": {m: [] for m in MOODS}}
     for name, uri in re.findall(r"// (hd_\w+) ←[^\n]*\n\s*\"(data:image/[a-z]+;base64,[^\"]+)\"", src):
         _, look, mood, _nr = name.split("_")
+        # Wie standardMascotVariants in js/themes-mascot.js. Die ursprüngliche
+        # Kennung bleibt für die Zuordnung zu den Originalzeichnungen erhalten.
+        if name == "hd_standard_question_11":
+            mood = "happy"
         out[look][mood].append((name, decode(uri)))
     return out
 
@@ -129,7 +136,7 @@ def all_sheet(hd, look: str) -> Image.Image:
     d = ImageDraw.Draw(sheet)
     title = "Standard-Look" if look == "standard" else "Metal-Look"
     header(d, f"Lauscher – alle {total} Posen im {title}",
-           "Eine Zeile pro Stimmung, links die Grundpose. Name unter dem Bild = Dateiname der Einzelpose in poses/.")
+           "Je Zeile eine Stimmung, links die Grundpose. Die Bildnamen bleiben auch bei geänderter Verwendung erhalten.")
     for r, mood in enumerate(MOODS):
         y = 100 + r * row_h
         d.text((20, y + 50), mood, font=font(24, True), fill=INK)
@@ -137,11 +144,49 @@ def all_sheet(hd, look: str) -> Image.Image:
         for c, (name, fig) in enumerate(rows[mood]):
             x = label_w + c * thumb
             sheet.paste(fit(fig, thumb - 8, 0.92, BG), (x + 4, y))
-            d.text((x + 8, y + thumb - 6), pose_file(name).rsplit(".", 1)[0], font=font(13), fill=MUTED)
+            d.text((x + thumb // 2, y + thumb - 6), Path(pose_file(name)).stem, anchor="ma", font=font(13), fill=MUTED)
     return sheet
 
 
-def delivery_check(hd) -> Image.Image:
+def theme_color(css: str, selector: str, token: str = "bg-base") -> str:
+    block = re.search(rf"^{re.escape(selector)}\s*\{{([^}}]*)\}}", css, re.M)
+    color = block and re.search(rf"--{re.escape(token)}:\s*(#[0-9a-fA-F]{{6}});", block[1])
+    if not color:
+        sys.exit(f"Fehlender Farbwert in tokens-themes.css für {selector} --{token}")
+    return color[1]
+
+
+def color_palette(css: str) -> Image.Image:
+    sheet = Image.new("RGB", (1320, 900), BG)
+    d = ImageDraw.Draw(sheet)
+    groups = [
+        ("Charaktermodell 1.0", [("Creme", "#F4E8D5"), ("Fell hell", "#B9A793"), ("Fell mittel", "#8F7D6C"),
+                               ("Ringe und Pfoten", "#654B3B"), ("Tusche", "#483A2F"), ("Innenohr", "#D9805F")]),
+        ("App-Icon", [("Salbeigrün", "#B1C4B5"), ("Ohrform", "#243545"), ("Koralle", "#FF6A52")]),
+        ("Hintergründe der App · Auswahl", [
+            ("Waldlichtung hell", theme_color(css, ":root")),
+            ("Waldlichtung dunkel", theme_color(css, ':root[data-appearance="dark"]')),
+            ("Morgentau", theme_color(css, ':root[data-theme="morgentau"]')),
+            ("Abenddämmerung", theme_color(css, ':root[data-theme="abenddaemmerung"]')),
+            ("Konzertsaal", theme_color(css, ':root[data-theme="konzertsaal"]')),
+            ("Mitternachts-Jazz", theme_color(css, ':root[data-theme="mitternacht"][data-appearance="dark"]')),
+            ("Metal", theme_color(css, ':root[data-theme="metal"][data-appearance="dark"]'))]),
+        ("Akzente · Waldlichtung hell", [(label, theme_color(css, ":root", token)) for label, token in [
+            ("Salbei", "sage"), ("Pfirsich", "peach"), ("Flieder", "lilac"),
+            ("Salbei kräftig", "sage-strong"), ("Text", "raccoon-dark")]]),
+    ]
+    for row, (title, colors) in enumerate(groups):
+        y = 16 + row * 220
+        d.text((24, y), title, font=font(24, True), fill=INK)
+        for col, (label, color) in enumerate(colors):
+            x = 24 + col * 184
+            d.rounded_rectangle((x, y + 46, x + 168, y + 140), 12, color, outline="#C9C4BA")
+            d.text((x, y + 146), color, font=font(18, True), fill=INK)
+            d.text((x, y + 172), label, font=font(16), fill=MUTED)
+    return sheet
+
+
+def delivery_check(hd, css: str) -> Image.Image:
     """Zeigt, wie eine fertige Abgabe aussehen muss: dieselbe Pose auf hellem, dunklem und farbigem Grund
     (Lücken durchsichtig, helle Teile der Figur deckend) und in App-Größe."""
     # Pose mit Lücke zwischen Arm und Körper (Pfote in der Hüfte), damit die Transparenz in Lücken sichtbar wird
@@ -150,8 +195,12 @@ def delivery_check(hd) -> Image.Image:
     d = ImageDraw.Draw(sheet)
     header(d, "Abgabe-Probe: echte Transparenz",
            "PNG mit Alphakanal. Die Figur muss auf jedem App-Hintergrund funktionieren – kein weißer Rand, kein Schatten.")
-    grounds = [((250, 247, 242), "Waldlichtung hell"), ((33, 35, 41), "Waldlichtung dunkel"),
-               ((9, 10, 13), "Metal"), ((184, 224, 200), "Salbei-Akzent")]
+    grounds = [
+        (ImageColor.getrgb(theme_color(css, ":root")), "Waldlichtung hell"),
+        (ImageColor.getrgb(theme_color(css, ':root[data-appearance="dark"]')), "Waldlichtung dunkel"),
+        (ImageColor.getrgb(theme_color(css, ':root[data-theme="metal"][data-appearance="dark"]')), "Metal"),
+        ((90, 218, 210), "Türkis zur Kantenprüfung"),
+    ]
     for i, (col, label) in enumerate(grounds):
         x = 24 + i * 322
         sheet.paste(fit(fig, 300, 0.9, col), (x, 110))
@@ -160,18 +209,50 @@ def delivery_check(hd) -> Image.Image:
         "Richtig: Hintergrund überall durchsichtig, auch in Lücken (zwischen Arm und Körper, Kabel- und Ständer-Schlaufen).",
         "Richtig: Helle Teile der Figur bleiben voll deckend: Augenweiß, Bauch, Notenblätter, Buchseiten, Glas.",
         "Falsch: ein gemaltes Grau-Weiß-Karomuster statt echter Transparenz, Bodenschatten oder Rahmen.",
-        "Größenprobe: So klein erscheint Lauscher in Übungen (48 px) und auf der Startseite (96 px). Gesicht und Geste",
-        "müssen auch dort klar lesbar sein.",
+        "Gesicht und Geste müssen schon im Kleinformat erkennbar sein. Auf der Bühne kommen die Hörbögen separat dazu.",
+        "Die Angaben gelten bei Originalgröße des Bildbogens. In der PDF hängt die Anzeige vom Zoom ab.",
     ]
     for i, line in enumerate(notes):
         d.text((24, 470 + i * 30), line, font=font(19), fill=INK if i < 3 else MUTED)
-    for j, (size, col) in enumerate([(48, (250, 247, 242)), (96, (250, 247, 242)), (48, (33, 35, 41)), (96, (33, 35, 41))]):
-        x = 24 + j * 180
-        pad = Image.new("RGB", (150, 150), col)
-        small = fit(fig, size, 0.95, col)
-        pad.paste(small, ((150 - size) // 2, (150 - size) // 2))
-        sheet.paste(pad, (x, 640))
-        d.text((x, 800), f"{size} px", font=font(17), fill=MUTED)
+    for j, (size, label) in enumerate([(42, "Lektion"), (64, "Bühne"), (96, "Bühne"), (129, "Startseite")]):
+        x = 24 + j * 322
+        for k, (col, _) in enumerate(grounds[:2]):
+            pad = Image.new("RGB", (150, 150), col)
+            side = round(size * 60 / 64)  # Bild im 64er-ViewBox von getMascotSVG
+            small = fig.resize((side, side), Image.LANCZOS)
+            pad.paste(small, ((150 - side) // 2, (150 - side) // 2), small)
+            sheet.paste(pad, (x + k * 154, 640))
+        d.text((x, 800), f"{label} · {size} px", font=font(18, True), fill=INK)
+    return sheet
+
+
+def learning_moments(hd) -> Image.Image:
+    sheet = Image.new("RGB", (1440, 910), BG)
+    d = ImageDraw.Draw(sheet)
+    header(d, "Lauscher im Lernmoment", "Die App ergänzt Hörbögen und Fragezeichen. Zeichne die Figur ohne diese Effekte.")
+    examples = [
+        ("listening", "metal_listening_01", "Zuhören", "Der Blick folgt dem Klang.",
+         "Die Lücke zur Pfote bleibt frei."),
+        ("question", "standard_question_01", "Offene Frage", "Die Lupe zeigt Neugier.",
+         "Ein Ton ist noch gesucht."),
+        ("thinking", "standard_thinking_01", "Nach einem Fehler", "Die weichen Brauen laden ein,",
+         "noch einmal hinzuhören."),
+        ("happy", "standard_question_11", "Mitfreude", "Die offenen Arme und das Lachen",
+         "passen zur richtigen Lösung."),
+    ]
+    for i, (mood, name, title, first, second) in enumerate(examples):
+        look = name.split("_")[0]
+        fig = next(fig for key, fig in hd[look][mood] if key == "hd_" + name)
+        x = 24 + 350 * i
+        d.rounded_rectangle((x, 138, x + 340, 730), 18, fill="#FFFFFF")
+        d.text((x + 15, 155), title, font=font(24, True), fill=INK)
+        sheet.paste(fit(fig, 320), (x + 10, 208))
+        d.text((x + 15, 550), mood, font=font(21, True), fill=INK)
+        d.text((x + 15, 586), name, font=font(17), fill=MUTED)
+        d.multiline_text((x + 15, 639), first + "\n" + second, font=font(17), fill=INK, spacing=4)
+    d.text((24, 772), "Zwei Besonderheiten im Katalog", font=font(23, True), fill=INK)
+    d.text((24, 816), "standard_question_11 behält seinen Dateinamen und gehört ausschließlich zu happy. Es erscheint kein Fragezeichen.", font=font(19), fill=INK)
+    d.text((24, 850), "standard_thinking_08 mit der Notenrolle steht für konzentriertes Grübeln. Für Fehlerreaktionen wirkt der Blick zu streng.", font=font(19), fill=INK)
     return sheet
 
 
@@ -220,13 +301,18 @@ def main():
                 img.save(REFS / f"metal_ref_{mood}.png", optimize=True)
                 pages.append(img)
         pages.append(sheet)
-    check = delivery_check(hd)
+    css = (ROOT / "css" / "tokens-themes.css").read_text(encoding="utf-8")
+    check = delivery_check(hd, css)
     check.save(REFS / "delivery-check.png", optimize=True)
     pages.append(check)
     if args.screens:
         screens_sheet(args.screens).save(REFS / "app-screenshots.png", optimize=True)
-    pages += [Image.open(REFS / "color-palette.png").convert("RGB"), Image.open(REFS / "app-icon.jpg").convert("RGB"),
-              Image.open(REFS / "app-screenshots.png").convert("RGB")]
+    palette = color_palette(css)
+    palette.save(REFS / "color-palette.png", optimize=True)
+    moments = learning_moments(hd)
+    moments.save(REFS / "learning-moments.png", optimize=True)
+    pages += [palette, Image.open(REFS / "app-icon.jpg").convert("RGB"),
+              Image.open(REFS / "app-screenshots.png").convert("RGB"), moments]
 
     # Einzelposen zum Anhängen: alter Bestand wird komplett ersetzt
     count = 0

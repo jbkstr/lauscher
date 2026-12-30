@@ -1,8 +1,6 @@
 # Lauscher-Posen in HD neu zeichnen lassen (Gemini)
 
-**Worum es geht:** Ursprünglich gab es 41 Posen scharf, weil die Gemini-Originale (1024–2048 px) noch da sind. Für die übrigen **59 Posen** (26 Standard, 33 Metal) gab es nur die kleinen 168-px-Bilder aus der App. Gemini soll genau diese Posen noch einmal sauber und groß zeichnen. Danach baut Claude Code sie ins HD-Bundle ein (`samples/mascot-hd-bundle.js`), und die Posen erscheinen auch auf der Startseite, im Konto, in der Pause und in den Fenstern scharf.
-
-> **Stand 03.12.:** Alle 26 Standard-Posen sind neu gezeichnet und eingebaut, groß wie klein (die kleinen 168-px-Posen kommen per `python3 scripts/build-mascot-small.py replace <ordner>` aus derselben Neuzeichnung). Offen sind noch die 33 Metal-Posen (`hd_metal_*`), danach genauso klein ersetzen.
+> **Stand nach PR #222.** Die Sammlung enthält 74 Standard- und 51 Metal-Posen in HD. Die frühere Nachzeichnung der 59 fehlenden Motive ist abgeschlossen. Die folgende Anleitung dient als Vorlage, falls eine einzelne Zeichnung erneut benötigt wird. Für Figur und Ausdruck gelten [Charaktermodell 1.0](lauscher-art-director/character-model.pdf) und [Markenleitfaden](lauscher-art-director/brand-style-guide.md).
 
 Es geht **nicht** um neue Posen. Pose, Ausdruck und Gegenstände bleiben genau gleich, nur die Bildqualität wird besser. Einzige gewollte Änderung: Alte „Knopfaugen“ (kleine dunkle Punkte ohne Weiß) bekommen dabei den aktuellen Augen-Stil, siehe [Augen angleichen](#augen-angleichen).
 
@@ -27,16 +25,9 @@ python3 scripts/export-mascot-redraw-templates.py
 
 ---
 
-## Reihenfolge (was am meisten bringt)
+## Vorlage auswählen
 
-Die Liste in `overview.jpg` ist schon so sortiert. Am meisten sieht man:
-
-1. **`hd_standard_break_01` bis `_04`**: Die Pausen-Erinnerung hat bisher nur eine einzige scharfe Pose und zeigt deshalb immer dasselbe Bild.
-2. **`hd_standard_idle_*`, `hd_standard_happy_*`, `hd_standard_listening_*`**: Startseite, Konto und Willkommen.
-3. **`hd_metal_listening_01` bis `_05`**: Für Metal-„zuhören“ gibt es noch gar keine scharfe Pose.
-4. Danach alles Übrige (`awaiting`, `question`, `thinking`, restliches Metal).
-
-Es muss nicht alles auf einmal sein. Jede fertige Pose wird beim nächsten Einbau sofort genutzt.
+Nimm für eine gezielte Korrektur die zugehörige aktuelle Pose aus `poses/standard/` oder `poses/metal/`. Die Übersichtsbögen auf Seite 10 und 18 in `lauscher-references.pdf` zeigen die zugehörigen Bildnamen. Erhalte bei `metal_listening_01` den aufwärts gerichteten Blick und die Lücke zur Pfote. Übernimm aus den App-Screenshots keine Hörbögen oder Fragezeichen.
 
 ---
 
@@ -60,7 +51,7 @@ Ab der zweiten Pose im selben Chat reicht: Vorlage anhängen und „Gleiche Aufg
 
 **Standard-Look:**
 
-> Zeichne die Pose aus dem **ersten** Bild als neues, gestochen scharfes Bild in hoher Auflösung neu. Das erste Bild ist nur klein und unscharf hochgerechnet, es zeigt aber die verbindliche Pose.
+> Zeichne die Pose aus dem **ersten** Bild als neues, gestochen scharfes Bild in hoher Auflösung neu. Das erste Bild zeigt die verbindliche Pose.
 >
 > Übernimm **exakt**: Körperhaltung, Kopfneigung, Blickrichtung, Gesichtsausdruck (Augen offen/zu, Mund), Haltung von Pfoten, Ohren und Schwanz sowie alle Gegenstände und ihre Farben. Nichts hinzufügen, nichts weglassen, nichts umgestalten – keine zusätzlichen Noten, Funken, Schatten oder Requisiten.
 >
@@ -78,9 +69,9 @@ und Dateiname `hd_metal_[listening_01].png`.
 
 ## Augen angleichen
 
-Viele ältere Posen haben noch **Knopfaugen**: kleine, ganz dunkle Punkte mit einem Lichtpunkt, ohne Weiß drumherum. Die neueren Gemini-Posen (Standard **und** Metal) haben große runde Augen mit weißem Rand. Beim Neuzeichnen werden die Knopfaugen gleich mit angeglichen; alles andere bleibt gleich.
+Einige historische Vorlagen hatten **Knopfaugen**. Gemeint sind kleine, ganz dunkle Punkte mit einem Lichtpunkt, ohne Weiß drumherum. Die neueren Gemini-Posen (Standard **und** Metal) haben große runde Augen mit weißem Rand. Beim Neuzeichnen werden die Knopfaugen gleich mit angeglichen; alles andere bleibt gleich.
 
-**Betroffen (offene Knopfaugen):**
+**Historische Vorlagen mit offenen Knopfaugen.** Die Liste beschreibt den Stand vor der HD-Überarbeitung. Lass die Augen in den aktuellen Referenzen unverändert.
 
 | Look | Posen |
 |---|---|
@@ -129,7 +120,7 @@ Sag Claude Code einfach: **„Neue HD-Posen liegen in `design/gemini-output/<dat
 Dabei passiert:
 - `python3 scripts/build-mascot-hd.py` ordnet jede Datei über ihren Namen der Pose zu, stellt sie frei, übernimmt Bildausschnitt und Lage der App-Pose und gleicht Ohren- und Fellfarben an die kleine Pose an, damit groß und klein gleich aussehen.
 - Eingeschlossene weiße Flächen (z. B. unter einem Kopfhörerbügel) werden durchsichtig, wenn sie es in der kleinen Pose auch sind; Glas, Buchseiten und Augenweiß bleiben.
-- Projekt-Check, Service Worker, Mobile-Bundle, Commit und Android-Sync.
+- Projekt-Check, Service Worker, Mobile-Bundle, Commit und Abgleich mit Android und iOS.
 
 **Ganz neue Posen** (nicht neu gezeichnet, sondern zusätzlich) kommen zuerst ins kleine Bundle: `python3 scripts/build-mascot-small.py add --look standard --mood idle <bild> …` (stellt frei, gleicht die Farben an den Look an und hängt die Pose hinten an die Stimmung). Danach ordnet das HD-Skript sie per Bildvergleich zu.
 

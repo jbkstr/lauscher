@@ -6,7 +6,7 @@ Zum Kopieren in einen Chat mit dem Skill `lauscher-art-director` (per `/` bzw. `
 
 ## 0. Einstieg (erste Nachricht in einem neuen Chat)
 
-> Lies `character-model.pdf` und den Stilleitfaden. Schau dir die vier Referenzen auf den Seiten 3, 4, 5 und 11 in `lauscher-references.pdf` an. Fasse mir in 5 Stichpunkten zusammen, was Lauscher ausmacht und worauf du bei jedem Bild achtest. Noch kein Bild erzeugen.
+> Lies `character-model.pdf` und den Stilleitfaden. Schau dir die vier Referenzen auf den Seiten 3, 4, 5 und 11 in `lauscher-references.pdf` an. Fasse mir in 5 Stichpunkten zusammen, was Lauscher ausmacht und worauf du bei jedem Bild achtest. Erkläre anhand von Seite 23, für welchen Lernmoment sich `standard_question_11` eignet und welche Effekte die App selbst ergänzt. Noch kein Bild erzeugen.
 
 So prüfst du, ob Gemini den Kontext verstanden hat, bevor Quota in Bilder fließt.
 
@@ -16,14 +16,13 @@ So prüfst du, ob Gemini den Kontext verstanden hat, bevor Quota in Bilder flie�
 
 Anhängen: `references/ref_idle.png` und für die Geste `references/ref_[stimmung].png`.
 
-> Erstelle eine neue Variante für die Stimmung **[awaiting]** im Standard-Look. Idee: [Lauscher sitzt im Schneidersitz und tippt erwartungsvoll mit einer Pfote auf sein Knie]. Halte dich für Figur und Stil an `standard_idle_01` aus dem Charaktermodell. Transparenter Hintergrund. Dateiname: `standard_[awaiting]_[9].png`.
+> Erstelle eine neue Variante für die Stimmung **[awaiting]** im Standard-Look. Idee: [Lauscher sitzt im Schneidersitz und tippt erwartungsvoll mit einer Pfote auf sein Knie]. Halte dich für Figur und Stil an `standard_idle_01` aus dem Charaktermodell. Transparenter Hintergrund. Dateiname: `standard_[awaiting]_[11].png`.
 
-Bestand (Stand 10.12.2026 abends, Standard / Metal): `question` 13 / 8, `idle` 11 / 9, `listening` 11 / 5, `happy` 11 / 7, `thinking` 10 / 8, `awaiting` 10 / 7, `break` 8 / 7. Ab etwa 10 Varianten fällt weitere Abwechslung kaum noch auf; im Standard-Look sind die Grundstimmungen damit gut abgedeckt. Die Nummer im Dateinamen ist nur ein Zähler; den Platz in der App vergibt der Einbau.
+Der HD-Katalog enthält 74 Standard- und 51 Metal-Posen. Prüfe auf den Seiten 10 und 18 zuerst, ob eine ähnliche Geste schon vorhanden ist. Die Bildnamen bleiben erhalten, auch wenn eine Pose heute anders eingesetzt wird.
 
-Die Ideenliste vom 10.12. ist umgesetzt (Bauchlage, Muschel-Ohr, Kopfhörer, Dirigentenfinger; Klatschen, Faust-Jubel, Tanzschritt, High five; „Ups“, Notenblatt, Schulterzucken; Dehnen, Apfel, Pflanze; „Du bist dran“, Hocker; an den Fingern abzählen). Offen sind noch:
-- `thinking` (+1): tippt sich mit der Pfote an die Schläfe
-- `break` (+1): gähnt herzhaft
-- Metal-Look: `listening` (5) und die übrigen Stimmungen auf je 8–10 Varianten
+### 1a. Ausdruck im Lernmoment prüfen
+
+> Prüfe [Bildname] anhand des Charaktermodells und der Beispiele auf Seite 23 für [Zuhören / offene Frage / falsche Antwort / Erfolg]. Wie wirken Blick, Brauen und Pfoten bei 42, 64 und 96 px? Ist neben dem lauschenden Ohr genug Platz für die separaten Hörbögen? Unterscheide sichtbare Schwächen von individuellen Eigenheiten und benenne, was du erhalten würdest. Noch keine Zeichnung ändern.
 
 ### 1b. Neue Stimmungen
 
@@ -57,7 +56,7 @@ Weitere Szenen-Ideen:
 
 ## 3. Nachbessern
 
-> Fast gut. Bitte ändere nur: [die Augenmaske ist zu schwarz und zu scharf, sie soll weicher auslaufen wie im Modellblatt] / [der Schwanz ist abgeschnitten] / [die Kontur wirkt zu gleichmäßig, mehr Tusche-Charakter] / [der Hintergrund hat einen Schatten, bitte rein weiß]. Sonst alles exakt gleich lassen.
+> Fast gut. Bitte ändere nur: [die Augenmaske ist zu schwarz und zu scharf, sie soll weicher auslaufen wie im Modellblatt] / [der Schwanz ist abgeschnitten] / [die Kontur wirkt zu gleichmäßig, mehr Tusche-Charakter] / [der Hintergrund hat einen Schatten, bitte echt transparent]. Sonst alles exakt gleich lassen.
 
 Häufige Abweichungen, auf die du achten solltest:
 - Augenmaske zu hart oder schwarz
@@ -66,7 +65,7 @@ Häufige Abweichungen, auf die du achten solltest:
 - Figur zu „3D“ oder glänzend
 - gemaltes Schachbrett statt echter Transparenz; durchsichtige Augen, Bauch oder Notenblätter
 - abgeschnittene Ohren, Füße oder Schwanzspitze
-- zu viele kleine Details, die bei 48 px verschwimmen
+- zu viele kleine Details, die bei 42 px verschwimmen
 
 ---
 

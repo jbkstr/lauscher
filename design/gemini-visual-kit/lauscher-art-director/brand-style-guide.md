@@ -1,12 +1,12 @@
 # Lauscher – Marken- & Stilleitfaden für Bildmaterial
 
-Stand: 2026-12-29 · gilt für Maskottchen-Bilder (Standard & Metal-Theme) und weitere Illustrationen
+Stand 30.12.2026 · App nach PR #222 · Charaktermodell 1.0
 
 ---
 
 ## 1. Die App in drei Sätzen
 
-**Lauscher** ist eine kostenlose Web- und Android-App für Gehörbildung und Musiktheorie (Intervalle, Akkorde, Rhythmus, Notenlesen, Singen, Produktion/EQ). Sie läuft komplett im Gerät, ohne Login, Werbung oder Tracking. Datenschutz und Ruhe sind Teil der Marke. Zielgruppe sind Musizierende aller Niveaus, vom Einsteiger bis zum Studio-Profi, in 12 Sprachen (inkl. Arabisch und Urdu, rechts-nach-links).
+**Lauscher** ist eine kostenlose App für Gehörbildung und Musiktheorie im Web, auf Android und iOS. Sie läuft vollständig auf dem Gerät, ohne Login, Werbung oder Tracking. Die 21 Sprachfassungen richten sich an Einsteiger und erfahrene Musizierende und umfassen auch Arabisch und Urdu mit Leserichtung von rechts nach links.
 
 **Slogan:** „Genauer hinhören.“
 **Tonfall:** freundlich, ermutigend, ruhig, ein bisschen verschmitzt. Nie kindisch, nie laut, nie belehrend.
@@ -65,13 +65,19 @@ Die App wählt das Bild nach Stimmung. Pro Stimmung gibt es mehrere Varianten, d
 | Schlüssel | Wann sichtbar | Körpersprache |
 |---|---|---|
 | `idle` | Startseite, Sprachwahl, neutral | steht, lächelt, winkt, Daumen hoch, Hände in den Hüften |
-| `listening` | Audio läuft, Lauscher hört zu | Pfote ans Ohr, Kopf schief, Augen zu, Kopfhörer |
+| `listening` | ein Klang läuft | Kopf zur Pfote neigen, entspannt geschlossene Lider oder ein neugieriger, aufmerksamer Blick |
 | `happy` | richtige Antwort, Erfolg | Arme hoch, Augen zugekniffen vor Freude, Hüpfer, Pokal/Stern |
 | `awaiting` | wartet auf die Antwort des Nutzers | Pfoten vor der Brust, erwartungsvoll, entspannt liegend/sitzend |
-| `question` | falsche Antwort, unsicher | fragender Blick, leicht gehobene Braue, Pfote am Kinn oder Lupe. Freundlich bleiben, kein ausgelassenes Lachen |
-| `thinking` | grübeln, Teilerfolg | Schulterzucken, Pfote am Kinn, Blick nach oben |
+| `question` | ein Ton ist gesucht oder eine Eingabe noch offen | neugieriger Blick, leicht gehobene Braue, Pfote am Kinn oder Lupe |
+| `thinking` | Grübeln, Teilerfolg oder gemeinsames Vergleichen nach einem Fehler | Pfote am Kopf, ruhiges Schulterzucken, nachdenklicher Blick |
 | `break` | Pausen-Erinnerung | Tasse Tee, schlafen, Meditation, auf Kissen liegen |
 | `logo` | Brustbild (Kopf + Schultern), frontal | ruhiges Lächeln, symmetrisch |
+
+**Ausdruck im Lernmoment** (Bildbeispiele auf Seite 23)
+
+- Bei `metal_listening_01` unterstützen der offene Aufwärtsblick und die Lücke zwischen Wange und erhobener Pfote die Hörgeste. Erhalte beides bei einem Auflösungswechsel.
+- Nach einer falschen Antwort lädt Lauscher zum erneuten Hören ein. `standard_thinking_01` zeigt die passende weiche Mimik. Die gerunzelte Stirn über der Notenrolle in `standard_thinking_08` bleibt dem Grübeln vorbehalten.
+- Die offenen Arme und lachenden Augen von `standard_question_11` zeigen Mitfreude. Die App nutzt diese Pose nur für `happy`, ohne Fragezeichen. Der alte Dateiname bleibt zur Wiedererkennung erhalten.
 
 **Geplante zusätzliche Stimmungen** (erscheinen erst, wenn sie in der App eingebaut sind; gleiche technische Vorgaben wie oben):
 
@@ -85,18 +91,18 @@ Die App wählt das Bild nach Stimmung. Pro Stimmung gibt es mehrere Varianten, d
 
 ### 2.4 Technische Vorgaben für jedes Maskottchen-Bild
 
-1. **Format quadratisch 1:1**, gern 1024 × 1024 px. In der App wird es später auf ca. 168 px verkleinert.
-2. **Ganzkörper, nichts abgeschnitten** (Ohrspitzen, Schwanz, Füße). Figur mittig, füllt etwa 85–90 % der Höhe.
+1. **Format quadratisch 1:1**, gern 1024 × 1024 px. Die App nutzt Kleinbilder bis 168 px, HD-Bilder mit 384 px und ausgewählte Lauschposen auf dem Startbildschirm mit 576 px.
+2. **Ganzkörper, nichts abgeschnitten** (Ohrspitzen, Schwanz, Füße). Figur mittig, etwa 85–90 % der längeren Achse ausfüllen. Liegende Posen dürfen die Breite nutzen.
 3. **Hintergrund: echt transparent** (PNG mit Alphakanal), ohne Boden, Schlagschatten, Papiertextur, Rahmen oder Vignette. Auch eingeschlossene Lücken (zwischen Arm und Körper, in Kabel- oder Ständer-Schlaufen, in Pokal-Henkeln) sind durchsichtig. Augenweiß, Bauch, Notenblätter, Buchseiten und Glas bleiben voll deckend. Kleine Bodenelemente wie ein Kissen oder eine Matte sind erlaubt, wenn sie zur Pose gehören. *Nie* ein gemaltes Transparenz-Schachbrett. Ersatzweise geht ein einfarbig reinweißer Hintergrund `#FFFFFF`, den die App beim Einbau automatisch freistellt.
-4. **Lesbar bei 48 px:** klare Silhouette, deutlicher Gesichtsausdruck, höchstens 1–2 Props, Props groß und einfach.
-5. **Oben rechts Platz lassen:** Bei `listening`, `question` und `awaiting` blendet die App im oberen rechten Viertel eigene Symbole ein (Schallwellen, „?“, Sprechblase). Dort keine wichtigen Bildteile.
+4. **Kleinformat.** Blick, Brauen und Geste müssen schon bei 42 px erkennbar sein. Prüfe die Silhouette zusätzlich bei 64 und 96 px auf hellem und dunklem Grund. Höchstens ein bis zwei einfache Requisiten.
+5. **Raum für Effekte.** Bei `listening` bleibt neben dem zugewandten Ohr Platz für die Hörbögen oder den Notenfaden. Je nach Haltung liegt dieser Bereich links oder rechts. Bei `question` bleibt eine Ecke für das Fragezeichen frei. Die App platziert diese Zeichen pro Pose und ergänzt die Stickerkante. Lass sie aus der Zeichnung heraus. `awaiting` und `happy` kommen ohne eigenes Stimmungszeichen aus.
 6. **Unten rechts frei:** Gemini setzt je nach Abo ein kleines sichtbares Wasserzeichen unten rechts. Die Figur sollte dort nicht hinreichen, damit es beim Freistellen wegfällt.
-7. **Kein Text, keine Buchstaben, keine Zahlen, keine Markenlogos** (die App ist in 12 Sprachen; Instrumente immer markenlos).
+7. **Kein Text, keine Buchstaben, keine Zahlen, keine Markenlogos.** Instrumente bleiben markenlos.
 8. **Gleiche Figur, gleiche Proportionen, gleiche Farben** wie in den Referenzen. Für die Figur gilt `standard_idle_01` gemäß Abschnitt 2.1.
 
 ## 3. Sonderfall: Bonus-Theme „Metal“
 
-Neben den Standard-Posen gibt es ein eigenes Posen-Set für das Bonus-Theme „Metal“ (siehe `lauscher-references.pdf`, Seiten 11–18): dieselbe Figur im selben Stil, dazu schwarze Leder-Kutte mit Nieten, Nieten-Armbänder, manchmal Beanie oder runde Sonnenbrille, dazu E-Gitarre, Drumsticks, Snare, Verstärker, Mikro-Ständer. Er bleibt trotz Metal-Attitüde **freundlich** (Pommesgabel, Grinsen, nie bedrohlich). Weitere wählbare Outfits/Looks sind nicht geplant.
+Neben den Standard-Posen gibt es ein eigenes Posen-Set für das Bonus-Theme „Metal“ (siehe `lauscher-references.pdf`, Seiten 11–18): dieselbe Figur im selben Stil, dazu schwarze Leder-Kutte mit Nieten, Nieten-Armbänder, manchmal Beanie oder runde Sonnenbrille, dazu E-Gitarre, Drumsticks, Snare, Verstärker, Mikro-Ständer. Er bleibt trotz Metal-Attitüde **freundlich** (Pommesgabel, Grinsen, nie bedrohlich). Achte bei Instrumenten auf die Perspektive. Bei der umgehängten Gitarre in `metal_thinking_08` sieht man die Rückseite von Hals und Kopfplatte.
 
 ## 4. Marke rund um Lauscher
 
@@ -106,19 +112,19 @@ Schräg gestelltes **Waschbär-Ohr im Papierschnitt-Stil** (seit Dezember 2026):
 
 ### 4.2 App-Farben
 
-Die Oberfläche ist hell, warm und ruhig, mit Pastell-Akzenten (Salbei, Pfirsich, Flieder) und dunkler Tinte für Text. Es gibt mehrere Themes (Waldlichtung, Morgentau, Abenddämmerung, je hell und dunkel; dazu die freischaltbaren Bonus-Themes Konzertsaal, Mitternacht und Metal). Werte siehe `lauscher-references.pdf`, Seite 17.
+Die Oberfläche nutzt ruhige Pastell-Akzente in Salbei, Pfirsich und Flieder. Eine Auswahl der Hintergrundfarben von Waldlichtung bis Metal und die Farben von Figur und App-Icon stehen in `lauscher-references.pdf` auf Seite 20.
 
 Lauscher muss auf **hellen wie dunklen** Hintergründen gut aussehen. Die warme Tusche-Kontur trennt ihn auch vom dunklen Grund.
 
 ### 4.3 Schrift
 
-Die App nutzt **Andika** (rund, sehr gut lesbar). Für Bilder ist das egal, weil Bilder keinen Text enthalten.
+Die App nutzt **Lauscher Sans** und **Lauscher Display**. Die Illustrationen selbst bleiben textfrei.
 
 ## 5. Weitere mögliche Bildaufgaben
 
 Immer im Tusche-/Aquarell-Stil, mit Lauscher als Hauptfigur oder als kleiner Gast:
 
-- **Neue Varianten** der 8 Grundstimmungen (am meisten fehlen `listening` und `break`, siehe `task-prompts.md`)
+- **Neue Varianten** der Grundstimmungen, wenn eine eigene Geste den Lernmoment klarer ausdrückt
 - **Meilenstein-Momente** (Lauscher feiert, bekommt einen Orden, steht auf einer kleinen Bühne)
 - **Bonus-Theme-Enthüllung** (Lauscher im Konzertsaal; Lauscher unter dem Mitternachts-Sternenhimmel)
 - **Onboarding/Willkommen** (Lauscher winkt, hält eine Notenrolle, zeigt auf etwas)
@@ -134,16 +140,16 @@ Für Szenen mit Hintergrund gilt: Hintergrund ebenfalls im Aquarell-Stil, sehr z
 - [ ] Tusche-Kontur warm-dunkelbraun und leicht unregelmäßig, Aquarell-Füllung, keine 3D-/Vektor-Optik?
 - [ ] Ganzkörper, nichts abgeschnitten, quadratisch, mittig?
 - [ ] Auf Weiß, Dunkel und Türkis geprüft? Hintergrund und Lücken transparent, ohne Schatten oder gemaltes Schachbrett? Augenweiß, Zähne, Bauch und Notenblatt deckend?
-- [ ] Bei 48 px noch erkennbar (Gesicht, Geste, Prop)?
-- [ ] Oben rechts und unten rechts genug frei?
+- [ ] Sind Blick und Geste bei 42 px sowie auf der 64- und 96-px-Bühne lesbar? Bleiben bei einem Wechsel der Auflösung Mimik, Haltung und Schwanz konsistent?
+- [ ] Bleibt neben dem lauschenden Ohr oder in der Frageecke Platz für die App-Effekte? Ist die Zeichnung frei von eingebauten Effektzeichen und unten rechts frei?
 - [ ] Kein Text, keine Logos, keine Markeninstrumente?
-- [ ] Stimmung eindeutig ablesbar?
+- [ ] Passt der Ausdruck zum Lernmoment? Bei Fehlern geduldig und zugewandt, bei Erfolg mitfreuend?
 - [ ] Bei Metal-Posen: Lederweste sichtbar, Figur darunter unverändert?
 
 ## 7. Dateinamen für die Abgabe
 
 `<standard|metal>_<stimmung>_<nr>.png`, alles klein und englisch, zum Beispiel:
 
-- `standard_awaiting_5.png` (neue Variante im Standard-Look)
-- `metal_listening_6.png` (neue Variante für das Metal-Theme)
+- `standard_awaiting_11.png` (neue Variante im Standard-Look)
+- `metal_listening_06.png` (neue Variante für das Metal-Theme)
 - `scene_milestone_trophy.png` (freie Illustration)
