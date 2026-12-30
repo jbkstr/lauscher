@@ -65,6 +65,8 @@ function getOpenModalName() {
   if (whySound && !whySound.classList.contains("modal-hidden")) return "whySound";
   const profileImport = document.getElementById("profileImportBackdrop");
   if (profileImport && !profileImport.classList.contains("modal-hidden")) return "profileImport";
+  const appInstall = document.getElementById("appInstallBackdrop");
+  if (appInstall && !appInstall.classList.contains("modal-hidden")) return "appInstall";
   const accountSheet = document.getElementById("accountSheetBackdrop");
   if (accountSheet && !accountSheet.classList.contains("modal-hidden")) return "accountSheet";
   return null;
@@ -88,7 +90,7 @@ function renderAboutModalContent() {
   document.querySelector('[data-about-action="donate"]')?.classList.toggle("hidden", !ABOUT_SUPPORT_ENABLED);
   const isNative = isRunningInNativeApp();
   document.querySelector('[data-about-action="web-version"]')?.classList.toggle("hidden", !isNative);
-  document.querySelector('[data-about-action="get-app"]')?.classList.toggle("hidden", isNative);
+  renderAboutInstallEntry();
   renderAboutVersionBadge();
   showAboutMainPane();
 }
@@ -713,7 +715,15 @@ function handleAboutAction(action) {
     openWebVersionPage();
     return;
   }
-  // Noch nicht verknüpfte Einträge (u. a. "get-app" als Platzhalter für spätere App-Store-Links)
+  if (action === "install-guide") {
+    openAppInstallGuide();
+    return;
+  }
+  if (action === "get-app") {
+    openAndroidAppPage();
+    return;
+  }
+  // Noch nicht verknüpfte Einträge
   document.getElementById("aboutPlaceholderNotice")?.classList.remove("hidden");
 }
 
@@ -1164,6 +1174,7 @@ const MODAL_BACKDROP_IDS = {
   hearingComparison: "hearingComparisonBackdrop",
   whySound: "whySoundBackdrop",
   profileImport: "profileImportBackdrop",
+  appInstall: "appInstallBackdrop",
   accountSheet: "accountSheetBackdrop"
 };
 let _modalA11yOpenName = null;
@@ -1374,6 +1385,7 @@ function setModalVisibility(modalName) {
   document.getElementById("hearingComparisonBackdrop")?.classList.toggle("modal-hidden", modalName !== "hearingComparison");
   document.getElementById("whySoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "whySound");
   document.getElementById("profileImportBackdrop")?.classList.toggle("modal-hidden", modalName !== "profileImport");
+  document.getElementById("appInstallBackdrop")?.classList.toggle("modal-hidden", modalName !== "appInstall");
   document.getElementById("accountSheetBackdrop")?.classList.toggle("modal-hidden", modalName !== "accountSheet");
   // Konto-Blatt: Schließen auf jedem Weg setzt Farb-Editor-Vorschau, offene Dropdowns & Lösch-Bestätigung zurück
   if (modalName !== "accountSheet" && typeof handleAccountSheetHidden === "function") {
@@ -1433,6 +1445,7 @@ function setModalVisibility(modalName) {
   if (leavingMajorMinorBreak) leaveMajorMinorBreak();
   if (leavingInnerHearing) leaveInnerHearing();
   if (leavingThemeUnlock && !modalName) repeatLearningPathNextHint();
+  if (!modalName) scheduleAppInstallPrompt();
 }
 
 // Pillen-Fenster ([Fenster-ID, Pillen-ID]) – einzige Liste für Schließen, Android-„Zurück“, Escape und aria-expanded.
@@ -3011,6 +3024,7 @@ function switchView(targetView, options = {}) {
     if (typeof tryActivatePendingPwaUpdate === "function") {
       tryActivatePendingPwaUpdate();
     }
+    scheduleAppInstallPrompt();
   } else if (targetView === "space") {
     renderProfileAccountView();
     if (isLazyModuleLoaded("custom-theme-editor")) {

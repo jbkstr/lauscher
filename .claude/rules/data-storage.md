@@ -82,4 +82,5 @@ paths:
 
 ## Safari-Speicher
 
+- **Web-Version als App** (js/app-install.js): Safari löscht die Daten installierter Web-Apps nicht nach 7 Tagen, trennt ihren Speicher aber vom Browser ([WebKit](https://webkit.org/tracking-prevention/)). Die Anleitung beginnt dort deshalb mit „Sicherung speichern“, sobald es Fortschritt gibt. Chrome, Edge und Firefox teilen den Speicher. Die Frage `#appInstallBackdrop` kommt nach `APP_INSTALL_MIN_SOLVED` gelösten Aufgaben auf der Startseite, höchstens zweimal, nie am Computer, in eingebetteten Browsern, im Entdecker-Modus, auf der alten Adresse oder in der installierten App. Merker `lauschebaer_app_install_v1`, nicht in der Sicherung. `lauscher.app/#app` öffnet die Anleitung direkt. Safari versteckt „Teilen“ je Version woanders (`getAppInstallShareStep`), bei neuen iOS-Versionen prüfen.
 - Safari löscht `localStorage` von Seiten, die 7 Tage nicht geöffnet wurden. `initStoragePersistence()` (js/profile.js) ruft `navigator.storage.persist()` auf (nicht in Firefox, dort käme ein Dialog) und zeigt in Safari auf iOS (nicht als Home-Bildschirm-App) den Hinweis `#spaceStorageHint`.

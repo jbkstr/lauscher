@@ -30,6 +30,12 @@ VERSION_BUILD_RE = re.compile(r'\bbuild\s*:\s*(\d+)')
 
 LEGAL_PAGES = ("imprint.html", "privacy.html", "terms.html", "licenses.html")
 
+# Downloadseite für Android: wird veröffentlicht, aber nie zwischengespeichert. Version und Prüfsumme der APK sind so immer
+# aktuell, und ohne Netz gäbe es dort ohnehin nichts zu laden. /android leitet .github/cloudflare/_redirects auf die Datei.
+ANDROID_PAGE = "android.html"
+ANDROID_PAGE_DIR = "android-page"
+ONLINE_PAGES = ("./android", "./android.html")
+
 
 def read_version_tag(root: Path) -> str:
     version_path = root / "version.js"
@@ -43,7 +49,20 @@ def read_version_tag(root: Path) -> str:
     return f"{name}-{build}"
 
 
+def collect_online_only_assets(root: Path) -> list[str]:
+    """Dateien, die online gehen, aber nicht in die Caches des Service Workers gehören."""
+    if not (root / ANDROID_PAGE).is_file():
+        return []
+    files = sorted(f for f in (root / ANDROID_PAGE_DIR).iterdir() if f.suffix.lower() in {".webp", ".js"})
+    return [ANDROID_PAGE, *(f.relative_to(root).as_posix() for f in files)]
+
+
 def collect_assets(root: Path) -> list[str]:
+    """Alle Dateien, die veröffentlicht werden (Allowlist für pages.yml)."""
+    return collect_app_assets(root) + collect_online_only_assets(root)
+
+
+def collect_app_assets(root: Path) -> list[str]:
     index_path = root / "index.html"
     if not index_path.is_file():
         sys.exit(f"Fehler: {index_path} nicht gefunden.")
@@ -168,6 +187,9 @@ const RUNTIME_KEY_BY_HREF = new Map(
   Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
 );
 
+// Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
+const ONLINE_PAGE_HREFS = new Set(__ONLINE_PAGES__.map((url) => new URL(url, self.location).href));
+
 async function runQueue(items, concurrency, task) {
   const queue = items.slice();
   const worker = async () => {
@@ -259,6 +281,13 @@ self.addEventListener("fetch", (event) => {
   const hrefNoQuery = url.origin + url.pathname;
 
   if (request.mode === "navigate") {
+    if (ONLINE_PAGE_HREFS.has(hrefNoQuery)) {
+      event.respondWith(fetch(request).catch(async () => {
+        const precache = await caches.open(PRECACHE_CACHE_NAME);
+        return (await precache.match(PRECACHE_KEYS["./index.html"])) || Response.error();
+      }));
+      return;
+    }
     const navKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery) || PRECACHE_KEYS["./index.html"];
     event.respondWith(
       caches.open(PRECACHE_CACHE_NAME).then((precache) =>
@@ -307,6 +336,7 @@ def render_sw(cache_name: str, core_rels: list[str], precache_keys: dict[str, st
     urls = [f"./{rel}" for rel in core_rels]
     return (SW_TEMPLATE
             .replace("__CACHE_NAME__", json.dumps(cache_name))
+            .replace("__ONLINE_PAGES__", json.dumps(ONLINE_PAGES))
             .replace("__PRECACHE_URLS__", json.dumps(urls, indent=2, ensure_ascii=False))
             .replace("__PRECACHE_KEYS__", json.dumps(precache_keys, indent=2, ensure_ascii=False))
             .replace("__RUNTIME_CACHE_KEYS__", json.dumps(runtime_keys, indent=2, ensure_ascii=False)))
@@ -322,7 +352,7 @@ def main() -> int:
 
     root = args.root.resolve()
     out = root / "sw.js"
-    rels = collect_assets(root)
+    rels = collect_app_assets(root)
     core_rels, runtime_rels = split_sw_assets(root, rels)
     precache_keys = {f"./{rel}": f"./{rel}?h={file_hash(root, rel)}" for rel in core_rels}
     runtime_keys = {f"./{rel}": runtime_cache_key(root, rel) for rel in runtime_rels}

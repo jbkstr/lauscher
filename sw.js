@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-533f7a5ce0af";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-67f3f6e41e92";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -160,6 +160,7 @@ const PRECACHE_URLS = [
   "./js/homework.js",
   "./js/lesson-card.js",
   "./js/web-move.js",
+  "./js/app-install.js",
   "./js/explorer.js",
   "./js/settings-share.js",
   "./js/knowledge-bridge.js",
@@ -180,7 +181,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=add5b9fe961b",
+  "./index.html": "./index.html?h=30a40d549954",
   "./manifest.webmanifest": "./manifest.webmanifest?h=6da264a908a1",
   "./imprint.html": "./imprint.html?h=b4b5dc5fa5c4",
   "./privacy.html": "./privacy.html?h=d91f7c28df50",
@@ -191,9 +192,9 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=641e66f07032",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1850196e992e",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=9ab1febcbc59",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=a8ef93400d6a",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=95772a202472",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=06f9fb6f9fbc",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=fc55ca4c4178",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=d2655c0c0a44",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
@@ -210,8 +211,8 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=15cb4e20e1e0",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=d01f3260222b",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=031f3703af90",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=4414175e52e8",
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=368769c5512b",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
@@ -231,10 +232,10 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
-  "./js/navigation.js": "./js/navigation.js?h=2438f13aa76c",
+  "./js/navigation.js": "./js/navigation.js?h=f238ea38a384",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
-  "./js/categories-progress.js": "./js/categories-progress.js?h=7168626d1a05",
+  "./js/categories-progress.js": "./js/categories-progress.js?h=7af572f298c0",
   "./js/categories-notation.js": "./js/categories-notation.js?h=83251bee25cb",
   "./js/categories-intervals.js": "./js/categories-intervals.js?h=4f0bcd351dd3",
   "./js/categories.js": "./js/categories.js?h=ca6cd2b6eab0",
@@ -278,9 +279,9 @@ const PRECACHE_KEYS = {
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=2d205a6448ed",
   "./js/tutorial.js": "./js/tutorial.js?h=9377ce4ea492",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
-  "./js/profile.js": "./js/profile.js?h=caac8a4c133d",
+  "./js/profile.js": "./js/profile.js?h=4c0d4520ffa5",
   "./js/profile-backup.js": "./js/profile-backup.js?h=4d43bafa8406",
-  "./app.js": "./app.js?h=670f0aa27b24",
+  "./app.js": "./app.js?h=57d2f61608df",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
   "./js/sing-match.js": "./js/sing-match.js?h=fcb08e0c94a7",
   "./js/sing-melody.js": "./js/sing-melody.js?h=f0c90207d8a8",
@@ -301,7 +302,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=647789ea97d0",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=602be03ecc5e",
+  "./js/onboarding.js": "./js/onboarding.js?h=5f7d4896e5f9",
   "./js/exam-setup.js": "./js/exam-setup.js?h=29a54a867714",
   "./js/exam.js": "./js/exam.js?h=94a916efe316",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -330,6 +331,7 @@ const PRECACHE_KEYS = {
   "./js/homework.js": "./js/homework.js?h=8b142b7dcbe7",
   "./js/lesson-card.js": "./js/lesson-card.js?h=04b1b0ab1c99",
   "./js/web-move.js": "./js/web-move.js?h=3466889829d0",
+  "./js/app-install.js": "./js/app-install.js?h=e7c656667475",
   "./js/explorer.js": "./js/explorer.js?h=1f9f3970232f",
   "./js/settings-share.js": "./js/settings-share.js?h=5f293575d098",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=d79c33b24e83",
@@ -361,25 +363,25 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=0ee75abaf8d9",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=37bc847ec628",
-  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=0cfdc50513c3",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=fd2fcff048dd",
-  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=dc1535ce03ef",
-  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=d860cda61004",
-  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=012ba20b1480",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=460ea773776c",
-  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=cb3e1d64e8dd",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=cce2b100aaab",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=fd2bc7461ddc",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=dc4735633b6b",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=e61777a134de",
-  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=f602bb63e2f9",
-  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=ce601ecb2c6a",
-  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=8c90aa28a54e",
-  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=3fb2ba956e2d",
-  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=9db15995745f",
-  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=83c45d4ca74d",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=385851dff05e",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=422ae16f5cc7",
+  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=c0e01f6b5a53",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=18d7768ed620",
+  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=7d581f2c2d2a",
+  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=929a3ca52208",
+  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=5a3d0ced1397",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=e279aa32ebfa",
+  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=66ce322b2a69",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=c31ae4f38670",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=5a56b5c6c14c",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=b898d97a43f4",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=44a5723ae40a",
+  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=e2ed68d5c6b7",
+  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=9ec0a45f95b7",
+  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=4d174189af3f",
+  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=a9bed8fa3025",
+  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=9a161f865408",
+  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=36cf3be7cbb1",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=00af1499485c",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=f9968eb92af4",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=d22763793ce0",
@@ -401,7 +403,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=951c892bdc5c",
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=501bd97dfcb8",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=a3220e36f352",
-  "./legal.js": "./legal.js?h=edccd5b50227",
+  "./legal.js": "./legal.js?h=1f74a5ecd496",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=bfad457824d8&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=f66bf57d37ec&v=2",
@@ -444,6 +446,9 @@ if (PRECACHE_KEYS["./index.html"]) {
 const RUNTIME_KEY_BY_HREF = new Map(
   Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
 );
+
+// Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html"].map((url) => new URL(url, self.location).href));
 
 async function runQueue(items, concurrency, task) {
   const queue = items.slice();
@@ -536,6 +541,13 @@ self.addEventListener("fetch", (event) => {
   const hrefNoQuery = url.origin + url.pathname;
 
   if (request.mode === "navigate") {
+    if (ONLINE_PAGE_HREFS.has(hrefNoQuery)) {
+      event.respondWith(fetch(request).catch(async () => {
+        const precache = await caches.open(PRECACHE_CACHE_NAME);
+        return (await precache.match(PRECACHE_KEYS["./index.html"])) || Response.error();
+      }));
+      return;
+    }
     const navKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery) || PRECACHE_KEYS["./index.html"];
     event.respondWith(
       caches.open(PRECACHE_CACHE_NAME).then((precache) =>

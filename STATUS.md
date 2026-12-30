@@ -10,35 +10,34 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | Lauscher als App: Android-Downloadseite `lauscher.app/android` online, das Über-Fenster führt dorthin. Nach der ersten Übungsrunde fragt Lauscher am Handy, ob es beim Hinzufügen zum Startbildschirm helfen soll (`js/app-install.js`). In allen 21 Sprachen, die Downloadseite auf Deutsch und Englisch. | [234](https://github.com/jbkstr/lauscher/pull/234) |
 | 30.12.2026 | Claude 1 | Feste Adressen zeigen auf `lauscher.app`: Links und QR-Codes für Hausaufgaben und Einstellungen, „Lauscher teilen“ (statt Android-Download), „Webversion“, Rechtstexte, README und LICENSE. Verteilte alte Links gelten weiter. In allen 21 Sprachen. | [233](https://github.com/jbkstr/lauscher/pull/233) |
 | 30.12.2026 | Claude 1 | Umzugskarte: `lauscher.app` steht groß in einem eigenen Feld. Der Hinweis erscheint jetzt allen auf der alten Adresse. In allen 21 Sprachen. | [232](https://github.com/jbkstr/lauscher/pull/232) |
 | 30.12.2026 | Claude 1 | `lauscher.app`: Kopfzeile `no-transform` untersagt Cloudflare, Skripte in die Seiten einzufügen (Web Analytics, Bot Fight Mode). | [231](https://github.com/jbkstr/lauscher/pull/231) |
 | 30.12.2026 | Claude 1 | Umzug: „Fortschritt mitnehmen“ übergibt das Profil von der alten an die neue Adresse (Hinweis noch aus). Beim ersten Besuch lädt das Klavier früher und ersetzt den Ersatzton. In allen 21 Sprachen. | [230](https://github.com/jbkstr/lauscher/pull/230) |
-| 30.12.2026 | Claude 1 | Web-App zusätzlich auf `lauscher.app` (Cloudflare), mit denselben Dateien wie GitHub Pages. Impressum und Datenschutz nennen beide Adressen. Entwurf der Android-Downloadseite, noch nicht online. | [229](https://github.com/jbkstr/lauscher/pull/229) |
 
 ## Gerade in Arbeit
 
-- **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Als Nächstes die alte Adresse umleiten. **Downloadseite für Android** (Entwurf DE+EN): `android.html` mit `android-page/`, geplant als `lauscher.app/android`. Version, Prüfsumme und Adresse der APK stehen nur in `android-page/release.js`. Fehlt: Rückmeldung von Jens, Aufnahme in `collect_assets()` und den Service Worker (vorher geht die Seite nicht online), Links im Über-Fenster, automatisches Eintragen beim Release.
+- **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Als Nächstes die alte Adresse umleiten.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
+- [ ] iPhone, iPad und Android: Anleitung „Zum Home-Bildschirm“ Schritt für Schritt durchspielen, mit Sicherung und in Safari sowie Chrome. APK über `lauscher.app/android` installieren, auch auf einem Samsung
 - [ ] Neues App-Icon auf iPhone und Android auf dem Homescreen prüfen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
-- [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07)
-- [ ] iPhone: Siri oder Wecker bei laufendem Metronom
+- [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07). Dazu Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
 - [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
 - [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören. Einführung, Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)

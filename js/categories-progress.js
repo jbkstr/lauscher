@@ -124,6 +124,7 @@ function getLevelStatsDay(nowMs = Date.now()) {
 // Eine gelöste Übungsaufgabe für ihre Stufe zählen (firstTry: ohne Fehlversuch gelöst)
 function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSettings()) {
   if (!state?.profile || state.exam?.active || isPathCheckActive() || !nodeKey || !LEVEL_STATS_KEY_RE.test(nodeKey)) return;
+  noteAppInstallPractice();
   if (!state.profile.levelStats || typeof state.profile.levelStats !== "object" || Array.isArray(state.profile.levelStats)) {
     state.profile.levelStats = {};
   }

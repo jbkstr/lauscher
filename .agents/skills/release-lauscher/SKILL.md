@@ -48,7 +48,7 @@ Nutzer baut die APK in Android Studio (`~/Documents/lauscher-android/android/app
 
 ## Teil C – Veröffentlichen (KI, nach Nutzer-Freigabe)
 
-1. APK-Existenz mit exakter Version **und** Build-Nummer prüfen (`ls -l …`).
+1. APK-Existenz mit exakter Version **und** Build-Nummer prüfen (`ls -l …`), dann die Downloadseite umstellen (`python3 scripts/android-release.py PFAD.apk`) und `android-page/release.js` committen.
 2. Nach Ja des Nutzers: Push, PR nach `main`, Checks abwarten, Merge (`--merge`, nie `--force`). Ist `main` inzwischen weiter, nicht blind mergen (siehe `RELEASING.md`).
 3. Annotierten Tag auf `origin/main` setzen & pushen (`v<version>`).
 4. Release-Notizen aus `CHANGELOG.md` extrahieren und GitHub-Release mit APK (`--prerelease`) erstellen.
