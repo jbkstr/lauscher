@@ -122,6 +122,10 @@ def plan(base="main", all_langs=False):
             langs |= {"de", "en"}
             groups |= {"legal", "modals"}
             reasons.append(f"{f}: Rechtstexte (de, en)")
+        elif name == "whats-new.js":
+            langs |= {"de", "en"}
+            groups |= {"modals"}
+            reasons.append(f"{f}: Was ist neu (de, en)")
         elif f.startswith("js/") and stem in TOOLS:
             langs |= set(layout_langs)
             groups.add("tools")

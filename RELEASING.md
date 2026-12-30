@@ -26,10 +26,11 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    - Neue Funktionen (`**Added**` im Changelog) → Minor erhöhen: `0.19.0-beta` → `0.20.0-beta`.
    - Nur Korrekturen/Verbesserungen → Patch erhöhen: `0.19.0-beta` → `0.19.1-beta`.
    - Vorschlag dem Nutzer nennen und bestätigen lassen.
-3. **Changelog prüfen** ([CHANGELOG.md](CHANGELOG.md), **auf Englisch**)
-   - Alle Änderungen seit dem letzten Tag gehören oben unter `## Unreleased`, gegliedert in `**Added**`, `**Improved**`, `**Fixed**`.
+3. **Changelog & „Was ist neu?“ prüfen** ([CHANGELOG.md](CHANGELOG.md), [js/whats-new.js](js/whats-new.js))
+   - Alle Änderungen seit dem letzten Tag gehören in `CHANGELOG.md` (**auf Englisch**) oben unter `## Unreleased`, gegliedert in `**Added**`, `**Improved**`, `**Fixed**`.
    - Fehlendes ergänzen, Übersicht: `git log --oneline $(git describe --tags --abbrev=0)..HEAD`.
    - Formulierung für Nutzer, nicht für Entwickler (siehe frühere Abschnitte als Vorbild).
+   - In `js/whats-new.js` (`LAUSCHER_WHATS_NEW_RELEASES`) die neue Version mit Datum (`JJJJ-MM-TT`) und **3–5 deutlich vereinfachten, laienverständlichen Punkten auf Deutsch und Englisch** ganz oben ergänzen und die Liste bei höchstens **5 Releases** belassen (der Projekt-Check prüft, dass der oberste Eintrag zu `version.js` passt).
 4. **Release-Schalter & Übersetzungen prüfen**
    - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer je Dokument (`imprint`, `privacy`, `terms`) fragen, ob es `true` bleiben soll.
    - `python3 scripts/i18n-batch.py status` und `python3 scripts/knowledge-batch.py status` ausführen: Falls noch Übersetzungen in den 19 Zielsprachen fehlen, **den Nutzer fragen**, ob sie jetzt per `scripts/i18n-batch.py` bzw. `scripts/knowledge-batch.py` (idealerweise über ein Flash-Modell) ergänzt werden sollen. Für ein Release müssen alle 19 Sprachen komplett sein (`check-project.py --strict` blockiert Lücken).

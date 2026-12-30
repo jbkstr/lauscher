@@ -604,6 +604,11 @@
       w.openAboutModal();
       w.openAboutHelp();
     });
+    modal("about-whats-new", "modals", "aboutBackdrop", async () => {
+      if (typeof w.ensureWhatsNewScriptLoaded === "function") await w.ensureWhatsNewScriptLoaded();
+      w.openAboutModal();
+      w.openAboutWhatsNew();
+    });
     ["imprint", "privacy", "terms", "licenses"].forEach((kind) => modal(`about-legal:${kind}`, "legal", "aboutBackdrop", async () => {
       if (typeof w.ensureLegalScriptLoaded === "function") await w.ensureLegalScriptLoaded();
       w.openAboutModal();
