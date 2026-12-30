@@ -35,6 +35,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Fixed**
 - If you install Lauscher from Firefox on Android, the status and navigation bars now follow your theme instead of always staying light. After you switch themes, Firefox picks up the new color a little later, when you reopen the app.
 - Adding Lauscher to the home screen from Firefox on Android more than once no longer leaves you with a generic Android icon.
+- Installed from Chrome on Android, Lauscher no longer asks for a light navigation bar, so the bar can follow your phone’s light or dark mode.
 - Going back after starting a homework link no longer reopens the start card.
 - Listening arcs stay clear of the ears on four poses and remain visible at the edge of the exercise stage. Loading HD artwork no longer interrupts a listening pose or changes the raccoon's expression during feedback.
 - The guitar on the Metal raccoon's back now shows the back of the neck and tuning machines in both the small and HD illustrations.
