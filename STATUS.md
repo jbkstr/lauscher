@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Codex · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+Codex · `codex/lauschebaer-lernmoment` · Hörbögen, Bühnenrand und HD-Wechsel angepasst, Posenrotation getestet. Offen sind Abschlussprüfung und Freigabe.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

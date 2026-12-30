@@ -11,6 +11,13 @@
   scrollbar-width: none;
 }
 
+/* Die Ansichtswechsel schneiden schon 6 px neben der Karte ab. In Übungen
+   den seitlichen Abstand der App für den Sticker und seine Hörbögen nutzen. */
+:root:not([data-stage-sticker="off"]) .views-stage:has(> .view-exercise-container:not(.hidden)) {
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
 .view-exercise-container::-webkit-scrollbar {
   display: none;
 }
@@ -658,7 +665,14 @@
   width: 64px;
   height: 64px;
   top: -0.85rem;
-  inset-inline-start: -0.55rem;
+  inset-inline-start: var(--stage-sticker-inset, -0.55rem);
+}
+
+/* Nur wenn die Bögen zum äußeren Bildschirmrand zeigen, rückt der
+   Sticker bis an die Kartenkante. Das Bild selbst wird in RTL nicht gespiegelt. */
+:root:not([dir="rtl"]) .stage-mascot:has(> [data-arc-edge="left"]),
+[dir="rtl"] .stage-mascot:has(> [data-arc-edge="right"]) {
+  --stage-sticker-inset: 0px;
 }
 
 :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,

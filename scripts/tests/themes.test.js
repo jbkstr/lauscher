@@ -114,6 +114,56 @@ module.exports = (t) => {
     }
   });
 
+  runTest("Bühnenrotation vor und nach HD: Lachen nur bei Freude, nie mit Fragezeichen", () => {
+    const ctx = loadMascotPools();
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "js/themes-mascot.js"), "utf8"), ctx);
+    const hd = ctx.LAUSCHER_MASCOT_HD_VARIANTS;
+    ctx.LAUSCHER_MASCOT_HD_VARIANTS = undefined;
+    const stage = { innerHTML: "", querySelectorAll: () => [], offsetWidth: 64 };
+    ctx.document = { getElementById: () => null, createElementNS() { throw Error("Unerwartetes Zeichen"); } };
+    const pick = (mood, options) => ctx.getMascotAssetUri(mood, { slot: "stage", ...options });
+    for (const pool of [ctx.LAUSCHER_MASCOT_VARIANTS, hd]) {
+      if (pool === hd) ctx.LAUSCHER_MASCOT_HD_VARIANTS = hd;
+      const laughing = pool.question[pool === hd ? 10 : 11];
+      for (const mood of ["question", "thinking", "happy"]) {
+        const expected = mood === "happy" ? [...pool.happy, laughing] : pool[mood].filter(uri => uri !== laughing);
+        const drawn = new Set();
+        let last;
+        for (let i = 0; i < expected.length; i++) {
+          last = pick(mood, { forceRotate: true });
+          assert.ok(last === pick(mood, { keepIfSameMood: true }));
+          drawn.add(last);
+          if (last === laughing) assert.equal(ctx.renderMascotFx(stage, mood, last), false);
+        }
+        assert.deepEqual(drawn, new Set(expected));
+        assert.ok(last !== pick(mood), "Keine Wiederholung an der Grenze zweier Durchläufe");
+      }
+    }
+    ctx.LAUSCHER_MASCOT_HD_VARIANTS = {};
+    ctx.LAUSCHER_MASCOT_VARIANTS = undefined;
+    assert.ok(pick("question") === ctx.LAUSCHER_MASCOT_DATA_URIS.question);
+    assert.ok(!["quiyau9me", "1qfosbdorf"].includes(ctx.getMascotFxPoseKey(pick("question"))));
+  });
+
+  runTest("HD-Nachladen lässt die laufende Bühnenpose stehen, der nächste Wechsel nutzt HD", () => {
+    const ctx = loadMascotPools();
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "js/themes-mascot.js"), "utf8"), ctx);
+    const hd = ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS;
+    ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS = undefined;
+    ctx.state = { settings: { theme: "metal" } };
+    ctx.escapeHtml = s => s;
+    const stage = { innerHTML: "", querySelector: () => ({ getAttribute: () => "listening" }) };
+    ctx.document = { getElementById: id => id === "stageMascotWrap" ? stage : null };
+    ctx.rotateMascotSlot(stage, "listening", { slot: "stage" });
+    const small = stage.innerHTML;
+    assert.ok(ctx.LAUSCHER_MASCOT_METAL_VARIANTS.listening.some(uri => small.includes(uri)));
+    ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS = hd;
+    ctx.refreshVisibleHdMascots();
+    assert.ok(stage.innerHTML === small);
+    ctx.rotateMascotSlot(stage, "question", { slot: "stage" });
+    assert.ok(hd.question.some(uri => stage.innerHTML.includes(uri)));
+  });
+
   runTest("Notenrolle bleibt beim Grübeln, entfällt aber bei Fehlern – auch beim Wechsel derselben Stimmung", () => {
     for (const hd of [false, true]) {
       const ctx = loadMascotPools();
