@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      github-pages: ${{ steps.old-address.outputs.ready }}
+      github-pages: ${{ steps.old-address.outputs.artifact }}
     steps:
       - name: Quellcode holen
         uses: actions/checkout@v7
@@ -104,11 +104,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         if: steps.pages.outputs.active == 'true'
         with:
+          # Je Versuch ein eigener Name: Bei zwei gleichnamigen Paketen bricht deploy-pages nach „Re-run“ ab
+          name: github-pages-${{ github.run_attempt }}
           path: _site
 
       - id: old-address
         if: steps.pages.outputs.active == 'true'
-        run: echo "ready=true" >> "$GITHUB_OUTPUT"
+        run: echo "artifact=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       - name: Dateien für Cloudflare ergänzen
         run: |
@@ -170,7 +172,7 @@ jobs:
     name: Alte Adresse (GitHub Pages)
     needs: web
     # Auch wenn bei Cloudflare etwas schiefging: Die Website selbst ist dann schon gebaut und geprüft
-    if: ${{ !cancelled() && needs.web.outputs.github-pages == 'true' }}
+    if: ${{ !cancelled() && needs.web.outputs.github-pages }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -181,3 +183,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.web.outputs.github-pages }}
