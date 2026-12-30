@@ -110,22 +110,29 @@ function isAboutHelpOpen() {
   return Boolean(pane && !pane.classList.contains("hidden") && getOpenModalName() === "about");
 }
 
+function isAboutWhatsNewOpen() {
+  const pane = document.getElementById("aboutWhatsNewPane");
+  return Boolean(pane && !pane.classList.contains("hidden") && getOpenModalName() === "about");
+}
+
 function isAboutSubPaneOpen() {
-  return isAboutLegalOpen() || isAboutHelpOpen();
+  return isAboutLegalOpen() || isAboutHelpOpen() || isAboutWhatsNewOpen();
 }
 
 function showAboutMainPane() {
   document.getElementById("aboutLegalPane")?.classList.add("hidden");
   document.getElementById("aboutHelpPane")?.classList.add("hidden");
-  document.querySelector("#aboutBackdrop .about-modal-body")?.classList.remove("is-legal-open", "is-help-open");
+  document.getElementById("aboutWhatsNewPane")?.classList.add("hidden");
+  document.querySelector("#aboutBackdrop .about-modal-body")?.classList.remove("is-legal-open", "is-help-open", "is-whats-new-open");
 }
 
 function openAboutHelp() {
   document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
   document.getElementById("aboutContactFallback")?.classList.add("hidden");
   document.getElementById("aboutLegalPane")?.classList.add("hidden");
+  document.getElementById("aboutWhatsNewPane")?.classList.add("hidden");
   const body = document.querySelector("#aboutBackdrop .about-modal-body");
-  body?.classList.remove("is-legal-open");
+  body?.classList.remove("is-legal-open", "is-whats-new-open");
   body?.classList.add("is-help-open");
   document.getElementById("aboutHelpPane")?.classList.remove("hidden");
   if (body) body.scrollTop = 0;
@@ -140,9 +147,21 @@ function closeAboutHelp() {
   try { document.querySelector('#aboutBackdrop [data-about-action="help"]')?.focus({ preventScroll: true }); } catch (_) {}
 }
 
+function closeAboutWhatsNew() {
+  if (!isAboutWhatsNewOpen()) return;
+  showAboutMainPane();
+  const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  if (body) body.scrollTop = 0;
+  try { document.querySelector('#aboutBackdrop [data-about-action="whats-new"]')?.focus({ preventScroll: true }); } catch (_) {}
+}
+
 function closeAboutSubPane() {
   if (isAboutHelpOpen()) {
     closeAboutHelp();
+    return true;
+  }
+  if (isAboutWhatsNewOpen()) {
+    closeAboutWhatsNew();
     return true;
   }
   if (isAboutLegalOpen()) {
@@ -159,6 +178,9 @@ function closeAboutSubPane() {
 const LAZY_MODULE_SPECS = {
   legal: {
     check: () => typeof getLegalDocument === "function"
+  },
+  "whats-new": {
+    check: () => typeof getWhatsNewData === "function"
   },
   "inner-hearing": {
     check: () => typeof openInnerHearing === "function",
@@ -594,6 +616,134 @@ function ensureLegalScriptLoaded(onLoaded) {
   });
 }
 
+function ensureWhatsNewScriptLoaded(onLoaded) {
+  if (typeof getWhatsNewData === "function") {
+    if (typeof onLoaded === "function") onLoaded();
+    return Promise.resolve(true);
+  }
+  return ensureLazyModuleLoaded("whats-new").then((ok) => {
+    if (ok && typeof onLoaded === "function") {
+      try { onLoaded(); } catch (err) { console.warn("Was ist neu nach Nachladen:", err); }
+    }
+    return ok;
+  });
+}
+
+function renderAboutWhatsNewList() {
+  const list = document.getElementById("aboutWhatsNewList");
+  const langNotice = document.getElementById("aboutWhatsNewLangNotice");
+  if (!list) return;
+  if (typeof getWhatsNewData !== "function") {
+    const appLang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+    const fallback = (typeof getStaticI18nText === "function" ? getStaticI18nText("about.whatsNewLoadError") : "")
+      || (appLang === "de"
+        ? "Die Änderungsnotizen konnten gerade nicht geladen werden."
+        : "Release notes could not be loaded right now.");
+    list.replaceChildren();
+    const p = document.createElement("p");
+    p.className = "about-help-text";
+    p.textContent = fallback;
+    list.appendChild(p);
+    langNotice?.classList.add("hidden");
+    return;
+  }
+  const appLang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  const data = getWhatsNewData(appLang);
+  langNotice?.classList.toggle("hidden", !data.showLangNotice);
+
+  const currentVersion = getAppVersionInfo().name;
+  const currentBadgeLabel = data.lang === "de" ? "Aktuell" : "Current";
+
+  list.setAttribute("lang", data.lang);
+  list.setAttribute("dir", "ltr");
+  list.replaceChildren();
+
+  data.releases.forEach((rel, idx) => {
+    const card = document.createElement("article");
+    card.className = "about-help-card about-whats-new-card";
+
+    const head = document.createElement("div");
+    head.className = "about-whats-new-head";
+
+    const versionRow = document.createElement("div");
+    versionRow.className = "about-whats-new-version-row";
+
+    const heading = document.createElement("h3");
+    heading.className = "about-help-card-title about-whats-new-version";
+    heading.textContent = rel.version;
+    versionRow.appendChild(heading);
+
+    if (idx === 0 && currentVersion && rel.version === currentVersion) {
+      const badge = document.createElement("span");
+      badge.className = "about-whats-new-badge";
+      badge.textContent = currentBadgeLabel;
+      versionRow.appendChild(badge);
+    }
+
+    head.appendChild(versionRow);
+
+    if (rel.dateLabel) {
+      const timeEl = document.createElement("time");
+      timeEl.className = "about-whats-new-date";
+      if (rel.date) timeEl.setAttribute("datetime", rel.date);
+      timeEl.textContent = rel.dateLabel;
+      head.appendChild(timeEl);
+    }
+
+    card.appendChild(head);
+
+    if (rel.items.length) {
+      const ul = document.createElement("ul");
+      ul.className = "about-help-bullets about-whats-new-bullets";
+      rel.items.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+function openAboutWhatsNew() {
+  if (typeof getWhatsNewData !== "function") {
+    ensureWhatsNewScriptLoaded().then((ok) => {
+      const aboutEl = document.getElementById("aboutBackdrop");
+      if (getOpenModalName() === "about" || (aboutEl && !aboutEl.classList.contains("modal-hidden"))) {
+        if (ok) {
+          openAboutWhatsNew();
+        } else {
+          renderAboutWhatsNewList();
+          document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
+          document.getElementById("aboutContactFallback")?.classList.add("hidden");
+          document.getElementById("aboutLegalPane")?.classList.add("hidden");
+          document.getElementById("aboutHelpPane")?.classList.add("hidden");
+          const body = document.querySelector("#aboutBackdrop .about-modal-body");
+          body?.classList.remove("is-legal-open", "is-help-open");
+          body?.classList.add("is-whats-new-open");
+          document.getElementById("aboutWhatsNewPane")?.classList.remove("hidden");
+          if (body) body.scrollTop = 0;
+          try { document.getElementById("aboutWhatsNewBackBtn")?.focus({ preventScroll: true }); } catch (_) {}
+        }
+      }
+    });
+    return;
+  }
+  renderAboutWhatsNewList();
+  document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
+  document.getElementById("aboutContactFallback")?.classList.add("hidden");
+  document.getElementById("aboutLegalPane")?.classList.add("hidden");
+  document.getElementById("aboutHelpPane")?.classList.add("hidden");
+  const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  body?.classList.remove("is-legal-open", "is-help-open");
+  body?.classList.add("is-whats-new-open");
+  document.getElementById("aboutWhatsNewPane")?.classList.remove("hidden");
+  if (body) body.scrollTop = 0;
+  try { document.getElementById("aboutWhatsNewBackBtn")?.focus({ preventScroll: true }); } catch (_) {}
+}
+
 function openAboutLegal(kind = "privacy") {
   if (typeof getLegalDocument !== "function") {
     ensureLegalScriptLoaded(() => {
@@ -651,8 +801,9 @@ function openAboutLegal(kind = "privacy") {
   document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
   document.getElementById("aboutContactFallback")?.classList.add("hidden");
   document.getElementById("aboutHelpPane")?.classList.add("hidden");
+  document.getElementById("aboutWhatsNewPane")?.classList.add("hidden");
   const body = document.querySelector("#aboutBackdrop .about-modal-body");
-  body?.classList.remove("is-help-open");
+  body?.classList.remove("is-help-open", "is-whats-new-open");
   body?.classList.add("is-legal-open");
   document.getElementById("aboutLegalPane")?.classList.remove("hidden");
   if (body) body.scrollTop = 0;
@@ -681,6 +832,10 @@ function handleAboutAction(action) {
   document.getElementById("aboutContactFallback")?.classList.add("hidden");
   if (action === "help") {
     openAboutHelp();
+    return;
+  }
+  if (action === "whats-new") {
+    openAboutWhatsNew();
     return;
   }
   if (action === "contact") {
@@ -1070,6 +1225,7 @@ function openWebVersionPage() {
 
 function openAboutModal(legalKind = null) {
   ensureLegalScriptLoaded();
+  ensureWhatsNewScriptLoaded();
   const prevModal = getOpenModalName();
   if (prevModal !== "about") {
     renderAboutModalContent();
@@ -1082,7 +1238,9 @@ function openAboutModal(legalKind = null) {
   } else {
     renderAboutModalContent();
   }
-  if (legalKind) {
+  if (legalKind === "whats-new") {
+    openAboutWhatsNew();
+  } else if (legalKind) {
     openAboutLegal(legalKind);
   }
 }

@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Gemini · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 31.12.2026, Gemini · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Gemini | Kachel „Was ist neu?“ im Über-Fenster (`js/whats-new.js`, Lazy-Modul): letzte 5 Releases vereinfacht auf DE & EN, UI in allen 21 Sprachen, im Release-Ablauf und Projekt-Check abgesichert. | [241](https://github.com/jbkstr/lauscher/pull/241) |
 | 30.12.2026 | Gemini | Release 0.69.0-beta (Build 88) mit allem seit Build 87, Android-Projekt abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.69.0-beta) |
 | 30.12.2026 | Claude 1 | Aus Firefox auf Android installiert: Status- und Navigationsleiste folgen dem Theme statt immer hell zu bleiben (Manifest in Theme-Farben, `js/app-install.js`), nach einem Wechsel ab dem zweiten Öffnen. Das App-Icon bleibt auch beim erneuten Hinzufügen erhalten. | [239](https://github.com/jbkstr/lauscher/pull/239) |
 | 30.12.2026 | Claude 1 | Repository auf `lauscher.app` ausgerichtet: Anleitung für alle Assistenten, Workflow `deploy.yml` (vorher `pages.yml`) läuft auch ohne GitHub Pages und mit privatem Repo. `lauscher.app/android` übernimmt die APK nach jedem Release selbst und liefert sie direkt aus. Die Kontrolle nach dem Hochladen wartet, bis alle Cloudflare-Server die neue Fassung zeigen. | [237](https://github.com/jbkstr/lauscher/pull/237) |
 | 30.12.2026 | Claude 1 | App-Anleitung am Computer mit eigenen Schritten für Chrome, Edge, Safari und Firefox. Aus Firefox nimmt man den Fortschritt jetzt als Sicherung mit. In allen 21 Sprachen. | [236](https://github.com/jbkstr/lauscher/pull/236) |
-| 30.12.2026 | Claude 1 | Anleitung für den Home-Bildschirm: auf dem iPhone mit iOS 27 gibt es einen eigenen Schritt „Mehr anzeigen“. In allen 21 Sprachen. | [235](https://github.com/jbkstr/lauscher/pull/235) |
 
 ## Gerade in Arbeit
 

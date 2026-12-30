@@ -21,8 +21,9 @@ Verbindliche Referenz ist [RELEASING.md](../../../RELEASING.md) – vor dem Star
    - **`LAUSCHER_LEGAL_DRAFT`** in `legal.js` je Dokument (`imprint`, `privacy`, `terms`) abfragen, ob `true` bleiben soll.
    - **Übersetzungen prüfen:** `python3 scripts/i18n-batch.py status` & `python3 scripts/knowledge-batch.py status`. Für ein Release müssen alle **21 Sprachen** komplett sein (Lücken nach Rückfrage per Skill `batch-translate` schließen).
 
-3. **Changelog & Versionssprung**
+3. **Changelog, „Was ist neu?“ & Versionssprung**
    - `CHANGELOG.md` (englisch, nutzerverständlich) unter `## Unreleased` vervollständigen (`git log --oneline $(git describe --tags --abbrev=0)..HEAD`).
+   - `js/whats-new.js` (`LAUSCHER_WHATS_NEW_RELEASES`) oben um das neue Release mit **3–5 stark vereinfachten Punkten (DE + EN)** ergänzen und auf höchstens **5 Releases** kürzen (Projekt-Check prüft Übereinstimmung mit `version.js`).
    - Version nur per Skript hochzählen (nie `version.js` von Hand, Build nie senken):
      ```bash
      python3 scripts/bump-version.py --name <version>

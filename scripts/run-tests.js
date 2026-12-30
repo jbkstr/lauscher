@@ -1443,6 +1443,7 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   assert.ok(precacheUrls.includes("./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"), "Überschriften-Schrift Display muss im Core-Precache sein");
   for (const lazyRel of [
     "./legal.js",
+    "./js/whats-new.js",
     "./samples/piano-bundle.js",
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
@@ -2264,6 +2265,61 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Sprachpakete", () 
     assert.ok(captured.staticStrings["about.helpTitle"], `about.helpTitle fehlt in ${lang}`);
     assert.ok(captured.staticStrings["about.helpTipDesc"], `about.helpTipDesc fehlt in ${lang}`);
   }
+});
+
+runTest("Über-Fenster: „Was ist neu?“ (Kachel, Lazy-Modul, 5 Releases & Synchronität mit version.js)", () => {
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(html.includes('data-about-action="whats-new"'), 'Über-Fenster braucht die Kachel data-about-action="whats-new"');
+  assert.ok(html.includes('id="aboutWhatsNewPane"'), "Über-Fenster braucht die Ansicht #aboutWhatsNewPane");
+  assert.ok(html.includes('id="aboutWhatsNewBackBtn"'), "Was-ist-neu-Ansicht braucht #aboutWhatsNewBackBtn");
+  assert.ok(
+    html.includes('data-lazy-module="whats-new" data-lazy-src="js/whats-new.js"'),
+    "js/whats-new.js muss als lazy Platzhalter in index.html stehen"
+  );
+
+  assert.equal(typeof sb.openAboutWhatsNew, "function", "openAboutWhatsNew muss definiert sein");
+  assert.equal(typeof sb.closeAboutWhatsNew, "function", "closeAboutWhatsNew muss definiert sein");
+  assert.equal(typeof sb.isAboutWhatsNewOpen, "function", "isAboutWhatsNewOpen muss definiert sein");
+  assert.equal(typeof sb.ensureWhatsNewScriptLoaded, "function", "ensureWhatsNewScriptLoaded muss definiert sein");
+  assert.equal(typeof sb.getWhatsNewData, "function", "getWhatsNewData muss definiert sein");
+
+  const maxReleases = getLex("LAUSCHER_WHATS_NEW_MAX_RELEASES");
+  const releases = getLex("LAUSCHER_WHATS_NEW_RELEASES");
+  const versionInfo = getLex("LAUSCHER_VERSION");
+  assert.equal(maxReleases, 5, "LAUSCHER_WHATS_NEW_MAX_RELEASES muss 5 sein");
+  assert.ok(Array.isArray(releases) && releases.length >= 1 && releases.length <= maxReleases,
+    `LAUSCHER_WHATS_NEW_RELEASES muss 1 bis ${maxReleases} Einträge enthalten (aktuell ${releases?.length})`);
+  assert.equal(
+    releases[0].version,
+    versionInfo.name,
+    `Oberster Eintrag in js/whats-new.js (${releases[0]?.version}) muss zu version.js (${versionInfo.name}) passen – bei Releases bitte js/whats-new.js aktualisieren (RELEASING.md)`
+  );
+
+  const seenVersions = new Set();
+  for (const rel of releases) {
+    assert.ok(rel.version && !seenVersions.has(rel.version), `Doppelte oder leere Version in js/whats-new.js: ${rel.version}`);
+    seenVersions.add(rel.version);
+    assert.match(String(rel.date || ""), /^\d{4}-\d{2}-\d{2}$/, `Ungültiges Datum in js/whats-new.js für ${rel.version}`);
+    assert.ok(Array.isArray(rel.de) && rel.de.length >= 1, `Deutsche Punkte fehlen für ${rel.version}`);
+    assert.ok(Array.isArray(rel.en) && rel.en.length >= 1, `Englische Punkte fehlen für ${rel.version}`);
+    for (const item of [...rel.de, ...rel.en]) {
+      assert.ok(typeof item === "string" && item.trim().length > 0, `Leerer Punkt in js/whats-new.js (${rel.version})`);
+    }
+  }
+
+  const deData = sb.getWhatsNewData("de");
+  assert.equal(deData.lang, "de");
+  assert.equal(deData.showLangNotice, false);
+  assert.match(deData.releases[0].dateLabel, /^\d{2}\.\d{2}\.\d{4}$/);
+
+  const enData = sb.getWhatsNewData("en");
+  assert.equal(enData.lang, "en");
+  assert.equal(enData.showLangNotice, false);
+
+  const frData = sb.getWhatsNewData("fr");
+  assert.equal(frData.lang, "en");
+  assert.equal(frData.showLangNotice, true);
+  assert.deepEqual(frData.releases[0].items, enData.releases[0].items);
 });
 
 runTest("Startseite: passende Gedanken ohne Druck, Wiederholung oder fremde Übungsmodi", () => {

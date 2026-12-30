@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VERSION_FILE = ROOT / "version.js"
 CHANGELOG_FILE = ROOT / "CHANGELOG.md"
+WHATS_NEW_FILE = ROOT / "js" / "whats-new.js"
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 
 
@@ -108,6 +109,11 @@ def main():
     print(f"✓ Version: {name} (Build {build}) → {new_name} (Build {new_build})")
     if not args.no_changelog:
         print("✓ CHANGELOG.md: Abschnitt angelegt bzw. „Unreleased“ übernommen – bitte Einträge prüfen")
+        if WHATS_NEW_FILE.exists():
+            wn_text = WHATS_NEW_FILE.read_text(encoding="utf-8")
+            top_ver = re.search(r'version:\s*"([^"]+)"', wn_text)
+            if not top_ver or top_ver.group(1) != new_name:
+                print(f"⚠ js/whats-new.js: bitte vereinfachte DE+EN-Kurzfassung für {new_name} ({new_date}) oben ergänzen (max. 5 Releases)")
     print("\nNächste Schritte:")
     print("  1. ./scripts/sync-android.sh --no-open   (überträgt Version ins Android-Projekt)")
     print("  2. In Android Studio: Build → Generate Signed App Bundle / APK → APK → release")

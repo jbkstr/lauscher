@@ -5102,6 +5102,20 @@
             </span>
             <span class="about-link-chevron" aria-hidden="true">›</span>
           </button>
+
+          <button type="button" class="about-link-btn about-whats-new-btn" data-about-action="whats-new">
+            <span class="about-link-icon badge-peach" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+              </svg>
+            </span>
+            <span class="about-link-copy">
+              <span class="about-link-label" data-i18n="about.linkWhatsNew">Was ist neu?</span>
+              <span class="about-link-sub" data-i18n="about.linkWhatsNewSub">Die letzten Änderungen kurz erklärt</span>
+            </span>
+            <span class="about-link-chevron" aria-hidden="true">›</span>
+          </button>
         </div>
 
         <div class="settings-section about-links-section about-legal-section">
@@ -5349,6 +5363,15 @@
             </div>
           </div>
         </section>
+
+        <!-- Was ist neu? – kurze Übersicht der letzten Releases (js/whats-new.js), ersetzt beim Öffnen die Übersicht -->
+        <section id="aboutWhatsNewPane" class="about-whats-new-pane hidden" aria-labelledby="aboutWhatsNewTitle">
+          <button type="button" id="aboutWhatsNewBackBtn" class="btn-tool about-legal-back-btn" data-i18n="welcome.backBtn">←&nbsp;Zurück</button>
+          <h2 id="aboutWhatsNewTitle" class="about-legal-title" data-i18n="about.whatsNewTitle">Was ist neu?</h2>
+          <p class="about-help-intro" data-i18n="about.whatsNewIntro">Die letzten fünf Versionen von Lauscher – kurz und verständlich zusammengefasst.</p>
+          <p id="aboutWhatsNewLangNotice" class="settings-hint about-legal-lang hidden" data-i18n="about.whatsNewLangNotice">Die Änderungsnotizen werden auf Englisch angezeigt.</p>
+          <div id="aboutWhatsNewList" class="about-whats-new-list"></div>
+        </section>
       </div>
     </div>
   </div>
@@ -5441,6 +5464,8 @@
   <script src="version.js"></script>
   <!-- Rechtstexte (~107 KB) erst beim Öffnen von „Über Lauscher“ / Rechtliches nachladen (ensureLegalScriptLoaded) -->
   <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>
+  <!-- Kurze Änderungsübersicht für „Was ist neu?“ im Über-Fenster (ensureWhatsNewScriptLoaded) -->
+  <script type="text/plain" data-lazy-module="whats-new" data-lazy-src="js/whats-new.js"></script>
   <script src="js/music-utils.js"></script>
   <script src="js/themes-mascot.js"></script>
   <script src="js/hearing-comparison-plan.js"></script>

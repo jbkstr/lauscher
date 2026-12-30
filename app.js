@@ -1032,6 +1032,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("aboutHelpBackBtn")?.addEventListener("click", () => {
     closeAboutHelp();
   });
+  document.getElementById("aboutWhatsNewBackBtn")?.addEventListener("click", () => {
+    closeAboutWhatsNew();
+  });
   document.getElementById("aboutCopyContactBtn")?.addEventListener("click", () => {
     copyContactAddressToClipboard();
   });
