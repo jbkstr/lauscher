@@ -106,7 +106,7 @@ Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nic
 | Neue Übung | Wie Logik plus Registry, Kategorieseite, Textlayout, A11y-Prüfung und Modus-Smoke in allen Standardgrößen, auch ohne Container Queries prüfen. |
 | Release | [RELEASING.md](../../RELEASING.md), `finish.py --tier=deep --force`, alle Modi, A11y-Prüfung über alles, Text-Smoke laut Scope, ggf. Audio-Audit, beide Syncs. |
 
-Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-Wächter entfallen beim zweiten Aufruf. Gemischte Suiten bleiben erhalten. `--verbose` zeigt alle Meldungen. Native Sync gebündelt gemäß AGENTS.md.
+Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-Wächter entfallen beim zweiten Aufruf. Gemischte Suiten bleiben erhalten. `--verbose` zeigt alle Meldungen. Native Sync nur für ein Android-Release (AGENTS.md).
 
 ## Browser-Smoke-Tests
 

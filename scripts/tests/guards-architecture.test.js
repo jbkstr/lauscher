@@ -422,7 +422,10 @@ module.exports = (t) => {
     const config = JSON.parse(fs.readFileSync(path.join(dir, "wrangler.jsonc"), "utf8").replace(/^\s*\/\/.*$/gm, ""));
     // Umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben
     assert.strictEqual(config.assets.html_handling, "none");
-    assert.ok(!config.main, "nur statische Dateien, kein Server-Code");
+    // Einziger Server-Code: setzt die Android-APK zusammen und liest dafür nur die eigenen Dateien
+    assert.deepEqual([config.main, config.assets.run_worker_first], ["apk-download.js", ["/android/*.apk"]], "Server-Code nur für die Android-APK");
+    const worker = fs.readFileSync(path.join(dir, config.main), "utf8");
+    assert.ok(!/(?<!ASSETS\.)\bfetch\((?!request, env, ctx\))|console\.|cookie/i.test(worker), "apk-download.js ruft nichts Fremdes ab und protokolliert nichts");
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
@@ -430,7 +433,7 @@ module.exports = (t) => {
       const rule = headers.split("\n").findIndex(line => line === page);
       assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
     }
-    assert.match(read(".github/workflows/pages.yml"), /cp [^\n]*_headers _site\//);
+    assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
   });
 
   t.test("Entwurfs-Hinweis der Rechtstexte gilt je Dokument", { tier: "fast" }, () => {

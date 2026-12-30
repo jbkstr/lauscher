@@ -1,0 +1,21 @@
+# Lauscher • Nach einem Android-Release die Downloadseite lauscher.app/android erneuern.
+# Startet nur deploy.yml auf main neu. Dort übernimmt scripts/android-release.py die neueste APK.
+name: Android-Release
+
+on:
+  # „deleted“: Wird ein Release zurückgezogen, zeigt die Seite wieder die Version davor
+  release:
+    types: [published, deleted]
+
+permissions:
+  actions: write
+
+jobs:
+  refresh:
+    name: Downloadseite erneuern
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

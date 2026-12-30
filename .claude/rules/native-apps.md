@@ -12,7 +12,7 @@ paths:
 
 # Android- & iOS-App (Capacitor), MIDI & Erinnerungen
 
-Nach Web- oder Native-Änderungen Android und iOS gebündelt am Paketende synchronisieren, außerdem vor Gerätetests und Releases. Nach erfolgreichem aktuellem Build genügt `python3 scripts/finish.py --sync-only`. Keine Zwischensyncs. Siehe [AGENTS.md](../../AGENTS.md).
+**Zurückgestellt:** Hauptprodukt ist die Web-App auf `lauscher.app` ([AGENTS.md](../../AGENTS.md)). Play Store und iOS-Release ruhen, die Android-APK erscheint nur per Release. Deshalb kein Sync nach Web-Änderungen, sondern nur für ein Android-Release (`scripts/sync-android.sh --no-open --skip-build` nach erfolgreichem Build) oder auf Auftrag (`python3 scripts/finish.py --sync-only` für Android und iOS). Beim Ändern gemeinsamer Dateien die nativen Zweige nicht entfernen.
 
 ## Projekte & Sync
 

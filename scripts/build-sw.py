@@ -35,6 +35,7 @@ LEGAL_PAGES = ("imprint.html", "privacy.html", "terms.html", "licenses.html")
 ANDROID_PAGE = "android.html"
 ANDROID_PAGE_DIR = "android-page"
 ONLINE_PAGES = ("./android", "./android.html")
+ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
 def read_version_tag(root: Path) -> str:
@@ -58,7 +59,7 @@ def collect_online_only_assets(root: Path) -> list[str]:
 
 
 def collect_assets(root: Path) -> list[str]:
-    """Alle Dateien, die veröffentlicht werden (Allowlist für pages.yml)."""
+    """Alle Dateien, die veröffentlicht werden (Allowlist für deploy.yml)."""
     return collect_app_assets(root) + collect_online_only_assets(root)
 
 
@@ -189,6 +190,8 @@ const RUNTIME_KEY_BY_HREF = new Map(
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
 const ONLINE_PAGE_HREFS = new Set(__ONLINE_PAGES__.map((url) => new URL(url, self.location).href));
+// Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
+const DOWNLOADS_HREF = new URL(__DOWNLOADS__, self.location).href;
 
 async function runQueue(items, concurrency, task) {
   const queue = items.slice();
@@ -279,6 +282,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   const hrefNoQuery = url.origin + url.pathname;
+  if (hrefNoQuery.startsWith(DOWNLOADS_HREF)) return;
 
   if (request.mode === "navigate") {
     if (ONLINE_PAGE_HREFS.has(hrefNoQuery)) {
@@ -337,6 +341,7 @@ def render_sw(cache_name: str, core_rels: list[str], precache_keys: dict[str, st
     return (SW_TEMPLATE
             .replace("__CACHE_NAME__", json.dumps(cache_name))
             .replace("__ONLINE_PAGES__", json.dumps(ONLINE_PAGES))
+            .replace("__DOWNLOADS__", json.dumps(ANDROID_DOWNLOADS))
             .replace("__PRECACHE_URLS__", json.dumps(urls, indent=2, ensure_ascii=False))
             .replace("__PRECACHE_KEYS__", json.dumps(precache_keys, indent=2, ensure_ascii=False))
             .replace("__RUNTIME_CACHE_KEYS__", json.dumps(runtime_keys, indent=2, ensure_ascii=False)))

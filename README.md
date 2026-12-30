@@ -1,8 +1,8 @@
 # Lauscher • Ear Training, Music Theory & Studio Listening
 
-**Lauscher** (*Listen a little closer.*) is an ad-free, tracker-free web app for ear training, music theory, sight-reading, singing and studio listening. It runs entirely in the browser: no backend, no login, no analytics, no third-party requests. The web version only contacts its own address on GitHub Pages to load and update itself. It installs as an offline-capable PWA, and there are native Android and iOS apps built with Capacitor.
+**Lauscher** (*Listen a little closer.*) is an ad-free, tracker-free web app for ear training, music theory, sight-reading, singing and studio listening. It runs entirely in the browser: no backend, no login, no analytics, no third-party requests. It lives at **[lauscher.app](https://lauscher.app/)**, only contacts that address to load and update itself, and installs to the home screen as an offline-capable app (PWA). An Android app (APK) built with Capacitor is available as well; app store releases for Android and iOS are planned for later.
 
-**Web app:** https://lauscher.app/ · **Android (APK):** [Releases](https://github.com/jbkstr/lauscher/releases) · **What's new:** [Changelog](CHANGELOG.md)
+**Web app:** https://lauscher.app/ · **Android (APK):** https://lauscher.app/android · **What's new:** [Changelog](CHANGELOG.md)
 
 The source code is public for viewing, but it is not open source. See [License](#license).
 
@@ -171,9 +171,10 @@ The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mi
 ## Deployment & Native Apps
 
 - **Pull requests:** [`.github/workflows/check.yml`](.github/workflows/check.yml) builds the packages and runs the project check and the tooling tests on every pull request. It uses placeholders instead of the private samples, so it needs no credentials.
-- **Web:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It fetches the samples with a read-only deploy key, runs the project check and publishes the app to `lauscher.app` ([`.github/cloudflare/`](.github/cloudflare/)) and, until the move is complete, to the old address on GitHub Pages. Nothing goes live if the check fails.
+- **Web:** every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). It fetches the samples with a read-only deploy key, runs the project check and publishes the app to `lauscher.app` ([`.github/cloudflare/`](.github/cloudflare/)) and, as long as GitHub Pages is enabled, to the old address there. Nothing goes live if the check fails.
+- **Android download page:** `lauscher.app/android` always offers the latest APK. Publishing a GitHub release triggers a new deployment, and [`scripts/android-release.py`](scripts/android-release.py) picks up version, size, checksum and file by itself.
 - **Android:** the Capacitor project lives outside this repo. [`scripts/sync-android.sh`](scripts/sync-android.sh) copies the web files, installs the native plugins (raw-audio tuner, MIDI, local reminders, file system, share) and syncs the project.
-- **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including CoreMIDI for USB & Bluetooth LE MIDI on iOS/iPadOS/Apple Silicon macOS, local reminders and audio-session integration) and syncs the Xcode project.
+- **iOS (on hold):** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including CoreMIDI for USB & Bluetooth LE MIDI on iOS/iPadOS/Apple Silicon macOS, local reminders and audio-session integration) and syncs the Xcode project.
 - **Versions:** bumped only with `python3 scripts/bump-version.py`; see [`CHANGELOG.md`](CHANGELOG.md).
 
 ---

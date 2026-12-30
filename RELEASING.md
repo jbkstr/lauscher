@@ -1,13 +1,15 @@
 # Release-Ablauf (für alle KI-Assistenten)
 
 Verbindliche Schritt-für-Schritt-Anleitung, nach der Claude, Gemini & Co. ein Lauscher-Release erstellen.
-Mit dem Nutzer wird **Deutsch** gesprochen. Grundregeln und Hintergründe stehen in [AGENTS.md](AGENTS.md) (Abschnitt „Version & Releases“).
+Mit dem Nutzer wird **Deutsch** gesprochen. Grundregeln und Hintergründe stehen in [AGENTS.md](AGENTS.md).
+
+**Was ein Release ist:** Die Web-App auf `https://lauscher.app` braucht keins, sie geht mit jedem Merge nach `main` live. Ein Release vergibt eine neue Versionsnummer und veröffentlicht die Android-APK. Die Downloadseite `lauscher.app/android` übernimmt sie danach von selbst. Play Store und iOS-Release sind zurückgestellt, iOS kommt hier nur auf ausdrücklichen Auftrag dazu.
 
 ## Aufgabenteilung
 
 | Wer | Was |
 |---|---|
-| KI | Teil A: Release vorbereiten (Prüfen, Version hochzählen, Bundle, Android- und iOS-Sync, Release-Commit) |
+| KI | Teil A: Release vorbereiten (Prüfen, Version hochzählen, Bundle, Android-Sync, Release-Commit) |
 | Nutzer | Teil B: signierte APK in Android Studio bauen |
 | KI | Teil C: Pull Request nach `main`, Tag, GitHub-Release mit APK |
 
@@ -40,8 +42,9 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    ```bash
    scripts/samples.sh pull
    python3 scripts/finish.py --tier=deep --force
-   python3 scripts/finish.py --sync-only
+   scripts/sync-android.sh --no-open --skip-build
    ```
+   (Nur wenn der Nutzer auch iOS will: stattdessen `python3 scripts/finish.py --sync-only`.)
    `samples.sh pull` **ohne** `--if-missing`, sonst landen veraltete Klänge in der APK.
    `finish.py --tier=deep --force` baut `i18n/dist/*`, `knowledge/dist/*`, `sw.js` und `lauscher-mobile.html` und führt `check-project.py --strict --tier=deep` aus (~20 s Tests inkl. Tiefen-Fuzzing, Suite-Unabhängigkeit, Zeitzonen-Matrix und Tuner-Sweeps).
    Schlägt der Projekt-Check fehl: anhalten, Fehler beheben oder dem Nutzer melden. Kein Release mit roten Checks.
@@ -54,7 +57,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    ```
    Noch **nicht** pushen.
 8. **An den Nutzer übergeben**, z. B.:
-   > Release 0.20.0-beta (Build N) ist vorbereitet und nach `~/Documents/lauscher-android` und `~/Documents/lauscher-ios` synchronisiert.
+   > Release 0.20.0-beta (Build N) ist vorbereitet und nach `~/Documents/lauscher-android` synchronisiert.
    > Bitte jetzt in Android Studio: Build → Generate Signed App Bundle / APK → APK → release.
    > Die Datei heißt `lauscher-0.20.0-beta-buildN-release.apk`. Sag mir Bescheid, wenn sie fertig ist.
 
@@ -68,12 +71,8 @@ Android Studio legt sie unter `~/Documents/lauscher-android/android/app/release/
    ```bash
    ls -l ~/Documents/lauscher-android/android/app/release/lauscher-0.20.0-beta-buildN-release.apk
    ```
-   Dann die Downloadseite `lauscher.app/android` auf diese Datei umstellen (Version, Datum, Größe, Prüfsumme, Adresse) und den geänderten `android-page/release.js` committen:
-   ```bash
-   python3 scripts/android-release.py ~/Documents/lauscher-android/android/app/release/lauscher-0.20.0-beta-buildN-release.apk
-   ```
-   Der Download dort funktioniert erst, wenn das GitHub-Release steht. Schritt 3 bis 5 deshalb gleich nach dem Merge erledigen.
-2. **Release-Stand per Pull Request nach `main`** (der Merge löst das GitHub-Pages-Deployment aus). `main` nimmt keine direkten Pushes an, der „Projekt-Check“ muss bestanden sein. Pull Request erst nach Ja des Nutzers öffnen und mergen:
+   An der Downloadseite ist nichts einzutragen. Bis das GitHub-Release steht, bietet sie weiter die vorige Version an.
+2. **Release-Stand per Pull Request nach `main`** (der Merge bringt die Web-App auf `lauscher.app`). `main` nimmt keine direkten Pushes an, der „Projekt-Check“ muss bestanden sein. Pull Request erst nach Ja des Nutzers öffnen und mergen:
    ```bash
    git push -u origin HEAD
    gh pr create --base main --title "Release 0.20.0-beta (Build N)"
@@ -102,9 +101,8 @@ Android Studio legt sie unter `~/Documents/lauscher-android/android/app/release/
    ```
 6. **Kontrolle & Abschluss**
    - `gh release view v0.20.0-beta` (Asset muss gelistet sein).
-   - `gh run list --workflow pages.yml --limit 1` (Deployment läuft / ist grün).
-   - Auf `https://lauscher.app/android` Version prüfen und die APK einmal laden.
-   - Dem Nutzer den Release-Link `https://github.com/jbkstr/lauscher/releases/tag/v0.20.0-beta` nennen.
+   - Das Release startet `deploy.yml` neu, damit `lauscher.app/android` die neue APK bekommt: `gh run list --workflow deploy.yml --limit 1` muss grün sein (der Lauf lädt die APK zur Probe und vergleicht die Prüfsumme). Startet er nicht: `gh workflow run deploy.yml --ref main`.
+   - Auf `https://lauscher.app/android` die Version kontrollieren und dem Nutzer diesen Link nennen.
 
 ## Nie tun
 

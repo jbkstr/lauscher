@@ -1,5 +1,5 @@
 # Lauscher • Pull Requests vor dem Merge prüfen.
-# Baut und prüft wie pages.yml, veröffentlicht aber nichts. Geprüft wird der Stand, der nach dem
+# Baut und prüft wie deploy.yml, veröffentlicht aber nichts. Geprüft wird der Stand, der nach dem
 # Merge auf main läge. Die privaten Klänge sind dafür nicht nötig: Platzhalter reichen, so braucht
 # der Lauf keine Zugangsdaten und funktioniert auch bei Pull Requests aus Forks.
 name: Prüfung

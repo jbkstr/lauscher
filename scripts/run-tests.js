@@ -1491,6 +1491,9 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   swCtx.fetch = async () => { throw new Error("offline"); };
   assert.equal((await openAndroidPage()).body, "resp:./index.html", "/android ohne Netz zeigt die App");
   swCtx.fetch = onlineFetch;
+  let apkHandled = false;
+  listeners.fetch({ request: { method: "GET", mode: "navigate", url: "https://example.test/android/lauscher-1.0.0-build1-release.apk" }, respondWith() { apkHandled = true; } });
+  assert.equal(apkHandled, false, "Die APK lädt der Browser selbst, sonst käme die App statt der Datei");
   for (const url of [...precacheUrls, ...Object.keys(runtimeKeys)]) assert.ok(!url.includes("android-page") && !url.endsWith("android.html"), `${url} gehört nicht in den Cache`);
 
   // Runtime-Cache: 1. Abruf lädt vom Netz & cacht unter Hash-Key; 2. Abruf kommt direkt aus dem Cache

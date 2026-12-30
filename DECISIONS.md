@@ -12,7 +12,7 @@ Detailregeln stehen in `.claude/rules/*.md` (`python3 scripts/context.py --topic
 
 ## 2. Strenge CSP & rein lokal ohne Backend, Login oder Tracker
 - **Warum:** Datenschutz und volle Offline-Fähigkeit sind Kernversprechen der App; `eval`, `new Function` und Blob-Worker erhöhen Angriffsfläche und brechen strenge CSPs.
-- **Konsequenz:** CSP erlaubt nur `self` + `data:`/`blob:`. Kein Netzwerkzugriff zur Laufzeit, keine Telemetrie, keine Accounts.
+- **Konsequenz:** CSP erlaubt nur `self` + `data:`/`blob:`. Kein Netzwerkzugriff zur Laufzeit, keine Telemetrie, keine Accounts. Einzige Ausnahme beim Server-Code: der Download der Android-APK (Nr. 14).
 
 ## 3. `EXERCISE_MODE_REGISTRY` & `registerExerciseMode()` statt zentraler `if/switch`-Ketten
 - **Warum:** 40+ Übungsmodi über `generators.js`, `playback.js`, `exercises.js`, `tutorial.js` & `practice-insights.js` zu verteilen, erzeugt Merge-Konflikte und vergessene Sonderfälle.
@@ -50,6 +50,14 @@ Detailregeln stehen in `.claude/rules/*.md` (`python3 scripts/context.py --topic
 - **Warum:** Hand-Edits werden beim nächsten Build still überschrieben oder erzeugen schwer auffindbare Drift zwischen Quelle und Artefakt.
 - **Konsequenz:** `sw.js`, `i18n/dist/*`, `knowledge/dist/*`, `lauscher-mobile.html`, `samples/*-bundle.js` und `CODEBASE_MAP.md` nur über die Build-Skripte (`finish.py`) erzeugen. Claude Code blockiert Hand-Edits zusätzlich per `PreToolUse`-Hook (`.claude/settings.json`).
 
-## 12. Native-Sync gebündelt & Release-APK baut immer der Nutzer
-- **Warum:** Dauerndes Syncen nach jedem Mini-Commit erzeugt Rauschen; Release-Keystore und APK-Signierung gehören strikt in Nutzerhand.
-- **Konsequenz:** `finish.py --sync-only` nur am Paketende / vor Gerätetests & Releases. Im Release-Prozess ([RELEASING.md](RELEASING.md)) stoppt die KI nach Teil A; der Nutzer baut die signierte APK (Teil B), danach folgt Teil C.
+## 12. Native-Sync nur fürs Android-Release & Release-APK baut immer der Nutzer
+- **Warum:** Hauptprodukt ist die Web-App (Nr. 13), Syncen ohne Release bringt niemandem etwas; Release-Keystore und APK-Signierung gehören strikt in Nutzerhand.
+- **Konsequenz:** Sync nur in Teil A eines Android-Releases oder auf Auftrag. Im Release-Prozess ([RELEASING.md](RELEASING.md)) stoppt die KI nach Teil A; der Nutzer baut die signierte APK (Teil B), danach folgt Teil C.
+
+## 13. Hauptprodukt ist die Web-App auf lauscher.app
+- **Warum:** Seit dem Umzug auf `lauscher.app` (Dezember 2026) erreicht die Web-App alle Geräte ohne Store, ist mit jedem Merge aktuell und lässt sich auf den Home-Bildschirm legen. Play Store und iOS-Release sind deshalb zurückgestellt, nicht gestrichen.
+- **Konsequenz:** Neues zuerst für Browser und Home-Bildschirm-App bauen und dort prüfen. Nativer Code bleibt lauffähig, wird aber nicht ausgebaut. Die Android-APK bleibt ein Zusatzangebot unter `lauscher.app/android`.
+
+## 14. Die Android-APK kommt von lauscher.app, zusammengesetzt aus Teilen
+- **Warum:** GitHub-Releases sind bei einem privaten Repo für Besucher nicht erreichbar, und Cloudflare nimmt je Datei höchstens 25 MiB an (APK: rund 29 MB).
+- **Konsequenz:** `deploy.yml` holt bei jedem Lauf die neueste APK aus den GitHub-Releases, `scripts/android-release.py` teilt sie, `.github/cloudflare/apk-download.js` setzt sie beim Download zusammen. Dieser Server-Code bleibt auf `/android/*.apk` beschränkt, speichert und protokolliert nichts (`guards-architecture`).
