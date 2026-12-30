@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Claude 2 · `claude/project-thread-gnos3s` · Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10). Wer Konzertsaal schon hatte, behält ihn (Schema 32). Fertig und getestet. Konzertsaal ist als „Samt & Rampenlicht“ neu gestaltet. Offen: neue Kurzbeschreibung (`taglineConcert`) in 19 Zielsprachen, Freigabe für den PR.
+Claude 2 · `claude/project-thread-gnos3s` · Mitternachts-Jazz ist das erste Bonus-Theme (5 Meilensteine), Konzertsaal das zweite (10). Wer Konzertsaal schon hatte, behält ihn (Schema 32). Fertig und getestet. Konzertsaal ist als „Samt & Rampenlicht“ neu gestaltet. Fertig in 21 Sprachen, wartet auf den Merge.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -37,6 +37,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
+- [ ] iPhone und Android: Konzertsaal hell und dunkel ansehen, auch wie flüssig Scrollen und der Vorhang beim Freischalten laufen
 
 ## Offene Punkte
 
