@@ -1380,7 +1380,7 @@ html.is-pinch-zoomed .view-container {
   box-shadow: none;
 }
 
-#whySoundBackdrop #whySoundChapterBtn:not(:active) {
+#whySoundBackdrop :is(#whySoundPairBtn, #whySoundChapterBtn):not(:active) {
   box-shadow: none;
 }
 

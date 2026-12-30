@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Codex · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 2 | Nur selbst gewählte Antworten üben: Pille „Auswahl“ in 24 Hörübungen (`js/answer-selection.js`) und „Nur diese beiden üben“ nach einem Fehler. Bisher auf Deutsch und Englisch. | [223](https://github.com/jbkstr/lauscher/pull/223) |
 | 30.12.2026 | Codex | Bei vier Lauschposen bleiben die Hörbögen frei und am Bühnenrand sichtbar. Beim HD-Nachladen behält Lauschebär seine Geste während des Zuhörens und der Rückmeldung. | [222](https://github.com/jbkstr/lauscher/pull/222) |
 | 30.12.2026 | Claude 2 | Leichterer Einstieg: Auf- und abwärts beginnen Intervalle bei C (5 Aufgaben), dann C, F und G (10), dann alle, auch in der Hörlektion. Einmaliger Rat nach vielen Fehlern bei „Dur oder Moll“ (`js/major-minor-break.js`), zwei Texte der Einsteiger-Tour berichtigt (Schema 34). | [221](https://github.com/jbkstr/lauscher/pull/221) |
 | 30.12.2026 | Codex | Beim grübelnden Metal-Lauschebären ist die Gitarrenrückseite in Kleinbild und HD zu sehen. | [220](https://github.com/jbkstr/lauscher/pull/220) |
 | 30.12.2026 | Codex | Lauschebär zeigt die strenge Notenrolle nur beim Grübeln. Lauschbögen bei Stimmgabel und Metronom versetzt und losen Dampf an der Metal-Tasse entfernt. | [219](https://github.com/jbkstr/lauscher/pull/219) |
-| 30.12.2026 | Claude 2 | „Noch nachhören“ nach dem ersten Übungstag eines Pfadschritts: „Nur hören“ mit derselben Stufe, endet von selbst nach 3 bis 10 Minuten. Tipp dazu im Artikel „Warum kommen meine Fehler wieder?“. | [218](https://github.com/jbkstr/lauscher/pull/218) |
 
 ## Gerade in Arbeit
 
@@ -33,6 +33,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
 - [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
 - [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
@@ -51,6 +52,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Übersetzungen**
 
+- [ ] Pille „Auswahl“ und „Nur diese beiden üben“: acht `tr()`/`tf()`-Texte in den 19 Zielsprachen ergänzen (übernimmt der andere Account). Liste per `python3 scripts/check-project.py --no-tests`, bis dahin erscheint dort Englisch
 - [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
 - [ ] Japanisch, Koreanisch und Ungarisch: Durchsicht durch jemanden mit der jeweiligen Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
 

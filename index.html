@@ -1843,6 +1843,7 @@
               <button id="moduleTimeSigBtn" class="module-chip-btn chip-peach hidden" title="Taktart wählen" data-i18n-title="ex.timeSigBtnTitle" aria-controls="inlineTimeSigPopover" aria-expanded="false">4/4</button>
               <button id="modesPadBtn" class="module-chip-btn chip-sage hidden" type="button" aria-controls="inlineModesPadPopover" aria-expanded="false">Grundton-Fläche: Aus</button>
             <button id="melodyPulseBtn" class="module-chip-btn chip-sage hidden" type="button" title="Metrum-Puls während der Melodie ein-/ausschalten" data-i18n-title="ex.melodyPulseTitle">Puls: An</button>
+              <button id="answerSelectionChipBtn" type="button" class="module-chip-btn chip-lilac hidden" aria-controls="inlineAnswerSelectionPopover" aria-expanded="false">Auswahl</button>
               <button id="singAlongChipBtn" type="button" class="module-chip-btn chip-sage hidden" aria-expanded="false" aria-controls="singAlongHint">Mitsingen</button>
               <button id="intervalHelpChipBtn" type="button" class="module-chip-btn chip-peach hidden" aria-expanded="false" aria-controls="inlineIntervalHelpPopover" title="Abstandshilfe (Halbtöne, Klaviertasten oder Gitarrenbünde)" data-i18n-title="ex.intervalHelpTitle">Hilfe: Aus</button>
               <button id="exerciseHintsChipBtn" type="button" class="module-chip-btn chip-peach hidden" aria-pressed="false" title="Einsteiger-Lernhilfe ein-/ausschalten" data-i18n-title="ex.exerciseHintsTitle">Hilfe: Aus</button>
@@ -1879,6 +1880,9 @@
         <!-- Grundton-Auswahl (Tonleitern & Modi) – Inhalt wird in app.js aufgebaut -->
         <div id="inlineModesRootPopover" class="module-inline-popover pop-accent-sage modes-root-popover hidden"></div>
         <div id="inlineModesPadPopover" class="module-inline-popover pop-accent-sage modes-pad-popover hidden"></div>
+
+        <!-- Eigene Antwort-Auswahl (Inhalt aus js/answer-selection.js) -->
+        <div id="inlineAnswerSelectionPopover" class="module-inline-popover pop-accent-lilac answer-selection-popover hidden"></div>
 
         <!-- Stimmlage für „… treffen“ (Inhalt aus js/sing-match.js) -->
         <div id="inlineSingVoicePopover" class="module-inline-popover pop-accent-sage sing-voice-popover hidden"></div>
@@ -4398,6 +4402,7 @@
         <p id="whySoundDiff" class="why-sound-diff hidden"></p>
         <div class="why-sound-actions">
           <button id="whySoundBackBtn" type="button" class="btn-primary-action" data-i18n="whySound.backBtn">Weiter üben</button>
+          <button id="whySoundPairBtn" type="button" class="btn-secondary-action"></button>
           <button id="whySoundChapterBtn" type="button" class="btn-secondary-action"></button>
         </div>
       </div>
@@ -5413,6 +5418,7 @@
   <script src="js/practice-insights.js"></script>
   <script src="js/listening-aid.js"></script>
   <script src="js/major-minor-break.js"></script>
+  <script src="js/answer-selection.js"></script>
   <script src="js/musical-encore.js"></script>
   <script src="js/ending-quiz.js"></script>
   <script src="js/closing-music-score.js"></script>
