@@ -29,6 +29,7 @@ const APP_INSTALL_ICONS = {
   menu: '<path d="M5 7.5h14M5 12h14M5 16.5h9"/>',
   dots: '<path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3.2"/>',
   more: '<path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3.2"/>',
+  expand: '<path d="m5.5 9 6.5 6.5L18.5 9"/>',
   add: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   browser: '<circle cx="12" cy="12" r="8.5"/><path d="m15.2 8.8-1.9 4.5-4.5 1.9 1.9-4.5z"/>',
@@ -218,8 +219,16 @@ function getAppInstallSteps(platform = getAppInstallPlatform()) {
   }
   if (platform === "ios") {
     steps.push(getAppInstallShareStep());
-    steps.push({ icon: "add", text: tr("Wähl „Zum Home-Bildschirm“. Siehst du den Eintrag nicht, scroll nach unten oder klapp die Liste ganz auf.",
-      "Choose “Add to Home Screen”. If you don’t see it, scroll down or expand the list.") });
+    if (/iPhone|iPod/.test(String(navigator.userAgent || "")) && getSafariVersion() >= 27) {
+      // Seit iOS 27 ist das Teilen-Menü zuerst eingeklappt (am 30.12.2026 mit iOS 27.3 geprüft)
+      steps.push({ icon: "expand", text: tr("Tipp im Teilen-Menü auf „Mehr anzeigen“, den Knopf mit dem Pfeil nach unten.",
+        "In the share menu, tap “View More”, the button with the down arrow.") });
+      steps.push({ icon: "add", text: tr("Wähl in der Liste „Zum Home-Bildschirm“. Vielleicht musst du etwas nach unten scrollen.",
+        "Choose “Add to Home Screen” from the list. You may need to scroll down a little.") });
+    } else {
+      steps.push({ icon: "add", text: tr("Wähl „Zum Home-Bildschirm“. Siehst du den Eintrag nicht, tipp auf „Mehr anzeigen“ oder scroll nach unten.",
+        "Choose “Add to Home Screen”. If you don’t see it, tap “View More” or scroll down.") });
+    }
     steps.push({ icon: "check", text: tr("Tipp auf „Hinzufügen“. Gibt es dort einen Schalter für die Web-App, lass ihn eingeschaltet.",
       "Tap “Add”. If there’s a web app switch, leave it on.") });
   } else if (platform === "android") {

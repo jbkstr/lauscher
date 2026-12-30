@@ -19,12 +19,13 @@
 ## Gerade in Arbeit
 
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Als Nächstes die alte Adresse umleiten.
+- **iPhone-Anleitung** (Claude 1, Zweig `claude/project-thread-tr2a43`): eigener Schritt „Mehr anzeigen“ für iOS 27, fertig in allen 21 Sprachen. Wartet auf die Freigabe von Jens.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
-- [ ] iPhone, iPad und Android: Anleitung „Zum Home-Bildschirm“ Schritt für Schritt durchspielen, mit Sicherung und in Safari sowie Chrome. APK über `lauscher.app/android` installieren, auch auf einem Samsung
+- [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` installieren, auch auf einem Samsung
 - [ ] Neues App-Icon auf iPhone und Android auf dem Homescreen prüfen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
