@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | `lauscher.app`: Kopfzeile `no-transform` untersagt Cloudflare, Skripte in die Seiten einzufügen (Web Analytics, Bot Fight Mode). | [231](https://github.com/jbkstr/lauscher/pull/231) |
 | 30.12.2026 | Claude 1 | Umzug: „Fortschritt mitnehmen“ übergibt das Profil von der alten an die neue Adresse (Hinweis noch aus). Beim ersten Besuch lädt das Klavier früher und ersetzt den Ersatzton. In allen 21 Sprachen. | [230](https://github.com/jbkstr/lauscher/pull/230) |
 | 30.12.2026 | Claude 1 | Web-App zusätzlich auf `lauscher.app` (Cloudflare), mit denselben Dateien wie GitHub Pages. Impressum und Datenschutz nennen beide Adressen. Entwurf der Android-Downloadseite, noch nicht online. | [229](https://github.com/jbkstr/lauscher/pull/229) |
 | 30.12.2026 | Claude 1 | Karte „Für deine Stunde“: Nach einer Hausaufgabe mit Umfang zeigt der Rückblick, was auf Anhieb gelang und was noch knifflig ist. Auf Wunsch bleibt sie auf der Startseite. In allen 21 Sprachen. | [228](https://github.com/jbkstr/lauscher/pull/228) |
 | 30.12.2026 | Claude 1 | Hausaufgaben: Beim Teilen lassen sich Umfang („10 Aufgaben“, „5 Min.“) und ein kurzer Hinweis mitgeben. Beim ersten Öffnen kommt die Aufgabe gleich nach der Sprachwahl, die übrige Einführung beim nächsten Start. In allen 21 Sprachen. | [227](https://github.com/jbkstr/lauscher/pull/227) |
-| 30.12.2026 | Claude 1 | Lernpfade ergänzt, alles freiwillig: „Songs nach Gehör“ mit vier Artikeln samt Aufgabe am eigenen Lied, „Chorsänger-Fit“ mit Violin- und Bassschlüssel und „Vom Blatt singen“ (Stufe 1 bis 3). | [226](https://github.com/jbkstr/lauscher/pull/226) |
 
 ## Gerade in Arbeit
 

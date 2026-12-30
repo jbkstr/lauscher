@@ -134,7 +134,7 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name github-pages --dir _artifact
           mkdir _site
           tar -xf _artifact/artifact.tar -C _site
-          cp .github/cloudflare/_redirects _site/
+          cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           test -s _site/index.html && test -s _site/sw.js
 
       - uses: actions/setup-node@v6
@@ -158,12 +158,12 @@ jobs:
           # Beim ersten Mal braucht das Zertifikat einige Minuten
           for try in $(seq 20); do
             if curl -fsS --max-time 20 https://lauscher.app/sw.js -o live-sw.js && cmp -s live-sw.js _site/sw.js; then
-              # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (z. B. Web Analytics), aber nur
+              # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
               # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
               for page in "" privacy.html; do
                 curl -fsS --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live.html
                 if ! cmp -s live.html "_site/${page:-index.html}"; then
-                  echo "::error::Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard Web Analytics für lauscher.app ausschalten."
+                  echo "::error::Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics und Bot Fight Mode ausschalten."
                   diff "_site/${page:-index.html}" live.html | cut -c1-300 | head -5 || true
                   exit 1
                 fi

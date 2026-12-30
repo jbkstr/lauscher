@@ -424,6 +424,13 @@ module.exports = (t) => {
     assert.strictEqual(config.assets.html_handling, "none");
     assert.ok(!config.main, "nur statische Dateien, kein Server-Code");
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
+    // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
+    const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
+    for (const page of ["/", "/*.html"]) {
+      const rule = headers.split("\n").findIndex(line => line === page);
+      assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
+    }
+    assert.match(read(".github/workflows/pages.yml"), /cp [^\n]*_headers _site\//);
   });
 
   t.test("Entwurfs-Hinweis der Rechtstexte gilt je Dokument", { tier: "fast" }, () => {
