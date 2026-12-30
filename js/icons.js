@@ -169,6 +169,7 @@ const LAUSCHER_ICON_PATHS = (() => {
     // Auge mit halb gefüllter Iris: Themes für Farbsehschwächen
     "color-vision": `<path d="M2.4 12S6 5.6 12 5.6S21.6 12 21.6 12S18 18.4 12 18.4S2.4 12 2.4 12Z"/><circle cx="12" cy="12" r="3.3"/>` +
       `<path d="M12 8.7A3.3 3.3 0 0 1 12 15.3Z" fill="currentColor" stroke="none"/>`,
+    "lesson-card": `<rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 4.5V3H15V4.5"/><path d="M8.8 12.2L10.9 14.3L15.2 9.9M9 18H15"/>`,
     "daily-round": `<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10H21M8 3V7M16 3V7"/><path d="M8.5 15.5L11 18L15.5 13.2"/>`,
     "minor-chord": dot(7.5, 7, 2.2) + dot(7.5, 12.5, 2.2) + dot(7.5, 18, 2.2) +
       `<path d="M15 3.5V19.5"/><path d="M15 19.5C18.6 18 20.5 16.3 20.5 14.4C20.5 12.6 18.6 11.8 16.8 12.8L15 13.9"/>`,

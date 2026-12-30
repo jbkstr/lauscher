@@ -586,6 +586,7 @@ function renderHomeProfileGreeting() {
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
   renderPracticeStatsNotice();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
+  renderHomeLessonRow();
   if (typeof renderHomeReturnRow === "function") renderHomeReturnRow();
   if (typeof renderHomeLearningPathRow === "function") renderHomeLearningPathRow();
 }
@@ -1812,6 +1813,7 @@ function resetUserProfile() {
     if (!state.profile.intervalNotationManual) state.profile.intervalNotation = "intl";
   }
   clearProfileRescueCopy();
+  clearLessonCard();
   const hadStatsOn = isPracticeStatsEnabled();
   storePracticeStatsChoice(false);
   saveUserProfile(state.profile, { forceOverwrite: true });
@@ -2011,6 +2013,7 @@ function performFullAppReset() {
     // Auf eingeschränkten WebViews ignorieren
   }
   clearProfileRescueCopy();
+  clearLessonCard();
   forgetPracticeStatsChoice();
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();

@@ -174,8 +174,8 @@ const SUITES = {
     files: ["js/exam.js", "js/exam-setup.js", "js/exam-review.js"]
   },
   "homework": {
-    title: "Hausaufgaben- & Mix-Links, QR-Code",
-    files: ["js/homework.js"]
+    title: "Hausaufgaben- & Mix-Links, QR-Code, Karte für die Stunde",
+    files: ["js/homework.js", "js/lesson-card.js"]
   },
   "settings-share": {
     title: "Einstellungen teilen, übernehmen & Link einfügen",

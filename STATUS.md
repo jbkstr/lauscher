@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- **Karte „Für deine Stunde“** (Claude 1, Zweig `claude/project-thread-fo1dv8`): Nach einer Hausaufgabe mit Umfang zeigt der Rückblick Trefferzahl und „Noch knifflig“, auf Wunsch bleibt die Karte auf der Startseite. Fertig in Deutsch und Englisch samt Logiktests. Es fehlen die Durchsicht durch den Nutzer und die 19 Zielsprachen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

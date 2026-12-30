@@ -319,6 +319,7 @@ function noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey = null) {
     ex.isComeback = false;
     if (!ex.reviewMissed) {
       ex.reviewMissed = true;
+      noteLessonAnswer(ex.reviewScope, ex.reviewKey, false, chosenReviewKey);
       rememberSessionMistake(ex.reviewScope, ex.reviewKey);
       adjustReviewWeight(ex.reviewScope, ex.reviewKey, REVIEW_WEIGHT_MISS);
       if (chosenReviewKey != null && chosenReviewKey !== ex.reviewKey) {
@@ -331,6 +332,7 @@ function noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey = null) {
   }
   if (!ex.reviewMissed && !ex.reviewCounted) {
     ex.reviewCounted = true;
+    noteLessonAnswer(ex.reviewScope, ex.reviewKey, true);
     easeReviewConfusionsForTarget(ex.reviewScope, ex.reviewKey, ex.answerSelection);
     // Unter wenigen Antworten ist ein Treffer leichter: Die Schwäche soll in der ganzen Stufe noch einmal drankommen
     if (ex.answerSelection) return;
@@ -359,11 +361,13 @@ function noteNotationReviewAnswer(ex, item, isCorrect, selectedKey = null) {
   if (!isCorrect) {
     if (!item.reviewMissed) {
       item.reviewMissed = true;
+      noteLessonAnswer(scope, key, false);
       const { reviewMissed, ...clean } = item;
       rememberSessionMistake(scope, key, clean, true);
     }
     return;
   }
+  if (!item.reviewMissed) noteLessonAnswer(scope, key, true);
   ex.isComeback = !item.reviewMissed && recordSessionReviewSuccess(scope, key);
   if (ex.isComeback) showStageComeback();
 }

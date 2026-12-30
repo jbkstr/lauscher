@@ -1194,6 +1194,61 @@ html.is-pinch-zoomed .view-container {
   overflow-wrap: anywhere;
 }
 
+/* Karte „Für deine Stunde“ im Rückblick und als gemerkte Karte (js/lesson-card.js) */
+.lesson-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lesson-summary.hidden {
+  display: none;
+}
+
+#lessonSaveBtn,
+#deleteLessonCardBtn {
+  min-height: 44px;
+}
+
+/* Kleine Handys: „Für die Stunde merken“ soll ohne Scrollen zu sehen sein */
+@media (max-height: 700px) {
+  .daily-round-body:has(#dailyRoundSummaryPane:not(.hidden) #lessonSummary:not(.hidden)) .daily-round-mascot {
+    display: none;
+  }
+}
+
+.lesson-summary-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.lesson-card-result {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lesson-card-tricky {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lesson-card-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+  text-align: center;
+}
+
 .welcome-homework-mascot {
   margin: 0 auto 0.5rem;
 }

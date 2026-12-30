@@ -19324,6 +19324,26 @@ registerColocatedStatic({
     ko: "메모",
     hu: "Megjegyzés"
   },
+  "lessonCard.title": {
+    de: "Für deine Stunde",
+    en: "For your lesson"
+  },
+  "lessonCard.saveBtn": {
+    de: "Für die Stunde merken",
+    en: "Save for my lesson"
+  },
+  "lessonCard.saveHint": {
+    de: "Zum Zeigen in der nächsten Stunde. Die Karte bleibt nur auf diesem Gerät.",
+    en: "To show at your next lesson. The card stays on this device only."
+  },
+  "lessonCard.keepHint": {
+    de: "Die Karte bleibt nur auf diesem Gerät, bis du sie löschst.",
+    en: "The card stays on this device only, until you delete it."
+  },
+  "lessonCard.deleteBtn": {
+    de: "Karte löschen",
+    en: "Delete card"
+  },
   "welcome.homeworkLaterBtn": {
     de: "Erst Lauscher einrichten",
     en: "Set up Lauscher first",
