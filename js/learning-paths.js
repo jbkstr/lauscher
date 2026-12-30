@@ -42,8 +42,8 @@ const LEARNING_PATHS = Object.freeze([
     weeks: 6,
     title: () => tr("Chorsänger-Fit", "Choir Singer Ready"),
     desc: () => tr(
-      "Tonleiter als Anker, saubere Intervalle und gute Intonation – für alle, die im Chor sicherer singen möchten.",
-      "The scale as your anchor, clean intervals and good intonation – for anyone who wants to sing more confidently in a choir."
+      "Tonleiter als Anker, saubere Intervalle und erste Noten vom Blatt – für alle, die im Chor sicherer singen möchten.",
+      "The scale as your anchor, clean intervals and first steps in sight-singing – for anyone who wants to sing more confidently in a choir."
     ),
     stages: Object.freeze([
       Object.freeze({
@@ -52,7 +52,10 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "solfege", level: 1 },
           { kind: "practice", mode: "solfege", level: 2 },
           { kind: "article", id: "art-functional" },
-          { kind: "practice", mode: "sing-degree", level: 1, optional: true }
+          { kind: "practice", mode: "sing-degree", level: 1, optional: true },
+          // Beide Schlüssel zur Wahl: Je nach Stimmlage steht „Vom Blatt singen“ im Violin- oder Bassschlüssel
+          { kind: "practice", mode: "notation-treble", level: 1, optional: true },
+          { kind: "practice", mode: "notation-bass", level: 1, optional: true }
         ])
       }),
       Object.freeze({
@@ -61,7 +64,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "interval-melodic", level: 2 },
           { kind: "practice", mode: "interval-melodic", level: 3 },
           { kind: "practice", mode: "interval-melodic-down", level: 2 },
-          { kind: "practice", mode: "sing-interval", level: 2, optional: true }
+          { kind: "practice", mode: "sing-interval", level: 2, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 1, optional: true }
         ])
       }),
       Object.freeze({
@@ -70,7 +74,9 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "solfege", level: 3 },
           { kind: "practice", mode: "interval-harmonic", level: 4 },
           { kind: "exam", category: "interval", preset: "interval_l2" },
-          { kind: "practice", mode: "sing-melody", level: 1, optional: true }
+          { kind: "practice", mode: "sing-melody", level: 1, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 2, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 3, optional: true }
         ])
       }),
       Object.freeze({
@@ -96,6 +102,7 @@ const LEARNING_PATHS = Object.freeze([
       "Akkorde, Kadenzen und Melodien erkennen – damit du Lieder schneller heraushörst.",
       "Recognize chords, progressions and melodies – so you can work out songs faster."
     ),
+    // Die freiwilligen Artikel am Ende der Etappen 2 bis 5 schließen mit einer Aufgabe an einem selbst gewählten Song
     stages: Object.freeze([
       Object.freeze({
         title: () => tr("Dur oder Moll?", "Major or minor?"),
@@ -112,7 +119,8 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "article", id: "art-4chords" },
           { kind: "practice", mode: "cadence", level: 1 },
-          { kind: "practice", mode: "cadence-minor", level: 1 }
+          { kind: "practice", mode: "cadence-minor", level: 1 },
+          { kind: "article", id: "art-hearing-the-band", optional: true }
         ])
       }),
       Object.freeze({
@@ -120,14 +128,16 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "melody", level: "do-fa" },
           { kind: "practice", mode: "melody", level: "sol-do" },
-          { kind: "practice", mode: "solfege", level: 3 }
+          { kind: "practice", mode: "solfege", level: 3 },
+          { kind: "article", id: "art-song-intervals", optional: true }
         ])
       }),
       Object.freeze({
         title: () => tr("Rhythmus im Griff", "Getting the rhythm"),
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-dictation", level: 1 },
-          { kind: "practice", mode: "rhythm-dictation", level: 2 }
+          { kind: "practice", mode: "rhythm-dictation", level: 2 },
+          { kind: "article", id: "art-downbeat", optional: true }
         ])
       }),
       Object.freeze({
@@ -135,7 +145,8 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "cadence", level: 2 },
           { kind: "practice", mode: "chord-arp-up", level: 2 },
-          { kind: "exam", category: "cadence", preset: "cadence_l1" }
+          { kind: "exam", category: "cadence", preset: "cadence_l1" },
+          { kind: "article", id: "art-finding-key", optional: true }
         ])
       })
     ])
