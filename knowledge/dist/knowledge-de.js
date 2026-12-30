@@ -1131,6 +1131,7 @@ const KNOWLEDGE_ARTICLES = [{"id":"art-why-ear-training","icon":"<svg width=\"24
         <ul class="article-steps-list">
           <li><strong>Verteiltes Wiederholen:</strong> Schon Hermann Ebbinghaus beschrieb im 19. Jahrhundert die Vergessenskurve. Seitdem bestätigt die Gedächtnisforschung immer wieder: Was wir mit wachsenden Pausen wiederholen, behalten wir viel länger als Gepauktes am Stück.</li>
           <li><strong>Abrufen statt nur Anhören:</strong> Jede Wiederholung ist ein kleiner Test. Das aktive Erinnern festigt die Spur im Gedächtnis stärker als bloßes erneutes Zuhören.</li>
+          <li><strong>Danach nebenbei weiterhören:</strong> Am besten wirkt wohl beides. Schalte nach dem Üben „Nur hören“ ein und lass dieselben Klänge noch ein paar Minuten laufen, während du etwas anderes machst.</li>
           <li><strong>Kontrast schärft das Ohr:</strong> Ähnliche Klänge direkt gegeneinander zu hören, lehrt dein Ohr genau den Unterschied, auf den es ankommt.</li>
         </ul>
 

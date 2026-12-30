@@ -17,6 +17,8 @@ class AppState {
     this.exerciseReturnView = "home";
     this.pathDayEndShown = false; // nur bis zum nächsten App-Start
     this.pathDayEnd = null;
+    this.pathPracticeTime = null;   // Übezeit am Pfadschritt fürs Nachhören, nur im Arbeitsspeicher
+    this.pathAfterListening = null; // läuft gerade das Nachhören: { endsAt }
     this.listeningAidShown = {};   // Hörhilfe (js/listening-aid.js) je Paar, nur bis zum nächsten App-Start
     this.listeningAidLog = {};     // je Paar die letzten Aufgaben dazu: true = zuerst verwechselt
     this.listeningAid = null;

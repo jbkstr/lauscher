@@ -2576,6 +2576,7 @@ const KNOWLEDGE_ARTICLES_EN = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Spaced repetition:</strong> Hermann Ebbinghaus described the forgetting curve back in the 19th century. Memory research has confirmed it again and again since: what we repeat with growing breaks stays with us far longer than what we cram in one go.</li>
           <li><strong>Recall beats re-listening:</strong> Every repetition is a small test. Actively remembering strengthens the memory trace more than simply hearing something again.</li>
+          <li><strong>Then keep listening on the side:</strong> The two probably work best together. After practicing, turn on “Listen Only” and let the same sounds play for a few more minutes while you do something else.</li>
           <li><strong>Contrast sharpens the ear:</strong> Hearing similar sounds right next to each other teaches your ear exactly the difference that matters.</li>
         </ul>
 

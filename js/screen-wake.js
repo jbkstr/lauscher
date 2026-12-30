@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const SCREEN_WAKE_MAX_MS = 60 * 60 * 1000;   // „Nur hören“ endet nie von selbst: Nach einer Stunde darf der Bildschirm wieder ausgehen
+const SCREEN_WAKE_MAX_MS = 60 * 60 * 1000;   // „Nur hören“ endet außer beim Nachhören nie von selbst: Nach einer Stunde darf der Bildschirm wieder ausgehen
 
 const screenWakeOwners = new Map();          // wer den Bildschirm braucht → Timer für die Höchstdauer
 let screenWakeLock = null;

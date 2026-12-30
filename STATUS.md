@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- **Nachhören** (Claude 2, Zweig `claude/project-thread-7jxr3g`): Im Fenster nach dem ersten Übungstag eines Pfadschritts startet „Noch nachhören“ „Nur hören“ mit derselben Stufe und endet von selbst. Dazu ein Tipp im Artikel „Warum kommen meine Fehler wieder?“. Fertig auf DE+EN, es fehlen die 19 Übersetzungen (4 Phrasen, dazu der neue Listenpunkt im Artikel, den `knowledge-batch.py status` nicht meldet), das Ja zum Pull Request und der Native-Sync.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -32,6 +32,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
+- [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen

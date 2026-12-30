@@ -2307,6 +2307,7 @@ function handleListenOnlyPromptEnded(expectedEx) {
 
 async function startListenOnlyCycle() {
   if (!state.listenOnly?.active || state.currentView !== "exercise") return;
+  if (finishPathAfterListeningIfDue()) return;
   cancelListenOnlyTimers();
   const token = state.listenOnly.token;
   state.listenOnly.phase = "playing";
@@ -2344,6 +2345,7 @@ function setListenOnlyMode(enabled, options = {}) {
   }
 
   cancelListenOnlyTimers();
+  state.pathAfterListening = null;
 
   if (!nextActive || state.currentView !== "exercise") {
     state.listenOnly.active = false;

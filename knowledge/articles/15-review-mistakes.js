@@ -122,6 +122,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Verteiltes Wiederholen:</strong> Schon Hermann Ebbinghaus beschrieb im 19. Jahrhundert die Vergessenskurve. Seitdem bestätigt die Gedächtnisforschung immer wieder: Was wir mit wachsenden Pausen wiederholen, behalten wir viel länger als Gepauktes am Stück.</li>
           <li><strong>Abrufen statt nur Anhören:</strong> Jede Wiederholung ist ein kleiner Test. Das aktive Erinnern festigt die Spur im Gedächtnis stärker als bloßes erneutes Zuhören.</li>
+          <li><strong>Danach nebenbei weiterhören:</strong> Am besten wirkt wohl beides. Schalte nach dem Üben „Nur hören“ ein und lass dieselben Klänge noch ein paar Minuten laufen, während du etwas anderes machst.</li>
           <li><strong>Kontrast schärft das Ohr:</strong> Ähnliche Klänge direkt gegeneinander zu hören, lehrt dein Ohr genau den Unterschied, auf den es ankommt.</li>
         </ul>
 
@@ -189,6 +190,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Spaced repetition:</strong> Hermann Ebbinghaus described the forgetting curve back in the 19th century. Memory research has confirmed it again and again since: what we repeat with growing breaks stays with us far longer than what we cram in one go.</li>
           <li><strong>Recall beats re-listening:</strong> Every repetition is a small test. Actively remembering strengthens the memory trace more than simply hearing something again.</li>
+          <li><strong>Then keep listening on the side:</strong> The two probably work best together. After practicing, turn on “Listen Only” and let the same sounds play for a few more minutes while you do something else.</li>
           <li><strong>Contrast sharpens the ear:</strong> Hearing similar sounds right next to each other teaches your ear exactly the difference that matters.</li>
         </ul>
 

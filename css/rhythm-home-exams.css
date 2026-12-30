@@ -1989,12 +1989,18 @@
     max-width: 520px;
     padding: 0.65rem 1rem;
   }
-  #pathDayEndBody {
+  #pathDayEndBody,
+  #pathDayEndListenHint {
     max-width: none;
   }
   #pathDayEndBackdrop .break-reminder-actions {
     margin-top: 0.55rem;
-    gap: 0.3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  #pathDayEndListen.hidden ~ #pathDayEndContinue {
+    grid-column: 1 / -1;
   }
 }
 
