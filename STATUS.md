@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **Nachhören** (Claude 2, Zweig `claude/project-thread-7jxr3g`): Im Fenster nach dem ersten Übungstag eines Pfadschritts startet „Noch nachhören“ „Nur hören“ mit derselben Stufe und endet von selbst. Dazu ein Tipp im Artikel „Warum kommen meine Fehler wieder?“. Fertig auf DE+EN, es fehlen die 19 Übersetzungen (4 Phrasen, dazu der neue Listenpunkt im Artikel, den `knowledge-batch.py status` nicht meldet), das Ja zum Pull Request und der Native-Sync.
+- **Nachhören** (Claude 2, Zweig `claude/project-thread-7jxr3g`): Im Fenster nach dem ersten Übungstag eines Pfadschritts startet „Noch nachhören“ „Nur hören“ mit derselben Stufe und endet von selbst. Dazu ein Tipp im Artikel „Warum kommen meine Fehler wieder?“. Fertig in 21 Sprachen, es fehlen das Ja zum Merge und der Native-Sync.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

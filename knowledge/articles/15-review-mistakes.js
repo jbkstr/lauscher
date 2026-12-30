@@ -258,6 +258,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Répétition espacée :</strong> Hermann Ebbinghaus décrivait déjà la courbe de l’oubli au XIXᵉ siècle. Depuis, la recherche sur la mémoire le confirme encore et encore : ce que l’on répète avec des pauses croissantes reste bien plus longtemps que ce que l’on bachote d’une traite.</li>
           <li><strong>Se rappeler plutôt que réécouter :</strong> Chaque répétition est un petit test. Se souvenir activement renforce la trace en mémoire davantage qu’une simple nouvelle écoute.</li>
+          <li><strong>Continuer ensuite à écouter à côté :</strong> Les deux ensemble sont sans doute le plus efficace. Après l’entraînement, active « Écoute seule » et laisse tourner les mêmes sons encore quelques minutes pendant que tu fais autre chose.</li>
           <li><strong>Le contraste affine l’oreille :</strong> Entendre des sons proches l’un après l’autre apprend à ton oreille exactement la différence qui compte.</li>
         </ul>
 
@@ -325,6 +326,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Repetición espaciada:</strong> Hermann Ebbinghaus ya describió la curva del olvido en el siglo XIX. Desde entonces, la investigación sobre la memoria lo confirma una y otra vez: lo que repetimos con pausas crecientes lo retenemos mucho más tiempo que lo que estudiamos de un tirón.</li>
           <li><strong>Recordar en vez de volver a escuchar:</strong> Cada repetición es una pequeña prueba. Recordar activamente refuerza la huella en la memoria más que volver a oír algo.</li>
+          <li><strong>Después, seguir escuchando de fondo:</strong> Lo que mejor funciona es probablemente combinar ambas cosas. Después de practicar, activa «Solo escuchar» y deja sonar los mismos sonidos unos minutos más mientras haces otra cosa.</li>
           <li><strong>El contraste afina el oído:</strong> Escuchar sonidos parecidos uno junto al otro enseña a tu oído justo la diferencia que importa.</li>
         </ul>
 
@@ -392,6 +394,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Ripetizione distanziata:</strong> Hermann Ebbinghaus descrisse già nell’Ottocento la curva dell’oblio. Da allora la ricerca sulla memoria lo conferma più e più volte: ciò che ripetiamo con pause crescenti lo ricordiamo molto più a lungo di ciò che studiamo tutto d’un fiato.</li>
           <li><strong>Richiamare invece di riascoltare:</strong> Ogni ripetizione è un piccolo test. Ricordare attivamente rafforza la traccia nella memoria più del semplice riascolto.</li>
+          <li><strong>Poi continuare ad ascoltare in sottofondo:</strong> Probabilmente le due cose funzionano meglio insieme. Dopo l’esercizio attiva «Solo ascolto» e lascia scorrere gli stessi suoni ancora per qualche minuto mentre fai altro.</li>
           <li><strong>Il contrasto affina l’orecchio:</strong> Ascoltare suoni simili uno accanto all’altro insegna al tuo orecchio proprio la differenza che conta.</li>
         </ul>
 
@@ -459,6 +462,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Gespreide herhaling:</strong> Hermann Ebbinghaus beschreef al in de 19e eeuw de vergeetcurve. Sindsdien bevestigt geheugenonderzoek het keer op keer: wat we met groeiende pauzes herhalen, onthouden we veel langer dan wat we in één keer erin stampen.</li>
           <li><strong>Actief ophalen wint van alleen opnieuw luisteren:</strong> Elke herhaling is een kleine test. Actief herinneren versterkt het geheugenspoor meer dan iets alleen maar nog eens horen.</li>
+          <li><strong>Daarna op de achtergrond verder luisteren:</strong> Waarschijnlijk werkt de combinatie het best. Zet na het oefenen “Alleen luisteren” aan en laat dezelfde klanken nog een paar minuten klinken terwijl je iets anders doet.</li>
           <li><strong>Contrast scherpt het gehoor:</strong> Vergelijkbare klanken vlak naast elkaar horen leert je oor precies het verschil dat telt.</li>
         </ul>
 
@@ -526,6 +530,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Fordelt repetition:</strong> Allerede Herman Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden da har hukommelsesforskning bekræftet det igen og igen: Det vi repeterer med stigende pauser, husker vi meget længere end det vi terper i ét stræk.</li>
           <li><strong>Hente frem i stedet for kun at lytte:</strong> Hver repetition er en lille test. Aktiv genkaldelse styrker hukommelsessporet mere end kun at høre noget igen.</li>
+          <li><strong>Lyt bagefter videre ved siden af:</strong> De to dele virker nok bedst sammen. Slå »Lyt kun« til efter øvningen, og lad de samme klange køre et par minutter mere, mens du laver noget andet.</li>
           <li><strong>Kontrast skærper øret:</strong> At høre lignende klange lige op mod hinanden lærer dit øre præcis den forskel som betyder noget.</li>
         </ul>
 
@@ -593,6 +598,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Fordelt repetisjon:</strong> Allerede Hermann Ebbinghaus beskrev glemselskurven på 1800-tallet. Siden den gang har hukommelsesforskning bekreftet det igjen og igjen: Det vi repeterer med økende pauser, husker vi mye lenger enn det vi pugger i ett strekk.</li>
           <li><strong>Hente fram i stedet for bare å lytte:</strong> Hver repetisjon er en liten test. Aktiv gjenkalling styrker minnesporet mer enn bare å høre noe på nytt.</li>
+          <li><strong>Lytt videre ved siden av etterpå:</strong> De to tingene virker trolig best sammen. Slå på «Bare lytt» etter øvingen, og la de samme klangene gå noen minutter til mens du gjør noe annet.</li>
           <li><strong>Kontrast skjerper øret:</strong> Å høre lignende klanger rett opp mot hverandre lærer øret ditt nøyaktig den forskjellen som betyr noe.</li>
         </ul>
 
@@ -660,6 +666,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Powtórki rozłożone w czasie:</strong> Hermann Ebbinghaus opisał krzywą zapominania już w XIX wieku. Od tamtej pory badania nad pamięcią wciąż to potwierdzają: to, co powtarzamy w rosnących odstępach, pamiętamy znacznie dłużej niż to, czego uczymy się na jeden raz.</li>
           <li><strong>Przypominanie zamiast ponownego słuchania:</strong> Każda powtórka to mały test. Aktywne przypominanie wzmacnia ślad w pamięci bardziej niż samo ponowne słuchanie.</li>
+          <li><strong>Potem słuchaj dalej w tle:</strong> Najlepiej działa prawdopodobnie jedno i drugie razem. Po ćwiczeniu włącz „Tylko słuchaj” i niech te same dźwięki pobrzmią jeszcze kilka minut, gdy zajmujesz się czymś innym.</li>
           <li><strong>Kontrast wyostrza słuch:</strong> Słuchanie podobnych dźwięków tuż obok siebie uczy twoje ucho właśnie tej różnicy, która ma znaczenie.</li>
         </ul>
 
@@ -727,6 +734,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Opakování rozložené v čase:</strong> Křivku zapomínání popsal už v 19. století Hermann Ebbinghaus. Výzkum paměti od té doby znovu a znovu potvrzuje: co opakujeme s rostoucími přestávkami, si pamatujeme mnohem déle než látku nabiflovanou najednou.</li>
           <li><strong>Vybavovat místo pouhého poslechu:</strong> Každé opakování je malý test. Aktivní vzpomínání upevní stopu v paměti víc než další pouhý poslech.</li>
+          <li><strong>Potom poslouchat dál jen tak při něčem:</strong> Nejlépe asi funguje obojí dohromady. Po cvičení zapni „Jen poslech“ a nech stejné zvuky hrát ještě pár minut, zatímco děláš něco jiného.</li>
           <li><strong>Kontrast brousí ucho:</strong> Když slyšíš podobné zvuky přímo proti sobě, naučí se tvé ucho právě ten rozdíl, na kterém záleží.</li>
         </ul>
 
@@ -794,6 +802,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Aralıklı tekrar:</strong> Hermann Ebbinghaus unutma eğrisini daha 19. yüzyılda tanımladı. Bellek araştırmaları o zamandan beri bunu defalarca doğruluyor: giderek artan aralıklarla tekrarlanan şey, tek seferde çalışılandan çok daha uzun süre akılda kalır.</li>
           <li><strong>Yeniden dinlemek yerine hatırlamak:</strong> Her tekrar küçük bir sınavdır. Aktif olarak hatırlamak, bellekteki izi yalnızca yeniden dinlemekten daha çok güçlendirir.</li>
+          <li><strong>Ardından arka planda dinlemeye devam etmek:</strong> İkisi birlikte muhtemelen en iyi sonucu verir. Çalıştıktan sonra “Sadece Dinle”yi aç ve sen başka bir şey yaparken aynı sesler birkaç dakika daha çalsın.</li>
           <li><strong>Karşıtlık kulağı keskinleştirir:</strong> Benzer sesleri yan yana duymak, kulağına tam da önemli olan farkı öğretir.</li>
         </ul>
 
@@ -861,6 +870,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Інтервальне повторення:</strong> Герман Еббінгауз описав криву забування ще в XIX столітті. Відтоді дослідження пам’яті знову й знову це підтверджують: те, що повторюєш із дедалі більшими проміжками, пам’ятаєш набагато довше, ніж вивчене за один раз.</li>
           <li><strong>Пригадувати замість переслуховувати:</strong> Кожне повторення – маленький тест. Активне пригадування зміцнює слід у пам’яті сильніше, ніж просте переслуховування.</li>
+          <li><strong>Потім слухати далі у фоні:</strong> Найкраще, мабуть, діє поєднання обох способів. Після вправ увімкни «Лише слухати», і нехай ті самі звуки лунають ще кілька хвилин, поки ти робиш щось інше.</li>
           <li><strong>Контраст загострює слух:</strong> Схожі звуки, почуті поруч, навчають твоє вухо саме тієї різниці, яка має значення.</li>
         </ul>
 
@@ -928,6 +938,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>وقفے وقفے سے دہرانا:</strong> ہرمن ایبنگ ہاؤس نے انیسویں صدی میں ہی بھولنے کا خم بیان کیا تھا۔ تب سے یادداشت کی تحقیق بار بار اس کی تصدیق کرتی ہے: جو چیز بڑھتے وقفوں سے دہرائی جائے، وہ ایک ہی بار میں رٹی گئی چیز سے کہیں زیادہ دیر یاد رہتی ہے۔</li>
           <li><strong>دوبارہ سننے کے بجائے یاد کرنا:</strong> ہر دہرائی ایک چھوٹا سا امتحان ہے۔ فعال طور پر یاد کرنا یادداشت کے نشان کو محض دوبارہ سننے سے زیادہ مضبوط کرتا ہے۔</li>
+          <li><strong>اس کے بعد ساتھ ساتھ سنتے رہنا:</strong> غالباً دونوں مل کر سب سے اچھا کام کرتے ہیں۔ مشق کے بعد «صرف سنیں» آن کریں اور کوئی اور کام کرتے ہوئے یہی آوازیں چند منٹ مزید چلنے دیں۔</li>
           <li><strong>تضاد کان کو تیز کرتا ہے:</strong> ملتی جلتی آوازیں ساتھ ساتھ سننے سے آپ کا کان وہی فرق سیکھتا ہے جو اہم ہے۔</li>
         </ul>
 
@@ -995,6 +1006,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>التكرار المتباعد:</strong> وصف هيرمان إبنغهاوس منحنى النسيان منذ القرن التاسع عشر. ومنذ ذلك الحين تؤكّد أبحاث الذاكرة ذلك مراراً: ما تكرّره بفواصل متزايدة تتذكّره أطول بكثير مما تحفظه دفعة واحدة.</li>
           <li><strong>الاستدعاء بدل إعادة الاستماع:</strong> كل تكرار اختبار صغير. الاستدعاء النشط يقوّي أثر الذاكرة أكثر من مجرد إعادة الاستماع.</li>
+          <li><strong>ثم مواصلة الاستماع في الخلفية:</strong> الأرجح أن الجمع بين الأمرين هو الأنجع. بعد التمرين فعّل «استماع فقط» ودع الأصوات نفسها تعمل بضع دقائق أخرى بينما تفعل شيئًا آخر.</li>
           <li><strong>التباين يشحذ الأذن:</strong> سماع أصوات متشابهة جنباً إلى جنب يعلّم أذنك بالضبط الفرق الذي يهمّ.</li>
         </ul>
 
@@ -1062,6 +1074,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Utspridd repetition:</strong> Redan Hermann Ebbinghaus beskrev glömskekurvan på 1800-talet. Sedan dess har minnesforskningen bekräftat det gång på gång: det vi repeterar med växande pauser minns vi mycket längre än det vi pluggar i ett svep.</li>
           <li><strong>Plocka fram i stället för att bara lyssna:</strong> Varje repetition är ett litet test. Att aktivt minnas stärker spåret i minnet mer än att bara höra igen.</li>
+          <li><strong>Lyssna sedan vidare vid sidan av:</strong> De två fungerar troligen bäst tillsammans. Slå på ”Bara lyssna” efter övningen och låt samma klanger spela några minuter till medan du gör något annat.</li>
           <li><strong>Kontrast skärper örat:</strong> När du hör liknande klanger direkt mot varandra lär sig örat precis den skillnad som är viktig.</li>
         </ul>
 
@@ -1129,6 +1142,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Επανάληψη σε αποστάσεις:</strong> Ο Hermann Ebbinghaus περιέγραψε την καμπύλη της λήθης ήδη από τον 19ο αιώνα. Από τότε η έρευνα για τη μνήμη την επιβεβαιώνει ξανά και ξανά: ό,τι επαναλαμβάνουμε με όλο και μεγαλύτερα διαλείμματα μένει πολύ περισσότερο από ό,τι μαθαίνουμε μονοκοπανιά.</li>
           <li><strong>Το να θυμάσαι αξίζει περισσότερο από το να ξανακούς:</strong> Κάθε επανάληψη είναι ένα μικρό τεστ. Όταν θυμάσαι ενεργά, το ίχνος στη μνήμη γίνεται πιο δυνατό από ό,τι αν απλώς ακούσεις κάτι ξανά.</li>
+          <li><strong>Μετά συνέχισε να ακούς στο βάθος:</strong> Πιθανότατα τα δύο μαζί λειτουργούν καλύτερα. Μετά την εξάσκηση άνοιξε το «Μόνο ακρόαση» και άφησε τους ίδιους ήχους να παίζουν λίγα λεπτά ακόμα, ενώ κάνεις κάτι άλλο.</li>
           <li><strong>Η αντίθεση ακονίζει το αυτί:</strong> Όταν ακούς παρόμοιους ήχους τον έναν δίπλα στον άλλο, το αυτί σου μαθαίνει ακριβώς τη διαφορά που μετρά.</li>
         </ul>
 
@@ -1196,6 +1210,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Hajautettu kertaus:</strong> Hermann Ebbinghaus kuvasi unohtamiskäyrän jo 1800-luvulla. Muistitutkimus on sen jälkeen vahvistanut asian yhä uudelleen: mitä kertaamme pitenevin tauoin, pysyy mielessä paljon kauemmin kuin yhdellä kertaa päntätty.</li>
           <li><strong>Mieleen palauttaminen voittaa uudelleen kuuntelun:</strong> Jokainen kertaus on pieni testi. Aktiivinen muistaminen vahvistaa muistijälkeä enemmän kuin pelkkä uudelleen kuuleminen.</li>
+          <li><strong>Kuuntele sitten vielä taustalla:</strong> Nämä kaksi toimivat luultavasti parhaiten yhdessä. Laita harjoittelun jälkeen ”Vain kuuntelu” päälle ja anna samojen sointien soida vielä muutama minuutti, kun teet jotain muuta.</li>
           <li><strong>Kontrasti terävöittää korvaa:</strong> Kun samankaltaiset soinnit kuulee aivan peräkkäin, korva oppii juuri sen eron, joka ratkaisee.</li>
         </ul>
 
@@ -1263,6 +1278,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Repetição espaçada:</strong> Hermann Ebbinghaus descreveu a curva do esquecimento já no século XIX. Desde então, a pesquisa sobre memória a confirmou muitas vezes: o que repetimos com pausas crescentes fica por muito mais tempo do que o que decoramos de uma vez.</li>
           <li><strong>Lembrar vale mais que ouvir de novo:</strong> cada repetição é um pequeno teste. Lembrar ativamente fortalece a memória mais que simplesmente ouvir outra vez.</li>
+          <li><strong>Depois, continuar ouvindo ao fundo:</strong> os dois juntos provavelmente funcionam melhor. Depois de praticar, ative “Só ouvir” e deixe os mesmos sons tocando por mais alguns minutos enquanto você faz outra coisa.</li>
           <li><strong>O contraste afia o ouvido:</strong> ouvir sons parecidos lado a lado ensina ao ouvido exatamente a diferença que importa.</li>
         </ul>
 
@@ -1330,6 +1346,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>間隔をあけた反復：</strong>ヘルマン・エビングハウスは、19世紀にはもう忘却曲線を示していました。それ以来、記憶の研究が何度も確かめています。間をだんだん広げて繰り返したことは、一気に詰め込んだことより、ずっと長く残ります。</li>
           <li><strong>思い出すことは、聴き直すことより強い：</strong>繰り返しは、どれも小さなテストです。自分で思い出すほうが、ただもう一度聴くより、記憶を強くします。</li>
+          <li><strong>そのあとは、流して聴き続ける：</strong>おそらく、両方を組み合わせるのがいちばん効果的です。練習のあとに「聴くだけ」をオンにして、ほかのことをしながら、同じ音をもう数分流しておきましょう。</li>
           <li><strong>対比が耳を鋭くする：</strong>似た響きを続けて聴くと、大切な違いそのものを耳が学びます。</li>
         </ul>
 
@@ -1397,6 +1414,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>나누어 되풀이하기:</strong> 헤르만 에빙하우스는 19세기에 벌써 망각 곡선을 설명했어요. 그 뒤로 기억 연구는 거듭 확인하고 있어요. 점점 넓은 간격으로 되풀이한 것은 한꺼번에 몰아서 외운 것보다 훨씬 오래 남아요.</li>
           <li><strong>듣기만 하지 말고 떠올리기:</strong> 되풀이할 때마다 작은 테스트가 돼요. 스스로 떠올리면 그냥 다시 듣는 것보다 기억의 자국이 더 단단해져요.</li>
+          <li><strong>그다음에는 틀어 두고 계속 듣기:</strong> 아마 두 가지를 함께 할 때 효과가 가장 좋을 거예요. 연습이 끝나면 “듣기만”을 켜고, 다른 일을 하는 동안 같은 소리를 몇 분 더 틀어 두세요.</li>
           <li><strong>대비가 귀를 날카롭게:</strong> 비슷한 소리를 바로 견주어 들으면 귀가 꼭 필요한 차이를 배워요.</li>
         </ul>
 
@@ -1464,6 +1482,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Elosztott ismétlés:</strong> Hermann Ebbinghaus már a 19. században leírta a felejtési görbét. Azóta az emlékezetkutatás újra meg újra igazolja: amit növekvő szünetekkel ismétlünk, azt sokkal tovább megjegyezzük, mint amit egyszerre bemagolunk.</li>
           <li><strong>Felidézés a puszta hallgatás helyett:</strong> minden ismétlés egy kis teszt. Az aktív emlékezés jobban megerősíti az emléknyomot, mint az egyszerű újrahallgatás.</li>
+          <li><strong>Utána hallgasd tovább háttérben:</strong> valószínűleg a kettő együtt hat a legjobban. Gyakorlás után kapcsold be a „Csak hallgatás” módot, és hagyd, hogy ugyanazok a hangzások még néhány percig szóljanak, miközben mást csinálsz.</li>
           <li><strong>A kontraszt élesíti a fület:</strong> ha a hasonló hangzásokat közvetlenül egymás mellett hallod, a füled épp azt a különbséget tanulja meg, amelyik számít.</li>
         </ul>
 

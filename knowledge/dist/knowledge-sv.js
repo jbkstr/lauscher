@@ -2535,6 +2535,7 @@ const KNOWLEDGE_ARTICLES_SV = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Utspridd repetition:</strong> Redan Hermann Ebbinghaus beskrev glömskekurvan på 1800-talet. Sedan dess har minnesforskningen bekräftat det gång på gång: det vi repeterar med växande pauser minns vi mycket längre än det vi pluggar i ett svep.</li>
           <li><strong>Plocka fram i stället för att bara lyssna:</strong> Varje repetition är ett litet test. Att aktivt minnas stärker spåret i minnet mer än att bara höra igen.</li>
+          <li><strong>Lyssna sedan vidare vid sidan av:</strong> De två fungerar troligen bäst tillsammans. Slå på ”Bara lyssna” efter övningen och låt samma klanger spela några minuter till medan du gör något annat.</li>
           <li><strong>Kontrast skärper örat:</strong> När du hör liknande klanger direkt mot varandra lär sig örat precis den skillnad som är viktig.</li>
         </ul>
 

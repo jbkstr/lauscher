@@ -2515,6 +2515,7 @@ const KNOWLEDGE_ARTICLES_FI = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Hajautettu kertaus:</strong> Hermann Ebbinghaus kuvasi unohtamiskäyrän jo 1800-luvulla. Muistitutkimus on sen jälkeen vahvistanut asian yhä uudelleen: mitä kertaamme pitenevin tauoin, pysyy mielessä paljon kauemmin kuin yhdellä kertaa päntätty.</li>
           <li><strong>Mieleen palauttaminen voittaa uudelleen kuuntelun:</strong> Jokainen kertaus on pieni testi. Aktiivinen muistaminen vahvistaa muistijälkeä enemmän kuin pelkkä uudelleen kuuleminen.</li>
+          <li><strong>Kuuntele sitten vielä taustalla:</strong> Nämä kaksi toimivat luultavasti parhaiten yhdessä. Laita harjoittelun jälkeen ”Vain kuuntelu” päälle ja anna samojen sointien soida vielä muutama minuutti, kun teet jotain muuta.</li>
           <li><strong>Kontrasti terävöittää korvaa:</strong> Kun samankaltaiset soinnit kuulee aivan peräkkäin, korva oppii juuri sen eron, joka ratkaisee.</li>
         </ul>
 

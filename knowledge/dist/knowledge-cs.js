@@ -2442,6 +2442,7 @@ const KNOWLEDGE_ARTICLES_CS = [{"id":"art-why-ear-training","icon":"<svg width=\
         <ul class="article-steps-list">
           <li><strong>Opakování rozložené v čase:</strong> Křivku zapomínání popsal už v 19. století Hermann Ebbinghaus. Výzkum paměti od té doby znovu a znovu potvrzuje: co opakujeme s rostoucími přestávkami, si pamatujeme mnohem déle než látku nabiflovanou najednou.</li>
           <li><strong>Vybavovat místo pouhého poslechu:</strong> Každé opakování je malý test. Aktivní vzpomínání upevní stopu v paměti víc než další pouhý poslech.</li>
+          <li><strong>Potom poslouchat dál jen tak při něčem:</strong> Nejlépe asi funguje obojí dohromady. Po cvičení zapni „Jen poslech“ a nech stejné zvuky hrát ještě pár minut, zatímco děláš něco jiného.</li>
           <li><strong>Kontrast brousí ucho:</strong> Když slyšíš podobné zvuky přímo proti sobě, naučí se tvé ucho právě ten rozdíl, na kterém záleží.</li>
         </ul>
 
