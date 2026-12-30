@@ -41,24 +41,24 @@ const ACHIEVEMENT_LASTING_STAGE = 3; // Auffrischung nach der 90-Tage-Pause best
 // eine kleine Erkennungsmelodie für den Freischalt-Moment: [Startzeit s, Töne, Dauer s].
 const ACHIEVEMENT_BONUS_THEMES = [
   {
-    id: "konzertsaal",
-    requiredCount: 5,
-    nameKey: "themeConcert",
-    taglineKey: "taglineConcert",
-    jingle: [
-      [0, ["C4"], 0.5], [0.14, ["E4"], 0.5], [0.28, ["G4"], 0.5], [0.42, ["C5"], 0.7],
-      [0.78, ["C3", "G3", "E4", "G4", "C5"], 1.8]
-    ]
-  },
-  {
     id: "mitternacht",
-    requiredCount: 10,
+    requiredCount: 5,
     nameKey: "themeMidnight",
     taglineKey: "taglineMidnight",
     jingle: [
       [0, ["D3", "F4", "A4", "C5", "E5"], 0.6],
       [0.5, ["G2", "F4", "B4", "E5"], 0.6],
       [1.0, ["C3", "E4", "G4", "B4", "D5"], 2.0]
+    ]
+  },
+  {
+    id: "konzertsaal",
+    requiredCount: 10,
+    nameKey: "themeConcert",
+    taglineKey: "taglineConcert",
+    jingle: [
+      [0, ["C4"], 0.5], [0.14, ["E4"], 0.5], [0.28, ["G4"], 0.5], [0.42, ["C5"], 0.7],
+      [0.78, ["C3", "G3", "E4", "G4", "C5"], 1.8]
     ]
   },
   {
@@ -790,6 +790,7 @@ function createDefaultAchievementsData() {
   return {
     unlocked: {},
     keptTitles: [], // Titel, deren Bedingung sich geändert hat, für alle, die sie vorher hatten
+    keptThemes: [], // Bonus-Themes, die heute mehr Meilensteine brauchen, für alle, die sie vorher hatten
     stats: {
       solvedCount: 0,
       maxSessionStreak: 0,
@@ -851,6 +852,7 @@ function sanitizeAchievementsData(raw) {
   return {
     unlocked,
     keptTitles: sanitizeUniqueStringList(raw.keptTitles, 8, v => ACHIEVEMENT_VALID_TITLE_IDS.has(v)),
+    keptThemes: sanitizeUniqueStringList(raw.keptThemes, 4, v => ACHIEVEMENT_BONUS_THEMES.some(t => t.id === v)),
     stats: {
       solvedCount: clampInt(s.solvedCount, 1000000),
       maxSessionStreak: clampInt(s.maxSessionStreak, 10000),
@@ -905,13 +907,17 @@ function getUnlockedAchievementCount() {
   return getUnlockedAchievementIds().length;
 }
 
+function isBonusThemeUnlocked(themeDef, count = getUnlockedAchievementCount()) {
+  return count >= themeDef.requiredCount || Boolean(ensureProfileAchievements().keptThemes?.includes(themeDef.id));
+}
+
 function getBonusThemeLockInfo(themeId) {
   const def = ACHIEVEMENT_BONUS_THEMES.find(t => t.id === themeId);
   if (!def) {
     return { isBonus: false, unlocked: true, requiredCount: 0, currentCount: 0, remaining: 0, label: "" };
   }
   const currentCount = getUnlockedAchievementCount();
-  const unlocked = currentCount >= def.requiredCount;
+  const unlocked = isBonusThemeUnlocked(def, currentCount);
   return {
     isBonus: true,
     unlocked,
@@ -1208,7 +1214,7 @@ function syncRetroactiveAchievements(options = {}) {
 
 function getNewlyUnlockedBonusTheme(prevCount) {
   const count = getUnlockedAchievementCount();
-  return ACHIEVEMENT_BONUS_THEMES.find(t => prevCount < t.requiredCount && count >= t.requiredCount) || null;
+  return ACHIEVEMENT_BONUS_THEMES.find(t => !isBonusThemeUnlocked(t, prevCount) && count >= t.requiredCount) || null;
 }
 
 /** Ein Hinweis für alle neuen Meilensteine. Nennt die Bühne gerade eine sichere Stufe, kommt er danach. */
@@ -1581,7 +1587,7 @@ function renderSpaceAchievementsCard() {
   bodyEl.classList.remove("hidden");
 
   // Nächstes Bonus-Theme (oder alle freigeschaltet → Gesamtfortschritt)
-  const nextTheme = ACHIEVEMENT_BONUS_THEMES.find(t => unlockedCount < t.requiredCount) || null;
+  const nextTheme = ACHIEVEMENT_BONUS_THEMES.find(t => !isBonusThemeUnlocked(t, unlockedCount)) || null;
   const nextTitle = nextTheme ? formatAchievementUI(nextTheme.nameKey) : formatAchievementUI("allThemesTitle");
   const nextSub = nextTheme
     ? formatAchievementUI("nextThemeSub", { n: nextTheme.requiredCount - unlockedCount })
@@ -1641,7 +1647,7 @@ function renderSpaceAchievementsCollection() {
 
   // Bonus-Themes als ruhige Liste
   const bonusRowsHtml = ACHIEVEMENT_BONUS_THEMES.map(themeDef => {
-    const unlocked = unlockedCount >= themeDef.requiredCount;
+    const unlocked = isBonusThemeUnlocked(themeDef, unlockedCount);
     const name = formatAchievementUI(themeDef.nameKey);
     const meta = unlocked
       ? formatAchievementUI("unlockedWord")

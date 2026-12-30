@@ -111,7 +111,7 @@ module.exports = t => {
     sb.recordAchievementEvent(event);
     state.pathDayEndShown = true;
     sb.recordAchievementEvent(event);
-    assert.deepEqual(log, [["toast", "konzertsaal"], ["modal", "konzertsaal"]]);
+    assert.deepEqual(log, [["toast", "mitternacht"], ["modal", "mitternacht"]]);
   });
 
   for (const auto of [true, false]) {

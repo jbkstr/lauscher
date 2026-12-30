@@ -109,8 +109,8 @@ module.exports = (t) => {
       assert.ok(Array.isArray(nextUp) && nextUp.length > 0, "Next-Up-Liste befüllt");
 
       // Bonus-Theme-Schwellen (5, 10, 20, 32)
-      assert.equal(sb.getBonusThemeLockInfo("konzertsaal").requiredCount, 5);
-      assert.equal(sb.getBonusThemeLockInfo("mitternacht").requiredCount, 10);
+      assert.equal(sb.getBonusThemeLockInfo("mitternacht").requiredCount, 5);
+      assert.equal(sb.getBonusThemeLockInfo("konzertsaal").requiredCount, 10);
       assert.equal(sb.getBonusThemeLockInfo("analogstudio").requiredCount, 20);
       assert.equal(sb.getBonusThemeLockInfo("klangkosmos").requiredCount, 32);
 
@@ -250,6 +250,31 @@ module.exports = (t) => {
     assert.equal(sb.getVisibleAchievements(data).length, 60);
     assert.equal(sb.getUnlockedAchievementCount(), before + 1, "Ein Bonus-Theme darf sich nicht wieder sperren");
     assert.equal(sb.sanitizeAchievementsData(plain(data)).unlocked["day-time-120"], 1700000000000);
+  });
+
+  t.test("Bonus-Themes: Mitternachts-Jazz kommt zuerst, Konzertsaal bleibt allen, die ihn mit 5 Meilensteinen hatten", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const ids = Array.from(getLex("ACHIEVEMENTS_CATALOG"), item => item.id);
+    const old = n => ({ schemaVersion: 31, name: "Mira", achievements: { unlocked: Object.fromEntries(ids.slice(0, n).map(id => [id, 1700000000000])), stats: {} } });
+    const use = raw => { state.profile = sb.sanitizeUserProfile(sb.migrateUserProfileSchema(raw)); };
+    const open = () => Array.from(getLex("ACHIEVEMENT_BONUS_THEMES"), t => t.id).filter(id => sb.getBonusThemeLockInfo(id).unlocked);
+
+    use(old(4));
+    assert.deepEqual(open(), []);
+    state.profile.achievements.unlocked[ids[4]] = 1700000000000;
+    assert.deepEqual(open(), ["mitternacht"]);
+    assert.equal(sb.getNewlyUnlockedBonusTheme(4).id, "mitternacht");
+
+    use(old(5));
+    assert.deepEqual(open(), ["mitternacht", "konzertsaal"]);
+    // Sichern und Laden erhalten das Theme, auch aus einer alten Sicherung
+    use(sb.prepareProfileImport(sb.exportUserProfileJSON()).profile);
+    assert.deepEqual(open(), ["mitternacht", "konzertsaal"]);
+    use(sb.prepareProfileImport(JSON.stringify({ app: "Lauschebaer", version: 2, profile: old(7) })).profile);
+    assert.deepEqual(open(), ["mitternacht", "konzertsaal"]);
+    // Beim 10. Meilenstein wird Konzertsaal dann nicht noch einmal gefeiert
+    ids.slice(0, 10).forEach(id => { state.profile.achievements.unlocked[id] = 1700000000000; });
+    assert.equal(sb.getNewlyUnlockedBonusTheme(9), null);
   });
 
   t.test("Klang-Meister: bleibt allen erhalten, die ihn hatten, sonst gibt es ihn für sichere Stufen in fünf Kategorien", { practiceStats: true, tier: "fast" }, (ctx) => {

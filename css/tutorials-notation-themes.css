@@ -2745,7 +2745,7 @@
 }
 
 /* =====================================================
-   SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
+   SIGNATURE-THEME (5 MEILENSTEINE): MITTERNACHTS-JAZZ
    Blue-Note-Club-Atmosphäre: tiefes Indigo, Bernstein-Spotlights,
    Rauchglas-Karten & dezente Bühnen-Halos
    ===================================================== */
@@ -3014,8 +3014,8 @@ html:root[data-theme="mitternacht"] {
 /* =====================================================
    BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
    Keine Deko-Leisten oben – jedes Theme hat seine eigene Material- & Bedien-Sprache:
-     • Konzertsaal: seidiger Raumverlauf, Klavierlack & Champagner-Gold, zarte Gold-Intarsien
-       an Bühne/Blase/Leiste, roter Konzertflügel-Filzstreifen über den Tasten.
+     • Konzertsaal „Samt & Rampenlicht“: Vorhangfalten hinter dem Inhalt (keine Leiste oben), Scheinwerfer von
+       oben (heller, solange Musik spielt), Bordeaux & Gold, roter Filzstreifen über den Tasten.
      • Analog-Studio: Braun-Lochraster-Chassis, gefräste Module, vertieftes VU-/Oszilloskop-Display,
        mechanische Tastenkappen mit 2-px-Hub, einheitliche runde LED-Punkte & Hardware-Schalter.
      • Klangkosmos: Tiefraum-Violett, Sternenfeld, Polarlicht-Verlauf & Glasbühne.
@@ -3039,10 +3039,57 @@ html:root[data-theme="mitternacht"] {
 
 /* ---------- HINTERGRUND: RAUM & MATERIAL ---------- */
 
-/* Konzertsaal: glatter, seidiger Raumverlauf (Alabaster → Ahorn bzw. tiefes Klavierlack-Ebenholz), keine Streifen */
+/* Konzertsaal: Vorhangfalten, fest im Bild und nach unten auslaufend, darüber das Licht der Scheinwerfer */
+:root[data-theme="konzertsaal"] {
+  --concert-folds: repeating-linear-gradient(90deg, rgba(150, 96, 52, 0.17) 0, rgba(190, 140, 86, 0.05) 26px, rgba(255, 255, 255, 0.42) 40px, rgba(190, 140, 86, 0.05) 56px, rgba(150, 96, 52, 0.15) 82px, rgba(255, 255, 255, 0.34) 112px, rgba(150, 96, 52, 0.17) 140px);
+  --concert-light: radial-gradient(ellipse 90% 46% at 50% 38%, rgba(255, 236, 190, 0.78) 0%, rgba(255, 236, 190, 0) 72%);
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] {
+  --concert-folds:
+    linear-gradient(180deg, rgba(10, 1, 4, 0.10) 0%, rgba(10, 1, 4, 0.28) 60%, rgba(10, 1, 4, 0.60) 100%),
+    repeating-linear-gradient(90deg, rgba(8, 0, 3, 0.62) 0, rgba(142, 22, 42, 0.42) 13px, rgba(214, 58, 76, 0.36) 19px, rgba(142, 22, 42, 0.42) 27px, rgba(8, 0, 3, 0.62) 41px, rgba(142, 22, 42, 0.42) 52px, rgba(214, 58, 76, 0.36) 57px, rgba(8, 0, 3, 0.62) 74px);
+  --concert-light:
+    conic-gradient(from 160deg at 86% -12%, transparent 0deg, rgba(255, 214, 140, 0.20) 20deg, rgba(255, 214, 140, 0.05) 34deg, transparent 42deg),
+    conic-gradient(from 158deg at 14% -12%, transparent 0deg, rgba(255, 214, 140, 0.05) 8deg, rgba(255, 214, 140, 0.17) 22deg, transparent 42deg),
+    radial-gradient(ellipse 88% 34% at 50% 104%, rgba(255, 190, 96, 0.30) 0%, rgba(255, 190, 96, 0) 70%);
+}
+
 :root[data-theme="konzertsaal"] body {
   background-color: var(--bg-base);
   background-image: linear-gradient(180deg, var(--concert-bg-top) 0%, var(--bg-base) 42%, var(--concert-bg-bot) 100%);
+}
+
+:root[data-theme="konzertsaal"] body::before,
+:root[data-theme="konzertsaal"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+:root[data-theme="konzertsaal"] body::before {
+  background: var(--concert-folds);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.88) 64%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.88) 64%, transparent 96%);
+}
+
+:root[data-theme="konzertsaal"] body::after {
+  background: var(--concert-light);
+  opacity: 0.72;
+  transition: opacity 0.9s ease;
+}
+
+:root[data-theme="konzertsaal"] body:has(.central-stage.stage-playing)::after {
+  opacity: 1;
+}
+
+/* Mehr Kontrast gewünscht: Schrift steht auf ruhiger Fläche statt auf Falten */
+@media (prefers-contrast: more), (forced-colors: active) {
+  :root[data-theme="konzertsaal"] body::before {
+    display: none;
+  }
 }
 
 /* Analog-Studio: präzises 20-px-Lochraster / Braun-Chassis + ruhiges vertikales Lichtgefälle */
@@ -3117,7 +3164,15 @@ html:root[data-theme="mitternacht"] {
 
 /* ---------- ÜBERSCHRIFTEN & ÜBERZEILEN ---------- */
 
-/* Konzertsaal: ruhige Ebenholz-/Elfenbein-Überschriften ohne Zierstriche; Überzeilen in gedämpftem Gold */
+/* Konzertsaal: Marke und Abschnitte in Bordeaux (Hell) bzw. Gold (Dunkel), Überzeilen in Gold */
+:root[data-theme="konzertsaal"] :is(.brand-name, .section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title) {
+  color: #7A1628;
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] :is(.brand-name, .section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title) {
+  color: var(--concert-gold-text);
+}
+
 :root[data-theme="konzertsaal"] :is(#viewHome .quote-badge, #viewHome .home-continue-kicker, #viewSpace .account-hero-copy .k-card-tag) {
   color: var(--concert-gold-text);
 }
@@ -3168,7 +3223,7 @@ html:root[data-theme="mitternacht"] {
 
 /* ---------- KARTEN, SPRECHBLASEN & DIALOGE ---------- */
 
-/* Konzertsaal: rahmenlose seidige Tiefe mit hauchfeiner oberer Spiegelkante (kein brauner Rahmen-Zaun) */
+/* Konzertsaal: feine goldene Kante mit oberem Lichtsaum */
 :root[data-theme="konzertsaal"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #viewExercise, #viewWarmup, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid, .category-option-card, .module-card, .hero-bubble, .account-hero-copy) {
   border-color: transparent;
   box-shadow: inset 0 1px 0 var(--concert-sheen), 0 0 0 1px var(--concert-rim), var(--shadow-card);
@@ -3218,13 +3273,13 @@ html:root[data-theme="mitternacht"] {
 
 /* ---------- PRIMÄR-KNÖPFE (SIGNATUR-MATERIAL & HAPTIK) ---------- */
 
-/* Konzertsaal: polierter Klavierlack + Champagner-Gold (Hell) bzw. gebürstetes Gold + Ebenholz (Dunkel) */
+/* Konzertsaal: Bordeaux-Lack mit goldener Schrift (Hell) bzw. Gold mit dunkler Schrift (Dunkel) */
 :root[data-theme="konzertsaal"] :is(.btn-primary-action, #viewHome .home-continue-pill, #appBottomBar .dock-action-btn:not(.btn-stop), #examPostAnswerBar .exam-next-btn, #viewExercise .ss-submit-btn, #exerciseTutorialCard .ex-tutorial-btn.is-primary) {
   background-color: var(--btn-primary-bg);
   background-image: var(--concert-lacquer);
   border-color: transparent;
   color: var(--btn-primary-fg);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 206, 0.26), 0 4px 14px rgba(20, 15, 10, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 206, 0.26), 0 4px 14px rgba(110, 20, 36, 0.24);
 }
 
 :root[data-theme="konzertsaal"][data-appearance="dark"] :is(.btn-primary-action, #viewHome .home-continue-pill, #appBottomBar .dock-action-btn:not(.btn-stop), #examPostAnswerBar .exam-next-btn, #viewExercise .ss-submit-btn, #exerciseTutorialCard .ex-tutorial-btn.is-primary) {
@@ -3271,7 +3326,7 @@ html:root[data-theme="mitternacht"] {
 
 /* ---------- UNTERE LEISTE & AKTIVER REITER ---------- */
 
-/* Konzertsaal: Glas-Kapsel mit feinem Goldrand; aktiver Reiter wie Klavierlack/Gold-Plakette */
+/* Konzertsaal: Glas-Kapsel mit feinem Goldrand; aktiver Reiter wie die Primärknöpfe */
 :root[data-theme="konzertsaal"] {
   --capsule-fade: var(--concert-bg-bot);
 }
@@ -3288,7 +3343,7 @@ html:root[data-theme="mitternacht"] {
 :root[data-theme="konzertsaal"] #appBottomBar #bottomNav .nav-tab.active .nav-icon-pill {
   background-color: var(--btn-primary-bg);
   background-image: var(--concert-lacquer);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 206, 0.25), 0 3px 10px rgba(20, 15, 10, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 206, 0.25), 0 3px 10px rgba(110, 20, 36, 0.20);
 }
 
 :root[data-theme="konzertsaal"][data-appearance="dark"] #appBottomBar #bottomNav .nav-tab.active .nav-icon-pill {
@@ -3347,7 +3402,7 @@ html:root[data-theme="klangkosmos"] {
 
 /* ---------- ÜBUNGSBÜHNE ---------- */
 
-/* Konzertsaal: ruhiger seidiger Resonanzboden mit weich auslaufender Gold-Intarsie oben (null störende Linien) */
+/* Konzertsaal: ruhige Fläche mit weich auslaufender Gold-Intarsie oben; spielt Musik, fällt Rampenlicht darauf */
 :root[data-theme="konzertsaal"] .central-stage {
   position: relative;
   background-color: var(--surface-white);
@@ -3378,8 +3433,8 @@ html:root[data-theme="klangkosmos"] {
 
 :root[data-theme="konzertsaal"] .central-stage.stage-playing {
   background-color: var(--surface-white);
-  background-image: radial-gradient(ellipse 76% 84% at 50% 42%, rgba(232, 200, 132, 0.22) 0%, rgba(232, 200, 132, 0) 74%);
-  box-shadow: inset 0 1px 0 var(--concert-sheen), 0 0 0 1px var(--border-strong), 0 10px 28px rgba(176, 134, 56, 0.13);
+  background-image: radial-gradient(ellipse 60% 120% at 50% 0%, rgba(255, 221, 150, 0.55) 0%, rgba(255, 221, 150, 0) 72%);
+  box-shadow: 0 0 0 1px rgba(200, 150, 60, 0.60), 0 0 34px rgba(230, 170, 70, 0.36), var(--shadow-card);
 }
 
 :root[data-theme="konzertsaal"] .central-stage.stage-playing::before {
@@ -3392,8 +3447,8 @@ html:root[data-theme="klangkosmos"] {
 }
 
 :root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage.stage-playing {
-  background-image: radial-gradient(ellipse 76% 84% at 50% 42%, rgba(226, 193, 122, 0.14) 0%, rgba(226, 193, 122, 0) 74%);
-  box-shadow: inset 0 1px 0 var(--concert-sheen), 0 0 0 1px var(--border-strong), 0 10px 28px rgba(0, 0, 0, 0.52);
+  background-image: radial-gradient(ellipse 58% 130% at 50% 0%, rgba(255, 214, 140, 0.40) 0%, rgba(255, 214, 140, 0) 74%);
+  box-shadow: 0 0 0 1px rgba(244, 200, 120, 0.62), 0 0 38px rgba(255, 190, 90, 0.34), var(--shadow-card);
 }
 
 :root[data-theme="konzertsaal"] .central-stage.stage-target,
@@ -3803,7 +3858,7 @@ html:root[data-theme="klangkosmos"] {
 
 /* ---------- SCHALTER, SEGMENT-LEISTEN & REGLER ---------- */
 
-/* Konzertsaal: Klavierlack-Schalter mit Champagner-Gold-Knopf (Hell) bzw. Gold + Ebenholz (Dunkel) */
+/* Konzertsaal: Schalter in Bordeaux mit Goldknopf (Hell) bzw. in Gold (Dunkel) */
 :root[data-theme="konzertsaal"] .account-switch[aria-checked="true"] {
   background: var(--concert-switch-on-bg);
 }
@@ -3884,6 +3939,9 @@ html:root[data-theme="klangkosmos"] {
   }
   :root[data-theme="konzertsaal"] .central-stage.stage-celebrate .stage-burst-layer::before {
     display: none;
+  }
+  :root[data-theme="konzertsaal"] body::after {
+    transition: none;
   }
 }
 
@@ -4020,46 +4078,51 @@ html:root[data-theme="klangkosmos"] {
   animation: jazzNeonIgnite 1.6s steps(1, end) 0.7s both;
 }
 
-/* Szene „Konzertsaal“: schwarzer Klavierlack & feine goldene Klangringe um die Lyra */
+/* Szene „Konzertsaal“: Der Samtvorhang öffnet sich, dann trifft der Scheinwerfer den Flügel */
 [data-unlock-theme="konzertsaal"] .theme-unlock-scene {
-  background:
-    radial-gradient(circle, transparent 90px, rgba(226, 193, 122, 0.12) 90.5px, transparent 91.5px),
-    radial-gradient(ellipse 68% 72% at 50% 50%, rgba(226, 193, 122, 0.18) 0%, transparent 72%),
-    linear-gradient(180deg, #1E1A17 0%, #0E0C0B 100%);
-  box-shadow: inset 0 1px 0 rgba(242, 214, 156, 0.22);
-}
-
-[data-unlock-theme="konzertsaal"] .theme-unlock-scene::before {
-  top: 50%;
-  left: 50%;
-  width: 90px;
-  height: 90px;
-  margin: -45px 0 0 -45px;
-  border-radius: 50%;
-  border: 1px solid rgba(226, 193, 122, 0.36);
-  animation: concertUnlockRings 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  height: 168px;
+  background: linear-gradient(180deg, #1C060C 0%, #34101A 76%, #5A3017 77%, #2F160B 100%);
 }
 
 [data-unlock-theme="konzertsaal"] .theme-unlock-scene-art {
-  top: 50%;
-  left: 50%;
-  width: 58px;
-  height: 64px;
-  margin: -34px 0 0 -29px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44' fill='none' stroke='%23E2C17A' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath stroke-width='2.3' d='M14.5 38C8.5 31 6 21 9.6 13.2C11.2 9.6 9.4 6.4 6 6.6'/%3E %3Cpath stroke-width='2.3' d='M25.5 38C31.5 31 34 21 30.4 13.2C28.8 9.6 30.6 6.4 34 6.6'/%3E %3Cpath stroke-width='2.3' d='M9.4 14.2H30.6'/%3E %3Cpath stroke-width='2.5' d='M12.5 38.4H27.5'/%3E %3Cpath stroke-width='1.15' stroke-opacity='.85' d='M16.3 15.4V37.2M20 15.4V37.2M23.7 15.4V37.2'/%3E %3Ccircle cx='20' cy='14.2' r='1.5' fill='%23E2C17A' stroke='none'/%3E %3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(0 0 2px rgba(226, 193, 122, 0.65)) drop-shadow(0 0 14px rgba(226, 193, 122, 0.42));
-  animation: concertUnlockLyre 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E %3Cpath d='M34 37 L98 6 C101 4.8 103.5 7 102.5 10 L97 37 Z' fill='%23120B0A' stroke='%23F0C877' stroke-width='1.1' stroke-linejoin='round'/%3E %3Cpath d='M62 37 L84 15' stroke='%23F0C877' stroke-width='1'/%3E %3Cpath d='M14 37 H102 C107 37 108 41 107 45 L105.5 51 H14 C11.5 51 10 49.5 10 47 V41 C10 38.5 11.5 37 14 37 Z' fill='%23120B0A' stroke='%23F0C877' stroke-width='1.1' stroke-linejoin='round'/%3E %3Cpath d='M8 45 H27 V49 H8 Z' fill='%23F7EBD0'/%3E%3Cpath d='M10.5 45v2.400M13 45v2.400M17 45v2.400M19.5 45v2.400M22 45v2.4' stroke='%2315100d' stroke-width='1.1'/%3E %3Cpath d='M20 51 L22 76 M92 51 L94 76 M57 51 L58 76' stroke='%23120B0A' stroke-width='4.6'/%3E%3Cpath d='M18.3 51 L20.3 76 M90.3 51 L92.3 76' stroke='%23F0C877' stroke-width='.7'/%3E %3Cpath d='M50 51 L52 70 H62 L64 51' fill='none' stroke='%23F0C877' stroke-width='.8'/%3E %3Ccircle cx='22.2' cy='78' r='2' fill='%23F0C877'/%3E%3Ccircle cx='94.2' cy='78' r='2' fill='%23F0C877'/%3E%3Ccircle cx='58' cy='78' r='2' fill='%23F0C877'/%3E%3C/svg%3E") 50% calc(100% - 14px) / 132px 93px no-repeat;
+}
+
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 15% at 50% 91%, rgba(255, 214, 140, 0.50), transparent 74%),
+    conic-gradient(from 158deg at 50% -34%, transparent 0deg, rgba(255, 226, 165, 0.46) 22deg, transparent 44deg);
+  animation: concertUnlockSpot 1.1s ease-out 1.45s both;
+}
+
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene::before,
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene::after {
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 27%;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.42)),
+    repeating-linear-gradient(90deg, #4A0712 0, #94182C 13px, #C93A4B 19px, #94182C 27px, #4A0712 41px, #94182C 52px, #C93A4B 57px, #4A0712 74px);
+  animation: concertUnlockCurtain 1.7s cubic-bezier(0.6, 0, 0.2, 1) 0.4s both;
+}
+
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene::before {
+  left: 0;
+  border-bottom-right-radius: 60% 26%;
+  box-shadow: 3px 0 0 #E2B45C, 10px 0 22px rgba(0, 0, 0, 0.5);
+  transform-origin: 0 50%;
 }
 
 [data-unlock-theme="konzertsaal"] .theme-unlock-scene::after {
-  top: 50%;
-  left: 50%;
-  width: 136px;
-  height: 136px;
-  margin: -68px 0 0 -68px;
-  border-radius: 50%;
-  border: 1px solid rgba(226, 193, 122, 0.20);
-  animation: concertUnlockRings 2.0s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+  right: 0;
+  border-bottom-left-radius: 60% 26%;
+  box-shadow: -3px 0 0 #E2B45C, -10px 0 22px rgba(0, 0, 0, 0.5);
+  transform-origin: 100% 50%;
 }
 
 /* Szene „Analog-Studio“: gelochtes Eloxal-Chassis, das VU-Meter leuchtet auf, die Nadel schlägt aus */
@@ -4171,14 +4234,17 @@ html:root[data-theme="klangkosmos"] {
   animation: cosmosUnlockHalo 1.8s ease-out 0.45s both;
 }
 
-@keyframes concertUnlockRings {
-  0% { opacity: 0; transform: scale(0.62); }
-  100% { opacity: 1; transform: scale(1); }
+/* Zusammengeschoben liegen die Falten enger, zugezogen treffen sich beide Hälften in der Mitte */
+@keyframes concertUnlockCurtain {
+  from { transform: scaleX(1.86); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  to { transform: none; }
 }
 
-@keyframes concertUnlockLyre {
-  0% { opacity: 0; transform: translateY(8px) scale(0.92); }
-  100% { opacity: 1; transform: none; }
+@keyframes concertUnlockSpot {
+  0% { opacity: 0; }
+  30% { opacity: 0.7; }
+  42% { opacity: 0.35; }
+  100% { opacity: 1; }
 }
 
 @keyframes studioUnlockLamp {

@@ -1289,28 +1289,28 @@ const THEME_PALETTE_META = {
   },
   konzertsaal: {
     light: {
-      bg: "#F5F1EA",
-      swatches: ["#F5F1EA", "#1E1A18", "#BA9144", "#1D5645"],
-      grid: "rgba(27, 24, 22, 0.22)",
-      zeroLine: "rgba(27, 24, 22, 0.12)",
-      track1Label: "#1D5645",
-      track2Label: "#8A3822",
-      track3Label: "#1B1816",
-      wave1: "#1D5645",
-      wave2: "#BA9144",
-      wave3: "#8A3822"
+      bg: "#F7EEE1",
+      swatches: ["#F7EEE1", "#8A1A2D", "#D7A347", "#1F5A43"],
+      grid: "rgba(51, 16, 26, 0.22)",
+      zeroLine: "rgba(51, 16, 26, 0.12)",
+      track1Label: "#1F5A43",
+      track2Label: "#8E2433",
+      track3Label: "#33101A",
+      wave1: "#1F5A43",
+      wave2: "#B98528",
+      wave3: "#8E2433"
     },
     dark: {
-      bg: "#11100F",
-      swatches: ["#11100F", "#E2C17A", "#84D4B8", "#F2B29C"],
-      grid: "rgba(245, 240, 231, 0.22)",
-      zeroLine: "rgba(245, 240, 231, 0.12)",
-      track1Label: "#84D4B8",
-      track2Label: "#E6C682",
-      track3Label: "#F5F0E7",
-      wave1: "#84D4B8",
-      wave2: "#E2C17A",
-      wave3: "#F2B29C"
+      bg: "#1C070D",
+      swatches: ["#1C070D", "#B3283D", "#EFC46A", "#93DDBB"],
+      grid: "rgba(255, 241, 222, 0.22)",
+      zeroLine: "rgba(255, 241, 222, 0.12)",
+      track1Label: "#93DDBB",
+      track2Label: "#F6D488",
+      track3Label: "#FFF1DE",
+      wave1: "#93DDBB",
+      wave2: "#EFC46A",
+      wave3: "#FFB9AE"
     }
   },
   mitternacht: {

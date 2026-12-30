@@ -38,13 +38,13 @@ module.exports = (t) => {
 
   t.suite("profile");
 
-  t.test("Migrationskette: jede Startversion endet bei Schema 31, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+  t.test("Migrationskette: jede Startversion endet bei Schema 32, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const target = getLex("PROFILE_SCHEMA_VERSION");
-    assert.strictEqual(target, 31, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    assert.strictEqual(target, 32, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
     const today = sb.getLevelStatsDay();
     const problems = [];
-    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]) {
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]) {
       const label = `Start ${JSON.stringify(start)}`;
       const raw = legacyProfile(start, today);
       const before = plain(raw);
@@ -101,6 +101,12 @@ module.exports = (t) => {
       for (const [unlockedAt, kept] of [[1700000000000, ["title-grandmaster"]], [0, undefined]]) {
         const { achievements } = sb.migrateUserProfileSchema({ schemaVersion: start, achievements: { unlocked: { "solved-1000": unlockedAt } } });
         assert.deepEqual(achievements.keptTitles && [...achievements.keptTitles], v < 18 ? kept : undefined);
+      }
+      // Schritt 31→32: „Konzertsaal“ bleibt, wer ihn mit 5 Meilensteinen schon hat
+      for (const [n, kept] of [[4, undefined], [5, ["konzertsaal"]]]) {
+        const unlocked = Object.fromEntries(Array.from({ length: n }, (_, i) => [`m${i}`, 1700000000000]));
+        const { achievements } = sb.migrateUserProfileSchema({ schemaVersion: start, achievements: { unlocked } });
+        assert.deepEqual(achievements.keptThemes && [...achievements.keptThemes], v < 32 ? kept : undefined);
       }
       // Schritt 30→31: noch keine Pause begrüßt
       const greeted = sb.migrateUserProfileSchema({ schemaVersion: start, achievements: { stats: { solvedCount: 3 } } }).achievements.stats;
