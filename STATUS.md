@@ -10,15 +10,15 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 30.12.2026 | Claude 1 | Karte „Für deine Stunde“: Nach einer Hausaufgabe mit Umfang zeigt der Rückblick, was auf Anhieb gelang und was noch knifflig ist. Auf Wunsch bleibt sie auf der Startseite. In allen 21 Sprachen. | [228](https://github.com/jbkstr/lauscher/pull/228) |
 | 30.12.2026 | Claude 1 | Hausaufgaben: Beim Teilen lassen sich Umfang („10 Aufgaben“, „5 Min.“) und ein kurzer Hinweis mitgeben. Beim ersten Öffnen kommt die Aufgabe gleich nach der Sprachwahl, die übrige Einführung beim nächsten Start. In allen 21 Sprachen. | [227](https://github.com/jbkstr/lauscher/pull/227) |
 | 30.12.2026 | Claude 1 | Lernpfade ergänzt, alles freiwillig: „Songs nach Gehör“ mit vier Artikeln samt Aufgabe am eigenen Lied, „Chorsänger-Fit“ mit Violin- und Bassschlüssel und „Vom Blatt singen“ (Stufe 1 bis 3). | [226](https://github.com/jbkstr/lauscher/pull/226) |
 | 30.12.2026 | Codex | App-Icon A3b auf Salbeigrün für Web, PWA, iOS und Android samt Store-Dateien. | [225](https://github.com/jbkstr/lauscher/pull/225) |
 | 30.12.2026 | Claude 1 | Texte zu „Auswahl“ und „Nur diese beiden üben“ in allen 19 Zielsprachen, lange japanische Namen zerbrechen auf den Kacheln nicht mehr. | [224](https://github.com/jbkstr/lauscher/pull/224) |
-| 30.12.2026 | Claude 2 | Nur selbst gewählte Antworten üben: Pille „Auswahl“ in 24 Hörübungen (`js/answer-selection.js`) und „Nur diese beiden üben“ nach einem Fehler. | [223](https://github.com/jbkstr/lauscher/pull/223) |
 
 ## Gerade in Arbeit
 
-- **Karte „Für deine Stunde“** (Claude 1, Zweig `claude/project-thread-fo1dv8`): Nach einer Hausaufgabe mit Umfang zeigt der Rückblick Trefferzahl und „Noch knifflig“, auf Wunsch bleibt die Karte auf der Startseite. Fertig in Deutsch und Englisch samt Logiktests. Es fehlen die Durchsicht durch den Nutzer und die 19 Zielsprachen.
+Derzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
@@ -40,7 +40,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
-- [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte und Teilen-Fenster mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 
