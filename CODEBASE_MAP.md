@@ -2,10 +2,10 @@
 
 Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht von Hand bearbeiten** – neu erzeugen mit `python3 scripts/build-map.py` (läuft bei `scripts/finish.py` automatisch mit).
 
-## `css/tokens-themes.css` (1461 Zeilen)
+## `css/tokens-themes.css` (1453 Zeilen)
 
 - `L1–400` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
-- `L401–1461` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
+- `L401–1453` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
 ## `css/base-nav-views.css` (1894 Zeilen)
 
@@ -53,14 +53,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4083–5209` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
 - `L5210–5967` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
-## `css/tutorials-notation-themes.css` (4307 Zeilen)
+## `css/tutorials-notation-themes.css` (4092 Zeilen)
 
 - `L2–1618` VORMACHEN-DEMO / INTERAKTIVES ÜBUNGS-TUTORIAL
 - `L1619–2050` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
 - `L2051–2439` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
 - `L2440–2746` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
 - `L2747–3013` SIGNATURE-THEME (5 MEILENSTEINE): MITTERNACHTS-JAZZ
-- `L3014–4307` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
+- `L3014–4092` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
 ## `css/input-landscape-tools.css` (6597 Zeilen)
 
@@ -77,14 +77,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L6051–6341` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L6342–6597` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (8134 Zeilen)
+## `css/account-categories-hubs.css` (8148 Zeilen)
 
-- `L2–2514` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
-- `L2515–3588` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
-- `L3589–4662` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
-- `L4663–5145` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L5146–6864` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L6865–8134` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L2–2528` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
+- `L2529–3602` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
+- `L3603–4676` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
+- `L4677–5159` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+- `L5160–6878` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L6879–8148` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/tablature.css` (935 Zeilen)
 
@@ -138,9 +138,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/themes-mascot.js`** (1763 Z.): `loadMascotMetalBundle` (L94), `loadMascotMetalHdBundle` (L145), `loadMascotHdBundle` (L174), `pickNextMascotVariantIndex` (L224), `startMascotAmbientRotation` (L374), `renderSplashMascotInto` (L414), `pickReadableInk` (L811)
 - **`js/hearing-comparison-plan.js`** (107 Z.): `isHearingComparisonTopic` (L33), `getHearingComparisonTopicSpec` (L37), `isHearingComparisonVariant` (L41), `isHearingComparisonPlan` (L46), `createHearingComparisonPlan` (L58), `getHearingComparisonTask` (L74), `evaluateHearingComparison` (L98)
 - **`js/hearing-comparison-storage.js`** (145 Z.): `isHearingComparisonDay` (L6), `sanitizeHearingComparisonRun` (L11), `isHearingComparisonPair` (L19), `sanitizeHearingComparisons` (L26), `getHearingComparisonStatus` (L42), `formatHearingComparisonDay` (L49), `beginHearingComparisonAttempt` (L62)
-- **`js/catalogs.js`** (3745 Z.): `startsExerciseSilently` (L643), `getExerciseModeSpec` (L648), `registerExerciseMode` (L689), `getExerciseModeHandlers` (L716), `getExerciseModeHandler` (L726), `getExerciseModeLevelLabel` (L740), `getExerciseModeLevelSettingKey` (L782)
+- **`js/catalogs.js`** (3754 Z.): `startsExerciseSilently` (L643), `getExerciseModeSpec` (L648), `registerExerciseMode` (L689), `getExerciseModeHandlers` (L716), `getExerciseModeHandler` (L726), `getExerciseModeLevelLabel` (L740), `getExerciseModeLevelSettingKey` (L782)
 - **`js/instrument-mix.js`** (243 Z.): `rotationNoteGain` (L72), `saveInstrumentMix` (L149), `syncInstrumentMixControls` (L155), `applyInstrumentMixFromProfile` (L168), `loadNextRotationStem` (L198), `pickRotationStem` (L211), `applyPlaybackMixer` (L241)
-- **`js/achievements.js`** (1819 Z.): `pickAchievementLang` (L649), `playBonusThemeJingle` (L951), `openBonusThemeUnlockModal` (L962), `applyRevealedBonusTheme` (L990), `initBonusThemeUnlockModal` (L1001), `evaluateAchievementUnlocks` (L1022), `syncRetroactiveAchievements` (L1154)
+- **`js/achievements.js`** (1856 Z.): `pickAchievementLang` (L662), `playBonusThemeJingle` (L980), `openBonusThemeUnlockModal` (L991), `applyRevealedBonusTheme` (L1019), `initBonusThemeUnlockModal` (L1030), `evaluateAchievementUnlocks` (L1051), `syncRetroactiveAchievements` (L1183)
 - **`js/practice-stats.js`** (312 Z.): `getPracticeStatsChoice` (L35), `savePracticeStatsChange` (L187), `renderPracticeStatsSettings` (L225), `renderWelcomeStatsStep` (L235), `renderPracticeStatsNotice` (L254), `openPracticeStatsSettings` (L275), `initPracticeStats` (L284)
 - **`js/tuner-dsp.js`** (959 Z.): `tunerNoteToMidi` (L293), `tunerMidiToFreq` (L300), `tunerFreqToMidiFloat` (L304), `tunerRmsToDb` (L308), `getTunerDspProfile` (L312), `getTunerTranspositionSemis` (L317), `getTunerRailsbackOffset` (L325)
 - **`js/state.js`** (1947 Z.): `syncColorVisionSettingsRow` (L956), `applyThemeAndAppearance` (L968), `syncLanguageControls` (L1114), `syncAutoNextControls` (L1300), `syncAnswerSoundToggleUI` (L1339), `applyPracticeProgressToSettings` (L1421), `switchMixerTab` (L1504)

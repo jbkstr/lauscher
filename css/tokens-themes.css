@@ -695,63 +695,62 @@
   --concert-switch-on-knob: #F3D99E;
 }
 
-/* Bonus-Theme (Hell – Tageslicht-Regie): Analog-Studio „Taktile Studio-Konsole“
-   Eloxiertes Aluminium, gefräste Modul-Frontplatten, eingelassene Displays,
-   mechanische Tastenkappen und runde Hardware-LED-Punkte (Braun / Studer / TE). */
+/* Bonus-Theme (Hell): Analog-Studio „Gebürstetes Metall“
+   Silbriges, fein gebürstetes Aluminium mit weichem Lichtschimmer, Graphit-Taster, ruhige Flächen ohne Leuchtpunkte. */
 :root[data-theme="analogstudio"] {
-  --bg-base: #E3E1DB;
-  --surface-white: #F4F3EE;
+  --bg-base: #D9DBDC;
+  --surface-white: #FBFBFA;
   --surface-card: var(--surface-white);
-  --surface-warm: #DBD9D2;
+  --surface-warm: #EEEFEF;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #D2CFC7;
+  --surface-hover: #E1E3E4;
 
   /* Oszilloskop-Grün, Signal-Orange & Patch-Stahlblau */
-  --sage: #B3DACB;
-  --sage-soft: #E2F1EB;
-  --sage-strong: #165C47;
+  --sage: #C3DAD3;
+  --sage-soft: #E8F2EF;
+  --sage-strong: #235949;
 
-  --peach: #F2C0A2;
-  --peach-soft: #FCEBE0;
-  --peach-strong: #94360C;
+  --peach: #EACFBF;
+  --peach-soft: #F8EEE8;
+  --peach-strong: #87401F;
 
-  --lilac: #BCCDE0;
-  --lilac-soft: #E5EDF6;
-  --lilac-strong: #254C73;
+  --lilac: #CAD5E0;
+  --lilac-soft: #ECF1F6;
+  --lilac-strong: #34506C;
 
-  --icon-ink: #181A1D;
-  --raccoon-dark: #1E2024;
-  --raccoon-mid: #4A4E55;
-  --raccoon-muted: #50545C; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(27, 29, 32, 0.12);
-  --border-strong: rgba(27, 29, 32, 0.24);
+  --icon-ink: #1F2226;
+  --raccoon-dark: #1F2226;
+  --raccoon-mid: #42474E;
+  --raccoon-muted: #4C5259; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(31, 34, 38, 0.12);
+  --border-strong: rgba(31, 34, 38, 0.24);
   --tint-subtle: rgba(27, 29, 32, 0.07);
   --tint-subtle-soft: rgba(27, 29, 32, 0.045);
 
-  --btn-primary-bg: #C64814;
-  --btn-primary-fg: #FFFFFF;
+  --btn-primary-bg: #2E3339;
+  --btn-primary-fg: #F8F5EE;
   --on-strong-accent: #FFFFFF;
-  --dot-idle-bg: #C5C2BA;
-  --piano-white-active-bg: #F9F8F5;
+  --dot-idle-bg: #BFC3C6;
+  --piano-white-active-bg: #FBFBFA;
   --piano-white-active-ink: #1E2024;
   --piano-black-bg-top: #32353A;
   --piano-black-bg-bottom: #16181A;
   --piano-black-border: #0C0D0E;
   --piano-black-solfege-bg: #F4F3EE;
   --piano-black-solfege-ink: #1E2024;
-  --key-wrong-bg: #F5CBB6;
+  --key-wrong-bg: #F1CDBC;
   --key-wrong-ink: #1E2024;
   --backdrop-scrim: rgba(22, 24, 26, 0.46);
 
   --status-ok: #248263;
-  --status-warn: #B46F17;
+  --status-warn: #A5630F;
   --status-err: #BF3E26;
   --status-ok-text: #155A45;
   --status-warn-text: #7E4505;
   --status-err-text: #9C2C19;
 
-  --radius-sm: 5px;
-  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
   --radius-lg: 12px;
   --shadow-card: 0 1px 2px rgba(27, 29, 32, 0.07), 0 5px 12px rgba(27, 29, 32, 0.05);
   --shadow-float: 0 14px 32px rgba(22, 24, 26, 0.18);
@@ -759,23 +758,20 @@
   --tactile-edge-solid: rgba(22, 24, 26, 0.30);
 
   /* Analog-Studio-Signatur */
-  --studio-signal: #D8531C;
-  --studio-btn-edge: #8F3009;
-  --studio-led-green: #22B873;
-  --studio-led-amber: #EA6428;
-  --studio-led-blue: #3A76B5;
-  --studio-led-off: #B9B6AE;
-  --studio-nav-active-bg: #22252A;
-  --studio-nav-active-fg: #F4F3EE;
-  --studio-display-bg: #F8F3E4;
-  --studio-display-lit: #FBECC9;
+  --studio-signal: #5F6870;
+  --studio-btn-edge: #121416;
+  --studio-led-green: #2F8A6B;
+  --studio-led-blue: #3F6C97;
+  --studio-nav-active-bg: #2E3339;
+  --studio-nav-active-fg: #F8F5EE;
+  --studio-display-bg: #FBFBF9;
   --studio-display-inset: inset 0 2px 6px rgba(27, 29, 32, 0.11), inset 0 0 0 1px rgba(27, 29, 32, 0.16), 0 1px 0 rgba(255, 255, 255, 0.85);
   --studio-module-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 0 0 1px rgba(27, 29, 32, 0.10), 0 2px 0 rgba(27, 29, 32, 0.08), 0 5px 12px rgba(27, 29, 32, 0.05);
   --studio-keycap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 0 0 1px rgba(27, 29, 32, 0.13), 0 2.5px 0 rgba(27, 29, 32, 0.18);
   --studio-keycap-active: inset 0 1px 2px rgba(27, 29, 32, 0.12), 0 0 0 1px rgba(27, 29, 32, 0.16), 0 0.5px 0 rgba(27, 29, 32, 0.22);
-  --studio-chassis-dot: rgba(27, 29, 32, 0.085);
-  --studio-tick: rgba(27, 29, 32, 0.22);
-  --studio-note-bg: #EFECE3;
+  --studio-note-bg: #F6F6F3;
+  --studio-btn-face: linear-gradient(180deg, #3D434A 0%, #282C31 100%);
+  --studio-lamp: #CDB98F;
 }
 
 /* Mitternachts-Jazz & Klangkosmos sind reine Nacht-Themes – ihre Tokens stehen im Dark-Block */
@@ -1046,44 +1042,43 @@
   color-scheme: dark;
 }
 
-/* Bonus-Theme (Dunkel – Nacht-Mix): Analog-Studio „Taktile Studio-Konsole“
-   Mattschwarzes Rack-Graphit, gefräste Module, eingelassenes VU-/Oszilloskop-Display,
-   Signal-Orange als Master-Transport, Oszilloskop-Grün & Monitor-Blau. */
+/* Bonus-Theme (Dunkel): Analog-Studio „Gebürstetes Metall“
+   Gebürsteter Graphit mit elfenbeinfarbenen Tastern; warmes Licht nur auf der Bühne, solange Musik spielt. */
 :root[data-theme="analogstudio"][data-appearance="dark"] {
-  --bg-base: #111214;
+  --bg-base: #23262A;
   --surface-white: #1B1D20;
   --surface-card: var(--surface-white);
-  --surface-warm: #24272B;
+  --surface-warm: #272A2E;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #2E3237;
+  --surface-hover: #33373C;
 
   /* LED-Grün, Signal-Orange & Patch-Blau */
-  --sage: #1B493C;
-  --sage-soft: #132E27;
-  --sage-strong: #62D8A8;
+  --sage: #28483F;
+  --sage-soft: #1C312B;
+  --sage-strong: #9AD6C0;
 
-  --peach: #663116;
-  --peach-soft: #361E11;
-  --peach-strong: #FF9E64;
+  --peach: #5E3A28;
+  --peach-soft: #38261D;
+  --peach-strong: #EDB799;
 
-  --lilac: #223A54;
-  --lilac-soft: #162538;
-  --lilac-strong: #90B9E6;
+  --lilac: #33475C;
+  --lilac-soft: #212D3A;
+  --lilac-strong: #B1CBE6;
 
-  --icon-ink: #F3F2EE;
-  --raccoon-dark: #EEEDE9;
-  --raccoon-mid: #B8B8B3;
-  --raccoon-muted: #9E9F9A; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(238, 237, 233, 0.09);
-  --border-strong: rgba(238, 237, 233, 0.20);
+  --icon-ink: #F1F1EE;
+  --raccoon-dark: #F1F1EE;
+  --raccoon-mid: #CDD0D3;
+  --raccoon-muted: #B4B8BC; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(235, 240, 245, 0.10);
+  --border-strong: rgba(235, 240, 245, 0.22);
   --tint-subtle: rgba(238, 237, 233, 0.07);
   --tint-subtle-soft: rgba(238, 237, 233, 0.045);
-  --btn-primary-bg: #F07630;
-  --btn-primary-fg: #140A05;
-  --on-strong-accent: #111214;
+  --btn-primary-bg: #E4DFD2;
+  --btn-primary-fg: #1B1D20;
+  --on-strong-accent: #15171A;
   --mute-bg: #3A1D17;
   --mute-border: rgba(242, 130, 106, 0.42);
-  --dot-idle-bg: #34373B;
+  --dot-idle-bg: #454A50;
 
   --piano-white-active-bg: #E8E7E2;
   --piano-white-active-ink: #111214;
@@ -1105,32 +1100,29 @@
   --status-warn-text: var(--status-warn);
   --status-err-text: var(--status-err);
 
-  --radius-sm: 5px;
-  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
   --radius-lg: 12px;
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 20px rgba(0, 0, 0, 0.44);
   --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.66);
   --tactile-edge: rgba(0, 0, 0, 0.55);
   --tactile-edge-solid: rgba(0, 0, 0, 0.72);
 
-  --studio-signal: #F07630;
-  --studio-btn-edge: #9A4110;
-  --studio-led-green: #43E59D;
-  --studio-led-amber: #FF8742;
-  --studio-led-blue: #78B6F6;
-  --studio-led-off: #3A3D43;
-  --studio-nav-active-bg: #2C3036;
-  --studio-nav-active-fg: #F5F4F0;
-  --studio-display-bg: #121417;
-  --studio-display-lit: #241D12;
+  --studio-signal: #C9C3B4;
+  --studio-btn-edge: #7D786C;
+  --studio-led-green: #6FC7A6;
+  --studio-led-blue: #8DB4DB;
+  --studio-nav-active-bg: #E4DFD2;
+  --studio-nav-active-fg: #1B1D20;
+  --studio-display-bg: #17191B;
   --studio-display-inset: inset 0 2px 7px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.06);
-  --studio-module-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.62), 0 2px 0 rgba(0, 0, 0, 0.48), 0 8px 18px rgba(0, 0, 0, 0.35);
+  --studio-module-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 0 0 1px rgba(0, 0, 0, 0.36), 0 8px 20px rgba(0, 0, 0, 0.26);
   --studio-keycap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.60), 0 2.5px 0 rgba(0, 0, 0, 0.72);
   --studio-keycap-active: inset 0 1px 3px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(0, 0, 0, 0.70), 0 0.5px 0 rgba(0, 0, 0, 0.80);
-  --studio-chassis-dot: rgba(255, 255, 255, 0.055);
-  --studio-tick: rgba(238, 237, 233, 0.20);
-  --studio-note-bg: #131518;
+  --studio-note-bg: #17191C;
   color-scheme: dark;
+  --studio-btn-face: linear-gradient(180deg, #F3EFE4 0%, #D3CDBE 100%);
+  --studio-lamp: rgba(236, 214, 170, 0.40);
 }
 
 /* Bonus-Theme (Signature-Nacht): Klangkosmos – Tiefraum-Violett, Sternenfeld & Polarlicht

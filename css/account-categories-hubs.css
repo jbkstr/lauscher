@@ -1505,6 +1505,20 @@ button.account-row:focus-visible {
   color: var(--raccoon-muted);
 }
 
+/* Zweite Zeile unter Name und Stand, bündig mit dem Namen */
+.ach-bonus-item:has(.ach-bonus-hint) {
+  flex-wrap: wrap;
+}
+
+.ach-bonus-hint {
+  flex-basis: 100%;
+  margin-top: -0.35rem;
+  padding-inline-start: calc(8px + 0.6rem);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--raccoon-muted);
+}
+
 .ach-bonus-item.is-unlocked {
   color: var(--raccoon-dark);
 }

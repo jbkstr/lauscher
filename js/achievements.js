@@ -26,6 +26,7 @@ const ACHIEVEMENT_TOOL_VIEWS = new Set([
 ]);
 
 const ACHIEVEMENT_INTERVAL_MODES = ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"];
+const ACHIEVEMENT_BAND_MIX_MODES = ["prod-eq-mix", "prod-balance", "prod-reverb", "prod-comp"];
 const ACHIEVEMENT_TRITONE_LEVELS = ["5", "13"]; // „Alle Intervalle“ und „Bis zur Oktave mit Tritonus“
 
 // Höchste Stufen für „Gipfelstürmer“, wo die Übung mehrere Reihen hat. Sonst gilt die letzte Stufe der Registry.
@@ -39,6 +40,9 @@ const ACHIEVEMENT_LASTING_STAGE = 3; // Auffrischung nach der 90-Tage-Pause best
 
 // Jedes Bonus-Theme hat ein eigenes Bühnenbild (css/tutorials-notation-themes.css), eine Kurzbeschreibung und
 // eine kleine Erkennungsmelodie für den Freischalt-Moment: [Startzeit s, Töne, Dauer s].
+// Mit milestones zählen nur diese Meilensteine, sonst alle. requiredCount nennt, wie viele davon es braucht.
+const ACHIEVEMENT_PRODUCTION_IDS = ["prod-studio-ear", "soundstage-ear", "soundstage-architect", "studio-mix-console", "studio-mix-complete"];
+
 const ACHIEVEMENT_BONUS_THEMES = [
   {
     id: "mitternacht",
@@ -63,18 +67,20 @@ const ACHIEVEMENT_BONUS_THEMES = [
   },
   {
     id: "analogstudio",
-    requiredCount: 20,
+    requiredCount: 3,
+    milestones: ACHIEVEMENT_PRODUCTION_IDS,
     nameKey: "themeStudio",
     taglineKey: "taglineStudio",
     jingle: [
-      [0, ["F3", "A3", "C4", "E4", "G4"], 0.55],
-      [0.44, ["G3", "B3", "E4", "F4", "A4"], 0.55],
-      [0.88, ["C3", "G3", "D4", "E4", "B4"], 2.0]
+      // Je Akkord rastet der Regler im Freischalt-Fenster einmal weiter (@keyframes studioUnlockKnob)
+      [0.36, ["F3", "A3", "C4", "E4", "G4"], 0.55],
+      [0.80, ["G3", "B3", "E4", "F4", "A4"], 0.55],
+      [1.24, ["C3", "G3", "D4", "E4", "B4"], 2.0]
     ]
   },
   {
     id: "klangkosmos",
-    requiredCount: 32,
+    requiredCount: 25,
     nameKey: "themeCosmos",
     taglineKey: "taglineCosmos",
     jingle: [
@@ -212,7 +218,7 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => stats.usedListenOnly ? 1 : 0
   },
 
-  // ===== 2. GEHÖR & HARMONIE (20) =====
+  // ===== 2. GEHÖR & HARMONIE (21) =====
   {
     id: "mastered-first",
     group: "music",
@@ -351,7 +357,14 @@ const ACHIEVEMENTS_CATALOG = [
     group: "music",
     icon: "sliders",
     target: 2,
-    getValue: (_stats, levels) => countMasteredModes(levels, ["prod-eq-mix", "prod-balance", "prod-reverb", "prod-comp"])
+    getValue: (_stats, levels) => Math.min(2, countMasteredModes(levels, ACHIEVEMENT_BAND_MIX_MODES))
+  },
+  {
+    id: "studio-mix-complete",
+    group: "music",
+    icon: "knob",
+    target: 4,
+    getValue: (_stats, levels) => countMasteredModes(levels, ACHIEVEMENT_BAND_MIX_MODES)
   },
   {
     id: "peak-challenge",
@@ -907,24 +920,40 @@ function getUnlockedAchievementCount() {
   return getUnlockedAchievementIds().length;
 }
 
-function isBonusThemeUnlocked(themeDef, count = getUnlockedAchievementCount()) {
+/** So viele Meilensteine zählen für dieses Bonus-Theme, auf Wunsch ohne die gerade erst erreichten. */
+function getBonusThemeCount(themeDef, withoutIds = []) {
+  return getUnlockedAchievementIds()
+    .filter(id => !withoutIds.includes(id) && (!themeDef.milestones || themeDef.milestones.includes(id))).length;
+}
+
+function isBonusThemeUnlocked(themeDef, count = getBonusThemeCount(themeDef)) {
   return count >= themeDef.requiredCount || Boolean(ensureProfileAchievements().keptThemes?.includes(themeDef.id));
+}
+
+/** „Ab 10 Meilensteinen“ oder bei Themes mit eigenen Meilensteinen der Stand: „1/3 Produktions-Meilensteine“ */
+function getBonusThemeLockText(themeDef) {
+  return themeDef.milestones
+    ? formatAchievementUI("lockAtProduction", { done: getBonusThemeCount(themeDef), n: themeDef.requiredCount })
+    : formatAchievementUI("lockAt", { n: themeDef.requiredCount });
 }
 
 function getBonusThemeLockInfo(themeId) {
   const def = ACHIEVEMENT_BONUS_THEMES.find(t => t.id === themeId);
   if (!def) {
-    return { isBonus: false, unlocked: true, requiredCount: 0, currentCount: 0, remaining: 0, label: "" };
+    return { isBonus: false, unlocked: true, requiredCount: 0, currentCount: 0, remaining: 0, label: "", lockText: "", needMoreText: "" };
   }
-  const currentCount = getUnlockedAchievementCount();
+  const currentCount = getBonusThemeCount(def);
   const unlocked = isBonusThemeUnlocked(def, currentCount);
+  const remaining = Math.max(0, def.requiredCount - currentCount);
   return {
     isBonus: true,
     unlocked,
     requiredCount: def.requiredCount,
     currentCount,
-    remaining: Math.max(0, def.requiredCount - currentCount),
-    label: formatAchievementUI(def.nameKey)
+    remaining,
+    label: formatAchievementUI(def.nameKey),
+    lockText: getBonusThemeLockText(def),
+    needMoreText: formatAchievementUI(def.milestones ? "lockNeedMoreProduction" : "lockNeedMore", { n: remaining })
   };
 }
 
@@ -976,7 +1005,7 @@ function openBonusThemeUnlockModal(themeDef) {
   setText("themeUnlockTag", formatAchievementUI("unlockTitle"));
   setText("themeUnlockName", formatAchievementUI(themeDef.nameKey));
   setText("themeUnlockTagline", formatAchievementUI(themeDef.taglineKey));
-  setText("themeUnlockEarned", formatAchievementUI("unlockEarned", { n: themeDef.requiredCount }));
+  setText("themeUnlockEarned", formatAchievementUI(themeDef.milestones ? "unlockEarnedProduction" : "unlockEarned", { n: themeDef.requiredCount }));
   setText("themeUnlockApplyBtn", formatAchievementUI("unlockApply"));
   setText("themeUnlockLaterBtn", formatAchievementUI("unlockLater"));
   const isActive = state.settings?.theme === themeDef.id;
@@ -1212,9 +1241,12 @@ function syncRetroactiveAchievements(options = {}) {
   return newlyUnlocked;
 }
 
-function getNewlyUnlockedBonusTheme(prevCount) {
-  const count = getUnlockedAchievementCount();
-  return ACHIEVEMENT_BONUS_THEMES.find(t => !isBonusThemeUnlocked(t, prevCount) && count >= t.requiredCount) || null;
+/** Bonus-Themes, die gerade durch diese Meilensteine dazugekommen sind, das mit eigenen Meilensteinen zuerst */
+function getNewlyUnlockedBonusThemes(newlyUnlocked) {
+  const newIds = newlyUnlocked.map(item => item.id);
+  return ACHIEVEMENT_BONUS_THEMES
+    .filter(t => isBonusThemeUnlocked(t) && !isBonusThemeUnlocked(t, getBonusThemeCount(t, newIds)))
+    .sort((a, b) => Number(Boolean(b.milestones)) - Number(Boolean(a.milestones)));
 }
 
 /** Ein Hinweis für alle neuen Meilensteine. Nennt die Bühne gerade eine sichere Stufe, kommt er danach. */
@@ -1231,7 +1263,6 @@ function recordAchievementEvent(event) {
   if (!event || typeof event !== "object" || !state?.profile) return [];
   const data = ensureProfileAchievements();
   const stats = data.stats;
-  const prevCount = getUnlockedAchievementCount();
   let dirty = false;
   if (["exercise-solved", "exam-completed", "warmup-finished", "listening-session"].includes(event.type)) noteReminderPracticeToday();
 
@@ -1368,13 +1399,14 @@ function recordAchievementEvent(event) {
   }
 
   if (newlyUnlocked.length > 0) {
-    const newTheme = getNewlyUnlockedBonusTheme(prevCount);
+    const [newTheme, ...moreThemes] = getNewlyUnlockedBonusThemes(newlyUnlocked);
     if (newTheme && typeof applyThemeAndAppearance === "function") applyThemeAndAppearance();
     if (newTheme && state.profile.showAchievements !== false
-        && !collectRoundEndMilestones([`${formatAchievementUI("bonusToast")} ${formatAchievementUI(newTheme.nameKey)}`])) {
+        && !collectRoundEndMilestones([newTheme, ...moreThemes].map(t => `${formatAchievementUI("bonusToast")} ${formatAchievementUI(t.nameKey)}`))) {
       // Das Bonusfenster würde den Antwort-Timer vor der Wahl zum Tagesabschluss stoppen.
       if (state.currentExercise?.isSolved && shouldOfferPathDayEnd()) showBonusThemeUnlockToast(newTheme);
       else scheduleBonusThemeUnlockReveal(newTheme);
+      moreThemes.forEach(showBonusThemeUnlockToast);
     } else {
       showNewAchievementsToast(newlyUnlocked);
     }
@@ -1410,6 +1442,7 @@ function buildAchievementIconSVG(iconKey) {
     prism: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12,4.2 20.2,18.5 3.8,18.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="12" y1="4.2" x2="12" y2="18.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
     melody: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="16.8" r="2.3" fill="currentColor"/><circle cx="13" cy="14.2" r="2.3" fill="currentColor"/><circle cx="18.5" cy="9.5" r="2.1" fill="currentColor"/><path d="M8.6 16.2V8.2l11.6-2.8V9.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     stairs: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 18.5h4.5v-4.2h4.5V10h4.5V5.8h2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    knob: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="5.6" stroke="currentColor" stroke-width="2"/><path d="M12 13l3-4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M4.2 17.5h.01M3.4 12h.01M6 6.6h.01M12 4h.01M18 6.6h.01M20.6 12h.01M19.8 17.5h.01" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>`,
     sliders: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="6.5" y1="5" x2="6.5" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="17.5" y1="5" x2="17.5" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="6.5" cy="14.5" r="2.2" fill="currentColor"/><circle cx="12" cy="9" r="2.2" fill="currentColor"/><circle cx="17.5" cy="13" r="2.2" fill="currentColor"/></svg>`,
     headphones: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 13a7.8 7.8 0 0 1 15.6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="13" width="3.8" height="6.2" rx="1.8" stroke="currentColor" stroke-width="1.9"/><rect x="16.7" y="13" width="3.8" height="6.2" rx="1.8" stroke="currentColor" stroke-width="1.9"/></svg>`,
     soundstage: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5a8.5 8.5 0 0 1 17 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M7.2 17.5a4.8 4.8 0 0 1 9.6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.8" fill="currentColor"/><circle cx="7.4" cy="11" r="1.5" fill="currentColor"/><circle cx="16.8" cy="11.4" r="1.5" fill="currentColor"/></svg>`,
@@ -1587,13 +1620,14 @@ function renderSpaceAchievementsCard() {
   bodyEl.classList.remove("hidden");
 
   // Nächstes Bonus-Theme (oder alle freigeschaltet → Gesamtfortschritt)
-  const nextTheme = ACHIEVEMENT_BONUS_THEMES.find(t => !isBonusThemeUnlocked(t, unlockedCount)) || null;
+  const lockedThemes = ACHIEVEMENT_BONUS_THEMES.filter(t => !isBonusThemeUnlocked(t));
+  const nextTheme = lockedThemes.find(t => !t.milestones) || lockedThemes[0] || null;
   const nextTitle = nextTheme ? formatAchievementUI(nextTheme.nameKey) : formatAchievementUI("allThemesTitle");
   const nextSub = nextTheme
-    ? formatAchievementUI("nextThemeSub", { n: nextTheme.requiredCount - unlockedCount })
+    ? (nextTheme.milestones ? getBonusThemeLockText(nextTheme) : formatAchievementUI("nextThemeSub", { n: nextTheme.requiredCount - unlockedCount }))
     : `${unlockedCount} / ${totalCount}`;
   const nextPct = nextTheme
-    ? Math.round((unlockedCount / nextTheme.requiredCount) * 100)
+    ? Math.round((getBonusThemeCount(nextTheme) / nextTheme.requiredCount) * 100)
     : (totalCount > 0 ? Math.round((unlockedCount / totalCount) * 100) : 0);
 
   // Die drei zuletzt freigeschalteten Meilensteine
@@ -1643,20 +1677,24 @@ function renderSpaceAchievementsCollection() {
   const hostEl = document.getElementById("spaceAchievementsCollection");
   if (!hostEl || !state?.profile) return;
   const data = ensureProfileAchievements();
-  const unlockedCount = getUnlockedAchievementCount();
 
   // Bonus-Themes als ruhige Liste
   const bonusRowsHtml = ACHIEVEMENT_BONUS_THEMES.map(themeDef => {
-    const unlocked = isBonusThemeUnlocked(themeDef, unlockedCount);
+    const unlocked = isBonusThemeUnlocked(themeDef);
     const name = formatAchievementUI(themeDef.nameKey);
     const meta = unlocked
       ? formatAchievementUI("unlockedWord")
-      : formatAchievementUI("lockAt", { n: themeDef.requiredCount });
+      : getBonusThemeLockText(themeDef);
+    // Welche Meilensteine zählen, solange das Theme noch zu ist
+    const hint = !unlocked && themeDef.milestones
+      ? themeDef.milestones.map(id => `${data.unlocked[id] ? "✓\u00A0" : ""}${getLocalizedAchievementCopy(id).title}`).join("\u00A0· ")
+      : "";
     return `
       <li class="ach-bonus-item ${unlocked ? "is-unlocked" : ""}">
         <span class="ach-bonus-dot" aria-hidden="true"></span>
         <span class="ach-bonus-name">${escapeHtml(name)}</span>
         <span class="ach-bonus-meta">${escapeHtml(meta)}</span>
+        ${hint ? `<span class="ach-bonus-hint">${escapeHtml(hint)}</span>` : ""}
       </li>
     `;
   }).join("");
@@ -1799,11 +1837,10 @@ function renderSpaceAchievementsCollection() {
 function initAchievementsSystem() {
   if (!state?.profile) return;
   // Schon Geschafftes zählt nach einem Update sofort (z. B. Stufen, die bereits sicher sind)
-  const prevCount = getUnlockedAchievementCount();
   const newlyUnlocked = syncRetroactiveAchievements({ save: true });
-  const newTheme = getNewlyUnlockedBonusTheme(prevCount);
+  const newThemes = getNewlyUnlockedBonusThemes(newlyUnlocked);
   showNewAchievementsToast(newlyUnlocked);
-  if (newTheme && state.profile.showAchievements !== false) showBonusThemeUnlockToast(newTheme);
+  if (state.profile.showAchievements !== false) newThemes.forEach(showBonusThemeUnlockToast);
 
   const achSwitch = document.getElementById("spaceAchievementsSwitch");
   if (achSwitch && achSwitch.dataset.achBound !== "1") {
