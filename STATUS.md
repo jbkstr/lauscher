@@ -20,7 +20,7 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+Codex · `codex/lauschebaer-gitarrenrueckseite` · Bei `metal_thinking_08` zeigt die Gitarre in Kleinbild und HD jetzt die Rückseite. Freigabe für den PR offen.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
