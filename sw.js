@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-b9c624490d7a";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-b855ab13fcb9";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -167,21 +167,23 @@ const PRECACHE_URLS = [
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2",
   "./css/fonts/LauscherSans/LauscherSans-Regular.woff2",
   "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2",
-  "./icons/apple-touch-icon-v2.png",
-  "./icons/favicon-32-v2.png",
-  "./icons/favicon-64-v2.png",
+  "./icons/apple-touch-icon-v3.png",
+  "./icons/favicon-32-v3.png",
+  "./icons/favicon-64-v3.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/icon-maskable-192.png",
+  "./icons/icon-maskable-512.png",
   "./css/icons/app-icon.jpg"
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=e89e31bab2fd",
-  "./manifest.webmanifest": "./manifest.webmanifest?h=390ced6a0a43",
-  "./imprint.html": "./imprint.html?h=2e5cc5e3c136",
-  "./privacy.html": "./privacy.html?h=d404b7d601bf",
-  "./terms.html": "./terms.html?h=fe80c268d907",
-  "./licenses.html": "./licenses.html?h=cde163ac65eb",
+  "./index.html": "./index.html?h=6e7e18f19052",
+  "./manifest.webmanifest": "./manifest.webmanifest?h=6da264a908a1",
+  "./imprint.html": "./imprint.html?h=b4b5dc5fa5c4",
+  "./privacy.html": "./privacy.html?h=d91f7c28df50",
+  "./terms.html": "./terms.html?h=dbb9201a0fe1",
+  "./licenses.html": "./licenses.html?h=2d062cbb622b",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=d752cb59318f",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
@@ -333,12 +335,14 @@ const PRECACHE_KEYS = {
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium.woff2?h=62368201a9fb",
   "./css/fonts/LauscherSans/LauscherSans-Regular.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular.woff2?h=67798f85f1c6",
   "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2?h=2dc100f15875",
-  "./icons/apple-touch-icon-v2.png": "./icons/apple-touch-icon-v2.png?h=71242a908b27",
-  "./icons/favicon-32-v2.png": "./icons/favicon-32-v2.png?h=dfd19f653e37",
-  "./icons/favicon-64-v2.png": "./icons/favicon-64-v2.png?h=75d53b4198ef",
-  "./icons/icon-192.png": "./icons/icon-192.png?h=c3c5d1bd9acb",
-  "./icons/icon-512.png": "./icons/icon-512.png?h=55ed5eeb46a7",
-  "./css/icons/app-icon.jpg": "./css/icons/app-icon.jpg?h=68aae3184005"
+  "./icons/apple-touch-icon-v3.png": "./icons/apple-touch-icon-v3.png?h=edbe1444bef6",
+  "./icons/favicon-32-v3.png": "./icons/favicon-32-v3.png?h=445a6fb515f0",
+  "./icons/favicon-64-v3.png": "./icons/favicon-64-v3.png?h=da256ecfa1dc",
+  "./icons/icon-192.png": "./icons/icon-192.png?h=8ba7e736da4c",
+  "./icons/icon-512.png": "./icons/icon-512.png?h=41d473aed300",
+  "./icons/icon-maskable-192.png": "./icons/icon-maskable-192.png?h=aa954ad0af19",
+  "./icons/icon-maskable-512.png": "./icons/icon-maskable-512.png?h=e02ccc9c1c3a",
+  "./css/icons/app-icon.jpg": "./css/icons/app-icon.jpg?h=2cb9e685316c"
 };
 // Lazy-Asset → dieselbe versionierte URL für HTTP-Abruf und Cache Storage.
 // Sonst kann der HTTP-Cache eine ältere Datei für den neuen Schlüssel liefern.

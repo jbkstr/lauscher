@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - If “Major or minor” is still mostly guesswork after 20 tasks (fewer than 15 right on the first try), Lauscher says once that many people find this hard at first and suggests practicing melodies or rhythm before coming back. You can also just keep going.
 
 **Improved**
+- Lauscher’s app icon now shows a more defined ear on a soft sage-green background across iOS, Android and the web. Maskable web icons have extra room around the ear to keep the fur tips visible.
 - Ascending and descending intervals now start gently: the first 5 tasks all begin on C, the next 10 on C, F or G, and only then on any note. The listening lesson for the first four intervals follows the same steps. If you have practiced further than that, nothing changes, and neither do exams or your own interval training.
 - The beginner’s tour now recommends 5 to 10 calm minutes on several days a week instead of 5 minutes every few days. It also says that telling major from minor is hard for many people at first, and what to listen for.
 - *Midnight Jazz* is now the first bonus theme, unlocked with 5 milestones, and *Concert Hall* follows with 10. If you already have Concert Hall, you keep it.
