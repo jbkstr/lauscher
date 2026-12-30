@@ -400,10 +400,10 @@
       w.setKnowledgeTab(tab);
     }));
     // Wissens-Seiten aus den Kacheln des Hubs sammeln (alle Reiter)
+    const articles = new Set();
     try {
       w.switchView("knowledge");
       const refs = new Set();
-      const articles = new Set();
       B.knowledgeTabs.forEach((tab) => {
         w.setKnowledgeTab(tab);
         d.querySelectorAll("#viewKnowledge [data-open-ref]").forEach((el) => el.dataset.openRef && refs.add(el.dataset.openRef));
@@ -414,6 +414,8 @@
       // Aus einem Lernpfad geöffnet: zusätzliche Karte „Als Nächstes“ am Artikelende
       view("knowledge-path-article", "knowledge-detail", () => w.openKnowledgeArticle("art-song-tricks", { pathId: "songs-by-ear" }));
     } catch (e) { /* Wissens-Hub nicht verfügbar */ }
+    // Ohne Artikelliste blieben alle Artikel still ungeprüft, das muss als Fehler auffallen
+    if (!articles.size) view("knowledge-article:fehlt", "knowledge-detail", () => { throw new Error("Keine Wissensartikel im Hub gefunden"); });
 
     B.categories.forEach((cat) => {
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
@@ -479,6 +481,34 @@
           w.renderProfileRescueHint();
         } });
     }
+
+    // Nach einer langen Pause: Begrüßung und „Drei leichte Aufgaben“ (js/home-return.js), danach ihr Rückblick
+    const withReturn = (id, group, fn) => screens.push({ id, group,
+      async open() {
+        const { profile } = B.state;
+        this._prev = { levelStats: profile.levelStats, hasPracticed: profile.hasPracticed, achievements: profile.achievements, choice: w.getPracticeStatsChoice() };
+        const lastDay = w.getLevelStatsDay() - 12;
+        profile.levelStats = { "interval-melodic:1": [20, 0xFFFFF, lastDay, 2, 1, 0, 0, 0] };
+        profile.hasPracticed = true;
+        profile.achievements = w.createDefaultAchievementsData();
+        w.forgetPracticeStatsChoice();
+        w.switchView("home");
+        w.renderHomeProfileGreeting();
+        return fn();
+      },
+      cleanup() {
+        if (!this._prev) return;
+        const { choice, ...profile } = this._prev;
+        Object.assign(B.state.profile, profile);
+        if (choice) w.storePracticeStatsChoice(choice === "on");
+        w.setModalVisibility(null);
+        w.renderHomeProfileGreeting();
+      } });
+    withReturn("home:return", "main", () => shellRoots(d));
+    withReturn("home:return-summary", "modals", () => {
+      w.openDailyRoundSummary({ completed: true, isReturn: true, done: 3, firstTry: 2, notes: [] });
+      return modalRoots(d, "dailyRoundBackdrop");
+    });
 
     // Freiwillige Übungsstatistik: Startseiten-Hinweis, Konto und Einstellungen mit bisherigen Daten, Lade-Fenster mit Schalter
     const withPracticeStats = (id, group, { choice, stats }, fn) => screens.push({ id, group,
@@ -1828,6 +1858,8 @@
             const kt0 = Date.now();
             while (Date.now() - kt0 < 8000 && !B.knowledgeLoaded("de")) await sleep(60);
           }
+          // Die Kacheln des Wissens-Hubs entstehen erst mit dem nachgeladenen Modul
+          await w.ensureLazyModuleLoaded?.("knowledge-ui");
           screens = buildScreens(w, opts);
           report.plan = { langs, groups: [...new Set(screens.map((s) => s.group))], viewports: opts.viewports.map((v) => v.join("×")), screens: screens.map((s) => s.id) };
           report.total = opts.viewports.length * langs.length * screens.length;

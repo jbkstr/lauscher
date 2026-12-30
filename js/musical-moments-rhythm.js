@@ -241,12 +241,13 @@ function buildGrooveEcho(ex, { taskBeatSec, fullness, random, scene }) {
 
 /**
  * Nächster Schlag nach dem Ende einer geklopften Runde: Setzt der Groove dort ein, läuft der Puls ohne Bruch weiter. Kam die
- * Lösung erst später (etwa durch eine Auswahl danach), geht es gleich los (0).
+ * Lösung erst später (etwa durch eine Auswahl danach), geht es gleich los (0). Ist der nächste Schlag zu nah, um ihn noch
+ * pünktlich zu treffen (etwa nach einem etwas zu frühen letzten Tipp), beginnt der Groove einen Schlag danach.
  */
 function getNextPulseSec(endSec, beatSec) {
-  const now = getAudioClockSec() + 0.12;
-  if (!Number.isFinite(endSec) || now - endSec > beatSec) return 0;
-  return endSec + Math.max(1, Math.ceil((now - endSec) / beatSec)) * beatSec;
+  const passedSec = getAudioClockSec() - endSec;
+  if (!Number.isFinite(endSec) || passedSec > beatSec) return 0;
+  return endSec + Math.max(1, Math.ceil((passedSec + 0.12) / beatSec)) * beatSec;
 }
 
 function getRhythmEchoOptions({ fullness = 0, pickWay = pickRhythmEchoWay, random = PERFORMANCE_TOOLS.createRandom(Math.random()) } = {}) {

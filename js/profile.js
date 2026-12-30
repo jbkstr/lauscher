@@ -586,6 +586,7 @@ function renderHomeProfileGreeting() {
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
   renderPracticeStatsNotice();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
+  if (typeof renderHomeReturnRow === "function") renderHomeReturnRow();
   if (typeof renderHomeLearningPathRow === "function") renderHomeLearningPathRow();
 }
 
@@ -1989,7 +1990,7 @@ function performFullAppReset() {
   state.settings.language = "de";
   state.settings.autoNextAfterCorrect = true;
   state.settings.playCorrectAnswerAudio = true;
-  state.settings.playWrongAnswerCompare = false;
+  state.settings.playWrongAnswerCompare = true;
   state.settings.solfegeAutoNext = true;
   state.settings.melodyAutoNext = true;
   state.settings.rhythmDictationAutoNext = true;

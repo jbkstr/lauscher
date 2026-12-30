@@ -461,6 +461,7 @@ function getDailyRoundBlockLabel(kind) {
   if (kind === "impulse") return tr("Neuer Impuls", "Something new");
   if (kind === "refresh") return tr("Auffrischen", "Refresher");
   if (kind === "closing") return tr("Ausklang", "Wind-down");
+  if (kind === "return") return tr("Zum Ankommen", "Easing back in");
   return tr("Aufwärmen", "Warm-up");
 }
 
@@ -509,6 +510,7 @@ function getDailyRoundHeaderText() {
   if (!r?.active) return "";
   const block = r.plan.blocks[r.blockIdx];
   const shown = Math.min(r.done + 1, r.plan.length);
+  if (r.plan.isReturn) return `${getDailyRoundBlockLabel("return")} • ${shown} / ${r.plan.length}`;
   return tf("Tagesrunde • {block} • {n} / {total}", "Daily round • {block} • {n} / {total}", {
     block: getDailyRoundBlockLabel(block?.kind),
     n: shown,
@@ -602,7 +604,8 @@ function showDailyRoundBlockToast(idx) {
   const block = r?.plan?.blocks?.[idx];
   if (!block || typeof showAppToast !== "function") return;
   const desc = describeDailyRoundTarget(block);
-  const head = tf("Teil {n}: {block}", "Part {n}: {block}", { n: idx + 1, block: getDailyRoundBlockLabel(block.kind) });
+  const label = getDailyRoundBlockLabel(block.kind);
+  const head = r.plan.isReturn ? label : tf("Teil {n}: {block}", "Part {n}: {block}", { n: idx + 1, block: label });
   showAppToast(desc.title ? `${head} – ${desc.title}` : head, "success");
 }
 
@@ -726,6 +729,7 @@ function restoreDailyRoundSettings(r) {
 }
 
 function recordDailyRoundCompletion(round = null) {
+  if (round?.plan?.isReturn) return;                      // drei Aufgaben zum Ankommen sind keine Tagesrunde
   if (typeof ensureProfileAchievements !== "function" || !state?.profile) return;
   const stats = ensureProfileAchievements().stats;
   if (isPracticeStatsEnabled()) stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
@@ -820,7 +824,7 @@ function endDailyRound({ reason = "left" } = {}) {
     const summary = buildDailyRoundSummary(r, { completed: false });
     setTimeout(() => openDailyRoundSummary(summary), 0);
   } else if (!showLevelChangesToast(r)) {
-    showAppToast(tr("Tagesrunde beendet", "Daily round ended"), "success");
+    showAppToast(r.plan.isReturn ? tr("Runde beendet", "Round ended") : tr("Tagesrunde beendet", "Daily round ended"), "success");
   }
 }
 
@@ -837,9 +841,9 @@ function buildDailyRoundSummary(r, { completed }) {
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
     if (label) notes.push(tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognized {item} on the first try both times after a mix-up.", { item: label }));
   });
-  // 3. Ein Teil ganz ohne Fehlversuch. Der Ausklang ist leicht gewählt, dafür gibt es kein Lob
+  // 3. Ein Teil ganz ohne Fehlversuch. Ausklang und Rückkehr sind leicht gewählt, dafür gibt es kein Lob
   r.blockStats.forEach((bs, idx) => {
-    if (notes.length >= 2 || bs.done < 2 || bs.firstTry !== bs.done || r.plan.blocks[idx].kind === "closing") return;
+    if (notes.length >= 2 || bs.done < 2 || bs.firstTry !== bs.done || ["closing", "return"].includes(r.plan.blocks[idx].kind)) return;
     notes.push(tf("{block} · Du hast alle {n} Aufgaben auf Anhieb gelöst.", "{block} · You got all {n} tasks right on the first try.", {
       n: bs.done,
       block: getDailyRoundBlockLabel(r.plan.blocks[idx].kind)
@@ -854,7 +858,7 @@ function buildDailyRoundSummary(r, { completed }) {
     if (titles.length) notes.push(tf("Heute hast du {list} geübt.", "Today you practiced {list}.", { list: titles.join(", ") }));
   }
   const encoreTopic = r.hasEncore ? "majorMinor" : (r.hasThirdEncore ? "minorMajorThird" : null);
-  return { completed, done: r.done, firstTry: r.firstTry, notes: [...new Set(notes)],
+  return { completed, isReturn: Boolean(r.plan.isReturn), done: r.done, firstTry: r.firstTry, notes: [...new Set(notes)],
     hasEncore: completed && Boolean(encoreTopic), encoreTopic: completed ? encoreTopic : null, length: r.plan.length };
 }
 
@@ -945,7 +949,7 @@ function showDailyRoundPane(pane) {
           : tr("Mix beendet", "Mix ended");
       } else {
         heading.textContent = _dailyRoundLastSummary?.completed
-          ? tr("Tagesrunde geschafft!", "Daily round done!")
+          ? (_dailyRoundLastSummary.isReturn ? tr("Gut angekommen!", "You’re back in!") : tr("Tagesrunde geschafft!", "Daily round done!"))
           : tr("Runde beendet", "Round ended");
       }
     } else {
@@ -962,7 +966,8 @@ function showDailyRoundPane(pane) {
   if (againBtn) {
     againBtn.textContent = isMixSummary
       ? tr("Mix wiederholen", "Repeat mix")
-      : (getStaticI18nText("dailyRound.againBtn") || tr("Noch eine Runde", "Another round"));
+      : (_dailyRoundLastSummary?.isReturn ? tr("Weiter mit der Tagesrunde", "Go on to the daily round") : "")
+        || (getStaticI18nText("dailyRound.againBtn") || tr("Noch eine Runde", "Another round"));
   }
 }
 

@@ -8071,7 +8071,7 @@ button.account-row:focus-visible {
 /* Spalten: Hand, Tonname, Zeitleiste. Feste Breiten, damit alle Zeilen untereinander stehen */
 .comping-hand-rows {
   display: grid;
-  grid-template-columns: 3.1rem 0.9rem minmax(0, 1fr);
+  grid-template-columns: 3.65rem 0.9rem minmax(0, 1fr); /* 3.65rem: „Праворуч“ und „Izquierda“ passen ungeteilt */
   gap: 2px 4px;
   align-items: center;
 }

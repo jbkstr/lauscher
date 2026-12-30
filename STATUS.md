@@ -4,34 +4,39 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 29.12.2026, Claude 2 · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Codex · veröffentlicht ist `0.67.0-beta` (Build 86), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 29.12.2026 | Claude 2 | Neue Übung „Welcher Akkord passt?“ unter Kadenzen: Melodie hören und Begleitakkorde wählen, vier Stufen, mehrere Lösungen gelten (21 Sprachen). | [202](https://github.com/jbkstr/lauscher/pull/202) |
-| 29.12.2026 | Claude 2 | Einführung mit erstem Klang vor den Fragen: zwei Töne, „nach oben oder nach unten?“, danach Vergleich beider Richtungen (21 Sprachen). | [204](https://github.com/jbkstr/lauscher/pull/204) |
-| 29.12.2026 | Claude 2 | „Nur hören“ ohne Blick aufs Display: Die Lösung klingt nach der Denkpause, der Bildschirm bleibt bis zu eine Stunde an. Keine neuen Texte. | [203](https://github.com/jbkstr/lauscher/pull/203) |
-| 29.12.2026 | Codex | Neutrale Taktkarten, Abstände im Mix- und Farbeditor und Einrückung der Wissenslisten wiederhergestellt. Rhythmus-Rad mit sichtbarem Text im zugänglichen Namen und Schutz gegen Tastenwiederholung. | [201](https://github.com/jbkstr/lauscher/pull/201) |
-| 29.12.2026 | Claude 2 | Neue Übung „Tonleitern bilden“ unter Notation mit sechs Stufen, vom Dur bis zu Kirchentonarten und Bassschlüssel (21 Sprachen). | [200](https://github.com/jbkstr/lauscher/pull/200) |
+| 30.12.2026 | Codex | Charaktermodell 1.0 für Lauschebär dokumentiert. Freistellung, Größe, Zählpfote und Metal-Ohren korrigiert, Gesichter, Körperbau, Pfoten und Schwänze angeglichen. | [210](https://github.com/jbkstr/lauscher/pull/210) |
+| 30.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“ ist anfangs an, ein gespeichertes „aus“ bleibt. | [209](https://github.com/jbkstr/lauscher/pull/209) |
+| 29.12.2026 | Claude 2 | Freundliche Rückkehr: Nach mindestens sieben Tagen Pause begrüßt Lauschebär einmal auf der Startseite und bietet drei leichte Aufgaben an (21 Sprachen, Profilschema 31). | [208](https://github.com/jbkstr/lauscher/pull/208) |
+| 29.12.2026 | Claude 1 | Groove bei „Puls und Echo“ setzt immer auf dem Schlag ein, „Welcher Akkord passt?“ wiederholt keine Melodie direkt, weniger Rechenzeit nach jeder gelösten Aufgabe. | [207](https://github.com/jbkstr/lauscher/pull/207) |
+| 29.12.2026 | Claude 1 | Logiktests hängen nicht mehr vom Startwert ab und laufen in 77 statt 102 s. | [206](https://github.com/jbkstr/lauscher/pull/206) |
+| 29.12.2026 | Claude 1 | 17 Darstellungsfehler auf schmalen Handys behoben (Instrumentennamen, Japanisch, Koreanisch, Arabisch, Urdu, Klavierbegleitung). Die Textprüfung misst die Wissensartikel wieder mit. | [205](https://github.com/jbkstr/lauscher/pull/205) |
 
 ## Gerade in Arbeit
 
-Charaktermodell 1.0 (`codex/lauschebaer-charaktermodell`): PDF, Zeichenvorgaben, Freistellung und Skalierung fertig. Zählpfote und Metal-Ohren korrigiert. Gesichter in 67 HD- und 83 kleinen Bildern angeglichen, Körperbau, Pfoten und Schwänze in 59 HD- und 58 kleinen Bildern. Die vier Modellreferenzen sind unverändert. Offen ist die Übernahme des aktualisierten Gemini-Skills.
+Zurzeit nichts.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
+- [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone und iPad: MIDI per USB und Bluetooth, dafür werden Tester mit Gerät gesucht. In Chrome auf dem Mac ist beides geprüft
 - [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07)
 - [ ] iPhone: Siri oder Wecker bei laufendem Metronom
+- [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 
 ## Offene Punkte

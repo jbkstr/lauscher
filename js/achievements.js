@@ -810,6 +810,7 @@ function createDefaultAchievementsData() {
       dailyRoundsCompleted: 0,
       lastDailyRoundDay: "",
       lastDailyRoundRefreshDay: "",
+      returnGreetedFor: "",
       personalStyleCreated: false,
       // Erweiterte Musik-, Aktiv- & Prüfungs-Statistiken
       cleanMelodiesSolved: 0,
@@ -870,6 +871,7 @@ function sanitizeAchievementsData(raw) {
       dailyRoundsCompleted: clampInt(s.dailyRoundsCompleted, 100000),
       lastDailyRoundDay: typeof s.lastDailyRoundDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDailyRoundDay) ? s.lastDailyRoundDay : "",
       lastDailyRoundRefreshDay: typeof s.lastDailyRoundRefreshDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDailyRoundRefreshDay) ? s.lastDailyRoundRefreshDay : "",
+      returnGreetedFor: typeof s.returnGreetedFor === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.returnGreetedFor) ? s.returnGreetedFor : "",
       personalStyleCreated: Boolean(s.personalStyleCreated),
       cleanMelodiesSolved: clampInt(s.cleanMelodiesSolved, 100000),
       soundstagePerfectMultiDone: Boolean(s.soundstagePerfectMultiDone),

@@ -376,7 +376,9 @@ module.exports = (t) => {
       const { ex, engine, state } = env;
       state.master.volume = 1;
       state.master.muted = false;
-      const start = sb.getAudioClockSec() - ex.tapEndMs / 1000;
+      // Die App prüft das Ende alle 10 bis 60 ms, die Runde endet also kurz nach dem letzten Schlag. Genau auf dem Schlag
+      // entschiede sonst der Rundungsfehler, ob er noch zählt
+      const start = sb.getAudioClockSec() - (ex.tapEndMs + ctx.rng.int(1, 60)) / 1000;
       const beatSec = ex.beat / 1000;
       const taps = [...ex.expected].slice(0, level === 1 ? 8 : undefined);
       ex.pulseSession = { start, extra: 0, taps, id: engine.playbackId, ready: true, feedback: "", score: sb.scoreAuralTaps(ex, taps) };
@@ -389,6 +391,27 @@ module.exports = (t) => {
       assert.ok(near(beats, Math.round(beats), 0.03), `Stufe ${level}: Einsatz auf Schlag ${beats}`);
       assert.ok(wait > 0.1 && wait < beatSec + 0.15, `Stufe ${level}: Lücke ${wait} s`);
       assert.ok(env.msUntilNext() < 8500, `Stufe ${level}`);
+      engine.stopPlayback();
+    }
+  });
+
+  t.test("Puls und Echo: Auch nach einem etwas zu frühen letzten Tipp setzt der Groove auf dem Schlag ein, notfalls einen später", LEX, (ctx) => {
+    // Die volle Reihe beendet die Runde sofort beim Tipp, der bis zu 0,2 Schläge vor oder nach dem Schlag liegen darf
+    for (const offset of [-0.2, -0.15, -0.1, -0.05, -0.01, 0.01, 0.1, 0.2]) {
+      const env = setup(ctx, "aural-pulse", 1);
+      const { ex, engine, state } = env;
+      state.master.volume = 1;
+      state.master.muted = false;
+      const beatSec = ex.beat / 1000;
+      const start = sb.getAudioClockSec() - (8 + offset) * beatSec;
+      const taps = [...ex.expected].slice(1, 9);
+      ex.pulseSession = { start, extra: 0, taps, id: engine.playbackId, ready: true, feedback: "", score: sb.scoreAuralTaps(ex, taps) };
+      sb.endAuralRound(ex);
+      const first = Math.min(...env.spy.calls.filter(c => c.name === "triggerPercussion").map(c => c.args[1]));
+      const beats = (first - start) / beatSec;
+      const wait = first - sb.getAudioClockSec();
+      assert.ok(near(beats, Math.round(beats), 1e-6), `Tipp ${offset}: Einsatz auf Schlag ${beats}`);
+      assert.ok(wait >= 0.12 - 1e-6 && wait <= beatSec + 0.12 + 1e-6, `Tipp ${offset}: Lücke ${wait} s`);
       engine.stopPlayback();
     }
   });

@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- A friendly return after a longer break: if you haven’t practiced for a week or more, Lauschebär welcomes you back once on the home screen and offers three easy tasks from a level you already know. There is nothing to catch up on, and the length of the break is never mentioned.
 - “Which chord fits?” in Cadences: listen to a four-bar melody and choose a chord for each bar. Often more than one is right, and all of them count. Play always includes the chords you have already chosen, so you can hear how they fit before you check. If one doesn’t, Lauscher names the notes that are not in it, and once you are done you can listen to another accompaniment. Four levels go from two chords in major to five chords and minor.
 - Your first sound comes before the first question: right after choosing a language, Lauscher plays two notes and asks whether they go up or down. Afterwards you can compare both directions. You can skip it, and nothing is scored or stored.
 - “Writing scales” in Reading Music: eight notes are already on the staff, and you add the sharps and flats that turn them into the scale you’re asked for. Listen to your draft at any time before you check it. If a note is wrong, Lauscher names the step it should be, such as “A semitone comes after D”. Six levels cover major, natural minor, harmonic and melodic minor (ascending and descending), the church modes and the bass clef.
@@ -18,6 +19,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Listening help for major and minor: if you keep mixing them up in the “Songs by Ear” starter, Lauscher offers a voluntary comparison. Hear both chords broken from the same root, then just the first two notes, and try three short tasks on other roots. They don’t count toward your progress, and “Keep practicing” returns to your unchanged exercise. “Tricky right now” on the home screen opens the same comparison before its practice round.
 
 **Improved**
+- “Play comparison after mistakes” is now on by default: after a wrong answer you hear your pick and then the target sound without tapping. You can turn it off in the settings, and if it was already saved as off on your device, it stays off.
 - “Listen Only” now works without looking at the screen: after the pause to think, you hear the answer. Intervals, cadences, modulations, modes, melodies and rhythms ring on in their key or groove, jazz voicings are played note by note, and intonation tasks always end with the in-tune version. A short silence then sets the next task apart. The screen stays on for up to an hour, so your phone no longer locks and cuts the sound off. “Sound on correct answers” in the settings turns the added answers off.
 - Learning paths now show how checkmarks work in pictures instead of a long paragraph: “How to earn checkmarks” at the end of a path opens a window with an example over two practice days, plus exams, articles and shortcuts.
 - Rising, falling and block chords no longer stay on C, from the major/minor starter up to the highest level: the first five tasks use C, the next ten switch between C, F and G, and after that every root comes up. A short note announces the change. If you’ve practiced before, you start where you left off. The root menu now offers “Automatic” and a fixed C for these exercises, and roots you choose yourself stay as they are.
@@ -33,12 +35,19 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Matched the raccoon's eyes, facial markings and forehead fur across Standard and Metal poses while keeping each expression and gesture.
 - Corrected the raccoon's counting paw and restored both ears in the Metal pose with the pencil and sheet music.
 - Restored opaque eyes and teeth on affected raccoon poses, preserved fine musical notes and corrected inconsistent sizing in six poses.
+- On narrow phones, long instrument names in the range comparison no longer break in the middle of a word. The name now sits above its bar, so the bars are wider and easier to compare, too.
+- In the piano accompaniment article, the labels for the right and left hand no longer break in the middle of a word in Spanish, Ukrainian and Greek.
+- In Japanese, labels in knowledge articles and exercise prompts no longer split katakana words across two lines.
+- In Arabic and Urdu, the second line on the studio answer tiles is no longer cut off at the bottom.
 - The Rhythm Wheel’s accessible name includes the visible center label. Holding Enter or Space no longer toggles playback repeatedly.
 - Restored neutral backgrounds on idle bar cards and the highlighted target in rhythm dictation.
 - Restored spacing in the mix and theme editors and list indentation in knowledge references, including right-to-left layouts.
 - With high contrast or the color vision themes, the hint after a mistake in the writing and dictation exercises is no longer covered by a dashed line.
 - Two-voice dictation keeps its full-size prompt on tablets with enough space and 44 px touch controls even at the first compact layout level.
 - Tool controls now appear once they are ready, so opening scales on the fretboard no longer throws an error and the metronome responds to the first tap. If a view fails to load, you can retry in place, including on the exam results page.
+- In “Pulse and echo”, the groove after a solved round starts on the beat even if your last tap was slightly early.
+- “Which chord fits?” no longer repeats the same melody right after you solved or skipped it.
+- Less delay after each correct answer if you have practiced many levels: learning path progress is now worked out about ten times faster.
 - Drone now uses and saves the reference pitch even when opened before the tuner.
 - Web updates no longer reuse older tool and knowledge scripts from the browser cache. This also repairs affected offline copies and restores background stopping for the metronome.
 - Importing a profile backup that enables Explorer Mode now also switches away from themes that are hidden in Explorer Mode (such as Metal).
