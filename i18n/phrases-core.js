@@ -28753,5 +28753,26 @@ registerColocatedPhrases({
     cs: "Tuto obrazovku se nepodařilo načíst.",
     ko: "이 화면을 불러올 수 없습니다.",
     hu: "Nem sikerült betölteni ezt a nézetet."
+  },
+  "Nur diese beiden üben": {
+    fr: "Travailler seulement ces deux-là",
+    es: "Practicar solo estos dos",
+    it: "Esercitati solo su questi due",
+    nl: "Alleen deze twee oefenen",
+    da: "Øv kun disse to",
+    no: "Øv bare på disse to",
+    pl: "Ćwicz tylko te dwa",
+    uk: "Практикувати лише ці два",
+    ur: "صرف ان دونوں کی مشق کریں",
+    tr: "Yalnızca bu ikisini çalış",
+    ar: "تمرّن على هذين فقط",
+    sv: "Öva bara på de här två",
+    el: "Εξάσκηση μόνο σε αυτά τα δύο",
+    fi: "Harjoittele vain näitä kahta",
+    pt: "Praticar só estes dois",
+    ja: "この2つだけ練習",
+    cs: "Procvičit jen tyto dva",
+    ko: "이 두 개만 연습",
+    hu: "Csak e kettő gyakorlása"
   }
 });
