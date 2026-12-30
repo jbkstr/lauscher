@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-8f7909045acc";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-533f7a5ce0af";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -231,7 +231,7 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
-  "./js/navigation.js": "./js/navigation.js?h=5acab8b19377",
+  "./js/navigation.js": "./js/navigation.js?h=2438f13aa76c",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=7168626d1a05",
@@ -327,7 +327,7 @@ const PRECACHE_KEYS = {
   "./js/reminders.js": "./js/reminders.js?h=08db0311b515",
   "./js/home-return.js": "./js/home-return.js?h=d5db5f8773c4",
   "./js/android-widgets.js": "./js/android-widgets.js?h=82a704d8fb14",
-  "./js/homework.js": "./js/homework.js?h=8a6b6b79407e",
+  "./js/homework.js": "./js/homework.js?h=8b142b7dcbe7",
   "./js/lesson-card.js": "./js/lesson-card.js?h=04b1b0ab1c99",
   "./js/web-move.js": "./js/web-move.js?h=3466889829d0",
   "./js/explorer.js": "./js/explorer.js?h=1f9f3970232f",
@@ -401,7 +401,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=951c892bdc5c",
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=501bd97dfcb8",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=a3220e36f352",
-  "./legal.js": "./legal.js?h=8ce868f224d7",
+  "./legal.js": "./legal.js?h=edccd5b50227",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=bfad457824d8&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=f66bf57d37ec&v=2",

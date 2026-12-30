@@ -730,13 +730,14 @@ function parseHomeworkHash(hashStr) {
 function getHomeworkShareBaseUrl() {
   const fallback = typeof LAUSCHER_WEB_URL === "string" && LAUSCHER_WEB_URL
     ? LAUSCHER_WEB_URL
-    : "https://jbkstr.github.io/lauscher/";
+    : "https://lauscher.app/";
   if (typeof window === "undefined" || !window.location) return fallback;
   const proto = window.location.protocol;
   const host = window.location.hostname || "";
   const isLocal = host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "";
   const isNative = typeof isRunningInNativeApp === "function" && isRunningInNativeApp();
-  if (isNative || (proto !== "https:" && proto !== "http:") || isLocal) {
+  // Auch auf der alten Web-Adresse geteilte Links führen schon zur neuen
+  if (isNative || (proto !== "https:" && proto !== "http:") || isLocal || getWebMoveRole() === "old") {
     return fallback;
   }
   return `${window.location.origin}${window.location.pathname}`;

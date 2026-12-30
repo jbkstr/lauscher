@@ -919,7 +919,7 @@ runTest("Hausaufgaben-Links & Offline-QR-Code: Roundtrip, Sanitization & ISO-Str
 
   // Offline-QR-Code: gültige Matrix, Finder-Ecken, Reed-Solomon-Syndrome = 0 und sauberes SVG
   const url = sb.buildHomeworkShareUrl({ mode: "interval-melodic", level: 2, bpm: 85 });
-  assert.ok(url.startsWith("https://jbkstr.github.io/lauscher/#hw="));
+  assert.ok(url.startsWith("https://lauscher.app/#hw="));
   const qr = sb.generateQrMatrix(url);
   assert.ok(qr && qr.version >= 1 && qr.version <= 10, "QR-Version muss in V1–V10 liegen");
   // Alle 3 Finder-Zentren (3,3), (3,size-4), (size-4,3) sind dunkel, umgeben von weißem Ring

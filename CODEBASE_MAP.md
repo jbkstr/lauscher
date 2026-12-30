@@ -29,16 +29,16 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1246–2060` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
 - `L2061–2256` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
-## `css/rhythm-home-exams.css` (6438 Zeilen)
+## `css/rhythm-home-exams.css` (6463 Zeilen)
 
 - `L2–1361` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
-- `L1362–2984` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
-- `L2985–3788` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
-- `L3789–3975` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
-- `L3976–4080` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
-- `L4081–5678` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
-- `L5679–5846` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
-- `L5847–6438` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
+- `L1362–3009` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
+- `L3010–3813` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
+- `L3814–4000` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
+- `L4001–4105` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
+- `L4106–5703` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
+- `L5704–5871` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
+- `L5872–6463` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
 ## `css/tools-exercise-layout.css` (6012 Zeilen)
 
@@ -110,14 +110,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–437` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5530 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5531 Zeilen) – Views, Modals & Haupt-Container
 
-- **Views:** `#viewHome` (L663), `#viewCategory` (L990), `#viewPaths` (L997), `#viewPathDetail` (L1000), `#viewCategoryHelp` (L1007), `#viewExamSetup` (L1014), `#viewTools` (L1021), `#viewKnowledge` (L1170), `#viewKnowledgeDetail` (L1619), `#viewSpace` (L1626), `#viewExercise` (L1851), `#viewExamResult` (L2141), `#viewWarmup` (L2148), `#viewMetronome` (L2249), `#viewTuner` (L2384), `#viewFreeplay` (L2472), `#viewFretboard` (L2574), `#viewCircle` (L2752), `#viewCapo` (L2759), `#viewNashville` (L2766), `#viewDrone` (L2787), `#viewTranspose` (L2886), `#viewPianoGuide` (L2893)
-- **Modals:** `#exerciseTutorialBackdrop` (L2119), `#mixerBackdrop` (L3119), `#settingsBackdrop` (L3270), `#breakReminderBackdrop` (L4198), `#pathDayEndBackdrop` (L4214), `#majorMinorBreakBackdrop` (L4233), `#pathMarksBackdrop` (L4250), `#innerHearingBackdrop` (L4261), `#listeningAidBackdrop` (L4290), `#themeUnlockBackdrop` (L4325), `#homeworkShareBackdrop` (L4344), `#lessonCardBackdrop` (L4398), `#homeworkStartBackdrop` (L4415), `#settingsReceiveBackdrop` (L4443), `#whySoundBackdrop` (L4467), `#hearingComparisonBackdrop` (L4487), `#dailyRoundBackdrop` (L4528), `#explorerPinBackdrop` (L4638), `#accountSheetBackdrop` (L4678), `#profileImportBackdrop` (L4961), `#aboutBackdrop` (L5013)
-  - **`#settingsBackdrop` Unter-Sektionen:** `Lautstärke & Klang` (L3291), `Entdecker-Modus` (L3326), `Übungen & Lernhilfen` (L3348), `Pausen` (L3455), `Geräte & Timing` (L3495), `Sprache & Schreibweise` (L3526), `Optik & Farbschema` (L3582), `App & Daten` (L3803), `sub:share-settings` (L3884), `sub:paste-link` (L3903), `sub:explorer-pin` (L3918), `sub:distance-help` (L3939), `sub:local-reminder` (L3962), `sub:tap-latency` (L4003), `sub:midi` (L4021), `sub:language` (L4084), `sub:color-vision` (L4112)
-  - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4743), `#mixBuilderCatalogPanel` (L4768)
-  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5183), `#aboutHelpPane` (L5196)
-- **Kern-Anker:** `#startupSplash` (L159), `#welcomeOnboarding` (L198), `#exerciseModuleCard` (L1878), `#bottomNav` (L3049), `#a11yAnnouncer` (L5307)
+- **Views:** `#viewHome` (L663), `#viewCategory` (L991), `#viewPaths` (L998), `#viewPathDetail` (L1001), `#viewCategoryHelp` (L1008), `#viewExamSetup` (L1015), `#viewTools` (L1022), `#viewKnowledge` (L1171), `#viewKnowledgeDetail` (L1620), `#viewSpace` (L1627), `#viewExercise` (L1852), `#viewExamResult` (L2142), `#viewWarmup` (L2149), `#viewMetronome` (L2250), `#viewTuner` (L2385), `#viewFreeplay` (L2473), `#viewFretboard` (L2575), `#viewCircle` (L2753), `#viewCapo` (L2760), `#viewNashville` (L2767), `#viewDrone` (L2788), `#viewTranspose` (L2887), `#viewPianoGuide` (L2894)
+- **Modals:** `#exerciseTutorialBackdrop` (L2120), `#mixerBackdrop` (L3120), `#settingsBackdrop` (L3271), `#breakReminderBackdrop` (L4199), `#pathDayEndBackdrop` (L4215), `#majorMinorBreakBackdrop` (L4234), `#pathMarksBackdrop` (L4251), `#innerHearingBackdrop` (L4262), `#listeningAidBackdrop` (L4291), `#themeUnlockBackdrop` (L4326), `#homeworkShareBackdrop` (L4345), `#lessonCardBackdrop` (L4399), `#homeworkStartBackdrop` (L4416), `#settingsReceiveBackdrop` (L4444), `#whySoundBackdrop` (L4468), `#hearingComparisonBackdrop` (L4488), `#dailyRoundBackdrop` (L4529), `#explorerPinBackdrop` (L4639), `#accountSheetBackdrop` (L4679), `#profileImportBackdrop` (L4962), `#aboutBackdrop` (L5014)
+  - **`#settingsBackdrop` Unter-Sektionen:** `Lautstärke & Klang` (L3292), `Entdecker-Modus` (L3327), `Übungen & Lernhilfen` (L3349), `Pausen` (L3456), `Geräte & Timing` (L3496), `Sprache & Schreibweise` (L3527), `Optik & Farbschema` (L3583), `App & Daten` (L3804), `sub:share-settings` (L3885), `sub:paste-link` (L3904), `sub:explorer-pin` (L3919), `sub:distance-help` (L3940), `sub:local-reminder` (L3963), `sub:tap-latency` (L4004), `sub:midi` (L4022), `sub:language` (L4085), `sub:color-vision` (L4113)
+  - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4744), `#mixBuilderCatalogPanel` (L4769)
+  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5184), `#aboutHelpPane` (L5197)
+- **Kern-Anker:** `#startupSplash` (L159), `#welcomeOnboarding` (L198), `#exerciseModuleCard` (L1879), `#bottomNav` (L3050), `#a11yAnnouncer` (L5308)
 - **Skript-Ladeliste:** ab `L171` (202 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
@@ -151,7 +151,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/interval-help.js`** (1253 Z.): `syncIntervalHelpSettingsUI` (L69), `syncIntervalHelpChipUI` (L258), `buildIntervalAnchorMarkerSvgMarkup` (L293), `buildIntervalArcSvgMarkup` (L306), `buildIntervalMiniKeyboardSVG` (L346), `buildIntervalMiniFretboardSVG` (L522), `renderStageIntervalVisual` (L658)
 - **`js/tempo-display.js`** (124 Z.): `isTempoBpmDisplayEnabled` (L14), `getTempoStepWord` (L22), `syncTempoPopoverUI` (L59), `syncExerciseTempoUI` (L68), `syncWarmupTempoUI` (L79), `syncTempoDisplaySettingsUI` (L95), `initTempoDisplayControls` (L118)
 - **`js/notation-terms.js`** (1355 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L755)
-- **`js/navigation.js`** (3200 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L83), `openAboutHelp` (L121), `closeAboutHelp` (L133), `closeAboutSubPane` (L141), `openTunerView` (L267), `openMetronomeView` (L272)
+- **`js/navigation.js`** (3198 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L83), `openAboutHelp` (L121), `closeAboutHelp` (L133), `closeAboutSubPane` (L141), `openTunerView` (L267), `openMetronomeView` (L272)
 - **`js/home-staff.js`** (153 Z.): `observeHomeStaffWidth` (L31), `homeStaffProgress` (L45), `refreshHomeStaff` (L51), `updateHomeStaffProgress` (L55), `nextHomeStaffMotif` (L77), `homeStaffHeight` (L82), `renderHomeStaff` (L89)
 - **`js/a11y-focus.js`** (277 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L258), `initA11yFocus` (L271)
 - **`js/knowledge-ui.js`** (3955 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L500), `renderKnowledgeHub` (L525), `renderKnowledgeRefIntervals` (L622), `renderKnowledgeRefChords` (L706), `renderKnowledgeRefCadences` (L767), `renderKnowledgeRefPhysics` (L831)
@@ -263,7 +263,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/reminders.js`** (1103 Z.): `noteReminderPracticeToday` (L256), `buildReminderFirstMessages` (L327), `buildReminderNextDayMessages` (L341), `buildReminderExamMessage` (L356), `buildReminderRefreshMessage` (L365), `buildReminderComebackMessages` (L374), `buildReminderFarewellMessage` (L388)
 - **`js/home-return.js`** (85 Z.): `HOME_RETURN_ENABLED` (L11), `isHomeReturnActive` (L19), `pickHomeReturnTarget` (L35), `buildHomeReturnPlan` (L44), `renderHomeReturnQuote` (L50), `renderHomeReturnRow` (L65), `initHomeReturn` (L77)
 - **`js/android-widgets.js`** (755 Z.): `buildWidgetPaletteFromTokens` (L204), `buildAndroidWidgetThemePalettes` (L253), `buildWidgetContinueSection` (L278), `buildWidgetLearningPathSection` (L319), `buildWidgetDailyRoundSection` (L358), `buildWidgetTrickySection` (L399), `buildWidgetOverviewSection` (L424)
-- **`js/homework.js`** (1474 Z.): `generateQrMatrix` (L283), `renderQrCodeSvg` (L390), `buildHomeworkPayloadFromCurrentExercise` (L514), `buildHomeworkPayloadFromMix` (L554), `buildHomeworkPayloadFromSavedExercise` (L569), `buildHomeworkShareUrl` (L745), `renderHomeworkCardChips` (L854)
+- **`js/homework.js`** (1475 Z.): `generateQrMatrix` (L283), `renderQrCodeSvg` (L390), `buildHomeworkPayloadFromCurrentExercise` (L514), `buildHomeworkPayloadFromMix` (L554), `buildHomeworkPayloadFromSavedExercise` (L569), `buildHomeworkShareUrl` (L746), `renderHomeworkCardChips` (L855)
 - **`js/lesson-card.js`** (244 Z.): `noteLessonAnswer` (L20), `buildLessonCard` (L75), `loadLessonCard` (L102), `buildLessonCardHtml` (L133), `renderLessonCardInSummary` (L154), `syncLessonSaveButton` (L163), `renderHomeLessonRow` (L199)
 - **`js/web-move.js`** (176 Z.): `getWebMoveRole` (L23), `startWebMoveWaiting` (L35), `startWebMove` (L84), `handleWebMoveMessageOnOldSite` (L96), `saveWebMoveBackup` (L117), `handleWebMoveMessageOnNewSite` (L138), `initWebMove` (L159)
 - **`js/explorer.js`** (741 Z.): `applyExplorerCategoryNodeFilter` (L187), `syncExplorerHomeCardTexts` (L255), `syncExplorerModeUI` (L266), `saveExplorerPinHash` (L466), `syncExplorerPinDots` (L484), `openExplorerPinModal` (L504), `closeExplorerPinModalToReturn` (L556)

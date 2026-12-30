@@ -25,10 +25,10 @@
 
 // Entwurfs-Hinweis je Dokument: Eine Freigabe gilt nie für die anderen mit.
 const LAUSCHER_LEGAL_DRAFT = { imprint: false, privacy: false, terms: false };
-const LAUSCHER_IMPRINT_URL = "https://jbkstr.github.io/lauscher/imprint.html";
-const LAUSCHER_PRIVACY_URL = "https://jbkstr.github.io/lauscher/privacy.html";
-const LAUSCHER_TERMS_URL = "https://jbkstr.github.io/lauscher/terms.html";
-const LAUSCHER_LICENSES_URL = "https://jbkstr.github.io/lauscher/licenses.html";
+const LAUSCHER_IMPRINT_URL = "https://lauscher.app/imprint.html";
+const LAUSCHER_PRIVACY_URL = "https://lauscher.app/privacy.html";
+const LAUSCHER_TERMS_URL = "https://lauscher.app/terms.html";
+const LAUSCHER_LICENSES_URL = "https://lauscher.app/licenses.html";
 const LAUSCHER_LEGAL_URLS = {
   imprint: LAUSCHER_IMPRINT_URL,
   privacy: LAUSCHER_PRIVACY_URL,
@@ -152,12 +152,12 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
 
 <h3>Urheberrecht &amp; Lizenzen</h3>
-<p>Inhalte, Texte, Grafiken, Gestaltung und Programmcode dieser App unterliegen dem Urheberrecht. Hinweise zu verwendeten Open-Source-Komponenten, Schriften und Klang-Samples findest du unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
+<p>Inhalte, Texte, Grafiken, Gestaltung und Programmcode dieser App unterliegen dem Urheberrecht. Hinweise zu verwendeten Open-Source-Komponenten, Schriften und Klang-Samples findest du unter <a href="https://lauscher.app/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
 
 <h3>Weitere rechtliche Hinweise</h3>
 <ul>
-  <li><a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a></li>
-  <li><a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a></li>
+  <li><a href="https://lauscher.app/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a></li>
+  <li><a href="https://lauscher.app/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a></li>
 </ul>
 `
     },
@@ -177,12 +177,12 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
 
 <h3>Copyright &amp; Licenses</h3>
-<p>Content, texts, artwork, design and source code of this app are protected by copyright. Information on open-source components, fonts and audio samples used can be found under <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
+<p>Content, texts, artwork, design and source code of this app are protected by copyright. Information on open-source components, fonts and audio samples used can be found under <a href="https://lauscher.app/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
 
 <h3>Further legal information</h3>
 <ul>
-  <li><a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a></li>
-  <li><a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a></li>
+  <li><a href="https://lauscher.app/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a></li>
+  <li><a href="https://lauscher.app/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a></li>
 </ul>
 `
     }
@@ -246,7 +246,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Damit sich die Musik abwechselt, merkt sich Lauscher die zuletzt gespielten Schlussstücke und Hörpausen nur während der laufenden Sitzung im Arbeitsspeicher. Beim Neuladen oder Neustart beginnt die Auswahl ohne diesen Verlauf.</p>
 <p>Darüber hinaus speichert Lauscher <strong>keinen</strong> Verlauf deiner einzelnen Antworten aus regulären Übungen und keine Protokolle einzelner Sitzungen. Bei Notendiktaten bleiben deine Entwürfe und die Schritte zum Rückgängigmachen nur im Arbeitsspeicher deines Geräts. Welche Aufgabe nach einem Fehler in derselben Sitzung noch einmal drankommt, merkt sich die App nur, solange sie geöffnet ist; die oben unter „Übungsstand“ genannten Verwechslungen bleiben dagegen gespeichert, bis sie verblassen.</p>
 <p><strong>Links und QR-Codes für Hausaufgaben und Einstellungen</strong> erstellt Lauscher auf deinem Gerät. Bei Hausaufgaben enthalten sie die Übung, Stufe und Optionen, den Übe-Mix oder den Lernpfad mit der gewählten Etappe, dazu auf Wunsch den Umfang (zum Beispiel „10 Aufgaben“) und deinen kurzen Hinweis. Bei geteilten Einstellungen enthalten sie die Auswahl, die du dafür zusammenstellst: Entdecker-Modus, Instrumente und Schwerpunkt, Lernpfad, Länge der Tagesrunde, Lernhilfen, Noten- und Akkordnamen sowie die Pausen-Erinnerung. Die Auswahl ist zunächst mit deinen eigenen Einstellungen ausgefüllt. Hinzu kommt gegebenenfalls dein eigener Titel. Deinen Namen, deine Eltern-PIN, deinen Übungsstand, deine Ergebnisse und deine Übungsstatistik fügt Lauscher nicht hinzu. Schreibe keine persönlichen Angaben in Titel oder Hinweis. Beim normalen Seitenaufruf sendet der Browser den Teil nach dem „#“ nicht an den Webserver. Wer den ganzen Link oder QR-Code erhält, kann diese Angaben lesen. Öffnest du einen Link mit Einstellungen, zeigt dir Lauscher zuerst, was sich ändert, und speichert die Einstellungen erst auf deinem Gerät, wenn du sie übernimmst.</p>
-<p><strong>Externe Links und „Lauscher teilen“</strong> öffnen die gewählte Seite oder App erst, wenn du darauf tippst. Schon beim Öffnen können Anbieter wie WhatsApp und Telegram deine IP-Adresse und Angaben aus dem Link erhalten, etwa den Empfehlungstext und die Download-Adresse. Ob du die Nachricht anschließend verschickst, entscheidest du selbst.</p>
+<p><strong>Externe Links und „Lauscher teilen“</strong> öffnen die gewählte Seite oder App erst, wenn du darauf tippst. Schon beim Öffnen können Anbieter wie WhatsApp und Telegram deine IP-Adresse und Angaben aus dem Link erhalten, etwa den Empfehlungstext und die Adresse von Lauscher. Ob du die Nachricht anschließend verschickst, entscheidest du selbst.</p>
 <p><strong>Speichern und Auslesen auf deinem Gerät.</strong> Wenn du eine Sprache auswählst, eine Prüfung beginnst, deinen Lernstand behältst oder eine Übe-Erinnerung einrichtest, speichert Lauscher die dafür nötigen Angaben auf deinem Gerät. Soweit das Speichern oder Auslesen für eine von dir ausdrücklich gewünschte Funktion unbedingt erforderlich ist, gilt § 25 Abs. 2 Nr. 2 TDDDG. Das gilt auch für die Übungsstatistik: Lauscher zeichnet sie erst auf, wenn du sie einschaltest. Ohne diese Daten kann die App Übungskalender und Wochenziel nicht anzeigen. Du kannst sie jederzeit wieder ausschalten. Die Web-Version speichert außerdem Dateien für den Offline-Betrieb (Abschnitt 6).</p>
 <p><strong>Profil und Backups.</strong> Beim Üben überträgt Lauscher dein Profil nicht an mich. Du kannst Sicherungen selbst weitergeben (Abschnitt 4). Die automatische Android-Datensicherung in dein Google-Konto ist für Lauscher abgeschaltet. Für den Umzug auf ein neues Gerät kannst du die Profil-Sicherung nutzen. Auf iPhone und iPad können App-Daten Teil eines iCloud-Backups oder einer Sicherung auf deinem Computer sein. Das steuerst du in den Geräteeinstellungen. Auf diese Backups habe ich keinen Zugriff.</p>
 <p><strong>Speicherdauer und Löschung.</strong> Einstellungen und Lernstand bleiben grundsätzlich gespeichert, bis du sie änderst, zurücksetzt oder die App- bzw. Website-Daten löschst. Für einzelne Daten gelten die oben genannten Grenzen. Du kannst deine Daten selbst löschen:</p>
@@ -353,7 +353,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Ich beende dann diese Verarbeitung, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder ich benötige die Daten, um Rechtsansprüche geltend zu machen, auszuüben oder zu verteidigen.</p>
 
 <h3>12. Änderungen dieser Datenschutzerklärung</h3>
-<p>Ich passe diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Eine bereits installierte App kann noch eine ältere Fassung enthalten. Die aktuelle Erklärung findest du unter <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a>.</p>
+<p>Ich passe diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Eine bereits installierte App kann noch eine ältere Fassung enthalten. Die aktuelle Erklärung findest du unter <a href="https://lauscher.app/privacy.html" target="_blank" rel="noopener">lauscher.app/<wbr>privacy.html</a>.</p>
 `
     },
     en: {
@@ -414,7 +414,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>To vary the music, Lauscher remembers recently played closing music and listening breaks only in memory during the current session. Reloading or restarting the app clears this history.</p>
 <p>Beyond that, Lauscher keeps <strong>no</strong> history of your individual answers from regular exercises and no logs of individual sessions. During music dictation, your drafts and undo history stay only in your device’s working memory. Which task comes up again in the same session after a mistake is only remembered while the app is open; the mix-ups listed above under “Practice progress”, however, stay stored until they fade.</p>
 <p>Lauscher creates <strong>links and QR codes for homework and settings</strong> on your device. For homework, they contain the exercise, level and options, the practice mix or the learning path and selected stage, plus, if you wish, an amount (for example “10 tasks”) and your short note. For shared settings, they contain the selection you put together: Explorer Mode, instruments and focus, learning path, daily round length, learning aids, note and chord names, and the break reminder. This selection is initially filled in with your own settings. Any title you enter is added as well. Lauscher does not add your name, parent PIN, practice progress, results or practice statistics. Keep personal details out of the title and the note. In a normal page request, the browser does not send the part after “#” to the web server. Anyone with the full link or QR code can read those details. If you open a link with settings, Lauscher first shows you what will change and only saves the settings on your device once you apply them.</p>
-<p><strong>External links and “Share Lauscher”</strong> open the selected site or app only when you tap them. As soon as you open a link, providers such as WhatsApp and Telegram may receive your IP address and details from the link, such as the recommendation text and download address. You decide whether to send the message afterwards.</p>
+<p><strong>External links and “Share Lauscher”</strong> open the selected site or app only when you tap them. As soon as you open a link, providers such as WhatsApp and Telegram may receive your IP address and details from the link, such as the recommendation text and Lauscher’s address. You decide whether to send the message afterwards.</p>
 <p><strong>Storing and reading information on your device.</strong> When you select a language, start an exam, keep your learning progress or set a practice reminder, Lauscher stores the details needed for that feature on your device. Section 25(2) no. 2 of Germany’s TDDDG applies where storing or reading information is strictly necessary to provide a feature you expressly request. This also covers the practice statistics: Lauscher only records them once you turn them on. Without this data the app cannot show your practice calendar and weekly goal. You can turn them off again at any time. The web version also stores files for offline use (section 6).</p>
 <p><strong>Profile and backups.</strong> Lauscher does not send me your profile when you practice. You can share backups yourself (section 4). Automatic Android backups to your Google account are disabled for Lauscher. You can use a profile backup to move to a new device. On iPhone and iPad, app data may be included in an iCloud backup or a backup on your computer. You control this in your device settings. I have no access to those backups.</p>
 <p><strong>Retention and deletion.</strong> Your settings and progress generally remain stored until you change or reset them or clear the app or website data. The limits described above apply to individual records. You can delete data yourself:</p>
@@ -521,17 +521,17 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>I will stop that processing unless I can demonstrate compelling legitimate grounds that override your interests, rights and freedoms or I need the data to establish, exercise or defend legal claims.</p>
 
 <h3>12. Changes to this privacy policy</h3>
-<p>I update this policy when the app or the law changes. An app you have already installed may still contain an older version. The current policy is available at <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a>.</p>
+<p>I update this policy when the app or the law changes. An app you have already installed may still contain an older version. The current policy is available at <a href="https://lauscher.app/privacy.html?lang=en" target="_blank" rel="noopener">lauscher.app/<wbr>privacy.html</a>.</p>
 `
     }
   },
   terms: {
     de: {
       title: "Nutzungsbedingungen",
-      updated: "Stand: 26.12.2026",
+      updated: "Stand: 30.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
-<p>Hier steht, wie du die App <strong>Lauscher</strong> nutzen darfst und was du von ihr erwarten kannst. Diese Nutzungsbedingungen gelten für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (auch als Einzeldatei „lauscher-mobile.html“), die Android-App und, sobald verfügbar, die iOS-App.</p>
+<p>Hier steht, wie du die App <strong>Lauscher</strong> nutzen darfst und was du von ihr erwarten kannst. Diese Nutzungsbedingungen gelten für die Web-Version unter <a href="https://lauscher.app/" target="_blank" rel="noopener">lauscher.app</a> und <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (auch als Einzeldatei „lauscher-mobile.html“), die Android-App und, sobald verfügbar, die iOS-App.</p>
 
 <h3>Kurz gesagt</h3>
 <ul>
@@ -566,7 +566,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>veränderte Fassungen, zum Beispiel veränderte APK-Dateien, verbreiten, auch unter einem anderen Namen.</li>
 </ul>
 <p>Rechte, die dir das Gesetz auch ohne meine Zustimmung gibt, bleiben bestehen (zum Beispiel nach §§ 69d und 69e UrhG). Der Quellcode ist auf GitHub öffentlich einsehbar, steht aber insgesamt nicht unter einer Open-Source-Lizenz. Was du dort mit öffentlichen Repositories tun darfst, etwa sie ansehen und auf GitHub kopieren („Fork“), regeln zusätzlich die Nutzungsbedingungen von GitHub.</p>
-<p>Einige Bestandteile stehen unter freien Lizenzen, zum Beispiel die Schriftarten, die verwendeten Bibliotheken sowie die Klavier- und Gitarrenklänge. Für sie gelten die jeweiligen Lizenzbedingungen. Diese gehen den Nutzungsbedingungen vor. Du findest sie unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
+<p>Einige Bestandteile stehen unter freien Lizenzen, zum Beispiel die Schriftarten, die verwendeten Bibliotheken sowie die Klavier- und Gitarrenklänge. Für sie gelten die jeweiligen Lizenzbedingungen. Diese gehen den Nutzungsbedingungen vor. Du findest sie unter <a href="https://lauscher.app/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
 
 <h3>4. Rechte an Inhalten</h3>
 <p>Soweit Quellcode, Texte, Gestaltung, Klänge, Grafiken und das Maskottchen („Lauschebär“) rechtlich geschützt sind und nicht unter einer freien Lizenz stehen, bleiben die Rechte daran bei mir oder den jeweiligen Rechteinhabern.</p>
@@ -600,10 +600,10 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Lauscher verlinkt auf externe Websites, zum Beispiel GitHub. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich.</p>
 
 <h3>9. Datenschutz</h3>
-<p>Welche Daten anfallen und wie sie verarbeitet werden, steht in der <a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a>.</p>
+<p>Welche Daten anfallen und wie sie verarbeitet werden, steht in der <a href="https://lauscher.app/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a>.</p>
 
 <h3>10. Änderungen dieser Bedingungen</h3>
-<p>Ich kann diese Nutzungsbedingungen für die Zukunft ändern, zum Beispiel wenn neue Funktionen hinzukommen oder sich die Rechtslage ändert. Für die Web-Version gilt die Fassung, die bei deiner Nutzung unter <a href="https://jbkstr.github.io/lauscher/terms.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a> steht. Für eine installierte App gilt die Fassung, die in ihr enthalten ist. Eine neue Fassung gilt dort erst, wenn du eine neuere Version installierst. Bereits entstandene Ansprüche bleiben unberührt.</p>
+<p>Ich kann diese Nutzungsbedingungen für die Zukunft ändern, zum Beispiel wenn neue Funktionen hinzukommen oder sich die Rechtslage ändert. Für die Web-Version gilt die Fassung, die bei deiner Nutzung unter <a href="https://lauscher.app/terms.html" target="_blank" rel="noopener">lauscher.app/<wbr>terms.html</a> steht. Für eine installierte App gilt die Fassung, die in ihr enthalten ist. Eine neue Fassung gilt dort erst, wenn du eine neuere Version installierst. Bereits entstandene Ansprüche bleiben unberührt.</p>
 <p>Die Erlaubnis für bezahlten Musikunterricht aus Abschnitt 3 gilt auch für ältere Versionen von Lauscher.</p>
 
 <h3>11. Anwendbares Recht</h3>
@@ -612,11 +612,11 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Terms of Use",
-      updated: "Last updated: 26 December 2026",
+      updated: "Last updated: 30 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
-<p>These terms explain how you may use the app <strong>Lauscher</strong> and what you can expect from it. They apply to the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (including the single-file version “lauscher-mobile.html”), the Android app and, once available, the iOS app.</p>
+<p>These terms explain how you may use the app <strong>Lauscher</strong> and what you can expect from it. They apply to the web version at <a href="https://lauscher.app/" target="_blank" rel="noopener">lauscher.app</a> and <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (including the single-file version “lauscher-mobile.html”), the Android app and, once available, the iOS app.</p>
 
 <h3>In short</h3>
 <ul>
@@ -651,7 +651,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>distributing modified versions, such as modified APK files, even under a different name.</li>
 </ul>
 <p>Rights that the law gives you without my consent remain in place (for example under Sections 69d and 69e of the German Copyright Act, UrhG). The source code is publicly visible on GitHub, but as a whole it is not under an open-source license. What you may do there with public repositories, such as viewing and forking them on GitHub, is also governed by GitHub’s terms of service.</p>
-<p>Some components are under free licenses, for example the fonts, the libraries used, and the piano and guitar sounds. Their own license terms apply and take precedence over these terms. You can find them under <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
+<p>Some components are under free licenses, for example the fonts, the libraries used, and the piano and guitar sounds. Their own license terms apply and take precedence over these terms. You can find them under <a href="https://lauscher.app/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
 
 <h3>4. Rights to content</h3>
 <p>Where source code, texts, design, sounds, artwork and the mascot (“Lauschebär”) are legally protected and not under a free license, the rights remain with me or the respective rights holders.</p>
@@ -685,10 +685,10 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Lauscher links to external websites such as GitHub. Their operators are responsible for the content of those sites.</p>
 
 <h3>9. Privacy</h3>
-<p>The <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a> explains what data is involved and how it is processed.</p>
+<p>The <a href="https://lauscher.app/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a> explains what data is involved and how it is processed.</p>
 
 <h3>10. Changes to these terms</h3>
-<p>I may change these terms for the future, for example when new features are added or the law changes. For the web version, the version published at <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a> at the time you use it applies. For an installed app, the version included in that app applies. New terms only apply there once you install a newer version. Claims that have already arisen are not affected.</p>
+<p>I may change these terms for the future, for example when new features are added or the law changes. For the web version, the version published at <a href="https://lauscher.app/terms.html?lang=en" target="_blank" rel="noopener">lauscher.app/<wbr>terms.html</a> at the time you use it applies. For an installed app, the version included in that app applies. New terms only apply there once you install a newer version. Claims that have already arisen are not affected.</p>
 <p>The permission for paid music lessons in section 3 also applies to older versions of Lauscher.</p>
 
 <h3>11. Governing law</h3>
@@ -822,7 +822,7 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Eigene Inhalte &amp; Klang-Samples</h3>
-<p>Quellcode, Übungslogik, musikalische Phrasierung, Texte, Übersetzungen, Gestaltung, Grafiken und das Maskottchen („Lauschebär“) stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Rechte vorbehalten, soweit diese Inhalte geschützt sind und nichts anderes angegeben ist; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://jbkstr.github.io/lauscher/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
+<p>Quellcode, Übungslogik, musikalische Phrasierung, Texte, Übersetzungen, Gestaltung, Grafiken und das Maskottchen („Lauschebär“) stammen aus dem Projekt Lauscher (© 2026 Jens Strauch). Rechte vorbehalten, soweit diese Inhalte geschützt sind und nichts anderes angegeben ist; die oben genannten Klavier-Samples stehen unter CC BY 3.0, die Gitarren-Samples unter CC0 1.0. Einzelheiten zur erlaubten Nutzung findest du in den <a href="https://lauscher.app/terms.html" data-legal-nav="terms">Nutzungsbedingungen</a>.</p>
 <p>Vielen Dank an alle Entwicklerinnen, Entwickler und Gemeinschaften hinter den oben genannten freien Projekten.</p>
 `
     },
@@ -952,7 +952,7 @@ ${LAUSCHER_MIT_BODY}</div>
 </div>
 
 <h3>Lauscher – Original content &amp; audio samples</h3>
-<p>Source code, exercise logic, musical phrasing, texts, translations, visual design, artwork and the mascot (“Lauschebär”) are part of the Lauscher project (© 2026 Jens Strauch). Rights reserved where this content is protected and nothing else is stated; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
+<p>Source code, exercise logic, musical phrasing, texts, translations, visual design, artwork and the mascot (“Lauschebär”) are part of the Lauscher project (© 2026 Jens Strauch). Rights reserved where this content is protected and nothing else is stated; the piano samples listed above are licensed under CC BY 3.0 and the guitar samples under CC0 1.0. For permitted uses, see the <a href="https://lauscher.app/terms.html?lang=en" data-legal-nav="terms">Terms of Use</a>.</p>
 <p>Many thanks to all developers and communities behind the free and open-source projects listed above.</p>
 `
     }

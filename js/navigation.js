@@ -880,33 +880,33 @@ async function copyContactAddressToClipboard() {
 }
 
 // ---------- Über-Fenster: Lauscher teilen ----------
-// Solange Lauscher nicht in den App-Stores ist, zeigt der Link auf die GitHub-Releases (Android-APK).
-// Bewusst /releases statt /releases/latest: „latest“ ignoriert Vorabversionen (Beta) und wäre dann leer.
-const LAUSCHER_SHARE_URL = "https://github.com/jbkstr/lauscher/releases";
+const LAUSCHER_WEB_URL = "https://lauscher.app/";
+// Die Webversion läuft auf jedem Gerät sofort, ohne App-Store und Installation.
+const LAUSCHER_SHARE_URL = LAUSCHER_WEB_URL;
 
 function getShareLauscherText() {
   return tr(
-    "Lauscher – ruhiges Gehörtraining ohne Werbung und Tracking. Hier gibt es die Android-App:",
-    "Lauscher – calm ear training without ads or tracking. Get the Android app here:",
+    "Lauscher – ruhiges Gehörtraining ohne Werbung und Tracking. Probier es gleich im Browser aus:",
+    "Lauscher – calm ear training without ads or tracking. Try it right in your browser:",
     {
-      fr: "Lauscher – un entraînement de l’oreille au calme, sans pub ni pistage. L’application Android est ici :",
-      es: "Lauscher: entrenamiento auditivo tranquilo, sin anuncios ni rastreo. Aquí tienes la app para Android:",
-      it: "Lauscher – allenamento dell’orecchio in tranquillità, senza pubblicità né tracciamento. Ecco l’app Android:", nl: "Lauscher – rustige gehoortraining zonder reclame en tracking. Hier vind je de Android-app:",
-      da: "Lauscher – rolig hørelære uden reklame og sporing. Her finder du Android-appen:",
-      no: "Lauscher – rolig hørelære uten reklame og sporing. Her finner du Android-appen:",
-      pl: "Lauscher – spokojny trening słuchu bez reklam i śledzenia. Aplikacja na Androida jest tutaj:",
-      cs: "Lauscher – klidný trénink hudebního sluchu bez reklam a sledování. Aplikace pro Android je tady:",
-      tr: "Lauscher – reklamsız ve izlemesiz, sakin kulak eğitimi. Android uygulamasını burada bulabilirsin:",
-      uk: "Lauscher – спокійне тренування слуху без реклами й стеження. Застосунок для Android тут:",
-      ur: "Lauscher – اشتہارات اور ٹریکنگ کے بغیر پُرسکون سماعتی تربیت۔ اینڈرائیڈ ایپ یہاں ملے گی:",
-      ar: "Lauscher – تدريب سمعي هادئ بلا إعلانات أو تتبّع. احصل على تطبيق أندرويد من هنا:",
-      sv: "Lauscher – lugn gehörsträning utan reklam eller spårning. Hämta Android-appen här:",
-      el: "Lauscher – ήρεμη εξάσκηση της ακοής χωρίς διαφημίσεις και παρακολούθηση. Εδώ θα βρεις την εφαρμογή Android:",
-      fi: "Lauscher – rauhallista sävelkorvan harjoittelua ilman mainoksia ja seurantaa. Android-sovelluksen saat täältä:",
-      pt: "Lauscher: percepção musical com calma, sem anúncios nem rastreamento. Baixe o app para Android aqui:",
-      ja: "Lauscher – 広告もトラッキングもない、落ち着いた耳のトレーニング。Androidアプリはこちら：",
-      ko: "Lauscher – 광고도 추적도 없는 차분한 음감 훈련. Android 앱은 여기에서 받을 수 있어요:",
-      hu: "Lauscher – nyugodt hallásfejlesztés reklám és követés nélkül. Itt található az Android-app:"
+      fr: "Lauscher – un entraînement de l’oreille au calme, sans pub ni pistage. Essaie-le directement dans le navigateur :",
+      es: "Lauscher: entrenamiento auditivo tranquilo, sin anuncios ni rastreo. Pruébalo directamente en el navegador:",
+      it: "Lauscher – allenamento dell’orecchio in tranquillità, senza pubblicità né tracciamento. Provalo subito nel browser:", nl: "Lauscher – rustige gehoortraining zonder reclame en tracking. Probeer het meteen in de browser:",
+      da: "Lauscher – rolig hørelære uden reklame og sporing. Prøv det direkte i browseren:",
+      no: "Lauscher – rolig hørelære uten reklame og sporing. Prøv det rett i nettleseren:",
+      pl: "Lauscher – spokojny trening słuchu bez reklam i śledzenia. Wypróbuj od razu w przeglądarce:",
+      cs: "Lauscher – klidný trénink hudebního sluchu bez reklam a sledování. Vyzkoušej ho rovnou v prohlížeči:",
+      tr: "Lauscher – reklamsız ve izlemesiz, sakin kulak eğitimi. Hemen tarayıcıda dene:",
+      uk: "Lauscher – спокійне тренування слуху без реклами й стеження. Спробуй одразу в браузері:",
+      ur: "Lauscher – اشتہارات اور ٹریکنگ کے بغیر پُرسکون سماعتی تربیت۔ اسے ابھی براؤزر میں آزمائیں:",
+      ar: "Lauscher – تدريب سمعي هادئ بلا إعلانات أو تتبّع. جرّبه مباشرةً في المتصفح:",
+      sv: "Lauscher – lugn gehörsträning utan reklam eller spårning. Testa direkt i webbläsaren:",
+      el: "Lauscher – ήρεμη εξάσκηση της ακοής χωρίς διαφημίσεις και παρακολούθηση. Δοκίμασέ το κατευθείαν στο πρόγραμμα περιήγησης:",
+      fi: "Lauscher – rauhallista sävelkorvan harjoittelua ilman mainoksia ja seurantaa. Kokeile heti selaimessa:",
+      pt: "Lauscher: percepção musical com calma, sem anúncios nem rastreamento. Experimente direto no navegador:",
+      ja: "Lauscher – 広告もトラッキングもない、落ち着いた耳のトレーニング。ブラウザですぐに試せます：",
+      ko: "Lauscher – 광고도 추적도 없는 차분한 음감 훈련. 브라우저에서 바로 사용해 보세요:",
+      hu: "Lauscher – nyugodt hallásfejlesztés reklám és követés nélkül. Próbáld ki rögtön a böngészőben:"
     }
   );
 }
@@ -1019,8 +1019,6 @@ function openSupportPage() {
     kind: "link"
   });
 }
-
-const LAUSCHER_WEB_URL = "https://jbkstr.github.io/lauscher/";
 
 function openWebVersionPage() {
   const a = document.createElement("a");
