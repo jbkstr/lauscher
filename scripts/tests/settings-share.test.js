@@ -160,7 +160,14 @@ module.exports = (t) => {
     assert.strictEqual(plain(sb.parseSharedLinkText(settings)).kind, "settings");
     assert.strictEqual(plain(sb.parseSharedLinkText(`Hallo!\nHier der Link: ${settings}\nBis Dienstag`)).title, "Start");
     assert.strictEqual(plain(sb.parseSharedLinkText(`<${homework}>`)).mode, "interval-melodic");
-    ["", null, "hallo", "https://example.org/#abc", "#set=", "https://jbkstr.github.io/lauscher/"].forEach(text => assert.strictEqual(sb.parseSharedLinkText(text), null, String(text)));
+    // Verteilte Links und QR-Codes mit der alten Adresse gelten weiter
+    ["https://jbkstr.github.io/lauscher/", "https://lauscher.app/"].forEach(base => {
+      const move = (url) => base + url.slice(url.indexOf("#"));
+      assert.strictEqual(plain(sb.parseSharedLinkText(move(settings))).title, "Start", base);
+      assert.strictEqual(plain(sb.parseSharedLinkText(move(homework))).mode, "interval-melodic", base);
+      assert.strictEqual(plain(sb.parseSharedLinkText(`${base}#mix=interval-melodic:2`)).level, 2, base);
+    });
+    ["", null, "hallo", "https://example.org/#abc", "#set=", "https://jbkstr.github.io/lauscher/", "https://lauscher.app/"].forEach(text => assert.strictEqual(sb.parseSharedLinkText(text), null, String(text)));
   });
 
   t.test("Erster Start: Der Schritt mit den Einstellungen ersetzt Profil und Einstieg, Ablehnen bringt beide zurück", { tier: "fast" }, (ctx) => {

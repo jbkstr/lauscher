@@ -2,7 +2,7 @@
 
 **Lauscher** (*Listen a little closer.*) is an ad-free, tracker-free web app for ear training, music theory, sight-reading, singing and studio listening. It runs entirely in the browser: no backend, no login, no analytics, no third-party requests. The web version only contacts its own address on GitHub Pages to load and update itself. It installs as an offline-capable PWA, and there are native Android and iOS apps built with Capacitor.
 
-**Web app:** https://jbkstr.github.io/lauscher/ · **Android (APK):** [Releases](https://github.com/jbkstr/lauscher/releases) · **What's new:** [Changelog](CHANGELOG.md)
+**Web app:** https://lauscher.app/ · **Android (APK):** [Releases](https://github.com/jbkstr/lauscher/releases) · **What's new:** [Changelog](CHANGELOG.md)
 
 The source code is public for viewing, but it is not open source. See [License](#license).
 
@@ -97,7 +97,7 @@ The **Knowledge** tab contains interactive theory modules with playable audio ex
 - **21 languages:** Deutsch, English, Español, Français, Italiano, Português (Brasil), Nederlands, Dansk, Norsk, Polski, Čeština, Magyar, Svenska, Suomi, Türkçe, Ελληνικά, Українська, اردو, العربية, 日本語 and 한국어, with full RTL layout for Urdu and Arabic, French typography rules, plus German (`H / B / Cis`) or international (`B / Bb / C#`) note names.
 - **Themes:** 5 standard themes (*Forest Glade*, *Morning Dew*, *Dusk*, *Ambient*, *Metal*) + **4 unlockable milestone bonus themes** (*Midnight*, *Concert Hall*, *Analog Studio*, *Sound Cosmos*) + **4 color vision themes** (*Red-weak*, *Green-weak*, *Blue-weak*, *No color*), each with light/dark/system modes, plus 3 custom theme slots.
 - **Account:** musician profile, role, weekly goal, break reminder, milestones and musician titles.
-- **Stored on your device:** profile, practice progress and settings are kept in `localStorage` and are not sent to the developer. The web version also caches its files for offline use, and the native apps keep a backup copy in the app's own storage. Device backups may include app data. See the [privacy policy](https://jbkstr.github.io/lauscher/privacy.html?lang=en) and [legal notice](https://jbkstr.github.io/lauscher/imprint.html?lang=en). Back up, restore or reset your whole profile (practice progress, exam history, milestones, mixes, themes) as `lauscher-profil-YYYY-MM-DD.json`.
+- **Stored on your device:** profile, practice progress and settings are kept in `localStorage` and are not sent to the developer. The web version also caches its files for offline use, and the native apps keep a backup copy in the app's own storage. Device backups may include app data. See the [privacy policy](https://lauscher.app/privacy.html?lang=en) and [legal notice](https://lauscher.app/imprint.html?lang=en). Back up, restore or reset your whole profile (practice progress, exam history, milestones, mixes, themes) as `lauscher-profil-YYYY-MM-DD.json`.
 
 ---
 
@@ -171,7 +171,7 @@ The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mi
 ## Deployment & Native Apps
 
 - **Pull requests:** [`.github/workflows/check.yml`](.github/workflows/check.yml) builds the packages and runs the project check and the tooling tests on every pull request. It uses placeholders instead of the private samples, so it needs no credentials.
-- **GitHub Pages:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It fetches the samples with a read-only deploy key, runs the project check and publishes the app. Once the Cloudflare credentials are set, the same files also go to `lauscher.app` ([`.github/cloudflare/`](.github/cloudflare/)). Nothing goes live if the check fails.
+- **Web:** every push to `main` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml). It fetches the samples with a read-only deploy key, runs the project check and publishes the app to `lauscher.app` ([`.github/cloudflare/`](.github/cloudflare/)) and, until the move is complete, to the old address on GitHub Pages. Nothing goes live if the check fails.
 - **Android:** the Capacitor project lives outside this repo. [`scripts/sync-android.sh`](scripts/sync-android.sh) copies the web files, installs the native plugins (raw-audio tuner, MIDI, local reminders, file system, share) and syncs the project.
 - **iOS:** the Capacitor project also lives outside this repo. [`scripts/sync-ios.sh`](scripts/sync-ios.sh) copies the web files, installs the iOS plugins (including CoreMIDI for USB & Bluetooth LE MIDI on iOS/iPadOS/Apple Silicon macOS, local reminders and audio-session integration) and syncs the Xcode project.
 - **Versions:** bumped only with `python3 scripts/bump-version.py`; see [`CHANGELOG.md`](CHANGELOG.md).
@@ -182,4 +182,4 @@ The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mi
 
 Copyright © 2026 Jens Strauch. All rights reserved.
 
-The source code is public for viewing only. Copying, modifying, distributing, publishing or using it commercially, in whole or in part, requires written permission. [`LICENSE.md`](LICENSE.md) has the full text in German and English. Fonts, sounds and libraries by others are covered by their own licenses, listed under [Licenses](https://jbkstr.github.io/lauscher/licenses.html?lang=en). Using the app is covered by the [Terms of Use](https://jbkstr.github.io/lauscher/terms.html?lang=en).
+The source code is public for viewing only. Copying, modifying, distributing, publishing or using it commercially, in whole or in part, requires written permission. [`LICENSE.md`](LICENSE.md) has the full text in German and English. Fonts, sounds and libraries by others are covered by their own licenses, listed under [Licenses](https://lauscher.app/licenses.html?lang=en). Using the app is covered by the [Terms of Use](https://lauscher.app/terms.html?lang=en).

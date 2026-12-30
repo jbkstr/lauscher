@@ -145,6 +145,32 @@ module.exports = (t) => {
     assert.equal(sb.parseHomeworkHash("#hw=path=unknown&stage=1"), null);
   });
 
+  t.test("Geteilte Links führen zu lauscher.app, auch aus den Apps und von der alten Adresse", { tier: "fast" }, () => {
+    const saved = sb.window.location;
+    const linkAt = (href, capacitor) => {
+      const { protocol, hostname, origin, pathname } = new URL(href);
+      sb.window.location = { protocol, hostname, origin: origin === "null" ? `${protocol}//${hostname}` : origin, pathname, hash: "", search: "", href };
+      if (capacitor) sb.window.Capacitor = capacitor;
+      try {
+        return sb.buildHomeworkShareUrl({ mode: "interval-melodic", level: 2 }).split("#")[0];
+      } finally {
+        if (capacitor) delete sb.window.Capacitor;
+      }
+    };
+    const native = { isNativePlatform: () => true };
+    try {
+      for (const href of ["https://lauscher.app/", "https://jbkstr.github.io/lauscher/", "http://localhost:8000/", "file:///lauscher-mobile.html"]) {
+        assert.strictEqual(linkAt(href), "https://lauscher.app/", href);
+      }
+      for (const href of ["https://localhost/", "capacitor://localhost/"]) {
+        assert.strictEqual(linkAt(href, native), "https://lauscher.app/", `App: ${href}`);
+      }
+      assert.strictEqual(linkAt("https://example.org/ueben/"), "https://example.org/ueben/", "andere Adressen teilen sich selbst");
+    } finally {
+      sb.window.location = saved;
+    }
+  });
+
   t.test("Lernpfad-Start: ansehen, aktivieren, Explorer-Sperre und Dialogwechsel", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     const dom = ctx.dom();
@@ -515,7 +541,7 @@ module.exports = (t) => {
     sb.setModalVisibility = () => {};
     sb.pushAppHistory = () => {};
     sb.clearHomeworkUrlHash = () => {};
-    const link = () => sb.parseHomeworkHash(dom.el("homeworkShareUrlInput").value.split("lauscher/")[1]);
+    const link = () => sb.parseHomeworkHash(dom.el("homeworkShareUrlInput").value.split("https://lauscher.app/")[1]);
     sb.openHomeworkShareModal({ mode: "interval-melodic", level: 2 });
     assert.strictEqual(link().limitValue, undefined);
     sb.setHomeworkShareLimit({ limitType: "tasks", limitValue: 10 });
