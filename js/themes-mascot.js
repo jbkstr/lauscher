@@ -1503,13 +1503,13 @@ function isFirstRunOnboardingNeeded() {
 function loadVisualPrefs() {
   try {
     if (typeof localStorage === "undefined") {
-      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: false, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
+      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
     }
     const raw = localStorage.getItem(VISUAL_PREFS_STORAGE_KEY);
     if (!raw) {
       const hasProfile = Boolean(localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY));
       // Ohne gespeicherte Wahl folgt Hell/Dunkel dem Gerät
-      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: false, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
+      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
     }
     const parsed = JSON.parse(raw);
     const pinHash = typeof parsed?.explorerPinHash === "string" && /^v1:[0-9a-f]{16}$/.test(parsed.explorerPinHash)
@@ -1522,13 +1522,14 @@ function loadVisualPrefs() {
       language: typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(parsed?.language) : (parsed?.language === "en" ? "en" : "de"),
       autoNextAfterCorrect: parsed?.autoNextAfterCorrect !== false,
       playCorrectAnswerAudio: parsed?.playCorrectAnswerAudio !== false,
-      playWrongAnswerCompare: parsed?.playWrongAnswerCompare === true,
+      // Seit dem 29.12.2026 anfangs an. Ein gespeichertes „aus“ bleibt, auch wenn es noch der alte Standard war.
+      playWrongAnswerCompare: parsed?.playWrongAnswerCompare !== false,
       onboardingDone: parsed?.onboardingDone !== false,
       explorerMode: parsed?.explorerMode === true,
       explorerPinHash: pinHash
     };
   } catch (_err) {
-    return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: false, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
+    return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
   }
 }
 
@@ -1694,7 +1695,7 @@ function buildVisualPrefsPayload(
   onboardingDone = (typeof state !== "undefined" ? state?.settings?.onboardingDone : true),
   explorerMode = (typeof state !== "undefined" ? Boolean(state?.settings?.explorerMode) : false),
   explorerPinHash = (typeof state !== "undefined" ? (state?.settings?.explorerPinHash || "") : ""),
-  playWrongAnswerCompare = (typeof state !== "undefined" ? state?.settings?.playWrongAnswerCompare : false)
+  playWrongAnswerCompare = (typeof state !== "undefined" ? state?.settings?.playWrongAnswerCompare : true)
 ) {
   const validLang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(language) : (language === "en" ? "en" : "de");
   const validAutoNext = autoNextAfterCorrect !== false;
@@ -1710,7 +1711,7 @@ function buildVisualPrefsPayload(
     language: validLang,
     autoNextAfterCorrect: validAutoNext,
     playCorrectAnswerAudio: validAnswerAudio,
-    playWrongAnswerCompare: playWrongAnswerCompare === true,
+    playWrongAnswerCompare: playWrongAnswerCompare !== false,
     onboardingDone: validOnboardingDone,
     explorerMode: validExplorerMode,
     explorerPinHash: validPinHash
@@ -1726,7 +1727,7 @@ function saveVisualPrefs(
   onboardingDone = (typeof state !== "undefined" ? state?.settings?.onboardingDone : true),
   explorerMode = (typeof state !== "undefined" ? Boolean(state?.settings?.explorerMode) : false),
   explorerPinHash = (typeof state !== "undefined" ? (state?.settings?.explorerPinHash || "") : ""),
-  playWrongAnswerCompare = (typeof state !== "undefined" ? state?.settings?.playWrongAnswerCompare : false)
+  playWrongAnswerCompare = (typeof state !== "undefined" ? state?.settings?.playWrongAnswerCompare : true)
 ) {
   try {
     if (typeof localStorage === "undefined") return;

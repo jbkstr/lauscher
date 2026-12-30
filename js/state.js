@@ -117,7 +117,7 @@ class AppState {
       loop: false,
       autoNextAfterCorrect: initialVisual.autoNextAfterCorrect,
       playCorrectAnswerAudio: initialVisual.playCorrectAnswerAudio !== false,
-      playWrongAnswerCompare: initialVisual.playWrongAnswerCompare === true,
+      playWrongAnswerCompare: initialVisual.playWrongAnswerCompare !== false,
       solfegeAutoNext: initialVisual.autoNextAfterCorrect,
       melodyAutoNext: initialVisual.autoNextAfterCorrect,
       appearance: initialVisual.appearance,
@@ -1375,9 +1375,9 @@ function setPlayCorrectAnswerAudioPreference(nextEnabled) {
   syncAnswerSoundToggleUI();
 }
 
-/** „Vergleich nach Fehlern abspielen“ (autoPlayWrongAnswerCompare in js/playback.js), anfangs aus */
+/** „Vergleich nach Fehlern abspielen“ (autoPlayWrongAnswerCompare in js/playback.js), anfangs an */
 function shouldPlayWrongAnswerCompare() {
-  return state?.settings?.playWrongAnswerCompare === true;
+  return state?.settings?.playWrongAnswerCompare !== false;
 }
 
 function setWrongAnswerComparePreference(enabled) {
