@@ -540,6 +540,8 @@ function playWrongAnswerCompareSide(side) {
 // Kurze Stille vor dem Vergleich und zwischen beiden Seiten, damit die Klänge nicht ineinanderlaufen
 const WRONG_COMPARE_LEAD_MS = 280;
 const WRONG_COMPARE_GAP_MS = 350;
+// Leseübungen, die auch nach einer richtigen Antwort still bleiben: Hier klingt der Vergleich nur auf Tipp
+const WRONG_COMPARE_SILENT_MODES = Object.freeze(["notation-scales", "notation-meter"]);
 
 /** Hebt im Hörpaar die Seite hervor, die gerade von selbst erklingt; null räumt auf. */
 function markWrongCompareSide(side) {
@@ -554,6 +556,7 @@ function markWrongCompareSide(side) {
  */
 function autoPlayWrongAnswerCompare(ex) {
   if (!shouldPlayWrongAnswerCompare() || state.exam?.active || state.master.muted || !(state.master.volume > 0)) return;
+  if (WRONG_COMPARE_SILENT_MODES.includes(ex?.type)) return;
   if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) return;
   const diag = state.wrongAnswerData;
   if (!diag?.chosen || !diag.target) return;

@@ -11,11 +11,11 @@
 | Wann | Wer | Was | PR |
 |---|---|---|---|
 | 30.12.2026 | Codex | Charaktermodell 1.0 für Lauschebär dokumentiert. Freistellung, Größe, Zählpfote und Metal-Ohren korrigiert, Gesichter, Körperbau, Pfoten und Schwänze angeglichen. | [210](https://github.com/jbkstr/lauscher/pull/210) |
+| 30.12.2026 | Claude 2 | „Tonleiter erkennen“ und „Taktart lesen“ bleiben nach einem Fehler still (`WRONG_COMPARE_SILENT_MODES`), Hinweis in 21 Sprachen. | [211](https://github.com/jbkstr/lauscher/pull/211) |
 | 30.12.2026 | Claude 2 | „Vergleich nach Fehlern abspielen“ ist anfangs an, ein gespeichertes „aus“ bleibt. | [209](https://github.com/jbkstr/lauscher/pull/209) |
 | 29.12.2026 | Claude 2 | Freundliche Rückkehr: Nach mindestens sieben Tagen Pause begrüßt Lauschebär einmal auf der Startseite und bietet drei leichte Aufgaben an (21 Sprachen, Profilschema 31). | [208](https://github.com/jbkstr/lauscher/pull/208) |
 | 29.12.2026 | Claude 1 | Groove bei „Puls und Echo“ setzt immer auf dem Schlag ein, „Welcher Akkord passt?“ wiederholt keine Melodie direkt, weniger Rechenzeit nach jeder gelösten Aufgabe. | [207](https://github.com/jbkstr/lauscher/pull/207) |
 | 29.12.2026 | Claude 1 | Logiktests hängen nicht mehr vom Startwert ab und laufen in 77 statt 102 s. | [206](https://github.com/jbkstr/lauscher/pull/206) |
-| 29.12.2026 | Claude 1 | 17 Darstellungsfehler auf schmalen Handys behoben (Instrumentennamen, Japanisch, Koreanisch, Arabisch, Urdu, Klavierbegleitung). Die Textprüfung misst die Wissensartikel wieder mit. | [205](https://github.com/jbkstr/lauscher/pull/205) |
 
 ## Gerade in Arbeit
 

@@ -208,6 +208,27 @@ module.exports = (t) => {
     state.exam = null;
   });
 
+  t.test("Vergleich nach Fehlern: „Tonleiter erkennen“ und „Taktart lesen“ bleiben nach jeder Antwort still, die Knöpfe spielen", (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    state.settings.autoNextAfterCorrect = false;
+    assert.strictEqual(state.settings.playWrongAnswerCompare, true);
+    for (const mode of ["notation-scales", "notation-meter"]) {
+      state.setMode(mode);
+      sb.generateExercise();
+      const ex = answerWrong(state, spy);
+      timers.advance(10000);
+      assert.deepStrictEqual(spy.soundCalls().map(c => c.name), [], `${mode}: still nach dem Fehler`);
+      assert.ok(sb.playWrongAnswerCompareSide("chosen") > 0, `${mode}: der Knopf spielt`);
+      timers.advance(10000);
+      sb.stopPlayback();
+      spy.reset();
+      sb.handleAnswer(ex.targetItem.key, null);
+      timers.advance(3000);
+      assert.deepStrictEqual(spy.soundCalls().map(c => c.name), [], `${mode}: still nach der richtigen Antwort`);
+      sb.stopPlayback();
+    }
+  });
+
   t.test("Vergleich nach Fehlern: „Wiederholen“ läuft danach weiter", async (ctx) => {
     const { state, timers, spy } = setup(ctx);
     state.setMode("interval-harmonic");
@@ -232,6 +253,7 @@ module.exports = (t) => {
     const problems = [];
     const checked = new Set();
     for (const mode of Object.keys(getLex("EXERCISE_MODE_REGISTRY"))) {
+      if (getLex("WRONG_COMPARE_SILENT_MODES").includes(mode)) continue; // bleiben still, eigener Test
       for (const level of sb.getExerciseModeSpec(mode).levels || [1]) {
         setModeLevel(state, mode, level);
         sb.generateExercise();

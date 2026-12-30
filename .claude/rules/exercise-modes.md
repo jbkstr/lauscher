@@ -66,7 +66,7 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 ## Vergleich nach Fehlern (js/playback.js)
 
 - `playWrongAnswerCompareSide(side)` spielt eine Seite des Hörpaars und **liefert ihre Klangdauer in ms** (0 = nichts gespielt). Der Hook `playCompare(ex, diag, side)` muss sie ebenfalls zurückgeben, sonst bleibt der automatische Vergleich nach der eigenen Wahl stehen.
-- „Vergleich nach Fehlern abspielen“ (`settings.playWrongAnswerCompare`, Darstellungs-Einstellungen, anfangs an; ein gespeichertes „aus“ bleibt): `autoPlayWrongAnswerCompare` spielt erst die eigene Wahl, dann den gesuchten Klang. Nur im Fehlerzweig von `handleDefaultAnswer`, nie in Prüfungen, Demos oder stumm. Jeder Abbruch läuft über `playbackId` oder `_playRequestGen`. Eine laufende Schleife („Wiederholen“) geht danach weiter.
+- „Vergleich nach Fehlern abspielen“ (`settings.playWrongAnswerCompare`, Darstellungs-Einstellungen, anfangs an; ein gespeichertes „aus“ bleibt): `autoPlayWrongAnswerCompare` spielt erst die eigene Wahl, dann den gesuchten Klang. Nur im Fehlerzweig von `handleDefaultAnswer`, nie in Prüfungen, Demos oder stumm und nicht in `WRONG_COMPARE_SILENT_MODES` („Tonleiter erkennen“, „Taktart lesen“ bleiben still). Jeder Abbruch läuft über `playbackId` oder `_playRequestGen`. Eine laufende Schleife („Wiederholen“) geht danach weiter.
 
 ## Rückmeldung nach einem Fehler
 
