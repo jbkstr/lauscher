@@ -15,6 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - If “Major or minor” is still mostly guesswork after 20 tasks (fewer than 15 right on the first try), Lauscher says once that many people find this hard at first and suggests practicing melodies or rhythm before coming back. You can also just keep going.
 
 **Improved**
+- The Android app now downloads directly from lauscher.app/android instead of GitHub, and the page always offers the latest version.
 - Links and QR codes for homework and settings now lead to lauscher.app, no matter which address or app you share them from. Links you have already shared keep working.
 - “Share Lauscher” now sends the web app at lauscher.app, which runs right in the browser on any device, instead of the Android download.
 - On your first visit to the web app, the piano now loads earlier. If it is still on its way when you tap play, Lauscher briefly waits and tells you so instead of starting with a substitute tone.

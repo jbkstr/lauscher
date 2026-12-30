@@ -275,8 +275,8 @@ def print_browser_hints(info: dict, *, synced: bool, base: str, explicit: bool) 
         hints.append("Betroffene Ansicht im Browser öffnen (Konsole fehlerfrei)")
     if info["a11y_hint"]:
         hints.append(info["a11y_hint"])
-    if not synced and (info["web_changed"] or info["native_changed"]):
-        hints.append("Native Sync am Paketende und vor Gerätetest/Release nach erfolgreichem Build: python3 scripts/finish.py --sync-only")
+    if not synced and info["native_changed"]:
+        hints.append("Nativer Code geändert: wirkt erst mit dem nächsten Android-Release (RELEASING.md), jetzt kein Sync nötig")
     for h in hints:
         print(f"ℹ {h}")
 

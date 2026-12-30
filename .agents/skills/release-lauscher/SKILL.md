@@ -8,7 +8,7 @@ description: >-
 
 # Release-Ablauf (Lauscher)
 
-Verbindliche Referenz ist [RELEASING.md](../../../RELEASING.md) – vor dem Start kurz gegenlesen. Die KI baut **nie** selbst die signierte APK und fasst den Release-Keystore nicht an.
+Verbindliche Referenz ist [RELEASING.md](../../../RELEASING.md) – vor dem Start kurz gegenlesen. Ein Release bringt eine neue Android-APK, die Web-App auf `lauscher.app` geht ohnehin mit jedem Merge live. Play Store und iOS sind zurückgestellt. Die KI baut **nie** selbst die signierte APK und fasst den Release-Keystore nicht an.
 
 ## Teil A – Release vorbereiten (KI)
 
@@ -36,7 +36,7 @@ Verbindliche Referenz ist [RELEASING.md](../../../RELEASING.md) – vor dem Star
    - `samples.sh pull` **ohne** `--if-missing` (sonst veraltete Klänge in der APK).
    - Bei rotem `check-project.py`: stoppen & klären (kein Release mit roten Checks).
    - `python3 scripts/test-scope.py` prüfen: Wurden seit dem letzten Tag Audio-Dateien geändert, zusätzlich `python3 scripts/audio-audit.py --check` (Chrome) ausführen und Auffälligkeiten melden.
-   - Danach Native-Sync: `python3 scripts/finish.py --sync-only`.
+   - Danach Android-Sync: `scripts/sync-android.sh --no-open --skip-build` (iOS nur auf Auftrag).
 
 5. **Release-Commit & Übergabe (Stopp vor Teil B)**
    - Nur Repo-Dateien committen (nie APKs, Samples, `lauscher-mobile.html` oder `docs/`): `Release <version> (Build N)`. Noch **nicht** pushen.
@@ -48,8 +48,8 @@ Nutzer baut die APK in Android Studio (`~/Documents/lauscher-android/android/app
 
 ## Teil C – Veröffentlichen (KI, nach Nutzer-Freigabe)
 
-1. APK-Existenz mit exakter Version **und** Build-Nummer prüfen (`ls -l …`), dann die Downloadseite umstellen (`python3 scripts/android-release.py PFAD.apk`) und `android-page/release.js` committen.
+1. APK-Existenz mit exakter Version **und** Build-Nummer prüfen (`ls -l …`). An der Downloadseite ist nichts einzutragen.
 2. Nach Ja des Nutzers: Push, PR nach `main`, Checks abwarten, Merge (`--merge`, nie `--force`). Ist `main` inzwischen weiter, nicht blind mergen (siehe `RELEASING.md`).
 3. Annotierten Tag auf `origin/main` setzen & pushen (`v<version>`).
 4. Release-Notizen aus `CHANGELOG.md` extrahieren und GitHub-Release mit APK (`--prerelease`) erstellen.
-5. `gh release view v<version>` & `gh run list --workflow pages.yml --limit 1` prüfen und dem Nutzer den Release-Link nennen.
+5. `gh release view v<version>` & `gh run list --workflow deploy.yml --limit 1` prüfen: Das Release startet die Veröffentlichung neu, `lauscher.app/android` übernimmt die APK selbst. Dem Nutzer `https://lauscher.app/android` nennen.

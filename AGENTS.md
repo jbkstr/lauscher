@@ -2,6 +2,14 @@
 
 Mit dem Nutzer Deutsch sprechen. Gehörbildung & Musiktheorie mit Waschbär „Lauschebär“, rein lokal ohne Backend, Login oder Tracker.
 
+## Schwerpunkt: die Web-App auf lauscher.app
+
+- **`https://lauscher.app` ist Lauscher:** im Browser und als App vom Home-Bildschirm. Dafür planen, gestalten und prüfen: zuerst Handy (Safari auf dem iPhone, Chrome auf Android), dann Tablet und Computer. Jeder Merge nach `main` geht dort sofort live.
+- **Play Store und iOS-Release sind zurückgestellt.** Ohne Auftrag keine Arbeit nur für native Apps, kein Native-Sync, keine Store-Vorbereitung. Nativen Code nicht ausbauen, aber lauffähig lassen.
+- **Android-APK** gibt es zusätzlich unter `lauscher.app/android`, neu nur per Release ([RELEASING.md](RELEASING.md)). Die Seite holt sich die neueste APK selbst.
+- `jbkstr.github.io/lauscher` ist die alte Adresse, nur noch für den Umzug: nirgends neu verlinken.
+- Das Repo kann privat werden: Nutzer nie auf GitHub verweisen, Workflows ohne GitHub Pages lauffähig halten (`--topic pwa-deploy`).
+
 ## Gezielt arbeiten
 
 - Zuerst `main` holen, [STATUS.md](STATUS.md) lesen, offene PRs/Zweige prüfen. `STATUS.md` im PR mitpflegen (nie eigener PR), Erledigtes streichen, ≤ 80 Z., nichts Privates (Repo öffentlich).
@@ -29,6 +37,6 @@ Mit dem Nutzer Deutsch sprechen. Gehörbildung & Musiktheorie mit Waschbär „L
 1. DE+EN zuerst. Zwischendurch `finish.py --quick`, vor Abschluss `finish.py` (`--dev` bei offenen Zielsprachen). Bei neuen/geänderten Texten ausdrücklich fragen, ob fehlende Übersetzungen im Batch ergänzt werden oder DE+EN vorerst genügt; danach gemäß `i18n.md` übersetzen & bauen.
 2. Browser prüfen (`python3 -m http.server 8000`, `http://localhost:8000`, nie `file://`), Konsole fehlerfrei; Layout/Text per Smoke-Tests (`testing.md`).
 3. Neue/geänderte Bedienelemente & Ansichten: `browser-check.py --a11y` fehlerfrei + Hand-Checkliste (`--topic testing#a11y-pruefung`); Ergebnis im Bericht.
-4. Native-Sync gebündelt am Paketende / vor Gerätetests & Releases: `finish.py --sync-only` nach Build. IDEs öffnet der Nutzer.
+4. Native-Sync nur für ein Android-Release oder auf Auftrag ([RELEASING.md](RELEASING.md)). IDEs öffnet der Nutzer.
 
 `CHANGELOG.md` englisch unter `Unreleased`. Version nur bei Releases per `scripts/bump-version.py` (`version.js`, Build nie senken, [RELEASING.md](RELEASING.md)). Release-Pflicht: Rückfragen zu Version & `LAUSCHER_LEGAL_DRAFT`, alle aktiven Sprachen, Deep-Check, ggf. Audio-Audit.

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.68.0-beta-b87-853a7d669cbc";
+const CACHE_NAME = "lauscher-0.68.0-beta-b87-7d985696fa71";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -181,12 +181,12 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=30a40d549954",
+  "./index.html": "./index.html?h=0620fd909997",
   "./manifest.webmanifest": "./manifest.webmanifest?h=6da264a908a1",
-  "./imprint.html": "./imprint.html?h=b4b5dc5fa5c4",
-  "./privacy.html": "./privacy.html?h=d91f7c28df50",
-  "./terms.html": "./terms.html?h=dbb9201a0fe1",
-  "./licenses.html": "./licenses.html?h=2d062cbb622b",
+  "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
+  "./privacy.html": "./privacy.html?h=f2bdab9785bd",
+  "./terms.html": "./terms.html?h=5b5995bed517",
+  "./licenses.html": "./licenses.html?h=e9182058bfa0",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=d752cb59318f",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
@@ -403,7 +403,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=951c892bdc5c",
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=501bd97dfcb8",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=a3220e36f352",
-  "./legal.js": "./legal.js?h=1f74a5ecd496",
+  "./legal.js": "./legal.js?h=d3258366b8ea",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=bfad457824d8&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=f66bf57d37ec&v=2",
@@ -449,6 +449,8 @@ const RUNTIME_KEY_BY_HREF = new Map(
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
 const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html"].map((url) => new URL(url, self.location).href));
+// Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
+const DOWNLOADS_HREF = new URL("./android/", self.location).href;
 
 async function runQueue(items, concurrency, task) {
   const queue = items.slice();
@@ -539,6 +541,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   const hrefNoQuery = url.origin + url.pathname;
+  if (hrefNoQuery.startsWith(DOWNLOADS_HREF)) return;
 
   if (request.mode === "navigate") {
     if (ONLINE_PAGE_HREFS.has(hrefNoQuery)) {
