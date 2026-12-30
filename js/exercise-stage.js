@@ -638,12 +638,14 @@ function getExerciseStreakScopeKey() {
   const s = state?.settings;
   if (!s) return "";
   const mode = String(s.mode || "cadence");
+  const selection = state.currentExercise?.answerSelection; // eigene Antwort-Auswahl: eigene Serie
+  const suffix = selection ? `:${selection}` : "";
   const registeredStreakScope = getExerciseModeHandler(mode, "streakScope");
   if (typeof registeredStreakScope === "function") {
-    return registeredStreakScope(mode, s);
+    return registeredStreakScope(mode, s) + suffix;
   }
   const level = getExerciseModeCurrentLevel(mode, s);
-  return `${mode}:${level}`;
+  return `${mode}:${level}${suffix}`;
 }
 
 function resetExerciseStreakState(scopeKey = null) {
@@ -722,8 +724,8 @@ function recordExerciseStreakSuccess(ex) {
   }
   ex.streakCounted = true;
   playExerciseHaptics(ex, true);
-  // Stand pro Stufe (profile.levelStats): gelöst, und ob ohne Fehlversuch
-  if (typeof recordPracticeNodeResult === "function") recordPracticeNodeResult(!ex.hadWrongAttempt);
+  // Stand pro Stufe (profile.levelStats): gelöst, und ob ohne Fehlversuch. Mit eigener Antwort-Auswahl wäre „Sitzt sicher“ zu leicht
+  if (typeof recordPracticeNodeResult === "function" && !ex.answerSelection) recordPracticeNodeResult(!ex.hadWrongAttempt);
   noteListeningAidSolved(ex);
   if (typeof noteFocusDrillSolved === "function") noteFocusDrillSolved(ex);
   if (typeof noteDailyRoundSolved === "function") noteDailyRoundSolved(ex);

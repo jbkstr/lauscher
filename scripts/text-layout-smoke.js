@@ -714,6 +714,28 @@
       w.renderMajorMinorBreak();
       w.setModalVisibility("majorMinorBreak");
     });
+    // Eigene Antwort-Auswahl (js/answer-selection.js): Fenster über der Übung mit laufender Auswahl und verwechseltem Paar
+    for (const [mode, level] of [["interval-harmonic", 5], ["interval-chords", 4], ["modes-scale", 2], ["cadence-endings", 4], ["modulation", 4], ["rhythm-groove", 1]]) {
+      screens.push({ id: `answer-selection:${mode}`, group: "modals",
+        async open() {
+          this._prev = { profile: B.state.profile, settings: { ...B.state.settings } };
+          B.state.profile = JSON.parse(JSON.stringify(B.state.profile));
+          Object.assign(B.state.settings, { mode, [w.getExerciseModeLevelSettingKey(mode)]: level });
+          w.switchView("exercise");
+          w.generateExercise();
+          const { answerPool, reviewScope } = B.state.currentExercise;
+          const pair = answerPool.slice(1, 3);
+          if (reviewScope) w.noteReviewConfusion(reviewScope, ...pair);
+          w.toggleAnswerSelectionPopover();
+          w.setAnswerSelection(pair);
+          return modalRoots(d, "inlineAnswerSelectionPopover");
+        },
+        cleanup() {
+          Object.assign(B.state, { profile: this._prev.profile, answerSelection: null });
+          Object.assign(B.state.settings, this._prev.settings);
+          w.switchView("home");
+        } });
+    }
     listeningAid("compare", { phase: "compare", status: w.tr("Zuerst Dur, dann Moll.", "First major, then minor.") });
     listeningAid("task", { phase: "task", index: 1 });
     listeningAid("missed", { phase: "answered", index: 1, answer: "maj" });

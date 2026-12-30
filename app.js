@@ -1183,6 +1183,7 @@ document.addEventListener("DOMContentLoaded", () => {
       [inlineIntervalHelpPopover, intervalHelpChipBtn],
       [inlineModesRootPopover, modesRootBadge],
       [inlineModesPadPopover, modesPadBtn],
+      [document.getElementById("inlineAnswerSelectionPopover"), document.getElementById("answerSelectionChipBtn")],
       [droneMixStrip, droneMixBtn]
     ].forEach(([pop, btn]) => {
       if (pop && pop !== exceptPopover) {
@@ -1632,6 +1633,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHearingComparison();
   initListeningAid();
   initMajorMinorBreak();
+  initAnswerSelection();
   initScreenWake();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
   initPracticeStats();

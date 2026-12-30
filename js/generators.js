@@ -151,7 +151,7 @@ function pickSessionReviewKey(scope, pool, lastKey = null) {
   const drillKey = typeof pickFocusDrillKey === "function" ? pickFocusDrillKey(scope, pool, lastKey) : null;
   if (drillKey != null) return drillKey;
   // Bei zwei Antworten kommt jede ohnehin ständig; „fällig, aber nicht die vorige“ würde die Lösung verraten
-  if (pool.length === 2) return null;
+  if (pool.length === 2 || isAnswerSelectionDraw()) return null;
   const entry = pickDueSessionReviewEntry(scope, e => pool.includes(e.key) && e.key !== lastKey);
   if (!entry) return null;
   entry.pending = true;
@@ -162,7 +162,7 @@ function pickSessionReviewKey(scope, pool, lastKey = null) {
 function filterCoolingSessionReviewKeys(scope, pool, lastKey = null) {
   const bucket = getSessionReviewBucket(scope);
   // Bei nur zwei Antworten bliebe eine übrig, die nächste Lösung wäre vorhersehbar
-  if (!bucket || state.exam?.active || pool.length <= 2) return pool;
+  if (!bucket || state.exam?.active || pool.length <= 2 || isAnswerSelectionDraw()) return pool;
   const free = pool.filter(k => !bucket.has(k) || (bucket.get(k).wait <= 0 && k !== lastKey));
   if (free.length) return free;
   // Kleiner Pool, alles wartet: nie die vorige Aufgabe, und frische Fehler (noch kein Treffer)
@@ -256,12 +256,13 @@ function noteReviewConfusion(scope, target, chosen) {
   if (pairKey) adjustDecayingProfileValue("reviewConfusions", scope, pairKey, REVIEW_CONFUSION_MISS);
 }
 
-function easeReviewConfusionsForTarget(scope, target) {
+/** among: Antworten, die zur Wahl standen (eigene Auswahl), null = alle */
+function easeReviewConfusionsForTarget(scope, target, among = null) {
   const bucket = state?.profile?.reviewConfusions?.[scope];
   if (!bucket || target == null) return;
   const prefix = `${target}>`;
   Object.keys(bucket)
-    .filter(k => k.startsWith(prefix))
+    .filter(k => k.startsWith(prefix) && (!among || among.includes(k.slice(prefix.length))))
     .forEach(k => adjustDecayingProfileValue("reviewConfusions", scope, k, -REVIEW_WEIGHT_HIT));
 }
 
@@ -287,11 +288,11 @@ if (typeof document !== "undefined" && typeof document.addEventListener === "fun
   });
 }
 
-// Zufallsauswahl, bei der schwierige Elemente etwas häufiger kommen (in Prüfungen gleich verteilt)
+// Zufallsauswahl, bei der schwierige Elemente etwas häufiger kommen (in Prüfungen und bei eigener Auswahl gleich verteilt)
 function pickWeightedReviewItem(scope, items, keyOf = item => item) {
   if (!Array.isArray(items) || !items.length) return undefined;
   if (items.length === 1) return items[0];
-  const weights = state.exam?.active
+  const weights = state.exam?.active || isAnswerSelectionDraw()
     ? items.map(() => 1)
     : items.map(item => 1 + REVIEW_WEIGHT_PICK_FACTOR * getReviewWeight(scope, keyOf(item)));
   const total = weights.reduce((sum, w) => sum + w, 0);
@@ -330,10 +331,12 @@ function noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey = null) {
   }
   if (!ex.reviewMissed && !ex.reviewCounted) {
     ex.reviewCounted = true;
+    easeReviewConfusionsForTarget(ex.reviewScope, ex.reviewKey, ex.answerSelection);
+    // Unter wenigen Antworten ist ein Treffer leichter: Die Schwäche soll in der ganzen Stufe noch einmal drankommen
+    if (ex.answerSelection) return;
     ex.isComeback = recordSessionReviewSuccess(ex.reviewScope, ex.reviewKey);
     if (ex.isComeback) showStageComeback();
     adjustReviewWeight(ex.reviewScope, ex.reviewKey, -REVIEW_WEIGHT_HIT);
-    easeReviewConfusionsForTarget(ex.reviewScope, ex.reviewKey);
   }
 }
 
@@ -461,6 +464,7 @@ function generateExercise() {
   const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
   const registeredGenerate = getExerciseModeHandler(state.settings.mode, "generate");
 
+  clearAnswerPool();
   if (typeof registeredGenerate === "function") {
     const generated = registeredGenerate({ mode: state.settings.mode, rootMidi });
     if (generated && typeof generated === "object") {
@@ -469,6 +473,7 @@ function generateExercise() {
   } else {
     generateIntervalExercise(rootMidi, state.settings.mode);
   }
+  attachAnswerSelection(state.currentExercise);
 
   state.solfegeAnswered = false;
   state.melodyCompleted = false;
@@ -658,7 +663,7 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
   const reviewScope = isMinor ? "cadence-minor" : "cadence";
   const lastTargetKey = getLastTargetKeyForType("cadence");
   const isFixedL1 = state.settings.difficulty === 1 && !isRandomPos;
-  const targetPool = isFixedL1 ? [...new Set(l1Patterns.map(p => p[3]))] : available;
+  const targetPool = limitAnswerPool(isFixedL1 ? available.filter(k => l1Patterns.some(p => p[3] === k)) : available);
   const reviewChord = pickSessionReviewKey(reviewScope, targetPool, lastTargetKey);
   const freeTargets = filterCoolingSessionReviewKeys(reviewScope, targetPool, lastTargetKey);
   const pickTargetChord = () => reviewChord ?? pickWeightedReviewItem(reviewScope, freeTargets);
@@ -666,7 +671,7 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
   let raw;
   if (state.settings.difficulty === 1) {
     if (!isRandomPos) {
-      const wantedTargets = reviewChord ? [reviewChord] : freeTargets;
+      const wantedTargets = reviewChord || isAnswerSelectionDraw() ? [pickTargetChord()] : freeTargets;
       const fitting = l1Patterns.filter(p => wantedTargets.includes(p[3]));
       const patternPool = fitting.length ? fitting : l1Patterns;
       raw = pickWeightedReviewItem(reviewScope, patternPool, p => p[3]);
@@ -712,7 +717,7 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
     targetIndex: targetIndex,
     targetItem: bars[targetIndex],
     bars: bars,
-    choices: available,
+    choices: isAnswerSelectionDraw() ? targetPool : available,
     reviewScope: reviewScope,
     reviewKey: bars[targetIndex].key
   };
@@ -726,12 +731,18 @@ function generateCadenceInversionExercise(rootMidi, tonality = "major") {
   const isMinor = tonality === "minor";
   const available = getCadencePoolForLevel(5, isMinor);
   const isRandomPos = state.settings.cadencePos === "random";
-  const targetIndex = isRandomPos ? Math.floor(Math.random() * 4) : 3;
   const reviewScope = isMinor ? "cadence-minor" : "cadence";
   const lastTargetKey = getLastTargetKeyForType("cadence");
   const toMajor = key => CADENCE_INVERSION_POOLS.major[CADENCE_INVERSION_POOLS.minor.indexOf(key)] || key;
   // Ein Quartsextvorhalt ohne nachfolgende Dominante wäre unidiomatisch: nicht als Schlussakkord gesucht
-  const targetPool = available.filter(k => !(targetIndex === 3 && toMajor(k) === "I64"));
+  const isSuspension = k => toMajor(k) === "I64";
+  const choices = limitAnswerPool(isRandomPos ? available : available.filter(k => !isSuspension(k)));
+  // Nicht jeder Akkord kann in jedem Takt stehen. Bei eigener Auswahl wird deshalb nur ein Takt gesucht, der zu allen
+  // gewählten passt, sonst verriete er die Antwort. Takt 1 passt immer.
+  const positions = [0, 1, 2, 3].filter(index => !isAnswerSelectionDraw()
+    || choices.every(k => listCadenceInversionPatterns(toMajor(k), index).length));
+  const targetIndex = isRandomPos ? positions[Math.floor(Math.random() * positions.length)] : 3;
+  const targetPool = choices.filter(k => !(targetIndex === 3 && isSuspension(k)));
   const targetKey = pickTargetKeyWithSessionReview(reviewScope, targetPool, lastTargetKey) ?? targetPool[0];
   let patterns = listCadenceInversionPatterns(toMajor(targetKey), targetIndex);
   if (!patterns.length) patterns = listCadenceInversionPatterns("V", 3);
@@ -747,7 +758,7 @@ function generateCadenceInversionExercise(rootMidi, tonality = "major") {
     targetIndex,
     targetItem: bars[targetIndex],
     bars,
-    choices: available,
+    choices: isAnswerSelectionDraw() ? choices : available,
     reviewScope,
     reviewKey: bars[targetIndex].key,
     cadenceLevel: 5,
@@ -866,7 +877,7 @@ function buildCadenceEndingAlternativeKeys(ex, endingKey) {
 function generateCadenceEndingExercise(rootMidi, tonality = "major") {
   const isMinor = tonality === "minor";
   const level = getCadenceEndingLevel();
-  const available = getCadenceEndingPoolForLevel(level);
+  const available = limitAnswerPool(getCadenceEndingPoolForLevel(level));
   const reviewScope = isMinor ? "cadence-endings-minor" : "cadence-endings";
   const lastTargetKey = getLastTargetKeyForType("cadence-ending");
   const endingKey = pickTargetKeyWithSessionReview(reviewScope, available, lastTargetKey) ?? available[0];
@@ -1133,6 +1144,7 @@ function generateIntervalExercise(rootMidi, intervalMode) {
   if (state.exam?.active && Array.isArray(state.exam.fixedIntervalPool) && state.exam.fixedIntervalPool.length >= 2) {
     pool = [...state.exam.fixedIntervalPool];
   }
+  pool = limitAnswerPool(pool);
 
   const chosenKey = pickTargetKeyWithSessionReview(intervalMode, pool, getLastTargetKeyForType(intervalMode));
   const targetDef = getLocalizedIntervalDef(chosenKey);
@@ -1705,7 +1717,7 @@ function generateSingDegreeExercise() {
 
 function generateChordExercise(rootMidi, chordMode = "interval-chords") {
   const lvl = state.settings.chordDifficulty || 1;
-  const pool = CHORD_LEVEL_POOLS[lvl] || CHORD_LEVEL_POOLS[1];
+  const pool = limitAnswerPool(CHORD_LEVEL_POOLS[lvl] || CHORD_LEVEL_POOLS[1]);
   const chosenKey = pickTargetKeyWithSessionReview(chordMode, pool, getLastTargetKeyForType(chordMode));
   const targetDef = getLocalizedChordDef(chosenKey);
   // Stufe 5: vierstimmig in enger Lage (Dreiklänge mit Grundton-Verdopplung), sonst wie bisher
@@ -1755,7 +1767,8 @@ function generateChordInversionExercise(rootMidi) {
   const lvl = state.settings.chordInversionDifficulty || 1;
   const cfg = CHORD_INVERSION_LEVELS[lvl] || CHORD_INVERSION_LEVELS[1];
   const chordKey = cfg.chordKeys[Math.floor(Math.random() * cfg.chordKeys.length)];
-  const chosenInvKey = pickTargetKeyWithSessionReview("chord-inversions", cfg.choices, getLastTargetKeyForType("chord-inversions"));
+  const choices = limitAnswerPool(cfg.choices);
+  const chosenInvKey = pickTargetKeyWithSessionReview("chord-inversions", choices, getLastTargetKeyForType("chord-inversions"));
   const invDef = getLocalizedChordInversionDef(chosenInvKey);
   const chordDef = getLocalizedChordDef(chordKey);
   // Stufen 5/6: vierstimmig in enger bzw. weiter Lage, sonst dreistimmig eng wie bisher
@@ -1800,7 +1813,7 @@ function generateChordInversionExercise(rootMidi) {
       toneDegrees: invData.degrees
     },
     bars: bars,
-    choices: cfg.choices,
+    choices,
     reviewScope: "chord-inversions",
     reviewKey: chosenInvKey
   };
@@ -1880,7 +1893,7 @@ function generateChordTypeInversionExercise(rootMidi) {
 
 function generateRhythmMeterExercise() {
   const lvl = state.settings.rhythmMeterDifficulty || 1;
-  const pool = RHYTHM_METER_LEVELS[lvl] || RHYTHM_METER_LEVELS[1];
+  const pool = limitAnswerPool(RHYTHM_METER_LEVELS[lvl] || RHYTHM_METER_LEVELS[1]);
   const chosenKey = pickTargetKeyWithSessionReview("rhythm-meter", pool, getLastTargetKeyForType("rhythm-meter"));
   const targetDef = getLocalizedRhythmMeter(chosenKey) || getLocalizedRhythmMeter("4/4");
 
@@ -1905,7 +1918,7 @@ function generateRhythmMeterExercise() {
 // Produktion: wie bei den Modi nie zweimal dasselbe Band hintereinander, verwechselte Bänder kommen gezielt wieder
 function pickProdChoiceWithSessionReview(exType, choices) {
   const prevKey = state.currentExercise?.type === exType ? state.currentExercise.targetItem?.key : null;
-  const candidates = choices.length > 1 ? choices.filter(k => k !== prevKey) : choices;
+  const candidates = choices.length > 1 && !isAnswerSelectionDraw() ? choices.filter(k => k !== prevKey) : choices;
   const reviewKey = pickSessionReviewKey(exType, choices, prevKey);
   const freeCandidates = filterCoolingSessionReviewKeys(exType, candidates, prevKey);
   return reviewKey ?? (pickWeightedReviewItem(exType, freeCandidates) || choices[0]);
@@ -1914,7 +1927,8 @@ function pickProdChoiceWithSessionReview(exType, choices) {
 function generateProdToneExercise() {
   const lvl = state.settings.prodToneDifficulty || 1;
   const cfg = PROD_TONE_LEVELS[lvl] || PROD_TONE_LEVELS[1];
-  const chosenKey = pickProdChoiceWithSessionReview("prod-tone", cfg.choices);
+  const choices = limitAnswerPool(cfg.choices);
+  const chosenKey = pickProdChoiceWithSessionReview("prod-tone", choices);
   const targetDef = getLocalizedProdFreq(chosenKey) || getLocalizedProdFreq("1000");
 
   state.currentExercise = {
@@ -1927,7 +1941,7 @@ function generateProdToneExercise() {
     bars: [
       { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
     ],
-    choices: cfg.choices,
+    choices,
     reviewScope: "prod-tone",
     reviewKey: chosenKey
   };
@@ -1941,7 +1955,8 @@ function formatEqParamsLabel(boostDb, q) {
 function generateProdEqNoiseExercise() {
   const lvl = state.settings.prodEqNoiseDifficulty || 1;
   const cfg = PROD_EQ_NOISE_LEVELS[lvl] || PROD_EQ_NOISE_LEVELS[1];
-  const chosenKey = pickProdChoiceWithSessionReview("prod-eq-noise", cfg.choices);
+  const choices = limitAnswerPool(cfg.choices);
+  const chosenKey = pickProdChoiceWithSessionReview("prod-eq-noise", choices);
   const targetDef = getLocalizedProdFreq(chosenKey) || getLocalizedProdFreq("1000");
 
   state.currentExercise = {
@@ -1958,7 +1973,7 @@ function generateProdEqNoiseExercise() {
       { symbol: tr("Neutral", "Neutral"), short: tr("ohne EQ", "no EQ"), label: tr("Tippen für neutrales Rauschen", "Tap for neutral noise"), key: "ref" },
       { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
     ],
-    choices: cfg.choices,
+    choices,
     reviewScope: "prod-eq-noise",
     reviewKey: chosenKey
   };
@@ -2384,12 +2399,13 @@ function renderModesRootPopover() {
 
 function buildModesExercise(exType, level, levelCfg) {
   const prevKey = state.currentExercise?.type === exType ? state.currentExercise.targetItem?.key : null;
-  const candidates = levelCfg.choices.length > 1
-    ? levelCfg.choices.filter(k => k !== prevKey)
-    : levelCfg.choices;
-  const reviewKey = pickSessionReviewKey(exType, levelCfg.choices, prevKey);
+  const choices = limitAnswerPool(levelCfg.choices);
+  const candidates = choices.length > 1 && !isAnswerSelectionDraw()
+    ? choices.filter(k => k !== prevKey)
+    : choices;
+  const reviewKey = pickSessionReviewKey(exType, choices, prevKey);
   const freeCandidates = filterCoolingSessionReviewKeys(exType, candidates, prevKey);
-  const chosenKey = reviewKey ?? (pickWeightedReviewItem(exType, freeCandidates) || levelCfg.choices[0]);
+  const chosenKey = reviewKey ?? (pickWeightedReviewItem(exType, freeCandidates) || choices[0]);
   const targetDef = getLocalizedModeDef(chosenKey) || getLocalizedModeDef("ionian");
 
   const rootMidi = resolveModesRootMidi(levelCfg);
@@ -2427,7 +2443,7 @@ function buildModesExercise(exType, level, levelCfg) {
       { symbol: `${rootLabel}5`, short: tr("Anker-Quinte", "Anchor Fifth"), label: tf("Neutraler Ausgangsklang ({root}5)", "Neutral open fifth ({root}5)", { root: rootLabel }), key: "ref" },
       { symbol: targetDef.roman, short: targetDef.short, label: `${kindLabel} (${rootLabel})`, key: chosenKey }
     ],
-    choices: levelCfg.choices
+    choices
   };
 }
 
@@ -2571,7 +2587,7 @@ function generateRhythmGrooveExercise() {
   const lvl = state.settings.rhythmGrooveDifficulty || 1;
 
   if (lvl === 1) {
-    const pool = ["march", "backbeat", "syncopation", "swing", "poly32"];
+    const pool = limitAnswerPool(["march", "backbeat", "syncopation", "swing", "poly32"]);
     const chosenKey = pool[Math.floor(Math.random() * pool.length)];
     const targetDef = getLocalizedRhythmGroove(chosenKey);
     state.currentExercise = {
@@ -2591,7 +2607,7 @@ function generateRhythmGrooveExercise() {
   }
 
   if (lvl === 2) {
-    const pool = ["1", "1+", "2", "2+", "3", "3+", "4", "4+"];
+    const pool = limitAnswerPool(["1", "1+", "2", "2+", "3", "3+", "4", "4+"]);
     const chosenKey = pool[Math.floor(Math.random() * pool.length)];
     const targetDef = getLocalizedRhythmOffbeat(chosenKey);
     state.currentExercise = {
@@ -2611,7 +2627,7 @@ function generateRhythmGrooveExercise() {
   }
 
   // Stufe 3 (Mittel: 48–66 ms) & Stufe 4 (Profi: 24–34 ms)
-  const pool = ["early", "pocket", "late"];
+  const pool = limitAnswerPool(["early", "pocket", "late"]);
   const chosenKey = pool[Math.floor(Math.random() * pool.length)];
   const targetDef = getLocalizedRhythmMicroTiming(chosenKey);
   const minMag = lvl >= 4 ? 24 : 48;
@@ -2700,8 +2716,8 @@ function generateSolfegeExercise(rootMidi) {
   const tonality = sCfg.tonality;
   const solfegeRange = sCfg.range;
   const isMultiOctave = sCfg.isMultiOctave;
-  const activeSteps = getSolfegeActiveSteps(sCfg);
-  const activeKeys = activeSteps.map(st => st.key);
+  const activeKeys = limitAnswerPool(getSolfegeActiveSteps(sCfg).map(st => st.key));
+  const activeSteps = getSolfegeActiveSteps(sCfg).filter(st => activeKeys.includes(st.key));
   const activeSemitones = activeSteps.map(st => st.semitones);
   const reviewScope = sCfg.scale ? `solfege-${sCfg.scale}` : tonality === "minor" ? "solfege-minor" : "solfege";
 

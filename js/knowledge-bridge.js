@@ -445,6 +445,8 @@ function openWhySoundModal() {
     return;
   }
   const { kind, targetKey, chosenKey } = getWhySoundPick(ex);
+  const pairBtn = document.getElementById("whySoundPairBtn");
+  pairBtn?.classList.toggle("hidden", !canPracticeAnswerPair(ex, [targetKey, chosenKey]));
   const targetCard = buildWhySoundCard(kind, targetKey, ex);
   const chosenCard = buildWhySoundCard(kind, chosenKey, ex);
   if (!targetCard || !chosenCard) return;
@@ -631,6 +633,11 @@ function initKnowledgeBridge() {
   document.getElementById("closeWhySoundBtn")?.addEventListener("click", closeWhySoundModal);
   document.getElementById("whySoundBackBtn")?.addEventListener("click", closeWhySoundModal);
   document.getElementById("whySoundChapterBtn")?.addEventListener("click", openWhySoundChapter);
+  document.getElementById("whySoundPairBtn")?.addEventListener("click", () => {
+    const pick = getWhySoundPick(state.currentExercise);
+    closeWhySoundModal();
+    if (pick) practiceAnswerPair([pick.targetKey, pick.chosenKey]);
+  });
   document.getElementById("whySoundBackdrop")?.addEventListener("click", (e) => {
     if (e.target?.id === "whySoundBackdrop") closeWhySoundModal();
   });

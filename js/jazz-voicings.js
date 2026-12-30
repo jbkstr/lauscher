@@ -46,12 +46,12 @@ function refreshJazzLabels(ex) {
   };
 }
 
-function buildJazzExercise(level, rootKey, layoutIndex, key) {
+function buildJazzExercise(level, rootKey, layoutIndex, key, choices = JAZZ_VOICING_LEVELS[level].keys) {
   const voicings = buildJazzVoicingChoices(level, rootKey, layoutIndex);
   const targetVoicing = voicings.find(v => v.key === key);
   const ex = {
     type: JAZZ_VOICINGS, level, rootKey, voicings, targetVoicing, bars: [],
-    choices: voicings.map(v => v.key), reviewScope: JAZZ_VOICINGS, reviewKey: key,
+    choices: [...choices], reviewScope: JAZZ_VOICINGS, reviewKey: key,
     isSolved: false, wrongKeys: []
   };
   refreshJazzLabels(ex);
@@ -60,11 +60,12 @@ function buildJazzExercise(level, rootKey, layoutIndex, key) {
 
 function generateJazzExercise() {
   const level = Number(getExerciseModeCurrentLevel(JAZZ_VOICINGS));
-  const { keys, layouts } = JAZZ_VOICING_LEVELS[level];
+  const { keys: levelKeys, layouts } = JAZZ_VOICING_LEVELS[level];
+  const keys = limitAnswerPool(levelKeys);
   const key = state.listenOnly?.active || state.exam?.active
     ? keys[Math.floor(Math.random() * keys.length)]
     : pickTargetKeyWithSessionReview(JAZZ_VOICINGS, keys, getLastTargetKeyForType(JAZZ_VOICINGS));
-  return buildJazzExercise(level, state.currentKey, Math.floor(Math.random() * layouts.length), key);
+  return buildJazzExercise(level, state.currentKey, Math.floor(Math.random() * layouts.length), key, keys);
 }
 
 function jazzToneRole(degree) {

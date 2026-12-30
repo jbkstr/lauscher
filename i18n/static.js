@@ -18887,6 +18887,10 @@ registerColocatedStatic({
     ko: "계속 연습",
     hu: "Gyakorlok tovább"
   },
+  "whySound.pairBtn": {
+    de: "Nur diese beiden üben",
+    en: "Practice just these two"
+  },
   "common.close": {
     de: "Schließen",
     en: "Close",
@@ -20427,6 +20431,10 @@ registerColocatedStatic({
     ja: "学習サポートを切り替える（響きのヒント、拍の点、小さな鍵盤）",
     ko: "학습 도움 켜기/끄기 (느낌, 박 표시, 미니 건반)",
     hu: "Tanulási segítségek be/ki (hangulat, ütemjelző pontok, kis billentyűzet)"
+  },
+  "ex.answerSelectionTitle": {
+    de: "Antworten auswählen",
+    en: "Choose answers"
   },
   "space.exerciseHints": {
     de: "Lernhilfen in Übungen",

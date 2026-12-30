@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Practice only the answers you choose: the new “Answers” chip in intervals, chords, inversions, cadences, scale degrees, scales and modes, meter, groove, intonation and frequencies lets you tap two, three or more answers. Only these come up and only these are shown, each equally often. Your most recent mix-ups are one tap away. After a mistake, “Why does it sound like that?” offers “Practice just these two”. These tasks are easier, so they don’t count toward “Mastered”, and the next time you open the exercise all answers are back.
 - “Listen a little longer” after your first day of practice in a learning path: Lauscher lets the same sounds play on in Listen Only for as long as you practiced (3 to 10 minutes) and stops by itself. Nothing is scored. “Why Do My Mistakes Keep Coming Back?” now suggests the same for any exercise.
 - If “Major or minor” is still mostly guesswork after 20 tasks (fewer than 15 right on the first try), Lauscher says once that many people find this hard at first and suggests practicing melodies or rhythm before coming back. You can also just keep going.
 

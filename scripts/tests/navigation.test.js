@@ -71,7 +71,8 @@ module.exports = (t) => {
     dom.el("welcomeOnboarding").classList.add("hidden");
     dom.el("examAbortConfirmBanner").classList.add("hidden");
     for (const id of ["inlineBpmPopover", "inlineKeyPopover", "inlineNotationKeyPopover", "inlineNotationPacePopover",
-      "inlineTimeSigPopover", "inlineIntervalHelpPopover", "inlineModesRootPopover", "inlineModesPadPopover", "droneMixStrip", "inlineSingVoicePopover",
+      "inlineTimeSigPopover", "inlineIntervalHelpPopover", "inlineModesRootPopover", "inlineModesPadPopover", "inlineAnswerSelectionPopover",
+      "droneMixStrip", "inlineSingVoicePopover",
       "inlineMidiPopover", "singAlongHint", "warmupVoicePopover", "warmupSoundPopover", "warmupBpmPopover", "categoryProgressResetPopover"]) {
       dom.el(id).classList.add("hidden");
     }

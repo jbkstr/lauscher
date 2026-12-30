@@ -1445,6 +1445,7 @@ const PILL_POPOVER_PAIRS = Object.freeze([
   ["inlineIntervalHelpPopover", "intervalHelpChipBtn"],
   ["inlineModesRootPopover", "targetBarBadge"],
   ["inlineModesPadPopover", "modesPadBtn"],
+  ["inlineAnswerSelectionPopover", "answerSelectionChipBtn"],
   ["droneMixStrip", "droneMixBtn"],
   ["inlineSingVoicePopover", "singVoiceChipBtn"],
   ["inlineMidiPopover", "exerciseMidiChipBtn"],
@@ -3073,6 +3074,7 @@ function switchView(targetView, options = {}) {
   if (targetView === "exercise") {
     if (prevView !== "exercise" && !options.fromHistory && typeof resetExerciseStreakState === "function") {
       resetExerciseStreakState(null);
+      state.answerSelection = null;
     }
     if (state.exam?.active && !options.skipExamLoad) {
       loadCurrentExamQuestion();

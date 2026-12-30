@@ -121,7 +121,7 @@ const LISTENING_CONTOURS = [
 
 function generatePhraseListening(mode) {
   const level = Number(getExerciseModeCurrentLevel(mode));
-  const pool = phrasePool(mode, level);
+  const pool = mode === "modulation" ? limitAnswerPool(phrasePool(mode, level)) : phrasePool(mode, level);
   const last = getLastTargetKeyForType(mode);
   const pick = list => list[Math.floor(Math.random() * list.length)];
   const key = state.listenOnly?.active || state.exam?.active ? pick(pool)
