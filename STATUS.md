@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 30.12.2026, Claude 2 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 30.12.2026, Claude 1 · veröffentlicht ist `0.68.0-beta` (Build 87), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 30.12.2026 | Claude 2 | Leichterer Einstieg: Auf- und abwärts beginnen Intervalle bei C (5 Aufgaben), dann C, F und G (10), dann alle, auch in der Hörlektion. Einmaliger Rat nach vielen Fehlern bei „Dur oder Moll“ (`js/major-minor-break.js`), zwei Texte der Einsteiger-Tour berichtigt (Schema 34). | [221](https://github.com/jbkstr/lauscher/pull/221) |
-| 30.12.2026 | Codex | Beim grübelnden Metal-Lauschebären ist die Gitarrenrückseite in Kleinbild und HD zu sehen. | [220](https://github.com/jbkstr/lauscher/pull/220) |
-| 30.12.2026 | Codex | Lauschebär zeigt die strenge Notenrolle nur beim Grübeln. Lauschbögen bei Stimmgabel und Metronom versetzt und losen Dampf an der Metal-Tasse entfernt. | [219](https://github.com/jbkstr/lauscher/pull/219) |
-| 30.12.2026 | Claude 2 | „Noch nachhören“ nach dem ersten Übungstag eines Pfadschritts: „Nur hören“ mit derselben Stufe, endet von selbst nach 3 bis 10 Minuten. Tipp dazu im Artikel „Warum kommen meine Fehler wieder?“. | [218](https://github.com/jbkstr/lauscher/pull/218) |
-| 30.12.2026 | Claude 2 | Analog-Studio ist als „Gebürstetes Metall“ neu gestaltet und kommt jetzt mit 3 von 5 Produktions-Meilensteinen (neu: „Mix-Meister“), Klangkosmos ab 25 statt 32. Wer Analog-Studio schon hatte, behält es (Schema 33). | [217](https://github.com/jbkstr/lauscher/pull/217) |
+| 30.12.2026 | Claude 1 | Karte „Für deine Stunde“: Nach einer Hausaufgabe mit Umfang zeigt der Rückblick, was auf Anhieb gelang und was noch knifflig ist. Auf Wunsch bleibt sie auf der Startseite. In allen 21 Sprachen. | [228](https://github.com/jbkstr/lauscher/pull/228) |
+| 30.12.2026 | Claude 1 | Hausaufgaben: Beim Teilen lassen sich Umfang („10 Aufgaben“, „5 Min.“) und ein kurzer Hinweis mitgeben. Beim ersten Öffnen kommt die Aufgabe gleich nach der Sprachwahl, die übrige Einführung beim nächsten Start. In allen 21 Sprachen. | [227](https://github.com/jbkstr/lauscher/pull/227) |
+| 30.12.2026 | Claude 1 | Lernpfade ergänzt, alles freiwillig: „Songs nach Gehör“ mit vier Artikeln samt Aufgabe am eigenen Lied, „Chorsänger-Fit“ mit Violin- und Bassschlüssel und „Vom Blatt singen“ (Stufe 1 bis 3). | [226](https://github.com/jbkstr/lauscher/pull/226) |
+| 30.12.2026 | Codex | App-Icon A3b auf Salbeigrün für Web, PWA, iOS und Android samt Store-Dateien. | [225](https://github.com/jbkstr/lauscher/pull/225) |
+| 30.12.2026 | Claude 1 | Texte zu „Auswahl“ und „Nur diese beiden üben“ in allen 19 Zielsprachen, lange japanische Namen zerbrechen auf den Kacheln nicht mehr. | [224](https://github.com/jbkstr/lauscher/pull/224) |
 
 ## Gerade in Arbeit
 
@@ -25,6 +25,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Mac
 
+- [ ] Neues App-Icon auf iPhone und Android auf dem Homescreen prüfen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
@@ -34,11 +35,13 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
 - [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
 - [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
+- [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 

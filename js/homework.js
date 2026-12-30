@@ -4,6 +4,7 @@
 // Erzeugt kompakte, serverlose Hash-Links (#hw=… / #mix=…)
 // samt rein lokal gerendertem SVG-QR-Code (ISO/IEC 18004,
 // ECC Level M, Version 1–10) und freundlicher Schüler-Startkarte.
+// Freiwillig dabei: Umfang (n=/min=) und ein kurzer Hinweis (h=).
 "use strict";
 
 // ---------- 1. OFFLINE QR-CODE GENERATOR (ISO/IEC 18004, ECC M, V1–V10) ----------
@@ -418,6 +419,19 @@ function renderQrCodeSvg(text, options = {}) {
 const HOMEWORK_ALLOWED_KEY_MODES = EXERCISE_CONFIG_ALLOWED_KEY_MODES;
 const HOMEWORK_ALLOWED_TIME_SIGS = EXERCISE_CONFIG_ALLOWED_TIME_SIGS;
 
+// Vorschläge für „Wie viel?“ beim Teilen. Im Link stehen Art und Zahl, Werte bis MIX_STEP_MAX_LIMIT gelten auch
+const HOMEWORK_LIMIT_CHOICES = [
+  { limitType: "tasks", limitValue: 5 },
+  { limitType: "tasks", limitValue: 10 },
+  { limitType: "tasks", limitValue: 20 },
+  { limitType: "minutes", limitValue: 5 },
+  { limitType: "minutes", limitValue: 10 }
+];
+const HOMEWORK_NOTE_MAX = 60;
+const HOMEWORK_NOTE_TOAST_MS = 7000;
+// Ein Hinweis in Schriften wie Japanisch braucht 9 Zeichen je Buchstabe, doppelt kodiert noch mehr
+const HOMEWORK_QUERY_MAX = 2048;
+
 let _pendingHomeworkFromUrl = null;
 let _activeHomeworkShareData = null;
 let _activeHomeworkStartData = null;
@@ -442,6 +456,28 @@ function sanitizeHomeworkTitle(raw) {
   return String(raw.title || "").trim().slice(0, 32).replace(/[\uD800-\uDBFF]$/, "").trim();
 }
 
+/** Hinweis der Lehrkraft: eine Zeile reiner Text, ohne Steuerzeichen und ohne Zeichen, die die Leserichtung umdrehen. */
+function sanitizeHomeworkNote(raw) {
+  if (typeof raw !== "string") return "";
+  const line = raw
+    .replace(/[\s\u0000-\u001f\u007f-\u009f]+/g, " ")
+    .replace(/[\u202a-\u202e\u2066-\u2069]/g, "");
+  return truncateUserText(line, HOMEWORK_NOTE_MAX);
+}
+
+/** Umfang („10 Aufgaben“, „5 Minuten“) oder null. Unbrauchbare Angaben fallen weg, zu große gelten als Höchstwert. */
+function sanitizeHomeworkLimit(raw) {
+  if (raw.limitType !== "tasks" && raw.limitType !== "minutes") return null;
+  const value = typeof raw.limitValue === "string" && /^\d{1,4}$/.test(raw.limitValue) ? Number(raw.limitValue) : raw.limitValue;
+  if (!Number.isInteger(value) || value < MIX_STEP_MIN_LIMIT) return null;
+  return { limitType: raw.limitType, limitValue: Math.min(MIX_STEP_MAX_LIMIT, value) };
+}
+
+/** Der Link selbst sagt, dass er eine Hausaufgabe ist: von einer Lehrkraft geteilt oder mit Umfang oder Hinweis. */
+function isHomeworkAssignment(hw) {
+  return Boolean(hw && !isSharedSettingsPayload(hw) && (hw.homework || hw.limitValue || hw.note));
+}
+
 function sanitizeHomeworkPayload(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   // Geteilte Einstellungen (#set=…, js/settings-share.js) nutzen Teilen-Fenster, QR-Code und Link-Erkennung mit
@@ -457,6 +493,9 @@ function sanitizeHomeworkPayload(raw) {
     }
     const title = sanitizeHomeworkTitle(raw);
     if (title) out.title = title;
+    const pathNote = sanitizeHomeworkNote(raw.note);
+    if (pathNote) out.note = pathNote;
+    if (raw.homework === true) out.homework = true;
     return out;
   }
   // Gemeinsame Prüfung aller Übungsoptionen in js/catalogs.js (einzige Quelle für Hausaufgaben, Mixe & gemerkte Übungen)
@@ -465,6 +504,10 @@ function sanitizeHomeworkPayload(raw) {
   if (!clean.bpm) delete clean.bpm;
   const title = sanitizeHomeworkTitle(raw);
   if (title) clean.title = title;
+  Object.assign(clean, sanitizeHomeworkLimit(raw));
+  const note = sanitizeHomeworkNote(raw.note);
+  if (note) clean.note = note;
+  if (raw.homework === true) clean.homework = true;
   return clean;
 }
 
@@ -514,8 +557,11 @@ function buildHomeworkPayloadFromMix(mix) {
   const localizedTitle = typeof getLocalizedMixTitle === "function" ? getLocalizedMixTitle(mix) : (mix.title || "");
   const defaultModeLabel = typeof getLocalizedMixModeLabel === "function" ? getLocalizedMixModeLabel(source.mode) : "";
   const title = localizedTitle && localizedTitle !== defaultModeLabel ? localizedTitle : "";
+  // Der Umfang des Mix-Schritts gilt nicht automatisch als Hausaufgabe, er wird beim Teilen gewählt
   return sanitizeHomeworkPayload({
     ...source,
+    limitType: undefined,
+    limitValue: undefined,
     title
   });
 }
@@ -531,6 +577,22 @@ function buildHomeworkPayloadFromSavedExercise(entry) {
   });
 }
 
+function appendHomeworkAssignmentParams(params, clean) {
+  if (clean.limitValue) params.set(clean.limitType === "minutes" ? "min" : "n", String(clean.limitValue));
+  if (clean.note) params.set("h", clean.note);
+  // Mit Umfang oder Hinweis ist die Hausaufgabe schon erkennbar, das hält den QR-Code klein
+  if (clean.homework && !clean.limitValue && !clean.note) params.set("a", "1");
+}
+
+function readHomeworkAssignmentParams(params) {
+  return {
+    limitType: params.has("n") ? "tasks" : params.has("min") ? "minutes" : undefined,
+    limitValue: params.get("n") ?? params.get("min") ?? undefined,
+    note: params.get("h") || undefined,
+    homework: params.get("a") === "1"
+  };
+}
+
 function encodeHomeworkHash(payload) {
   const clean = sanitizeHomeworkPayload(payload);
   if (!clean) return "";
@@ -540,6 +602,7 @@ function encodeHomeworkHash(payload) {
     params.set("path", clean.path);
     if (clean.stage !== undefined) params.set("stage", String(clean.stage));
     if (clean.title) params.set("t", clean.title);
+    appendHomeworkAssignmentParams(params, clean);
     return `#hw=${params.toString()}`;
   }
   params.set("m", clean.mode);
@@ -576,6 +639,7 @@ function encodeHomeworkHash(payload) {
   if (clean.midiIntervalDirection) params.set("mdr", clean.midiIntervalDirection);
   if (clean.tabInstrument) params.set("ti", clean.tabInstrument);
   if (clean.title) params.set("t", clean.title);
+  appendHomeworkAssignmentParams(params, clean);
   return `#hw=${params.toString()}`;
 }
 
@@ -602,7 +666,7 @@ function parseHomeworkHash(hashStr) {
   const isSettings = stripped.startsWith("set=");
   if (!isSettings && !stripped.startsWith("hw=")) return null;
   let query = stripped.slice(isSettings ? 4 : 3);
-  if (!query || query.length > 512) return null;
+  if (!query || query.length > HOMEWORK_QUERY_MAX) return null;
   // Manche Messenger encodieren das gesamte Fragment nach #hw= bzw. #set= einmal zusätzlich
   if (!query.includes("=") && /%3d/i.test(query)) {
     try { query = decodeURIComponent(query); } catch (_) { return null; }
@@ -620,7 +684,8 @@ function parseHomeworkHash(hashStr) {
     return sanitizeHomeworkPayload({
       kind: "path", path: params.get("path"),
       stage: params.has("stage") ? params.get("stage") : undefined,
-      title: params.get("t")
+      title: params.get("t"),
+      ...readHomeworkAssignmentParams(params)
     });
   }
   const mode = params.get("m") || "";
@@ -656,7 +721,8 @@ function parseHomeworkHash(hashStr) {
     notationKeyMode: params.get("nkm") || undefined,
     singIntervalDirection: params.get("sdr") || undefined,
     midiIntervalDirection: params.get("mdr") || undefined,
-    tabInstrument: params.get("ti") || undefined
+    tabInstrument: params.get("ti") || undefined,
+    ...readHomeworkAssignmentParams(params)
   };
   return sanitizeHomeworkPayload(candidate);
 }
@@ -784,6 +850,28 @@ function formatHomeworkSummaryChips(hw) {
   return chips;
 }
 
+/** Merkmale samt Umfang für die Karten beim Teilen und Empfangen (gemerkte Übungen und Mixe zeigen den Umfang selbst). */
+function renderHomeworkCardChips(el, hw) {
+  if (!el) return;
+  const chips = formatHomeworkSummaryChips(hw);
+  if (hw.limitValue) chips.push(formatMixStepLimit(hw));
+  el.innerHTML = chips.map(c => `<span class="homework-chip">${escapeHtml(c)}</span>`).join("");
+}
+
+/** Der Hinweis kommt aus einem fremden Link und wird nur als reiner Text gezeigt. */
+function renderHomeworkNote(boxId, textId, hw) {
+  const text = document.getElementById(textId);
+  if (text) text.textContent = hw.note || "";
+  document.getElementById(boxId)?.classList.toggle("hidden", !hw.note);
+}
+
+function getHomeworkCardHeading(hw) {
+  if (isHomeworkPathPayload(hw) && !isHomeworkAssignment(hw)) {
+    return hw.stage ? tr("Geteilte Etappe", "Shared stage") : tr("Geteilter Lernpfad", "Shared learning path");
+  }
+  return getStaticI18nText(isHomeworkAssignment(hw) || isHomeworkReceiveRole() ? "homework.startHeading" : "homework.exerciseStartHeading");
+}
+
 function getHomeworkPitchClassName(pcStr) {
   const pc = parseInt(pcStr, 10);
   if (!Number.isInteger(pc) || pc < 0 || pc >= 12) return String(pcStr || "");
@@ -830,6 +918,19 @@ function applyHomeworkConfigAndLaunch(hw, { activatePath = true } = {}) {
     cleanupActiveExamState({ restoreSettings: true });
   }
 
+  // Mit Umfang läuft die Hausaufgabe als Übe-Mix mit einem Schritt: Er zählt mit, endet von selbst und stellt danach
+  // die eigenen Einstellungen wieder her
+  if (clean.limitValue) {
+    clearHomeworkUrlHash();
+    setModalVisibility(null);
+    replaceAppHistory(null); // sonst öffnet „Zurück“ die erledigte Karte wieder
+    return startPracticeMix({
+      title: clean.title || tr("Hausaufgabe", "Homework"),
+      steps: [sanitizeMixStep(clean)],
+      homework: clean
+    }, "home");
+  }
+
   // Derselbe Weg wie bei gemerkten Übungen, Mixen und Lernpfaden – so kommt jede Option aus dem Link an
   const { applied, hasCustomBpm } = applyFullExerciseConfigToState(clean);
   if (!applied) return false;
@@ -838,7 +939,9 @@ function applyHomeworkConfigAndLaunch(hw, { activatePath = true } = {}) {
   state.exerciseReturnView = "home";
   clearHomeworkUrlHash();
   setModalVisibility(null);
+  replaceAppHistory(null); // wie oben
   switchView("exercise", { preserveBpm: hasCustomBpm });
+  if (clean.note) showAppToast(clean.note, "success", HOMEWORK_NOTE_TOAST_MS);
   return true;
 }
 
@@ -988,9 +1091,69 @@ function syncHomeworkShareSaveButton(hw) {
   else btn.textContent = text;
 }
 
-function openHomeworkShareModal(payload = null) {
-  const hw = sanitizeHomeworkPayload(payload || buildHomeworkPayloadFromCurrentExercise());
+function isSameHomeworkLimit(a, b) {
+  return (a?.limitValue || 0) === (b?.limitValue || 0) && (!a?.limitValue || a.limitType === b.limitType);
+}
+
+/** „Wie viel?“ und Hinweis im Teilen-Fenster. Lernpfade haben ihren Umfang schon, geteilte Einstellungen brauchen beides nicht. */
+function renderHomeworkAssignmentFields(hw) {
+  const isSettings = isSharedSettingsPayload(hw);
+  document.getElementById("homeworkShareAssignment")?.classList.toggle("hidden", isSettings);
+  document.getElementById("homeworkShareLimitBlock")?.classList.toggle("hidden", isSettings || isHomeworkPathPayload(hw));
+  const noteInput = document.getElementById("homeworkShareNoteInput");
+  if (noteInput) noteInput.value = hw.note || "";
+  const group = document.getElementById("homeworkShareLimitGroup");
+  if (!group) return;
+  group.innerHTML = [null, ...HOMEWORK_LIMIT_CHOICES].map((choice, idx) => {
+    const active = isSameHomeworkLimit(choice, hw);
+    const label = choice ? formatMixStepLimit(choice) : tr("Ohne Vorgabe", "No target");
+    return `<button type="button" class="k-filter-pill${active ? " active" : ""}" data-homework-limit="${idx}" aria-pressed="${active}">${escapeHtml(label)}</button>`;
+  }).join("");
+}
+
+function setHomeworkShareLimit(choice) {
+  if (!_activeHomeworkShareData) return;
+  updateHomeworkShareData({ limitType: choice?.limitType, limitValue: choice?.limitValue });
+  document.querySelectorAll("#homeworkShareLimitGroup [data-homework-limit]").forEach(btn => {
+    setToggleActive(btn, isSameHomeworkLimit([null, ...HOMEWORK_LIMIT_CHOICES][Number(btn.dataset.homeworkLimit)], _activeHomeworkShareData));
+  });
+}
+
+/** Umfang oder Hinweis geändert: Karte, QR-Code und Link ziehen sofort nach. */
+function updateHomeworkShareData(changes) {
+  const hw = sanitizeHomeworkPayload({ ..._activeHomeworkShareData, ...changes });
   if (!hw) return;
+  _activeHomeworkShareData = hw;
+  renderHomeworkShareResult(hw);
+}
+
+function renderHomeworkShareResult(hw) {
+  const isPath = isHomeworkPathPayload(hw);
+  const isSettings = isSharedSettingsPayload(hw);
+  const url = buildHomeworkShareUrl(hw);
+  renderHomeworkCardChips(document.getElementById("homeworkShareSummaryChips"), hw);
+  const qrWrap = document.getElementById("homeworkShareQrWrap");
+  if (qrWrap) {
+    const qrSvg = renderQrCodeSvg(url, {
+      ariaLabel: isSettings ? tr("QR-Code für diese Einstellungen", "QR code for these settings") : isPath ? tr("QR-Code für den Lernpfad", "QR code for the learning path") : isHomeworkAssignment(hw)
+        ? tr("QR-Code für diese Hausaufgabe", "QR code for this homework")
+        : tr("QR-Code für diese Übung", "QR code for this exercise")
+    });
+    const tooLong = hw.note
+      ? tr("Für den QR-Code ist der Hinweis zu lang. Kürze ihn oder kopiere den Link.", "The note is too long for the QR code. Shorten it or copy the link.")
+      : tr("Link ist für einen QR-Code zu lang – bitte kopieren.", "Link is too long for a QR code — please copy it.");
+    // Nur beim Wechsel ansagen, nicht bei jedem Buchstaben
+    if (!qrSvg && !qrWrap.querySelector(".homework-qr-fallback")) announceForScreenReader(tooLong);
+    qrWrap.innerHTML = qrSvg || `<p class="homework-qr-fallback">${escapeHtml(tooLong)}</p>`;
+  }
+  const linkInput = document.getElementById("homeworkShareUrlInput");
+  if (linkInput) linkInput.value = url;
+}
+
+function openHomeworkShareModal(payload = null) {
+  const shared = sanitizeHomeworkPayload(payload || buildHomeworkPayloadFromCurrentExercise());
+  if (!shared) return;
+  const hw = isTeacherShareRole() && !isSharedSettingsPayload(shared) ? { ...shared, homework: true } : shared;
   _activeHomeworkShareData = hw;
   syncHomeworkRoleCopy();
   setHomeworkShareInfoExpanded(false);
@@ -1012,32 +1175,15 @@ function openHomeworkShareModal(payload = null) {
     if (intro) intro.textContent = tr("Teile den Link oder QR-Code zum Lernpfad oder zur Etappe, ganz ohne Konto oder Server.", "Share the link or QR code for the learning path or stage, without an account or server.");
   }
 
-  const url = buildHomeworkShareUrl(hw);
   const titleEl = document.getElementById("homeworkShareSummaryTitle");
-  const chipsEl = document.getElementById("homeworkShareSummaryChips");
-  const qrWrap = document.getElementById("homeworkShareQrWrap");
-  const linkInput = document.getElementById("homeworkShareUrlInput");
   const shareBtn = document.getElementById("homeworkShareNativeBtn");
 
   if (titleEl) {
     const modeLabel = getHomeworkSummaryTitle(hw);
     titleEl.textContent = hw.title ? `${hw.title} — ${modeLabel}` : modeLabel;
   }
-  if (chipsEl) {
-    const chips = formatHomeworkSummaryChips(hw);
-    chipsEl.innerHTML = chips.map(c => `<span class="homework-chip">${escapeHtml(c)}</span>`).join("");
-  }
-  if (qrWrap) {
-    const qrSvg = renderQrCodeSvg(url, {
-      ariaLabel: isSettings ? tr("QR-Code für diese Einstellungen", "QR code for these settings") : isPath ? tr("QR-Code für den Lernpfad", "QR code for the learning path") : isTeacherShareRole()
-        ? tr("QR-Code für diese Hausaufgabe", "QR code for this homework")
-        : tr("QR-Code für diese Übung", "QR code for this exercise")
-    });
-    qrWrap.innerHTML = qrSvg || `<p class="homework-qr-fallback">${escapeHtml(tr("Link ist für einen QR-Code zu lang – bitte kopieren.", "Link is too long for a QR code — please copy it."))}</p>`;
-  }
-  if (linkInput) {
-    linkInput.value = url;
-  }
+  renderHomeworkAssignmentFields(hw);
+  renderHomeworkShareResult(hw);
   if (shareBtn) {
     const canNativeShare = Boolean(
       (typeof getCapacitorNativePlugin === "function" && getCapacitorNativePlugin("Share")) ||
@@ -1076,7 +1222,7 @@ async function copyHomeworkShareLink() {
   if (!url) return;
   const copied = typeof copyTextToClipboard === "function" ? await copyTextToClipboard(url) : false;
   if (copied) {
-    const toastMsg = isSharedSettingsPayload(_activeHomeworkShareData) ? tr("Link kopiert", "Link copied") : isHomeworkPathPayload(_activeHomeworkShareData) ? tr("Lernpfad-Link kopiert", "Learning path link copied") : isTeacherShareRole()
+    const toastMsg = isSharedSettingsPayload(_activeHomeworkShareData) ? tr("Link kopiert", "Link copied") : isHomeworkPathPayload(_activeHomeworkShareData) ? tr("Lernpfad-Link kopiert", "Learning path link copied") : isHomeworkAssignment(_activeHomeworkShareData)
       ? tr("Hausaufgaben-Link kopiert", "Homework link copied")
       : tr("Übungs-Link kopiert", "Exercise link copied");
     showAppToast(`✓ ${toastMsg}`, "success");
@@ -1094,10 +1240,12 @@ async function triggerHomeworkNativeShare() {
   const isPath = isHomeworkPathPayload(hw);
   const modeLabel = getHomeworkSummaryTitle(hw);
   const isSettings = isSharedSettingsPayload(hw);
-  const title = isSettings ? modeLabel : isPath ? tr("Lauscher Lernpfad", "Lauscher Learning Path") : isTeacherShareRole()
+  const title = isSettings ? modeLabel : isPath ? tr("Lauscher Lernpfad", "Lauscher Learning Path") : isHomeworkAssignment(hw)
     ? tr("Lauscher Hausaufgabe", "Lauscher Homework")
     : tr("Lauscher Übung", "Lauscher Exercise");
-  const text = isSettings ? [hw.title, modeLabel].filter(Boolean).join(" · ") : isPath ? [hw.title, modeLabel, ...formatHomeworkSummaryChips(hw)].filter(Boolean).join(" · ") : `${modeLabel} (${getHomeworkLevelDisplay(hw)})`;
+  const text = isSettings ? [hw.title, modeLabel].filter(Boolean).join(" · ")
+    : isPath ? [hw.title, modeLabel, ...formatHomeworkSummaryChips(hw), hw.note].filter(Boolean).join(" · ")
+    : [`${modeLabel} (${getHomeworkLevelDisplay(hw)})`, hw.limitValue ? formatMixStepLimit(hw) : "", hw.note].filter(Boolean).join(" · ");
 
   const sharePlugin = typeof getCapacitorNativePlugin === "function" ? getCapacitorNativePlugin("Share") : null;
   try {
@@ -1127,17 +1275,14 @@ function openHomeworkStartModal(hw, { fromUrl = false } = {}) {
   const mascotEl = document.getElementById("homeworkStartMascot");
   const titleEl = document.getElementById("homeworkStartModeTitle");
   const customTitleEl = document.getElementById("homeworkStartCustomTitle");
-  const chipsEl = document.getElementById("homeworkStartChips");
   const saveMixBtn = document.getElementById("homeworkStartSaveMixBtn");
   const launchBtn = document.getElementById("homeworkStartLaunchBtn");
   const explorerHintEl = document.getElementById("homeworkStartExplorerHint");
   const allowed = isHomeworkAllowedInExplorer(clean);
   const isPath = isHomeworkPathPayload(clean);
   const active = isPath && state.profile?.learningPath?.activeId === clean.path;
-  if (isPath) {
-    const heading = document.getElementById("homeworkStartHeading");
-    if (heading) heading.textContent = clean.stage ? tr("Geteilte Etappe", "Shared stage") : tr("Geteilter Lernpfad", "Shared learning path");
-  }
+  const heading = document.getElementById("homeworkStartHeading");
+  if (heading) heading.textContent = getHomeworkCardHeading(clean);
 
   if (mascotEl && typeof getMascotSVG === "function") {
     mascotEl.innerHTML = getMascotSVG("happy", { slot: "homework" });
@@ -1149,10 +1294,8 @@ function openHomeworkStartModal(hw, { fromUrl = false } = {}) {
     customTitleEl.textContent = clean.title || "";
     customTitleEl.classList.toggle("hidden", !clean.title);
   }
-  if (chipsEl) {
-    const chips = formatHomeworkSummaryChips(clean);
-    chipsEl.innerHTML = chips.map(c => `<span class="homework-chip">${escapeHtml(c)}</span>`).join("");
-  }
+  renderHomeworkCardChips(document.getElementById("homeworkStartChips"), clean);
+  renderHomeworkNote("homeworkStartNote", "homeworkStartNoteText", clean);
   // Im Entdecker-Modus gesperrte Hausaufgabe: Start aus, Hinweis an (Merken bleibt möglich – die gemerkte Übung
   // erscheint erst wieder, wenn sie freigegeben ist)
   if (launchBtn) {
@@ -1199,12 +1342,21 @@ function consumePendingHomeworkIfAny() {
   return openHomeworkStartModal(hw, { fromUrl: true });
 }
 
-/** Eingefügter Übungs-Link im Willkommens-Assistenten: Die Karte erscheint nach dem Einrichten. */
+/** Übungs-Link im offenen Willkommens-Assistenten: siehe offerHomeworkInWelcome (js/onboarding.js). */
 function keepHomeworkForLater(hw) {
   _pendingHomeworkFromUrl = hw;
 }
 
-/** Geteilte Einstellungen aus dem Link für den Willkommens-Assistenten (Übungen bleiben bis zum Ende liegen). */
+/** Wartende Hausaufgabe für den Willkommens-Assistenten. Sie bleibt liegen, bis sie dort startet oder danach als Karte kommt. */
+function getPendingHomework() {
+  return _pendingHomeworkFromUrl && !isSharedSettingsPayload(_pendingHomeworkFromUrl) ? _pendingHomeworkFromUrl : null;
+}
+
+function clearPendingHomework() {
+  _pendingHomeworkFromUrl = null;
+}
+
+/** Geteilte Einstellungen aus dem Link für den Willkommens-Assistenten (Übungen: siehe getPendingHomework). */
 function takePendingSharedSettings() {
   if (!isSharedSettingsPayload(_pendingHomeworkFromUrl)) return null;
   const payload = _pendingHomeworkFromUrl;
@@ -1255,6 +1407,13 @@ function initHomeworkControls() {
         "success"
       );
     }
+  });
+  document.getElementById("homeworkShareLimitGroup")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-homework-limit]");
+    if (btn) setHomeworkShareLimit([null, ...HOMEWORK_LIMIT_CHOICES][Number(btn.dataset.homeworkLimit)]);
+  });
+  document.getElementById("homeworkShareNoteInput")?.addEventListener("input", (e) => {
+    updateHomeworkShareData({ note: e.target.value });
   });
   document.getElementById("homeworkShareCopyBtn")?.addEventListener("click", () => {
     copyHomeworkShareLink();
@@ -1307,7 +1466,9 @@ function initHomeworkControls() {
   if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
     window.addEventListener("hashchange", () => {
       const hw = parseHomeworkHash(window.location.hash);
-      if (hw) openHomeworkStartModal(hw, { fromUrl: true });
+      if (!hw) return;
+      if (isWelcomeOnboardingOpen() && !isSharedSettingsPayload(hw)) offerHomeworkInWelcome(hw);
+      else openHomeworkStartModal(hw, { fromUrl: true });
     });
   }
 }

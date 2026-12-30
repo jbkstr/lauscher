@@ -1552,6 +1552,7 @@ function syncExerciseModuleHeaderControls(ex, flags) {
     }
   }
 
+  syncAnswerSelectionUI(ex);
   syncSingAlongUI(ex);
   if (typeof syncIntervalHelpChipUI === "function") syncIntervalHelpChipUI(ex);
   if (typeof syncExerciseHintsChipUI === "function") syncExerciseHintsChipUI(ex);

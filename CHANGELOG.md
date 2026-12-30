@@ -5,10 +5,17 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “For your lesson”: after homework with an amount, Lauscher sums up what you practiced, how many tasks were right on the first try and what is still tricky, for example “major 3rd ↔ perfect 4th”. Tap “Save for my lesson” and the card waits on the home screen for your next lesson. It works without practice statistics, contains no dates or practice times and stays on your device.
+- Homework with an amount and a note: when you share an exercise, you can now add “10 tasks” or “5 min” and a short sentence such as “Hum along first, then answer”. Lauscher counts along, ends by itself with “Homework done!” and restores the previous settings afterwards. Learning paths can carry a note, too. Links you have already shared keep working.
+- Practice only the answers you choose: the new “Answers” chip in intervals, chords, inversions, cadences, scale degrees, scales and modes, meter, groove, intonation and frequencies lets you tap two, three or more answers. Only these come up and only these are shown, each equally often. Your most recent mix-ups are one tap away. After a mistake, “Why does it sound like that?” offers “Practice just these two”. These tasks are easier, so they don’t count toward “Mastered”, and the next time you open the exercise all answers are back.
 - “Listen a little longer” after your first day of practice in a learning path: Lauscher lets the same sounds play on in Listen Only for as long as you practiced (3 to 10 minutes) and stops by itself. Nothing is scored. “Why Do My Mistakes Keep Coming Back?” now suggests the same for any exercise.
 - If “Major or minor” is still mostly guesswork after 20 tasks (fewer than 15 right on the first try), Lauscher says once that many people find this hard at first and suggests practicing melodies or rhythm before coming back. You can also just keep going.
 
 **Improved**
+- If you open Lauscher for the first time through a homework link, the task now comes right after choosing a language. The rest of the welcome follows the next time you open the app, or first if you prefer.
+- “Songs by Ear” now leads to your own songs: four optional articles at the end of stages 2 to 5 each finish with a small task on a song you choose, from tapping along with the bass to finding the key. Everything you have already completed stays checked.
+- “Choir Singer Ready” now includes reading music: optional steps for treble and bass clef, followed by the first three levels of “Sight-Singing”. Your progress stays as it is.
+- Lauscher’s app icon now shows a more defined ear on a soft sage-green background across iOS, Android and the web. Maskable web icons have extra room around the ear to keep the fur tips visible.
 - Ascending and descending intervals now start gently: the first 5 tasks all begin on C, the next 10 on C, F or G, and only then on any note. The listening lesson for the first four intervals follows the same steps. If you have practiced further than that, nothing changes, and neither do exams or your own interval training.
 - The beginner’s tour now recommends 5 to 10 calm minutes on several days a week instead of 5 minutes every few days. It also says that telling major from minor is hard for many people at first, and what to listen for.
 - *Midnight Jazz* is now the first bonus theme, unlocked with 5 milestones, and *Concert Hall* follows with 10. If you already have Concert Hall, you keep it.
@@ -19,6 +26,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - New milestone “Mix Master” for a mastered level in all four band-mix exercises.
 
 **Fixed**
+- Going back after starting a homework link no longer reopens the start card.
+- Listening arcs stay clear of the ears on four poses and remain visible at the edge of the exercise stage. Loading HD artwork no longer interrupts a listening pose or changes the raccoon's expression during feedback.
 - The guitar on the Metal raccoon's back now shows the back of the neck and tuning machines in both the small and HD illustrations.
 - Kept the stern sheet-music pose out of incorrect-answer feedback, moved the listening arcs clear of the ears on the tuning fork and metronome poses, and softened the steam above the Metal raccoon's mug.
 - Restored fur details and clean edges around the raccoon's tail, barrier, instrument case and guitar. The small listening pose in Metal now matches the larger one. The laughing pose with open arms appears when celebrating, never after a mistake.

@@ -15,9 +15,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Lauscher">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v2.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v2.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v3.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v3.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v3.png">
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -359,6 +359,25 @@
         <div class="welcome-nav-row">
           <button type="button" id="welcomeSharedDeclineBtn" class="btn-tool welcome-back-btn" data-i18n="welcome.sharedDeclineBtn">Selbst einrichten</button>
           <button type="button" id="welcomeSharedApplyBtn" class="btn-primary-action welcome-next-btn" data-i18n="settingsReceive.applyBtn">Übernehmen</button>
+        </div>
+      </div>
+
+      <!-- Gleich nach der Sprache, wenn Lauscher über einen Hausaufgaben-Link geöffnet wurde (js/onboarding.js) -->
+      <div id="welcomeStepHomework" class="welcome-step hidden">
+        <div id="welcomeHomeworkMascot" class="homework-start-mascot welcome-homework-mascot" aria-hidden="true"></div>
+        <h2 id="welcomeHomeworkTitle" class="welcome-step-title"></h2>
+        <div class="homework-summary-card is-centered welcome-homework-card">
+          <span id="welcomeHomeworkCustomTitle" class="homework-custom-title hidden"></span>
+          <strong id="welcomeHomeworkModeTitle" class="homework-summary-title"></strong>
+          <div id="welcomeHomeworkChips" class="homework-chips is-centered"></div>
+          <div id="welcomeHomeworkNote" class="homework-note hidden">
+            <span class="homework-note-label" data-i18n="homework.noteHeading">Hinweis</span>
+            <p id="welcomeHomeworkNoteText" class="homework-note-text" dir="auto"></p>
+          </div>
+        </div>
+        <div class="homework-start-actions">
+          <button type="button" id="welcomeHomeworkLaunchBtn" class="btn-primary-action homework-launch-btn" data-i18n="homework.startLaunchBtn">▶ Loslegen</button>
+          <button type="button" id="welcomeHomeworkLaterBtn" class="theme-unlock-later" data-i18n="welcome.homeworkLaterBtn">Erst Lauscher einrichten</button>
         </div>
       </div>
 
@@ -728,6 +747,16 @@
           <span class="home-daily-text">
             <span class="home-daily-title" data-i18n="home.dailyRoundTitle">Tagesrunde</span>
             <span id="homeDailyRoundSub" class="home-daily-sub"></span>
+          </span>
+          <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+        </button>
+
+        <!-- Für deine Stunde: gemerkte Karte nach einer Hausaufgabe (js/lesson-card.js) -->
+        <button id="homeLessonRow" type="button" class="home-daily-row hidden">
+          <span class="home-daily-icon" aria-hidden="true"><svg data-icon="lesson-card"></svg></span>
+          <span class="home-daily-text">
+            <span class="home-daily-title" data-i18n="lessonCard.title">Für deine Stunde</span>
+            <span id="homeLessonSub" class="home-daily-sub"></span>
           </span>
           <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
@@ -1843,6 +1872,7 @@
               <button id="moduleTimeSigBtn" class="module-chip-btn chip-peach hidden" title="Taktart wählen" data-i18n-title="ex.timeSigBtnTitle" aria-controls="inlineTimeSigPopover" aria-expanded="false">4/4</button>
               <button id="modesPadBtn" class="module-chip-btn chip-sage hidden" type="button" aria-controls="inlineModesPadPopover" aria-expanded="false">Grundton-Fläche: Aus</button>
             <button id="melodyPulseBtn" class="module-chip-btn chip-sage hidden" type="button" title="Metrum-Puls während der Melodie ein-/ausschalten" data-i18n-title="ex.melodyPulseTitle">Puls: An</button>
+              <button id="answerSelectionChipBtn" type="button" class="module-chip-btn chip-lilac hidden" aria-controls="inlineAnswerSelectionPopover" aria-expanded="false">Auswahl</button>
               <button id="singAlongChipBtn" type="button" class="module-chip-btn chip-sage hidden" aria-expanded="false" aria-controls="singAlongHint">Mitsingen</button>
               <button id="intervalHelpChipBtn" type="button" class="module-chip-btn chip-peach hidden" aria-expanded="false" aria-controls="inlineIntervalHelpPopover" title="Abstandshilfe (Halbtöne, Klaviertasten oder Gitarrenbünde)" data-i18n-title="ex.intervalHelpTitle">Hilfe: Aus</button>
               <button id="exerciseHintsChipBtn" type="button" class="module-chip-btn chip-peach hidden" aria-pressed="false" title="Einsteiger-Lernhilfe ein-/ausschalten" data-i18n-title="ex.exerciseHintsTitle">Hilfe: Aus</button>
@@ -1879,6 +1909,9 @@
         <!-- Grundton-Auswahl (Tonleitern & Modi) – Inhalt wird in app.js aufgebaut -->
         <div id="inlineModesRootPopover" class="module-inline-popover pop-accent-sage modes-root-popover hidden"></div>
         <div id="inlineModesPadPopover" class="module-inline-popover pop-accent-sage modes-pad-popover hidden"></div>
+
+        <!-- Eigene Antwort-Auswahl (Inhalt aus js/answer-selection.js) -->
+        <div id="inlineAnswerSelectionPopover" class="module-inline-popover pop-accent-lilac answer-selection-popover hidden"></div>
 
         <!-- Stimmlage für „… treffen“ (Inhalt aus js/sing-match.js) -->
         <div id="inlineSingVoicePopover" class="module-inline-popover pop-accent-sage sing-voice-popover hidden"></div>
@@ -4322,6 +4355,16 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span id="homeworkShareSaveBtnLabel" data-i18n="homework.saveExerciseBtn">Übung merken</span>
         </button>
+        <div id="homeworkShareAssignment" class="homework-assignment">
+          <div id="homeworkShareLimitBlock" class="homework-assignment-field">
+            <span id="homeworkShareLimitLabel" class="homework-url-label" data-i18n="homework.limitLabel">Wie viel?</span>
+            <div id="homeworkShareLimitGroup" class="homework-limit-group" role="group" aria-labelledby="homeworkShareLimitLabel"></div>
+          </div>
+          <div class="homework-assignment-field">
+            <label for="homeworkShareNoteInput" class="homework-url-label" data-i18n="homework.noteLabel">Hinweis für zu Hause (freiwillig)</label>
+            <input id="homeworkShareNoteInput" type="text" class="account-input homework-note-input" maxlength="60" autocomplete="off" dir="auto" placeholder="z. B. Erst mitsummen, dann antworten" data-i18n-placeholder="homework.notePlaceholder">
+          </div>
+        </div>
         <div class="homework-qr-frame">
           <div id="homeworkShareQrWrap" class="homework-qr-wrap"></div>
         </div>
@@ -4332,6 +4375,23 @@
         <div class="homework-modal-actions">
           <button id="homeworkShareCopyBtn" type="button" class="btn-secondary-action" data-i18n="homework.copyLinkBtn">Link kopieren</button>
           <button id="homeworkShareNativeBtn" type="button" class="btn-secondary-action hidden" data-i18n="homework.shareNativeBtn">Teilen …</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eigenständiges Modal: gemerkte Karte für die nächste Stunde (js/lesson-card.js) -->
+  <div id="lessonCardBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="lessonCardHeading">
+    <div class="modal-dialog homework-modal-dialog homework-start-dialog">
+      <div class="modal-header">
+        <h3 id="lessonCardHeading" data-i18n="lessonCard.title">Für deine Stunde</h3>
+        <button id="closeLessonCardBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body homework-modal-body homework-start-body">
+        <div id="lessonCardContent" class="homework-summary-card is-centered"></div>
+        <p class="lesson-card-hint" data-i18n="lessonCard.keepHint">Die Karte bleibt nur auf diesem Gerät, bis du sie löschst.</p>
+        <div class="homework-start-actions">
+          <button id="deleteLessonCardBtn" type="button" class="btn-secondary-action" data-i18n="lessonCard.deleteBtn">Karte löschen</button>
         </div>
       </div>
     </div>
@@ -4350,6 +4410,10 @@
           <span id="homeworkStartCustomTitle" class="homework-custom-title hidden"></span>
           <strong id="homeworkStartModeTitle" class="homework-summary-title"></strong>
           <div id="homeworkStartChips" class="homework-chips is-centered"></div>
+          <div id="homeworkStartNote" class="homework-note hidden">
+            <span class="homework-note-label" data-i18n="homework.noteHeading">Hinweis</span>
+            <p id="homeworkStartNoteText" class="homework-note-text" dir="auto"></p>
+          </div>
         </div>
         <p id="homeworkStartExplorerHint" class="homework-start-explorer-hint hidden" role="status"></p>
         <div class="homework-start-actions">
@@ -4398,6 +4462,7 @@
         <p id="whySoundDiff" class="why-sound-diff hidden"></p>
         <div class="why-sound-actions">
           <button id="whySoundBackBtn" type="button" class="btn-primary-action" data-i18n="whySound.backBtn">Weiter üben</button>
+          <button id="whySoundPairBtn" type="button" class="btn-secondary-action"></button>
           <button id="whySoundChapterBtn" type="button" class="btn-secondary-action"></button>
         </div>
       </div>
@@ -4534,6 +4599,13 @@
           <p id="dailyRoundSummaryFirstTry" class="daily-round-first-try hidden"></p>
           <button type="button" id="dailyRoundEncoreBtn" class="btn-secondary-action hidden"></button>
           <ul id="dailyRoundSummaryNotes" class="daily-round-notes"></ul>
+          <!-- Nach einer Hausaufgabe: Karte für die nächste Stunde (js/lesson-card.js) -->
+          <section id="lessonSummary" class="lesson-summary hidden" aria-labelledby="lessonSummaryTitle">
+            <h4 id="lessonSummaryTitle" class="lesson-summary-title" data-i18n="lessonCard.title">Für deine Stunde</h4>
+            <div id="lessonSummaryCard" class="homework-summary-card is-centered"></div>
+            <button id="lessonSaveBtn" type="button" class="btn-secondary-action" aria-pressed="false" aria-describedby="lessonSaveHint" data-i18n="lessonCard.saveBtn">Für die Stunde merken</button>
+            <p id="lessonSaveHint" class="lesson-card-hint" data-i18n="lessonCard.saveHint">Zum Zeigen in der nächsten Stunde. Die Karte bleibt nur auf diesem Gerät.</p>
+          </section>
           <div id="dailyRoundWeekWrap" class="daily-round-week-wrap">
             <span class="account-label" data-i18n="dailyRound.weekLabel">Deine Woche</span>
             <ol id="dailyRoundWeek" class="daily-round-week"></ol>
@@ -5413,6 +5485,7 @@
   <script src="js/practice-insights.js"></script>
   <script src="js/listening-aid.js"></script>
   <script src="js/major-minor-break.js"></script>
+  <script src="js/answer-selection.js"></script>
   <script src="js/musical-encore.js"></script>
   <script src="js/ending-quiz.js"></script>
   <script src="js/closing-music-score.js"></script>
@@ -5432,6 +5505,7 @@
   <script src="js/home-return.js"></script>
   <script src="js/android-widgets.js"></script>
   <script src="js/homework.js"></script>
+  <script src="js/lesson-card.js"></script>
   <script src="js/explorer.js"></script>
   <script src="js/settings-share.js"></script>
   <script src="js/knowledge-bridge.js"></script>

@@ -493,6 +493,11 @@ function showPracticeMixStepToast(idx) {
   const r = state?.practiceMix;
   const step = r?.steps?.[idx];
   if (!step || typeof showAppToast !== "function") return;
+  // Übung und Umfang standen schon auf der Hausaufgaben-Karte, der Hinweis hilft jetzt beim Üben
+  if (r.homework?.note) {
+    showAppToast(r.homework.note, "success", HOMEWORK_NOTE_TOAST_MS);
+    return;
+  }
   const title = getSavedExerciseDisplayTitle(step);
   const limit = formatMixStepLimit(step);
   const msg = r.steps.length > 1
@@ -547,6 +552,7 @@ function startPracticeMix(mix, returnView = state.currentView === "home" ? "home
     firstTry: 0,
     stepStats: runnableSteps.map(() => ({ done: 0, solved: 0, firstTry: 0, elapsedSec: 0 })),
     results: {},
+    homework: mix.homework || null, // Hausaufgabe mit Umfang (js/homework.js)
     check: mix.check || null, // Kurztest im Lernpfad (js/path-check.js)
     prevSettings: snapshotPracticeMixSettings(),
     prevHasManualBpm: Boolean(state.hasManualExerciseBpm),
@@ -790,6 +796,8 @@ function buildPracticeMixSummary(r, { completed }) {
     kind: "mix",
     mixId: r.mixId,
     mixTitle: r.mixTitle,
+    homework: r.homework || null,
+    lessonCard: completed ? buildLessonCard(r) : null, // Karte „Für deine Stunde“ (js/lesson-card.js)
     returnView: r.returnView || "home",
     completed,
     done: r.done,
@@ -862,7 +870,7 @@ function endPracticeMix({ reason = "left" } = {}) {
     const summary = buildPracticeMixSummary(r, { completed: false });
     setTimeout(() => openDailyRoundSummary(summary), 0);
   } else if (!showLevelChangesToast(r)) {
-    showAppToast(tr("Mix beendet", "Mix ended"), "success");
+    showAppToast(r.homework ? tr("Runde beendet", "Round ended") : tr("Mix beendet", "Mix ended"), "success");
   }
 }
 

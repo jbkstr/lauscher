@@ -73,6 +73,10 @@ const SUITES = {
     title: "Hörhilfe für Dur und Moll sowie Quarte und Quinte, Rat nach vielen Fehlern (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
     files: ["js/listening-aid.js", "js/major-minor-break.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/exercise-stage.js", "js/navigation.js"]
   },
+  "answer-selection": {
+    title: "Eigene Antwort-Auswahl (Übungen, gleich häufige Fragen, Grenzen, Wertung, Fenster)",
+    files: ["js/answer-selection.js", "js/generators.js", "js/phrase-listening.js", "js/jazz-voicings.js", "js/intonation.js", "js/exercise-stage.js", "js/knowledge-bridge.js", "js/navigation.js"]
+  },
   "inner-hearing": {
     title: "Stell dir die Quinte vor (Aufgabenplan, Ablauf, Klang, Abbruch, getrennte Wertung)",
     files: ["js/inner-hearing.js", "js/categories-intervals.js", "js/navigation.js"]
@@ -170,8 +174,8 @@ const SUITES = {
     files: ["js/exam.js", "js/exam-setup.js", "js/exam-review.js"]
   },
   "homework": {
-    title: "Hausaufgaben- & Mix-Links, QR-Code",
-    files: ["js/homework.js"]
+    title: "Hausaufgaben- & Mix-Links, QR-Code, Karte für die Stunde",
+    files: ["js/homework.js", "js/lesson-card.js"]
   },
   "settings-share": {
     title: "Einstellungen teilen, übernehmen & Link einfügen",

@@ -1130,6 +1130,135 @@ html.is-pinch-zoomed .view-container {
   line-height: 1.25;
 }
 
+/* Umfang und Hinweis beim Teilen, der Hinweis auf der Karte beim Empfangen */
+.homework-assignment,
+.homework-assignment-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.homework-assignment {
+  gap: 0.75rem;
+}
+
+.homework-assignment-field {
+  gap: 0.34rem;
+}
+
+.homework-assignment.hidden,
+.homework-assignment-field.hidden,
+.homework-note.hidden {
+  display: none;
+}
+
+.homework-limit-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.homework-limit-group .k-filter-pill {
+  min-height: 36px;
+  font-size: 0.78rem;
+}
+
+/* 16px, sonst vergrößert iOS die Seite beim Tippen */
+.homework-note-input {
+  box-sizing: border-box;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.homework-note {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  margin-top: 0.2rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.homework-note-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--raccoon-muted);
+}
+
+.homework-note-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+/* Karte „Für deine Stunde“ im Rückblick und als gemerkte Karte (js/lesson-card.js) */
+.lesson-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.lesson-summary.hidden {
+  display: none;
+}
+
+#lessonSaveBtn,
+#deleteLessonCardBtn {
+  min-height: 44px;
+}
+
+/* Kleine Handys: „Für die Stunde merken“ soll ohne Scrollen zu sehen sein */
+@media (max-height: 700px) {
+  .daily-round-body:has(#dailyRoundSummaryPane:not(.hidden) #lessonSummary:not(.hidden)) .daily-round-mascot {
+    display: none;
+  }
+}
+
+.lesson-summary-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.lesson-card-result {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lesson-card-tricky {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lesson-card-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+  text-align: center;
+}
+
+.welcome-homework-mascot {
+  margin: 0 auto 0.5rem;
+}
+
+.welcome-homework-card {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.4rem 0 0.6rem;
+}
+
 .homework-qr-frame {
   display: flex;
   justify-content: center;
@@ -1380,7 +1509,7 @@ html.is-pinch-zoomed .view-container {
   box-shadow: none;
 }
 
-#whySoundBackdrop #whySoundChapterBtn:not(:active) {
+#whySoundBackdrop :is(#whySoundPairBtn, #whySoundChapterBtn):not(:active) {
   box-shadow: none;
 }
 

@@ -23,6 +23,7 @@ class AppState {
     this.listeningAidLog = {};     // je Paar die letzten Aufgaben dazu: true = zuerst verwechselt
     this.listeningAid = null;
     this.majorMinorBreak = null;   // Rat nach vielen Fehlern bei Dur und Moll (js/major-minor-break.js)
+    this.answerSelection = null;   // Eigene Antwort-Auswahl { scope, keys } (js/answer-selection.js)
     this.innerHearing = null;      // „Stell dir die Quinte vor“ (js/inner-hearing.js)
     this.endingQuiz = null;        // In der Zugabe selbst heraushören (js/ending-quiz.js)
     this.endingPhrasesHeard = [];  // Phrasen, die seit dem App-Start schon dran waren
@@ -1203,6 +1204,7 @@ function refreshLanguageDependentUI(lang) {
     if (typeof renderWelcomeProfileStep === "function") renderWelcomeProfileStep();
     if (typeof renderWelcomeFocusStep === "function") renderWelcomeFocusStep();
     renderWelcomeSharedStep();
+    renderWelcomeHomeworkStep();
   }
   refreshSharedSettingsUI();
   renderHomeQuickMixBar();

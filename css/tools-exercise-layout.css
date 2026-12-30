@@ -1907,6 +1907,51 @@
     white-space: nowrap;
   }
 }
+/* Sehr flaches Querformat (z. B. 667×300): Eine zweite Chip-Reihe durch die Pille „Auswahl“ ginge auf Kosten der
+   Antwort-Kacheln. Mit ihr bleibt die Reihe deshalb auf jeder Stufe einzeilig und wischbar. */
+@media (orientation: landscape) and (max-height: 340px) {
+  #viewExercise > #exerciseModuleCard .module-inline-controls:has(> #answerSelectionChipBtn:not(.hidden)) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  #viewExercise > #exerciseModuleCard .module-inline-controls:has(> #answerSelectionChipBtn:not(.hidden))::-webkit-scrollbar {
+    display: none;
+  }
+  #viewExercise > #exerciseModuleCard .module-inline-controls:has(> #answerSelectionChipBtn:not(.hidden)) > .module-chip-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  #viewExercise > #exerciseModuleCard #answerSelectionChipBtn {
+    order: 1;
+  }
+  #viewExercise > #exerciseModuleCard #answerSelectionChipBtn.is-limited {
+    order: -1;
+  }
+}
+/* Handys im Hochformat: engere Chips, damit „Auswahl“ meist noch in dieselbe Reihe passt */
+@media (orientation: portrait) and (max-width: 400px) {
+  #viewExercise > #exerciseModuleCard .module-inline-controls:has(> #answerSelectionChipBtn:not(.hidden)) {
+    gap: 0.25rem;
+  }
+  #viewExercise > #exerciseModuleCard .module-inline-controls:has(> #answerSelectionChipBtn:not(.hidden)) > .module-chip-btn {
+    padding-inline: 0.5rem;
+  }
+}
+@media (orientation: portrait) and (max-width: 367px) {
+  #viewExercise > #exerciseModuleCard .module-inline-controls:has(> #answerSelectionChipBtn:not(.hidden)) > .module-chip-btn {
+    padding-inline: 0.4rem;
+  }
+}
+/* In einer wischbaren Reihe steht „Auswahl“ hinten, damit nichts Gewohntes hinausrutscht, eine laufende Auswahl vorn. */
+#viewExercise.fit-3.fit-4 > #exerciseModuleCard #answerSelectionChipBtn {
+  order: 1;
+}
+#viewExercise.fit-3.fit-4 > #exerciseModuleCard #answerSelectionChipBtn.is-limited {
+  order: -1;
+}
 #viewExercise.fit-1 .bottom-dock,
 #viewExercise.fit-2 .bottom-dock,
 #viewExercise.fit-3 .bottom-dock {

@@ -351,6 +351,8 @@
     const sharedSettings = { kind: "settings", title: "Piano 1", values: { ...w.readCurrentSharedSettings(), explorer: true, round: 6,
       path: "first-year", instruments: ["Klavier", "Gesang"], focuses: ["allround"], hints: true, singPause: true, distance: "keys", breakMinutes: 10 } };
     welcome("shared-settings", "welcomeStepShared", () => w.setWelcomeSharedSettings(sharedSettings));
+    const homework = { mode: "interval-melodic", level: 2, limitType: "tasks", limitValue: 10, note: "Erst mitsummen, dann antworten. Jeden Tag ein paar Minuten!" };
+    welcome("homework", "welcomeStepHomework", () => { w.offerHomeworkInWelcome(w.sanitizeHomeworkPayload(homework)); w.clearPendingHomework(); });
     welcome("paste-link", "welcomeStepProfile", () => d.getElementById("welcomePasteLinkBtn").click());
     welcome("stats", "welcomeStepStats");
     welcome("greet", "welcomeStepGreet");
@@ -714,6 +716,28 @@
       w.renderMajorMinorBreak();
       w.setModalVisibility("majorMinorBreak");
     });
+    // Eigene Antwort-Auswahl (js/answer-selection.js): Fenster über der Übung mit laufender Auswahl und verwechseltem Paar
+    for (const [mode, level] of [["interval-harmonic", 5], ["interval-chords", 4], ["modes-scale", 2], ["cadence-endings", 4], ["modulation", 4], ["rhythm-groove", 1]]) {
+      screens.push({ id: `answer-selection:${mode}`, group: "modals",
+        async open() {
+          this._prev = { profile: B.state.profile, settings: { ...B.state.settings } };
+          B.state.profile = JSON.parse(JSON.stringify(B.state.profile));
+          Object.assign(B.state.settings, { mode, [w.getExerciseModeLevelSettingKey(mode)]: level });
+          w.switchView("exercise");
+          w.generateExercise();
+          const { answerPool, reviewScope } = B.state.currentExercise;
+          const pair = answerPool.slice(1, 3);
+          if (reviewScope) w.noteReviewConfusion(reviewScope, ...pair);
+          w.toggleAnswerSelectionPopover();
+          w.setAnswerSelection(pair);
+          return modalRoots(d, "inlineAnswerSelectionPopover");
+        },
+        cleanup() {
+          Object.assign(B.state, { profile: this._prev.profile, answerSelection: null });
+          Object.assign(B.state.settings, this._prev.settings);
+          w.switchView("home");
+        } });
+    }
     listeningAid("compare", { phase: "compare", status: w.tr("Zuerst Dur, dann Moll.", "First major, then minor.") });
     listeningAid("task", { phase: "task", index: 1 });
     listeningAid("missed", { phase: "answered", index: 1, answer: "maj" });
@@ -869,6 +893,19 @@
 
     modal("settings-share:link", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(sharedSettings));
     modal("settings-share:receive", "modals", "settingsReceiveBackdrop", () => w.openSettingsReceiveModal(sharedSettings, { fromUrl: true }));
+
+    modal("homework-share:assignment", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(homework));
+    const lessonCard = { homework: w.sanitizeHomeworkPayload({ ...homework, title: "J. S. Bach, BWV 846" }), done: 10, firstTry: 6, tricky: [
+      { scope: "interval-melodic", keys: ["M3", "P4"], count: 2 }, { scope: "interval-melodic", keys: ["m2", "M2"], count: 1 }] };
+    modal("lesson-card:summary", "modals", "dailyRoundBackdrop", () => {
+      w.openDailyRoundSummary({ kind: "mix", mixTitle: w.tr("Hausaufgabe", "Homework"), homework, completed: true, done: 10, firstTry: 6, lessonCard });
+    });
+    modal("lesson-card:saved", "modals", "lessonCardBackdrop", () => {
+      w.storeLessonCard(lessonCard);
+      w.openLessonCard();
+      w.storeLessonCard(null);
+    });
+    modal("homework-start:assignment", "modals", "homeworkStartBackdrop", () => w.openHomeworkStartModal(homework));
 
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).

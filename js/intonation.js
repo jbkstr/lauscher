@@ -178,7 +178,8 @@ function generateIntonationExercise() {
   const cfg = INTONATION_LEVELS[lvl];
   const prevEx = state.currentExercise?.type === "intonation" ? state.currentExercise : null;
 
-  const choiceKey = pickIntonationChoiceKey(cfg.choices);
+  const choices = limitAnswerPool(cfg.choices);
+  const choiceKey = pickIntonationChoiceKey(choices);
 
   // Intervall nicht zweimal hintereinander (sofern es Auswahl gibt)
   const intervalPool = cfg.intervals.length > 1 && prevEx?.intervalKey
@@ -212,7 +213,7 @@ function generateIntonationExercise() {
     targetHz: freqs.targetHz,
     inTuneHz: freqs.inTuneHz,
     targetIndex: 1,
-    choices: cfg.choices,
+    choices,
     reviewScope: "intonation",
     reviewKey: choiceKey,
     targetItem: { ...getIntonationChoiceItem(choiceKey) },

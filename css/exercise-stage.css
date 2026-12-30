@@ -11,6 +11,13 @@
   scrollbar-width: none;
 }
 
+/* Die Ansichtswechsel schneiden schon 6 px neben der Karte ab. In Übungen
+   den seitlichen Abstand der App für den Sticker und seine Hörbögen nutzen. */
+:root:not([data-stage-sticker="off"]) .views-stage:has(> .view-exercise-container:not(.hidden)) {
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
 .view-exercise-container::-webkit-scrollbar {
   display: none;
 }
@@ -196,7 +203,7 @@
 }
 
 /* Dezenter Ausklapp-Pfeil (::after, kollidiert nicht mit ::before-44px-Touchfläche) */
-:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #answerSelectionChipBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -208,7 +215,7 @@
   transition: transform 0.16s ease;
 }
 
-:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #droneMixBtn, #answerSelectionChipBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
   transform: translateY(1.5px) rotate(-135deg);
 }
 
@@ -419,6 +426,63 @@
 :root[data-appearance="dark"] :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn.active {
   background: var(--surface-hover);
   color: var(--pop-accent, var(--raccoon-dark));
+}
+
+/* Eigene Antwort-Auswahl (js/answer-selection.js): Kacheln wie die Antworten, nur kleiner */
+.module-chip-btn.chip-lilac.is-limited {
+  background: var(--lilac);
+  color: var(--raccoon-dark);
+}
+
+.answer-selection-hint {
+  flex: 1 1 60%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--raccoon-mid);
+}
+
+.answer-selection-popover .popover-pill-btn {
+  min-height: 36px;
+}
+
+.answer-selection-grid {
+  flex: 1 0 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--tile-min, 4.4rem), 1fr));
+  gap: 0.35rem;
+}
+
+.answer-selection-popover .answer-selection-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.2rem 0.25rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.answer-selection-symbol {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.answer-selection-name {
+  font-size: 0.66rem;
+}
+
+.answer-selection-pairs {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.answer-selection-pairs .popover-label {
+  flex: 1 0 100%;
 }
 
 .bars-grid {
@@ -658,7 +722,14 @@
   width: 64px;
   height: 64px;
   top: -0.85rem;
-  inset-inline-start: -0.55rem;
+  inset-inline-start: var(--stage-sticker-inset, -0.55rem);
+}
+
+/* Nur wenn die Bögen zum äußeren Bildschirmrand zeigen, rückt der
+   Sticker bis an die Kartenkante. Das Bild selbst wird in RTL nicht gespiegelt. */
+:root:not([dir="rtl"]) .stage-mascot:has(> [data-arc-edge="left"]),
+[dir="rtl"] .stage-mascot:has(> [data-arc-edge="right"]) {
+  --stage-sticker-inset: 0px;
 }
 
 :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,

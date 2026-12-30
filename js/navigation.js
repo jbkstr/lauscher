@@ -51,6 +51,8 @@ function getOpenModalName() {
   if (hwShare && !hwShare.classList.contains("modal-hidden")) return "homeworkShare";
   const hwStart = document.getElementById("homeworkStartBackdrop");
   if (hwStart && !hwStart.classList.contains("modal-hidden")) return "homeworkStart";
+  const lessonCard = document.getElementById("lessonCardBackdrop");
+  if (lessonCard && !lessonCard.classList.contains("modal-hidden")) return "lessonCard";
   const settingsReceive = document.getElementById("settingsReceiveBackdrop");
   if (settingsReceive && !settingsReceive.classList.contains("modal-hidden")) return "settingsReceive";
   const explorerPin = document.getElementById("explorerPinBackdrop");
@@ -1157,6 +1159,7 @@ const MODAL_BACKDROP_IDS = {
   themeUnlock: "themeUnlockBackdrop",
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
+  lessonCard: "lessonCardBackdrop",
   settingsReceive: "settingsReceiveBackdrop",
   explorerPin: "explorerPinBackdrop",
   dailyRound: "dailyRoundBackdrop",
@@ -1366,6 +1369,7 @@ function setModalVisibility(modalName) {
   document.getElementById("innerHearingBackdrop")?.classList.toggle("modal-hidden", modalName !== "innerHearing");
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
+  document.getElementById("lessonCardBackdrop")?.classList.toggle("modal-hidden", modalName !== "lessonCard");
   document.getElementById("settingsReceiveBackdrop")?.classList.toggle("modal-hidden", modalName !== "settingsReceive");
   document.getElementById("explorerPinBackdrop")?.classList.toggle("modal-hidden", modalName !== "explorerPin");
   document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
@@ -1445,6 +1449,7 @@ const PILL_POPOVER_PAIRS = Object.freeze([
   ["inlineIntervalHelpPopover", "intervalHelpChipBtn"],
   ["inlineModesRootPopover", "targetBarBadge"],
   ["inlineModesPadPopover", "modesPadBtn"],
+  ["inlineAnswerSelectionPopover", "answerSelectionChipBtn"],
   ["droneMixStrip", "droneMixBtn"],
   ["inlineSingVoicePopover", "singVoiceChipBtn"],
   ["inlineMidiPopover", "exerciseMidiChipBtn"],
@@ -1788,10 +1793,11 @@ function applyHistorySnapshot(snapshot) {
     // Vorwärts im Browserverlauf darf einen verworfenen Durchgang nicht wieder öffnen.
     const expiredComparison = snapshot.modal === "hearingComparison" && !isHearingComparisonActive();
     const expiredDayEnd = snapshot.modal === "pathDayEnd" && !state.pathDayEnd;
+    const expiredCard = snapshot.modal === "lessonCard" && !loadLessonCard();
     const expiredAid = (snapshot.modal === "listeningAid" && !state.listeningAid)
       || (snapshot.modal === "innerHearing" && !state.innerHearing)
       || (snapshot.modal === "majorMinorBreak" && !state.majorMinorBreak);
-    setModalVisibility(expiredComparison || expiredDayEnd || expiredAid ? null : snapshot.modal || null);
+    setModalVisibility(expiredComparison || expiredDayEnd || expiredCard || expiredAid ? null : snapshot.modal || null);
   } finally {
     appHistoryState.isApplying = false;
   }
@@ -3073,6 +3079,7 @@ function switchView(targetView, options = {}) {
   if (targetView === "exercise") {
     if (prevView !== "exercise" && !options.fromHistory && typeof resetExerciseStreakState === "function") {
       resetExerciseStreakState(null);
+      state.answerSelection = null;
     }
     if (state.exam?.active && !options.skipExamLoad) {
       loadCurrentExamQuestion();
