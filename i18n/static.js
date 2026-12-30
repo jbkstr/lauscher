@@ -19232,6 +19232,26 @@ registerColocatedStatic({
     ko: "공유 …",
     hu: "Megosztás …"
   },
+  "homework.limitLabel": {
+    de: "Wie viel?",
+    en: "How much?"
+  },
+  "homework.noteLabel": {
+    de: "Hinweis für zu Hause (freiwillig)",
+    en: "Note for home (optional)"
+  },
+  "homework.notePlaceholder": {
+    de: "z. B. Erst mitsummen, dann antworten",
+    en: "e.g. Hum along first, then answer"
+  },
+  "homework.noteHeading": {
+    de: "Hinweis",
+    en: "Note"
+  },
+  "welcome.homeworkLaterBtn": {
+    de: "Erst Lauscher einrichten",
+    en: "Set up Lauscher first"
+  },
   "homework.startHeading": {
     de: "Deine Hausaufgabe",
     en: "Your homework",

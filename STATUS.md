@@ -18,14 +18,13 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- **Hausaufgabe mit Umfang und Hinweis** (Claude 1, Zweig `claude/project-thread-9g1avu`): Beim Teilen lassen sich Umfang und kurzer Hinweis mitgeben, beim ersten Öffnen kommt die Aufgabe gleich nach der Sprachwahl. Fertig auf Deutsch und Englisch. Es fehlen die Freigabe, die 19 übrigen Sprachen und der Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Mac
 
 - [ ] Neues App-Icon auf iPhone und Android auf dem Homescreen prüfen.
-
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
@@ -41,6 +40,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: ersten Klang in der Einführung frisch installiert anhören und mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
+- [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte und Teilen-Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 

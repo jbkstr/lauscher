@@ -211,7 +211,8 @@ function refreshVisibleHdMascots() {
     { id: "breakReminderMascot", slot: "break", mood: "break" },
     { id: "welcomeGreetMascot", slot: "welcomeGreet", mood: "happy" },
     { id: "dailyRoundMascot", slot: "dailyRound", mood: "idle" },
-    { id: "homeworkStartMascot", slot: "homework", mood: "happy" }
+    { id: "homeworkStartMascot", slot: "homework", mood: "happy" },
+    { id: "welcomeHomeworkMascot", slot: "homework", mood: "happy" }
   ];
   specs.forEach(({ id, slot, mood }) => {
     const el = document.getElementById(id);
@@ -341,7 +342,8 @@ function refreshAllVisibleMascotsForTheme(force = false) {
     { id: "breakReminderMascot", slot: "break", defaultMood: "break" },
     { id: "welcomeGreetMascot", slot: "welcomeGreet", defaultMood: "happy" },
     { id: "dailyRoundMascot", slot: "dailyRound", defaultMood: "idle" },
-    { id: "homeworkStartMascot", slot: "homework", defaultMood: "happy" }
+    { id: "homeworkStartMascot", slot: "homework", defaultMood: "happy" },
+    { id: "welcomeHomeworkMascot", slot: "homework", defaultMood: "happy" }
   ];
 
   slotSpecs.forEach(({ id, slot, defaultMood }) => {

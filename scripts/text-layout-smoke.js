@@ -351,6 +351,8 @@
     const sharedSettings = { kind: "settings", title: "Piano 1", values: { ...w.readCurrentSharedSettings(), explorer: true, round: 6,
       path: "first-year", instruments: ["Klavier", "Gesang"], focuses: ["allround"], hints: true, singPause: true, distance: "keys", breakMinutes: 10 } };
     welcome("shared-settings", "welcomeStepShared", () => w.setWelcomeSharedSettings(sharedSettings));
+    const homework = { mode: "interval-melodic", level: 2, limitType: "tasks", limitValue: 10, note: "Erst mitsummen, dann antworten. Jeden Tag ein paar Minuten!" };
+    welcome("homework", "welcomeStepHomework", () => { w.offerHomeworkInWelcome(w.sanitizeHomeworkPayload(homework)); w.clearPendingHomework(); });
     welcome("paste-link", "welcomeStepProfile", () => d.getElementById("welcomePasteLinkBtn").click());
     welcome("stats", "welcomeStepStats");
     welcome("greet", "welcomeStepGreet");
@@ -891,6 +893,9 @@
 
     modal("settings-share:link", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(sharedSettings));
     modal("settings-share:receive", "modals", "settingsReceiveBackdrop", () => w.openSettingsReceiveModal(sharedSettings, { fromUrl: true }));
+
+    modal("homework-share:assignment", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(homework));
+    modal("homework-start:assignment", "modals", "homeworkStartBackdrop", () => w.openHomeworkStartModal(homework));
 
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).

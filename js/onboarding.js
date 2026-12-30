@@ -16,6 +16,10 @@ const WELCOME_WIZARD_SHARED_STEPS = [
   "welcomeStepShared"
 ];
 
+// Mit einer Hausaufgabe (#hw=…, js/homework.js) kommt gleich nach der Sprache die Aufgabe. Wer sie startet, bekommt die
+// übrigen Schritte beim nächsten App-Start, wer erst einrichten möchte, findet die Aufgabe danach wieder.
+const WELCOME_WIZARD_HOMEWORK_STEP = "welcomeStepHomework";
+
 const WELCOME_WIZARD_BEGINNER_STEPS = [
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
@@ -28,6 +32,7 @@ const ALL_WELCOME_WIZARD_STEPS = [
   "welcomeStepProfile",
   "welcomeStepFocus",
   "welcomeStepShared",
+  "welcomeStepHomework",
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
   "welcomeStepBeginner3",
@@ -45,6 +50,7 @@ const _welcomeOnboardingState = {
   beginnerIntroOptIn: false,
   beginnerPresetApplied: false,
   shared: null,                // Geteilte Einstellungen aus einem Link: { payload, baseline, undo, fromUrl }
+  homework: null,              // Hausaufgabe aus einem Link, solange ihre Karte im Assistenten steht
   selecting: false,
   exiting: false,
   stepTimer: null,
@@ -72,6 +78,7 @@ function hasLocalReminderOnboardingStep() {
 
 function getActiveWelcomeWizardSteps() {
   const steps = [...(_welcomeOnboardingState.shared ? WELCOME_WIZARD_SHARED_STEPS : WELCOME_WIZARD_BASE_STEPS)];
+  if (_welcomeOnboardingState.homework) steps.splice(1, 0, WELCOME_WIZARD_HOMEWORK_STEP);
   if (_welcomeOnboardingState.beginnerIntroOptIn) {
     steps.push(...WELCOME_WIZARD_BEGINNER_STEPS);
   }
@@ -196,6 +203,8 @@ function renderWelcomeProgress(stepIdx = _welcomeOnboardingState.currentStep) {
   const activeSteps = getActiveWelcomeWizardSteps();
   const total = activeSteps.length;
   const idx = Math.max(0, Math.min(total - 1, Number(stepIdx) || 0));
+  // Die Hausaufgabe gehört nicht zum Einrichten, „Schritt 2 von 7“ würde dort nur abschrecken
+  document.getElementById("welcomeProgressHeader")?.classList.toggle("hidden", activeSteps[idx] === WELCOME_WIZARD_HOMEWORK_STEP);
   const textEl = document.getElementById("welcomeProgressText");
   const fillEl = document.getElementById("welcomeProgressFill");
   if (textEl) {
@@ -369,6 +378,8 @@ function bindWelcomeOnboardingControls() {
   document.getElementById("welcomeSharedCopyBtn")?.addEventListener("click", () => {
     copyReceivedSettingsLink(_welcomeOnboardingState.shared?.payload);
   });
+  document.getElementById("welcomeHomeworkLaunchBtn")?.addEventListener("click", launchWelcomeHomework);
+  document.getElementById("welcomeHomeworkLaterBtn")?.addEventListener("click", postponeWelcomeHomework);
   ["welcomeStartNewBtn", "welcomeStartKnownBtn"].forEach(id => {
     const btn = document.getElementById(id);
     btn?.addEventListener("click", () => chooseWelcomeStart(btn.dataset.welcomeStart));
@@ -482,6 +493,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
   if (nextStepId === "welcomeStepShared") renderWelcomeSharedStep();
+  if (nextStepId === WELCOME_WIZARD_HOMEWORK_STEP) renderWelcomeHomeworkStep();
   if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerUI();
   if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
@@ -572,12 +584,76 @@ function declineWelcomeSharedSettings() {
 
 function submitWelcomePastedLink() {
   const status = document.getElementById("welcomePasteLinkStatus");
-  submitPastedLink(document.getElementById("welcomePasteLinkInput"), status, {
-    onHomework: (hw) => {
-      keepHomeworkForLater(hw);
-      showAppToast(`✓ ${tr("Die Übung öffnet sich nach dem Einrichten", "The exercise opens after setup")}`, "success");
-    }
-  });
+  submitPastedLink(document.getElementById("welcomePasteLinkInput"), status, { onHomework: offerHomeworkInWelcome });
+}
+
+// ---------- Hausaufgabe vor dem Einrichten (js/homework.js) ----------
+
+/** Wartende Hausaufgabe für den Assistenten oder null. Im Entdecker-Modus gesperrte kommen erst danach als Karte. */
+function getWelcomeHomework() {
+  const hw = getPendingHomework();
+  return hw && isHomeworkAllowedInExplorer(hw) ? hw : null;
+}
+
+/** Link im offenen Assistenten eingefügt oder geöffnet: gleich zur Aufgabe, vor der Sprachwahl erst danach. */
+function offerHomeworkInWelcome(hw) {
+  const wizard = _welcomeOnboardingState;
+  keepHomeworkForLater(hw);
+  if (!getWelcomeHomework()) {
+    showAppToast(`✓ ${tr("Die Übung öffnet sich nach dem Einrichten", "The exercise opens after setup")}`, "success");
+    return;
+  }
+  wizard.homework = hw;
+  if (wizard.currentStep === 0) {
+    renderWelcomeProgress();
+    return;
+  }
+  // Den verlassenen Schritt gleich ausblenden, denn die neue Karte verschiebt die Zählung
+  goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf(WELCOME_WIZARD_HOMEWORK_STEP), { immediate: true });
+}
+
+function renderWelcomeHomeworkStep() {
+  const hw = _welcomeOnboardingState.homework;
+  if (!hw) return;
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("hidden", !text);
+  };
+  setText("welcomeHomeworkTitle", getHomeworkCardHeading(hw));
+  setText("welcomeHomeworkCustomTitle", hw.title || "");
+  setText("welcomeHomeworkModeTitle", getHomeworkSummaryTitle(hw));
+  renderHomeworkCardChips(document.getElementById("welcomeHomeworkChips"), hw);
+  renderHomeworkNote("welcomeHomeworkNote", "welcomeHomeworkNoteText", hw);
+  const mascot = document.getElementById("welcomeHomeworkMascot");
+  if (mascot) mascot.innerHTML = getMascotSVG("happy", { slot: "homework" });
+}
+
+/**
+ * Startet die Hausaufgabe ohne die übrigen Fragen. `onboardingDone` bleibt false, deshalb kommt der Assistent beim
+ * nächsten Start wieder, dann ohne die Sprachwahl. Bis dahin zeichnet die Übungsstatistik nichts auf.
+ */
+function launchWelcomeHomework() {
+  const wizard = _welcomeOnboardingState;
+  const hw = wizard.homework;
+  if (!hw || wizard.exiting) return;
+  if (!isHomeworkPathPayload(hw)) prepareAudioNonBlocking();
+  clearPendingHomework();
+  wizard.homework = null;
+  clearWelcomeOnboardingTimers();
+  stopWelcomeFirstSound();
+  fadeOutWelcomeMusic();
+  document.documentElement.removeAttribute("data-first-run");
+  document.getElementById("welcomeOnboarding")?.classList.add("hidden");
+  setWelcomeOnboardingBackgroundInert(false);
+  applyHomeworkConfigAndLaunch(hw);
+}
+
+/** „Erst einrichten“: Die Fragen kommen wie ohne Link, die Karte wartet bis zum Ende. */
+function postponeWelcomeHomework() {
+  _welcomeOnboardingState.homework = null;
+  goToWelcomeStep(1, { immediate: true });
 }
 
 /** Fehlermeldung unter „Sicherung laden“ im Assistenten (leer = ausblenden). */
@@ -590,9 +666,25 @@ function setWelcomeRestoreStatus(text) {
 
 /** Sicherung im Assistenten geladen: Profil & Anzeige stehen schon, also direkt zur Startseite. */
 function finishWelcomeOnboardingAfterRestore() {
-  if (!isWelcomeOnboardingOpen()) return;
+  if (!isWelcomeOnboardingOpen()) {
+    // Nach einer Hausaufgabe vor dem Einrichten steht der Rest des Assistenten noch aus, die Sicherung ersetzt ihn
+    if (state.settings.onboardingDone === false) storeWelcomeOnboardingDone();
+    return;
+  }
   setWelcomeRestoreStatus("");
   completeWelcomeOnboarding({ restored: true });
+}
+
+function storeWelcomeOnboardingDone() {
+  state.settings.onboardingDone = true;
+  saveVisualPrefs(
+    state.settings.appearance,
+    state.settings.theme,
+    state.settings.language,
+    state.settings.autoNextAfterCorrect,
+    state.settings.playCorrectAnswerAudio,
+    true
+  );
 }
 
 function completeWelcomeOnboarding({ restored = false } = {}) {
@@ -612,18 +704,10 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  state.settings.onboardingDone = true;
   if (typeof saveMasterVolume === "function") {
     saveMasterVolume(state.master?.volume);
   }
-  saveVisualPrefs(
-    state.settings.appearance,
-    state.settings.theme,
-    state.settings.language,
-    state.settings.autoNextAfterCorrect,
-    state.settings.playCorrectAnswerAudio,
-    true
-  );
+  storeWelcomeOnboardingDone();
 
   if (typeof document !== "undefined" && document.documentElement?.removeAttribute) {
     document.documentElement.removeAttribute("data-first-run");
@@ -678,7 +762,9 @@ function openFirstRunOnboarding() {
   const overlay = document.getElementById("welcomeOnboarding");
   if (!overlay) return false;
   clearWelcomeOnboardingTimers();
-  _welcomeOnboardingState.currentStep = 0;
+  // Nach einer Hausaufgabe vor dem Einrichten steht die Sprache schon fest
+  const startStep = state.settings.onboardingDone === false && state.profile?.hasPracticed === true ? 1 : 0;
+  _welcomeOnboardingState.currentStep = startStep;
   _welcomeOnboardingState.start = null;
   _welcomeOnboardingState.keptFocuses = null;
   _welcomeOnboardingState.keptExplorer = false;
@@ -689,6 +775,7 @@ function openFirstRunOnboarding() {
   resetWelcomeFirstSound();
   const sharedFromUrl = takePendingSharedSettings();
   if (sharedFromUrl) setWelcomeSharedSettings(sharedFromUrl, { fromUrl: true });
+  _welcomeOnboardingState.homework = getWelcomeHomework();
   _welcomeOnboardingState.selecting = false;
   _welcomeOnboardingState.exiting = false;
 
@@ -702,11 +789,11 @@ function openFirstRunOnboarding() {
   applyThemeAndAppearance();
   renderWelcomeProfileStep();
   renderWelcomeFocusStep();
-  goToWelcomeStep(0, { immediate: true });
+  goToWelcomeStep(startStep, { immediate: true });
 
   overlay.classList.remove("hidden", "welcome-out");
   setWelcomeOnboardingBackgroundInert(true);
-  focusWelcomeStep(getActiveWelcomeWizardSteps()[0]);
+  focusWelcomeStep(getActiveWelcomeWizardSteps()[startStep]);
   return true;
 }
 

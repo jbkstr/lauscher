@@ -92,6 +92,9 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 ## Hausaufgaben-Links (js/homework.js)
 
 - Serverlose Links `#hw=…` / `#mix=…`, reiner Offline-QR-Code-SVG-Generator (ISO/IEC 18004, ECC M, V1–V10), Teilen-Dialog `#homeworkShareBackdrop`, Schüler-Startkarte `#homeworkStartBackdrop`.
+- Freiwillig dabei: Umfang (`n=` Aufgaben, `min=` Minuten, höchstens `MIX_STEP_MAX_LIMIT`), Hinweis (`h=`, höchstens `HOMEWORK_NOTE_MAX` Zeichen) und `a=1` für „von einer Lehrkraft geteilt“. Kürzel nie umbenennen, sie stehen in verschickten Links. Ältere Links ohne diese Angaben starten wie bisher. Der Hinweis ist fremder Text: nur über `textContent` oder `escapeHtml` ausgeben, keine Links daraus machen.
+- Mit Umfang läuft die Aufgabe als Übe-Mix mit einem Schritt (`state.practiceMix.homework`), der eigene Einstellungen danach wiederherstellt.
+- Erster Start: `welcomeStepHomework` kommt gleich nach der Sprachwahl. Nach „Loslegen“ bleibt `onboardingDone` auf `false`, deshalb folgen die übrigen Schritte beim nächsten App-Start, dann ohne Sprachwahl. Im Entdecker-Modus gesperrte Aufgaben kommen erst nach dem Assistenten als Karte.
 - Der Start (`applyHomeworkConfigAndLaunch`) übernimmt die Übung über `applyFullExerciseConfigToState` wie gemerkte Übungen, Mixe und Lernpfade. Neue Optionen nur dort und in `sanitizeExerciseConfig` ergänzen, nie im Startweg der Hausaufgaben.
 
 ## Einstellungen teilen (js/settings-share.js)

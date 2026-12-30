@@ -362,6 +362,25 @@
         </div>
       </div>
 
+      <!-- Gleich nach der Sprache, wenn Lauscher über einen Hausaufgaben-Link geöffnet wurde (js/onboarding.js) -->
+      <div id="welcomeStepHomework" class="welcome-step hidden">
+        <div id="welcomeHomeworkMascot" class="homework-start-mascot welcome-homework-mascot" aria-hidden="true"></div>
+        <h2 id="welcomeHomeworkTitle" class="welcome-step-title"></h2>
+        <div class="homework-summary-card is-centered welcome-homework-card">
+          <span id="welcomeHomeworkCustomTitle" class="homework-custom-title hidden"></span>
+          <strong id="welcomeHomeworkModeTitle" class="homework-summary-title"></strong>
+          <div id="welcomeHomeworkChips" class="homework-chips is-centered"></div>
+          <div id="welcomeHomeworkNote" class="homework-note hidden">
+            <span class="homework-note-label" data-i18n="homework.noteHeading">Hinweis</span>
+            <p id="welcomeHomeworkNoteText" class="homework-note-text" dir="auto"></p>
+          </div>
+        </div>
+        <div class="homework-start-actions">
+          <button type="button" id="welcomeHomeworkLaunchBtn" class="btn-primary-action homework-launch-btn" data-i18n="homework.startLaunchBtn">▶ Loslegen</button>
+          <button type="button" id="welcomeHomeworkLaterBtn" class="theme-unlock-later" data-i18n="welcome.homeworkLaterBtn">Erst Lauscher einrichten</button>
+        </div>
+      </div>
+
       <!-- Optionaler Einsteiger-Step 1: Grundbegriffe der Musik -->
       <div id="welcomeStepBeginner1" class="welcome-step hidden">
         <span class="k-card-tag tag-sage welcome-beginner-step-pill" data-i18n="welcome.begStep1Tag">Einsteiger-Tour • 1 / 3</span>
@@ -4326,6 +4345,16 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span id="homeworkShareSaveBtnLabel" data-i18n="homework.saveExerciseBtn">Übung merken</span>
         </button>
+        <div id="homeworkShareAssignment" class="homework-assignment">
+          <div id="homeworkShareLimitBlock" class="homework-assignment-field">
+            <span id="homeworkShareLimitLabel" class="homework-url-label" data-i18n="homework.limitLabel">Wie viel?</span>
+            <div id="homeworkShareLimitGroup" class="homework-limit-group" role="group" aria-labelledby="homeworkShareLimitLabel"></div>
+          </div>
+          <div class="homework-assignment-field">
+            <label for="homeworkShareNoteInput" class="homework-url-label" data-i18n="homework.noteLabel">Hinweis für zu Hause (freiwillig)</label>
+            <input id="homeworkShareNoteInput" type="text" class="account-input homework-note-input" maxlength="60" autocomplete="off" dir="auto" placeholder="z. B. Erst mitsummen, dann antworten" data-i18n-placeholder="homework.notePlaceholder">
+          </div>
+        </div>
         <div class="homework-qr-frame">
           <div id="homeworkShareQrWrap" class="homework-qr-wrap"></div>
         </div>
@@ -4354,6 +4383,10 @@
           <span id="homeworkStartCustomTitle" class="homework-custom-title hidden"></span>
           <strong id="homeworkStartModeTitle" class="homework-summary-title"></strong>
           <div id="homeworkStartChips" class="homework-chips is-centered"></div>
+          <div id="homeworkStartNote" class="homework-note hidden">
+            <span class="homework-note-label" data-i18n="homework.noteHeading">Hinweis</span>
+            <p id="homeworkStartNoteText" class="homework-note-text" dir="auto"></p>
+          </div>
         </div>
         <p id="homeworkStartExplorerHint" class="homework-start-explorer-hint hidden" role="status"></p>
         <div class="homework-start-actions">

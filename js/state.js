@@ -1204,6 +1204,7 @@ function refreshLanguageDependentUI(lang) {
     if (typeof renderWelcomeProfileStep === "function") renderWelcomeProfileStep();
     if (typeof renderWelcomeFocusStep === "function") renderWelcomeFocusStep();
     renderWelcomeSharedStep();
+    renderWelcomeHomeworkStep();
   }
   refreshSharedSettingsUI();
   renderHomeQuickMixBar();
