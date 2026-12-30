@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Zurzeit nichts.
+Codex · [PR #215](https://github.com/jbkstr/lauscher/pull/215) · `codex/lauschebaer-kritische-bildfehler` · 17 Korrekturen an Freistellung, Fell, Requisiten und Posenwahl. Die unabhängige Sichtprüfung steht noch aus.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

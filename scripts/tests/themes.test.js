@@ -83,7 +83,7 @@ module.exports = (t) => {
 
   _tier = "standard";
   t.suite("mascot");
-  runTest("Maskottchen-Effekte: jede Lausch- & Frage-Pose hat einen Anker (js/mascot-fx.js)", () => {
+  function loadMascotPools() {
     const ctx = { console, Object, Array, Math, Number, String, JSON };
     vm.createContext(ctx);
     for (const rel of ["samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js", "samples/mascot-metal-hd-bundle.js"]) {
@@ -91,6 +91,31 @@ module.exports = (t) => {
       vm.runInContext(fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/^const /gm, "var "), ctx, { filename: rel });
     }
     vm.runInContext(fs.readFileSync(path.join(ROOT, "js/mascot-fx.js"), "utf8").replace(/^const MASCOT_FX_ANCHORS/m, "var MASCOT_FX_ANCHORS"), ctx, { filename: "js/mascot-fx.js" });
+    return ctx;
+  }
+
+  runTest("Lachende Pose mit offenen Armen erscheint bei Freude und nie als Fehlerreaktion", () => {
+    const ctx = loadMascotPools();
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "js/themes-mascot.js"), "utf8"), ctx);
+    for (const [pool, get, index] of [
+      [ctx.LAUSCHER_MASCOT_VARIANTS, ctx.getMascotVariantsForMood, 11],
+      [ctx.LAUSCHER_MASCOT_HD_VARIANTS, ctx.getMascotHdVariantsForMood, 10]
+    ]) {
+      const laughing = pool.question[index];
+      assert.ok(laughing && !get("question").includes(laughing));
+      assert.equal(get("question").length, pool.question.length - 1);
+      assert.equal(get("happy").filter(uri => uri === laughing).length, 1);
+      assert.equal(get("happy").length, pool.happy.length + 1);
+    }
+    ctx.state = { settings: { theme: "metal" } };
+    for (const key of ["happy", "question"]) {
+      assert.deepEqual(ctx.getMascotVariantsForMood(key), ctx.LAUSCHER_MASCOT_METAL_VARIANTS[key]);
+      assert.deepEqual(ctx.getMascotHdVariantsForMood(key), ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS[key]);
+    }
+  });
+
+  runTest("Maskottchen-Effekte: jede Lausch- & Frage-Pose hat einen Anker (js/mascot-fx.js)", () => {
+    const ctx = loadMascotPools();
     const anchors = ctx.MASCOT_FX_ANCHORS;
     const used = new Set();
     const missing = [];
