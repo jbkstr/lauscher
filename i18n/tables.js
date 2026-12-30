@@ -856,7 +856,7 @@ registerColocatedTables({
       fr: "Dictée d'enchaînements d'accords",
       es: "Dictado de progresiones",
       it: "Dettato di progressioni",
-      nl: "Akkoordprogressiedictee",
+      nl: "Akkoordprogressie-dictee",
       da: "Akkordfølge-diktat",
       no: "Akkordrekke-diktat",
       pl: "Dyktando pochodów akordów",

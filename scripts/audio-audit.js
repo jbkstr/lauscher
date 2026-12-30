@@ -39,7 +39,13 @@ window.audit = (() => {
     return rows;
   }
 
+  // Stimmgerät und Metronom lädt die App erst bei Bedarf, die Prüfung braucht sie sofort.
+  async function loadLazyAudio() {
+    if (!await ensureLazyModulesLoaded(["tuner", "metronome"])) throw Error("Stimmgerät oder Metronom nicht geladen");
+  }
+
   async function init(rate) {
+    await loadLazyAudio();
     await audioEngine.preparePromise;
     sr = rate;
     cache = new Map();
@@ -394,6 +400,7 @@ window.audit = (() => {
   }
 
   async function liveInit() {
+    await loadLazyAudio();
     await audioEngine.preparePromise;
     await ensureAudioReady();
     if (audioEngine.rawCtx.state !== "running") throw Error("AudioContext inaktiv");
