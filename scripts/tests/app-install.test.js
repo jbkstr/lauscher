@@ -164,7 +164,10 @@ module.exports = (t) => {
       withDevice(ctx, { ua, onLine: false }, () => assert.equal(choose("#191C21"), null));
       withDevice(ctx, { ua, standalone: true, onLine: false }, () => assert.equal(choose("#191C21"), null, "offline ohne Vorgabe kein Manifest"));
       withDevice(ctx, { ua, standalone: true }, () => {
-        const dark = choose("#191C21");
+        const first = choose("#191C21");
+        assert.notEqual(choose("#191C21").icon, first.icon, "Icon noch nicht bestätigt: neue Adresse");
+        const dark = { ...choose("#191C21"), ok: true };
+        assert.equal(sb.storeFirefoxManifestChoice(dark), true);
         assert.deepEqual(choose("#191C21"), dark, "gleiche Farbe, gleiches Manifest");
         sb.navigator.onLine = false;
         assert.deepEqual(choose("#FAF7F2"), dark, "offline bleibt das bisherige");
@@ -172,7 +175,7 @@ module.exports = (t) => {
         const light = choose("#FAF7F2");
         assert.equal(light.color, "#FAF7F2");
         assert.notEqual(light.icon, dark.icon, "neue Farbe, neue Icon-Adresse");
-        assert.deepEqual(choose("#FAF7F2"), light);
+        assert.equal(light.ok, false);
       });
     } finally {
       sb.localStorage.removeItem(key);
