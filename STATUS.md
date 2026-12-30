@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-Derzeit nichts.
+- **Lernpfade ergänzt** (Claude 1, Zweig `claude/project-thread-r3tia9`): „Songs nach Gehör“ mit vier freiwilligen Artikeln samt Aufgabe am eigenen Lied, „Chorsänger-Fit“ mit Violin- und Bassschlüssel und „Vom Blatt singen“ (Stufe 1 bis 3). Fertig in DE und EN. Offen: die neue Beschreibung von „Chorsänger-Fit“ in 19 Zielsprachen, Pull Request.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 

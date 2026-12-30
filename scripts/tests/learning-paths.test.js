@@ -525,6 +525,55 @@ module.exports = t => {
     }
   });
 
+  t.test("Songs und Chor: neue Schritte sind freiwillig, fertige Pfade und Häkchen bleiben", ctx => {
+    const { profile } = ctx.resetAppState();
+    // Pflichtschritte vor der Ergänzung vom 30.12.2026
+    const required = {
+      "songs-by-ear": [
+        "chord-arp-up:6", "chord-arp-up:1", "interval-chords:1", "article:art-song-tricks",
+        "article:art-4chords", "cadence:1:last", "cadence-minor:1:last",
+        "melody:do-fa:fixed:single:steady", "melody:sol-do:fixed:single:steady", "solfege:3",
+        "rhythm-dictation:1", "rhythm-dictation:2",
+        "cadence:2:last", "chord-arp-up:2", "exam:cadence:cadence_l1"
+      ],
+      "choir-fit": [
+        "solfege:1", "solfege:2", "article:art-functional",
+        "interval-melodic:2", "interval-melodic:3", "interval-melodic-down:2",
+        "solfege:3", "interval-harmonic:4", "exam:interval:interval_l2",
+        "solfege:9", "interval-melodic:6", "intonation:1", "intonation:2"
+      ]
+    };
+    const lastSteps = {
+      "songs-by-ear": [["interval-melodic:1"], ["article:art-hearing-the-band"], ["article:art-song-intervals"], ["article:art-downbeat"], ["article:art-finding-key"]],
+      "choir-fit": [
+        ["sing-degree:1", "notation-treble:1", "notation-bass:1"],
+        ["sing-interval:2", "sing-sight:1"], ["sing-melody:1", "sing-sight:2", "sing-sight:3"], ["voice-listening:1", "sing-voice:1"]
+      ]
+    };
+    for (const id of Object.keys(required)) {
+      const path = sb.getLearningPathById(id);
+      assert.deepEqual(steps(id).filter(step => !step.optional).map(sb.getLearningPathStepKey), required[id]);
+      path.stages.forEach((stage, idx) => {
+        const optional = lastSteps[id][idx];
+        const tail = Array.from(stage.steps).slice(-optional.length);
+        assert.deepEqual(tail.map(sb.getLearningPathStepKey), optional);
+        assert.ok(tail.every(step => step.optional));
+        assert.equal(Array.from(stage.steps).filter(step => step.optional).length, optional.length);
+      });
+      seedPath(profile, id);
+      const before = sb.getLearningPathProgress(path);
+      assert.equal(before.complete, true);
+      assert.equal(before.pct, 100);
+      assert.equal(before.next, null);
+      assert.equal(before.optionalTotal, lastSteps[id].flat().length);
+      const added = steps(id).findLast(step => step.optional);
+      seedStep(profile, added);
+      const after = sb.getLearningPathProgress(path);
+      assert.equal(after.done, before.done);
+      assert.equal(after.optionalDone, before.optionalDone + 1);
+    }
+  });
+
   t.test("Optionale Schritte: Katalog, Start und Kategorie-Schlüssel stimmen überein", ctx => {
     const state = ctx.resetAppState();
     sb.switchView = () => {};
