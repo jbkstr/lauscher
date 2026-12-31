@@ -8,7 +8,8 @@
        eingebettete Fonts im Bundle und den stummen iOS-Entsperr-Ton; blob: für den Profil-Download.
        manifest-src data: für das Manifest in den Theme-Farben (applyFirefoxThemeManifest, js/app-install.js).
        Als erstes Skript statt als festes <meta>: Steht die CSP als <meta> im HTML, lädt Chrome die über 100 Skripte
-       der Seite nicht mehr voraus, sondern eins nach dem anderen (erster Besuch 15 s statt 3 s). Gilt genauso streng. -->
+       der Seite nicht mehr voraus, sondern eins nach dem anderen (erster Besuch 15 s statt 3 s). Gilt genauso streng.
+       Skripte, die Cloudflare direkt in die Seite schreibt, hält sie nicht auf: .github/cloudflare/_headers. -->
   <script>
     (function () {
       var csp = document.createElement("meta");

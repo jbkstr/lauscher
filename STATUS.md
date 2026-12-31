@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 31.12.2026 | Claude 2 | lauscher.app schickt die App-Seite komprimiert (rund 65 statt 420 KB). Web Analytics und Bot Fight Mode im Cloudflare-Dashboard weiter aus lassen, der Workflow prüft das nach jedem Merge. | [260](https://github.com/jbkstr/lauscher/pull/260) |
+| 31.12.2026 | Claude 2 | Komprimierte App-Seite aus PR 260 zurückgenommen: Cloudflare fügte dadurch das Skript des Bot Fight Mode samt Cookie ein. Bot Fight Mode im Cloudflare-Dashboard ausschalten. | offen |
 | 31.12.2026 | Claude 1 | Startseite: Die leichtesten Übungen behalten nach dem ersten Üben ihren Namen in Alltagsworten, zum Beispiel „Dur oder Moll?“. | [259](https://github.com/jbkstr/lauscher/pull/259) |
 | 31.12.2026 | Claude 1 | Erste Übungen für Menschen ohne Musikkenntnisse: eine Karte mit Zeichnungen zum Anhören statt drei Seiten, Aufgaben in Alltagsworten (Dur oder Moll, Solfège, Noten, Tabs), in allen 21 Sprachen. | [258](https://github.com/jbkstr/lauscher/pull/258) |
 | 31.12.2026 | Codex | Unter „Über“ zeigt „Lauscher entdecken“ jetzt einen Kompass. | [257](https://github.com/jbkstr/lauscher/pull/257) |

@@ -153,12 +153,8 @@ jobs:
                 entdecken) source=discover.html ;;
                 lehrkraefte|teachers) source=teachers.html ;;
               esac
-              curl -fsS --compressed --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" -D live-headers "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
+              curl -fsS --compressed --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
                 { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics und Bot Fight Mode ausschalten."; return 1; }
-              # Nur ein Hinweis: Unkomprimiert funktioniert die App auch, sie startet bloß langsamer
-              if [ "$source" = index.html ] && ! grep -qiE '^content-encoding: *(br|gzip|zstd)' live-headers; then
-                echo "::warning::lauscher.app/$page kommt unkomprimiert an (.github/cloudflare/_headers prüfen)."
-              fi
             done
             curl -fsS --max-time 120 "https://lauscher.app/android/$file" -o live && echo "$sha  live" | sha256sum --check --status ||
               { problem="Die APK $file lässt sich auf lauscher.app nicht laden oder ist beschädigt."; return 1; }
