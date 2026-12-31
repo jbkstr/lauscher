@@ -1952,7 +1952,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
         <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="2">
           <div class="node-circle circle-peach node-circle-compact">4× Tief</div>
           <span class="node-title">${tr("Stufe 2: 4 Tiefen-Stufen", "Level 2: 4 Depth Steps")}</span>
-          <span class="node-sub">${tr("Klar gestaffelt von Trocken bis Kathedrale", "Clearly staged from Dry to Far Back")}</span>
+          <span class="node-sub">${tr("Klar gestaffelt von trocken bis weit hinten", "Clearly staged from Dry to Far Back")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="3">
           <div class="node-circle circle-peach node-circle-compact">Raum</div>

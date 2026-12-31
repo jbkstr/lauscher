@@ -376,9 +376,9 @@ function getStudioBalanceWhyText(db) {
           "Around −3 dB halves acoustic power — the instrument noticeably drops behind the band.");
   }
   return n > 0
-    ? tr("Rund +6 dB verdoppeln den Pegel – das Instrument steht dominant ganz vorn im Mix.",
+    ? tr("Rund +6 dB verdoppeln den Schalldruck – das Instrument steht dominant ganz vorn im Mix.",
         "Around +6 dB doubles signal amplitude — the instrument dominates right at the front of the mix.")
-    : tr("Rund −6 dB halbieren den Pegel – das Instrument ist deutlich leiser und tritt stark zurück.",
+    : tr("Rund −6 dB halbieren den Schalldruck – das Instrument ist deutlich leiser und tritt stark zurück.",
         "Around −6 dB halves signal amplitude — the instrument sits markedly quieter in the back.");
 }
 
@@ -398,9 +398,9 @@ function getStudioReverbWhyText(key, level = 1) {
   if (Number(level) === 3) {
     switch (key) {
       case "dry":   return tr("Trocken (ohne Hall): Jeder Ton bricht sauber ab, sobald er endet – maximale Direktheit.", "Dry (no reverb): Every note ends cleanly with no lingering tail — maximum immediacy.");
-      case "room":  return tr("Kleiner Raum (~0,4 s): Kurze, warme Reflexionen geben Körper, ohne eine lange Fahne nachzuziehen.", "Small room (~0.4 s): Short, warm reflections add body without a long lingering tail.");
-      case "plate": return tr("Studio-Platte (~1,1 s): Dichter, heller Nachhall, der sich weich um das Instrument legt.", "Studio plate (~1.1 s): Dense, bright reverb that wraps smoothly around the instrument.");
-      case "hall":  return tr("Großer Saal (~2,1 s): Weite, lange Hallfahne, die deutlich in die Pausen hineinträgt.", "Concert hall (~2.1 s): Wide, long reverb tail that carries well into the gaps.");
+      case "room":  return tr("Kleiner Raum (~0,3 s): Kurze, warme Reflexionen geben Körper, ohne eine lange Fahne nachzuziehen.", "Small room (~0.3 s): Short, warm reflections add body without a long lingering tail.");
+      case "plate": return tr("Studio-Platte (~1,2 s): Dichter, heller Nachhall, der sich weich um das Instrument legt.", "Studio plate (~1.2 s): Dense, bright reverb that wraps smoothly around the instrument.");
+      case "hall":  return tr("Großer Saal (~2,8 s): Weite, lange Hallfahne, die deutlich in die Pausen hineinträgt.", "Concert hall (~2.8 s): Wide, long reverb tail that carries well into the gaps.");
       default:      return "";
     }
   }
@@ -504,6 +504,7 @@ function buildWhySoundSolfegeCard(key, ex) {
 function getWhySoundFrequencyDiff(targetHz, chosenHz) {
   const octaves = Math.abs(Math.log2(targetHz / chosenHz));
   if (octaves < 0.75) return tr("Abstand: weniger als eine Oktave. Die beiden Bänder liegen dicht beieinander.", "Distance: less than an octave. The two bands sit close together.");
+  if (octaves < 0.97) return tr("Abstand: fast eine Oktave.", "Distance: almost an octave.");
   if (octaves < 1.15) return tr("Abstand: eine Oktave, also die doppelte Frequenz.", "Distance: one octave, so twice the frequency.");
   if (octaves < 1.5) return tr("Abstand: gut eine Oktave.", "Distance: a little over an octave.");
   return tf("Abstand: rund {n} Oktaven.", "Distance: about {n} octaves.", { n: Math.round(octaves) });

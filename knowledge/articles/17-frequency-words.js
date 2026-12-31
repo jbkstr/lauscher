@@ -6,7 +6,7 @@ registerArticle({
   icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 21v-6\"/><path d=\"M5 11V3\"/><path d=\"M12 21v-9\"/><path d=\"M12 8V3\"/><path d=\"M19 21v-4\"/><path d=\"M19 13V3\"/><path d=\"M2.5 15h5\"/><path d=\"M9.5 8h5\"/><path d=\"M16.5 17h5\"/></svg>",
   badgeClass: "badge-peach",
   title: text({
-    "de": "Bauch, Kante & Luft",
+    "de": "Mitten, Kante & Luft",
     "en": "Core, Edge & Air",
     "fr": "Médium, mordant & air",
     "es": "Medios, mordiente y aire",
@@ -22,10 +22,10 @@ registerArticle({
     "ar": "القلب والحدّة والهواء",
     sv: "Kropp, kant & luft",
     el: "Σώμα, κόψη και αέρας",
-    fi: "Vatsa, reuna ja ilma",
+    fi: "Keskialue, reuna ja ilma",
     pt: "Corpo, mordida e ar",
     ja: "芯、エッジ、空気感",
-    ko: "배, 엣지, 에어",
+    ko: "중음, 엣지, 에어",
     hu: "Test, él és levegő"
   }),
   subtitle: text({
@@ -89,7 +89,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Hör-Check: einmal quer durchs Spektrum</h4>
-          <p>Ein Sinuston wandert in Oktaven von 63 Hz bis 12 kHz. Für ganz unten und ganz oben brauchst du gute Kopfhörer – Handy-Lautsprecher geben die Extreme kaum wieder. Bitte leise starten!</p>
+          <p>Ein Sinuston wandert in großen Schritten von 63 Hz bis 12 kHz. Für ganz unten und ganz oben brauchst du gute Kopfhörer – Handy-Lautsprecher geben die Extreme kaum wieder. Bitte leise starten!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinus-Wanderung 63 Hz → 12 kHz</button>
         </div>
 
@@ -108,7 +108,7 @@ registerArticle({
             <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
           </div>
           <div class="k-compare-box is-lilac">
-            <h5>Mitten: Bauch &amp; Kern</h5>
+            <h5>Mitten: Kern &amp; Charakter</h5>
             <p>Das Zentrum von Gitarre, Klavier und Stimme. Zu viel klingt nasal, blechern oder nach Telefon, zu wenig hohl. Hier entscheidet sich, ob ein Instrument erkennbar bleibt.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
           </div>
@@ -134,7 +134,7 @@ registerArticle({
 
         <h3>Schütze deine Ohren</h3>
         <p>
-          Frequenz-Training gelingt am besten leise. Bei hoher Lautstärke wirken Bässe und Höhen lauter, als sie sind, und das Ohr ermüdet schnell. Stell die Lautstärke so ein, dass du dich daneben noch normal unterhalten könntest, und mach nach 20–30 Minuten eine Pause.
+          Frequenz-Training gelingt am besten leise. Bei hoher Lautstärke treten Bässe und Höhen stärker hervor, und das Ohr ermüdet schnell. Stell die Lautstärke so ein, dass du dich daneben noch normal unterhalten könntest, und mach nach 20–30 Minuten eine Pause.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Zum Nachschlagewerk Produktion →</button>
@@ -155,7 +155,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Listening check: once across the spectrum</h4>
-          <p>A sine tone climbs in octaves from 63 Hz to 12 kHz. For the very bottom and top you need good headphones – phone speakers barely reproduce the extremes. Please start quietly!</p>
+          <p>A sine tone climbs in big steps from 63 Hz to 12 kHz. For the very bottom and top you need good headphones – phone speakers barely reproduce the extremes. Please start quietly!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sine sweep 63 Hz → 12 kHz</button>
         </div>
 
@@ -200,7 +200,7 @@ registerArticle({
 
         <h3>Protect your ears</h3>
         <p>
-          Frequency training works best at low volume. When it’s loud, lows and highs seem louder than they are, and your ears tire quickly. Set the volume so you could still hold a normal conversation next to it, and take a break after 20–30 minutes.
+          Frequency training works best at low volume. When it’s loud, lows and highs stand out more, and your ears tire quickly. Set the volume so you could still hold a normal conversation next to it, and take a break after 20–30 minutes.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Go to the Production reference →</button>
@@ -221,7 +221,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Luistercheck: eenmaal dwars door het spectrum</h4>
-          <p>Een sinustoon stijgt in octaven van 63 Hz naar 12 kHz. Voor het uiterste laag en hoog heb je een goede koptelefoon nodig – telefoonspeakers geven die randen nauwelijks weer. Begin alsjeblieft zacht!</p>
+          <p>Een sinustoon stijgt in grote stappen van 63 Hz naar 12 kHz. Voor het uiterste laag en hoog heb je een goede koptelefoon nodig – telefoonspeakers geven die randen nauwelijks weer. Begin alsjeblieft zacht!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinussweep 63 Hz → 12 kHz</button>
         </div>
 
@@ -266,7 +266,7 @@ registerArticle({
 
         <h3>Bescherm je oren</h3>
         <p>
-          Frequentietraining werkt het best op laag volume. Als het hard staat, lijken laag en hoog luider dan ze zijn en raken je oren snel vermoeid. Zet het volume zo dat je er nog gewoon een gesprek naast kunt voeren, en neem na 20–30 minuten even pauze.
+          Frequentietraining werkt het best op laag volume. Als het hard staat, komen laag en hoog sterker naar voren en raken je oren snel vermoeid. Zet het volume zo dat je er nog gewoon een gesprek naast kunt voeren, en neem na 20–30 minuten even pauze.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Naar het naslagwerk Productie →</button>
@@ -287,7 +287,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Lyt dig gennem frekvensspektret</h4>
-          <p>En sinustone stiger i oktaver fra 63 Hz til 12 kHz. For de yderste bas- og diskantkanterne behøver du gode hovedtelefoner – mobilhøjttalere gengiver dem knapt. Start gerne lavt!</p>
+          <p>En sinustone stiger i store spring fra 63 Hz til 12 kHz. For de yderste bas- og diskantkanterne behøver du gode hovedtelefoner – mobilhøjttalere gengiver dem knapt. Start gerne lavt!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinusglidning 63 Hz → 12 kHz</button>
         </div>
 
@@ -332,7 +332,7 @@ registerArticle({
 
         <h3>Tag vare på ørerne</h3>
         <p>
-          Frekvenstræning fungerer bedst ved lav lydstyrke. Når det er højt, virker bas og diskant stærkere end de er, og ørerne bliver fort trætte. Sæt lydstyrken så du stadig kan føre en almindelig samtale ved siden af, og tag en kort pause efter 20–30 minutter.
+          Frekvenstræning fungerer bedst ved lav lydstyrke. Når det er højt, træder bas og diskant tydeligere frem, og ørerne bliver fort trætte. Sæt lydstyrken så du stadig kan føre en almindelig samtale ved siden af, og tag en kort pause efter 20–30 minutter.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Til opslagsværket Produktion →</button>
@@ -353,7 +353,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Lyttesjekk: én tur rett gjennom spekteret</h4>
-          <p>En sinustone stiger i oktaver fra 63 Hz til 12 kHz. For de ytterste bass- og diskantkantene trenger du gode hodetelefoner – mobilhøyttalere gjengir dem knapt. Start gjerne lavt!</p>
+          <p>En sinustone stiger i store steg fra 63 Hz til 12 kHz. For de ytterste bass- og diskantkantene trenger du gode hodetelefoner – mobilhøyttalere gjengir dem knapt. Start gjerne lavt!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinussveip 63 Hz → 12 kHz</button>
         </div>
 
@@ -398,7 +398,7 @@ registerArticle({
 
         <h3>Ta vare på ørene</h3>
         <p>
-          Frekvenstrening fungerer best på lavt volum. Når det er høyt, virker bass og diskant sterkere enn de er, og ørene blir fort slitne. Sett volumet så du fortsatt kan føre en vanlig samtale ved siden av, og ta en kort pause etter 20–30 minutter.
+          Frekvenstrening fungerer best på lavt volum. Når det er høyt, trer bass og diskant tydeligere fram, og ørene blir fort slitne. Sett volumet så du fortsatt kan føre en vanlig samtale ved siden av, og ta en kort pause etter 20–30 minutter.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Til oppslagsverket Produksjon →</button>
@@ -419,7 +419,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Test d’écoute : une traversée du spectre</h4>
-          <p>Un son sinusoïdal monte par octaves de 63 Hz à 12 kHz. Pour l’extrême grave et l’extrême aigu, il te faut un bon casque – les haut-parleurs de téléphone reproduisent à peine les extrêmes. Commence à faible volume !</p>
+          <p>Un son sinusoïdal monte par grands paliers de 63 Hz à 12 kHz. Pour l’extrême grave et l’extrême aigu, il te faut un bon casque – les haut-parleurs de téléphone reproduisent à peine les extrêmes. Commence à faible volume !</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Balayage sinus 63 Hz → 12 kHz</button>
         </div>
 
@@ -464,7 +464,7 @@ registerArticle({
 
         <h3>Protège tes oreilles</h3>
         <p>
-          L’entraînement aux fréquences fonctionne mieux à faible volume. Fort, les graves et les aigus paraissent plus présents qu’ils ne le sont, et l’oreille se fatigue vite. Règle le volume pour pouvoir encore tenir une conversation normale à côté, et fais une pause au bout de 20 à 30 minutes.
+          L’entraînement aux fréquences fonctionne mieux à faible volume. Fort, les graves et les aigus ressortent davantage, et l’oreille se fatigue vite. Règle le volume pour pouvoir encore tenir une conversation normale à côté, et fais une pause au bout de 20 à 30 minutes.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Vers la référence Production →</button>
@@ -485,7 +485,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Prueba auditiva: un recorrido por el espectro</h4>
-          <p>Un tono sinusoidal sube por octavas de 63 Hz a 12 kHz. Para los extremos graves y agudos necesitas buenos auriculares – los altavoces del móvil apenas los reproducen. ¡Empieza con volumen bajo!</p>
+          <p>Un tono sinusoidal sube a grandes pasos de 63 Hz a 12 kHz. Para los extremos graves y agudos necesitas buenos auriculares – los altavoces del móvil apenas los reproducen. ¡Empieza con volumen bajo!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Barrido sinusoidal 63 Hz → 12 kHz</button>
         </div>
 
@@ -530,7 +530,7 @@ registerArticle({
 
         <h3>Protege tus oídos</h3>
         <p>
-          El entrenamiento de frecuencias funciona mejor a bajo volumen. Con volumen alto, graves y agudos parecen más fuertes de lo que son, y el oído se cansa rápido. Ajusta el volumen para poder mantener una conversación normal al lado y haz una pausa tras 20–30 minutos.
+          El entrenamiento de frecuencias funciona mejor a bajo volumen. Con volumen alto, graves y agudos resaltan más, y el oído se cansa rápido. Ajusta el volumen para poder mantener una conversación normal al lado y haz una pausa tras 20–30 minutos.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Ir a la referencia de producción →</button>
@@ -551,7 +551,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Prova d’ascolto: un viaggio attraverso lo spettro</h4>
-          <p>Un suono sinusoidale sale per ottave da 63 Hz a 12 kHz. Per gli estremi gravi e acuti servono buone cuffie – gli altoparlanti del telefono li riproducono a malapena. Inizia a basso volume!</p>
+          <p>Un suono sinusoidale sale a grandi passi da 63 Hz a 12 kHz. Per gli estremi gravi e acuti servono buone cuffie – gli altoparlanti del telefono li riproducono a malapena. Inizia a basso volume!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sweep sinusoidale 63 Hz → 12 kHz</button>
         </div>
 
@@ -596,7 +596,7 @@ registerArticle({
 
         <h3>Proteggi le tue orecchie</h3>
         <p>
-          L’allenamento sulle frequenze funziona meglio a basso volume. Ad alto volume bassi e acuti sembrano più forti di quanto siano, e l’orecchio si stanca presto. Regola il volume in modo da poter ancora conversare normalmente accanto e fai una pausa dopo 20–30 minuti.
+          L’allenamento sulle frequenze funziona meglio a basso volume. Ad alto volume bassi e acuti risaltano di più, e l’orecchio si stanca presto. Regola il volume in modo da poter ancora conversare normalmente accanto e fai una pausa dopo 20–30 minuti.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Vai alla guida della produzione →</button>
@@ -617,7 +617,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Test słuchowy: raz przez całe pasmo</h4>
-          <p>Ton sinusoidalny wędruje oktawami od 63 Hz do 12 kHz. Do skrajnych basów i góry potrzebujesz dobrych słuchawek – głośniki telefonu ledwo je odtwarzają. Zacznij cicho!</p>
+          <p>Ton sinusoidalny wędruje dużymi krokami od 63 Hz do 12 kHz. Do skrajnych basów i góry potrzebujesz dobrych słuchawek – głośniki telefonu ledwo je odtwarzają. Zacznij cicho!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Wędrówka sinusa 63 Hz → 12 kHz</button>
         </div>
 
@@ -662,7 +662,7 @@ registerArticle({
 
         <h3>Chroń swój słuch</h3>
         <p>
-          Trening częstotliwości najlepiej wychodzi przy niskiej głośności. Przy dużej głośności basy i góra wydają się głośniejsze, niż są, a ucho szybko się męczy. Ustaw głośność tak, aby obok dało się jeszcze normalnie rozmawiać, i rób przerwę po 20–30 minutach.
+          Trening częstotliwości najlepiej wychodzi przy niskiej głośności. Przy dużej głośności basy i góra mocniej się wybijają, a ucho szybko się męczy. Ustaw głośność tak, aby obok dało się jeszcze normalnie rozmawiać, i rób przerwę po 20–30 minutach.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Do przewodnika po produkcji →</button>
@@ -683,7 +683,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Zkouška sluchu: jednou napříč spektrem</h4>
-          <p>Sinusový tón putuje po oktávách od 63 Hz do 12 kHz. Pro úplně nejhlubší a nejvyšší tóny potřebuješ dobrá sluchátka – reproduktory telefonu krajní pásma skoro nepřehrají. Začni prosím potichu!</p>
+          <p>Sinusový tón putuje velkými kroky od 63 Hz do 12 kHz. Pro úplně nejhlubší a nejvyšší tóny potřebuješ dobrá sluchátka – reproduktory telefonu krajní pásma skoro nepřehrají. Začni prosím potichu!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Cesta sinusového tónu 63 Hz → 12 kHz</button>
         </div>
 
@@ -728,7 +728,7 @@ registerArticle({
 
         <h3>Chraň si uši</h3>
         <p>
-          Trénink frekvencí jde nejlépe potichu. Při velké hlasitosti působí basy a výšky hlasitěji, než jsou, a ucho se rychle unaví. Nastav hlasitost tak, aby se při ní dalo normálně mluvit, a po 20–30 minutách si dej přestávku.
+          Trénink frekvencí jde nejlépe potichu. Při velké hlasitosti basy a výšky víc vystupují a ucho se rychle unaví. Nastav hlasitost tak, aby se při ní dalo normálně mluvit, a po 20–30 minutách si dej přestávku.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Na přehled produkce →</button>
@@ -749,7 +749,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Dinleme testi: tüm spektrum boyunca</h4>
-          <p>Bir sinüs sesi 63 Hz'den 12 kHz'e oktav oktav ilerler. En derin bas ve en tiz için iyi kulaklık gerekir – telefon hoparlörleri bunları zar zor verir. Kısık sesle başla!</p>
+          <p>Bir sinüs sesi 63 Hz'den 12 kHz'e büyük adımlarla ilerler. En derin bas ve en tiz için iyi kulaklık gerekir – telefon hoparlörleri bunları zar zor verir. Kısık sesle başla!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinüs yolculuğu 63 Hz → 12 kHz</button>
         </div>
 
@@ -794,7 +794,7 @@ registerArticle({
 
         <h3>Kulaklarını koru</h3>
         <p>
-          Frekans çalışması en iyi düşük seste yapılır. Yüksek seste baslar ve tizler olduğundan daha gürültülü gelir ve kulak çabuk yorulur. Sesi yanında hâlâ normal konuşulabilecek şekilde ayarla ve 20–30 dakikada bir mola ver.
+          Frekans çalışması en iyi düşük seste yapılır. Yüksek seste baslar ve tizler daha çok öne çıkar ve kulak çabuk yorulur. Sesi yanında hâlâ normal konuşulabilecek şekilde ayarla ve 20–30 dakikada bir mola ver.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Prodüksiyon rehberine →</button>
@@ -815,7 +815,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Тест на слух: крізь увесь спектр</h4>
-          <p>Синусоїдальний тон рухається октавами від 63 Гц до 12 кГц. Для найглибших басів і найвищих верхів потрібні хороші навушники – динаміки телефону ледве їх відтворюють. Починай тихо!</p>
+          <p>Синусоїдальний тон рухається великими кроками від 63 Гц до 12 кГц. Для найглибших басів і найвищих верхів потрібні хороші навушники – динаміки телефону ледве їх відтворюють. Починай тихо!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Мандрівка синуса 63 Гц → 12 кГц</button>
         </div>
 
@@ -860,7 +860,7 @@ registerArticle({
 
         <h3>Бережи слух</h3>
         <p>
-          Частотний тренінг найкраще вдається на малій гучності. На великій гучності баси й верхи здаються гучнішими, ніж є, а вухо швидко втомлюється. Став гучність так, щоб поруч ще можна було нормально розмовляти, і роби перерву кожні 20–30 хвилин.
+          Частотний тренінг найкраще вдається на малій гучності. На великій гучності баси й верхи виступають сильніше, а вухо швидко втомлюється. Став гучність так, щоб поруч ще можна було нормально розмовляти, і роби перерву кожні 20–30 хвилин.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">До путівника з продюсування →</button>
@@ -881,7 +881,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>سننے کا امتحان: پورے اسپیکٹرم میں ایک بار</h4>
-          <p>ایک سائن ٹون 63 Hz سے 12 kHz تک آکٹیو در آکٹیو چلتا ہے۔ سب سے گہرے باس اور سب سے اونچے سُروں کے لیے اچھے ہیڈفون چاہییں – فون کے اسپیکر انہیں مشکل سے بجاتے ہیں۔ آہستہ آواز سے شروع کریں!</p>
+          <p>ایک سائن ٹون 63 Hz سے 12 kHz تک بڑے قدموں میں چلتا ہے۔ سب سے گہرے باس اور سب سے اونچے سُروں کے لیے اچھے ہیڈفون چاہییں – فون کے اسپیکر انہیں مشکل سے بجاتے ہیں۔ آہستہ آواز سے شروع کریں!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ سائن سفر 63 Hz ← 12 kHz</button>
         </div>
 
@@ -926,7 +926,7 @@ registerArticle({
 
         <h3>اپنے کانوں کی حفاظت کریں</h3>
         <p>
-          فریکوئنسی کی مشق کم آواز میں سب سے اچھی ہوتی ہے۔ زیادہ آواز میں باس اور اونچے سُر اصل سے زیادہ بلند لگتے ہیں اور کان جلدی تھک جاتا ہے۔ آواز اتنی رکھیں کہ ساتھ میں عام بات چیت ہو سکے، اور ہر 20–30 منٹ بعد وقفہ لیں۔
+          فریکوئنسی کی مشق کم آواز میں سب سے اچھی ہوتی ہے۔ زیادہ آواز میں باس اور اونچے سُر زیادہ نمایاں ہو جاتے ہیں اور کان جلدی تھک جاتا ہے۔ آواز اتنی رکھیں کہ ساتھ میں عام بات چیت ہو سکے، اور ہر 20–30 منٹ بعد وقفہ لیں۔
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">پروڈکشن رہنمائی کی طرف →</button>
@@ -947,7 +947,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>اختبار سمعي: عبر الطيف كله</h4>
-          <p>نغمة جيبية تسير أوكتافاً تلو أوكتاف من 63 Hz إلى 12 kHz. لأعمق الجهير وأعلى الحدّة تحتاج سماعات جيدة – فمكبّرات الهاتف بالكاد تُخرجها. ابدأ بصوت منخفض!</p>
+          <p>نغمة جيبية تسير بخطوات واسعة من 63 Hz إلى 12 kHz. لأعمق الجهير وأعلى الحدّة تحتاج سماعات جيدة – فمكبّرات الهاتف بالكاد تُخرجها. ابدأ بصوت منخفض!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ رحلة جيبية 63 Hz ← 12 kHz</button>
         </div>
 
@@ -992,7 +992,7 @@ registerArticle({
 
         <h3>احمِ سمعك</h3>
         <p>
-          ينجح تمرين الترددات أفضل بمستوى صوت منخفض. عند الصوت العالي يبدو الجهير والحدّة أعلى مما هما عليه، وتتعب الأذن بسرعة. اضبط الصوت بحيث يمكن الحديث بجانبك بشكل طبيعي، وخذ استراحة كل 20–30 دقيقة.
+          ينجح تمرين الترددات أفضل بمستوى صوت منخفض. عند الصوت العالي يبرز الجهير والحدّة أكثر، وتتعب الأذن بسرعة. اضبط الصوت بحيث يمكن الحديث بجانبك بشكل طبيعي، وخذ استراحة كل 20–30 دقيقة.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">إلى دليل الإنتاج →</button>
@@ -1013,7 +1013,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Lyssningstest: tvärs genom spektrumet</h4>
-          <p>En sinuston vandrar i oktaver från 63 Hz till 12 kHz. Allra längst ner och högst upp behöver du bra hörlurar, för mobilens högtalare återger knappt ytterligheterna. Börja svagt!</p>
+          <p>En sinuston vandrar i stora steg från 63 Hz till 12 kHz. Allra längst ner och högst upp behöver du bra hörlurar, för mobilens högtalare återger knappt ytterligheterna. Börja svagt!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinusvandring 63 Hz → 12 kHz</button>
         </div>
 
@@ -1058,7 +1058,7 @@ registerArticle({
 
         <h3>Skydda öronen</h3>
         <p>
-          Frekvensträning fungerar bäst på låg volym. Vid hög volym låter bas och diskant starkare än de är, och örat tröttnar snabbt. Ställ in volymen så att du fortfarande skulle kunna prata som vanligt samtidigt, och ta en paus efter 20–30 minuter.
+          Frekvensträning fungerar bäst på låg volym. Vid hög volym träder bas och diskant fram mer, och örat tröttnar snabbt. Ställ in volymen så att du fortfarande skulle kunna prata som vanligt samtidigt, och ta en paus efter 20–30 minuter.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Till uppslagsdelen Produktion →</button>
@@ -1079,7 +1079,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Δοκιμή ήχου: μία φορά όλο το φάσμα</h4>
-          <p>Ένας ημιτονοειδής ήχος ανεβαίνει ανά οκτάβα από 63 Hz ως 12 kHz. Για το πολύ χαμηλό και το πολύ ψηλό χρειάζεσαι καλά ακουστικά, γιατί τα ηχεία του κινητού σχεδόν δεν αποδίδουν τα άκρα. Ξεκίνα με χαμηλή ένταση!</p>
+          <p>Ένας ημιτονοειδής ήχος ανεβαίνει με μεγάλα βήματα από 63 Hz ως 12 kHz. Για το πολύ χαμηλό και το πολύ ψηλό χρειάζεσαι καλά ακουστικά, γιατί τα ηχεία του κινητού σχεδόν δεν αποδίδουν τα άκρα. Ξεκίνα με χαμηλή ένταση!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Ημιτονοειδές sweep 63 Hz → 12 kHz</button>
         </div>
 
@@ -1124,7 +1124,7 @@ registerArticle({
 
         <h3>Προστάτεψε τα αυτιά σου</h3>
         <p>
-          Η εξάσκηση στις συχνότητες πάει καλύτερα με χαμηλή ένταση. Όταν είναι δυνατά, τα χαμηλά και τα ψηλά φαίνονται πιο δυνατά από όσο είναι και τα αυτιά κουράζονται γρήγορα. Βάλε την ένταση έτσι, ώστε να μπορείς να συζητάς κανονικά, και κάνε διάλειμμα μετά από 20–30 λεπτά.
+          Η εξάσκηση στις συχνότητες πάει καλύτερα με χαμηλή ένταση. Όταν είναι δυνατά, τα χαμηλά και τα ψηλά ξεχωρίζουν περισσότερο και τα αυτιά κουράζονται γρήγορα. Βάλε την ένταση έτσι, ώστε να μπορείς να συζητάς κανονικά, και κάνε διάλειμμα μετά από 20–30 λεπτά.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Στην αναφορά για την παραγωγή →</button>
@@ -1145,7 +1145,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Kuuntelukoe: kerran koko taajuusalueen läpi</h4>
-          <p>Siniääni nousee oktaaveittain 63 hertsistä 12 kilohertsiin. Aivan alimpaan ja ylimpään tarvitset hyvät kuulokkeet – puhelimen kaiutin toistaa ääripäitä tuskin lainkaan. Aloita hiljaa!</p>
+          <p>Siniääni nousee suurin askelin 63 hertsistä 12 kilohertsiin. Aivan alimpaan ja ylimpään tarvitset hyvät kuulokkeet – puhelimen kaiutin toistaa ääripäitä tuskin lainkaan. Aloita hiljaa!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Siniääni 63 Hz → 12 kHz</button>
         </div>
 
@@ -1190,7 +1190,7 @@ registerArticle({
 
         <h3>Suojele korviasi</h3>
         <p>
-          Taajuuksia harjoitellaan parhaiten hiljaisella voimakkuudella. Kovalla bassot ja diskantti tuntuvat voimakkaammilta kuin ovat, ja korvat väsyvät nopeasti. Säädä voimakkuus niin, että voisit vielä keskustella normaalisti, ja pidä tauko 20–30 minuutin välein.
+          Taajuuksia harjoitellaan parhaiten hiljaisella voimakkuudella. Kovalla bassot ja diskantti korostuvat, ja korvat väsyvät nopeasti. Säädä voimakkuus niin, että voisit vielä keskustella normaalisti, ja pidä tauko 20–30 minuutin välein.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Siirry tuotannon tietosivulle →</button>
@@ -1211,7 +1211,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Teste de escuta: uma volta pelo espectro</h4>
-          <p>Um tom senoidal sobe em oitavas de 63 Hz a 12 kHz. Para o extremo grave e o extremo agudo, você precisa de bons fones; o alto-falante do celular quase não reproduz essas pontas. Comece em volume baixo!</p>
+          <p>Um tom senoidal sobe em grandes passos de 63 Hz a 12 kHz. Para o extremo grave e o extremo agudo, você precisa de bons fones; o alto-falante do celular quase não reproduz essas pontas. Comece em volume baixo!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Subida senoidal 63 Hz → 12 kHz</button>
         </div>
 
@@ -1256,7 +1256,7 @@ registerArticle({
 
         <h3>Proteja seus ouvidos</h3>
         <p>
-          O treino de frequências funciona melhor em volume baixo. Com o som alto, graves e agudos parecem mais fortes do que são, e o ouvido cansa rápido. Ajuste o volume para ainda conseguir conversar normalmente e faça uma pausa depois de 20–30 minutos.
+          O treino de frequências funciona melhor em volume baixo. Com o som alto, graves e agudos se destacam mais, e o ouvido cansa rápido. Ajuste o volume para ainda conseguir conversar normalmente e faça uma pausa depois de 20–30 minutos.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Ir para a referência de Produção →</button>
@@ -1277,7 +1277,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>聴いて確かめる：スペクトルを横切る</h4>
-          <p>サイン波が、63 Hzから12 kHzまで、オクターブずつ上がります。いちばん下と上を聴くには、良いヘッドホンが必要です。スマートフォンのスピーカーでは、ほとんど聞こえません。小さな音から始めてください！</p>
+          <p>サイン波が、63 Hzから12 kHzまで、大きな幅で段階的に上がります。いちばん下と上を聴くには、良いヘッドホンが必要です。スマートフォンのスピーカーでは、ほとんど聞こえません。小さな音から始めてください！</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ サイン波 63 Hz → 12 kHz</button>
         </div>
 
@@ -1322,7 +1322,7 @@ registerArticle({
 
         <h3>耳を守る</h3>
         <p>
-          周波数の練習は、小さな音量がいちばん効果的です。音が大きいと、低音と高音が実際より大きく聞こえ、耳もすぐに疲れます。隣でふつうに会話ができる音量にして、20〜30分ごとに休みましょう。
+          周波数の練習は、小さな音量がいちばん効果的です。音が大きいと、低音と高音がより強く前に出て、耳もすぐに疲れます。隣でふつうに会話ができる音量にして、20〜30分ごとに休みましょう。
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">音楽制作の図鑑へ →</button>
@@ -1343,7 +1343,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>듣기 확인: 스펙트럼을 한 번에 가로지르기</h4>
-          <p>사인파가 63 Hz에서 12 kHz까지 옥타브씩 올라가요. 가장 낮은 소리와 가장 높은 소리는 좋은 헤드폰이 있어야 들려요. 휴대폰 스피커는 양끝을 거의 내지 못해요. 작은 소리로 시작하세요!</p>
+          <p>사인파가 63 Hz에서 12 kHz까지 큰 폭으로 올라가요. 가장 낮은 소리와 가장 높은 소리는 좋은 헤드폰이 있어야 들려요. 휴대폰 스피커는 양끝을 거의 내지 못해요. 작은 소리로 시작하세요!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ 사인파 여행 63 Hz → 12 kHz</button>
         </div>
 
@@ -1388,7 +1388,7 @@ registerArticle({
 
         <h3>귀를 지켜 주세요</h3>
         <p>
-          주파수 연습은 작은 소리로 할 때 가장 잘돼요. 소리가 크면 저음과 고음이 실제보다 크게 느껴지고 귀가 금방 지쳐요. 옆에서 평소처럼 이야기할 수 있을 만큼으로 맞추고, 20–30분마다 쉬세요.
+          주파수 연습은 작은 소리로 할 때 가장 잘돼요. 소리가 크면 저음과 고음이 더 두드러지고 귀가 금방 지쳐요. 옆에서 평소처럼 이야기할 수 있을 만큼으로 맞추고, 20–30분마다 쉬세요.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">‘프로덕션’ 자료 보기 →</button>
@@ -1409,7 +1409,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>Halláspróba: egyszer végig a spektrumon</h4>
-          <p>Egy szinuszhang oktávonként vándorol 63 Hz-től 12 kHz-ig. A legaljához és a legtetejéhez jó fejhallgató kell – a telefon hangszórója alig szólaltatja meg a szélsőségeket. Kérlek, halkan kezdd!</p>
+          <p>Egy szinuszhang nagy lépésekben vándorol 63 Hz-től 12 kHz-ig. A legaljához és a legtetejéhez jó fejhallgató kell – a telefon hangszórója alig szólaltatja meg a szélsőségeket. Kérlek, halkan kezdd!</p>
           <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Szinuszvándorlás 63 Hz → 12 kHz</button>
         </div>
 
@@ -1454,7 +1454,7 @@ registerArticle({
 
         <h3>Védd a füledet</h3>
         <p>
-          A frekvenciagyakorlás halkan sikerül a legjobban. Nagy hangerőn a mélyek és a magasak hangosabbnak tűnnek, mint amilyenek, és a fül gyorsan elfárad. Úgy állítsd be a hangerőt, hogy közben még rendesen beszélgethetnél, és 20–30 perc után tarts szünetet.
+          A frekvenciagyakorlás halkan sikerül a legjobban. Nagy hangerőn a mélyek és a magasak jobban előtérbe kerülnek, és a fül gyorsan elfárad. Úgy állítsd be a hangerőt, hogy közben még rendesen beszélgethetnél, és 20–30 perc után tarts szünetet.
         </p>
         <div class="k-btn-row">
           <button class="btn-tool" data-jump-ref="production">Tudástár: produkció →</button>
