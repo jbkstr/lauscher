@@ -26,6 +26,7 @@ class DiscoverPageTest(unittest.TestCase):
 
     def test_legal_actions_precede_discover(self):
         app = (ROOT / "index.html").read_text()
-        discover = app.index('id="aboutDiscover"')
+        discover = app.index('data-about-action="discover"')
+        self.assertRegex(app, r'<button [^>]*class="about-link-btn"[^>]*data-about-action="discover"')
         for action in ("privacy", "terms", "licenses"):
             self.assertLess(app.index(f'data-about-action="{action}"'), discover)
