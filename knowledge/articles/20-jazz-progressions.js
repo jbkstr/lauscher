@@ -93,7 +93,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitution</h3>
-        <p>Ersetze G7 durch Des7 (♭II7). Die Grundtöne G und Des liegen einen Tritonus auseinander. Die beiden Leittöne H und F aus G7 bleiben im Klang erhalten. In Des7 heißt das H nun Ces. Terz und Septime tauschen ihre Rollen. Der Bass geht in zwei Halbtonschritten von D über Des nach C.</p>
+        <p>Ersetze G7 durch Des7 (♭II7). Die Grundtöne G und Des liegen einen Tritonus auseinander. Terz und Septime von G7, also H und F, bleiben im Klang erhalten. In Des7 heißt das H nun Ces. Terz und Septime tauschen ihre Rollen. Der Bass geht in zwei Halbtonschritten von D über Des nach C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`,
@@ -203,7 +203,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitutie</h3>
-        <p>Vervang G7 door D♭7 (♭II7). De grondtonen G en Des liggen een tritonus uit elkaar. Beide leidtonen van G7, B en F, blijven in de klank behouden. In D♭7 wordt de B als Ces geschreven. Terts en septiem wisselen van rol. De bas daalt in twee halve tonen van D via Des naar C.</p>
+        <p>Vervang G7 door D♭7 (♭II7). De grondtonen G en Des liggen een tritonus uit elkaar. Terts en septiem van G7, B en F, blijven in de klank behouden. In D♭7 wordt de B als Ces geschreven. Terts en septiem wisselen van rol. De bas daalt in twee halve tonen van D via Des naar C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`,
@@ -269,7 +269,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Substytucja trytonowa</h3>
-        <p>Zastąp G7 akordem Des7 (♭II7). Ich prymy G i Des dzieli tryton. Oba dźwięki prowadzące z G7 — H i F — nadal brzmią w tym współbrzmieniu. W Des7 dźwięk H zapisujemy jako Ces. Tercja i septyma zamieniają się rolami. Bas schodzi o dwa półtony z D przez Des do C.</p>
+        <p>Zastąp G7 akordem Des7 (♭II7). Ich prymy G i Des dzieli tryton. Tercja i septyma z G7 — H i F — nadal brzmią w tym współbrzmieniu. W Des7 dźwięk H zapisujemy jako Ces. Tercja i septyma zamieniają się rolami. Bas schodzi o dwa półtony z D przez Des do C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`,
@@ -335,7 +335,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Тритонова заміна</h3>
-        <p>Заміни G7 на D♭7 (♭II7). Їхні основні тони G і D♭ розташовані на відстані тритону. Обидва провідні тони G7 — B і F — продовжують звучати. У D♭7 звук B записують як C♭. Терція та септима міняються ролями. Бас спускається на два півтони від D через D♭ до C.</p>
+        <p>Заміни G7 на D♭7 (♭II7). Їхні основні тони G і D♭ розташовані на відстані тритону. Терція й септима G7 — B і F — продовжують звучати. У D♭7 звук B записують як C♭. Терція та септима міняються ролями. Бас спускається на два півтони від D через D♭ до C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
       </div>`,
@@ -401,7 +401,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitution</h3>
-        <p>Byt G7 mot Dess7 (♭II7). Grundtonerna G och Dess ligger en tritonus ifrån varandra. De båda ledtonerna B och F från G7 finns kvar i klangen. I Dess7 heter B nu Cess. Ters och septima byter roll. Basen går i två halvtonssteg från D via Dess till C.</p>
+        <p>Byt G7 mot Dess7 (♭II7). Grundtonerna G och Dess ligger en tritonus ifrån varandra. Tersen och septiman i G7, B och F, finns kvar i klangen. I Dess7 heter B nu Cess. Ters och septima byter roll. Basen går i två halvtonssteg från D via Dess till C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Dess7 – Cmaj7</button>
       </div>`,
@@ -445,7 +445,7 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonuskorvaus</h3>
-        <p>Korvaa G7 soinnulla Des7 (♭II7). Pohjasävelet G ja Des ovat tritonuksen päässä toisistaan. G7:n molemmat johtavat sävelet, H ja F, soivat yhä. Des7:ssä H kirjoitetaan nimellä Ces. Terssi ja septimi vaihtavat rooleja. Basso laskee kaksi puolisävelaskelta: D, Des, C.</p>
+        <p>Korvaa G7 soinnulla Des7 (♭II7). Pohjasävelet G ja Des ovat tritonuksen päässä toisistaan. G7:n terssi ja septimi, H ja F, soivat yhä. Des7:ssä H kirjoitetaan nimellä Ces. Terssi ja septimi vaihtavat rooleja. Basso laskee kaksi puolisävelaskelta: D, Des, C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`,

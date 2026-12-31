@@ -156,7 +156,7 @@ const RHYTHM_WHEEL_FIGURES = [
     ratio: "¼ + ¾",
     getName: () => tr("Sechzehntel + punkt. Achtel", "16th + Dotted Eighth"),
     getDesc: () => tr(
-      "Umgekehrte Punktierung („Scotch Snap“): ganz kurzer Auftakt, dann sofort lang.",
+      "Umgekehrte Punktierung („Scotch Snap“): kurz und betont auf dem Schlag, dann lang.",
       "Reverse dotted rhythm (Scotch Snap): quick snap on the beat, then sustained."
     ),
     words: { de: "Ka-kao", en: "Gui-tar" },

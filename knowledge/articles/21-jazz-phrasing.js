@@ -87,7 +87,7 @@ registerArticle({
         <p>Um einen Zielton spannender zu erreichen, schiebt man oft einen leiterfremden Ton einen Halbton darunter oder darüber davor – zum Beispiel Fis vor G oder Es vor E. Gleichzeitig setzen Jazzphrasen Akzente gern auf leichte Taktteile („und“-Zählzeiten) und binden sie über den nächsten Schlag. Solche Synkopen geben der Linie Vorwärtsdrang.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkope und chromatische Annäherung</button>
         <h3>Phrasierung über ii–V–I</h3>
-        <p>In der Verbindung Dm7 – G7 – Cmaj7 wechseln die Leittöne im Halbtonschritt: Das F (Septime von G7) fällt direkt auf das E (Terz von Cmaj7). Wenn du beim Diktat zuerst die Akkorde verfolgst, ergeben sich viele Zieltöne wie von selbst.</p>
+        <p>In der Verbindung Dm7 – G7 – Cmaj7 wechseln die Guide Tones (Terz und Septime) im Halbtonschritt: Das F (Septime von G7) fällt direkt auf das E (Terz von Cmaj7). Wenn du beim Diktat zuerst die Akkorde verfolgst, ergeben sich viele Zieltöne wie von selbst.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Gerade Phrase über ii–V–I</button>
         <h3>Gerade Achtel vs. Swing – gleiche Notation, anderes Spiel</h3>
         <p>Im Jazz werden Swing-Achtel fast immer als gewöhnliche, gerade Achtel notiert. Erst beim Spielen entsteht das typische Lang–Kurz-Gefühl innerhalb desselben Schlags. Pausen, Haltebögen, Taktgrenzen und die Begleitung behalten dabei ihre feste metrische Position.</p>
@@ -202,7 +202,7 @@ registerArticle({
         <p>Om een doeltoon met extra spanning te bereiken, wordt er vaak een laddervreemde noot een halve toon ernaast vlak voor geplaatst – bijvoorbeeld Fis naar G, of Es naar E. Tegelijkertijd leggen jazzfrasen graag accenten op lichte maatdelen (“en”-tellen) en binden ze die over de volgende tel heen. Zulke syncopen geven de melodie voorwaartse stuwkracht.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Syncope en chromatische benadering</button>
         <h3>Frasering over ii–V–I</h3>
-        <p>In de verbinding Dm7 – G7 – Cmaj7 sluiten de leidtonen met een halve toon op elkaar aan: F (de septiem van G7) lost soepel op naar E (de terts van Cmaj7). Als je tijdens het dictee de akkoordwisselingen volgt, zijn die doeltonen veel makkelijker te horen.</p>
+        <p>In de verbinding Dm7 – G7 – Cmaj7 sluiten de guide tones (terts en septiem) met een halve toon op elkaar aan: F (de septiem van G7) lost soepel op naar E (de terts van Cmaj7). Als je tijdens het dictee de akkoordwisselingen volgt, zijn die doeltonen veel makkelijker te horen.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rechte frase over ii–V–I</button>
         <h3>Rechte vs. geswingde achtsten — zelfde notatie, ander gevoel</h3>
         <p>In jazznotatie worden geswingde achtste noten bijna altijd genoteerd als gewone, rechte achtsten. Het kenmerkende lang–kort-gevoel ontstaat tijdens het spelen binnen elke tel, terwijl rusten, overbindingen, maatstrepen en de harmonische begeleiding strak in de maat blijven.</p>
@@ -271,7 +271,7 @@ registerArticle({
         <p>Aby mocniej podkreślić dźwięk docelowy, często poprzedza się go półtonem spoza skali — na przykład Fis przed G albo Es przed E. Jednocześnie frazy jazzowe chętnie akcentują słabe części taktu i łączą je łukiem przez kolejną miarę. Takie synkopy nadają linii napęd.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkopa i podejście chromatyczne</button>
         <h3>Frazowanie nad ii–V–I</h3>
-        <p>W połączeniu Dm7 – G7 – Cmaj7 dźwięki prowadzące przechodzą półtonem: F (septyma G7) opada wprost na E (tercję Cmaj7). Śledzenie akordów podczas dyktanda sprawia, że wiele dźwięków docelowych staje się od razu oczywistych.</p>
+        <p>W połączeniu Dm7 – G7 – Cmaj7 guide tones (tercja i septyma) przechodzą półtonem: F (septyma G7) opada wprost na E (tercję Cmaj7). Śledzenie akordów podczas dyktanda sprawia, że wiele dźwięków docelowych staje się od razu oczywistych.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Równa fraza nad ii–V–I</button>
         <h3>Równe ósemki a swing — ten sam zapis, inne wykonanie</h3>
         <p>W zapisie jazzowym ósemki swingowe niemal zawsze notuje się jako zwykłe równe ósemki. Charakterystyczne wyczucie długa–krótka powstaje dopiero w grze w obrębie jednej miary, a pauzy, łuki, kreski taktowe i akompaniament zachowują stałe miejsca metryczne.</p>
@@ -409,7 +409,7 @@ registerArticle({
         <p>För att nå en målton på ett mer spännande sätt lägger man ofta en skalfrämmande ton en halvton under eller över före den, till exempel Fiss före G eller Ess före E. Samtidigt sätter jazzfraser gärna accenter på lätta taktdelar (”och”-slagen) och binder dem över nästa slag. Sådana synkoper ger linjen framåtdrag.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkop och kromatisk närmandeton</button>
         <h3>Frasering över ii–V–I</h3>
-        <p>I förbindelsen Dm7 – G7 – Cmaj7 växlar ledtonerna i halvtonssteg: F (septiman i G7) faller direkt till E (tersen i Cmaj7). Följer du först ackorden i diktatet ger sig många måltoner nästan av sig själva.</p>
+        <p>I förbindelsen Dm7 – G7 – Cmaj7 växlar guide tones (ters och septima) i halvtonssteg: F (septiman i G7) faller direkt till E (tersen i Cmaj7). Följer du först ackorden i diktatet ger sig många måltoner nästan av sig själva.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Rak fras över ii–V–I</button>
         <h3>Raka åttondelar och swing: samma notation, olika spel</h3>
         <p>I jazz noteras swingåttondelar nästan alltid som vanliga, raka åttondelar. Först när man spelar uppstår den typiska lång–kort-känslan inom samma slag. Pauser, bindebågar, taktstreck och kompet behåller sin fasta plats i takten.</p>
@@ -455,7 +455,7 @@ registerArticle({
         <p>Kun kohdesäveleen halutaan enemmän vetoa, juuri ennen sitä soitetaan usein puolisävelaskelen päässä oleva asteikon ulkopuolinen sävel – kuten Fis ennen G:tä tai Es ennen E:tä. Samalla jazzlinjat sijoittavat mielellään painotuksia iskujen väliin (”ja”-kohtiin) ja sitovat ne seuraavan iskun yli. Nämä synkoopit vievät melodiaa eteenpäin.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="chromatic-sync:straight">▶ Synkooppi ja kromaattinen lähestyminen</button>
         <h3>Fraaseja ii–V–I-kulun päällä</h3>
-        <p>Kulussa Dm7 – G7 – Cmaj7 johtavat sävelet liittyvät toisiinsa puolisävelaskelella: F (G7:n septimi) purkautuu sulavasti alas E:hen (Cmaj7:n terssi). Kun seuraat sointujen vaihtumista diktaatin aikana, kuulet kohdesävelet paljon helpommin.</p>
+        <p>Kulussa Dm7 – G7 – Cmaj7 guide tonet (terssi ja septimi) liittyvät toisiinsa puolisävelaskelella: F (G7:n septimi) purkautuu sulavasti alas E:hen (Cmaj7:n terssi). Kun seuraat sointujen vaihtumista diktaatin aikana, kuulet kohdesävelet paljon helpommin.</p>
         <button type="button" class="btn-tool" data-play-jazz-phrase="iivi-straight:straight">▶ Suora fraasi ii–V–I-kulun päällä</button>
         <h3>Suorat ja svengaavat kahdeksasosat – sama nuottikuva, eri fiilis</h3>
         <p>Jazzin nuottikirjoituksessa svengaavat kahdeksasosat kirjoitetaan lähes aina tavallisina, suorina kahdeksasosina. Tyypillinen pitkä–lyhyt-fiilis syntyy vasta soitossa jokaisen iskun sisällä, kun taas tauot, sidekaaret, tahtiviivat ja säestävä harmonia pysyvät metrisesti paikoillaan.</p>

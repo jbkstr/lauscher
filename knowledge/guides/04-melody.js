@@ -76,7 +76,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     de: `
       <h3>Melodien nach Gehör lösen</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadenz, Einzähler &amp; echtes Notensystem:</strong> Eine Referenzkadenz (<code>I – vi – IV – V</code>) richtet dein Ohr auf die Tonart ein. Nach 1 Takt Einzähler erklingt eine kurze Phrase, sichtbar als Notenbild im 5-Linien-System.</li>
+        <li><strong>1. Kadenz, Einzähler &amp; echtes Notensystem:</strong> Eine Referenzkadenz (in Dur <code>I – vi – IV – V</code>, in Moll <code>i – VI – iv – V</code>) richtet dein Ohr auf die Tonart ein. Nach 1 Takt Einzähler erklingt eine kurze Phrase, sichtbar als Notenbild im 5-Linien-System.</li>
         <li><strong>2. Wählbare Melodie-Stile:</strong> Auf der Auswahlseite wählst du zwischen <strong>Rhythmische Melodie</strong> (Notenwerte stehen bereits im System, Fokus auf Tonhöhe), <strong>Kombi-Diktat</strong> (Tonhöhe auf der Klaviatur <em>und</em> Notenwert <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> darunter in beliebiger Reihenfolge lösen) und <strong>Gleichmäßig (Basis)</strong> (ruhige halbe Noten zum Einstieg).</li>
         <li><strong>3. Schritt für Schritt im Notenbild lösen:</strong> Sobald ein Ton gelöst ist, erscheint seine Solfège-Silbe (oder Stufenzahl <code>1–7</code>) direkt unter der Note, und der Fokus wandert zum nächsten Fragezeichen weiter.</li>
         <li><strong>4. Wiederholen &amp; einzelne Töne antippen:</strong> Mit <strong>▶ Abspielen</strong> hörst du die ganze Phrase ohne Fortschrittsverlust neu. <strong>Ton nochmal</strong> (oder das Antippen einer bereits gelösten/aktiven Note im System) spielt gezielt nur diesen Ton mit kurzem Vorpuls.</li>
@@ -87,7 +87,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Stufe 1 – Do–Fa:</strong> Kurze Phrasen aus dem unteren Tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Stufe 2 – Sol–Do:</strong> Kurze Phrasen aus dem oberen Raum bis zur Oktave (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Stufe 3 – Ganze Tonart:</strong> Alle sieben Solfège-Stufen (<code>Do</code> bis <code>Do</code>).</li>
-        <li><strong>Stufe 4 – Harmonisch Moll:</strong> Die Tonleiter in Moll mit erhöhtem Leitton (<code>Ti</code>).</li>
+        <li><strong>Stufe 4 – Harmonisch Moll:</strong> Die Molltonleiter mit erhöhter 7. Stufe als Leitton (<code>Ti</code>).</li>
         <li><strong>Stufe 5 &amp; 6 – Lange Phrasen:</strong> Mehr Töne und Dreiklangssprünge, erst in Dur, dann in harmonisch Moll.</li>
         <li><strong>Tonart und Umfang:</strong> Über der Stufenliste wählst du <strong>C-Dur / c-Moll</strong> oder <strong>Zufallstonarten</strong> und <strong>1 Oktave</strong> oder <strong>Mehrere Oktaven</strong>. Der Fortschritt zählt für jede Kombination einzeln. „Auch geübt“ nennt an jeder Stufe die anderen Kombinationen, die du schon kennst.</li>
         <li><strong>Helfer:</strong> Oben steuerst du <strong>Tonart</strong>, <strong>Puls: An/Aus</strong> und <strong>Tempo (BPM)</strong>; unten liegen <strong>Tonika (Do)</strong>, <strong>Auto-Weiter</strong> (links), <strong>Nur hören</strong> und die <strong>Kategorie-Prüfung</strong>.</li>
@@ -109,7 +109,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     en: `
       <h3>Solving melodies by ear</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadence, Count-In &amp; Musical Staff:</strong> A fixed 4-chord progression (<code>I – vi – IV – V</code>) grounds your ear in the key, followed by a 1-bar count-in and a short phrase shown right on the staff.</li>
+        <li><strong>1. Cadence, Count-In &amp; Musical Staff:</strong> A fixed 4-chord progression (<code>I – vi – IV – V</code> in major, <code>i – VI – iv – V</code> in minor) grounds your ear in the key, followed by a 1-bar count-in and a short phrase shown right on the staff.</li>
         <li><strong>2. Selectable Styles:</strong> On the category screen, pick <strong>Rhythmic Melody</strong> (note durations appear directly on the staff while you solve pitch), <strong>Full Dictation</strong> (solve both pitch on the keyboard <em>and</em> note value — <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> — below in either order), or <strong>Steady (Basics)</strong> (even half notes for a gentle start).</li>
         <li><strong>3. Step-by-Step Staff Discovery:</strong> Once a note is fully solved, its <strong>Solfège name</strong> (or degree number <code>1–7</code>) appears below the staff and focus moves cleanly to the next question mark.</li>
         <li><strong>4. Replay &amp; Tap Notes Directly:</strong> Tap <strong>▶ Play</strong> anytime to re-hear the full phrase while solved notes stay visible. <strong>Replay Tone</strong> (or tapping a solved/current note right on the staff) isolates just that note with a short pulse reference.</li>
@@ -120,7 +120,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Level 1 – Do–Fa:</strong> Short phrases drawn from the lower tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Level 2 – Sol–Do:</strong> Short phrases focused on the upper tension space (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Level 3 – Full Key:</strong> All seven Solfège degrees (<code>Do</code> through <code>Do</code>).</li>
-        <li><strong>Level 4 – Harmonic Minor:</strong> The minor scale with a raised leading tone (<code>Ti</code>).</li>
+        <li><strong>Level 4 – Harmonic Minor:</strong> The minor scale with a raised 7th degree as leading tone (<code>Ti</code>).</li>
         <li><strong>Levels 5 &amp; 6 – Long Phrases:</strong> More notes and triad leaps, first in major, then in harmonic minor.</li>
         <li><strong>Key and range:</strong> Above the level list, choose <strong>C Major / C minor</strong> or <strong>Random keys</strong>, and <strong>1 Octave</strong> or <strong>Multi-Octave</strong>. Progress counts separately for each combination. “Also practiced” on a level names the other combinations you already know.</li>
         <li><strong>Helpers:</strong> Above the staff, control <strong>Key</strong>, <strong>Pulse: On/Off</strong>, and <strong>Tempo (BPM)</strong>; below sit <strong>Tonic (Do)</strong>, <strong>Auto-Next</strong> (bottom left), <strong>Listen Only</strong> and the <strong>Category Exam</strong>.</li>
@@ -142,7 +142,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     fr: `
       <h3>Résoudre les mélodies à l’oreille</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadence, décompte &amp; vraie portée musicale :</strong> Une progression d’ancrage (<code>I – vi – IV – V</code>) fixe la tonalité, suivie d’une mesure de décompte et d’une courte phrase affichée directement sur la portée.</li>
+        <li><strong>1. Cadence, décompte &amp; vraie portée musicale :</strong> Une progression d’ancrage (<code>I – vi – IV – V</code> en majeur, <code>i – VI – iv – V</code> en mineur) fixe la tonalité, suivie d’une mesure de décompte et d’une courte phrase affichée directement sur la portée.</li>
         <li><strong>2. Styles au choix :</strong> Sur la page de sélection, choisis <strong>Mélodie rythmée</strong> (les durées s’affichent déjà sur la portée pour se concentrer sur la hauteur), <strong>Dictée combinée</strong> (trouve la hauteur au clavier <em>et</em> la valeur rythmique <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> en dessous dans n’importe quel ordre) ou <strong>Régulier (Bases)</strong> (des blanches régulières pour démarrer).</li>
         <li><strong>3. Résolution pas à pas sur la portée :</strong> Dès qu’une note est validée, son nom (<code>Do–Ti</code> ou chiffre de degré <code>1–7</code>) apparaît sous la portée et le curseur passe au point d’interrogation suivant.</li>
         <li><strong>4. Réécouter &amp; toucher les notes directement :</strong> Touche <strong>▶ Écouter</strong> pour réentendre toute la phrase sans perdre ta progression. <strong>Réécouter</strong> (ou un appui direct sur une note déjà résolue ou active sur la portée) isole cette note avec un court repère rythmique.</li>
@@ -153,7 +153,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Niveau 1 – Do–Fa :</strong> Phrases courtes issues du tétracorde inférieur (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Niveau 2 – Sol–Do :</strong> Phrases courtes sur la moitié supérieure (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Niveau 3 – Tonalité complète :</strong> Les sept degrés (<code>Do</code> à <code>Do</code>).</li>
-        <li><strong>Niveau 4 – Mineur harmonique :</strong> La gamme mineure avec sensible haussée (<code>Ti</code>).</li>
+        <li><strong>Niveau 4 – Mineur harmonique :</strong> La gamme mineure dont le 7e degré, haussé, devient sensible (<code>Ti</code>).</li>
         <li><strong>Niveaux 5 &amp; 6 – Phrases longues :</strong> Plus de notes et des sauts d’accord, d’abord en majeur, puis en mineur harmonique.</li>
         <li><strong>Tonalité et étendue :</strong> Au-dessus de la liste des niveaux, choisis <strong>Do majeur / Do mineur</strong> ou <strong>Tonalités aléatoires</strong>, puis <strong>1 octave</strong> ou <strong>Plusieurs octaves</strong>. La progression compte séparément pour chaque combinaison. « Déjà travaillé » indique à chaque niveau les autres combinaisons que tu connais déjà.</li>
         <li><strong>Aides :</strong> En haut, règle <strong>Tonalité</strong>, <strong>Pulsation : Oui/Non</strong> et <strong>Tempo (BPM)</strong> ; en bas se trouvent <strong>Tonique (Do)</strong>, <strong>Suivant auto</strong> (à gauche), <strong>Écoute seule</strong> et l’<strong>Examen de catégorie</strong>.</li>
@@ -175,7 +175,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     es: `
       <h3>Resolver melodías de oído</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadencia, cuenta previa &amp; pentagrama real:</strong> Una progresión de anclaje (<code>I – vi – IV – V</code>) fija la tonalidad, seguida de un compás de cuenta previa y de una frase corta que se muestra directamente en el pentagrama.</li>
+        <li><strong>1. Cadencia, cuenta previa &amp; pentagrama real:</strong> Una progresión de anclaje (<code>I – vi – IV – V</code> en mayor, <code>i – VI – iv – V</code> en menor) fija la tonalidad, seguida de un compás de cuenta previa y de una frase corta que se muestra directamente en el pentagrama.</li>
         <li><strong>2. Estilos a elegir:</strong> En la página de selección, elige <strong>Melodía rítmica</strong> (las duraciones ya se muestran en el pentagrama para concentrarte en la altura), <strong>Dictado combinado</strong> (encuentra la altura en el teclado <em>y</em> la figura rítmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> debajo, en cualquier orden) o <strong>Regular (bases)</strong> (blancas regulares para empezar).</li>
         <li><strong>3. Resolución paso a paso en el pentagrama:</strong> En cuanto se valida una nota, su nombre (<code>Do–Ti</code> o número de grado <code>1–7</code>) aparece bajo el pentagrama y el cursor pasa al siguiente signo de interrogación.</li>
         <li><strong>4. Volver a escuchar &amp; tocar las notas directamente:</strong> Toca <strong>▶ Escuchar</strong> para oír de nuevo toda la frase sin perder tu progreso. <strong>Repetir</strong> (o tocar directamente una nota ya resuelta o activa en el pentagrama) aísla esa nota con una breve referencia rítmica.</li>
@@ -186,7 +186,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Nivel 1 – Do–Fa:</strong> Frases cortas del tetracordo inferior (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Nivel 2 – Sol–Do:</strong> Frases cortas sobre la mitad superior (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Nivel 3 – Tonalidad completa:</strong> Los siete grados (<code>Do</code> a <code>Do</code>).</li>
-        <li><strong>Nivel 4 – Menor armónica:</strong> La escala menor con la sensible elevada (<code>Ti</code>).</li>
+        <li><strong>Nivel 4 – Menor armónica:</strong> La escala menor con el 7.º grado elevado como sensible (<code>Ti</code>).</li>
         <li><strong>Niveles 5 &amp; 6 – Frases largas:</strong> Más notas y saltos de tríada, primero en mayor y luego en menor armónica.</li>
         <li><strong>Tonalidad y rango:</strong> Encima de la lista de niveles eliges <strong>Do mayor / Do menor</strong> o <strong>Tonalidades aleatorias</strong>, y <strong>1 octava</strong> o <strong>Varias octavas</strong>. El progreso cuenta por separado para cada combinación. «También practicado» indica en cada nivel las otras combinaciones que ya conoces.</li>
         <li><strong>Ayudas:</strong> Arriba, ajusta <strong>Tonalidad</strong>, <strong>Pulso: sí/no</strong> y <strong>Tempo (BPM)</strong>; abajo están <strong>Tónica (Do)</strong>, <strong>Siguiente automático</strong> (a la izquierda), <strong>Solo escucha</strong> y el <strong>Examen de categoría</strong>.</li>
@@ -208,7 +208,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     it: `
       <h3>Risolvere melodie a orecchio</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadenza, conteggio iniziale &amp; vero pentagramma:</strong> Una progressione di ancoraggio (<code>I – vi – IV – V</code>) fissa la tonalità, seguita da una battuta di conteggio iniziale e da una breve frase visualizzata direttamente sul pentagramma.</li>
+        <li><strong>1. Cadenza, conteggio iniziale &amp; vero pentagramma:</strong> Una progressione di ancoraggio (<code>I – vi – IV – V</code> in maggiore, <code>i – VI – iv – V</code> in minore) fissa la tonalità, seguita da una battuta di conteggio iniziale e da una breve frase visualizzata direttamente sul pentagramma.</li>
         <li><strong>2. Stili a scelta:</strong> Nella pagina di selezione scegli <strong>Melodia ritmica</strong> (le durate sono già visibili sul pentagramma per concentrarti sulle altezze), <strong>Dettato combinato</strong> (trova l’altezza sulla tastiera <em>e</em> la figura ritmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> sotto, in qualsiasi ordine) oppure <strong>Regolare (basi)</strong> (minime regolari per iniziare).</li>
         <li><strong>3. Risoluzione passo dopo passo sul pentagramma:</strong> Non appena una nota è confermata, il suo nome (<code>Do–Ti</code> o numero di grado <code>1–7</code>) compare sotto il pentagramma e il cursore passa al punto interrogativo successivo.</li>
         <li><strong>4. Riascoltare &amp; toccare direttamente le note:</strong> Tocca <strong>▶ Ascolta</strong> per risentire tutta la frase senza perdere i tuoi progressi. <strong>Ripeti</strong> (oppure toccare direttamente una nota già risolta o attiva sul pentagramma) isola quella singola nota con un breve riferimento ritmico.</li>
@@ -219,7 +219,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Livello 1 – Do–Fa:</strong> Frasi brevi del tetracordo inferiore (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Livello 2 – Sol–Do:</strong> Frasi brevi sulla metà superiore (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Livello 3 – Tonalità completa:</strong> Tutti e sette i gradi (da <code>Do</code> a <code>Do</code>).</li>
-        <li><strong>Livello 4 – Minore armonica:</strong> La scala minore con la sensibile alzata (<code>Ti</code>).</li>
+        <li><strong>Livello 4 – Minore armonica:</strong> La scala minore con il 7° grado alzato, che diventa sensibile (<code>Ti</code>).</li>
         <li><strong>Livelli 5 &amp; 6 – Frasi lunghe:</strong> Più note e salti di triade, prima in maggiore, poi in minore armonica.</li>
         <li><strong>Tonalità ed estensione:</strong> Sopra l’elenco dei livelli scegli <strong>Do maggiore / Do minore</strong> o <strong>Tonalità casuali</strong>, e <strong>1 ottava</strong> o <strong>Più ottave</strong>. I progressi contano separatamente per ogni combinazione. «Già esercitato» indica in ogni livello le altre combinazioni che conosci già.</li>
         <li><strong>Aiuti:</strong> In alto regoli <strong>Tonalità</strong>, <strong>Battito: sì/no</strong> e <strong>Tempo (BPM)</strong>; sotto trovi <strong>Tonica (Do)</strong>, <strong>Avanti automatico</strong> (a sinistra), <strong>Solo ascolto</strong> e l’<strong>Esame di categoria</strong>.</li>
@@ -241,7 +241,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     nl: `
       <h3>Melodieën op het gehoor oplossen</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadens, aftellen &amp; notenbalk:</strong> Een vaste akkoordprogressie van 4 akkoorden (<code>I – vi – IV – V</code>) stemt je gehoor af op de toonsoort, gevolgd door 1 maat aftellen en een korte frase die direct op de notenbalk verschijnt.</li>
+        <li><strong>1. Cadens, aftellen &amp; notenbalk:</strong> Een vaste akkoordprogressie van 4 akkoorden (<code>I – vi – IV – V</code> in majeur, <code>i – VI – iv – V</code> in mineur) stemt je gehoor af op de toonsoort, gevolgd door 1 maat aftellen en een korte frase die direct op de notenbalk verschijnt.</li>
         <li><strong>2. Kiesbare stijlen:</strong> Op het categoriescherm kies je uit <strong>Ritmische melodie</strong> (de nootwaarden staan al op de notenbalk terwijl je de toonhoogte oplost), <strong>Volledig dictee</strong> (los zowel de toonhoogte op het klavier <em>als</em> de nootwaarde — <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> — eronder in willekeurige volgorde op) of <strong>Gelijkmatig (basis)</strong> (gelijkmatige halve noten voor een rustige start).</li>
         <li><strong>3. Stap voor stap op de notenbalk oplossen:</strong> Zodra een noot helemaal is opgelost, verschijnt de <strong>solfègenaam</strong> (of het trapcijfer <code>1–7</code>) onder de notenbalk en springt de focus naar het volgende vraagteken.</li>
         <li><strong>4. Opnieuw afspelen &amp; direct op noten tikken:</strong> Tik op elk moment op <strong>▶ Afspelen</strong> om de hele frase opnieuw te horen terwijl opgeloste noten zichtbaar blijven. <strong>Toon opnieuw</strong> (of tikken op een opgeloste/huidige noot direct op de notenbalk) laat alleen die noot horen met een korte pulsreferentie.</li>
@@ -252,7 +252,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Niveau 1 – Do–Fa:</strong> Korte frasen uit het onderste tetrachord (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Niveau 2 – Sol–Do:</strong> Korte frasen gericht op het bovenste spanningsgebied (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Niveau 3 – Hele toonsoort:</strong> Alle zeven solfège-trappen (<code>Do</code> tot en met <code>Do</code>).</li>
-        <li><strong>Niveau 4 – Harmonisch mineur:</strong> De mineurladder met een verhoogde leidtoon (<code>Ti</code>).</li>
+        <li><strong>Niveau 4 – Harmonisch mineur:</strong> De mineurladder met een verhoogde 7e trap als leidtoon (<code>Ti</code>).</li>
         <li><strong>Niveau 5 &amp; 6 – Lange frasen:</strong> Meer noten en drieklanksprongen, eerst in majeur en daarna in harmonisch mineur.</li>
         <li><strong>Toonsoort en bereik:</strong> Boven de niveaulijst kies je <strong>C-majeur / c-mineur</strong> of <strong>Willekeurige toonsoorten</strong>, en <strong>1 octaaf</strong> of <strong>Meerdere octaven</strong>. De voortgang wordt voor elke combinatie afzonderlijk bijgehouden. ‘Ook geoefend’ bij een niveau noemt de andere combinaties die je al kent.</li>
         <li><strong>Hulpmiddelen:</strong> Boven de notenbalk bedien je <strong>Toonsoort</strong>, <strong>Puls: Aan/Uit</strong> en <strong>Tempo (BPM)</strong>; eronder staan <strong>Tonica (Do)</strong>, <strong>Auto-volgende</strong> (linksonder), <strong>Alleen luisteren</strong> en het <strong>Categorie-examen</strong>.</li>
@@ -274,7 +274,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     da: `
       <h3>Løse melodier efter øret</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadence, indtælling og ægte nodesystem:</strong> En referencekadence (<code>I – vi – IV – V</code>) stiller øret ind på tonearten. Efter 1 takt indtælling klinger en kort frase, synlig som nodebillede i det 5-linjers nodesystemet.</li>
+        <li><strong>1. Kadence, indtælling og ægte nodesystem:</strong> En referencekadence (i dur <code>I – vi – IV – V</code>, i mol <code>i – VI – iv – V</code>) stiller øret ind på tonearten. Efter 1 takt indtælling klinger en kort frase, synlig som nodebillede i nodesystemet med 5 linjer.</li>
         <li><strong>2. Valgbare melodistiler:</strong> På valgskærmen vælger du mellem <strong>Rytmisk melodi</strong> (nodeværdierne står allerede i systemet, fokus på tonehøjde), <strong>Kombidiktat</strong> (løs både tonehøjde på klaviaturet <em>og</em> nodeværdi <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> nedenfor i valgfri rækkefølge) og <strong>Jævn (basis)</strong> (rolige halvnoder til at begynde med).</li>
         <li><strong>3. Løs trin for trin i nodebilledet:</strong> Så snart en tone er løst, dukker <strong>solfège-stavelsen</strong> (eller trinnummeret <code>1–7</code>) op lige under noden, og fokus flytter sig videre til næste spørgsmålstegn.</li>
         <li><strong>4. Gentag og tryk på enkelttoner:</strong> Med <strong>▶ Afspil</strong> hører du hele frasen igen uden at miste fremgang. <strong>Tone igen</strong> (eller at trykke på en allerede løst/aktiv node i systemet) spiller kun denne tone med en kort forhåndspuls.</li>
@@ -285,7 +285,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Niveau 1 – Do–Fa:</strong> Korte fraser fra det nedre tetrakord (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Niveau 2 – Sol–Do:</strong> Korte fraser fra det øvre område op til oktaven (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Niveau 3 – Hel toneart:</strong> Alle syv solfège-trin (<code>Do</code> til <code>Do</code>).</li>
-        <li><strong>Niveau 4 – Harmonisk mol:</strong> Molskalaen med forhøjet ledetone (<code>Ti</code>).</li>
+        <li><strong>Niveau 4 – Harmonisk mol:</strong> Molskalaen med forhøjet 7. trin som ledetone (<code>Ti</code>).</li>
         <li><strong>Niveau 5 og 6 – Lange fraser:</strong> Flere toner og treklangsspring, først i dur, så i harmonisk mol.</li>
         <li><strong>Toneart og omfang:</strong> Over niveaulisten vælger du <strong>c-dur / c-mol</strong> eller <strong>Tilfældige tonearter</strong>, og <strong>1 oktav</strong> eller <strong>Flere oktaver</strong>. Fremgangen tælles separat for hver kombination. »Også øvet« nævner ved hvert niveau de andre kombinationer du allerede kan.</li>
         <li><strong>Hjælpere:</strong> Øverst styrer du <strong>Toneart</strong>, <strong>Puls: Til/Fra</strong> og <strong>Tempo (BPM)</strong>; nederst ligger <strong>Tonika (Do)</strong>, <strong>Auto-næste</strong> (til venstre), <strong>Lyt kun</strong> og <strong>kategoriprøven</strong>.</li>
@@ -307,7 +307,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     no: `
       <h3>Løse melodier etter øret</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadens, opptelling og ekte notesystem:</strong> En referansekadens (<code>I – vi – IV – V</code>) stiller øret inn på tonearten. Etter 1 takt opptelling klinger en kort frase, synlig som notebilde i det 5-linjers notesystemet.</li>
+        <li><strong>1. Kadens, opptelling og ekte notesystem:</strong> En referansekadens (i dur <code>I – vi – IV – V</code>, i moll <code>i – VI – iv – V</code>) stiller øret inn på tonearten. Etter 1 takt opptelling klinger en kort frase, synlig som notebilde i det 5-linjers notesystemet.</li>
         <li><strong>2. Valgbare melodistiler:</strong> På valgskjermen velger du mellom <strong>Rytmisk melodi</strong> (noteverdiene står allerede i systemet, fokus på tonehøyde), <strong>Kombidiktat</strong> (løs både tonehøyde på klaviaturet <em>og</em> noteverdi <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> nedenfor i valgfri rekkefølge) og <strong>Jevn (basis)</strong> (rolige halvnoter til å begynne med).</li>
         <li><strong>3. Løs steg for steg i notebildet:</strong> Så snart en tone er løst, dukker <strong>solfège-stavelsen</strong> (eller trinntallet <code>1–7</code>) opp rett under noten, og fokuset flytter seg videre til neste spørsmålstegn.</li>
         <li><strong>4. Gjenta og trykk på enkelttoner:</strong> Med <strong>▶ Spill av</strong> hører du hele frasen på nytt uten å miste fremgang. <strong>Tone på nytt</strong> (eller å trykke på en allerede løst/aktiv note i systemet) spiller bare denne tonen med en kort forhåndspuls.</li>
@@ -318,7 +318,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Nivå 1 – Do–Fa:</strong> Korte fraser fra det nedre tetrakordet (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Nivå 2 – Sol–Do:</strong> Korte fraser fra det øvre området opp til oktaven (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Nivå 3 – Hel toneart:</strong> Alle sju solfège-trinnene (<code>Do</code> til <code>Do</code>).</li>
-        <li><strong>Nivå 4 – Harmonisk moll:</strong> Mollskalaen med forhøyet ledetone (<code>Ti</code>).</li>
+        <li><strong>Nivå 4 – Harmonisk moll:</strong> Mollskalaen med forhøyet 7. trinn som ledetone (<code>Ti</code>).</li>
         <li><strong>Nivå 5 og 6 – Lange fraser:</strong> Flere toner og treklangssprang, først i dur, så i harmonisk moll.</li>
         <li><strong>Toneart og omfang:</strong> Over nivålisten velger du <strong>C-dur / c-moll</strong> eller <strong>Tilfeldige tonearter</strong>, og <strong>1 oktav</strong> eller <strong>Flere oktaver</strong>. Fremgangen telles separat for hver kombinasjon. «Også øvd» nevner ved hvert nivå de andre kombinasjonene du allerede kan.</li>
         <li><strong>Hjelpere:</strong> Øverst styrer du <strong>Toneart</strong>, <strong>Puls: På/Av</strong> og <strong>Tempo (BPM)</strong>; nederst ligger <strong>Tonika (Do)</strong>, <strong>Auto-neste</strong> (til venstre), <strong>Bare lytt</strong> og <strong>kategoriprøven</strong>.</li>
@@ -340,7 +340,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     pl: `
       <h3>Melodie ze słuchu</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadencja, odliczanie i prawdziwa pięciolinia:</strong> Progresja <code>I – vi – IV – V</code> osadza tonację, po czym następuje 1 takt odliczania i krótka fraza zapisana na pięciolinii.</li>
+        <li><strong>1. Kadencja, odliczanie i prawdziwa pięciolinia:</strong> Progresja (<code>I – vi – IV – V</code> w dur, <code>i – VI – iv – V</code> w moll) osadza tonację, po czym następuje 1 takt odliczania i krótka fraza zapisana na pięciolinii.</li>
         <li><strong>2. Style melodii do wyboru:</strong> Na stronie kategorii wybierz <strong>Melodia rytmiczna</strong> (wartości nut są już widoczne na pięciolinii, skupiasz się na wysokości), <strong>Dyktando kombi</strong> (określasz wysokość na klawiaturze <em>i</em> długość <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> poniżej w dowolnej kolejności) albo <strong>Równomiernie (Baza)</strong> (równe półnuty na lekki start).</li>
         <li><strong>3. Odkrywanie krok po kroku:</strong> Po odgadnięciu nuty jej nazwa (<code>Do–Ti</code> lub cyfra stopnia <code>1–7</code>) pojawia się pod pięciolinią, a uwaga przechodzi dalej.</li>
         <li><strong>4. Odsłuch i dotykanie nut na pięciolinii:</strong> Klikaj <strong>▶ Odtwórz</strong>, aby powtórzyć całą frazę bez utraty postępu. <strong>Powtórz dźwięk</strong> (lub dotknięcie odgadniętej albo aktywnej nuty bezpośrednio na pięciolinii) odtwarza ten jeden dźwięk z krótkim pulsem odniesienia.</li>
@@ -351,7 +351,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Poziom 1 — Do–Fa:</strong> Krótkie frazy w dolnym tetrachordzie (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Poziom 2 — Sol–Do:</strong> Krótkie frazy w górnym rejestrze (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Poziom 3 — Cała gama:</strong> Wszystkie siedem stopni (od <code>Do</code> do <code>Do</code>).</li>
-        <li><strong>Poziom 4 — Molowa harmoniczna:</strong> Gama molowa z podwyższonym dźwiękiem prowadzącym (<code>Ti</code>).</li>
+        <li><strong>Poziom 4 — Molowa harmoniczna:</strong> Gama molowa z podwyższonym VII stopniem jako dźwiękiem prowadzącym (<code>Ti</code>).</li>
         <li><strong>Poziomy 5 i 6 — Długie frazy:</strong> Więcej nut i skoki po trójdźwięku, najpierw w dur, potem w moll harmonicznym.</li>
         <li><strong>Tonacja i zakres:</strong> Nad listą poziomów wybierasz <strong>C-dur / c-moll</strong> lub <strong>Losowe tonacje</strong> oraz <strong>1 oktawa</strong> lub <strong>Wiele oktaw</strong>. Postęp liczy się osobno dla każdej kombinacji. „Ćwiczone też” pokazuje przy każdym poziomie inne kombinacje, które już znasz.</li>
         <li><strong>Pomoce:</strong> U góry ustawisz <strong>Tonację</strong>, <strong>Puls: Wł./Wył.</strong> i <strong>Tempo (BPM)</strong>; u dołu czekają <strong>Tonika (Do)</strong>, <strong>Autonastępne</strong> (po lewej), <strong>Tylko słuchaj</strong> oraz <strong>Egzamin kategorii</strong>.</li>
@@ -373,7 +373,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     cs: `
       <h3>Řešit melodie podle sluchu</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadence, odpočítání a skutečná notová osnova:</strong> Referenční kadence (<code>I – vi – IV – V</code>) naladí tvé ucho na tóninu. Po 1 taktu odpočítání zazní krátká fráze, zapsaná v notové osnově s 5 linkami.</li>
+        <li><strong>1. Kadence, odpočítání a skutečná notová osnova:</strong> Referenční kadence (v dur <code>I – vi – IV – V</code>, v moll <code>i – VI – iv – V</code>) naladí tvé ucho na tóninu. Po 1 taktu odpočítání zazní krátká fráze, zapsaná v notové osnově s 5 linkami.</li>
         <li><strong>2. Volitelné styly melodie:</strong> Na stránce výběru volíš mezi <strong>Rytmická melodie</strong> (délky not už jsou v osnově, soustředíš se na výšku), <strong>Kombinovaný diktát</strong> (výšku na klaviatuře <em>i</em> délku noty <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> pod ní řešíš v libovolném pořadí) a <strong>Rovnoměrně (základ)</strong> (klidné půlové noty pro začátek).</li>
         <li><strong>3. Krok za krokem v notách:</strong> Jakmile je nota úplně vyřešená, objeví se pod osnovou její <strong>solmizační slabika</strong> (nebo číslo stupně <code>1–7</code>) a pozornost se přesune na další otazník.</li>
         <li><strong>4. Opakovat a klepat na jednotlivé tóny:</strong> Tlačítkem <strong>▶ Přehrát</strong> si celou frázi znovu poslechneš bez ztráty postupu. <strong>Tón znovu</strong> (nebo klepnutí na už vyřešenou či aktivní notu v osnově) zahraje jen tento tón s krátkým pulsem předem.</li>
@@ -384,7 +384,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Úroveň 1 – Do–Fa:</strong> Krátké fráze ze spodního tetrachordu (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Úroveň 2 – Sol–Do:</strong> Krátké fráze z horní části až po oktávu (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Úroveň 3 – Celá tónina:</strong> Všech sedm solmizačních stupňů (<code>Do</code> až <code>Do</code>).</li>
-        <li><strong>Úroveň 4 – Harmonická moll:</strong> Mollová stupnice se zvýšeným citlivým tónem (<code>Ti</code>).</li>
+        <li><strong>Úroveň 4 – Harmonická moll:</strong> Mollová stupnice se zvýšeným 7. stupněm jako citlivým tónem (<code>Ti</code>).</li>
         <li><strong>Úrovně 5 a 6 – Dlouhé fráze:</strong> Více tónů a skoky po kvintakordu, nejdřív v dur, potom v harmonické moll.</li>
         <li><strong>Tónina a rozsah:</strong> Nad seznamem úrovní volíš <strong>C dur / c moll</strong> nebo <strong>Náhodné tóniny</strong> a <strong>1 oktáva</strong> nebo <strong>Více oktáv</strong>. Postup se počítá pro každou kombinaci zvlášť. „Také procvičeno“ uvádí u každé úrovně další kombinace, které už znáš.</li>
         <li><strong>Pomocníci:</strong> Nahoře ovládáš <strong>tóninu</strong>, <strong>Puls: zap./vyp.</strong> a <strong>tempo (BPM)</strong>; dole jsou <strong>Tónika (Do)</strong>, <strong>Automaticky dál</strong> (vlevo), <strong>Jen poslech</strong> a <strong>zkouška kategorie</strong>.</li>
@@ -406,7 +406,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     tr: `
       <h3>Melodileri kulaktan çözmek</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadans, ön sayım &amp; gerçek dizek:</strong> Bir sabitleme yürüyüşü (<code>I – vi – IV – V</code>) tonu kurar; ardından bir ölçülük ön sayım ve doğrudan dizekte görünen kısa bir cümle gelir.</li>
+        <li><strong>1. Kadans, ön sayım &amp; gerçek dizek:</strong> Bir sabitleme yürüyüşü (majörde <code>I – vi – IV – V</code>, minörde <code>i – VI – iv – V</code>) tonu kurar; ardından bir ölçülük ön sayım ve doğrudan dizekte görünen kısa bir cümle gelir.</li>
         <li><strong>2. Stil seçenekleri:</strong> Seçim sayfasında <strong>Ritmik melodi</strong> (perdelere odaklanman için süreler dizekte hazırdır), <strong>Birleşik dikte</strong> (klavyeden perdeyi <em>ve</em> alttan ritim değerini <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> istediğin sırayla bul) veya <strong>Düzenli (temel)</strong> (başlangıç için eşit ikilik notalar) arasında seçim yap.</li>
         <li><strong>3. Dizekte adım adım çözüm:</strong> Bir nota doğrulandığı anda adı (<code>Do–Ti</code> veya derece numarası <code>1–7</code>) dizeğin altında belirir ve imleç bir sonraki soru işaretine geçer.</li>
         <li><strong>4. Tekrar dinleme &amp; notalara doğrudan dokunma:</strong> İlerlemeni kaybetmeden tüm cümleyi yeniden dinlemek için <strong>▶ Dinle</strong>'ye dokun. <strong>Tekrarla</strong> (veya dizekte çözülmüş ya da aktif bir notaya doğrudan dokunmak) o tek notayı kısa bir ritmik referansla yalıtır.</li>
@@ -417,7 +417,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Seviye 1 – Do–Fa:</strong> Alt dörtlüden (<code>Do, Re, Mi, Fa</code>) kısa cümleler.</li>
         <li><strong>Seviye 2 – Sol–Do:</strong> Üst yarıdan (<code>Sol, La, Ti, Do</code>) kısa cümleler.</li>
         <li><strong>Seviye 3 – Tam ton:</strong> Yedi derecenin tamamı (<code>Do</code>'dan <code>Do</code>'ya).</li>
-        <li><strong>Seviye 4 – Armonik Minör:</strong> Yeden sesi yükseltilmiş minör dizi (<code>Ti</code>).</li>
+        <li><strong>Seviye 4 – Armonik Minör:</strong> Yükseltilen 7. derecesi yeden sese (<code>Ti</code>) dönüşen minör dizi.</li>
         <li><strong>Seviye 5 &amp; 6 – Uzun cümleler:</strong> Daha çok nota ve üçlü akor atlamaları, önce majörde, sonra armonik minörde.</li>
         <li><strong>Ton ve genişlik:</strong> Seviye listesinin üstünde <strong>Do Majör / Do Minör</strong> veya <strong>Rastgele tonlar</strong> ile <strong>1 Oktav</strong> veya <strong>Birden fazla oktav</strong> seçersin. İlerleme her birleşim için ayrı sayılır. “Çalışılan diğerleri” her seviyede daha önce çalıştığın diğer birleşimleri gösterir.</li>
         <li><strong>Yardımcılar:</strong> Üstte <strong>Ton</strong>, <strong>Vuruş: açık/kapalı</strong> ve <strong>Tempo (BPM)</strong> ayarlanır; altta <strong>Tonik (Do)</strong>, <strong>Otomatik İleri</strong> (solda), <strong>Yalnızca Dinle</strong> ve <strong>Kategori Sınavı</strong> yer alır.</li>
@@ -439,7 +439,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     uk: `
       <h3>Мелодії на слух</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Каданс, відлік і справжній нотний стан:</strong> Послідовність <code>I – vi – IV – V</code> фіксує тональність, далі йде 1 такт відліку, а потім коротка фраза, яку видно на нотному стані.</li>
+        <li><strong>1. Каданс, відлік і справжній нотний стан:</strong> Послідовність (<code>I – vi – IV – V</code> у мажорі, <code>i – VI – iv – V</code> у мінорі) фіксує тональність, далі йде 1 такт відліку, а потім коротка фраза, яку видно на нотному стані.</li>
         <li><strong>2. Стилі мелодій на вибір:</strong> На сторінці категорії обирай <strong>Ритмічна мелодія</strong> (тривалості вже показано на стані, фокус на висоті), <strong>Комбо-диктант</strong> (визначаєш висоту на клавіатурі <em>і</em> тривалість <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> унизу в будь-якому порядку) або <strong>Рівномірно (База)</strong> (рівні половинні ноти для старту).</li>
         <li><strong>3. Послідовне розкриття на нотоносці:</strong> Щойно нота розгадана, її назва (<code>Do–Ti</code> або цифра ступеня <code>1–7</code>) з’являється під нотним станом, а фокус іде до наступного знака питання.</li>
         <li><strong>4. Повтор і натискання на ноти:</strong> Натискай <strong>▶ Слухати</strong>, щоб почути всю фразу без втрати прогресу. <strong>Ще раз ноту</strong> (або клік по вже розгаданій чи поточній ноті на стані) програє окремо цей звук із коротким пульсом.</li>
@@ -450,7 +450,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Рівень 1 — Do–Fa:</strong> Короткі фрази в нижньому тетрахорді (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Рівень 2 — Sol–Do:</strong> Короткі фрази у верхньому діапазоні (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Рівень 3 — Уся тональність:</strong> Усі сім ступенів (від <code>Do</code> до <code>Do</code>).</li>
-        <li><strong>Рівень 4 — Гармонічний мінор:</strong> Мінорна гама з підвищеним ввідним тоном (<code>Ti</code>).</li>
+        <li><strong>Рівень 4 — Гармонічний мінор:</strong> Мінорна гама з підвищеним VII ступенем як ввідним тоном (<code>Ti</code>).</li>
         <li><strong>Рівні 5 і 6 — Довгі фрази:</strong> Більше нот і стрибки по тризвуку, спершу в мажорі, потім у гармонічному мінорі.</li>
         <li><strong>Тональність і діапазон:</strong> Над списком рівнів вибираєш <strong>До мажор / До мінор</strong> або <strong>Випадкові тональності</strong>, а також <strong>1 октава</strong> або <strong>Кілька октав</strong>. Поступ рахується окремо для кожної комбінації. «Також опрацьовано» показує біля кожного рівня інші комбінації, які ти вже знаєш.</li>
         <li><strong>Помічники:</strong> Угорі керуй <strong>Тональністю</strong>, <strong>Пульсом</strong> і <strong>Темпом (BPM)</strong>; унизу є <strong>Тоніка (Do)</strong>, <strong>Авто-перехід</strong> (ліворуч), <strong>Лише слухати</strong> та <strong>Іспит категорії</strong>.</li>
@@ -472,7 +472,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     ur: `
       <h3>دھنیں سن کر حل کرنا</h3>
       <ul class="article-steps-list">
-        <li><strong>1. کیڈنس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر ایک بار گنتی کے بعد ایک مختصر فقرہ بجتا اور اسٹاف پر نظر آتا ہے۔</li>
+        <li><strong>1. کیڈنس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (میجر میں <code>I – vi – IV – V</code>، مائنر میں <code>i – VI – iv – V</code>) کان کو کلید میں جماتا ہے، پھر ایک بار گنتی کے بعد ایک مختصر فقرہ بجتا اور اسٹاف پر نظر آتا ہے۔</li>
         <li><strong>2. قابلِ انتخاب انداز:</strong> چنیں <strong>ردھمک دھن</strong> (لمبائی اسٹاف پر نظر آتی ہے، آپ سُر پہچانتے ہیں)، <strong>مکمل ڈکٹیشن</strong> (کی بورڈ پر سُر <em>اور</em> نیچے نوٹ کا دورانیہ <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> کسی بھی ترتیب میں حل کریں) یا <strong>یکساں (بنیادی)</strong> (سادہ ہاف نوٹس)۔</li>
         <li><strong>3. اسٹاف پر قدم بہ قدم دریافت:</strong> ہر نوٹ حل ہونے پر اس کا نام (<code>Do–Ti</code> یا درجہ نمبر <code>1–7</code>) نیچے ظاہر ہوتا اور اگلا سوالیہ نشان فعال ہو جاتا ہے۔</li>
         <li><strong>4. دوبارہ سنیں اور نوٹس پر ٹیپ کریں:</strong> <strong>▶ چلائیں</strong> دبا کر پوری دھن سنیں، یا <strong>سُر دوبارہ سنیں</strong> (یا اسٹاف پر حل شدہ/موجودہ نوٹ پر ٹیپ) سے صرف اس ایک نوٹ کو سنیں۔</li>
@@ -483,7 +483,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>لیول 1 – Do–Fa:</strong> زیریں ٹیٹرا کورڈ (<code>Do, Re, Mi, Fa</code>) سے مختصر فقرے۔</li>
         <li><strong>لیول 2 – Sol–Do:</strong> بالائی حصے (<code>Sol, La, Ti, Do</code>) سے مختصر فقرے۔</li>
         <li><strong>لیول 3 – مکمل کلید:</strong> تمام سات درجات (<code>Do</code> تا <code>Do</code>)۔</li>
-        <li><strong>لیول 4 – ہارمونک مائنر:</strong> مائنر اسکیل، بلند کیے گئے لیڈنگ ٹون (<code>Ti</code>) کے ساتھ۔</li>
+        <li><strong>لیول 4 – ہارمونک مائنر:</strong> مائنر اسکیل، جس کا ساتواں درجہ بلند ہو کر لیڈنگ ٹون (<code>Ti</code>) بنتا ہے۔</li>
         <li><strong>لیول 5 اور 6 – طویل فقرے:</strong> زیادہ سُر اور سہ سُری کورڈ کی چھلانگیں، پہلے میجر میں، پھر ہارمونک مائنر میں۔</li>
         <li><strong>کلید اور دائرہ کار:</strong> سطحوں کی فہرست کے اوپر <strong>C میجر / C مائنر</strong> یا <strong>بے ترتیب سُر</strong> اور <strong>1 آکٹیو</strong> یا <strong>کئی آکٹیو</strong> چنیں۔ ہر امتزاج کی پیش رفت الگ گنی جاتی ہے۔ «مزید مشق شدہ» ہر سطح پر وہ دوسرے امتزاج دکھاتا ہے جن کی آپ مشق کر چکے ہیں۔</li>
         <li><strong>مددگار بٹن:</strong> اوپر <strong>کلید</strong>، <strong>نبض: آن/آف</strong> اور <strong>ٹیمپو (BPM)</strong> بدلیں؛ نیچے <strong>ٹانک (Do)</strong>، بائیں جانب <strong>خودکار اگلا</strong>، <strong>صرف سنیں</strong> اور <strong>زمرہ امتحان</strong> موجود ہیں۔</li>
@@ -505,7 +505,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     ar: `
       <h3>حلّ الألحان بالسمع</h3>
       <ul class="article-steps-list">
-        <li><strong>1. القفلة، العدّ التمهيدي والمدرج الموسيقي:</strong> يرسّخ تتابع ثابت من 4 تآلفات (<code>I – vi – IV – V</code>) أذنك في السلم، تليه مازورة عدّ ثم جملة قصيرة تظهر مباشرةً على المدرج.</li>
+        <li><strong>1. القفلة، العدّ التمهيدي والمدرج الموسيقي:</strong> يرسّخ تتابع ثابت من 4 تآلفات (<code>I – vi – IV – V</code> في الكبير، <code>i – VI – iv – V</code> في الصغير) أذنك في السلم، تليه مازورة عدّ ثم جملة قصيرة تظهر مباشرةً على المدرج.</li>
         <li><strong>2. أنماط قابلة للاختيار:</strong> في صفحة الفئة، اختر <strong>لحن إيقاعي</strong> (تظهر أزمنة النغمات مباشرةً على المدرج بينما تحلّ الطبقة)، أو <strong>إملاء مركّب</strong> (تحلّ الطبقة على لوحة المفاتيح <em>وكذلك</em> قيمة النغمة — <code>1/8</code>، <code>1/4</code>، <code>1/4.</code>، <code>1/2</code> — في الأسفل بأي ترتيب)، أو <strong>منتظم (أساسي)</strong> (أنصاف متساوية لبداية ميسّرة).</li>
         <li><strong>3. اكتشاف المدرج خطوةً بخطوة:</strong> ما إن تُحلّ نغمة بالكامل، يظهر <strong>اسم الصولفيج</strong> (أو رقم الدرجة <code>1–7</code>) تحت المدرج وينتقل التركيز تلقائياً إلى علامة الاستفهام التالية.</li>
         <li><strong>4. الإعادة والنقر المباشر على النغمات:</strong> انقر <strong>▶ تشغيل</strong> في أي وقت لإعادة سماع الجملة كاملة مع بقاء النغمات المحلولة ظاهرة. ويعزل <strong>إعادة النغمة</strong> (أو النقر على نغمة محلولة/حالية مباشرةً على المدرج) تلك النغمة وحدها مع مرجع نبضي قصير.</li>
@@ -516,7 +516,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>المستوى 1 – Do–Fa:</strong> جمل قصيرة مأخوذة من التتراكورد السفلي (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>المستوى 2 – Sol–Do:</strong> جمل قصيرة مركّزة على فضاء التوتر العلوي (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>المستوى 3 – السلم الكامل:</strong> جميع درجات الصولفيج السبع (من <code>Do</code> إلى <code>Do</code>).</li>
-        <li><strong>المستوى 4 – صغير هارموني:</strong> السلم الصغير مع رفع النغمة الحساسة (<code>Ti</code>).</li>
+        <li><strong>المستوى 4 – صغير هارموني:</strong> السلم الصغير مع رفع الدرجة السابعة لتصبح النغمة الحساسة (<code>Ti</code>).</li>
         <li><strong>المستويان 5 و6 – جمل طويلة:</strong> نغمات أكثر وقفزات بين نغمات التآلف الثلاثي، أولاً في الكبير ثم في الصغير الهارموني.</li>
         <li><strong>المقام والنطاق:</strong> فوق قائمة المستويات تختار <strong>C كبير / C صغير</strong> أو <strong>مقامات عشوائية</strong>، و<strong>أوكتاف واحد</strong> أو <strong>عدة أوكتافات</strong>. يُحسب التقدم لكل تركيبة على حدة. ويعرض «تدرّبت أيضاً على» عند كل مستوى التركيبات الأخرى التي تعرفها.</li>
         <li><strong>المساعدات:</strong> فوق المدرج تتحكم في <strong>المقام</strong> و<strong>النبض: تشغيل/إيقاف</strong> و<strong>سرعة الإيقاع (BPM)</strong>؛ وتحته تجد <strong>القرار (Do)</strong> و<strong>التالي تلقائياً</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong>.</li>
@@ -538,7 +538,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     sv: `
       <h3>Lös melodier på gehör</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadens, inräkning &amp; riktigt notsystem:</strong> En referenskadens (<code>I – vi – IV – V</code>) ställer in örat på tonarten. Efter 1 takts inräkning hörs en kort fras, som syns i notsystemet med 5 linjer.</li>
+        <li><strong>1. Kadens, inräkning &amp; riktigt notsystem:</strong> En referenskadens (i dur <code>I – vi – IV – V</code>, i moll <code>i – VI – iv – V</code>) ställer in örat på tonarten. Efter 1 takts inräkning hörs en kort fras, som syns i notsystemet med 5 linjer.</li>
         <li><strong>2. Välj melodistil:</strong> På urvalssidan väljer du mellan <strong>Rytmisk melodi</strong> (notvärdena står redan i systemet, fokus på tonhöjd), <strong>Kombinerat diktat</strong> (tonhöjd på klaviaturen <em>och</em> notvärde <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> under, i valfri ordning) och <strong>Jämnt (grund)</strong> (lugna halvnoter som start).</li>
         <li><strong>3. Lös steg för steg i notbilden:</strong> När en ton är löst visas dess solfègestavelse (eller skalsteg <code>1–7</code>) direkt under noten, och fokus flyttar till nästa frågetecken.</li>
         <li><strong>4. Upprepa &amp; tryck på enskilda toner:</strong> Med <strong>▶ Spela</strong> hör du hela frasen igen utan att tappa framsteg. <strong>Tonen igen</strong> (eller ett tryck på en löst eller aktiv not i systemet) spelar bara den tonen med en kort förpuls.</li>
@@ -549,7 +549,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Nivå 1 – Do–Fa:</strong> Korta fraser ur det nedre tetrakordet (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Nivå 2 – Sol–Do:</strong> Korta fraser ur det övre området upp till oktaven (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Nivå 3 – hela tonarten:</strong> Alla sju solfègestegen (<code>Do</code> till <code>Do</code>).</li>
-        <li><strong>Nivå 4 – harmonisk moll:</strong> Mollskalan med höjd ledton (<code>Ti</code>).</li>
+        <li><strong>Nivå 4 – harmonisk moll:</strong> Mollskalan med höjt 7:e steg som ledton (<code>Ti</code>).</li>
         <li><strong>Nivå 5 &amp; 6 – långa fraser:</strong> Fler toner och treklangssprång, först i dur, sedan i harmonisk moll.</li>
         <li><strong>Tonart och omfång:</strong> Ovanför nivålistan väljer du <strong>C-dur / c-moll</strong> eller <strong>Slumpade tonarter</strong> och <strong>1 oktav</strong> eller <strong>Flera oktaver</strong>. Framstegen räknas för varje kombination för sig. ”Även övat” visar på varje nivå vilka andra kombinationer du redan kan.</li>
         <li><strong>Hjälpmedel:</strong> Högst upp styr du <strong>tonart</strong>, <strong>Puls: på/av</strong> och <strong>tempo (BPM)</strong>. Längst ner finns <strong>Tonika (Do)</strong>, automatisk fortsättning (till vänster), <strong>Bara lyssna</strong> och <strong>kategoriprovet</strong>.</li>
@@ -571,7 +571,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     el: `
       <h3>Μελωδίες με το αυτί</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Πτώση, προμέτρημα και πεντάγραμμο:</strong> Μια σταθερή διαδοχή 4 συγχορδιών (<code>I – vi – IV – V</code>) στερεώνει την τονικότητα στο αυτί σου. Ακολουθούν 1 μέτρο προμέτρημα και μια σύντομη φράση, κατευθείαν στο πεντάγραμμο.</li>
+        <li><strong>1. Πτώση, προμέτρημα και πεντάγραμμο:</strong> Μια σταθερή διαδοχή 4 συγχορδιών (<code>I – vi – IV – V</code> σε μείζονα, <code>i – VI – iv – V</code> σε ελάσσονα) στερεώνει την τονικότητα στο αυτί σου. Ακολουθούν 1 μέτρο προμέτρημα και μια σύντομη φράση, κατευθείαν στο πεντάγραμμο.</li>
         <li><strong>2. Διάλεξε τρόπο:</strong> Στη σελίδα της κατηγορίας διάλεξε <strong>Ρυθμική μελωδία</strong> (οι αξίες φαίνονται στο πεντάγραμμο και βρίσκεις το ύψος), <strong>Πλήρης υπαγόρευση</strong> (βρίσκεις το ύψος στα πλήκτρα <em>και</em> την αξία από κάτω, <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code>, με όποια σειρά θέλεις) ή <strong>Ομοιόμορφη (βασικά)</strong> (ίσα μισά για ήρεμη αρχή).</li>
         <li><strong>3. Βήμα βήμα στο πεντάγραμμο:</strong> Μόλις βρεις ολόκληρη μια νότα, εμφανίζεται κάτω από το πεντάγραμμο το <strong>όνομά της στο σολφέζ</strong> (ή ο αριθμός βαθμίδας <code>1–7</code>) και συνεχίζεις στο επόμενο ερωτηματικό.</li>
         <li><strong>4. Άκου ξανά ή πάτησε νότες:</strong> Με το <strong>▶ Αναπαραγωγή</strong> ακούς όποτε θέλεις ξανά όλη τη φράση, ενώ οι λυμένες νότες μένουν ορατές. Το <strong>Η νότα ξανά</strong> (ή το πάτημα σε μια λυμένη ή στην τωρινή νότα στο πεντάγραμμο) παίζει μόνο αυτή τη νότα με έναν σύντομο παλμό αναφοράς.</li>
@@ -582,7 +582,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Επίπεδο 1: Do–Fa:</strong> Σύντομες φράσεις από το κάτω τετράχορδο (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Επίπεδο 2: Sol–Do:</strong> Σύντομες φράσεις στην πάνω περιοχή με την ένταση (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Επίπεδο 3: Όλη η τονικότητα:</strong> Και οι επτά βαθμίδες του σολφέζ (από <code>Do</code> ως <code>Do</code>).</li>
-        <li><strong>Επίπεδο 4: Αρμονική ελάσσονα:</strong> Η ελάσσονα κλίμακα με υψωμένο προσαγωγέα (<code>Ti</code>).</li>
+        <li><strong>Επίπεδο 4: Αρμονική ελάσσονα:</strong> Η ελάσσονα κλίμακα με υψωμένη 7η βαθμίδα ως προσαγωγέα (<code>Ti</code>).</li>
         <li><strong>Επίπεδα 5 και 6: Μεγάλες φράσεις:</strong> Περισσότερες νότες και πηδήματα τρίφωνης, πρώτα σε μείζονα και μετά σε αρμονική ελάσσονα.</li>
         <li><strong>Τονικότητα και έκταση:</strong> Πάνω από τη λίστα των επιπέδων διάλεξε <strong>Ντο μείζονα / Ντο ελάσσονα</strong> ή <strong>Τυχαίες τονικότητες</strong> και <strong>1 οκτάβα</strong> ή <strong>Πολλές οκτάβες</strong>. Η πρόοδος μετρά χωριστά για κάθε συνδυασμό. Το «Εξάσκηση και σε» σε ένα επίπεδο δείχνει τους άλλους συνδυασμούς που ξέρεις ήδη.</li>
         <li><strong>Βοήθειες:</strong> Πάνω από το πεντάγραμμο ρυθμίζεις <strong>τονικότητα</strong>, <strong>Παλμός: Ναι/Όχι</strong> και <strong>τέμπο (BPM)</strong>. Από κάτω βρίσκονται <strong>Τονική (Do)</strong>, <strong>Αυτόματα επόμενο</strong> (κάτω αριστερά), <strong>Μόνο ακρόαση</strong> και <strong>εξέταση κατηγορίας</strong>.</li>
@@ -604,7 +604,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     fi: `
       <h3>Melodioiden ratkaiseminen korvakuulolta</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadenssi, sisäänlasku ja nuottiviivasto:</strong> Kiinteä neljän soinnun kulku (<code>I – vi – IV – V</code>) vakiinnuttaa sävellajin korvaasi, sitten tulee yhden tahdin sisäänlasku ja lyhyt fraasi, joka näkyy suoraan nuottiviivastolla.</li>
+        <li><strong>1. Kadenssi, sisäänlasku ja nuottiviivasto:</strong> Kiinteä neljän soinnun kulku (duurissa <code>I – vi – IV – V</code>, mollissa <code>i – VI – iv – V</code>) vakiinnuttaa sävellajin korvaasi, sitten tulee yhden tahdin sisäänlasku ja lyhyt fraasi, joka näkyy suoraan nuottiviivastolla.</li>
         <li><strong>2. Valittavat muodot:</strong> Valitse kategorian näkymässä <strong>Rytminen melodia</strong> (aika-arvot näkyvät suoraan viivastolla, ja sinä ratkaiset sävelkorkeudet), <strong>Täysi diktaatti</strong> (ratkaise sekä sävelkorkeus koskettimilta <em>että</em> aika-arvo – <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> – sen alta missä järjestyksessä tahansa) tai <strong>Tasainen (perusteet)</strong> (tasaisia puolinuotteja rauhalliseen alkuun).</li>
         <li><strong>3. Askel kerrallaan viivastolla:</strong> Kun nuotti on kokonaan ratkaistu, sen <strong>solmisaationimi</strong> (tai asteluku <code>1–7</code>) ilmestyy viivaston alle ja siirryt seuraavaan kysymysmerkkiin.</li>
         <li><strong>4. Toista ja napauta nuotteja:</strong> Napauta <strong>▶ Soita</strong> milloin tahansa, niin kuulet koko fraasin uudelleen, ja ratkaistut nuotit pysyvät näkyvissä. <strong>Sävel uudelleen</strong> (tai ratkaistun tai nykyisen nuotin napautus viivastolla) soittaa vain sen sävelen lyhyen sykkeen kanssa.</li>
@@ -615,7 +615,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Taso 1 – Do–Fa:</strong> Lyhyitä fraaseja alemmasta tetrakordista (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Taso 2 – Sol–Do:</strong> Lyhyitä fraaseja ylemmästä, jännitteisemmästä alueesta (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Taso 3 – Koko sävellaji:</strong> Kaikki seitsemän solmisaatioastetta (<code>Do</code>–<code>Do</code>).</li>
-        <li><strong>Taso 4 – Harmoninen molli:</strong> Molliasteikko, jossa on korotettu johtosävel (<code>Ti</code>).</li>
+        <li><strong>Taso 4 – Harmoninen molli:</strong> Molliasteikko, jonka korotettu 7. aste on johtosävel (<code>Ti</code>).</li>
         <li><strong>Tasot 5 ja 6 – Pitkät fraasit:</strong> Enemmän säveliä ja kolmisointuhyppyjä, ensin duurissa, sitten harmonisessa mollissa.</li>
         <li><strong>Sävellaji ja ala:</strong> Tasoluettelon yläpuolella valitset <strong>C-duuri / c-molli</strong> tai <strong>Arvotut sävellajit</strong> sekä <strong>1 oktaavi</strong> tai <strong>Useita oktaaveja</strong>. Edistyminen lasketaan jokaiselle yhdistelmälle erikseen. Tason ”Harjoiteltu myös” kertoo muut yhdistelmät, jotka jo osaat.</li>
         <li><strong>Apukeinot:</strong> Viivaston yläpuolella ovat <strong>Sävellaji</strong>, <strong>Syke: päällä/pois</strong> ja <strong>tempo (BPM)</strong>; alla <strong>Toonika (Do)</strong>, <strong>Siirry eteenpäin automaattisesti</strong> (vasemmalla alhaalla), <strong>Vain kuuntelu</strong> ja <strong>kategoriakoe</strong>.</li>
@@ -637,7 +637,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     pt: `
       <h3>Resolver melodias de ouvido</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Cadência, contagem &amp; pauta:</strong> uma sequência fixa de 4 acordes (<code>I – vi – IV – V</code>) firma a tonalidade no ouvido; depois vêm um compasso de contagem e uma frase curta, mostrada direto na pauta.</li>
+        <li><strong>1. Cadência, contagem &amp; pauta:</strong> uma sequência fixa de 4 acordes (<code>I – vi – IV – V</code> em maior, <code>i – VI – iv – V</code> em menor) firma a tonalidade no ouvido; depois vêm um compasso de contagem e uma frase curta, mostrada direto na pauta.</li>
         <li><strong>2. Estilos à escolha:</strong> na tela da categoria, escolha <strong>Melodia rítmica</strong> (as durações já aparecem na pauta, e você resolve as alturas), <strong>Ditado completo</strong> (resolva a altura no teclado <em>e</em> a figura abaixo, <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code>, em qualquer ordem) ou <strong>Regular (básico)</strong> (mínimas iguais, para um começo tranquilo).</li>
         <li><strong>3. Descobrir a pauta passo a passo:</strong> quando uma nota está totalmente resolvida, sua <strong>sílaba de solfejo</strong> (ou o número do grau <code>1–7</code>) aparece abaixo da pauta, e o foco passa ao próximo ponto de interrogação.</li>
         <li><strong>4. Ouvir de novo &amp; tocar nas notas:</strong> toque em <strong>▶ Ouvir</strong> quando quiser, para repetir a frase inteira; as notas resolvidas continuam visíveis. <strong>Repetir a nota</strong> (ou um toque em uma nota resolvida ou atual na pauta) isola só essa nota, com um pulso curto de referência.</li>
@@ -648,7 +648,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>Nível 1 – Do–Fa:</strong> frases curtas com o tetracorde inferior (<code>Do, Re, Mi, Fa</code>).</li>
         <li><strong>Nível 2 – Sol–Do:</strong> frases curtas na região superior, com mais tensão (<code>Sol, La, Ti, Do</code>).</li>
         <li><strong>Nível 3 – Tonalidade completa:</strong> os sete graus do solfejo (<code>Do</code> a <code>Do</code>).</li>
-        <li><strong>Nível 4 – Menor harmônica:</strong> a escala menor com a sensível elevada (<code>Ti</code>).</li>
+        <li><strong>Nível 4 – Menor harmônica:</strong> a escala menor com o 7º grau elevado como sensível (<code>Ti</code>).</li>
         <li><strong>Níveis 5 &amp; 6 – Frases longas:</strong> mais notas e saltos de tríade, primeiro em maior, depois em menor harmônica.</li>
         <li><strong>Tonalidade e extensão:</strong> acima da lista de níveis, escolha <strong>Dó maior / Dó menor</strong> ou <strong>Tonalidades aleatórias</strong>, e <strong>1 oitava</strong> ou <strong>Várias oitavas</strong>. O progresso conta em separado para cada combinação. “Também praticado”, em um nível, mostra as outras combinações que você já conhece.</li>
         <li><strong>Ajudas:</strong> acima da pauta, ajuste <strong>Tonalidade</strong>, <strong>Pulso: ligado/desligado</strong> e <strong>Andamento (BPM)</strong>; abaixo estão <strong>Tônica (Do)</strong>, <strong>Avançar automaticamente</strong> (embaixo, à esquerda), <strong>Só ouvir</strong> e a <strong>prova de categoria</strong>.</li>
@@ -670,7 +670,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     ja: `
       <h3>メロディを耳で解く</h3>
       <ul class="article-steps-list">
-        <li><strong>1. カデンツ、カウント、五線：</strong>決まった4つのコード（<code>I – vi – IV – V</code>）で調が耳に定まり、1小節のカウントのあと、短いフレーズが五線に現れます。</li>
+        <li><strong>1. カデンツ、カウント、五線：</strong>決まった4つのコード（長調は<code>I – vi – IV – V</code>、短調は<code>i – VI – iv – V</code>）で調が耳に定まり、1小節のカウントのあと、短いフレーズが五線に現れます。</li>
         <li><strong>2. 選べる3つの形：</strong>分野の画面で、<strong>リズムつきのメロディ</strong>（音の長さは五線に表示され、高さだけを答える）、<strong>旋律聴音</strong>（鍵盤で高さを、<em>さらに</em>下で長さ（<code>1/8</code>、<code>1/4</code>、<code>1/4.</code>、<code>1/2</code>）を、好きな順番で答える）、<strong>均等（基礎）</strong>（均等な2分音符で、やさしく始める）から選びます。</li>
         <li><strong>3. 五線の上で1音ずつ：</strong>1音が解けると、五線の下に<strong>階名</strong>（または音階の番号<code>1〜7</code>）が表示され、次の「？」へ進みます。</li>
         <li><strong>4. もう一度聴く、音符をタップする：</strong><strong>▶ 再生</strong>をタップすると、解いた音を残したまま、フレーズ全体を何度でも聴けます。<strong>音をもう一度</strong>（または五線の、解いた音符や今の音符をタップ）では、その音だけを短い拍とともに聴けます。</li>
@@ -703,7 +703,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     ko: `
       <h3>귀로 멜로디 풀기</h3>
       <ul class="article-steps-list">
-        <li><strong>1. 화음 진행, 예비 박, 진짜 오선:</strong> 기준이 되는 화음 진행(<code>I – vi – IV – V</code>)이 귀를 조성에 맞춰 줘요. 예비 박 한 마디 다음에 짧은 프레이즈가 울리고, 오선에 음표로 나타나요.</li>
+        <li><strong>1. 화음 진행, 예비 박, 진짜 오선:</strong> 기준이 되는 화음 진행(장조는 <code>I – vi – IV – V</code>, 단조는 <code>i – VI – iv – V</code>)이 귀를 조성에 맞춰 줘요. 예비 박 한 마디 다음에 짧은 프레이즈가 울리고, 오선에 음표로 나타나요.</li>
         <li><strong>2. 고를 수 있는 멜로디 유형:</strong> 선택 화면에서 골라요. <strong>리듬 있는 멜로디</strong>는 음길이가 벌써 오선에 적혀 있어서 음높이에 집중해요. <strong>종합 받아쓰기</strong>는 건반에서 음높이를, 그 아래에서 음길이 <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code>를 아무 순서로나 <em>함께</em> 풀어요. <strong>고르게 (기초)</strong>는 차분한 2분음표로 시작해요.</li>
         <li><strong>3. 악보에서 한 음씩 풀기:</strong> 음을 맞히면 음표 바로 아래에 계이름(또는 음도 숫자 <code>1–7</code>)이 나타나고, 다음 물음표로 넘어가요.</li>
         <li><strong>4. 다시 듣기와 음 누르기:</strong> <strong>▶ 재생</strong>을 누르면 진도를 잃지 않고 프레이즈 전체를 다시 들어요. <strong>음 다시 듣기</strong>(또는 벌써 푼 음표나 지금 음표 누르기)는 짧은 예비 박과 함께 그 음만 들려줘요.</li>
@@ -714,7 +714,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>레벨 1 – 도~파:</strong> 음계 아래쪽 절반의 짧은 프레이즈(<code>도, 레, 미, 파</code>).</li>
         <li><strong>레벨 2 – 솔~도:</strong> 옥타브까지 위쪽 절반의 짧은 프레이즈(<code>솔, 라, 시, 도</code>).</li>
         <li><strong>레벨 3 – 음계 전체:</strong> 계이름 일곱 개 모두(<code>도</code>~<code>도</code>).</li>
-        <li><strong>레벨 4 – 화성단음계:</strong> 이끎음을 올린 단조의 음계(<code>솔♯</code>).</li>
+        <li><strong>레벨 4 – 화성단음계:</strong> 7음을 올려 이끎음으로 만든 단음계(<code>솔♯</code>).</li>
         <li><strong>레벨 5 &amp; 6 – 긴 프레이즈:</strong> 음이 더 많고 화음을 따라 뛰어요. 먼저 장조, 그다음 화성단음계예요.</li>
         <li><strong>조와 음역:</strong> 레벨 목록 위에서 <strong>다장조 / 다단조</strong>나 <strong>무작위 조성</strong>, <strong>1옥타브</strong>나 <strong>여러 옥타브</strong>를 골라요. 진도는 조합마다 따로 쌓여요. 레벨마다 ‘함께 연습한 것’에 벌써 해 본 다른 조합이 나와요.</li>
         <li><strong>도움 기능:</strong> 위쪽에서 <strong>조</strong>, <strong>박 소리: 켜짐/꺼짐</strong>, <strong>템포(BPM)</strong>를 조절해요. 아래쪽에는 <strong>으뜸음</strong>, <strong>자동으로 다음</strong>(왼쪽), <strong>듣기만</strong>, <strong>분야별 테스트</strong>가 있어요.</li>
@@ -736,7 +736,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
     hu: `
       <h3>Dallamok megoldása hallás után</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Kadencia, beszámolás és valódi vonalrendszer:</strong> egy viszonyító kadencia (<code>I – vi – IV – V</code>) ráhangolja a füled a hangnemre. 1 ütem beszámolás után megszólal egy rövid frázis, és kottaképként is megjelenik az ötvonalas rendszerben.</li>
+        <li><strong>1. Kadencia, beszámolás és valódi vonalrendszer:</strong> egy viszonyító kadencia (dúrban <code>I – vi – IV – V</code>, mollban <code>i – VI – iv – V</code>) ráhangolja a füled a hangnemre. 1 ütem beszámolás után megszólal egy rövid frázis, és kottaképként is megjelenik az ötvonalas rendszerben.</li>
         <li><strong>2. Választható dallamstílusok:</strong> a választóoldalon ezek közül választhatsz: <strong>Ritmikus dallam</strong> (a hangértékek már a kottában állnak, a hangmagasságra figyelsz), <strong>Teljes diktálás</strong> (a hangmagasságot a klaviatúrán <em>és</em> alatta a hangértéket – <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> – tetszőleges sorrendben oldod meg) és <strong>Egyenletes (alapok)</strong> (nyugodt félkották kezdésnek).</li>
         <li><strong>3. Megoldás lépésről lépésre a kottában:</strong> amint megoldottál egy hangot, közvetlenül a hangjegy alatt megjelenik a szolmizációs neve (vagy fokszáma, <code>1–7</code>), és a fókusz a következő kérdőjelre lép.</li>
         <li><strong>4. Ismétlés és egyes hangok megkoppintása:</strong> a <strong>▶ Lejátszás</strong> gombbal újra meghallgathatod az egész frázist, a haladásod elvesztése nélkül. A <strong>Hang újra</strong> (vagy egy már megoldott, illetve aktív hangjegy megkoppintása) célzottan csak azt a hangot játssza le, rövid előlüktetéssel.</li>
@@ -747,7 +747,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "melody", {
         <li><strong>1. szint – Dó–Fá:</strong> rövid frázisok az alsó tetrachordból (<code>dó, ré, mi, fá</code>).</li>
         <li><strong>2. szint – Szó–Dó:</strong> rövid frázisok a felső tartományból az oktávig (<code>szó, lá, ti, dó</code>).</li>
         <li><strong>3. szint – Teljes hangnem:</strong> mind a hét szolmizációs hang (<code>dó</code>-tól <code>dó</code>-ig).</li>
-        <li><strong>4. szint – Összhangzatos moll:</strong> a moll skála felemelt vezetőhanggal (<code>szi</code>).</li>
+        <li><strong>4. szint – Összhangzatos moll:</strong> a moll skála, felemelt 7. foka a vezetőhang (<code>szi</code>).</li>
         <li><strong>5. és 6. szint – Hosszú frázisok:</strong> több hang és hármashangzat-ugrások, előbb dúrban, aztán összhangzatos mollban.</li>
         <li><strong>Hangnem és terjedelem:</strong> a szintek listája fölött választhatsz: <strong>C-dúr / c-moll</strong> vagy <strong>Véletlen hangnemek</strong>, és <strong>1 oktáv</strong> vagy <strong>Több oktáv</strong>. A haladás minden összeállításnál külön számít. Az „Ezt is gyakoroltad” felirat minden szintnél megnevezi a többi összeállítást, amelyet már ismersz.</li>
         <li><strong>Segítségek:</strong> felül állítod a <strong>hangnemet</strong>, a <strong>lüktetést (be/ki)</strong> és a <strong>tempót (BPM)</strong>; alul van a <strong>Tonika (alaphang)</strong>, az <strong>automatikus továbblépés</strong> (balra), a <strong>Csak hallgatás</strong> és a <strong>kategóriavizsga</strong>.</li>

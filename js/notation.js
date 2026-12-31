@@ -313,10 +313,15 @@ function getNotationLedgerDescription(staffStep) {
     return tr("Im 5-Linien-System", "Inside the 5-line staff");
   }
   const n = ledgers.length;
+  const besideLine = staffStep % 2 !== 0; // Zwischenraum hinter der letzten Hilfslinie
   if (staffStep < 0) {
-    return tf("{n}. Hilfslinie unten", "{n} ledger line(s) below", { n });
+    return besideLine
+      ? tf("Unter der {n}. Hilfslinie", "Below ledger line {n}", { n })
+      : tf("{n}. Hilfslinie unten", "{n} ledger line(s) below", { n });
   }
-  return tf("{n}. Hilfslinie oben", "{n} ledger line(s) above", { n });
+  return besideLine
+    ? tf("Über der {n}. Hilfslinie", "Above ledger line {n}", { n })
+    : tf("{n}. Hilfslinie oben", "{n} ledger line(s) above", { n });
 }
 
 /**
@@ -2349,7 +2354,7 @@ function getRhythmCellSVG(cellKey, width = 44, height = 26) {
 }
 
 const RHYTHM_GROOVE_STYLES = {
-  march:       { key: "march",       symbol: "1 & 3",  roman: "Marsch",   short: "Betonung 1 & 3",     label: "Marsch (Snare auf 1 & 3)" },
+  march:       { key: "march",       symbol: "1 & 3",  roman: "Marsch",   short: "Betonung 1 & 3",     label: "Marsch (Betonung auf 1 & 3)" },
   backbeat:    { key: "backbeat",    symbol: "2 & 4",  roman: "Backbeat", short: "Pop/Rock 2 & 4",     label: "Backbeat (Snare auf 2 & 4)" },
   syncopation: { key: "syncopation", symbol: "Off",    roman: "Synkope",  short: "Betonte „und“",      label: "Synkopen-Groove (Offbeats)" },
   swing:       { key: "swing",       symbol: "Swing",  roman: "Swing",    short: "Federnde Triole",    label: "Swing / Shuffle (triolisch)" },

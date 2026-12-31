@@ -88,7 +88,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Zahlen übereinander:</strong> Alle Töne werden gleichzeitig angeschlagen.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Du schlägst nur den ersten Ton an. Für den zweiten schlägt ein Greiffinger auf die Saite.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Du ziehst den Finger ab, und der tiefere Ton klingt.</li>
-        <li><strong>Slide</strong> <code>5/7</code> und <code>7&#92;5</code>: Der Finger rutscht auf der Saite zum nächsten Bund, hinauf oder hinunter.</li>
+        <li><strong>Slide</strong> <code>5/7</code> und <code>7&#92;5</code>: Der Finger rutscht auf der Saite zur nächsten Zahl, hinauf oder hinunter.</li>
         <li><strong>Bending</strong> <code>7b8</code>: Du ziehst die Saite zur Seite, bis der Ton steigt.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Der Greiffinger bewegt die Saite leicht, der Ton bebt.</li>
       </ul>
@@ -137,7 +137,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Stacked numbers:</strong> You pluck all the notes at the same time.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: You pluck only the first note. For the second, a fretting finger strikes the string.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: You pull the finger off, and the lower note sounds.</li>
-        <li><strong>Slide</strong> <code>5/7</code> and <code>7&#92;5</code>: The finger slides along the string to the next fret, up or down.</li>
+        <li><strong>Slide</strong> <code>5/7</code> and <code>7&#92;5</code>: The finger slides along the string to the next number, up or down.</li>
         <li><strong>Bend</strong> <code>7b8</code>: You push the string sideways until the pitch rises.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: The fretting finger moves the string slightly, and the note wavers.</li>
       </ul>
@@ -186,7 +186,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Chiffres superposés :</strong> Toutes les notes se jouent en même temps.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code> : Tu ne joues que la première note. Pour la seconde, un doigt de la main du manche frappe la corde.</li>
         <li><strong>Pull-off</strong> <code>7p5</code> : Tu retires le doigt, et la note plus grave sonne.</li>
-        <li><strong>Slide</strong> <code>5/7</code> et <code>7&#92;5</code> : Le doigt glisse sur la corde jusqu’à la case suivante, vers le haut ou vers le bas.</li>
+        <li><strong>Slide</strong> <code>5/7</code> et <code>7&#92;5</code> : Le doigt glisse sur la corde jusqu’au chiffre suivant, vers le haut ou vers le bas.</li>
         <li><strong>Bend</strong> <code>7b8</code> : Tu pousses la corde sur le côté jusqu’à ce que la note monte.</li>
         <li><strong>Vibrato</strong> <code>7~</code> : Le doigt qui appuie bouge légèrement la corde, la note ondule.</li>
       </ul>
@@ -235,7 +235,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Números superpuestos:</strong> Todas las notas se tocan a la vez.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Solo pulsas la primera nota. Para la segunda, un dedo de la mano del mástil golpea la cuerda.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Retiras el dedo y suena la nota más grave.</li>
-        <li><strong>Slide</strong> <code>5/7</code> y <code>7&#92;5</code>: El dedo se desliza por la cuerda hasta el siguiente traste, hacia arriba o hacia abajo.</li>
+        <li><strong>Slide</strong> <code>5/7</code> y <code>7&#92;5</code>: El dedo se desliza por la cuerda hasta el número siguiente, hacia arriba o hacia abajo.</li>
         <li><strong>Bend</strong> <code>7b8</code>: Empujas la cuerda hacia un lado hasta que la nota sube.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: El dedo que pisa mueve ligeramente la cuerda y la nota ondula.</li>
       </ul>
@@ -284,7 +284,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Numeri sovrapposti:</strong> Tutte le note si suonano insieme.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Pizzichi solo la prima nota. Per la seconda, un dito della mano sul manico batte sulla corda.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Togli il dito e suona la nota più grave.</li>
-        <li><strong>Slide</strong> <code>5/7</code> e <code>7&#92;5</code>: Il dito scivola sulla corda fino al tasto successivo, verso l’alto o verso il basso.</li>
+        <li><strong>Slide</strong> <code>5/7</code> e <code>7&#92;5</code>: Il dito scivola sulla corda fino al numero successivo, verso l’alto o verso il basso.</li>
         <li><strong>Bend</strong> <code>7b8</code>: Spingi la corda di lato finché la nota sale.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Il dito che preme muove leggermente la corda e la nota oscilla.</li>
       </ul>
@@ -333,7 +333,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Cijfers boven elkaar:</strong> Je slaat alle tonen tegelijkertijd aan.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Je slaat alleen de eerste toon aan. Voor de tweede hamert een vinger op de hals op de snaar.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Je trekt de vinger weg en de lagere toon klinkt.</li>
-        <li><strong>Slide</strong> <code>5/7</code> en <code>7&#92;5</code>: De vinger glijdt over de snaar naar de volgende fret, omhoog of omlaag.</li>
+        <li><strong>Slide</strong> <code>5/7</code> en <code>7&#92;5</code>: De vinger glijdt over de snaar naar het volgende cijfer, omhoog of omlaag.</li>
         <li><strong>Bend</strong> <code>7b8</code>: Je drukt de snaar opzij totdat de toonhoogte stijgt.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: De vinger op de toets beweegt de snaar lichtjes en de toon trilt.</li>
       </ul>
@@ -382,7 +382,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Tal oven på hinanden:</strong> Alle toner slås an samtidig.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår kun an den første tone. For den anden slår en gribefinger ned på strengen.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Du trækker fingeren af, og den dybere tone klinger.</li>
-        <li><strong>Slide</strong> <code>5/7</code> og <code>7&#92;5</code>: Fingeren glider langs strengen til næste bånd, op eller ned.</li>
+        <li><strong>Slide</strong> <code>5/7</code> og <code>7&#92;5</code>: Fingeren glider langs strengen til næste tal, op eller ned.</li>
         <li><strong>Bending</strong> <code>7b8</code>: Du trækker strengen til siden til tonen stiger.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Gribefingeren bevæger strengen let, så tonen dirrer.</li>
       </ul>
@@ -431,7 +431,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Tall oppå hverandre:</strong> Alle toner slås an samtidig.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår bare an den første tonen. For den andre slår en grepsfinger ned på strengen.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Du trekker fingeren av, og den dypere tonen klinger.</li>
-        <li><strong>Slide</strong> <code>5/7</code> og <code>7&#92;5</code>: Fingeren glir langs strengen til neste bånd, opp eller ned.</li>
+        <li><strong>Slide</strong> <code>5/7</code> og <code>7&#92;5</code>: Fingeren glir langs strengen til neste tall, opp eller ned.</li>
         <li><strong>Bending</strong> <code>7b8</code>: Du drar strengen til siden til tonen stiger.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Grepsfingeren beveger strengen lett, så tonen dirrer.</li>
       </ul>
@@ -480,7 +480,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Liczby jedna nad drugą:</strong> Wszystkie dźwięki grasz jednocześnie.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Uderzasz tylko pierwszy dźwięk. Drugi powstaje, gdy palec na gryfie uderza w strunę.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Odrywasz palec i brzmi niższy dźwięk.</li>
-        <li><strong>Slide</strong> <code>5/7</code> i <code>7&#92;5</code>: Palec ślizga się po strunie do następnego progu, w górę albo w dół.</li>
+        <li><strong>Slide</strong> <code>5/7</code> i <code>7&#92;5</code>: Palec ślizga się po strunie do następnej liczby, w górę albo w dół.</li>
         <li><strong>Bend</strong> <code>7b8</code>: Podciągasz strunę w bok, aż dźwięk się podniesie.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Palec na gryfie lekko porusza struną i dźwięk faluje.</li>
       </ul>
@@ -529,7 +529,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Čísla nad sebou:</strong> Všechny tóny zahraješ současně.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Brnkneš jen první tón. Druhý zazní, když prst levé ruky udeří na strunu.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Odtáhneš prst a zazní nižší tón.</li>
-        <li><strong>Slide</strong> <code>5/7</code> a <code>7&#92;5</code>: Prst klouže po struně na další pražec, nahoru nebo dolů.</li>
+        <li><strong>Slide</strong> <code>5/7</code> a <code>7&#92;5</code>: Prst klouže po struně na další číslo, nahoru nebo dolů.</li>
         <li><strong>Bending</strong> <code>7b8</code>: Vytahuješ strunu do strany, dokud tón nestoupne.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Prst levé ruky strunou lehce pohybuje, tón se chvěje.</li>
       </ul>
@@ -578,7 +578,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Üst üste sayılar:</strong> Bütün sesler aynı anda çalınır.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Yalnızca ilk sesi çalarsın. İkincisi için saptaki elin bir parmağı tele vurur.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Parmağını çekip kaldırırsın ve daha pes ses tınlar.</li>
-        <li><strong>Slide</strong> <code>5/7</code> ve <code>7&#92;5</code>: Parmak tel üzerinde sonraki perdeye kayar, yukarı ya da aşağı.</li>
+        <li><strong>Slide</strong> <code>5/7</code> ve <code>7&#92;5</code>: Parmak tel üzerinde sonraki sayıya kayar, yukarı ya da aşağı.</li>
         <li><strong>Bend</strong> <code>7b8</code>: Ses tizleşene kadar teli yana doğru itersin.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Basan parmak teli hafifçe oynatır, ses dalgalanır.</li>
       </ul>
@@ -627,7 +627,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Цифри одна над одною:</strong> Усі звуки граються одночасно.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Ти щипаєш лише перший звук. Для другого палець на грифі вдаряє по струні.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Ти зриваєш палець, і звучить нижчий звук.</li>
-        <li><strong>Slide</strong> <code>5/7</code> і <code>7&#92;5</code>: Палець ковзає струною до наступного ладу, вгору або вниз.</li>
+        <li><strong>Slide</strong> <code>5/7</code> і <code>7&#92;5</code>: Палець ковзає струною до наступної цифри, вгору або вниз.</li>
         <li><strong>Бенд</strong> <code>7b8</code>: Ти відтягуєш струну вбік, доки звук не стане вищим.</li>
         <li><strong>Вібрато</strong> <code>7~</code>: Палець на грифі злегка рухає струну, і звук коливається.</li>
       </ul>
@@ -676,7 +676,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>اوپر تلے اعداد:</strong> سب سُر ایک ساتھ بجائے جاتے ہیں۔</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: آپ صرف پہلا سُر چھیڑتے ہیں۔ دوسرے کے لیے گردن والے ہاتھ کی انگلی تار پر ضرب لگاتی ہے۔</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: آپ انگلی کھینچ کر ہٹاتے ہیں تو نیچا سُر بجتا ہے۔</li>
-        <li><strong>Slide</strong> <code>5/7</code> اور <code>7&#92;5</code>: انگلی تار پر پھسل کر اگلے فریٹ تک جاتی ہے، اوپر یا نیچے۔</li>
+        <li><strong>Slide</strong> <code>5/7</code> اور <code>7&#92;5</code>: انگلی تار پر پھسل کر اگلے عدد تک جاتی ہے، اوپر یا نیچے۔</li>
         <li><strong>Bend</strong> <code>7b8</code>: آپ تار کو ایک طرف دھکیلتے ہیں یہاں تک کہ سُر اونچا ہو جائے۔</li>
         <li><strong>وائبریٹو</strong> <code>7~</code>: دبانے والی انگلی تار کو ہلکا سا ہلاتی ہے اور سُر لہراتا ہے۔</li>
       </ul>
@@ -725,7 +725,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>أرقام فوق بعضها:</strong> تُعزف كل النغمات في وقت واحد.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: تنقر النغمة الأولى فقط. وللثانية يطرق إصبع من اليد التي على الرقبة الوتر.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: تسحب الإصبع عن الوتر فترنّ النغمة الأغلظ.</li>
-        <li><strong>Slide</strong> <code>5/7</code> و <code>7&#92;5</code>: ينزلق الإصبع على الوتر إلى الحاجز التالي، صعودًا أو هبوطًا.</li>
+        <li><strong>Slide</strong> <code>5/7</code> و <code>7&#92;5</code>: ينزلق الإصبع على الوتر إلى الرقم التالي، صعودًا أو هبوطًا.</li>
         <li><strong>Bend</strong> <code>7b8</code>: تدفع الوتر جانبًا حتى ترتفع النغمة.</li>
         <li><strong>فيبراتو</strong> <code>7~</code>: يحرّك الإصبع الضاغط الوتر قليلًا فتتموّج النغمة.</li>
       </ul>
@@ -774,7 +774,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Siffror ovanpå varandra:</strong> Alla toner slås an samtidigt.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Du slår bara an den första tonen. För den andra slår ett greppfinger ner på strängen.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Du drar av fingret, och den lägre tonen klingar.</li>
-        <li><strong>Slide</strong> <code>5/7</code> och <code>7&#92;5</code>: Fingret glider på strängen till nästa band, uppåt eller nedåt.</li>
+        <li><strong>Slide</strong> <code>5/7</code> och <code>7&#92;5</code>: Fingret glider på strängen till nästa siffra, uppåt eller nedåt.</li>
         <li><strong>Bending</strong> <code>7b8</code>: Du drar strängen åt sidan tills tonen stiger.</li>
         <li><strong>Vibrato</strong> <code>7~</code>: Greppfingret rör strängen lite fram och tillbaka, så att tonen darrar.</li>
       </ul>
@@ -823,7 +823,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Αριθμοί ο ένας πάνω από τον άλλο:</strong> Παίζεις όλες τις νότες μαζί.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Χτυπάς με την πένα μόνο την πρώτη νότα. Για τη δεύτερη πέφτει στη χορδή ένα δάχτυλο του αριστερού χεριού.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Τραβάς το δάχτυλο από τη χορδή και ηχεί η χαμηλότερη νότα.</li>
-        <li><strong>Slide</strong> <code>5/7</code> και <code>7&#92;5</code>: Το δάχτυλο γλιστρά πάνω στη χορδή ως το επόμενο τάστο, προς τα πάνω ή προς τα κάτω.</li>
+        <li><strong>Slide</strong> <code>5/7</code> και <code>7&#92;5</code>: Το δάχτυλο γλιστρά πάνω στη χορδή ως τον επόμενο αριθμό, προς τα πάνω ή προς τα κάτω.</li>
         <li><strong>Bend</strong> <code>7b8</code>: Σπρώχνεις τη χορδή στο πλάι, μέχρι να ανέβει το ύψος.</li>
         <li><strong>Βιμπράτο</strong> <code>7~</code>: Το δάχτυλο κουνά ελαφρά τη χορδή και η νότα κυματίζει.</li>
       </ul>
@@ -872,7 +872,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Luvut päällekkäin:</strong> Näppäät kaikki sävelet yhtä aikaa.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: Näppäät vain ensimmäisen sävelen. Toinen syntyy, kun otekäden sormi iskee kielelle.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: Vedät sormen pois, ja alempi sävel soi.</li>
-        <li><strong>Slide</strong> <code>5/7</code> ja <code>7&#92;5</code>: Sormi liukuu kieltä pitkin seuraavalle nauhalle, ylös tai alas.</li>
+        <li><strong>Slide</strong> <code>5/7</code> ja <code>7&#92;5</code>: Sormi liukuu kieltä pitkin seuraavaan numeroon, ylös tai alas.</li>
         <li><strong>Venytys (bend)</strong> <code>7b8</code>: Työnnät kieltä sivulle, kunnes sävel nousee.</li>
         <li><strong>Vibrato</strong> <code>7 </code>: Otekäden sormi liikuttaa kieltä kevyesti, ja sävel värisee.</li>
       </ul>
@@ -921,7 +921,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Números um sobre o outro:</strong> você toca todas as notas ao mesmo tempo.</li>
         <li><strong>Hammer-on</strong> <code>5h7</code>: você toca só a primeira nota. Para a segunda, um dedo da mão do braço bate na corda.</li>
         <li><strong>Pull-off</strong> <code>7p5</code>: você puxa o dedo da corda, e a nota mais grave soa.</li>
-        <li><strong>Slide</strong> <code>5/7</code> e <code>7&#92;5</code>: o dedo desliza pela corda até a próxima casa, para cima ou para baixo.</li>
+        <li><strong>Slide</strong> <code>5/7</code> e <code>7&#92;5</code>: o dedo desliza pela corda até o próximo número, para cima ou para baixo.</li>
         <li><strong>Bend</strong> <code>7b8</code>: você empurra a corda para o lado até a nota subir.</li>
         <li><strong>Vibrato</strong> <code>7 </code>: o dedo que pressiona balança um pouco a corda, e a nota ondula.</li>
       </ul>
@@ -970,7 +970,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>縦に重なった数字：</strong>すべての音を同時に弾きます。</li>
         <li><strong>ハンマリング・オン</strong><code>5h7</code>：弾くのは最初の音だけです。2つ目の音は、押さえるほうの指で弦を叩いて鳴らします。</li>
         <li><strong>プリング・オフ</strong><code>7p5</code>：指を弦から離し、低いほうの音を鳴らします。</li>
-        <li><strong>スライド</strong><code>5/7</code>と<code>7&#92;5</code>：指を弦の上で、次のフレットまで上か下へ滑らせます。</li>
+        <li><strong>スライド</strong><code>5/7</code>と<code>7&#92;5</code>：指を弦の上で、次の数字まで上か下へ滑らせます。</li>
         <li><strong>チョーキング（ベンド）</strong><code>7b8</code>：弦を横に押して、音を高くします。</li>
         <li><strong>ヴィブラート</strong><code>7~</code>：押さえている指で弦を軽く動かし、音を揺らします。</li>
       </ul>
@@ -1019,7 +1019,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>위아래로 쌓인 숫자:</strong> 모든 음을 동시에 쳐요.</li>
         <li><strong>해머링 온</strong> <code>5h7</code>: 첫 음만 쳐요. 둘째 음은 왼손 손가락으로 줄을 때려서 내요.</li>
         <li><strong>풀링 오프</strong> <code>7p5</code>: 손가락을 떼면서 당기면 낮은 음이 울려요.</li>
-        <li><strong>슬라이드</strong> <code>5/7</code>, <code>7&#92;5</code>: 손가락이 줄 위에서 다음 프렛으로 위나 아래로 미끄러져요.</li>
+        <li><strong>슬라이드</strong> <code>5/7</code>, <code>7&#92;5</code>: 손가락이 줄 위에서 다음 숫자로 위나 아래로 미끄러져요.</li>
         <li><strong>벤딩</strong> <code>7b8</code>: 음이 올라갈 때까지 줄을 옆으로 밀어요.</li>
         <li><strong>비브라토</strong> <code>7~</code>: 왼손 손가락이 줄을 살짝 흔들어서 음이 떨려요.</li>
       </ul>
@@ -1068,7 +1068,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-symbols", {
         <li><strong>Számok egymás fölött:</strong> minden hangot egyszerre pengetsz meg.</li>
         <li><strong>Ráütés (hammer-on)</strong> <code>5h7</code>: csak az első hangot pengeted meg. A másodikhoz egy fogó ujj rácsap a húrra.</li>
         <li><strong>Visszapengetés (pull-off)</strong> <code>7p5</code>: elhúzod az ujjad, és a mélyebb hang szól.</li>
-        <li><strong>Csúszás (slide)</strong> <code>5/7</code> és <code>7&#92;5</code>: az ujj a húron a következő bundra csúszik, felfelé vagy lefelé.</li>
+        <li><strong>Csúszás (slide)</strong> <code>5/7</code> és <code>7&#92;5</code>: az ujj a húron a következő számra csúszik, felfelé vagy lefelé.</li>
         <li><strong>Nyújtás (bend)</strong> <code>7b8</code>: oldalra húzod a húrt, amíg a hang meg nem emelkedik.</li>
         <li><strong>Vibrató</strong> <code>7~</code>: a fogó ujj enyhén mozgatja a húrt, a hang remeg.</li>
       </ul>

@@ -103,7 +103,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "notation", {
       <ul class="article-steps-list">
         <li><strong>Tonart bestimmen:</strong> Lies die Tonart aus den Vorzeichen ab. Dieselbe Vorzeichnung kann für Dur oder Moll stehen.</li>
         <li><strong>Tonleiter erkennen:</strong> Die Halbtonschritte verraten den Typ.</li>
-        <li><strong>Taktart lesen:</strong> Jede Klammer markiert einen Schlag. So erkennst du etwa zwei halbe Schläge im 2/2-Takt (alla breve) und vier Viertelschläge im 4/4-Takt.</li>
+        <li><strong>Taktart lesen:</strong> Jede Klammer markiert einen Schlag. So erkennst du etwa zwei Halbe im 2/2-Takt (alla breve) und vier Viertel im 4/4-Takt.</li>
         <li><strong>Symbole &amp; Spielanweisungen:</strong> Dynamik, Tempo, Artikulation, Verzierungen und Ablaufzeichen wie <strong>Segno</strong> und <strong>Coda</strong>. Zum Nachschlagen gibt es im Wissens-Hub <strong>Vortragszeichen &amp; Symbole</strong> mit Hörbeispielen.</li>
         <li><strong>Tabulatur:</strong> Lies Zahlen und Akkorde für Gitarre und Bass, setze Griffe und schreibe Phrasen nach Gehör auf. Dazu gibt es eigene Anleitungen.</li>
       </ul>

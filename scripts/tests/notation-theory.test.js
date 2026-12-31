@@ -40,6 +40,15 @@ module.exports = t => {
     assert.deepEqual([...seen].sort(), ["alto", "bass", "tenor", "treble"]);
   });
 
+  t.test("Lage im Lösungstext: auf und neben einer Hilfslinie sind zwei verschiedene Angaben", ctx => {
+    ctx.resetAppState();
+    const at = step => sb.getNotationLedgerDescription(step);
+    assert.deepEqual([-1, -2, -3, -4, -5].map(at),
+      ["Unter der 1. Linie", "1. Hilfslinie unten", "Unter der 1. Hilfslinie", "2. Hilfslinie unten", "Unter der 2. Hilfslinie"]);
+    assert.deepEqual([9, 10, 11, 12, 13].map(at),
+      ["Über der 5. Linie", "1. Hilfslinie oben", "Über der 1. Hilfslinie", "2. Hilfslinie oben", "Über der 2. Hilfslinie"]);
+  });
+
   t.test("Vorzeichnung: alle Dur-/Mollpaare, beide Sechser-Schreibweisen und vier Schlüssel", ctx => {
     const state = ctx.resetAppState();
     const signatures = ["none", "G", "D", "A", "E", "B", "F#", "F", "Bb", "Eb", "Ab", "Db", "Gb"];

@@ -58,7 +58,7 @@ const TAB_SYMBOL_CATALOG = Object.freeze({
     level: 1, web: ["5/7 7\\5"], hint: "pair",
     beats: [tabSymbolBeat(5, "/"), tabSymbolBeat(7, "", { space: 0.8 }), tabSymbolBeat(7, "\\"), tabSymbolBeat(5)],
     name: () => tr("Slide", "Slide"),
-    meaning: () => tr("Finger rutscht zum nächsten Bund", "Finger slides to the next fret"),
+    meaning: () => tr("Finger rutscht zur nächsten Zahl", "Finger slides to the next number"),
     look: () => tr("Schrägstrich zwischen 5 und 7, dann zwischen 7 und 5", "A slanted line between 5 and 7, then between 7 and 5")
   },
   bend: {

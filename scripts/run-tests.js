@@ -3051,9 +3051,18 @@ runTest("Metronom (metronome.js): Beat-Zyklus, Tempo-Bezeichnungen & Tap-Tempo-G
     assert.ok(sb.getMetronomeTempoMarking(80).startsWith("Andante"));
     assert.ok(sb.getMetronomeTempoMarking(100).startsWith("Moderato"));
     assert.ok(sb.getMetronomeTempoMarking(120).startsWith("Allegretto"));
-    assert.ok(sb.getMetronomeTempoMarking(150).startsWith("Allegro"));
-    assert.ok(sb.getMetronomeTempoMarking(180).startsWith("Vivace"));
+    assert.ok(sb.getMetronomeTempoMarking(140).startsWith("Allegro ("));
+    assert.ok(sb.getMetronomeTempoMarking(160).startsWith("Vivace"));
     assert.ok(sb.getMetronomeTempoMarking(210).startsWith("Presto"));
+    // Metronom und Tempo-Karten nennen dasselbe Tempo: Jeder Wert liegt im BPM-Bereich der Karte oder in einer Lücke
+    const cards = getLex("NOTATION_TERMS_CATALOG").filter(e => /^\d+–\d+\sBPM$/.test(e.bpmHint || ""))
+      .map(e => ({ name: e.term.split(" ")[0], range: e.bpmHint.match(/\d+/g).map(Number) }));
+    assert.equal(cards.length, 8);
+    for (let bpm = 40; bpm <= 200; bpm++) {
+      const fitting = cards.filter(c => bpm >= c.range[0] && bpm <= c.range[1]).map(c => c.name);
+      const name = sb.getMetronomeTempoMarking(bpm).split(" ")[0];
+      assert.ok(fitting.length === 0 || fitting.includes(name), `${bpm} BPM: Metronom ${name}, Karte ${fitting.join("/")}`);
+    }
   } finally {
     st.profile.language = prevLang;
   }

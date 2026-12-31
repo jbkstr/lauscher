@@ -57,7 +57,7 @@ registerRenderers("rhythm", {
         <li><strong>Viertelnoten:</strong> Genau 1 Ton pro Grundschlag (<em>1 – 2 – 3 – 4</em>).</li>
         <li><strong>Achtelnoten:</strong> 2 gleichmäßige Töne pro Schlag (<em>1-und – 2-und</em>).</li>
         <li><strong>Triolen:</strong> 3 gleichmäßige Töne in derselben Zeit (<em>1-er-lei – 2-er-lei</em>).</li>
-        <li><strong>Sechzehntelnoten:</strong> 4 schnelle Töne pro Schlag (<em>1-e-und-e</em>) – der Motor für Funk und Rap-Hi-Hats.</li>
+        <li><strong>Sechzehntelnoten:</strong> 4 schnelle Töne pro Schlag (<em>1 e + a</em>) – der Motor für Funk und Rap-Hi-Hats.</li>
       </ul>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Viertel (1x)</button>

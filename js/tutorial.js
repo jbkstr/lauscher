@@ -303,7 +303,7 @@ const TUTORIAL_GROUP_META = Object.freeze({
       "Read the leftmost chord on the staff from bottom to top and pick the matching tile."
     ),
     listen: tr(
-      "Schau auf den markierten Akkord links – Grundton, Terz und Klangfarbe bestimmen die Antwort.",
+      "Schau auf den markierten Akkord links – Grundton, Terz und die übrigen Töne bestimmen die Antwort.",
       "Inspect the highlighted chord on the left — root, third, and intervals determine the answer."
     ),
     answerPrompt: (lbl) => tf(
