@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-017eaf3e1c6c";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-7660e700cf95";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -182,7 +182,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=b972d2cd14d9",
+  "./index.html": "./index.html?h=d25742b85620",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
@@ -213,8 +213,8 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=fb4902214628",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=01949fdb91e3",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=c96c4775c355",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=507cfd9e28c3",
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=68a1f6067bdd",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
@@ -234,7 +234,7 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
-  "./js/navigation.js": "./js/navigation.js?h=f00b7c172ad0",
+  "./js/navigation.js": "./js/navigation.js?h=353f616fd74b",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=7af572f298c0",
@@ -333,7 +333,7 @@ const PRECACHE_KEYS = {
   "./js/homework.js": "./js/homework.js?h=8b142b7dcbe7",
   "./js/lesson-card.js": "./js/lesson-card.js?h=04b1b0ab1c99",
   "./js/web-move.js": "./js/web-move.js?h=3466889829d0",
-  "./js/app-install.js": "./js/app-install.js?h=1db34f8b99c3",
+  "./js/app-install.js": "./js/app-install.js?h=df8fa4ac5d35",
   "./js/explorer.js": "./js/explorer.js?h=1f9f3970232f",
   "./js/settings-share.js": "./js/settings-share.js?h=5f293575d098",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=d79c33b24e83",
@@ -451,8 +451,8 @@ const RUNTIME_KEY_BY_HREF = new Map(
   Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
 );
 
-// Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
-const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html"].map((url) => new URL(url, self.location).href));
+// Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html"].map((url) => new URL(url, self.location).href));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL("./android/", self.location).href;
 

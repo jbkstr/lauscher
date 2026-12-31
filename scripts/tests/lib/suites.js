@@ -185,6 +185,10 @@ const SUITES = {
     title: "Web-Version als App: Frage nach dem Üben, Anleitung je Browser, Eintrag im Über",
     files: ["js/app-install.js"]
   },
+  "teachers-page": {
+    title: "Seite für Lehrkräfte: fertige Links, QR-Codes, Bilder und Auslieferung",
+    files: ["teachers.html", "teachers-page/*", "scripts/build-teachers-page.js", "js/homework.js", "js/explorer.js"]
+  },
   "settings-share": {
     title: "Einstellungen teilen, übernehmen & Link einfügen",
     files: ["js/settings-share.js", "js/homework.js", "js/onboarding.js", "js/explorer.js"]

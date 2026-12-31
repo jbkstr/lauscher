@@ -16403,6 +16403,14 @@ registerColocatedStatic({
     ko: "앱 사용법을 쉽게 알려 드려요",
     hu: "Az app használata egyszerűen"
   },
+  "about.linkTeachers": {
+    de: "Für Lehrkräfte",
+    en: "For teachers"
+  },
+  "about.linkTeachersSub": {
+    de: "Fertige Hausaufgaben und Datenschutz in Kürze",
+    en: "Ready-made homework and privacy at a glance"
+  },
   "about.linkWhatsNew": {
     de: "Was ist neu?",
     en: "What’s New",

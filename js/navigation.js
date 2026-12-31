@@ -877,6 +877,10 @@ function handleAboutAction(action) {
     openAppInstallGuide();
     return;
   }
+  if (action === "teachers") {
+    openTeachersPage();
+    return;
+  }
   if (action === "get-app") {
     openAndroidAppPage();
     return;
@@ -1186,6 +1190,22 @@ function openSupportPage() {
     value: LAUSCHER_SUPPORT_URL,
     kind: "link"
   });
+}
+
+/** Eigene Seite auf lauscher.app in einem neuen Tab öffnen */
+function openLauscherSitePage(path) {
+  const a = document.createElement("a");
+  a.href = `${LAUSCHER_WEB_URL}${path}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+  document.body?.appendChild?.(a);
+  a.click?.();
+  a.remove?.();
+}
+
+/** Seite für Lehrkräfte (teachers.html). Es gibt sie auf Deutsch und Englisch. */
+function openTeachersPage() {
+  openLauscherSitePage(getAppLanguage() === "de" ? "lehrkraefte" : "teachers");
 }
 
 function openWebVersionPage() {

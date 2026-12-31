@@ -34,7 +34,10 @@ LEGAL_PAGES = ("imprint.html", "privacy.html", "terms.html", "licenses.html")
 # aktuell, und ohne Netz gäbe es dort ohnehin nichts zu laden. /android leitet .github/cloudflare/_redirects auf die Datei.
 ANDROID_PAGE = "android.html"
 ANDROID_PAGE_DIR = "android-page"
-ONLINE_PAGES = ("./android", "./android.html")
+# Seite für Lehrkräfte (/lehrkraefte und /teachers): ebenso
+TEACHERS_PAGE = "teachers.html"
+TEACHERS_PAGE_DIR = "teachers-page"
+ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html")
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
@@ -52,10 +55,12 @@ def read_version_tag(root: Path) -> str:
 
 def collect_online_only_assets(root: Path) -> list[str]:
     """Dateien, die online gehen, aber nicht in die Caches des Service Workers gehören."""
-    if not (root / ANDROID_PAGE).is_file():
-        return []
-    files = sorted(f for f in (root / ANDROID_PAGE_DIR).iterdir() if f.suffix.lower() in {".webp", ".js"})
-    return [ANDROID_PAGE, *(f.relative_to(root).as_posix() for f in files)]
+    rels: list[str] = []
+    for page, folder in ((ANDROID_PAGE, ANDROID_PAGE_DIR), (TEACHERS_PAGE, TEACHERS_PAGE_DIR)):
+        if (root / page).is_file():
+            files = sorted(f for f in (root / folder).iterdir() if f.suffix.lower() in {".webp", ".svg", ".js"})
+            rels += [page, *(f.relative_to(root).as_posix() for f in files)]
+    return rels
 
 
 def collect_assets(root: Path) -> list[str]:
@@ -188,7 +193,7 @@ const RUNTIME_KEY_BY_HREF = new Map(
   Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
 );
 
-// Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
+// Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
 const ONLINE_PAGE_HREFS = new Set(__ONLINE_PAGES__.map((url) => new URL(url, self.location).href));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL(__DOWNLOADS__, self.location).href;
