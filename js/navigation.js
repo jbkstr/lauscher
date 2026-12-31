@@ -3250,6 +3250,7 @@ function switchView(targetView, options = {}) {
     if (prevView !== "exercise" && !options.fromHistory && typeof resetExerciseStreakState === "function") {
       resetExerciseStreakState(null);
       state.answerSelection = null;
+      if (!options.startsFocusDrill) endFocusDrillPairs();
     }
     if (state.exam?.active && !options.skipExamLoad) {
       loadCurrentExamQuestion();

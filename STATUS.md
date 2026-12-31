@@ -14,10 +14,10 @@
 | 31.12.2026 | Codex | Pride-Theme „Tutti Frutti“ neben Metal frei wählbar, mit hellen und dunklen Farben in allen 21 Sprachen. | [#242](https://github.com/jbkstr/lauscher/pull/242) |
 | 31.12.2026 | Gemini | Kachel „Was ist neu?“ im Über-Fenster (`js/whats-new.js`, Lazy-Modul): letzte 5 Releases vereinfacht auf DE & EN, UI in allen 21 Sprachen, im Release-Ablauf und Projekt-Check abgesichert. | [241](https://github.com/jbkstr/lauscher/pull/241) |
 | 30.12.2026 | Gemini | Release 0.69.0-beta (Build 88) mit allem seit Build 87, Android-Projekt abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.69.0-beta) |
-| 30.12.2026 | Claude 1 | Aus Firefox auf Android installiert: Status- und Navigationsleiste folgen dem Theme statt immer hell zu bleiben (Manifest in Theme-Farben, `js/app-install.js`), nach einem Wechsel ab dem zweiten Öffnen. Das App-Icon bleibt auch beim erneuten Hinzufügen erhalten. | [239](https://github.com/jbkstr/lauscher/pull/239) |
 
 ## Gerade in Arbeit
 
+- **„Gerade knifflig“ in zwei Teilen** (Claude 1, Zweig `claude/project-thread-tew6qy`): Die ersten vier Aufgaben zeigen nur das verwechselte Paar, danach vier aus der ganzen Stufe. Code, Tests und Texte auf DE und EN sind fertig. Es fehlen die Freigabe für den Pull Request und die 19 weiteren Sprachen (zwei neue Texte).
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

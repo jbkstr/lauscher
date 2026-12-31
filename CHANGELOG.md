@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.
 
 **Improved**
+- “Tricky right now” starts with the direct comparison: in the listening exercises where you can choose your answers, the first four tasks offer only the two sounds you mixed up. The other four bring back every answer of the level, with your pair still coming up more often. The first part doesn’t count toward “Mastered”.
 - Your first visit to lauscher.app in Chrome is much faster: the language list appears right away instead of after a long wait, and you can choose while the rest is still loading.
 
 ## 0.69.0-beta (Build 88) – 2026-12-30
