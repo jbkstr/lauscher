@@ -1711,7 +1711,6 @@
 .welcome-choice-card .welcome-scene {
   --art-main: var(--sage);
   --art-accent: var(--peach);
-  --art-third: var(--lilac);
   flex: none;
   display: flex;
   align-items: center;
@@ -1721,24 +1720,6 @@
   border-radius: var(--radius-sm);
   background-color: var(--sage-soft);
   color: var(--raccoon-dark);
-}
-
-.welcome-choice-card .welcome-scene:is([data-welcome-art="child"], [data-welcome-art="first-year"]) {
-  --art-main: var(--peach);
-  --art-accent: var(--sage);
-  background-color: var(--peach-soft);
-}
-
-.welcome-choice-card .welcome-scene:is([data-welcome-art="known"], [data-welcome-art="choir-fit"], [data-welcome-art="reading-tabs"]) {
-  --art-main: var(--lilac);
-  --art-third: var(--sage);
-  background-color: var(--lilac-soft);
-}
-
-/* „new“: Notenkopf in Pfirsich, Blätter in Salbei */
-.welcome-choice-card .welcome-scene[data-welcome-art="new"] {
-  --art-main: var(--peach);
-  --art-accent: var(--sage);
 }
 
 .welcome-picture-card {
@@ -1927,10 +1908,6 @@
 
 :is(.welcome-sound-art, .welcome-scene) .art-faint {
   stroke-opacity: 0.35;
-}
-
-.welcome-scene .art-third {
-  fill: var(--art-third);
 }
 
 :is(.welcome-sound-art, .welcome-scene) .art-ink {

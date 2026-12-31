@@ -21,13 +21,13 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1203–1959` SOLFÈGE KLAVIATUR (H bis D)
 - `L1960–2012` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
 
-## `css/modals-onboarding.css` (2440 Zeilen)
+## `css/modals-onboarding.css` (2417 Zeilen)
 
 - `L2–98` MODALS & DIALOGE
 - `L99–1081` LAUTSTÄRKE & MIXER (#mixerBackdrop) & GEMEINSAME MASTER-LAUTSTÄRKE
 - `L1082–1245` STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
-- `L1246–2244` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
-- `L2245–2440` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
+- `L1246–2221` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
+- `L2222–2417` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
 ## `css/rhythm-home-exams.css` (6479 Zeilen)
 
@@ -138,7 +138,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (981 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L968)
 - **`js/whats-new.js`** (150 Z.): `LAUSCHER_WHATS_NEW_MAX_RELEASES` (L17), `LAUSCHER_WHATS_NEW_RELEASES` (L19), `formatWhatsNewDate` (L106), `getWhatsNewData` (L131)
-- **`js/welcome-blocks.js`** (145 Z.): `WELCOME_BLOCK_SOUNDS` (L13), `WELCOME_ART` (L34), `renderWelcomeArt` (L77), `markPlayingWelcomeBlock` (L86), `stopWelcomeBlocks` (L92), `playWelcomeBlockStep` (L99), `playWelcomeBlock` (L115)
+- **`js/welcome-blocks.js`** (143 Z.): `WELCOME_BLOCK_SOUNDS` (L13), `WELCOME_ART` (L34), `renderWelcomeArt` (L75), `markPlayingWelcomeBlock` (L84), `stopWelcomeBlocks` (L90), `playWelcomeBlockStep` (L97), `playWelcomeBlock` (L113)
 - **`js/music-utils.js`** (279 Z.): `normalizePitchClass` (L20), `midiToFreq` (L26), `freqToMidi` (L31), `midiToNote` (L38), `noteToMidi` (L49), `pickRootLetter` (L167), `pickRootLetterForTones` (L176)
 - **`js/themes-mascot.js`** (1861 Z.): `loadMascotBundle` (L98), `loadMascotMetalBundle` (L130), `loadMascotMetalHdBundle` (L181), `loadMascotHdBundle` (L210), `pickNextMascotVariantIndex` (L264), `startMascotAmbientRotation` (L427), `renderSplashMascotInto` (L468)
 - **`js/hearing-comparison-plan.js`** (107 Z.): `isHearingComparisonTopic` (L33), `getHearingComparisonTopicSpec` (L37), `isHearingComparisonVariant` (L41), `isHearingComparisonPlan` (L46), `createHearingComparisonPlan` (L58), `getHearingComparisonTask` (L74), `evaluateHearingComparison` (L98)
