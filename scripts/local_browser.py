@@ -1,6 +1,7 @@
 """Lokaler Browser mit temporärem Profil für Browserprüfungen und Audio-Audit: Chrome, auf Wunsch Firefox oder WebKit."""
 import importlib.util
 import json
+import os
 import subprocess
 import tempfile
 import time
@@ -102,6 +103,8 @@ def browser(chrome=None, *, warnings=False, a11y=False, engine='chrome', delay=0
         raise FileNotFoundError(f"Chrome nicht gefunden: {chrome}")
     # Element.computedName/computedRole: Namen und Rollen, wie Chrome sie an Bildschirmleser gibt
     flags = ['--enable-blink-features=ComputedAccessibilityInfo'] if a11y else []
+    if getattr(os, 'geteuid', lambda: 1)() == 0:
+        flags.append('--no-sandbox')  # Als root (Cloud-Container) startet Chrome sonst nicht
     with static_server(delay=delay) as (server, url):
         with tempfile.TemporaryDirectory(prefix='lauscher_check_', ignore_cleanup_errors=True) as profile:
             debug = capture.get_free_port()

@@ -135,6 +135,8 @@ BUILD_SCRIPT_CHECKS = {
     "scripts/check-moves.py": "python3 -m unittest scripts/tests/test_js_units.py",
     "scripts/text-layout-smoke.js": "runLauscherTextSmokeSelfTest() im Browser (muss ok: true liefern)",
     "scripts/browser-smoke.js": "runLauscherSmoke({ modes: […] }) mit 1–2 Modi im Browser",
+    "scripts/start_check.py": "python3 scripts/browser-check.py --start",
+    "scripts/local_browser.py": "python3 scripts/browser-check.py --start",
     "scripts/a11y-smoke.js": "python3 scripts/browser-check.py --a11y --self-test",
 }
 A11Y_HINT = (

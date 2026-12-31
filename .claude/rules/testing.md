@@ -9,6 +9,7 @@ paths:
   - "scripts/finish.py"
   - "scripts/browser-check.py"
   - "scripts/local_browser.py"
+  - "scripts/start_check.py"
   - "scripts/a11y-smoke.js"
   - "scripts/i18n-batch.py"
   - "scripts/knowledge-batch.py"
@@ -127,6 +128,7 @@ Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-W
 - `--mode notation-melody-entry` prüft den Modus in drei Standardgrößen. Gemessen wird je Stufe neu, nach falscher und nach richtiger Antwort (`rightAnswer`). Offene Pillen-Fenster wie „Sing mit!“ zählen dabei nicht mit. `--all-modes` führt den vollständigen Übungs-Smoke aus. Für spezielle Optionen wie `emulateNoContainerQueries` den manuellen Aufruf unten verwenden.
 - `--self-test` prüft Sollbefunde und Gegenproben. `--group selftest` behandelt die absichtlich fehlerhafte Seite wie eine normale Ansicht und muss mit Exit 1 enden.
 - `--browser firefox` oder `--browser webkit` (Safari) führt dieselben Layoutprüfungen im anderen Browser aus, `--a11y` gibt es nur in Chrome. Firefox braucht `geckodriver` im Pfad. WebKit ist auf dem Mac das echte Safari (Entwicklermenü: „Fernautomation erlauben“), unter Linux WebKitGTK (`apt install webkit2gtk-driver xvfb`). WebKitGTK ersetzt kein iPhone: Ton, Installation und Safari-Leisten dort von Hand prüfen.
+- `--start` prüft den App-Start mit leerem, altem und vollem Profil, einen geteilten Link, alle Ansichten und je Bereich eine Übung (~25 s, ohne Samples). Läuft bei jedem Pull Request, weil kein Logik-Test den Startablauf in `app.js` ausführt. Nach Änderungen an `app.js`, `js/navigation.js` oder dem Lazy-Loader auch lokal ausführen.
 - `--pwa` prüft den ersten Besuch, danach den Start ohne Netz, und das Neuladen mitten in der Installation. Nach Änderungen an Service Worker, Lazy-Loader oder `initPwaServiceWorker` in allen drei Browsern ausführen (je etwa 1 min, braucht die Samples).
 - Exit 0 bei abgeschlossenem Lauf ohne Fehler, 1 bei Befunden oder unvollständiger Auswahl, 2 bei Abbruch oder leerem Git-Umfang. Warnungen und übersprungene Antworten beachten. `--timeout` in Sekunden, `--browser-path` (auch `--chrome`) für eigenen Browserpfad. Touch separat mit echter Viewport-Emulation prüfen.
 
