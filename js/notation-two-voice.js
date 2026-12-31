@@ -1349,26 +1349,13 @@ function getTwoVoiceBpm() {
 }
 
 function handleTwoVoicePlaybackStatus(ex, status, modeLabel) {
-  if (!ex) return;
-  if (status === "needs-chord-stem" || status === "muted") {
-    ex.mixWarning = status;
-    syncTwoVoiceUI(ex);
-    if (status === "needs-chord-stem") {
-      announceForScreenReader(tr(
-        "Im Mixer ist nur der Bass aktiv. Bitte ein Akkordinstrument dazuschalten.",
-        "Only bass is active in the mixer. Please enable a chord instrument."
-      ));
-    } else {
-      announceForScreenReader(tr("Der Ton ist stummgeschaltet.", "Audio is muted."));
+  applyDictationPlaybackStatus(ex, status, modeLabel, {
+    sync: syncTwoVoiceUI,
+    redraw() {
+      renderTwoVoiceStage(ex);
+      renderTwoVoiceDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
     }
-    return;
-  }
-  ex.mixWarning = null;
-  ex.activePlaybackView = modeLabel;
-  if (state.currentExercise === ex) {
-    renderTwoVoiceStage(ex);
-    renderTwoVoiceDictationControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-  }
+  });
 }
 
 function playTwoVoicePassage(ex = state.currentExercise, { mode = "full", barIndex = null, asHelp = false, asSolution = false } = {}) {

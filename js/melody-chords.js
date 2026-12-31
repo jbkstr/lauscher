@@ -249,18 +249,6 @@ function getMelodyChordTonic(ex) {
   return { notes: [0, ex.tonality === "minor" ? 3 : 4, 7].map(step => midiToNote(ex.tonicMidi + step)), bass: midiToNote(ex.tonicMidi - 12) };
 }
 
-function isMelodyChordsReady(ex) {
-  const status = state.master.muted || !state.master.volume ? "muted" : audioEngine.getVoiceDictationMixStatus();
-  if (status === "ready" && !ex.mixWarning) return true;
-  ex.mixWarning = status === "ready" ? "" : status === "muted"
-    ? tr("Schalte den Ton ein.", "Unmute the sound.")
-    : tr("Aktiviere ein Akkordinstrument im Mixer.", "Enable a chord instrument in the mixer.");
-  stopPlayback({ preserveStage: true });
-  syncMelodyChords(ex);
-  if (ex.mixWarning) announceForScreenReader(ex.mixWarning);
-  return !ex.mixWarning;
-}
-
 function markMelodyChordBar(index) {
   document.querySelectorAll("[data-melody-chord-pos]").forEach(btn =>
     btn.classList.toggle("is-playing", index != null && Number(btn.dataset.melodyChordPos) === index));
@@ -268,7 +256,7 @@ function markMelodyChordBar(index) {
 
 /** mode: „full“ = Tonika und ganze Melodie, „bar“ = gewählter Takt, „tonic“ = nur die Tonika */
 function playMelodyChords(ex, mode = "full") {
-  if (ex !== state.currentExercise || !isMelodyChordsReady(ex)) return;
+  if (ex !== state.currentExercise || !isChordMixReady(ex, syncMelodyChords)) return;
   const bpm = Number(state.activeBpm) || MELODY_CHORDS_DEFAULT_BPM;
   if (mode === "tonic") {
     const tonic = { bassMidi: ex.tonicMidi - 12, midis: [0, ex.tonality === "minor" ? 3 : 4, 7].map(step => ex.tonicMidi + step) };
@@ -316,7 +304,7 @@ function enterMelodyChord(ex, symbol) {
 }
 
 function finishMelodyChords(ex, skip = false) {
-  if (ex !== state.currentExercise || ex.entryResult || (!skip && !isMelodyChordsReady(ex))) return;
+  if (ex !== state.currentExercise || ex.entryResult || (!skip && !isChordMixReady(ex, syncMelodyChords))) return;
   stopPlayback({ preserveStage: true });
   if (!skip) {
     const empty = ex.draft.indexOf(null);

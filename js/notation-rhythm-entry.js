@@ -291,23 +291,6 @@ function rhythmBarsToSoundSpans(bars, barTicks) {
   return { spans, totalTicks: list.length * barTicks };
 }
 
-/** Schneidet taktenübergreifende Rhythmusspannen auf das Fenster eines einzelnen Takts zu. */
-function sliceRhythmSpansForBar(allSpans, barIdx, barTicks) {
-  const bStart = barIdx * barTicks;
-  const bEnd = bStart + barTicks;
-  const segs = [];
-  for (const sp of Array.from(allSpans || [])) {
-    if (sp.end <= bStart || sp.start >= bEnd) continue;
-    segs.push({
-      start: Math.max(0, sp.start - bStart),
-      end: Math.min(barTicks, sp.end - bStart),
-      tiedIn: sp.start < bStart,
-      tiedOut: sp.end > bEnd
-    });
-  }
-  return segs;
-}
-
 function rhythmBarSegmentsEqual(aSegs, bSegs, { checkTiedIn = true, checkTiedOut = true } = {}) {
   if (!aSegs || !bSegs || aSegs.length !== bSegs.length) return false;
   for (let i = 0; i < aSegs.length; i++) {
@@ -360,8 +343,8 @@ function evaluateRhythmEntry(targetBars, draftBars, barTicks) {
   }
   const targetAll = rhythmBarsToSoundSpans(targetBars, barTicks).spans;
   const draftAll = rhythmBarsToSoundSpans(draftBars, barTicks).spans;
-  const tSlices = Array.from({ length: count }, (_, i) => sliceRhythmSpansForBar(targetAll, i, barTicks));
-  const dSlices = Array.from({ length: count }, (_, i) => sliceRhythmSpansForBar(draftAll, i, barTicks));
+  const tSlices = Array.from({ length: count }, (_, i) => sliceEntrySpansForBar(targetAll, i, barTicks));
+  const dSlices = Array.from({ length: count }, (_, i) => sliceEntrySpansForBar(draftAll, i, barTicks));
   const coreOk = Array.from({ length: count }, (_, i) =>
     rhythmBarSegmentsEqual(tSlices[i], dSlices[i], { checkTiedIn: false, checkTiedOut: false })
   );
@@ -524,6 +507,20 @@ function clearRhythmEntryTransientFeedback(ex) {
   ex.barResults = [];
 }
 
+const rhythmEntryEditor = createBarEntryEditor({
+  refresh(ex) {
+    renderRhythmEntryView({ ex });
+    renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
+  },
+  showNotice: (ex) => renderRhythmEntryStage(ex),
+  showFull(ex) {
+    renderRhythmEntryStage(ex);
+    renderRhythmEntryView({ ex });
+  },
+  pushUndo: (ex) => pushRhythmEntryUndo(ex),
+  clearFeedback: (ex) => clearRhythmEntryTransientFeedback(ex)
+});
+
 function formatRhythmTicksAsBeats(ticks, ticksPerBeat) {
   const safeTicks = Math.max(0, Number(ticks) || 0);
   const whole = Math.floor(safeTicks / ticksPerBeat);
@@ -659,25 +656,7 @@ function toggleRhythmEntryDottedMode(ex) {
 
 function toggleRhythmEntryTie(ex) {
   if (!ex || !ex.isRhythmEntry || ex.entryResult) return false;
-  const bar = ex.draftBars[ex.activeBar];
-  const selected = bar?.[getRhythmEntrySelectedIndex(ex)];
-  if (!selected || selected.kind !== "note") {
-    ex.inputNotice = tr("Wähle zuerst eine Note.", "Select a note first.");
-    if (state.currentExercise === ex) {
-      renderRhythmEntryStage(ex);
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
-  }
-  pushRhythmEntryUndo(ex);
-  clearRhythmEntryTransientFeedback(ex);
-  selected.tiedToNext = !selected.tiedToNext;
-  if (state.currentExercise === ex) {
-    renderRhythmEntryView({ ex });
-    renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-    announceForScreenReader(selected.tiedToNext ? tr("Haltebogen gesetzt", "Tie added") : tr("Haltebogen entfernt", "Tie removed"));
-  }
-  return true;
+  return rhythmEntryEditor.toggleTie(ex, ex.draftBars[ex.activeBar]?.[getRhythmEntrySelectedIndex(ex)]);
 }
 
 function appendRhythmEntryValue(ex, base, options = {}) {
@@ -688,51 +667,22 @@ function appendRhythmEntryValue(ex, base, options = {}) {
   const wantDot = options.dotted != null ? Boolean(options.dotted) : Boolean(ex.dottedMode);
   const dotted = wantDot && RHYTHM_ENTRY_DOTTABLE.includes(base);
   const ticks = dotted ? Math.round(baseTicks * 1.5) : baseTicks;
-
   if (wantDot && !dotted) {
-    ex.inputNotice = tr("Punktierung gilt für Halbe, Viertel und Achtel.", "Dots apply to half, quarter and eighth values.");
-    if (state.currentExercise === ex) {
-      renderRhythmEntryStage(ex);
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
+    return rhythmEntryEditor.refuse(ex, tr("Punktierung gilt für Halbe, Viertel und Achtel.", "Dots apply to half, quarter and eighth values."));
   }
-
-  const bar = ex.draftBars[ex.activeBar];
-  const used = getRhythmBarTotalTicks(bar);
-  if (used + ticks > ex.barTicks) {
-    const rem = ex.barTicks - used;
-    ex.inputNotice = rem <= 0
-      ? tf("Takt {n} ist bereits voll.", "Bar {n} is already full.", { n: ex.activeBar + 1 })
-      : tf("Passt nicht mehr in Takt {n} (noch {rem} frei).", "Does not fit in bar {n} ({rem} left).", {
-          n: ex.activeBar + 1, rem: formatRhythmTicksAsBeats(rem, ex.ticksPerBeat)
-        });
-    if (state.currentExercise === ex) {
-      renderRhythmEntryStage(ex);
-      renderRhythmEntryView({ ex });
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
-  }
-
-  pushRhythmEntryUndo(ex);
-  clearRhythmEntryTransientFeedback(ex);
-  insertRhythmEntryEvents(ex, [{
-    kind: isRest ? "rest" : "note",
-    base,
-    dotted,
-    tuplet: null,
-    ticks,
-    tiedToNext: false
-  }]);
-  // Punktierung nach dem Einfügen zurücksetzen, damit Folgeeingaben unpunktiert bleiben.
-  if (dotted && options.dotted == null) ex.dottedMode = false;
-  if (state.currentExercise === ex) {
-    renderRhythmEntryView({ ex });
-    renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-    announceForScreenReader(getRhythmBarStatusText(ex, ex.activeBar));
-  }
-  return true;
+  if (!rhythmEntryEditor.hasRoom(ex, ticks)) return false;
+  return rhythmEntryEditor.edit(ex, () => {
+    insertRhythmEntryEvents(ex, [{
+      kind: isRest ? "rest" : "note",
+      base,
+      dotted,
+      tuplet: null,
+      ticks,
+      tiedToNext: false
+    }]);
+    // Punktierung nach dem Einfügen zurücksetzen, damit Folgeeingaben unpunktiert bleiben.
+    if (dotted && options.dotted == null) ex.dottedMode = false;
+  }, () => getRhythmBarStatusText(ex, ex.activeBar));
 }
 
 /**
@@ -743,63 +693,37 @@ function appendRhythmEntryTriplet(ex, options = {}) {
   if (!ex || !ex.isRhythmEntry || ex.entryResult) return false;
   const isRest = options.kind ? options.kind === "rest" : Boolean(ex.restMode);
   const count = options.single ? 1 : 3;
-  const needed = count * 4;
-  const bar = ex.draftBars[ex.activeBar];
-  const used = getRhythmBarTotalTicks(bar);
-  if (used + needed > ex.barTicks) {
-    const rem = ex.barTicks - used;
-    ex.inputNotice = rem <= 0
-      ? tf("Takt {n} ist bereits voll.", "Bar {n} is already full.", { n: ex.activeBar + 1 })
-      : tf("Triole passt nicht mehr in Takt {n} (noch {rem} frei).", "Triplet does not fit in bar {n} ({rem} left).", {
-          n: ex.activeBar + 1, rem: formatRhythmTicksAsBeats(rem, ex.ticksPerBeat)
-        });
-    if (state.currentExercise === ex) {
-      renderRhythmEntryStage(ex);
-      renderRhythmEntryView({ ex });
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
-  }
-  pushRhythmEntryUndo(ex);
-  clearRhythmEntryTransientFeedback(ex);
-  insertRhythmEntryEvents(ex, Array.from({ length: count }, () => ({
-    kind: isRest ? "rest" : "note",
-    base: "eighth",
-    dotted: false,
-    tuplet: 3,
-    ticks: 4,
-    tiedToNext: false
-  })));
-  if (ex.dottedMode) ex.dottedMode = false;
-  if (state.currentExercise === ex) {
-    renderRhythmEntryView({ ex });
-    renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-    announceForScreenReader(getRhythmBarStatusText(ex, ex.activeBar));
-  }
-  return true;
+  const hasRoom = rhythmEntryEditor.hasRoom(ex, count * 4, (n, rem) =>
+    tf("Triole passt nicht mehr in Takt {n} (noch {rem} frei).", "Triplet does not fit in bar {n} ({rem} left).", { n, rem }));
+  if (!hasRoom) return false;
+  return rhythmEntryEditor.edit(ex, () => {
+    insertRhythmEntryEvents(ex, Array.from({ length: count }, () => ({
+      kind: isRest ? "rest" : "note",
+      base: "eighth",
+      dotted: false,
+      tuplet: 3,
+      ticks: 4,
+      tiedToNext: false
+    })));
+    if (ex.dottedMode) ex.dottedMode = false;
+  }, () => getRhythmBarStatusText(ex, ex.activeBar));
 }
 
 function deleteLastRhythmEntryEvent(ex) {
   if (!ex || !ex.isRhythmEntry || ex.entryResult) return false;
   const bar = ex.draftBars[ex.activeBar];
   if (!bar || bar.length === 0) return false;
-  pushRhythmEntryUndo(ex);
-  clearRhythmEntryTransientFeedback(ex);
   // Markiertes Element entfernen, eine Triole im Ganzen, damit keine 8-Tick-Reste entstehen. Danach ist das Element davor
   // markiert, damit die nächste Eingabe an derselben Stelle landet. Vor dem ersten Element fällt das folgende weg.
   const { start, end } = getRhythmEntryGroupRange(bar, Math.max(0, getRhythmEntrySelectedIndex(ex)));
-  bar.splice(start, end - start + 1);
-  ex.selectedEventIndex = start - 1;
-  if (start > 0 && bar[start]?.kind !== "note") bar[start - 1].tiedToNext = false;
-  if (state.currentExercise === ex) {
-    renderRhythmEntryView({ ex });
-    renderRhythmEntryControls({ ex, btnGrid: document.getElementById("degreeButtonsGrid") });
-    announceForScreenReader([
-      getRhythmBarStatusText(ex, ex.activeBar),
-      start === 0 && bar.length ? tr("Eingabe am Taktanfang", "Input at the start of the bar") : ""
-    ].filter(Boolean).join(" · "));
-  }
-  return true;
+  return rhythmEntryEditor.edit(ex, () => {
+    bar.splice(start, end - start + 1);
+    ex.selectedEventIndex = start - 1;
+    if (start > 0 && bar[start]?.kind !== "note") bar[start - 1].tiedToNext = false;
+  }, () => [
+    getRhythmBarStatusText(ex, ex.activeBar),
+    start === 0 && bar.length ? tr("Eingabe am Taktanfang", "Input at the start of the bar") : ""
+  ].filter(Boolean).join(" · "));
 }
 
 function undoRhythmEntry(ex) {
@@ -1081,14 +1005,7 @@ function playRhythmEntry({ ex = state.currentExercise, currentId = audioEngine.p
 
 function playRhythmEntrySingleBar(barIdx = null) {
   const ex = state.currentExercise;
-  if (!ex || !ex.isRhythmEntry) return;
-  if (state.listenOnly?.active) setListenOnlyMode(false, { keepPlayback: true });
-  const idx = typeof barIdx === "number" ? barIdx : ex.activeBar;
-  if (idx < 0 || idx >= ex.targetBars.length) return;
-  if (typeof _playRequestGen === "number") ++_playRequestGen;
-  prepareAudioNonBlocking();
-  audioEngine.stopPlayback();
-  playRhythmEntry({ ex, currentId: audioEngine.playbackId, singleIndex: idx });
+  if (ex?.isRhythmEntry) playEntrySingleBar(ex, barIdx, playRhythmEntry);
 }
 
 function playRhythmEntryMetronome() {
