@@ -242,6 +242,95 @@ function createPitchEntryEditor({ getSelected, resolveBar, startStep, defaultNot
   return { ...editor, append, nudge, toggleAccidental, toggleSelectedTie, selectBar };
 }
 
+// ---------- Tasten unter dem Notenbild ----------
+
+function createEntryRow(className, label) {
+  const row = document.createElement("div");
+  row.className = className;
+  row.dir = "ltr";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", label);
+  return row;
+}
+
+// Symboltaste. dataKey/key: data-Attribut für Tests und Fokus, pressed nur bei Umschaltern
+function addEntryButton(row, { dataKey, key, icon, label, action, pressed = null, disabled = false }) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn-tool";
+  btn.dataset[dataKey] = key;
+  btn.innerHTML = icon;
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
+  if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
+  btn.disabled = disabled;
+  btn.addEventListener("click", action);
+  row.appendChild(btn);
+  return btn;
+}
+
+/** Notenwerte in Diktaten mit Tonhöhe: + Note, Halbe, Viertel, Achtel, Punkt, Pause, Haltebogen. note: markierte Note oder null */
+function buildEntryValueRow({ className = "", resolved, note, selectedValue, dotted, onNote, onValue, onDot, onRest, onTie }) {
+  const row = createEntryRow(`entry-controls melody-dict-values${className}`, tr("Notenwerte, Pause und Haltebogen", "Note values, rest and tie"));
+  const add = (key, icon, label, action, pressed = null, disabled = false) =>
+    addEntryButton(row, { dataKey: "melodyVal", key, icon, label, action, pressed, disabled: resolved || disabled });
+  add("add-note", getMelodyDictAddIconSVG(), tr("Note einfügen", "Insert note"), onNote);
+  add("half", getRhythmValueIconSVG("half"), tr("Halbe Note wählen", "Select half note"), () => onValue("half"), selectedValue === "half");
+  add("quarter", getRhythmValueIconSVG("quarter"), tr("Viertelnote wählen", "Select quarter note"), () => onValue("quarter"), selectedValue === "quarter");
+  add("eighth", getRhythmValueIconSVG("eighth"), tr("Achtelnote wählen", "Select eighth note"), () => onValue("eighth"), selectedValue === "eighth");
+  add("dot", getRhythmModIconSVG("dot"), tr("Punktierung umschalten", "Toggle dotted value"), onDot, Boolean(dotted));
+  add("rest", getRhythmModIconSVG("rest"), tr("Pause einfügen", "Insert rest"), onRest);
+  add("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an markierter Note", "Tie selected note"), onTie, Boolean(note?.tiedToNext), !note);
+  return row;
+}
+
+/** Tonhöhe und Korrektur: ↓, ↑, ♯, ♭, ♮, Rückgängig, Löschen. note: markierte Note oder null */
+function buildEntryPitchRow({ className = "", resolved, note, canUndo, canDelete, deleteLabel = null, onNudge, onSign, onUndo, onDelete }) {
+  const row = createEntryRow(`entry-controls melody-dict-pitch${className}`, tr("Tonhöhe, Vorzeichen und Korrektur", "Pitch, accidentals and edit"));
+  const add = (key, icon, label, action, pressed = null, disabled = false) =>
+    addEntryButton(row, { dataKey: "melodyPitch", key, icon, label, action, pressed, disabled: resolved || disabled });
+  const addSign = (key, sign, label) =>
+    add(key, getLauscherIconSVG(`entry-${key}`, { size: 22 }), label, () => onSign(sign), note?.sign === sign, !note);
+  add("down", getLauscherIconSVG("entry-down", { size: 22 }), tr("Tonhöhe tiefer", "Pitch down"), () => onNudge(-1));
+  add("up", getLauscherIconSVG("entry-up", { size: 22 }), tr("Tonhöhe höher", "Pitch up"), () => onNudge(1));
+  addSign("sharp", 1, tr("Kreuz", "Sharp"));
+  addSign("flat", -1, tr("Be", "Flat"));
+  addSign("natural", "nat", tr("Auflösungszeichen", "Natural"));
+  add("undo", getRhythmModIconSVG("undo"), tr("Rückgängig", "Undo"), onUndo, null, !canUndo);
+  add("delete", getRhythmModIconSVG("delete"), deleteLabel || tr("Markiertes Element löschen", "Delete selected item"), onDelete, null, !canDelete);
+  return row;
+}
+
+/** Takt-Auswahl in der Fußzeile: voller Takt gefüllt, unvollständige und geprüfte Takte markiert */
+function buildEntryBarSlots(ex, { dataKey, getStatus, getLabel, onSelect }) {
+  const slots = createEntryRow("entry-slots", tr("Takt auswählen", "Select bar"));
+  const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
+  ex.targetBars.forEach((_, idx) => {
+    const full = getRhythmBarTotalTicks(ex.draftBars[idx]) === ex.barTicks;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-tool" + (full ? " is-filled" : "") + (invalidSet.has(idx) ? " is-invalid" : "") + getEntryStatusClass(getStatus(ex, idx));
+    btn.dataset[dataKey] = String(idx);
+    btn.textContent = String(idx + 1);
+    btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
+    btn.setAttribute("aria-label", getLabel(ex, idx));
+    btn.addEventListener("click", () => onSelect(ex, idx));
+    slots.appendChild(btn);
+  });
+  return slots;
+}
+
+// „Prüfen“, nach der Lösung „Weiter“
+function buildEntryCheckButton(resolved, action) {
+  const check = document.createElement("button");
+  check.type = "button";
+  check.className = "btn-primary-action";
+  check.dataset.entryCheck = "1";
+  check.textContent = resolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
+  check.addEventListener("click", action);
+  return check;
+}
+
 // ---------- Wiedergabe im Editor ----------
 
 // Einzelnen Takt der Aufgabe hören. play: Wiedergabe der Übungsart ({ ex, currentId, singleIndex })

@@ -2204,7 +2204,6 @@ function renderMelodyDictationControls({ ex = state.currentExercise, btnGrid = d
   const resolved = Boolean(ex.entryResult);
   const { bar: activeBarEvents, event: selectedEvent } = getMelodyDictSelectedEvent(ex);
   const selectedIsNote = Boolean(selectedEvent && selectedEvent.kind === "note");
-  const tieActive = Boolean(selectedIsNote && selectedEvent.tiedToNext);
 
   // Optional (Stufe 6): Kompakte Generalvorzeichen-Leiste [♭] [0 / 2♯ / 3♭] [♯]
   let keySigRow = null;
@@ -2265,92 +2264,39 @@ function renderMelodyDictationControls({ ex = state.currentExercise, btnGrid = d
   }
 
   // Zeile 1 (7 Tasten): +Note (akzentuiert ganz links), Halbe, Viertel, Achtel, Punkt, Pause, Haltebogen
-  const valRow = document.createElement("div");
-  valRow.className = "entry-controls melody-dict-values";
-  valRow.dir = "ltr";
-  valRow.setAttribute("role", "group");
-  valRow.setAttribute("aria-label", tr("Notenwerte, Pause und Haltebogen", "Note values, rest and tie"));
-
-  const addValBtn = (key, iconSvg, label, action, { pressed = null, disabled = false } = {}) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-tool";
-    btn.dataset.melodyVal = key;
-    btn.innerHTML = iconSvg;
-    btn.setAttribute("aria-label", label);
-    btn.title = label;
-    if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
-    btn.disabled = resolved || disabled;
-    btn.addEventListener("click", action);
-    valRow.appendChild(btn);
-    return btn;
-  };
-
-  addValBtn("add-note", getMelodyDictAddIconSVG(), tr("Note einfügen", "Insert note"), () => appendMelodyDictationNote(ex, ex.cursorStep));
-  addValBtn("half", getRhythmValueIconSVG("half"), tr("Halbe Note wählen", "Select half note"), () => selectMelodyDictationValue(ex, "half"), { pressed: ex.selectedValue === "half" });
-  addValBtn("quarter", getRhythmValueIconSVG("quarter"), tr("Viertelnote wählen", "Select quarter note"), () => selectMelodyDictationValue(ex, "quarter"), { pressed: ex.selectedValue === "quarter" });
-  addValBtn("eighth", getRhythmValueIconSVG("eighth"), tr("Achtelnote wählen", "Select eighth note"), () => selectMelodyDictationValue(ex, "eighth"), { pressed: ex.selectedValue === "eighth" });
-  addValBtn("dot", getRhythmModIconSVG("dot"), tr("Punktierung umschalten", "Toggle dotted value"), () => toggleMelodyDictationDot(ex), { pressed: ex.dottedMode });
-  addValBtn("rest", getRhythmModIconSVG("rest"), tr("Pause einfügen", "Insert rest"), () => appendMelodyDictationRest(ex));
-  addValBtn("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an markierter Note", "Tie selected note"), () => toggleMelodyDictationTie(ex), { pressed: tieActive, disabled: !selectedIsNote });
+  const selectedNote = selectedIsNote ? selectedEvent : null;
+  const valRow = buildEntryValueRow({
+    resolved,
+    note: selectedNote,
+    selectedValue: ex.selectedValue,
+    dotted: ex.dottedMode,
+    onNote: () => appendMelodyDictationNote(ex, ex.cursorStep),
+    onValue: value => selectMelodyDictationValue(ex, value),
+    onDot: () => toggleMelodyDictationDot(ex),
+    onRest: () => appendMelodyDictationRest(ex),
+    onTie: () => toggleMelodyDictationTie(ex)
+  });
 
   // Zeile 2 (7 Tasten): ↓, ↑, ♯, ♭, ♮, Undo, Löschen
-  const pitchRow = document.createElement("div");
-  pitchRow.className = "entry-controls melody-dict-pitch";
-  pitchRow.dir = "ltr";
-  pitchRow.setAttribute("role", "group");
-  pitchRow.setAttribute("aria-label", tr("Tonhöhe, Vorzeichen und Korrektur", "Pitch, accidentals and edit"));
-
-  const addPitchBtn = (key, iconSvg, label, action, { pressed = null, disabled = false } = {}) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-tool";
-    btn.dataset.melodyPitch = key;
-    btn.innerHTML = iconSvg;
-    btn.setAttribute("aria-label", label);
-    btn.title = label;
-    if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
-    btn.disabled = resolved || disabled;
-    btn.addEventListener("click", action);
-    pitchRow.appendChild(btn);
-    return btn;
-  };
-
-  addPitchBtn("down", getLauscherIconSVG("entry-down", { size: 22 }), tr("Tonhöhe tiefer", "Pitch down"), () => nudgeMelodyDictationPitch(ex, -1));
-  addPitchBtn("up", getLauscherIconSVG("entry-up", { size: 22 }), tr("Tonhöhe höher", "Pitch up"), () => nudgeMelodyDictationPitch(ex, 1));
-  addPitchBtn("sharp", getLauscherIconSVG("entry-sharp", { size: 22 }), tr("Kreuz", "Sharp"), () => toggleMelodyDictationAccidental(ex, 1), { pressed: selectedIsNote && selectedEvent.sign === 1, disabled: !selectedIsNote });
-  addPitchBtn("flat", getLauscherIconSVG("entry-flat", { size: 22 }), tr("Be", "Flat"), () => toggleMelodyDictationAccidental(ex, -1), { pressed: selectedIsNote && selectedEvent.sign === -1, disabled: !selectedIsNote });
-  addPitchBtn("natural", getLauscherIconSVG("entry-natural", { size: 22 }), tr("Auflösungszeichen", "Natural"), () => toggleMelodyDictationAccidental(ex, "nat"), { pressed: selectedIsNote && selectedEvent.sign === "nat", disabled: !selectedIsNote });
-  addPitchBtn("undo", getRhythmModIconSVG("undo"), tr("Rückgängig", "Undo"), () => undoMelodyDictation(ex), { disabled: ex.undoStack.length === 0 });
-  addPitchBtn("delete", getRhythmModIconSVG("delete"), tr("Markiertes Element löschen", "Delete selected item"), () => deleteLastMelodyDictationEvent(ex), { disabled: activeBarEvents.length === 0 });
+  const pitchRow = buildEntryPitchRow({
+    resolved,
+    note: selectedNote,
+    canUndo: ex.undoStack.length > 0,
+    canDelete: activeBarEvents.length > 0,
+    onNudge: dir => nudgeMelodyDictationPitch(ex, dir),
+    onSign: sign => toggleMelodyDictationAccidental(ex, sign),
+    onUndo: () => undoMelodyDictation(ex),
+    onDelete: () => deleteLastMelodyDictationEvent(ex)
+  });
 
   // Zeile 3 (Footer): Takt-Auswahl (+ ggf. Doppelkreuz bei gis-/dis-Moll) + Prüfen / Weiter
   const footer = document.createElement("div");
   footer.className = "entry-footer";
 
-  const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
-
   if (!resolved) {
-    const slots = document.createElement("div");
-    slots.className = "entry-slots";
-    slots.dir = "ltr";
-    slots.setAttribute("role", "group");
-    slots.setAttribute("aria-label", tr("Takt auswählen", "Select bar"));
-    ex.targetBars.forEach((_, idx) => {
-      const used = getRhythmBarTotalTicks(ex.draftBars[idx]);
-      const full = used === ex.barTicks;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-tool" + (full ? " is-filled" : "") + (invalidSet.has(idx) ? " is-invalid" : "")
-        + getEntryStatusClass(getMelodyDictBarStatus(ex, idx));
-      btn.dataset.melodyBarBtn = String(idx);
-      btn.textContent = String(idx + 1);
-      btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
-      btn.setAttribute("aria-label", getMelodyDictBarLabel(ex, idx));
-      btn.addEventListener("click", () => selectMelodyDictationBar(ex, idx));
-      slots.appendChild(btn);
-    });
-    footer.appendChild(slots);
+    footer.appendChild(buildEntryBarSlots(ex, {
+      dataKey: "melodyBarBtn", getStatus: getMelodyDictBarStatus, getLabel: getMelodyDictBarLabel, onSelect: selectMelodyDictationBar
+    }));
 
     if (melodyDictationNeedsDoubleSharp(ex)) {
       const dsBtn = document.createElement("button");
@@ -2374,16 +2320,10 @@ function renderMelodyDictationControls({ ex = state.currentExercise, btnGrid = d
     footer.appendChild(hint);
   }
 
-  const check = document.createElement("button");
-  check.type = "button";
-  check.className = "btn-primary-action";
-  check.dataset.entryCheck = "1";
-  check.textContent = resolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
-  check.addEventListener("click", () => {
+  footer.appendChild(buildEntryCheckButton(resolved, () => {
     if (resolved) advanceMelodyDictation(ex);
     else finishMelodyDictation(ex, false);
-  });
-  footer.appendChild(check);
+  }));
 
   if (!resolved) {
     const onKeyDown = createEntryKeyHandler({

@@ -1553,11 +1553,7 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
   const tieActive = selectedEvent?.kind === "note" && Boolean(selectedEvent.tiedToNext);
 
   // Zeile 1: Notenwerte + Achteltriole
-  const valRow = document.createElement("div");
-  valRow.className = "entry-controls rhythm-entry-values";
-  valRow.dir = "ltr";
-  valRow.setAttribute("role", "group");
-  valRow.setAttribute("aria-label", tr("Notenwerte", "Note values"));
+  const valRow = createEntryRow("entry-controls rhythm-entry-values", tr("Notenwerte", "Note values"));
 
   const valueButtons = [
     { key: "whole",     label: ex.restMode ? tr("Ganze Pause", "Whole rest") : tr("Ganze Note", "Whole note"), disabled: ex.barTicks < 48 || ex.dottedMode },
@@ -1568,42 +1564,16 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
     { key: "triplet",   label: tr("Achteltriole (3×♪)", "Eighth triplet (3×♪)"), disabled: ex.dottedMode }
   ];
   for (const item of valueButtons) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-tool";
-    btn.dataset.rhythmVal = item.key;
-    btn.innerHTML = getRhythmValueIconSVG(item.key, ex.restMode);
-    btn.setAttribute("aria-label", item.label);
-    btn.title = item.label;
-    btn.disabled = resolved || item.disabled;
-    btn.addEventListener("click", () => {
-      if (item.key === "triplet") appendRhythmEntryTriplet(ex);
-      else appendRhythmEntryValue(ex, item.key);
+    addEntryButton(valRow, {
+      dataKey: "rhythmVal", key: item.key, icon: getRhythmValueIconSVG(item.key, ex.restMode), label: item.label, disabled: resolved || item.disabled,
+      action: () => (item.key === "triplet" ? appendRhythmEntryTriplet(ex) : appendRhythmEntryValue(ex, item.key))
     });
-    valRow.appendChild(btn);
   }
 
   // Zeile 2: Modifikatoren (Pause, Punktierung, Haltebogen) & Korrektur (Undo, Löschen)
-  const modRow = document.createElement("div");
-  modRow.className = "entry-controls rhythm-entry-mods";
-  modRow.dir = "ltr";
-  modRow.setAttribute("role", "group");
-  modRow.setAttribute("aria-label", tr("Pause, Punktierung, Haltebogen und Korrektur", "Rest, dot, tie and edit"));
-
-  const addMod = (key, label, action, { pressed = null, disabled = false } = {}) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-tool";
-    btn.dataset.rhythmMod = key;
-    btn.innerHTML = getRhythmModIconSVG(key);
-    btn.setAttribute("aria-label", label);
-    btn.title = label;
-    if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
-    btn.disabled = resolved || disabled;
-    btn.addEventListener("click", action);
-    modRow.appendChild(btn);
-    return btn;
-  };
+  const modRow = createEntryRow("entry-controls rhythm-entry-mods", tr("Pause, Punktierung, Haltebogen und Korrektur", "Rest, dot, tie and edit"));
+  const addMod = (key, label, action, { pressed = null, disabled = false } = {}) =>
+    addEntryButton(modRow, { dataKey: "rhythmMod", key, icon: getRhythmModIconSVG(key), label, action, pressed, disabled: resolved || disabled });
 
   addMod("rest", tr("Pause umschalten", "Toggle rest"), () => toggleRhythmEntryRestMode(ex), { pressed: ex.restMode });
   addMod("dot", tr("Punktierung umschalten", "Toggle dotted value"), () => toggleRhythmEntryDottedMode(ex), { pressed: ex.dottedMode });
@@ -1615,29 +1585,10 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
   const footer = document.createElement("div");
   footer.className = "entry-footer";
 
-  const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
-
   if (!resolved) {
-    const slots = document.createElement("div");
-    slots.className = "entry-slots";
-    slots.dir = "ltr";
-    slots.setAttribute("role", "group");
-    slots.setAttribute("aria-label", tr("Takt auswählen", "Select bar"));
-    ex.targetBars.forEach((_, idx) => {
-      const used = getRhythmBarTotalTicks(ex.draftBars[idx]);
-      const full = used === ex.barTicks;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-tool" + (full ? " is-filled" : "") + (invalidSet.has(idx) ? " is-invalid" : "")
-        + getEntryStatusClass(getRhythmEntryBarStatus(ex, idx));
-      btn.dataset.rhythmBarBtn = String(idx);
-      btn.textContent = String(idx + 1);
-      btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
-      btn.setAttribute("aria-label", getRhythmEntryBarLabel(ex, idx));
-      btn.addEventListener("click", () => selectRhythmEntryBar(ex, idx));
-      slots.appendChild(btn);
-    });
-    footer.appendChild(slots);
+    footer.appendChild(buildEntryBarSlots(ex, {
+      dataKey: "rhythmBarBtn", getStatus: getRhythmEntryBarStatus, getLabel: getRhythmEntryBarLabel, onSelect: selectRhythmEntryBar
+    }));
   } else {
     const hint = document.createElement("span");
     hint.className = "entry-feedback";
@@ -1647,16 +1598,10 @@ function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = docum
     footer.appendChild(hint);
   }
 
-  const check = document.createElement("button");
-  check.type = "button";
-  check.className = "btn-primary-action";
-  check.dataset.entryCheck = "1";
-  check.textContent = resolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
-  check.addEventListener("click", () => {
+  footer.appendChild(buildEntryCheckButton(resolved, () => {
     if (resolved) advanceRhythmEntry(ex);
     else finishRhythmEntry(ex, false);
-  });
-  footer.appendChild(check);
+  }));
 
   if (!resolved) {
     const onKeyDown = createEntryKeyHandler({

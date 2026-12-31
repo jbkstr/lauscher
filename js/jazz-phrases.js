@@ -2056,35 +2056,17 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
   // Zeile 1 (nur Stufen 3 & 4): Notenwerte, Punkt, Pause, Haltebogen
   if (ex.level >= 3) {
     const { event: selEv } = getJazzPhraseSelectedEvent(ex);
-    const selIsNote = Boolean(selEv && selEv.kind === "note");
-    const valRow = document.createElement("div");
-    valRow.className = "entry-controls melody-dict-values";
-    valRow.dir = "ltr";
-    valRow.setAttribute("role", "group");
-    valRow.setAttribute("aria-label", tr("Notenwerte, Pause und Haltebogen", "Note values, rest and tie"));
-
-    const addVal = (key, svg, label, fn, { pressed = null, disabled = false } = {}) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "btn-tool";
-      b.dataset.melodyVal = key;
-      b.innerHTML = svg;
-      b.setAttribute("aria-label", label);
-      b.title = label;
-      if (pressed !== null) b.setAttribute("aria-pressed", String(Boolean(pressed)));
-      b.disabled = resolved || disabled;
-      b.addEventListener("click", fn);
-      valRow.appendChild(b);
-    };
-
-    addVal("add-note", getMelodyDictAddIconSVG(), tr("Note einfügen", "Insert note"), () => appendJazzPhraseNote(ex, ex.cursorStep));
-    addVal("half", getRhythmValueIconSVG("half"), tr("Halbe Note wählen", "Select half note"), () => selectJazzPhraseValue(ex, "half"), { pressed: ex.selectedValue === "half" });
-    addVal("quarter", getRhythmValueIconSVG("quarter"), tr("Viertelnote wählen", "Select quarter note"), () => selectJazzPhraseValue(ex, "quarter"), { pressed: ex.selectedValue === "quarter" });
-    addVal("eighth", getRhythmValueIconSVG("eighth"), tr("Achtelnote wählen", "Select eighth note"), () => selectJazzPhraseValue(ex, "eighth"), { pressed: ex.selectedValue === "eighth" });
-    addVal("dot", getRhythmModIconSVG("dot"), tr("Punktierung umschalten", "Toggle dotted value"), () => toggleJazzPhraseDot(ex), { pressed: ex.dottedMode });
-    addVal("rest", getRhythmModIconSVG("rest"), tr("Pause einfügen", "Insert rest"), () => appendJazzPhraseRest(ex));
-    addVal("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an markierter Note", "Tie selected note"), () => toggleJazzPhraseTie(ex), { pressed: Boolean(selIsNote && selEv.tiedToNext), disabled: !selIsNote });
-    btnGrid.appendChild(valRow);
+    btnGrid.appendChild(buildEntryValueRow({
+      resolved,
+      note: selEv?.kind === "note" ? selEv : null,
+      selectedValue: ex.selectedValue,
+      dotted: ex.dottedMode,
+      onNote: () => appendJazzPhraseNote(ex, ex.cursorStep),
+      onValue: value => selectJazzPhraseValue(ex, value),
+      onDot: () => toggleJazzPhraseDot(ex),
+      onRest: () => appendJazzPhraseRest(ex),
+      onTie: () => toggleJazzPhraseTie(ex)
+    }));
   }
 
   // Zeile 2 (Stufen 2, 3, 4): Tonhöhe, Vorzeichen, Undo, Löschen/Leeren
@@ -2094,53 +2076,27 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
         return slot ? ex.draftBars[slot.bar]?.[slot.index] : null;
       })()
     : getJazzPhraseSelectedEvent(ex).event;
-  const activeIsNote = Boolean(activeEv && activeEv.kind === "note");
-  const canDelete = ex.level === 2
-    ? Boolean(activeEv && activeEv.kind === "note")
-    : (ex.draftBars[ex.activeBar]?.length || 0) > 0;
-
-  const pitchRow = document.createElement("div");
-  pitchRow.className = "entry-controls melody-dict-pitch";
-  pitchRow.dir = "ltr";
-  pitchRow.setAttribute("role", "group");
-  pitchRow.setAttribute("aria-label", tr("Tonhöhe, Vorzeichen und Korrektur", "Pitch, accidentals and edit"));
-
-  const addPitch = (key, svg, label, fn, { pressed = null, disabled = false } = {}) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "btn-tool";
-    b.dataset.melodyPitch = key;
-    b.innerHTML = svg;
-    b.setAttribute("aria-label", label);
-    b.title = label;
-    if (pressed !== null) b.setAttribute("aria-pressed", String(Boolean(pressed)));
-    b.disabled = resolved || disabled;
-    b.addEventListener("click", fn);
-    pitchRow.appendChild(b);
-  };
-
-  addPitch("down", getLauscherIconSVG("entry-down", { size: 22 }), tr("Tonhöhe tiefer", "Pitch down"), () => nudgeJazzPhrasePitch(ex, -1));
-  addPitch("up", getLauscherIconSVG("entry-up", { size: 22 }), tr("Tonhöhe höher", "Pitch up"), () => nudgeJazzPhrasePitch(ex, 1));
-  addPitch("sharp", getLauscherIconSVG("entry-sharp", { size: 22 }), tr("Kreuz", "Sharp"), () => toggleJazzPhraseAccidental(ex, 1), { pressed: activeIsNote && activeEv.sign === 1, disabled: !activeIsNote });
-  addPitch("flat", getLauscherIconSVG("entry-flat", { size: 22 }), tr("Be", "Flat"), () => toggleJazzPhraseAccidental(ex, -1), { pressed: activeIsNote && activeEv.sign === -1, disabled: !activeIsNote });
-  addPitch("natural", getLauscherIconSVG("entry-natural", { size: 22 }), tr("Auflösungszeichen", "Natural"), () => toggleJazzPhraseAccidental(ex, "nat"), { pressed: activeIsNote && activeEv.sign === "nat", disabled: !activeIsNote });
-  addPitch("undo", getRhythmModIconSVG("undo"), tr("Rückgängig", "Undo"), () => undoJazzPhraseEdit(ex), { disabled: ex.undoStack.length === 0 });
-  addPitch("delete", getRhythmModIconSVG("delete"), ex.level === 2 ? tr("Lücke leeren", "Clear gap") : tr("Markiertes Element löschen", "Delete selected item"), () => deleteJazzPhraseEvent(ex), { disabled: !canDelete });
-  btnGrid.appendChild(pitchRow);
+  const activeNote = activeEv?.kind === "note" ? activeEv : null;
+  btnGrid.appendChild(buildEntryPitchRow({
+    resolved,
+    note: activeNote,
+    canUndo: ex.undoStack.length > 0,
+    canDelete: ex.level === 2 ? Boolean(activeNote) : (ex.draftBars[ex.activeBar]?.length || 0) > 0,
+    deleteLabel: ex.level === 2 ? tr("Lücke leeren", "Clear gap") : null,
+    onNudge: dir => nudgeJazzPhrasePitch(ex, dir),
+    onSign: sign => toggleJazzPhraseAccidental(ex, sign),
+    onUndo: () => undoJazzPhraseEdit(ex),
+    onDelete: () => deleteJazzPhraseEvent(ex)
+  }));
 
   // Footer: Lücken- oder Takt-Auswahl + (Stufe 4) Melodie allein + (gelöst) Artikel + Prüfen / Weiter
   const footer = document.createElement("div");
   footer.className = "entry-footer";
 
-  const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
-
   if (!resolved) {
-    const slots = document.createElement("div");
-    slots.className = "entry-slots";
-    slots.dir = "ltr";
     if (ex.level === 2) {
-      slots.setAttribute("role", "group");
-      slots.setAttribute("aria-label", tr("Lücke auswählen", "Select gap"));
+      const slots = createEntryRow("entry-slots", tr("Lücke auswählen", "Select gap"));
+      const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
       ex.gapList.forEach((slot, idx) => {
         const ev = ex.draftBars[slot.bar]?.[slot.index];
         const filled = Boolean(ev && ev.kind === "note");
@@ -2155,25 +2111,12 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
         btn.addEventListener("click", () => selectJazzPhraseGap(ex, idx));
         slots.appendChild(btn);
       });
+      footer.appendChild(slots);
     } else {
-      slots.setAttribute("role", "group");
-      slots.setAttribute("aria-label", tr("Takt auswählen", "Select bar"));
-      ex.targetBars.forEach((_, idx) => {
-        const used = getRhythmBarTotalTicks(ex.draftBars[idx]);
-        const full = used === ex.barTicks;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-tool" + (full ? " is-filled" : "") + (invalidSet.has(idx) ? " is-invalid" : "")
-          + getEntryStatusClass(getMelodyDictBarStatus(ex, idx));
-        btn.dataset.melodyBarBtn = String(idx);
-        btn.textContent = String(idx + 1);
-        btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
-        btn.setAttribute("aria-label", getMelodyDictBarLabel(ex, idx));
-        btn.addEventListener("click", () => selectJazzPhraseBar(ex, idx));
-        slots.appendChild(btn);
-      });
+      footer.appendChild(buildEntryBarSlots(ex, {
+        dataKey: "melodyBarBtn", getStatus: getMelodyDictBarStatus, getLabel: getMelodyDictBarLabel, onSelect: selectJazzPhraseBar
+      }));
     }
-    footer.appendChild(slots);
 
     if (ex.level === 4) {
       const soloBtn = document.createElement("button");
@@ -2211,17 +2154,11 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
     }
   }
 
-  const check = document.createElement("button");
-  check.type = "button";
-  check.className = "btn-primary-action";
-  check.dataset.entryCheck = "1";
-  check.textContent = resolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
-  check.addEventListener("click", e => {
+  footer.appendChild(buildEntryCheckButton(resolved, e => {
     if (e.detail > 1) return;
     if (resolved) advanceJazzPhrase(ex);
     else finishJazzPhrase(ex, false);
-  });
-  footer.appendChild(check);
+  }));
   btnGrid.appendChild(footer);
   restoreFocus();
 }

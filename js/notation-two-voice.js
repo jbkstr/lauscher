@@ -870,87 +870,46 @@ function setTwoVoiceFixedSlotPitch(ex, staffStep, slotIndex = null) {
 }
 
 function appendTwoVoiceFreeNote(ex, staffStep = null, options = {}) {
-  if (!ex || !ex.isTwoVoiceDictation || ex.inputMode !== "free" || ex.entryResult) return false;
-  const voiceId = ex.editor.activeId;
-  if (isTwoVoiceLocked(ex, voiceId)) return false;
-  const view = ex.editor.views[voiceId];
-  const base = options.base || view.selectedValue || "quarter";
-  const dotted = options.dotted != null ? Boolean(options.dotted) : Boolean(view.dottedMode);
-  const baseTicks = MELODY_DICT_BASE_TICKS[base];
-  if (!baseTicks) return false;
-  const ticks = dotted ? Math.round(baseTicks * 1.5) : baseTicks;
-  const bar = ex.editor.drafts[voiceId][ex.editor.bar];
-  const used = getRhythmBarTotalTicks(bar);
-  if (used + ticks > ex.barTicks) {
-    ex.inputNotice = tf("Takt {n} ist voll.", "Bar {n} is full.", { n: ex.editor.bar + 1 });
-    syncTwoVoiceUI(ex);
-    announceForScreenReader(ex.inputNotice);
-    return false;
-  }
-  const clampedStep = Math.max(-4, Math.min(12, Math.round(staffStep != null ? Number(staffStep) : view.cursorStep)));
-  const nextBar = cloneVoiceDictationBar(bar);
-  nextBar.push({
-    kind: "note",
-    base,
-    dotted,
-    ticks,
-    tiedToNext: false,
-    staffStep: clampedStep,
-    sign: options.sign ?? 0,
-    accidental: null
-  });
-  const newIdx = nextBar.length - 1;
-  const newTick = Math.min(ex.barTicks - 1, getTwoVoiceEventStartTick(nextBar, newIdx));
-  clearTwoVoiceTransientFeedback(ex);
-  replaceVoiceDictationBar(ex.editor, nextBar);
-  selectVoiceDictationPosition(ex.editor, voiceId, ex.editor.bar, newTick);
-  ex.editor.views[voiceId].selectedEventIndex = newIdx;
-  ex.editor.views[voiceId].cursorStep = clampedStep;
-  if (dotted && options.dotted == null) ex.editor.views[voiceId].dottedMode = false;
-  syncTwoVoiceUI(ex);
-  const resolved = resolveTwoVoiceDraftBar(ex, voiceId, ex.editor.bar);
-  announceForScreenReader(resolved[newIdx]?.note?.displayName || "");
-  return true;
+  return appendTwoVoiceFreeEvent(ex, "note", staffStep, options);
 }
 
 function appendTwoVoiceFreeRest(ex, options = {}) {
+  return appendTwoVoiceFreeEvent(ex, "rest", null, options);
+}
+
+// Freie Notenwerte (Stufen 4–5): hinten an den Takt der aktiven Stimme anhängen
+function appendTwoVoiceFreeEvent(ex, kind, staffStep, options) {
   if (!ex || !ex.isTwoVoiceDictation || ex.inputMode !== "free" || ex.entryResult) return false;
   const voiceId = ex.editor.activeId;
   if (isTwoVoiceLocked(ex, voiceId)) return false;
+  const isNote = kind === "note";
   const view = ex.editor.views[voiceId];
   const base = options.base || view.selectedValue || "quarter";
   const dotted = options.dotted != null ? Boolean(options.dotted) : Boolean(view.dottedMode);
-  const baseTicks = MELODY_DICT_BASE_TICKS[base];
-  if (!baseTicks) return false;
-  const ticks = dotted ? Math.round(baseTicks * 1.5) : baseTicks;
+  const ticks = getMelodyDictSelectedTicks(ex, { base, dotted });
+  if (!ticks) return false;
   const bar = ex.editor.drafts[voiceId][ex.editor.bar];
-  const used = getRhythmBarTotalTicks(bar);
-  if (used + ticks > ex.barTicks) {
+  if (getRhythmBarTotalTicks(bar) + ticks > ex.barTicks) {
     ex.inputNotice = tf("Takt {n} ist voll.", "Bar {n} is full.", { n: ex.editor.bar + 1 });
     syncTwoVoiceUI(ex);
     announceForScreenReader(ex.inputNotice);
     return false;
   }
+  const step = isNote ? clampEntryStaffStep(Math.round(staffStep != null ? Number(staffStep) : view.cursorStep)) : null;
   const nextBar = cloneVoiceDictationBar(bar);
-  nextBar.push({
-    kind: "rest",
-    base,
-    dotted,
-    ticks,
-    tiedToNext: false,
-    staffStep: null,
-    sign: 0,
-    accidental: null
-  });
+  nextBar.push({ kind, base, dotted, ticks, tiedToNext: false, staffStep: step, sign: isNote ? options.sign ?? 0 : 0, accidental: null });
   const newIdx = nextBar.length - 1;
   const newTick = Math.min(ex.barTicks - 1, getTwoVoiceEventStartTick(nextBar, newIdx));
   clearTwoVoiceTransientFeedback(ex);
   replaceVoiceDictationBar(ex.editor, nextBar);
   selectVoiceDictationPosition(ex.editor, voiceId, ex.editor.bar, newTick);
   ex.editor.views[voiceId].selectedEventIndex = newIdx;
+  if (isNote) ex.editor.views[voiceId].cursorStep = step;
   if (dotted && options.dotted == null) ex.editor.views[voiceId].dottedMode = false;
   syncTwoVoiceUI(ex);
-  announceForScreenReader(describeRhythmEvent(nextBar[newIdx]));
+  announceForScreenReader(isNote
+    ? resolveTwoVoiceDraftBar(ex, voiceId, ex.editor.bar)[newIdx]?.note?.displayName || ""
+    : describeRhythmEvent(nextBar[newIdx]));
   return true;
 }
 
@@ -1944,7 +1903,6 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
   const view = ex.editor.views[voiceId];
   const { bar: activeBarEvents, index: selectedIdx, event: selectedEvent } = getTwoVoiceSelectedEvent(ex, voiceId);
   const selectedIsNote = Boolean(selectedEvent && selectedEvent.kind === "note");
-  const tieActive = Boolean(selectedIsNote && selectedEvent.tiedToNext);
 
   // ── Kopfzeile: Stimmenwechsel + Taktwahl (+ Hilfe: Aktive Stimme vor Abgabe / Vergleich nach Auflösung) ──
   const topRow = document.createElement("div");
@@ -2050,73 +2008,39 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
   btnGrid.appendChild(topRow);
 
   // ── Bei freier Dauer (Stufen 4–5): Notenwert-Zeile wie in 2e5e0f2 (+ links, Werte, Punkt, Pause, Bindung) ──
+  const selectedNote = selectedIsNote ? selectedEvent : null;
   let valRow = null;
   if (ex.inputMode === "free") {
-    valRow = document.createElement("div");
-    valRow.className = "entry-controls melody-dict-values tv-dict-values";
-    valRow.dir = "ltr";
-    valRow.setAttribute("role", "group");
-    valRow.setAttribute("aria-label", tr("Notenwerte, Pause und Haltebogen", "Note values, rest and tie"));
-
-    const addValBtn = (key, iconSvg, label, action, { pressed = null, disabled = false } = {}) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-tool";
-      btn.dataset.melodyVal = key;
-      btn.innerHTML = iconSvg;
-      btn.setAttribute("aria-label", label);
-      btn.title = label;
-      if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
-      btn.disabled = resolved || disabled;
-      btn.addEventListener("click", action);
-      valRow.appendChild(btn);
-      return btn;
-    };
-
-    addValBtn("add-note", getMelodyDictAddIconSVG(), tr("Note einfügen", "Insert note"), () => appendTwoVoiceFreeNote(ex));
-    addValBtn("half", getRhythmValueIconSVG("half"), tr("Halbe Note wählen", "Select half note"), () => selectTwoVoiceValue(ex, "half"), { pressed: view.selectedValue === "half" });
-    addValBtn("quarter", getRhythmValueIconSVG("quarter"), tr("Viertelnote wählen", "Select quarter note"), () => selectTwoVoiceValue(ex, "quarter"), { pressed: view.selectedValue === "quarter" });
-    addValBtn("eighth", getRhythmValueIconSVG("eighth"), tr("Achtelnote wählen", "Select eighth note"), () => selectTwoVoiceValue(ex, "eighth"), { pressed: view.selectedValue === "eighth" });
-    addValBtn("dot", getRhythmModIconSVG("dot"), tr("Punktierung umschalten", "Toggle dotted value"), () => toggleTwoVoiceDot(ex), { pressed: view.dottedMode });
-    addValBtn("rest", getRhythmModIconSVG("rest"), tr("Pause einfügen", "Insert rest"), () => appendTwoVoiceFreeRest(ex));
-    addValBtn("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an markierter Note", "Tie selected note"), () => toggleTwoVoiceTie(ex), { pressed: tieActive, disabled: !selectedIsNote });
+    valRow = buildEntryValueRow({
+      className: " tv-dict-values",
+      resolved,
+      note: selectedNote,
+      selectedValue: view.selectedValue,
+      dotted: view.dottedMode,
+      onNote: () => appendTwoVoiceFreeNote(ex),
+      onValue: value => selectTwoVoiceValue(ex, value),
+      onDot: () => toggleTwoVoiceDot(ex),
+      onRest: () => appendTwoVoiceFreeRest(ex),
+      onTie: () => toggleTwoVoiceTie(ex)
+    });
     btnGrid.appendChild(valRow);
   }
 
   // ── Tonhöhe, Vorzeichen, Undo, Löschen ──
-  const pitchRow = document.createElement("div");
-  pitchRow.className = "entry-controls melody-dict-pitch tv-dict-pitch";
-  pitchRow.dir = "ltr";
-  pitchRow.setAttribute("role", "group");
-  pitchRow.setAttribute("aria-label", tr("Tonhöhe, Vorzeichen und Korrektur", "Pitch, accidentals and edit"));
-
-  const addPitchBtn = (key, iconSvg, label, action, { pressed = null, disabled = false } = {}) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-tool";
-    btn.dataset.melodyPitch = key;
-    btn.innerHTML = iconSvg;
-    btn.setAttribute("aria-label", label);
-    btn.title = label;
-    if (pressed !== null) btn.setAttribute("aria-pressed", String(Boolean(pressed)));
-    btn.disabled = resolved || disabled;
-    btn.addEventListener("click", action);
-    pitchRow.appendChild(btn);
-    return btn;
-  };
-
   const canDelete = ex.inputMode === "fixed"
     ? Boolean(selectedEvent && selectedEvent.kind !== "empty")
     : activeBarEvents.length > 0;
-  const canUndo = (ex.editor.history[voiceId]?.length || 0) > 0;
-
-  addPitchBtn("down", getLauscherIconSVG("entry-down", { size: 22 }), tr("Tonhöhe tiefer", "Pitch down"), () => nudgeTwoVoicePitch(ex, -1));
-  addPitchBtn("up", getLauscherIconSVG("entry-up", { size: 22 }), tr("Tonhöhe höher", "Pitch up"), () => nudgeTwoVoicePitch(ex, 1));
-  addPitchBtn("sharp", getLauscherIconSVG("entry-sharp", { size: 22 }), tr("Kreuz", "Sharp"), () => toggleTwoVoiceAccidental(ex, 1), { pressed: selectedIsNote && selectedEvent.sign === 1, disabled: !selectedIsNote });
-  addPitchBtn("flat", getLauscherIconSVG("entry-flat", { size: 22 }), tr("Be", "Flat"), () => toggleTwoVoiceAccidental(ex, -1), { pressed: selectedIsNote && selectedEvent.sign === -1, disabled: !selectedIsNote });
-  addPitchBtn("natural", getLauscherIconSVG("entry-natural", { size: 22 }), tr("Auflösungszeichen", "Natural"), () => toggleTwoVoiceAccidental(ex, "nat"), { pressed: selectedIsNote && selectedEvent.sign === "nat", disabled: !selectedIsNote });
-  addPitchBtn("undo", getRhythmModIconSVG("undo"), tr("Rückgängig", "Undo"), () => undoTwoVoiceEdit(ex), { disabled: !canUndo });
-  addPitchBtn("delete", getRhythmModIconSVG("delete"), tr("Markiertes Element löschen", "Delete selected item"), () => deleteTwoVoiceEvent(ex), { disabled: !canDelete });
+  const pitchRow = buildEntryPitchRow({
+    className: " tv-dict-pitch",
+    resolved,
+    note: selectedNote,
+    canUndo: (ex.editor.history[voiceId]?.length || 0) > 0,
+    canDelete,
+    onNudge: dir => nudgeTwoVoicePitch(ex, dir),
+    onSign: sign => toggleTwoVoiceAccidental(ex, sign),
+    onUndo: () => undoTwoVoiceEdit(ex),
+    onDelete: () => deleteTwoVoiceEvent(ex)
+  });
   btnGrid.appendChild(pitchRow);
 
   // ── Footer: Positionen (festes Raster) oder Fehler-Sprung / Status + Prüfen/Weiter ──
@@ -2162,16 +2086,10 @@ function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid =
     footer.appendChild(hint);
   }
 
-  const check = document.createElement("button");
-  check.type = "button";
-  check.className = "btn-primary-action";
-  check.dataset.entryCheck = "1";
-  check.textContent = resolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
-  check.addEventListener("click", () => {
+  footer.appendChild(buildEntryCheckButton(resolved, () => {
     if (resolved) advanceTwoVoiceDictation(ex);
     else finishTwoVoiceDictation(ex, false);
-  });
-  footer.appendChild(check);
+  }));
   btnGrid.appendChild(footer);
 
   // Tastaturbedienung
