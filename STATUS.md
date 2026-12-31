@@ -10,14 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Codex | `/entdecken` in DE und EN mit sechs Hörvergleichen und Übungseinstiegen. Verlinkt auf `/android` und in Über hinter „Lauscher teilen“. | [248](https://github.com/jbkstr/lauscher/pull/248) |
 | 31.12.2026 | Codex | Sechs wischbare Motive auf `/android` mit Großansicht, Themes und Lauschebär in DE und EN. | [246](https://github.com/jbkstr/lauscher/pull/246) |
 | 31.12.2026 | Claude 1 | „Gerade knifflig“ in zwei Teilen: vier Aufgaben nur mit dem verwechselten Paar (zählen nicht für „Sitzt sicher“), dann vier mit der ganzen Stufe. Gilt in Übungen mit der Pille „Auswahl“, in allen 21 Sprachen (`getFocusDrillPairKeys`). | [245](https://github.com/jbkstr/lauscher/pull/245) |
 | 31.12.2026 | Claude 1 | Einsteiger-Tour in der Einführung gekürzt, in allen 21 Sprachen: „Die Bausteine der Musik“ mit je zwei Klängen zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul), erste Übung per Tipp wählen, drei kurze Tipps. | [244](https://github.com/jbkstr/lauscher/pull/244) |
 | 31.12.2026 | Claude 1 | Erster Besuch in Chrome: Die CSP kommt aus einem Skript statt aus einem festen `<meta>`, damit Chrome alle Skripte gleichzeitig lädt. Die Sprachliste der Einführung steht fest in `index.html` und reagiert sofort. | [243](https://github.com/jbkstr/lauscher/pull/243) |
-| 31.12.2026 | Codex | Pride-Theme „Tutti Frutti“ neben Metal frei wählbar, mit hellen und dunklen Farben in allen 21 Sprachen. | [#242](https://github.com/jbkstr/lauscher/pull/242) |
 
 ## Gerade in Arbeit
-- **/entdecken** (Codex, `codex/entdecken`): Sechs Hörvergleiche in DE und EN, Übungslinks und Verweise in Über und /android. Einstiege im Browser geprüft. Offen sind VoiceOver, TalkBack und Ton am Gerät sowie die PR-Freigabe.
 
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
@@ -25,6 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Gerät (in der Web-App auf lauscher.app, am Handy vom Home-Bildschirm)
 
+- [ ] `/entdecken` auf iPhone und Android mit VoiceOver und TalkBack testen, Klang und synchrone Anzeige prüfen.
 - [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen
 - [ ] Android, aus Firefox installiert: Leisten nach einem Theme-Wechsel und das App-Icon beim zweiten Hinzufügen auf einem echten Gerät prüfen. Aus Chrome neu installiert: Ist die Navigationsleiste im Dunkelmodus dunkel (`theme_color` fehlt dafür im Manifest)? Neues App-Icon auch auf dem iPhone ansehen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
