@@ -61,7 +61,7 @@ def poses():
         for variants in moods.values():
             yield from variants
     build = runpy.run_path(str(SCRIPTS / "build-mascot-hd.py"))
-    src = (SAMPLES / "mascot-bundle.js").read_text(encoding="utf-8")
+    src = (SAMPLES / "mascot-start-bundle.js").read_text(encoding="utf-8")
     for mood, uri in re.findall(r'^  ([a-z]+): "(data:image/png;base64,[^"]+)"', src, re.M):
         if mood != "logo":
             yield f"standard_{mood}_01", kit["decode"](uri)

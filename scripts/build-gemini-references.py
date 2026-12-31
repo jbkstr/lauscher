@@ -12,7 +12,7 @@ Erzeugt:
   lauscher-art-director/lauscher-references.pdf       alles als eine PDF (Skills nehmen keine PNG/JPG an)
 
 Quelle sind samples/mascot-hd-bundle.js (384 px, Reihenfolge = Platz in der Varianten-Liste) und für das Logo-
-Brustbild samples/mascot-bundle.js (nur klein vorhanden). Farbpalette und App-Icon bleiben, wie sie sind.
+Brustbild samples/mascot-start-bundle.js (nur klein vorhanden). Farbpalette und App-Icon bleiben, wie sie sind.
 Weiß statt transparent, weil manche Bild-KIs angehängte Transparenz als Schwarz lesen.
 
 Aufruf:
@@ -81,10 +81,10 @@ def load_hd():
 
 
 def load_logo() -> Image.Image:
-    src = (ROOT / "samples" / "mascot-bundle.js").read_text(encoding="utf-8")
+    src = (ROOT / "samples" / "mascot-start-bundle.js").read_text(encoding="utf-8")
     m = re.search(r"\blogo: \"(data:image/[a-z]+;base64,[^\"]+)\"", src)
     if not m:
-        sys.exit("Fehler: Logo-Brustbild in samples/mascot-bundle.js nicht gefunden.")
+        sys.exit("Fehler: Logo-Brustbild in samples/mascot-start-bundle.js nicht gefunden.")
     return decode(m.group(1))
 
 

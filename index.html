@@ -5483,9 +5483,10 @@
     </svg>
   </div>
 
-  <!-- Maskottchen-Kleinposen (~858 KB) erst am Body-Ende laden, damit das HTML-Parsing und der Startbildschirm
-       (samples/mascot-splash-bundle.js) sofort frei laufen; vor DOMContentLoaded steht alles für die Startseite bereit. -->
-  <script src="samples/mascot-bundle.js"></script>
+  <!-- Zum Start genügt eine kleine Maskottchen-Pose je Stimmung (~150 KB). Die übrigen (~870 KB) holt loadMascotBundle
+       (js/themes-mascot.js) nach dem Klavier, damit weder die Einführung noch der erste Ton auf sie warten. -->
+  <script src="samples/mascot-start-bundle.js"></script>
+  <script type="text/plain" data-lazy-mascot="small" data-lazy-src="samples/mascot-bundle.js"></script>
   <!-- Instrument-Samples (~12 MB) blockieren den Start nicht: audio.js lädt Welle 1 erst nach dem ersten Paint
        und inaktive Stems auf iOS/Low-RAM nur noch bei Bedarf. Build-, Sync-, SW- und Prüfskripte finden sie über
        data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->

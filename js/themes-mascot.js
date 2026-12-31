@@ -66,6 +66,9 @@ function getMascotVariantsForMood(mood = "idle") {
   const list = standardMascotVariants(variantsMap, key);
   if (list.length > 0) return list;
   if (!map) return [];
+  // Bis samples/mascot-bundle.js geladen ist: die Start-Pose, für die Startseite dazu die sitzende
+  const seated = (typeof LAUSCHER_MASCOT_SEATED_URIS !== "undefined" && LAUSCHER_MASCOT_SEATED_URIS) ? LAUSCHER_MASCOT_SEATED_URIS[key] : "";
+  if (map[key] && seated) return [map[key], seated];
   const fallback = map[key]
     || (key === "awaiting" ? map.thinking : "")
     || (key === "thinking" ? map.awaiting : "")
@@ -81,9 +84,42 @@ function getMascotVariantsForMood(mood = "idle") {
 // diese Slots (inkl. Übungsbühnen-Sticker „stage“ & Einsing-Bühne „warmup“) ziehen ihre Posen
 // aus dem HD-Pool, sobald er geladen ist und die Stimmung dort vorkommt.
 const MASCOT_HD_SLOTS = new Set(["hero", "space", "stage", "warmup", "break", "welcomeGreet", "welcomeFirstSound", "dailyRound", "homework"]);
+let _mascotBundleLoad = null;
 let _mascotHdBundleLoad = null;
 let _mascotMetalBundleLoad = null;
 let _mascotMetalHdBundleLoad = null;
+
+function isMascotBundleReady() {
+  return typeof LAUSCHER_MASCOT_VARIANTS !== "undefined";
+}
+
+// Lädt nach dem Start die übrigen kleinen Posen (im Mobile-Bundle sind sie eingebettet). Sichtbare Bären bleiben stehen,
+// erst der nächste Wechsel nutzt die volle Auswahl.
+function loadMascotBundle() {
+  if (isMascotBundleReady()) return Promise.resolve(true);
+  if (_mascotBundleLoad) return _mascotBundleLoad;
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-mascot="small"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  _mascotBundleLoad = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = placeholder.getAttribute("data-lazy-src");
+    script.async = true;
+    script.onload = () => {
+      const ok = isMascotBundleReady();
+      if (!ok) _mascotBundleLoad = null;
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _mascotBundleLoad = null;
+      script.remove?.();
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return _mascotBundleLoad;
+}
 
 function isMascotMetalBundleReady() {
   return typeof LAUSCHER_MASCOT_METAL_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_VARIANTS);
@@ -469,7 +505,7 @@ function getMascotSVG(mood = "idle", options = null) {
     `;
   }
 
-  // Fallback-Vektorgrafik falls mascot-bundle.js im isolierten Test nicht geladen wurde
+  // Fallback-Vektorgrafik falls mascot-start-bundle.js im isolierten Test nicht geladen wurde
   const earLeftRotate = mood === "question"
     ? "rotate(-10 16.5 16)"
     : (mood === "listening" || mood === "happy" ? "rotate(-5 16.5 16)" : (mood === "awaiting" ? "rotate(-8 16.5 16)" : ""));
