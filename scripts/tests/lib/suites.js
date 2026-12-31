@@ -393,6 +393,10 @@ const SUITES = {
     title: "Service Worker & PWA-Update",
     files: ["sw.js", "scripts/build-sw.py", "app.js", "js/session-registry.js", "version.js", "manifest.webmanifest"]
   },
+  "saved-data": {
+    title: "Feste Vergleichsliste: IDs, Fortschritts-Schlüssel, geteilte Links, alte Profile",
+    files: ["js/catalogs.js", "js/homework.js", "js/settings-share.js", "js/practice-mix.js", "js/profile.js", "js/categories-progress.js", "js/learning-paths.js", "js/achievements.js", "js/themes-mascot.js", "js/exam.js"]
+  },
   "audit": {
     title: "Audit-Regressionen (Pakete 0.x–4.x)",
     files: []

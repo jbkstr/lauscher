@@ -65,6 +65,14 @@ Wann welche Prüfung läuft, regelt [scripts/finish.py](../../scripts/finish.py)
 - Die Zeitzone ist fest `Europe/Berlin`. Der Runner setzt `TZ` beim Start auf `LAUSCHER_TEST_TZ`, eine andere Zone also über diese Variable wählen, nicht über `TZ`.
 - Fehler geben den Befehl zum gezielten Wiederholen aus (`--seed`, `--suite`, `--filter`). Ein Fehler, der nur unter einem anderen Seed auftritt, ist echt: beheben, nicht den Seed festnageln.
 
+## Feste Vergleichsliste (Suite `saved-data`)
+
+`scripts/tests/fixtures/saved-data.json` hält fest, was in Profilen und verschickten Links steht: Übungs- und Stufen-IDs mit Link und Fortschritts-Schlüssel, Prüfungen, Lernpfade, Meilensteine, Titel, Themes, Speicherschlüssel, 96 Links mit Optionen und 9 alte Profile samt Ergebnis nach der Migration. Rundlauf-Tests merken nicht, wenn sich Schreiben und Lesen gemeinsam ändern, diese Liste schon.
+
+- Bestehende Einträge nie ändern oder löschen. Schlägt der Test fehl, den Code korrigieren.
+- Ausnahme ist eine bewusste Migration: neuen Sollwert im Pull Request begründen.
+- Neue Übungen, Stufen, Themes usw. ergänzt `LAUSCHER_ADD_SAVED_DATA=1 node scripts/run-tests.js --suite=saved-data`. Der Lauf trägt nur Fehlendes nach.
+
 ## Allowlists (bewusste Ausnahmen, immer mit Begründung)
 
 Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nicht stumm ignoriert. Jeder Wächter meldet auch **veraltete** Einträge, die nicht mehr nötig sind. Die Listen stehen am Dateianfang:
