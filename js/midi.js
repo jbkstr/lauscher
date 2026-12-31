@@ -811,6 +811,17 @@ function refreshWebMidiDevices({ fromStateChange = false, forceLocalControl = fa
   syncAllMidiUI({ devicesChanged: changed });
 }
 
+function showMidiDevicesFoundToast() {
+  if (typeof showAppToast !== "function") return;
+  const n = getSelectedMidiDevices().length;
+  showAppToast(
+    n > 0
+      ? tf("{n} Keyboard(s) gefunden", "{n} keyboard(s) found", { n })
+      : tr("Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?", "No keyboard found — is it switched on and connected by cable or Bluetooth?"),
+    n > 0 ? "success" : "error"
+  );
+}
+
 async function rescanMidiDevices({ userInitiated = true } = {}) {
   if (!_midi.prefs.enabled) return false;
   _midi.transport = detectMidiTransport();
@@ -821,15 +832,7 @@ async function rescanMidiDevices({ userInitiated = true } = {}) {
         const res = await plugin.start();
         applyNativeMidiCapabilities(res);
         updateNativeDeviceList(res?.devices || [], { forceLocalControl: userInitiated });
-        if (userInitiated && typeof showAppToast === "function") {
-          const n = getSelectedMidiDevices().length;
-          showAppToast(
-            n > 0
-              ? tf("{n} Keyboard(s) gefunden", "{n} keyboard(s) found", { n })
-              : tr("Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?", "No keyboard found — is it switched on and connected by cable or Bluetooth?"),
-            n > 0 ? "success" : "error"
-          );
-        }
+        if (userInitiated) showMidiDevicesFoundToast();
         return true;
       } catch (e) {}
     }
@@ -841,15 +844,7 @@ async function rescanMidiDevices({ userInitiated = true } = {}) {
       syncAllMidiUI();
     }
     const ok = await enableWebMidiTransport({ userInitiated, silentRefresh: !userInitiated });
-    if (userInitiated && ok && typeof showAppToast === "function") {
-      const n = getSelectedMidiDevices().length;
-      showAppToast(
-        n > 0
-          ? tf("{n} Keyboard(s) gefunden", "{n} keyboard(s) found", { n })
-          : tr("Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?", "No keyboard found — is it switched on and connected by cable or Bluetooth?"),
-        n > 0 ? "success" : "error"
-      );
-    }
+    if (userInitiated && ok) showMidiDevicesFoundToast();
     return ok;
   }
   return false;
@@ -1243,6 +1238,47 @@ function findSolfegeKeyboardBtnByPc(pc) {
   }) || null;
 }
 
+/** Noch nicht richtig gegriffener Akkord: Fehlversuch zählen und auf der Bühne sagen, was fehlt. */
+function showMidiChordAttempt(ex, target, targetMidis, held, res, { wrongOctaveMain, holdAllText }) {
+  // Vollständig gegriffener, aber falscher Akkord zählt wie ein falscher Tipp
+  const isWrongChord = res.status === "wrong-notes" && held.length >= targetMidis.length;
+  if (res.status === "wrong-octave" || isWrongChord) {
+    if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
+    if (typeof noteNotationReviewAnswer === "function") noteNotationReviewAnswer(ex, target, false);
+  }
+  if (!document.getElementById("centralStageCard")) return;
+
+  const heldText = held.map(formatMidiNoteDisplay).join(" · ");
+  if (res.status === "wrong-octave") {
+    showStageFeedback(
+      "stage-wrong",
+      "thinking",
+      tr("RICHTIGER AKKORD, ANDERE OKTAVE", "RIGHT CHORD, WRONG OCTAVE"),
+      wrongOctaveMain,
+      tr("Spiele den Akkord in der notierten Oktavlage!", "Play the chord in the written octave!")
+    );
+    announceStageFeedback();
+  } else if (res.status === "incomplete" && res.matchedCount > 0) {
+    showStageFeedback(
+      "stage-playing",
+      "listening",
+      tf("AKKORDTON {found}/{total}", "CHORD TONE {found}/{total}", { found: res.matchedCount, total: res.totalCount }),
+      heldText,
+      holdAllText
+    );
+    announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
+  } else if (isWrongChord) {
+    showStageFeedback(
+      "stage-wrong",
+      "thinking",
+      tr("NOCH NICHT GANZ", "NOT QUITE"),
+      heldText,
+      tr("Prüfe Vorzeichen und Lage im Notensystem.", "Check accidentals and octave on the staff.")
+    );
+    announceStageFeedback();
+  }
+}
+
 function handleNotationMidiNoteOn(ex, midi, velocity) {
   if (ex?.isIntervalReading || ex?.isNotationEntry) return;
   if (!ex || !ex.targetItem) {
@@ -1271,45 +1307,10 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
       return;
     }
 
-    const isWrongAttempt = res.status === "wrong-octave" || (res.status === "wrong-notes" && held.length >= targetMidis.length);
-    if (isWrongAttempt) {
-      if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
-      if (typeof noteNotationReviewAnswer === "function") noteNotationReviewAnswer(ex, target, false);
-    }
-
-    if (document.getElementById("centralStageCard")) {
-      if (res.status === "wrong-octave") {
-        setCentralStageMode("stage-wrong");
-        updateStageMascot("thinking");
-        document.getElementById("stageSubtext").textContent = tr("RICHTIGER AKKORD, ANDERE OKTAVE", "RIGHT CHORD, WRONG OCTAVE");
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
-        document.getElementById("stageFunctionText").textContent = tr(
-          "Spiele den Akkord in der notierten Oktavlage!",
-          "Play the chord in the written octave!"
-        );
-        announceStageFeedback();
-      } else if (res.status === "incomplete" && res.matchedCount > 0) {
-        setCentralStageMode("stage-playing");
-        updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = tf("AKKORDTON {found}/{total}", "CHORD TONE {found}/{total}", {
-          found: res.matchedCount,
-          total: res.totalCount
-        });
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
-        document.getElementById("stageFunctionText").textContent = tr("Halte alle Töne in beiden Systemen gleichzeitig gedrückt!", "Hold all notes in both staves together!");
-        announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
-      } else if (res.status === "wrong-notes" && held.length >= targetMidis.length) {
-        setCentralStageMode("stage-wrong");
-        updateStageMascot("thinking");
-        document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
-        document.getElementById("stageFunctionText").textContent = tr(
-          "Prüfe Vorzeichen und Lage im Notensystem.",
-          "Check accidentals and octave on the staff."
-        );
-        announceStageFeedback();
-      }
-    }
+    showMidiChordAttempt(ex, target, targetMidis, held, res, {
+      wrongOctaveMain: held.map(formatMidiNoteDisplay).join(" · "),
+      holdAllText: tr("Halte alle Töne in beiden Systemen gleichzeitig gedrückt!", "Hold all notes in both staves together!")
+    });
     return;
   }
 
@@ -1337,46 +1338,10 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
       return;
     }
 
-    // Vollständig gegriffener, aber falscher Akkord zählt wie ein falscher Tipp
-    const isWrongAttempt = res.status === "wrong-octave" || (res.status === "wrong-notes" && held.length >= targetMidis.length);
-    if (isWrongAttempt) {
-      if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
-      if (typeof noteNotationReviewAnswer === "function") noteNotationReviewAnswer(ex, target, false);
-    }
-
-    if (document.getElementById("centralStageCard")) {
-      if (res.status === "wrong-octave") {
-        setCentralStageMode("stage-wrong");
-        updateStageMascot("thinking");
-        document.getElementById("stageSubtext").textContent = tr("RICHTIGER AKKORD, ANDERE OKTAVE", "RIGHT CHORD, WRONG OCTAVE");
-        document.getElementById("stageMainText").textContent = target.chordSymbol || "?";
-        document.getElementById("stageFunctionText").textContent = tr(
-          "Spiele den Akkord in der notierten Oktavlage!",
-          "Play the chord in the written octave!"
-        );
-        announceStageFeedback();
-      } else if (res.status === "incomplete" && res.matchedCount > 0) {
-        setCentralStageMode("stage-playing");
-        updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = tf("AKKORDTON {found}/{total}", "CHORD TONE {found}/{total}", {
-          found: res.matchedCount,
-          total: res.totalCount
-        });
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
-        document.getElementById("stageFunctionText").textContent = tr("Halte alle Akkordtöne gleichzeitig gedrückt!", "Hold all chord tones together!");
-        announceStageFeedback({ delayMs: A11Y_PROGRESS_DELAY_MS });
-      } else if (res.status === "wrong-notes" && held.length >= targetMidis.length) {
-        setCentralStageMode("stage-wrong");
-        updateStageMascot("thinking");
-        document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
-        document.getElementById("stageMainText").textContent = held.map(formatMidiNoteDisplay).join(" · ");
-        document.getElementById("stageFunctionText").textContent = tr(
-          "Prüfe Vorzeichen und Lage im Notensystem.",
-          "Check accidentals and octave on the staff."
-        );
-        announceStageFeedback();
-      }
-    }
+    showMidiChordAttempt(ex, target, targetMidis, held, res, {
+      wrongOctaveMain: target.chordSymbol || "?",
+      holdAllText: tr("Halte alle Akkordtöne gleichzeitig gedrückt!", "Hold all chord tones together!")
+    });
     return;
   }
 
@@ -1433,18 +1398,38 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
   }
 }
 
+/** Bildschirmtaste zur gespielten Taste; `keySyllable` nur, wenn sie zur aktuellen Tonleiter gehört. */
+function findMidiScaleKey(midi) {
+  const pc = ((midi % 12) + 12) % 12;
+  const keyBtn = findSolfegeKeyboardBtnByPc(pc);
+  const isScaleKey = Boolean(keyBtn && (keyBtn.classList.contains("piano-key-scale") || keyBtn.classList.contains("key-in-scale")));
+  return {
+    pc,
+    keyBtn,
+    keySyllable: (isScaleKey && keyBtn.dataset.syllable) || null,
+    keyMidi: keyBtn ? parseInt(keyBtn.dataset.midi, 10) : midi
+  };
+}
+
+function showMidiOutsideScaleStage(midi) {
+  if (!document.getElementById("centralStageCard")) return;
+  showStageFeedback(
+    "stage-wrong",
+    "thinking",
+    tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE"),
+    wrongAnswerText(formatMidiNoteDisplay(midi)),
+    tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.")
+  );
+  announceStageFeedback();
+}
+
 function handleSolfegeMidiNoteOn(ex, midi, velocity) {
   if (!ex || state.solfegeAnswered) {
     playMidiAppTone(midi, velocity, 0.75);
     return;
   }
-  const pc = ((midi % 12) + 12) % 12;
-  const keyBtn = findSolfegeKeyboardBtnByPc(pc);
-  const keySyllable = keyBtn?.dataset?.syllable || null;
-  const keyMidi = keyBtn ? parseInt(keyBtn.dataset.midi, 10) : midi;
-  const isActiveScaleKey = Boolean(keyBtn && (keyBtn.classList.contains("piano-key-scale") || keyBtn.classList.contains("key-in-scale")));
-
-  if (isActiveScaleKey && keySyllable && typeof handleSolfegeKeyClick === "function") {
+  const { pc, keyBtn, keySyllable, keyMidi } = findMidiScaleKey(midi);
+  if (keySyllable && typeof handleSolfegeKeyClick === "function") {
     const isHit = keyMidi === ex.targetItem?.midi || (ex.targetItem?.syllable === "Do" && keySyllable === "Do");
     if (!isHit) {
       playMidiAppTone(midi, velocity, 0.55);
@@ -1465,14 +1450,7 @@ function handleSolfegeMidiNoteOn(ex, midi, velocity) {
   }
   if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
   if (typeof noteSessionReviewAnswer === "function") noteSessionReviewAnswer(ex, false);
-  if (document.getElementById("centralStageCard")) {
-    setCentralStageMode("stage-wrong");
-    updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
-    document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiNoteDisplay(midi));
-    document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
-    announceStageFeedback();
-  }
+  showMidiOutsideScaleStage(midi);
 }
 
 function handleMelodyMidiNoteOn(ex, midi, velocity) {
@@ -1480,13 +1458,8 @@ function handleMelodyMidiNoteOn(ex, midi, velocity) {
     playMidiAppTone(midi, velocity, 0.75);
     return;
   }
-  const pc = ((midi % 12) + 12) % 12;
-  const keyBtn = findSolfegeKeyboardBtnByPc(pc);
-  const keySyllable = keyBtn?.dataset?.syllable || null;
-  const keyMidi = keyBtn ? parseInt(keyBtn.dataset.midi, 10) : midi;
-  const isActiveScaleKey = Boolean(keyBtn && (keyBtn.classList.contains("piano-key-scale") || keyBtn.classList.contains("key-in-scale")));
-
-  if (isActiveScaleKey && keySyllable && typeof handleMelodyKeyClick === "function") {
+  const { pc, keyBtn, keySyllable, keyMidi } = findMidiScaleKey(midi);
+  if (keySyllable && typeof handleMelodyKeyClick === "function") {
     playMidiAppTone(midi, velocity, 0.55);
     handleMelodyKeyClick(
       { midi: keyMidi, pc, syllable: keySyllable, noteLabel: formatMidiNoteDisplay(midi) },
@@ -1502,14 +1475,7 @@ function handleMelodyMidiNoteOn(ex, midi, velocity) {
     return;
   }
   if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
-  if (document.getElementById("centralStageCard")) {
-    setCentralStageMode("stage-wrong");
-    updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("NICHT IN DER TONLEITER", "OUTSIDE THE SCALE");
-    document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiNoteDisplay(midi));
-    document.getElementById("stageFunctionText").textContent = tr("Dieser Ton gehört nicht zur aktuellen Tonleiter.", "That note is not in the current scale.");
-    announceStageFeedback();
-  }
+  showMidiOutsideScaleStage(midi);
 }
 
 // ---------- UI-Sync: Einstellungen, Status-Chips & Schnell-Popover ----------
