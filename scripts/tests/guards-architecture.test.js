@@ -429,10 +429,16 @@ module.exports = (t) => {
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
-    for (const page of ["/", "/*.html"]) {
-      const rule = headers.split("\n").findIndex(line => line === page);
-      assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
+    const rules = new Map(headers.split(/^(?=\/)/m).slice(1).map(block => {
+      const [page, ...lines] = block.split("\n").filter(line => !line.startsWith("#"));
+      return [page, lines.join("\n")];
+    }));
+    for (const page of ["/*.html", "/android", "/entdecken", "/lehrkraefte", "/teachers"]) {
+      assert.match(rules.get(page) || "", /^\s+Cache-Control:.*\bno-transform\b/m, `no-transform fehlt für ${page}`);
     }
+    // Die App selbst muss komprimiert ankommen, „no-transform“ verhindert das
+    assert.ok(!rules.has("/") && !rules.has("/*"), "„/“ braucht keine eigene Regel");
+    assert.match(rules.get("/index.html") || "", /^\s+! Cache-Control\n\s+Cache-Control: public, max-age=0, must-revalidate$/m);
     assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
   });
 
