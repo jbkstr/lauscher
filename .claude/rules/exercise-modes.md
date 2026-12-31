@@ -7,6 +7,8 @@ paths:
   - "js/root-choice.js"
   - "js/notation-generators.js"
   - "js/exercises.js"
+  - "js/melody-staff.js"
+  - "js/sing-along.js"
   - "js/interval-lesson.js"
   - "js/inner-hearing.js"
   - "js/listening-aid.js"

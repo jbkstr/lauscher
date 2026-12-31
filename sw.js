@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-84357073494d";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-8dda775cd314";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -85,6 +85,8 @@ const PRECACHE_URLS = [
   "./js/notation-scale-entry.js",
   "./js/first-steps.js",
   "./js/exercises.js",
+  "./js/melody-staff.js",
+  "./js/sing-along.js",
   "./js/glass-controls.js",
   "./js/exercise-stage.js",
   "./js/exercise-notation.js",
@@ -193,7 +195,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=9af7ee111e9a",
+  "./index.html": "./index.html?h=63ed59735ed7",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
@@ -267,7 +269,9 @@ const PRECACHE_KEYS = {
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=4ba2e87ca394",
   "./js/notation-scale-entry.js": "./js/notation-scale-entry.js?h=25dbad323d03",
   "./js/first-steps.js": "./js/first-steps.js?h=b8883c74a30a",
-  "./js/exercises.js": "./js/exercises.js?h=10d1f28f44ef",
+  "./js/exercises.js": "./js/exercises.js?h=3021c65d9c48",
+  "./js/melody-staff.js": "./js/melody-staff.js?h=5e88d84ca258",
+  "./js/sing-along.js": "./js/sing-along.js?h=9122e3e218d9",
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
   "./js/exercise-stage.js": "./js/exercise-stage.js?h=a8c9b1cbe5b9",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=7ac83ef60319",

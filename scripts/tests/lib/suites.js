@@ -91,7 +91,7 @@ const SUITES = {
   },
   "answers": {
     title: "Antwort-Auswertung aller Mechaniken",
-    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercises.js", "js/exercise-notation.js", "js/interval-help.js", "js/soundstage.js", "js/intonation.js"]
+    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/exercise-notation.js", "js/interval-help.js", "js/soundstage.js", "js/intonation.js"]
   },
   "musical-moments": {
     title: "Klingende Antwort und Musik zu „Sitzt jetzt sicher“ (Tonsatz, Ablauf, Stille, Überspringen)",
@@ -123,7 +123,7 @@ const SUITES = {
   },
   "voice-dictation": {
     title: "Mehrstimmige Diktate – Zeitachse, Stimmenwechsel und Außenstimmen (C4/C5)",
-    files: ["js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/exercises.js", "audio.js"]
+    files: ["js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "audio.js"]
   },
   "jazz-progressions": {
     title: "Jazzverbindungen, Stimmführung und Eingabe",
@@ -147,27 +147,27 @@ const SUITES = {
   },
   "voice-listening": {
     title: "Stimmen heraushören – 2- und 3-stimmige Auswahlübungen (C4 / Phase 5b)",
-    files: ["js/voice-listening.js", "js/voice-dictation.js", "js/catalogs.js", "js/profile-schema.js", "js/categories.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
+    files: ["js/voice-listening.js", "js/voice-dictation.js", "js/catalogs.js", "js/profile-schema.js", "js/categories.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "notation-two-voice": {
     title: "Zweistimmiges Diktat – festes Raster & freie Dauer (C4 / Phase 5c)",
-    files: ["js/notation-two-voice.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories-notation.js", "js/catalogs.js", "js/profile-schema.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
+    files: ["js/notation-two-voice.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories-notation.js", "js/catalogs.js", "js/profile-schema.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "cadence-dictation": {
     title: "Akkordfolgen-Diktat – Symbole, Stellung & Außenstimmen (C5 / Phase 5d)",
-    files: ["js/cadence-dictation.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories.js", "js/catalogs.js", "js/profile-schema.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
+    files: ["js/cadence-dictation.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories.js", "js/catalogs.js", "js/profile-schema.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
-    files: ["js/notation.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js", "js/why-sound.js"]
+    files: ["js/notation.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js", "js/why-sound.js"]
   },
   "note-names": {
     title: "Tonnamen: richtiger Stammton in Intervallen, Akkorden, Leitern, Melodien, Werkzeugen und Rückschau",
-    files: ["js/music-utils.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/midi-play.js", "js/freeplay.js", "js/fretboard.js", "js/piano-guide.js", "js/exercises.js", "js/exam.js", "js/interval-help.js"]
+    files: ["js/music-utils.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/midi-play.js", "js/freeplay.js", "js/fretboard.js", "js/piano-guide.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/exam.js", "js/interval-help.js"]
   },
   "cadence": {
     title: "Kadenzen: Schlussarten, Umkehrungen & Funktionssymbole",
-    files: ["js/notation.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
+    files: ["js/notation.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
   },
   "exam": {
     title: "Prüfungsmodus",
@@ -235,7 +235,7 @@ const SUITES = {
   },
   "exercise-ui": {
     title: "Übungs-UI, Transportleiste & Pillen-Fenster",
-    files: ["js/exercises.js", "js/exercise-stage.js", "js/exercise-notation.js", "js/icons.js"]
+    files: ["js/exercises.js", "js/melody-staff.js", "js/sing-along.js", "js/exercise-stage.js", "js/exercise-notation.js", "js/icons.js"]
   },
   "layout": {
     title: "Feste Übungshöhe (fitExerciseLayout) & Querformat",
@@ -399,7 +399,7 @@ const SUITES = {
   },
   "listen-only": {
     title: "„Nur hören“, Summ-Pause und Solfège-Schleife",
-    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercises.js"]
+    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercises.js", "js/melody-staff.js", "js/sing-along.js"]
   },
   "root-choice": {
     title: "Auswahl von Grundton, Tonart und Umfang am Badge",
