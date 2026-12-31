@@ -10,15 +10,14 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Kombi-Prüfungen Leistungsfach und Hochschulgrundlagen: Diktat „Wie in der echten Prüfung“ als dritte Wahl unter „Wiederholungs-Limit“, in allen 21 Sprachen (`isRealExamDictation`). | [250](https://github.com/jbkstr/lauscher/pull/250) |
 | 31.12.2026 | Codex | `/entdecken` in DE und EN mit sechs Hörvergleichen und Übungseinstiegen. Verlinkt auf `/android` und in Über hinter „Lauscher teilen“. | [248](https://github.com/jbkstr/lauscher/pull/248) |
 | 31.12.2026 | Claude 1 | Seite für Lehrkräfte unter `/lehrkraefte` und `/teachers` (DE und EN): drei fertige Hausaufgaben mit QR-Code, Anleitung, Datenschutz in fünf Sätzen. Eintrag „Für Lehrkräfte“ im Über-Fenster in allen 21 Sprachen. | [247](https://github.com/jbkstr/lauscher/pull/247) |
 | 31.12.2026 | Codex | Sechs wischbare Motive auf `/android` mit Großansicht, Themes und Lauschebär in DE und EN. | [246](https://github.com/jbkstr/lauscher/pull/246) |
 | 31.12.2026 | Claude 1 | „Gerade knifflig“ in zwei Teilen: vier Aufgaben nur mit dem verwechselten Paar (zählen nicht für „Sitzt sicher“), dann vier mit der ganzen Stufe. Gilt in Übungen mit der Pille „Auswahl“, in allen 21 Sprachen (`getFocusDrillPairKeys`). | [245](https://github.com/jbkstr/lauscher/pull/245) |
-| 31.12.2026 | Claude 1 | Einsteiger-Tour in der Einführung gekürzt, in allen 21 Sprachen: „Die Bausteine der Musik“ mit je zwei Klängen zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul), erste Übung per Tipp wählen, drei kurze Tipps. | [244](https://github.com/jbkstr/lauscher/pull/244) |
 
 ## Gerade in Arbeit
 
-- **Diktat wie in der echten Prüfung** (Claude 1, Zweig `claude/project-thread-hmsn2q`): fertig und geprüft in DE und EN. Es fehlen das Ja für den Pull Request und die 19 Übersetzungen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
