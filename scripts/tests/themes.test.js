@@ -283,6 +283,35 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Tutti Frutti steht frei neben Metal und behält die gewählte Darstellung", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const id = "tuttifrutti";
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const basic = html.slice(html.indexOf('id="themeList"'), html.indexOf('id="bonusThemeList"'));
+    const cards = [...basic.matchAll(/<button[^>]*data-theme-choice="([\w-]+)"[^>]*>/g)];
+    const metal = cards.findIndex(m => m[1] === "metal");
+    assert.ok(metal >= 0);
+    assert.equal(cards[metal + 1][1], id);
+    assert.doesNotMatch(cards[metal + 1][0], /data-explorer-hide/);
+    assert.equal(sb.getBonusThemeLockInfo(id).isBonus, false);
+    for (const explorerMode of [false, true]) {
+      appState.settings.explorerMode = explorerMode;
+      for (const look of ["light", "dark", "system"]) {
+        sb.setThemePreference(id);
+        sb.setAppearancePreference(look);
+        const effective = sb.resolveEffectiveAppearance(look);
+        const root = sb.document.documentElement;
+        assert.equal(root.getAttribute("data-theme"), id);
+        assert.equal(root.getAttribute("data-appearance"), effective);
+        assert.equal(sb.loadVisualPrefs().theme, id);
+        assert.equal(sb.loadVisualPrefs().appearance, look);
+        const key = sb.getCustomThemeStartTemplateKey();
+        assert.equal(key, id + "-" + effective);
+        assert.equal(getLex("CUSTOM_THEME_TEMPLATES")[key].bgBase, getLex("THEME_PALETTE_META")[id][effective].bg);
+      }
+    }
+  });
+
   t.test("Themes für Farbsehschwächen: Zeile direkt unter den Bonus-Themes, vier frei wählbare Karten, Zeile nennt das aktive Theme", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");

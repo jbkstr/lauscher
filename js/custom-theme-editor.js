@@ -17,7 +17,7 @@ function getCustomThemeStartTemplateKey() {
   const isDark = customEntry
     ? Boolean(customEntry.isDark)
     : (theme === "mitternacht" || theme === "klangkosmos" || resolveEffectiveAppearance(state.settings.appearance) === "dark");
-  const base = ["morgentau", "abenddaemmerung", "ambient"].includes(theme) ? theme : "waldlichtung";
+  const base = ["morgentau", "abenddaemmerung", "ambient", "tuttifrutti"].includes(theme) ? theme : "waldlichtung";
   return `${base}-${isDark ? "dark" : "light"}`;
 }
 
@@ -500,7 +500,9 @@ const CUSTOM_THEME_TEMPLATE_SPECS = [
   { key: "abenddaemmerung-dark",  i18nKey: "space.tplDuskDark",     fallback: "Jazz • Dunkel" },
   { key: "ambient-light",         i18nKey: "space.tplAmbientLight", fallback: "Ambient • Hell" },
   { key: "ambient-dark",          i18nKey: "space.tplAmbientDark",  fallback: "Ambient • Dunkel" },
-  { key: "metal-dark",            i18nKey: "space.tplMetal",        fallback: "Metal • Dunkel" }
+  { key: "metal-dark",            i18nKey: "space.tplMetal",        fallback: "Metal • Dunkel" },
+  { key: "tuttifrutti-light",     i18nKey: "space.tplTuttiFruttiLight", fallback: "Tutti Frutti • Hell" },
+  { key: "tuttifrutti-dark",      i18nKey: "space.tplTuttiFruttiDark",  fallback: "Tutti Frutti • Dunkel" }
 ];
 let _customThemeTemplateKey = CUSTOM_THEME_TEMPLATE_SPECS[0].key;
 

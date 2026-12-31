@@ -508,7 +508,7 @@ const COLOR_VISION_THEMES = [
   { id: "cvd-tritan", nameKey: "settings.themeTritan" },
   { id: "cvd-achromat", nameKey: "settings.themeAchromat" }
 ];
-const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos",
+const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "tuttifrutti", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos",
   "cvd-protan", "cvd-deutan", "cvd-tritan", "cvd-achromat"];
 const CUSTOM_THEME_SLOT_IDS = ["custom_1", "custom_2", "custom_3"];
 const ALL_VALID_THEMES = [...VALID_THEMES, ...CUSTOM_THEME_SLOT_IDS];
@@ -622,6 +622,24 @@ const CUSTOM_THEME_TEMPLATES = {
     lilac: "#34445E", lilacStrong: "#A9C3E6",
     statusOk: "#5FBF94", statusWarn: "#E69A55", statusErr: "#E17C7C",
     borderStrong: "rgba(227, 230, 235, 0.22)"
+  },
+  "tuttifrutti-light": {
+    bgBase: "#F5EEF1", surfaceWhite: "#FFFDFC", surfaceWarm: "#F2E7EC", surfaceHover: "#EBDFE6",
+    raccoonDark: "#39243A", raccoonMid: "#61465B",
+    sage: "#C3E3DA", sageStrong: "#245949",
+    peach: "#F4D2CC", peachStrong: "#8E3943",
+    lilac: "#E2DBF4", lilacStrong: "#51417C",
+    statusOk: "#368562", statusWarn: "#BB641A", statusErr: "#C74F60",
+    borderStrong: "rgba(89, 51, 81, 0.22)"
+  },
+  "tuttifrutti-dark": {
+    bgBase: "#211822", surfaceWhite: "#322535", surfaceWarm: "#3B2B3C", surfaceHover: "#50384E",
+    raccoonDark: "#FFF1F4", raccoonMid: "#E3CFDC",
+    sage: "#2E524B", sageStrong: "#A1E2CA",
+    peach: "#68383E", peachStrong: "#FFCCCC",
+    lilac: "#4C3B64", lilacStrong: "#E1D3FC",
+    statusOk: "#69CBA7", statusWarn: "#F6A65C", statusErr: "#FA8696",
+    borderStrong: "rgba(252, 211, 228, 0.26)"
   },
   "metal-dark": {
     bgBase: "#090A0D", surfaceWhite: "#121419", surfaceWarm: "#191C22", surfaceHover: "#232730",
@@ -1302,6 +1320,32 @@ const THEME_PALETTE_META = {
       wave1: "#58A6E6",
       wave2: "#EB6A78",
       wave3: "#9EA6B4"
+    }
+  },
+  tuttifrutti: {
+    light: {
+      bg: "#F5EEF1",
+      swatches: ["#F5EEF1", "#70335F", "#EFDCE6", "#E2DBF4"],
+      grid: "rgba(57, 36, 58, 0.25)",
+      zeroLine: "rgba(57, 36, 58, 0.12)",
+      track1Label: "#245949",
+      track2Label: "#8E3943",
+      track3Label: "#39243A",
+      wave1: "#368562",
+      wave2: "#C74F60",
+      wave3: "#70335F"
+    },
+    dark: {
+      bg: "#211822",
+      swatches: ["#211822", "#EDB3D2", "#54344C", "#4C3B64"],
+      grid: "rgba(255, 241, 244, 0.22)",
+      zeroLine: "rgba(255, 241, 244, 0.12)",
+      track1Label: "#A1E2CA",
+      track2Label: "#FFCCCC",
+      track3Label: "#FFF1F4",
+      wave1: "#69CBA7",
+      wave2: "#FA8696",
+      wave3: "#E1D3FC"
     }
   },
   konzertsaal: {

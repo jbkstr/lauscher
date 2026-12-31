@@ -1,0 +1,166 @@
+/* Tutti Frutti – Beere für die Bedienung, das Spektrum nur an der Hauptkarte. */
+:root[data-theme="tuttifrutti"] body {
+  background-image: var(--tutti-wash);
+}
+
+:root[data-theme="tuttifrutti"] :is(
+  #headerMainTitle, .section-heading, .tools-sec-title, .account-sec-head h3, .k-sec-title,
+  #viewHome .quote-badge, #viewHome .hero-quote-new-btn, .central-stage.stage-idle .stage-main,
+  #metroBpmValue, .metro-bpm-unit, .metro-tempo-name, #viewPathDetail .subpage-section-title
+) {
+  color: var(--tutti-berry);
+}
+
+:root[data-theme="tuttifrutti"] #heroStaff {
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, black 32% 78%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent 1%, black 32% 78%, transparent 99%);
+}
+
+:root[data-theme="tuttifrutti"] #heroStaff > g[stroke] {
+  stroke: var(--tutti-berry);
+  stroke-opacity: 0.32;
+}
+
+:root[data-theme="tuttifrutti"] #heroStaffNotes { fill: var(--tutti-berry); }
+:root[data-theme="tuttifrutti"] #heroHalf ellipse { stroke: var(--tutti-berry); }
+
+:root[data-theme="tuttifrutti"] :is(
+  #viewHome .home-continue-pill, #dailyRoundBackdrop .btn-primary-action, #examPracticeWeakestBtn
+) {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+:root[data-theme="tuttifrutti"] :is(#viewHome, #viewTools) .badge-sage {
+  background: var(--lilac);
+  color: var(--lilac-strong);
+}
+
+:root[data-theme="tuttifrutti"] :is(
+  #viewHome .badge-peach, #viewTools .badge-peach, #viewHome .home-daily-icon,
+  #viewHome .home-path-icon, #viewPathDetail .category-type-row.is-current .node-circle,
+  #dailyRoundBackdrop .btn-secondary-action, #dailyRoundEncoreBtn
+) {
+  background: var(--tutti-bloom);
+  color: var(--tutti-berry);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="tuttifrutti"] :is(.home-path-bar span, #viewPathDetail .lp-progress span) {
+  background: var(--tutti-berry);
+}
+
+:root[data-theme="tuttifrutti"] #bottomNav .nav-tab.active {
+  color: var(--tutti-berry);
+}
+
+:root[data-theme="tuttifrutti"] #bottomNav .nav-tab.active .nav-icon-pill,
+:root[data-theme="tuttifrutti"] #metroTapCircle:not(.is-beat-accent, .is-beat-normal, .is-beat-muted, .is-tap-pulse, :active) {
+  background: var(--tutti-bloom);
+  color: var(--tutti-berry);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+
+:root[data-theme="tuttifrutti"] #metroTapCircle:not(.is-beat-accent) :is(.metro-tap-label, .metro-tap-sub) {
+  color: var(--tutti-berry);
+}
+
+:root[data-theme="tuttifrutti"] #viewMetronome .metro-beat-tile.is-current {
+  outline-color: var(--tutti-berry);
+}
+
+:root[data-theme="tuttifrutti"] #viewKnowledgeDetail .comping-example {
+  background: var(--tutti-bloom);
+  color: var(--raccoon-dark);
+}
+
+:root[data-theme="tuttifrutti"] #viewSpace :is(.practice-cal-day, .practice-cal-swatch, .account-hero-copy) {
+  --sage-soft: var(--tutti-petal);
+  --sage: var(--tutti-bloom);
+  --sage-strong: var(--tutti-berry);
+}
+
+:root[data-theme="tuttifrutti"] {
+  --glass-choice: var(--tutti-bloom);
+}
+
+@supports (color: color-mix(in srgb, white, black)) {
+  :root[data-theme="tuttifrutti"][data-appearance] {
+    --glass-choice: linear-gradient(160deg, var(--tutti-bloom), color-mix(in srgb, var(--tutti-bloom) 89%, var(--tutti-berry)));
+  }
+}
+
+:root[data-theme="tuttifrutti"] #viewSpace :is(.practice-cal-day, .practice-cal-swatch).lvl-2 {
+  background: var(--tutti-bloom);
+  background: color-mix(in srgb, var(--tutti-bloom) 74%, var(--tutti-berry));
+}
+
+/* Die Konturen verändern weder Layout noch Trefferflächen. Ohne Masken bleibt
+   der normale Kartenrand sichtbar. Metronom und Stimmgerät bleiben ruhig. */
+@media (forced-colors: none) {
+  /* Teilrand am oberen Kartenrand für Lernpfade, Tagesrunde und Mein Konto. */
+  :root[data-theme="tuttifrutti"] :where(
+    #viewPaths .subpage-nodes-grid, .lp-hero-card, #spaceOverviewCard .account-card, .daily-round-dialog
+  ) {
+    position: relative;
+  }
+
+  :root[data-theme="tuttifrutti"] :where(
+    #viewPaths .subpage-nodes-grid, .lp-hero-card, #spaceOverviewCard .account-card, .daily-round-dialog
+  )::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    inset-inline: 11%;
+    height: 2.31px;
+    opacity: 0.94;
+    background: linear-gradient(90deg, transparent -18%, var(--tutti-pride-ink), transparent 118%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
+    z-index: 2;
+  }
+
+  @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+    :root[data-theme="tuttifrutti"] :where(
+      .home-action-group, .central-stage, .exam-result-emblem,
+      .tools-hub-section:first-child .tools-card-group, .k-hub-section:first-child .k-card-group,
+      #knowledgeDetailContent > .knowledge-card:first-child, .cof-lab-card,
+      #categoryPageContent > .cat-group:first-of-type .category-types-list,
+      #categoryPageContent > .subpage-section:first-child > .subpage-nodes-grid,
+      #examSetupContent .exam-setup-section:first-of-type .exam-card-group,
+      .freeplay-stage-card, .fb-stage-card, .drone-hero-card, .transpose-hero-card, .nns-card:first-child
+    ) {
+      position: relative;
+    }
+
+    :root[data-theme="tuttifrutti"] :where(
+      .home-action-group, .central-stage, .exam-result-emblem,
+      .tools-hub-section:first-child .tools-card-group, .k-hub-section:first-child .k-card-group,
+      #knowledgeDetailContent > .knowledge-card:first-child, .cof-lab-card,
+      #categoryPageContent > .cat-group:first-of-type .category-types-list,
+      #categoryPageContent > .subpage-section:first-child > .subpage-nodes-grid,
+      #examSetupContent .exam-setup-section:first-of-type .exam-card-group,
+      .freeplay-stage-card, .fb-stage-card, .drone-hero-card, .transpose-hero-card, .nns-card:first-child
+    )::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: -0.4px;
+      border-radius: inherit;
+      padding: 1.75px;
+      background: linear-gradient(100deg, var(--tutti-pride-ink));
+      opacity: var(--tutti-pride-opacity);
+      -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+      mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    :root[data-theme="tuttifrutti"] .exam-result-emblem::before {
+      background: linear-gradient(115deg, var(--tutti-pride-ink));
+    }
+
+    :root[data-theme="tuttifrutti"] #stageMascotWrap { z-index: 2; }
+  }
+}
