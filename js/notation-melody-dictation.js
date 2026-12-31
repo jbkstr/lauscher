@@ -490,6 +490,17 @@ function melodyBarToSoundSpans(resolvedEvents) {
 }
 
 /**
+ * Passt ein eingetragener Ton zur Lösung? Gleicher Klang auf derselben Notenlinie.
+ * Mit `anyChromaticSpelling` genügt bei leiterfremden Tönen der Klang: Dis und Es vor E sind dann gleichwertig.
+ */
+function isMatchingMelodyDictNote(sig, clefId, target, draft, anyChromaticSpelling = false) {
+  if (!target || !draft || target.midi !== draft.midi) return false;
+  if (target.staffStep === draft.staffStep) return true;
+  return anyChromaticSpelling
+    && target.accidental !== getNotationNoteFromStaffStep(clefId, target.staffStep, 0, sig).keySigAccidental;
+}
+
+/**
  * Reine Bewertungsfunktion für das freie Melodiediktat (Tonhöhe + Dauer gemeinsam).
  * 1. Prüft zuerst taktweise Unter-/Überfüllung als Eingabeproblem ohne Fehlwertung.
  * 2. Vergleicht jeden Takt isoliert nach klanglicher Zeitachse (Rhythmus) und Tonhöhe/Vorzeichen.
@@ -499,6 +510,7 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
   const count = targetBars?.length || 0;
   const requireKeySignature = Boolean(options?.requireKeySignature);
   const targetSig = normalizeNotationKeySigId(sig || "none");
+  const sameNote = (ts, ds) => isMatchingMelodyDictNote(targetSig, clefId, ts, ds, Boolean(options?.anyChromaticSpelling));
   const draftSig = requireKeySignature
     ? normalizeNotationKeySigId(options?.draftKeySignatureId || "none")
     : targetSig;
@@ -552,9 +564,7 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
     && (!checkIn || Boolean(ts.tiedIn) === Boolean(b[k].tiedIn))
     && (!checkOut || Boolean(ts.tiedOut) === Boolean(b[k].tiedOut))
   );
-  const samePitchList = (a, b) => a.length === b.length && a.every((ts, k) =>
-    ts.midi === b[k].midi && ts.staffStep === b[k].staffStep
-  );
+  const samePitchList = (a, b) => a.length === b.length && a.every((ts, k) => sameNote(ts, b[k]));
   const coreBarOk = Array.from({ length: count }, (_, i) =>
     sameTiming(tSlices[i], dSlices[i], { checkIn: false, checkOut: false }) && samePitchList(tSlices[i], dSlices[i])
   );
@@ -600,7 +610,7 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
           else pitchDetail = ds.staffStep < ts.staffStep ? "too-low" : "too-high";
           break;
         }
-        if (ds.staffStep !== ts.staffStep) {
+        if (!sameNote(ts, ds)) {
           pitchOk = false;
           pitchDetail = "enharmonic";
           break;
@@ -629,7 +639,7 @@ function evaluateMelodyDictation(sig, targetBars, draftBars, barTicks, clefId = 
   // Sicherheitsnetz: abweichende Gesamtspannen dürfen nie als „correct“ durchgehen
   const globalMatch = targetAllSpans.length === draftAllSpans.length && targetAllSpans.every((ts, k) =>
     ts.start === draftAllSpans[k].start && ts.end === draftAllSpans[k].end
-    && ts.midi === draftAllSpans[k].midi && ts.staffStep === draftAllSpans[k].staffStep
+    && sameNote(ts, draftAllSpans[k])
   );
   if (wrongBars.length === 0 && !globalMatch) {
     const firstDiff = tSlices.findIndex((ts, i) => !sameTiming(ts, dSlices[i]) || !samePitchList(ts, dSlices[i]));

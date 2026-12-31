@@ -383,6 +383,160 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems.slice(0, 30), [], problems.slice(0, 30).join("\n"));
   });
 
+  t.test("Eigenes Intervall-Training: Auch abwärts liegen alle Zieltöne in der gewählten Tonleiter, sonst fehlt ihr Name", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const SCALES = {
+      ionian: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10], phrygian: [0, 1, 3, 5, 7, 8, 10], lydian: [0, 2, 4, 6, 7, 9, 11],
+      mixolydian: [0, 2, 4, 5, 7, 9, 10], aeolian: [0, 2, 3, 5, 7, 8, 10], locrian: [0, 1, 3, 5, 6, 8, 10],
+      harm_minor: [0, 2, 3, 5, 7, 8, 11], mel_minor: [0, 2, 3, 5, 7, 9, 11]
+    };
+    const setTraining = (scale, scope, pool = null) => Object.assign(state.settings,
+      { intervalDifficulty: 10, intervalCustomScale: scale, intervalCustomScope: scope, intervalCustomRoot: "2", intervalCustomPool: pool });
+    for (const [scale, pcs] of Object.entries(SCALES)) {
+      for (const scope of ["triad", "lower", "upper", "full"]) {
+        setTraining(scale, scope);
+        for (const mode of ["interval-melodic", "interval-melodic-down"]) {
+          state.settings.mode = mode;
+          for (let i = 0; i < 12; i++) {
+            const ex = generate(`${scale} ${scope} ${mode}`);
+            assert.ok(pcs.includes(sb.normalizePitchClass(ex.targetMidi - ex.effectiveRootMidi)), `${scale} ${scope} ${mode}: ${ex.reviewKey}`);
+          }
+        }
+      }
+    }
+    setTraining("ionian", "full");
+    assert.deepEqual([...sb.getActiveIntervalCustomPool("interval-melodic-down")], ["P1", "m2", "m3", "P4", "P5", "m6", "m7", "P8"]);
+    assert.equal(sb.getIntervalCustomBadgeLabel("interval-melodic-down"), "D • Dur (Ionisch)");
+    assert.match(sb.getIntervalCustomDownHint(), /Abwärts vom Grundton sind es andere Intervalle: /);
+    // Selbst gewählt: große Terz und Quinte liegen nur aufwärts in Dur
+    setTraining("ionian", "full", ["M3", "P5"]);
+    assert.equal(sb.getIntervalCustomBadgeLabel("interval-melodic"), "D • Dur (Ionisch)");
+    assert.equal(sb.getIntervalCustomBadgeLabel("interval-melodic-down"), "D • Eigene Auswahl");
+    assert.equal(sb.getIntervalCustomDownHint(), "");
+  });
+
+  t.test("Prüfungen „Intervalle spielen“: Gefragt wird genau, was die Beschreibung nennt", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const all = [...getLex("INTERVAL_RANGE_LEVEL_POOLS")[13]];
+    const expected = {
+      midi_interval_l1: ["P1", "M3", "P5", "P8"], // „Prime, gr. Terz, Quinte & Oktave aufwärts“
+      midi_interval_l2: all, // „Alle 12 Intervalle bis zur Oktave“
+      midi_interval_l3: [...sb.getStandardIntervalKeys()] // „inkl. Tritonus, kleiner & großer None“
+    };
+    for (const [id, pool] of Object.entries(expected)) {
+      sb.startCategoryExam("interval", id);
+      const seen = new Set(), signs = new Set();
+      for (let i = 0; i < 300; i++) {
+        sb.generateMidiIntervalExercise();
+        seen.add(state.currentExercise.reviewKey);
+        if (state.currentExercise.reviewKey !== "P1") signs.add(state.currentExercise.directionSign);
+      }
+      assert.deepEqual([...seen].sort(), [...pool].sort(), id);
+      assert.deepEqual([...signs].sort(), id === "midi_interval_l1" ? [1] : [-1, 1], id);
+      state.exam = null;
+    }
+  });
+
+  t.test("Kadenzen, Stufe 1: Jede angebotene Stufe kann am Schluss gefragt sein, auch der Trugschluss", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    for (const mode of ["cadence", "cadence-minor"]) {
+      Object.assign(state.settings, { mode, difficulty: 1, cadencePos: "last" });
+      const asked = new Set();
+      let choices = [];
+      for (let i = 0; i < 160; i++) {
+        const ex = generate(`${mode}, Stufe 1`);
+        asked.add(ex.targetItem.key);
+        choices = ex.choices;
+      }
+      assert.deepEqual([...asked].sort(), [...choices].sort(), mode);
+    }
+  });
+
+  t.test("Modi hören: Wendung und Akkordpendel passen nur zu einem der angebotenen Modi", { tier: "fast" }, () => {
+    const modes = getLex("MODES_TRAINING_DATA");
+    const fits = (offsets, key) => {
+      const scale = new Set(modes[key].intervals.map(sb.normalizePitchClass));
+      return offsets.every(offset => scale.has(sb.normalizePitchClass(offset)));
+    };
+    for (const [levels, getOffsets] of [[getLex("MODE_CHAR_LEVELS"), mode => mode.charTurn], [getLex("MODE_CADENCE_LEVELS"), mode => mode.vampOffsets.flat()]]) {
+      for (const [level, { choices }] of Object.entries(levels)) {
+        for (const key of choices) {
+          const offsets = getOffsets(modes[key]);
+          assert.deepEqual([...choices].filter(other => fits(offsets, other)), [key], `Stufe ${level}, ${key}: ${offsets}`);
+        }
+      }
+    }
+  });
+
+  t.test("Akkorde lesen: In der Auswahl steht nur ein richtiger Name, auch bei Sus-Akkorden", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const tonesOf = key => {
+      const { letter, acc, qualityKey } = sb.parseNotationChordChoiceKey(key);
+      return sb.spellNotationChord(letter, acc, qualityKey).toneSpecs.map(tone => tone.pc).sort((a, b) => a - b).join();
+    };
+    const seen = new Set();
+    for (const level of [1, 2, 3, 4]) {
+      setModeLevel(state, "notation-chords", level);
+      for (let i = 0; i < 60; i++) {
+        for (const item of generate("Akkorde lesen").notationQueue) {
+          const heard = item.chordTones.map(tone => tone.pc).sort((a, b) => a - b).join();
+          assert.deepEqual([...item.choices].filter(key => tonesOf(key) === heard), [item.key], `${item.toneNames}: ${item.choices}`);
+          seen.add(item.qualityKey);
+        }
+      }
+    }
+    assert.ok(seen.has("sus2") && seen.has("sus4") && seen.has("aug") && seen.has("dim7"));
+  });
+
+  t.test("Notenreihe: Ein Vorzeichen gilt weiter, danach steht vor der abweichenden Note ein eigenes Zeichen", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const drawn = item => item.isGrandMulti ? [...item.trebleTones, ...item.bassTones] : item.isChord ? item.chordTones : [item];
+    let naturals = 0;
+    const check = (ex, label) => {
+      const valid = new Map();
+      ex.notationQueue.flatMap(drawn).forEach(tone => {
+        const place = `${tone.clefId}|${tone.staffStep}`;
+        const sign = tone.shownAccidental;
+        const read = sign === "nat" ? 0 : sign || (valid.has(place) ? valid.get(place) : tone.keySigAccidental);
+        assert.equal(read, tone.accidental, `${label}: ${tone.displayName} ist nicht eindeutig zu lesen`);
+        if (sign === "nat" && !tone.keySigAccidental) naturals++;
+        valid.set(place, tone.accidental);
+      });
+    };
+    for (const [mode, level] of [["notation-treble", 4], ["notation-bass", 4], ["notation-mixed", 4], ["notation-grand", 2], ["notation-grand", 5], ["notation-chords", 2]]) {
+      for (const keyMode of ["none", "medium"]) {
+        state.settings.notationKeyMode = keyMode;
+        setModeLevel(state, mode, level);
+        for (let i = 0; i < 12; i++) {
+          const ex = generate(mode);
+          check(ex, `${mode} ${level}`);
+          for (let step = 0; step < 4; step++) {
+            sb.shiftAndAdvanceNotationQueue(ex, "correct", "", "", "", null);
+            check(ex, `${mode} ${level}, weitergerückt`);
+          }
+          assert.strictEqual(ex.targetItem, ex.notationQueue[0]);
+        }
+      }
+    }
+    assert.ok(naturals > 20, `zu wenige Fälle: ${naturals}`);
+  });
+
+  t.test("Symbole: Fine und Schlussstrich heißen beide „Ende“ und stehen nie als Falschantwort beieinander", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const asked = new Set();
+    for (const level of [4, 5]) {
+      setModeLevel(state, "notation-symbols", level);
+      for (let i = 0; i < 400; i++) {
+        const ex = generate("Symbole");
+        const other = { fine: "final-barline", "final-barline": "fine" }[ex.termId];
+        if (!other) continue;
+        asked.add(ex.termId);
+        assert.ok(!ex.choices.includes(other), `${ex.termId}: ${ex.choices}`);
+      }
+    }
+    assert.equal(asked.size, 2);
+  });
+
   // Aufgabenprüfung zu Dur/Moll: Einstieg und Dreiklänge auf Stufe 1, reproduzierbar über den Seed des Laufs
   const TRIAD_BY_STEPS = { "4,7": "maj", "3,7": "min", "3,6": "dim", "4,8": "aug" };
   const TRIAD_CASES = [["chord-arp-up", "CHORD_ENTRY_LEVEL"], ["chord-arp-up", 1], ["interval-chords", 1]];

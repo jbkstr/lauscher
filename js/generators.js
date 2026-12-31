@@ -638,11 +638,13 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
   const isRandomPos = state.settings.cadencePos === "random";
   const targetIndex = isRandomPos ? Math.floor(Math.random() * 4) : 3;
 
+  // Der letzte Takt deckt alle vier angebotenen Stufen ab, vi als Trugschluss
   const cadencesL1 = [
     ["I", "IV", "V", "I"],
     ["I", "vi", "IV", "V"],
     ["I", "V", "vi", "IV"],
-    ["I", "IV", "I", "V"]
+    ["I", "IV", "I", "V"],
+    ["I", "IV", "V", "vi"]
   ];
 
   // Erweiterter L1-Pool für Zufallstakte: deckt an jeder Position 1–4 alle Stufen (I, IV, V, vi) gleichmäßig ab
@@ -651,7 +653,6 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
     ["I", "I", "IV", "V"],
     ["I", "V", "I", "vi"],
     ["I", "IV", "vi", "I"],
-    ["I", "IV", "V", "vi"],
     ["vi", "IV", "I", "V"],
     ["IV", "V", "I", "I"],
     ["IV", "I", "V", "I"],
@@ -1076,8 +1077,17 @@ function getEffectiveIntervalCustomScope(scaleId = "ionian", scope = "full") {
   return ids.includes("full") ? "full" : "lower";
 }
 
-function getIntervalCustomDefaultPool(scaleId = "ionian", rawScope = "full") {
+/** Abwärts zählt der obere Grundton: Dieselben Tonleitertöne bilden dort andere Intervalle (C–E aufwärts, c–E abwärts). */
+function getDescendingScalePool(pool) {
+  const semitones = new Set(pool.map(key => 12 - HARMONIC_DATA.intervals[key].semitones));
+  return getStandardIntervalKeys().filter(key => semitones.has(HARMONIC_DATA.intervals[key].semitones));
+}
+
+function getIntervalCustomDefaultPool(scaleId = "ionian", rawScope = "full", mode = null) {
   const preset = INTERVAL_SCALE_PRESETS[scaleId] || INTERVAL_SCALE_PRESETS.ionian;
+  if (mode === "interval-melodic-down" && preset.id !== "chromatic") {
+    return getDescendingScalePool(getIntervalCustomDefaultPool(scaleId, rawScope));
+  }
   const scope = getEffectiveIntervalCustomScope(preset.id, rawScope);
   if (scope === "triad") return [...preset.triad];
   if (scope === "lower") {
@@ -1093,41 +1103,71 @@ function getIntervalCustomDefaultPool(scaleId = "ionian", rawScope = "full") {
   return [...preset.pool];
 }
 
-function getActiveIntervalCustomPool() {
-  const allOrder = Object.keys(HARMONIC_DATA.intervals);
+/** Selbst angetippte Intervalle, null = Vorgabe aus Tonleiter und Umfang. */
+function getManualIntervalCustomPool() {
   const custom = state?.settings?.intervalCustomPool;
-  if (Array.isArray(custom)) {
-    const valid = allOrder.filter(k => custom.includes(k));
-    if (isValidIntervalCustomPoolSize(valid.length)) return valid;
-  }
-  return getIntervalCustomDefaultPool(
+  if (!Array.isArray(custom)) return null;
+  const valid = Object.keys(HARMONIC_DATA.intervals).filter(k => custom.includes(k));
+  return isValidIntervalCustomPoolSize(valid.length) ? valid : null;
+}
+
+function getActiveIntervalCustomPool(mode = null) {
+  return getManualIntervalCustomPool() || getIntervalCustomDefaultPool(
     state?.settings?.intervalCustomScale || "ionian",
-    state?.settings?.intervalCustomScope || "full"
+    state?.settings?.intervalCustomScope || "full",
+    mode
   );
+}
+
+/** Liegen alle Zieltöne in der gewählten Tonleiter? Sonst darf ihr Name nicht bei der Aufgabe stehen. */
+function isIntervalCustomPoolInScale(mode = null) {
+  const preset = INTERVAL_SCALE_PRESETS[state?.settings?.intervalCustomScale] || INTERVAL_SCALE_PRESETS.ionian;
+  if (preset.id === "chromatic") return true;
+  const semitones = key => HARMONIC_DATA.intervals[key].semitones;
+  const scalePcs = new Set(preset.pool.map(key => semitones(key) % 12));
+  const sign = mode === "interval-melodic-down" ? -1 : 1;
+  return getActiveIntervalCustomPool(mode).every(key => scalePcs.has(normalizePitchClass(sign * semitones(key))));
+}
+
+function getIntervalCustomScaleDisplay(mode = null) {
+  return isIntervalCustomPoolInScale(mode) ? getLocalizedIntervalCustomScaleLabel() : tr("Eigene Auswahl", "Custom selection");
+}
+
+/** Welche Intervalle abwärts an die Stelle der angezeigten treten, "" wenn es dieselben sind (eigene Auswahl, Chromatisch). */
+function getIntervalCustomDownHint(formatKey = key => getLocalizedIntervalDef(key).short) {
+  const down = getActiveIntervalCustomPool("interval-melodic-down");
+  const up = getActiveIntervalCustomPool();
+  if (down.length === up.length && down.every(key => up.includes(key))) return "";
+  return tf("Abwärts vom Grundton sind es andere Intervalle: {list}", "Going down from the root, they are different intervals: {list}", {
+    list: down.map(formatKey).join(" • ")
+  });
+}
+
+/** Stammbuchstabe des selbst gewählten Grundtons. Er hängt nur von der Tonleiter ab: cis- statt des-Moll, gis- statt as-Phrygisch. */
+function getIntervalCustomRootLetter(pc) {
+  const { id, pool } = INTERVAL_SCALE_PRESETS[state?.settings?.intervalCustomScale] || INTERVAL_SCALE_PRESETS.ionian;
+  const minorKey = ["harm_minor", "mel_minor"].includes(id) ? INTERVAL_SCALE_PRESETS.aeolian.pool : []; // auch sie: cis- statt des-Moll
+  return pickIntervalRootLetter(MODES_ROOT_MIDI_BY_PC[pc], [...pool, ...minorKey]);
 }
 
 function getIntervalCustomRootLabel(rootSetting = state?.settings?.intervalCustomRoot ?? "random") {
   const v = String(rootSetting ?? "random");
   if (/^(?:[0-9]|1[01])$/.test(v)) {
-    return getModesRootDisplayName(MODES_ROOT_MIDI_BY_PC[Number(v)]);
+    return spellMidiOnLetter(MODES_ROOT_MIDI_BY_PC[Number(v)], getIntervalCustomRootLetter(Number(v)), false);
   }
   return tr("Zufall", "Random");
 }
 
-function getIntervalCustomBadgeLabel() {
-  const rootLbl = getIntervalCustomRootLabel();
-  const scaleLbl = getLocalizedIntervalCustomScaleLabel();
-  return `${rootLbl} • ${scaleLbl}`;
+function getIntervalCustomBadgeLabel(mode = null) {
+  return `${getIntervalCustomRootLabel()} • ${getIntervalCustomScaleDisplay(mode)}`;
 }
 
-function getIntervalCustomSummaryLabel() {
-  const rootLbl = getIntervalCustomRootLabel();
-  const scaleLbl = getLocalizedIntervalCustomScaleLabel();
-  return `${scaleLbl} (${rootLbl})`;
+function getIntervalCustomSummaryLabel(mode = null) {
+  return `${getIntervalCustomScaleDisplay(mode)} (${getIntervalCustomRootLabel()})`;
 }
 
-/** Intervall-Auswahl je Stufe (gemeinsam für Intervall-Übungen und „Intervalle treffen“). */
-function getIntervalPoolForLevel(lvl) {
+/** Intervall-Auswahl je Stufe (gemeinsam für Intervall-Übungen und „Intervalle treffen“), im eigenen Training je Richtung. */
+function getIntervalPoolForLevel(lvl, mode = null) {
   if (lvl === 2) return ["P1", "M2", "M3", "P4"];
   if (lvl === 3) return ["P5", "M6", "M7", "P8"];
   if (lvl === 4) return ["P1", "M2", "M3", "P4", "P5", "M6", "M7", "P8"];
@@ -1136,20 +1176,22 @@ function getIntervalPoolForLevel(lvl) {
   if (lvl === 7) return ["P1", "M2", "m3", "P4"];
   if (lvl === 8) return ["P5", "m6", "m7", "P8"];
   if (lvl === 9) return ["P1", "M2", "m3", "P4", "P5", "m6", "m7", "P8"];
-  if (lvl === 10) return getActiveIntervalCustomPool();
+  if (lvl === 10) return getActiveIntervalCustomPool(mode);
   if (typeof INTERVAL_RANGE_LEVEL_POOLS === "object" && Object.prototype.hasOwnProperty.call(INTERVAL_RANGE_LEVEL_POOLS, lvl)) {
     return [...INTERVAL_RANGE_LEVEL_POOLS[lvl]];
   }
   return ["P1", "M3", "P5", "P8"];
 }
 
+/** Prüfungsstufen mit eigener Intervall-Auswahl (Hören und Spielen), sonst null. */
+function getExamIntervalPool() {
+  const pool = state.exam?.active ? state.exam.fixedIntervalPool : null;
+  return Array.isArray(pool) && pool.length >= 2 ? [...pool] : null;
+}
+
 function generateIntervalExercise(rootMidi, intervalMode) {
   const lvl = parseInt(state.settings.intervalDifficulty, 10) || 1;
-  let pool = getIntervalPoolForLevel(lvl);
-  if (state.exam?.active && Array.isArray(state.exam.fixedIntervalPool) && state.exam.fixedIntervalPool.length >= 2) {
-    pool = [...state.exam.fixedIntervalPool];
-  }
-  pool = limitAnswerPool(pool);
+  const pool = limitAnswerPool(getExamIntervalPool() || getIntervalPoolForLevel(lvl, intervalMode));
 
   const chosenKey = pickTargetKeyWithSessionReview(intervalMode, pool, getLastTargetKeyForType(intervalMode));
   const targetDef = getLocalizedIntervalDef(chosenKey);
@@ -1170,7 +1212,7 @@ function generateIntervalExercise(rootMidi, intervalMode) {
     if (/^(?:[0-9]|1[01])$/.test(customRoot)) {
       const baseMidi = MODES_ROOT_MIDI_BY_PC[Number(customRoot)] || 60;
       effectiveRootMidi = isMelodicDown && baseMidi < 64 ? baseMidi + 12 : baseMidi;
-      refLetter = USUAL_ROOT_LETTERS[Number(customRoot)]; // selbst gewählt: heißt wie in der Auswahl
+      refLetter = getIntervalCustomRootLetter(Number(customRoot)); // selbst gewählt: heißt wie in der Auswahl
     } else if (!isMelodic && !isDrone) {
       effectiveRootMidi = MODES_ROOT_MIDI_BY_PC[Math.floor(Math.random() * 12)];
     }
@@ -1311,7 +1353,7 @@ function generateSingIntervalExercise() {
   const targetLetter = getIntervalTargetLetter(chosenKey, rootMidi, refLetter, sign);
   const refDisplay = spellMidiOnLetter(rootMidi, refLetter, true);
   const targetDisplay = spellMidiOnLetter(targetMidi, targetLetter, true);
-  const arrow = isDown ? "↘" : "↗";
+  const arrow = semis ? (isDown ? "↘" : "↗") : ""; // eine Prime hat keine Richtung
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
   state.currentExercise = {
@@ -1346,7 +1388,7 @@ function generateSingIntervalExercise() {
       targetMidi,
       refLetter,
       targetLetter,
-      taskMain: `${def.short} ${arrow}`,
+      taskMain: `${def.short} ${arrow}`.trim(),
       taskLabel: def.label
     }
   };
@@ -1370,7 +1412,7 @@ function generateMidiIntervalExercise() {
   const levels = MIDI_PLAY_MODE_CATALOG["midi-interval"].levels;
   const lvlRaw = parseInt(state.settings.midiIntervalDifficulty, 10);
   const lvl = levels.includes(lvlRaw) ? lvlRaw : 1;
-  const pool = getIntervalPoolForLevel(lvl);
+  const pool = getExamIntervalPool() || getIntervalPoolForLevel(lvl);
   const dirSetting = state.settings.midiIntervalDirection || "up";
   const isDown = dirSetting === "down" || (dirSetting === "mixed" && Math.random() < 0.5);
   const sign = isDown ? -1 : 1;
@@ -1389,7 +1431,7 @@ function generateMidiIntervalExercise() {
   const targetLetter = getIntervalTargetLetter(chosenKey, rootMidi, rootLetter, sign);
   const refDisplay = spellMidiPlayNote(rootMidi, rootLetter);
   const targetDisplay = spellMidiPlayNote(targetMidi, targetLetter);
-  const arrow = isDown ? "↘" : "↗";
+  const arrow = semis ? (isDown ? "↘" : "↗") : ""; // eine Prime hat keine Richtung
   state.currentKey = WARMUP_KEY_CODES_BY_PC[rootPc] || "C";
 
   state.currentExercise = {
@@ -1413,7 +1455,7 @@ function generateMidiIntervalExercise() {
     },
     bars: [
       { symbol: refDisplay, label: tr("Ausgangston", "Starting Note"), short: "♪", notes: [midiToNote(rootMidi)], bass: null },
-      { symbol: `${def.short} ${arrow}`, label: def.label, short: def.short, notes: [midiToNote(targetMidi)], bass: null, key: chosenKey }
+      { symbol: `${def.short} ${arrow}`.trim(), label: def.label, short: def.short, notes: [midiToNote(targetMidi)], bass: null, key: chosenKey }
     ],
     choices: pool,
     reviewScope: "midi-interval",
@@ -3047,8 +3089,8 @@ function pickNotationChordQualityFamily(level, targetQualityKey, rootLetter, roo
   return group;
 }
 
-function pickNotationChordDistractorRoot(rootLetter, rootAcc, qualityGroup, keySig, lowestTone, inversion) {
-  const rootPc = ((NOTATION_LETTER_PC[rootLetter] + rootAcc) % 12 + 12) % 12;
+function pickNotationChordDistractorRoot(targetChord, qualityGroup, keySig, lowestTone, inversion) {
+  const { letter: rootLetter, acc: rootAcc, rootPc } = targetChord;
   const rootIdx = NOTATION_LETTERS.indexOf(rootLetter);
   const candidates = [];
   const seen = new Set([`${rootLetter}:${rootAcc}`]);
@@ -3085,10 +3127,12 @@ function pickNotationChordDistractorRoot(rootLetter, rootAcc, qualityGroup, keyS
   // Rückfall auf Stammtöne
   NOTATION_LETTERS.forEach(l => pushCandidate(l, 0));
 
+  // Kein zweiter richtiger Name: E–A–H ist zugleich Esus4 und Asus2, auch C+ und E+ bestehen aus denselben Tönen.
+  const getToneSet = chord => chord.toneSpecs.map(tone => tone.pc).sort((a, b) => a - b).join();
+  const targetToneSet = getToneSet(targetChord);
   for (const cand of candidates) {
-    if (qualityGroup.every(q => Boolean(spellNotationChord(cand.letter, cand.acc, q)))) {
-      return cand;
-    }
+    const chords = qualityGroup.map(q => spellNotationChord(cand.letter, cand.acc, q));
+    if (chords.every(chord => chord && getToneSet(chord) !== targetToneSet)) return cand;
   }
   return null;
 }
@@ -3174,7 +3218,7 @@ function buildNotationChordItem(ex, prevItem = null) {
       continue;
     }
 
-    const distractorRoot = pickNotationChordDistractorRoot(rootLetter, rootAcc, qualityGroup, keySig, tones[0], inversion);
+    const distractorRoot = pickNotationChordDistractorRoot(spelled, qualityGroup, keySig, tones[0], inversion);
     if (!distractorRoot) continue;
 
     const groupA = qualityGroup.map(q => makeNotationChordChoiceKey(rootLetter, rootAcc, q));
@@ -3473,6 +3517,32 @@ function buildNextNotationQueueNote(ex, prevNote = null) {
   return pickRandomNotationNoteItem(clefId, ex.level, prevNote, ex.keySignatureId || "none");
 }
 
+/**
+ * Die Notenreihe hat keine Taktstriche: Ein Versetzungszeichen gilt also für alle folgenden Noten an derselben Stelle.
+ * Weicht eine davon ab (F nach Fis), bekommt sie ihr eigenes Zeichen und behält es beim Weiterrücken.
+ */
+function markNotationQueueSigns(ex) {
+  const valid = new Map();
+  const mark = tone => {
+    const place = `${tone.clefId}|${tone.staffStep}`;
+    const needsSign = !tone.shownAccidental && valid.has(place) && valid.get(place) !== tone.accidental;
+    valid.set(place, tone.accidental);
+    return needsSign ? { ...tone, shownAccidental: tone.accidental || "nat" } : tone;
+  };
+  ex.notationQueue.forEach((item, idx, queue) => {
+    if (item.isGrandMulti) {
+      const trebleTones = item.trebleTones.map(mark);
+      const bassTones = item.bassTones.map(mark);
+      queue[idx] = { ...item, trebleTones, bassTones, chordTones: [...bassTones, ...trebleTones].sort((a, b) => a.midi - b.midi) };
+    } else if (item.isChord) {
+      const chordTones = item.chordTones.map(mark);
+      queue[idx] = { ...item, chordTones, shownAccidental: chordTones[0].shownAccidental };
+    } else {
+      queue[idx] = mark(item);
+    }
+  });
+}
+
 function populateNotationExerciseQueue(ex) {
   if (!ex) return;
   if (ex.isNotationEntry) return populateNotationBuild(ex);
@@ -3485,6 +3555,7 @@ function populateNotationExerciseQueue(ex) {
     const prev = i > 0 ? ex.notationQueue[i - 1] : null;
     ex.notationQueue.push(buildNextNotationQueueNote(ex, prev));
   }
+  markNotationQueueSigns(ex);
   ex.targetItem = ex.notationQueue[0] || null;
   ex.choices = ex.isChordReading && Array.isArray(ex.targetItem?.choices) ? [...ex.targetItem.choices] : [];
   ex.keyName = getLocalizedNotationClefName(ex.targetItem?.clefId || ex.baseClefId || "treble");

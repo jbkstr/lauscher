@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 2 | Fachprüfung, Teil Übungen: Klang, Notenbild, Bewertung und Auswahl in rund 30 Punkten berichtigt, dazu neue Tests und Texte in allen 21 Sprachen. | [262](https://github.com/jbkstr/lauscher/pull/262) |
 | 31.12.2026 | Claude 2 | Komprimierte App-Seite aus PR 260 zurückgenommen: Cloudflare fügte dadurch das Skript „JavaScript Detections“ samt Cookie ein, obwohl der Bot Fight Mode aus ist. | [261](https://github.com/jbkstr/lauscher/pull/261) |
 | 31.12.2026 | Claude 1 | Startseite: Die leichtesten Übungen behalten nach dem ersten Üben ihren Namen in Alltagsworten, zum Beispiel „Dur oder Moll?“. | [259](https://github.com/jbkstr/lauscher/pull/259) |
 | 31.12.2026 | Claude 1 | Erste Übungen für Menschen ohne Musikkenntnisse: eine Karte mit Zeichnungen zum Anhören statt drei Seiten, Aufgaben in Alltagsworten (Dur oder Moll, Solfège, Noten, Tabs), in allen 21 Sprachen. | [258](https://github.com/jbkstr/lauscher/pull/258) |
 | 31.12.2026 | Codex | Unter „Über“ zeigt „Lauscher entdecken“ jetzt einen Kompass. | [257](https://github.com/jbkstr/lauscher/pull/257) |
-| 31.12.2026 | Claude 1 | Einführung: Bei der Instrumentenfrage ist nichts mehr vorausgewählt, ohne Antwort gilt „kein Instrument“. | [256](https://github.com/jbkstr/lauscher/pull/256) |
 
 ## Gerade in Arbeit
 
@@ -37,7 +37,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen, dazu „Gerade knifflig“ mit dem Wechsel nach vier Aufgaben (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
 - [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: „Tonleitern bilden“, die Chorstimme und „EQ im Band-Mix“ (Stufe 4) anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang und „Hörst du den Unterschied?“ in der Einführung sowie die Karten „So geht’s“ der ersten Übungen frisch installiert anhören. Einführung, Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes

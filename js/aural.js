@@ -72,14 +72,16 @@ const AURAL_CADENCES = [
    ["V64", "I6", "V"], ["IV6", "V7", "vi"], ["I6", "V", "vi"], ["I6", "V7", "I"]]
 ];
 
+// Jeder Akkord hat eine feste Lage. Sie sind so gewählt, dass keine der Folgen oben in Quinten oder Oktaven parallel
+// läuft: Der Leitton steigt zum Grundton, beim Trugschluss gehen die übrigen Oberstimmen dem Bass entgegen.
 function auralChord(symbol, root, minor) {
   const third = minor ? 3 : 4;
   const sixth = minor ? 8 : 9;
   return ({
-    I: [0, 12, 12 + third, 19], I6: [third, 12, 19, 24],
-    IV: [5, 12, 17, 12 + sixth], IV6: [sixth - 12, 12, 17, 12 + sixth],
-    V: [-5, 11, 14, 19], V7: [-5, 11, 14, 17],
-    V64: [2, 11, 14, 19], vi: [sixth - 12, 12, 12 + third, 12 + sixth]
+    I: [0, 12 + third, 19, 24], I6: [third, 12, 19, 24],
+    IV: [5, 17, 12 + sixth, 24], IV6: [sixth - 12, 12, 17, 24],
+    V: [-5, 14, 19, 23], V7: [-5, 14, 17, 23],
+    V64: [2, 14, 19, 23], vi: [sixth - 12, 12, 12 + third, 24]
   })[symbol].map(offset => root + offset);
 }
 

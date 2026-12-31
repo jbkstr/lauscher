@@ -58,6 +58,41 @@ module.exports = t => {
     assert.equal(seen.size, 4);
   });
 
+  t.test("Intervalle bilden: Stufe 1 und 2 zählen nur die Intervallzahl, die eigene Schreibweise bleibt stehen", ctx => {
+    const st = ctx.resetAppState();
+    ctx.dom();
+    ctx.useFakeTimers();
+    const spy = installAudioSpy(getLex("audioEngine"));
+    sb.prepareAudioNonBlocking = () => {};
+    st.currentView = "exercise";
+    st.settings.playCorrectAnswerAudio = true;
+    for (const [level, result] of [[1, "correct"], [2, "correct"], [3, ""]]) {
+      for (const sig of ["none", "D", "Eb"]) {
+        st.setNotationLevel("notation-build-melodic", level, sig);
+        sb.generateNotationExercise();
+        const ex = st.currentExercise;
+        const [a, b] = ex.targetItem.tones;
+        // Ein anderes Zeichen als erwartet: Terz bleibt Terz, erst ab Stufe 3 zählt die Größe.
+        const sign = b.accidental === 1 ? "nat" : 1;
+        sb.changeNotationEntry(ex, b.staffStep, sign);
+        const written = ex.entryNote;
+        assert.notEqual(written.midi, b.midi);
+        spy.reset();
+        sb.finishNotationBuild(ex, false);
+        assert.equal(ex.entryResult, result, `Stufe ${level}, ${sig}`);
+        if (!result) { assert.equal(ex.entryError, "accidental"); continue; }
+        assert.equal(ex.targetItem.tones[1].displayName, written.displayName);
+        assert.equal(ex.targetItem.tones[1].shownAccidental, written.shownAccidental);
+        assert.equal(ex.entrySign, sign);
+        assert.deepEqual([...ex.targetItem.playNotes], [a.noteName, written.noteName]);
+        assert.ok(ex.notationSolvedCount === 1 && !ex.hadWrongAttempt);
+      }
+    }
+    const [c, e] = [-2, 0].map(step => sb.notationEntryNote("treble", "none", step, 0));
+    assert.equal(sb.evaluateNotationEntry([c, e], sb.notationEntryNote("treble", "none", 1, 0), true), "distance");
+    assert.equal(sb.evaluateNotationEntry([c, e], sb.notationEntryNote("treble", "none", 0, "nat"), true), "redundant");
+  });
+
   t.test("Intervalle bilden: nur Startton vor Abgabe, Fortschritt je Paar, Tonartwechsel und Überspringen", ctx => {
     const st = ctx.resetAppState();
     ctx.dom();

@@ -50,7 +50,8 @@ function jazzProgressionLabel(ex, symbol, absolute = ex.absolute) {
   if (!absolute) return symbol;
   const [offset, degree, quality] = JAZZ_PROGRESSION_CHORDS[symbol];
   const tonic = HARMONIC_DATA.roots[ex.keyCode].midi;
-  const name = spellChordToneName(tonic + offset, tonic, ex.keyCode, degree, false);
+  const root = ex.tonality === "minor" ? getMinorRootKey(ex.keyCode) : ex.keyCode;
+  const name = spellChordToneName(tonic + offset, tonic, root, degree, false);
   return name + (quality === "maj" ? "" : getLocalizedChordDef(quality).symbol);
 }
 

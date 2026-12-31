@@ -31,6 +31,16 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Offline from the first visit: sounds, your language and the fonts are now saved the first time you open Lauscher in the browser. Previously they could be missing if you went offline before opening it a second time. On iPhone and iPad, every instrument is saved, not just the ones you have already used.
 - Firefox on Windows: the installation guide now shows how to add Lauscher to the taskbar right from Firefox, instead of sending you to Chrome or Edge.
 - Safari: reloading Lauscher during the very first visit could stop it from finding new versions and from saving files for offline use. That no longer happens.
+- Descending intervals: the levels are now called “All Major Intervals” and “All Minor Intervals”. “Major Scale” was wrong there, because a major third below C is A♭. In “Custom Key & Modes” the notes below the root now really belong to the scale you chose.
+- “Play Intervals” exams ask exactly the intervals they announce, and the first cadence exams now also ask for the sixth degree. “Sing Intervals” tells you that any register counts for octaves and ninths.
+- “Why does it sound like that?” for cadences now explains what each chord does in the key and plays it with the right bass note. The voices move as they should: in a deceptive cadence the bass rises by one step and a leading tone in the top voice resolves upward.
+- Reading notes: a natural sign now appears when an earlier accidental on the same line or space would otherwise still seem to apply. “Chord Reading” no longer offers two names that are both right.
+- “Writing intervals” accepts every third as a third in the first two levels. Jazz phrases accept both common spellings of a chromatic note, such as D♯ and E♭.
+- Keys and chords use their common names: C♯ and G♯ minor instead of D♭ and A♭ minor, and D♯° instead of E♭° on the fretboard and piano. Where an exercise needs a double flat, the name of the piano key follows in brackets. One scale in “Writing scales” showed the wrong key.
+- What you see now matches what you hear in one rhythm tile of “Rhythm Dictation” and for staccatissimo, tremolo and “al Fine” in “Symbols & Markings”. Two phrases in “Two-Voice Dictation” no longer leave a dissonance unresolved.
+- “EQ in Band Mix”, level 4, only changes frequencies you can actually hear in the mix. “Compression & Dynamics” now states about 25 dB for heavy compression instead of 15.
+- Aeolian phrases and chord loops can no longer be mistaken for Phrygian.
+- The choir voice is in tune. Some of its recordings were up to 20 cents flat.
 
 ## 0.69.0-beta (Build 88) – 2026-12-30
 

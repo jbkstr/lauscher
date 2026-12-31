@@ -466,6 +466,7 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
     queue.push(buildNextNotationQueueNote(ex, lastNote));
     ex.notationQueue = queue;
     injectNotationSessionReview(ex);
+    markNotationQueueSigns(ex);
     ex.targetItem = queue[0] || null;
     ex.choices = ex.isChordReading && Array.isArray(ex.targetItem?.choices) ? [...ex.targetItem.choices] : [];
     ex.keyName = getLocalizedNotationClefName(ex.targetItem?.clefId || ex.baseClefId || "treble");

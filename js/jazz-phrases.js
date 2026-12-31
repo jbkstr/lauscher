@@ -896,6 +896,7 @@ function buildJazzPhraseExerciseFromSpec(template, keyCode, { shuffleOptions = t
         gapIndex: -1
       };
     }));
+    refreshJazzPhraseFixedSigns(ex);
     ex.activeGap = 0;
     ex.activeBar = ex.gapList[0]?.bar || 0;
     ex.selectedEventIndex = ex.gapList[0]?.index ?? null;
@@ -1106,6 +1107,21 @@ function selectJazzPhraseGap(ex, gapIdx) {
   return true;
 }
 
+// Vorgegebene Töne behalten ihre Höhe: Nach jeder Eingabe steht nur dann ein Zeichen davor, wenn es nötig ist.
+function refreshJazzPhraseFixedSigns(ex) {
+  for (const bar of ex.draftBars) {
+    const alterations = new Map();
+    for (const ev of bar) {
+      if (ev.kind !== "note" || ev.staffStep == null) continue;
+      const prior = alterations.has(ev.staffStep)
+        ? alterations.get(ev.staffStep)
+        : getNotationNoteFromStaffStep("treble", ev.staffStep, 0, ex.keySignatureId).keySigAccidental;
+      if (ev.fixed) ev.sign = ev.accidental === prior ? 0 : (ev.accidental || "nat");
+      alterations.set(ev.staffStep, ev.sign === "nat" ? 0 : ev.sign === "double-sharp" ? 2 : (ev.sign || prior));
+    }
+  }
+}
+
 function setJazzPhraseGapPitch(ex, staffStep, options = {}) {
   if (!ex || ex.level !== 2 || ex.entryResult) return false;
   const slot = ex.gapList[ex.activeGap];
@@ -1118,6 +1134,7 @@ function setJazzPhraseGapPitch(ex, staffStep, options = {}) {
   ev.kind = "note";
   ev.staffStep = clamped;
   if (options.sign !== undefined) ev.sign = options.sign;
+  refreshJazzPhraseFixedSigns(ex);
   ex.cursorStep = clamped;
   if (state.currentExercise === ex) {
     syncJazzPhraseUI(ex);
@@ -1153,6 +1170,7 @@ function toggleJazzPhraseGapAccidental(ex, sign) {
   pushJazzPhraseUndo(ex);
   clearJazzPhraseTransientFeedback(ex);
   ev.sign = ev.sign === sign ? 0 : sign;
+  refreshJazzPhraseFixedSigns(ex);
   if (state.currentExercise === ex) {
     syncJazzPhraseUI(ex);
     const resolved = resolveMelodyDictationBar(ex.keySignatureId, ex.draftBars[slot.bar], { clefId: "treble", draftMode: true });
@@ -1172,6 +1190,7 @@ function clearJazzPhraseGap(ex) {
   ev.kind = "empty";
   ev.staffStep = null;
   ev.sign = 0;
+  refreshJazzPhraseFixedSigns(ex);
   if (state.currentExercise === ex) {
     syncJazzPhraseUI(ex);
     announceForScreenReader(tf("Lücke {n} geleert", "Gap {n} cleared", { n: ex.activeGap + 1 }));
@@ -1230,7 +1249,7 @@ function getJazzPhraseGapStatus(ex, slot) {
   if (barStatus !== "wrong") return barStatus;
   const [target, draft] = [[ex.targetBars, false], [ex.draftBars, true]].map(([bars, draftMode]) =>
     resolveMelodyDictationBar(ex.keySignatureId, bars[slot.bar], { clefId: "treble", draftMode })[slot.index]?.note);
-  return target && draft && target.midi === draft.midi && target.staffStep === draft.staffStep ? "correct" : "wrong";
+  return isMatchingMelodyDictNote(ex.keySignatureId, "treble", target, draft, true) ? "correct" : "wrong";
 }
 
 // Pfeil links/rechts: Lücke für Lücke (Stufe 2) bzw. Note für Note, am Taktende weiter in den Nachbartakt
@@ -1496,7 +1515,25 @@ function evaluateJazzPhraseDraft(ex) {
       };
     }
   }
-  return evaluateMelodyDictation(ex.keySignatureId, ex.targetBars, ex.draftBars, ex.barTicks, "treble");
+  // Chromatische Nebentöne haben zwei übliche Schreibweisen (Dis oder Es vor E): Beide zählen.
+  return evaluateMelodyDictation(ex.keySignatureId, ex.targetBars, ex.draftBars, ex.barTicks, "treble", { anyChromaticSpelling: true });
+}
+
+// Nach einer richtigen Antwort bleibt die eigene Schreibweise der chromatischen Töne stehen
+function keepJazzPhraseOwnSpelling(ex) {
+  const resolved = resolveMelodyDictationBars(ex.keySignatureId, ex.draftBars, { clefId: "treble", draftMode: true });
+  const ownSpans = melodyBarsToSoundSpans(resolved, ex.barTicks).spans;
+  ex.targetBars.forEach((bar, barIdx) => {
+    let start = barIdx * ex.barTicks;
+    bar.forEach(ev => {
+      const own = ev.kind === "note" && ownSpans.find(span => span.start <= start && start < span.end);
+      if (own) {
+        ev.staffStep = own.staffStep;
+        ev.accidental = own.accidental;
+      }
+      start += ev.ticks;
+    });
+  });
 }
 
 function evaluateJazzPhraseChoice(ex, selectedKey, btnElement, options = {}) {
@@ -1599,6 +1636,7 @@ function finishJazzPhrase(ex = state.currentExercise, skip = false) {
       return evalRes;
     }
     ex.entryResult = evalRes.status;
+    keepJazzPhraseOwnSpelling(ex);
   } else {
     ex.entryResult = "skip";
   }

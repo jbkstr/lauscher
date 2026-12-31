@@ -486,17 +486,16 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
         document.getElementById("stageFunctionText").textContent = tf(
           "Gesucht: {dir} ab {root}",
           "Target: {dir} from {root}",
-          { dir: task.directionArrow, root: task.rootLabel || formatMidiNoteDisplay(task.rootMidi) }
+          { dir: task.directionArrow || task.intervalName, root: task.rootLabel || formatMidiNoteDisplay(task.rootMidi) }
         );
       } else {
         const playedName = describePlayedIntervalFromSemis(res.playedSemis);
         document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
         document.getElementById("stageMainText").textContent = `${formatMidiPlayNote(midi)} (${playedName})`;
-        document.getElementById("stageFunctionText").textContent = tf(
-          "Gesucht: {name} {arrow} ab {root}",
-          "Target: {name} {arrow} from {root}",
-          { name: task.intervalName, arrow: task.directionArrow, root: task.rootLabel || formatMidiNoteDisplay(task.rootMidi) }
-        );
+        const root = task.rootLabel || formatMidiNoteDisplay(task.rootMidi);
+        document.getElementById("stageFunctionText").textContent = task.directionArrow
+          ? tf("Gesucht: {name} {arrow} ab {root}", "Target: {name} {arrow} from {root}", { name: task.intervalName, arrow: task.directionArrow, root })
+          : tf("Gesucht: {dir} ab {root}", "Target: {dir} from {root}", { dir: task.intervalName, root });
       }
       announceStageFeedback();
     }
@@ -1769,6 +1768,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (!task) return tr("Tipp: Hör dir mit ▶ nochmal den Ausgangston an.", "Tip: Replay the starting note with ▶.");
         if (ex.type === "midi-interval") {
           const semis = Math.abs(Number(task.targetMidi) - Number(task.rootMidi));
+          if (!semis) return tr("Tipp: Beide Töne sind genau gleich hoch!", "Tip: Both notes are the exact same pitch!");
           const dir = Number(task.directionSign) < 0 ? tr("abwärts", "down") : tr("aufwärts", "up");
           return tf("Tipp: Zähle {n} Halbtöne {dir} ab {root}.", "Tip: Count {n} semitones {dir} from {root}.", {
             n: semis,

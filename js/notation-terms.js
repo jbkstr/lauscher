@@ -83,7 +83,7 @@ const NOTATION_TERMS_CATALOG = [
   { id: "repeat-signs",   group: "navigation", level: 4, term: "Wiederholungszeichen", abbr: "|: :|",      svgKey: "repeat-signs",   canBeSymbolChoice: true, audioDemo: null, confusables: ["volta-brackets", "double-barline", "final-barline", "sim-bar"] },
   { id: "volta-brackets", group: "navigation", level: 4, term: "Voltenklammern",       abbr: "1. / 2.",    svgKey: "volta-brackets", canBeSymbolChoice: true, audioDemo: null, confusables: ["repeat-signs", "dc-al-coda", "ds-al-coda", "double-barline"] },
   { id: "double-barline", group: "navigation", level: 4, term: "Doppelstrich",         abbr: "||",         svgKey: "double-barline", canBeSymbolChoice: true, audioDemo: null, confusables: ["final-barline", "repeat-signs", "multi-rest", "sim-bar"] },
-  { id: "final-barline",  group: "navigation", level: 4, term: "Schlussstrich",        abbr: "||",         svgKey: "final-barline",  canBeSymbolChoice: true, audioDemo: null, confusables: ["double-barline", "repeat-signs", "fine", "multi-rest"] },
+  { id: "final-barline",  group: "navigation", level: 4, term: "Schlussstrich",        abbr: "||",         svgKey: "final-barline",  canBeSymbolChoice: true, audioDemo: null, confusables: ["double-barline", "repeat-signs", "sim-bar", "multi-rest"] },
   { id: "sim-bar",        group: "navigation", level: 4, term: "Taktwiederholung",     abbr: "%",          svgKey: "sim-bar",        canBeSymbolChoice: true, audioDemo: null, confusables: ["multi-rest", "repeat-signs", "segno", "coda"] },
   { id: "multi-rest",     group: "navigation", level: 4, term: "Mehrtaktpause",        abbr: "8",          svgKey: "multi-rest",     canBeSymbolChoice: true, audioDemo: null, confusables: ["sim-bar", "gp-tacet", "double-barline", "final-barline"] },
   { id: "gp-tacet",       group: "navigation", level: 4, term: "Generalpause / Tacet", abbr: "G.P. / tacet", svgKey: "gp-tacet",     canBeSymbolChoice: true, audioDemo: null, confusables: ["multi-rest", "fine", "final-barline", "double-barline"] },
@@ -91,7 +91,7 @@ const NOTATION_TERMS_CATALOG = [
   { id: "dal-segno",      group: "navigation", level: 4, term: "Dal Segno",            abbr: "D.S.",       svgKey: "dal-segno",      canBeSymbolChoice: true, audioDemo: null, confusables: ["da-capo", "segno", "ds-al-coda", "coda"] },
   { id: "segno",          group: "navigation", level: 4, term: "Segno",                abbr: "Segno",      svgKey: "segno",          canBeSymbolChoice: true, audioDemo: null, confusables: ["coda", "dal-segno", "sim-bar", "repeat-signs"] },
   { id: "coda",           group: "navigation", level: 4, term: "Coda",                 abbr: "Coda",       svgKey: "coda",           canBeSymbolChoice: true, audioDemo: null, confusables: ["segno", "fine", "ds-al-coda", "dc-al-coda"] },
-  { id: "fine",           group: "navigation", level: 4, term: "Fine",                 abbr: "Fine",       svgKey: "fine",           canBeSymbolChoice: true, audioDemo: null, confusables: ["coda", "dc-al-fine", "final-barline", "gp-tacet"] },
+  { id: "fine",           group: "navigation", level: 4, term: "Fine",                 abbr: "Fine",       svgKey: "fine",           canBeSymbolChoice: true, audioDemo: null, confusables: ["coda", "dc-al-fine", "da-capo", "gp-tacet"] },
   { id: "dc-al-fine",     group: "navigation", level: 4, term: "Da Capo al Fine",      abbr: "D.C. al Fine", svgKey: "dc-al-fine",   canBeSymbolChoice: true, audioDemo: null, confusables: ["ds-al-coda", "dc-al-coda", "da-capo", "fine"] },
   { id: "ds-al-coda",     group: "navigation", level: 4, term: "Dal Segno al Coda",    abbr: "D.S. al Coda", svgKey: "ds-al-coda",   canBeSymbolChoice: true, audioDemo: null, confusables: ["dc-al-coda", "dc-al-fine", "dal-segno", "coda"] },
   { id: "dc-al-coda",     group: "navigation", level: 4, term: "Da Capo al Coda",      abbr: "D.C. al Coda", svgKey: "dc-al-coda",   canBeSymbolChoice: true, audioDemo: null, confusables: ["ds-al-coda", "dc-al-fine", "da-capo", "coda"] }
@@ -628,6 +628,11 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
     <line x1="${x - 4}" y1="40" x2="${x - 4}" y2="70" stroke="currentColor" stroke-width="1.5" opacity="0.78"/>
     <rect x="${x - 1}" y="40" width="4" height="30" fill="currentColor" opacity="0.82"/>
   `;
+  // Beim Rücksprung geht es weiter, das Ende steht bei „Fine“: deshalb nur ein Doppelstrich
+  const doubleBar = (x) => `
+    <line x1="${x - 3}" y1="40" x2="${x - 3}" y2="70" stroke="currentColor" stroke-width="1.5" opacity="0.78"/>
+    <line x1="${x + 1}" y1="40" x2="${x + 1}" y2="70" stroke="currentColor" stroke-width="1.5" opacity="0.78"/>
+  `;
   const repeatOpen = (x) => `
     <rect x="${x}" y="40" width="3.5" height="30" fill="${accent}"/>
     <line x1="${x + 6.5}" y1="40" x2="${x + 6.5}" y2="70" stroke="${accent}" stroke-width="1.5"/>
@@ -682,7 +687,7 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
       ${barline(232)}
       ${drawBox(234, 108, "C", accent, 0.10)}
       <text x="342" y="29" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="${accent}">D.C. al Fine</text>
-      ${finalBar(344)}
+      ${doubleBar(344)}
     `;
   } else if (scenarioId === "flow-ds-fine") {
     body = `
@@ -698,7 +703,7 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
       ${barline(258)}
       ${drawBox(260, 84, "D", accent, 0.10)}
       <text x="346" y="28" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" font-style="italic" fill="${accent}">D.S. al Fine</text>
-      ${finalBar(346)}
+      ${doubleBar(346)}
     `;
   } else if (scenarioId === "flow-ds-coda") {
     body = `
@@ -771,7 +776,8 @@ function playNotationTermDemo(demoId) {
           {
             atTime: base + (ev.t || 0),
             velocity: ev.vel !== undefined ? ev.vel : 0.72,
-            legato: ev.legato !== undefined ? ev.legato : false
+            legato: ev.legato !== undefined ? ev.legato : false,
+            staccato: Boolean(ev.staccato)
           }
         );
       });
@@ -901,13 +907,15 @@ function playNotationTermDemo(demoId) {
 
       // --- Artikulation & Verzierungen ---
       case "art-staccato":
+        // Etwa der halbe Notenwert
         playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
-          notes: n, t: i * 0.38, dur: 0.14, vel: 0.74, legato: false
+          notes: n, t: i * 0.38, dur: 0.18, vel: 0.74, staccato: true
         })));
         break;
       case "art-staccatissimo":
-        playSeq(["C4", "E4", "G4", "C5"].map((n, i) => ({
-          notes: n, t: i * 0.34, dur: 0.14, vel: 0.86, legato: false
+        // Dieselbe Tonfolge wie beim Staccato, jeder Ton nur halb so lang
+        playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
+          notes: n, t: i * 0.38, dur: 0.07, vel: 0.86, staccato: true
         })));
         break;
       case "art-tenuto":
@@ -994,9 +1002,10 @@ function playNotationTermDemo(demoId) {
         break;
       }
       case "orn-tremolo": {
-        const notes = Array.from({ length: 12 }, (_, i) => (i % 2 === 0 ? "E4" : "G4"));
+        // Wie im Bild: ein einziger Ton, schnell wiederholt
+        const notes = Array.from({ length: 14 }, () => "G4");
         playSeq(notes.map((n, i) => ({
-          notes: n, t: i * 0.095, dur: 0.14, vel: 0.66
+          notes: n, t: i * 0.095, dur: i === notes.length - 1 ? 0.5 : 0.14, vel: 0.66
         })));
         break;
       }

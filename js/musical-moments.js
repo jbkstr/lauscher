@@ -169,7 +169,7 @@ function getIntervalEchoKeyName(ex, tonicPc, isMinor) {
     return [[ex.effectiveRootMidi, ex.refLetter], [ex.targetMidi, ex.targetLetter]].every(([midi, letter]) =>
       normalizeLetter(letterIdx + ECHO_LETTER_STEPS[normalizePitchClass(midi - tonicPc)]) === letter);
   };
-  if (isMinor) return fits({ Db: "C#", Ab: "G#" }[keyCode] || keyCode) ? getKeyDisplayName(keyCode, "minor") : "";
+  if (isMinor) return fits(getMinorRootKey(keyCode)) ? getKeyDisplayName(keyCode, "minor") : "";
   if (fits(keyCode)) return getKeyDisplayName(keyCode);
   return keyCode === "F#" && fits("Gb") ? getLocalizedNotationKeySigName("Gb") : "";
 }
@@ -178,7 +178,7 @@ function getIntervalEchoKeyName(ex, tonicPc, isMinor) {
 function isIntervalFamiliar(key) {
   const solved = Object.entries(state.profile?.levelStats || {}).reduce((sum, [node, rec]) => {
     const [mode, level] = node.split(":");
-    const pool = INTERVAL_ECHO_MODES.includes(mode) ? getIntervalPoolForLevel(Number(level)) : [];
+    const pool = INTERVAL_ECHO_MODES.includes(mode) ? getIntervalPoolForLevel(Number(level), mode) : [];
     return pool.includes(key) ? sum + (Number(rec?.[0]) || 0) / pool.length : sum;
   }, 0);
   return solved >= INTERVAL_FAMILIAR_COUNT;

@@ -1570,7 +1570,8 @@ function getCadenceDegreeChordOffsets(degreeDef) {
  * Tonklassen der drei Oberstimmen einer Kadenz-Stufe (Bass separat). Umkehrungs-Stufen geben ihre
  * Verdopplung über `upper` vor. Grundstellungs-Dreiklänge: Grundton, Terz, Quinte (Grundton im Bass
  * verdoppelt). Vierklänge in Grundstellung: Terz, Quinte, Septime. Varianten erlauben dem Satz eine
- * verdoppelte Terz (z. B. vi bzw. VI im Trugschluss, damit keine Quintparallelen entstehen).
+ * verdoppelte Terz (z. B. vi bzw. VI im Trugschluss, damit keine Quintparallelen entstehen), nur nicht in der
+ * Dominante: Dort wäre es der Leitton.
  */
 function getCadenceUpperVoiceOptions(degreeDef) {
   if (!degreeDef) return [[0, 4, 7]];
@@ -1586,9 +1587,9 @@ function getCadenceUpperVoiceOptions(degreeDef) {
     return [upper.map(s => root + s)];
   }
   const base = tones.map(s => root + s);
-  if (!bassIsRoot) return [base];
-  // Grundstellungs-Dreiklang: zusätzlich mit verdoppelter Terz statt Quinte
-  return [base, [root, root + tones[1], root + tones[1] + 12]];
+  if (!bassIsRoot || normalizePitchClass(root + tones[1]) === 11) return [base];
+  // Grundstellungs-Dreiklang: zusätzlich mit verdoppelter Terz, der Grundton steht dann nur im Bass
+  return [base, [root + tones[1], root + tones[2], root + tones[1] + 12]];
 }
 
 const CADENCE_VOICING_BASS_RANGE = Object.freeze([40, 57]);   // E – a
@@ -1648,7 +1649,18 @@ function voiceCadenceProgression(degKeys, rootMidi, { previousChord = null, reso
   // 2. Übergangskosten: Stimmbewegung + offene Quint-/Oktavparallelen (alle Stimmpaare inkl. Bass)
   const transition = (prev, cur, index = 0) => {
     let cost = Math.abs(cur.bassMidi - prev.bassMidi) * 0.35;
-    cur.voices.forEach((v, i) => { cost += Math.abs(v - prev.voices[i]); });
+    cur.voices.forEach((v, i) => {
+      const step = Math.abs(v - prev.voices[i]);
+      cost += step;
+      // Übermäßige Sekunde zwischen kleiner Sexte und Leitton, in c-Moll As–H
+      if (step === 3 && normalizePitchClass(Math.min(v, prev.voices[i]) - rootPc) === 8) cost += 100;
+    });
+    if (["V", "V7"].includes(degKeys[index - 1]) && ["vi", "VI"].includes(degKeys[index])) {
+      // Trugschluss: Der Bass steigt nur einen Schritt, ein Leitton in der Oberstimme steigt zum Grundton.
+      const bassStep = cur.bassMidi - prev.bassMidi;
+      if (bassStep < 1 || bassStep > 2) cost += 100;
+      if (normalizePitchClass(prev.voices[2] - rootPc) === 11 && cur.voices[2] !== prev.voices[2] + 1) cost += 100;
+    }
     if (resolveDominant && ["I64", "i64"].includes(degKeys[index - 1]) && prev.bassMidi !== cur.bassMidi) {
       cost += 100; // Der Bass des Quartsextvorhalts bleibt zur Dominante liegen.
     }
@@ -1668,7 +1680,7 @@ function voiceCadenceProgression(degKeys, rootMidi, { previousChord = null, reso
         const sameDir = Math.sign(curAll[i] - prevAll[i]) === Math.sign(curAll[j] - prevAll[j]);
         if (moved && sameDir && isPerfectInterval(prevAll[i], prevAll[j]) && isPerfectInterval(curAll[i], curAll[j])
             && ((curAll[j] - curAll[i]) % 12 + 12) % 12 === ((prevAll[j] - prevAll[i]) % 12 + 12) % 12) {
-          cost += resolveDominant ? 50 : 6;
+          cost += 50;
         }
       }
     }
@@ -1782,10 +1794,18 @@ function spellChordToneName(midi, rootMidi, rootKey, degree, withOctave = true) 
   return withOctave ? fallback : fallback.replace(/-?\d+$/, "");
 }
 
+/**
+ * Hinter einem Doppelvorzeichen steht die Taste dazu: „Heses4 (A)“. Umbenennen darf die Übung den Grundton nicht:
+ * Er steht schon vor der Antwort da, und „Dis“ statt „Es“ verriete den verminderten Akkord.
+ */
 function formatChordMidiNoteList(midis, rootMidi, rootKey, degrees = null) {
-  return midis.map((m, i) => (Array.isArray(degrees) && Number.isInteger(degrees[i])
-    ? spellChordToneName(m, rootMidi, rootKey, degrees[i], true)
-    : formatChordMidiHeuristicName(m, rootMidi, rootKey)));
+  const rootLetter = parseSpelledRootKey(rootKey)?.letterIdx ?? 0;
+  return midis.map((m, i) => {
+    if (!Array.isArray(degrees) || !Number.isInteger(degrees[i])) return formatChordMidiHeuristicName(m, rootMidi, rootKey);
+    const name = spellChordToneName(m, rootMidi, rootKey, degrees[i], true);
+    if (getSpellingEffort(m, rootLetter + degrees[i] - 1) !== DOUBLE_ACCIDENTAL_EFFORT) return name;
+    return `${name}\u00a0(${spellMidiOnLetter(m, USUAL_ROOT_LETTERS[normalizePitchClass(m)], false)})`;
+  });
 }
 
 function formatChordGermanNotes(rootMidi, offsets, rootKey, degrees = null) {
@@ -2318,7 +2338,8 @@ function getRhythmCellSVG(cellKey, width = 44, height = 26) {
         <circle cx="9.2" cy="15.5" r="1.5" fill="currentColor"/>
         <path d="M10.5 11.5 C13 12 14.5 10.8 15.2 9.8 L11.5 22.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/>` +
         head(22.5) + stem(25.2) + head(36) + stem(38.7) +
-        `<line x1="25.2" y1="5.5" x2="38.7" y2="5.5" stroke="currentColor" stroke-width="2.8"/>`;
+        `<line x1="25.2" y1="5.5" x2="38.7" y2="5.5" stroke="currentColor" stroke-width="2.8"/>` +
+        `<line x1="31.9" y1="10" x2="38.7" y2="10" stroke="currentColor" stroke-width="2.4"/>`;
       break;
     default:
       body = head(22) + stem(24.9);
@@ -2666,8 +2687,9 @@ const MODES_TRAINING_DATA = {
     key: "aeolian", degree: 6, roman: "Äolisch", short: "Natürliches Moll (♭6, ♭7)",
     label: "Äolisch (1 2 ♭3 4 5 ♭6 ♭7)",
     intervals: [0, 2, 3, 5, 7, 8, 10, 12],
-    charTurn: [0, 3, 7, 8, 7, 10],
-    vampOffsets: [[0, 3, 7], [-4, 0, 3]]
+    // Die 2 unterscheidet Äolisch von Phrygisch, die ♭7 von harmonisch Moll. Im Pendel bringt sie der dritte Akkord.
+    charTurn: [0, 2, 3, 10, 8, 7],
+    vampOffsets: [[0, 3, 7], [-4, 0, 3], [-2, 2, 5]]
   },
   "locrian": {
     key: "locrian", degree: 7, roman: "Lokrisch", short: "Moll mit ♭2 & ♭5",
