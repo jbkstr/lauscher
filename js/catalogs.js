@@ -1310,8 +1310,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 4,
         title: { de: "Stufe 4 • Meister-Harmonik", en: "Level 4 • Master Harmony" },
         desc: {
-          de: "Alle Stufen inkl. ♭II7 (Tritonus-Substitut), zufälliger Takt & alle 12 Tonarten",
-          en: "All degrees incl. ♭II7 (tritone substitute), random bar & all 12 keys"
+          de: "9 Akkorde inkl. ♭II7 (Tritonus-Substitut), zufälliger Takt & alle 12 Tonarten",
+          en: "9 chords incl. ♭II7 (tritone substitute), random bar & all 12 keys"
         },
         modes: ["cadence"],
         apply: { difficulty: 4, cadencePos: "random", keyMode: "all" }

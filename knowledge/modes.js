@@ -1622,7 +1622,7 @@ registerData("MODES_ENCYCLOPEDIA", [
     }),
     usage: text({
       "de": "<strong>Musikalische Funktion:</strong> Selten als komplettes Song-Fundament (z. B. Björk <em>Army of Me</em>-Anklänge, Prog-Metal), dafür im Jazz das unverzichtbare Werkzeug über Halbvermindert (iiø7 in Moll-II-V-I-Kadenzen) und in Horror-/Suspense-Scores.",
-      "en": "<strong>Musical Use:</strong> Rare as an entire home key (e.g., Björk’s <em>Army of Me</em> feel, prog metal), yet indispensable in jazz over half-diminished chords (iiø7 in minor ii–V–i turnarounds) and suspense scoring.",
+      "en": "<strong>Musical Use:</strong> Rare as an entire home key (e.g., Björk’s <em>Army of Me</em> feel, prog metal), yet indispensable in jazz over half-diminished chords (iiø7 in minor ii–V–i progressions) and suspense scoring.",
       "fr": "<strong>Usage musical :</strong> Rare comme tonalité complète (ex. Björk <em>Army of Me</em>, metal progressif), mais indispensable en jazz sur les accords demi-diminués (iiø7 des ii–V–i mineurs) et les scènes de tension.",
       "es": "<strong>Uso musical:</strong> Raro como tonalidad completa (p. ej., Björk <em>Army of Me</em>, metal progresivo), pero indispensable en el jazz sobre los acordes semidisminuidos (iiø7 de los ii–V–i menores) y en las escenas de tensión.",
       "it": "<strong>Uso musicale:</strong> Raro come tonalità di un intero brano (es. Björk <em>Army of Me</em>, progressive metal), ma indispensabile nel jazz sugli accordi semidiminuiti (iiø7 nei ii–V–i minori) e nelle scene di tensione.",

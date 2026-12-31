@@ -318,7 +318,7 @@ registerArticle({
             <strong>Underline = Split Bar:</strong> Two numbers underlined together (<u>4 &nbsp; 5</u>) share a single bar (2 beats each).
           </li>
           <li>
-            <strong>Minor Songs in NNS:</strong> Many Nashville players still chart minor-key songs relative to the <em>parallel major</em>. A song in A Minor is often written under “Key: C” as <strong>6- – 4 – 1 – 5</strong> so familiar visual patterns stay intact.
+            <strong>Minor Songs in NNS:</strong> Many Nashville players still chart minor-key songs in the <em>relative major</em>. A song in A Minor is often written under “Key: C” as <strong>6- – 4 – 1 – 5</strong> so familiar visual patterns stay intact.
           </li>
         </ul>
 
@@ -1844,7 +1844,7 @@ registerArticle({
             <strong>خط سفلي = مازورة مقسّمة:</strong> رقمان تحتهما خط مشترك (<u>4 &nbsp; 5</u>) يتقاسمان مازورة واحدة (نبضتان لكل منهما).
           </li>
           <li>
-            <strong>الأغاني الصغيرة في نظام NNS:</strong> لا يزال كثير من عازفي ناشفيل يكتبون الأغاني ذات السلم الصغير نسبةً إلى <em>السلم الكبير الموازي</em>. فأغنية في لا الصغير تُكتب غالباً تحت «السلم: C» هكذا: <strong>6- – 4 – 1 – 5</strong> لتبقى الأنماط البصرية المألوفة كما هي.
+            <strong>الأغاني الصغيرة في نظام NNS:</strong> لا يزال كثير من عازفي ناشفيل يكتبون الأغاني ذات السلم الصغير نسبةً إلى <em>السلم الكبير القريب</em>. فأغنية في لا الصغير تُكتب غالباً تحت «السلم: C» هكذا: <strong>6- – 4 – 1 – 5</strong> لتبقى الأنماط البصرية المألوفة كما هي.
           </li>
         </ul>
 

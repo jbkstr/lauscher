@@ -490,7 +490,7 @@ function syncHarmonyLabelsSettingsUI() {
 function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   const CADENCE_LEVELS = [
     { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("I, IV, V und vi", "I, IV, V & vi") },
-    { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen", "All diatonic scale degrees") },
+    { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle Dur- und Mollakkorde der Tonart", "All major and minor chords of the key") },
     { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Zwischendominante & V7", "With secondary dominant & V7") },
     { level: 4, title: tr("Stufe 4: Jazz & Tritonus", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
   ];

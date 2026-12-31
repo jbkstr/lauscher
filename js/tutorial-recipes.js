@@ -486,10 +486,10 @@ function getIntervalScaffoldAha(ex) {
 function getCadenceScaffoldTip(ex) {
   const key = ex?.targetItem?.key || "";
   if (key === "I" || key === "i") return tr("Tipp: Klingt entspannt und angekommen – genau wie „Zuhause“.", "Tip: Sounds relaxed and settled — right back “home”.");
-  if (key === "V" || key === "V7" || key === "v") return tr("Tipp: Klingt gespannt und zieht spürbar zurück zu Takt 1.", "Tip: Sounds tense and pulls noticeably back to bar 1.");
+  if (key === "V" || key === "V7" || key === "v") return tr("Tipp: Klingt gespannt und zieht spürbar nach Hause.", "Tip: Sounds tense and pulls noticeably back home.");
   if (key === "IV" || key === "iv") return tr("Tipp: Klingt weit und offen – wie ein kurzer Ausflug weg von Zuhause.", "Tip: Sounds wide and open — like a short outing away from home.");
-  if (key === "vi" || key === "VI") return tr("Tipp: Klingt weich und etwas nachdenklich im Vergleich zu Takt 1.", "Tip: Sounds soft and a bit reflective compared to bar 1.");
-  return tr("Tipp: Vergleiche die Stimmung des ?-Takts mit Takt 1 (Zuhause).", "Tip: Compare the mood of the ? bar with bar 1 (home).");
+  if (key === "vi" || key === "VI") return tr("Tipp: Klingt weich und etwas nachdenklich im Vergleich zur Tonika.", "Tip: Sounds soft and a bit reflective compared to the tonic.");
+  return tr("Tipp: Vergleiche die Stimmung des ?-Takts mit der Tonika (Zuhause).", "Tip: Compare the mood of the ? bar with the tonic (home).");
 }
 
 function getCadenceScaffoldAha(ex) {
@@ -497,7 +497,7 @@ function getCadenceScaffoldAha(ex) {
   if (key === "V" || key === "V7") return tr("Dominante: erzeugt Spannung, die zurück zur Tonika will.", "Dominant: builds tension that wants to resolve back to the tonic.");
   if (key === "I" || key === "i") return tr("Tonika: hier fühlt sich die Kadenz komplett zuhause an.", "Tonic: here the cadence feels completely at home.");
   if (key === "IV" || key === "iv") return tr("Subdominante: öffnet die Harmonie, ohne stark zu drängen.", "Subdominant: opens up the harmony without pushing hard.");
-  return tf("Stark! Achte beim nächsten Mal wieder auf den Kontrast zu Takt 1.", "Great! Next time, listen again for the contrast with bar 1.", { key });
+  return tf("Stark! Achte beim nächsten Mal wieder auf den Kontrast zur Tonika.", "Great! Next time, listen again for the contrast with the tonic.", { key });
 }
 
 // ---------- DEKLARATIVE REZEPT-REGISTRY (WELLE 1) ----------
@@ -713,8 +713,8 @@ const TUTORIAL_RECIPES = {
         "A cadence is a musical journey through 4 chords: it starts “home” (bar 1), heads out, builds tension, and returns home."
       ),
       ideaMascotNote: () => tr(
-        "Ein einzelner Akkord allein verrät noch nichts – erst der Vergleich zu Takt 1 macht jede Stufe hörbar!",
-        "A single chord alone tells you nothing — only comparing it to bar 1 makes each degree come alive!"
+        "Ein einzelner Akkord allein verrät noch nichts – erst der Vergleich mit der Tonika macht jede Stufe hörbar!",
+        "A single chord alone tells you nothing — only comparing it to the tonic makes each degree come alive!"
       ),
       ideaSvg: (ex) => buildTutorialJourneySvg("overview", ex?.tonality === "minor"),
       contrastTitle: () => tr("Erlebe die Rollen im Zusammenhang!", "Hear each role in context!"),
@@ -780,7 +780,7 @@ const TUTORIAL_RECIPES = {
       },
       trickTitle: () => tr("Dein Hör-Trick", "Your listening trick"),
       tricks: () => [
-        tr("Takt 1 einprägen: Das ist dein „Zuhause“-Anker.", "Lock in bar 1: that is your “home” anchor."),
+        tr("Tonika einprägen: Sie ist dein „Zuhause“-Anker.", "Lock in the tonic: it is your “home” anchor."),
         tr("Beim ?-Takt fragen: Klingt er entspannt (I), offen (IV) oder drängt er heim (V)?", "At the ? bar ask: settled (I), open (IV), or pulling home (V)?")
       ],
       startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
@@ -819,7 +819,7 @@ const TUTORIAL_RECIPES = {
       }
     },
     scaffold: {
-      anchorText: () => tr("Vergleiche den ?-Takt mit „Zuhause“ (Takt 1).", "Compare the ? bar with “home” (bar 1)."),
+      anchorText: () => tr("Vergleiche den ?-Takt mit „Zuhause“ (Tonika).", "Compare the ? bar with “home” (the tonic)."),
       tipText: (ex) => getCadenceScaffoldTip(ex),
       ahaText: (ex) => getCadenceScaffoldAha(ex)
     }

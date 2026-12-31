@@ -1450,7 +1450,7 @@ const HARMONIC_DATA = {
     // Terzverdopplung im Sextakkord, im Quartsextvorhalt die Quinte verdoppelt).
     "I6":    { roman: "I⁶",    label: "Tonika-Sextakkord", short: "Terz im Bass",  semitones: 0,  type: "maj",  bassOffset: 4,  upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "I64":   { roman: "I⁶₄",   label: "Quartsextvorhalt",  short: "Quinte im Bass", semitones: 0, type: "maj",  bassOffset: 7,  upper: [0, 4, 7] },
-    "ii6":   { roman: "ii⁶",   label: "Subdominant-Sextakkord", semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
+    "ii6":   { roman: "ii⁶",   label: "Sextakkord der Subdominant-Parallele", semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
     "ii65":  { roman: "ii⁶₅",  label: "Subdominante mit Sixte ajoutée", semitones: 2, type: "m7", bassOffset: 5, upper: [0, 7, 10] },
     "V6":    { roman: "V⁶",    label: "Dominant-Sextakkord", short: "Leitton im Bass", semitones: 7, type: "maj", bassOffset: 11, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "V65":   { roman: "V⁶₅",   label: "Dominant-Quintsextakkord", semitones: 7,  type: "dom7", bassOffset: 11, upper: [0, 7, 10] },

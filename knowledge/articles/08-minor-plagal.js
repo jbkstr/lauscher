@@ -100,7 +100,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – „In My Life“</strong></li>
           <li><strong>Radiohead – „Creep“</strong> (die kompletten Strophen und der Refrain: G – H – C – Cm)</li>
-          <li><strong>Oasis – „Don’t Look Back in Anger“</strong> (vor dem Ende des Refrains)</li>
+          <li><strong>Oasis – „Don’t Look Back in Anger“</strong> (im Pre-Chorus)</li>
           <li><strong>Green Day – „Wake Me Up When September Ends“</strong></li>
         </ul>
       </div>
@@ -130,7 +130,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – “In My Life”</strong></li>
           <li><strong>Radiohead – “Creep”</strong> (the entire verse and chorus loop: G – B – C – Cm)</li>
-          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (right at the tail of the pre-chorus)</li>
+          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (in the pre-chorus)</li>
           <li><strong>Green Day – “Wake Me Up When September Ends”</strong></li>
           <li>Countless golden-age <strong>Disney &amp; Pixar finales</strong></li>
         </ul>
@@ -161,7 +161,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – « In My Life »</strong></li>
           <li><strong>Radiohead – « Creep »</strong> (toute la boucle du morceau : Sol – Si – Do – Dom)</li>
-          <li><strong>Oasis – « Don’t Look Back in Anger »</strong> (à la fin du pré-refrain)</li>
+          <li><strong>Oasis – « Don’t Look Back in Anger »</strong> (dans le pré-refrain)</li>
           <li><strong>Green Day – « Wake Me Up When September Ends »</strong></li>
           <li>D’innombrables finales de l’âge d’or <strong>Disney &amp; Pixar</strong></li>
         </ul>
@@ -192,7 +192,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – «In My Life»</strong></li>
           <li><strong>Radiohead – «Creep»</strong> (todo el bucle de la canción: Sol – Si – Do – Dom)</li>
-          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (al final del preestribillo)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (en el preestribillo)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>Innumerables finales de la edad de oro de <strong>Disney &amp; Pixar</strong></li>
         </ul>
@@ -223,7 +223,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – «In My Life»</strong></li>
           <li><strong>Radiohead – «Creep»</strong> (l’intero giro del brano: G – B – C – Cm)</li>
-          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (alla fine del pre-ritornello)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (nel pre-ritornello)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>Innumerevoli finali dell’età d’oro di <strong>Disney &amp; Pixar</strong></li>
         </ul>
@@ -254,7 +254,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – “In My Life”</strong></li>
           <li><strong>Radiohead – “Creep”</strong> (de hele couplet- en refreinreeks: G – B – C – Cm)</li>
-          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (precies aan het eind van de pre-chorus)</li>
+          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (in de pre-chorus)</li>
           <li><strong>Green Day – “Wake Me Up When September Ends”</strong></li>
           <li>Talloze <strong>Disney- &amp; Pixar-finales</strong> uit de gouden tijd</li>
         </ul>
@@ -285,7 +285,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – »In My Life«</strong></li>
           <li><strong>Radiohead – »Creep«</strong> (hele verset og omkvædet: G – H – C – Cm)</li>
-          <li><strong>Oasis – »Don’t Look Back in Anger«</strong> (lige før slutningen af før-omkvædet)</li>
+          <li><strong>Oasis – »Don’t Look Back in Anger«</strong> (i før-omkvædet)</li>
           <li><strong>Green Day – »Wake Me Up When September Ends«</strong></li>
           <li>Utallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
         </ul>
@@ -316,7 +316,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – «In My Life»</strong></li>
           <li><strong>Radiohead – «Creep»</strong> (hele verset og refrenget: G – H – C – Cm)</li>
-          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (rett før slutten av før-refrenget)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (i før-refrenget)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>Utallige klassiske finaler fra <strong>Disney og Pixar</strong></li>
         </ul>
@@ -347,7 +347,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles — „In My Life”</strong></li>
           <li><strong>Radiohead — „Creep”</strong> (cały fundament zwrotki i refrenu: G – H – C – Cm)</li>
-          <li><strong>Oasis — „Don’t Look Back in Anger”</strong> (finał pre-chorusu)</li>
+          <li><strong>Oasis — „Don’t Look Back in Anger”</strong> (w pre-chorusie)</li>
           <li><strong>Green Day — „Wake Me Up When September Ends”</strong></li>
           <li>Niezliczone finały filmów <strong>Disneya i Pixara</strong></li>
         </ul>
@@ -378,7 +378,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – „In My Life“</strong></li>
           <li><strong>Radiohead – „Creep“</strong> (celé sloky i refrén: G – H – C – Cm)</li>
-          <li><strong>Oasis – „Don’t Look Back in Anger“</strong> (před koncem refrénu)</li>
+          <li><strong>Oasis – „Don’t Look Back in Anger“</strong> (v pre-chorusu)</li>
           <li><strong>Green Day – „Wake Me Up When September Ends“</strong></li>
         </ul>
       </div>
@@ -408,7 +408,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – «In My Life»</strong></li>
           <li><strong>Radiohead – «Creep»</strong> (tüm parçanın döngüsü: G – B – C – Cm)</li>
-          <li><strong>Oasis – «Don't Look Back in Anger»</strong> (nakarat öncesi köprünün sonunda)</li>
+          <li><strong>Oasis – «Don't Look Back in Anger»</strong> (nakarat öncesi köprüde)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li><strong>Disney &amp; Pixar</strong> altın çağının sayısız film finali</li>
         </ul>
@@ -439,7 +439,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles — «In My Life»</strong></li>
           <li><strong>Radiohead — «Creep»</strong> (уся гармонійна основа куплету й приспіву: G – B – C – Cm)</li>
-          <li><strong>Oasis — «Don’t Look Back in Anger»</strong> (фінал передприспіву)</li>
+          <li><strong>Oasis — «Don’t Look Back in Anger»</strong> (у передприспіві)</li>
           <li><strong>Green Day — «Wake Me Up When September Ends»</strong></li>
           <li>Безліч класичних фіналів <strong>Disney та Pixar</strong></li>
         </ul>
@@ -470,7 +470,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>دی بیٹلز – «In My Life»</strong></li>
           <li><strong>ریڈیو ہیڈ – «Creep»</strong> (پورا بند اور کورس: G – B – C – Cm)</li>
-          <li><strong>اویسس – «Don’t Look Back in Anger»</strong> (پری کورس کے آخر میں)</li>
+          <li><strong>اویسس – «Don’t Look Back in Anger»</strong> (پری کورس میں)</li>
           <li><strong>گرین ڈے – «Wake Me Up When September Ends»</strong></li>
           <li>کلاسک <strong>ڈزنی اور پکسار فلموں کے اختتام</strong></li>
         </ul>
@@ -501,7 +501,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – «In My Life»</strong></li>
           <li><strong>Radiohead – «Creep»</strong> (دورة المقطع واللازمة بأكملها: G – B – C – Cm)</li>
-          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (في نهاية ما قبل اللازمة مباشرةً)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (في ما قبل اللازمة)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>عدد لا يُحصى من خاتمات <strong>ديزني وبيكسار</strong> الكلاسيكية</li>
         </ul>
@@ -532,7 +532,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – ”In My Life”</strong></li>
           <li><strong>Radiohead – ”Creep”</strong> (alla verser och refrängen: G – B – C – Cm)</li>
-          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (före refrängens slut)</li>
+          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (i bryggan före refrängen)</li>
           <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
         </ul>
       </div>
@@ -562,7 +562,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – «In My Life»</strong></li>
           <li><strong>Radiohead – «Creep»</strong> (όλη η λούπα κουπλέ και ρεφρέν: G – B – C – Cm)</li>
-          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (ακριβώς στο τέλος του προ-ρεφρέν)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (στο προ-ρεφρέν)</li>
           <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
           <li>Αμέτρητα <strong>φινάλε της Disney και της Pixar</strong></li>
         </ul>
@@ -593,7 +593,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – ”In My Life”</strong></li>
           <li><strong>Radiohead – ”Creep”</strong> (säkeistön ja kertosäkeen koko kierto: G – H – C – Cm)</li>
-          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (aivan esikertosäkeen lopussa)</li>
+          <li><strong>Oasis – ”Don’t Look Back in Anger”</strong> (esikertosäkeessä)</li>
           <li><strong>Green Day – ”Wake Me Up When September Ends”</strong></li>
           <li>Lukemattomat <strong>Disneyn ja Pixarin loppukohtaukset</strong></li>
         </ul>
@@ -624,7 +624,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles, “In My Life”</strong></li>
           <li><strong>Radiohead, “Creep”</strong> (o loop da estrofe e do refrão: G – B – C – Cm)</li>
-          <li><strong>Oasis, “Don’t Look Back in Anger”</strong> (bem no fim do pré-refrão)</li>
+          <li><strong>Oasis, “Don’t Look Back in Anger”</strong> (no pré-refrão)</li>
           <li><strong>Green Day, “Wake Me Up When September Ends”</strong></li>
           <li>Inúmeros <strong>finais da Disney &amp; Pixar</strong></li>
         </ul>
@@ -655,7 +655,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>ビートルズ「イン・マイ・ライフ」</strong></li>
           <li><strong>レディオヘッド「クリープ」</strong>（曲全体が、G – B – C – Cmの繰り返し）</li>
-          <li><strong>オアシス「ドント・ルック・バック・イン・アンガー」</strong>（サビの直前）</li>
+          <li><strong>オアシス「ドント・ルック・バック・イン・アンガー」</strong>（サビ前のBメロ）</li>
           <li><strong>グリーン・デイ「ウェイク・ミー・アップ・ホエン・セプテンバー・エンズ」</strong></li>
           <li>数えきれない<strong>ディズニーやピクサーのフィナーレ</strong></li>
         </ul>
@@ -686,7 +686,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>비틀스 – “In My Life”</strong></li>
           <li><strong>라디오헤드 – “Creep”</strong> (벌스와 후렴 내내: G – B – C – Cm)</li>
-          <li><strong>오아시스 – “Don’t Look Back in Anger”</strong> (후렴이 끝나기 전)</li>
+          <li><strong>오아시스 – “Don’t Look Back in Anger”</strong> (프리코러스)</li>
           <li><strong>그린 데이 – “Wake Me Up When September Ends”</strong></li>
         </ul>
       </div>
@@ -716,7 +716,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>The Beatles – „In My Life”</strong></li>
           <li><strong>Radiohead – „Creep”</strong> (az összes versszak és a refrén: G – H – C – Cm)</li>
-          <li><strong>Oasis – „Don’t Look Back in Anger”</strong> (a refrén vége előtt)</li>
+          <li><strong>Oasis – „Don’t Look Back in Anger”</strong> (a pre-chorusban)</li>
           <li><strong>Green Day – „Wake Me Up When September Ends”</strong></li>
         </ul>
       </div>
