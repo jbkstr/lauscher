@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Installationsanleitung für Firefox unter Windows führt direkt zur Taskleiste statt zu Chrome oder Edge. Zwei kleine Textfehler im Layout behoben (Profi-Tipp zu Pausentakten, „Intervalle treffen“). | [253](https://github.com/jbkstr/lauscher/pull/253) |
 | 31.12.2026 | Claude 1 | Safari und Firefox geprüft: Updates bleiben in Safari nicht mehr hängen, Klänge und Sprache sind schon nach dem ersten Besuch offline da. `browser-check.py` kann jetzt `--browser firefox`, `--browser webkit` und `--pwa`. | [252](https://github.com/jbkstr/lauscher/pull/252) |
 | 31.12.2026 | Claude 2 | Schnellerer Start: Startbildschirm geht weg, sobald die App bereit ist, kleine Lauschebär-Posen laden nach, neue Fassungen laden nur noch im Hintergrund oder beim Öffnen neu. | [251](https://github.com/jbkstr/lauscher/pull/251) |
 | 31.12.2026 | Claude 1 | Kombi-Prüfungen Leistungsfach und Hochschulgrundlagen: Diktat „Wie in der echten Prüfung“ als dritte Wahl unter „Wiederholungs-Limit“, in allen 21 Sprachen (`isRealExamDictation`). | [250](https://github.com/jbkstr/lauscher/pull/250) |
 | 31.12.2026 | Codex | „Lauscher entdecken“ ist im Über-Fenster ein Knopf wie die übrigen Einträge. | [249](https://github.com/jbkstr/lauscher/pull/249) |
-| 31.12.2026 | Codex | `/entdecken` in DE und EN mit sechs Hörvergleichen und Übungseinstiegen. Verlinkt auf `/android` und in Über hinter „Lauscher teilen“. | [248](https://github.com/jbkstr/lauscher/pull/248) |
 
 ## Gerade in Arbeit
 
@@ -26,7 +26,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 - [ ] iPhone und Android: nach einem Merge öffnen, in den Hintergrund legen und zurückkehren sowie ganz schließen und neu öffnen. Die neue Fassung kommt ohne Neuladen vor den Augen, auch im Flugmodus startet die App. Auf dem iPhone auch in Safari ohne alte Daten: eine Minute offen lassen, Flugmodus an, neu öffnen, Klänge und Wissen sind da
 - [ ] `/entdecken` auf iPhone und Android mit VoiceOver und TalkBack testen, Klang und synchrone Anzeige prüfen.
-- [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen
+- [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen. Unter Windows in Firefox der Anleitung folgen und prüfen, ob der Fortschritt im eigenen Fenster da ist
 - [ ] Android, aus Firefox installiert: Leisten nach einem Theme-Wechsel und das App-Icon beim zweiten Hinzufügen auf einem echten Gerät prüfen. Aus Chrome neu installiert: Ist die Navigationsleiste im Dunkelmodus dunkel (`theme_color` fehlt dafür im Manifest)? Neues App-Icon auch auf dem iPhone ansehen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen

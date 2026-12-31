@@ -4,8 +4,8 @@
  * - Über-Fenster: hervorgehobener Eintrag zur Anleitung, auf Android und am Computer dazu die Downloadseite der Android-App.
  * - Die Frage kommt höchstens zweimal. „Nein danke“ und die geöffnete Anleitung beenden sie dauerhaft, der Eintrag im Über bleibt.
  * - Auf iPhone, iPad und in Safari am Mac hat die installierte Web-App einen eigenen Speicher. Wer schon geübt hat, nimmt den
- *   Fortschritt deshalb als Sicherung mit, ebenso aus Firefox am Computer, der den Umweg über Chrome oder Edge braucht.
- *   Chrome und Edge behalten den Speicher, auf Android auch Firefox.
+ *   Fortschritt deshalb als Sicherung mit, ebenso aus Firefox auf Mac und Linux, der den Umweg über Chrome oder Edge braucht.
+ *   Chrome und Edge behalten den Speicher, auf Android und Windows auch Firefox.
  * - Welcher Browser läuft, liest die Anleitung nur aus navigator.userAgent. Das wird weder gespeichert noch verschickt.
  * - Firefox auf Android bekommt ein Manifest in den Farben des Themes, damit die Systemleisten passen (applyFirefoxThemeManifest).
  * - Auf der alten Adresse (js/web-move.js) erscheint nichts davon, installiert wird erst auf lauscher.app.
@@ -19,6 +19,7 @@ const APP_INSTALL_MIN_SOLVED = 5;          // so viele gelöste Aufgaben gelten 
 const APP_INSTALL_MAX_ASKS = 2;
 const APP_INSTALL_PAUSE_DAYS = 3;          // nach „Später“ frühestens so viele Tage danach
 const APP_INSTALL_DELAY_MS = 900;          // erst die Startseite ankommen lassen
+const FIREFOX_WINDOWS_INSTALL_VERSION = 150; // Web-Apps unter Windows gibt es ab 143, aus dem Microsoft Store erst ab 150
 
 let _appInstallEvent = null;               // Installationsangebot des Browsers (Chrome, Edge, Samsung Internet)
 let _appInstallSolved = 0;                 // gelöste Aufgaben seit dem Start
@@ -62,11 +63,12 @@ function getSafariVersion() {
   return Number(ua.match(/Version\/(\d+)/)?.[1]) || 0;
 }
 
-/** Browser am Computer: "safari" | "chrome" | "edge" | "other" (kann Lauscher nicht installieren, z. B. Firefox) */
+/** Browser am Computer: "safari" | "chrome" | "edge" | "firefox" (nur Windows) | "other" (kann Lauscher nicht installieren, z. B. Firefox am Mac) */
 function getDesktopInstallBrowser() {
   if (getSafariVersion()) return "safari";
   const ua = String(navigator.userAgent || "");
   if (/Edg\//.test(ua)) return "edge";
+  if (/Windows/.test(ua) && Number(ua.match(/Firefox\/(\d+)/)?.[1]) >= FIREFOX_WINDOWS_INSTALL_VERSION) return "firefox";
   return /Chrome\//.test(ua) && !/OPR\//.test(ua) ? "chrome" : "other";
 }
 
@@ -252,6 +254,11 @@ function getAppInstallSteps(platform = getAppInstallPlatform()) {
     steps.push({ icon: "share", text: tr("Klick oben rechts auf das Teilen-Symbol.", "Click the Share icon at the top right.") });
     steps.push({ icon: "add", text: tr("Wähl „Zum Dock hinzufügen“.", "Choose “Add to Dock”.") });
     steps.push({ icon: "check", text: tr("Bestätige mit „Hinzufügen“.", "Confirm with “Add”.") });
+  } else if (getDesktopInstallBrowser() === "firefox") {
+    steps.push({ icon: "add", text: tr("Klick rechts in der Adresszeile auf das Symbol, das den Tab zur Taskleiste hinzufügt. In privaten Fenstern gibt es das nicht.",
+      "On the right of the address bar, click the icon that adds the tab to your taskbar. You won’t find it in private windows.") });
+    steps.push({ icon: "check", text: tr("Lauscher öffnet sich in einem eigenen Fenster. Fragt Windows, ob du es anheften möchtest, wähl „Ja“.",
+      "Lauscher opens in its own window. If Windows asks whether to pin it, choose “Yes”.") });
   } else if (!_appInstallEvent && getDesktopInstallBrowser() === "chrome") {
     steps.push({ icon: "add", text: tr("Klick rechts in der Adresszeile auf „Installieren“. Fehlt der Knopf, ist Lauscher vielleicht schon installiert.",
       "Click “Install” on the right of the address bar. If the button is missing, Lauscher may already be installed.") });

@@ -18,7 +18,9 @@ module.exports = (t) => {
     windowsChrome: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
     windowsEdge: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
     androidFirefox: "Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0",
-    macFirefox: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:146.0) Gecko/20100101 Firefox/146.0"
+    macFirefox: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:146.0) Gecko/20100101 Firefox/146.0",
+    windowsFirefox: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+    windowsFirefoxOld: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"
   };
 
   function withDevice(ctx, { ua, origin = "https://lauscher.app", standalone = false, practiced = false, onLine = true }, run) {
@@ -100,7 +102,9 @@ module.exports = (t) => {
     withDevice(ctx, { ua: UA.android, practiced: true }, () => assert.deepEqual(icons("android"), ["dots", "add", "check"]));
     withDevice(ctx, { ua: UA.windowsChrome, practiced: true }, () => assert.deepEqual(icons("desktop"), ["add", "check"]));
     withDevice(ctx, { ua: UA.windowsEdge, practiced: true }, () => assert.deepEqual(icons("desktop"), ["add"]));
-    // Firefox am Computer: Umweg über Chrome oder Edge, der Fortschritt kommt nur mit einer Sicherung mit
+    withDevice(ctx, { ua: UA.windowsFirefox, practiced: true }, () => assert.deepEqual(icons("desktop"), ["add", "check"], "Firefox unter Windows installiert selbst"));
+    // Sonst in Firefox am Computer: Umweg über Chrome oder Edge, der Fortschritt kommt nur mit einer Sicherung mit
+    withDevice(ctx, { ua: UA.windowsFirefoxOld, practiced: true }, () => assert.deepEqual(icons("desktop"), ["save", "browser", "add", "phone"]));
     withDevice(ctx, { ua: UA.macFirefox }, () => assert.deepEqual(icons("desktop"), ["browser", "add"]));
     withDevice(ctx, { ua: UA.macFirefox, practiced: true }, () => assert.deepEqual(icons("desktop"), ["save", "browser", "add", "phone"]));
   });

@@ -1307,7 +1307,7 @@
   .degree-label,
   .bar-label,
   .multi-dropdown-summary,
-  .central-stage.is-sing-match .stage-sub,
+  .central-stage.is-sing-match :is(.stage-sub, .stage-main),
   :root:is([data-lang="ar"], [data-lang="ur"], [data-lang="pl"]) .app-brand {
     overflow-x: clip;
     overflow-y: visible;
