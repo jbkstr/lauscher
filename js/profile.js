@@ -1357,7 +1357,10 @@ function getAccountCategoryTileHtml(categoryKey) {
 
 function renderProfileAccountView(options = {}) {
   const p = state.profile || createDefaultProfile();
-  if (!options.keepMascot) {
+  // Maskottchen und Karten stehen nur im Konto. switchView zeichnet sie beim Öffnen, vorher sieht sie niemand.
+  // Felder in Einstellungen und Blättern darunter sind auch aus anderen Ansichten erreichbar und immer aktuell.
+  const isAccountOpen = state.currentView === "space";
+  if (isAccountOpen && !options.keepMascot) {
     rotateMascotSlot("spaceMascotSvg", "idle", { slot: "space", forceRotate: true });
   }
   document.getElementById("spaceProfileEditBtn")?.classList.toggle("is-suggested", shouldAutoOpenProfileEdit(p));
@@ -1542,9 +1545,11 @@ function renderProfileAccountView(options = {}) {
 
   if (typeof renderExamHistoryCard === "function") renderExamHistoryCard();
   if (typeof renderProfileTitleSelector === "function") renderProfileTitleSelector();
-  if (typeof renderSpaceAchievementsCard === "function") renderSpaceAchievementsCard();
-  if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
-  if (typeof renderSpaceLearningPathSection === "function") renderSpaceLearningPathSection();
+  if (isAccountOpen) {
+    if (typeof renderSpaceAchievementsCard === "function") renderSpaceAchievementsCard();
+    if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
+    if (typeof renderSpaceLearningPathSection === "function") renderSpaceLearningPathSection();
+  }
   if (typeof syncProgressHintsSettingsUI === "function") syncProgressHintsSettingsUI();
   renderPracticeStatsSettings();
   if (typeof syncCategoryDetailsUI === "function") syncCategoryDetailsUI();

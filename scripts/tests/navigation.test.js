@@ -1254,6 +1254,34 @@ module.exports = (t) => {
     assert.ok(html.includes('data-no-edge-back="true"'), "buildTabInputHTML muss data-no-edge-back='true' setzen");
   });
 
+  t.test("Konto: Karten werden erst beim Öffnen gezeichnet und zeigen dann den neuesten Stand", { tier: "fast" }, (ctx) => {
+    const { dom, state } = setupDom(ctx);
+    const cards = ["renderSpaceAchievementsCard", "renderSpaceOverviewCard", "renderSpaceLearningPathSection"];
+    const drawn = [];
+    for (const name of cards) {
+      const real = sb[name];
+      sb[name] = (...args) => { drawn.push(name); return real(...args); };
+    }
+    state.currentView = "home";
+    sb.renderProfileAccountView();
+    assert.deepStrictEqual(drawn, [], "Auf der Startseite sieht sie niemand");
+    assert.equal(dom.el("spaceGreetingTitle").textContent, "Dein Musiker-Profil");
+
+    const path = Array.from(getLex("LEARNING_PATHS"))[0];
+    state.profile.learningPath = { activeId: path.id, startedDay: 0 };
+    state.profile.name = "Mira";
+    sb.renderProfileAccountView();
+    assert.equal(dom.el("spaceGreetingTitle").textContent, "Hallo, Mira!", "Felder der Blätter bleiben überall aktuell");
+    assert.deepStrictEqual(drawn, []);
+
+    sb.switchView("space", { animate: false });
+    assert.deepStrictEqual([...drawn].sort(), [...cards].sort());
+    assert.ok(dom.el("spaceLearningPathList").innerHTML.includes(`data-lp-open="${path.id}"`), "Der neue Lernpfad steht im Konto");
+    state.profile.learningPath = { activeId: "", startedDay: 0 };
+    sb.renderProfileAccountView();
+    assert.ok(!dom.el("spaceLearningPathList").innerHTML.includes("data-lp-open"), "Im offenen Konto gilt jede Änderung sofort");
+  });
+
   t.test("N-11: Zurück-Taste und iOS-Rand-Zurück schließen im Konto-/Mix-Sheet zuerst offene Dropdowns statt des gesamten Sheets", { tier: "fast", lex: ["_openProfileDropdownKey"] }, (ctx) => {
     setupDom(ctx);
     let closedModal = 0;
