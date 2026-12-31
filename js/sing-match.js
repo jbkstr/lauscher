@@ -790,19 +790,15 @@ function beginSingMatchSettle(token) {
   }, SING_MATCH_CONFIG.settleMaxMs);
 }
 
-/** Gewertet wird ohne Oktavlage. Bei Oktave und None zählt deshalb auch der nahe Ton, das sagt die Aufgabe offen dazu. */
+/**
+ * Gewertet wird ohne Oktavlage. Bei Oktave und None zählt deshalb auch der nahe Ton, das sagt die Aufgabe offen dazu.
+ * Das Intervall selbst steht schon auf der Karte und in der Frage. So passt der Hinweis auch in eine Zeile.
+ */
 function getSingIntervalInstruction(task) {
-  const target = task?.taskLabel || "";
   const semis = Math.abs((task?.targetMidi ?? 0) - (task?.refMidi ?? 0));
-  if (semis === 12) {
-    return tf("Sing {target} vom Ausgangston aus. Jede Lage zählt, auch der Ausgangston selbst.",
-      "Sing {target} from the starting note. Any register counts, even the starting note itself.", { target });
-  }
-  if (semis > 12) {
-    return tf("Sing {target} vom Ausgangston aus. Jede Lage zählt, auch die Sekunde.",
-      "Sing {target} from the starting note. Any register counts, even the second.", { target });
-  }
-  return tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the starting note.", { target });
+  if (semis === 12) return tr("Jede Lage zählt, auch der Ausgangston.", "Any register counts, even the starting note.");
+  if (semis > 12) return tr("Jede Lage zählt, auch die Sekunde.", "Any register counts, even the second.");
+  return tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the starting note.", { target: task?.taskLabel || "" });
 }
 
 function beginSingMatchListen(token) {

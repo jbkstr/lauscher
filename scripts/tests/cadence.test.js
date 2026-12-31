@@ -180,9 +180,13 @@ module.exports = (t) => {
             // Oberstimmen bewegen sich ruhig (Summe der Wege ≤ 2 Oktaven)
             const moved = chord.midis.reduce((s, m, j) => s + Math.abs(m - v[i - 1].midis[j]), 0);
             if (moved > 24) problems.push(`${lbl}: Sprung ${moved}`);
-            // Trugschluss: Der Bass steigt einen Schritt, in Dur einen Ganzton, in Moll einen Halbton
+            // Trugschluss: Der Bass steigt einen Schritt, in Dur einen Ganzton, in Moll einen Halbton. Der Leitton in der
+            // Oberstimme steigt zum Grundton
             const step = { vi: 2, VI: 1 }[keys[i]];
-            if (step && ["V", "V7"].includes(keys[i - 1]) && all[0] - prev[0] !== step) problems.push(`${lbl}: Trugschluss-Bass ${prev[0]}–${all[0]}`);
+            if (step && ["V", "V7"].includes(keys[i - 1])) {
+              if (all[0] - prev[0] !== step) problems.push(`${lbl}: Trugschluss-Bass ${prev[0]}–${all[0]}`);
+              if (pc(prev[3] - root) === 11 && all[3] !== prev[3] + 1) problems.push(`${lbl}: Trugschluss-Leitton ${prev[3]}–${all[3]}`);
+            }
             for (let a = 0; a < 4; a++) {
               // Keine übermäßige Sekunde zwischen kleiner Sexte und Leitton (in c-Moll As–H)
               const ends = [prev[a], all[a]].map(m => pc(m - root)).sort((x, y) => x - y).join();

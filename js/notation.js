@@ -1655,9 +1655,11 @@ function voiceCadenceProgression(degKeys, rootMidi, { previousChord = null, reso
       // Übermäßige Sekunde zwischen kleiner Sexte und Leitton, in c-Moll As–H
       if (step === 3 && normalizePitchClass(Math.min(v, prev.voices[i]) - rootPc) === 8) cost += 100;
     });
-    const bassStep = cur.bassMidi - prev.bassMidi;
-    if (["V", "V7"].includes(degKeys[index - 1]) && ["vi", "VI"].includes(degKeys[index]) && (bassStep < 1 || bassStep > 2)) {
-      cost += 100; // Trugschluss: Der Bass steigt nur einen Schritt.
+    if (["V", "V7"].includes(degKeys[index - 1]) && ["vi", "VI"].includes(degKeys[index])) {
+      // Trugschluss: Der Bass steigt nur einen Schritt, ein Leitton in der Oberstimme steigt zum Grundton.
+      const bassStep = cur.bassMidi - prev.bassMidi;
+      if (bassStep < 1 || bassStep > 2) cost += 100;
+      if (normalizePitchClass(prev.voices[2] - rootPc) === 11 && cur.voices[2] !== prev.voices[2] + 1) cost += 100;
     }
     if (resolveDominant && ["I64", "i64"].includes(degKeys[index - 1]) && prev.bassMidi !== cur.bassMidi) {
       cost += 100; // Der Bass des Quartsextvorhalts bleibt zur Dominante liegen.
