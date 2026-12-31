@@ -223,7 +223,7 @@ const LAZY_MODULE_SPECS = {
     check: () => typeof renderCapoView === "function"
   },
   transpose: {
-    deps: ["nashville"],
+    deps: ["nashville", "freeplay"], // Akkordfelder und Tonnamen
     check: () => typeof renderTransposeView === "function"
   },
   drone: {

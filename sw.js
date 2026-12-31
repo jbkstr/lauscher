@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-7dbf854727af";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-51d6bfc92f30";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -220,7 +220,7 @@ const PRECACHE_KEYS = {
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=3cd48d716a76",
   "./knowledge.js": "./knowledge.js?h=48f21c2ccfbf",
   "./version.js": "./version.js?h=68a1f6067bdd",
-  "./js/music-utils.js": "./js/music-utils.js?h=1b807407f86d",
+  "./js/music-utils.js": "./js/music-utils.js?h=13cf291401c0",
   "./js/themes-mascot.js": "./js/themes-mascot.js?h=974a57a8a41c",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
@@ -237,7 +237,7 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=32cabd2edbc4",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=83cefb808380",
-  "./js/navigation.js": "./js/navigation.js?h=953c45ba92c1",
+  "./js/navigation.js": "./js/navigation.js?h=10ff4dd99050",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=7af572f298c0",
@@ -300,7 +300,7 @@ const PRECACHE_KEYS = {
   "./js/studio-balance.js": "./js/studio-balance.js?h=96ea550acc00",
   "./js/studio-reverb.js": "./js/studio-reverb.js?h=daf312cd4e24",
   "./js/studio-comp.js": "./js/studio-comp.js?h=b0ccd80e0780",
-  "./js/midi.js": "./js/midi.js?h=4e97ef80b976",
+  "./js/midi.js": "./js/midi.js?h=a67c2e8ac1f0",
   "./js/midi-play.js": "./js/midi-play.js?h=cc0834891be5",
   "./js/haptics.js": "./js/haptics.js?h=25b192306914",
   "./js/tablature.js": "./js/tablature.js?h=2a0b5aa5552e",
@@ -421,10 +421,10 @@ const RUNTIME_CACHE_KEYS = {
   "./js/metronome.js": "./js/metronome.js?h=d8e0f513dd3b&v=2",
   "./js/tuner.js": "./js/tuner.js?h=92ef0c62b2a2&v=2",
   "./js/freeplay.js": "./js/freeplay.js?h=d9f64658c05e&v=2",
-  "./js/nashville.js": "./js/nashville.js?h=dfb2edb1014c&v=2",
+  "./js/nashville.js": "./js/nashville.js?h=d122b0336035&v=2",
   "./js/capo.js": "./js/capo.js?h=bac24eda82df&v=2",
   "./js/drone.js": "./js/drone.js?h=b30a016f307a&v=2",
-  "./js/transpose.js": "./js/transpose.js?h=399e47c0fbdf&v=2",
+  "./js/transpose.js": "./js/transpose.js?h=0f1f4c477626&v=2",
   "./js/piano-guide.js": "./js/piano-guide.js?h=b6e6468f8f1c&v=2",
   "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=4765883599e7&v=2",
   "./js/exam-review.js": "./js/exam-review.js?h=c2eec8ed7a4f&v=2",

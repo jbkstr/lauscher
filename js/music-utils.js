@@ -115,6 +115,20 @@ function formatSpelledPitchName(letterIdx, accidental = 0) {
   return useIntl ? `${letter}${INTL_SPELLED_ACCIDENTALS[acc + 2]}` : localizeGermanNoteName(GERMAN_SPELLED_NOTE_NAMES[letter][acc + 2]);
 }
 
+/** H und B wie im Deutschen? Gilt für Nashville, Kapodaster, Transponieren, Stimmgerät und MIDI. */
+function nnsUseGermanH() {
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  const prefIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
+  return ["de", "da", "sv", "no", "fi", "cs", "hu", "pl"].includes(lang) && !prefIntl;
+}
+
+/** Tonname nach der Einstellung wie auf der Klaviatur: H, B, Es, Fis oder B, B♭, E♭, F♯ */
+function formatNnsPitch(noteStr) {
+  if (!noteStr || !nnsUseGermanH()) return noteStr || "";
+  const accidental = noteStr.endsWith("♭") ? -1 : noteStr.endsWith("♯") ? 1 : 0;
+  return localizeGermanNoteName(GERMAN_SPELLED_NOTE_NAMES[noteStr[0]][accidental + 2]);
+}
+
 /** Stammbuchstabe als Index 0 … 6, auch wenn beim Weiterzählen die Oktave überschritten ist. */
 function normalizeLetter(letterIdx) {
   return ((Math.round(Number(letterIdx)) % 7) + 7) % 7;

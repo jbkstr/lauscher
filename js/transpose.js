@@ -298,11 +298,6 @@ function getTransposeState() {
   return ts;
 }
 
-function formatTransposeBadgePitch(badge) {
-  if (typeof formatNnsPitch === "function") return formatNnsPitch(badge);
-  return badge;
-}
-
 // Einzeltöne wie im Bordun: Es/As/B mit ♭, sonst ♯ (Notations-Einstellung über js/freeplay.js)
 function formatTransposePcLabel(pc) {
   const norm = ((pc % 12) + 12) % 12;
@@ -317,7 +312,7 @@ function getTransposeKeyRootLabel(keyEntry, mode) {
   if (typeof formatFreeplayPitchClass === "function") {
     return formatFreeplayPitchClass(keyEntry.pc, raw.includes("♭"));
   }
-  return formatTransposeBadgePitch(raw);
+  return formatNnsPitch(raw);
 }
 
 function formatTransposeKeyTitle(keyEntry, mode) {

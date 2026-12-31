@@ -104,19 +104,6 @@ function getNnsKeyByPc(pc) {
   return NNS_KEYS.find(k => k.pc === norm) || NNS_KEYS[0];
 }
 
-function nnsUseGermanH() {
-  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const prefIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-  return ["de", "da", "sv", "no", "fi", "cs", "hu", "pl"].includes(lang) && !prefIntl;
-}
-
-/** Tonname nach der Einstellung wie auf der Klaviatur: H, B, Es, Fis oder B, B♭, E♭, F♯ */
-function formatNnsPitch(noteStr) {
-  if (!noteStr || !nnsUseGermanH()) return noteStr || "";
-  const accidental = noteStr.endsWith("♭") ? -1 : noteStr.endsWith("♯") ? 1 : 0;
-  return localizeGermanNoteName(GERMAN_SPELLED_NOTE_NAMES[noteStr[0]][accidental + 2]);
-}
-
 function formatNnsKeyTitle(keyEntry, mode) {
   const rawRoot = mode === "minor" ? keyEntry.minorScale[0] : keyEntry.majorScale[0];
   const root = formatNnsPitch(rawRoot);
