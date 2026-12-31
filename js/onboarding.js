@@ -227,30 +227,23 @@ function renderWelcomeProgress(stepIdx = _welcomeOnboardingState.currentStep) {
   }
 }
 
-function renderWelcomeLanguageList() {
+/** Die Liste steht fest in index.html. Liefert den Knopf, der schon vor dem Laden der App getippt wurde. */
+function bindWelcomeLanguageList() {
   const listEl = document.getElementById("welcomeLangList");
-  if (!listEl || typeof document.createElement !== "function") return;
-  const codes = typeof getAvailableLanguages === "function"
-    ? getAvailableLanguages()
-    : ["de", "en", "es", "fr", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko", "hu"];
-  listEl.innerHTML = "";
-  codes.forEach(code => {
-    const cfg = typeof APP_LANGUAGES !== "undefined" ? (APP_LANGUAGES[code] || {}) : {};
-    const nativeName = cfg.nativeName || code.toUpperCase();
-    // Motto aus der Sprach-Konfiguration: die Pakete der übrigen Sprachen laden erst nach der Wahl
-    const tagline = cfg.tagline
-      || (typeof getStaticI18nText === "function" ? (getStaticI18nText("app.tagline", code) || "") : "");
-    // lang für Silbentrennung & Schriftwahl; <bdi> setzt die Leserichtung je Text (Punkt in Urdu/Arabisch
-    // links), ohne die Ausrichtung der Zeile zu ändern
-    const langAttr = ` lang="${escapeHtml(cfg.htmlLang || code)}"`;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "welcome-lang-btn";
-    btn.dataset.welcomeLang = code;
-    btn.innerHTML = `<span class="welcome-lang-text"${langAttr}><span class="welcome-lang-name"><bdi>${escapeHtml(nativeName)}</bdi></span>${tagline ? `<span class="welcome-lang-tagline"><bdi>${escapeHtml(tagline)}</bdi></span>` : ""}</span><span class="welcome-lang-arrow" aria-hidden="true">→</span>`;
-    btn.addEventListener("click", () => selectWelcomeLanguage(code, btn));
-    listEl.appendChild(btn);
+  if (!listEl || typeof listEl.querySelectorAll !== "function") return null;
+  if (!listEl.hasAttribute("data-bound")) {
+    listEl.setAttribute("data-bound", "1");
+    listEl.addEventListener("click", e => {
+      const btn = e.target.closest?.(".welcome-lang-btn");
+      if (btn) selectWelcomeLanguage(btn.dataset.welcomeLang, btn);
+    });
+  }
+  const waiting = listEl.querySelector(".is-waiting");
+  listEl.querySelectorAll(".is-selected").forEach(btn => {
+    btn.classList.remove("is-selected", "is-waiting");
+    btn.removeAttribute("aria-busy");
   });
+  return waiting;
 }
 
 function renderWelcomeProfileStep() {
@@ -800,8 +793,9 @@ function openFirstRunOnboarding() {
   }
   bindWelcomeOnboardingControls();
   const langMascot = document.getElementById("welcomeLangMascot");
-  if (langMascot) renderSplashMascotInto(langMascot);
-  renderWelcomeLanguageList();
+  // Beim ersten Besuch hat index.html die Pose schon eingesetzt
+  if (langMascot && !langMascot.querySelector?.("img")) renderSplashMascotInto(langMascot);
+  const earlyLanguageBtn = bindWelcomeLanguageList();
   applyThemeAndAppearance();
   renderWelcomeProfileStep();
   renderWelcomeFocusStep();
@@ -809,7 +803,9 @@ function openFirstRunOnboarding() {
 
   overlay.classList.remove("hidden", "welcome-out");
   setWelcomeOnboardingBackgroundInert(true);
-  focusWelcomeStep(getActiveWelcomeWizardSteps()[startStep]);
+  // Wer die Liste schon per Tastatur bedient, behält seinen Platz
+  if (!document.activeElement?.closest?.("#welcomeLangList")) focusWelcomeStep(getActiveWelcomeWizardSteps()[startStep]);
+  if (earlyLanguageBtn?.dataset?.welcomeLang && startStep === 0) selectWelcomeLanguage(earlyLanguageBtn.dataset.welcomeLang, earlyLanguageBtn);
   return true;
 }
 

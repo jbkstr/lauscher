@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-5f18c801fe6b";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-e00c795de4d4";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -182,16 +182,16 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=0ec46ca5e8e8",
+  "./index.html": "./index.html?h=037be1625c7c",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
   "./terms.html": "./terms.html?h=5b5995bed517",
   "./licenses.html": "./licenses.html?h=e9182058bfa0",
-  "./css/tokens-themes.css": "./css/tokens-themes.css?h=fb65580892a8",
+  "./css/tokens-themes.css": "./css/tokens-themes.css?h=56ce98fdb56f",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
-  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=b25e1caedfc6",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=85415cfad0dc",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1850196e992e",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=84efa6d89324",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=95772a202472",
@@ -218,7 +218,7 @@ const PRECACHE_KEYS = {
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=68a1f6067bdd",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=9ef0dfbcd5f6",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=7d63267a82ea",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=5dd676ac5937",
@@ -304,7 +304,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=647789ea97d0",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=16ec347f85ea",
+  "./js/onboarding.js": "./js/onboarding.js?h=1b97647758c1",
   "./js/exam-setup.js": "./js/exam-setup.js?h=29a54a867714",
   "./js/exam.js": "./js/exam.js?h=94a916efe316",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -432,11 +432,11 @@ const RUNTIME_CACHE_KEYS = {
   "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2?h=cf1a16a566fd",
   "./css/fonts/LauscherSansJP/LauscherSansJP-Bold.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Bold.woff2?h=472621b79d69",
   "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2?h=8222a44746af",
-  "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2?h=dcfdc7221cf9",
-  "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2?h=907156211857",
+  "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Bold.woff2?h=6136cb18bb87",
+  "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Name-Medium.woff2?h=f7aad0f7ce87",
   "./css/fonts/LauscherSansKR/LauscherSansKR-Bold.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Bold.woff2?h=09699a95330a",
-  "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2?h=bd9a5704dd28",
-  "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2?h=48d5f4667eb7",
+  "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2?h=89224493b7df",
+  "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2?h=65139f0696a7",
   "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2?h=5e47ae7e5aa2"
 };
 

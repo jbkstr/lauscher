@@ -6,8 +6,17 @@
        manipulierte Theme-Werte wie url(https://…)). 'unsafe-inline' bleibt nötig: Inline-Skripte im <head>,
        das Mobile-Bundle (alles inline) und Capacitors eingefügtes Bridge-Skript. data: für Maskottchen,
        eingebettete Fonts im Bundle und den stummen iOS-Entsperr-Ton; blob: für den Profil-Download.
-       manifest-src data: für das Manifest in den Theme-Farben (applyFirefoxThemeManifest, js/app-install.js). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+       manifest-src data: für das Manifest in den Theme-Farben (applyFirefoxThemeManifest, js/app-install.js).
+       Als erstes Skript statt als festes <meta>: Steht die CSP als <meta> im HTML, lädt Chrome die über 100 Skripte
+       der Seite nicht mehr voraus, sondern eins nach dem anderen (erster Besuch 15 s statt 3 s). Gilt genauso streng. -->
+  <script>
+    (function () {
+      var csp = document.createElement("meta");
+      csp.httpEquiv = "Content-Security-Policy";
+      csp.content = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'";
+      document.head.appendChild(csp);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Lauscher • Genauer hinhören.</title>
   <link rel="canonical" href="https://lauscher.app/">
@@ -170,28 +179,6 @@
     </div>
   </div>
 
-  <!-- Startbildschirm-Posen (~190 KB, 576 px) zuerst laden und sofort einsetzen, noch vor den großen Maskottchen-Bundles.
-       Fehlt die Datei, setzt hydrateMascotStaticSlots (js/catalogs.js) eine kleine Pose ein. -->
-  <script src="samples/mascot-splash-bundle.js"></script>
-  <!-- Gezeichnete Effekte am Lauschebär (Notenfaden, Tuschebögen, Frage-Haken, Resonanz); früh, weil der Startbildschirm sie braucht -->
-  <script src="js/mascot-fx.js"></script>
-  <script>
-    (function () {
-      var host = document.querySelector("#startupSplash .splash-mascot");
-      if (!host || typeof LAUSCHER_MASCOT_SPLASH === "undefined" || !LAUSCHER_MASCOT_SPLASH) return;
-      var isMetal = document.documentElement && document.documentElement.getAttribute("data-theme") === "metal";
-      var pool = (isMetal && LAUSCHER_MASCOT_SPLASH.metal && LAUSCHER_MASCOT_SPLASH.metal.length > 0)
-        ? LAUSCHER_MASCOT_SPLASH.metal
-        : LAUSCHER_MASCOT_SPLASH.standard;
-      if (!pool || pool.length === 0) return;
-      var pose = pool[Math.floor(Math.random() * pool.length)];
-      if (!pose || !pose.src) return;
-      host.innerHTML = '<img class="splash-mascot-img" src="' + pose.src + '" alt="" draggable="false">';
-      // Notenfaden ins Ohr (js/mascot-fx.js); wave = Punkt neben dem lauschenden Ohr
-      if (typeof renderSplashMascotFx === "function") renderSplashMascotFx(host, pose.wave);
-    })();
-  </script>
-
   <!-- Metal-Posen (~704 KB) & HD-Posen (Standard ~2,4 MB, Metal ~1,9 MB) laden nur nach Bedarf bzw. nach dem Start.
        Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-mascot="metal" data-lazy-src="samples/mascot-metal-bundle.js"></script>
@@ -202,7 +189,7 @@
   <div id="welcomeOnboarding" class="welcome-onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeLangTitle">
     <div class="welcome-shell">
       <div id="welcomeProgressHeader" class="welcome-progress-header">
-        <span id="welcomeProgressText" class="welcome-progress-text">Schritt 1 von 6</span>
+        <span id="welcomeProgressText" class="welcome-progress-text">&nbsp;</span>
         <div class="welcome-progress-track" aria-hidden="true">
           <div id="welcomeProgressFill" class="welcome-progress-fill" style="width: 17%;"></div>
         </div>
@@ -216,7 +203,44 @@
         </div>
         <h1 id="welcomeLangTitle" class="welcome-brand-title">Lauscher</h1>
         <p id="welcomeLangSub" class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
-        <div id="welcomeLangList" class="welcome-lang-list" role="group" aria-labelledby="welcomeLangSub"></div>
+        <!-- Fest im HTML, damit die Liste beim ersten Besuch sofort dasteht und nicht auf die Skripte wartet. Namen und Mottos
+             stehen genauso in APP_LANGUAGES (i18n.js), ein Logik-Test vergleicht beide. -->
+        <div id="welcomeLangList" class="welcome-lang-list" role="group" aria-labelledby="welcomeLangSub">
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="de"><span class="welcome-lang-text" lang="de"><span class="welcome-lang-name"><bdi>Deutsch</bdi></span><span class="welcome-lang-tagline"><bdi>Genauer hinhören.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="en"><span class="welcome-lang-text" lang="en"><span class="welcome-lang-name"><bdi>English</bdi></span><span class="welcome-lang-tagline"><bdi>Listen a little closer.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="fr"><span class="welcome-lang-text" lang="fr"><span class="welcome-lang-name"><bdi>Français</bdi></span><span class="welcome-lang-tagline"><bdi>Écouter d’un peu plus près.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="es"><span class="welcome-lang-text" lang="es"><span class="welcome-lang-name"><bdi>Español</bdi></span><span class="welcome-lang-tagline"><bdi>Escucha un poco más de cerca.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="it"><span class="welcome-lang-text" lang="it"><span class="welcome-lang-name"><bdi>Italiano</bdi></span><span class="welcome-lang-tagline"><bdi>Ascolta un po’ più da vicino.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="nl"><span class="welcome-lang-text" lang="nl"><span class="welcome-lang-name"><bdi>Nederlands</bdi></span><span class="welcome-lang-tagline"><bdi>Luister iets aandachtiger.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="da"><span class="welcome-lang-text" lang="da"><span class="welcome-lang-name"><bdi>Dansk</bdi></span><span class="welcome-lang-tagline"><bdi>Lyt lidt nærmere.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="no"><span class="welcome-lang-text" lang="nb"><span class="welcome-lang-name"><bdi>Norsk</bdi></span><span class="welcome-lang-tagline"><bdi>Lytt litt nøyere.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="pl"><span class="welcome-lang-text" lang="pl"><span class="welcome-lang-name"><bdi>Polski</bdi></span><span class="welcome-lang-tagline"><bdi>Wsłuchaj się uważniej.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="cs"><span class="welcome-lang-text" lang="cs"><span class="welcome-lang-name"><bdi>Čeština</bdi></span><span class="welcome-lang-tagline"><bdi>Poslouchej o kousek pozorněji.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="hu"><span class="welcome-lang-text" lang="hu"><span class="welcome-lang-name"><bdi>Magyar</bdi></span><span class="welcome-lang-tagline"><bdi>Fülelj egy kicsit jobban.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="sv"><span class="welcome-lang-text" lang="sv"><span class="welcome-lang-name"><bdi>Svenska</bdi></span><span class="welcome-lang-tagline"><bdi>Lyssna lite noggrannare.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="tr"><span class="welcome-lang-text" lang="tr"><span class="welcome-lang-name"><bdi>Türkçe</bdi></span><span class="welcome-lang-tagline"><bdi>Biraz daha dikkatli dinle.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="el"><span class="welcome-lang-text" lang="el"><span class="welcome-lang-name"><bdi>Ελληνικά</bdi></span><span class="welcome-lang-tagline"><bdi>Άκου λίγο πιο προσεκτικά.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="fi"><span class="welcome-lang-text" lang="fi"><span class="welcome-lang-name"><bdi>Suomi</bdi></span><span class="welcome-lang-tagline"><bdi>Kuuntele hieman tarkemmin.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="pt"><span class="welcome-lang-text" lang="pt-BR"><span class="welcome-lang-name"><bdi>Português (Brasil)</bdi></span><span class="welcome-lang-tagline"><bdi>Ouça com um pouco mais de atenção.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="ja"><span class="welcome-lang-text" lang="ja"><span class="welcome-lang-name"><bdi>日本語</bdi></span><span class="welcome-lang-tagline"><bdi>もう少し、耳をすませて。</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="ko"><span class="welcome-lang-text" lang="ko"><span class="welcome-lang-name"><bdi>한국어</bdi></span><span class="welcome-lang-tagline"><bdi>조금 더 귀 기울여 들어요.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="uk"><span class="welcome-lang-text" lang="uk"><span class="welcome-lang-name"><bdi>Українська</bdi></span><span class="welcome-lang-tagline"><bdi>Прислухайся трохи уважніше.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="ur"><span class="welcome-lang-text" lang="ur"><span class="welcome-lang-name"><bdi>اردو</bdi></span><span class="welcome-lang-tagline"><bdi>ذرا غور سے سنیں۔</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="welcome-lang-btn" data-welcome-lang="ar"><span class="welcome-lang-text" lang="ar"><span class="welcome-lang-name"><bdi>العربية</bdi></span><span class="welcome-lang-tagline"><bdi>استمع بتركيز أكبر.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+        </div>
+        <script>
+          // Tipp, bevor die App geladen ist: Wahl zeigen und merken, bindWelcomeLanguageList (js/onboarding.js) macht dort weiter
+          document.getElementById("welcomeLangList").addEventListener("click", function (e) {
+            var btn = e.target.closest(".welcome-lang-btn");
+            if (!btn || this.hasAttribute("data-bound")) return;
+            this.querySelectorAll(".is-selected").forEach(function (el) {
+              el.classList.remove("is-selected", "is-waiting");
+              el.removeAttribute("aria-busy");
+            });
+            btn.classList.add("is-selected", "is-waiting");
+            btn.setAttribute("aria-busy", "true");
+          });
+        </script>
       </div>
 
       <!-- Seite 2: Erster Klang, eine freiwillige Hörfrage vor allen Einstellungen (js/welcome-first-sound.js) -->
@@ -563,6 +587,33 @@
       </nav>
     </div>
   </div>
+
+  <!-- Startbildschirm-Posen (~190 KB, 576 px) laden vor den großen Maskottchen-Bundles, aber erst nach dem Assistenten,
+       damit die Sprachliste beim ersten Besuch nicht auf sie wartet.
+       Fehlt die Datei, setzt hydrateMascotStaticSlots (js/themes-mascot.js) eine kleine Pose ein. -->
+  <script src="samples/mascot-splash-bundle.js"></script>
+  <!-- Gezeichnete Effekte am Lauschebär (Notenfaden, Tuschebögen, Frage-Haken, Resonanz); früh, weil der Startbildschirm sie braucht -->
+  <script src="js/mascot-fx.js"></script>
+  <script>
+    (function () {
+      // Beim ersten Start gehört die Pose auf die erste Seite des Assistenten, sonst auf den Startbildschirm
+      var firstRun = document.documentElement.hasAttribute("data-first-run");
+      var host = firstRun ? document.getElementById("welcomeLangMascot") : document.querySelector("#startupSplash .splash-mascot");
+      if (!host || typeof LAUSCHER_MASCOT_SPLASH === "undefined" || !LAUSCHER_MASCOT_SPLASH) return;
+      var isMetal = document.documentElement.getAttribute("data-theme") === "metal";
+      var pool = (isMetal && LAUSCHER_MASCOT_SPLASH.metal && LAUSCHER_MASCOT_SPLASH.metal.length > 0)
+        ? LAUSCHER_MASCOT_SPLASH.metal
+        : LAUSCHER_MASCOT_SPLASH.standard;
+      if (!pool || pool.length === 0) return;
+      var poseIndex = Math.floor(Math.random() * pool.length);
+      var pose = pool[poseIndex];
+      if (!pose || !pose.src) return;
+      host.innerHTML = '<img class="splash-mascot-img" src="' + pose.src + '" alt="" draggable="false">';
+      if (firstRun) host.setAttribute("data-pose", String(poseIndex)); // getSplashMascotPose übernimmt dieselbe Pose
+      // Notenfaden ins Ohr (js/mascot-fx.js); wave = Punkt neben dem lauschenden Ohr
+      if (typeof renderSplashMascotFx === "function") renderSplashMascotFx(host, pose.wave);
+    })();
+  </script>
 
   <div class="app-shell has-bottom-bar">
     <!-- Erster Tabstopp, nur bei Tastaturfokus sichtbar (js/a11y-focus.js) -->

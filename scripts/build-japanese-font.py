@@ -9,7 +9,7 @@ Sans und zum Ton der App, die Kanji bleiben dabei auch in kleinen Größen gut l
     alle Kanji, die in den Texten der App vorkommen. Lateinische Buchstaben, Ziffern und Musikzeichen kommen
     weiter aus Lauscher Sans. css/tokens-themes.css bindet die Dateien über `unicode-range` unter demselben
     Familiennamen ein, der Browser lädt sie erst bei japanischem Text.
-  - „LauscherSansJP-Name-*“ enthält nur 日本語. So braucht die Sprachauswahl in anderen Sprachen nicht die
+  - „LauscherSansJP-Name-*“ enthält nur Name und Motto der Sprache. So braucht die Sprachauswahl in anderen Sprachen nicht die
     große Datei.
   - Zwei Schnitte (Medium und Bold), vertikale Metriken wie Lauscher Sans, damit Zeilen beim Schriftwechsel
     nicht springen.
@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FAMILY_NAME = "Lauscher Sans JP"
 OUT_DIR = ROOT / "css/fonts/LauscherSansJP"
 TEXT_FILES = ("i18n/dist/lang-ja.js", "knowledge/dist/knowledge-ja.js")
-LANGUAGE_NAME = "日本語"
+# Name und Motto aus APP_LANGUAGES (i18n.js), wie in der Sprachliste beim ersten Start
+PICKER_TEXT = "日本語もう少し、耳をすませて。"
 # Verhältnis zur Geviertgröße wie in scripts/build-font.py (2376 / -922 bei 2048 UPEM)
 ASCENT, DESCENT = 2376 / 2048, -922 / 2048
 
@@ -105,7 +106,7 @@ def main():
         missing = "".join(chr(cp) for cp in sorted(needed - covered))
         if missing:
             raise SystemExit(f"Fehler: Zen Maru Gothic {style} fehlen Zeichen aus den App-Texten: {missing}")
-        build(src, OUT_DIR / f"LauscherSansJP-Name-{style}.woff2", style, [ord(char) for char in LANGUAGE_NAME])
+        build(src, OUT_DIR / f"LauscherSansJP-Name-{style}.woff2", style, [ord(char) for char in PICKER_TEXT])
 
     header = (
         "Lauscher Sans JP — Customized derivative for Lauscher (2026)\n"

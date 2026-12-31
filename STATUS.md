@@ -11,10 +11,10 @@
 | Wann | Wer | Was | PR |
 |---|---|---|---|
 | 31.12.2026 | Claude 1 | Einsteiger-Tour in der Einführung gekürzt, in allen 21 Sprachen: „Die Bausteine der Musik“ mit je zwei Klängen zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul), erste Übung per Tipp wählen, drei kurze Tipps. | [244](https://github.com/jbkstr/lauscher/pull/244) |
+| 31.12.2026 | Claude 1 | Erster Besuch in Chrome: Die CSP kommt aus einem Skript statt aus einem festen `<meta>`, damit Chrome alle Skripte gleichzeitig lädt. Die Sprachliste der Einführung steht fest in `index.html` und reagiert sofort. | [243](https://github.com/jbkstr/lauscher/pull/243) |
 | 31.12.2026 | Codex | Pride-Theme „Tutti Frutti“ neben Metal frei wählbar, mit hellen und dunklen Farben in allen 21 Sprachen. | [#242](https://github.com/jbkstr/lauscher/pull/242) |
 | 31.12.2026 | Gemini | Kachel „Was ist neu?“ im Über-Fenster (`js/whats-new.js`, Lazy-Modul): letzte 5 Releases vereinfacht auf DE & EN, UI in allen 21 Sprachen, im Release-Ablauf und Projekt-Check abgesichert. | [241](https://github.com/jbkstr/lauscher/pull/241) |
 | 30.12.2026 | Gemini | Release 0.69.0-beta (Build 88) mit allem seit Build 87, Android-Projekt abgeglichen. | [Release](https://github.com/jbkstr/lauscher/releases/tag/v0.69.0-beta) |
-| 30.12.2026 | Claude 1 | Aus Firefox auf Android installiert: Status- und Navigationsleiste folgen dem Theme statt immer hell zu bleiben (Manifest in Theme-Farben, `js/app-install.js`), nach einem Wechsel ab dem zweiten Öffnen. Das App-Icon bleibt auch beim erneuten Hinzufügen erhalten. | [239](https://github.com/jbkstr/lauscher/pull/239) |
 
 ## Gerade in Arbeit
 
