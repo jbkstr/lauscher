@@ -37,7 +37,7 @@ ANDROID_PAGE_DIR = "android-page"
 # Seite für Lehrkräfte (/lehrkraefte und /teachers): ebenso
 TEACHERS_PAGE = "teachers.html"
 TEACHERS_PAGE_DIR = "teachers-page"
-ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html")
+ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html")
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
@@ -55,11 +55,16 @@ def read_version_tag(root: Path) -> str:
 
 def collect_online_only_assets(root: Path) -> list[str]:
     """Dateien, die online gehen, aber nicht in die Caches des Service Workers gehören."""
-    rels: list[str] = []
-    for page, folder in ((ANDROID_PAGE, ANDROID_PAGE_DIR), (TEACHERS_PAGE, TEACHERS_PAGE_DIR)):
+    rels = []
+    for page, folder, extensions in (
+        (ANDROID_PAGE, ANDROID_PAGE_DIR, {".webp", ".js"}),
+        (TEACHERS_PAGE, TEACHERS_PAGE_DIR, {".webp", ".svg", ".js"}),
+        ("discover.html", "discover-page", {".css", ".js", ".m4a"}),
+    ):
         if (root / page).is_file():
-            files = sorted(f for f in (root / folder).iterdir() if f.suffix.lower() in {".webp", ".svg", ".js"})
-            rels += [page, *(f.relative_to(root).as_posix() for f in files)]
+            rels.append(page)
+            rels.extend(f.relative_to(root).as_posix() for f in sorted((root / folder).iterdir())
+                        if f.is_file() and f.suffix.lower() in extensions)
     return rels
 
 

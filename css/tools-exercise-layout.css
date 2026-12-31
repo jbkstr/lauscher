@@ -1642,6 +1642,8 @@
 }
 
 .legal-license-details > summary {
+  min-height: 44px;
+  padding-block: 0.65rem;
   cursor: pointer;
   font-size: 0.78rem;
   font-weight: 700;

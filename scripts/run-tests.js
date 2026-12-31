@@ -1482,15 +1482,17 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   assert.equal(fetchCalls, fetchesAfterInitialInstall, "Navigation auf ./ darf aus dem Precache-Pool kommen");
 
   // Die Android-Downloadseite kommt immer frisch aus dem Netz, ohne Netz erscheint die App
-  const openAndroidPage = () => {
+  const openOnlinePage = (page) => {
     let response = null;
-    listeners.fetch({ request: { method: "GET", mode: "navigate", url: "https://example.test/android?lang=de" }, respondWith(p) { response = p; } });
+    listeners.fetch({ request: { method: "GET", mode: "navigate", url: "https://example.test/" + page + "?lang=de" }, respondWith(p) { response = p; } });
     return response;
   };
-  assert.equal((await openAndroidPage()).body, "resp:https://example.test/android?lang=de", "/android darf nicht die App zeigen");
+  assert.equal((await openOnlinePage("android")).body, "resp:https://example.test/android?lang=de", "/android darf nicht die App zeigen");
+  assert.equal((await openOnlinePage("entdecken")).body, "resp:https://example.test/entdecken?lang=de", "/entdecken lädt die Hörseite");
   const onlineFetch = swCtx.fetch;
   swCtx.fetch = async () => { throw new Error("offline"); };
-  assert.equal((await openAndroidPage()).body, "resp:./index.html", "/android ohne Netz zeigt die App");
+  assert.equal((await openOnlinePage("android")).body, "resp:./index.html", "/android ohne Netz zeigt die App");
+  assert.equal((await openOnlinePage("entdecken")).body, "resp:./index.html", "/entdecken ohne Netz zeigt die App");
   swCtx.fetch = onlineFetch;
   for (const page of ["lehrkraefte", "teachers"]) {
     let response = null;
@@ -1500,7 +1502,7 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   let apkHandled = false;
   listeners.fetch({ request: { method: "GET", mode: "navigate", url: "https://example.test/android/lauscher-1.0.0-build1-release.apk" }, respondWith() { apkHandled = true; } });
   assert.equal(apkHandled, false, "Die APK lädt der Browser selbst, sonst käme die App statt der Datei");
-  for (const url of [...precacheUrls, ...Object.keys(runtimeKeys)]) assert.ok(!/(?:android|teachers)(?:-page|\.html)/.test(url), `${url} gehört nicht in den Cache`);
+  for (const url of [...precacheUrls, ...Object.keys(runtimeKeys)]) assert.ok(!/(?:android|teachers|discover)(?:-page|\.html)/.test(url), `${url} gehört nicht in den Cache`);
 
   // Runtime-Cache: 1. Abruf lädt vom Netz & cacht unter Hash-Key; 2. Abruf kommt direkt aus dem Cache
   const beforeFetches = fetchCalls;

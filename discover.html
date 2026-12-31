@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icons/favicon-32-v3.png">
+  <link rel="canonical" href="https://lauscher.app/entdecken">
+  <title>Lauscher entdecken · Sechs Hörvergleiche</title>
+  <meta name="description" content="Vergleiche Klänge, Rhythmen und Instrumente. Sechs kurze Hörbeispiele zum Ausprobieren mit Lauschebär.">
+  <link rel="stylesheet" href="discover-page/discover.css">
+  <script defer src="discover-page/discover.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img alt="" src="css/icons/app-icon.jpg" width="40" height="40">Lauscher</a>
+    <div class="langs">
+      <a lang="de" href="?lang=de" hreflang="de" aria-label="Deutsch">DE</a>
+      <a lang="en" href="?lang=en" hreflang="en" aria-label="English">EN</a>
+    </div>
+    <a class="app" href="./"><span class="de">Zur Web-App</span><span class="en">Open app</span></a>
+  </header>
+  <main>
+    <noscript>Zum Anhören bitte JavaScript einschalten. Please enable JavaScript to play the examples.</noscript>
+    <div class="panel" hidden>
+      <article>
+        <div class="copy">
+          <div class="head"><span id="counter"></span><span class="steps" aria-hidden="true"></span></div>
+          <h1 tabindex="-1" aria-live="polite" aria-atomic="true"></h1>
+          <p id="prompt"></p>
+          <div id="pair">
+            <button type="button"><span class="play" aria-hidden="true"></span><span><b></b><small></small></span></button>
+            <button type="button"><span class="play" aria-hidden="true"></span><span><b></b><small></small></span></button>
+          </div>
+          <div id="score" aria-hidden="true"></div>
+          <p id="error" role="status"></p>
+          <details>
+            <summary><span class="de">Was höre ich?</span><span class="en">What am I hearing?</span></summary>
+            <p id="hint"></p>
+          </details>
+          <a id="practice" class="app" href="./"></a>
+        </div>
+        <div id="stage">
+          <button type="button" id="phone" aria-haspopup="dialog"><img id="shot" alt=""></button>
+          <img id="bear" alt="" width="384" height="384">
+          <button type="button" id="light" hidden></button>
+        </div>
+      </article>
+      <nav id="nav"></nav>
+    </div>
+    <div class="foot">
+      <button id="prev" type="button">← <span class="de">Zurück</span><span class="en">Back</span></button>
+      <p class="de">Tippe auf das Smartphone, um das Bild zu vergrößern.</p>
+      <p class="en">Tap the phone for a closer look.</p>
+      <button id="next" type="button"></button>
+    </div>
+    <section>
+      <h2 class="de">Was möchtest du als Nächstes hören?</h2>
+      <h2 class="en">What would you like to hear next?</h2>
+      <p class="de">Entdecke Musik in deinem eigenen Tempo. Kostenlos, ohne Werbung und ohne Anmeldung.</p>
+      <p class="en">Explore music at your own pace. Free, with no ads or sign-up.</p>
+      <a class="app" href="./"><span class="de">Lauscher ausprobieren</span><span class="en">Try Lauscher</span></a>
+    </section>
+  </main>
+  <footer>
+    <a href="imprint.html"><span class="de">Impressum</span><span class="en">Legal notice</span></a>
+    <a href="privacy.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a>
+    <a href="terms.html"><span class="de">Nutzungsbedingungen</span><span class="en">Terms of use</span></a>
+    <a href="licenses.html"><span class="de">Lizenzen</span><span class="en">Licenses</span></a>
+  </footer>
+  <dialog>
+    <img alt="">
+    <form method="dialog"><button autofocus><span class="de">Schließen</span><span class="en">Close</span></button></form>
+  </dialog>
+</body>
+</html>

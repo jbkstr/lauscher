@@ -90,6 +90,11 @@ function renderAboutModalContent() {
   document.querySelector('[data-about-action="donate"]')?.classList.toggle("hidden", !ABOUT_SUPPORT_ENABLED);
   const isNative = isRunningInNativeApp();
   document.querySelector('[data-about-action="web-version"]')?.classList.toggle("hidden", !isNative);
+  const discover = document.getElementById("aboutDiscover");
+  if (discover) {
+    const base = isNative || window.location?.protocol === "file:" ? LAUSCHER_WEB_URL : "./";
+    discover.href = base + "entdecken?lang=" + (getAppLanguage() === "de" ? "de" : "en");
+  }
   renderAboutInstallEntry();
   renderAboutVersionBadge();
   showAboutMainPane();

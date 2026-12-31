@@ -191,7 +191,7 @@ const LAUSCHER_LEGAL_DOCS = {
   privacy: {
     de: {
       title: "Datenschutzerklärung",
-      updated: "Stand: 30.12.2026",
+      updated: "Stand: 31.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Web-Version unter <a href="https://lauscher.app/" target="_blank" rel="noopener">lauscher.app</a> und <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, die Android-App und, sobald sie verfügbar ist, die iOS-App. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
@@ -301,6 +301,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Weitere Informationen:</strong> in der <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>, der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a> und der <a href="https://www.fastly.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Fastly</a>.</li>
 </ul>
 <p>Die Web-Version lädt Schriften, Klänge und Programmteile von derselben Webadresse. Die installierten Apps enthalten diese Dateien bereits. Lauscher bindet weder Werbung noch Analysedienste ein.</p>
+<p><strong>Hörbeispiele auf /entdecken.</strong> Wenn du ein Beispiel abspielst, lädt dein Browser den kurzen Ausschnitt von lauscher.app. Die Seite legt kein Profil an und speichert deine Auswahl nicht als Übung. Die Übungslinks öffnen die Web-App.</p>
 <p><strong>Offline-Nutzung und Updates.</strong> Damit du offline üben kannst, speichert die Web-Version bereits beim ersten Öffnen über einen Service Worker Programmdateien, Schriftarten und Klänge im Browser („Cache Storage“). Das geschieht automatisch und auch ohne Installation auf dem Startbildschirm. Lauscher ist als Web-App gebaut, die auch ohne Verbindung funktioniert, und braucht dafür diese Dateien. Soweit das Speichern dafür unbedingt erforderlich ist, gilt § 25 Abs. 2 Nr. 2 TDDDG. Dein Lernprofil gehört nicht zu diesen Dateien. Wenn du online bist, kann der Browser beim Öffnen und bei der Rückkehr zur App im Hintergrund unter der geöffneten Webadresse nach Updates suchen. Die App übernimmt ein geladenes Update, wenn auf der Startseite nichts läuft, oder beim nächsten Öffnen. Den Cache kannst du über die Website-Daten deines Browsers löschen.</p>
 
 <h3>7. Android- und iOS-App</h3>
@@ -358,7 +359,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Privacy Policy",
-      updated: "Last updated: 30 December 2026",
+      updated: "Last updated: 31 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -469,6 +470,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>More information:</strong> in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare’s privacy policy</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a> and <a href="https://www.fastly.com/privacy" target="_blank" rel="noopener">Fastly's privacy policy</a>.</li>
 </ul>
 <p>The web version loads fonts, sounds and code from the same website. The installed apps already include these files. Lauscher does not embed ads or analytics services.</p>
+<p><strong>Listening examples on /entdecken.</strong> When you play an example, your browser loads the short clip from lauscher.app. This page does not create a profile or record your choices as practice. The practice links open the web app.</p>
 <p><strong>Offline use and updates.</strong> So you can practice offline, the web version uses a service worker as soon as you first open it to store app files, fonts and sounds in your browser (“Cache Storage”). This happens automatically and even if you have not installed the app on your home screen. Lauscher is built as a web app that also works without a connection and needs these files to do so. Section 25(2) no. 2 TDDDG applies where storing them is strictly necessary for this. These files do not include your learning profile. When you are online, your browser may check the web address you opened for updates in the background when you open or return to the app. A downloaded update takes effect when the home screen is idle or the next time you open the app. You can clear the cache by deleting the website data in your browser.</p>
 
 <h3>7. Android and iOS apps</h3>
