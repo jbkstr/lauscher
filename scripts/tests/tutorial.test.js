@@ -157,6 +157,46 @@ module.exports = (t) => {
     }
   });
 
+  runTest("Einführungsbeispiele kommen aus denselben Bausteinen wie echte Aufgaben", () => {
+    const { currentExercise, settings } = appState;
+    const root = 60;
+    const cases = [
+      ["interval-melodic", () => sb.generateIntervalExercise(root, "interval-melodic")],
+      ["interval-melodic-down", () => sb.generateIntervalExercise(root, "interval-melodic-down")],
+      ["interval-harmonic", () => sb.generateIntervalExercise(root, "interval-harmonic")],
+      ["interval-drone", () => sb.generateIntervalExercise(root, "interval-drone")],
+      ["cadence", () => sb.generateCadenceExercise(root, "major")],
+      ["interval-chords", () => sb.generateChordExercise(root)],
+      ["chord-inversions", () => sb.generateChordInversionExercise(root)],
+      ["chord-type-inversion", () => sb.generateChordTypeInversionExercise(root)],
+      ["solfege", () => sb.generateSolfegeExercise(root)],
+      ["rhythm-meter", () => sb.generateRhythmMeterExercise()],
+      ["rhythm-groove", () => sb.generateRhythmGrooveExercise()],
+      ["rhythm-dictation", () => sb.generateRhythmDictationExercise()],
+      ["rhythm-tap", () => sb.generateRhythmTapExercise()],
+      ["prod-tone", () => sb.generateProdToneExercise()],
+      ["prod-eq-noise", () => sb.generateProdEqNoiseExercise()]
+    ];
+    const fields = obj => Object.keys(obj || {}).sort();
+    try {
+      appState.settings = { ...settings };
+      for (const [mode, generate] of cases) {
+        appState.settings.mode = mode;
+        appState.settings[sb.getExerciseModeLevelSettingKey(mode)] = 1;
+        generate();
+        const real = appState.currentExercise;
+        assert.equal(real.type, mode);
+        const { isTutorialDemo, ...demo } = sb.getTutorialRecipe(sb.getTutorialGroupId(real)).buildCuratedExample(real);
+        assert.equal(isTutorialDemo, true, mode);
+        assert.deepEqual(fields(demo), fields(real), `${mode}: Felder der Aufgabe`);
+        assert.deepEqual(fields(demo.targetItem), fields(real.targetItem), `${mode}: Felder der gesuchten Antwort`);
+      }
+    } finally {
+      appState.settings = settings;
+      appState.currentExercise = currentExercise;
+    }
+  });
+
   runTest("4-Stufen-Demo-System (Welle 3): Melodie, Rhythmus-Diktat, Stereobild, Produktion & Modi", () => {
     // Gruppen-Zuordnung
     assert.equal(sb.getTutorialGroupId({ type: "melody", melodyStyle: "play" }), "melody");

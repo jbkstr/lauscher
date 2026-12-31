@@ -267,192 +267,57 @@ function buildTutorialPulseSvg(activeKind = "overview") {
 
 // ---------- KURATIERTE PARADEBEISPIELE FÜR STUFE 2 (HAND-IN-HAND) ----------
 
+function getCuratedDemoChoices(baseEx, fallback) {
+  return Array.isArray(baseEx?.choices) && baseEx.choices.length ? [...baseEx.choices] : [...fallback];
+}
+
 function buildCuratedIntervalDemoExercise(baseEx) {
   const intervalMode = baseEx?.type && baseEx.type.startsWith("interval-")
     ? baseEx.type
     : "interval-melodic";
-  const pool = Array.isArray(baseEx?.choices) && baseEx.choices.length
-    ? [...baseEx.choices]
-    : getIntervalPoolForLevel(parseInt(state?.settings?.intervalDifficulty, 10) || 1, intervalMode);
+  const pool = getCuratedDemoChoices(baseEx, getIntervalPoolForLevel(parseInt(state?.settings?.intervalDifficulty, 10) || 1, intervalMode));
 
   // Klares Paradebeispiel wählen, das sicher in den aktuellen Antwort-Kacheln vorkommt
   const preferredOrder = ["P5", "P8", "P4", "M3", "m3", "M2", "M6"];
   const chosenKey = preferredOrder.find(k => pool.includes(k)) || pool[pool.length - 1] || "P5";
-  const targetDef = getLocalizedIntervalDef(chosenKey);
-
-  const isMelodicUp = intervalMode === "interval-melodic";
-  const isMelodicDown = intervalMode === "interval-melodic-down";
-  const isMelodic = isMelodicUp || isMelodicDown;
-  const isDrone = intervalMode === "interval-drone";
-
-  const effectiveRootMidi = isMelodicDown ? 67 : 60; // G4 abwärts oder C4 aufwärts/harmonisch/Grundton
-  const directionSign = isMelodicDown ? -1 : 1;
-  const targetMidi = effectiveRootMidi + directionSign * targetDef.semitones;
-
-  const refNoteName = midiToNote(effectiveRootMidi);
-  const targetNoteName = midiToNote(targetMidi);
-  const padNotes = [midiToNote(effectiveRootMidi - 12), refNoteName];
-
-  const refLetter = pickIntervalRootLetter(effectiveRootMidi, pool, directionSign);
-  const targetLetter = getIntervalTargetLetter(chosenKey, effectiveRootMidi, refLetter, directionSign);
-  const refDisplayNote = spellMidiOnLetter(effectiveRootMidi, refLetter, true);
-  const targetDisplayNote = spellMidiOnLetter(targetMidi, targetLetter, true);
-
-  let bars = [];
-  let targetIdx = 0;
-  if (isMelodic) {
-    bars = [
-      {
-        symbol: refDisplayNote,
-        label: isMelodicDown ? tr("Ausgangston (Hoch)", "Starting Note (High)") : tr("Ausgangston (Ton 1)", "Starting Note (Note 1)"),
-        short: tr("Ausgangston", "Starting Note"),
-        notes: [refNoteName],
-        bass: null
-      },
-      {
-        symbol: targetDisplayNote,
-        label: targetDef.label,
-        short: targetDef.short,
-        notes: [targetNoteName],
-        bass: null,
-        key: chosenKey
-      }
-    ];
-    targetIdx = 1;
-  } else if (isDrone) {
-    bars = [
-      {
-        symbol: refDisplayNote,
-        label: tr("Grundton (Streicher-Fläche)", "Root (Strings Pad)"),
-        short: tr("Streicher-Fläche", "Strings Pad"),
-        notes: padNotes,
-        bass: null
-      },
-      {
-        symbol: targetDisplayNote,
-        label: targetDef.label,
-        short: targetDef.short,
-        notes: [targetNoteName],
-        bass: null,
-        key: chosenKey
-      }
-    ];
-    targetIdx = 1;
-  } else {
-    bars = [
-      {
-        symbol: `${refDisplayNote} + ${targetDisplayNote}`,
-        label: targetDef.label,
-        short: targetDef.short,
-        notes: [refNoteName, targetNoteName],
-        bass: null,
-        key: chosenKey
-      }
-    ];
-    targetIdx = 0;
-  }
-
+  const isMelodic = intervalMode === "interval-melodic" || intervalMode === "interval-melodic-down";
   return {
-    type: intervalMode,
-    isTutorialDemo: true,
-    effectiveRootMidi,
-    targetMidi,
-    refLetter,
-    targetLetter,
-    isMelodic,
-    isMelodicDown,
-    playHarmonicAfter: Boolean(isMelodic && baseEx?.playHarmonicAfter),
-    isDrone,
-    padNotes,
-    keyName: `${tr("Ausgangston", "Starting note")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
-    targetIndex: targetIdx,
-    targetItem: {
-      ...targetDef,
-      key: chosenKey,
-      rootMidi: effectiveRootMidi,
-      directionSign,
-      refNote: refNoteName,
-      targetNote: targetNoteName,
-      padNotes,
-      displayMain: bars[targetIdx].symbol,
-      notes: [refNoteName, targetNoteName]
-    },
-    bars,
-    choices: pool,
-    reviewScope: intervalMode,
-    reviewKey: chosenKey
+    ...buildIntervalExercise({
+      intervalMode,
+      pool,
+      chosenKey,
+      effectiveRootMidi: intervalMode === "interval-melodic-down" ? 67 : 60, // G4 abwärts oder C4 aufwärts/harmonisch/Grundton
+      playHarmonicAfter: Boolean(isMelodic && baseEx?.playHarmonicAfter)
+    }),
+    isTutorialDemo: true
   };
 }
 
 function buildCuratedCadenceDemoExercise(baseEx) {
   const isMinor = baseEx?.tonality === "minor" || state?.settings?.mode === "cadence-minor";
-  const pool = Array.isArray(baseEx?.choices) && baseEx.choices.length
-    ? [...baseEx.choices]
-    : getCadencePoolForLevel(state?.settings?.difficulty || 1, isMinor);
-
+  const pool = getCuratedDemoChoices(baseEx, getCadencePoolForLevel(state?.settings?.difficulty || 1, isMinor));
   const tonic = isMinor ? "i" : "I";
   const sub = isMinor ? "iv" : "IV";
   const dom = pool.includes("V") ? "V" : (pool.includes("V7") ? "V7" : (pool[pool.length - 1] || "V"));
-  const rootMidi = 60; // C-Dur / c-Moll: warm & eindeutig
-  const raw = [tonic, sub, tonic, dom];
-  const bars = raw.map(degKey => {
-    const def = getLocalizedDegreeDef(degKey);
-    const n = buildChordNotes(rootMidi, def);
-    return {
-      key: degKey,
-      symbol: def.roman,
-      label: def.label,
-      short: def.short,
-      notes: n.chordNotes,
-      bass: n.bassNote
-    };
-  });
-
   return {
-    type: "cadence",
-    isTutorialDemo: true,
-    tonality: isMinor ? "minor" : "major",
-    keyName: getKeyDisplayName("C", isMinor ? "minor" : "major"),
-    targetIndex: 3,
-    targetItem: bars[3],
-    bars,
-    choices: pool,
-    reviewScope: isMinor ? "cadence-minor" : "cadence",
-    reviewKey: dom
+    // C-Dur / c-Moll: warm & eindeutig
+    ...buildCadenceExercise({ raw: [tonic, sub, tonic, dom], rootMidi: 60, keyCode: "C", isMinor, targetIndex: 3, choices: pool }),
+    isTutorialDemo: true
   };
 }
 
 function buildCuratedRhythmTapDemoExercise(baseEx) {
-  const lvl = baseEx?.level || state?.settings?.rhythmTapDifficulty || 1;
-  const meterKey = baseEx?.meterKey === "3/4" ? "3/4" : "4/4";
-  const beatsPerBar = meterKey === "3/4" ? 3 : 4;
-  const pickedKeys = beatsPerBar === 3
-    ? ["quarter", "eighth2", "quarter"]
-    : ["quarter", "eighth2", "quarter", "quarter"];
-
-  const tapSlots = pickedKeys.map((cellKey, idx) => ({
-    index: idx,
-    cellKey,
-    cell: getLocalizedRhythmCell(cellKey)
-  }));
-
+  const isThreeFour = baseEx?.meterKey === "3/4";
   return {
-    type: "rhythm-tap",
-    isTutorialDemo: true,
-    level: lvl,
-    readMode: Boolean(baseEx?.readMode ?? state?.settings?.rhythmTapReadMode),
-    levelLabel: getLocalizedRhythmTapLevel(lvl).label,
-    meterKey,
-    beatsPerBar,
-    toleranceMs: baseEx?.toleranceMs || 150,
-    blind: false,
-    tapSlots,
-    tapEvaluated: false,
-    lastEvaluation: null,
-    targetIndex: 0,
-    targetItem: tapSlots[0].cell,
-    bars: tapSlots.map((s, i) => ({ symbol: String(i + 1), short: s.cell.short, label: s.cell.label })),
-    choices: []
+    ...buildRhythmTapExercise({
+      level: baseEx?.level || state?.settings?.rhythmTapDifficulty || 1,
+      readMode: Boolean(baseEx?.readMode ?? state?.settings?.rhythmTapReadMode),
+      meterKey: isThreeFour ? "3/4" : "4/4",
+      pickedKeys: isThreeFour ? ["quarter", "eighth2", "quarter"] : ["quarter", "eighth2", "quarter", "quarter"],
+      toleranceMs: baseEx?.toleranceMs || 150,
+      blind: false
+    }),
+    isTutorialDemo: true
   };
 }
 
@@ -1282,163 +1147,56 @@ function isChordDemoBassVariant(ex) {
 
 function buildCuratedChordDemoExercise(baseEx) {
   const mode = baseEx?.type || "interval-chords";
-  const rootMidi = 60;
+  const root = { rootMidi: 60, rootKey: "C" };
   if (mode === "chord-type-inversion") {
     // Paradebeispiel: c-Moll als Sextakkord (Es im Bass) – Farbe und Basston gut unterscheidbar
-    const lvl = Number(baseEx?.level) || getExerciseModeCurrentLevel("chord-type-inversion") || 1;
-    const cfg = CHORD_TYPE_INVERSION_LEVELS[lvl] || CHORD_TYPE_INVERSION_LEVELS[1];
-    const choices = Array.isArray(baseEx?.choices) && baseEx.choices.length ? [...baseEx.choices] : [...cfg.choices];
+    const level = Number(baseEx?.level) || getExerciseModeCurrentLevel("chord-type-inversion") || 1;
+    const cfg = CHORD_TYPE_INVERSION_LEVELS[level] || CHORD_TYPE_INVERSION_LEVELS[1];
+    const choices = getCuratedDemoChoices(baseEx, cfg.choices);
     const chosenKey = choices.includes("min|inv1") ? "min|inv1" : choices[0];
-    const parsed = parseChordTypeInversionKey(chosenKey);
-    const spacing = cfg.voicings[0] || "triad";
-    const voicing = buildChordVoicingForSpacing(rootMidi, parsed.chordKey, parsed.stepIndex, spacing, "C");
-    const texts = buildChordTypeInversionTexts(chosenKey, rootMidi, "C", voicing.midis, voicing.bassMidi, voicing.degrees);
     return {
-      type: "chord-type-inversion",
-      isTutorialDemo: true,
-      level: lvl,
-      chordKey: parsed.chordKey,
-      inversionStep: parsed.stepIndex,
-      voicing: voicing.spacing || spacing,
-      rootKey: "C",
-      keyName: `${getChordRootLabel()} C`,
-      targetIndex: 0,
-      targetItem: {
-        ...texts.item,
-        key: chosenKey,
-        symbol: texts.slashTitle,
-        label: texts.fullLabel,
-        rootMidi,
-        bassMidi: voicing.bassMidi,
-        bassNote: voicing.bassNote,
-        refNote: midiToNote(rootMidi),
-        displayMain: texts.noteDisplay,
-        slashTitle: texts.slashTitle,
-        notes: voicing.notes,
-        midis: voicing.midis,
-        toneDegrees: voicing.degrees
-      },
-      bars: [{ symbol: texts.noteDisplay, label: texts.fullLabel, short: texts.solvedShort, notes: voicing.notes, bass: null, key: chosenKey }],
-      choices,
-      typeChoices: [...cfg.chordKeys],
-      inversionChoices: [...cfg.inversionKeys],
-      reviewScope: "chord-type-inversion",
-      reviewKey: chosenKey
+      ...buildChordTypeInversionExercise({ ...root, level, choices, chosenKey, spacing: cfg.voicings[0] || "triad" }),
+      isTutorialDemo: true
     };
   }
   if (mode === "chord-inversions") {
-    const lvl = baseEx?.inversionLevel || state?.settings?.chordInversionDifficulty || 1;
-    const cfg = CHORD_INVERSION_LEVELS[lvl] || CHORD_INVERSION_LEVELS[1];
-    const choices = Array.isArray(baseEx?.choices) && baseEx.choices.length ? [...baseEx.choices] : [...cfg.choices];
-    const chosenInvKey = choices.includes("inv1") ? "inv1" : choices[0];
-    const invDef = getLocalizedChordInversionDef(chosenInvKey);
-    const chordDef = getLocalizedChordDef("maj");
-    const invData = buildChordVoicingForSpacing(rootMidi, "maj", invDef.stepIndex, cfg.voicing || "triad", "C");
-    const solvedShort = `${invData.slashTitle} • ${invDef.short}`;
-    const fullLabel = `${invDef.label} • ${invData.slashTitle} (${chordDef.short})`;
+    const level = baseEx?.inversionLevel || state?.settings?.chordInversionDifficulty || 1;
+    const choices = getCuratedDemoChoices(baseEx, (CHORD_INVERSION_LEVELS[level] || CHORD_INVERSION_LEVELS[1]).choices);
+    const chosenKey = choices.includes("inv1") ? "inv1" : choices[0];
     return {
-      type: "chord-inversions",
-      isTutorialDemo: true,
-      chordKey: "maj",
-      inversionLevel: lvl,
-      voicing: invData.spacing || "triad",
-      rootKey: "C",
-      keyName: `${getChordRootLabel()} C`,
-      targetIndex: 0,
-      targetItem: {
-        ...invDef,
-        label: fullLabel,
-        key: chosenInvKey,
-        chordKey: "maj",
-        rootMidi,
-        bassMidi: invData.bassMidi,
-        bassNote: invData.bassNote,
-        refNote: midiToNote(rootMidi),
-        displayMain: invData.noteDisplay,
-        slashTitle: invData.slashTitle,
-        notes: invData.notes,
-        midis: invData.midis
-      },
-      bars: [{ symbol: invData.noteDisplay, label: fullLabel, short: solvedShort, notes: invData.notes, bass: null, key: chosenInvKey }],
-      choices,
-      reviewScope: "chord-inversions",
-      reviewKey: chosenInvKey
+      ...buildChordInversionExercise({ ...root, level, choices, chosenKey, chordKey: "maj" }),
+      isTutorialDemo: true
     };
   }
 
-  const pool = Array.isArray(baseEx?.choices) && baseEx.choices.length
-    ? [...baseEx.choices]
-    : (CHORD_LEVEL_POOLS[state?.settings?.chordDifficulty || 1] || CHORD_LEVEL_POOLS[1]);
+  const chordLevel = state?.settings?.chordDifficulty || 1;
+  const pool = getCuratedDemoChoices(baseEx, CHORD_LEVEL_POOLS[chordLevel] || CHORD_LEVEL_POOLS[1]);
   const chosenKey = pool.includes("min") ? "min" : (pool.includes("maj") ? "maj" : pool[0]);
-  const targetDef = getLocalizedChordDef(chosenKey);
-  const demoLevel = state?.settings?.chordDifficulty || 1;
-  const voicing = getChordQualityVoicing(chosenKey, demoLevel);
-  const chordNotes = voicing.offsets.map(s => midiToNote(rootMidi + s));
-  const notesDisplay = formatChordGermanNotes(rootMidi, voicing.offsets, "C", voicing.degrees);
   return {
-    type: mode,
-    isTutorialDemo: true,
-    offsets: voicing.offsets,
-    toneDegrees: voicing.degrees,
-    chordLevel: demoLevel,
-    rootKey: "C",
-    keyName: `${getChordRootLabel()} C`,
-    targetIndex: 0,
-    targetItem: {
-      ...targetDef,
-      key: chosenKey,
-      rootMidi,
-      refNote: midiToNote(rootMidi),
-      targetNote: chordNotes[1] || midiToNote(rootMidi),
-      displayMain: notesDisplay,
-      notes: chordNotes
-    },
-    bars: [{ symbol: notesDisplay, label: targetDef.label, short: targetDef.short, notes: chordNotes, bass: null, key: chosenKey }],
-    choices: pool,
-    reviewScope: mode,
-    reviewKey: chosenKey
+    ...buildChordExercise({ ...root, chordMode: mode, pool, chosenKey, chordLevel }),
+    isTutorialDemo: true
   };
 }
 
 function buildCuratedSolfegeDemoExercise(baseEx) {
   const sCfg = getSolfegeLevelConfig(state?.settings?.solfegeDifficulty || 1);
   const tonality = baseEx?.tonality || sCfg.tonality || "major";
+  const isMinor = tonality === "minor";
   const activeSteps = getSolfegeActiveSteps(sCfg);
-  const preferredKeys = tonality === "minor" ? ["Me", "Sol", "Re", "Do_low"] : ["Mi", "Sol", "Re", "Do_low"];
+  const preferredKeys = isMinor ? ["Me", "Sol", "Re", "Do_low"] : ["Mi", "Sol", "Re", "Do_low"];
   const chosenStep = preferredKeys.map(k => activeSteps.find(st => st.key === k)).find(Boolean) || activeSteps[0];
-  const rootMidi = tonality === "minor" ? 57 : 60; // A3 Moll / C4 Dur
-  const keyCode = tonality === "minor" ? "A" : "C";
-  const keyboardMidi = rootMidi + chosenStep.semitones;
-  const resolveMidis = chosenStep.resolveOffsets.map(off => rootMidi + off);
-  const cadenceBars = buildContextCadenceBars(rootMidi, tonality);
-  const { firstWhite, lastWhite } = getSolfegeKeyboardBounds(rootMidi);
-  const keyBaseName = getKeyDisplayName(keyCode, tonality);
-
   return {
-    type: "solfege",
-    isTutorialDemo: true,
-    rootMidi,
-    keyCode,
-    tonality,
-    scale: sCfg.scale,
-    solfegeRange: sCfg.range,
-    activeSemitones: activeSteps.map(st => st.semitones),
-    isCustomSolfege: sCfg.isCustom,
-    keyName: `${keyBaseName} (${getWhiteNoteLabel(((firstWhite % 12) + 12) % 12)}–${getWhiteNoteLabel(((lastWhite % 12) + 12) % 12)})`,
-    isMultiOctave: false,
-    targetIndex: 4,
-    reviewScope: tonality === "minor" ? "solfege-minor" : "solfege",
-    reviewKey: chosenStep.key,
-    targetItem: {
-      ...chosenStep,
-      label: getLocalizedSolfegeStepLabel(chosenStep.key, chosenStep.label),
-      midi: keyboardMidi,
-      playedMidi: keyboardMidi,
-      noteName: midiToNote(keyboardMidi),
-      resolveMidis,
-      audioResolveMidis: resolveMidis
-    },
-    bars: cadenceBars
+    ...buildSolfegeExercise({
+      sCfg,
+      tonality,
+      activeSteps,
+      chosenStep,
+      rootMidi: isMinor ? 57 : 60, // A3 Moll / C4 Dur
+      keyCode: isMinor ? "A" : "C",
+      isMultiOctave: false,
+      reviewScope: isMinor ? "solfege-minor" : "solfege"
+    }),
+    isTutorialDemo: true
   };
 }
 
@@ -1462,84 +1220,28 @@ function buildCuratedNotationDemoExercise(baseEx) {
 
 function buildCuratedRhythmChoiceDemoExercise(baseEx) {
   if (baseEx?.type === "rhythm-meter") {
-    const lvl = baseEx.level || state?.settings?.rhythmMeterDifficulty || 1;
-    const pool = Array.isArray(baseEx.choices) && baseEx.choices.length
-      ? [...baseEx.choices]
-      : (RHYTHM_METER_LEVELS[lvl] || RHYTHM_METER_LEVELS[1]);
-    const chosenKey = pool.includes("3/4") ? "3/4" : pool[0];
-    const targetDef = getLocalizedRhythmMeter(chosenKey) || getLocalizedRhythmMeter("4/4");
+    const level = baseEx.level || state?.settings?.rhythmMeterDifficulty || 1;
+    const pool = getCuratedDemoChoices(baseEx, RHYTHM_METER_LEVELS[level] || RHYTHM_METER_LEVELS[1]);
     return {
-      type: "rhythm-meter",
-      isTutorialDemo: true,
-      level: lvl,
-      keyName: tr("Metrum", "Meter"),
-      targetIndex: 0,
-      targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
-      bars: [
-        { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey },
-        { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
-      ],
-      choices: pool,
-      reviewScope: "rhythm-meter",
-      reviewKey: chosenKey
+      ...buildRhythmMeterExercise({ level, pool, chosenKey: pool.includes("3/4") ? "3/4" : pool[0] }),
+      isTutorialDemo: true
     };
   }
 
   const variant = getRhythmChoiceDemoVariant(baseEx);
-  const lvl = baseEx?.level || state?.settings?.rhythmGrooveDifficulty || 1;
-  if (variant === "offbeat") {
-    const pool = ["1", "1+", "2", "2+", "3", "3+", "4", "4+"];
-    const chosenKey = "2+";
-    const targetDef = getLocalizedRhythmOffbeat(chosenKey);
-    return {
-      type: "rhythm-groove",
-      isTutorialDemo: true,
-      level: 2,
-      grooveKind: "offbeat",
-      keyName: tr("Akzent-Takt", "Accent Bar"),
-      targetIndex: 1,
-      targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
-      bars: [
-        { symbol: "1–4", short: tr("Puls", "Pulse"), label: tr("Referenz-Takt", "Reference Bar"), key: "ref" },
-        { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey }
-      ],
-      choices: pool
-    };
-  }
-  if (variant === "micro") {
-    const pool = ["early", "pocket", "late"];
-    const chosenKey = "late";
-    const targetDef = getLocalizedRhythmMicroTiming(chosenKey);
-    return {
-      type: "rhythm-groove",
-      isTutorialDemo: true,
-      level: Math.max(3, lvl),
-      grooveKind: "micro",
-      microMagMs: 58,
-      keyName: tr("Pocket ±55 ms", "Pocket ±55 ms"),
-      targetIndex: 0,
-      targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
-      bars: [{ symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey }],
-      choices: pool
-    };
-  }
-
-  const pool = ["march", "backbeat", "syncopation", "swing", "poly32"];
-  const chosenKey = "swing";
-  const targetDef = getLocalizedRhythmGroove(chosenKey);
+  const grooveKind = variant === "offbeat" || variant === "micro" ? variant : "style";
+  const level = baseEx?.level || state?.settings?.rhythmGrooveDifficulty || 1;
   return {
-    type: "rhythm-groove",
-    isTutorialDemo: true,
-    level: 1,
-    grooveKind: "style",
-    keyName: tr("4/4 Groove", "4/4 Groove"),
-    targetIndex: 0,
-    targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
-    bars: [
-      { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey },
-      { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey }
-    ],
-    choices: pool
+    ...buildRhythmGrooveExercise({
+      level: { style: 1, offbeat: 2, micro: Math.max(3, level) }[grooveKind],
+      grooveKind,
+      pool: [...RHYTHM_GROOVE_POOLS[grooveKind]],
+      chosenKey: { style: "swing", offbeat: "2+", micro: "late" }[grooveKind],
+      microMagMs: 58
+    }),
+    // Das Beispiel klingt immer mit der gut hörbaren Verschiebung, auch in der Profi-Stufe
+    ...(grooveKind === "micro" ? { keyName: tr("Pocket ±55 ms", "Pocket ±55 ms") } : {}),
+    isTutorialDemo: true
   };
 }
 
@@ -2461,80 +2163,25 @@ function buildTutorialModesSvg(activeKind = "overview", variant = "scale") {
 
 function buildCuratedRhythmDictDemoExercise(baseEx) {
   // Die Einführung erklärt den Grundbaustein am Viertelpuls im 4/4-Takt.
-  const level = baseEx?.level || getExerciseModeCurrentLevel("rhythm-dictation");
-  const lvl = RHYTHM_BAR_LEVELS[level] ? 1 : level;
-  const pool = lvl === level && Array.isArray(baseEx?.choices) && baseEx.choices.length
-    ? [...baseEx.choices]
-    : (RHYTHM_DICTATION_LEVELS[lvl] || RHYTHM_DICTATION_LEVELS[1]);
+  const current = baseEx?.level || getExerciseModeCurrentLevel("rhythm-dictation");
+  const level = RHYTHM_BAR_LEVELS[current] ? 1 : current;
+  const pool = getCuratedDemoChoices(level === current ? baseEx : null, RHYTHM_DICTATION_LEVELS[level] || RHYTHM_DICTATION_LEVELS[1]);
   const pick = (wanted, fallbackIdx) => pool.includes(wanted) ? wanted : pool[Math.min(fallbackIdx, pool.length - 1)];
-  const pattern = [pick("quarter", 0), pick("eighth2", 1), pick("rest", 2), pick("quarter", 0)];
-  const rhythmSlots = pattern.map((cellKey, idx) => ({
-    index: idx,
-    cellKey,
-    cell: getLocalizedRhythmCell(cellKey),
-    solved: false
-  }));
-  return {
-    type: "rhythm-dictation",
-    isTutorialDemo: true,
-    level: lvl,
-    keyName: "4/4",
-    targetIndex: 0,
-    targetItem: rhythmSlots[0].cell,
-    rhythmSlots,
-    rhythmStep: 0,
-    bars: rhythmSlots.map((_, i) => ({ symbol: "?", short: `${tr("Schlag", "Beat")} ${i + 1}`, label: `${tr("Schlag", "Beat")} ${i + 1}` })),
-    choices: pool
-  };
+  const pickedKeys = [pick("quarter", 0), pick("eighth2", 1), pick("rest", 2), pick("quarter", 0)];
+  return { ...buildRhythmDictationExercise({ level, pool, pickedKeys }), isTutorialDemo: true };
 }
 
 function buildCuratedProductionDemoExercise(baseEx) {
-  const isEq = baseEx?.type === "prod-eq-noise";
-  if (isEq) {
-    const lvl = baseEx?.level || state?.settings?.prodEqNoiseDifficulty || 1;
-    const cfg = PROD_EQ_NOISE_LEVELS[lvl] || PROD_EQ_NOISE_LEVELS[1];
-    const choices = Array.isArray(baseEx?.choices) && baseEx.choices.length ? [...baseEx.choices] : [...cfg.choices];
+  if (baseEx?.type === "prod-eq-noise") {
+    const level = baseEx.level || state?.settings?.prodEqNoiseDifficulty || 1;
+    const choices = getCuratedDemoChoices(baseEx, (PROD_EQ_NOISE_LEVELS[level] || PROD_EQ_NOISE_LEVELS[1]).choices);
     const chosenKey = choices.includes("1000") ? "1000" : (choices.includes("4000") ? "4000" : choices[0]);
-    const targetDef = getLocalizedProdFreq(chosenKey) || getLocalizedProdFreq("1000");
-    return {
-      type: "prod-eq-noise",
-      isTutorialDemo: true,
-      level: lvl,
-      levelLabel: getLocalizedProdLevelLabel("eq", lvl),
-      boostDb: cfg.boostDb,
-      q: cfg.q,
-      noiseBypassed: false,
-      keyName: formatEqParamsLabel(cfg.boostDb, cfg.q),
-      targetIndex: 1,
-      targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
-      bars: [
-        { symbol: tr("Neutral", "Neutral"), short: tr("ohne EQ", "no EQ"), label: tr("Tippen für neutrales Rauschen", "Tap for neutral noise"), key: "ref" },
-        { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
-      ],
-      choices,
-      reviewScope: "prod-eq-noise",
-      reviewKey: chosenKey
-    };
+    return { ...buildProdEqNoiseExercise({ level, choices, chosenKey }), isTutorialDemo: true };
   }
-
-  const lvl = baseEx?.level || state?.settings?.prodToneDifficulty || 1;
-  const cfg = PROD_TONE_LEVELS[lvl] || PROD_TONE_LEVELS[1];
-  const choices = Array.isArray(baseEx?.choices) && baseEx.choices.length ? [...baseEx.choices] : [...cfg.choices];
+  const level = baseEx?.level || state?.settings?.prodToneDifficulty || 1;
+  const choices = getCuratedDemoChoices(baseEx, (PROD_TONE_LEVELS[level] || PROD_TONE_LEVELS[1]).choices);
   const chosenKey = choices.includes("1000") ? "1000" : choices[Math.floor(choices.length / 2)];
-  const targetDef = getLocalizedProdFreq(chosenKey) || getLocalizedProdFreq("1000");
-  return {
-    type: "prod-tone",
-    isTutorialDemo: true,
-    level: lvl,
-    levelLabel: getLocalizedProdLevelLabel("tone", lvl),
-    keyName: tr("Sinuston", "Sine Wave"),
-    targetIndex: 0,
-    targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
-    bars: [{ symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }],
-    choices,
-    reviewScope: "prod-tone",
-    reviewKey: chosenKey
-  };
+  return { ...buildProdToneExercise({ level, choices, chosenKey }), isTutorialDemo: true };
 }
 
 function buildCuratedMelodyDemoExercise(baseEx) {
