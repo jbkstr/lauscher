@@ -37,12 +37,14 @@ module.exports = (t) => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const keys = [...html.matchAll(/data-welcome-sound="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(keys, Object.keys(sounds()));
-    assert.deepEqual(Object.keys(getLex("WELCOME_BLOCK_ART")), keys, "jeder Klang hat seine Zeichnung");
     assert.ok(html.includes('data-lazy-module="welcome-blocks" data-lazy-src="js/welcome-blocks.js"'));
   });
 
   t.test("Bausteine: die Paare unterscheiden sich nur in dem, was die Karte erklärt", { tier: "fast" }, () => {
-    assert.equal(pitches("scale"), pitches("song"), "Tonleiter und Lied haben dieselben Töne");
+    const scale = pitches("scale").split(" | "), song = pitches("song").split(" | ").map(Number);
+    assert.ok(song.every(midi => scale.includes(String(midi))), "das Lied nutzt nur Töne der Tonleiter");
+    const moves = song.slice(1).map((midi, i) => Math.sign(midi - song[i]));
+    assert.ok(moves.includes(1) && moves.includes(-1), "das Lied geht auf und ab, die Tonleiter nur aufwärts");
     assert.ok(pitches("home").startsWith(pitches("open")), "beide Kadenzen beginnen gleich");
     assert.deepEqual([pitches("major"), pitches("minor")], ["60 64 67", "60 63 67"], "nur die Terz ändert sich");
   });

@@ -37,9 +37,6 @@ const ALL_WELCOME_WIZARD_STEPS = [
 /** Erste Übung nach „Ich fange gerade erst an“ und „Ein Kind möchte üben“, solange kein Lernpfad gewählt ist: Dur oder Moll */
 const WELCOME_FIRST_EXERCISE = { mode: "interval-chords", chordDifficulty: CHORD_ENTRY_LEVEL };
 
-/** Bilder zu den Antworten auf „Wie möchtest du anfangen?“ (getMascotPoseUri in js/themes-mascot.js) */
-const WELCOME_START_POSES = { new: ["awaiting", 2], child: ["happy", 5], known: ["thinking", 8] };
-
 const _welcomeOnboardingState = {
   currentStep: 0,
   start: null,                 // Antwort auf „Wie möchtest du anfangen?“: "new", "child", "known" oder noch keine
@@ -198,15 +195,9 @@ function applyWelcomeFirstExercise() {
   renderHomeProfileGreeting();
 }
 
-/** Bilder im Assistenten. Die kleinen Posen laden erst nach dem Start, bis dahin bleibt der Platz frei. */
-function renderWelcomePoses() {
-  const draw = () => document.querySelectorAll("#welcomeOnboarding [data-welcome-pose]").forEach(el => {
-    const [mood, nr] = WELCOME_START_POSES[el.dataset.welcomePose] || el.dataset.welcomePose.split(":");
-    const uri = getMascotPoseUri(mood, Number(nr));
-    if (uri) el.innerHTML = `<img src="${uri}" alt="" draggable="false">`;
-  });
-  draw();
-  if (!isMascotBundleReady()) loadMascotBundle().then(ok => { if (ok) draw(); });
+/** Zeichnungen im Assistenten (Lazy-Modul js/welcome-blocks.js), bis dahin bleibt der Platz frei */
+function showWelcomeArt() {
+  ensureLazyModuleLoaded("welcome-blocks").then(ok => { if (ok) renderWelcomeArt(); });
 }
 
 function renderWelcomeProgress(stepIdx = _welcomeOnboardingState.currentStep) {
@@ -314,7 +305,7 @@ function renderWelcomeGoalStep() {
     const isActive = goal.id === activeId;
     return `
       <button type="button" class="welcome-choice-card welcome-goal-card${isActive ? " active" : ""}" data-welcome-goal="${escapeHtml(goal.id)}" aria-pressed="${isActive}">
-        <span class="welcome-pose" data-welcome-pose="${goal.pose.join(":")}" aria-hidden="true"></span>
+        <span class="welcome-scene" data-welcome-art="${escapeHtml(goal.id || "try")}" aria-hidden="true"></span>
         <strong>${escapeHtml(goal.title())}</strong>
         <span>${escapeHtml(goal.desc())}</span>
       </button>`;
@@ -325,7 +316,7 @@ function renderWelcomeGoalStep() {
       listEl.querySelectorAll("[data-welcome-goal]").forEach(other => setToggleActive(other, other === btn));
     });
   });
-  renderWelcomePoses();
+  showWelcomeArt();
 }
 
 function renderWelcomeFocusChoices() {
@@ -507,16 +498,18 @@ function goToWelcomeStep(targetIdx, options = {}) {
 
   renderWelcomeProgress(nextIdx);
   if (nextStepId === "welcomeStepFirstSound") renderWelcomeFirstSoundStep();
-  if (nextStepId === "welcomeStepProfile") renderWelcomeProfileStep();
+  if (nextStepId === "welcomeStepProfile") {
+    prefetchLazyModuleOnIdle("welcome-blocks"); // Zeichnungen für den nächsten Schritt
+    renderWelcomeProfileStep();
+  }
   if (nextStepId === "welcomeStepFocus") {
-    prefetchLazyModuleOnIdle("welcome-blocks"); // für „Hörst du den Unterschied?“
     renderWelcomeFocusStep();
-    renderWelcomePoses();
+    showWelcomeArt();
   }
   if (nextStepId === "welcomeStepShared") renderWelcomeSharedStep();
   if (nextStepId === WELCOME_WIZARD_HOMEWORK_STEP) renderWelcomeHomeworkStep();
   if (nextStepId === "welcomeStepGoal") renderWelcomeGoalStep();
-  if (nextStepId === "welcomeStepBlocks") ensureLazyModuleLoaded("welcome-blocks").then(ok => { if (ok) renderWelcomeBlockArt(); });
+  if (nextStepId === "welcomeStepBlocks") showWelcomeArt();
   if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
     renderLocalReminderSettingsUI();

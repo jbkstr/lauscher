@@ -184,6 +184,13 @@ function warmPwaRuntimeCache() {
       const src = el.getAttribute("data-lazy-src");
       if (src) urls.push(src.startsWith("./") ? src : `./${src}`);
     });
+    // iPhone & Co. laden weitere Instrumente erst bei Bedarf in den Arbeitsspeicher. Gespeichert werden sie trotzdem,
+    // zuletzt und ohne Entpacken, sonst käme offline der Ersatzklang. Im Datensparmodus nicht.
+    if (shouldDeferInactiveStemDecode() && navigator.connection?.saveData !== true) {
+      document.querySelectorAll("script[data-lazy-sample][data-lazy-src]").forEach((el) => {
+        urls.push(`./${el.getAttribute("data-lazy-src")}`);
+      });
+    }
     send(urls, false);
   }).catch(() => {});
 }

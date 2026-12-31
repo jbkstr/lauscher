@@ -3726,9 +3726,13 @@ html.is-pinch-zoomed .view-container {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .welcome-goal-card .welcome-pose {
-    width: 72px;
+  .welcome-goal-card .welcome-scene {
     height: 72px;
+  }
+
+  .welcome-goal-card .welcome-scene svg {
+    width: 84px;
+    height: 63px;
   }
 
   .welcome-nav-row {

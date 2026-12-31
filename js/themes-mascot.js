@@ -315,14 +315,6 @@ function isMascotCorrection(slot) {
     && document.getElementById("centralStageCard")?.classList.contains("stage-wrong");
 }
 
-/**
- * Eine bestimmte Pose statt einer zufälligen, Nummer wie in design/gemini-visual-kit/references/mascot-standard-all.png.
- * Im kleinen Bundle steht davor je Stimmung die Startpose, im HD-Bundle nicht. Leer, solange beide noch laden.
- */
-function getMascotPoseUri(mood, nr) {
-  return getMascotHdVariantsForMood(mood)[nr - 1] || (isMascotBundleReady() ? getMascotVariantsForMood(mood)[nr] : "") || "";
-}
-
 function getMascotAssetUri(mood = "idle", options = null) {
   const key = normalizeMascotMoodKey(mood);
   const useMetal = isMetalMascotThemeActive();

@@ -16,7 +16,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Combined exams on phones: the status bar is shorter, so the notes no longer slide under the stage on very small screens.
 - “Discover Lauscher” now looks and behaves like the other buttons in About.
 - “Tricky right now” starts with the direct comparison: in the listening exercises where you can choose your answers, the first four tasks offer only the two sounds you mixed up. The other four bring back every answer of the level, with your pair still coming up more often. The first part doesn’t count toward “Mastered”.
-- The welcome steps are much easier to follow if music is new to you. You choose what you would like to learn from four pictures with one short sentence each, without technical terms. The “Building Blocks of Music” are now four simple questions, such as “Close or far apart?”, each with two drawings you tap to hear the difference. There is a separate choice for children, and loading a backup has moved below the questions.
+- The welcome steps are much easier to follow if music is new to you. You choose what you would like to learn from four drawings with one short sentence each, without technical terms. The “Building Blocks of Music” are now four simple questions, such as “Close or far apart?”, each with two drawings you tap to hear the difference. The last pair compares a plain scale with the “Ode to Joy”. There is a separate choice for children, and loading a backup has moved below the questions.
 - Your first exercise on the home screen now says in plain words what it is about, for example “Major or minor? Does it sound bright or soft?” The exercise cards have simpler descriptions, too.
 - Your first visit to lauscher.app in Chrome is much faster: the language list appears right away instead of after a long wait, and you can choose while the rest is still loading.
 - Lauscher opens faster: the start screen disappears as soon as the app is ready, and most of the small Lauschebär pictures load in the background.
@@ -26,7 +26,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Each welcome step now starts at the top. If you had scrolled down before, the next step used to open with its heading cut off.
 - If you picked a learning path and a different first exercise in the welcome tour, the home screen ignored the exercise. There is now only one choice.
 - Opening or reloading the web app offline while a new version was waiting could leave the page empty.
-- Offline from the first visit: sounds, your language and the fonts are now saved the first time you open Lauscher in the browser. Previously they could be missing if you went offline before opening it a second time.
+- Offline from the first visit: sounds, your language and the fonts are now saved the first time you open Lauscher in the browser. Previously they could be missing if you went offline before opening it a second time. On iPhone and iPad, every instrument is saved, not just the ones you have already used.
+- Firefox on Windows: the installation guide now shows how to add Lauscher to the taskbar right from Firefox, instead of sending you to Chrome or Edge.
 - Safari: reloading Lauscher during the very first visit could stop it from finding new versions and from saving files for offline use. That no longer happens.
 
 ## 0.69.0-beta (Build 88) – 2026-12-30

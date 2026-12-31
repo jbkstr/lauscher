@@ -913,8 +913,8 @@ registerColocatedStatic({
     en: "Finished"
   },
   "welcome.blockScalesTitle": {
-    de: "Rhythmus",
-    en: "Rhythm"
+    de: "Melodien",
+    en: "Melodies"
   },
   "welcome.blockScalesQuestion": {
     de: "Nur Töne oder ein Lied?",

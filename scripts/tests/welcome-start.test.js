@@ -130,17 +130,11 @@ module.exports = (t) => {
     });
   });
 
-  t.test("Bilder im Assistenten: Jede Pose gibt es im kleinen und im großen Bundle", { tier: "fast" }, () => {
-    const poses = [...Object.values(getLex("WELCOME_START_POSES")), ...getLex("WELCOME_GOALS").map(goal => goal.pose)];
-    const count = (file, mood) => {
-      const text = fs.readFileSync(path.join(ROOT, "samples", file), "utf8");
-      const list = text.slice(text.indexOf(`${mood}: [`));
-      return list.slice(0, list.indexOf("]")).split(",\n").length;
-    };
-    for (const [mood, nr] of poses) {
-      assert.ok(nr < count("mascot-bundle.js", mood), `klein: ${mood} ${nr}`);
-      assert.ok(nr <= count("mascot-hd-bundle.js", mood), `HD: ${mood} ${nr}`);
-    }
+  t.test("Bilder im Assistenten: Jede Antwort und jedes Ziel hat eine Zeichnung", { tier: "fast" }, () => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const inHtml = [...html.matchAll(/data-welcome-art="([^"]+)"/g)].map(match => match[1]);
+    const goals = getLex("WELCOME_GOALS").map(goal => goal.id || "try");
+    assert.deepEqual([...inHtml, ...goals].sort(), Object.keys(getLex("WELCOME_ART")).sort());
   });
 
   t.test("Schritt 3: Ein gewählter Pfad bleibt sichtbar und abwählbar, die Reihenfolge springt beim Tippen nicht", {}, (ctx) => {

@@ -1566,16 +1566,16 @@ const WELCOME_PATH_FIT = Object.freeze({
 const WELCOME_PATH_LIMIT = 3;
 
 /**
- * Ziele für „Ich fange gerade erst an“: Bild, Name des Pfads und ein Satz ohne Fachwörter. Leere ID = ohne Lernpfad.
+ * Ziele für „Ich fange gerade erst an“: Zeichnung (WELCOME_ART in js/welcome-blocks.js), Name des Pfads und ein Satz ohne Fachwörter. Leere ID = ohne Lernpfad.
  * Mehr als diese Auswahl überfordert am Anfang, alle Pfade stehen später auf der Startseite.
  */
 const WELCOME_GOALS = Object.freeze([
-  { id: "songs-by-ear", pose: ["listening", 2], desc: () => tr("Hören, was in einem Song steckt", "Hear what’s inside a song") },
-  { id: "first-year", pose: ["thinking", 9], desc: () => tr("Noten lesen und im Takt bleiben", "Read notes and keep the beat") },
-  { id: "choir-fit", pose: ["happy", 10], desc: () => tr("Beim Singen die Töne treffen", "Hit the right notes when singing") },
-  { id: "reading-tabs", pose: ["awaiting", 8], desc: () => tr("Zahlen statt Noten", "Numbers instead of notes") },
+  { id: "songs-by-ear", desc: () => tr("Hören, was in einem Song steckt", "Hear what’s inside a song") },
+  { id: "first-year", desc: () => tr("Noten lesen und im Takt bleiben", "Read notes and keep the beat") },
+  { id: "choir-fit", desc: () => tr("Beim Singen die Töne treffen", "Hit the right notes when singing") },
+  { id: "reading-tabs", desc: () => tr("Zahlen statt Noten", "Numbers instead of notes") },
   {
-    id: "", pose: ["question", 1],
+    id: "",
     title: () => tr("Erst mal ausprobieren", "Just try it out"),
     desc: () => tr("Mit einer leichten Hörübung", "Start with an easy listening exercise")
   }
