@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-29fbae3a967d";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-8148f553c858";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -32,6 +32,7 @@ const PRECACHE_URLS = [
   "./css/forced-colors.css",
   "./samples/mascot-splash-bundle.js",
   "./js/mascot-fx.js",
+  "./samples/mascot-start-bundle.js",
   "./samples/mascot-bundle.js",
   "./js/icons.js",
   "./js/session-registry.js",
@@ -182,7 +183,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=7aac71bbe8b2",
+  "./index.html": "./index.html?h=6fee50c27ba6",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
@@ -204,7 +205,8 @@ const PRECACHE_KEYS = {
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=0d469413d474",
-  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=aef81c12ca83",
+  "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
+  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=29ffb54b3224",
   "./js/icons.js": "./js/icons.js?h=43aab7ab9bf9",
   "./js/session-registry.js": "./js/session-registry.js?h=84e21c6355f4",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
@@ -218,7 +220,7 @@ const PRECACHE_KEYS = {
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=68a1f6067bdd",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=7d63267a82ea",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=974a57a8a41c",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=32a1d88ea0a4",
@@ -234,7 +236,7 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
-  "./js/navigation.js": "./js/navigation.js?h=379653c14734",
+  "./js/navigation.js": "./js/navigation.js?h=953c45ba92c1",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=7af572f298c0",
@@ -283,7 +285,7 @@ const PRECACHE_KEYS = {
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
   "./js/profile.js": "./js/profile.js?h=4c0d4520ffa5",
   "./js/profile-backup.js": "./js/profile-backup.js?h=4d43bafa8406",
-  "./app.js": "./app.js?h=0978afe37966",
+  "./app.js": "./app.js?h=90ebba702db3",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
   "./js/sing-match.js": "./js/sing-match.js?h=fcb08e0c94a7",
   "./js/sing-melody.js": "./js/sing-melody.js?h=f0c90207d8a8",
@@ -304,7 +306,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=647789ea97d0",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=439660526a7e",
+  "./js/onboarding.js": "./js/onboarding.js?h=326bf47e17c7",
   "./js/exam-setup.js": "./js/exam-setup.js?h=04732cee27f4",
   "./js/exam.js": "./js/exam.js?h=192b529beea2",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -500,7 +502,14 @@ self.addEventListener("install", (event) => {
 self.addEventListener("message", (event) => {
   if (!event.data) return;
   if (event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+    // Mit onlyIfHidden (tryActivatePendingPwaUpdate, app.js) nie aktivieren, solange irgendein Fenster sichtbar ist
+    event.waitUntil((async () => {
+      if (event.data.onlyIfHidden) {
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        if (windows.some((client) => client.visibilityState === "visible")) return;
+      }
+      await self.skipWaiting();
+    })());
     return;
   }
   if (event.data.type === "WARM_RUNTIME" && Array.isArray(event.data.urls)) {
@@ -545,6 +554,30 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+// Wartet beim Öffnen oder Neuladen schon eine neue Fassung, bekommt die Seite gleich diese: Der Browser löst diesen Worker sonst
+// mitten im Laden ab, dann fehlen Dateien und offline bleibt die App leer. Die Zwischenseite lädt neu, sobald der neue übernommen hat.
+const HANDOVER_PAGE = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><script>
+  var go = function () { go = function () {}; location.reload(); };
+  navigator.serviceWorker.addEventListener("controllerchange", function () { go(); });
+  setTimeout(function () { go(); }, 600);
+</script></head><body></body></html>`;
+const HANDOVER_MAX_TRIES = 3; // danach lieber die bisherige Fassung als eine leere Seite
+let handoverTries = 0;
+
+async function takeHandover() {
+  const waiting = self.registration?.waiting;
+  if (!waiting && self.serviceWorker?.state !== "redundant") return null;
+  if (handoverTries >= HANDOVER_MAX_TRIES) return null;
+  if (waiting) {
+    // Ein sichtbares Fenster ist die neu ladende Seite selbst. Ein verdecktes ist ein anderer Tab, der nicht mit neu laden soll.
+    const windows = await self.clients.matchAll({ type: "window" });
+    if (windows.length > 1 || windows.some((client) => client.visibilityState !== "visible")) return null;
+    waiting.postMessage({ type: "SKIP_WAITING" });
+  }
+  handoverTries += 1;
+  return new Response(HANDOVER_PAGE, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -565,14 +598,14 @@ self.addEventListener("fetch", (event) => {
     }
     const navKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery) || PRECACHE_KEYS["./index.html"];
     event.respondWith(
-      caches.open(PRECACHE_CACHE_NAME).then((precache) =>
+      takeHandover().catch(() => null).then((handover) => handover || caches.open(PRECACHE_CACHE_NAME).then((precache) =>
         (navKey ? precache.match(navKey) : Promise.resolve(null)).then((cached) => {
           if (cached) return cached;
           const indexKey = PRECACHE_KEYS["./index.html"];
           return (indexKey ? precache.match(indexKey) : Promise.resolve(null))
             .then((indexCached) => indexCached || fetch(request));
         })
-      )
+      ))
     );
     return;
   }

@@ -23,6 +23,8 @@ from pathlib import Path
 
 STYLESHEET_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
 SCRIPT_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
+# Kleine Maskottchen-Posen: laden erst nach dem Start, gehören offline aber zur App-Hülle
+PRECACHED_LAZY_SCRIPTS = {"samples/mascot-bundle.js"}
 LAZY_SCRIPT_RE = re.compile(r'<script\b[^>]*\sdata-lazy-src="([^"]+)"[^>]*></script>')
 PRELOAD_FONT_RE = re.compile(r'<link\b[^>]*\brel="preload"[^>]*\bhref="([^"]+\.(?:woff2|ttf))(?:\?[^"]*)?"[^>]*>')
 VERSION_NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
@@ -130,7 +132,7 @@ def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
     lazy_scripts = {
         m for m in LAZY_SCRIPT_RE.findall(html)
         if not re.match(r"^(https?:|//|data:)", m, re.I)
-    }
+    } - PRECACHED_LAZY_SCRIPTS
     preloaded_fonts = {
         m for m in PRELOAD_FONT_RE.findall(html)
         if not re.match(r"^(https?:|//|data:)", m, re.I)
@@ -247,7 +249,14 @@ self.addEventListener("install", (event) => {
 self.addEventListener("message", (event) => {
   if (!event.data) return;
   if (event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+    // Mit onlyIfHidden (tryActivatePendingPwaUpdate, app.js) nie aktivieren, solange irgendein Fenster sichtbar ist
+    event.waitUntil((async () => {
+      if (event.data.onlyIfHidden) {
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        if (windows.some((client) => client.visibilityState === "visible")) return;
+      }
+      await self.skipWaiting();
+    })());
     return;
   }
   if (event.data.type === "WARM_RUNTIME" && Array.isArray(event.data.urls)) {
@@ -292,6 +301,30 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+// Wartet beim Öffnen oder Neuladen schon eine neue Fassung, bekommt die Seite gleich diese: Der Browser löst diesen Worker sonst
+// mitten im Laden ab, dann fehlen Dateien und offline bleibt die App leer. Die Zwischenseite lädt neu, sobald der neue übernommen hat.
+const HANDOVER_PAGE = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><script>
+  var go = function () { go = function () {}; location.reload(); };
+  navigator.serviceWorker.addEventListener("controllerchange", function () { go(); });
+  setTimeout(function () { go(); }, 600);
+</script></head><body></body></html>`;
+const HANDOVER_MAX_TRIES = 3; // danach lieber die bisherige Fassung als eine leere Seite
+let handoverTries = 0;
+
+async function takeHandover() {
+  const waiting = self.registration?.waiting;
+  if (!waiting && self.serviceWorker?.state !== "redundant") return null;
+  if (handoverTries >= HANDOVER_MAX_TRIES) return null;
+  if (waiting) {
+    // Ein sichtbares Fenster ist die neu ladende Seite selbst. Ein verdecktes ist ein anderer Tab, der nicht mit neu laden soll.
+    const windows = await self.clients.matchAll({ type: "window" });
+    if (windows.length > 1 || windows.some((client) => client.visibilityState !== "visible")) return null;
+    waiting.postMessage({ type: "SKIP_WAITING" });
+  }
+  handoverTries += 1;
+  return new Response(HANDOVER_PAGE, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -312,14 +345,14 @@ self.addEventListener("fetch", (event) => {
     }
     const navKey = PRECACHE_KEY_BY_HREF.get(hrefNoQuery) || PRECACHE_KEYS["./index.html"];
     event.respondWith(
-      caches.open(PRECACHE_CACHE_NAME).then((precache) =>
+      takeHandover().catch(() => null).then((handover) => handover || caches.open(PRECACHE_CACHE_NAME).then((precache) =>
         (navKey ? precache.match(navKey) : Promise.resolve(null)).then((cached) => {
           if (cached) return cached;
           const indexKey = PRECACHE_KEYS["./index.html"];
           return (indexKey ? precache.match(indexKey) : Promise.resolve(null))
             .then((indexCached) => indexCached || fetch(request));
         })
-      )
+      ))
     );
     return;
   }

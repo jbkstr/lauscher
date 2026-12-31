@@ -1435,7 +1435,8 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   assert.ok(precacheUrls.includes("./index.html"), "index.html muss im Core-Precache sein");
   assert.ok(!precacheUrls.includes("./"), "./ darf nicht doppelt neben ./index.html precacht werden");
   assert.ok(typeof precacheKeys["./index.html"] === "string" && precacheKeys["./index.html"].includes("?h="), "index.html braucht einen Inhalts-Hash im Precache");
-  assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen muss im Core-Precache sein");
+  assert.ok(precacheUrls.includes("./samples/mascot-start-bundle.js"), "Start-Posen müssen im Core-Precache sein");
+  assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen lädt erst nach dem Start, muss offline aber im Core-Precache sein");
   for (const file of [...stylesheetPaths(ROOT), "css/icons/app-icon.jpg"]) {
     assert.ok(precacheUrls.includes("./" + file), `${file} fehlt im Core-Precache`);
   }
@@ -1462,6 +1463,18 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   listeners.install({ waitUntil(p) { installPromise = p; } });
   await installPromise;
   assert.equal(skipWaitingCalls, 0, "Bei offenen Tabs darf install kein skipWaiting() erzwingen");
+  // Update aus app.js: nie aktivieren, solange ein Fenster sichtbar ist (alle Fenster laden dabei neu)
+  const matchAllBefore = swCtx.self.clients.matchAll;
+  for (const [states, expected] of [[["hidden", "visible"], 0], [["hidden", "hidden"], 1]]) {
+    let done = null;
+    swCtx.self.clients.matchAll = async () => states.map(visibilityState => ({ visibilityState }));
+    listeners.message({ data: { type: "SKIP_WAITING", onlyIfHidden: true }, waitUntil(p) { done = p; } });
+    await done;
+    assert.equal(skipWaitingCalls, expected, `SKIP_WAITING bei Fenstern ${states.join("/")}`);
+  }
+  swCtx.self.clients.matchAll = matchAllBefore;
+  skipWaitingCalls = 0;
+
   const fetchesAfterInitialInstall = fetchCalls;
   assert.equal(fetchesAfterInitialInstall, precacheUrls.length, "Erst-Install muss genau alle Core-Dateien laden");
 
@@ -1470,6 +1483,26 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   listeners.install({ waitUntil(p) { deltaInstallPromise = p; } });
   await deltaInstallPromise;
   assert.equal(fetchCalls, fetchesAfterInitialInstall, "Delta-Precache darf unveränderte Core-Dateien nicht neu laden");
+
+  // Wartet beim Öffnen oder Neuladen eine neue Fassung, übernimmt sie über eine kurze Zwischenseite, aber höchstens dreimal
+  // und nie, solange ein verdeckter Tab noch die alte nutzt
+  const handedOver = [];
+  swCtx.Response = function Response(body) { this.body = body; };
+  swCtx.self.registration = { waiting: { postMessage(msg) { handedOver.push(msg.type); } } };
+  const openApp = async (states) => {
+    swCtx.self.clients.matchAll = async () => states.map(visibilityState => ({ visibilityState }));
+    let resp = null;
+    listeners.fetch({ request: { method: "GET", mode: "navigate", url: "https://example.test/" }, respondWith(p) { resp = p; } });
+    return String((await resp).body);
+  };
+  assert.match(await openApp(["hidden"]), /index\.html/, "Verdeckter Tab: bisherige Fassung weiter ausliefern");
+  assert.match(await openApp(["visible", "hidden"]), /index\.html/);
+  assert.equal(handedOver.length, 0);
+  for (const states of [[], ["visible"], []]) assert.match(await openApp(states), /controllerchange[\s\S]*setTimeout/);
+  assert.deepEqual(handedOver, ["SKIP_WAITING", "SKIP_WAITING", "SKIP_WAITING"]);
+  assert.match(await openApp([]), /index\.html/, "Nach drei Versuchen keine Neulade-Schleife");
+  delete swCtx.self.registration;
+  swCtx.self.clients.matchAll = matchAllBefore;
 
   // Navigation auf "/" liefert gecachtes index.html ohne Netz-Abruf
   let navResp = null;
@@ -1836,17 +1869,19 @@ runTest("Architektur & Audio-Mocks (Paket 5.3 / 5.4): Strict-Mode-Wache, Builder
 
 // =====================================================
 suite("pwa");
-runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe & schützt vor Reload-Schleifen", () => {
+runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe und im Hintergrund & schützt vor Reload-Schleifen", () => {
   const pwaState = getLex("_pwaUpdateState");
   const prevView = appState.currentView;
   const prevExam = appState.exam;
   const prevPlaying = appState.isPlaying;
   const prevSw = sb.navigator.serviceWorker;
   const ss = sb.sessionStorage;
+  const prevVisibility = sb.document.visibilityState;
   const posted = [];
   const fakeWorker = { postMessage(msg) { posted.push(msg); } };
 
   try {
+    sb.document.visibilityState = "hidden";
     sb.navigator.serviceWorker = { controller: {} };
     ss.clear();
     pwaState.pendingWorker = fakeWorker;
@@ -1859,12 +1894,19 @@ runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe & schützt vor Relo
     assert.equal(sb.tryActivatePendingPwaUpdate(), false, "In Übung darf kein automatisches Update auslösen");
     assert.equal(posted.length, 0);
 
-    // Auf der Startseite in Ruhe löst SKIP_WAITING aus + setzt Toast-Flag & Reload-Guard
+    // Sichtbare Startseite: nicht vor den Augen neu laden
     appState.currentView = "home";
+    sb.document.visibilityState = "visible";
+    assert.equal(sb.tryActivatePendingPwaUpdate(), false, "Sichtbare Startseite darf nicht neu laden");
+    assert.equal(posted.length, 0);
+
+    // Startseite im Hintergrund löst SKIP_WAITING aus + setzt den Reload-Guard
+    sb.document.visibilityState = "hidden";
     assert.equal(sb.tryActivatePendingPwaUpdate(), true, "Auf Startseite in Ruhe muss SKIP_WAITING ausgelöst werden");
     assert.equal(posted.length, 1);
     assert.equal(posted[0].type, "SKIP_WAITING");
-    assert.equal(ss.getItem(getLex("PWA_UPDATE_TOAST_KEY")), "1");
+    assert.equal(posted[0].onlyIfHidden, true, "Ein anderes sichtbares Fenster darf nicht neu laden");
+    assert.ok(Number(ss.getItem(getLex("PWA_UPDATE_RELOAD_GUARD_KEY"))) > 0);
 
     // Reload-Schleifen-Schutz: direkt danach darf kein zweiter Auto-Reload starten
     pwaState.pendingWorker = fakeWorker;
@@ -1873,6 +1915,7 @@ runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe & schützt vor Relo
   } finally {
     pwaState.pendingWorker = null;
     pwaState.registration = null;
+    sb.document.visibilityState = prevVisibility;
     sb.navigator.serviceWorker = prevSw;
     appState.currentView = prevView;
     appState.exam = prevExam;
