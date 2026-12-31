@@ -9,6 +9,7 @@ paths:
   - "js/stage-moments.js"
   - "js/exercises.js"
   - "js/playback.js"
+  - "js/listen-only.js"
 ---
 
 # Klingende Antwort, Stufen-Musik & Bühnen-Momente

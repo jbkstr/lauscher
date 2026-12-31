@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-4166fa4fcb4d";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-d1688d411f23";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -83,6 +83,9 @@ const PRECACHE_URLS = [
   "./js/exercise-stage.js",
   "./js/exercise-notation.js",
   "./js/playback.js",
+  "./js/tap-latency.js",
+  "./js/rhythm-tap.js",
+  "./js/listen-only.js",
   "./js/musical-moments.js",
   "./js/musical-moments-harmony.js",
   "./js/musical-moments-melody.js",
@@ -184,7 +187,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=3096337c66af",
+  "./index.html": "./index.html?h=a0dd3854d860",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
@@ -256,7 +259,10 @@ const PRECACHE_KEYS = {
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
   "./js/exercise-stage.js": "./js/exercise-stage.js?h=a8c9b1cbe5b9",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=7ac83ef60319",
-  "./js/playback.js": "./js/playback.js?h=afd23778257f",
+  "./js/playback.js": "./js/playback.js?h=ea71d8bbd4ac",
+  "./js/tap-latency.js": "./js/tap-latency.js?h=02b0bbf8a91b",
+  "./js/rhythm-tap.js": "./js/rhythm-tap.js?h=adbdd49c97e8",
+  "./js/listen-only.js": "./js/listen-only.js?h=5398c73bb105",
   "./js/musical-moments.js": "./js/musical-moments.js?h=ba61b535c76c",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
   "./js/musical-moments-melody.js": "./js/musical-moments-melody.js?h=a41432c0d913",

@@ -1,6 +1,7 @@
 """Tests für das Zerlegen der Skripte, die Suche nach ungenutzten Namen und die Verschiebe-Prüfung."""
 from importlib import import_module
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -101,6 +102,11 @@ class MovesTest(unittest.TestCase):
         eager = dict.fromkeys(new, False)
         res = moves.compare(split(old), split(new), {"a.js": False, "b.js": False}, eager)
         self.assertEqual((res["order"], res["added"]), ([], []))
+
+    def test_code_inside_functions_does_not_run_at_load(self):
+        code = "registerThing(A, {\n  play: (x) => (x ? f(1, 2) : g()),\n  run() { h(); },\n  now: k(),\n  late: () => { m(); }\n});\n"
+        unit = split({"a.js": code})[0]
+        self.assertEqual([n for n in "fghkm" if re.search(rf"\b{n}\(", moves._code_run_at_load(unit))], ["k"])
 
     def test_reads_script_list(self):
         html = ('<script src="js/a.js?v=1"></script><script type="text/plain" data-lazy-module="b" data-lazy-src="js/b.js"></script>'

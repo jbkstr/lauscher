@@ -42,6 +42,7 @@ const LEGACY_UNREGISTERED_MODES = new Set([]);
 const RAW_ENSURE_AUDIO_ALLOWLIST = new Map([
   ["app.js", "Master-Lautstärke, Mute und Mixer-Slider/Presets wirken global unabhängig von Ansicht und Aufgabe"],
   ["js/playback.js", "Definiert ensureAudioReady(), ensureAudioReadyFor() sowie prepareAudioNonBlocking() und eigene Token-Helfer"],
+  ["js/tap-latency.js", "Eigene Token-Wache beim Einmessen (_tapLatencyCalib)"],
   ["js/pitch-capture.js", "Eigener startGen-Abbruchwächter beim Mikrofonstart"],
   ["js/warmup.js", "Eigene Warmup-Sitzungs-Wachen (_warmup.sessionGen)"],
   ["js/metronome.js", "Eigene Metronom-Start-Wache"],

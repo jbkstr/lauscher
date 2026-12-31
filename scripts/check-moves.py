@@ -28,7 +28,7 @@ _SCRIPT_TAG_RE = re.compile(r"<script\b[^>]*>")
 _SRC_RE = re.compile(r'\s(data-lazy-src|src)="([^"?]+)')
 _CALL_RE = re.compile(r"([A-Za-z_$][\w$]*)\s*\(")
 _WORD_RE = re.compile(r"[A-Za-z_$][\w$]*")
-_BODY_RE = re.compile(r"=>\s*\{|\)\s*\{|=>\s*[^,\n]*")
+_BODY_RE = re.compile(r"=>\s*|\)\s*(?=\{)")
 _REGISTER_RE = re.compile(r"\s*(?:if \(typeof )?register[A-Z]")
 _GENERATED = ("samples/", "i18n/", "knowledge/")
 
@@ -61,12 +61,15 @@ def _code_run_at_load(unit: Unit) -> str:
         if m.start() < i:
             continue
         out.append(code[i:m.start()])
-        i = m.end()
-        if m.group().endswith("{"):
-            depth = 1
-            while i < len(code) and depth:
-                depth += {"{": 1, "}": -1}.get(code[i], 0)
-                i += 1
+        # Rumpf bis zur passenden Klammer überspringen, kurze Pfeilfunktionen bis zum Komma oder Ende
+        i, depth, block = m.end(), 0, code[m.end():m.end() + 1] == "{"
+        while i < len(code):
+            depth += {"{": 1, "(": 1, "[": 1, "}": -1, ")": -1, "]": -1}.get(code[i], 0)
+            if depth < 0 or (not depth and code[i] in ",;"):
+                break
+            i += 1
+            if block and not depth:
+                break
     return "".join(out) + code[i:]
 
 
