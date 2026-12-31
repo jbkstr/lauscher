@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-553f36004bf4";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-a729cd35170f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -183,7 +183,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=2bbec8d6e108",
+  "./index.html": "./index.html?h=1760a0023613",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
@@ -215,8 +215,8 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=e7f457f6ccce",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=a6135ac44ea6",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=31f449668f4c",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=f48e81ed966e",
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=68a1f6067bdd",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
@@ -409,7 +409,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=a3220e36f352",
   "./legal.js": "./legal.js?h=c70ba5e92102",
   "./js/whats-new.js": "./js/whats-new.js?h=56dd061817e4&v=2",
-  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=518d6af2a35e&v=2",
+  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=d7e4d3fc303c&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=bfad457824d8&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=f66bf57d37ec&v=2",

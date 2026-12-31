@@ -901,16 +901,16 @@ registerColocatedStatic({
     hu: "Harmónia"
   },
   "welcome.blockHarmonyQuestion": {
-    de: "Schon fertig?",
-    en: "Finished yet?"
+    de: "Spannung oder Ankommen?",
+    en: "Tension or arrival?"
   },
   "welcome.blockOpen": {
-    de: "Noch nicht",
-    en: "Not yet"
+    de: "Spannung",
+    en: "Tension"
   },
   "welcome.blockHome": {
-    de: "Fertig",
-    en: "Finished"
+    de: "Ankommen",
+    en: "Arrival"
   },
   "welcome.blockScalesTitle": {
     de: "Melodien",

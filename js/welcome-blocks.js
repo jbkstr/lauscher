@@ -11,7 +11,9 @@
  * steps: [Töne (MIDI), Dauer in Schlägen, Bass], beatMs: Länge eines Schlags, kind: Vortrag (js/phrasing.js)
  */
 const WELCOME_BLOCK_SOUNDS = (() => {
-  const C = [[60, 64, 67], 1, 48], F = [[60, 65, 69], 1, 53], G = [[59, 62, 67], 1, 43], HOME = [[60, 64, 67], 2, 48];
+  const C = [[64, 67, 72], 1, 48], F = [[65, 69, 72], 1, 53];
+  // Dominantseptakkord mit Leitton oben: zieht hörbar weiter, erst der letzte Akkord löst ihn auf
+  const TENSION = [65, 67, 71], HOME = [[64, 67, 72], 2.5, 48];
   const scale = [60, 62, 64, 65, 67, 69, 71, 72];
   // Beethoven, „Freude, schöner Götterfunken“: dieselben Töne, aber auf und ab und mit Rhythmus
   const joy = [[64, 1], [64, 1], [65, 1], [67, 1], [67, 1], [65, 1], [64, 1], [62, 1], [60, 1], [60, 1], [62, 1], [64, 1], [64, 1.5], [62, .5], [62, 2]];
@@ -20,8 +22,8 @@ const WELCOME_BLOCK_SOUNDS = (() => {
     leap: { kind: "interval", beatMs: 700, steps: [[[60], 1], [[69], 1.4]] },
     major: { kind: "chord", beatMs: 1700, steps: [[[60, 64, 67], 1, 48]] },
     minor: { kind: "chord", beatMs: 1700, steps: [[[60, 63, 67], 1, 48]] },
-    open: { kind: "cadence", beatMs: 800, steps: [C, F, [G[0], 2, G[2]]] },
-    home: { kind: "cadence", beatMs: 800, steps: [C, F, G, HOME] },
+    open: { kind: "cadence", beatMs: 800, steps: [C, F, [TENSION, 2.5, 43]] },
+    home: { kind: "cadence", beatMs: 800, steps: [C, F, [TENSION, 1.5, 43], HOME] },
     scale: { kind: "scale", beatMs: 330, steps: scale.map((midi, i) => [[midi], i === 7 ? 2 : 1]) },
     song: { kind: "melody", beatMs: 380, steps: joy.map(([midi, beats]) => [[midi], beats]) }
   };
@@ -48,13 +50,15 @@ const WELCOME_ART = (() => {
     });
     return `<path class="art-main" stroke="none" d="${area}V46Z"/><g class="art-ink" stroke="none">${bars}</g>`;
   };
+  // Spannung und Ankommen: dieselbe Landschaft, der Ton balanciert oben oder liegt unten in der Mulde
+  const slope = `<path class="art-main" stroke="none" d="M4 40q12-1 19-14 4-8 9-8t9 8q11 17 22 17t20-16l9-5v24H4z" fill-opacity=".55"/><path d="M4 40q12-1 19-14 4-8 9-8t9 8q11 17 22 17t20-16q4-6 9-6"/>`;
   const drawings = {
     step: `<path d="M26 42.5q22 1.2 44-.3" class="art-faint"/><path d="M39 23q8-10 17-6.5" stroke-dasharray="1 5"/>${note(37, 32)}${note(58, 26)}`,
     leap: `<path d="M8 42.5q40 1.5 80-.3" class="art-faint"/><path d="M18 27Q38-3 74 9.5" stroke-dasharray="1 5"/>${note(16, 35)}${note(82, 14)}`,
     major: `<circle class="art-main" cx="48" cy="24" r="10.5"/><path d="M48 8.5V4M48 44v-4.5M32.5 24H28M68 24h-4.5M37 13l-3.2-3.2M62.2 38.2 59 35M37 35l-3.2 3.2M62.2 9.8 59 13"/>`,
     minor: `<path class="art-main" d="M51 6a18 18 0 1 0 12 29A16 16 0 0 1 51 6z"/>`,
-    open: `<path class="art-faint" d="M10 42.5q38 1.2 76-.3"/><path d="M12 13q18-8 32 1.5 7 5 15 5.5"/><path d="M69 22.5q8 3 9.5 10" stroke-dasharray="1 5"/>${note(64, 21)}`,
-    home: `<path class="art-faint" d="M10 42.5q38 1.2 76-.3"/><path d="M12 13q18-8 32 1.5 11 8 21 9.5 12 2 12.5 7"/>${note(77, 36.5)}`,
+    open: `${slope}${note(32, 12, "art-accent")}<path class="art-faint" d="M42.5 12.5q12 3.5 18 17" stroke-dasharray="1 5"/>`,
+    home: `${slope}${note(63, 37, "art-accent")}`,
     scale: contour("scale"),
     song: contour("song")
   };
