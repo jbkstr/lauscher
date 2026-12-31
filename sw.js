@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-552e1d50ccb8";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-a8e5d87673b8";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -249,7 +249,7 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=32cabd2edbc4",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=83cefb808380",
-  "./js/navigation.js": "./js/navigation.js?h=4865d9f14b6e",
+  "./js/navigation.js": "./js/navigation.js?h=f8b35541508e",
   "./js/lazy-modules.js": "./js/lazy-modules.js?h=4e27af6b39c1",
   "./js/about-window.js": "./js/about-window.js?h=6e5b7910bc97",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
@@ -309,7 +309,7 @@ const PRECACHE_KEYS = {
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
   "./js/profile.js": "./js/profile.js?h=e57e2c99bc9d",
   "./js/profile-backup.js": "./js/profile-backup.js?h=c0a653f663f7",
-  "./app.js": "./app.js?h=1919a04db80c",
+  "./app.js": "./app.js?h=473dced8f943",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
   "./js/sing-match.js": "./js/sing-match.js?h=3df5d35eb057",
   "./js/sing-melody.js": "./js/sing-melody.js?h=f0c90207d8a8",

@@ -603,9 +603,8 @@ function setModalVisibility(modalName) {
 }
 
 // Pillen-Fenster ([Fenster-ID, Pillen-ID]) – einzige Liste für Schließen, Android-„Zurück“, Escape und aria-expanded.
-// Das Mitsing-Fenster (singAlongHint) schließt closeTransientPopovers über closeSingAlongHint (eigene Logik, auch für die
-// automatische Einführung), nicht über die Klasse.
-const PILL_POPOVER_PAIRS = Object.freeze([
+// Die ersten liegen im Übungsmodul und schließen sich gegenseitig (closeModulePopovers).
+const MODULE_POPOVER_PAIRS = Object.freeze([
   ["inlineBpmPopover", "moduleBpmBtn"],
   ["inlineKeyPopover", "moduleKeyBtn"],
   ["inlineNotationKeyPopover", "moduleNotationKeyBtn"],
@@ -615,7 +614,13 @@ const PILL_POPOVER_PAIRS = Object.freeze([
   ["inlineModesRootPopover", "targetBarBadge"],
   ["inlineModesPadPopover", "modesPadBtn"],
   ["inlineAnswerSelectionPopover", "answerSelectionChipBtn"],
-  ["droneMixStrip", "droneMixBtn"],
+  ["droneMixStrip", "droneMixBtn"]
+].map(pair => Object.freeze(pair)));
+
+// Das Mitsing-Fenster (singAlongHint) schließt closeTransientPopovers über closeSingAlongHint (eigene Logik, auch für die
+// automatische Einführung), nicht über die Klasse.
+const PILL_POPOVER_PAIRS = Object.freeze([
+  ...MODULE_POPOVER_PAIRS,
   ["inlineSingVoicePopover", "singVoiceChipBtn"],
   ["inlineMidiPopover", "exerciseMidiChipBtn"],
   ["warmupVoicePopover", "warmupVoiceBtn"],

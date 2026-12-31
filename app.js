@@ -1259,71 +1259,129 @@ function initBackdropClose() {
   });
 }
 
+/** Schließt die Fenster unter den Pillen des Übungsmoduls, `exceptId` bleibt offen. */
+function closeModulePopovers(exceptId = "") {
+  // Mitsing-Fenster: gleiche Stelle wie die übrigen Pillen-Fenster, also beim Öffnen einer anderen Pille schließen
+  if (exceptId !== "singAlongHint" && typeof closeSingAlongHint === "function") {
+    closeSingAlongHint({ intro: true });
+  }
+  MODULE_POPOVER_PAIRS.forEach(([popId, btnId]) => {
+    if (popId === exceptId) return;
+    document.getElementById(popId)?.classList.add("hidden");
+    document.getElementById(btnId)?.classList.remove("chip-open");
+  });
+}
+
+/** Öffnet oder schließt das Fenster einer Pille; `prepare` füllt es vorher. */
+function toggleModulePopover(popId, prepare = null) {
+  const pop = document.getElementById(popId);
+  if (!pop) return;
+  closeModulePopovers(popId);
+  prepare?.();
+  const isHidden = pop.classList.toggle("hidden");
+  const [, btnId] = MODULE_POPOVER_PAIRS.find(([id]) => id === popId);
+  document.getElementById(btnId)?.classList.toggle("chip-open", !isHidden);
+  if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
+}
+
 // Direkt im oberen Aufgabenmodul ausklappbare Steuerungen (Tempo-Schieberegler, Tonart, Taktart)
 function initModulePopovers() {
-  const moduleBpmBtn = document.getElementById("moduleBpmBtn");
-  const moduleKeyBtn = document.getElementById("moduleKeyBtn");
-  const moduleNotationKeyBtn = document.getElementById("moduleNotationKeyBtn");
-  const moduleNotationPaceBtn = document.getElementById("moduleNotationPaceBtn");
-  const moduleTimeSigBtn = document.getElementById("moduleTimeSigBtn");
-  const melodyPulseBtn = document.getElementById("melodyPulseBtn");
-
-  const inlineBpmPopover = document.getElementById("inlineBpmPopover");
-  const inlineKeyPopover = document.getElementById("inlineKeyPopover");
-  const inlineModesRootPopover = document.getElementById("inlineModesRootPopover");
-  const modesRootBadge = document.getElementById("targetBarBadge");
-  const inlineModesPadPopover = document.getElementById("inlineModesPadPopover");
-  const modesPadBtn = document.getElementById("modesPadBtn");
-  const droneMixStrip = document.getElementById("droneMixStrip");
-  const droneMixBtn = document.getElementById("droneMixBtn");
-  const inlineNotationKeyPopover = document.getElementById("inlineNotationKeyPopover");
-  const inlineNotationPacePopover = document.getElementById("inlineNotationPacePopover");
-  const inlineNotationPaceSlider = document.getElementById("inlineNotationPaceSlider");
-  const inlineTimeSigPopover = document.getElementById("inlineTimeSigPopover");
-  const inlineIntervalHelpPopover = document.getElementById("inlineIntervalHelpPopover");
-  const intervalHelpChipBtn = document.getElementById("intervalHelpChipBtn");
-
-  const singAlongHint = document.getElementById("singAlongHint");
-
-  function closeAllInlinePopovers(exceptPopover = null) {
-    // Mitsing-Fenster: gleiche Stelle wie die übrigen Pillen-Fenster, also beim Öffnen einer anderen Pille schließen
-    if (singAlongHint && singAlongHint !== exceptPopover && typeof closeSingAlongHint === "function") {
-      closeSingAlongHint({ intro: true });
-    }
-    [
-      [inlineBpmPopover, moduleBpmBtn],
-      [inlineKeyPopover, moduleKeyBtn],
-      [inlineNotationKeyPopover, moduleNotationKeyBtn],
-      [inlineNotationPacePopover, moduleNotationPaceBtn],
-      [inlineTimeSigPopover, moduleTimeSigBtn],
-      [inlineIntervalHelpPopover, intervalHelpChipBtn],
-      [inlineModesRootPopover, modesRootBadge],
-      [inlineModesPadPopover, modesPadBtn],
-      [document.getElementById("inlineAnswerSelectionPopover"), document.getElementById("answerSelectionChipBtn")],
-      [droneMixStrip, droneMixBtn]
-    ].forEach(([pop, btn]) => {
-      if (pop && pop !== exceptPopover) {
-        pop.classList.add("hidden");
-        btn?.classList.remove("chip-open");
-        if (btn === intervalHelpChipBtn) btn.setAttribute("aria-expanded", "false");
-      }
+  const bindPill = (btnId, popId, { lockedInExam = false, prepare = null } = {}) => {
+    document.getElementById(btnId)?.addEventListener("click", (e) => {
+      e?.stopPropagation?.();
+      if (lockedInExam && state.exam?.active) return;
+      toggleModulePopover(popId, prepare);
     });
-  }
+  };
+  bindPill("moduleBpmBtn", "inlineBpmPopover");
+  bindPill("modesPadBtn", "inlineModesPadPopover", { lockedInExam: true, prepare: renderModesPadPopover });
+  bindPill("droneMixBtn", "droneMixStrip");
+  bindPill("moduleKeyBtn", "inlineKeyPopover", { prepare: () => dismissCadenceKeyHint(true) });
+  bindPill("moduleNotationKeyBtn", "inlineNotationKeyPopover", { lockedInExam: true, prepare: renderInlineNotationKeyPopover });
+  bindPill("moduleNotationPaceBtn", "inlineNotationPacePopover", { lockedInExam: true, prepare: syncNotationPaceUI });
+  bindPill("moduleTimeSigBtn", "inlineTimeSigPopover");
+  bindPill("intervalHelpChipBtn", "inlineIntervalHelpPopover", { lockedInExam: true });
 
-  moduleBpmBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closeAllInlinePopovers(inlineBpmPopover);
-    const isHidden = inlineBpmPopover.classList.toggle("hidden");
-    moduleBpmBtn.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
+  document.getElementById("inlineNotationPaceSlider")?.addEventListener("input", (e) => {
+    setNotationListenOnlyPace(e.target.value);
+  });
+  document.querySelectorAll("[data-inline-interval-help]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (typeof setIntervalDistanceHelpPreference === "function") {
+        setIntervalDistanceHelpPreference(btn.dataset.inlineIntervalHelp);
+      }
+      document.getElementById("inlineIntervalHelpPopover")?.classList.add("hidden");
+      document.getElementById("intervalHelpChipBtn")?.classList.remove("chip-open");
+    });
   });
 
-  // Mitsingen-Pille: öffnet ihr Fenster wie die übrigen Pillen schwebend unter der Pillen-Reihe
-  // (verändert das Übungs-Layout nicht, daher kein erneutes fitExerciseLayout nötig)
+  // Tonleitern & Modi: Grundton-Badge öffnet die Grundton-Auswahl
+  const modesRootBadge = document.getElementById("targetBarBadge");
+  const toggleModesRootPopover = (e) => {
+    e?.stopPropagation?.();
+    if (!modesRootBadge?.classList.contains("module-badge-btn")) return;
+    dismissModesRootHint(true);
+    toggleModulePopover("inlineModesRootPopover", renderModesRootPopover);
+  };
+  modesRootBadge?.addEventListener("click", toggleModesRootPopover);
+  modesRootBadge?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleModesRootPopover(e);
+    }
+  });
+
+  // Tipps im Fenster selbst schließen es nicht
+  [...MODULE_POPOVER_PAIRS.map(([popId]) => popId).filter(id => id !== "inlineAnswerSelectionPopover"), "inlineSingVoicePopover", "singAlongHint"].forEach(popId => {
+    document.getElementById(popId)?.addEventListener("click", (e) => e.stopPropagation());
+  });
+  // aria-expanded/aria-controls der Pillen folgen ihren Fenstern; echte Reiter-Leisten mit Pfeiltasten
+  initPillPopoverA11y();
+  if (typeof initCategoryProgressResetUI === "function") initCategoryProgressResetUI();
+  initRovingTablists();
+
+  document.addEventListener("click", (e) => {
+    closeModulePopovers("singAlongHint");
+    if (typeof closeSingAlongHint === "function") closeSingAlongHint({ intro: true, afterEvent: e });
+    if (typeof closeSingMatchVoicePopover === "function") closeSingMatchVoicePopover();
+  });
+}
+
+/** Pillen ohne eigenes Fenster: Puls der Melodie, Tipps ein und aus. */
+function initModuleToggles() {
+  const melodyPulseBtn = document.getElementById("melodyPulseBtn");
+  melodyPulseBtn?.addEventListener("click", (e) => {
+    e?.stopPropagation?.();
+    if (state.exam?.active) return;
+    closeModulePopovers();
+    state.settings.melodyPulse = !state.settings.melodyPulse;
+    const pulseOn = Boolean(state.settings.melodyPulse);
+    melodyPulseBtn.textContent = pulseOn ? tr("Puls: An", "Pulse: On") : tr("Puls: Aus", "Pulse: Off");
+    melodyPulseBtn.classList.toggle("btn-active", pulseOn);
+    melodyPulseBtn.classList.toggle("click-muted", !pulseOn);
+    if (pulseOn && audioEngine.isInitialized) {
+      audioEngine.triggerPercussion("accent", undefined, 0.45);
+    }
+    state.updateQuickStartLabel();
+  });
+
+  document.getElementById("exerciseHintsChipBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (state.exam?.active) return;
+    closeModulePopovers();
+    if (typeof isExerciseHintsActive === "function" && typeof setExerciseHintsPreference === "function") {
+      setExerciseHintsPreference(!isExerciseHintsActive());
+    }
+  });
+}
+
+// Mitsingen-Pille: öffnet ihr Fenster wie die übrigen Pillen schwebend unter der Pillen-Reihe
+// (verändert das Übungs-Layout nicht, daher kein erneutes fitExerciseLayout nötig)
+function initSingAlongControls() {
   document.getElementById("singAlongChipBtn")?.addEventListener("click", (e) => {
     e?.stopPropagation?.();
     const isOpen = isSingAlongHintOpen();
-    closeAllInlinePopovers(singAlongHint);
+    closeModulePopovers("singAlongHint");
     if (isOpen) {
       closeSingAlongHint({ intro: true });
       return;
@@ -1353,145 +1411,6 @@ function initModulePopovers() {
   });
   document.querySelectorAll("[data-sing-pause-switch]").forEach(btn => {
     btn.addEventListener("click", () => setSingAlongPreference("singAlongPause", !Boolean(state?.profile?.singAlongPause)));
-  });
-
-  // Tonleitern & Modi: Flächen-Chip öffnet An/Aus + Lautstärke
-  modesPadBtn?.addEventListener("click", (e) => {
-    e?.stopPropagation?.();
-    if (state.exam?.active || !inlineModesPadPopover) return;
-    closeAllInlinePopovers(inlineModesPadPopover);
-    renderModesPadPopover();
-    const isHidden = inlineModesPadPopover.classList.toggle("hidden");
-    modesPadBtn.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  });
-
-  droneMixBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!droneMixStrip) return;
-    closeAllInlinePopovers(droneMixStrip);
-    const isHidden = droneMixStrip.classList.toggle("hidden");
-    droneMixBtn.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  });
-
-  melodyPulseBtn?.addEventListener("click", (e) => {
-    e?.stopPropagation?.();
-    if (state.exam?.active) return;
-    closeAllInlinePopovers();
-    state.settings.melodyPulse = !state.settings.melodyPulse;
-    const pulseOn = Boolean(state.settings.melodyPulse);
-    melodyPulseBtn.textContent = pulseOn ? tr("Puls: An", "Pulse: On") : tr("Puls: Aus", "Pulse: Off");
-    melodyPulseBtn.classList.toggle("btn-active", pulseOn);
-    melodyPulseBtn.classList.toggle("click-muted", !pulseOn);
-    if (pulseOn && audioEngine.isInitialized) {
-      audioEngine.triggerPercussion("accent", undefined, 0.45);
-    }
-    state.updateQuickStartLabel();
-  });
-
-  moduleKeyBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    dismissCadenceKeyHint(true);
-    closeAllInlinePopovers(inlineKeyPopover);
-    const isHidden = inlineKeyPopover.classList.toggle("hidden");
-    moduleKeyBtn.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  });
-
-  moduleNotationKeyBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (state.exam?.active) return;
-    closeAllInlinePopovers(inlineNotationKeyPopover);
-    renderInlineNotationKeyPopover();
-    const isHidden = inlineNotationKeyPopover.classList.toggle("hidden");
-    moduleNotationKeyBtn.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  });
-
-  moduleNotationPaceBtn?.addEventListener("click", (e) => {
-    e?.stopPropagation?.();
-    if (state.exam?.active) return;
-    closeAllInlinePopovers(inlineNotationPacePopover);
-    syncNotationPaceUI();
-    const isHidden = inlineNotationPacePopover.classList.toggle("hidden");
-    moduleNotationPaceBtn.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  });
-
-  inlineNotationPaceSlider?.addEventListener("input", (e) => {
-    setNotationListenOnlyPace(e.target.value);
-  });
-
-  moduleTimeSigBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closeAllInlinePopovers(inlineTimeSigPopover);
-    const isHidden = inlineTimeSigPopover.classList.toggle("hidden");
-    moduleTimeSigBtn.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  });
-
-  intervalHelpChipBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (state.exam?.active || !inlineIntervalHelpPopover) return;
-    closeAllInlinePopovers(inlineIntervalHelpPopover);
-    const isHidden = inlineIntervalHelpPopover.classList.toggle("hidden");
-    intervalHelpChipBtn.classList.toggle("chip-open", !isHidden);
-    intervalHelpChipBtn.setAttribute("aria-expanded", String(!isHidden));
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  });
-
-  document.querySelectorAll("[data-inline-interval-help]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (typeof setIntervalDistanceHelpPreference === "function") {
-        setIntervalDistanceHelpPreference(btn.dataset.inlineIntervalHelp);
-      }
-      inlineIntervalHelpPopover?.classList.add("hidden");
-      intervalHelpChipBtn?.classList.remove("chip-open");
-      intervalHelpChipBtn?.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  document.getElementById("exerciseHintsChipBtn")?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (state.exam?.active) return;
-    closeAllInlinePopovers();
-    if (typeof isExerciseHintsActive === "function" && typeof setExerciseHintsPreference === "function") {
-      setExerciseHintsPreference(!isExerciseHintsActive());
-    }
-  });
-
-  [inlineBpmPopover, inlineKeyPopover, inlineNotationKeyPopover, inlineNotationPacePopover, inlineTimeSigPopover, inlineIntervalHelpPopover, inlineModesRootPopover, inlineModesPadPopover, droneMixStrip, document.getElementById("inlineSingVoicePopover"), singAlongHint].forEach(pop => {
-    pop?.addEventListener("click", (e) => e.stopPropagation());
-  });
-
-  // Tonleitern & Modi: Grundton-Badge öffnet die Grundton-Auswahl
-  const toggleModesRootPopover = (e) => {
-    e?.stopPropagation?.();
-    if (!modesRootBadge?.classList.contains("module-badge-btn") || !inlineModesRootPopover) return;
-    dismissModesRootHint(true);
-    closeAllInlinePopovers(inlineModesRootPopover);
-    renderModesRootPopover();
-    const isHidden = inlineModesRootPopover.classList.toggle("hidden");
-    modesRootBadge.classList.toggle("chip-open", !isHidden);
-    if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
-  };
-  modesRootBadge?.addEventListener("click", toggleModesRootPopover);
-  modesRootBadge?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggleModesRootPopover(e);
-    }
-  });
-  // aria-expanded/aria-controls der Pillen folgen ihren Fenstern; echte Reiter-Leisten mit Pfeiltasten
-  initPillPopoverA11y();
-  if (typeof initCategoryProgressResetUI === "function") initCategoryProgressResetUI();
-  initRovingTablists();
-
-  document.addEventListener("click", (e) => {
-    closeAllInlinePopovers(singAlongHint);
-    if (typeof closeSingAlongHint === "function") closeSingAlongHint({ intro: true, afterEvent: e });
-    if (typeof closeSingMatchVoicePopover === "function") closeSingMatchVoicePopover();
   });
 }
 
@@ -2029,6 +1948,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initHomeMixControls();
   initBreakReminderControls();
   initBackdropClose();
+  initSingAlongControls();
+  initModuleToggles();
   initModulePopovers();
   initMixerControls();
   initKeyAndTempoControls();
