@@ -58,7 +58,8 @@ module.exports = t => {
         tones.forEach(n => assert.ok(n.staffStep >= -3 && n.staffStep <= 10));
         assert.ok(tones.slice(1, -1).some(n => n.accidental), key + " braucht mindestens ein Zeichen");
         assert.deepEqual(checkMarkup(sb.buildScaleEntryStaffSVG(ex), key), []);
-        assert.ok(sb.scaleEntryDisplayName(key));
+        const root = sb.formatSpelledNotationNote(tones[0].letter, tones[0].accidental, 4, false).toLowerCase();
+        assert.match(sb.scaleEntryDisplayName(key).toLowerCase(), new RegExp(`^${root}[- ]`), key);
         solve(ex);
         assert.equal(sb.evaluateScaleEntry(ex), "correct");
       }
@@ -68,6 +69,8 @@ module.exports = t => {
     assert.equal(sizes[2], 24);
     // Gis- und dis-Moll bräuchten harmonisch ein Doppelkreuz.
     assert.ok(!Array.from(sb.scaleEntryPool(4)).some(k => k === "harmonic:G#" || k === "harmonic:D#"));
+    // as-Moll hätte sieben ♭, eine solche Vorzeichnung zeigt die App nirgends.
+    assert.ok(!Array.from(sb.scaleEntryPool(4)).includes("melodic:Ab"));
   });
 
   t.test("Tonleitern bilden: Namen, Halbtonschritte und Merkhilfe", ctx => {

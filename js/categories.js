@@ -515,7 +515,7 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   };
   const ENDING_LEVELS = [
     { level: 1, title: tr("Stufe 1: Ganz- oder Halbschluss", "Level 1: Authentic or Half"), sub: tr("Endet die Phrase auf der Tonika oder offen auf der Dominante?", "Does the phrase end on the tonic or stay open on the dominant?") },
-    { level: 2, title: tr("Stufe 2: + Trugschluss", "Level 2: + Deceptive"), sub: tr("Die Dominante biegt überraschend auf die Parallele ab", "The dominant swerves surprisingly to the relative chord") },
+    { level: 2, title: tr("Stufe 2: + Trugschluss", "Level 2: + Deceptive"), sub: tr("Statt der Tonika kommt überraschend die sechste Stufe", "The sixth degree surprisingly replaces the tonic") },
     { level: 3, title: tr("Stufe 3: Alle vier Schlussarten", "Level 3: All Four Cadences"), sub: tr("Dazu der Plagalschluss (Subdominante → Tonika)", "Plus the plagal cadence (subdominant → tonic)") },
     { level: 4, title: tr("Stufe 4: Mit Umkehrungen", "Level 4: With Inversions"), sub: tr("Alle vier mit Sextakkorden, Quartsextvorhalt und V⁷", "All four with first inversions, cadential six-four and V⁷") }
   ];
@@ -2081,7 +2081,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-cadence",
       title: tr("3. Modale Kadenzen &amp; Akkordpendel", "3. Modal Cadences &amp; Chord Loops"),
       plainTitle: getLocalizedMixModeLabel("modes-cadence"),
-      desc: tr("Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: two chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
+      desc: tr("Akkordpendel: Zwei oder drei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: two or three chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
       meta: tf("{n} Stufen", "{n} Levels", { n: 2 }),
       isBeginner: false,
       cardsHtml: `

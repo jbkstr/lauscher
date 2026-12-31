@@ -8,6 +8,7 @@
  * Stufe 4: Dynamik-Charakter (Punchy · Weich/Gezähmt · Pumpend/Atmend)
  */
 
+// nominalGrDb: im Mittel gemessene Pegelminderung an den vier Band-Loops
 const STUDIO_COMP_PRESETS = Object.freeze({
   off: Object.freeze({
     key: "off",
@@ -29,7 +30,7 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     attack: 0.003,
     release: 0.08,
     makeupGain: 0.79,
-    nominalGrDb: -12
+    nominalGrDb: -16
   }),
   medium: Object.freeze({
     key: "medium",
@@ -51,7 +52,7 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     attack: 0.001,
     release: 0.06,
     makeupGain: 1.11,
-    nominalGrDb: -16
+    nominalGrDb: -25
   }),
   fast: Object.freeze({
     key: "fast",
@@ -62,7 +63,7 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     attack: 0.001,
     release: 0.15,
     makeupGain: 0.97,
-    nominalGrDb: -12
+    nominalGrDb: -19
   }),
   slow: Object.freeze({
     key: "slow",
@@ -73,7 +74,7 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     attack: 0.055,
     release: 0.09,
     makeupGain: 0.59,
-    nominalGrDb: -9
+    nominalGrDb: -12
   }),
   punchy: Object.freeze({
     key: "punchy",
@@ -84,7 +85,7 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     attack: 0.050,
     release: 0.085,
     makeupGain: 0.58,
-    nominalGrDb: -9
+    nominalGrDb: -11
   }),
   smooth: Object.freeze({
     key: "smooth",
@@ -95,7 +96,7 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     attack: 0.002,
     release: 0.48,
     makeupGain: 0.88,
-    nominalGrDb: -10
+    nominalGrDb: -14
   }),
   pumping: Object.freeze({
     key: "pumping",
@@ -106,7 +107,7 @@ const STUDIO_COMP_PRESETS = Object.freeze({
     attack: 0.002,
     release: 0.038,
     makeupGain: 1.00,
-    nominalGrDb: -16
+    nominalGrDb: -24
   })
 });
 
@@ -116,6 +117,9 @@ const STUDIO_COMP_LEVEL_CHOICES = Object.freeze({
   3: Object.freeze(["off", "fast", "slow"]),
   4: Object.freeze(["punchy", "smooth", "pumping"])
 });
+
+/** Vollausschlag der Pegelminderungs-Anzeige */
+const STUDIO_COMP_GR_SCALE_DB = 30;
 
 let _studioCompGrRafId = 0;
 
@@ -160,7 +164,7 @@ function getProdCompChoiceSub(key, level = 2) {
   switch (key) {
     case "off":     return tr("0\u00A0dB · offen", "0\u00A0dB · open");
     case "medium":  return tr("~6\u00A0dB · dicht", "~6\u00A0dB · glued");
-    case "heavy":   return tr("~15\u00A0dB · platt", "~15\u00A0dB · squashed");
+    case "heavy":   return tr("~25\u00A0dB · platt", "~25\u00A0dB · squashed");
     case "fast":    return tr("1\u00A0ms · weich", "1\u00A0ms · soft");
     case "slow":    return tr("55\u00A0ms · knackig", "55\u00A0ms · snappy");
     case "punchy":  return tr("50\u00A0ms · Knack", "50\u00A0ms · snap");
@@ -288,7 +292,7 @@ function startStudioCompGrMeterLoop(ex) {
       const redDb = typeof audioEngine?.getStudioCompressorReductionDb === "function"
         ? Math.min(0, audioEngine.getStudioCompressorReductionDb())
         : 0;
-      const frac = Math.max(0, Math.min(1, Math.abs(redDb) / 18));
+      const frac = Math.max(0, Math.min(1, Math.abs(redDb) / STUDIO_COMP_GR_SCALE_DB));
       const h = Math.round(frac * 78 * 10) / 10;
       barEl.setAttribute("height", String(h));
       if (txtEl) {
@@ -411,7 +415,7 @@ function buildProdCompVisualSVG(ex) {
         <circle cx="${xTh}" cy="${yTh}" r="4.5" class="st-comp-dot" />
       `;
       const nomGr = Math.abs(Number(preset.nominalGrDb) || 0);
-      grBarH = Math.round(Math.min(1, nomGr / 18) * ghMax * 10) / 10;
+      grBarH = Math.round(Math.min(1, nomGr / STUDIO_COMP_GR_SCALE_DB) * ghMax * 10) / 10;
       grLabel = formatStudioDb(-nomGr);
     }
   } else {
@@ -443,8 +447,8 @@ function buildProdCompVisualSVG(ex) {
       <rect x="${gx}" y="${gyTop}" width="${gw}" height="${ghMax}" rx="5" class="st-comp-gr-track" />
       <rect id="studioCompGrBar" x="${gx + 2}" y="${gyTop + 2}" width="${gw - 4}" height="${isSolved ? grBarH : 0}" rx="3.5" class="st-comp-gr-fill" />
       <text x="${gx + gw + 8}" y="${gyTop + 8}" text-anchor="start" font-family="'Lauscher Sans', sans-serif" font-size="7.6" font-weight="700" class="ss-axis-label">0</text>
-      <text x="${gx + gw + 8}" y="${gyTop + Math.round(ghMax / 2) + 3}" text-anchor="start" font-family="'Lauscher Sans', sans-serif" font-size="7.6" font-weight="700" class="ss-axis-label">−9</text>
-      <text x="${gx + gw + 8}" y="${gyTop + ghMax}" text-anchor="start" font-family="'Lauscher Sans', sans-serif" font-size="7.6" font-weight="700" class="ss-axis-label">−18</text>
+      <text x="${gx + gw + 8}" y="${gyTop + Math.round(ghMax / 2) + 3}" text-anchor="start" font-family="'Lauscher Sans', sans-serif" font-size="7.6" font-weight="700" class="ss-axis-label">−${STUDIO_COMP_GR_SCALE_DB / 2}</text>
+      <text x="${gx + gw + 8}" y="${gyTop + ghMax}" text-anchor="start" font-family="'Lauscher Sans', sans-serif" font-size="7.6" font-weight="700" class="ss-axis-label">−${STUDIO_COMP_GR_SCALE_DB}</text>
       <text id="studioCompGrVal" x="${gx + gw / 2}" y="113" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700" class="ss-axis-label">${isSolved ? escapeHtml(grLabel) : "GR"}</text>
     </svg>
   `;

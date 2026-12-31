@@ -954,10 +954,10 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "interval_dur_halves",
         levelNumber: 2,
-        title: { de: "Stufe 2 • Dur Tonleiter-Hälften (1–4 & 5–8)", en: "Level 2 • Major Scale Halves (1–4 & 5–8)" },
+        title: { de: "Stufe 2 • Dur-Intervalle 1–4 & 5–8", en: "Level 2 • Major Intervals 1–4 & 5–8" },
         desc: {
-          de: "Unteres (1–4) & oberes (5–8) Dur-Tetrachord im Wechsel über leichte Tonarten",
-          en: "Lower (1–4) & upper (5–8) major tetrachords alternating across easy keys"
+          de: "Prime bis Quarte & Quinte bis Oktave im Wechsel über leichte Tonarten",
+          en: "Unison to 4th & 5th to octave alternating across easy keys"
         },
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"],
         difficultyCycle: [2, 3],
@@ -966,7 +966,7 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "interval_l2",
         levelNumber: 3,
-        title: { de: "Stufe 3 • Dur-Tonleiter (1–8)", en: "Level 3 • Major Scale (1–8)" },
+        title: { de: "Stufe 3 • Alle Dur-Intervalle (1–8)", en: "Level 3 • All Major Intervals (1–8)" },
         desc: {
           de: "Alle 8 diatonischen Dur-Intervalle gemischt über leichte Tonarten (inkl. Grundton-Fläche)",
           en: "All 8 diatonic major intervals mixed across easy keys (incl. root pad)"
@@ -990,10 +990,10 @@ const EXAM_CATEGORY_LEVELS = {
         id: "interval_minor_halves",
         levelNumber: 2,
         badge: { de: "Moll • Stufe 2", en: "Minor • Level 2" },
-        title: { de: "Moll • Tonleiter-Hälften (1–4 & 5–8)", en: "Minor • Scale Halves (1–4 & 5–8)" },
+        title: { de: "Moll • Intervalle 1–4 & 5–8", en: "Minor • Intervals 1–4 & 5–8" },
         desc: {
-          de: "Unteres (1–4) & oberes (5–8) Moll-Tetrachord im Wechsel über leichte Tonarten",
-          en: "Lower (1–4) & upper (5–8) minor tetrachords alternating across easy keys"
+          de: "Prime bis Quarte & Quinte bis Oktave im Wechsel über leichte Tonarten",
+          en: "Unison to 4th & 5th to octave alternating across easy keys"
         },
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"],
         difficultyCycle: [7, 8],
@@ -1003,7 +1003,7 @@ const EXAM_CATEGORY_LEVELS = {
         id: "interval_minor_l2",
         levelNumber: 3,
         badge: { de: "Moll • Stufe 3", en: "Minor • Level 3" },
-        title: { de: "Moll • Ganze Tonleiter (1–8)", en: "Minor • Full Scale (1–8)" },
+        title: { de: "Moll • Alle Intervalle (1–8)", en: "Minor • All Intervals (1–8)" },
         desc: {
           de: "Alle 8 Intervalle in Natürlich Moll inkl. kl. Terz, kl. Sexte & kl. Septime",
           en: "All 8 natural minor intervals incl. min 3rd, min 6th & min 7th"
@@ -1095,11 +1095,11 @@ const EXAM_CATEGORY_LEVELS = {
         badge: { de: "Spielen • Stufe 1", en: "Play • Level 1" },
         title: { de: "Intervalle spielen • Grundlagen", en: "Play Intervals • Foundations" },
         desc: {
-          de: "Prime, Terzen, Quarte, Quinte & Oktave aufwärts auf dem Keyboard oder der Bildschirm-Klaviatur",
-          en: "Unison, 3rds, 4th, 5th & octave ascending on your keyboard or the on-screen keyboard"
+          de: "Prime, gr. Terz, Quinte & Oktave aufwärts auf dem Keyboard oder der Bildschirm-Klaviatur",
+          en: "Unison, Maj 3rd, 5th & octave ascending on your keyboard or the on-screen keyboard"
         },
         modes: ["midi-interval"],
-        apply: { midiIntervalDifficulty: 2, midiIntervalDirection: "up" }
+        apply: { midiIntervalDifficulty: 1, midiIntervalDirection: "up" }
       },
       {
         id: "midi_interval_l2",
@@ -1112,7 +1112,8 @@ const EXAM_CATEGORY_LEVELS = {
           en: "Play all 12 intervals up to the octave in mixed ascending & descending directions"
         },
         modes: ["midi-interval"],
-        apply: { midiIntervalDifficulty: 6, midiIntervalDirection: "mixed" }
+        fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[13],
+        apply: { midiIntervalDifficulty: 5, midiIntervalDirection: "mixed" }
       },
       {
         id: "midi_interval_l3",
@@ -1125,7 +1126,7 @@ const EXAM_CATEGORY_LEVELS = {
           en: "All intervals incl. tritone, minor & major ninth in mixed directions"
         },
         modes: ["midi-interval"],
-        apply: { midiIntervalDifficulty: 9, midiIntervalDirection: "mixed" }
+        apply: { midiIntervalDifficulty: 5, midiIntervalDirection: "mixed" }
       }
     ]
   },

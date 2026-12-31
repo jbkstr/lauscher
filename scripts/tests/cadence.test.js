@@ -172,12 +172,27 @@ module.exports = (t) => {
           if (chord.midis[0] - chord.bassMidi < 5) problems.push(`${lbl}: Oberstimmen zu nah am Bass`);
           if (Math.max(...chord.midis) > 79 || Math.min(...chord.midis) < 53) problems.push(`${lbl}: Lage ${chord.midis}`);
           if (sb.midiToNote(chord.bassMidi) !== chord.bass) problems.push(`${lbl}: Tonname Bass`);
-          // Leitton im Bass nie verdoppelt
-          if ((keys[i] === "V6" || keys[i] === "V65") && chord.midis.some(m => pc(m) === pc(chord.bassMidi))) problems.push(`${lbl}: Leitton verdoppelt`);
+          // Leitton nie verdoppelt, auch nicht im Bass
+          const all = [chord.bassMidi, ...chord.midis];
+          if (["V", "V7", "V6", "V65"].includes(keys[i]) && all.filter(m => pc(m - root) === 11).length !== 1) problems.push(`${lbl}: Leitton verdoppelt`);
           if (i > 0) {
+            const prev = [v[i - 1].bassMidi, ...v[i - 1].midis];
             // Oberstimmen bewegen sich ruhig (Summe der Wege ≤ 2 Oktaven)
             const moved = chord.midis.reduce((s, m, j) => s + Math.abs(m - v[i - 1].midis[j]), 0);
             if (moved > 24) problems.push(`${lbl}: Sprung ${moved}`);
+            // Trugschluss: Der Bass steigt einen Schritt, in Dur einen Ganzton, in Moll einen Halbton
+            const step = { vi: 2, VI: 1 }[keys[i]];
+            if (step && ["V", "V7"].includes(keys[i - 1]) && all[0] - prev[0] !== step) problems.push(`${lbl}: Trugschluss-Bass ${prev[0]}–${all[0]}`);
+            for (let a = 0; a < 4; a++) {
+              // Keine übermäßige Sekunde zwischen kleiner Sexte und Leitton (in c-Moll As–H)
+              const ends = [prev[a], all[a]].map(m => pc(m - root)).sort((x, y) => x - y).join();
+              if (a && ends === "8,11" && Math.abs(all[a] - prev[a]) === 3) problems.push(`${lbl}: übermäßige Sekunde ${prev[a]}–${all[a]}`);
+              for (let b = a + 1; b < 4; b++) {
+                const same = (all[a] - prev[a]) * (all[b] - prev[b]) > 0;
+                const gap = pc(prev[b] - prev[a]);
+                if (same && [0, 7].includes(gap) && pc(all[b] - all[a]) === gap) problems.push(`${lbl}: Parallelen ${prev[a]}/${prev[b]}–${all[a]}/${all[b]}`);
+              }
+            }
           }
         });
       }
@@ -615,6 +630,34 @@ module.exports = (t) => {
     spy.reset();
     timers.advance(30000);
     assert.deepEqual(spy.soundCalls().map(c => c.name), [], "Nach Stopp keine nachlaufenden Töne");
+  });
+
+  t.test("„Warum klingt das so?“: Jede gefragte Stufe hat einen Satz zu ihrer Aufgabe, das Hörbeispiel den richtigen Basston", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const degrees = getLex("HARMONIC_DATA").degrees;
+    const seen = new Set();
+    for (const mode of ["cadence", "cadence-minor"]) {
+      for (const difficulty of [1, 2, 3, 4, 5]) {
+        Object.assign(state.settings, { mode, difficulty, cadencePos: "random" });
+        for (let i = 0; i < 30; i++) {
+          sb.generateExercise();
+          const ex = state.currentExercise;
+          for (const key of ex.choices) {
+            if (seen.has(key + mode)) continue;
+            seen.add(key + mode);
+            const text = sb.getCadenceDegreeWhyText(key);
+            assert.ok(text.length > 30, `${mode} ${key}: kein Satz`);
+            const { body, play } = sb.buildWhySoundCadenceCard(key, { type: mode, reviewScope: mode });
+            assert.ok(body.includes(sb.escapeHtml(text)), `${mode} ${key}`);
+            const read = name => play.match(new RegExp(`${name}="([^"]+)"`))[1].split(",").map(Number);
+            const tonic = getLex("HARMONIC_DATA").roots[state.currentKey].midi;
+            assert.equal(pc(read("data-chord-root")[0] - tonic), pc(degrees[key].semitones), `${mode} ${key}: Grundton`);
+            assert.equal(pc(read("data-chord-bass")[0] - tonic), pc(degrees[key].bassOffset), `${mode} ${key}: Basston`);
+          }
+        }
+      }
+    }
+    assert.ok(["vicadence", "VIcadence-minor", "N6cadence-minor", "V65cadence", "vcadence-minor"].every(key => seen.has(key)), [...seen].join(" "));
   });
 
   t.test("Gitarren-Griff behält den Umkehrungs-Basston", () => {

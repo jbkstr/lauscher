@@ -354,6 +354,26 @@ module.exports = (t) => {
         assert.equal(sb.getTutorialGroupId(ex), "studio-eq");
       }
 
+      // Stufe 4 sucht nur Bänder, in denen das Instrument im Mix zu hören ist
+      const masked = getLex("STUDIO_EQ_MASKED_BANDS");
+      const seen = new Set();
+      for (let i = 0; i < 200; i++) {
+        sb.generateProdEqMixExercise();
+        const ex = appState.currentExercise;
+        seen.add(ex.targetInstrumentId);
+        assert.ok(!(masked[ex.styleId]?.[ex.targetInstrumentId] || []).includes(ex.bandKey), `${ex.styleId}: ${ex.targetItem.label} geht im Mix unter`);
+        assert.equal(ex.choices.length, ex.bandChoices.length * 2);
+        // Der Lautheitsausgleich gilt nur für den ganzen Mix
+        assert.equal(sb.buildProdEqMixOptions(ex).trackFx[ex.targetInstrumentId].eq.makeupGain, 1);
+      }
+      assert.deepEqual([...seen].sort(), ["bass", "brass", "guitar", "perc", "piano", "strings"]);
+      for (const [style, tracks] of Object.entries(masked)) {
+        for (const [inst, bands] of Object.entries(tracks)) {
+          const all = getLex("STUDIO_INST_EQ_BANDS")[inst];
+          assert.ok(all.filter(b => !bands.includes(b)).length >= 2, `${style}: ${inst} behält mindestens zwei Bänder`);
+        }
+      }
+
       // Teil-Feedback in Stufe 2: Band richtig, Richtung falsch → Band bleibt gesichert
       appState.setProdLevel("prod-eq-mix", 2);
       sb.generateProdEqMixExercise();

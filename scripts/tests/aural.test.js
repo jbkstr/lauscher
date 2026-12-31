@@ -279,6 +279,15 @@ module.exports = t => {
           if (symbol === "V7") assert.equal(new Set(notes.map(n => n % 12)).size, 4);
           if (level === 1) assert.ok(!symbol.includes("6"));
         });
+        // Keine zwei Stimmen gehen im Quint- oder Oktavabstand gemeinsam weiter
+        ex.events.slice(1, -1).forEach((event, i) => {
+          const [from, to] = [event.midis, ex.events[i + 2].midis];
+          for (let low = 0; low < 4; low++) for (let high = low + 1; high < 4; high++) {
+            const gap = (from[high] - from[low]) % 12;
+            const parallel = [0, 7].includes(gap) && (to[high] - to[low]) % 12 === gap && to[low] !== from[low];
+            assert.ok(!parallel, `${key}, Akkord ${i + 1}: Stimmen ${low + 1} und ${high + 1}`);
+          }
+        });
       }
     }
   });

@@ -153,6 +153,16 @@ function getFreeplayNoteLetters(rootPc, rootLetter, offsets, roles, bassPc = nul
   return letters;
 }
 
+/**
+ * Stammbuchstabe eines Grundtons, den jemand auf Griffbrett oder Klaviatur antippt: `letter` bzw. der vom Knopf. Nur wenn der
+ * andere Name Doppelvorzeichen erspart, gilt dieser (Dis° mit A statt Es° mit Heses, Des+ mit A statt Cis+ mit Gisis).
+ */
+function getFreeplayRootLetter(rootPc, offsets, roles, letter = null) {
+  const countDoubles = candidate => offsets.filter((offset, i) =>
+    getSpellingEffort(rootPc + offset, candidate + getRoleDegree(roles[i]) - 1) >= DOUBLE_ACCIDENTAL_EFFORT).length;
+  return pickRootLetter(rootPc, countDoubles, letter === null ? FREEPLAY_ROOT_LETTERS : { [rootPc]: letter });
+}
+
 /** Schreibweise eines erkannten Akkords. Den Grundton benennt die App, also „Cism“ statt „Desm“, aber „Des“ statt „Cis“. */
 function getFreeplayChordSpelling(rootPc, chord, bassPc) {
   const roles = chord.intervals.map(offset => getFreeplayDegreeRole(offset, chord.id));

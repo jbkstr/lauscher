@@ -167,7 +167,7 @@ function getShownMelodyChords(ex) {
 // ---------- Namen ----------
 
 function getMelodyChordNoteName(ex, midi, degree) {
-  const root = ex.tonality === "minor" ? { Db: "C#", Ab: "G#" }[ex.keyCode] || ex.keyCode : ex.keyCode;
+  const root = ex.tonality === "minor" ? getMinorRootKey(ex.keyCode) : ex.keyCode;
   return spellChordToneName(midi, ex.tonicMidi, root, degree, false);
 }
 

@@ -440,7 +440,7 @@ function getStudioCompWhyText(key, level, ex) {
     case "medium":
       return tr("Mittlere Kompression (~6\u00A0dB GR) schweißt die Band hörbar zusammen, ohne die Schläge komplett plattzudrücken.", "Clear compression (~6\u00A0dB GR) glues the band together audibly without completely squashing the hits.");
     case "heavy":
-      return tr("Starke Kompression (~15\u00A0dB GR) bügelt Spitzen fast vollständig glatt und holt leise Ausklänge laut nach vorn.", "Heavy compression (~15\u00A0dB GR) flattens peaks almost completely and brings quiet tails loudly forward.");
+      return tr("Starke Kompression (~25\u00A0dB GR) bügelt Spitzen fast vollständig glatt und holt leise Ausklänge laut nach vorn.", "Heavy compression (~25\u00A0dB GR) flattens peaks almost completely and brings quiet tails loudly forward.");
     case "fast":
       return tr("Schneller Attack (1\u00A0ms) greift sofort auf dem ersten Einschlag zu – die Snare wirkt weicher und runder, der Knack verschwindet.", "Fast attack (1\u00A0ms) grabs the very first hit immediately — the snare feels softer and rounder, losing its sharp snap.");
     case "slow":

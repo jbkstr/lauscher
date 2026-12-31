@@ -656,14 +656,14 @@ class AppState {
       1: `${formatLevelName(1)} (${tr("Einsteiger", "Beginner")})`,
       2: `${formatLevelName(2)} (${tr("Dur 1–4", "Major 1–4")})`,
       3: `${formatLevelName(3)} (${tr("Dur 5–8", "Major 5–8")})`,
-      4: `${formatLevelName(4)} (${tr("Dur-Tonleiter", "Major Scale")})`,
+      4: `${formatLevelName(4)} (${tr("Alle Dur-Intervalle", "All Major Intervals")})`,
       5: `${formatLevelName(5)} (${tr("Alle Intervalle", "All Intervals")})`,
       6: `${tr("Moll", "Minor")} 1 (${tr("Einsteiger", "Beginner")})`,
       7: `${tr("Moll", "Minor")} 2 (${tr("Moll 1–4", "Minor 1–4")})`,
       8: `${tr("Moll", "Minor")} 3 (${tr("Moll 5–8", "Minor 5–8")})`,
-      9: `${tr("Moll", "Minor")} 4 (${tr("Moll-Tonleiter", "Minor Scale")})`,
+      9: `${tr("Moll", "Minor")} 4 (${tr("Alle Moll-Intervalle", "All Minor Intervals")})`,
       10: typeof getIntervalCustomSummaryLabel === "function"
-        ? getIntervalCustomSummaryLabel()
+        ? getIntervalCustomSummaryLabel(this.settings.mode)
         : tr("Eigene Tonart & Modus", "Custom Key & Mode"),
       11: tr("Bis zur Quinte", "Up to the fifth"),
       12: tr("Bis zur Oktave", "Up to the octave"),
@@ -1850,6 +1850,11 @@ function getKeyDisplayName(keyCode, tonality = "major") {
     return INTL_KEY_NAMES[keyCode] || HARMONIC_DATA.roots[keyCode]?.name || `${keyCode}-Dur`;
   }
   return HARMONIC_DATA.roots[keyCode]?.name || `${keyCode}-Dur`;
+}
+
+/** Grundton einer Molltonart, wie man ihn schreibt: „Db“ steht hier für cis-Moll und „Ab“ für gis-Moll */
+function getMinorRootKey(keyCode) {
+  return { Db: "C#", Ab: "G#" }[keyCode] || keyCode;
 }
 
 /** Gesungener Silbenname; ohne `tonality` entscheidet die laufende Übung. */

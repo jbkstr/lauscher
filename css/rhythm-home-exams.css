@@ -4789,6 +4789,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-weight: 700;
   color: var(--raccoon-mid);
   line-height: 1.35;
+  white-space: pre-line; /* zweite Zeile: andere Intervalle abwärts */
 }
 
 #viewExamSetup .exam-start-btn {

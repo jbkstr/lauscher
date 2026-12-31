@@ -202,7 +202,8 @@ module.exports = (t) => {
           const { key, rootMidi, displayMain } = ex.targetItem;
           if (seen.has(key)) continue;
           seen.add(key);
-          const card = displayMain.replace(/-?\d+/g, "").split(" · ");
+          const card = displayMain.replace(/-?\d+|\s\(\w+\)/g, "").split(" · ");
+          for (const [, name, key] of displayMain.matchAll(/(\S+)\s\((\w+)\)/g)) assert.equal(parseName(name, notation).pc, parseName(key, notation).pc, displayMain);
           const tones = card.slice(0, chords[key].offsets.length); // Stufe 5 verdoppelt den Grundton
           const solved = visual(ex, { mode: "reveal" });
           assert.ok(solved.pill.endsWith(`• ${tones.join(" · ")}`), `${displayMain}: ${solved.pill}`);
@@ -351,6 +352,37 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Eigenes Intervall-Training: Der Grundton richtet sich nach der Tonleiter (cis- statt des-Moll, gis- statt as-Phrygisch)", (ctx) => {
+    const state = ctx.resetAppState();
+    const rootName = (scale, pc) => {
+      Object.assign(state.settings, { mode: "interval-melodic", intervalDifficulty: 10, intervalCustomScale: scale, intervalCustomScope: "full", intervalCustomPool: null, intervalCustomRoot: String(pc) });
+      sb.generateExercise();
+      const name = sb.getIntervalCustomRootLabel();
+      assert.equal(state.currentExercise.bars[0].symbol.replace(/\d/, ""), name, `${scale}: Aufgabe und Auswahl`);
+      return name;
+    };
+    assert.deepEqual(["ionian", "aeolian", "harm_minor", "mel_minor"].map(scale => rootName(scale, 1)), ["Des", "Cis", "Cis", "Cis"]);
+    assert.deepEqual(["ionian", "phrygian", "aeolian"].map(scale => rootName(scale, 8)), ["As", "Gis", "Gis"]);
+    assert.deepEqual(["ionian", "aeolian", "mixolydian"].map(scale => rootName(scale, 3)), ["Es", "Es", "Es"]);
+  });
+
+  t.test("Jazz-Verbindungen und Melodien begleiten: Der Tonika-Akkord heißt wie die Molltonart (cis- statt des-Moll)", (ctx) => {
+    ctx.resetAppState();
+    const tune = getLex("MELODY_CHORDS_TUNES").find(item => item.level === 4).id;
+    const sequence = getLex("JAZZ_PROGRESSIONS_BY_LEVEL")[2].ids[0];
+    const roots = [];
+    for (const keyCode of Object.keys(getLex("HARMONIC_DATA").roots)) {
+      const keyRoot = sb.getKeyDisplayName(keyCode, "minor").replace(/-?Moll$/, "").toLowerCase();
+      const melody = sb.buildMelodyChords(tune, keyCode);
+      const jazz = sb.buildJazzProgression(2, keyCode, false, sequence);
+      const labels = [sb.jazzProgressionLabel(jazz, "i", true), sb.getMelodyChordName(melody, "i")];
+      assert.deepEqual(labels.map(label => label.replace(/m$/, "").toLowerCase()), [keyRoot, keyRoot], keyCode);
+      assert.doesNotMatch(`${jazz.targetItem.label} ${melody.targetItem.label}`, /isis|eses|asas|heses/i, keyCode);
+      roots.push(keyRoot);
+    }
+    assert.ok(roots.includes("cis") && roots.includes("gis") && !roots.includes("des") && !roots.includes("as"), roots.join(" "));
+  });
+
   t.test("Sprach- und Notationswechsel, Abstandshilfe und Einführung nennen dieselben Töne", (ctx) => {
     const state = ctx.resetAppState();
     state.settings.mode = "interval-melodic";
@@ -382,6 +414,11 @@ module.exports = (t) => {
     const fb = getLex("_fb");
     const saved = { ...fb };
     const buttons = ["C", "Cis", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"];
+    // Der getippte Grundton behält seinen Namen, außer der andere erspart Doppelvorzeichen (Dis° mit A statt Es° mit Heses)
+    const renamed = { scales: [], chords: [] };
+    const checkRootName = (rootName, root, list, id) => {
+      if (rootName !== buttons[root]) list.push(`${rootName} ${id}`);
+    };
     const degreeOf = role => Number(/\d+$/.exec(role)[0]);
     try {
       for (const notation of NOTATIONS) {
@@ -393,35 +430,46 @@ module.exports = (t) => {
             const piano = sb.computePianoScaleNotes(root, scale.id);
             const rootName = sb.formatFreeplayNote(root, letters);
             assert.equal(piano.rootLabel, rootName);
-            if (notation === "de") assert.equal(rootName, buttons[root], "Der getippte Grundton behält seinen Namen");
+            if (notation === "de") checkRootName(rootName, root, renamed.scales, scale.id);
             const rootLetter = parseName(rootName, notation).letter;
             const used = scale.intervals.map((off, i) => {
               const name = sb.formatFreeplayNote(root + off, letters);
               const id = `${rootName} ${scale.de}: ${scale.degrees[i]}`;
               assert.equal(piano.pcMap.get((root + off) % 12).noteName, name, `${id}: Griffbrett und Klaviatur`);
-              return checkName(name, root + off, rootLetter + degreeOf(scale.degrees[i]) - 1, notation, id).letter;
+              const { letter, acc } = checkName(name, root + off, rootLetter + degreeOf(scale.degrees[i]) - 1, notation, id);
+              assert.ok(Math.abs(acc) < 2, `${id}: ${name}`);
+              return letter;
             });
             if (scale.intervals.length === 7) assert.equal(new Set(used).size, 7, `${rootName} ${scale.de}: Stammtöne doppelt`);
           }
           for (const quality of getLex("FB_CHORD_QUALITIES")) {
             Object.assign(fb, { chordRoot: root, chordRootLetter: null, chordQuality: quality.id, chordBass: "root" });
             const letters = sb.getFretboardChordLetters(quality);
-            const rootLetter = parseName(sb.formatFreeplayNote(root, letters), notation).letter;
+            const rootName = sb.formatFreeplayNote(root, letters);
+            if (notation === "de") checkRootName(rootName, root, renamed.chords, quality.id);
+            const rootLetter = parseName(rootName, notation).letter;
             const piano = sb.computePianoChordVoicing(root, quality.id, 0);
             for (const tone of piano.tones) {
               const id = `${piano.symbol} ${tone.intervalLabel}`;
-              checkName(tone.noteName, tone.midi, rootLetter + degreeOf(tone.intervalLabel) - 1, notation, id);
+              const { acc } = checkName(tone.noteName, tone.midi, rootLetter + degreeOf(tone.intervalLabel) - 1, notation, id);
+              if (buttons[root].length > 1 || root === 10) assert.ok(Math.abs(acc) < 2, `${id}: ${tone.noteName}`);
               assert.equal(sb.formatFreeplayNote(tone.midi, letters), tone.noteName, `${id}: Griffbrett und Klaviatur`);
             }
           }
         }
       }
+      assert.deepEqual(renamed, {
+        scales: ["Des lydian", "Dis minor-blues", "Dis locrian", "Gis minor-blues", "Gis phrygian", "Gis locrian", "Gis phrygian-dom"],
+        chords: ["Des aug", "Des 7s9", "Dis dim", "Dis m7b5", "Dis dim7", "Ges aug", "Ges 7s9", "Gis dim", "Gis m7b5", "Gis dim7", "Gis 7b9", "Ais dim7"]
+      });
       state.profile.notation = "de";
       const chord = (root, id, inversion = 0, letter = null) => [...sb.computePianoChordVoicing(root, id, inversion, letter).tones].map(tone => tone.noteName).join(" ");
       assert.equal(chord(0, "7"), "C E G B");
       assert.equal(chord(8, "min"), "As Ces Es");
-      assert.equal(chord(1, "aug"), "Cis Eis Gisis", "notfalls mit Doppelvorzeichen");
-      assert.equal(chord(0, "dim7"), "C Es Ges Heses");
+      assert.equal(chord(1, "aug"), "Des F A");
+      assert.equal(chord(3, "dim"), "Dis Fis A");
+      assert.equal(chord(3, "min"), "Es Ges B");
+      assert.equal(chord(0, "dim7"), "C Es Ges Heses", "weiße Tasten haben nur einen Namen");
       assert.equal(chord(1, "maj7", 0, 1), "Des F As C", "aus „Akkord finden“ übernommen: Des bleibt Des");
     } finally {
       Object.assign(fb, saved);
@@ -510,7 +558,7 @@ module.exports = (t) => {
     const signs = (root, id) => draw(root, getLex("FB_SCALES").find(s => s.id === id)).notes.map(n => n.sign || "–").join(" ");
     assert.equal(signs(3, "major"), "♭ – – ♭ ♭ – – ♭", "Es-Dur");
     assert.equal(signs(0, "minor-blues"), "– ♭ – ♭ ♮ ♭ –", "Ges und G liegen auf einer Linie");
-    assert.equal(signs(1, "lydian"), "♯ ♯ ♯ x ♯ ♯ ♯ ♯", "Fisis");
+    assert.equal(signs(1, "lydian"), "♭ ♭ – – ♭ ♭ – ♭", "Des- statt Cis-Lydisch mit Fisis");
   });
 
   t.test("Melodien in harmonisch Moll: Gelöste Töne heißen wie im Notenbild, in allen zwölf Tonarten", (ctx) => {

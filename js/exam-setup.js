@@ -377,7 +377,7 @@ function renderExamCustomIntervalControls(container) {
 
   renderExamCustomField(container, "interval-root", [
     { key: "random", label: tr("Zufall (alle 12)", "Random (all 12)") },
-    ...MODES_ROOT_MIDI_BY_PC.map((midi, pc) => ({ key: String(pc), label: getModesRootDisplayName(midi) }))
+    ...MODES_ROOT_MIDI_BY_PC.map((_, pc) => ({ key: String(pc), label: getIntervalCustomRootLabel(String(pc)) }))
   ], String(settings.intervalCustomRoot ?? "random"), (root) => {
     settings.intervalCustomRoot = root;
   });
@@ -398,10 +398,11 @@ function renderExamCustomIntervalControls(container) {
   });
 
   const pool = getActiveIntervalCustomPool();
-  setExamCustomPreview(container, "interval-root", tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", {
-    n: pool.length,
-    list: pool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ")
-  }));
+  const formatKey = k => getLocalizedIntervalDef(k)?.symbol || k;
+  setExamCustomPreview(container, "interval-root", [
+    tf("Intervall-Auswahl ({n}): {list}", "Interval Pool ({n}): {list}", { n: pool.length, list: pool.map(formatKey).join(" • ") }),
+    getIntervalCustomDownHint(formatKey)
+  ].filter(Boolean).join("\n"));
 }
 
 function renderExamCustomSolfegeControls(container) {

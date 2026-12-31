@@ -37,12 +37,19 @@ function safeDisposeAudioNode(node, when) {
   safeDisconnectAudioNode(node);
 }
 
+// So viele Cent liegen die Chor-Aufnahmen neben ihrem Ton, gemessen über die erste gute Sekunde. Das Abspielen gleicht es
+// aus, sonst wäre jeder Schritt zwischen zwei Aufnahmen verstimmt.
+const VOICE_SAMPLE_CENTS = Object.freeze({
+  "E2": -20, "G2": -20, "A#2": -17, "C#3": -15, "E3": -14, "G3": -12, "A#3": -10,
+  "E4": 5, "A#4": -11, "C#5": -9, "E5": -7, "G5": -7, "A#5": -5
+});
+
 const SAMPLED_STEM_CONFIG = {
   piano:   { demoStyle: "piano",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.62, legatoOverlapSec: 0.025, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.15, chordSpreadMs: 9,  noteJitterMs: 3.5, chordRollMode: "roll",     ensembleRangeMs: [0, 4],  fallbackMult: 0.72, sampledMult: 0.92, demoGain: 0.84, useReverb: true,  maxPolyphony: 16 },
   guitar:  { demoStyle: "guitar",  attackSec: 0.004, legatoAttackSec: 0.008, legatoStartSkipSec: 0.000, releaseSec: 0.58, legatoOverlapSec: 0.022, chordCrossfadeSec: 0.15, melodyCrossfadeSec: 0.14, chordSpreadMs: 14, noteJitterMs: 3.0, chordRollMode: "roll",     ensembleRangeMs: [2, 8],  fallbackMult: 0.65, sampledMult: 0.78, demoGain: 0.82, useReverb: true,  maxPolyphony: 12 },
   strings: { demoStyle: "strings", attackSec: 0.024, legatoAttackSec: 0.048, legatoStartSkipSec: 0.042, releaseSec: 0.72, legatoOverlapSec: 0.055, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.14, chordSpreadMs: 11, noteJitterMs: 5.0, chordRollMode: "ensemble", ensembleRangeMs: [4, 13], fallbackMult: 0.55, sampledMult: 0.58, demoGain: 0.62, useReverb: true,  maxPolyphony: 12 },
   brass:   { demoStyle: "brass",   attackSec: 0.012, legatoAttackSec: 0.026, legatoStartSkipSec: 0.018, releaseSec: 0.50, legatoOverlapSec: 0.036, chordCrossfadeSec: 0.13, melodyCrossfadeSec: 0.12, chordSpreadMs: 8,  noteJitterMs: 4.5, chordRollMode: "ensemble", ensembleRangeMs: [3, 10], fallbackMult: 0.42, sampledMult: 0.62, demoGain: 0.64, useReverb: true,  maxPolyphony: 12 },
-  voice:   { demoStyle: "choir",   attackSec: 0.020, legatoAttackSec: 0.055, legatoStartSkipSec: 0.075, releaseSec: 0.68, legatoOverlapSec: 0.070, chordCrossfadeSec: 0.17, melodyCrossfadeSec: 0.15, chordSpreadMs: 13, noteJitterMs: 6.0, chordRollMode: "ensemble", ensembleRangeMs: [5, 15], fallbackMult: 0.45, sampledMult: 0.58, demoGain: 0.62, useReverb: true,  maxPolyphony: 12 },
+  voice:   { demoStyle: "choir", sampleCents: VOICE_SAMPLE_CENTS, attackSec: 0.020, legatoAttackSec: 0.055, legatoStartSkipSec: 0.075, releaseSec: 0.68, legatoOverlapSec: 0.070, chordCrossfadeSec: 0.17, melodyCrossfadeSec: 0.15, chordSpreadMs: 13, noteJitterMs: 6.0, chordRollMode: "ensemble", ensembleRangeMs: [5, 15], fallbackMult: 0.45, sampledMult: 0.58, demoGain: 0.62, useReverb: true,  maxPolyphony: 12 },
   bass:    { demoStyle: "ebass", sampleRootOffset: -12,   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.34, legatoOverlapSec: 0.016, chordCrossfadeSec: 0.075, melodyCrossfadeSec: 0.075, chordSpreadMs: 0, noteJitterMs: 2.5, chordRollMode: "ensemble", ensembleRangeMs: [0, 6],  fallbackMult: 0.92, sampledMult: 0.92, demoGain: 0.78, useReverb: false, maxPolyphony: 4 }
 };
 
@@ -521,6 +528,9 @@ class EarLabSampledInstrument {
     // Sample-Auswahl und die Abspielrate verwenden, auch im Demo-Sampler.
     if (options.sampleRootOffset) {
       this.samples.forEach(sample => { sample.midi += options.sampleRootOffset; });
+    }
+    if (options.sampleCents) {
+      this.samples.forEach(sample => { sample.midi += (options.sampleCents[sample.note] || 0) / 100; });
     }
   }
 

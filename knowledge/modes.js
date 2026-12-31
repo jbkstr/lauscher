@@ -238,7 +238,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       hu: "<strong>Zenei szerepe:</strong> ideális filmzenéhez, ámulathoz és sci-fihez (John Williams: <em>E. T.</em>, <em>A Simpson család</em> főcíme, Danny Elfman), virtuóz rockhoz (Joe Satriani, Steve Vai), valamint a jazzben álló maj7(♯11) akkordok fölött."
     }),
     notes: "C4,D4,E4,F#4,G4,A4,B4,C5",
-    vampChords: [["C3", "E4", "G4", "B4"], ["D3", "F#4", "A4", "C5"]]
+    vampChords: [["C3", "E4", "G4"], ["D3", "F#4", "A4"]]
   },
   {
     id: "ionian",
@@ -692,7 +692,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       hu: "<strong>Zenei szerepe:</strong> a klasszikus rock, a funk, a folk és a reggae uralkodó módusza (Beatles: <em>Norwegian Wood</em>, AC/DC, Deep Purple), a jazzben pedig kötelező skála a domináns szeptimakkordok (V7) fölött."
     }),
     notes: "C4,D4,E4,F4,G4,A4,Bb4,C5",
-    vampChords: [["C3", "E4", "G4", "Bb4"], ["Bb3", "D4", "F4"]]
+    vampChords: [["C3", "E4", "G4"], ["Bb3", "D4", "F4"]]
   },
   {
     id: "dorian",
@@ -930,7 +930,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       hu: "<strong>Zenei szerepe:</strong> a funk, a soul, a modális jazz és a progresszív rock vitathatatlan kedvence (Miles Davis: <em>So What</em>, Santana: <em>Oye Como Va</em>, Daft Punk: <em>Get Lucky</em>, Pink Floyd), de a magyar népdalokban és a kelta balladákban is otthonos."
     }),
     notes: "C4,D4,Eb4,F4,G4,A4,Bb4,C5",
-    vampChords: [["C3", "Eb4", "G4", "Bb4"], ["F3", "A4", "C5"]]
+    vampChords: [["C3", "Eb4", "G4"], ["F3", "A4", "C5"]]
   },
   {
     id: "aeolian",

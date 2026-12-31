@@ -207,7 +207,7 @@ function buildWhySoundChordCard(key, ex, overrides = {}) {
     const roles = voicing.tones.map(tone => jazzToneRole(tone.degree));
     lines.push(`<p class="why-sound-char" dir="ltr">${escapeHtml(notes.join(" · "))}</p>`);
     lines.push(`<p class="why-sound-meta">${escapeHtml(roles.join(" · "))}</p>`);
-  } else if (item?.character) lines.push(`<p class="why-sound-char">${escapeHtml(item.character)}</p>`);
+  } else if (overrides.text || item?.character) lines.push(`<p class="why-sound-char">${escapeHtml(overrides.text || item.character)}</p>`);
   const structure = item?.structure || "";
   const formula = item?.formula || "";
   if (!voicing && (structure || formula)) {
@@ -218,7 +218,7 @@ function buildWhySoundChordCard(key, ex, overrides = {}) {
   }
   const playMode = voicing ? "exact" : ex.type === "chord-arp-up" ? "arp-up" : (ex.type === "chord-arp-down" ? "arp-down" : "block");
   const rootMidi = voicing ? voicing.rootMidi : Number.isFinite(overrides.rootMidi) ? overrides.rootMidi : 60;
-  const bassAttr = voicing ? String(rootMidi) : playMode === "block" ? String(rootMidi - 12) : "none";
+  const bassAttr = voicing ? String(rootMidi) : playMode === "block" ? String(overrides.bassMidi ?? rootMidi - 12) : "none";
   return {
     title: escapeHtml(voicing ? getChordRootKeyDisplayName(voicing.rootKey) + def.symbol : overrides.title || item?.name || def?.label || key),
     body: lines.join(""),
@@ -252,40 +252,77 @@ function buildWhySoundModeCard(key, ex) {
   };
 }
 
+/** Was der Akkord in der Tonart tut. Umkehrungen haben nur dann einen eigenen Satz, wenn der Basston daran etwas ändert. */
+function getCadenceDegreeWhyText(key) {
+  switch (key) {
+    case "I": case "i":
+      return tr("Das Zuhause der Tonart: Hier kommt die Spannung zur Ruhe.",
+        "The home of the key: this is where tension comes to rest.");
+    case "I6": case "i6":
+      return tr("Klingt nach Tonika, aber leichter als in der Grundstellung, und will eher weiter.",
+        "Sounds like the tonic, but lighter than in root position and more eager to move on.");
+    case "I64": case "i64":
+      return tr("Enthält die Töne der Tonika, ruht aber nicht: Er löst sich erst in der Dominante.",
+        "Contains the notes of the tonic but does not rest: it only resolves into the dominant.");
+    case "ii": case "ii6": case "ii65": case "iio": case "iio6": case "ii7b5": case "ii7b5_65":
+      return tr("Vertritt die Subdominante und bereitet die Dominante vor.",
+        "Stands in for the subdominant and prepares the dominant.");
+    case "iii":
+      return tr("Teilt zwei Töne mit der Tonika und zwei mit der Dominante: kein richtiges Ankommen, aber auch kaum Zug.",
+        "Shares two notes with the tonic and two with the dominant: not a full arrival, but hardly any pull either.");
+    case "III":
+      return tr("Die Tonika der parallelen Durtonart: ein heller Ruhepunkt in Moll.",
+        "The tonic of the relative major: a bright resting point within minor.");
+    case "IV": case "iv":
+      return tr("Führt von der Tonika weg: weiter zur Dominante oder sanft zurück nach Hause.",
+        "Leads away from the tonic: on to the dominant or gently back home.");
+    case "V":
+      return tr("Drängt zur Tonika: Die Terz des Akkords ist der Leitton, einen Halbton unter dem Grundton der Tonart.",
+        "Pushes toward the tonic: the third of the chord is the leading tone, a semitone below the root of the key.");
+    case "V7":
+      return tr("Drängt besonders stark zur Tonika: Terz und Septime bilden einen Tritonus, der sich auflösen will.",
+        "Pushes especially hard toward the tonic: its third and seventh form a tritone that wants to resolve.");
+    case "V6": case "V65":
+      return tr("Der Basston zieht einen Halbton aufwärts in die Tonika.",
+        "The bass note pulls up a semitone into the tonic.");
+    case "v":
+      return tr("Eine Dominante ohne Leitton. Sie zieht deshalb nur schwach zur Tonika.",
+        "A dominant without a leading tone, so it pulls only weakly toward the tonic.");
+    case "vi": case "VI":
+      return tr("Teilt zwei Töne mit der Tonika und vertritt sie oft, zum Beispiel im Trugschluss.",
+        "Shares two notes with the tonic and often takes its place, for example in a deceptive cadence.");
+    case "VII":
+      return tr("Die Dominante der parallelen Durtonart. Ohne Leitton führt sie nur weich zur Moll-Tonika.",
+        "The dominant of the relative major. Without a leading tone, it leads only gently to the minor tonic.");
+    case "V/V":
+      return tr("Die Dominante der Dominante: Sie drängt zur Dominante wie diese zur Tonika.",
+        "The dominant of the dominant: it pushes toward the dominant the way the dominant pushes toward the tonic.");
+    case "bII7":
+      return tr("Teilt mit dem Dominantseptakkord den Tritonus und rutscht einen Halbton abwärts in die Tonika.",
+        "Shares its tritone with the dominant seventh chord and slides down a semitone into the tonic.");
+    case "N6":
+      return tr("Dunkel und gespannt: Der Neapolitaner vertritt die Subdominante und drängt zur Dominante.",
+        "Dark and tense: the Neapolitan stands in for the subdominant and pushes toward the dominant.");
+    default:
+      return "";
+  }
+}
+
 function buildWhySoundCadenceCard(key, ex) {
   const def = typeof getLocalizedDegreeDef === "function" ? getLocalizedDegreeDef(key) : null;
   if (!def) return null;
-  const isMinor = ex.reviewScope === "cadence-minor" || state?.settings?.mode === "cadence-minor";
-  const steps = isMinor
-    ? (typeof getLocalizedSolfegeMinorSteps === "function" ? getLocalizedSolfegeMinorSteps() : [])
-    : (typeof getLocalizedSolfegeSteps === "function" ? getLocalizedSolfegeSteps() : []);
-  const step = steps.find(s => s.semitones === def.semitones);
-  const prefix = step?.character
-    ? `<p class="why-sound-char">${tf("Grundton auf {syl}: {txt}", "Root on {syl}: {txt}", {
-        syl: escapeHtml(getSolfegeSyllableName(step.syllable, isMinor ? "minor" : "major")), txt: escapeHtml(step.character)
-      }, {
-        fr: "Fondamentale sur {syl} : {txt}", es: "Fundamental en {syl}: {txt}", it: "Fondamentale su {syl}: {txt}", nl: "Grondtoon op {syl}: {txt}", da: "Grundtone på {syl}: {txt}", no: "Grunntone på {syl}: {txt}",
-        pl: "Pryma na {syl}: {txt}",
-        cs: "Základní tón na {syl}: {txt}", tr: "Kök ses {syl}: {txt}", uk: "Основний тон на {syl}: {txt}",
-        ur: "بنیادی سُر {syl} پر: {txt}", ar: "الأساس على {syl}: {txt}", sv: "Grundton på {syl}: {txt}", el: "Θεμέλιος στο {syl}: {txt}", fi: "Perussävelenä {syl}: {txt}", pt: "Fundamental em {syl}: {txt}", ja: "根音は{syl}：{txt}", ko: "으뜸음은 {syl}: {txt}", hu: "{syl} mint alaphang: {txt}"
-      })}</p>`
-    : "";
   const tonicMidi = HARMONIC_DATA?.roots?.[state.currentKey]?.midi ?? 60;
-  // Akkord in der aktuellen Tonart, mittlere Lage
+  // Akkord in der aktuellen Tonart, mittlere Lage, mit dem Basston der Stufe (Neapolitaner: Terz im Bass)
   let rootMidi = tonicMidi + (def.semitones || 0);
   while (rootMidi > 67) rootMidi -= 12;
   while (rootMidi < 55) rootMidi += 12;
+  const bassMidi = rootMidi - 12 + normalizePitchClass(def.bassOffset - def.semitones);
   const chordKey = WHY_SOUND_DEGREE_CHORD_TYPE[def.type] || "maj";
   // Funktionssymbol-Anzeige: Stufe in Klammern dazu, damit beide Schreibweisen verbunden bleiben
   const symbol = def.romanNumeral && def.romanNumeral !== def.roman ? `${def.roman} (${def.romanNumeral})` : (def.roman || key);
   const title = `${symbol} · ${def.label || ""}`;
-  const card = buildWhySoundChordCard(chordKey, { type: "interval-chords" }, { rootMidi, title });
+  const card = buildWhySoundChordCard(chordKey, { type: "interval-chords" }, { rootMidi, bassMidi, title, text: getCadenceDegreeWhyText(key) });
   if (!card) return null;
-  // Bei Stufen erklärt die Lage des Grundtons den Unterschied besser als die Akkordfarbe:
-  // dann Stufen-Charakter statt Akkord-Charakter, der Aufbau bleibt.
-  if (prefix) {
-    card.body = prefix + card.body.replace(/^<p class="why-sound-char">[\s\S]*?<\/p>/, "");
-  }
   // Umkehrungen (B6): welcher Akkordton im Bass liegt, entscheidet über den Klang („Terz im Bass“)
   if (Array.isArray(HARMONIC_DATA.degrees[key]?.upper)) {
     card.body = `<p class="why-sound-meta"><strong>${escapeHtml(def.short || "")}</strong></p>${card.body}`;
@@ -301,14 +338,14 @@ function buildWhySoundCadenceCard(key, ex) {
 function getCadenceEndingWhyText(endingKey) {
   switch (endingKey) {
     case "authentic":
-      return tr("Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass fällt eine Quinte. Die Phrase ist angekommen – wie ein Punkt am Satzende.",
-        "The dominant (V, often with a seventh) resolves to the tonic: the leading tone rises to the root and the bass falls a fifth. The phrase has arrived – like a period.");
+      return tr("Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass springt vom fünften zum ersten Ton der Tonart. Die Phrase ist angekommen – wie ein Punkt am Satzende.",
+        "The dominant (V, often with a seventh) resolves to the tonic: the leading tone rises to the root and the bass leaps from the fifth to the first note of the key. The phrase has arrived – like a period.");
     case "half":
       return tr("Die Phrase bleibt auf der Dominante (V) stehen. Das klingt offen und fragend – wie ein Komma oder Doppelpunkt: Da kommt noch etwas.",
         "The phrase stops on the dominant (V). It sounds open and questioning – like a comma or colon: more is coming.");
     case "deceptive":
-      return tr("Die Dominante weckt die Erwartung der Tonika, biegt aber auf die Parallele ab (vi in Dur, VI in Moll). Der Bass steigt nur einen Schritt – die Musik geht überraschend weiter.",
-        "The dominant sets up the tonic but swerves to the relative chord (vi in major, VI in minor). The bass only rises a step – the music surprisingly carries on.");
+      return tr("Die Dominante weckt die Erwartung der Tonika, biegt aber auf die sechste Stufe ab (vi in Dur, VI in Moll). Der Bass steigt nur einen Schritt – die Musik geht überraschend weiter.",
+        "The dominant sets up the tonic but swerves to the sixth degree (vi in major, VI in minor). The bass only rises a step – the music surprisingly carries on.");
     case "plagal":
       return tr("Die Subdominante (IV bzw. iv) geht direkt zur Tonika – ohne Leitton. Das klingt weich und ruhig, wie das „Amen“ am Ende eines Chorals.",
         "The subdominant (IV or iv) moves straight to the tonic – without a leading tone. It sounds soft and calm, like the “Amen” at the end of a hymn.");

@@ -240,6 +240,65 @@ module.exports = t => {
     }
   });
 
+  t.test("Stufen 2–4: Chromatische Töne zählen in beiden Schreibweisen (Dis oder Es), leitereigene nur in ihrer", ctx => {
+    const { state } = setup(ctx, 2, 0);
+    const noteAt = (step, acc, sig) => sb.getNotationNoteFromStaffStep("treble", step, acc, sig);
+    const signFor = (acc, prior) => acc === prior ? 0 : (acc || "nat");
+    // Dieselbe Tonhöhe auf der Nachbarlinie, sofern ein einfaches Vorzeichen reicht
+    const respell = (note, sig) => [-1, 1].flatMap(d => [-1, 0, 1].map(acc => noteAt(note.staffStep + d, acc, sig)))
+      .find(other => other.midi === note.midi);
+    // Schreibt die Lösung ab; `change` darf einzelne Töne anders schreiben
+    const enter = (tpl, keyCode, change) => {
+      const ex = state.currentExercise = sb.buildJazzPhraseExerciseFromSpec(tpl, keyCode, { shuffleOptions: false });
+      const sig = ex.keySignatureId;
+      let changed = 0;
+      ex.targetBars.forEach((bar, b) => {
+        const alterations = new Map();
+        const draft = tpl.level === 2 ? ex.draftBars[b] : [];
+        bar.forEach((ev, i) => {
+          if (ev.kind !== "note") { draft.push({ ...ev }); return; }
+          const target = noteAt(ev.staffStep, ev.accidental, sig);
+          const other = (tpl.level > 2 || draft[i].isGap) ? change(target, sig) : null;
+          if (other) changed++;
+          const note = other || target;
+          const prior = alterations.has(note.staffStep) ? alterations.get(note.staffStep) : note.keySigAccidental;
+          const sign = signFor(note.accidental, prior);
+          alterations.set(note.staffStep, note.accidental);
+          if (tpl.level > 2) draft.push({ ...ev, staffStep: note.staffStep, accidental: null, sign });
+          else if (draft[i].isGap) {
+            sb.selectJazzPhraseGap(ex, ex.gapList.findIndex(slot => slot.bar === b && slot.index === i));
+            sb.setJazzPhraseGapPitch(ex, note.staffStep, { sign });
+          }
+        });
+        ex.draftBars[b] = draft;
+      });
+      return { ex, changed };
+    };
+    const midis = bars => plain(bars.map(bar => bar.map(ev => ev.note?.midi ?? null)));
+    const resolve = (ex, bars, draftMode) => sb.resolveMelodyDictationBars(ex.keySignatureId, bars, { clefId: "treble", draftMode });
+    let chromatic = 0;
+    for (const lvl of [2, 3, 4]) {
+      for (const tpl of sb.getJazzPhraseTemplatesForLevel(lvl)) {
+        for (const keyCode of getLex("JAZZ_PHRASES_KEYS")) {
+          const label = `${tpl.id}[${keyCode}]`;
+          const own = enter(tpl, keyCode, (note, sig) => note.accidental !== note.keySigAccidental ? respell(note, sig) : null);
+          const target = midis(resolve(own.ex, own.ex.targetBars, false));
+          assert.deepEqual(midis(resolve(own.ex, own.ex.draftBars, true)), target, `${label}: vorgegebene Töne behalten ihre Höhe`);
+          if (own.changed) {
+            chromatic++;
+            const wanted = own.ex.draftBars.map(bar => bar.map(ev => ev.staffStep));
+            assert.equal(sb.finishJazzPhrase(own.ex, false).status, "correct", `${label}: andere Schreibweise`);
+            assert.deepEqual(plain(own.ex.targetBars.map(bar => bar.map(ev => ev.staffStep))), plain(wanted), `${label}: eigene Schreibweise bleibt`);
+            assert.deepEqual(midis(resolve(own.ex, own.ex.targetBars, false)), target, `${label}: Klang der Lösung`);
+          }
+          const wrong = enter(tpl, keyCode, (note, sig) => note.accidental === note.keySigAccidental ? respell(note, sig) : null);
+          if (wrong.changed) assert.equal(sb.finishJazzPhrase(wrong.ex, false).status, "wrong", `${label}: leitereigener Ton falsch geschrieben`);
+        }
+      }
+    }
+    assert.ok(chromatic >= 40, `zu wenige chromatische Aufgaben: ${chromatic}`);
+  });
+
   t.test("Stufen 3 & 4: Vollständige Noteneingabe, Taktvorzeichen, Undo, Korrektur & identische Swing-Lösung", ctx => {
     for (const lvl of [3, 4]) {
       const { state, ex } = setup(ctx, lvl, 0);

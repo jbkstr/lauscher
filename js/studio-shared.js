@@ -56,17 +56,26 @@ function getStudioBandPrompt(ex) {
 }
 
 /**
- * Frequenzbänder, in denen das jeweilige Instrument der Band-Loops klar hörbare Energie trägt
- * (genutzt in prod-eq-mix Stufe 4: Einzelspur-EQ im Mix).
+ * Frequenzbänder, in denen das Instrument auch mitten in der Band klar hörbar klingt (prod-eq-mix Stufe 4:
+ * Einzelspur-EQ im Mix). Gemessen an den Samples aller Stile und Tonarten: Wo das Instrument hervortritt, ändert
+ * sich das Band im ganzen Mix um mindestens 1,5 dB beim Boost und 0,6 dB beim Cut.
+ * Die Stimme fehlt, sie geht im Mix in fast jedem Band unter.
  */
 const STUDIO_INST_EQ_BANDS = Object.freeze({
-  bass:    Object.freeze(["125", "250", "500", "1000"]),
-  piano:   Object.freeze(["125", "250", "500", "1000", "2000", "4000"]),
+  bass:    Object.freeze(["125", "250", "500"]),
+  piano:   Object.freeze(["500", "1000", "2000"]),
   guitar:  Object.freeze(["250", "500", "1000", "2000", "4000"]),
-  brass:   Object.freeze(["250", "500", "1000", "2000", "4000"]),
-  strings: Object.freeze(["500", "1000", "2000", "4000", "8000"]),
-  voice:   Object.freeze(["250", "500", "1000", "2000", "4000"]),
-  perc:    Object.freeze(["1000", "2000", "4000", "8000"])
+  brass:   Object.freeze(["500", "1000", "2000", "4000"]),
+  strings: Object.freeze(["1000", "2000", "4000", "8000"]),
+  perc:    Object.freeze(["2000", "4000", "8000"])
+});
+
+/** Hier verdecken andere Instrumente des Stils das Band. Es steht zur Wahl, wird aber nie gesucht. */
+const STUDIO_EQ_MASKED_BANDS = Object.freeze({
+  "soul-funk":    Object.freeze({ perc: ["2000"] }),
+  "acoustic-pop": Object.freeze({ perc: ["4000"] }),
+  "jazz-bossa":   Object.freeze({ brass: ["500"] }),
+  "chamber-pop":  Object.freeze({ bass: ["500"], guitar: ["500", "2000"] })
 });
 
 /** Stile mit besonders knackigen Transienten (für Attack-Zeiten in prod-comp). */

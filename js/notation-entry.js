@@ -59,11 +59,12 @@ function notationEntryNote(clef, sig, step, sign) {
   return getNotationNoteFromStaffStep(clef, step, accidental, sig, sign);
 }
 
-function evaluateNotationEntry([start, goal], note) {
+/** anyQuality: Stufe 1 und 2 fragen nur nach der Intervallzahl, E–Gis ist dort genauso eine Terz wie E–G. */
+function evaluateNotationEntry([start, goal], note, anyQuality = false) {
   if (!note) return "empty";
   if (Math.sign(goal.staffStep - start.staffStep) !== Math.sign(note.staffStep - start.staffStep)) return "direction";
   if (note.staffStep !== goal.staffStep) return note.midi === goal.midi ? "enharmonic" : "distance";
-  if (note.midi !== goal.midi) return "accidental";
+  if (note.midi !== goal.midi) return anyQuality ? "correct" : "accidental";
   return note.shownAccidental === goal.shownAccidental ? "correct" : "redundant";
 }
 
@@ -355,10 +356,12 @@ function renderNotationEntryControls(ex, grid) {
 function finishNotationBuild(ex, skip) {
   if (ex !== state.currentExercise || state.exam?.active || ex.entryResult) return;
   if (ex.isTutorialDemo && _exTutorial.phase !== "guided-act") return;
-  const chord = ex.isChordBuilding && !skip ? evaluateChordEntry(ex.targetItem.tones, ex.entrySlots) : null;
+  const target = ex.targetItem;
+  const anyQuality = /^N\d/.test(target.key);
+  const chord = ex.isChordBuilding && !skip ? evaluateChordEntry(target.tones, ex.entrySlots) : null;
   ex.errorNote = chord?.note;
   const result = skip ? "skip" : ex.isMelodyEntry ? evaluateMelodyEntry(ex) : ex.isScaleBuilding ? evaluateScaleEntry(ex)
-    : chord ? chord.result : evaluateNotationEntry(ex.targetItem.tones, ex.entryNote);
+    : chord ? chord.result : evaluateNotationEntry(target.tones, ex.entryNote, anyQuality);
   if (result === "empty") return;
   const correct = result === "correct" || result === "redundant";
   if (!skip && !correct) {
@@ -377,7 +380,12 @@ function finishNotationBuild(ex, skip) {
   stopPlayback();
   ex.entryError = "";
   ex.entryResult = result;
-  if (!ex.entrySlots) ex.entrySign = ex.targetItem.tones[1].shownAccidental;
+  if (anyQuality && result === "correct") {
+    // Die eigene Schreibweise bleibt stehen und klingt auch so.
+    target.tones = [target.tones[0], ex.entryNote];
+    target.playNotes = target.tones.map(n => n.noteName);
+  }
+  if (!ex.entrySlots) ex.entrySign = target.tones[1].shownAccidental;
   ex.notationPanelState = skip ? "" : "is-correct";
   updateNotationEntryQueue(ex);
   renderNotationStaffPanel(ex);
