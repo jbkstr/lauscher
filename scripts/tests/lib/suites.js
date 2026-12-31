@@ -55,7 +55,7 @@ const SUITES = {
   },
   "screen-wake": {
     title: "Bildschirm anlassen beim Nur-Hören",
-    files: ["js/screen-wake.js", "js/playback.js", "js/listening-pause.js"]
+    files: ["js/screen-wake.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/listening-pause.js"]
   },
   "daily-round": {
     title: "Tagesrunde, Hörpausen und Schlussmusik",
@@ -71,7 +71,7 @@ const SUITES = {
   },
   "listening-aid": {
     title: "Hörhilfe für Dur und Moll sowie Quarte und Quinte, Rat nach vielen Fehlern (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
-    files: ["js/listening-aid.js", "js/major-minor-break.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/exercise-stage.js", "js/navigation.js"]
+    files: ["js/listening-aid.js", "js/major-minor-break.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercise-stage.js", "js/navigation.js"]
   },
   "answer-selection": {
     title: "Eigene Antwort-Auswahl (Übungen, gleich häufige Fragen, Grenzen, Wertung, Fenster)",
@@ -87,23 +87,23 @@ const SUITES = {
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
-    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/exam-review.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]
+    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/haptics.js", "js/exam.js", "js/exam-review.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js", "js/audio-voices.js", "js/audio-demos.js", "js/audio-studio.js"]
   },
   "answers": {
     title: "Antwort-Auswertung aller Mechaniken",
-    files: ["js/playback.js", "js/exercises.js", "js/exercise-notation.js", "js/interval-help.js", "js/soundstage.js", "js/intonation.js"]
+    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercises.js", "js/exercise-notation.js", "js/interval-help.js", "js/soundstage.js", "js/intonation.js"]
   },
   "musical-moments": {
     title: "Klingende Antwort und Musik zu „Sitzt jetzt sicher“ (Tonsatz, Ablauf, Stille, Überspringen)",
-    files: ["js/musical-moments.js", "js/musical-moments-harmony.js", "js/musical-moments-melody.js", "js/musical-moments-rhythm.js", "js/musical-moments-mastery.js", "js/stage-moments.js", "js/modulation.js", "js/playback.js", "js/catalogs.js", "js/state.js", "js/practice-mix.js"]
+    files: ["js/musical-moments.js", "js/musical-moments-harmony.js", "js/musical-moments-melody.js", "js/musical-moments-rhythm.js", "js/musical-moments-mastery.js", "js/stage-moments.js", "js/modulation.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/catalogs.js", "js/state.js", "js/practice-mix.js"]
   },
   "phrase-listening": {
     title: "Fehlerhören und musikalische Merkmale",
-    files: ["js/modulation.js", "js/phrase-listening.js", "js/generators.js", "js/playback.js", "js/categories.js"]
+    files: ["js/modulation.js", "js/phrase-listening.js", "js/generators.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/categories.js"]
   },
   "rhythm": {
     title: "Rhythmus-Auswertung",
-    files: ["js/playback.js", "js/rhythm-wheel.js"]
+    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/rhythm-wheel.js"]
   },
   "notation": {
     title: "Notensystem-SVG, Doppelsystem & Notationssymbole",
@@ -127,39 +127,39 @@ const SUITES = {
   },
   "jazz-progressions": {
     title: "Jazzverbindungen, Stimmführung und Eingabe",
-    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
+    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "melody-chords": {
     title: "Welcher Akkord passt? Melodien, passende Akkorde und Begleitung",
-    files: ["js/melody-chords.js", "js/musical-moments-melody.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
+    files: ["js/melody-chords.js", "js/musical-moments-melody.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "aural": {
     title: "Gestuftes Hören, Mittippen und Stimmen nachsingen",
-    files: ["js/aural.js", "js/sing-voice.js", "js/sing-match.js", "js/voice-listening.js", "js/playback.js", "js/learning-paths.js", "js/catalogs.js", "js/categories.js", "audio.js"]
+    files: ["js/aural.js", "js/sing-voice.js", "js/sing-match.js", "js/voice-listening.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/learning-paths.js", "js/catalogs.js", "js/categories.js", "audio.js"]
   },
   "jazz-phrases": {
     title: "Jazzphrasen – Swing-Zeitachse, Vorlagen, Eingabe und Integration",
-    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/jazz-phrases.js", "js/voice-dictation.js", "js/voice-listening.js", "js/notation-melody-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/knowledge-bridge.js", "js/why-sound.js", "audio.js"]
+    files: ["js/jazz-harmony.js", "js/jazz-progressions.js", "js/jazz-phrases.js", "js/voice-dictation.js", "js/voice-listening.js", "js/notation-melody-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/knowledge-bridge.js", "js/why-sound.js", "audio.js"]
   },
   "jazz-voicings": {
     title: "Jazz-Voicings, Akkordtöne und Hörvergleich",
-    files: ["js/jazz-harmony.js", "js/jazz-voicings.js", "js/voice-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "audio.js"]
+    files: ["js/jazz-harmony.js", "js/jazz-voicings.js", "js/voice-dictation.js", "js/notation.js", "js/catalogs.js", "js/categories.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "voice-listening": {
     title: "Stimmen heraushören – 2- und 3-stimmige Auswahlübungen (C4 / Phase 5b)",
-    files: ["js/voice-listening.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/exercises.js", "js/playback.js", "audio.js"]
+    files: ["js/voice-listening.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "notation-two-voice": {
     title: "Zweistimmiges Diktat – festes Raster & freie Dauer (C4 / Phase 5c)",
-    files: ["js/notation-two-voice.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories-notation.js", "js/catalogs.js", "js/exercises.js", "js/playback.js", "audio.js"]
+    files: ["js/notation-two-voice.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories-notation.js", "js/catalogs.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "cadence-dictation": {
     title: "Akkordfolgen-Diktat – Symbole, Stellung & Außenstimmen (C5 / Phase 5d)",
-    files: ["js/cadence-dictation.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories.js", "js/catalogs.js", "js/exercises.js", "js/playback.js", "audio.js"]
+    files: ["js/cadence-dictation.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories.js", "js/catalogs.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "audio.js"]
   },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
-    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js", "js/why-sound.js"]
+    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js", "js/why-sound.js"]
   },
   "note-names": {
     title: "Tonnamen: richtiger Stammton in Intervallen, Akkorden, Leitern, Melodien, Werkzeugen und Rückschau",
@@ -167,7 +167,7 @@ const SUITES = {
   },
   "cadence": {
     title: "Kadenzen: Schlussarten, Umkehrungen & Funktionssymbole",
-    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
+    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
   },
   "exam": {
     title: "Prüfungsmodus",
@@ -324,7 +324,7 @@ const SUITES = {
   },
   "instrument-mix": {
     title: "Klangwahl merken und wechselndes Instrument je Aufgabe",
-    files: ["js/instrument-mix.js", "js/state.js", "js/playback.js", "js/profile.js", "js/catalogs.js", "js/freeplay.js", "audio.js"]
+    files: ["js/instrument-mix.js", "js/state.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/profile.js", "js/catalogs.js", "js/freeplay.js", "audio.js"]
   },
   "tuner": {
     title: "Tuner-DSP & Pitch-Erkennung",
@@ -343,7 +343,7 @@ const SUITES = {
   },
   "tab-ear": {
     title: "Tab nach Gehör – Phrasen, falsche Antworten, Auswertung, Hörpaar und Einbindung",
-    files: ["js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+    files: ["js/tab-ear.js", "js/tab-phrases.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
   "tab-bass": {
     title: "Bass im Tab – Auswahl, vier Saiten, Bassphrasen, Klang, Fehlergedächtnis, Links und Mixe",
@@ -359,19 +359,19 @@ const SUITES = {
   },
   "tab-symbols": {
     title: "Spielzeichen – Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung und Einbindung",
-    files: ["js/tab-symbols.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+    files: ["js/tab-symbols.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
   "tab-chords": {
     title: "Akkorde im Tab – Griffe, genau eine richtige Antwort, Texte ohne Verrat, Auswertung, Hörpaar und Einbindung",
-    files: ["js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+    files: ["js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
   "tab-place": {
     title: "Griffe setzen – Töne, Regel für eigene Griffe, Texte ohne Verrat, Auswertung, Griffbrett-Baustein und Einbindung",
-    files: ["js/tab-place.js", "js/tab-input.js", "js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+    files: ["js/tab-place.js", "js/tab-input.js", "js/tab-chords.js", "js/tablature.js", "js/fretboard.js", "js/catalogs.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
   "tab-dictation": {
     title: "Tab-Diktat – Ausschnitt, gleiche Töne auf anderen Saiten, Eingabe, Texte ohne Verrat, Auswertung, Tab in der Bühne und Einbindung",
-    files: ["js/tab-dictation.js", "js/tab-input.js", "js/tab-phrases.js", "js/tab-chords.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
+    files: ["js/tab-dictation.js", "js/tab-input.js", "js/tab-phrases.js", "js/tab-chords.js", "js/tablature.js", "js/catalogs.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/homework.js", "js/categories.js", "js/categories-notation.js", "js/practice-mix.js", "js/profile.js"]
   },
   "tablature": {
     title: "Tabulatur (Tab-Bild, Vorlesetext, Tab im Griffbrett)",
@@ -395,11 +395,11 @@ const SUITES = {
   },
   "rhythm-tap": {
     title: "Nachklopfen: Einmessen der Tipp-Verzögerung und „Nur anhören“",
-    files: ["js/playback.js"]
+    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js"]
   },
   "listen-only": {
     title: "„Nur hören“, Summ-Pause und Solfège-Schleife",
-    files: ["js/playback.js", "js/exercises.js"]
+    files: ["js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercises.js"]
   },
   "root-choice": {
     title: "Auswahl von Grundton, Tonart und Umfang am Badge",

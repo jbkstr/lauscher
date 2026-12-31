@@ -26,6 +26,10 @@ from js_units import Unit, split_units  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 _SCRIPT_TAG_RE = re.compile(r"<script\b[^>]*>")
 _SRC_RE = re.compile(r'\s(data-lazy-src|src)="([^"?]+)')
+_CALL_RE = re.compile(r"([A-Za-z_$][\w$]*)\s*\(")
+_WORD_RE = re.compile(r"[A-Za-z_$][\w$]*")
+_BODY_RE = re.compile(r"=>\s*\{|\)\s*\{|=>\s*[^,\n]*")
+_REGISTER_RE = re.compile(r"\s*(?:if \(typeof )?register[A-Z]")
 _GENERATED = ("samples/", "i18n/", "knowledge/")
 
 
@@ -43,8 +47,50 @@ def label(unit: Unit) -> str:
     return ", ".join(unit.names) or " ".join(unit.text.split())[:60]
 
 
+def _is_table(unit: Unit) -> bool:
+    """Werte und registerExerciseMode(…) nennen Funktionen nur, andere lose Aufrufe können sie sofort ausführen."""
+    return bool(unit.names) or bool(_REGISTER_RE.match(unit.code))
+
+
+def _code_run_at_load(unit: Unit) -> str:
+    """Code ohne die Rümpfe von Funktionen in Tabellen und Klassen, die beim Laden noch nicht laufen."""
+    if unit.kind == "function" or not _is_table(unit):
+        return unit.code
+    out, i, code = [], 0, unit.code
+    for m in _BODY_RE.finditer(code):
+        if m.start() < i:
+            continue
+        out.append(code[i:m.start()])
+        i = m.end()
+        if m.group().endswith("{"):
+            depth = 1
+            while i < len(code) and depth:
+                depth += {"{": 1, "}": -1}.get(code[i], 0)
+                i += 1
+    return "".join(out) + code[i:]
+
+
+def _uses_at_load(units: list[Unit], names: tuple[str, ...], by_name: dict[str, list[Unit]]) -> bool:
+    """Braucht das Laden dieser Teile einen der Namen? Folgt Aufrufen, bei losen Anweisungen allem Erwähnten."""
+    seen: set[int] = set()
+    queue = list(units)
+    while queue:
+        unit = queue.pop()
+        if id(unit) in seen:
+            continue
+        seen.add(id(unit))
+        code = _code_run_at_load(unit)
+        words = set(_WORD_RE.findall(code))
+        if words.intersection(names):
+            return True
+        follow = words if not _is_table(unit) else _CALL_RE.findall(code)
+        queue += [u for word in follow for u in by_name.get(word, ()) if u.kind == "function"]
+    return False
+
+
 def compare(old: list[Unit], new: list[Unit], old_lazy: dict[str, bool], new_lazy: dict[str, bool]) -> dict:
     """Ordnet gleiche Teile einander zu, bevorzugt in derselben Datei. Übrig bleibt, was sich geändert hat."""
+    old, new = ([u for u in units if u.text.strip() != '"use strict";'] for units in (old, new))
     pool: dict[str, list[Unit]] = defaultdict(list)
     for unit in old:
         pool[unit.text].append(unit)
@@ -82,12 +128,19 @@ def compare(old: list[Unit], new: list[Unit], old_lazy: dict[str, bool], new_laz
     ran_old = {id(a): i for i, a in enumerate(sorted((o for o in old if o.kind != "function"), key=lambda u: (old_pos[u.file], u.line)))}
     sequence = sorted(((a, b) for a, b in pairs + moved if b.kind != "function"), key=lambda p: (new_pos[p[1].file], p[1].line))
     moved_ids = {id(b) for _, b in moved}
-    latest = -1
+    by_name: dict[str, list[Unit]] = defaultdict(list)
+    for unit in new:
+        for name in unit.names:
+            by_name[name].append(unit)
+    earlier: list[tuple[int, Unit]] = []
     for a, b in sequence:
-        if id(b) in moved_ids and ran_old[id(a)] < latest:
+        if id(b) not in moved_ids:
+            earlier.append((ran_old[id(a)], b))
+            continue
+        overtaken = [u for pos, u in earlier if pos > ran_old[id(a)]]
+        # Ein später gesetzter Wert stört nur, wenn ihn inzwischen etwas braucht. Lose Aufrufe immer melden.
+        if overtaken and (not b.names or _uses_at_load(overtaken, b.names, by_name)):
             order.append(f"{b.file}:{b.line} {label(b)} wird später ausgeführt als bisher")
-        elif id(b) not in moved_ids:
-            latest = max(latest, ran_old[id(a)])
     lost = Counter(line for u in old for line in u.comment.split("\n") if line.strip())
     lost -= Counter(line for u in new for line in u.comment.split("\n") if line.strip())
     return {"moved": moved, "changed": changed, "added": added, "removed": removed, "timing": timing,
@@ -138,6 +191,8 @@ def main() -> int:
         print(f"⚠ {label(b)} lädt jetzt {when} ({a.file} → {b.file})")
     for note in result["order"]:
         print(f"⚠ {note}")
+    if result["order"]:
+        print("  Prüfen, ob beim Laden schon jemand diese Werte braucht")
     if result["lost_comments"]:
         print(f"ℹ {len(result['lost_comments'])} Kommentarzeilen zwischen den Teilen fehlen, z. B.: {result['lost_comments'][0].strip()[:90]}")
 

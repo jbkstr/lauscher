@@ -95,6 +95,13 @@ class MovesTest(unittest.TestCase):
         self.assertEqual(len(res["order"]), 1)
         self.assertIn("X wird später ausgeführt", res["order"][0])
 
+    def test_later_value_nobody_needs_yet(self):
+        new = {"a.js": "function g() { return 2; }\n", "b.js": "run(g);\n", "c.js": '"use strict";\nconst X = 1;\n// Hinweis\nfunction f() { return X; }\n'}
+        old = dict(self.OLD, **{"b.js": "run(g);\n"})
+        eager = dict.fromkeys(new, False)
+        res = moves.compare(split(old), split(new), {"a.js": False, "b.js": False}, eager)
+        self.assertEqual((res["order"], res["added"]), ([], []))
+
     def test_reads_script_list(self):
         html = ('<script src="js/a.js?v=1"></script><script type="text/plain" data-lazy-module="b" data-lazy-src="js/b.js"></script>'
                 '<script src="samples/x.js"></script>')
