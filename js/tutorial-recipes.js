@@ -3256,3 +3256,190 @@ TUTORIAL_RECIPES["notation-chord-build"] = {
   },
   scaffold: { anchorText: chordEntryHint, tipText: notationBuildPrompt, ahaText: () => tr("Richtig!", "Correct!") }
 };
+
+// ---------- ERSTE ÜBUNGEN IN ALLTAGSWORTEN ----------
+// Auf den Stufen aus FIRST_STEP_LEVELS (js/first-steps.js) ersetzt eine einzige Karte mit Zeichnungen die drei Schritte
+// der Hör-Brille. Sie zeigt nur, was auf der Stufe wirklich vorkommt. Bei zwei Antworten geht es danach gleich in die
+// Übung, sonst folgt eine kurze Proberunde.
+
+/** Erst wenn der Klang bereit ist: Ein Tipp vor dem Laden bliebe sonst stumm. isCurrent bricht nach einem zweiten Tipp ab. */
+async function playFirstStepSound(play, isCurrent = () => true) {
+  if (await ensureAudioReadyFor({ trackGen: false, guard: isCurrent })) play();
+}
+
+function playFirstStepChord(ex, key) {
+  const rootMidi = ex?.targetItem?.rootMidi ?? 60;
+  const notes = [0, key === "min" ? 3 : 4, 7].map(offset => midiToNote(rootMidi + offset));
+  if (!isChordArpeggioMode(ex?.type)) {
+    audioEngine.playStep(notes, 1.4, null, "cadence");
+    return;
+  }
+  if (ex.type === "chord-arp-down") notes.reverse();
+  notes.forEach((note, i) => {
+    const play = () => audioEngine.playStep([note], i === 2 ? 1 : 0.5, null, "interval");
+    if (i) audioEngine.registerTimer(play, i * 380);
+    else play();
+  });
+}
+
+/** Vier Stufen einer Treppe, die gehörte ist gefüllt */
+function buildFirstStepStairSvg(activeIdx) {
+  const bars = [0, 1, 2, 3].map(i =>
+    `<rect class="${i === activeIdx ? "art-main" : "art-idle"}" x="${4 + i * 10.5}" y="${33 - i * 8}" width="8.5" height="${11 + i * 8}" rx="2"/>`).join("");
+  return `<svg viewBox="0 0 48 48" focusable="false">${bars}</svg>`;
+}
+
+function buildFirstStepStaffSvg(clefId, staffStep) {
+  const lines = [0, 2, 4, 6, 8].map(step => `<path class="${step === NOTATION_CLEFS[clefId].anchorStep ? "art-anchor" : "art-faint"}" d="M2 ${notationStepToY(step)}h110"/>`).join("");
+  const y = notationStepToY(staffStep);
+  return `<svg class="is-staff" viewBox="0 40 114 94" focusable="false">${lines}${getNotationClefGlyphSVG(clefId, 10)}<ellipse class="art-main" cx="84" cy="${y}" rx="8" ry="6" transform="rotate(-18 84 ${y})"/></svg>`;
+}
+
+function buildFirstStepTabSvg(stringCount, isTop) {
+  const gap = 40 / (stringCount - 1);
+  const lines = Array.from({ length: stringCount }, (_, i) => `<path class="art-faint" d="M4 ${(10 + i * gap).toFixed(1)}h88"/>`).join("");
+  const y = isTop ? 10 : 50;
+  return `<svg class="is-staff" viewBox="0 0 96 60" focusable="false">${lines}<path d="M4 ${y}h88"/><circle class="art-main" cx="48" cy="${y}" r="8.5"/><text class="art-text" x="48" y="${y + 4}">0</text></svg>`;
+}
+
+function getFirstStepClef(ex) {
+  return ex?.type === "notation-bass" ? "bass" : "treble";
+}
+
+const FIRST_STEP_RECIPES = {
+  chord: {
+    lens: {
+      title: () => tr("Klingt es hell oder weich?", "Does it sound bright or soft?"),
+      text: ex => (isChordArpeggioMode(ex?.type)
+        ? tr("Du hörst drei Töne nacheinander. Bei Dur klingen sie hell, bei Moll weich.", "You hear three notes, one after another. Major sounds bright, minor sounds soft.")
+        : tr("Du hörst drei Töne gleichzeitig. Bei Dur klingen sie hell, bei Moll weich.", "You hear three notes at once. Major sounds bright, minor sounds soft.")),
+      note: () => tr("Tippe auf beide und vergleiche.", "Tap both and compare."),
+      options: ex => ["maj", "min"].map(key => ({
+        id: key,
+        art: getToneArtSVG(key),
+        title: getLocalizedChordDef(key).short,
+        sub: getFirstStepChordFeel(key),
+        play: () => playFirstStepChord(ex, key)
+      })),
+      startsExercise: true
+    },
+    scaffold: {
+      anchorText: () => tr("Höre beide zum Vergleich.", "Hear both to compare."),
+      compare: ex => ["maj", "min"].map(key => ({ label: getLocalizedChordDef(key).short, play: () => playFirstStepChord(ex, key) }))
+    }
+  },
+
+  solfege: {
+    lens: {
+      title: () => tr("Welchen Ton hörst du?", "Which note do you hear?"),
+      text: () => tr("Do, Re, Mi und Fa steigen an wie eine Treppe. Do ist der unterste Ton.", "Do, Re, Mi and Fa rise like stairs. Do is the lowest note."),
+      note: () => tr("In der Übung hörst du zuerst vier Akkorde, dann einen dieser Töne.", "In the exercise you first hear four chords, then one of these notes."),
+      options: () => [["Do", 60], ["Re", 62], ["Mi", 64], ["Fa", 65]].map(([syllable, midi], i) => ({
+        id: syllable,
+        art: buildFirstStepStairSvg(i),
+        title: getSolfegeDisplayLabel(syllable),
+        play: () => audioEngine.playStep([midiToNote(midi)], 0.95, null, "interval")
+      }))
+    },
+    guided: {
+      listenTitle: () => tr("Hör zu", "Listen"),
+      listenText: () => tr("Erst kommen vier Akkorde, dann der Ton.", "First come four chords, then the note."),
+      actTitle: ex => tf("Das war {lbl}", "That was {lbl}", { lbl: getSolfegeDisplayLabel(ex.targetItem.syllable) }),
+      actText: () => tr("Tippe unten auf die leuchtende Taste.", "Tap the glowing key below."),
+      doneTitle: () => tr("Genau so geht’s", "That’s how it works"),
+      doneText: () => tr("Jetzt bist du dran.", "Now it’s your turn.")
+    },
+    scaffold: {
+      anchorText: () => tr("Klingt der Ton wie Do oder höher?", "Does the note sound like Do, or higher?"),
+      tipText: ex => ({
+        0: tr("Es ist der tiefste der vier Töne.", "It’s the lowest of the four notes."),
+        2: tr("Der Ton liegt eine Stufe über Do.", "The note is one step above Do."),
+        4: tr("Der Ton liegt zwei Stufen über Do.", "The note is two steps above Do.")
+      })[ex?.targetItem?.semitones] || tr("Es ist der höchste der vier Töne.", "It’s the highest of the four notes.")
+    }
+  },
+
+  "notation-keys": {
+    lens: {
+      title: () => tr("Welche Note ist das?", "Which note is this?"),
+      text: ex => (getFirstStepClef(ex) === "bass"
+        ? tr("Die zwei Punkte im Notenschlüssel zeigen dir die Linie für F. Von dort zählst du weiter.", "The two dots of the clef show you the line for F. Count on from there.")
+        : tr("Der Notenschlüssel ringelt sich um die Linie für G. Von dort zählst du weiter.", "The clef curls around the line for G. Count on from there.")),
+      note: () => tr("Je höher die Note steht, desto höher klingt sie.", "The higher the note sits, the higher it sounds."),
+      options: ex => {
+        const clefId = getFirstStepClef(ex);
+        const { anchorStep } = NOTATION_CLEFS[clefId];
+        return [anchorStep, anchorStep + 1].map((step, i) => {
+          const note = getNotationNoteFromStaffStep(clefId, step);
+          return {
+            id: note.letter,
+            art: buildFirstStepStaffSvg(clefId, step),
+            title: note.shortName,
+            sub: i ? tr("im Zwischenraum darüber", "in the space right above") : tr("auf der Linie", "on the line"),
+            play: () => audioEngine.playStep([note.noteName], 0.95, null, "interval")
+          };
+        });
+      }
+    },
+    guided: {
+      skipListen: true,
+      actTitle: ex => tf("Die erste Note ist {lbl}", "The first note is {lbl}", { lbl: ex.targetItem.shortName }),
+      actText: () => tr("Tippe unten auf die leuchtende Taste.", "Tap the glowing key below."),
+      doneTitle: () => tr("Genau so geht’s", "That’s how it works"),
+      doneText: () => tr("Danach rückt die nächste Note nach vorn.", "Then the next note moves up.")
+    },
+    scaffold: {
+      anchorText: ex => (getFirstStepClef(ex) === "bass"
+        ? tr("Zwischen den zwei Punkten liegt F.", "F is between the two dots.")
+        : tr("Der Schlüssel ringelt sich um G.", "The clef curls around G.")),
+      // Laien zählen sonst von oben
+      tipText: ex => {
+        const anchor = getNotationAnchorLine(ex.targetItem);
+        const text = getNotationAnchorText(anchor);
+        return anchor.steps ? `${tr("Zähle die Linien von unten.", "Count the lines from the bottom.")} ${text}` : text;
+      }
+    }
+  },
+
+  "tab-read": {
+    lens: {
+      title: () => tr("Welche Saite ist gemeint?", "Which string is it?"),
+      text: () => (getTabInstrument() === "bass"
+        ? tr("Jede Linie ist eine Saite deines Basses. Die Zahl sagt, in welchem Bund du greifst. Bei 0 greifst du nicht.", "Each line is a string on your bass. The number tells you which fret to press. For 0, you press nothing.")
+        : tr("Jede Linie ist eine Saite deiner Gitarre. Die Zahl sagt, in welchem Bund du greifst. Bei 0 greifst du nicht.", "Each line is a string on your guitar. The number tells you which fret to press. For 0, you press nothing.")),
+      note: () => tr("Oben steht die Saite, die am höchsten klingt.", "The string that sounds highest is at the top."),
+      options: () => {
+        const instrument = getTabInstrument();
+        const names = getTabStringNames(instrument);
+        return [names.length - 1, 0].map(s => ({
+          id: String(s),
+          art: buildFirstStepTabSvg(names.length, s > 0),
+          title: s ? tr("Oberste Linie", "Top line") : tr("Unterste Linie", "Bottom line"),
+          sub: s ? tf("hohe {name}-Saite", "high {name} string", { name: names[s] }) : tf("tiefe {name}-Saite", "low {name} string", { name: names[s] }),
+          play: () => playTab([{ notes: [{ s, f: 0 }] }], { instrument, bpm: 60 })
+        }));
+      }
+    },
+    guided: {
+      mode: "choice",
+      skipListen: true,
+      actTitle: ex => tf("Die erste Zahl steht auf Saite {n}", "The first number is on string {n}", { n: ex.targetItem.short }),
+      actText: () => tr("Tippe unten auf die leuchtende Antwort.", "Tap the glowing answer below."),
+      doneTitle: () => tr("Genau so geht’s", "That’s how it works"),
+      doneText: () => tr("Danach rückt die nächste Zahl nach vorn.", "Then the next number moves up.")
+    }
+  }
+};
+
+/** Rezept für diese Aufgabe: auf den ersten Stufen in Alltagsworten, sonst unverändert */
+function applyFirstStepRecipe(recipe, ex) {
+  const first = isFirstStepExercise(ex) ? FIRST_STEP_RECIPES[recipe?.groupId] : null;
+  if (!first) return recipe;
+  return {
+    ...recipe,
+    isFirstStep: true,
+    lens: first.lens,
+    guided: { ...recipe.guided, ...first.guided },
+    scaffold: { ...recipe.scaffold, ...first.scaffold, ahaText: null }
+  };
+}

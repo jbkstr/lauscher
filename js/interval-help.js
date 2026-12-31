@@ -809,7 +809,8 @@ function syncExerciseHintsSettingsUI() {
 
 function syncExerciseHintsChipUI(ex) {
   const chipBtn = document.getElementById("exerciseHintsChipBtn");
-  const isApplicable = Boolean(ex && isExerciseHintsSupportedType(ex.type) && !state?.exam?.active && !isPathCheckActive());
+  // In „Dur oder Moll?“ stehen hell und weich schon in den Kacheln
+  const isApplicable = Boolean(ex && isExerciseHintsSupportedType(ex.type) && !(isChordQualityMode(ex.type) && isFirstStepExercise(ex)) && !state?.exam?.active && !isPathCheckActive());
   if (!chipBtn) return;
   chipBtn.classList.toggle("hidden", !isApplicable);
   if (isApplicable) {

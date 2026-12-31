@@ -278,9 +278,9 @@ function renderTabReadExercise({ ex }) {
   const [from, to] = getTabReadConfig(ex.level).frets;
   document.getElementById("moduleTitleText").textContent = tr("Tabs lesen", "Reading tabs");
   document.getElementById("targetBarBadge").textContent = tf("Stufe {lvl} • Bund {from}–{to}", "Level {lvl} • Frets {from}–{to}", { lvl: ex.level, from, to });
-  document.getElementById("inputPromptText").textContent = getTabReadConfig(ex.level).asks === "string"
+  document.getElementById("inputPromptText").textContent = getFirstStepText(ex, "prompt") ?? (getTabReadConfig(ex.level).asks === "string"
     ? tr("Saite der ersten Zahl:", "String of the first number:")
-    : tr("Ton der ersten Zahl:", "Note of the first number:");
+    : tr("Ton der ersten Zahl:", "Note of the first number:"));
   renderTabReadPanel(ex);
   bindTabReadKeys();
   prefetchTabInstrumentStem(ex.instrument);

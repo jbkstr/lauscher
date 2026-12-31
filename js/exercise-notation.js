@@ -300,7 +300,7 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   }
   renderInlineNotationKeyPopover();
   if (targetBadgeEl) {
-    targetBadgeEl.textContent = tf("Stufe {lvl} • {tag}", "Level {lvl} • {tag}", {
+    targetBadgeEl.textContent = getFirstStepText(ex, "badge") ?? tf("Stufe {lvl} • {tag}", "Level {lvl} • {tag}", {
       lvl: ex.level || 1,
       tag: ex.isIntervalReading || ex.isNotationEntry ? targetClefName : ex.isChordReading
         ? getNotationChordLevelTag(ex.level)
@@ -327,9 +327,9 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
         ? tr("Beide Systeme links auf deinem Keyboard greifen:", "Play both staves on the left on your keyboard:")
         : tr("Alle Töne links auf der Klaviatur antippen:", "Tap all left notes on the keyboard:");
     } else {
-      inputPromptText.textContent = ex.keySignatureId && ex.keySignatureId !== "none"
+      inputPromptText.textContent = getFirstStepText(ex, "prompt") ?? (ex.keySignatureId && ex.keySignatureId !== "none"
         ? tr("Note links (mit Vorzeichen) wählen:", "Play left note (mind key sig.):")
-        : tr("Note links wählen:", "Play left note:");
+        : tr("Note links wählen:", "Play left note:"));
     }
   }
 }
@@ -892,14 +892,15 @@ async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
   }
 
   const stageSub = tr("RICHTIG GELESEN!", "READ CORRECTLY!");
+  const firstStepNote = getFirstStepText(ex, "solvedMain");
   // Vor dem Weiterrücken: In der Tagesrunde folgt darin schon die nächste Aufgabe oder die Auswertung der Runde
   announceFeedbackLines([stageSub, target.displayName]);
   shiftAndAdvanceNotationQueue(
     ex,
     "correct",
     stageSub,
-    target.displayName,
-    tf("{clef} • {ledger}", "{clef} • {ledger}", {
+    firstStepNote ?? target.displayName,
+    firstStepNote ? getLocalizedNotationClefName(target.clefId) : tf("{clef} • {ledger}", "{clef} • {ledger}", {
       clef: getLocalizedNotationClefName(target.clefId),
       ledger: target.isChord ? `${target.ledgerDesc} • ${target.toneNames}` : target.ledgerDesc
     }),
@@ -1285,9 +1286,10 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
   if (!isListenOnly) {
     triggerCelebrationFeedback(keyBtn || initialGreenEl, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
   }
-  document.getElementById("stageSubtext").textContent = tr("RICHTIG! AUFLÖSUNG ZUR TONIKA", "CORRECT! RESOLVING TO TONIC");
+  const firstStepSolved = getFirstStepText(ex, "solved");
+  document.getElementById("stageSubtext").textContent = firstStepSolved ? tr("RICHTIG!", "CORRECT!") : tr("RICHTIG! AUFLÖSUNG ZUR TONIKA", "CORRECT! RESOLVING TO TONIC");
   document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(target.syllable);
-  document.getElementById("stageFunctionText").textContent = target.label;
+  document.getElementById("stageFunctionText").textContent = firstStepSolved ?? target.label;
   announceStageFeedback();
   if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
     onExerciseSolvedForScaffold(ex, true);

@@ -1541,7 +1541,7 @@ function syncExerciseModuleHeaderControls(ex, flags) {
         : (isCustomIntervalEx
             ? tr("Grundton & Modus wählen", "Choose root & mode")
             : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", nl: "Grondtoon kiezen", da: "Vælg grundtone", no: "Velg grunntone", pl: "Wybierz dźwięk podstawowy", cs: "Zvolit základní tón", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية", sv: "Välj grundton", el: "Επιλογή θεμέλιου", fi: isChordRootEx ? "Valitse pohjasävel" : "Valitse perussävel", pt: isChordRootEx ? "Escolher a fundamental" : "Escolher a tônica", ja: isChordRootEx ? "根音を選ぶ" : "主音を選ぶ", ko: isChordRootEx ? "근음 고르기" : "으뜸음 고르기", hu: isChordRootEx ? "Alaphang választása" : "Tonika választása" }));
-      if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
+      if (!isCustomIntervalEx && !isCustomSolfegeEx && !isFirstStepExercise(ex)) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
     } else {
       badgeEl.removeAttribute("role");
       badgeEl.removeAttribute("tabindex");
@@ -1675,7 +1675,7 @@ function syncExerciseTransportButtons(ex, flags) {
           ? (ex.tonality === "minor" ? tr("Tonika (i)", "Tonic (i)") : tr("Tonika (I)", "Tonic (I)"))
           : (isChordMode(ex.type)
               ? getChordRootLabel("Chord Root")
-              : (ex.type.startsWith("interval") ? tr("Ausgangston", "Starting Note") : tr("Tonika (Do)", "Tonic (Do)")));
+              : (ex.type.startsWith("interval") ? tr("Ausgangston", "Starting Note") : getFirstStepText(ex, "tonic") ?? tr("Tonika (Do)", "Tonic (Do)")));
     }
     if (tonicRefBtn) {
       tonicRefBtn.title = isChordMode(ex.type)
@@ -1838,15 +1838,15 @@ function syncSolfegeExerciseHeader({ ex, flags }) {
       : tr("Danach: Einzelton", "Then: Single Note");
   }
   return {
-    title: tr("Kontext Kadenz", "Context Cadence"),
-    badge,
-    prompt: (
+    title: getFirstStepText(ex, "title") ?? tr("Kontext Kadenz", "Context Cadence"),
+    badge: getFirstStepText(ex, "badge") ?? badge,
+    prompt: getFirstStepText(ex, "prompt") ?? ((
       ((typeof isExerciseHintsActive === "function" && isExerciseHintsActive())
         || (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive()))
       && typeof getPlainExercisePromptText === "function"
     )
       ? getPlainExercisePromptText(ex)
-      : tr("Tippe die gehörte Stufe auf der Klaviatur:", "Tap the heard scale degree on the keyboard:")
+      : tr("Tippe die gehörte Stufe auf der Klaviatur:", "Tap the heard scale degree on the keyboard:"))
   };
 }
 
@@ -2095,13 +2095,13 @@ function syncChordQualityExerciseHeader({ ex }) {
   const isDown = ex.type === "chord-arp-down";
   return {
     barsGridClass: "cols-1",
-    title: (isUp || isDown) ? tr("Akkord-Töne", "Chord Notes") : tr("Akkord-Klang", "Chord Voicing"),
+    title: getFirstStepText(ex, "title") ?? ((isUp || isDown) ? tr("Akkord-Töne", "Chord Notes") : tr("Akkord-Klang", "Chord Voicing")),
     badge: state.exam?.active
       ? (isUp ? tr("Arpeggio ↗", "Arpeggio ↗") : isDown ? tr("Arpeggio ↘", "Arpeggio ↘") : tr("Mehrklang", "Chord"))
       : getChordRootBadgeText(ex),
-    prompt: (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
+    prompt: getFirstStepText(ex, "prompt") ?? ((typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
-      : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?")
+      : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?"))
   };
 }
 
@@ -2300,6 +2300,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
       const isTarget = !isSolfege && (hideAllNonRef
         ? bar.key !== "ref"
         : (hiddenIdx ? hiddenIdx.includes(idx) && !ex.isSolved : idx === ex.targetIndex));
+      const isFirstStepSolfege = isSolfege && isFirstStepExercise(ex);
       const isDroneCard = ex.type === "interval-drone";
       // Intervalle: melodisch „Ton 1 / Ton 2“ statt „Takt“; Einzelklänge (harmonische Intervalle & Akkorde) ohne „Takt 1“-Überschrift
       const isMelodicIntervalCard = ex.type === "interval-melodic" || ex.type === "interval-melodic-down" || ex.type === "sing-interval";
@@ -2331,7 +2332,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
       if (isSingSeqCard) {
         mainText.textContent = ex.isSolved ? bar.symbol : "♪";
       } else {
-        mainText.textContent = isTarget ? (isSingMatch ? ex.singTask.taskMain : (isMidiPlay ? bar.symbol : "?")) : bar.symbol;
+        mainText.textContent = isTarget ? (isSingMatch ? ex.singTask.taskMain : (isMidiPlay ? bar.symbol : "?")) : isFirstStepSolfege ? "♪" : bar.symbol;
         if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Starting Note");
         if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
       }
@@ -2347,7 +2348,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
         ? (isSingMatch ? tr("Sing es!", "Sing it!") : ((isMidiPlay || isIntonation) ? bar.label : isCadence
             ? tr("Gesucht", "Target", { ja: "出題", ko: "문제", hu: "Keresett" })
             : ((isChordQualityMode(ex.type) || ex.type === "chord-type-inversion")
-                ? tr("Akkord ?", "Chord ?")
+                ? getFirstStepText(ex, "target") ?? tr("Akkord ?", "Chord ?")
                 : (ex.type === "chord-inversions"
                     ? tr("Umkehrung ?", "Inversion ?")
                     : (isRhythmMeter
@@ -2361,7 +2362,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
                                     : (isModes
                                         ? (ex.type === "modes-cadence" ? tr("Pendel ?", "Loop ?") : (ex.type === "modes-char" ? tr("Farbe ?", "Color ?") : tr("Modus ?", "Mode ?")))
                                         : tr("Intervall ?", "Interval ?"))))))))))
-        : bar.short);
+        : isFirstStepSolfege ? "" : bar.short);
 
       if (!hideBarTag) card.appendChild(tag);
       card.appendChild(mainText);
@@ -2670,6 +2671,13 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
       l.className = "degree-label";
       l.textContent = item.short;
 
+      const isFirstStepChord = isChordQualityMode(ex.type) && isFirstStepExercise(ex);
+      if (isFirstStepChord) {
+        btn.classList.add("is-first-step");
+        sym.innerHTML = `${getToneArtSVG(choiceKey)}<span>${escapeHtml(item.short)}</span>`;
+        l.textContent = getFirstStepChordFeel(choiceKey);
+      }
+
       btn.appendChild(sym);
       if (item.degreeTag) {
         // Modi: Stufe als eigene Zeile, damit lange Namen die Kachel nicht sprengen
@@ -2699,7 +2707,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
         }
         bar.appendChild(fill);
         btn.appendChild(bar);
-      } else if (typeof isExerciseHintsActive === "function" && isExerciseHintsActive()) {
+      } else if (!isFirstStepChord && typeof isExerciseHintsActive === "function" && isExerciseHintsActive()) {
         if (isChordQualityMode(ex.type) && typeof getChordMoodHint === "function") {
           const moodText = getChordMoodHint(choiceKey);
           if (moodText) {
@@ -3404,7 +3412,7 @@ function renderWrongChoiceFeedbackCard(ex, chosenDef, fallbackKey = "?", showCar
   }
   const chosenLabel = document.getElementById("diagChosenLabel");
   if (chosenLabel) {
-    renderWrongChoicePairLabel(chosenLabel, chosenDef, fallbackKey);
+    renderWrongChoicePairLabel(chosenLabel, isFirstStepExercise(ex) && chosenDef ? { short: chosenDef.short } : chosenDef, fallbackKey);
   }
   // Die gewählte Antwort steht schon im Hörpaar; die Zeile erscheint nur mit Lern-/Abstandshilfe
   const fbText = document.getElementById("feedbackText");
