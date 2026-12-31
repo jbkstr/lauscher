@@ -739,9 +739,7 @@ async function repeatRhythmDictationBeat(slotIdx = null) {
   state.isPlaying = false;
   updatePlayButtonUI(false);
 
-  ex.rhythmSlots.forEach((_, i) => {
-    document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-  });
+  highlightBarCard(ex.rhythmSlots.length, idx);
 
   if (document.getElementById("centralStageCard")) {
     setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
@@ -910,9 +908,7 @@ async function repeatMelodySlotTone(slotIdx = null) {
   state.isPlaying = false;
   updatePlayButtonUI(false);
 
-  slots.forEach((_, i) => {
-    document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-  });
+  highlightBarCard(slots.length, idx);
 
   if (document.getElementById("centralStageCard")) {
     setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
@@ -934,6 +930,13 @@ async function repeatMelodySlotTone(slotIdx = null) {
   const playDurSec = Math.max(0.22, durBeats * beatSec * 0.98);
   const usePulseCue = ex.melodyStyle !== "steady" && (Boolean(state.settings.melodyPulse) || ex.melodyStyle === "dictation");
   const singlePlaybackId = audioEngine.playbackId;
+  const endAfter = (waitMs) => audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId !== singlePlaybackId) return;
+    document.getElementById(`barCard_${idx}`)?.classList.remove("bar-active");
+    if (!slot.solved && !state.melodyCompleted && !state.isPlaying && !state.listenOnly?.active) {
+      showAwaitingAnswerStage(ex);
+    }
+  }, waitMs);
 
   if (usePulseCue) {
     const baseClock = getAudioClockSec() + 0.04;
@@ -952,24 +955,10 @@ async function repeatMelodySlotTone(slotIdx = null) {
       });
     }, Math.max(0, beatMs - 85));
 
-    const totalWaitMs = Math.max(820, Math.round((1 + durBeats) * beatMs + 160));
-    audioEngine.registerTimer(() => {
-      if (audioEngine.playbackId !== singlePlaybackId) return;
-      document.getElementById(`barCard_${idx}`)?.classList.remove("bar-active");
-      if (!slot.solved && !state.melodyCompleted && !state.isPlaying && !state.listenOnly?.active) {
-        showAwaitingAnswerStage(ex);
-      }
-    }, totalWaitMs);
+    endAfter(Math.max(820, Math.round((1 + durBeats) * beatMs + 160)));
   } else {
     audioEngine.playStep([slot.noteName], Math.max(0.32, playDurSec), null, "interval");
-    const waitMs = Math.max(680, Math.round(durBeats * beatMs + 120));
-    audioEngine.registerTimer(() => {
-      if (audioEngine.playbackId !== singlePlaybackId) return;
-      document.getElementById(`barCard_${idx}`)?.classList.remove("bar-active");
-      if (!slot.solved && !state.melodyCompleted && !state.isPlaying && !state.listenOnly?.active) {
-        showAwaitingAnswerStage(ex);
-      }
-    }, waitMs);
+    endAfter(Math.max(680, Math.round(durBeats * beatMs + 120)));
   }
 }
 
@@ -1170,9 +1159,7 @@ async function repeatCadenceTargetChord() {
   updatePlayButtonUI(false);
 
   const totalBars = ex.bars?.length ?? 4;
-  for (let i = 0; i < totalBars; i++) {
-    document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === ex.targetIndex);
-  }
+  highlightBarCard(totalBars, ex.targetIndex);
 
   if (document.getElementById("centralStageCard") && !ex.isSolved) {
     setCentralStageMode("stage-target");
@@ -1266,9 +1253,7 @@ function repeatCadenceEndingPair() {
   const totalMs = playCadenceBarsOnce(pairBars, {
     playbackId: playId,
     onBar: (k) => {
-      for (let i = 0; i < (ex.bars?.length || 4); i++) {
-        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === hidden[k]);
-      }
+      highlightBarCard(ex.bars?.length || 4, hidden[k]);
     }
   });
   audioEngine.registerTimer(() => {
@@ -1571,9 +1556,7 @@ function playRhythmMeterSequence(ctx) {
     for (let bar = 0; bar < 2; bar++) {
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        for (let i = 0; i < 2; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === bar);
-        }
+        highlightBarCard(2, bar);
         setCentralStageMode("stage-target");
         updateStageMascot("question");
         document.getElementById("stageSubtext").textContent = tf("METRUM • TAKT {n}/2", "METER • BAR {n}/2", { n: bar + 1 });
@@ -1697,12 +1680,28 @@ function playRhythmBars(ex, currentId, singleIndex = null) {
     at(start + beats, () => highlight(null));
   }
   at(plan.totalBeats, () => {
-    state.isPlaying = false;
-    updatePlayButtonUI(false);
-    if (isExerciseTutorialRunning()) onExerciseTutorialPlaybackEnded(ex);
-    else if (state.listenOnly?.active) handleListenOnlyPromptEnded(ex);
-    else if (!state.rhythmDictationCompleted) showAwaitingAnswerStage(ex);
+    endPromptPlayback(ex, state.rhythmDictationCompleted);
   });
+}
+
+/** Hebt die Karte des klingenden Takts oder Tons hervor; -1 löscht die Hervorhebung. */
+function highlightBarCard(count, activeIndex) {
+  for (let i = 0; i < count; i++) {
+    document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === activeIndex);
+  }
+}
+
+/** Die Aufgabe ist fertig vorgespielt: weiter mit Tutorial, Nur Hören oder dem Warten auf die Antwort. */
+function endPromptPlayback(ex, isAnswered) {
+  state.isPlaying = false;
+  updatePlayButtonUI(false);
+  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
+    onExerciseTutorialPlaybackEnded(ex);
+  } else if (state.listenOnly?.active) {
+    handleListenOnlyPromptEnded(ex);
+  } else if (!isAnswered) {
+    showAwaitingAnswerStage(ex);
+  }
 }
 
 function playRhythmDictationSequence(ctx) {
@@ -1745,9 +1744,7 @@ function playRhythmDictationSequence(ctx) {
   ex.rhythmSlots.forEach((slot, idx) => {
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      for (let i = 0; i < ex.rhythmSlots.length; i++) {
-        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-      }
+      highlightBarCard(ex.rhythmSlots.length, idx);
       setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
       updateStageMascot(slot.solved ? "listening" : "question");
       document.getElementById("stageSubtext").textContent = tf("RHYTHMUS • SCHLAG {n}/4", "RHYTHM • BEAT {n}/4", { n: idx + 1 });
@@ -1760,19 +1757,8 @@ function playRhythmDictationSequence(ctx) {
 
   audioEngine.registerTimer(() => {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-    for (let i = 0; i < ex.rhythmSlots.length; i++) {
-      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-    }
-    state.isPlaying = false;
-    updatePlayButtonUI(false);
-
-    if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
-      onExerciseTutorialPlaybackEnded(ex);
-    } else if (state.listenOnly?.active) {
-      handleListenOnlyPromptEnded(ex);
-    } else if (!state.rhythmDictationCompleted) {
-      showAwaitingAnswerStage(ex);
-    }
+    highlightBarCard(ex.rhythmSlots.length, -1);
+    endPromptPlayback(ex, state.rhythmDictationCompleted);
   }, 40 + Math.round(2 * barMs + 80));
 
 }
@@ -1899,9 +1885,7 @@ async function playRhythmTapSequence(ctx) {
       if (state.rhythmTapSession?.playbackId === currentId) {
         state.rhythmTapSession.phase = "demo";
       }
-      for (let i = 0; i < beatsPerBar; i++) {
-        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
-      }
+      highlightBarCard(beatsPerBar, b);
       document.getElementById("stageSubtext").textContent = tf("VORSPIEL • SCHLAG {n}/{tot}", "DEMO • BEAT {n}/{tot}", { n: b + 1, tot: beatsPerBar });
       document.getElementById("stageMainText").textContent = ex.tapSlots[b].cell.short;
       document.getElementById("stageFunctionText").textContent = tr("Höre zu und bereite deinen Einsatz vor…", "Listen closely and get ready to tap…");
@@ -1949,9 +1933,7 @@ async function playRhythmTapSequence(ctx) {
     for (let b = 0; b < beatsPerBar; b++) {
       scheduleTapCue(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        for (let i = 0; i < beatsPerBar; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
-        }
+        highlightBarCard(beatsPerBar, b);
       }, 50 + Math.round(playerBarIdx * barMs + b * beatMs));
     }
   }
@@ -1976,9 +1958,7 @@ function playRhythmGrooveSequence(ctx) {
     for (let bar = 0; bar < barCount; bar++) {
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        for (let i = 0; i < barCount; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === bar);
-        }
+        highlightBarCard(barCount, bar);
         if (ex.grooveKind === "offbeat" && bar === 0) {
           setCentralStageMode("stage-playing");
           updateStageMascot("listening");
@@ -2012,6 +1992,17 @@ function playRhythmGrooveSequence(ctx) {
   }
 
   runGrooveLoopCycle();
+}
+
+function showMelodyNoteStage(slot, idx, tot, hint) {
+  setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
+  updateStageMascot(slot.solved ? "listening" : "question");
+  document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
+  // In der Melodie-Übung ist ein Ton als Ganzes gelöst, im Diktat kann die Tonhöhe schon vor dem Rhythmus stimmen
+  document.getElementById("stageMainText").textContent = (slot.pitchSolved || slot.solved) ? getSolfegeDisplayLabel(slot.syllable) : "?";
+  document.getElementById("stageFunctionText").textContent = slot.solved
+    ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
+    : hint;
 }
 
 function playMelodySequence(ctx) {
@@ -2103,38 +2094,19 @@ function playMelodySequence(ctx) {
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
 
-        for (let i = 0; i < slots.length; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-        }
+        highlightBarCard(slots.length, idx);
 
-        setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
-        updateStageMascot(slot.solved ? "listening" : "question");
-        document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
-        document.getElementById("stageMainText").textContent = slot.solved ? getSolfegeDisplayLabel(slot.syllable) : "?";
-        document.getElementById("stageFunctionText").textContent = slot.solved
-          ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-          : (isTempoBpmDisplayEnabled()
-              ? tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm })
-              : tr("Halbe Note • Höre genau hin", "Half note • Listen closely"));
+        showMelodyNoteStage(slot, idx, tot, isTempoBpmDisplayEnabled()
+          ? tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm })
+          : tr("Halbe Note • Höre genau hin", "Half note • Listen closely"));
       }, noteDelayMs);
     });
 
     const melodyEndMs = melodyStartMs + slots.length * halfNoteMs;
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      for (let i = 0; i < slots.length; i++) {
-        document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-      }
-      state.isPlaying = false;
-      updatePlayButtonUI(false);
-
-      if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
-        onExerciseTutorialPlaybackEnded(ex);
-      } else if (state.listenOnly?.active) {
-        handleListenOnlyPromptEnded(ex);
-      } else if (!state.melodyCompleted) {
-        showAwaitingAnswerStage(ex);
-      }
+      highlightBarCard(slots.length, -1);
+      endPromptPlayback(ex, state.melodyCompleted);
     }, melodyEndMs);
 
     return;
@@ -2166,7 +2138,7 @@ function playMelodySequence(ctx) {
       atStage(countInMs, () => markRealExamPass(pass, false));
       atStage(melodyStartMs, () => markRealExamPass(pass, true));
       atStage(melodyStartMs + beats * beatMs, () => {
-        slots.forEach((_, i) => document.getElementById(`barCard_${i}`)?.classList.remove("bar-active"));
+        highlightBarCard(slots.length, -1);
       });
     }
     for (let b = 0; b < beatsPerBar; b++) {
@@ -2223,24 +2195,15 @@ function playMelodySequence(ctx) {
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        for (let i = 0; i < slots.length; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-        }
-        setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
-        updateStageMascot(slot.solved ? "listening" : "question");
-        document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
-        document.getElementById("stageMainText").textContent = (slot.pitchSolved || slot.solved)
-          ? getSolfegeDisplayLabel(slot.syllable)
-          : "?";
-        document.getElementById("stageFunctionText").textContent = slot.solved
-          ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-          : (isTempoBpmDisplayEnabled()
-              ? (isDictation
-                  ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
-                  : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }))
-              : (isDictation
-                  ? tr("Melodiediktat • Höre Tonhöhe & Länge", "Melody Dictation • Hear pitch & length")
-                  : tf("{rhythm} • Höre genau hin", "{rhythm} • Listen closely", { rhythm: rDef.label })));
+        highlightBarCard(slots.length, idx);
+        const hint = isTempoBpmDisplayEnabled()
+          ? (isDictation
+              ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
+              : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }))
+          : (isDictation
+              ? tr("Melodiediktat • Höre Tonhöhe & Länge", "Melody Dictation • Hear pitch & length")
+              : tf("{rhythm} • Höre genau hin", "{rhythm} • Listen closely", { rhythm: rDef.label }));
+        showMelodyNoteStage(slot, idx, tot, hint);
       }, noteDelayMs);
     });
   };
@@ -2249,19 +2212,8 @@ function playMelodySequence(ctx) {
 
   audioEngine.registerTimer(() => {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-    for (let i = 0; i < slots.length; i++) {
-      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-    }
-    state.isPlaying = false;
-    updatePlayButtonUI(false);
-
-    if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
-      onExerciseTutorialPlaybackEnded(ex);
-    } else if (state.listenOnly?.active) {
-      handleListenOnlyPromptEnded(ex);
-    } else if (!state.melodyCompleted) {
-      showAwaitingAnswerStage(ex);
-    }
+    highlightBarCard(slots.length, -1);
+    endPromptPlayback(ex, state.melodyCompleted);
   }, melodyEndMs);
 
 }
@@ -2297,9 +2249,7 @@ function playSolfegeSequence(ctx) {
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
 
-      for (let i = 0; i < totalChords; i++) {
-        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === index);
-      }
+      highlightBarCard(totalChords, index);
 
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
@@ -2327,9 +2277,7 @@ function playSolfegeSequence(ctx) {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
 
     ex.solfegePromptPlayed = true;
-    for (let i = 0; i < totalChords; i++) {
-      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-    }
+    highlightBarCard(totalChords, -1);
 
     setCentralStageMode("stage-target");
     updateStageMascot("question");
@@ -2345,15 +2293,7 @@ function playSolfegeSequence(ctx) {
         if (keepPromptLooping() && !state.solfegeAnswered) {
           scheduleSolfegeTargetLoopTick(ex, currentId, Math.max(0, SOLFEGE_LOOP_INTERVAL_MS - 1150));
         } else {
-          state.isPlaying = false;
-          updatePlayButtonUI(false);
-          if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
-            onExerciseTutorialPlaybackEnded(ex);
-          } else if (state.listenOnly?.active) {
-            handleListenOnlyPromptEnded(ex);
-          } else if (!state.solfegeAnswered) {
-            showAwaitingAnswerStage(ex);
-          }
+          endPromptPlayback(ex, state.solfegeAnswered);
         }
       }, 1150);
     }
@@ -2387,9 +2327,7 @@ function playIntervalMelodicSequence(ctx) {
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
 
-        for (let i = 0; i < ex.bars.length; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === index);
-        }
+        highlightBarCard(ex.bars.length, index);
 
         if (index === ex.targetIndex) {
           setCentralStageMode("stage-target");
@@ -2536,9 +2474,7 @@ function playChordArpeggioSequence(ctx) {
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        for (let i = 0; i < ex.bars.length; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === 0);
-        }
+        highlightBarCard(ex.bars.length, 0);
         setCentralStageMode("stage-target");
         updateStageMascot("question");
         document.getElementById("stageSubtext").textContent = isFirstStepExercise(ex) ? tr("HÖR ZU", "LISTEN") : isTempoBpmDisplayEnabled()
@@ -2622,9 +2558,7 @@ function playHarmonicBarsSequence(ctx) {
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
 
-        for (let i = 0; i < totalBars; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === index);
-        }
+        highlightBarCard(totalBars, index);
 
         if (hiddenIdx && hiddenIdx.includes(index) && !ex.isSolved) {
           setCentralStageMode("stage-target");

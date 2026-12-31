@@ -827,6 +827,13 @@ function beginSingMatchListen(token) {
   renderSingMatchPad();
 }
 
+function getLastVoicedFrameTime() {
+  for (let i = _singMatch.frames.length - 1; i >= 0; i--) {
+    if (_singMatch.frames[i].voiced) return _singMatch.frames[i].t;
+  }
+  return 0;
+}
+
 function onSingMatchFrame(frame) {
   _singMatch.lastFrame = frame;
   const phase = _singMatch.phase;
@@ -851,13 +858,7 @@ function onSingMatchFrame(frame) {
     // Bei Tonfolgen kein vorzeitiger Abbruch beim 1. Ton; kurze Atempausen laufen weiter.
     const runs = extractSungSequenceRuns(_singMatch.frames, { allowImmediateRepeats: Boolean(task.allowImmediateRepeats) });
     if (runs.length) {
-      let lastVoicedT = 0;
-      for (let i = _singMatch.frames.length - 1; i >= 0; i--) {
-        if (_singMatch.frames[i].voiced) {
-          lastVoicedT = _singMatch.frames[i].t;
-          break;
-        }
-      }
+      const lastVoicedT = getLastVoicedFrameTime();
       const solidCount = runs.filter(r => !r.isTransition).length;
       const silenceLimit = solidCount >= task.targetMidis.length ? 1100 : 2000;
       if (lastVoicedT && frame.t - lastVoicedT >= silenceLimit) finishSingMatchListening();
@@ -871,13 +872,7 @@ function onSingMatchFrame(frame) {
     return;
   }
   if (runs.length) {
-    let lastVoicedT = 0;
-    for (let i = _singMatch.frames.length - 1; i >= 0; i--) {
-      if (_singMatch.frames[i].voiced) {
-        lastVoicedT = _singMatch.frames[i].t;
-        break;
-      }
-    }
+    const lastVoicedT = getLastVoicedFrameTime();
     if (lastVoicedT && frame.t - lastVoicedT >= cfg.silenceEndMs) finishSingMatchListening();
   }
 }
@@ -945,68 +940,74 @@ function setSingMatchDemoGuideVisible(visible) {
   drawSingMatchTrace();
 }
 
-function applySingSequenceResult(ex, res) {
+/** Getroffen: Serie, Jubel, Lösungston und Weiterschalten. `showResult` schreibt den Text der Bühne samt Ansage. */
+function applySingHit(ex, echoSec, showResult) {
   const padBtn = document.getElementById("singPadBtn");
-  const fb = typeof formatSingSequenceFeedback === "function"
-    ? formatSingSequenceFeedback(ex, res)
-    : { sub: "", main: "", desc: "", announce: "" };
   const isReplay = Boolean(ex.singReplay);
-
-  if (res.status === "hit") {
-    if (!isReplay) noteSessionReviewAnswer(ex, true);
-    ex.isSolved = true;
-    state.exerciseSolved = true;
-    if (!isReplay && typeof onExerciseSolvedForScaffold === "function") {
-      onExerciseSolvedForScaffold(ex, true);
-    }
-    const streakRes = isReplay
-      ? { count: state.streakState?.count || 0, isMilestone: false }
-      : recordExerciseStreakSuccess(ex);
-    setSingMatchStageMode("stage-playing");
-    updateStageMascot("happy");
-    triggerCelebrationFeedback(padBtn, { isMilestone: streakRes.isMilestone, stageBurst: !padBtn });
-    setSingMatchStageText(fb.sub, fb.main, fb.desc);
-    updateSingSequenceCards(ex, res);
-    if (fb.announce && typeof announceForScreenReader === "function") announceForScreenReader(fb.announce);
-    if (shouldPlayCorrectAnswerAudio() && Number.isFinite(ex.singTask?.targetMidi)) {
-      audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.75, null, "interval");
-    }
-    if (!isReplay && state.settings.singMatchAutoNext) {
-      const playbackId = audioEngine.playbackId;
-      const token = _singMatch.token;
-      _singMatch.autoNextToken = token;
-      audioEngine.registerTimer(() => {
-        if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
-        if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
-        generateExercise();
-        startSingMatchRound({ withPrompt: true });
-      }, holdForStageMoment(SING_MATCH_CONFIG.autoNextDelayMs));
-    }
-    return;
+  if (!isReplay) noteSessionReviewAnswer(ex, true);
+  ex.isSolved = true;
+  state.exerciseSolved = true;
+  if (!isReplay && typeof onExerciseSolvedForScaffold === "function") {
+    onExerciseSolvedForScaffold(ex, true);
   }
-
-  if (res.status === "none") {
-    setSingMatchStageMode("stage-awaiting");
-    updateStageMascot("thinking");
-    setSingMatchStageText(fb.sub, fb.main, fb.desc);
-    if (fb.announce && typeof announceForScreenReader === "function") announceForScreenReader(fb.announce);
-    return;
+  const streakRes = isReplay
+    ? { count: state.streakState?.count || 0, isMilestone: false }
+    : recordExerciseStreakSuccess(ex);
+  setSingMatchStageMode("stage-playing");
+  updateStageMascot("happy");
+  triggerCelebrationFeedback(padBtn, { isMilestone: streakRes.isMilestone, stageBurst: !padBtn });
+  showResult();
+  if (shouldPlayCorrectAnswerAudio() && Number.isFinite(ex.singTask?.targetMidi)) {
+    audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], echoSec, null, "interval");
   }
+  if (!isReplay && state.settings.singMatchAutoNext) {
+    const playbackId = audioEngine.playbackId;
+    const token = _singMatch.token;
+    _singMatch.autoNextToken = token;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
+      if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
+      generateExercise();
+      startSingMatchRound({ withPrompt: true });
+    }, holdForStageMoment(SING_MATCH_CONFIG.autoNextDelayMs));
+  }
+}
 
-  if (!isReplay && !ex.isSolved) {
+/** Daneben: Fehlversuch zählen und das Zielband für den nächsten Versuch zeigen. */
+function applySingMiss(ex) {
+  if (!ex.singReplay && !ex.isSolved) {
     noteSessionReviewAnswer(ex, false);
     recordExerciseWrongAnswer(ex);
   }
   _singMatch.showGuide = true;
   setSingMatchStageMode("stage-wrong");
   updateStageMascot("thinking");
-  setSingMatchStageText(fb.sub, fb.main, fb.desc);
-  updateSingSequenceCards(ex, res);
-  if (fb.announce && typeof announceForScreenReader === "function") announceForScreenReader(fb.announce);
+}
+
+function applySingSequenceResult(ex, res) {
+  const fb = typeof formatSingSequenceFeedback === "function"
+    ? formatSingSequenceFeedback(ex, res)
+    : { sub: "", main: "", desc: "", announce: "" };
+  const showResult = () => {
+    setSingMatchStageText(fb.sub, fb.main, fb.desc);
+    if (res.status !== "none") updateSingSequenceCards(ex, res);
+    if (fb.announce && typeof announceForScreenReader === "function") announceForScreenReader(fb.announce);
+  };
+
+  if (res.status === "hit") {
+    applySingHit(ex, 0.75, showResult);
+    return;
+  }
+  if (res.status === "none") {
+    setSingMatchStageMode("stage-awaiting");
+    updateStageMascot("thinking");
+  } else {
+    applySingMiss(ex);
+  }
+  showResult();
 }
 
 function applySingMatchResult(ex, res) {
-  const padBtn = document.getElementById("singPadBtn");
   const isSeq = isSingSequenceTask(ex?.singTask);
   if (ex?.isTutorialDemo && typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) {
     _singMatch.showGuide = true;
@@ -1028,40 +1029,15 @@ function applySingMatchResult(ex, res) {
     applySingSequenceResult(ex, res);
     return;
   }
-  const isReplay = Boolean(ex.singReplay);
   if (res.status === "hit") {
-    if (!isReplay) noteSessionReviewAnswer(ex, true);
-    ex.isSolved = true;
-    state.exerciseSolved = true;
-    if (!isReplay && typeof onExerciseSolvedForScaffold === "function") {
-      onExerciseSolvedForScaffold(ex, true);
-    }
-    const streakRes = isReplay
-      ? { count: state.streakState?.count || 0, isMilestone: false }
-      : recordExerciseStreakSuccess(ex);
-    setSingMatchStageMode("stage-playing");
-    updateStageMascot("happy");
-    triggerCelebrationFeedback(padBtn, { isMilestone: streakRes.isMilestone, stageBurst: !padBtn });
-    const hint = res.direction === "high"
-      ? tr("Getroffen – ein Hauch zu hoch.", "Got it — a touch sharp.")
-      : (res.direction === "low" ? tr("Getroffen – ein Hauch zu tief.", "Got it — a touch flat.") : tr("Genau in der Mitte.", "Right in the middle."));
-    setSingMatchStageText(getPersonalizedCorrectStageSubtext(tr("GETROFFEN!", "SPOT ON!")), ex.singTask.taskMain, hint);
-    announceForScreenReader(["high", "low"].includes(res.direction) ? hint : `${tr("Getroffen!", "Spot on!")} ${hint}`);
-    revealSingMatchTargetCard(ex);
-    if (shouldPlayCorrectAnswerAudio()) {
-      audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.9, null, "interval");
-    }
-    if (!isReplay && state.settings.singMatchAutoNext) {
-      const playbackId = audioEngine.playbackId;
-      const token = _singMatch.token;
-      _singMatch.autoNextToken = token;
-      audioEngine.registerTimer(() => {
-        if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
-        if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
-        generateExercise();
-        startSingMatchRound({ withPrompt: true });
-      }, holdForStageMoment(SING_MATCH_CONFIG.autoNextDelayMs));
-    }
+    applySingHit(ex, 0.9, () => {
+      const hint = res.direction === "high"
+        ? tr("Getroffen – ein Hauch zu hoch.", "Got it — a touch sharp.")
+        : (res.direction === "low" ? tr("Getroffen – ein Hauch zu tief.", "Got it — a touch flat.") : tr("Genau in der Mitte.", "Right in the middle."));
+      setSingMatchStageText(getPersonalizedCorrectStageSubtext(tr("GETROFFEN!", "SPOT ON!")), ex.singTask.taskMain, hint);
+      announceForScreenReader(["high", "low"].includes(res.direction) ? hint : `${tr("Getroffen!", "Spot on!")} ${hint}`);
+      revealSingMatchTargetCard(ex);
+    });
     return;
   }
 
@@ -1078,13 +1054,7 @@ function applySingMatchResult(ex, res) {
   }
 
   // Daneben
-  if (!isReplay && !ex.isSolved) {
-    noteSessionReviewAnswer(ex, false);
-    recordExerciseWrongAnswer(ex);
-  }
-  _singMatch.showGuide = true;
-  setSingMatchStageMode("stage-wrong");
-  updateStageMascot("thinking");
+  applySingMiss(ex);
   const sungLabel = getSingMatchSungLabel(ex, res);
   const dirText = res.deviation < 0
     ? tr("Das Ziel liegt höher.", "The target is higher.")
@@ -1247,6 +1217,38 @@ function updateSingMatchLevelMeter() {
   }
 }
 
+function drawSingTraceLine(g, x0, x1, y, dash = null) {
+  const dashed = dash && typeof g.setLineDash === "function";
+  if (dashed) g.setLineDash(dash);
+  g.beginPath();
+  g.moveTo(x0, y);
+  g.lineTo(x1, y);
+  g.stroke();
+  if (dashed) g.setLineDash([]);
+}
+
+/** Eigene Stimme als Linie; bei Pausen und Lücken über 140 ms setzt sie neu an. */
+function drawSingVoiceTrace(g, frames, xOf, yOfMidi) {
+  g.lineJoin = "round";
+  g.lineCap = "round";
+  let drawing = false;
+  let prevT = 0;
+  g.beginPath();
+  frames.forEach(f => {
+    if (!f.voiced || !Number.isFinite(f.midi)) {
+      drawing = false;
+      return;
+    }
+    const x = xOf(f.t);
+    const y = yOfMidi(f.midi);
+    if (!drawing || f.t - prevT > 140) g.moveTo(x, y);
+    else g.lineTo(x, y);
+    drawing = true;
+    prevT = f.t;
+  });
+  g.stroke();
+}
+
 function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   const task = ex.singTask;
   const targets = task.targetMidis;
@@ -1271,11 +1273,7 @@ function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   g.strokeStyle = colors.grid;
   g.globalAlpha = 0.5;
   for (let m = Math.ceil(lo); m <= Math.floor(hi); m++) {
-    const y = Math.round(yOf(m)) + 0.5;
-    g.beginPath();
-    g.moveTo(padL, y);
-    g.lineTo(cssW - padR, y);
-    g.stroke();
+    drawSingTraceLine(g, padL, cssW - padR, Math.round(yOf(m)) + 0.5);
   }
   g.globalAlpha = 1;
 
@@ -1285,12 +1283,7 @@ function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   g.textBaseline = "middle";
   g.strokeStyle = colors.ref;
   g.lineWidth = 1.4;
-  if (typeof g.setLineDash === "function") g.setLineDash([4, 4]);
-  g.beginPath();
-  g.moveTo(padL, yOf(ref));
-  g.lineTo(cssW - padR, yOf(ref));
-  g.stroke();
-  if (typeof g.setLineDash === "function") g.setLineDash([]);
+  drawSingTraceLine(g, padL, cssW - padR, yOf(ref), [4, 4]);
   g.fillStyle = colors.ref;
   const refLbl = labels[0].replace(/-?\d+$/, "");
   g.fillText(refLbl, 2, yOf(ref));
@@ -1352,12 +1345,7 @@ function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
 
       g.strokeStyle = isHit ? colors.bandEdge : colors.miss;
       g.lineWidth = isMissing ? 1.2 : 1.6;
-      if (isMissing && typeof g.setLineDash === "function") g.setLineDash([3, 3]);
-      g.beginPath();
-      g.moveTo(seg.x0, yMid);
-      g.lineTo(seg.x0 + segW, yMid);
-      g.stroke();
-      if (isMissing && typeof g.setLineDash === "function") g.setLineDash([]);
+      drawSingTraceLine(g, seg.x0, seg.x0 + segW, yMid, isMissing ? [3, 3] : null);
 
       g.fillStyle = isHit ? colors.bandEdge : colors.miss;
       g.font = "700 9px 'Lauscher Sans', sans-serif";
@@ -1383,26 +1371,8 @@ function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
       }
     }
     g.lineWidth = 2.5;
-    g.lineJoin = "round";
-    g.lineCap = "round";
     g.strokeStyle = (res?.status === "miss") ? colors.miss : colors.line;
-    let drawing = false;
-    let prevT = 0;
-    g.beginPath();
-    frames.forEach(f => {
-      if (!f.voiced || !Number.isFinite(f.midi)) {
-        drawing = false;
-        return;
-      }
-      const clamped = Math.max(lo, Math.min(hi, f.midi + shift));
-      const x = xOf(f.t);
-      const y = yOf(clamped);
-      if (!drawing || f.t - prevT > 140) g.moveTo(x, y);
-      else g.lineTo(x, y);
-      drawing = true;
-      prevT = f.t;
-    });
-    g.stroke();
+    drawSingVoiceTrace(g, frames, xOf, midi => yOf(Math.max(lo, Math.min(hi, midi + shift))));
   }
 }
 
@@ -1447,11 +1417,7 @@ function drawSingMatchTrace() {
   g.strokeStyle = colors.grid;
   g.globalAlpha = 0.55;
   for (let m = Math.ceil(lo); m <= Math.floor(hi); m++) {
-    const y = Math.round(yOf(m)) + 0.5;
-    g.beginPath();
-    g.moveTo(padL, y);
-    g.lineTo(cssW - padR, y);
-    g.stroke();
+    drawSingTraceLine(g, padL, cssW - padR, Math.round(yOf(m)) + 0.5);
   }
   g.globalAlpha = 1;
 
@@ -1468,10 +1434,7 @@ function drawSingMatchTrace() {
     g.globalAlpha = 1;
     g.strokeStyle = colors.bandEdge;
     g.lineWidth = 1.5;
-    g.beginPath();
-    g.moveTo(padL, yOf(target));
-    g.lineTo(cssW - padR, yOf(target));
-    g.stroke();
+    drawSingTraceLine(g, padL, cssW - padR, yOf(target));
     g.fillStyle = colors.bandEdge;
     g.fillText(task.kind === "degree" ? task.taskMain : spellMidiOnLetter(target, task.targetLetter), 2, yOf(target));
   }
@@ -1479,12 +1442,7 @@ function drawSingMatchTrace() {
   // Ausgangston / Tonika als gestrichelte Linie
   g.strokeStyle = colors.ref;
   g.lineWidth = 1.5;
-  if (typeof g.setLineDash === "function") g.setLineDash([4, 4]);
-  g.beginPath();
-  g.moveTo(padL, yOf(ref));
-  g.lineTo(cssW - padR, yOf(ref));
-  g.stroke();
-  if (typeof g.setLineDash === "function") g.setLineDash([]);
+  drawSingTraceLine(g, padL, cssW - padR, yOf(ref), [4, 4]);
   g.fillStyle = colors.ref;
   g.fillText(task.kind === "degree" ? getSolfegeDisplayLabel("Do") : spellMidiOnLetter(ref, task.refLetter), 2, yOf(ref));
 
@@ -1493,27 +1451,11 @@ function drawSingMatchTrace() {
   if (frames.length) {
     const center = (ref + target) / 2;
     g.lineWidth = 2.6;
-    g.lineJoin = "round";
-    g.lineCap = "round";
     g.strokeStyle = _singMatch.result?.status === "miss" ? colors.miss : colors.line;
-    let drawing = false;
-    let prevT = 0;
-    g.beginPath();
-    frames.forEach(f => {
-      if (!f.voiced || !Number.isFinite(f.midi)) {
-        drawing = false;
-        return;
-      }
-      const m = f.midi + 12 * Math.round((center - f.midi) / 12);
-      const clamped = Math.max(lo, Math.min(hi, m));
-      const x = xOf(f.t);
-      const y = yOf(clamped);
-      if (!drawing || f.t - prevT > 140) g.moveTo(x, y);
-      else g.lineTo(x, y);
-      drawing = true;
-      prevT = f.t;
+    drawSingVoiceTrace(g, frames, xOf, midi => {
+      const folded = midi + 12 * Math.round((center - midi) / 12);
+      return yOf(Math.max(lo, Math.min(hi, folded)));
     });
-    g.stroke();
   }
 }
 

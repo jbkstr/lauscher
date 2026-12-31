@@ -946,6 +946,16 @@ function setCentralStageMode(stageStateClass) {
   if (preservedClasses.length) stage.classList.add(...preservedClasses);
 }
 
+/** Rückmeldung auf der Bühne: Zustand, Lauschebär und die drei Textzeilen. Ohne sichtbare Bühne passiert nichts. */
+function showStageFeedback(stageStateClass, mood, sub, main, desc) {
+  if (!document.getElementById("centralStageCard")) return;
+  setCentralStageMode(stageStateClass);
+  updateStageMascot(mood);
+  document.getElementById("stageSubtext").textContent = sub;
+  document.getElementById("stageMainText").textContent = main;
+  document.getElementById("stageFunctionText").textContent = desc;
+}
+
 function resetCentralStage() {
   clearStageMoments();
   if (!document.getElementById("centralStageCard")) return;

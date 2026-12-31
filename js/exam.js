@@ -1016,6 +1016,48 @@ function scheduleExamAutoAdvance(delayMs = 260) {
   }, Math.max(80, delayMs));
 }
 
+/** Blind-Prüfung: Antwort ist notiert, das Ergebnis bleibt bis zur Auswertung offen. */
+function showExamRecordedStage(main, sub = tr("ANTWORT ERFASST", "ANSWER RECORDED")) {
+  showStageFeedback("stage-playing", "listening", sub, main, tr("Weiter zur nächsten Frage…", "Moving to the next question…"));
+}
+
+function showExamVerdict(isCorrect, sub, main, desc) {
+  showStageFeedback(isCorrect ? "stage-playing" : "stage-wrong", isCorrect ? "happy" : "thinking", sub, main, desc);
+}
+
+function showExamPlayedCorrectly(main, desc) {
+  showStageFeedback("stage-correct", "happy", tr("SAUBER GESPIELT!", "NICELY PLAYED!"), `${main} ✓`, desc);
+}
+
+function markExamChoiceRecorded(ex, selectedKey, btnElement) {
+  btnElement?.classList.add("exam-choice-recorded");
+  if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
+    lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
+  }
+}
+
+function clearExamKeyMarks() {
+  document.querySelectorAll("#solfegeKeyboardWrap .piano-white-key, #solfegeKeyboardWrap .piano-black-key").forEach(el => {
+    el.classList.remove("key-wrong", "key-correct");
+  });
+}
+
+function markExamStaffPanel(isCorrect) {
+  const panelEl = document.getElementById("notationStaffPanel");
+  panelEl?.classList.remove("is-wrong", "is-correct");
+  panelEl?.classList.add(isCorrect ? "is-correct" : "is-wrong");
+}
+
+/** Lösungskachel, gewählte Kachel und Notenbild nach der Antwort einfärben. */
+function markExamNotationTiles(targetKey, isCorrect, btnElement) {
+  document.querySelectorAll("#degreeButtonsGrid .degree-btn").forEach(el => {
+    el.classList.remove("btn-wrong", "btn-correct");
+    if (el.dataset.choice === targetKey) el.classList.add("btn-correct");
+  });
+  btnElement?.classList.add(isCorrect ? "btn-correct" : "btn-wrong");
+  markExamStaffPanel(isCorrect);
+}
+
 function recordExamQuestionEntry(entry) {
   const exam = state?.exam;
   if (!exam || !exam.active) return;
@@ -1073,22 +1115,13 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
   });
 
   if (exam.feedbackMode === "blind") {
-    btnElement?.classList.add("exam-choice-recorded");
-    if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
-      lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
-    }
+    markExamChoiceRecorded(ex, selectedKey, btnElement);
     if (ex.type === "prod-soundstage" || (typeof isStudioBandMode === "function" && isStudioBandMode(ex.type))) {
       document.querySelectorAll("#soundstageControlWrap button").forEach(el => {
         el.disabled = true;
       });
     }
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = "✓";
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    showExamRecordedStage("✓");
     scheduleExamAutoAdvance(260);
     return;
   }
@@ -1215,36 +1248,26 @@ function handleExamSolfegeAnswer(ex, clickedKeyDef, keyBtn) {
 
   if (exam.feedbackMode === "blind") {
     keyBtn?.classList.add("key-exam-recorded");
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(clickedKeyDef.syllable);
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    showExamRecordedStage(getSolfegeDisplayLabel(clickedKeyDef.syllable));
     scheduleExamAutoAdvance(260);
     return;
   }
 
-  document.querySelectorAll("#solfegeKeyboardWrap .piano-white-key, #solfegeKeyboardWrap .piano-black-key").forEach(el => {
-    el.classList.remove("key-wrong", "key-correct");
-  });
+  clearExamKeyMarks();
   const targetEl = document.getElementById(`solfegeKey_${target.midi}`);
   if (isCorrect) {
     (targetEl || keyBtn)?.classList.add("key-correct");
-    setCentralStageMode("stage-playing");
-    updateStageMascot("happy");
-    document.getElementById("stageSubtext").textContent = tr("RICHTIG!", "CORRECT!");
   } else {
     keyBtn?.classList.add("key-wrong");
     targetEl?.classList.add("key-correct");
-    setCentralStageMode("stage-wrong");
-    updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
   }
-  document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(target.syllable);
   const pickedTargetLine = getExamPickedTargetLine(getSolfegeDisplayLabel(clickedKeyDef.syllable), getSolfegeDisplayLabel(target.syllable));
-  document.getElementById("stageFunctionText").textContent = pickedTargetLine;
+  showExamVerdict(
+    isCorrect,
+    isCorrect ? tr("RICHTIG!", "CORRECT!") : tr("NOCH NICHT GANZ", "NOT QUITE"),
+    getSolfegeDisplayLabel(target.syllable),
+    pickedTargetLine
+  );
   showExamPostAnswerNextBar(isCorrect ? "" : pickedTargetLine);
 }
 
@@ -1298,44 +1321,30 @@ function handleExamNotationAnswer(ex, clickedKeyDef, keyBtn) {
 
   if (exam.feedbackMode === "blind") {
     keyBtn?.classList.add("key-exam-recorded");
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = chosenDisplay;
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    showExamRecordedStage(chosenDisplay);
     scheduleExamAutoAdvance(260);
     return;
   }
 
-  document.querySelectorAll("#solfegeKeyboardWrap .piano-white-key, #solfegeKeyboardWrap .piano-black-key").forEach(el => {
-    el.classList.remove("key-wrong", "key-correct");
-  });
+  clearExamKeyMarks();
   const targetEl = Array.from(document.querySelectorAll("#solfegeKeyboardWrap [data-pc]"))
     .find(el => parseInt(el.dataset.pc, 10) === target.pc) || null;
-  const panelEl = document.getElementById("notationStaffPanel");
-  panelEl?.classList.remove("is-wrong", "is-correct");
 
   if (isCorrect) {
     (targetEl || keyBtn)?.classList.add("key-correct");
-    panelEl?.classList.add("is-correct");
-    audioEngine.playStep([target.noteName], 0.9, null, "interval");
-    setCentralStageMode("stage-playing");
-    updateStageMascot("happy");
-    document.getElementById("stageSubtext").textContent = tr("RICHTIG GELESEN!", "READ CORRECTLY!");
   } else {
     keyBtn?.classList.add("key-wrong");
     targetEl?.classList.add("key-correct");
-    panelEl?.classList.add("is-wrong");
-    audioEngine.playStep([target.noteName], 0.9, null, "interval");
-    setCentralStageMode("stage-wrong");
-    updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("NICHT GANZ", "NOT QUITE");
   }
-  document.getElementById("stageMainText").textContent = target.displayName;
+  markExamStaffPanel(isCorrect);
+  audioEngine.playStep([target.noteName], 0.9, null, "interval");
   const pickedTargetLine = getExamPickedTargetLine(chosenDisplay, target.displayName);
-  document.getElementById("stageFunctionText").textContent = pickedTargetLine;
+  showExamVerdict(
+    isCorrect,
+    isCorrect ? tr("RICHTIG GELESEN!", "READ CORRECTLY!") : tr("NICHT GANZ", "NOT QUITE"),
+    target.displayName,
+    pickedTargetLine
+  );
   showExamPostAnswerNextBar(isCorrect ? "" : pickedTargetLine);
 }
 
@@ -1387,46 +1396,22 @@ function handleExamNotationTileAnswer(ex, selectedKey, btnElement) {
   });
 
   if (exam.feedbackMode === "blind") {
-    btnElement?.classList.add("exam-choice-recorded");
-    if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
-      lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
-    }
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = chosenDisplay;
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    markExamChoiceRecorded(ex, selectedKey, btnElement);
+    showExamRecordedStage(chosenDisplay);
     scheduleExamAutoAdvance(260);
     return;
   }
 
-  document.querySelectorAll("#degreeButtonsGrid .degree-btn").forEach(el => {
-    el.classList.remove("btn-wrong", "btn-correct");
-    if (el.dataset.choice === target.key) el.classList.add("btn-correct");
-  });
-  const panelEl = document.getElementById("notationStaffPanel");
-  panelEl?.classList.remove("is-wrong", "is-correct");
-
+  markExamNotationTiles(target.key, isCorrect, btnElement);
   if (ex.isIntervalReading) playNotationInterval(target.playNotes, target.melodic);
   else audioEngine.playStep(getNotationPlayNotes(target), 1.15, null, "interval");
-  if (isCorrect) {
-    btnElement?.classList.add("btn-correct");
-    panelEl?.classList.add("is-correct");
-    setCentralStageMode("stage-playing");
-    updateStageMascot("happy");
-    document.getElementById("stageSubtext").textContent = tr("RICHTIG GELESEN!", "READ CORRECTLY!");
-  } else {
-    btnElement?.classList.add("btn-wrong");
-    panelEl?.classList.add("is-wrong");
-    setCentralStageMode("stage-wrong");
-    updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("NICHT GANZ", "NOT QUITE");
-  }
-  document.getElementById("stageMainText").textContent = target.displayName;
   const pickedTargetLine = getExamPickedTargetLine(chosenDisplay, target.displayName);
-  document.getElementById("stageFunctionText").textContent = pickedTargetLine;
+  showExamVerdict(
+    isCorrect,
+    isCorrect ? tr("RICHTIG GELESEN!", "READ CORRECTLY!") : tr("NICHT GANZ", "NOT QUITE"),
+    target.displayName,
+    pickedTargetLine
+  );
   showExamPostAnswerNextBar(isCorrect ? "" : pickedTargetLine);
 }
 
@@ -1472,45 +1457,19 @@ function handleExamNotationSymbolAnswer(ex, selectedKey, btnElement) {
   });
 
   if (exam.feedbackMode === "blind") {
-    btnElement?.classList.add("exam-choice-recorded");
-    if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
-      lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
-    }
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = chosenDisplay;
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    markExamChoiceRecorded(ex, selectedKey, btnElement);
+    showExamRecordedStage(chosenDisplay);
     scheduleExamAutoAdvance(260);
     return;
   }
 
-  document.querySelectorAll("#degreeButtonsGrid .degree-btn").forEach(el => {
-    el.classList.remove("btn-wrong", "btn-correct");
-    if (el.dataset.choice === target.key) el.classList.add("btn-correct");
-  });
-  const panelEl = document.getElementById("notationStaffPanel");
-  panelEl?.classList.remove("is-wrong", "is-correct");
-
-  if (isCorrect) {
-    btnElement?.classList.add("btn-correct");
-    panelEl?.classList.add("is-correct");
-    setCentralStageMode("stage-playing");
-    updateStageMascot("happy");
-    document.getElementById("stageSubtext").textContent = tr("RICHTIG!", "CORRECT!");
-  } else {
-    btnElement?.classList.add("btn-wrong");
-    panelEl?.classList.add("is-wrong");
-    setCentralStageMode("stage-wrong");
-    updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tr("NICHT GANZ", "NOT QUITE");
-  }
-  document.getElementById("stageMainText").textContent = ex.promptKind === "flow-order"
-    ? target.displayName
-    : `${target.termLabel} (${target.abbr})`;
-  document.getElementById("stageFunctionText").textContent = target.explanation || target.shortMeaning || "";
+  markExamNotationTiles(target.key, isCorrect, btnElement);
+  showExamVerdict(
+    isCorrect,
+    isCorrect ? tr("RICHTIG!", "CORRECT!") : tr("NICHT GANZ", "NOT QUITE"),
+    ex.promptKind === "flow-order" ? target.displayName : `${target.termLabel} (${target.abbr})`,
+    target.explanation || target.shortMeaning || ""
+  );
   showExamPostAnswerNextBar(isCorrect ? "" : getExamPickedTargetLine(chosenDisplay, target.displayName));
 }
 
@@ -1548,22 +1507,9 @@ function finalizeExamMelodySlot(ex, idx) {
   });
 
   const keyBtn = slot.examPendingMidi ? document.getElementById(`solfegeKey_${slot.examPendingMidi}`) : null;
-  const card = null; // Melodie steht im Notensystem → unten per renderMelodyStaffPanel neu zeichnen
-  const divCls = slot.barDivider ? " melody-bar-divider" : "";
+  // Die Melodie steht im Notensystem und wird unten per renderMelodyStaffPanel neu gezeichnet
 
   if (exam.feedbackMode === "blind") {
-    if (card) {
-      card.className = `bar-card exam-slot-neutral tile-selected-pulse${divCls}`;
-      const rEl = card.querySelector(".bar-roman");
-      const lEl = card.querySelector(".bar-label");
-      const chipsEl = card.querySelector(".melody-card-chips");
-      if (rEl) rEl.textContent = getSolfegeDisplayLabel(chosenSyl);
-      if (lEl) lEl.textContent = isDictation ? getLocalizedMelodyRhythmValue(chosenRhythm).short : tr("Erfasst", "Recorded");
-      if (chipsEl && isDictation) {
-        const cDef = getLocalizedMelodyRhythmValue(chosenRhythm);
-        chipsEl.innerHTML = `<span class="melody-rhythm-chip">${getMelodyNoteValueSVG(chosenRhythm, 14, 14)}<span>${cDef.short}</span></span>`;
-      }
-    }
     keyBtn?.classList.add("key-exam-recorded");
     const cId = audioEngine.playbackId;
     setTimeout(() => {
@@ -1572,25 +1518,6 @@ function finalizeExamMelodySlot(ex, idx) {
   } else {
     if (slot.examCorrect) slot.solved = true;
     keyBtn?.classList.add(pitchOk ? "key-correct" : "key-wrong");
-    if (card) {
-      card.className = `bar-card ${slot.examCorrect ? "melody-slot-solved" : "bar-target"} tile-selected-pulse${divCls}`;
-      const rEl = card.querySelector(".bar-roman");
-      const lEl = card.querySelector(".bar-label");
-      const chipsEl = card.querySelector(".melody-card-chips");
-      if (rEl) rEl.textContent = pitchOk ? getSolfegeDisplayLabel(slot.syllable) : `${getSolfegeDisplayLabel(chosenSyl)} → ${getSolfegeDisplayLabel(slot.syllable)}`;
-      if (lEl) {
-        lEl.textContent = slot.examCorrect
-          ? `✓ ${slot.germanNote}`
-          : (slot.examSlotScore > 0 ? `~ ${slot.germanNote}` : `✗ ${slot.germanNote}`);
-      }
-      if (chipsEl && isDictation) {
-        const tDef = getLocalizedMelodyRhythmValue(slot.rhythmKey);
-        const cDef = getLocalizedMelodyRhythmValue(chosenRhythm);
-        chipsEl.innerHTML = rhythmOk
-          ? `<span class="melody-rhythm-chip is-partial-ok">${getMelodyNoteValueSVG(slot.rhythmKey, 14, 14)}<span>✓ ${tDef.short}</span></span>`
-          : `<span class="melody-rhythm-chip">${getMelodyNoteValueSVG(slot.rhythmKey, 14, 14)}<span>${cDef.short}→${tDef.short}</span></span>`;
-      }
-    }
   }
 
   if (idx < totalSlots - 1) {
@@ -1670,20 +1597,17 @@ function finalizeExamMelodySlot(ex, idx) {
   });
 
   if (exam.feedbackMode === "blind") {
-    setCentralStageMode("stage-playing");
-    updateStageMascot("listening");
-    document.getElementById("stageSubtext").textContent = tf("{tot} / {tot} ERFASST", "{tot} / {tot} RECORDED", { tot: totalSlots });
-    document.getElementById("stageMainText").textContent = "✓";
-    document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
+    showExamRecordedStage("✓", tf("{tot} / {tot} ERFASST", "{tot} / {tot} RECORDED", { tot: totalSlots }));
     scheduleExamAutoAdvance(280);
     return;
   }
 
-  setCentralStageMode(totalScoreSum >= totalSlots - 0.001 ? "stage-playing" : "stage-wrong");
-  updateStageMascot(totalScoreSum >= totalSlots - 0.001 ? "happy" : "thinking");
-  document.getElementById("stageSubtext").textContent = tf("ERGEBNIS: {hit} / {tot}", "RESULT: {hit} / {tot}", { hit: Number(totalScoreSum.toFixed(1)), tot: totalSlots });
-  document.getElementById("stageMainText").textContent = targetSeqLabel;
-  document.getElementById("stageFunctionText").textContent = tf("Deine Eingabe: {ch}", "Your entry: {ch}", { ch: chosenSeqLabel });
+  showExamVerdict(
+    totalScoreSum >= totalSlots - 0.001,
+    tf("ERGEBNIS: {hit} / {tot}", "RESULT: {hit} / {tot}", { hit: Number(totalScoreSum.toFixed(1)), tot: totalSlots }),
+    targetSeqLabel,
+    tf("Deine Eingabe: {ch}", "Your entry: {ch}", { ch: chosenSeqLabel })
+  );
   showExamPostAnswerNextBar();
 }
 
@@ -1830,20 +1754,17 @@ function handleExamRhythmDictationAnswer(ex, cellKey, btnElement) {
   });
 
   if (exam.feedbackMode === "blind") {
-    setCentralStageMode("stage-playing");
-    updateStageMascot("listening");
-    document.getElementById("stageSubtext").textContent = ex.byBar ? tr("Erfasst", "Recorded") : tr("4 / 4 ERFASST", "4 / 4 RECORDED");
-    document.getElementById("stageMainText").textContent = "✓";
-    document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
+    showExamRecordedStage("✓", ex.byBar ? tr("Erfasst", "Recorded") : tr("4 / 4 ERFASST", "4 / 4 RECORDED"));
     scheduleExamAutoAdvance(280);
     return;
   }
 
-  setCentralStageMode(correctBeats === totalBeats ? "stage-playing" : "stage-wrong");
-  updateStageMascot(correctBeats === totalBeats ? "happy" : "thinking");
-  document.getElementById("stageSubtext").textContent = tf("ERGEBNIS: {hit} / {tot}", "RESULT: {hit} / {tot}", { hit: correctBeats, tot: totalBeats });
-  document.getElementById("stageMainText").textContent = targetStr;
-  document.getElementById("stageFunctionText").textContent = tf("Deine Eingabe: {ch}", "Your entry: {ch}", { ch: chosenStr });
+  showExamVerdict(
+    correctBeats === totalBeats,
+    tf("ERGEBNIS: {hit} / {tot}", "RESULT: {hit} / {tot}", { hit: correctBeats, tot: totalBeats }),
+    targetStr,
+    tf("Deine Eingabe: {ch}", "Your entry: {ch}", { ch: chosenStr })
+  );
   showExamPostAnswerNextBar();
 }
 
@@ -1898,13 +1819,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
         if (l) l.textContent = tr("Erfasst", "Recorded");
       }
     }
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("KLOPFRUNDE ERFASST", "TAP ROUND RECORDED");
-      document.getElementById("stageMainText").textContent = "✓";
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    showExamRecordedStage("✓", tr("KLOPFRUNDE ERFASST", "TAP ROUND RECORDED"));
     const titleEl = document.getElementById("rhythmPadTitle");
     if (titleEl) titleEl.textContent = tr("Runde erfasst ✓", "Round recorded ✓");
     updatePlayButtonUI(false);
@@ -1935,13 +1850,12 @@ function handleExamRhythmTapFinished(ex, session, res) {
     }
   }
 
-  if (document.getElementById("centralStageCard")) {
-    setCentralStageMode(res.passed ? "stage-playing" : "stage-wrong");
-    updateStageMascot(res.passed ? "happy" : "thinking");
-    document.getElementById("stageSubtext").textContent = res.passed ? tr("SAUBER IM TAKT!", "SOLID TIMING!") : tr("NOCH NICHT GANZ", "NOT QUITE");
-    document.getElementById("stageMainText").textContent = `${res.exactCount + res.closeCount}/${totalExpected}`;
-    document.getElementById("stageFunctionText").textContent = tf("Ø {avg} • Extra: {extra}", "Avg {avg} • Extra: {extra}", { avg: avgStr, extra: res.extraCount });
-  }
+  showExamVerdict(
+    res.passed,
+    res.passed ? tr("SAUBER IM TAKT!", "SOLID TIMING!") : tr("NOCH NICHT GANZ", "NOT QUITE"),
+    `${res.exactCount + res.closeCount}/${totalExpected}`,
+    tf("Ø {avg} • Extra: {extra}", "Avg {avg} • Extra: {extra}", { avg: avgStr, extra: res.extraCount })
+  );
   const titleEl = document.getElementById("rhythmPadTitle");
   if (titleEl) titleEl.textContent = tf("Runde beendet ({hit}/{tot})", "Round complete ({hit}/{tot})", { hit: res.exactCount + res.closeCount, tot: totalExpected });
   showExamPostAnswerNextBar();
@@ -1994,13 +1908,7 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
   if (exam.feedbackMode === "blind") {
     const keyEl = document.querySelector(`#solfegeKeyboardWrap [data-midi="${playedMidi}"]`);
     keyEl?.classList.add("key-exam-recorded");
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = playedLbl;
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    showExamRecordedStage(playedLbl);
     scheduleExamAutoAdvance(300);
     return;
   }
@@ -2013,25 +1921,19 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
 
   if (isCorrect) {
     targetKeyEl?.classList.add("key-correct");
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-correct");
-      updateStageMascot("happy");
-      document.getElementById("stageSubtext").textContent = tr("SAUBER GESPIELT!", "NICELY PLAYED!");
-      document.getElementById("stageMainText").textContent = `${task.intervalName} ✓`;
-      document.getElementById("stageFunctionText").textContent = `${rootLbl} → ${targetLbl}`;
-    }
+    showExamPlayedCorrectly(task.intervalName, `${rootLbl} → ${targetLbl}`);
   } else {
     playedKeyEl?.classList.add("key-wrong");
     targetKeyEl?.classList.add("key-correct");
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-wrong");
-      updateStageMascot("thinking");
-      document.getElementById("stageSubtext").textContent = res?.status === "wrong-octave"
+    showStageFeedback(
+      "stage-wrong",
+      "thinking",
+      res?.status === "wrong-octave"
         ? tr("RICHTIGER TON, ANDERE OKTAVE", "RIGHT NOTE, WRONG OCTAVE")
-        : tr("NOCH NICHT GANZ", "NOT QUITE");
-      document.getElementById("stageMainText").textContent = `${playedLbl} (${tr("Ziel", "Target")}: ${targetLbl})`;
-      document.getElementById("stageFunctionText").textContent = `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`;
-    }
+        : tr("NOCH NICHT GANZ", "NOT QUITE"),
+      `${playedLbl} (${tr("Ziel", "Target")}: ${targetLbl})`,
+      `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`
+    );
   }
   showExamPostAnswerNextBar();
 }
@@ -2075,13 +1977,7 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
   if (typeof renderMidiPlayPad === "function") renderMidiPlayPad(ex);
 
   if (exam.feedbackMode === "blind") {
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("ANTWORT ERFASST", "ANSWER RECORDED");
-      document.getElementById("stageMainText").textContent = formatHeld();
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    showExamRecordedStage(formatHeld());
     scheduleExamAutoAdvance(320);
     return;
   }
@@ -2098,24 +1994,20 @@ function handleExamMidiChordAnswer(ex, heldMidis, res) {
     }
   });
 
-  if (document.getElementById("centralStageCard")) {
-    if (isCorrect) {
-      setCentralStageMode("stage-correct");
-      updateStageMascot("happy");
-      document.getElementById("stageSubtext").textContent = tr("SAUBER GESPIELT!", "NICELY PLAYED!");
-      document.getElementById("stageMainText").textContent = `${task.chordLabel} ✓`;
-      document.getElementById("stageFunctionText").textContent = task.toneNamesDisplay;
-    } else {
-      setCentralStageMode("stage-wrong");
-      updateStageMascot("thinking");
-      document.getElementById("stageSubtext").textContent = res?.status === "wrong-bass"
+  if (isCorrect) {
+    showExamPlayedCorrectly(task.chordLabel, task.toneNamesDisplay);
+  } else {
+    showStageFeedback(
+      "stage-wrong",
+      "thinking",
+      res?.status === "wrong-bass"
         ? tr("BASSTON PRÜFEN", "CHECK THE BASS NOTE")
-        : tr("NOCH NICHT GANZ", "NOT QUITE");
-      document.getElementById("stageMainText").textContent = task.chordLabel;
-      document.getElementById("stageFunctionText").textContent = detailNote
+        : tr("NOCH NICHT GANZ", "NOT QUITE"),
+      task.chordLabel,
+      detailNote
         ? `${detailNote} • ${task.toneNamesDisplay}`
-        : `${tr("Töne", "Notes")}: ${task.toneNamesDisplay}`;
-    }
+        : `${tr("Töne", "Notes")}: ${task.toneNamesDisplay}`
+    );
   }
   showExamPostAnswerNextBar();
 }
@@ -2170,34 +2062,21 @@ function handleExamMidiScaleFinished(ex, runRes) {
   if (typeof syncMidiPlayFallbackKeyboardMarks === "function") syncMidiPlayFallbackKeyboardMarks(ex);
 
   if (exam.feedbackMode === "blind") {
-    if (document.getElementById("centralStageCard")) {
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("TONLEITER ERFASST", "SCALE RECORDED");
-      document.getElementById("stageMainText").textContent = task.scaleTitle;
-      document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
-    }
+    showExamRecordedStage(task.scaleTitle, tr("TONLEITER ERFASST", "SCALE RECORDED"));
     scheduleExamAutoAdvance(340);
     return;
   }
 
-  if (document.getElementById("centralStageCard")) {
-    if (status === "correct") {
-      setCentralStageMode("stage-correct");
-      updateStageMascot("happy");
-      document.getElementById("stageSubtext").textContent = tr("SAUBER GESPIELT!", "NICELY PLAYED!");
-      document.getElementById("stageMainText").textContent = `${task.scaleTitle} ✓`;
-      document.getElementById("stageFunctionText").textContent = task.scaleNoteNames.join(" – ");
-    } else {
-      setCentralStageMode("stage-wrong");
-      updateStageMascot("thinking");
-      document.getElementById("stageSubtext").textContent = tf("{ok}/{tot} TÖNE RICHTIG", "{ok}/{tot} NOTES CORRECT", {
-        ok: okCount,
-        tot: total
-      });
-      document.getElementById("stageMainText").textContent = task.scaleTitle;
-      document.getElementById("stageFunctionText").textContent = errorDetail || task.scaleNoteNames.join(" – ");
-    }
+  if (status === "correct") {
+    showExamPlayedCorrectly(task.scaleTitle, task.scaleNoteNames.join(" – "));
+  } else {
+    showStageFeedback(
+      "stage-wrong",
+      "thinking",
+      tf("{ok}/{tot} TÖNE RICHTIG", "{ok}/{tot} NOTES CORRECT", { ok: okCount, tot: total }),
+      task.scaleTitle,
+      errorDetail || task.scaleNoteNames.join(" – ")
+    );
   }
   showExamPostAnswerNextBar();
 }
