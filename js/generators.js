@@ -231,6 +231,34 @@ function getCadencePoolForLevel(level, isMinor = false) {
   return ["I", "IV", "V", "vi"];
 }
 
+/** Kadenz-Aufgabe aus fertiger Stufenfolge. */
+function buildCadenceExercise({ raw, rootMidi, keyCode, isMinor, targetIndex, choices }) {
+  const bars = raw.map(degKey => {
+    const def = getLocalizedDegreeDef(degKey);
+    const n = buildChordNotes(rootMidi, def);
+    return {
+      key: degKey,
+      symbol: def.roman,
+      label: def.label,
+      short: def.short,
+      notes: n.chordNotes,
+      bass: n.bassNote
+    };
+  });
+
+  return {
+    type: "cadence",
+    tonality: isMinor ? "minor" : "major",
+    keyName: getKeyDisplayName(keyCode, isMinor ? "minor" : "major"),
+    targetIndex,
+    targetItem: bars[targetIndex],
+    bars,
+    choices,
+    reviewScope: isMinor ? "cadence-minor" : "cadence",
+    reviewKey: bars[targetIndex].key
+  };
+}
+
 function generateCadenceExercise(rootMidi, tonality = "major") {
   if (Number(state.settings.difficulty) === 5) {
     generateCadenceInversionExercise(rootMidi, tonality);
@@ -308,30 +336,14 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
     }
   }
 
-  const bars = raw.map(degKey => {
-    const def = getLocalizedDegreeDef(degKey);
-    const n = buildChordNotes(rootMidi, def);
-    return {
-      key: degKey,
-      symbol: def.roman,
-      label: def.label,
-      short: def.short,
-      notes: n.chordNotes,
-      bass: n.bassNote
-    };
+  state.currentExercise = buildCadenceExercise({
+    raw,
+    rootMidi,
+    keyCode: state.currentKey,
+    isMinor,
+    targetIndex,
+    choices: isAnswerSelectionDraw() ? targetPool : available
   });
-
-  state.currentExercise = {
-    type: "cadence",
-    tonality: isMinor ? "minor" : "major",
-    keyName: getKeyDisplayName(state.currentKey, isMinor ? "minor" : "major"),
-    targetIndex: targetIndex,
-    targetItem: bars[targetIndex],
-    bars: bars,
-    choices: isAnswerSelectionDraw() ? targetPool : available,
-    reviewScope: reviewScope,
-    reviewKey: bars[targetIndex].key
-  };
 }
 
 /**
@@ -794,34 +806,12 @@ function getExamIntervalPool() {
   return Array.isArray(pool) && pool.length >= 2 ? [...pool] : null;
 }
 
-function generateIntervalExercise(rootMidi, intervalMode) {
-  const lvl = parseInt(state.settings.intervalDifficulty, 10) || 1;
-  const pool = limitAnswerPool(getExamIntervalPool() || getIntervalPoolForLevel(lvl, intervalMode));
-
-  const chosenKey = pickTargetKeyWithSessionReview(intervalMode, pool, getLastTargetKeyForType(intervalMode));
+/** Intervall-Aufgabe aus fester Antwort und festem Ausgangston. Auch die Einführung baut ihr Beispiel damit. */
+function buildIntervalExercise({ intervalMode, pool, chosenKey, effectiveRootMidi, refLetter: chosenRefLetter = null, playHarmonicAfter = false }) {
   const targetDef = getLocalizedIntervalDef(chosenKey);
-
-  const isMelodicUp = intervalMode === "interval-melodic";
   const isMelodicDown = intervalMode === "interval-melodic-down";
-  const isMelodic = isMelodicUp || isMelodicDown;
+  const isMelodic = isMelodicDown || intervalMode === "interval-melodic";
   const isDrone = intervalMode === "interval-drone";
-  const isExplorer = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
-  const playHarmonicAfter = Boolean(isMelodic && state.settings.intervalMelodicThenHarmonic && !isExplorer);
-
-  let effectiveRootMidi = rootMidi;
-  if (isMelodic) effectiveRootMidi = pickMelodicRootMidi(isMelodicDown, getMelodicRootMidis(isMelodicDown, getMelodicTaskRootStage(lvl)));
-  else if (isDrone) effectiveRootMidi = pickMelodicRootMidi(false);
-  let refLetter = null;
-  if (lvl === 10 && (!state.exam?.active || state.exam?.useCustomIntervalRoot)) {
-    const customRoot = String(state.settings.intervalCustomRoot ?? "random");
-    if (/^(?:[0-9]|1[01])$/.test(customRoot)) {
-      const baseMidi = MODES_ROOT_MIDI_BY_PC[Number(customRoot)] || 60;
-      effectiveRootMidi = isMelodicDown && baseMidi < 64 ? baseMidi + 12 : baseMidi;
-      refLetter = getIntervalCustomRootLetter(Number(customRoot)); // selbst gewählt: heißt wie in der Auswahl
-    } else if (!isMelodic && !isDrone) {
-      effectiveRootMidi = MODES_ROOT_MIDI_BY_PC[Math.floor(Math.random() * 12)];
-    }
-  }
   const directionSign = isMelodicDown ? -1 : 1;
   const targetMidi = effectiveRootMidi + directionSign * targetDef.semitones;
 
@@ -830,7 +820,7 @@ function generateIntervalExercise(rootMidi, intervalMode) {
   const padLowNoteName = midiToNote(effectiveRootMidi - 12);
   const padNotes = [padLowNoteName, refNoteName];
 
-  refLetter ??= pickIntervalRootLetter(effectiveRootMidi, pool, directionSign);
+  const refLetter = chosenRefLetter ?? pickIntervalRootLetter(effectiveRootMidi, pool, directionSign);
   const targetLetter = getIntervalTargetLetter(chosenKey, effectiveRootMidi, refLetter, directionSign);
   const refDisplayNote = spellMidiOnLetter(effectiveRootMidi, refLetter, true);
   const targetDisplayNote = spellMidiOnLetter(targetMidi, targetLetter, true);
@@ -883,7 +873,7 @@ function generateIntervalExercise(rootMidi, intervalMode) {
     targetIdx = 0;
   }
 
-  state.currentExercise = {
+  return {
     type: intervalMode,
     effectiveRootMidi: effectiveRootMidi,
     targetMidi: targetMidi,
@@ -912,6 +902,34 @@ function generateIntervalExercise(rootMidi, intervalMode) {
     reviewScope: intervalMode,
     reviewKey: chosenKey
   };
+}
+
+function generateIntervalExercise(rootMidi, intervalMode) {
+  const lvl = parseInt(state.settings.intervalDifficulty, 10) || 1;
+  const pool = limitAnswerPool(getExamIntervalPool() || getIntervalPoolForLevel(lvl, intervalMode));
+
+  const chosenKey = pickTargetKeyWithSessionReview(intervalMode, pool, getLastTargetKeyForType(intervalMode));
+  const isMelodicDown = intervalMode === "interval-melodic-down";
+  const isMelodic = isMelodicDown || intervalMode === "interval-melodic";
+  const isDrone = intervalMode === "interval-drone";
+  const isExplorer = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
+  const playHarmonicAfter = Boolean(isMelodic && state.settings.intervalMelodicThenHarmonic && !isExplorer);
+
+  let effectiveRootMidi = rootMidi;
+  if (isMelodic) effectiveRootMidi = pickMelodicRootMidi(isMelodicDown, getMelodicRootMidis(isMelodicDown, getMelodicTaskRootStage(lvl)));
+  else if (isDrone) effectiveRootMidi = pickMelodicRootMidi(false);
+  let refLetter = null;
+  if (lvl === 10 && (!state.exam?.active || state.exam?.useCustomIntervalRoot)) {
+    const customRoot = String(state.settings.intervalCustomRoot ?? "random");
+    if (/^(?:[0-9]|1[01])$/.test(customRoot)) {
+      const baseMidi = MODES_ROOT_MIDI_BY_PC[Number(customRoot)] || 60;
+      effectiveRootMidi = isMelodicDown && baseMidi < 64 ? baseMidi + 12 : baseMidi;
+      refLetter = getIntervalCustomRootLetter(Number(customRoot)); // selbst gewählt: heißt wie in der Auswahl
+    } else if (!isMelodic && !isDrone) {
+      effectiveRootMidi = MODES_ROOT_MIDI_BY_PC[Math.floor(Math.random() * 12)];
+    }
+  }
+  state.currentExercise = buildIntervalExercise({ intervalMode, pool, chosenKey, effectiveRootMidi, refLetter, playHarmonicAfter });
 }
 
 // ---------- „… treffen“: Aufgaben zum Nachsingen (Auswertung per Mikrofon in js/sing-match.js) ----------
@@ -1369,94 +1387,74 @@ function generateSingDegreeExercise() {
   };
 }
 
-function generateChordExercise(rootMidi, chordMode = "interval-chords") {
-  const lvl = state.settings.chordDifficulty || 1;
-  const pool = limitAnswerPool(CHORD_LEVEL_POOLS[lvl] || CHORD_LEVEL_POOLS[1]);
-  const chosenKey = pickTargetKeyWithSessionReview(chordMode, pool, getLastTargetKeyForType(chordMode));
+/** Akkord-Aufgabe (Klang oder Arpeggio) aus fester Antwort. */
+function buildChordExercise({ chordMode, pool, chosenKey, chordLevel, rootMidi, rootKey }) {
   const targetDef = getLocalizedChordDef(chosenKey);
   // Stufe 5: vierstimmig in enger Lage (Dreiklänge mit Grundton-Verdopplung), sonst wie bisher
-  const voicing = getChordQualityVoicing(chosenKey, lvl);
-
+  const voicing = getChordQualityVoicing(chosenKey, chordLevel);
   const chordNotes = voicing.offsets.map(s => midiToNote(rootMidi + s));
   const refNoteName = midiToNote(rootMidi);
-  const notesDisplay = formatChordGermanNotes(rootMidi, voicing.offsets, state.currentKey, voicing.degrees);
-  const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(state.currentKey)).replace(/[0-9]/g, "");
+  const notesDisplay = formatChordGermanNotes(rootMidi, voicing.offsets, rootKey, voicing.degrees);
 
-  const bars = [
-    {
-      symbol: notesDisplay,
-      label: targetDef.label,
-      short: targetDef.short,
-      notes: chordNotes,
-      bass: null,
-      key: chosenKey
-    }
-  ];
-
-  state.currentExercise = {
+  return {
     type: chordMode,
     offsets: voicing.offsets,
     toneDegrees: voicing.degrees,
-    chordLevel: lvl,
-    rootKey: state.currentKey,
-    keyName: `${getChordRootLabel()} ${rootDisplay}`,
+    chordLevel,
+    rootKey,
+    keyName: getChordExerciseKeyName(rootMidi, rootKey),
     targetIndex: 0,
     targetItem: {
       ...targetDef,
       key: chosenKey,
-      rootMidi: rootMidi,
+      rootMidi,
       refNote: refNoteName,
       targetNote: chordNotes[1] || refNoteName,
       displayMain: notesDisplay,
       notes: chordNotes
     },
-    bars: bars,
+    bars: [{ symbol: notesDisplay, label: targetDef.label, short: targetDef.short, notes: chordNotes, bass: null, key: chosenKey }],
     choices: pool,
     reviewScope: chordMode,
     reviewKey: chosenKey
   };
 }
 
-function generateChordInversionExercise(rootMidi) {
-  const lvl = state.settings.chordInversionDifficulty || 1;
-  const cfg = CHORD_INVERSION_LEVELS[lvl] || CHORD_INVERSION_LEVELS[1];
-  const chordKey = cfg.chordKeys[Math.floor(Math.random() * cfg.chordKeys.length)];
-  const choices = limitAnswerPool(cfg.choices);
-  const chosenInvKey = pickTargetKeyWithSessionReview("chord-inversions", choices, getLastTargetKeyForType("chord-inversions"));
-  const invDef = getLocalizedChordInversionDef(chosenInvKey);
+function getChordExerciseKeyName(rootMidi, rootKey) {
+  return `${getChordRootLabel()} ${midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "")}`;
+}
+
+function generateChordExercise(rootMidi, chordMode = "interval-chords") {
+  const chordLevel = state.settings.chordDifficulty || 1;
+  const pool = limitAnswerPool(CHORD_LEVEL_POOLS[chordLevel] || CHORD_LEVEL_POOLS[1]);
+  const chosenKey = pickTargetKeyWithSessionReview(chordMode, pool, getLastTargetKeyForType(chordMode));
+  state.currentExercise = buildChordExercise({ chordMode, pool, chosenKey, chordLevel, rootMidi, rootKey: state.currentKey });
+}
+
+/** Umkehrungs-Aufgabe aus festem Akkord und fester Stellung. */
+function buildChordInversionExercise({ level, choices, chosenKey, chordKey, rootMidi, rootKey }) {
+  const invDef = getLocalizedChordInversionDef(chosenKey);
   const chordDef = getLocalizedChordDef(chordKey);
   // Stufen 5/6: vierstimmig in enger bzw. weiter Lage, sonst dreistimmig eng wie bisher
-  const spacing = cfg.voicing || "triad";
-  const invData = buildChordVoicingForSpacing(rootMidi, chordKey, invDef.stepIndex, spacing, state.currentKey);
-  const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(state.currentKey)).replace(/[0-9]/g, "");
+  const spacing = (CHORD_INVERSION_LEVELS[level] || CHORD_INVERSION_LEVELS[1]).voicing || "triad";
+  const invData = buildChordVoicingForSpacing(rootMidi, chordKey, invDef.stepIndex, spacing, rootKey);
   const solvedShort = `${invData.slashTitle} • ${invDef.short}`;
   const fullLabel = `${invDef.label} • ${invData.slashTitle} (${chordDef.short})`;
 
-  const bars = [
-    {
-      symbol: invData.noteDisplay,
-      label: fullLabel,
-      short: solvedShort,
-      notes: invData.notes,
-      bass: null,
-      key: chosenInvKey
-    }
-  ];
-
-  state.currentExercise = {
+  return {
     type: "chord-inversions",
-    chordKey: chordKey,
-    inversionLevel: lvl,
+    chordKey,
+    inversionLevel: level,
     voicing: spacing,
-    rootKey: state.currentKey,
-    keyName: `${getChordRootLabel()} ${rootDisplay}`,
+    rootKey,
+    keyName: getChordExerciseKeyName(rootMidi, rootKey),
     targetIndex: 0,
     targetItem: {
       ...invDef,
       label: fullLabel,
-      key: chosenInvKey,
-      chordKey: chordKey,
-      rootMidi: rootMidi,
+      key: chosenKey,
+      chordKey,
+      rootMidi,
       bassMidi: invData.bassMidi,
       bassNote: invData.bassNote,
       refNote: midiToNote(rootMidi),
@@ -1466,11 +1464,20 @@ function generateChordInversionExercise(rootMidi) {
       midis: invData.midis,
       toneDegrees: invData.degrees
     },
-    bars: bars,
+    bars: [{ symbol: invData.noteDisplay, label: fullLabel, short: solvedShort, notes: invData.notes, bass: null, key: chosenKey }],
     choices,
     reviewScope: "chord-inversions",
-    reviewKey: chosenInvKey
+    reviewKey: chosenKey
   };
+}
+
+function generateChordInversionExercise(rootMidi) {
+  const level = state.settings.chordInversionDifficulty || 1;
+  const cfg = CHORD_INVERSION_LEVELS[level] || CHORD_INVERSION_LEVELS[1];
+  const chordKey = cfg.chordKeys[Math.floor(Math.random() * cfg.chordKeys.length)];
+  const choices = limitAnswerPool(cfg.choices);
+  const chosenKey = pickTargetKeyWithSessionReview("chord-inversions", choices, getLastTargetKeyForType("chord-inversions"));
+  state.currentExercise = buildChordInversionExercise({ level, choices, chosenKey, chordKey, rootMidi, rootKey: state.currentKey });
 }
 
 /** Lokalisierte Texte einer „Typ + Stellung“-Aufgabe (auch für den Sprachwechsel). */
@@ -1488,29 +1495,20 @@ function buildChordTypeInversionTexts(key, rootMidi, rootKey, midis, bassMidi, d
   };
 }
 
-/**
- * „Akkordtyp + Stellung“: Gefragt sind beide Merkmale zugleich (z. B. „Moll, 1. Umkehrung“).
- * Der Antwortschlüssel verbindet beide Teile („min|inv1“), damit Sitzungs-Gedächtnis, Schwächen-
- * Gewichte, Verwechslungen und Prüfungs-Rückschau unverändert mit einem Schlüssel arbeiten.
- */
-function generateChordTypeInversionExercise(rootMidi) {
-  const lvl = getExerciseModeCurrentLevel("chord-type-inversion");
-  const cfg = CHORD_TYPE_INVERSION_LEVELS[lvl] || CHORD_TYPE_INVERSION_LEVELS[1];
-  const chosenKey = pickTargetKeyWithSessionReview("chord-type-inversion", [...cfg.choices], getLastTargetKeyForType("chord-type-inversion"));
+/** Aufgabe „Akkordtyp + Stellung“ aus fester Antwort. */
+function buildChordTypeInversionExercise({ level, choices, chosenKey, spacing, rootMidi, rootKey }) {
+  const cfg = CHORD_TYPE_INVERSION_LEVELS[level] || CHORD_TYPE_INVERSION_LEVELS[1];
   const parsed = parseChordTypeInversionKey(chosenKey) || parseChordTypeInversionKey(cfg.choices[0]);
-  const spacing = cfg.voicings[Math.floor(Math.random() * cfg.voicings.length)] || "triad";
-  const voicing = buildChordVoicingForSpacing(rootMidi, parsed.chordKey, parsed.stepIndex, spacing, state.currentKey);
-  const texts = buildChordTypeInversionTexts(chosenKey, rootMidi, state.currentKey, voicing.midis, voicing.bassMidi, voicing.degrees);
-  const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(state.currentKey)).replace(/[0-9]/g, "");
-
-  state.currentExercise = {
+  const voicing = buildChordVoicingForSpacing(rootMidi, parsed.chordKey, parsed.stepIndex, spacing, rootKey);
+  const texts = buildChordTypeInversionTexts(chosenKey, rootMidi, rootKey, voicing.midis, voicing.bassMidi, voicing.degrees);
+  return {
     type: "chord-type-inversion",
-    level: lvl,
+    level,
     chordKey: parsed.chordKey,
     inversionStep: parsed.stepIndex,
     voicing: voicing.spacing || spacing,
-    rootKey: state.currentKey,
-    keyName: `${getChordRootLabel()} ${rootDisplay}`,
+    rootKey,
+    keyName: getChordExerciseKeyName(rootMidi, rootKey),
     targetIndex: 0,
     targetItem: {
       ...texts.item,
@@ -1527,17 +1525,8 @@ function generateChordTypeInversionExercise(rootMidi) {
       midis: voicing.midis,
       toneDegrees: voicing.degrees
     },
-    bars: [
-      {
-        symbol: texts.noteDisplay,
-        label: texts.fullLabel,
-        short: texts.solvedShort,
-        notes: voicing.notes,
-        bass: null,
-        key: chosenKey
-      }
-    ],
-    choices: [...cfg.choices],
+    bars: [{ symbol: texts.noteDisplay, label: texts.fullLabel, short: texts.solvedShort, notes: voicing.notes, bass: null, key: chosenKey }],
+    choices,
     typeChoices: [...cfg.chordKeys],
     inversionChoices: [...cfg.inversionKeys],
     reviewScope: "chord-type-inversion",
@@ -1545,28 +1534,40 @@ function generateChordTypeInversionExercise(rootMidi) {
   };
 }
 
-function generateRhythmMeterExercise() {
-  const lvl = state.settings.rhythmMeterDifficulty || 1;
-  const pool = limitAnswerPool(RHYTHM_METER_LEVELS[lvl] || RHYTHM_METER_LEVELS[1]);
-  const chosenKey = pickTargetKeyWithSessionReview("rhythm-meter", pool, getLastTargetKeyForType("rhythm-meter"));
+/**
+ * „Akkordtyp + Stellung“: Gefragt sind beide Merkmale zugleich (z. B. „Moll, 1. Umkehrung“).
+ * Der Antwortschlüssel verbindet beide Teile („min|inv1“), damit Sitzungs-Gedächtnis, Schwächen-
+ * Gewichte, Verwechslungen und Prüfungs-Rückschau unverändert mit einem Schlüssel arbeiten.
+ */
+function generateChordTypeInversionExercise(rootMidi) {
+  const level = getExerciseModeCurrentLevel("chord-type-inversion");
+  const cfg = CHORD_TYPE_INVERSION_LEVELS[level] || CHORD_TYPE_INVERSION_LEVELS[1];
+  const chosenKey = pickTargetKeyWithSessionReview("chord-type-inversion", [...cfg.choices], getLastTargetKeyForType("chord-type-inversion"));
+  const spacing = cfg.voicings[Math.floor(Math.random() * cfg.voicings.length)] || "triad";
+  state.currentExercise = buildChordTypeInversionExercise({ level, choices: [...cfg.choices], chosenKey, spacing, rootMidi, rootKey: state.currentKey });
+}
+
+function buildRhythmMeterExercise({ level, pool, chosenKey }) {
   const targetDef = getLocalizedRhythmMeter(chosenKey) || getLocalizedRhythmMeter("4/4");
-
-  const bars = [
-    { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey },
-    { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey }
-  ];
-
-  state.currentExercise = {
+  const bar = { symbol: targetDef.symbol, short: targetDef.short, label: targetDef.label, key: chosenKey };
+  return {
     type: "rhythm-meter",
-    level: lvl,
+    level,
     keyName: tr("Metrum", "Meter"),
     targetIndex: 0,
     targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
-    bars: bars,
+    bars: [bar, { ...bar }],
     choices: pool,
     reviewScope: "rhythm-meter",
     reviewKey: chosenKey
   };
+}
+
+function generateRhythmMeterExercise() {
+  const level = state.settings.rhythmMeterDifficulty || 1;
+  const pool = limitAnswerPool(RHYTHM_METER_LEVELS[level] || RHYTHM_METER_LEVELS[1]);
+  const chosenKey = pickTargetKeyWithSessionReview("rhythm-meter", pool, getLastTargetKeyForType("rhythm-meter"));
+  state.currentExercise = buildRhythmMeterExercise({ level, pool, chosenKey });
 }
 
 // Produktion: wie bei den Modi nie zweimal dasselbe Band hintereinander, verwechselte Bänder kommen gezielt wieder
@@ -1578,17 +1579,12 @@ function pickProdChoiceWithSessionReview(exType, choices) {
   return reviewKey ?? (pickWeightedReviewItem(exType, freeCandidates) || choices[0]);
 }
 
-function generateProdToneExercise() {
-  const lvl = state.settings.prodToneDifficulty || 1;
-  const cfg = PROD_TONE_LEVELS[lvl] || PROD_TONE_LEVELS[1];
-  const choices = limitAnswerPool(cfg.choices);
-  const chosenKey = pickProdChoiceWithSessionReview("prod-tone", choices);
+function buildProdToneExercise({ level, choices, chosenKey }) {
   const targetDef = getLocalizedProdFreq(chosenKey) || getLocalizedProdFreq("1000");
-
-  state.currentExercise = {
+  return {
     type: "prod-tone",
-    level: lvl,
-    levelLabel: getLocalizedProdLevelLabel("tone", lvl),
+    level,
+    levelLabel: getLocalizedProdLevelLabel("tone", level),
     keyName: tr("Sinuston", "Sine Wave"),
     targetIndex: 0,
     targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.symbol },
@@ -1601,22 +1597,25 @@ function generateProdToneExercise() {
   };
 }
 
+function generateProdToneExercise() {
+  const level = state.settings.prodToneDifficulty || 1;
+  const choices = limitAnswerPool((PROD_TONE_LEVELS[level] || PROD_TONE_LEVELS[1]).choices);
+  const chosenKey = pickProdChoiceWithSessionReview("prod-tone", choices);
+  state.currentExercise = buildProdToneExercise({ level, choices, chosenKey });
+}
+
 function formatEqParamsLabel(boostDb, q) {
   const commaLabel = `+${String(boostDb).replace(".", ",")} dB • Q ${String(q).replace(".", ",")}`;
   return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, da: commaLabel, no: commaLabel, pl: commaLabel, cs: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}`, sv: `+${boostDb} dB • Q ${q}`, el: commaLabel, fi: commaLabel, pt: commaLabel, ja: `+${boostDb} dB • Q ${q}`, ko: `+${boostDb} dB • Q ${q}`, hu: commaLabel });
 }
 
-function generateProdEqNoiseExercise() {
-  const lvl = state.settings.prodEqNoiseDifficulty || 1;
-  const cfg = PROD_EQ_NOISE_LEVELS[lvl] || PROD_EQ_NOISE_LEVELS[1];
-  const choices = limitAnswerPool(cfg.choices);
-  const chosenKey = pickProdChoiceWithSessionReview("prod-eq-noise", choices);
+function buildProdEqNoiseExercise({ level, choices, chosenKey }) {
+  const cfg = PROD_EQ_NOISE_LEVELS[level] || PROD_EQ_NOISE_LEVELS[1];
   const targetDef = getLocalizedProdFreq(chosenKey) || getLocalizedProdFreq("1000");
-
-  state.currentExercise = {
+  return {
     type: "prod-eq-noise",
-    level: lvl,
-    levelLabel: getLocalizedProdLevelLabel("eq", lvl),
+    level,
+    levelLabel: getLocalizedProdLevelLabel("eq", level),
     boostDb: cfg.boostDb,
     q: cfg.q,
     noiseBypassed: false,
@@ -1631,6 +1630,13 @@ function generateProdEqNoiseExercise() {
     reviewScope: "prod-eq-noise",
     reviewKey: chosenKey
   };
+}
+
+function generateProdEqNoiseExercise() {
+  const level = state.settings.prodEqNoiseDifficulty || 1;
+  const choices = limitAnswerPool((PROD_EQ_NOISE_LEVELS[level] || PROD_EQ_NOISE_LEVELS[1]).choices);
+  const chosenKey = pickProdChoiceWithSessionReview("prod-eq-noise", choices);
+  state.currentExercise = buildProdEqNoiseExercise({ level, choices, chosenKey });
 }
 
 /** Nächste Aufgabe von selbst vorspielen. Kündigt sie den wechselnden Grund- oder Ausgangston an, bleibt zuerst Zeit zum Lesen. */
@@ -1710,6 +1716,33 @@ function generateModesCadenceExercise() {
   buildModesExercise("modes-cadence", lvl, MODE_CADENCE_LEVELS[lvl] || MODE_CADENCE_LEVELS[1]);
 }
 
+function buildRhythmDictationExercise({ level, pool, pickedKeys }) {
+  const cfg = RHYTHM_BAR_LEVELS[level];
+  const rhythmSlots = pickedKeys.map((cellKey, index) => ({
+    index,
+    cellKey,
+    cell: getLocalizedRhythmCell(cellKey),
+    solved: false
+  }));
+  return {
+    type: "rhythm-dictation",
+    level,
+    byBar: Boolean(cfg),
+    meterKey: cfg?.meter || "4/4",
+    beatsPerBar: cfg?.beats || 4,
+    keyName: cfg?.meter || "4/4",
+    targetIndex: 0,
+    targetItem: rhythmSlots[0].cell,
+    rhythmSlots,
+    rhythmStep: 0,
+    bars: rhythmSlots.map((_, i) => {
+      const label = cfg ? tf("Takt {n}", "Bar {n}", { n: i + 1 }) : `${tr("Schlag", "Beat")} ${i + 1}`;
+      return { symbol: "?", short: label, label };
+    }),
+    choices: pool
+  };
+}
+
 function generateRhythmDictationExercise() {
   const lvl = getExerciseModeCurrentLevel("rhythm-dictation");
   const cfg = RHYTHM_BAR_LEVELS[lvl];
@@ -1737,32 +1770,32 @@ function generateRhythmDictationExercise() {
     pickedKeys = Array.from({ length: count }, (_, i) => pool[i % pool.length]);
   }
 
-  const rhythmSlots = pickedKeys.map((cellKey, idx) => {
-    const cell = getLocalizedRhythmCell(cellKey);
-    return {
-      index: idx,
-      cellKey: cellKey,
-      cell: cell,
-      solved: false
-    };
-  });
+  state.currentExercise = buildRhythmDictationExercise({ level: lvl, pool, pickedKeys });
+}
 
-  state.currentExercise = {
-    type: "rhythm-dictation",
-    level: lvl,
-    byBar: Boolean(cfg),
-    meterKey: cfg?.meter || "4/4",
-    beatsPerBar: cfg?.beats || 4,
-    keyName: cfg?.meter || "4/4",
+/** Nachklopf-Aufgabe aus fertigem Muster. */
+function buildRhythmTapExercise({ level, readMode, meterKey, pickedKeys, toleranceMs, blind }) {
+  const tapSlots = pickedKeys.map((cellKey, index) => ({
+    index,
+    cellKey,
+    cell: getLocalizedRhythmCell(cellKey)
+  }));
+  return {
+    type: "rhythm-tap",
+    level,
+    readMode,
+    levelLabel: getLocalizedRhythmTapLevel(level).label,
+    meterKey,
+    beatsPerBar: tapSlots.length,
+    toleranceMs,
+    blind,
+    tapSlots,
+    tapEvaluated: false,
+    lastEvaluation: null,
     targetIndex: 0,
-    targetItem: rhythmSlots[0].cell,
-    rhythmSlots: rhythmSlots,
-    rhythmStep: 0,
-    bars: rhythmSlots.map((_, i) => {
-      const label = cfg ? tf("Takt {n}", "Bar {n}", { n: i + 1 }) : `${tr("Schlag", "Beat")} ${i + 1}`;
-      return { symbol: "?", short: label, label };
-    }),
-    choices: pool
+    targetItem: tapSlots[0].cell,
+    bars: tapSlots.map((s, i) => ({ symbol: String(i + 1), short: s.cell.short, label: s.cell.label })),
+    choices: []
   };
 }
 
@@ -1794,12 +1827,6 @@ function generateRhythmTapExercise() {
     pickedKeys = beatsPerBar === 3 ? ["quarter", "rest", "quarter"] : ["quarter", "rest", "quarter", "quarter"];
   }
 
-  const tapSlots = pickedKeys.map((cellKey, idx) => ({
-    index: idx,
-    cellKey: cellKey,
-    cell: getLocalizedRhythmCell(cellKey)
-  }));
-
   // Vom Blatt: Toleranz nie größer als 35 % des kleinsten Notenabstands, damit jeder Tap eindeutig einer Note zugeordnet wird
   const readMode = Boolean(state.settings.rhythmTapReadMode);
   let toleranceMs = cfg.toleranceMs;
@@ -1812,91 +1839,51 @@ function generateRhythmTapExercise() {
     if (Number.isFinite(minGap)) toleranceMs = Math.max(45, Math.min(cfg.toleranceMs, Math.round(minGap * 0.35)));
   }
 
-  state.currentExercise = {
-    type: "rhythm-tap",
-    level: lvl,
-    readMode: readMode,
-    levelLabel: getLocalizedRhythmTapLevel(lvl).label,
-    meterKey: meterKey,
-    beatsPerBar: beatsPerBar,
-    toleranceMs: toleranceMs,
-    blind: cfg.blind,
-    tapSlots: tapSlots,
-    tapEvaluated: false,
-    lastEvaluation: null,
-    targetIndex: 0,
-    targetItem: tapSlots[0].cell,
-    bars: tapSlots.map((s, i) => ({ symbol: String(i + 1), short: s.cell.short, label: s.cell.label })),
-    choices: []
-  };
+  state.currentExercise = buildRhythmTapExercise({ level: lvl, readMode, meterKey, pickedKeys, toleranceMs, blind: cfg.blind });
 }
 
-function generateRhythmGrooveExercise() {
-  const lvl = state.settings.rhythmGrooveDifficulty || 1;
-
-  if (lvl === 1) {
-    const pool = limitAnswerPool(["march", "backbeat", "syncopation", "swing", "poly32"]);
-    const chosenKey = pool[Math.floor(Math.random() * pool.length)];
-    const targetDef = getLocalizedRhythmGroove(chosenKey);
-    state.currentExercise = {
-      type: "rhythm-groove",
-      level: lvl,
-      grooveKind: "style",
-      keyName: tr("4/4 Groove", "4/4 Groove"),
-      targetIndex: 0,
-      targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
-      bars: [
-        { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey },
-        { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey }
-      ],
-      choices: pool
-    };
-    return;
-  }
-
-  if (lvl === 2) {
-    const pool = limitAnswerPool(["1", "1+", "2", "2+", "3", "3+", "4", "4+"]);
-    const chosenKey = pool[Math.floor(Math.random() * pool.length)];
-    const targetDef = getLocalizedRhythmOffbeat(chosenKey);
-    state.currentExercise = {
-      type: "rhythm-groove",
-      level: lvl,
-      grooveKind: "offbeat",
-      keyName: tr("Akzent-Takt", "Accent Bar"),
-      targetIndex: 1,
-      targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
-      bars: [
-        { symbol: "1–4", short: tr("Puls", "Pulse"), label: tr("Referenz-Takt", "Reference Bar"), key: "ref" },
-        { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey }
-      ],
-      choices: pool
-    };
-    return;
-  }
-
-  // Stufe 3 (Mittel: 48–66 ms) & Stufe 4 (Profi: 24–34 ms)
-  const pool = limitAnswerPool(["early", "pocket", "late"]);
-  const chosenKey = pool[Math.floor(Math.random() * pool.length)];
-  const targetDef = getLocalizedRhythmMicroTiming(chosenKey);
-  const minMag = lvl >= 4 ? 24 : 48;
-  const maxMag = lvl >= 4 ? 34 : 66;
-  const microMagMs = chosenKey === "pocket"
-    ? 0
-    : minMag + Math.floor(Math.random() * (maxMag - minMag + 1));
-
-  state.currentExercise = {
+/** Groove-Aufgabe: „style“ (Stil), „offbeat“ (Akzent im Takt) oder „micro“ (vor, auf oder nach dem Schlag). */
+function buildRhythmGrooveExercise({ level, grooveKind, pool, chosenKey, microMagMs }) {
+  const getDef = { style: getLocalizedRhythmGroove, offbeat: getLocalizedRhythmOffbeat, micro: getLocalizedRhythmMicroTiming }[grooveKind];
+  const targetDef = getDef(chosenKey);
+  const bar = { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey };
+  const ex = {
     type: "rhythm-groove",
-    level: lvl,
-    grooveKind: "micro",
-    microMagMs: microMagMs,
-    keyName: lvl >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms"),
+    level,
+    grooveKind,
     targetIndex: 0,
     targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
-    bars: [
-      { symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey }
-    ],
     choices: pool
   };
+  if (grooveKind === "style") {
+    return { ...ex, keyName: tr("4/4 Groove", "4/4 Groove"), bars: [bar, { ...bar }] };
+  }
+  if (grooveKind === "offbeat") {
+    const refBar = { symbol: "1–4", short: tr("Puls", "Pulse"), label: tr("Referenz-Takt", "Reference Bar"), key: "ref" };
+    return { ...ex, keyName: tr("Akzent-Takt", "Accent Bar"), targetIndex: 1, bars: [refBar, bar] };
+  }
+  return { ...ex, microMagMs, keyName: level >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms"), bars: [bar] };
+}
+
+const RHYTHM_GROOVE_POOLS = Object.freeze({
+  style: Object.freeze(["march", "backbeat", "syncopation", "swing", "poly32"]),
+  offbeat: Object.freeze(["1", "1+", "2", "2+", "3", "3+", "4", "4+"]),
+  micro: Object.freeze(["early", "pocket", "late"])
+});
+
+function generateRhythmGrooveExercise() {
+  const level = state.settings.rhythmGrooveDifficulty || 1;
+  const grooveKind = level === 1 ? "style" : (level === 2 ? "offbeat" : "micro");
+  const pool = limitAnswerPool([...RHYTHM_GROOVE_POOLS[grooveKind]]);
+  const chosenKey = pool[Math.floor(Math.random() * pool.length)];
+  let microMagMs = 0;
+  if (grooveKind === "micro" && chosenKey !== "pocket") {
+    // Stufe 3 (Mittel: 48–66 ms) & Stufe 4 (Profi: 24–34 ms)
+    const minMag = level >= 4 ? 24 : 48;
+    const maxMag = level >= 4 ? 34 : 66;
+    microMagMs = minMag + Math.floor(Math.random() * (maxMag - minMag + 1));
+  }
+  state.currentExercise = buildRhythmGrooveExercise({ level, grooveKind, pool, chosenKey, microMagMs });
 }
 
 /**
@@ -1959,14 +1946,45 @@ function getSolfegeActiveSteps(sCfg) {
   return scaleSteps;
 }
 
+/** Solfège-Aufgabe zu fester Stufe. `octaveShift` verschiebt nur den Klang, nicht die Klaviatur. */
+function buildSolfegeExercise({ sCfg, tonality, activeSteps, chosenStep, rootMidi, keyCode, octaveShift = 0, isMultiOctave = sCfg.isMultiOctave, reviewScope }) {
+  const keyboardMidi = rootMidi + chosenStep.semitones;
+  const playedMidi = keyboardMidi + octaveShift;
+  const { firstWhite, lastWhite } = getSolfegeKeyboardBounds(rootMidi);
+  const frameNames = [firstWhite, lastWhite].map(midi => getWhiteNoteLabel(((midi % 12) + 12) % 12));
+
+  return {
+    type: "solfege",
+    rootMidi,
+    keyCode,
+    tonality,
+    scale: sCfg.scale,
+    solfegeRange: sCfg.range,
+    activeSemitones: activeSteps.map(st => st.semitones),
+    isCustomSolfege: sCfg.isCustom,
+    keyName: `${getKeyDisplayName(keyCode, tonality)} (${frameNames.join("–")})`,
+    isMultiOctave,
+    targetIndex: 4,
+    reviewScope,
+    reviewKey: chosenStep.key,
+    targetItem: {
+      ...chosenStep,
+      label: getLocalizedSolfegeStepLabel(chosenStep.key, chosenStep.label),
+      midi: keyboardMidi,
+      playedMidi,
+      noteName: midiToNote(playedMidi),
+      resolveMidis: chosenStep.resolveOffsets.map(off => rootMidi + off),
+      audioResolveMidis: chosenStep.resolveOffsets.map(off => rootMidi + off + octaveShift)
+    },
+    bars: buildContextCadenceBars(rootMidi, tonality)
+  };
+}
+
 function generateSolfegeExercise(rootMidi) {
   const sCfg = getSolfegeLevelConfig(getExerciseModeCurrentLevel("solfege"));
   const tonality = sCfg.tonality;
-  const solfegeRange = sCfg.range;
-  const isMultiOctave = sCfg.isMultiOctave;
   const activeKeys = limitAnswerPool(getSolfegeActiveSteps(sCfg).map(st => st.key));
   const activeSteps = getSolfegeActiveSteps(sCfg).filter(st => activeKeys.includes(st.key));
-  const activeSemitones = activeSteps.map(st => st.semitones);
   const reviewScope = sCfg.scale ? `solfege-${sCfg.scale}` : tonality === "minor" ? "solfege-minor" : "solfege";
 
   // Typ ist immer "solfege" (auch in Moll), der Scope unterscheidet nur das Gedächtnis
@@ -1975,50 +1993,13 @@ function generateSolfegeExercise(rootMidi) {
   const solfegeFreeKeys = filterCoolingSessionReviewKeys(reviewScope, activeKeys, solfegeLastKey);
   const solfegeKey = solfegeReviewKey ?? pickWeightedReviewItem(reviewScope, solfegeFreeKeys);
   const chosenStep = activeSteps.find(st => st.key === solfegeKey) || activeSteps[0];
-  const keyboardMidi = rootMidi + chosenStep.semitones;
 
   // Bei „Mehrere Oktaven“ erklingt der abgefragte Ton in einer von drei festen Lagen
   // (tief/mittel/hoch, gleichmäßig rotiert), während die Klaviatur 1 Oktave zeigt.
-  let octaveShift = 0;
-  if (isMultiOctave) {
-    octaveShift = getSolfegeOctaveShiftForBand(keyboardMidi, nextSolfegeOctaveBand());
-  }
-
-  const playedMidi = keyboardMidi + octaveShift;
-  const keyboardResolveMidis = chosenStep.resolveOffsets.map(off => rootMidi + off);
-  const audioResolveMidis = chosenStep.resolveOffsets.map(off => rootMidi + off + octaveShift);
-  const cadenceBars = buildContextCadenceBars(rootMidi, tonality);
-
-  const { firstWhite: leftFrameMidi, lastWhite: rightFrameMidi } = getSolfegeKeyboardBounds(rootMidi);
-  const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
-  const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
-  const keyBaseName = getKeyDisplayName(state.currentKey, tonality);
-
-  state.currentExercise = {
-    type: "solfege",
-    rootMidi: rootMidi,
-    keyCode: state.currentKey,
-    tonality: tonality,
-    scale: sCfg.scale,
-    solfegeRange: solfegeRange,
-    activeSemitones: activeSemitones,
-    isCustomSolfege: sCfg.isCustom,
-    keyName: `${keyBaseName} (${leftFrameName}–${rightFrameName})`,
-    isMultiOctave: isMultiOctave,
-    targetIndex: 4,
-    reviewScope: reviewScope,
-    reviewKey: chosenStep.key,
-    targetItem: {
-      ...chosenStep,
-      label: getLocalizedSolfegeStepLabel(chosenStep.key, chosenStep.label),
-      midi: keyboardMidi,
-      playedMidi: playedMidi,
-      noteName: midiToNote(playedMidi),
-      resolveMidis: keyboardResolveMidis,
-      audioResolveMidis: audioResolveMidis
-    },
-    bars: cadenceBars
-  };
+  const octaveShift = sCfg.isMultiOctave
+    ? getSolfegeOctaveShiftForBand(rootMidi + chosenStep.semitones, nextSolfegeOctaveBand())
+    : 0;
+  state.currentExercise = buildSolfegeExercise({ sCfg, tonality, activeSteps, chosenStep, rootMidi, keyCode: state.currentKey, octaveShift, reviewScope });
 }
 
 // Tonraum und Rhythmusvorlage bleiben unabhängig von der Solfège-Eingabe.

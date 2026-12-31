@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-14a681b0805c";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-158b96f85a9b";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -259,7 +259,7 @@ const PRECACHE_KEYS = {
   "./js/categories-intervals.js": "./js/categories-intervals.js?h=a65916bf02db",
   "./js/categories.js": "./js/categories.js?h=22f40bf40f6c",
   "./js/categories-quickmix.js": "./js/categories-quickmix.js?h=ef63c528b539",
-  "./js/generators.js": "./js/generators.js?h=da3887cdef2b",
+  "./js/generators.js": "./js/generators.js?h=73cd54c52cde",
   "./js/review-memory.js": "./js/review-memory.js?h=1142b9ee674b",
   "./js/root-choice.js": "./js/root-choice.js?h=16367e61ad10",
   "./js/notation-generators.js": "./js/notation-generators.js?h=8fcb470ee964",
@@ -438,7 +438,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=6d1839684044&v=2",
-  "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=d9ec2e2c04cd&v=2",
+  "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=fbc68667dad1&v=2",
   "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=24bcc95a020d&v=2",
   "./js/warmup.js": "./js/warmup.js?h=fd5fe76e0005&v=2",
   "./js/metronome.js": "./js/metronome.js?h=d8e0f513dd3b&v=2",
