@@ -59,8 +59,13 @@ function canApplyPwaUpdateNow() {
   return true;
 }
 
+/**
+ * Aktiviert eine fertig geladene neue Fassung, aber nur solange niemand hinsieht: Die Seite lädt dabei neu.
+ * Wer die App ganz schließt, bekommt sie beim nächsten Öffnen ohnehin ohne Neuladen.
+ */
 function tryActivatePendingPwaUpdate() {
-  const waiting = _pwaUpdateState.pendingWorker || _pwaUpdateState.registration?.waiting || null;
+  if (typeof document === "undefined" || document.visibilityState !== "hidden") return false;
+  const waiting = _pwaUpdateState.registration?.waiting || _pwaUpdateState.pendingWorker || null;
   if (!waiting) return false;
   if (typeof navigator === "undefined" || !navigator.serviceWorker?.controller) return false;
   if (!canApplyPwaUpdateNow()) return false;
@@ -68,13 +73,11 @@ function tryActivatePendingPwaUpdate() {
   try {
     if (typeof sessionStorage !== "undefined") {
       sessionStorage.setItem(PWA_UPDATE_RELOAD_GUARD_KEY, String(Date.now()));
-      if (PWA_UPDATE_TOAST_ENABLED) {
-        sessionStorage.setItem(PWA_UPDATE_TOAST_KEY, "1");
-      }
     }
   } catch (_) {}
   try {
-    waiting.postMessage({ type: "SKIP_WAITING" });
+    // onlyIfHidden: Der Wechsel lädt alle offenen Fenster neu. Ist ein anderes gerade sichtbar, wartet der Worker weiter
+    waiting.postMessage({ type: "SKIP_WAITING", onlyIfHidden: true });
     return true;
   } catch (_) {
     return false;
@@ -82,6 +85,11 @@ function tryActivatePendingPwaUpdate() {
 }
 
 function showPendingPwaUpdatedNotice() {
+  // Neu geladen wird im Hintergrund, der Hinweis wartet auf die Rückkehr
+  if (document.visibilityState === "hidden") {
+    document.addEventListener("visibilitychange", showPendingPwaUpdatedNotice, { once: true });
+    return;
+  }
   let flag = null;
   try {
     if (typeof sessionStorage !== "undefined") {
@@ -168,16 +176,22 @@ function initPwaServiceWorker() {
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!_pwaUpdateState.hadControllerAtBoot || _pwaUpdateState.reloadInFlight) return;
       _pwaUpdateState.reloadInFlight = true;
+      try {
+        if (PWA_UPDATE_TOAST_ENABLED) sessionStorage.setItem(PWA_UPDATE_TOAST_KEY, "1");
+      } catch (_) {}
       window.location.reload();
     });
 
     if (typeof document !== "undefined") {
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState !== "visible") return;
+        if (document.visibilityState === "hidden") {
+          tryActivatePendingPwaUpdate();
+          return;
+        }
         const reg = _pwaUpdateState.registration;
         if (!reg) return;
         if (reg.waiting) {
-          queueWaitingWorker(reg.waiting);
+          _pwaUpdateState.pendingWorker = reg.waiting;
           return;
         }
         const now = Date.now();
@@ -1578,8 +1592,8 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     setTimeout(scheduleAudioPreload, 0);
   }
-  // Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie HD-Maskottchen
-  // gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
+  // Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie die übrigen
+  // Maskottchen-Posen gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
   const schedulePostLoadEnhancements = () => {
     setTimeout(() => {
       requestKnowledgeLanguage(state.settings.language);
@@ -1594,15 +1608,16 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(runHd, 400);
       }
     };
+    const startMascots = () => { loadMascotBundle().then(startHdMascot); };
     setTimeout(() => {
       const wave1 = audioEngine?.wave1SamplesPromise;
       if (wave1 && typeof wave1.then === "function") {
         Promise.race([
           wave1.catch(() => {}),
           new Promise(resolve => setTimeout(resolve, SAMPLE_WAIT_MAX_MS))
-        ]).then(startHdMascot);
+        ]).then(startMascots);
       } else {
-        startHdMascot();
+        startMascots();
       }
     }, 900);
   };

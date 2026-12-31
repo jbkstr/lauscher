@@ -236,7 +236,7 @@ module.exports = (t) => {
 
   t.test("app.js schließt das Sing-Mikrofon beim Verdecken auf jeder Plattform, nicht nur auf iOS", { tier: "fast", isolate: false }, () => {
     const src = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
-    const hidden = src.slice(src.indexOf('document.visibilityState === "hidden"'));
+    const hidden = src.slice(src.indexOf('else if (document.visibilityState === "hidden")'));
     const general = hidden.slice(0, hidden.indexOf("if (isIOSLikeDevice()"));
     assert.ok(general.length > 0 && general.length < 1500, "Zweig für die verdeckte Seite nicht gefunden");
     assert.match(general, /closeSingMatchMicUnattended\(\)/);

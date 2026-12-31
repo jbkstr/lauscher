@@ -65,6 +65,10 @@ const _welcomeOnboardingState = {
   exitTimer: null
 };
 
+// Mindestzeit des Startbildschirms ab Seitenaufruf, damit er auf schnellen Geräten nicht nur aufblitzt.
+// Danach verschwindet er, sobald die App bereit ist.
+const SPLASH_MIN_VISIBLE_MS = 700;
+const SPLASH_MIN_VISIBLE_REDUCED_MS = 450;
 const WELCOME_AUTO_ADVANCE_MS = 9000;     // so lange läuft auch der Balken (welcomeAutoProgress in css/modals-onboarding.css)
 const WELCOME_MUSIC_WAIT_STEPS = 15;      // höchstens 1,5 s auf die Instrumente warten
 
@@ -971,7 +975,8 @@ function initStartupSplash() {
       });
     }
     splash._activeDismissFn = dismissSplash;
-    autoTimer = setTimeout(dismissSplash, prefersReduced ? 450 : 1200);
+    const minVisibleMs = prefersReduced ? SPLASH_MIN_VISIBLE_REDUCED_MS : SPLASH_MIN_VISIBLE_MS;
+    autoTimer = setTimeout(dismissSplash, Math.max(0, minVisibleMs - performance.now()));
   };
 
   if (

@@ -9,6 +9,7 @@ daw-sampling/
 # Öffentlich bleiben nur die Maskottchen-Grafiken.
 samples/*
 !samples/mascot-bundle.js
+!samples/mascot-start-bundle.js
 !samples/mascot-metal-bundle.js
 !samples/mascot-hd-bundle.js
 !samples/mascot-metal-hd-bundle.js

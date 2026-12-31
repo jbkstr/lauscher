@@ -86,7 +86,7 @@ module.exports = (t) => {
   function loadMascotPools() {
     const ctx = { console, Object, Array, Math, Number, String, JSON };
     vm.createContext(ctx);
-    for (const rel of ["samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js", "samples/mascot-metal-hd-bundle.js"]) {
+    for (const rel of ["samples/mascot-start-bundle.js", "samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js", "samples/mascot-metal-hd-bundle.js"]) {
       // const → var, damit die Bundles als Eigenschaften des Kontexts lesbar sind
       vm.runInContext(fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/^const /gm, "var "), ctx, { filename: rel });
     }
@@ -112,6 +112,29 @@ module.exports = (t) => {
       assert.deepEqual(ctx.getMascotVariantsForMood(key), ctx.LAUSCHER_MASCOT_METAL_VARIANTS[key]);
       assert.deepEqual(ctx.getMascotHdVariantsForMood(key), ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS[key]);
     }
+  });
+
+  runTest("Start-Posen: vor dem Nachladen hat jede Stimmung einen Bären, die Startseite einen sitzenden", () => {
+    const ctx = loadMascotPools();
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "js/themes-mascot.js"), "utf8"), ctx);
+    const all = ctx.LAUSCHER_MASCOT_VARIANTS;
+    const seated = ctx.LAUSCHER_MASCOT_SEATED_URIS;
+    for (const mood of ["idle", "listening"]) {
+      assert.ok(all[mood].includes(seated[mood]), `Sitzende Pose „${mood}“ in mascot-start-bundle.js weicht von mascot-bundle.js ab: neu kopieren`);
+    }
+    ctx.LAUSCHER_MASCOT_VARIANTS = undefined;
+    ctx.LAUSCHER_MASCOT_HD_VARIANTS = undefined;
+    for (const mood of ["idle", "listening", "happy", "awaiting", "question", "thinking", "break"]) {
+      assert.ok(all[mood].includes(ctx.getMascotAssetUri(mood)), `${mood}: Start-Pose fehlt`);
+      assert.ok(ctx.getMascotAssetUri(mood, { slot: "tutorial" }), `${mood}: Korrektur-Pose fehlt`);
+    }
+    for (const mood of ["idle", "listening"]) {
+      for (let i = 0; i < 4; i++) assert.equal(ctx.getMascotAssetUri(mood, { slot: "hero", forceRotate: true }) === seated[mood], true);
+    }
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    assert.ok(html.indexOf('<script src="samples/mascot-start-bundle.js">') < html.indexOf('data-lazy-mascot="small" data-lazy-src="samples/mascot-bundle.js"'),
+      "Start-Posen müssen vor den übrigen stehen, auch im Mobile-Bundle");
+    assert.ok(!html.includes('<script src="samples/mascot-bundle.js">'), "Die übrigen Posen dürfen den Start nicht aufhalten");
   });
 
   runTest("Bühnenrotation vor und nach HD: Lachen nur bei Freude, nie mit Fragezeichen", () => {
