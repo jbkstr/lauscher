@@ -1104,26 +1104,26 @@ registerColocatedPhrases({
     ko: "차분한 복식 호흡",
     hu: "Nyugodt hasi légzés"
   },
-  "SATB Chor-Blend & Schlusskadenz": {
-    fr: "Fondu choral SATB & Cadence finale",
-    es: "Empaste coral SATB y cadencia final",
-    it: "Amalgama corale SATB e cadenza finale",
-    pl: "Brzmienie chóru SATB i kadencja końcowa",
-    cs: "Splynutí sboru SATB a závěrečná kadence",
-    uk: "Хоровий унісон SATB та фінальний каданс",
-    ur: "SATB کورس بلینڈ اور اختتامی کیڈنس",
-    tr: "SATB Koro Kaynaşması ve Bitiş Kadansı",
-    ar: "انسجام جوقة SATB والقفلة الختامية",
-    sv: "SATB-körklang och slutkadens",
-    da: "SATB-korklang & slutkadence",
-    no: "SATB-korklang & sluttkadens",
-    nl: "SATB-koorklank & slotcadens",
-    el: "Ομοιογένεια χορωδίας SATB και τελική πτώση",
-    fi: "SATB-kuoron yhteissointi ja loppukadenssi",
-    pt: "Fusão das vozes SATB e cadência final",
-    ja: "混声四部の響き合わせと終止の和音",
-    ko: "혼성 4부 블렌딩과 마지막 종지",
-    hu: "SATB kórushangzás és zárókadencia"
+  "SATB Chor-Blend & Schlussakkord": {
+    fr: "Fondu choral SATB & Accord final",
+    es: "Empaste coral SATB y acorde final",
+    it: "Amalgama corale SATB e accordo finale",
+    pl: "Brzmienie chóru SATB i akord końcowy",
+    cs: "Splynutí sboru SATB a závěrečný akord",
+    uk: "Хоровий унісон SATB та фінальний акорд",
+    ur: "SATB کورس بلینڈ اور آخری کورڈ",
+    tr: "SATB Koro Kaynaşması ve Bitiş Akoru",
+    ar: "انسجام جوقة SATB والتآلف الختامي",
+    sv: "SATB-körklang och slutackord",
+    da: "SATB-korklang & slutakkord",
+    no: "SATB-korklang & sluttakkord",
+    nl: "SATB-koorklank & slotakkoord",
+    el: "Ομοιογένεια χορωδίας SATB και τελική συγχορδία",
+    fi: "SATB-kuoron yhteissointi ja loppusointu",
+    pt: "Fusão das vozes SATB e acorde final",
+    ja: "混声四部の響き合わせと最後の和音",
+    ko: "혼성 4부 블렌딩과 마지막 화음",
+    hu: "SATB kórushangzás és záróakkord"
   },
   "Schultern entspannt lassen – sanft in den Bauch einatmen und gleichmäßig auf ffff/ssss ausströmen.": {
     fr: "Relâche les épaules — inspire doucement dans le ventre et expire régulièrement sur ffff/ssss.",
@@ -9381,7 +9381,7 @@ registerColocatedPhrases({
     ko: "사이렌과 성구 흐름",
     hu: "Szirénák és regiszterváltás"
   },
-  "Stufenloses Gleiten durch das Passaggio: Quinte-Sirene, Oktav-Sirene & Achterbahn-Welle mit Live-Kurve": {
+  "Stufenloses Gleiten durch das Passaggio: Quint-Sirene, Oktav-Sirene & Achterbahn-Welle mit Live-Kurve": {
     fr: "Glissés continus à travers le passage : sirène de quinte, d’octave & vague double avec courbe en direct",
     es: "Deslizamiento continuo por el passaggio: sirena de 5.ª, de octava y onda doble con curva en vivo",
     it: "Scivolamento continuo nel passaggio: sirena di quinta, d’ottava e onda doppia con curva dal vivo",
@@ -10358,7 +10358,7 @@ registerColocatedPhrases({
     ko: "유지: 프프프!",
     hu: "Tartás: FFF!"
   },
-  "Sanfte Quinte-Sirene": {
+  "Sanfte Quint-Sirene": {
     fr: "Sirène douce de quinte",
     es: "Sirena suave de quinta",
     it: "Sirena morbida di quinta",
@@ -10883,7 +10883,7 @@ registerColocatedPhrases({
     ko: "점8분음표 + 16분음표",
     hu: "Pontozott nyolcad + tizenhatod"
   },
-  "Sehr lang – kurz: dreiviertel des Schlages halten, dann ein knackiger Nachschlag.": {
+  "Sehr lang – kurz: drei Viertel des Schlages halten, dann ein knackiger Nachschlag.": {
     fr: "Très long – court : tenir trois quarts du temps avant une attaque brève.",
     es: "Muy largo – corto: mantiene tres cuartos del pulso antes de un remate breve.",
     it: "Molto lungo – breve: tiene tre quarti del battito prima di un guizzo finale.",

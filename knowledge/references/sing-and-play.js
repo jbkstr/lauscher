@@ -56,7 +56,7 @@ registerRenderers("singAndPlay", {
           <strong>4. Begleitung radikal vereinfachen &amp; 1-Takt-Loops bauen:</strong> Spiele zuerst nur <strong>einen einzigen Akkord auf Zählzeit 1</strong> und singe die Phrase komplett darüber. Erst wenn das mühelos gelingt, kommt Zählzeit 3 dazu, später das volle Anschlag-/Zupfmuster – stets nur über 1–2 Takte im Loop!
         </li>
         <li>
-          <strong>5. Zeitlupe (60 %) &amp; „Ghost-Singing“:</strong> Halbiere das Tempo. Bei kniffligen Gesangseinsätzen denke die Melodie einen Durchlauf lang nur stumm im Kopf mit, summe sie im nächsten leise und singe dann frei darüber.
+          <strong>5. Zeitlupe (60 %) &amp; „Ghost-Singing“:</strong> Spiele nur noch mit 60 % des Tempos. Bei kniffligen Gesangseinsätzen denke die Melodie einen Durchlauf lang nur stumm im Kopf mit, summe sie im nächsten leise und singe dann frei darüber.
         </li>
       </ul>
     </article>
@@ -72,7 +72,7 @@ registerRenderers("singAndPlay", {
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>Übung 1 – Der Reden- &amp; Zähl-Check:</strong> Spiele eine einfache Kadenz (<code>I – V – vi – IV</code>) im gleichmäßigen Schlag- oder Klaviermuster und lies dabei laut ein paar Zeilen oder zähle rückwärts von 20 bis 1. Ziel: Der Groove darf keinen Millimeter wackeln.
+          <strong>Übung 1 – Der Reden- &amp; Zähl-Check:</strong> Spiele eine einfache Akkordfolge (<code>I – V – vi – IV</code>) im gleichmäßigen Schlag- oder Klaviermuster und lies dabei laut ein paar Zeilen oder zähle rückwärts von 20 bis 1. Ziel: Der Groove darf keinen Millimeter wackeln.
         </li>
         <li>
           <strong>Übung 2 – Eins-Akkord-Anker:</strong> Schlag jeden Akkord genau ein einziges Mal auf Zählzeit 1 an (als ganze Note) und singe deine Strophe frei auf die liegende Resonanz. Das gibt dir Raum für Ausdruck, Atmung und exakte Akkordwechsel ohne Zeitdruck.
@@ -91,7 +91,7 @@ registerRenderers("singAndPlay", {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Übung 1: Kadenz zum Mitsprechen</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Übung 1: Akkordfolge zum Mitsprechen</button>
         <button class="btn-tool" data-play-custom="sp-drone">▶ Übung 3: Drone + Melodie</button>
         <button class="btn-tool" data-play-custom="sp-syncopation">▶ Übung 4: Puls vs. Vorzieher</button>
         <button class="btn-tool" data-play-custom="sp-poly">▶ Übung 5: Bass wandert, Ton bleibt</button>
@@ -1181,7 +1181,7 @@ registerRenderers("singAndPlay", {
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>Cvičení 1 – Zkouška mluvením a počítáním:</strong> Hraj jednoduchou kadenci (<code>I – V – vi – IV</code>) v rovnoměrném vzorci úderů nebo na klavír a čti přitom nahlas pár řádků nebo počítej pozpátku od 20 do 1. Cíl: groove se nesmí ani o milimetr zachvět.
+          <strong>Cvičení 1 – Zkouška mluvením a počítáním:</strong> Hraj jednoduchý akordový postup (<code>I – V – vi – IV</code>) v rovnoměrném vzorci úderů nebo na klavír a čti přitom nahlas pár řádků nebo počítej pozpátku od 20 do 1. Cíl: groove se nesmí ani o milimetr zachvět.
         </li>
         <li>
           <strong>Cvičení 2 – Opora jednoho akordu:</strong> Zahraj každý akord přesně jednou na 1. dobu (jako celou notu) a zpívej svou sloku volně nad doznívajícím zvukem. Dá ti to prostor pro výraz, dech a přesné změny akordů bez časového tlaku.
@@ -1200,7 +1200,7 @@ registerRenderers("singAndPlay", {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Cvičení 1: kadence k mluvení</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Cvičení 1: akordy k mluvení</button>
         <button class="btn-tool" data-play-custom="sp-drone">▶ Cvičení 3: bordun + melodie</button>
         <button class="btn-tool" data-play-custom="sp-syncopation">▶ Cvičení 4: puls vs. předražení</button>
         <button class="btn-tool" data-play-custom="sp-poly">▶ Cvičení 5: bas putuje, tón zůstává</button>
@@ -1767,7 +1767,7 @@ registerRenderers("singAndPlay", {
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>Övning 1 – prat- &amp; räknetestet:</strong> Spela en enkel kadens (<code>I – V – vi – IV</code>) i ett jämnt anslags- eller pianomönster och läs samtidigt några rader högt eller räkna baklänges från 20 till 1. Mål: groovet får inte rubbas en millimeter.
+          <strong>Övning 1 – prat- &amp; räknetestet:</strong> Spela en enkel ackordföljd (<code>I – V – vi – IV</code>) i ett jämnt anslags- eller pianomönster och läs samtidigt några rader högt eller räkna baklänges från 20 till 1. Mål: groovet får inte rubbas en millimeter.
         </li>
         <li>
           <strong>Övning 2 – ett ankare per ackord:</strong> Slå an varje ackord exakt en gång på slag 1 (som helnot) och sjung versen fritt över den liggande klangen. Det ger utrymme för uttryck, andning och exakta ackordbyten utan tidspress.
@@ -1786,7 +1786,7 @@ registerRenderers("singAndPlay", {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Övning 1: kadens att prata till</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Övning 1: ackordföljd att prata till</button>
         <button class="btn-tool" data-play-custom="sp-drone">▶ Övning 3: bordun + melodi</button>
         <button class="btn-tool" data-play-custom="sp-syncopation">▶ Övning 4: puls mot förtida insats</button>
         <button class="btn-tool" data-play-custom="sp-poly">▶ Övning 5: basen vandrar, tonen ligger</button>
@@ -2467,7 +2467,7 @@ registerRenderers("singAndPlay", {
       </p>
       <ul class="k-physics-list">
         <li>
-          <strong>1. gyakorlat – Beszéd- és számolópróba:</strong> játssz egy egyszerű kadenciát (<code>I – V – vi – IV</code>) egyenletes pengetéssel vagy zongoramintával, és közben olvass fel hangosan néhány sort, vagy számolj vissza 20-tól 1-ig. A cél: a groove egy hajszálnyit se inogjon.
+          <strong>1. gyakorlat – Beszéd- és számolópróba:</strong> játssz egy egyszerű akkordmenetet (<code>I – V – vi – IV</code>) egyenletes pengetéssel vagy zongoramintával, és közben olvass fel hangosan néhány sort, vagy számolj vissza 20-tól 1-ig. A cél: a groove egy hajszálnyit se inogjon.
         </li>
         <li>
           <strong>2. gyakorlat – Egyetlen akkord horgonynak:</strong> minden akkordot pontosan egyszer szólaltass meg az 1. ütésen (egészkottaként), és a tovább zengő hangzásra énekeld szabadon a versszakot. Ez teret ad a kifejezésnek, a légzésnek és a pontos akkordváltásnak, időnyomás nélkül.
@@ -2486,7 +2486,7 @@ registerRenderers("singAndPlay", {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1. gyakorlat: kadencia beszédhez</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1. gyakorlat: akkordmenet beszédhez</button>
         <button class="btn-tool" data-play-custom="sp-drone">▶ 3. gyakorlat: bordun + dallam</button>
         <button class="btn-tool" data-play-custom="sp-syncopation">▶ 4. gyakorlat: lüktetés és előrehozás</button>
         <button class="btn-tool" data-play-custom="sp-poly">▶ 5. gyakorlat: a basszus vándorol, a hang marad</button>

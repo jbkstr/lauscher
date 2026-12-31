@@ -88,7 +88,7 @@ registerArticle({
           Ein Ohrwurm ist fast nie ein ganzes Lied, sondern ein kompakter Ausschnitt – meist ein Refrain oder ein kurzes Motiv von zwei bis vier Takten. Genau solche Bausteine kann dein Gehirn in einem Zug greifen und immer wieder abspielen:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Kurze, singbare Kontur:</strong> Typische Ohrwürmer bewegen sich überwiegend in kleinen, gut singbaren Schritten (Sekunden und Terzen). Dein Ohr folgt der Linie mühelos wie einem gesprochenen Satz.</li>
+          <li><strong>Kurze, singbare Kontur:</strong> Typische Ohrwürmer bewegen sich überwiegend in kleinen, gut singbaren Schritten und Sprüngen (Sekunden und Terzen). Dein Ohr folgt der Linie mühelos wie einem gesprochenen Satz.</li>
           <li><strong>Ein einziger markanter Haken:</strong> Zu glatt wird schnell langweilig, zu sprunghaft lässt sich kaum merken. Besonders eingängig wird eine Melodie, wenn sie auf eine ruhige Linie <em>einen</em> auffälligen Sprung oder eine kleine rhythmische Verschiebung setzt.</li>
           <li><strong>Wiederholung mit leichter Drehung:</strong> Kehrt dasselbe Motiv direkt danach noch einmal wieder – leicht versetzt oder mit verändertem Zielton –, wirkt es sofort vertraut und bleibt gleichzeitig spannend.</li>
         </ul>
@@ -173,7 +173,7 @@ registerArticle({
           An earworm is almost never a full song. It is usually a compact snippet – a chorus hook or a short motif of two to four bars. Pieces of that size fit easily into working memory and replay effortlessly:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Short, singable contour:</strong> Catchy tunes move mostly in small, easy-to-sing steps (seconds and thirds). Your ear follows the line as naturally as a spoken phrase.</li>
+          <li><strong>Short, singable contour:</strong> Catchy tunes move mostly in small, easy-to-sing steps and leaps (seconds and thirds). Your ear follows the line as naturally as a spoken phrase.</li>
           <li><strong>One memorable hook:</strong> Too smooth feels predictable; too jumpy is hard to hold onto. A melody sticks best when a calm stepwise line is paired with <em>one</em> distinctive leap or rhythmic twist.</li>
           <li><strong>Repetition with a gentle turn:</strong> When the same motif returns right away – slightly shifted or landing on a fresh note – it feels instantly familiar while staying engaging.</li>
         </ul>
@@ -258,7 +258,7 @@ registerArticle({
           Un air qui reste en tête n’est presque jamais une chanson entière, mais un extrait compact – souvent un refrain ou un court motif de deux à quatre mesures. Ton cerveau saisit facilement ces petits blocs et les rejoue sans effort :
         </p>
         <ul class="article-steps-list">
-          <li><strong>Un contour court et chantant :</strong> les mélodies accrocheuses avancent surtout par petits degrés faciles à chanter (secondes et tierces). Ton oreille suit la ligne aussi naturellement qu’une phrase parlée.</li>
+          <li><strong>Un contour court et chantant :</strong> les mélodies accrocheuses avancent surtout par petits intervalles faciles à chanter (secondes et tierces). Ton oreille suit la ligne aussi naturellement qu’une phrase parlée.</li>
           <li><strong>Un seul crochet marquant :</strong> trop lisse devient vite fade, trop heurté reste difficile à retenir. Une mélodie marque l’esprit lorsqu’une ligne calme par degrés conjoints s’accompagne d’<em>un</em> saut expressif ou d’un petit décalage rythmique.</li>
           <li><strong>La répétition avec un léger détour :</strong> quand le même motif revient aussitôt – un peu déplacé ou avec une note d’arrivée différente –, il paraît familier tout en gardant de l’élan.</li>
         </ul>
@@ -343,7 +343,7 @@ registerArticle({
           Casi nunca se te queda pegada una canción entera, sino un fragmento breve: un estribillo o un motivo de dos a cuatro compases. Bloques así caben cómodamente en la memoria de trabajo y se reproducen sin esfuerzo:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Contorno corto y fácil de cantar:</strong> las melodías pegadizas se mueven sobre todo por grados conjuntos (segundas y terceras). Tu oído sigue la línea con la naturalidad de una frase hablada.</li>
+          <li><strong>Contorno corto y fácil de cantar:</strong> las melodías pegadizas se mueven sobre todo por intervalos pequeños y fáciles de cantar (segundas y terceras). Tu oído sigue la línea con la naturalidad de una frase hablada.</li>
           <li><strong>Un único gancho llamativo:</strong> lo demasiado plano aburre pronto; lo demasiado anguloso cuesta recordarlo. Una melodía se graba mejor cuando combina una línea tranquila por pasos con <em>un</em> salto claro o un pequeño giro rítmico.</li>
           <li><strong>Repetición con un ligero cambio:</strong> cuando el mismo motivo vuelve enseguida – un poco desplazado o terminando en otra nota –, resulta familiar al instante sin perder frescura.</li>
         </ul>
@@ -428,7 +428,7 @@ registerArticle({
           Quasi mai ci resta in testa un brano intero, ma un frammento compatto – di solito un ritornello o un breve motivo di due o quattro battute. Il cervello afferra questi piccoli blocchi in un colpo solo e li ripete senza fatica:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Profilo breve e cantabile:</strong> le melodie che restano impresse procedono soprattutto per piccoli passi facili da cantare (seconde e terze). L’orecchio segue la linea con la naturalezza di una frase parlata.</li>
+          <li><strong>Profilo breve e cantabile:</strong> le melodie che restano impresse procedono soprattutto per piccoli intervalli facili da cantare (seconde e terze). L’orecchio segue la linea con la naturalezza di una frase parlata.</li>
           <li><strong>Un solo gancio memorabile:</strong> troppo lineare annoia presto, troppo spigoloso si dimentica facilmente. Una melodia si fissa quando a una linea scorrevole affianca <em>un</em> salto spiccato o un piccolo spostamento ritmico.</li>
           <li><strong>Ripetizione con una leggera svolta:</strong> quando lo stesso motivo ritorna subito dopo – un po’ spostato o con una nota d’arrivo diversa –, suona familiare ma resta vivo.</li>
         </ul>
@@ -513,7 +513,7 @@ registerArticle({
           Een oorwurm is bijna nooit een heel lied, maar een compact fragment – meestal een refrein of een kort motief van twee tot vier maten. Zulke bouwstenen pakt je brein in één keer op en speelt ze moeiteloos opnieuw af:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Korte, zingbare contour:</strong> typische oorwurmen bewegen vooral in kleine, goed zingbare stappen (secunden en tertsen). Je oor volgt de lijn net zo vanzelfsprekend als een gesproken zin.</li>
+          <li><strong>Korte, zingbare contour:</strong> typische oorwurmen bewegen vooral in kleine, goed zingbare stappen en sprongen (secunden en tertsen). Je oor volgt de lijn net zo vanzelfsprekend als een gesproken zin.</li>
           <li><strong>Eén opvallende haak:</strong> te glad wordt snel saai, te springerig blijft nauwelijks hangen. Een melodie nestelt zich het best wanneer een rustige lijn wordt gecombineerd met <em>één</em> duidelijke sprong of een kleine ritmische verschuiving.</li>
           <li><strong>Herhaling met een kleine draai:</strong> komt hetzelfde motief meteen daarna terug – licht verschoven of met een andere doeltoon –, dan voelt het direct vertrouwd en blijft het toch boeiend.</li>
         </ul>
@@ -598,7 +598,7 @@ registerArticle({
           En ørehænger er næsten aldrig en hel sang, men et kompakt uddrag – som regel et omkvæd eller et kort motiv på to til fire takter. Sådanne små byggeklodser får let plads i arbejdshukommelsen og kan afspilles om og om igen:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Kort, sangbar kontur:</strong> typiske ørehængere bevæger sig mest i små, lette trin (sekunder og tertser). Øret følger linjen lige uanstrengt som en talt sætning.</li>
+          <li><strong>Kort, sangbar kontur:</strong> typiske ørehængere bevæger sig mest i små, lette trin og spring (sekunder og tertser). Øret følger linjen lige uanstrengt som en talt sætning.</li>
           <li><strong>Én tydelig krog:</strong> bliver det for glat, mister vi interessen; bliver det for hoppende, er det svært at huske. En melodi sætter sig bedst når en rolig trinvis linje har <em>ét</em> tydelig spring eller en lille rytmisk forskydning.</li>
           <li><strong>Gentagelse med en lille drej:</strong> når det samme motiv kommer tilbage med det samme – lidt forskudt eller med en ny sluttone –, føles det både kendt og spændende.</li>
         </ul>
@@ -683,7 +683,7 @@ registerArticle({
           En øreorm er nesten aldri en hel sang, men et kompakt utdrag – som regel et refreng eller et kort motiv på to til fire takter. Slike små byggeklosser får lett plass i arbeidsminnet og kan spilles av om og om igjen:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Kort, sangbar kontur:</strong> typiske øreormer beveger seg mest i små, lette trinn (sekunder og terser). Øret følger linjen like uanstrengt som en talt setning.</li>
+          <li><strong>Kort, sangbar kontur:</strong> typiske øreormer beveger seg mest i små, lette trinn og sprang (sekunder og terser). Øret følger linjen like uanstrengt som en talt setning.</li>
           <li><strong>Én tydelig krok:</strong> blir det for glatt, mister vi interessen; blir det for hoppete, er det vanskelig å huske. En melodi setter seg best når en rolig trinnvis linje har <em>ett</em> tydelig sprang eller en liten rytmisk forskyvning.</li>
           <li><strong>Gjentakelse med en liten vri:</strong> når det samme motivet kommer tilbake med en gang – litt forskjøvet eller med en ny sluttone –, føles det både kjent og spennende.</li>
         </ul>
@@ -768,7 +768,7 @@ registerArticle({
           W głowie prawie nigdy nie gra cały utwór, lecz krótki wycinek – najczęściej refren albo motyw trwający dwa do czterech taktów. Takie porcje bez trudu mieszczą się w pamięci roboczej i dają się odtwarzać raz za razem:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Krótki, śpiewny kontur:</strong> chwytliwe melodie poruszają się głównie małymi, łatwymi do zaśpiewania krokami (sekundami i tercjami). Ucho podąża za taką linią równie swobodnie jak za wypowiedzianym zdaniem.</li>
+          <li><strong>Krótki, śpiewny kontur:</strong> chwytliwe melodie poruszają się głównie małymi, łatwymi do zaśpiewania krokami i skokami (sekundami i tercjami). Ucho podąża za taką linią równie swobodnie jak za wypowiedzianym zdaniem.</li>
           <li><strong>Jeden wyrazisty haczyk:</strong> zbyt gładka linia szybko się nudzi, a zbyt skoczna trudno zostaje w pamięci. Najbardziej zapada w pamięć spokojna melodia przełamana <em>jednym</em> wyraźnym skokiem albo drobnym przesunięciem rytmicznym.</li>
           <li><strong>Powtórzenie z lekką zmianą:</strong> gdy ten sam motyw wraca od razu po chwili – nieznacznie przesunięty lub z innym dźwiękiem docelowym –, brzmi znajomo, a zarazem wciąż ciekawie.</li>
         </ul>
@@ -853,7 +853,7 @@ registerArticle({
           V hlavě skoro nikdy neuvízne celá píseň, ale kompaktní úsek – většinou refrén nebo krátký motiv o dvou až čtyřech taktech. Právě takové stavební díly dokáže mozek uchopit najednou a přehrávat je znovu a znovu:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Krátká, zpěvná kontura:</strong> Typické chytlavé melodie se pohybují převážně v malých, dobře zpívatelných krocích (sekundy a tercie). Tvé ucho sleduje linku bez námahy jako vyslovenou větu.</li>
+          <li><strong>Krátká, zpěvná kontura:</strong> Typické chytlavé melodie se pohybují převážně v malých, dobře zpívatelných krocích a skocích (sekundy a tercie). Tvé ucho sleduje linku bez námahy jako vyslovenou větu.</li>
           <li><strong>Jediný výrazný háček:</strong> Příliš hladká melodie rychle nudí, příliš skákavá se skoro nedá zapamatovat. Obzvlášť chytlavá je, když na klidnou linku posadí <em>jeden</em> nápadný skok nebo malý rytmický posun.</li>
           <li><strong>Opakování s lehkou obměnou:</strong> Když se tentýž motiv hned potom vrátí – trochu posunutý nebo se změněným cílovým tónem –, působí okamžitě povědomě a zároveň zůstává zajímavý.</li>
         </ul>
@@ -938,7 +938,7 @@ registerArticle({
           Aklına takılan şey neredeyse hiçbir zaman bütün bir şarkı değildir; genellikle iki ila dört ölçülük kısa bir nakarat ya da küçük bir motiftir. Bu boyuttaki parçalar çalışma belleğine kolayca sığar ve zahmetsizce tekrarlanır:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Kısa ve söylenmesi kolay hat:</strong> Akılda kalan melodiler çoğunlukla küçük, rahatça mırıldanılabilen adımlarla (ikililer ve üçlülerle) ilerler. Kulağın bu çizgiyi konuşma cümlesi gibi kolayca takip eder.</li>
+          <li><strong>Kısa ve söylenmesi kolay hat:</strong> Akılda kalan melodiler çoğunlukla küçük, rahatça mırıldanılabilen aralıklarla (ikililer ve üçlülerle) ilerler. Kulağın bu çizgiyi konuşma cümlesi gibi kolayca takip eder.</li>
           <li><strong>Tek bir çarpıcı kanca:</strong> Fazla düz bir çizgi çabuk sıkar, fazla sıçramalı bir çizgi ise zor hatırlanır. Sakin adım adım giden bir hatta <em>tek</em> belirgin bir sıçrama ya da küçük bir ritmik kayma eklendiğinde melodi hemen iz bırakır.</li>
           <li><strong>Küçük bir dönüşle tekrar:</strong> Aynı motif hemen ardından biraz kaydırılarak ya da farklı bir hedef seste biterek döndüğünde hem tanıdık hem de canlı duyulur.</li>
         </ul>
@@ -1023,7 +1023,7 @@ registerArticle({
           У голові майже ніколи не звучить уся пісня цілком – зазвичай це короткий фрагмент, приспів або мотив на два-чотири такти. Такі компактні блоки легко вміщуються в робочій пам’яті й без зусиль повторюються:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Короткий, співучий контур:</strong> нав’язливі мелодії здебільшого рухаються невеликими, зручними для співу кроками (секундами й терціями). Вухо стежить за такою лінією так само легко, як за звичайною фразою.</li>
+          <li><strong>Короткий, співучий контур:</strong> нав’язливі мелодії здебільшого рухаються невеликими, зручними для співу кроками й стрибками (секундами й терціями). Вухо стежить за такою лінією так само легко, як за звичайною фразою.</li>
           <li><strong>Один яскравий гачок:</strong> надто рівна лінія швидко набридає, а надто стрибкоподібна погано запам’ятовується. Найкраще тримається в голові спокійна поступенева мелодія з <em>одним</em> виразним стрибком або невеликим ритмічним зсувом.</li>
           <li><strong>Повторення з легким поворотом:</strong> коли той самий мотив одразу повертається – трохи зміщений або з іншим кінцевим звуком –, він здається знайомим і водночас живим.</li>
         </ul>
@@ -1108,7 +1108,7 @@ registerArticle({
           ذہن میں اٹکنے والی چیز شاذ ہی پورا گانا ہوتی ہے؛ عموماً یہ دو سے چار بار کا ایک مختصر ٹکڑا یا کورس ہوتا ہے۔ اتنا چھوٹا حصہ ورکنگ میموری میں آسانی سے سما جاتا ہے اور بار بار چلتا رہتا ہے:
         </p>
         <ul class="article-steps-list">
-          <li><strong>مختصر اور گانے کے قابل لکیر:</strong> یاد رہنے والی دھنیں زیادہ تر چھوٹے اور آسان قدموں (سیکنڈ اور تھرڈ) میں چلتی ہیں۔ آپ کا کان اس لکیر کے ساتھ یوں چلتا ہے جیسے کوئی سادہ جملہ سن رہا ہو۔</li>
+          <li><strong>مختصر اور گانے کے قابل لکیر:</strong> یاد رہنے والی دھنیں زیادہ تر چھوٹے اور آسان انٹرولز (سیکنڈ اور تھرڈ) میں چلتی ہیں۔ آپ کا کان اس لکیر کے ساتھ یوں چلتا ہے جیسے کوئی سادہ جملہ سن رہا ہو۔</li>
           <li><strong>ایک نمایاں ہُک:</strong> بہت زیادہ سیدھی دھن جلدی بے رنگ لگتی ہے، اور بہت زیادہ اچھل کود والی دھن یاد رکھنا مشکل ہوتا ہے۔ دھن تب سب سے زیادہ اثر چھوڑتی ہے جب پرسکون قدموں کے ساتھ <em>ایک</em> نمایاں چھلانگ یا ہلکا سا ردھم کا موڑ شامل ہو۔</li>
           <li><strong>ہلکے بدلاؤ کے ساتھ تکرار:</strong> جب وہی موٹف فوراً دوبارہ آتا ہے – تھوڑا سا اوپر نیچے یا نئے اختتامی سُر کے ساتھ – تو وہ مانوس بھی لگتا ہے اور دلچسپ بھی رہتا ہے۔</li>
         </ul>
@@ -1193,7 +1193,7 @@ registerArticle({
           نادرًا ما يعلق في ذهنك عمل كامل؛ بل يكون في الغالب مقطعًا قصيرًا – لازمة أو جملة صغيرة من مازورتين إلى أربع موازير. هذه القطع المدمجة تسعها الذاكرة العاملة بسهولة وتعيد تشغيلها من دون جهد:
         </p>
         <ul class="article-steps-list">
-          <li><strong>خط قصير سهل الغناء:</strong> الألحان التي تلتصق بالذهن تتحرك غالبًا بخطوات صغيرة يسهل غناؤها (ثوانٍ وثوالث). فتتبعها أذنك بسلاسة كما تتبع جملة منطوقة.</li>
+          <li><strong>خط قصير سهل الغناء:</strong> الألحان التي تلتصق بالذهن تتحرك غالبًا بمسافات صغيرة يسهل غناؤها (ثوانٍ وثوالث). فتتبعها أذنك بسلاسة كما تتبع جملة منطوقة.</li>
           <li><strong>خطّاف واحد مميّز:</strong> الخط السلس أكثر من اللازم يملّ سريعًا، وكثير القفزات يصعب حفظه. يرسخ اللحن بقوة حين يجمع بين خط هادئ متدرّج و<em>قفزة واحدة</em> لافتة أو إزاحة إيقاعية خفيفة.</li>
           <li><strong>إعادة مع التفاتة لطيفة:</strong> عندما يعود الدافع اللحني نفسه مباشرة – مزاحًا قليلًا أو منتهيًا على نغمة جديدة – يبدو مألوفًا فورًا ويبقى حيويًا في الوقت نفسه.</li>
         </ul>
@@ -1278,7 +1278,7 @@ registerArticle({
           En öronmask är nästan aldrig en hel låt, utan ett kompakt utdrag – oftast en refräng eller ett kort motiv på två till fyra takter. Sådana små byggstenar ryms lätt i arbetsminnet och kan spelas upp om och om igen:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Kort, sångbar kontur:</strong> typiska öronmaskar rör sig mest i små, lättsjungna steg (sekunder och terser). Örat följer linjen lika ledigt som en talad mening.</li>
+          <li><strong>Kort, sångbar kontur:</strong> typiska öronmaskar rör sig mest i små, lättsjungna steg och språng (sekunder och terser). Örat följer linjen lika ledigt som en talad mening.</li>
           <li><strong>En enda tydlig krok:</strong> för slätt blir snabbt tråkigt, för hoppigt är svårt att minnas. En melodi fastnar bäst när en lugn stegvis linje får <em>ett</em> tydligt språng eller en liten rytmisk förskjutning.</li>
           <li><strong>Upprepning med en lätt vändning:</strong> när samma motiv kommer tillbaka direkt – lite förskjutet eller med en ny slutton – känns det genast välbekant utan att tappa spänning.</li>
         </ul>
@@ -1363,7 +1363,7 @@ registerArticle({
           Σχεδόν ποτέ δεν κολλάει στο μυαλό ένα ολόκληρο τραγούδι, αλλά ένα σύντομο απόσπασμα – συνήθως ένα ρεφρέν ή ένα μικρό μοτίβο δύο έως τεσσάρων μέτρων. Τέτοια κομμάτια χωρούν άνετα στη μνήμη εργασίας και παίζουν ξανά και ξανά χωρίς κόπο:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Σύντομο, τραγουδιστό περίγραμμα:</strong> οι μελωδίες που μένουν κινούνται κυρίως με μικρά, εύκολα βήματα (δευτέρες και τρίτες). Το αυτί ακολουθεί τη γραμμή τόσο φυσικά όσο μια προφορική φράση.</li>
+          <li><strong>Σύντομο, τραγουδιστό περίγραμμα:</strong> οι μελωδίες που μένουν κινούνται κυρίως με μικρά, εύκολα βήματα και πηδήματα (δευτέρες και τρίτες). Το αυτί ακολουθεί τη γραμμή τόσο φυσικά όσο μια προφορική φράση.</li>
           <li><strong>Ένα μόνο ξεχωριστό αγκίστρι:</strong> ό,τι είναι πολύ επίπεδο κουράζει γρήγορα, ενώ ό,τι πηδάει διαρκώς δεν μένει εύκολα. Μια μελωδία αποτυπώνεται όταν μια ήρεμη βηματική γραμμή συνδυάζεται με <em>ένα</em> χαρακτηριστικό άλμα ή μια μικρή ρυθμική μετατόπιση.</li>
           <li><strong>Επανάληψη με μικρή στροφή:</strong> όταν το ίδιο μοτίβο επιστρέφει αμέσως – λίγο μετατοπισμένο ή με άλλη νότα κατάληξης –, ακούγεται αμέσως οικείο αλλά και ζωντανό.</li>
         </ul>
@@ -1448,7 +1448,7 @@ registerArticle({
           Korvamato on tuskin koskaan koko kappale. Yleensä se on tiivis pätkä – kertosäkeen koukku tai lyhyt, kahden tai neljän tahdin aihe. Sen kokoiset palat mahtuvat hyvin työmuistiin ja soivat uudelleen vaivatta:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Lyhyt, laulettava linja:</strong> Tarttuvat melodiat kulkevat enimmäkseen pienin, helposti laulettavin askelin (sekunnein ja terssein). Korvasi seuraa linjaa yhtä luontevasti kuin puhuttua lausetta.</li>
+          <li><strong>Lyhyt, laulettava linja:</strong> Tarttuvat melodiat kulkevat enimmäkseen pienin, helposti laulettavin askelin ja hypyin (sekunnein ja terssein). Korvasi seuraa linjaa yhtä luontevasti kuin puhuttua lausetta.</li>
           <li><strong>Yksi mieleen jäävä koukku:</strong> Liian sileä tuntuu ennalta arvattavalta, liian hyppivää on vaikea pitää mielessä. Melodia tarttuu parhaiten, kun rauhallinen asteittainen linja yhdistyy <em>yhteen</em> tunnusomaiseen hyppyyn tai rytmiseen käänteeseen.</li>
           <li><strong>Toisto pienellä käänteellä:</strong> Kun sama aihe palaa heti – hieman siirrettynä tai uuteen säveleen päättyen – se tuntuu tutulta ja pysyy silti kiinnostavana.</li>
         </ul>
@@ -1533,7 +1533,7 @@ registerArticle({
           O que gruda quase nunca é a música inteira. Geralmente é um trecho compacto: o gancho do refrão ou um motivo curto de dois a quatro compassos. Pedaços desse tamanho cabem bem na memória de trabalho e se repetem sem esforço:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Contorno curto e cantável:</strong> melodias marcantes andam sobretudo em passos pequenos e fáceis de cantar (segundas e terças). O ouvido segue a linha com a naturalidade de uma frase falada.</li>
+          <li><strong>Contorno curto e cantável:</strong> melodias marcantes andam sobretudo em passos e saltos pequenos, fáceis de cantar (segundas e terças). O ouvido segue a linha com a naturalidade de uma frase falada.</li>
           <li><strong>Um gancho marcante:</strong> liso demais fica previsível; saltado demais é difícil de guardar. Uma melodia gruda melhor quando uma linha calma por graus conjuntos se junta a <em>um</em> salto ou toque rítmico diferente.</li>
           <li><strong>Repetição com uma pequena virada:</strong> quando o mesmo motivo volta logo, um pouco deslocado ou terminando em outra nota, ele parece familiar na hora e continua interessante.</li>
         </ul>
@@ -1618,7 +1618,7 @@ registerArticle({
           頭から離れないのは、曲全体であることはほとんどありません。たいていは短い断片、サビのフックや2〜4小節の動機です。このくらいの大きさは作業記憶にすっぽり収まり、楽々と再生されます：
         </p>
         <ul class="article-steps-list">
-          <li><strong>短くて歌いやすい形：</strong>覚えやすいメロディは、主に小さな、歌いやすい歩み（2度と3度）で動きます。耳は、話し言葉のように自然に線を追います。</li>
+          <li><strong>短くて歌いやすい形：</strong>覚えやすいメロディは、主に小さな、歌いやすい音程（2度と3度）で動きます。耳は、話し言葉のように自然に線を追います。</li>
           <li><strong>心に残るフックが1つ：</strong>なめらかすぎると先が読め、跳びすぎると覚えにくくなります。いちばん残るのは、落ち着いた順次進行に、特徴のある跳躍やリズムが<em>1つ</em>だけあるメロディです。</li>
           <li><strong>少しだけ変えた繰り返し：</strong>同じ動機がすぐに、少しずれたり、新しい音に着いたりして戻ってくると、なじみがあるのに飽きません。</li>
         </ul>
@@ -1703,7 +1703,7 @@ registerArticle({
           귀벌레는 거의 언제나 노래 전체가 아니라 짧은 조각이에요. 대개 후렴이나 두 마디에서 네 마디짜리 짧은 동기예요. 뇌는 바로 이런 조각을 한 번에 잡아서 자꾸 다시 틀 수 있어요:
         </p>
         <ul class="article-steps-list">
-          <li><strong>짧고 부르기 쉬운 선:</strong> 전형적인 귀벌레는 주로 부르기 쉬운 작은 걸음(2도와 3도)으로 움직여요. 귀는 말 한마디처럼 힘들이지 않고 선을 따라가요.</li>
+          <li><strong>짧고 부르기 쉬운 선:</strong> 전형적인 귀벌레는 주로 부르기 쉬운 작은 음정(2도와 3도)으로 움직여요. 귀는 말 한마디처럼 힘들이지 않고 선을 따라가요.</li>
           <li><strong>눈에 띄는 고리 딱 하나:</strong> 너무 매끄러우면 금방 지루하고, 너무 뛰면 외우기 어려워요. 차분한 선에 눈에 띄는 도약 <em>하나</em>나 작은 리듬의 엇갈림이 있을 때 멜로디가 특히 귀에 잘 남아요.</li>
           <li><strong>살짝 비튼 반복:</strong> 같은 동기가 바로 이어서 한 번 더, 조금 옮겨지거나 목표 음이 바뀌어 돌아오면 바로 익숙하면서도 여전히 재미있어요.</li>
         </ul>
@@ -1788,7 +1788,7 @@ registerArticle({
           A fülbemászó dallam szinte sosem egy egész dal, hanem egy tömör részlet – többnyire egy refrén vagy egy rövid, két-négy ütemes motívum. Pontosan az ilyen építőelemeket tudja az agyad egyetlen mozdulattal megragadni és újra meg újra lejátszani:
         </p>
         <ul class="article-steps-list">
-          <li><strong>Rövid, énekelhető dallamvonal:</strong> a jellegzetes fülbemászó dallamok túlnyomórészt kis, jól énekelhető lépésekben mozognak (szekundokban és tercekben). A füled könnyedén követi a vonalat, mint egy kimondott mondatot.</li>
+          <li><strong>Rövid, énekelhető dallamvonal:</strong> a jellegzetes fülbemászó dallamok túlnyomórészt kis, jól énekelhető lépésekben és ugrásokban mozognak (szekundokban és tercekben). A füled könnyedén követi a vonalat, mint egy kimondott mondatot.</li>
           <li><strong>Egyetlen jellegzetes horog:</strong> ami túl sima, hamar unalmas lesz, ami túl ugrálós, alig jegyezhető meg. Különösen fülbemászó egy dallam, ha egy nyugodt vonalra <em>egyetlen</em> feltűnő ugrást vagy kis ritmikai eltolást tesz.</li>
           <li><strong>Ismétlés kis csavarral:</strong> ha ugyanaz a motívum közvetlenül utána még egyszer visszatér – kissé eltolva vagy más célhanggal –, azonnal ismerős lesz, és közben izgalmas is marad.</li>
         </ul>

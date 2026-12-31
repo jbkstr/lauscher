@@ -2153,7 +2153,7 @@ const RHYTHM_DICTATION_CELLS = {
   sixteenth4:       { key: "sixteenth4",       symbol: "♬",     short: "4×16tel",       label: "Vier Sechzehntel",                  offsets: [0, 0.25, 0.5, 0.75] },
   dotEighth16:      { key: "dotEighth16",      symbol: "♩.♬",  short: "Lang–kurz",     label: "Punktierte Achtel + Sechzehntel",   offsets: [0, 0.75] },
   sixteenDotEighth: { key: "sixteenDotEighth", symbol: "♬♩.",  short: "Kurz–lang",     label: "Sechzehntel + punktierte Achtel",   offsets: [0, 0.25] },
-  sync16:           { key: "sync16",           symbol: "Synk.", short: "16.-Synkope",   label: "16tel-Pause + 16tel-Synkopen",      offsets: [0.25, 0.75] }
+  sync16:           { key: "sync16",           symbol: "Synk.", short: "16tel-Synkope",   label: "16tel-Pause + 16tel-Synkopen",      offsets: [0.25, 0.75] }
 };
 
 const RHYTHM_DICTATION_LEVELS = {

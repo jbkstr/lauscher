@@ -78,7 +78,7 @@ registerRenderers("vocals", {
         <span class="k-ratio-chip">Stimmfächer &amp; Aufbau</span>
       </div>
       <h4>Wie ein Chor aufgeteilt ist: SATB &amp; Stimmlagen</h4>
-      <p>Der Standard für gemischte Chöre weltweit heißt <strong>SATB</strong> – benannt nach den vier Hauptstimmen von oben nach unten. In größeren Chören werden jede dieser vier Gruppen oft nochmals in I (höher/heller) und II (tiefer/dunkler) aufgeteilt (achtstimmig: <em>SSAATTBB</em>).</p>
+      <p>Der Standard für gemischte Chöre weltweit heißt <strong>SATB</strong> – benannt nach den vier Hauptstimmen von oben nach unten. In größeren Chören wird jede dieser vier Gruppen oft nochmals in I (höher/heller) und II (tiefer/dunkler) aufgeteilt (achtstimmig: <em>SSAATTBB</em>).</p>
 
       <div class="physics-fact-grid">
         <div class="physics-fact-item">

@@ -189,9 +189,10 @@ function renderMusicalFormArticle(copy) {
     </div>`;
 }
 
-// Die Werktitel bleiben im Original. Die Hörknöpfe spielen eigene Miniaturen.
+// Die Werktitel bleiben im Original, Namen stehen auf Deutsch in der üblichen Form (Strawinsky, Händel).
+// Die Hörknöpfe spielen eigene Miniaturen.
 function renderMusicHistoryArticle(copy) {
-  const sections = MUSIC_HISTORY_PERIODS.map(({ key, years, composer, work }) => {
+  const sections = MUSIC_HISTORY_PERIODS.map(({ key, years, composer, composerDe, work }) => {
     const [title, body, cue] = copy[key];
     return `
       <section class="k-meta-box">
@@ -201,7 +202,7 @@ function renderMusicHistoryArticle(copy) {
         </h3>
         <p>${escapeHtml(body)}</p>
         <button type="button" class="btn-tool" data-play-melody-demo="history-${key}"><span class="demo-action">${escapeHtml(tr("Abspielen", "Play"))}</span> · ${escapeHtml(cue)}</button>
-        <p><strong>${escapeHtml(copy.listen)}</strong> <bdi dir="ltr">${escapeHtml(composer)}</bdi><br>
+        <p><strong>${escapeHtml(copy.listen)}</strong> <bdi dir="ltr">${escapeHtml(getAppLanguage() === "de" && composerDe || composer)}</bdi><br>
           <bdi dir="ltr"><em>${escapeHtml(work)}</em></bdi></p>
       </section>`;
   }).join("");
@@ -226,7 +227,7 @@ function renderMusicHistoryArticle(copy) {
 function renderMusicalGenresArticle(copy) {
   const sections = Object.entries(MUSICAL_GENRE_GROUPS).map(([group, entries]) => `
     <h3>${escapeHtml(copy[group])}</h3>
-    ${entries.map(({ key, work, lang }) => {
+    ${entries.map(({ key, work, workDe, lang }) => {
       const [name, description, cue] = copy[key];
       return `
         <section class="k-meta-box genre-entry">
@@ -234,7 +235,7 @@ function renderMusicalGenresArticle(copy) {
           <p>${escapeHtml(description)}</p>
           ${cue ? `<button type="button" class="btn-tool" data-play-melody-demo="genre-${key}"><span class="demo-action">${escapeHtml(tr("Abspielen", "Play"))}</span> · ${escapeHtml(cue)}</button>` : ""}
           <p><strong>${escapeHtml(copy.listen)}</strong></p>
-          <p${lang ? ` lang="${lang}"` : ""}><bdi dir="ltr">${escapeHtml(work)}</bdi></p>
+          <p${lang ? ` lang="${lang}"` : ""}><bdi dir="ltr">${escapeHtml(getAppLanguage() === "de" && workDe || work)}</bdi></p>
         </section>`;
     }).join("")}`).join("");
   return `

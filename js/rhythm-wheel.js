@@ -137,7 +137,7 @@ const RHYTHM_WHEEL_FIGURES = [
     ratio: "¾ + ¼",
     getName: () => tr("Punktierte Achtel + Sechzehntel", "Dotted Eighth + 16th"),
     getDesc: () => tr(
-      "Sehr lang – kurz: dreiviertel des Schlages halten, dann ein knackiger Nachschlag.",
+      "Sehr lang – kurz: drei Viertel des Schlages halten, dann ein knackiger Nachschlag.",
       "Very long – short: holds for three quarters of the beat before a crisp pickup."
     ),
     words: { de: "Pflau-me", en: "Moun-tain" },

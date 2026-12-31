@@ -1618,8 +1618,10 @@ function generateMidiScaleExercise() {
   const extra = MIDI_EXTRA_SCALES[scaleKey];
   const modeDef = extra ? null : (getLocalizedModeDef(scaleKey) || getLocalizedModeDef("ionian"));
   const intervals = extra ? [...extra.intervals] : [...modeDef.intervals];
-  // baseRoman: Name ohne angehängte Stufe („Lydisch“ statt „Lydisch (4)“)
-  const scaleName = extra ? tr(extra.labelDe, extra.labelEn) : (modeDef.baseRoman || modeDef.roman || modeDef.short || scaleKey);
+  // baseRoman: Name ohne angehängte Stufe („Lydisch“ statt „Lydisch (4)“). Harmonisch Moll hat dort nur eine Abkürzung
+  const scaleName = extra ? tr(extra.labelDe, extra.labelEn)
+    : scaleKey === "harm_minor" ? tr("Harmonisch Moll", "Harmonic Minor")
+    : (modeDef.baseRoman || modeDef.roman || modeDef.short || scaleKey);
 
   const rootMidi = 60 + rootPc - (rootPc >= 9 ? 12 : 0); // A3 (57) bis G#4 (68)
   // Jeder Schritt ein neuer Stammton. Harmonisch und melodisch Moll heißen wie ihre Tonart: gis-Moll (5 ♯), nicht as-Moll (7 ♭)

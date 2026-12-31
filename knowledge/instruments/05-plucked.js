@@ -1346,7 +1346,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         hu: "Arab maqámzene, indiai rágák és japán klasszikus zene"
       }),
       earTip: text({
-        "de": "Oud klingt warm, rund und holzig-intuitiv ohne Bünde; Sitar schwirrt obertonreich über mitschwingenden Saiten.",
+        "de": "Oud klingt warm, rund und holzig ohne Bünde; Sitar schwirrt obertonreich über mitschwingenden Saiten.",
         "en": "Oud sounds warm, round, and woody without frets; sitar buzzes with shimmering overtones over sympathetic strings.",
         "fr": "L’oud sonne chaud, rond et boisé sans frettes ; le sitar bourdonne d’harmoniques chatoyantes sur ses cordes sympathiques.",
         "es": "El oud suena cálido, redondo y amaderado sin trastes; el sitar zumba rico en armónicos sobre sus cuerdas simpáticas.",
@@ -1357,7 +1357,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "pl": "Oud brzmi ciepło, okrągło i drewniano bez progów; sitar wibruje bogactwem alikwotów nad dywanem strun rezonansowych.",
         "cs": "Úd zní teple, kulatě a dřevitě, bez pražců; sitár bzučí bohatstvím harmonických tónů nad spoluznějícími strunami.",
         "tr": "Ud perdesiz klavyesiyle sıcak, yuvarlak ve ahşap tınlar; sitar ise birlikte titreşen teller üzerinde doğuşkanlarla uğuldar.",
-        "uk": "Уд звучить тепло, округло й інтуїтивно-дерев’яно без ладів; ситар дзижчить багатими обертонами поверх співзвучних струн.",
+        "uk": "Уд звучить тепло, округло й дерев’яно без ладів; ситар дзижчить багатими обертонами поверх співзвучних струн.",
         "ur": "عود بغیر فریٹس کے گرم، گول اور لکڑی دار بجتا ہے؛ ستار ہمنوا تاروں کے اوپر گونج دار جھنکار بکھیرتا ہے۔",
         "ar": "العود دافئ ومستدير وخشبي بلا دساتين؛ أما السيتار فيرنّ بثراء توافقي فوق أوتار تعاطفية مهتزة.",
         sv: "Ouden låter varm, rund och träig utan band. Sitaren surrar med skimrande övertoner över resonanssträngar.",

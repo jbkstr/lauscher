@@ -1155,7 +1155,7 @@ registerData("INTONATION_REFERENCE_COPY", {
       hu: "<strong>Alaphang és kvint mint támpont:</strong> a basszus és a kvint tartja az alapot. Ha ezek nyugodtan állnak, a tercek és a szextek szinte maguktól megtalálják a helyüket."
     }),
     text({
-      "de": "<strong>Lautstärke &amp; Lage:</strong> Beim lauter Werden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören.",
+      "de": "<strong>Lautstärke &amp; Lage:</strong> Beim Lauterwerden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören.",
       "en": "<strong>Volume &amp; register:</strong> Crescendos and high notes easily push voices and instruments sharp — stay physically relaxed and listen downward toward the bass.",
       "fr": "<strong>Volume &amp; registre :</strong> Dans les crescendos ou l’aigu, beaucoup de voix et d’instruments montent trop haut — rester détendu et écouter vers la basse.",
       "es": "<strong>Volumen y registro:</strong> Al crecer en intensidad o subir al agudo es fácil quedarse alto — mantén el cuerpo suelto y escucha hacia el bajo.",

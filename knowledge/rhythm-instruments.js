@@ -531,7 +531,7 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       hu: "Kerek, üreges dobütések zizegés nélkül, amelyek lépcsőzetesen ereszkednek magasról mélyre."
     }),
     desc: text({
-      "de": "Mehrere unterschiedlich groß gestimmte Trommeln ohne Snareteppich. Sie erzeugen einen warmen, tonhaften Fall von hoch nach tief für Übergänge vor dem Refrain.",
+      "de": "Mehrere unterschiedlich große Trommeln ohne Snareteppich. Sie erzeugen einen warmen, tonhaften Fall von hoch nach tief für Übergänge vor dem Refrain.",
       "en": "Graded drums without snare wires beneath them. Tuned from high to low, they cascade down in pitch to link verses into choruses.",
       "fr": "Fûts accordés sans timbre inférieur. Réglés de l’aigu vers le grave, ils dévalent la batterie pour annoncer l’arrivée du refrain.",
       "es": "Tambores afinados sin bordonera inferior. Ordenados del agudo al grave, recorren la batería para anunciar la llegada del estribillo.",

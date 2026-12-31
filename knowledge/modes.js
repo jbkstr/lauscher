@@ -215,7 +215,7 @@ registerData("MODES_ENCYCLOPEDIA", [
       hu: "A hét diatonikus módusz közül a legvilágosabb. Mivel a ♯4 elkerüli a dúr terc fölötti kényes félhangot („avoid note”), a líd lebegő, álomszerű és határtalan – földhözragadt súly nélkül."
     }),
     usage: text({
-      "de": "<strong>Musikalische Funktion:</strong> Ideal für Filmmusik, Staunen und Sci-Fi (John Williams <em>E.T.</em>, <em>Die Simpsons</em>-Titelthema, Danny Elfman), virtuosen Rock (Joe Satriani, Steve Vai) sowie im Jazz über stehende Maj7(♯11)-Akkorde.",
+      "de": "<strong>Musikalische Funktion:</strong> Ideal für Filmmusik, Staunen und Sci-Fi (John Williams <em>E.T.</em>, das Titelthema der <em>Simpsons</em>, Danny Elfman), virtuosen Rock (Joe Satriani, Steve Vai) sowie im Jazz über stehende Maj7(♯11)-Akkorde.",
       "en": "<strong>Musical Use:</strong> Huge favorite for wonder, sci-fi &amp; film scores (John Williams <em>E.T.</em>, <em>The Simpsons</em> theme, Danny Elfman), expressive shred guitar (Joe Satriani, Steve Vai), and hovering Maj7(♯11) chords in jazz.",
       "fr": "<strong>Usage musical :</strong> Très prisé pour l’émerveillement et la science-fiction au cinéma (John Williams <em>E.T.</em>, thème des <em>Simpson</em>, Danny Elfman), le rock instrumental (Joe Satriani, Steve Vai) et les accords flottants Maj7(♯11) en jazz.",
       "es": "<strong>Uso musical:</strong> Muy apreciado en el cine para el asombro y la ciencia ficción (John Williams <em>E.T.</em>, tema de <em>Los Simpson</em>, Danny Elfman), en el rock instrumental (Joe Satriani, Steve Vai) y en los acordes flotantes Maj7(♯11) del jazz.",
