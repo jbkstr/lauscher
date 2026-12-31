@@ -785,7 +785,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>انٹرول علامتیں کیسے کام کرتی ہیں</h3>
       <ul class="article-steps-list">
-        <li><strong>حرف = نوعیت (پرفیکٹ، میجر، مائنر)، عدد = فاصلہ (<code>1</code>–<code>9</code>):</strong> عدد اسکیل کے قدم گنتا ہے (<code>1</code> = یونی سن، <code>3</code> = تھرڈ … <code>9</code> = نائنتھ)، جبکہ حرف درست سیمی ٹون ناپ بتاتا ہے۔</li>
+        <li><strong>حرف = نوعیت (پرفیکٹ، میجر، مائنر)، عدد = فاصلہ (<code>1</code>–<code>9</code>):</strong> عدد اسکیل کے قدم گنتا ہے (<code>1</code> = یونی سن، <code>3</code> = تھرڈ … <code>9</code> = نائنتھ)، جبکہ حرف درست سیمی ٹون ناپ بتاتا ہے۔</li>
         <li><strong><code>P</code> = پرفیکٹ:</strong> <code>P1</code>، <code>P4</code>، <code>P5</code> اور <code>P8</code> کے لیے — ان میں میجر/مائنر کی تقسیم نہیں ہوتی۔</li>
         <li><strong><code>M</code> اور <code>m</code> (عالمی) یا <code>G</code> اور <code>k</code> (جرمن):</strong> <code>2, 3, 6, 7, 9</code> کے لیے: بڑا حرف <strong><code>M</code></strong> (میجر) چوڑے اور روشن سُر کو اور چھوٹا <strong><code>m</code></strong> (مائنر) 1 سیمی ٹون کم کو ظاہر کرتا ہے۔</li>
         <li><strong><code>TT</code> = ٹرائی ٹون:</strong> 6 سیمی ٹونز کا مرکز عین <code>P4</code> اور <code>P5</code> کے درمیان۔</li>
@@ -839,7 +839,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>كيف تعمل رموز المسافات</h3>
       <ul class="article-steps-list">
-        <li><strong>الحرف = الصفة (تامة، كبيرة، صغيرة)، الرقم = مسافة السلم (<code>1</code>–<code>9</code>):</strong> يعدّ الرقم درجات السلم من نغمة البداية (<code>1</code> = تطابق، <code>2</code> = ثانية، <code>3</code> = ثالثة … حتى <code>9</code> = تاسعة)، بينما توضّح البادئة العرض الدقيق بأنصاف النغمات.</li>
+        <li><strong>الحرف = الصفة (تامة، كبيرة، صغيرة)، الرقم = مسافة السلم (<code>1</code>–<code>9</code>):</strong> يعدّ الرقم درجات السلم من نغمة البداية (<code>1</code> = تطابق، <code>2</code> = ثانية، <code>3</code> = ثالثة … حتى <code>9</code> = تاسعة)، بينما توضّح البادئة العرض الدقيق بأنصاف النغمات.</li>
         <li><strong><code>P</code> = تام (Perfect):</strong> يُستخدم للتطابق (<code>P1</code>)، والرابعة (<code>P4</code>)، والخامسة (<code>P5</code>)، والأوكتاف (<code>P8</code>). المسافات التامة لا تنقسم إلى كبير/صغير — بل تنطبق بصفاء صوتي مفتوح.</li>
         <li><strong><code>M</code> و <code>m</code> (دولي) أو <code>G</code> و <code>k</code> (ألماني):</strong> للثانيات (<code>2</code>)، والثالثات (<code>3</code>)، والسادسات (<code>6</code>)، والسابعات (<code>7</code>)، والتاسعات (<code>9</code>):<br>
           – <strong>الحرف الكبير <code>M</code></strong> (<em>Major</em>، وبالألمانية <strong><code>G</code></strong> = <em>Groß</em>) يشير إلى النسخة الأوسع والأكثر إشراقاً (مثلاً <code>M3</code> / <code>G3</code> = ثالثة كبيرة، 4 أنصاف نغمات).<br>
