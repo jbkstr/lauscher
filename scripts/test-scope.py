@@ -119,6 +119,7 @@ TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
 CONTEXT_TOOL_RE = re.compile(
     r"^scripts/((context|build-map|stylesheets|test-scope|glossary|claude-guard-generated)\.py|tests/(test_context\.py|lib/.+|[^/]+\.test\.js)|run-tests\.js)$"
 )
+UNITS_TOOL_RE = re.compile(r"^scripts/((check_identifiers|js_units|check-moves)\.py|tests/test_js_units\.py)$")
 GLOSSARY_TOOL_RE = re.compile(
     r"^(i18n/glossary\.json|scripts/(glossary|i18n-batch|knowledge-batch)\.py|scripts/tests/test_glossary\.py)$"
 )
@@ -130,6 +131,8 @@ BUILD_SCRIPT_CHECKS = {
     "scripts/build-mobile-bundle.py": "python3 scripts/build-mobile-bundle.py --check",
     "scripts/check-project.py": "python3 scripts/check-project.py (Prüfskript selbst geändert → einmal komplett)",
     "scripts/check_identifiers.py": "python3 scripts/check-project.py --no-tests",
+    "scripts/js_units.py": "python3 -m unittest scripts/tests/test_js_units.py",
+    "scripts/check-moves.py": "python3 -m unittest scripts/tests/test_js_units.py",
     "scripts/text-layout-smoke.js": "runLauscherTextSmokeSelfTest() im Browser (muss ok: true liefern)",
     "scripts/browser-smoke.js": "runLauscherSmoke({ modes: […] }) mit 1–2 Modi im Browser",
     "scripts/a11y-smoke.js": "python3 scripts/browser-check.py --a11y --self-test",

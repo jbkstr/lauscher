@@ -173,6 +173,8 @@ def check_undefined_identifiers(root: Path, scripts: list[str], errors: list[str
     html = index_html if index_html is not None else (root / "index.html").read_text(encoding="utf-8")
     for issue in check_identifiers.find_dead_dom_ids(root, scripts, html, raw_sources=raw_sources):
         errors.append(f"Tote DOM-ID: {issue}")
+    for issue in check_identifiers.find_unused_globals(root, scripts, html, raw_sources=raw_sources):
+        errors.append(f"Ungenutzter Name: {issue}")
 
 
 def check_i18n_and_knowledge(

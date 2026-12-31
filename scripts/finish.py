@@ -251,6 +251,8 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
             steps.append(("test-context", [py, "-m", "unittest", "scripts/tests/test_context.py"], False))
         if any(scope.GLOSSARY_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
             steps.append(("test-glossary", [py, "-m", "unittest", "scripts/tests/test_glossary.py"], False))
+        if any(scope.UNITS_TOOL_RE.match(f) for f in files) or args.tier == "deep" or args.force:
+            steps.append(("test-js-units", [py, "-m", "unittest", "scripts/tests/test_js_units.py"], False))
         if CONTRAST_TOOL_FILES.intersection(files) or args.tier == "deep" or args.force:
             steps.append(("test-contrast", [py, "-m", "unittest", "scripts/tests/test_check_css_contrast.py"], False))
 
