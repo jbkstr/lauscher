@@ -113,14 +113,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–437` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5674 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5675 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L687), `#viewCategory` (L1015), `#viewPaths` (L1022), `#viewPathDetail` (L1025), `#viewCategoryHelp` (L1032), `#viewExamSetup` (L1039), `#viewTools` (L1046), `#viewKnowledge` (L1195), `#viewKnowledgeDetail` (L1644), `#viewSpace` (L1651), `#viewExercise` (L1876), `#viewExamResult` (L2166), `#viewWarmup` (L2173), `#viewMetronome` (L2274), `#viewTuner` (L2409), `#viewFreeplay` (L2497), `#viewFretboard` (L2599), `#viewCircle` (L2777), `#viewCapo` (L2784), `#viewNashville` (L2791), `#viewDrone` (L2812), `#viewTranspose` (L2911), `#viewPianoGuide` (L2918)
 - **Modals:** `#exerciseTutorialBackdrop` (L2144), `#mixerBackdrop` (L3144), `#settingsBackdrop` (L3295), `#breakReminderBackdrop` (L4239), `#pathDayEndBackdrop` (L4255), `#majorMinorBreakBackdrop` (L4274), `#pathMarksBackdrop` (L4291), `#innerHearingBackdrop` (L4302), `#listeningAidBackdrop` (L4331), `#themeUnlockBackdrop` (L4366), `#homeworkShareBackdrop` (L4385), `#lessonCardBackdrop` (L4439), `#homeworkStartBackdrop` (L4456), `#settingsReceiveBackdrop` (L4484), `#whySoundBackdrop` (L4508), `#hearingComparisonBackdrop` (L4528), `#dailyRoundBackdrop` (L4569), `#explorerPinBackdrop` (L4679), `#accountSheetBackdrop` (L4719), `#profileImportBackdrop` (L5002), `#appInstallBackdrop` (L5054), `#aboutBackdrop` (L5085)
   - **`#settingsBackdrop` Unter-Sektionen:** `Lautstärke & Klang` (L3316), `Entdecker-Modus` (L3351), `Übungen & Lernhilfen` (L3373), `Pausen` (L3480), `Geräte & Timing` (L3520), `Sprache & Schreibweise` (L3551), `Optik & Farbschema` (L3607), `App & Daten` (L3844), `sub:share-settings` (L3925), `sub:paste-link` (L3944), `sub:explorer-pin` (L3959), `sub:distance-help` (L3980), `sub:local-reminder` (L4003), `sub:tap-latency` (L4044), `sub:midi` (L4062), `sub:language` (L4125), `sub:color-vision` (L4153)
   - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4784), `#mixBuilderCatalogPanel` (L4809)
-  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5311), `#aboutHelpPane` (L5324), `#aboutWhatsNewPane` (L5430)
-- **Kern-Anker:** `#startupSplash` (L172), `#welcomeOnboarding` (L189), `#exerciseModuleCard` (L1903), `#bottomNav` (L3074), `#a11yAnnouncer` (L5444)
+  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5312), `#aboutHelpPane` (L5325), `#aboutWhatsNewPane` (L5431)
+- **Kern-Anker:** `#startupSplash` (L172), `#welcomeOnboarding` (L189), `#exerciseModuleCard` (L1903), `#bottomNav` (L3074), `#a11yAnnouncer` (L5445)
 - **Skript-Ladeliste:** ab `L184` (207 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
