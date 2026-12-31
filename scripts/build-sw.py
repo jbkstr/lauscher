@@ -34,7 +34,10 @@ LEGAL_PAGES = ("imprint.html", "privacy.html", "terms.html", "licenses.html")
 # aktuell, und ohne Netz gäbe es dort ohnehin nichts zu laden. /android leitet .github/cloudflare/_redirects auf die Datei.
 ANDROID_PAGE = "android.html"
 ANDROID_PAGE_DIR = "android-page"
-ONLINE_PAGES = ("./android", "./android.html", "./entdecken", "./discover.html")
+# Seite für Lehrkräfte (/lehrkraefte und /teachers): ebenso
+TEACHERS_PAGE = "teachers.html"
+TEACHERS_PAGE_DIR = "teachers-page"
+ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html")
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
@@ -55,6 +58,7 @@ def collect_online_only_assets(root: Path) -> list[str]:
     rels = []
     for page, folder, extensions in (
         (ANDROID_PAGE, ANDROID_PAGE_DIR, {".webp", ".js"}),
+        (TEACHERS_PAGE, TEACHERS_PAGE_DIR, {".webp", ".svg", ".js"}),
         ("discover.html", "discover-page", {".css", ".js", ".m4a"}),
     ):
         if (root / page).is_file():
@@ -194,7 +198,7 @@ const RUNTIME_KEY_BY_HREF = new Map(
   Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
 );
 
-// Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
+// Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
 const ONLINE_PAGE_HREFS = new Set(__ONLINE_PAGES__.map((url) => new URL(url, self.location).href));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL(__DOWNLOADS__, self.location).href;
