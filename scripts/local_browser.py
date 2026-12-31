@@ -114,7 +114,9 @@ def browser(chrome=None, *, warnings=False, a11y=False, engine='chrome', delay=0
                 '--disable-sync', '--autoplay-policy=no-user-gesture-required', 'about:blank'],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             try:
-                for _ in range(100):
+                # Auf einem frischen CI-Rechner braucht der allererste Start schon mal länger als 15 s
+                end = time.monotonic() + 60
+                while time.monotonic() < end:
                     if proc.poll() is not None:
                         raise RuntimeError('Chrome beendet')
                     try:
