@@ -270,6 +270,137 @@ module.exports = t => {
     assert.equal(sb.canPracticeAnswerPair(state.currentExercise, ["maj", "min"]), false, "„Typ + Stellung“ hat zwei Antwortreihen");
   });
 
+  /** Startet den Vergleich wie „Vergleichen“ auf der Startseite, ohne Ansichtswechsel */
+  function startDrill(ctx, state, scope, keys) {
+    const toasts = [];
+    sb.showAppToast = text => { if (!/^Meilenstein/.test(text)) toasts.push(text); };
+    sb.switchView = () => { sb.generateExercise(); };
+    assert.equal(sb.startFocusDrill({ scope, keys }), true, `${scope}: ${keys}`);
+    return toasts;
+  }
+
+  function solveDrillTask(state) {
+    const ex = state.currentExercise;
+    sb.noteSessionReviewAnswer(ex, true);
+    sb.recordExerciseStreakSuccess(ex);
+    sb.generateExercise();
+    return ex;
+  }
+
+  t.test("Vergleich: zuerst vier Aufgaben nur mit dem Paar, dann vier mit der ganzen Stufe", { tier: "fast" }, ctx => {
+    const state = open(ctx, "interval-harmonic", 5);
+    ctx.useFakeTimers();
+    ctx.dom();
+    const pool = [...state.currentExercise.answerPool];
+    const levelStats = () => state.profile.levelStats["interval-harmonic:5"]?.[0] || 0;
+    for (let round = 0; round < 25; round++) {
+      state.answerSelection = { scope: "interval-harmonic:5", keys: ["P1", "P8"] };
+      const toasts = startDrill(ctx, state, "interval-harmonic", ["P4", "P5"]);
+      const solvedBefore = levelStats();
+      const heard = new Set();
+      for (let i = 0; i < 4; i++) {
+        assert.deepEqual([...state.currentExercise.choices], ["P4", "P5"], `Aufgabe ${i + 1}`);
+        heard.add(solveDrillTask(state).reviewKey);
+      }
+      assert.deepEqual([...heard].sort(), ["P4", "P5"], "beide kommen mindestens einmal dran");
+      assert.equal(levelStats(), solvedBefore, "Teil 1 zählt nicht für „Sitzt sicher“");
+      assert.equal(toasts.length, 2);
+      assert.match(toasts[0], /^Zuerst nur .*Quarte ↔ .*Quinte/);
+      assert.match(toasts[1], /wieder alle Antworten/);
+      for (let i = 0; i < 4; i++) {
+        assert.ok(state.focusDrill, "läuft noch");
+        assert.deepEqual([...state.currentExercise.choices], pool);
+        solveDrillTask(state);
+      }
+      assert.equal(state.focusDrill, null);
+      if (round < 10) assert.equal(levelStats(), solvedBefore + 4, "Teil 2 zählt wie gewohnt");
+      assert.deepEqual([...state.currentExercise.choices], pool);
+      assert.equal(toasts.length, 3, "am Ende steht nur noch der Abschluss");
+    }
+  });
+
+  t.test("Vergleich: beginnt in jeder Übung mit eigener Auswahl nur mit dem Paar, sonst wie bisher mit allen", { tier: "standard" }, ctx => {
+    const state = open(ctx);
+    ctx.useFakeTimers();
+    ctx.dom();
+    let checked = 0;
+    for (const mode of Object.keys(REGISTRY)) {
+      const scopes = mode === "solfege" ? ["solfege", "solfege-minor", "solfege-harmonic-minor"] : [mode];
+      for (const scope of scopes) {
+        const cfg = sb.getFocusScopeConfig(scope);
+        if (!cfg) continue;
+        for (const level of cfg.levels) {
+          setLevel(state, cfg.mode, level, { cadencePos: "last" });
+          const pool = [...(cfg.pool(level) || [])];
+          const answers = state.currentExercise.answerPool && [...state.currentExercise.answerPool];
+          if (pool.length < 2) continue;
+          const keys = (answers || pool).filter(key => pool.includes(key)).slice(-2);
+          startDrill(ctx, state, scope, keys);
+          const label = `${scope}:${level}`;
+          for (let i = 0; i < 4; i++) {
+            const ex = state.currentExercise;
+            assert.equal(Boolean(ex.answerSelection), Boolean(answers), label);
+            if (answers) {
+              checked += 1;
+              assert.deepEqual(offeredKeys(ex).sort(), [...keys].sort(), label);
+              assert.ok(keys.includes(ex.reviewKey), `${label}: ${ex.reviewKey}`);
+            }
+            sb.noteFocusDrillSolved(ex);
+            sb.generateExercise();
+          }
+          assert.equal(state.currentExercise.answerSelection || null, null, `${label}: danach die ganze Stufe`);
+          state.focusDrill = null;
+        }
+      }
+    }
+    assert.ok(checked > 200, `nur ${checked} Aufgaben geprüft`);
+  });
+
+  t.test("Vergleich: Eigene Wahl beendet ihn, neu geöffnet, „Nur hören“ und andere Stufe zeigen wieder alles", { tier: "fast" }, ctx => {
+    const state = open(ctx, "interval-harmonic", 5);
+    ctx.useFakeTimers();
+    ctx.dom();
+    const total = state.currentExercise.answerPool.length;
+    const pool = [...state.currentExercise.answerPool];
+    const start = () => startDrill(ctx, state, "interval-harmonic", ["P4", "P5"]);
+    const limited = () => state.currentExercise.answerSelection && [...state.currentExercise.answerSelection];
+
+    start();
+    assert.deepEqual([...sb.getMarkedAnswers(pool)], ["P4", "P5"], "im Fenster ist das Paar markiert");
+    sb.setAnswerSelection([]);
+    assert.equal(state.focusDrill, null);
+    assert.equal(state.currentExercise.choices.length, total, "„Alle“ gilt sofort");
+
+    start();
+    sb.toggleAnswerSelectionKey("M6");
+    assert.equal(state.focusDrill, null);
+    assert.deepEqual(limited(), ["P4", "P5", "M6"], "eine dritte Antwort kommt zum Paar dazu");
+
+    start();
+    const task = state.currentExercise;
+    sb.setAnswerSelection(["P4", "P5"]);
+    assert.equal(state.focusDrill, null);
+    assert.equal(state.currentExercise, task, "dasselbe Paar behält die Aufgabe");
+    sb.generateExercise();
+    assert.deepEqual(limited(), ["P4", "P5"], "bleibt jetzt als eigene Wahl");
+
+    start();
+    state.listenOnly.active = true;
+    sb.generateExercise();
+    assert.equal(limited(), null, "„Nur hören“ löst nichts, das Paar käme sonst endlos");
+    state.listenOnly.active = false;
+
+    start();
+    setLevel(state, "interval-harmonic", 6);
+    assert.equal(limited(), null, "andere Stufe");
+
+    const toasts = start();
+    sb.endFocusDrillPairs();
+    sb.generateExercise();
+    assert.equal(limited(), null, "auf anderem Weg neu geöffnet");
+    assert.equal(toasts.length, 1, "ohne Ansage „wieder alle“");
+  });
+
   t.test("Auswahl: Jede Kachel hat einen eindeutigen Namen, auf Deutsch und Englisch", { tier: "fast" }, ctx => {
     const state = open(ctx);
     for (const lang of ["de", "en"]) {

@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.
 
 **Improved**
+- “Tricky right now” starts with the direct comparison: in the listening exercises where you can choose your answers, the first four tasks offer only the two sounds you mixed up. The other four bring back every answer of the level, with your pair still coming up more often. The first part doesn’t count toward “Mastered”.
 - “The Building Blocks of Music” in the welcome tour is now something you hear instead of read: four short cards, each with two sounds to compare, such as step and leap or major and minor. In the last pair, a plain scale turns into a familiar song. The other two pages are shorter as well: pick your first exercise with one tap, then read three brief tips.
 - Your first visit to lauscher.app in Chrome is much faster: the language list appears right away instead of after a long wait, and you can choose while the rest is still loading.
 

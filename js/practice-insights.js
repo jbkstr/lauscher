@@ -6,11 +6,13 @@
  *   (Startseite #homeTrickyHint, Konto #spaceTrickyList)
  * - Vergleichs-Drill (state.focusDrill): FOCUS_DRILL_TASKS Aufgaben, in denen die beiden Elemente
  *   bevorzugt drankommen. Greift über pickSessionReviewKey() (js/generators.js) in allen Übungen mit Review-Pool.
+ *   In Übungen mit eigener Antwort-Auswahl stehen in den ersten FOCUS_DRILL_PAIR_TASKS Aufgaben nur die beiden zur Wahl.
  * - Schalter „Fortschrittshinweise“ (profile.showProgressHints) blendet Knifflig-Hinweise, Stufen-Marker und Serie aus.
  */
 "use strict";
 
 const FOCUS_DRILL_TASKS = 8;
+const FOCUS_DRILL_PAIR_TASKS = 4;            // davon zuerst nur mit den beiden Antworten (0 = gleich die ganze Stufe)
 const FOCUS_DRILL_PICK_CHANCE = 0.6;        // Anteil der Aufgaben, die eines der beiden Fokus-Elemente abfragen
 const TRICKY_MIN_SCORE = 1.5;                // Summe beider Richtungen (1 = eine frische Verwechslung)
 const TRICKY_HOME_MIN_SCORE = 2;             // Startseite nur bei klarem Kandidaten
@@ -360,6 +362,25 @@ function cancelFocusDrill() {
   showLevelChangesToast(drill);
 }
 
+/** Teil 1 des Vergleichs: Nur diese beiden Antworten stehen zur Wahl (js/answer-selection.js), sonst null */
+function getFocusDrillPairKeys() {
+  const drill = state.focusDrill;
+  if (!(drill?.pairLeft > 0) || !drill.nodeKey || state.exam?.active || state.listenOnly?.active) return null;
+  return drill.nodeKey === getPracticeNodeKeyFromSettings() ? drill.keys : null;
+}
+
+/** Übung auf anderem Weg neu geöffnet: wieder alle Antworten */
+function endFocusDrillPairs() {
+  if (state.focusDrill) state.focusDrill.pairLeft = null;
+}
+
+/** Aufruf bei jeder neuen Aufgabe: Mit der ersten nach Teil 1 sind alle Antworten der Stufe zurück */
+function announceFocusDrillWholeStage() {
+  if (state.focusDrill?.pairLeft !== 0) return;
+  endFocusDrillPairs();
+  showAppToast(tr("Jetzt sind wieder alle Antworten dabei.", "Now all the answers are back."), "success", 4000);
+}
+
 /** „Vergleichen“ bei „Gerade knifflig“: Für Dur und Moll am Einstieg sowie Quarte und Quinte kommt zuerst die Hörhilfe (js/listening-aid.js) */
 function openTrickySpot(spot) {
   const kind = getListeningAidForSpot(spot);
@@ -381,6 +402,7 @@ function startFocusDrill(spot, { skipHistoryPush = false } = {}) {
     keys: [...spot.keys],
     remaining: FOCUS_DRILL_TASKS,
     total: FOCUS_DRILL_TASKS,
+    pairLeft: FOCUS_DRILL_PAIR_TASKS || null, // zählt in Teil 1 herunter, 0 = Wechsel steht an, null = vorbei
     lastKey: null,
     solved: 0,
     firstTry: 0,
@@ -389,10 +411,16 @@ function startFocusDrill(spot, { skipHistoryPush = false } = {}) {
     results: {},
     nodeKey: getPracticeNodeKeyFromSettings() || ""
   };
+  state.answerSelection = null;
   state.exerciseReturnView = state.currentView === "space" ? "space" : "home";
-  switchView("exercise", { skipHistoryPush });
+  switchView("exercise", { skipHistoryPush, startsFocusDrill: true });
   if (labels && typeof showAppToast === "function") {
-    showAppToast(tf("Vergleich: {pair}", "Comparison: {pair}", { pair: getTrickySpotPairText(labels) }), "success");
+    const pair = getTrickySpotPairText(labels);
+    if (state.currentExercise?.answerSelection) {
+      showAppToast(tf("Zuerst nur {pair}, danach wieder alle.", "First just {pair}, then all of them again.", { pair }), "success", 5000);
+    } else {
+      showAppToast(tf("Vergleich: {pair}", "Comparison: {pair}", { pair }), "success");
+    }
   }
   return true;
 }
@@ -403,6 +431,12 @@ function pickFocusDrillKey(scope, pool, lastKey = null) {
   if (!drill || drill.scope !== scope || state.exam?.active || state.listenOnly?.active) return null;
   const present = drill.keys.filter(k => pool.includes(k));
   if (!present.length) return null;
+  if (isAnswerSelectionDraw() && getFocusDrillPairKeys()) {
+    // Ein Vergleich braucht beide: Kam bisher nur eine dran, ist die letzte Aufgabe von Teil 1 die andere
+    const unheard = present.filter(k => !drill.results?.[k]?.length);
+    if (drill.pairLeft === 1 && unheard.length === 1) return unheard[0];
+    return present[Math.floor(Math.random() * present.length)];
+  }
   if (Math.random() >= FOCUS_DRILL_PICK_CHANCE) return null;
   const fresh = present.filter(k => k !== lastKey);
   // Kennt die Stufe nur zwei Antworten, wäre „nie die vorige“ schon die Lösung
@@ -498,6 +532,7 @@ function noteFocusDrillSolved(ex) {
       if (firstTry) drill.pairFirstTry = (drill.pairFirstTry || 0) + 1;
     }
   }
+  if (drill.pairLeft > 0 && ex.answerSelection) drill.pairLeft -= 1;
   drill.remaining -= 1;
   if (drill.remaining > 0) return;
   state.focusDrill = null;

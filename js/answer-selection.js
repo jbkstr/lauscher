@@ -7,6 +7,8 @@
  *
  * - Die Generatoren holen ihre Antworten über limitAnswerPool(). Danach trägt die Aufgabe ex.answerPool (alle Antworten
  *   der Stufe) und ex.answerSelection (die gewählten, sonst null).
+ * - Der Vergleich aus „Gerade knifflig“ (js/practice-insights.js) beginnt ebenso nur mit dem Paar (getFocusDrillPairKeys),
+ *   auch im Entdecker-Modus. Wer dabei selbst auswählt, beendet ihn.
  * - state.answerSelection wird nicht gespeichert. Es gehört zu einer Übung und Stufe und endet, sobald die Übung neu
  *   geöffnet wird.
  * - Weniger Antworten sind leichter. Solche Aufgaben zählen deshalb nicht für „Sitzt sicher“, und ein Treffer baut nur
@@ -31,8 +33,10 @@ function getAnswerSelectionScope() {
   return getPracticeNodeKeyFromSettings() || String(state.settings.mode);
 }
 
-/** Im Fenster angetippte Antworten in der Reihenfolge der Stufe, auch wenn es erst eine ist */
+/** Im Fenster angetippte Antworten in der Reihenfolge der Stufe, auch wenn es erst eine ist. Im Vergleichs-Drill zuerst das Paar. */
 function getMarkedAnswers(pool) {
+  const drillPair = getFocusDrillPairKeys();
+  if (drillPair) return pool.filter(key => drillPair.includes(key));
   const selection = state.answerSelection;
   if (!selection || !isAnswerSelectionAllowed() || selection.scope !== getAnswerSelectionScope()) return [];
   return pool.filter(key => selection.keys.includes(key));
@@ -75,6 +79,7 @@ function setAnswerSelection(keys) {
   const ex = state.currentExercise;
   if (!ex?.answerPool || !isAnswerSelectionAllowed()) return;
   const before = String(ex.answerSelection);
+  if (getFocusDrillPairKeys()) cancelFocusDrill(); // ab jetzt gilt die eigene Wahl
   state.answerSelection = keys.length ? { scope: getAnswerSelectionScope(), keys: [...keys] } : null;
   if (before === String(getSelectedAnswers(ex.answerPool))) {
     syncAnswerSelectionUI(ex);
