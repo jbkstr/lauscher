@@ -62,6 +62,52 @@
     .band { padding-inline: max(20px, calc((100vw - 1120px) / 2)); }
     :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
 
+    /* Übungsbeispiele – dieselben Aufnahmen werden im Dialog ohne Rahmen gezeigt. */
+    .pitch .jump { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; }
+    .gallery { padding-top: 40px; }
+    .gallery-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .gallery-head button { padding: 0; width: 44px; border-radius: 50%; font-size: 1.4rem; }
+    .gallery-head button[aria-disabled="true"] { opacity: .45; cursor: default; }
+    .rail { display: grid; grid-auto-flow: column; grid-auto-columns: 90%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px; margin: 12px -8px 0; scroll-padding: 8px; }
+    @media (min-width: 640px) { .rail { grid-auto-columns: calc((100% - 16px) / 2); } }
+    @media (min-width: 990px) { .rail { grid-auto-columns: calc((100% - 32px) / 3); } }
+    .scene { position: relative; container-type: inline-size; scroll-snap-align: start; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; text-align: center; background: linear-gradient(150deg,#daf2d5,#9bd5bb); color: #224d42; }
+    .jazz { background: linear-gradient(155deg,#504672,#242038); color: #ffdeb4; }
+    .piano { background: linear-gradient(150deg,#fff1ce,#dfbe85); color: #593927; }
+    .metal { background: linear-gradient(155deg,#fbd7bd,#ef936f); color: #642b26; }
+    .studio { background: linear-gradient(150deg,#393d41,#161c20); color: #ffdfa7; }
+    .pride { background: linear-gradient(130deg,#ffdbeb,#e5d6ff 55%,#b1e6f4); color: #582756; }
+    .scene p { padding: 22px 10px 6px; font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .scene h3 { font: 700 clamp(1.35rem,7.7cqw,1.8rem)/1.12 "Lauscher Display",sans-serif; color: inherit; text-wrap: balance; padding-inline: 12px; overflow-wrap: anywhere; }
+    .devices { position: relative; margin-top: auto; height: 128cqw; max-height: 570px; isolation: isolate; }
+    .devices::before { content: ""; position: absolute; inset: 44% -50% auto; height: 33cqw; transform: rotate(-22deg); background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 8cqw); opacity: .16; }
+    .jazz .devices::before, .piano .devices::before { transform: rotate(22deg); }
+    .mock { position: absolute; left: 47%; top: 50%; width: min(52%,230px); padding: 1.7%; background: #101117; border: 2px solid #44454a; border-radius: 7cqw; box-shadow: inset 0 0 0 1px #777, 0 1px 0 1px #15151b, 0 4cqw 7cqw #17131e55; transform: translate(-50%,-50%) rotate(-5deg); }
+    .mock::after { content: ""; position: absolute; left: 100%; margin-left: 2px; top: 23%; width: 3px; height: 14%; background: linear-gradient(#999,#222); border-radius: 0 2px 2px 0; }
+    .mock img { width: 100%; aspect-ratio: 390 / 844; border-radius: 5.2cqw; }
+    .jazz .mock { left: 54%; transform: translate(-50%,-50%) rotate(5deg); }
+    .studio .mock { transform: translate(-50%,-50%); }
+    .wide .mock { width: 91%; left: 50%; top: 35%; transform: translate(-50%,-50%) rotate(-5deg); }
+    .wide .mock img { aspect-ratio: 844 / 390; }
+    .wide .mock::after { top: auto; bottom: 100%; margin: 0 0 2px; left: 23%; width: 14%; height: 3px; }
+    .piano .mock { transform: translate(-50%,-50%) rotate(5deg); }
+    .pride .mock { width: min(43%,180px); left: 29%; top: 43%; }
+    .pride .mock + .mock { left: 69%; top: 55%; transform: translate(-50%,-50%) rotate(6deg); }
+    .pose { position: absolute; width: 37%; right: 0; bottom: 0; filter: drop-shadow(0 5px 5px #17131e33); }
+    .jazz .pose, .pride .pose { left: 0; }
+    .wide .pose { width: 55%; right: 22%; }
+    .zoom { margin: 4px auto 18px; background: transparent; color: inherit; border-color: currentColor; border-radius: 24px; }
+    .zoom::after { content: ""; position: absolute; inset: 0; cursor: zoom-in; }
+    .zoom:focus-visible { outline-color: currentColor; }
+    #preview { background: var(--card); color: var(--ink); padding: 12px; border: none; border-radius: 18px; max-width: 98vw; max-height: 98dvh; }
+    #preview::backdrop { background: #10111be6; }
+    #preview form { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    #preview img { margin: auto; max-height: 78dvh; object-fit: contain; }
+    body:has(#preview[open]) { overflow: hidden; }
+    @media (forced-colors: active) { .scene, #preview { border: 1px solid CanvasText; } }
+
+    .gallery-head button span:not([aria-hidden]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
     /* Kopf */
     .hero { position: relative; background: var(--field); overflow: hidden; }
     .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; position: relative; z-index: 2; }
@@ -186,18 +232,94 @@
         <p class="de lead">Ruhiges Gehörtraining mit Waschbär Lauschebär, ohne Werbung und Tracking. Lade die App hier direkt herunter, ganz ohne Play Store.</p><p class="en lead" lang="en">Calm ear training with a raccoon by your side, no ads, no tracking. Download the app right here, no Play Store needed.</p>
         <a class="get" id="download" href="https://lauscher.app/android/lauscher.apk" download><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="de">APK herunterladen</span><span class="en" lang="en">Download APK</span></a>
         <p class="facts" id="facts" hidden></p>
+        <a class="jump" href="#how"><span class="de">Zur Installationsanleitung</span><span class="en" lang="en">See installation steps</span></a>
         <p class="de ios">Du bist gerade mit iPhone oder iPad hier. Darauf läuft die APK nicht. <a href="./#app">Leg stattdessen die Web-App auf deinen Home-Bildschirm</a>.</p><p class="en ios" lang="en">You’re on an iPhone or iPad, where the APK won’t run. <a href="./#app">Add the web app to your Home Screen instead</a>.</p>
         <p class="de bring">Schon im Browser geübt? <a href="#progress">So nimmst du deinen Fortschritt mit</a>.</p><p class="en bring" lang="en">Already practiced in your browser? <a href="#progress">Here’s how to bring your progress along</a>.</p>
         <div class="scan"><svg viewBox="0 0 35 35" width="116" height="116" shape-rendering="crispEdges" role="img" aria-label="QR-Code: lauscher.app/android"><rect width="35" height="35" fill="#fff"/><path d="M3,3h7v1h-7zM13,3h2v1h-2zM16,3h1v1h-1zM19,3h4v1h-4zM25,3h7v1h-7zM3,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM17,4h3v1h-3zM21,4h3v1h-3zM25,4h1v1h-1zM31,4h1v1h-1zM3,5h1v1h-1zM5,5h3v1h-3zM9,5h1v1h-1zM14,5h4v1h-4zM19,5h1v1h-1zM21,5h1v1h-1zM23,5h1v1h-1zM25,5h1v1h-1zM27,5h3v1h-3zM31,5h1v1h-1zM3,6h1v1h-1zM5,6h3v1h-3zM9,6h1v1h-1zM12,6h1v1h-1zM15,6h4v1h-4zM21,6h2v1h-2zM25,6h1v1h-1zM27,6h3v1h-3zM31,6h1v1h-1zM3,7h1v1h-1zM5,7h3v1h-3zM9,7h1v1h-1zM11,7h3v1h-3zM17,7h1v1h-1zM21,7h2v1h-2zM25,7h1v1h-1zM27,7h3v1h-3zM31,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM20,8h4v1h-4zM25,8h1v1h-1zM31,8h1v1h-1zM3,9h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h7v1h-7zM13,10h2v1h-2zM16,10h2v1h-2zM19,10h2v1h-2zM23,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM12,11h1v1h-1zM15,11h1v1h-1zM17,11h2v1h-2zM20,11h1v1h-1zM22,11h2v1h-2zM27,11h1v1h-1zM30,11h1v1h-1zM3,12h1v1h-1zM7,12h1v1h-1zM12,12h4v1h-4zM17,12h2v1h-2zM20,12h2v1h-2zM24,12h2v1h-2zM28,12h1v1h-1zM31,12h1v1h-1zM7,13h1v1h-1zM9,13h2v1h-2zM12,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM20,13h2v1h-2zM23,13h1v1h-1zM25,13h2v1h-2zM29,13h3v1h-3zM3,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM18,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM25,14h2v1h-2zM30,14h1v1h-1zM6,15h1v1h-1zM9,15h1v1h-1zM12,15h3v1h-3zM19,15h2v1h-2zM24,15h3v1h-3zM28,15h1v1h-1zM30,15h2v1h-2zM3,16h2v1h-2zM6,16h3v1h-3zM15,16h2v1h-2zM18,16h2v1h-2zM23,16h3v1h-3zM28,16h1v1h-1zM31,16h1v1h-1zM3,17h1v1h-1zM8,17h2v1h-2zM14,17h2v1h-2zM17,17h4v1h-4zM23,17h1v1h-1zM26,17h3v1h-3zM30,17h2v1h-2zM7,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM16,18h2v1h-2zM19,18h4v1h-4zM24,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM9,19h5v1h-5zM15,19h1v1h-1zM17,19h2v1h-2zM20,19h1v1h-1zM24,19h3v1h-3zM28,19h1v1h-1zM30,19h2v1h-2zM4,20h1v1h-1zM6,20h2v1h-2zM11,20h3v1h-3zM15,20h1v1h-1zM17,20h2v1h-2zM23,20h3v1h-3zM28,20h2v1h-2zM31,20h1v1h-1zM3,21h1v1h-1zM6,21h1v1h-1zM8,21h4v1h-4zM14,21h1v1h-1zM16,21h1v1h-1zM21,21h1v1h-1zM24,21h4v1h-4zM30,21h2v1h-2zM4,22h1v1h-1zM10,22h2v1h-2zM13,22h1v1h-1zM18,22h1v1h-1zM20,22h3v1h-3zM26,22h1v1h-1zM28,22h1v1h-1zM30,22h1v1h-1zM3,23h1v1h-1zM5,23h1v1h-1zM7,23h1v1h-1zM9,23h2v1h-2zM12,23h1v1h-1zM14,23h1v1h-1zM19,23h2v1h-2zM23,23h5v1h-5zM11,24h1v1h-1zM13,24h4v1h-4zM18,24h3v1h-3zM22,24h2v1h-2zM27,24h1v1h-1zM29,24h3v1h-3zM3,25h7v1h-7zM12,25h1v1h-1zM17,25h3v1h-3zM22,25h2v1h-2zM25,25h1v1h-1zM27,25h2v1h-2zM30,25h2v1h-2zM3,26h1v1h-1zM9,26h1v1h-1zM12,26h6v1h-6zM19,26h2v1h-2zM23,26h1v1h-1zM27,26h2v1h-2zM30,26h1v1h-1zM3,27h1v1h-1zM5,27h3v1h-3zM9,27h1v1h-1zM11,27h1v1h-1zM13,27h2v1h-2zM17,27h2v1h-2zM21,27h1v1h-1zM23,27h5v1h-5zM30,27h1v1h-1zM3,28h1v1h-1zM5,28h3v1h-3zM9,28h1v1h-1zM12,28h7v1h-7zM22,28h2v1h-2zM26,28h2v1h-2zM29,28h1v1h-1zM3,29h1v1h-1zM5,29h3v1h-3zM9,29h1v1h-1zM11,29h2v1h-2zM14,29h1v1h-1zM17,29h1v1h-1zM20,29h1v1h-1zM22,29h1v1h-1zM24,29h1v1h-1zM26,29h3v1h-3zM31,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM14,30h3v1h-3zM18,30h1v1h-1zM22,30h3v1h-3zM26,30h1v1h-1zM30,30h1v1h-1zM3,31h7v1h-7zM11,31h1v1h-1zM13,31h2v1h-2zM17,31h1v1h-1zM19,31h1v1h-1zM23,31h1v1h-1zM26,31h1v1h-1zM30,31h2v1h-2z" fill="#1a1a1a"/></svg><p class="de">Du sitzt am Computer? Scanne den Code, dann öffnet sich diese Seite auf deinem Handy.</p><p class="en" lang="en">On a computer? Scan the code to open this page on your phone.</p></div>
       </div>
       <div class="stage">
-        <div class="phone"><div><img class="de" src="android-page/home-de.webp" width="720" height="1558" alt="Startseite von Lauscher mit Lauschebär, Tagesrunde und Übungen"><img class="en" lang="en" src="android-page/home-en.webp" width="720" height="1558" alt="Lauscher home screen with the raccoon, daily round and exercises"></div></div>
+        <div class="phone"><div><img class="de" src="android-page/home-de.webp" width="798" height="1728" alt="Startseite von Lauscher mit Lauschebär, Tagesrunde und Übungen"><img class="en" lang="en" src="android-page/home-en.webp" width="798" height="1728" alt="Lauscher home screen with the raccoon, daily round and exercises"></div></div>
         <img class="bear" src="android-page/bear-listening.webp" width="576" height="576" alt="">
       </div>
     </div>
   </header>
 
   <main>
+    <section class="band gallery" aria-labelledby="examples" hidden>
+      <div class="gallery-head">
+        <h2 id="examples"><span class="de">So übst du mit Lauscher</span><span class="en" lang="en">Practice with Lauscher</span></h2>
+        <div>
+          <button id="prev" type="button" aria-disabled="true"><span aria-hidden="true">←</span><span class="de">Vorheriges Beispiel</span><span class="en" lang="en">Previous example</span></button>
+          <button id="next" type="button"><span aria-hidden="true">→</span><span class="de">Nächstes Beispiel</span><span class="en" lang="en">Next example</span></button>
+        </div>
+      </div>
+      <div class="rail" id="examplesRail">
+        <article class="scene folk">
+          <p>Folk</p>
+          <h3 id="title-folk"><span class="de">Trainiere dein Gehör</span><span class="en" lang="en">Train your ear</span></h3>
+          <div class="devices">
+            <div class="mock"><img loading="lazy" data-shot="folk" data-de="Akkordfolge mit richtig erkannter Subdominante" data-en="Chord progression with the subdominant identified correctly" alt=""></div>
+            <img class="pose" loading="lazy" src="android-page/bear-folk.webp" width="384" height="384" alt="">
+          </div>
+          <button type="button" class="zoom" id="zoom-folk" aria-labelledby="zoom-folk title-folk" aria-haspopup="dialog"><span class="de">Vergrößern</span><span class="en" lang="en">Enlarge</span></button>
+        </article>
+        <article class="scene jazz">
+          <p>Jazz</p>
+          <h3 id="title-jazz"><span class="de">Finde den Rhythmus</span><span class="en" lang="en">Find the rhythm</span></h3>
+          <div class="devices">
+            <div class="mock"><img loading="lazy" data-shot="jazz" data-de="Rhythmusdiktat mit Notenwerten zur Auswahl" data-en="Rhythm dictation with note values to choose from" alt=""></div>
+            <img class="pose" loading="lazy" src="android-page/bear-jazz.webp" width="384" height="384" alt="">
+          </div>
+          <button type="button" class="zoom" id="zoom-jazz" aria-labelledby="zoom-jazz title-jazz" aria-haspopup="dialog"><span class="de">Vergrößern</span><span class="en" lang="en">Enlarge</span></button>
+        </article>
+        <article class="scene piano wide">
+          <p><span class="de">Klassik</span><span class="en" lang="en">Classical</span></p>
+          <h3 id="title-piano"><span class="de">Spiele nach Gehör</span><span class="en" lang="en">Play by ear</span></h3>
+          <div class="devices">
+            <div class="mock"><img loading="lazy" data-shot="piano" data-de="Solmisation mit Klaviatur im Querformat" data-en="Solfege with a piano keyboard in landscape" alt=""></div>
+            <img class="pose" loading="lazy" src="android-page/bear-piano.webp" width="384" height="384" alt="">
+          </div>
+          <button type="button" class="zoom" id="zoom-piano" aria-labelledby="zoom-piano title-piano" aria-haspopup="dialog"><span class="de">Vergrößern</span><span class="en" lang="en">Enlarge</span></button>
+        </article>
+        <article class="scene metal wide">
+          <p>Metal</p>
+          <h3 id="title-metal"><span class="de">Entdecke das Griffbrett</span><span class="en" lang="en">Explore the fretboard</span></h3>
+          <div class="devices">
+            <div class="mock"><img loading="lazy" data-shot="metal" data-de="Akkord auf dem Gitarrengriffbrett im Querformat" data-en="Chord on the guitar fretboard in landscape" alt=""></div>
+            <img class="pose" loading="lazy" src="android-page/bear-metal.webp" width="384" height="384" alt="">
+          </div>
+          <button type="button" class="zoom" id="zoom-metal" aria-labelledby="zoom-metal title-metal" aria-haspopup="dialog"><span class="de">Vergrößern</span><span class="en" lang="en">Enlarge</span></button>
+        </article>
+        <article class="scene studio">
+          <p><span class="de">Analogstudio</span><span class="en" lang="en">Analog Studio</span></p>
+          <h3 id="title-studio"><span class="de">Misch deinen eigenen Sound</span><span class="en" lang="en">Mix your own sound</span></h3>
+          <div class="devices">
+            <div class="mock"><img loading="lazy" data-shot="studio" data-de="Lautstärken im Studio mischen" data-en="Balancing levels in the studio" alt=""></div>
+            <img class="pose" loading="lazy" src="android-page/bear-studio.webp" width="384" height="384" alt="">
+          </div>
+          <button type="button" class="zoom" id="zoom-studio" aria-labelledby="zoom-studio title-studio" aria-haspopup="dialog"><span class="de">Vergrößern</span><span class="en" lang="en">Enlarge</span></button>
+        </article>
+        <article class="scene pride">
+          <p>Tutti Frutti <span id="coming">· <span class="de">Web-Vorschau</span><span class="en" lang="en">Web preview</span></span></p>
+          <h3 id="title-pride"><span class="de">Mach Lauscher zu deinem</span><span class="en" lang="en">Make Lauscher yours</span></h3>
+          <div class="devices">
+            <div class="mock"><img loading="lazy" data-shot="pride-light" data-de="Startseite im hellen Tutti-Frutti-Theme" data-en="Home screen in the light Tutti Frutti theme" alt=""></div>
+            <div class="mock"><img loading="lazy" data-shot="pride-dark" data-de="Startseite im dunklen Tutti-Frutti-Theme" data-en="Home screen in the dark Tutti Frutti theme" alt=""></div>
+            <img class="pose" loading="lazy" src="android-page/bear-pride.webp" width="384" height="384" alt="">
+          </div>
+          <button type="button" class="zoom" id="zoom-pride" aria-labelledby="zoom-pride title-pride" aria-haspopup="dialog"><span class="de">Vergrößern</span><span class="en" lang="en">Enlarge</span></button>
+        </article>
+      </div>
+      <dialog id="preview" aria-labelledby="previewTitle">
+        <form method="dialog">
+          <h3 id="previewTitle"></h3>
+          <button id="switchLook" type="button"></button>
+          <button autofocus><span class="de">Schließen</span><span class="en" lang="en">Close</span></button>
+        </form>
+        <img id="fullShot" alt="">
+      </dialog>
+    </section>
+
     <section class="band steps" aria-labelledby="how">
       <h2 id="how"><span class="de">So installierst du die App</span><span class="en" lang="en">How to install the app</span></h2>
       <p class="de">Das dauert ein paar Minuten. Schritt 2 und 3 kommen nur beim ersten Mal vor.</p><p class="en" lang="en">It takes a few minutes. Steps 2 and 3 only come up the first time.</p>
@@ -291,6 +413,10 @@
       function setLang(lang) {
         var en = lang === "en";
         root.lang = lang;
+        document.querySelectorAll("[data-shot]").forEach(function (img) {
+          img.alt = img.dataset[lang];
+          img.src = "android-page/" + img.dataset.shot + "-" + lang + ".webp";
+        });
         document.title = en ? "Lauscher for Android" : "Lauscher für Android";
         document.querySelectorAll(".langs a").forEach(function (a) {
           if (a.dataset.lang === lang) a.setAttribute("aria-current", "true");
@@ -337,6 +463,43 @@
         try { navigator.clipboard.writeText(release.sha256).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
       });
 
+      var rail = $("examplesRail");
+      var preview = $("preview");
+      function updateArrows() {
+        $("prev").setAttribute("aria-disabled", rail.scrollLeft <= 1);
+        $("next").setAttribute("aria-disabled", rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1);
+      }
+      function move(direction) {
+        var step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+        rail.scrollBy({ left: direction * step });
+      }
+      $("prev").onclick = function () { move(-1); };
+      $("next").onclick = function () { move(1); };
+      rail.addEventListener("scroll", updateArrows, { passive: true });
+      window.addEventListener("resize", updateArrows);
+      rail.querySelectorAll(".zoom").forEach(function (button) {
+        button.onclick = function () {
+          var scene = button.closest(".scene");
+          var shots = scene.querySelectorAll("[data-shot]");
+          function show(index) {
+            $("fullShot").src = shots[index].src;
+            $("fullShot").alt = shots[index].alt;
+            $("switchLook").hidden = shots.length < 2;
+            $("switchLook").textContent = root.lang === "de" ? (index ? "Hell zeigen" : "Dunkel zeigen") : (index ? "Show light" : "Show dark");
+            $("switchLook").onclick = function () { show(1 - index); };
+          }
+          $("previewTitle").textContent = scene.querySelector("h3").innerText;
+          show(0);
+          preview.showModal();
+        };
+      });
+      preview.addEventListener("click", function (event) {
+        if (event.target === preview) preview.close();
+      });
+      // Tutti Frutti kam direkt nach Build 88 in die Web-App.
+      $("coming").hidden = release && release.build > 88;
+      document.querySelector(".gallery").hidden = false;
+      updateArrows();
       var wanted = new URLSearchParams(location.search).get("lang");
       setLang(wanted === "de" || wanted === "en" ? wanted : /^de/i.test(navigator.language || "de") ? "de" : "en");
     })();

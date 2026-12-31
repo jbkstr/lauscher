@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Claude 1 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 31.12.2026, Codex · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Codex | Sechs wischbare Motive auf `/android` mit Großansicht, Themes und Lauschebär in DE und EN. | [246](https://github.com/jbkstr/lauscher/pull/246) |
 | 31.12.2026 | Claude 1 | „Gerade knifflig“ in zwei Teilen: vier Aufgaben nur mit dem verwechselten Paar (zählen nicht für „Sitzt sicher“), dann vier mit der ganzen Stufe. Gilt in Übungen mit der Pille „Auswahl“, in allen 21 Sprachen (`getFocusDrillPairKeys`). | [245](https://github.com/jbkstr/lauscher/pull/245) |
 | 31.12.2026 | Claude 1 | Einsteiger-Tour in der Einführung gekürzt, in allen 21 Sprachen: „Die Bausteine der Musik“ mit je zwei Klängen zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul), erste Übung per Tipp wählen, drei kurze Tipps. | [244](https://github.com/jbkstr/lauscher/pull/244) |
 | 31.12.2026 | Claude 1 | Erster Besuch in Chrome: Die CSP kommt aus einem Skript statt aus einem festen `<meta>`, damit Chrome alle Skripte gleichzeitig lädt. Die Sprachliste der Einführung steht fest in `index.html` und reagiert sofort. | [243](https://github.com/jbkstr/lauscher/pull/243) |
 | 31.12.2026 | Codex | Pride-Theme „Tutti Frutti“ neben Metal frei wählbar, mit hellen und dunklen Farben in allen 21 Sprachen. | [#242](https://github.com/jbkstr/lauscher/pull/242) |
-| 31.12.2026 | Gemini | Kachel „Was ist neu?“ im Über-Fenster (`js/whats-new.js`, Lazy-Modul): letzte 5 Releases vereinfacht auf DE & EN, UI in allen 21 Sprachen, im Release-Ablauf und Projekt-Check abgesichert. | [241](https://github.com/jbkstr/lauscher/pull/241) |
 
 ## Gerade in Arbeit
 
@@ -24,7 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Gerät (in der Web-App auf lauscher.app, am Handy vom Home-Bildschirm)
 
-- [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung
+- [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen
 - [ ] Android, aus Firefox installiert: Leisten nach einem Theme-Wechsel und das App-Icon beim zweiten Hinzufügen auf einem echten Gerät prüfen. Aus Chrome neu installiert: Ist die Navigationsleiste im Dunkelmodus dunkel (`theme_color` fehlt dafür im Manifest)? Neues App-Icon auch auf dem iPhone ansehen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
