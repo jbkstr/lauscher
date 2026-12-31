@@ -8076,17 +8076,6 @@ registerColocatedPhrases({
     ko: "리듬 패턴 ✓",
     hu: "Ritmusminta ✓"
   },
-  "Rhythmus-Tap-Pad": {
-    fr: "Pad de frappe rythmique",
-    es: "Pad de ritmo",
-    it: "Pad ritmico",
-    pl: "Pad rytmiczny",
-    cs: "Podložka na ťukání rytmu",
-    uk: "Ритмічний Tap-пед",
-    ur: "ردھم ٹیپ پیڈ",
-    tr: "Ritim Vuruş Pedi",
-    ar: "لوحة النقر الإيقاعي"
-  },
   "SAUBER IM TAKT!": {
     fr: "BIEN EN PLACE !",
     es: "¡BIEN COLOCADO!",
@@ -8317,17 +8306,6 @@ registerColocatedPhrases({
     ja: "{n}拍目",
     ko: "{n}박",
     hu: "{n}. ütés"
-  },
-  "Schlag {n} / 4": {
-    fr: "Temps {n} / 4",
-    es: "Tiempo {n} / 4",
-    it: "Battito {n} / 4",
-    pl: "Miara {n} / 4",
-    cs: "Doba {n} / 4",
-    uk: "Доля {n} / 4",
-    ur: "بیٹ {n} / 4",
-    tr: "Vuruş {n} / 4",
-    ar: "النبضة {n} / 4"
   },
   "Schlag {step} / 4": {
     fr: "Temps {step} / 4",
@@ -16609,17 +16587,6 @@ registerColocatedPhrases({
     ko: "단조 • 무작위 마디",
     hu: "Moll • Véletlen ütem"
   },
-  "9 Stufen • Dur, Moll & Chromatisch": {
-    fr: "9 niveaux • Majeur, Mineur & Chromatique",
-    es: "9 niveles • Mayor, Menor y Cromático",
-    it: "9 livelli • Maggiore, Minore e Cromatico",
-    pl: "9 poziomów • Dur, Moll i Chromatycznie",
-    cs: "9 úrovní • Dur, moll a chromaticky",
-    uk: "9 рівнів • Мажор, Мінор і Хроматика",
-    ur: "9 سطحیں • میجر، مائنر اور کرومیٹک",
-    tr: "9 seviye • Majör, Minör ve Kromatik",
-    ar: "9 مستويات • كبير وصغير وكروماتي"
-  },
   "Frei wählbar • alle 4 Spielarten": {
     fr: "Au choix • les 4 modes de jeu",
     es: "Personalizable • los 4 modos",
@@ -16872,17 +16839,6 @@ registerColocatedPhrases({
     ko: "음높이와 음길이(♪, ♩, ♩., 𝅗𝅥)를 함께 듣고 알아맞혀요",
     hu: "A hangmagasság ÉS a hangérték (♪, ♩, ♩., 𝅗𝅥) együttes felismerése hallás után"
   },
-  "3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart": {
-    fr: "3 étendues • Do–Fa, Sol–Do & Gamme complète",
-    es: "3 rangos • Do–Fa, Sol–Do y Escala completa",
-    it: "3 estensioni • Do–Fa, Sol–Do e Scala completa",
-    pl: "3 zakresy • Do–Fa, Sol–Do i Cała gama",
-    cs: "3 tónové rozsahy • Do–Fa, Sol–Do a celá stupnice",
-    uk: "3 діапазони • Do–Fa, Sol–Do і Повна гама",
-    ur: "3 دائرے • Do–Fa، Sol–Do اور مکمل اسکیل",
-    tr: "3 ses alanı • Do–Fa, Sol–Do ve Tüm ton",
-    ar: "3 مجالات نغمية • Do–Fa و Sol–Do والمقام الكامل"
-  },
   "Solfège • Dur": {
     fr: "Solfège • Majeur",
     es: "Solfeo • Mayor",
@@ -16924,17 +16880,6 @@ registerColocatedPhrases({
     ja: "階名 • 短調",
     ko: "계이름 • 단조",
     hu: "Szolmizáció • Moll"
-  },
-  "8 Stufen • Do–Fa, Sol–Do bis Tonartwechsel": {
-    fr: "8 niveaux • Do–Fa, Sol–Do jusqu’aux modulations",
-    es: "8 niveles • Do–Fa, Sol–Do hasta modulaciones",
-    it: "8 livelli • Da Do–Fa e Sol–Do fino ai cambi di tonalità",
-    pl: "8 poziomów • od Do–Fa i Sol–Do po zmiany tonacji",
-    cs: "8 úrovní • Od Do–Fa a Sol–Do po změny tóniny",
-    uk: "8 рівнів • від Do–Fa і Sol–Do до модуляцій",
-    ur: "8 سطحیں • Do–Fa اور Sol–Do سے کلید کی تبدیلی تک",
-    tr: "8 seviye • Do–Fa, Sol–Do'dan ton değişimine",
-    ar: "8 مستويات • من Do–Fa و Sol–Do حتى تغيير المقام"
   },
   "Frei wählbar • Dur & Moll": {
     fr: "Au choix • Majeur & Mineur",
@@ -18616,50 +18561,6 @@ registerColocatedPhrases({
     ko: "이제 EQ 부스트가 켜졌어요. 어느 대역이 두드러지는지 들리나요?",
     hu: "Most szól az EQ-kiemelés – hallod, melyik frekvenciasáv lép előtérbe?"
   },
-  "BEREIT!": {
-    fr: "PRÊT !",
-    es: "¡LISTO!",
-    it: "PRONTO!",
-    pl: "GOTOWE!",
-    cs: "MŮŽEME!",
-    uk: "ГОТОВО!",
-    ur: "تیار!",
-    tr: "HAZIR!",
-    ar: "جاهز!"
-  },
-  "Jetzt bist du dran!": {
-    fr: "À toi de jouer !",
-    es: "¡Ahora te toca!",
-    it: "Ora tocca a te!",
-    pl: "Teraz twoja kolej!",
-    cs: "Teď ty!",
-    uk: "Тепер твоя черга!",
-    ur: "اب آپ کی باری!",
-    tr: "Şimdi sıra sende!",
-    ar: "الآن دورك!"
-  },
-  "Wir laden dir gleich eine frische Aufgabe – tippe einfach direkt los!": {
-    fr: "Un nouvel exercice arrive — commence directement !",
-    es: "Cargaremos un nuevo ejercicio — ¡empieza directamente!",
-    it: "Stiamo caricando un nuovo esercizio – inizia pure subito!",
-    pl: "Załadujemy nowe zadanie — po prostu zacznij!",
-    cs: "Hned ti načteme novou úlohu – prostě začni klepat!",
-    uk: "Завантажимо нове завдання — просто починай!",
-    ur: "ہم نیا سوال لوڈ کر رہے ہیں — بس فوراً شروع کریں!",
-    tr: "Senin için birazdan yeni bir soru yüklüyoruz – doğrudan dokunmaya başla!",
-    ar: "سنحمّل لك تمرينًا جديدًا حالًا – ابدأ بالنقر مباشرة!"
-  },
-  "Wir laden dir jetzt eine frische Aufgabe – drücke unten auf Abspielen, sobald du bereit bist.": {
-    fr: "Nous chargeons un nouvel exercice — appuie sur Lire dès que tu es prêt.",
-    es: "Cargaremos un nuevo ejercicio — pulsa Reproducir cuando estés listo.",
-    it: "Ora carichiamo un nuovo esercizio – premi Riproduci qui sotto appena sei pronto.",
-    pl: "Załadujemy nowe zadanie — naciśnij Odtwórz poniżej, gdy będziesz gotowy.",
-    cs: "Teď ti načteme novou úlohu – až budeš chtít, stiskni dole přehrávání.",
-    uk: "Завантажимо нове завдання — натисни Відтворити нижче, коли будеш готовий.",
-    ur: "ہم آپ کے لیے نئی مشق لوڈ کر رہے ہیں — جب تیار ہوں نیچے پلے دبائیں۔",
-    tr: "Senin için şimdi yeni bir soru yüklüyoruz – hazır olduğunda aşağıdan Çal'a bas.",
-    ar: "سنحمّل لك تمرينًا جديدًا الآن – اضغط على تشغيل بالأسفل حالما تكون جاهزًا."
-  },
   "▶ Jetzt selbst probieren": {
     fr: "▶ Essayer moi-même",
     es: "▶ Probarlo ahora",
@@ -20193,17 +20094,6 @@ registerColocatedPhrases({
     ko: "다음 강한 첫 박까지 몇까지 세나요?",
     hu: "Meddig számolsz az erős egyig?"
   },
-  "Wo sitzt der Ton in der Tonleiter? Tippe die Taste:": {
-    fr: "Où se situe la note dans la gamme ? Touche la touche :",
-    es: "¿Dónde está la nota en la escala? Toca la tecla:",
-    it: "Dov’è la nota nella scala? Tocca il tasto:",
-    pl: "Gdzie w gamie leży ten dźwięk? Dotknij klawisza:",
-    cs: "Kde má tón místo ve stupnici? Klepni na klávesu:",
-    uk: "Де в гамі лежить ця нота? Натисни клавішу:",
-    ur: "سکیل میں یہ سر کہاں ہے؟ کی پر ٹیپ کریں:",
-    tr: "Nota dizide nerede? Tuşa dokun:",
-    ar: "أين تقع النغمة في السلم؟ اضغط على المفتاح:"
-  },
   "{label} • Zählen: {count}": {
     fr: "{label} • Compter : {count}",
     es: "{label} • Contar: {count}",
@@ -20245,28 +20135,6 @@ registerColocatedPhrases({
     ja: "選択中：{lbl}（{hint}）。",
     ko: "고른 답: {lbl} ({hint}).",
     hu: "Választott: {lbl} ({hint})."
-  },
-  "Zu hoch – der gesuchte Ton liegt tiefer.": {
-    fr: "Trop haut – la note recherchée est plus grave.",
-    es: "Demasiado alto: la nota buscada es más grave.",
-    it: "Troppo alto: la nota cercata è più grave.",
-    pl: "Za wysoko – szukany dźwięk jest niżej.",
-    cs: "Moc vysoko – hledaný tón leží níž.",
-    uk: "Зависоко – шукана нота нижче.",
-    ur: "بہت اونچا – مطلوبہ سر اس سے نیچے ہے۔",
-    tr: "Çok tiz – aranan nota daha pes.",
-    ar: "مرتفع جدًا – النغمة المطلوبة أخفض."
-  },
-  "Zu tief – der gesuchte Ton liegt höher.": {
-    fr: "Trop bas – la note recherchée est plus aiguë.",
-    es: "Demasiado bajo: la nota buscada es más aguda.",
-    it: "Troppo basso: la nota cercata è più acuta.",
-    pl: "Za nisko – szukany dźwięk jest wyżej.",
-    cs: "Moc nízko – hledaný tón leží výš.",
-    uk: "Занизько – шукана нота вище.",
-    ur: "بہت نیچا – مطلوبہ سر اس سے اوپر ہے۔",
-    tr: "Çok pes – aranan nota daha tiz.",
-    ar: "منخفض جدًا – النغمة المطلوبة أعلى."
   },
   "in Folge": {
     fr: "d’affilée", es: "seguidos", it: "di fila", pl: "z rzędu", cs: "v řadě",
@@ -20384,18 +20252,6 @@ registerColocatedPhrases({
 
 // ===== Stereobild & Panorama (Soundstage-Trainer) & Umbenennung Frequenzen & EQ =====
 registerColocatedPhrases({
-  "Frequenzen & EQ": {
-    fr: "Fréquences & EQ", es: "Frecuencias y EQ", it: "Frequenze ed EQ", pl: "Częstotliwości i EQ", cs: "Frekvence a EQ",
-    uk: "Частоти та EQ", ur: "فریکوئنسیز اور EQ", tr: "Frekanslar ve EQ", ar: "الترددات والمعادل EQ"
-  },
-  "Frequenzen & EQ: Sinuston": {
-    fr: "Fréquences & EQ : Onde sinusoïdale", es: "Frecuencias y EQ: Onda senoidal", it: "Frequenze ed EQ: Onda sinusoidale", pl: "Częstotliwości i EQ: Sinusoida", cs: "Frekvence a EQ: Sinusový tón",
-    uk: "Частоти та EQ: Синусоїда", ur: "فریکوئنسیز اور EQ: سائن ویو", tr: "Frekanslar ve EQ: Sinüs Dalgası", ar: "الترددات والمعادل: موجة جيبية"
-  },
-  "Frequenzen & EQ: EQ im Noise": {
-    fr: "Fréquences & EQ : EQ dans le bruit", es: "Frecuencias y EQ: EQ en ruido rosa", it: "Frequenze ed EQ: EQ nel rumore", pl: "Częstotliwości i EQ: EQ w szumie", cs: "Frekvence a EQ: EQ v šumu",
-    uk: "Частоти та EQ: EQ у шумі", ur: "فریکوئنسیز اور EQ: پنک نوائز EQ", tr: "Frekanslar ve EQ: Gürültüde EQ", ar: "الترددات والمعادل: معادل في الضوضاء"
-  },
   "Stereobild & Panorama": {
     fr: "Image stéréo & Panorama", es: "Imagen estéreo y Panorama", it: "Immagine stereo e Panorama", pl: "Scena stereo i Panorama", cs: "Stereo obraz a panorama",
     uk: "Стереопанорама", ur: "ساؤنڈ اسٹیج اور پینوراما", tr: "Ses Sahnesi ve Panorama", ar: "المجال الستيريو والبانوراما",
@@ -20640,10 +20496,6 @@ registerColocatedPhrases({
     nl: "3 instrumenten lokaliseren", sv: "Placera 3 instrument",
     da: "Lokaliser 3 instrumenter",
     no: "Lokaliser 3 instrumenter", el: "Εντόπισε 3 όργανα", fi: "Paikanna 3 soitinta", pt: "Localizar 3 instrumentos", ja: "3つの楽器の位置を当てる", ko: "악기 3개 찾기", hu: "3 hangszer helyének megkeresése"
-  },
-  "Wo sitzt: {inst}?": {
-    fr: "Où se situe : {inst} ?", es: "¿Dónde está: {inst}?", it: "Dov’è: {inst}?", pl: "Gdzie słychać: {inst}?", cs: "Kde je v mixu: {inst}?",
-    uk: "Де звучить: {inst}?", ur: "{inst} کہاں ہے؟", tr: "{inst} nerede?", ar: "أين تقع: {inst}؟"
   },
   "Fokus-Hilfe aktiv: {inst} steht etwas weiter vorn im Mix.": {
     fr: "Aide focus active : {inst} ressort un peu plus dans le mix.",
@@ -22612,17 +22464,6 @@ registerColocatedPhrases({
     da: "Hvad er et interval?",
     no: "Hva er et intervall?", el: "Τι είναι διάστημα;", fi: "Mikä on intervalli?", pt: "O que é um intervalo?", ja: "音程とは？", ko: "음정이란 무엇일까요?", hu: "Mi az a hangköz?"
   },
-  "Ein Intervall ist einfach der Abstand zwischen zwei Tönen – wie ein kleiner Schritt oder ein großer Sprung auf einer Treppe.": {
-    fr: "Un intervalle est simplement l’écart entre deux notes – comme un petit pas ou un grand saut sur un escalier.",
-    es: "Un intervalo es simplemente la distancia entre dos notas, como un paso pequeño o un gran salto en una escalera.",
-    it: "Un intervallo è semplicemente la distanza tra due note, come un piccolo passo o un grande salto su una scala.",
-    pl: "Interwał to po prostu odległość między dwoma dźwiękami – jak mały krok albo duży skok po schodach.",
-    cs: "Interval je prostě vzdálenost mezi dvěma tóny – jako malý krok nebo velký skok po schodech.",
-    uk: "Інтервал — це просто відстань між двома звуками, як маленький крок або великий стрибок сходами.",
-    ur: "انٹرول محض دو سُروں کا درمیانی فاصلہ ہے – جیسے سیڑھی پر چھوٹا قدم یا بڑی چھلانگ۔",
-    tr: "Aralık, iki ses arasındaki mesafedir – merdivende küçük bir adım ya da büyük bir atlama gibi.",
-    ar: "المسافة الموسيقية هي ببساطة البُعد بين نغمتين – كخطوة صغيرة أو قفزة كبيرة على درج."
-  },
   "Du musst keine Noten kennen – dein Ohr spürt den Abstand schon von allein!": {
     fr: "Pas besoin de lire les notes – ton oreille ressent déjà l’écart toute seule !",
     es: "No necesitas saber leer notas: ¡tu oído ya siente la distancia por sí solo!",
@@ -22728,28 +22569,6 @@ registerColocatedPhrases({
     da: "Dit lyttetips",
     no: "Ditt lyttetips", el: "Το κόλπο σου για το αυτί", fi: "Kuuntelukikkasi", pt: "Seu truque de escuta", ja: "聴き方のコツ", ko: "듣기 요령", hu: "A hallgatási trükköd"
   },
-  "Kurz mitsummen: Summe leise vom ersten zum zweiten Ton.": {
-    fr: "Fredonne doucement de la première à la deuxième note.",
-    es: "Tararea suavemente de la primera a la segunda nota.",
-    it: "Canticchia piano dalla prima alla seconda nota.",
-    pl: "Zanuć cicho od pierwszego do drugiego dźwięku.",
-    cs: "Zabroukej si: tiše od prvního ke druhému tónu.",
-    uk: "Тихо підспівай від першого тону до другого.",
-    ur: "پہلے سے دوسرے سُر تک آہستہ گنگنائیں۔",
-    tr: "İlk sesten ikinciye hafifçe mırıldan.",
-    ar: "دندِن بهدوء من النغمة الأولى إلى الثانية."
-  },
-  "Lied-Anfang merken: Quinte klingt z. B. wie Star Wars.": {
-    fr: "Repère musical : la quinte évoque le début de Star Wars.",
-    es: "Referencia: una quinta suena como el inicio de Star Wars.",
-    it: "Riferimento: una quinta suona come l’inizio di Star Wars.",
-    pl: "Skojarzenie: kwinta brzmi np. jak początek Gwiezdnych Wojen.",
-    cs: "Pamatuj si začátek písně: kvinta zní např. jako Hvězdné války.",
-    uk: "Орієнтир: квінта звучить, наприклад, як початок «Зоряних війн».",
-    ur: "گانے کی نشانی: پانچواں جیسے اسٹار وارز کی شروعات۔",
-    tr: "Şarkı ipucu: beşli, Star Wars başlangıcı gibi tınlar.",
-    ar: "مرجع لحني: الخامسة تشبه بداية لحن حرب النجوم."
-  },
   "▶ 1× gemeinsam üben": {
     fr: "▶ Essayer 1× ensemble", es: "▶ Practicar 1× juntos", it: "▶ Provare 1× insieme", pl: "▶ Poćwicz 1× razem", cs: "▶ Procvičit 1× společně",
     uk: "▶ Спробувати 1× разом", ur: "▶ 1 بار مل کر مشق کریں", tr: "▶ 1× birlikte dene", ar: "▶ تمرّن مرة واحدة معًا",
@@ -22763,17 +22582,6 @@ registerColocatedPhrases({
     nl: "Eerst samen luisteren", sv: "Lyssna först tillsammans",
     da: "Lyt sammen først",
     no: "Lytt sammen først", el: "Πρώτα ακούμε μαζί", fi: "Kuunnellaan ensin yhdessä", pt: "Primeiro ouvir juntos", ja: "まず、いっしょに聴きましょう", ko: "먼저 함께 듣기", hu: "Előbb hallgassuk meg együtt"
-  },
-  "Hör die zwei Töne an – ist das ein kleiner Schritt oder ein großer Sprung?": {
-    fr: "Écoute les deux notes – petit pas ou grand saut ?",
-    es: "Escucha las dos notas: ¿paso pequeño o gran salto?",
-    it: "Ascolta le due note: piccolo passo o grande salto?",
-    pl: "Posłuchaj dwóch dźwięków – mały krok czy duży skok?",
-    cs: "Poslechni si dva tóny – je to malý krok, nebo velký skok?",
-    uk: "Послухай два звуки — це малий крок чи великий стрибок?",
-    ur: "دونوں سُر سنیں – یہ چھوٹا قدم ہے یا بڑی چھلانگ؟",
-    tr: "İki sesi dinle – küçük bir adım mı, büyük bir atlama mı?",
-    ar: "استمع للنغمتين – هل هي خطوة صغيرة أم قفزة كبيرة؟"
   },
   "Jetzt du – tippe die Lösung!": {
     fr: "À toi – touche la réponse !", es: "¡Tu turno: toca la respuesta!", it: "Tocca a te: premi la risposta!", pl: "Teraz ty – stuknij odpowiedź!", cs: "Teď ty – klepni na řešení!",
@@ -22810,10 +22618,6 @@ registerColocatedPhrases({
     da: "{lbl} genkendt ✓",
     no: "{lbl} gjenkjent ✓", el: "Αναγνώρισες: {lbl} ✓", fi: "Tunnistettu: {lbl} ✓", pt: "{lbl}: você reconheceu ✓", ja: "{lbl}を聴き分けました ✓", ko: "{lbl} 알아맞힘 ✓", hu: "Felismerve: {lbl} ✓"
   },
-  "Nah wie ein Schritt oder weiter Sprung?": {
-    fr: "Proche comme un pas ou grand saut ?", es: "¿Cerca como un paso o un gran salto?", it: "Vicino come un passo o un grande salto?", pl: "Blisko jak krok czy szeroki skok?", cs: "Blízko jako krok, nebo velký skok?",
-    uk: "Близько як крок чи широкий стрибок?", ur: "قدم کی طرح قریب یا بڑی چھلانگ؟", tr: "Adım gibi yakın mı, geniş atlama mı?", ar: "قريبة كخطوة أم قفزة واسعة؟"
-  },
   "Kadenzen verstehen": {
     fr: "Comprendre les cadences", es: "Entender las cadencias", it: "Capire le cadenze", pl: "Zrozumieć kadencje", cs: "Porozumět kadencím",
     uk: "Як зрозуміти каденції", ur: "کیڈنسز کو سمجھنا", tr: "Kadansları anlamak", ar: "فهم القفلات الموسيقية",
@@ -22827,74 +22631,6 @@ registerColocatedPhrases({
     nl: "Wat is een cadens?", sv: "Vad är en kadens?",
     da: "Hvad er en kadence?",
     no: "Hva er en kadens?", el: "Τι είναι πτώση;", fi: "Mikä on kadenssi?", pt: "O que é uma cadência?", ja: "カデンツとは？", ko: "화음 진행이란 무엇일까요?", hu: "Mi az a kadencia?"
-  },
-  "Eine Kadenz ist eine kleine Reise durch 4 Akkorde – weg von „Zuhause“ (Takt 1) und wieder zurück.": {
-    fr: "Une cadence est un court voyage de 4 accords – loin de « la maison » (mesure 1), puis de retour.",
-    es: "Una cadencia es un breve viaje de 4 acordes: salir de «casa» (compás 1) y volver.",
-    it: "Una cadenza è un breve viaggio di 4 accordi: via da «casa» (battuta 1) e poi ritorno.",
-    pl: "Kadencja to krótka podróż przez 4 akordy – z „domu” (takt 1) w drogę i z powrotem.",
-    cs: "Kadence je malá cesta přes 4 akordy – z místa „Doma“ (takt 1) a zase zpátky.",
-    uk: "Каденція — це коротка подорож через 4 акорди: від «дому» (такт 1) і назад.",
-    ur: "کیڈنس 4 کورڈز کا ایک چھوٹا سفر ہے – «گھر» (بار 1) سے نکل کر واپس آنے تک۔",
-    tr: "Kadans, 4 akorluk kısa bir yolculuktur – “evden” (1. ölçü) uzaklaşıp geri dönmek gibi.",
-    ar: "القفل الموسيقي رحلة قصيرة عبر 4 تآلفات – ابتعادًا عن «البيت» (المازورة 1) ثم عودةً إليه."
-  },
-  "Achte einfach auf die Stimmung: ruhig angekommen oder gespannt?": {
-    fr: "Écoute simplement l’ambiance : posé à la maison ou tendu ?",
-    es: "Fíjate solo en la sensación: ¿en casa y tranquilo, o con tensión?",
-    it: "Ascolta semplicemente l’atmosfera: rilassato a casa o carico di tensione?",
-    pl: "Zwróć uwagę na nastrój: spokojnie u siebie czy napięty?",
-    cs: "Všímej si prostě nálady: klidně v cíli, nebo napjatě?",
-    uk: "Просто слухай настрій: спокійно вдома чи напружено?",
-    ur: "بس کیفیت پر دھیان دیں: پرسکون گھر جیسا یا تناؤ بھرا؟",
-    tr: "Sadece havaya odaklan: huzurla yerleşmiş mi, yoksa gergin mi?",
-    ar: "انتبه فقط للإحساس: هادئ ومستقر أم مشدود؟"
-  },
-  "Zuhause vs. Spannung hören": {
-    fr: "Écouter Maison vs. Tension", es: "Escuchar Casa vs. Tensión", it: "Ascolta Casa vs. Tensione", pl: "Posłuchaj: Dom kontra Napięcie", cs: "Slyšet „Doma“ a napětí",
-    uk: "Послухай: Дім проти Напруги", ur: "گھر بمقابلہ تناؤ سنیں", tr: "Ev ve Gerilim farkını dinle", ar: "استمع للبيت مقابل التوتر"
-  },
-  "Tippe beide Akkorde abwechselnd an – hörst du, wie V zurück zu I will?": {
-    fr: "Touche les deux accords en alternance – tu entends comme V veut revenir à I ?",
-    es: "Toca ambos acordes alternándolos: ¿oyes cómo V quiere volver a I?",
-    it: "Tocca i due accordi a turno: senti come V vuole tornare a I?",
-    pl: "Stukaj oba akordy na zmianę – słyszysz, jak V chce wrócić do I?",
-    cs: "Klepej střídavě na oba akordy – slyšíš, jak chce V zpátky k I?",
-    uk: "Натискай обидва акорди по черзі — чуєш, як V прагне повернутися до I?",
-    ur: "دونوں کورڈز باری باری دبائیں – کیا آپ سنتے ہیں کہ V کیسے I پر واپس جانا چاہتا ہے؟",
-    tr: "İki akora sırayla dokun – V’nin I’e dönmek istediğini duyuyor musun?",
-    ar: "انقر على التآلفين بالتناوب – هل تسمع كيف يريد V العودة إلى I؟"
-  },
-  "Genau das ist das Geheimnis von Kadenzen: Ruhe gegen Spannung!": {
-    fr: "C’est tout le secret des cadences : repos contre tension !",
-    es: "¡Ese es el secreto de las cadencias: calma frente a tensión!",
-    it: "Ecco il segreto delle cadenze: quiete contro tensione!",
-    pl: "To cały sekret kadencji: spokój kontra napięcie!",
-    cs: "Přesně v tom je tajemství kadencí: klid proti napětí!",
-    uk: "Ось у чому секрет каденцій: спокій проти напруги!",
-    ur: "یہی کیڈنس کا راز ہے: سکون بمقابلہ تناؤ!",
-    tr: "Kadansların sırrı tam da bu: huzur ve gerilim karşıtlığı!",
-    ar: "هذا هو سر القفلات الموسيقية: السكون مقابل التوتر!"
-  },
-  "Zuhause (i)": {
-    fr: "Maison (i)", es: "Casa (i)", it: "Casa (i)", pl: "Dom (i)", cs: "Doma (i)",
-    uk: "Дім (i)", ur: "گھر (i)", tr: "Ev (i)", ar: "البيت (i)"
-  },
-  "Zuhause (I)": {
-    fr: "Maison (I)", es: "Casa (I)", it: "Casa (I)", pl: "Dom (I)", cs: "Doma (I)",
-    uk: "Дім (I)", ur: "گھر (I)", tr: "Ev (I)", ar: "البيت (I)"
-  },
-  "ruhig · angekommen": {
-    fr: "calme · posé", es: "tranquilo · en casa", it: "calmo · risolto", pl: "spokojnie · u siebie", cs: "klidně · v cíli",
-    uk: "спокійно · вдома", ur: "پرسکون · مطمئن", tr: "sakin · yerleşik", ar: "هادئ · مستقر"
-  },
-  "Spannung (V)": {
-    fr: "Tension (V)", es: "Tensión (V)", it: "Tensione (V)", pl: "Napięcie (V)", cs: "Napětí (V)",
-    uk: "Напруга (V)", ur: "تناؤ (V)", tr: "Gerilim (V)", ar: "توتر (V)", sv: "Spänning (V)", el: "Ένταση (V)", fi: "Jännite (V)", pt: "Tensão (V)", ja: "緊張（V）", ko: "긴장 (V)", hu: "Feszültség (V)"
-  },
-  "zieht zurück heim": {
-    fr: "tire vers la maison", es: "tira hacia casa", it: "spinge verso casa", pl: "ciągnie do domu", cs: "táhne domů",
-    uk: "тягне додому", ur: "واپس گھر کھینچتا ہے", tr: "eve geri çeker", ar: "يجذب عائدًا للبيت"
   },
   "Tonika einprägen: Sie ist dein „Zuhause“-Anker.": {
     fr: "Mémorise la tonique : c’est ton repère « maison ».",
@@ -22916,17 +22652,6 @@ registerColocatedPhrases({
     ja: "トニックを覚えましょう。ここが「家」、よりどころです。",
     ko: "으뜸화음을 기억하세요. 이것이 기준이 되는 ‘집’이에요.",
     hu: "Vésd be a tonikát: ez az „Otthon”, a kapaszkodód."
-  },
-  "Beim ?-Takt fragen: Klingt er entspannt, offen oder gespannt?": {
-    fr: "À la mesure ?, demande-toi : calme, ouvert ou tendu ?",
-    es: "En el compás ? pregúntate: ¿suena tranquilo, abierto o tenso?",
-    it: "Alla battuta ? chiediti: suona rilassato, aperto o teso?",
-    pl: "W takcie ? zapytaj: brzmi spokojnie, otwarcie czy napięcie?",
-    cs: "U taktu s ? se zeptej: zní uvolněně, otevřeně, nebo napjatě?",
-    uk: "У такті ? запитай себе: звучить спокійно, відкрито чи напружено?",
-    ur: "? بار پر پوچھیں: یہ پرسکون، کھلا یا تناؤ بھرا لگتا ہے؟",
-    tr: "? ölçüsünde kendine sor: rahat mı, açık mı, gergin mi?",
-    ar: "عند المازورة ? اسأل: هل تبدو هادئة أم منفتحة أم مشدودة؟"
   },
   "Hör die 4 Takte an – achte besonders auf Takt 4: ruhig oder gespannt?": {
     fr: "Écoute les 4 mesures – concentre-toi sur la mesure 4 : calme ou tendue ?",
@@ -35356,17 +35081,6 @@ registerColocatedPhrases({
     ko: "선택된 성부만 들려줘요 (한 번에 맞힌 것으로 세지 않아요)",
     hu: "Csak az aktív szólamot játssza (ekkor nem számít első találatnak)"
   },
-  "Hilfe: Aktive Stimme allein anhören": {
-    fr: "Aide : écouter la voix active seule",
-    es: "Ayuda: escuchar solo la voz activa",
-    it: "Aiuto: ascolta solo la voce attiva",
-    pl: "Pomoc: odsłuchaj sam aktywny głos",
-    cs: "Pomoc: poslechnout samostatně aktivní hlas",
-    uk: "Допомога: прослухати лише активний голос",
-    ur: "مدد: صرف فعال آواز سنو",
-    tr: "Yardım: yalnızca etkin sesi dinle",
-    ar: "مساعدة: استمع للصوت النشط وحده"
-  },
   "Satz und Einzelstimmen vergleichen": {
     fr: "Comparer l'ensemble et chaque voix",
     es: "Comparar conjunto y voces sueltas",
@@ -37067,17 +36781,6 @@ registerColocatedPhrases({
     ja: "入力欄",
     ko: "입력 칸",
     hu: "Beviteli mező"
-  },
-  "Abschn. {s} ▶": {
-    fr: "Sect. {s} ▶",
-    es: "Secc. {s} ▶",
-    it: "Sez. {s} ▶",
-    pl: "Odc. {s} ▶",
-    cs: "Odd. {s} ▶",
-    uk: "Розд. {s} ▶",
-    ur: "حصہ {s} ▶",
-    tr: "Böl. {s} ▶",
-    ar: "مقطع {s} ▶"
   },
   "Hilfe: Außen": {
     fr: "Aide : extrêmes",
@@ -39494,17 +39197,6 @@ registerColocatedPhrases({
     ko: "숫자마다 어느 줄인지 찾고, 나중에는 음도 찾아보세요.",
     hu: "Találd meg minden számhoz a húrt, később a hangot is."
   },
-  "Lies Zahlen auf sechs Linien und finde Saite und Ton.": {
-    fr: "Lis des chiffres sur six lignes et trouve la corde et la note.",
-    es: "Lee números en seis líneas y encuentra la cuerda y la nota.",
-    it: "Leggi numeri su sei linee e trova la corda e la nota.",
-    pl: "Czytaj liczby na sześciu liniach i znajdź strunę oraz dźwięk.",
-    cs: "Čti čísla na šesti linkách a najdi strunu a tón.",
-    uk: "Читай цифри на шести лініях і знаходь струну та ноту.",
-    ur: "چھ لکیروں پر اعداد پڑھیں اور تار اور سُر ڈھونڈیں۔",
-    tr: "Altı çizgideki sayıları oku, teli ve notayı bul.",
-    ar: "اقرأ الأرقام على ستة خطوط واعثر على الوتر والنغمة."
-  },
   "Wissen: Tabulatur": {
     fr: "Théorie : Tablature",
     es: "Teoría: Tablatura",
@@ -40450,17 +40142,6 @@ registerColocatedPhrases({
     ko: "읽기",
     hu: "Olvasás"
   },
-  "Tabs lesen oder hören": {
-    fr: "Lire ou écouter des tablatures",
-    es: "Leer u oír tablaturas",
-    it: "Leggere o ascoltare tablature",
-    pl: "Czytaj tabulatury lub słuchaj",
-    cs: "Číst nebo poslouchat tabulatury",
-    uk: "Читати чи слухати табулатури",
-    ur: "ٹیب پڑھیں یا سنیں",
-    tr: "Tab oku veya dinle",
-    ar: "قراءة التابلاتشر أو سماعه"
-  },
   "Tab nach Gehör": {
     fr: "Tablature à l’oreille",
     es: "Tablatura de oído",
@@ -40481,17 +40162,6 @@ registerColocatedPhrases({
     ja: "耳で選ぶタブ譜",
     ko: "귀로 찾는 타브",
     hu: "Tab hallás után"
-  },
-  "Lies Zahlen auf sechs Linien oder finde nach Gehör den passenden Tab.": {
-    fr: "Lis des chiffres sur six lignes ou trouve à l’oreille la bonne tablature.",
-    es: "Lee números en seis líneas o encuentra de oído la tablatura correcta.",
-    it: "Leggi numeri su sei linee o trova a orecchio la tablatura giusta.",
-    pl: "Czytaj liczby na sześciu liniach albo znajdź ze słuchu pasującą tabulaturę.",
-    cs: "Čti čísla na šesti linkách nebo podle sluchu najdi odpovídající tabulaturu.",
-    uk: "Читай цифри на шести лініях або знаходь на слух потрібну табулатуру.",
-    ur: "چھ لکیروں پر اعداد پڑھیں یا سُن کر درست ٹیب ڈھونڈیں۔",
-    tr: "Altı çizgideki sayıları oku ya da uyan tabı kulaktan bul.",
-    ar: "اقرأ الأرقام على ستة خطوط أو اعثر بالسمع على التابلاتشر المطابق."
   },
   "Auf oder ab": {
     fr: "Monter ou descendre",
@@ -41732,46 +41402,6 @@ registerColocatedPhrases({
     ko: "리듬을 치세요. 모든 박이 맞아야 해요.",
     hu: "Kopogd a ritmust. Minden hangnak a helyén kell lennie."
   },
-  "Verfehlt: {n}": {
-    fr: "Manqués : {n}",
-    es: "Fallados: {n}",
-    it: "Mancati: {n}",
-    pl: "Pominięte: {n}",
-    cs: "Vynecháno: {n}",
-    uk: "Пропущено: {n}",
-    ur: "چھوٹے: {n}",
-    tr: "Kaçırılan: {n}",
-    ar: "الفائتة: {n}"
-  },
-  "Zu viel: {n}": {
-    fr: "En trop : {n}",
-    es: "De más: {n}",
-    it: "In più: {n}",
-    pl: "Dodatkowe: {n}",
-    cs: "Navíc: {n}",
-    uk: "Зайві: {n}",
-    ur: "زائد: {n}",
-    tr: "Fazladan: {n}",
-    ar: "الزائدة: {n}"
-  },
-  "Alle Schläge müssen sitzen.": {
-    fr: "Tous les coups doivent être en place.",
-    es: "Todos los golpes deben estar en su sitio.",
-    it: "Tutti i colpi devono essere a tempo.",
-    pl: "Każde uderzenie musi trafić.",
-    cs: "Musí sedět všechny údery.",
-    uk: "Кожен удар має бути точним.",
-    ur: "ہر ضرب درست ہونی چاہیے۔",
-    tr: "Her vuruş yerine oturmalı.",
-    ar: "يجب أن تصيب كل النقرات.",
-    sv: "Alla slag måste sitta.",
-    el: "Όλοι οι χτύποι πρέπει να πέφτουν στη θέση τους.",
-    fi: "Jokaisen iskun on osuttava kohdalleen.",
-    pt: "Todos os tempos precisam estar certos.",
-    ja: "すべての拍が合えば正解です。",
-    ko: "모든 박이 맞아야 해요.",
-    hu: "Minden hangnak a helyén kell lennie."
-  },
   "Zeichen": {
     fr: "Signes",
     es: "Signos",
@@ -41813,28 +41443,6 @@ registerColocatedPhrases({
     ja: "奏法記号",
     ko: "타브 기호",
     hu: "Játékjelek"
-  },
-  "Tabs lesen, hören oder Zeichen lernen": {
-    fr: "Lire ou écouter des tablatures, ou apprendre les signes",
-    es: "Leer u oír tablaturas, o aprender los signos",
-    it: "Leggere o ascoltare tablature, oppure imparare i segni",
-    pl: "Czytaj tabulatury, słuchaj ich lub poznaj znaki",
-    cs: "Číst či poslouchat tabulatury nebo se učit značky",
-    uk: "Читати чи слухати табулатури або вивчати знаки",
-    ur: "ٹیب پڑھیں، سنیں یا علامتیں سیکھیں",
-    tr: "Tab oku, dinle veya işaretleri öğren",
-    ar: "قراءة التابلاتشر أو سماعه أو تعلّم العلامات"
-  },
-  "Lies Zahlen auf sechs Linien, finde Tabs nach Gehör und lerne die Spielzeichen.": {
-    fr: "Lis des chiffres sur six lignes, trouve des tablatures à l’oreille et apprends les signes de jeu.",
-    es: "Lee números en seis líneas, encuentra tablaturas de oído y aprende los signos de ejecución.",
-    it: "Leggi numeri su sei linee, trova le tablature a orecchio e impara i segni di esecuzione.",
-    pl: "Czytaj liczby na sześciu liniach, znajduj tabulatury ze słuchu i poznaj znaki wykonawcze.",
-    cs: "Čti čísla na šesti linkách, hledej tabulatury podle sluchu a uč se značky technik.",
-    uk: "Читай цифри на шести лініях, знаходь табулатури на слух і вивчай знаки виконання.",
-    ur: "چھ لکیروں پر اعداد پڑھیں، سُن کر ٹیب ڈھونڈیں اور بجانے کی علامتیں سیکھیں۔",
-    tr: "Altı çizgideki sayıları oku, tabları kulaktan bul ve çalış işaretlerini öğren.",
-    ar: "اقرأ الأرقام على ستة خطوط، واعثر على التابلاتشر بالسمع، وتعلّم علامات العزف."
   },
   "Leersaite": {
     fr: "Corde à vide",
@@ -44020,17 +43628,6 @@ registerColocatedPhrases({
     ko: "타브 악보의 분야 고르기",
     hu: "A tabulatúra részének kiválasztása"
   },
-  "Lies Zahlen und Akkorde, finde Tabs nach Gehör und lerne die Spielzeichen.": {
-    fr: "Lis des chiffres et des accords, trouve des tablatures à l’oreille et apprends les signes de jeu.",
-    es: "Lee números y acordes, encuentra tablaturas de oído y aprende los signos de ejecución.",
-    it: "Leggi numeri e accordi, trova le tablature a orecchio e impara i segni di esecuzione.",
-    pl: "Czytaj liczby i akordy, znajduj tabulatury ze słuchu i poznaj znaki wykonawcze.",
-    cs: "Čti čísla a akordy, hledej tabulatury podle sluchu a uč se značky technik.",
-    uk: "Читай цифри й акорди, знаходь табулатури на слух і вивчай знаки виконання.",
-    ur: "اعداد اور کورڈز پڑھیں، سُن کر ٹیب ڈھونڈیں اور بجانے کی علامتیں سیکھیں۔",
-    tr: "Sayıları ve akorları oku, tabları kulaktan bul ve çalış işaretlerini öğren.",
-    ar: "اقرأ الأرقام والتآلفات، واعثر على التابلاتشر بالسمع، وتعلّم علامات العزف."
-  },
   "Offene Griffe": {
     fr: "Accords ouverts",
     es: "Acordes abiertos",
@@ -45522,27 +45119,6 @@ registerColocatedPhrases({
     ko: "정답 기호 듣기",
     hu: "A keresett jel meghallgatása"
   },
-  "Alle vier beginnen gleich: {place}.": {
-    fr: "Les quatre commencent pareil : {place}.",
-    es: "Las cuatro empiezan igual: {place}.",
-    it: "Tutte e quattro iniziano allo stesso modo: {place}.",
-    pl: "Wszystkie cztery zaczynają się tak samo: {place}.",
-    cs: "Všechny čtyři začínají stejně: {place}.",
-    uk: "Усі чотири починаються однаково: {place}.",
-    ur: "چاروں ایک ہی جگہ سے شروع ہوتے ہیں: {place}۔",
-    tr: "Dördü de aynı başlar: {place}.",
-    ar: "تبدأ الأربع من الموضع نفسه: {place}.",
-    nl: "Alle vier beginnen hetzelfde: {place}.",
-    sv: "Alla fyra börjar likadant: {place}.",
-    da: "Alle fire begynder ens: {place}.",
-    no: "Alle fire begynner likt: {place}.",
-    el: "Και τα τέσσερα ξεκινούν ίδια: {place}.",
-    fi: "Kaikki neljä alkavat samasta kohdasta: {place}.",
-    pt: "As quatro começam no mesmo lugar: {place}.",
-    ja: "4つとも最初は同じです：{place}。",
-    ko: "네 가지 모두 시작이 같아요: {place}.",
-    hu: "Mind a négy ugyanúgy kezdődik: {place}."
-  },
   "Spielzeichen nach Gehör": {
     fr: "Signes de jeu à l’oreille",
     es: "Signos de ejecución de oído",
@@ -45605,27 +45181,6 @@ registerColocatedPhrases({
     ja: "同じフレットからでも、続け方はいろいろあります。その1つを聴いて、合う記号を選びます。",
     ko: "같은 프렛에서도 여러 방법으로 이어 칠 수 있어요. 그중 하나를 듣고 맞는 기호를 고르세요.",
     hu: "Ugyanarról a bundról sokféleképpen játszhatsz tovább. Az egyiket hallod, és kiválasztod a hozzá illő jelet."
-  },
-  "Alle vier Antworten beginnen auf demselben Bund. Achte also nur auf die Spielweise.": {
-    fr: "Les quatre réponses commencent sur la même case. Écoute donc seulement la façon de jouer.",
-    es: "Las cuatro respuestas empiezan en el mismo traste. Fíjate solo en cómo se toca.",
-    it: "Tutte e quattro le risposte iniziano sullo stesso tasto. Ascolta quindi solo come si suona.",
-    pl: "Wszystkie cztery odpowiedzi zaczynają się na tym samym progu. Słuchaj więc tylko sposobu gry.",
-    cs: "Všechny čtyři odpovědi začínají na stejném pražci. Všímej si tedy jen způsobu hry.",
-    uk: "Усі чотири відповіді починаються на тому самому ладу. Тож слухай лише спосіб гри.",
-    ur: "چاروں جواب ایک ہی فریٹ سے شروع ہوتے ہیں۔ اس لیے صرف بجانے کے انداز پر توجہ دیں۔",
-    tr: "Dört cevap da aynı perdede başlar. Yani yalnızca çalış şekline dikkat et.",
-    ar: "تبدأ الإجابات الأربع من الحاجز نفسه، فانتبه إلى طريقة العزف فقط.",
-    nl: "Alle vier de antwoorden beginnen op dezelfde fret. Let dus alleen op de speelwijze.",
-    sv: "Alla fyra svaren börjar på samma band, så lyssna bara efter hur det spelas.",
-    da: "Alle fire svarmuligheder starter på samme bånd. Lyt derfor kun til spillemåden.",
-    no: "Alle fire svaralternativene starter på samme bånd. Lytt derfor bare til spillemåten.",
-    el: "Και οι τέσσερις απαντήσεις ξεκινούν από το ίδιο τάστο, γι’ αυτό πρόσεχε μόνο πώς παίζεται.",
-    fi: "Kaikki neljä vastausta alkavat samalta nauhalta. Kuuntele siis vain soittotapaa.",
-    pt: "As quatro respostas começam na mesma casa. Preste atenção só ao modo de tocar.",
-    ja: "4つの答えは、すべて同じフレットから始まります。弾き方だけに注目しましょう。",
-    ko: "네 가지 답이 모두 같은 프렛에서 시작해요. 그러니 주법에만 귀 기울이면 돼요.",
-    hu: "Mind a négy válasz ugyanannál a bundnál kezdődik. Csak a játékmódra figyelj."
   },
   "Mit oder ohne Anschlag": {
     fr: "Avec ou sans attaque",

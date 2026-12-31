@@ -825,8 +825,8 @@ const LAUSCHER_CONTACT_EMAIL = "lauscher-app@proton.me";
 // „App bewerten“ erst einblenden, wenn Lauscher in den App-Stores ist (dann Store-Link in handleAboutAction ergänzen).
 const ABOUT_RATE_ENABLED = false;
 // Freiwillige Unterstützung (Ko-fi). Bei späterer Store-Einreichung prüfen, ob externe Links zulässig sind.
-// Vorerst ausgeblendet; zum Reaktivieren auf true setzen (dann auch „about.linksHeading“ wieder um „Unterstützung“ ergänzen
-// und Ko-fi in legal.js wieder beschreiben: Datenschutz und Nutzungsbedingungen, DE + EN).
+// Vorerst ausgeblendet; zum Reaktivieren auf true setzen (dann auch Ko-fi
+// in legal.js wieder beschreiben: Datenschutz und Nutzungsbedingungen, DE + EN).
 const LAUSCHER_SUPPORT_URL = "https://ko-fi.com/lauscher";
 const ABOUT_SUPPORT_ENABLED = false;
 

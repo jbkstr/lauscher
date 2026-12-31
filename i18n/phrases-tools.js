@@ -445,17 +445,6 @@ registerColocatedPhrases({
     ko: "3화음 아르페지오",
     hu: "Hármashangzat-arpeggio"
   },
-  "EINSINGEN ABGESCHLOSSEN": {
-    fr: "ÉCHAUFFEMENT TERMINÉ",
-    es: "CALENTAMIENTO TERMINADO",
-    it: "RISCALDAMENTO COMPLETATO",
-    pl: "ROZGRZEWKA ZAKOŃCZONA",
-    cs: "ROZEZPÍVÁNÍ DOKONČENO",
-    uk: "РОЗСПІВКУ ЗАВЕРШЕНО",
-    ur: "وارم اپ مکمل ہوا",
-    tr: "SES ISITMA TAMAMLANDI",
-    ar: "اكتمل الإحماء الغنائي"
-  },
   "EQ-Boost im Pink Noise": {
     fr: "Boost EQ dans le bruit rose",
     es: "Realce de EQ en el ruido rosa",
@@ -560,24 +549,6 @@ registerColocatedPhrases({
     ja: "均等に吐く：フー／スー",
     ko: "고르게 내쉬기: 프프프 / 스스스",
     hu: "Egyenletes kifújás: ffff / ssss"
-  },
-  "G–d¹": {
-    fr: "G2–D4",
-    es: "G2–D4",
-    it: "G2–D4",
-    pl: "G–d¹",
-    cs: "G–d¹",
-    uk: "G2–D4",
-    ur: "G–d¹",
-    tr: "G2–D4",
-    ar: "G–d¹",
-    sv: "G–d¹",
-    el: "Σολ2–Ρε4",
-    fi: "G–d¹",
-    pt: "G2–D4",
-    ja: "G2〜D4",
-    ko: "G2–D4",
-    hu: "G–d¹"
   },
   "Ha – ha – ha – ha!": {
     fr: "Ha – ha – ha – ha !",
@@ -1377,78 +1348,6 @@ registerColocatedPhrases({
     ko: "사이클",
     hu: "Ciklus"
   },
-  "a–d²": {
-    fr: "A3–D5",
-    es: "A3–D5",
-    it: "A3–D5",
-    pl: "a–d²",
-    cs: "a–d²",
-    uk: "A3–D5",
-    ur: "a–d²",
-    tr: "A3–D5",
-    ar: "a–d²",
-    sv: "a–d²",
-    el: "Λα3–Ρε5",
-    fi: "a–d²",
-    pt: "A3–D5",
-    ja: "A3〜D5",
-    ko: "A3–D5",
-    hu: "a–d²"
-  },
-  "c¹–e²": {
-    fr: "C4–E5",
-    es: "C4–E5",
-    it: "C4–E5",
-    pl: "c¹–e²",
-    cs: "c¹–e²",
-    uk: "C4–E5",
-    ur: "c¹–e²",
-    tr: "C4–E5",
-    ar: "c¹–e²",
-    sv: "c¹–e²",
-    el: "Ντο4–Μι5",
-    fi: "c¹–e²",
-    pt: "C4–E5",
-    ja: "C4〜E5",
-    ko: "C4–E5",
-    hu: "c¹–e²"
-  },
-  "c–g¹": {
-    fr: "C3–G4",
-    es: "C3–G4",
-    it: "C3–G4",
-    pl: "c–g¹",
-    cs: "c–g¹",
-    uk: "C3–G4",
-    ur: "c–g¹",
-    tr: "C3–G4",
-    ar: "c–g¹",
-    sv: "c–g¹",
-    el: "Ντο3–Σολ4",
-    fi: "c–g¹",
-    pt: "C3–G4",
-    ja: "C3〜G4",
-    ko: "C3–G4",
-    hu: "c–g¹"
-  },
-  "d¹–a²": {
-    fr: "D4–A5",
-    es: "D4–A5",
-    it: "D4–A5",
-    pl: "d¹–a²",
-    cs: "d¹–a²",
-    uk: "D4–A5",
-    ur: "d¹–a²",
-    tr: "D4–A5",
-    ar: "d¹–a²",
-    sv: "d¹–a²",
-    el: "Ρε4–Λα5",
-    fi: "d¹–a²",
-    pt: "D4–A5",
-    ja: "D4〜A5",
-    ko: "D4–A5",
-    hu: "d¹–a²"
-  },
   "ffff · ssss": {
     fr: "ffff · ssss",
     es: "ffff · ssss",
@@ -1469,17 +1368,6 @@ registerColocatedPhrases({
     ja: "フー · スー",
     ko: "프프프 · 스스스",
     hu: "ffff · ssss"
-  },
-  "Nochmal einsingen": {
-    fr: "Refaire l’échauffement",
-    es: "Repetir el calentamiento",
-    it: "Ripeti riscaldamento",
-    pl: "Powtórz rozgrzewkę",
-    cs: "Rozezpívat se znovu",
-    uk: "Розспіватися ще раз",
-    ur: "وارم اپ دہرائیں",
-    tr: "Tekrar ses ısıt",
-    ar: "إعادة الإحماء"
   },
   "PHASE 3 • TONLEITERN (DUR & MOLL)": {
     fr: "PHASE 3 • GAMMES (MAJEUR & MINEUR)",
@@ -1817,17 +1705,6 @@ registerColocatedPhrases({
     ko: "▶ 이어서",
     hu: "▶ Tovább"
   },
-  "Melodien (4–6 Töne)": {
-    fr: "Mélodies (4–6 notes)",
-    es: "Melodías (4–6 notas)",
-    it: "Melodie (4–6 note)",
-    pl: "Melodie (4–6 nut)",
-    cs: "Melodie (4–6 tónů)",
-    uk: "Мелодії (4–6 нот)",
-    ur: "دھنیں (4–6 نوٹس)",
-    tr: "Melodiler (4–6 ses)",
-    ar: "ألحان (4–6 نغمات)"
-  },
   "{tot} / {tot} ERFASST": {
     fr: "{tot} / {tot} ENREGISTRÉES",
     es: "{tot} / {tot} REGISTRADAS",
@@ -2079,17 +1956,6 @@ registerColocatedPhrases({
     ja: "自分の答え：",
     ko: "고른 답:",
     hu: "A választásod:"
-  },
-  "Details & Audio ›": {
-    fr: "Détails & Audio ›",
-    es: "Detalles y audio ›",
-    it: "Dettagli e audio ›",
-    pl: "Szczegóły i audio ›",
-    cs: "Podrobnosti a zvuk ›",
-    uk: "Деталі й аудіо ›",
-    ur: "تفصیل اور آڈیو ‹",
-    tr: "Detaylar ve Ses ›",
-    ar: "التفاصيل والصوت ‹"
   },
   "Dranbleiben lohnt sich": {
     fr: "Persévère !",
@@ -2574,39 +2440,6 @@ registerColocatedPhrases({
     ko: "테스트 시작 →",
     hu: "Vizsga indítása →"
   },
-  "Prüfung • {cat}": {
-    fr: "Examen • {cat}",
-    es: "Examen • {cat}",
-    it: "Esame • {cat}",
-    pl: "Egzamin • {cat}",
-    cs: "Zkouška • {cat}",
-    uk: "Іспит • {cat}",
-    ur: "امتحان • {cat}",
-    tr: "Sınav • {cat}",
-    ar: "اختبار • {cat}"
-  },
-  "Prüfungen: {n}": {
-    fr: "Examens : {n}",
-    es: "Exámenes: {n}",
-    it: "Esami: {n}",
-    pl: "Egzaminy: {n}",
-    cs: "Zkoušky: {n}",
-    uk: "Іспитів: {n}",
-    ur: "امتحانات: {n}",
-    tr: "Sınavlar: {n}",
-    ar: "الاختبارات: {n}"
-  },
-  "Prüfungsübersicht": {
-    fr: "Aperçu de l’examen",
-    es: "Resumen del examen",
-    it: "Riepilogo esami",
-    pl: "Podsumowanie egzaminu",
-    cs: "Přehled zkoušky",
-    uk: "Огляд іспиту",
-    ur: "امتحان کا خلاصہ",
-    tr: "Sınav Özeti",
-    ar: "ملخص الاختبارات"
-  },
   "Prüfungsoptionen": {
     fr: "Options d’examen",
     es: "Opciones del examen",
@@ -2774,24 +2607,6 @@ registerColocatedPhrases({
     ja: "最近のテスト",
     ko: "최근 테스트",
     hu: "Legutóbbi vizsgák"
-  },
-  "Modus": {
-    fr: "Mode",
-    es: "Modo",
-    it: "Modalità",
-    pl: "Tryb",
-    cs: "Režim",
-    uk: "Режим",
-    ur: "موڈ",
-    tr: "Mod",
-    ar: "الوضع",
-    sv: "Modus",
-    el: "Λειτουργία",
-    fi: "Tila",
-    pt: "Modo",
-    ja: "モード",
-    ko: "모드",
-    hu: "Mód"
   },
   "Tages-Überblick": {
     fr: "Résumé du jour",
@@ -3716,17 +3531,6 @@ registerColocatedPhrases({
     ja: "平均{avg} • 余分：{extra}",
     ko: "평균 {avg} • 더 친 음: {extra}",
     hu: "Ø {avg} • Plusz: {extra}"
-  },
-  "Ø {pct}%": {
-    fr: "Ø {pct}%",
-    es: "Ø {pct} %",
-    it: "Ø {pct}%",
-    pl: "Ø {pct}%",
-    cs: "Ø {pct} %",
-    uk: "Ø {pct}%",
-    ur: "اوسط {pct}%",
-    tr: "Ort. %{pct}",
-    ar: "المتوسط {pct}%"
   },
   "Übersprungen": {
     fr: "Ignorée",
@@ -8959,27 +8763,6 @@ registerColocatedPhrases({
     ja: "実際の響き",
     ko: "실제 조",
     hu: "Így szól"
-  },
-  "Kapodaster": {
-    fr: "Capodastre",
-    es: "Cejilla",
-    it: "Capotasto",
-    pl: "Kapodaster",
-    cs: "Kapodastr",
-    uk: "Каподастр",
-    ur: "کیپو",
-    tr: "Kapo",
-    ar: "الكابو",
-    sv: "Capo",
-    da: "Capo",
-    no: "Kapo",
-    nl: "Capo",
-    el: "Καποτάστο",
-    fi: "Capo",
-    pt: "Capotraste",
-    ja: "カポタスト",
-    ko: "카포",
-    hu: "Kápó"
   },
   "Ohne Kapo": {
     fr: "Sans capo",
