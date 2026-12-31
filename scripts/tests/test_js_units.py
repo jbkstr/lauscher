@@ -59,7 +59,7 @@ class JsUnitsTest(unittest.TestCase):
             (root / "js").mkdir()
             for name, src in files.items():
                 (root / name).write_text(src, encoding="utf-8")
-            with patch.object(ids, "TEST_ONLY_GLOBALS", {"nurTest", "kette"}), patch.object(ids, "KNOWN_UNUSED_GLOBALS", set()):
+            with patch.object(ids, "TEST_ONLY_GLOBALS", {"nurTest", "kette"}):
                 issues = ids.find_unused_globals(root, list(files), "<p></p>")
         self.assertEqual(len(issues), 3, issues)
         self.assertIn("„tot“", issues[0])

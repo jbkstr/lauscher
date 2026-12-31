@@ -593,96 +593,6 @@ function realizeTwoVoiceScore(template, keyCode) {
   });
 }
 
-// Prüft alle musikalischen und technischen Vorgaben für eine Vorlage in einer Tonart.
-function validateTwoVoiceTemplate(template, keyCode) {
-  const issues = [];
-  const score = realizeTwoVoiceScore(template, keyCode);
-  const spansByVoice = {};
-
-  for (const id of ["upper", "lower"]) {
-    const voice = score.voices[id];
-    if (!voice) {
-      issues.push(`${template.id}/${keyCode}: missing voice ${id}`);
-      continue;
-    }
-    const { clefId, bars } = voice;
-    const spans = getVoiceDictationSpans(score, id);
-    spansByVoice[id] = spans;
-
-    const resolvedBars = resolveMelodyDictationBars(score.keySig, bars, { clefId, draftMode: false });
-    resolvedBars.forEach((resolved, barIdx) => {
-      resolved.forEach((ev, evIdx) => {
-        if (ev.kind === "rest") return;
-        const step = ev.note.staffStep;
-        if (step < -3 || step > 11) {
-          issues.push(`${template.id}/${keyCode}/${id} b${barIdx}n${evIdx}: staffStep ${step} out of range`);
-        }
-        if (Math.abs(ev.note.accidental) > 1) {
-          issues.push(`${template.id}/${keyCode}/${id} b${barIdx}n${evIdx}: double accidental ${ev.note.accidental}`);
-        }
-        if (ev.tiedToNext) {
-          const next = evIdx + 1 < resolved.length ? resolved[evIdx + 1] : resolvedBars[barIdx + 1]?.[0];
-          if (!next || next.kind !== "note" || next.note.midi !== ev.note.midi || next.note.staffStep !== ev.note.staffStep) {
-            issues.push(`${template.id}/${keyCode}/${id} b${barIdx}n${evIdx}: invalid tie`);
-          }
-        }
-      });
-    });
-
-    for (let i = 1; i < spans.length; i++) {
-      const leap = Math.abs(spans[i].midi - spans[i - 1].midi);
-      if (leap > 12 || leap === 6) {
-        issues.push(`${template.id}/${keyCode}/${id}: unsingable leap ${leap} semitones at span ${i}`);
-      }
-      if (leap === 3 && Math.abs(spans[i].staffStep - spans[i - 1].staffStep) === 1) {
-        issues.push(`${template.id}/${keyCode}/${id}: augmented second at span ${i}`);
-      }
-    }
-  }
-
-  // Stimmkreuzung, Abstand und offene Quint-/Oktavparallelen über alle Klangzeitpunkte prüfen
-  const totalTicks = score.barCount * score.barTicks;
-  const noteAt = (id, tick) => (spansByVoice[id] || []).find(s => tick >= s.start && tick < s.end) || null;
-  let prevPair = null;
-  for (let tick = 0; tick < totalTicks; tick += 3) {
-    const low = noteAt("lower", tick);
-    const high = noteAt("upper", tick);
-    if (!low || !high) continue;
-    if (low.midi >= high.midi) {
-      issues.push(`${template.id}/${keyCode} @${tick}: voice crossing lower(${low.midi}) >= upper(${high.midi})`);
-    }
-    const spacing = high.midi - low.midi;
-    if (spacing < 3 || spacing > 31) {
-      issues.push(`${template.id}/${keyCode} @${tick}: outer spacing ${spacing} out of bounds`);
-    }
-    const isOnset = low.start === tick || high.start === tick;
-    if (isOnset) {
-      if (prevPair && prevPair.low !== low.midi && prevPair.high !== high.midi) {
-        const dLow = low.midi - prevPair.low;
-        const dHigh = high.midi - prevPair.high;
-        const prevIv = (prevPair.high - prevPair.low) % 12;
-        const curIv = (high.midi - low.midi) % 12;
-        if (Math.sign(dLow) === Math.sign(dHigh) && prevIv === curIv && (curIv === 0 || curIv === 7)) {
-          issues.push(`${template.id}/${keyCode} @${tick}: parallel ${curIv === 0 ? "octaves" : "fifths"}`);
-        }
-      }
-      prevPair = { low: low.midi, high: high.midi };
-    }
-  }
-
-  if (template.inputMode === "fixed") {
-    for (const id of template.requiredVoices) {
-      for (const bar of score.voices[id].bars) {
-        if (bar.some(ev => ev.kind !== "note")) {
-          issues.push(`${template.id}/${keyCode}/${id}: fixed-grid template must contain notes only`);
-        }
-      }
-    }
-  }
-
-  return issues;
-}
-
 function getTwoVoiceTemplatesForLevel(level) {
   const lvl = clampTwoVoiceLevel(level);
   return TWO_VOICE_TEMPLATES.filter(tpl => tpl.level === lvl);
@@ -926,12 +836,6 @@ function selectTwoVoiceEvent(ex, voiceId, barIdx, eventIdx) {
   const barLabel = ex.barCount > 1 || getTwoVoiceBarStatus(ex, voiceId, nextBar) ? getTwoVoiceBarLabel(ex, voiceId, nextBar) : "";
   announceForScreenReader(`${getTwoVoiceName(voiceId)} · ${formatEntrySelectionLabel(label, idx, events.length, barLabel)}`);
   return true;
-}
-
-function getTwoVoiceSelectedTicks(ex, voiceId = ex.editor.activeId) {
-  const view = ex.editor.views[voiceId];
-  const baseTicks = MELODY_DICT_BASE_TICKS[view.selectedValue] || 12;
-  return view.dottedMode ? Math.round(baseTicks * 1.5) : baseTicks;
 }
 
 function setTwoVoiceFixedSlotPitch(ex, staffStep, slotIndex = null) {

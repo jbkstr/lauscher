@@ -7,7 +7,6 @@
 
 // Bassphrasen („bass-…“) schreiben sich gleich und benutzen nur die Saiten E, A, D und G.
 const TAB_PHRASE_STRINGS = "EADGBe"; // Index 0 = tiefste Saite wie in js/tablature.js
-const TAB_PHRASE_BAR_TICKS = 48;
 const TAB_PHRASE_MAX_SPAN = 3;       // gegriffene Bünde: höchstens vier nebeneinander
 
 // Umfang je Stufe: Anzahl Töne und erlaubte Bünde. Spielt eine Phrase höher am Hals, gilt ihre eigene Lage.
@@ -312,55 +311,4 @@ function listTabMistakes(phrase) {
   return [...listTabFretErrors(phrase), ...wrongString]
     .map(error => applyTabErrors(phrase, [error]))
     .filter(({ beats }) => isPlausibleTab(beats));
-}
-
-/** Prüft eine Phrase samt aller falschen Antworten. Rückgabe: Liste der Probleme, leer = in Ordnung */
-function validateTabPhrase(phrase) {
-  const problems = [];
-  const rules = TAB_PHRASE_RULES[phrase?.level];
-  if (!rules || !Array.isArray(phrase.beats) || !phrase.beats.length) return ["Stufe oder Schläge fehlen"];
-  const { strings } = TAB_INSTRUMENTS[phrase.instrument];
-  let at = 0;
-  phrase.beats.forEach((beat, i) => {
-    const { s, f } = beat.notes?.[0] || {};
-    if (beat.notes?.length !== 1) problems.push(`Schlag ${i + 1}: nicht genau ein Ton`);
-    if (!Number.isInteger(s) || !strings[s]) problems.push(`Schlag ${i + 1}: Saite ${s}`);
-    if (!Number.isInteger(f) || f < 0 || f > 9) problems.push(`Schlag ${i + 1}: Bund ${f}`);
-    if (beat.at !== at) problems.push(`Schlag ${i + 1}: beginnt bei ${beat.at} statt ${at}`);
-    if (beat.dur !== 6 && beat.dur !== 12) problems.push(`Schlag ${i + 1}: Dauer ${beat.dur}`);
-    at += beat.dur;
-  });
-  if (problems.length) return problems;
-
-  const [min, max] = rules.notes;
-  if (phrase.beats.length < min || phrase.beats.length > max) problems.push(`${phrase.beats.length} Töne statt ${min} bis ${max}`);
-  if (!isPlausibleTab(phrase.beats)) problems.push("mehr als vier Bünde oder ein Ton zweimal nacheinander");
-  const [from, to] = getTabFretWindow(phrase);
-  if (phrase.beats.some(({ notes: [{ f }] }) => f < from || f > to)) problems.push(`Bünde außerhalb von ${from} bis ${to}`);
-  if (phrase.level === 1 && new Set(phrase.beats.map(beat => beat.notes[0].s)).size > 2) problems.push("mehr als zwei Saiten");
-  if (phrase.level < 3 && phrase.beats.some(beat => beat.dur !== 12)) problems.push("Rhythmus vor Stufe 3");
-  if (phrase.level === 3) {
-    if (at !== TAB_PHRASE_BAR_TICKS) problems.push(`Takt dauert ${at} statt ${TAB_PHRASE_BAR_TICKS}`);
-    let ticks = 0;
-    phrase.beats.forEach((beat, i) => {
-      if (beat.dur === 6 && ticks % 12 === 0 && phrase.beats[i + 1]?.dur !== 6) problems.push(`Schlag ${i + 1}: einzelne Achtel`);
-      ticks += beat.dur;
-    });
-  }
-
-  if (problems.length) return problems;
-
-  const startKey = JSON.stringify(phrase.beats[0].notes[0]);
-  listTabOptionSets(phrase).forEach(({ sets }, i) => {
-    if (!sets.length) problems.push(`Gruppe ${i + 1}: keine falschen Antworten`);
-    sets.forEach(set => {
-      if (set.some(({ beats }) => JSON.stringify(beats[0].notes[0]) !== startKey)) problems.push(`Gruppe ${i + 1}: anderer Startton`);
-      if (new Set(set.map(({ beats }) => getTabSoundKey(beats))).size !== 3) problems.push(`Gruppe ${i + 1}: zwei Antworten klingen gleich`);
-    });
-  });
-  if (phrase.level === 2) {
-    const spots = new Set(listTabMistakes(phrase).map(({ errors: [{ marks: [i] }] }) => i));
-    for (let i = 1; i < phrase.beats.length; i++) if (!spots.has(i)) problems.push(`Ton ${i + 1}: kein Fehler für Stufe 4`);
-  }
-  return [...new Set(problems)];
 }

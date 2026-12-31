@@ -1458,10 +1458,6 @@ function playWarmupTriadCue(tonicMidi, durSec, soundMode, tonality = "major") {
   audioEngine.playWarmupNotes(soundMode, notes, durSec, true);
 }
 
-function playWarmupMajorTriadCue(tonicMidi, durSec, soundMode) {
-  playWarmupTriadCue(tonicMidi, durSec, soundMode, "major");
-}
-
 function runCurrentWarmupRound() {
   const w = state.warmup;
   if (!w || w.status !== "running" || state.currentView !== "warmup") return;

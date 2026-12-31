@@ -258,33 +258,6 @@ function hasIncompleteRhythmTuplet(events) {
 }
 
 /**
- * Wandelt einen Takt in klangliche Zeitspannen [start, end) im 12er-Tick-Raster um.
- * Haltebögen verlängern die vorherige Note ohne neuen Anschlag; Pausen erzeugen Stille
- * und beenden eine eventuell offene Bindung. Aufeinanderfolgende Pausen gleicher Gesamtdauer
- * führen so automatisch zu identischen Klangspannen.
- */
-function rhythmBarToSoundSpans(events) {
-  const spans = [];
-  let cursor = 0;
-  let tiedFromPrev = false;
-  for (const ev of Array.from(events || [])) {
-    const dur = Number(ev?.ticks) || 0;
-    if (ev?.kind === "note") {
-      if (tiedFromPrev && spans.length > 0) {
-        spans[spans.length - 1].end += dur;
-      } else {
-        spans.push({ start: cursor, end: cursor + dur });
-      }
-      tiedFromPrev = Boolean(ev.tiedToNext);
-    } else {
-      tiedFromPrev = false;
-    }
-    cursor += dur;
-  }
-  return { spans, totalTicks: cursor };
-}
-
-/**
  * Wandelt mehrere aufeinanderfolgende Takte in klangliche Zeitspannen [start, end)
  * über die gesamte Taktfolge hinweg um. Haltebögen am Taktende verbinden sich
  * nahtlos mit der ersten Note des Folgetakts (taktübergreifende Bindung).
@@ -351,18 +324,6 @@ function rhythmSoundSpansEqual(aSpans, bSpans) {
     if (aSpans[i].start !== bSpans[i].start || aSpans[i].end !== bSpans[i].end) return false;
   }
   return true;
-}
-
-/**
- * Wandelt einen Takt in das von scheduleRhythmBars erwartete Wiedergabe-Format
- * ({ offsets, durations } in Hauptpulsen) um. Gebundene Noten klingen nahtlos durch.
- */
-function rhythmBarToPlaybackCell(events, ticksPerBeat) {
-  const { spans } = rhythmBarToSoundSpans(events);
-  return {
-    offsets: spans.map(s => s.start / ticksPerBeat),
-    durations: spans.map(s => (s.end - s.start) / ticksPerBeat)
-  };
 }
 
 /**
@@ -999,10 +960,6 @@ function skipRhythmEntry() {
 // =====================================================================
 // Wiedergabe mit planRhythmBars & Audio-Disziplin
 // =====================================================================
-
-function getRhythmEntryPlaybackCells(ex) {
-  return ex.targetBars.map(bar => rhythmBarToPlaybackCell(bar, ex.ticksPerBeat));
-}
 
 /**
  * Plant die Wiedergabe eines Rhythmusdiktats inkl. taktübergreifender Haltebögen:

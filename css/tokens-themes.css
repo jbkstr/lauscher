@@ -733,7 +733,6 @@
   /* Konzertsaal-Signatur */
   --concert-bg-top: #FBF4E9;
   --concert-bg-bot: #EBD9C2;
-  --concert-gold: #B98528;
   --concert-gold-text: #8A5A10;
   --concert-gold-inlay: linear-gradient(90deg, rgba(185, 133, 40, 0) 6%, rgba(185, 133, 40, 0.62) 50%, rgba(185, 133, 40, 0) 94%);
   --concert-gold-inlay-strong: linear-gradient(90deg, rgba(185, 133, 40, 0) 6%, rgba(185, 133, 40, 0.95) 50%, rgba(185, 133, 40, 0) 94%);
@@ -1130,7 +1129,6 @@
 
   --concert-bg-top: #2A0A12;
   --concert-bg-bot: #120408;
-  --concert-gold: #F0C877;
   --concert-gold-text: #F6D488;
   --concert-gold-inlay: linear-gradient(90deg, rgba(244, 200, 120, 0) 6%, rgba(244, 200, 120, 0.56) 50%, rgba(244, 200, 120, 0) 94%);
   --concert-gold-inlay-strong: linear-gradient(90deg, rgba(244, 200, 120, 0) 6%, rgba(244, 200, 120, 0.95) 50%, rgba(244, 200, 120, 0) 94%);
@@ -1299,9 +1297,6 @@
 
   /* Klangkosmos-Signatur */
   --cosmos-aurora: #74F0D2;
-  --cosmos-sky: #8FC4FF;
-  --cosmos-nebula: #B79CFF;
-  --cosmos-star: #F7DA8F;
   --cosmos-gradient: linear-gradient(115deg, #7CF3D6 0%, #8FC4FF 52%, #B9A0FF 100%);
   --cosmos-glass: rgba(21, 18, 43, 0.9);
   color-scheme: dark;
@@ -1377,9 +1372,7 @@
 
   /* Mitternachts-Jazz Signature-Akzente */
   --jazz-amber: #F4BE5E;
-  --jazz-amber-glow: rgba(244, 190, 94, 0.24);
   --jazz-blue: #74B5FF;
-  --jazz-blue-glow: rgba(116, 181, 255, 0.22);
   --jazz-teal: #58DCD0;
   --jazz-glass: rgba(19, 27, 50, 0.84);
   color-scheme: dark;

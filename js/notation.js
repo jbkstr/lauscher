@@ -2876,8 +2876,6 @@ function addCaptionBreak(caption) {
   return caption.replace(/^(Doppel|Tritonus|Halb|Neapo|Väli|Puoli|Molli|Harha|Sub(?=mediantti))(?=[a-zä])/, "$1\u00ad");
 }
 
-const HARMONY_LABEL_MODES = Object.freeze(["roman", "functions"]);
-
 function isHarmonyFunctionLabelsActive() {
   return typeof state !== "undefined" && state?.profile?.harmonyLabels === "functions";
 }

@@ -170,6 +170,7 @@ function loadAppSandbox({ lazyModules = null } = {}) {
     const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
     vm.runInContext(code, sandbox, { filename: rel });
   }
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "template-validators.js"), "utf8"), sandbox, { filename: "template-validators.js" });
   return sandbox;
 }
 

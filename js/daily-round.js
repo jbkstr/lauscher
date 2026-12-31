@@ -29,7 +29,6 @@ const DAILY_ROUND_REFRESH_COOLDOWN_DAYS = 2;              // mindestens 2 Tage A
 const DAILY_ROUND_WARMUP_MIN_RECENT = 5;
 const DAILY_ROUND_WARMUP_MIN_RATE = 0.8;
 const DAILY_ROUND_WEAK_SCOPE_MIN = 1.5;
-const DAILY_ROUND_BLOCK_KINDS = ["refresh", "warmup", "polish", "impulse", "closing"];
 const DAILY_ROUND_CLOSING_ENABLED = true;
 const DAILY_ROUND_CLOSING_TASKS = { 6: 1, 12: 2, 21: 3 };
 
