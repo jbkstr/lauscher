@@ -1609,7 +1609,7 @@ runAsyncTest("Service Worker anmelden: keine Update-Suche während der Installat
   const start = source.indexOf("function warmPwaRuntimeCache()");
   const end = source.indexOf("\n}\n", source.indexOf("function initPwaServiceWorker()")) + 3;
   assert.ok(start > 0 && end > start);
-  const boot = async ({ known, registered }) => {
+  const boot = async ({ known, registered, deferred = false, saveData = false }) => {
     const calls = { update: 0, register: 0, messages: [] };
     const makeReg = (parts) => ({ installing: null, waiting: null, active: null, addEventListener() {}, async update() { calls.update += 1; }, ...parts });
     const sw = {
@@ -1622,8 +1622,8 @@ runAsyncTest("Service Worker anmelden: keine Update-Suche während der Installat
     const location = { protocol: "https:", hostname: "example.test", href: "https://example.test/?x=1" };
     const ctx = {
       URL, Set, Promise, Date, console, location, setTimeout: () => 0,
-      navigator: { serviceWorker: sw },
-      document: { readyState: "complete", visibilityState: "visible", addEventListener() {}, querySelectorAll: () => [] },
+      navigator: { serviceWorker: sw, connection: { saveData } }, shouldDeferInactiveStemDecode: () => deferred,
+      document: { readyState: "complete", visibilityState: "visible", addEventListener() {}, querySelectorAll: (sel) => sel.includes("data-lazy-sample") ? [{ getAttribute: () => "samples/guitar-bundle.js" }] : [] },
       _pwaUpdateState: { lastCheckAt: 0, listenersBound: false }, PWA_UPDATE_CHECK_COOLDOWN_MS: 1, SAMPLE_WAIT_MAX_MS: 1,
       waitForSamplePackBundle: async () => true, showPendingPwaUpdatedNotice() {},
       PerformanceObserver: class {
@@ -1651,6 +1651,10 @@ runAsyncTest("Service Worker anmelden: keine Update-Suche während der Installat
   const stuck = await boot({});
   assert.deepEqual(stuck.messages[0], { type: "WARM_RUNTIME", urls: ["./samples/piano-bundle.js"], loaded: true }, "Nachladen darf nicht an register() hängen");
   assert.equal(stuck.messages[1].loaded, false);
+  const guitar = "./samples/guitar-bundle.js";
+  assert.ok(!stuck.messages[1].urls.includes(guitar), "Sonst lädt die Seite die Klänge selbst");
+  assert.equal((await boot({ deferred: true })).messages[1].urls.at(-1), guitar, "iPhone: übrige Instrumente zuletzt offline sichern");
+  assert.ok(!(await boot({ deferred: true, saveData: true })).messages[1].urls.includes(guitar), "Datensparmodus: nichts extra laden");
 });
 
 // =====================================================

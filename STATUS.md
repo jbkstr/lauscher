@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | iPhone und iPad: Alle Instrumente werden nach dem ersten Besuch im Hintergrund für offline gespeichert, nicht nur Klavier, Schlagzeug und schon benutzte. | [254](https://github.com/jbkstr/lauscher/pull/254) |
 | 31.12.2026 | Claude 1 | Installationsanleitung für Firefox unter Windows führt direkt zur Taskleiste statt zu Chrome oder Edge. Zwei kleine Textfehler im Layout behoben (Profi-Tipp zu Pausentakten, „Intervalle treffen“). | [253](https://github.com/jbkstr/lauscher/pull/253) |
 | 31.12.2026 | Claude 1 | Safari und Firefox geprüft: Updates bleiben in Safari nicht mehr hängen, Klänge und Sprache sind schon nach dem ersten Besuch offline da. `browser-check.py` kann jetzt `--browser firefox`, `--browser webkit` und `--pwa`. | [252](https://github.com/jbkstr/lauscher/pull/252) |
 | 31.12.2026 | Claude 2 | Schnellerer Start: Startbildschirm geht weg, sobald die App bereit ist, kleine Lauschebär-Posen laden nach, neue Fassungen laden nur noch im Hintergrund oder beim Öffnen neu. | [251](https://github.com/jbkstr/lauscher/pull/251) |
 | 31.12.2026 | Claude 1 | Kombi-Prüfungen Leistungsfach und Hochschulgrundlagen: Diktat „Wie in der echten Prüfung“ als dritte Wahl unter „Wiederholungs-Limit“, in allen 21 Sprachen (`isRealExamDictation`). | [250](https://github.com/jbkstr/lauscher/pull/250) |
-| 31.12.2026 | Codex | „Lauscher entdecken“ ist im Über-Fenster ein Knopf wie die übrigen Einträge. | [249](https://github.com/jbkstr/lauscher/pull/249) |
 
 ## Gerade in Arbeit
 
