@@ -361,6 +361,23 @@ function cancelNotationTileAdvance(ex = state.currentExercise) {
   }
 }
 
+// Ein eigener Bereich lässt die Rückmeldung zur letzten Note aussprechen.
+// Bei einem Hinweis oder Teiltreffer wird dasselbe Bild neu gezeichnet.
+let announcedNotationTarget = null;
+function clearNotationAnnouncement() {
+  if (!announcedNotationTarget) return;
+  clearScreenReaderAnnouncement("a11yNotationAnnouncer");
+  announcedNotationTarget = null;
+}
+
+function announceNotationTask(ex, grid) {
+  const image = grid.querySelector?.("svg.notation-staff-svg");
+  const text = image?.getAttribute("aria-label");
+  if (!text || !ex.targetItem || announcedNotationTarget === ex.targetItem) return;
+  announcedNotationTarget = ex.targetItem;
+  announceForScreenReader(text, { regionId: "a11yNotationAnnouncer", delayMs: A11Y_PROGRESS_DELAY_MS });
+}
+
 function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.getElementById("barsGrid"), hintLetter = null, markedLineStep = null) {
   if (!ex || !targetGrid) return;
   const target = ex.targetItem || ex.notationQueue?.[0];
@@ -386,8 +403,11 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
   panel.className = `notation-staff-panel${ex.notationPanelState ? " " + ex.notationPanelState : ""}`;
   panel.id = "notationStaffPanel";
 
+  const ariaLabel = ex.isMelodyEntry || ex.isScaleBuilding ? null
+    : ex.isNotationEntry ? notationEntryDescription(ex) : notationReadingDescription(ex, clefId, keySigId);
   const svg = ex.isMelodyEntry ? buildMelodyStaffSVG(ex) : ex.isScaleBuilding ? buildScaleEntryStaffSVG(ex) : ex.isGrandStaff
     ? buildNotationGrandStaffSVG(ex.notationQueue, {
+        ariaLabel,
         keySignatureId: keySigId,
         highlightFirst: true,
         foundPcs: Array.isArray(ex.chordFoundPcs) && ex.chordFoundPcs.length > 0 ? ex.chordFoundPcs : null,
@@ -404,7 +424,7 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
         isChordStaff: Boolean(ex.isChordReading),
         highlightAll: ex.isIntervalReading || ex.isNotationEntry,
         xPositions: ex.isNotationEntry ? (target.melodic ? [158, 234] : [192]) : null,
-        ariaLabel: ex.isNotationEntry ? notationEntryDescription(ex) : null,
+        ariaLabel,
         fixedStaff: ex.isNotationEntry,
         firstNoteX: target?.melodic ? 148 : undefined,
         noteSpacing: target?.melodic ? 64 : undefined,
@@ -428,6 +448,14 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
   targetGrid.innerHTML = "";
   targetGrid.appendChild(panel);
   if (ex.isNotationEntry) bindNotationEntryStaff(ex, panel);
+  else {
+    announceNotationTask(ex, targetGrid);
+    // Nach dem Antippen der Klaviatur die neue Note wieder ins Blickfeld
+    // holen. Bei Tastaturbedienung hat der sichtbare Fokus Vorrang.
+    if (didShift && panel.closest?.(".fit-overflow") && !document.activeElement?.matches?.(":focus-visible")) {
+      panel.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
 }
 
 function advanceNotationPhraseKeyIfNeeded(ex) {

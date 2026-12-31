@@ -350,11 +350,15 @@ function renderNashvilleDiagramSVG(keyEntry, mode) {
         const numSize = n.r >= 35 ? 21 : (n.r >= 31 ? 18.5 : (n.r >= 28 ? 17 : 16));
         const chordSize = n.r >= 35 ? 14 : (n.r >= 31 ? 13 : (n.r >= 28 ? 12.5 : 12));
         const chordDy = n.r >= 35 ? 16 : (n.r >= 31 ? 15 : 14);
+        // Die zwei schräg benachbarten Kreise teilen sich die Fläche an
+        // x=80 bzw. x=376. Auch ihre unsichtbaren Ziele überlappen sich nie.
+        const hitX = n.r === 27 ? (n.x < 80 ? 0 : n.x < 228 ? 80 : n.x < 376 ? 296 : 376) : n.x - 40;
         return `
         <g class="nns-svg-node ${n.cls}" role="button" tabindex="0"
            data-nns-play="${escapeHtml(n.item.token)}"
            data-nns-flash="${escapeHtml(n.item.token)}"
            aria-label="${escapeHtml(`${n.item.token}: ${n.item.chordName} (${n.item.roman}, ${roleLabel})`)}">
+          <rect class="nns-hit" x="${hitX}" y="${n.y - 40}" width="80" height="80" fill="transparent"/>
           <circle cx="${n.x}" cy="${n.y}" r="${n.r}"/>
           <text x="${n.x}" y="${n.y - 3.5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="${numSize}" font-weight="700" class="nns-svg-num">${escapeHtml(n.item.token)}</text>
           <text x="${n.x}" y="${n.y + chordDy}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="${chordSize}" font-weight="700" class="nns-svg-chord">${escapeHtml(n.item.chordName)}</text>

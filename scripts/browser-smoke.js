@@ -210,13 +210,38 @@
         problems.push("Notenzeile fehlt oder ist ausgeblendet");
       }
     }
+    const reflow = view.classList.contains("fit-overflow");
+    const viewport = view.parentElement;
+    if (reflow) {
+      if (stageHidden) problems.push("Rückmeldung bei Zoom ausgeblendet");
+      const moduleRect = card?.getBoundingClientRect();
+      const stageRect = stageWrap?.getBoundingClientRect();
+      if (moduleRect?.height && stageRect?.height && moduleRect.right > stageRect.left + 1 &&
+          moduleRect.left < stageRect.right - 1 && moduleRect.bottom > stageRect.top + 1 &&
+          moduleRect.top < stageRect.bottom - 1) {
+        problems.push("Aufgabe und Rückmeldung überlappen bei Zoom");
+      }
+      if (w.getComputedStyle(viewport).overflowY !== "auto" || viewport.clientHeight < 44) {
+        problems.push("Übung bei Zoom nicht scrollbar");
+      }
+      if (viewport.scrollWidth > viewport.clientWidth + 1 || view.scrollWidth > view.clientWidth + 1) {
+        problems.push("Horizontaler Überlauf bei Zoom");
+      }
+      const top = viewport.scrollTop;
+      viewport.scrollTop = viewport.scrollHeight;
+      if (dock?.getBoundingClientRect().bottom > viewport.getBoundingClientRect().bottom + 1) {
+        problems.push("Antwortbereich bei Zoom nicht erreichbar");
+      }
+      viewport.scrollTop = top;
+    }
     if (view.scrollHeight > view.clientHeight + 1) problems.push(`scrollt +${view.scrollHeight - view.clientHeight}px`);
     // Ein festes Pult kann Inhalte verdecken, auch wenn die Ansicht selbst nicht scrollt.
     // Im Griffbrett-Querformat steht es nur links, deshalb beide Achsen vergleichen.
     const bar = d.getElementById("exerciseDockBar")?.getBoundingClientRect();
     if (bar?.height) {
       if (bar.bottom > w.innerHeight + 1) problems.push("Transportleiste außerhalb des Bildschirms");
-      for (const el of [stageWrap, dock, ...view.querySelectorAll(".tab-place-foot, .tab-input-board")]) {
+      const aboveBar = reflow ? [viewport] : [stageWrap, dock, ...view.querySelectorAll(".tab-place-foot, .tab-input-board")];
+      for (const el of aboveBar) {
         const r = el?.getBoundingClientRect();
         if (r?.width && r.height && r.right > bar.left + 1 && r.left < bar.right - 1 && r.bottom > bar.top + 1) {
           problems.push(`${el.classList[0]} überlappt Transportleiste um ${Math.ceil(r.bottom - bar.top)}px`);

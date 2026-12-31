@@ -551,7 +551,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Lauscher läuft als Web-App im Browser. Die Android-App gibt es zusätzlich als APK-Datei (Abschnitt 7). In App-Stores gibt es Lauscher derzeit nicht.</p>
 
 <h3>2. Was Lauscher bietet</h3>
-<p>Lauscher bietet Übungen zu Gehörbildung, Musiktheorie, Notenlesen, Tabulatur, Rhythmus, Singen und Studio-Hören. Dazu kommen Lernpfade, Prüfungen, Wissensartikel mit interaktiven Hörbeispielen und akustischen Täuschungen und Werkzeuge wie Metronom, Stimmgerät und Griffbrett. In der Tabulatur lassen sich Spielweisen wie Pull-off und Slide nach Gehör unterscheiden. Die Nutzung ist kostenlos und erfordert keine Registrierung.</p>
+<p>Lauscher bietet Übungen zu Gehörbildung, Musiktheorie, Notenlesen, Tabulatur, Rhythmus, Singen und Studio-Hören. Dazu kommen Lernpfade, Prüfungen, Wissensartikel mit interaktiven Hörbeispielen und akustischen Täuschungen und Werkzeuge wie Metronom, Stimmgerät und Griffbrett. In der Tabulatur lassen sich Spielweisen wie Pull-off und Slide nach Gehör unterscheiden. Beim Notenlesen können Bildschirmleser die Positionen und sichtbaren Vorzeichen vorlesen. Die Nutzung ist kostenlos und erfordert keine Registrierung.</p>
 <p>Lauscher ist eine <strong>Beta-Version</strong>. Übungen, Bewertungen und Texte können Fehler enthalten. Ich entwickle die App in meiner Freizeit weiter und kann dabei Funktionen, Inhalte und Klänge ändern oder entfernen. Ich kann auch das ganze Angebot einstellen. Updates, bestimmte künftige Funktionen und eine ständige Verfügbarkeit der Web-Version sage ich nicht zu. Deine gesetzlichen Rechte bleiben davon unberührt.</p>
 
 <h3>3. Erlaubte Nutzung</h3>
@@ -636,7 +636,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Lauscher runs as a web app in your browser. The Android app is also available as an APK file (section 7). Lauscher is currently not available in app stores.</p>
 
 <h3>2. What Lauscher offers</h3>
-<p>Lauscher offers exercises for ear training, music theory, sight-reading, tablature, rhythm, singing and studio listening. It also includes learning paths, exams, knowledge articles with interactive listening examples and auditory illusions and tools such as a metronome, a tuner and a fretboard. The tablature exercises include identifying techniques such as pull-offs and slides by ear. The app is free to use and requires no registration.</p>
+<p>Lauscher offers exercises for ear training, music theory, sight-reading, tablature, rhythm, singing and studio listening. It also includes learning paths, exams, knowledge articles with interactive listening examples and auditory illusions and tools such as a metronome, a tuner and a fretboard. The tablature exercises include identifying techniques such as pull-offs and slides by ear. In sight-reading exercises, screen readers can describe staff positions and visible accidentals. The app is free to use and requires no registration.</p>
 <p>Lauscher is a <strong>beta version</strong>. Exercises, scoring and texts may contain errors. I develop the app in my spare time and may change or remove features, content and sounds. I may also discontinue Lauscher altogether. I do not promise updates, specific future features or constant availability of the web version. This does not affect your statutory rights.</p>
 
 <h3>3. Permitted use</h3>

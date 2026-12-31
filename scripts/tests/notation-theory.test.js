@@ -13,6 +13,46 @@ module.exports = t => {
   };
   t.suite("notation");
 
+  t.test("Bildschirmleser: jede Lage eindeutig, nur gedruckte Zeichen und markierte Noten", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    const positions = Array.from({ length: 23 }, (_, i) => sb.notationReadingPosition(i - 7));
+    assert.equal(new Set(positions).size, 23);
+    assert.equal(sb.notationReadingPosition(-3), "Unter der 1. Hilfslinie unten");
+    assert.equal(sb.notationReadingPosition(14), "Auf der 3. Hilfslinie oben");
+    const a = { staffStep: 3, shownAccidental: 0, accidental: 1, shortName: "LÖSUNG", midi: 123 };
+    const b = { staffStep: 6, shownAccidental: "nat" };
+    const describe = (first, interval = false) => sb.notationReadingDescription({
+      notationQueue: [first, b], isIntervalReading: interval
+    }, "treble", "none");
+    assert.equal(describe(a), "Violinschlüssel. 2. Zwischenraum von unten");
+    assert.equal(describe(a, true), "Violinschlüssel. Nacheinander von links nach rechts. 2. Zwischenraum von unten. 4. Linie von unten, Auflösungszeichen");
+    assert.equal(describe({ isChord: true, chordTones: [b, a], displayName: "LÖSUNG" }),
+      "Violinschlüssel. Gleichzeitig von unten nach oben. 2. Zwischenraum von unten. 4. Linie von unten, Auflösungszeichen");
+    assert.equal(describe({ isGrandMulti: true, trebleTones: [a], bassTones: [b] }),
+      "Violinschlüssel. 2. Zwischenraum von unten. Bassschlüssel. 4. Linie von unten, Auflösungszeichen");
+    const key = sb.buildNotationTheorySVG({ type: "notation-key-id", keySignatureId: "G", baseClefId: "treble" });
+    assert.match(key, /aria-label="Violinschlüssel\. Vorzeichen der Tonart: 5\. Linie von unten, Kreuz"/);
+    const meter = sb.buildNotationMeterSVG([[1, 1], [-2]]);
+    assert.match(meter, /aria-label="Klammer: Achtelnote, Achtelnote\. Klammer: Viertelpause"/);
+    const scale = sb.buildNotationTheorySVG({ type: "notation-scales", reviewKey: "chromatic", rootStep: 0 });
+    assert.doesNotMatch(scale, /[Cc]hromati/);
+    assert.match(scale, /Nacheinander.*Kreuz/);
+  });
+
+  t.test("Notenansage: eine pro Aufgabe, unabhängig von Antwort und Hinweisen", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    const messages = [];
+    sb.announceForScreenReader = (text, options) => messages.push([text, options.regionId]);
+    const grid = { querySelector: () => ({ getAttribute: () => "Position" }) };
+    const ex = { targetItem: {} };
+    sb.announceNotationTask(ex, grid);
+    sb.announceNotationTask(ex, grid);
+    ex.targetItem = {};
+    sb.announceNotationTask(ex, grid);
+    assert.deepEqual(messages, [["Position", "a11yNotationAnnouncer"], ["Position", "a11yNotationAnnouncer"]]);
+    sb.clearNotationAnnouncement();
+  });
+
   t.test("Tenor: Anker C4, Linien, Hilfslinien, Vorzeichen und Auflösungszeichen", ctx => {
     ctx.resetAppState();
     const expected = [38, 40, 41, 43, 45, 47, 48, 50, 52, 53, 55, 57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74, 76];

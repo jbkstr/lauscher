@@ -4,7 +4,7 @@
 
 ## English
 
-*Last reviewed: 28 December 2026*
+*Last reviewed: 31 December 2026*
 
 Lauscher trains your ears, so sound is at the heart of it. Everything around the sound should work for as many people as possible: with a keyboard, with a screen reader, with low vision or color blindness, and without time pressure. If something gets in your way, I treat it as a bug.
 
@@ -14,6 +14,8 @@ I use the [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/T
 
 - **Keyboard:** Exercises, dictation editors, tools and settings work without a mouse. Focus stays visible and moves to the start of each new page. Single-letter and number shortcuts can be turned off under "Keyboard shortcuts" in the app settings, for example if they interfere with voice control.
 - **Screen readers:** Controls have names and states. Page changes, results and progress within an exercise are announced in the language of the app.
+- **Reading notes:** The screen reader describes the clef, staff positions and printed accidentals of the current task. You work out the note names yourself. You can revisit the staff to hear the description again.
+- **Zoom:** When space runs out, scroll vertically to reach the task, feedback and answers. The playback controls stay in place.
 - **Color and contrast:** Right and wrong are marked by symbols, shapes or text as well as color. There are four color vision themes ("Red-weak", "Green-weak", "Blue-weak" and "No color"), light and dark modes, and support for Windows contrast themes. Lauscher also adjusts text colors in custom themes so they stay readable.
 - **Motion:** Lauscher follows your device's "reduce motion" setting.
 - **Pace:** You can replay sounds in practice and slow down many exercises. Explorer Mode simplifies the app for children and beginners.
@@ -36,12 +38,10 @@ Automated checks only find some barriers, so reports from everyday use help a lo
 
 - **Hearing:** Most exercises can't be solved without hearing the sounds, and there is no equivalent text version. Reading notation and tablature, the Knowledge articles and several tools also work without sound.
 - **Hearing in one ear or mono sound:** "Soundstage & Panorama" needs stereo sound and can't be solved in mono. You can skip it, though it is part of the Production category.
-- **Reading notes with a screen reader:** In the exercises for reading standard notation, the staff is only announced as "Musical staff". Describing the notes would give away the answer, and there is no equivalent alternative yet. The dictation editors do read out the notes you enter, and "Reading tabs" describes the position on the tab.
 - **Tuner:** The needle, strobe and spectrum are visual only. The note name and deviation are available as text but aren't announced automatically.
 - **Rhythm:** Tapping exercises need well-timed taps. There is no alternative input for them, but rhythm dictation and meter exercises work without tapping.
-- **Large zoom:** Exercises fit on one screen without scrolling. At 200% zoom on a laptop screen this works. At around 400%, or in very small windows, parts of an exercise overlap.
 - **Text size:** Lauscher has no text size setting of its own, and the Android and iOS apps don't follow the text size set on the device. In the browser you can zoom instead.
-- **Small controls:** Some buttons and sliders are smaller than the 44 × 44 pixels I aim for, mostly in the tools and in exercises on small phones.
+- **Small controls:** Some targets are smaller than 44 × 44 CSS pixels, including piano keys, frets and segments of the circle of fifths on small screens. In the circle, you can also use the major/minor buttons and step through the keys with the arrows.
 
 ### Reporting a barrier
 
@@ -54,7 +54,7 @@ I maintain Lauscher on my own, so I can't promise a fixed response time. Barrier
 
 ## Deutsch
 
-*Zuletzt geprüft: 28. Dezember 2026*
+*Zuletzt geprüft: 31. Dezember 2026*
 
 Lauscher trainiert das Gehör, deshalb steht der Klang im Mittelpunkt. Alles rundherum soll für möglichst viele Menschen funktionieren: mit Tastatur, mit Bildschirmleser, mit Sehschwäche oder Farbsehschwäche und ohne Zeitdruck. Wenn dich etwas behindert, behandle ich das als Fehler.
 
@@ -64,6 +64,8 @@ Ich orientiere mich an den [Richtlinien für barrierefreie Webinhalte (WCAG) 2.2
 
 - **Tastatur:** Übungen, Diktat-Editoren, Werkzeuge und Einstellungen lassen sich ohne Maus bedienen. Der Fokus bleibt sichtbar und springt auf jeder neuen Seite an den Anfang. Kürzel aus einzelnen Buchstaben und Ziffern lassen sich in den App-Einstellungen unter „Tastenkürzel“ abschalten, zum Beispiel wenn sie die Sprachsteuerung stören.
 - **Bildschirmleser:** Bedienelemente haben Namen und Zustände. Seitenwechsel, Ergebnisse und Zwischenstände in einer Übung werden in der Sprache der App angesagt.
+- **Notenlesen:** Der Bildschirmleser beschreibt Schlüssel, Positionen und sichtbare Vorzeichen der aktuellen Aufgabe. Die Notennamen bestimmst du selbst. Gehe zum Notenbild zurück, um die Beschreibung erneut zu hören.
+- **Zoom:** Bei wenig Platz kannst du senkrecht durch Aufgabe, Rückmeldung und Antworten scrollen. Die Wiedergabeleiste bleibt an ihrem Platz.
 - **Farben und Kontrast:** Richtig und falsch erkennst du nicht nur an der Farbe, sondern auch an Zeichen, Formen oder Text. Es gibt vier Themes für Farbsehschwächen („Rotsehschwäche“, „Grünsehschwäche“, „Blausehschwäche“ und „Ohne Farben“), helle und dunkle Darstellung und Unterstützung für die Kontrastdesigns von Windows. Auch in selbst gestalteten Themes passt Lauscher die Schriftfarben an, damit sie lesbar bleiben.
 - **Bewegung:** Lauscher beachtet die Geräteeinstellung „Bewegung reduzieren“.
 - **Tempo:** Beim Üben kannst du Klänge wiederholen und viele Übungen verlangsamen. Der Entdecker-Modus vereinfacht die App für Kinder und Einsteiger.
@@ -86,12 +88,10 @@ Automatische Prüfungen finden nur einen Teil der Barrieren. Rückmeldungen aus 
 
 - **Hören:** Die meisten Übungen lassen sich nicht lösen, ohne die Klänge zu hören. Eine gleichwertige Textfassung gibt es nicht. Noten und Tabulaturen lesen, die Artikel unter „Wissen“ und mehrere Werkzeuge funktionieren auch ohne Ton.
 - **Hören auf einem Ohr oder Mono-Ton:** „Stereobild & Panorama“ braucht Stereo und ist in Mono nicht lösbar. Du kannst die Übung auslassen, sie gehört aber zur Kategorie Produktion.
-- **Notenlesen mit Bildschirmleser:** In den Übungen zum Notenlesen wird das Notenbild nur als „Notensystem“ angesagt. Eine Beschreibung der Noten würde die Lösung verraten, und eine gleichwertige Alternative gibt es noch nicht. Die Diktat-Editoren lesen eingegebene Noten vor, und „Tabs lesen“ beschreibt die Stelle auf der Tabulatur.
 - **Stimmgerät:** Zeiger, Strobe und Spektrum gibt es nur als Bild. Notenname und Abweichung stehen als Text da, werden aber nicht von selbst angesagt.
 - **Rhythmus:** Die Klopfübungen verlangen Tippen im richtigen Moment, eine andere Eingabe gibt es dafür nicht. Rhythmusdiktat und Taktarten funktionieren ohne Klopfen.
-- **Starker Zoom:** Übungen passen ohne Scrollen auf eine Bildschirmseite. Bei 200 % Zoom auf einem Laptop klappt das. Bei etwa 400 % oder in sehr kleinen Fenstern überlappen sich Teile der Übung.
 - **Schriftgröße:** Lauscher hat keine eigene Einstellung für die Schriftgröße, und die Apps für Android und iOS übernehmen die Schriftgröße des Geräts nicht. Im Browser kannst du stattdessen zoomen.
-- **Kleine Bedienelemente:** Einige Knöpfe und Regler sind kleiner als die angestrebten 44 × 44 Pixel, vor allem in den Werkzeugen und in Übungen auf kleinen Handys.
+- **Kleine Bedienelemente:** Einige Ziele bleiben kleiner als 44 × 44 CSS-Pixel, darunter Klaviertasten, Bünde und Felder im Quintenzirkel auf kleinen Bildschirmen. Im Quintenzirkel kannst du auch Dur oder Moll wählen und mit den Pfeiltasten von Tonart zu Tonart gehen.
 
 ### Barrieren melden
 

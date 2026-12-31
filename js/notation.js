@@ -305,6 +305,68 @@ function getLedgerLinesForStep(staffStep) {
   return [];
 }
 
+// Nur die sichtbare Geometrie vorlesen. Auch die Zwischenräume außerhalb
+// des Systems unterscheiden sich von den Hilfslinien unmittelbar daneben.
+function notationReadingPosition(step) {
+  if (step === -1) return tr("Unter der 1. Linie", "Space below Line 1");
+  if (step === 9) return tr("Über der 5. Linie", "Space above Line 5");
+  if (step < 0 || step > 8) {
+    const n = Math.floor((step < 0 ? -step : step - 8) / 2);
+    if (step < 0) return step % 2
+      ? tf("Unter der {n}. Hilfslinie unten", "Below lower ledger line {n}", { n })
+      : tf("Auf der {n}. Hilfslinie unten", "On lower ledger line {n}", { n });
+    return step % 2
+      ? tf("Über der {n}. Hilfslinie oben", "Above upper ledger line {n}", { n })
+      : tf("Auf der {n}. Hilfslinie oben", "On upper ledger line {n}", { n });
+  }
+  const n = Math.floor(step / 2) + 1;
+  return step % 2
+    ? tf("{n}. Zwischenraum von unten", "Space {n} from the bottom", { n })
+    : tf("{n}. Linie von unten", "Line {n} from the bottom", { n });
+}
+
+function notationReadingNote(note) {
+  const position = notationReadingPosition(note.staffStep);
+  // Wie buildNotationNoteGlyph: ein implizites Vorzeichen wird nicht gezeichnet.
+  const sign = note.shownAccidental ?? note.accidental;
+  if (!sign) return position;
+  const name = sign === "nat" ? tr("Auflösungszeichen", "Natural")
+    : sign === "double-sharp" ? tr("Doppelkreuz", "Double sharp")
+      : sign === 1 ? tr("Kreuz", "Sharp") : tr("Be", "Flat");
+  return position + ", " + name;
+}
+
+function notationReadingStaff(clefId, keySigId, notes, simultaneous = false) {
+  const parts = [getLocalizedNotationClefName(clefId)];
+  const signature = getNotationKeySignatureSteps(clefId, keySigId);
+  if (signature.length) {
+    const signs = signature.map(notationReadingNote).join(", ");
+    parts.push(tf("Vorzeichen der Tonart: {signs}", "Key signature: {signs}", { signs }));
+  } else if (!notes.length) {
+    parts.push(tr("Keine Vorzeichen", "No key signature accidentals"));
+  }
+  if (notes.length > 1) {
+    parts.push(simultaneous ? tr("Gleichzeitig von unten nach oben", "Together, from bottom to top")
+      : tr("Nacheinander von links nach rechts", "In order from left to right"));
+  }
+  const ordered = simultaneous ? [...notes].sort((a, b) => a.staffStep - b.staffStep) : notes;
+  return parts.concat(ordered.map(notationReadingNote)).join(". ");
+}
+
+function notationReadingDescription(ex, clefId, keySigId) {
+  // Die Warteschlange enthält auch künftige Aufgaben. Nur das markierte
+  // Notenbild beschreiben, bei melodischen Intervallen beide markierten Töne.
+  const first = ex.notationQueue?.[0];
+  if (!first) return "";
+  if (first.isGrandMulti) {
+    return [["treble", first.trebleTones], ["bass", first.bassTones]]
+      .filter(([, tones]) => tones?.length)
+      .map(([clef, tones]) => notationReadingStaff(clef, keySigId, tones, true)).join(". ");
+  }
+  const notes = first.isChord ? first.chordTones : ex.isIntervalReading ? ex.notationQueue : [first];
+  return notationReadingStaff(clefId, keySigId, notes, first.isChord);
+}
+
 function getNotationLedgerDescription(staffStep) {
   const ledgers = getLedgerLinesForStep(staffStep);
   if (ledgers.length === 0) {
@@ -2994,7 +3056,13 @@ function buildNotationMeterSVG(groups) {
     x += span + 3;
     return group;
   }).join("");
-  return `<svg class="notation-staff-svg theory-meter" viewBox="0 0 ${x + 4} 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(tr("Taktart", "Meter"))}">
+  const values = { 1: tr("Achtelnote", "Eighth note"), 2: tr("Viertelnote", "Quarter note"),
+    3: tr("Punktierte Viertelnote", "Dotted quarter note"), 4: tr("Halbe Note", "Half note"),
+    "-2": tr("Viertelpause", "Quarter rest") };
+  const description = groups.map(group => tf("Klammer: {notes}", "Bracket: {notes}", {
+    notes: group.map(value => values[value]).join(", ")
+  })).join(". ");
+  return `<svg class="notation-staff-svg theory-meter" viewBox="0 0 ${x + 4} 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(description)}">
     <path d="M3 24H${x}" stroke="currentColor" opacity=".45"/>
     <path d="M3 17v14M${x} 17v14" stroke="currentColor" stroke-width="1.3"/>${ink}
   </svg>`;
