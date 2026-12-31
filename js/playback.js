@@ -2643,22 +2643,29 @@ function getDictationPulse(beats, beatMs, start = 0, countIn = true) {
 // Gemeinsame Zeitachse in Pulsen, auch im 6/8-Takt (zwei punktierte Viertel).
 function planRhythmBars(count, beats, guided, singleIndex = null, countIn = true) {
   const all = Array.from({ length: count }, (_, i) => i);
-  const groups = singleIndex !== null ? [[singleIndex]]
-    : guided ? [all, ...all.map(i => [i]), all] : [all];
+  return planBarPasses(singleIndex !== null ? [[singleIndex]]
+    : guided ? [all, ...all.map(i => [i]), all] : [all], beats, countIn);
+}
+
+/** Durchgänge (Listen von Takt-Indizes) mit Einzähler und je einem Takt Schreibpause dazwischen */
+function planBarPasses(groups, beats, countIn = true) {
   const bars = [];
+  const passes = [];
   let cursor = 0;
   groups.forEach((group, pass) => {
     if (pass) cursor += beats; // Schreibpause
+    const countInStart = cursor;
     if (countIn) {
       bars.push({ index: null, start: cursor });
       cursor += beats;
     }
+    passes.push({ group, countInStart, start: cursor });
     group.forEach(index => {
       bars.push({ index, start: cursor });
       cursor += beats;
     });
   });
-  return { bars, totalBeats: cursor };
+  return { bars, passes, totalBeats: cursor };
 }
 
 function scheduleRhythmBars(plan, cells, beats, beatMs, base, currentId) {
@@ -2685,7 +2692,13 @@ function playRhythmBars(ex, currentId, singleIndex = null) {
   const beatMs = 60000 / (state.activeBpm || 90);
   const beats = ex.beatsPerBar;
   const guided = state.settings.rhythmDictationGuided && !state.exam?.active && !ex.isTutorialDemo;
-  const plan = planRhythmBars(ex.rhythmSlots.length, beats, guided, singleIndex);
+  const realExam = isRealExamDictation();
+  const firstPass = realExam ? state.exam.dictationPass : 0;
+  const plan = realExam ? planBarPasses(getRealExamPasses(ex).slice(firstPass), beats)
+    : planRhythmBars(ex.rhythmSlots.length, beats, guided, singleIndex);
+  const passLabelAt = beat => realExam
+    ? getRealExamPassLabel(ex, firstPass + plan.passes.findIndex(p => p.countInStart === beat)) : "";
+  if (realExam) keepScreenAwake("exam-dictation", true);
   const highlight = index => ex.rhythmSlots.forEach((_, i) => {
     document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", index === i);
   });
@@ -2694,12 +2707,17 @@ function playRhythmBars(ex, currentId, singleIndex = null) {
   const at = (beat, fn) => audioEngine.registerTimer(() => {
     if (state.isPlaying && audioEngine.playbackId === currentId && state.currentExercise === ex) fn();
   }, 40 + Math.round(beat * beatMs));
+  if (realExam) plan.passes.forEach(({ countInStart, start }, i) => {
+    at(countInStart, () => markRealExamPass(firstPass + i, false));
+    at(start, () => markRealExamPass(firstPass + i, true));
+  });
   for (const { index, start } of plan.bars) {
     if (index === null) {
+      const countInLabel = passLabelAt(start) || `${tr("Metronom", "Metronome")} · ${ex.meterKey}`;
       for (let b = 0; b < beats; b++) at(start + b, () => {
         setCentralStageMode("stage-playing");
         updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = `${tr("Metronom", "Metronome")} · ${ex.meterKey}`;
+        document.getElementById("stageSubtext").textContent = countInLabel;
         document.getElementById("stageMainText").textContent = `${b + 1} / ${beats}`;
         document.getElementById("stageFunctionText").textContent = getRhythmBarPrompt();
       });
@@ -3041,7 +3059,11 @@ function playMelodySequence(ctx) {
   const beatMs = Math.round(beatSec * 1000);
   const chordSec = beatSec * 1.45;
   const chordMs = Math.round(chordSec * 1000);
-  const totalChords = ex.cadenceBars.length;
+  // Diktat „Wie in der echten Prüfung“: Nach einem Stopp geht es ohne die Kadenz weiter
+  const realExam = isRealExamDictation();
+  const firstPass = realExam ? state.exam.dictationPass : 0;
+  const cadenceBars = firstPass ? [] : ex.cadenceBars;
+  const totalChords = cadenceBars.length;
   const slots = ex.melodySlots || [];
   const tot = slots.length || 4;
   const isSteady = ex.melodyStyle === "steady";
@@ -3055,7 +3077,7 @@ function playMelodySequence(ctx) {
     document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
   });
 
-  ex.cadenceBars.forEach((bar, index) => {
+  cadenceBars.forEach((bar, index) => {
     const chordDelayMs = index * chordMs;
     const chordAudioTime = baseAudioTime + chordDelayMs / 1000;
     const isLastChord = index === totalChords - 1;
@@ -3160,86 +3182,109 @@ function playMelodySequence(ctx) {
   const beatsPerBar = ex.beatsPerBar || 4;
   const totalMelodyBeats = ex.totalMelodyBeats || 4;
   const pauseAfterCadenceMs = Math.round(beatSec * 0.9 * 1000);
-  const countInStartMs = totalChords * chordMs + pauseAfterCadenceMs;
-  const melodyStartMs = countInStartMs + beatsPerBar * beatMs;
+  const introMs = totalChords * chordMs + pauseAfterCadenceMs;
+  // Üblich ist ein Durchgang mit allen Tönen, im Diktat „Wie in der echten Prüfung“ kommen die Takte einzeln dazu
+  const plan = realExam ? planBarPasses(getRealExamPasses(ex).slice(firstPass), beatsPerBar) : null;
+  const passes = plan
+    ? plan.passes.map(({ group, countInStart, start }, i) => ({
+        pass: firstPass + i, countInMs: introMs + countInStart * beatMs, startMs: introMs + start * beatMs,
+        firstBeat: group[0] * beatsPerBar, beats: group.length * beatsPerBar
+      }))
+    : [{ pass: 0, countInMs: introMs, startMs: introMs + beatsPerBar * beatMs, firstBeat: 0, beats: totalMelodyBeats }];
+  const melodyEndMs = passes[passes.length - 1].startMs + Math.round(passes[passes.length - 1].beats * beatMs + 140);
+  if (realExam) keepScreenAwake("exam-dictation", true);
 
   const pulseEvents = [];
-  for (let b = 0; b < beatsPerBar; b++) {
-    const clickDelayMs = countInStartMs + b * beatMs;
-    pulseEvents.push([clickDelayMs, b === 0 ? "accent" : "tick", b === 0 ? 0.68 : 0.44]);
-    audioEngine.registerTimer(() => {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tf("EINZÄHLER • {meter}", "COUNT-IN • {meter}", { meter: ex.meterKey || "4/4" });
-      document.getElementById("stageMainText").textContent = String(b + 1);
-      document.getElementById("stageFunctionText").textContent = tr("Fühle den Puls… gleich startet die Melodie", "Feel the pulse… melody enters on 1");
-    }, clickDelayMs);
-  }
-
-  if (pulseEnabled) {
-    const totalClicks = Math.ceil(totalMelodyBeats);
-    for (let b = 0; b < totalClicks; b++) {
-      pulseEvents.push([
-        melodyStartMs + b * beatMs,
-        b % beatsPerBar === 0 ? "accent" : "tick",
-        b % beatsPerBar === 0 ? 0.56 : 0.36
-      ]);
+  const atStage = (delayMs, fn) => audioEngine.registerTimer(() => {
+    if (state.isPlaying && audioEngine.playbackId === currentId) fn();
+  }, delayMs);
+  const schedulePass = ({ pass, countInMs, startMs: melodyStartMs, firstBeat, beats }) => {
+    const notes = realExam ? slots.filter(s => s.beatOffset >= firstBeat - 0.01 && s.beatOffset < firstBeat + beats - 0.01) : slots;
+    if (realExam) {
+      atStage(countInMs, () => markRealExamPass(pass, false));
+      atStage(melodyStartMs, () => markRealExamPass(pass, true));
+      atStage(melodyStartMs + beats * beatMs, () => {
+        slots.forEach((_, i) => document.getElementById(`barCard_${i}`)?.classList.remove("bar-active"));
+      });
     }
-  }
+    for (let b = 0; b < beatsPerBar; b++) {
+      const clickDelayMs = countInMs + b * beatMs;
+      pulseEvents.push([clickDelayMs, b === 0 ? "accent" : "tick", b === 0 ? 0.68 : 0.44]);
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        setCentralStageMode("stage-playing");
+        updateStageMascot("listening");
+        document.getElementById("stageSubtext").textContent = realExam ? getRealExamPassLabel(ex, pass)
+          : tf("EINZÄHLER • {meter}", "COUNT-IN • {meter}", { meter: ex.meterKey || "4/4" });
+        document.getElementById("stageMainText").textContent = String(b + 1);
+        document.getElementById("stageFunctionText").textContent = tr("Fühle den Puls… gleich startet die Melodie", "Feel the pulse… melody enters on 1");
+      }, clickDelayMs);
+    }
 
+    if (pulseEnabled) {
+      const totalClicks = Math.ceil(beats);
+      for (let b = 0; b < totalClicks; b++) {
+        pulseEvents.push([
+          melodyStartMs + b * beatMs,
+          b % beatsPerBar === 0 ? "accent" : "tick",
+          b % beatsPerBar === 0 ? 0.56 : 0.36
+        ]);
+      }
+    }
+
+    notes.forEach((slot, noteIdx) => {
+      const idx = slots.indexOf(slot);
+      const slotOffsetBeats = (Number(slot.beatOffset) || 0) - firstBeat;
+      const slotDurBeats = Number(slot.durationBeats) || 1;
+      const offsetMs = Math.round(slotOffsetBeats * beatMs);
+      const noteDelayMs = melodyStartMs + offsetMs;
+      const timerAudioDelayMs = Math.max(0, noteDelayMs - lookaheadMs);
+      const targetAudioTime = baseAudioTime + noteDelayMs / 1000;
+      const nextSlot = notes[noteIdx + 1];
+      const hasImmediateNext = Boolean(
+        nextSlot && Math.abs((Number(nextSlot.beatOffset) || 0) - firstBeat - (slotOffsetBeats + slotDurBeats)) < 0.06
+      );
+      const isRepeat = Boolean(hasImmediateNext && nextSlot.noteName === slot.noteName);
+      const gateFactor = hasImmediateNext ? (isRepeat ? 0.95 : 1.06) : 0.97;
+      const durSec = Math.max(0.16, slotDurBeats * beatSec * gateFactor);
+      const rDef = getLocalizedMelodyRhythmValue(slot.rhythmKey);
+
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        audioEngine.playStep([slot.noteName], durSec, null, "melody-note", {
+          atTime: targetAudioTime,
+          phrase: sequencePhrasing("melody", noteIdx, notes.length, slotOffsetBeats),
+          velocity: slot.velocity || 0.88,
+          legato: "melody"
+        });
+      }, timerAudioDelayMs);
+
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        for (let i = 0; i < slots.length; i++) {
+          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
+        }
+        setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
+        updateStageMascot(slot.solved ? "listening" : "question");
+        document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
+        document.getElementById("stageMainText").textContent = (slot.pitchSolved || slot.solved)
+          ? getSolfegeDisplayLabel(slot.syllable)
+          : "?";
+        document.getElementById("stageFunctionText").textContent = slot.solved
+          ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
+          : (isTempoBpmDisplayEnabled()
+              ? (isDictation
+                  ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
+                  : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }))
+              : (isDictation
+                  ? tr("Melodiediktat • Höre Tonhöhe & Länge", "Melody Dictation • Hear pitch & length")
+                  : tf("{rhythm} • Höre genau hin", "{rhythm} • Listen closely", { rhythm: rDef.label })));
+      }, noteDelayMs);
+    });
+  };
+  passes.forEach(schedulePass);
   audioEngine.playRhythmSequence(pulseEvents, baseAudioTime);
 
-  slots.forEach((slot, idx) => {
-    const slotOffsetBeats = Number(slot.beatOffset) || 0;
-    const slotDurBeats = Number(slot.durationBeats) || 1;
-    const offsetMs = Math.round(slotOffsetBeats * beatMs);
-    const noteDelayMs = melodyStartMs + offsetMs;
-    const timerAudioDelayMs = Math.max(0, noteDelayMs - lookaheadMs);
-    const targetAudioTime = baseAudioTime + noteDelayMs / 1000;
-    const nextSlot = slots[idx + 1];
-    const hasImmediateNext = Boolean(
-      nextSlot && Math.abs((Number(nextSlot.beatOffset) || 0) - (slotOffsetBeats + slotDurBeats)) < 0.06
-    );
-    const isRepeat = Boolean(hasImmediateNext && nextSlot.noteName === slot.noteName);
-    const gateFactor = hasImmediateNext ? (isRepeat ? 0.95 : 1.06) : 0.97;
-    const durSec = Math.max(0.16, slotDurBeats * beatSec * gateFactor);
-    const rDef = getLocalizedMelodyRhythmValue(slot.rhythmKey);
-
-    audioEngine.registerTimer(() => {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      audioEngine.playStep([slot.noteName], durSec, null, "melody-note", {
-        atTime: targetAudioTime,
-        phrase: sequencePhrasing("melody", idx, slots.length, slotOffsetBeats),
-        velocity: slot.velocity || 0.88,
-        legato: "melody"
-      });
-    }, timerAudioDelayMs);
-
-    audioEngine.registerTimer(() => {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      for (let i = 0; i < slots.length; i++) {
-        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-      }
-      setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
-      updateStageMascot(slot.solved ? "listening" : "question");
-      document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
-      document.getElementById("stageMainText").textContent = (slot.pitchSolved || slot.solved)
-        ? getSolfegeDisplayLabel(slot.syllable)
-        : "?";
-      document.getElementById("stageFunctionText").textContent = slot.solved
-        ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-        : (isTempoBpmDisplayEnabled()
-            ? (isDictation
-                ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
-                : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }))
-            : (isDictation
-                ? tr("Melodiediktat • Höre Tonhöhe & Länge", "Melody Dictation • Hear pitch & length")
-                : tf("{rhythm} • Höre genau hin", "{rhythm} • Listen closely", { rhythm: rDef.label })));
-    }, noteDelayMs);
-  });
-
-  const melodyEndMs = melodyStartMs + Math.round(totalMelodyBeats * beatMs + 140);
   audioEngine.registerTimer(() => {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
     for (let i = 0; i < slots.length; i++) {
@@ -3759,7 +3804,7 @@ async function playSequence(options = {}) {
   } else if (reqGen !== _playRequestGen || audioEngine?.playbackId !== startPlaybackId || state.currentView !== "exercise" || state.currentExercise !== ex || !listenGuard()) {
     return;
   }
-  if (state.exam?.active && !tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart) })) {
+  if (state.exam?.active && !tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart), isPrompt: true })) {
     return;
   }
   audioEngine.stopPlayback();
@@ -3885,6 +3930,7 @@ function updatePlayButtonUI(isPlaying) {
   if (!isPlaying && isPhraseListeningMode(state.currentExercise?.type)) {
     document.querySelectorAll("#barsGrid .phrase-pulse.active").forEach(el => el.classList.remove("active"));
   }
+  if (!isPlaying) endRealExamPlayback();
   const btn = document.getElementById("playBtn");
   if (!btn) return;
   btn.classList.remove("hidden");
@@ -3944,7 +3990,7 @@ function updatePlayButtonUI(isPlaying) {
     btn.classList.remove("btn-stop");
   } else {
     btn.classList.remove("hidden");
-    setDockActionButtonContent(btn, tr("▶ Abspielen", "▶ Play"));
+    setDockActionButtonContent(btn, isRealExamPaused() ? `▶ ${tr("Weiter hören", "Keep listening")}` : tr("▶ Abspielen", "▶ Play"));
     btn.classList.remove("btn-stop");
   }
 }

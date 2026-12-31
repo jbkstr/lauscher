@@ -4,6 +4,8 @@
 // Gültig/kaputt/abgelaufen im Einzelfall, Snapshots und Fragenplan prüfen die Bestandstests in run-tests.js.
 "use strict";
 
+const { installAudioSpy } = require("./lib/audio-spy.js");
+
 module.exports = (t) => {
   const { assert, sb, getLex, fs, path, ROOT, createStubElement } = t;
   const KEY = "lauschebaer_active_exam_v1";
@@ -264,6 +266,93 @@ module.exports = (t) => {
     ctx.clock.advance(1000);
     sb.triggerExamPlayAction();
     assert.strictEqual(plays, 2, "nach der Antwort kein Abspielen über den Prüfungsknopf");
+  });
+
+  t.test("Diktat wie in der echten Prüfung: erst alles, jeder Takt dreimal, noch einmal alles, kein Nachhören; Stopp hält nur an", { tier: "standard" }, async (ctx) => {
+    const { state, timers } = setup(ctx);
+    const engine = getLex("audioEngine");
+    engine.activeTimers = [];
+    const spy = installAudioSpy(engine, { now: () => ctx.clock.now() });
+    const notes = () => spy.calls.filter(c => c.name === "playStep" && c.args[3] === "melody-note").map(c => c.args[0][0]);
+    const pill = () => sb.document.getElementById("examReplayPill").textContent;
+
+    // Nur die beiden vorgesehenen Kombi-Prüfungen und nie zusammen mit „Unbegrenzt“
+    const isRealExam = (category, id, cfg) => {
+      state.examConfig = { count: 10, feedbackMode: "blind", maxReplays: 2, realExam: true, ...cfg };
+      sb.startCategoryExam(category, id);
+      const on = state.exam.realExam;
+      sb.cleanupActiveExamState();
+      return on;
+    };
+    assert.equal(isRealExam("mixed", "mixed_school_final"), true);
+    assert.equal(isRealExam("mixed", "mixed_college_final"), true);
+    assert.equal(isRealExam("mixed", "mixed_d3_final"), false);
+    assert.equal(isRealExam("mixed", "mixed_school_final", { maxReplays: 0 }), false);
+    assert.equal(isRealExam("interval", "interval_l1"), false);
+
+    for (const mode of ["rhythm-dictation", "melody"]) {
+      state.examConfig = { count: 10, feedbackMode: "blind", maxReplays: 2, realExam: true };
+      sb.startCategoryExam("mixed", "mixed_school_final");
+      const exam = state.exam;
+      assert.equal(sb.loadSavedExamSession().realExam, true, "Neuladen behält die Wahl");
+      exam.currentIdx = exam.plan.indexOf(mode);
+      state.currentView = "exercise";
+      const load = () => {
+        sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+        spy.reset();
+        return state.currentExercise;
+      };
+      const passes = (ex) => {
+        const count = mode === "melody" ? ex.totalMelodyBeats / ex.beatsPerBar : ex.rhythmSlots.length;
+        const bars = Array.from({ length: count }, (_, i) => mode === "melody"
+          ? ex.melodySlots.filter(s => Math.floor(s.beatOffset / ex.beatsPerBar + 1e-6) === i).map(s => s.noteName)
+          : ex.rhythmSlots[i].cell.offsets.map(() => "C5"));
+        return [bars.flat(), ...bars.flatMap(b => [b, b, b]), bars.flat()];
+      };
+
+      let ex = load();
+      assert.equal(pill(), "Alles · 1 von 2");
+      assert.equal(sb.tryConsumeExamReplay(), false, `${mode}: Hilfsknöpfe verbrauchen den Start nicht`);
+      await sb.playSequence();
+      assert.equal(state.isPlaying, true);
+      timers.runAll({ maxMs: 300000 });
+      assert.deepEqual(notes(), passes(ex).flat(), `${mode}: Reihenfolge`);
+      assert.equal(state.isPlaying, false);
+      assert.equal(pill(), "Kein Replay mehr");
+      await sb.playSequence();
+      assert.equal(state.isPlaying, false, `${mode}: danach kein Nachhören`);
+
+      // Stopp vor dem ersten Ton kostet nichts, später geht es mit dem nächsten Durchgang weiter
+      ex = load();
+      await sb.playSequence();
+      timers.advance(1000);
+      sb.stopPlayback();
+      assert.equal(exam.dictationPass, 0);
+      await sb.playSequence();
+      for (let i = 0; i < 200 && !notes().length; i++) timers.advance(100);
+      timers.advance(200);
+      assert.equal(pill(), "Alles · 1 von 2");
+      sb.stopPlayback();
+      assert.equal(exam.dictationPass, 1);
+      assert.equal(pill(), "Takt 1 · 1 von 3");
+      spy.reset();
+      await sb.playSequence();
+      timers.runAll({ maxMs: 300000 });
+      assert.deepEqual(notes(), passes(ex).slice(1).flat(), `${mode}: Fortsetzung`);
+
+      // Fertig ist fertig: Die letzte Antwort beendet das Vorspielen
+      ex = load();
+      await sb.playSequence();
+      timers.advance(12000);
+      await answerCorrect(ex);
+      assert.equal(state.isPlaying, false);
+      assert.equal(exam.questions.at(-1).status, "correct");
+      sb.cleanupActiveExamState();
+    }
+
+    const entry = { categoryKey: "mixed", levelId: "mixed_school_final", totalQuestions: 10, percent: 80, maxReplays: 2 };
+    assert.equal(sb.sanitizeExamHistoryEntry({ ...entry, realExam: true }).realExam, true);
+    assert.equal("realExam" in sb.sanitizeExamHistoryEntry({ ...entry, realExam: "x" }), false);
   });
 
   t.test("Abbruch & Fortsetzen: Abbruch ohne Verlaufseintrag; Neuladen setzt an derselben Frage fort und zählt richtig", { tier: "standard" }, async (ctx) => {

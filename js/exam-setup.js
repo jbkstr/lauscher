@@ -703,6 +703,14 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     `
     : "";
 
+  const hasRealExamOption = visiblePresets.some(p => p.realExamDictation);
+  const replayOptions = [
+    { id: "2", label: tr("Max. 2× anhören", "Max 2 Replays") },
+    { id: "0", label: tr("Unbegrenzt", "Unlimited") },
+    ...(hasRealExamOption ? [{ id: "real", label: tr("Wie in der echten Prüfung", "As in a real exam") }] : [])
+  ];
+  const replayChoice = cfg.maxReplays === 0 ? "0" : hasRealExamOption && isRealExamChosen(cfg) ? "real" : "2";
+
   const configPanelHtml = explorerActive
     ? `
       <section class="exam-setup-section" aria-label="${escapeHtml(tr("Prüfungsoptionen", "Exam options"))}">
@@ -751,14 +759,17 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
 
           <div class="exam-config-field">
             <span class="exam-config-label">${escapeHtml(tr("Wiederholungs-Limit", "Replay Limit"))}</span>
-            <div class="exam-seg exam-seg-2" role="group" aria-label="${escapeHtml(tr("Wiederholungs-Limit", "Replay Limit"))}">
-              <button type="button" class="exam-seg-btn ${cfg.maxReplays === 2 ? "active" : ""}" aria-pressed="${cfg.maxReplays === 2 ? "true" : "false"}" data-exam-replays="2">
-                ${escapeHtml(tr("Max. 2× anhören", "Max 2 Replays"))}
-              </button>
-              <button type="button" class="exam-seg-btn ${cfg.maxReplays === 0 ? "active" : ""}" aria-pressed="${cfg.maxReplays === 0 ? "true" : "false"}" data-exam-replays="0">
-                ${escapeHtml(tr("Unbegrenzt", "Unlimited"))}
-              </button>
+            <div class="exam-seg exam-seg-${replayOptions.length}" role="group" aria-label="${escapeHtml(tr("Wiederholungs-Limit", "Replay Limit"))}">
+              ${replayOptions.map(({ id, label }) => `
+                <button type="button" class="exam-seg-btn ${replayChoice === id ? "active" : ""}" aria-pressed="${replayChoice === id ? "true" : "false"}" data-exam-replays="${id}">
+                  ${escapeHtml(label)}
+                </button>
+              `).join("")}
             </div>
+            ${hasRealExamOption ? `<p class="exam-config-hint">${escapeHtml(tr(
+              "„Wie in der echten Prüfung“ gilt für die Diktate in Leistungsfach und Hochschulgrundlagen: erst alles, dann jeder Takt dreimal, dann noch einmal alles. Vier Takte dauern so gut zwei Minuten, Nachhören gibt es dabei nicht.",
+              "“As in a real exam” applies to the dictations in Advanced School and College Foundations: everything first, then each bar three times, then everything once more. Four bars take just over two minutes this way, with no extra replays."
+            ))}</p>` : ""}
           </div>
         </div>
       </section>
@@ -824,6 +835,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   container.querySelectorAll("[data-exam-replays]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.examConfig.maxReplays = btn.dataset.examReplays === "0" ? 0 : 2;
+      state.examConfig.realExam = btn.dataset.examReplays === "real";
       container.querySelectorAll("[data-exam-replays]").forEach(b => {
         const isAct = b === btn;
         b.classList.toggle("active", isAct);

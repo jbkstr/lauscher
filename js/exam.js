@@ -94,6 +94,64 @@ function getCurrentExamReplayLimit(exam) {
   return exam?.questionSpecs?.[exam.currentIdx]?.maxReplays ?? exam?.maxReplays ?? 0;
 }
 
+// ---------- DIKTAT „WIE IN DER ECHTEN PRÜFUNG“ ----------
+// Dritte Wahl unter „Wiederholungs-Limit“ für Kombi-Prüfungen mit `realExamDictation`: erst alles, dann jeder Takt dreimal, dann
+// noch einmal alles, ohne Nachhören. „Stopp“ hält nur an: Weiter geht es mit dem ersten Durchgang, von dem noch kein Ton zu hören
+// war. So kostet ein Versehen höchstens einen Durchgang und bringt nie einen zusätzlichen.
+const REAL_EXAM_BAR_REPEATS = 3;
+
+function isRealExamChosen(cfg = state?.examConfig) {
+  return Boolean(cfg?.realExam) && cfg.maxReplays !== 0;
+}
+
+function isRealExamDictation(exam = state?.exam) {
+  return Boolean(exam?.active && exam.realExam && ["melody", "rhythm-dictation"].includes(exam.plan?.[exam.currentIdx]));
+}
+
+function getRealExamBarCount(ex) {
+  return ex.type === "melody" ? Math.round(ex.totalMelodyBeats / ex.beatsPerBar) : ex.rhythmSlots.length;
+}
+
+/** Durchgänge als Listen von Takt-Indizes: [alle], [0], [0], [0], [1], … [alle] */
+function getRealExamPasses(ex) {
+  const all = Array.from({ length: getRealExamBarCount(ex) }, (_, i) => i);
+  return [all, ...all.flatMap(i => Array.from({ length: REAL_EXAM_BAR_REPEATS }, () => [i])), all];
+}
+
+function hasRealExamPassLeft(exam = state?.exam, ex = state?.currentExercise) {
+  return Boolean(ex) && (exam?.dictationPass || 0) < getRealExamPasses(ex).length;
+}
+
+/** Alle Bezeichnungen sind ähnlich lang, damit die Statusleiste beim Vorspielen nicht springt */
+function getRealExamPassLabel(ex, pass) {
+  const last = getRealExamPasses(ex).length - 1;
+  if (pass === 0 || pass >= last) return tf("Alles · {k} von {tot}", "All bars · {k} of {tot}", { k: pass ? 2 : 1, tot: 2 });
+  return tf("Takt {n} · {k} von {tot}", "Bar {n} · {k} of {tot}", {
+    n: Math.floor((pass - 1) / REAL_EXAM_BAR_REPEATS) + 1, k: (pass - 1) % REAL_EXAM_BAR_REPEATS + 1, tot: REAL_EXAM_BAR_REPEATS
+  });
+}
+
+function isRealExamPaused() {
+  return isRealExamDictation() && state.exam.dictationPass > 0 && hasRealExamPassLeft();
+}
+
+/** Ab dem ersten Takt eines Durchgangs gilt er als gehört, beim Einzählen (sounding = false) noch nicht */
+function markRealExamPass(pass, sounding) {
+  const exam = state?.exam;
+  if (!isRealExamDictation(exam)) return;
+  exam.dictationSounding = sounding ? pass : null;
+  if (sounding) exam.dictationPass = pass + 1;
+  renderExamStatusBar();
+}
+
+/** Beide Wege zum Ende (Stopp und letzter Ton) laufen über updatePlayButtonUI(false) */
+function endRealExamPlayback() {
+  keepScreenAwake("exam-dictation", false);
+  if (!isRealExamDictation() || state.exam.dictationSounding == null) return;
+  state.exam.dictationSounding = null;
+  renderExamStatusBar();
+}
+
 function buildExamDifficultyPlan(cycle, count) {
   if (!Array.isArray(cycle) || cycle.length === 0) return null;
   const total = Math.max(1, Math.min(50, parseInt(count, 10) || 10));
@@ -192,6 +250,7 @@ function saveActiveExamSession() {
       levelNumber: exam.levelNumber,
       feedbackMode: exam.feedbackMode,
       maxReplays: exam.maxReplays,
+      realExam: Boolean(exam.realExam),
       totalQuestions: exam.totalQuestions,
       currentIdx: Math.max(0, Math.min(exam.totalQuestions, exam.questions.length)),
       plan: Array.isArray(exam.plan) ? exam.plan : [],
@@ -314,6 +373,7 @@ function loadSavedExamSession() {
     levelNumber: preset.levelNumber,
     feedbackMode: raw.feedbackMode === "instant" ? "instant" : "blind",
     maxReplays: raw.maxReplays === 0 ? 0 : 2,
+    realExam: raw.realExam === true && raw.maxReplays !== 0 && Boolean(preset.realExamDictation),
     totalQuestions,
     currentIdx: Math.max(0, Math.min(totalQuestions, questions.length)),
     plan,
@@ -350,6 +410,7 @@ function restoreActiveExamSessionIfPresent() {
     levelNumber: saved.levelNumber,
     feedbackMode: saved.feedbackMode,
     maxReplays: saved.maxReplays,
+    realExam: saved.realExam,
     totalQuestions: saved.totalQuestions,
     currentIdx: saved.currentIdx,
     plan: saved.plan,
@@ -432,6 +493,7 @@ function startCategoryExam(categoryKey, levelId, options = {}) {
     levelNumber: preset.levelNumber,
     feedbackMode: cfg.feedbackMode === "instant" ? "instant" : "blind",
     maxReplays: cfg.maxReplays === 0 ? 0 : 2,
+    realExam: isRealExamChosen(cfg) && Boolean(preset.realExamDictation),
     totalQuestions: total,
     currentIdx: 0,
     plan: plan,
@@ -541,6 +603,11 @@ function renderExamStatusBar() {
     replayPill.classList.remove("is-warn", "is-exhausted");
     if (isNotationSymbolsMode(curMode)) {
       replayPill.textContent = tr("Ohne Audio", "Visual");
+    } else if (isRealExamDictation(exam) && state.currentExercise?.type === curMode) {
+      const pass = exam.dictationSounding ?? exam.dictationPass ?? 0;
+      const isDone = exam.dictationSounding == null && !hasRealExamPassLeft(exam);
+      replayPill.textContent = isDone ? tr("Kein Replay mehr", "No replays left") : getRealExamPassLabel(state.currentExercise, pass);
+      replayPill.classList.toggle("is-exhausted", isDone);
     } else if (replayLimit === 0) {
       replayPill.textContent = tr("Hören: Unbegrenzt", "Audio: Unlimited");
     } else if (!exam.currentPromptPlayedOnce) {
@@ -563,12 +630,28 @@ function renderExamStatusBar() {
   }
 }
 
+function showExamReplayRefusal(text) {
+  const fnEl = document.getElementById("stageFunctionText");
+  if (!fnEl || state.exam?.currentAnswered) return;
+  fnEl.textContent = text;
+  announceForScreenReader(text);
+}
+
 function tryConsumeExamReplay(options = {}) {
   const exam = state?.exam;
   if (!exam || !exam.active) return true;
   const replayLimit = getCurrentExamReplayLimit(exam);
 
   if (exam.currentAnswered && !options.isInitialAuto) {
+    return false;
+  }
+
+  if (isRealExamDictation(exam)) {
+    if (options.isPrompt && hasRealExamPassLeft(exam)) {
+      exam.currentPromptPlayedOnce = true;
+      return true;
+    }
+    showExamReplayRefusal(tr("Nachhören gibt es hier nicht, wie in der echten Prüfung.", "There are no extra replays here, just like in a real exam."));
     return false;
   }
 
@@ -586,14 +669,10 @@ function tryConsumeExamReplay(options = {}) {
 
   if (exam.currentReplaysUsed >= replayLimit) {
     renderExamStatusBar();
-    const fnEl = document.getElementById("stageFunctionText");
-    if (fnEl && !exam.currentAnswered) {
-      fnEl.textContent = tr(
-        "Wiederholungs-Limit erreicht – wähle jetzt deine Antwort.",
-        "Replay limit reached — please choose your answer now."
-      );
-      announceForScreenReader(fnEl.textContent);
-    }
+    showExamReplayRefusal(tr(
+      "Wiederholungs-Limit erreicht – wähle jetzt deine Antwort.",
+      "Replay limit reached — please choose your answer now."
+    ));
     return false;
   }
 
@@ -648,6 +727,8 @@ function loadCurrentExamQuestion(options = {}) {
   exam.currentAnswered = false;
   exam.currentPromptPlayedOnce = false;
   exam.currentReplaysUsed = 0;
+  exam.dictationPass = 0;
+  exam.dictationSounding = null;
   exam.lastPlayTriggerAt = 0;
 
   generateExercise();
@@ -2383,6 +2464,7 @@ function completeCategoryExam() {
     durationSec: durationSec,
     feedbackMode: exam.feedbackMode,
     maxReplays: exam.maxReplays,
+    realExam: exam.realExam,
     completedAt: Date.now(),
     moduleBreakdown: Array.from(byMode.values()),
     reviewItems: exam.questions

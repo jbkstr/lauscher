@@ -1039,6 +1039,13 @@ function resetCentralStage() {
     renderStageStreakUI();
     return;
   }
+  if (isRealExamPaused()) {
+    document.getElementById("stageSubtext").textContent = tr("Angehalten", "Paused");
+    document.getElementById("stageMainText").textContent = getRealExamPassLabel(ex, state.exam.dictationPass);
+    document.getElementById("stageFunctionText").textContent = "";
+    renderStageStreakUI();
+    return;
+  }
   const readyName = getProfileUserName(true);
   const useNamedReady = Boolean(readyName) && ((readyStagePromptCounter++ % 2) === 0);
   document.getElementById("stageSubtext").textContent = tr("STATUS", "STATUS");

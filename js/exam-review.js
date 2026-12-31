@@ -186,7 +186,7 @@ function renderExamResultView() {
         </div>
         <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(entry.feedbackMode === "instant" ? tr("Sofort", "Instant") : tr("Blind", "Blind"))}</span>
-          <span class="exam-metric-lbl">${escapeHtml(entry.categoryKey === "mixed" && entry.maxReplays === 0 && (preset?.maxReplays === 2 || preset?.slots.some(slot => slot.maxReplays === 2)) ? tr("Je nach Frage", "Varies by question") : entry.maxReplays === 0 ? tr("Unbegrenzt", "Unlimited") : tr("Max. 2× Replay", "Max 2× Replay"))}</span>
+          <span class="exam-metric-lbl">${escapeHtml(entry.realExam ? tr("Wie in der echten Prüfung", "As in a real exam") : entry.categoryKey === "mixed" && entry.maxReplays === 0 && (preset?.maxReplays === 2 || preset?.slots.some(slot => slot.maxReplays === 2)) ? tr("Je nach Frage", "Varies by question") : entry.maxReplays === 0 ? tr("Unbegrenzt", "Unlimited") : tr("Max. 2× Replay", "Max 2× Replay"))}</span>
         </div>
       </div>
     </section>

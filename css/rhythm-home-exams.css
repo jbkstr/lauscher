@@ -4567,6 +4567,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-dark);
 }
 
+#viewExamSetup .exam-config-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+}
+
 #viewExamSetup .explorer-exam-banner {
   padding: 0;
   margin: 0;
@@ -4847,6 +4855,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .exam-status-pill.is-exhausted {
   background: var(--mute-bg);
   color: var(--status-err-text);
+}
+
+/* Kombi-Prüfung am Handy: Den Modus nennt schon die Kopfzeile. Ohne die Kachel bleibt die Leiste flach und springt nicht,
+   wenn sich beim Diktat die Anzeige des Durchgangs ändert. */
+@media (max-width: 480px) {
+  #viewExercise.is-mixed-exam #examModePill {
+    display: none;
+  }
 }
 
 .exam-abort-btn {

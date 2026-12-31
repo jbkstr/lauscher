@@ -904,7 +904,7 @@ const MIXED_EXAM_PRESETS = [
     ]
   },
   {
-    id: "mixed_school_final", levelNumber: 4,
+    id: "mixed_school_final", levelNumber: 4, realExamDictation: true,
     title: () => tr("Kombi-Prüfung · Leistungsfach", "Combined Exam · Advanced School"),
     desc: () => tr("Hördiktate, Akkordtypen, Kadenzen und Schlussarten.", "Dictation, chord qualities, cadences and endings."),
     slots: [
@@ -917,7 +917,7 @@ const MIXED_EXAM_PRESETS = [
     ]
   },
   {
-    id: "mixed_college_final", levelNumber: 5,
+    id: "mixed_college_final", levelNumber: 5, realExamDictation: true,
     title: () => tr("Kombi-Prüfung · Hochschulgrundlagen", "Combined Exam · College Foundations"),
     desc: () => tr("Intervalle, Akkordlagen, Modulationen und Diktate.", "Intervals, chord voicings, modulations and dictation."),
     slots: [
@@ -2008,6 +2008,7 @@ function sanitizeExamHistoryEntry(raw, idx = 0) {
     durationSec: Math.max(0, Math.min(7200, Math.round(Number(raw.durationSec) || 0))),
     feedbackMode: raw.feedbackMode === "instant" ? "instant" : "blind",
     maxReplays: raw.maxReplays === 0 ? 0 : 2,
+    ...(raw.realExam === true ? { realExam: true } : {}),
     completedAt: completedAt,
     moduleBreakdown: breakdown,
     reviewItems: reviewItems
