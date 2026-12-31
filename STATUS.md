@@ -10,6 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Einführung für Menschen ohne Musikkenntnisse: Ziele mit Zeichnungen, „Hörst du den Unterschied?“ mit Klangpaaren statt der Bausteine, Alltagsworte auf der Startseite, in allen 21 Sprachen. | [255](https://github.com/jbkstr/lauscher/pull/255) |
 | 31.12.2026 | Claude 1 | iPhone und iPad: Alle Instrumente werden nach dem ersten Besuch im Hintergrund für offline gespeichert, nicht nur Klavier, Schlagzeug und schon benutzte. | [254](https://github.com/jbkstr/lauscher/pull/254) |
 | 31.12.2026 | Claude 1 | Installationsanleitung für Firefox unter Windows führt direkt zur Taskleiste statt zu Chrome oder Edge. Zwei kleine Textfehler im Layout behoben (Profi-Tipp zu Pausentakten, „Intervalle treffen“). | [253](https://github.com/jbkstr/lauscher/pull/253) |
 | 31.12.2026 | Claude 1 | Safari und Firefox geprüft: Updates bleiben in Safari nicht mehr hängen, Klänge und Sprache sind schon nach dem ersten Besuch offline da. `browser-check.py` kann jetzt `--browser firefox`, `--browser webkit` und `--pwa`. | [252](https://github.com/jbkstr/lauscher/pull/252) |
@@ -17,7 +18,6 @@
 
 ## Gerade in Arbeit
 
-- **Einstieg für Menschen ohne Musikkenntnisse** (Claude 1, Zweig `claude/project-thread-jdmdg0`): Pull Request offen, wartet auf das Ja zum Mergen. Neu sind Ziele in Bildern, Klangpaare mit Zeichnungen, kürzere Texte in der Einführung und Alltagsworte auf der Startseite, in allen 21 Sprachen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
