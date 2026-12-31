@@ -999,6 +999,31 @@ function getJazzPhraseSelectedEvent(ex) {
   return { bar, index: idx, event: bar[idx] || null };
 }
 
+const jazzPhraseEditor = createPitchEntryEditor({
+  refresh: (ex) => syncJazzPhraseUI(ex),
+  showNotice: (ex) => renderJazzPhraseStage(ex),
+  pushUndo: (ex) => pushJazzPhraseUndo(ex),
+  clearFeedback: (ex) => clearJazzPhraseTransientFeedback(ex),
+  getSelected: (ex) => getJazzPhraseSelectedEvent(ex),
+  resolveBar: (ex, bar) => resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: "treble", draftMode: true }),
+  startStep: () => 2,
+  defaultNote: "eighth",
+  extraFields: { articulation: "normal", fixed: false, isGap: false, gapIndex: -1 }
+});
+
+// Aktive Lücke der Stufe 2. ev fehlt, wenn die Stelle vorgegeben ist
+function getJazzPhraseOpenGap(ex) {
+  if (!ex || ex.level !== 2 || ex.entryResult) return {};
+  const slot = ex.gapList[ex.activeGap];
+  const ev = slot && ex.draftBars[slot.bar]?.[slot.index];
+  return { slot, ev: ev && !ev.fixed && ev.isGap ? ev : null };
+}
+
+function getJazzPhraseGapNoteName(ex, slot) {
+  const resolved = resolveMelodyDictationBar(ex.keySignatureId, ex.draftBars[slot.bar], { clefId: "treble", draftMode: true });
+  return resolved[slot.index]?.note?.displayName || "";
+}
+
 // Stufe 2: Lücken-Navigation & Tonhöheneingabe bei geschützter Rhythmusstruktur
 function selectJazzPhraseGap(ex, gapIdx) {
   if (!ex || ex.level !== 2 || ex.entryResult) return false;
@@ -1036,97 +1061,51 @@ function refreshJazzPhraseFixedSigns(ex) {
 }
 
 function setJazzPhraseGapPitch(ex, staffStep, options = {}) {
-  if (!ex || ex.level !== 2 || ex.entryResult) return false;
-  const slot = ex.gapList[ex.activeGap];
-  if (!slot) return false;
-  const ev = ex.draftBars[slot.bar]?.[slot.index];
-  if (!ev || ev.fixed || !ev.isGap) return false;
-  const clamped = Math.max(-4, Math.min(12, Math.round(Number(staffStep) || 0)));
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  ev.kind = "note";
-  ev.staffStep = clamped;
-  if (options.sign !== undefined) ev.sign = options.sign;
-  refreshJazzPhraseFixedSigns(ex);
-  ex.cursorStep = clamped;
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    const resolved = resolveMelodyDictationBar(ex.keySignatureId, ex.draftBars[slot.bar], { clefId: "treble", draftMode: true });
-    announceForScreenReader(resolved[slot.index]?.note?.displayName || "");
-  }
-  return true;
+  const { slot, ev } = getJazzPhraseOpenGap(ex);
+  if (!ev) return false;
+  const clamped = clampEntryStaffStep(Math.round(Number(staffStep) || 0));
+  return jazzPhraseEditor.edit(ex, () => {
+    ev.kind = "note";
+    ev.staffStep = clamped;
+    if (options.sign !== undefined) ev.sign = options.sign;
+    refreshJazzPhraseFixedSigns(ex);
+    ex.cursorStep = clamped;
+  }, () => getJazzPhraseGapNoteName(ex, slot));
 }
 
 function nudgeJazzPhraseGapPitch(ex, delta) {
-  if (!ex || ex.level !== 2 || ex.entryResult) return false;
-  const slot = ex.gapList[ex.activeGap];
-  if (!slot) return false;
-  const ev = ex.draftBars[slot.bar]?.[slot.index];
-  if (!ev || ev.fixed || !ev.isGap) return false;
-  const baseStep = ev.kind === "note" && ev.staffStep != null ? ev.staffStep + delta : (ex.cursorStep ?? 2);
-  return setJazzPhraseGapPitch(ex, baseStep);
+  const { ev } = getJazzPhraseOpenGap(ex);
+  if (!ev) return false;
+  return setJazzPhraseGapPitch(ex, ev.kind === "note" && ev.staffStep != null ? ev.staffStep + delta : (ex.cursorStep ?? 2));
 }
 
 function toggleJazzPhraseGapAccidental(ex, sign) {
-  if (!ex || ex.level !== 2 || ex.entryResult) return false;
-  const slot = ex.gapList[ex.activeGap];
+  const { slot, ev } = getJazzPhraseOpenGap(ex);
   if (!slot) return false;
-  const ev = ex.draftBars[slot.bar]?.[slot.index];
-  if (!ev || ev.fixed || !ev.isGap || ev.kind !== "note" || ev.staffStep == null) {
-    ex.inputNotice = tr("Setze zuerst eine Note in die Lücke.", "Place a note in the gap first.");
-    if (state.currentExercise === ex) {
-      renderJazzPhraseStage(ex);
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
+  if (!ev || ev.kind !== "note" || ev.staffStep == null) {
+    return jazzPhraseEditor.refuse(ex, tr("Setze zuerst eine Note in die Lücke.", "Place a note in the gap first."));
   }
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  ev.sign = ev.sign === sign ? 0 : sign;
-  refreshJazzPhraseFixedSigns(ex);
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    const resolved = resolveMelodyDictationBar(ex.keySignatureId, ex.draftBars[slot.bar], { clefId: "treble", draftMode: true });
-    announceForScreenReader(resolved[slot.index]?.note?.displayName || "");
-  }
-  return true;
+  return jazzPhraseEditor.edit(ex, () => {
+    ev.sign = ev.sign === sign ? 0 : sign;
+    refreshJazzPhraseFixedSigns(ex);
+  }, () => getJazzPhraseGapNoteName(ex, slot));
 }
 
 function clearJazzPhraseGap(ex) {
-  if (!ex || ex.level !== 2 || ex.entryResult) return false;
-  const slot = ex.gapList[ex.activeGap];
-  if (!slot) return false;
-  const ev = ex.draftBars[slot.bar]?.[slot.index];
-  if (!ev || ev.fixed || !ev.isGap || ev.kind === "empty") return false;
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  ev.kind = "empty";
-  ev.staffStep = null;
-  ev.sign = 0;
-  refreshJazzPhraseFixedSigns(ex);
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    announceForScreenReader(tf("Lücke {n} geleert", "Gap {n} cleared", { n: ex.activeGap + 1 }));
-  }
-  return true;
+  const { ev } = getJazzPhraseOpenGap(ex);
+  if (!ev || ev.kind === "empty") return false;
+  return jazzPhraseEditor.edit(ex, () => {
+    ev.kind = "empty";
+    ev.staffStep = null;
+    ev.sign = 0;
+    refreshJazzPhraseFixedSigns(ex);
+  }, () => tf("Lücke {n} geleert", "Gap {n} cleared", { n: ex.activeGap + 1 }));
 }
 
 // Stufe 3 & 4: Vollständige Melodiediktat-Eingabe (Tonhöhe + Dauer im bestehenden Format)
 function selectJazzPhraseBar(ex, barIdx) {
   if (!ex || ex.level < 3) return false;
-  const next = Math.max(0, Math.min(ex.targetBars.length - 1, Number(barIdx) || 0));
-  if (next === ex.activeBar) return false;
-  ex.activeBar = next;
-  const bar = ex.draftBars[next] || [];
-  ex.selectedEventIndex = bar.length ? bar.length - 1 : null;
-  ex.inputNotice = "";
-  const lastNote = [...bar].reverse().find(ev => ev.kind === "note");
-  if (lastNote && lastNote.staffStep != null) ex.cursorStep = lastNote.staffStep;
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    announceForScreenReader(getMelodyDictBarLabel(ex, next));
-  }
-  return true;
+  return jazzPhraseEditor.selectBar(ex, barIdx);
 }
 
 function selectJazzPhraseEvent(ex, barIdx, eventIdx) {
@@ -1194,168 +1173,29 @@ function toggleJazzPhraseDot(ex) {
 
 function appendJazzPhraseNote(ex, staffStep = ex.cursorStep, options = {}) {
   if (!ex || ex.level < 3 || ex.entryResult) return false;
-  const base = options.base || ex.selectedValue || "eighth";
-  const dotted = options.dotted != null ? Boolean(options.dotted) : Boolean(ex.dottedMode);
-  const ticks = getMelodyDictSelectedTicks(ex, { base, dotted });
-  if (!ticks) return false;
-  const bar = ex.draftBars[ex.activeBar];
-  const used = getRhythmBarTotalTicks(bar);
-  if (used + ticks > ex.barTicks) {
-    const rem = ex.barTicks - used;
-    ex.inputNotice = rem <= 0
-      ? tf("Takt {n} ist bereits voll.", "Bar {n} is already full.", { n: ex.activeBar + 1 })
-      : tf("Passt nicht mehr in Takt {n} (noch {rem} frei).", "Does not fit in bar {n} ({rem} left).", {
-          n: ex.activeBar + 1, rem: formatRhythmTicksAsBeats(rem, ex.ticksPerBeat)
-        });
-    if (state.currentExercise === ex) {
-      renderJazzPhraseStage(ex);
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
-  }
-  const clamped = Math.max(-4, Math.min(12, Math.round(Number(staffStep) || 0)));
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  bar.push({
-    kind: "note",
-    base,
-    dotted,
-    ticks,
-    tiedToNext: false,
-    staffStep: clamped,
-    sign: options.sign ?? 0,
-    accidental: null,
-    articulation: "normal",
-    fixed: false,
-    isGap: false,
-    gapIndex: -1
-  });
-  ex.selectedEventIndex = bar.length - 1;
-  ex.cursorStep = clamped;
-  if (dotted && options.dotted == null) ex.dottedMode = false;
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    const resolved = resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: "treble", draftMode: true });
-    announceForScreenReader((resolved[resolved.length - 1]?.note?.displayName || "") + " · " + getRhythmBarStatusText(ex, ex.activeBar));
-  }
-  return true;
+  return jazzPhraseEditor.append(ex, "note", staffStep, options);
 }
 
 function appendJazzPhraseRest(ex, options = {}) {
   if (!ex || ex.level < 3 || ex.entryResult) return false;
-  const base = options.base || ex.selectedValue || "quarter";
-  const dotted = options.dotted != null ? Boolean(options.dotted) : Boolean(ex.dottedMode);
-  const ticks = getMelodyDictSelectedTicks(ex, { base, dotted });
-  if (!ticks) return false;
-  const bar = ex.draftBars[ex.activeBar];
-  const used = getRhythmBarTotalTicks(bar);
-  if (used + ticks > ex.barTicks) {
-    const rem = ex.barTicks - used;
-    ex.inputNotice = rem <= 0
-      ? tf("Takt {n} ist bereits voll.", "Bar {n} is already full.", { n: ex.activeBar + 1 })
-      : tf("Passt nicht mehr in Takt {n} (noch {rem} frei).", "Does not fit in bar {n} ({rem} left).", {
-          n: ex.activeBar + 1, rem: formatRhythmTicksAsBeats(rem, ex.ticksPerBeat)
-        });
-    if (state.currentExercise === ex) {
-      renderJazzPhraseStage(ex);
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
-  }
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  bar.push({
-    kind: "rest",
-    base,
-    dotted,
-    ticks,
-    tiedToNext: false,
-    staffStep: null,
-    sign: 0,
-    accidental: null,
-    articulation: "normal",
-    fixed: false,
-    isGap: false,
-    gapIndex: -1
-  });
-  ex.selectedEventIndex = bar.length - 1;
-  if (dotted && options.dotted == null) ex.dottedMode = false;
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    announceForScreenReader(tr("Pause", "Rest") + " · " + getRhythmBarStatusText(ex, ex.activeBar));
-  }
-  return true;
+  return jazzPhraseEditor.append(ex, "rest", null, options);
 }
 
 function nudgeJazzPhrasePitch(ex, delta) {
   if (!ex || ex.entryResult) return false;
   if (ex.level === 2) return nudgeJazzPhraseGapPitch(ex, delta);
-  if (ex.level < 3) return false;
-  const { bar, index, event: selected } = getJazzPhraseSelectedEvent(ex);
-  if (!selected || selected.kind !== "note") {
-    const targetStep = Math.max(-4, Math.min(12, (ex.cursorStep ?? 2) + (bar.length ? delta : 0)));
-    return appendJazzPhraseNote(ex, targetStep);
-  }
-  const nextStep = Math.max(-4, Math.min(12, selected.staffStep + delta));
-  if (nextStep === selected.staffStep) return false;
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  selected.staffStep = nextStep;
-  ex.selectedEventIndex = index;
-  ex.cursorStep = nextStep;
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    const resolved = resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: "treble", draftMode: true });
-    announceForScreenReader(resolved[index]?.note?.displayName || "");
-  }
-  return true;
+  return ex.level < 3 ? false : jazzPhraseEditor.nudge(ex, delta);
 }
 
 function toggleJazzPhraseAccidental(ex, sign) {
   if (!ex || ex.entryResult) return false;
   if (ex.level === 2) return toggleJazzPhraseGapAccidental(ex, sign);
-  if (ex.level < 3) return false;
-  const { bar, index, event: selected } = getJazzPhraseSelectedEvent(ex);
-  if (!selected || selected.kind !== "note") {
-    ex.inputNotice = tr("Setze zuerst eine Note, um ihr ein Vorzeichen zu geben.", "Place a note first to add an accidental.");
-    if (state.currentExercise === ex) {
-      renderJazzPhraseStage(ex);
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
-  }
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  selected.sign = selected.sign === sign ? 0 : sign;
-  ex.selectedEventIndex = index;
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    const resolved = resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId: "treble", draftMode: true });
-    announceForScreenReader(resolved[index]?.note?.displayName || "");
-  }
-  return true;
+  return ex.level < 3 ? false : jazzPhraseEditor.toggleAccidental(ex, sign);
 }
 
 function toggleJazzPhraseTie(ex) {
   if (!ex || ex.level < 3 || ex.entryResult) return false;
-  const { index, event: selected } = getJazzPhraseSelectedEvent(ex);
-  if (!selected || selected.kind !== "note") {
-    ex.inputNotice = tr("Wähle zuerst eine Note.", "Select a note first.");
-    if (state.currentExercise === ex) {
-      renderJazzPhraseStage(ex);
-      announceForScreenReader(ex.inputNotice);
-    }
-    return false;
-  }
-  pushJazzPhraseUndo(ex);
-  clearJazzPhraseTransientFeedback(ex);
-  selected.tiedToNext = !selected.tiedToNext;
-  ex.selectedEventIndex = index;
-  if (state.currentExercise === ex) {
-    syncJazzPhraseUI(ex);
-    announceForScreenReader(selected.tiedToNext ? tr("Haltebogen gesetzt", "Tie added") : tr("Haltebogen entfernt", "Tie removed"));
-  }
-  return true;
+  return jazzPhraseEditor.toggleSelectedTie(ex);
 }
 
 function deleteJazzPhraseEvent(ex) {
@@ -2216,35 +2056,17 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
   // Zeile 1 (nur Stufen 3 & 4): Notenwerte, Punkt, Pause, Haltebogen
   if (ex.level >= 3) {
     const { event: selEv } = getJazzPhraseSelectedEvent(ex);
-    const selIsNote = Boolean(selEv && selEv.kind === "note");
-    const valRow = document.createElement("div");
-    valRow.className = "entry-controls melody-dict-values";
-    valRow.dir = "ltr";
-    valRow.setAttribute("role", "group");
-    valRow.setAttribute("aria-label", tr("Notenwerte, Pause und Haltebogen", "Note values, rest and tie"));
-
-    const addVal = (key, svg, label, fn, { pressed = null, disabled = false } = {}) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "btn-tool";
-      b.dataset.melodyVal = key;
-      b.innerHTML = svg;
-      b.setAttribute("aria-label", label);
-      b.title = label;
-      if (pressed !== null) b.setAttribute("aria-pressed", String(Boolean(pressed)));
-      b.disabled = resolved || disabled;
-      b.addEventListener("click", fn);
-      valRow.appendChild(b);
-    };
-
-    addVal("add-note", getMelodyDictAddIconSVG(), tr("Note einfügen", "Insert note"), () => appendJazzPhraseNote(ex, ex.cursorStep));
-    addVal("half", getRhythmValueIconSVG("half"), tr("Halbe Note wählen", "Select half note"), () => selectJazzPhraseValue(ex, "half"), { pressed: ex.selectedValue === "half" });
-    addVal("quarter", getRhythmValueIconSVG("quarter"), tr("Viertelnote wählen", "Select quarter note"), () => selectJazzPhraseValue(ex, "quarter"), { pressed: ex.selectedValue === "quarter" });
-    addVal("eighth", getRhythmValueIconSVG("eighth"), tr("Achtelnote wählen", "Select eighth note"), () => selectJazzPhraseValue(ex, "eighth"), { pressed: ex.selectedValue === "eighth" });
-    addVal("dot", getRhythmModIconSVG("dot"), tr("Punktierung umschalten", "Toggle dotted value"), () => toggleJazzPhraseDot(ex), { pressed: ex.dottedMode });
-    addVal("rest", getRhythmModIconSVG("rest"), tr("Pause einfügen", "Insert rest"), () => appendJazzPhraseRest(ex));
-    addVal("tie", getRhythmModIconSVG("tie"), tr("Haltebogen an markierter Note", "Tie selected note"), () => toggleJazzPhraseTie(ex), { pressed: Boolean(selIsNote && selEv.tiedToNext), disabled: !selIsNote });
-    btnGrid.appendChild(valRow);
+    btnGrid.appendChild(buildEntryValueRow({
+      resolved,
+      note: selEv?.kind === "note" ? selEv : null,
+      selectedValue: ex.selectedValue,
+      dotted: ex.dottedMode,
+      onNote: () => appendJazzPhraseNote(ex, ex.cursorStep),
+      onValue: value => selectJazzPhraseValue(ex, value),
+      onDot: () => toggleJazzPhraseDot(ex),
+      onRest: () => appendJazzPhraseRest(ex),
+      onTie: () => toggleJazzPhraseTie(ex)
+    }));
   }
 
   // Zeile 2 (Stufen 2, 3, 4): Tonhöhe, Vorzeichen, Undo, Löschen/Leeren
@@ -2254,53 +2076,27 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
         return slot ? ex.draftBars[slot.bar]?.[slot.index] : null;
       })()
     : getJazzPhraseSelectedEvent(ex).event;
-  const activeIsNote = Boolean(activeEv && activeEv.kind === "note");
-  const canDelete = ex.level === 2
-    ? Boolean(activeEv && activeEv.kind === "note")
-    : (ex.draftBars[ex.activeBar]?.length || 0) > 0;
-
-  const pitchRow = document.createElement("div");
-  pitchRow.className = "entry-controls melody-dict-pitch";
-  pitchRow.dir = "ltr";
-  pitchRow.setAttribute("role", "group");
-  pitchRow.setAttribute("aria-label", tr("Tonhöhe, Vorzeichen und Korrektur", "Pitch, accidentals and edit"));
-
-  const addPitch = (key, svg, label, fn, { pressed = null, disabled = false } = {}) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "btn-tool";
-    b.dataset.melodyPitch = key;
-    b.innerHTML = svg;
-    b.setAttribute("aria-label", label);
-    b.title = label;
-    if (pressed !== null) b.setAttribute("aria-pressed", String(Boolean(pressed)));
-    b.disabled = resolved || disabled;
-    b.addEventListener("click", fn);
-    pitchRow.appendChild(b);
-  };
-
-  addPitch("down", getLauscherIconSVG("entry-down", { size: 22 }), tr("Tonhöhe tiefer", "Pitch down"), () => nudgeJazzPhrasePitch(ex, -1));
-  addPitch("up", getLauscherIconSVG("entry-up", { size: 22 }), tr("Tonhöhe höher", "Pitch up"), () => nudgeJazzPhrasePitch(ex, 1));
-  addPitch("sharp", getLauscherIconSVG("entry-sharp", { size: 22 }), tr("Kreuz", "Sharp"), () => toggleJazzPhraseAccidental(ex, 1), { pressed: activeIsNote && activeEv.sign === 1, disabled: !activeIsNote });
-  addPitch("flat", getLauscherIconSVG("entry-flat", { size: 22 }), tr("Be", "Flat"), () => toggleJazzPhraseAccidental(ex, -1), { pressed: activeIsNote && activeEv.sign === -1, disabled: !activeIsNote });
-  addPitch("natural", getLauscherIconSVG("entry-natural", { size: 22 }), tr("Auflösungszeichen", "Natural"), () => toggleJazzPhraseAccidental(ex, "nat"), { pressed: activeIsNote && activeEv.sign === "nat", disabled: !activeIsNote });
-  addPitch("undo", getRhythmModIconSVG("undo"), tr("Rückgängig", "Undo"), () => undoJazzPhraseEdit(ex), { disabled: ex.undoStack.length === 0 });
-  addPitch("delete", getRhythmModIconSVG("delete"), ex.level === 2 ? tr("Lücke leeren", "Clear gap") : tr("Markiertes Element löschen", "Delete selected item"), () => deleteJazzPhraseEvent(ex), { disabled: !canDelete });
-  btnGrid.appendChild(pitchRow);
+  const activeNote = activeEv?.kind === "note" ? activeEv : null;
+  btnGrid.appendChild(buildEntryPitchRow({
+    resolved,
+    note: activeNote,
+    canUndo: ex.undoStack.length > 0,
+    canDelete: ex.level === 2 ? Boolean(activeNote) : (ex.draftBars[ex.activeBar]?.length || 0) > 0,
+    deleteLabel: ex.level === 2 ? tr("Lücke leeren", "Clear gap") : null,
+    onNudge: dir => nudgeJazzPhrasePitch(ex, dir),
+    onSign: sign => toggleJazzPhraseAccidental(ex, sign),
+    onUndo: () => undoJazzPhraseEdit(ex),
+    onDelete: () => deleteJazzPhraseEvent(ex)
+  }));
 
   // Footer: Lücken- oder Takt-Auswahl + (Stufe 4) Melodie allein + (gelöst) Artikel + Prüfen / Weiter
   const footer = document.createElement("div");
   footer.className = "entry-footer";
 
-  const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
-
   if (!resolved) {
-    const slots = document.createElement("div");
-    slots.className = "entry-slots";
-    slots.dir = "ltr";
     if (ex.level === 2) {
-      slots.setAttribute("role", "group");
-      slots.setAttribute("aria-label", tr("Lücke auswählen", "Select gap"));
+      const slots = createEntryRow("entry-slots", tr("Lücke auswählen", "Select gap"));
+      const invalidSet = new Set((ex.invalidBars || []).map(item => item.bar));
       ex.gapList.forEach((slot, idx) => {
         const ev = ex.draftBars[slot.bar]?.[slot.index];
         const filled = Boolean(ev && ev.kind === "note");
@@ -2315,25 +2111,12 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
         btn.addEventListener("click", () => selectJazzPhraseGap(ex, idx));
         slots.appendChild(btn);
       });
+      footer.appendChild(slots);
     } else {
-      slots.setAttribute("role", "group");
-      slots.setAttribute("aria-label", tr("Takt auswählen", "Select bar"));
-      ex.targetBars.forEach((_, idx) => {
-        const used = getRhythmBarTotalTicks(ex.draftBars[idx]);
-        const full = used === ex.barTicks;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-tool" + (full ? " is-filled" : "") + (invalidSet.has(idx) ? " is-invalid" : "")
-          + getEntryStatusClass(getMelodyDictBarStatus(ex, idx));
-        btn.dataset.melodyBarBtn = String(idx);
-        btn.textContent = String(idx + 1);
-        btn.setAttribute("aria-pressed", String(ex.activeBar === idx));
-        btn.setAttribute("aria-label", getMelodyDictBarLabel(ex, idx));
-        btn.addEventListener("click", () => selectJazzPhraseBar(ex, idx));
-        slots.appendChild(btn);
-      });
+      footer.appendChild(buildEntryBarSlots(ex, {
+        dataKey: "melodyBarBtn", getStatus: getMelodyDictBarStatus, getLabel: getMelodyDictBarLabel, onSelect: selectJazzPhraseBar
+      }));
     }
-    footer.appendChild(slots);
 
     if (ex.level === 4) {
       const soloBtn = document.createElement("button");
@@ -2371,17 +2154,11 @@ function renderJazzPhraseControls({ ex = state.currentExercise, btnGrid = docume
     }
   }
 
-  const check = document.createElement("button");
-  check.type = "button";
-  check.className = "btn-primary-action";
-  check.dataset.entryCheck = "1";
-  check.textContent = resolved ? tr("Weiter", "Next") : tr("Prüfen", "Check");
-  check.addEventListener("click", e => {
+  footer.appendChild(buildEntryCheckButton(resolved, e => {
     if (e.detail > 1) return;
     if (resolved) advanceJazzPhrase(ex);
     else finishJazzPhrase(ex, false);
-  });
-  footer.appendChild(check);
+  }));
   btnGrid.appendChild(footer);
   restoreFocus();
 }

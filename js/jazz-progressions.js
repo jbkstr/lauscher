@@ -102,20 +102,8 @@ function playJazzExample(id) {
   return playVoiceDictation(jazzProgressionScore(ex, ex.degrees), 68);
 }
 
-function jazzProgressionReady(ex) {
-  const status = state.master.muted || !state.master.volume ? "muted" : audioEngine.getVoiceDictationMixStatus();
-  if (status === "ready" && !ex.mixWarning) return true;
-  ex.mixWarning = status === "ready" ? "" : status === "muted"
-    ? tr("Schalte den Ton ein.", "Unmute the sound.")
-    : tr("Aktiviere ein Akkordinstrument im Mixer.", "Enable a chord instrument in the mixer.");
-  stopPlayback({ preserveStage: true });
-  syncJazzProgression(ex);
-  if (ex.mixWarning) announceForScreenReader(ex.mixWarning);
-  return !ex.mixWarning;
-}
-
 function playJazzProgression(ex, mode = "full", exampleId = null) {
-  if (ex !== state.currentExercise || !jazzProgressionReady(ex)) return;
+  if (ex !== state.currentExercise || !isChordMixReady(ex, syncJazzProgression)) return;
   const pos = ex.activePos;
   const symbols = mode === "tonic" ? [ex.tonic]
     : mode === "single" ? [ex.degrees[pos]]
@@ -155,7 +143,7 @@ function advanceJazzProgression(ex) {
 }
 
 function finishJazzProgression(ex, skip = false) {
-  if (ex !== state.currentExercise || ex.entryResult || (!skip && !jazzProgressionReady(ex))) return;
+  if (ex !== state.currentExercise || ex.entryResult || (!skip && !isChordMixReady(ex, syncJazzProgression))) return;
   stopPlayback({ preserveStage: true });
   if (!skip) {
     const empty = ex.draft.indexOf(null);
