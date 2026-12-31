@@ -502,6 +502,7 @@ function generateExercise() {
   if (state.profile?.hasPracticed !== false) rememberPracticeProgress();
   if (typeof afterDailyRoundExerciseGenerated === "function") afterDailyRoundExerciseGenerated(state.currentExercise);
   if (typeof afterPracticeMixExerciseGenerated === "function") afterPracticeMixExerciseGenerated(state.currentExercise);
+  announceFocusDrillWholeStage();
   announceChordRootChange(state.currentExercise);
   announceMelodicRootChange(state.currentExercise);
 }
