@@ -189,6 +189,7 @@ module.exports = (t) => {
     for (const lang of KNOWLEDGE_LANG_FILES) {
       const name = `INSTRUMENT_MODULES_DATA_${lang.toUpperCase()}`;
       const loc = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data.instrumentModules;
+      const helmholtz = getLex("getRangeScaleMarks")(lang)[1] === "c¹";
       for (const [modKey, mod] of Object.entries(loc)) {
         const b = base[modKey];
         if (!b) { problems.push(`${name}.${modKey}: Modul gibt es auf Deutsch nicht`); continue; }
@@ -199,6 +200,10 @@ module.exports = (t) => {
           if (!bi) return;
           compared++;
           if (it.rangeMidi !== undefined && JSON.stringify(it.rangeMidi) !== JSON.stringify(bi.rangeMidi)) problems.push(`${name}.${modKey}[${i}]: rangeMidi ${JSON.stringify(it.rangeMidi)} ≠ ${JSON.stringify(bi.rangeMidi)}`);
+          // Oktavnamen wie unter der Umfangslinie: c¹ oder C4
+          const marks = /[₁₂¹²³⁴⁵]/.test(it.range || "");
+          const numbers = /(?<![\p{L}\d])\p{Lu}\p{L}*[♯♭]?\d(?![\d.,])/u.test(it.range || "");
+          if (helmholtz ? numbers && !marks : marks) problems.push(`${name}.${modKey}[${i}]: Oktavnamen anders als unter der Linie: „${it.range}“`);
           (it.demos || []).forEach((d, j) => {
             const bd = (bi.demos || [])[j];
             if (bd && d.notes !== undefined && d.notes !== bd.notes) problems.push(`${name}.${modKey}[${i}] Demo ${j}: andere Noten als Deutsch`);

@@ -115,7 +115,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Wie die Intervall-Kürzel funktionieren</h3>
       <ul class="article-steps-list">
-        <li><strong>Buchstabe = Qualität (rein, groß, klein), Zahl = Tonschritt (<code>1</code>–<code>9</code>):</strong> Die Zahl zählt die Stammtöne vom Start- bis zum Zielton (z. B. <code>1</code> = Prime, <code>2</code> = Sekunde, <code>3</code> = Terz, … bis <code>9</code> = None). Der Buchstabe verrät die genaue Größe in Halbtönen.</li>
+        <li><strong>Buchstabe = Qualität (rein, groß, klein), Zahl = Tonschritt (<code>1</code>–<code>9</code>):</strong> Die Zahl zählt die Stammtöne vom Start- bis zum Zielton (z. B. <code>1</code> = Prime, <code>2</code> = Sekunde, <code>3</code> = Terz, … bis <code>9</code> = None). Der Buchstabe verrät die genaue Größe in Halbtönen.</li>
         <li><strong><code>P</code> = Rein (engl. <em>Perfect</em>):</strong> Gilt für Prime (<code>P1</code>), Quarte (<code>P4</code>), Quinte (<code>P5</code>) und Oktave (<code>P8</code>). Diese Abstände gibt es nicht in „groß“ oder „klein“ – sie verschmelzen akustisch besonders stabil und klar.</li>
         <li><strong><code>G</code> &amp; <code>k</code> (Deutsch) oder <code>M</code> &amp; <code>m</code> (International):</strong> Steht bei Sekunde (<code>2</code>), Terz (<code>3</code>), Sexte (<code>6</code>), Septime (<code>7</code>) und None (<code>9</code>):<br>
           – <strong>Großbuchstabe <code>G</code></strong> (<em>Groß</em>) bzw. <strong><code>M</code></strong> (<em>Major</em>) markiert die größere, hellere Variante (z. B. <code>G3</code> / <code>M3</code> = große Terz, 4 Halbtöne).<br>
@@ -171,7 +171,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>How Interval Symbols Work</h3>
       <ul class="article-steps-list">
-        <li><strong>Letter = Quality (perfect, major, minor), Number = Scale Distance (<code>1</code>–<code>9</code>):</strong> The number counts letter-name steps from the starting note (<code>1</code> = Unison, <code>2</code> = 2nd, <code>3</code> = 3rd … up to <code>9</code> = 9th), while the prefix clarifies the exact semitone width.</li>
+        <li><strong>Letter = Quality (perfect, major, minor), Number = Scale Distance (<code>1</code>–<code>9</code>):</strong> The number counts letter-name steps from the starting note (<code>1</code> = Unison, <code>2</code> = 2nd, <code>3</code> = 3rd … up to <code>9</code> = 9th), while the prefix clarifies the exact semitone width.</li>
         <li><strong><code>P</code> = Perfect:</strong> Applies to Unison (<code>P1</code>), 4th (<code>P4</code>), 5th (<code>P5</code>), and Octave (<code>P8</code>). Perfect intervals don’t split into major/minor — they lock together with open acoustic clarity.</li>
         <li><strong><code>M</code> &amp; <code>m</code> (International) or <code>G</code> &amp; <code>k</code> (German):</strong> Used for 2nds (<code>2</code>), 3rds (<code>3</code>), 6ths (<code>6</code>), 7ths (<code>7</code>), and 9ths (<code>9</code>):<br>
           – <strong>Uppercase <code>M</code></strong> (<em>Major</em>, German <strong><code>G</code></strong> = <em>Groß</em>) marks the wider, brighter version (e.g., <code>M3</code> / <code>G3</code> = Major 3rd, 4 semitones).<br>
@@ -227,7 +227,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Comprendre la notation abrégée des intervalles</h3>
       <ul class="article-steps-list">
-        <li><strong>Lettre = Nature (juste, majeure, mineure), Chiffre = Degré (<code>1</code>–<code>9</code>) :</strong> Le chiffre compte les noms de notes depuis le point de départ (<code>1</code> = Unisson, <code>2</code> = Seconde, <code>3</code> = Tierce … jusqu’à <code>9</code> = Neuvième), tandis que la lettre précise le nombre exact de demi-tons.</li>
+        <li><strong>Lettre = Nature (juste, majeure, mineure), Chiffre = Degré (<code>1</code>–<code>9</code>) :</strong> Le chiffre compte les noms de notes depuis le point de départ (<code>1</code> = Unisson, <code>2</code> = Seconde, <code>3</code> = Tierce … jusqu’à <code>9</code> = Neuvième), tandis que la lettre précise le nombre exact de demi-tons.</li>
         <li><strong><code>P</code> = Juste (<em>Perfect</em>) :</strong> Concerne l’Unisson (<code>P1</code>), la Quarte (<code>P4</code>), la Quinte (<code>P5</code>) et l’Octave (<code>P8</code>). Ces intervalles n’ont pas de variante majeure/mineure — uniquement leur forme « juste ».</li>
         <li><strong><code>M</code> &amp; <code>m</code> (International) ou <code>G</code> &amp; <code>k</code> (Allemand) :</strong> Utilisés pour les 2des (<code>2</code>), 3ces (<code>3</code>), 6tes (<code>6</code>), 7es (<code>7</code>) et 9es (<code>9</code>) :<br>
           – <strong><code>M</code> majuscule</strong> (<em>Major</em>, en allemand <strong><code>G</code></strong> = <em>Groß</em>) désigne l’intervalle majeur, plus large et lumineux (ex. <code>M3</code> / <code>G3</code> = Tierce majeure, 4 demi-tons).<br>
@@ -283,7 +283,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Entender la notación abreviada de los intervalos</h3>
       <ul class="article-steps-list">
-        <li><strong>Letra = especie (justa, mayor, menor), número = grado (<code>1</code>–<code>9</code>):</strong> El número cuenta los nombres de nota desde el punto de partida (<code>1</code> = unísono, <code>2</code> = segunda, <code>3</code> = tercera … hasta <code>9</code> = novena), mientras que la letra precisa el número exacto de semitonos.</li>
+        <li><strong>Letra = especie (justa, mayor, menor), número = grado (<code>1</code>–<code>9</code>):</strong> El número cuenta los nombres de nota desde el punto de partida (<code>1</code> = unísono, <code>2</code> = segunda, <code>3</code> = tercera … hasta <code>9</code> = novena), mientras que la letra precisa el número exacto de semitonos.</li>
         <li><strong><code>P</code> = justo (<em>Perfect</em>):</strong> Se aplica al unísono (<code>P1</code>), la cuarta (<code>P4</code>), la quinta (<code>P5</code>) y la octava (<code>P8</code>). Estos intervalos no tienen variante mayor/menor: solo su forma «justa».</li>
         <li><strong><code>M</code> &amp; <code>m</code> (internacional) o <code>G</code> &amp; <code>k</code> (alemán):</strong> Se usan para las 2.as (<code>2</code>), 3.as (<code>3</code>), 6.as (<code>6</code>), 7.as (<code>7</code>) y 9.as (<code>9</code>):<br>
           – <strong><code>M</code> mayúscula</strong> (<em>Major</em>, en alemán <strong><code>G</code></strong> = <em>Groß</em>) designa el intervalo mayor, más amplio y luminoso (p. ej., <code>M3</code> / <code>G3</code> = tercera mayor, 4 semitonos).<br>
@@ -339,7 +339,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Capire la notazione abbreviata degli intervalli</h3>
       <ul class="article-steps-list">
-        <li><strong>Lettera = specie (giusta, maggiore, minore), numero = grado (<code>1</code>–<code>9</code>):</strong> Il numero conta i nomi di nota dal punto di partenza (<code>1</code> = unisono, <code>2</code> = seconda, <code>3</code> = terza … fino a <code>9</code> = nona), mentre la lettera precisa il numero esatto di semitoni.</li>
+        <li><strong>Lettera = specie (giusta, maggiore, minore), numero = grado (<code>1</code>–<code>9</code>):</strong> Il numero conta i nomi di nota dal punto di partenza (<code>1</code> = unisono, <code>2</code> = seconda, <code>3</code> = terza … fino a <code>9</code> = nona), mentre la lettera precisa il numero esatto di semitoni.</li>
         <li><strong><code>P</code> = giusto (<em>Perfect</em>):</strong> Si applica a unisono (<code>P1</code>), quarta (<code>P4</code>), quinta (<code>P5</code>) e ottava (<code>P8</code>). Questi intervalli non hanno variante maggiore/minore: solo la forma «giusta».</li>
         <li><strong><code>M</code> &amp; <code>m</code> (internazionale) oppure <code>G</code> &amp; <code>k</code> (tedesco):</strong> Si usano per 2ª (<code>2</code>), 3ª (<code>3</code>), 6ª (<code>6</code>), 7ª (<code>7</code>) e 9ª (<code>9</code>):<br>
           – <strong><code>M</code> maiuscola</strong> (<em>Major</em>, in tedesco <strong><code>G</code></strong> = <em>Groß</em>) indica l’intervallo maggiore, più ampio e luminoso (es. <code>M3</code> / <code>G3</code> = terza maggiore, 4 semitoni).<br>
@@ -395,7 +395,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Hoe intervalafkortingen werken</h3>
       <ul class="article-steps-list">
-        <li><strong>Letter = Kwaliteit (rein, groot, klein), cijfer = toonafstand (<code>1</code>–<code>9</code>):</strong> Het cijfer telt het aantal stamtonen vanaf de begintoon (<code>1</code> = prime, <code>2</code> = secunde, <code>3</code> = terts … tot en met <code>9</code> = none), terwijl de letter ervoor de precieze grootte in halve tonen aangeeft.</li>
+        <li><strong>Letter = Kwaliteit (rein, groot, klein), cijfer = toonafstand (<code>1</code>–<code>9</code>):</strong> Het cijfer telt het aantal stamtonen vanaf de begintoon (<code>1</code> = prime, <code>2</code> = secunde, <code>3</code> = terts … tot en met <code>9</code> = none), terwijl de letter ervoor de precieze grootte in halve tonen aangeeft.</li>
         <li><strong><code>P</code> = Rein (Engels: Perfect):</strong> Geldt voor de prime (<code>P1</code>), kwart (<code>P4</code>), kwint (<code>P5</code>) en het octaaf (<code>P8</code>). Reine intervallen kennen geen groot/klein-variant — ze versmelten met een open, heldere klank.</li>
         <li><strong><code>M</code> &amp; <code>m</code> (Internationaal) of <code>G</code> &amp; <code>k</code> (Duits):</strong> Wordt gebruikt bij secundes (<code>2</code>), tertsen (<code>3</code>), sexten (<code>6</code>), septiemen (<code>7</code>) en nonen (<code>9</code>):<br>
           – <strong>Hoofdletter <code>M</code></strong> (<em>Major</em>, Duits <strong><code>G</code></strong> = <em>Groß</em>) staat voor de grotere, helderdere variant (bijv. <code>M3</code> / <code>G3</code> = grote terts, 4 halve tonen).<br>
@@ -451,7 +451,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Sådan fungerer intervalforkortelserne</h3>
       <ul class="article-steps-list">
-        <li><strong>Bogstav = kvalitet (ren, stor, lille), tal = tonetrin (<code>1</code>–<code>9</code>):</strong> Tallet tæller stamtonerne fra start- til måltone (f.eks. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = terts, … til <code>9</code> = none). Bogstaven angiver den nøjagtige størrelse i halvtoner.</li>
+        <li><strong>Bogstav = kvalitet (ren, stor, lille), tal = tonetrin (<code>1</code>–<code>9</code>):</strong> Tallet tæller stamtonerne fra start- til måltone (f.eks. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = terts, … til <code>9</code> = none). Bogstaven angiver den nøjagtige størrelse i halvtoner.</li>
         <li><strong><code>P</code> = Ren (eng. Perfect):</strong> Gælder prim (<code>P1</code>), kvart (<code>P4</code>), kvint (<code>P5</code>) og oktav (<code>P8</code>). Disse afstande findes ikke som »stor« eller »lille« – de smelter akustisk sammen med åben og stabil klarhed.</li>
         <li><strong><code>M</code> og <code>m</code> (International) eller <code>G</code> og <code>k</code> (Tysk):</strong> Bruges ved sekund (<code>2</code>), terts (<code>3</code>), sekst (<code>6</code>), septim (<code>7</code>) og none (<code>9</code>):<br>
           – <strong>Stor bogstav <code>M</code></strong> (<em>Major</em>, tysk <strong><code>G</code></strong> = <em>Groß</em>) markerer den større, lysere varianten (f.eks. <code>M3</code> / <code>G3</code> = stor terts, 4 halvtoner).<br>
@@ -507,7 +507,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Slik fungerer intervallforkortelsene</h3>
       <ul class="article-steps-list">
-        <li><strong>Bokstav = kvalitet (ren, stor, liten), tall = tonetrinn (<code>1</code>–<code>9</code>):</strong> Tallet teller stamtonene fra start- til måltone (f.eks. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = ters, … til <code>9</code> = none). Bokstaven angir den nøyaktige størrelsen i halvtoner.</li>
+        <li><strong>Bokstav = kvalitet (ren, stor, liten), tall = tonetrinn (<code>1</code>–<code>9</code>):</strong> Tallet teller stamtonene fra start- til måltone (f.eks. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = ters, … til <code>9</code> = none). Bokstaven angir den nøyaktige størrelsen i halvtoner.</li>
         <li><strong><code>P</code> = Ren (eng. Perfect):</strong> Gjelder prim (<code>P1</code>), kvart (<code>P4</code>), kvint (<code>P5</code>) og oktav (<code>P8</code>). Disse avstandene finnes ikke som «stor» eller «liten» – de smelter akustisk sammen med åpen og stabil klarhet.</li>
         <li><strong><code>M</code> og <code>m</code> (Internasjonal) eller <code>G</code> og <code>k</code> (Tysk):</strong> Brukes ved sekund (<code>2</code>), ters (<code>3</code>), sekst (<code>6</code>), septim (<code>7</code>) og none (<code>9</code>):<br>
           – <strong>Stor bokstav <code>M</code></strong> (<em>Major</em>, tysk <strong><code>G</code></strong> = <em>Groß</em>) markerer den større, lysere varianten (f.eks. <code>M3</code> / <code>G3</code> = stor ters, 4 halvtoner).<br>
@@ -563,7 +563,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Jak czytać skróty interwałów</h3>
       <ul class="article-steps-list">
-        <li><strong>Litera = rodzaj (czysta, wielka, mała), cyfra = stopień (<code>1</code>–<code>9</code>):</strong> Cyfra liczy stopnie skali od dolnej nuty (<code>1</code> = pryma, <code>2</code> = sekunda, <code>3</code> = tercja … aż do <code>9</code> = nona), a litera określa dokładną rozpiętość w półtonach.</li>
+        <li><strong>Litera = rodzaj (czysta, wielka, mała), cyfra = stopień (<code>1</code>–<code>9</code>):</strong> Cyfra liczy stopnie skali od dolnej nuty (<code>1</code> = pryma, <code>2</code> = sekunda, <code>3</code> = tercja … aż do <code>9</code> = nona), a litera określa dokładną rozpiętość w półtonach.</li>
         <li><strong><code>P</code> = Czysty (<em>Perfect</em>):</strong> Dotyczy prymy (<code>P1</code>), kwarty (<code>P4</code>), kwinty (<code>P5</code>) i oktawy (<code>P8</code>). Nie dzielą się na wielkie i małe — brzmią krystalicznie i otwarcie.</li>
         <li><strong><code>G</code> i <code>k</code> (Niemieckie) lub <code>M</code> i <code>m</code> (Międzynarodowe):</strong> Dotyczyć mogą sekund (<code>2</code>), tercji (<code>3</code>), sekst (<code>6</code>), septym (<code>7</code>) i non (<code>9</code>):<br>
           – <strong>Wielka litera <code>G</code></strong> (<em>Groß</em>, międz. <strong><code>M</code></strong> = <em>Major</em>) oznacza wariant <strong>wielki</strong> (szerszy, jaśniejszy, np. <code>G3</code> / <code>M3</code> = tercja wielka, 4 półtony).<br>
@@ -619,7 +619,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Jak fungují zkratky intervalů</h3>
       <ul class="article-steps-list">
-        <li><strong>Písmeno = druh (čistý, velký, malý), číslo = počet stupňů (<code>1</code>–<code>9</code>):</strong> Číslo počítá názvy not od počátečního po cílový tón (např. <code>1</code> = prima, <code>2</code> = sekunda, <code>3</code> = tercie, … až <code>9</code> = nona). Písmeno prozradí přesnou velikost v půltónech.</li>
+        <li><strong>Písmeno = druh (čistý, velký, malý), číslo = počet stupňů (<code>1</code>–<code>9</code>):</strong> Číslo počítá názvy not od počátečního po cílový tón (např. <code>1</code> = prima, <code>2</code> = sekunda, <code>3</code> = tercie, … až <code>9</code> = nona). Písmeno prozradí přesnou velikost v půltónech.</li>
         <li><strong><code>č</code> (mezinárodně <code>P</code>) = čistá (angl. <em>perfect</em>):</strong> Platí pro primu (<code>č1</code>), kvartu (<code>č4</code>), kvintu (<code>č5</code>) a oktávu (<code>č8</code>). Tyto intervaly nemají „velkou“ a „malou“ podobu – akusticky splývají obzvlášť stabilně a jasně.</li>
         <li><strong><code>v</code> a <code>m</code> (česky) nebo <code>M</code> a <code>m</code> (mezinárodně):</strong> Používají se u sekundy (<code>2</code>), tercie (<code>3</code>), sexty (<code>6</code>), septimy (<code>7</code>) a nony (<code>9</code>):<br> – <strong><code>v</code></strong> (<em>velká</em>), mezinárodně <strong>velké <code>M</code></strong> (<em>major</em>), označuje větší, světlejší podobu (např. <code>v3</code> / <code>M3</code> = velká tercie, 4 půltóny).<br> – <strong><code>m</code></strong> (<em>malá</em>), mezinárodně <strong>malé <code>m</code></strong> (<em>minor</em>), je přesně o <strong>1 půltón užší</strong> a zní měkčeji nebo napjatěji (např. <code>m3</code> / <code>m3</code> = malá tercie, 3 půltóny). V mezinárodním zápisu pozorně rozlišuj malé <code>m</code> a velké <code>M</code>!</li>
         <li><strong><code>TT</code> = tritón:</strong> Charakteristický skok o 6 půltónů přesně mezi kvartou (<code>č4</code>) a kvintou (<code>č5</code>).</li>
@@ -673,7 +673,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Kısaltılmış aralık gösterimini anlamak</h3>
       <ul class="article-steps-list">
-        <li><strong>Harf = nitelik (tam, büyük, küçük), rakam = derece (<code>1</code>–<code>9</code>):</strong> Rakam başlangıçtan itibaren nota adlarını sayar (<code>1</code> = birli, <code>2</code> = ikili, <code>3</code> = üçlü … <code>9</code> = dokuzlu), harf ise tam yarım ton sayısını belirler.</li>
+        <li><strong>Harf = nitelik (tam, büyük, küçük), rakam = derece (<code>1</code>–<code>9</code>):</strong> Rakam başlangıçtan itibaren nota adlarını sayar (<code>1</code> = birli, <code>2</code> = ikili, <code>3</code> = üçlü … <code>9</code> = dokuzlu), harf ise tam yarım ton sayısını belirler.</li>
         <li><strong><code>P</code> = tam (<em>Perfect</em>):</strong> Birli (<code>P1</code>), dörtlü (<code>P4</code>), beşli (<code>P5</code>) ve sekizli (<code>P8</code>) için geçerlidir. Bunların büyük/küçük biçimi yoktur; yalnızca «tam» biçimleri vardır.</li>
         <li><strong><code>M</code> &amp; <code>m</code> (uluslararası) veya <code>G</code> &amp; <code>k</code> (Almanca):</strong> 2'li (<code>2</code>), 3'lü (<code>3</code>), 6'lı (<code>6</code>), 7'li (<code>7</code>) ve 9'lu (<code>9</code>) için kullanılır:<br>
           – <strong>Büyük <code>M</code></strong> (<em>Major</em>, Almanca <strong><code>G</code></strong> = <em>Groß</em>) daha geniş ve parlak büyük aralığı gösterir (ör. <code>M3</code> / <code>G3</code> = büyük üçlü, 4 yarım ton).<br>
@@ -729,7 +729,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Як читати скорочення інтервалів</h3>
       <ul class="article-steps-list">
-        <li><strong>Літера = якість (чиста, велика, мала), цифра = щабель (<code>1</code>–<code>9</code>):</strong> Цифра рахує кроки гамою від нижньої ноти (<code>1</code> = прима, <code>2</code> = секунда, <code>3</code> = терція … до <code>9</code> = нона), а літера перед нею уточнює точну ширину в півтонах.</li>
+        <li><strong>Літера = якість (чиста, велика, мала), цифра = щабель (<code>1</code>–<code>9</code>):</strong> Цифра рахує кроки гамою від нижньої ноти (<code>1</code> = прима, <code>2</code> = секунда, <code>3</code> = терція … до <code>9</code> = нона), а літера перед нею уточнює точну ширину в півтонах.</li>
         <li><strong><code>P</code> = Чистий (<em>Perfect</em>):</strong> Стосується прими (<code>P1</code>), кварти (<code>P4</code>), квінти (<code>P5</code>) й октави (<code>P8</code>). Вони не діляться на великі й малі — звучать максимально відкрито й прозоро.</li>
         <li><strong><code>M</code> і <code>m</code> (Міжнародні) або <code>G</code> і <code>k</code> (Німецькі):</strong> Використовуються для секунд (<code>2</code>), терцій (<code>3</code>), секст (<code>6</code>), септим (<code>7</code>) і нон (<code>9</code>):<br>
           – <strong>Велика літера <code>M</code></strong> (<em>Major</em>, нім. <strong><code>G</code></strong> = <em>Groß</em>) позначає ширший, світліший варіант (напр. <code>M3</code> / <code>G3</code> = велика терція, 4 півтони).<br>
@@ -895,7 +895,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Så fungerar intervallens förkortningar</h3>
       <ul class="article-steps-list">
-        <li><strong>Bokstav = kvalitet (ren, stor, liten), siffra = tonsteg (<code>1</code>–<code>9</code>):</strong> Siffran räknar stamtonerna från starttonen till måltonen (t.ex. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = ters, … upp till <code>9</code> = nona). Bokstaven visar den exakta storleken i halvtoner.</li>
+        <li><strong>Bokstav = kvalitet (ren, stor, liten), siffra = tonsteg (<code>1</code>–<code>9</code>):</strong> Siffran räknar stamtonerna från starttonen till måltonen (t.ex. <code>1</code> = prim, <code>2</code> = sekund, <code>3</code> = ters, … upp till <code>9</code> = nona). Bokstaven visar den exakta storleken i halvtoner.</li>
         <li><strong><code>P</code> = ren (eng. <em>perfect</em>):</strong> Gäller prim (<code>P1</code>), kvart (<code>P4</code>), kvint (<code>P5</code>) och oktav (<code>P8</code>). De avstånden finns inte som ”stora” eller ”små”. De smälter ihop särskilt stabilt och klart.</li>
         <li><strong><code>M</code> &amp; <code>m</code> (internationellt) eller <code>G</code> &amp; <code>k</code> (tyskt):</strong> Används för sekund (<code>2</code>), ters (<code>3</code>), sext (<code>6</code>), septima (<code>7</code>) och nona (<code>9</code>):<br> – <strong>Stort <code>M</code></strong> (<em>major</em>) eller <strong><code>G</code></strong> (<em>groß</em>) är den större, ljusare varianten (t.ex. <code>M3</code> / <code>G3</code> = stor ters, 4 halvtoner).<br> – <strong>Litet <code>m</code></strong> (<em>minor</em>) eller <strong><code>k</code></strong> (<em>klein</em>) är exakt <strong>1 halvton mindre</strong> och låter mjukare eller mer spänt (t.ex. <code>m3</code> / <code>k3</code> = liten ters, 3 halvtoner). Se särskilt upp med litet <code>m</code> och stort <code>M</code>!</li>
         <li><strong><code>TT</code> = tritonus:</strong> Det karaktäristiska språnget på 6 halvtoner, precis mellan kvart (<code>P4</code>) och kvint (<code>P5</code>).</li>
@@ -949,7 +949,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Πώς διαβάζονται τα σύμβολα των διαστημάτων</h3>
       <ul class="article-steps-list">
-        <li><strong>Γράμμα = είδος (καθαρό, μεγάλο, μικρό), αριθμός = απόσταση στην κλίμακα (<code>1</code>–<code>9</code>):</strong> Ο αριθμός μετρά τα ονόματα νοτών από την αρχική νότα (<code>1</code> = ταυτοφωνία, <code>2</code> = δευτέρα, <code>3</code> = τρίτη … ως <code>9</code> = ενάτη). Το γράμμα μπροστά δείχνει το ακριβές μέγεθος σε ημιτόνια.</li>
+        <li><strong>Γράμμα = είδος (καθαρό, μεγάλο, μικρό), αριθμός = απόσταση στην κλίμακα (<code>1</code>–<code>9</code>):</strong> Ο αριθμός μετρά τα ονόματα νοτών από την αρχική νότα (<code>1</code> = ταυτοφωνία, <code>2</code> = δευτέρα, <code>3</code> = τρίτη … ως <code>9</code> = ενάτη). Το γράμμα μπροστά δείχνει το ακριβές μέγεθος σε ημιτόνια.</li>
         <li><strong><code>P</code> = καθαρό (perfect):</strong> Ισχύει για ταυτοφωνία (<code>P1</code>), τετάρτη (<code>P4</code>), πέμπτη (<code>P5</code>) και οκτάβα (<code>P8</code>). Τα καθαρά διαστήματα δεν χωρίζονται σε μεγάλα και μικρά. Δένουν με ανοιχτή ακουστική καθαρότητα.</li>
         <li><strong><code>M</code> και <code>m</code> (διεθνή) ή <code>G</code> και <code>k</code> (γερμανικά):</strong> Χρησιμοποιούνται για δευτέρες (<code>2</code>), τρίτες (<code>3</code>), έκτες (<code>6</code>), εβδόμες (<code>7</code>) και ενάτες (<code>9</code>):<br> – <strong>Το κεφαλαίο <code>M</code></strong> (<em>major</em>, γερμανικά <strong><code>G</code></strong> = <em>groß</em>) δείχνει τη μεγάλη, πιο φωτεινή εκδοχή (π.χ. <code>M3</code> / <code>G3</code> = μεγάλη τρίτη, 4 ημιτόνια).<br> – <strong>Το πεζό <code>m</code></strong> (<em>minor</em>, γερμανικά <strong><code>k</code></strong> = <em>klein</em>) δείχνει τη μικρή, πάντα <strong>1 ημιτόνιο πιο στενή</strong>, πιο ζεστή ή πιο τεταμένη (π.χ. <code>m3</code> / <code>k3</code> = μικρή τρίτη, 3 ημιτόνια). Πρόσεξε τη διαφορά ανάμεσα σε <code>m</code> και <code>M</code>, είναι δύο εντελώς διαφορετικοί ήχοι!</li>
         <li><strong><code>TT</code> = τρίτονο:</strong> Η ηλεκτρισμένη μέση με 6 ημιτόνια, που χωρίζει την οκτάβα ακριβώς ανάμεσα σε <code>P4</code> και <code>P5</code>.</li>
@@ -1003,7 +1003,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Miten intervallimerkit toimivat</h3>
       <ul class="article-steps-list">
-        <li><strong>Kirjain = laatu (puhdas, suuri, pieni), numero = etäisyys asteikolla (<code>1</code>–<code>9</code>):</strong> Numero laskee sävelnimet lähtösävelestä alkaen (<code>1</code> = priimi, <code>2</code> = sekunti, <code>3</code> = terssi … <code>9</code> = nooni), ja edessä oleva kirjain täsmentää koon puolisävelaskelina.</li>
+        <li><strong>Kirjain = laatu (puhdas, suuri, pieni), numero = etäisyys asteikolla (<code>1</code>–<code>9</code>):</strong> Numero laskee sävelnimet lähtösävelestä alkaen (<code>1</code> = priimi, <code>2</code> = sekunti, <code>3</code> = terssi … <code>9</code> = nooni), ja edessä oleva kirjain täsmentää koon puolisävelaskelina.</li>
         <li><strong>Iso <code>P</code> = puhdas:</strong> Priimi (<code>P1</code>), kvartti (<code>P4</code>), kvintti (<code>P5</code>) ja oktaavi (<code>P8</code>). Puhtaat intervallit eivät jakaudu suuriin ja pieniin – ne sulautuvat akustisesti avoimiksi ja kirkkaiksi.</li>
         <li><strong><code>s</code> ja pieni <code>p</code> (suomalainen) tai <code>M</code> ja <code>m</code> (kansainvälinen):</strong> Käytetään sekunneissa (<code>2</code>), tersseissä (<code>3</code>), seksteissä (<code>6</code>), septimeissä (<code>7</code>) ja nooneissa (<code>9</code>):<br> – <strong><code>s</code></strong> (<em>suuri</em>) tai <strong><code>M</code></strong> (<em>major</em>) tarkoittaa laajempaa ja kirkkaampaa muotoa (esim. <code>s3</code> / <code>M3</code> = suuri terssi, 4 puolisävelaskelta).<br> – <strong><code>p</code></strong> (<em>pieni</em>) tai <strong><code>m</code></strong> (<em>minor</em>) on aina <strong>1 puolisävelaskelen suppeampi</strong> ja soi pehmeämmin tai jännitteisemmin (esim. <code>p3</code> / <code>m3</code> = pieni terssi, 3 puolisävelaskelta). Katso kirjaimen kokoa: iso <code>P</code> on puhdas, pieni <code>p</code> on pieni. Kansainvälisessä merkinnässä sama koskee kirjaimia <code>M</code> ja <code>m</code>!</li>
         <li><strong><code>TT</code> = tritonus:</strong> Tunnusomainen 6 puolisävelaskelen hyppy tarkalleen kvartin (<code>P4</code>) ja kvintin (<code>P5</code>) välissä.</li>
@@ -1057,7 +1057,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Como funcionam as abreviaturas dos intervalos</h3>
       <ul class="article-steps-list">
-        <li><strong>Número = distância na escala (<code>1</code>–<code>9</code>), letra = qualidade (justa, maior, menor):</strong> o número conta os nomes de notas a partir da nota inicial (<code>1</code> = uníssono, <code>2</code> = segunda, <code>3</code> = terça … até <code>9</code> = nona), e a letra define o tamanho exato em semitons.</li>
+        <li><strong>Número = distância na escala (<code>1</code>–<code>9</code>), letra = qualidade (justa, maior, menor):</strong> o número conta os nomes de notas a partir da nota inicial (<code>1</code> = uníssono, <code>2</code> = segunda, <code>3</code> = terça … até <code>9</code> = nona), e a letra define o tamanho exato em semitons.</li>
         <li><strong><code>J</code> = justo (internacional <code>P</code>, de <em>perfect</em>):</strong> vale para uníssono (<code>1J</code>), 4ª (<code>4J</code>), 5ª (<code>5J</code>) e oitava (<code>8J</code>). Intervalos justos não se dividem em maiores e menores: eles se encaixam com clareza acústica aberta.</li>
         <li><strong><code>M</code> &amp; <code>m</code>, depois do número (brasileira) ou antes dele (internacional):</strong> usados em segundas (<code>2</code>), terças (<code>3</code>), sextas (<code>6</code>), sétimas (<code>7</code>) e nonas (<code>9</code>):<br> – <strong><code>M</code> maiúsculo</strong> (<em>maior</em>) indica a versão mais ampla e clara (por exemplo, <code>3M</code> / <code>M3</code> = terça maior, 4 semitons).<br> – <strong><code>m</code> minúsculo</strong> (<em>menor</em>) é sempre <strong>1 semitom mais estreito</strong>, mais quente ou mais tenso (por exemplo, <code>3m</code> / <code>m3</code> = terça menor, 3 semitons). Atenção a <code>m</code> e <code>M</code>: são dois sons completamente diferentes!</li>
         <li><strong><code>TT</code> = trítono:</strong> o eletrizante ponto médio de 6 semitons, que divide a oitava bem entre <code>4J</code> e <code>5J</code>.</li>
@@ -1165,7 +1165,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>음정 줄임말 읽는 방법</h3>
       <ul class="article-steps-list">
-        <li><strong>글자 = 성질(완전, 장, 단), 숫자 = 도수 (<code>1</code>–<code>9</code>):</strong> 숫자는 첫 음부터 끝 음까지 음이름을 몇 개 세는지 나타내요(예: <code>1</code> = 1도, <code>2</code> = 2도, <code>3</code> = 3도, … <code>9</code> = 9도). 글자는 반음 수로 정확한 크기를 알려 줘요.</li>
+        <li><strong>글자 = 성질(완전, 장, 단), 숫자 = 도수 (<code>1</code>–<code>9</code>):</strong> 숫자는 첫 음부터 끝 음까지 음이름을 몇 개 세는지 나타내요(예: <code>1</code> = 1도, <code>2</code> = 2도, <code>3</code> = 3도, … <code>9</code> = 9도). 글자는 반음 수로 정확한 크기를 알려 줘요.</li>
         <li><strong><code>P</code> = 완전 (영어 <em>Perfect</em>):</strong> 완전1도(<code>P1</code>), 완전4도(<code>P4</code>), 완전5도(<code>P5</code>), 완전8도(<code>P8</code>)에 써요. 이 음정에는 ‘장’이나 ‘단’이 없어요. 음향으로 특히 안정되고 맑게 섞여요.</li>
         <li><strong><code>M</code>과 <code>m</code> (국제식), <code>G</code>와 <code>k</code> (독일식):</strong> 2도(<code>2</code>), 3도(<code>3</code>), 6도(<code>6</code>), 7도(<code>7</code>), 9도(<code>9</code>)에 써요:<br>
           – <strong>대문자 <code>M</code></strong>(<em>Major</em>, 장), 독일식 <strong><code>G</code></strong>(<em>Groß</em>)는 더 넓고 밝은 쪽이에요(예: <code>M3</code> / <code>G3</code> = 장3도, 반음 4개).<br>
@@ -1221,7 +1221,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "interval", {
 
       <h3>Hogyan működnek a hangközök rövidítései</h3>
       <ul class="article-steps-list">
-        <li><strong>Betű = minőség (tiszta, nagy, kis), szám = lépésszám (<code>1</code>–<code>9</code>):</strong> a szám a törzshangokat számolja a kiindulóhangtól a célhangig (pl. <code>1</code> = prím, <code>2</code> = szekund, <code>3</code> = terc, … egészen a <code>9</code> = nónáig). A betű árulja el a pontos nagyságot félhangokban.</li>
+        <li><strong>Betű = minőség (tiszta, nagy, kis), szám = lépésszám (<code>1</code>–<code>9</code>):</strong> a szám a törzshangokat számolja a kiindulóhangtól a célhangig (pl. <code>1</code> = prím, <code>2</code> = szekund, <code>3</code> = terc, … egészen a <code>9</code> = nónáig). A betű árulja el a pontos nagyságot félhangokban.</li>
         <li><strong><code>T</code> (nemzetközileg <code>P</code>) = tiszta (angolul <em>perfect</em>):</strong> a prímre (<code>T1</code>), a kvartra (<code>T4</code>), a kvintre (<code>T5</code>) és az oktávra (<code>T8</code>) érvényes. Ezeknek nincs „nagy” és „kis” változatuk – akusztikailag különösen stabilan és tisztán olvadnak össze.</li>
         <li><strong><code>N</code> és <code>k</code> (magyar) vagy <code>M</code> és <code>m</code> (nemzetközi):</strong> a szekundnál (<code>2</code>), a tercnél (<code>3</code>), a szextnél (<code>6</code>), a szeptimnél (<code>7</code>) és a nónánál (<code>9</code>) áll:<br>
           – A <strong>nagybetűs <code>N</code></strong> (<em>nagy</em>), nemzetközileg <strong><code>M</code></strong> (<em>major</em>), a nagyobb, világosabb változatot jelöli (pl. <code>N3</code> / <code>M3</code> = nagy terc, 4 félhang).<br>
