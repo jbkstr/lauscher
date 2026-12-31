@@ -9,7 +9,7 @@
  * - "answered": Ausgangston und Quinte als Auflösung, danach auf Wunsch der gehörte Ton
  * Ob jemand den Ton wirklich innerlich gehört hat, kann die App nicht messen. Deshalb gibt es kein Ergebnis.
  * Alles steht nur in state.innerHearing. Berührt weder Übungsstand noch Serie, Tagesrunde, Lernpfad oder Einstellungen.
- * Wird beim ersten Öffnen nachgeladen (LAZY_MODULE_SPECS in js/navigation.js).
+ * Wird beim ersten Öffnen nachgeladen (LAZY_MODULE_SPECS in js/lazy-modules.js).
  */
 "use strict";
 
