@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-a729cd35170f";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-215a47f73ba6";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -223,7 +223,7 @@ const PRECACHE_KEYS = {
   "./js/themes-mascot.js": "./js/themes-mascot.js?h=974a57a8a41c",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
-  "./js/catalogs.js": "./js/catalogs.js?h=32a1d88ea0a4",
+  "./js/catalogs.js": "./js/catalogs.js?h=cd6eeed1d11f",
   "./js/instrument-mix.js": "./js/instrument-mix.js?h=f161d764b482",
   "./js/achievements.js": "./js/achievements.js?h=30ace3d2b603",
   "./js/practice-stats.js": "./js/practice-stats.js?h=78826988206b",
@@ -306,7 +306,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=647789ea97d0",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=8a0d0f0b287a",
+  "./js/onboarding.js": "./js/onboarding.js?h=2610b829118a",
   "./js/exam-setup.js": "./js/exam-setup.js?h=04732cee27f4",
   "./js/exam.js": "./js/exam.js?h=192b529beea2",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",

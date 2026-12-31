@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Einführung: Bei der Instrumentenfrage ist nichts mehr vorausgewählt, ohne Antwort gilt „kein Instrument“. | [256](https://github.com/jbkstr/lauscher/pull/256) |
 | 31.12.2026 | Claude 1 | Einführung für Menschen ohne Musikkenntnisse: Ziele mit Zeichnungen, „Hörst du den Unterschied?“ mit Klangpaaren statt der Bausteine, Alltagsworte auf der Startseite, in allen 21 Sprachen. | [255](https://github.com/jbkstr/lauscher/pull/255) |
 | 31.12.2026 | Claude 1 | iPhone und iPad: Alle Instrumente werden nach dem ersten Besuch im Hintergrund für offline gespeichert, nicht nur Klavier, Schlagzeug und schon benutzte. | [254](https://github.com/jbkstr/lauscher/pull/254) |
 | 31.12.2026 | Claude 1 | Installationsanleitung für Firefox unter Windows führt direkt zur Taskleiste statt zu Chrome oder Edge. Zwei kleine Textfehler im Layout behoben (Profi-Tipp zu Pausentakten, „Intervalle treffen“). | [253](https://github.com/jbkstr/lauscher/pull/253) |
 | 31.12.2026 | Claude 1 | Safari und Firefox geprüft: Updates bleiben in Safari nicht mehr hängen, Klänge und Sprache sind schon nach dem ersten Besuch offline da. `browser-check.py` kann jetzt `--browser firefox`, `--browser webkit` und `--pwa`. | [252](https://github.com/jbkstr/lauscher/pull/252) |
-| 31.12.2026 | Claude 2 | Schnellerer Start: Startbildschirm geht weg, sobald die App bereit ist, kleine Lauschebär-Posen laden nach, neue Fassungen laden nur noch im Hintergrund oder beim Öffnen neu. | [251](https://github.com/jbkstr/lauscher/pull/251) |
 
 ## Gerade in Arbeit
 

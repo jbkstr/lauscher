@@ -2699,7 +2699,7 @@ function createDefaultProfile() {
     schemaVersion: PROFILE_SCHEMA_VERSION,
     name: "",
     role: PROFILE_ROLE_DEFAULT,
-    instruments: ["Klavier"],
+    instruments: [],
     focus: "allround",
     focuses: ["allround"],
     notation: "de",
