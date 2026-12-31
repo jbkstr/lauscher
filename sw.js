@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-7a37b0d85a90";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-7dbf854727af";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -218,7 +218,7 @@ const PRECACHE_KEYS = {
   "./i18n.js": "./i18n.js?h=c32044119c24",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=dd72574e01f5",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=3cd48d716a76",
-  "./knowledge.js": "./knowledge.js?h=eabf67450ec2",
+  "./knowledge.js": "./knowledge.js?h=48f21c2ccfbf",
   "./version.js": "./version.js?h=68a1f6067bdd",
   "./js/music-utils.js": "./js/music-utils.js?h=1b807407f86d",
   "./js/themes-mascot.js": "./js/themes-mascot.js?h=974a57a8a41c",
@@ -388,7 +388,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=d61d397643cd",
   "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=ae5f899a555e",
   "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=491d24d20da4",
-  "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=f7a1337fb7db",
+  "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=fe471067c8d2",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=ef50385928e0",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=637ae8194912",
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=d1b57b05a97a",

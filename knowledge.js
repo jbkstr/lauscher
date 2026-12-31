@@ -431,6 +431,12 @@ function renderVocalsReferenceHTML() {
   return resolveLocalizedKnowledgeRender("vocals");
 }
 
+/** Randmarken der Umfangslinien, in derselben Oktavschreibweise wie die Texte der Sprache */
+function getRangeScaleMarks(lang) {
+  const helmholtz = ["de", "da", "no", "sv", "pl", "cs", "fi", "hu"].includes(lang);
+  return helmholtz ? ["A₂", "c¹", "c⁵"] : ["A0", "C4", "C8"];
+}
+
 function renderInstrumentRangeBarHTML(rangeMidi, toneClass, rangeLabel) {
   if (!Array.isArray(rangeMidi) || rangeMidi.length < 2) return "";
   const minPiano = 21; // A0
@@ -442,10 +448,7 @@ function renderInstrumentRangeBarHTML(rangeMidi, toneClass, rangeLabel) {
   const widthPct = Math.max(4.5, (((hi - lo) / span) * 100)).toFixed(1);
   const c4Pct = (((60 - minPiano) / span) * 100).toFixed(1);
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const isGermanNames = lang === "de" || lang === "pl" || lang === "cs" || lang === "hu" || lang === "sv";
-  const lowMark = isGermanNames ? "A₂" : "A0";
-  const midMark = isGermanNames ? "c¹" : "C4";
-  const highMark = isGermanNames ? "c⁵" : "C8";
+  const [lowMark, midMark, highMark] = getRangeScaleMarks(lang);
   const aria = rangeLabel ? ` aria-label="${escapeHtml(rangeLabel)}"` : ' aria-hidden="true"';
 
   return `
@@ -471,10 +474,7 @@ function renderInstrumentFamilyChartHTML(items) {
   const span = maxPiano - minPiano;
   const c4Pct = (((60 - minPiano) / span) * 100).toFixed(1);
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const isGermanNames = lang === "de" || lang === "pl" || lang === "cs" || lang === "hu" || lang === "sv";
-  const lowMark = isGermanNames ? "A₂" : "A0";
-  const midMark = isGermanNames ? "c¹" : "C4";
-  const highMark = isGermanNames ? "c⁵" : "C8";
+  const [lowMark, midMark, highMark] = getRangeScaleMarks(lang);
   const heading = tr("Tonumfänge im Vergleich (Klaviatur-Maßstab)", "Pitch ranges at a glance (88-key piano scale)", {
     fr: "Étendues comparées (échelle d’un piano 88 touches)",
     es: "Comparativa de registros (escala de piano de 88 teclas)",

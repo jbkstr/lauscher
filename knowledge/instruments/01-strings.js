@@ -1068,7 +1068,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "strings", {
         ko: "A1 – A7 (악기에 따라 다름)",
         hu: "A₁ – a⁴ (építésmódtól függően)"
       }),
-      rangeMidi: variants({de: [38, 100]}),
+      rangeMidi: variants({de: [33, 105]}),
       tuning: text({
         "de": "Gamba: 6–7 Saiten mit Bünden • E-Geige: wie Violine",
         "en": "Gamba: 6–7 fretted strings • Electric Violin: same as violin",
