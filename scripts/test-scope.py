@@ -49,13 +49,13 @@ STATIC_AUDIO_PATTERNS = (
     r"audio\.js",
     r"samples/.+",
     r"js/audio-[^/]+\.js",
-    r"js/(?:playback|tuner|tuner-dsp|pitch-capture|tablature|voice-dictation|drone|metronome|session-registry|warmup|welcome-music)\.js",
+    r"js/(?:playback|tap-latency|rhythm-tap|listen-only|tuner|tuner-dsp|pitch-capture|tablature|voice-dictation|drone|metronome|session-registry|warmup|welcome-music)\.js",
     r"js/(?:closing-music|listening-pause)[^/]*\.js",
 )
 STATIC_EXERCISE_LAYOUT_PATTERNS = (
     r"css/.+\.css",
     r"index\.html",
-    r"js/(?:exercises|exercise-stage|exercise-notation|playback|notation|tutorial|tutorial-recipes|first-steps|interval-lesson|interval-help|mascot-fx|tab-input)\.js",
+    r"js/(?:exercises|exercise-stage|exercise-notation|playback|rhythm-tap|listen-only|notation|tutorial|tutorial-recipes|first-steps|interval-lesson|interval-help|mascot-fx|tab-input)\.js",
 )
 
 
