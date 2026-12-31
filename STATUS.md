@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Offen ist nur noch die kleine Sexte in „Intonation“, Stufe 4 (Hörprobe steht aus). | [265](https://github.com/jbkstr/lauscher/pull/265) |
+| 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Die kleine Sexte in „Intonation“, Stufe 4, klingt jetzt über Grundton, kleiner Terz und Oktave, damit die Schwebung hörbar ist. | [265](https://github.com/jbkstr/lauscher/pull/265) |
 | 31.12.2026 | Codex | Barrierefreiheit: Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung. | [264](https://github.com/jbkstr/lauscher/pull/264) |
 | 31.12.2026 | Gemini | CI-Prüfung und Deploy beschleunigt: paralleler Logik-Test-Runner und Projekt-Check, schnellerer Glossar-, Kontrast- und Identifier-Abgleich, schlankere Werkzeugtests sowie Wrangler-Cache in `deploy.yml`. | [263](https://github.com/jbkstr/lauscher/pull/263) |
 | 31.12.2026 | Claude 2 | Fachprüfung, Teil Übungen: Klang, Notenbild, Bewertung und Auswahl in rund 30 Punkten berichtigt, dazu neue Tests und Texte in allen 21 Sprachen. | [262](https://github.com/jbkstr/lauscher/pull/262) |

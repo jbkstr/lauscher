@@ -21770,6 +21770,27 @@ registerColocatedPhrases({
     ko: "근음 + 5도",
     hu: "Alaphang + kvint"
   },
+  "Grundton + kleine Terz": {
+    fr: "Fondamentale + 3ce min.",
+    es: "Fundamental + 3.ª menor",
+    it: "Fondamentale + 3ª min.",
+    pl: "Dźwięk podstawowy + 3m",
+    cs: "Základní tón + m. tercie",
+    uk: "Основний тон + м. 3",
+    ur: "بنیادی سُر + مائنر تھرڈ",
+    tr: "Kök ses + küçük üçlü",
+    ar: "النغمة الأساسية + الثالثة الصغيرة",
+    nl: "Grondtoon + kleine terts",
+    sv: "Grundton + liten ters",
+    da: "Grundtone + lille terts",
+    no: "Grunntone + liten ters",
+    el: "Θεμέλιος + μικρή τρίτη",
+    fi: "Perussävel + pieni terssi",
+    pt: "Fundamental + 3ª menor",
+    ja: "根音＋短3度",
+    ko: "근음 + 단3도",
+    hu: "Alaphang + kis terc"
+  },
   "{n} Cent zu hoch": {
     fr: "{n} cents trop haut",
     es: "{n} cents alto",
