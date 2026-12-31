@@ -83,6 +83,10 @@ function renderNotationKeyboard(wrap, ex, onKey = handleNotationKeyClick) {
 
   const kb = document.createElement("div");
   kb.className = "piano-keyboard";
+  // Nach einem Treffer steht sofort die nächste Note an derselben Taste bereit.
+  kb.addEventListener("keydown", e => {
+    if (e.repeat && e.key === "Enter") e.preventDefault();
+  });
   const whiteKeyEls = [];
   const blackKeyEls = [];
 

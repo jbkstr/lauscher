@@ -2783,11 +2783,11 @@ html.is-pinch-zoomed .view-container {
   /* Doppelsystem: Die mittlere Bühne entfällt im flachen Querformat ganz (sie bliebe neben dem hohen
      Klaviersystem ohnehin nur ein Streifen). Das obere Modul mit dem Notensystem nutzt die ganze linke Spalte;
      fitExerciseLayout() überspringt die Mindesthöhe der ausgeblendeten Bühne. */
-  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > .stage-wrapper {
+  #viewExercise:not(.fit-overflow):has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > .stage-wrapper {
     display: none;
   }
 
-  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard {
+  #viewExercise:not(.fit-overflow):has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard {
     grid-row: 3 / 5;
     align-self: stretch;
     display: flex;
@@ -2813,7 +2813,7 @@ html.is-pinch-zoomed .view-container {
     flex-shrink: 0;
   }
 
-  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-svg.is-grand-staff {
+  #viewExercise:not(.fit-overflow):has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-svg.is-grand-staff {
     flex: 0 1 auto;
     min-height: 0;
     max-height: 100%;
@@ -5606,6 +5606,13 @@ html.is-pinch-zoomed .view-container {
   font-weight: 800;
   line-height: 1.12;
   white-space: nowrap;
+}
+
+/* Auch längere Entfernungsangaben müssen in die drei Hall-Tasten passen. */
+#viewExercise .ss-zone-btn[data-rev-multi-depth] .ss-zone-short {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .degree-btn.ss-zone-btn .ss-zone-sub {

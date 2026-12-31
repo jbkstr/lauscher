@@ -14,7 +14,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Screen readers describe the current notes by their staff positions and printed accidentals. Key signatures, scale patterns and rhythmic groups can also be read without naming the answer.
-- Exercises at high zoom keep the feedback and answer controls accessible in a single column above the playback bar.
+- Exercises at high zoom keep feedback and answers accessible above the playback bar. On narrow screens the content stacks in a single column.
+- Larger touch targets for exercise controls, the metronome, tuner, warmups, chord tools and other tools. Holding Enter on the sight-reading keyboard no longer submits the next answer.
 - Combined exams on phones: the status bar is shorter, so the notes no longer slide under the stage on very small screens.
 - “Discover Lauscher” now uses a compass icon and matches the other buttons in About.
 - “Tricky right now” starts with the direct comparison: in the listening exercises where you can choose your answers, the first four tasks offer only the two sounds you mixed up. The other four bring back every answer of the level, with your pair still coming up more often. The first part doesn’t count toward “Mastered”.

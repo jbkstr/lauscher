@@ -40,18 +40,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5720–5887` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
 - `L5888–6479` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (6087 Zeilen)
+## `css/tools-exercise-layout.css` (6081 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–911` METRONOM-ANSICHT (#viewMetronome)
 - `L912–1077` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
 - `L1078–1687` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
-- `L1688–2460` FESTE ÜBUNGSHÖHE (vor allem mobil)
-- `L2461–2551` MELODIE IM NOTENSYSTEM
-- `L2552–3626` CHROMATISCHER TUNER (#viewTuner)
-- `L3627–4202` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4203–5329` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5330–6087` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L1688–2454` FESTE ÜBUNGSHÖHE (vor allem mobil)
+- `L2455–2545` MELODIE IM NOTENSYSTEM
+- `L2546–3620` CHROMATISCHER TUNER (#viewTuner)
+- `L3621–4196` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
+- `L4197–5323` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5324–6081` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4299 Zeilen)
 
@@ -62,20 +62,20 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2954–3220` SIGNATURE-THEME (5 MEILENSTEINE): MITTERNACHTS-JAZZ
 - `L3221–4299` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
-## `css/input-landscape-tools.css` (6832 Zeilen)
+## `css/input-landscape-tools.css` (6828 Zeilen)
 
 - `L2–395` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
 - `L396–834` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
 - `L835–958` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
 - `L959–2442` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
-- `L2443–3923` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
-- `L3924–4325` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
-- `L4326–4479` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
-- `L4480–5346` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
-- `L5347–5977` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
-- `L5978–6285` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
-- `L6286–6576` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
-- `L6577–6832` WERKZEUG: KLAVIATUR (#viewPianoGuide)
+- `L2443–3919` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
+- `L3920–4321` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
+- `L4322–4475` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+- `L4476–5342` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
+- `L5343–5973` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+- `L5974–6281` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+- `L6282–6572` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+- `L6573–6828` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
 ## `css/account-categories-hubs.css` (8148 Zeilen)
 
@@ -97,7 +97,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 ## `css/tutti-frutti.css` (167 Zeilen)
 
 
-## `css/exercise-fit-touch.css` (4961 Zeilen)
+## `css/exercise-fit-touch.css` (5084 Zeilen)
 
 - `L2–1204` ÜBUNGEN: TABLET-/WEB-STICKER, STUDIO-BAND-ÜBUNGEN & GLAS-KAPSEL
 - `L1205–1330` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
@@ -107,13 +107,13 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4552–4599` KOPFZEILE: INHALT LÄUFT WEICH AUS
 - `L4600–4658` UMSCHALTER: AUSWAHL ALS GLASPILLE
 - `L4659–4722` SUCHFELDER: GLASPILLE MIT LUPE
-- `L4723–4961` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L4723–5084` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (437 Zeilen)
 
 - `L1–437` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5675 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5676 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L687), `#viewCategory` (L1015), `#viewPaths` (L1022), `#viewPathDetail` (L1025), `#viewCategoryHelp` (L1032), `#viewExamSetup` (L1039), `#viewTools` (L1046), `#viewKnowledge` (L1195), `#viewKnowledgeDetail` (L1644), `#viewSpace` (L1651), `#viewExercise` (L1876), `#viewExamResult` (L2166), `#viewWarmup` (L2173), `#viewMetronome` (L2274), `#viewTuner` (L2409), `#viewFreeplay` (L2497), `#viewFretboard` (L2599), `#viewCircle` (L2777), `#viewCapo` (L2784), `#viewNashville` (L2791), `#viewDrone` (L2812), `#viewTranspose` (L2911), `#viewPianoGuide` (L2918)
 - **Modals:** `#exerciseTutorialBackdrop` (L2144), `#mixerBackdrop` (L3144), `#settingsBackdrop` (L3295), `#breakReminderBackdrop` (L4239), `#pathDayEndBackdrop` (L4255), `#majorMinorBreakBackdrop` (L4274), `#pathMarksBackdrop` (L4291), `#innerHearingBackdrop` (L4302), `#listeningAidBackdrop` (L4331), `#themeUnlockBackdrop` (L4366), `#homeworkShareBackdrop` (L4385), `#lessonCardBackdrop` (L4439), `#homeworkStartBackdrop` (L4456), `#settingsReceiveBackdrop` (L4484), `#whySoundBackdrop` (L4508), `#hearingComparisonBackdrop` (L4528), `#dailyRoundBackdrop` (L4569), `#explorerPinBackdrop` (L4679), `#accountSheetBackdrop` (L4719), `#profileImportBackdrop` (L5002), `#appInstallBackdrop` (L5054), `#aboutBackdrop` (L5085)
@@ -148,14 +148,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/practice-stats.js`** (312 Z.): `getPracticeStatsChoice` (L35), `savePracticeStatsChange` (L187), `renderPracticeStatsSettings` (L225), `renderWelcomeStatsStep` (L235), `renderPracticeStatsNotice` (L254), `openPracticeStatsSettings` (L275), `initPracticeStats` (L284)
 - **`js/tuner-dsp.js`** (959 Z.): `tunerNoteToMidi` (L293), `tunerMidiToFreq` (L300), `tunerFreqToMidiFloat` (L304), `tunerRmsToDb` (L308), `getTunerDspProfile` (L312), `getTunerTranspositionSemis` (L317), `getTunerRailsbackOffset` (L325)
 - **`js/state.js`** (1954 Z.): `syncColorVisionSettingsRow` (L962), `applyThemeAndAppearance` (L974), `syncLanguageControls` (L1120), `syncAutoNextControls` (L1307), `syncAnswerSoundToggleUI` (L1346), `applyPracticeProgressToSettings` (L1428), `switchMixerTab` (L1511)
-- **`js/notation.js`** (2979 Z.): `pickRandomNotationNoteItem` (L400), `buildNotationNoteGlyph` (L541), `buildNotationGrandStaffSVG` (L626), `buildNotationNoteLabelSVG` (L728), `buildNotationStaffSVG` (L738), `buildNotationMiniStaffSVG` (L883), `buildNotationKnowledgeStaffSVG` (L925)
-- **`js/notation-theory.js`** (199 Z.): `notationTheoryTitle` (L4), `notationTheoryHint` (L11), `notationTheoryPrompt` (L20), `notationTheoryLevelLabel` (L27), `notationKeyTonic` (L44), `notationKeyLabel` (L52), `buildNotationTheorySVG` (L172)
+- **`js/notation.js`** (3047 Z.): `pickRandomNotationNoteItem` (L462), `buildNotationNoteGlyph` (L603), `buildNotationGrandStaffSVG` (L688), `buildNotationNoteLabelSVG` (L790), `buildNotationStaffSVG` (L800), `buildNotationMiniStaffSVG` (L945), `buildNotationKnowledgeStaffSVG` (L987)
+- **`js/notation-theory.js`** (201 Z.): `notationTheoryTitle` (L4), `notationTheoryHint` (L11), `notationTheoryPrompt` (L20), `notationTheoryLevelLabel` (L27), `notationKeyTonic` (L44), `notationKeyLabel` (L52), `buildNotationTheorySVG` (L172)
 - **`js/modulation.js`** (105 Z.): `modulationRelationName` (L9), `modulationLevelLabel` (L15), `modulationDestination` (L23), `modulationChoice` (L29), `modulationChords` (L36), `generateModulation` (L51), `playModulationExample` (L70)
 - **`js/phrase-listening.js`** (256 Z.): `isPhraseListeningMode` (L5), `renderPhraseLevels` (L102), `generatePhraseListening` (L122), `syncPhraseHeader` (L182), `buildPhrasePanel` (L188), `playPhraseExample` (L200), `playPhraseSequence` (L220)
 - **`js/interval-help.js`** (1254 Z.): `syncIntervalHelpSettingsUI` (L69), `syncIntervalHelpChipUI` (L258), `buildIntervalAnchorMarkerSvgMarkup` (L293), `buildIntervalArcSvgMarkup` (L306), `buildIntervalMiniKeyboardSVG` (L346), `buildIntervalMiniFretboardSVG` (L522), `renderStageIntervalVisual` (L658)
 - **`js/tempo-display.js`** (124 Z.): `isTempoBpmDisplayEnabled` (L14), `getTempoStepWord` (L22), `syncTempoPopoverUI` (L59), `syncExerciseTempoUI` (L68), `syncWarmupTempoUI` (L79), `syncTempoDisplaySettingsUI` (L95), `initTempoDisplayControls` (L118)
 - **`js/notation-terms.js`** (1355 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L755)
-- **`js/navigation.js`** (3395 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L85), `openAboutHelp` (L129), `closeAboutHelp` (L142), `closeAboutWhatsNew` (L150), `closeAboutSubPane` (L158), `openTunerView` (L294)
+- **`js/navigation.js`** (3398 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L85), `openAboutHelp` (L129), `closeAboutHelp` (L142), `closeAboutWhatsNew` (L150), `closeAboutSubPane` (L158), `openTunerView` (L294)
 - **`js/home-staff.js`** (153 Z.): `observeHomeStaffWidth` (L31), `homeStaffProgress` (L45), `refreshHomeStaff` (L51), `updateHomeStaffProgress` (L55), `nextHomeStaffMotif` (L77), `homeStaffHeight` (L82), `renderHomeStaff` (L89)
 - **`js/a11y-focus.js`** (277 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L258), `initA11yFocus` (L271)
 - **`js/knowledge-ui.js`** (3955 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L500), `renderKnowledgeHub` (L525), `renderKnowledgeRefIntervals` (L622), `renderKnowledgeRefChords` (L706), `renderKnowledgeRefCadences` (L767), `renderKnowledgeRefPhysics` (L831)
@@ -172,10 +172,10 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/notation-chord-entry.js`** (110 Z.): `chordEntryTitle` (L4), `chordEntryHint` (L8), `chordEntryLevelLabel` (L13), `chordEntryPool` (L23), `chordEntryTones` (L32), `populateChordEntry` (L40), `evaluateChordEntry` (L85)
 - **`js/notation-scale-entry.js`** (397 Z.): `generateScaleEntryExercise` (L129), `evaluateScaleEntry` (L181), `buildScaleEntryStaffSVG` (L222), `renderScaleEntryStage` (L244), `playScaleEntry` (L282), `buildScaleEntryLensSvg` (L319), `playScaleEntryLens` (L329)
 - **`js/first-steps.js`** (69 Z.): `FIRST_STEP_LEVELS` (L10), `TONE_ART` (L13), `isFirstStepExercise` (L18), `getToneArtSVG` (L25), `getFirstStepChordFeel` (L30), `FIRST_STEP_TEXTS` (L34), `getFirstStepText` (L65)
-- **`js/exercises.js`** (3438 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L393), `buildMelodyRestGlyphSVG` (L451)
+- **`js/exercises.js`** (3444 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L138), `buildMelodySlotRhythmHTML` (L280), `syncMelodyHeaderAndPromptUI` (L300), `pickMelodyClef` (L397), `buildMelodyRestGlyphSVG` (L455)
 - **`js/glass-controls.js`** (203 Z.): `makeCapsuleLensMap` (L11), `initCapsuleLens` (L40), `initGlassRanges` (L78), `initGlassRangeDragging` (L98), `syncHeadFade` (L124), `initHeadFade` (L129), `initGlassSegments` (L190)
-- **`js/exercise-stage.js`** (1358 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L349), `announceForScreenReader` (L414), `announceFeedbackLines` (L491), `announceStageFeedback` (L506), `initAnswerFeedbackAnnouncer` (L526)
-- **`js/exercise-notation.js`** (1337 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `renderNotationStaffPanel` (L364), `handleNotationTileChoice` (L518)
+- **`js/exercise-stage.js`** (1371 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L356), `announceForScreenReader` (L427), `announceFeedbackLines` (L504), `announceStageFeedback` (L519), `initAnswerFeedbackAnnouncer` (L539)
+- **`js/exercise-notation.js`** (1365 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `announceNotationTask` (L373), `renderNotationStaffPanel` (L381)
 - **`js/playback.js`** (4285 Z.): `handleAnswer` (L7), `playBlockChordRevealArpeggio` (L80), `playArpeggioChordRevealBlock` (L117), `handleDefaultCorrectAnswer` (L210), `handleDefaultWrongAnswer` (L281), `handleDefaultAnswer` (L309), `playMelodicIntervalPair` (L350)
 - **`js/musical-moments.js`** (360 Z.): `getHighestMidiOfPc` (L85), `buildIntervalEchoVoicing` (L90), `buildEchoRun` (L116), `buildIntervalSuccessEcho` (L188), `pickSuccessEchoScene` (L252), `playSuccessEcho` (L298), `initSuccessEcho` (L356)
 - **`js/musical-moments-harmony.js`** (177 Z.): `toEchoChord` (L43), `continueEchoChords` (L48), `buildProgressionEcho` (L56), `addProgressionArrival` (L75), `buildCadenceSuccessEcho` (L91), `buildModulationSuccessEcho` (L116), `buildModeSuccessEcho` (L144)
@@ -233,7 +233,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/freeplay.js`** (1405 Z.): `renderFreeplayMiniStaff` (L533), `playFreeplayNotes` (L685), `playFreeplayArpeggio` (L712), `syncFreeplayKeyboardRangeUI` (L862), `renderFreeplayKeyboard` (L915), `handleFreeplayKeyDown` (L1070), `handleFreeplayKeyUp` (L1107)
 - **`js/tablature.js`** (541 Z.): `buildTabSVG` (L95), `buildTabRhythm` (L214), `buildTabSign` (L241), `buildTabGripSVG` (L299), `buildTabBendCurve` (L358), `buildTabPitch` (L369), `playTab` (L488)
 - **`js/fretboard.js`** (1940 Z.): `generateGuitarChordVoicings` (L497), `playFretboardSingleNote` (L819), `playFretboardFrets` (L828), `playFretboardScaleRun` (L899), `playFretboardScaleCompanionChord` (L922), `loadFretboardChordVoicings` (L938), `renderFretboardTuningDropdowns` (L967)
-- **`js/nashville.js`** (591 Z.): `getNashvilleState` (L92), `buildNnsChordNoteNames` (L201), `stopNashvillePlayback` (L219), `playNnsSingleToken` (L233), `renderNashvilleDiagramSVG` (L268), `buildNnsChevronSvg` (L369), `renderNashvilleView` (L373)
+- **`js/nashville.js`** (595 Z.): `getNashvilleState` (L92), `buildNnsChordNoteNames` (L201), `stopNashvillePlayback` (L219), `playNnsSingleToken` (L233), `renderNashvilleDiagramSVG` (L268), `buildNnsChevronSvg` (L373), `renderNashvilleView` (L377)
 - **`js/capo.js`** (269 Z.): `getCapoState` (L13), `bindCapoOutsideClickCloser` (L33), `closeCapoDropdowns` (L43), `renderCapoView` (L57), `bindCapoViewEvents` (L199)
 - **`js/drone.js`** (405 Z.): `applyDroneChange` (L141), `stopDroneSession` (L155), `playDroneTargetTone` (L182), `renderDroneRootGrid` (L196), `renderDroneOptionGrids` (L206), `renderDroneTargetGrid` (L228), `syncDroneView` (L245)
 - **`js/intonation.js`** (582 Z.): `buildIntonationFrequencies` (L141), `pickIntonationRandomInt` (L156), `pickIntonationChoiceKey` (L163), `generateIntonationExercise` (L175), `playIntonationCueForExercise` (L265), `playIntonationExercise` (L281), `playIntonationReference` (L318)

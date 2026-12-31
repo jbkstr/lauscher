@@ -4780,6 +4780,7 @@ input[type="range"].metro-mix-slider {
 }
 #viewExercise.fit-overflow:not(.hidden) {
   margin-bottom: 0;
+  padding-bottom: 0.75rem;
   display: flex;
   flex: none;
   height: auto;
@@ -4801,6 +4802,16 @@ input[type="range"].metro-mix-slider {
   height: auto;
   max-height: none;
   min-height: 5rem;
+}
+/* Im breiten Querformat die Anordnung bei einer falschen Antwort beibehalten.
+   Beide Spalten wachsen mit, das Pult behält seine eigene Zeile. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 540px),
+       (orientation: landscape) and (min-width: 1000px) and (max-height: 680px) {
+  #viewExercise.fit-overflow:not(.hidden) {
+    display: grid;
+    grid-template-rows: repeat(6, auto);
+    row-gap: 0;
+  }
 }
 #viewExercise.fit-overflow #stageMascotWrap {
   display: none;
@@ -4833,12 +4844,6 @@ input[type="range"].metro-mix-slider {
     height: 44px;
     margin-block: 0 !important;
   }
-  #viewExercise.compact-touch-controls #exerciseModuleCard .module-inline-controls > :is(#moduleBpmBtn, #moduleNotationKeyBtn, #answerSelectionChipBtn, #singAlongChipBtn, #intervalHelpChipBtn, #exerciseHintsChipBtn, #droneMixBtn) {
-    min-height: 36px;
-  }
-  #viewExercise:has(.tab-dict-grid:not(.hidden)) #moduleBpmBtn {
-    min-height: 36px;
-  }
   #viewExercise.compact-touch-controls #exerciseModuleCard .bar-card-clickable[role="button"] {
     min-height: 36px;
   }
@@ -4850,13 +4855,9 @@ input[type="range"].metro-mix-slider {
   #viewExercise.compact-touch-controls #btnDiagTarget {
     min-width: 44px;
   }
-  #viewExercise.compact-touch-controls #exerciseDemoBtn,
-  #viewExercise.compact-touch-controls #listenOnlyBtn,
-  #viewExercise.compact-touch-controls #tonicRefBtn,
   #viewExercise.compact-touch-controls #soundstageControlWrap .studio-bal-slider,
-  #viewExercise.compact-touch-controls #exerciseModuleCard.is-soundstage ~ .bottom-dock #whySoundRefBtn,
   #viewExercise.compact-touch-controls #soundstageControlWrap .ss-compare-btn {
-    min-height: 36px;
+    min-height: 44px;
   }
 }
 
@@ -4971,9 +4972,6 @@ input[type="range"].metro-mix-slider {
     gap: 0;
     padding-block: 0;
   }
-  #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) :is(#tonicRefBtn, #exerciseDemoBtn, #listenOnlyBtn) {
-    min-height: 32px;
-  }
   #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .tonic-ref-row {
     margin-block: 0;
   }
@@ -5003,16 +5001,84 @@ input[type="range"].metro-mix-slider {
     padding-block: 1px;
   }
 }
-@media (pointer: coarse) and (orientation: portrait) and (min-height: 600px) {
-  #viewExercise.compact-touch-controls #tonicRefBtn {
-    min-height: 44px;
-  }
-}
 @media (pointer: coarse) {
   #viewExercise.fit-3.fit-4:has(.tab-dict-grid:not(.hidden)) > #exerciseModuleCard {
     padding-block: 2px;
   }
   #viewExercise.fit-3.fit-4:has(.tab-dict-grid:not(.hidden)) > #exerciseModuleCard .module-header {
     margin-bottom: 1px;
+  }
+}
+
+/* Wo Zeilen aneinanderstoßen oder scrollen, kann ein ::before das Ziel
+   nicht verlässlich erweitern. Der Platz gehört der tatsächlichen Taste. */
+@media (pointer: coarse) {
+  :is(#viewFretboard, #viewPianoGuide, #viewDrone, #viewFreeplay, #viewCircle,
+      #viewMetronome, #viewCapo, #viewNashville, #viewTuner)
+    :is(.fb-quality-btn, .fb-root-btn, .fb-voicing-pill, .fb-scale-pos-btn, .freeplay-note-pill,
+        .fb-mode-tabs .knowledge-tab-btn, .freeplay-inst-chip, .k-filter-pill, .drone-target-btn,
+        .nns-mode-btn, .nns-cell-btn, .nns-row-key-btn, .cof-step-btn, .tuner-ctx-btn,
+        .tuner-view-btn, .tuner-mode-btn, .metro-step-btn, .metro-mini-btn, .metro-profile-icon-btn,
+        .metro-profile-input, .metro-sub-btn, .metro-sound-chip, .metro-chip) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  :is(#viewFretboard, #viewPianoGuide, #viewDrone) .fb-root-grid {
+    /* Höchstens sechs Grundtöne pro Zeile, mit fünf Lücken à 0.34rem. */
+    grid-template-columns: repeat(auto-fit, minmax(max(44px, (100% - 1.7rem) / 6), 1fr));
+  }
+  #viewMetronome .metro-subdiv-pills {
+    flex-wrap: wrap;
+  }
+  /* 80 Einheiten im 456 breiten Diagramm ergeben bei 252 px mindestens 44 px. */
+  .nns-diagram-wrap {
+    overflow-x: auto;
+  }
+  .nns-diagram-svg {
+    min-width: 252px;
+  }
+  :is(#viewMetronome, #viewDrone) input[type="range"] {
+    height: 44px;
+    margin-block: 0 !important;
+  }
+  #viewTuner .tuner-display-bar {
+    flex-shrink: 0;
+  }
+  #viewTuner .tuner-main-card {
+    min-height: 276px;
+  }
+  #viewNashville .nns-matrix-scroll {
+    flex-shrink: 0;
+    padding-bottom: 1rem;
+  }
+  #viewWarmup {
+    overflow: hidden auto;
+  }
+  #viewWarmup > .warmup-bottom-dock:has(#warmupManualBar:not(.hidden)) {
+    min-height: 82px;
+    overflow: visible;
+  }
+  #viewCircle .cof-detail-panel .btn-tool,
+  #viewCircle .cof-top-controls .k-filter-pill,
+  #viewWarmup .warmup-phase-pill,
+  #viewWarmup .warmup-manual-row .tonic-btn,
+  #viewWarmup .warmup-breath-legend-chip,
+  #viewWarmup > .warmup-header-card .module-chip-btn,
+  #viewExercise #exerciseModuleCard .module-inline-controls > .module-chip-btn,
+  #viewExercise .bottom-dock :is(.input-header-actions > button, .tonic-btn, .midi-pad-conn, .midi-pad-btn),
+  #viewExercise #feedbackContainer :is(#btnDiagChosen, #btnDiagTarget, .btn-tool),
+  #viewExercise:is(.fit-2, .fit-3) #degreeButtonsGrid .degree-btn {
+    min-height: 44px;
+  }
+  /* Die echten 44 px brauchen keine aus der Zeile ragende Erweiterung. */
+  #viewExercise .bottom-dock :is(.input-header-actions > button, .tonic-btn, .midi-pad-conn)::before {
+    content: none;
+  }
+  #viewExercise .bottom-dock .input-header-actions > button,
+  #viewExercise #feedbackContainer :is(.feedback-pair-btn, .btn-tool) {
+    min-width: 44px;
+  }
+  #openAboutBtn {
+    min-width: 44px;
   }
 }

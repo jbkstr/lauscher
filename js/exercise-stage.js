@@ -314,7 +314,6 @@ function fitExerciseLayout(reset = true) {
 
     if (!fits()) {
       view.classList.add("fit-overflow");
-      if (isLandscape) syncExerciseLandscapeDock(view);
       if (viewport) viewport.scrollTop = scrollTop;
     }
     view.dataset.fitLevel = String(level);

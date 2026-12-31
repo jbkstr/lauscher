@@ -214,6 +214,13 @@
     const viewport = view.parentElement;
     if (reflow) {
       if (stageHidden) problems.push("Rückmeldung bei Zoom ausgeblendet");
+      const moduleRect = card?.getBoundingClientRect();
+      const stageRect = stageWrap?.getBoundingClientRect();
+      if (moduleRect?.height && stageRect?.height && moduleRect.right > stageRect.left + 1 &&
+          moduleRect.left < stageRect.right - 1 && moduleRect.bottom > stageRect.top + 1 &&
+          moduleRect.top < stageRect.bottom - 1) {
+        problems.push("Aufgabe und Rückmeldung überlappen bei Zoom");
+      }
       if (w.getComputedStyle(viewport).overflowY !== "auto" || viewport.clientHeight < 44) {
         problems.push("Übung bei Zoom nicht scrollbar");
       }

@@ -448,7 +448,14 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
   targetGrid.innerHTML = "";
   targetGrid.appendChild(panel);
   if (ex.isNotationEntry) bindNotationEntryStaff(ex, panel);
-  else announceNotationTask(ex, targetGrid);
+  else {
+    announceNotationTask(ex, targetGrid);
+    // Nach dem Antippen der Klaviatur die neue Note wieder ins Blickfeld
+    // holen. Bei Tastaturbedienung hat der sichtbare Fokus Vorrang.
+    if (didShift && panel.closest?.(".fit-overflow") && !document.activeElement?.matches?.(":focus-visible")) {
+      panel.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
 }
 
 function advanceNotationPhraseKeyIfNeeded(ex) {

@@ -17,7 +17,7 @@
 
 ## Gerade in Arbeit
 
-- **Barrierefreiheit** (`codex/barrierefreiheit-uebungen`): Zoomlayout mit sichtbarer Rückmeldung und eigener Fläche für die Transportleiste. Notenansagen in 21 Sprachen ergänzt. Offen sind größere Tippflächen und die abschließenden Prüfungen. Native Schriftgröße zurückgestellt.
+- **Barrierefreiheit** (`codex/barrierefreiheit-uebungen`): Zoomlayout mit sichtbarer Rückmeldung und eigener Fläche für die Transportleiste. Notenansagen in 21 Sprachen und größere Tippflächen ergänzt. Offen ist die Geräteprüfung.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
@@ -60,7 +60,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 
-- [ ] Notenlesen mit Bildschirmleser, Übungen bei 400 % Zoom, Schriftgröße in den Apps, vollständige Durchsicht aller Ansichten mit VoiceOver und TalkBack (Stichproben am 29.12.2026 bestanden)
+- [ ] Notenansagen und Wechsel zur nächsten Aufgabe mit VoiceOver und TalkBack am Gerät prüfen, vollständige Durchsicht aller Ansichten noch offen. Schriftgröße in den nativen Apps zurückgestellt.
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 

@@ -5622,7 +5622,8 @@
   font-weight: 700;
   color: var(--raccoon-mid);
   line-height: 1.15;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   max-width: 100%;
 }
 
@@ -5712,6 +5713,9 @@
 
 .nns-capo-stat-lbl {
   display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  hyphens: auto;
   align-items: center;
   justify-content: center;
   gap: 3px;

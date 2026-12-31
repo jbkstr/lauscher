@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-cb63f800f1d0";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-111ae3592645";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -195,14 +195,14 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=3b968b1f4e10",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=8e904a2dcee9",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=bed865740e9c",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=ab757330fdef",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=e059f0c037bd",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=a818d3e93cbb",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=52f1e630b8ba",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=d2655c0c0a44",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=d9e5787afe22",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=d2305e60a79d",
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=0d469413d474",
@@ -252,10 +252,10 @@ const PRECACHE_KEYS = {
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=4ba2e87ca394",
   "./js/notation-scale-entry.js": "./js/notation-scale-entry.js?h=83c6a16f4162",
   "./js/first-steps.js": "./js/first-steps.js?h=b8883c74a30a",
-  "./js/exercises.js": "./js/exercises.js?h=c3f870f48136",
+  "./js/exercises.js": "./js/exercises.js?h=e1423d63d44b",
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
-  "./js/exercise-stage.js": "./js/exercise-stage.js?h=257fe2538295",
-  "./js/exercise-notation.js": "./js/exercise-notation.js?h=2eb0bdd36624",
+  "./js/exercise-stage.js": "./js/exercise-stage.js?h=7e1d49076b0f",
+  "./js/exercise-notation.js": "./js/exercise-notation.js?h=0d18949e7967",
   "./js/playback.js": "./js/playback.js?h=afd23778257f",
   "./js/musical-moments.js": "./js/musical-moments.js?h=6d5f32d63506",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
@@ -421,7 +421,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/metronome.js": "./js/metronome.js?h=ecda9864c672&v=2",
   "./js/tuner.js": "./js/tuner.js?h=af2eb4dacee2&v=2",
   "./js/freeplay.js": "./js/freeplay.js?h=a3faa923a41d&v=2",
-  "./js/nashville.js": "./js/nashville.js?h=cac05331b418&v=2",
+  "./js/nashville.js": "./js/nashville.js?h=58f94c98fa86&v=2",
   "./js/capo.js": "./js/capo.js?h=bac24eda82df&v=2",
   "./js/drone.js": "./js/drone.js?h=b30a016f307a&v=2",
   "./js/transpose.js": "./js/transpose.js?h=399e47c0fbdf&v=2",
