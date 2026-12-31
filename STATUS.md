@@ -18,7 +18,7 @@
 
 ## Gerade in Arbeit
 
-- **„Die Bausteine der Musik“ in der Einführung** (Claude 1, Zweig `claude/project-thread-mj430o`): weniger Text, je Karte zwei Klänge zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul). Entwurf mit Deutsch und Englisch ist fertig. Es fehlen die Rückmeldung zum Entwurf und die 19 übrigen Sprachen.
+- **Kürzere Einsteiger-Tour in der Einführung** (Claude 1, Zweig `claude/project-thread-mj430o`): „Die Bausteine der Musik“ mit je zwei Klängen zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul), erste Übung zum Antippen, drei kurze Tipps. Entwurf mit Deutsch und Englisch ist fertig. Es fehlen die Rückmeldung zum Entwurf und die 19 übrigen Sprachen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

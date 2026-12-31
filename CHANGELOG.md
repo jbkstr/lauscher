@@ -9,7 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.
 
 **Improved**
-- “The Building Blocks of Music” in the welcome tour is now something you hear instead of read: four short cards, each with two sounds to compare, such as step and leap or major and minor. In the last pair, a plain scale turns into a familiar song.
+- “The Building Blocks of Music” in the welcome tour is now something you hear instead of read: four short cards, each with two sounds to compare, such as step and leap or major and minor. In the last pair, a plain scale turns into a familiar song. The other two pages are shorter as well: pick your first exercise with one tap, then read three brief tips.
 
 ## 0.69.0-beta (Build 88) – 2026-12-30
 

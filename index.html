@@ -392,7 +392,7 @@
         <p id="welcomeBeginner1Sub" class="welcome-step-sub" data-i18n="welcome.blocksSub">Tippe an und hör den Unterschied.</p>
 
         <!-- Klänge der Knöpfe: js/welcome-blocks.js -->
-        <div class="welcome-sound-cards">
+        <div class="welcome-tour-cards">
           <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockIntervalsTitle" aria-describedby="welcomeBlockIntervalsDesc">
             <strong id="welcomeBlockIntervalsTitle" data-i18n="welcome.blockIntervalsTitle">Intervalle</strong>
             <p id="welcomeBlockIntervalsDesc" data-i18n="welcome.blockIntervalsDesc">Der Abstand zwischen zwei Tönen.</p>
@@ -434,27 +434,18 @@
         <button type="button" id="welcomeSkipTourBtn" class="welcome-legal-link welcome-skip-tour-btn" data-i18n="welcome.skipTourBtn">Tour überspringen</button>
       </div>
 
-      <!-- Optionaler Einsteiger-Step 2: Sinnvolle Übungen für den Anfang -->
+      <!-- Optionaler Einsteiger-Step 2: erste Übung wählen -->
       <div id="welcomeStepBeginner2" class="welcome-step hidden">
         <span class="k-card-tag tag-peach welcome-beginner-step-pill" data-i18n="welcome.begStep2Tag">Einsteiger-Tour • 2 / 3</span>
-        <h2 id="welcomeBeginner2Title" class="welcome-step-title" data-i18n="welcome.begStep2Title">Was ist am Anfang sinnvoll zu üben?</h2>
-        <p id="welcomeBeginner2Sub" class="welcome-step-sub" data-i18n="welcome.begStep2Sub">Du musst nicht alles auf einmal ausprobieren. Mit diesen 3 Schritten gelingt der Einstieg ganz entspannt:</p>
+        <h2 id="welcomeBeginner2Title" class="welcome-step-title" data-i18n="welcome.tour2Title">Womit fängst du an?</h2>
+        <p id="welcomeBeginner2Sub" class="welcome-step-sub" data-i18n="welcome.tour2Sub">Such dir eine Übung für den Anfang aus.</p>
 
-        <div class="welcome-panel welcome-beginner-panel">
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTip1Title">1. Intervalle (Stufe 1) &amp; „Nur hören“</strong>
-            <p data-i18n="welcome.begTip1Desc">Starte mit „Intervalle • Stufe 1 (Einsteiger)“. Dort gibt es nur wenige, gut unterscheidbare Tonabstände. Tipp: Schalte ruhig zuerst „Nur hören“ über den Antworten ein, um den Klängen ohne Abfrage-Druck zu lauschen.</p>
-          </div>
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTip2Title">2. Akkorde (Dur vs. Moll) &amp; Rhythmus-Puls</strong>
-            <p data-i18n="welcome.begTip2Desc">Im Einstieg „Dur oder Moll“ bei den Akkorden zählt nur dein Bauchgefühl: Klingt es eher hell (Dur) oder weich und nachdenklich (Moll)? Vielen fällt genau das am Anfang schwer. Achte dann auf den Schritt vom ersten zum mittleren Ton. Bei Moll ist er kleiner. Unter „Rhythmus“ kannst du außerdem einfache Takte auf dem Tap-Pad nachklopfen.</p>
-          </div>
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTip3Title">3. Kurze Melodien (Do – Fa) &amp; „Wissen“</strong>
-            <p data-i18n="welcome.begTip3Desc">Unter „Melodien“ baust du auf „Stufe 1: Do – Fa“ kleine Tonfolgen aus nur 4 Tönen nach. Und wann immer dir ein Begriff neu ist, tippe unten in der Leiste auf das Buch-Symbol („Wissen“) – dort ist alles mit Klangbeispielen zum Antippen erklärt.</p>
-          </div>
-          <button type="button" id="welcomeApplyBeginnerSetupBtn" class="btn-tool welcome-beginner-preset-btn" data-i18n="welcome.begApplyPresetBtn">Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen</button>
+        <div class="welcome-tour-cards is-three" role="group" aria-labelledby="welcomeBeginner2Title">
+          <button type="button" class="welcome-choice-card welcome-path-card" data-welcome-first-exercise="intervals" aria-pressed="false"><span class="welcome-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="7" cy="16.5" r="3"/><circle cx="17" cy="7.5" r="3"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourIntervalsTitle">Intervalle</strong><span data-i18n="welcome.tourIntervalsDesc">Nah beieinander oder weit entfernt?</span></span></button>
+          <button type="button" class="welcome-choice-card welcome-path-card" data-welcome-first-exercise="chords" aria-pressed="false"><span class="welcome-path-icon tile-peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="19" r="2.6"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourChordsTitle">Dur oder Moll</strong><span data-i18n="welcome.tourChordsDesc">Klingt der Akkord hell oder weich?</span></span></button>
+          <button type="button" class="welcome-choice-card welcome-path-card" data-welcome-first-exercise="melody" aria-pressed="false"><span class="welcome-path-icon tile-lilac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourMelodyTitle">Kurze Melodien</strong><span data-i18n="welcome.tourMelodyDesc">Baue kleine Tonfolgen nach Gehör nach.</span></span></button>
         </div>
+        <p class="welcome-tour-hint" data-i18n="welcome.tourKnowledgeHint">Neue Wörter erklärt dir „Wissen“ unten in der Leiste.</p>
 
         <div class="welcome-nav-row">
           <button type="button" id="welcomeBeginner2BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
@@ -465,23 +456,14 @@
       <!-- Optionaler Einsteiger-Step 3: Ermutigung & Dranbleiben -->
       <div id="welcomeStepBeginner3" class="welcome-step hidden">
         <span class="k-card-tag tag-lilac welcome-beginner-step-pill" data-i18n="welcome.begStep3Tag">Einsteiger-Tour • 3 / 3</span>
-        <h2 id="welcomeBeginner3Title" class="welcome-step-title" data-i18n="welcome.begStep3Title">Lass dich am Anfang nicht erschlagen!</h2>
-        <p id="welcomeBeginner3Sub" class="welcome-step-sub" data-i18n="welcome.begStep3Sub">Ein ehrlicher Hinweis, bevor du loslegst:</p>
+        <h2 id="welcomeBeginner3Title" class="welcome-step-title" data-i18n="welcome.tour3Title">Bleib entspannt dran</h2>
+        <p id="welcomeBeginner3Sub" class="welcome-step-sub" data-i18n="welcome.tour3Sub">Drei Dinge, die am Anfang helfen.</p>
 
-        <div class="welcome-panel welcome-beginner-panel">
-          <div class="welcome-beginner-card welcome-beginner-encourage-card">
-            <strong data-i18n="welcome.begEncourage1Title">Es ist völlig normal, sich anfangs überwältigt zu fühlen</strong>
-            <p data-i18n="welcome.begEncourage1Desc">Begriffe wie „Quinte“, „Kadenz“, „Solfège“ oder „Notenschlüssel“ wirken am Anfang oft wie eine riesige Flut an Informationen. Wenn du dich davon erst einmal erschlagen fühlst oder oft danebenliegst, ist das vollkommen normal – und bedeutet niemals, dass du „unmusikalisch“ bist!</p>
-          </div>
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begEncourage2Title">Das Geheimnis ist einfach, entspannt am Ball zu bleiben</strong>
-            <p data-i18n="welcome.begEncourage2Desc">Musikalisches Gehör wächst wie eine Sprache durch kleine, regelmäßige Gewohnheiten. Gut sind 5 bis 10 ruhige Minuten an mehreren Tagen pro Woche. In Lauscher gibt es keinen Punktedruck: Jeder falsche Tipp ist einfach ein kostenloser Vergleich für dein Ohr.</p>
-          </div>
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begEncourage3Title">Nimm dir Zeit &amp; nutze alle Hörhilfen</strong>
-            <p data-i18n="welcome.begEncourage3Desc">Hör dir den „Ausgangston“ jederzeit noch einmal an und vergleiche nach einem falschen Tipp deine Wahl mit der Lösung. Mach eine Pause, sobald dein Kopf voll ist, und bleib einfach neugierig dran – schon nach kurzer Zeit wirst du staunen, was dein Ohr plötzlich wie von selbst erkennt!</p>
-          </div>
-        </div>
+        <ul class="welcome-tour-cards is-three">
+          <li class="welcome-tour-note"><span class="welcome-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.2 4.2 0 0 0 7 0"/><path d="M9 9.6h.01M15 9.6h.01"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourMistakesTitle">Fehler gehören dazu</strong><span data-i18n="welcome.tourMistakesDesc">Danebenliegen heißt nicht, dass du unmusikalisch bist.</span></span></li>
+          <li class="welcome-tour-note"><span class="welcome-path-icon tile-peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourShortTitle">Lieber kurz und oft</strong><span data-i18n="welcome.tourShortDesc">Gut sind 5 bis 10 Minuten an mehreren Tagen pro Woche.</span></span></li>
+          <li class="welcome-tour-note"><span class="welcome-path-icon tile-lilac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourRepeatTitle">Hör, so oft du willst</strong><span data-i18n="welcome.tourRepeatDesc">In den Übungen kannst du jeden Klang wiederholen.</span></span></li>
+        </ul>
 
         <div class="welcome-nav-row">
           <button type="button" id="welcomeBeginner3BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
