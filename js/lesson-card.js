@@ -16,7 +16,7 @@ let _shownLessonCard = null;    // Karte im Rückblick, solange sie dort steht
 let _replacedLessonCard = null; // Karte, die beim Merken ersetzt wurde (für „Rückgängig“)
 
 // ---------- Mitschreiben während der Hausaufgabe ----------
-/** Erste Antwort auf eine Aufgabe. Aufruf nur aus noteSessionReviewAnswer und noteNotationReviewAnswer (js/generators.js). */
+/** Erste Antwort auf eine Aufgabe. Aufruf nur aus noteSessionReviewAnswer und noteNotationReviewAnswer (js/review-memory.js). */
 function noteLessonAnswer(scope, key, isCorrect, chosenKey = null) {
   const r = state?.practiceMix;
   if (!r?.active || !r.homework || !scope || key == null) return;

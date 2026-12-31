@@ -3,7 +3,7 @@
  * nennt die Bühne sie kurz beim Namen. Es öffnet sich kein Fenster, die nächste Aufgabe folgt danach von selbst. Wer etwas
  * zuvor Verwechseltes erkennt, liest in der dritten Zeile „Vorhin verwechselt, jetzt erkannt“.
  * Reine Rückmeldung ohne Speicherung. Die Anlässe melden recordPracticeNodeResult (js/categories.js) und
- * noteSessionReviewAnswer (js/generators.js).
+ * noteSessionReviewAnswer (js/review-memory.js).
  */
 "use strict";
 

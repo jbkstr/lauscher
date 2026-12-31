@@ -6,7 +6,7 @@
  * Läuft in der Einführungskarte (#exerciseTutorialCard) als Phase "lesson" von js/tutorial.js, je Schritt aus INTERVAL_LESSON_STEPS:
  * - "compare": die Klänge des Schritts vom selben Ausgangston anhören
  * - "task": einen davon verdeckt hören und selbst wählen. Der Ausgangston bleibt am Anfang bei C und wechselt erst,
- *   wenn er es auch in der Übung tut (getMelodicRootStage, js/generators.js). Dann ab der zweiten Aufgabe zu Terz und Quinte.
+ *   wenn er es auch in der Übung tut (getMelodicRootStage, js/root-choice.js). Dann ab der zweiten Aufgabe zu Terz und Quinte.
  * - "answered": Lösung, nach einem Fehler beide Klänge zum Vergleichen
  * Danach folgen wie bisher zwei normale Aufgaben mit Tipps. Die Lektion rührt state.currentExercise nicht an, deshalb zählt
  * hier nichts mit: weder Übungsstand noch Serie, Schwächen-Gewichte, Tagesrunde oder Lernpfad.

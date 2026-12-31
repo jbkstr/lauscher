@@ -43,11 +43,11 @@ const SUITES = {
   },
   "generators": {
     title: "Übungs-Generatoren (Fuzzing über alle Modi & Stufen)",
-    files: ["js/generators.js", "js/catalogs.js", "js/intonation.js", "js/soundstage.js", "js/notation-terms.js"]
+    files: ["js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/catalogs.js", "js/intonation.js", "js/soundstage.js", "js/notation-terms.js"]
   },
   "review": {
     title: "Sitzungs-Gedächtnis, Schwächen-Gewichte & Verwechslungen",
-    files: ["js/generators.js", "js/practice-insights.js", "js/stage-moments.js"]
+    files: ["js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/practice-insights.js", "js/stage-moments.js"]
   },
   "progress": {
     title: "Übungstage, Stufen-Stand, Auffrischen, Wochenziel & Schnellstart",
@@ -75,7 +75,7 @@ const SUITES = {
   },
   "answer-selection": {
     title: "Eigene Antwort-Auswahl (Übungen, gleich häufige Fragen, Grenzen, Wertung, Fenster)",
-    files: ["js/answer-selection.js", "js/generators.js", "js/phrase-listening.js", "js/jazz-voicings.js", "js/intonation.js", "js/exercise-stage.js", "js/knowledge-bridge.js", "js/navigation.js"]
+    files: ["js/answer-selection.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/phrase-listening.js", "js/jazz-voicings.js", "js/intonation.js", "js/exercise-stage.js", "js/knowledge-bridge.js", "js/navigation.js"]
   },
   "inner-hearing": {
     title: "Stell dir die Quinte vor (Aufgabenplan, Ablauf, Klang, Abbruch, getrennte Wertung)",
@@ -99,7 +99,7 @@ const SUITES = {
   },
   "phrase-listening": {
     title: "Fehlerhören und musikalische Merkmale",
-    files: ["js/modulation.js", "js/phrase-listening.js", "js/generators.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/categories.js"]
+    files: ["js/modulation.js", "js/phrase-listening.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/categories.js"]
   },
   "rhythm": {
     title: "Rhythmus-Auswertung",
@@ -159,15 +159,15 @@ const SUITES = {
   },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
-    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js", "js/why-sound.js"]
+    files: ["js/notation.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js", "js/why-sound.js"]
   },
   "note-names": {
     title: "Tonnamen: richtiger Stammton in Intervallen, Akkorden, Leitern, Melodien, Werkzeugen und Rückschau",
-    files: ["js/music-utils.js", "js/generators.js", "js/midi-play.js", "js/freeplay.js", "js/fretboard.js", "js/piano-guide.js", "js/exercises.js", "js/exam.js", "js/interval-help.js"]
+    files: ["js/music-utils.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/midi-play.js", "js/freeplay.js", "js/fretboard.js", "js/piano-guide.js", "js/exercises.js", "js/exam.js", "js/interval-help.js"]
   },
   "cadence": {
     title: "Kadenzen: Schlussarten, Umkehrungen & Funktionssymbole",
-    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
+    files: ["js/notation.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/exercises.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
   },
   "exam": {
     title: "Prüfungsmodus",
@@ -403,7 +403,7 @@ const SUITES = {
   },
   "root-choice": {
     title: "Auswahl von Grundton, Tonart und Umfang am Badge",
-    files: ["js/generators.js"]
+    files: ["js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js"]
   },
   "saved-data": {
     title: "Feste Vergleichsliste: IDs, Fortschritts-Schlüssel, geteilte Links, alte Profile",
