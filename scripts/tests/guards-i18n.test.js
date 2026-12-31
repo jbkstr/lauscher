@@ -562,6 +562,17 @@ module.exports = (t) => {
         const missing = chars.filter(char => !covered.has(char.codePointAt(0)));
         assert.deepStrictEqual(missing, [], `${family}-${style}: Zeichen fehlen, scripts/${script} neu ausführen`);
       }
+      // Die Sprachliste beim ersten Start zeigt Name und Motto. Fehlt dort ein Zeichen, lädt jeder die ganze Schrift.
+      const cfg = getLex("APP_LANGUAGES")[lang];
+      const picker = [...new Set(cfg.nativeName + cfg.tagline)].filter(char => ranges.some(([from, to]) => char.codePointAt(0) >= from && char.codePointAt(0) <= to));
+      for (const style of styles) {
+        const nameRanges = [...css.matchAll(new RegExp(`${family}-Name-${style}\\.woff2[^}]*?unicode-range:\\s*([^;]+);`, "g"))].map(m => m[1].split(",")
+          .map(r => r.trim().slice(2).split("-").map(hex => parseInt(hex, 16))).flatMap(([from, to = from]) => Array.from({ length: to - from + 1 }, (_, i) => from + i)));
+        const covered = readWoff2Codepoints(fs.readFileSync(path.join(ROOT, `css/fonts/${family}/${family}-Name-${style}.woff2`)));
+        assert.ok(nameRanges.length > 0);
+        assert.deepStrictEqual(picker.filter(char => !covered.has(char.codePointAt(0)) || nameRanges.some(cps => !cps.includes(char.codePointAt(0)))), [],
+          `${family}-Name-${style}: PICKER_TEXT in scripts/${script} und unicode-range anpassen`);
+      }
     });
   }
 

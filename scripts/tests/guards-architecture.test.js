@@ -436,6 +436,17 @@ module.exports = (t) => {
     assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
   });
 
+  t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {
+    const html = read("index.html").replace(/<!--[\s\S]*?-->/g, "");
+    // Ein festes <meta> mit CSP schaltet Chromes Vorausladen ab: Alle Skripte laden dann einzeln nacheinander
+    assert.ok(!/<meta[^>]*Content-Security-Policy/i.test(html), "CSP nicht als <meta> ins HTML schreiben");
+    const first = html.slice(0, html.indexOf("</script>"));
+    assert.ok(!/<link\b/.test(first) && (first.match(/<script/g) || []).length === 1, "CSP muss vor allem anderen stehen");
+    assert.match(first, /httpEquiv = "Content-Security-Policy"/);
+    assert.match(first, /content = "default-src 'self'; script-src 'self' 'unsafe-inline'; [^"]*connect-src 'self'; [^"]*object-src 'none'; base-uri 'self'; form-action 'self'"/);
+    assert.match(first, /document\.head\.appendChild\(csp\)/);
+  });
+
   t.test("Entwurfs-Hinweis der Rechtstexte gilt je Dokument", { tier: "fast" }, () => {
     const drafts = getLex("LAUSCHER_LEGAL_DRAFT");
     for (const kind of ["imprint", "privacy", "terms"]) {

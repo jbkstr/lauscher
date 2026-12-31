@@ -136,7 +136,8 @@
 /* Japanische Zeichen für Lauscher Sans (aus Zen Maru Gothic, SIL OFL 1.1, fonts/LauscherSansJP/OFL.txt, gebaut mit
    scripts/build-japanese-font.py). Lädt nur bei japanischem Text. Gewichtsbereiche wie oben. Japanisch kennt keine
    Kursive, deshalb stehen dieselben Dateien auch für kursiven Text, sonst stellt der Browser die Zeichen schräg.
-   Die Name-Dateien enthalten nur 日本語 für die Sprachauswahl und müssen zuletzt stehen, damit sie Vorrang haben. */
+   Die Name-Dateien enthalten nur Name und Motto (日本語 …) für die Sprachliste beim ersten Start und müssen zuletzt
+   stehen, damit sie Vorrang haben. */
 @font-face {
   font-family: "Lauscher Sans";
   src: url("fonts/LauscherSansJP/LauscherSansJP-Medium.woff2") format("woff2");
@@ -207,7 +208,7 @@
   font-weight: 100 499;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -215,7 +216,7 @@
   font-weight: 500 649;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -223,7 +224,7 @@
   font-weight: 650 749;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -231,7 +232,7 @@
   font-weight: 750 1000;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -239,7 +240,7 @@
   font-weight: 100 499;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -247,7 +248,7 @@
   font-weight: 500 649;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -255,7 +256,7 @@
   font-weight: 650 749;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -263,7 +264,7 @@
   font-weight: 750 1000;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+65E5, U+672C, U+8A9E;
+  unicode-range: U+3001-3002, U+3046, U+3057, U+3059, U+305B, U+3066, U+307E, U+3082, U+3092, U+5C11, U+65E5, U+672C, U+8033, U+8A9E;
 }
 
 /* Koreanische Zeichen für Lauscher Sans (aus NanumSquareRound, SIL OFL 1.1, fonts/LauscherSansKR/OFL.txt, gebaut mit
@@ -339,7 +340,7 @@
   font-weight: 100 499;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -347,7 +348,7 @@
   font-weight: 500 649;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -355,7 +356,7 @@
   font-weight: 650 749;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -363,7 +364,7 @@
   font-weight: 750 1000;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -371,7 +372,7 @@
   font-weight: 100 499;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -379,7 +380,7 @@
   font-weight: 500 649;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -387,7 +388,7 @@
   font-weight: 650 749;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -395,7 +396,7 @@
   font-weight: 750 1000;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+D55C, U+AD6D, U+C5B4;
+  unicode-range: U+AD6D, U+ADC0, U+AE08, U+AE30, U+B354, U+B4E4, U+C5B4, U+C5EC, U+C694, U+C6B8, U+C870, U+D55C;
 }
 
 /* =====================================================

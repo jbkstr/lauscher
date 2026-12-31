@@ -412,7 +412,7 @@ function startMascotAmbientRotation() {
 // Großer, freigestellter Lauschebär wie im Startbildschirm: lauschende Posen in 576 px aus
 // samples/mascot-splash-bundle.js (lädt früh, ist also schon beim Erststart scharf), mit Notenfaden ins Ohr (js/mascot-fx.js).
 // Genutzt von der ersten Seite des Willkommens-Assistenten (#welcomeLangMascot); den Startbildschirm selbst
-// füllt das Inline-Skript in index.html, bevor dieses Skript lädt. Die Pose bleibt je Look fest, damit sie
+// und beim ersten Start auch die erste Seite füllt das Inline-Skript in index.html, bevor dieses Skript lädt. Die Pose bleibt je Look fest, damit sie
 // beim Zurückblättern nicht wechselt. Ohne Datei springt eine kleine lauschende Pose ein (.is-lowres).
 const _splashMascotPoseIndex = {};
 
@@ -423,7 +423,8 @@ function getSplashMascotPose() {
   const pool = Array.isArray(bundle[look]) ? bundle[look].filter(p => p && p.src) : [];
   if (pool.length === 0) return null;
   if (!Number.isInteger(_splashMascotPoseIndex[look]) || !pool[_splashMascotPoseIndex[look]]) {
-    _splashMascotPoseIndex[look] = Math.floor(Math.random() * pool.length);
+    const shown = Number.parseInt(document.getElementById("welcomeLangMascot")?.dataset?.pose, 10);
+    _splashMascotPoseIndex[look] = pool[shown] ? shown : Math.floor(Math.random() * pool.length);
   }
   return pool[_splashMascotPoseIndex[look]];
 }

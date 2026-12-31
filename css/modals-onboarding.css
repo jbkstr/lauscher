@@ -1951,6 +1951,16 @@
   flex-shrink: 0;
 }
 
+/* Gewählt, bevor die App fertig geladen ist */
+.welcome-lang-btn.is-waiting .welcome-lang-arrow {
+  animation: welcomeLangWaiting 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes welcomeLangWaiting {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
 .welcome-greet-title {
   margin: 0 0 0.55rem;
   font-size: 1.38rem;
@@ -2049,6 +2059,7 @@
     transition-duration: 0.16s !important;
   }
   .welcome-lang-btn,
+  .welcome-lang-btn.is-waiting .welcome-lang-arrow,
   .welcome-step-greet,
   #viewHome.home-welcome-enter {
     animation: none !important;
