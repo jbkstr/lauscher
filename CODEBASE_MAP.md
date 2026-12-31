@@ -15,11 +15,11 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1368–1822` GEMEINSAME FORMULARFELDER & AUSWAHLLISTEN
 - `L1823–1894` GEMEINSAME FILTER-PILLEN & TAGS
 
-## `css/exercise-stage.css` (2012 Zeilen)
+## `css/exercise-stage.css` (2021 Zeilen)
 
-- `L2–1202` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
-- `L1203–1959` SOLFÈGE KLAVIATUR (H bis D)
-- `L1960–2012` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
+- `L2–1211` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
+- `L1212–1968` SOLFÈGE KLAVIATUR (H bis D)
+- `L1969–2021` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
 
 ## `css/modals-onboarding.css` (2417 Zeilen)
 
@@ -29,18 +29,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L1246–2221` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
 - `L2222–2417` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
 
-## `css/rhythm-home-exams.css` (6480 Zeilen)
+## `css/rhythm-home-exams.css` (6502 Zeilen)
 
-- `L2–1361` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
-- `L1362–3009` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
-- `L3010–3813` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
-- `L3814–4000` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
-- `L4001–4105` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
-- `L4106–5720` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
-- `L5721–5888` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
-- `L5889–6480` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
+- `L2–1383` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
+- `L1384–3031` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
+- `L3032–3835` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
+- `L3836–4022` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
+- `L4023–4127` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
+- `L4128–5742` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
+- `L5743–5910` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
+- `L5911–6502` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (6085 Zeilen)
+## `css/tools-exercise-layout.css` (6088 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–911` METRONOM-ANSICHT (#viewMetronome)
@@ -50,8 +50,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2455–2545` MELODIE IM NOTENSYSTEM
 - `L2546–3620` CHROMATISCHER TUNER (#viewTuner)
 - `L3621–4196` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4197–5323` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5324–6085` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L4197–5326` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5327–6088` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4299 Zeilen)
 
@@ -62,7 +62,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2954–3220` SIGNATURE-THEME (5 MEILENSTEINE): MITTERNACHTS-JAZZ
 - `L3221–4299` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
-## `css/input-landscape-tools.css` (6835 Zeilen)
+## `css/input-landscape-tools.css` (6831 Zeilen)
 
 - `L2–395` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
 - `L396–834` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
@@ -72,10 +72,10 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3920–4321` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
 - `L4322–4475` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
 - `L4476–5342` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
-- `L5343–5980` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
-- `L5981–6288` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
-- `L6289–6579` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
-- `L6580–6835` WERKZEUG: KLAVIATUR (#viewPianoGuide)
+- `L5343–5976` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+- `L5977–6284` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+- `L6285–6575` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+- `L6576–6831` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
 ## `css/account-categories-hubs.css` (8148 Zeilen)
 
@@ -97,17 +97,17 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 ## `css/tutti-frutti.css` (167 Zeilen)
 
 
-## `css/exercise-fit-touch.css` (5097 Zeilen)
+## `css/exercise-fit-touch.css` (5102 Zeilen)
 
 - `L2–1204` ÜBUNGEN: TABLET-/WEB-STICKER, STUDIO-BAND-ÜBUNGEN & GLAS-KAPSEL
 - `L1205–1330` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
-- `L1331–3386` NOTENEINGABE, DIKTATE & STIMMEN HERAUSHÖREN (#viewExercise)
-- `L3387–4350` DIKTATE IM FLACHEN QUERFORMAT
-- `L4351–4551` GLAS-KNÖPFE, REGLER & SCHALTER
-- `L4552–4599` KOPFZEILE: INHALT LÄUFT WEICH AUS
-- `L4600–4658` UMSCHALTER: AUSWAHL ALS GLASPILLE
-- `L4659–4722` SUCHFELDER: GLASPILLE MIT LUPE
-- `L4723–5097` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L1331–3390` NOTENEINGABE, DIKTATE & STIMMEN HERAUSHÖREN (#viewExercise)
+- `L3391–4354` DIKTATE IM FLACHEN QUERFORMAT
+- `L4355–4555` GLAS-KNÖPFE, REGLER & SCHALTER
+- `L4556–4603` KOPFZEILE: INHALT LÄUFT WEICH AUS
+- `L4604–4662` UMSCHALTER: AUSWAHL ALS GLASPILLE
+- `L4663–4726` SUCHFELDER: GLASPILLE MIT LUPE
+- `L4727–5102` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (437 Zeilen)
 

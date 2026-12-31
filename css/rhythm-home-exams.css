@@ -83,6 +83,28 @@
   border-right: 3px solid var(--raccoon-dark);
 }
 
+/* Auch in den kompakten Stufen bleibt die Notenlinie durchgehend. Die
+   Beschriftung darf den Innenabstand der Notengrafik mitbenutzen. */
+#viewExercise #barsGrid.rhythm-staff-grid {
+  gap: 0;
+}
+#barsGrid.rhythm-staff-grid .bar-card {
+  justify-content: flex-start;
+}
+@media (max-width: 360px) {
+  #barsGrid.rhythm-staff-grid {
+    padding-inline: 0;
+  }
+  .rhythm-staff-head {
+    gap: 0.15rem;
+    padding-inline: 0.15rem;
+  }
+  #barsGrid.rhythm-staff-grid .bar-label {
+    width: calc(100% + 0.4rem);
+    max-width: none;
+  }
+}
+
 .rhythm-staff-grid .bar-card.bar-target:not(.bar-active) {
   background: var(--peach-soft);
   box-shadow: inset 0 0 0 1.5px var(--peach);

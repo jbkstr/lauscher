@@ -3322,9 +3322,13 @@
   flex-direction: column;
   padding-inline: 1px;
 }
+/* Zwei Schlussarten nebeneinander, längere Namen bekommen eine ganze Zeile. */
 #viewExercise #degreeButtonsGrid .aural-controls .aural-endings {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-wrap: wrap;
+}
+#viewExercise #degreeButtonsGrid .aural-endings .cd-segment-btn {
+  flex: 1 1 max-content;
+  min-width: calc((100% - 3px) / 2);
 }
 @media (orientation: landscape) and (max-height: 540px) {
   #viewExercise .aural-fields.aural-chords {
@@ -4869,7 +4873,8 @@ input[type="range"].metro-mix-slider {
     min-width: 44px;
   }
   #viewExercise.compact-touch-controls #soundstageControlWrap .studio-bal-slider,
-  #viewExercise.compact-touch-controls #soundstageControlWrap .ss-compare-btn {
+  #viewExercise #soundstageControlWrap :is(.ss-compare-btn, .ss-multi-inst-btn, .ss-zone-multi),
+  #viewExercise #soundstageControlWrap > .ss-submit-btn {
     min-height: 44px;
   }
 }
@@ -4877,21 +4882,21 @@ input[type="range"].metro-mix-slider {
 /* Im Hochformat brauchen lange Instrumentennamen samt Häkchen die volle
    Breite. Symbol und Raumposition teilen sich die zweite Zeile. */
 @media (orientation: portrait) and (max-width: 540px) {
-  #viewExercise .ss-multi-inst-btn[data-rev-inst] {
+  #viewExercise .ss-multi-inst-btn {
     display: grid;
     grid-template-columns: auto auto;
     gap: 2px 4px;
     padding: 4px;
     min-height: 44px;
   }
-  #viewExercise [data-rev-inst] .ss-multi-inst-name {
+  #viewExercise .ss-multi-inst-name {
     grid-area: 1 / 1 / 2 / -1;
     line-height: 1.35;
   }
-  #viewExercise [data-rev-inst] .ss-multi-inst-icon {
+  #viewExercise .ss-multi-inst-icon {
     justify-self: end;
   }
-  #viewExercise [data-rev-inst] .ss-multi-inst-pos {
+  #viewExercise .ss-multi-inst-pos {
     justify-self: start;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -4901,7 +4906,7 @@ input[type="range"].metro-mix-slider {
 /* Flache Studioansicht: Nach dem Lösen enthält die Vergleichsleiste bereits
    die Referenz. Für die drei Tiefenstufen nur die Zwischenräume verdichten. */
 @media (orientation: landscape) and (max-height: 540px) {
-  #viewExercise.compact-touch-controls > #exerciseModuleCard.is-soundstage .module-title {
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard.is-soundstage .module-title {
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -4924,7 +4929,7 @@ input[type="range"].metro-mix-slider {
   #viewExercise.compact-touch-controls.fit-3.fit-4 .ss-zone-multi::before {
     height: 100%;
   }
-  #viewExercise.fit-3.fit-4 #studioRevMultiSubmitBtn {
+  #viewExercise.fit-3.fit-4 :where(#studioRevMultiSubmitBtn) {
     min-height: 36px;
     position: relative;
   }

@@ -17,7 +17,7 @@
 
 ## Gerade in Arbeit
 
-- **Barrierefreiheit** (`codex/barrierefreiheit-uebungen`): Zoomlayout mit sichtbarer Rückmeldung und eigener Fläche für die Transportleiste. Notenansagen in 21 Sprachen und größere Tippflächen ergänzt. Offen ist die Geräteprüfung.
+- **Barrierefreiheit** ([PR 264](https://github.com/jbkstr/lauscher/pull/264), `codex/barrierefreiheit-uebungen`): Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

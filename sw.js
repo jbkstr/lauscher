@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-b6cc90e1f538";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-f5d8f16d7c09";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -192,17 +192,17 @@ const PRECACHE_KEYS = {
   "./licenses.html": "./licenses.html?h=e9182058bfa0",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=56ce98fdb56f",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=41f48f007490",
-  "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
+  "./css/exercise-stage.css": "./css/exercise-stage.css?h=51dac80b3f4d",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=3b968b1f4e10",
-  "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=08fc9ae08d72",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=ab757330fdef",
+  "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=8e3688a705f4",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=13f61eb14e78",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=e059f0c037bd",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=52f1e630b8ba",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=6b673220150c",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=d2655c0c0a44",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=85b00c7fa88d",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=0d469413d474",

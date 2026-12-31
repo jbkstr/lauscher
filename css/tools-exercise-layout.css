@@ -4501,8 +4501,11 @@
 
 .fb-play-primary,
 .fb-play-secondary {
-  flex: 1 1 0;
+  /* Wenn die Beschriftungen zusammen zu breit sind, die ganze Taste umbrechen. */
+  flex: 1 1 max-content;
   min-width: 96px;
+  max-width: 100%;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
