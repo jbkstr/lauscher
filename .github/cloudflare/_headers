@@ -1,8 +1,8 @@
 # „no-transform“ verbietet Cloudflare, die Seiten zu verändern, etwa die Skripte von Web Analytics
 # (Zählung) oder Bot Fight Mode (Prüfskript mit Cookie) einzufügen.
 # Nur für HTML: Die Angabe schaltet auch die Komprimierung ab, Skripte und Klänge sollen klein bleiben.
-# Auch für die App-Seite nötig: Ohne die Angabe kam am 31.12.2026 sofort das Prüfskript des Bot Fight Mode samt Cookie
-# (cf_clearance, ein Jahr) in „/“ an. Die Komprimierung (rund 70 statt 420 KB) spart nur etwa 0,25 s.
+# Auch für die App-Seite nötig: Ohne die Angabe kam am 31.12.2026 sofort das Prüfskript „JavaScript Detections“ samt
+# Cookie (cf_clearance, ein Jahr) in „/“ an, obwohl der Bot Fight Mode im Dashboard als aus angezeigt wurde. Die Komprimierung (rund 70 statt 420 KB) spart nur etwa 0,25 s.
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /android
