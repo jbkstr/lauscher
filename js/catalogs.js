@@ -919,7 +919,7 @@ const MIXED_EXAM_PRESETS = [
   {
     id: "mixed_college_final", levelNumber: 5, realExamDictation: true,
     title: () => tr("Kombi-Prüfung · Hochschulgrundlagen", "Combined Exam · College Foundations"),
-    desc: () => tr("Intervalle, Akkordlagen, Modulationen und Diktate.", "Intervals, chord voicings, modulations and dictation."),
+    desc: () => tr("Intervalle, Akkordumkehrungen, Modulationen und Diktate.", "Intervals, chord voicings, modulations and dictation."),
     slots: [
       { mode: "rhythm-dictation", apply: { rhythmDictationDifficulty: 8 }, weight: 1 },
       { mode: "interval-harmonic", apply: { intervalDifficulty: 13 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[13], weight: 1 },
@@ -1136,7 +1136,7 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "chords_l1",
         levelNumber: 1,
-        title: { de: "Stufe 1 • Basis-Dreiklänge & Lagen", en: "Level 1 • Basic Triads & Inversions" },
+        title: { de: "Stufe 1 • Basis-Dreiklänge & Umkehrungen", en: "Level 1 • Basic Triads & Inversions" },
         desc: {
           de: "Dur, Moll, Vermindert, Übermäßig & Dreiklang-Umkehrungen (Arp ↗/↘, Akkord & Bass)",
           en: "Major, Minor, Diminished, Augmented & Triad Inversions (Arp ↗/↘, Block & Bass)"
@@ -1147,7 +1147,7 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "chords_l2",
         levelNumber: 2,
-        title: { de: "Stufe 2 • Septakkorde & Lagen", en: "Level 2 • Seventh Chords & Inversions" },
+        title: { de: "Stufe 2 • Septakkorde & Umkehrungen", en: "Level 2 • Seventh Chords & Inversions" },
         desc: {
           de: "Dreiklänge + Maj7 & Dom7 sowie 1./2. Umkehrung in leichten Tonarten",
           en: "Triads + Maj7 & Dom7 plus 1st/2nd inversions in easy keys"

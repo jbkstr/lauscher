@@ -159,7 +159,7 @@ const TUTORIAL_GROUP_META = Object.freeze({
   chord: () => ({
     title: tr("So funktioniert: Akkorde", "How it works: Chords"),
     intro: tr(
-      "Höre dir den Klang oder die Lage des Akkords an und wähle unten den passenden Typ.",
+      "Höre dir den Klang oder die Stellung des Akkords an und wähle unten den passenden Typ.",
       "Listen to the chord quality or inversion and select the matching tile below."
     ),
     listen: tr(

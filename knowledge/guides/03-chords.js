@@ -119,7 +119,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "chords", {
       <h3>Schwierigkeitsstufen: Akkordumkehrungen</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Dur-Dreiklang (3):</strong> Grundstellung (<code>Bass: 1</code>), Sextakkord / 1. Umkehrung (<code>Bass: 3</code>) und Quartsextakkord / 2. Umkehrung (<code>Bass: 5</code>).</li>
-        <li><strong>Stufe 2 – Dur &amp; Moll (3):</strong> Alle drei Lagen sowohl mit hellen Dur- als auch mit weichen Moll-Dreiklängen.</li>
+        <li><strong>Stufe 2 – Dur &amp; Moll (3):</strong> Alle drei Stellungen sowohl mit hellen Dur- als auch mit weichen Moll-Dreiklängen.</li>
         <li><strong>Stufe 3 – Septakkorde (4):</strong> Vierstimmige Septakkorde (<code>7</code>, <code>maj7</code>, <code>m7</code>) inklusive 3. Umkehrung mit der Septime im Bass (<code>Bass: 7</code>).</li>
         <li><strong>Stufe 4 – Dur, Moll &amp; vermindert (3):</strong> Jetzt auch der verminderte Dreiklang. Übermäßig fehlt bewusst: Seine Umkehrungen klingen wie andere übermäßige Dreiklänge in Grundstellung.</li>
         <li><strong>Stufe 5 – Vierstimmig, enge Lage:</strong> Bass plus drei Oberstimmen innerhalb einer Oktave; verdoppelt wird der Basston.</li>

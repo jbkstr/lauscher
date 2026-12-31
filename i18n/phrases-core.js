@@ -10442,7 +10442,7 @@ registerColocatedPhrases({
     ko: "레벨 1 • 주요 대역 5개",
     hu: "1. szint • 5 fő sáv"
   },
-  "Stufe 1 • Basis-Dreiklänge & Lagen": {
+  "Stufe 1 • Basis-Dreiklänge & Umkehrungen": {
     fr: "Niveau 1 • Triades de base & positions",
     es: "Nivel 1 • Tríadas básicas y posiciones",
     it: "Livello 1 • Triadi base e posizioni",
@@ -10675,7 +10675,7 @@ registerColocatedPhrases({
     ko: "레벨 2 • 확장된 선법",
     hu: "2. szint • További móduszok"
   },
-  "Stufe 2 • Septakkorde & Lagen": {
+  "Stufe 2 • Septakkorde & Umkehrungen": {
     fr: "Niveau 2 • Accords de 7e & positions",
     es: "Nivel 2 • Acordes de 7.ª y posiciones",
     it: "Livello 2 • Accordi di 7ª e posizioni",
@@ -13549,7 +13549,7 @@ registerColocatedPhrases({
     ko: "레벨 3: 자리바꿈",
     hu: "3. szint: fordítások"
   },
-  "Dreiklänge & Sus in allen Lagen, beide Schlüssel": {
+  "Dreiklänge & Sus in allen Stellungen, beide Schlüssel": {
     fr: "Triades & sus dans tous les renversements, deux clés",
     es: "Tríadas y sus en todas las inversiones, dos claves",
     it: "Triadi e sus in tutti i rivolti, entrambe le chiavi",
@@ -13561,8 +13561,8 @@ registerColocatedPhrases({
     ar: "تآلفات ثلاثية وSus في جميع الأوضاع، كلا المفتاحين",
     nl: "Drieklanken & sus in alle omkeringen, beide sleutels",
     sv: "Treklanger och sus i alla omvändningar, båda klaverna",
-    da: "Treklange & sus i alle beliggenheder, begge nøgler",
-    no: "Treklanger & sus i alle leier, begge nøkler",
+    da: "Treklange & sus i alle omvendinger, begge nøgler",
+    no: "Treklanger & sus i alle omvendinger, begge nøkler",
     el: "Τρίφωνες και sus σε όλες τις αναστροφές, και στα δύο κλειδιά",
     fi: "Kolmisoinnut ja sus kaikissa käännöksissä, molemmat avaimet",
     pt: "Tríades e sus em todas as inversões, nas duas claves",
@@ -18096,7 +18096,7 @@ registerColocatedPhrases({
     ko: "음대 청음 · 기초",
     hu: "Felvételi hallásgyakorlás · Alapok"
   },
-  "Intervalle, Akkordlagen und Modulationen für die Aufnahmeprüfung. Die Anforderungen variieren je nach Hochschule. Unabhängig, nicht offiziell.": {
+  "Intervalle, Akkordumkehrungen und Modulationen für die Aufnahmeprüfung. Die Anforderungen variieren je nach Hochschule. Unabhängig, nicht offiziell.": {
     fr: "Intervalles, dispositions d’accords et modulations pour le concours d’entrée. Les exigences varient selon l’établissement. Parcours indépendant et non officiel.",
     es: "Intervalos, disposiciones de acordes y modulaciones para la prueba de acceso. Los requisitos varían según el centro. Itinerario independiente y no oficial.",
     it: "Intervalli, disposizioni degli accordi e modulazioni per l’esame di ammissione. I requisiti variano da istituto a istituto. Percorso indipendente e non ufficiale.",

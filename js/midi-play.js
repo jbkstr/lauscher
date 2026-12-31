@@ -1537,7 +1537,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
     lens: {
       ideaTitle: (ex) => {
         const v = getMidiPlayDemoVariant(ex);
-        if (v === "chord-inv") return tr("Akkord in richtiger Lage greifen", "Play the chord in the right inversion");
+        if (v === "chord-inv") return tr("Akkord in richtiger Stellung greifen", "Play the chord in the right inversion");
         if (v === "chord") return tr("Akkord aktiv auf Tasten greifen", "Play the chord on the keys");
         if (v === "scale") return tr("Tonleiter Schritt für Schritt spielen", "Play the scale step by step");
         return tr("Intervall aktiv auf Tasten spielen", "Play the interval on the keys");
@@ -1689,7 +1689,7 @@ const MIDI_PLAY_TUTORIAL_RECIPE = {
         if (v === "chord" || v === "chord-inv") {
           return [
             tr("MIDI vs. Bildschirm: Am MIDI-Keyboard alle Tasten gleichzeitig halten – am Bildschirm tippst du sie entspannt nacheinander an.", "MIDI vs. screen: hold all keys together on a MIDI keyboard — on screen, simply tap them one by one."),
-            tr("Erst die Terz, dann der Rest: Prüfe bei Umkehrungen zuerst, ob der richtige Basston ganz unten liegt.", "Third first, then the rest: for inversions, always verify the lowest bass note first.")
+            tr("Erst der Basston, dann der Rest: Prüfe bei Umkehrungen zuerst, ob der richtige Ton ganz unten liegt.", "Bass note first, then the rest: for inversions, always check first that the right note is at the bottom.")
           ];
         }
         if (v === "scale") {

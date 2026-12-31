@@ -53,8 +53,8 @@ function renderWhySoundText(text) {
 function getInversionWhyText(key) {
   switch (key) {
     case "inv0":
-      return tr("Der Grundton liegt unten und trägt den ganzen Akkord. Das klingt fest, rund und angekommen.",
-        "The root is at the bottom and carries the whole chord. It sounds solid, full and settled.");
+      return tr("Der Grundton liegt unten und trägt den ganzen Akkord.",
+        "The root is at the bottom and carries the whole chord.");
     case "inv1":
       return tr("Die Terz liegt unten. Der Akkord wirkt leichter und beweglicher, als wollte er weitergehen.",
         "The third is at the bottom. The chord feels lighter and more mobile, as if it wanted to move on.");

@@ -3350,26 +3350,26 @@ registerColocatedPhrases({
     ko: "레벨 5: 4성부, 밀집배치",
     hu: "5. szint: négyszólamú, szűk fekvés"
   },
-  "Oberstimmen innerhalb einer Oktave über dem Bass": {
-    fr: "Voix supérieures dans une octave au-dessus de la basse",
-    es: "Voces superiores dentro de una octava sobre el bajo",
-    it: "Voci superiori entro un’ottava sopra il basso",
-    pl: "Górne głosy w obrębie oktawy nad basem",
-    cs: "Horní hlasy v rozsahu jedné oktávy nad basem",
-    tr: "Üst sesler basın üstünde bir oktav içinde",
-    uk: "Верхні голоси в межах октави над басом",
-    ur: "اوپری آوازیں باس کے اوپر ایک آکٹیو کے اندر",
-    ar: "الأصوات العليا ضمن أوكتاف واحد فوق الباص",
-    nl: "Bovenstemmen binnen één octaaf boven de bas",
-    sv: "Överstämmorna inom en oktav ovanför basen",
-    da: "Overstemmer indenfor én oktav over bassen",
-    no: "Overstemmer innenfor én oktav over bassen",
-    el: "Οι πάνω φωνές μέσα σε μία οκτάβα πάνω από το μπάσο",
-    fi: "Yläsävelet oktaavin sisällä basson yläpuolella",
-    pt: "Vozes superiores dentro de uma oitava acima do baixo",
+  "Oberstimmen eng beieinander, innerhalb einer Oktave": {
+    fr: "Voix supérieures resserrées, dans une octave",
+    es: "Voces superiores juntas, dentro de una octava",
+    it: "Voci superiori vicine tra loro, entro un’ottava",
+    pl: "Górne głosy blisko siebie, w obrębie oktawy",
+    cs: "Horní hlasy blízko u sebe, v rozsahu oktávy",
+    tr: "Üst sesler birbirine yakın, bir oktav içinde",
+    uk: "Верхні голоси близько один до одного, у межах октави",
+    ur: "اوپری آوازیں قریب قریب، ایک آکٹیو کے اندر",
+    ar: "الأصوات العليا متقاربة، ضمن أوكتاف واحد",
+    nl: "Bovenstemmen dicht bij elkaar, binnen één octaaf",
+    sv: "Överstämmorna nära varandra, inom en oktav",
+    da: "Overstemmerne tæt på hinanden, inden for én oktav",
+    no: "Overstemmene tett sammen, innenfor én oktav",
+    el: "Οι πάνω φωνές κοντά μεταξύ τους, μέσα σε μία οκτάβα",
+    fi: "Yläsävelet lähekkäin, oktaavin sisällä",
+    pt: "Vozes superiores próximas entre si, dentro de uma oitava",
     ja: "バスの上の3声が1オクターブ以内",
     ko: "베이스 위의 윗성부들이 한 옥타브 안에 있어요",
-    hu: "A felső szólamok egy oktávon belül a basszus fölött"
+    hu: "A felső szólamok közel egymáshoz, egy oktávon belül"
   },
   "Stufe 6: Vierstimmig, weite Lage": {
     fr: "Niveau 6 : À quatre voix, position large",
@@ -3686,26 +3686,26 @@ registerColocatedPhrases({
     ko: "두 번 나누어 들어 보세요. 처음에는 색깔만, 두 번째에는 베이스음만 정하세요.",
     hu: "Két meghallgatás: elsőre csak a színt határozd meg, másodjára csak a basszushangot."
   },
-  "Basston summen und den Grundton suchen: Liegt er eine Terz, Quinte oder Septime darüber?": {
-    fr: "Fredonne la basse et cherche la fondamentale : est-elle une tierce, une quinte ou une septième au-dessus ?",
-    es: "Tararea el bajo y busca la fundamental: ¿está una tercera, una quinta o una séptima por encima?",
-    it: "Canticchia il basso e cerca la fondamentale: si trova una terza, una quinta o una settima sopra?",
-    pl: "Zanuć bas i poszukaj prymy: leży tercję, kwintę czy septymę wyżej?",
-    cs: "Zabroukej basový tón a hledej základní tón: leží o tercii, kvintu, nebo septimu výš?",
-    tr: "Bas sesini mırıldan ve kök sesi ara: Üçlü, beşli ya da yedili yukarıda mı?",
-    uk: "Наспівай бас і шукай основний тон: він на терцію, квінту чи септиму вище?",
-    ur: "باس کا سُر گنگنائیں اور بنیادی سُر تلاش کریں: کیا وہ تیسرا، پانچواں یا ساتواں سُر اوپر ہے؟",
-    ar: "دندن نغمة الباص وابحث عن الأساس: هل يقع فوقها بثالثة أو خامسة أو سابعة؟",
-    nl: "Neurie de bastoon en zoek de grondtoon: ligt die een terts, kwint of septiem erboven?",
-    sv: "Nynna basen och sök grundtonen: ligger den en ters, kvint eller septima ovanför?",
-    da: "Nyn bastonen, og find grundtonen: ligger den en terts, kvint eller septim over?",
-    no: "Nynn basstonen og let etter grunntonen: ligger den en ters, kvint eller septim over?",
-    el: "Μουρμούρισε το μπάσο και ψάξε τη θεμέλιο: από πάνω υπάρχει τρίτη, πέμπτη ή εβδόμη;",
+  "Basston summen und den Grundton suchen: Liegt er eine Terz, Quinte oder Septime darunter?": {
+    fr: "Fredonne la basse et cherche la fondamentale : est-elle une tierce, une quinte ou une septième en dessous ?",
+    es: "Tararea el bajo y busca la fundamental: ¿está una tercera, una quinta o una séptima por debajo?",
+    it: "Canticchia il basso e cerca la fondamentale: si trova una terza, una quinta o una settima sotto?",
+    pl: "Zanuć bas i poszukaj prymy: leży tercję, kwintę czy septymę niżej?",
+    cs: "Zabroukej basový tón a hledej základní tón: leží o tercii, kvintu, nebo septimu níž?",
+    tr: "Bas sesini mırıldan ve kök sesi ara: Üçlü, beşli ya da yedili aşağıda mı?",
+    uk: "Наспівай бас і шукай основний тон: він на терцію, квінту чи септиму нижче?",
+    ur: "باس کا سُر گنگنائیں اور بنیادی سُر تلاش کریں: کیا وہ تیسرا، پانچواں یا ساتواں سُر نیچے ہے؟",
+    ar: "دندن نغمة الباص وابحث عن الأساس: هل يقع تحتها بثالثة أو خامسة أو سابعة؟",
+    nl: "Neurie de bastoon en zoek de grondtoon: ligt die een terts, kwint of septiem eronder?",
+    sv: "Nynna basen och sök grundtonen: ligger den en ters, kvint eller septima nedanför?",
+    da: "Nyn bastonen, og find grundtonen: ligger den en terts, kvint eller septim under?",
+    no: "Nynn basstonen og let etter grunntonen: ligger den en ters, kvint eller septim under?",
+    el: "Μουρμούρισε το μπάσο και ψάξε τη θεμέλιο: βρίσκεται μια τρίτη, πέμπτη ή εβδόμη πιο κάτω;",
     fi: "Hyräile bassoa ja etsi pohjasävel: onko basso sen terssi, kvintti vai septimi?",
-    pt: "Murmure o baixo e procure a fundamental: acima dele há uma terça, uma quinta ou uma sétima?",
+    pt: "Murmure o baixo e procure a fundamental: ela está uma terça, uma quinta ou uma sétima abaixo dele?",
     ja: "バスをハミングして根音を探しましょう。根音から見て第3音、第5音、第7音のどれでしょう？",
-    ko: "베이스음을 흥얼거리며 근음을 찾아보세요. 3도 위에 있나요, 5도 위인가요, 7도 위인가요?",
-    hu: "Dúdold el a basszushangot, és keresd meg az alaphangot: egy terccel, kvinttel vagy szeptimmel van fölötte?"
+    ko: "베이스음을 흥얼거리며 근음을 찾아보세요. 3도 아래에 있나요, 5도 아래인가요, 7도 아래인가요?",
+    hu: "Dúdold el a basszushangot, és keresd meg az alaphangot: egy terccel, kvinttel vagy szeptimmel van alatta?"
   },
   "Hör zuerst auf die Farbe, dann auf den tiefsten Ton.": {
     fr: "Écoute d’abord la couleur, puis la note la plus grave.",
@@ -17335,7 +17335,7 @@ registerColocatedPhrases({
     ko: "연습 방법: 코드",
     hu: "Így működik: akkordok"
   },
-  "Höre dir den Klang oder die Lage des Akkords an und wähle unten den passenden Typ.": {
+  "Höre dir den Klang oder die Stellung des Akkords an und wähle unten den passenden Typ.": {
     fr: "Écoute la couleur ou le renversement de l’accord et choisis le bon type en bas.",
     es: "Escucha la sonoridad o la inversión del acorde y elige el tipo correspondiente abajo.",
     it: "Ascolta il colore o il rivolto dell’accordo e scegli qui sotto il tipo corretto.",
@@ -17343,12 +17343,12 @@ registerColocatedPhrases({
     cs: "Poslechni si zvuk nebo obrat akordu a zvol dole odpovídající druh.",
     uk: "Послухай звучання або обернення акорду та обери відповідний тип нижче.",
     ur: "کورڈ کا رنگ یا انورژن سنیں اور نیچے درست قسم چنیں۔",
-    tr: "Akorun tınısını veya konumunu dinle ve alttan uygun türü seç.",
-    ar: "استمع إلى صوت التآلف أو وضعه واختر النوع المناسب بالأسفل.",
-    nl: "Luister naar de klank of ligging van het akkoord en kies onderaan de juiste soort.",
+    tr: "Akorun tınısını veya çevrimini dinle ve alttan uygun türü seç.",
+    ar: "استمع إلى صوت التآلف أو انقلابه واختر النوع المناسب بالأسفل.",
+    nl: "Luister naar de klank of omkering van het akkoord en kies onderaan de juiste soort.",
     sv: "Lyssna på ackordtypen eller omvändningen och välj rätt platta nedan.",
-    da: "Hør på klangen eller lejet til akkorden og vælg typen som passer nederst.",
-    no: "Hør på klangen eller leiet til akkorden og velg typen som passer nederst.",
+    da: "Hør på akkordens klang eller omvending, og vælg typen, som passer, nederst.",
+    no: "Hør på klangen eller omvendingen til akkorden, og velg typen som passer nederst.",
     el: "Άκου το είδος ή την αναστροφή της συγχορδίας και διάλεξε από κάτω το σωστό πλακίδιο.",
     fi: "Kuuntele sointutyyppi tai käännös ja valitse alta oikea ruutu.",
     pt: "Ouça o tipo de acorde ou a inversão e escolha o cartão certo abaixo.",
@@ -24911,7 +24911,7 @@ registerColocatedPhrases({
     da: "Stol på følelsen først: lys/åben eller blød/mørk?",
     no: "Stol på følelsen først: lys/åpen eller myk/mørk?", el: "Εμπιστεύσου πρώτα την αίσθηση: φωτεινή/ανοιχτή ή απαλή/σκοτεινή;", fi: "Luota ensin tunteeseen: kirkas/avoin vai pehmeä/tumma?", pt: "Primeiro confie na sensação: claro e aberto ou suave e escuro?", ja: "まず感じたままに。明るく開けていますか、やわらかく暗めですか？", ko: "먼저 느낌을 믿으세요. 밝고 열려 있나요, 부드럽고 어두운가요?", hu: "Először bízz az érzésedben: világos és nyitott, vagy lágy és sötét?"
   },
-  "Derselbe Akkord – 3 Lagen!": {
+  "Derselbe Akkord – 3 Stellungen!": {
     fr: "Même accord – 3 positions !", es: "¡Mismo acorde, 3 posiciones!", it: "Stesso accordo – 3 posizioni!", pl: "Ten sam akord – 3 układy!", cs: "Stejný akord – 3 tvary!",
     uk: "Той самий акорд — 3 положення!", ur: "وہی کورڈ – 3 حالتیں!", tr: "Aynı akor – 3 konum!", ar: "نفس التآلف – 3 أوضاع!",
     nl: "Hetzelfde akkoord – 3 liggingen!", sv: "Samma ackord – 3 lägen!",
@@ -24953,11 +24953,11 @@ registerColocatedPhrases({
     da: "Tryk på begge – mærker du stemningsskiftet med det samme?",
     no: "Trykk på begge – merker du stemningsskiftet med én gang?", el: "Πάτησε και τις δύο: νιώθεις πώς αλλάζει αμέσως η διάθεση;", fi: "Napauta molempia – huomaatko tunnelman heti vaihtuvan?", pt: "Toque nos dois. Percebe a mudança de clima na hora?", ja: "両方タップしてみましょう。気分がすぐに変わるのがわかりますか？", ko: "둘 다 눌러 보세요. 분위기가 바뀌는 것이 바로 느껴지나요?", hu: "Koppints mindkettőre – azonnal észreveszed a hangulatváltást?"
   },
-  "Super! Der tiefste Ton trägt die ganze Lage.": {
-    fr: "Super ! C’est la note la plus grave qui porte tout le renversement.", es: "¡Genial! La nota más grave sostiene toda la inversión.", it: "Ottimo! La nota più bassa sostiene tutto il rivolto.", pl: "Super! Najniższy dźwięk niesie cały przewrót.", cs: "Super! Nejhlubší tón nese celý akord.",
+  "Super! Der tiefste Ton bestimmt die Stellung.": {
+    fr: "Super ! C’est la note la plus grave qui porte tout le renversement.", es: "¡Genial! La nota más grave sostiene toda la inversión.", it: "Ottimo! La nota più bassa sostiene tutto il rivolto.", pl: "Super! Najniższy dźwięk niesie cały przewrót.", cs: "Super! Nejhlubší tón určuje obrat.",
     uk: "Супер! Найнижчий тон тримає все обернення.", ur: "بہت خوب! سب سے نیچا سُر پوری حالت کو سنبھالتا ہے۔", tr: "Harika! Tüm çevrimi en pes ses taşır.", ar: "ممتاز! أخفض نغمة تحمل الوضع بأكمله.",
     nl: "Super! De laagste toon draagt de hele ligging.", sv: "Toppen! Den lägsta tonen bär hela läget.",
-    da: "Flot! Den dybeste tone afslører akkordens omvending.",
+    da: "Flot! Den dybeste tone bestemmer akkordens omvending.",
     no: "Supert! Den dypeste tonen bærer hele stillingen.", el: "Τέλεια! Η χαμηλότερη νότα καθορίζει όλη την αναστροφή.", fi: "Hienoa! Alin sävel kannattelee koko käännöstä.", pt: "Ótimo! A nota mais grave define a inversão.", ja: "いいですね！ いちばん低い音が、転回形全体を支えています。", ko: "좋아요! 가장 낮은 음이 전체를 받쳐 줘요.", hu: "Szuper! A legmélyebb hang hordozza az egész helyzetet."
   },
   "Genau! Dieser Klangfarben-Unterschied ist dein Startpunkt für alle Akkorde.": {
@@ -25072,12 +25072,12 @@ registerColocatedPhrases({
     da: "Lyder akkorden lys/åben, blød/mørk eller spændt?",
     no: "Låter akkorden lys/åpen, myk/mørk eller spent?", el: "Η συγχορδία ακούγεται φωτεινή, απαλή ή τεταμένη;", fi: "Kuulostaako sointu kirkkaalta, pehmeältä vai jännitteiseltä?", pt: "O acorde soa claro, suave ou tenso?", ja: "コードは明るいですか、やわらかいですか、張りつめていますか？", ko: "코드가 밝고 열려 있나요, 부드럽고 어두운가요, 긴장됐나요?", hu: "Világos és nyitott, lágy és sötét, vagy feszült az akkord?"
   },
-  "Tipp: Der Grundton liegt ganz unten – sehr stabiler Stand.": {
-    fr: "Astuce : la fondamentale est tout en bas – appui très stable.", es: "Pista: la fundamental está abajo del todo, sensación muy estable.", it: "Suggerimento: la fondamentale è in basso – appoggio molto saldo.", pl: "Wskazówka: pryma leży na samym dole – bardzo stabilna podstawa.", cs: "Tip: základní tón leží úplně dole – velmi stabilní.",
-    uk: "Підказка: основний тон у самому низу — дуже стійка опора.", ur: "اشارہ: بنیادی سُر بالکل نیچے ہے – نہایت مضبوط احساس۔", tr: "İpucu: Kök ses en altta – çok sağlam bir duruş.", ar: "تلميح: النغمة الأساسية بالأسفل تمامًا – ثبات واضح.",
-    nl: "Tip: De grondtoon ligt helemaal onderaan – heel stabiele basis.", sv: "Tips: Grundtonen ligger underst – känns mycket stadigt.",
-    da: "Tip: Grundtonen ligger helt nederst – meget stabilt grundlag.",
-    no: "Tips: Grunntonen ligger helt nederst – svært stødig grunnlag.", el: "Συμβουλή: η θεμέλιος είναι κάτω, πολύ σταθερή αίσθηση.", fi: "Vinkki: pohjasävel on alimpana – erittäin tukeva tunne.", pt: "Dica: a fundamental está no baixo. A sensação é bem firme.", ja: "ヒント：根音がいちばん下にあります。とても安定した感じです。", ko: "팁: 근음이 맨 아래에 있어요. 아주 안정돼요.", hu: "Tipp: az alaphang van legalul – nagyon stabilan áll."
+  "Tipp: Der Grundton liegt ganz unten und trägt den Akkord.": {
+    fr: "Astuce : la fondamentale est tout en bas et porte l’accord.", es: "Pista: la fundamental está abajo del todo y sostiene el acorde.", it: "Suggerimento: la fondamentale è in basso e sostiene l’accordo.", pl: "Wskazówka: pryma leży na samym dole i niesie akord.", cs: "Tip: základní tón leží úplně dole a nese akord.",
+    uk: "Підказка: основний тон у самому низу й тримає акорд.", ur: "اشارہ: بنیادی سُر بالکل نیچے ہے اور کورڈ کو سنبھالتا ہے۔", tr: "İpucu: Kök ses en altta ve akoru taşıyor.", ar: "تلميح: النغمة الأساسية بالأسفل تمامًا وتحمل التآلف.",
+    nl: "Tip: De grondtoon ligt helemaal onderaan en draagt het akkoord.", sv: "Tips: Grundtonen ligger underst och bär ackordet.",
+    da: "Tip: Grundtonen ligger helt nederst og bærer akkorden.",
+    no: "Tips: Grunntonen ligger helt nederst og bærer akkorden.", el: "Συμβουλή: η θεμέλιος είναι κάτω και κρατά τη συγχορδία.", fi: "Vinkki: pohjasävel on alimpana ja kannattelee sointua.", pt: "Dica: a fundamental está no baixo e sustenta o acorde.", ja: "ヒント：根音がいちばん下で、コードを支えています。", ko: "팁: 근음이 맨 아래에서 코드를 받쳐 줘요.", hu: "Tipp: az alaphang van legalul, és hordozza az akkordot."
   },
   "Tipp: Der Akkord wirkt leichter und weniger geerdet – eine Umkehrung.": {
     fr: "Astuce : l’accord paraît plus léger et moins posé – c’est un renversement.", es: "Pista: el acorde suena más ligero y menos asentado: es una inversión.", it: "Suggerimento: l’accordo suona più leggero e meno radicato – è un rivolto.", pl: "Wskazówka: akord brzmi lżej i mniej stabilnie – to przewrót.", cs: "Tip: akord působí lehčeji a méně pevně – je to obrat.",
@@ -25100,12 +25100,12 @@ registerColocatedPhrases({
     da: "Tip: Blød, eftertænksom molkarakter.",
     no: "Tips: Myk, ettertenksom mollkarakter.", el: "Συμβουλή: απαλός, στοχαστικός χαρακτήρας ελάσσονας.", fi: "Vinkki: pehmeä, mietteliäs mollin luonne.", pt: "Dica: caráter menor, suave e pensativo.", ja: "ヒント：やわらかく、もの思いにふけるような、マイナーの響きです。", ko: "팁: 부드럽고 생각에 잠긴 마이너의 느낌이에요.", hu: "Tipp: lágyabb, elgondolkodó moll jelleg."
   },
-  "Tipp: Achte auf Spannung oder Reibung im Akkord.": {
-    fr: "Astuce : écoute la tension ou les notes de couleur dans l’accord.", es: "Pista: presta atención a la tensión o notas de color en el acorde.", it: "Suggerimento: ascolta la tensione o i colori particolari dell’accordo.", pl: "Wskazówka: zwróć uwagę na napięcie lub tarcie w akordzie.", cs: "Tip: všímej si napětí nebo tření v akordu.",
-    uk: "Підказка: зверни увагу на напругу або гостре звучання в акорді.", ur: "اشارہ: کورڈ میں تناؤ یا خاص رنگ پر دھیان دیں۔", tr: "İpucu: Akordaki gerilime veya renk seslerine dikkat et.", ar: "تلميح: انتبه للتوتر أو النغمات الملوّنة داخل التآلف.",
-    nl: "Tip: Let op spanning of wrijving in het akkoord.", sv: "Tips: Lyssna efter spänning eller färgtoner i ackordet.",
-    da: "Tip: Lyt efter spænding eller friktion i akkorden.",
-    no: "Tips: Lytt etter spenning eller friksjon i akkorden.", el: "Συμβουλή: πρόσεξε την ένταση ή τις νότες-χρώμα στη συγχορδία.", fi: "Vinkki: kuuntele soinnun jännitettä tai värisäveliä.", pt: "Dica: procure atrito ou notas de cor no acorde.", ja: "ヒント：コードの中の緊張や、色を添える音に注目しましょう。", ko: "팁: 코드 속 긴장이나 부딪힘에 귀 기울여 보세요.", hu: "Tipp: figyelj a feszültségre vagy a súrlódásra az akkordban."
+  "Tipp: Achte auf Spannung oder zusätzliche Töne im Akkord.": {
+    fr: "Astuce : écoute la tension ou les notes de couleur dans l’accord.", es: "Pista: presta atención a la tensión o notas de color en el acorde.", it: "Suggerimento: ascolta la tensione o i colori particolari dell’accordo.", pl: "Wskazówka: zwróć uwagę na napięcie lub dodatkowe dźwięki w akordzie.", cs: "Tip: všímej si napětí nebo přidaných tónů v akordu.",
+    uk: "Підказка: зверни увагу на напругу або додаткові тони в акорді.", ur: "اشارہ: کورڈ میں تناؤ یا خاص رنگ پر دھیان دیں۔", tr: "İpucu: Akordaki gerilime veya renk seslerine dikkat et.", ar: "تلميح: انتبه للتوتر أو النغمات الملوّنة داخل التآلف.",
+    nl: "Tip: Let op spanning of extra tonen in het akkoord.", sv: "Tips: Lyssna efter spänning eller färgtoner i ackordet.",
+    da: "Tip: Lyt efter spænding eller ekstra toner i akkorden.",
+    no: "Tips: Lytt etter spenning eller ekstra toner i akkorden.", el: "Συμβουλή: πρόσεξε την ένταση ή τις νότες-χρώμα στη συγχορδία.", fi: "Vinkki: kuuntele soinnun jännitettä tai värisäveliä.", pt: "Dica: procure atrito ou notas de cor no acorde.", ja: "ヒント：コードの中の緊張や、色を添える音に注目しましょう。", ko: "팁: 코드 속 긴장이나 더해진 음에 귀 기울여 보세요.", hu: "Tipp: figyelj a feszültségre vagy a hozzáadott hangokra az akkordban."
   },
   "Stark gehört! Merke dir genau diese Klangfarbe für {lbl}.": {
     fr: "Bien joué ! Garde cette couleur en tête pour {lbl}.", es: "¡Gran oído! Recuerda ese color exacto para {lbl}.", it: "Ottimo orecchio! Ricorda esattamente questo colore per {lbl}.", pl: "Świetnie! Zapamiętaj tę barwę dla: {lbl}.", cs: "Skvělý sluch! Zapamatuj si přesně tuto barvu zvuku: {lbl}.",
@@ -28229,10 +28229,10 @@ registerColocatedPhrases({
     da: "Sådan spiller du intervaller",
     no: "Forstå å spille intervaller", el: "Κατανόηση: Παίξε διαστήματα", fi: "Ymmärrä harjoitus Soita intervalleja", pt: "Entender “Tocar intervalos”", ja: "音程を弾く練習を知る", ko: "음정 연주 이해하기", hu: "Így működik a „Hangközök játszása”"
   },
-  "Akkord in richtiger Lage greifen": {
-    fr: "Jouer l’accord dans le bon renversement", es: "Tocar el acorde en la inversión correcta", it: "Suona l’accordo nel rivolto giusto", pl: "Zagraj akord we właściwym przewrocie", cs: "Zahrát akord ve správném tvaru",
+  "Akkord in richtiger Stellung greifen": {
+    fr: "Jouer l’accord dans le bon renversement", es: "Tocar el acorde en la inversión correcta", it: "Suona l’accordo nel rivolto giusto", pl: "Zagraj akord we właściwym przewrocie", cs: "Zahrát akord ve správném obratu",
     uk: "Зіграй акорд у потрібному оберненні", ur: "کورڈ کو درست الٹ میں بجائیں", tr: "Akoru doğru çevrimde bas", ar: "اعزف التآلف بالانقلاب الصحيح",
-    nl: "Akkoord in de juiste omkering spelen", sv: "Greppa ackordet i rätt läge",
+    nl: "Akkoord in de juiste omkering spelen", sv: "Greppa ackordet i rätt omvändning",
     da: "Spil akkorden i den viste omvending",
     no: "Spill akkorden i riktig omvending", el: "Παίξε τη συγχορδία στη σωστή αναστροφή", fi: "Soita sointu oikeassa käännöksessä", pt: "Tocar o acorde na inversão certa", ja: "正しい転回形でコードを弾く", ko: "코드를 올바른 자리바꿈으로 누르기", hu: "Akkord lefogása a megfelelő helyzetben"
   },
@@ -28467,12 +28467,12 @@ registerColocatedPhrases({
     da: "På et MIDI-keyboard holder du alle akkordtonerne nede samtidig. På skærmen kan du vælge dem én ad gangen.",
     no: "MIDI vs. skjerm: På MIDI-keyboard holder du alle tangentene nede samtidig – på skjermen trykker du rolig på dem én etter én.", el: "MIDI ή οθόνη: στο πληκτρολόγιο MIDI κράτα όλα τα πλήκτρα μαζί, στην οθόνη πάτα τα απλώς ένα ένα.", fi: "MIDI vai näyttö: MIDI-koskettimilla paina kaikki yhtä aikaa – näytöllä napauta ne yksi kerrallaan.", pt: "MIDI ou tela: no teclado MIDI, segure todas as teclas juntas. Na tela, toque nelas uma a uma.", ja: "MIDIと画面の違い：MIDIキーボードではすべての鍵盤を同時に押さえ、画面では1つずつタップします。", ko: "MIDI와 화면: MIDI 키보드에서는 모든 건반을 한꺼번에 누르고, 화면에서는 느긋하게 하나씩 누르세요.", hu: "MIDI és képernyő: MIDI-billentyűzeten egyszerre tartsd lenyomva az összes billentyűt – a képernyőn nyugodtan egymás után koppints rájuk."
   },
-  "Erst die Terz, dann der Rest: Prüfe bei Umkehrungen zuerst, ob der richtige Basston ganz unten liegt.": {
-    fr: "D’abord la tierce, puis le reste : pour les renversements, vérifie en premier la note la plus grave.", es: "Primero la tercera, luego el resto: en inversiones comprueba primero que la nota del bajo sea la más grave.", it: "Prima la terza, poi il resto: nei rivolti controlla sempre prima la nota più bassa.", pl: "Najpierw tercja, potem reszta: przy przewrotach zawsze sprawdzaj najpierw najniższy dźwięk w basie.", cs: "Nejdřív bas, potom ostatní: u obratů nejdřív ověř, zda úplně dole leží správný basový tón.",
-    uk: "Спершу терція, потім решта: в оберненнях завжди перевіряй найнижчу басову ноту насамперед.", ur: "پہلے تھرڈ، پھر باقی سُر: الٹ میں ہمیشہ پہلے چیک کریں کہ سب سے نیچے درست بیس سُر ہے۔", tr: "Önce üçlü, sonra geri kalanı: çevrimlerde her zaman en alttaki bas notasını ilk kontrol et.", ar: "الثالثة أولًا ثم البقية: في الانقلابات تحقّق دائمًا أولًا من أن نغمة الباص هي الأعمق.",
-    nl: "Eerst de terts, dan de rest: controleer bij omkeringen eerst of de juiste bastoon helemaal onderaan ligt.", sv: "Tersen först, sedan resten: vid omvändningar kontrollerar du alltid den lägsta bastonen först.",
+  "Erst der Basston, dann der Rest: Prüfe bei Umkehrungen zuerst, ob der richtige Ton ganz unten liegt.": {
+    fr: "D’abord la basse, puis le reste : pour les renversements, vérifie en premier la note la plus grave.", es: "Primero el bajo, luego el resto: en inversiones comprueba primero que la nota del bajo sea la más grave.", it: "Prima il basso, poi il resto: nei rivolti controlla sempre prima la nota più bassa.", pl: "Najpierw bas, potem reszta: przy przewrotach zawsze sprawdzaj najpierw najniższy dźwięk w basie.", cs: "Nejdřív bas, potom ostatní: u obratů nejdřív ověř, zda úplně dole leží správný basový tón.",
+    uk: "Спершу бас, потім решта: в оберненнях завжди перевіряй найнижчу басову ноту насамперед.", ur: "پہلے باس کا سُر، پھر باقی سُر: الٹ میں ہمیشہ پہلے چیک کریں کہ سب سے نیچے درست سُر ہے۔", tr: "Önce bas sesi, sonra geri kalanı: çevrimlerde her zaman en alttaki bas notasını ilk kontrol et.", ar: "الباص أولًا ثم البقية: في الانقلابات تحقّق دائمًا أولًا من أن نغمة الباص هي الأعمق.",
+    nl: "Eerst de bastoon, dan de rest: controleer bij omkeringen eerst of de juiste bastoon helemaal onderaan ligt.", sv: "Bastonen först, sedan resten: vid omvändningar kontrollerar du alltid den lägsta bastonen först.",
     da: "Find først bastonen. I en omvending ligger tertsen, kvinten eller septimen nederst.",
-    no: "Basstonen først, så resten: Ved omvendinger bør du først sjekke at riktig basstone ligger nederst.", el: "Πρώτα το μπάσο, μετά οι υπόλοιπες: στις αναστροφές έλεγξε πάντα πρώτα τη χαμηλότερη νότα.", fi: "Ensin terssi, sitten muut: tarkista käännöksissä aina ensin alin bassosävel.", pt: "Primeiro a terça, depois o resto: nas inversões, confira sempre antes a nota do baixo.", ja: "まずバス、それから残りの音。転回形では、必ず先にいちばん低い音を確かめましょう。", ko: "먼저 베이스, 그다음 나머지: 자리바꿈에서는 올바른 베이스음이 맨 아래에 있는지부터 확인하세요.", hu: "Előbb a basszus, aztán a többi: fordításoknál először azt ellenőrizd, hogy a helyes basszushang van-e legalul."
+    no: "Basstonen først, så resten: Ved omvendinger bør du først sjekke at riktig basstone ligger nederst.", el: "Πρώτα το μπάσο, μετά οι υπόλοιπες: στις αναστροφές έλεγξε πάντα πρώτα τη χαμηλότερη νότα.", fi: "Ensin basso, sitten muut: tarkista käännöksissä aina ensin alin bassosävel.", pt: "Primeiro o baixo, depois o resto: nas inversões, confira sempre antes a nota do baixo.", ja: "まずバス、それから残りの音。転回形では、必ず先にいちばん低い音を確かめましょう。", ko: "먼저 베이스, 그다음 나머지: 자리바꿈에서는 올바른 베이스음이 맨 아래에 있는지부터 확인하세요.", hu: "Előbb a basszus, aztán a többi: fordításoknál először azt ellenőrizd, hogy a helyes basszushang van-e legalul."
   },
   "Auf dem markierten Grundton starten: Die Punkte oben zeigen dir bei jedem Schritt, wie weit du bist.": {
     fr: "Pars de la fondamentale marquée : les points en haut montrent ton avancement à chaque étape.", es: "Empieza en la tónica marcada: los puntos de arriba muestran tu avance paso a paso.", it: "Parti dalla fondamentale segnata: i pallini sopra mostrano il tuo progresso passo dopo passo.", pl: "Zacznij od zaznaczonej prymy: kropki u góry pokazują twój postęp przy każdym kroku.", cs: "Začni na označeném základním tónu: body nahoře ti při každém kroku ukážou, jak daleko jsi.",
@@ -29224,7 +29224,7 @@ registerColocatedPhrases({
     ko: "종합 테스트 · 음대 기초",
     hu: "Vegyes vizsga · Zeneművészeti alapok"
   },
-  "Intervalle, Akkordlagen, Modulationen und Diktate.": {
+  "Intervalle, Akkordumkehrungen, Modulationen und Diktate.": {
     fr: "Intervalles, dispositions d’accords, modulations et dictées.",
     es: "Intervalos, disposiciones de acordes, modulaciones y dictados.",
     it: "Intervalli, disposizioni degli accordi, modulazioni e dettati.",
@@ -50814,26 +50814,26 @@ registerColocatedPhrases({
     ko: "이렇게 세어 보세요:",
     hu: "Így számolj együtt:"
   },
-  "Der Grundton liegt unten und trägt den ganzen Akkord. Das klingt fest, rund und angekommen.": {
-    fr: "La fondamentale est en bas et porte tout l’accord. Le son est solide, plein et posé.",
-    es: "La fundamental está abajo y sostiene todo el acorde. Suena firme, redondo y asentado.",
-    it: "La fondamentale è in basso e sostiene tutto l’accordo. Suona solido, pieno e stabile.",
-    nl: "De grondtoon ligt onderaan en draagt het hele akkoord. Dat klinkt stevig, rond en thuis.",
-    da: "Grundtonen ligger nederst og bærer hele akkorden. Det klinger fast, rundt og i ro.",
-    no: "Grunntonen ligger nederst og bærer hele akkorden. Det klinger fast, rundt og i ro.",
-    pl: "Dźwięk podstawowy leży na dole i niesie cały akord. Brzmi to pewnie, pełno i spokojnie.",
-    cs: "Základní tón leží dole a nese celý akord. Zní to pevně, plně a v klidu.",
-    uk: "Основний тон лежить унизу й несе весь акорд. Це звучить міцно, повно й спокійно.",
-    ur: "بنیادی سُر سب سے نیچے ہے اور پورے کورڈ کو سنبھالتا ہے۔ آواز مضبوط، بھرپور اور ٹھہری ہوئی لگتی ہے۔",
-    tr: "Kök ses en altta ve bütün akoru taşıyor. Sağlam, dolgun ve yerine oturmuş duyuluyor.",
-    ar: "النغمة الأساسية في الأسفل وتحمل التآلف كله. يبدو الصوت ثابتًا وممتلئًا ومستقرًا.",
-    sv: "Grundtonen ligger underst och bär hela ackordet. Det klingar stadigt, runt och i vila.",
-    el: "Ο θεμέλιος είναι κάτω και κρατά όλη τη συγχορδία. Ακούγεται σταθερή, γεμάτη και ήρεμη.",
-    fi: "Pohjasävel on alimpana ja kannattelee koko sointua. Se kuulostaa vakaalta, täyteläiseltä ja levolliselta.",
-    pt: "A fundamental está no baixo e sustenta o acorde inteiro. Soa firme, cheio e estável.",
-    ja: "根音がいちばん下で、コード全体を支えています。安定して豊かで、落ち着いた響きです。",
-    ko: "근음이 맨 아래에서 코드 전체를 받쳐 줘요. 단단하고 둥글고 도착한 느낌이에요.",
-    hu: "Az alaphang van lent, és hordozza az egész akkordot. Szilárdan, kereken, megérkezve szól."
+  "Der Grundton liegt unten und trägt den ganzen Akkord.": {
+    fr: "La fondamentale est en bas et porte tout l’accord.",
+    es: "La fundamental está abajo y sostiene todo el acorde.",
+    it: "La fondamentale è in basso e sostiene tutto l’accordo.",
+    nl: "De grondtoon ligt onderaan en draagt het hele akkoord.",
+    da: "Grundtonen ligger nederst og bærer hele akkorden.",
+    no: "Grunntonen ligger nederst og bærer hele akkorden.",
+    pl: "Dźwięk podstawowy leży na dole i niesie cały akord.",
+    cs: "Základní tón leží dole a nese celý akord.",
+    uk: "Основний тон лежить унизу й несе весь акорд.",
+    ur: "بنیادی سُر سب سے نیچے ہے اور پورے کورڈ کو سنبھالتا ہے۔",
+    tr: "Kök ses en altta ve bütün akoru taşıyor.",
+    ar: "النغمة الأساسية في الأسفل وتحمل التآلف كله.",
+    sv: "Grundtonen ligger underst och bär hela ackordet.",
+    el: "Ο θεμέλιος είναι κάτω και κρατά όλη τη συγχορδία.",
+    fi: "Pohjasävel on alimpana ja kannattelee koko sointua.",
+    pt: "A fundamental está no baixo e sustenta o acorde inteiro.",
+    ja: "根音がいちばん下で、コード全体を支えています。",
+    ko: "근음이 맨 아래에서 코드 전체를 받쳐 줘요.",
+    hu: "Az alaphang van lent, és hordozza az egész akkordot."
   },
   "Die Terz liegt unten. Der Akkord wirkt leichter und beweglicher, als wollte er weitergehen.": {
     fr: "La tierce est en bas. L’accord paraît plus léger et plus mobile, comme s’il voulait avancer.",

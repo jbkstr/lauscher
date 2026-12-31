@@ -888,7 +888,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
           <button class="subpage-node-btn" data-launch-chord="chord-inversions" data-chord-lvl="5" data-level-num="5">
             <div class="node-circle"></div>
             <span class="node-title">${tr("Stufe 5: Vierstimmig, enge Lage", "Level 5: Four-Part, Close Voicing")}</span>
-            <span class="node-sub">${tr("Oberstimmen innerhalb einer Oktave über dem Bass", "Upper voices within an octave above the bass")}</span>
+            <span class="node-sub">${tr("Oberstimmen eng beieinander, innerhalb einer Oktave", "Upper voices close together, within an octave")}</span>
           </button>
           <button class="subpage-node-btn" data-launch-chord="chord-inversions" data-chord-lvl="6" data-level-num="6">
             <div class="node-circle"></div>

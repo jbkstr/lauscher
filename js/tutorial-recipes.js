@@ -1590,13 +1590,13 @@ Object.assign(TUTORIAL_RECIPES, {
         : tr("Verlass dich zuerst auf das Gefühl: hell/offen oder weich/dunkel?", "Trust the feeling first: bright/open or soft/dark?"),
       ideaSvg: (ex) => buildTutorialChordSvg("overview", getChordDemoVariant(ex)),
       contrastTitle: (ex) => isChordDemoBassVariant(ex)
-        ? tr("Derselbe Akkord – 3 Lagen!", "Same chord — 3 positions!")
+        ? tr("Derselbe Akkord – 3 Stellungen!", "Same chord — 3 positions!")
         : tr("Hell (Dur) vs. Weich (Moll)", "Bright (Major) vs. Soft (Minor)"),
       contrastHint: (ex) => isChordDemoBassVariant(ex)
         ? tr("Hör dieselben Töne mit wechselndem Basston – spürst du die unterschiedliche Stabilität?", "Hear the same chord with a shifting bass — feel how the stability changes?")
         : tr("Tippe beide an – merkst du sofort den Stimmungswechsel?", "Tap both — notice the instant mood shift?"),
       contrastDoneHint: (ex) => isChordDemoBassVariant(ex)
-        ? tr("Super! Der tiefste Ton trägt die ganze Lage.", "Great! The lowest note carries the whole inversion.")
+        ? tr("Super! Der tiefste Ton bestimmt die Stellung.", "Great! The lowest note carries the whole inversion.")
         : tr("Genau! Dieser Klangfarben-Unterschied ist dein Startpunkt für alle Akkorde.", "Exactly! That color difference is your anchor for all chords."),
       contrastSvg: (activeId, ex) => buildTutorialChordSvg(activeId || "overview", getChordDemoVariant(ex)),
       contrastOptions: (ex) => {
@@ -1633,7 +1633,7 @@ Object.assign(TUTORIAL_RECIPES, {
       tricks: (ex) => getChordDemoVariant(ex) === "type-inversion"
         ? [
             tr("Zwei Durchgänge: Beim ersten Hören nur die Farbe bestimmen, beim zweiten nur den Basston.", "Two passes: on the first listen name only the color, on the second only the bass note."),
-            tr("Basston summen und den Grundton suchen: Liegt er eine Terz, Quinte oder Septime darüber?", "Hum the bass and look for the root: is it a third, fifth or seventh above?")
+            tr("Basston summen und den Grundton suchen: Liegt er eine Terz, Quinte oder Septime darunter?", "Hum the bass and look for the root: is it a third, fifth or seventh below?")
           ]
         : getChordDemoVariant(ex) === "inversions"
         ? [
@@ -1679,12 +1679,12 @@ Object.assign(TUTORIAL_RECIPES, {
           return tr("Tipp: Hör erst die Akkordfarbe, dann den tiefsten Ton.", "Tip: Hear the chord color first, then the lowest note.");
         }
         if (ex?.type === "chord-inversions") {
-          if (k === "inv0") return tr("Tipp: Der Grundton liegt ganz unten – sehr stabiler Stand.", "Tip: The root sits at the bottom — very grounded feel.");
+          if (k === "inv0") return tr("Tipp: Der Grundton liegt ganz unten und trägt den Akkord.", "Tip: The root sits at the bottom and carries the chord.");
           return tr("Tipp: Der Akkord wirkt leichter und weniger geerdet – eine Umkehrung.", "Tip: The chord feels lighter and less grounded — an inversion.");
         }
         if (k.startsWith("maj") || k === "6") return tr("Tipp: Heller, offener Dur-Charakter.", "Tip: Bright, open major character.");
         if (k.startsWith("min")) return tr("Tipp: Weicher, nachdenklicher Moll-Charakter.", "Tip: Soft, reflective minor character.");
-        return tr("Tipp: Achte auf Spannung oder Reibung im Akkord.", "Tip: Listen for tension or color tones in the chord.");
+        return tr("Tipp: Achte auf Spannung oder zusätzliche Töne im Akkord.", "Tip: Listen for tension or color tones in the chord.");
       },
       ahaText: (ex) => tf("Stark gehört! Merke dir genau diese Klangfarbe für {lbl}.", "Great ear! Remember that exact color for {lbl}.", { lbl: ex?.targetItem?.short || ex?.targetItem?.label || "" })
     }
