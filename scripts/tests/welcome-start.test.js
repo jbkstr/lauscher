@@ -44,6 +44,34 @@ module.exports = (t) => {
     }
   }
 
+  t.test("Entdecken: nur bekannte Ziele, einmalig und ohne Änderung der gewählten Stufe", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    state.currentView = "home";
+    state.settings.solfegeDifficulty = 2;
+    const opened = [];
+    sb.switchView = view => opened.push([view, state.settings.mode]);
+    for (const [scene, mode] of Object.entries({
+      cadence: "cadence", rhythm: "rhythm-dictation", piano: "solfege", guitar: "tab-place", studio: "prod-balance"
+    })) {
+      sb.captureDiscoverTarget("#discover=" + scene);
+      assert.equal(sb.openPendingDiscoverTarget(), true);
+      assert.deepEqual(opened.pop(), ["exercise", mode]);
+      assert.equal(sb.openPendingDiscoverTarget(), false);
+    }
+    assert.equal(state.settings.solfegeDifficulty, 2);
+    for (const hash of ["#discover=other", "#discover=__proto__", "#discover=studio&level=9", "#app"]) {
+      sb.captureDiscoverTarget(hash);
+      assert.equal(sb.openPendingDiscoverTarget(), false);
+    }
+    state.settings.explorerMode = true;
+    sb.captureDiscoverTarget("#discover=studio");
+    assert.equal(sb.openPendingDiscoverTarget(), false);
+    state.exam = { active: true };
+    sb.captureDiscoverTarget("#discover=piano");
+    assert.equal(sb.openPendingDiscoverTarget(), false);
+    assert.deepEqual(opened, []);
+  });
+
   t.test("Schritt 3: Die Vorschlagstabelle nennt nur echte Pfade, Instrumente und Schwerpunkte", { tier: "fast" }, () => {
     const fit = getLex("WELCOME_PATH_FIT");
     const known = ids(getLex("LEARNING_PATHS"));

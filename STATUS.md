@@ -17,6 +17,7 @@
 | 31.12.2026 | Codex | Pride-Theme „Tutti Frutti“ neben Metal frei wählbar, mit hellen und dunklen Farben in allen 21 Sprachen. | [#242](https://github.com/jbkstr/lauscher/pull/242) |
 
 ## Gerade in Arbeit
+- **/entdecken** (Codex, `codex/entdecken`): Sechs Hörvergleiche in DE und EN, Übungslinks und Verweise in Über und /android. Einstiege im Browser geprüft. Offen sind VoiceOver, TalkBack und Ton am Gerät sowie die PR-Freigabe.
 
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 

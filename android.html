@@ -65,6 +65,7 @@
     /* Übungsbeispiele – dieselben Aufnahmen werden im Dialog ohne Rahmen gezeigt. */
     .pitch .jump { color: var(--ink); display: inline-flex; align-items: center; min-height: 44px; }
     .gallery { padding-top: 40px; }
+    .listen { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; }
     .gallery-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .gallery-head button { padding: 0; width: 44px; border-radius: 50%; font-size: 1.4rem; }
     .gallery-head button[aria-disabled="true"] { opacity: .45; cursor: default; }
@@ -253,6 +254,7 @@
           <button id="next" type="button"><span aria-hidden="true">→</span><span class="de">Nächstes Beispiel</span><span class="en" lang="en">Next example</span></button>
         </div>
       </div>
+      <a class="listen" href="./entdecken?lang=de" data-lang-link><span class="de">Hör dir die sechs Beispiele an</span><span class="en" lang="en">Listen to all six examples</span></a>
       <div class="rail" id="examplesRail">
         <article class="scene folk">
           <p>Folk</p>
@@ -393,10 +395,10 @@
 
   <footer class="band">
     <a href="./"><span class="de">Zur Web-App</span><span class="en" lang="en">Open the web app</span></a>
-    <a href="imprint.html" data-legal><span class="de">Impressum</span><span class="en" lang="en">Legal notice</span></a>
-    <a href="privacy.html" data-legal><span class="de">Datenschutz</span><span class="en" lang="en">Privacy</span></a>
-    <a href="terms.html" data-legal><span class="de">Nutzungsbedingungen</span><span class="en" lang="en">Terms of use</span></a>
-    <a href="licenses.html" data-legal><span class="de">Lizenzen</span><span class="en" lang="en">Licenses</span></a>
+    <a href="imprint.html" data-lang-link><span class="de">Impressum</span><span class="en" lang="en">Legal notice</span></a>
+    <a href="privacy.html" data-lang-link><span class="de">Datenschutz</span><span class="en" lang="en">Privacy</span></a>
+    <a href="terms.html" data-lang-link><span class="de">Nutzungsbedingungen</span><span class="en" lang="en">Terms of use</span></a>
+    <a href="licenses.html" data-lang-link><span class="de">Lizenzen</span><span class="en" lang="en">Licenses</span></a>
   </footer>
 
   <script src="android-page/release.js"></script>
@@ -422,8 +424,8 @@
           if (a.dataset.lang === lang) a.setAttribute("aria-current", "true");
           else a.removeAttribute("aria-current");
         });
-        document.querySelectorAll("[data-legal]").forEach(function (a) {
-          a.href = a.getAttribute("href").split("?")[0] + (en ? "?lang=en" : "");
+        document.querySelectorAll("[data-lang-link]").forEach(function (a) {
+          a.search = "?lang=" + lang;
         });
         $("copied").textContent = "";
         if (!release) return;

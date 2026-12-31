@@ -34,7 +34,7 @@ LEGAL_PAGES = ("imprint.html", "privacy.html", "terms.html", "licenses.html")
 # aktuell, und ohne Netz gäbe es dort ohnehin nichts zu laden. /android leitet .github/cloudflare/_redirects auf die Datei.
 ANDROID_PAGE = "android.html"
 ANDROID_PAGE_DIR = "android-page"
-ONLINE_PAGES = ("./android", "./android.html")
+ONLINE_PAGES = ("./android", "./android.html", "./entdecken", "./discover.html")
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
@@ -52,10 +52,16 @@ def read_version_tag(root: Path) -> str:
 
 def collect_online_only_assets(root: Path) -> list[str]:
     """Dateien, die online gehen, aber nicht in die Caches des Service Workers gehören."""
-    if not (root / ANDROID_PAGE).is_file():
-        return []
-    files = sorted(f for f in (root / ANDROID_PAGE_DIR).iterdir() if f.suffix.lower() in {".webp", ".js"})
-    return [ANDROID_PAGE, *(f.relative_to(root).as_posix() for f in files)]
+    rels = []
+    for page, folder, extensions in (
+        (ANDROID_PAGE, ANDROID_PAGE_DIR, {".webp", ".js"}),
+        ("discover.html", "discover-page", {".css", ".js", ".m4a"}),
+    ):
+        if (root / page).is_file():
+            rels.append(page)
+            rels.extend(f.relative_to(root).as_posix() for f in sorted((root / folder).iterdir())
+                        if f.is_file() and f.suffix.lower() in extensions)
+    return rels
 
 
 def collect_assets(root: Path) -> list[str]:

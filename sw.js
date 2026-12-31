@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-017eaf3e1c6c";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-35353211300d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -182,7 +182,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=b972d2cd14d9",
+  "./index.html": "./index.html?h=4158e339eeb6",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
@@ -193,7 +193,7 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=85415cfad0dc",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=1850196e992e",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=84efa6d89324",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=048bbcff5ff3",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=95772a202472",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=c69f6e95494e",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=d2655c0c0a44",
@@ -213,8 +213,8 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=df95dd10d7a5",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=fb4902214628",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=01949fdb91e3",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=b05fdc1a0d07",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=833cdaac4c27",
   "./knowledge.js": "./knowledge.js?h=bc1d84cfccfe",
   "./version.js": "./version.js?h=68a1f6067bdd",
   "./js/music-utils.js": "./js/music-utils.js?h=7734a050efe5",
@@ -234,7 +234,7 @@ const PRECACHE_KEYS = {
   "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
-  "./js/navigation.js": "./js/navigation.js?h=f00b7c172ad0",
+  "./js/navigation.js": "./js/navigation.js?h=8a503a5c780d",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=7af572f298c0",
@@ -304,7 +304,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=647789ea97d0",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=1b97647758c1",
+  "./js/onboarding.js": "./js/onboarding.js?h=439660526a7e",
   "./js/exam-setup.js": "./js/exam-setup.js?h=29a54a867714",
   "./js/exam.js": "./js/exam.js?h=94a916efe316",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -365,25 +365,25 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=d1e0b6e3a92f",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=400d1a40298b",
-  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=b3ba24055517",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=9766799d0ade",
-  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=2dcb5ebc3f68",
-  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=a0c270665b5a",
-  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=0b004abd1582",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=d9901a99da68",
-  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=5f9e21de7163",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=840312a33076",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=6c9d10477ba9",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=5b7437c037a4",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=6dce9b634df2",
-  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=893d72c53991",
-  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=580c50d34453",
-  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=3e3b2f299640",
-  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=c99cc69866b0",
-  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=34f52245c59c",
-  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=6993063a2bd7",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=2dbe3d14f808",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=fa4880171d7d",
+  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=58bf89a8cb97",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=9ea254901109",
+  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=773524c6d765",
+  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=07e31e5ecbd4",
+  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=b596bdfa84a2",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=6ccc945493ca",
+  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=53f9e475e5fd",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=349b6f2a4cc8",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=722cb62f0452",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=647e5734fd02",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=69107f3d0157",
+  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=e5f2462dd9c6",
+  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=a98c41f5cc86",
+  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=0934bd494e1f",
+  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=aacdcb96ae87",
+  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=98cf4db58131",
+  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=ade5750b9b90",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=00af1499485c",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=f9968eb92af4",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=d22763793ce0",
@@ -405,7 +405,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=951c892bdc5c",
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=501bd97dfcb8",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=a3220e36f352",
-  "./legal.js": "./legal.js?h=09a5bd3ce7df",
+  "./legal.js": "./legal.js?h=c70ba5e92102",
   "./js/whats-new.js": "./js/whats-new.js?h=56dd061817e4&v=2",
   "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=082b75d71127&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
@@ -452,7 +452,7 @@ const RUNTIME_KEY_BY_HREF = new Map(
 );
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download). Ohne Netz erscheint die App.
-const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html"].map((url) => new URL(url, self.location).href));
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./entdecken", "./discover.html"].map((url) => new URL(url, self.location).href));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL("./android/", self.location).href;
 

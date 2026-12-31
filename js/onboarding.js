@@ -750,6 +750,7 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
       consumePendingHomeworkIfAny();
     }
     openPendingAppInstallGuide();
+    openPendingDiscoverTarget();
   }, exitDuration);
 }
 
@@ -847,7 +848,50 @@ function applyRestoredNativeAppState() {
   if (typeof state.updateQuickStartLabel === "function") state.updateQuickStartLabel();
 }
 
+// Nur die sechs festen Ziele von /entdecken. Der Link trägt weder Einstellungen
+// noch Profildaten und wird nach der Einführung genau einmal eingelöst.
+let pendingDiscoverTarget = null;
+
+function captureDiscoverTarget(hash) {
+  const targets = new Map([
+    ["#discover=cadence", "cadence"],
+    ["#discover=rhythm", "rhythm-dictation"],
+    ["#discover=piano", "solfege"],
+    ["#discover=guitar", "tab-place"],
+    ["#discover=studio", "prod-balance"],
+    ["#discover=sound", "appearance"]
+  ]);
+  pendingDiscoverTarget = targets.get(hash) || null;
+  if (pendingDiscoverTarget) clearWebMoveHash();
+}
+
+function openPendingDiscoverTarget() {
+  const mode = pendingDiscoverTarget;
+  pendingDiscoverTarget = null;
+  if (!mode || state.exam?.active || state.currentView !== "home") return false;
+  if (mode === "appearance") {
+    openSettingsModal();
+    requestAnimationFrame(() => {
+      const current = document.querySelector("#appearanceGroup [aria-pressed=true], #appearanceGroup button.active");
+      current?.focus({ preventScroll: true });
+      document.getElementById("settingsAppearanceGroupLabel")?.scrollIntoView({ block: "start" });
+    });
+    return true;
+  }
+  if (!isModeAllowedInExplorerMix(mode)) return false;
+  const level = getExerciseModeCurrentLevel(mode);
+  if (isExplorerModeEnabled() && !isLevelWithinExplorerLimit(mode, level)) {
+    applyModeAndLevelFromConfig({ mode, level: 1 });
+  } else {
+    state.setMode(mode);
+  }
+  state.exerciseReturnView = "home";
+  switchView("exercise", { preserveBpm: true });
+  return true;
+}
+
 function initStartupSplash() {
+  captureDiscoverTarget(window.location?.hash);
   hydrateMascotStaticSlots();
   if (typeof capturePendingHomeworkFromLocation === "function") {
     capturePendingHomeworkFromLocation();
@@ -892,6 +936,10 @@ function initStartupSplash() {
       return;
     }
 
+    if (openPendingDiscoverTarget()) {
+      splash?.classList.add("splash-out", "splash-hidden");
+      return;
+    }
     openPendingAppInstallGuide();
     if (!splash) return;
 
