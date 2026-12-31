@@ -1748,6 +1748,7 @@
 }
 
 .welcome-beginner-step-pill {
+  align-self: center;
   margin-bottom: 0.45rem;
 }
 
@@ -1778,6 +1779,85 @@
   font-weight: 600;
   color: var(--raccoon-mid);
   line-height: 1.44;
+}
+
+/* Bausteine der Musik (js/welcome-blocks.js): je Karte zwei Klänge zum Vergleichen */
+.welcome-sound-cards {
+  width: 100%;
+  display: grid;
+  gap: 0.48rem;
+  text-align: start;
+}
+
+.welcome-sound-card {
+  padding: 0.55rem 0.75rem 0.7rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+}
+
+.welcome-sound-card strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  line-height: 1.28;
+}
+
+.welcome-sound-card p {
+  margin: 0.08rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+  line-height: 1.35;
+}
+
+.welcome-sound-pair {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.welcome-sound-btn {
+  min-height: 44px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background-color: var(--sage-soft);
+  color: var(--raccoon-dark);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.welcome-sound-card:nth-child(even) .welcome-sound-btn {
+  background-color: var(--peach-soft);
+}
+
+.welcome-sound-btn.is-playing {
+  border-color: var(--raccoon-dark);
+  box-shadow: inset 0 0 0 1px var(--raccoon-dark);
+}
+
+.welcome-sound-btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.welcome-sound-btn.is-playing svg {
+  fill: currentColor;
 }
 
 .welcome-beginner-encourage-card {

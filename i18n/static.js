@@ -925,8 +925,8 @@ registerColocatedStatic({
     hu: "Bevezető kezdőknek • 1 / 3"
   },
   "welcome.begStep1Title": {
-    de: "Die Bausteine der Musik – leicht erklärt",
-    en: "The Building Blocks of Music — Made Simple",
+    de: "Die Bausteine der Musik",
+    en: "The Building Blocks of Music",
     fr: "Les bases de la musique — expliquées simplement",
     es: "Las bases de la música, explicadas de forma sencilla",
     it: "I mattoni della musica, spiegati semplice",
@@ -947,212 +947,73 @@ registerColocatedStatic({
     ko: "음악을 이루는 요소, 쉽게 알아보기",
     hu: "A zene építőkövei – egyszerűen"
   },
-  "welcome.begStep1Sub": {
-    de: "Was für Musiker selbstverständlich klingt, besteht aus vier einfachen Grundideen:",
-    en: "Terms that musicians take for granted come down to four simple ideas:",
-    fr: "Ce qui semble évident aux musiciens repose sur quatre idées toutes simples :",
-    es: "Lo que a los músicos les parece obvio se basa en cuatro ideas muy sencillas:",
-    it: "Ciò che per i musicisti sembra scontato si basa su quattro semplici idee:",
-    pl: "To, co dla muzyków brzmi oczywiście, opiera się na czterech prostych ideach:",
-    cs: "To, co hudebníkům připadá samozřejmé, stojí na čtyřech jednoduchých myšlenkách:",
-    uk: "Те, що для музикантів звучить звично, складається з чотирьох простих ідей:",
-    ur: "جو اصطلاحات موسیقاروں کے لیے عام ہیں وہ دراصل چار سادہ تصورات پر مشتمل ہیں:",
-    tr: "Müzisyenlerin sıkça kullandığı terimler aslında dört basit fikre dayanır:",
-    ar: "المصطلحات التي يراها الموسيقيون بديهية تختصر في أربع أفكار بسيطة:",
-    nl: "Wat voor muzikanten vanzelfsprekend klinkt, bestaat uit vier eenvoudige basisideeën:",
-    sv: "Begrepp som musiker tar för givna bygger på fyra enkla idéer:",
-    da: "Når du lytter til musik, kan du begynde med at lægge mærke til fire ting.",
-    no: "Det som virker selvfølgelig for musikere, består av fire enkle grunnideer:",
-    el: "Όροι που οι μουσικοί θεωρούν αυτονόητους βασίζονται σε τέσσερις απλές ιδέες:",
-    fi: "Muusikoille itsestään selvät termit palautuvat neljään yksinkertaiseen ajatukseen:",
-    pt: "Termos que músicos usam no dia a dia se resumem a quatro ideias simples:",
-    ja: "音楽でよく使われる言葉も、もとをたどれば4つのシンプルな考え方です。",
-    ko: "음악가에게는 당연하게 들리는 것도 네 가지 간단한 기본 개념으로 이루어져 있어요.",
-    hu: "Ami a zenészeknek magától értetődő, négy egyszerű alapgondolatból áll:"
+  "welcome.blocksSub": {
+    de: "Tippe an und hör den Unterschied.",
+    en: "Tap and hear the difference."
   },
-  "welcome.begTermIntervalsTitle": {
-    de: "Intervalle (Ton-Abstände)",
-    en: "Intervals (Distances Between Notes)",
-    fr: "Intervalles (écart entre les notes)",
-    es: "Intervalos (distancia entre notas)",
-    it: "Intervalli (distanze tra note)",
-    pl: "Interwały (odległości między dźwiękami)",
-    cs: "Intervaly (vzdálenosti tónů)",
-    uk: "Інтервали (відстані між нотами)",
-    ur: "انٹرولز (سُروں کا درمیانی فاصلہ)",
-    tr: "Aralıklar (Sesler Arasındaki Mesafeler)",
-    ar: "المسافات الموسيقية (الأبعاد بين النغمات)",
-    nl: "Intervallen (Toonafstanden)",
-    sv: "Intervall (avstånd mellan toner)",
-    da: "Intervaller (toneafstande)",
-    no: "Intervaller (toneavstander)",
-    el: "Διαστήματα (αποστάσεις ανάμεσα σε νότες)",
-    fi: "Intervallit (sävelten etäisyydet)",
-    pt: "Intervalos (distâncias entre notas)",
-    ja: "音程（音と音のへだたり）",
-    ko: "음정 (두 음 사이의 거리)",
-    hu: "Hangközök (két hang távolsága)"
+  "welcome.blockIntervalsTitle": {
+    de: "Intervalle",
+    en: "Intervals"
   },
-  "welcome.begTermIntervalsDesc": {
-    de: "Ein Intervall ist einfach der Abstand zwischen zwei Tönen – wie zwei Treppenstufen. Liegen sie nah beieinander, klingt es nach einem kleinen Schritt; liegen sie weit auseinander, nach einem großen Sprung. Aus solchen Sprüngen entsteht jede Melodie.",
-    en: "An interval is simply the distance between two notes — like steps on a staircase. Close notes sound like a small step; distant notes sound like a wide leap. Every melody is built from these steps and leaps.",
-    fr: "Un intervalle est simplement la distance entre deux notes — comme deux marches d’escalier. Proches, elles forment un petit pas ; éloignées, un grand saut. Toutes les mélodies naissent de ces pas et sauts.",
-    es: "Un intervalo es simplemente la distancia entre dos notas, como dos peldaños de una escalera. Si están cerca, es un paso pequeño; si están lejos, un gran salto. Todas las melodías nacen de estos pasos y saltos.",
-    it: "Un intervallo è semplicemente la distanza tra due note, come due gradini di una scala. Se sono vicine è un piccolo passo; se sono lontane, un grande salto. Ogni melodia nasce da questi passi e salti.",
-    pl: "Interwał to po prostu odległość między dwoma dźwiękami — jak stopnie na schodach. Bliskie dźwięki brzmią jak mały krok, a odległe jak duży skok. Z takich kroków i skoków powstaje każda melodia.",
-    cs: "Interval je prostě vzdálenost mezi dvěma tóny – jako mezi dvěma schody. Když jsou blízko sebe, zní to jako malý krok, když jsou daleko, jako velký skok. Z takových kroků a skoků vzniká každá melodie.",
-    uk: "Інтервал — це просто відстань між двома звуками, наче сходинки. Близькі ноти звучать як малий крок, далекі — як широкий стрибок. Із таких кроків і стрибків будується кожна мелодія.",
-    ur: "انٹرول صرف دو سُروں کے درمیان فاصلے کا نام ہے — جیسے سیڑھی کے دو قدم۔ قریبی سُر چھوٹے قدم جیسے اور دور کے سُر بڑی چھلانگ جیسے لگتے ہیں۔ ہر دھن انہیں سے بنتی ہے۔",
-    tr: "Aralık, iki ses arasındaki mesafedir — tıpkı bir merdivenin basamakları gibi. Yakın sesler küçük bir adım, uzak sesler ise geniş bir sıçrama gibi duyulur. Her melodi bu adım ve sıçramalardan oluşur.",
-    ar: "المسافة هي ببساطة البُعد بين نغمتين — مثل درجتين على سلّم. النغمات المتقاربة تبدو كخطوة صغيرة، والمتباعدة كقفزة واسعة. وكل لحن يُبنى من هذه الخطوات والقفزات.",
-    nl: "Een interval is simpelweg de afstand tussen twee tonen — zoals treden van een trap. Liggen ze dicht bij elkaar, dan klinkt het als een kleine stap; liggen ze ver uit elkaar, als een grote sprong. Uit zulke stappen en sprongen ontstaat elke melodie.",
-    sv: "Ett intervall är helt enkelt avståndet mellan två toner – som trappsteg. Toner nära varandra låter som ett litet steg, toner långt ifrån varandra som ett stort språng. Alla melodier byggs av sådana steg och språng.",
-    da: "Et interval er afstanden mellem to toner. Syng den første tone, og lyt til den næste. Er den tæt på, som et lille skridt, eller skal du tage et stort spring?",
-    no: "Et intervall er rett og slett avstanden mellom to toner – som trinn i en trapp. Ligger de nær hverandre, høres det ut som et lite steg; ligger de langt fra hverandre, som et stort sprang. Alle melodier bygges av slike steg og sprang.",
-    el: "Διάστημα είναι απλώς η απόσταση ανάμεσα σε δύο νότες, όπως τα σκαλοπάτια μιας σκάλας. Οι κοντινές νότες ακούγονται σαν μικρό βήμα, οι μακρινές σαν μεγάλο πήδημα. Κάθε μελωδία χτίζεται από τέτοια βήματα και πηδήματα.",
-    fi: "Intervalli on yksinkertaisesti kahden sävelen välinen etäisyys – kuin portaikon askelmat. Lähekkäiset sävelet kuulostavat pieneltä askelelta, kaukaiset suurelta hypyltä. Jokainen melodia rakentuu näistä askelista ja hypyistä.",
-    pt: "Um intervalo é simplesmente a distância entre duas notas, como os degraus de uma escada. Notas próximas soam como um passo pequeno; notas distantes, como um salto grande. Toda melodia nasce desses passos e saltos.",
-    ja: "音程とは、2つの音のへだたりのことです。階段の段数のように考えてみましょう。近い音は小さな一歩、離れた音は大きなジャンプに聞こえます。どんなメロディも、この歩みとジャンプでできています。",
-    ko: "음정은 두 음 사이의 거리예요. 계단 두 칸을 떠올려 보세요. 가까우면 작은 걸음처럼, 멀면 큰 도약처럼 들려요. 모든 멜로디는 이런 걸음과 도약으로 이루어져요.",
-    hu: "A hangköz egyszerűen két hang távolsága, akár két lépcsőfok között. Ha közel vannak egymáshoz, kis lépésnek hallod, ha messze, nagy ugrásnak. Ilyen lépésekből és ugrásokból épül fel minden dallam."
+  "welcome.blockIntervalsDesc": {
+    de: "Der Abstand zwischen zwei Tönen.",
+    en: "The distance between two notes."
   },
-  "welcome.begTermChordsTitle": {
-    de: "Akkorde (Zusammenklänge)",
-    en: "Chords (Notes Sounding Together)",
-    fr: "Accords (notes jouées ensemble)",
-    es: "Acordes (notas tocadas a la vez)",
-    it: "Accordi (suoni simultanei)",
-    pl: "Akordy (współbrzmienia)",
-    cs: "Akordy (souzvuky)",
-    uk: "Акорди (співзвуччя)",
-    ur: "کورڈز (اکٹھے بجنے والے سُر)",
-    tr: "Akorlar (Birlikte Tınlayan Sesler)",
-    ar: "التآلفات (نغمات تُعزف معًا)",
-    nl: "Akkoorden (Samenklanken)",
-    sv: "Ackord (samklanger)",
-    da: "Akkorder (samklange)",
-    no: "Akkorder (samklanger)",
-    el: "Συγχορδίες (νότες που ηχούν μαζί)",
-    fi: "Soinnut (yhdessä soivat sävelet)",
-    pt: "Acordes (notas que soam juntas)",
-    ja: "コード（重なって響く音）",
-    ko: "코드 (함께 울리는 음)",
-    hu: "Akkordok (együtt szóló hangok)"
+  "welcome.blockStep": {
+    de: "Schritt",
+    en: "Step"
   },
-  "welcome.begTermChordsDesc": {
-    de: "Wenn drei oder mehr Töne gleichzeitig erklingen, nennt man das einen Akkord. Die beiden wichtigsten Klangfarben sind Dur (wirkt oft hell, offen, strahlend) und Moll (wirkt oft weich, nachdenklich, warm).",
-    en: "When three or more notes ring out at the same time, they form a chord. The two most important colors are Major (often bright, open, sunny) and Minor (often soft, reflective, warm).",
-    fr: "Lorsque trois notes ou plus résonnent en même temps, elles forment un accord. Les deux couleurs principales sont Majeur (souvent lumineux, ouvert) et Mineur (souvent doux, pensif, chaleureux).",
-    es: "Cuando suenan tres o más notas al mismo tiempo, forman un acorde. Los dos colores principales son mayor (a menudo luminoso, abierto) y menor (a menudo suave, pensativo, cálido).",
-    it: "Quando tre o più note risuonano insieme, formano un accordo. I due colori principali sono maggiore (spesso luminoso, aperto, solare) e minore (spesso morbido, riflessivo, caldo).",
-    pl: "Gdy trzy lub więcej dźwięków brzmi jednocześnie, tworzą akord. Dwa najważniejsze kolory to Dur (często jasny, otwarty, pogodny) oraz Moll (często miękki, refleksyjny, ciepły).",
-    cs: "Když zazní tři nebo více tónů současně, říká se tomu akord. Dvě nejdůležitější barvy jsou dur (působí často světle, otevřeně, zářivě) a moll (působí často měkce, zamyšleně, hřejivě).",
-    uk: "Коли три або більше звуків лунають одночасно, це акорд. Дві головні барви — Мажор (світлий, відкритий, сонячний) та Мінор (м’який, задумливий, теплий).",
-    ur: "جب تین یا زیادہ سُر ایک ساتھ گونجتے ہیں تو کورڈ بنتا ہے۔ دو اہم ترین رنگ میجر (روشن اور کھلا) اور مائنر (نرم، گہرا اور پُرسکون) ہیں۔",
-    tr: "Üç veya daha fazla ses aynı anda tınladığında bir akor oluşturur. En önemli iki renk Majör (genellikle parlak, açık, güneşli) ve Minördür (genellikle yumuşak, düşünceli, sıcak).",
-    ar: "عندما ترنّ ثلاث نغمات أو أكثر في الوقت نفسه، تشكّل تآلفًا. وأهم لونين هما الكبير (مشرق ومفتوح غالبًا) والصغير (ناعم ودافئ وتأمّلي غالبًا).",
-    nl: "Wanneer drie of meer tonen tegelijk klinken, noem je dat een akkoord. De twee belangrijkste klankkleuren zijn majeur (klinkt vaak helder, open, stralend) en mineur (klinkt vaak zacht, peinzend, warm).",
-    sv: "När tre eller fler toner klingar samtidigt bildar de ett ackord. De två viktigaste färgerna är dur (ofta ljus, öppen, solig) och moll (ofta mjuk, eftertänksam, varm).",
-    da: "Når flere toner klinger sammen, kan de danne en akkord. Lyt til en durtreklang og en moltreklang med samme grundtone. Kun den midterste tone flytter sig, men hele klangen ændrer sig.",
-    no: "Når tre eller flere toner klinger samtidig, kalles det en akkord. De to viktigste klangfargene er dur (virker ofte lys, åpen, strålende) og moll (virker ofte myk, ettertenksom, varm).",
-    el: "Όταν τρεις ή περισσότερες νότες ηχούν ταυτόχρονα, σχηματίζουν μια συγχορδία. Τα δύο σημαντικότερα χρώματα είναι η μείζονα (συχνά φωτεινή, ανοιχτή, ηλιόλουστη) και η ελάσσονα (συχνά απαλή, στοχαστική, ζεστή).",
-    fi: "Kun kolme säveltä tai useampi soi yhtä aikaa, syntyy sointu. Kaksi tärkeintä sointiväriä ovat duuri (usein kirkas, avoin, aurinkoinen) ja molli (usein pehmeä, mietteliäs, lämmin).",
-    pt: "Quando três ou mais notas soam ao mesmo tempo, elas formam um acorde. As duas cores mais importantes são maior (muitas vezes claro, aberto, ensolarado) e menor (muitas vezes suave, reflexivo, acolhedor).",
-    ja: "3つ以上の音が同時に響くと、コード（和音）になります。いちばん大切な2つの響きは、メジャー（明るく開放的）とマイナー（やわらかく、しっとり）です。",
-    ko: "세 개 이상의 음이 동시에 울리는 것을 코드(화음)라고 해요. 가장 중요한 두 가지 색깔은 메이저(대체로 밝고 시원하고 환한 느낌)와 마이너(대체로 부드럽고 차분하고 따뜻한 느낌)예요.",
-    hu: "Ha három vagy több hang szól egyszerre, azt akkordnak hívjuk. A két legfontosabb színe a dúr (gyakran világos, nyitott, ragyogó) és a moll (gyakran lágy, elgondolkodó, meleg)."
+  "welcome.blockLeap": {
+    de: "Sprung",
+    en: "Leap"
   },
-  "welcome.begTermCadencesTitle": {
-    de: "Kadenzen (Harmonische Wegweiser)",
-    en: "Cadences (Harmonic Signposts)",
-    fr: "Cadences (repères harmoniques)",
-    es: "Cadencias (puntos de referencia armónicos)",
-    it: "Cadenze (segnali armonici)",
-    pl: "Kadencje (harmoniczne drogowskazy)",
-    cs: "Kadence (harmonické ukazatele)",
-    uk: "Каденції (гармонічні орієнтири)",
-    ur: "کیڈنسز (ہم آہنگی کے اشارے)",
-    tr: "Kadanslar (Armonik İşaret Levhaları)",
-    ar: "القفلات الموسيقية (إشارات الهارموني)",
-    nl: "Cadensen (Harmonische wegwijzers)",
-    sv: "Kadenser (harmoniska vägvisare)",
-    da: "Kadencer (musikalske afslutninger)",
-    no: "Kadenser (harmoniske veivisere)",
-    el: "Πτώσεις (αρμονικοί δείκτες πορείας)",
-    fi: "Kadenssit (harmonian tienviitat)",
-    pt: "Cadências (placas de sinalização da harmonia)",
-    ja: "カデンツ（和音の道しるべ）",
-    ko: "화음 진행 (화성의 이정표)",
-    hu: "Kadenciák (harmóniai útjelzők)"
+  "welcome.blockChordsTitle": {
+    de: "Akkorde",
+    en: "Chords"
   },
-  "welcome.begTermCadencesDesc": {
-    de: "Eine Kadenz ist eine kurze Folge von Akkorden – wie Satzzeichen in einer Geschichte. Manche Akkorde bauen Spannung auf (wie ein Fragezeichen), andere führen wieder entspannt nach Hause zum Grundton (wie ein Punkt am Satzende).",
-    en: "A cadence is a short sequence of chords — like punctuation in a story. Some chords build tension (like a question mark), while others resolve calmly back home to the tonic (like a period at the end of a sentence).",
-    fr: "Une cadence est une courte suite d’accords — comme la ponctuation d’une phrase. Certains accords créent du suspense (comme un point d’interrogation), d’autres ramènent au calme sur la note de repos (comme un point final).",
-    es: "Una cadencia es una breve sucesión de acordes, como la puntuación de una frase. Algunos acordes crean suspense (como un signo de interrogación), otros devuelven la calma a la nota de reposo (como un punto final).",
-    it: "Una cadenza è una breve successione di accordi, come la punteggiatura di una frase. Alcuni accordi creano tensione (come un punto interrogativo), altri riportano serenamente a casa sulla tonica (come un punto fermo).",
-    pl: "Kadencja to krótki ciąg akordów — jak znaki przestankowe w opowieści. Jedne akordy budują napięcie (jak znak zapytania), inne spokojnie wracają do dźwięku podstawowego (jak kropka na końcu zdania).",
-    cs: "Kadence je krátký sled akordů – jako interpunkce v příběhu. Některé akordy vytvářejí napětí (jako otazník), jiné tě zase v klidu dovedou domů k základnímu tónu (jako tečka na konci věty).",
-    uk: "Каденція — це коротка послідовність акордів, мов розділові знаки в історії. Одні акорди створюють напругу (як знак питання), інші спокійно повертають додому до тоніки (як крапка в кінці речення).",
-    ur: "کیڈنس کورڈز کا ایک چھوٹا سلسلہ ہے — جیسے کہانی میں رموزِ اوقاف۔ کچھ کورڈز تجسس پیدا کرتے ہیں (جیسے سوالیہ نشان) اور کچھ واپس بنیادی سُر پر سکون دیتے ہیں (جیسے جملے کے آخر میں فل اسٹاپ)۔",
-    tr: "Kadans, kısa bir akor dizisidir — bir hikâyedeki noktalama işaretleri gibi. Bazı akorlar gerilim kurar (soru işareti gibi), bazıları ise sakinleşerek toniğe, yani eve döner (cümle sonundaki nokta gibi).",
-    ar: "القفلة هي تتابع قصير من التآلفات — مثل علامات الترقيم في القصة. بعض التآلفات تبني التوتر (كعلامة الاستفهام)، وأخرى تحلّ بهدوء عائدةً إلى درجة القرار (كالنقطة في نهاية الجملة).",
-    nl: "Een cadens is een korte reeks akkoorden — zoals leestekens in een verhaal. Sommige akkoorden bouwen spanning op (zoals een vraagteken), andere brengen je weer rustig thuis naar de grondtoon (zoals een punt aan het eind van een zin).",
-    sv: "En kadens är en kort följd av ackord – som skiljetecken i en berättelse. Vissa ackord bygger upp spänning (som ett frågetecken), andra löser upp sig lugnt hem till tonikan (som en punkt i slutet av meningen).",
-    da: "En kadence er en række akkorder, der kan få en frase til at lyde afsluttet eller åben. Lyt til den sidste akkord. Føles den som et punktum, eller venter du på mere?",
-    no: "En kadens er en kort rekke av akkorder – som tegnsetting i en fortelling. Noen akkorder bygger opp spenning (som et spørsmålstegn), mens andre leder rolig hjem igjen til grunntonen (som et punktum på slutten av en setning).",
-    el: "Πτώση είναι μια σύντομη σειρά συγχορδιών, σαν τα σημεία στίξης σε μια ιστορία. Μερικές συγχορδίες δημιουργούν ένταση (σαν ερωτηματικό), άλλες επιστρέφουν ήρεμα στην τονική (σαν τελεία στο τέλος μιας πρότασης).",
-    fi: "Kadenssi on lyhyt sointujen ketju – kuin välimerkit tarinassa. Jotkin soinnut luovat jännitettä (kuin kysymysmerkki), toiset taas palaavat levollisesti kotiin toonikalle (kuin piste lauseen lopussa).",
-    pt: "Uma cadência é uma sequência curta de acordes, como a pontuação em uma história. Alguns acordes criam tensão (como um ponto de interrogação), outros voltam com calma para casa, a tônica (como um ponto final).",
-    ja: "カデンツは、和音の短いつながりです。文章の句読点のような役目をします。緊張を高める和音は「？」のように、トニックへ落ち着く和音は文末の「。」のように働きます。",
-    ko: "화음 진행은 이야기의 문장 부호처럼 흐름을 나누고 매듭짓는 짧은 화음의 줄이에요. 어떤 화음은 물음표처럼 긴장을 만들고, 어떤 화음은 마침표처럼 편안하게 으뜸음으로 돌아와요.",
-    hu: "A kadencia rövid akkordsor, olyan, mint az írásjelek egy történetben. Egyes akkordok feszültséget építenek (mint a kérdőjel), mások megnyugtatóan hazavezetnek az alaphanghoz (mint a pont a mondat végén)."
+  "welcome.blockChordsDesc": {
+    de: "Mehrere Töne, die zusammen klingen.",
+    en: "Several notes sounding together."
   },
-  "welcome.begTermScalesTitle": {
-    de: "Tonleitern, Solfège & Rhythmus",
-    en: "Scales, Solfège & Rhythm",
-    fr: "Gammes, Solfège & Rythme",
-    es: "Escalas, solfeo y ritmo",
-    it: "Scale, solfeggio e ritmo",
-    pl: "Skale, Solfeż i Rytm",
-    cs: "Stupnice, solmizace a rytmus",
-    uk: "Гами, Сольфеджіо та Ритм",
-    ur: "اسکیلز، سولفیج اور ردھم",
-    tr: "Gamlar, Solfej ve Ritim",
-    ar: "السلالم والصولفيج والإيقاع",
-    nl: "Toonladders, solfège & ritme",
-    sv: "Skalor, solfège och rytm",
-    da: "Skalaer, solfège og rytme",
-    no: "Skalaer, solfège og rytme",
-    el: "Κλίμακες, σολφέζ και ρυθμός",
-    fi: "Asteikot, solmisaatio ja rytmi",
-    pt: "Escalas, solfejo e ritmo",
-    ja: "音階、階名、リズム",
-    ko: "음계, 계이름, 리듬",
-    hu: "Skálák, szolmizáció és ritmus"
+  "welcome.blockMajor": {
+    de: "Dur",
+    en: "Major"
   },
-  "welcome.begTermScalesDesc": {
-    de: "Eine Tonleiter ist der Ton-Vorrat eines Liedes. Mit Solfège (Do–Re–Mi) bekommt jede Stufe einen festen Rufnamen im Ohr, und der Rhythmus gibt der Musik ihren Puls, zu dem man automatisch mitwippt.",
-    en: "A scale is the pool of notes a song uses. Solfège (Do–Re–Mi) gives each scale step a familiar name in your ear, while rhythm provides the steady pulse you tap your foot to.",
-    fr: "Une gamme est la réserve de notes d’un morceau. Le solfège (Do–Ré–Mi) donne un prénom familier à chaque degré, et le rythme apporte la pulsation régulière.",
-    es: "Una escala es la reserva de notas de una pieza. El solfeo (Do–Re–Mi) da un nombre familiar a cada grado, y el ritmo aporta el pulso regular.",
-    it: "Una scala è l’insieme di note usate in un brano. Con il solfeggio (Do–Re–Mi) ogni grado acquista un nome familiare per l’orecchio, mentre il ritmo dà alla musica il battito regolare su cui muoversi.",
-    pl: "Skala to zestaw dźwięków utworu. Solfeż (Do–Re–Mi) nadaje każdemu stopniowi stałe imię w uchu, a rytm daje muzyce puls, do którego noga sama tupie.",
-    cs: "Stupnice je zásoba tónů, ze kterých je píseň. Díky solmizaci (do–re–mi) dostane každý stupeň pevné jméno v uchu a rytmus dává hudbě puls, do kterého si sama noha podupává.",
-    uk: "Гама — це набір нот пісні. Сольфеджіо (До–Ре–Мі) дає кожному ступеню власне ім’я для слуху, а ритм задає пульс, під який хочеться рухатися.",
-    ur: "اسکیل کسی گیت کے سُروں کا مجموعہ ہے۔ سولفیج (Do–Re–Mi) ہر درجے کو کان میں ایک پہچان دیتا ہے، اور ردھم موسیقی کو وہ نبض دیتا ہے جس پر قدم خود بخود تھپتھپاتے ہیں۔",
-    tr: "Gam, bir şarkının kullandığı ses havuzudur. Solfej (Do–Re–Mi) gamdaki her basamağa kulağında tanıdık bir ad verir; ritim ise ayağınla tempo tuttuğun düzenli nabzı sağlar.",
-    ar: "السلم هو مجموعة النغمات التي تستخدمها المقطوعة. والصولفيج (Do–Re–Mi) يمنح كل درجة اسمًا مألوفًا في أذنك، بينما يمنح الإيقاع النبض الثابت الذي تتفاعل معه.",
-    nl: "Een toonladder is de voorraad noten die een lied gebruikt. Met solfège (Do–Re–Mi) krijgt elke trap een vertrouwde roepnaam in je oor, en het ritme geeft de muziek haar puls waarop je vanzelf meetikt.",
-    sv: "En skala är det tonförråd som en låt använder. Solfège (Do–Re–Mi) ger varje skalsteg ett välbekant namn i örat, och rytmen ger den stadiga puls som du stampar takten till.",
-    da: "En skala er en række toner i en bestemt rækkefølge. Med solfège synger du trinnene på stavelser som Do, Re og Mi. Prøv at holde pulsen med foden, mens du synger en rytme med korte og lange toner.",
-    no: "En skala er toneforrådet til en sang. Med solfège (Do–Re–Mi) får hvert skalatrinn et fast kallenavn i øret, og rytmen gir musikken sin puls som man automatisk vipper med foten til.",
-    el: "Κλίμακα είναι το απόθεμα από νότες που χρησιμοποιεί ένα τραγούδι. Το σολφέζ (Do–Re–Mi) δίνει σε κάθε βαθμίδα ένα οικείο όνομα στο αυτί σου, ενώ ο ρυθμός δίνει τον σταθερό παλμό που χτυπάς με το πόδι.",
-    fi: "Asteikko on sävelvarasto, josta kappale ammentaa. Solmisaatio (do–re–mi) antaa jokaiselle asteikon sävelelle tutun nimen korvassasi, ja rytmi tuo tasaisen perussykkeen, jonka tahdissa jalka naputtaa.",
-    pt: "Uma escala é o conjunto de notas que uma música usa. O solfejo (Do–Re–Mi) dá um nome familiar a cada grau da escala, e o ritmo traz o pulso constante que você marca com o pé.",
-    ja: "音階は、曲で使われる音の集まりです。階名（ドレミ）を使うと、音階のそれぞれの音を耳で覚えやすくなります。リズムは、足で拍を取りたくなるような一定のビートを生み出します。",
-    ko: "음계는 한 곡에서 쓰이는 음을 모아 놓은 거예요. 계이름(도레미)을 쓰면 음계의 각 음을 귀로 기억하기 쉬워져요. 리듬은 저절로 발을 까딱이게 하는 일정한 박을 만들어 줘요.",
-    hu: "A skála egy dal hangkészlete. A szolmizációval (dó–ré–mi) minden fok saját nevet kap a füledben, a ritmus pedig megadja a zene lüktetését, amelyre önkéntelenül is mozdul a lábad."
+  "welcome.blockMinor": {
+    de: "Moll",
+    en: "Minor"
+  },
+  "welcome.blockCadencesTitle": {
+    de: "Kadenzen",
+    en: "Cadences"
+  },
+  "welcome.blockCadencesDesc": {
+    de: "Akkorde, die Spannung aufbauen und lösen.",
+    en: "Chords that build tension and release it."
+  },
+  "welcome.blockOpen": {
+    de: "Offen",
+    en: "Unfinished"
+  },
+  "welcome.blockHome": {
+    de: "Angekommen",
+    en: "Home"
+  },
+  "welcome.blockScalesTitle": {
+    de: "Tonleiter und Rhythmus",
+    en: "Scale and rhythm"
+  },
+  "welcome.blockScalesDesc": {
+    de: "Mit Rhythmus wird aus acht Tönen ein Lied.",
+    en: "Rhythm turns eight notes into a song."
+  },
+  "welcome.blockScale": {
+    de: "Tonleiter",
+    en: "Scale"
+  },
+  "welcome.blockSong": {
+    de: "Lied",
+    en: "Song"
   },
   "welcome.begStep2Tag": {
     de: "Einsteiger-Tour • 2 / 3",

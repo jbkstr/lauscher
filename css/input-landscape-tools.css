@@ -3733,6 +3733,11 @@ html.is-pinch-zoomed .view-container {
     padding: 0.68rem;
   }
 
+  .welcome-sound-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.48rem;
+  }
+
   .welcome-beginner-preset-btn {
     grid-column: 1 / -1;
   }

@@ -115,13 +115,25 @@ function pauseWelcomeOnboardingForBackground() {
     clearTimeout(_welcomeOnboardingState.autoTimer);
     _welcomeOnboardingState.autoTimer = null;
   }
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   const activeSteps = getActiveWelcomeWizardSteps();
   const activeStepId = activeSteps[_welcomeOnboardingState.currentStep];
   if (activeStepId === "welcomeStepGreet") {
     document.getElementById("welcomeAutoFill")?.classList.remove("is-counting");
     if (typeof fadeOutWelcomeMusic === "function") fadeOutWelcomeMusic();
   }
+}
+
+/** Hörbeispiele der Schritte anhalten (js/welcome-first-sound.js und das Lazy-Modul js/welcome-blocks.js) */
+function stopWelcomeSounds() {
+  stopWelcomeFirstSound();
+  if (typeof stopWelcomeBlocks === "function") stopWelcomeBlocks();
+}
+
+/** Hörbeispiel aus „Die Bausteine der Musik“ (Lazy-Modul js/welcome-blocks.js) */
+function pressWelcomeBlock(key) {
+  prepareAudioNonBlocking(); // iPhone: direkt beim Tipp
+  ensureLazyModuleLoaded("welcome-blocks").then(ok => { if (ok) playWelcomeBlock(key); });
 }
 
 function getWelcomeText(key, fallback) {
@@ -416,6 +428,9 @@ function bindWelcomeOnboardingControls() {
   });
 
   bindWelcomeFirstSoundControls();
+  overlay.querySelectorAll("[data-welcome-sound]").forEach(btn => {
+    btn.addEventListener("click", () => pressWelcomeBlock(btn.dataset.welcomeSound));
+  });
   [
     "welcomeFirstSoundBackBtn", "welcomeFirstSoundNextBtn",
     "welcomeProfileBackBtn", "welcomeProfileNextBtn",
@@ -477,7 +492,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
   const nextStepId = activeSteps[nextIdx];
 
   clearWelcomeOnboardingTimers();
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   fadeOutWelcomeMusic();
   if (nextIdx > 0) prepareWelcomeMusic();
   _welcomeOnboardingState.currentStep = nextIdx;
@@ -489,11 +504,13 @@ function goToWelcomeStep(targetIdx, options = {}) {
   if (nextStepId === "welcomeStepFirstSound") renderWelcomeFirstSoundStep();
   if (nextStepId === "welcomeStepProfile") renderWelcomeProfileStep();
   if (nextStepId === "welcomeStepFocus") {
+    prefetchLazyModuleOnIdle("welcome-blocks"); // für den nächsten Schritt der Einsteiger-Tour
     renderWelcomeFocusStep();
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
   if (nextStepId === "welcomeStepShared") renderWelcomeSharedStep();
   if (nextStepId === WELCOME_WIZARD_HOMEWORK_STEP) renderWelcomeHomeworkStep();
+  if (nextStepId === "welcomeStepBeginner1") ensureLazyModuleLoaded("welcome-blocks");
   if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerUI();
   if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
@@ -642,7 +659,7 @@ function launchWelcomeHomework() {
   clearPendingHomework();
   wizard.homework = null;
   clearWelcomeOnboardingTimers();
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   fadeOutWelcomeMusic();
   document.documentElement.removeAttribute("data-first-run");
   document.getElementById("welcomeOnboarding")?.classList.add("hidden");
@@ -694,7 +711,7 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
   if (!restored && !getPracticeStatsChoice()) storePracticeStatsChoice(false);
   _welcomeOnboardingState.exiting = true;
   clearWelcomeOnboardingTimers();
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   fadeOutWelcomeMusic();
 
   const overlay = document.getElementById("welcomeOnboarding");

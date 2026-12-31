@@ -388,25 +388,42 @@
       <!-- Optionaler Einsteiger-Step 1: Grundbegriffe der Musik -->
       <div id="welcomeStepBeginner1" class="welcome-step hidden">
         <span class="k-card-tag tag-sage welcome-beginner-step-pill" data-i18n="welcome.begStep1Tag">Einsteiger-Tour • 1 / 3</span>
-        <h2 id="welcomeBeginner1Title" class="welcome-step-title" data-i18n="welcome.begStep1Title">Die Bausteine der Musik – leicht erklärt</h2>
-        <p id="welcomeBeginner1Sub" class="welcome-step-sub" data-i18n="welcome.begStep1Sub">Was für Musiker selbstverständlich klingt, besteht aus vier einfachen Grundideen:</p>
+        <h2 id="welcomeBeginner1Title" class="welcome-step-title" data-i18n="welcome.begStep1Title">Die Bausteine der Musik</h2>
+        <p id="welcomeBeginner1Sub" class="welcome-step-sub" data-i18n="welcome.blocksSub">Tippe an und hör den Unterschied.</p>
 
-        <div class="welcome-panel welcome-beginner-panel">
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTermIntervalsTitle">Intervalle (Ton-Abstände)</strong>
-            <p data-i18n="welcome.begTermIntervalsDesc">Ein Intervall ist einfach der Abstand zwischen zwei Tönen – wie zwei Treppenstufen. Liegen sie nah beieinander, klingt es nach einem kleinen Schritt; liegen sie weit auseinander, nach einem großen Sprung. Aus solchen Sprüngen entsteht jede Melodie.</p>
+        <!-- Klänge der Knöpfe: js/welcome-blocks.js -->
+        <div class="welcome-sound-cards">
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockIntervalsTitle" aria-describedby="welcomeBlockIntervalsDesc">
+            <strong id="welcomeBlockIntervalsTitle" data-i18n="welcome.blockIntervalsTitle">Intervalle</strong>
+            <p id="welcomeBlockIntervalsDesc" data-i18n="welcome.blockIntervalsDesc">Der Abstand zwischen zwei Tönen.</p>
+            <div class="welcome-sound-pair">
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="step"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockStep">Schritt</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="leap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockLeap">Sprung</span></button>
+            </div>
           </div>
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTermChordsTitle">Akkorde (Zusammenklänge)</strong>
-            <p data-i18n="welcome.begTermChordsDesc">Wenn drei oder mehr Töne gleichzeitig erklingen, nennt man das einen Akkord. Die beiden wichtigsten Klangfarben sind Dur (wirkt oft hell, offen, strahlend) und Moll (wirkt oft weich, nachdenklich, warm).</p>
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockChordsTitle" aria-describedby="welcomeBlockChordsDesc">
+            <strong id="welcomeBlockChordsTitle" data-i18n="welcome.blockChordsTitle">Akkorde</strong>
+            <p id="welcomeBlockChordsDesc" data-i18n="welcome.blockChordsDesc">Mehrere Töne, die zusammen klingen.</p>
+            <div class="welcome-sound-pair">
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="major"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockMajor">Dur</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="minor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockMinor">Moll</span></button>
+            </div>
           </div>
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTermCadencesTitle">Kadenzen (Harmonische Wegweiser)</strong>
-            <p data-i18n="welcome.begTermCadencesDesc">Eine Kadenz ist eine kurze Folge von Akkorden – wie Satzzeichen in einer Geschichte. Manche Akkorde bauen Spannung auf (wie ein Fragezeichen), andere führen wieder entspannt nach Hause zum Grundton (wie ein Punkt am Satzende).</p>
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockCadencesTitle" aria-describedby="welcomeBlockCadencesDesc">
+            <strong id="welcomeBlockCadencesTitle" data-i18n="welcome.blockCadencesTitle">Kadenzen</strong>
+            <p id="welcomeBlockCadencesDesc" data-i18n="welcome.blockCadencesDesc">Akkorde, die Spannung aufbauen und lösen.</p>
+            <div class="welcome-sound-pair">
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="open"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockOpen">Offen</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockHome">Angekommen</span></button>
+            </div>
           </div>
-          <div class="welcome-beginner-card">
-            <strong data-i18n="welcome.begTermScalesTitle">Tonleitern, Solfège &amp; Rhythmus</strong>
-            <p data-i18n="welcome.begTermScalesDesc">Eine Tonleiter ist der Ton-Vorrat eines Liedes. Mit Solfège (Do–Re–Mi) bekommt jede Stufe einen festen Rufnamen im Ohr, und der Rhythmus gibt der Musik ihren Puls, zu dem man automatisch mitwippt.</p>
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockScalesTitle" aria-describedby="welcomeBlockScalesDesc">
+            <strong id="welcomeBlockScalesTitle" data-i18n="welcome.blockScalesTitle">Tonleiter und Rhythmus</strong>
+            <p id="welcomeBlockScalesDesc" data-i18n="welcome.blockScalesDesc">Mit Rhythmus wird aus acht Tönen ein Lied.</p>
+            <div class="welcome-sound-pair">
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="scale"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockScale">Tonleiter</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="song"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockSong">Lied</span></button>
+            </div>
           </div>
         </div>
 
@@ -5484,6 +5501,8 @@
   <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>
   <!-- Kurze Änderungsübersicht für „Was ist neu?“ im Über-Fenster (ensureWhatsNewScriptLoaded) -->
   <script type="text/plain" data-lazy-module="whats-new" data-lazy-src="js/whats-new.js"></script>
+  <!-- Hörbeispiele der Einsteiger-Tour, laden erst in der Einführung (goToWelcomeStep) -->
+  <script type="text/plain" data-lazy-module="welcome-blocks" data-lazy-src="js/welcome-blocks.js"></script>
   <script src="js/music-utils.js"></script>
   <script src="js/themes-mascot.js"></script>
   <script src="js/hearing-comparison-plan.js"></script>
