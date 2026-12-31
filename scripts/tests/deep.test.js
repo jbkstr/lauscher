@@ -62,7 +62,7 @@ module.exports = (t) => {
       .then(r => ({ tz, offset: Number(r.out.trim()) }))));
     const wrongTz = probes.filter(p => p.offset !== TIMEZONES[p.tz]).map(p => `${p.tz}: Offset ${p.offset} statt ${TIMEZONES[p.tz]}`);
     assert.deepStrictEqual(wrongTz, [], `Kindprozesse laufen nicht in der gewünschten Zeitzone:\n${wrongTz.join("\n")}`);
-    const jobs = zones.map(tz => () => spawn([RUNNER, "--tier=standard", `--seed=${seed}`, "--quiet"], { LAUSCHER_TEST_TZ: tz }).then(r => ({ tz, ...r })));
+    const jobs = zones.map(tz => () => spawn([RUNNER, "--tier=standard", `--seed=${seed}`, "--jobs=1", "--quiet"], { LAUSCHER_TEST_TZ: tz }).then(r => ({ tz, ...r })));
     const results = await pool(jobs);
     const problems = [];
     const usedAllowlist = new Set();

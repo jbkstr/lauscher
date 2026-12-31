@@ -15,6 +15,7 @@ Nur Python-Standardbibliothek + lokales Node.js, keine Abhängigkeiten.
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import re
@@ -23,6 +24,10 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Optional
+
+SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
 
 SCRIPT_SRC_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 STYLESHEET_HREF_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
@@ -158,15 +163,15 @@ for (const rel of files) {
     return len(checked_files)
 
 
-def check_undefined_identifiers(root: Path, scripts: list[str], errors: list[str]) -> None:
+def check_undefined_identifiers(root: Path, scripts: list[str], errors: list[str], index_html: Optional[str] = None) -> None:
     """Aufrufe & typeof-Guards auf Namen, die im gemeinsamen Scope nirgends deklariert sind (scripts/check_identifiers.py)."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import check_identifiers  # noqa: E402 (liegt neben diesem Skript)
 
-    for issue in check_identifiers.find_issues(root, scripts):
+    raw_sources: dict[str, str] = {}
+    for issue in check_identifiers.find_issues(root, scripts, raw_sources=raw_sources):
         errors.append(f"Undefinierter Name: {issue}")
-    index_html = (root / "index.html").read_text(encoding="utf-8")
-    for issue in check_identifiers.find_dead_dom_ids(root, scripts, index_html):
+    html = index_html if index_html is not None else (root / "index.html").read_text(encoding="utf-8")
+    for issue in check_identifiers.find_dead_dom_ids(root, scripts, html, raw_sources=raw_sources):
         errors.append(f"Tote DOM-ID: {issue}")
 
 
@@ -421,7 +426,15 @@ for (const lang of langs) {
 // die erst zur Laufzeit an tr() gehen (z. B. titleDe/titleEn) und sonst still auf Englisch zurückfallen.
 const appSource = appScripts.map(rel => fs.readFileSync(path.join(root, rel), "utf8")).join("\n");
 const phraseKeys = new Set(langs.flatMap(lang => Object.keys(TRANSLATIONS_BY_LANG[lang] || {})));
-const usedPhraseKeys = [...phraseKeys].filter(key => appSource.includes(JSON.stringify(key)));
+// O(1)-Schnelltreffer über alle doppelten String-Literale; nur der kleine Rest prüft per includes() (z. B. in Template-HTML).
+const doubleQuotedLiterals = new Set();
+const litRe = /"(?:[^"\\\n]|\\.)*"/g;
+let litMatch;
+while ((litMatch = litRe.exec(appSource)) !== null) doubleQuotedLiterals.add(litMatch[0]);
+const usedPhraseKeys = [...phraseKeys].filter(key => {
+  const quoted = JSON.stringify(key);
+  return doubleQuotedLiterals.has(quoted) || appSource.includes(quoted);
+});
 for (const lang of langs) {
   const dict = TRANSLATIONS_BY_LANG[lang] || {};
   const missing = usedPhraseKeys.filter(key => !Object.prototype.hasOwnProperty.call(dict, key));
@@ -617,7 +630,6 @@ def check_css_contrast(root: Path, errors: list[str]) -> "Optional[dict]":
 
 def check_glossary(root: Path, errors: list[str], warnings: list[str], allow_missing_targets: bool = False) -> Optional[dict]:
     """Prüft i18n/glossary.json (Struktur, Vollständigkeit, Widersprüche) und gleicht die App-Texte damit ab (Hinweise)."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import glossary  # noqa: E402 (liegt neben diesem Skript)
 
     g_errors, g_warnings, stats = glossary.validate_glossary(root, allow_missing_targets=allow_missing_targets)
@@ -656,39 +668,100 @@ def main() -> int:
 
     scripts, styles = extract_index_assets(index_html)
     check_files_exist(root, scripts + styles, errors)
-    js_checked = check_js_syntax(root, node_bin, scripts, errors)
-    core_js_ok = not errors
-    if core_js_ok:
-        check_undefined_identifiers(root, scripts, errors)
 
     i18n_knowledge_scripts = [
         s for s in scripts
         if s == "i18n.js" or s.startswith("i18n/") or s.startswith("i18n-") or s == "knowledge.js" or s.startswith("knowledge/dist/")
     ]
     app_scripts = [s for s in scripts if s == "app.js" or s.startswith("js/")]
-    stats = check_i18n_and_knowledge(
-        root, node_bin, index_html, i18n_knowledge_scripts, app_scripts, errors, warnings,
-        allow_missing_i18n=args.dev,
-    )
 
-    check_i18n_bundles(root, errors)
-    check_knowledge_bundles(root, errors, warnings, args.dev)
-    glossary_stats = check_glossary(root, errors, warnings, allow_missing_targets=args.dev)
-    if not args.no_bundle:
-        check_mobile_bundle(root, errors)
-    check_pwa(root, node_bin, errors)
-    check_legal_pages(root, errors)
-    contrast_info = None if args.no_contrast else check_css_contrast(root, errors)
-    tests_passed = 0
-    guards_passed = 0
-    # Logik-Tests nur bei echten JS-Syntax-/Datei-Fehlern überspringen – nicht z. B. wegen veraltetem Bundle
-    if core_js_ok:
-        if args.no_tests:
-            # Statische Wächter (CSS-/A11y-Regeln, i18n-Platzhalter, Wissens-Verweise, Architektur-Listen) sind billig
-            # und fangen genau die Fehler reiner CSS-/Text-Änderungen – deshalb auch mit --no-tests
-            guards_passed = check_logic_tests(root, node_bin, errors, tier="fast", suites="guards", label="Statische Wächter")
-        else:
-            tests_passed = check_logic_tests(root, node_bin, errors, tier=args.tier)
+    def run_isolated(fn):
+        local_errors: list[str] = []
+        local_warnings: list[str] = []
+        value = fn(local_errors, local_warnings)
+        return value, local_errors, local_warnings
+
+    # Unabhängige Prüfungen parallel ausführen; Ergebnisse danach in fester Reihenfolge einsammeln.
+    max_workers = max(2, min(8, os.cpu_count() or 4))
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        fut_syntax = pool.submit(run_isolated, lambda e, _w: check_js_syntax(root, node_bin, scripts, e))
+        fut_i18n_kn = pool.submit(
+            run_isolated,
+            lambda e, w: check_i18n_and_knowledge(
+                root, node_bin, index_html, i18n_knowledge_scripts, app_scripts, e, w,
+                allow_missing_i18n=args.dev,
+            ),
+        )
+        fut_i18n_b = pool.submit(run_isolated, lambda e, _w: check_i18n_bundles(root, e))
+        fut_kn_b = pool.submit(run_isolated, lambda e, w: check_knowledge_bundles(root, e, w, args.dev))
+        fut_glossary = pool.submit(run_isolated, lambda e, w: check_glossary(root, e, w, allow_missing_targets=args.dev))
+        fut_mobile = None if args.no_bundle else pool.submit(run_isolated, lambda e, _w: check_mobile_bundle(root, e))
+        fut_pwa = pool.submit(run_isolated, lambda e, _w: check_pwa(root, node_bin, e))
+        fut_legal = pool.submit(run_isolated, lambda e, _w: check_legal_pages(root, e))
+        fut_contrast = None if args.no_contrast else pool.submit(run_isolated, lambda e, _w: check_css_contrast(root, e))
+
+        js_checked, syntax_errors, _ = fut_syntax.result()
+        errors.extend(syntax_errors)
+        core_js_ok = not errors
+
+        fut_undef = None
+        fut_tests = None
+        # Logik-Tests nur bei echten JS-Syntax-/Datei-Fehlern überspringen – nicht z. B. wegen veraltetem Bundle
+        if core_js_ok:
+            fut_undef = pool.submit(run_isolated, lambda e, _w: check_undefined_identifiers(root, scripts, e, index_html=index_html))
+            if args.no_tests:
+                # Statische Wächter (CSS-/A11y-Regeln, i18n-Platzhalter, Wissens-Verweise, Architektur-Listen) sind billig
+                # und fangen genau die Fehler reiner CSS-/Text-Änderungen – deshalb auch mit --no-tests
+                fut_tests = pool.submit(
+                    run_isolated,
+                    lambda e, _w: check_logic_tests(root, node_bin, e, tier="fast", suites="guards", label="Statische Wächter"),
+                )
+            else:
+                fut_tests = pool.submit(
+                    run_isolated,
+                    lambda e, _w: check_logic_tests(root, node_bin, e, tier=args.tier),
+                )
+
+        if fut_undef is not None:
+            _, sub_e, sub_w = fut_undef.result()
+            errors.extend(sub_e)
+            warnings.extend(sub_w)
+
+        stats, sub_e, sub_w = fut_i18n_kn.result()
+        errors.extend(sub_e)
+        warnings.extend(sub_w)
+
+        for fut in (fut_i18n_b, fut_kn_b):
+            _, sub_e, sub_w = fut.result()
+            errors.extend(sub_e)
+            warnings.extend(sub_w)
+
+        glossary_stats, sub_e, sub_w = fut_glossary.result()
+        errors.extend(sub_e)
+        warnings.extend(sub_w)
+
+        for fut in (fut_mobile, fut_pwa, fut_legal):
+            if fut is not None:
+                _, sub_e, sub_w = fut.result()
+                errors.extend(sub_e)
+                warnings.extend(sub_w)
+
+        contrast_info = None
+        if fut_contrast is not None:
+            contrast_info, sub_e, sub_w = fut_contrast.result()
+            errors.extend(sub_e)
+            warnings.extend(sub_w)
+
+        tests_passed = 0
+        guards_passed = 0
+        if fut_tests is not None:
+            count, sub_e, sub_w = fut_tests.result()
+            errors.extend(sub_e)
+            warnings.extend(sub_w)
+            if args.no_tests:
+                guards_passed = count
+            else:
+                tests_passed = count
 
     if args.strict and warnings:
         errors.extend(warnings)

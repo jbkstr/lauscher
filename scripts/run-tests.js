@@ -28,7 +28,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { stylesheetPaths, readStylesheets } = require("./tests/lib/css.js");
-const { createHarness } = require("./tests/lib/harness.js");
+const { createHarness, maybeRunParallel } = require("./tests/lib/harness.js");
+if (maybeRunParallel(__filename)) return;
 const {
   ROOT,
   createStubElement,

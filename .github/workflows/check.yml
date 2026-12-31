@@ -37,8 +37,13 @@ jobs:
 
       - name: Pakete bauen
         run: |
-          python3 scripts/build-i18n.py
-          python3 scripts/build-knowledge.py
+          set -euo pipefail
+          python3 scripts/build-i18n.py & p1=$!
+          python3 scripts/build-knowledge.py & p2=$!
+          rc=0
+          wait "$p1" || rc=1
+          wait "$p2" || rc=1
+          test "$rc" -eq 0
           python3 scripts/build-sw.py
 
       - name: Projekt-Check mit Logik-Tests

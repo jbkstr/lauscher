@@ -20,6 +20,7 @@ Nutzung: von scripts/check-project.py aufgerufen (check_undefined_identifiers) o
 
 from __future__ import annotations
 
+from bisect import bisect_right
 import re
 import sys
 from pathlib import Path
@@ -64,11 +65,41 @@ REGEX_PREV_WORDS = {"return", "typeof", "case", "do", "else", "in", "of", "new",
 
 _STRIP_SPECIAL_RE = re.compile(r"[/'\"`{}]")
 _TEMPLATE_SPECIAL_RE = re.compile(r"[\\`$\n]")
+# Unrolled-Loop-Muster: verhindert Zeichen-für-Zeichen-Backtracking bei mehr-MB-Base64-Strings
 _STRING_BODY_RE = {
-    "'": re.compile(r"(?:[^'\\\n]|\\[\s\S])*"),
-    '"': re.compile(r'(?:[^"\\\n]|\\[\s\S])*'),
+    "'": re.compile(r"[^'\\\n]*(?:\\[\s\S][^'\\\n]*)*"),
+    '"': re.compile(r'[^"\\\n]*(?:\\[\s\S][^"\\\n]*)*'),
 }
 _TRAILING_WORD_RE = re.compile(r"[\w$]+$")
+_WORD_CHAR_SINGLE_RE = re.compile(r"[\w$]")
+_LOWER_ALPHA_RE = re.compile(r"[a-z]")
+
+_DECL_FUNC_RE = re.compile(rf"\bfunction\s*\*?\s*({IDENT})")
+_DECL_VAR_RE = re.compile(rf"\b(?:const|let|var|class)\s+({IDENT})")
+_DECL_MULTI_RE = re.compile(r"\b(?:const|let|var)\s+([^;]*?)(?:;|\n)")
+_DECL_MULTI_ITEM_RE = re.compile(rf"(?:^|,)\s*({IDENT})\s*(?==|,|$)")
+_DECL_DESTRUCT_RE = re.compile(r"\b(?:const|let|var)\s*([\{\[][^=]*?[\}\]])\s*=", re.S)
+_IDENT_RE = re.compile(IDENT)
+_FUNC_PARAMS_RE = re.compile(rf"\bfunction\s*\*?\s*(?:{IDENT})?\s*\(")
+_ARROW_PAREN_RE = re.compile(r"\)\s*=>")
+_ARROW_SINGLE_RE = re.compile(rf"({IDENT})\s*=>")
+_CATCH_PARAM_RE = re.compile(rf"\bcatch\s*\(\s*({IDENT})")
+_CALL_OR_METHOD_RE = re.compile(rf"(?<![.\w$])({IDENT})\s*\(")
+_OPEN_BRACE_PREFIX_RE = re.compile(r"\s*\{")
+_BRACE_RE = re.compile(r"[{}]")
+_GLOBAL_ASSIGN_RE = re.compile(rf"\b(?:window|globalThis|self)\.({IDENT})\s*=(?!=)")
+_TYPEOF_GUARD_RE = re.compile(rf"\btypeof\s+({IDENT})\s*[!=]==?\s*[\"']function[\"']")
+_IMPLICIT_GLOBAL_RE = re.compile(rf"(?<![.\w$])({IDENT})\s*(?:=(?![=>])|[-+*/%]=|\*\*=|\|\|=|&&=|\?\?=|\+\+|--)")
+
+_HTML_ID_RE = re.compile(r'\bid="([^"$]+)"')
+_JS_ID_DQ_RE = re.compile(r'\bid=\\?"([\w-]+)\\?"')
+_JS_ID_SQ_RE = re.compile(r"\bid='([\w-]+)'")
+_JS_DOT_ID_RE = re.compile(r'\.id\s*=\s*["\']([\w-]+)["\']')
+_JS_OBJ_ID_RE = re.compile(r'\bid:\s*["\']([\w-]+)["\']')
+_JS_DYN_ID_HTML_RE = re.compile(r'\bid=\\?"([\w-]+)\$\{')
+_JS_DYN_ID_PROP_RE = re.compile(r'\.id\s*=\s*`([\w-]+)\$\{')
+_GET_BY_ID_RE = re.compile(r'getElementById\(\s*["\']([\w-]+)["\']\s*\)')
+_QUERY_SEL_ID_RE = re.compile(r'querySelector(?:All)?\(\s*["\']#([\w-]+)(?=["\'\s.\[:>,])')
 
 
 def strip_js(src: str) -> str:
@@ -89,13 +120,13 @@ def strip_js(src: str) -> str:
             tail = out[j] + tail
             stripped = tail.rstrip(" \t\r\n")
             # genug Kontext: vor dem letzten Wort steht ein Nicht-Wort-Zeichen (oder Dateianfang erreicht)
-            if stripped and (not re.match(r"[\w$]", stripped[-1]) or _TRAILING_WORD_RE.search(stripped).start() > 0):
+            if stripped and (not _WORD_CHAR_SINGLE_RE.match(stripped[-1]) or _TRAILING_WORD_RE.search(stripped).start() > 0):
                 break
             j -= 1
         stripped = tail.rstrip(" \t\r\n")
         if not stripped:
             return ""
-        if re.match(r"[\w$]", stripped[-1]):
+        if _WORD_CHAR_SINGLE_RE.match(stripped[-1]):
             return _TRAILING_WORD_RE.search(stripped).group(0)
         return stripped[-1]
 
@@ -173,7 +204,7 @@ def strip_js(src: str) -> str:
                         break
                     i += 1
                 i += 1
-                while i < n and re.match(r"[a-z]", src[i]):
+                while i < n and _LOWER_ALPHA_RE.match(src[i]):
                     i += 1
                 out.append("/r/")
                 continue
@@ -218,35 +249,50 @@ def brace_depths(code: str) -> list[int]:
     return depths
 
 
+def _brace_depth_lookup(code: str):
+    """Liefert eine Lookup-Funktion pos -> Klammertiefe { } vor pos (exakt wie brace_depths(code)[pos])."""
+    positions: list[int] = []
+    depths: list[int] = [0]
+    d = 0
+    for m in _BRACE_RE.finditer(code):
+        if m.group(0) == "{":
+            d += 1
+        else:
+            d = max(0, d - 1)
+        positions.append(m.start() + 1)
+        depths.append(d)
+    return lambda pos: depths[bisect_right(positions, pos)]
+
+
 def collect_declared(code: str) -> tuple[set[str], set[str]]:
     """Liefert (globale Namen, lokale Namen) einer Datei.
     Global = auf oberster Ebene deklariert (gemeinsamer Scope aller Skripte) oder window.X = …;
     lokal = in Funktionen/Blöcken, Parameter usw. (gelten nur innerhalb dieser Datei)."""
-    depths = brace_depths(code)
+    depth_at = _brace_depth_lookup(code)
     glob: set[str] = set()
     local: set[str] = set()
 
     def add(name: str, pos: int) -> None:
-        (glob if depths[pos] == 0 else local).add(name)
+        (glob if depth_at(pos) == 0 else local).add(name)
 
-    for m in re.finditer(rf"\bfunction\s*\*?\s*({IDENT})", code):
+    for m in _DECL_FUNC_RE.finditer(code):
         add(m.group(1), m.start())
-    for m in re.finditer(rf"\b(?:const|let|var|class)\s+({IDENT})", code):
+    for m in _DECL_VAR_RE.finditer(code):
         add(m.group(1), m.start())
     # Mehrfach-Deklarationen: let a = 1, b = 2;
-    for m in re.finditer(r"\b(?:const|let|var)\s+([^;]*?)(?:;|\n)", code):
-        for n in re.findall(rf"(?:^|,)\s*({IDENT})\s*(?==|,|$)", m.group(1)):
+    for m in _DECL_MULTI_RE.finditer(code):
+        for n in _DECL_MULTI_ITEM_RE.findall(m.group(1)):
             add(n, m.start())
     # Destrukturierung: const { a, b: c } = …; const [x, y] = …
-    for m in re.finditer(r"\b(?:const|let|var)\s*([\{\[][^=]*?[\}\]])\s*=", code, re.S):
-        for n in re.findall(IDENT, m.group(1)):
+    for m in _DECL_DESTRUCT_RE.finditer(code):
+        for n in _IDENT_RE.findall(m.group(1)):
             add(n, m.start())
     # Parameter von Funktionen, Methoden & Pfeilfunktionen (immer lokal)
-    for m in re.finditer(rf"\bfunction\s*\*?\s*(?:{IDENT})?\s*\(", code):
+    for m in _FUNC_PARAMS_RE.finditer(code):
         end = find_matching_paren(code, m.end() - 1)
         if end > 0:
-            local.update(re.findall(IDENT, code[m.end():end]))
-    for m in re.finditer(r"\)\s*=>", code):
+            local.update(_IDENT_RE.findall(code[m.end():end]))
+    for m in _ARROW_PAREN_RE.finditer(code):
         depth, k = 0, m.start()
         while k >= 0:
             ch = code[k]
@@ -258,30 +304,39 @@ def collect_declared(code: str) -> tuple[set[str], set[str]]:
                     break
             k -= 1
         if k >= 0:
-            local.update(re.findall(IDENT, code[k + 1:m.start()]))
-    local.update(re.findall(rf"({IDENT})\s*=>", code))
-    local.update(re.findall(rf"\bcatch\s*\(\s*({IDENT})", code))
+            local.update(_IDENT_RE.findall(code[k + 1:m.start()]))
+    local.update(_ARROW_SINGLE_RE.findall(code))
+    local.update(_CATCH_PARAM_RE.findall(code))
     # Methoden-Definitionen in Klassen/Objekten: name(params) { … }
-    for m in re.finditer(rf"(?<![.\w$])({IDENT})\s*\(", code):
+    for m in _CALL_OR_METHOD_RE.finditer(code):
         if m.group(1) in JS_KEYWORDS:
             continue  # if (…) { … } ist keine Methode
         end = find_matching_paren(code, m.end() - 1)
-        if end > 0 and re.match(r"\s*\{", code[end + 1:end + 4]):
-            local.update(re.findall(IDENT, code[m.end():end]))
+        if end > 0 and _OPEN_BRACE_PREFIX_RE.match(code[end + 1:end + 4]):
+            local.update(_IDENT_RE.findall(code[m.end():end]))
     # Globale Zuweisungen: window.X = … / globalThis.X = … / self.X = …
-    glob.update(re.findall(rf"\b(?:window|globalThis|self)\.({IDENT})\s*=(?!=)", code))
+    glob.update(_GLOBAL_ASSIGN_RE.findall(code))
     return glob, local
 
 
-def find_issues(root: Path, scripts: list[str]) -> list[str]:
+def find_issues(root: Path, scripts: list[str], raw_sources: dict[str, str] | None = None) -> list[str]:
     stripped: dict[str, str] = {}
+    sources: dict[str, str] = {} if raw_sources is None else raw_sources
     locals_by_file: dict[str, set[str]] = {}
     globals_all: set[str] = set()
     for rel in scripts:
         path = root / rel
         if not path.is_file() or not rel.endswith(".js"):
             continue
-        code = strip_js(path.read_text(encoding="utf-8"))
+        src = sources.get(rel)
+        if src is None:
+            src = path.read_text(encoding="utf-8")
+            sources[rel] = src
+        # Generierte Sprachpakete (i18n/dist/lang-*.js) bestehen aus genau einem registerCompiledLanguagePack("xx",{...})-Aufruf
+        # ohne eigene Deklarationen oder Code-Logik.
+        if rel.startswith("i18n/dist/"):
+            continue
+        code = strip_js(src)
         stripped[rel] = code
         glob, local = collect_declared(code)
         globals_all |= glob
@@ -292,12 +347,12 @@ def find_issues(root: Path, scripts: list[str]) -> list[str]:
     seen: set[tuple[str, str]] = set()
     for rel, code in stripped.items():
         known = base_known | locals_by_file[rel]
-        for m in re.finditer(rf"(?<![.\w$])({IDENT})\s*\(", code):
+        for m in _CALL_OR_METHOD_RE.finditer(code):
             name = m.group(1)
             if name in known:
                 continue
             end = find_matching_paren(code, m.end() - 1)
-            if end > 0 and re.match(r"\s*\{", code[end + 1:end + 4]):
+            if end > 0 and _OPEN_BRACE_PREFIX_RE.match(code[end + 1:end + 4]):
                 continue  # Methoden-Definition, kein Aufruf
             key = (rel, name)
             if key in seen:
@@ -306,16 +361,17 @@ def find_issues(root: Path, scripts: list[str]) -> list[str]:
             line = code.count("\n", 0, m.start()) + 1
             issues.append(f"{rel}:{line}: Aufruf von „{name}()“, aber „{name}“ ist global nirgends deklariert")
         # typeof-Guards im Original prüfen (im bereinigten Code ist der Vergleichs-String leer)
-        src = (root / rel).read_text(encoding="utf-8")
-        for m in re.finditer(rf"\btypeof\s+({IDENT})\s*[!=]==?\s*[\"']function[\"']", src):
-            name = m.group(1)
-            if name in known:
-                continue
-            line = src.count("\n", 0, m.start()) + 1
-            issues.append(f"{rel}:{line}: Guard „typeof {name} === \"function\"“ auf global nirgends deklarierten Namen")
+        src = sources[rel]
+        if "typeof" in src:
+            for m in _TYPEOF_GUARD_RE.finditer(src):
+                name = m.group(1)
+                if name in known:
+                    continue
+                line = src.count("\n", 0, m.start()) + 1
+                issues.append(f"{rel}:{line}: Guard „typeof {name} === \"function\"“ auf global nirgends deklarierten Namen")
         # Zuweisungen an nirgends deklarierte Namen = versehentliche implizite Globale
         # (im Sloppy Mode still, mit "use strict" ein ReferenceError)
-        for m in re.finditer(rf"(?<![.\w$])({IDENT})\s*(?:=(?![=>])|[-+*/%]=|\*\*=|\|\|=|&&=|\?\?=|\+\+|--)", code):
+        for m in _IMPLICIT_GLOBAL_RE.finditer(code):
             name = m.group(1)
             if name in known:
                 continue
@@ -328,25 +384,40 @@ def find_issues(root: Path, scripts: list[str]) -> list[str]:
     return issues
 
 
-def find_dead_dom_ids(root: Path, scripts: list[str], index_html: str) -> list[str]:
+def find_dead_dom_ids(
+    root: Path,
+    scripts: list[str],
+    index_html: str,
+    raw_sources: dict[str, str] | None = None,
+) -> list[str]:
     """getElementById("x") / querySelector("#x") auf IDs, die weder in index.html noch in per JS erzeugtem
     HTML vorkommen (Überbleibsel entfernter Elemente)."""
-    app_scripts = [s for s in scripts if s.endswith(".js") and not s.startswith("samples/") and (root / s).is_file()]
-    sources = {rel: (root / rel).read_text(encoding="utf-8") for rel in app_scripts}
+    app_scripts = [
+        s for s in scripts
+        if s.endswith(".js") and not s.startswith(("samples/", "i18n/dist/")) and (root / s).is_file()
+    ]
+    sources = {}
+    for rel in app_scripts:
+        if raw_sources is not None and rel in raw_sources:
+            sources[rel] = raw_sources[rel]
+        else:
+            sources[rel] = (root / rel).read_text(encoding="utf-8")
     all_js = "\n".join(sources.values())
 
-    ids = set(re.findall(r'\bid="([^"$]+)"', index_html))
-    ids |= set(re.findall(r'\bid=\\?"([\w-]+)\\?"', all_js))
-    ids |= set(re.findall(r"\bid='([\w-]+)'", all_js))
-    ids |= set(re.findall(r'\.id\s*=\s*["\']([\w-]+)["\']', all_js))
-    ids |= set(re.findall(r'\bid:\s*["\']([\w-]+)["\']', all_js))
+    ids = set(_HTML_ID_RE.findall(index_html))
+    ids |= set(_JS_ID_DQ_RE.findall(all_js))
+    ids |= set(_JS_ID_SQ_RE.findall(all_js))
+    ids |= set(_JS_DOT_ID_RE.findall(all_js))
+    ids |= set(_JS_OBJ_ID_RE.findall(all_js))
     # Dynamische IDs wie id="barCard_${i}" → Präfix gilt als vorhanden
-    dyn_prefixes = set(re.findall(r'\bid=\\?"([\w-]+)\$\{', all_js)) | set(re.findall(r'\.id\s*=\s*`([\w-]+)\$\{', all_js))
+    dyn_prefixes = set(_JS_DYN_ID_HTML_RE.findall(all_js)) | set(_JS_DYN_ID_PROP_RE.findall(all_js))
 
     issues: list[str] = []
     for rel, src in sources.items():
-        refs = [m for m in re.finditer(r'getElementById\(\s*["\']([\w-]+)["\']\s*\)', src)]
-        refs += [m for m in re.finditer(r'querySelector(?:All)?\(\s*["\']#([\w-]+)(?=["\'\s.\[:>,])', src)]
+        if "getElementById" not in src and "querySelector" not in src:
+            continue
+        refs = [m for m in _GET_BY_ID_RE.finditer(src)]
+        refs += [m for m in _QUERY_SEL_ID_RE.finditer(src)]
         for m in refs:
             ref_id = m.group(1)
             if ref_id in ids or any(ref_id.startswith(p) for p in dyn_prefixes):

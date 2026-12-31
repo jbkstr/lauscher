@@ -3,6 +3,7 @@ import contextlib
 from importlib import import_module
 import io
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -135,6 +136,32 @@ class WorkflowTest(unittest.TestCase):
                 git(clone, "update-ref", "-d", "refs/remotes/origin/main")
                 with self.assertRaisesRegex(SystemExit, "nicht nachgeladen"):
                     scope.changed_files("main")
+
+    def test_parallel_runner_avoids_prefix_duplicates(self):
+        node = scope.find_node()
+        runner = Path(__file__).resolve().parents[1] / "run-tests.js"
+
+        def count(jobs):
+            res = subprocess.run(
+                [node, str(runner), "--suite=notation", "--tier=fast", f"--jobs={jobs}", "--quiet"],
+                cwd=scope.ROOT, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            match = re.search(r"✓\s+(\d+)\s+Logik-Tests bestanden", res.stdout)
+            self.assertIsNotNone(match, res.stdout)
+            return int(match.group(1))
+
+        self.assertEqual(count(1), count(2))
+
+    def test_ci_workflows_keep_build_parity_and_required_job(self):
+        root = Path(scope.ROOT)
+        check_yml = (root / ".github/workflows/check.yml").read_text(encoding="utf-8")
+        deploy_yml = (root / ".github/workflows/deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("name: Projekt-Check", check_yml)
+        for script in ("scripts/build-i18n.py", "scripts/build-knowledge.py", "scripts/build-sw.py",
+                       "scripts/check-project.py --no-bundle"):
+            self.assertIn(script, check_yml)
+            self.assertIn(script, deploy_yml)
 
 
 if __name__ == "__main__":
