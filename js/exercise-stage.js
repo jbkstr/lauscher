@@ -144,7 +144,7 @@ function positionOpenModulePopovers() {
   card.querySelectorAll(":scope > .module-inline-popover").forEach(pop => {
     if (pop.classList.contains("hidden")) return;
     pop.style.top = `${headerBottom}px`;
-    pop.style.maxHeight = `${maxPopoverH}px`;
+    pop.style.maxHeight = view?.classList.contains("fit-overflow") ? "none" : `${maxPopoverH}px`;
   });
 }
 
@@ -312,15 +312,10 @@ function fitExerciseLayout(reset = true) {
       });
     }
 
-    if (!fits()) {
-      view.classList.add("fit-overflow");
-      if (viewport) viewport.scrollTop = scrollTop;
-    }
+    if (!fits()) view.classList.add("fit-overflow");
     view.dataset.fitLevel = String(level);
     const grid = document.getElementById("degreeButtonsGrid");
     if (hasFittedChoiceNames(grid)) fitChoiceNamesToTiles(grid);
-    lastExerciseFitSnapshot = getExerciseFitSnapshot();
-    lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {
     if (stageMascot && savedMascotStyles) {
       const restore = ([prop, value, prio]) => {
@@ -334,6 +329,10 @@ function fitExerciseLayout(reset = true) {
     openFloatingPopovers.forEach(pop => { pop.style.display = ""; });
     hintBubbles.forEach(bubble => { bubble.style.position = ""; });
     positionOpenModulePopovers();
+    // Bei Zoom gehören offene Menüs zur Höhe der Aufgabe.
+    if (viewport && view.classList.contains("fit-overflow")) viewport.scrollTop = scrollTop;
+    lastExerciseFitSnapshot = getExerciseFitSnapshot();
+    lastExerciseFitViewSize = getExerciseFitViewSize();
   }
 }
 

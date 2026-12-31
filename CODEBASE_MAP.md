@@ -97,7 +97,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 ## `css/tutti-frutti.css` (167 Zeilen)
 
 
-## `css/exercise-fit-touch.css` (5084 Zeilen)
+## `css/exercise-fit-touch.css` (5097 Zeilen)
 
 - `L2–1204` ÜBUNGEN: TABLET-/WEB-STICKER, STUDIO-BAND-ÜBUNGEN & GLAS-KAPSEL
 - `L1205–1330` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
@@ -107,7 +107,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4552–4599` KOPFZEILE: INHALT LÄUFT WEICH AUS
 - `L4600–4658` UMSCHALTER: AUSWAHL ALS GLASPILLE
 - `L4659–4722` SUCHFELDER: GLASPILLE MIT LUPE
-- `L4723–5084` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L4723–5097` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
 ## `css/forced-colors.css` (437 Zeilen)
 
@@ -174,7 +174,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/first-steps.js`** (69 Z.): `FIRST_STEP_LEVELS` (L10), `TONE_ART` (L13), `isFirstStepExercise` (L18), `getToneArtSVG` (L25), `getFirstStepChordFeel` (L30), `FIRST_STEP_TEXTS` (L34), `getFirstStepText` (L65)
 - **`js/exercises.js`** (3444 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L138), `buildMelodySlotRhythmHTML` (L280), `syncMelodyHeaderAndPromptUI` (L300), `pickMelodyClef` (L397), `buildMelodyRestGlyphSVG` (L455)
 - **`js/glass-controls.js`** (203 Z.): `makeCapsuleLensMap` (L11), `initCapsuleLens` (L40), `initGlassRanges` (L78), `initGlassRangeDragging` (L98), `syncHeadFade` (L124), `initHeadFade` (L129), `initGlassSegments` (L190)
-- **`js/exercise-stage.js`** (1371 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L356), `announceForScreenReader` (L427), `announceFeedbackLines` (L504), `announceStageFeedback` (L519), `initAnswerFeedbackAnnouncer` (L539)
+- **`js/exercise-stage.js`** (1370 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L180), `initExerciseFitObserver` (L355), `announceForScreenReader` (L426), `announceFeedbackLines` (L503), `announceStageFeedback` (L518), `initAnswerFeedbackAnnouncer` (L538)
 - **`js/exercise-notation.js`** (1366 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `announceNotationTask` (L373), `renderNotationStaffPanel` (L381)
 - **`js/playback.js`** (4285 Z.): `handleAnswer` (L7), `playBlockChordRevealArpeggio` (L80), `playArpeggioChordRevealBlock` (L117), `handleDefaultCorrectAnswer` (L210), `handleDefaultWrongAnswer` (L281), `handleDefaultAnswer` (L309), `playMelodicIntervalPair` (L350)
 - **`js/musical-moments.js`** (360 Z.): `getHighestMidiOfPc` (L85), `buildIntervalEchoVoicing` (L90), `buildEchoRun` (L116), `buildIntervalSuccessEcho` (L188), `pickSuccessEchoScene` (L252), `playSuccessEcho` (L298), `initSuccessEcho` (L356)

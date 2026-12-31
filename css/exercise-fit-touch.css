@@ -4828,6 +4828,19 @@ input[type="range"].metro-mix-slider {
   flex-wrap: wrap;
   overflow: visible;
 }
+/* Im Zoom mit der Aufgabe scrollen. Ein schwebendes Menü würde sonst
+   Noten verdecken und beim Wischen die äußere Ansicht festhalten. */
+#viewExercise.fit-overflow #exerciseModuleCard > .module-inline-popover {
+  position: static;
+  overflow: visible;
+  margin-bottom: 0.5rem;
+}
+@media (pointer: coarse) {
+  #viewExercise.fit-overflow #exerciseModuleCard .popover-pill-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
 /* Ältere Browser ohne :has() brauchen die Reserve direkt in der Ansicht. */
 @supports not selector(:has(*)) {
   #viewExercise.fit-overflow:not(.hidden) {
