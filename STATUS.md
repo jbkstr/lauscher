@@ -17,7 +17,7 @@
 
 ## Gerade in Arbeit
 
-- **Einstieg für Menschen ohne Musikkenntnisse** (Claude 1, Zweig `claude/project-thread-jdmdg0`): Entwurf zur Freigabe. Fertig sind Ziele in Bildern, Klangpaare mit Zeichnungen, kürzere Texte in der Einführung und Alltagsworte auf der Startseite, in DE und EN. Es fehlen die Freigabe und die Übersetzungen (`i18n-batch.py status`).
+- **Einstieg für Menschen ohne Musikkenntnisse** (Claude 1, Zweig `claude/project-thread-jdmdg0`): Pull Request offen, wartet auf das Ja zum Mergen. Neu sind Ziele in Bildern, Klangpaare mit Zeichnungen, kürzere Texte in der Einführung und Alltagsworte auf der Startseite, in allen 21 Sprachen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
