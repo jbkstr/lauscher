@@ -19,6 +19,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “The Building Blocks of Music” in the welcome tour is now something you hear instead of read: four short cards, each with two sounds to compare, such as step and leap or major and minor. In the last pair, a plain scale turns into a familiar song. The other two pages are shorter as well: pick your first exercise with one tap, then read three brief tips.
 - Your first visit to lauscher.app in Chrome is much faster: the language list appears right away instead of after a long wait, and you can choose while the rest is still loading.
 
+**Fixed**
+- Offline from the first visit: sounds, your language and the fonts are now saved the first time you open Lauscher in the browser. Previously they could be missing if you went offline before opening it a second time.
+- Safari: reloading Lauscher during the very first visit could stop it from finding new versions and from saving files for offline use. That no longer happens.
+
 ## 0.69.0-beta (Build 88) – 2026-12-30
 
 **Added**

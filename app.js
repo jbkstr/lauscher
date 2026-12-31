@@ -140,6 +140,46 @@ function showPendingPwaUpdatedNotice() {
   }, 700);
 }
 
+/**
+ * Legt nach, was der Service Worker nicht selbst mitbekommt: Beim allerersten Besuch lädt die Seite Klänge, Sprachpakete
+ * und Schriften, bevor er sie steuert. Ohne Nachlegen fehlten sie beim nächsten Start ohne Netz. Dazu kommen Wissen,
+ * Rechtstexte und Werkzeuge für den ersten Offline-Besuch. Hängt bewusst nicht an register(), das in Safari hängen kann.
+ */
+function warmPwaRuntimeCache() {
+  const loaded = new Set();
+  let worker = null;
+  const send = (urls, fromPage) => {
+    try { worker.postMessage({ type: "WARM_RUNTIME", urls: [...urls], loaded: fromPage }); } catch (_) {}
+  };
+  const sendLoaded = () => {
+    if (!worker || !loaded.size) return;
+    send(loaded, true);
+    loaded.clear();
+  };
+  if (!navigator.serviceWorker.controller && typeof PerformanceObserver === "function") {
+    const base = new URL("./", window.location.href).href;
+    try {
+      new PerformanceObserver((list) => {
+        list.getEntries().forEach(({ name }) => {
+          if (name.startsWith(base)) loaded.add(`./${name.slice(base.length).split(/[?#]/)[0]}`);
+        });
+        sendLoaded();
+      }).observe({ type: "resource", buffered: true });
+    } catch (_) {}
+  }
+  navigator.serviceWorker.ready.then((reg) => {
+    worker = reg.active;
+    sendLoaded();
+    const lang = typeof state !== "undefined" && state?.settings?.language ? state.settings.language : "de";
+    const urls = ["./knowledge/dist/knowledge-de.js", `./knowledge/dist/knowledge-${lang}.js`];
+    document.querySelectorAll("script[data-lazy-module][data-lazy-src]").forEach((el) => {
+      const src = el.getAttribute("data-lazy-src");
+      if (src) urls.push(src.startsWith("./") ? src : `./${src}`);
+    });
+    send(urls, false);
+  }).catch(() => {});
+}
+
 function initPwaServiceWorker() {
   if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
   if (typeof window === "undefined" || !window.location) return;
@@ -161,6 +201,14 @@ function initPwaServiceWorker() {
     tryActivatePendingPwaUpdate();
   };
 
+  // Sucht nach einer neuen Version, aber nie während einer laufenden Installation: Lädt jemand dann neu, wartet
+  // Safari ewig auf die verschwundene Seite. Danach hängen register() und update() bis zum Neustart des Browsers.
+  const checkForUpdate = (reg) => {
+    if (!reg.active || reg.installing) return;
+    _pwaUpdateState.lastCheckAt = Date.now();
+    reg.update().catch(() => {});
+  };
+
   if (!_pwaUpdateState.listenersBound) {
     _pwaUpdateState.listenersBound = true;
     _pwaUpdateState.hadControllerAtBoot = Boolean(navigator.serviceWorker.controller);
@@ -180,65 +228,46 @@ function initPwaServiceWorker() {
           queueWaitingWorker(reg.waiting);
           return;
         }
-        const now = Date.now();
-        if (now - _pwaUpdateState.lastCheckAt >= PWA_UPDATE_CHECK_COOLDOWN_MS) {
-          _pwaUpdateState.lastCheckAt = now;
-          reg.update().catch(() => {});
-        }
+        if (Date.now() - _pwaUpdateState.lastCheckAt >= PWA_UPDATE_CHECK_COOLDOWN_MS) checkForUpdate(reg);
       });
     }
+
+    warmPwaRuntimeCache();
   }
 
-  const register = () => {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
-      _pwaUpdateState.registration = reg;
-      _pwaUpdateState.lastCheckAt = Date.now();
+  const register = async () => {
+    // Läuft die Installation vom vorigen Laden noch, genügt sie (siehe checkForUpdate)
+    const known = await navigator.serviceWorker.getRegistration();
+    const reg = known?.installing ? known : await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+    _pwaUpdateState.registration = reg;
 
-      if (reg.waiting && navigator.serviceWorker.controller) {
-        queueWaitingWorker(reg.waiting);
-      }
+    if (reg.waiting && navigator.serviceWorker.controller) {
+      queueWaitingWorker(reg.waiting);
+    }
 
-      reg.addEventListener("updatefound", () => {
-        const installing = reg.installing;
-        if (!installing) return;
-        installing.addEventListener("statechange", () => {
-          if (installing.state === "installed" && navigator.serviceWorker.controller) {
-            queueWaitingWorker(reg.waiting || installing);
-          }
-        });
+    reg.addEventListener("updatefound", () => {
+      const installing = reg.installing;
+      if (!installing) return;
+      installing.addEventListener("statechange", () => {
+        if (installing.state === "installed" && navigator.serviceWorker.controller) {
+          queueWaitingWorker(reg.waiting || installing);
+        }
       });
+    });
 
-      reg.update().catch(() => {});
-
-      // Aktives Wissenspaket & Rechtstexte nach SW-Aktivierung im Runtime-Cache sichern, damit auch
-      // schon nach dem allerersten Online-Besuch der komplette Wissens-Hub offline bereitsteht.
-      if (navigator.serviceWorker.ready && typeof navigator.serviceWorker.ready.then === "function") {
-        navigator.serviceWorker.ready.then((readyReg) => {
-          const worker = readyReg?.active;
-          if (!worker || typeof worker.postMessage !== "function") return;
-          const lang = typeof state !== "undefined" && state?.settings?.language ? state.settings.language : "de";
-          const urls = ["./knowledge/dist/knowledge-de.js"];
-          if (lang && lang !== "de") urls.push(`./knowledge/dist/knowledge-${lang}.js`);
-          document.querySelectorAll("script[data-lazy-module][data-lazy-src]").forEach((el) => {
-            const src = el.getAttribute("data-lazy-src");
-            if (src) urls.push(src.startsWith("./") ? src : `./${src}`);
-          });
-          try { worker.postMessage({ type: "WARM_RUNTIME", urls }); } catch (_) {}
-        }).catch(() => {});
-      }
-    }).catch(() => {});
+    checkForUpdate(reg);
   };
   // Beim allerersten Besuch lädt der Service Worker die ganze App noch einmal. Das Klavier geht vor, sonst teilen sich
   // beide das Netz und der erste Ton käme vom Ersatzklang.
   const registerAfterPiano = () => {
     if (navigator.serviceWorker.controller) {
-      register();
+      register().catch(() => {});
       return;
     }
     Promise.race([
       waitForSamplePackBundle("piano"),
       new Promise(resolve => setTimeout(resolve, SAMPLE_WAIT_MAX_MS))
-    ]).then(register, register);
+    ]).then(register, register).catch(() => {});
   };
   if (document.readyState === "complete") {
     registerAfterPiano();

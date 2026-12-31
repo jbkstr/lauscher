@@ -48,7 +48,7 @@ KNOWN_GLOBALS = {
     "cancelAnimationFrame", "requestIdleCallback", "cancelIdleCallback", "getComputedStyle", "matchMedia",
     "atob", "btoa", "AudioContext", "webkitAudioContext", "OfflineAudioContext", "AudioBuffer",
     "AudioWorkletNode", "AnalyserNode", "GainNode", "OscillatorNode", "MediaStream", "MediaRecorder",
-    "MutationObserver", "ResizeObserver", "IntersectionObserver", "FileReader", "Blob", "File", "URL",
+    "MutationObserver", "ResizeObserver", "PerformanceObserver", "IntersectionObserver", "FileReader", "Blob", "File", "URL",
     "URLSearchParams", "Image", "Audio", "Event", "CustomEvent", "KeyboardEvent", "PointerEvent",
     "MouseEvent", "TouchEvent", "HTMLElement", "Element", "Node", "NodeList", "DOMParser", "XMLSerializer",
     "TextEncoder", "TextDecoder", "Notification", "AbortController", "Headers", "Request", "Response",

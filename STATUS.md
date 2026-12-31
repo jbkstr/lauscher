@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Codex · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 31.12.2026, Claude 1 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Safari und Firefox geprüft: Updates bleiben in Safari nicht mehr hängen, Klänge und Sprache sind schon nach dem ersten Besuch offline da. `browser-check.py` kann jetzt `--browser firefox`, `--browser webkit` und `--pwa`. | folgt |
 | 31.12.2026 | Claude 1 | Kombi-Prüfungen Leistungsfach und Hochschulgrundlagen: Diktat „Wie in der echten Prüfung“ als dritte Wahl unter „Wiederholungs-Limit“, in allen 21 Sprachen (`isRealExamDictation`). | [250](https://github.com/jbkstr/lauscher/pull/250) |
 | 31.12.2026 | Codex | „Lauscher entdecken“ ist im Über-Fenster ein Knopf wie die übrigen Einträge. | [249](https://github.com/jbkstr/lauscher/pull/249) |
 | 31.12.2026 | Codex | `/entdecken` in DE und EN mit sechs Hörvergleichen und Übungseinstiegen. Verlinkt auf `/android` und in Über hinter „Lauscher teilen“. | [248](https://github.com/jbkstr/lauscher/pull/248) |
 | 31.12.2026 | Claude 1 | Seite für Lehrkräfte unter `/lehrkraefte` und `/teachers` (DE und EN): drei fertige Hausaufgaben mit QR-Code, Anleitung, Datenschutz in fünf Sätzen. Eintrag „Für Lehrkräfte“ im Über-Fenster in allen 21 Sprachen. | [247](https://github.com/jbkstr/lauscher/pull/247) |
-| 31.12.2026 | Codex | Sechs wischbare Motive auf `/android` mit Großansicht, Themes und Lauschebär in DE und EN. | [246](https://github.com/jbkstr/lauscher/pull/246) |
 
 ## Gerade in Arbeit
 
@@ -24,6 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Gerät (in der Web-App auf lauscher.app, am Handy vom Home-Bildschirm)
 
+- [ ] iPhone: Lauscher in Safari zum ersten Mal öffnen, eine Minute warten, Flugmodus an, neu öffnen: Klänge und Wissen müssen da sein
 - [ ] `/entdecken` auf iPhone und Android mit VoiceOver und TalkBack testen, Klang und synchrone Anzeige prüfen.
 - [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen
 - [ ] Android, aus Firefox installiert: Leisten nach einem Theme-Wechsel und das App-Icon beim zweiten Hinzufügen auf einem echten Gerät prüfen. Aus Chrome neu installiert: Ist die Navigationsleiste im Dunkelmodus dunkel (`theme_color` fehlt dafür im Manifest)? Neues App-Icon auch auf dem iPhone ansehen.

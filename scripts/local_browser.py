@@ -1,4 +1,4 @@
-"""Lokaler Chrome mit temporärem Profil für Browserprüfungen und Audio-Audit."""
+"""Lokaler Browser mit temporärem Profil für Browserprüfungen und Audio-Audit: Chrome, auf Wunsch Firefox oder WebKit."""
 import importlib.util
 import json
 import subprocess
@@ -8,6 +8,8 @@ import urllib.request
 from contextlib import contextmanager
 from pathlib import Path
 
+from webdriver_browser import injecting_handler, webdriver
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 spec = importlib.util.spec_from_file_location('capture', HERE / 'capture-screenshots.py')
@@ -15,17 +17,93 @@ capture = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(capture)
 
 
+class Handler(capture.QuietHTTPRequestHandler):
+    """Antwortet auf Wunsch langsamer (server.delay in Sekunden), um Mobilfunk nachzustellen."""
+
+    def do_GET(self):
+        time.sleep(getattr(self.server, 'delay', 0))
+        try:
+            super().do_GET()
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # Seite wurde währenddessen verlassen
+
+
+def error_log_script(levels):
+    """Sammelt JS-Fehler und Konsolenausgaben der genannten Stufen in window.auditErrors."""
+    return """
+      window.auditErrors = [];
+      addEventListener('error', e => auditErrors.push(e.message));
+      addEventListener('unhandledrejection', e => auditErrors.push(String(e.reason)));
+      for (const k of """ + json.dumps(levels) + """) {
+        const log = console[k];
+        console[k] = (...a) => { auditErrors.push(a.join(' ')); log(...a); };
+      }
+    """
+
+
+def open_page(client, url):
+    """Lädt die Adresse und wartet, bis die App bereit ist."""
+    try:
+        client.eval_js("window.__oldPage = true")
+    except RuntimeError:
+        pass
+    if hasattr(client, 'navigate'):
+        client.navigate(url)
+    else:
+        client.call('Page.navigate', {'url': url})
+    for _ in range(600):
+        try:
+            if client.eval_js("location.protocol==='http:' && !window.__oldPage && document.readyState==='complete'"
+                              " && typeof audioEngine==='object'"):
+                return
+        except RuntimeError:
+            pass  # Seite wechselt gerade
+        time.sleep(.05)
+    raise TimeoutError('App wurde nicht rechtzeitig geladen')
+
+
+def load_script(client, name):
+    """Lädt ein Prüfskript aus scripts/ als normales Skript in die Seite, gleich in allen Browsern."""
+    client.eval_js("""new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = """ + json.dumps(f'/scripts/{name}') + """;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error('Skript nicht geladen: ' + script.src));
+        document.head.append(script);
+    })""")
+
+
 @contextmanager
-def browser(chrome=None, *, warnings=False, a11y=False):
+def static_server(handler_class=Handler, delay=0):
+    capture.ThreadedTCPServer.request_queue_size = 64
+    server, port = capture.start_static_server(ROOT, handler_class)
+    server.delay = delay
+    try:
+        yield server, f'http://127.0.0.1:{port}/index.html'
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@contextmanager
+def browser(chrome=None, *, warnings=False, a11y=False, engine='chrome', delay=0):
+    """Öffnet die App. client.page_url ist ihre Adresse, client.server der lokale Server (server.server_close() trennt das Netz)."""
+    levels = ['warn', 'error'] if warnings else ['error']
+    if engine != 'chrome':
+        handler = injecting_handler(Handler, ROOT, error_log_script(levels))
+        with static_server(handler, delay) as (server, url), \
+                webdriver(engine, capture.get_free_port, capture.SimpleCDPClient, chrome) as client:
+            client.server, client.page_url = server, url
+            open_page(client, url)
+            yield client
+        return
     chrome = chrome or capture.find_chrome()
     if not Path(chrome).is_file():
         raise FileNotFoundError(f"Chrome nicht gefunden: {chrome}")
     # Element.computedName/computedRole: Namen und Rollen, wie Chrome sie an Bildschirmleser gibt
     flags = ['--enable-blink-features=ComputedAccessibilityInfo'] if a11y else []
-    capture.ThreadedTCPServer.request_queue_size = 64
-    server, port = capture.start_static_server(ROOT)
-    try:
-        with tempfile.TemporaryDirectory(prefix='lauscher_check_') as profile:
+    with static_server(delay=delay) as (server, url):
+        with tempfile.TemporaryDirectory(prefix='lauscher_check_', ignore_cleanup_errors=True) as profile:
             debug = capture.get_free_port()
             proc = subprocess.Popen([chrome, *flags, '--headless=new', '--mute-audio',
                 f'--user-data-dir={profile}', f'--remote-debugging-port={debug}',
@@ -47,15 +125,7 @@ def browser(chrome=None, *, warnings=False, a11y=False):
                 c = capture.SimpleCDPClient(target['webSocketDebuggerUrl'], timeout=120)
                 try:
                     c.call('Page.enable')
-                    c.call('Page.addScriptToEvaluateOnNewDocument', {'source': """
-                      window.auditErrors = [];
-                      addEventListener('error', e => auditErrors.push(e.message));
-                      addEventListener('unhandledrejection', e => auditErrors.push(String(e.reason)));
-                      for (const k of """ + json.dumps(["warn", "error"] if warnings else ["error"]) + """) {
-                        const log = console[k];
-                        console[k] = (...a) => { auditErrors.push(a.join(' ')); log(...a); };
-                      }
-                    """})
+                    c.call('Page.addScriptToEvaluateOnNewDocument', {'source': error_log_script(levels)})
                     if a11y:
                         # Handy mit reduzierter Bewegung; ohne Fokus-Emulation gäbe es im Headless-Chrome kein :focus-visible
                         c.call('Emulation.setFocusEmulationEnabled', {'enabled': True})
@@ -67,13 +137,8 @@ def browser(chrome=None, *, warnings=False, a11y=False):
                             localStorage.setItem('lauschebaer_visual_prefs_v1', JSON.stringify({ onboardingDone: true }));
                           }
                         """})
-                    c.call('Page.navigate', {'url': f'http://127.0.0.1:{port}/index.html'})
-                    for _ in range(300):
-                        if c.eval_js("location.protocol==='http:' && document.readyState==='complete' && typeof audioEngine==='object'"):
-                            break
-                        time.sleep(.05)
-                    else:
-                        raise TimeoutError('App wurde nicht rechtzeitig geladen')
+                    c.server, c.page_url = server, url
+                    open_page(c, url)
                     yield c
                 finally:
                     c.close()
@@ -84,6 +149,3 @@ def browser(chrome=None, *, warnings=False, a11y=False):
                 except subprocess.TimeoutExpired:
                     proc.kill()
                     proc.wait()
-    finally:
-        server.shutdown()
-        server.server_close()
