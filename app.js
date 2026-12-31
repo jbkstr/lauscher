@@ -384,7 +384,8 @@ function handleAudioSessionInterrupted(ctxState) {
   if (document.visibilityState === "visible") armAudioUnlockListeners();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+/** Erste Ansicht: gemerkten Übungsstand übernehmen, Sprache und Texte setzen, Start-Aufgabe vorbereiten. */
+function showFirstView() {
   // Gemerkten Übungsstand (Übung, Stufen, Optionen) übernehmen – erst hier sind alle Kataloge geladen
   applyPracticeProgressToSettings();
   initExerciseFitObserver();
@@ -427,8 +428,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
   runWithoutProfilePersist(() => generateExercise());
+}
 
-  // Globale Aktivitätserfassung für die Hintergrund-Pausen-Erinnerung
+// Globale Aktivitätserfassung für die Hintergrund-Pausen-Erinnerung
+function initActivityTracking() {
   let lastActivitySampleMs = 0;
   const onAnyUserActivity = () => {
     const now = Date.now();
@@ -451,8 +454,10 @@ document.addEventListener("DOMContentLoaded", () => {
       br.lastActivityWallMs = Date.now();
     }
   });
+}
 
-  // Konto-Steuerung: Profil, Übe-Mixe, Notation & Backup
+// Konto-Steuerung: Profil, Übe-Mixe, Notation & Backup
+function initProfileControls() {
   document.getElementById("profileNameInput")?.addEventListener("input", (e) => {
     state.profile.name = truncateUserText(e.target.value || "", 24);
     saveUserProfile(state.profile);
@@ -529,7 +534,10 @@ document.addEventListener("DOMContentLoaded", () => {
       renderProfileAccountView();
     });
   });
+}
 
+/** Konto: Sicherung speichern, teilen und einlesen, Rettungskopie, Zurücksetzen. */
+function initBackupControls() {
   document.getElementById("exportProfileBtn")?.addEventListener("click", () => {
     exportUserProfileBackup();
   });
@@ -581,7 +589,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!state.appResetConfirmArmed || Date.now() < (state.appResetConfirmReadyAt || 0)) return;
     performFullAppReset();
   });
+}
 
+/** Startseite, untere Reiter, Zurück-Pfeil, Werkzeug- und Wissens-Kacheln. */
+function initHomeAndTabControls() {
   const triggerHeroQuoteRefresh = () => state.updateQuickStartLabel({ nextQuote: true });
   document.getElementById("heroMascotBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
   document.getElementById("refreshQuoteBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
@@ -656,8 +667,167 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("quickStartBtn")?.addEventListener("click", () => {
     startHomePractice();
   });
+}
 
-  // Transport-Steuerung in der Übung
+function handlePlayButton() {
+  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) {
+    stopExerciseTutorial({ keepPlayback: false });
+  }
+  if (state.exam?.active) {
+    if (state.exam.currentAnswered && state.exam.feedbackMode === "instant") {
+      advanceExamQuestion();
+      return;
+    }
+    if (state.isPlaying) stopPlayback();
+    else triggerExamPlayAction();
+    return;
+  }
+  if (state.listenOnly.active) {
+    setListenOnlyMode(false);
+    return;
+  }
+  if (state.settings.mode === "solfege" && state.solfegeAnswered) {
+    generateExercise();
+    playSequence();
+    return;
+  }
+  if (state.isPlaying) stopPlayback();
+  else playSequence();
+}
+
+function handleSkipButton() {
+  if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) {
+    stopExerciseTutorial({ keepPlayback: false });
+  }
+  if (state.exam?.active) {
+    if (state.exam.currentAnswered) {
+      advanceExamQuestion();
+    } else {
+      skipCurrentExamQuestion();
+    }
+    return;
+  }
+  if (skipSuccessEcho({ guard: false })) return;
+  if (isNotationMode(state.settings.mode) && !isNotationTheoryMode(state.settings.mode)) {
+    skipNotationNote();
+    return;
+  }
+  if (isAuralMode(state.currentExercise?.type)) {
+    const ex = state.currentExercise;
+    if (ex.entryResult) advanceAural(ex);
+    else finishAural(ex, true);
+    return;
+  }
+  if (state.currentExercise?.type === "jazz-progressions") {
+    const ex = state.currentExercise;
+    if (ex.entryResult) advanceJazzProgression(ex);
+    else finishJazzProgression(ex, true);
+    return;
+  }
+  if (state.currentExercise?.type === "melody-chords") {
+    const ex = state.currentExercise;
+    if (ex.entryResult) advanceMelodyChords(ex);
+    else finishMelodyChords(ex, true);
+    return;
+  }
+  if (state.currentExercise?.type === "jazz-phrases") {
+    skipJazzPhrase();
+    return;
+  }
+  if (state.currentExercise?.type === "tab-read") {
+    skipTabRead();
+    return;
+  }
+  if (state.currentExercise?.type === "tab-ear") {
+    skipTabEar();
+    return;
+  }
+  if (state.currentExercise?.type === "tab-symbols") {
+    skipTabSymbols();
+    return;
+  }
+  if (state.currentExercise?.type === "tab-chords") {
+    skipTabChords();
+    return;
+  }
+  if (state.currentExercise?.type === "tab-place") {
+    skipTabPlace();
+    return;
+  }
+  if (state.currentExercise?.type === "tab-dictation") {
+    skipTabDictation();
+    return;
+  }
+  if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
+    skipCadenceDictation();
+    return;
+  }
+  if (state.listenOnly.active) {
+    cancelListenOnlyTimers();
+    stopPlayback();
+    generateExercise();
+    startListenOnlyCycle();
+    return;
+  }
+  stopPlayback();
+  if (typeof noteFocusDrillSkipped === "function") noteFocusDrillSkipped(state.currentExercise);
+  if (typeof noteDailyRoundSkipped === "function") noteDailyRoundSkipped(state.currentExercise);
+  if (typeof notePracticeMixSkipped === "function") notePracticeMixSkipped(state.currentExercise);
+  generateExercise();
+  // Bliebe der Fokus auf „Weiter“, übersprünge die nächste Leertaste die neue Runde
+  if (state.settings.mode === "rhythm-tap" && document.activeElement?.id === "skipBtn") {
+    document.getElementById("rhythmTapPadBtn")?.focus({ preventScroll: true });
+  }
+  if (state.settings.mode === "solfege" || state.settings.mode === "melody" || state.settings.mode === "rhythm-dictation" || isSingMatchMode(state.settings.mode)) {
+    playSequence();
+  }
+}
+
+function handleRepeatToneButton() {
+  if (isSingMatchMode(state.settings.mode)) {
+    playSingMatchTargetReveal();
+    return;
+  }
+  if (state.currentExercise?.type === "jazz-progressions") {
+    const ex = state.currentExercise;
+    playJazzProgression(ex, "single");
+    return;
+  }
+  if (state.currentExercise?.type === "melody-chords") {
+    playMelodyChords(state.currentExercise, "bar");
+    return;
+  }
+  if (state.currentExercise?.type === "jazz-phrases") {
+    const ex = state.currentExercise;
+    if (ex.level === 1) playJazzPhrase(ex, { isolated: true });
+    else playJazzPhrase(ex, { barIndex: ex.activeBar });
+    return;
+  }
+  if (state.currentExercise?.type === "tab-ear") {
+    playTabEarButton(state.currentExercise, true);
+    return;
+  }
+  if (state.currentExercise?.type === "tab-chords") {
+    playTabChordsButton(state.currentExercise, true);
+    return;
+  }
+  if (state.currentExercise?.type === "tab-symbols") {
+    playTabSymbolsButton(state.currentExercise, true);
+    return;
+  }
+  if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {
+    if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+    playVoiceListeningPassage(state.currentExercise, { solo: true, asHelp: !state.currentExercise.isSolved });
+    return;
+  }
+  if (state.listenOnly.active) {
+    setListenOnlyMode(false, { keepPlayback: true });
+  }
+  repeatSolfegeTargetTone();
+}
+
+// Transport-Steuerung in der Übung
+function initTransportControls() {
   initSuccessEcho();
   initTabEar();
   initStageMoments();
@@ -671,163 +841,15 @@ document.addEventListener("DOMContentLoaded", () => {
     setListenOnlyMode(!state.listenOnly.active);
   });
 
-  document.getElementById("playBtn")?.addEventListener("click", () => {
-    if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) {
-      stopExerciseTutorial({ keepPlayback: false });
-    }
-    if (state.exam?.active) {
-      if (state.exam.currentAnswered && state.exam.feedbackMode === "instant") {
-        advanceExamQuestion();
-        return;
-      }
-      if (state.isPlaying) stopPlayback();
-      else triggerExamPlayAction();
-      return;
-    }
-    if (state.listenOnly.active) {
-      setListenOnlyMode(false);
-      return;
-    }
-    if (state.settings.mode === "solfege" && state.solfegeAnswered) {
-      generateExercise();
-      playSequence();
-      return;
-    }
-    if (state.isPlaying) stopPlayback();
-    else playSequence();
-  });
+  document.getElementById("playBtn")?.addEventListener("click", handlePlayButton);
 
-  document.getElementById("skipBtn")?.addEventListener("click", () => {
-    if (typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) {
-      stopExerciseTutorial({ keepPlayback: false });
-    }
-    if (state.exam?.active) {
-      if (state.exam.currentAnswered) {
-        advanceExamQuestion();
-      } else {
-        skipCurrentExamQuestion();
-      }
-      return;
-    }
-    if (skipSuccessEcho({ guard: false })) return;
-    if (isNotationMode(state.settings.mode) && !isNotationTheoryMode(state.settings.mode)) {
-      skipNotationNote();
-      return;
-    }
-    if (isAuralMode(state.currentExercise?.type)) {
-      const ex = state.currentExercise;
-      if (ex.entryResult) advanceAural(ex);
-      else finishAural(ex, true);
-      return;
-    }
-    if (state.currentExercise?.type === "jazz-progressions") {
-      const ex = state.currentExercise;
-      if (ex.entryResult) advanceJazzProgression(ex);
-      else finishJazzProgression(ex, true);
-      return;
-    }
-    if (state.currentExercise?.type === "melody-chords") {
-      const ex = state.currentExercise;
-      if (ex.entryResult) advanceMelodyChords(ex);
-      else finishMelodyChords(ex, true);
-      return;
-    }
-    if (state.currentExercise?.type === "jazz-phrases") {
-      skipJazzPhrase();
-      return;
-    }
-    if (state.currentExercise?.type === "tab-read") {
-      skipTabRead();
-      return;
-    }
-    if (state.currentExercise?.type === "tab-ear") {
-      skipTabEar();
-      return;
-    }
-    if (state.currentExercise?.type === "tab-symbols") {
-      skipTabSymbols();
-      return;
-    }
-    if (state.currentExercise?.type === "tab-chords") {
-      skipTabChords();
-      return;
-    }
-    if (state.currentExercise?.type === "tab-place") {
-      skipTabPlace();
-      return;
-    }
-    if (state.currentExercise?.type === "tab-dictation") {
-      skipTabDictation();
-      return;
-    }
-    if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
-      skipCadenceDictation();
-      return;
-    }
-    if (state.listenOnly.active) {
-      cancelListenOnlyTimers();
-      stopPlayback();
-      generateExercise();
-      startListenOnlyCycle();
-      return;
-    }
-    stopPlayback();
-    if (typeof noteFocusDrillSkipped === "function") noteFocusDrillSkipped(state.currentExercise);
-    if (typeof noteDailyRoundSkipped === "function") noteDailyRoundSkipped(state.currentExercise);
-    if (typeof notePracticeMixSkipped === "function") notePracticeMixSkipped(state.currentExercise);
-    generateExercise();
-    // Bliebe der Fokus auf „Weiter“, übersprünge die nächste Leertaste die neue Runde
-    if (state.settings.mode === "rhythm-tap" && document.activeElement?.id === "skipBtn") {
-      document.getElementById("rhythmTapPadBtn")?.focus({ preventScroll: true });
-    }
-    if (state.settings.mode === "solfege" || state.settings.mode === "melody" || state.settings.mode === "rhythm-dictation" || isSingMatchMode(state.settings.mode)) {
-      playSequence();
-    }
-  });
+  document.getElementById("skipBtn")?.addEventListener("click", handleSkipButton);
 
-  document.getElementById("repeatToneBtn")?.addEventListener("click", () => {
-    if (isSingMatchMode(state.settings.mode)) {
-      playSingMatchTargetReveal();
-      return;
-    }
-    if (state.currentExercise?.type === "jazz-progressions") {
-      const ex = state.currentExercise;
-      playJazzProgression(ex, "single");
-      return;
-    }
-    if (state.currentExercise?.type === "melody-chords") {
-      playMelodyChords(state.currentExercise, "bar");
-      return;
-    }
-    if (state.currentExercise?.type === "jazz-phrases") {
-      const ex = state.currentExercise;
-      if (ex.level === 1) playJazzPhrase(ex, { isolated: true });
-      else playJazzPhrase(ex, { barIndex: ex.activeBar });
-      return;
-    }
-    if (state.currentExercise?.type === "tab-ear") {
-      playTabEarButton(state.currentExercise, true);
-      return;
-    }
-    if (state.currentExercise?.type === "tab-chords") {
-      playTabChordsButton(state.currentExercise, true);
-      return;
-    }
-    if (state.currentExercise?.type === "tab-symbols") {
-      playTabSymbolsButton(state.currentExercise, true);
-      return;
-    }
-    if (state.settings.mode === "voice-listening" && state.currentExercise?.type === "voice-listening") {
-      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
-      playVoiceListeningPassage(state.currentExercise, { solo: true, asHelp: !state.currentExercise.isSolved });
-      return;
-    }
-    if (state.listenOnly.active) {
-      setListenOnlyMode(false, { keepPlayback: true });
-    }
-    repeatSolfegeTargetTone();
-  });
+  document.getElementById("repeatToneBtn")?.addEventListener("click", handleRepeatToneButton);
+}
 
+/** Prüfung: „Nächste Frage“ und Abbruch-Banner. */
+function initExamControls() {
   document.getElementById("examNextQuestionBtn")?.addEventListener("click", () => {
     if (state.exam?.active) advanceExamQuestion();
   });
@@ -848,40 +870,166 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("examConfirmAbortBtn")?.addEventListener("click", () => {
     abortCategoryExam();
   });
+}
 
-  const loopBtn = document.getElementById("loopToggleBtn");
-  loopBtn?.addEventListener("click", () => {
-    if (state.exam?.active) return;
-    if (state.settings.mode === "melody") {
-      state.settings.melodyAutoNext = !state.settings.melodyAutoNext;
-      loopBtn.classList.toggle("btn-active", state.settings.melodyAutoNext);
-    } else if (state.settings.mode === "rhythm-dictation") {
-      state.settings.rhythmDictationAutoNext = !state.settings.rhythmDictationAutoNext;
-      loopBtn.classList.toggle("btn-active", state.settings.rhythmDictationAutoNext);
-    } else if (state.settings.mode === "rhythm-tap") {
-      state.settings.rhythmTapAutoNext = !state.settings.rhythmTapAutoNext;
-      loopBtn.classList.toggle("btn-active", state.settings.rhythmTapAutoNext);
-    } else if (isSingMatchMode(state.settings.mode)) {
-      state.settings.singMatchAutoNext = !state.settings.singMatchAutoNext;
-      loopBtn.classList.toggle("btn-active", state.settings.singMatchAutoNext);
-    } else {
-      state.settings.loop = !state.settings.loop;
-      if (state.settings.loop && state.listenOnly.active) {
-        setListenOnlyMode(false, { keepPlayback: true });
-      }
-      loopBtn.classList.toggle("btn-active", state.settings.loop);
-      if (state.settings.mode === "solfege") {
-        const ex = state.currentExercise;
-        if (state.settings.loop) {
-          if (!state.isPlaying && ex?.solfegePromptPlayed && !state.solfegeAnswered) {
-            startSolfegeTargetLoop(true);
-          }
-        } else if (state.isPlaying && ex?.solfegePromptPlayed && !state.solfegeAnswered) {
-          stopPlayback();
+function toggleExerciseLoop(loopBtn) {
+  if (state.exam?.active) return;
+  if (state.settings.mode === "melody") {
+    state.settings.melodyAutoNext = !state.settings.melodyAutoNext;
+    loopBtn.classList.toggle("btn-active", state.settings.melodyAutoNext);
+  } else if (state.settings.mode === "rhythm-dictation") {
+    state.settings.rhythmDictationAutoNext = !state.settings.rhythmDictationAutoNext;
+    loopBtn.classList.toggle("btn-active", state.settings.rhythmDictationAutoNext);
+  } else if (state.settings.mode === "rhythm-tap") {
+    state.settings.rhythmTapAutoNext = !state.settings.rhythmTapAutoNext;
+    loopBtn.classList.toggle("btn-active", state.settings.rhythmTapAutoNext);
+  } else if (isSingMatchMode(state.settings.mode)) {
+    state.settings.singMatchAutoNext = !state.settings.singMatchAutoNext;
+    loopBtn.classList.toggle("btn-active", state.settings.singMatchAutoNext);
+  } else {
+    state.settings.loop = !state.settings.loop;
+    if (state.settings.loop && state.listenOnly.active) {
+      setListenOnlyMode(false, { keepPlayback: true });
+    }
+    loopBtn.classList.toggle("btn-active", state.settings.loop);
+    if (state.settings.mode === "solfege") {
+      const ex = state.currentExercise;
+      if (state.settings.loop) {
+        if (!state.isPlaying && ex?.solfegePromptPlayed && !state.solfegeAnswered) {
+          startSolfegeTargetLoop(true);
         }
+      } else if (state.isPlaying && ex?.solfegePromptPlayed && !state.solfegeAnswered) {
+        stopPlayback();
       }
     }
-  });
+  }
+}
+
+async function playExerciseReference() {
+  const mode = state.settings.mode;
+  const ex = state.currentExercise;
+  const playRef = getExerciseModeHandler(mode, "playReference");
+  if (playRef && ex?.type === mode) return playRef(ex);
+  // „… treffen“: Ausgangston bzw. Do in der Stimmlage – direkt im Tipp (iOS), Mikrofon kurz taub schalten
+  if (isSingMatchMode(mode) && ex?.singTask) {
+    prepareAudioNonBlocking();
+    if (typeof abortSingMatchRound === "function") abortSingMatchRound();
+    if (typeof setPitchCaptureFloorFrozen === "function") setPitchCaptureFloorFrozen(true);
+    audioEngine.playStep([midiToNote(ex.singTask.refMidi)], 1.1, null, "interval");
+    setTimeout(() => {
+      if (typeof setPitchCaptureFloorFrozen === "function") setPitchCaptureFloorFrozen(false);
+    }, 1500);
+    return;
+  }
+  if (isMidiPlayMode(mode) && ex?.midiTask) {
+    if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(ex);
+    return;
+  }
+  if (mode === "prod-soundstage") {
+    if (typeof triggerSoundstageLRCheck === "function") triggerSoundstageLRCheck();
+    return;
+  }
+  // Intonation: nur den Bezug (Bordun bzw. Akkord) – direkt im Tipp (iOS)
+  if (mode === "intonation" && ex?.type === "intonation") {
+    if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+    playIntonationReference(ex);
+    return;
+  }
+  if (mode === "rhythm-dictation" && ex?.byBar) {
+    prepareAudioNonBlocking();
+    audioEngine.playRhythmSequence(getDictationPulse(ex.beatsPerBar, 60000 / (state.activeBpm || 90)));
+    return;
+  }
+  if (mode === "notation-rhythm-entry" && ex?.isRhythmEntry) {
+    playRhythmEntryMetronome();
+    return;
+  }
+  if (mode === "notation-melody-dictation" && ex?.isMelodyDictation) {
+    if (ex.hasIntroCadence) playMelodyDictationCadenceOnly();
+    else playMelodyDictationTonic();
+    return;
+  }
+  if (mode === "notation-two-voice" && ex?.isTwoVoiceDictation) {
+    if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+    playTwoVoiceTonic(ex);
+    return;
+  }
+  if (mode === "voice-listening" && ex?.type === "voice-listening") {
+    if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+    playVoiceListeningTonic(ex);
+    return;
+  }
+  if (mode === "cadence-dictation" && ex?.isCadenceDictation) {
+    if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+    playCadenceDictationTonic(ex);
+    return;
+  }
+  if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex }))) return;
+
+  if (mode === "rhythm-tap") {
+    if (ex?.blind) return;
+    state.settings.rhythmTapClick = !state.settings.rhythmTapClick;
+    const btn = document.getElementById("tonicRefBtn");
+    const lbl = document.getElementById("tonicRefLabel");
+    if (lbl) lbl.textContent = state.settings.rhythmTapClick ? tr("Klick: An", "Click: On") : tr("Klick: Aus", "Click: Off");
+    if (btn) btn.classList.toggle("click-muted", !state.settings.rhythmTapClick);
+    if (state.settings.rhythmTapClick) {
+      audioEngine.triggerPercussion("tick", null, 0.72);
+    }
+    return;
+  }
+
+  if (mode === "prod-tone") {
+    if (state.listenOnly.active) {
+      setListenOnlyMode(false, { keepPlayback: true });
+    }
+    audioEngine.stopPlayback();
+    audioEngine.playProductionTone(1000, 1.05);
+    return;
+  }
+
+  if (mode === "prod-eq-noise") {
+    if (state.listenOnly.active && (!state.isPlaying || !audioEngine.activeNoiseSession)) {
+      setListenOnlyMode(false, { keepPlayback: true });
+    }
+    await triggerProdEqNoiseComparison(null);
+    return;
+  }
+
+  if (mode.startsWith("modes-") && ex?.anchorNotes) {
+    audioEngine.playStep(ex.anchorNotes, 1.2, null, "cadence");
+    return;
+  }
+
+  if (startsExerciseSilently(mode)) return;
+
+  if (mode.startsWith("rhythm-")) {
+    const beatMs = 60000 / (state.activeBpm || 90);
+    audioEngine.playRhythmSequence([
+      [0, "accent", 0.92],
+      [Math.round(beatMs), "tick", 0.68],
+      [Math.round(2 * beatMs), "tick", 0.68],
+      [Math.round(3 * beatMs), "tick", 0.68]
+    ]);
+    return;
+  }
+
+  const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
+  if (isCadenceMode(mode) || isCadenceEndingMode(mode)) {
+    const tonicNotes = buildChordNotes(rootMidi, HARMONIC_DATA.degrees[getCadenceTonicKey(ex?.tonality)]);
+    audioEngine.playStep(tonicNotes.chordNotes, 1.2, tonicNotes.bassNote, "cadence");
+  } else if ((mode.startsWith("interval") || isChordMode(mode)) && ex?.targetItem?.refNote) {
+    audioEngine.playStep([ex.targetItem.refNote], 1.1, null, "cadence");
+  } else {
+    const refNote = midiToNote(rootMidi);
+    audioEngine.playStep([refNote], 1.1, null, "cadence");
+  }
+}
+
+/** Endlos-Knopf und Bezugston in der Übung. */
+function initExerciseReferenceControls() {
+  const loopBtn = document.getElementById("loopToggleBtn");
+  loopBtn?.addEventListener("click", () => toggleExerciseLoop(loopBtn));
 
   // Tonart-Button links neben Tonika (spielt in Solfège den Tonika-Dreiklang der aktuellen Tonart an)
   document.getElementById("solfegeKeyBtn")?.addEventListener("click", async () => {
@@ -894,128 +1042,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Tonika / Ausgangston / Rhythmus-Klick-Referenz
-  document.getElementById("tonicRefBtn")?.addEventListener("click", async () => {
-    const mode = state.settings.mode;
-    const ex = state.currentExercise;
-    const playRef = getExerciseModeHandler(mode, "playReference");
-    if (playRef && ex?.type === mode) return playRef(ex);
-    // „… treffen“: Ausgangston bzw. Do in der Stimmlage – direkt im Tipp (iOS), Mikrofon kurz taub schalten
-    if (isSingMatchMode(mode) && ex?.singTask) {
-      prepareAudioNonBlocking();
-      if (typeof abortSingMatchRound === "function") abortSingMatchRound();
-      if (typeof setPitchCaptureFloorFrozen === "function") setPitchCaptureFloorFrozen(true);
-      audioEngine.playStep([midiToNote(ex.singTask.refMidi)], 1.1, null, "interval");
-      setTimeout(() => {
-        if (typeof setPitchCaptureFloorFrozen === "function") setPitchCaptureFloorFrozen(false);
-      }, 1500);
-      return;
-    }
-    if (isMidiPlayMode(mode) && ex?.midiTask) {
-      if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(ex);
-      return;
-    }
-    if (mode === "prod-soundstage") {
-      if (typeof triggerSoundstageLRCheck === "function") triggerSoundstageLRCheck();
-      return;
-    }
-    // Intonation: nur den Bezug (Bordun bzw. Akkord) – direkt im Tipp (iOS)
-    if (mode === "intonation" && ex?.type === "intonation") {
-      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
-      playIntonationReference(ex);
-      return;
-    }
-    if (mode === "rhythm-dictation" && ex?.byBar) {
-      prepareAudioNonBlocking();
-      audioEngine.playRhythmSequence(getDictationPulse(ex.beatsPerBar, 60000 / (state.activeBpm || 90)));
-      return;
-    }
-    if (mode === "notation-rhythm-entry" && ex?.isRhythmEntry) {
-      playRhythmEntryMetronome();
-      return;
-    }
-    if (mode === "notation-melody-dictation" && ex?.isMelodyDictation) {
-      if (ex.hasIntroCadence) playMelodyDictationCadenceOnly();
-      else playMelodyDictationTonic();
-      return;
-    }
-    if (mode === "notation-two-voice" && ex?.isTwoVoiceDictation) {
-      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
-      playTwoVoiceTonic(ex);
-      return;
-    }
-    if (mode === "voice-listening" && ex?.type === "voice-listening") {
-      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
-      playVoiceListeningTonic(ex);
-      return;
-    }
-    if (mode === "cadence-dictation" && ex?.isCadenceDictation) {
-      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
-      playCadenceDictationTonic(ex);
-      return;
-    }
-    if (!(await ensureAudioReadyFor({ view: "exercise", exercise: ex }))) return;
+  document.getElementById("tonicRefBtn")?.addEventListener("click", playExerciseReference);
+}
 
-    if (mode === "rhythm-tap") {
-      if (ex?.blind) return;
-      state.settings.rhythmTapClick = !state.settings.rhythmTapClick;
-      const btn = document.getElementById("tonicRefBtn");
-      const lbl = document.getElementById("tonicRefLabel");
-      if (lbl) lbl.textContent = state.settings.rhythmTapClick ? tr("Klick: An", "Click: On") : tr("Klick: Aus", "Click: Off");
-      if (btn) btn.classList.toggle("click-muted", !state.settings.rhythmTapClick);
-      if (state.settings.rhythmTapClick) {
-        audioEngine.triggerPercussion("tick", null, 0.72);
-      }
-      return;
-    }
-
-    if (mode === "prod-tone") {
-      if (state.listenOnly.active) {
-        setListenOnlyMode(false, { keepPlayback: true });
-      }
-      audioEngine.stopPlayback();
-      audioEngine.playProductionTone(1000, 1.05);
-      return;
-    }
-
-    if (mode === "prod-eq-noise") {
-      if (state.listenOnly.active && (!state.isPlaying || !audioEngine.activeNoiseSession)) {
-        setListenOnlyMode(false, { keepPlayback: true });
-      }
-      await triggerProdEqNoiseComparison(null);
-      return;
-    }
-
-    if (mode.startsWith("modes-") && ex?.anchorNotes) {
-      audioEngine.playStep(ex.anchorNotes, 1.2, null, "cadence");
-      return;
-    }
-
-    if (startsExerciseSilently(mode)) return;
-
-    if (mode.startsWith("rhythm-")) {
-      const beatMs = 60000 / (state.activeBpm || 90);
-      audioEngine.playRhythmSequence([
-        [0, "accent", 0.92],
-        [Math.round(beatMs), "tick", 0.68],
-        [Math.round(2 * beatMs), "tick", 0.68],
-        [Math.round(3 * beatMs), "tick", 0.68]
-      ]);
-      return;
-    }
-
-    const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
-    if (isCadenceMode(mode) || isCadenceEndingMode(mode)) {
-      const tonicNotes = buildChordNotes(rootMidi, HARMONIC_DATA.degrees[getCadenceTonicKey(ex?.tonality)]);
-      audioEngine.playStep(tonicNotes.chordNotes, 1.2, tonicNotes.bassNote, "cadence");
-    } else if ((mode.startsWith("interval") || isChordMode(mode)) && ex?.targetItem?.refNote) {
-      audioEngine.playStep([ex.targetItem.refNote], 1.1, null, "cadence");
-    } else {
-      const refNote = midiToNote(rootMidi);
-      audioEngine.playStep([refNote], 1.1, null, "cadence");
-    }
-  });
-
-  // Master-Lautstärke & Mute (im Mixer-Modal und oben in den App-Einstellungen synchron)
+// Master-Lautstärke & Mute (im Mixer-Modal und oben in den App-Einstellungen synchron)
+function initMasterVolumeControls() {
   const volSlider = document.getElementById("masterVolSlider");
   const muteBtn = document.getElementById("masterMuteToggle");
   const settingsVolSlider = document.getElementById("settingsMasterVolSlider");
@@ -1044,16 +1075,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   muteBtn?.addEventListener("click", onMasterMuteClick);
   settingsMuteBtn?.addEventListener("click", onMasterMuteClick);
+}
 
-  // Modals öffnen & schließen
-  const mixerModal = document.getElementById("mixerBackdrop");
-  const settingsModal = document.getElementById("settingsBackdrop");
-  const aboutModal = document.getElementById("aboutBackdrop");
-  const breakModal = document.getElementById("breakReminderBackdrop");
-  const themeUnlockModal = document.getElementById("themeUnlockBackdrop");
-  const homeworkShareModal = document.getElementById("homeworkShareBackdrop");
-  const homeworkStartModal = document.getElementById("homeworkStartBackdrop");
-  const explorerPinModal = document.getElementById("explorerPinBackdrop");
+/** Hausaufgaben, Umzugs- und Installations-Karten, Entdecker-Modus, Abgleich zwischen Browser-Tabs. */
+function initSharedFeatures() {
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   initLessonCard();
   initWebMove();
@@ -1061,7 +1086,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
   if (typeof initCrossTabProfileSync === "function") initCrossTabProfileSync();
+}
 
+/** Fenster „Über Lauscher“. */
+function initAboutControls() {
   document.getElementById("openAboutBtn")?.addEventListener("click", () => {
     openAboutModal();
   });
@@ -1088,7 +1116,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("aboutCopyContactBtn")?.addEventListener("click", () => {
     copyContactAddressToClipboard();
   });
+}
 
+/** Mixer- und Einstellungsfenster öffnen und schließen, Sprünge ins Konto. */
+function initSettingsWindowControls() {
   document.getElementById("settingsOpenMixerBtn")?.addEventListener("click", () => {
     openMixerModal();
   });
@@ -1156,8 +1187,10 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("spaceThemesCard")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
     }, 60);
   });
+}
 
-  // Schnellstart-Mixe auf der Startseite ein-/ausblenden & Quelle (Automatisch | Eigene Mixe)
+// Schnellstart-Mixe auf der Startseite ein-/ausblenden & Quelle (Automatisch | Eigene Mixe)
+function initHomeMixControls() {
   document.getElementById("homeQuickMixToggle")?.addEventListener("click", () => {
     setHomeQuickMixesEnabled(!state.profile?.showHomeQuickMixes);
   });
@@ -1166,8 +1199,10 @@ document.addEventListener("DOMContentLoaded", () => {
       setHomeQuickMixMode(btn.dataset.quickMixMode);
     });
   });
+}
 
-  // Pausen-Erinnerung bei Übungen: Einstellungen & Dialog-Aktionen
+// Pausen-Erinnerung bei Übungen: Einstellungen & Dialog-Aktionen
+function initBreakReminderControls() {
   document.querySelectorAll("[data-break-enabled]").forEach(btn => {
     btn.addEventListener("click", () => {
       setBreakReminderEnabled(btn.dataset.breakEnabled !== "off");
@@ -1196,7 +1231,18 @@ document.addEventListener("DOMContentLoaded", () => {
     dismissBreakReminder("disable");
   });
   syncBreakReminderControls();
+}
 
+/** Tipp neben ein Fenster schließt es. */
+function initBackdropClose() {
+  const mixerModal = document.getElementById("mixerBackdrop");
+  const settingsModal = document.getElementById("settingsBackdrop");
+  const aboutModal = document.getElementById("aboutBackdrop");
+  const breakModal = document.getElementById("breakReminderBackdrop");
+  const themeUnlockModal = document.getElementById("themeUnlockBackdrop");
+  const homeworkShareModal = document.getElementById("homeworkShareBackdrop");
+  const homeworkStartModal = document.getElementById("homeworkStartBackdrop");
+  const explorerPinModal = document.getElementById("explorerPinBackdrop");
   [mixerModal, settingsModal, aboutModal, breakModal, themeUnlockModal, homeworkShareModal, homeworkStartModal, explorerPinModal].forEach(backdrop => {
     backdrop?.addEventListener("click", (e) => {
       if (e.target === backdrop) {
@@ -1211,8 +1257,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+}
 
-  // Direkt im oberen Aufgabenmodul ausklappbare Steuerungen (Tempo-Schieberegler, Tonart, Taktart)
+// Direkt im oberen Aufgabenmodul ausklappbare Steuerungen (Tempo-Schieberegler, Tonart, Taktart)
+function initModulePopovers() {
   const moduleBpmBtn = document.getElementById("moduleBpmBtn");
   const moduleKeyBtn = document.getElementById("moduleKeyBtn");
   const moduleNotationKeyBtn = document.getElementById("moduleNotationKeyBtn");
@@ -1445,8 +1493,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof closeSingAlongHint === "function") closeSingAlongHint({ intro: true, afterEvent: e });
     if (typeof closeSingMatchVoicePopover === "function") closeSingMatchVoicePopover();
   });
+}
 
-  // Mixer Sliders & Presets
+// Mixer Sliders & Presets
+function initMixerControls() {
   ["Piano", "Guitar", "Strings", "Brass", "Voice", "Bass"].forEach(ch => {
     document.getElementById(`mix${ch}`)?.addEventListener("input", async (e) => {
       const key = ch.toLowerCase();
@@ -1467,8 +1517,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   syncInstrumentMixControls();
+}
 
-  // Einstellungen: Tonart, Tempo (Schieberegler inline & Modal), Taktart
+// Einstellungen: Tonart, Tempo (Schieberegler inline & Modal), Taktart
+function initKeyAndTempoControls() {
   document.querySelectorAll("[data-keymode]").forEach(btn => {
     btn.addEventListener("click", () => {
       const chosenMode = btn.dataset.keymode;
@@ -1519,8 +1571,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+}
 
-  // Diagnose-Werkzeuge bei Fehlern
+// Diagnose-Werkzeuge bei Fehlern
+function initWrongAnswerTools() {
   document.getElementById("btnDiagBass")?.addEventListener("click", async () => {
     if (!state.wrongAnswerData) return;
     const ex = state.currentExercise;
@@ -1586,8 +1640,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Hörpaar der Fehler-Karte: eigene Wahl bzw. gesuchte Lösung einzeln anhören (js/playback.js)
   document.getElementById("btnDiagChosen")?.addEventListener("click", () => playWrongAnswerCompareSide("chosen"));
   document.getElementById("btnDiagTarget")?.addEventListener("click", () => playWrongAnswerCompareSide("target"));
+}
 
-  // Browser- & Android-Zurück-Geste / Zurück-Taste via History API synchronisieren
+// Browser- & Android-Zurück-Geste / Zurück-Taste via History API synchronisieren
+function initHistoryNavigation() {
   appHistoryState.idx = 0;
   replaceAppHistory(null);
 
@@ -1606,9 +1662,10 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   });
+}
 
-  initStartupSplash();
-  showProfileRescueNotice();
+/** Klangeinstellungen übernehmen und den Ton nach dem ersten Bild vorbereiten. */
+function initAudioPreload() {
   if (typeof setWebAudioSessionType === "function") {
     setWebAudioSessionType("playback");
   }
@@ -1628,8 +1685,11 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     setTimeout(scheduleAudioPreload, 0);
   }
-  // Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie die übrigen
-  // Maskottchen-Posen gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
+}
+
+// Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie die übrigen
+// Maskottchen-Posen gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
+function initPostLoadDownloads() {
   const schedulePostLoadEnhancements = () => {
     setTimeout(() => {
       requestKnowledgeLanguage(state.settings.language);
@@ -1662,6 +1722,10 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     window.addEventListener("load", schedulePostLoadEnhancements, { once: true });
   }
+}
+
+/** Ton nach dem Wechsel in den Hintergrund oder einer Unterbrechung wieder freigeben. */
+function initAudioInterruptionHandling() {
   armAudioUnlockListeners();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
@@ -1692,6 +1756,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (audioEngine) {
     audioEngine.onSessionInterrupted = handleAudioSessionInterrupted;
   }
+}
+
+/** Bereiche mit eigener Datei starten. Reihenfolge beibehalten. */
+function initFeatures() {
   initTabSwipeNavigation();
   initCapacitorNativeBridge();
   cleanupSharedProfileBackups();
@@ -1725,7 +1793,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initA11yFocus();
   syncPianoSoundControls();
   syncDroneMixControls();
+}
 
+/** Klang-Einstellungen: Grundton-Mischung, Klavierklang, Hall. */
+function initSoundSettings() {
   document.getElementById("dronePadVolSlider")?.addEventListener("input", (e) => {
     const pct = parseFloat(e.target.value);
     if (Number.isFinite(pct)) {
@@ -1770,7 +1841,10 @@ document.addEventListener("DOMContentLoaded", () => {
       previewInstrumentReverbSound(btn.dataset.reverbPreview);
     });
   });
+}
 
+/** Sprache, „Automatisch weiter“, Lösungston, Fehlervergleich. */
+function initGeneralSettings() {
   const languageSelectEl = document.getElementById("languageSelect");
   if (languageSelectEl) {
     languageSelectEl.addEventListener("change", () => {
@@ -1801,7 +1875,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("wrongCompareSwitch")?.addEventListener("click", () => {
     setWrongAnswerComparePreference(!shouldPlayWrongAnswerCompare());
   });
+}
 
+/** Hell, dunkel, Farbwelten. */
+function initAppearanceSettings() {
   document.querySelectorAll("button[data-appearance]").forEach(btn => {
     btn.addEventListener("click", () => {
       setAppearancePreference(btn.dataset.appearance);
@@ -1827,8 +1904,10 @@ document.addEventListener("DOMContentLoaded", () => {
       colorSchemeMedia.addListener(onSystemAppearanceChange);
     }
   }
+}
 
-  // Subtile Auswahl-/Tipp-Animation auf allen interaktiven Kacheln & Auswahlelementen
+// Subtile Auswahl-/Tipp-Animation auf allen interaktiven Kacheln & Auswahlelementen
+function initTilePulse() {
   document.addEventListener("click", (e) => {
     const tile = typeof e.target?.closest === "function"
       ? e.target.closest(
@@ -1837,94 +1916,133 @@ document.addEventListener("DOMContentLoaded", () => {
       : null;
     if (tile) triggerTilePulse(tile);
   });
+}
 
-  // Leertaste als Takt-/Tap-Taste (Rhythmus) bzw. Start/Pause (Einsing-Helfer); Escape schließt Tutorial
-  document.addEventListener("keydown", (e) => {
-    const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
-    if (e.key === "Escape" && tutorialOpen && !getOpenModalName()) {
-      dismissExerciseTutorialByUser();
-      return;
-    }
-    // Escape schließt zuerst offene Pillen-Fenster & Dropdowns (auch innerhalb von Fenstern), Fokus zurück auf die Pille
-    if (e.key === "Escape" && !e.defaultPrevented && typeof hasOpenTransientPopover === "function" && hasOpenTransientPopover()) {
-      e.preventDefault();
-      closeTransientPopoversFromKeyboard();
-      return;
-    }
-    // Escape schließt das Prüfungs-Abbruch-Banner wie „Weiterprüfen“ (Fokus zurück zum Auslöser)
-    const examAbortBanner = document.getElementById("examAbortConfirmBanner");
-    if (e.key === "Escape" && !e.defaultPrevented && !getOpenModalName() && examAbortBanner && !examAbortBanner.classList.contains("hidden")) {
-      e.preventDefault();
-      cancelExamAbort();
-      return;
-    }
-    // Escape schließt das offene Modal (oder zuerst die Unter-Ansicht in Einstellungen / Über)
-    if (e.key === "Escape" && !e.defaultPrevented && getOpenModalName()) {
-      e.preventDefault();
-      if (getOpenModalName() === "settings" && typeof isSettingsSubViewOpen === "function" && isSettingsSubViewOpen()) {
-        closeSettingsSubView();
-        return;
-      }
-      if (getOpenModalName() === "about" && typeof isAboutSubPaneOpen === "function" && isAboutSubPaneOpen()) {
-        closeAboutSubPane();
-        return;
-      }
-      closeActiveModal();
-      return;
-    }
-    if (e.code !== "Space" && e.key !== " ") return;
-    if (e.repeat) return;
-    const tag = e.target?.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    // Per Tastatur fokussierte Bedienelemente behalten die Leertaste (Knopf auslösen, Dropdown öffnen) –
-    // außer dem Tap-Pad, das genau dafür da ist. Nach Mausklick (kein :focus-visible) bleibt die Abkürzung.
-    const focusedControl = e.target?.closest?.('button, a[href], summary, [role="button"], [role="option"], [role="listbox"], [role="menuitem"], [role="switch"], [role="checkbox"], [contenteditable=""], [contenteditable="true"]');
-    if (focusedControl && focusedControl.id !== "rhythmTapPadBtn" && !focusedControl.matches("[data-aural-pad]")) {
-      let keyboardFocused = true;
-      try { keyboardFocused = focusedControl.matches(":focus-visible"); } catch (_) {}
-      if (keyboardFocused) return;
-    }
-    if (getOpenModalName()) return;
-
-    if (state.currentView === "warmup") {
-      e.preventDefault();
-      if (typeof toggleWarmupPlayPause === "function") toggleWarmupPlayPause();
-      return;
-    }
-
-    if (state.currentView === "metronome") {
-      e.preventDefault();
-      if (typeof toggleMetronomePlayback === "function") toggleMetronomePlayback();
-      return;
-    }
-
-    if (state.currentView === "exercise" && state.currentExercise?.type === "aural-pulse" && document.querySelector("[data-aural-pad]")) {
-      e.preventDefault();
-      if (tutorialOpen) return;
-      const ex = state.currentExercise;
-      if (ex.pulseSession) auralTap(ex, e);
-      else if (!state.isPlaying && !ex.entryResult && !isAuralTapLocked(ex)) playSequence();
-      return;
-    }
-    if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-tap" || state.listenOnly?.active) return;
-    // Offenes Tutorial: Leertaste darf weder Wiedergabe starten noch in die Vorführung tippen
-    if (tutorialOpen) {
-      e.preventDefault();
-      return;
-    }
-
+function handleGlobalKeydown(e) {
+  const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
+  if (e.key === "Escape" && tutorialOpen && !getOpenModalName()) {
+    dismissExerciseTutorialByUser();
+    return;
+  }
+  // Escape schließt zuerst offene Pillen-Fenster & Dropdowns (auch innerhalb von Fenstern), Fokus zurück auf die Pille
+  if (e.key === "Escape" && !e.defaultPrevented && typeof hasOpenTransientPopover === "function" && hasOpenTransientPopover()) {
     e.preventDefault();
-    const session = state.rhythmTapSession;
-    if (session && !session.ended) {
-      if (session.phase === "listen") {
-        handleRhythmTapInput(null, null, e);
-      }
-    } else if (!state.isPlaying && !isSuccessEchoActive() && !isRhythmTapStartLocked()) {
-      if (state.exam?.active) {
-        if (!state.exam.currentAnswered) triggerExamPlayAction();
-      } else {
-        playSequence();
-      }
+    closeTransientPopoversFromKeyboard();
+    return;
+  }
+  // Escape schließt das Prüfungs-Abbruch-Banner wie „Weiterprüfen“ (Fokus zurück zum Auslöser)
+  const examAbortBanner = document.getElementById("examAbortConfirmBanner");
+  if (e.key === "Escape" && !e.defaultPrevented && !getOpenModalName() && examAbortBanner && !examAbortBanner.classList.contains("hidden")) {
+    e.preventDefault();
+    cancelExamAbort();
+    return;
+  }
+  // Escape schließt das offene Modal (oder zuerst die Unter-Ansicht in Einstellungen / Über)
+  if (e.key === "Escape" && !e.defaultPrevented && getOpenModalName()) {
+    e.preventDefault();
+    if (getOpenModalName() === "settings" && typeof isSettingsSubViewOpen === "function" && isSettingsSubViewOpen()) {
+      closeSettingsSubView();
+      return;
     }
-  });
+    if (getOpenModalName() === "about" && typeof isAboutSubPaneOpen === "function" && isAboutSubPaneOpen()) {
+      closeAboutSubPane();
+      return;
+    }
+    closeActiveModal();
+    return;
+  }
+  if (e.code !== "Space" && e.key !== " ") return;
+  if (e.repeat) return;
+  const tag = e.target?.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  // Per Tastatur fokussierte Bedienelemente behalten die Leertaste (Knopf auslösen, Dropdown öffnen) –
+  // außer dem Tap-Pad, das genau dafür da ist. Nach Mausklick (kein :focus-visible) bleibt die Abkürzung.
+  const focusedControl = e.target?.closest?.('button, a[href], summary, [role="button"], [role="option"], [role="listbox"], [role="menuitem"], [role="switch"], [role="checkbox"], [contenteditable=""], [contenteditable="true"]');
+  if (focusedControl && focusedControl.id !== "rhythmTapPadBtn" && !focusedControl.matches("[data-aural-pad]")) {
+    let keyboardFocused = true;
+    try { keyboardFocused = focusedControl.matches(":focus-visible"); } catch (_) {}
+    if (keyboardFocused) return;
+  }
+  if (getOpenModalName()) return;
+
+  if (state.currentView === "warmup") {
+    e.preventDefault();
+    if (typeof toggleWarmupPlayPause === "function") toggleWarmupPlayPause();
+    return;
+  }
+
+  if (state.currentView === "metronome") {
+    e.preventDefault();
+    if (typeof toggleMetronomePlayback === "function") toggleMetronomePlayback();
+    return;
+  }
+
+  if (state.currentView === "exercise" && state.currentExercise?.type === "aural-pulse" && document.querySelector("[data-aural-pad]")) {
+    e.preventDefault();
+    if (tutorialOpen) return;
+    const ex = state.currentExercise;
+    if (ex.pulseSession) auralTap(ex, e);
+    else if (!state.isPlaying && !ex.entryResult && !isAuralTapLocked(ex)) playSequence();
+    return;
+  }
+  if (state.currentView !== "exercise" || state.settings.mode !== "rhythm-tap" || state.listenOnly?.active) return;
+  // Offenes Tutorial: Leertaste darf weder Wiedergabe starten noch in die Vorführung tippen
+  if (tutorialOpen) {
+    e.preventDefault();
+    return;
+  }
+
+  e.preventDefault();
+  const session = state.rhythmTapSession;
+  if (session && !session.ended) {
+    if (session.phase === "listen") {
+      handleRhythmTapInput(null, null, e);
+    }
+  } else if (!state.isPlaying && !isSuccessEchoActive() && !isRhythmTapStartLocked()) {
+    if (state.exam?.active) {
+      if (!state.exam.currentAnswered) triggerExamPlayAction();
+    } else {
+      playSequence();
+    }
+  }
+}
+
+// Leertaste als Takt-/Tap-Taste (Rhythmus) bzw. Start/Pause (Einsing-Helfer); Escape schließt Tutorial
+function initGlobalKeys() {
+  document.addEventListener("keydown", handleGlobalKeydown);
+}
+
+// Start der App. Die Reihenfolge zählt: Erst die erste Ansicht, dann die Bedienung, zuletzt die Bereiche mit eigener Datei.
+document.addEventListener("DOMContentLoaded", () => {
+  showFirstView();
+  initActivityTracking();
+  initProfileControls();
+  initBackupControls();
+  initHomeAndTabControls();
+  initTransportControls();
+  initExamControls();
+  initExerciseReferenceControls();
+  initMasterVolumeControls();
+  initSharedFeatures();
+  initAboutControls();
+  initSettingsWindowControls();
+  initHomeMixControls();
+  initBreakReminderControls();
+  initBackdropClose();
+  initModulePopovers();
+  initMixerControls();
+  initKeyAndTempoControls();
+  initWrongAnswerTools();
+  initHistoryNavigation();
+  initStartupSplash();
+  showProfileRescueNotice();
+  initAudioPreload();
+  initPostLoadDownloads();
+  initAudioInterruptionHandling();
+  initFeatures();
+  initSoundSettings();
+  initGeneralSettings();
+  initAppearanceSettings();
+  initTilePulse();
+  initGlobalKeys();
 });
