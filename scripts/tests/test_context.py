@@ -1,14 +1,21 @@
 """Regressionstests für die Kontextabfragen in einem isolierten Git-Arbeitsbaum."""
+import contextlib
 import importlib
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 REPO_ROOT = SCRIPTS.parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+import context  # noqa: E402
+guard_generated = importlib.import_module("claude-guard-generated")
 
 
 class ContextTest(unittest.TestCase):
@@ -38,12 +45,23 @@ class ContextTest(unittest.TestCase):
                  "-c", "commit.gpgSign=false", "-c", "core.hooksPath=/dev/null",
                  "commit", "-qm", "fixture")
 
-    def query(self, *args):
+    def query(self, *args, root=None):
         # Nur die Git- und Quellpfade umleiten, der echte Suite-Katalog bleibt erhalten.
-        code = ("import sys,pathlib; sys.path.insert(0,sys.argv.pop(1)); "
-                "import context; context.ROOT=pathlib.Path.cwd(); context.main()")
-        return subprocess.check_output([sys.executable, "-c", code, str(SCRIPTS), *args],
-                                       cwd=self.root, text=True)
+        target_root = root or self.root
+        buf = io.BytesIO()
+        stream = io.TextIOWrapper(buf, encoding="utf-8", write_through=True)
+        with patch.object(context, "ROOT", target_root), \
+             patch.object(sys, "argv", ["context.py", *args]), \
+             patch.object(sys, "stdout", stream):
+            context.main()
+        stream.flush()
+        return buf.getvalue().decode("utf-8")
+
+    def test_cli_subprocess_entrypoint(self):
+        # Einmaliger echter Prozessaufruf prüft Einstieg und Importpfad von scripts/context.py
+        out = subprocess.check_output([sys.executable, str(SCRIPTS / "context.py"), "--topics"],
+                                      cwd=REPO_ROOT, text=True)
+        self.assertIn("testing", out)
 
     def test_definitions_and_suite(self):
         self.assertIn("mehrdeutig", self.query("--symbol", "common"))
@@ -215,10 +233,7 @@ class ContextTest(unittest.TestCase):
                 dest.write_text(content, encoding="utf-8")
 
             def run_in_broken_wt(*args):
-                code = ("import sys,pathlib; sys.path.insert(0,sys.argv.pop(1)); "
-                        "import context; context.ROOT=pathlib.Path.cwd(); context.main()")
-                return subprocess.check_output([sys.executable, "-c", code, str(SCRIPTS), *args],
-                                               cwd=root, text=True)
+                return self.query(*args, root=root)
 
             search_out = run_in_broken_wt("--search", "worktree-ok")
             self.assertIn("js/demo.js:1:", search_out)
@@ -330,16 +345,27 @@ class ContextTest(unittest.TestCase):
         settings = json.loads(settings_path.read_text(encoding="utf-8"))
         self.assertIn("PreToolUse", settings.get("hooks", {}))
 
-        def run_hook(file_path):
+        def run_hook_inproc(file_path):
             payload = json.dumps({"tool_name": "Edit", "tool_input": {"file_path": file_path}})
-            return subprocess.run(
-                [sys.executable, str(hook)],
-                input=payload,
-                text=True,
-                capture_output=True,
-                cwd=REPO_ROOT,
-                check=False,
-            )
+            err = io.StringIO()
+            with patch.object(sys, "stdin", io.StringIO(payload)), contextlib.redirect_stderr(err):
+                rc = guard_generated.main()
+            return rc, err.getvalue()
+
+        # Einmal echter Subprozess für Blockieren & Erlauben (stdin/stderr/Exit-Code)
+        sub_blocked = subprocess.run(
+            [sys.executable, str(hook)],
+            input=json.dumps({"tool_name": "Edit", "tool_input": {"file_path": "sw.js"}}),
+            text=True, capture_output=True, cwd=REPO_ROOT, check=False,
+        )
+        self.assertEqual(sub_blocked.returncode, 2)
+        self.assertIn("build-sw.py", sub_blocked.stderr)
+        sub_allowed = subprocess.run(
+            [sys.executable, str(hook)],
+            input=json.dumps({"tool_name": "Edit", "tool_input": {"file_path": "js/catalogs.js"}}),
+            text=True, capture_output=True, cwd=REPO_ROOT, check=False,
+        )
+        self.assertEqual(sub_allowed.returncode, 0, sub_allowed.stderr)
 
         blocked = [
             ("sw.js", "build-sw.py"),
@@ -351,13 +377,13 @@ class ContextTest(unittest.TestCase):
             (str(REPO_ROOT / "sw.js"), "build-sw.py"),
         ]
         for rel, expected_cmd in blocked:
-            res = run_hook(rel)
-            self.assertEqual(res.returncode, 2, f"{rel} sollte blockiert werden (Exit 2)")
-            self.assertIn(expected_cmd, res.stderr)
+            rc, stderr = run_hook_inproc(rel)
+            self.assertEqual(rc, 2, f"{rel} sollte blockiert werden (Exit 2)")
+            self.assertIn(expected_cmd, stderr)
 
         for allowed in ("js/catalogs.js", "app.js", "STATUS.md", str(REPO_ROOT / "js" / "playback.js")):
-            res = run_hook(allowed)
-            self.assertEqual(res.returncode, 0, f"{allowed} sollte erlaubt sein: {res.stderr}")
+            rc, stderr = run_hook_inproc(allowed)
+            self.assertEqual(rc, 0, f"{allowed} sollte erlaubt sein: {stderr}")
 
 
 if __name__ == "__main__":

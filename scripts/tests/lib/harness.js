@@ -15,7 +15,9 @@
 // Muss vor jedem Date-Zugriff stehen: feste Zeitzone für alle Läufe
 process.env.TZ = process.env.LAUSCHER_TEST_TZ || "Europe/Berlin";
 
+const childProcess = require("node:child_process");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { SUITES, TIERS } = require("./suites.js");
 const iso = require("./isolation.js");
@@ -23,6 +25,31 @@ const iso = require("./isolation.js");
 const TIER_RANK = { fast: 0, standard: 1, deep: 2 };
 const DEFAULT_SEED = 1;
 const ASYNC_TEST_TIMEOUT_MS = 15000;
+const MAX_DEFAULT_JOBS = 4;
+
+// Bekannte Schwergewichte (relative Gewichte für ausgewogene Worker-Verteilung via LPT-Scheduling)
+const SUITE_WEIGHTS = {
+  "musical-moments": 70,
+  generators: 58,
+  profile: 36,
+  "tab-ear": 32,
+  cadence: 31,
+  "note-names": 25,
+  answers: 19,
+  "answer-selection": 18,
+  tools: 14,
+  homework: 10,
+  notation: 9,
+  "guards-i18n": 8,
+  "tab-dictation": 8,
+  "tab-chords": 8,
+  chords: 8,
+  "practice-stats": 7,
+  "tab-place": 6,
+  "daily-round": 6,
+  exam: 5,
+  "jazz-phrases": 5
+};
 
 const USAGE = `Lauscher-Logik-Tests
 
@@ -32,6 +59,7 @@ const USAGE = `Lauscher-Logik-Tests
   node scripts/run-tests.js --suite=homework,exam nur diese Suiten (Präfix "guards" = alle guards-*)
   node scripts/run-tests.js --filter="QR"         nur Tests, deren Name den Text enthält (/regex/i möglich)
   node scripts/run-tests.js --seed=7              anderer Zufalls-Seed (--seed=random wählt einen)
+  node scripts/run-tests.js --jobs=4              parallele Worker-Prozesse (1 = sequenziell)
   node scripts/run-tests.js --list [--json]       Suiten & Testzahlen je Tier
   Weitere: --quiet (nur Fehler & Summe), --timing (langsamste Tests), --bail (beim ersten Fehler stoppen)
 `;
@@ -43,6 +71,8 @@ function parseCli(argv) {
     filter: null,
     seed: DEFAULT_SEED,
     seedWasRandom: false,
+    jobs: null,
+    worker: false,
     list: false,
     json: false,
     quiet: false,
@@ -96,6 +126,16 @@ function parseCli(argv) {
         }
         break;
       }
+      case "--jobs":
+      case "-j": {
+        const { value, skip } = takeValue(i, inline);
+        i += skip;
+        const n = Number.parseInt(value, 10);
+        if (!Number.isFinite(n) || n < 1) throw new Error(`Ungültige Worker-Zahl "${value}"`);
+        opts.jobs = n;
+        break;
+      }
+      case "--worker": opts.worker = true; break;
       case "--list": opts.list = true; break;
       case "--json": opts.json = true; break;
       case "--quiet": case "-q": opts.quiet = true; break;
@@ -264,9 +304,12 @@ function createHarness(env) {
       if (names.has(key)) throw new Error(`Doppelter Testname in Suite "${t.suite}": ${t.name}`);
       names.add(key);
     }
+    const matchSuite = opts.worker
+      ? (suiteName, entry) => suiteName === entry
+      : suiteMatches;
     return tests.filter(t =>
       TIER_RANK[t.tier] <= TIER_RANK[opts.tier] &&
-      (!opts.suites || opts.suites.some(entry => suiteMatches(t.suite, entry))) &&
+      (!opts.suites || opts.suites.some(entry => matchSuite(t.suite, entry))) &&
       (!nameFilter || nameFilter(t.name))
     );
   }
@@ -427,6 +470,13 @@ function createHarness(env) {
     }
     const selected = select();
     if (selected.length === 0) {
+      if (opts.worker) {
+        if (typeof process.send === "function") {
+          await new Promise(resolve => process.send({ type: "done", results: [] }, resolve));
+        }
+        flushAndExit(0);
+        return;
+      }
       console.error(`✗ Keine Tests für diese Auswahl (Tier ${opts.tier}${opts.suites ? `, Suiten ${opts.suites.join(",")}` : ""}${opts.filter ? `, Filter "${opts.filter}"` : ""}).`);
       process.exit(1);
     }
@@ -446,6 +496,7 @@ function createHarness(env) {
     const results = [];
     const report = (r) => {
       results.push(r);
+      if (opts.worker) return;
       if (r.ok) {
         if (!opts.quiet) console.log(`  ✓ [${r.test.suite}] ${r.test.name}`);
       } else {
@@ -483,6 +534,21 @@ function createHarness(env) {
 
     const totalMs = Number(process.hrtime.bigint() - started) / 1e6;
     const failed = results.filter(r => !r.ok);
+    if (opts.worker) {
+      finished = true;
+      const payload = results.map(r => ({
+        suite: r.test.suite,
+        name: r.test.name,
+        ok: r.ok,
+        ms: r.ms,
+        errText: r.ok ? null : (r.err && r.err.stack ? String(r.err.stack) : String(r.err))
+      }));
+      if (typeof process.send === "function") {
+        await new Promise(resolve => process.send({ type: "done", results: payload }, resolve));
+      }
+      flushAndExit(failed.length > 0 || bailed ? 1 : 0);
+      return;
+    }
     if (opts.timing) {
       console.log("\nLangsamste Tests:");
       [...results].sort((a, b) => b.ms - a.ms).slice(0, 10)
@@ -516,4 +582,142 @@ function createHarness(env) {
   return { opts, setLegacySuite, addLegacy, loadSuiteFiles, run, isolation, tests };
 }
 
-module.exports = { createHarness, parseCli, TIER_RANK, SUITES, TIERS };
+/**
+ * Startet Suiten bei breiten Läufen (ohne --list/--filter/--bail/--tier=deep) auf mehreren Worker-Prozessen,
+ * bevor die App-Sandbox im Elternprozess überhaupt geladen werden muss. Gibt true zurück, wenn parallel gelaufen wird.
+ */
+function maybeRunParallel(runnerPath, argv = process.argv.slice(2)) {
+  let opts;
+  try {
+    opts = parseCli(argv);
+  } catch (err) {
+    console.error(err.message);
+    process.exit(2);
+  }
+  if (opts.help) {
+    console.log(USAGE);
+    process.exit(0);
+  }
+  if (opts.worker || opts.list || opts.filter || opts.bail || opts.tier === "deep") return false;
+
+  const known = Object.keys(SUITES);
+  if (opts.suites) {
+    const unknown = opts.suites.filter(entry => !known.some(s => suiteMatches(s, entry)));
+    if (unknown.length > 0) {
+      console.error(`Unbekannte Suite(n): ${unknown.join(", ")}\nVerfügbar: ${known.join(", ")}`);
+      process.exit(2);
+    }
+  }
+  const targetSuites = known.filter(s =>
+    s !== "deep" &&
+    (!opts.suites || opts.suites.some(entry => suiteMatches(s, entry)))
+  );
+
+  const envJobs = Number.parseInt(process.env.LAUSCHER_TEST_JOBS || "", 10);
+  const autoJobs = Number.isFinite(envJobs) && envJobs >= 1
+    ? envJobs
+    : Math.min(MAX_DEFAULT_JOBS, Math.max(1, os.cpus().length));
+  const jobCount = Math.min(opts.jobs ?? autoJobs, targetSuites.length);
+  if (jobCount <= 1 || targetSuites.length < 4) return false;
+
+  // LPT-Scheduling: rechenintensive Suiten zuerst auf die Worker mit der geringsten Gesamtlast verteilen
+  const buckets = Array.from({ length: jobCount }, () => ({ load: 0, suites: [] }));
+  const weighted = [...targetSuites].sort((a, b) => (SUITE_WEIGHTS[b] || 2) - (SUITE_WEIGHTS[a] || 2) || a.localeCompare(b));
+  for (const name of weighted) {
+    buckets.sort((a, b) => a.load - b.load);
+    buckets[0].suites.push(name);
+    buckets[0].load += SUITE_WEIGHTS[name] || 2;
+  }
+
+  const started = process.hrtime.bigint();
+  const suiteOrder = new Map(known.map((s, i) => [s, i]));
+  const spawnWorker = (suites) => new Promise((resolve) => {
+    const args = [
+      "--worker",
+      `--tier=${opts.tier}`,
+      `--seed=${opts.seed}`,
+      `--suite=${suites.join(",")}`,
+      "--jobs=1"
+    ];
+    if (opts.quiet) args.push("--quiet");
+    if (opts.timing) args.push("--timing");
+    const child = childProcess.fork(runnerPath, args, {
+      cwd: process.cwd(),
+      env: process.env,
+      stdio: ["ignore", "pipe", "pipe", "ipc"]
+    });
+    let doneMsg = null;
+    let out = "";
+    let err = "";
+    child.stdout.on("data", (d) => { out += d; });
+    child.stderr.on("data", (d) => { err += d; });
+    child.on("message", (msg) => {
+      if (msg && msg.type === "done") doneMsg = msg;
+    });
+    child.on("close", (code, signal) => {
+      resolve({ suites, code, signal, doneMsg, out, err });
+    });
+  });
+
+  Promise.all(buckets.map(b => spawnWorker(b.suites))).then((workerResults) => {
+    const crashed = workerResults.filter(w => !w.doneMsg);
+    if (crashed.length > 0) {
+      for (const w of crashed) {
+        console.error(`✗ Test-Worker abgebrochen (Exit ${w.code}${w.signal ? `, Signal ${w.signal}` : ""}, Suiten: ${w.suites.join(",")})`);
+        if (w.err.trim()) console.error(w.err.trim());
+        if (w.out.trim()) console.error(w.out.trim());
+      }
+      flushAndExit(1);
+      return;
+    }
+
+    const results = workerResults.flatMap(w => w.doneMsg.results);
+    results.sort((a, b) => (suiteOrder.get(a.suite) ?? 999) - (suiteOrder.get(b.suite) ?? 999));
+
+    if (results.length === 0) {
+      console.error(`✗ Keine Tests für diese Auswahl (Tier ${opts.tier}${opts.suites ? `, Suiten ${opts.suites.join(",")}` : ""}).`);
+      flushAndExit(1);
+      return;
+    }
+
+    for (const r of results) {
+      if (r.ok) {
+        if (!opts.quiet) console.log(`  ✓ [${r.suite}] ${r.name}`);
+      } else {
+        console.error(`  ✗ [${r.suite}] ${r.name}`);
+        console.error(`    ${r.errText}`);
+      }
+    }
+
+    const totalMs = Number(process.hrtime.bigint() - started) / 1e6;
+    const failed = results.filter(r => !r.ok);
+    if (opts.timing) {
+      console.log("\nLangsamste Tests:");
+      [...results].sort((a, b) => b.ms - a.ms).slice(0, 10)
+        .forEach(r => console.log(`  ${formatSeconds(r.ms).padStart(8)}  [${r.suite}] ${r.name}`));
+    }
+    const suiteCount = new Set(results.map(r => r.suite)).size;
+    const scope = [
+      `Tier ${opts.tier}`,
+      opts.suites ? `Suiten ${opts.suites.join(",")}` : `${suiteCount} Suiten`,
+      formatSeconds(totalMs),
+      `Seed ${opts.seed}${opts.seedWasRandom ? " (zufällig)" : ""}`
+    ].filter(Boolean).join(" · ");
+
+    if (failed.length > 0) {
+      console.error(`\n✗ ${failed.length} von ${results.length} Logik-Tests fehlgeschlagen (${scope}).`);
+      const first = failed[0];
+      console.error(`  Erneut prüfen: node scripts/run-tests.js --tier=${opts.tier} --seed=${opts.seed} --suite=${first.suite} --filter=${JSON.stringify(first.name.slice(0, 40))}`);
+      flushAndExit(1);
+      return;
+    }
+    console.log(`✓ ${results.length} Logik-Tests bestanden (${scope}).`);
+    flushAndExit(0);
+  }).catch((err) => {
+    console.error(err && err.stack ? err.stack : err);
+    flushAndExit(1);
+  });
+  return true;
+}
+
+module.exports = { createHarness, maybeRunParallel, parseCli, TIER_RANK, SUITES, TIERS };
