@@ -8,7 +8,7 @@
  * - `article`: ein Wissensartikel, erledigt, sobald er einmal geöffnet wurde (achievements.stats.knowledgeSeen)
  *
  * Der Fortschritt wird nur abgeleitet, nie gespeichert. Im Profil steht allein der aktive Pfad
- * (`profile.learningPath = { activeId, startedDay }`, Prüfung in sanitizeLearningPathState, js/catalogs.js).
+ * (`profile.learningPath = { activeId, startedDay }`, Prüfung in sanitizeLearningPathState, js/profile-schema.js).
  *
  * Oberfläche (alles unter dem Reiter „Übungen“): Zeile in der Aktionskarte der Startseite (#homePathRow),
  * Einstieg unter den Kategorien (#homePathsEntry), Übersicht (#viewPaths), Pfad-Seite (#viewPathDetail),
@@ -783,7 +783,7 @@ function getLearningPathSteps(path) {
 
 /**
  * Optionen, die ein Übungsschritt zusätzlich zur Stufe mitbringen darf (`options: { … }`).
- * Werte prüft sanitizeExerciseConfig (js/catalogs.js) – wie bei gemerkten Übungen und Übe-Mixen.
+ * Werte prüft sanitizeExerciseConfig (js/profile-schema.js) – wie bei gemerkten Übungen und Übe-Mixen.
  */
 const LEARNING_PATH_STEP_OPTION_KEYS = Object.freeze([
   "melodyStyle", "melodyKeyMode", "melodyOctaveMode", "notationKeyMode",

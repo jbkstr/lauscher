@@ -1,6 +1,7 @@
 ---
 paths:
   - "js/catalogs.js"
+  - "js/profile-schema.js"
   - "js/generators.js"
   - "js/review-memory.js"
   - "js/root-choice.js"

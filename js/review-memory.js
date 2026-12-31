@@ -177,11 +177,11 @@ function pickTargetKeyWithSessionReview(scope, pool, lastKey = null) {
 // Pro Übung und Element ein kleines Gewicht: Fehler erhöhen es, Treffer auf Anhieb senken es, und es
 // klingt mit den Tagen ab (Halbwertszeit REVIEW_WEIGHT_HALF_LIFE_DAYS). Die normale Zufallsauswahl zieht
 // schwierige Elemente dadurch etwas häufiger – auch in späteren Sitzungen. Nur im Üben, nie in Prüfungen.
-// Format & Prüfung: sanitizeReviewWeights() in js/catalogs.js ({ scope: { key: [gewicht, tag] } }).
+// Format & Prüfung: sanitizeReviewWeights() in js/profile-schema.js ({ scope: { key: [gewicht, tag] } }).
 const REVIEW_WEIGHT_MISS = 1;
 const REVIEW_WEIGHT_CONTRAST = 0.5;
 const REVIEW_WEIGHT_HIT = 0.5;            // Abzug pro Treffer auf Anhieb
-const REVIEW_WEIGHT_HALF_LIFE_DAYS = 4;      // auch in sanitizeReviewWeights() (js/catalogs.js)
+const REVIEW_WEIGHT_HALF_LIFE_DAYS = 4;      // auch in sanitizeReviewWeights() (js/profile-schema.js)
 const REVIEW_WEIGHT_PICK_FACTOR = 0.75;   // Auswahl-Gewicht = 1 + Faktor × Schwäche (max. 1 + 0,75 × 4 = 4×)
 let _reviewWeightsSaveTimer = null;
 
@@ -227,7 +227,7 @@ function adjustReviewWeight(scope, key, delta) {
   adjustDecayingProfileValue("reviewWeights", scope, key, delta);
 }
 
-// ---------- VERWECHSLUNGEN (profile.reviewConfusions, Format siehe js/catalogs.js) ----------
+// ---------- VERWECHSLUNGEN (profile.reviewConfusions, Format siehe js/profile-schema.js) ----------
 // Ein Fehler merkt sich das Paar „gesucht>gewählt“; Treffer auf Anhieb beim Gesuchten bauen seine Paare ab.
 const REVIEW_CONFUSION_MISS = 1;
 

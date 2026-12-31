@@ -113,7 +113,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–437` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5683 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5684 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L688), `#viewCategory` (L1016), `#viewPaths` (L1023), `#viewPathDetail` (L1026), `#viewCategoryHelp` (L1033), `#viewExamSetup` (L1040), `#viewTools` (L1047), `#viewKnowledge` (L1196), `#viewKnowledgeDetail` (L1645), `#viewSpace` (L1652), `#viewExercise` (L1877), `#viewExamResult` (L2167), `#viewWarmup` (L2174), `#viewMetronome` (L2275), `#viewTuner` (L2410), `#viewFreeplay` (L2498), `#viewFretboard` (L2600), `#viewCircle` (L2778), `#viewCapo` (L2785), `#viewNashville` (L2792), `#viewDrone` (L2813), `#viewTranspose` (L2912), `#viewPianoGuide` (L2919)
 - **Modals:** `#exerciseTutorialBackdrop` (L2145), `#mixerBackdrop` (L3145), `#settingsBackdrop` (L3296), `#breakReminderBackdrop` (L4240), `#pathDayEndBackdrop` (L4256), `#majorMinorBreakBackdrop` (L4275), `#pathMarksBackdrop` (L4292), `#innerHearingBackdrop` (L4303), `#listeningAidBackdrop` (L4332), `#themeUnlockBackdrop` (L4367), `#homeworkShareBackdrop` (L4386), `#lessonCardBackdrop` (L4440), `#homeworkStartBackdrop` (L4457), `#settingsReceiveBackdrop` (L4485), `#whySoundBackdrop` (L4509), `#hearingComparisonBackdrop` (L4529), `#dailyRoundBackdrop` (L4570), `#explorerPinBackdrop` (L4680), `#accountSheetBackdrop` (L4720), `#profileImportBackdrop` (L5003), `#appInstallBackdrop` (L5055), `#aboutBackdrop` (L5086)
@@ -121,7 +121,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
   - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4785), `#mixBuilderCatalogPanel` (L4810)
   - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5313), `#aboutHelpPane` (L5326), `#aboutWhatsNewPane` (L5432)
 - **Kern-Anker:** `#startupSplash` (L173), `#welcomeOnboarding` (L190), `#exerciseModuleCard` (L1904), `#bottomNav` (L3075), `#a11yAnnouncer` (L5446)
-- **Skript-Ladeliste:** ab `L185` (213 `<script>`-Tags)
+- **Skript-Ladeliste:** ab `L185` (214 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
@@ -142,7 +142,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/themes-mascot.js`** (1861 Z.): `loadMascotBundle` (L98), `loadMascotMetalBundle` (L130), `loadMascotMetalHdBundle` (L181), `loadMascotHdBundle` (L210), `pickNextMascotVariantIndex` (L264), `startMascotAmbientRotation` (L427), `renderSplashMascotInto` (L468)
 - **`js/hearing-comparison-plan.js`** (107 Z.): `isHearingComparisonTopic` (L33), `getHearingComparisonTopicSpec` (L37), `isHearingComparisonVariant` (L41), `isHearingComparisonPlan` (L46), `createHearingComparisonPlan` (L58), `getHearingComparisonTask` (L74), `evaluateHearingComparison` (L98)
 - **`js/hearing-comparison-storage.js`** (145 Z.): `isHearingComparisonDay` (L6), `sanitizeHearingComparisonRun` (L11), `isHearingComparisonPair` (L19), `sanitizeHearingComparisons` (L26), `getHearingComparisonStatus` (L42), `formatHearingComparisonDay` (L49), `beginHearingComparisonAttempt` (L62)
-- **`js/catalogs.js`** (3764 Z.): `startsExerciseSilently` (L643), `getExerciseModeSpec` (L648), `registerExerciseMode` (L689), `getExerciseModeHandlers` (L716), `getExerciseModeHandler` (L726), `getExerciseModeLevelLabel` (L740), `getExerciseModeLevelSettingKey` (L782)
+- **`js/catalogs.js`** (2059 Z.): `startsExerciseSilently` (L643), `getExerciseModeSpec` (L648), `registerExerciseMode` (L689), `getExerciseModeHandlers` (L716), `getExerciseModeHandler` (L726), `getExerciseModeLevelLabel` (L740), `getExerciseModeLevelSettingKey` (L782)
+- **`js/profile-schema.js`** (1707 Z.): `migratePianoSoundDefaults` (L357), `migrateDroneMixDefault` (L378), `migrateLevelStatsRefreshPlan` (L427), `migrateUserProfileSchema` (L447), `notePersistedProfileRaw` (L1517), `loadUserProfile` (L1607), `buildPersistedUserProfile` (L1651)
 - **`js/instrument-mix.js`** (243 Z.): `rotationNoteGain` (L72), `saveInstrumentMix` (L149), `syncInstrumentMixControls` (L155), `applyInstrumentMixFromProfile` (L168), `loadNextRotationStem` (L198), `pickRotationStem` (L211), `applyPlaybackMixer` (L241)
 - **`js/achievements.js`** (1856 Z.): `pickAchievementLang` (L662), `playBonusThemeJingle` (L980), `openBonusThemeUnlockModal` (L991), `applyRevealedBonusTheme` (L1019), `initBonusThemeUnlockModal` (L1030), `evaluateAchievementUnlocks` (L1051), `syncRetroactiveAchievements` (L1183)
 - **`js/practice-stats.js`** (312 Z.): `getPracticeStatsChoice` (L35), `savePracticeStatsChange` (L187), `renderPracticeStatsSettings` (L225), `renderWelcomeStatsStep` (L235), `renderPracticeStatsNotice` (L254), `openPracticeStatsSettings` (L275), `initPracticeStats` (L284)

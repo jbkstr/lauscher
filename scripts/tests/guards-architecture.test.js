@@ -27,7 +27,7 @@ const UTC_DAY_ALLOWLIST = new Map([
   ["js/catalogs.js getLocalCalendarDayIndex", "rechnet Date.UTC(lokales Jahr, Monat, Tag) – das ist der lokale Kalendertag"],
   ["js/reminders.js *", "rechnet Date.UTC aus einem lokalen Datumsschlüssel (JJJJ-MM-TT) – Tagesabstand ohne Sommerzeit-Sprung"],
   ["js/review-memory.js getReviewWeightDay", "Schwächen-Gewichte zählen bewusst UTC-Tage; geschrieben & gelesen nur mit dieser Zählung (Halbwertszeit, kein Kalenderbezug)"],
-  ["js/catalogs.js sanitizeDecayingScopeMap", "Gegenstück zu getReviewWeightDay (dieselbe UTC-Zählung beim Aufräumen abgeklungener Gewichte)"],
+  ["js/profile-schema.js sanitizeDecayingScopeMap", "Gegenstück zu getReviewWeightDay (dieselbe UTC-Zählung beim Aufräumen abgeklungener Gewichte)"],
 ]);
 
 // Generierte/externe Dateien, die keine eigene Suite brauchen (ihre Quellen sind abgedeckt)

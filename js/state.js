@@ -1393,7 +1393,7 @@ function setWrongAnswerComparePreference(enabled) {
   syncAnswerSoundToggleUI();
 }
 
-// ---------- ÜBUNGSSTAND (profile.practice, Prüfung in js/catalogs.js) ----------
+// ---------- ÜBUNGSSTAND (profile.practice, Prüfung in js/profile-schema.js) ----------
 // Merkt sich die zuletzt gestartete Übung samt Stufen & Optionen, damit Neustart, Handywechsel
 // (Profil-Sicherung) und „Weiterüben“ dort weitermachen. Prüfungen ändern den Übungsstand nicht.
 let _practiceDefaultSettings = null;
