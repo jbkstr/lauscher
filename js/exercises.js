@@ -1580,13 +1580,15 @@ function syncExerciseTransportButtons(ex, flags) {
   const tonicRefBtn = document.getElementById("tonicRefBtn");
   const tonicRefLabel = document.getElementById("tonicRefLabel");
   const showNotationRef = isNotationRhythmEntry || isNotationMelodyDictation;
+  // Diktat „Wie in der echten Prüfung“: ohne Metronom, Tonika und Nachhören
+  const isRealExam = isRealExamDictation();
   if (tonicRefRow) {
-    tonicRefRow.classList.toggle("hidden", isNotation && !showNotationRef);
+    tonicRefRow.classList.toggle("hidden", (isNotation && !showNotationRef) || (isRealExam && isRhythmDict));
     tonicRefRow.classList.remove("is-hear-pair");
   }
   if (typeof syncWhySoundButton === "function") syncWhySoundButton(ex);
   if (tonicRefBtn) {
-    tonicRefBtn.classList.toggle("hidden", isNotation && !showNotationRef);
+    tonicRefBtn.classList.toggle("hidden", (isNotation && !showNotationRef) || isRealExam);
     tonicRefBtn.classList.remove("click-muted");
     if (!isProdEqNoise) tonicRefBtn.classList.remove("btn-active");
     if (!flags.isStudioBand) tonicRefBtn.removeAttribute("aria-pressed");
@@ -1686,7 +1688,7 @@ function syncExerciseTransportButtons(ex, flags) {
   const repeatBtn = document.getElementById("repeatToneBtn");
   if (repeatBtn) {
     const showRepeat = isCadence || isSolfege || isMelody || isRhythmDict || isRhythmTap || isSingMatch || isNotationRhythmEntry || isNotationMelodyDictation;
-    repeatBtn.classList.toggle("hidden", !showRepeat);
+    repeatBtn.classList.toggle("hidden", !showRepeat || isRealExam);
     const repeatSpan = repeatBtn.querySelector("span");
     if (isNotationRhythmEntry || isNotationMelodyDictation) {
       if (repeatSpan) repeatSpan.textContent = tr("Takt nochmal", "Replay bar");

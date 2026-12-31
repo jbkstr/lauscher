@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Kombi-Prüfungen Leistungsfach und Hochschulgrundlagen: Diktat „Wie in der echten Prüfung“ als dritte Wahl unter „Wiederholungs-Limit“, in allen 21 Sprachen (`isRealExamDictation`). | [250](https://github.com/jbkstr/lauscher/pull/250) |
 | 31.12.2026 | Codex | „Lauscher entdecken“ ist im Über-Fenster ein Knopf wie die übrigen Einträge. | [249](https://github.com/jbkstr/lauscher/pull/249) |
 | 31.12.2026 | Codex | `/entdecken` in DE und EN mit sechs Hörvergleichen und Übungseinstiegen. Verlinkt auf `/android` und in Über hinter „Lauscher teilen“. | [248](https://github.com/jbkstr/lauscher/pull/248) |
 | 31.12.2026 | Claude 1 | Seite für Lehrkräfte unter `/lehrkraefte` und `/teachers` (DE und EN): drei fertige Hausaufgaben mit QR-Code, Anleitung, Datenschutz in fünf Sätzen. Eintrag „Für Lehrkräfte“ im Über-Fenster in allen 21 Sprachen. | [247](https://github.com/jbkstr/lauscher/pull/247) |
 | 31.12.2026 | Codex | Sechs wischbare Motive auf `/android` mit Großansicht, Themes und Lauschebär in DE und EN. | [246](https://github.com/jbkstr/lauscher/pull/246) |
-| 31.12.2026 | Claude 1 | „Gerade knifflig“ in zwei Teilen: vier Aufgaben nur mit dem verwechselten Paar (zählen nicht für „Sitzt sicher“), dann vier mit der ganzen Stufe. Gilt in Übungen mit der Pille „Auswahl“, in allen 21 Sprachen (`getFocusDrillPairKeys`). | [245](https://github.com/jbkstr/lauscher/pull/245) |
 
 ## Gerade in Arbeit
 
@@ -40,6 +40,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: ersten Klang und „Die Bausteine der Musik“ in der Einführung frisch installiert anhören. Einführung, Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes
+- [ ] iPhone und Android: Kombi-Prüfung Leistungsfach mit „Wie in der echten Prüfung“: ein Diktat ganz anhören (Bildschirm bleibt an), einmal stoppen und weiterhören, mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 
@@ -58,8 +59,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 
-- [ ] Notenlesen mit Bildschirmleser, Übungen bei 400 % Zoom, Schriftgröße in den Apps
-- [ ] VoiceOver und TalkBack: Stichproben am 29.12.2026 bestanden, eine vollständige Durchsicht aller Ansichten steht aus
+- [ ] Notenlesen mit Bildschirmleser, Übungen bei 400 % Zoom, Schriftgröße in den Apps, vollständige Durchsicht aller Ansichten mit VoiceOver und TalkBack (Stichproben am 29.12.2026 bestanden)
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
@@ -76,5 +76,4 @@ Die Grundregel steht in [AGENTS.md](AGENTS.md), die Claude und Gemini beide lese
 - „Stand“ anpassen, neue Zeile unter „Zuletzt gemacht“, neue Punkte mit je einer Zeile eintragen.
 - Erledigte Punkte löschen, nicht abhaken. Unter „Zuletzt gemacht“ höchstens fünf Zeilen behalten. Der Verlauf steht in Git und im CHANGELOG.
 - „Gerade in Arbeit“ füllt sich nur auf dem Arbeitszweig. Wer übernimmt, liest dort weiter. Vor dem Merge wieder leeren.
-- Höchstens 80 Zeilen. Wird es mehr, zuerst Ideen und Kleinigkeiten kürzen oder zusammenfassen.
-- Bei einem Konflikt beide Einträge behalten.
+- Höchstens 80 Zeilen, sonst zuerst Ideen und Kleinigkeiten kürzen. Bei einem Konflikt beide Einträge behalten.

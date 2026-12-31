@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Dictation as in a real exam: in the combined exams “Advanced School” and “College Foundations”, the replay limit now has a third choice. You hear everything first, then each bar three times, then everything once more, with a bar of rest to write in between. There are no extra replays. “Stop” only pauses, and the screen stays on while it plays.
 - Discover Lauscher at `/entdecken` in German and English. Six swipeable listening comparisons with synchronized cues lead into practice or appearance settings. Links are available on the Android page and in About.
 - A page for teachers at lauscher.app/teachers (German: lauscher.app/lehrkraefte): three ready-made homework tasks for the D1 exam, grade 6 and choir with link and QR code, your own homework in three steps, privacy in five sentences to pass on to your school, and answers to common classroom questions. You also find it in “About Lauscher” under “For teachers”.
 - The Android download page now shows six swipeable examples with full-size screenshots, light and dark themes, and portrait and landscape layouts.
@@ -12,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.
 
 **Improved**
+- Combined exams on phones: the status bar is shorter, so the notes no longer slide under the stage on very small screens.
 - “Discover Lauscher” now looks and behaves like the other buttons in About.
 - “Tricky right now” starts with the direct comparison: in the listening exercises where you can choose your answers, the first four tasks offer only the two sounds you mixed up. The other four bring back every answer of the level, with your pair still coming up more often. The first part doesn’t count toward “Mastered”.
 - “The Building Blocks of Music” in the welcome tour is now something you hear instead of read: four short cards, each with two sounds to compare, such as step and leap or major and minor. In the last pair, a plain scale turns into a familiar song. The other two pages are shorter as well: pick your first exercise with one tap, then read three brief tips.
