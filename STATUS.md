@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 31.12.2026 | Claude 2 | Fachprüfung, Teil Übungen: Klang, Notenbild, Bewertung und Auswahl in rund 30 Punkten berichtigt, dazu neue Tests und Texte in allen 21 Sprachen. | [PR](https://github.com/jbkstr/lauscher/pulls) |
+| 31.12.2026 | Claude 2 | Fachprüfung, Teil Übungen: Klang, Notenbild, Bewertung und Auswahl in rund 30 Punkten berichtigt, dazu neue Tests und Texte in allen 21 Sprachen. | [262](https://github.com/jbkstr/lauscher/pull/262) |
 | 31.12.2026 | Claude 2 | Komprimierte App-Seite aus PR 260 zurückgenommen: Cloudflare fügte dadurch das Skript „JavaScript Detections“ samt Cookie ein, obwohl der Bot Fight Mode aus ist. | [261](https://github.com/jbkstr/lauscher/pull/261) |
 | 31.12.2026 | Claude 1 | Startseite: Die leichtesten Übungen behalten nach dem ersten Üben ihren Namen in Alltagsworten, zum Beispiel „Dur oder Moll?“. | [259](https://github.com/jbkstr/lauscher/pull/259) |
 | 31.12.2026 | Claude 1 | Erste Übungen für Menschen ohne Musikkenntnisse: eine Karte mit Zeichnungen zum Anhören statt drei Seiten, Aufgaben in Alltagsworten (Dur oder Moll, Solfège, Noten, Tabs), in allen 21 Sprachen. | [258](https://github.com/jbkstr/lauscher/pull/258) |
