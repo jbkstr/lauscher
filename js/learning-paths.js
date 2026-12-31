@@ -1179,13 +1179,24 @@ const HOME_FIRST_STEP_TEXTS = {
   "tab-read": () => [tr("Erste Tabs lesen", "Read your first tabs"), tr("Welche Saite ist gemeint?", "Which string is it?")]
 };
 
-/** [Titel, Satz] für die Karte „Dein Einstieg“, null bei allem außer den leichtesten Stufen aus HOME_FIRST_STEP_TEXTS */
+/** [Titel, Satz] für „Dein Einstieg“ und „Weiter mit“, null bei allem außer den leichtesten Stufen aus HOME_FIRST_STEP_TEXTS */
 function getHomeFirstStepText(pathStep) {
   if (pathStep && pathStep.kind !== "practice") return null;
   const mode = pathStep ? pathStep.mode : state.settings.mode;
   const level = pathStep ? pathStep.level : getExerciseModeCurrentLevel(mode, state.settings);
+  // Mit eigener Tonart sagt nur der gewohnte Name, was geübt wird
+  if (!pathStep && isNotationStaffMode(mode) && normalizeNotationKeyMode(state.settings.notationKeyMode) !== "none") return null;
   if (isChordQualityMode(mode)) return isExerciseEntryLevel(mode, level) ? HOME_FIRST_STEP_TEXTS.chords() : null;
   return Number(level) === 1 && HOME_FIRST_STEP_TEXTS[mode]?.() || null;
+}
+
+/** Zeile unter dem aktiven Pfad. Steht der nächste Schritt schon darüber auf dem Hauptknopf, genügt die Etappe. */
+function getHomePathStageText(progress) {
+  const stageLine = formatLearningPathStageLine(progress);
+  const { step } = progress.next;
+  const firstText = getHomeFirstStepText(step);
+  if (getHomeFirstPathStep() || (firstText && getLearningPathStepKey(step) === getPracticeNodeKeyFromSettings())) return stageLine;
+  return `${stageLine} · ${tf("Weiter: {step}", "Next: {step}", { step: firstText?.[0] ?? getLearningPathStepNextTitle(step) })}`;
 }
 
 function launchHomeFirstPathStep() {
@@ -1927,9 +1938,7 @@ function renderHomeLearningPathRow() {
   const progress = getLearningPathProgress(active);
   const sub = progress.complete
     ? tr("Geschafft! Lust auf einen neuen Pfad?", "Done! Fancy a new path?")
-    // Vor der ersten Übung steht der Schritt schon darüber auf „Dein Einstieg“
-    : getHomeFirstPathStep() ? formatLearningPathStageLine(progress)
-    : `${formatLearningPathStageLine(progress)} · ${tf("Weiter: {step}", "Next: {step}", { step: getLearningPathStepNextTitle(progress.next.step) })}`;
+    : getHomePathStageText(progress);
   const titleEl = document.getElementById("homePathTitle");
   const subEl = document.getElementById("homePathSub");
   const barEl = document.getElementById("homePathBar");

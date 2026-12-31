@@ -146,15 +146,15 @@ jobs:
             done
             # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
             # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
-            for page in "" privacy.html android entdecken lehrkraefte teachers; do
+            for page in "" index.html privacy.html android entdecken lehrkraefte teachers; do
               source="${page:-index.html}"
               case "$page" in
                 android) source=android.html ;;
                 entdecken) source=discover.html ;;
                 lehrkraefte|teachers) source=teachers.html ;;
               esac
-              curl -fsS --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
-                { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics und Bot Fight Mode ausschalten."; return 1; }
+              curl -fsS --compressed --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
+                { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics, Bot Fight Mode und JavaScript Detections ausschalten."; return 1; }
             done
             curl -fsS --max-time 120 "https://lauscher.app/android/$file" -o live && echo "$sha  live" | sha256sum --check --status ||
               { problem="Die APK $file lässt sich auf lauscher.app nicht laden oder ist beschädigt."; return 1; }

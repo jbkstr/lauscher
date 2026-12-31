@@ -919,7 +919,7 @@ class AppState {
       // Übungs-Kataloge noch nicht geladen: Zeile bleibt bis zum nächsten Aufruf unverändert
       return;
     }
-    const firstText = isFirstStart && getHomeFirstStepText(pathStep);
+    const firstText = getHomeFirstStepText(pathStep);
     if (firstText) [title, sub] = firstText;
     // Bei Artikel oder Prüfung gibt es keinen Übungsmodus für den Hörtipp.
     if (this.currentView === "home" && typeof renderHeroQuote === "function") {
