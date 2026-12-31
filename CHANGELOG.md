@@ -24,7 +24,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Your first exercise on the home screen now says in plain words what it is about, for example “Major or minor? Does it sound bright or soft?” It keeps that name when you come back, until you move on to the next level. The exercise cards have simpler descriptions, too.
 - The first exercises are easier to understand if music is new to you: “Major or minor?”, the first solfège notes, the first notes on the staff and the first tab numbers. One card with small drawings you can listen to replaces three pages of explanations, and tasks and answers use plain words. From the next level on, everything works as before.
 - Your first visit to lauscher.app in Chrome is much faster: the language list appears right away instead of after a long wait, and you can choose while the rest is still loading.
-- Lauscher opens faster: the start screen disappears as soon as the app is ready, and most of the small Lauschebär pictures load in the background.
+- Lauscher opens faster: the start screen disappears as soon as the app is ready, and most of the small Lauschebär pictures load in the background. Your account is drawn when you open it, not during startup.
 - A new version no longer reloads the home screen while you are looking at it. It arrives while the app is in the background or the next time you open it.
 
 **Fixed**
