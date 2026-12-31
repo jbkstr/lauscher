@@ -23,7 +23,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { createHash } = require("node:crypto");
+const { createHash, webcrypto } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
@@ -1583,6 +1583,74 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
     assert.equal((await load()).body, "resp:" + key);
     assert.equal(fetchCalls, before + 1, rel + " soll nur einmal vom Netz laden");
   }
+
+  // Was die Seite schon geladen hat, kommt aus dem HTTP-Cache, aber nur mit passendem Inhalt. Fremdes bleibt draußen.
+  swCtx.crypto = webcrypto;
+  swCtx.Uint8Array = Uint8Array;
+  for (const [rel, current] of [["./samples/mascot-hd-bundle.js", true], ["./samples/mascot-metal-bundle.js", false]]) {
+    const requests = [];
+    swCtx.fetch = async (url, options) => {
+      requests.push([url, options?.cache]);
+      const bytes = current ? fs.readFileSync(path.join(ROOT, rel)) : Buffer.from("alter Stand");
+      return { ok: true, body: url, clone() { return this; }, async arrayBuffer() { return bytes; } };
+    };
+    let pending;
+    listeners.message({ data: { type: "WARM_RUNTIME", loaded: true, urls: [rel, rel, "./app.js", "./fremd.js"] }, waitUntil(p) { pending = p; } });
+    await pending;
+    const expected = [[rel, "force-cache"], ...(current ? [] : [[runtimeKeys[rel], undefined]])];
+    assert.deepEqual(requests, expected, rel);
+    assert.equal((await runtime.match(runtimeKeys[rel])).body, expected.at(-1)[0], rel + " muss im Runtime-Cache liegen");
+  }
+  swCtx.fetch = onlineFetch;
+});
+
+runAsyncTest("Service Worker anmelden: keine Update-Suche während der Installation (sonst hängt Safari), Nachladen unabhängig davon", async () => {
+  const source = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+  const start = source.indexOf("function warmPwaRuntimeCache()");
+  const end = source.indexOf("\n}\n", source.indexOf("function initPwaServiceWorker()")) + 3;
+  assert.ok(start > 0 && end > start);
+  const boot = async ({ known, registered }) => {
+    const calls = { update: 0, register: 0, messages: [] };
+    const makeReg = (parts) => ({ installing: null, waiting: null, active: null, addEventListener() {}, async update() { calls.update += 1; }, ...parts });
+    const sw = {
+      controller: null,
+      ready: Promise.resolve({ active: { postMessage: (message) => calls.messages.push(message) } }),
+      addEventListener() {},
+      async getRegistration() { return known ? makeReg(known) : undefined; },
+      register() { calls.register += 1; return registered ? Promise.resolve(makeReg(registered)) : new Promise(() => {}); }
+    };
+    const location = { protocol: "https:", hostname: "example.test", href: "https://example.test/?x=1" };
+    const ctx = {
+      URL, Set, Promise, Date, console, location, setTimeout: () => 0,
+      navigator: { serviceWorker: sw },
+      document: { readyState: "complete", visibilityState: "visible", addEventListener() {}, querySelectorAll: () => [] },
+      _pwaUpdateState: { lastCheckAt: 0, listenersBound: false }, PWA_UPDATE_CHECK_COOLDOWN_MS: 1, SAMPLE_WAIT_MAX_MS: 1,
+      waitForSamplePackBundle: async () => true, showPendingPwaUpdatedNotice() {},
+      PerformanceObserver: class {
+        constructor(callback) { this.callback = callback; }
+        observe() {
+          const names = ["https://example.test/samples/piano-bundle.js?x", "https://fremd.test/a.js"];
+          this.callback({ getEntries: () => names.map(name => ({ name })) });
+        }
+      }
+    };
+    ctx.window = ctx;
+    ctx.addEventListener = () => {};
+    vm.createContext(ctx);
+    vm.runInContext(source.slice(start, end) + "\ninitPwaServiceWorker();", ctx);
+    await new Promise(resolve => setImmediate(resolve));
+    return JSON.parse(JSON.stringify(calls));
+  };
+
+  const first = await boot({ registered: { installing: { addEventListener() {} } } });
+  assert.deepEqual([first.register, first.update], [1, 0], "Erster Besuch: anmelden, aber nicht nach Updates suchen");
+  const reloaded = await boot({ known: { installing: { addEventListener() {} } } });
+  assert.deepEqual([reloaded.register, reloaded.update], [0, 0], "Neu geladen während der Installation: laufende Installation nutzen");
+  const later = await boot({ known: { active: {} }, registered: { active: {} } });
+  assert.deepEqual([later.register, later.update], [1, 1], "Späterer Besuch: nach Updates suchen");
+  const stuck = await boot({});
+  assert.deepEqual(stuck.messages[0], { type: "WARM_RUNTIME", urls: ["./samples/piano-bundle.js"], loaded: true }, "Nachladen darf nicht an register() hängen");
+  assert.equal(stuck.messages[1].loaded, false);
 });
 
 // =====================================================

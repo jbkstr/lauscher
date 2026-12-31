@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-afb9b7e9de8e";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-8148f553c858";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -285,7 +285,7 @@ const PRECACHE_KEYS = {
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
   "./js/profile.js": "./js/profile.js?h=4c0d4520ffa5",
   "./js/profile-backup.js": "./js/profile-backup.js?h=4d43bafa8406",
-  "./app.js": "./app.js?h=ed036f490b27",
+  "./app.js": "./app.js?h=90ebba702db3",
   "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
   "./js/sing-match.js": "./js/sing-match.js?h=fcb08e0c94a7",
   "./js/sing-melody.js": "./js/sing-melody.js?h=f0c90207d8a8",
@@ -472,6 +472,16 @@ async function fetchForCache(url) {
   return response;
 }
 
+// Die Seite hat die Datei gerade ohne Hash geladen: In Chrome und Firefox liegt sie unter derselben Adresse noch im
+// HTTP-Cache, große Klänge kommen so nicht zweimal aus dem Netz. Gilt nur, wenn der Inhalt zum Hash passt, sonst null.
+async function refetchLoadedFile(rel, runtimeKey) {
+  const response = await fetch(rel, { cache: "force-cache" });
+  if (!response.ok) return null;
+  const digest = await crypto.subtle.digest("SHA-256", await response.clone().arrayBuffer());
+  const hash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  return hash.slice(0, 12) === new URL(runtimeKey, self.location).searchParams.get("h") ? response : null;
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const precache = await caches.open(PRECACHE_CACHE_NAME);
@@ -503,16 +513,14 @@ self.addEventListener("message", (event) => {
     return;
   }
   if (event.data.type === "WARM_RUNTIME" && Array.isArray(event.data.urls)) {
-    const urls = event.data.urls.slice(0, 32);
+    const urls = [...new Set(event.data.urls)].filter((rel) => typeof rel === "string" && RUNTIME_CACHE_KEYS[rel]);
     event.waitUntil((async () => {
       const runtime = await caches.open(RUNTIME_CACHE_NAME);
       for (const rel of urls) {
-        if (typeof rel !== "string") continue;
         const runtimeKey = RUNTIME_CACHE_KEYS[rel];
-        if (!runtimeKey) continue;
         if (await runtime.match(runtimeKey)) continue;
         try {
-          const response = await fetch(runtimeKey);
+          const response = (event.data.loaded && await refetchLoadedFile(rel, runtimeKey)) || await fetch(runtimeKey);
           if (response && response.ok) await runtime.put(runtimeKey, response);
         } catch (_) {}
       }

@@ -13,6 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 check = import_module("browser-check")
 finish = import_module("finish")
+webdriver = import_module("webdriver_browser")
 scope = import_module("test-scope")
 
 
@@ -82,6 +83,23 @@ class WorkflowTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output:
             self.assertEqual(check.evaluate(report, {}, False), 1)
         self.assertIn("360×640 de space · clip-x · #button", output.getvalue())
+
+    def test_browser_choice(self):
+        def parse(*args):
+            with patch.object(sys, "argv", ["browser-check.py", *args]), contextlib.redirect_stderr(io.StringIO()):
+                return check.parse_args()
+        self.assertEqual(parse("--pwa").browser, "chrome")
+        self.assertEqual(parse("--all-modes", "--browser", "webkit").browser, "webkit")
+        for args in (["--a11y", "--screen", "space", "--browser", "firefox"], ["--pwa", "--lang", "de"],
+                     ["--pwa", "--self-test"]):
+            with self.assertRaises(SystemExit):
+                parse(*args)
+
+    def test_missing_driver_names_the_fix(self):
+        with patch.object(webdriver.shutil, "which", return_value=None), patch.object(webdriver.sys, "platform", "linux"):
+            for engine, hint in (("firefox", "geckodriver"), ("webkit", "webkit2gtk-driver")):
+                with self.assertRaisesRegex(FileNotFoundError, hint):
+                    webdriver.find_driver(engine)
 
     def test_missing_origin_main_is_fetched(self):
         with tempfile.TemporaryDirectory() as tmp:

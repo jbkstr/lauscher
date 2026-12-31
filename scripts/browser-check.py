@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Layoutprüfungen (als Maus-Gerät) und mit --a11y die A11y-Prüfung (Touch emuliert) in lokalem Headless-Chrome ausführen."""
+"""Layoutprüfungen (als Maus-Gerät), Offline-Prüfung und mit --a11y die A11y-Prüfung (Touch emuliert) lokal ausführen.
+
+Standard ist Chrome. --browser firefox und --browser webkit (Safari) prüfen dasselbe in den anderen Browsern."""
 import argparse
 from importlib import import_module
 import json
@@ -8,10 +10,10 @@ import shlex
 import sys
 import time
 
-from local_browser import browser
+from local_browser import browser, load_script
+import pwa_check
 
 scope = import_module("text-smoke-scope")
-HERE = Path(__file__).resolve().parent
 
 
 def viewport(value):
@@ -34,6 +36,9 @@ def parse_args():
     target.add_argument("--mode", action="append", help="Übungslayout für Modus-ID")
     target.add_argument("--all-modes", action="store_true", help="Vollständiger Übungs-Smoke")
     target.add_argument("--self-test", action="store_true", help="Selbsttest des Textlayouts, mit --a11y der A11y-Prüfung")
+    target.add_argument("--pwa", action="store_true", help="Offline-Start nach dem ersten Besuch und Neuladen während der Installation")
+    parser.add_argument("--browser", choices=["chrome", "firefox", "webkit"], default="chrome",
+                        help="webkit ist auf dem Mac Safari, unter Linux WebKitGTK")
     parser.add_argument("--a11y", action="store_true",
                         help="Statt Layout: Namen, Zustände, Tastatur, Fokus, Ansagen, Tippflächen, Kontrast in allen Themes, Bewegung")
     parser.add_argument("--lang", action="append", choices=scope.ALL_LANGS, help="Wiederholbar, Standard de")
@@ -41,7 +46,7 @@ def parse_args():
     parser.add_argument("--base", default="main")
     parser.add_argument("--all-langs", action="store_true", help="Alle Sprachen")
     parser.add_argument("--timeout", type=int, default=3600, help="Zeitlimit für den Smoke in Sekunden")
-    parser.add_argument("--chrome", help="Pfad zu Chrome/Chromium")
+    parser.add_argument("--chrome", "--browser-path", dest="chrome", help="Pfad zum Browser, sonst automatisch")
     args = parser.parse_args()
     if args.timeout <= 0 or any(not v.strip() for v in (args.screen or args.mode or [])):
         parser.error("Zeitlimit muss positiv sein, Namen dürfen nicht leer sein.")
@@ -49,6 +54,10 @@ def parse_args():
         parser.error("--lang nur für gezielte Prüfungen verwenden")
     if args.self_test and (args.lang or args.viewport or args.all_langs):
         parser.error("Der Selbsttest hat feste Vorgaben.")
+    if args.a11y and args.browser != "chrome":
+        parser.error("--a11y gibt es nur in Chrome: Namen und Rollen für Bildschirmleser liefert nur Chrome")
+    if args.pwa and (args.a11y or args.lang or args.viewport or args.all_langs):
+        parser.error("--pwa hat feste Vorgaben.")
     if args.a11y and args.changed:
         parser.error("--a11y braucht eine Auswahl: --screen, --group, --mode, --all-text oder --all-modes")
     if args.base != "main" and not args.changed:
@@ -58,7 +67,7 @@ def parse_args():
 
 def run_a11y_self_test(client):
     for script in ("text-layout-smoke.js", "a11y-smoke.js"):
-        client.eval_js((HERE / script).read_text())
+        load_script(client, script)
     result = client.eval_js("window.__lauscherA11y.runSelfTest()")
     print("A11y-Selbsttest: " + json.dumps(result, ensure_ascii=False))
     return 0 if result["ok"] else 1
@@ -73,9 +82,9 @@ def run(client, exercise, options, timeout, self_test=False, a11y=False):
     probe = ""
     if a11y:
         for helper in ("text-layout-smoke.js", "a11y-smoke.js"):
-            client.eval_js((HERE / helper).read_text())
+            load_script(client, helper)
         probe = ", probe: window.__lauscherA11y." + ("exerciseProbe" if exercise else "probeScreen")
-    client.eval_js((HERE / script).read_text())
+    load_script(client, script)
     client.eval_js(f"void {function}({{...{json.dumps(options)}{probe}}})")
     end = time.monotonic() + timeout
     while True:
@@ -158,6 +167,8 @@ def evaluate_a11y(client):
 
 def main():
     args = parse_args()
+    if args.pwa:
+        return pwa_check.run(args.chrome, args.browser)
     exercise = bool(args.mode or args.all_modes)
     all_langs = args.all_langs or (args.all_text and not args.a11y)
     options = {"langs": scope.ALL_LANGS if all_langs else (args.lang or ["de"])}
@@ -175,8 +186,8 @@ def main():
     if args.a11y and args.self_test:
         with browser(args.chrome, a11y=True) as client:
             return run_a11y_self_test(client)
-    print(("A11y · " if args.a11y else "") + ("Übungen" if exercise else "Text") + " · " + json.dumps(options, ensure_ascii=False), flush=True)
-    with browser(args.chrome, a11y=args.a11y) as client:
+    print(("" if args.browser == "chrome" else args.browser + " · ") + ("A11y · " if args.a11y else "") + ("Übungen" if exercise else "Text") + " · " + json.dumps(options, ensure_ascii=False), flush=True)
+    with browser(args.chrome, a11y=args.a11y, engine=args.browser) as client:
         report = run(client, exercise, options, args.timeout, args.self_test, args.a11y)
         code = evaluate_a11y(client) if args.a11y else 0
     return max(code, evaluate(report, options, exercise, args.self_test))

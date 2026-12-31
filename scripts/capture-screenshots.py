@@ -767,8 +767,8 @@ class ThreadedTCPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
 
 
-def start_static_server(directory: Path):
-    handler = functools.partial(QuietHTTPRequestHandler, directory=str(directory))
+def start_static_server(directory: Path, handler_class=QuietHTTPRequestHandler):
+    handler = functools.partial(handler_class, directory=str(directory))
     server = ThreadedTCPServer(("127.0.0.1", 0), handler)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
