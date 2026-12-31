@@ -49,6 +49,12 @@ jobs:
       - name: Projekt-Check mit Logik-Tests
         run: python3 scripts/check-project.py --no-bundle
 
+      # Der Startablauf läuft in keinem Logik-Test. Chrome bringt der Runner mit, die Klänge braucht es nicht
+      - name: App-Start im Browser
+        if: ${{ !cancelled() }}
+        timeout-minutes: 4
+        run: python3 scripts/browser-check.py --start
+
       # Laufen auch nach einem Fehler oben, damit ein Lauf gleich alles zeigt
       - name: Tests der Prüf- und Übersetzungswerkzeuge
         if: ${{ !cancelled() }}

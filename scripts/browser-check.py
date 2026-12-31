@@ -12,6 +12,7 @@ import time
 
 from local_browser import browser, load_script
 import pwa_check
+import start_check
 
 scope = import_module("text-smoke-scope")
 
@@ -36,6 +37,7 @@ def parse_args():
     target.add_argument("--mode", action="append", help="Übungslayout für Modus-ID")
     target.add_argument("--all-modes", action="store_true", help="Vollständiger Übungs-Smoke")
     target.add_argument("--self-test", action="store_true", help="Selbsttest des Textlayouts, mit --a11y der A11y-Prüfung")
+    target.add_argument("--start", action="store_true", help="App-Start mit leerem, altem und vollem Profil, geteilter Link, alle Ansichten und je Bereich eine Übung")
     target.add_argument("--pwa", action="store_true", help="Offline-Start nach dem ersten Besuch und Neuladen während der Installation")
     parser.add_argument("--browser", choices=["chrome", "firefox", "webkit"], default="chrome",
                         help="webkit ist auf dem Mac Safari, unter Linux WebKitGTK")
@@ -56,8 +58,8 @@ def parse_args():
         parser.error("Der Selbsttest hat feste Vorgaben.")
     if args.a11y and args.browser != "chrome":
         parser.error("--a11y gibt es nur in Chrome: Namen und Rollen für Bildschirmleser liefert nur Chrome")
-    if args.pwa and (args.a11y or args.lang or args.viewport or args.all_langs):
-        parser.error("--pwa hat feste Vorgaben.")
+    if (args.pwa or args.start) and (args.a11y or args.lang or args.viewport or args.all_langs):
+        parser.error("--pwa und --start haben feste Vorgaben.")
     if args.a11y and args.changed:
         parser.error("--a11y braucht eine Auswahl: --screen, --group, --mode, --all-text oder --all-modes")
     if args.base != "main" and not args.changed:
@@ -169,6 +171,13 @@ def main():
     args = parse_args()
     if args.pwa:
         return pwa_check.run(args.chrome, args.browser)
+    if args.start:
+        with browser(args.chrome, engine=args.browser) as client:
+            code = start_check.run(client)
+            options = {"langs": ["de"], "viewports": [[375, 667]], "levels": "max", "modes": client.eval_js(start_check.MODE_PER_AREA)}
+            print("Je Bereich eine Übung: " + ", ".join(options["modes"]), flush=True)
+            report = run(client, True, options, args.timeout)
+            return max(code, evaluate(report, options, True))
     exercise = bool(args.mode or args.all_modes)
     all_langs = args.all_langs or (args.all_text and not args.a11y)
     options = {"langs": scope.ALL_LANGS if all_langs else (args.lang or ["de"])}
