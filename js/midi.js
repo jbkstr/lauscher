@@ -372,10 +372,6 @@ function resetMidiForAppReset() {
   Promise.resolve(pending).catch(() => {}).finally(() => syncAllMidiUI());
 }
 
-function getMidiPrefs() {
-  return _midi.prefs;
-}
-
 function isMidiEnabled() {
   return Boolean(_midi.prefs.enabled);
 }

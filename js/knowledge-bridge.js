@@ -90,10 +90,6 @@ function isTrainEarTargetAvailable(categoryKey, sectionId = null) {
   return true;
 }
 
-function isTrainEarCategoryAvailable(categoryKey) {
-  return isTrainEarTargetAvailable(categoryKey, null);
-}
-
 // ---------- 1. „WARUM KLINGT DAS SO?“ ----------
 
 /** Welche Wissens-Art passt zur Übung? null = kein Vergleich auf Element-Ebene vorhanden. */

@@ -32,11 +32,6 @@ function safeDisconnectAudioNode(node) {
   try { node.disconnect(); } catch (_) {}
 }
 
-function safeDisposeAudioNode(node, when) {
-  safeStopAudioNode(node, when);
-  safeDisconnectAudioNode(node);
-}
-
 // So viele Cent liegen die Chor-Aufnahmen neben ihrem Ton, gemessen über die erste gute Sekunde. Das Abspielen gleicht es
 // aus, sonst wäre jeder Schritt zwischen zwei Aufnahmen verstimmt.
 const VOICE_SAMPLE_CENTS = Object.freeze({

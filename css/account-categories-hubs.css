@@ -2530,16 +2530,12 @@ button.account-row:focus-visible {
    APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
    ========================================== */
 #settingsBackdrop {
-  --settings-group-gap: 1.75rem;
-  --settings-section-gap: 1.3rem;
   --settings-field-gap: 1.1rem;
   --settings-label-gap: 0.5rem;
 }
 
 @media (max-height: 540px) {
   #settingsBackdrop {
-    --settings-group-gap: 1.35rem;
-    --settings-section-gap: 1rem;
     --settings-field-gap: 0.9rem;
   }
 }

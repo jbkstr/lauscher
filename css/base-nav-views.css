@@ -1354,11 +1354,6 @@ main.lazy-view-pending > :not(.lazy-view-status) {
   margin-inline-end: 0.3em;
 }
 
-.inline-glyph.inline-glyph-after {
-  margin-inline-end: 0;
-  margin-inline-start: 0.3em;
-}
-
 .metro-profile-icon-btn .inline-glyph {
   width: 1.05em;
   height: 1.05em;

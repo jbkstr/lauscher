@@ -74,18 +74,6 @@ TEST_ONLY_GLOBALS: set[str] = {
     "getCadenceDictationOptionSignature", "getExerciseScaffoldState", "getHomeworkValidLevelsForMode",
     "getMelodyRestSVG", "getPitchCaptureFloorDb", "getReviewConfusion", "getSolfegeWrongDirectionHint",
     "getVoiceListeningMidiSignature", "jsWeekdayToCapacitorWeekday", "unregisterAudioSession",
-    "validateJazzPhraseTemplate", "validateTabPhrase", "validateTwoVoiceTemplate", "validateVoiceListeningTemplate",
-}
-
-# Noch zu entfernen (Code-Umbau, Schritt 5). Hier nichts ergänzen, sondern Ungenutztes löschen.
-KNOWN_UNUSED_GLOBALS: set[str] = {
-    "ACCOUNT_ROW_CHEVRON_SVG", "DAILY_ROUND_BLOCK_KINDS", "HARMONY_LABEL_MODES", "HOMEWORK_ALLOWED_KEY_MODES",
-    "HOMEWORK_ALLOWED_TIME_SIGS", "MIX_STEP_LIMIT_TYPES", "TAB_PHRASE_BAR_TICKS", "WEEKLY_GOAL_OPTIONS",
-    "getJazzPhraseMidiSignature", "getJazzPhraseRhythmSignature", "getLocalizedKeysCircleData",
-    "getLocalizedPhysicsOvertones", "getMascotFxAnchor", "getMidiPrefs", "getRhythmEntryPlaybackCells",
-    "getTwoVoiceSelectedTicks", "hasActiveExerciseResultExtension", "isCadenceDictationMode", "isEnglishLang",
-    "isTrainEarCategoryAvailable", "localizeEntry", "playWarmupMajorTriadCue", "registerLanguageBundle",
-    "rhythmBarToPlaybackCell", "rhythmBarToSoundSpans", "safeDisposeAudioNode", "setPianoReverbPreference",
 }
 
 IDENT = r"[A-Za-z_$][\w$]*"
@@ -509,9 +497,9 @@ def find_unused_globals(
         if id(unit) in reached:
             continue
         unused_names.update(unit.names)
-        if not all(n in TEST_ONLY_GLOBALS or n in KNOWN_UNUSED_GLOBALS for n in unit.names):
+        if not all(n in TEST_ONLY_GLOBALS for n in unit.names):
             issues.append(f"{unit.file}:{unit.line}: „{', '.join(unit.names)}“ wird in der App nirgends benutzt")
-    for name in sorted((TEST_ONLY_GLOBALS | KNOWN_UNUSED_GLOBALS) - unused_names):
+    for name in sorted(TEST_ONLY_GLOBALS - unused_names):
         issues.append(f"scripts/check_identifiers.py: Ausnahme „{name}“ ist überflüssig (wird benutzt oder gibt es nicht mehr)")
     return issues
 

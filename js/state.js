@@ -1617,10 +1617,6 @@ function setInstrumentReverbPreference(instrumentKey, mixNormalized) {
   syncPianoSoundControls();
 }
 
-function setPianoReverbPreference(mixNormalized) {
-  setInstrumentReverbPreference("piano", mixNormalized);
-}
-
 function getActiveDroneMixSettings() {
   return sanitizeDroneMix(state?.profile?.droneMix);
 }

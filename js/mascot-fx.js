@@ -462,10 +462,6 @@ function getMascotFxPoseKey(uri) {
   return MascotFx.poseKey(uri);
 }
 
-function getMascotFxAnchor(uri) {
-  return MascotFx.anchorFor(uri);
-}
-
 /** Zeichnet die Zeichen zur Stimmung über ein Maskottchen aus getMascotSVG (Aufruf nach dem Einsetzen ins DOM). */
 function renderMascotFx(host, mood, uri, options = {}) {
   return MascotFx.render(host, mood, uri, options);

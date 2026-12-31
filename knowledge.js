@@ -791,10 +791,6 @@ function getLocalizedPhysicsWaveExplanation(key) {
   return (map && map[key]) || fallback || "";
 }
 
-function getLocalizedPhysicsOvertones() {
-  return pickLocalizedKnowledgeData("physicsOvertones") || [];
-}
-
 function getLocalizedCategoryHelpGuide(categoryKey) {
   const map = pickLocalizedKnowledgeData("categoryHelpGuides");
   const fallback = typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[categoryKey] : null;
@@ -833,10 +829,6 @@ function getLocalizedInstrumentModule(refKey) {
 
 function getLocalizedModesEncyclopedia() {
   return pickLocalizedKnowledgeData("modesEncyclopedia") || [];
-}
-
-function getLocalizedKeysCircleData() {
-  return pickLocalizedKnowledgeData("keysCircleData") || [];
 }
 
 /**

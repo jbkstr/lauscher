@@ -1355,8 +1355,6 @@ function getAccountCategoryTileHtml(categoryKey) {
   return `<span class="account-row-tile tile-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="14" r="3"/><path d="M9 17V6l11-3v11h-1.6V5.2L10.6 7.4V17z"/></svg></span>`;
 }
 
-const ACCOUNT_ROW_CHEVRON_SVG = `<svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
-
 function renderProfileAccountView(options = {}) {
   const p = state.profile || createDefaultProfile();
   if (!options.keepMascot) {

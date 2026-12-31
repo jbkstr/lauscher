@@ -416,9 +416,6 @@ function renderQrCodeSvg(text, options = {}) {
 
 // ---------- 2. HAUSAUFGABEN-DATENFORMAT & URL-ENCODING ----------
 
-const HOMEWORK_ALLOWED_KEY_MODES = EXERCISE_CONFIG_ALLOWED_KEY_MODES;
-const HOMEWORK_ALLOWED_TIME_SIGS = EXERCISE_CONFIG_ALLOWED_TIME_SIGS;
-
 // Vorschläge für „Wie viel?“ beim Teilen. Im Link stehen Art und Zahl, Werte bis MIX_STEP_MAX_LIMIT gelten auch
 const HOMEWORK_LIMIT_CHOICES = [
   { limitType: "tasks", limitValue: 5 },

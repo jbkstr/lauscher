@@ -166,10 +166,6 @@ const _cadenceDictLastTemplateByLevel = new Map();
 // Beschriftungen, Stufen & Symbol-Hilfen
 // =====================================================================
 
-function isCadenceDictationMode(mode) {
-  return mode === CADENCE_DICT_MODE_ID;
-}
-
 function clampCadenceDictationLevel(raw) {
   const n = parseInt(raw, 10);
   return Number.isFinite(n) && n >= 1 && n <= CADENCE_DICT_MAX_LEVEL ? n : 1;

@@ -271,42 +271,6 @@ function toAppUpperCase(text) {
 }
 
 /**
- * Registriert ein komplettes Sprachpaket (weiterhin unterstützt für optionale externe Bundles).
- */
-function registerLanguageBundle(langCode, bundle = {}) {
-  const clean = typeof langCode === "string" ? langCode.trim().toLowerCase() : "";
-  const code = APP_LANGUAGES[clean] ? clean : normalizeAppLanguage(langCode);
-  const prev = APP_LANGUAGES[code] || {};
-  const meta = bundle.meta && typeof bundle.meta === "object" ? bundle.meta : {};
-  APP_LANGUAGES[code] = {
-    ...prev,
-    ...meta,
-    code,
-    available: bundle.available !== false,
-    placeholder: false
-  };
-  refreshValidLanguages();
-  if (bundle.staticStrings && typeof bundle.staticStrings === "object") {
-    I18N_STATIC_BY_LANG[code] = {
-      ...(I18N_STATIC_BY_LANG[code] || {}),
-      ...bundle.staticStrings
-    };
-  }
-  if (bundle.phrases && typeof bundle.phrases === "object") {
-    TRANSLATIONS_BY_LANG[code] = {
-      ...(TRANSLATIONS_BY_LANG[code] || {}),
-      ...bundle.phrases
-    };
-  }
-  if (bundle.tables && typeof bundle.tables === "object") {
-    LOCALIZED_TABLES_BY_LANG[code] = {
-      ...(LOCALIZED_TABLES_BY_LANG[code] || {}),
-      ...bundle.tables
-    };
-  }
-}
-
-/**
  * Registriert ko-lokalisierte statische UI-Strings (data-i18n):
  * { "key": { de: "...", en: "...", fr: "...", es: "...", pl: "...", uk: "...", ur: "..." } }
  */
@@ -649,10 +613,6 @@ function getAppLanguage() {
   return readStoredAppLanguage();
 }
 
-function isEnglishLang() {
-  return getAppLanguage() === "en";
-}
-
 function tr(deText, enText, extraMap = null) {
   const lang = getAppLanguage();
   if (lang === "de") return deText;
@@ -928,11 +888,6 @@ function getLocalizedTableEntry(tableName, key, lang = getAppLanguage()) {
   if (tbl && Object.prototype.hasOwnProperty.call(tbl, key)) return tbl[key];
   const enTbl = LOCALIZED_TABLES_BY_LANG.en?.[tableName];
   return (enTbl && Object.prototype.hasOwnProperty.call(enTbl, key)) ? enTbl[key] : null;
-}
-
-function localizeEntry(base, patch) {
-  if (!base || getAppLanguage() === "de" || !patch) return base;
-  return { ...base, ...patch };
 }
 
 function localizeEntryByTable(base, tableName, key) {

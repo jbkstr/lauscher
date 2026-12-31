@@ -3076,7 +3076,6 @@ html:root[data-theme="mitternacht"] {
 }
 
 :root[data-theme="mitternacht"] {
-  --jazz-pink: #FF7AB6;
   --jazz-neon-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%2358DCD0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 30V10l18-4v20'/%3E%3Cpath d='M14.5 15l18-4'/%3E%3Cellipse cx='10.5' cy='30' rx='4.4' ry='3.5'/%3E%3Cellipse cx='28.5' cy='26' rx='4.4' ry='3.5'/%3E%3C/svg%3E");
   --jazz-bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='36'%3E%3Cpath d='M0 .5H56M0 18.5H56M.5 0V18M28.5 18V36' stroke='%2384B2FF' stroke-opacity='.075' fill='none'/%3E%3C/svg%3E");
 }

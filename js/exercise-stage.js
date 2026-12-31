@@ -122,14 +122,6 @@ function getExerciseFitViewSize() {
   return `${view.clientWidth}x${view.clientHeight}`;
 }
 
-function hasActiveExerciseResultExtension() {
-  const fb = document.getElementById("feedbackContainer");
-  if (fb && !fb.classList.contains("hidden")) return true;
-  const tl = document.getElementById("rhythmTapTimeline");
-  if (tl && !tl.classList.contains("hidden")) return true;
-  return false;
-}
-
 /** Positioniert schwebende Einstellungs-Popovers direkt unterhalb von .module-header
  *  und begrenzt ihre Höhe sicher auf den sichtbaren Bereich von #viewExercise. */
 function positionOpenModulePopovers() {

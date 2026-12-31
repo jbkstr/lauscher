@@ -825,7 +825,6 @@ function isMidiPlayMode(mode) {
 
 const SAVED_EXERCISES_MAX = 24;
 const MIX_MAX_STEPS = 8;
-const MIX_STEP_LIMIT_TYPES = ["tasks", "minutes"];
 const MIX_STEP_DEFAULT_TASKS = 5;
 const MIX_STEP_DEFAULT_MINUTES = 2;
 const MIX_STEP_MIN_LIMIT = 1;
@@ -3292,9 +3291,6 @@ function sanitizeMixEntry(raw, fallbackIdx = 0) {
     steps
   };
 }
-
-// Erlaubte Stufen für das flexible Wochenziel (0 = Aus, sonst 2–7 Tage pro Woche)
-const WEEKLY_GOAL_OPTIONS = [0, 2, 3, 4, 5, 7];
 
 function sanitizeWeeklyGoalDays(val) {
   const n = Number(val);
