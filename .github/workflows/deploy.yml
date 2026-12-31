@@ -47,8 +47,12 @@ jobs:
           for i in bass brass guitar percussion piano strings voice; do
             cp _samples/$i-bundle.js samples/
           done
-          python3 scripts/build-i18n.py
-          python3 scripts/build-knowledge.py
+          python3 scripts/build-i18n.py & p1=$!
+          python3 scripts/build-knowledge.py & p2=$!
+          rc=0
+          wait "$p1" || rc=1
+          wait "$p2" || rc=1
+          test "$rc" -eq 0
           python3 scripts/build-sw.py
           # Projekt-Check (Syntax, undefinierte Namen, tote DOM-IDs, i18n, PWA, Logik-Tests)
           # – schlägt er fehl, geht nichts live. Das Mobile-Bundle wird hier nicht gebaut.
@@ -122,6 +126,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Wrangler aus Cache laden
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/lauscher-wrangler
+          key: wrangler-4.177.0-${{ runner.os }}-${{ runner.arch }}-node22
+
       - name: Auf lauscher.app veröffentlichen
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -129,8 +139,14 @@ jobs:
           WRANGLER_SEND_METRICS: "false"
           npm_config_ignore_scripts: "true"
         run: |
+          set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::CLOUDFLARE_API_TOKEN oder CLOUDFLARE_ACCOUNT_ID fehlt."; exit 1; }
-          npx --yes wrangler@4.177.0 deploy --config .github/cloudflare/wrangler.jsonc
+          WRANGLER_DIR="$HOME/.cache/lauscher-wrangler"
+          if [ ! -x "$WRANGLER_DIR/node_modules/.bin/wrangler" ]; then
+            mkdir -p "$WRANGLER_DIR"
+            npm --prefix "$WRANGLER_DIR" install --no-save --no-audit --no-fund wrangler@4.177.0
+          fi
+          "$WRANGLER_DIR/node_modules/.bin/wrangler" deploy --config .github/cloudflare/wrangler.jsonc
 
       - name: Neue Fassung auf lauscher.app prüfen
         run: |
@@ -153,12 +169,8 @@ jobs:
                 entdecken) source=discover.html ;;
                 lehrkraefte|teachers) source=teachers.html ;;
               esac
-              curl -fsS --compressed --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" -D live-headers "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
-                { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics und Bot Fight Mode ausschalten."; return 1; }
-              # Nur ein Hinweis: Unkomprimiert funktioniert die App auch, sie startet bloß langsamer
-              if [ "$source" = index.html ] && ! grep -qiE '^content-encoding: *(br|gzip|zstd)' live-headers; then
-                echo "::warning::lauscher.app/$page kommt unkomprimiert an (.github/cloudflare/_headers prüfen)."
-              fi
+              curl -fsS --compressed --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
+                { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics, Bot Fight Mode und JavaScript Detections ausschalten."; return 1; }
             done
             curl -fsS --max-time 120 "https://lauscher.app/android/$file" -o live && echo "$sha  live" | sha256sum --check --status ||
               { problem="Die APK $file lässt sich auf lauscher.app nicht laden oder ist beschädigt."; return 1; }

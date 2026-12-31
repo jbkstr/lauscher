@@ -393,7 +393,7 @@ const TWO_VOICE_TEMPLATES = Object.freeze([
       lower: {
         clefId: "bass",
         bars: [
-          tvBar([tvRest("q"), tvNote(0, "q"), tvNote(1, "q", { tie: true }), tvNote(1, "q")]),
+          tvBar([tvRest("q"), tvNote(1, "q"), tvNote(0, "q", { tie: true }), tvNote(0, "q")]),
           tvBar([tvNote(-2, "h"), tvNote(0, "h")])
         ]
       }
@@ -446,7 +446,7 @@ const TWO_VOICE_TEMPLATES = Object.freeze([
         clefId: "bass",
         bars: [
           tvBar([tvRest("q"), tvNote(0, "q"), tvNote(-1, "q", { alt: 1 })]),
-          tvBar([tvNote(0, "h"), tvNote(-3, "q")])
+          tvBar([tvNote(-3, "h"), tvNote(0, "q")])
         ]
       }
     }

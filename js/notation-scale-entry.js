@@ -49,6 +49,9 @@ function scaleEntryLevelSub(level) {
   return tr("Alle Tonleitern gemischt", "All scales mixed");
 }
 
+// Diese Leitern heißen nach ihrer Tonart, die übrigen nach dem Grundton („D Dorisch“).
+const SCALE_ENTRY_KEY_SCALES = Object.freeze(["major", "natural", "harmonic", "melodic", "melodic-down"]);
+
 function parseScaleEntryKey(key) {
   const [scale, root] = String(key).split(":");
   const descending = scale === "melodic-down";
@@ -67,11 +70,18 @@ function scaleEntryAccidentals(key) {
   });
 }
 
+function scaleEntrySignature(key) {
+  const [scale, code] = key.split(":");
+  return Object.keys(NOTATION_KEY_SIGNATURES).find(id => notationKeyTonic(id, scale !== "major").code === code);
+}
+
 // Alle Leitern der Stufe ohne Doppelzeichen, in denen mindestens ein Ton nach dem Grundton ein Zeichen braucht.
+// as-Moll fehlt: Eine Vorzeichnung mit sieben ♭ gibt es in der App nicht.
 function scaleEntryPool(level) {
   const { scales, maxSigns } = SCALE_ENTRY_LEVELS[level] || SCALE_ENTRY_LEVELS[1];
   const roots = NOTATION_LETTERS.flatMap(letter => [letter, letter + "#", letter + "b"]);
   return scales.flatMap(scale => roots.map(root => scale + ":" + root)).filter(key => {
+    if (SCALE_ENTRY_KEY_SCALES.includes(key.split(":")[0]) && !scaleEntrySignature(key)) return false;
     const signs = scaleEntryAccidentals(key).slice(0, 7);
     return signs.every(a => Math.abs(a) <= 1) && signs.slice(1).some(Boolean) && signs.filter(Boolean).length <= maxSigns;
   });
@@ -85,11 +95,8 @@ function scaleEntryLtr(text) {
 function scaleEntryDisplayName(key) {
   const { scale, letter, accidental } = parseScaleEntryKey(key);
   const root = scaleEntryLtr(formatSpelledNotationNote(letter, accidental, 4, false));
-  if (!["major", "natural", "harmonic", "melodic", "melodic-down"].includes(scale)) return formatScaleTitle(root, notationScaleLabel(scale));
-  const minor = scale !== "major";
-  const code = key.split(":")[1];
-  const signature = Object.keys(NOTATION_KEY_SIGNATURES).find(id => notationKeyTonic(id, minor).code === code);
-  const name = notationKeyLabel(signature, minor);
+  if (!SCALE_ENTRY_KEY_SCALES.includes(scale)) return formatScaleTitle(root, notationScaleLabel(scale));
+  const name = notationKeyLabel(scaleEntrySignature(key), scale !== "major");
   switch (scale) {
     case "natural": return tf("{key} natürlich", "{key}, natural", { key: name });
     case "harmonic": return tf("{key} harmonisch", "{key}, harmonic", { key: name });

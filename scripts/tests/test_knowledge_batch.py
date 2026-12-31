@@ -1,7 +1,6 @@
-"""Integrationstest mit isolierter Kopie der Quellen. Aufruf: python3 scripts/tests/test_knowledge_batch.py"""
+"""Integrationstest mit isoliertem Minimal-Fixture. Aufruf: python3 scripts/tests/test_knowledge_batch.py"""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -10,6 +9,29 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
 from knowledge_sources import LANGS  # noqa: E402
+
+
+def _minimal_knowledge_fixture() -> str:
+    """Deckt alle Pflicht-Tabellen und Renderer von compile-knowledge.js minimal ab, ohne die 94 Produktivdateien zu kopieren."""
+    data_keys = [
+        "INTERVAL_ENCYCLOPEDIA", "CADENCE_ENCYCLOPEDIA", "CHORDS_ENCYCLOPEDIA",
+        "CHORDS_REFERENCE_COPY", "PRODUCTION_REFERENCE_COPY", "MELODY_REFERENCE_COPY",
+        "COUNTERPOINT_REFERENCE_COPY", "INTONATION_REFERENCE_COPY", "TABLATURE_REFERENCE_COPY",
+        "SOLFEGE_STEPS", "SOLFEGE_STEPS_MINOR", "PHYSICS_WAVE_EXPLANATIONS",
+        "PHYSICS_OVERTONES", "RHYTHM_INSTRUMENTS_DATA", "INSTRUMENT_MODULES_DATA",
+        "MODES_ENCYCLOPEDIA", "KEYS_CIRCLE_DATA",
+    ]
+    lines = ['"use strict";']
+    for name in data_keys:
+        lines.append(f'registerData("{name}", {{}});')
+    lines.append('registerArticle({ id: "stub", render: articleBody("<p>ok</p>") });')
+    extra_langs = [l for l in LANGS if l not in ("de", "en", "fr")]
+    circle_map = "{" + ", ".join(f'"{l}": {{}}' for l in extra_langs) + "}"
+    lines.append(f'registerCircle({circle_map}, "circleData");')
+    lines.append(f'registerCircle({circle_map}, "circleRoles");')
+    renderer_map = "{" + ", ".join(f'"{l}": function stubRenderer_{l}() {{ return ""; }}' for l in LANGS) + "}"
+    lines.append(f'registerRenderers("stub", {renderer_map});')
+    return "\n".join(lines) + "\n"
 
 
 class KnowledgeBatchTest(unittest.TestCase):
@@ -23,7 +45,8 @@ class KnowledgeBatchTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.root = Path(tmp)
             folder = self.root / "knowledge"
-            shutil.copytree(SCRIPTS.parent / "knowledge", folder, ignore=shutil.ignore_patterns("dist"))
+            (folder / "guides").mkdir(parents=True)
+            (folder / "base.js").write_text(_minimal_knowledge_fixture(), encoding="utf-8")
             path = folder / "guides/test.js"
             source = '''"use strict";
 registerEntry("CATEGORY_HELP_GUIDES", "test", {

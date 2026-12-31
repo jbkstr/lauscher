@@ -273,7 +273,7 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     : "interval-melodic";
   const pool = Array.isArray(baseEx?.choices) && baseEx.choices.length
     ? [...baseEx.choices]
-    : getIntervalPoolForLevel(parseInt(state?.settings?.intervalDifficulty, 10) || 1);
+    : getIntervalPoolForLevel(parseInt(state?.settings?.intervalDifficulty, 10) || 1, intervalMode);
 
   // Klares Paradebeispiel wählen, das sicher in den aktuellen Antwort-Kacheln vorkommt
   const preferredOrder = ["P5", "P8", "P4", "M3", "m3", "M2", "M6"];
@@ -3103,7 +3103,7 @@ function getCadenceEndingScaffoldAha(ex) {
   const key = ex?.targetItem?.key || "";
   if (key === "authentic") return tr("Ganzschluss: Die Dominante löst sich in die Tonika auf.", "Authentic cadence: the dominant resolves to the tonic.");
   if (key === "half") return tr("Halbschluss: Die Phrase endet offen auf der Dominante.", "Half cadence: the phrase ends open on the dominant.");
-  if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die Parallele.", "Deceptive cadence: the relative chord replaces the tonic.");
+  if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die sechste Stufe.", "Deceptive cadence: the sixth degree replaces the tonic.");
   if (key === "plagal") return tr("Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.", "Plagal cadence: subdominant → tonic, with no leading tone.");
   return tr("Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.", "Great! Next time, listen again to how the phrase ends.");
 }

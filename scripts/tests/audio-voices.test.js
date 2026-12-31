@@ -79,6 +79,24 @@ module.exports = (t) => {
     assert.ok(Number.isFinite(sb.getPitchedDurationSec(1.0, 0.05, curve)));
   });
 
+  t.test("Gesang: Jede zu tiefe Aufnahme spielt um ihre gemessenen Cent höher, die übrigen Instrumente bleiben unberührt", { tier: "fast" }, () => {
+    const Sampler = getLex("EarLabSampledInstrument");
+    const config = getLex("SAMPLED_STEM_CONFIG");
+    const cents = config.voice.sampleCents;
+    // Aufnahmen im Gesangspaket, geschrieben wie dort
+    const notes = ["E2", "G2", "A#2", "C#3", "E3", "G3", "A#3", "C#4", "E4", "G4", "A#4", "C#5", "E5", "G5", "A#5"];
+    assert.deepEqual(Object.keys(cents).filter(note => !notes.includes(note)), []);
+    const build = options => new Sampler({ urls: Object.fromEntries(notes.map(note => [note, { duration: 2 }])), ...options }).samples;
+    const plain = build({});
+    build({ sampleCents: cents }).forEach((sample, i) => {
+      const shift = (sample.midi - plain[i].midi) * 100;
+      assert.ok(Math.abs(shift - (cents[sample.note] || 0)) < 1e-6, `${sample.note}: ${shift}`);
+      // Liegt die Aufnahme tiefer als ihr Name, muss sie schneller laufen (sample.midi kleiner)
+      assert.ok(Math.abs(shift) <= 20);
+    });
+    assert.deepEqual(Object.keys(config).filter(key => config[key].sampleCents), ["voice"]);
+  });
+
   t.test("createSoftClipperCurve, dbToLinearGain & triRand01: Linearität, Symmetrie & Sättigungsgrenzen", { tier: "fast" }, () => {
     const curve = sb.createSoftClipperCurve(1025);
     assert.equal(curve.length, 1025);

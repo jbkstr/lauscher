@@ -19,9 +19,18 @@ module.exports = (t) => {
 
   t.suite("musical-moments");
 
+  const ECHO_STYLES = getLex("ECHO_STYLES");
+  const ECHO_END_SEC = getLex("ECHO_END_SEC");
+  const ECHO_FADE_SEC = getLex("ECHO_FADE_SEC");
+  const HARMONIC_DATA = getLex("HARMONIC_DATA");
+  const MODE_ECHO_MOVES = getLex("MODE_ECHO_MOVES");
+  const getExerciseModeLevelSettingKey = getLex("getExerciseModeLevelSettingKey");
+  const getExerciseModeSpec = getLex("getExerciseModeSpec");
+  const rootKeyNames = Object.keys(HARMONIC_DATA.roots);
+
   function generate(state, mode, level) {
     state.settings.mode = mode;
-    state.settings[getLex("getExerciseModeLevelSettingKey")(mode)] = level;
+    state.settings[getExerciseModeLevelSettingKey(mode)] = level;
     sb.generateExercise();
     return state.currentExercise;
   }
@@ -30,16 +39,16 @@ module.exports = (t) => {
   function eachEcho(ex, mode, visit) {
     const build = sb.getExerciseModeHandler(mode, "successEcho");
     let contexts = null;
-    build(ex, { pick: (key, list) => { contexts = [...list]; return { style: getLex("ECHO_STYLES")[0], context: list[0] }; } });
+    build(ex, { pick: (key, list) => { contexts = [...list]; return { style: ECHO_STYLES[0], context: list[0] }; } });
     assert.ok(contexts?.length, `${mode} ${ex.targetItem.key}: keine klingende Antwort`);
-    contexts.forEach((context, c) => getLex("ECHO_STYLES").forEach(style => [0, 1, 2, 3].forEach(fullness => {
+    contexts.forEach((context, c) => ECHO_STYLES.forEach(style => [0, 1, 2, 3].forEach(fullness => {
       visit(build(ex, { fullness, pick: () => ({ style, context }) }), { context, style, fullness, id: `${mode} ${ex.targetItem.key} (${ex.keyName || ex.targetItem.label}), Weg ${c}, ${style.id}, Stufe ${fullness}` });
     })));
   }
 
-  const homeOf = (ex) => {
-    if (ex.chosenKey) return getLex("MODE_ECHO_MOVES")[ex.chosenKey].home.map(step => pcOf(ex.rootMidi + step));
-    let root = ex.rootMidi || getLex("HARMONIC_DATA").roots[getLex("state").currentKey].midi;
+  const homeOf = (ex, state) => {
+    if (ex.chosenKey) return MODE_ECHO_MOVES[ex.chosenKey].home.map(step => pcOf(ex.rootMidi + step));
+    let root = ex.rootMidi || HARMONIC_DATA.roots[state.currentKey].midi;
     let minor = ex.tonality === "minor";
     if (ex.type === "modulation") {
       const target = sb.modulationDestination(ex.signature, ex.minor, ex.reviewKey);
@@ -56,16 +65,16 @@ module.exports = (t) => {
     const problems = [];
     let cases = 0;
     const answers = new Set();
-    for (const mode of ALL) for (const level of getLex("getExerciseModeSpec")(mode).levels) {
+    for (const mode of ALL) for (const level of getExerciseModeSpec(mode).levels) {
       for (let i = 0; i < ctx.iterations({ fast: 6, standard: 24, deep: 120 }); i++) {
-        if (CADENCE_MODES.includes(mode)) state.currentKey = ctx.rng.pick(Object.keys(getLex("HARMONIC_DATA").roots));
+        if (CADENCE_MODES.includes(mode)) state.currentKey = ctx.rng.pick(rootKeyNames);
         const ex = generate(state, mode, level);
         answers.add(`${mode}|${ex.targetItem.key}`);
-        const home = homeOf(ex);
+        const home = homeOf(ex, state);
         eachEcho(ex, mode, (echo, { id }) => {
           cases++;
           const fail = msg => problems.push(`${id}: ${msg}`);
-          const end = echo.endSec || getLex("ECHO_END_SEC");
+          const end = echo.endSec || ECHO_END_SEC;
           const events = [...echo.events];
           const all = events.flatMap(ev => [...ev.notes]);
           if (all.some(n => !Number.isInteger(n)) || Math.min(...all) < 31 || Math.max(...all) > 88) fail(`Umfang ${Math.min(...all)}–${Math.max(...all)}`);
@@ -74,7 +83,7 @@ module.exports = (t) => {
           if (events.some(ev => !(ev.velocity > 0.4 && ev.velocity < 0.95))) fail("Anschlag");
           if (events.some(ev => !(ev.dur > 0.14))) fail("Dauer");
           const last = events.filter(ev => ev.at + ev.dur > end - 0.001);
-          if (last.some(ev => Math.abs(ev.at + ev.dur + ev.releaseSec - end - getLex("ECHO_FADE_SEC")) > 1e-6)) fail("Ausklang");
+          if (last.some(ev => Math.abs(ev.at + ev.dur + ev.releaseSec - end - ECHO_FADE_SEC) > 1e-6)) fail("Ausklang");
           if (events.some(ev => !last.includes(ev) && !(ev.releaseSec >= 0.1 && ev.releaseSec <= 0.2))) fail("Akkordwechsel zu hart oder verwaschen");
           if (end + 0.6 - Math.max(...events.map(ev => ev.at)) < 0.7) fail("letzter Einsatz hat keine Zeit zum Klingen");
           const ringing = [...new Set(last.flatMap(ev => [...ev.notes]))].sort((a, b) => a - b);

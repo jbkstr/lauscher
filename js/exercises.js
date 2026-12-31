@@ -2056,7 +2056,7 @@ function syncIntervalMelodicExerciseHeader({ ex, flags }) {
       ? tr("Nacheinander + zusammen", "Melodic + harmonic")
       : tr("Tonfolge (2 Töne)", "2-Note Sequence"),
     badge: flags.isCustomIntervalEx
-      ? `${getIntervalCustomBadgeLabel()} ▾`
+      ? `${getIntervalCustomBadgeLabel(ex.type)} ▾`
       : isDown
         ? (ex.playHarmonicAfter ? tr("↘ dann zusammen", "↘ then together") : tr("Ziel: Ton 2 ↘", "Target: Note 2 ↘"))
         : (ex.playHarmonicAfter ? tr("↗ dann zusammen", "↗ then together") : tr("Ziel: Ton 2 ↗", "Target: Note 2 ↗")),

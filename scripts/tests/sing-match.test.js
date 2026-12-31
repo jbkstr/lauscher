@@ -154,6 +154,29 @@ module.exports = (t) => {
     assert.equal(sb.medianOfNumbers([69, 60, 64]), 64);
   });
 
+  t.test("„Intervalle treffen“: Die Aufgabe sagt offen, wenn eine andere Lage zählt, und die Prime hat keinen Pfeil", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    state.settings.mode = "sing-interval";
+    state.settings.singIntervalDifficulty = 5;
+    const seen = new Set();
+    for (const direction of ["up", "down"]) {
+      state.settings.singIntervalDirection = direction;
+      for (let i = 0; i < 260; i++) {
+        sb.generateExercise();
+        const { singTask: task } = state.currentExercise;
+        const semis = Math.abs(task.targetMidi - task.refMidi);
+        const text = sb.getSingIntervalInstruction(task);
+        // Der nahe Ton zählt wirklich: bei der Oktave der Ausgangston, bei der None die Sekunde
+        const near = task.refMidi + Math.sign(task.targetMidi - task.refMidi) * (semis - 12);
+        if (semis >= 12) assert.equal(sb.evaluateSungPitch(makeFrames([{ midi: near, ms: 1200 }]), task.targetMidi).status, "hit", `${semis} Halbtöne`);
+        assert.equal(/Jede Lage zählt/.test(text), semis >= 12, text);
+        assert.equal(/[↗↘]/.test(task.taskMain), semis > 0, `${semis}: ${task.taskMain}`);
+        seen.add(semis);
+      }
+    }
+    assert.ok([0, 12, 13, 14].every(semis => seen.has(semis)), [...seen].join(" "));
+  });
+
   t.test("evaluateSungSequence: strikte Oktave per cfg vs. Oktav-Toleranz & Tonwiederholungen", { tier: "fast" }, () => {
     const seqCfg = getLex("SING_SEQUENCE_CONFIG");
     const targets = [60, 64, 67];

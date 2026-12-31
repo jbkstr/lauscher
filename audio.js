@@ -784,6 +784,7 @@ class AudioEngine {
       getSoundProfile: samplerOpts.getSoundProfile,
       velocityLayerStore: samplerOpts.velocityLayerStore || null,
       sampleRootOffset: samplerOpts.sampleRootOffset,
+      sampleCents: samplerOpts.sampleCents,
       onVoiceStart: (v) => this.registerVoice(v),
       onVoiceEnd: (v) => this.unregisterVoice(v)
     });
@@ -823,6 +824,7 @@ class AudioEngine {
           noteJitterMs: cfg.noteJitterMs,
           chordRollMode: cfg.chordRollMode,
           sampleRootOffset: cfg.sampleRootOffset,
+          sampleCents: cfg.sampleCents,
           maxPolyphony: cfg.maxPolyphony,
           getSoundProfile: pianoProfGetter,
           velocityLayerStore
@@ -881,6 +883,7 @@ class AudioEngine {
           noteJitterMs: cfg.noteJitterMs,
           chordRollMode: cfg.chordRollMode,
           sampleRootOffset: cfg.sampleRootOffset,
+          sampleCents: cfg.sampleCents,
           maxPolyphony: cfg.maxPolyphony,
           getSoundProfile: pianoProfGetter,
           velocityLayerStore,
@@ -1842,7 +1845,7 @@ class AudioEngine {
     const phrasing = planStepPhrasing(_mode, durationSec, timingOpts);
     const at = Math.max(now + 0.018, safeRequested + (phrasing?.delay || 0));
     const velScale = Number.isFinite(timingOpts?.velocity) ? Math.max(0.08, Math.min(1, timingOpts.velocity)) : 1;
-    const minDur = timingOpts ? 0.14 : 0.2;
+    const minDur = timingOpts?.staccato === true ? 0.06 : timingOpts ? 0.14 : 0.2;
     const dur = Math.max(minDur, durationSec * (phrasing?.gate ?? 1));
     const hasNotes = Array.isArray(notes) && notes.length > 0;
     const exactVoices = timingOpts?.exactVoices === true;

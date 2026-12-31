@@ -176,9 +176,10 @@ module.exports = (t) => {
     assert.equal(notes("Ab", "m6"), "As3 · Ces4 · Es4 · F4");
     assert.equal(notes("Db", "6"), "Des4 · F4 · As4 · B4");
     assert.equal(notes("Ab", "min"), "As3 · Ces4 · Es4");
-    assert.equal(notes("C", "dim7"), "C4 · Es4 · Ges4 · Heses4");
+    assert.equal(notes("C", "dim7"), "C4 · Es4 · Ges4 · Heses4\u00a0(A)", "Doppelvorzeichen mit der Taste dazu");
+    assert.equal(notes("Eb", "dim"), "Es4 · Ges4 · Heses4\u00a0(A)", "der Grundton bleibt, sonst verriete er den Akkord");
     assert.equal(notes("E", "aug"), "E4 · Gis4 · His4");
-    assert.equal(notes("B", "aug"), "H3 · Dis4 · Fisis4");
+    assert.equal(notes("B", "aug"), "H3 · Dis4 · Fisis4\u00a0(G)");
     assert.equal(notes("C", "maj", 5), "C4 · E4 · G4 · C5", "Stufe 5: Grundton oben verdoppelt");
     // Schrägstrich-Titel mit buchstabengenauem Bass
     assert.equal(sb.formatInversionChordTitle(56, "Ab", "min", 59, 1), "Asm/Ces");
@@ -186,7 +187,7 @@ module.exports = (t) => {
     assert.equal(sb.formatInversionChordTitle(60, "C", "m7b5", 70, 3), "Cø7/B");
     state.profile.notation = "intl";
     assert.equal(notes("Ab", "m6"), "Ab3 · Cb4 · Eb4 · F4");
-    assert.equal(notes("C", "dim7"), "C4 · Eb4 · Gb4 · Bbb4");
+    assert.equal(notes("C", "dim7"), "C4 · Eb4 · Gb4 · Bbb4\u00a0(A)");
     assert.equal(sb.formatInversionChordTitle(56, "Ab", "min", 59, 1), "Abm/Cb");
     // Oktavzahl folgt dem Stammbuchstaben (His3 = C4)
     assert.equal(sb.spellMidiOnLetter(60, 6, true), "B#3");

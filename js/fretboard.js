@@ -115,7 +115,7 @@ const _fb = {
   labelMode: "notes",   // "notes" | "intervals" | "fingers"
   // Akkord-Modus
   chordRoot: 0,         // C
-  chordRootLetter: null, // Stammbuchstabe aus „Akkord finden“ (Des statt Cis), sonst wie auf dem Grundton-Knopf
+  chordRootLetter: null, // Stammbuchstabe aus „Akkord finden“ (Des statt Cis), sonst nach getFreeplayRootLetter
   chordQuality: "maj",
   chordBass: "root",    // "root" | 0..11
   voicings: [],
@@ -310,15 +310,16 @@ function getFretboardScaleDef(id) {
   return FB_SCALES.find(s => s.id === id) || FB_SCALES[0];
 }
 
-/** Schreibweise im Akkord-Reiter: Der gewählte Grundton behält seinen Namen, notfalls mit Doppelvorzeichen (Cis+ mit Gisis). */
+/** Schreibweise im Akkord-Reiter: Der gewählte Grundton behält seinen Namen, solange kein Doppelvorzeichen entsteht. */
 function getFretboardChordLetters(q = getFretboardQualityDef(_fb.chordQuality)) {
-  const rootLetter = _fb.chordRootLetter ?? FREEPLAY_ROOT_LETTERS[_fb.chordRoot];
   const roles = q.intervals.map(offset => getFreeplayDegreeRole(offset, q.id));
+  const rootLetter = getFreeplayRootLetter(_fb.chordRoot, q.intervals, roles, _fb.chordRootLetter);
   return getFreeplayNoteLetters(_fb.chordRoot, rootLetter, q.intervals, roles, getFretboardActiveBassPc());
 }
 
 function getFretboardScaleLetters(scale = getFretboardScaleDef(_fb.scaleId)) {
-  return getFreeplayNoteLetters(_fb.scaleRoot, FREEPLAY_ROOT_LETTERS[_fb.scaleRoot], scale.intervals, scale.degrees);
+  const rootLetter = getFreeplayRootLetter(_fb.scaleRoot, scale.intervals, scale.degrees);
+  return getFreeplayNoteLetters(_fb.scaleRoot, rootLetter, scale.intervals, scale.degrees);
 }
 
 function getFretboardActiveBassPc() {
@@ -982,17 +983,17 @@ function renderFretboardTuningDropdowns() {
 }
 
 function renderFretboardRootGrids() {
-  const buildRootButtons = (activePc, attr, activeLetter = null) => {
+  const buildRootButtons = (activePc, attr, letters) => {
     const pcs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
     return pcs.map(pc => {
-      const label = formatFreeplayNote(pc, pc === activePc && activeLetter !== null ? { [pc]: activeLetter } : FREEPLAY_ROOT_LETTERS);
+      const label = formatFreeplayNote(pc, pc === activePc ? letters : FREEPLAY_ROOT_LETTERS);
       return `<button type="button" class="fb-root-btn${pc === activePc ? " active" : ""}" aria-pressed="${pc === activePc}" ${attr}="${pc}">${escapeHtml(label)}</button>`;
     }).join("");
   };
 
   const chordRootHost = document.getElementById("fbChordRootGrid");
   if (chordRootHost) {
-    chordRootHost.innerHTML = buildRootButtons(_fb.chordRoot, "data-fb-chord-root", _fb.chordRootLetter);
+    chordRootHost.innerHTML = buildRootButtons(_fb.chordRoot, "data-fb-chord-root", getFretboardChordLetters());
     chordRootHost.querySelectorAll("[data-fb-chord-root]").forEach(btn => {
       btn.addEventListener("click", () => {
         const pc = Number(btn.dataset.fbChordRoot);
@@ -1008,7 +1009,7 @@ function renderFretboardRootGrids() {
 
   const scaleRootHost = document.getElementById("fbScaleRootGrid");
   if (scaleRootHost) {
-    scaleRootHost.innerHTML = buildRootButtons(_fb.scaleRoot, "data-fb-scale-root");
+    scaleRootHost.innerHTML = buildRootButtons(_fb.scaleRoot, "data-fb-scale-root", getFretboardScaleLetters());
     scaleRootHost.querySelectorAll("[data-fb-scale-root]").forEach(btn => {
       btn.addEventListener("click", () => {
         _fb.scaleRoot = Number(btn.dataset.fbScaleRoot);

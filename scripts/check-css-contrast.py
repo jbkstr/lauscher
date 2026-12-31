@@ -324,6 +324,13 @@ class Node:
 
 
 def split_top_level(text, sep=","):
+    if "(" not in text and "[" not in text and '"' not in text and "'" not in text:
+        if sep == " ":
+            return text.split()
+        if sep not in text:
+            s = text.strip()
+            return [s] if s else []
+        return [p.strip() for p in text.split(sep) if p.strip()]
     out, buf, depth, quote = [], [], 0, None
     i = 0
     while i < len(text):
@@ -758,6 +765,17 @@ def base_state_key(key):
     return k
 
 
+_WS_COLLAPSE_RE = re.compile(r"\s+")
+_PSEUDO_SPLIT_RE = re.compile(r"::?(?:before|after|placeholder|first-line|first-letter|selection)\b")
+_PSEUDO_TAIL_RE = re.compile(r"::?(before|after|placeholder|first-line|first-letter|selection)\b.*$")
+_VAR_FULL_RE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,\s*([\s\S]*))?\)")
+_COLOR_MIX_FULL_RE = re.compile(r"color-mix\(\s*in\s+([\w-]+)\s*,\s*([\s\S]*)\)", re.I)
+_PCT_RIGHT_RE = re.compile(r"([\s\S]*?)\s+([\d.]+)%")
+_PCT_LEFT_RE = re.compile(r"([\d.]+)%\s+([\s\S]*)")
+_GRADIENT_FIND_RE = re.compile(r"((?:repeating-)?(?:linear|radial|conic)-gradient)\(", re.I)
+
+
+@functools.lru_cache(maxsize=None)
 def state_spans(key):
     """Textbereiche der Zustands-Bedingungen im Selektor: Pseudoklassen, ARIA-/open-Attribute, Zustandsklassen
     und ganze :not()-Klammern (ohne sie passt der Selektor erst recht)."""
@@ -769,7 +787,11 @@ def state_spans(key):
             break
         depth, i = 1, start + 5
         while i < len(key) and depth:
-            depth += {"(": 1, ")": -1}.get(key[i], 0)
+            ch = key[i]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
             i += 1
         spans.append((start, i))
         pos = i
@@ -777,14 +799,19 @@ def state_spans(key):
         for m in regex.finditer(key):
             if not any(a <= m.start() < b for a, b in spans):
                 spans.append(m.span())
-    return sorted(spans)
+    spans.sort()
+    return tuple(spans)
 
 
+@functools.lru_cache(maxsize=None)
 def sub_state_keys(key, limit=6):
     """Alle Selektoren, die ein Element in diesem Zustand ebenfalls treffen: derselbe Selektor mit jeder Teilmenge
     der Zustände (.a.is-target:hover → .a, .a.is-target, .a:hover, .a.is-target:hover)."""
     spans = state_spans(key)[:limit]
+    if not spans:
+        return (key,) if key else ()
     keys = []
+    seen = set()
     for mask in range(1 << len(spans)):
         out, last = [], 0
         for i, (a, b) in enumerate(spans):
@@ -792,10 +819,11 @@ def sub_state_keys(key, limit=6):
                 out.append(key[last:a])
                 last = b
         out.append(key[last:])
-        k = re.sub(r"\s+", " ", "".join(out)).strip()
-        if k and k not in keys:
+        k = _WS_COLLAPSE_RE.sub(" ", "".join(out)).strip()
+        if k and k not in seen:
+            seen.add(k)
             keys.append(k)
-    return keys
+    return tuple(keys)
 
 
 def split_compounds(key):
@@ -819,11 +847,58 @@ def split_compounds(key):
     return parts
 
 
+@functools.lru_cache(maxsize=None)
 def subject_of(key):
     """Letztes Compound ohne Pseudo-Element (das Element, das die Regel gestaltet)."""
     parts = split_compounds(key)
     last = parts[-1][1] if parts else ""
-    return re.split(r"::?(?:before|after|placeholder|first-line|first-letter|selection)\b", last)[0]
+    return _PSEUDO_SPLIT_RE.split(last)[0]
+
+
+@functools.lru_cache(maxsize=None)
+def selector_ancestors(key):
+    """Vorfahren laut Selektor-Kette (längste zuerst); Pseudo-Element → erzeugendes Element."""
+    out = []
+    k = key
+    pm = _PSEUDO_TAIL_RE.search(k)
+    if pm:
+        k = k[:pm.start()].strip()
+        if k:
+            out.append(k)
+    # Top-Level in Compounds zerlegen
+    parts, buf, depth = [], "", 0
+    i = 0
+    while i < len(k):
+        ch = k[i]
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if depth == 0 and (ch in " >+~"):
+            j = i
+            comb = ""
+            while j < len(k) and k[j] in " >+~":
+                if k[j] != " ":
+                    comb = k[j]
+                j += 1
+            parts.append((buf, comb or " "))
+            buf = ""
+            i = j
+            continue
+        buf += ch
+        i += 1
+    parts.append((buf, None))
+    for n in range(len(parts) - 1, 0, -1):
+        comb = parts[n - 1][1]
+        if comb in ("+", "~"):
+            break   # Geschwister, kein Vorfahr
+        prefix = ""
+        for idx in range(n):
+            prefix += parts[idx][0] + ("" if idx == n - 1 else (" " if parts[idx][1] == " " else " %s " % parts[idx][1]))
+        prefix = prefix.strip()
+        if prefix and prefix not in out:
+            out.append(prefix)
+    return tuple(out)
 
 
 def has_class(compound, name):
@@ -1151,6 +1226,8 @@ class Variant:
         self.theme = theme
         self.appearance = appearance
         self.tokens = {}
+        self._resolve_cache = {}
+        self._expand_cache = {}
 
     @property
     def label(self):
@@ -1182,6 +1259,7 @@ class Model:
         self.local_props = defaultdict(list)   # Custom Properties außerhalb von :root: prop → [(value, key, line)]
         self.groups = OrderedDict()             # (context, key) → [entry]
         self._index, self._matches = None, {}
+        self._eff_cache = {}
         self._collect()
         for v in self.variants:
             v.tokens = self._cascade_tokens(v)
@@ -1228,6 +1306,23 @@ class Model:
         """→ [(Color, note)] oder Unresolved."""
         if depth > 30:
             raise Unresolved("Verschachtelung zu tief: %s" % value)
+        use_cache = not local and current is None and depth == 0
+        if use_cache:
+            cached = variant._resolve_cache.get(value)
+            if cached is not None:
+                if cached[0]:
+                    return cached[1]
+                raise Unresolved(cached[1])
+            try:
+                res = self._resolve_uncached(value, variant, local, current, depth)
+            except Unresolved as exc:
+                variant._resolve_cache[value] = (False, str(exc))
+                raise
+            variant._resolve_cache[value] = (True, res)
+            return res
+        return self._resolve_uncached(value, variant, local, current, depth)
+
+    def _resolve_uncached(self, value, variant, local, current, depth):
         v = value.strip()
         if not v:
             raise Unresolved("leer")
@@ -1238,7 +1333,7 @@ class Model:
             raise Unresolved("currentColor ohne bekannte Schriftfarbe")
         if low in ("inherit", "initial", "unset", "revert", "revert-layer", "none", "auto"):
             raise Unresolved("Schlüsselwort %s" % v)
-        m = re.fullmatch(r"var\(\s*(--[\w-]+)\s*(?:,\s*([\s\S]*))?\)", v)
+        m = _VAR_FULL_RE.fullmatch(v)
         if m:
             name, fallback = m.group(1), m.group(2)
             if local and name in local:
@@ -1259,7 +1354,7 @@ class Model:
             if fallback is not None and fallback.strip():
                 return self.resolve(fallback, variant, local, current, depth + 1)
             raise Unresolved("unbekannte Variable %s" % name)
-        m = re.fullmatch(r"color-mix\(\s*in\s+([\w-]+)\s*,\s*([\s\S]*)\)", v, re.I)
+        m = _COLOR_MIX_FULL_RE.fullmatch(v)
         if m:
             space = m.group(1).lower()
             if space != "srgb":
@@ -1269,13 +1364,14 @@ class Model:
                 raise Unresolved("color-mix mit %d Argumenten" % len(parts))
 
             def split_pct(s):
-                mm = re.fullmatch(r"([\s\S]*?)\s+([\d.]+)%", s.strip())
+                s = s.strip()
+                mm = _PCT_RIGHT_RE.fullmatch(s)
                 if mm:
                     return mm.group(1), float(mm.group(2)) / 100.0
-                mm = re.fullmatch(r"([\d.]+)%\s+([\s\S]*)", s.strip())
+                mm = _PCT_LEFT_RE.fullmatch(s)
                 if mm:
                     return mm.group(2), float(mm.group(1)) / 100.0
-                return s.strip(), None
+                return s, None
             a_str, pa = split_pct(parts[0])
             b_str, pb = split_pct(parts[1])
             ca = self.resolve(a_str, variant, local, current, depth + 1)
@@ -1302,6 +1398,11 @@ class Model:
         """Ersetzt var(--x, fb) textuell durch den Token-Wert (für Kurzschreibweisen wie box-shadow/background)."""
         if depth > 20 or "var(" not in value:
             return value
+        use_cache = not local and depth == 0
+        if use_cache:
+            hit = variant._expand_cache.get(value)
+            if hit is not None:
+                return hit
         out, i = [], 0
         while True:
             j = value.find("var(", i)
@@ -1335,7 +1436,10 @@ class Model:
                 continue
             out.append(self.expand(rep, variant, local, depth + 1))
             i = k
-        return "".join(out)
+        res = "".join(out)
+        if use_cache:
+            variant._expand_cache[value] = res
+        return res
 
     def token(self, name, variant):
         return self.resolve("var(%s)" % name, variant)
@@ -1422,6 +1526,10 @@ class Model:
         entries = self.groups.get((context, key))
         if not entries:
             return None
+        ckey = (context, key, variant.id)
+        cached = self._eff_cache.get(ckey)
+        if cached is not None:
+            return cached
         best = {}
         for e in entries:
             info = e["info"]
@@ -1437,6 +1545,7 @@ class Model:
                 if cur is None or rank >= cur["rank"]:
                     best[slot] = {"rank": rank, "prop": prop, "value": value, "line": line, "local": locals_,
                                   "sel": info.raw}
+        self._eff_cache[ckey] = best
         return best
 
 
@@ -1447,17 +1556,18 @@ class Model:
 GRADIENT_RE = re.compile(r"(?:repeating-)?(?:linear|radial|conic)-gradient\(", re.I)
 
 
+@functools.lru_cache(maxsize=None)
 def extract_bg_values(value):
-    """Farb-Ausdrücke aus background/background-color. → (liste, art) art ∈ color|gradient|image|none."""
+    """Farb-Ausdrücke aus background/background-color. → (tupel, art) art ∈ color|gradient|image|none."""
     v = value.strip()
     low = v.lower()
     if low in ("none", "transparent", "inherit", "initial", "unset", "revert"):
-        return [], "none"
+        return (), "none"
     layers = split_top_level(v, ",")
     last = layers[-1] if layers else v
     found = []
     if GRADIENT_RE.search(v):
-        for m in re.finditer(r"((?:repeating-)?(?:linear|radial|conic)-gradient)\(", v, re.I):
+        for m in _GRADIENT_FIND_RE.finditer(v):
             start = m.end()
             depth, j = 1, start
             while j < len(v) and depth:
@@ -1474,15 +1584,15 @@ def extract_bg_values(value):
         for tok in split_top_level(last, " "):
             if _looks_like_color(tok) and not GRADIENT_RE.search(tok):
                 found.append(tok)
-        return found, "gradient"
+        return tuple(found), "gradient"
     for tok in split_top_level(last, " "):
         if _looks_like_color(tok):
             found.append(tok)
     if found:
-        return found[-1:], "color"
+        return (found[-1],), "color"
     if "url(" in low or "image-set(" in low:
-        return [], "image"
-    return [], "none"
+        return (), "image"
+    return (), "none"
 
 
 def _looks_like_color(tok):
@@ -1553,6 +1663,9 @@ class Checker:
         self.exempt = 0
         self.used_exceptions = set()
         self.stale_exceptions = []
+        self._bases_cache = {}
+        self._sub_state_groups = {}
+        self._anc_groups_cache = {}
 
     def _listed(self, key, selectors):
         """Trifft ein Eintrag der Ausnahmelisten das gestaltete Element? Dann als benutzt merken.
@@ -1599,6 +1712,9 @@ class Checker:
         """Mögliche Untergründe für halbtransparente Flächen: bekannter Vorfahr, sonst Seitengrund UND Karte."""
         if anc_bg:
             return anc_bg
+        cached = self._bases_cache.get(variant.id)
+        if cached is not None:
+            return cached
         out = []
         for name, label in (("--bg-base", "Seitengrund"), ("--surface-card", "Karte")):
             try:
@@ -1608,7 +1724,9 @@ class Checker:
                 out.append((c, label))
             except Unresolved:
                 pass
-        return out or [(Color(255, 255, 255), "Weiß")]
+        res = out or [(Color(255, 255, 255), "Weiß")]
+        self._bases_cache[variant.id] = res
+        return res
 
     def _worst(self, fgs, bgs, variant, opacity=1.0, anc_bg=None):
         """Schlechtestes (und bestes) Verhältnis über alle Kandidaten. → (ratio, fg_hex, bg_hex, note, best)"""
@@ -1630,104 +1748,94 @@ class Checker:
 
     INHERITED_SLOTS = ("color", "bg", "font-size", "font-weight", "opacity", "content", "clip", "fill")
 
+    def _sub_state_targets(self, context, key):
+        ckey = (context, key)
+        cached = self._sub_state_groups.get(ckey)
+        if cached is not None:
+            return cached
+        groups = self.m.groups
+        contexts = (context, "") if context else ("",)
+        targets = tuple(
+            (ctx, other)
+            for other in sub_state_keys(key)
+            for ctx in contexts
+            if not (other == key and ctx == context) and (ctx, other) in groups
+        )
+        self._sub_state_groups[ckey] = targets
+        return targets
+
     def _eff_with_base(self, context, key, v):
         """Effektive Werte eines Selektors. Ein Zustand (:hover, .active …) trifft auch alle Regeln seiner
         Teilzustände und des Grundzustands; je Eigenschaft gewinnt die Deklaration mit dem höchsten Rang
         (!important, Spezifität, Reihenfolge) wie in der Kaskade."""
         m = self.m
-        eff = m.effective(context, key, v)
+        base_eff = m.effective(context, key, v)
+        eff = base_eff
         derived = []
-        contexts = (context, "") if context else ("",)
-        for other in sub_state_keys(key):
-            for ctx in contexts:
-                if other == key and ctx == context:
-                    continue
-                inherited = m.effective(ctx, other, v)
-                if not inherited:
-                    continue
-                if eff is None:
-                    eff = {}
-                for slot in self.INHERITED_SLOTS:
-                    if slot in inherited and (slot not in eff or inherited[slot]["rank"] > eff[slot]["rank"]):
-                        eff[slot] = inherited[slot]
-                        if slot not in derived:
-                            derived.append(slot)
+        for ctx, other in self._sub_state_targets(context, key):
+            inherited = m.effective(ctx, other, v)
+            if not inherited:
+                continue
+            for slot in self.INHERITED_SLOTS:
+                if slot in inherited and (eff is None or slot not in eff or inherited[slot]["rank"] > eff[slot]["rank"]):
+                    if eff is None:
+                        eff = {}
+                    elif eff is base_eff:
+                        eff = dict(eff)
+                    eff[slot] = inherited[slot]
+                    if slot not in derived:
+                        derived.append(slot)
         return eff, derived
 
     def _ancestors(self, key):
         """Vorfahren laut Selektor-Kette (längste zuerst); Pseudo-Element → erzeugendes Element."""
-        out = []
-        k = key
-        pm = re.search(r"::?(before|after|placeholder|first-line|first-letter|selection)\b.*$", k)
-        if pm:
-            k = k[:pm.start()].strip()
-            if k:
-                out.append(k)
-        # Top-Level in Compounds zerlegen
-        parts, buf, depth = [], "", 0
-        i = 0
-        while i < len(k):
-            ch = k[i]
-            if ch in "([":
-                depth += 1
-            elif ch in ")]":
-                depth -= 1
-            if depth == 0 and (ch in " >+~"):
-                j = i
-                comb = ""
-                while j < len(k) and k[j] in " >+~":
-                    if k[j] != " ":
-                        comb = k[j]
-                    j += 1
-                parts.append((buf, comb or " "))
-                buf = ""
-                i = j
-                continue
-            buf += ch
-            i += 1
-        parts.append((buf, None))
-        for n in range(len(parts) - 1, 0, -1):
-            comb = parts[n - 1][1]
-            if comb in ("+", "~"):
-                break   # Geschwister, kein Vorfahr
-            prefix = ""
-            for idx in range(n):
-                prefix += parts[idx][0] + ("" if idx == n - 1 else (" " if parts[idx][1] == " " else " %s " % parts[idx][1]))
-            prefix = prefix.strip()
-            if prefix and prefix not in out:
-                out.append(prefix)
-        return out
+        return selector_ancestors(key)
+
+    def _ancestor_targets(self, context, key):
+        ckey = (context, key)
+        cached = self._anc_groups_cache.get(ckey)
+        if cached is not None:
+            return cached
+        groups = self.m.groups
+        contexts = (context, "") if context else ("",)
+        targets = []
+        for anc in selector_ancestors(key):
+            for ctx in contexts:
+                if (ctx, anc) in groups or self._sub_state_targets(ctx, anc):
+                    targets.append((ctx, anc))
+        res = tuple(targets)
+        self._anc_groups_cache[ckey] = res
+        return res
 
     def _ancestor_context(self, context, key, v):
         """→ dict(bg=[(Color, note)], bg_where, color=[(Color, note)], color_where) aus der Selektor-Kette."""
         res = {}
-        for anc in self._ancestors(key):
-            for ctx in ([context, ""] if context else [""]):
-                eff, _ = self._eff_with_base(ctx, anc, v)
-                if not eff:
-                    continue
-                if "color" not in res and "color" in eff:
+        for ctx, anc in self._ancestor_targets(context, key):
+            eff, _ = self._eff_with_base(ctx, anc, v)
+            if not eff:
+                continue
+            if "color" not in res and "color" in eff:
+                try:
+                    res["color"] = self.m.resolve(eff["color"]["value"], v, eff["color"]["local"])
+                    res["color_where"] = "%s (%s)" % (anc[:60], eff["color"]["line"])
+                except Unresolved:
+                    pass
+            if "bg" not in res and "bg" in eff:
+                vals, kind = extract_bg_values(self.m.expand(eff["bg"]["value"], v, eff["bg"]["local"]))
+                if kind in ("color", "gradient") and vals:
+                    cands = []
                     try:
-                        res["color"] = self.m.resolve(eff["color"]["value"], v, eff["color"]["local"])
-                        res["color_where"] = "%s (%s)" % (anc[:60], eff["color"]["line"])
+                        for bv in vals:
+                            cands.extend(self.m.resolve(bv, v, eff["bg"]["local"], current=res.get("color")))
                     except Unresolved:
-                        pass
-                if "bg" not in res and "bg" in eff:
-                    vals, kind = extract_bg_values(self.m.expand(eff["bg"]["value"], v, eff["bg"]["local"]))
-                    if kind in ("color", "gradient") and vals:
                         cands = []
-                        try:
-                            for bv in vals:
-                                cands.extend(self.m.resolve(bv, v, eff["bg"]["local"], current=res.get("color")))
-                        except Unresolved:
-                            cands = []
-                        cands = [(c if c.opaque() else composite(c, self._bases(v)[0][0]), "Fläche von %s" % anc[:50])
-                                 for c, n in cands if c.a > 0.05]
-                        if cands:
-                            res["bg"] = cands
-                            res["bg_where"] = "%s (%s)" % (anc[:60], eff["bg"]["line"])
-                if "bg" in res and "color" in res:
-                    return res
+                    cands = [(c if c.opaque() else composite(c, self._bases(v)[0][0]), "Fläche von %s" % anc[:50])
+                             for c, n in cands if c.a > 0.05]
+                    if cands:
+                        res["bg"] = cands
+                        res["bg_where"] = "%s (%s)" % (anc[:60], eff["bg"]["line"])
+            if "bg" in res and "color" in res:
+                return res
         return res
 
     # ── 1. Token-Prüfungen ──
@@ -1786,10 +1894,10 @@ class Checker:
             disabled = is_disabled(key)
             pseudo = bool(PSEUDO_EL_RE.search(key))
             for v in m.variants:
+                if not any(e["info"].applies(v.theme, v.appearance) for e in entries):
+                    continue
                 eff, derived = self._eff_with_base(context, key, v)
                 if not eff or ("color" not in eff and "bg" not in eff):
-                    continue
-                if not any(e["info"].applies(v.theme, v.appearance) for e in entries):
                     continue
                 op = self._opacity(eff)
                 if op <= 0.01:
@@ -2604,19 +2712,24 @@ def main():
 
 
 def summarize(checker, model, hard):
+    counts = defaultdict(lambda: [0, 0])
+    for r in checker.results:
+        c = counts[(r["variant"], r["category"])]
+        c[0] += 1
+        if not r["pass"]:
+            c[1] += 1
     summ = OrderedDict()
     for v in model.variants:
         row = OrderedDict()
         for cat in ALL_CATEGORIES:
-            rs = [r for r in checker.results if r["category"] == cat and r["variant"] == v.label]
-            if rs:
-                row[cat] = {"checked": len(rs), "failed": sum(1 for r in rs if not r["pass"])}
+            c = counts.get((v.label, cat))
+            if c:
+                row[cat] = {"checked": c[0], "failed": c[1]}
         summ[v.label] = row
     for cat in ALL_CATEGORIES:
-        glob = [r for r in checker.results if r["variant"] == "alle" and r["category"] == cat]
-        if glob:
-            summ.setdefault("alle", OrderedDict())[cat] = {"checked": len(glob),
-                                                           "failed": sum(1 for r in glob if not r["pass"])}
+        c = counts.get(("alle", cat))
+        if c:
+            summ.setdefault("alle", OrderedDict())[cat] = {"checked": c[0], "failed": c[1]}
     return summ
 
 

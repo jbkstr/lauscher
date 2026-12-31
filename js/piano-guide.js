@@ -48,7 +48,7 @@ function getPianoGuideState() {
     state.pianoGuideState = {
       tab: "chords",       // "chords" | "reverse" | "scales"
       rootPc: 0,           // 0..11
-      rootLetter: null,    // Stammbuchstabe aus „Akkord finden“ (Des statt Cis), sonst wie auf dem Grundton-Knopf
+      rootLetter: null,    // Stammbuchstabe aus „Akkord finden“ (Des statt Cis), sonst nach getFreeplayRootLetter
       qualityId: "maj",    // ID aus FB_CHORD_QUALITIES
       inversion: 0,        // 0..3
       compare: null,       // { before, now }: Akkordtypen des letzten Wechsels zwischen Dur und Moll
@@ -218,7 +218,8 @@ function computePianoChordVoicing(rootPc, qualityId, inversionIdx = 0, rootLette
   }
 
   // Jeder Ton liegt auf dem Stammton seiner Stufe (♭7 über C = B, nie Ais). Schreibweise wie Griffbrett & Freies Spiel
-  const letters = getFreeplayNoteLetters(safeRoot, rootLetter ?? FREEPLAY_ROOT_LETTERS[safeRoot], ordered, ordered.map(off => getPianoIntervalLabel(off, q)));
+  const roles = ordered.map(off => getPianoIntervalLabel(off, q));
+  const letters = getFreeplayNoteLetters(safeRoot, getFreeplayRootLetter(safeRoot, ordered, roles, rootLetter), ordered, roles);
   const baseSymbol = `${formatFreeplayNote(safeRoot, letters)}${q.suffix || ""}`;
   const bassPc = ((notes[0].midi % 12) + 12) % 12;
   const bassLabel = formatFreeplayNote(bassPc, letters);
@@ -255,7 +256,7 @@ function computePianoChordVoicing(rootPc, qualityId, inversionIdx = 0, rootLette
 function computePianoScaleNotes(rootPc, scaleId, rootLetter = null) {
   const safeRoot = ((rootPc % 12) + 12) % 12;
   const scale = pgGetScaleDef(scaleId);
-  const letters = getFreeplayNoteLetters(safeRoot, rootLetter ?? FREEPLAY_ROOT_LETTERS[safeRoot], scale.intervals, scale.degrees);
+  const letters = getFreeplayNoteLetters(safeRoot, getFreeplayRootLetter(safeRoot, scale.intervals, scale.degrees, rootLetter), scale.intervals, scale.degrees);
   const baseMidi = PG_MIN_MIDI + safeRoot;
   const runMidis = [...scale.intervals, 12].map(off => baseMidi + off);
 
@@ -573,12 +574,12 @@ function centerPianoGuideKeyboardOnMidis(midis) {
   scroller.scrollTo({ left: Math.max(0, target), behavior: getScrollBehavior() });
 }
 
-function renderPianoGuideRootGrid(hostId, activePc, activeLetter = null) {
+function renderPianoGuideRootGrid(hostId, activePc, letters) {
   const host = document.getElementById(hostId);
   if (!host) return;
   host.innerHTML = Array.from({ length: 12 }, (_, pc) => {
     const active = pc === activePc;
-    const label = formatFreeplayNote(pc, active && activeLetter !== null ? { [pc]: activeLetter } : FREEPLAY_ROOT_LETTERS);
+    const label = formatFreeplayNote(pc, active ? letters : FREEPLAY_ROOT_LETTERS);
     return `<button type="button" class="fb-root-btn${active ? " active" : ""}" aria-pressed="${active}" data-pg-root="${pc}">${escapeHtml(isolateKeyNameNote(label))}</button>`;
   }).join("");
 }
@@ -855,11 +856,11 @@ function renderPianoGuideView(options = {}) {
 
   let focusMidis;
   if (pg.tab === "chords") {
-    renderPianoGuideRootGrid("pgChordRootGrid", pg.rootPc, pg.rootLetter);
+    renderPianoGuideRootGrid("pgChordRootGrid", pg.rootPc, computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion, pg.rootLetter).letters);
     renderPianoGuideQualityGrid(pg);
     focusMidis = renderPianoGuideChordsTab(pg);
   } else if (pg.tab === "scales") {
-    renderPianoGuideRootGrid("pgScaleRootGrid", pg.rootPc, pg.rootLetter);
+    renderPianoGuideRootGrid("pgScaleRootGrid", pg.rootPc, computePianoScaleNotes(pg.rootPc, pg.scaleId, pg.rootLetter).letters);
     renderPianoGuideScaleGrid(pg);
     focusMidis = renderPianoGuideScalesTab(pg);
   } else {

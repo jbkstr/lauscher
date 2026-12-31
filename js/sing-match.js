@@ -111,12 +111,12 @@ function getSingIntervalLevelLabel(lvl) {
     1: tr("Einsteiger", "Beginner"),
     2: tr("Dur 1–4", "Major 1–4"),
     3: tr("Dur 5–8", "Major 5–8"),
-    4: tr("Dur-Tonleiter", "Major Scale"),
+    4: tr("Alle Dur-Intervalle", "All Major Intervals"),
     5: tr("Alle Intervalle", "All Intervals"),
     6: `${tr("Moll", "Minor")} • ${tr("Einsteiger", "Beginner")}`,
     7: tr("Moll 1–4", "Minor 1–4"),
     8: tr("Moll 5–8", "Minor 5–8"),
-    9: tr("Moll-Tonleiter", "Minor Scale")
+    9: tr("Alle Moll-Intervalle", "All Minor Intervals")
   };
   return names[lvl] || names[1];
 }
@@ -790,6 +790,17 @@ function beginSingMatchSettle(token) {
   }, SING_MATCH_CONFIG.settleMaxMs);
 }
 
+/**
+ * Gewertet wird ohne Oktavlage. Bei Oktave und None zählt deshalb auch der nahe Ton, das sagt die Aufgabe offen dazu.
+ * Das Intervall selbst steht schon auf der Karte und in der Frage. So passt der Hinweis auch in eine Zeile.
+ */
+function getSingIntervalInstruction(task) {
+  const semis = Math.abs((task?.targetMidi ?? 0) - (task?.refMidi ?? 0));
+  if (semis === 12) return tr("Jede Lage zählt, auch der Ausgangston.", "Any register counts, even the starting note.");
+  if (semis > 12) return tr("Jede Lage zählt, auch die Sekunde.", "Any register counts, even the second.");
+  return tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the starting note.", { target: task?.taskLabel || "" });
+}
+
 function beginSingMatchListen(token) {
   if (token !== _singMatch.token) return;
   if (_singMatch.settleTimer) clearTimeout(_singMatch.settleTimer);
@@ -811,7 +822,7 @@ function beginSingMatchListen(token) {
       ? tf("Sing alle {n} Töne der Reihe nach nach.", "Sing all {n} notes back in order.", { n: ex.singTask.targetMidis.length })
       : (ex?.singTask?.kind === "degree"
           ? tf("Sing {target} – auf der Silbe oder auf „la“.", "Sing {target} — on the syllable or on “la”.", { target: ex.singTask.taskMain })
-          : tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the starting note.", { target: ex?.singTask?.taskLabel || "" }))
+          : getSingIntervalInstruction(ex?.singTask))
   );
   renderSingMatchPad();
 }

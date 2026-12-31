@@ -3374,9 +3374,10 @@ function playKnowledgeHarmonicCustomDemo(type) {
       audioEngine.playStep(["C5"], 1.2, "C3", "cadence");
     }, 750);
   } else if (type === "tritone-collapse") {
-    audioEngine.playStep(["F4", "B4"], 0.95, "G2", "cadence");
+    // H unter F: Nur die verminderte Quinte löst sich nach innen auf, die übermäßige Quarte F–H ginge auseinander.
+    audioEngine.playStep(["B3", "F4"], 0.95, "G2", "cadence");
     audioEngine.registerTimer(() => {
-      audioEngine.playStep(["E4", "C5"], 1.3, "C3", "cadence");
+      audioEngine.playStep(["C4", "E4"], 1.3, "C3", "cadence");
     }, 1000);
   } else if (type === "plagal-major") {
     const seq = [

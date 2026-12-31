@@ -202,13 +202,21 @@ def find_node():
     sys.exit("Fehler: 'node' wurde nicht gefunden.")
 
 
+_SUITE_CATALOG_CACHE = {}
+
+
 def load_suite_catalog():
+    cached = _SUITE_CATALOG_CACHE.get(ROOT)
+    if cached is not None:
+        return cached
     node = find_node()
     res = subprocess.run([node, os.path.join(ROOT, "scripts", "run-tests.js"), "--list", "--json"],
                          cwd=ROOT, capture_output=True, text=True, check=False)
     if res.returncode != 0:
         sys.exit(f"Fehler: Suite-Katalog nicht lesbar (node scripts/run-tests.js --list --json):\n{res.stderr or res.stdout}")
-    return json.loads(res.stdout)["suites"]
+    suites = json.loads(res.stdout)["suites"]
+    _SUITE_CATALOG_CACHE[ROOT] = suites
+    return suites
 
 
 def glob_match(path, pattern):

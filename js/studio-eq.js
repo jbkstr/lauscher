@@ -108,6 +108,7 @@ function generateProdEqMixExercise() {
 
   let targetInstrumentId = null;
   let bandPool = [...cfg.choices];
+  let maskedBands = [];
 
   if (cfg.scope === "track") {
     const queryable = arrangement.tracks.filter(t => t.queryable && STUDIO_INST_EQ_BANDS[t.id]);
@@ -117,20 +118,15 @@ function generateProdEqMixExercise() {
     ] || queryable[0];
     targetInstrumentId = chosenTrack?.id || "piano";
     bandPool = [...(STUDIO_INST_EQ_BANDS[targetInstrumentId] || cfg.choices)];
+    maskedBands = STUDIO_EQ_MASKED_BANDS[styleId]?.[targetInstrumentId] || [];
   }
 
   const scope = `prod-eq-mix:${lvl}`;
-  const reviewPool = cfg.allowCut
-    ? bandPool.flatMap(b => [`boost:${b}`, `cut:${b}`])
-    : bandPool.slice();
-
-  const chosenReviewKey = typeof pickTargetKeyWithSessionReview === "function"
-    ? pickTargetKeyWithSessionReview(scope, reviewPool, prevEx?.reviewKey || null)
-    : reviewPool[Math.floor(Math.random() * reviewPool.length)];
-
-  const parsed = parseStudioEqChoiceKey(chosenReviewKey);
+  const toChoiceKeys = bands => bands.flatMap(b => cfg.allowCut ? [`boost:${b}`, `cut:${b}`] : [b]);
+  const audibleBands = bandPool.filter(b => !maskedBands.includes(b));
+  const parsed = parseStudioEqChoiceKey(pickTargetKeyWithSessionReview(scope, toChoiceKeys(audibleBands), prevEx?.reviewKey || null));
   const direction = cfg.allowCut ? parsed.direction : "boost";
-  const bandKey = bandPool.includes(parsed.bandKey) ? parsed.bandKey : bandPool[0];
+  const bandKey = audibleBands.includes(parsed.bandKey) ? parsed.bandKey : audibleBands[0];
   const freqDef = getLocalizedProdFreq(bandKey) || getLocalizedProdFreq("1000");
   const gainDb = direction === "cut" ? cfg.cutDb : cfg.boostDb;
   const makeupGain = computeStudioEqMakeupGain(gainDb, cfg.q);
@@ -158,7 +154,7 @@ function generateProdEqMixExercise() {
     q: cfg.q,
     makeupGain,
     bandChoices: bandPool,
-    choices: reviewPool,
+    choices: toChoiceKeys(bandPool),
     targetIndex: 0,
     targetItem: {
       key: targetKey,
@@ -209,7 +205,8 @@ function buildProdEqMixOptions(ex, overrideEq = null) {
       focusTrackId: focusId,
       headroomDb: -4.5,
       trackFx: {
-        [ex.targetInstrumentId]: { eq: eqParams }
+        // Ohne Lautheitsausgleich, sonst würde das Instrument beim Boost im Mix leiser statt deutlicher.
+        [ex.targetInstrumentId]: { eq: { ...eqParams, makeupGain: 1 } }
       }
     };
   }

@@ -514,33 +514,76 @@ def format_glossary_text(
     return "\n".join(lines)
 
 
+_NORMALIZE_STRIP_RE = re.compile("[\u0307\u064b-\u065f\u0670\u200b-\u200f\u2060-\u2069\u00ad]")
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_WS_RE = re.compile(r"\s+")
+_WORD_CHAR_RE = re.compile(r"\w")
+
+
 def _normalize(text: str) -> str:
     """Gleicht Schreibvarianten an: Breitformen (NFKC), Groß-/Kleinschreibung (auch türkisches İ), unsichtbare
     Richtungszeichen und arabische Vokalzeichen, die mal gesetzt sind und mal nicht."""
     folded = unicodedata.normalize("NFKC", text).casefold()
-    return re.sub("[\u0307\u064b-\u065f\u0670\u200b-\u200f\u2060-\u2069\u00ad]", "", folded)
+    return _NORMALIZE_STRIP_RE.sub("", folded)
 
 
-def _compile_needle(needle: str) -> Optional[re.Pattern]:
+def _compile_needle(needle: str) -> Optional[tuple[re.Pattern, tuple[str, ...], bool, bool]]:
     clean = _normalize(needle.strip())
     core = clean.strip("*")
     if not core.strip():
         return None
-    body = r"\w*".join(re.escape(part) for part in clean.split("*"))
+    parts = clean.split("*")
     # Wortgrenzen nur, wo die Schrift welche hat und kein „*“ steht
-    left = r"(?<!\w)" if core[0].isalnum() and not _NO_BOUNDARY_RE.match(core[0]) else ""
+    need_left = bool(core[0].isalnum() and not _NO_BOUNDARY_RE.match(core[0]))
     right = r"(?!\w)" if core[-1].isalnum() and not _NO_BOUNDARY_RE.match(core[-1]) else ""
-    return re.compile(left + body + right)
+    # Kein führendes (?<!\w) im Regex: So nutzt Python-re den C-Fastpath für literale Präfixe.
+    # Führendes „*“ (z. B. „*ez“) startet ab dem ersten literalen Teil und erweitert links bis zur Wortgrenze.
+    expand_left = bool(clean.startswith("*") and need_left)
+    check_left = bool(need_left and not expand_left)
+    match_parts = parts[1:] if expand_left else parts
+    body = r"\w*".join(re.escape(part) for part in match_parts)
+    literals = tuple(sorted((p for p in parts if p), key=len, reverse=True))
+    return re.compile(body + right), literals, check_left, expand_left
 
 
-_NEEDLES: dict[str, Optional[re.Pattern]] = {}
+_NEEDLES: dict[str, Optional[tuple[re.Pattern, tuple[str, ...], bool, bool]]] = {}
+_ALLOW_CACHE: dict[str, re.Pattern] = {}
 
 
 def _find_spans(needle: str, haystack: str, *, normalized: bool = False) -> list[tuple[int, int]]:
     if needle not in _NEEDLES:
         _NEEDLES[needle] = _compile_needle(needle)
-    pattern = _NEEDLES[needle]
-    return [m.span() for m in pattern.finditer(haystack if normalized else _normalize(haystack))] if pattern else []
+    compiled = _NEEDLES[needle]
+    if not compiled:
+        return []
+    pattern, literals, check_left, expand_left = compiled
+    target = haystack if normalized else _normalize(haystack)
+    for lit in literals:
+        if lit not in target:
+            return []
+    if not check_left and not expand_left:
+        return [m.span() for m in pattern.finditer(target)]
+    spans: list[tuple[int, int]] = []
+    if check_left:
+        pos = 0
+        while True:
+            m = pattern.search(target, pos)
+            if m is None:
+                break
+            s, e = m.span()
+            if s > 0 and _WORD_CHAR_RE.match(target[s - 1]):
+                pos = s + 1
+                continue
+            spans.append((s, e))
+            pos = e if e > s else s + 1
+        return spans
+    for m in pattern.finditer(target):
+        s, e = m.span()
+        while s > 0 and _WORD_CHAR_RE.match(target[s - 1]):
+            s -= 1
+        if not spans or s >= spans[-1][1]:
+            spans.append((s, e))
+    return spans
 
 
 def _forbidden_hits(needle: str, text: str, allow: Iterable[str]) -> list[tuple[int, int]]:
@@ -548,7 +591,35 @@ def _forbidden_hits(needle: str, text: str, allow: Iterable[str]) -> list[tuple[
     spans = _find_spans(needle, text, normalized=True)
     if not spans:
         return []
-    allowed = [m.span() for pattern in allow for m in re.finditer(unicodedata.normalize("NFKC", pattern), text, re.I)]
+    allow_list = tuple(allow)
+    if not allow_list:
+        return spans
+    compiled_allows = []
+    for pattern in allow_list:
+        compiled = _ALLOW_CACHE.get(pattern)
+        if compiled is None:
+            compiled = re.compile(unicodedata.normalize("NFKC", pattern), re.I)
+            _ALLOW_CACHE[pattern] = compiled
+        compiled_allows.append(compiled)
+    # Bei großen Blobs nur die betroffenen Zeilen gegen allow-Muster prüfen (statt den gesamten Blob zu scannen).
+    if "\n" in text and len(text) > 4096:
+        out: list[tuple[int, int]] = []
+        line_cache: dict[tuple[int, int], list[tuple[int, int]]] = {}
+        for s, e in spans:
+            ls = text.rfind("\n", 0, s) + 1
+            le = text.find("\n", e)
+            if le < 0:
+                le = len(text)
+            key = (ls, le)
+            allowed = line_cache.get(key)
+            if allowed is None:
+                chunk = text[ls:le]
+                allowed = [(ls + m.start(), ls + m.end()) for cp in compiled_allows for m in cp.finditer(chunk)]
+                line_cache[key] = allowed
+            if not any(a <= s and e <= b for a, b in allowed):
+                out.append((s, e))
+        return out
+    allowed = [m.span() for cp in compiled_allows for m in cp.finditer(text)]
     return [(s, e) for s, e in spans if not any(a <= s and e <= b for a, b in allowed)]
 
 
@@ -603,31 +674,45 @@ def _pack_strings(value: object) -> Iterable[str]:
             yield from _pack_strings(item)
 
 
-def _inline_pairs(root: Path) -> dict[str, str]:
-    """DE/EN-Paare aus tr()/tf()-Aufrufen, die nur im Code stehen."""
+def _app_source_paths(root: Path) -> list[Path]:
+    js_dir = root / "js"
+    js_files = sorted(js_dir.glob("*.js")) if js_dir.is_dir() else []
+    return [p for p in (*js_files, root / "app.js", root / "i18n.js", root / "knowledge.js") if p.is_file()]
+
+
+def _scan_inline_sources(root: Path, langs: Iterable[str]) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """Liest die App-Quellen einmal ein und extrahiert DE/EN-Paare aus tr()/tf() sowie inline { lang: "…" }-Texte."""
+    lang_list = list(dict.fromkeys(langs))
     pairs: dict[str, str] = {}
-    for path in (*sorted((root / "js").glob("*.js")), root / "app.js", root / "i18n.js", root / "knowledge.js"):
-        if path.is_file():
-            for de, en in _TR_CALL_RE.findall(path.read_text(encoding="utf-8")):
+    by_lang: dict[str, list[str]] = {lang: [] for lang in lang_list}
+    inline_re = (
+        re.compile(r'(?:^|[^\w-])"?(' + "|".join(re.escape(l) for l in sorted(lang_list, key=len, reverse=True)) + r')"?:\s*("(?:[^"\\\n]|\\.)*")')
+        if lang_list else None
+    )
+    for path in _app_source_paths(root):
+        text = path.read_text(encoding="utf-8")
+        for de, en in _TR_CALL_RE.findall(text):
+            try:
+                pairs[json.loads(de)] = json.loads(en)
+            except ValueError:
+                continue
+        if inline_re is not None:
+            for lang, raw in inline_re.findall(text):
                 try:
-                    pairs[json.loads(de)] = json.loads(en)
+                    by_lang[lang].append(json.loads(raw))
                 except ValueError:
                     continue
-    return pairs
+    return pairs, by_lang
+
+
+def _inline_pairs(root: Path) -> dict[str, str]:
+    """DE/EN-Paare aus tr()/tf()-Aufrufen, die nur im Code stehen."""
+    return _scan_inline_sources(root, ())[0]
 
 
 def _inline_translations(root: Path, lang: str) -> list[str]:
     """Übersetzungen, die als { fr: "…" } direkt im Code stehen und in keinem Sprachpaket landen."""
-    pattern = re.compile(r'(?<![\w-])"?' + re.escape(lang) + r'"?:\s*("(?:[^"\\\n]|\\.)*")')
-    found: list[str] = []
-    for path in (*sorted((root / "js").glob("*.js")), root / "app.js", root / "i18n.js", root / "knowledge.js"):
-        if path.is_file():
-            for raw in pattern.findall(path.read_text(encoding="utf-8")):
-                try:
-                    found.append(json.loads(raw))
-                except ValueError:
-                    continue
-    return found
+    return _scan_inline_sources(root, (lang,))[1].get(lang, [])
 
 
 # Griechische Großschreibung verliert die Akzente (Ελάσσονα → ΕΛΑΣΣΟΝΑ), im Vergleich zählen sie deshalb nicht.
@@ -635,8 +720,8 @@ _GREEK_ACCENTS = str.maketrans("άέήίόύώΐΰ", "αεηιουωϊϋ")
 
 
 def _label(text: str) -> str:
-    plain = re.sub(r"<[^>]+>", "", _normalize(text)).translate(_GREEK_ACCENTS)
-    return re.sub(r"\s+", " ", plain).strip(" .:!¡")
+    plain = _HTML_TAG_RE.sub("", _normalize(text)).translate(_GREEK_ACCENTS)
+    return _WS_RE.sub(" ", plain).strip(" .:!¡")
 
 
 def _same_word(form: str, label: str) -> bool:
@@ -662,10 +747,11 @@ def audit_app_texts(root: Path = ROOT, langs: Optional[Iterable[str]] = None) ->
     findings: list[str] = []
     dist = root / "i18n" / "dist"
     german = _load_pack(dist / "lang-de.js").get("staticStrings") or {}
-    inline = _inline_pairs(root)
+    inline, inline_by_lang = _scan_inline_sources(root, selected)
     by_german: dict[str, list[str]] = {}
     for key, entry in terms.items():
         by_german.setdefault(_label((entry.get("translations") or {}).get("de", "")), []).append(key)
+    source_keys_cache: dict[str, Optional[list[str]]] = {}
 
     for lang in selected:
         pack = _load_pack(dist / f"lang-{lang}.js")
@@ -675,16 +761,16 @@ def audit_app_texts(root: Path = ROOT, langs: Optional[Iterable[str]] = None) ->
         knowledge = root / "knowledge" / "dist" / f"knowledge-{lang}.js"
         if knowledge.is_file():
             texts += [line for line in knowledge.read_text(encoding="utf-8").splitlines() if line.strip()]
-        texts += _inline_translations(root, lang)
+        texts += inline_by_lang.get(lang, ())
         profile = known.get(lang) or {}
         rules = [(bad, "Sprachprofil", profile.get("allow") or ()) for bad in profile.get("avoid") or []]
         rules += [(bad, key, _lang_items(entry, "allow", lang)) for key, entry in terms.items() for bad in _lang_items(entry, "avoid", lang)]
-        blob = "\n".join(_normalize(text) for text in dict.fromkeys(texts))
+        blob = _normalize("\n".join(dict.fromkeys(texts)))
         for bad, source, allow in rules:
             hits = _forbidden_hits(bad, blob, allow)
             if hits:
                 start, end = hits[0]
-                sample = re.sub(r"\s+", " ", blob[max(0, start - 40):end + 40]).strip()
+                sample = _WS_RE.sub(" ", blob[max(0, start - 40):end + 40]).strip()
                 findings.append(f"[{lang}] „{bad}“ ({source}) kommt {len(hits)}-mal vor, z. B. „… {sample} …“")
 
         if lang == "de":
@@ -695,7 +781,12 @@ def audit_app_texts(root: Path = ROOT, langs: Optional[Iterable[str]] = None) ->
             pairs += list(inline.items())
         reported: set[tuple[str, str]] = set()
         for source_text, value in pairs:
-            keys = by_german.get(_label(source_text)) if source_text else None
+            if not source_text:
+                continue
+            keys = source_keys_cache.get(source_text)
+            if keys is None and source_text not in source_keys_cache:
+                keys = by_german.get(_label(source_text))
+                source_keys_cache[source_text] = keys
             if not keys:
                 continue
             forms = [form for key in keys

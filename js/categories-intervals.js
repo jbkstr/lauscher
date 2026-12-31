@@ -143,7 +143,7 @@ function buildIntervalCategoryCatalog() {
         },
         {
           lvl: 4,
-          title: tr("Stufe 4: Dur-Tonleiter", "Level 4: Major Scale"),
+          title: tr("Stufe 4: Alle Dur-Intervalle", "Level 4: All Major Intervals"),
           sub: tr("Alle 8 diatonischen Dur-Intervalle", "All 8 diatonic major intervals")
         }
       ],
@@ -165,7 +165,7 @@ function buildIntervalCategoryCatalog() {
         },
         {
           lvl: 9,
-          title: tr("Moll 4: Moll-Tonleiter", "Minor 4: Minor Scale"),
+          title: tr("Moll 4: Alle Moll-Intervalle", "Minor 4: All Minor Intervals"),
           sub: tr("Alle 8 Intervalle in natürlichem Moll", "All 8 natural minor intervals")
         }
       ],
@@ -202,6 +202,14 @@ function buildIntervalCategoryCatalog() {
   return { INTERVAL_PLAY_SECTIONS, INTERVAL_TYPE_ITEMS, getSectionCardGroups };
 }
 
+/** Abwärts gemessen gehören viele Zieltöne nicht zur Tonleiter des Ausgangstons (C–As), die Stufen heißen nur nach der Größe. */
+function renderDescendingIntervalNote() {
+  return `<p class="subpage-section-desc">${tr(
+    "Gemessen wird vom oberen Ton aus. Dur und Moll meinen hier die Größe der Intervalle, nicht die Tonart: Eine große Terz unter C liegt As.",
+    "Measured down from the upper note. Major and minor describe the size of the intervals here, not the key: a major third below C is A♭."
+  )}</p>`;
+}
+
 function renderIntervalSingSubpage(container, selectedIntItem, getSectionCardGroups) {
   state.activeCategorySectionTitle = selectedIntItem.title;
   const renderSingIntervalSubpage = () => {
@@ -219,6 +227,7 @@ function renderIntervalSingSubpage(container, selectedIntItem, getSectionCardGro
       <div class="subpage-section">
         <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
         <p class="subpage-section-desc">${selectedIntItem.desc}</p>
+        ${curDir === "up" ? "" : renderDescendingIntervalNote()}
         <div class="notation-key-toolbar">
           <div class="notation-key-quick-group">
             <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
@@ -283,6 +292,7 @@ function renderIntervalMidiSubpage(container, selectedIntItem, getSectionCardGro
       <div class="subpage-section">
         <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
         <p class="subpage-section-desc">${selectedIntItem.desc}</p>
+        ${curDir === "up" ? "" : renderDescendingIntervalNote()}
         <div class="notation-key-toolbar">
           <div class="notation-key-quick-group">
             <span class="notation-key-quick-label">${tr("Richtung:", "Direction:")}</span>
@@ -405,14 +415,14 @@ function renderIntervalCustomSubpage(container, selectedIntItem) {
     const curScale = String(state.settings.intervalCustomScale || "ionian");
     const curScope = getEffectiveIntervalCustomScope(curScale, String(state.settings.intervalCustomScope || "full"));
     const activePool = getActiveIntervalCustomPool();
-    const hasManualPool = Array.isArray(state.settings.intervalCustomPool)
-      && isValidIntervalCustomPoolSize(state.settings.intervalCustomPool.length);
+    const hasManualPool = Boolean(getManualIntervalCustomPool());
     const poolIsFull = activePool.length >= INTERVAL_CUSTOM_MAX_POOL;
     const rootOptions = ["random", ...Array.from({ length: 12 }, (_, pc) => String(pc))];
     const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
     const scopeIds = getIntervalCustomScopeIds(curScale);
     const allIntervals = Object.keys(HARMONIC_DATA.intervals);
     const summaryBadge = getIntervalCustomBadgeLabel();
+    const downHint = getIntervalCustomDownHint();
 
     container.innerHTML = `
       <div class="subpage-section">
@@ -471,6 +481,7 @@ function renderIntervalCustomSubpage(container, selectedIntItem) {
                 `;
               }).join("")}
             </div>
+            ${downHint ? `<p class="subpage-section-desc is-always-shown">${escapeHtml(downHint)}</p>` : ""}
           </div>
         </div>
 
@@ -491,7 +502,7 @@ function renderIntervalCustomSubpage(container, selectedIntItem) {
           <button class="subpage-node-btn" data-launch-int="interval-melodic-down" data-int-lvl="10">
             ${renderCategoryTypeTile("interval", "interval-melodic-down")}
             <span class="node-title">${tr("Abwärts (Eigene Auswahl)", "Descending (Custom)")}</span>
-            <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
+            <span class="node-sub">${escapeHtml(getIntervalCustomBadgeLabel("interval-melodic-down"))} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
           </button>
           <button class="subpage-node-btn" data-launch-int="interval-harmonic" data-int-lvl="10">
             ${renderCategoryTypeTile("interval", "interval-harmonic")}
@@ -598,6 +609,7 @@ function renderIntervalStandardSubpage(container, selectedIntItem, INTERVAL_PLAY
     <div class="subpage-section">
       <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
       <p class="subpage-section-desc">${sec.desc}</p>
+      ${sec.dir === "down" ? renderDescendingIntervalNote() : ""}
       <div class="subpage-nodes-grid">${renderIntCards(groups.major)}</div>
     </div>
     <div class="subpage-section">
