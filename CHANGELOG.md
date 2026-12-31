@@ -14,7 +14,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Combined exams on phones: the status bar is shorter, so the notes no longer slide under the stage on very small screens.
-- “Discover Lauscher” now looks and behaves like the other buttons in About.
+- “Discover Lauscher” now uses a compass icon and matches the other buttons in About.
 - “Tricky right now” starts with the direct comparison: in the listening exercises where you can choose your answers, the first four tasks offer only the two sounds you mixed up. The other four bring back every answer of the level, with your pair still coming up more often. The first part doesn’t count toward “Mastered”.
 - The welcome steps are much easier to follow if music is new to you. You choose what you would like to learn from four drawings with one short sentence each, without technical terms. The “Building Blocks of Music” are now four simple questions, such as “Close or far apart?”, each with two drawings you tap to hear the difference. The last pair compares a plain scale with the “Ode to Joy”. There is a separate choice for children, and loading a backup has moved below the questions.
 - Your first exercise on the home screen now says in plain words what it is about, for example “Major or minor? Does it sound bright or soft?” The exercise cards have simpler descriptions, too.

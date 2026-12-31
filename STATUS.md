@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Claude 1 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 31.12.2026, Codex · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Codex | Unter „Über“ zeigt „Lauscher entdecken“ jetzt einen Kompass. | [257](https://github.com/jbkstr/lauscher/pull/257) |
 | 31.12.2026 | Claude 1 | Einführung: Bei der Instrumentenfrage ist nichts mehr vorausgewählt, ohne Antwort gilt „kein Instrument“. | [256](https://github.com/jbkstr/lauscher/pull/256) |
 | 31.12.2026 | Claude 1 | Einführung für Menschen ohne Musikkenntnisse: Ziele mit Zeichnungen, „Hörst du den Unterschied?“ mit Klangpaaren statt der Bausteine, Alltagsworte auf der Startseite, in allen 21 Sprachen. | [255](https://github.com/jbkstr/lauscher/pull/255) |
 | 31.12.2026 | Claude 1 | iPhone und iPad: Alle Instrumente werden nach dem ersten Besuch im Hintergrund für offline gespeichert, nicht nur Klavier, Schlagzeug und schon benutzte. | [254](https://github.com/jbkstr/lauscher/pull/254) |
 | 31.12.2026 | Claude 1 | Installationsanleitung für Firefox unter Windows führt direkt zur Taskleiste statt zu Chrome oder Edge. Zwei kleine Textfehler im Layout behoben (Profi-Tipp zu Pausentakten, „Intervalle treffen“). | [253](https://github.com/jbkstr/lauscher/pull/253) |
-| 31.12.2026 | Claude 1 | Safari und Firefox geprüft: Updates bleiben in Safari nicht mehr hängen, Klänge und Sprache sind schon nach dem ersten Besuch offline da. `browser-check.py` kann jetzt `--browser firefox`, `--browser webkit` und `--pwa`. | [252](https://github.com/jbkstr/lauscher/pull/252) |
 
 ## Gerade in Arbeit
 
