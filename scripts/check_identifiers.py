@@ -14,6 +14,9 @@ hinter `typeof name === "function"` steckt. Diese Prüfung findet beides ohne np
 Bewusst grob: Ein Name gilt als deklariert, sobald er in irgendeiner Datei als Funktion, Variable, Klasse,
 Parameter oder Destrukturierung vorkommt. Das übersieht seltene Fälle, meldet dafür praktisch nie falsch.
 
+Dazu kommen tote DOM-IDs (find_dead_dom_ids) und Namen auf oberster Ebene, die niemand mehr benutzt
+(find_unused_globals).
+
 Nutzung: von scripts/check-project.py aufgerufen (check_undefined_identifiers) oder direkt:
     python3 scripts/check_identifiers.py
 """
@@ -56,6 +59,33 @@ KNOWN_GLOBALS = {
     "Worker", "Path2D", "DOMRect", "DOMMatrix", "CSS", "FontFace", "ClipboardItem", "BroadcastChannel",
     "caches", "indexedDB", "visualViewport", "devicePixelRatio", "innerWidth", "innerHeight", "Capacitor",
     "importScripts", "clients", "registration", "skipWaiting",
+}
+
+# Quellen außerhalb der App-Skripte, die App-Funktionen beim Namen nennen
+UNUSED_ROOT_GLOBS = (
+    "knowledge/**/*.js", "i18n/*.js", "i18n/dist/lang-de.js", "scripts/android/**/*.java", "scripts/ios/**/*.swift",
+    "privacy.html", "terms.html", "licenses.html", "imprint.html", "android.html", "discover.html", "teachers.html",
+    "android-page/*.js", "discover-page/*.js", "teachers-page/*.js",
+)
+
+# Nur von Tests benutzt: lesende Zugriffe und Prüffunktionen, die ohne die App-Datei nicht auskommen
+TEST_ONLY_GLOBALS: set[str] = {
+    "ACHIEVEMENT_GROUPS", "buildMelodySlotRhythmHTML", "captureCurrentExerciseAsMix",
+    "getCadenceDictationOptionSignature", "getExerciseScaffoldState", "getHomeworkValidLevelsForMode",
+    "getMelodyRestSVG", "getPitchCaptureFloorDb", "getReviewConfusion", "getSolfegeWrongDirectionHint",
+    "getVoiceListeningMidiSignature", "jsWeekdayToCapacitorWeekday", "unregisterAudioSession",
+    "validateJazzPhraseTemplate", "validateTabPhrase", "validateTwoVoiceTemplate", "validateVoiceListeningTemplate",
+}
+
+# Noch zu entfernen (Code-Umbau, Schritt 5). Hier nichts ergänzen, sondern Ungenutztes löschen.
+KNOWN_UNUSED_GLOBALS: set[str] = {
+    "ACCOUNT_ROW_CHEVRON_SVG", "DAILY_ROUND_BLOCK_KINDS", "HARMONY_LABEL_MODES", "HOMEWORK_ALLOWED_KEY_MODES",
+    "HOMEWORK_ALLOWED_TIME_SIGS", "MIX_STEP_LIMIT_TYPES", "TAB_PHRASE_BAR_TICKS", "WEEKLY_GOAL_OPTIONS",
+    "getJazzPhraseMidiSignature", "getJazzPhraseRhythmSignature", "getLocalizedKeysCircleData",
+    "getLocalizedPhysicsOvertones", "getMascotFxAnchor", "getMidiPrefs", "getRhythmEntryPlaybackCells",
+    "getTwoVoiceSelectedTicks", "hasActiveExerciseResultExtension", "isCadenceDictationMode", "isEnglishLang",
+    "isTrainEarCategoryAvailable", "localizeEntry", "playWarmupMajorTriadCue", "registerLanguageBundle",
+    "rhythmBarToPlaybackCell", "rhythmBarToSoundSpans", "safeDisposeAudioNode", "setPianoReverbPreference",
 }
 
 IDENT = r"[A-Za-z_$][\w$]*"
@@ -427,15 +457,75 @@ def find_dead_dom_ids(
     return issues
 
 
+def find_unused_globals(
+    root: Path,
+    scripts: list[str],
+    index_html: str,
+    raw_sources: dict[str, str] | None = None,
+) -> list[str]:
+    """Funktionen, Klassen und Variablen auf oberster Ebene, die von der App aus nicht erreichbar sind.
+
+    Ausgangspunkt sind alle ausgeführten Anweisungen, index.html, die Wissens- und Textquellen sowie der native Code.
+    Alles, was von dort über Namen erreichbar ist, gilt als benutzt, auch wenn der Name nur in einem Text steht.
+    Namen, die nur Tests brauchen, stehen in TEST_ONLY_GLOBALS."""
+    from js_units import split_units  # noqa: E402 (js_units nutzt strip_js aus dieser Datei)
+
+    units = []
+    for rel in scripts:
+        if not rel.endswith(".js") or rel.startswith(("samples/", "i18n/", "knowledge/")) or not (root / rel).is_file():
+            continue
+        src = raw_sources.get(rel) if raw_sources else None
+        units += split_units(rel, src if src is not None else (root / rel).read_text(encoding="utf-8"))
+
+    by_name: dict[str, list] = {}
+    for unit in units:
+        for name in unit.names:
+            by_name.setdefault(name, []).append(unit)
+
+    reached: set[int] = set()
+    queue = []
+
+    def reach(words) -> None:
+        for word in words:
+            for unit in by_name.get(word, ()):
+                if id(unit) not in reached:
+                    reached.add(id(unit))
+                    queue.append(unit)
+
+    for unit in units:
+        if not unit.names:
+            reach(unit.words())
+    reach(set(_IDENT_RE.findall(index_html)))
+    for pattern in UNUSED_ROOT_GLOBS:
+        for path in sorted(root.glob(pattern)):
+            if path.is_file():
+                reach(set(_IDENT_RE.findall(path.read_text(encoding="utf-8", errors="ignore"))))
+    while queue:
+        reach(queue.pop().words())
+
+    issues: list[str] = []
+    unused_names: set[str] = set()
+    for unit in units:
+        if id(unit) in reached:
+            continue
+        unused_names.update(unit.names)
+        if not all(n in TEST_ONLY_GLOBALS or n in KNOWN_UNUSED_GLOBALS for n in unit.names):
+            issues.append(f"{unit.file}:{unit.line}: „{', '.join(unit.names)}“ wird in der App nirgends benutzt")
+    for name in sorted((TEST_ONLY_GLOBALS | KNOWN_UNUSED_GLOBALS) - unused_names):
+        issues.append(f"scripts/check_identifiers.py: Ausnahme „{name}“ ist überflüssig (wird benutzt oder gibt es nicht mehr)")
+    return issues
+
+
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
     index_html = (root / "index.html").read_text(encoding="utf-8")
     scripts = re.findall(r'<script[^>]+src="([^"]+)"', index_html)
     scripts = [s for s in scripts if not s.startswith(("http:", "https:", "//"))]
-    issues = find_issues(root, scripts) + find_dead_dom_ids(root, scripts, index_html)
+    issues = (find_issues(root, scripts) + find_dead_dom_ids(root, scripts, index_html)
+              + find_unused_globals(root, scripts, index_html))
     for issue in issues:
         print(issue)
-    print(f"{len(issues)} Befunde" if issues else "✓ Keine undefinierten Namen und toten DOM-IDs gefunden.")
+    print(f"{len(issues)} Befunde" if issues else "✓ Keine undefinierten oder ungenutzten Namen und keine toten DOM-IDs gefunden.")
     return 1 if issues else 0
 
 
