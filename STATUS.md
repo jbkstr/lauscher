@@ -14,10 +14,10 @@
 | 31.12.2026 | Claude 1 | iPhone und iPad: Alle Instrumente werden nach dem ersten Besuch im Hintergrund für offline gespeichert, nicht nur Klavier, Schlagzeug und schon benutzte. | [254](https://github.com/jbkstr/lauscher/pull/254) |
 | 31.12.2026 | Claude 1 | Installationsanleitung für Firefox unter Windows führt direkt zur Taskleiste statt zu Chrome oder Edge. Zwei kleine Textfehler im Layout behoben (Profi-Tipp zu Pausentakten, „Intervalle treffen“). | [253](https://github.com/jbkstr/lauscher/pull/253) |
 | 31.12.2026 | Claude 1 | Safari und Firefox geprüft: Updates bleiben in Safari nicht mehr hängen, Klänge und Sprache sind schon nach dem ersten Besuch offline da. `browser-check.py` kann jetzt `--browser firefox`, `--browser webkit` und `--pwa`. | [252](https://github.com/jbkstr/lauscher/pull/252) |
-| 31.12.2026 | Claude 2 | Schnellerer Start: Startbildschirm geht weg, sobald die App bereit ist, kleine Lauschebär-Posen laden nach, neue Fassungen laden nur noch im Hintergrund oder beim Öffnen neu. | [251](https://github.com/jbkstr/lauscher/pull/251) |
 
 ## Gerade in Arbeit
 
+- **Instrumentenfrage ohne Vorauswahl** (Claude 1, Zweig `claude/project-thread-jdmdg0`): fertig und geprüft, wartet auf das Ja zum Pull Request.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
