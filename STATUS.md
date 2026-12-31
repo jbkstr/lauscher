@@ -11,10 +11,10 @@
 | Wann | Wer | Was | PR |
 |---|---|---|---|
 | 31.12.2026 | Claude 1 | Kombi-Prüfungen Leistungsfach und Hochschulgrundlagen: Diktat „Wie in der echten Prüfung“ als dritte Wahl unter „Wiederholungs-Limit“, in allen 21 Sprachen (`isRealExamDictation`). | [250](https://github.com/jbkstr/lauscher/pull/250) |
+| 31.12.2026 | Codex | „Lauscher entdecken“ ist im Über-Fenster ein Knopf wie die übrigen Einträge. | [249](https://github.com/jbkstr/lauscher/pull/249) |
 | 31.12.2026 | Codex | `/entdecken` in DE und EN mit sechs Hörvergleichen und Übungseinstiegen. Verlinkt auf `/android` und in Über hinter „Lauscher teilen“. | [248](https://github.com/jbkstr/lauscher/pull/248) |
 | 31.12.2026 | Claude 1 | Seite für Lehrkräfte unter `/lehrkraefte` und `/teachers` (DE und EN): drei fertige Hausaufgaben mit QR-Code, Anleitung, Datenschutz in fünf Sätzen. Eintrag „Für Lehrkräfte“ im Über-Fenster in allen 21 Sprachen. | [247](https://github.com/jbkstr/lauscher/pull/247) |
 | 31.12.2026 | Codex | Sechs wischbare Motive auf `/android` mit Großansicht, Themes und Lauschebär in DE und EN. | [246](https://github.com/jbkstr/lauscher/pull/246) |
-| 31.12.2026 | Claude 1 | „Gerade knifflig“ in zwei Teilen: vier Aufgaben nur mit dem verwechselten Paar (zählen nicht für „Sitzt sicher“), dann vier mit der ganzen Stufe. Gilt in Übungen mit der Pille „Auswahl“, in allen 21 Sprachen (`getFocusDrillPairKeys`). | [245](https://github.com/jbkstr/lauscher/pull/245) |
 
 ## Gerade in Arbeit
 
