@@ -2170,6 +2170,7 @@ function syncExerciseModuleTitlesAndPrompts(ex, flags, barsGrid) {
 }
 
 function renderExerciseBarsGridContent(ex, flags, barsGrid) {
+  if (ex.targetItem !== announcedNotationTarget) clearNotationAnnouncement();
   const {
     isSolfege, isMelody, isNotation, isNotationSymbols, isNotationRhythmEntry, isNotationMelodyDictation,
     isKeyboardMode, isRhythmMeter, isRhythmDict, isRhythmTap, isRhythmGroove,
@@ -2182,6 +2183,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
     barsGrid.innerHTML = buildPhrasePanel(ex);
   } else if (isNotationTheoryMode(ex.type)) {
     barsGrid.innerHTML = `<div class="notation-staff-panel theory-staff" dir="ltr">${buildNotationTheorySVG(ex)}</div>`;
+    announceNotationTask(ex, barsGrid);
   } else if (isNotationSymbols) {
     renderNotationSymbolPromptPanel(ex, barsGrid);
   } else if (isNotationRhythmEntry || isNotationMelodyDictation) {

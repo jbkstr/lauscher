@@ -13,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.
 
 **Improved**
+- Screen readers describe the current notes by their staff positions and printed accidentals. Key signatures, scale patterns and rhythmic groups can also be read without naming the answer.
 - Exercises at high zoom keep the feedback and answer controls accessible in a single column above the playback bar.
 - Combined exams on phones: the status bar is shorter, so the notes no longer slide under the stage on very small screens.
 - “Discover Lauscher” now uses a compass icon and matches the other buttons in About.

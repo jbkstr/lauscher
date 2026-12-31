@@ -172,11 +172,13 @@ function getNotationTheoryChoice(mode, key) {
 function buildNotationTheorySVG(ex) {
   if (ex.type === "notation-meter") return buildNotationMeterSVG(ex.groups);
   if (ex.type === "notation-key-id") {
-    return buildNotationStaffSVG([], { clefId: ex.baseClefId, keySignatureId: ex.keySignatureId, compact: true, width: 178 });
+    return buildNotationStaffSVG([], { clefId: ex.baseClefId, keySignatureId: ex.keySignatureId, compact: true, width: 178,
+      ariaLabel: notationReadingStaff(ex.baseClefId, ex.keySignatureId, []) });
   }
   const notes = notationScaleNotes(ex.reviewKey, ex.rootStep);
   const spacing = notes.length > 8 ? 26 : 34;
   return buildNotationStaffSVG(notes, {
+    ariaLabel: notationReadingStaff("treble", "none", notes),
     level: 1, highlightAll: true, width: 102 + (notes.length - 1) * spacing, noteSpacing: spacing
   });
 }
