@@ -2167,16 +2167,16 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       hu: "Rendkívül drámai, kiélezett, színpadias – mindjárt két, egymásba fonódó tritónuszt tartalmaz. Teljesen szimmetrikus: mind a 4 hangja lehet alaphang!"
     }),
     usage: text({
-      "de": "Spannungs-Steigerer in Klassik & Stummfilm, chromatischer Übergangsakkord (z. B. C → C♯°7 → Dm7) und flexibler Modulations-Joker.",
+      "de": "Spannungs-Steigerer in Klassik & Stummfilm, chromatischer Übergangsakkord (z. B. C → Cis°7 → Dm7) und flexibler Modulations-Joker.",
       "en": "Tension builder in classical and silent-film music, chromatic passing chord (e.g. C → C♯°7 → Dm7) and versatile modulation wildcard.",
       "fr": "Montées de tension en classique et cinéma muet, accord de passage chromatique (C → C♯°7 → Dm7) et joker de modulation.",
       "es": "Tensión en música clásica y cine mudo, acorde de paso cromático (C → C♯°7 → Dm7) y comodín para modular.",
       "it": "Tensione in musica classica e cinema muto, accordo di passaggio cromatico (C → C♯°7 → Dm7) e jolly per modulare.",
       "nl": "Spanningsopbouwer in klassieke muziek en stomme films, chromatisch doorgangsakkoord (bijv. C → C♯°7 → Dm7) en veelzijdige modulatie-joker.",
       "da": "Hør efter den spændte klang i klassisk musik, i filmmusik og i kromatiske overgange mellem to akkorder.",
-      "no": "Spenningsbygger i klassisk musikk & stumfilm, kromatisk overgangsakkord (f.eks. C → C♯°7 → Dm7) og fleksibel modulasjonsjoker.",
-      "pl": "Budowanie napięcia w muzyce klasycznej i kinie niemym, chromatyczne przejścia (C → C♯°7 → Dm7) i uniwersalny klucz do modulacji.",
-      "cs": "Stupňuje napětí v klasice a němém filmu, slouží jako chromatický přechodný akord (např. C → C♯°7 → Dm7) a jako žolík pro modulace.",
+      "no": "Spenningsbygger i klassisk musikk & stumfilm, kromatisk overgangsakkord (f.eks. C → Ciss°7 → Dm7) og fleksibel modulasjonsjoker.",
+      "pl": "Budowanie napięcia w muzyce klasycznej i kinie niemym, chromatyczne przejścia (C → Cis°7 → Dm7) i uniwersalny klucz do modulacji.",
+      "cs": "Stupňuje napětí v klasice a němém filmu, slouží jako chromatický přechodný akord (např. C → Cis°7 → Dm7) a jako žolík pro modulace.",
       "tr": "Klasik müzik ve sessiz filmlerde gerilim artırma, kromatik geçiş (C → C♯°7 → Dm7) ve modülasyon jokeri.",
       "uk": "Нагнітання напруги в класиці й німому кіно, хроматичні переходи (C → C♯°7 → Dm7) та універсальний джокер для модуляцій.",
       "ur": "کلاسیکل اور خاموش فلموں میں سسپنس، کرومیٹک گزر (C → C♯°7 → Dm7) اور اسکیل بدلنے (ماڈیولیشن) کا جادوئی کورڈ۔",
@@ -2187,7 +2187,7 @@ registerData("CHORDS_ENCYCLOPEDIA", [
       pt: "Cria tensão na música clássica e no cinema mudo, serve de acorde de passagem cromático (por exemplo, C → C♯°7 → Dm7) e de curinga para modular.",
       ja: "クラシックや無声映画の音楽で緊張を高めます。半音の経過和音（C → C♯°7 → Dm7など）や、転調の万能カードとしても使われます。",
       ko: "고전 음악과 무성 영화에서 긴장을 높이고, 반음계 경과 화음(예: C → C♯°7 → Dm7)이나 자유로운 조바꿈의 만능 카드로 쓰여요.",
-      hu: "Feszültségfokozó a klasszikus zenében és a némafilmben, kromatikus átmenőakkord (pl. C → C♯°7 → Dm7) és rugalmas modulációs joker."
+      hu: "Feszültségfokozó a klasszikus zenében és a némafilmben, kromatikus átmenőakkord (pl. C → Cisz°7 → Dm7) és rugalmas modulációs joker."
     }),
     offsets: [0, 3, 6, 9],
     bassMidi: 48

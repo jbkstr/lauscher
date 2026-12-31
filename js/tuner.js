@@ -1210,7 +1210,7 @@ function renderTunerContextRow(prefs = getTunerPrefs()) {
     const buttons = keys.map(k => {
       const def = TUNER_TRANSPOSITIONS[k];
       const on = prefs.transposition === k;
-      return `<button type="button" class="tuner-ctx-btn${on ? " active" : ""}" aria-pressed="${on}" data-tuner-transpose="${k}">${escapeHtml(def.label)}</button>`;
+      return `<button type="button" class="tuner-ctx-btn${on ? " active" : ""}" aria-pressed="${on}" data-tuner-transpose="${k}">${escapeHtml(formatNnsPitch(def.label))}</button>`;
     }).join("");
     row.innerHTML = `<span class="tuner-ctx-label">${escapeHtml(tr("Transposition", "Transposition"))}</span><div class="tuner-ctx-group" role="group" aria-label="${escapeHtml(tr("Transposition", "Transposition"))}">${buttons}</div>`;
     return;

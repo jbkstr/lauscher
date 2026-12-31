@@ -263,7 +263,7 @@ registerRenderers("notation", {
         Standard notation works like a musical graph: the <strong>vertical axis</strong> encodes pitch (higher on the page = higher frequency, lower = deeper pitch), while the <strong>horizontal axis</strong> moves forward through time from left to right.
       </p>
       <ul class="k-physics-list">
-        <li><strong>Always Count Bottom-to-Top:</strong> Every grand staff unit uses <strong>5 lines</strong> (Line 1 at the bottom up to Line 5 at the top) framing <strong>4 spaces</strong> between them.</li>
+        <li><strong>Always Count Bottom-to-Top:</strong> Every staff uses <strong>5 lines</strong> (Line 1 at the bottom up to Line 5 at the top) framing <strong>4 spaces</strong> between them.</li>
         <li><strong>Alternating Line – Space – Line:</strong> Moving from any line to the very next space steps exactly <strong>one natural letter name</strong> up or down (<code>C → D → E → F → G → A → B</code>).</li>
         <li><strong>Why Clefs Exist:</strong> On their own, five lines carry no pitch name — the <strong>clef</strong> pins one unmistakable anchor pitch onto a specific line so every neighbor falls into place.</li>
       </ul>
@@ -422,7 +422,7 @@ registerRenderers("notation", {
       </div>
       <h4>When Accidentals Rule the Whole Staff</h4>
       <p>
-        Instead of printing a <code>♯</code> or <code>♭</code> in front of every bar, key signatures sit right <strong>next to the clef</strong> and automatically reshape those note letters across <strong>every octave</strong> unless canceled by a natural sign (<code>♮</code>).
+        Instead of printing a <code>♯</code> or <code>♭</code> in front of every note, key signatures sit right <strong>next to the clef</strong> and automatically reshape those note letters across <strong>every octave</strong> unless canceled by a natural sign (<code>♮</code>).
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -636,7 +636,7 @@ registerRenderers("notation", {
       </div>
       <h4>Wanneer voortekens de hele notenbalk bepalen</h4>
       <p>
-        In plaats van voor elke maat een <code>♯</code> of <code>♭</code> te drukken, staan vaste voortekens direct <strong>naast de sleutel</strong> en veranderen ze automatisch die toonnamen in <strong>elk octaaf</strong>, tenzij een herstellingsteken (<code>♮</code>) dat opheft.
+        In plaats van voor elke noot een <code>♯</code> of <code>♭</code> te drukken, staan vaste voortekens direct <strong>naast de sleutel</strong> en veranderen ze automatisch die toonnamen in <strong>elk octaaf</strong>, tenzij een herstellingsteken (<code>♮</code>) dat opheft.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -850,7 +850,7 @@ registerRenderers("notation", {
       </div>
       <h4>Når fortegn styrer hele nodesystemet</h4>
       <p>
-        I stedet for at trykke <code>♯</code> eller <code>♭</code> foran hver takt står faste fortegn lige <strong>ved nøglen</strong> og ændrer automatisk disse toner i <strong>hver oktav</strong>, helt til et opløsningstegn (<code>♮</code>) ophæver det.
+        I stedet for at trykke <code>♯</code> eller <code>♭</code> foran hver node står faste fortegn lige <strong>ved nøglen</strong> og ændrer automatisk disse toner i <strong>hver oktav</strong>, helt til et opløsningstegn (<code>♮</code>) ophæver det.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -1064,7 +1064,7 @@ registerRenderers("notation", {
       </div>
       <h4>Når fortegn styrer hele notesystemet</h4>
       <p>
-        I stedet for å trykke <code>♯</code> eller <code>♭</code> foran hver takt står faste fortegn rett <strong>ved nøkkelen</strong> og endrer automatisk disse tonene i <strong>hver oktav</strong>, helt til et oppløsningstegn (<code>♮</code>) opphever det.
+        I stedet for å trykke <code>♯</code> eller <code>♭</code> foran hver note står faste fortegn rett <strong>ved nøkkelen</strong> og endrer automatisk disse tonene i <strong>hver oktav</strong>, helt til et oppløsningstegn (<code>♮</code>) opphever det.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -3645,7 +3645,7 @@ registerRenderers("notation", {
       </div>
       <h4>Kun etumerkit koskevat koko viivastoa</h4>
       <p>
-        Etumerkkiä <code>♯</code> tai <code>♭</code> ei paineta joka tahtiin, vaan etumerkintä on heti <strong>avaimen vieressä</strong> ja muuttaa samannimiset sävelet itsestään <strong>kaikissa oktaaveissa</strong>, ellei palautusmerkki (<code>♮</code>) kumoa sitä.
+        Etumerkkiä <code>♯</code> tai <code>♭</code> ei paineta jokaisen nuotin eteen, vaan etumerkintä on heti <strong>avaimen vieressä</strong> ja muuttaa samannimiset sävelet itsestään <strong>kaikissa oktaaveissa</strong>, ellei palautusmerkki (<code>♮</code>) kumoa sitä.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -4073,7 +4073,7 @@ registerRenderers("notation", {
       </div>
       <h4>記号が五線全体に効くとき</h4>
       <p>
-        小節ごとに<code>♯</code>や<code>♭</code>を書く代わりに、調号を<strong>音部記号のすぐ右</strong>に書きます。同じ名前の音すべてに、<strong>どのオクターブでも</strong>自動的に効きます。取り消せるのは、ナチュラル（<code>♮</code>）だけです。
+        音符ごとに<code>♯</code>や<code>♭</code>を書く代わりに、調号を<strong>音部記号のすぐ右</strong>に書きます。同じ名前の音すべてに、<strong>どのオクターブでも</strong>自動的に効きます。取り消せるのは、ナチュラル（<code>♮</code>）だけです。
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">
@@ -4287,7 +4287,7 @@ registerRenderers("notation", {
       </div>
       <h4>기호가 오선 전체에 적용될 때</h4>
       <p>
-        마디마다 <code>♯</code>이나 <code>♭</code>을 적는 대신, 조표를 <strong>음자리표 바로 오른쪽</strong>에 적어요. 이름이 같은 모든 음에 <strong>어느 옥타브에서나</strong> 저절로 적용돼요. 제자리표(<code>♮</code>)만이 이것을 취소할 수 있어요.
+        음표마다 <code>♯</code>이나 <code>♭</code>을 적는 대신, 조표를 <strong>음자리표 바로 오른쪽</strong>에 적어요. 이름이 같은 모든 음에 <strong>어느 옥타브에서나</strong> 저절로 적용돼요. 제자리표(<code>♮</code>)만이 이것을 취소할 수 있어요.
       </p>
       <div class="notation-knowledge-grid">
         <div class="notation-knowledge-card">

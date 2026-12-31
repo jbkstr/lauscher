@@ -234,8 +234,8 @@ const TUNER_SWEETENED_OFFSETS = Object.freeze({
 // Beispiel Bb: klingendes Bb3 erscheint als geschriebenes C4 (+2 Halbtöne).
 const TUNER_TRANSPOSITIONS = Object.freeze({
   C:  Object.freeze({ key: "C",  semis: 0, label: "C",  de: "C (klingend)", en: "C (concert)" }),
-  Bb: Object.freeze({ key: "Bb", semis: 2, label: "Bb", de: "Bb",           en: "Bb" }),
-  Eb: Object.freeze({ key: "Eb", semis: 9, label: "Eb", de: "Eb",           en: "Eb" }),
+  Bb: Object.freeze({ key: "Bb", semis: 2, label: "B♭", de: "B",            en: "Bb" }),
+  Eb: Object.freeze({ key: "Eb", semis: 9, label: "E♭", de: "Es",           en: "Eb" }),
   F:  Object.freeze({ key: "F",  semis: 7, label: "F",  de: "F",            en: "F" })
 });
 

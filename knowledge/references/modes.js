@@ -11,7 +11,7 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Grundprinzip</span>
-        <span class="k-ratio-chip">Relativ vs. Parallel</span>
+        <span class="k-ratio-chip">Zwei Arten zu vergleichen</span>
       </div>
       <h4>Was genau sind Modi (Kirchentonarten)?</h4>
       <p>
@@ -19,11 +19,11 @@ registerRenderers("modes", {
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Relativ (gleiche Tasten)</h5>
+          <h5>1. Gleiche Tasten (relativ)</h5>
           <p>Gut für Theorie &amp; Griffbilder: „D-Dorisch benutzt exakt dieselben Töne wie C-Dur.“ Fürs Gehör aber tückisch, weil oft noch C im Ohr nachklingt.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>2. Parallel (gleicher Grundton!)</h5>
+          <h5>2. Gleicher Grundton (Variante)</h5>
           <p><strong>Der Schlüssel fürs Gehör:</strong> Spiele alle 7 Modi von <code>C</code> aus! Dann zeigt ein einziger Charakterton sofort den Stimmungswechsel (z. B. <code>C → fis</code> = Lydisch, <code>C → b</code> = Mixolydisch).</p>
         </div>
       </div>
@@ -189,7 +189,7 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Kernprincipe</span>
-        <span class="k-ratio-chip">Relatief vs. parallel</span>
+        <span class="k-ratio-chip">Twee manieren om te vergelijken</span>
       </div>
       <h4>Wat zijn modi precies?</h4>
       <p>
@@ -197,11 +197,11 @@ registerRenderers("modes", {
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Relatief (dezelfde toetsen)</h5>
+          <h5>1. Dezelfde toetsen (relatief)</h5>
           <p>Handig voor het klavieroverzicht: “D dorisch gebruikt precies dezelfde toetsen als C majeur.” Voor je gehoor in het begin wel lastig, omdat C steeds als thuishaven probeert te klinken.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>2. Parallel (dezelfde grondtoon!)</h5>
+          <h5>2. Dezelfde grondtoon (gelijknamig)</h5>
           <p><strong>De sleutel voor gehoortraining:</strong> Speel alle 7 modi vanaf <code>C</code>! Nu verraadt één kenmerkende toon meteen de sfeer (bijv. <code>C → Fis</code> = lydisch, <code>C → Bes</code> = mixolydisch).</p>
         </div>
       </div>
@@ -367,7 +367,7 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Kjerneprinsipp</span>
-        <span class="k-ratio-chip">Relativ vs. parallell</span>
+        <span class="k-ratio-chip">To måter å sammenligne på</span>
       </div>
       <h4>Hva er egentlig modi (kirketonearter)?</h4>
       <p>
@@ -375,11 +375,11 @@ registerRenderers("modes", {
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Relativ (samme tangenter)</h5>
+          <h5>1. Samme tangenter (relativ)</h5>
           <p>Nyttig for oversikt på klaviaturet: «D-dorisk bruker nøyaktig de samme tangentene som C-dur.» For øret kan det være vrient i starten, fordi C hele tiden prøver å høres ut som hjemme.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>2. Parallell (samme grunntone!)</h5>
+          <h5>2. Samme grunntone (variant)</h5>
           <p><strong>Nøkkelen til hørelære:</strong> Spill alle 7 modi fra <code>C</code>! Da avslører én karaktertone stemningen med én gang (f.eks. <code>C → Fiss</code> = lydisk, <code>C → B</code> = miksolydisk).</p>
         </div>
       </div>
@@ -723,7 +723,7 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Główna zasada</span>
-        <span class="k-ratio-chip">Relatywnie vs. równolegle</span>
+        <span class="k-ratio-chip">Dwa sposoby porównywania</span>
       </div>
       <h4>Czym są tryby (skale kościelne / modalne)?</h4>
       <p>
@@ -731,11 +731,11 @@ registerRenderers("modes", {
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Podejście relatywne (Te same klawisze)</h5>
+          <h5>1. Te same klawisze (skale pokrewne)</h5>
           <p>Wygodne na klawiaturze: „D-dorycka używa tych samych białych klawiszy co C-dur”. Dla ucha bywa jednak zwodnicze, bo pamięć nadal ściąga do C jako domu.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>2. Podejście równoległe (Wspólna tonika!)</h5>
+          <h5>2. Wspólna tonika (skale jednoimienne)</h5>
           <p><strong>Klucz do kształcenia słuchu:</strong> zagraj wszystkie 7 skal od dźwięku <code>C</code>! Wtedy jedna nuta charakterystyczna natychmiast zdradza nastrój (np. <code>C → Fis</code> = lidyjska, <code>C → B</code> = miksolidyjska).</p>
         </div>
       </div>
@@ -968,7 +968,7 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Головний принцип</span>
-        <span class="k-ratio-chip">Відносний vs. паралельний</span>
+        <span class="k-ratio-chip">Два способи порівняння</span>
       </div>
       <h4>Що таке лади (церковні модуси)?</h4>
       <p>
@@ -976,11 +976,11 @@ registerRenderers("modes", {
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Відносний погляд (Ті самі клавіші)</h5>
+          <h5>1. Ті самі клавіші (споріднені лади)</h5>
           <p>Зручно для орієнтації на клавіатурі: «Ре дорійський має ті самі білі клавіші, що й До мажор». Проте на слух спершу підступно, бо вухо ще тягне до До як до дому.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>2. Паралельний погляд (Спільна тоніка!)</h5>
+          <h5>2. Спільна тоніка (однойменні лади)</h5>
           <p><strong>Ключ для розвитку слуху:</strong> грай усі 7 ладів від ноти <code>C</code>! Тоді єдина характерна нота миттєво видає настрій (напр. <code>C → F#</code> = лідійський, <code>C → Bb</code> = міксолідійський).</p>
         </div>
       </div>
@@ -1222,7 +1222,7 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Grundprincip</span>
-        <span class="k-ratio-chip">Relativt eller parallellt</span>
+        <span class="k-ratio-chip">Två sätt att jämföra</span>
       </div>
       <h4>Vad är egentligen modus (kyrkotonarter)?</h4>
       <p>
@@ -1230,11 +1230,11 @@ registerRenderers("modes", {
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Relativt (samma tangenter)</h5>
+          <h5>1. Samma tangenter (relativt)</h5>
           <p>Bra för teori &amp; greppbilder: ”D-dorisk använder exakt samma toner som C-dur.” Men lömskt för gehöret, eftersom C ofta klingar kvar i örat.</p>
         </div>
         <div class="k-compare-box is-peach">
-          <h5>2. Parallellt (samma grundton!)</h5>
+          <h5>2. Samma grundton (variant)</h5>
           <p><strong>Nyckeln för gehöret:</strong> Spela alla 7 modus från <code>C</code>! Då visar en enda karaktärston direkt hur stämningen byts (t.ex. <code>C → fiss</code> = lydisk, <code>C → bess</code> = mixolydisk).</p>
         </div>
       </div>
@@ -1756,7 +1756,7 @@ registerRenderers("modes", {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">Alapelv</span>
-        <span class="k-ratio-chip">Relatív és párhuzamos</span>
+        <span class="k-ratio-chip">Kétféle összehasonlítás</span>
       </div>
       <h4>Mik pontosan a móduszok (modális hangsorok)?</h4>
       <p>
@@ -1764,7 +1764,7 @@ registerRenderers("modes", {
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
-          <h5>1. Relatív (azonos billentyűk)</h5>
+          <h5>1. Azonos billentyűk (relatív)</h5>
           <p>Elmélethez és fogásképekhez jó: „a D-dór pontosan ugyanazokat a hangokat használja, mint a C-dúr.” A fülnek viszont csalóka, mert gyakran még a C cseng tovább benne.</p>
         </div>
         <div class="k-compare-box is-peach">

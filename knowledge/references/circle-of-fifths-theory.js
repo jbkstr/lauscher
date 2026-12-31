@@ -64,7 +64,7 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>1. Alle 6 Song-Akkorde auf einen Blick</strong>
-            Schau auf den markierten 3er-Nachbarblock oben im Rad: Deine Tonika plus linker und rechter Nachbar liefern sofort <strong>alle 6 Hauptakkorde der Tonart</strong> (außen <code>IV – I – V</code>, innen <code>ii – vi – iii</code>)! Unzählige Pop-, Rock-, Folk- und Filmstücke bewegen sich exakt in diesem Tortenblock.
+            Schau auf den markierten 3er-Nachbarblock oben im Rad: Deine Tonika plus linker und rechter Nachbar liefern sofort <strong>die sechs wichtigsten Akkorde der Tonart</strong> (außen <code>IV – I – V</code>, innen <code>ii – vi – iii</code>)! Unzählige Pop-, Rock-, Folk- und Filmstücke bewegen sich exakt in diesem Tortenblock.
           </div>
           <div class="physics-fact-item">
             <strong>2. Mühelos Transponieren &amp; Kapodaster nutzen</strong>
@@ -76,7 +76,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Gehörbildung &amp; Harmonie-Antizipation</strong>
-            Berühmte Jazz- &amp; Pop-Ketten wie <code>iii – vi – ii – V – I</code> (<strong>Quintfallsequenz</strong>) wandern exakt ein Feld nach dem anderen <em>gegen den Uhrzeigersinn</em> zur Tonika! Dein Ohr lernt so die geometrische Schwerkraft von Akkordfolgen.
+            In berühmten Jazz- &amp; Pop-Ketten wie <code>iii – vi – ii – V – I</code> (<strong>Quintfallsequenz</strong>) wandern die Grundtöne Feld für Feld <em>gegen den Uhrzeigersinn</em> zur Tonika (<code>E → A → D → G → C</code>)! Dein Ohr lernt so die geometrische Schwerkraft von Akkordfolgen.
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Faster Ear Training &amp; Reading</strong>
-            Notice how famous Jazz/Pop circle progressions (<code>iii – vi – ii – V – I</code>) walk <em>counter-clockwise</em> around the outer/inner rings one wedge at a time! Your ear starts anticipating chord roots geometrically instead of guessing blindly.
+            Notice how the roots of famous Jazz/Pop circle progressions (<code>iii – vi – ii – V – I</code>) walk <em>counter-clockwise</em> one wedge at a time (<code>E → A → D → G → C</code>)! Your ear starts anticipating chord roots geometrically instead of guessing blindly.
           </div>
         </div>
       </div>
@@ -288,7 +288,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Sneller gehoor trainen &amp; noten lezen</strong>
-            Merk op hoe beroemde jazz- en popprogressies (<code>iii – vi – ii – V – I</code>) vakje voor vakje <em>tegen de klok in</em> door de buiten- en binnenring lopen! Je gehoor gaat grondtonen als het ware geometrisch aanvoelen in plaats van blind te gokken.
+            Merk op hoe de grondtonen van beroemde jazz- en popprogressies (<code>iii – vi – ii – V – I</code>) vakje voor vakje <em>tegen de klok in</em> lopen (<code>E → A → D → G → C</code>)! Je gehoor gaat grondtonen als het ware geometrisch aanvoelen in plaats van blind te gokken.
           </div>
         </div>
       </div>
@@ -394,7 +394,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Hurtigere hørelære &amp; nodelæsning</strong>
-            Læg mærke til hvordan berømte jazz- og popprogressioner (<code>iii – vi – ii – V – I</code>) vandrer felt for felt <em>mod klokken</em> gennem yder- og inderringen! Øret begynder at føle grundtoner nærmest geometrisk i stedet for at gætte i blinde.
+            Læg mærke til, hvordan grundtonerne i berømte jazz- og popprogressioner (<code>iii – vi – ii – V – I</code>) vandrer felt for felt <em>mod uret</em> (<code>E → A → D → G → C</code>)! Øret begynder at føle grundtoner nærmest geometrisk i stedet for at gætte i blinde.
           </div>
         </div>
       </div>
@@ -500,7 +500,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Raskere hørelære &amp; notelesing</strong>
-            Legg merke til hvordan berømte jazz- og popprogresjoner (<code>iii – vi – ii – V – I</code>) vandrer felt for felt <em>mot klokken</em> gjennom ytter- og innerringen! Øret begynner å føle grunntoner nærmest geometrisk i stedet for å gjette i blinde.
+            Legg merke til hvordan grunntonene i berømte jazz- og popprogresjoner (<code>iii – vi – ii – V – I</code>) vandrer felt for felt <em>mot klokken</em> (<code>E → A → D → G → C</code>)! Øret begynner å føle grunntoner nærmest geometrisk i stedet for å gjette i blinde.
           </div>
         </div>
       </div>
@@ -606,7 +606,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Oreille harmonique &amp; Lecture accélérées</strong>
-            Remarque comment les célèbres marches jazz/pop (<code>iii – vi – ii – V – I</code>) avancent <em>dans le sens antihoraire</em> cran après cran sur la roue ! Ton oreille anticipe géométriquement la fondamentale suivante.
+            Remarque comment les fondamentales des célèbres marches jazz/pop (<code>iii – vi – ii – V – I</code>) avancent <em>dans le sens antihoraire</em> cran après cran sur la roue (<code>Mi → La → Ré → Sol → Do</code>) ! Ton oreille anticipe géométriquement la fondamentale suivante.
           </div>
         </div>
       </div>
@@ -712,7 +712,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Oído armónico &amp; lectura más rápidos</strong>
-            ¡Fíjate en cómo las famosas progresiones de jazz/pop (<code>iii – vi – ii – V – I</code>) avanzan <em>en sentido antihorario</em> paso a paso por la rueda! Tu oído anticipa geométricamente la siguiente fundamental.
+            ¡Fíjate en cómo las fundamentales de las famosas progresiones de jazz/pop (<code>iii – vi – ii – V – I</code>) avanzan <em>en sentido antihorario</em> paso a paso por la rueda (<code>Mi → La → Re → Sol → Do</code>)! Tu oído anticipa geométricamente la siguiente fundamental.
           </div>
         </div>
       </div>
@@ -818,7 +818,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Orecchio armonico &amp; lettura più rapidi</strong>
-            Nota come le celebri progressioni jazz e pop (<code>iii – vi – ii – V – I</code>) avanzino <em>in senso antiorario</em> passo dopo passo sulla ruota! Il tuo orecchio anticipa geometricamente la fondamentale successiva.
+            Nota come le fondamentali delle celebri progressioni jazz e pop (<code>iii – vi – ii – V – I</code>) avanzino <em>in senso antiorario</em> passo dopo passo sulla ruota (<code>Mi → La → Re → Sol → Do</code>)! Il tuo orecchio anticipa geometricamente la fondamentale successiva.
           </div>
         </div>
       </div>
@@ -912,7 +912,7 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>1. Gotowa mapa akordów na dżemy i piosenki</strong>
-            Spójrz na podświetlony 3-sektorowy klin na tarczy: Twoja tonika plus lewy i prawy sąsiad dają <strong>wszystkie 6 głównych akordów diatonicznych</strong> tonacji (<code>IV – I – V</code> na zewnątrz + <code>ii – vi – iii</code> wewnątrz)! Tysiące hitów mieszczą się w tym jednym wycinku.
+            Spójrz na podświetlony 3-sektorowy klin na tarczy: Twoja tonika plus lewy i prawy sąsiad dają <strong>sześć najważniejszych akordów diatonicznych</strong> tonacji (<code>IV – I – V</code> na zewnątrz + <code>ii – vi – iii</code> wewnątrz)! Tysiące hitów mieszczą się w tym jednym wycinku.
           </div>
           <div class="physics-fact-item">
             <strong>2. Błyskawiczna transpozycja i kapodaster</strong>
@@ -924,7 +924,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Szybsze granie ze słuchu i czytanie</strong>
-            Widzisz, jak klasyczna sekwencja jazzowa i popowa (<code>iii – vi – ii – V – I</code>) kroczy po kole <em>przeciwnie do wskazówek zegara</em> sektor po sektorze? Ucho zaczyna przewidywać ruch basu geometrycznie zamiast zgadywać.
+            Widzisz, jak prymy klasycznej sekwencji jazzowej i popowej (<code>iii – vi – ii – V – I</code>) kroczą po kole <em>przeciwnie do wskazówek zegara</em> sektor po sektorze (<code>E → A → D → G → C</code>)? Ucho zaczyna przewidywać ruch basu geometrycznie zamiast zgadywać.
           </div>
         </div>
       </div>
@@ -1014,7 +1014,7 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
-            <strong>1. Všech 6 akordů písně na jeden pohled</strong> Podívej se na vyznačený blok tří sousedů nahoře v kruhu: tónika s levým a pravým sousedem hned dají <strong>všech 6 hlavních akordů tóniny</strong> (venku <code>IV – I – V</code>, uvnitř <code>ii – vi – iii</code>)! Nespočet popových, rockových, folkových a filmových skladeb se pohybuje přesně v tomto bloku.
+            <strong>1. Všech 6 akordů písně na jeden pohled</strong> Podívej se na vyznačený blok tří sousedů nahoře v kruhu: tónika s levým a pravým sousedem hned dají <strong>šest nejdůležitějších akordů tóniny</strong> (venku <code>IV – I – V</code>, uvnitř <code>ii – vi – iii</code>)! Nespočet popových, rockových, folkových a filmových skladeb se pohybuje přesně v tomto bloku.
           </div>
           <div class="physics-fact-item">
             <strong>2. Snadno transponovat a používat kapodastr</strong> Je píseň na zpívání moc vysoko? Posuň v duchu celý balíček tří sousedních akordů o jedno nebo dvě pole dál – vnitřní vztahy zůstanou stejné (<code>C–G–Am–F</code> se o jedno pole vpravo změní na <code>G–D–Em–C</code>, o dvě vlevo na <code>B–F–Gm–Es</code>).
@@ -1023,7 +1023,7 @@ registerRenderers("circleOfFifthsTheory", {
             <strong>3. Přirozené změny tóniny (modulace)</strong> Přímí sousedé v kruhu sdílejí <strong>6 ze 7 tónů</strong> – ideální pro nenápadné, plynulé přechody do refrénu nebo bridge. Skok na protější stranu kruhu (6 kroků / tritónový pól) naopak přinese největší kontrast.
           </div>
           <div class="physics-fact-item">
-            <strong>4. Trénink sluchu a předvídání harmonie</strong> Slavné jazzové a popové řetězy jako <code>iii – vi – ii – V – I</code> (<strong>kvintová sekvence</strong>) putují přesně po jednom poli <em>proti směru hodinových ručiček</em> k tónice! Ucho se tak učí geometrickou přitažlivost akordových postupů.
+            <strong>4. Trénink sluchu a předvídání harmonie</strong> Ve slavných jazzových a popových řetězech jako <code>iii – vi – ii – V – I</code> (<strong>kvintová sekvence</strong>) putují základní tóny pole po poli <em>proti směru hodinových ručiček</em> k tónice (<code>E → A → D → G → C</code>)! Ucho se tak učí geometrickou přitažlivost akordových postupů.
           </div>
         </div>
       </div>
@@ -1128,7 +1128,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Daha hızlı armonik kulak &amp; okuma</strong>
-            Ünlü caz ve pop yürüyüşlerinin (<code>iii – vi – ii – V – I</code>) çark üzerinde adım adım <em>saat yönünün tersinde</em> ilerlediğine dikkat et! Kulağın bir sonraki kök sesi geometrik olarak önceden sezer.
+            Ünlü caz ve pop yürüyüşlerinde (<code>iii – vi – ii – V – I</code>) kök seslerin çark üzerinde adım adım <em>saat yönünün tersinde</em> ilerlediğine dikkat et (<code>Mi → La → Re → Sol → Do</code>)! Kulağın bir sonraki kök sesi geometrik olarak önceden sezer.
           </div>
         </div>
       </div>
@@ -1222,7 +1222,7 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>1. Готова карта акордів для джемів і пісень</strong>
-            Поглянь на підсвічений 3-секторний клин угорі: твоя тоніка плюс лівий і правий сусіди дають <strong>усі 6 головних діатонічних акордів</strong> тональності (<code>IV – I – V</code> зовні + <code>ii – vi – iii</code> всередині)! Тисячі поп-, рок- та фолк-хітів тримаються виключно в цьому секторі.
+            Поглянь на підсвічений 3-секторний клин угорі: твоя тоніка плюс лівий і правий сусіди дають <strong>шість найважливіших діатонічних акордів</strong> тональності (<code>IV – I – V</code> зовні + <code>ii – vi – iii</code> всередині)! Тисячі поп-, рок- та фолк-хітів тримаються виключно в цьому секторі.
           </div>
           <div class="physics-fact-item">
             <strong>2. Миттєве транспонування й каподастр</strong>
@@ -1234,7 +1234,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Швидше підбирання на слух і читання</strong>
-            Помітив, що культова джазова й поп-секвенція (<code>iii – vi – ii – V – I</code>) крокує по колу <em>проти годинникової стрілки</em> сектор за сектором? Твоє вухо починає передбачати рух баса геометрично, а не навмання.
+            Зверни увагу: основні тони відомої джазової й поп-секвенції (<code>iii – vi – ii – V – I</code>) крокують по колу <em>проти годинникової стрілки</em> сектор за сектором (<code>E → A → D → G → C</code>)! Твоє вухо починає передбачати рух баса геометрично, а не навмання.
           </div>
         </div>
       </div>
@@ -1340,7 +1340,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. تیز سماعت</strong>
-            مشہور جاز سلسلہ (<code>iii – vi – ii – V – I</code>) دائرے کے گرد الٹی سمت ایک ایک قدم چلتا ہے!
+            مشہور جاز سلسلے (<code>iii – vi – ii – V – I</code>) کے بنیادی سُر دائرے کے گرد الٹی سمت ایک ایک قدم چلتے ہیں (<code>E → A → D → G → C</code>)!
           </div>
         </div>
       </div>
@@ -1446,7 +1446,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. أذن هارمونية وقراءة أسرع</strong>
-            لاحظ كيف تسير تتابعات الجاز والبوب الشهيرة (<code>iii – vi – ii – V – I</code>) خطوة بخطوة <em>عكس عقارب الساعة</em> حول العجلة! فتبدأ أذنك بتوقع النغمة الأساسية التالية هندسياً بدلاً من التخمين.
+            لاحظ كيف تسير النغمات الأساسية في تتابعات الجاز والبوب الشهيرة (<code>iii – vi – ii – V – I</code>) خطوة بخطوة <em>عكس عقارب الساعة</em> حول العجلة (<code>E → A → D → G → C</code>)! فتبدأ أذنك بتوقع النغمة الأساسية التالية هندسياً بدلاً من التخمين.
           </div>
         </div>
       </div>
@@ -1539,7 +1539,7 @@ registerRenderers("circleOfFifthsTheory", {
       <div class="k-accordion-body">
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
-            <strong>1. Alla 6 låtackord i en blick</strong> Titta på det markerade blocket med 3 grannar högst upp i hjulet: din tonika plus grannen till vänster och till höger ger direkt <strong>tonartens 6 huvudackord</strong> (ytterst <code>IV – I – V</code>, innerst <code>ii – vi – iii</code>)! Oräkneliga pop-, rock-, folk- och filmlåtar rör sig just i det blocket.
+            <strong>1. Alla 6 låtackord i en blick</strong> Titta på det markerade blocket med 3 grannar högst upp i hjulet: din tonika plus grannen till vänster och till höger ger direkt <strong>tonartens sex viktigaste ackord</strong> (ytterst <code>IV – I – V</code>, innerst <code>ii – vi – iii</code>)! Oräkneliga pop-, rock-, folk- och filmlåtar rör sig just i det blocket.
           </div>
           <div class="physics-fact-item">
             <strong>2. Transponera &amp; använd capo utan möda</strong> Är en låt för hög att sjunga? Skjut hela ackordpaketet ett eller två fält vidare i tanken. De inre förhållandena är desamma (<code>C–G–Am–F</code> blir ett steg åt höger <code>G–D–Em–C</code>, två åt vänster <code>B–F–Gm–Ess</code>).
@@ -1548,7 +1548,7 @@ registerRenderers("circleOfFifthsTheory", {
             <strong>3. Naturliga tonartsbyten (modulation)</strong> Direkta grannar i cirkeln delar <strong>6 av 7 toner</strong>, idealiskt för diskreta, flytande övergångar till refrängen eller sticket. Ett språng till motsatta sidan av cirkeln (6 steg / tritonuspolen) ger däremot största möjliga kontrast.
           </div>
           <div class="physics-fact-item">
-            <strong>4. Gehörsträning &amp; känsla för nästa ackord</strong> Kända jazz- och popkedjor som <code>iii – vi – ii – V – I</code> (<strong>kvintfallssekvens</strong>) vandrar exakt ett fält i taget <em>moturs</em> mot tonikan! Örat lär sig på så sätt ackordföljdernas geometriska tyngdkraft.
+            <strong>4. Gehörsträning &amp; känsla för nästa ackord</strong> I kända jazz- och popkedjor som <code>iii – vi – ii – V – I</code> (<strong>kvintfallssekvens</strong>) vandrar grundtonerna ett fält i taget <em>moturs</em> mot tonikan (<code>E → A → D → G → C</code>)! Örat lär sig på så sätt ackordföljdernas geometriska tyngdkraft.
           </div>
         </div>
       </div>
@@ -1650,7 +1650,7 @@ registerRenderers("circleOfFifthsTheory", {
             <strong>3. Φυσικές αλλαγές τονικότητας (μετατροπίες)</strong> Τα διπλανά κομμάτια διαφέρουν σε <strong>μία μόνο νότα</strong> (6 κοινές στις 7!), γι’ αυτό οι μετατροπίες από κουπλέ σε γέφυρα κυλούν ομαλά. Αν πηδήξεις ακριβώς απέναντι (6 βήματα / τρίτονο), αλλάζουν σχεδόν όλες οι νότες, με το μέγιστο κινηματογραφικό σοκ.
           </div>
           <div class="physics-fact-item">
-            <strong>4. Πιο γρήγορη ακοή και ανάγνωση</strong> Πρόσεξε πώς οι γνωστές διαδοχές της τζαζ και της ποπ (<code>iii – vi – ii – V – I</code>) περπατούν <em>αριστερόστροφα</em> στον κύκλο, ένα κομμάτι κάθε φορά! Το αυτί σου αρχίζει να προβλέπει τις θεμελίους γεωμετρικά και δεν μαντεύει στα τυφλά.
+            <strong>4. Πιο γρήγορη ακοή και ανάγνωση</strong> Πρόσεξε πώς οι θεμέλιοι στις γνωστές διαδοχές της τζαζ και της ποπ (<code>iii – vi – ii – V – I</code>) περπατούν <em>αριστερόστροφα</em> στον κύκλο, ένα κομμάτι κάθε φορά (<code>μι → λα → ρε → σολ → ντο</code>)! Το αυτί σου αρχίζει να προβλέπει τις θεμελίους γεωμετρικά και δεν μαντεύει στα τυφλά.
           </div>
         </div>
       </div>
@@ -1752,7 +1752,7 @@ registerRenderers("circleOfFifthsTheory", {
             <strong>3. Luontevia sävellajin vaihtoja (modulaatioita)</strong> Vierekkäisissä lohkoissa eroaa <strong>vain yksi sävel</strong> (6 seitsemästä on yhteisiä!), joten modulaatio säkeistöstä väliosaan tuntuu saumattomalta. Hyppy suoraan ympyrän yli (6 askelta / tritonus) vaihtaa lähes kaikki sävelet ja yllättää kuin elokuvassa.
           </div>
           <div class="physics-fact-item">
-            <strong>4. Nopeampaa kuulemista ja lukemista</strong> Huomaa, miten jazzin ja popin tutut kulut (<code>iii – vi – ii – V – I</code>) kulkevat ympyrällä <em>vastapäivään</em> lohko kerrallaan! Korvasi alkaa ennakoida sointujen pohjasäveliä kuin kartalta eikä arvaa sokkona.
+            <strong>4. Nopeampaa kuulemista ja lukemista</strong> Huomaa, miten jazzin ja popin tuttujen kulkujen (<code>iii – vi – ii – V – I</code>) pohjasävelet kulkevat ympyrällä <em>vastapäivään</em> lohko kerrallaan (<code>E → A → D → G → C</code>)! Korvasi alkaa ennakoida sointujen pohjasäveliä kuin kartalta eikä arvaa sokkona.
           </div>
         </div>
       </div>
@@ -1854,7 +1854,7 @@ registerRenderers("circleOfFifthsTheory", {
             <strong>3. Mudanças de tonalidade naturais (modulações)</strong> Fatias vizinhas diferem em <strong>uma única nota</strong> (6 das 7 são iguais!), e por isso modulações da estrofe à ponte soam sem emendas. Saltar direto para o lado oposto do círculo (6 passos / polo do trítono) muda quase todas as notas, com o máximo choque de cinema.
           </div>
           <div class="physics-fact-item">
-            <strong>4. Treino auditivo &amp; leitura mais rápidos</strong> Repare como as famosas progressões de quintas do jazz e do pop (<code>iii – vi – ii – V – I</code>) andam <em>no sentido anti-horário</em>, fatia por fatia! O ouvido passa a prever as fundamentais geometricamente, em vez de chutar.
+            <strong>4. Treino auditivo &amp; leitura mais rápidos</strong> Repare como as fundamentais das famosas progressões de quintas do jazz e do pop (<code>iii – vi – ii – V – I</code>) andam <em>no sentido anti-horário</em>, fatia por fatia (<code>Mi → Lá → Ré → Sol → Dó</code>)! O ouvido passa a prever as fundamentais geometricamente, em vez de chutar.
           </div>
         </div>
       </div>
@@ -1956,7 +1956,7 @@ registerRenderers("circleOfFifthsTheory", {
             <strong>3. 自然な転調</strong> 隣どうしの調は、<strong>音が1つしか</strong>違いません（7つのうち6つが共通！）。だからCメロへの転調が、なめらかに聞こえます。円の反対側（6歩、トライトーンの位置）へ跳ぶと、ほとんどの音が変わり、映画のような衝撃が生まれます。
           </div>
           <div class="physics-fact-item">
-            <strong>4. 聴き取りと読譜が速くなる</strong> ジャズやポップスの有名な進行（<code>iii – vi – ii – V – I</code>）は、円の上を1つずつ<em>反時計回り</em>に進みます！ 耳が当てずっぽうではなく、図形としてコードの根音を先読みするようになります。
+            <strong>4. 聴き取りと読譜が速くなる</strong> ジャズやポップスの有名な進行（<code>iii – vi – ii – V – I</code>）では、根音が円の上を1つずつ<em>反時計回り</em>に進みます（<code>E → A → D → G → C</code>）！ 耳が当てずっぽうではなく、図形としてコードの根音を先読みするようになります。
           </div>
         </div>
       </div>
@@ -2058,7 +2058,7 @@ registerRenderers("circleOfFifthsTheory", {
             <strong>3. 자연스러운 조바꿈</strong> 바로 옆의 조끼리는 <strong>음이 하나만</strong> 달라요(일곱 음 가운데 여섯이 같아요!). 그래서 브리지로 가는 조바꿈이 매끄럽게 들려요. 원의 반대쪽(여섯 걸음, 트라이톤 거리)으로 뛰면 거의 모든 음이 바뀌어 영화처럼 강렬해요.
           </div>
           <div class="physics-fact-item">
-            <strong>4. 듣기와 악보 읽기가 빨라져요</strong> 재즈와 팝의 유명한 진행(<code>iii – vi – ii – V – I</code>)은 원 위를 한 칸씩 <em>시계 반대 방향</em>으로 걸어요! 귀가 짐작하지 않고 코드의 근음을 그림으로 미리 내다보게 돼요.
+            <strong>4. 듣기와 악보 읽기가 빨라져요</strong> 재즈와 팝의 유명한 진행(<code>iii – vi – ii – V – I</code>)에서는 근음이 원 위를 한 칸씩 <em>시계 반대 방향</em>으로 걸어요(<code>E → A → D → G → C</code>)! 귀가 짐작하지 않고 코드의 근음을 그림으로 미리 내다보게 돼요.
           </div>
         </div>
       </div>
@@ -2152,7 +2152,7 @@ registerRenderers("circleOfFifthsTheory", {
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>1. A dal mind a 6 akkordja egy pillantásra</strong>
-            Nézd meg a kerék tetején kijelölt hármas szomszédságot: a tonikád a bal és a jobb szomszédjával együtt azonnal megadja <strong>a hangnem mind a 6 fő akkordját</strong> (kívül <code>IV – I – V</code>, belül <code>ii – vi – iii</code>)! Számtalan pop-, rock-, folk- és filmzene mozog pontosan ezen a cikkelyen belül.
+            Nézd meg a kerék tetején kijelölt hármas szomszédságot: a tonikád a bal és a jobb szomszédjával együtt azonnal megadja <strong>a hangnem hat legfontosabb akkordját</strong> (kívül <code>IV – I – V</code>, belül <code>ii – vi – iii</code>)! Számtalan pop-, rock-, folk- és filmzene mozog pontosan ezen a cikkelyen belül.
           </div>
           <div class="physics-fact-item">
             <strong>2. Könnyed transzponálás és kápóhasználat</strong>
@@ -2164,7 +2164,7 @@ registerRenderers("circleOfFifthsTheory", {
           </div>
           <div class="physics-fact-item">
             <strong>4. Hallásfejlesztés és a harmóniák előrehallása</strong>
-            A híres jazz- és popláncok, mint a <code>iii – vi – ii – V – I</code> (<strong>kvinteséses szekvencia</strong>), pontosan mezőről mezőre vándorolnak <em>az óramutató járásával ellentétesen</em> a tonika felé! A füled így tanulja meg az akkordmenetek geometriai nehézkedését.
+            A híres jazz- és popláncokban, mint a <code>iii – vi – ii – V – I</code> (<strong>kvinteséses szekvencia</strong>), az alaphangok mezőről mezőre vándorolnak <em>az óramutató járásával ellentétesen</em> a tonika felé (<code>E → A → D → G → C</code>)! A füled így tanulja meg az akkordmenetek geometriai nehézkedését.
           </div>
         </div>
       </div>

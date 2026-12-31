@@ -224,7 +224,7 @@ function melodyDictationLevelSub(level) {
     case 2: return tr("Dreiertakt mit Punktierungen", "Triple meter with dotted values");
     case 3: return tr("Vier Takte mit Pausen, Punktierung & Bindung", "Four bars with rests, dots & ties");
     case 4: return tr("Zusammengesetzter 6/8-Takt in Dur", "Compound 6/8 meter in major");
-    case 5: return tr("4/4, 3/4 & 6/8 mit erhöhtem Leitton & Haltebögen", "4/4, 3/4 & 6/8 with raised leading tone & ties");
+    case 5: return tr("4/4, 3/4 & 6/8 mit erhöhter 7. Stufe & Haltebögen", "4/4, 3/4 & 6/8 with raised 7th & ties");
     case 6: return tr("Dur & harmonisch Moll · Kadenz & eigene Vorzeichen", "Major & harmonic minor · cadence & own key signature");
     default: return "";
   }

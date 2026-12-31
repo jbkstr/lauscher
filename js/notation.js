@@ -375,10 +375,15 @@ function getNotationLedgerDescription(staffStep) {
     return tr("Im 5-Linien-System", "Inside the 5-line staff");
   }
   const n = ledgers.length;
+  const besideLine = staffStep % 2 !== 0; // Zwischenraum hinter der letzten Hilfslinie
   if (staffStep < 0) {
-    return tf("{n}. Hilfslinie unten", "{n} ledger line(s) below", { n });
+    return besideLine
+      ? tf("Unter der {n}. Hilfslinie", "Below ledger line {n}", { n })
+      : tf("{n}. Hilfslinie unten", "{n} ledger line(s) below", { n });
   }
-  return tf("{n}. Hilfslinie oben", "{n} ledger line(s) above", { n });
+  return besideLine
+    ? tf("Über der {n}. Hilfslinie", "Above ledger line {n}", { n })
+    : tf("{n}. Hilfslinie oben", "{n} ledger line(s) above", { n });
 }
 
 /**
@@ -1512,7 +1517,7 @@ const HARMONIC_DATA = {
     // Terzverdopplung im Sextakkord, im Quartsextvorhalt die Quinte verdoppelt).
     "I6":    { roman: "I⁶",    label: "Tonika-Sextakkord", short: "Terz im Bass",  semitones: 0,  type: "maj",  bassOffset: 4,  upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "I64":   { roman: "I⁶₄",   label: "Quartsextvorhalt",  short: "Quinte im Bass", semitones: 0, type: "maj",  bassOffset: 7,  upper: [0, 4, 7] },
-    "ii6":   { roman: "ii⁶",   label: "Subdominant-Sextakkord", semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
+    "ii6":   { roman: "ii⁶",   label: "Sextakkord der Subdominant-Parallele", semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
     "ii65":  { roman: "ii⁶₅",  label: "Subdominante mit Sixte ajoutée", semitones: 2, type: "m7", bassOffset: 5, upper: [0, 7, 10] },
     "V6":    { roman: "V⁶",    label: "Dominant-Sextakkord", short: "Leitton im Bass", semitones: 7, type: "maj", bassOffset: 11, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
     "V65":   { roman: "V⁶₅",   label: "Dominant-Quintsextakkord", semitones: 7,  type: "dom7", bassOffset: 11, upper: [0, 7, 10] },
@@ -2210,7 +2215,7 @@ const RHYTHM_DICTATION_CELLS = {
   sixteenth4:       { key: "sixteenth4",       symbol: "♬",     short: "4×16tel",       label: "Vier Sechzehntel",                  offsets: [0, 0.25, 0.5, 0.75] },
   dotEighth16:      { key: "dotEighth16",      symbol: "♩.♬",  short: "Lang–kurz",     label: "Punktierte Achtel + Sechzehntel",   offsets: [0, 0.75] },
   sixteenDotEighth: { key: "sixteenDotEighth", symbol: "♬♩.",  short: "Kurz–lang",     label: "Sechzehntel + punktierte Achtel",   offsets: [0, 0.25] },
-  sync16:           { key: "sync16",           symbol: "Synk.", short: "16.-Synkope",   label: "16tel-Pause + 16tel-Synkopen",      offsets: [0.25, 0.75] }
+  sync16:           { key: "sync16",           symbol: "Synk.", short: "16tel-Synkope",   label: "16tel-Pause + 16tel-Synkopen",      offsets: [0.25, 0.75] }
 };
 
 const RHYTHM_DICTATION_LEVELS = {
@@ -2411,7 +2416,7 @@ function getRhythmCellSVG(cellKey, width = 44, height = 26) {
 }
 
 const RHYTHM_GROOVE_STYLES = {
-  march:       { key: "march",       symbol: "1 & 3",  roman: "Marsch",   short: "Betonung 1 & 3",     label: "Marsch (Snare auf 1 & 3)" },
+  march:       { key: "march",       symbol: "1 & 3",  roman: "Marsch",   short: "Betonung 1 & 3",     label: "Marsch (Betonung auf 1 & 3)" },
   backbeat:    { key: "backbeat",    symbol: "2 & 4",  roman: "Backbeat", short: "Pop/Rock 2 & 4",     label: "Backbeat (Snare auf 2 & 4)" },
   syncopation: { key: "syncopation", symbol: "Off",    roman: "Synkope",  short: "Betonte „und“",      label: "Synkopen-Groove (Offbeats)" },
   swing:       { key: "swing",       symbol: "Swing",  roman: "Swing",    short: "Federnde Triole",    label: "Swing / Shuffle (triolisch)" },
@@ -2686,7 +2691,7 @@ const PROD_FREQUENCIES = {
   "125":   { key: "125",   freqHz: 125,   symbol: "125 Hz",  roman: "125 Hz",  short: "Bass",     label: "125 Hz – Bass-Druck & Wärme" },
   "250":   { key: "250",   freqHz: 250,   symbol: "250 Hz",  roman: "250 Hz",  short: "Fülle",    label: "250 Hz – Tiefmitten („Matsch“-Zone)" },
   "500":   { key: "500",   freqHz: 500,   symbol: "500 Hz",  roman: "500 Hz",  short: "Holz",     label: "500 Hz – Untere Mitten („Karton“)" },
-  "800":   { key: "800",   freqHz: 800,   symbol: "800 Hz",  roman: "800 Hz",  short: "Bauch",    label: "800 Hz – Nasale Mitten & Holz" },
+  "800":   { key: "800",   freqHz: 800,   symbol: "800 Hz",  roman: "800 Hz",  short: "Mitten",   label: "800 Hz – Nasale Mitten & Holz" },
   "1000":  { key: "1000",  freqHz: 1000,  symbol: "1 kHz",   roman: "1 kHz",   short: "Kern",     label: "1 kHz – Zentrales Mittelband" },
   "1600":  { key: "1600",  freqHz: 1600,  symbol: "1,6 kHz", roman: "1,6 kHz", short: "Attack",   label: "1,6 kHz – Obermitten & Ansprache" },
   "2000":  { key: "2000",  freqHz: 2000,  symbol: "2 kHz",   roman: "2 kHz",   short: "Präsenz",  label: "2 kHz – Stimm-Fokus & Präsenz" },
@@ -2761,7 +2766,7 @@ const MODES_TRAINING_DATA = {
     vampOffsets: [[0, 3, 6, 10], [1, 5, 8]]
   },
   "harm_minor": {
-    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit ♯7",
+    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit ♮7",
     label: "Harmonisch Moll (♭6 & Leitton 7)",
     intervals: [0, 2, 3, 5, 7, 8, 11, 12],
     charTurn: [0, 3, 7, 8, 11, 12],

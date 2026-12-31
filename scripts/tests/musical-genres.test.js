@@ -15,7 +15,10 @@ module.exports = (t) => {
       const articles = sb.getLocalizedKnowledgeArticles();
       const genres = articles.find(a => a.id === "art-musical-genres");
       const html = genres.render();
-      for (const { work } of entries) assert.ok(html.includes(sb.escapeHtml(work)), lang + " " + work);
+      for (const { work, workDe } of entries) {
+        const tip = lang === "de" && workDe || work; // deutsche Namensform nur auf Deutsch
+        assert.ok(html.includes(sb.escapeHtml(tip)), lang + " " + tip);
+      }
       assert.deepStrictEqual([...html.matchAll(/data-play-melody-demo="genre-([^"]+)"/g)].map(m => m[1]), demos, lang);
       assert.ok(html.includes('data-jump-ref="ensembles"'), lang);
       for (const id of ["art-musical-form", "art-music-history"]) {

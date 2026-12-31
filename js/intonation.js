@@ -1,10 +1,11 @@
 /**
  * Lauscher • Intonations-Trainer (intonation)
  *
- * Über einem Bordun (Grundton + reine Quinte + Oktave) bzw. ab Stufe 5 über einem liegenden
- * Dur-/Moll-Akkord erklingt ein zweiter Ton: zu tief, sauber oder zu hoch? Reiner Hörtest,
- * kein Mikrofon. „Sauber“ heißt rein gestimmt zum Bezug (Terz 5:4, Quinte 3:2 …), so wie
- * Streicher, Bläser und Chöre über einem liegenden Ton intonieren. Abweichungen 35 bis 5 Cent.
+ * Über einem Bordun (Grundton + reine Quinte + Oktave, bei der kleinen Sexte kleine Terz statt
+ * Quinte) bzw. ab Stufe 5 über einem liegenden Dur-/Moll-Akkord erklingt ein zweiter Ton: zu tief,
+ * sauber oder zu hoch? Reiner Hörtest, kein Mikrofon. „Sauber“ heißt rein gestimmt zum Bezug
+ * (Terz 5:4, Quinte 3:2 …), so wie Streicher, Bläser und Chöre über einem liegenden Ton intonieren.
+ * Abweichungen 35 bis 5 Cent.
  *
  * Kategorie: Intervalle (MODE_CATEGORY_MAP). Stufe in state.settings.intonationDifficulty.
  * Klang: audioEngine.playIntonationCue() in audio.js (exakte Frequenzen, ohne Chorus).
@@ -123,6 +124,7 @@ function getIntonationRefShort(ex) {
   if (ex?.refKind === "chord") {
     return ex.tonality === "minor" ? tr("Moll-Akkord", "Minor chord") : tr("Dur-Akkord", "Major chord");
   }
+  if (getIntonationDroneMiddleKey(ex?.intervalKey) === "m3") return tr("Grundton + kleine Terz", "Root + Minor Third");
   return tr("Grundton + Quinte", "Root + Fifth");
 }
 
@@ -137,13 +139,21 @@ function getIntonationVerdictText(cents) {
   return tr("Sauber (rein gestimmt)", "In tune (just intonation)");
 }
 
+/**
+ * Mittlerer Ton des Borduns. Die kleine Sexte braucht die kleine Terz: An der Quinte reibt sie sich auch
+ * sauber gestimmt, und gemeinsame Teiltöne lägen erst beim 16. Teilton des Grundtons, zu leise für eine Schwebung.
+ */
+function getIntonationDroneMiddleKey(intervalKey) {
+  return intervalKey === "m6" ? "m3" : "P5";
+}
+
 /** Bezugs-Frequenzen (Bordun bzw. reiner Akkord) und Ziel-Frequenz einer Aufgabe. */
 function buildIntonationFrequencies(rootMidi, refKind, tonality, intervalKey, cents) {
   const rootHz = intonationMidiToHz(rootMidi);
   const thirdRatio = tonality === "minor" ? INTONATION_JUST_RATIOS.m3 : INTONATION_JUST_RATIOS.M3;
   const refFreqs = refKind === "chord"
     ? [rootHz, rootHz * thirdRatio, rootHz * 1.5, rootHz * 2]
-    : [rootHz, rootHz * 1.5, rootHz * 2];
+    : [rootHz, rootHz * INTONATION_JUST_RATIOS[getIntonationDroneMiddleKey(intervalKey)], rootHz * 2];
   const ratio = intervalKey === "third" ? thirdRatio : (INTONATION_JUST_RATIOS[intervalKey] || 1);
   const inTuneHz = rootHz * 2 * ratio;
   return {

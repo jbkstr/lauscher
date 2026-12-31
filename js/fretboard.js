@@ -13,7 +13,7 @@ const FB_GUITAR_GAIN_BOOST = 1.15;
 const FB_TUNINGS = [
   { id: "standard", de: "Standard (E)",      en: "Standard (E)",      midis: [40, 45, 50, 55, 59, 64] },
   { id: "drop-d",   de: "Drop D",            en: "Drop D",            midis: [38, 45, 50, 55, 59, 64] },
-  { id: "eb",       de: "Halbton tiefer (E♭)", en: "Half-Step Down (E♭)", midis: [39, 44, 49, 54, 58, 63] },
+  { id: "eb",       de: "Halbton tiefer (Es)", en: "Half-Step Down (E♭)", midis: [39, 44, 49, 54, 58, 63] },
   { id: "dadgad",   de: "DADGAD",            en: "DADGAD",            midis: [38, 45, 50, 55, 57, 62] },
   { id: "open-g",   de: "Open G",            en: "Open G",            midis: [38, 43, 50, 55, 59, 62] }
 ];
@@ -26,8 +26,8 @@ const FB_CHORD_QUALITIES = [
   { id: "sus4",   btn: "sus4",    btnEn: "sus4",   suffix: "sus4",    chordKey: "sus4",  intervals: [0, 5, 7],         required: [0, 5, 7],     invOrder: [0, 5, 7] },
   { id: "dim",    btn: "°",       btnEn: "°",      suffix: "°",       chordKey: "dim",   intervals: [0, 3, 6],         required: [0, 3, 6],     invOrder: [0, 3, 6] },
   { id: "aug",    btn: "+",       btnEn: "+",      suffix: "+",       chordKey: "aug",   intervals: [0, 4, 8],         required: [0, 4, 8],     invOrder: [0, 4, 8] },
-  { id: "6",      btn: "6",       btnEn: "6",      suffix: "6",       de: "Dur-Sextakkord (1–3–5–6)",   en: "Major 6th (1–3–5–6)",        intervals: [0, 4, 7, 9],      required: [0, 4, 9],     invOrder: [0, 4, 7, 9] },
-  { id: "m6",     btn: "m6",      btnEn: "m6",     suffix: "m6",      de: "Moll-Sextakkord (1–♭3–5–6)", en: "Minor 6th (1–♭3–5–6)",       intervals: [0, 3, 7, 9],      required: [0, 3, 9],     invOrder: [0, 3, 7, 9] },
+  { id: "6",      btn: "6",       btnEn: "6",      suffix: "6",       de: "Dur mit großer Sexte (1–3–5–6)",   en: "Major 6th (1–3–5–6)",        intervals: [0, 4, 7, 9],      required: [0, 4, 9],     invOrder: [0, 4, 7, 9] },
+  { id: "m6",     btn: "m6",      btnEn: "m6",     suffix: "m6",      de: "Moll mit großer Sexte (1–♭3–5–6)", en: "Minor 6th (1–♭3–5–6)",       intervals: [0, 3, 7, 9],      required: [0, 3, 9],     invOrder: [0, 3, 7, 9] },
   { id: "7",      btn: "7",       btnEn: "7",      suffix: "7",       chordKey: "7",     intervals: [0, 4, 7, 10],     required: [0, 4, 10],    invOrder: [0, 4, 7, 10] },
   { id: "maj7",   btn: "maj7",    btnEn: "maj7",   suffix: "maj7",    chordKey: "maj7",  intervals: [0, 4, 7, 11],     required: [0, 4, 11],    invOrder: [0, 4, 7, 11] },
   { id: "m7",     btn: "m7",      btnEn: "m7",     suffix: "m7",      chordKey: "m7",    intervals: [0, 3, 7, 10],     required: [0, 3, 10],    invOrder: [0, 3, 7, 10] },

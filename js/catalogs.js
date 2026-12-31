@@ -881,7 +881,7 @@ const MIXED_EXAM_PRESETS = [
   {
     id: "mixed_d2_final", levelNumber: 2,
     title: () => tr("Kombi-Prüfung · Aufbaustufe", "Combined Exam · Intermediate"),
-    desc: () => tr("Vier Taktarten, Intervalle bis zur Oktave, Melodien und Tonarten.", "Four time signatures, intervals up to the octave, melodies and keys."),
+    desc: () => tr("Rhythmusdiktat, Intervalle bis zur Oktave, Melodien, Tonarten und Akkorde.", "Rhythm dictation, intervals up to the octave, melodies, keys and chords."),
     slots: [
       { mode: "rhythm-dictation", apply: { rhythmDictationDifficulty: 2 }, weight: 2 },
       { mode: "interval-harmonic", apply: { intervalDifficulty: 12 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[12], weight: 3 },
@@ -919,7 +919,7 @@ const MIXED_EXAM_PRESETS = [
   {
     id: "mixed_college_final", levelNumber: 5, realExamDictation: true,
     title: () => tr("Kombi-Prüfung · Hochschulgrundlagen", "Combined Exam · College Foundations"),
-    desc: () => tr("Intervalle, Akkordlagen, Modulationen und Diktate.", "Intervals, chord voicings, modulations and dictation."),
+    desc: () => tr("Intervalle, Akkordumkehrungen, Modulationen und Diktate.", "Intervals, chord voicings, modulations and dictation."),
     slots: [
       { mode: "rhythm-dictation", apply: { rhythmDictationDifficulty: 8 }, weight: 1 },
       { mode: "interval-harmonic", apply: { intervalDifficulty: 13 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[13], weight: 1 },
@@ -1042,8 +1042,8 @@ const EXAM_CATEGORY_LEVELS = {
         examGroup: "range",
         title: { de: "Bis zur Quinte", en: "Up to the fifth" },
         desc: {
-          de: "Kleine Sekunde bis reine Quinte, aufwärts, abwärts & zusammen in allen Tonarten",
-          en: "Minor second to perfect fifth, ascending, descending & harmonic in all keys"
+          de: "Kleine Sekunde bis reine Quinte (ohne Tritonus), aufwärts, abwärts & zusammen in allen Tonarten",
+          en: "Minor second to perfect fifth (without the tritone), ascending, descending & harmonic in all keys"
         },
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
         fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[11],
@@ -1136,7 +1136,7 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "chords_l1",
         levelNumber: 1,
-        title: { de: "Stufe 1 • Basis-Dreiklänge & Lagen", en: "Level 1 • Basic Triads & Inversions" },
+        title: { de: "Stufe 1 • Basis-Dreiklänge & Umkehrungen", en: "Level 1 • Basic Triads & Inversions" },
         desc: {
           de: "Dur, Moll, Vermindert, Übermäßig & Dreiklang-Umkehrungen (Arp ↗/↘, Akkord & Bass)",
           en: "Major, Minor, Diminished, Augmented & Triad Inversions (Arp ↗/↘, Block & Bass)"
@@ -1147,10 +1147,10 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "chords_l2",
         levelNumber: 2,
-        title: { de: "Stufe 2 • Septakkorde & Lagen", en: "Level 2 • Seventh Chords & Inversions" },
+        title: { de: "Stufe 2 • Septakkorde & Umkehrungen", en: "Level 2 • Seventh Chords & Inversions" },
         desc: {
-          de: "Dreiklänge + Maj7 & Dom7 sowie 1./2. Umkehrung in leichten Tonarten",
-          en: "Triads + Maj7 & Dom7 plus 1st/2nd inversions in easy keys"
+          de: "Dreiklänge, sus4, Maj7, Dom7 & m7 sowie 1./2. Umkehrung in leichten Tonarten",
+          en: "Triads, sus4, Maj7, Dom7 & m7 plus 1st/2nd inversions in easy keys"
         },
         modes: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"],
         apply: { chordDifficulty: 2, chordInversionDifficulty: 2, keyMode: "easy" }
@@ -1310,8 +1310,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 4,
         title: { de: "Stufe 4 • Meister-Harmonik", en: "Level 4 • Master Harmony" },
         desc: {
-          de: "Alle Stufen inkl. ♭II7 (Tritonus-Substitut), zufälliger Takt & alle 12 Tonarten",
-          en: "All degrees incl. ♭II7 (tritone substitute), random bar & all 12 keys"
+          de: "9 Akkorde inkl. ♭II7 (Tritonus-Substitut), zufälliger Takt & alle 12 Tonarten",
+          en: "9 chords incl. ♭II7 (tritone substitute), random bar & all 12 keys"
         },
         modes: ["cadence"],
         apply: { difficulty: 4, cadencePos: "random", keyMode: "all" }
@@ -1545,8 +1545,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 1,
         title: { de: "Stufe 1 • Basis-Modi", en: "Level 1 • Core Modes" },
         desc: {
-          de: "Ionisch, Äolisch, Dorisch & Mixolydisch (Tonleiter, Charakterton & Akkordpendel)",
-          en: "Ionian, Aeolian, Dorian & Mixolydian (Scale, Color Tone & Chord Loop)"
+          de: "Ionisch, Äolisch, Dorisch & Mixolydisch, beim Charakterton auch Lydisch",
+          en: "Ionian, Aeolian, Dorian & Mixolydian, plus Lydian for the color tone"
         },
         modes: ["modes-scale", "modes-char", "modes-cadence"],
         apply: { modesScaleDifficulty: 1, modesCharDifficulty: 1, modesCadenceDifficulty: 1 }
@@ -1556,8 +1556,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 2,
         title: { de: "Stufe 2 • Erweiterte Modi", en: "Level 2 • Extended Modes" },
         desc: {
-          de: "Zusätzlich Lydisch & Phrygisch in leichten Tonarten",
-          en: "Adds Lydian & Phrygian across easy root pitches"
+          de: "Zusätzlich Lydisch, Phrygisch & Lokrisch in leichten Tonarten",
+          en: "Adds Lydian, Phrygian & Locrian across easy root pitches"
         },
         modes: ["modes-scale", "modes-char", "modes-cadence"],
         apply: { modesScaleDifficulty: 2, modesCharDifficulty: 2, modesCadenceDifficulty: 2 }
@@ -1565,10 +1565,10 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "modes_l3",
         levelNumber: 3,
-        title: { de: "Stufe 3 • Alle 8 Kirchentonarten", en: "Level 3 • All 8 Modes" },
+        title: { de: "Stufe 3 • Alle 7 Modi + Harmonisch Moll", en: "Level 3 • All 7 Modes + Harmonic Minor" },
         desc: {
-          de: "Inkl. Lokrisch & Harmonisch Moll mit freien Grundtönen",
-          en: "Includes Locrian & Harmonic Minor over rotating root notes"
+          de: "Zusätzlich Harmonisch Moll, mit freien Grundtönen",
+          en: "Adds Harmonic Minor over rotating root notes"
         },
         modes: ["modes-scale", "modes-char", "modes-cadence"],
         apply: { modesScaleDifficulty: 3, modesCharDifficulty: 3, modesCadenceDifficulty: 2, keyMode: "random" }
@@ -1693,8 +1693,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 2,
         title: { de: "Stufe 2 • Synkopen & Offbeats", en: "Level 2 • Syncopation & Offbeats" },
         desc: {
-          de: "Pausen, punktierte Werte, 6/8 & 2/4 sowie Offbeat-Akzente",
-          en: "Rests, dotted rhythms, 6/8 & 2/4 meters plus offbeat accents"
+          de: "Pausen, Triolen, 6/8 & 2/4 sowie Offbeat-Akzente",
+          en: "Rests, triplets, 6/8 & 2/4 meters plus offbeat accents"
         },
         modes: ["rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove"],
         apply: { rhythmMeterDifficulty: 2, rhythmDictationDifficulty: 2, rhythmTapDifficulty: 2, rhythmGrooveDifficulty: 2 }
@@ -1704,8 +1704,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 3,
         title: { de: "Stufe 3 • Triolen, 16tel & Pocket", en: "Level 3 • Triplets, 16ths & Pocket" },
         desc: {
-          de: "Komplexe Diktate, Präzisions-Tap (±28 ms) & Mikro-Timing",
-          en: "Complex dictation, precision tap (±28 ms) & micro-timing"
+          de: "Komplexe Diktate, Präzisions-Tap (±70 ms) & Mikro-Timing",
+          en: "Complex dictation, precision tap (±70 ms) & micro-timing"
         },
         modes: ["rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove"],
         apply: { rhythmMeterDifficulty: 3, rhythmDictationDifficulty: 3, rhythmTapDifficulty: 3, rhythmGrooveDifficulty: 3 }
@@ -1729,10 +1729,10 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "prod_l1",
         levelNumber: 1,
-        title: { de: "Stufe 1 • 5 Hauptbänder", en: "Level 1 • 5 Main Bands" },
+        title: { de: "Stufe 1 • Hauptbänder", en: "Level 1 • Main Bands" },
         desc: {
-          de: "Bass bis Brillanz (+6 dB EQ im Pink Noise & Sinustöne)",
-          en: "Bass to brilliance (+6 dB EQ in pink noise & sine tones)"
+          de: "5 Sinustöne und 6 EQ-Bänder im Pink Noise, 125 Hz bis 4 kHz (+10 dB)",
+          en: "5 sine tones and 6 EQ bands in pink noise, 125 Hz to 4 kHz (+10 dB)"
         },
         modes: ["prod-tone", "prod-eq-noise"],
         apply: { prodToneDifficulty: 1, prodEqNoiseDifficulty: 1 }
@@ -1742,8 +1742,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 2,
         title: { de: "Stufe 2 • 8 Oktavbänder", en: "Level 2 • 8 Octave Bands" },
         desc: {
-          de: "Klassische 8 Studio-Bänder mit mittlerem EQ-Boost (+4 dB • Q 2,8)",
-          en: "Classic 8 studio octave bands with moderate boost (+4 dB • Q 2.8)"
+          de: "Klassische 8 Studio-Bänder mit mittlerem EQ-Boost (+8,5 dB • Q 2,6)",
+          en: "Classic 8 studio octave bands with moderate boost (+8.5 dB • Q 2.6)"
         },
         modes: ["prod-tone", "prod-eq-noise"],
         apply: { prodToneDifficulty: 2, prodEqNoiseDifficulty: 2 }
@@ -1751,10 +1751,10 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "prod_l3",
         levelNumber: 3,
-        title: { de: "Stufe 3 • 13 ISO-Terzbänder", en: "Level 3 • 13 ISO Third-Octaves" },
+        title: { de: "Stufe 3 • ISO-Terzbänder", en: "Level 3 • ISO Third-Octaves" },
         desc: {
-          de: "Chirurgisches Mixing: 13 Frequenzen mit schmalem Q 4,5 (+3 dB)",
-          en: "Surgical mixing: 13 ISO frequencies with narrow Q 4.5 (+3 dB)"
+          de: "Chirurgisches Mixing: 12 Töne und 10 EQ-Bänder mit schmalem Q 4,2 (+7 dB)",
+          en: "Surgical mixing: 12 tones and 10 EQ bands with narrow Q 4.2 (+7 dB)"
         },
         modes: ["prod-tone", "prod-eq-noise"],
         apply: { prodToneDifficulty: 3, prodEqNoiseDifficulty: 3 }

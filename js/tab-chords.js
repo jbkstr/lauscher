@@ -278,7 +278,7 @@ function getTabChordSolvedText({ targetItem: { key }, frets }) {
 
 function getTabChordsHint(level) {
   return level === 3 ? tr("Der erste Ton ist der Grundton.", "The first note is the root note.")
-    : tr("Die unterste Zahl zeigt den Grundton.", "The lowest number shows the root note.");
+    : tr("Die unterste Zahl zeigt den Grundton.", "The bottom number shows the root note.");
 }
 
 /** Steht der gewählte Griff mit denselben Zahlen auf den Nachbarsaiten? 1 = eine Linie höher, -1 = eine tiefer */
@@ -588,7 +588,7 @@ const TAB_CHORDS_TUTORIAL = {
     })),
     trickTitle: () => tr("So erkennst du Griffe schneller", "How to recognize chords faster"),
     tricks: () => [
-      tr("Schau zuerst auf die unterste Zahl. Bei diesen Griffen ist sie der Grundton.", "Look at the lowest number first. In these chords it is the root note."),
+      tr("Schau zuerst auf die unterste Zahl. Bei diesen Griffen ist sie der Grundton.", "Look at the bottom number first. In these chords it is the root note."),
       tr("Dur und Moll unterscheiden sich nur in einer Zahl, einen Bund auseinander.", "Major and minor differ in just one number, one fret apart."),
       tr("Präge dir das Bild als Ganzes ein, wie ein Wort.", "Remember the picture as a whole, like a word.")
     ],

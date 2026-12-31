@@ -4,20 +4,20 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Gemini · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 31.12.2026, Claude 2 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Die kleine Sexte in „Intonation“, Stufe 4, klingt jetzt über Grundton, kleiner Terz und Oktave, damit die Schwebung hörbar ist. | [265](https://github.com/jbkstr/lauscher/pull/265) |
+| 31.12.2026 | Codex | Barrierefreiheit: Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung. | [264](https://github.com/jbkstr/lauscher/pull/264) |
 | 31.12.2026 | Gemini | CI-Prüfung und Deploy beschleunigt: paralleler Logik-Test-Runner und Projekt-Check, schnellerer Glossar-, Kontrast- und Identifier-Abgleich, schlankere Werkzeugtests sowie Wrangler-Cache in `deploy.yml`. | [263](https://github.com/jbkstr/lauscher/pull/263) |
 | 31.12.2026 | Claude 2 | Fachprüfung, Teil Übungen: Klang, Notenbild, Bewertung und Auswahl in rund 30 Punkten berichtigt, dazu neue Tests und Texte in allen 21 Sprachen. | [262](https://github.com/jbkstr/lauscher/pull/262) |
 | 31.12.2026 | Claude 2 | Komprimierte App-Seite aus PR 260 zurückgenommen: Cloudflare fügte dadurch das Skript „JavaScript Detections“ samt Cookie ein, obwohl der Bot Fight Mode aus ist. | [261](https://github.com/jbkstr/lauscher/pull/261) |
-| 31.12.2026 | Claude 1 | Startseite: Die leichtesten Übungen behalten nach dem ersten Üben ihren Namen in Alltagsworten, zum Beispiel „Dur oder Moll?“. | [259](https://github.com/jbkstr/lauscher/pull/259) |
 
 ## Gerade in Arbeit
 
-- **Barrierefreiheit** ([PR 264](https://github.com/jbkstr/lauscher/pull/264), `codex/barrierefreiheit-uebungen`): Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

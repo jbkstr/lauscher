@@ -181,7 +181,7 @@ function buildIntervalCategoryCatalog() {
           lvl: 11,
           tileNum: 1,
           title: tr("Umfang 1: Bis zur Quinte", "Range 1: Up to the fifth"),
-          sub: tr("kl. Sekunde bis reine Quinte (6 Intervalle)", "Minor 2nd to perfect 5th (6 intervals)")
+          sub: tr("kl. Sekunde bis reine Quinte ohne Tritonus (6 Intervalle)", "Minor 2nd to perfect 5th without tritone (6 intervals)")
         },
         {
           lvl: 12,

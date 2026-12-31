@@ -19,8 +19,9 @@ module.exports = (t) => {
       assert.ok(html.includes('data-open-article-link="art-world-music-cultures"'), lang);
       const keys = [...html.matchAll(/data-play-melody-demo="history-([^"]+)"/g)].map(m => m[1]);
       assert.deepStrictEqual(keys, Array.from(periods, p => p.key), lang);
-      for (const { composer, work } of periods) {
-        assert.ok(html.includes(composer) && html.includes(work), lang + " " + composer);
+      for (const { composer, composerDe, work } of periods) {
+        const name = lang === "de" && composerDe || composer; // deutsche Namensform nur auf Deutsch
+        assert.ok(html.includes(name) && html.includes(work), lang + " " + name);
       }
     }
   });

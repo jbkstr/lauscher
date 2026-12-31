@@ -738,7 +738,7 @@ function jazzPhrasesLevelSub(level) {
 
 function jazzPhrasesTip(level) {
   switch (clampJazzPhraseLevel(level)) {
-    case 1: return tr("Höre auf den Zielton am Ende des Takts – alle drei Bilder starten gleich.", "Listen for the target note at the end of the bar — all three choices start the same.");
+    case 1: return tr("Achte auf den Weg zum Zielton – alle drei Bilder starten gleich.", "Listen to the path to the target note — all three choices start the same.");
     case 2: return tr("Der Rhythmus steht fest. Ergänze nur die fehlenden Tonhöhen und Vorzeichen.", "The rhythm is fixed. Fill in only the missing pitches and accidentals.");
     case 3: return tr("Die Akkordfolge ii–V–I gibt dir Halt: Achte auf Terz- und Septimziele.", "The ii–V–I harmony anchors the line: listen for third and seventh targets.");
     case 4: return tr("Swing wird als normale Achtel notiert. Du kannst die Melodie jederzeit allein anhören.", "Swing is notated as straight eighths. You can isolate the melody anytime.");

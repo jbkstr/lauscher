@@ -195,7 +195,7 @@ registerRenderers("physics", {
       </div>
       <h4>Wenn Wellen „pumpen“: Stimmen nach Gehör</h4>
       <p>
-        Klingen zwei Saiten fast gleich hoch, laufen ihre Wellenberge mal zusammen (doppelt laut) und kurz darauf genau gegeneinander (kurz leise). Dieses hörbare Wabern („wau-wau-wau“) heißt <strong>Schwebung</strong>. Wie oft es pro Sekunde pulsiert, verrät exakt die <strong>Hertz-Differenz</strong>! Sind beide Saiten perfekt gestimmt, wird das Wabern komplett ruhig.
+        Klingen zwei Saiten fast gleich hoch, laufen ihre Wellenberge mal zusammen (doppelter Ausschlag, also lauter) und kurz darauf genau gegeneinander (kurz leise). Dieses hörbare Wabern („wau-wau-wau“) heißt <strong>Schwebung</strong>. Wie oft es pro Sekunde pulsiert, verrät exakt die <strong>Hertz-Differenz</strong>! Sind beide Saiten perfekt gestimmt, wird das Wabern komplett ruhig.
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · perfekt ruhig)</button>
@@ -423,7 +423,7 @@ registerRenderers("physics", {
       </div>
       <h4>Wobbling Waves: Tuning Strings by Ear</h4>
       <p>
-        Play two strings tuned almost the same, and their wave peaks briefly line up (twice as loud), then collide upside-down (momentarily quieter). That slow “wah-wah-wah” pulse is called <strong>beating</strong>. How many pulses you hear per second equals the exact <strong>Hz difference</strong> between the notes — once they lock into tune, the wobble vanishes!
+        Play two strings tuned almost the same, and their wave peaks briefly line up (twice the amplitude, so louder), then collide upside-down (momentarily quieter). That slow “wah-wah-wah” pulse is called <strong>beating</strong>. How many pulses you hear per second equals the exact <strong>Hz difference</strong> between the notes — once they lock into tune, the wobble vanishes!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Rock Steady)</button>
@@ -650,7 +650,7 @@ registerRenderers("physics", {
       </div>
       <h4>Wankelende golven: snaren op het gehoor stemmen</h4>
       <p>
-        Speel twee snaren die bijna gelijk gestemd zijn, en hun golfpieken vallen even samen (dubbel zo luid), om daarna tegen elkaar in te botsen (even zachter). Dat langzame ‘wah-wah-wah’-pulseren heet <strong>zweving</strong>. Hoeveel pulsen je per seconde hoort is gelijk aan het exacte <strong>Hz-verschil</strong> tussen de tonen — zodra ze zuiver gelijk staan, verdwijnt de zweving!
+        Speel twee snaren die bijna gelijk gestemd zijn, en hun golfpieken vallen even samen (dubbele uitslag, dus luider), om daarna tegen elkaar in te botsen (even zachter). Dat langzame ‘wah-wah-wah’-pulseren heet <strong>zweving</strong>. Hoeveel pulsen je per seconde hoort is gelijk aan het exacte <strong>Hz-verschil</strong> tussen de tonen — zodra ze zuiver gelijk staan, verdwijnt de zweving!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Rotsvast)</button>
@@ -877,7 +877,7 @@ registerRenderers("physics", {
       </div>
       <h4>Vuggende bølger: stemme strenge på gehør</h4>
       <p>
-        Spil to strenge som er næsten ens stemt, så falder bølgetoppene sammen et øjeblik (dobbelt så stærkt) før de modvirker hinanden (svagere). Den langsomme »wah-wah-wah«-pulseringen kaldes <strong>svævning</strong>. Antal pulser i sekundet er ens den nøjagtige <strong>Hz-forskellen</strong> mellem tonerne – så snart de stemmer rent, forsvinder svævningen!
+        Spil to strenge som er næsten ens stemt, så falder bølgetoppene sammen et øjeblik (dobbelt udsving, altså kraftigere) før de modvirker hinanden (svagere). Den langsomme »wah-wah-wah«-pulseringen kaldes <strong>svævning</strong>. Antal pulser i sekundet er ens den nøjagtige <strong>Hz-forskellen</strong> mellem tonerne – så snart de stemmer rent, forsvinder svævningen!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Klippefast)</button>
@@ -1104,7 +1104,7 @@ registerRenderers("physics", {
       </div>
       <h4>Vuggende bølger: stemme strenger på gehør</h4>
       <p>
-        Spill to strenger som er nesten likt stemt, så faller bølgetoppene sammen et øyeblikk (dobbelt så sterkt) før de motvirker hverandre (svakere). Den langsomme «wah-wah-wah»-pulseringen kalles <strong>svevning</strong>. Antall pulser i sekundet er lik den nøyaktige <strong>Hz-forskjellen</strong> mellom tonene – så snart de stemmer rent, forsvinner svevningen!
+        Spill to strenger som er nesten likt stemt, så faller bølgetoppene sammen et øyeblikk (dobbelt utslag, altså sterkere) før de motvirker hverandre (svakere). Den langsomme «wah-wah-wah»-pulseringen kalles <strong>svevning</strong>. Antall pulser i sekundet er lik den nøyaktige <strong>Hz-forskjellen</strong> mellom tonene – så snart de stemmer rent, forsvinner svevningen!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Fjellstø)</button>
@@ -1331,7 +1331,7 @@ registerRenderers("physics", {
       </div>
       <h4>Quand les ondes « pompent » : accorder à l’oreille</h4>
       <p>
-        Joue deux cordes presque à l’unisson : leurs sommets s’additionnent un instant (deux fois plus fort) puis s’opposent (bref creux). Ce balancement (« oua-oua-oua ») s’appelle un <strong>battement</strong>. Le nombre de pulsations par seconde donne exactement l’<strong>écart en Hertz</strong> — quand les cordes sont parfaitement justes, le tremblement disparaît !
+        Joue deux cordes presque à l’unisson : leurs sommets s’additionnent un instant (amplitude double, donc plus fort) puis s’opposent (bref creux). Ce balancement (« oua-oua-oua ») s’appelle un <strong>battement</strong>. Le nombre de pulsations par seconde donne exactement l’<strong>écart en Hertz</strong> — quand les cordes sont parfaitement justes, le tremblement disparaît !
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Stable)</button>
@@ -1558,7 +1558,7 @@ registerRenderers("physics", {
       </div>
       <h4>Cuando las ondas «bombean»: afinar de oído</h4>
       <p>
-        Toca dos cuerdas casi al unísono: sus crestas se suman un instante (el doble de fuerte) y luego se oponen (un breve hueco). Ese vaivén («ua-ua-ua») se llama <strong>batimiento</strong>. El número de pulsaciones por segundo da exactamente la <strong>diferencia en hercios</strong>: cuando las cuerdas están perfectamente afinadas, ¡el temblor desaparece!
+        Toca dos cuerdas casi al unísono: sus crestas se suman un instante (el doble de amplitud, por eso más fuerte) y luego se oponen (un breve hueco). Ese vaivén («ua-ua-ua») se llama <strong>batimiento</strong>. El número de pulsaciones por segundo da exactamente la <strong>diferencia en hercios</strong>: cuando las cuerdas están perfectamente afinadas, ¡el temblor desaparece!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · estable)</button>
@@ -1785,7 +1785,7 @@ registerRenderers("physics", {
       </div>
       <h4>Quando le onde «pulsano»: accordare a orecchio</h4>
       <p>
-        Suona due corde quasi all’unisono: le loro creste si sommano per un istante (il doppio più forti) e poi si oppongono (un breve vuoto). Quel va e vieni («ua-ua-ua») si chiama <strong>battimento</strong>. Il numero di pulsazioni al secondo indica esattamente la <strong>differenza in hertz</strong>: quando le corde sono perfettamente accordate, il tremolio sparisce!
+        Suona due corde quasi all’unisono: le loro creste si sommano per un istante (ampiezza doppia, quindi più forti) e poi si oppongono (un breve vuoto). Quel va e vieni («ua-ua-ua») si chiama <strong>battimento</strong>. Il numero di pulsazioni al secondo indica esattamente la <strong>differenza in hertz</strong>: quando le corde sono perfettamente accordate, il tremolio sparisce!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · stabile)</button>
@@ -2016,7 +2016,7 @@ registerRenderers("physics", {
       </div>
       <h4>Gdy fale „pompują”: strojenie ze słuchu</h4>
       <p>
-        Zagraj dwie struny niemal tak samo wysoko, a ich grzbiety na chwilę się dodadzą (dwa razy głośniej) i zaraz zniosą (krótki spadek). To słyszalne falowanie („łau-łau-łau”) to <strong>dudnienie</strong>. Liczba pulsów na sekundę równa się dokładnej <strong>różnicy w Hz</strong> — gdy struny są dobrze nastrojone, falowanie całkiem cichnie!
+        Zagraj dwie struny niemal tak samo wysoko, a ich grzbiety na chwilę się dodadzą (podwójne wychylenie, czyli głośniej) i zaraz zniosą (krótki spadek). To słyszalne falowanie („łau-łau-łau”) to <strong>dudnienie</strong>. Liczba pulsów na sekundę równa się dokładnej <strong>różnicy w Hz</strong> — gdy struny są dobrze nastrojone, falowanie całkiem cichnie!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · idealnie równo)</button>
@@ -2231,7 +2231,7 @@ registerRenderers("physics", {
       </div>
       <h4>Když vlny „pumpují“: ladění podle sluchu</h4>
       <p>
-        Když dvě struny znějí skoro stejně vysoko, jejich hřebeny se chvíli potkávají (dvojnásobně hlasitě) a hned potom jdou přesně proti sobě (na chvíli ticho). Tomuto slyšitelnému vlnění („vau-vau-vau“) se říká <strong>rázy</strong>. Kolikrát za sekundu pulsují, prozradí přesně <strong>rozdíl v hertzech</strong>! Když jsou obě struny dokonale naladěné, vlnění se úplně uklidní.
+        Když dvě struny znějí skoro stejně vysoko, jejich hřebeny se chvíli potkávají (dvojnásobná výchylka, tedy hlasitěji) a hned potom jdou přesně proti sobě (na chvíli ticho). Tomuto slyšitelnému vlnění („vau-vau-vau“) se říká <strong>rázy</strong>. Kolikrát za sekundu pulsují, prozradí přesně <strong>rozdíl v hertzech</strong>! Když jsou obě struny dokonale naladěné, vlnění se úplně uklidní.
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · dokonalý klid)</button>
@@ -2457,7 +2457,7 @@ registerRenderers("physics", {
       </div>
       <h4>Dalgalar «attığında»: kulaktan akort etmek</h4>
       <p>
-        Neredeyse ünison iki teli birlikte çal: tepeleri bir anlığına toplanır (iki kat güçlü), sonra birbirini söndürür (kısa bir çöküş). Bu gidip gelmeye («va-va-va») <strong>vuru (beat)</strong> denir. Saniyedeki atım sayısı tam olarak <strong>hertz farkını</strong> verir: teller kusursuz akortlandığında o titreme tamamen kaybolur!
+        Neredeyse ünison iki teli birlikte çal: tepeleri bir anlığına toplanır (iki kat genlik, yani daha güçlü), sonra birbirini söndürür (kısa bir çöküş). Bu gidip gelmeye («va-va-va») <strong>vuru (beat)</strong> denir. Saniyedeki atım sayısı tam olarak <strong>hertz farkını</strong> verir: teller kusursuz akortlandığında o titreme tamamen kaybolur!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · sabit)</button>
@@ -2688,7 +2688,7 @@ registerRenderers("physics", {
       </div>
       <h4>Коли хвилі «качають»: налаштування на слух</h4>
       <p>
-        Зіграй дві майже однакові струни — їхні гребені то збігаються (вдвічі голосніше), то гасять одне одного (короткий спад). Це «вау-вау-вау» називають <strong>биттям</strong>. Число пульсацій на секунду дорівнює <strong>різниці в Гц</strong> — коли стрій ідеальний, хвилювання повністю стихає!
+        Зіграй дві майже однакові струни — їхні гребені то збігаються (подвійна амплітуда, тож голосніше), то гасять одне одного (короткий спад). Це «вау-вау-вау» називають <strong>биттям</strong>. Число пульсацій на секунду дорівнює <strong>різниці в Гц</strong> — коли стрій ідеальний, хвилювання повністю стихає!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Гц (440+440 · ідеально рівно)</button>
@@ -3142,7 +3142,7 @@ registerRenderers("physics", {
       </div>
       <h4>الموجات المتموّجة: دوزنة الأوتار بالأذن</h4>
       <p>
-        اعزف وترين مدوزنين بشكل متقارب جداً، وستتطابق قممهما الموجية للحظة (ضعف الشدة)، ثم تتصادم معكوسةً (فتخفت لحظياً). هذا النبض البطيء «وا-وا-وا» يُسمّى <strong>التذبذب الصوتي (Beating)</strong>. وعدد النبضات التي تسمعها في الثانية يساوي تماماً <strong>الفرق بالهرتز</strong> بين النغمتين — وما إن يتطابقا في الدوزنة حتى يختفي التموج تماماً!
+        اعزف وترين مدوزنين بشكل متقارب جداً، وستتطابق قممهما الموجية للحظة (سعة مضاعفة، أي أعلى صوتاً)، ثم تتصادم معكوسةً (فتخفت لحظياً). هذا النبض البطيء «وا-وا-وا» يُسمّى <strong>التذبذب الصوتي (Beating)</strong>. وعدد النبضات التي تسمعها في الثانية يساوي تماماً <strong>الفرق بالهرتز</strong> بين النغمتين — وما إن يتطابقا في الدوزنة حتى يختفي التموج تماماً!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ثبات تام)</button>
@@ -3374,7 +3374,7 @@ registerRenderers("physics", {
       </div>
       <h4>När vågor ”pumpar”: stämma på gehör</h4>
       <p>
-        När två strängar klingar nästan lika högt möts deras vågtoppar ibland (dubbelt så starkt) och går strax därefter rakt emot varandra (tyst ett ögonblick). Det hörbara gungandet (”vau-vau-vau”) kallas <strong>svävning</strong>. Hur många gånger det pulserar per sekund visar exakt <strong>skillnaden i hertz</strong>! När båda strängarna är perfekt stämda blir gungandet helt lugnt.
+        När två strängar klingar nästan lika högt möts deras vågtoppar ibland (dubbelt utslag, alltså starkare) och går strax därefter rakt emot varandra (tyst ett ögonblick). Det hörbara gungandet (”vau-vau-vau”) kallas <strong>svävning</strong>. Hur många gånger det pulserar per sekund visar exakt <strong>skillnaden i hertz</strong>! När båda strängarna är perfekt stämda blir gungandet helt lugnt.
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · helt lugnt)</button>
@@ -3602,7 +3602,7 @@ registerRenderers("physics", {
       </div>
       <h4>Κύματα που τρεμοπαίζουν: κούρδισμα χορδών με το αυτί</h4>
       <p>
-        Παίξε δύο χορδές κουρδισμένες σχεδόν ίδια: οι κορυφές των κυμάτων για λίγο συμπίπτουν (διπλάσια δύναμη) και μετά συγκρούονται ανάποδα (πιο σιγά). Αυτός ο αργός παλμός «ουά-ουά-ουά» λέγεται <strong>διακρότημα</strong>. Οι παλμοί που ακούς σε κάθε δευτερόλεπτο είναι ακριβώς η <strong>διαφορά σε Hz</strong> ανάμεσα στις νότες. Μόλις κουρδίσουν, το τρεμόπαιγμα εξαφανίζεται!
+        Παίξε δύο χορδές κουρδισμένες σχεδόν ίδια: οι κορυφές των κυμάτων για λίγο συμπίπτουν (διπλάσιο πλάτος, άρα πιο δυνατά) και μετά συγκρούονται ανάποδα (πιο σιγά). Αυτός ο αργός παλμός «ουά-ουά-ουά» λέγεται <strong>διακρότημα</strong>. Οι παλμοί που ακούς σε κάθε δευτερόλεπτο είναι ακριβώς η <strong>διαφορά σε Hz</strong> ανάμεσα στις νότες. Μόλις κουρδίσουν, το τρεμόπαιγμα εξαφανίζεται!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ακίνητο)</button>
@@ -3829,7 +3829,7 @@ registerRenderers("physics", {
       </div>
       <h4>Huojuvat aallot: kielten viritys korvakuulolta</h4>
       <p>
-        Soita kaksi lähes samaan korkeuteen viritettyä kieltä, niin aaltojen huiput osuvat hetkeksi päällekkäin (kaksi kertaa voimakkaammin) ja kumoavat sitten toisensa (hetken hiljempaa). Tätä hidasta ”vau-vau-vau”-sykintää kutsutaan <strong>huojunnaksi</strong>. Sykäysten määrä sekunnissa on täsmälleen sävelten <strong>ero hertseinä</strong> – kun kielet ovat vireessä, huojunta katoaa!
+        Soita kaksi lähes samaan korkeuteen viritettyä kieltä, niin aaltojen huiput osuvat hetkeksi päällekkäin (kaksinkertainen amplitudi, siis voimakkaammin) ja kumoavat sitten toisensa (hetken hiljempaa). Tätä hidasta ”vau-vau-vau”-sykintää kutsutaan <strong>huojunnaksi</strong>. Sykäysten määrä sekunnissa on täsmälleen sävelten <strong>ero hertseinä</strong> – kun kielet ovat vireessä, huojunta katoaa!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · täysin tasainen)</button>
@@ -4283,7 +4283,7 @@ registerRenderers("physics", {
       </div>
       <h4>揺れる波：耳で弦を合わせる</h4>
       <p>
-        ほとんど同じ高さの2本の弦を鳴らすと、波の山が重なって（2倍の強さ）、そのあと逆さまにぶつかります（一瞬小さくなる）。このゆっくりした「ワウ、ワウ、ワウ」という揺れが<strong>うなり</strong>です。1秒に聞こえる回数は、2つの音の<strong>Hzの差</strong>とぴったり同じ。高さが合うと、うなりは消えます！
+        ほとんど同じ高さの2本の弦を鳴らすと、波の山が重なって（振幅が2倍になり、大きく聞こえる）、そのあと逆さまにぶつかります（一瞬小さくなる）。このゆっくりした「ワウ、ワウ、ワウ」という揺れが<strong>うなり</strong>です。1秒に聞こえる回数は、2つの音の<strong>Hzの差</strong>とぴったり同じ。高さが合うと、うなりは消えます！
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz（440+440 · 揺れなし）</button>
@@ -4510,7 +4510,7 @@ registerRenderers("physics", {
       </div>
       <h4>일렁이는 물결: 귀로 줄 맞추기</h4>
       <p>
-        높이가 거의 같은 줄 두 개를 울리면 물결의 꼭대기가 겹쳤다가(두 배로 세짐) 거꾸로 부딪쳐요(잠깐 작아짐). 이렇게 천천히 ‘와우, 와우, 와우’ 하고 일렁이는 것이 <strong>맥놀이</strong>예요. 1초에 들리는 횟수는 두 음의 <strong>Hz 차이</strong>와 꼭 같아요. 높이가 맞으면 맥놀이가 사라져요!
+        높이가 거의 같은 줄 두 개를 울리면 물결의 꼭대기가 겹쳤다가(진폭이 두 배, 그래서 커짐) 거꾸로 부딪쳐요(잠깐 작아짐). 이렇게 천천히 ‘와우, 와우, 와우’ 하고 일렁이는 것이 <strong>맥놀이</strong>예요. 1초에 들리는 횟수는 두 음의 <strong>Hz 차이</strong>와 꼭 같아요. 높이가 맞으면 맥놀이가 사라져요!
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · 일렁임 없음)</button>
@@ -4742,7 +4742,7 @@ registerRenderers("physics", {
       </div>
       <h4>Amikor a hullámok „pumpálnak”: hangolás hallás után</h4>
       <p>
-        Ha két húr csaknem egyforma magasan szól, a hullámhegyeik hol összefutnak (kétszer olyan hangos), hol kevéssel később pontosan egymás ellen dolgoznak (egy pillanatra halk). Ezt a hallható hullámzást („vau-vau-vau”) <strong>lebegésnek</strong> hívjuk. Hogy másodpercenként hányszor lüktet, azt pontosan a <strong>hertzben mért különbség</strong> árulja el! Ha a két húr tökéletesen össze van hangolva, a hullámzás teljesen megnyugszik.
+        Ha két húr csaknem egyforma magasan szól, a hullámhegyeik hol összefutnak (kétszeres kitérés, tehát hangosabb), hol kevéssel később pontosan egymás ellen dolgoznak (egy pillanatra halk). Ezt a hallható hullámzást („vau-vau-vau”) <strong>lebegésnek</strong> hívjuk. Hogy másodpercenként hányszor lüktet, azt pontosan a <strong>hertzben mért különbség</strong> árulja el! Ha a két húr tökéletesen össze van hangolva, a hullámzás teljesen megnyugszik.
       </p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · teljesen nyugodt)</button>

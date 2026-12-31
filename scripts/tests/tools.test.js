@@ -227,11 +227,21 @@ module.exports = (t) => {
       if (notation === "de" && !name.startsWith("H")) problems.push(`deutsch: H-Dur heißt ${name}`);
       if (notation === "intl" && !name.startsWith("B")) problems.push(`international: B major heißt ${name}`);
     }
-    // Deutsche Oberfläche mit deutscher Schreibweise: Klaviatur und Nashville-Werkzeug nennen H/B gleich
-    state.settings.language = "de";
-    state.profile.notation = "de";
-    if (sb.formatNnsPitch("B") !== label(11) || sb.formatNnsPitch("B♭") !== label(10)) {
-      problems.push(`Nashville (${sb.formatNnsPitch("B")}/${sb.formatNnsPitch("B♭")}) ≠ Klaviatur (${label(11)}/${label(10)})`);
+    // Mit H und B heißen alle Tasten auf Klaviatur, im Nashville-Werkzeug, am Quintenzirkel und beim MIDI-Keyboard gleich
+    const wheel = getLex("CIRCLE_OF_FIFTHS_WHEEL");
+    for (const language of ["de", "da", "no", "pl", "cs", "fi", "hu"]) {
+      state.settings.language = language;
+      state.profile.notation = "de";
+      for (const [pc, name] of [[1, "C♯"], [3, "E♭"], [6, "F♯"], [8, "A♭"], [10, "B♭"], [11, "B"]]) {
+        const midi = sb.formatMidiNoteDisplay(60 + pc).slice(0, -1);
+        if (sb.formatNnsPitch(name) !== label(pc) || midi !== label(pc)) {
+          problems.push(`${language}: Nashville ${sb.formatNnsPitch(name)}, MIDI ${midi}, Klaviatur ${label(pc)}`);
+        }
+      }
+      for (const entry of wheel) for (const ring of ["major", "minor"]) {
+        const mixed = sb.getCircleScaleAndChords(entry, ring).chords.map(c => c.symbol).filter(s => /^[A-GH][#♯b♭]/.test(s));
+        if (mixed.length) problems.push(`${language}: Quintenzirkel nennt ${mixed.join(", ")}`);
+      }
     }
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });

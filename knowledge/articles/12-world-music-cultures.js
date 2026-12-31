@@ -80,7 +80,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Kulturen, Stimmung &amp; Mikrotonalität</span>
         <h2>Das 12-Ton-Raster ist eine Erfindung – kein Naturgesetz</h2>
         <p class="article-lead">
-          Wer mit Klavier, Gitarre oder westlicher Popmusik aufwächst, hält 12 feste Halbtöne pro Oktave oft für die natürliche Grundordnung jeder Musik. Doch ein Blick rund um den Globus zeigt das Gegenteil: Andere Kulturen verfeinern Tonleitern auf über 22 oder 53 Stufen, biegen Töne bewusst zwischen den Klavier­tasten hindurch, stimmen ganze Orchester mit gewollter Schwebung – oder erzählen stundenlange Dramen ganz ohne westliche Akkordfolgen.
+          Wer mit Klavier, Gitarre oder westlicher Popmusik aufwächst, hält 12 feste Halbtöne pro Oktave oft für die natürliche Grundordnung jeder Musik. Doch ein Blick rund um den Globus zeigt das Gegenteil: Andere Kulturen teilen die Oktave in 22 oder 53 Stufen, biegen Töne bewusst zwischen den Klavier­tasten hindurch, stimmen ganze Orchester mit gewollter Schwebung – oder erzählen stundenlange Dramen ganz ohne westliche Akkordfolgen.
         </p>
 
         <h3>1. Das westliche Dilemma: Warum wir das Klavier „leicht verstimmt“ haben</h3>
@@ -100,11 +100,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Hörvergleich: Reiner Natur-Dreiklang vs. westliches 12-TET-Klavier</h4>
+          <h4>Hörvergleich: Reiner Natur-Dreiklang vs. westliche 12-TET-Stimmung</h4>
           <p>Höre zuerst den physikalisch reinen Dur-Dreiklang (<code>4:5:6</code> – Quinte <code>3:2</code>, Terz <code>5:4</code>) – und direkt danach denselben C-Dur-Akkord in gleichstufiger 12-TET-Stimmung. Achte auf das leise Flimmern in der 12-TET-Terz!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Reiner Dur-Dreiklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Gleichstufig 12-TET (Klavier)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Gleichstufig 12-TET</button>
           </div>
         </div>
 
@@ -120,7 +120,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Viertelton &amp; Dreiviertelton</strong>
-            Ein echter <strong>Viertelton</strong> misst <code>50 Cent</code>, ein neutraler <strong>Dreiviertelton</strong> <code>150 Cent</code> – Letzterer klingt weder nach Dur noch nach Moll, sondern wie eine völlig eigene Welt.
+            Ein echter <strong>Viertelton</strong> misst <code>50 Cent</code>, ein neutraler <strong>Dreiviertelton</strong> <code>150 Cent</code> – Letzterer liegt genau zwischen Halbton und Ganzton und klingt wie eine völlig eigene Welt.
           </div>
           <div class="physics-fact-item">
             <strong>Das Komma (ca. 22–24 Cent)</strong>
@@ -137,7 +137,7 @@ registerArticle({
           Vom Atlantik über Kairo, Bagdad und Teheran bis Istanbul schlägt das Herz der Kunstmusik nicht in Akkordfolgen, sondern in feinst abgestimmten melodischen Wegen: den <strong>Maqamat</strong> (arabisch), <strong>Makamlar</strong> (türkisch) oder <strong>Dastgāh-ha</strong> (persisch, mit den Vierteltonzeichen <em>Koron</em> und <em>Sori</em>). Anstelle der kompletten Sieben-Ton-Leiter als bloßes Rohmaterial denkt man hier in kleinen 3- bis 5-tönigen Zellen namens <strong>Jins</strong> (Pl. <em>Ajnas</em>). Ein Maqam ist gleichzeitig Skala, bevorzugte Phrasierungsrichtung (<em>Sayr</em> – wo startet die Melodie, wo ruht sie, wohin löst sie sich?) und emotionaler Seelenzustand.
         </p>
         <p>
-          Das berühmteste Markenzeichen dieser Welt sind die <strong>neutralen Intervalle</strong> – etwa die <em>neutrale Terz</em> bei rund <strong>350 Cent</strong> (genau in der Mitte zwischen westlicher kleiner Terz mit 300 Cent und großer Terz mit 400 Cent!). Auf einem westlichen Klavier existiert dieser Ton schlicht nicht; auf bundlosen Saiteninstrumenten wie der <em>Oud</em> oder der Längsflöte <em>Ney</em> bildet er dagegen das strahlende, zugleich weiche Zentrum ganzer Epochen.
+          Das berühmteste Markenzeichen dieser Welt sind die <strong>neutralen Intervalle</strong> – etwa die <em>neutrale Terz</em> bei rund <strong>350 Cent</strong> (genau in der Mitte zwischen westlicher kleiner Terz mit 300 Cent und großer Terz mit 400 Cent!). Auf einem westlichen Klavier existiert dieser Ton schlicht nicht; auf der bundlosen Laute <em>Oud</em> und der Längsflöte <em>Ney</em> bildet er dagegen das strahlende, zugleich weiche Zentrum ganzer Epochen.
         </p>
 
         <div class="article-highlight-box">
@@ -157,7 +157,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 Shrutis (Mikro-Abstufungen):</strong> Obwohl ein <em>Raga</em> meist 5, 6 oder 7 Hauptstufen (<em>Svara</em>) nutzt, wählt das System aus <strong>22 feinen Mikroton-Positionen (Shrutis)</strong> je Oktave. Ein tief alteriertes <code>Ati-Komal Re</code> in Raga Bhairav liegt mit rund 90 Cent noch etwas näher am Grundton als eine westliche kleine Sekunde (100 Cent) – und erzeugt genau dadurch diese feierliche Morgendämmerungs-Schwere.</li>
           <li><strong>Der Raum zwischen den Noten (Meend, Andolan &amp; Gamak):</strong> Auf einer Sitar oder in der Gesangsstimme gilt ein gerader, unbewegter Ton fast als nackt. Die wahre Schönheit liegt in <em>Meend</em> (glattes Ziehen von einem Ton zum anderen), <em>Andolan</em> (langsam-sanftes Umkreisen eines Mikrotons) und <em>Gamak</em> (kraftvolle Verzierungsbögen). Nicht der einzelne Punkt ist der Ton – die geschwungene Brücke dazwischen erzählt die Geschichte.</li>
-          <li><strong>Raga &amp; Tageszeit:</strong> Ein Raga ist eine musikalische Persönlichkeit mit Aufstiegs- (<em>Aroha</em>) und Abstiegspfad (<em>Avaroha</em>), Hauptruheton (<em>Vadi</em>) und eigener Uhrzeit (Morgen-Ragas wie <em>Bhairav</em> vs. Nacht-Ragas wie <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga &amp; Tageszeit:</strong> Ein Raga ist eine musikalische Persönlichkeit mit Aufstiegs- (<em>Aroha</em>) und Abstiegspfad (<em>Avaroha</em>), wichtigstem Ton (<em>Vadi</em>) und eigener Uhrzeit (Morgen-Ragas wie <em>Bhairav</em> vs. Nacht-Ragas wie <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (Zyklische Zeit):</strong> Statt in geraden Balkentakten voranzumarschieren, kreist der Rhythmus auf der <em>Tabla</em> in geschlossenen Zyklen von z. B. 16 Schlägen (<em>Teental</em>), 10 Schlägen (<em>Jhaptal</em>) oder 7 Schlägen (<em>Rupak</em>) immer wieder zur goldenen „Eins“ zurück – dem <strong>Sam</strong>.</li>
         </ul>
 
@@ -177,7 +177,7 @@ registerArticle({
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Sléndro: 5 fast gleichgroße Schritte</h5>
-            <p>Teilt die Oktave nicht in 12 Hälften, sondern grob in <strong>5 ähnlich große Abstände</strong> von rund <code>240 Cent</code>. Das Faszinierende: In einer idealen Sléndro-Stimmung gibt es weder eine exakte westliche große Terz noch eine klassische reine Quinte oder Quarte – das Ohr lässt westliche Akkord-Erwartungen einfach los!</p>
+            <p>Teilt die Oktave nicht in 12 gleiche Teile, sondern grob in <strong>5 ähnlich große Abstände</strong> von rund <code>240 Cent</code>. Das Faszinierende: In einer idealen Sléndro-Stimmung gibt es weder eine exakte westliche große Terz noch eine klassische reine Quinte oder Quarte – das Ohr lässt westliche Akkord-Erwartungen einfach los!</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Pélog &amp; Ombak (Die „Meereswelle“)</h5>
@@ -194,7 +194,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Subsahara-Afrika – Verzahnte Zyklen &amp; Asymmetrie:</strong> Wo westliche Musik oft über komplexe Akkordwechsel spannt, baut traditionelle west- und zentralafrikanische Ensemble-Musik atemberaubende architektonische Rhythmusnetze. Mehrere Musiker spielen gleichzeitig in entgegengesetzten Grundpulsen (<strong>3 gegen 4</strong> oder <strong>3 gegen 2</strong>, also echte <em>Polyrhythmik</em>), zusammengehalten durch eine asymmetrische metallene Leitfigur namens <strong>Bell Timeline</strong> (z. B. das 12/8-Standardmuster <code>x . x . x x . x . x . x</code>). Höre genau hin – kein Part dominiert allein; erst das Zusammenspiel (<em>Interlocking</em>) und der Ruf-Antwort-Wechsel (<em>Call &amp; Response</em>) ergeben die Gesamtmelodie.</li>
           <li><strong>Von Westafrika in Blues, Jazz &amp; Pop (Blue Notes!):</strong> Als versklavte afrikanische Musiker in Nordamerika mit der westlichen Gitarre, dem Klavier und Blechblasinstrumenten zusammenstießen, passten ihre vokalen, leicht tiefer gebogenen Terzen, Quinten und Septimen nicht auf feste Klaviertasten. Dieses Aufeinandertreffen schuf die berühmten mikrotonalen <strong>Blue Notes</strong> – den emotionalsten „Zwischenraum“ von Blues, Gospel, Jazz, Soul und Rock bis heute!</li>
-          <li><strong>Ostasien – Klangfarbe, Fingerdruck &amp; das Prinzip „Ma“:</strong> Traditionelle chinesische (<em>Guqin</em>, Pentatonik mit über 100 Anschlag- und Ziehtechniken) oder japanische Musik (<em>Shakuhachi</em>-Bambusflöte) verwendet oft fünf Grundtöne (Pentatonik), verlagert die Kunst aber tief in Mikroton-Biegungen, Atemgeräusche und das bewusste Zeitempfinden <strong>Ma (間)</strong> – die spannungsvolle Stille <em>zwischen</em> zwei Klängen, die genauso viel Gewicht trägt wie der gespielte Ton selbst.</li>
+          <li><strong>Ostasien – Klangfarbe, Fingerdruck &amp; das Prinzip „Ma“:</strong> Traditionelle chinesische (<em>Guqin</em>, Pentatonik mit über 100 Anschlag- und Ziehtechniken) oder japanische Musik (<em>Shakuhachi</em>-Bambusflöte) verwendet oft fünf Töne pro Oktave (Pentatonik), verlagert die Kunst aber tief in Mikroton-Biegungen, Atemgeräusche und das bewusste Zeitempfinden <strong>Ma (間)</strong> – die spannungsvolle Stille <em>zwischen</em> zwei Klängen, die genauso viel Gewicht trägt wie der gespielte Ton selbst.</li>
         </ul>
 
         <div class="k-btn-row">
@@ -244,7 +244,7 @@ registerArticle({
 
         <h3>1. The Western Compromise: Why We Slightly “Detuned” the Piano</h3>
         <p>
-          In raw physics, the purest intervals vibrate in simple whole-number ratios (<em>Just Intonation</em>): a pure fifth beats at <code>3:2</code> (~701.96 cents) and a pure major third at <code>5:4</code> (386.31 cents). Stack twelve pure fifths on top of each other, though, and you do not land neatly seven octaves higher — you overshoot by about <strong>23.5 cents</strong> (the <em>Pythagorean comma</em>). On a fixed-key instrument, tuning one key in crystal-clear pure ratios makes distant keys sound painfully out of tune.
+          In raw physics, the purest intervals vibrate in simple whole-number ratios (<em>Just Intonation</em>): a pure fifth vibrates at <code>3:2</code> (~701.96 cents) and a pure major third at <code>5:4</code> (386.31 cents). Stack twelve pure fifths on top of each other, though, and you do not land neatly seven octaves higher — you overshoot by about <strong>23.5 cents</strong> (the <em>Pythagorean comma</em>). On a fixed-key instrument, tuning one key in crystal-clear pure ratios makes distant keys sound painfully out of tune.
         </p>
 
         <div class="k-compare-grid">
@@ -259,7 +259,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Listening Lab: Pure Natural Triad vs. Western 12-TET Piano</h4>
+          <h4>Listening Lab: Pure Natural Triad vs. Western 12-TET Tuning</h4>
           <p>First listen to the acoustically pure major triad (<code>4:5:6</code> — fifth <code>3:2</code>, major third <code>5:4</code>), then immediately hear the same C major chord in equal temperament (12-TET). Notice the subtle shimmer inside the 12-TET major third!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Pure Just Triad (4:5:6)</button>
@@ -279,7 +279,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Quarter-Tones &amp; Neutral Steps</strong>
-            A true <strong>quarter-tone</strong> measures <code>50 cents</code>, while a neutral <strong>three-quarter-tone</strong> sits at <code>150 cents</code> — creating melodies that sound neither major-bright nor minor-sad, but deeply poised.
+            A true <strong>quarter-tone</strong> measures <code>50 cents</code>, while a neutral <strong>three-quarter-tone</strong> sits at <code>150 cents</code> — exactly halfway between a semitone and a whole tone, which gives melodies a color all their own.
           </div>
           <div class="physics-fact-item">
             <strong>The Comma (~22–24 Cents)</strong>
@@ -296,7 +296,7 @@ registerArticle({
           From Morocco through Cairo, Baghdad, and Tehran to Istanbul, classical art music lives not in chord progressions, but in deeply expressive melodic pathways: <strong>Maqamat</strong> (Arabic), <strong>Makamlar</strong> (Turkish), and <strong>Dastgāh-hā</strong> (Persian, featuring microtonal signs like <em>Koron</em> and <em>Sori</em>). Rather than treating a seven-note scale as static raw material, musicians compose with intimate 3- to 5-note building blocks called <strong>Jins</strong> (pl. <em>Ajnas</em>). A Maqam defines the tuning nuances, preferred melodic journey (<em>Sayr</em> — where the phrase begins, pivots, and resolves), and emotional ethos all at once.
         </p>
         <p>
-          Its most iconic sonic signature is the <strong>neutral interval</strong> — especially the <em>neutral third</em> around <strong>350 cents</strong> (midway between a 300-cent minor third and a 400-cent major third!). On a Western piano, that pitch simply does not exist; on fretless instruments like the <em>Oud</em> or end-blown <em>Ney</em> flute, it radiates a luminous, bittersweet warmth that sits at the heart of centuries of repertoire.
+          Its most iconic sonic signature is the <strong>neutral interval</strong> — especially the <em>neutral third</em> around <strong>350 cents</strong> (midway between a 300-cent minor third and a 400-cent major third!). On a Western piano, that pitch simply does not exist; on the fretless <em>Oud</em> or the end-blown <em>Ney</em> flute, it radiates a luminous, bittersweet warmth that sits at the heart of centuries of repertoire.
         </p>
 
         <div class="article-highlight-box">
@@ -316,7 +316,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 Shrutis (Microtonal Anchors):</strong> While a <em>Raga</em> uses 5, 6, or 7 main scale steps (<em>Svara</em>), intonation draws from <strong>22 delicate microtonal positions (Shrutis)</strong> across the octave. For example, the deeply lowered <code>Ati-Komal Re</code> in Raga Bhairav sits about 90 cents above the tonic <code>Sa</code> — a touch closer than a piano’s minor second (100 cents) — unlocking its solemn, dawn-lit gravity.</li>
           <li><strong>The Living Space Between Notes (Meend, Andolan &amp; Gamak):</strong> On a Sitar or voice, a rigid, unornamented note often feels bare. True artistry dwells in <em>Meend</em> (seamless gliding curves between notes), <em>Andolan</em> (slow, meditative oscillation around a microtone), and <em>Gamak</em> (vigorous ornamental arcs). Music lives in the curving bridges between pitches as much as in the destinations.</li>
-          <li><strong>Raga &amp; Time of Day:</strong> A Raga is an entire melodic personality defined by ascending (<em>Aroha</em>) and descending (<em>Avaroha</em>) rules, a primary resting note (<em>Vadi</em>), and even its ideal hour (morning Ragas like <em>Bhairav</em> vs. midnight Ragas like <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga &amp; Time of Day:</strong> A Raga is an entire melodic personality defined by ascending (<em>Aroha</em>) and descending (<em>Avaroha</em>) rules, a principal note (<em>Vadi</em>), and even its ideal hour (morning Ragas like <em>Bhairav</em> vs. midnight Ragas like <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (Cyclical Time):</strong> Rather than marching straight down barlines, rhythm on the <em>Tabla</em> revolves in closed cycles — such as 16 beats (<em>Teental</em>), 10 beats (<em>Jhaptal</em>), or 7 beats (<em>Rupak</em>) — continuously returning home to beat one, the magnetic <strong>Sam</strong>.</li>
         </ul>
 
@@ -418,7 +418,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Comparaison audio : Accord parfait pur vs. piano tempéré (12-TET)</h4>
+          <h4>Comparaison audio : Accord parfait pur vs. tempérament égal (12-TET)</h4>
           <p>Écoute d’abord l’accord majeur acoustiquement pur (<code>4:5:6</code> — quinte <code>3:2</code>, tierce <code>5:4</code>), puis immédiatement le même accord de Do majeur au tempérament égal (12-TET). Perçois le léger frémissement dans la tierce tempérée !</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Accord pur (4:5:6)</button>
@@ -438,7 +438,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Quart de ton &amp; trois-quarts de ton</strong>
-            Un véritable <strong>quart de ton</strong> vaut <code>50 cents</code>, tandis qu’un intervalle neutre de <strong>trois-quarts de ton</strong> mesure <code>150 cents</code> — ni majeur gai, ni mineur triste, mais suspendu dans sa propre lumière.
+            Un véritable <strong>quart de ton</strong> vaut <code>50 cents</code>, tandis qu’un intervalle neutre de <strong>trois-quarts de ton</strong> mesure <code>150 cents</code> — pile entre le demi-ton et le ton, suspendu dans sa propre lumière.
           </div>
           <div class="physics-fact-item">
             <strong>Le comma (~22–24 cents)</strong>
@@ -577,7 +577,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Comparación sonora: acorde perfecto puro vs. piano temperado (12-TET)</h4>
+          <h4>Comparación sonora: acorde perfecto puro vs. temperamento igual (12-TET)</h4>
           <p>Escucha primero el acorde mayor acústicamente puro (<code>4:5:6</code>: quinta <code>3:2</code>, tercera <code>5:4</code>) e inmediatamente después el mismo acorde de Do mayor en temperamento igual (12-TET). ¡Percibe el ligero temblor de la tercera temperada!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Acorde puro (4:5:6)</button>
@@ -597,7 +597,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Cuarto de tono &amp; tres cuartos de tono</strong>
-            Un verdadero <strong>cuarto de tono</strong> vale <code>50 cents</code>, mientras que un intervalo neutro de <strong>tres cuartos de tono</strong> mide <code>150 cents</code>: ni mayor alegre ni menor triste, sino suspendido en su propia luz.
+            Un verdadero <strong>cuarto de tono</strong> vale <code>50 cents</code>, mientras que un intervalo neutro de <strong>tres cuartos de tono</strong> mide <code>150 cents</code>: justo entre el semitono y el tono, suspendido en su propia luz.
           </div>
           <div class="physics-fact-item">
             <strong>La coma (~22–24 cents)</strong>
@@ -736,7 +736,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Confronto sonoro: accordo puro vs. pianoforte temperato (12-TET)</h4>
+          <h4>Confronto sonoro: accordo puro vs. temperamento equabile (12-TET)</h4>
           <p>Ascolta prima la triade maggiore acusticamente pura (<code>4:5:6</code>: quinta <code>3:2</code>, terza <code>5:4</code>) e subito dopo lo stesso accordo di Do maggiore nel temperamento equabile (12-TET). Nota il leggero tremolio della terza temperata!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Accordo puro (4:5:6)</button>
@@ -756,7 +756,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Quarto di tono &amp; tre quarti di tono</strong>
-            Un vero <strong>quarto di tono</strong> vale <code>50 cent</code>, mentre un intervallo neutro di <strong>tre quarti di tono</strong> misura <code>150 cent</code>: né maggiore gioioso né minore malinconico, ma sospeso nella propria luce.
+            Un vero <strong>quarto di tono</strong> vale <code>50 cent</code>, mentre un intervallo neutro di <strong>tre quarti di tono</strong> misura <code>150 cent</code>: esattamente tra il semitono e il tono, sospeso nella propria luce.
           </div>
           <div class="physics-fact-item">
             <strong>Il comma (~22–24 cent)</strong>
@@ -895,7 +895,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Luistervergelijking: reine natuurdrieklank vs. westerse 12-TET-piano</h4>
+          <h4>Luistervergelijking: reine natuurdrieklank vs. westerse 12-TET-stemming</h4>
           <p>Luister eerst naar de akoestisch reine grote drieklank (<code>4:5:6</code> — kwint <code>3:2</code>, grote terts <code>5:4</code>) en hoor direct daarna hetzelfde C-majeurakkoord in gelijkzwevende stemming (12-TET). Let op de lichte zweving in de grote terts van 12-TET!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Reine natuurdrieklank (4:5:6)</button>
@@ -915,7 +915,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Kwarttonen &amp; neutrale stappen</strong>
-            Een echte <strong>kwarttoon</strong> meet <code>50 cents</code>, terwijl een neutrale <strong>driekwarttoon</strong> op <code>150 cents</code> ligt — wat melodieën oplevert die noch helder majeur, noch droevig mineur klinken, maar een heel eigen evenwicht hebben.
+            Een echte <strong>kwarttoon</strong> meet <code>50 cents</code>, terwijl een neutrale <strong>driekwarttoon</strong> op <code>150 cents</code> ligt — precies midden tussen een halve en een hele toon, wat melodieën een heel eigen evenwicht geeft.
           </div>
           <div class="physics-fact-item">
             <strong>Het komma (~22–24 cent)</strong>
@@ -932,7 +932,7 @@ registerArticle({
           Van Marokko via Caïro, Bagdad en Teheran tot Istanbul leeft de klassieke kunstmuziek niet in akkoordprogressies, maar in fijnzinnig afgestemde melodische wegen: <strong>Maqamat</strong> (Arabisch), <strong>Makamlar</strong> (Turks) en <strong>Dastgāh-hā</strong> (Perzisch, met microtonale tekens als <em>Koron</em> en <em>Sori</em>). In plaats van een zevennotige toonladder als statisch basismateriaal te behandelen, denken musici in compacte bouwstenen van 3 tot 5 tonen, genaamd <strong>Jins</strong> (mv. <em>Ajnas</em>). Een maqam bepaalt zowel de stemmingsnuances, het voorkeurspad van de melodie (<em>Sayr</em> — waar de frase begint, draait en oplost) als de emotionele sfeer.
         </p>
         <p>
-          Het bekendste klankkenmerk is het <strong>neutrale interval</strong> — met name de <em>neutrale terts</em> rond de <strong>350 cent</strong> (precies midden tussen een kleine terts van 300 cent en een grote terts van 400 cent!). Op een westerse piano bestaat die toon eenvoudigweg niet; op fretloze instrumenten zoals de <em>Oud</em> of de bamboefluit <em>Ney</em> straalt hij een heldere, bitterzoete warmte uit die de kern vormt van eeuwenlang repertoire.
+          Het bekendste klankkenmerk is het <strong>neutrale interval</strong> — met name de <em>neutrale terts</em> rond de <strong>350 cent</strong> (precies midden tussen een kleine terts van 300 cent en een grote terts van 400 cent!). Op een westerse piano bestaat die toon eenvoudigweg niet; op de fretloze <em>Oud</em> of de rietfluit <em>Ney</em> straalt hij een heldere, bitterzoete warmte uit die de kern vormt van eeuwenlang repertoire.
         </p>
 
         <div class="article-highlight-box">
@@ -952,7 +952,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 Shrutis (microtonale ankers):</strong> Hoewel een <em>raga</em> meestal 5, 6 of 7 hoofdtrappen (<em>Svara</em>) gebruikt, put de intonatie uit <strong>22 subtiele microtonale posities (Shrutis)</strong> per octaaf. Zo ligt de diep verlaagde <code>Ati-Komal Re</code> in Raga Bhairav ongeveer 90 cent boven de tonica <code>Sa</code> — net iets dichterbij dan een kleine secunde op de piano (100 cent) — wat zorgt voor die plechtige, schemerige zwaarte van de vroege ochtend.</li>
           <li><strong>De levende ruimte tussen de noten (Meend, Andolan &amp; Gamak):</strong> Op een sitar of in de zangstem voelt een strakke, onversierde toon bijna kaal. De echte kunst schuilt in <em>Meend</em> (vloeiend glijden tussen noten), <em>Andolan</em> (langzaam, meditatief wiegen rond een microtoon) en <em>Gamak</em> (krachtige versieringsbogen). De muziek leeft minstens zozeer in de gebogen bruggen tussen de tonen als in de eindpunten zelf.</li>
-          <li><strong>Raga &amp; moment van de dag:</strong> Een raga is een complete muzikale persoonlijkheid, gevormd door stijgende (<em>Aroha</em>) en dalende (<em>Avaroha</em>) lijnen, een centrale rusttoon (<em>Vadi</em>) en zelfs een eigen tijdstip van de dag (ochtendraga's zoals <em>Bhairav</em> vs. nachtraga's zoals <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga &amp; moment van de dag:</strong> Een raga is een complete muzikale persoonlijkheid, gevormd door stijgende (<em>Aroha</em>) en dalende (<em>Avaroha</em>) lijnen, een hoofdtoon (<em>Vadi</em>) en zelfs een eigen tijdstip van de dag (ochtendraga's zoals <em>Bhairav</em> vs. nachtraga's zoals <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (cyclische tijd):</strong> In plaats van rechtlijnig langs maatstrepen te marcheren, draait het ritme op de <em>tabla</em> in gesloten cycli — bijvoorbeeld van 16 tellen (<em>Teental</em>), 10 tellen (<em>Jhaptal</em>) of 7 tellen (<em>Rupak</em>) — die steeds weer thuiskomen op de eerste tel, de magnetische <strong>Sam</strong>.</li>
         </ul>
 
@@ -1054,11 +1054,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Lyttelaboratorium: Ren naturtreklang mod vestlig 12-TET-klaver</h4>
+          <h4>Lyttelaboratorium: Ren naturtreklang mod vestlig 12-TET-stemning</h4>
           <p>Hør først den fysisk rene durtreklangen (<code>4:5:6</code> – kvint <code>3:2</code>, stor terts <code>5:4</code>) – og lige efterpå den samme C-durakkord i ligesvævende stemning (12-TET). Læg mærke til den svage flimring i 12-TET-tertsen!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Ren naturtreklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Ligesvævende 12-TET (klaver)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Ligesvævende 12-TET</button>
           </div>
         </div>
 
@@ -1074,7 +1074,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Kvarttone og neutrale trin</strong>
-            En ægte <strong>kvarttone</strong> måler <code>50 cent</code>, mens en neutral <strong>trekvarttone</strong> ligger på <code>150 cent</code> – sidstnævnte klinger hverken dur-lyst eller mol-tungt, men helt særegent.
+            En ægte <strong>kvarttone</strong> måler <code>50 cent</code>, mens en neutral <strong>trekvarttone</strong> ligger på <code>150 cent</code> – sidstnævnte ligger præcis midt mellem halvtone og heltone og klinger helt særegent.
           </div>
           <div class="physics-fact-item">
             <strong>Kommaet (ca. 22–24 cent)</strong>
@@ -1111,7 +1111,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 shrutier (mikrotonale ankerpunkt):</strong> Selv om en <em>Raga</em> som regel bruger 5, 6 eller 7 hovedtrin (<em>Svara</em>), hentes intonationen fra <strong>22 fine mikrotonale positioner (shrutier)</strong> i oktaven. Den dybt sænkede <code>Ati-Komal Re</code> i Raga Bhairav ligger rundt 90 cent over grundtonen <code>Sa</code> – lidt nærmere end klaverets lille sekund (100 cent) – og skaber lige den højtidelige stemning ved solopgang.</li>
           <li><strong>Rummet mellem tonerne (Meend, Andolan og Gamak):</strong> På sitar eller i sang opleves en lige, ubevægelig tone ofte som nøgen. Den virkelige kunst ligger i <em>Meend</em> (sømløse glidninger mellem toner), <em>Andolan</em> (langsom, meditativ svingning rundt en mikrotone) og <em>Gamak</em> (kraftfulde forsiringsbuer). Musikken lever lige meget i de buede broer mellem tonerne som i selve måltonerne.</li>
-          <li><strong>Raga og tid på døgnet:</strong> En Raga er en hel musikalsk personlighed med regler for opgang (<em>Aroha</em>) og nedgang (<em>Avaroha</em>), en hovedhviletone (<em>Vadi</em>) og til og med sin egen tid på døgnet (morgen-ragaer som <em>Bhairav</em> mod midnats-ragaer som <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga og tid på døgnet:</strong> En Raga er en hel musikalsk personlighed med regler for opgang (<em>Aroha</em>) og nedgang (<em>Avaroha</em>), en hovedtone (<em>Vadi</em>) og til og med sin egen tid på døgnet (morgen-ragaer som <em>Bhairav</em> mod midnats-ragaer som <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (cyklisk tid):</strong> I stedet for at marchere lige fremover gennem taktstreger kredser rytmen på <em>tabla</em> i lukkede cyklusser – for eksempel 16 slag (<em>Teental</em>), 10 slag (<em>Jhaptal</em>) eller 7 slag (<em>Rupak</em>) – som altid vender hjem til eneren, den magnetiske <strong>Sam</strong>.</li>
         </ul>
 
@@ -1213,11 +1213,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Lyttelaboratorium: Ren naturtreklang mot vestlig 12-TET-piano</h4>
+          <h4>Lyttelaboratorium: Ren naturtreklang mot vestlig 12-TET-stemming</h4>
           <p>Hør først den fysisk rene durtreklangen (<code>4:5:6</code> – kvint <code>3:2</code>, stor ters <code>5:4</code>) – og rett etterpå den samme C-durakkorden i likesvevende stemming (12-TET). Legg merke til den svake flimringen i 12-TET-tersen!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Ren naturtreklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Likesvevende 12-TET (piano)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Likesvevende 12-TET</button>
           </div>
         </div>
 
@@ -1233,7 +1233,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Kvarttone og nøytrale trinn</strong>
-            En ekte <strong>kvarttone</strong> måler <code>50 cent</code>, mens en nøytral <strong>trekvarttone</strong> ligger på <code>150 cent</code> – sistnevnte klinger verken dur-lyst eller moll-tungt, men helt særegent.
+            En ekte <strong>kvarttone</strong> måler <code>50 cent</code>, mens en nøytral <strong>trekvarttone</strong> ligger på <code>150 cent</code> – sistnevnte ligger nøyaktig midt mellom halvtone og heltone og klinger helt særegent.
           </div>
           <div class="physics-fact-item">
             <strong>Kommaet (ca. 22–24 cent)</strong>
@@ -1250,7 +1250,7 @@ registerArticle({
           Fra Marokko via Kairo, Bagdad og Teheran til Istanbul ligger hjertet av den klassiske kunstmusikken ikke i akkordrekker, men i fint avstemte melodiske veier: <strong>Maqamat</strong> (arabisk), <strong>Makamlar</strong> (tyrkisk) og <strong>Dastgāh-hā</strong> (persisk, med kvarttonetegnene <em>Koron</em> og <em>Sori</em>). I stedet for å se en sjutoners skala som rent råmateriale tenker man i små 3- til 5-toners byggesteiner kalt <strong>Jins</strong> (flertall <em>Ajnas</em>). En Maqam bestemmer både intonasjonsnyanser, foretrukket melodisk forløp (<em>Sayr</em> – hvor frasen starter, hviler og løser seg opp) og emosjonell stemning.
         </p>
         <p>
-          Det mest kjente kjennetegnet er de <strong>nøytrale intervallene</strong> – særlig den <em>nøytrale tersen</em> rundt <strong>350 cent</strong> (midt mellom en liten ters på 300 cent og en stor ters på 400 cent!). På et vestlig piano finnes rett og slett ikke denne tonen; på båndløse strengeinstrumenter som <em>Oud</em> eller langfløyten <em>Ney</em> stråler den derimot med en varm, lysende dybde som bærer århundrer av repertoar.
+          Det mest kjente kjennetegnet er de <strong>nøytrale intervallene</strong> – særlig den <em>nøytrale tersen</em> rundt <strong>350 cent</strong> (midt mellom en liten ters på 300 cent og en stor ters på 400 cent!). På et vestlig piano finnes rett og slett ikke denne tonen; på den båndløse lutten <em>Oud</em> eller langfløyten <em>Ney</em> stråler den derimot med en varm, lysende dybde som bærer århundrer av repertoar.
         </p>
 
         <div class="article-highlight-box">
@@ -1270,7 +1270,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 shrutier (mikrotonale ankerpunkt):</strong> Selv om en <em>Raga</em> som regel bruker 5, 6 eller 7 hovedtrinn (<em>Svara</em>), hentes intonasjonen fra <strong>22 fine mikrotonale posisjoner (shrutier)</strong> i oktaven. Den dypt senkede <code>Ati-Komal Re</code> i Raga Bhairav ligger rundt 90 cent over grunntonen <code>Sa</code> – litt nærmere enn pianoets lille sekund (100 cent) – og skaper nettopp den høytidelige morgengry-tyngden.</li>
           <li><strong>Rommet mellom tonene (Meend, Andolan og Gamak):</strong> På sitar eller i sang oppleves en rett, ubevegelig tone ofte som naken. Den virkelige kunsten ligger i <em>Meend</em> (sømløse glidninger mellom toner), <em>Andolan</em> (langsom, meditativ svingning rundt en mikrotone) og <em>Gamak</em> (kraftfulle forsiringsbuer). Musikken lever like mye i de buede broene mellom tonene som i selve måltonene.</li>
-          <li><strong>Raga og tid på døgnet:</strong> En Raga er en hel musikalsk personlighet med regler for oppgang (<em>Aroha</em>) og nedgang (<em>Avaroha</em>), en hovedhviletone (<em>Vadi</em>) og til og med sin egen tid på døgnet (morgen-ragaer som <em>Bhairav</em> mot midnatts-ragaer som <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga og tid på døgnet:</strong> En Raga er en hel musikalsk personlighet med regler for oppgang (<em>Aroha</em>) og nedgang (<em>Avaroha</em>), en hovedtone (<em>Vadi</em>) og til og med sin egen tid på døgnet (morgen-ragaer som <em>Bhairav</em> mot midnatts-ragaer som <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (syklisk tid):</strong> I stedet for å marsjere rett fremover gjennom taktstreker kretser rytmen på <em>tabla</em> i lukkede sykluser – for eksempel 16 slag (<em>Teental</em>), 10 slag (<em>Jhaptal</em>) eller 7 slag (<em>Rupak</em>) – som alltid vender hjem til eneren, den magnetiske <strong>Sam</strong>.</li>
         </ul>
 
@@ -1372,11 +1372,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Porównanie na ucho: Czysty trójdźwięk naturalny vs. fortepian 12-TET</h4>
+          <h4>Porównanie na ucho: Czysty trójdźwięk naturalny vs. strój równomierny 12-TET</h4>
           <p>Posłuchaj najpierw fizycznie czystego trójdźwięku durowego (<code>4:5:6</code> — kwinta <code>3:2</code>, tercja <code>5:4</code>), a zaraz po nim tego samego akordu C-dur w stroju równomiernie temperowanym (12-TET). Zwróć uwagę na lekkie migotanie tercji 12-TET!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Czysty trójdźwięk (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Strój 12-TET (fortepian)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Strój równomierny 12-TET</button>
           </div>
         </div>
 
@@ -1392,7 +1392,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Ćwierćtony i stopnie neutralne</strong>
-            Prawdziwy <strong>ćwierćton</strong> to <code>50 centów</code>, a neutralny <strong>trzyczwarte-ton</strong> liczy <code>150 centów</code> — brzmiąc ani „wesoło-durowo”, ani „smutno-molowo”, lecz zupełnie swoiście.
+            Prawdziwy <strong>ćwierćton</strong> to <code>50 centów</code>, a neutralny <strong>trzyczwarte-ton</strong> liczy <code>150 centów</code> — leży dokładnie w połowie między półtonem a całym tonem i brzmi zupełnie swoiście.
           </div>
           <div class="physics-fact-item">
             <strong>Komat (ok. 22–24 centów)</strong>
@@ -1429,7 +1429,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 Shruti (mikrotonalne punkty odniesienia):</strong> Choć <em>Raga</em> używa zazwyczaj 5, 6 lub 7 stopni (<em>Svara</em>), ich dokładną wysokość wybiera spośród <strong>22 subtelnych pozycji (Shruti)</strong> w oktawie. Bardzo nisko opuszczone <code>Ati-Komal Re</code> w Radze Bhairav leży około 90 centów nad <code>Sa</code>, nieco bliżej niż fortepianowa sekunda mała (100 centów) — nadając jej podniosłą powagę poranka.</li>
           <li><strong>Życie między dźwiękami (Meend, Andolan &amp; Gamak):</strong> Na sitarze lub w głosie prosty, nieruchomy dźwięk wydaje się wręcz nagi. Prawdziwe piękno kryje się w <em>Meend</em> (płynnym ślizgu między tonami), <em>Andolan</em> (łagodnym kołysaniu wokół mikrotonu) i <em>Gamak</em> (energicznych ornamentach). To łuk między nutami opowiada historię.</li>
-          <li><strong>Raga i pora dnia:</strong> Raga ma własną ścieżkę wznoszącą (<em>Aroha</em>) i opadającą (<em>Avaroha</em>), główny dźwięk spoczynku (<em>Vadi</em>) i przypisaną porę doby (poranny <em>Bhairav</em> kontra nocna <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga i pora dnia:</strong> Raga ma własną ścieżkę wznoszącą (<em>Aroha</em>) i opadającą (<em>Avaroha</em>), główny dźwięk (<em>Vadi</em>) i przypisaną porę doby (poranny <em>Bhairav</em> kontra nocna <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (czas cykliczny):</strong> Zamiast marszowych taktów, bębny <em>Tabla</em> krążą w zamkniętych cyklach — np. 16 uderzeń (<em>Teental</em>), 10 (<em>Jhaptal</em>) lub 7 (<em>Rupak</em>) — stale powracając do namagnetyzowanego pierwszego uderzenia: <strong>Sam</strong>.</li>
         </ul>
 
@@ -1531,11 +1531,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Poslechové srovnání: čistý přirozený kvintakord vs. západní klavír v 12-TET</h4>
+          <h4>Poslechové srovnání: čistý přirozený kvintakord vs. západní ladění 12-TET</h4>
           <p>Poslechni si nejdřív fyzikálně čistý durový kvintakord (<code>4:5:6</code> – kvinta <code>3:2</code>, tercie <code>5:4</code>) – a hned potom tentýž akord C dur v rovnoměrně temperovaném ladění 12-TET. Všímej si jemného chvění v tercii 12-TET!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Čistý durový kvintakord (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Rovnoměrně temperovaný 12-TET (klavír)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Rovnoměrně temperovaný 12-TET</button>
           </div>
         </div>
 
@@ -1549,7 +1549,7 @@ registerArticle({
             <strong>Co ucho ještě rozliší</strong> V dobré poslechové poloze poznají trénované uši už rozdíly od <strong>3 do 6 centů</strong> – hlavně u držených tónů díky jemným rázům nebo proměnám barvy.
           </div>
           <div class="physics-fact-item">
-            <strong>Čtvrttón a tříčtvrtětón</strong> Skutečný <strong>čtvrttón</strong> má <code>50 centů</code>, neutrální <strong>tříčtvrtětón</strong> <code>150 centů</code> – ten nezní ani jako dur, ani jako moll, ale jako úplně svébytný svět.
+            <strong>Čtvrttón a tříčtvrtětón</strong> Skutečný <strong>čtvrttón</strong> má <code>50 centů</code>, neutrální <strong>tříčtvrtětón</strong> <code>150 centů</code> – ten leží přesně mezi půltónem a celým tónem a zní jako úplně svébytný svět.
           </div>
           <div class="physics-fact-item">
             <strong>Koma (asi 22–24 centů)</strong> V turecké teorii makamu se celý tón dělí na <strong>9 Holderových komat</strong> (po ~22,6 centu) – vzniká tak jemný rastr <strong>53 stupňů v oktávě</strong>!
@@ -1621,7 +1621,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Subsaharská Afrika – propojené cykly a asymetrie:</strong> Kde západní hudba často klene složité změny akordů, staví tradiční souborová hudba západní a střední Afriky dechberoucí architekturu rytmických sítí. Několik hráčů hraje současně v protikladných základních pulsech (<strong>3 proti 4</strong> nebo <strong>3 proti 2</strong>, tedy skutečná <em>polyrytmika</em>) a drží je pohromadě asymetrická vodicí figura na kovový zvon zvaná <strong>bell timeline</strong> (např. standardní vzorec ve 12/8 <code>x . x . x x . x . x . x</code>). Poslouchej pozorně – žádný part nevládne sám; celkovou melodii vytvoří až vzájemné zapadání do sebe a střídání výzvy a odpovědi (<em>call &amp; response</em>).</li>
           <li><strong>Ze západní Afriky do blues, jazzu a popu (blue notes!):</strong> Když se zotročení afričtí hudebníci v Severní Americe setkali se západní kytarou, klavírem a žesťovými nástroji, jejich zpívané, lehce dolů ohnuté tercie, kvinty a septimy neseděly na pevné klávesy. Z tohoto setkání vznikly slavné mikrotónové <strong>blue notes</strong> – nejemotivnější „meziprostor“ v blues, gospelu, jazzu, soulu a rocku až dodnes!</li>
-          <li><strong>Východní Asie – barva zvuku, tlak prstu a princip „ma“:</strong> Tradiční čínská hudba (<em>guqin</em>, pentatonika s více než 100 technikami úhozu a tahu) nebo japonská hudba (bambusová flétna <em>shakuhachi</em>) používá často pět základních tónů (pentatonika), umění ale přesouvá hluboko do mikrotónových ohybů, dechových šumů a vědomého vnímání času <strong>ma (間)</strong> – napínavého ticha <em>mezi</em> dvěma zvuky, které má stejnou váhu jako samotný zahraný tón.</li>
+          <li><strong>Východní Asie – barva zvuku, tlak prstu a princip „ma“:</strong> Tradiční čínská hudba (<em>guqin</em>, pentatonika s více než 100 technikami úhozu a tahu) nebo japonská hudba (bambusová flétna <em>shakuhachi</em>) používá často pět tónů v oktávě (pentatonika), umění ale přesouvá hluboko do mikrotónových ohybů, dechových šumů a vědomého vnímání času <strong>ma (間)</strong> – napínavého ticha <em>mezi</em> dvěma zvuky, které má stejnou váhu jako samotný zahraný tón.</li>
         </ul>
 
         <div class="k-btn-row">
@@ -1682,7 +1682,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Ses karşılaştırması: Saf akor vs. tampere piyano (12-TET)</h4>
+          <h4>Ses karşılaştırması: Saf akor vs. eşit tampere sistem (12-TET)</h4>
           <p>Önce akustik olarak saf majör üçlü akoru (<code>4:5:6</code>: beşli <code>3:2</code>, üçlü <code>5:4</code>), hemen ardından eşit tampere sistemdeki (12-TET) aynı Do majör akorunu dinle. Tampere üçlüdeki hafif titreşimi fark et!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Saf akor (4:5:6)</button>
@@ -1702,7 +1702,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Çeyrek ses &amp; üç çeyrek ses</strong>
-            Gerçek bir <strong>çeyrek ses</strong> <code>50 sent</code>, nötr bir <strong>üç çeyrek ses</strong> aralığı ise <code>150 sent</code>'tir: ne neşeli majör ne hüzünlü minör, kendine özgü ışığında askıdadır.
+            Gerçek bir <strong>çeyrek ses</strong> <code>50 sent</code>, nötr bir <strong>üç çeyrek ses</strong> aralığı ise <code>150 sent</code>'tir: yarım ses ile tam sesin tam ortasında, kendine özgü ışığında askıdadır.
           </div>
           <div class="physics-fact-item">
             <strong>Koma (~22–24 sent)</strong>
@@ -1841,11 +1841,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Порівняння на слух: Чистий натуральний тризвук vs. фортепіано 12-TET</h4>
+          <h4>Порівняння на слух: Чистий натуральний тризвук vs. темперація 12-TET</h4>
           <p>Спершу послухай акустично чистий мажорний тризвук (<code>4:5:6</code> — квінта <code>3:2</code>, терція <code>5:4</code>), а одразу після нього той самий до-мажор у рівномірній темперації 12-TET. Зверни увагу на легке тремтіння темперованої терції!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Чистий тризвук (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Темперація 12-TET (фортепіано)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Рівномірна темперація 12-TET</button>
           </div>
         </div>
 
@@ -1861,7 +1861,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Чвертьтон і нейтральні кроки</strong>
-            Справжній <strong>чвертьтон</strong> становить <code>50 центів</code>, а нейтральний <strong>тричверті-тон</strong> — <code>150 центів</code>: мелодія не звучить ані «весело-мажорно», ані «сумно-мінорно», відкриваючи зовсім інший вимір.
+            Справжній <strong>чвертьтон</strong> становить <code>50 центів</code>, а нейтральний <strong>тричверті-тон</strong> — <code>150 центів</code>: він лежить рівно посередині між півтоном і цілим тоном і відкриває зовсім інший вимір.
           </div>
           <div class="physics-fact-item">
             <strong>Кома (~22–24 центи)</strong>
@@ -1898,7 +1898,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 Шруті (мікротональні орієнтири):</strong> Хоча <em>Раґа</em> зазвичай використовує 5, 6 або 7 основних ступенів (<em>Свара</em>), інтонація обирається серед <strong>22 тонких мікропозицій (Шруті)</strong> в октаві. Надзвичайно низький ступінь <code>Ati-Komal Re</code> у Разі Бхайрав лежить приблизно на 90 центів вище <code>Sa</code> – трохи ближче за фортепіанну малу секунду (100 центів) — народжуючи урочистий настрій світанку.</li>
           <li><strong>Простір між нотами (Мінд, Андолан &amp; Гамак):</strong> На ситарі чи в голосі рівний нерухомий звук здається голим. Справжня краса живе в <em>Мінд</em> (плавному ковзанні між нотами), <em>Андолан</em> (ніжному похитуванні навколо мікротону) та <em>Гамак</em> (енергійних орнаментальних дугах).</li>
-          <li><strong>Раґа і час доби:</strong> Раґа є цілісним музичним характером зі своїм правилом підйому (<em>Ароха</em>) та спуску (<em>Авароха</em>), головним опорним тоном (<em>Ваді</em>) і навіть часом виконання (світанковий <em>Бхайрав</em> vs нічна <em>Дарбарі Канада</em>).</li>
+          <li><strong>Раґа і час доби:</strong> Раґа є цілісним музичним характером зі своїм правилом підйому (<em>Ароха</em>) та спуску (<em>Авароха</em>), головним тоном (<em>Ваді</em>) і навіть часом виконання (світанковий <em>Бхайрав</em> vs нічна <em>Дарбарі Канада</em>).</li>
           <li><strong>Тала (циклічний час):</strong> Замість лінійних тактів барабани <em>Табла</em> обертаються у замкнених циклах по 16 (<em>Тінтал</em>), 10 (<em>Джаптал</em>) або 7 ударів (<em>Рупак</em>), щоразу повертаючись до першої долі-магніту — <strong>Сам</strong>.</li>
         </ul>
 
@@ -2000,11 +2000,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>سمعی تجربہ: خالص فطری ٹرائیاڈ بمقابلہ مغربی 12-TET پیانو</h4>
+          <h4>سمعی تجربہ: خالص فطری ٹرائیاڈ بمقابلہ مغربی 12-TET سر بندھی</h4>
           <p>پہلے صوتیاتی طور پر خالص میجر ٹرائیاڈ (<code>4:5:6</code> — پنچم <code>3:2</code>، بڑی تیسری <code>5:4</code>) سنیں، اور پھر فوراً بعد برابر تقسیم شدہ <code>12-TET</code> میں وہی کورڈ سنیں۔ دوسری آواز میں ہلکی سی لرزش محسوس کیجیے!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ خالص فطری کورڈ (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ پیانو 12-TET سر بندھی</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ برابر تقسیم شدہ 12-TET</button>
           </div>
         </div>
 
@@ -2020,7 +2020,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>چوتھائی اور تین چوتھائی سُر</strong>
-            اصلی <strong>چوتھائی سُر (Quarter-tone)</strong> <code>50 cents</code> کا ہوتا ہے اور غیر جانبدار <strong>تین چوتھائی سُر</strong> <code>150 cents</code> پر ٹھہرتا ہے — جو نہ میجر کی شوخی رکھتا ہے نہ مائنر کی اداسی، بلکہ اپنی الگ کیفیت رکھتا ہے۔
+            اصلی <strong>چوتھائی سُر (Quarter-tone)</strong> <code>50 cents</code> کا ہوتا ہے اور غیر جانبدار <strong>تین چوتھائی سُر</strong> <code>150 cents</code> پر ٹھہرتا ہے — جو نیم سُر اور پورے سُر کے عین بیچ میں ہے اور اپنی الگ کیفیت رکھتا ہے۔
           </div>
           <div class="physics-fact-item">
             <strong>کوما (~22–24 سینٹس)</strong>
@@ -2159,7 +2159,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>مختبر الاستماع: تآلف ثلاثي طبيعي نقي مقابل بيانو 12-TET الغربي</h4>
+          <h4>مختبر الاستماع: تآلف ثلاثي طبيعي نقي مقابل دوزنة 12-TET الغربية</h4>
           <p>استمع أولاً إلى التآلف الثلاثي الكبير النقي صوتياً (<code>4:5:6</code> — خامسة <code>3:2</code> وثالثة كبيرة <code>5:4</code>)، ثم استمع فوراً إلى تآلف دو الكبير نفسه بالتعديل المتساوي (12-TET). لاحظ الارتعاش الخفيف داخل الثالثة الكبيرة في 12-TET!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ تآلف طبيعي نقي (4:5:6)</button>
@@ -2179,7 +2179,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>أرباع النغمات والخطوات المحايدة</strong>
-            <strong>ربع النغمة</strong> الحقيقي يساوي <code>50 سنتاً</code>، بينما تقع <strong>ثلاثة أرباع النغمة</strong> المحايدة عند <code>150 سنتاً</code> — لتصنع ألحاناً ليست مشرقة كالكبير ولا حزينة كالصغير، بل متزنة وعميقة.
+            <strong>ربع النغمة</strong> الحقيقي يساوي <code>50 سنتاً</code>، بينما تقع <strong>ثلاثة أرباع النغمة</strong> المحايدة عند <code>150 سنتاً</code> — أي في المنتصف تماماً بين نصف النغمة والنغمة الكاملة، فتمنح الألحان لوناً خاصاً بها.
           </div>
           <div class="physics-fact-item">
             <strong>الكوما (نحو 22–24 سنتاً)</strong>
@@ -2196,7 +2196,7 @@ registerArticle({
           من المغرب مروراً بالقاهرة وبغداد وطهران حتى إسطنبول، لا تعيش الموسيقى الكلاسيكية في تتابعات التآلفات، بل في مسارات لحنية بالغة التعبير: <strong>المقامات</strong> (العربية)، و<strong>الماكاملار</strong> (التركية)، و<strong>الدستكاه</strong> (الفارسية، بعلاماتها الميكروتونالية مثل <em>الكورون</em> و<em>السوري</em>). وبدلاً من التعامل مع سلم سباعي كمادة خام جامدة، يؤلف الموسيقيون من وحدات حميمية من 3 إلى 5 نغمات تُعرف باسم <strong>الجنس</strong> (وجمعها <em>أجناس</em>). ويحدد المقام دقائق الدوزنة ومسار اللحن المفضل (<em>السير</em> — أين تبدأ الجملة، وأين تنعطف، وأين تستقر) والطابع الوجداني في آنٍ واحد.
         </p>
         <p>
-          وأبرز بصماته الصوتية هي <strong>المسافة المحايدة</strong> — ولا سيما <em>الثالثة المحايدة (السيكاه)</em> عند نحو <strong>350 سنتاً</strong> (في منتصف المسافة بين الثالثة الصغيرة 300 سنت والثالثة الكبيرة 400 سنت!). على البيانو الغربي لا توجد هذه الطبقة أصلاً؛ أما على الآلات غير المقسّمة بدساتين مثل <em>العود</em> أو <em>الناي</em>، فتشع بدفء مضيء شجي يقع في قلب قرون من التراث الموسيقي.
+          وأبرز بصماته الصوتية هي <strong>المسافة المحايدة</strong> — ولا سيما <em>الثالثة المحايدة (السيكاه)</em> عند نحو <strong>350 سنتاً</strong> (في منتصف المسافة بين الثالثة الصغيرة 300 سنت والثالثة الكبيرة 400 سنت!). على البيانو الغربي لا توجد هذه الطبقة أصلاً؛ أما على <em>العود</em> الخالي من الدساتين أو على <em>الناي</em>، فتشع بدفء مضيء شجي يقع في قلب قرون من التراث الموسيقي.
         </p>
 
         <div class="article-highlight-box">
@@ -2216,7 +2216,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 شروتي (مرتكزات ميكروتونالية):</strong> بينما تستخدم <em>الراغا</em> 5 أو 6 أو 7 درجات رئيسية (<em>سفارا</em>)، تستمد الدوزنة دقتها من <strong>22 موضعاً ميكروتونالياً دقيقاً (شروتي)</strong> عبر الأوكتاف. فعلى سبيل المثال، تميل الدرجة الثانية المخفضة جداً <code>Ati-Komal Re</code> في راغا بهايراف نحو القرار <code>Sa</code> على بعد نحو 90 سنتاً فقط، أي أقرب قليلاً من الثانية الصغيرة على البيانو (100 سنت) — مما يفتح هيبتها الفجرية الوقورة.</li>
           <li><strong>الفضاء الحيّ بين النغمات (Meend و Andolan و Gamak):</strong> على السيتار أو في الغناء، تبدو النغمة الجامدة غير المزخرفة جرداء غالباً. يكمن الفن الحقيقي في <em>Meend</em> (منحنيات الانزلاق السلس بين النغمات)، و<em>Andolan</em> (التأرجح التأملي البطيء حول ميكروتون)، و<em>Gamak</em> (الأقواس الزخرفية القوية). فالموسيقى تعيش في الجسور المنحنية بين الطبقات بقدر ما تعيش في المحطات نفسها.</li>
-          <li><strong>الراغا ووقت اليوم:</strong> الراغا شخصية لحنية كاملة تحددها قواعد الصعود (<em>Aroha</em>) والهبوط (<em>Avaroha</em>)، ونغمة استقرار رئيسية (<em>Vadi</em>)، وحتى ساعتها المثالية من اليوم (راغات الصباح مثل <em>Bhairav</em> مقابل راغات منتصف الليل مثل <em>Darbari Kanada</em>).</li>
+          <li><strong>الراغا ووقت اليوم:</strong> الراغا شخصية لحنية كاملة تحددها قواعد الصعود (<em>Aroha</em>) والهبوط (<em>Avaroha</em>)، ونغمة رئيسية (<em>Vadi</em>)، وحتى ساعتها المثالية من اليوم (راغات الصباح مثل <em>Bhairav</em> مقابل راغات منتصف الليل مثل <em>Darbari Kanada</em>).</li>
           <li><strong>التالا (الزمن الدائري):</strong> بدلاً من السير الخطي عبر خطوط الموازير، يدور الإيقاع على <em>الطبلة الهندية</em> في دورات مغلقة — مثل 16 نبضة (<em>Teental</em>) أو 10 نبضات (<em>Jhaptal</em>) أو 7 نبضات (<em>Rupak</em>) — عائداً باستمرار إلى النبضة الأولى المغناطيسية <strong>Sam</strong>.</li>
         </ul>
 
@@ -2298,7 +2298,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">Kulturer, stämning &amp; mikrotonalitet</span>
         <h2>Rutnätet med 12 toner är en uppfinning, ingen naturlag</h2>
         <p class="article-lead">
-          Den som växer upp med piano, gitarr eller västerländsk pop tror ofta att 12 fasta halvtoner per oktav är all musiks naturliga grundordning. Men en blick runt jorden visar motsatsen: andra kulturer förfinar skalor till över 22 eller 53 steg, böjer medvetet toner mellan pianotangenterna, stämmer hela orkestrar med avsiktliga svävningar eller berättar timslånga dramer helt utan västerländska ackordföljder.
+          Den som växer upp med piano, gitarr eller västerländsk pop tror ofta att 12 fasta halvtoner per oktav är all musiks naturliga grundordning. Men en blick runt jorden visar motsatsen: andra kulturer delar oktaven i 22 eller 53 steg, böjer medvetet toner mellan pianotangenterna, stämmer hela orkestrar med avsiktliga svävningar eller berättar timslånga dramer helt utan västerländska ackordföljder.
         </p>
 
         <h3>1. Det västerländska dilemmat: varför vi har ”stämt om pianot lite fel”</h3>
@@ -2318,11 +2318,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Jämför: ren naturtreklang och västerländskt 12-TET-piano</h4>
+          <h4>Jämför: ren naturtreklang och västerländsk 12-TET-stämning</h4>
           <p>Hör först den fysikaliskt rena durtreklangen (<code>4:5:6</code>, kvint <code>3:2</code>, ters <code>5:4</code>) och direkt därefter samma C-durackord i liksvävande 12-TET. Lyssna efter det svaga flimret i 12-TET-tersen!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Ren durtreklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Liksvävande 12-TET (piano)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Liksvävande 12-TET</button>
           </div>
         </div>
 
@@ -2336,7 +2336,7 @@ registerArticle({
             <strong>Vad örat kan urskilja</strong> I ett bra läge hör tränade öron skillnader redan från <strong>3 till 6 cent</strong>, särskilt på liggande toner genom fina svävningar eller färgskiften.
           </div>
           <div class="physics-fact-item">
-            <strong>Kvartston &amp; trekvartston</strong> En äkta <strong>kvartston</strong> är <code>50 cent</code>, en neutral <strong>trekvartston</strong> <code>150 cent</code>. Den senare låter varken dur eller moll utan som en helt egen värld.
+            <strong>Kvartston &amp; trekvartston</strong> En äkta <strong>kvartston</strong> är <code>50 cent</code>, en neutral <strong>trekvartston</strong> <code>150 cent</code>. Den senare ligger exakt mitt emellan halvton och helton och låter som en helt egen värld.
           </div>
           <div class="physics-fact-item">
             <strong>Kommat (ca 22–24 cent)</strong> I turkisk makamteori delas heltonen i <strong>9 Holdriankomman</strong> (~22,6 cent var), vilket ger ett fint rutnät med <strong>53 steg per oktav</strong>!
@@ -2371,7 +2371,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 shruti (mikrosteg):</strong> En <em>raga</em> använder oftast 5, 6 eller 7 huvudsteg (<em>svara</em>), men systemet väljer bland <strong>22 fina mikrotonslägen (shruti)</strong> per oktav. Ett djupt sänkt <code>Ati-Komal Re</code> i raga Bhairav ligger på ungefär 90 cent, ännu lite närmare grundtonen än en västerländsk liten sekund (100 cent), och skapar just därför sin högtidliga gryningstyngd.</li>
           <li><strong>Rummet mellan tonerna (meend, andolan &amp; gamak):</strong> På en sitar eller i sångrösten känns en rak, orörlig ton nästan naken. Den verkliga skönheten ligger i <em>meend</em> (mjuk glidning från en ton till en annan), <em>andolan</em> (långsamt, mjukt kretsande kring en mikroton) och <em>gamak</em> (kraftfulla utsmyckningar). Tonen är inte den enskilda punkten. Det är den svängda bron däremellan som berättar historien.</li>
-          <li><strong>Raga &amp; tid på dygnet:</strong> En raga är en musikalisk personlighet med en väg uppåt (<em>aroha</em>) och en väg nedåt (<em>avaroha</em>), en huvudsaklig viloton (<em>vadi</em>) och en egen tid på dygnet (morgonragor som <em>Bhairav</em>, nattragor som <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga &amp; tid på dygnet:</strong> En raga är en musikalisk personlighet med en väg uppåt (<em>aroha</em>) och en väg nedåt (<em>avaroha</em>), en huvudton (<em>vadi</em>) och en egen tid på dygnet (morgonragor som <em>Bhairav</em>, nattragor som <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (cyklisk tid):</strong> I stället för att marschera framåt i raka takter kretsar rytmen på <em>tabla</em> i slutna cykler på till exempel 16 slag (<em>teental</em>), 10 slag (<em>jhaptal</em>) eller 7 slag (<em>rupak</em>), gång på gång tillbaka till den gyllene ”ettan”, <strong>sam</strong>.</li>
         </ul>
 
@@ -2408,7 +2408,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Afrika söder om Sahara – sammanflätade cykler &amp; asymmetri:</strong> Där västerländsk musik ofta bygger spänning med komplexa ackordbyten bygger traditionell väst- och centralafrikansk ensemblemusik hisnande rytmiska nätverk. Flera musiker spelar samtidigt i motsatta grundpulser (<strong>3 mot 4</strong> eller <strong>3 mot 2</strong>, alltså äkta <em>polyrytmik</em>), sammanhållna av en asymmetrisk ledfigur på metall som kallas <strong>bell timeline</strong> (t.ex. standardmönstret i 12/8 <code>x . x . x x . x . x . x</code>). Lyssna noga: ingen stämma dominerar ensam. Först samspelet (<em>interlocking</em>) och växlingen mellan rop och svar (<em>call &amp; response</em>) ger hela melodin.</li>
           <li><strong>Från Västafrika till blues, jazz &amp; pop (blue notes!):</strong> När förslavade afrikanska musiker i Nordamerika mötte västerländsk gitarr, piano och bleckblåsinstrument passade deras sjungna, lätt nedåtböjda terser, kvinter och septimor inte på fasta pianotangenter. Mötet skapade de berömda mikrotonala <strong>blue notes</strong>, det mest känslofyllda ”mellanrummet” i blues, gospel, jazz, soul och rock än i dag!</li>
-          <li><strong>Östasien – klangfärg, fingertryck &amp; principen ”ma”:</strong> Traditionell kinesisk musik (<em>guqin</em>, pentatonik med över 100 anslags- och dragtekniker) och japansk musik (bambuflöjten <em>shakuhachi</em>) använder ofta fem grundtoner (pentatonik) men flyttar konsten till mikrotonala böjningar, andningsljud och den medvetna tidskänslan <strong>ma (間)</strong>: den spänningsfyllda tystnaden <em>mellan</em> två klanger, som väger lika tungt som själva tonen.</li>
+          <li><strong>Östasien – klangfärg, fingertryck &amp; principen ”ma”:</strong> Traditionell kinesisk musik (<em>guqin</em>, pentatonik med över 100 anslags- och dragtekniker) och japansk musik (bambuflöjten <em>shakuhachi</em>) använder ofta fem toner per oktav (pentatonik) men flyttar konsten till mikrotonala böjningar, andningsljud och den medvetna tidskänslan <strong>ma (間)</strong>: den spänningsfyllda tystnaden <em>mellan</em> två klanger, som väger lika tungt som själva tonen.</li>
         </ul>
 
         <div class="k-btn-row">
@@ -2473,7 +2473,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Εργαστήριο: φυσική τρίφωνη και πιάνο 12-TET</h4>
+          <h4>Εργαστήριο: φυσική τρίφωνη και κούρδισμα 12-TET</h4>
           <p>Άκου πρώτα την ακουστικά καθαρή μείζονα τρίφωνη (<code>4:5:6</code>, πέμπτη <code>3:2</code>, μεγάλη τρίτη <code>5:4</code>) και αμέσως μετά την ίδια C σε συγκερασμένο κούρδισμα (12-TET). Πρόσεξε το λεπτό τρέμουλο μέσα στη μεγάλη τρίτη του 12-TET!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Φυσική τρίφωνη (4:5:6)</button>
@@ -2491,7 +2491,7 @@ registerArticle({
             <strong>Τι μπορεί να ακούσει το ανθρώπινο αυτί</strong> Στη μεσαία περιοχή ένα εξασκημένο αυτί ακούει με σιγουριά αλλαγές μόλις <strong>3 έως 6 σεντς</strong>, κυρίως πάνω από κρατημένους ισοκράτες, από λεπτά διακροτήματα ή αλλαγές στο χρώμα.
           </div>
           <div class="physics-fact-item">
-            <strong>Τέταρτα του τόνου και ουδέτερα βήματα</strong> Ένα πραγματικό <strong>τέταρτο του τόνου</strong> είναι <code>50 σεντς</code>, ενώ ένα ουδέτερο βήμα <strong>τριών τετάρτων του τόνου</strong> είναι <code>150 σεντς</code>. Οι μελωδίες δεν ακούγονται ούτε φωτεινές σαν μείζονα ούτε λυπημένες σαν ελάσσονα, αλλά βαθιά ισορροπημένες.
+            <strong>Τέταρτα του τόνου και ουδέτερα βήματα</strong> Ένα πραγματικό <strong>τέταρτο του τόνου</strong> είναι <code>50 σεντς</code>, ενώ ένα ουδέτερο βήμα <strong>τριών τετάρτων του τόνου</strong> είναι <code>150 σεντς</code>. Βρίσκεται ακριβώς στη μέση ανάμεσα στο ημιτόνιο και τον τόνο και δίνει στις μελωδίες ένα δικό τους χρώμα.
           </div>
           <div class="physics-fact-item">
             <strong>Το κόμμα (~22–24 σεντς)</strong> Η τουρκική θεωρία των μακάμ χωρίζει τον τόνο σε <strong>9 κόμματα του Χόλντερ</strong> (~22,6 σεντς το καθένα). Έτσι προκύπτει ένα πολύ λεπτό <strong>πλέγμα 53 βημάτων στην οκτάβα</strong>!
@@ -2613,7 +2613,7 @@ registerArticle({
 
         <h3>1. Länsimainen kompromissi: miksi piano viritettiin hieman ”epävireeseen”</h3>
         <p>
-          Fysiikassa puhtaimmat intervallit värähtelevät yksinkertaisina kokonaislukusuhteina (<em>puhdas viritys</em>): puhdas kvintti on <code>3:2</code> ( 701,96 senttiä) ja puhdas suuri terssi <code>5:4</code> (386,31 senttiä). Kun pinoat kaksitoista puhdasta kvinttiä päällekkäin, et kuitenkaan osu tarkasti seitsemää oktaavia ylemmäs – menet yli noin <strong>23,5 senttiä</strong> (<em>pythagoralainen komma</em>). Jos soittimessa on kiinteät koskettimet ja yksi sävellaji viritetään kristallinpuhtaaksi, kaukaiset sävellajit kuulostavat pahasti epävireisiltä.
+          Fysiikassa puhtaimmat intervallit värähtelevät yksinkertaisina kokonaislukusuhteina (<em>puhdas viritys</em>): puhdas kvintti on <code>3:2</code> (~701,96 senttiä) ja puhdas suuri terssi <code>5:4</code> (386,31 senttiä). Kun pinoat kaksitoista puhdasta kvinttiä päällekkäin, et kuitenkaan osu tarkasti seitsemää oktaavia ylemmäs – menet yli noin <strong>23,5 senttiä</strong> (<em>pythagoralainen komma</em>). Jos soittimessa on kiinteät koskettimet ja yksi sävellaji viritetään kristallinpuhtaaksi, kaukaiset sävellajit kuulostavat pahasti epävireisiltä.
         </p>
 
         <div class="k-compare-grid">
@@ -2628,7 +2628,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Kuuntelulaboratorio: luonnonpuhdas kolmisointu ja länsimainen tasavireinen piano</h4>
+          <h4>Kuuntelulaboratorio: luonnonpuhdas kolmisointu ja länsimainen tasavireinen viritys</h4>
           <p>Kuuntele ensin akustisesti puhdas duurikolmisointu (<code>4:5:6</code> – kvintti <code>3:2</code>, suuri terssi <code>5:4</code>) ja heti perään sama C-duurisointu tasavireisenä (12-TET). Huomaa tasavireisen suuren terssin hieno väreily!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Puhdas kolmisointu (4:5:6)</button>
@@ -2646,10 +2646,10 @@ registerArticle({
             <strong>Mitä ihmiskorva erottaa</strong> Keskialueella harjaantunut kuulija huomaa luotettavasti jo <strong>3–6 sentin</strong> eron – etenkin pitkän bordunan päällä, hienon huojunnan tai värin muutoksen ansiosta.
           </div>
           <div class="physics-fact-item">
-            <strong>Neljäsosasävelaskeleet ja neutraalit askeleet</strong> Todellinen <strong>neljäsosasävelaskel</strong> on <code>50 senttiä</code>, ja neutraali <strong>kolmen neljäsosan askel</strong> on <code>150 senttiä</code>. Niistä syntyy melodioita, jotka eivät kuulosta duurin kirkkailta eivätkä mollin surullisilta vaan syvästi tasapainoisilta.
+            <strong>Neljäsosasävelaskeleet ja neutraalit askeleet</strong> Todellinen <strong>neljäsosasävelaskel</strong> on <code>50 senttiä</code>, ja neutraali <strong>kolmen neljäsosan askel</strong> on <code>150 senttiä</code>. Se on täsmälleen puolisävelaskeleen ja kokosävelaskeleen puolivälissä ja antaa melodioille aivan oman värinsä.
           </div>
           <div class="physics-fact-item">
-            <strong>Komma ( 22–24 senttiä)</strong> Turkkilaisen makamin teoriassa kokosävelaskel jaetaan <strong>9 Holderin kommaan</strong> (kukin  22,6 senttiä) – siitä syntyy erittäin hieno <strong>53 sävelen ruudukko oktaavia kohti</strong>!
+            <strong>Komma (~22–24 senttiä)</strong> Turkkilaisen makamin teoriassa kokosävelaskel jaetaan <strong>9 Holderin kommaan</strong> (kukin ~22,6 senttiä) – siitä syntyy erittäin hieno <strong>53 sävelen ruudukko oktaavia kohti</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>Sävel liikkeenä, ei pisteenä</strong> Suuressa osassa maailmaa sävel ei ole paikallaan pysyvä koskettimen painallus, vaan elävä ele: liukuja, vibratoa ja vetoa sävelkeskuksen ympärillä.
@@ -2681,7 +2681,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 shrutia (mikrotonaaliset kiintopisteet):</strong> <em>Ragassa</em> on 5, 6 tai 7 pääsäveltä (<em>svara</em>), mutta intonaatio ammentaa oktaavin <strong>22 hienosta mikrotonaalisesta paikasta (shruti)</strong>. Esimerkiksi Raga Bhairavin hyvin matala <code>Ati-Komal Re</code> on noin 90 senttiä perussävelen <code>Sa</code> yläpuolella – hieman lähempänä kuin pianon pieni sekunti (100 senttiä) – ja siitä syntyy ragan juhlava, aamuhämärän vakavuus.</li>
           <li><strong>Sävelten välinen elävä tila (meend, andolan ja gamak):</strong> Sitarilla tai laulettuna jäykkä, koristelematon sävel tuntuu usein paljaalta. Todellinen taito asuu <em>meendissä</em> (saumattomat liu’ut sävelestä toiseen), <em>andolanissa</em> (hidas, meditatiivinen keinunta mikrosävelen ympärillä) ja <em>gamakissa</em> (voimakkaat koristekaaret). Musiikki elää sävelten välisissä silloissa yhtä paljon kuin itse sävelissä.</li>
-          <li><strong>Raga ja vuorokaudenaika:</strong> Raga on kokonainen melodinen persoona: sillä on omat sääntönsä nousulle (<em>aroha</em>) ja laskulle (<em>avaroha</em>), tärkein leposävel (<em>vadi</em>) ja jopa oma vuorokaudenaikansa (aamuragat kuten <em>Bhairav</em>, keskiyön ragat kuten <em>Darbari Kanada</em>).</li>
+          <li><strong>Raga ja vuorokaudenaika:</strong> Raga on kokonainen melodinen persoona: sillä on omat sääntönsä nousulle (<em>aroha</em>) ja laskulle (<em>avaroha</em>), tärkein sävel (<em>vadi</em>) ja jopa oma vuorokaudenaikansa (aamuragat kuten <em>Bhairav</em>, keskiyön ragat kuten <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (kiertävä aika):</strong> Rytmi ei marssi tahtiviivoja pitkin, vaan kiertää <em>tablalla</em> suljettuina jaksoina – esimerkiksi 16 iskua (<em>teental</em>), 10 iskua (<em>jhaptal</em>) tai 7 iskua (<em>rupak</em>) – ja palaa aina kotiin ykköselle, magneettiselle <strong>samille</strong>.</li>
         </ul>
 
@@ -2710,8 +2710,8 @@ registerArticle({
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-asteikko ( 240 ct, tasavälinen)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balilainen ombak-huojunta ( 7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-asteikko (~240 ct, tasavälinen)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balilainen ombak-huojunta (~7 Hz)</button>
         </div>
 
         <h3>6. Saharan eteläpuolinen Afrikka ja Itä-Aasia: polyrytmi, blue notet ja hiljaisuuden taito</h3>
@@ -2730,7 +2730,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>1. Sävelvarasto ja viritys</strong>
-              <span>Länsi: 12 kiinteää 100 sentin askelta (12-TET). Maailma: 5-sävelinen sléndro ( 240 ct), 22 shrutia, 53 komman makam tai laulun liikkuvat sävelkeskukset.</span>
+              <span>Länsi: 12 kiinteää 100 sentin askelta (12-TET). Maailma: 5-sävelinen sléndro (~240 ct), 22 shrutia, 53 komman makam tai laulun liikkuvat sävelkeskukset.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -2768,7 +2768,7 @@ registerArticle({
 
         <h3>1. O acordo ocidental: por que “desafinamos” um pouco o piano</h3>
         <p>
-          Na física pura, os intervalos mais puros vibram em proporções simples de números inteiros (<em>afinação pura</em>): a quinta pura em <code>3:2</code> ( 701,96 cents) e a terça maior pura em <code>5:4</code> (386,31 cents). Mas, empilhando doze quintas puras, não se chega exatamente sete oitavas acima: passa-se do ponto em cerca de <strong>23,5 cents</strong> (a <em>coma pitagórica</em>). Em um instrumento de teclas fixas, afinar uma tonalidade em proporções puras faz tonalidades distantes soarem dolorosamente desafinadas.
+          Na física pura, os intervalos mais puros vibram em proporções simples de números inteiros (<em>afinação pura</em>): a quinta pura em <code>3:2</code> (~701,96 cents) e a terça maior pura em <code>5:4</code> (386,31 cents). Mas, empilhando doze quintas puras, não se chega exatamente sete oitavas acima: passa-se do ponto em cerca de <strong>23,5 cents</strong> (a <em>coma pitagórica</em>). Em um instrumento de teclas fixas, afinar uma tonalidade em proporções puras faz tonalidades distantes soarem dolorosamente desafinadas.
         </p>
 
         <div class="k-compare-grid">
@@ -2783,7 +2783,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Laboratório de escuta: tríade pura natural e piano em 12-TET</h4>
+          <h4>Laboratório de escuta: tríade pura natural e afinação 12-TET</h4>
           <p>Ouça primeiro a tríade maior acusticamente pura (<code>4:5:6</code>: quinta <code>3:2</code>, terça maior <code>5:4</code>) e logo depois o mesmo acorde de Dó maior no temperamento igual (12-TET). Repare no leve cintilar da terça maior no 12-TET!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Tríade pura (4:5:6)</button>
@@ -2801,10 +2801,10 @@ registerArticle({
             <strong>O que o ouvido humano percebe</strong> No registro médio, ouvintes treinados percebem com segurança diferenças de apenas <strong>3 a 6 cents</strong>, sobretudo sobre um bordão contínuo, por batimentos sutis ou mudanças de cor.
           </div>
           <div class="physics-fact-item">
-            <strong>Quartos de tom &amp; passos neutros</strong> Um verdadeiro <strong>quarto de tom</strong> tem <code>50 cents</code>, e um passo neutro de <strong>três quartos de tom</strong> tem <code>150 cents</code>. Surgem melodias que não soam nem claras como maior nem tristes como menor, mas profundamente equilibradas.
+            <strong>Quartos de tom &amp; passos neutros</strong> Um verdadeiro <strong>quarto de tom</strong> tem <code>50 cents</code>, e um passo neutro de <strong>três quartos de tom</strong> tem <code>150 cents</code>. Ele fica exatamente entre o semitom e o tom e dá às melodias um colorido todo próprio.
           </div>
           <div class="physics-fact-item">
-            <strong>A coma ( 22–24 cents)</strong> A teoria turca do makam divide um tom inteiro em <strong>9 comas de Holder</strong> ( 22,6 cents cada), formando uma grade finíssima de <strong>53 notas por oitava</strong>!
+            <strong>A coma (~22–24 cents)</strong> A teoria turca do makam divide um tom inteiro em <strong>9 comas de Holder</strong> (~22,6 cents cada), formando uma grade finíssima de <strong>53 notas por oitava</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>A nota como movimento, não como ponto</strong> Em grande parte do mundo, uma nota não é uma tecla estática, mas um gesto vivo de glissandos, vibratos e atrações em torno de um centro.
@@ -2865,8 +2865,8 @@ registerArticle({
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Escala sléndro (passos iguais de  240 ct)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Batimento ombak balinês ( 7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Escala sléndro (passos iguais de ~240 ct)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Batimento ombak balinês (~7 Hz)</button>
         </div>
 
         <h3>6. África Subsaariana &amp; Leste Asiático: polirritmia, blue notes &amp; a arte do silêncio</h3>
@@ -2885,7 +2885,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>1. Material sonoro &amp; afinação</strong>
-              <span>Ocidente: 12 passos fixos de 100 cents (12-TET). No mundo: sléndro de 5 notas ( 240 ct), 22 shrutis, makam de 53 comas ou centros vocais fluidos.</span>
+              <span>Ocidente: 12 passos fixos de 100 cents (12-TET). No mundo: sléndro de 5 notas (~240 ct), 22 shrutis, makam de 53 comas ou centros vocais fluidos.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -2938,7 +2938,7 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>聴く実験：純正な三和音と、西洋の12平均律のピアノ</h4>
+          <h4>聴く実験：純正な三和音と、西洋の12平均律</h4>
           <p>まず音響的に純正な長三和音（<code>4:5:6</code>。5度は<code>3:2</code>、長3度は<code>5:4</code>）を聴き、続けて同じハ長調の和音を12平均律で聴きましょう。12平均律の長3度の、わずかな揺らぎに気づきますか？</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ 純正な三和音（4:5:6）</button>
@@ -2956,7 +2956,7 @@ registerArticle({
             <strong>人の耳が聴き分けられる差</strong> 中音域では、訓練した耳なら、わずか<strong>3〜6セント</strong>の違いにも気づきます。とくに持続音に重ねると、小さなうなりや音色の変化でわかります。
           </div>
           <div class="physics-fact-item">
-            <strong>四分音と中立の歩み</strong> 本物の<strong>四分音</strong>は<code>50セント</code>、中立の<strong>四分の三音</strong>は<code>150セント</code>です。長調のように明るくも、短調のように悲しくもない、独特の落ち着いた旋律が生まれます。
+            <strong>四分音と中立の歩み</strong> 本物の<strong>四分音</strong>は<code>50セント</code>、中立の<strong>四分の三音</strong>は<code>150セント</code>です。半音と全音のちょうど真ん中にあり、旋律に独特の色を与えます。
           </div>
           <div class="physics-fact-item">
             <strong>コンマ（約22〜24セント）</strong> トルコのマカーム理論では、全音を<strong>9つのホルダーのコンマ</strong>（1つ約22.6セント）に分けます。オクターブ全体では、とても細かい<strong>53の音の網目</strong>になります！
@@ -3073,7 +3073,7 @@ registerArticle({
         <span class="k-card-tag tag-lilac">문화, 조율, 미분음</span>
         <h2>12음 격자는 자연법칙이 아니라 발명품이에요</h2>
         <p class="article-lead">
-          피아노, 기타, 서양 팝 음악과 함께 자라면 옥타브를 고정된 반음 12개로 나누는 것이 모든 음악의 자연스러운 바탕이라고 생각하기 쉬워요. 하지만 지구를 한 바퀴 둘러보면 그렇지 않아요. 음계를 22개나 53개가 넘는 단계로 섬세하게 나누기도 하고, 음을 건반 사이로 일부러 구부리기도 하고, 악단 전체를 맥놀이가 생기게 조율하기도 해요. 서양식 화음 진행 없이 몇 시간씩 이야기를 풀어 가는 음악도 있어요.
+          피아노, 기타, 서양 팝 음악과 함께 자라면 옥타브를 고정된 반음 12개로 나누는 것이 모든 음악의 자연스러운 바탕이라고 생각하기 쉬워요. 하지만 지구를 한 바퀴 둘러보면 그렇지 않아요. 옥타브를 22개나 53개의 단계로 섬세하게 나누기도 하고, 음을 건반 사이로 일부러 구부리기도 하고, 악단 전체를 맥놀이가 생기게 조율하기도 해요. 서양식 화음 진행 없이 몇 시간씩 이야기를 풀어 가는 음악도 있어요.
         </p>
 
         <h3>1. 서양의 고민: 피아노를 왜 ‘살짝 어긋나게’ 조율했을까요?</h3>
@@ -3093,11 +3093,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>비교 듣기: 순정 3화음과 서양의 12평균율 피아노</h4>
+          <h4>비교 듣기: 순정 3화음과 서양의 12평균율</h4>
           <p>먼저 물리적으로 순수한 장3화음(<code>4:5:6</code>, 완전5도 <code>3:2</code>, 장3도 <code>5:4</code>)을 듣고, 바로 이어서 12평균율로 조율한 같은 C 메이저 코드를 들어 보세요. 12평균율의 3도에서 살짝 일렁이는 소리에 귀 기울여 보세요!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ 순정 장3화음 (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ 12평균율 (피아노)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ 12평균율</button>
           </div>
         </div>
 
@@ -3113,7 +3113,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>4분음과 4분의 3음</strong>
-            <strong>4분음</strong>은 <code>50센트</code>, 중립적인 <strong>4분의 3음</strong>은 <code>150센트</code>예요. 뒤의 것은 장조도 단조도 아닌, 전혀 다른 세계처럼 들려요.
+            <strong>4분음</strong>은 <code>50센트</code>, 중립적인 <strong>4분의 3음</strong>은 <code>150센트</code>예요. 뒤의 것은 반음과 온음의 꼭 가운데에 있어서 전혀 다른 세계처럼 들려요.
           </div>
           <div class="physics-fact-item">
             <strong>콤마 (약 22–24센트)</strong>
@@ -3252,11 +3252,11 @@ registerArticle({
         </div>
 
         <div class="article-highlight-box">
-          <h4>Halláspróba: tiszta természetes hármashangzat és nyugati 12-TET zongora</h4>
+          <h4>Halláspróba: tiszta természetes hármashangzat és nyugati 12-TET hangolás</h4>
           <p>Hallgasd meg előbb a fizikailag tiszta dúr hármashangzatot (<code>4:5:6</code> – kvint <code>3:2</code>, terc <code>5:4</code>) – majd közvetlenül utána ugyanazt a C-dúr akkordot egyenletes 12-TET hangolásban. Figyelj a 12-TET terc halk vibrálására!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Tiszta dúr hármashangzat (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Egyenletes 12-TET (zongora)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Egyenletes 12-TET</button>
           </div>
         </div>
 
@@ -3272,7 +3272,7 @@ registerArticle({
           </div>
           <div class="physics-fact-item">
             <strong>Negyedhang és háromnegyedhang</strong>
-            Egy valódi <strong>negyedhang</strong> <code>50 cent</code>, egy semleges <strong>háromnegyedhang</strong> <code>150 cent</code> – ez utóbbi se dúrnak, se mollnak nem hangzik, hanem egy egészen önálló világnak.
+            Egy valódi <strong>negyedhang</strong> <code>50 cent</code>, egy semleges <strong>háromnegyedhang</strong> <code>150 cent</code> – ez utóbbi pontosan félúton van a félhang és az egészhang között, és egészen önálló világnak hangzik.
           </div>
           <div class="physics-fact-item">
             <strong>A komma (kb. 22–24 cent)</strong>
@@ -3309,7 +3309,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>22 sruti (mikrofokozat):</strong> bár egy <em>rága</em> többnyire 5, 6 vagy 7 fő fokot (<em>szvara</em>) használ, a rendszer oktávonként <strong>22 finom mikrohang-helyből (sruti)</strong> választ. A Bhairav rága mélyen leszállított <code>Ati-Komal Re</code> hangja nagyjából 90 centtel még közelebb van az alaphanghoz, mint a nyugati kis szekund (100 cent) – és éppen ettől lesz olyan ünnepélyes, hajnalian súlyos.</li>
           <li><strong>A hangok közötti tér (meend, andolan és gamak):</strong> szitáron vagy énekhangon az egyenes, mozdulatlan hang szinte csupasznak számít. Az igazi szépség a <em>meendben</em> (sima csúszás egyik hangról a másikra), az <em>andolanban</em> (egy mikrohang lassú, gyengéd körüljárása) és a <em>gamakban</em> (erőteljes díszítőívek) rejlik. Nem az egyetlen pont a hang – a köztük ívelő híd meséli el a történetet.</li>
-          <li><strong>Rága és napszak:</strong> a rága zenei személyiség, felfelé (<em>aroha</em>) és lefelé vezető úttal (<em>avaroha</em>), fő nyugvóhanggal (<em>vadi</em>) és saját napszakkal (reggeli rágák, mint a <em>Bhairav</em>, és éjszakai rágák, mint a <em>Darbari Kanada</em>).</li>
+          <li><strong>Rága és napszak:</strong> a rága zenei személyiség, felfelé (<em>aroha</em>) és lefelé vezető úttal (<em>avaroha</em>), főhanggal (<em>vadi</em>) és saját napszakkal (reggeli rágák, mint a <em>Bhairav</em>, és éjszakai rágák, mint a <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (ciklikus idő):</strong> a ritmus nem egyenes ütemekben menetel előre, hanem a <em>tablán</em> zárt ciklusokban kering, pl. 16 ütéssel (<em>teental</em>), 10 ütéssel (<em>jhaptal</em>) vagy 7 ütéssel (<em>rupak</em>), és mindig visszatér az arany „egyhez” – ez a <strong>sam</strong>.</li>
         </ul>
 
@@ -3346,7 +3346,7 @@ registerArticle({
         <ul class="article-steps-list">
           <li><strong>Szubszaharai Afrika – egymásba fogódzó ciklusok és aszimmetria:</strong> ahol a nyugati zene gyakran összetett akkordváltásokból épül, ott a hagyományos nyugat- és közép-afrikai együttesek lélegzetelállító ritmushálókat építenek. Több zenész játszik egyszerre ellentétes alaplüktetésben (<strong>3 a 4 ellen</strong> vagy <strong>3 a 2 ellen</strong>, tehát valódi <em>poliritmikában</em>), és egy aszimmetrikus fémes vezérfigura, a <strong>bell timeline</strong> tartja össze őket (pl. a 12/8-os alapminta: <code>x . x . x x . x . x . x</code>). Figyelj jól – egyik szólam sem uralkodik egyedül; az összfonódás (<em>interlocking</em>) és a hívás-válasz váltakozása (<em>call &amp; response</em>) adja ki együtt a teljes dallamot.</li>
           <li><strong>Nyugat-Afrikából a bluesba, a jazzbe és a popba (blue note-ok!):</strong> amikor a rabszolgasorba hurcolt afrikai zenészek Észak-Amerikában találkoztak a nyugati gitárral, zongorával és rézfúvósokkal, énekelt, kissé lefelé hajlított terceik, kvintjeik és szeptimjeik nem illettek a rögzített zongorabillentyűkre. Ebből a találkozásból születtek a híres mikrotonális <strong>blue note-ok</strong> – a blues, a gospel, a jazz, a soul és a rock legérzelmesebb „köztes tere” mind a mai napig!</li>
-          <li><strong>Kelet-Ázsia – hangszín, ujjnyomás és a „ma” elve:</strong> a hagyományos kínai (<em>guqin</em>, pentatónia több mint 100 pengetési és húzási technikával) és japán zene (<em>shakuhachi</em> bambuszfuvola) gyakran öt alaphangot használ (pentatónia), de a művészetet mélyen a mikrohangos hajlításokba, a lélegzet zajába és a <strong>ma (間)</strong> tudatos időérzetébe helyezi – ez a két hangzás <em>közötti</em> feszült csend, amelynek ugyanakkora súlya van, mint magának a megszólaló hangnak.</li>
+          <li><strong>Kelet-Ázsia – hangszín, ujjnyomás és a „ma” elve:</strong> a hagyományos kínai (<em>guqin</em>, pentatónia több mint 100 pengetési és húzási technikával) és japán zene (<em>shakuhachi</em> bambuszfuvola) gyakran öt hangot használ oktávonként (pentatónia), de a művészetet mélyen a mikrohangos hajlításokba, a lélegzet zajába és a <strong>ma (間)</strong> tudatos időérzetébe helyezi – ez a két hangzás <em>közötti</em> feszült csend, amelynek ugyanakkora súlya van, mint magának a megszólaló hangnak.</li>
         </ul>
 
         <div class="k-btn-row">

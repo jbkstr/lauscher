@@ -100,7 +100,7 @@ registerArticle({
         <div class="spectrum-list">
           <div class="spectrum-row">
             <div class="spectrum-head">
-              <span>1. Perfekte Konsonanz (Maximale Verschmelzung)</span>
+              <span>1. Vollkommene Konsonanz (Maximale Verschmelzung)</span>
               <span>1:1 · 2:1 · 3:2 · 4:3</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
@@ -115,7 +115,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Unvollkommene Konsonanz (Warm &amp; Farbig)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Große &amp; kleine Terz sowie Sexten: Genug Eigenständigkeit, um Dur- und Moll-Farben lebendig zu machen. Fun-Fact: Im frühen Mittelalter galten Terzen noch als Dissonanz – erst in der Renaissance wurden sie zur Herzstück-Konsonanz!</div>
@@ -157,8 +157,8 @@ registerArticle({
         <h3>2. Was passiert dabei biologisch im Innenohr?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritische Bandbreite (Cochlea):</strong> Auf unserer Hörschnecke (Basilarmembran) liegen die Rezeptoren für verschiedene Frequenzen nebeneinander. Liegen zwei Töne zu eng zusammen (unter ca. 15–20 % Frequenzabstand), geraten genau dieselben Haarzellen gleichzeitig in Stress – wir empfinden ein raues Flattern („Rauigkeit“).</li>
-          <li><strong>Der Bass-Effekt (Lower Interval Limit):</strong> Im tiefen Bass rücken die Hertz-Abstände extrem nah zusammen! Zwischen <code>C2</code> (65 Hz) und <code>E2</code> (82 Hz) liegen nur 17 Hz – die eigentlich „freundliche“ Große Terz fällt dort ins selbe kritische Band und beginnt zu matschen. In der Mittellage (<code>C4 + E4</code>, über 67 Hz Abstand) klingt dasselbe Intervall strahlend klar.</li>
-          <li><strong>Reibende Obertöne (Helmholtz-Effekt):</strong> Jeder natürliche Ton bringt leise Obertöne mit. Bei <code>C4 + H4</code> (Große Septime) ist der 1. Oberton von C4 das <code>C5</code> – und das reibt nur einen einzigen Halbton über dem <code>H4</code>!</li>
+          <li><strong>Der Bass-Effekt (Lower Interval Limit):</strong> Im tiefen Bass rücken die Hertz-Abstände extrem nah zusammen! Zwischen <code>C2</code> (65 Hz) und <code>E2</code> (82 Hz) liegen nur 17 Hz – die eigentlich „freundliche“ Große Terz fällt dort ins selbe kritische Band und beginnt zu matschen. In der Mittellage (<code>C4 + E4</code>, 68 Hz Abstand) klingt dasselbe Intervall strahlend klar.</li>
+          <li><strong>Reibende Obertöne:</strong> Jeder natürliche Ton bringt leise Obertöne mit. Bei <code>C4 + H4</code> (Große Septime) ist der 1. Oberton von C4 das <code>C5</code> – und das reibt nur einen einzigen Halbton über dem <code>H4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -231,7 +231,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Imperfect Consonance (Warm &amp; Colorful)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Major &amp; minor 3rds and 6ths: enough independence to shine with warm major or minor emotion. Fun fact: early medieval theorists actually treated 3rds as dissonances before the Renaissance made them harmony’s heart!</div>
@@ -273,8 +273,8 @@ registerArticle({
         <h3>2. What Happens Biologically Inside Your Ear?</h3>
         <ul class="article-steps-list">
           <li><strong>Critical Bandwidth (Cochlea):</strong> Along your inner ear’s basilar membrane, frequency sensors lie side by side. When two notes crowd within roughly 15–20% of each other in Hz, they excite the same hair cells simultaneously — creating perceived “roughness.”</li>
-          <li><strong>The Low-End Mud Trap (Lower Interval Limit):</strong> In the deep bass, frequencies sit much closer in raw Hertz! Between <code>C2</code> (65 Hz) and <code>E2</code> (82 Hz) there’s only 17 Hz — so a normally “sweet” Major 3rd blurs into the same critical band and sounds muddy. Move up to the middle register (<code>C4 + E4</code>, 67 Hz apart) and it blooms cleanly.</li>
-          <li><strong>Clashing Overtones (Helmholtz Effect):</strong> Every natural tone carries softer overtones. In <code>C4 + B4</code> (Major 7th), the 1st harmonic of C4 is <code>C5</code> — grinding just one semitone above <code>B4</code>!</li>
+          <li><strong>The Low-End Mud Trap (Lower Interval Limit):</strong> In the deep bass, frequencies sit much closer in raw Hertz! Between <code>C2</code> (65 Hz) and <code>E2</code> (82 Hz) there’s only 17 Hz — so a normally “sweet” Major 3rd blurs into the same critical band and sounds muddy. Move up to the middle register (<code>C4 + E4</code>, 68 Hz apart) and it blooms cleanly.</li>
+          <li><strong>Clashing Overtones:</strong> Every natural tone carries softer overtones. In <code>C4 + B4</code> (Major 7th), the first overtone of C4 (its 2nd harmonic) is <code>C5</code> — grinding just one semitone above <code>B4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -347,7 +347,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Consonance imparfaite (Chaude &amp; colorée)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Tierces et sixtes majeures ou mineures : assez distinctes pour rayonner d’une émotion majeure ou mineure. Anecdote : au Moyen Âge, on classait encore les tierces parmi les dissonances avant que la Renaissance en fasse le cœur de l’harmonie !</div>
@@ -389,8 +389,8 @@ registerArticle({
         <h3>2. Ce qui se passe biologiquement dans ton oreille</h3>
         <ul class="article-steps-list">
           <li><strong>Bande critique (Cochlée) :</strong> Sur la membrane basilaire de l’oreille interne, les capteurs de fréquences sont alignés. Quand deux sons se rapprochent à moins de 15–20 % d’écart en Hz, ils excitent les mêmes cellules ciliées en même temps, produisant une sensation de « rugosité ».</li>
-          <li><strong>Le piège du grave (Lower Interval Limit) :</strong> Dans les basses fréquences, les valeurs en Hertz sont très rapprochées ! Entre <code>Do2</code> (65 Hz) et <code>Mi2</code> (82 Hz), il n’y a que 17 Hz : une tierce majeure habituellement « douce » brouille la même bande critique et sonne boueuse. Monte au médium (<code>Do4 + Mi4</code>, 67 Hz d’écart) et elle s’épanouit aussitôt !</li>
-          <li><strong>Harmoniques qui se frottent (effet Helmholtz) :</strong> Chaque note naturelle porte des harmoniques plus aigus. Dans <code>Do4 + Si4</code> (7e majeure), le 2e harmonique de Do4 est <code>Do5</code> — à un demi-ton seulement au-dessus de <code>Si4</code> !</li>
+          <li><strong>Le piège du grave (Lower Interval Limit) :</strong> Dans les basses fréquences, les valeurs en Hertz sont très rapprochées ! Entre <code>Do2</code> (65 Hz) et <code>Mi2</code> (82 Hz), il n’y a que 17 Hz : une tierce majeure habituellement « douce » brouille la même bande critique et sonne boueuse. Monte au médium (<code>Do4 + Mi4</code>, 68 Hz d’écart) et elle s’épanouit aussitôt !</li>
+          <li><strong>Harmoniques qui se frottent :</strong> Chaque note naturelle porte des harmoniques plus aigus. Dans <code>Do4 + Si4</code> (7e majeure), le 2e harmonique de Do4 est <code>Do5</code> — à un demi-ton seulement au-dessus de <code>Si4</code> !</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -463,7 +463,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Consonancia imperfecta (cálida &amp; colorida)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Terceras y sextas mayores o menores: lo bastante distintas para irradiar una emoción mayor o menor. Anécdota: en la Edad Media las terceras aún se clasificaban como disonancias, ¡hasta que el Renacimiento las convirtió en el corazón de la armonía!</div>
@@ -505,8 +505,8 @@ registerArticle({
         <h3>2. Lo que ocurre biológicamente en tu oído</h3>
         <ul class="article-steps-list">
           <li><strong>Banda crítica (cóclea):</strong> En la membrana basilar del oído interno, los sensores de frecuencia están alineados. Cuando dos sonidos se acercan a menos de un 15–20 % de diferencia en Hz, excitan a la vez las mismas células ciliadas y producen una sensación de «aspereza».</li>
-          <li><strong>La trampa del grave (Lower Interval Limit):</strong> ¡En las frecuencias bajas los valores en hercios están muy juntos! Entre <code>Do2</code> (65 Hz) y <code>Mi2</code> (82 Hz) solo hay 17 Hz: una tercera mayor normalmente «suave» enturbia la misma banda crítica y suena embarrada. Súbela al registro medio (<code>Do4 + Mi4</code>, 67 Hz de diferencia) ¡y florece al instante!</li>
-          <li><strong>Armónicos que rozan (efecto Helmholtz):</strong> Cada nota natural lleva armónicos más agudos. En <code>Do4 + Si4</code> (7.ª mayor), el 2.º armónico de Do4 es <code>Do5</code>: ¡solo un semitono por encima de <code>Si4</code>!</li>
+          <li><strong>La trampa del grave (Lower Interval Limit):</strong> ¡En las frecuencias bajas los valores en hercios están muy juntos! Entre <code>Do2</code> (65 Hz) y <code>Mi2</code> (82 Hz) solo hay 17 Hz: una tercera mayor normalmente «suave» enturbia la misma banda crítica y suena embarrada. Súbela al registro medio (<code>Do4 + Mi4</code>, 68 Hz de diferencia) ¡y florece al instante!</li>
+          <li><strong>Armónicos que rozan:</strong> Cada nota natural lleva armónicos más agudos. En <code>Do4 + Si4</code> (7.ª mayor), el 2.º armónico de Do4 es <code>Do5</code>: ¡solo un semitono por encima de <code>Si4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -579,7 +579,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Consonanza imperfetta (calda &amp; colorata)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Terze e seste maggiori o minori: abbastanza distinte da irradiare un’emozione maggiore o minore. Curiosità: nel Medioevo le terze erano ancora classificate come dissonanze, finché il Rinascimento le trasformò nel cuore dell’armonia!</div>
@@ -621,8 +621,8 @@ registerArticle({
         <h3>2. Che cosa succede biologicamente nel tuo orecchio</h3>
         <ul class="article-steps-list">
           <li><strong>Banda critica (coclea):</strong> Sulla membrana basilare dell’orecchio interno, i sensori di frequenza sono disposti in fila. Quando due suoni si avvicinano a meno di circa il 15–20% di differenza in Hz, stimolano contemporaneamente le stesse cellule ciliate generando una sensazione di «asprezza».</li>
-          <li><strong>La trappola del registro grave (Lower Interval Limit):</strong> Nelle frequenze basse i valori in hertz sono vicinissimi! Tra <code>Do2</code> (65 Hz) e <code>Mi2</code> (82 Hz) ci sono solo 17 Hz: una terza maggiore di solito «morbida» affolla la stessa banda critica e suona fangosa. Portala nel registro medio (<code>Do4 + Mi4</code>, 67 Hz di scarto) e sboccia all’istante!</li>
-          <li><strong>Armonici che sfregano (effetto Helmholtz):</strong> Ogni nota naturale porta con sé armonici più acuti. In <code>Do4 + Si4</code> (7ª maggiore), il 2° armonico di Do4 è <code>Do5</code>: appena un semitono sopra <code>Si4</code>!</li>
+          <li><strong>La trappola del registro grave (Lower Interval Limit):</strong> Nelle frequenze basse i valori in hertz sono vicinissimi! Tra <code>Do2</code> (65 Hz) e <code>Mi2</code> (82 Hz) ci sono solo 17 Hz: una terza maggiore di solito «morbida» affolla la stessa banda critica e suona fangosa. Portala nel registro medio (<code>Do4 + Mi4</code>, 68 Hz di scarto) e sboccia all’istante!</li>
+          <li><strong>Armonici che sfregano:</strong> Ogni nota naturale porta con sé armonici più acuti. In <code>Do4 + Si4</code> (7ª maggiore), il 2° armonico di Do4 è <code>Do5</code>: appena un semitono sopra <code>Si4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -680,7 +680,7 @@ registerArticle({
         <div class="spectrum-list">
           <div class="spectrum-row">
             <div class="spectrum-head">
-              <span>1. Perfecte consonantie (volledige versmelting)</span>
+              <span>1. Volkomen consonantie (volledige versmelting)</span>
               <span>1:1 · 2:1 · 3:2 · 4:3</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
@@ -695,7 +695,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Onvolkomen consonantie (warm &amp; kleurrijk)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Grote &amp; kleine terts en sexten: genoeg eigenheid om met een warme majeur- of mineurkleur te stralen. Leuk weetje: in de vroege middeleeuwen golden tertsen nog als dissonant — pas in de renaissance werden ze het hart van de harmonie!</div>
@@ -737,8 +737,8 @@ registerArticle({
         <h3>2. Wat gebeurt er biologisch in je binnenoor?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritische bandbreedte (cochlea):</strong> Op het basilair membraan van je binnenoor liggen de frequentiesensoren naast elkaar. Wanneer twee tonen binnen ongeveer 15–20 % van elkaars frequentie in Hz liggen, prikkelen ze tegelijkertijd dezelfde haarcellen — dat nemen we waar als “ruwheid”.</li>
-          <li><strong>De modderval in het laag (Lower Interval Limit):</strong> In de diepe bas liggen frequenties in absolute Hertz-waarden veel dichter bij elkaar! Tussen <code>C2</code> (65 Hz) en <code>E2</code> (82 Hz) zit maar 17 Hz — daardoor vervaagt een normaal zo “vriendelijke” grote terts in dezelfde kritische band en klinkt hij troebel. Schuif je op naar het middenregister (<code>C4 + E4</code>, 67 Hz uit elkaar), dan bloeit hij helder open.</li>
-          <li><strong>Schurende boventonen (Helmholtz-effect):</strong> Elke natuurlijke toon draagt zachtere boventonen met zich mee. Bij <code>C4 + B4</code> (grote septiem) is de 1e boventoon van C4 de <code>C5</code> — en die schuurt maar één halve toon boven de <code>B4</code>!</li>
+          <li><strong>De modderval in het laag (Lower Interval Limit):</strong> In de diepe bas liggen frequenties in absolute Hertz-waarden veel dichter bij elkaar! Tussen <code>C2</code> (65 Hz) en <code>E2</code> (82 Hz) zit maar 17 Hz — daardoor vervaagt een normaal zo “vriendelijke” grote terts in dezelfde kritische band en klinkt hij troebel. Schuif je op naar het middenregister (<code>C4 + E4</code>, 68 Hz uit elkaar), dan bloeit hij helder open.</li>
+          <li><strong>Schurende boventonen:</strong> Elke natuurlijke toon draagt zachtere boventonen met zich mee. Bij <code>C4 + B4</code> (grote septiem) is de 1e boventoon van C4 de <code>C5</code> — en die schuurt maar één halve toon boven de <code>B4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -796,7 +796,7 @@ registerArticle({
         <div class="spectrum-list">
           <div class="spectrum-row">
             <div class="spectrum-head">
-              <span>1. Perfekt konsonans (maksimal sammensmeltning)</span>
+              <span>1. Fuldkommen konsonans (maksimal sammensmeltning)</span>
               <span>1:1 · 2:1 · 3:2 · 4:3</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
@@ -811,7 +811,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Ufuldkommen konsonans (varm og farverig)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Stor og lille terts samt sekster: Præcis nok selvstændighed til at gøre dur- og molfarver levende. Morsomt faktum: Tidlig i middelalderen blev tertser regnet som dissonans – først i renæssancen blev de selve kernen i harmonikken!</div>
@@ -862,7 +862,7 @@ registerArticle({
             <h5>Trangt og ru (dybt register)</h5>
             <p>To toner presser sig ind i det samme kritiske båndet i det indre øret:</p>
             <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Stor terts i bassen (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Lille sekund i bassen (C2+D♭2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Lille sekund i bassen (C2+Des2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Klart og opløst (mellemleje / vidt)</h5>
@@ -912,7 +912,7 @@ registerArticle({
         <div class="spectrum-list">
           <div class="spectrum-row">
             <div class="spectrum-head">
-              <span>1. Perfekt konsonans (maksimal sammensmelting)</span>
+              <span>1. Fullkommen konsonans (maksimal sammensmelting)</span>
               <span>1:1 · 2:1 · 3:2 · 4:3</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
@@ -927,7 +927,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Ufullkommen konsonans (varm og fargerik)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Stor og liten ters samt sekster: Akkurat nok selvstendighet til å gjøre dur- og mollfarger levende. Morsomt faktum: Tidlig i middelalderen ble terser regnet som dissonans – først i renessansen ble de selve kjernen i harmonikken!</div>
@@ -969,8 +969,8 @@ registerArticle({
         <h3>2. Hva skjer biologisk i det indre øret?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritisk båndbredde (sneglehuset):</strong> Langs basilarmembranen i det indre øret ligger sansecellene for ulike frekvenser side om side. Ligger to toner for tett sammen (under ca. 15–20 % frekvensavstand), blir akkurat de samme hårcellene overbelastet samtidig – vi opplever en ru dirring («ruhet»).</li>
-          <li><strong>Basseffekten (Lower Interval Limit):</strong> I den dype bassen kommer hertz-avstandene ekstremt tett! Mellom <code>C2</code> (65 Hz) og <code>E2</code> (82 Hz) er det bare 17 Hz – den ellers «vennlige» store tersen havner der i det samme kritiske båndet og begynner å grøte seg til. I mellomleiet (<code>C4 + E4</code>, over 67 Hz avstand) klinger det samme intervallet strålende klart.</li>
-          <li><strong>Gnissende overtoner (Helmholtz-effekten):</strong> Hver naturlig tone har svake overtoner med seg. Ved <code>C4 + H4</code> (stor septim) er 1. overtone av C4 nemlig <code>C5</code> – og den gnisser bare én eneste halvtone over <code>H4</code>!</li>
+          <li><strong>Basseffekten (Lower Interval Limit):</strong> I den dype bassen kommer hertz-avstandene ekstremt tett! Mellom <code>C2</code> (65 Hz) og <code>E2</code> (82 Hz) er det bare 17 Hz – den ellers «vennlige» store tersen havner der i det samme kritiske båndet og begynner å grøte seg til. I mellomleiet (<code>C4 + E4</code>, 68 Hz avstand) klinger det samme intervallet strålende klart.</li>
+          <li><strong>Gnissende overtoner:</strong> Hver naturlig tone har svake overtoner med seg. Ved <code>C4 + H4</code> (stor septim) er 1. overtone av C4 nemlig <code>C5</code> – og den gnisser bare én eneste halvtone over <code>H4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -978,7 +978,7 @@ registerArticle({
             <h5>Trangt og ru (dypt register)</h5>
             <p>To toner presser seg inn i det samme kritiske båndet i det indre øret:</p>
             <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Stor ters i bassen (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Liten sekund i bassen (C2+D♭2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Liten sekund i bassen (C2+Dess2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Klart og oppløst (mellomleie / vidt)</h5>
@@ -1043,7 +1043,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Konsonans niedoskonały (Ciepły i barwny)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Tercje i seksty wielkie oraz małe: dość wyraziste, by nieść ciepły odcień dur lub moll. Ciekawostka: we wczesnym średniowieczu tercje uchodziły za dysonanse, aż renesans uczynił z nich fundament harmonii!</div>
@@ -1085,8 +1085,8 @@ registerArticle({
         <h3>2. Co dzieje się wewnątrz Twojego ucha?</h3>
         <ul class="article-steps-list">
           <li><strong>Pasmo krytyczne ślimaka:</strong> Wzdłuż błony podstawnej w uchu wewnętrznym receptory różnych herców leżą blisko siebie. Gdy dwa dźwięki zbliżą się na mniej niż 15–20% częstotliwości, pobudzają te same komórki rzęsate — mózg odbiera to jako „chropowatość”.</li>
-          <li><strong>Pułapka niskiego basu (Lower Interval Limit):</strong> W głębokim basie herce leżą bardzo ciasno! Między <code>C2</code> (65 Hz) a <code>E2</code> (82 Hz) jest ledwie 17 Hz — więc nawet „słodka” tercja wielka brzmi w basie mętnie. Podnieś ją wyżej (<code>C4 + E4</code>, 67 Hz odstępu) — zabrzmi czysto i przejrzyście.</li>
-          <li><strong>Starcie alikwotów (efekt Helmholtza):</strong> Każdy naturalny dźwięk kryje cichsze składowe wyższe. W parze <code>C4 + H4</code> (septyma wielka) pierwszy alikwot C4 to <code>C5</code>, który ociera się o jeden półton nad <code>H4</code>!</li>
+          <li><strong>Pułapka niskiego basu (Lower Interval Limit):</strong> W głębokim basie herce leżą bardzo ciasno! Między <code>C2</code> (65 Hz) a <code>E2</code> (82 Hz) jest ledwie 17 Hz — więc nawet „słodka” tercja wielka brzmi w basie mętnie. Podnieś ją wyżej (<code>C4 + E4</code>, 68 Hz odstępu) — zabrzmi czysto i przejrzyście.</li>
+          <li><strong>Starcie alikwotów:</strong> Każdy naturalny dźwięk kryje cichsze składowe wyższe. W parze <code>C4 + H4</code> (septyma wielka) pierwszy alikwot C4 to <code>C5</code>, który ociera się o jeden półton nad <code>H4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1157,7 +1157,7 @@ registerArticle({
 
           <div class="spectrum-row">
             <div class="spectrum-head">
-              <span>2. Nedokonalá konsonance (teplá a barevná)</span> <span>5:4 · 6:5 · 5:3</span>
+              <span>2. Nedokonalá konsonance (teplá a barevná)</span> <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Velká a malá tercie a také sexty: dost samostatné na to, aby durové a mollové barvy ožily. Zajímavost: v raném středověku se tercie ještě považovaly za disonanci – srdcem souzvuku se staly až v renesanci!</div>
@@ -1197,8 +1197,8 @@ registerArticle({
         <h3>2. Co se přitom biologicky děje ve vnitřním uchu?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritické pásmo (hlemýžď):</strong> Na bazilární membráně v hlemýždi leží receptory pro různé frekvence vedle sebe. Když jsou dva tóny moc blízko (rozdíl frekvencí pod asi 15–20 %), dostanou se do stresu současně tytéž vláskové buňky – vnímáme drsné třepotání („drsnost“).</li>
-          <li><strong>Basový efekt (Lower Interval Limit):</strong> V hlubokých basech jsou rozdíly v hertzech extrémně malé! Mezi <code>C2</code> (65 Hz) a <code>E2</code> (82 Hz) leží jen 17 Hz – jinak „přátelská“ velká tercie tu spadne do stejného kritického pásma a začne se slévat. Ve střední poloze (<code>C4 + E4</code>, rozdíl přes 67 Hz) zní tentýž interval zářivě jasně.</li>
-          <li><strong>Tření vyšších harmonických (Helmholtzův efekt):</strong> Každý přirozený tón s sebou nese slabé vyšší harmonické tóny. U <code>C4 + H4</code> (velká septima) je prvním vyšším harmonickým tónem od C4 tón <code>C5</code> – a ten se tře jen jediný půltón nad <code>H4</code>!</li>
+          <li><strong>Basový efekt (Lower Interval Limit):</strong> V hlubokých basech jsou rozdíly v hertzech extrémně malé! Mezi <code>C2</code> (65 Hz) a <code>E2</code> (82 Hz) leží jen 17 Hz – jinak „přátelská“ velká tercie tu spadne do stejného kritického pásma a začne se slévat. Ve střední poloze (<code>C4 + E4</code>, rozdíl 68 Hz) zní tentýž interval zářivě jasně.</li>
+          <li><strong>Tření vyšších harmonických:</strong> Každý přirozený tón s sebou nese slabé vyšší harmonické tóny. U <code>C4 + H4</code> (velká septima) je prvním vyšším harmonickým tónem od C4 tón <code>C5</code> – a ten se tře jen jediný půltón nad <code>H4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1271,7 +1271,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Eksik (renkli) konsonans (sıcak &amp; duygusal)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Büyük ve küçük üçlüler ile altılılar: majör veya minör bir duygu yayacak kadar ayrık. İlginç bilgi: Orta Çağ'da üçlüler hâlâ disonans sayılıyordu; Rönesans onları armoninin kalbine yerleştirdi!</div>
@@ -1313,8 +1313,8 @@ registerArticle({
         <h3>2. Kulağının içinde biyolojik olarak neler oluyor?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritik bant (koklea):</strong> İç kulaktaki baziler zar üzerinde frekans algılayıcıları sırayla dizilidir. İki ses Hz cinsinden yaklaşık %15–20'den daha fazla yaklaştığında aynı tüy hücrelerini eşzamanlı uyarır ve bir «pürüzlülük / sertlik» hissi doğar.</li>
-          <li><strong>Pes bölge tuzağı (Lower Interval Limit):</strong> Düşük frekanslarda hertz değerleri birbirine çok yakındır! <code>Do2</code> (65 Hz) ile <code>Mi2</code> (82 Hz) arasında sadece 17 Hz vardır: normalde «yumuşak» olan büyük üçlü aynı kritik bandı doldurur ve çamurlu duyulur. Onu orta bölgeye taşı (<code>Do4 + Mi4</code>, 67 Hz fark) — anında açılır!</li>
-          <li><strong>Sürtünen doğuşkanlar (Helmholtz etkisi):</strong> Her doğal nota kendinden daha tiz doğuşkanlar taşır. <code>Do4 + Si4</code> (büyük 7'li) içinde Do4'ün 2. doğuşkanı <code>Do5</code>'tir: yani <code>Si4</code>'ün yalnızca bir yarım ton üstünde!</li>
+          <li><strong>Pes bölge tuzağı (Lower Interval Limit):</strong> Düşük frekanslarda hertz değerleri birbirine çok yakındır! <code>Do2</code> (65 Hz) ile <code>Mi2</code> (82 Hz) arasında sadece 17 Hz vardır: normalde «yumuşak» olan büyük üçlü aynı kritik bandı doldurur ve çamurlu duyulur. Onu orta bölgeye taşı (<code>Do4 + Mi4</code>, 68 Hz fark) — anında açılır!</li>
+          <li><strong>Sürtünen doğuşkanlar:</strong> Her doğal nota kendinden daha tiz doğuşkanlar taşır. <code>Do4 + Si4</code> (büyük 7'li) içinde Do4'ün 2. doğuşkanı <code>Do5</code>'tir: yani <code>Si4</code>'ün yalnızca bir yarım ton üstünde!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1387,7 +1387,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Недосконалий консонанс (Теплий і барвистий)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Великі й малі терції та сексти: достатньо самостійності, щоб випромінювати теплий мажор або мінор. Цікавий факт: у ранньому Середньовіччі терції навіть уважали дисонансами, аж поки Ренесанс не зробив їх основою гармонії!</div>
@@ -1429,8 +1429,8 @@ registerArticle({
         <h3>2. Що відбувається всередині твого вуха?</h3>
         <ul class="article-steps-list">
           <li><strong>Критична смуга слуху (завитка):</strong> Уздовж базилярної мембрани внутрішнього вуха рецептори частот лежать поруч. Якщо два звуки наближаються ближче ніж на 15–20% у герцах, вони збуджують ті самі волоскові клітини — мозок чує «шорсткість».</li>
-          <li><strong>Пастка низького баса (Lower Interval Limit):</strong> У глибокому басу частоти стоять значно тісніше в абсолютних герцах! Між <code>C2</code> (65 Гц) і <code>E2</code> (82 Гц) усього 17 Гц — тож навіть «солодка» велика терція в басу каламутиться. Підніми її в середній регістр (<code>C4 + E4</code>, 67 Гц різниці) — і вона зазвучить чисто й прозоро.</li>
-          <li><strong>Зіткнення обертонів (ефект Гельмгольца):</strong> Кожен природний звук несе тихі обертони. У <code>C4 + B4</code> (велика септима) перший обертон C4 — це <code>C5</code>, який треться всього за півтон над <code>B4</code>!</li>
+          <li><strong>Пастка низького баса (Lower Interval Limit):</strong> У глибокому басу частоти стоять значно тісніше в абсолютних герцах! Між <code>C2</code> (65 Гц) і <code>E2</code> (82 Гц) усього 17 Гц — тож навіть «солодка» велика терція в басу каламутиться. Підніми її в середній регістр (<code>C4 + E4</code>, 68 Гц різниці) — і вона зазвучить чисто й прозоро.</li>
+          <li><strong>Зіткнення обертонів:</strong> Кожен природний звук несе тихі обертони. У <code>C4 + B4</code> (велика септима) перший обертон C4 — це <code>C5</code>, який треться всього за півтон над <code>B4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1503,7 +1503,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. نرم ہم آہنگی (گرم اور رنگین)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">میجر اور مائنر تھرڈز اور سکستھس: اتنا فرق کہ میجر یا مائنر جذبات چمک اٹھیں۔ دلچسپ حقیقت: ابتدائی قرونِ وسطیٰ میں تھرڈز کو تنافر سمجھا جاتا تھا!</div>
@@ -1619,7 +1619,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. ائتلاف غير تام (دافئ وملوّن)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">الثالثات والسادسات الكبيرة والصغيرة: استقلالية كافية لتتألق بعاطفة الكبير أو الصغير الدافئة. معلومة طريفة: اعتبر منظّرو العصور الوسطى المبكرة الثالثات متنافرة قبل أن يجعلها عصر النهضة قلب الهارمونية!</div>
@@ -1661,8 +1661,8 @@ registerArticle({
         <h3>2. ماذا يحدث بيولوجياً داخل أذنك؟</h3>
         <ul class="article-steps-list">
           <li><strong>عرض النطاق الحرج (القوقعة):</strong> على طول الغشاء القاعدي في الأذن الداخلية، تصطف مستقبلات التردد جنباً إلى جنب. وعندما تتقارب نغمتان ضمن نحو 15–20% من بعضهما بالهرتز، تحفّزان الخلايا الشعرية نفسها في آنٍ واحد — مما يولّد إحساس «الخشونة».</li>
-          <li><strong>فخ التكدّس في الطبقات المنخفضة (الحد الأدنى للمسافات):</strong> في الباس العميق، تكون الترددات أقرب بكثير بالهرتز الخام! بين <code>C2</code> (65 Hz) و <code>E2</code> (82 Hz) يوجد 17 Hz فقط — فتذوب الثالثة الكبيرة «العذبة» عادةً داخل النطاق الحرج نفسه وتبدو موحلة. اصعد إلى الطبقة الوسطى (<code>C4 + E4</code>، بفارق 67 Hz) وستتفتح بوضوح تام.</li>
-          <li><strong>تصادم النغمات التوافقية العلوية (تأثير هيلمهولتز):</strong> كل نغمة طبيعية تحمل توافقيات أخفت. في <code>C4 + B4</code> (سابعة كبيرة)، التوافقية الأولى لـ C4 هي <code>C5</code> — فتحتكّ بنصف نغمة واحد فقط فوق <code>B4</code>!</li>
+          <li><strong>فخ التكدّس في الطبقات المنخفضة (الحد الأدنى للمسافات):</strong> في الباس العميق، تكون الترددات أقرب بكثير بالهرتز الخام! بين <code>C2</code> (65 Hz) و <code>E2</code> (82 Hz) يوجد 17 Hz فقط — فتذوب الثالثة الكبيرة «العذبة» عادةً داخل النطاق الحرج نفسه وتبدو موحلة. اصعد إلى الطبقة الوسطى (<code>C4 + E4</code>، بفارق 68 Hz) وستتفتح بوضوح تام.</li>
+          <li><strong>تصادم النغمات التوافقية العلوية:</strong> كل نغمة طبيعية تحمل توافقيات أخفت. في <code>C4 + B4</code> (سابعة كبيرة)، التوافقية الثانية لـ C4 هي <code>C5</code> — فتحتكّ بنصف نغمة واحد فقط فوق <code>B4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1735,7 +1735,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Imperfekt konsonans (varm &amp; färgrik)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Stor &amp; liten ters samt sexter: tillräckligt självständiga för att göra dur- och mollfärger levande. Kul att veta: i tidig medeltid räknades terser fortfarande som dissonanser. Först under renässansen blev de konsonansens hjärta!</div>
@@ -1777,8 +1777,8 @@ registerArticle({
         <h3>2. Vad händer biologiskt i innerörat?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritisk bandbredd (cochlea):</strong> I hörselsnäckan ligger receptorerna för olika frekvenser bredvid varandra på basilarmembranet. Ligger två toner för nära varandra (mindre än ungefär 15–20 % frekvensavstånd) stressas exakt samma hårceller samtidigt, och vi upplever ett strävt fladder (”roughness”).</li>
-          <li><strong>Baseffekten (Lower Interval Limit):</strong> Långt ner i basen ligger tonerna extremt nära varandra i hertz! Mellan <code>C2</code> (65 Hz) och <code>E2</code> (82 Hz) är det bara 17 Hz. Den egentligen ”vänliga” stora tersen hamnar där i samma kritiska band och börjar bli grötig. I mellanläget (<code>C4 + E4</code>, över 67 Hz avstånd) låter samma intervall strålande klart.</li>
-          <li><strong>Övertoner som skaver (Helmholtzeffekten):</strong> Varje naturlig ton har svaga övertoner med sig. Vid <code>C4 + B4</code> (stor septima) är den första övertonen till C4 just <code>C5</code>, och den skaver bara en enda halvton ovanför <code>B4</code>!</li>
+          <li><strong>Baseffekten (Lower Interval Limit):</strong> Långt ner i basen ligger tonerna extremt nära varandra i hertz! Mellan <code>C2</code> (65 Hz) och <code>E2</code> (82 Hz) är det bara 17 Hz. Den egentligen ”vänliga” stora tersen hamnar där i samma kritiska band och börjar bli grötig. I mellanläget (<code>C4 + E4</code>, 68 Hz avstånd) låter samma intervall strålande klart.</li>
+          <li><strong>Övertoner som skaver:</strong> Varje naturlig ton har svaga övertoner med sig. Vid <code>C4 + B4</code> (stor septima) är den första övertonen till C4 just <code>C5</code>, och den skaver bara en enda halvton ovanför <code>B4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1851,7 +1851,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Ατελής συμφωνία (ζεστή και πολύχρωμη)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Μεγάλες και μικρές τρίτες και έκτες: αρκετά ανεξάρτητες για να λάμπουν με ζεστό συναίσθημα μείζονας ή ελάσσονας. Στον πρώιμο Μεσαίωνα οι θεωρητικοί θεωρούσαν τις τρίτες διαφωνίες! Μόνο στην Αναγέννηση έγιναν η καρδιά της αρμονίας.</div>
@@ -1893,8 +1893,8 @@ registerArticle({
         <h3>2. Τι συμβαίνει βιολογικά μέσα στο αυτί σου;</h3>
         <ul class="article-steps-list">
           <li><strong>Κρίσιμο εύρος ζώνης (κοχλίας):</strong> Στη βασική μεμβράνη του εσωτερικού αυτιού οι αισθητήρες των συχνοτήτων βρίσκονται ο ένας δίπλα στον άλλο. Όταν δύο νότες απέχουν λιγότερο από περίπου 15–20% σε Hz, ερεθίζουν ταυτόχρονα τα ίδια τριχωτά κύτταρα και τις νιώθουμε «τραχιές».</li>
-          <li><strong>Η παγίδα της λάσπης στα χαμηλά (κάτω όριο διαστημάτων):</strong> Στα βαθιά μπάσα οι συχνότητες βρίσκονται πολύ πιο κοντά σε Hertz! Ανάμεσα στο <code>Ντο2</code> (65 Hz) και το <code>Μι2</code> (82 Hz) είναι μόλις 17 Hz. Έτσι μια συνήθως «γλυκιά» μεγάλη τρίτη πέφτει μέσα στην ίδια κρίσιμη ζώνη και ακούγεται θολή. Αν την ανεβάσεις στη μεσαία περιοχή (<code>Ντο4 + Μι4</code>, απόσταση 67 Hz), ανθίζει καθαρά.</li>
-          <li><strong>Αρμονικοί που συγκρούονται (φαινόμενο Helmholtz):</strong> Κάθε φυσικός ήχος έχει και πιο σιγανούς αρμονικούς. Στο <code>Ντο4 + Σι4</code> (μεγάλη εβδόμη) ο πρώτος αρμονικός πάνω από το Ντο4 είναι το <code>Ντο5</code>, που τρίβεται μόλις ένα ημιτόνιο πάνω από το <code>Σι4</code>!</li>
+          <li><strong>Η παγίδα της λάσπης στα χαμηλά (κάτω όριο διαστημάτων):</strong> Στα βαθιά μπάσα οι συχνότητες βρίσκονται πολύ πιο κοντά σε Hertz! Ανάμεσα στο <code>Ντο2</code> (65 Hz) και το <code>Μι2</code> (82 Hz) είναι μόλις 17 Hz. Έτσι μια συνήθως «γλυκιά» μεγάλη τρίτη πέφτει μέσα στην ίδια κρίσιμη ζώνη και ακούγεται θολή. Αν την ανεβάσεις στη μεσαία περιοχή (<code>Ντο4 + Μι4</code>, απόσταση 68 Hz), ανθίζει καθαρά.</li>
+          <li><strong>Αρμονικοί που συγκρούονται:</strong> Κάθε φυσικός ήχος έχει και πιο σιγανούς αρμονικούς. Στο <code>Ντο4 + Σι4</code> (μεγάλη εβδόμη) ο πρώτος αρμονικός πάνω από το Ντο4 είναι το <code>Ντο5</code>, που τρίβεται μόλις ένα ημιτόνιο πάνω από το <code>Σι4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -1967,7 +1967,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Epätäydellinen konsonanssi (lämmin ja värikäs)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Suuret ja pienet terssit ja sekstit: tarpeeksi itsenäisiä hehkumaan lämmintä duurin tai mollin tunnetta. Hauska tieto: varhaiskeskiajan teoreetikot pitivät terssejä dissonansseina, ennen kuin renessanssi teki niistä harmonian sydämen!</div>
@@ -2009,8 +2009,8 @@ registerArticle({
         <h3>2. Mitä korvassasi tapahtuu biologisesti?</h3>
         <ul class="article-steps-list">
           <li><strong>Kriittinen kaista (simpukka):</strong> Sisäkorvan basilaarikalvolla taajuuksien aistinsolut ovat vierekkäin. Kun kahden sävelen ero on alle noin 15–20 % hertseinä, ne ärsyttävät yhtä aikaa samoja karvasoluja – ja kuulemme ”karheutta”.</li>
-          <li><strong>Basson puuro (lower interval limit):</strong> Syvässä bassossa taajuudet ovat hertseinä paljon lähempänä toisiaan! Sävelten <code>C2</code> (65 Hz) ja <code>E2</code> (82 Hz) väli on vain 17 Hz – siksi muuten ”ystävällinen” suuri terssi osuu samaan kriittiseen kaistaan ja puuroutuu. Keskialueella (<code>C4 + E4</code>, väli yli 67 Hz) sama intervalli kukoistaa selkeänä.</li>
-          <li><strong>Hankaavat yläsävelet (Helmholtzin ilmiö):</strong> Jokainen luonnollinen sävel tuo mukanaan hiljaisempia yläsäveliä. Parissa <code>C4 + H4</code> (suuri septimi) C4:n 1. yläsävel on <code>C5</code> – ja se hankaa vain puolisävelaskeleen <code>H4</code>:n yläpuolella!</li>
+          <li><strong>Basson puuro (lower interval limit):</strong> Syvässä bassossa taajuudet ovat hertseinä paljon lähempänä toisiaan! Sävelten <code>C2</code> (65 Hz) ja <code>E2</code> (82 Hz) väli on vain 17 Hz – siksi muuten ”ystävällinen” suuri terssi osuu samaan kriittiseen kaistaan ja puuroutuu. Keskialueella (<code>C4 + E4</code>, väli 68 Hz) sama intervalli kukoistaa selkeänä.</li>
+          <li><strong>Hankaavat yläsävelet:</strong> Jokainen luonnollinen sävel tuo mukanaan hiljaisempia yläsäveliä. Parissa <code>C4 + H4</code> (suuri septimi) C4:n 1. yläsävel on <code>C5</code> – ja se hankaa vain puolisävelaskeleen <code>H4</code>:n yläpuolella!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -2083,7 +2083,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Consonância imperfeita (quente &amp; colorida)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Terças e sextas maiores &amp; menores: independência suficiente para brilhar com calor maior ou menor. Curiosidade: teóricos do início da Idade Média tratavam as terças como dissonâncias, antes de o Renascimento fazer delas o coração da harmonia!</div>
@@ -2125,8 +2125,8 @@ registerArticle({
         <h3>2. O que acontece biologicamente no seu ouvido?</h3>
         <ul class="article-steps-list">
           <li><strong>Banda crítica (cóclea):</strong> ao longo da membrana basilar do ouvido interno, os sensores de frequência ficam lado a lado. Quando duas notas estão a menos de cerca de 15–20% uma da outra em Hz, excitam ao mesmo tempo as mesmas células ciliadas, e surge a sensação de “aspereza”.</li>
-          <li><strong>A armadilha do grave embolado (limite inferior dos intervalos):</strong> no grave profundo, as frequências ficam muito mais próximas em Hertz! Entre <code>C2</code> (65 Hz) e <code>E2</code> (82 Hz) há só 17 Hz. Por isso, uma 3ª maior normalmente “doce” cai na mesma banda crítica e soa embolada. No registro médio (<code>C4 + E4</code>, 67 Hz de distância), ela floresce com clareza.</li>
-          <li><strong>Choque de harmônicos (efeito Helmholtz):</strong> toda nota natural traz harmônicos mais fracos. Em <code>C4 + B4</code> (7ª maior), o segundo harmônico de C4 é <code>C5</code>, que fricciona a apenas um semitom acima de <code>B4</code>!</li>
+          <li><strong>A armadilha do grave embolado (limite inferior dos intervalos):</strong> no grave profundo, as frequências ficam muito mais próximas em Hertz! Entre <code>C2</code> (65 Hz) e <code>E2</code> (82 Hz) há só 17 Hz. Por isso, uma 3ª maior normalmente “doce” cai na mesma banda crítica e soa embolada. No registro médio (<code>C4 + E4</code>, 68 Hz de distância), ela floresce com clareza.</li>
+          <li><strong>Choque de harmônicos:</strong> toda nota natural traz harmônicos mais fracos. Em <code>C4 + B4</code> (7ª maior), o segundo harmônico de C4 é <code>C5</code>, que fricciona a apenas um semitom acima de <code>B4</code>!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -2199,7 +2199,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. 不完全協和音程（温かく、色彩豊か）</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">長・短3度と長・短6度。ほどよく独立していて、長調や短調の温かい感情を輝かせます。豆知識：中世のはじめの理論では、3度は不協和とされていました。ルネサンスになって、和声の中心になったのです！</div>
@@ -2241,8 +2241,8 @@ registerArticle({
         <h3>2. 耳の中では、何が起きている？</h3>
         <ul class="article-steps-list">
           <li><strong>臨界帯域（蝸牛）：</strong>内耳の基底膜には、周波数を感じるところが並んでいます。2つの音のHzの差がおよそ15〜20%より近いと、同じ有毛細胞を同時に刺激して、「ざらつき」が生まれます。</li>
-          <li><strong>低音の濁りの落とし穴（低音域での音程の限界）：</strong>低い音では、Hzの差がずっと小さくなります！ <code>C2</code>（65 Hz）と<code>E2</code>（82 Hz）の差は、わずか17 Hz。ふだんは「甘い」長3度が、同じ臨界帯域に入ってぼやけ、濁って聞こえます。中音域（<code>C4 + E4</code>、差は67 Hz）に上げると、きれいに花開きます。</li>
-          <li><strong>ぶつかる倍音（ヘルムホルツの考え方）：</strong>自然の音には、弱い倍音が重なっています。<code>C4 + B4</code>（長7度）では、C4のすぐ上の倍音が<code>C5</code>。<code>B4</code>のわずか半音上でこすれ合います！</li>
+          <li><strong>低音の濁りの落とし穴（低音域での音程の限界）：</strong>低い音では、Hzの差がずっと小さくなります！ <code>C2</code>（65 Hz）と<code>E2</code>（82 Hz）の差は、わずか17 Hz。ふだんは「甘い」長3度が、同じ臨界帯域に入ってぼやけ、濁って聞こえます。中音域（<code>C4 + E4</code>、差は68 Hz）に上げると、きれいに花開きます。</li>
+          <li><strong>ぶつかる倍音：</strong>自然の音には、弱い倍音が重なっています。<code>C4 + B4</code>（長7度）では、C4のすぐ上の倍音が<code>C5</code>。<code>B4</code>のわずか半音上でこすれ合います！</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -2315,7 +2315,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. 불완전 협화 (따뜻하고 색깔 있음)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">장·단3도와 장·단6도: 저마다의 개성이 넉넉해서 장화음과 단화음의 색을 살려 줘요. 재미있는 사실: 중세 초기에는 3도도 불협화로 여겼어요. 르네상스에 와서야 협화의 중심이 됐어요!</div>
@@ -2357,8 +2357,8 @@ registerArticle({
         <h3>2. 그때 속귀에서는 무슨 일이 일어날까요?</h3>
         <ul class="article-steps-list">
           <li><strong>임계 대역 (달팽이관):</strong> 달팽이관의 바닥막에는 주파수마다 담당하는 자리가 나란히 있어요. 두 음이 너무 가까우면(주파수 차이가 약 15–20% 미만이면) 같은 털세포가 동시에 자극을 받아서 거칠게 떨리는 소리(‘거칠기’)로 느껴져요.</li>
-          <li><strong>저음의 효과 (Lower Interval Limit):</strong> 낮은 베이스 음역에서는 헤르츠 간격이 아주 좁아져요! <code>C2</code>(65 Hz)와 <code>E2</code>(82 Hz)는 겨우 17 Hz 차이예요. 본래 ‘다정한’ 장3도도 거기서는 같은 임계 대역에 들어가서 뭉개지기 시작해요. 가운데 음역(<code>C4 + E4</code>, 67 Hz 넘게 차이)에서는 똑같은 음정이 환하고 또렷하게 들려요.</li>
-          <li><strong>부딪치는 배음 (헬름홀츠 효과):</strong> 자연스러운 음에는 언제나 작은 배음이 함께 울려요. <code>C4 + B4</code>(장7도)에서는 C4의 첫 배음이 <code>C5</code>예요. 이 음이 <code>B4</code>와 겨우 반음 차이로 부딪쳐요!</li>
+          <li><strong>저음의 효과 (Lower Interval Limit):</strong> 낮은 베이스 음역에서는 헤르츠 간격이 아주 좁아져요! <code>C2</code>(65 Hz)와 <code>E2</code>(82 Hz)는 겨우 17 Hz 차이예요. 본래 ‘다정한’ 장3도도 거기서는 같은 임계 대역에 들어가서 뭉개지기 시작해요. 가운데 음역(<code>C4 + E4</code>, 68 Hz 차이)에서는 똑같은 음정이 환하고 또렷하게 들려요.</li>
+          <li><strong>부딪치는 배음:</strong> 자연스러운 음에는 언제나 작은 배음이 함께 울려요. <code>C4 + B4</code>(장7도)에서는 C4의 첫 배음이 <code>C5</code>예요. 이 음이 <code>B4</code>와 겨우 반음 차이로 부딪쳐요!</li>
         </ul>
 
         <div class="k-compare-grid">
@@ -2431,7 +2431,7 @@ registerArticle({
           <div class="spectrum-row">
             <div class="spectrum-head">
               <span>2. Tökéletlen konszonancia (meleg és színes)</span>
-              <span>5:4 · 6:5 · 5:3</span>
+              <span>5:4 · 6:5 · 5:3 · 8:5</span>
             </div>
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Nagy és kis terc, valamint a szextek: elég önállóak ahhoz, hogy élővé tegyék a dúr és a moll színeit. Érdekesség: a korai középkorban a terc még disszonanciának számított – csak a reneszánszban lett belőle a konszonancia szíve!</div>
@@ -2473,8 +2473,8 @@ registerArticle({
         <h3>2. Mi történik közben biológiailag a belső fülben?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritikus sávszélesség (csiga):</strong> a fülünk csigájában (az alaphártyán) a különböző frekvenciák receptorai egymás mellett helyezkednek el. Ha két hang túl közel van egymáshoz (kb. 15–20% frekvenciakülönbség alatt), pontosan ugyanazok a szőrsejtek kerülnek egyszerre nyomás alá – ezt érdes vibrálásnak („érdességnek”) érezzük.</li>
-          <li><strong>A basszushatás (lower interval limit):</strong> a mély basszusban a hertztávolságok rendkívül közel kerülnek egymáshoz! A <code>C2</code> (65 Hz) és az <code>E2</code> (82 Hz) között csak 17 Hz van – az egyébként „barátságos” nagy terc itt ugyanabba a kritikus sávba esik, és összemosódik. Középfekvésben (<code>C4 + E4</code>, több mint 67 Hz távolság) ugyanez a hangköz ragyogóan tiszta.</li>
-          <li><strong>Súrlódó felhangok (Helmholtz-hatás):</strong> minden természetes hang halk felhangokat hoz magával. A <code>C4 + H4</code> esetén (nagy szeptim) a C4 1. felhangja a <code>C5</code> – és ez mindössze egyetlen félhanggal a <code>H4</code> fölött súrlódik!</li>
+          <li><strong>A basszushatás (lower interval limit):</strong> a mély basszusban a hertztávolságok rendkívül közel kerülnek egymáshoz! A <code>C2</code> (65 Hz) és az <code>E2</code> (82 Hz) között csak 17 Hz van – az egyébként „barátságos” nagy terc itt ugyanabba a kritikus sávba esik, és összemosódik. Középfekvésben (<code>C4 + E4</code>, 68 Hz távolság) ugyanez a hangköz ragyogóan tiszta.</li>
+          <li><strong>Súrlódó felhangok:</strong> minden természetes hang halk felhangokat hoz magával. A <code>C4 + H4</code> esetén (nagy szeptim) a C4 1. felhangja a <code>C5</code> – és ez mindössze egyetlen félhanggal a <code>H4</code> fölött súrlódik!</li>
         </ul>
 
         <div class="k-compare-grid">

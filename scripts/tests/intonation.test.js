@@ -37,9 +37,11 @@ module.exports = (t) => {
             assert.ok(Math.abs(ex.cents) >= cfg.cents[0] && Math.abs(ex.cents) <= cfg.cents[1], `Stufe ${lvl}: ${ex.cents} ct außerhalb ${cfg.cents}`);
             assert.equal(Math.sign(ex.cents), ex.targetItem.key === "sharp" ? 1 : -1);
           }
-          // Bezug: reine Quinte über dem Grundton, Akkord ab Stufe 5 mit reiner Terz
+          // Bezug: reine Quinte über dem Grundton (kleine Sexte: reine kleine Terz), Akkord ab Stufe 5 mit reiner Terz
           const root = ex.refFreqs[0];
-          assert.ok(ex.refFreqs.some(f => Math.abs(cents(f, root) - 701.955) < 0.01), "reine Quinte im Bezug");
+          const [middleCents, refText] = ex.intervalKey === "m6" ? [315.641, "Grundton + kleine Terz"] : [701.955, "Grundton + Quinte"];
+          assert.ok(ex.refFreqs.some(f => Math.abs(cents(f, root) - middleCents) < 0.01), `${ex.intervalKey}: Quinte oder kleine Terz im Bezug`);
+          if (cfg.ref === "drone") assert.equal(ex.bars[0].short, refText, "Karte nennt den Bordun, der klingt");
           assert.equal(ex.refFreqs.length, cfg.ref === "chord" ? 4 : 3);
           if (cfg.ref === "chord") {
             const third = ex.tonality === "minor" ? 315.641 : 386.314;
@@ -61,6 +63,25 @@ module.exports = (t) => {
       appState.settings.mode = prevMode;
       appState.settings.intonationDifficulty = prevLvl;
       appState.currentExercise = prevEx;
+    }
+  });
+
+  runTest("Intonation: Über jedem Bordun ist die Schwebung zu hören, und sauber reibt sich nichts", () => {
+    const levels = Object.values(getLex("INTONATION_LEVELS")).filter(cfg => cfg.ref === "drone");
+    const isWhole = x => Math.abs(x - Math.round(x)) < 1e-6;
+    for (const key of new Set(levels.flatMap(cfg => [...cfg.intervals]))) {
+      const { refFreqs, inTuneHz } = sb.buildIntonationFrequencies(48, "drone", "major", key, 0);
+      // Schwebungen entstehen an gemeinsamen Teiltönen. Über dem 12. des Grundtons ist der gefilterte Bordun zu leise.
+      let partial = 1;
+      while (!refFreqs.some(f => isWhole(partial * inTuneHz / f))) partial++;
+      const height = partial * inTuneHz / refFreqs[0];
+      assert.ok(height < 12.01, `${key}: erster gemeinsamer Teilton erst beim ${height.toFixed(1)}-fachen Grundton`);
+      // Kein Halbton zwischen Zielton und Bordunton, auch nicht in einer anderen Oktave
+      for (const f of refFreqs) {
+        const pc = ((1200 * Math.log2(inTuneHz / f)) % 1200 + 1200) % 1200;
+        const dist = Math.min(pc, 1200 - pc);
+        assert.ok(dist < 1 || dist > 150, `${key}: reibt sich sauber gestimmt an ${f.toFixed(1)} Hz (${dist.toFixed(0)} Cent)`);
+      }
     }
   });
 };

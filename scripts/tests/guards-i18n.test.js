@@ -365,6 +365,9 @@ module.exports = (t) => {
     state.settings.language = "de";
     assert.equal(sb.formatLevelName(4), "Stufe 4");
     assert.equal(sb.formatScaleTitle("D", "Dorisch"), "D Dorisch");
+    assert.equal(sb.formatScaleTitle("C", "Dur (Ionisch)"), "C-Dur (Ionisch)");
+    assert.equal(sb.formatScaleTitle("A", "Moll-Pentatonik"), "a-Moll-Pentatonik");
+    assert.equal(sb.formatScaleTitle("Gis", "Harmonisch Moll"), "gis-Moll harmonisch");
   });
 
   t.test("Tonsilben: Japanisch, Koreanisch und Ungarisch singen in Moll mit La als Grundton", { tier: "fast" }, ctx => {

@@ -49,7 +49,7 @@ registerCircle({
   pl: {
     "major": {
       "I": "Tonika",
-      "ii": "Subd. mol.",
+      "ii": "Subd. II st.",
       "iii": "Medianta",
       "IV": "Subdominanta",
       "V": "Dominanta",
@@ -72,7 +72,7 @@ registerCircle({
     "major": {
       "I": "Tónika",
       "ii": "Par. subd.",
-      "iii": "Medianta",
+      "iii": "Par. dom.",
       "IV": "Subdominanta",
       "V": "Dominanta",
       "V7": "Dom. sept.",
@@ -86,7 +86,7 @@ registerCircle({
       "iv": "Moll. subd.",
       "v": "Přir. dom.",
       "V7": "Harm. dom. 7",
-      "VI": "Submedianta",
+      "VI": "Par. subd.",
       "VII": "Subtónika"
     }
   },
@@ -115,7 +115,7 @@ registerCircle({
   uk: {
     "major": {
       "I": "Тоніка",
-      "ii": "Мін. субд.",
+      "ii": "Субд. II ст.",
       "iii": "Медіанта",
       "IV": "Субдомінанта",
       "V": "Домінанта",
@@ -137,18 +137,18 @@ registerCircle({
   ur: {
     "major": {
       "I": "ٹانک",
-      "ii": "مائنر سب ڈ۔",
+      "ii": "سپر ٹانک",
       "iii": "میڈینٹ",
       "IV": "سب ڈومیننٹ",
       "V": "ڈومیننٹ",
       "V7": "ڈوم۔ سیونتھ",
-      "vi": "متوازی مائنر",
+      "vi": "متعلقہ مائنر",
       "vii°": "ڈِمنشڈ لیڈنگ"
     },
     "minor": {
       "i": "مائنر ٹانک",
       "ii°": "ڈِمنشڈ",
-      "III": "متوازی میجر",
+      "III": "متعلقہ میجر",
       "iv": "مائنر سب ڈوم۔",
       "v": "نیچرل ڈوم۔",
       "V7": "ہارم۔ ڈوم۔7",
@@ -164,13 +164,13 @@ registerCircle({
       "IV": "تحت المسيطرة",
       "V": "المسيطرة",
       "V7": "مسيطرة 7",
-      "vi": "الصغير النسبي",
+      "vi": "الصغير القريب",
       "vii°": "حساسة ناقصة"
     },
     "minor": {
       "i": "قرار صغير",
       "ii°": "ناقصة",
-      "III": "الكبير النسبي",
+      "III": "الكبير القريب",
       "iv": "تحت مسيطرة ص.",
       "v": "مسيطرة طبيعية",
       "V7": "مسيطرة هارم. 7",
@@ -248,7 +248,7 @@ registerCircle({
     "major": {
       "I": "Tonika",
       "ii": "Subd.-par.",
-      "iii": "Mediant",
+      "iii": "Dom.-par.",
       "IV": "Subdominant",
       "V": "Dominant",
       "V7": "Dom. 7",
@@ -262,7 +262,7 @@ registerCircle({
       "iv": "Mollsubdom.",
       "v": "Nat. dom.",
       "V7": "Harm. dom. 7",
-      "VI": "Submediant",
+      "VI": "Subd.-par.",
       "VII": "Subtonika"
     }
   },

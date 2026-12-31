@@ -80,7 +80,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadenzen in der Popmusik</span>
         <h2>Warum reichen 4 Akkorde für 1.000 Welthits?</h2>
         <p class="article-lead">
-          Von den Beatles (<em>Let It Be</em>) über Toto (<em>Africa</em>) und Adele (<em>Someone Like You</em>) bis hin zu Green Day und Taylor Swift: Immer wieder begegnet uns exakt dieselbe Formel: <strong>I – V – vi – IV</strong>.
+          Von den Beatles (<em>Let It Be</em>) über Adele (<em>Someone Like You</em>) bis hin zu Green Day und Taylor Swift: Immer wieder begegnet uns exakt dieselbe Formel: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -108,7 +108,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Der Trick mit dem Startpunkt</h4>
           <p>
-            Viele Produzenten nutzen exakt dieselben vier Akkorde, starten die Schleife aber einfach auf dem 3. Akkord (also auf der Moll-Parallele: <strong>vi – IV – I – V</strong>). Sofort klingt derselbe Loop dramatischer und ernster (wie in <em>Numb</em> von Linkin Park oder <em>Save Tonight</em> von Eagle-Eye Cherry):
+            Viele Produzenten nutzen exakt dieselben vier Akkorde, starten die Schleife aber einfach auf dem 3. Akkord (also auf der Moll-Parallele: <strong>vi – IV – I – V</strong>), so wie Toto im Refrain von <em>Africa</em>. Sofort klingt derselbe Loop dramatischer und ernster (wie in <em>Numb</em> von Linkin Park oder <em>Save Tonight</em> von Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Moll-Variante (vi – IV – I – V) vergleichen</button>
         </div>
@@ -119,7 +119,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Harmony in Pop Music</span>
         <h2>Why Do 4 Chords Fuel 1,000 World Hits?</h2>
         <p class="article-lead">
-          From The Beatles (<em>Let It Be</em>) to Toto (<em>Africa</em>), Adele (<em>Someone Like You</em>), Green Day, and Taylor Swift — one formula turns up everywhere: <strong>I – V – vi – IV</strong>.
+          From The Beatles (<em>Let It Be</em>) to Adele (<em>Someone Like You</em>), Green Day, and Taylor Swift — one formula turns up everywhere: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -147,7 +147,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Rotating the Starting Point</h4>
           <p>
-            Many producers keep those exact four chords yet start the loop on chord #3 (the relative minor: <strong>vi – IV – I – V</strong>). Instantly the loop turns darker, moodier, and more dramatic (just like Linkin Park’s <em>Numb</em> or Eagle-Eye Cherry’s <em>Save Tonight</em>):
+            Many producers keep those exact four chords yet start the loop on chord #3 (the relative minor: <strong>vi – IV – I – V</strong>), as Toto do in the chorus of <em>Africa</em>. Instantly the loop turns darker, moodier, and more dramatic (just like Linkin Park’s <em>Numb</em> or Eagle-Eye Cherry’s <em>Save Tonight</em>):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Compare Minor-Start Loop (vi – IV – I – V)</button>
         </div>
@@ -158,7 +158,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Harmonie dans la Pop</span>
         <h2>Pourquoi 4 accords portent-ils 1 000 tubes mondiaux ?</h2>
         <p class="article-lead">
-          Des Beatles (<em>Let It Be</em>) à Toto (<em>Africa</em>), d’Adele (<em>Someone Like You</em>) à Green Day ou Taylor Swift — une formule revient partout : <strong>I – V – vi – IV</strong>.
+          Des Beatles (<em>Let It Be</em>) à Adele (<em>Someone Like You</em>), en passant par Green Day ou Taylor Swift — une formule revient partout : <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -186,7 +186,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Décaler le point de départ</h4>
           <p>
-            Beaucoup de producteurs gardent exactement ces quatre mêmes accords mais commencent la boucle sur le 3e degré (le relatif mineur : <strong>vi – IV – I – V</strong>). Aussitôt la boucle devient plus sombre, mélancolique et intense (comme <em>Numb</em> de Linkin Park ou <em>Save Tonight</em>) :
+            Beaucoup de producteurs gardent exactement ces quatre mêmes accords mais commencent la boucle sur le 3e degré (le relatif mineur : <strong>vi – IV – I – V</strong>), comme Toto dans le refrain d’<em>Africa</em>. Aussitôt la boucle devient plus sombre, mélancolique et intense (comme <em>Numb</em> de Linkin Park ou <em>Save Tonight</em>) :
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Comparer le départ mineur (vi – IV – I – V)</button>
         </div>
@@ -197,7 +197,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Armonía en el pop</span>
         <h2>¿Por qué 4 acordes sostienen 1000 éxitos mundiales?</h2>
         <p class="article-lead">
-          De los Beatles (<em>Let It Be</em>) a Toto (<em>Africa</em>), de Adele (<em>Someone Like You</em>) a Green Day o Taylor Swift, una fórmula aparece por todas partes: <strong>I – V – vi – IV</strong>.
+          De los Beatles (<em>Let It Be</em>) a Adele (<em>Someone Like You</em>), Green Day o Taylor Swift, una fórmula aparece por todas partes: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -225,7 +225,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Desplazar el punto de partida</h4>
           <p>
-            Muchos productores mantienen exactamente estos cuatro acordes pero empiezan el bucle en el 3.er acorde (el relativo menor: <strong>vi – IV – I – V</strong>). Al instante el bucle se vuelve más oscuro, melancólico e intenso (como <em>Numb</em> de Linkin Park o <em>Save Tonight</em>):
+            Muchos productores mantienen exactamente estos cuatro acordes pero empiezan el bucle en el 3.er acorde (el relativo menor: <strong>vi – IV – I – V</strong>), como Toto en el estribillo de <em>Africa</em>. Al instante el bucle se vuelve más oscuro, melancólico e intenso (como <em>Numb</em> de Linkin Park o <em>Save Tonight</em>):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Comparar el comienzo en menor (vi – IV – I – V)</button>
         </div>
@@ -236,7 +236,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Armonia nel pop</span>
         <h2>Perché 4 accordi sorreggono 1000 successi mondiali?</h2>
         <p class="article-lead">
-          Dai Beatles (<em>Let It Be</em>) ai Toto (<em>Africa</em>), da Adele (<em>Someone Like You</em>) ai Green Day fino a Taylor Swift, una formula ricorre ovunque: <strong>I – V – vi – IV</strong>.
+          Dai Beatles (<em>Let It Be</em>) ad Adele (<em>Someone Like You</em>), dai Green Day fino a Taylor Swift, una formula ricorre ovunque: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -264,7 +264,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Spostare il punto di partenza</h4>
           <p>
-            Molti producer conservano esattamente questi quattro accordi ma fanno partire il loop dal 3° accordo (la relativa minore: <strong>vi – IV – I – V</strong>). All’istante il giro diventa più scuro, malinconico e intenso (come <em>Numb</em> dei Linkin Park o <em>Save Tonight</em>):
+            Molti producer conservano esattamente questi quattro accordi ma fanno partire il loop dal 3° accordo (la relativa minore: <strong>vi – IV – I – V</strong>), come i Toto nel ritornello di <em>Africa</em>. All’istante il giro diventa più scuro, malinconico e intenso (come <em>Numb</em> dei Linkin Park o <em>Save Tonight</em>):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Confronta la partenza in minore (vi – IV – I – V)</button>
         </div>
@@ -275,7 +275,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Harmonie in de popmuziek</span>
         <h2>Waarom zijn 4 akkoorden genoeg voor 1.000 wereldhits?</h2>
         <p class="article-lead">
-          Van The Beatles (<em>Let It Be</em>) en Toto (<em>Africa</em>) tot Adele (<em>Someone Like You</em>), Green Day en Taylor Swift: steeds weer duikt precies dezelfde formule op: <strong>I – V – vi – IV</strong>.
+          Van The Beatles (<em>Let It Be</em>) tot Adele (<em>Someone Like You</em>), Green Day en Taylor Swift: steeds weer duikt precies dezelfde formule op: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -303,7 +303,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>De truc met het startpunt</h4>
           <p>
-            Veel producers gebruiken precies dezelfde vier akkoorden, maar starten de loop gewoon op het 3e akkoord (de mineurparallel: <strong>vi – IV – I – V</strong>). Meteen klinkt dezelfde loop dramatischer en serieuzer (zoals in <em>Numb</em> van Linkin Park of <em>Save Tonight</em> van Eagle-Eye Cherry):
+            Veel producers gebruiken precies dezelfde vier akkoorden, maar starten de loop gewoon op het 3e akkoord (de mineurparallel: <strong>vi – IV – I – V</strong>), zoals Toto in het refrein van <em>Africa</em>. Meteen klinkt dezelfde loop dramatischer en serieuzer (zoals in <em>Numb</em> van Linkin Park of <em>Save Tonight</em> van Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Mineurvariant (vi – IV – I – V) vergelijken</button>
         </div>
@@ -314,7 +314,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadencer i popmusik</span>
         <h2>Hvorfor holder 4 akkorder til 1 000 verdenshits?</h2>
         <p class="article-lead">
-          Fra The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) og Adele (<em>Someone Lige You</em>) til Green Day og Taylor Swift: Igen og igen møder vi præcis den samme formel: <strong>I – V – vi – IV</strong>.
+          Fra The Beatles (<em>Let It Be</em>) via Adele (<em>Someone Like You</em>) til Green Day og Taylor Swift: Igen og igen møder vi præcis den samme formel: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -342,7 +342,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Tricket med startpunktet</h4>
           <p>
-            Mange producenter bruger præcis de samme fire akkorder, men starter kun runden på den tredje akkord (altså på molparallelen: <strong>vi – IV – I – V</strong>). Straks lyder den samme gentagelse mere dramatisk og alvorlig (som i <em>Numb</em> af Linkin Park eller <em>Save Tonight</em> af Eagle-Eye Cherry):
+            Mange producenter bruger præcis de samme fire akkorder, men starter kun runden på den tredje akkord (altså på molparallelen: <strong>vi – IV – I – V</strong>), som Toto gør i omkvædet på <em>Africa</em>. Straks lyder den samme gentagelse mere dramatisk og alvorlig (som i <em>Numb</em> af Linkin Park eller <em>Save Tonight</em> af Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Sammenlign molvariant (vi – IV – I – V)</button>
         </div>
@@ -353,7 +353,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadenser i popmusikk</span>
         <h2>Hvorfor holder 4 akkorder til 1 000 verdenshits?</h2>
         <p class="article-lead">
-          Fra The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) og Adele (<em>Someone Like You</em>) til Green Day og Taylor Swift: Gang på gang møter vi nøyaktig den samme formelen: <strong>I – V – vi – IV</strong>.
+          Fra The Beatles (<em>Let It Be</em>) via Adele (<em>Someone Like You</em>) til Green Day og Taylor Swift: Gang på gang møter vi nøyaktig den samme formelen: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -381,7 +381,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Trikset med startpunktet</h4>
           <p>
-            Mange produsenter bruker nøyaktig de samme fire akkordene, men starter bare runden på den 3. akkorden (altså på mollparallellen: <strong>vi – IV – I – V</strong>). Straks låter den samme loopen mer dramatisk og alvorlig (som i <em>Numb</em> av Linkin Park eller <em>Save Tonight</em> av Eagle-Eye Cherry):
+            Mange produsenter bruker nøyaktig de samme fire akkordene, men starter bare runden på den 3. akkorden (altså på mollparallellen: <strong>vi – IV – I – V</strong>), slik Toto gjør i refrenget på <em>Africa</em>. Straks låter den samme loopen mer dramatisk og alvorlig (som i <em>Numb</em> av Linkin Park eller <em>Save Tonight</em> av Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Sammenlign mollvariant (vi – IV – I – V)</button>
         </div>
@@ -392,7 +392,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Harmonia w popie</span>
         <h2>Dlaczego 4 akordy napędzają 1000 przebojów?</h2>
         <p class="article-lead">
-          Od The Beatles (<em>Let It Be</em>) i Toto (<em>Africa</em>) po Adele (<em>Someone Like You</em>), Green Day i Taylor Swift — wciąż ta sama sekwencja wraca na szczyty list: <strong>I – V – vi – IV</strong>.
+          Od The Beatles (<em>Let It Be</em>) po Adele (<em>Someone Like You</em>), Green Day i Taylor Swift — wciąż ta sama sekwencja wraca na szczyty list: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -420,7 +420,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Zmiana punktu startowego</h4>
           <p>
-            Wielu producentów bierze te same cztery akordy, ale zaczyna pętlę od trzeciego taktu (od mola równoległego: <strong>vi – IV – I – V</strong>). Atmosfera od razu staje się mroczniejsza i bardziej dramatyczna (jak w <em>Numb</em> Linkin Park albo <em>Save Tonight</em> Eagle-Eye Cherry):
+            Wielu producentów bierze te same cztery akordy, ale zaczyna pętlę od trzeciego taktu (od mola równoległego: <strong>vi – IV – I – V</strong>), jak Toto w refrenie <em>Africa</em>. Atmosfera od razu staje się mroczniejsza i bardziej dramatyczna (jak w <em>Numb</em> Linkin Park albo <em>Save Tonight</em> Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Porównaj start od mola (vi – IV – I – V)</button>
         </div>
@@ -431,7 +431,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadence v popu</span>
         <h2>Proč stačí 4 akordy na 1 000 světových hitů?</h2>
         <p class="article-lead">
-          Od Beatles (<em>Let It Be</em>) přes Toto (<em>Africa</em>) a Adele (<em>Someone Like You</em>) až po Green Day a Taylor Swift: znovu a znovu potkáváme přesně tentýž vzorec: <strong>I – V – vi – IV</strong>.
+          Od Beatles (<em>Let It Be</em>) přes Adele (<em>Someone Like You</em>) až po Green Day a Taylor Swift: znovu a znovu potkáváme přesně tentýž vzorec: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -459,7 +459,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Trik s výchozím bodem</h4>
           <p>
-            V mnoha produkcích zní přesně tytéž čtyři akordy, jen smyčka začíná na 3. akordu (tedy na paralelním mollovém akordu: <strong>vi – IV – I – V</strong>). Stejná smyčka hned zní dramatičtěji a vážněji (jako v <em>Numb</em> od Linkin Park nebo <em>Save Tonight</em> od Eagle-Eye Cherryho):
+            V mnoha produkcích zní přesně tytéž čtyři akordy, jen smyčka začíná na 3. akordu (tedy na paralelním mollovém akordu: <strong>vi – IV – I – V</strong>), jako Toto v refrénu písně <em>Africa</em>. Stejná smyčka hned zní dramatičtěji a vážněji (jako v <em>Numb</em> od Linkin Park nebo <em>Save Tonight</em> od Eagle-Eye Cherryho):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Porovnat s mollovou variantou (vi – IV – I – V)</button>
         </div>
@@ -470,7 +470,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Popta armoni</span>
         <h2>Neden 4 akor 1000 dünya hitini sırtlıyor?</h2>
         <p class="article-lead">
-          The Beatles'tan (<em>Let It Be</em>) Toto'ya (<em>Africa</em>), Adele'den (<em>Someone Like You</em>) Green Day'e ve Taylor Swift'e kadar tek bir formül her yerde karşımıza çıkar: <strong>I – V – vi – IV</strong>.
+          The Beatles'tan (<em>Let It Be</em>) Adele'e (<em>Someone Like You</em>), Green Day'den Taylor Swift'e kadar tek bir formül her yerde karşımıza çıkar: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -498,7 +498,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Başlangıç noktasını kaydırmak</h4>
           <p>
-            Pek çok prodüktör birebir aynı dört akoru korur ama döngüyü 3. akordan (ilgili minörden: <strong>vi – IV – I – V</strong>) başlatır. Yürüyüş bir anda daha koyu, melankolik ve yoğun bir hale bürünür (Linkin Park – <em>Numb</em> veya <em>Save Tonight</em> gibi):
+            Pek çok prodüktör birebir aynı dört akoru korur ama döngüyü 3. akordan (ilgili minörden: <strong>vi – IV – I – V</strong>) başlatır; Toto da <em>Africa</em>'nın nakaratında böyle yapar. Yürüyüş bir anda daha koyu, melankolik ve yoğun bir hale bürünür (Linkin Park – <em>Numb</em> veya <em>Save Tonight</em> gibi):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Minör başlangıçla karşılaştır (vi – IV – I – V)</button>
         </div>
@@ -509,7 +509,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Гармонія в поп-музиці</span>
         <h2>Чому 4 акорди живлять 1000 світових хітів?</h2>
         <p class="article-lead">
-          Від The Beatles (<em>Let It Be</em>) і Toto (<em>Africa</em>) до Адель (<em>Someone Like You</em>), Green Day та Тейлор Свіфт — одна й та сама формула знову й знову очолює чарти: <strong>I – V – vi – IV</strong>.
+          Від The Beatles (<em>Let It Be</em>) до Адель (<em>Someone Like You</em>), Green Day та Тейлор Свіфт — одна й та сама формула знову й знову очолює чарти: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -537,7 +537,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Зсув точки відліку</h4>
           <p>
-            Багато продюсерів беруть ті самі чотири акорди, але запускають петлю з третього такту (з паралельного мінору: <strong>vi – IV – I – V</strong>). Миттєво атмосфера стає похмурішою й драматичнішою (як у <em>Numb</em> гурту Linkin Park або <em>Save Tonight</em> Eagle-Eye Cherry):
+            Багато продюсерів беруть ті самі чотири акорди, але запускають петлю з третього такту (з паралельного мінору: <strong>vi – IV – I – V</strong>), як Toto у приспіві <em>Africa</em>. Миттєво атмосфера стає похмурішою й драматичнішою (як у <em>Numb</em> гурту Linkin Park або <em>Save Tonight</em> Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Порівняти мінорний старт (vi – IV – I – V)</button>
         </div>
@@ -548,7 +548,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">پاپ موسیقی کی ہارمونی</span>
         <h2>4 کورڈز نے 1,000 عالمی ہٹ گانے کیسے بنائے؟</h2>
         <p class="article-lead">
-          دی بیٹلز (<em>Let It Be</em>) سے لے کر ٹوٹو (<em>Africa</em>)، ایڈیل (<em>Someone Like You</em>)، گرین ڈے اور ٹیلر سوئفٹ تک — ایک فارمولا ہر جگہ ملتا ہے: <strong>I – V – vi – IV</strong>۔
+          دی بیٹلز (<em>Let It Be</em>) سے لے کر ایڈیل (<em>Someone Like You</em>)، گرین ڈے اور ٹیلر سوئفٹ تک — ایک فارمولا ہر جگہ ملتا ہے: <strong>I – V – vi – IV</strong>۔
         </p>
 
         <div class="article-highlight-box">
@@ -567,7 +567,7 @@ registerArticle({
 
         <div class="article-highlight-box">
           <h4>آغاز کا نقطہ گھمانا</h4>
-          <p>بہت سے پروڈیوسر یہی چار کورڈز رکھتے ہیں مگر لوپ تیسرے کورڈ (متوازی مائنر: <strong>vi – IV – I – V</strong>) سے شروع کرتے ہیں۔ فوراً پورا ماحول گہرا اور ڈرامائی بن جاتا ہے (جیسے لنکن پارک کا <em>Numb</em>):</p>
+          <p>بہت سے پروڈیوسر یہی چار کورڈز رکھتے ہیں مگر لوپ تیسرے کورڈ (متعلقہ مائنر: <strong>vi – IV – I – V</strong>) سے شروع کرتے ہیں، جیسے ٹوٹو <em>Africa</em> کے کورس میں۔ فوراً پورا ماحول گہرا اور ڈرامائی بن جاتا ہے (جیسے لنکن پارک کا <em>Numb</em>):</p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ مائنر آغاز لوپ سے موازنہ کریں (vi – IV – I – V)</button>
         </div>
       </div>
@@ -577,7 +577,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">الهارمونية في موسيقى البوب</span>
         <h2>لماذا تحرّك 4 تآلفات 1,000 أغنية عالمية ناجحة؟</h2>
         <p class="article-lead">
-          من The Beatles (<em>Let It Be</em>) إلى Toto (<em>Africa</em>) و Adele (<em>Someone Like You</em>) و Green Day و Taylor Swift — صيغة واحدة تظهر في كل مكان: <strong>I – V – vi – IV</strong>.
+          من The Beatles (<em>Let It Be</em>) إلى Adele (<em>Someone Like You</em>) و Green Day و Taylor Swift — صيغة واحدة تظهر في كل مكان: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -605,7 +605,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>تدوير نقطة البداية</h4>
           <p>
-            يحتفظ كثير من المنتجين بالتآلفات الأربعة نفسها لكنهم يبدأون الدورة من التآلف الثالث (الصغير النسبي: <strong>vi – IV – I – V</strong>). وفوراً تصبح الدورة أغمق وأكثر شجناً ودرامية (تماماً مثل <em>Numb</em> لـ Linkin Park أو <em>Save Tonight</em> لـ Eagle-Eye Cherry):
+            يحتفظ كثير من المنتجين بالتآلفات الأربعة نفسها لكنهم يبدأون الدورة من التآلف الثالث (الصغير النسبي: <strong>vi – IV – I – V</strong>)، مثل Toto في لازمة <em>Africa</em>. وفوراً تصبح الدورة أغمق وأكثر شجناً ودرامية (تماماً مثل <em>Numb</em> لـ Linkin Park أو <em>Save Tonight</em> لـ Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ قارن الدورة البادئة بالصغير (vi – IV – I – V)</button>
         </div>
@@ -616,7 +616,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadenser i popmusiken</span>
         <h2>Varför räcker 4 ackord till 1 000 världshits?</h2>
         <p class="article-lead">
-          Från The Beatles (<em>Let It Be</em>) via Toto (<em>Africa</em>) och Adele (<em>Someone Like You</em>) till Green Day och Taylor Swift: gång på gång möter vi exakt samma formel, <strong>I – V – vi – IV</strong>.
+          Från The Beatles (<em>Let It Be</em>) via Adele (<em>Someone Like You</em>) till Green Day och Taylor Swift: gång på gång möter vi exakt samma formel, <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -644,7 +644,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Tricket med startpunkten</h4>
           <p>
-            Många producenter använder exakt samma fyra ackord men startar slingan på det tredje ackordet (alltså parallelltonarten i moll: <strong>vi – IV – I – V</strong>). Genast låter samma slinga mer dramatisk och allvarlig (som i <em>Numb</em> med Linkin Park eller <em>Save Tonight</em> med Eagle-Eye Cherry):
+            Många producenter använder exakt samma fyra ackord men startar slingan på det tredje ackordet (alltså parallelltonarten i moll: <strong>vi – IV – I – V</strong>), som Toto gör i refrängen till <em>Africa</em>. Genast låter samma slinga mer dramatisk och allvarlig (som i <em>Numb</em> med Linkin Park eller <em>Save Tonight</em> med Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Jämför mollvarianten (vi – IV – I – V)</button>
         </div>
@@ -655,7 +655,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Αρμονία στην ποπ</span>
         <h2>Γιατί 4 συγχορδίες κινούν 1.000 παγκόσμιες επιτυχίες;</h2>
         <p class="article-lead">
-          Από τους Beatles (<em>Let It Be</em>) ως τους Toto (<em>Africa</em>), την Adele (<em>Someone Like You</em>), τους Green Day και την Taylor Swift, μία συνταγή εμφανίζεται παντού: <strong>I – V – vi – IV</strong>.
+          Από τους Beatles (<em>Let It Be</em>) ως την Adele (<em>Someone Like You</em>), τους Green Day και την Taylor Swift, μία συνταγή εμφανίζεται παντού: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -683,7 +683,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Αν αλλάξεις το σημείο εκκίνησης</h4>
           <p>
-            Πολλοί παραγωγοί κρατούν τις ίδιες τέσσερις συγχορδίες, αλλά ξεκινούν τη λούπα από την τρίτη (τη σχετική ελάσσονα: <strong>vi – IV – I – V</strong>). Αμέσως η λούπα γίνεται πιο σκοτεινή, πιο βαριά και πιο δραματική (όπως το <em>Numb</em> των Linkin Park ή το <em>Save Tonight</em> του Eagle-Eye Cherry):
+            Πολλοί παραγωγοί κρατούν τις ίδιες τέσσερις συγχορδίες, αλλά ξεκινούν τη λούπα από την τρίτη (τη σχετική ελάσσονα: <strong>vi – IV – I – V</strong>), όπως οι Toto στο ρεφρέν του <em>Africa</em>. Αμέσως η λούπα γίνεται πιο σκοτεινή, πιο βαριά και πιο δραματική (όπως το <em>Numb</em> των Linkin Park ή το <em>Save Tonight</em> του Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Σύγκρινε τη λούπα με αρχή σε ελάσσονα (vi – IV – I – V)</button>
         </div>
@@ -694,7 +694,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Harmonia popmusiikissa</span>
         <h2>Miksi 4 sointua kuljettaa 1 000 maailmanhittiä?</h2>
         <p class="article-lead">
-          Beatlesista (<em>Let It Be</em>) Totoon (<em>Africa</em>), Adeleen (<em>Someone Like You</em>), Green Dayhin ja Taylor Swiftiin – yksi kaava löytyy kaikkialta: <strong>I – V – vi – IV</strong>.
+          Beatlesista (<em>Let It Be</em>) Adeleen (<em>Someone Like You</em>), Green Dayhin ja Taylor Swiftiin – yksi kaava löytyy kaikkialta: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -722,7 +722,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Lähtökohdan vaihtaminen</h4>
           <p>
-            Monet tuottajat säilyttävät täsmälleen samat neljä sointua mutta aloittavat kierron 3. soinnusta (rinnakkaismollista: <strong>vi – IV – I – V</strong>). Kierrosta tulee heti tummempi, tunnelmallisempi ja dramaattisempi (kuten Linkin Parkin <em>Numb</em> tai Eagle-Eye Cherryn <em>Save Tonight</em>):
+            Monet tuottajat säilyttävät täsmälleen samat neljä sointua mutta aloittavat kierron 3. soinnusta (rinnakkaismollista: <strong>vi – IV – I – V</strong>), kuten Toto <em>Africa</em>-kappaleen kertosäkeessä. Kierrosta tulee heti tummempi, tunnelmallisempi ja dramaattisempi (kuten Linkin Parkin <em>Numb</em> tai Eagle-Eye Cherryn <em>Save Tonight</em>):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Vertaa mollista alkavaa kiertoa (vi – IV – I – V)</button>
         </div>
@@ -733,7 +733,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Harmonia na música pop</span>
         <h2>Por que 4 acordes movem mil sucessos mundiais?</h2>
         <p class="article-lead">
-          Dos Beatles (<em>Let It Be</em>) a Toto (<em>Africa</em>), Adele (<em>Someone Like You</em>), Green Day e Taylor Swift, uma fórmula aparece por toda parte: <strong>I – V – vi – IV</strong>.
+          Dos Beatles (<em>Let It Be</em>) a Adele (<em>Someone Like You</em>), Green Day e Taylor Swift, uma fórmula aparece por toda parte: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -761,7 +761,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>Mudar o ponto de partida</h4>
           <p>
-            Muita gente que produz mantém exatamente esses quatro acordes, mas começa o loop no 3º acorde (a relativa menor: <strong>vi – IV – I – V</strong>). Na hora, o loop fica mais escuro, pensativo e dramático (como em <em>Numb</em>, do Linkin Park, ou <em>Save Tonight</em>, de Eagle-Eye Cherry):
+            Muita gente que produz mantém exatamente esses quatro acordes, mas começa o loop no 3º acorde (a relativa menor: <strong>vi – IV – I – V</strong>), como o Toto no refrão de <em>Africa</em>. Na hora, o loop fica mais escuro, pensativo e dramático (como em <em>Numb</em>, do Linkin Park, ou <em>Save Tonight</em>, de Eagle-Eye Cherry):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Comparar loop com começo menor (vi – IV – I – V)</button>
         </div>
@@ -772,7 +772,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">ポップスのハーモニー</span>
         <h2>なぜ4つのコードで、1,000曲もの世界的ヒットが？</h2>
         <p class="article-lead">
-          ビートルズ（<em>「レット・イット・ビー」</em>）からTOTO（<em>「アフリカ」</em>）、アデル（<em>「サムワン・ライク・ユー」</em>）、グリーン・デイ、テイラー・スウィフトまで。どこにでも出てくる公式が<strong>I – V – vi – IV</strong>です。
+          ビートルズ（<em>「レット・イット・ビー」</em>）からアデル（<em>「サムワン・ライク・ユー」</em>）、グリーン・デイ、テイラー・スウィフトまで。どこにでも出てくる公式が<strong>I – V – vi – IV</strong>です。
         </p>
 
         <div class="article-highlight-box">
@@ -800,7 +800,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>始まりをずらす</h4>
           <p>
-            同じ4つのコードのまま、3つ目のコード（平行短調）からループを始める作り手も多くいます（<strong>vi – IV – I – V</strong>）。すると響きがすぐに暗く、物憂げに、劇的になります（リンキン・パークの<em>「ナム」</em>や、イーグル・アイ・チェリーの<em>「セイヴ・トゥナイト」</em>のように）。ちなみにJ-POPでは、IV – V – iii – vi（王道進行）もとてもよく使われます。
+            同じ4つのコードのまま、3つ目のコード（平行短調）からループを始める作り手も多くいます（<strong>vi – IV – I – V</strong>）。TOTOの<em>「アフリカ」</em>のサビもこの形です。すると響きがすぐに暗く、物憂げに、劇的になります（リンキン・パークの<em>「ナム」</em>や、イーグル・アイ・チェリーの<em>「セイヴ・トゥナイト」</em>のように）。ちなみにJ-POPでは、IV – V – iii – vi（王道進行）もとてもよく使われます。
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ マイナーから始まるループと比べる（vi – IV – I – V）</button>
         </div>
@@ -811,7 +811,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">팝 음악의 코드 진행</span>
         <h2>네 코드만으로 어떻게 히트곡 1,000개가 나올까요?</h2>
         <p class="article-lead">
-          비틀스(<em>Let It Be</em>)부터 토토(<em>Africa</em>), 아델(<em>Someone Like You</em>), 그린 데이와 테일러 스위프트까지, 똑같은 공식을 자꾸 만나요: <strong>I – V – vi – IV</strong>.
+          비틀스(<em>Let It Be</em>)부터 아델(<em>Someone Like You</em>), 그린 데이와 테일러 스위프트까지, 똑같은 공식을 자꾸 만나요: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -839,7 +839,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>시작하는 곳을 바꾸는 요령</h4>
           <p>
-            많은 프로듀서가 똑같은 네 코드를 쓰면서 루프를 세 번째 코드, 곧 마이너 코드인 vi에서 시작해요(<strong>vi – IV – I – V</strong>). 그러면 같은 루프가 바로 더 극적이고 진지하게 들려요. 린킨 파크의 <em>Numb</em>나 이글아이 체리의 <em>Save Tonight</em>이 그래요:
+            많은 프로듀서가 똑같은 네 코드를 쓰면서 루프를 세 번째 코드, 곧 마이너 코드인 vi에서 시작해요(<strong>vi – IV – I – V</strong>). 토토도 <em>Africa</em> 후렴에서 그렇게 해요. 그러면 같은 루프가 바로 더 극적이고 진지하게 들려요. 린킨 파크의 <em>Numb</em>나 이글아이 체리의 <em>Save Tonight</em>이 그래요:
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ 마이너로 시작하는 버전 (vi – IV – I – V) 비교하기</button>
         </div>
@@ -850,7 +850,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kadenciák a popzenében</span>
         <h2>Miért elég 4 akkord 1000 világslágerhez?</h2>
         <p class="article-lead">
-          A Beatlestől (<em>Let It Be</em>) a Totón (<em>Africa</em>) és Adele-en át (<em>Someone Like You</em>) egészen a Green Dayig és Taylor Swiftig: újra meg újra pontosan ugyanazzal a képlettel találkozunk: <strong>I – V – vi – IV</strong>.
+          A Beatlestől (<em>Let It Be</em>) Adele-en át (<em>Someone Like You</em>) egészen a Green Dayig és Taylor Swiftig: újra meg újra pontosan ugyanazzal a képlettel találkozunk: <strong>I – V – vi – IV</strong>.
         </p>
 
         <div class="article-highlight-box">
@@ -878,7 +878,7 @@ registerArticle({
         <div class="article-highlight-box">
           <h4>A kezdőpont trükkje</h4>
           <p>
-            Sok producer pontosan ugyanezt a négy akkordot használja, de a kört egyszerűen a 3. akkordon indítja (tehát a párhuzamos mollon: <strong>vi – IV – I – V</strong>). Ugyanaz a loop azonnal drámaibb és komolyabb lesz (mint a Linkin Park <em>Numb</em> vagy Eagle-Eye Cherry <em>Save Tonight</em> című dalában):
+            Sok producer pontosan ugyanezt a négy akkordot használja, de a kört egyszerűen a 3. akkordon indítja (tehát a párhuzamos mollon: <strong>vi – IV – I – V</strong>), ahogy a Toto is az <em>Africa</em> refrénjében. Ugyanaz a loop azonnal drámaibb és komolyabb lesz (mint a Linkin Park <em>Numb</em> vagy Eagle-Eye Cherry <em>Save Tonight</em> című dalában):
           </p>
           <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Mollváltozat (vi – IV – I – V) összehasonlítása</button>
         </div>

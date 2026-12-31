@@ -36,6 +36,7 @@ registerShared("MUSIC_HISTORY_PERIODS", [
     "key": "modern",
     "years": "1900–1945",
     "composer": "Igor Stravinsky",
+    "composerDe": "Igor Strawinsky",
     "work": "Le Sacre du printemps"
   },
   {

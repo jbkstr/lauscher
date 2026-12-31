@@ -490,7 +490,7 @@ function syncHarmonyLabelsSettingsUI() {
 function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   const CADENCE_LEVELS = [
     { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("I, IV, V und vi", "I, IV, V & vi") },
-    { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen", "All diatonic scale degrees") },
+    { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle Dur- und Mollakkorde der Tonart", "All major and minor chords of the key") },
     { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Zwischendominante & V7", "With secondary dominant & V7") },
     { level: 4, title: tr("Stufe 4: Jazz & Tritonus", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
   ];
@@ -888,7 +888,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
           <button class="subpage-node-btn" data-launch-chord="chord-inversions" data-chord-lvl="5" data-level-num="5">
             <div class="node-circle"></div>
             <span class="node-title">${tr("Stufe 5: Vierstimmig, enge Lage", "Level 5: Four-Part, Close Voicing")}</span>
-            <span class="node-sub">${tr("Oberstimmen innerhalb einer Oktave über dem Bass", "Upper voices within an octave above the bass")}</span>
+            <span class="node-sub">${tr("Oberstimmen eng beieinander, innerhalb einer Oktave", "Upper voices close together, within an octave")}</span>
           </button>
           <button class="subpage-node-btn" data-launch-chord="chord-inversions" data-chord-lvl="6" data-level-num="6">
             <div class="node-circle"></div>
@@ -1952,7 +1952,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
         <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="2">
           <div class="node-circle circle-peach node-circle-compact">4× Tief</div>
           <span class="node-title">${tr("Stufe 2: 4 Tiefen-Stufen", "Level 2: 4 Depth Steps")}</span>
-          <span class="node-sub">${tr("Klar gestaffelt von Trocken bis Kathedrale", "Clearly staged from Dry to Far Back")}</span>
+          <span class="node-sub">${tr("Klar gestaffelt von trocken bis weit hinten", "Clearly staged from Dry to Far Back")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-reverb" data-prod-lvl="3">
           <div class="node-circle circle-peach node-circle-compact">Raum</div>
@@ -2056,7 +2056,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-char",
       title: tr("2. Charakterton &amp; Klangfarbe", "2. Characteristic Note &amp; Color"),
       plainTitle: getLocalizedMixModeLabel("modes-char"),
-      desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)", "Recognize each mode immediately by its color tone (♯4, ♭7, ♮6, ♭2, ♭5, or ♯7)"),
+      desc: tr("Erkenne den Modus direkt an seinem Charakterton (♯4, ♭7, ♮6, ♭2, ♭5 oder ♮7)", "Recognize each mode immediately by its color tone (♯4, ♭7, ♮6, ♭2, ♭5, or ♮7)"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
@@ -2081,7 +2081,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-cadence",
       title: tr("3. Modale Kadenzen &amp; Akkordpendel", "3. Modal Cadences &amp; Chord Loops"),
       plainTitle: getLocalizedMixModeLabel("modes-cadence"),
-      desc: tr("Akkordpendel: Zwei oder drei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: two or three chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
+      desc: tr("Akkordpendel: Kurze Akkordfolgen machen die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: short chord progressions reveal the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
       meta: tf("{n} Stufen", "{n} Levels", { n: 2 }),
       isBeginner: false,
       cardsHtml: `

@@ -838,13 +838,13 @@ class AppState {
         cs: "Transponující nástroje", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
         ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام", sv: "Transponerande instrument", el: "Μεταφερόμενα όργανα", fi: "Transponoivat soittimet", pt: "Instrumentos transpositores", ja: "移調楽器", ko: "이조 악기", hu: "Transzponáló hangszerek"
       });
-      el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
+      el.textContent = tr("Konzert- & Noten-Tonart für B-, Es-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
         fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
         es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
         it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol", nl: "Klinkende & genoteerde toonsoort voor B♭-, E♭-, F-, A- & G-instrumenten",
         da: "Klingende & noteret toneart for B-, Es-, F-, A- & G-instrumenter",
         no: "Klingende & notert toneart for B-, Ess-, F-, A- & G-instrumenter",
-        pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
+        pl: "Tonacja koncertowa i zapisana dla instrumentów B, Es, F, A i G",
         cs: "Znějící a psaná tónina pro nástroje in B, Es, F, A a G",
         tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
         uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",

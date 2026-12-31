@@ -44,7 +44,15 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - What you see now matches what you hear in one rhythm tile of “Rhythm Dictation” and for staccatissimo, tremolo and “al Fine” in “Symbols & Markings”. Two phrases in “Two-Voice Dictation” no longer leave a dissonance unresolved.
 - “EQ in Band Mix”, level 4, only changes frequencies you can actually hear in the mix. “Compression & Dynamics” now states about 25 dB for heavy compression instead of 15.
 - Aeolian phrases and chord loops can no longer be mistaken for Phrygian.
+- “Intonation”, level 4: the minor sixth now sounds over root, minor third and octave instead of root, fifth and octave. The beating of an out-of-tune sixth is much easier to hear, and an in-tune sixth sounds calm.
 - The choir voice is in tune. Some of its recordings were up to 20 cents flat.
+- Song examples for intervals, cadences and chord loops really contain what they stand for, and tunes that start on a repeated note now say where the leap is. “Ode to Joy” replaces “Yesterday” for the half cadence.
+- Note names follow your language and notation setting in every tool. With German note names, the Nashville chart, the tuner, MIDI and the circle of fifths now say Es, As and Fis like the piano does, and scales read “gis-Moll harmonisch”.
+- Exams describe what they really ask, for example the frequency bands and filter settings in “Production”, the scales in “Scales & Modes” and the tap tolerance in “Rhythm”.
+- The metronome uses the same tempo ranges as the tempo cards: Allegro now starts at 122 BPM. “Vivace” and “Allegro” no longer share a description in “Symbols & Markings”.
+- “Compression & Dynamics” says which time is the attack and which is the release. “Reverb Depth & Space” gives the same reverb times in the answers and in the explanation.
+- “Keys & Signatures” lists all seven chords of a key. Relative and parallel keys are no longer mixed up in the circle of fifths and the Nashville article.
+- Many explanations and articles are more precise, among others on neutral intervals, beating, ledger lines, slides, trills and the ranges of trombone and viol.
 
 ## 0.69.0-beta (Build 88) – 2026-12-30
 

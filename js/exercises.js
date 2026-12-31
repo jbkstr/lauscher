@@ -2151,7 +2151,7 @@ function syncModesExerciseHeader({ ex }) {
     barsGridClass: "cols-2",
     title: tr("Quinte → Klangfolge", "Fifth → Sequence"),
     badge,
-    prompt: tr("Welche Kirchentonart erklingt aufwärts?", "Which ascending mode do you hear?")
+    prompt: tr("Welche Tonleiter erklingt aufwärts?", "Which ascending scale do you hear?")
   };
 }
 

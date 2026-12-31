@@ -520,7 +520,7 @@ const LEARNING_PATHS = Object.freeze([
     weeks: 12,
     title: () => tr("Hochschul-Gehörbildung · Grundlagen", "Music college ear training · Foundations"),
     desc: () => tr(
-      "Intervalle, Akkordlagen und Modulationen für die Aufnahmeprüfung. Die Anforderungen variieren je nach Hochschule. Unabhängig, nicht offiziell.",
+      "Intervalle, Akkordumkehrungen und Modulationen für die Aufnahmeprüfung. Die Anforderungen variieren je nach Hochschule. Unabhängig, nicht offiziell.",
       "Intervals, chord voicings and modulations for entrance exams. Requirements vary by institution. Independent, not official."
     ),
     stages: Object.freeze([

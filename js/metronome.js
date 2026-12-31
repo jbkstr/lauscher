@@ -25,15 +25,16 @@ const _metroRuntime = {
   visualTimers: []
 };
 
+// Grenzen passend zu den BPM-Bereichen der Tempo-Karten (bpmHint in js/notation-terms.js)
 function getMetronomeTempoMarking(bpm) {
   const safe = clampMetronomeBpm(bpm);
-  if (safe < 52) return tr("Largo (Sehr breit)", "Largo (Very slow)");
-  if (safe < 68) return tr("Adagio (Ruhig)", "Adagio (Slow & expressive)");
-  if (safe < 88) return tr("Andante (Gehend)", "Andante (Walking pace)");
-  if (safe < 112) return tr("Moderato (Mäßig)", "Moderato (Moderate)");
-  if (safe < 132) return tr("Allegretto (Beschwingt)", "Allegretto (Moderately fast)");
-  if (safe < 164) return tr("Allegro (Lebhaft)", "Allegro (Fast & bright)");
-  if (safe < 192) return tr("Vivace (Sehr lebhaft)", "Vivace (Lively)");
+  if (safe < 60) return tr("Largo (Sehr breit)", "Largo (Very slow)");
+  if (safe < 74) return tr("Adagio (Ruhig)", "Adagio (Slow & expressive)");
+  if (safe < 97) return tr("Andante (Gehend)", "Andante (Walking pace)");
+  if (safe < 114) return tr("Moderato (Mäßig)", "Moderato (Moderate)");
+  if (safe < 122) return tr("Allegretto (Beschwingt)", "Allegretto (Moderately fast)");
+  if (safe < 150) return tr("Allegro (Schnell)", "Allegro (Fast & bright)");
+  if (safe < 170) return tr("Vivace (Lebhaft)", "Vivace (Lively)");
   return tr("Presto (Sehr schnell)", "Presto (Very fast)");
 }
 

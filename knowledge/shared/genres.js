@@ -50,7 +50,8 @@ registerShared("MUSICAL_GENRE_GROUPS", {
     {
       "key": "oratorio",
       "lang": "en",
-      "work": "G. F. Handel · Messiah"
+      "work": "G. F. Handel · Messiah",
+      "workDe": "G. F. Händel · Messiah"
     }
   ],
   "texts": [

@@ -3294,13 +3294,13 @@ registerColocatedStatic({
     hu: "Transzponáló hangszerek"
   },
   "tools.transposeSub": {
-    de: "Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente",
+    de: "Konzert- & Noten-Tonart für B-, Es-, F-, A- & G-Instrumente",
     en: "Concert & written keys for B♭, E♭, F, A & G instruments",
     fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
     es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
     it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol",
-    pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
-    cs: "Znějící a psaná tónina pro nástroje in B♭, E♭, F, A a G",
+    pl: "Tonacja koncertowa i zapisana dla instrumentów B, Es, F, A i G",
+    cs: "Znějící a psaná tónina pro nástroje in B, Es, F, A a G",
     uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",
     ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",
     tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",

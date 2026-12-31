@@ -159,7 +159,7 @@ const TUTORIAL_GROUP_META = Object.freeze({
   chord: () => ({
     title: tr("So funktioniert: Akkorde", "How it works: Chords"),
     intro: tr(
-      "Höre dir den Klang oder die Lage des Akkords an und wähle unten den passenden Typ.",
+      "Höre dir den Klang oder die Stellung des Akkords an und wähle unten den passenden Typ.",
       "Listen to the chord quality or inversion and select the matching tile below."
     ),
     listen: tr(
@@ -303,7 +303,7 @@ const TUTORIAL_GROUP_META = Object.freeze({
       "Read the leftmost chord on the staff from bottom to top and pick the matching tile."
     ),
     listen: tr(
-      "Schau auf den markierten Akkord links – Grundton, Terz und Klangfarbe bestimmen die Antwort.",
+      "Schau auf den markierten Akkord links – Grundton, Terz und die übrigen Töne bestimmen die Antwort.",
       "Inspect the highlighted chord on the left — root, third, and intervals determine the answer."
     ),
     answerPrompt: (lbl) => tf(

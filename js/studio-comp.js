@@ -167,9 +167,9 @@ function getProdCompChoiceSub(key, level = 2) {
     case "heavy":   return tr("~25\u00A0dB · platt", "~25\u00A0dB · squashed");
     case "fast":    return tr("1\u00A0ms · weich", "1\u00A0ms · soft");
     case "slow":    return tr("55\u00A0ms · knackig", "55\u00A0ms · snappy");
-    case "punchy":  return tr("50\u00A0ms · Knack", "50\u00A0ms · snap");
-    case "smooth":  return tr("2\u00A0ms · ruhig", "2\u00A0ms · steady");
-    case "pumping": return tr("38\u00A0ms · atmet", "38\u00A0ms · breathes");
+    case "punchy":  return tr("Attack\u00A050\u00A0ms", "Attack\u00A050\u00A0ms");
+    case "smooth":  return tr("Attack\u00A02\u00A0ms", "Attack\u00A02\u00A0ms");
+    case "pumping": return tr("Release\u00A038\u00A0ms", "Release\u00A038\u00A0ms");
     default:        return "";
   }
 }

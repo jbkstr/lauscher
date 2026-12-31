@@ -394,9 +394,20 @@ function applyFrenchTypography(text) {
   return text.split(/(<[^>]*>)/).map((part) => (part.charAt(0) === "<" ? part : fixPart(part))).join("");
 }
 
-/** „D Dorisch“. Ungarisch verbindet Tonnamen und Tongeschlecht mit Bindestrich („D-dór“, aber „D összhangzatos moll“). */
+/**
+ * „D Dorisch“. Ungarisch verbindet Tonnamen und Tongeschlecht mit Bindestrich („D-dór“, aber „D összhangzatos moll“),
+ * Deutsch nennt Dur und Moll wie die Tonart: „C-Dur (Ionisch)“, „a-Moll-Pentatonik“, „gis-Moll harmonisch“.
+ */
 function formatScaleTitle(root, scaleName) {
-  if (getAppLanguage() !== "hu") return `${root} ${scaleName}`;
+  const lang = getAppLanguage();
+  if (lang === "de") {
+    if (scaleName.startsWith("Dur")) return `${root}-${scaleName}`;
+    const minorRoot = state?.profile?.notation === "intl" ? root : root.toLowerCase();
+    const minorForm = /^(Harmonisch|Melodisch) Moll$/.exec(scaleName);
+    if (minorForm) return `${minorRoot}-Moll ${minorForm[1].toLowerCase()}`;
+    return scaleName.startsWith("Moll") ? `${minorRoot}-${scaleName}` : `${root} ${scaleName}`;
+  }
+  if (lang !== "hu") return `${root} ${scaleName}`;
   const name = scaleName.charAt(0).toLowerCase() + scaleName.slice(1);
   return /^(dúr|moll|ión|dór|fríg|líd|mixolíd|eol|lokriszi)(?![a-zà-ž])/.test(name) ? `${root}-${name}` : `${root} ${name}`;
 }

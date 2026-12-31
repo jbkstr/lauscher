@@ -162,6 +162,26 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems, [], "Instrumentendaten:\n  " + problems.join("\n  "));
   });
 
+  t.test("Instrumente: Umfangslinie endet auf Tönen, die auch im Text stehen", { tier: "fast", isolate: false }, () => {
+    const semis = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 10, H: 11 };
+    const octave = { "₂": 0, "₁": 1, "¹": 4, "²": 5, "³": 6, "⁴": 7, "⁵": 8 };
+    // Oktavschreibweise der deutschen Texte: C₂ = 12, C = 36, c = 48, c¹ = 60
+    const midisIn = text => [...text.matchAll(/(?<![\p{L}\d])([A-Ha-h])(is|es|s)?([₁₂¹²³⁴⁵])?(?![\p{L}\d'])/gu)].map(([, letter, acc, oct]) =>
+      ((octave[oct] ?? (letter === letter.toUpperCase() ? 2 : 3)) + 1) * 12 + semis[letter.toUpperCase()] + (acc === "is" ? 1 : acc ? -1 : 0));
+    const problems = [];
+    let checked = 0;
+    for (const mod of Object.values(getLex("INSTRUMENT_MODULES_DATA"))) {
+      for (const item of mod.items || []) {
+        if (!item.rangeMidi || item.icon === "inst-pipe-organ") continue; // Orgel: Fußlagen statt Tonnamen
+        checked++;
+        const named = midisIn(item.range);
+        if (!item.rangeMidi.every(m => named.includes(m))) problems.push(`${item.name}: Linie ${item.rangeMidi.join("–")}, Text „${item.range}“ (${named.join(", ")})`);
+      }
+    }
+    assert.ok(checked >= 20, `nur ${checked} Instrumente geprüft`);
+    assert.deepStrictEqual(problems, [], "Tonumfang in Text und Linie verschieden:\n  " + problems.join("\n  "));
+  });
+
   t.test("Instrumente: Übersetzungen behalten Tonumfang, Demos & Anzahl der Einträge", { tier: "fast", isolate: false }, () => {
     const base = getLex("INSTRUMENT_MODULES_DATA");
     const problems = [];
@@ -169,6 +189,7 @@ module.exports = (t) => {
     for (const lang of KNOWLEDGE_LANG_FILES) {
       const name = `INSTRUMENT_MODULES_DATA_${lang.toUpperCase()}`;
       const loc = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data.instrumentModules;
+      const helmholtz = getLex("getRangeScaleMarks")(lang)[1] === "c¹";
       for (const [modKey, mod] of Object.entries(loc)) {
         const b = base[modKey];
         if (!b) { problems.push(`${name}.${modKey}: Modul gibt es auf Deutsch nicht`); continue; }
@@ -179,6 +200,10 @@ module.exports = (t) => {
           if (!bi) return;
           compared++;
           if (it.rangeMidi !== undefined && JSON.stringify(it.rangeMidi) !== JSON.stringify(bi.rangeMidi)) problems.push(`${name}.${modKey}[${i}]: rangeMidi ${JSON.stringify(it.rangeMidi)} ≠ ${JSON.stringify(bi.rangeMidi)}`);
+          // Oktavnamen wie unter der Umfangslinie: c¹ oder C4
+          const marks = /[₁₂¹²³⁴⁵]/.test(it.range || "");
+          const numbers = /(?<![\p{L}\d])\p{Lu}\p{L}*[♯♭]?\d(?![\d.,])/u.test(it.range || "");
+          if (helmholtz ? numbers && !marks : marks) problems.push(`${name}.${modKey}[${i}]: Oktavnamen anders als unter der Linie: „${it.range}“`);
           (it.demos || []).forEach((d, j) => {
             const bd = (bi.demos || [])[j];
             if (bd && d.notes !== undefined && d.notes !== bd.notes) problems.push(`${name}.${modKey}[${i}] Demo ${j}: andere Noten als Deutsch`);

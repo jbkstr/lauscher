@@ -79,7 +79,7 @@ const NNS_MAJOR_DEGREES = [
 
 const NNS_MINOR_DEGREES = [
   { token: "1-", degreeIdx: 0, semitone: 0,  quality: "min", roman: "i",    fnKey: "tonic",  fnSym: "t",  roleKey: "min_1" },
-  { token: "2°", degreeIdx: 1, semitone: 2,  quality: "dim", roman: "ii°",  fnKey: "subdom", fnSym: "s²", roleKey: "min_2" },
+  { token: "2°", degreeIdx: 1, semitone: 2,  quality: "dim", roman: "ii°",  fnKey: "subdom", fnSym: "s⁶", roleKey: "min_2" },
   { token: "♭3", degreeIdx: 2, semitone: 3,  quality: "maj", roman: "♭III", fnKey: "tonic",  fnSym: "tP", roleKey: "min_3" },
   { token: "4-", degreeIdx: 3, semitone: 5,  quality: "min", roman: "iv",   fnKey: "subdom", fnSym: "s",  roleKey: "min_4" },
   { token: "5-", degreeIdx: 4, semitone: 7,  quality: "min", roman: "v",    fnKey: "dom",    fnSym: "d",  roleKey: "min_5" },
@@ -102,20 +102,6 @@ function getNashvilleState() {
 function getNnsKeyByPc(pc) {
   const norm = ((pc % 12) + 12) % 12;
   return NNS_KEYS.find(k => k.pc === norm) || NNS_KEYS[0];
-}
-
-function nnsUseGermanH() {
-  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  const prefIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-  return ["de", "da", "sv", "no", "fi", "cs", "hu"].includes(lang) && !prefIntl;
-}
-
-function formatNnsPitch(noteStr) {
-  if (!noteStr) return "";
-  if (!nnsUseGermanH()) return noteStr;
-  if (noteStr === "B") return "H";
-  if (noteStr === "B♭") return "B";
-  return noteStr;
 }
 
 function formatNnsKeyTitle(keyEntry, mode) {
@@ -169,7 +155,7 @@ function nnsDiagramNodeBadge(roleKey) {
     case "maj_6": return tr("Tp · Parallele zu 1", "Tp · Relative of 1");
     case "maj_7": return tr("Đ⁷ · Leitton", "vii° · Leading");
     case "min_1": return tr("t · Moll-Tonika", "t · Minor Tonic");
-    case "min_2": return tr("s² · Vermind.", "ii° · Diminished");
+    case "min_2": return tr("s⁶ · Vermind.", "ii° · Diminished");
     case "min_3": return tr("tP · Parallele zu 1-", "tP · Relative of 1-");
     case "min_4": return tr("s · Subdominante", "s · Subdominant");
     case "min_5": return tr("d · Dominante", "d · Dominant");
@@ -279,7 +265,7 @@ function renderNashvilleDiagramSVG(keyEntry, mode) {
         { item: resolved[3], x: 78,  y: 86,  r: 32, cls: "nns-svg-node-subdom" },                  // 4- (s)
         { item: resolved[4], x: 378, y: 86,  r: 32, cls: "nns-svg-node-dom" },                     // 5- (d)
         { item: resolved[5], x: 112, y: 204, r: 27, cls: "nns-svg-node-subdom" },                  // ♭6 (sP)
-        { item: resolved[1], x: 44,  y: 266, r: 27, cls: "nns-svg-node-subdom" },                  // 2° (s²)
+        { item: resolved[1], x: 44,  y: 266, r: 27, cls: "nns-svg-node-subdom" },                  // 2° (s⁶)
         { item: resolved[2], x: 228, y: 232, r: 29, cls: "nns-svg-node-tonic" },                   // ♭3 (tP)
         { item: resolved[6], x: 378, y: 232, r: 29, cls: "nns-svg-node-dom" }                      // ♭7 (dP)
       ]
@@ -422,7 +408,7 @@ function renderNashvilleView() {
                "Relative minor is {rel} (degree 6-). Tap any number in the diagram to hear the chord right away.",
                { rel: relMinorName })
           : tr("Moll-Referenz mit 1- als Grundton. Tipp: In Nashville-Studios werden Moll-Songs oft auch relativ zur Dur-Parallele (Start auf 6-) notiert.",
-               "Minor reference with 1- as tonic. Tip: In Nashville studios, minor songs are also often charted relative to the parallel major (starting on 6-).")}
+               "Minor reference with 1- as tonic. Tip: In Nashville studios, minor songs are also often charted in the relative major (starting on 6-).")}
       </p>
     </section>
 

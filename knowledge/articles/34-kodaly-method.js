@@ -171,14 +171,14 @@ registerArticle({
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Ti-ti — Zwei Achtel (2 Schläge pro Puls)</strong>
+              <strong>Ti-ti — Zwei Achtel (2 Töne pro Schlag)</strong>
               <span>Zwei flotte, gleiche Schritte in der Zeit eines einzelnen Pulsschlags.</span>
             </div>
             <button type="button" class="btn-tool" data-play-rhythm="sub-eighth">▶ Ti-ti (Achtel)</button>
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Tiri-tiri — Vier Sechzehntel (4 Schläge pro Puls)</strong>
+              <strong>Tiri-tiri — Vier Sechzehntel (4 Töne pro Schlag)</strong>
               <span>Vier schnelle, gleichmäßige Silben auf einem Grundschlag.</span>
             </div>
             <button type="button" class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Tiri-tiri (Sechzehntel)</button>

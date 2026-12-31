@@ -103,7 +103,7 @@ registerArticle({
 
         <h3>2. Sechs einfache Wahrnehmungs-Felder für den Alltag</h3>
         <p>
-          Du brauchst kein riesiges Spezialvokabular. Fast alles, was Musik in uns auslöst, lässt sich über sechs ganz alltägliche Sinnebenen beschreiben, die wirklich jeder sofort versteht:
+          Du brauchst kein riesiges Spezialvokabular. Fast alles, was Musik in uns auslöst, lässt sich über sechs ganz alltägliche Sinnesebenen beschreiben, die wirklich jeder sofort versteht:
         </p>
 
         <div class="k-compare-grid">

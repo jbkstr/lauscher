@@ -114,7 +114,7 @@ registerArticle({
         </div>
 
         <h3>Wie hilft dir ein vertrauter Liedanfang?</h3>
-        <p>Ein Liedanfang kann dir helfen, eine Terz zu benennen. Aber vielleicht erkennst du den Sprung nur, wenn der Rhythmus und die nächsten Töne auch zum Lied passen. Sing deshalb nur die ersten beiden Töne deiner Eselsbrücke. Halt nach dem zweiten an. Sing das Paar erst schnell, dann langsam und schließlich von einem anderen Ausgangston aus.</p>
+        <p>Ein Liedanfang kann dir helfen, eine Terz zu benennen. Aber vielleicht erkennst du den Sprung nur, wenn der Rhythmus und die nächsten Töne auch zum Lied passen. Sing deshalb nur die beiden Töne, zwischen denen der Sprung liegt. Halt nach dem zweiten an. Sing das Paar erst schnell, dann langsam und schließlich von einem anderen Ausgangston aus.</p>
 
         <div class="article-highlight-box">
           <h3>Hörtest mit neuem Ausgangston</h3>
@@ -174,7 +174,7 @@ registerArticle({
         </div>
 
         <h3>How can a familiar song help?</h3>
-        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the first two notes. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
+        <p>The start of a familiar song can help you name a third. But you might only recognize the leap when the rhythm and the notes that follow also match the song. Try singing just the two notes of the leap. Stop after the second one. Sing the pair quickly, then slowly, then from a different starting note.</p>
 
         <div class="article-highlight-box">
           <h3>Listening test with a new starting note</h3>
@@ -234,7 +234,7 @@ registerArticle({
         </div>
 
         <h3>Comment t’aider d’une chanson connue ?</h3>
-        <p>Le début d’une chanson peut t’aider à nommer une tierce. Mais peut-être ne reconnais-tu le saut qu’avec le rythme et la suite de la chanson. Chante juste les deux premières notes. Arrête-toi après la deuxième. Chante ces deux notes vite, puis lentement, puis à partir d’une autre note de départ.</p>
+        <p>Le début d’une chanson peut t’aider à nommer une tierce. Mais peut-être ne reconnais-tu le saut qu’avec le rythme et la suite de la chanson. Chante juste les deux notes du saut. Arrête-toi après la deuxième. Chante ces deux notes vite, puis lentement, puis à partir d’une autre note de départ.</p>
 
         <div class="article-highlight-box">
           <h3>Test avec une autre note de départ</h3>
@@ -294,7 +294,7 @@ registerArticle({
         </div>
 
         <h3>¿Cómo te ayuda una canción conocida?</h3>
-        <p>El inicio de una canción puede ayudarte a identificar una tercera. Pero quizá solo reconozcas el salto si el ritmo y las notas siguientes también coinciden con la canción. Canta solo las dos primeras notas. Para después de la segunda. Canta el par deprisa, luego despacio y por último desde otra nota inicial.</p>
+        <p>El inicio de una canción puede ayudarte a identificar una tercera. Pero quizá solo reconozcas el salto si el ritmo y las notas siguientes también coinciden con la canción. Canta solo las dos notas del salto. Para después de la segunda. Canta el par deprisa, luego despacio y por último desde otra nota inicial.</p>
 
         <div class="article-highlight-box">
           <h3>Prueba con otra nota inicial</h3>
@@ -354,7 +354,7 @@ registerArticle({
         </div>
 
         <h3>Come ti aiuta una canzone che conosci?</h3>
-        <p>L’inizio di una canzone può aiutarti a dare un nome a una terza. Ma forse riconosci il salto solo se anche il ritmo e le note successive coincidono con la canzone. Canta solo le prime due note. Fermati dopo la seconda. Cantale velocemente, poi lentamente e infine da un’altra nota iniziale.</p>
+        <p>L’inizio di una canzone può aiutarti a dare un nome a una terza. Ma forse riconosci il salto solo se anche il ritmo e le note successive coincidono con la canzone. Canta solo le due note del salto. Fermati dopo la seconda. Cantale velocemente, poi lentamente e infine da un’altra nota iniziale.</p>
 
         <div class="article-highlight-box">
           <h3>Prova con una nuova nota iniziale</h3>
@@ -414,7 +414,7 @@ registerArticle({
         </div>
 
         <h3>Hoe helpt een bekend liedje?</h3>
-        <p>Het begin van een liedje kan je helpen een terts te benoemen. Maar misschien herken je de sprong alleen als ook het ritme en de volgende tonen kloppen met het liedje. Zing alleen de eerste twee tonen. Stop na de tweede. Zing het paar eerst snel, dan langzaam en tot slot vanaf een andere begintoon.</p>
+        <p>Het begin van een liedje kan je helpen een terts te benoemen. Maar misschien herken je de sprong alleen als ook het ritme en de volgende tonen kloppen met het liedje. Zing alleen de twee tonen van de sprong. Stop na de tweede. Zing het paar eerst snel, dan langzaam en tot slot vanaf een andere begintoon.</p>
 
         <div class="article-highlight-box">
           <h3>Luistertest met een andere begintoon</h3>
@@ -474,7 +474,7 @@ registerArticle({
         </div>
 
         <h3>Hvordan kan en kendt sang hjælpe?</h3>
-        <p>En kendt sang kan hjælpe dig med at huske en terts. Men genkender du også springet uden rytmen og de næste toner? Syng kun de to første toner. Syng dem hurtigt, så langsomt og til sidst fra en anden udgangstone.</p>
+        <p>En kendt sang kan hjælpe dig med at huske en terts. Men genkender du også springet uden rytmen og de næste toner? Syng kun springets to toner. Syng dem hurtigt, så langsomt og til sidst fra en anden udgangstone.</p>
 
         <div class="article-highlight-box">
           <h3>Lyttetest med ny udgangstone</h3>
@@ -534,7 +534,7 @@ registerArticle({
         </div>
 
         <h3>Hvordan kan en kjent sang hjelpe?</h3>
-        <p>Starten på en kjent sang kan hjelpe deg å sette navn på en ters. Men kanskje kjenner du bare igjen spranget når rytmen og de neste tonene også stemmer med sangen. Syng bare de to første tonene. Stopp etter den andre. Syng dem raskt, så langsomt og til slutt fra en annen utgangstone.</p>
+        <p>Starten på en kjent sang kan hjelpe deg å sette navn på en ters. Men kanskje kjenner du bare igjen spranget når rytmen og de neste tonene også stemmer med sangen. Syng bare de to tonene i spranget. Stopp etter den andre. Syng dem raskt, så langsomt og til slutt fra en annen utgangstone.</p>
 
         <div class="article-highlight-box">
           <h3>Lyttetest med ny utgangstone</h3>
@@ -594,7 +594,7 @@ registerArticle({
         </div>
 
         <h3>Jak pomaga znajoma piosenka?</h3>
-        <p>Początek znajomej piosenki może pomóc ci nazwać tercję. Może się jednak zdarzyć, że rozpoznajesz skok tylko wtedy, gdy zgadzają się też rytm i kolejne dźwięki. Zaśpiewaj tylko dwa pierwsze dźwięki. Zatrzymaj się po drugim. Zaśpiewaj je szybko, potem wolno, a na koniec od innego dźwięku wyjściowego.</p>
+        <p>Początek znajomej piosenki może pomóc ci nazwać tercję. Może się jednak zdarzyć, że rozpoznajesz skok tylko wtedy, gdy zgadzają się też rytm i kolejne dźwięki. Zaśpiewaj tylko dwa dźwięki, między którymi jest skok. Zatrzymaj się po drugim. Zaśpiewaj je szybko, potem wolno, a na koniec od innego dźwięku wyjściowego.</p>
 
         <div class="article-highlight-box">
           <h3>Próba z nowym dźwiękiem wyjściowym</h3>
@@ -654,7 +654,7 @@ registerArticle({
         </div>
 
         <h3>Jak ti pomůže známý začátek písně?</h3>
-        <p>Začátek písně ti může pomoct tercii pojmenovat. Možná ale skok poznáš, jen když k písni sedí i rytmus a další tóny. Zazpívej proto jen první dva tóny své pomůcky. Po druhém se zastav. Zazpívej dvojici nejdřív rychle, potom pomalu a nakonec od jiného výchozího tónu.</p>
+        <p>Začátek písně ti může pomoct tercii pojmenovat. Možná ale skok poznáš, jen když k písni sedí i rytmus a další tóny. Zazpívej proto jen dva tóny, mezi kterými je skok. Po druhém se zastav. Zazpívej dvojici nejdřív rychle, potom pomalu a nakonec od jiného výchozího tónu.</p>
 
         <div class="article-highlight-box">
           <h3>Poslechový test s novým výchozím tónem</h3>
@@ -714,7 +714,7 @@ registerArticle({
         </div>
 
         <h3>Bildiğin bir şarkı nasıl yardımcı olur?</h3>
-        <p>Bildiğin bir şarkının başlangıcı üçlüyü tanımana yardımcı olabilir. Ama belki de sıçramayı yalnızca ritim ve sonraki notalar da şarkıyla örtüştüğünde tanıyorsun. Sadece ilk iki notayı söyle. İkinciden sonra dur. İki notayı önce hızlı, sonra yavaş, en son da başka bir başlangıç sesinden söyle.</p>
+        <p>Bildiğin bir şarkının başlangıcı üçlüyü tanımana yardımcı olabilir. Ama belki de sıçramayı yalnızca ritim ve sonraki notalar da şarkıyla örtüştüğünde tanıyorsun. Sadece sıçramayı oluşturan iki notayı söyle. İkinciden sonra dur. İki notayı önce hızlı, sonra yavaş, en son da başka bir başlangıç sesinden söyle.</p>
 
         <div class="article-highlight-box">
           <h3>Yeni bir başlangıç sesiyle dinleme testi</h3>
@@ -774,7 +774,7 @@ registerArticle({
         </div>
 
         <h3>Як допомагає знайома пісня?</h3>
-        <p>Початок знайомої пісні може підказати, що ти чуєш терцію. Але, можливо, ти впізнаєш стрибок, лише коли ритм і наступні ноти теж збігаються з піснею. Заспівай тільки перші дві ноти. Зупинися після другої. Заспівай обидві швидко, потім повільно й нарешті від іншого початкового тону.</p>
+        <p>Початок знайомої пісні може підказати, що ти чуєш терцію. Але, можливо, ти впізнаєш стрибок, лише коли ритм і наступні ноти теж збігаються з піснею. Заспівай тільки дві ноти, між якими є стрибок. Зупинися після другої. Заспівай обидві швидко, потім повільно й нарешті від іншого початкового тону.</p>
 
         <div class="article-highlight-box">
           <h3>Слуховий тест із новим початковим тоном</h3>
@@ -834,7 +834,7 @@ registerArticle({
         </div>
 
         <h3>جانا پہچانا گانا کیسے مدد کرتا ہے؟</h3>
-        <p>کسی مانوس گانے کی شروعات سے تھرڈ پہچاننے میں مدد مل سکتی ہے۔ لیکن شاید آپ کو چھلانگ اسی وقت پہچان میں آتی ہو جب تال اور اگلے سُر بھی گانے سے ملتے ہوں۔ صرف پہلے دو سُر گائیے۔ دوسرے کے بعد رک جائیے۔ دونوں سُر پہلے تیزی سے، پھر آہستہ اور آخر میں کسی اور ابتدائی سُر سے گائیے۔</p>
+        <p>کسی مانوس گانے کی شروعات سے تھرڈ پہچاننے میں مدد مل سکتی ہے۔ لیکن شاید آپ کو چھلانگ اسی وقت پہچان میں آتی ہو جب تال اور اگلے سُر بھی گانے سے ملتے ہوں۔ صرف وہ دو سُر گائیے جن کے بیچ چھلانگ ہے۔ دوسرے کے بعد رک جائیے۔ دونوں سُر پہلے تیزی سے، پھر آہستہ اور آخر میں کسی اور ابتدائی سُر سے گائیے۔</p>
 
         <div class="article-highlight-box">
           <h3>نئے ابتدائی سُر کے ساتھ سماعت کا امتحان</h3>
@@ -894,7 +894,7 @@ registerArticle({
         </div>
 
         <h3>كيف تساعدك أغنية مألوفة؟</h3>
-        <p>قد تساعدك بداية أغنية تعرفها على تمييز مسافة الثالثة. لكنك قد لا تتعرّف على القفزة إلا إذا تطابق الإيقاع والنغمات التالية أيضًا مع الأغنية. غنِّ أول نغمتين فقط. توقّف بعد الثانية. غنِّهما بسرعة ثم ببطء ثم غيّر نغمة البداية وغنِّهما من جديد.</p>
+        <p>قد تساعدك بداية أغنية تعرفها على تمييز مسافة الثالثة. لكنك قد لا تتعرّف على القفزة إلا إذا تطابق الإيقاع والنغمات التالية أيضًا مع الأغنية. غنِّ نغمتي القفزة فقط. توقّف بعد الثانية. غنِّهما بسرعة ثم ببطء ثم غيّر نغمة البداية وغنِّهما من جديد.</p>
 
         <div class="article-highlight-box">
           <h3>اختبار سمعي بنغمة بداية جديدة</h3>
@@ -954,7 +954,7 @@ registerArticle({
         </div>
 
         <h3>Hur kan en bekant låt hjälpa?</h3>
-        <p>Början av en låt kan hjälpa dig att sätta namn på en ters. Men kanske känner du bara igen språnget när rytmen och de följande tonerna också stämmer med låten. Sjung bara de två första tonerna. Stanna efter den andra. Sjung dem snabbt, sedan långsamt och till sist från en annan startton.</p>
+        <p>Början av en låt kan hjälpa dig att sätta namn på en ters. Men kanske känner du bara igen språnget när rytmen och de följande tonerna också stämmer med låten. Sjung bara språngets två toner. Stanna efter den andra. Sjung dem snabbt, sedan långsamt och till sist från en annan startton.</p>
 
         <div class="article-highlight-box">
           <h3>Lyssningstest med ny startton</h3>
@@ -1014,7 +1014,7 @@ registerArticle({
         </div>
 
         <h3>Πώς βοηθά ένα γνωστό τραγούδι;</h3>
-        <p>Η αρχή ενός γνωστού τραγουδιού μπορεί να σε βοηθήσει να αναγνωρίσεις μια τρίτη. Ίσως όμως αναγνωρίζεις το άλμα μόνο όταν ταιριάζουν και ο ρυθμός και οι επόμενες νότες. Τραγούδησε μόνο τις πρώτες δύο νότες. Σταμάτα μετά τη δεύτερη. Τραγούδησέ τες γρήγορα, μετά αργά και τέλος από άλλη αρχική νότα.</p>
+        <p>Η αρχή ενός γνωστού τραγουδιού μπορεί να σε βοηθήσει να αναγνωρίσεις μια τρίτη. Ίσως όμως αναγνωρίζεις το άλμα μόνο όταν ταιριάζουν και ο ρυθμός και οι επόμενες νότες. Τραγούδησε μόνο τις δύο νότες του άλματος. Σταμάτα μετά τη δεύτερη. Τραγούδησέ τες γρήγορα, μετά αργά και τέλος από άλλη αρχική νότα.</p>
 
         <div class="article-highlight-box">
           <h3>Δοκιμή με νέα αρχική νότα</h3>
@@ -1074,7 +1074,7 @@ registerArticle({
         </div>
 
         <h3>Miten tuttu kappale voi auttaa?</h3>
-        <p>Tutun kappaleen alku voi auttaa nimeämään terssin. Ehkä tunnistat hypyn kuitenkin vain silloin, kun myös rytmi ja seuraavat sävelet sopivat kappaleeseen. Kokeile laulaa vain kaksi ensimmäistä säveltä. Pysähdy toisen jälkeen. Laula pari ensin nopeasti, sitten hitaasti ja lopuksi toisesta aloitussävelestä.</p>
+        <p>Tutun kappaleen alku voi auttaa nimeämään terssin. Ehkä tunnistat hypyn kuitenkin vain silloin, kun myös rytmi ja seuraavat sävelet sopivat kappaleeseen. Kokeile laulaa vain hypyn kaksi säveltä. Pysähdy toisen jälkeen. Laula pari ensin nopeasti, sitten hitaasti ja lopuksi toisesta aloitussävelestä.</p>
 
         <div class="article-highlight-box">
           <h3>Kuuntelukoe uudesta aloitussävelestä</h3>
@@ -1134,7 +1134,7 @@ registerArticle({
         </div>
 
         <h3>Como uma música conhecida pode ajudar?</h3>
-        <p>O começo de uma música conhecida pode ajudar você a reconhecer uma terça. Mas talvez você só perceba o salto quando o ritmo e as notas seguintes também combinam com a música. Experimente cantar só as duas primeiras notas. Pare depois da segunda. Cante o par rápido, depois devagar e depois a partir de outra nota inicial.</p>
+        <p>O começo de uma música conhecida pode ajudar você a reconhecer uma terça. Mas talvez você só perceba o salto quando o ritmo e as notas seguintes também combinam com a música. Experimente cantar só as duas notas do salto. Pare depois da segunda. Cante o par rápido, depois devagar e depois a partir de outra nota inicial.</p>
 
         <div class="article-highlight-box">
           <h3>Teste de escuta com nova nota inicial</h3>
@@ -1194,7 +1194,7 @@ registerArticle({
         </div>
 
         <h3>知っている曲は、どう役立つ？</h3>
-        <p>知っている曲の出だしは、3度の名前を思い出す助けになります。でも、リズムや続きの音も同じときだけ、跳躍に気づくのかもしれません。最初の2音だけを歌ってみましょう。2つ目で止めます。早く、ゆっくり、そして違う音から始めてみます。</p>
+        <p>知っている曲の出だしは、3度の名前を思い出す助けになります。でも、リズムや続きの音も同じときだけ、跳躍に気づくのかもしれません。跳躍する2音だけを歌ってみましょう。2つ目で止めます。早く、ゆっくり、そして違う音から始めてみます。</p>
 
         <div class="article-highlight-box">
           <h3>新しい始まりの音で、聴くテスト</h3>
@@ -1254,7 +1254,7 @@ registerArticle({
         </div>
 
         <h3>익숙한 노래 첫머리는 어떻게 도움이 될까요?</h3>
-        <p>노래 첫머리는 3도의 이름을 대는 데 도움이 될 수 있어요. 하지만 리듬과 다음 음까지 그 노래와 맞을 때만 알아듣는지도 몰라요. 그러니 외워 둔 노래의 첫 두 음만 불러 보세요. 두 번째 음에서 멈추세요. 그 두 음을 처음에는 빠르게, 그다음 느리게, 마지막에는 다른 첫 음에서 불러 보세요.</p>
+        <p>노래 첫머리는 3도의 이름을 대는 데 도움이 될 수 있어요. 하지만 리듬과 다음 음까지 그 노래와 맞을 때만 알아듣는지도 몰라요. 그러니 도약하는 두 음만 불러 보세요. 두 번째 음에서 멈추세요. 그 두 음을 처음에는 빠르게, 그다음 느리게, 마지막에는 다른 첫 음에서 불러 보세요.</p>
 
         <div class="article-highlight-box">
           <h3>새로운 첫 음으로 듣기 테스트</h3>
@@ -1314,7 +1314,7 @@ registerArticle({
         </div>
 
         <h3>Hogyan segít egy ismerős dalkezdet?</h3>
-        <p>Egy dalkezdet segíthet megnevezni egy tercet. De lehet, hogy az ugrást csak akkor ismered fel, ha a ritmus és a következő hangok is a dalhoz illenek. Énekeld ezért csak az emlékeztető dalod első két hangját. A második után állj meg. Énekeld a párt előbb gyorsan, aztán lassan, végül más kiindulóhangról.</p>
+        <p>Egy dalkezdet segíthet megnevezni egy tercet. De lehet, hogy az ugrást csak akkor ismered fel, ha a ritmus és a következő hangok is a dalhoz illenek. Énekeld ezért csak azt a két hangot, amelyek között az ugrás van. A második után állj meg. Énekeld a párt előbb gyorsan, aztán lassan, végül más kiindulóhangról.</p>
 
         <div class="article-highlight-box">
           <h3>Halláspróba új kiindulóhanggal</h3>

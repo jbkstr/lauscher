@@ -121,7 +121,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>What to look for</h3>
       <ul class="article-steps-list">
-        <li><strong>The lowest number:</strong> In every chord in this exercise, the lowest note is the root.</li>
+        <li><strong>The bottom number:</strong> In every chord in this exercise, the lowest note is the root.</li>
         <li><strong>Same numbers, different strings:</strong> E major and A minor have almost the same pattern. For A minor it sits one line higher.</li>
         <li><strong>Major or minor:</strong> The difference is a single number, one fret apart.</li>
       </ul>
@@ -150,7 +150,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>À quoi faire attention</h3>
       <ul class="article-steps-list">
-        <li><strong>Le chiffre le plus bas :</strong> Dans tous les accords de cet exercice, la note la plus grave est la fondamentale.</li>
+        <li><strong>Le chiffre du bas :</strong> Dans tous les accords de cet exercice, la note la plus grave est la fondamentale.</li>
         <li><strong>Mêmes chiffres, autres cordes :</strong> E et Am ont presque le même dessin. Pour Am, il est une ligne plus haut.</li>
         <li><strong>Majeur ou mineur :</strong> La différence tient à un seul chiffre, à une case d’écart.</li>
       </ul>
@@ -179,7 +179,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>En qué fijarte</h3>
       <ul class="article-steps-list">
-        <li><strong>El número más bajo:</strong> En todos los acordes de este ejercicio, la nota más grave es la fundamental.</li>
+        <li><strong>El número de abajo:</strong> En todos los acordes de este ejercicio, la nota más grave es la fundamental.</li>
         <li><strong>Mismos números, otras cuerdas:</strong> E y Am tienen casi el mismo dibujo. En Am está una línea más arriba.</li>
         <li><strong>Mayor o menor:</strong> La diferencia es un solo número, a un traste de distancia.</li>
       </ul>
@@ -237,7 +237,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>Waar je op kunt letten</h3>
       <ul class="article-steps-list">
-        <li><strong>Het laagste cijfer:</strong> Bij alle akkoorden in deze oefening is de laagste toon de grondtoon.</li>
+        <li><strong>Het onderste cijfer:</strong> Bij alle akkoorden in deze oefening is de laagste toon de grondtoon.</li>
         <li><strong>Dezelfde cijfers, andere snaren:</strong> E majeur en A mineur hebben bijna hetzelfde cijferpatroon. Bij A mineur staat het een lijn hoger.</li>
         <li><strong>Majeur of mineur:</strong> Het verschil is één enkel cijfer, één fret verderop.</li>
       </ul>
@@ -324,7 +324,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>Na co zwrócić uwagę</h3>
       <ul class="article-steps-list">
-        <li><strong>Najniższa liczba:</strong> We wszystkich chwytach w tym ćwiczeniu najniższy dźwięk to dźwięk podstawowy.</li>
+        <li><strong>Dolna liczba:</strong> We wszystkich chwytach w tym ćwiczeniu najniższy dźwięk to dźwięk podstawowy.</li>
         <li><strong>Te same liczby, inne struny:</strong> E i Am mają prawie taki sam układ liczb. W Am leży on o linię wyżej.</li>
         <li><strong>Dur czy moll:</strong> Różnica to jedna liczba, o jeden próg.</li>
       </ul>
@@ -411,7 +411,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>На що звертати увагу</h3>
       <ul class="article-steps-list">
-        <li><strong>Найнижча цифра:</strong> В усіх акордах цієї вправи найнижчий звук є основним тоном.</li>
+        <li><strong>Нижня цифра:</strong> В усіх акордах цієї вправи найнижчий звук є основним тоном.</li>
         <li><strong>Ті самі цифри, інші струни:</strong> E та Am мають майже однаковий малюнок. В Am він на лінію вище.</li>
         <li><strong>Мажор чи мінор:</strong> Різниця лише в одній цифрі, на один лад.</li>
       </ul>
@@ -527,7 +527,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>Τι να προσέχεις</h3>
       <ul class="article-steps-list">
-        <li><strong>Ο πιο χαμηλός αριθμός:</strong> Σε κάθε συγχορδία αυτής της άσκησης η πιο χαμηλή νότα είναι η θεμέλιος.</li>
+        <li><strong>Ο κάτω αριθμός:</strong> Σε κάθε συγχορδία αυτής της άσκησης η πιο χαμηλή νότα είναι η θεμέλιος.</li>
         <li><strong>Ίδιοι αριθμοί, άλλες χορδές:</strong> Η E και η Am έχουν σχεδόν το ίδιο σχήμα. Στην Am βρίσκεται μία γραμμή πιο πάνω.</li>
         <li><strong>Μείζονα ή ελάσσονα:</strong> Η διαφορά είναι ένας μόνο αριθμός, ένα τάστο δίπλα.</li>
       </ul>
@@ -556,7 +556,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>Mihin kannattaa kiinnittää huomiota</h3>
       <ul class="article-steps-list">
-        <li><strong>Matalin luku:</strong> Tämän harjoituksen kaikissa soinnuissa matalin sävel on pohjasävel.</li>
+        <li><strong>Alin luku:</strong> Tämän harjoituksen kaikissa soinnuissa matalin sävel on pohjasävel.</li>
         <li><strong>Samat luvut, eri kielet:</strong> E-duurilla ja a-mollilla on lähes sama kuvio. a-mollissa se on yhtä viivaa ylempänä.</li>
         <li><strong>Duuri vai molli:</strong> Eron tekee yksi ainoa luku, yhden nauhan verran.</li>
       </ul>
@@ -585,7 +585,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>O que observar</h3>
       <ul class="article-steps-list">
-        <li><strong>O número mais grave:</strong> em todos os acordes deste exercício, a nota mais grave é a fundamental.</li>
+        <li><strong>O número de baixo:</strong> em todos os acordes deste exercício, a nota mais grave é a fundamental.</li>
         <li><strong>Mesmos números, outras cordas:</strong> Mi maior e Lá menor têm quase o mesmo desenho. Em Lá menor, ele fica uma linha acima.</li>
         <li><strong>Maior ou menor:</strong> a diferença é um único número, a uma casa de distância.</li>
       </ul>
@@ -614,7 +614,7 @@ registerEntry("CATEGORY_HELP_GUIDES", "tablature-chords", {
 
       <h3>見るポイント</h3>
       <ul class="article-steps-list">
-        <li><strong>いちばん低い数字：</strong>この練習のコードは、どれもいちばん低い音が根音です。</li>
+        <li><strong>いちばん下の数字：</strong>この練習のコードは、どれもいちばん低い音が根音です。</li>
         <li><strong>同じ数字、違う弦：</strong>EメジャーとAマイナーは、並びがほとんど同じです。Aマイナーでは、1本上の線にずれています。</li>
         <li><strong>メジャーかマイナーか：</strong>違いは数字1つ、1フレット分だけです。</li>
       </ul>
