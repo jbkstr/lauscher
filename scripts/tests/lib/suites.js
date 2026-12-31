@@ -29,7 +29,7 @@ const SUITES = {
   },
   "guards-knowledge": {
     title: "Wissens-, Katalog- & Verweis-Integrität",
-    files: [...KNOWLEDGE_FILES, "js/learning-paths.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/knowledge-ui.js", "js/catalogs.js", "js/profile-schema.js"]
+    files: [...KNOWLEDGE_FILES, "js/learning-paths.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/catalogs.js", "js/profile-schema.js"]
   },
   "guards-architecture": {
     title: "Architektur-Paritäten (Modals, Popovers, Hintergrund-Stopp, Testabdeckung)",
@@ -310,7 +310,7 @@ const SUITES = {
   },
   "knowledge": {
     title: "Wissen, Artikel & Instrumente",
-    files: [...KNOWLEDGE_FILES, "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/why-sound.js"]
+    files: [...KNOWLEDGE_FILES, "js/knowledge-demos.js", "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/why-sound.js"]
   },
   "i18n": {
     title: "Sprachpakete & Lazy-Loader",
@@ -351,11 +351,11 @@ const SUITES = {
   },
   "piano-comping": {
     title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
-    files: ["js/piano-comping.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]
+    files: ["js/piano-comping.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]
   },
   "tab-path": {
     title: "Artikel „Stimmt dieser Tab?“, Lernpfad „Tabs lesen lernen“ und Wege zu Griffbrett und Wissen – Beispiele, Schritte, Instrument, Grenzen",
-    files: ["js/learning-paths.js", "js/tablature.js", "js/tab-phrases.js", "js/catalogs.js", "js/profile-schema.js", "js/practice-mix.js", "js/categories-notation.js", "js/fretboard.js", "js/knowledge-ui.js", "knowledge.js", "knowledge/articles/23-tablature.js"]
+    files: ["js/learning-paths.js", "js/tablature.js", "js/tab-phrases.js", "js/catalogs.js", "js/profile-schema.js", "js/practice-mix.js", "js/categories-notation.js", "js/fretboard.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "knowledge.js", "knowledge/articles/23-tablature.js"]
   },
   "tab-symbols": {
     title: "Spielzeichen – Katalog, Antworten ohne zweite Lösung, Texte ohne Verrat, Auswertung und Einbindung",

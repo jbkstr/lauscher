@@ -152,7 +152,7 @@ module.exports = (t) => {
             if (!Number.isFinite(midi)) problems.push(`${at} Demo ${j}: Ton „${n}“ nicht lesbar`);
             else if (midi < 21 || midi > 108) problems.push(`${at} Demo ${j}: Ton ${n} (${midi}) außerhalb der Klaviatur`);
           }
-          // dur > 0; step = Abstand in ms (0 = alle Töne zugleich, js/knowledge-ui.js data-step)
+          // dur > 0; step = Abstand in ms (0 = alle Töne zugleich, js/knowledge-demos.js data-step)
           if (demo.dur !== undefined && !(Number.isFinite(demo.dur) && demo.dur > 0)) problems.push(`${at} Demo ${j}: dur=${demo.dur}`);
           if (demo.step !== undefined && !(Number.isFinite(demo.step) && demo.step >= 0)) problems.push(`${at} Demo ${j}: step=${demo.step}`);
         }
@@ -284,7 +284,7 @@ module.exports = (t) => {
 
   t.test("Hörknöpfe in Wissenstexten: Töne lesbar, Frequenzen & Halbtöne endlich (alle Sprachdateien)", { tier: "fast", isolate: false }, () => {
     const noteToMidi = getLex("noteToMidi");
-    const files = ["knowledge.js", ...bundles, "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/rhythm-wheel.js"];
+    const files = ["knowledge.js", ...bundles, "js/knowledge-ui.js", "js/knowledge-demos.js", "js/knowledge-bridge.js", "js/why-sound.js", "js/rhythm-wheel.js"];
     const problems = [];
     let checked = 0;
     const noteListAttrs = ["data-notes", "data-play-solo-note"];
@@ -296,7 +296,7 @@ module.exports = (t) => {
     const numberListAttrs = ["data-play-freqs", "data-wave-ratio", "data-wave-semi", "data-play-int-asc", "data-play-int-desc", "data-play-chord-offsets"];
     const intervalKeys = new Set(Object.keys(getLex("HARMONIC_DATA").intervals));
     // data-play-custom="name": jeder Name braucht einen Zweig in playKnowledgeHarmonicCustomDemo / playKnowledgeCultureCustomDemo
-    const ui = read("js/knowledge-ui.js");
+    const ui = read("js/knowledge-demos.js");
     const hStart = ui.indexOf("function playKnowledgeCultureCustomDemo(");
     assert.ok(hStart > 0, "Handler für data-play-custom nicht gefunden");
     const hEnd = ui.indexOf("function bindKnowledgeCustomDemoButtons(", hStart);
@@ -334,7 +334,7 @@ module.exports = (t) => {
       }
       for (const m of text.matchAll(/data-play-custom="([^"$]*)"/g)) {
         checked++;
-        if (!customTypes.has(m[1])) problems.push(`${rel}: data-play-custom="${m[1]}" – kein Zweig im Klick-Handler (knowledge-ui.js)`);
+        if (!customTypes.has(m[1])) problems.push(`${rel}: data-play-custom="${m[1]}" – kein Zweig im Klick-Handler (knowledge-demos.js)`);
       }
     }
     assert.ok(checked > 100, `zu wenige Hörknopf-Werte gefunden (${checked})`);

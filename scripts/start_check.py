@@ -90,6 +90,48 @@ def check_link(client):
     return []
 
 
+# Drückt jeden Hörknopf in Wissen, ohne Ton: jeder muss mindestens einen Klang mit gültigen Werten auslösen
+PLAY_DEMOS = """(async () => {
+  await ensureLazyModuleLoaded("knowledge-ui");
+  ensureKnowledgeLanguageLoaded("de");
+  for (let i = 0; i < 200 && !isKnowledgeBaseLoaded(); i++) await new Promise(done => setTimeout(done, 25));
+  const engine = audioEngine, problems = [];
+  let calls = [], budget = 0, buttons = 0;
+  engine.getAudioTime = () => 100;
+  engine.registerTimer = fn => { if (budget-- > 0) fn(); return 0; };
+  for (const name of Object.getOwnPropertyNames(Object.getPrototypeOf(engine)))
+    if (name.startsWith("play")) engine[name] = (...args) => { calls.push([name, args]); };
+  const broken = value => typeof value === "number" ? !Number.isFinite(value)
+    : value && typeof value === "object" ? Object.values(value).some(broken) : /NaN|undefined/.test(String(value ?? ""));
+  const pages = [...Object.keys(KNOWLEDGE_REF_RENDERERS), ...Object.keys(INSTRUMENT_MODULES_DATA)].map(key => [key, () => openKnowledgeRef(key)])
+    .concat(getLocalizedKnowledgeArticles().map(a => [a.id, () => openKnowledgeArticle(a.id)]), [["Quintenzirkel", () => openCircleOfFifthsView()]]);
+  for (const [page, open] of pages) {
+    open();
+    const root = document.getElementById(page === "Quintenzirkel" ? "circleToolContent" : "knowledgeDetailContent");
+    const found = [...root.querySelectorAll("*")].filter(el => el.getAttributeNames().some(a => a.startsWith("data-play-")));
+    if (!root.childElementCount) problems.push(page + ": Seite bleibt leer");
+    for (const btn of found) {
+      calls = []; budget = 300; buttons++;
+      btn.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      for (let i = 0; i < 40 && !calls.length; i++) await new Promise(done => setTimeout(done, 5));
+      const what = btn.getAttributeNames().filter(a => a.startsWith("data-play-")).map(a => a + "=" + btn.getAttribute(a)).join(" ");
+      if (!calls.length) problems.push(page + ": kein Klang bei " + what);
+      else if (calls.some(([, args]) => args.some(broken))) problems.push(page + ": ungültiger Wert bei " + what);
+      (window.demoLog ||= []).push([page, what, calls]);
+    }
+  }
+  if (buttons < 200) problems.push("nur " + buttons + " Hörknöpfe gefunden");
+  return problems;
+})()"""
+
+
+def check_demos(client):
+    start(client, SETUP_DONE)
+    if not wait_for(client, "state.currentView === 'home'"):
+        return ["Startseite erscheint nicht"]
+    return client.eval_js(PLAY_DEMOS)
+
+
 def run(client):
     saved = json.loads((ROOT / "scripts/tests/fixtures/saved-data.json").read_text(encoding="utf-8"))
     profiles = saved["profiles"]
@@ -102,6 +144,7 @@ def run(client):
         ("Altes Profil", lambda: check_profile(client, profiles["Schema fehlt"]["before"])),
         ("Volles Profil", lambda: check_profile(client, full)),
         ("Geteilter Link", lambda: check_link(client)),
+        ("Hörknöpfe in Wissen", lambda: check_demos(client)),
     ]
     failed = False
     for label, case in cases:
