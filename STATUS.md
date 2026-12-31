@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Codex · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 31.12.2026, Claude 1 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Erste Übungen für Menschen ohne Musikkenntnisse: eine Karte mit Zeichnungen zum Anhören statt drei Seiten, Aufgaben in Alltagsworten (Dur oder Moll, Solfège, Noten, Tabs), in allen 21 Sprachen. | [258](https://github.com/jbkstr/lauscher/pull/258) |
 | 31.12.2026 | Codex | Unter „Über“ zeigt „Lauscher entdecken“ jetzt einen Kompass. | [257](https://github.com/jbkstr/lauscher/pull/257) |
 | 31.12.2026 | Claude 1 | Einführung: Bei der Instrumentenfrage ist nichts mehr vorausgewählt, ohne Antwort gilt „kein Instrument“. | [256](https://github.com/jbkstr/lauscher/pull/256) |
 | 31.12.2026 | Claude 1 | Einführung für Menschen ohne Musikkenntnisse: Ziele mit Zeichnungen, „Hörst du den Unterschied?“ mit Klangpaaren statt der Bausteine, Alltagsworte auf der Startseite, in allen 21 Sprachen. | [255](https://github.com/jbkstr/lauscher/pull/255) |
 | 31.12.2026 | Claude 1 | iPhone und iPad: Alle Instrumente werden nach dem ersten Besuch im Hintergrund für offline gespeichert, nicht nur Klavier, Schlagzeug und schon benutzte. | [254](https://github.com/jbkstr/lauscher/pull/254) |
-| 31.12.2026 | Claude 1 | Installationsanleitung für Firefox unter Windows führt direkt zur Taskleiste statt zu Chrome oder Edge. Zwei kleine Textfehler im Layout behoben (Profi-Tipp zu Pausentakten, „Intervalle treffen“). | [253](https://github.com/jbkstr/lauscher/pull/253) |
 
 ## Gerade in Arbeit
 
@@ -38,7 +38,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen, dazu „Gerade knifflig“ mit dem Wechsel nach vier Aufgaben (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
 - [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: ersten Klang und „Hörst du den Unterschied?“ in der Einführung frisch installiert anhören. Einführung, Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: ersten Klang und „Hörst du den Unterschied?“ in der Einführung sowie die Karten „So geht’s“ der ersten Übungen frisch installiert anhören. Einführung, Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes
 - [ ] iPhone und Android: Kombi-Prüfung Leistungsfach mit „Wie in der echten Prüfung“: ein Diktat ganz anhören (Bildschirm bleibt an), einmal stoppen und weiterhören, mit VoiceOver und TalkBack durchgehen

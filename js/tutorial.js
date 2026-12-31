@@ -567,7 +567,7 @@ function renderTutorialCardActions(actionsEl, actions = []) {
   }
 }
 
-function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = false, position = "center", actions = [], lensMode = false, dots = null, richHtml = "" }) {
+function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = false, position = "center", actions = [], lensMode = false, isFirstStep = false, dots = null, richHtml = "" }) {
   const card = document.getElementById("exerciseTutorialCard");
   if (!card) return;
   const restoreFocus = rememberTutorialFocus();
@@ -575,6 +575,7 @@ function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = fal
   card.classList.remove("hidden", "is-compact", "is-pos-top", "is-pos-bottom", "is-pos-center", "is-lens-mode");
   if (compact) card.classList.add("is-compact");
   if (lensMode) card.classList.add("is-lens-mode");
+  card.classList.toggle("is-first-step", isFirstStep);
   card.classList.add(position === "top" ? "is-pos-top" : (position === "bottom" ? "is-pos-bottom" : "is-pos-center"));
 
   const badgeEl = document.getElementById("exTutorialStepBadge");
@@ -633,6 +634,12 @@ function getTutorialRecipe(groupId) {
     return TUTORIAL_RECIPES[groupId];
   }
   return findRegisteredTutorialRecipe(groupId);
+}
+
+/** Rezept für den Ablauf: Auf den ersten Stufen gilt die Fassung in Alltagsworten (FIRST_STEP_RECIPES in js/tutorial-recipes.js) */
+function getTutorialRecipeFor(groupId, ex) {
+  const recipe = getTutorialRecipe(groupId);
+  return recipe && typeof applyFirstStepRecipe === "function" ? applyFirstStepRecipe(recipe, ex) : recipe;
 }
 
 function stopExerciseTutorial(options = {}) {
@@ -984,8 +991,9 @@ function onExerciseTutorialPlaybackEnded(ex) {
   if (!ex || ex !== _exTutorial.demoEx) return;
   if (_exTutorial.phase === "guided-listen") {
     _exTutorial.guidedHeard = true;
-    const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exTutorial.groupId) : null;
-    if (recipe) renderGuidedStageCoach(ex, recipe);
+    const recipe = getTutorialRecipeFor(_exTutorial.groupId, ex);
+    if (recipe?.isFirstStep) enterGuidedActPhase(ex, recipe);
+    else if (recipe) renderGuidedStageCoach(ex, recipe);
     return;
   }
   if (_exTutorial.phase !== "listen") return;
@@ -1570,16 +1578,73 @@ function openExerciseTutorialLens(ex, groupId, step = 0, options = {}) {
   focusTutorialCard();
 }
 
+/** Einführung auf den ersten Stufen: eine Karte, die Klänge zum Antippen mit Zeichnung */
+function renderFirstStepCard(groupId, { lens }, ex) {
+  const ls = _exTutorial.lensState;
+  const options = lens.options(ex);
+  updateTutorialCardUI({
+    badge: tr("SO GEHT’S", "HOW IT WORKS"),
+    title: lens.title(ex),
+    text: lens.text(ex),
+    lensMode: true,
+    isFirstStep: true,
+    richHtml: `
+      <div class="first-step-sounds${options.length > 2 ? " is-row" : ""}">
+        ${options.map(({ id, art, title, sub }) => `
+          <button type="button" class="first-step-sound is-${escapeHtml(id)}${ls.activeContrastId === id ? " is-active" : ""}" data-lens-contrast="${escapeHtml(id)}">
+            <span class="tone-art-wrap" aria-hidden="true">${art}</span>
+            <strong><svg class="first-step-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${escapeHtml(title)}</strong>
+            ${sub ? `<span>${escapeHtml(sub)}</span>` : ""}
+          </button>`).join("")}
+      </div>
+      <p class="first-step-note">${escapeHtml(lens.note(ex))}</p>`,
+    actions: [
+      !lens.startsExercise && {
+        label: tr("Direkt starten", "Start right away"),
+        cls: "ex-tutorial-btn is-secondary",
+        onClick: () => {
+          markTutorialGroupSeen(groupId);
+          stopExerciseTutorial();
+        }
+      },
+      {
+        label: lens.startsExercise ? tr("Los geht’s", "Let’s go") : tr("Einmal ausprobieren", "Try it once"),
+        cls: "ex-tutorial-btn is-primary",
+        onClick: () => {
+          prepareAudioNonBlocking();
+          if (lens.startsExercise) finishGuidedTutorialIntoScaffold(groupId);
+          else startGuidedTutorialStep(groupId, ex);
+        }
+      }
+    ]
+  });
+  document.querySelectorAll("#exTutorialRichBody [data-lens-contrast]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const { id, play } = options.find(o => o.id === btn.dataset.lensContrast);
+      prepareAudioNonBlocking();
+      stopPlayback({ preserveStage: true });
+      const tap = ls.tap = {};
+      ls.activeContrastId = id;
+      document.querySelectorAll("#exTutorialRichBody [data-lens-contrast]").forEach(other => other.classList.toggle("is-active", other === btn));
+      playFirstStepSound(play, () => _exTutorial.lensState === ls && ls.tap === tap);
+    });
+  });
+}
+
 function renderTutorialLensStep() {
   if (!_exTutorial.active || _exTutorial.phase !== "lens" || !_exTutorial.lensState) return;
   const groupId = _exTutorial.groupId;
-  const recipe = getTutorialRecipe(groupId);
-  if (!recipe) return;
-
   const ls = _exTutorial.lensState;
+  const ex = ls.sourceEx || state.currentExercise;
+  const recipe = getTutorialRecipeFor(groupId, ex);
+  if (!recipe) return;
+  if (recipe.isFirstStep) {
+    renderFirstStepCard(groupId, recipe, ex);
+    return;
+  }
+
   const step = ls.step;
   const lens = recipe.lens;
-  const ex = ls.sourceEx || state.currentExercise;
 
   if (step === 0) {
     const richHtml = `
@@ -1761,7 +1826,7 @@ function renderTutorialLensStep() {
 // ---------- STUFE 2: HAND-IN-HAND & KLANG-LUPE (IM ECHTEN ÜBUNGSSCREEN) ----------
 
 function startGuidedTutorialStep(groupId, baseEx) {
-  const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(groupId) : null;
+  const recipe = getTutorialRecipeFor(groupId, baseEx || state.currentExercise);
   if (!recipe || state.currentView !== "exercise" || state.exam?.active) return;
 
   const restoreFocus = rememberTutorialFocus();
@@ -1804,6 +1869,11 @@ function startGuidedTutorialStep(groupId, baseEx) {
 
   _exTutorial.phase = "guided-listen";
   _exTutorial.guidedHeard = Boolean(recipe.guided.skipListenAudio || typeof recipe.guided.playPrompt === "function");
+  if (recipe.guided.skipListen) {
+    enterGuidedActPhase(demoEx, recipe);
+    restoreFocus();
+    return;
+  }
   document.getElementById("viewExercise")?.classList.add("is-tutorial-running");
   renderGuidedStageCoach(demoEx, recipe);
   restoreFocus();
@@ -1861,7 +1931,7 @@ function renderGuidedStageCoach(ex, recipe) {
     coach.innerHTML = `
       <div class="coach-box is-guided">
         <div class="coach-head">
-          <span class="coach-badge is-peach">${escapeHtml(tr("PROBERUNDE · 1 / 2", "PRACTICE RUN · 1 / 2"))}</span>
+          <span class="coach-badge is-peach">${escapeHtml(recipe.isFirstStep ? tr("PROBERUNDE", "PRACTICE RUN") : tr("PROBERUNDE · 1 / 2", "PRACTICE RUN · 1 / 2"))}</span>
           <button type="button" class="coach-close-btn" data-coach-action="close" aria-label="${escapeHtml(tr("Schließen", "Close"))}">✕</button>
         </div>
         <strong class="coach-title">${escapeHtml(recipe.guided.listenTitle(ex))}</strong>
@@ -1884,7 +1954,7 @@ function renderGuidedStageCoach(ex, recipe) {
       </div>
     `;
   } else if (phase === "guided-act") {
-    const hideReplay = Boolean(recipe.guided.skipListenAudio);
+    const hideReplay = Boolean(recipe.guided.skipListenAudio || recipe.guided.skipListen);
     const stepState = _exTutorial.midiStepState || _exTutorial.multiStepState;
     const actSkip = recipe.guided.actSkipAction;
     const extraAct = recipe.guided.extraActAction;
@@ -1892,7 +1962,7 @@ function renderGuidedStageCoach(ex, recipe) {
     coach.innerHTML = `
       <div class="coach-box is-guided is-act">
         <div class="coach-head">
-          <span class="coach-badge is-sage">${escapeHtml(tr("PROBERUNDE · 2 / 2", "PRACTICE RUN · 2 / 2"))}</span>
+          <span class="coach-badge is-sage">${escapeHtml(recipe.isFirstStep ? tr("PROBERUNDE", "PRACTICE RUN") : tr("PROBERUNDE · 2 / 2", "PRACTICE RUN · 2 / 2"))}</span>
           <button type="button" class="coach-close-btn" data-coach-action="close" aria-label="${escapeHtml(tr("Schließen", "Close"))}">✕</button>
         </div>
         <strong class="coach-title">${escapeHtml(recipe.guided.actTitle(ex, stepState))}</strong>
@@ -1912,7 +1982,7 @@ function renderGuidedStageCoach(ex, recipe) {
     coach.innerHTML = `
       <div class="coach-box is-guided is-done">
         <div class="coach-head">
-          <span class="coach-badge is-sage">${escapeHtml(tr("GENAU SO GEHT’S!", "THAT’S HOW IT WORKS!"))}</span>
+          <span class="coach-badge is-sage">${escapeHtml(recipe.isFirstStep ? tr("PROBERUNDE", "PRACTICE RUN") : tr("GENAU SO GEHT’S!", "THAT’S HOW IT WORKS!"))}</span>
           <button type="button" class="coach-close-btn" data-coach-action="close" aria-label="${escapeHtml(tr("Schließen", "Close"))}">✕</button>
         </div>
         <strong class="coach-title">${escapeHtml(recipe.guided.doneTitle(lbl, ex))}</strong>
@@ -3037,7 +3107,7 @@ function onExerciseSolvedForScaffold(ex, isCorrect) {
 
 function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
   if (_exTutorial.active) {
-    const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exTutorial.groupId) : null;
+    const recipe = getTutorialRecipeFor(_exTutorial.groupId, _exTutorial.demoEx || ex);
     if (!recipe) return;
     if (_exTutorial.phase === "guided-lupe") {
       renderRhythmLupeCoach(_exTutorial.demoEx || ex, recipe);
@@ -3051,8 +3121,14 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
     hideStageTutorialCoach();
     return;
   }
-  const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exScaffold.groupId) : null;
+  const recipe = getTutorialRecipeFor(_exScaffold.groupId, ex);
   if (!recipe?.scaffold) {
+    hideStageTutorialCoach();
+    return;
+  }
+
+  // Auf den ersten Stufen sagt die Bühne nach der Lösung schon alles
+  if (recipe.isFirstStep && _exScaffold.solvedEx === ex && !_exScaffold.graduated) {
     hideStageTutorialCoach();
     return;
   }
@@ -3068,10 +3144,10 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
 
   // Kurze Abschluss-Mitteilung nach den 2 Stützräder-Aufgaben (abwechslungsreich rotiert)
   if (_exScaffold.graduated) {
-    const gradText = _exScaffold.graduatedText || pickNextGraduatedScaffoldText();
+    const gradText = recipe.isFirstStep ? tr("Ab jetzt ohne Hinweise. Viel Spaß!", "No more hints from here. Have fun!") : _exScaffold.graduatedText || pickNextGraduatedScaffoldText();
     coach.innerHTML = `
       <div class="scaffold-bar is-graduated">
-        <span class="coach-badge is-sage">${escapeHtml(tr("STÜTZRÄDER AB!", "TRAINING WHEELS OFF!"))}</span>
+        <span class="coach-badge is-sage">${escapeHtml(recipe.isFirstStep ? tr("GESCHAFFT", "WELL DONE") : tr("STÜTZRÄDER AB!", "TRAINING WHEELS OFF!"))}</span>
         <span class="scaffold-text">${escapeHtml(gradText)}</span>
         <button type="button" class="coach-close-btn is-mini" data-scaffold-action="dismiss" aria-label="${escapeHtml(tr("Hinweis schließen", "Dismiss note"))}">✕</button>
       </div>
@@ -3097,16 +3173,21 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
       </div>
     `;
   } else {
+    const compare = recipe.scaffold.compare?.(ex);
     const showCompareClean = Boolean(recipe.scaffold.compareCleanAction && isFirstTask && ex.type === "intonation");
     coach.innerHTML = `
       <div class="scaffold-bar">
         <div class="scaffold-row">
-          <span class="coach-badge ${isFirstTask ? "is-sage" : "is-lilac"}">${escapeHtml(tf("Stützräder {n}/{tot}", "Training wheels {n}/{tot}", { n: taskNum, tot: _exScaffold.total }))}</span>
+          <span class="coach-badge ${isFirstTask ? "is-sage" : "is-lilac"}">${escapeHtml(recipe.isFirstStep
+            ? tf("Zum Einstieg {n}/{tot}", "First tasks {n}/{tot}", { n: taskNum, tot: _exScaffold.total })
+            : tf("Stützräder {n}/{tot}", "Training wheels {n}/{tot}", { n: taskNum, tot: _exScaffold.total }))}</span>
           <span class="scaffold-text">${escapeHtml(recipe.scaffold.anchorText(ex))}</span>
           <div class="scaffold-btns">
             ${showCompareClean ? `<button type="button" class="scaffold-chip-btn is-sage" data-scaffold-action="compare-clean">${escapeHtml(tr("Sauber", "In tune"))}</button>` : ""}
-            <button type="button" class="scaffold-chip-btn is-peach" data-scaffold-action="tip" aria-expanded="${String(_exScaffold.tipOpen)}">${escapeHtml(tr("Tipp", "Tip"))}</button>
-            <button type="button" class="coach-close-btn is-mini" data-scaffold-action="dismiss" aria-label="${escapeHtml(tr("Stützräder ausblenden", "Hide training wheels"))}">✕</button>
+            ${compare
+              ? compare.map(({ label }, i) => `<button type="button" class="scaffold-chip-btn is-sage" data-scaffold-compare="${i}" aria-label="${escapeHtml(tf("{name} anhören", "Hear {name}", { name: label }))}">▶ ${escapeHtml(label)}</button>`).join("")
+              : `<button type="button" class="scaffold-chip-btn is-peach" data-scaffold-action="tip" aria-expanded="${String(_exScaffold.tipOpen)}">${escapeHtml(tr("Tipp", "Tip"))}</button>`}
+            <button type="button" class="coach-close-btn is-mini" data-scaffold-action="dismiss" aria-label="${escapeHtml(recipe.isFirstStep ? tr("Hinweis schließen", "Dismiss note") : tr("Stützräder ausblenden", "Hide training wheels"))}">✕</button>
           </div>
         </div>
         ${_exScaffold.tipOpen ? `<div class="scaffold-tip-line">${escapeHtml(recipe.scaffold.tipText(ex))}</div>` : ""}
@@ -3121,6 +3202,12 @@ function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
         playIntonationCueForExercise(ex, 0, { targetDelaySec: 0.3, targetDurSec: 1.4 });
       }
     });
+    coach.querySelectorAll("[data-scaffold-compare]").forEach(btn => btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      prepareAudioNonBlocking();
+      stopPlayback({ preserveStage: true });
+      playFirstStepSound(compare[btn.dataset.scaffoldCompare].play, () => state.currentExercise === ex && !isCurrentExerciseSolved(ex));
+    }));
     coach.querySelector("[data-scaffold-action='tip']")?.addEventListener("click", (e) => {
       e.stopPropagation();
       _exScaffold.tipOpen = !_exScaffold.tipOpen;

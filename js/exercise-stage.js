@@ -1006,14 +1006,14 @@ function resetCentralStage() {
   if (isNotationMode(mode)) {
     const clefName = getLocalizedNotationClefName(ex?.targetItem?.clefId || ex?.baseClefId || "treble");
     document.getElementById("stageSubtext").textContent = tr("NOTENLESEN", "SIGHT-READING");
-    document.getElementById("stageMainText").textContent = clefName;
-    document.getElementById("stageFunctionText").textContent = state.exam?.active
+    document.getElementById("stageMainText").textContent = getFirstStepText(ex, "question") ?? clefName;
+    document.getElementById("stageFunctionText").textContent = getFirstStepText(ex, "hint") ?? (state.exam?.active
       ? (ex?.isChordReading
           ? tr("Lies den Akkord im System und wähle unten das passende Symbol.", "Read the chord on the staff and pick its symbol below.")
           : tr("Lies die Note im System und wähle die Taste unten.", "Read the note on the staff and tap the key below."))
       : (ex?.isChordReading
           ? tr("Lies den ersten Akkord links und wähle das Symbol unten — oder „Überspringen“.", "Read the leftmost chord and pick its symbol below — or tap “Skip”.")
-          : tr("Lies die erste Note links — oder tippe „Überspringen“.", "Read the leftmost note — or tap “Skip”."));
+          : tr("Lies die erste Note links — oder tippe „Überspringen“.", "Read the leftmost note — or tap “Skip”.")));
     renderStageStreakUI();
     return;
   }
@@ -1109,6 +1109,8 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
     const singPrompt = getSingAlongShortPrompt(type);
     if (singPrompt) return singPrompt;
   }
+  const firstStepPrompt = getFirstStepText(ex, "prompt");
+  if (firstStepPrompt) return firstStepPrompt;
   if (type === "cadence") {
     return name
       ? tf("{name}, welche Stufe schwingt noch nach? Tippe sie unten an.", "{name}, which chord degree lingers? Tap it below.", { name })

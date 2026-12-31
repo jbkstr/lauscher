@@ -55,8 +55,8 @@ const WELCOME_ART = (() => {
   const drawings = {
     step: `<path d="M26 42.5q22 1.2 44-.3" class="art-faint"/><path d="M39 23q8-10 17-6.5" stroke-dasharray="1 5"/>${note(37, 32)}${note(58, 26)}`,
     leap: `<path d="M8 42.5q40 1.5 80-.3" class="art-faint"/><path d="M18 27Q38-3 74 9.5" stroke-dasharray="1 5"/>${note(16, 35)}${note(82, 14)}`,
-    major: `<circle class="art-main" cx="48" cy="24" r="10.5"/><path d="M48 8.5V4M48 44v-4.5M32.5 24H28M68 24h-4.5M37 13l-3.2-3.2M62.2 38.2 59 35M37 35l-3.2 3.2M62.2 9.8 59 13"/>`,
-    minor: `<path class="art-main" d="M51 6a18 18 0 1 0 12 29A16 16 0 0 1 51 6z"/>`,
+    major: TONE_ART.maj,
+    minor: TONE_ART.min,
     open: `${slope}${note(32, 12, "art-accent")}<path class="art-faint" d="M42.5 12.5q12 3.5 18 17" stroke-dasharray="1 5"/>`,
     home: `${slope}${note(63, 37, "art-accent")}`,
     scale: contour("scale"),

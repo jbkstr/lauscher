@@ -745,7 +745,7 @@ module.exports = (t) => {
 
     let mech = mechanicFor(start("solfege", 1));
     await expectSaid("Solfège falsch", mech.wrong, /^Noch nicht ganz\. .+ ist es nicht\./);
-    await expectSaid("Solfège richtig", mech.correct, /^Richtig! .+\. \S+\.$/);
+    await expectSaid("Solfège richtig", mech.correct, /^Richtig! (Do|Re|Mi|Fa)\.$/);
 
     mech = mechanicFor(start("notation-treble", 1));
     await expectSaid("Notenlesen falsch", mech.wrong, /^Noch nicht ganz\. .+ ist es nicht\./);

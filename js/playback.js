@@ -239,9 +239,10 @@ function handleDefaultCorrectAnswer(ex, selectedKey, btnElement, { isListenOnly,
     triggerCelebrationFeedback(btnElement, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
   }
   document.getElementById("stageSubtext").textContent = getPersonalizedCorrectStageSubtext(tr("RICHTIG!", "CORRECT!"));
-  document.getElementById("stageMainText").textContent = ex.targetItem.roman || ex.targetItem.symbol;
+  const firstStepSolved = getFirstStepText(ex, "solved");
+  document.getElementById("stageMainText").textContent = firstStepSolved ? ex.targetItem.short : ex.targetItem.roman || ex.targetItem.symbol;
   const successEcho = prepareSuccessEcho(ex, isListenOnly ? 0 : streakRes.count);
-  document.getElementById("stageFunctionText").textContent = formatCorrectStageRevealText(ex, successEcho);
+  document.getElementById("stageFunctionText").textContent = firstStepSolved ?? formatCorrectStageRevealText(ex, successEcho);
   const showedIntervalVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "reveal" }))
     || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "reveal" }));
   if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
@@ -3341,9 +3342,11 @@ function playSolfegeSequence(ctx) {
 
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tf("KONTEXT-KADENZ ({n}/4)", "CONTEXT CADENCE ({n}/4)", { n: index + 1 });
-      document.getElementById("stageMainText").textContent = bar.symbol;
-      document.getElementById("stageFunctionText").textContent = bar.label;
+      document.getElementById("stageSubtext").textContent = isFirstStepExercise(ex)
+        ? tf("AKKORD {n} VON 4", "CHORD {n} OF 4", { n: index + 1 })
+        : tf("KONTEXT-KADENZ ({n}/4)", "CONTEXT CADENCE ({n}/4)", { n: index + 1 });
+      document.getElementById("stageMainText").textContent = getFirstStepText(ex, "before") ?? bar.symbol;
+      document.getElementById("stageFunctionText").textContent = getFirstStepText(ex, "beforeHint") ?? bar.label;
     }, chordDelayMs);
   });
 
@@ -3371,7 +3374,7 @@ function playSolfegeSequence(ctx) {
     updateStageMascot("question");
     document.getElementById("stageSubtext").textContent = tr("GESUCHTER TON", "TARGET NOTE");
     document.getElementById("stageMainText").textContent = "?";
-    document.getElementById("stageFunctionText").textContent = tr("Tippe die Tonstufe auf der Klaviatur an!", "Tap the scale degree on the keyboard!");
+    document.getElementById("stageFunctionText").textContent = getFirstStepText(ex, "prompt") ?? tr("Tippe die Tonstufe auf der Klaviatur an!", "Tap the scale degree on the keyboard!");
 
     if (keepPromptLooping() && !state.solfegeAnswered) {
       scheduleSolfegeTargetLoopTick(ex, currentId, SOLFEGE_LOOP_INTERVAL_MS);
@@ -3577,11 +3580,11 @@ function playChordArpeggioSequence(ctx) {
         }
         setCentralStageMode("stage-target");
         updateStageMascot("question");
-        document.getElementById("stageSubtext").textContent = isTempoBpmDisplayEnabled()
+        document.getElementById("stageSubtext").textContent = isFirstStepExercise(ex) ? tr("HÖR ZU", "LISTEN") : isTempoBpmDisplayEnabled()
           ? tf("ARPEGGIO {dir} • {bpm} BPM", "ARPEGGIO {dir} • {bpm} BPM", { dir: dirArrow, bpm: state.activeBpm })
           : tf("ARPEGGIO {dir}", "ARPEGGIO {dir}", { dir: dirArrow });
         document.getElementById("stageMainText").textContent = "?";
-        document.getElementById("stageFunctionText").textContent = tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?");
+        document.getElementById("stageFunctionText").textContent = getFirstStepText(ex, "prompt") ?? tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?");
       }, delay);
     });
 
@@ -3677,7 +3680,7 @@ function playHarmonicBarsSequence(ctx) {
         } else if (index === ex.targetIndex) {
           setCentralStageMode("stage-target");
           updateStageMascot("question");
-          document.getElementById("stageSubtext").textContent = tf("TAKT {n} • GESUCHT", "BAR {n} • TARGET", { n: index + 1 });
+          document.getElementById("stageSubtext").textContent = isFirstStepExercise(ex) ? tr("HÖR ZU", "LISTEN") : tf("TAKT {n} • GESUCHT", "BAR {n} • TARGET", { n: index + 1 });
           document.getElementById("stageMainText").textContent = "?";
           document.getElementById("stageFunctionText").textContent = ex.type === "cadence"
             ? tr("Welche Stufe erklingt jetzt?", "Which chord degree plays now?")
@@ -3686,7 +3689,7 @@ function playHarmonicBarsSequence(ctx) {
                 : ex.type === "chord-type-inversion"
                 ? tr("Welcher Akkord – und welcher Ton im Bass?", "Which chord – and which tone in the bass?")
                 : (isChordQualityMode(ex.type)
-                    ? tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?")
+                    ? getFirstStepText(ex, "prompt") ?? tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?")
                     : ((typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
                         ? getIntervalPlainPromptText(ex.type)
                         : tr("Welches Intervall erklingt jetzt?", "Which interval plays now?"))));

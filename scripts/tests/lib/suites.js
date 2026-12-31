@@ -231,7 +231,7 @@ const SUITES = {
   },
   "tutorial": {
     title: "Vormach-Tutorials & Demo-System",
-    files: ["js/tutorial.js", "js/tutorial-recipes.js", "js/interval-lesson.js"]
+    files: ["js/tutorial.js", "js/tutorial-recipes.js", "js/first-steps.js", "js/interval-lesson.js"]
   },
   "exercise-ui": {
     title: "Übungs-UI, Transportleiste & Pillen-Fenster",

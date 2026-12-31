@@ -25,6 +25,7 @@ paths:
   - "js/why-sound.js"
   - "js/tutorial.js"
   - "js/tutorial-recipes.js"
+  - "js/first-steps.js"
   - "js/interval-help.js"
   - "js/midi-play.js"
   - "js/jazz-harmony.js"
@@ -111,5 +112,6 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 ## Tutorials (js/tutorial.js, js/tutorial-recipes.js)
 
 - Interaktive Vormach-Tutorials pro Übungsmechanik (`#exerciseTutorialBackdrop`, `openExerciseTutorialIntro`). Ein offenes Tutorial (`inset: -4px`) erhöht `scrollHeight` um 4 px – vor Layout-Messungen schließen. Gesehene Gruppen stehen in `profile.seenTutorials` (Grenze `SEEN_TUTORIALS_MAX`, muss über der Zahl der Gruppen liegen). Wer Karte (`#exerciseTutorialCard`) oder Kasten (`#stageTutorialCoach`) neu zeichnet oder schließt, umschließt das mit `const restoreFocus = rememberTutorialFocus()` … `restoreFocus()`, sonst geht der Tastaturfokus verloren.
+- **Erste Übungen in Alltagsworten** (js/first-steps.js, `FIRST_STEP_LEVELS`): die Einstiegsstufen, zu denen Einführung und Startseite führen (Dur oder Moll, Solfège, Violin- und Bassschlüssel, Tabs). Dort zeigen Aufgabe, Bühne und Kacheln keine unerklärten Fachwörter (`getFirstStepText(ex, "prompt") ?? gewohnter Text`), und die Einführung besteht aus einer Karte mit anhörbaren Zeichnungen (`FIRST_STEP_RECIPES` in js/tutorial-recipes.js, `applyFirstStepRecipe`). Danach folgt höchstens eine kurze Proberunde und zwei Aufgaben „Zum Einstieg“. Zeichnungen sachlich halten, kein Lauschebär in der Karte. In Prüfungen, mit Vorzeichen und ab der nächsten Stufe gilt der gewohnte Wortlaut. Neue Einstiegsübung: Stufe, Texte und Rezept zusammen ergänzen.
 - **Stell dir die Quinte vor** (js/inner-hearing.js, Fenster `#innerHearingBackdrop`, Einstieg als Karte mit `onOpen` auf der Seite „Intervalle“, Schalter `INNER_HEARING_ENABLED`): kein Übungsmodus, ohne Mikrofon und Wertung, alles flüchtig in `state.innerHearing`. Nur der Ausgangston erklingt, die Pause endet erst mit „Jetzt vergleichen“, dann folgt genau ein Ton und „War das die Quinte?“. Ausgangston und Vergleichston haben gleiche Dauer und gleichen Anschlag. Vor der Antwort dürfen Text, Ansage und Tasten den Ton nicht verraten. Je Runde zwei bis vier Quinten, sonst abwechselnd ein tieferer und ein höherer Ton (erst große Terz und Oktave, dann Quarte und kleine Sexte). Kein Ergebnis und keine Aussage über innere Hörfähigkeit anzeigen.
 - **Hörlektion der Intervalle** (js/interval-lesson.js, Phase `"lesson"` in der Einführungskarte): ersetzt bei `interval-melodic` mit genau Prime, großer Terz, Quinte und Oktave (`isIntervalLessonExercise`) die Hör-Brille und die geführte Probe, auch im Lernpfad. Drei Schritte, sechs verdeckte Aufgaben (Ausgangston wie in der Übung, am Anfang nur C), danach wie bisher zwei Aufgaben mit Tipps. Fasst `state.currentExercise` nie an, deshalb zählt nichts mit. Ausschalten per `INTERVAL_LESSON_ENABLED`. Layout: `browser-check.py --screen interval-lesson`.

@@ -525,4 +525,65 @@ module.exports = (t) => {
     assert.ok(sb.getSeenTutorialSet().has("neu"));
     assert.ok(sb.loadUserProfile().seenTutorials.includes("neu"));
   });
+
+  const FIRST_STEPS = [["chord-arp-up", 6], ["chord-arp-down", 6], ["interval-chords", 6], ["solfege", 1], ["notation-treble", 1], ["notation-bass", 1], ["tab-read", 1]];
+  const makeExercise = (mode, level) => {
+    sb.applyFullExerciseConfigToState({ mode, level });
+    sb.generateExercise();
+    return appState.currentExercise;
+  };
+
+  runTest("Erste Übungen: eine Karte in Alltagsworten, ab der nächsten Stufe wie gewohnt", () => {
+    assert.deepEqual(Object.entries(getLex("FIRST_STEP_LEVELS")).sort(), [...FIRST_STEPS].sort());
+    for (const [mode, level] of FIRST_STEPS) {
+      const ex = makeExercise(mode, level);
+      assert.ok(sb.isFirstStepExercise(ex), `${mode} ${level}: gilt nicht als erste Übung`);
+      const recipe = sb.getTutorialRecipeFor(sb.getTutorialGroupId(ex), ex);
+      assert.equal(recipe.isFirstStep, true, `${mode}: Einführung in Alltagsworten fehlt`);
+      const options = recipe.lens.options(ex);
+      assert.ok(options.length >= 2 && options.every(o => o.art.includes("<svg") && o.title && typeof o.play === "function"), `${mode}: Klänge mit Zeichnung fehlen`);
+      const texts = [recipe.lens.title(ex), recipe.lens.text(ex), recipe.lens.note(ex), ...options.map(o => `${o.title} ${o.sub || ""}`),
+        recipe.scaffold.anchorText(ex), recipe.scaffold.tipText?.(ex), sb.getFirstStepText(ex, "prompt"), sb.getFirstStepText(ex, "title")].filter(Boolean).join(" ");
+      assert.doesNotMatch(texts, /Dreiklang|Arpeggio|Kadenz|Tonika|Tonart|Intervall|Terz|Stammton|Stufe \d|undefined|null/, `${mode}: unerklärtes Fachwort`);
+    }
+    for (const [mode, level] of [["chord-arp-up", 1], ["solfege", 2], ["notation-treble", 2], ["tab-read", 2]]) {
+      const ex = makeExercise(mode, level);
+      assert.equal(sb.isFirstStepExercise(ex), false, `${mode} ${level}: darf nicht als erste Übung gelten`);
+      assert.equal(sb.getFirstStepText(ex, "prompt"), null);
+      assert.ok(!sb.getTutorialRecipeFor(sb.getTutorialGroupId(ex), ex).isFirstStep);
+    }
+  });
+
+  runTest("Erste Übungen: Prüfungen behalten den gewohnten Wortlaut", () => {
+    const ex = makeExercise("chord-arp-up", 6);
+    const prev = appState.exam;
+    appState.exam = { ...prev, active: true };
+    try {
+      assert.equal(sb.isFirstStepExercise(ex), false);
+    } finally {
+      appState.exam = prev;
+    }
+  });
+
+  runTest("Erste Übungen: Solfège stellt nur Töne vor, die auf Stufe 1 auch vorkommen, und der Tipp passt zum Ton", () => {
+    const tips = new Map();
+    let ex;
+    for (let i = 0; i < 80; i++) {
+      ex = makeExercise("solfege", 1);
+      const recipe = sb.getTutorialRecipeFor("solfege", ex);
+      tips.set(ex.targetItem.syllable, recipe.scaffold.tipText(ex));
+    }
+    const shown = sb.getTutorialRecipeFor("solfege", ex).lens.options(ex).map(o => o.id);
+    assert.deepEqual([...tips.keys()].filter(s => !shown.includes(s)), []);
+    assert.equal(new Set(tips.values()).size, tips.size, "jeder Ton braucht seinen eigenen Tipp");
+  });
+
+  runTest("Erste Übungen: Notentipp zählt von unten und nennt die richtige Richtung", () => {
+    const recipeFor = ex => sb.getTutorialRecipeFor(sb.getTutorialGroupId(ex), ex);
+    const ex = makeExercise("notation-treble", 1);
+    const tip = staffStep => recipeFor(ex).scaffold.tipText({ ...ex, targetItem: { ...ex.targetItem, clefId: "treble", staffStep } });
+    assert.equal(tip(3), "Die 2. Linie von unten ist G. Zähle von dort nach oben.");
+    assert.equal(tip(-1), "Die 1. Linie von unten ist E. Zähle von dort nach unten.");
+    assert.equal(tip(2), "Genau diese Linie zeigt dir der Schlüssel an.");
+  });
 };

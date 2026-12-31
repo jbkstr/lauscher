@@ -129,6 +129,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/inner-hearing.js": "i18n/phrases-exercises.js",
     "js/interval-lesson.js": "i18n/phrases-exercises.js",
     "js/tutorial-recipes.js": "i18n/phrases-exercises.js",
+    "js/first-steps.js": "i18n/phrases-exercises.js",
     "js/interval-help.js": "i18n/phrases-exercises.js",
     "js/tempo-display.js": "i18n/phrases-exercises.js",
     "js/mascot-fx.js": "i18n/phrases-exercises.js",

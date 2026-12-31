@@ -722,6 +722,25 @@
     intervalLesson("task-four", 2, { phase: "task", index: 2, target: "P5", canAnswer: true, isNewRoot: true });
     intervalLesson("missed", 1, { phase: "answered", index: 1, target: "M3", answer: "P5" });
     intervalLesson("done", 2, { phase: "answered", index: 3, target: "P8", answer: "P8" });
+    // Einführungskarte der ersten Übungen (js/first-steps.js), ohne Klang gestellt
+    for (const [mode, level] of [["chord-arp-up", 6], ["solfege", 1], ["notation-treble", 1], ["notation-bass", 1], ["tab-read", 1]]) {
+      screens.push({ id: `first-step:${mode}`, group: "modals",
+        async open() {
+          this._prev = { ...B.state.settings };
+          await w.ensureLazyModulesLoaded(["tutorial-recipes"]);
+          w.applyFullExerciseConfigToState({ mode, level });
+          w.switchView("exercise");
+          w.generateExercise();
+          const ex = B.state.currentExercise;
+          w.openExerciseTutorialLens(ex, w.getTutorialGroupId(ex), 0, { autoOffered: true });
+          return modalRoots(d, "exerciseTutorialCard");
+        },
+        cleanup() {
+          w.stopExerciseTutorial();
+          Object.assign(B.state.settings, this._prev);
+          w.switchView("home");
+        } });
+    }
     const listeningAid = (id, aid) => modal(`listening-aid:${id}`, "modals", "listeningAidBackdrop", () => {
       B.state.listeningAid = { ex: null, spot: null, baseMidi: 60, rootMidi: 60, kind: "majorMinor", index: 0, target: "min", answer: null, sound: null, status: "", ...aid };
       w.renderListeningAid(B.state.listeningAid);
