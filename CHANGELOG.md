@@ -23,7 +23,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - Opening or reloading the web app offline while a new version was waiting could leave the page empty.
-- Offline from the first visit: sounds, your language and the fonts are now saved the first time you open Lauscher in the browser. Previously they could be missing if you went offline before opening it a second time.
+- Offline from the first visit: sounds, your language and the fonts are now saved the first time you open Lauscher in the browser. Previously they could be missing if you went offline before opening it a second time. On iPhone and iPad, every instrument is saved, not just the ones you have already used.
 - Firefox on Windows: the installation guide now shows how to add Lauscher to the taskbar right from Firefox, instead of sending you to Chrome or Edge.
 - Safari: reloading Lauscher during the very first visit could stop it from finding new versions and from saving files for offline use. That no longer happens.
 
