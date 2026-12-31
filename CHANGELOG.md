@@ -13,6 +13,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.
 
 **Improved**
+- Exercises at high zoom keep the feedback and answer controls accessible in a single column above the playback bar.
 - Combined exams on phones: the status bar is shorter, so the notes no longer slide under the stage on very small screens.
 - “Discover Lauscher” now uses a compass icon and matches the other buttons in About.
 - “Tricky right now” starts with the direct comparison: in the listening exercises where you can choose your answers, the first four tasks offer only the two sounds you mixed up. The other four bring back every answer of the level, with your pair still coming up more often. The first part doesn’t count toward “Mastered”.

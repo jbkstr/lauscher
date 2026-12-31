@@ -3832,10 +3832,6 @@ html.is-pinch-zoomed .view-container {
     margin-bottom: 0.18rem;
   }
 
-  #viewExercise.fit-3.fit-4 > .stage-wrapper {
-    display: none;
-  }
-
   #viewExercise.fit-3.fit-4 > #exerciseModuleCard {
     padding: 0.24rem 0.38rem;
     margin-bottom: 0.18rem;

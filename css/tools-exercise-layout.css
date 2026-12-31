@@ -2451,12 +2451,6 @@
   }
 }
 
-/* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */
-#viewExercise.fit-overflow {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
 /* Stufen-Symbole mit Richtungspfeil (melodische Intervalle): Pfeil mittig über bzw. unter dem Wort */
 /* ==========================================
    MELODIE IM NOTENSYSTEM

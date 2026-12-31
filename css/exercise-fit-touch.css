@@ -4769,6 +4769,63 @@ input[type="range"].metro-mix-slider {
 }
 
 
+/* Bei starkem Zoom bleibt das Pult außerhalb des scrollbaren Inhalts. Die
+   Bühne wächst mit der Rückmeldung, auch wenn das Fenster flacher ist als sie. */
+:root .app-shell .views-stage:has(> #viewExercise.fit-overflow:not(.hidden)) {
+  margin-block: -2px var(--bottom-bar-h);
+  padding-top: 2px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 4px;
+}
+#viewExercise.fit-overflow:not(.hidden) {
+  margin-bottom: 0;
+  display: flex;
+  flex: none;
+  height: auto;
+  overflow: visible;
+  gap: 0.4rem;
+  justify-content: flex-start;
+}
+#viewExercise.fit-overflow > :is(#exerciseModuleCard, .bottom-dock, .stage-wrapper) {
+  flex: none;
+  height: auto;
+  max-height: none;
+  min-width: 0;
+}
+#viewExercise.fit-overflow > .stage-wrapper {
+  display: flex;
+  container-type: normal;
+}
+#viewExercise.fit-overflow > .stage-wrapper > #centralStageCard {
+  height: auto;
+  max-height: none;
+  min-height: 5rem;
+}
+#viewExercise.fit-overflow #stageMascotWrap {
+  display: none;
+}
+#viewExercise.fit-overflow .sing-trace-canvas {
+  height: 6rem;
+}
+#viewExercise.fit-overflow #inputPromptText {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#viewExercise.fit-overflow #exerciseModuleCard .module-inline-controls {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+/* Ältere Browser ohne :has() brauchen die Reserve direkt in der Ansicht. */
+@supports not selector(:has(*)) {
+  #viewExercise.fit-overflow:not(.hidden) {
+    margin-bottom: var(--bottom-bar-h);
+    flex: 1;
+    overflow: hidden auto;
+  }
+}
+
 /* Echte Bedienflächen für Slider und kompakte Übungsleisten: in den flachen
    Fit-Stufen können überstehende Pseudoelemente durch Nachbarzeilen verdeckt sein. */
 @media (pointer: coarse) {

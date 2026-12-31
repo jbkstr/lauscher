@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-2268b3b7614b";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-ac816744139d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -195,14 +195,14 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=829d1bb68879",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=3b968b1f4e10",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=8e904a2dcee9",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=048bbcff5ff3",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=bed865740e9c",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=e059f0c037bd",
-  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=d83d1e6bc625",
+  "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=a818d3e93cbb",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=d2655c0c0a44",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=974dc8c13069",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=d9e5787afe22",
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=0d469413d474",
@@ -254,7 +254,7 @@ const PRECACHE_KEYS = {
   "./js/first-steps.js": "./js/first-steps.js?h=b8883c74a30a",
   "./js/exercises.js": "./js/exercises.js?h=ac812887b4a2",
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
-  "./js/exercise-stage.js": "./js/exercise-stage.js?h=bb8f6b0f0189",
+  "./js/exercise-stage.js": "./js/exercise-stage.js?h=257fe2538295",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=6687fea24a83",
   "./js/playback.js": "./js/playback.js?h=afd23778257f",
   "./js/musical-moments.js": "./js/musical-moments.js?h=6d5f32d63506",
