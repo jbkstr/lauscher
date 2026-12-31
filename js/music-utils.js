@@ -10,7 +10,7 @@ const GERMAN_SHARP_NAMES = Object.freeze(["C", "Cis", "D", "Dis", "E", "F", "Fis
 const GERMAN_FLAT_NAMES  = Object.freeze(["C", "Des", "D", "Es",  "E", "F", "Ges", "G", "As",  "A", "B", "H"]);
 const INTL_SHARP_NAMES   = Object.freeze(["C", "C#",  "D", "D#",  "E", "F", "F#",  "G", "G#",  "A", "A#", "B"]);
 const INTL_FLAT_NAMES    = Object.freeze(["C", "Db",  "D", "Eb",  "E", "F", "Gb",  "G", "Ab",  "A", "Bb", "B"]);
-const UNICODE_GERMAN_DISPLAY_NAMES = Object.freeze(["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B", "H"]);
+const UNICODE_GERMAN_DISPLAY_NAMES = Object.freeze(["C", "Cis", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"]);
 const UNICODE_INTL_DISPLAY_NAMES   = Object.freeze(["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]);
 const GERMAN_WHITE_LABELS = Object.freeze({ 0: "C", 2: "D", 4: "E", 5: "F", 7: "G", 9: "A", 11: "H" });
 const INTL_WHITE_LABELS   = Object.freeze({ 0: "C", 2: "D", 4: "E", 5: "F", 7: "G", 9: "A", 11: "B" });
@@ -83,7 +83,7 @@ function formatPitchClassDisplay(pc, options = null) {
   const style = options?.style || "unicode";
   const preferFlat = Boolean(options?.preferFlat);
   if (style === "unicode") {
-    return (german ? UNICODE_GERMAN_DISPLAY_NAMES : UNICODE_INTL_DISPLAY_NAMES)[idx];
+    return german ? localizeGermanNoteName(UNICODE_GERMAN_DISPLAY_NAMES[idx]) : UNICODE_INTL_DISPLAY_NAMES[idx];
   }
   const table = german
     ? (preferFlat ? GERMAN_FLAT_NAMES : GERMAN_SHARP_NAMES)

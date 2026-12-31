@@ -2056,7 +2056,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-char",
       title: tr("2. Charakterton &amp; Klangfarbe", "2. Characteristic Note &amp; Color"),
       plainTitle: getLocalizedMixModeLabel("modes-char"),
-      desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (♯4, ♭7, ♮6, ♭2, ♭5 oder ♯7)", "Recognize each mode immediately by its color tone (♯4, ♭7, ♮6, ♭2, ♭5, or ♯7)"),
+      desc: tr("Erkenne den Modus direkt an seinem Charakterton (♯4, ♭7, ♮6, ♭2, ♭5 oder ♮7)", "Recognize each mode immediately by its color tone (♯4, ♭7, ♮6, ♭2, ♭5, or ♮7)"),
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
@@ -2081,7 +2081,7 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       id: "modes-cadence",
       title: tr("3. Modale Kadenzen &amp; Akkordpendel", "3. Modal Cadences &amp; Chord Loops"),
       plainTitle: getLocalizedMixModeLabel("modes-cadence"),
-      desc: tr("Akkordpendel: Zwei oder drei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: two or three chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
+      desc: tr("Akkordpendel: Kurze Akkordfolgen machen die Farbe eines Modus hörbar (z. B. i–IV, I–♭VII, I–II oder i–♭II).", "Chord loops: short chord progressions reveal the color of a mode (e.g. i–IV, I–♭VII, I–II or i–♭II)."),
       meta: tf("{n} Stufen", "{n} Levels", { n: 2 }),
       isBeginner: false,
       cardsHtml: `

@@ -224,7 +224,7 @@ function buildTutorialPulseSvg(activeKind = "overview") {
   const steadyHi = activeKind === "steady";
   const doubleHi = activeKind === "double";
   const lblAccent = escapeHtml(tr("Eins (betont)", "Beat 1 (accent)"));
-  const lblSteady = escapeHtml(tr("1 Schlag pro Puls", "1 hit per beat"));
+  const lblSteady = escapeHtml(tr("1 Ton pro Schlag", "1 hit per beat"));
   const lblDouble = escapeHtml(tr("2 schnelle Schläge", "2 quick hits"));
 
   if (steadyHi || doubleHi) {
@@ -856,7 +856,7 @@ const TUTORIAL_RECIPES = {
             id: "steady",
             tone: "sage",
             title: tr("Ruhige Schritte", "Steady steps"),
-            sub: tr("1 Schlag pro Puls", "1 hit per beat"),
+            sub: tr("1 Ton pro Schlag", "1 hit per beat"),
             play: () => {
               if (!audioEngine?.isInitialized) return;
               const evs = [0, 1, 2, 3].map(b => [Math.round(b * beatMs), "clave", b === 0 ? 0.96 : 0.84]);
@@ -1855,7 +1855,7 @@ Object.assign(TUTORIAL_RECIPES, {
         "Notes always alternate: line → space → line. Tap both!"
       ),
       contrastDoneHint: () => tr(
-        "Genau so liest man Noten: Ein Schritt nach oben ist immer eine Taste nach rechts!",
+        "Genau so liest man Noten: Ein Schritt nach oben ist immer eine weiße Taste nach rechts!",
         "That’s how sight-reading works: one step up on the staff is one white key to the right!"
       ),
       contrastSvg: (activeId, ex) => buildTutorialStaffAnchorSvg(activeId || "overview", getNotationKeysDemoVariant(ex)),
@@ -2003,7 +2003,7 @@ Object.assign(TUTORIAL_RECIPES, {
       contrastSvg: (activeId) => buildTutorialNotationChordSvg(activeId || "overview"),
       contrastOptions: () => [
         { id: "major", tone: "peach", title: tr("C-Dur (ohne ♭)", "C Major (no ♭)"), sub: tr("C – E – G · hell", "C – E – G · bright"), play: () => { if (audioEngine?.isInitialized) audioEngine.playStep(["C4", "E4", "G4"], 1.15, null, "cadence"); } },
-        { id: "minor", tone: "lilac", title: tr("c-Moll (mit E♭)", "C Minor (with E♭)"), sub: tr("C – Es – G · weich", "C – E♭ – G · soft"), play: () => { if (audioEngine?.isInitialized) audioEngine.playStep(["C4", "Eb4", "G4"], 1.15, null, "cadence"); } }
+        { id: "minor", tone: "lilac", title: tr("c-Moll (mit Es)", "C Minor (with E♭)"), sub: tr("C – Es – G · weich", "C – E♭ – G · soft"), play: () => { if (audioEngine?.isInitialized) audioEngine.playStep(["C4", "Eb4", "G4"], 1.15, null, "cadence"); } }
       ],
       trickTitle: () => tr("Dein Lese-Trick", "Your reading trick"),
       tricks: () => [
@@ -2957,8 +2957,8 @@ Object.assign(TUTORIAL_RECIPES, {
       ideaSvg: (ex) => buildTutorialModesSvg("overview", getModesDemoVariant(ex)),
       contrastTitle: () => tr("Gleicher Grundton – 3 Welten!", "Same root — 3 moods!"),
       contrastHint: () => tr(
-        "Alle 3 Beispiele starten auf C – hör, wie ein einziger Farbton die ganze Stimmung dreht!",
-        "All 3 examples start on C — hear how one color tone transforms the whole mood!"
+        "Alle 3 Beispiele starten auf C – hör, wie wenige Töne die ganze Stimmung drehen!",
+        "All 3 examples start on C — hear how just a few notes transform the whole mood!"
       ),
       contrastDoneHint: () => tr(
         "Genau das ist die Magie der Modi: Erst hell/dunkel prüfen, dann den Charakterton spüren!",

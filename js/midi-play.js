@@ -619,7 +619,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
         document.getElementById("stageMainText").textContent = wrongAnswerText(formatMidiPlayNote(midi));
         document.getElementById("stageFunctionText").textContent = stepIdx === 0
           ? tf("Starte auf dem Grundton {root}!", "Start on the root note {root}!", { root: task.rootName })
-          : tr("Prüfe den Halbton-/Ganztonschritt und probiere diesen Ton nochmal.", "Check for a semitone or whole tone and try this note again.");
+          : tr("Prüfe den Abstand zum Ton davor und probiere diesen Ton nochmal.", "Check the distance from the note before and try this note again.");
       }
       announceStageFeedback();
     }

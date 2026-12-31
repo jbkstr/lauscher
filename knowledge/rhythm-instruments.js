@@ -69,8 +69,8 @@ registerData("RHYTHM_INSTRUMENTS_DATA", [
       "ar": "الثقل والضربة العميقة (~50–120 Hz)",
       sv: "Tyngd & tryck i magen (botten ~50–120 Hz)",
       el: "Βάρος και χτύπος στο στήθος (χαμηλή ζώνη ~50–120 Hz)",
-      fi: "Paino ja isku rinnassa (matala kaista  50–120 Hz)",
-      pt: "Peso e impacto no peito (grave  50–120 Hz)",
+      fi: "Paino ja isku rinnassa (matala kaista ~50–120 Hz)",
+      pt: "Peso e impacto no peito (grave ~50–120 Hz)",
       ja: "重さと、胸に響く衝撃（低域、約50〜120 Hz）",
       ko: "무게 중심과 압력 (저음 약 50–120 Hz)",
       hu: "Súlypont és nyomás (mély frekvencia, ~50–120 Hz)"

@@ -55,7 +55,7 @@ registerRenderers("keys", {
           <p><strong>Merkspruch Dur:</strong> <em>„Frische Brötchen Essen Asse Des Gesangs“</em> (F, B, Es, As, Des, Ges).<br><strong>Reihenfolge der ♭:</strong> <code>b – es – as – des – ges – ces</code>. Trick: Das <strong>vorletzte ♭</strong> verrät direkt den Dur-Grundton!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagoreisches Komma &amp; Enharmonik:</strong> 12 reine Naturquinten (3:2) sind minimal höher als 7 Oktaven (ca. 23,46 Cent – das <em>Pythagoreische Komma</em>). Erst unsere heutige <strong>gleichstufige Stimmung</strong> verteilt diesen Winz-Fehler auf alle 12 Halbtöne, sodass <code>Fis-Dur</code> (6♯) und <code>Ges-Dur</code> (6♭) exakt denselben Tasten- und Klangort treffen.</p>
+      <p class="k-tip"><strong>Pythagoreisches Komma &amp; Enharmonik:</strong> 12 reine Naturquinten (3:2) sind minimal höher als 7 Oktaven (ca. 23,46 Cent – das <em>Pythagoreische Komma</em>). Erst unsere heutige <strong>gleichstufige Stimmung</strong> verteilt diesen Winz-Fehler auf alle 12 Quinten, sodass <code>Fis-Dur</code> (6♯) und <code>Ges-Dur</code> (6♭) exakt denselben Tasten- und Klangort treffen.</p>
     </article>
 
     <div class="section-heading-row">
@@ -210,7 +210,7 @@ registerRenderers("keys", {
           <p><strong>Flat Key Order:</strong> <em>F, Bb, Eb, Ab, Db, Gb</em>.<br><strong>Flat Order:</strong> <code>Bb – Eb – Ab – Db – Gb – Cb</code> (“<em>Battle Ends And Down Goes Charles’s Father</em>”). Shortcut: the <strong>second-to-last flat</strong> names the Major tonic!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagorean Comma &amp; Enharmonics:</strong> Stacking 12 pure 3:2 fifths overshoots 7 octaves by ~23.5 cents (the <em>Pythagorean Comma</em>). Modern <strong>12-tone equal temperament</strong> distributes that sliver evenly across all 12 steps so <code>F# Major</code> (6♯) and <code>Gb Major</code> (6♭) meet seamlessly on the exact same piano keys.</p>
+      <p class="k-tip"><strong>Pythagorean Comma &amp; Enharmonics:</strong> Stacking 12 pure 3:2 fifths overshoots 7 octaves by ~23.5 cents (the <em>Pythagorean Comma</em>). Modern <strong>12-tone equal temperament</strong> distributes that sliver evenly across all 12 fifths so <code>F# Major</code> (6♯) and <code>Gb Major</code> (6♭) meet seamlessly on the exact same piano keys.</p>
     </article>
 
     <div class="section-heading-row">
@@ -365,7 +365,7 @@ registerRenderers("keys", {
           <p><strong>Volgorde van toonsoorten met mollen:</strong> <em>F, Bes, Es, As, Des, Ges</em>.<br><strong>Volgorde van de mollen:</strong> <code>Bes – Es – As – Des – Ges – Ces</code> (ezelsbruggetje: „<em>Beren Eten Appels Door Grote Citroenen</em>“). Vuistregel: de <strong>op één na laatste mol</strong> noemt de majeurtonica!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Komma van Pythagoras &amp; enharmoniek:</strong> Als je 12 reine 3:2-kwinten stapelt, kom je ~23,5 cent hoger uit dan 7 octaven (het <em>komma van Pythagoras</em>). De moderne <strong>12-toons gelijkzwevende stemming</strong> verdeelt dat kleine verschil gelijkmatig over alle 12 stappen, zodat <code>Fis-majeur</code> (6♯) en <code>Ges-majeur</code> (6♭) naadloos op exact dezelfde pianotoetsen samenkomen.</p>
+      <p class="k-tip"><strong>Komma van Pythagoras &amp; enharmoniek:</strong> Als je 12 reine 3:2-kwinten stapelt, kom je ~23,5 cent hoger uit dan 7 octaven (het <em>komma van Pythagoras</em>). De moderne <strong>12-toons gelijkzwevende stemming</strong> verdeelt dat kleine verschil gelijkmatig over alle 12 kwinten, zodat <code>Fis-majeur</code> (6♯) en <code>Ges-majeur</code> (6♭) naadloos op exact dezelfde pianotoetsen samenkomen.</p>
     </article>
 
     <div class="section-heading-row">
@@ -520,7 +520,7 @@ registerRenderers("keys", {
           <p><strong>Rækkefølge på b-tonearter:</strong> <em>F, B, Es, As, Des, Ges</em>.<br><strong>Rækkefølge på b-ene:</strong> <code>B – Es – As – Des – Ges – Ces</code> (huskeregel: »<em>Kun En Abe Danser Gerne Cha-cha</em>«). Tommelfingerregel: den <strong>næst sidste b-en</strong> giver dig durtonika!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskel jævnt over alle 12 trin, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme klavertangenter.</p>
+      <p class="k-tip"><strong>Pythagoræisk komma &amp; enharmonik:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent højere end 7 oktaver (det <em>pythagoræiske kommaet</em>). Moderne <strong>12-toners ligesvævende stemning</strong> fordeler denne lille forskel jævnt over alle 12 kvinter, så <code>fis-dur</code> (6♯) og <code>ges-dur</code> (6♭) mødes sømløst på præcis de samme klavertangenter.</p>
     </article>
 
     <div class="section-heading-row">
@@ -675,7 +675,7 @@ registerRenderers("keys", {
           <p><strong>Rekkefølge på b-tonearter:</strong> <em>F, B, Ess, Ass, Dess, Gess</em>.<br><strong>Rekkefølge på b-ene:</strong> <code>B – Ess – Ass – Dess – Gess – Cess</code> (huskeregel: «<em>Bare En Ape Danser Gjerne Cha-cha</em>»). Tommelfingerregel: den <strong>nest siste b-en</strong> gir deg durtonikaen!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pytagoreisk komma &amp; enharmonikk:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent høyere enn 7 oktaver (det <em>pytagoreiske kommaet</em>). Moderne <strong>12-toners likesvevende stemming</strong> fordeler denne lille forskjellen jevnt over alle 12 steg, så <code>Fiss-dur</code> (6♯) og <code>Gess-dur</code> (6♭) møtes sømløst på nøyaktig de samme pianotangentene.</p>
+      <p class="k-tip"><strong>Pytagoreisk komma &amp; enharmonikk:</strong> Stabler du 12 rene 3:2-kvinter, havner du ~23,5 cent høyere enn 7 oktaver (det <em>pytagoreiske kommaet</em>). Moderne <strong>12-toners likesvevende stemming</strong> fordeler denne lille forskjellen jevnt over alle 12 kvinter, så <code>Fiss-dur</code> (6♯) og <code>Gess-dur</code> (6♭) møtes sømløst på nøyaktig de samme pianotangentene.</p>
     </article>
 
     <div class="section-heading-row">
@@ -826,7 +826,7 @@ registerRenderers("keys", {
           <p><strong>Ordre des tonalités :</strong> <em>Fa, Si♭, Mi♭, La♭, Ré♭, Sol♭</em>.<br><strong>Ordre des bémols :</strong> <code>Si♭ – Mi♭ – La♭ – Ré♭ – Sol♭ – Do♭</code> (<em>Si Mi La Ré Sol Do Fa</em>). Astuce : l’<strong>avant-dernier bémol</strong> nomme la tonalité majeure !</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Comma pythagoricien &amp; Enharmonie :</strong> Empiler 12 quintes pures 3:2 dépasse 7 octaves d’environ 23,5 cents (le <em>comma pythagoricien</em>). Le <strong>tempérament égal moderne</strong> répartit ce micro-écart sur les 12 demi-tons si bien que <code>Fa♯ majeur</code> (6♯) et <code>Sol♭ majeur</code> (6♭) coïncident exactement sur les mêmes touches du piano.</p>
+      <p class="k-tip"><strong>Comma pythagoricien &amp; Enharmonie :</strong> Empiler 12 quintes pures 3:2 dépasse 7 octaves d’environ 23,5 cents (le <em>comma pythagoricien</em>). Le <strong>tempérament égal moderne</strong> répartit ce micro-écart sur les 12 quintes si bien que <code>Fa♯ majeur</code> (6♯) et <code>Sol♭ majeur</code> (6♭) coïncident exactement sur les mêmes touches du piano.</p>
     </article>
 
     <div class="section-heading-row">
@@ -979,7 +979,7 @@ registerRenderers("keys", {
           <p><strong>Orden de las tonalidades:</strong> <em>Fa, Si♭, Mi♭, La♭, Re♭, Sol♭</em>.<br><strong>Orden de los bemoles:</strong> <code>Si♭ – Mi♭ – La♭ – Re♭ – Sol♭ – Do♭</code> (<em>Si Mi La Re Sol Do Fa</em>). Truco: ¡el <strong>penúltimo bemol</strong> da nombre a la tonalidad mayor!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonía:</strong> Apilar 12 quintas puras 3:2 supera 7 octavas en unos 23,5 cents (la <em>coma pitagórica</em>). El <strong>temperamento igual moderno</strong> reparte esa microdiferencia entre los 12 semitonos, de modo que <code>Fa♯ mayor</code> (6♯) y <code>Sol♭ mayor</code> (6♭) coinciden exactamente en las mismas teclas del piano.</p>
+      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonía:</strong> Apilar 12 quintas puras 3:2 supera 7 octavas en unos 23,5 cents (la <em>coma pitagórica</em>). El <strong>temperamento igual moderno</strong> reparte esa microdiferencia entre las 12 quintas, de modo que <code>Fa♯ mayor</code> (6♯) y <code>Sol♭ mayor</code> (6♭) coinciden exactamente en las mismas teclas del piano.</p>
     </article>
 
     <div class="section-heading-row">
@@ -1132,7 +1132,7 @@ registerRenderers("keys", {
           <p><strong>Ordine delle tonalità:</strong> <em>Fa, Si♭, Mi♭, La♭, Re♭, Sol♭</em>.<br><strong>Ordine dei bemolli:</strong> <code>Si♭ – Mi♭ – La♭ – Re♭ – Sol♭ – Do♭</code> (<em>Si Mi La Re Sol Do Fa</em>). Trucco: il <strong>penultimo bemolle</strong> dà il nome alla tonalità maggiore!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Comma pitagorico &amp; enarmonia:</strong> Impilare 12 quinte pure 3:2 supera 7 ottave di circa 23,5 cent (il <em>comma pitagorico</em>). Il <strong>temperamento equabile moderno</strong> distribuisce questa microdifferenza sui 12 semitoni, così <code>Fa♯ maggiore</code> (6♯) e <code>Sol♭ maggiore</code> (6♭) cadono esattamente sugli stessi tasti del pianoforte.</p>
+      <p class="k-tip"><strong>Comma pitagorico &amp; enarmonia:</strong> Impilare 12 quinte pure 3:2 supera 7 ottave di circa 23,5 cent (il <em>comma pitagorico</em>). Il <strong>temperamento equabile moderno</strong> distribuisce questa microdifferenza sulle 12 quinte, così <code>Fa♯ maggiore</code> (6♯) e <code>Sol♭ maggiore</code> (6♭) cadono esattamente sugli stessi tasti del pianoforte.</p>
     </article>
 
     <div class="section-heading-row">
@@ -1287,7 +1287,7 @@ registerRenderers("keys", {
           <p><strong>Durowe:</strong> <em>F, B, Es, As, Des, Ges</em>.<br><strong>Kolejność bemoli:</strong> <code>B – Es – As – Des – Ges – Ces</code> (lustrzanie wspak!). Trik: <strong>przedostatni bemol</strong> nazywa tonikę durową.</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Komat pitagorejski i enharmonia:</strong> 12 czystych kwint 3:2 przekracza 7 oktaw o ~23,5 centa (<em>komat pitagorejski</em>). Współczesny <strong>strój równomiernie temperowany</strong> rozdziela tę różnicę po równo między wszystkie kroki, dzięki czemu <code>Fis-dur</code> (6♯) i <code>Ges-dur</code> (6♭) lądują dokładnie na tych samych klawiszach.</p>
+      <p class="k-tip"><strong>Komat pitagorejski i enharmonia:</strong> 12 czystych kwint 3:2 przekracza 7 oktaw o ~23,5 centa (<em>komat pitagorejski</em>). Współczesny <strong>strój równomiernie temperowany</strong> rozdziela tę różnicę po równo między wszystkie 12 kwint, dzięki czemu <code>Fis-dur</code> (6♯) i <code>Ges-dur</code> (6♭) lądują dokładnie na tych samych klawiszach.</p>
     </article>
 
     <div class="section-heading-row">
@@ -1438,7 +1438,7 @@ registerRenderers("keys", {
           <p><strong>Pomůcka pro dur:</strong> <em>„František Brouká Es, As, Des i Ges“</em> (F, B, Es, As, Des, Ges).<br><strong>Pořadí ♭:</strong> <code>b – es – as – des – ges – ces</code>. Trik: <strong>předposlední ♭</strong> přímo prozradí základní tón durové tóniny!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagorejské koma a enharmonika:</strong> 12 čistých přirozených kvint (3:2) je nepatrně výš než 7 oktáv (asi o 23,46 centu – <em>pythagorejské koma</em>). Teprve naše dnešní <strong>rovnoměrně temperované ladění</strong> rozdělí tuto drobnou chybu na všech 12 půltónů, takže <code>Fis dur</code> (6♯) a <code>Ges dur</code> (6♭) připadají na přesně stejné klávesy a znějí stejně.</p>
+      <p class="k-tip"><strong>Pythagorejské koma a enharmonika:</strong> 12 čistých přirozených kvint (3:2) je nepatrně výš než 7 oktáv (asi o 23,46 centu – <em>pythagorejské koma</em>). Teprve naše dnešní <strong>rovnoměrně temperované ladění</strong> rozdělí tuto drobnou chybu na všech 12 kvint, takže <code>Fis dur</code> (6♯) a <code>Ges dur</code> (6♭) připadají na přesně stejné klávesy a znějí stejně.</p>
     </article>
 
     <div class="section-heading-row">
@@ -1582,7 +1582,7 @@ registerRenderers("keys", {
           <p><strong>Ton sırası:</strong> <em>Fa, Si♭, Mi♭, La♭, Re♭, Sol♭</em>.<br><strong>Bemol sırası:</strong> <code>Si♭ – Mi♭ – La♭ – Re♭ – Sol♭ – Do♭</code> (<em>Si Mi La Re Sol Do Fa</em>). İpucu: <strong>sondan bir önceki bemol</strong> majör tonun adını verir!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pisagor koması &amp; anarmoni:</strong> 12 saf 3:2 beşliyi üst üste koymak 7 oktavı yaklaşık 23,5 sent aşar (<em>Pisagor koması</em>). Modern <strong>eşit tampere sistem</strong> bu minik farkı 12 yarım tona dağıtır; böylece <code>Fa♯ majör</code> (6♯) ve <code>Sol♭ majör</code> (6♭) piyanoda birebir aynı tuşlara düşer.</p>
+      <p class="k-tip"><strong>Pisagor koması &amp; anarmoni:</strong> 12 saf 3:2 beşliyi üst üste koymak 7 oktavı yaklaşık 23,5 sent aşar (<em>Pisagor koması</em>). Modern <strong>eşit tampere sistem</strong> bu minik farkı 12 beşliye dağıtır; böylece <code>Fa♯ majör</code> (6♯) ve <code>Sol♭ majör</code> (6♭) piyanoda birebir aynı tuşlara düşer.</p>
     </article>
 
     <div class="section-heading-row">
@@ -1737,7 +1737,7 @@ registerRenderers("keys", {
           <p><strong>Мажорні:</strong> <em>F, Bb, Eb, Ab, Db, Gb</em>.<br><strong>Порядок бемолів:</strong> <code>Сі♭ – Мі♭ – Ля♭ – Ре♭ – Соль♭ – До♭</code> (дзеркально назад!). Лайфхак: <strong>передостанній бемоль</strong> називає мажорну тоніку.</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Піфагорова кома та енгармонізм:</strong> 12 чистих квінт 3:2 перевищують 7 октав на ~23,5 цента (<em>піфагорова кома</em>). Сучасна <strong>рівномірна темперація</strong> рівно ділить цю різницю між усіма кроками, тож <code>Фа♯ мажор</code> (6♯) та <code>Соль♭ мажор</code> (6♭) сходяться на абсолютно тих самих клавішах.</p>
+      <p class="k-tip"><strong>Піфагорова кома та енгармонізм:</strong> 12 чистих квінт 3:2 перевищують 7 октав на ~23,5 цента (<em>піфагорова кома</em>). Сучасна <strong>рівномірна темперація</strong> рівно ділить цю різницю між усіма 12 квінтами, тож <code>Фа♯ мажор</code> (6♯) та <code>Соль♭ мажор</code> (6♭) сходяться на абсолютно тих самих клавішах.</p>
     </article>
 
     <div class="section-heading-row">
@@ -2043,7 +2043,7 @@ registerRenderers("keys", {
           <p><strong>ترتيب المقامات:</strong> <em>F, Bb, Eb, Ab, Db, Gb</em>.<br><strong>ترتيب البيمول:</strong> <code>Bb – Eb – Ab – Db – Gb – Cb</code>. حيلة سريعة: <strong>البيمول قبل الأخير</strong> يمنحك اسم المقام الكبير!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>فاصلة فيثاغورس والترادف الإنهارموني:</strong> تكديس 12 خامسة صافية (3:2) يتجاوز 7 أوكتافات بنحو 23.5 سنتاً (<em>فاصلة فيثاغورس</em>). يوزّع <strong>التعديل المتساوي</strong> الحديث هذا الفارق الضئيل على 12 نصف بُعد، بحيث يلتقي <code>F♯ كبير</code> (6♯) و<code>Gb كبير</code> (6♭) على مفاتيح البيانو نفسها تماماً.</p>
+      <p class="k-tip"><strong>فاصلة فيثاغورس والترادف الإنهارموني:</strong> تكديس 12 خامسة صافية (3:2) يتجاوز 7 أوكتافات بنحو 23.5 سنتاً (<em>فاصلة فيثاغورس</em>). يوزّع <strong>التعديل المتساوي</strong> الحديث هذا الفارق الضئيل على الخامسات الـ 12، بحيث يلتقي <code>F♯ كبير</code> (6♯) و<code>Gb كبير</code> (6♭) على مفاتيح البيانو نفسها تماماً.</p>
     </article>
 
     <div class="section-heading-row">
@@ -2198,7 +2198,7 @@ registerRenderers("keys", {
           <p><strong>Minnesramsa för dur:</strong> <em>”Fru Bess Essenser Assisterar Dessertens Gester”</em> (F, Bess, Ess, Ass, Dess, Gess).<br><strong>Ordningen för ♭:</strong> <code>bess – ess – ass – dess – gess – cess</code>. Knep: det <strong>näst sista ♭</strong> avslöjar durtonartens grundton direkt!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagoreiskt komma &amp; enharmonik:</strong> 12 rena naturkvinter (3:2) är en aning högre än 7 oktaver (cirka 23,46 cent, det <em>pythagoreiska kommat</em>). Först dagens <strong>liksvävande stämning</strong> fördelar det lilla felet på alla 12 halvtoner, så att <code>Fiss-dur</code> (6♯) och <code>Gess-dur</code> (6♭) hamnar på exakt samma tangenter och låter likadant.</p>
+      <p class="k-tip"><strong>Pythagoreiskt komma &amp; enharmonik:</strong> 12 rena naturkvinter (3:2) är en aning högre än 7 oktaver (cirka 23,46 cent, det <em>pythagoreiska kommat</em>). Först dagens <strong>liksvävande stämning</strong> fördelar det lilla felet på alla 12 kvinter, så att <code>Fiss-dur</code> (6♯) och <code>Gess-dur</code> (6♭) hamnar på exakt samma tangenter och låter likadant.</p>
     </article>
 
     <div class="section-heading-row">
@@ -2347,7 +2347,7 @@ registerRenderers("keys", {
           <p><strong>Σειρά τονικοτήτων:</strong> <em>Φα, Σι♭, Μι♭, Λα♭, Ρε♭, Σολ♭</em>.<br><strong>Σειρά υφέσεων:</strong> <code>σι♭ – μι♭ – λα♭ – ρε♭ – σολ♭ – ντο♭</code> («<em>Σι-Μι-Λα-Ρε / Σολ-Ντο-Φα</em>»). Κόλπο: η <strong>προτελευταία ύφεση</strong> δίνει το όνομα της μείζονας τονικής!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Πυθαγόρειο κόμμα και εναρμόνιες:</strong> Αν στοιβάξεις 12 φυσικές πέμπτες 3:2, ξεπερνάς τις 7 οκτάβες κατά ~23,5 σεντς (το <em>πυθαγόρειο κόμμα</em>). Το σημερινό <strong>συγκερασμένο κούρδισμα με 12 ημιτόνια</strong> μοιράζει αυτή τη διαφορά ίσα και στα 12 βήματα. Έτσι η <code>Φα♯ μείζονα</code> (6♯) και η <code>Σολ♭ μείζονα</code> (6♭) συναντιούνται στα ίδια ακριβώς πλήκτρα.</p>
+      <p class="k-tip"><strong>Πυθαγόρειο κόμμα και εναρμόνιες:</strong> Αν στοιβάξεις 12 φυσικές πέμπτες 3:2, ξεπερνάς τις 7 οκτάβες κατά ~23,5 σεντς (το <em>πυθαγόρειο κόμμα</em>). Το σημερινό <strong>συγκερασμένο κούρδισμα με 12 ημιτόνια</strong> μοιράζει αυτή τη διαφορά ίσα και στις 12 πέμπτες. Έτσι η <code>Φα♯ μείζονα</code> (6♯) και η <code>Σολ♭ μείζονα</code> (6♭) συναντιούνται στα ίδια ακριβώς πλήκτρα.</p>
     </article>
 
     <div class="section-heading-row">
@@ -2496,7 +2496,7 @@ registerRenderers("keys", {
           <p><strong>Duurisävellajien muistilause:</strong> <em>”Flamingon Bussissa Eeva Antoi Delfiinille Grahamleipää”</em> (F, B, Es, As, Des, Ges).<br><strong>Alennusmerkkien järjestys:</strong> <code>B – Es – As – Des – Ges – Ces</code>. Niksi: <strong>toiseksi viimeinen alennusmerkki</strong> on suoraan duurin toonika!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Pythagoralainen komma ja enharmonia:</strong> 12 puhdasta kvinttiä (3:2) ylittää 7 oktaavia noin 23,5 sentillä (<em>pythagoralainen komma</em>). Nykyinen <strong>tasavireinen viritys</strong> jakaa pienen eron tasan kaikille 12 askeleelle, joten <code>Fis-duuri</code> (6♯) ja <code>Ges-duuri</code> (6♭) kohtaavat täsmälleen samoilla pianon koskettimilla.</p>
+      <p class="k-tip"><strong>Pythagoralainen komma ja enharmonia:</strong> 12 puhdasta kvinttiä (3:2) ylittää 7 oktaavia noin 23,5 sentillä (<em>pythagoralainen komma</em>). Nykyinen <strong>tasavireinen viritys</strong> jakaa pienen eron tasan kaikille 12 kvintille, joten <code>Fis-duuri</code> (6♯) ja <code>Ges-duuri</code> (6♭) kohtaavat täsmälleen samoilla pianon koskettimilla.</p>
     </article>
 
     <div class="section-heading-row">
@@ -2645,7 +2645,7 @@ registerRenderers("keys", {
           <p><strong>Ordem das tonalidades:</strong> <em>Fá, Si♭, Mi♭, Lá♭, Ré♭, Sol♭</em>.<br><strong>Ordem dos bemóis:</strong> <code>Si♭ – Mi♭ – Lá♭ – Ré♭ – Sol♭ – Dó♭</code> (“<em>Siri mistura laranja, recheio, sorvete, doce…</em>”). Atalho: o <strong>penúltimo bemol</strong> é o nome da tônica maior!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonia:</strong> empilhar 12 quintas puras de 3:2 passa de 7 oitavas em  23,5 cents (a <em>coma pitagórica</em>). O <strong>temperamento igual de 12 notas</strong> distribui essa sobra por igual entre os 12 passos, para que <code>Fá♯ maior</code> (6♯) e <code>Sol♭ maior</code> (6♭) se encontrem exatamente nas mesmas teclas do piano.</p>
+      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonia:</strong> empilhar 12 quintas puras de 3:2 passa de 7 oitavas em ~23,5 cents (a <em>coma pitagórica</em>). O <strong>temperamento igual de 12 notas</strong> distribui essa sobra por igual entre as 12 quintas, para que <code>Fá♯ maior</code> (6♯) e <code>Sol♭ maior</code> (6♭) se encontrem exatamente nas mesmas teclas do piano.</p>
     </article>
 
     <div class="section-heading-row">
@@ -2795,7 +2795,7 @@ registerRenderers("keys", {
           <p><strong>♭の調の順番：</strong><em>F、B♭、E♭、A♭、D♭、G♭</em>。<br><strong>♭の付く順番：</strong><code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code>（「<em>シ・ミ・ラ・レ・ソ・ド・ファ</em>」と覚えます）。コツ：<strong>最後から2番目の♭</strong>が、長調の主音です！</p>
         </div>
       </div>
-      <p class="k-tip"><strong>ピタゴラスコンマと異名同音：</strong>純正な3:2の5度を12回重ねると、7オクターブを約23.5セント超えてしまいます（<em>ピタゴラスコンマ</em>）。今の<strong>12平均律</strong>は、このわずかなずれを12の歩みに均等に分けています。そのため<code>嬰ヘ長調</code>（♯6つ）と<code>変ト長調</code>（♭6つ）は、まったく同じ鍵盤でぴったり重なります。</p>
+      <p class="k-tip"><strong>ピタゴラスコンマと異名同音：</strong>純正な3:2の5度を12回重ねると、7オクターブを約23.5セント超えてしまいます（<em>ピタゴラスコンマ</em>）。今の<strong>12平均律</strong>は、このわずかなずれを12個の5度に均等に分けています。そのため<code>嬰ヘ長調</code>（♯6つ）と<code>変ト長調</code>（♭6つ）は、まったく同じ鍵盤でぴったり重なります。</p>
     </article>
 
     <div class="section-heading-row">
@@ -2945,7 +2945,7 @@ registerRenderers("keys", {
           <p><strong>♭이 있는 조의 순서:</strong> <em>F, B♭, E♭, A♭, D♭, G♭</em>.<br><strong>♭이 붙는 순서:</strong> <code>B♭ – E♭ – A♭ – D♭ – G♭ – C♭</code> (‘<em>시·미·라·레·솔·도·파</em>’로 외워요). 요령: <strong>끝에서 두 번째 ♭</strong>이 장조의 으뜸음이에요!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>피타고라스 콤마와 딴이름한소리:</strong> 순정한 3:2 5도를 열두 번 쌓으면 일곱 옥타브를 약 23.5센트 넘어요(<em>피타고라스 콤마</em>). 오늘날의 <strong>12평균율</strong>은 이 작은 차이를 열두 걸음에 똑같이 나눠요. 그래서 <code>올림바장조</code>(♯ 6개)와 <code>내림사장조</code>(♭ 6개)가 똑같은 건반에서 꼭 겹쳐요.</p>
+      <p class="k-tip"><strong>피타고라스 콤마와 딴이름한소리:</strong> 순정한 3:2 5도를 열두 번 쌓으면 일곱 옥타브를 약 23.5센트 넘어요(<em>피타고라스 콤마</em>). 오늘날의 <strong>12평균율</strong>은 이 작은 차이를 열두 개의 5도에 똑같이 나눠요. 그래서 <code>올림바장조</code>(♯ 6개)와 <code>내림사장조</code>(♭ 6개)가 똑같은 건반에서 꼭 겹쳐요.</p>
     </article>
 
     <div class="section-heading-row">
@@ -3096,7 +3096,7 @@ registerRenderers("keys", {
           <p><strong>Emlékeztető a dúrokhoz:</strong> <em>„Fáradt Béka Este Alszik, Délben Guggol.”</em> (F, B, Esz, Asz, Desz, Gesz).<br><strong>A ♭-k sorrendje:</strong> <code>b – esz – asz – desz – gesz – cesz</code>. Fogás: az <strong>utolsó előtti ♭</strong> közvetlenül elárulja a dúr alaphangot!</p>
         </div>
       </div>
-      <p class="k-tip"><strong>Püthagoraszi komma és enharmónia:</strong> 12 tiszta természetes kvint (3:2) parányival magasabb, mint 7 oktáv (kb. 23,46 cent – ez a <em>püthagoraszi komma</em>). Csak a mai <strong>egyenletesen temperált hangolás</strong> osztja el ezt a parányi hibát mind a 12 félhangra, így a <code>Fisz-dúr</code> (6♯) és a <code>Gesz-dúr</code> (6♭) pontosan ugyanarra a billentyűre és hangzásra esik.</p>
+      <p class="k-tip"><strong>Püthagoraszi komma és enharmónia:</strong> 12 tiszta természetes kvint (3:2) parányival magasabb, mint 7 oktáv (kb. 23,46 cent – ez a <em>püthagoraszi komma</em>). Csak a mai <strong>egyenletesen temperált hangolás</strong> osztja el ezt a parányi hibát mind a 12 kvintre, így a <code>Fisz-dúr</code> (6♯) és a <code>Gesz-dúr</code> (6♭) pontosan ugyanarra a billentyűre és hangzásra esik.</p>
     </article>
 
     <div class="section-heading-row">

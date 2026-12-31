@@ -862,7 +862,7 @@ registerArticle({
             <h5>Trangt og ru (dybt register)</h5>
             <p>To toner presser sig ind i det samme kritiske båndet i det indre øret:</p>
             <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Stor terts i bassen (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Lille sekund i bassen (C2+D♭2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Lille sekund i bassen (C2+Des2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Klart og opløst (mellemleje / vidt)</h5>
@@ -978,7 +978,7 @@ registerArticle({
             <h5>Trangt og ru (dypt register)</h5>
             <p>To toner presser seg inn i det samme kritiske båndet i det indre øret:</p>
             <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Stor ters i bassen (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Liten sekund i bassen (C2+D♭2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Liten sekund i bassen (C2+Dess2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Klart og oppløst (mellomleie / vidt)</h5>

@@ -114,7 +114,7 @@ function scaleEntrySemitones(key) {
 
 function scaleEntryRule(key) {
   const { scale } = parseScaleEntryKey(key);
-  if (scale === "melodic") return tr("Moll mit ♯6 und ♯7", "Minor with ♯6 and ♯7");
+  if (scale === "melodic") return tr("Moll mit ♮6 und ♮7", "Minor with ♮6 and ♮7");
   if (scale === "melodic-down") return tr("Abwärts wie natürlich Moll", "Descending like natural minor");
   if (scale === "harmonic") return getLocalizedModeDef("harm_minor").short;
   if (scale === "major" || scale === "natural") {

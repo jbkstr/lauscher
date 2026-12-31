@@ -335,7 +335,7 @@ function formatMidiNoteDisplay(midi) {
   // Deutsche H/B-Schreibweise wie im Nashville-Werkzeug (Sprache Deutsch, Notenschrift nicht international)
   const useGerman = typeof nnsUseGermanH === "function"
     ? nnsUseGermanH()
-    : (["de", "da", "sv", "no", "fi", "cs", "hu"].includes(typeof getAppLanguage === "function" ? getAppLanguage() : "de")
+    : (["de", "da", "sv", "no", "fi", "cs", "hu", "pl"].includes(typeof getAppLanguage === "function" ? getAppLanguage() : "de")
       && !(typeof state !== "undefined" && state?.profile?.notation === "intl"));
   return `${formatPitchClassDisplay(m, { german: useGerman, style: "unicode" })}${oct}`;
 }

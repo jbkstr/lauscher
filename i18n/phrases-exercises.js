@@ -9337,26 +9337,26 @@ registerColocatedPhrases({
     ko: "EQ로 어느 주파수를 올렸나요?",
     hu: "Melyik frekvenciát emeli ki az EQ?"
   },
-  "Welche Kirchentonart erklingt aufwärts?": {
-    fr: "Quel mode écoutes-tu en montant ?",
-    es: "¿Qué modo escuchas subiendo?",
-    it: "Quale modo senti salire?",
-    pl: "Jaka skala modalna zabrzmiała w górę?",
-    cs: "Která církevní stupnice zní vzestupně?",
-    uk: "Який лад звучить угору?",
-    ur: "کون سا چڑھتا ہوا موڈ بج رہا ہے؟",
-    tr: "Hangi kilise modu çıkıcı olarak çalıyor?",
-    ar: "أي نمط موسيقي يُعزف صعودًا؟",
-    nl: "Welke kerktoonladder klinkt opwaarts?",
-    sv: "Vilken kyrkotonart klingar uppåt?",
-    da: "Hvilken kirketoneart klinger opad?",
-    no: "Hvilken kirketoneart klinger oppover?",
-    el: "Ποιον ανιόντα τρόπο ακούς;",
-    fi: "Minkä nousevan moodin kuulet?",
-    pt: "Qual modo ascendente você ouve?",
-    ja: "どのモードの上行音階ですか？",
-    ko: "올라가는 이 음계는 어떤 교회선법인가요?",
-    hu: "Melyik módusz szól felfelé?"
+  "Welche Tonleiter erklingt aufwärts?": {
+    fr: "Quelle gamme écoutes-tu en montant ?",
+    es: "¿Qué escala escuchas subiendo?",
+    it: "Quale scala senti salire?",
+    pl: "Jaka skala zabrzmiała w górę?",
+    cs: "Která stupnice zní vzestupně?",
+    uk: "Яка гама звучить угору?",
+    ur: "کون سا چڑھتا ہوا اسکیل بج رہا ہے؟",
+    tr: "Hangi dizi çıkıcı olarak çalıyor?",
+    ar: "أي سلم يُعزف صعودًا؟",
+    nl: "Welke toonladder klinkt opwaarts?",
+    sv: "Vilken skala klingar uppåt?",
+    da: "Hvilken skala klinger opad?",
+    no: "Hvilken skala klinger oppover?",
+    el: "Ποια ανιούσα κλίμακα ακούς;",
+    fi: "Minkä nousevan asteikon kuulet?",
+    pt: "Qual escala ascendente você ouve?",
+    ja: "どの音階が上がっていきますか？",
+    ko: "올라가는 이 음계는 무엇인가요?",
+    hu: "Melyik hangsor szól felfelé?"
   },
   "Welche Klangfarbe schwang da mit? Wähle den Modus.": {
     fr: "Quelle couleur modale ressortait ? Choisis le mode.",
@@ -21919,12 +21919,12 @@ registerColocatedPhrases({
     da: "Ener (betonet)",
     no: "Ener (betont)", el: "1 (τονισμένος)", fi: "Ykkönen (painokas)", pt: "Tempo 1 (acento)", ja: "1拍目（アクセント）", ko: "첫 박 (강세)", hu: "Egy (hangsúlyos)"
   },
-  "1 Schlag pro Puls": {
+  "1 Ton pro Schlag": {
     fr: "1 coup par temps", es: "1 golpe por pulso", it: "1 colpo per battito", pl: "1 uderzenie na impuls", cs: "1 úder na dobu",
     uk: "1 удар на частку", ur: "ہر نبض پر 1 ضرب", tr: "Her vuruşta 1 darbe", ar: "ضربة واحدة لكل نبضة",
-    nl: "1 slag per puls", sv: "1 slag per puls",
-    da: "1 slag per puls",
-    no: "1 slag per puls", el: "1 χτύπημα ανά παλμό", fi: "1 lyönti iskua kohti", pt: "1 batida por pulso", ja: "1拍に1回", ko: "한 박에 1번", hu: "1 hang ütésenként"
+    nl: "1 toon per tel", sv: "1 ton per slag",
+    da: "1 tone pr. slag",
+    no: "1 tone per slag", el: "1 χτύπημα ανά παλμό", fi: "1 lyönti iskua kohti", pt: "1 batida por pulso", ja: "1拍に1回", ko: "한 박에 1번", hu: "1 hang ütésenként"
   },
   "2 schnelle Schläge": {
     fr: "2 coups rapides", es: "2 golpes rápidos", it: "2 colpi rapidi", pl: "2 szybkie uderzenia", cs: "2 rychlé údery",
@@ -25506,12 +25506,12 @@ registerColocatedPhrases({
     da: "Gå fra linjen til mellemrummet lige over den. Lyt til begge toner.",
     no: "Noter veksler alltid: linje → mellomrom → linje. Trykk på begge!", el: "Οι νότες εναλλάσσονται πάντα: γραμμή → διάστημα → γραμμή. Πάτησε και τα δύο!", fi: "Nuotit vuorottelevat aina: viiva → väli → viiva. Napauta molempia!", pt: "As notas sempre se alternam: linha → espaço → linha. Toque nas duas!", ja: "音符は、線 → 間 → 線と交互に並びます。両方タップしてみましょう！", ko: "음표는 줄 → 칸 → 줄로 번갈아 가요. 둘 다 눌러 보세요!", hu: "A hangok mindig váltakoznak: vonal → vonalköz → vonal. Koppints mindkettőre!"
   },
-  "Genau so liest man Noten: Ein Schritt nach oben ist immer eine Taste nach rechts!": {
+  "Genau so liest man Noten: Ein Schritt nach oben ist immer eine weiße Taste nach rechts!": {
     fr: "C’est ainsi qu’on lit : un pas vers le haut équivaut à une touche blanche à droite !", es: "Así se lee música: ¡un paso arriba en el pentagrama es una tecla blanca a la derecha!", it: "Così si leggono le note: un passo in su è sempre un tasto bianco a destra!", pl: "Tak czyta się nuty: krok w górę to zawsze jeden biały klawisz w prawo!", cs: "Přesně tak se čtou noty: krok nahoru je v základní řadě vždy další bílá klávesa vpravo!",
     uk: "Саме так читають ноти: крок угору — це завжди наступна біла клавіша праворуч!", ur: "نوٹس ایسے ہی پڑھے جاتے ہیں: ایک قدم اوپر کا مطلب دائیں طرف ایک سفید کلید!", tr: "Nota okuma böyle çalışır: bir adım yukarı, her zaman sağdaki bir beyaz tuştur!", ar: "هكذا تُقرأ النوتة: خطوة للأعلى تعني دائمًا مفتاحًا أبيض إلى اليمين!",
-    nl: "Precies zo lees je noten: één stap omhoog is altijd één toets naar rechts!", sv: "Så fungerar notläsning: ett steg upp i notsystemet är en vit tangent åt höger!",
+    nl: "Precies zo lees je noten: één stap omhoog is altijd één witte toets naar rechts!", sv: "Så fungerar notläsning: ett steg upp i notsystemet är en vit tangent åt höger!",
     da: "Fra en linje til det næste mellemrum går du ét trin op i skalaen. Det kan være en halv eller en hel tone.",
-    no: "Akkurat slik leser man noter: Ett trinn opp er alltid én tangent til høyre!", el: "Έτσι λειτουργεί η ανάγνωση: ένα βήμα πάνω στο πεντάγραμμο είναι ένα λευκό πλήκτρο δεξιά!", fi: "Näin nuotinluku toimii: yksi askel ylös viivastolla on yksi valkoinen kosketin oikealle!", pt: "É assim que a leitura funciona: um passo acima no pentagrama é uma tecla branca à direita!", ja: "初見読譜の基本はこれです。五線で1つ上は、白鍵で1つ右です！", ko: "악보는 이렇게 읽어요. 한 걸음 올라가면 건반에서는 언제나 오른쪽이에요!", hu: "Pontosan így olvasunk kottát: egy lépés felfelé a kottában a következő törzshang, vagyis a szomszéd fehér billentyű jobbra!"
+    no: "Akkurat slik leser man noter: Ett trinn opp er alltid én hvit tangent til høyre!", el: "Έτσι λειτουργεί η ανάγνωση: ένα βήμα πάνω στο πεντάγραμμο είναι ένα λευκό πλήκτρο δεξιά!", fi: "Näin nuotinluku toimii: yksi askel ylös viivastolla on yksi valkoinen kosketin oikealle!", pt: "É assim que a leitura funciona: um passo acima no pentagrama é uma tecla branca à direita!", ja: "初見読譜の基本はこれです。五線で1つ上は、白鍵で1つ右です！", ko: "악보는 이렇게 읽어요. 한 걸음 올라가면 건반에서는 언제나 오른쪽 흰건반 하나예요!", hu: "Pontosan így olvasunk kottát: egy lépés felfelé a kottában a következő törzshang, vagyis a szomszéd fehér billentyű jobbra!"
   },
   "Anker-Linie ({n})": {
     fr: "Ligne repère ({n})", es: "Línea guía ({n})", it: "Riga guida ({n})", pl: "Linia odniesienia ({n})", cs: "Opěrná linka ({n})",
@@ -25716,12 +25716,12 @@ registerColocatedPhrases({
     da: "C – E – G · lys",
     no: "C – E – G · lys", el: "Ντο – Μι – Σολ · φωτεινή", fi: "C – E – G · kirkas", pt: "C – E – G · claro", ja: "C – E – G · 明るい", ko: "C – E – G · 밝음", hu: "C – E – G · világos"
   },
-  "c-Moll (mit E♭)": {
+  "c-Moll (mit Es)": {
     fr: "Do mineur (avec Mi♭)", es: "Do menor (con Mi♭)", it: "Do minore (con Mi♭)", pl: "c-moll (z Es)", cs: "c moll (s Es)",
     uk: "До мінор (із Мі♭)", ur: "C مائنر (E♭ کے ساتھ)", tr: "Do Minör (Mi♭ ile)", ar: "دو صغير (مع مي♭)",
     nl: "C-mineur (met E♭)", sv: "c-moll (med E♭)",
     da: "c-mol (med Es)",
-    no: "c-moll (med Ess)", el: "Ντο ελάσσονα (με Μι♭)", fi: "c-molli (sävel Es)", pt: "Dó menor (com E♭)", ja: "Cマイナー（E♭入り）", ko: "C 마이너 (E♭ 있음)", hu: "c-moll (E♭-vel)"
+    no: "c-moll (med Ess)", el: "Ντο ελάσσονα (με Μι♭)", fi: "c-molli (sävel Es)", pt: "Dó menor (com E♭)", ja: "Cマイナー（E♭入り）", ko: "C 마이너 (E♭ 있음)", hu: "c-moll (Esz-szel)"
   },
   "C – Es – G · weich": {
     fr: "Do – Mi♭ – Sol · doux", es: "Do – Mi♭ – Sol · suave", it: "Do – Mi♭ – Sol · morbido", pl: "C – Es – G · miękki", cs: "C – Es – G · měkký",
@@ -27662,12 +27662,12 @@ registerColocatedPhrases({
     da: "Samme grundtone, tre forskellige skalaer",
     no: "Samme grunntone – 3 verdener!", el: "Ίδια θεμέλιος, 3 κόσμοι!", fi: "Sama perussävel – 3 maailmaa!", pt: "A mesma tônica, 3 mundos!", ja: "同じ主音で、3つの気分！", ko: "같은 으뜸음, 세 가지 세계!", hu: "Ugyanaz az alaphang – 3 világ!"
   },
-  "Alle 3 Beispiele starten auf C – hör, wie ein einziger Farbton die ganze Stimmung dreht!": {
-    fr: "Les 3 exemples partent de Do – écoute comment une seule note transforme toute l’ambiance !", es: "Los 3 ejemplos empiezan en Do: ¡escucha cómo una sola nota transforma todo el ambiente!", it: "Tutti e 3 gli esempi partono da Do: ascolta come una sola nota trasforma tutta l’atmosfera!", pl: "Wszystkie 3 przykłady zaczynają się od C – posłuchaj, jak jeden dźwięk odmienia cały nastrój!", cs: "Všechny 3 ukázky začínají na C – všímej si, jak jediný barevný tón promění celou náladu!",
-    uk: "Усі 3 приклади починаються з До — почуй, як одна нота змінює весь настрій!", ur: "تینوں مثالیں C سے شروع ہوتی ہیں – سنیں کہ ایک ہی سُر پورا ماحول کیسے بدل دیتا ہے!", tr: "3 örnek de Do’dan başlar – tek bir renk notasının tüm havayı nasıl değiştirdiğini dinle!", ar: "تبدأ الأمثلة الثلاثة من C – اسمع كيف تقلب نغمة واحدة المزاج كله!",
-    nl: "Alle 3 voorbeelden beginnen op C – hoor hoe één enkele kleurtoon de hele sfeer verandert!", sv: "Alla 3 exemplen börjar på C – hör hur en enda färgton förvandlar hela stämningen!",
-    da: "Alle tre eksempler begynder på C. Lyt efter, hvordan en enkelt tone ændrer klangen.",
-    no: "Alle 3 eksemplene starter på C – hør hvordan én enkelt fargetone snur hele stemningen!", el: "Και τα 3 παραδείγματα ξεκινούν από ντο. Άκου πώς μία νότα-χρώμα αλλάζει όλη τη διάθεση!", fi: "Kaikki 3 esimerkkiä alkavat C:stä – kuuntele, miten yksi värisävel muuttaa koko tunnelman!", pt: "Os 3 exemplos começam em Dó. Ouça como uma única nota característica muda todo o clima!", ja: "3つの例はすべてCから始まります。1つの特性音が、全体の気分をどう変えるか聴きましょう！", ko: "세 예시 모두 C에서 시작해요. 색깔을 주는 음 하나가 분위기를 어떻게 바꾸는지 들어 보세요!", hu: "Mind a 3 példa C-ről indul – hallgasd meg, hogyan fordítja meg egyetlen színezőhang az egész hangulatot!"
+  "Alle 3 Beispiele starten auf C – hör, wie wenige Töne die ganze Stimmung drehen!": {
+    fr: "Les 3 exemples partent de Do – écoute comment quelques notes transforment toute l’ambiance !", es: "Los 3 ejemplos empiezan en Do: ¡escucha cómo unas pocas notas transforman todo el ambiente!", it: "Tutti e 3 gli esempi partono da Do: ascolta come poche note trasformano tutta l’atmosfera!", pl: "Wszystkie 3 przykłady zaczynają się od C – posłuchaj, jak kilka dźwięków odmienia cały nastrój!", cs: "Všechny 3 ukázky začínají na C – všímej si, jak pár tónů promění celou náladu!",
+    uk: "Усі 3 приклади починаються з До — почуй, як кілька нот змінюють весь настрій!", ur: "تینوں مثالیں C سے شروع ہوتی ہیں – سنیں کہ چند ہی سُر پورا ماحول کیسے بدل دیتے ہیں!", tr: "3 örnek de Do’dan başlar – birkaç notanın tüm havayı nasıl değiştirdiğini dinle!", ar: "تبدأ الأمثلة الثلاثة من C – اسمع كيف تقلب بضع نغمات المزاج كله!",
+    nl: "Alle 3 voorbeelden beginnen op C – hoor hoe een paar tonen de hele sfeer veranderen!", sv: "Alla 3 exemplen börjar på C – hör hur några få toner förvandlar hela stämningen!",
+    da: "Alle tre eksempler begynder på C. Lyt efter, hvordan nogle få toner ændrer stemningen.",
+    no: "Alle 3 eksemplene starter på C – hør hvordan noen få toner snur hele stemningen!", el: "Και τα 3 παραδείγματα ξεκινούν από ντο. Άκου πώς λίγες νότες αλλάζουν όλη τη διάθεση!", fi: "Kaikki 3 esimerkkiä alkavat C:stä – kuuntele, miten muutama sävel muuttaa koko tunnelman!", pt: "Os 3 exemplos começam em Dó. Ouça como poucas notas mudam todo o clima!", ja: "3つの例はすべてCから始まります。いくつかの音が、全体の気分をどう変えるか聴きましょう！", ko: "세 예시 모두 C에서 시작해요. 음 몇 개가 분위기를 어떻게 바꾸는지 들어 보세요!", hu: "Mind a 3 példa C-ről indul – hallgasd meg, hogyan fordítja meg néhány hang az egész hangulatot!"
   },
   "Genau das ist die Magie der Modi: Erst hell/dunkel prüfen, dann den Charakterton spüren!": {
     fr: "C’est toute la magie des modes : distingue d’abord clair/sombre, puis ressens la note de caractère !", es: "Esa es la magia de los modos: primero distingue claro/oscuro y luego siente la nota característica.", it: "Questa è la magia dei modi: distingui prima chiaro/scuro, poi senti la nota caratteristica!", pl: "Na tym polega magia modów: najpierw rozdziel jasny/ciemny, a potem poczuj dźwięk charakterystyczny!", cs: "Přesně v tom je kouzlo modů: nejdřív ověř světlé/temné, potom vnímej charakteristický tón!",
@@ -28164,7 +28164,7 @@ registerColocatedPhrases({
     uk: "Спершу послухай, а потім спокійно потримай ноту ~1 секунду (октава будь-яка).", ur: "پہلے سنیں، پھر سُر کو ~1 سیکنڈ آرام سے تھامے رکھیں (آکٹیو کوئی بھی)۔", tr: "Önce dinle, sonra notayı ~1 saniye sakin tut (oktav fark etmez).", ar: "استمع أولًا، ثم ثبّت النغمة بهدوء لنحو ثانية (الأوكتاف لا يهم).",
     nl: "Even luisteren, houd de noot daarna ~1 seconde rustig aan (octaaf maakt niet uit).", sv: "Lyssna först och håll sedan tonen stadigt i ca 1 sekund (valfri oktav).",
     da: "Lyt først. Hold så tonen roligt i cirka ét sekund. Vælg den oktav, der passer til din stemme.",
-    no: "Lytt kort, og hold deretter tonen rolig i ~1 sekund (oktav spiller ingen rolle).", el: "Πρώτα άκου και μετά κράτα τη νότα σταθερά ~1 δευτερόλεπτο (σε όποια οκτάβα θέλεις).", fi: "Kuuntele ensin ja pidä säveltä sitten tasaisesti  1 sekunti (missä oktaavissa tahansa).", pt: "Primeiro ouça, depois segure sua nota firme por  1 segundo (em qualquer oitava).", ja: "まず聴いて、それから1秒ほど安定させて音をのばしましょう（オクターブは自由）。", ko: "잠깐 듣고, 음을 약 1초 동안 고르게 유지하세요(옥타브는 상관없어요).", hu: "Figyelj röviden, aztán tartsd ki nyugodtan a hangot kb. 1 másodpercig (az oktáv mindegy)."
+    no: "Lytt kort, og hold deretter tonen rolig i ~1 sekund (oktav spiller ingen rolle).", el: "Πρώτα άκου και μετά κράτα τη νότα σταθερά ~1 δευτερόλεπτο (σε όποια οκτάβα θέλεις).", fi: "Kuuntele ensin ja pidä säveltä sitten tasaisesti ~1 sekunti (missä oktaavissa tahansa).", pt: "Primeiro ouça, depois segure sua nota firme por ~1 segundo (em qualquer oitava).", ja: "まず聴いて、それから1秒ほど安定させて音をのばしましょう（オクターブは自由）。", ko: "잠깐 듣고, 음을 약 1초 동안 고르게 유지하세요(옥타브는 상관없어요).", hu: "Figyelj röviden, aztán tartsd ki nyugodtan a hangot kb. 1 másodpercig (az oktáv mindegy)."
   },
   "Startton": {
     fr: "Note de départ", es: "Nota inicial", it: "Nota iniziale", pl: "Dźwięk startowy", cs: "Počáteční tón",
@@ -56226,8 +56226,8 @@ registerColocatedPhrases({
     ar: "قصير ~0.3 s",
     sv: "kort ~0,3 s",
     el: "σύντομη ~0,3 s",
-    fi: "lyhyt  0,3 s",
-    pt: "curto  0,3 s",
+    fi: "lyhyt ~0,3 s",
+    pt: "curto ~0,3 s",
     ja: "短い 約0.3秒",
     ko: "짧게 약 0.3초",
     hu: "rövid, ~0,3 s"
@@ -56247,8 +56247,8 @@ registerColocatedPhrases({
     ar: "متوسط ~1.2 s",
     sv: "medel ~1,2 s",
     el: "μεσαία ~1,2 s",
-    fi: "keskipitkä  1,2 s",
-    pt: "médio  1,2 s",
+    fi: "keskipitkä ~1,2 s",
+    pt: "médio ~1,2 s",
     ja: "中くらい 約1.2秒",
     ko: "중간 약 1.2초",
     hu: "közepes, ~1,2 s"
@@ -56268,8 +56268,8 @@ registerColocatedPhrases({
     ar: "ضخم ~2.8 s",
     sv: "stor ~2,8 s",
     el: "τεράστια ~2,8 s",
-    fi: "valtava  2,8 s",
-    pt: "enorme  2,8 s",
+    fi: "valtava ~2,8 s",
+    pt: "enorme ~2,8 s",
     ja: "とても長い 約2.8秒",
     ko: "아주 길게 약 2.8초",
     hu: "óriási, ~2,8 s"
@@ -59397,8 +59397,8 @@ registerColocatedPhrases({
     ar: "غرفة صغيرة (~0.4 s): انعكاسات قصيرة ودافئة تضيف جسدًا دون ذيل طويل.",
     sv: "Litet rum (~0,4 s): Korta, varma reflexer ger kropp utan någon lång efterklangssvans.",
     el: "Μικρός χώρος (~0,4 s): Σύντομες, ζεστές ανακλάσεις δίνουν σώμα χωρίς μακριά ουρά.",
-    fi: "Pieni huone ( 0,4 s): Lyhyet, lämpimät heijastukset antavat täyteläisyyttä ilman pitkää jälkikaikua.",
-    pt: "Sala pequena ( 0,4 s): reflexões curtas e quentes dão corpo, sem cauda longa.",
+    fi: "Pieni huone (~0,4 s): Lyhyet, lämpimät heijastukset antavat täyteläisyyttä ilman pitkää jälkikaikua.",
+    pt: "Sala pequena (~0,4 s): reflexões curtas e quentes dão corpo, sem cauda longa.",
     ja: "小さな部屋（約0.4秒）：短く温かな反射が、長い余韻なしに厚みを加えます。",
     ko: "작은 방(약 0.4초): 짧고 따뜻한 반사음이 긴 꼬리 없이 몸집을 더해 줘요.",
     hu: "Kis szoba (~0,4 s): a rövid, meleg visszaverődések testet adnak, hosszú lecsengés nélkül."
@@ -59418,8 +59418,8 @@ registerColocatedPhrases({
     ar: "لوح استوديو (Plate ~1.1 s): صدى كثيف ومشرق يلتفّ بنعومة حول الآلة.",
     sv: "Studioplåt (~1,1 s): Tätt, ljust reverb som lägger sig mjukt runt instrumentet.",
     el: "Πλάκα στούντιο (~1,1 s): Πυκνή, φωτεινή αντήχηση που τυλίγει απαλά το όργανο.",
-    fi: "Studion levykaiku ( 1,1 s): Tiheä, kirkas kaiku kietoutuu pehmeästi soittimen ympärille.",
-    pt: "Plate de estúdio ( 1,1 s): reverb denso e brilhante que envolve o instrumento com suavidade.",
+    fi: "Studion levykaiku (~1,1 s): Tiheä, kirkas kaiku kietoutuu pehmeästi soittimen ympärille.",
+    pt: "Plate de estúdio (~1,1 s): reverb denso e brilhante que envolve o instrumento com suavidade.",
     ja: "スタジオプレート（約1.1秒）：密で明るいリバーブが、楽器をなめらかに包みます。",
     ko: "스튜디오 플레이트(약 1.1초): 촘촘하고 밝은 울림이 악기를 부드럽게 감싸요.",
     hu: "Stúdió-lemezzengető (~1,1 s): sűrű, világos utózengés, amely lágyan körülöleli a hangszert."
@@ -59439,8 +59439,8 @@ registerColocatedPhrases({
     ar: "قاعة كبيرة (~2.1 s): ذيل صدى واسع وطويل يمتد بوضوح داخل الفواصل.",
     sv: "Stor sal (~2,1 s): Bred, lång reverbsvans som bär långt in i pauserna.",
     el: "Μεγάλη αίθουσα (~2,1 s): Πλατιά, μακριά ουρά αντήχησης που απλώνεται καθαρά μέσα στα κενά.",
-    fi: "Konserttisali ( 2,1 s): Leveä, pitkä jälkikaiku kantaa kauas sävelten väleihin.",
-    pt: "Sala de concerto ( 2,1 s): cauda ampla e longa que se estende pelos espaços entre as notas.",
+    fi: "Konserttisali (~2,1 s): Leveä, pitkä jälkikaiku kantaa kauas sävelten väleihin.",
+    pt: "Sala de concerto (~2,1 s): cauda ampla e longa que se estende pelos espaços entre as notas.",
     ja: "コンサートホール（約2.1秒）：広く長い残響が、音の間のすき間まで満たします。",
     ko: "큰 홀(약 2.1초): 넓고 긴 잔향이 쉼 속까지 뚜렷이 이어져요.",
     hu: "Nagyterem (~2,1 s): tág, hosszú lecsengés, amely jól hallhatóan átnyúlik a szünetekbe."
@@ -62007,26 +62007,26 @@ registerColocatedPhrases({
     ko: "{key} (가락단음계 하행)",
     hu: "{key}, dallamos lefelé"
   },
-  "Moll mit ♯6 und ♯7": {
-    fr: "Mineur avec ♯6 et ♯7",
-    es: "Menor con ♯6 y ♯7",
-    it: "Minore con ♯6 e ♯7",
-    nl: "Mineur met ♯6 en ♯7",
-    da: "Mol med ♯6 og ♯7",
-    no: "Moll med ♯6 og ♯7",
-    pl: "Moll z ♯6 i ♯7",
-    uk: "Мінор з ♯6 і ♯7",
-    ur: "♯6 اور ♯7 والا مائنر",
-    tr: "♯6 ve ♯7 içeren minör",
-    ar: "صغير مع ♯6 و♯7",
-    sv: "Moll med ♯6 och ♯7",
-    el: "Ελάσσονα με ♯6 και ♯7",
-    fi: "Molli, jossa ♯6 ja ♯7",
-    pt: "Menor com ♯6 e ♯7",
-    ja: "♯6と♯7のある短音階",
-    cs: "Moll s ♯6 a ♯7",
-    ko: "♯6과 ♯7이 있는 단음계",
-    hu: "Moll ♯6 és ♯7 hanggal"
+  "Moll mit ♮6 und ♮7": {
+    fr: "Mineur avec ♮6 et ♮7",
+    es: "Menor con ♮6 y ♮7",
+    it: "Minore con ♮6 e ♮7",
+    nl: "Mineur met ♮6 en ♮7",
+    da: "Mol med ♮6 og ♮7",
+    no: "Moll med ♮6 og ♮7",
+    pl: "Moll z ♮6 i ♮7",
+    uk: "Мінор з ♮6 і ♮7",
+    ur: "♮6 اور ♮7 والا مائنر",
+    tr: "♮6 ve ♮7 içeren minör",
+    ar: "صغير مع ♮6 و♮7",
+    sv: "Moll med ♮6 och ♮7",
+    el: "Ελάσσονα με ♮6 και ♮7",
+    fi: "Molli, jossa ♮6 ja ♮7",
+    pt: "Menor com ♮6 e ♮7",
+    ja: "♮6と♮7のある短音階",
+    cs: "Moll s ♮6 a ♮7",
+    ko: "♮6과 ♮7이 있는 단음계",
+    hu: "Moll ♮6 és ♮7 hanggal"
   },
   "Abwärts wie natürlich Moll": {
     fr: "En descendant, comme le mineur naturel",

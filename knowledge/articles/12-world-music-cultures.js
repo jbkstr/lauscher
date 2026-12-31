@@ -2613,7 +2613,7 @@ registerArticle({
 
         <h3>1. Länsimainen kompromissi: miksi piano viritettiin hieman ”epävireeseen”</h3>
         <p>
-          Fysiikassa puhtaimmat intervallit värähtelevät yksinkertaisina kokonaislukusuhteina (<em>puhdas viritys</em>): puhdas kvintti on <code>3:2</code> ( 701,96 senttiä) ja puhdas suuri terssi <code>5:4</code> (386,31 senttiä). Kun pinoat kaksitoista puhdasta kvinttiä päällekkäin, et kuitenkaan osu tarkasti seitsemää oktaavia ylemmäs – menet yli noin <strong>23,5 senttiä</strong> (<em>pythagoralainen komma</em>). Jos soittimessa on kiinteät koskettimet ja yksi sävellaji viritetään kristallinpuhtaaksi, kaukaiset sävellajit kuulostavat pahasti epävireisiltä.
+          Fysiikassa puhtaimmat intervallit värähtelevät yksinkertaisina kokonaislukusuhteina (<em>puhdas viritys</em>): puhdas kvintti on <code>3:2</code> (~701,96 senttiä) ja puhdas suuri terssi <code>5:4</code> (386,31 senttiä). Kun pinoat kaksitoista puhdasta kvinttiä päällekkäin, et kuitenkaan osu tarkasti seitsemää oktaavia ylemmäs – menet yli noin <strong>23,5 senttiä</strong> (<em>pythagoralainen komma</em>). Jos soittimessa on kiinteät koskettimet ja yksi sävellaji viritetään kristallinpuhtaaksi, kaukaiset sävellajit kuulostavat pahasti epävireisiltä.
         </p>
 
         <div class="k-compare-grid">
@@ -2649,7 +2649,7 @@ registerArticle({
             <strong>Neljäsosasävelaskeleet ja neutraalit askeleet</strong> Todellinen <strong>neljäsosasävelaskel</strong> on <code>50 senttiä</code>, ja neutraali <strong>kolmen neljäsosan askel</strong> on <code>150 senttiä</code>. Niistä syntyy melodioita, jotka eivät kuulosta duurin kirkkailta eivätkä mollin surullisilta vaan syvästi tasapainoisilta.
           </div>
           <div class="physics-fact-item">
-            <strong>Komma ( 22–24 senttiä)</strong> Turkkilaisen makamin teoriassa kokosävelaskel jaetaan <strong>9 Holderin kommaan</strong> (kukin  22,6 senttiä) – siitä syntyy erittäin hieno <strong>53 sävelen ruudukko oktaavia kohti</strong>!
+            <strong>Komma (~22–24 senttiä)</strong> Turkkilaisen makamin teoriassa kokosävelaskel jaetaan <strong>9 Holderin kommaan</strong> (kukin ~22,6 senttiä) – siitä syntyy erittäin hieno <strong>53 sävelen ruudukko oktaavia kohti</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>Sävel liikkeenä, ei pisteenä</strong> Suuressa osassa maailmaa sävel ei ole paikallaan pysyvä koskettimen painallus, vaan elävä ele: liukuja, vibratoa ja vetoa sävelkeskuksen ympärillä.
@@ -2710,8 +2710,8 @@ registerArticle({
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-asteikko ( 240 ct, tasavälinen)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balilainen ombak-huojunta ( 7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro-asteikko (~240 ct, tasavälinen)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balilainen ombak-huojunta (~7 Hz)</button>
         </div>
 
         <h3>6. Saharan eteläpuolinen Afrikka ja Itä-Aasia: polyrytmi, blue notet ja hiljaisuuden taito</h3>
@@ -2730,7 +2730,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>1. Sävelvarasto ja viritys</strong>
-              <span>Länsi: 12 kiinteää 100 sentin askelta (12-TET). Maailma: 5-sävelinen sléndro ( 240 ct), 22 shrutia, 53 komman makam tai laulun liikkuvat sävelkeskukset.</span>
+              <span>Länsi: 12 kiinteää 100 sentin askelta (12-TET). Maailma: 5-sävelinen sléndro (~240 ct), 22 shrutia, 53 komman makam tai laulun liikkuvat sävelkeskukset.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -2768,7 +2768,7 @@ registerArticle({
 
         <h3>1. O acordo ocidental: por que “desafinamos” um pouco o piano</h3>
         <p>
-          Na física pura, os intervalos mais puros vibram em proporções simples de números inteiros (<em>afinação pura</em>): a quinta pura em <code>3:2</code> ( 701,96 cents) e a terça maior pura em <code>5:4</code> (386,31 cents). Mas, empilhando doze quintas puras, não se chega exatamente sete oitavas acima: passa-se do ponto em cerca de <strong>23,5 cents</strong> (a <em>coma pitagórica</em>). Em um instrumento de teclas fixas, afinar uma tonalidade em proporções puras faz tonalidades distantes soarem dolorosamente desafinadas.
+          Na física pura, os intervalos mais puros vibram em proporções simples de números inteiros (<em>afinação pura</em>): a quinta pura em <code>3:2</code> (~701,96 cents) e a terça maior pura em <code>5:4</code> (386,31 cents). Mas, empilhando doze quintas puras, não se chega exatamente sete oitavas acima: passa-se do ponto em cerca de <strong>23,5 cents</strong> (a <em>coma pitagórica</em>). Em um instrumento de teclas fixas, afinar uma tonalidade em proporções puras faz tonalidades distantes soarem dolorosamente desafinadas.
         </p>
 
         <div class="k-compare-grid">
@@ -2804,7 +2804,7 @@ registerArticle({
             <strong>Quartos de tom &amp; passos neutros</strong> Um verdadeiro <strong>quarto de tom</strong> tem <code>50 cents</code>, e um passo neutro de <strong>três quartos de tom</strong> tem <code>150 cents</code>. Surgem melodias que não soam nem claras como maior nem tristes como menor, mas profundamente equilibradas.
           </div>
           <div class="physics-fact-item">
-            <strong>A coma ( 22–24 cents)</strong> A teoria turca do makam divide um tom inteiro em <strong>9 comas de Holder</strong> ( 22,6 cents cada), formando uma grade finíssima de <strong>53 notas por oitava</strong>!
+            <strong>A coma (~22–24 cents)</strong> A teoria turca do makam divide um tom inteiro em <strong>9 comas de Holder</strong> (~22,6 cents cada), formando uma grade finíssima de <strong>53 notas por oitava</strong>!
           </div>
           <div class="physics-fact-item">
             <strong>A nota como movimento, não como ponto</strong> Em grande parte do mundo, uma nota não é uma tecla estática, mas um gesto vivo de glissandos, vibratos e atrações em torno de um centro.
@@ -2865,8 +2865,8 @@ registerArticle({
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Escala sléndro (passos iguais de  240 ct)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Batimento ombak balinês ( 7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Escala sléndro (passos iguais de ~240 ct)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Batimento ombak balinês (~7 Hz)</button>
         </div>
 
         <h3>6. África Subsaariana &amp; Leste Asiático: polirritmia, blue notes &amp; a arte do silêncio</h3>
@@ -2885,7 +2885,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>1. Material sonoro &amp; afinação</strong>
-              <span>Ocidente: 12 passos fixos de 100 cents (12-TET). No mundo: sléndro de 5 notas ( 240 ct), 22 shrutis, makam de 53 comas ou centros vocais fluidos.</span>
+              <span>Ocidente: 12 passos fixos de 100 cents (12-TET). No mundo: sléndro de 5 notas (~240 ct), 22 shrutis, makam de 53 comas ou centros vocais fluidos.</span>
             </div>
           </div>
           <div class="song-cheat-row">

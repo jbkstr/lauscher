@@ -6938,7 +6938,7 @@ registerColocatedPhrases({
     ko: "파워 코드 (1–5)",
     hu: "Power chord (1–5)"
   },
-  "Dur-Sextakkord (1–3–5–6)": {
+  "Dur mit großer Sexte (1–3–5–6)": {
     fr: "Accord majeur 6 (1–3–5–6)",
     es: "Acorde mayor 6 (1–3–5–6)",
     it: "Maggiore sesta (1–3–5–6)",
@@ -6959,7 +6959,7 @@ registerColocatedPhrases({
     ko: "메이저 6 (1–3–5–6)",
     hu: "Dúr hatos akkord (1–3–5–6)"
   },
-  "Moll-Sextakkord (1–♭3–5–6)": {
+  "Moll mit großer Sexte (1–♭3–5–6)": {
     fr: "Accord mineur 6 (1–♭3–5–6)",
     es: "Acorde menor 6 (1–♭3–5–6)",
     it: "Minore sesta (1–♭3–5–6)",
@@ -7211,26 +7211,26 @@ registerColocatedPhrases({
     ko: "표준 (E)",
     hu: "Normál (E)"
   },
-  "Halbton tiefer (E♭)": {
+  "Halbton tiefer (Es)": {
     fr: "Demi-ton plus bas (Mi♭)",
     es: "Semitono más grave (Mi♭)",
     it: "Un semitono sotto (Mi♭)",
-    pl: "Pół tonu niżej (E♭)",
+    pl: "Pół tonu niżej (Es)",
     cs: "O půltón níž (Es)",
     uk: "На півтон нижче (E♭)",
     ur: "نصف سُر نیچا (E♭)",
     tr: "Yarım ses pes (Mi♭)",
     ar: "أخفض بنصف بُعد (E♭)",
-    sv: "Halvton ner (E♭)",
+    sv: "Halvton ner (Ess)",
     da: "Halvtone ned (Es)",
     no: "Halvtone ned (Ess)",
-    nl: "Halve toon lager (E♭)",
+    nl: "Halve toon lager (Es)",
     el: "Ένα ημιτόνιο κάτω (E♭)",
     fi: "Puoliaskelta alempana (Es)",
     pt: "Meio tom abaixo (E♭)",
     ja: "半音下げ（E♭）",
     ko: "반음 낮게 (E♭)",
-    hu: "Félhanggal mélyebb (E♭)"
+    hu: "Félhanggal mélyebb (Esz)"
   },
   "Bund {f}": {
     fr: "Case {f}",

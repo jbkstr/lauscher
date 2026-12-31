@@ -2035,7 +2035,7 @@ registerRenderers("vocals", {
           <strong>3. Resonaattori (ääniväylä ja formantit)</strong> Nielu, suu ja nenäontelo suodattavat surinan. Kieli, leuka, huulet ja pehmeä kitalaki siirtävät akustisia resonanssihuippuja, <em>formantteja</em> – ja lämmin ”U” muuttuu kirkkaaksi ”I”:ksi.
         </div>
         <div class="physics-fact-item">
-          <strong>4. Laulajan formantti ( 3 000 Hz)</strong> Koulutetut klassiset laulajat keskittävät alanielua avartamalla energiaa noin 2,8–3,2 kilohertsin alueelle – juuri siihen, missä orkesterin spektrissä on aukko – ja yksi vahvistamaton oopperaääni kuuluu 80 soittimen yli!
+          <strong>4. Laulajan formantti (~3 000 Hz)</strong> Koulutetut klassiset laulajat keskittävät alanielua avartamalla energiaa noin 2,8–3,2 kilohertsin alueelle – juuri siihen, missä orkesterin spektrissä on aukko – ja yksi vahvistamaton oopperaääni kuuluu 80 soittimen yli!
         </div>
       </div>
 
@@ -2148,7 +2148,7 @@ registerRenderers("vocals", {
           <strong>3. O ressonador (trato vocal &amp; formantes)</strong> A garganta, a boca e a cavidade nasal filtram esse zumbido. A posição da língua, da mandíbula, dos lábios e do palato mole desloca picos de ressonância chamados <em>formantes</em> e transforma um “U” quente em um “I” brilhante.
         </div>
         <div class="physics-fact-item">
-          <strong>4. O formante do cantor ( 3.000 Hz)</strong> Ao alargar a parte baixa da faringe, vozes líricas treinadas concentram energia em torno de 2,8–3,2 kHz, bem onde o espectro da orquestra enfraquece. Assim, uma única voz de ópera, sem microfone, atravessa com clareza 80 instrumentos!
+          <strong>4. O formante do cantor (~3.000 Hz)</strong> Ao alargar a parte baixa da faringe, vozes líricas treinadas concentram energia em torno de 2,8–3,2 kHz, bem onde o espectro da orquestra enfraquece. Assim, uma única voz de ópera, sem microfone, atravessa com clareza 80 instrumentos!
         </div>
       </div>
 

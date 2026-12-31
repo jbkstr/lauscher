@@ -2699,7 +2699,7 @@ const MODES_TRAINING_DATA = {
     vampOffsets: [[0, 3, 6, 10], [1, 5, 8]]
   },
   "harm_minor": {
-    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit ♯7",
+    key: "harm_minor", roman: "Harm. Moll", short: "Moll mit ♮7",
     label: "Harmonisch Moll (♭6 & Leitton 7)",
     intervals: [0, 2, 3, 5, 7, 8, 11, 12],
     charTurn: [0, 3, 7, 8, 11, 12],

@@ -163,8 +163,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "ar": "الأوركسترا السيمفونية (~70–100 موسيقي)",
         sv: "Symfoniorkestern (~70–100 musiker)",
         el: "Η συμφωνική ορχήστρα (~70–100 άτομα)",
-        fi: "Sinfoniaorkesteri ( 70–100 soittajaa)",
-        pt: "A orquestra sinfônica ( 70–100 músicos)",
+        fi: "Sinfoniaorkesteri (~70–100 soittajaa)",
+        pt: "A orquestra sinfônica (~70–100 músicos)",
         ja: "交響楽団（約70〜100人）",
         ko: "교향악단 (약 70–100명)",
         hu: "A szimfonikus zenekar (kb. 70–100 zenész)"
@@ -211,8 +211,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "ensembles", {
         "ar": "من ساب-باص الكونتراباص إلى بريق البيكولو (~28 Hz – > 4 kHz)",
         sv: "Kontrabas till piccolahöjd (ca 28 Hz – > 4 kHz)",
         el: "Από τα χαμηλά του κοντραμπάσου ως τη λάμψη του πίκολο (~28 Hz – > 4 kHz)",
-        fi: "Kontrabasson syvyyksistä pikkolon loistoon ( 28 Hz – > 4 kHz)",
-        pt: "Do subgrave do contrabaixo ao brilho do piccolo ( 28 Hz – > 4 kHz)",
+        fi: "Kontrabasson syvyyksistä pikkolon loistoon (~28 Hz – > 4 kHz)",
+        pt: "Do subgrave do contrabaixo ao brilho do piccolo (~28 Hz – > 4 kHz)",
         ja: "コントラバスの重低音からピッコロの輝きまで（約28 Hz〜4 kHz以上）",
         ko: "콘트라베이스부터 피콜로의 고음까지 (약 28 Hz – 4 kHz 이상)",
         hu: "A nagybőgőtől a piccolo magasáig (kb. 28 Hz – > 4 kHz)"

@@ -311,7 +311,7 @@ registerData("PHYSICS_OVERTONES", [
   {
     num: 7,
     note: text({
-      "de": "~B♭4*",
+      "de": "~B4*",
       "en": "~Bb4*",
       "fr": "~Sib4*",
       "es": "~Sib4*",
@@ -320,18 +320,18 @@ registerData("PHYSICS_OVERTONES", [
       "da": "~B4*",
       "no": "~B4*",
       "pl": "~b¹*",
-      "cs": "~B♭4*",
+      "cs": "~B4*",
       "tr": "~Si♭4*",
       "uk": "~Bb4*",
       "ur": "~Bb4*",
       "ar": "~Bb4*",
       sv: "~B♭4*",
       el: "~Σι♭4*",
-      fi: " B♭4*",
-      pt: " B♭4*",
+      fi: "~B4*",
+      pt: "~B♭4*",
       ja: "~Bb4*",
       ko: "~B♭4*",
-      hu: "~B♭4*"
+      hu: "~B4*"
     }),
     ratio: text({
       "de": "7x · Natur-7",
@@ -531,8 +531,8 @@ registerData("PHYSICS_OVERTONES", [
       "ar": "~F5/F#*",
       sv: "~F5/Fiss*",
       el: "~Φα5/Φα♯*",
-      fi: " F5/Fis*",
-      pt: " F5/F♯*",
+      fi: "~F5/Fis*",
+      pt: "~F5/F♯*",
       ja: "~F5/F#*",
       ko: "~F5/F♯*",
       hu: "~F5/Fisz*"

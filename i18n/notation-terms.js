@@ -2130,8 +2130,8 @@ const NOTATION_TERMS_I18N = {
       ar: "فيرماتا (قوس بنقطة): توقف النبض مؤقتاً وتطيل النغمة أو السكتة الموسومة حسب التذوق (غالباً نحو 1.5 إلى 2 ضعف المدة).",
       sv: "Fermat (båge med punkt): stannar upp pulsen och förlänger den markerade tonen eller pausen fritt (ofta ca 1,5–2× längre).",
       el: "Κορώνα (τόξο με τελεία): σταματά τον παλμό και κρατά τη νότα ή την παύση ελεύθερα (συχνά ~1,5–2× περισσότερο).",
-      fi: "Fermaatti (kaari ja piste): pysäyttää sykkeen ja pidentää merkittyä säveltä tai taukoa vapaasti (usein  1,5–2-kertaiseksi).",
-      pt: "Fermata (arco com ponto): suspende a contagem e prolonga livremente a nota ou a pausa marcada (muitas vezes  1,5–2× a duração).",
+      fi: "Fermaatti (kaari ja piste): pysäyttää sykkeen ja pidentää merkittyä säveltä tai taukoa vapaasti (usein ~1,5–2-kertaiseksi).",
+      pt: "Fermata (arco com ponto): suspende a contagem e prolonga livremente a nota ou a pausa marcada (muitas vezes ~1,5–2× a duração).",
       ja: "フェルマータ（弧と点）：拍を止め、付いている音符や休符を自由に長くのばします（1.5〜2倍ほどのことが多い）。",
       ko: "늘임표(점이 있는 활 모양, 페르마타): 박을 멈추고 표시된 음표나 쉼표를 알맞게 늘여요(흔히 약 1.5~2배).",
       hu: "Korona (fermata, ív ponttal): megállítja a lüktetést, és ízlés szerint megnyújtja a jelölt hangot vagy szünetet (gyakran kb. 1,5–2×-esére)."

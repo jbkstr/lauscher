@@ -1565,7 +1565,7 @@ const EXAM_CATEGORY_LEVELS = {
       {
         id: "modes_l3",
         levelNumber: 3,
-        title: { de: "Stufe 3 • Alle 8 Kirchentonarten", en: "Level 3 • All 8 Modes" },
+        title: { de: "Stufe 3 • Alle 7 Modi + Harmonisch Moll", en: "Level 3 • All 7 Modes + Harmonic Minor" },
         desc: {
           de: "Inkl. Lokrisch & Harmonisch Moll mit freien Grundtönen",
           en: "Includes Locrian & Harmonic Minor over rotating root notes"

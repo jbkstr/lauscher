@@ -869,7 +869,7 @@ function getCircleEntryDisplay(entry) {
     : (isEn ? entry.minorEn : (useIntl ? entry.minorIntl : entry.minorDe));
   const chordRoots = useIntl
     ? entry.notesIntl
-    : entry.notesIntl.map(n => (n === "B" ? "H" : n === "Bb" ? "B" : n));
+    : entry.notesDe.map(localizeGermanNoteName);
   return {
     lang,
     isEn,
@@ -901,7 +901,7 @@ function getCircleScaleAndChords(entry, ringMode = "major") {
     const specs = [
       { deg: "I",   degIdx: 0, off: 0,  triad: [0, 4, 7],      suffix: "",  roleDe: "Tonika",        roleEn: "Tonic",        roleFr: "Tonique",        primary: true },
       { deg: "ii",  degIdx: 1, off: 2,  triad: [2, 5, 9],      suffix: "m", roleDe: "Subd.-Par.",    roleEn: "Supertonic",   roleFr: "Sus-tonique",    primary: false },
-      { deg: "iii", degIdx: 2, off: 4,  triad: [4, 7, 11],     suffix: "m", roleDe: "Mediante",      roleEn: "Mediant",      roleFr: "Médiante",       primary: false },
+      { deg: "iii", degIdx: 2, off: 4,  triad: [4, 7, 11],     suffix: "m", roleDe: "Dom.-Par.",     roleEn: "Mediant",      roleFr: "Médiante",       primary: false },
       { deg: "IV",  degIdx: 3, off: 5,  triad: [5, 9, 12],     suffix: "",  roleDe: "Subdominante",  roleEn: "Subdominant",  roleFr: "Sous-dom.",      primary: true },
       { deg: "V",   degIdx: 4, off: 7,  triad: [7, 11, 14],    suffix: "",  roleDe: "Dominante",     roleEn: "Dominant",     roleFr: "Dominante",      primary: true },
       { deg: "V7",  degIdx: 4, off: 7,  triad: [7, 11, 14, 17],suffix: "7", roleDe: "Dom.-7",        roleEn: "Dom. 7th",     roleFr: "Dom. 7e",        primary: false },
@@ -927,12 +927,12 @@ function getCircleScaleAndChords(entry, ringMode = "major") {
   const scaleLabels = [...rotNotes, rotNotes[0]];
   const specs = [
     { deg: "i",   degIdx: 0, off: 0,  triad: [0, 3, 7],      suffix: "m", roleDe: "Moll-Tonika",  roleEn: "Minor tonic",  roleFr: "Tonique min.",   primary: true },
-    { deg: "ii°", degIdx: 1, off: 2,  triad: [2, 5, 8],      suffix: "°", roleDe: "Vermindert",   roleEn: "Half/dim",     roleFr: "Diminué",        primary: false },
+    { deg: "ii°", degIdx: 1, off: 2,  triad: [2, 5, 8],      suffix: "°", roleDe: "Vermindert",   roleEn: "Diminished",   roleFr: "Diminué",        primary: false },
     { deg: "III", degIdx: 2, off: 3,  triad: [3, 7, 10],     suffix: "",  roleDe: "Dur-Parallele",roleEn: "Relative maj", roleFr: "Relatif maj.",   primary: true },
     { deg: "iv",  degIdx: 3, off: 5,  triad: [5, 8, 12],     suffix: "m", roleDe: "Moll-Subd.",   roleEn: "Minor subdom", roleFr: "Sous-dom. min.", primary: true },
     { deg: "v",   degIdx: 4, off: 7,  triad: [7, 10, 14],    suffix: "m", roleDe: "Nat. Dom.",    roleEn: "Minor dom",    roleFr: "Dom. nat.",      primary: false },
     { deg: "V7",  degIdx: 4, off: 7,  triad: [7, 11, 14, 17],suffix: "7", roleDe: "Harm. Dom.7",  roleEn: "Harm. Dom.7",  roleFr: "Dom. harm. 7",   primary: true },
-    { deg: "VI",  degIdx: 5, off: 8,  triad: [8, 12, 15],    suffix: "",  roleDe: "Submediante",  roleEn: "Submediant",   roleFr: "Sus-dom.",       primary: false },
+    { deg: "VI",  degIdx: 5, off: 8,  triad: [8, 12, 15],    suffix: "",  roleDe: "Tonika-Gegenkl.", roleEn: "Submediant",   roleFr: "Sus-dom.",       primary: false },
     { deg: "VII", degIdx: 6, off: 10, triad: [10, 14, 17],   suffix: "",  roleDe: "Subtonika",    roleEn: "Subtonic",     roleFr: "Sous-tonique",   primary: false }
   ];
   const minorRoles = LOCALIZED_KNOWLEDGE_BY_LANG[disp.lang]?.circleRoles?.minor;
@@ -1099,7 +1099,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
   } else {
     // Schritte der Dreh-Modulation einzeln, damit sie nur zwischen den Schritten umbrechen
     const pivotSteps = safeRing === "minor"
-      ? [`${curDisp.minorWheel} (i)`, `${leftDisp.minorWheel} (iv)`, "V7", `${curDisp.majorFull} (III)`]
+      ? [`${curDisp.minorWheel} (i)`, `${leftDisp.minorWheel} (iv = ii)`, "V7", `${curDisp.majorFull} (III)`]
       : [`${curDisp.majorFull} (I)`, `${curDisp.minorWheel} (vi = ii)`, "V7", rightDisp.majorFull];
     tabBodyHTML = `
       <div class="cof-mod-grid">
@@ -1110,7 +1110,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
         </div>
         <div class="cof-mod-box">
           <strong>${lc("Selbe Töne / Stärkster Kontrast", "Same Notes / Furthest Contrast", "Mêmes notes / Contraste maximal")}</strong>
-          ${lc("Parallele:", "Parallel:", "Relatif :")} <code>${parallelTitle}</code><br>
+          ${lc("Parallele:", "Relative:", "Relatif :")} <code>${parallelTitle}</code><br>
           ${lc("Tritonus-Pol (6 Schritte):", "Tritone Pole (6 steps):", "Pôle triton (6 pas) :")} <code>${safeRing === "minor" ? triDisp.minorFull : triDisp.majorFull}</code>
         </div>
       </div>
@@ -1119,11 +1119,17 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
         <ol class="cof-pivot-path" dir="ltr">
           ${pivotSteps.map(step => `<li><span>${step}</span></li>`).join("")}
         </ol>
-        <span>${lc(
-          "Ein gemeinsamer Mollakkord dient als Drehachse und leitet das Ohr unauffällig in die Nachbartonart.",
-          "Notice how one shared minor chord smoothly pivots the ear into the neighboring key.",
-          "Remarque comment un accord mineur commun sert de pivot pour glisser en douceur vers la tonalité voisine."
-        )}</span>
+        <span>${safeRing === "minor"
+          ? lc(
+            "Ein gemeinsamer Mollakkord dient als Drehachse und leitet das Ohr unauffällig in die Paralleltonart.",
+            "Notice how one shared minor chord smoothly pivots the ear into the relative major.",
+            "Remarque comment un accord mineur commun sert de pivot pour glisser en douceur vers le relatif majeur."
+          )
+          : lc(
+            "Ein gemeinsamer Mollakkord dient als Drehachse und leitet das Ohr unauffällig in die Nachbartonart.",
+            "Notice how one shared minor chord smoothly pivots the ear into the neighboring key.",
+            "Remarque comment un accord mineur commun sert de pivot pour glisser en douceur vers la tonalité voisine."
+          )}</span>
       </div>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-cof-mod="${activeCadenceMidi}" data-key-mode="${safeRing}">▶ ${lc("Modulation anhören", "Hear Smooth Modulation", "Écouter la modulation")}</button>

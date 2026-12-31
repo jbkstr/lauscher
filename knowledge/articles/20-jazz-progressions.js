@@ -225,9 +225,9 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitution</h3>
-        <p>Erstat G7 med D♭7 (♭II7). Grundtonerne G og Des ligger én tritonus fra hinanden. Begge guide tones H og F fra G7 bliver værende i klangen. I D♭7 kaldes H nu Ces. Terts og septim skifter roller. Bassen går i to halvtonetrin fra D via Des til C.</p>
+        <p>Erstat G7 med Des7 (♭II7). Grundtonerne G og Des ligger én tritonus fra hinanden. Begge guide tones H og F fra G7 bliver værende i klangen. I Des7 kaldes H nu Ces. Terts og septim skifter roller. Bassen går i to halvtonetrin fra D via Des til C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
-        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`,
     no: `
       <div class="article-body">
@@ -247,9 +247,9 @@ registerArticle({
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Tritonussubstitusjon</h3>
-        <p>Erstatt G7 med D♭7 (♭II7). Grunntonene G og Dess ligger én tritonus fra hverandre. Begge guide tones H og F fra G7 blir værende i klangen. I D♭7 kalles H nå Cess. Ters og septim bytter roller. Bassen går i to halvtonetrinn fra D via Dess til C.</p>
+        <p>Erstatt G7 med Dess7 (♭II7). Grunntonene G og Dess ligger én tritonus fra hverandre. Begge guide tones H og F fra G7 blir værende i klangen. I Dess7 kalles H nå Cess. Ters og septim bytter roller. Bassen går i to halvtonetrinn fra D via Dess til C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
-        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Dess7 – Cmaj7</button>
       </div>`,
     pl: `
       <div class="article-body">
@@ -261,17 +261,17 @@ registerArticle({
           <p>Dm7 leży na drugim stopniu. Połączenie ii7–V7–Imaj7 nazywamy w skrócie ii–V–I. Dźwięk F z Dm7 zostaje w G7, a potem opada o półton na E. W drugim przykładzie bas startuje na czwartym stopniu.</p>
         </div>
         <h3>W moll</h3>
-        <p>Nad dźwiękiem D słyszysz teraz F, A♭ i C. Kwinta zmniejszona A♭ zamienia Dm7 w akord półzmniejszony (iiø7). Porównaj go z Fm7 (iv7). Tutaj G7 rozwiązuje się na zwykły trójdźwięk c-moll.</p>
+        <p>Nad dźwiękiem D słyszysz teraz F, As i C. Kwinta zmniejszona As zamienia Dm7 w akord półzmniejszony (iiø7). Porównaj go z Fm7 (iv7). Tutaj G7 rozwiązuje się na zwykły trójdźwięk c-moll.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-two">▶ Dm7♭5 – G7 – Cm</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="minor-four">▶ Fm7 – G7 – Cm</button>
         <h3>Turnaround prowadzi z powrotem na początek</h3>
-        <p>Posłuchaj tej progresji dwa razy z rzędu. Otwarte zakończenie na G7 znów ciągnie do Cmaj7. W drugim przykładzie tercja akordu Am7 podnosi się z C na C♯. Dzięki temu vi7 staje się dominantą wtrąconą A7 (VI7), która dąży do Dm7.</p>
+        <p>Posłuchaj tej progresji dwa razy z rzędu. Otwarte zakończenie na G7 znów ciągnie do Cmaj7. W drugim przykładzie tercja akordu Am7 podnosi się z C na Cis. Dzięki temu vi7 staje się dominantą wtrąconą A7 (VI7), która dąży do Dm7.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-minor">▶ Cmaj7 – Am7 – Dm7 – G7</button>
         <button type="button" class="btn-tool" data-play-jazz-progression="turn-dominant">▶ Cmaj7 – A7 – Dm7 – G7</button>
         <h3>Substytucja trytonowa</h3>
-        <p>Zastąp G7 akordem D♭7 (♭II7). Ich prymy G i D♭ dzieli tryton. Oba dźwięki prowadzące z G7 — B i F — nadal brzmią w tym współbrzmieniu. W D♭7 dźwięk B zapisujemy jako C♭. Tercja i septyma zamieniają się rolami. Bas schodzi o dwa półtony z D przez D♭ do C.</p>
+        <p>Zastąp G7 akordem Des7 (♭II7). Ich prymy G i Des dzieli tryton. Oba dźwięki prowadzące z G7 — H i F — nadal brzmią w tym współbrzmieniu. W Des7 dźwięk H zapisujemy jako Ces. Tercja i septyma zamieniają się rolami. Bas schodzi o dwa półtony z D przez Des do C.</p>
         <button type="button" class="btn-tool" data-play-jazz-progression="fifth">▶ Dm7 – G7 – Cmaj7</button>
-        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – D♭7 – Cmaj7</button>
+        <button type="button" class="btn-tool" data-play-jazz-progression="substitute">▶ Dm7 – Des7 – Cmaj7</button>
       </div>`,
     cs: `
       <div class="article-body">

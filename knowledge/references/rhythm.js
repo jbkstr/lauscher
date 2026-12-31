@@ -55,9 +55,9 @@ registerRenderers("rhythm", {
       <ul class="k-physics-list">
         <li><strong>Ganze &amp; Halbe Noten:</strong> Klingende Flächen, die 4 bzw. 2 Schläge lang aushalten.</li>
         <li><strong>Viertelnoten:</strong> Genau 1 Ton pro Grundschlag (<em>1 – 2 – 3 – 4</em>).</li>
-        <li><strong>Achtelnoten:</strong> 2 gleichmäßige Schläge pro Puls (<em>1-und – 2-und</em>).</li>
-        <li><strong>Triolen:</strong> 3 gleichmäßige Schläge in derselben Zeit (<em>1-er-lei – 2-er-lei</em>).</li>
-        <li><strong>Sechzehntelnoten:</strong> 4 schnelle Schläge pro Puls (<em>1-e-und-e</em>) – der Motor für Funk und Rap-Hi-Hats.</li>
+        <li><strong>Achtelnoten:</strong> 2 gleichmäßige Töne pro Schlag (<em>1-und – 2-und</em>).</li>
+        <li><strong>Triolen:</strong> 3 gleichmäßige Töne in derselben Zeit (<em>1-er-lei – 2-er-lei</em>).</li>
+        <li><strong>Sechzehntelnoten:</strong> 4 schnelle Töne pro Schlag (<em>1-e-und-e</em>) – der Motor für Funk und Rap-Hi-Hats.</li>
       </ul>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Viertel (1x)</button>
@@ -430,9 +430,9 @@ registerRenderers("rhythm", {
       <ul class="k-physics-list">
         <li><strong>Hel- &amp; halvnoder:</strong> Lange toner som varer henholdsvis 4 slag eller 2 slag.</li>
         <li><strong>Fjerdedelsnoder:</strong> Præcis på hvert hovedslag (<em>1 – 2 – 3 – 4</em>).</li>
-        <li><strong>Ottendedelsnoder:</strong> To lige slag per puls (<em>1-og – 2-og</em>).</li>
+        <li><strong>Ottendedelsnoder:</strong> To lige toner pr. slag (<em>1-og – 2-og</em>).</li>
         <li><strong>Trioler:</strong> Tre lige noder jævnt fordelt over ét slag (<em>1-tri-ol – 2-tri-ol</em>).</li>
-        <li><strong>Sekstendedelsnoder:</strong> Fire tætte slag per puls (<em>1-e-og-a</em>) – motoren i funkgrooves og trap-hihats.</li>
+        <li><strong>Sekstendedelsnoder:</strong> Fire tætte toner pr. slag (<em>1-e-og-a</em>) – motoren i funkgrooves og trap-hihats.</li>
       </ul>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Fjerdedele (1×)</button>
@@ -554,9 +554,9 @@ registerRenderers("rhythm", {
       <ul class="k-physics-list">
         <li><strong>Hel- &amp; halvnoter:</strong> Lange toner som varer henholdsvis 4 slag eller 2 slag.</li>
         <li><strong>Fjerdedelsnoter:</strong> Nøyaktig på hvert hovedslag (<em>1 – 2 – 3 – 4</em>).</li>
-        <li><strong>Åttendedelsnoter:</strong> To like slag per puls (<em>1-og – 2-og</em>).</li>
+        <li><strong>Åttendedelsnoter:</strong> To like toner per slag (<em>1-og – 2-og</em>).</li>
         <li><strong>Trioler:</strong> Tre like noter jevnt fordelt over ett slag (<em>1-tri-ol – 2-tri-ol</em>).</li>
-        <li><strong>Sekstendedelsnoter:</strong> Fire tette slag per puls (<em>1-e-og-a</em>) – motoren i funkgroover og trap-hihats.</li>
+        <li><strong>Sekstendedelsnoter:</strong> Fire tette toner per slag (<em>1-e-og-a</em>) – motoren i funkgroover og trap-hihats.</li>
       </ul>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Fjerdedeler (1×)</button>
@@ -1787,9 +1787,9 @@ registerRenderers("rhythm", {
       <ul class="k-physics-list">
         <li><strong>Helnoter &amp; halvnoter:</strong> Klingande ytor som hålls i 4 respektive 2 slag.</li>
         <li><strong>Fjärdedelar:</strong> Exakt 1 ton per grundslag (<em>1 – 2 – 3 – 4</em>).</li>
-        <li><strong>Åttondelar:</strong> 2 jämna slag per puls (<em>1-och – 2-och</em>).</li>
-        <li><strong>Trioler:</strong> 3 jämna slag på samma tid (<em>1-tri-ol – 2-tri-ol</em>).</li>
-        <li><strong>Sextondelar:</strong> 4 snabba slag per puls (<em>1-e-och-a</em>), motorn i funk och i hiphopens hi-hat.</li>
+        <li><strong>Åttondelar:</strong> 2 jämna toner per slag (<em>1-och – 2-och</em>).</li>
+        <li><strong>Trioler:</strong> 3 jämna toner på samma tid (<em>1-tri-ol – 2-tri-ol</em>).</li>
+        <li><strong>Sextondelar:</strong> 4 snabba toner per slag (<em>1-e-och-a</em>), motorn i funk och i hiphopens hi-hat.</li>
       </ul>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Fjärdedelar (1x)</button>

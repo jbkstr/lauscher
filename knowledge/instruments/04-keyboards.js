@@ -236,8 +236,8 @@ registerEntry("INSTRUMENT_MODULES_DATA", "keyboards", {
         "ar": "تعديل متساوٍ ممتد (~230 وتراً)",
         sv: "Liksvävande med stretchstämning (~230 strängar)",
         el: "Συγκερασμένο με άνοιγμα στις άκρες (~230 χορδές)",
-        fi: "Tasavireinen, venytetty viritys ( 230 kieltä)",
-        pt: "Temperamento igual com oitavas esticadas ( 230 cordas)",
+        fi: "Tasavireinen, venytetty viritys (~230 kieltä)",
+        pt: "Temperamento igual com oitavas esticadas (~230 cordas)",
         ja: "12平均律、ストレッチ調律（弦は約230本）",
         ko: "평균율 (줄 약 230개)",
         hu: "Egyenletesen temperált (kb. 230 húr)"
