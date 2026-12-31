@@ -9,6 +9,7 @@ paths:
   - "js/tap-latency.js"
   - "js/rhythm-tap.js"
   - "js/listen-only.js"
+  - "js/knowledge-demos.js"
   - "js/phrasing.js"
   - "js/piano-comping.js"
   - "js/instrument-mix.js"

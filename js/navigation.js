@@ -234,7 +234,11 @@ const LAZY_MODULE_SPECS = {
   "rhythm-wheel": {
     check: () => typeof mountRhythmWheel === "function"
   },
+  "knowledge-demos": {
+    check: () => typeof bindKnowledgeAudioButtons === "function"
+  },
   "knowledge-ui": {
+    deps: ["knowledge-demos"],
     check: () => typeof renderKnowledgeHub === "function"
   },
   "custom-theme-editor": {

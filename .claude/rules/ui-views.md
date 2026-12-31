@@ -7,6 +7,7 @@ paths:
   - "js/categories-notation.js"
   - "js/categories-quickmix.js"
   - "js/knowledge-ui.js"
+  - "js/knowledge-demos.js"
   - "js/exam.js"
   - "js/exam-setup.js"
   - "js/exam-review.js"

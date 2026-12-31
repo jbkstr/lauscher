@@ -58,6 +58,7 @@ JS_GROUPS = {
     "web-move": ["main"],
     "app-install": ["modals"],
     "settings-share": ["settings", "modals", "welcome"],
+    "knowledge-demos": ["knowledge-detail", "tools"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],
     "why-sound": ["exercise"],
