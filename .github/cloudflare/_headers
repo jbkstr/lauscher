@@ -1,8 +1,8 @@
 # „no-transform“ verbietet Cloudflare, die Seiten zu verändern, etwa die Skripte von Web Analytics
 # (Zählung) oder Bot Fight Mode (Prüfskript mit Cookie) einzufügen.
-# Nur für HTML: Die Angabe schaltet auch die Komprimierung ab, Skripte und Klänge sollen klein bleiben.
-/
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
+# Die Angabe schaltet auch die Komprimierung ab. Deshalb gilt sie nur für die kleinen Seiten, nie für Skripte und Klänge
+# und nicht für die App selbst („/“ und „/index.html“): rund 420 KB, komprimiert unter 70 KB. Dort sperrt die CSP
+# Skripte von fremden Adressen (Web Analytics), und deploy.yml prüft nach jedem Hochladen, ob die Seite unverändert ankommt.
 /android
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /lehrkraefte
@@ -13,3 +13,7 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /entdecken
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+# Nimmt die Angabe aus „/*.html“ zurück (ohne „!“ würde Cloudflare beide Werte aneinanderhängen)
+/index.html
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
