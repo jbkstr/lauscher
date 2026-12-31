@@ -17,7 +17,7 @@
 | 31.12.2026 | Claude 1 | Einsteiger-Tour in der Einführung gekürzt, in allen 21 Sprachen: „Die Bausteine der Musik“ mit je zwei Klängen zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul), erste Übung per Tipp wählen, drei kurze Tipps. | [244](https://github.com/jbkstr/lauscher/pull/244) |
 
 ## Gerade in Arbeit
-
+- **Über** (Codex, `codex/entdecken-button`): „Lauscher entdecken“ als einheitlicher Knopf. Offen ist die PR-Freigabe.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
