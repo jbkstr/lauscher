@@ -1,6 +1,7 @@
 ---
 paths:
   - "js/navigation.js"
+  - "js/lazy-modules.js"
   - "css/base-nav-views.css"
 ---
 

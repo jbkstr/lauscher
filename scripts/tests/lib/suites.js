@@ -33,7 +33,7 @@ const SUITES = {
   },
   "guards-architecture": {
     title: "Architektur-Paritäten (Modals, Popovers, Hintergrund-Stopp, Testabdeckung)",
-    files: ["index.html", "app.js", "js/session-registry.js", "js/navigation.js", "scripts/tests/lib/suites.js"]
+    files: ["index.html", "app.js", "js/session-registry.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js", "scripts/tests/lib/suites.js"]
   },
 
   // ---------- Kern & Übungen ----------
@@ -63,27 +63,27 @@ const SUITES = {
   },
   "home-return": {
     title: "Begrüßung und leichte Aufgaben nach einer langen Pause",
-    files: ["js/home-return.js", "js/reminders.js", "js/daily-round.js", "js/navigation.js"]
+    files: ["js/home-return.js", "js/reminders.js", "js/daily-round.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js"]
   },
   "hearing-comparison": {
     title: "Mein Hörvergleich (Aufgabenplan, Auswertung, Speicherung, Einstiege, Ergebnis und Nachhören)",
-    files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile-schema.js", "js/profile.js", "js/navigation.js", "js/onboarding.js", "js/learning-paths.js", "js/practice-insights.js", "js/musical-encore.js", "js/daily-round.js", "app.js"]
+    files: ["js/hearing-comparison*.js", "audio.js", "js/catalogs.js", "js/profile-schema.js", "js/profile.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js", "js/onboarding.js", "js/learning-paths.js", "js/practice-insights.js", "js/musical-encore.js", "js/daily-round.js", "app.js"]
   },
   "listening-aid": {
     title: "Hörhilfe für Dur und Moll sowie Quarte und Quinte, Rat nach vielen Fehlern (Anlass, Ablauf, Rückkehr, getrennte Wertung)",
-    files: ["js/listening-aid.js", "js/major-minor-break.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercise-stage.js", "js/navigation.js"]
+    files: ["js/listening-aid.js", "js/major-minor-break.js", "js/learning-paths.js", "js/practice-insights.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/exercise-stage.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js"]
   },
   "answer-selection": {
     title: "Eigene Antwort-Auswahl (Übungen, gleich häufige Fragen, Grenzen, Wertung, Fenster)",
-    files: ["js/answer-selection.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/phrase-listening.js", "js/jazz-voicings.js", "js/intonation.js", "js/exercise-stage.js", "js/knowledge-bridge.js", "js/navigation.js"]
+    files: ["js/answer-selection.js", "js/generators.js", "js/review-memory.js", "js/root-choice.js", "js/notation-generators.js", "js/phrase-listening.js", "js/jazz-voicings.js", "js/intonation.js", "js/exercise-stage.js", "js/knowledge-bridge.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js"]
   },
   "inner-hearing": {
     title: "Stell dir die Quinte vor (Aufgabenplan, Ablauf, Klang, Abbruch, getrennte Wertung)",
-    files: ["js/inner-hearing.js", "js/categories-intervals.js", "js/navigation.js"]
+    files: ["js/inner-hearing.js", "js/categories-intervals.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js"]
   },
   "ending-quiz": {
     title: "In der Zugabe selbst heraushören (Phrasen, Angebot, Ablauf, Rückkehr)",
-    files: ["js/ending-quiz.js", "js/musical-encore.js", "js/daily-round.js", "js/learning-paths.js", "js/navigation.js"]
+    files: ["js/ending-quiz.js", "js/musical-encore.js", "js/daily-round.js", "js/learning-paths.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js"]
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
@@ -243,7 +243,7 @@ const SUITES = {
   },
   "navigation": {
     title: "Routing, Modals, Popovers, Zurück & Hintergrund-Stopp",
-    files: ["js/session-registry.js", "js/navigation.js", "js/whats-new.js", "js/home-staff.js", "version.js", "app.js"]
+    files: ["js/session-registry.js", "js/navigation.js", "js/lazy-modules.js", "js/about-window.js", "js/whats-new.js", "js/home-staff.js", "version.js", "app.js"]
   },
   "a11y-focus": {
     title: "Fokus beim Seitenwechsel und Neuaufbau, Listentasten, Namen & Zustände",

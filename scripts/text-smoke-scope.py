@@ -41,6 +41,7 @@ JS_GROUPS = {
     "practice-insights": ["account", "main"],
     "achievements": ["account"],
     "navigation": ["settings", "modals", "main"],
+    "about-window": ["modals"],
     "onboarding": ["welcome", "main"],
     "daily-round": ["modals", "main"],
     **dict.fromkeys(["closing-music", "closing-music-score", "closing-music-performance",

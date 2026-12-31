@@ -58,6 +58,6 @@ module.exports = (t) => {
       assert.ok(worker.includes(`"./${page}"`), page);
     }
     assert.match(read("index.html"), /data-about-action="teachers"/);
-    assert.match(read("js/navigation.js"), /action === "teachers"/);
+    assert.match(read("js/about-window.js"), /action === "teachers"/);
   });
 };

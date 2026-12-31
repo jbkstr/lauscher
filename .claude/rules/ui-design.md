@@ -3,6 +3,7 @@ paths:
   - "css/*.css"
   - "index.html"
   - "js/navigation.js"
+  - "js/about-window.js"
   - "js/a11y-focus.js"
   - "js/glass-controls.js"
   - "js/home-staff.js"
