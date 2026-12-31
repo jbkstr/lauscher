@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 31.12.2026 | Claude 2 | Schnellerer Start: Startbildschirm geht weg, sobald die App bereit ist, kleine Lauschebär-Posen laden nach, neue Fassungen laden nur noch im Hintergrund oder beim Öffnen neu. | – |
+| 31.12.2026 | Claude 2 | Schnellerer Start: Startbildschirm geht weg, sobald die App bereit ist, kleine Lauschebär-Posen laden nach, neue Fassungen laden nur noch im Hintergrund oder beim Öffnen neu. | [251](https://github.com/jbkstr/lauscher/pull/251) |
 | 31.12.2026 | Claude 1 | Kombi-Prüfungen Leistungsfach und Hochschulgrundlagen: Diktat „Wie in der echten Prüfung“ als dritte Wahl unter „Wiederholungs-Limit“, in allen 21 Sprachen (`isRealExamDictation`). | [250](https://github.com/jbkstr/lauscher/pull/250) |
 | 31.12.2026 | Codex | „Lauscher entdecken“ ist im Über-Fenster ein Knopf wie die übrigen Einträge. | [249](https://github.com/jbkstr/lauscher/pull/249) |
 | 31.12.2026 | Codex | `/entdecken` in DE und EN mit sechs Hörvergleichen und Übungseinstiegen. Verlinkt auf `/android` und in Über hinter „Lauscher teilen“. | [248](https://github.com/jbkstr/lauscher/pull/248) |
