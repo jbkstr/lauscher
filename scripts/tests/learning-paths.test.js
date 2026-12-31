@@ -1080,10 +1080,15 @@ module.exports = t => {
     assert.equal(title(), "Akkorde");
     state.settings.explorerMode = false;
 
-    // „Empfohlener Startpunkt“ im Onboarding ist eine Wahl und gilt weiter
-    sb.applyWelcomeBeginnerPreset();
-    start();
-    assert.deepEqual([state.profile.practice.mode, title()], ["interval-melodic", "Intervalle"]);
+    // Die erste Übung aus der Einsteiger-Tour ist eine Wahl und gilt weiter, samt leichtester Stufe
+    for (const [key, mode, setting, level, label] of [
+      ["chords", "interval-chords", "chordDifficulty", 6, "Akkorde"], ["melody", "melody", "melodyRange", "do-fa", "Melodien"],
+      ["intervals", "interval-melodic", "intervalDifficulty", 1, "Intervalle"]
+    ]) {
+      sb.chooseWelcomeFirstExercise(key);
+      start();
+      assert.deepEqual([state.profile.practice.mode, state.settings[setting], title()], [mode, level, label]);
+    }
     // Übungsstände älterer Versionen: Der App-Standard „cadence“ war nie eine Wahl
     state.profile.practice = { mode: "cadence" };
     start();

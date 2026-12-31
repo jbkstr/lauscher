@@ -182,6 +182,9 @@ const LAZY_MODULE_SPECS = {
   "whats-new": {
     check: () => typeof getWhatsNewData === "function"
   },
+  "welcome-blocks": {
+    check: () => typeof playWelcomeBlock === "function"
+  },
   "inner-hearing": {
     check: () => typeof openInnerHearing === "function",
     init: () => initInnerHearing()

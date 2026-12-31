@@ -41,6 +41,13 @@ const ALL_WELCOME_WIZARD_STEPS = [
   "welcomeStepGreet"
 ];
 
+/** Einsteiger-Tour, Seite 2: leichte erste Übungen, jeweils auf der leichtesten Stufe */
+const WELCOME_FIRST_EXERCISES = {
+  intervals: { mode: "interval-melodic", intervalDifficulty: 1 },
+  chords: { mode: "interval-chords", chordDifficulty: CHORD_ENTRY_LEVEL },
+  melody: { mode: "melody", melodyRange: "do-fa" }
+};
+
 const _welcomeOnboardingState = {
   currentStep: 0,
   start: null,                 // Antwort auf „Wie möchtest du anfangen?“: "new", "known" oder noch keine
@@ -48,7 +55,7 @@ const _welcomeOnboardingState = {
   keptExplorer: false,
   showAllPaths: false,
   beginnerIntroOptIn: false,
-  beginnerPresetApplied: false,
+  firstExercise: null,         // gewählte erste Übung der Einsteiger-Tour (WELCOME_FIRST_EXERCISES)
   shared: null,                // Geteilte Einstellungen aus einem Link: { payload, baseline, undo, fromUrl }
   homework: null,              // Hausaufgabe aus einem Link, solange ihre Karte im Assistenten steht
   selecting: false,
@@ -115,7 +122,7 @@ function pauseWelcomeOnboardingForBackground() {
     clearTimeout(_welcomeOnboardingState.autoTimer);
     _welcomeOnboardingState.autoTimer = null;
   }
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   const activeSteps = getActiveWelcomeWizardSteps();
   const activeStepId = activeSteps[_welcomeOnboardingState.currentStep];
   if (activeStepId === "welcomeStepGreet") {
@@ -124,20 +131,27 @@ function pauseWelcomeOnboardingForBackground() {
   }
 }
 
+/** Hörbeispiele der Schritte anhalten (js/welcome-first-sound.js und das Lazy-Modul js/welcome-blocks.js) */
+function stopWelcomeSounds() {
+  stopWelcomeFirstSound();
+  if (typeof stopWelcomeBlocks === "function") stopWelcomeBlocks();
+}
+
+/** Hörbeispiel aus „Die Bausteine der Musik“ (Lazy-Modul js/welcome-blocks.js) */
+function pressWelcomeBlock(key) {
+  prepareAudioNonBlocking(); // iPhone: direkt beim Tipp
+  ensureLazyModuleLoaded("welcome-blocks").then(ok => { if (ok) playWelcomeBlock(key); });
+}
+
 function getWelcomeText(key, fallback) {
   const lang = state?.settings?.language || "de";
   return (typeof getStaticI18nText === "function" && getStaticI18nText(key, lang)) || fallback;
 }
 
 function syncWelcomeBeginnerUI() {
-  const presetBtn = document.getElementById("welcomeApplyBeginnerSetupBtn");
-  if (presetBtn) {
-    const applied = Boolean(_welcomeOnboardingState.beginnerPresetApplied);
-    presetBtn.classList.toggle("is-applied", applied);
-    presetBtn.textContent = applied
-      ? getWelcomeText("welcome.begApplyPresetDone", "✓ Empfohlener Startpunkt (Intervalle • Stufe 1) ausgewählt")
-      : getWelcomeText("welcome.begApplyPresetBtn", "Empfohlenen Startpunkt (Intervalle • Stufe 1) auswählen");
-  }
+  document.querySelectorAll("[data-welcome-first-exercise]").forEach(btn => {
+    setToggleActive(btn, btn.dataset.welcomeFirstExercise === _welcomeOnboardingState.firstExercise);
+  });
   const greetBegBtn = document.getElementById("welcomeGreetBeginnerBtn");
   if (greetBegBtn) {
     greetBegBtn.classList.toggle("hidden", _welcomeOnboardingState.beginnerIntroOptIn);
@@ -181,16 +195,12 @@ function setWelcomeFocuses(focuses) {
   renderHomeProfileGreeting();
 }
 
-function applyWelcomeBeginnerPreset() {
-  _welcomeOnboardingState.beginnerPresetApplied = true;
-  if (state?.settings) {
-    // Empfohlener Startpunkt: Intervalle melodisch aufwärts, Stufe 1
-    state.settings.mode = "interval-melodic";
-    state.settings.intervalDifficulty = 1;
-  }
+function chooseWelcomeFirstExercise(key) {
+  if (!WELCOME_FIRST_EXERCISES[key]) return;
+  _welcomeOnboardingState.firstExercise = key;
+  Object.assign(state.settings, WELCOME_FIRST_EXERCISES[key]);
   if (!state.profile) state.profile = createDefaultProfile();
-  // Lernschwerpunkt bleibt unverändert (es gibt keinen eigenen Intervall-Schwerpunkt).
-  // Startpunkt als Übungsstand merken, sonst gilt er nach einem Neustart vor der ersten Übung nicht mehr
+  // Lernschwerpunkt bleibt unverändert. Die Wahl als Übungsstand merken, sonst gilt sie nach einem Neustart vor der ersten Übung nicht mehr
   if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
   saveUserProfile(state.profile);
   renderProfileAccountView();
@@ -385,8 +395,8 @@ function bindWelcomeOnboardingControls() {
     setWelcomeBeginnerIntroOptIn(false);
     goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepStats"));
   });
-  document.getElementById("welcomeApplyBeginnerSetupBtn")?.addEventListener("click", () => {
-    applyWelcomeBeginnerPreset();
+  overlay.querySelectorAll("[data-welcome-first-exercise]").forEach(btn => {
+    btn.addEventListener("click", () => chooseWelcomeFirstExercise(btn.dataset.welcomeFirstExercise));
   });
   document.getElementById("welcomeGreetBeginnerBtn")?.addEventListener("click", () => {
     setWelcomeBeginnerIntroOptIn(true);
@@ -409,6 +419,9 @@ function bindWelcomeOnboardingControls() {
   });
 
   bindWelcomeFirstSoundControls();
+  overlay.querySelectorAll("[data-welcome-sound]").forEach(btn => {
+    btn.addEventListener("click", () => pressWelcomeBlock(btn.dataset.welcomeSound));
+  });
   [
     "welcomeFirstSoundBackBtn", "welcomeFirstSoundNextBtn",
     "welcomeProfileBackBtn", "welcomeProfileNextBtn",
@@ -470,7 +483,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
   const nextStepId = activeSteps[nextIdx];
 
   clearWelcomeOnboardingTimers();
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   fadeOutWelcomeMusic();
   if (nextIdx > 0) prepareWelcomeMusic();
   _welcomeOnboardingState.currentStep = nextIdx;
@@ -482,11 +495,13 @@ function goToWelcomeStep(targetIdx, options = {}) {
   if (nextStepId === "welcomeStepFirstSound") renderWelcomeFirstSoundStep();
   if (nextStepId === "welcomeStepProfile") renderWelcomeProfileStep();
   if (nextStepId === "welcomeStepFocus") {
+    prefetchLazyModuleOnIdle("welcome-blocks"); // für den nächsten Schritt der Einsteiger-Tour
     renderWelcomeFocusStep();
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
   if (nextStepId === "welcomeStepShared") renderWelcomeSharedStep();
   if (nextStepId === WELCOME_WIZARD_HOMEWORK_STEP) renderWelcomeHomeworkStep();
+  if (nextStepId === "welcomeStepBeginner1") ensureLazyModuleLoaded("welcome-blocks");
   if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerUI();
   if (nextStepId === "welcomeStepStats") renderWelcomeStatsStep();
   if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
@@ -635,7 +650,7 @@ function launchWelcomeHomework() {
   clearPendingHomework();
   wizard.homework = null;
   clearWelcomeOnboardingTimers();
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   fadeOutWelcomeMusic();
   document.documentElement.removeAttribute("data-first-run");
   document.getElementById("welcomeOnboarding")?.classList.add("hidden");
@@ -687,7 +702,7 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
   if (!restored && !getPracticeStatsChoice()) storePracticeStatsChoice(false);
   _welcomeOnboardingState.exiting = true;
   clearWelcomeOnboardingTimers();
-  stopWelcomeFirstSound();
+  stopWelcomeSounds();
   fadeOutWelcomeMusic();
 
   const overlay = document.getElementById("welcomeOnboarding");
@@ -764,7 +779,7 @@ function openFirstRunOnboarding() {
   _welcomeOnboardingState.keptExplorer = false;
   _welcomeOnboardingState.showAllPaths = false;
   _welcomeOnboardingState.beginnerIntroOptIn = false;
-  _welcomeOnboardingState.beginnerPresetApplied = false;
+  _welcomeOnboardingState.firstExercise = null;
   _welcomeOnboardingState.shared = null;
   resetWelcomeFirstSound();
   const sharedFromUrl = takePendingSharedSettings();
