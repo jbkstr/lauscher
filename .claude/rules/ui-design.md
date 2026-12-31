@@ -27,6 +27,8 @@ paths:
   - "js/exam-setup.js"
   - "js/exam-review.js"
   - "js/exercises.js"
+  - "js/melody-staff.js"
+  - "js/sing-along.js"
   - "js/exercise-stage.js"
   - "js/exercise-notation.js"
   - "js/warmup.js"

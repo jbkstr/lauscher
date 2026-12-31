@@ -55,7 +55,7 @@ STATIC_AUDIO_PATTERNS = (
 STATIC_EXERCISE_LAYOUT_PATTERNS = (
     r"css/.+\.css",
     r"index\.html",
-    r"js/(?:exercises|exercise-stage|exercise-notation|playback|rhythm-tap|listen-only|notation|tutorial|tutorial-recipes|first-steps|interval-lesson|interval-help|mascot-fx|tab-input)\.js",
+    r"js/(?:exercises|melody-staff|sing-along|exercise-stage|exercise-notation|playback|rhythm-tap|listen-only|notation|tutorial|tutorial-recipes|first-steps|interval-lesson|interval-help|mascot-fx|tab-input)\.js",
 )
 
 
