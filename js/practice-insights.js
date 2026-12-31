@@ -5,7 +5,7 @@
  * - „Gerade knifflig“: die am häufigsten verwechselten Paare aus profile.reviewConfusions
  *   (Startseite #homeTrickyHint, Konto #spaceTrickyList)
  * - Vergleichs-Drill (state.focusDrill): FOCUS_DRILL_TASKS Aufgaben, in denen die beiden Elemente
- *   bevorzugt drankommen. Greift über pickSessionReviewKey() (js/generators.js) in allen Übungen mit Review-Pool.
+ *   bevorzugt drankommen. Greift über pickSessionReviewKey() (js/review-memory.js) in allen Übungen mit Review-Pool.
  *   In Übungen mit eigener Antwort-Auswahl stehen in den ersten FOCUS_DRILL_PAIR_TASKS Aufgaben nur die beiden zur Wahl.
  * - Schalter „Fortschrittshinweise“ (profile.showProgressHints) blendet Knifflig-Hinweise, Stufen-Marker und Serie aus.
  */

@@ -2778,7 +2778,7 @@ function createDefaultProfile() {
 // ---------- SCHWÄCHEN-GEWICHTE (profile.reviewWeights) ----------
 // Pro Übung (Scope, z. B. "interval-melodic", "notation-symbols:2") und Element ein Gewicht samt Tag
 // der letzten Änderung: { scope: { key: [gewicht, tag] } }. Fehler erhöhen, Treffer senken es; es klingt
-// mit den Tagen ab. Steuert nur, wie oft die Zufallsauswahl ein Element zieht (js/generators.js).
+// mit den Tagen ab. Steuert nur, wie oft die Zufallsauswahl ein Element zieht (js/review-memory.js).
 // Bleibt lokal und wandert mit in die Profil-Sicherung.
 const REVIEW_WEIGHT_MAX = 4;
 const REVIEW_WEIGHT_MIN = 0.15;           // darunter wird ein Eintrag gelöscht
@@ -2865,7 +2865,7 @@ const PRACTICE_LEVEL_KEYS = (() => {
 const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String(pc));
 
 // Akkordübungen mit wählbarem Grundton (state.settings.chordRoot). Standard "0" = C, bei Akkorden aufwärts, abwärts und
-// gleichzeitig „Automatisch“ (getChordAutoRootKeys, js/generators.js). "C" = dort fest C.
+// gleichzeitig „Automatisch“ (getChordAutoRootKeys, js/root-choice.js). "C" = dort fest C.
 const CHORD_ROOT_FIXED_C = "C";
 const CHORD_ROOT_MODES = Object.freeze(["jazz-voicings", "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
 const RHYTHM_DICTATION_GUIDED_MODES = Object.freeze(["rhythm-dictation", "notation-rhythm-entry", "notation-melody-dictation"]);

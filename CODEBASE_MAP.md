@@ -113,7 +113,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–437` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5680 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5683 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L688), `#viewCategory` (L1016), `#viewPaths` (L1023), `#viewPathDetail` (L1026), `#viewCategoryHelp` (L1033), `#viewExamSetup` (L1040), `#viewTools` (L1047), `#viewKnowledge` (L1196), `#viewKnowledgeDetail` (L1645), `#viewSpace` (L1652), `#viewExercise` (L1877), `#viewExamResult` (L2167), `#viewWarmup` (L2174), `#viewMetronome` (L2275), `#viewTuner` (L2410), `#viewFreeplay` (L2498), `#viewFretboard` (L2600), `#viewCircle` (L2778), `#viewCapo` (L2785), `#viewNashville` (L2792), `#viewDrone` (L2813), `#viewTranspose` (L2912), `#viewPianoGuide` (L2919)
 - **Modals:** `#exerciseTutorialBackdrop` (L2145), `#mixerBackdrop` (L3145), `#settingsBackdrop` (L3296), `#breakReminderBackdrop` (L4240), `#pathDayEndBackdrop` (L4256), `#majorMinorBreakBackdrop` (L4275), `#pathMarksBackdrop` (L4292), `#innerHearingBackdrop` (L4303), `#listeningAidBackdrop` (L4332), `#themeUnlockBackdrop` (L4367), `#homeworkShareBackdrop` (L4386), `#lessonCardBackdrop` (L4440), `#homeworkStartBackdrop` (L4457), `#settingsReceiveBackdrop` (L4485), `#whySoundBackdrop` (L4509), `#hearingComparisonBackdrop` (L4529), `#dailyRoundBackdrop` (L4570), `#explorerPinBackdrop` (L4680), `#accountSheetBackdrop` (L4720), `#profileImportBackdrop` (L5003), `#appInstallBackdrop` (L5055), `#aboutBackdrop` (L5086)
@@ -121,7 +121,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
   - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4785), `#mixBuilderCatalogPanel` (L4810)
   - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5313), `#aboutHelpPane` (L5326), `#aboutWhatsNewPane` (L5432)
 - **Kern-Anker:** `#startupSplash` (L173), `#welcomeOnboarding` (L190), `#exerciseModuleCard` (L1904), `#bottomNav` (L3075), `#a11yAnnouncer` (L5446)
-- **Skript-Ladeliste:** ab `L185` (210 `<script>`-Tags)
+- **Skript-Ladeliste:** ab `L185` (213 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
@@ -165,7 +165,10 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/categories-intervals.js`** (664 Z.): `buildIntervalCategoryCatalog` (L13), `renderDescendingIntervalNote` (L206), `renderIntervalSingSubpage` (L213), `renderIntervalMidiSubpage` (L278), `renderIntervalIntonationSubpage` (L343), `renderIntervalCustomSubpage` (L411), `renderIntervalStandardSubpage` (L587)
 - **`js/categories.js`** (2677 Z.): `fitCategoryNodeCircleLabels` (L38), `syncCategoryDetailsUI` (L61), `initCategoryDetailsToggle` (L168), `renderCategoryTypeTile` (L236), `renderCategoryLevelTiles` (L251), `pickCategoryTonalitySectionId` (L301), `renderCategoryTonalitySegment` (L307)
 - **`js/categories-quickmix.js`** (451 Z.): `buildAutoQuickMixSequences` (L22), `isAutoQuickMixAllowedInExplorer` (L170), `getCategoryForPracticeNodeKey` (L183), `buildAutoQuickMixRecencyIndex` (L191), `compareAutoQuickMixCandidates` (L221), `getAutoQuickMixSuggestions` (L242), `formatAutoQuickMixDisplay` (L358)
-- **`js/generators.js`** (4247 Z.): `pickDueSessionReviewEntry` (L131), `pickSessionReviewKey` (L147), `pickTargetKeyWithSessionReview` (L176), `noteReviewConfusion` (L254), `pickWeightedReviewItem` (L292), `noteSessionReviewAnswer` (L316), `noteNotationReviewAnswer` (L356)
+- **`js/generators.js`** (2402 Z.): `generateExercise` (L47), `buildCadenceBarFromVoicing` (L211), `generateCadenceExercise` (L234), `generateCadenceInversionExercise` (L341), `buildCadenceEndingAlternativeKeys` (L464), `generateCadenceEndingExercise` (L488), `pickIntervalRootLetter` (L536)
+- **`js/review-memory.js`** (396 Z.): `pickDueSessionReviewEntry` (L124), `pickSessionReviewKey` (L140), `pickTargetKeyWithSessionReview` (L169), `noteReviewConfusion` (L247), `pickWeightedReviewItem` (L285), `noteSessionReviewAnswer` (L309), `noteNotationReviewAnswer` (L349)
+- **`js/root-choice.js`** (408 Z.): `getModesRootSetting` (L10), `resolveModesRootMidi` (L16), `getModesRootDisplayName` (L28), `getModesRootSettingLabel` (L32), `announceMelodicRootChange` (L116), `announceChordRootChange` (L129), `renderModesRootPopover` (L178)
+- **`js/notation-generators.js`** (1046 Z.): `pickNotationChordQualityFamily` (L167), `pickNotationChordDistractorRoot` (L186), `buildNotationChordItem` (L234), `pickNotationGrandClef` (L382), `buildNotationGrandMultiEntry` (L402), `pickNotationGrandSingleNote` (L434), `buildNotationGrandDyadItem` (L472)
 - **`js/notation-intervals.js`** (206 Z.): `isNotationIntervalMode` (L4), `getNotationIntervalVariant` (L8), `getNotationIntervalTitle` (L13), `getNotationIntervalPrompt` (L17), `getNotationIntervalHint` (L21), `getNotationIntervalLevelLabel` (L25), `playNotationInterval` (L182)
 - **`js/entry-editor.js`** (83 Z.): `stepEntrySelection` (L11), `createEntryKeyHandler` (L24), `isEntryUndoKey` (L48), `formatEntryStatusLabel` (L53), `getEntryStatusClass` (L60), `formatEntrySelectionLabel` (L65), `buildEntryStatusMarkSVG` (L76)
 - **`js/notation-entry.js`** (459 Z.): `notationBuildTitle` (L4), `evaluateNotationEntry` (L63), `renderNotationBuildStage` (L154), `syncNotationEntryControls` (L217), `syncNotationEntrySlots` (L263), `renderNotationEntryControls` (L278), `playNotationEntrySolution` (L434)
