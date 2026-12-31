@@ -10,6 +10,26 @@ module.exports = (t) => {
   const { assert, sb, getLex } = t;
   t.suite("exercise-ui");
 
+  t.test("Notenlesen: gehaltenes Enter löst keine weitere Klaviertaste aus", { tier: "fast" }, ctx => {
+    ctx.resetAppState();
+    const wrap = ctx.dom().el("solfegeKeyboardWrap");
+    const create = sb.document.createElement;
+    let press;
+    sb.document.createElement = tag => {
+      const el = create(tag);
+      if (tag === "div") el.addEventListener = (name, fn) => { if (name === "keydown") press = fn; };
+      return el;
+    };
+    sb.renderNotationKeyboard(wrap, {});
+    let prevented = 0;
+    const preventDefault = () => { prevented++; };
+    press({ key: "Enter", repeat: false, preventDefault });
+    press({ key: "Tab", repeat: true, preventDefault });
+    assert.equal(prevented, 0);
+    press({ key: "Enter", repeat: true, preventDefault });
+    assert.equal(prevented, 1);
+  });
+
   t.test("applyPianoKeyboardGeometry: gleiche weiße Breite, zentrierte schwarze Tasten & Randfälle", { tier: "fast" }, () => {
     const makeKey = () => {
       const classes = new Set();

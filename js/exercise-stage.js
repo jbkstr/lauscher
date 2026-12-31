@@ -144,7 +144,7 @@ function positionOpenModulePopovers() {
   card.querySelectorAll(":scope > .module-inline-popover").forEach(pop => {
     if (pop.classList.contains("hidden")) return;
     pop.style.top = `${headerBottom}px`;
-    pop.style.maxHeight = `${maxPopoverH}px`;
+    pop.style.maxHeight = view?.classList.contains("fit-overflow") ? "none" : `${maxPopoverH}px`;
   });
 }
 
@@ -195,6 +195,11 @@ function fitExerciseLayout(reset = true) {
     }
     return;
   }
+  // Für die Messung wieder die tatsächliche Fensterhöhe verwenden. Beim erneuten
+  // Anordnen die Leseposition behalten, auch wenn der Browser sie dabei begrenzt.
+  const viewport = view.parentElement;
+  const scrollTop = viewport?.scrollTop || 0;
+  view.classList.remove("fit-overflow");
   syncExerciseLandscapeDock(view);
   const card = document.getElementById("exerciseModuleCard");
   const openFloatingPopovers = card
@@ -257,7 +262,6 @@ function fitExerciseLayout(reset = true) {
     };
     const keepFloor = !reset;
     const floor = keepFloor ? (parseInt(view.dataset.fitLevel, 10) || 0) : 0;
-    view.classList.remove("fit-overflow");
     const applyLevel = (l) => {
       for (let i = 1; i <= EXERCISE_FIT_LEVELS; i++) view.classList.remove(`fit-${i}`);
       if (l > 0) view.classList.add(`fit-${l}`);
@@ -308,12 +312,10 @@ function fitExerciseLayout(reset = true) {
       });
     }
 
-    if (view.scrollHeight > view.clientHeight + 1) view.classList.add("fit-overflow");
+    if (!fits()) view.classList.add("fit-overflow");
     view.dataset.fitLevel = String(level);
     const grid = document.getElementById("degreeButtonsGrid");
     if (hasFittedChoiceNames(grid)) fitChoiceNamesToTiles(grid);
-    lastExerciseFitSnapshot = getExerciseFitSnapshot();
-    lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {
     if (stageMascot && savedMascotStyles) {
       const restore = ([prop, value, prio]) => {
@@ -327,6 +329,10 @@ function fitExerciseLayout(reset = true) {
     openFloatingPopovers.forEach(pop => { pop.style.display = ""; });
     hintBubbles.forEach(bubble => { bubble.style.position = ""; });
     positionOpenModulePopovers();
+    // Bei Zoom gehören offene Menüs zur Höhe der Aufgabe.
+    if (viewport && view.classList.contains("fit-overflow")) viewport.scrollTop = scrollTop;
+    lastExerciseFitSnapshot = getExerciseFitSnapshot();
+    lastExerciseFitViewSize = getExerciseFitViewSize();
   }
 }
 
@@ -347,6 +353,12 @@ function queueFitExerciseLayout(reset = false) {
 }
 
 function initExerciseFitObserver() {
+  // Auch beim Wiederherstellen des Fokus mit preventScroll bleibt die Taste sichtbar.
+  document.getElementById("viewExercise")?.addEventListener("focusin", event => {
+    if (event.currentTarget.classList.contains("fit-overflow") && event.target !== event.currentTarget) {
+      event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  });
   const syncWarmupDock = () => {
     const warmupView = document.getElementById("viewWarmup");
     if (warmupView && !warmupView.classList.contains("hidden")) {

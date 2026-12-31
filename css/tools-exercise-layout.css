@@ -2451,12 +2451,6 @@
   }
 }
 
-/* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */
-#viewExercise.fit-overflow {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
 /* Stufen-Symbole mit Richtungspfeil (melodische Intervalle): Pfeil mittig über bzw. unter dem Wort */
 /* ==========================================
    MELODIE IM NOTENSYSTEM
@@ -4507,8 +4501,11 @@
 
 .fb-play-primary,
 .fb-play-secondary {
-  flex: 1 1 0;
+  /* Wenn die Beschriftungen zusammen zu breit sind, die ganze Taste umbrechen. */
+  flex: 1 1 max-content;
   min-width: 96px;
+  max-width: 100%;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5628,7 +5625,8 @@
   font-weight: 700;
   color: var(--raccoon-mid);
   line-height: 1.15;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   max-width: 100%;
 }
 
@@ -5718,6 +5716,9 @@
 
 .nns-capo-stat-lbl {
   display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  hyphens: auto;
   align-items: center;
   justify-content: center;
   gap: 3px;

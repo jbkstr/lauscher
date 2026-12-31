@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Offen ist nur noch die kleine Sexte in „Intonation“, Stufe 4 (Hörprobe steht aus). | [264](https://github.com/jbkstr/lauscher/pull/264) |
+| 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Offen ist nur noch die kleine Sexte in „Intonation“, Stufe 4 (Hörprobe steht aus). | [265](https://github.com/jbkstr/lauscher/pull/265) |
+| 31.12.2026 | Codex | Barrierefreiheit: Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung. | [264](https://github.com/jbkstr/lauscher/pull/264) |
 | 31.12.2026 | Gemini | CI-Prüfung und Deploy beschleunigt: paralleler Logik-Test-Runner und Projekt-Check, schnellerer Glossar-, Kontrast- und Identifier-Abgleich, schlankere Werkzeugtests sowie Wrangler-Cache in `deploy.yml`. | [263](https://github.com/jbkstr/lauscher/pull/263) |
 | 31.12.2026 | Claude 2 | Fachprüfung, Teil Übungen: Klang, Notenbild, Bewertung und Auswahl in rund 30 Punkten berichtigt, dazu neue Tests und Texte in allen 21 Sprachen. | [262](https://github.com/jbkstr/lauscher/pull/262) |
 | 31.12.2026 | Claude 2 | Komprimierte App-Seite aus PR 260 zurückgenommen: Cloudflare fügte dadurch das Skript „JavaScript Detections“ samt Cookie ein, obwohl der Bot Fight Mode aus ist. | [261](https://github.com/jbkstr/lauscher/pull/261) |
-| 31.12.2026 | Claude 1 | Startseite: Die leichtesten Übungen behalten nach dem ersten Üben ihren Namen in Alltagsworten, zum Beispiel „Dur oder Moll?“. | [259](https://github.com/jbkstr/lauscher/pull/259) |
 
 ## Gerade in Arbeit
 
@@ -60,7 +60,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 
-- [ ] Notenlesen mit Bildschirmleser, Übungen bei 400 % Zoom, Schriftgröße in den Apps, vollständige Durchsicht aller Ansichten mit VoiceOver und TalkBack (Stichproben am 29.12.2026 bestanden)
+- [ ] Notenansagen und Wechsel zur nächsten Aufgabe mit VoiceOver und TalkBack am Gerät prüfen, vollständige Durchsicht aller Ansichten noch offen. Schriftgröße in den nativen Apps zurückgestellt.
 
 **Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 

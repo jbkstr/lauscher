@@ -3322,9 +3322,13 @@
   flex-direction: column;
   padding-inline: 1px;
 }
+/* Zwei Schlussarten nebeneinander, längere Namen bekommen eine ganze Zeile. */
 #viewExercise #degreeButtonsGrid .aural-controls .aural-endings {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-wrap: wrap;
+}
+#viewExercise #degreeButtonsGrid .aural-endings .cd-segment-btn {
+  flex: 1 1 max-content;
+  min-width: calc((100% - 3px) / 2);
 }
 @media (orientation: landscape) and (max-height: 540px) {
   #viewExercise .aural-fields.aural-chords {
@@ -4769,18 +4773,93 @@ input[type="range"].metro-mix-slider {
 }
 
 
+/* Bei starkem Zoom bleibt das Pult außerhalb des scrollbaren Inhalts. Die
+   Bühne wächst mit der Rückmeldung, auch wenn das Fenster flacher ist als sie. */
+:root .app-shell .views-stage:has(> #viewExercise.fit-overflow:not(.hidden)) {
+  margin-block: -2px var(--bottom-bar-h);
+  padding-top: 2px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 4px;
+}
+#viewExercise.fit-overflow:not(.hidden) {
+  margin-bottom: 0;
+  padding-bottom: 0.75rem;
+  display: flex;
+  flex: none;
+  height: auto;
+  overflow: visible;
+  gap: 0.4rem;
+  justify-content: flex-start;
+}
+#viewExercise.fit-overflow > :is(#exerciseModuleCard, .bottom-dock, .stage-wrapper) {
+  flex: none;
+  height: auto;
+  max-height: none;
+  min-width: 0;
+}
+#viewExercise.fit-overflow > .stage-wrapper {
+  display: flex;
+  container-type: normal;
+}
+#viewExercise.fit-overflow > .stage-wrapper > #centralStageCard {
+  height: auto;
+  max-height: none;
+  min-height: 5rem;
+}
+/* Im breiten Querformat die Anordnung bei einer falschen Antwort beibehalten.
+   Beide Spalten wachsen mit, das Pult behält seine eigene Zeile. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 540px),
+       (orientation: landscape) and (min-width: 1000px) and (max-height: 680px) {
+  #viewExercise.fit-overflow:not(.hidden) {
+    display: grid;
+    grid-template-rows: repeat(6, auto);
+    row-gap: 0;
+  }
+}
+#viewExercise.fit-overflow #stageMascotWrap {
+  display: none;
+}
+#viewExercise.fit-overflow .sing-trace-canvas {
+  height: 6rem;
+}
+#viewExercise.fit-overflow #inputPromptText {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#viewExercise.fit-overflow #exerciseModuleCard .module-inline-controls {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+/* Im Zoom mit der Aufgabe scrollen. Ein schwebendes Menü würde sonst
+   Noten verdecken und beim Wischen die äußere Ansicht festhalten. */
+#viewExercise.fit-overflow #exerciseModuleCard > .module-inline-popover {
+  position: static;
+  overflow: visible;
+  margin-bottom: 0.5rem;
+}
+@media (pointer: coarse) {
+  #viewExercise.fit-overflow #exerciseModuleCard .popover-pill-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+/* Ältere Browser ohne :has() brauchen die Reserve direkt in der Ansicht. */
+@supports not selector(:has(*)) {
+  #viewExercise.fit-overflow:not(.hidden) {
+    margin-bottom: var(--bottom-bar-h);
+    flex: 1;
+    overflow: hidden auto;
+  }
+}
+
 /* Echte Bedienflächen für Slider und kompakte Übungsleisten: in den flachen
    Fit-Stufen können überstehende Pseudoelemente durch Nachbarzeilen verdeckt sein. */
 @media (pointer: coarse) {
   #viewExercise #droneMixStrip input[type="range"] {
     height: 44px;
     margin-block: 0 !important;
-  }
-  #viewExercise.compact-touch-controls #exerciseModuleCard .module-inline-controls > :is(#moduleBpmBtn, #moduleNotationKeyBtn, #answerSelectionChipBtn, #singAlongChipBtn, #intervalHelpChipBtn, #exerciseHintsChipBtn, #droneMixBtn) {
-    min-height: 36px;
-  }
-  #viewExercise:has(.tab-dict-grid:not(.hidden)) #moduleBpmBtn {
-    min-height: 36px;
   }
   #viewExercise.compact-touch-controls #exerciseModuleCard .bar-card-clickable[role="button"] {
     min-height: 36px;
@@ -4793,34 +4872,31 @@ input[type="range"].metro-mix-slider {
   #viewExercise.compact-touch-controls #btnDiagTarget {
     min-width: 44px;
   }
-  #viewExercise.compact-touch-controls #exerciseDemoBtn,
-  #viewExercise.compact-touch-controls #listenOnlyBtn,
-  #viewExercise.compact-touch-controls #tonicRefBtn,
   #viewExercise.compact-touch-controls #soundstageControlWrap .studio-bal-slider,
-  #viewExercise.compact-touch-controls #exerciseModuleCard.is-soundstage ~ .bottom-dock #whySoundRefBtn,
-  #viewExercise.compact-touch-controls #soundstageControlWrap .ss-compare-btn {
-    min-height: 36px;
+  #viewExercise #soundstageControlWrap :is(.ss-compare-btn, .ss-multi-inst-btn, .ss-zone-multi),
+  #viewExercise #soundstageControlWrap > .ss-submit-btn {
+    min-height: 44px;
   }
 }
 
 /* Im Hochformat brauchen lange Instrumentennamen samt Häkchen die volle
    Breite. Symbol und Raumposition teilen sich die zweite Zeile. */
 @media (orientation: portrait) and (max-width: 540px) {
-  #viewExercise .ss-multi-inst-btn[data-rev-inst] {
+  #viewExercise .ss-multi-inst-btn {
     display: grid;
     grid-template-columns: auto auto;
     gap: 2px 4px;
     padding: 4px;
     min-height: 44px;
   }
-  #viewExercise [data-rev-inst] .ss-multi-inst-name {
+  #viewExercise .ss-multi-inst-name {
     grid-area: 1 / 1 / 2 / -1;
     line-height: 1.35;
   }
-  #viewExercise [data-rev-inst] .ss-multi-inst-icon {
+  #viewExercise .ss-multi-inst-icon {
     justify-self: end;
   }
-  #viewExercise [data-rev-inst] .ss-multi-inst-pos {
+  #viewExercise .ss-multi-inst-pos {
     justify-self: start;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -4830,7 +4906,7 @@ input[type="range"].metro-mix-slider {
 /* Flache Studioansicht: Nach dem Lösen enthält die Vergleichsleiste bereits
    die Referenz. Für die drei Tiefenstufen nur die Zwischenräume verdichten. */
 @media (orientation: landscape) and (max-height: 540px) {
-  #viewExercise.compact-touch-controls > #exerciseModuleCard.is-soundstage .module-title {
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard.is-soundstage .module-title {
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -4853,7 +4929,7 @@ input[type="range"].metro-mix-slider {
   #viewExercise.compact-touch-controls.fit-3.fit-4 .ss-zone-multi::before {
     height: 100%;
   }
-  #viewExercise.fit-3.fit-4 #studioRevMultiSubmitBtn {
+  #viewExercise.fit-3.fit-4 :where(#studioRevMultiSubmitBtn) {
     min-height: 36px;
     position: relative;
   }
@@ -4914,9 +4990,6 @@ input[type="range"].metro-mix-slider {
     gap: 0;
     padding-block: 0;
   }
-  #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) :is(#tonicRefBtn, #exerciseDemoBtn, #listenOnlyBtn) {
-    min-height: 32px;
-  }
   #viewExercise.compact-touch-controls.fit-3.fit-4 > .bottom-dock:has(.grid-intervals:not(.hidden)) .tonic-ref-row {
     margin-block: 0;
   }
@@ -4946,16 +5019,84 @@ input[type="range"].metro-mix-slider {
     padding-block: 1px;
   }
 }
-@media (pointer: coarse) and (orientation: portrait) and (min-height: 600px) {
-  #viewExercise.compact-touch-controls #tonicRefBtn {
-    min-height: 44px;
-  }
-}
 @media (pointer: coarse) {
   #viewExercise.fit-3.fit-4:has(.tab-dict-grid:not(.hidden)) > #exerciseModuleCard {
     padding-block: 2px;
   }
   #viewExercise.fit-3.fit-4:has(.tab-dict-grid:not(.hidden)) > #exerciseModuleCard .module-header {
     margin-bottom: 1px;
+  }
+}
+
+/* Wo Zeilen aneinanderstoßen oder scrollen, kann ein ::before das Ziel
+   nicht verlässlich erweitern. Der Platz gehört der tatsächlichen Taste. */
+@media (pointer: coarse) {
+  :is(#viewFretboard, #viewPianoGuide, #viewDrone, #viewFreeplay, #viewCircle,
+      #viewMetronome, #viewCapo, #viewNashville, #viewTuner)
+    :is(.fb-quality-btn, .fb-root-btn, .fb-voicing-pill, .fb-scale-pos-btn, .freeplay-note-pill,
+        .fb-mode-tabs .knowledge-tab-btn, .freeplay-inst-chip, .k-filter-pill, .drone-target-btn,
+        .nns-mode-btn, .nns-cell-btn, .nns-row-key-btn, .cof-step-btn, .tuner-ctx-btn,
+        .tuner-view-btn, .tuner-mode-btn, .metro-step-btn, .metro-mini-btn, .metro-profile-icon-btn,
+        .metro-profile-input, .metro-sub-btn, .metro-sound-chip, .metro-chip) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  :is(#viewFretboard, #viewPianoGuide, #viewDrone) .fb-root-grid {
+    /* Höchstens sechs Grundtöne pro Zeile, mit fünf Lücken à 0.34rem. */
+    grid-template-columns: repeat(auto-fit, minmax(max(44px, (100% - 1.7rem) / 6), 1fr));
+  }
+  #viewMetronome .metro-subdiv-pills {
+    flex-wrap: wrap;
+  }
+  /* 80 Einheiten im 456 breiten Diagramm ergeben bei 252 px mindestens 44 px. */
+  .nns-diagram-wrap {
+    overflow-x: auto;
+  }
+  .nns-diagram-svg {
+    min-width: 252px;
+  }
+  :is(#viewMetronome, #viewDrone) input[type="range"] {
+    height: 44px;
+    margin-block: 0 !important;
+  }
+  #viewTuner .tuner-display-bar {
+    flex-shrink: 0;
+  }
+  #viewTuner .tuner-main-card {
+    min-height: 276px;
+  }
+  #viewNashville .nns-matrix-scroll {
+    flex-shrink: 0;
+    padding-bottom: 1rem;
+  }
+  #viewWarmup {
+    overflow: hidden auto;
+  }
+  #viewWarmup > .warmup-bottom-dock:has(#warmupManualBar:not(.hidden)) {
+    min-height: 82px;
+    overflow: visible;
+  }
+  #viewCircle .cof-detail-panel .btn-tool,
+  #viewCircle .cof-top-controls .k-filter-pill,
+  #viewWarmup .warmup-phase-pill,
+  #viewWarmup .warmup-manual-row .tonic-btn,
+  #viewWarmup .warmup-breath-legend-chip,
+  #viewWarmup > .warmup-header-card .module-chip-btn,
+  #viewExercise #exerciseModuleCard .module-inline-controls > .module-chip-btn,
+  #viewExercise .bottom-dock :is(.input-header-actions > button, .tonic-btn, .midi-pad-conn, .midi-pad-btn),
+  #viewExercise #feedbackContainer :is(#btnDiagChosen, #btnDiagTarget, .btn-tool),
+  #viewExercise:is(.fit-2, .fit-3) #degreeButtonsGrid .degree-btn {
+    min-height: 44px;
+  }
+  /* Die echten 44 px brauchen keine aus der Zeile ragende Erweiterung. */
+  #viewExercise .bottom-dock :is(.input-header-actions > button, .tonic-btn, .midi-pad-conn)::before {
+    content: none;
+  }
+  #viewExercise .bottom-dock .input-header-actions > button,
+  #viewExercise #feedbackContainer :is(.feedback-pair-btn, .btn-tool) {
+    min-width: 44px;
+  }
+  #openAboutBtn {
+    min-width: 44px;
   }
 }
