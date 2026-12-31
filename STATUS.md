@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 31.12.2026 | Claude 2 | lauscher.app schickt die App-Seite komprimiert (rund 65 statt 420 KB). Web Analytics und Bot Fight Mode im Cloudflare-Dashboard weiter aus lassen, der Workflow prüft das nach jedem Merge. | offen |
+| 31.12.2026 | Claude 2 | lauscher.app schickt die App-Seite komprimiert (rund 65 statt 420 KB). Web Analytics und Bot Fight Mode im Cloudflare-Dashboard weiter aus lassen, der Workflow prüft das nach jedem Merge. | [260](https://github.com/jbkstr/lauscher/pull/260) |
+| 31.12.2026 | Claude 1 | Startseite: Die leichtesten Übungen behalten nach dem ersten Üben ihren Namen in Alltagsworten, zum Beispiel „Dur oder Moll?“. | [259](https://github.com/jbkstr/lauscher/pull/259) |
 | 31.12.2026 | Claude 1 | Erste Übungen für Menschen ohne Musikkenntnisse: eine Karte mit Zeichnungen zum Anhören statt drei Seiten, Aufgaben in Alltagsworten (Dur oder Moll, Solfège, Noten, Tabs), in allen 21 Sprachen. | [258](https://github.com/jbkstr/lauscher/pull/258) |
 | 31.12.2026 | Codex | Unter „Über“ zeigt „Lauscher entdecken“ jetzt einen Kompass. | [257](https://github.com/jbkstr/lauscher/pull/257) |
 | 31.12.2026 | Claude 1 | Einführung: Bei der Instrumentenfrage ist nichts mehr vorausgewählt, ohne Antwort gilt „kein Instrument“. | [256](https://github.com/jbkstr/lauscher/pull/256) |
-| 31.12.2026 | Claude 1 | Einführung für Menschen ohne Musikkenntnisse: Ziele mit Zeichnungen, „Hörst du den Unterschied?“ mit Klangpaaren statt der Bausteine, Alltagsworte auf der Startseite, in allen 21 Sprachen. | [255](https://github.com/jbkstr/lauscher/pull/255) |
 
 ## Gerade in Arbeit
 
@@ -29,7 +29,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen. Unter Windows in Firefox der Anleitung folgen und prüfen, ob der Fortschritt im eigenen Fenster da ist
 - [ ] Android, aus Firefox installiert: Leisten nach einem Theme-Wechsel und das App-Icon beim zweiten Hinzufügen auf einem echten Gerät prüfen. Aus Chrome neu installiert: Ist die Navigationsleiste im Dunkelmodus dunkel (`theme_color` fehlt dafür im Manifest)? Neues App-Icon auch auf dem iPhone ansehen.
 - [ ] Aktualisierten Skill `lauscher-art-director` mit Charaktermodell 1.0 und neuen Referenzbildern in Gemini über „Replace skill“ übernehmen.
-- [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Neuer Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher auf den Stand mit dem ersten Klang bringen, Ton und Handy im WLAN prüfen
+- [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher per „Teststand aktualisieren.command“ auffrischen, Ton und Handy im WLAN prüfen. Der kurze Weg läuft direkt auf lauscher.app
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07). Dazu Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
