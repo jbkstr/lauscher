@@ -2408,15 +2408,6 @@ html.is-pinch-zoomed .view-container {
   display: none;
 }
 
-.welcome-paste-link {
-  width: 100%;
-  margin-bottom: 0.75rem;
-}
-
-.welcome-paste-link .welcome-path-more-btn {
-  margin-top: 0;
-}
-
 .welcome-paste-link-form {
   display: flex;
   flex-wrap: wrap;
@@ -3731,8 +3722,13 @@ html.is-pinch-zoomed .view-container {
     gap: 0.48rem;
   }
 
-  .welcome-tour-cards.is-three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .welcome-goal-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .welcome-goal-card .welcome-pose {
+    width: 72px;
+    height: 72px;
   }
 
   .welcome-nav-row {

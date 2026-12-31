@@ -275,40 +275,18 @@
         </div>
       </div>
 
-      <!-- Seite 2: Eigenes Musiker-Profil -->
+      <!-- Name und Instrument -->
       <div id="welcomeStepProfile" class="welcome-step hidden">
-        <h2 id="welcomeProfileTitle" class="welcome-step-title" data-i18n="welcome.profileTitle">Dein Musiker-Profil</h2>
-        <p id="welcomeProfileSub" class="welcome-step-sub" data-i18n="welcome.profileSub">Wie darf dich Lauscher begrüßen und welche Instrumente spielst du?</p>
-
-        <!-- Neues Gerät oder neu installiert: Sicherung laden statt neu einrichten (js/onboarding.js, js/profile.js) -->
-        <div id="welcomeRestoreCard" class="welcome-restore-card">
-          <div class="welcome-restore-row">
-            <div class="welcome-restore-copy">
-              <strong class="welcome-restore-title" data-i18n="welcome.restoreTitle">Schon mal mit Lauscher geübt?</strong>
-              <span class="welcome-restore-sub" data-i18n="welcome.restoreSub">Lade deine Sicherung – Name, Übungsstand, Prüfungen und Meilensteine sind sofort wieder da.</span>
-            </div>
-            <button type="button" id="welcomeRestoreBtn" class="btn-tool welcome-restore-btn" data-i18n="welcome.restoreBtn">Sicherung laden</button>
-          </div>
-          <p id="welcomeRestoreStatus" class="welcome-restore-status hidden" role="alert"></p>
-        </div>
-
-        <!-- Link mit geteilten Einstellungen in der installierten App: Der Browser könnte ihn hier nicht öffnen -->
-        <div class="welcome-paste-link">
-          <button type="button" id="welcomePasteLinkBtn" class="welcome-path-more-btn" aria-expanded="false" aria-controls="welcomePasteLinkForm" data-i18n="welcome.pasteLinkBtn">Link mit Einstellungen bekommen?</button>
-          <form id="welcomePasteLinkForm" class="welcome-paste-link-form hidden" novalidate>
-            <input type="text" inputmode="url" id="welcomePasteLinkInput" class="account-input shared-link-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-label="Link einfügen" data-i18n-aria="settings.pasteLinkTitle" aria-describedby="welcomePasteLinkStatus">
-            <button type="submit" id="welcomePasteLinkSubmitBtn" class="btn-tool" data-i18n="settings.pasteLinkBtn">Link öffnen</button>
-            <p id="welcomePasteLinkStatus" class="shared-link-status hidden" role="alert"></p>
-          </form>
-        </div>
+        <h2 id="welcomeProfileTitle" class="welcome-step-title" data-i18n="welcome.profileTitle">Erzähl kurz von dir</h2>
+        <p id="welcomeProfileSub" class="welcome-step-sub" data-i18n="welcome.profileSub">Beides ist freiwillig.</p>
 
         <div class="welcome-panel">
           <div class="welcome-field">
-            <label class="account-label" for="welcomeProfileNameInput" data-i18n="space.nameLabel">Dein Name (optional)</label>
+            <label class="account-label" for="welcomeProfileNameInput" data-i18n="welcome.nameLabel">Wie heißt du?</label>
             <input type="text" id="welcomeProfileNameInput" class="account-input" maxlength="24" placeholder="z. B. Alex" data-i18n-placeholder="space.namePlaceholder">
           </div>
           <div class="welcome-field">
-            <span class="account-label" data-i18n="space.instrumentsLabel">Deine Instrumente</span>
+            <span class="account-label" data-i18n="welcome.instrumentsLabel">Spielst du ein Instrument?</span>
             <div id="welcomeInstrumentsGroup" class="profile-pills-wrap welcome-pills-wrap"></div>
           </div>
         </div>
@@ -317,35 +295,48 @@
           <button type="button" id="welcomeProfileBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
           <button type="button" id="welcomeProfileNextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
         </div>
+
+        <!-- Nur für Rückkehrer und geteilte Links, deshalb unter den Fragen -->
+        <div class="welcome-returning">
+          <button type="button" id="welcomeRestoreBtn" class="welcome-legal-link" data-i18n="welcome.restoreBtn">Sicherung laden</button>
+          <button type="button" id="welcomePasteLinkBtn" class="welcome-legal-link" aria-expanded="false" aria-controls="welcomePasteLinkForm" data-i18n="welcome.pasteLinkBtn">Link einfügen</button>
+          <p id="welcomeRestoreStatus" class="welcome-restore-status hidden" role="alert"></p>
+          <form id="welcomePasteLinkForm" class="welcome-paste-link-form hidden" novalidate>
+            <input type="text" inputmode="url" id="welcomePasteLinkInput" class="account-input shared-link-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" aria-label="Link einfügen" data-i18n-aria="settings.pasteLinkTitle" aria-describedby="welcomePasteLinkStatus">
+            <button type="submit" id="welcomePasteLinkSubmitBtn" class="btn-tool" data-i18n="settings.pasteLinkBtn">Link öffnen</button>
+            <p id="welcomePasteLinkStatus" class="shared-link-status hidden" role="alert"></p>
+          </form>
+        </div>
       </div>
 
       <!-- Seite 3: Einstieg. Erst nur die Frage, darunter erscheint, was zur Antwort passt (js/onboarding.js: chooseWelcomeStart) -->
       <div id="welcomeStepFocus" class="welcome-step hidden">
         <h2 id="welcomeFocusTitle" class="welcome-step-title" data-i18n="welcome.startTitle">Wie möchtest du anfangen?</h2>
-        <p id="welcomeFocusSub" class="welcome-step-sub" data-i18n="welcome.startSub">Die Auswahl ist freiwillig. Du kannst sie später ändern.</p>
+        <p id="welcomeFocusSub" class="welcome-step-sub" data-i18n="welcome.startSub">Du kannst das später ändern.</p>
 
-        <div class="welcome-panel">
+        <div class="welcome-panel welcome-start-panel">
           <div class="welcome-focus-grid" role="group" aria-labelledby="welcomeFocusTitle">
-            <button type="button" id="welcomeStartNewBtn" class="welcome-choice-card" data-welcome-start="new" aria-pressed="false">
-              <strong data-i18n="welcome.startNewTitle">Ich fange gerade erst an</strong>
-              <span data-i18n="welcome.startNewDesc">Kurze Einsteiger-Tour und leichte Lernpfade</span>
+            <button type="button" id="welcomeStartNewBtn" class="welcome-choice-card welcome-picture-card" data-welcome-start="new" aria-pressed="false">
+              <span class="welcome-pose" data-welcome-pose="new" aria-hidden="true"></span>
+              <span class="welcome-path-text">
+                <strong data-i18n="welcome.startNewTitle">Ich fange gerade erst an</strong>
+                <span data-i18n="welcome.startNewDesc">Ganz ohne Vorwissen</span>
+              </span>
             </button>
-            <button type="button" id="welcomeStartKnownBtn" class="welcome-choice-card" data-welcome-start="known" aria-pressed="false">
-              <strong data-i18n="welcome.startKnownTitle">Ich weiß, was ich üben will</strong>
-              <span data-i18n="welcome.startKnownDesc">Eigener Schwerpunkt und passende Lernpfade</span>
+            <button type="button" id="welcomeStartChildBtn" class="welcome-choice-card welcome-picture-card" data-welcome-start="child" aria-pressed="false">
+              <span class="welcome-pose" data-welcome-pose="child" aria-hidden="true"></span>
+              <span class="welcome-path-text">
+                <strong data-i18n="welcome.startChildTitle">Ein Kind möchte üben</strong>
+                <span data-i18n="welcome.startChildDesc">Nur leichte Übungen</span>
+              </span>
             </button>
-          </div>
-
-          <div id="welcomeExplorerCard" class="welcome-block hidden">
-            <div class="welcome-block-head">
-              <strong data-i18n="explorer.badge">Entdecker-Modus</strong>
-              <span data-i18n="explorer.welcomeTitle">Für Kinder &amp; Musik-Einsteiger</span>
-              <span data-i18n="explorer.welcomeDesc">Zeigt nur die wichtigsten Übungen und leichte Prüfungen. Eine Eltern-PIN kannst du später in den Einstellungen festlegen.</span>
-            </div>
-            <div class="btn-group" role="group" aria-label="Entdecker-Modus" data-i18n-aria="explorer.badge">
-              <button type="button" id="welcomeExplorerOffBtn" class="opt-btn active" aria-pressed="true" data-i18n="explorer.optAll">Alle Inhalte</button>
-              <button type="button" id="welcomeExplorerOnBtn" class="opt-btn" aria-pressed="false" data-i18n="explorer.optOn">Entdecker-Modus</button>
-            </div>
+            <button type="button" id="welcomeStartKnownBtn" class="welcome-choice-card welcome-picture-card" data-welcome-start="known" aria-pressed="false">
+              <span class="welcome-pose" data-welcome-pose="known" aria-hidden="true"></span>
+              <span class="welcome-path-text">
+                <strong data-i18n="welcome.startKnownTitle">Ich weiß, was ich üben will</strong>
+                <span data-i18n="welcome.startKnownDesc">Eigenes Thema wählen</span>
+              </span>
+            </button>
           </div>
 
           <div id="welcomeFocusWrap" class="welcome-block hidden">
@@ -409,103 +400,82 @@
         </div>
       </div>
 
-      <!-- Optionaler Einsteiger-Step 1: Grundbegriffe der Musik -->
-      <div id="welcomeStepBeginner1" class="welcome-step hidden">
-        <span class="k-card-tag tag-sage welcome-beginner-step-pill" data-i18n="welcome.begStep1Tag">Einsteiger-Tour • 1 / 3</span>
-        <h2 id="welcomeBeginner1Title" class="welcome-step-title" data-i18n="welcome.begStep1Title">Die Bausteine der Musik</h2>
-        <p id="welcomeBeginner1Sub" class="welcome-step-sub" data-i18n="welcome.blocksSub">Tippe an und hör den Unterschied.</p>
+      <!-- Nur für „Ich fange gerade erst an“: ein Ziel in Bildern (js/onboarding.js: renderWelcomeGoalStep) -->
+      <div id="welcomeStepGoal" class="welcome-step hidden">
+        <h2 id="welcomeGoalTitle" class="welcome-step-title" data-i18n="welcome.goalTitle">Was möchtest du lernen?</h2>
+        <p id="welcomeGoalSub" class="welcome-step-sub" data-i18n="welcome.goalSub">Du kannst jederzeit wechseln.</p>
+        <div id="welcomeGoalList" class="welcome-goal-grid" role="group" aria-labelledby="welcomeGoalTitle"></div>
+        <div class="welcome-nav-row">
+          <button type="button" id="welcomeGoalBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
+          <button type="button" id="welcomeGoalNextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
+        </div>
+      </div>
 
-        <!-- Klänge der Knöpfe: js/welcome-blocks.js -->
+      <!-- Einsteiger: vier Klangpaare zum Vergleichen. Klänge und Zeichnungen: js/welcome-blocks.js -->
+      <div id="welcomeStepBlocks" class="welcome-step hidden">
+        <h2 id="welcomeBlocksTitle" class="welcome-step-title" data-i18n="welcome.blocksTitle">Hörst du den Unterschied?</h2>
+        <p id="welcomeBlocksSub" class="welcome-step-sub" data-i18n="welcome.blocksSub">Tippe auf die Bilder und hör einfach zu.</p>
+
         <div class="welcome-tour-cards">
-          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockIntervalsTitle" aria-describedby="welcomeBlockIntervalsDesc">
-            <strong id="welcomeBlockIntervalsTitle" data-i18n="welcome.blockIntervalsTitle">Intervalle</strong>
-            <p id="welcomeBlockIntervalsDesc" data-i18n="welcome.blockIntervalsDesc">Der Abstand zwischen zwei Tönen.</p>
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockIntervalsTitle">
+            <div class="welcome-sound-head">
+              <strong id="welcomeBlockIntervalsTitle" data-i18n="welcome.blockIntervalsQuestion">Nah oder weit?</strong>
+              <span class="welcome-sound-term" data-i18n="welcome.blockIntervalsTitle">Intervalle</span>
+            </div>
             <div class="welcome-sound-pair">
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="step"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockStep">Schritt</span></button>
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="leap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockLeap">Sprung</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="step"><span class="welcome-sound-art" data-welcome-art="step" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockStep">Nah</span></span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="leap"><span class="welcome-sound-art" data-welcome-art="leap" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockLeap">Weit</span></span></button>
             </div>
           </div>
-          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockChordsTitle" aria-describedby="welcomeBlockChordsDesc">
-            <strong id="welcomeBlockChordsTitle" data-i18n="welcome.blockChordsTitle">Akkorde</strong>
-            <p id="welcomeBlockChordsDesc" data-i18n="welcome.blockChordsDesc">Mehrere Töne, die zusammen klingen.</p>
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockChordsTitle">
+            <div class="welcome-sound-head">
+              <strong id="welcomeBlockChordsTitle" data-i18n="welcome.blockChordsQuestion">Hell oder weich?</strong>
+              <span class="welcome-sound-term" data-i18n="welcome.blockChordsTitle">Akkorde</span>
+            </div>
             <div class="welcome-sound-pair">
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="major"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockMajor">Dur</span></button>
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="minor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockMinor">Moll</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="major"><span class="welcome-sound-art" data-welcome-art="major" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockMajor">Dur</span></span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="minor"><span class="welcome-sound-art" data-welcome-art="minor" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockMinor">Moll</span></span></button>
             </div>
           </div>
-          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockHarmonyTitle" aria-describedby="welcomeBlockHarmonyDesc">
-            <strong id="welcomeBlockHarmonyTitle" data-i18n="welcome.blockHarmonyTitle">Harmonie</strong>
-            <p id="welcomeBlockHarmonyDesc" data-i18n="welcome.blockHarmonyDesc">Wie Akkorde Spannung aufbauen und lösen.</p>
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockHarmonyTitle">
+            <div class="welcome-sound-head">
+              <strong id="welcomeBlockHarmonyTitle" data-i18n="welcome.blockHarmonyQuestion">Schon fertig?</strong>
+              <span class="welcome-sound-term" data-i18n="welcome.blockHarmonyTitle">Harmonie</span>
+            </div>
             <div class="welcome-sound-pair">
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="open"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockOpen">Offen</span></button>
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockHome">Angekommen</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="open"><span class="welcome-sound-art" data-welcome-art="open" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockOpen">Noch nicht</span></span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="home"><span class="welcome-sound-art" data-welcome-art="home" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockHome">Fertig</span></span></button>
             </div>
           </div>
-          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockScalesTitle" aria-describedby="welcomeBlockScalesDesc">
-            <strong id="welcomeBlockScalesTitle" data-i18n="welcome.blockScalesTitle">Tonleiter und Rhythmus</strong>
-            <p id="welcomeBlockScalesDesc" data-i18n="welcome.blockScalesDesc">Mit Rhythmus wird aus acht Tönen ein Lied.</p>
+          <div class="welcome-sound-card" role="group" aria-labelledby="welcomeBlockScalesTitle">
+            <div class="welcome-sound-head">
+              <strong id="welcomeBlockScalesTitle" data-i18n="welcome.blockScalesQuestion">Nur Töne oder ein Lied?</strong>
+              <span class="welcome-sound-term" data-i18n="welcome.blockScalesTitle">Rhythmus</span>
+            </div>
             <div class="welcome-sound-pair">
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="scale"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockScale">Tonleiter</span></button>
-              <button type="button" class="welcome-sound-btn" data-welcome-sound="song"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockSong">Lied</span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="scale"><span class="welcome-sound-art" data-welcome-art="scale" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockScale">Nur Töne</span></span></button>
+              <button type="button" class="welcome-sound-btn" data-welcome-sound="song"><span class="welcome-sound-art" data-welcome-art="song" aria-hidden="true"></span><span class="welcome-sound-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span data-i18n="welcome.blockSong">Ein Lied</span></span></button>
             </div>
           </div>
         </div>
 
         <div class="welcome-nav-row">
-          <button type="button" id="welcomeBeginner1BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
-          <button type="button" id="welcomeBeginner1NextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
-        </div>
-        <button type="button" id="welcomeSkipTourBtn" class="welcome-legal-link welcome-skip-tour-btn" data-i18n="welcome.skipTourBtn">Tour überspringen</button>
-      </div>
-
-      <!-- Optionaler Einsteiger-Step 2: erste Übung wählen -->
-      <div id="welcomeStepBeginner2" class="welcome-step hidden">
-        <span class="k-card-tag tag-peach welcome-beginner-step-pill" data-i18n="welcome.begStep2Tag">Einsteiger-Tour • 2 / 3</span>
-        <h2 id="welcomeBeginner2Title" class="welcome-step-title" data-i18n="welcome.tour2Title">Womit fängst du an?</h2>
-        <p id="welcomeBeginner2Sub" class="welcome-step-sub" data-i18n="welcome.tour2Sub">Such dir eine Übung für den Anfang aus.</p>
-
-        <div class="welcome-tour-cards is-three" role="group" aria-labelledby="welcomeBeginner2Title">
-          <button type="button" class="welcome-choice-card welcome-path-card" data-welcome-first-exercise="intervals" aria-pressed="false"><span class="welcome-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="7" cy="16.5" r="3"/><circle cx="17" cy="7.5" r="3"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourIntervalsTitle">Intervalle</strong><span data-i18n="welcome.tourIntervalsDesc">Nah beieinander oder weit entfernt?</span></span></button>
-          <button type="button" class="welcome-choice-card welcome-path-card" data-welcome-first-exercise="chords" aria-pressed="false"><span class="welcome-path-icon tile-peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="5" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="19" r="2.6"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourChordsTitle">Dur oder Moll</strong><span data-i18n="welcome.tourChordsDesc">Klingt der Akkord hell oder weich?</span></span></button>
-          <button type="button" class="welcome-choice-card welcome-path-card" data-welcome-first-exercise="melody" aria-pressed="false"><span class="welcome-path-icon tile-lilac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourMelodyTitle">Kurze Melodien</strong><span data-i18n="welcome.tourMelodyDesc">Baue kleine Tonfolgen nach Gehör nach.</span></span></button>
-        </div>
-        <p class="welcome-tour-hint" data-i18n="welcome.tourKnowledgeHint">Neue Wörter erklärt dir „Wissen“ unten in der Leiste.</p>
-
-        <div class="welcome-nav-row">
-          <button type="button" id="welcomeBeginner2BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
-          <button type="button" id="welcomeBeginner2NextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
-        </div>
-      </div>
-
-      <!-- Optionaler Einsteiger-Step 3: Ermutigung & Dranbleiben -->
-      <div id="welcomeStepBeginner3" class="welcome-step hidden">
-        <span class="k-card-tag tag-lilac welcome-beginner-step-pill" data-i18n="welcome.begStep3Tag">Einsteiger-Tour • 3 / 3</span>
-        <h2 id="welcomeBeginner3Title" class="welcome-step-title" data-i18n="welcome.tour3Title">Bleib entspannt dran</h2>
-        <p id="welcomeBeginner3Sub" class="welcome-step-sub" data-i18n="welcome.tour3Sub">Drei Dinge, die am Anfang helfen.</p>
-
-        <ul class="welcome-tour-cards is-three">
-          <li class="welcome-tour-note"><span class="welcome-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.2 4.2 0 0 0 7 0"/><path d="M9 9.6h.01M15 9.6h.01"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourMistakesTitle">Fehler gehören dazu</strong><span data-i18n="welcome.tourMistakesDesc">Danebenliegen heißt nicht, dass du unmusikalisch bist.</span></span></li>
-          <li class="welcome-tour-note"><span class="welcome-path-icon tile-peach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourShortTitle">Lieber kurz und oft</strong><span data-i18n="welcome.tourShortDesc">Gut sind 5 bis 10 Minuten an mehreren Tagen pro Woche.</span></span></li>
-          <li class="welcome-tour-note"><span class="welcome-path-icon tile-lilac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/></svg></span><span class="welcome-path-text"><strong data-i18n="welcome.tourRepeatTitle">Hör, so oft du willst</strong><span data-i18n="welcome.tourRepeatDesc">In den Übungen kannst du jeden Klang wiederholen.</span></span></li>
-        </ul>
-
-        <div class="welcome-nav-row">
-          <button type="button" id="welcomeBeginner3BackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
-          <button type="button" id="welcomeBeginner3NextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
+          <button type="button" id="welcomeBlocksBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
+          <button type="button" id="welcomeBlocksNextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
         </div>
       </div>
 
       <!-- Freiwillige Übungsstatistik: ohne Tipp bleibt sie aus (js/practice-stats.js) -->
       <div id="welcomeStepStats" class="welcome-step hidden">
-        <h2 id="welcomeStatsTitle" class="welcome-step-title" data-i18n="welcome.statsTitle">Deine Übungsstatistik</h2>
-        <p id="welcomeStatsSub" class="welcome-step-sub" data-i18n="welcome.statsSub">Möchtest du sehen, an welchen Tagen und wie lange du geübt hast? Lauscher kann dafür deine Übungsstatistik auf diesem Gerät speichern.</p>
+        <h2 id="welcomeStatsTitle" class="welcome-step-title" data-i18n="welcome.statsTitle">Übungszeit mitzählen?</h2>
+        <p id="welcomeStatsSub" class="welcome-step-sub" data-i18n="welcome.statsSub">Dann siehst du, an welchen Tagen und wie lange du geübt hast. Das bleibt auf diesem Gerät.</p>
 
         <div class="welcome-panel">
           <div class="btn-group" role="group" aria-labelledby="welcomeStatsTitle" aria-describedby="welcomeStatsNote">
             <button type="button" class="opt-btn active" data-welcome-stats="off" aria-pressed="true" data-i18n="welcome.statsOptOff">Ohne Statistik</button>
             <button type="button" class="opt-btn" data-welcome-stats="on" aria-pressed="false" data-i18n="welcome.statsOptOn">Mit Statistik</button>
           </div>
-          <p id="welcomeStatsNote" class="settings-hint" data-i18n="welcome.statsNote">Dein Lernfortschritt bleibt auch ohne diese Statistik erhalten. Du kannst deine Entscheidung jederzeit in den Einstellungen ändern.</p>
+          <p id="welcomeStatsNote" class="settings-hint" data-i18n="welcome.statsNote">Dein Lernfortschritt bleibt so oder so erhalten. Du kannst das später in den Einstellungen ändern.</p>
         </div>
 
         <div class="welcome-nav-row">
@@ -568,7 +538,7 @@
         <h2 id="welcomeGreetTitle" class="welcome-greet-title"></h2>
         <p id="welcomeGreetBody" class="welcome-greet-body"></p>
         <div class="welcome-greet-actions">
-          <button type="button" id="welcomeGreetBeginnerBtn" class="btn-tool welcome-greet-beginner-btn" data-i18n="welcome.greetBeginnerBtn">Komplett neu in der Musik? Einsteiger-Tour starten</button>
+          <button type="button" id="welcomeGreetBeginnerBtn" class="btn-tool welcome-greet-beginner-btn" data-i18n="welcome.greetBeginnerBtn">Neu in der Musik? Hör kurz rein</button>
           <div class="welcome-nav-row welcome-greet-nav-row">
             <button type="button" id="welcomeGreetBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
             <button id="welcomeContinueBtn" type="button" class="btn-primary-action welcome-next-btn welcome-continue-btn"></button>
@@ -880,7 +850,7 @@
           </span>
           <span class="cat-text-box">
             <span class="cat-title" data-i18n="home.catIntervals">Intervalle</span>
-            <span class="cat-desc" data-i18n="home.catIntervalsDesc">Auf-, abwärts &amp; harmonisch</span>
+            <span class="cat-desc" data-i18n="home.catIntervalsDesc">Abstand zwischen zwei Tönen</span>
           </span>
           <span class="cat-chevron">›</span>
         </button>
@@ -891,7 +861,7 @@
           </span>
           <span class="cat-text-box">
             <span class="cat-title" data-i18n="home.catChords">Akkorde</span>
-            <span class="cat-desc" data-i18n="home.catChordsDesc">Arpeggios, Vollklänge, Umkehrungen</span>
+            <span class="cat-desc" data-i18n="home.catChordsDesc">Mehrere Töne zusammen</span>
           </span>
           <span class="cat-chevron">›</span>
         </button>
@@ -902,7 +872,7 @@
           </span>
           <span class="cat-text-box">
             <span class="cat-title" data-i18n="home.catSolfege">Solfège</span>
-            <span class="cat-desc" data-i18n="home.catSolfegeDesc">Do, Re, Mi in einer Tonart</span>
+            <span class="cat-desc" data-i18n="home.catSolfegeDesc">Töne als Do, Re, Mi hören</span>
           </span>
           <span class="cat-chevron">›</span>
         </button>
@@ -913,7 +883,7 @@
           </span>
           <span class="cat-text-box">
             <span class="cat-title" data-i18n="home.catCadences">Kadenzen</span>
-            <span class="cat-desc" data-i18n="home.catCadencesDesc">Akkordfolgen im Kontext</span>
+            <span class="cat-desc" data-i18n="home.catCadencesDesc">Wie Akkorde aufeinander folgen</span>
           </span>
           <span class="cat-chevron">›</span>
         </button>
@@ -935,7 +905,7 @@
           </span>
           <span class="cat-text-box">
             <span class="cat-title" data-i18n="home.catModes">Tonleitern &amp; Modi</span>
-            <span class="cat-desc" data-i18n="home.catModesDesc">Kirchentonarten &amp; Charaktertöne</span>
+            <span class="cat-desc" data-i18n="home.catModesDesc">Tonleitern am Klang erkennen</span>
           </span>
           <span class="cat-chevron">›</span>
         </button>
@@ -957,7 +927,7 @@
           </span>
           <span class="cat-text-box">
             <span class="cat-title" data-i18n="home.catRhythm">Rhythmus</span>
-            <span class="cat-desc" data-i18n="home.catRhythmDesc">Takt, Puls &amp; Notenwerte</span>
+            <span class="cat-desc" data-i18n="home.catRhythmDesc">Takt und Puls spüren</span>
           </span>
           <span class="cat-chevron">›</span>
         </button>
@@ -5559,7 +5529,7 @@
   <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>
   <!-- Kurze Änderungsübersicht für „Was ist neu?“ im Über-Fenster (ensureWhatsNewScriptLoaded) -->
   <script type="text/plain" data-lazy-module="whats-new" data-lazy-src="js/whats-new.js"></script>
-  <!-- Hörbeispiele der Einsteiger-Tour, laden erst in der Einführung (goToWelcomeStep) -->
+  <!-- Hörbeispiele für „Hörst du den Unterschied?“, laden erst in der Einführung (goToWelcomeStep) -->
   <script type="text/plain" data-lazy-module="welcome-blocks" data-lazy-src="js/welcome-blocks.js"></script>
   <script src="js/music-utils.js"></script>
   <script src="js/themes-mascot.js"></script>

@@ -19,12 +19,13 @@ module.exports = (t) => {
     const dom = ctx.dom();
     ["prepareAudioNonBlocking", "prepareWelcomeMusic", "saveVisualPrefs"].forEach(name => { sb[name] = () => {}; });
     const lists = {};
-    [["welcomePathList", "data-welcome-path", "welcomePath"], ["welcomeFocusList", "data-welcome-focus", "welcomeFocus"]].forEach(([id, attr, key]) => {
+    [["welcomePathList", "data-welcome-path", "welcomePath"], ["welcomeFocusList", "data-welcome-focus", "welcomeFocus"],
+      ["welcomeGoalList", "data-welcome-goal", "welcomeGoal"]].forEach(([id, attr, key]) => {
       lists[id] = new Map();
       dom.el(id).querySelectorAll = () => {
         lists[id].clear();
-        return [...dom.el(id).innerHTML.matchAll(new RegExp(`${attr}="([^"]+)" aria-pressed="(true|false)"`, "g"))].map(([, value, pressed]) => {
-          const btn = { dataset: { [key]: value }, pressed: pressed === "true", addEventListener: (_type, fn) => { btn.click = fn; } };
+        return [...dom.el(id).innerHTML.matchAll(new RegExp(`${attr}="([^"]*)" aria-pressed="(true|false)"`, "g"))].map(([, value, pressed]) => {
+          const btn = { dataset: { [key]: value }, classList: { toggle: () => {} }, setAttribute: () => {}, pressed: pressed === "true", addEventListener: (_type, fn) => { btn.click = fn; } };
           lists[id].set(value, btn);
           return btn;
         });
@@ -87,30 +88,59 @@ module.exports = (t) => {
   t.test("Schritt 3: höchstens drei passende Lernpfade, die übrigen bleiben erreichbar", { tier: "fast" }, (ctx) => {
     const { profile } = ctx.resetAppState();
     const available = ids(sb.getAvailableLearningPaths());
-    const fit = getLex("WELCOME_PATH_FIT");
     for (const instruments of [[], ...INSTRUMENTS.map(name => [name]), ["Klavier", "Gitarre"]]) {
       for (const focuses of FOCUSES.map(key => [key])) {
-        for (const isBeginner of [false, true]) {
-          Object.assign(profile, { instruments, focuses, focus: focuses[0] });
-          const offer = sb.getWelcomePathOffer({ isBeginner });
-          const label = `${instruments.join() || "ohne Instrument"}, ${focuses}, ${isBeginner ? "neu dabei" : "eigenes Ziel"}`;
-          const suggested = ids(offer.suggested);
-          const all = ids(offer.all);
-          assert.ok(suggested.length >= 1 && suggested.length <= 3, `${label}: ${suggested}`);
-          assert.deepEqual(all.slice(0, suggested.length), suggested, `${label}: Vorschläge stehen vorn`);
-          const hidden = instruments.some(name => ["Gitarre", "Bass"].includes(name)) ? [] : ["reading-tabs"];
-          assert.deepEqual([...all].sort(), available.filter(id => !hidden.includes(id)).sort(), label);
-          if (isBeginner) assert.ok(suggested.every(id => fit[id].start), `${label}: nur leichte Pfade (${suggested})`);
-        }
+        Object.assign(profile, { instruments, focuses, focus: focuses[0] });
+        const offer = sb.getWelcomePathOffer();
+        const label = `${instruments.join() || "ohne Instrument"}, ${focuses}`;
+        const suggested = ids(offer.suggested);
+        const all = ids(offer.all);
+        assert.ok(suggested.length >= 1 && suggested.length <= 3, `${label}: ${suggested}`);
+        assert.deepEqual(all.slice(0, suggested.length), suggested, `${label}: Vorschläge stehen vorn`);
+        const hidden = instruments.some(name => ["Gitarre", "Bass"].includes(name)) ? [] : ["reading-tabs"];
+        assert.deepEqual([...all].sort(), available.filter(id => !hidden.includes(id)).sort(), label);
       }
     }
-    const offerFor = (instruments, focuses, isBeginner = false) => {
+    const offerFor = (instruments, focuses) => {
       Object.assign(profile, { instruments, focuses, focus: focuses[0] });
-      return ids(sb.getWelcomePathOffer({ isBeginner }).suggested);
+      return ids(sb.getWelcomePathOffer().suggested);
     };
     assert.deepEqual(offerFor(["Klavier"], ["harmony"]), ["songs-by-ear", "jazz-ear", "theory-ear-3"]);
-    assert.ok(offerFor(["Gitarre"], ["allround"], true).includes("reading-tabs"), "wer Gitarre spielt, sieht den Tab-Pfad sofort");
     assert.equal(offerFor([], ["melody"])[0], "choir-fit", "ohne Instrument zählt die Stimme");
+  });
+
+  t.test("Ziele für Neulinge: höchstens fünf Bilder, „Erst mal ausprobieren“ steht zuletzt und gilt ohne Tipp", {}, (ctx) => {
+    withWizard(ctx, ({ state, dom, lists, shown, pressed, goTo }) => {
+      const goalsFor = instruments => { state.profile.instruments = instruments; return ids(sb.getWelcomeGoals()); };
+      assert.deepEqual(goalsFor(["Klavier"]), ["songs-by-ear", "first-year", "choir-fit", ""]);
+      assert.deepEqual(goalsFor([]), ["songs-by-ear", "first-year", "choir-fit", ""]);
+      assert.deepEqual(goalsFor(["Gitarre"]), ["songs-by-ear", "first-year", "reading-tabs", ""], "wer Gitarre spielt, sieht den Tab-Pfad sofort");
+      assert.deepEqual(goalsFor(["Gesang", "Bass"]), ["songs-by-ear", "first-year", "choir-fit", "reading-tabs", ""]);
+      state.profile.instruments = ["Klavier"];
+      sb.chooseWelcomeStart("new");
+      goTo("welcomeStepGoal");
+      assert.deepEqual(pressed("welcomeGoalList"), [""]);
+      lists.welcomeGoalList.get("choir-fit").click();
+      assert.equal(sb.getActiveLearningPath()?.id, "choir-fit");
+      goTo("welcomeStepGoal");
+      assert.deepEqual(pressed("welcomeGoalList"), ["choir-fit"], "beim Zurückgehen noch gewählt");
+      lists.welcomeGoalList.get("").click();
+      assert.equal(sb.getActiveLearningPath(), null);
+      assert.ok(shown("welcomeGoalList").length === 4 && dom.el("welcomeGoalList").innerHTML.includes("Beim Singen die Töne treffen"));
+    });
+  });
+
+  t.test("Bilder im Assistenten: Jede Pose gibt es im kleinen und im großen Bundle", { tier: "fast" }, () => {
+    const poses = [...Object.values(getLex("WELCOME_START_POSES")), ...getLex("WELCOME_GOALS").map(goal => goal.pose)];
+    const count = (file, mood) => {
+      const text = fs.readFileSync(path.join(ROOT, "samples", file), "utf8");
+      const list = text.slice(text.indexOf(`${mood}: [`));
+      return list.slice(0, list.indexOf("]")).split(",\n").length;
+    };
+    for (const [mood, nr] of poses) {
+      assert.ok(nr < count("mascot-bundle.js", mood), `klein: ${mood} ${nr}`);
+      assert.ok(nr <= count("mascot-hd-bundle.js", mood), `HD: ${mood} ${nr}`);
+    }
   });
 
   t.test("Schritt 3: Ein gewählter Pfad bleibt sichtbar und abwählbar, die Reihenfolge springt beim Tippen nicht", {}, (ctx) => {
@@ -140,7 +170,7 @@ module.exports = (t) => {
 
   t.test("Schritt 3: Jede Antwort zeigt nur ihre Fragen. Beim Wechsel gilt nichts Verborgenes weiter und nichts geht verloren", {}, (ctx) => {
     withWizard(ctx, ({ state, lists, pressed, isVisible, wizard }) => {
-      const blocks = () => ["welcomeExplorerCard", "welcomeFocusWrap", "welcomePathWrap"].filter(isVisible);
+      const blocks = () => ["welcomeFocusWrap", "welcomePathWrap"].filter(isVisible);
       const steps = () => sb.getActiveWelcomeWizardSteps().length;
       const base = steps();
       assert.deepEqual(blocks(), [], "erst nur die Frage");
@@ -150,44 +180,51 @@ module.exports = (t) => {
       lists.welcomeFocusList.get("rhythm").click();
       assert.deepEqual([[...state.profile.focuses], pressed("welcomeFocusList"), steps()], [["rhythm"], ["rhythm"], base]);
 
-      sb.chooseWelcomeStart("new");
-      assert.deepEqual(blocks(), ["welcomeExplorerCard", "welcomePathWrap"]);
-      assert.deepEqual([[...state.profile.focuses], state.profile.focus, steps()], [["allround"], "allround", base + 3], "mit Einsteiger-Tour");
-      sb.setExplorerMode(true, { toast: false });
-      sb.renderWelcomeFocusStep();
-      assert.ok(!isVisible("welcomePathMoreBtn"), "Entdecker-Modus: nur erlaubte Pfade");
+      lists.welcomePathList.get("first-year").click();
 
-      sb.chooseWelcomeStart("known");
-      assert.equal(sb.isExplorerModeEnabled(), false);
-      assert.deepEqual([[...state.profile.focuses], pressed("welcomeFocusList"), steps()], [["rhythm"], ["rhythm"], base]);
       sb.chooseWelcomeStart("new");
-      assert.equal(sb.isExplorerModeEnabled(), true);
-      sb.chooseWelcomeStart("new");
+      assert.deepEqual(blocks(), []);
+      assert.deepEqual([[...state.profile.focuses], state.profile.focus, steps()], [["allround"], "allround", base + 2], "mit Ziel und Klangpaaren");
+      assert.equal(sb.getActiveLearningPath(), null, "der Pfad der anderen Antwort gilt nicht weiter");
+      sb.setActiveLearningPathId("songs-by-ear");
+
+      sb.chooseWelcomeStart("child");
+      assert.deepEqual([sb.isExplorerModeEnabled(), sb.getActiveLearningPath(), steps()], [true, null, base + 1], "nur leichte Übungen, ohne Frage nach dem Ziel");
+      sb.chooseWelcomeStart("child");
       assert.equal(sb.isExplorerModeEnabled(), true, "dieselbe Antwort noch einmal ändert nichts");
 
-      sb.setExplorerMode(false, { toast: false });
+      sb.chooseWelcomeStart("new");
+      assert.deepEqual([sb.isExplorerModeEnabled(), sb.getActiveLearningPath()?.id], [false, "songs-by-ear"]);
+      sb.chooseWelcomeStart("known");
+      assert.deepEqual([[...state.profile.focuses], pressed("welcomeFocusList"), steps()], [["rhythm"], ["rhythm"], base]);
+      assert.equal(sb.getActiveLearningPath()?.id, "first-year");
+
       sb.openFirstRunOnboarding();
-      assert.deepEqual([wizard.start, wizard.keptFocuses, wizard.keptExplorer], [null, null, false], "ein neuer Durchlauf fragt neu");
+      assert.deepEqual([wizard.start, wizard.keptFocuses, Object.keys(wizard.keptPaths)], [null, null, []], "ein neuer Durchlauf fragt neu");
       assert.deepEqual(blocks(), []);
     });
   });
 
-  t.test("Schritt 3: Die Tour lässt sich überspringen, ohne Antwort geht es direkt weiter", {}, (ctx) => {
+  t.test("Schritt 3: Weiter führt Neulinge zu Ziel und Klangpaaren, ohne Antwort geht es direkt zum Ende. Jeder Schritt beginnt oben", {}, (ctx) => {
     withWizard(ctx, ({ dom, wizard, goTo }) => {
       const clicks = {};
       const current = () => sb.getActiveWelcomeWizardSteps()[wizard.currentStep];
       dom.el("welcomeOnboarding")._welcomeWizardBound = false;
-      ["welcomeSkipTourBtn", "welcomeFocusNextBtn"].forEach(id => { dom.el(id).addEventListener = (_type, fn) => { clicks[id] = fn; }; });
+      ["welcomeFocusNextBtn", "welcomeGoalNextBtn", "welcomeBlocksNextBtn"].forEach(id => { dom.el(id).addEventListener = (_type, fn) => { clicks[id] = fn; }; });
       sb.bindWelcomeOnboardingControls();
       clicks.welcomeFocusNextBtn();
       assert.equal(current(), "welcomeStepStats", "ohne Antwort");
       goTo("welcomeStepFocus");
       sb.chooseWelcomeStart("new");
+      dom.el("welcomeOnboarding").scrollTop = 300;
       clicks.welcomeFocusNextBtn();
-      assert.equal(current(), "welcomeStepBeginner1");
-      clicks.welcomeSkipTourBtn();
+      assert.equal(current(), "welcomeStepGoal");
+      goTo("welcomeStepGoal");
+      assert.equal(dom.el("welcomeOnboarding").scrollTop, 0);
+      clicks.welcomeGoalNextBtn();
+      assert.equal(current(), "welcomeStepBlocks");
+      clicks.welcomeBlocksNextBtn();
       assert.equal(current(), "welcomeStepStats");
-      assert.ok(!sb.getActiveWelcomeWizardSteps().includes("welcomeStepBeginner1"), "„Zurück“ führt nicht wieder in die Tour");
     });
   });
 

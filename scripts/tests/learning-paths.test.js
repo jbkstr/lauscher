@@ -872,15 +872,20 @@ module.exports = t => {
     for (const path of getLex("LEARNING_PATHS")) {
       const first = steps(path.id).find(step => !step.optional);
       sb.setActiveLearningPathId(path.id);
-      const expected = ["Dein Einstieg", sb.getLearningPathStepTitle(first), sb.getLearningPathStepSub(first)];
-      assert.deepEqual(button(), expected, path.id);
+      // Die leichtesten Stufen stehen dort in Alltagsworten, alles andere mit Übungsname und Stufe
+      const expected = sb.getHomeFirstStepText(first) || [sb.getLearningPathStepTitle(first), sb.getLearningPathStepSub(first)];
+      assert.deepEqual(button(), ["Dein Einstieg", ...expected], path.id);
+      assert.match(text("homePathSub"), /^Etappe 1 von \d+$/, `${path.id}: der Schritt steht nicht doppelt da`);
       assert.equal(JSON.stringify(state.settings), settings, `${path.id}: Ansehen ändert keine Einstellungen`);
       assert.deepEqual(state.profile.practice, {}, `${path.id}: Ansehen ändert keinen Übungsstand`);
     }
 
     // Pfadwechsel, erledigter Schritt, laufende Prüfung und beendeter Pfad wirken sofort
     sb.setActiveLearningPathId("choir-fit");
-    assert.equal(button()[2], "Stufe 1 (Do–Fa, C-Dur)");
+    assert.deepEqual(button().slice(1), ["Do, Re, Mi hören", "Welchen Ton hörst du?"]);
+    for (const { id } of getLex("WELCOME_GOALS").filter(goal => goal.id)) {
+      assert.ok(sb.getHomeFirstStepText(steps(id).find(step => !step.optional)), `${id}: Ziel aus der Einführung ohne Fachwörter`);
+    }
     seedStep(state.profile, steps("choir-fit")[0]);
     sb.renderHomeProfileGreeting();
     assert.match(button()[2], /^Stufe 2 /);
@@ -1064,7 +1069,7 @@ module.exports = t => {
     Object.assign(state.profile, { hasPracticed: false, practice: {} });
     start();
     assert.equal(title(), "Intervalle", "ohne Schwerpunkt");
-    for (const [focuses, mode, label] of [[["harmony"], "chord-arp-up", "Akkorde"], [["rhythm", "notation"], "rhythm-meter", "Rhythmus"],
+    for (const [focuses, mode, label] of [[["harmony"], "chord-arp-up", "Dur oder Moll?"], [["rhythm", "notation"], "rhythm-meter", "Rhythmus"],
       [["production"], "prod-tone", "Produktion"], [["allround"], "interval-melodic", "Intervalle"], [["modes"], "modes-scale", "Tonleitern & Modi"]]) {
       choose(focuses);
       assert.deepEqual([state.settings.mode, title()], [mode, label]);
@@ -1077,22 +1082,31 @@ module.exports = t => {
     sb.renderHomeProfileGreeting();
     assert.equal(title(), "Intervalle");
     choose(["harmony", "modes"]);
-    assert.equal(title(), "Akkorde");
+    assert.equal(title(), "Dur oder Moll?");
     state.settings.explorerMode = false;
 
-    // Die erste Übung aus der Einsteiger-Tour ist eine Wahl und gilt weiter, samt leichtester Stufe
-    for (const [key, mode, setting, level, label] of [
-      ["chords", "interval-chords", "chordDifficulty", 6, "Akkorde"], ["melody", "melody", "melodyRange", "do-fa", "Melodien"],
-      ["intervals", "interval-melodic", "intervalDifficulty", 1, "Intervalle"]
-    ]) {
-      sb.chooseWelcomeFirstExercise(key);
+    // Wer neu ist und kein Ziel wählt, beginnt mit Dur oder Moll auf der leichtesten Stufe, auch nach einem Neustart
+    const wizard = getLex("_welcomeOnboardingState");
+    for (const newcomer of ["new", "child"]) {
+      Object.assign(state.profile, { practice: {} });
+      wizard.start = newcomer;
+      sb.applyWelcomeFirstExercise();
       start();
-      assert.deepEqual([state.profile.practice.mode, state.settings[setting], title()], [mode, level, label]);
+      assert.deepEqual([state.profile.practice.mode, state.settings.chordDifficulty, title()], ["interval-chords", 6, "Dur oder Moll?"], newcomer);
     }
+    // Mit Ziel zeigt die Startseite dessen ersten Schritt, mit eigenem Thema den Schwerpunkt
+    state.profile.practice = {};
+    sb.setActiveLearningPathId("choir-fit");
+    sb.applyWelcomeFirstExercise();
+    sb.setActiveLearningPathId("");
+    wizard.start = "known";
+    sb.applyWelcomeFirstExercise();
+    wizard.start = null;
+    assert.deepEqual(state.profile.practice, {});
     // Übungsstände älterer Versionen: Der App-Standard „cadence“ war nie eine Wahl
     state.profile.practice = { mode: "cadence" };
     start();
-    assert.equal(title(), "Akkorde");
+    assert.equal(title(), "Dur oder Moll?");
 
     // Mit der ersten Übung wird gemerkt, wo es weitergeht. Danach ändern Schwerpunkte nichts mehr
     sb.markPracticeStarted();

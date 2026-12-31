@@ -1171,6 +1171,23 @@ function getHomeFirstPathStep() {
   return next ? { path, step: next.step } : null;
 }
 
+// Die ersten Übungen in Alltagsworten statt mit Übungsname und Stufe, die Fachwörter lernt man in der Übung
+const HOME_FIRST_STEP_TEXTS = {
+  chords: () => [tr("Dur oder Moll?", "Major or minor?"), tr("Klingt es hell oder weich?", "Does it sound bright or soft?")],
+  "notation-treble": () => [tr("Erste Noten lesen", "Read your first notes"), tr("Welche Note siehst du?", "Which note do you see?")],
+  solfege: () => [tr("Do, Re, Mi hören", "Hear Do, Re, Mi"), tr("Welchen Ton hörst du?", "Which note do you hear?")],
+  "tab-read": () => [tr("Erste Tabs lesen", "Read your first tabs"), tr("Welche Saite ist gemeint?", "Which string is it?")]
+};
+
+/** [Titel, Satz] für die Karte „Dein Einstieg“, null bei allem außer den leichtesten Stufen aus HOME_FIRST_STEP_TEXTS */
+function getHomeFirstStepText(pathStep) {
+  if (pathStep && pathStep.kind !== "practice") return null;
+  const mode = pathStep ? pathStep.mode : state.settings.mode;
+  const level = pathStep ? pathStep.level : getExerciseModeCurrentLevel(mode, state.settings);
+  if (isChordQualityMode(mode)) return isExerciseEntryLevel(mode, level) ? HOME_FIRST_STEP_TEXTS.chords() : null;
+  return Number(level) === 1 && HOME_FIRST_STEP_TEXTS[mode]?.() || null;
+}
+
 function launchHomeFirstPathStep() {
   const first = getHomeFirstPathStep();
   return Boolean(first) && launchLearningPathStep(first.path.id, getLearningPathStepKey(first.step), { returnView: "home" });
@@ -1533,35 +1550,60 @@ function buildLearningPathTile(path, size = "node") {
   return `<span class="${cls}" aria-hidden="true">${LEARNING_PATH_ICONS[path.icon] || LEARNING_PATH_ICONS.route}</span>`;
 }
 
-// Wozu ein Pfad passt, für die Vorschläge im Willkommens-Assistenten. `start`: auch für den Anfang geeignet.
+// Wozu ein Pfad passt, für die Vorschläge im Willkommens-Assistenten unter „Ich weiß, was ich üben will“.
 // Pfade ohne Eintrag (Prüfungsvorbereitung) stehen dort nur unter „Weitere Lernpfade ansehen“.
 const WELCOME_PATH_FIT = Object.freeze({
-  "choir-fit": { start: true, instruments: ["Gesang"], focuses: ["melody"] },
-  "songs-by-ear": { start: true, instruments: ["Klavier", "Gitarre", "Gesang", "Bass", "Produktion"], focuses: ["harmony", "melody", "production"] },
-  "first-year": { start: true, instruments: ["Klavier", "Gitarre", "Bass", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation"] },
-  "reading-tabs": { start: true, instruments: ["Gitarre", "Bass"], focuses: ["notation"] },
-  "theory-ear-1": { start: true, instruments: ["Klavier", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation", "modes"] },
+  "choir-fit": { instruments: ["Gesang"], focuses: ["melody"] },
+  "songs-by-ear": { instruments: ["Klavier", "Gitarre", "Gesang", "Bass", "Produktion"], focuses: ["harmony", "melody", "production"] },
+  "first-year": { instruments: ["Klavier", "Gitarre", "Bass", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation"] },
+  "reading-tabs": { instruments: ["Gitarre", "Bass"], focuses: ["notation"] },
+  "theory-ear-1": { instruments: ["Klavier", "Percussion", "Streicher", "Bläser"], focuses: ["rhythm", "notation", "modes"] },
   "theory-ear-2": { instruments: ["Klavier", "Streicher", "Bläser"], focuses: ["notation", "modes"] },
   "theory-ear-3": { instruments: [], focuses: ["harmony", "modes"] },
   "jazz-ear": { instruments: ["Klavier", "Gitarre", "Bass", "Bläser"], focuses: ["harmony"] },
-  "aural-skills": { start: true, instruments: ["Gesang", "Percussion", "Streicher", "Bläser", "Produktion"], focuses: ["melody", "rhythm"] }
+  "aural-skills": { instruments: ["Gesang", "Percussion", "Streicher", "Bläser", "Produktion"], focuses: ["melody", "rhythm"] }
 });
 const WELCOME_PATH_LIMIT = 3;
+
+/**
+ * Ziele für „Ich fange gerade erst an“: Bild, Name des Pfads und ein Satz ohne Fachwörter. Leere ID = ohne Lernpfad.
+ * Mehr als diese Auswahl überfordert am Anfang, alle Pfade stehen später auf der Startseite.
+ */
+const WELCOME_GOALS = Object.freeze([
+  { id: "songs-by-ear", pose: ["listening", 2], desc: () => tr("Hören, was in einem Song steckt", "Hear what’s inside a song") },
+  { id: "first-year", pose: ["thinking", 9], desc: () => tr("Noten lesen und im Takt bleiben", "Read notes and keep the beat") },
+  { id: "choir-fit", pose: ["happy", 10], desc: () => tr("Beim Singen die Töne treffen", "Hit the right notes when singing") },
+  { id: "reading-tabs", pose: ["awaiting", 8], desc: () => tr("Zahlen statt Noten", "Numbers instead of notes") },
+  {
+    id: "", pose: ["question", 1],
+    title: () => tr("Erst mal ausprobieren", "Just try it out"),
+    desc: () => tr("Mit einer leichten Hörübung", "Start with an easy listening exercise")
+  }
+]);
+
+/** Der Tab-Pfad steht nur dabei, wenn sein Instrument gewählt ist, und ersetzt dann den Chor, außer man singt auch. */
+function getWelcomeGoals() {
+  const played = state.profile?.instruments || [];
+  const showsTabs = getLearningPathById("reading-tabs").welcomeInstruments.some(name => played.includes(name));
+  return WELCOME_GOALS
+    .filter(({ id }) => (id === "reading-tabs" ? showsTabs : id !== "choir-fit" || !showsTabs || played.includes("Gesang")))
+    .map(goal => ({ title: getLearningPathById(goal.id)?.title, ...goal }));
+}
 
 /**
  * Lernpfade für den Willkommens-Assistenten: { suggested, all }, passende zuerst. Ein Schwerpunkt zählt mehr als das
  * Instrument, ohne Instrument bleibt die Stimme. Ein schon gewählter Pfad ist immer dabei, damit man ihn abwählen kann.
  */
-function getWelcomePathOffer({ isBeginner = false } = {}) {
+function getWelcomePathOffer() {
   const active = getActiveLearningPath();
   const played = state.profile?.instruments?.length ? state.profile.instruments : ["Gesang"];
-  const focuses = isBeginner ? [] : getResolvedProfileFocuses(state.profile);
+  const focuses = getResolvedProfileFocuses(state.profile);
   // welcomeInstruments: nur anbieten, wenn eines davon gewählt ist
   const offered = getAvailableLearningPaths().filter(path =>
     !path.welcomeInstruments || path === active || path.welcomeInstruments.some(name => played.includes(name)));
   const getScore = (path) => {
     const fit = WELCOME_PATH_FIT[path.id];
-    if (!fit || (isBeginner && !fit.start)) return 0;
+    if (!fit) return 0;
     return 2 * fit.focuses.filter(key => focuses.includes(key)).length + (fit.instruments.some(name => played.includes(name)) ? 1 : 0);
   };
   const fitting = offered.filter(path => getScore(path) > 0).sort((a, b) => getScore(b) - getScore(a));
@@ -1574,11 +1616,11 @@ function getWelcomePathOffer({ isBeginner = false } = {}) {
  * Willkommens-Assistent, Schritt „Wie möchtest du anfangen?“: optional gleich einen Lernpfad wählen.
  * Einfachauswahl zum An-/Abwählen; nutzt dieselbe Speicherung wie die Pfad-Seite (kein Toast).
  */
-function renderWelcomePathChoices({ isBeginner = false, showAll = false } = {}) {
+function renderWelcomePathChoices({ showAll = false } = {}) {
   const listEl = document.getElementById("welcomePathList");
   if (!listEl) return;
   const activeId = getActiveLearningPath()?.id || "";
-  const { suggested, all } = getWelcomePathOffer({ isBeginner });
+  const { suggested, all } = getWelcomePathOffer();
   listEl.innerHTML = (showAll ? all : suggested).map((path) => {
     const isActive = path.id === activeId;
     const meta = tf("{n} Etappen · ca. {w} Wochen", "{n} stages · about {w} weeks", { n: path.stages.length, w: path.weeks });
@@ -1597,7 +1639,7 @@ function renderWelcomePathChoices({ isBeginner = false, showAll = false } = {}) 
       const id = btn.dataset.welcomePath;
       const current = getActiveLearningPath()?.id || "";
       setActiveLearningPathId(current === id ? "" : id);
-      renderWelcomePathChoices({ isBeginner, showAll });
+      renderWelcomePathChoices({ showAll });
     });
   });
   const moreBtn = document.getElementById("welcomePathMoreBtn");
@@ -1885,6 +1927,8 @@ function renderHomeLearningPathRow() {
   const progress = getLearningPathProgress(active);
   const sub = progress.complete
     ? tr("Geschafft! Lust auf einen neuen Pfad?", "Done! Fancy a new path?")
+    // Vor der ersten Übung steht der Schritt schon darüber auf „Dein Einstieg“
+    : getHomeFirstPathStep() ? formatLearningPathStageLine(progress)
     : `${formatLearningPathStageLine(progress)} · ${tf("Weiter: {step}", "Next: {step}", { step: getLearningPathStepNextTitle(progress.next.step) })}`;
   const titleEl = document.getElementById("homePathTitle");
   const subEl = document.getElementById("homePathSub");

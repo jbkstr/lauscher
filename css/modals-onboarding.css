@@ -1341,50 +1341,25 @@
   color: var(--raccoon-mid);
   line-height: 1.44;
   max-width: 36ch;
+  text-wrap: balance;
 }
 
 /* Willkommens-Assistent, Profil-Schritt: „Sicherung laden“ für Neuinstallation & Gerätewechsel */
-.welcome-restore-card {
+.welcome-returning {
   width: 100%;
-  margin-bottom: 0.75rem;
-  padding: 0.62rem 0.75rem;
-  border-radius: var(--radius-lg);
-  background-color: var(--sage-soft);
-  border: 1px solid rgba(46, 111, 78, 0.18);
-  text-align: start;
-}
-
-.welcome-restore-row {
+  margin-top: 0.5rem;
   display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.5rem;
 }
 
-.welcome-restore-copy {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.12rem;
+.welcome-returning .welcome-legal-link {
+  min-height: 44px;
 }
 
-.welcome-restore-title {
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  line-height: 1.25;
-}
-
-.welcome-restore-sub {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--raccoon-mid);
-  line-height: 1.34;
-}
-
-.welcome-restore-btn {
-  flex-shrink: 0;
-  white-space: nowrap;
+.welcome-returning > :is(p, form) {
+  flex-basis: 100%;
 }
 
 .welcome-restore-status {
@@ -1393,15 +1368,6 @@
   font-weight: 700;
   line-height: 1.34;
   color: var(--status-err-text);
-}
-
-/* sehr schmal: Knopf unter den Text */
-@media (max-width: 359px) {
-  .welcome-restore-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.45rem;
-  }
 }
 
 /* Bestätigungsfenster „Profil laden“, „Über Lauscher“ & Eltern-PIN-Modal müssen auch über dem Willkommens-Assistenten (z-index 210) liegen */
@@ -1652,7 +1618,7 @@
   width: 100%;
 }
 
-/* Entdecker-Modus, Schwerpunkt und Lernpfade unter „Wie möchtest du anfangen?“ */
+/* Schwerpunkt und Lernpfade unter „Wie möchtest du anfangen?“ */
 .welcome-block {
   display: flex;
   flex-direction: column;
@@ -1741,78 +1707,159 @@
   cursor: pointer;
 }
 
-.welcome-skip-tour-btn {
-  min-height: 44px;
-  margin-top: 0.3rem;
-  padding-inline: 0.9rem;
+/* Lauschebär neben oder über einer Antwort (renderWelcomePoses), der Platz steht schon vor dem Laden fest */
+.welcome-choice-card .welcome-pose {
+  flex: none;
+  width: 72px;
+  height: 72px;
 }
 
-.welcome-beginner-step-pill {
-  align-self: center;
-  margin-bottom: 0.45rem;
+.welcome-pose img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-/* Bausteine der Musik (js/welcome-blocks.js): je Karte zwei Klänge zum Vergleichen */
+.welcome-picture-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.55rem;
+}
+
+.welcome-choice-card:is(.welcome-picture-card, .welcome-goal-card):not(.active) {
+  background-color: var(--surface-white);
+}
+
+.welcome-picture-card strong,
+.welcome-goal-card strong {
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.welcome-picture-card .welcome-path-text > span,
+.welcome-goal-card > span:not(.welcome-pose) {
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+/* Ohne Rahmen um die Rahmen, sonst wird es auf schmalen Handys eng */
+.welcome-start-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.welcome-start-panel .welcome-focus-grid {
+  gap: 0.6rem;
+}
+
+/* „Was möchtest du lernen?“: ein Bild, ein Name, ein kurzer Satz */
+.welcome-goal-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.welcome-goal-card {
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.7rem 0.6rem 0.8rem;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+.welcome-goal-card .welcome-pose {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 0.15rem;
+}
+
+.welcome-goal-card strong {
+  padding-inline-end: 0;
+}
+
+.welcome-goal-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* „Hörst du den Unterschied?“ (js/welcome-blocks.js): je Karte zwei gezeichnete Klänge zum Vergleichen */
 .welcome-tour-cards {
   width: 100%;
   display: grid;
-  gap: 0.48rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 0.5rem;
   text-align: start;
 }
 
 .welcome-sound-card {
-  padding: 0.55rem 0.75rem 0.7rem;
+  padding: 0.5rem 0.65rem 0.65rem;
   border-radius: var(--radius-md);
   background-color: var(--surface-white);
   border: 1px solid var(--border-soft);
 }
 
-.welcome-sound-card strong {
-  font-size: 0.92rem;
+.welcome-sound-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.welcome-sound-head strong {
+  font-size: 0.98rem;
   font-weight: 800;
   color: var(--raccoon-dark);
   line-height: 1.28;
 }
 
-.welcome-sound-card p {
-  margin: 0.08rem 0 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--raccoon-mid);
-  line-height: 1.35;
+.welcome-sound-term {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
 }
 
 .welcome-sound-pair {
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
 .welcome-sound-btn {
+  --art-main: var(--sage);
+  --art-accent: var(--peach);
   min-height: 44px;
   min-width: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.5rem;
+  gap: 0.2rem;
+  padding: 0.45rem 0.4rem 0.4rem;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   background-color: var(--sage-soft);
   color: var(--raccoon-dark);
   font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 800;
-  line-height: 1.2;
   cursor: pointer;
 }
 
 .welcome-sound-card:nth-child(even) .welcome-sound-btn {
+  --art-main: var(--peach);
+  --art-accent: var(--sage);
   background-color: var(--peach-soft);
+}
+
+.welcome-sound-card .welcome-sound-btn[data-welcome-sound="minor"] {
+  --art-main: var(--lilac);
+  --art-accent: var(--peach);
+  background-color: var(--lilac-soft);
 }
 
 .welcome-sound-btn.is-playing {
@@ -1820,61 +1867,59 @@
   box-shadow: inset 0 0 0 1px var(--raccoon-dark);
 }
 
-.welcome-sound-btn svg {
+.welcome-sound-art {
+  height: 46px;
+}
+
+.welcome-sound-art svg {
+  display: block;
+  width: 92px;
+  height: 46px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.welcome-sound-art .art-main {
+  fill: var(--art-main);
+}
+
+.welcome-sound-art .art-accent {
+  fill: var(--art-accent);
+}
+
+.welcome-sound-art .art-paper {
+  fill: var(--surface-white);
+}
+
+.welcome-sound-art .art-faint {
+  stroke-opacity: 0.35;
+}
+
+.welcome-sound-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.welcome-sound-label svg {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linejoin: round;
 }
 
-.welcome-sound-btn.is-playing svg {
+.welcome-sound-btn.is-playing .welcome-sound-label svg {
   fill: currentColor;
-}
-
-/* Einsteiger-Tour, Seite 2 und 3: Übungen zum Auswählen, danach drei Tipps im gleichen Aufbau */
-.welcome-tour-cards .welcome-choice-card,
-.welcome-tour-note {
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.85rem 0.9rem;
-}
-
-.welcome-tour-cards .welcome-choice-card:not(.active) {
-  background-color: var(--surface-white);
-}
-
-.welcome-tour-note {
-  display: flex;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  background-color: var(--surface-white);
-}
-
-.welcome-tour-cards .welcome-path-text strong {
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.28;
-  color: var(--raccoon-dark);
-}
-
-.welcome-tour-cards .welcome-path-text span {
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--raccoon-mid);
-}
-
-.welcome-tour-hint {
-  text-wrap: balance;
-  margin: 0.8rem 0 0;
-  max-width: 40ch;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--raccoon-mid);
 }
 
 .welcome-greet-beginner-btn {

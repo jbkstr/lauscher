@@ -121,7 +121,7 @@ module.exports = (t) => {
       };
       goTo("welcomeStepFocus");
       leaves("Zurück", () => goTo("welcomeStepFocus"));
-      leaves("Kurze Einführung", () => { sb.setWelcomeBeginnerIntroOptIn(true); goTo("welcomeStepBeginner1"); });
+      leaves("Kurze Einführung", () => { sb.setWelcomeBeginnerIntroOptIn(true); goTo("welcomeStepBlocks"); });
       leaves("Los geht’s", () => sb.completeWelcomeOnboarding());
       assert.equal(log.played.length, 3);
       assert.ok(log.stops >= 3, "vor jedem Beginn ist Ruhe, auch ein noch laufendes Ausblenden endet");

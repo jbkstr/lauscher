@@ -1,4 +1,4 @@
-// Hörbeispiele in „Die Bausteine der Musik“ (js/welcome-blocks.js): spielen nur auf Tipp, enden beim Verlassen, zählen nicht mit.
+// Hörbeispiele in „Hörst du den Unterschied?“ (js/welcome-blocks.js): spielen nur auf Tipp, enden beim Verlassen, zählen nicht mit.
 "use strict";
 
 module.exports = (t) => {
@@ -23,7 +23,7 @@ module.exports = (t) => {
     try {
       sb.openFirstRunOnboarding();
       sb.setWelcomeBeginnerIntroOptIn(true);
-      const step = sb.getActiveWelcomeWizardSteps().indexOf("welcomeStepBeginner1");
+      const step = sb.getActiveWelcomeWizardSteps().indexOf("welcomeStepBlocks");
       sb.goToWelcomeStep(step, { immediate: true });
       await run({ state, blocks, played, clock, step });
     } finally {
@@ -37,6 +37,7 @@ module.exports = (t) => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const keys = [...html.matchAll(/data-welcome-sound="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(keys, Object.keys(sounds()));
+    assert.deepEqual(Object.keys(getLex("WELCOME_BLOCK_ART")), keys, "jeder Klang hat seine Zeichnung");
     assert.ok(html.includes('data-lazy-module="welcome-blocks" data-lazy-src="js/welcome-blocks.js"'));
   });
 
