@@ -584,6 +584,11 @@
   display: none;
 }
 
+.ex-tutorial-card.is-first-step .ex-tutorial-btn:only-child {
+  flex: 1;
+  width: 100%;
+}
+
 .first-step-sounds {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1565,6 +1570,17 @@
   text-overflow: ellipsis;
 }
 
+/* „▶ Dur ▶ Moll“ erklärt sich selbst, abgeschnittener Text daneben nicht */
+#viewExercise.fit-3.fit-4 .scaffold-row:has([data-scaffold-compare]) {
+  grid-template-columns: auto;
+  grid-template-areas: "btns";
+  justify-content: center;
+}
+
+#viewExercise.fit-3.fit-4 .scaffold-row:has([data-scaffold-compare]) > .scaffold-text {
+  display: none;
+}
+
 #viewExercise.fit-3.fit-4 .scaffold-tip-line {
   padding: 0.12rem 0.4rem;
   font-size: 0.66rem;
@@ -1737,6 +1753,34 @@
   }
   .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body > :is(.ex-lens-tricks, .first-step-sounds, .first-step-note) {
     grid-column: 1 / -1;
+  }
+  /* Erste Übungen: Zeichnung neben der Schrift, damit die Karte ohne Scrollen passt */
+  .first-step-sound {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-content: center;
+    column-gap: 0.6rem;
+    row-gap: 0;
+    padding-block: 0.3rem;
+    text-align: left;
+  }
+  .first-step-sound .tone-art-wrap {
+    grid-row: 1 / span 2;
+  }
+  .first-step-sound .tone-art-wrap svg {
+    height: 40px;
+  }
+  .first-step-sound > :is(strong, span:last-child):not(.tone-art-wrap) {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .first-step-sound > strong:last-child {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .first-step-note {
+    display: none;
   }
   /* Hörlektion ohne Bild: volle Breite, alle Abstände in einer flachen Reihe */
   .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body > .ex-lens-lesson {

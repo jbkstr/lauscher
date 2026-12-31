@@ -3350,7 +3350,7 @@ const FIRST_STEP_RECIPES = {
       doneText: () => tr("Jetzt bist du dran.", "Now it’s your turn.")
     },
     scaffold: {
-      anchorText: () => tr("Klingt der Ton wie Do oder höher?", "Does the note sound like Do, or higher?"),
+      anchorText: () => tr("Ist es Do oder höher?", "Is it Do or higher?"),
       tipText: ex => ({
         0: tr("Es ist der tiefste der vier Töne.", "It’s the lowest of the four notes."),
         2: tr("Der Ton liegt eine Stufe über Do.", "The note is one step above Do."),
@@ -3392,11 +3392,13 @@ const FIRST_STEP_RECIPES = {
       anchorText: ex => (getFirstStepClef(ex) === "bass"
         ? tr("Zwischen den zwei Punkten liegt F.", "F is between the two dots.")
         : tr("Der Schlüssel ringelt sich um G.", "The clef curls around G.")),
-      // Laien zählen sonst von oben
       tipText: ex => {
-        const anchor = getNotationAnchorLine(ex.targetItem);
-        const text = getNotationAnchorText(anchor);
-        return anchor.steps ? `${tr("Zähle die Linien von unten.", "Count the lines from the bottom.")} ${text}` : text;
+        const { line, name, steps } = getNotationAnchorLine(ex.targetItem);
+        if (!steps) return getNotationAnchorText({ line, name, steps });
+        // „von unten“ steht dabei, weil Laien sonst von oben zählen
+        return steps > 0
+          ? tf("Die {line}. Linie von unten ist {name}. Zähle von dort nach oben.", "Line {line} from the bottom is {name}. Count up from there.", { line, name })
+          : tf("Die {line}. Linie von unten ist {name}. Zähle von dort nach unten.", "Line {line} from the bottom is {name}. Count down from there.", { line, name });
       }
     }
   },

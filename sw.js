@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-215a47f73ba6";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-0a61de91bf4d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -77,6 +77,7 @@ const PRECACHE_URLS = [
   "./js/notation-entry.js",
   "./js/notation-chord-entry.js",
   "./js/notation-scale-entry.js",
+  "./js/first-steps.js",
   "./js/exercises.js",
   "./js/glass-controls.js",
   "./js/exercise-stage.js",
@@ -183,7 +184,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=1760a0023613",
+  "./index.html": "./index.html?h=69a8d511b57e",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
   "./privacy.html": "./privacy.html?h=f2bdab9785bd",
@@ -195,7 +196,7 @@ const PRECACHE_KEYS = {
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=3b968b1f4e10",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=8e904a2dcee9",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=048bbcff5ff3",
-  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=95772a202472",
+  "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=e059f0c037bd",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=d83d1e6bc625",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=d2655c0c0a44",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
@@ -233,7 +234,7 @@ const PRECACHE_KEYS = {
   "./js/notation-theory.js": "./js/notation-theory.js?h=96fc2092e361",
   "./js/modulation.js": "./js/modulation.js?h=42f5ba651cac",
   "./js/phrase-listening.js": "./js/phrase-listening.js?h=4884c289f5fb",
-  "./js/interval-help.js": "./js/interval-help.js?h=8b5452753d83",
+  "./js/interval-help.js": "./js/interval-help.js?h=32cabd2edbc4",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
   "./js/notation-terms.js": "./js/notation-terms.js?h=ba8256464266",
   "./js/navigation.js": "./js/navigation.js?h=953c45ba92c1",
@@ -250,11 +251,12 @@ const PRECACHE_KEYS = {
   "./js/notation-entry.js": "./js/notation-entry.js?h=a6f9ca3a3acf",
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=4ba2e87ca394",
   "./js/notation-scale-entry.js": "./js/notation-scale-entry.js?h=83c6a16f4162",
-  "./js/exercises.js": "./js/exercises.js?h=f1f45debe304",
+  "./js/first-steps.js": "./js/first-steps.js?h=b8883c74a30a",
+  "./js/exercises.js": "./js/exercises.js?h=ac812887b4a2",
   "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
-  "./js/exercise-stage.js": "./js/exercise-stage.js?h=a0e3c5b4728d",
-  "./js/exercise-notation.js": "./js/exercise-notation.js?h=90ecc909dc44",
-  "./js/playback.js": "./js/playback.js?h=5d0f22c1c97a",
+  "./js/exercise-stage.js": "./js/exercise-stage.js?h=bb8f6b0f0189",
+  "./js/exercise-notation.js": "./js/exercise-notation.js?h=6687fea24a83",
+  "./js/playback.js": "./js/playback.js?h=afd23778257f",
   "./js/musical-moments.js": "./js/musical-moments.js?h=6d5f32d63506",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
   "./js/musical-moments-melody.js": "./js/musical-moments-melody.js?h=a41432c0d913",
@@ -273,7 +275,7 @@ const PRECACHE_KEYS = {
   "./js/jazz-phrases.js": "./js/jazz-phrases.js?h=00a30b0dafee",
   "./js/notation-two-voice.js": "./js/notation-two-voice.js?h=aab0b57af4f2",
   "./js/cadence-dictation.js": "./js/cadence-dictation.js?h=cf4218cc0340",
-  "./js/tab-read.js": "./js/tab-read.js?h=b9fb8e396884",
+  "./js/tab-read.js": "./js/tab-read.js?h=6790a7c8c7c8",
   "./js/tab-phrases.js": "./js/tab-phrases.js?h=a753c643e175",
   "./js/tab-ear.js": "./js/tab-ear.js?h=abc91cd3e0b7",
   "./js/tab-symbols.js": "./js/tab-symbols.js?h=ba2da2615cdf",
@@ -281,7 +283,7 @@ const PRECACHE_KEYS = {
   "./js/tab-input.js": "./js/tab-input.js?h=e8b76b0cfac6",
   "./js/tab-place.js": "./js/tab-place.js?h=a5d552bb9908",
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=2d205a6448ed",
-  "./js/tutorial.js": "./js/tutorial.js?h=9377ce4ea492",
+  "./js/tutorial.js": "./js/tutorial.js?h=ed57c48aa50d",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
   "./js/profile.js": "./js/profile.js?h=4c0d4520ffa5",
   "./js/profile-backup.js": "./js/profile-backup.js?h=4d43bafa8406",
@@ -409,12 +411,11 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=a3220e36f352",
   "./legal.js": "./legal.js?h=c70ba5e92102",
   "./js/whats-new.js": "./js/whats-new.js?h=56dd061817e4&v=2",
-  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=d7e4d3fc303c&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5d02f063717a&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=bfad457824d8&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=f66bf57d37ec&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=fe9fd7604683&v=2",
-  "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=14ad4d749322&v=2",
+  "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=6f22e0140926&v=2",
   "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=24bcc95a020d&v=2",
   "./js/warmup.js": "./js/warmup.js?h=5bb3157ff7ea&v=2",
   "./js/metronome.js": "./js/metronome.js?h=ecda9864c672&v=2",
@@ -425,6 +426,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/drone.js": "./js/drone.js?h=b30a016f307a&v=2",
   "./js/transpose.js": "./js/transpose.js?h=399e47c0fbdf&v=2",
   "./js/piano-guide.js": "./js/piano-guide.js?h=25a4fb30bb09&v=2",
+  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=4765883599e7&v=2",
   "./js/exam-review.js": "./js/exam-review.js?h=c2eec8ed7a4f&v=2",
   "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
