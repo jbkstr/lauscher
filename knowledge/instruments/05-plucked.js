@@ -1357,7 +1357,7 @@ registerEntry("INSTRUMENT_MODULES_DATA", "plucked", {
         "pl": "Oud brzmi ciepło, okrągło i drewniano bez progów; sitar wibruje bogactwem alikwotów nad dywanem strun rezonansowych.",
         "cs": "Úd zní teple, kulatě a dřevitě, bez pražců; sitár bzučí bohatstvím harmonických tónů nad spoluznějícími strunami.",
         "tr": "Ud perdesiz klavyesiyle sıcak, yuvarlak ve ahşap tınlar; sitar ise birlikte titreşen teller üzerinde doğuşkanlarla uğuldar.",
-        "uk": "Уд звучить тепло, округло й дерев’яно без ладів; ситар дзижчить багатими обертонами поверх співзвучних струн.",
+        "uk": "Уд звучить тепло, округло й дерев’яно без ладів; ситар дзижчить багатими обертонами поверх резонансних струн.",
         "ur": "عود بغیر فریٹس کے گرم، گول اور لکڑی دار بجتا ہے؛ ستار ہمنوا تاروں کے اوپر گونج دار جھنکار بکھیرتا ہے۔",
         "ar": "العود دافئ ومستدير وخشبي بلا دساتين؛ أما السيتار فيرنّ بثراء توافقي فوق أوتار تعاطفية مهتزة.",
         sv: "Ouden låter varm, rund och träig utan band. Sitaren surrar med skimrande övertoner över resonanssträngar.",

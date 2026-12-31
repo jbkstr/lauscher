@@ -1295,7 +1295,7 @@ registerData("INTERVAL_ENCYCLOPEDIA", [
       "cs": "„The Entertainer“ (Scott Joplin – po předtaktí), „In My Life“ (The Beatles – kytarové intro)",
       "tr": "«The Entertainer» (Scott Joplin, çıkış notasından sonra), «In My Life» (The Beatles, gitar girişi)",
       "uk": "«The Entertainer» Скотта Джопліна (після затакту), «In My Life» (The Beatles — гітарний вступ)",
-      "ur": "«The Entertainer» (اسکاٹ جوپلن)، دی بیٹلز کا «In My Life» گٹار تعارف",
+      "ur": "«The Entertainer» (اسکاٹ جوپلن، پہلے دو سُروں کے بعد)، دی بیٹلز کا «In My Life» گٹار تعارف",
       "ar": "«The Entertainer» (سكوت جوبلين – بعد النغمة التمهيدية)، «In My Life» (The Beatles – مقدمة الجيتار)",
       sv: "”The Entertainer” (Scott Joplin – efter upptakten), ”In My Life” (The Beatles – gitarrintrot)",
       el: "«The Entertainer» (Scott Joplin, μετά την άρση), «In My Life» (The Beatles, εισαγωγή στην κιθάρα)",
