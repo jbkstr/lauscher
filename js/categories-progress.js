@@ -76,7 +76,7 @@ function getNotationProgressNodeKey(mode, level, keyMode) {
   return group === "none" ? `${mode}:${level}` : `${mode}:${level}:${group}`;
 }
 
-// ---------- STAND PRO STUFE (profile.levelStats, Format & Prüfung in js/catalogs.js) ----------
+// ---------- STAND PRO STUFE (profile.levelStats, Format & Prüfung in js/profile-schema.js) ----------
 // Fortschritts-Schlüssel einer Stufe: wie getExerciseNodeKey, bei Melodien zusätzlich mit Stil
 // (gleichmäßig / rhythmisch / Diktat), da jeder Stil eigene Stufen-Knöpfe hat.
 function getExerciseProgressNodeKey(btn) {
@@ -204,7 +204,7 @@ function getPracticeNodeStats(nodeKey) {
 }
 
 // ---------- AUFFRISCHEN (Wiederholen mit wachsenden Abständen + Frontier-Prinzip) ----------
-// Sichere Stufen kommen nach NODE_REFRESH_INTERVAL_DAYS (js/catalogs.js: 14 → 35 → 90 → 180 Tage) wieder
+// Sichere Stufen kommen nach NODE_REFRESH_INTERVAL_DAYS (js/profile-schema.js: 14 → 35 → 90 → 180 Tage) wieder
 // dran und gelten nach bestandenem letztem Check als dauerhaft verfestigt (stage === length, due === 0).
 // Ab dem Fällig-Tag zählen die nächsten NODE_REFRESH_CHECK_TASKS (3) gelösten Aufgaben als kurzer Check:
 // mindestens NODE_REFRESH_CHECK_MIN_FIRST_TRY (2) auf Anhieb richtig → nächster, längerer Abstand; sonst eine

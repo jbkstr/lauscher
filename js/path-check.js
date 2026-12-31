@@ -3,7 +3,7 @@
  *
  * Prüft die offenen Pflichtübungen einer Etappe mit wenigen Aufgaben und hakt ab, was auf Anhieb gelingt. Der Ablauf ist
  * ein Übe-Mix (state.practiceMix mit `check`, js/practice-mix.js), hier stehen Aufgabenplan, Wertung und Ergebnisseite.
- * Gespeichert wird je Stufe nur ein Eintrag in profile.pathChecks (Format: js/catalogs.js). Testaufgaben zählen nicht für
+ * Gespeichert wird je Stufe nur ein Eintrag in profile.pathChecks (Format: js/profile-schema.js). Testaufgaben zählen nicht für
  * den Stand der Stufe: „Sitzt sicher“ gibt es nur fürs Üben.
  */
 "use strict";

@@ -55,7 +55,7 @@ function getCategoryBestExamPercent(categoryKey, levelId = null) {
   return best;
 }
 
-// ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Format in js/catalogs.js) ----------
+// ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Format in js/profile-schema.js) ----------
 // Bestanden (isExamPassed) → nach 60 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
 // nach bestandener Wiederholung nach 180 Tagen, danach gilt die Stufe als dauerhaft verfestigt (due === 0).
 // Eine nicht bestandene fällige Wiederholung zählt nicht als Durchfallen: Sie geht sanft eine Intervallstufe

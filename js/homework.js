@@ -495,7 +495,7 @@ function sanitizeHomeworkPayload(raw) {
     if (raw.homework === true) out.homework = true;
     return out;
   }
-  // Gemeinsame Prüfung aller Übungsoptionen in js/catalogs.js (einzige Quelle für Hausaufgaben, Mixe & gemerkte Übungen)
+  // Gemeinsame Prüfung aller Übungsoptionen in js/profile-schema.js (einzige Quelle für Hausaufgaben, Mixe & gemerkte Übungen)
   const clean = sanitizeExerciseConfig(raw);
   if (!clean) return null;
   if (!clean.bpm) delete clean.bpm;

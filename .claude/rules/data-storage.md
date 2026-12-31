@@ -5,6 +5,7 @@ paths:
   - "js/custom-theme-editor.js"
   - "js/state.js"
   - "js/catalogs.js"
+  - "js/profile-schema.js"
   - "js/achievements.js"
   - "js/categories.js"
   - "js/categories-progress.js"
@@ -25,19 +26,19 @@ paths:
 - **Speicher-Schlüssel (alles lokal, jeder Zugriff in `try/catch`):**
   - `localStorage`: `lauschebaer_profile_v1`, `lauschebaer_visual_prefs_v1`, `lauschebaer_custom_themes_v1` (abgeleiteter Cache); gerätespezifisch (nicht im Profil-Export): `lauschebaer_tap_latency_v1`, `lauschebaer_midi_prefs_v1`, `lauschebaer_reminder_prefs_v1`, `lauschebaer_practice_stats_v1` (Entscheidung zur Übungsstatistik), `lauschebaer_profile_rescue_v1` (Kopie eines beschädigten Profils).
   - `sessionStorage` (Kurzzeit-Daten): `lauschebaer_active_exam_v1`, `lauscher_pwa_updated_v1`, `lauscher_pwa_reload_at_v1`.
-- **Migration & Tageswerte:** Profil trägt `schemaVersion` (`PROFILE_SCHEMA_VERSION`, `js/catalogs.js`). Strukturänderungen nur mit hochgezählter Version und Migrationsschritt in `migrateUserProfileSchema()` (läuft beim Laden & Import vor `sanitizeUserProfile`). Neue Übungs-Einstellungen, die Neustarts überdauern sollen, in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` eintragen. Tageswerte immer nach lokaler Zeit (`getLocalDateKey` / `getLevelStatsDay`), nie `Math.floor(ms / 86400000)`.
+- **Migration & Tageswerte:** Profil trägt `schemaVersion` (`PROFILE_SCHEMA_VERSION`, `js/profile-schema.js`). Strukturänderungen nur mit hochgezählter Version und Migrationsschritt in `migrateUserProfileSchema()` (läuft beim Laden & Import vor `sanitizeUserProfile`). Neue Übungs-Einstellungen, die Neustarts überdauern sollen, in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` eintragen. Tageswerte immer nach lokaler Zeit (`getLocalDateKey` / `getLevelStatsDay`), nie `Math.floor(ms / 86400000)`.
 
 ## Profil-Import & Sicherung
 
 - **Import ist atomar:** `commitProfileImport` (js/profile.js) sichert vorher die Roh-Strings aller drei Schlüssel (Profil, Visual-Prefs, Custom-Themes) und schreibt sie bei einem Speicherfehler zurück. Neue Schlüssel, die beim Import mitgeschrieben werden, in dieses Rollback aufnehmen.
-- **Beschädigtes Profil:** Kann `loadUserProfile()` (js/catalogs.js) das Profil nicht vollständig lesen, übernimmt es jedes noch lesbare Feld (`rescueReadableProfileFields`) und legt den Rohtext vorher unverändert als Kopie ab (`keepProfileRescueCopy`). Gelingt die Kopie nicht (Speicher voll), überschreibt `saveUserProfile` das Profil nicht. Hinweis `#spaceProfileRescue` im Konto: Kopie sichern bzw. wiederherstellen, sobald sie wieder lesbar ist, oder löschen. „Profil zurücksetzen“ und der App-Reset löschen sie mit (`clearProfileRescueCopy`).
+- **Beschädigtes Profil:** Kann `loadUserProfile()` (js/profile-schema.js) das Profil nicht vollständig lesen, übernimmt es jedes noch lesbare Feld (`rescueReadableProfileFields`) und legt den Rohtext vorher unverändert als Kopie ab (`keepProfileRescueCopy`). Gelingt die Kopie nicht (Speicher voll), überschreibt `saveUserProfile` das Profil nicht. Hinweis `#spaceProfileRescue` im Konto: Kopie sichern bzw. wiederherstellen, sobald sie wieder lesbar ist, oder löschen. „Profil zurücksetzen“ und der App-Reset löschen sie mit (`clearProfileRescueCopy`).
 - **Format:** `lauscher-profil-JJJJ-MM-TT.json` (`exportUserProfileJSON` / `importUserProfileJSON`, Format-Version 2): `profile` mit Profil, Prüfungsverlauf (`examHistory`), Meilensteinen (`achievements`), Übungsstand (`practice`) und Schwächen-Gewichten (`reviewWeights`) sowie `display` (Theme, Hell/Dunkel, Sprache, Automatisch weiter, Notenton, Vergleich nach Fehlern). Beim Import wird alles ersetzt (danach gleicht `syncRetroactiveAchievements` nach); Version-1-Sicherungen ohne `practice` behalten den aktuellen Übungsstand, Sicherungen ohne `reviewWeights` die aktuellen Gewichte. `reminders` enthält die Übe-Erinnerungen (Tage, Uhrzeit, an/aus). Tap-Latenz und MIDI-Einstellungen bleiben bewusst gerätespezifisch (nicht im Export).
 - **Umzug nach lauscher.app** (js/web-move.js): Browser speichern je Adresse getrennt. „Fortschritt mitnehmen“ (`#homeMoveNotice`, nur auf `jbkstr.github.io`) öffnet die neue Adresse mit `#umzug` und übergibt die normale Sicherung per `postMessage`, nie über die Adresse. Beide Seiten prüfen `origin` und `source`, übernommen wird erst nach `#profileImportBackdrop`. Installierte Web-Apps gehen über die Sicherungsdatei. `WEB_MOVE_NOTICE_ENABLED` zeigt den Hinweis allen, sonst nur zum Testen über `…/lauscher/#umzug`.
 - **Sicherung auf Mobilgeräten:** In der App funktionieren Browser-Downloads nicht. In der **iOS-App** (`isNativeIOSProfileApp()`) öffnet „Profil sichern“ (ebenso die Sicherung einer beschädigten Kopie) direkt das System-Teilen-Menü (`shareProfileBackup` über `CACHE` + `@capacitor/share`, dort z. B. „In Dateien sichern“), ohne `#spaceBackupExportChooser` und ohne Schreiben in den privaten App-Ordner (`DOCUMENTS`). In der Android-App und in Browsern mit Web Share öffnet „Profil sichern“ weiterhin die Auswahl `#spaceBackupExportChooser`: **Lokal speichern** (`saveProfileBackupLocally`, Android: `@capacitor/filesystem` nach `Dokumente/Lauscher/`, Rückfall `EXTERNAL`; Browser: Download) oder **Teilen** (`shareProfileBackup`, `@capacitor/share` bzw. Web Share; die Datei im App-Cache löscht `cleanupSharedProfileBackups` nach einer Stunde beim nächsten Start oder Zurückkehren, der App-Reset sofort). Am Desktop direkt Download. Rückmeldung über `setSpaceBackupStatus` plus `showAppToast`.
 
 ## Erststart & Willkommens-Assistent
 
-- Ob der Assistent kommt, entscheidet `isFirstRunOnboardingNeeded()` (js/catalogs.js) – schon ein gespeichertes Profil gilt als „eingerichtet“. Beim App-Start darf deshalb vor dem Assistenten nichts speichern: Die Start-Aufgabe in app.js läuft in `runWithoutProfilePersist(...)` (dann ist `saveUserProfile` ein No-op).
+- Ob der Assistent kommt, entscheidet `isFirstRunOnboardingNeeded()` (js/themes-mascot.js) – schon ein gespeichertes Profil gilt als „eingerichtet“. Beim App-Start darf deshalb vor dem Assistenten nichts speichern: Die Start-Aufgabe in app.js läuft in `runWithoutProfilePersist(...)` (dann ist `saveUserProfile` ein No-op).
 - Die Sprachwahl im Assistenten zeigt das Motto jeder Sprache aus `APP_LANGUAGES[code].tagline` (i18n.js), weil die übrigen Sprachpakete erst nach der Wahl laden; muss `app.tagline` in i18n/static.js entsprechen (Logik-Test). Per JS erzeugte Assistenten-Karten zeichnet `refreshLanguageDependentUI` nach dem Nachladen neu.
 - **Instrumentenfrage:** Nichts ist vorausgewählt (`createDefaultProfile().instruments` ist leer). „Kein Instrument“ leuchtet erst nach einem Tipp (`_welcomeOnboardingState.noInstrument`), gespeichert wird in beiden Fällen eine leere Liste.
 - Im Profil-Schritt lädt „Sicherung laden“ (`#welcomeRestoreBtn`, `openProfileBackupFilePicker`) eine Sicherung über das normale Lade-Fenster (`#profileImportBackdrop.is-welcome`, z-index über dem Assistenten); nach Erfolg schließt `finishWelcomeOnboardingAfterRestore` den Assistenten.
@@ -60,7 +61,7 @@ paths:
 ## Übungsstand (`profile.practice`)
 
 - Zuletzt gestartete Übung plus Stufe & Optionen je Übung. `generateExercise()` merkt ihn per `rememberPracticeProgress()` (nicht während Prüfungen und erst ab der ersten geöffneten Übung, `markPracticeStarted()`), `applyPracticeProgressToSettings()` (js/state.js) übernimmt ihn beim Start, nach Profil-Import und – mit `resetMissing` – beim Konto-Zurücksetzen.
-- Erlaubte Schlüssel und Werte stehen in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` (js/catalogs.js, Stufen-Obergrenzen aus `MIX_MODE_CATALOG`). Neue Übungs-Einstellungen, die einen Neustart überdauern sollen, dort eintragen.
+- Erlaubte Schlüssel und Werte stehen in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` (js/profile-schema.js, Stufen-Obergrenzen aus `MIX_MODE_CATALOG`). Neue Übungs-Einstellungen, die einen Neustart überdauern sollen, dort eintragen.
 
 ## Fortschritt & Statistik
 

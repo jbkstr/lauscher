@@ -875,7 +875,7 @@ function initProfileImportModal() {
 }
 
 // ---------- Kopie eines beschädigten Profils ----------
-// Angelegt beim Laden (js/catalogs.js, „Beschädigtes Profil“). Der Hinweis unter „Lokal & Privat“ bietet an, sie als
+// Angelegt beim Laden (js/profile-schema.js, „Beschädigtes Profil“). Der Hinweis unter „Lokal & Privat“ bietet an, sie als
 // Datei zu sichern. Lässt sie sich wieder vollständig lesen (etwa nach einem App-Update), bietet er stattdessen an,
 // sie wie eine Sicherung zu laden.
 const PROFILE_RESCUE_NOTICE_DELAY_MS = 1700; // nach dem Startbild

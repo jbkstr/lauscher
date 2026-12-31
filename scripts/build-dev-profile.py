@@ -10,7 +10,7 @@ Die Sicherung enthält nur Profil-Name, Meilensteine und den gewählten Titel. B
 ersetzt sie das Profil (Name, Meilensteine, Prüfungsverlauf, Mixe …); Darstellung
 (Theme, Sprache) sowie Schwächen-Gewichte und Stufen-Stand des Geräts bleiben erhalten.
 
-Meilenstein-IDs und Titel kommen direkt aus js/achievements.js, das Schema aus js/catalogs.js.
+Meilenstein-IDs und Titel kommen direkt aus js/achievements.js, das Schema aus js/profile-schema.js.
 Nach neuen Meilensteinen neu erzeugen – ein Logik-Test (scripts/run-tests.js) meldet,
 wenn die Datei nicht mehr alles freischaltet.
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ACHIEVEMENTS_JS = ROOT / "js" / "achievements.js"
-CATALOGS_JS = ROOT / "js" / "catalogs.js"
+SCHEMA_JS = ROOT / "js" / "profile-schema.js"
 OUTPUT = ROOT / "dev" / "lauscher-dev-profile.json"
 
 # Feste Werte, damit die Datei nur bei echten Katalog-Änderungen anders aussieht
@@ -53,9 +53,9 @@ def main() -> None:
     if len(set(milestone_ids)) != len(milestone_ids):
         sys.exit("Fehler: Doppelte Meilenstein-IDs in js/achievements.js.")
 
-    schema_match = re.search(r"const PROFILE_SCHEMA_VERSION = (\d+);", CATALOGS_JS.read_text(encoding="utf-8"))
+    schema_match = re.search(r"const PROFILE_SCHEMA_VERSION = (\d+);", SCHEMA_JS.read_text(encoding="utf-8"))
     if not schema_match:
-        sys.exit("Fehler: PROFILE_SCHEMA_VERSION nicht in js/catalogs.js gefunden.")
+        sys.exit("Fehler: PROFILE_SCHEMA_VERSION nicht in js/profile-schema.js gefunden.")
 
     payload = {
         "app": "Lauschebaer",
