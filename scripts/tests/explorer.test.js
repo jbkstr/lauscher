@@ -103,7 +103,7 @@ module.exports = (t) => {
     for (const path of getLex("LEARNING_PATHS")) {
       assert.equal(invite.includes(path.title()), available.includes(path.id), path.id);
     }
-    assert.ok(!/Umkehrung/.test(sb.getStaticI18nText("home.catChordsDescExplorer")));
+    assert.ok(!/Umkehrung/.test(sb.getStaticI18nText("home.catChordsDesc")));
     assert.ok(!/Alt/.test(sb.getStaticI18nText("home.catNotationDescExplorer")));
 
     // Karten wechseln mit dem Modus den Schlüssel, damit auch ein Sprachwechsel passt
@@ -115,10 +115,10 @@ module.exports = (t) => {
     for (const explorerMode of [true, false]) {
       state.settings.explorerMode = explorerMode;
       sb.syncExplorerHomeCardTexts(sb.isExplorerModeEnabled());
-      const chords = cards.get('[data-open-category="chords"] .cat-desc');
-      const key = explorerMode ? "home.catChordsDescExplorer" : "home.catChordsDesc";
-      assert.equal(chords.attrs["data-i18n"], key);
-      assert.equal(chords.textContent, sb.getStaticI18nText(key));
+      const notation = cards.get('[data-open-category="notation"] .cat-desc');
+      const key = explorerMode ? "home.catNotationDescExplorer" : "home.catNotationDesc";
+      assert.equal(notation.attrs["data-i18n"], key);
+      assert.equal(notation.textContent, sb.getStaticI18nText(key));
     }
   });
 

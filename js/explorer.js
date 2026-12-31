@@ -247,7 +247,6 @@ function getExplorerAllowedLevelsForMix(mode, levels) {
 
 /** Kartentexte der Startseite nennen im Entdecker-Modus nur, was es dort gibt (Schlüssel in i18n/static.js) */
 const EXPLORER_HOME_CARD_TEXTS = [
-  ['[data-open-category="chords"] .cat-desc', "home.catChordsDesc"],
   ['[data-open-category="notation"] .cat-desc', "home.catNotationDesc"],
   ["#homePathsEntryBtn .cat-desc", "home.pathsEntryDesc"]
 ];
@@ -345,18 +344,6 @@ function syncExplorerModeUI() {
   }
   if (removePinBtn) {
     removePinBtn.classList.toggle("hidden", !pinned);
-  }
-
-  // Onboarding-Schalter
-  const obOff = document.getElementById("welcomeExplorerOffBtn");
-  const obOn = document.getElementById("welcomeExplorerOnBtn");
-  if (obOff) {
-    obOff.classList.toggle("active", !enabled);
-    obOff.setAttribute("aria-pressed", String(!enabled));
-  }
-  if (obOn) {
-    obOn.classList.toggle("active", enabled);
-    obOn.setAttribute("aria-pressed", String(enabled));
   }
 
   if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
@@ -708,16 +695,6 @@ function initExplorerModeControls() {
     setTimeout(() => {
       document.getElementById("explorerModeSettingsSection")?.scrollIntoView?.({ behavior: getScrollBehavior(), block: "start" });
     }, 60);
-  });
-
-  // Onboarding-Schalter
-  document.getElementById("welcomeExplorerOffBtn")?.addEventListener("click", () => {
-    setExplorerMode(false, { toast: false });
-    renderWelcomeFocusStep();
-  });
-  document.getElementById("welcomeExplorerOnBtn")?.addEventListener("click", () => {
-    setExplorerMode(true, { toast: false });
-    renderWelcomeFocusStep();
   });
 
   // PIN-Modal Formular & Schließen

@@ -347,7 +347,9 @@
       w.chooseWelcomeStart("known");
       d.getElementById("welcomePathMoreBtn").click();
     });
-    for (const n of [1, 2, 3]) welcome(`tour-${n}`, `welcomeStepBeginner${n}`, () => w.setWelcomeBeginnerIntroOptIn(true));
+    welcome("start-child", "welcomeStepFocus", () => w.chooseWelcomeStart("child"));
+    welcome("goal", "welcomeStepGoal", () => { B.state.profile.instruments = ["Gitarre", "Gesang"]; w.chooseWelcomeStart("new"); });
+    welcome("blocks", "welcomeStepBlocks", () => w.setWelcomeBeginnerIntroOptIn(true));
     const sharedSettings = { kind: "settings", title: "Piano 1", values: { ...w.readCurrentSharedSettings(), explorer: true, round: 6,
       path: "first-year", instruments: ["Klavier", "Gesang"], focuses: ["allround"], hints: true, singPause: true, distance: "keys", breakMinutes: 10 } };
     welcome("shared-settings", "welcomeStepShared", () => w.setWelcomeSharedSettings(sharedSettings));
