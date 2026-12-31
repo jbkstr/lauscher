@@ -161,6 +161,14 @@ function getWhySoundPlayLabel() {
   });
 }
 
+/** Eigene Sätze, wo die Beschreibung aus dem Wissen nicht passt: enge Zusammenklänge (dort geht es um Melodien) und Dezimen. */
+function getWhySoundIntervalText(key, isHarm) {
+  if (isHarm && key === "m2") return tr("Zwei direkt benachbarte Töne: Sie reiben sich stark und klingen rau.", "Two notes right next to each other: they rub hard and sound rough.");
+  if (isHarm && key === "M2") return tr("Zwei dicht benachbarte Töne, die hörbar reiben, aber weicher als die kleine Sekunde.", "Two close neighbors that audibly rub, though more gently than a minor second.");
+  if (key === "m10" || key === "M10") return tr("Eine Oktave plus eine Terz: weich wie die Terz, nur weiter.", "An octave plus a third: soft like the third, just wider.");
+  return "";
+}
+
 function buildWhySoundIntervalCard(key, ex) {
   const list = typeof getLocalizedIntervalEncyclopedia === "function" ? getLocalizedIntervalEncyclopedia() : [];
   const item = list.find(it => it.key === key);
@@ -172,7 +180,8 @@ function buildWhySoundIntervalCard(key, ex) {
   const playAttr = isHarm ? "data-play-int-harm" : (isDown ? "data-play-int-desc" : "data-play-int-asc");
   const songs = isDown ? item?.songsDesc : item?.songsAsc;
   const lines = [];
-  if (item?.mood) lines.push(`<p class="why-sound-char">${escapeHtml(item.mood)}</p>`);
+  const text = getWhySoundIntervalText(key, isHarm) || item?.mood;
+  if (text) lines.push(`<p class="why-sound-char">${escapeHtml(text)}</p>`);
   if (songs && !isHarm) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Eselsbrücke:", "Mnemonic:", {
       fr: "Moyen mnémotechnique :", es: "Truco para recordar:", it: "Promemoria:", nl: "Ezelsbruggetje:", da: "Huskeregel:", no: "Huskeregel:", pl: "Skojarzenie:", cs: "Pomůcka:",

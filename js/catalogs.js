@@ -1042,8 +1042,8 @@ const EXAM_CATEGORY_LEVELS = {
         examGroup: "range",
         title: { de: "Bis zur Quinte", en: "Up to the fifth" },
         desc: {
-          de: "Kleine Sekunde bis reine Quinte, aufwärts, abwärts & zusammen in allen Tonarten",
-          en: "Minor second to perfect fifth, ascending, descending & harmonic in all keys"
+          de: "Kleine Sekunde bis reine Quinte (ohne Tritonus), aufwärts, abwärts & zusammen in allen Tonarten",
+          en: "Minor second to perfect fifth (without the tritone), ascending, descending & harmonic in all keys"
         },
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
         fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[11],

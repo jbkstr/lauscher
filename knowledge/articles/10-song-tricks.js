@@ -29,18 +29,18 @@ registerArticle({
     hu: "A legjobb dalkezdetek a hangközökhöz"
   }),
   subtitle: text({
-    "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
+    "de": "Von Star Wars bis zu den Simpsons",
     "en": "From the Jaws motif to Star Wars and The Simpsons",
     "fr": "Des Dents de la mer à Star Wars, Frère Jacques et Les Simpson",
     "es": "De «Tiburón» a Star Wars, «Martinillo» y Los Simpson",
     "it": "Da «Lo squalo» a Star Wars, «Fra Martino» e I Simpson",
     "nl": "Van het Jaws-motief tot Star Wars en The Simpsons",
-    "da": "Fra gøgen og Dødens gab til Star Wars og The Simpsons",
-    "no": "Fra gjøken og Haisommer til Star Wars og The Simpsons",
-    "pl": "Znane początki utworów — skojarzenia w górę i w dół od pierwszej nuty",
-    "cs": "Od kukačky přes Hvězdné války až po Simpsonovy",
-    "tr": "«Jaws»tan Star Wars'a, «Ali Baba'nın Çiftliği» ve The Simpsons'a",
-    "uk": "Відомі початки пісень — висхідні й низхідні підказки з першого тону",
+    "da": "Fra Dødens gab til Star Wars og The Simpsons",
+    "no": "Fra Haisommer til Star Wars og The Simpsons",
+    "pl": "Od „Szczęk” po „Gwiezdne wojny” i „Simpsonów”",
+    "cs": "Od Čelistí přes Hvězdné války až po Simpsonovy",
+    "tr": "«Jaws»tan Star Wars'a, «Daha Dün Annemizin» ve The Simpsons'a",
+    "uk": "Від «Щелеп» до «Зоряних воєн» і «Сімпсонів»",
     "ur": "Jaws کے سسپنس سے لے کر Star Wars اور The Simpsons تک",
     "ar": "من لحن Jaws إلى Star Wars و The Simpsons",
     sv: "Från hajmotivet till Star Wars och Simpsons",
@@ -48,8 +48,8 @@ registerArticle({
     fi: "Tappajahain motiivista Tähtien sotaan ja Simpsoneihin",
     pt: "Do motivo de Tubarão a Star Wars e Os Simpsons",
     ja: "「ジョーズ」から「スター・ウォーズ」「ザ・シンプソンズ」まで",
-    ko: "뻐꾸기 소리부터 스타워즈, 심슨 가족까지",
-    hu: "A kakukkhívástól a Star Warson át a Simpson családig"
+    ko: "죠스부터 스타워즈, 심슨 가족까지",
+    hu: "A Star Warstól a Simpson családig"
   }),
   tag: text({
     "de": "Praxis-Guide",
@@ -80,7 +80,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Merkhilfen fürs Training</span>
         <h2>Intervalle erkennen mit Liedanfängen</h2>
         <p class="article-lead">
-          Der schnellste Weg, ein Intervall im Alltag sofort zu erkennen, ist ein vertrautes Lied im Kopf, das genau mit diesem Tonsprung beginnt. Hier ist der Spickzettel für die wichtigsten Sprünge aufwärts:
+          Der schnellste Weg, ein Intervall im Alltag sofort zu erkennen, ist ein vertrautes Lied im Kopf, in dessen Anfang genau dieser Tonsprung steckt. Bei „Happy Birthday“, „Seven Nation Army“ und „Morgen kommt der Weihnachtsmann“ wiederholt sich erst der Ton, dann kommt der Sprung. Hier ist der Spickzettel für die wichtigsten Sprünge aufwärts:
         </p>
 
         <div class="song-cheat-grid">
@@ -115,7 +115,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Reine Quarte (P4)</strong>
-              <span>Harry Potter / Hochzeitsmarsch</span>
+              <span>Harry Potter / Brautchor (Treulich geführt)</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P4">▶ Hören</button>
           </div>
@@ -155,7 +155,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Memory Anchors</span>
         <h2>Spot Intervals Instantly With Famous Openings</h2>
         <p class="article-lead">
-          The fastest mental shortcut for identifying any leap is anchoring it to the first two notes of an unforgettable melody. Here is your ascending cheat sheet:
+          The fastest mental shortcut for identifying any leap is anchoring it to the opening of an unforgettable melody. In “Happy Birthday,” “Seven Nation Army” and “Twinkle, Twinkle, Little Star,” the first note repeats before the leap. Here is your ascending cheat sheet:
         </p>
 
         <div class="song-cheat-grid">
@@ -230,7 +230,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Geheugensteuntjes</span>
         <h2>Herken intervallen direct aan bekende beginmelodieën</h2>
         <p class="article-lead">
-          De snelste mentale geheugensteun om elke toonsprong te herkennen, is hem koppelen aan de eerste twee noten van een onvergetelijke melodie. Hier is je spiekbriefje voor stijgende intervallen:
+          De snelste mentale geheugensteun om elke toonsprong te herkennen, is hem koppelen aan het begin van een onvergetelijke melodie. Bij “Happy Birthday”, “Seven Nation Army” en “Altijd is Kortjakje ziek” wordt de eerste toon eerst herhaald, daarna komt de sprong. Hier is je spiekbriefje voor stijgende intervallen:
         </p>
 
         <div class="song-cheat-grid">
@@ -380,7 +380,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Huskeregler</span>
         <h2>Kjenn igjen intervaller straks på kjente sangåpninger</h2>
         <p class="article-lead">
-          Den raskeste mentale snarveien for å gjenkjenne ethvert tonesprang er å koble det til de to første tonene i en uforglemmelig melodi. Her er jukselappen din for oppadgående intervaller:
+          Den raskeste mentale snarveien for å gjenkjenne ethvert tonesprang er å koble det til begynnelsen av en uforglemmelig melodi. I «Happy Birthday», «Seven Nation Army» og «Blinke, blinke stjernelill» gjentas den første tonen før spranget kommer. Her er jukselappen din for oppadgående intervaller:
         </p>
 
         <div class="song-cheat-grid">
@@ -455,7 +455,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Ancrages mélodiques</span>
         <h2>Reconnaître les intervalles grâce aux débuts célèbres</h2>
         <p class="article-lead">
-          L’astuce mentale la plus rapide pour identifier un saut est de le rattacher aux deux premières notes d’un thème inoubliable. Voici ton antisèche ascendante :
+          L’astuce mentale la plus rapide pour identifier un saut est de le rattacher au début d’un thème inoubliable. Dans « Joyeux Anniversaire », « Seven Nation Army », « La Marseillaise » et « Ah ! vous dirai-je, maman », la première note se répète avant le saut. Voici ton antisèche ascendante :
         </p>
 
         <div class="song-cheat-grid">
@@ -490,7 +490,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Quarte juste (P4)</strong>
-              <span>La Marseillaise / Harry Potter / Marche nuptiale</span>
+              <span>La Marseillaise / Harry Potter / Marche nuptiale (Wagner)</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P4">▶ Écouter</button>
           </div>
@@ -530,7 +530,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Anclajes melódicos</span>
         <h2>Reconocer intervalos gracias a comienzos famosos</h2>
         <p class="article-lead">
-          El truco mental más rápido para identificar un salto es asociarlo a las dos primeras notas de un tema inolvidable. Aquí tienes tu chuleta ascendente:
+          El truco mental más rápido para identificar un salto es asociarlo al comienzo de un tema inolvidable. En «Cumpleaños feliz», «Seven Nation Army», «La Marsellesa» y «Estrellita, ¿dónde estás?», la primera nota se repite antes del salto. Aquí tienes tu chuleta ascendente:
         </p>
 
         <div class="song-cheat-grid">
@@ -565,7 +565,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Cuarta justa (P4)</strong>
-              <span>La Marsellesa / Harry Potter / Marcha nupcial</span>
+              <span>La Marsellesa / Harry Potter / Marcha nupcial (Wagner)</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P4">▶ Escuchar</button>
           </div>
@@ -605,7 +605,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Ancoraggi melodici</span>
         <h2>Riconoscere gli intervalli grazie a incipit famosi</h2>
         <p class="article-lead">
-          Il trucco mentale più rapido per identificare un salto è associarlo alle prime due note di un tema indimenticabile. Ecco il tuo promemoria ascendente:
+          Il trucco mentale più rapido per identificare un salto è associarlo all’inizio di un tema indimenticabile. In «Tanti auguri a te», «Seven Nation Army», «La Marsigliese» e «Twinkle, Twinkle, Little Star» la prima nota si ripete prima del salto. Ecco il tuo promemoria ascendente:
         </p>
 
         <div class="song-cheat-grid">
@@ -640,7 +640,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Quarta giusta (P4)</strong>
-              <span>La Marsigliese / Harry Potter / Marcia nuziale</span>
+              <span>La Marsigliese / Harry Potter / Marcia nuziale (Wagner)</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P4">▶ Ascolta</button>
           </div>
@@ -680,7 +680,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Kotwice słuchowe</span>
         <h2>Rozpoznawaj interwały natychmiast dzięki znanym motywom</h2>
         <p class="article-lead">
-          Najszybsza droga do zapamiętania każdego skoku to skojarzenie go z dwiema pierwszymi nutami niezapomnianej melodii. Oto Twoja ściągawka dla interwałów w górę:
+          Najszybsza droga do zapamiętania każdego skoku to skojarzenie go z początkiem niezapomnianej melodii. W „Happy Birthday”, „Seven Nation Army” i „Twinkle, Twinkle, Little Star” pierwsza nuta najpierw się powtarza, a dopiero potem jest skok. Oto Twoja ściągawka dla interwałów w górę:
         </p>
 
         <div class="song-cheat-grid">
@@ -755,7 +755,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Pomůcky pro trénink</span>
         <h2>Poznávání intervalů podle začátků písní</h2>
         <p class="article-lead">
-          Nejrychlejší cesta, jak interval hned poznat, je známá píseň v hlavě, která začíná právě tímto skokem. Tady je tahák na nejdůležitější intervaly směrem nahoru:
+          Nejrychlejší cesta, jak interval hned poznat, je známá píseň v hlavě, na jejímž začátku právě tento skok zazní. V písních „Hodně štěstí, zdraví“, „Seven Nation Army“ a „Twinkle, Twinkle, Little Star“ se tón nejdřív zopakuje a teprve pak přijde skok. Tady je tahák na nejdůležitější intervaly směrem nahoru:
         </p>
 
         <div class="song-cheat-grid">
@@ -821,7 +821,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Melodik çapalar</span>
         <h2>Ünlü başlangıçlarla aralıkları tanımak</h2>
         <p class="article-lead">
-          Bir atlayışı tanımanın en hızlı zihinsel yolu, onu unutulmaz bir temanın ilk iki notasıyla eşleştirmektir. İşte çıkıcı aralıklar için cep rehberin:
+          Bir atlayışı tanımanın en hızlı zihinsel yolu, onu unutulmaz bir temanın başlangıcıyla eşleştirmektir. «İyi ki Doğdun», «Seven Nation Army», «La Marseillaise» ve «Daha Dün Annemizin» önce ilk notayı tekrarlar, atlayış sonra gelir. İşte çıkıcı aralıklar için cep rehberin:
         </p>
 
         <div class="song-cheat-grid">
@@ -856,7 +856,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Tam dörtlü (P4)</strong>
-              <span>La Marseillaise / Harry Potter / Düğün Marşı</span>
+              <span>La Marseillaise / Harry Potter / Düğün Marşı (Wagner)</span>
             </div>
             <button class="btn-tool" data-play-interval-mel="P4">▶ Dinle</button>
           </div>
@@ -896,7 +896,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Слухові якорі</span>
         <h2>Миттєво впізнавай інтервали за знайомими мотивами</h2>
         <p class="article-lead">
-          Найшвидший спосіб запам’ятати будь-який стрибок — прив’язати його до перших двох нот незабутньої мелодії. Ось твоя шпаргалка для висхідних інтервалів:
+          Найшвидший спосіб запам’ятати будь-який стрибок — прив’язати його до початку незабутньої мелодії. У «Happy Birthday», «Seven Nation Army» і «Twinkle, Twinkle, Little Star» перша нота спершу повторюється, а вже потім іде стрибок. Ось твоя шпаргалка для висхідних інтервалів:
         </p>
 
         <div class="song-cheat-grid">
@@ -971,7 +971,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">یادداشت کے لنگر</span>
         <h2>مشہور گانوں کے آغاز سے فوراً انٹرول پہچانیں</h2>
         <p class="article-lead">
-          کسی بھی سُر کی چھلانگ پہچاننے کا تیز ترین طریقہ اسے کسی یادگار دھن کے پہلے دو نوٹس سے جوڑ لینا ہے۔ چڑھتے انٹرولز کا فوری نقشہ یہ ہے:
+          کسی بھی سُر کی چھلانگ پہچاننے کا تیز ترین طریقہ اسے کسی یادگار دھن کے آغاز سے جوڑ لینا ہے۔ “Happy Birthday”، “Seven Nation Army” اور “Twinkle, Twinkle, Little Star” میں پہلا سُر دہرایا جاتا ہے، چھلانگ اس کے بعد آتی ہے۔ چڑھتے انٹرولز کا فوری نقشہ یہ ہے:
         </p>
 
         <div class="song-cheat-grid">
@@ -1046,7 +1046,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">مرتكزات الذاكرة</span>
         <h2>تعرّف إلى المسافات فوراً عبر افتتاحيات شهيرة</h2>
         <p class="article-lead">
-          أسرع اختصار ذهني لتحديد أي قفزة هو ربطها بأول نغمتين من لحن لا يُنسى. إليك بطاقتك السريعة للمسافات الصاعدة:
+          أسرع اختصار ذهني لتحديد أي قفزة هو ربطها ببداية لحن لا يُنسى. في «Happy Birthday» و«Seven Nation Army» و«Twinkle, Twinkle, Little Star» تتكرر النغمة الأولى قبل القفزة. إليك بطاقتك السريعة للمسافات الصاعدة:
         </p>
 
         <div class="song-cheat-grid">
@@ -1121,7 +1121,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Minnesregler för träningen</span>
         <h2>Känn igen intervall på hur låtar börjar</h2>
         <p class="article-lead">
-          Det snabbaste sättet att direkt känna igen ett intervall är en välbekant låt i huvudet som börjar med just det språnget. Här är fusklappen för de viktigaste sprången uppåt:
+          Det snabbaste sättet att direkt känna igen ett intervall är en välbekant låt i huvudet där just det språnget finns i början. I ”Happy Birthday”, ”Seven Nation Army” och ”Blinka lilla stjärna” upprepas den första tonen innan språnget kommer. Här är fusklappen för de viktigaste sprången uppåt:
         </p>
 
         <div class="song-cheat-grid">
@@ -1196,7 +1196,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Άγκυρες μνήμης</span>
         <h2>Αναγνώρισε αμέσως διαστήματα από γνωστές αρχές τραγουδιών</h2>
         <p class="article-lead">
-          Ο πιο γρήγορος δρόμος για να αναγνωρίσεις ένα πήδημα είναι να το δέσεις με τις δύο πρώτες νότες μιας αξέχαστης μελωδίας. Εδώ είναι το σκονάκι σου για ανιόντα διαστήματα:
+          Ο πιο γρήγορος δρόμος για να αναγνωρίσεις ένα πήδημα είναι να το δέσεις με την αρχή μιας αξέχαστης μελωδίας. Στα «Happy Birthday», «Seven Nation Army» και «Φεγγαράκι μου λαμπρό» η πρώτη νότα επαναλαμβάνεται πριν από το πήδημα. Εδώ είναι το σκονάκι σου για ανιόντα διαστήματα:
         </p>
 
         <div class="song-cheat-grid">
@@ -1271,7 +1271,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Muistiankkurit</span>
         <h2>Tunnista intervallit heti kuuluisista aluista</h2>
         <p class="article-lead">
-          Nopein muistikikka minkä tahansa hypyn tunnistamiseen on ankkuroida se unohtumattoman melodian kahteen ensimmäiseen säveleen. Tässä on nousevien intervallien lunttilappu:
+          Nopein muistikikka minkä tahansa hypyn tunnistamiseen on ankkuroida se unohtumattoman melodian alkuun. Kappaleissa ”Paljon onnea vaan”, ”Seven Nation Army” ja ”Tuiki, tuiki, tähtönen” ensimmäinen sävel toistuu ennen hyppyä. Tässä on nousevien intervallien lunttilappu:
         </p>
 
         <div class="song-cheat-grid">
@@ -1346,7 +1346,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Âncoras de memória</span>
         <h2>Reconheça intervalos na hora com começos famosos</h2>
         <p class="article-lead">
-          O atalho mental mais rápido para reconhecer um salto é ligá-lo às duas primeiras notas de uma melodia inesquecível. Aqui está a sua cola para intervalos ascendentes:
+          O atalho mental mais rápido para reconhecer um salto é ligá-lo ao começo de uma melodia inesquecível. Em “Parabéns pra você”, “Seven Nation Army” e “Brilha, brilha, estrelinha”, a primeira nota se repete antes do salto. Aqui está a sua cola para intervalos ascendentes:
         </p>
 
         <div class="song-cheat-grid">
@@ -1421,7 +1421,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">記憶の手がかり</span>
         <h2>有名な出だしで、音程をすぐに見つける</h2>
         <p class="article-lead">
-          音程をいちばん早く見分けるコツは、忘れられないメロディの最初の2音と結びつけることです。上行の音程の早見表です：
+          音程をいちばん早く見分けるコツは、忘れられないメロディの出だしと結びつけることです。「Seven Nation Army」と「きらきら星」では、最初の音がくり返されてから跳躍します。上行の音程の早見表です：
         </p>
 
         <div class="song-cheat-grid">
@@ -1496,7 +1496,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">연습에 도움이 되는 기억법</span>
         <h2>노래의 첫머리로 음정 알아듣기</h2>
         <p class="article-lead">
-          평소에 음정을 바로 알아듣는 가장 빠른 방법은, 바로 그 도약으로 시작하는 익숙한 노래를 머릿속에 두는 거예요. 위로 가는 중요한 음정을 한눈에 볼 수 있게 모았어요.
+          평소에 음정을 바로 알아듣는 가장 빠른 방법은, 첫머리에 바로 그 도약이 나오는 익숙한 노래를 머릿속에 두는 거예요. “생일 축하합니다”, “Seven Nation Army”, “작은 별”에서는 첫 음이 되풀이된 다음에 도약이 나와요. 위로 가는 중요한 음정을 한눈에 볼 수 있게 모았어요.
         </p>
 
         <div class="song-cheat-grid">
@@ -1571,7 +1571,7 @@ registerArticle({
         <span class="k-card-tag tag-peach">Emlékeztetők a gyakorláshoz</span>
         <h2>Hangközök felismerése dalkezdetekről</h2>
         <p class="article-lead">
-          Egy hangközt úgy ismersz fel leggyorsabban, ha a fejedben van egy ismerős dal, amely pontosan ezzel az ugrással kezdődik. Itt a puska a legfontosabb felfelé lépő hangközökhöz:
+          Egy hangközt úgy ismersz fel leggyorsabban, ha a fejedben van egy ismerős dal, amelynek az elején pontosan ez az ugrás szerepel. A „Happy Birthday”, a „Seven Nation Army” és az „Ábécédé, rajtam kezdé” előbb megismétli az első hangot, és csak utána ugrik. Itt a puska a legfontosabb felfelé lépő hangközökhöz:
         </p>
 
         <div class="song-cheat-grid">

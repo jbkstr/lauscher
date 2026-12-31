@@ -468,14 +468,17 @@ function getIntervalScaffoldTip(ex) {
   if (semis <= 4) return tr("Tipp: Ein kleiner, warmer Sprung (Terz-Bereich).", "Tip: A small, warm skip (third range).");
   if (semis <= 7) return tr("Tipp: Ein deutlicher, offener Sprung (Quarte bis Quinte).", "Tip: A clear, open leap (fourth to fifth).");
   if (semis <= 11) return tr("Tipp: Ein weiter Sprung – fast eine ganze Oktave!", "Tip: A wide leap — almost a full octave!");
-  return tr("Tipp: Sehr weiter Sprung – derselbe Ton eine Etage höher (oder tiefer).", "Tip: Very wide leap — the same note one floor higher (or lower).");
+  if (semis === 12) return tr("Tipp: Sehr weiter Sprung – derselbe Ton eine Etage höher (oder tiefer).", "Tip: Very wide leap — the same note one floor higher (or lower).");
+  return tr("Tipp: Noch etwas weiter als eine Oktave.", "Tip: Even a little wider than an octave.");
 }
 
 function getIntervalScaffoldAha(ex) {
   const key = ex?.targetItem?.key;
   const lbl = ex?.targetItem?.label || "";
   if (key === "P5") return tr("Reine Quinte: weit & offen – wie der Anfang von Star Wars.", "Perfect fifth: wide & open — like the opening of Star Wars.");
-  if (key === "P8") return tr("Oktave: derselbe Ton eine Etage höher – ganz klar & stabil.", "Octave: the same note one floor higher — super clear & steady.");
+  if (key === "P8") return ex.type === "interval-melodic-down"
+    ? tr("Oktave: derselbe Ton eine Etage tiefer – ganz klar & stabil.", "Octave: the same note one floor lower — super clear & steady.")
+    : tr("Oktave: derselbe Ton eine Etage höher – ganz klar & stabil.", "Octave: the same note one floor higher — super clear & steady.");
   if (key === "M2" || key === "m2") return tf("{lbl}: ganz nah wie ein einzelner Schritt.", "{lbl}: very close, like a single step.", { lbl });
   return tf("Gut gehört! Merke dir genau dieses Abstandsgefühl für {lbl}.", "Nice ear! Remember that exact distance feel for {lbl}.", { lbl });
 }
@@ -521,8 +524,8 @@ const TUTORIAL_RECIPES = {
         }
         if (v === "harmonic") {
           return tr(
-            "Beide Töne erklingen genau gleichzeitig. Liegen sie eng aufeinander, entsteht Reibung – liegen sie weit auseinander, klingt es offen.",
-            "Both notes sound at the exact same time. Close together creates tension — wide apart sounds open and clear."
+            "Beide Töne erklingen genau gleichzeitig. Ganz eng reiben sie sich, weit auseinander klingen sie oft offen. Große Septime und kleine None reiben trotzdem.",
+            "Both notes sound at the exact same time. Very close together they rub, far apart they often sound open. Major sevenths and minor ninths rub all the same."
           );
         }
         if (v === "drone") {
@@ -690,7 +693,7 @@ const TUTORIAL_RECIPES = {
     scaffold: {
       anchorText: (ex) => {
         const v = getIntervalDemoVariant(ex);
-        if (v === "harmonic") return tr("Klingt der Zusammenklang eng (Reibung) oder weit & offen?", "Does the blend sound tight (friction) or wide & open?");
+        if (v === "harmonic") return tr("Reiben sich die Töne, oder klingen sie weich und offen?", "Do the notes rub, or do they sound smooth and open?");
         if (v === "down") return tr("Fällt der zweite Ton nur kurz oder tief abwärts?", "Does the second note drop just a little or deeply down?");
         if (v === "drone") return tr("Schwebt der Ton nah über der Fläche oder weit oben?", "Does the note float close to the pad or high above?");
         return tr("Steigt der zweite Ton nur kurz oder weit nach oben?", "Does the second note step up slightly or leap high?");

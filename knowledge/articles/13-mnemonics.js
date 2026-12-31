@@ -148,7 +148,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Die 3 Schlüssel-Ankerpunkte (G-, F- und C-Schlüssel)</strong>
-              <span>• <strong>Violinschlüssel = G-Schlüssel:</strong> Die Schnecke kreist um die 2. Linie (<strong>g'</strong>).<br>• <strong>Bassschlüssel = F-Schlüssel:</strong> Die zwei Punkte rahmen die 4. Linie (<strong>f</strong>) ein. <em>Umrechnungs-Trick:</em> Jede Note im Bassschlüssel heißt <strong>zwei Stufen (eine Terz) höher im Namen</strong> als an derselben Stelle im Violinschlüssel (unterste Linie: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altschlüssel = C-Schlüssel:</strong> Die Einbuchtung in der Mitte zeigt exakt auf die 3. Linie = das <strong>Schlüsselloch-C (c')</strong>!</span>
+              <span>• <strong>Violinschlüssel = G-Schlüssel:</strong> Die Schnecke kreist um die 2. Linie (<strong>g'</strong>).<br>• <strong>Bassschlüssel = F-Schlüssel:</strong> Die zwei Punkte rahmen die 4. Linie (<strong>f</strong>) ein. <em>Umrechnungs-Trick:</em> Jede Note im Bassschlüssel heißt <strong>zwei Stufen (eine Terz) höher im Namen</strong> als an derselben Stelle im Violinschlüssel (unterste Linie: <strong>e'</strong> → <strong>G</strong>)!<br>• <strong>Altschlüssel = C-Schlüssel:</strong> Die Einbuchtung in der Mitte zeigt exakt auf die 3. Linie = das <strong>Schlüsselloch-C (c')</strong>!</span>
             </div>
           </div>
         </div>
@@ -159,15 +159,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Gitarre (6 Saiten: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>ine <strong>A</strong>lte <strong>D</strong>ame <strong>G</strong>eht <strong>H</strong>eute <strong>E</strong>inkaufen“</em> (oder <em>„<strong>E</strong>in <strong>A</strong>nfänger <strong>D</strong>er <strong>G</strong>itarre <strong>H</strong>at <strong>E</strong>ifer“</em>).</li>
-          <li><strong>E-Bass &amp; Kontrabass (4 Saiten: E – A – D – G):</strong> <em>„<strong>E</strong>in <strong>A</strong>nfänger <strong>D</strong>er <strong>G</strong>itarre“</em> – identisch mit den vier tiefen Gitarrensaiten (alles reine Quarten aufwärts).</li>
+          <li><strong>E-Bass &amp; Kontrabass (4 Saiten: E – A – D – G):</strong> <em>„<strong>E</strong>in <strong>A</strong>nfänger <strong>D</strong>er <strong>G</strong>itarre“</em> – eine Oktave tiefer als die vier tiefen Gitarrensaiten (alles reine Quarten aufwärts).</li>
           <li><strong>Violine / Geige (4 Saiten: G – D – A – E):</strong> <em>„<strong>G</strong>eh <strong>D</strong>u <strong>A</strong>lter <strong>E</strong>sel“</em> – exakt die ersten vier Schritte des Quintenzirkels in reinen Quinten aufwärts!</li>
           <li><strong>Viola (Bratsche) &amp; Violoncello (4 Saiten: C – G – D – A):</strong> <em>„<strong>C</strong>äsar <strong>G</strong>ing <strong>D</strong>urch <strong>A</strong>frika“</em> (oder <em>„<strong>C</strong>lowns <strong>G</strong>ehen <strong>D</strong>urch <strong>A</strong>frika“</em> – ebenfalls reine Quinten aufwärts ab C).</li>
-          <li><strong>Ukulele (4 Saiten in C-Stimmung: G – C – E – A):</strong> <em>„<strong>G</strong>ute <strong>C</strong>lowns <strong>E</strong>ssen <strong>A</strong>pfelmus“</em> – und klanglich passen die vier leeren Saiten exakt auf die Melodie <em>„My Dog Has Fleas“</em>!</li>
+          <li><strong>Ukulele (4 Saiten in C-Stimmung: G – C – E – A):</strong> <em>„<strong>G</strong>ute <strong>C</strong>lowns <strong>E</strong>ssen <strong>A</strong>pfelmus“</em> – und klanglich passen die vier leeren Saiten exakt auf die Melodie <em>„My Dog Has Fleas“</em>! Ausnahme von der Regel: Die G-Saite ist hoch gestimmt, die tiefste Saite ist C.</li>
         </ul>
 
         <h3>4. Intervalle sofort an Liedanfängen erkennen</h3>
         <p>
-          Die stärkste Eselsbrücke für dein Gehör sind bekannte Melodien, deren erste zwei Töne genau das gesuchte Intervall bilden. Tippe auf ein Intervall, um die Brücke direkt zu hören:
+          Die stärkste Eselsbrücke für dein Gehör sind bekannte Melodien, in deren Anfang genau das gesuchte Intervall steckt. Tippe auf ein Intervall, um die Brücke direkt zu hören:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -187,14 +187,14 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Reine Quarte (5 HT) &amp; Tritonus (6 HT)</strong>
-              <span>• <strong>Quarte:</strong> <em>Hochzeitsmarsch („Here Comes the Bride“)</em> oder <em>Amazing Grace</em>.<br>• <strong>Tritonus (überm. 4 / verm. 5):</strong> <em>The Simpsons („The Simp-sons“)</em> oder <em>Maria (West Side Story)</em>.</span>
+              <span>• <strong>Quarte:</strong> <em>Brautchor („Treulich geführt“)</em> oder <em>Amazing Grace</em>.<br>• <strong>Tritonus (überm. 4 / verm. 5):</strong> <em>The Simpsons („The Simp-sons“)</em> oder <em>Maria (West Side Story)</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="6">▶ Tritonus</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Quinte (7 HT), Sexte (9 HT) &amp; Oktave (12 HT)</strong>
-              <span>• <strong>Quinte:</strong> <em>Star Wars (Hauptthema)</em> oder <em>Morgen kommt der Weihnachtsmann (Twinkle, Twinkle)</em>.<br>• <strong>Große Sexte (9 HT):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktave (12 HT):</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Quinte:</strong> <em>Star Wars (Hauptthema)</em> oder <em>Morgen kommt der Weihnachtsmann</em> (von „Morgen“ zu „kommt“).<br>• <strong>Große Sexte (9 HT):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktave (12 HT):</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ Quinte</button>
           </div>
@@ -222,7 +222,7 @@ registerArticle({
               • Viertel (♩): <em>„Schritt“</em> / <em>„Tee“</em><br>
               • Achtelpaar (♪♪): <em>„Kaf-fee“</em> / <em>„Lau-fen“</em><br>
               • Achteltriole (3 auf 1 Schlag): <em>„A-na-nas“</em> / <em>„Erd-bee-re“</em><br>
-              • Vier Sechzehntel (4 auf 1 Schlag): <em>„Scho-ko-la-de“</em> / <em>„A-pfel-ku-chen“</em><br>
+              • Vier Sechzehntel (4 auf 1 Schlag): <em>„Scho-ko-la-de“</em> / <em>„Ap-fel-ku-chen“</em><br>
               <strong>Dreiklangs-Abstände (Halbtöne):</strong><br>
               • <strong>Dur = 4 + 3</strong> (erst große Terz, dann kleine Terz)<br>
               • <strong>Moll = 3 + 4</strong> (erst kleine Terz, dann große Terz)<br>
@@ -316,15 +316,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Guitar (6 strings: E – A – D – G – B – E):</strong> <em>“<strong>E</strong>ddy <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddy”</em> (or <em>“<strong>E</strong>lephants <strong>A</strong>nd <strong>D</strong>onkeys <strong>G</strong>row <strong>B</strong>ig <strong>E</strong>ars”</em>).</li>
-          <li><strong>Bass Guitar &amp; Double Bass (4 strings: E – A – D – G):</strong> <em>“<strong>E</strong>at <strong>A</strong>ll <strong>D</strong>ay <strong>G</strong>et (Big)”</em> — identical to the lowest four guitar strings, tuned in Perfect 4ths.</li>
+          <li><strong>Bass Guitar &amp; Double Bass (4 strings: E – A – D – G):</strong> <em>“<strong>E</strong>at <strong>A</strong>ll <strong>D</strong>ay <strong>G</strong>et (Big)”</em> — one octave below the lowest four guitar strings, tuned in Perfect 4ths.</li>
           <li><strong>Violin (4 strings: G – D – A – E):</strong> <em>“<strong>G</strong>ood <strong>D</strong>ogs <strong>A</strong>lways <strong>E</strong>at”</em> — tuned in ascending Perfect 5ths!</li>
           <li><strong>Viola &amp; Cello (4 strings: C – G – D – A):</strong> <em>“<strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys”</em> — ascending Perfect 5ths starting from C.</li>
-          <li><strong>Ukulele (G – C – E – A):</strong> <em>“<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot”</em> — traditionally checked by ear with the tune <em>“My Dog Has Fleas”</em>!</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>“<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot”</em> — traditionally checked by ear with the tune <em>“My Dog Has Fleas”</em>! The exception to the rule: the G string is tuned high, so C is the lowest string.</li>
         </ul>
 
         <h3>4. Interval Song Anchors (With Live Audio)</h3>
         <p>
-          Link every interval leap to the opening two notes of a song you already know by heart:
+          Link every interval leap to the opening of a song you already know by heart:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -351,7 +351,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Perfect 5th (7 ST), Major 6th (9 ST) &amp; Octave (12 ST)</strong>
-              <span>• <strong>Perfect 5th:</strong> <em>Star Wars (Main Title)</em> or <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Major 6th:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Octave:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Perfect 5th:</strong> <em>Star Wars (Main Title)</em> or <em>Twinkle, Twinkle, Little Star</em> (from the first “twinkle” to the second).<br>• <strong>Major 6th:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Octave:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
           </div>
@@ -377,7 +377,7 @@ registerArticle({
               <strong>Speak subdivisions out loud:</strong><br>
               • Quarter note (♩): <em>“Pie”</em> / <em>“Walk”</em><br>
               • Eighth pair (♪♪): <em>“Ap-ple”</em> / <em>“Run-ning”</em><br>
-              • Eighth triplet (3 per beat): <em>“Pi-ne-ap-ple”</em> / <em>“Tri-po-let”</em><br>
+              • Eighth triplet (3 per beat): <em>“Pine-ap-ple”</em> / <em>“Tri-po-let”</em><br>
               • Four sixteenths (4 per beat): <em>“Wa-ter-me-lon”</em> / <em>“A-vo-ca-do”</em><br>
               <strong>Triad Semitone Recipe:</strong><br>
               • <strong>Major = 4 + 3</strong> • <strong>Minor = 3 + 4</strong><br>
@@ -457,7 +457,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Guitare (6 cordes : Mi – La – Ré – Sol – Si – Mi / E – A – D – G – B – E) :</strong> <em>« <strong>M</strong>on <strong>L</strong>apin <strong>R</strong>egarde <strong>S</strong>ouvent <strong>S</strong>a <strong>M</strong>ontre »</em> (ou en lettres internationales : <em>« <strong>E</strong>lle <strong>A</strong> <strong>D</strong>u <strong>G</strong>rand <strong>B</strong>onheur <strong>E</strong>nfin »</em>).</li>
-          <li><strong>Basse &amp; Contrebasse (4 cordes : Mi – La – Ré – Sol) :</strong> Les quatre cordes graves de la guitare, accordées en quartes justes.</li>
+          <li><strong>Basse &amp; Contrebasse (4 cordes : Mi – La – Ré – Sol) :</strong> Les quatre cordes graves de la guitare une octave plus bas, accordées en quartes justes.</li>
           <li><strong>Violon (4 cordes : Sol – Ré – La – Mi) :</strong> Quatre quintes justes montantes (comme le début de l’ordre des dièses après Fa et Do !).</li>
           <li><strong>Alto &amp; Violoncelle (4 cordes : Do – Sol – Ré – La) :</strong> Quatre quintes justes montantes à partir de Do.</li>
           <li><strong>Ukulélé (Sol – Do – Mi – La / G – C – E – A) :</strong> Accord standard en Do avec la 4e corde (Sol) aiguë.</li>
@@ -482,7 +482,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Quarte juste (5 DT) &amp; Triton (6 DT)</strong>
-              <span>• <strong>Quarte juste :</strong> <em>La Marseillaise (« Allons en-fants »)</em> ou la <em>Marche nuptiale</em>.<br>• <strong>Triton (4te aug. / 5te dim.) :</strong> <em>Les Simpson</em> ou <em>Maria (West Side Story)</em>.</span>
+              <span>• <strong>Quarte juste :</strong> <em>La Marseillaise (« Allons en-fants »)</em> ou la <em>Marche nuptiale</em> (Wagner).<br>• <strong>Triton (4te aug. / 5te dim.) :</strong> <em>Les Simpson</em> ou <em>Maria (West Side Story)</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="6">▶ Triton</button>
           </div>
@@ -516,7 +516,7 @@ registerArticle({
               • Noire (♩) : <em>« Pas »</em> / <em>« Noir »</em><br>
               • Deux croches (♪♪) : <em>« Ca-fé »</em> / <em>« Cour-ir »</em><br>
               • Triolet (3 par temps) : <em>« A-na-nas »</em> / <em>« Tri-o-let »</em><br>
-              • Quatre doubles (4 par temps) : <em>« Cho-co-la-te »</em><br>
+              • Quatre doubles (4 par temps) : <em>« Cho-co-la-té »</em><br>
               <strong>Recette des triades (demi-tons) :</strong><br>
               • <strong>Majeur = 4 + 3</strong> • <strong>Mineur = 3 + 4</strong><br>
               • <strong>Diminué = 3 + 3</strong> • <strong>Augmenté = 4 + 4</strong>
@@ -595,7 +595,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Guitarra (6 cuerdas: Mi – La – Re – Sol – Si – Mi / E – A – D – G – B – E):</strong> <em>«<strong>M</strong>ientras <strong>L</strong>as <strong>R</strong>anas <strong>S</strong>altan <strong>S</strong>in <strong>M</strong>iedo»</em> (o con letras internacionales: <em>«<strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie»</em>).</li>
-          <li><strong>Bajo &amp; contrabajo (4 cuerdas: Mi – La – Re – Sol):</strong> Las cuatro cuerdas graves de la guitarra, afinadas en cuartas justas.</li>
+          <li><strong>Bajo &amp; contrabajo (4 cuerdas: Mi – La – Re – Sol):</strong> Las cuatro cuerdas graves de la guitarra una octava más abajo, afinadas en cuartas justas.</li>
           <li><strong>Violín (4 cuerdas: Sol – Re – La – Mi):</strong> Cuatro quintas justas ascendentes (¡como el comienzo del orden de los sostenidos tras Fa y Do!).</li>
           <li><strong>Viola &amp; violonchelo (4 cuerdas: Do – Sol – Re – La):</strong> Cuatro quintas justas ascendentes a partir de Do.</li>
           <li><strong>Ukelele (Sol – Do – Mi – La / G – C – E – A):</strong> Afinación estándar en Do con la 4.ª cuerda (Sol) aguda.</li>
@@ -620,7 +620,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Cuarta justa (5 st) &amp; tritono (6 st)</strong>
-              <span>• <strong>Cuarta justa:</strong> <em>La Marsellesa («Allons en-fants»)</em> o la <em>Marcha nupcial</em>.<br>• <strong>Tritono (4.ª aum. / 5.ª dism.):</strong> <em>Los Simpson</em> o <em>Maria (West Side Story)</em>.</span>
+              <span>• <strong>Cuarta justa:</strong> <em>La Marsellesa («Allons en-fants»)</em> o la <em>Marcha nupcial</em> (Wagner).<br>• <strong>Tritono (4.ª aum. / 5.ª dism.):</strong> <em>Los Simpson</em> o <em>Maria (West Side Story)</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="6">▶ Tritono</button>
           </div>
@@ -733,7 +733,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Chitarra (6 corde: Mi – La – Re – Sol – Si – Mi / E – A – D – G – B – E):</strong> <em>«<strong>M</strong>olti <strong>L</strong>eoni <strong>R</strong>uggiscono <strong>S</strong>empre <strong>S</strong>ulla <strong>M</strong>ontagna»</em> (o con le lettere internazionali: <em>«<strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie»</em>).</li>
-          <li><strong>Basso &amp; contrabbasso (4 corde: Mi – La – Re – Sol):</strong> Le quattro corde gravi della chitarra, accordate per quarte giuste.</li>
+          <li><strong>Basso &amp; contrabbasso (4 corde: Mi – La – Re – Sol):</strong> Le quattro corde gravi della chitarra un’ottava sotto, accordate per quarte giuste.</li>
           <li><strong>Violino (4 corde: Sol – Re – La – Mi):</strong> Quattro quinte giuste ascendenti (come l’inizio dell’ordine dei diesis dopo Fa e Do!).</li>
           <li><strong>Viola &amp; violoncello (4 corde: Do – Sol – Re – La):</strong> Quattro quinte giuste ascendenti a partire dal Do.</li>
           <li><strong>Ukulele (Sol – Do – Mi – La / G – C – E – A):</strong> Accordatura standard in Do con la 4ª corda (Sol) acuta.</li>
@@ -758,7 +758,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Quarta giusta (5 st) &amp; tritono (6 st)</strong>
-              <span>• <strong>Quarta giusta:</strong> <em>La Marsigliese («Allons en-fants»)</em> o la <em>Marcia nuziale</em>.<br>• <strong>Tritono (4ª aum. / 5ª dim.):</strong> <em>I Simpson</em> o <em>Maria (West Side Story)</em>.</span>
+              <span>• <strong>Quarta giusta:</strong> <em>La Marsigliese («Allons en-fants»)</em> o la <em>Marcia nuziale</em> (Wagner).<br>• <strong>Tritono (4ª aum. / 5ª dim.):</strong> <em>I Simpson</em> o <em>Maria (West Side Story)</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="6">▶ Tritono</button>
           </div>
@@ -885,15 +885,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Gitaar (6 snaren: E – A – D – G – B – E):</strong> <em>“<strong>E</strong>en <strong>A</strong>ap <strong>D</strong>ie <strong>G</strong>een <strong>B</strong>ananen <strong>E</strong>et”</em> (of <em>“<strong>E</strong>et <strong>A</strong>lle <strong>D</strong>agen <strong>G</strong>rote <strong>B</strong>orden <strong>E</strong>rwtensoep”</em>).</li>
-          <li><strong>Basgitaar &amp; contrabas (4 snaren: E – A – D – G):</strong> <em>“<strong>E</strong>en <strong>A</strong>ap <strong>D</strong>ie <strong>G</strong>eeuwt”</em> — identiek aan de vier laagste gitaarsnaren, gestemd in reine kwarten.</li>
+          <li><strong>Basgitaar &amp; contrabas (4 snaren: E – A – D – G):</strong> <em>“<strong>E</strong>en <strong>A</strong>ap <strong>D</strong>ie <strong>G</strong>eeuwt”</em> — een octaaf lager dan de vier laagste gitaarsnaren, gestemd in reine kwarten.</li>
           <li><strong>Viool (4 snaren: G – D – A – E):</strong> <em>“<strong>G</strong>roene <strong>D</strong>raken <strong>A</strong>ten <strong>E</strong>rwtjes”</em> — gestemd in stijgende reine kwinten!</li>
           <li><strong>Altviool &amp; cello (4 snaren: C – G – D – A):</strong> <em>“<strong>C</strong>esar <strong>G</strong>ing <strong>D</strong>oor <strong>A</strong>frika”</em> — stijgende reine kwinten vanaf C.</li>
-          <li><strong>Ukelele (G – C – E – A):</strong> <em>“<strong>G</strong>oede <strong>C</strong>lowns <strong>E</strong>ten <strong>A</strong>ltijd”</em> — vanouds op gehoor gecontroleerd met het wijsje <em>“My Dog Has Fleas”</em>!</li>
+          <li><strong>Ukelele (G – C – E – A):</strong> <em>“<strong>G</strong>oede <strong>C</strong>lowns <strong>E</strong>ten <strong>A</strong>ltijd”</em> — vanouds op gehoor gecontroleerd met het wijsje <em>“My Dog Has Fleas”</em>! Uitzondering op de regel: de G-snaar is hoog gestemd, de laagste snaar is C.</li>
         </ul>
 
         <h3>4. Interval-herkenningsliedjes (met live audio)</h3>
         <p>
-          Koppel elke interval-sprong aan de eerste twee noten van een liedje dat je al uit je hoofd kent:
+          Koppel elke interval-sprong aan het begin van een liedje dat je al uit je hoofd kent:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -920,7 +920,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Reine kwint (7 HT), Grote sext (9 HT) &amp; Rein octaaf (12 HT)</strong>
-              <span>• <strong>Reine kwint:</strong> <em>Star Wars (hoofdthema)</em> of <em>Altijd is Kortjakje ziek</em>.<br>• <strong>Grote sext:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Rein octaaf:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Reine kwint:</strong> <em>Star Wars (hoofdthema)</em> of <em>Altijd is Kortjakje ziek</em> (van “Altijd” naar “is”).<br>• <strong>Grote sext:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Rein octaaf:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ r5</button>
           </div>
@@ -1048,7 +1048,7 @@ registerArticle({
 
         <h3>4. Sangankre for intervaller (med lyd)</h3>
         <p>
-          Forbind hvert intervalspring til de to første toner i en melodi du allerede kan udenad:
+          Forbind hvert intervalspring til begyndelsen af en melodi, du allerede kan udenad:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -1075,7 +1075,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Ren kvint (7 HT), stor sekst (9 HT) &amp; oktav (12 HT)</strong>
-              <span>• <strong>Ren kvint:</strong> <em>Star Wars (hovedtema)</em> eller <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Stor sekst:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Ren kvint:</strong> <em>Star Wars (hovedtema)</em> eller <em>Twinkle, Twinkle, Little Star</em> (fra det første »twinkle« til det andet).<br>• <strong>Stor sekst:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ r5</button>
           </div>
@@ -1195,15 +1195,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Gitar (6 strenger: E – A – D – G – H – E):</strong> <em>«<strong>E</strong>n <strong>A</strong>nnen <strong>D</strong>ag <strong>G</strong>år <strong>H</strong>unden <strong>E</strong>tter»</em> (eller <em>«<strong>E</strong>n <strong>A</strong>pe <strong>D</strong>anser <strong>G</strong>jerne <strong>H</strong>os <strong>E</strong>lg»</em>).</li>
-          <li><strong>Elbass &amp; kontrabass (4 strenger: E – A – D – G):</strong> <em>«<strong>E</strong>n <strong>A</strong>nnen <strong>D</strong>ag <strong>G</strong>år»</em> – identisk med de fire dypeste gitarstrengene, stemt i rene kvarter.</li>
+          <li><strong>Elbass &amp; kontrabass (4 strenger: E – A – D – G):</strong> <em>«<strong>E</strong>n <strong>A</strong>nnen <strong>D</strong>ag <strong>G</strong>år»</em> – en oktav under de fire dypeste gitarstrengene, stemt i rene kvarter.</li>
           <li><strong>Fiolin (4 strenger: G – D – A – E):</strong> <em>«<strong>G</strong>ode <strong>D</strong>ager <strong>A</strong>lltid <strong>E</strong>nder»</em> – stemt i stigende rene kvinter!</li>
           <li><strong>Bratsj &amp; cello (4 strenger: C – G – D – A):</strong> <em>«<strong>C</strong>arl <strong>G</strong>ikk <strong>D</strong>er <strong>A</strong>lene»</em> – stigende rene kvinter fra C.</li>
-          <li><strong>Ukulele (G – C – E – A):</strong> <em>«<strong>G</strong>ode <strong>C</strong>elloer <strong>E</strong>lsker <strong>A</strong>kkorder»</em> – sjekkes tradisjonelt på gehør med melodien <em>«My Dog Has Fleas»</em>!</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>«<strong>G</strong>ode <strong>C</strong>elloer <strong>E</strong>lsker <strong>A</strong>kkorder»</em> – sjekkes tradisjonelt på gehør med melodien <em>«My Dog Has Fleas»</em>! Unntaket fra regelen: G-strengen er stemt høyt, den dypeste strengen er C.</li>
         </ul>
 
         <h3>4. Sangankere for intervaller (med lyd)</h3>
         <p>
-          Koble hvert intervallsprang til de to første tonene i en melodi du allerede kan utenat:
+          Koble hvert intervallsprang til begynnelsen av en melodi du allerede kan utenat:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -1230,7 +1230,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Ren kvint (7 HT), stor sekst (9 HT) &amp; oktav (12 HT)</strong>
-              <span>• <strong>Ren kvint:</strong> <em>Star Wars (hovedtema)</em> eller <em>Blinke, blinke stjernelill</em>.<br>• <strong>Stor sekst:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Ren kvint:</strong> <em>Star Wars (hovedtema)</em> eller <em>Blinke, blinke stjernelill</em> (fra det første «blinke» til det andre).<br>• <strong>Stor sekst:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ r5</button>
           </div>
@@ -1346,10 +1346,10 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Gitara (6 strun: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>dek <strong>A</strong>lbo <strong>D</strong>arek <strong>G</strong>rają <strong>H</strong>ymn <strong>E</strong>uropy”</em>.</li>
-          <li><strong>Gitara basowa i kontrabas (4 struny: E – A – D – G):</strong> Cztery dolne struny gitary (strojone w czystych kwartach).</li>
+          <li><strong>Gitara basowa i kontrabas (4 struny: E – A – D – G):</strong> Cztery dolne struny gitary o oktawę niżej (strojone w czystych kwartach).</li>
           <li><strong>Skrzypce (4 struny: G – D – A – E):</strong> <em>„<strong>G</strong>rają <strong>D</strong>zieci <strong>A</strong>rię <strong>E</strong>tiudy”</em> — cztery czyste kwinty w górę!</li>
           <li><strong>Altówka i wiolonczela (4 struny: C – G – D – A):</strong> <em>„<strong>C</strong>ałe <strong>G</strong>rono <strong>D</strong>aje <strong>A</strong>plauz”</em> — czyste kwinty w górę od C.</li>
-          <li><strong>Ukulele (G – C – E – A):</strong> <em>„<strong>G</strong>ram <strong>C</strong>odziennie <strong>E</strong>tiudy <strong>A</strong>kustyczne”</em>.</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>„<strong>G</strong>ram <strong>C</strong>odziennie <strong>E</strong>tiudy <strong>A</strong>kustyczne”</em>. Wyjątek od reguły: struna G jest nastrojona wysoko, a najniższa struna to C.</li>
         </ul>
 
         <h3>4. Piosenki-kotwice do rozpoznawania interwałów ze słuchu</h3>
@@ -1371,14 +1371,14 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Kwarta czysta (5 półtonów) &amp; Tryton (6 półtonów)</strong>
-              <span>• <strong>Kwarta czysta:</strong> <em>Marsz weselny</em> lub <em>Amazing Grace</em>.<br>• <strong>Tryton (4zw / 5zm):</strong> <em>Simpsonowie („The Simp-sons”)</em> lub <em>Maria (West Side Story)</em>.</span>
+              <span>• <strong>Kwarta czysta:</strong> <em>Marsz weselny Wagnera</em> lub <em>Amazing Grace</em>.<br>• <strong>Tryton (4zw / 5zm):</strong> <em>Simpsonowie („The Simp-sons”)</em> lub <em>Maria (West Side Story)</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="6">▶ Tryton</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Kwinta czysta (7 półtonów), Seksta wielka (9) &amp; Oktawa (12)</strong>
-              <span>• <strong>Kwinta czysta:</strong> <em>Gwiezdne wojny (Star Wars)</em> lub <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Seksta wielka:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktawa:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Kwinta czysta:</strong> <em>Gwiezdne wojny (Star Wars)</em> lub <em>Twinkle, Twinkle, Little Star</em> (od pierwszego „twinkle” do drugiego).<br>• <strong>Seksta wielka:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktawa:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ 5cz</button>
           </div>
@@ -1485,7 +1485,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>3 opěrné body klíčů (klíč G, F a C)</strong>
-              <span>• <strong>Houslový klíč = klíč G:</strong> Spirála krouží kolem 2. linky (<strong>g¹</strong>).<br>• <strong>Basový klíč = klíč F:</strong> Dvě tečky ohraničují 4. linku (<strong>f</strong>). <em>Přepočítávací trik:</em> Každá nota v basovém klíči se jmenuje <strong>o dva stupně (o tercii) výš</strong> než na stejném místě v houslovém klíči (nejspodnější linka: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altový klíč = klíč C:</strong> Zářez uprostřed ukazuje přesně na 3. linku = <strong>jednočárkované c (c¹)</strong>!</span>
+              <span>• <strong>Houslový klíč = klíč G:</strong> Spirála krouží kolem 2. linky (<strong>g¹</strong>).<br>• <strong>Basový klíč = klíč F:</strong> Dvě tečky ohraničují 4. linku (<strong>f</strong>). <em>Přepočítávací trik:</em> Každá nota v basovém klíči se jmenuje <strong>o dva stupně (o tercii) výš</strong> než na stejném místě v houslovém klíči (nejspodnější linka: <strong>e¹</strong> → <strong>G</strong>)!<br>• <strong>Altový klíč = klíč C:</strong> Zářez uprostřed ukazuje přesně na 3. linku = <strong>jednočárkované c (c¹)</strong>!</span>
             </div>
           </div>
         </div>
@@ -1496,10 +1496,10 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Kytara (6 strun: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>ma <strong>A</strong> <strong>D</strong>an <strong>G</strong>rilují <strong>H</strong>romadu <strong>E</strong>mentálu“</em>.</li>
-          <li><strong>Baskytara a kontrabas (4 struny: E – A – D – G):</strong> <em>„<strong>E</strong>ma <strong>A</strong> <strong>D</strong>an <strong>G</strong>rilují“</em> – stejné jako čtyři hluboké kytarové struny (samé čisté kvarty nahoru).</li>
+          <li><strong>Baskytara a kontrabas (4 struny: E – A – D – G):</strong> <em>„<strong>E</strong>ma <strong>A</strong> <strong>D</strong>an <strong>G</strong>rilují“</em> – o oktávu níž než čtyři hluboké kytarové struny (samé čisté kvarty nahoru).</li>
           <li><strong>Housle (4 struny: G – D – A – E):</strong> <em>„<strong>G</strong>ustav <strong>D</strong>nes <strong>A</strong>si <strong>E</strong>legantně …“</em> – přesně první čtyři kroky kvintového kruhu v čistých kvintách nahoru!</li>
           <li><strong>Viola a violoncello (4 struny: C – G – D – A):</strong> <em>„<strong>C</strong>yril <strong>G</strong>riluje <strong>D</strong>obré <strong>A</strong>vokádo“</em> – také čisté kvinty nahoru, od C.</li>
-          <li><strong>Ukulele (4 struny v ladění C: G – C – E – A):</strong> <em>„<strong>G</strong>orila <strong>C</strong>estuje <strong>E</strong>vropou <strong>A</strong>utobusem“</em> – a zvukem čtyři prázdné struny přesně sedí na anglický popěvek <em>„My Dog Has Fleas“</em>!</li>
+          <li><strong>Ukulele (4 struny v ladění C: G – C – E – A):</strong> <em>„<strong>G</strong>orila <strong>C</strong>estuje <strong>E</strong>vropou <strong>A</strong>utobusem“</em> – a zvukem čtyři prázdné struny přesně sedí na anglický popěvek <em>„My Dog Has Fleas“</em>! Výjimka z pravidla: struna G je naladěná vysoko, nejhlubší struna je C.</li>
         </ul>
 
         <h3>4. Hned poznat intervaly podle začátků písní</h3>
@@ -1639,7 +1639,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Gitar (6 tel: Mi – La – Re – Sol – Si – Mi / E – A – D – G – B – E):</strong> <em>«<strong>M</strong>avi <strong>L</strong>aleler <strong>R</strong>üzgârda <strong>S</strong>allanır <strong>S</strong>essiz <strong>M</strong>evsimde»</em> (ya da uluslararası harflerle: <em>«<strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie»</em>).</li>
-          <li><strong>Bas gitar &amp; kontrbas (4 tel: Mi – La – Re – Sol):</strong> Gitarın en pes dört teli, tam dörtlü aralıklarla akortlu.</li>
+          <li><strong>Bas gitar &amp; kontrbas (4 tel: Mi – La – Re – Sol):</strong> Gitarın en pes dört telinin bir oktav altı, tam dörtlü aralıklarla akortlu.</li>
           <li><strong>Keman (4 tel: Sol – Re – La – Mi):</strong> Çıkıcı dört tam beşli (Fa ve Do'dan sonraki diyez sırası gibi!).</li>
           <li><strong>Viyola &amp; çello (4 tel: Do – Sol – Re – La):</strong> Do'dan başlayarak çıkıcı dört tam beşli.</li>
           <li><strong>Ukulele (Sol – Do – Mi – La / G – C – E – A):</strong> 4. teli (Sol) tiz olan standart Do akordu.</li>
@@ -1664,7 +1664,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Tam dörtlü (5 yt) &amp; triton (6 yt)</strong>
-              <span>• <strong>Tam 4'lü:</strong> <em>La Marseillaise</em> veya <em>Düğün Marşı</em>.<br>• <strong>Triton (Artık 4'lü / Eksik 5'li):</strong> <em>The Simpsons</em> veya <em>Maria (West Side Story)</em>.</span>
+              <span>• <strong>Tam 4'lü:</strong> <em>La Marseillaise</em> veya <em>Düğün Marşı</em> (Wagner).<br>• <strong>Triton (Artık 4'lü / Eksik 5'li):</strong> <em>The Simpsons</em> veya <em>Maria (West Side Story)</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="6">▶ Triton</button>
           </div>
@@ -1776,7 +1776,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Гітара (6 струн: Мі – Ля – Ре – Соль – Сі – Мі / E – A – D – G – B – E):</strong> Всі сусідні струни налаштовані по <strong>чистих квартах</strong>, і лише між 3-ю (Соль) та 2-ю (Сі) струнами звучить <strong>велика терція</strong>!</li>
-          <li><strong>Бас-гітара та Контрабас (4 струни: Мі – Ля – Ре – Соль / E – A – D – G):</strong> Ті самі чотири нижні струни гітари (суцільні чисті кварти вгору).</li>
+          <li><strong>Бас-гітара та Контрабас (4 струни: Мі – Ля – Ре – Соль / E – A – D – G):</strong> Чотири нижні струни гітари на октаву нижче (суцільні чисті кварти вгору).</li>
           <li><strong>Скрипка (4 струни: Соль – Ре – Ля – Мі / G – D – A – E):</strong> Чотири чисті квінти вгору (повторюють дієзний ряд після Фа й До!).</li>
           <li><strong>Альт і Віолончель (4 струни: До – Соль – Ре – Ля / C – G – D – A):</strong> Чотири чисті квінти вгору від ноти До.</li>
           <li><strong>Укулеле (Соль – До – Мі – Ля / G – C – E – A):</strong> Класичний стрій у До мажорі з високою 4-ю струною Соль.</li>
@@ -1808,7 +1808,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Чиста квінта (7 півтонів), Велика секста (9) &amp; Октава (12)</strong>
-              <span>• <strong>Чиста квінта:</strong> <em>Зоряні війни (Star Wars)</em> або <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Велика секста:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Октава:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Чиста квінта:</strong> <em>Зоряні війни (Star Wars)</em> або <em>Twinkle, Twinkle, Little Star</em> (від першого «twinkle» до другого).<br>• <strong>Велика секста:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Октава:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ ч5</button>
           </div>
@@ -1928,15 +1928,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>گٹار (6 تار: E – A – D – G – B – E):</strong> <em>“<strong>E</strong>ddy <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddy”</em> یا <em>“<strong>E</strong>lephants <strong>A</strong>nd <strong>D</strong>onkeys <strong>G</strong>row <strong>B</strong>ig <strong>E</strong>ars”</em>۔</li>
-          <li><strong>بیس گٹار اور ڈبل بیس (4 تار: E – A – D – G):</strong> گٹار کے پہلے چار موٹے تاروں کی عین وہی ترتیب، ہر تار میں پرفیکٹ فورتھ کا فاصلہ۔</li>
+          <li><strong>بیس گٹار اور ڈبل بیس (4 تار: E – A – D – G):</strong> گٹار کے پہلے چار موٹے تاروں کی وہی ترتیب، مگر ایک آکٹیو نیچے؛ ہر تار میں پرفیکٹ فورتھ کا فاصلہ۔</li>
           <li><strong>وائلن (4 تار: G – D – A – E):</strong> <em>“<strong>G</strong>ood <strong>D</strong>ogs <strong>A</strong>lways <strong>E</strong>at”</em> — اوپر جاتے پرفیکٹ ففتھ کے فاصلے!</li>
           <li><strong>وایولا اور چیلو (4 تار: C – G – D – A):</strong> <em>“<strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys”</em> — C سے شروع ہونے والے پرفیکٹ ففتھ۔</li>
-          <li><strong>یوکولیلے (G – C – E – A):</strong> <em>“<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot”</em> — کان سے سر کرنے کے لیے مشہور دھن <em>“My Dog Has Fleas”</em> استعمال ہوتی ہے!</li>
+          <li><strong>یوکولیلے (G – C – E – A):</strong> <em>“<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot”</em> — کان سے سر کرنے کے لیے مشہور دھن <em>“My Dog Has Fleas”</em> استعمال ہوتی ہے! اس قاعدے کی ایک استثنا: G کا تار اونچا سر کیا جاتا ہے، سب سے گہرا تار C ہے۔</li>
         </ul>
 
         <h3>4. انٹرولز کے لیے دھنوں کے لنگر (براہِ راست آڈیو کے ساتھ)</h3>
         <p>
-          ہر انٹرول کی چھلانگ کو کسی ایسی معروف دھن کے پہلے دو سُروں سے جوڑ لیں جو آپ کو پہلے سے ازبر ہو:
+          ہر انٹرول کی چھلانگ کو کسی ایسی معروف دھن کے آغاز سے جوڑ لیں جو آپ کو پہلے سے ازبر ہو:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -1963,7 +1963,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>پرفیکٹ ففتھ (7 نیم سُر)، میجر سکستھ (9 نیم سُر) اور آکٹیو (12 نیم سُر)</strong>
-              <span>• <strong>پرفیکٹ ففتھ:</strong> <em>Star Wars (Main Title)</em> یا <em>Twinkle, Twinkle, Little Star</em>۔<br>• <strong>میجر سکستھ:</strong> <em>My Bonnie Lies Over the Ocean</em>۔<br>• <strong>آکٹیو:</strong> <em>Somewhere Over the Rainbow</em>۔</span>
+              <span>• <strong>پرفیکٹ ففتھ:</strong> <em>Star Wars (Main Title)</em> یا <em>Twinkle, Twinkle, Little Star</em> (پہلے “twinkle” سے دوسرے تک)۔<br>• <strong>میجر سکستھ:</strong> <em>My Bonnie Lies Over the Ocean</em>۔<br>• <strong>آکٹیو:</strong> <em>Somewhere Over the Rainbow</em>۔</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
           </div>
@@ -1989,7 +1989,7 @@ registerArticle({
               <strong>تقسیم کو بلند آواز میں بول کر محسوس کریں:</strong><br>
               • کواٹر نوٹ (♩): <em>“Pie”</em> / <em>“Walk”</em> (1 ضرب)<br>
               • دو ایٹتھ نوٹس (♪♪): <em>“Ap-ple”</em> / <em>“Run-ning”</em> (2 برابر حصے)<br>
-              • ٹرپلٹ (3 فی بیٹ): <em>“Pi-ne-ap-ple”</em> / <em>“Tri-po-let”</em><br>
+              • ٹرپلٹ (3 فی بیٹ): <em>“Pine-ap-ple”</em> / <em>“Tri-po-let”</em><br>
               • چار سکسٹینتھ (4 فی بیٹ): <em>“Wa-ter-me-lon”</em> / <em>“A-vo-ca-do”</em><br>
               <strong>ٹرائڈ کا نیم سُر نسخہ:</strong><br>
               • <strong>میجر = 4 + 3</strong> • <strong>مائنر = 3 + 4</strong><br>
@@ -2083,15 +2083,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>الجيتار (6 أوتار: E – A – D – G – B – E):</strong> <em>«<strong>E</strong>ddy <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddy»</em> (مي – لا – ري – صول – سي – مي).</li>
-          <li><strong>جيتار الباس والكونترباص (4 أوتار: E – A – D – G):</strong> <em>«<strong>E</strong>at <strong>A</strong>ll <strong>D</strong>ay <strong>G</strong>et (Big)»</em> — مطابقة للأوتار الأربعة الغليظة في الجيتار، مدوزنة بمسافات رابعة تامة.</li>
+          <li><strong>جيتار الباس والكونترباص (4 أوتار: E – A – D – G):</strong> <em>«<strong>E</strong>at <strong>A</strong>ll <strong>D</strong>ay <strong>G</strong>et (Big)»</em> — أخفض بأوكتاف من الأوتار الأربعة الغليظة في الجيتار، مدوزنة بمسافات رابعة تامة.</li>
           <li><strong>الكمان (4 أوتار: G – D – A – E):</strong> <em>«<strong>G</strong>ood <strong>D</strong>ogs <strong>A</strong>lways <strong>E</strong>at»</em> — مدوزنة بمسافات خامسة تامة صاعدة!</li>
           <li><strong>الفيولا والتشيلو (4 أوتار: C – G – D – A):</strong> <em>«<strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys»</em> — خامسات تامة صاعدة بدءاً من C.</li>
-          <li><strong>الأوكوليلي (G – C – E – A):</strong> <em>«<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot»</em> — وتُختبر تقليدياً بالأذن على لحن <em>«My Dog Has Fleas»</em>!</li>
+          <li><strong>الأوكوليلي (G – C – E – A):</strong> <em>«<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot»</em> — وتُختبر تقليدياً بالأذن على لحن <em>«My Dog Has Fleas»</em>! وهو استثناء من القاعدة: وتر G مشدود على طبقة عالية، وأخفض الأوتار هو C.</li>
         </ul>
 
         <h3>4. أغانٍ دليلية للمسافات (مع صوت حيّ)</h3>
         <p>
-          اربِط كل قفزة مسافة بأول نغمتين من أغنية تحفظها عن ظهر قلب:
+          اربِط كل قفزة مسافة ببداية أغنية تحفظها عن ظهر قلب:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -2118,7 +2118,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>خامسة تامة (7)، سادسة كبيرة (9) وأوكتاف (12)</strong>
-              <span>• <strong>خامسة تامة:</strong> <em>Star Wars (اللحن الرئيسي)</em> أو <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>سادسة كبيرة:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>أوكتاف:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>خامسة تامة:</strong> <em>Star Wars (اللحن الرئيسي)</em> أو <em>Twinkle, Twinkle, Little Star</em> (من «twinkle» الأولى إلى الثانية).<br>• <strong>سادسة كبيرة:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>أوكتاف:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
           </div>
@@ -2145,7 +2145,7 @@ registerArticle({
               • نوار / ربع (♩): <em>«تا»</em> / <em>«توت»</em><br>
               • ثُمنان (♪♪): <em>«تي-تي»</em> / <em>«تُفّ-اح»</em><br>
               • ثلاثية ثُمنية (3 في النبضة): <em>«تري-بو-ليت»</em> / <em>«بُر-تُ-قال»</em><br>
-              • أربعة أسداس عشر (4 في النبضة): <em>«تا-كا-دي-مي»</em> / <em>«بَطّي-خَ-ةٌ»</em><br>
+              • أربعة أسداس عشر (4 في النبضة): <em>«تا-كا-دي-مي»</em> / <em>«بَط-طي-خَ-ةٌ»</em><br>
               <strong>وصفة التآلف الثلاثي بأنصاف النغمات:</strong><br>
               • <strong>كبير = 4 + 3</strong> • <strong>صغير = 3 + 4</strong><br>
               • <strong>ناقص = 3 + 3</strong> • <strong>زائد = 4 + 4</strong>
@@ -2223,7 +2223,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>De 3 klavernas ankarpunkter (G-, F- och C-klav)</strong>
-              <span>• <strong>Diskantklav = G-klav:</strong> Snurran kretsar kring andra linjen (<strong>g'</strong>).<br>• <strong>Basklav = F-klav:</strong> De två prickarna ramar in fjärde linjen (<strong>f</strong>). <em>Omräkningsknep:</em> Varje not i basklav heter <strong>två steg (en ters) högre</strong> än på samma plats i G-klav (understa linjen: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altklav = C-klav:</strong> Inskärningen i mitten pekar exakt på tredje linjen = <strong>ettstrukna C (c')</strong>, pianots nyckelhåls-C!</span>
+              <span>• <strong>Diskantklav = G-klav:</strong> Snurran kretsar kring andra linjen (<strong>g'</strong>).<br>• <strong>Basklav = F-klav:</strong> De två prickarna ramar in fjärde linjen (<strong>f</strong>). <em>Omräkningsknep:</em> Varje not i basklav heter <strong>två steg (en ters) högre</strong> än på samma plats i G-klav (understa linjen: <strong>e'</strong> → <strong>G</strong>)!<br>• <strong>Altklav = C-klav:</strong> Inskärningen i mitten pekar exakt på tredje linjen = <strong>ettstrukna C (c')</strong>, pianots nyckelhåls-C!</span>
             </div>
           </div>
         </div>
@@ -2234,15 +2234,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Gitarr (6 strängar: E – A – D – G – B – E):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna <strong>B</strong>alett <strong>E</strong>nsam”</em> (eller <em>”<strong>E</strong>n <strong>A</strong>nnan <strong>D</strong>ag <strong>G</strong>år <strong>B</strong>jörn <strong>E</strong>nsam”</em>).</li>
-          <li><strong>Elbas &amp; kontrabas (4 strängar: E – A – D – G):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna”</em>, precis som gitarrens fyra mörkaste strängar (alla i rena kvarter uppåt).</li>
+          <li><strong>Elbas &amp; kontrabas (4 strängar: E – A – D – G):</strong> <em>”<strong>E</strong>lefanten <strong>A</strong>nna <strong>D</strong>ansar <strong>G</strong>ärna”</em>, en oktav under gitarrens fyra mörkaste strängar (alla i rena kvarter uppåt).</li>
           <li><strong>Violin / fiol (4 strängar: G – D – A – E):</strong> <em>”<strong>G</strong>ustav <strong>D</strong>rog <strong>A</strong>lltid <strong>E</strong>fter”</em>, exakt de fyra första stegen i kvintcirkeln, i rena kvinter uppåt!</li>
           <li><strong>Viola &amp; cello (4 strängar: C – G – D – A):</strong> <em>”<strong>C</strong>yklande <strong>G</strong>rodor <strong>D</strong>ansar <strong>A</strong>lltid”</em> (eller <em>”<strong>C</strong>lowner <strong>G</strong>ör <strong>D</strong>et <strong>A</strong>lltid”</em>, också rena kvinter uppåt från C).</li>
-          <li><strong>Ukulele (4 strängar i C-stämning: G – C – E – A):</strong> <em>”<strong>G</strong>lada <strong>C</strong>lowner <strong>E</strong>fterlyser <strong>A</strong>por”</em>. De fyra lösa strängarna passar dessutom exakt på melodin <em>”My Dog Has Fleas”</em>!</li>
+          <li><strong>Ukulele (4 strängar i C-stämning: G – C – E – A):</strong> <em>”<strong>G</strong>lada <strong>C</strong>lowner <strong>E</strong>fterlyser <strong>A</strong>por”</em>. De fyra lösa strängarna passar dessutom exakt på melodin <em>”My Dog Has Fleas”</em>! Undantaget från regeln: G-strängen är stämd högt, den mörkaste strängen är C.</li>
         </ul>
 
         <h3>4. Känn direkt igen intervall på hur låtar börjar</h3>
         <p>
-          Den starkaste minnesregeln för örat är välkända melodier vars två första toner bildar just det intervall du söker. Tryck på ett intervall för att höra bron direkt:
+          Den starkaste minnesregeln för örat är välkända melodier där just det intervall du söker finns i början. Tryck på ett intervall för att höra bron direkt:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -2269,7 +2269,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Kvint (7 HT), sext (9 HT) &amp; oktav (12 HT)</strong>
-              <span>• <strong>Kvint:</strong> <em>Star Wars (huvudtemat)</em> eller <em>Blinka lilla stjärna</em>.<br>• <strong>Stor sext (9 HT):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav (12 HT):</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Kvint:</strong> <em>Star Wars (huvudtemat)</em> eller <em>Blinka lilla stjärna</em> (från ”Blinka” till ”lilla”).<br>• <strong>Stor sext (9 HT):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav (12 HT):</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ Kvint</button>
           </div>
@@ -2372,7 +2372,7 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Κιθάρα (6 χορδές: Μι – Λα – Ρε – Σολ – Σι – Μι / E – A – D – G – B – E):</strong> <em>«<strong>Μ</strong>ικρά <strong>λ</strong>ιοντάρια <strong>ρ</strong>ωτούν <strong>σ</strong>υνέχεια <strong>σ</strong>οφές <strong>μ</strong>αϊμούδες»</em>.</li>
-          <li><strong>Ηλεκτρικό μπάσο και κοντραμπάσο (4 χορδές: Μι – Λα – Ρε – Σολ):</strong> <em>«<strong>Μ</strong>ικρά <strong>λ</strong>ιοντάρια <strong>ρ</strong>ωτούν <strong>σ</strong>υνέχεια»</em>, ίδιες με τις τέσσερις χαμηλές χορδές της κιθάρας, κουρδισμένες σε καθαρές τετάρτες.</li>
+          <li><strong>Ηλεκτρικό μπάσο και κοντραμπάσο (4 χορδές: Μι – Λα – Ρε – Σολ):</strong> <em>«<strong>Μ</strong>ικρά <strong>λ</strong>ιοντάρια <strong>ρ</strong>ωτούν <strong>σ</strong>υνέχεια»</em>, μια οκτάβα κάτω από τις τέσσερις χαμηλές χορδές της κιθάρας, κουρδισμένες σε καθαρές τετάρτες.</li>
           <li><strong>Βιολί (4 χορδές: Σολ – Ρε – Λα – Μι):</strong> Τέσσερις καθαρές πέμπτες προς τα πάνω, ακριβώς όπως στη σειρά των διέσεων μετά το φα και το ντο!</li>
           <li><strong>Βιόλα και τσέλο (4 χορδές: Ντο – Σολ – Ρε – Λα):</strong> Καθαρές πέμπτες προς τα πάνω με αρχή από το ντο, πάλι ένα κομμάτι από τη σειρά των διέσεων.</li>
           <li><strong>Γιουκαλίλι (Σολ – Ντο – Μι – Λα / G – C – E – A):</strong> Η χορδή σολ είναι ψηλή. Παραδοσιακά ελέγχεις το κούρδισμα με το αγγλικό τραγουδάκι <em>«My Dog Has Fleas»</em>!</li>
@@ -2380,7 +2380,7 @@ registerArticle({
 
         <h3>4. Τραγούδια-άγκυρες για διαστήματα (με ήχο)</h3>
         <p>
-          Δέσε κάθε πήδημα με τις δύο πρώτες νότες ενός τραγουδιού που ξέρεις ήδη απέξω:
+          Δέσε κάθε πήδημα με την αρχή ενός τραγουδιού που ξέρεις ήδη απέξω:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -2407,7 +2407,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Καθαρή πέμπτη (7 ημ.), μεγάλη έκτη (9 ημ.) και οκτάβα (12 ημ.)</strong>
-              <span>• <strong>Καθαρή πέμπτη:</strong> <em>Star Wars (κύριο θέμα)</em> ή <em>Φεγγαράκι μου λαμπρό</em>.<br>• <strong>Μεγάλη έκτη:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Οκτάβα:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Καθαρή πέμπτη:</strong> <em>Star Wars (κύριο θέμα)</em> ή <em>Φεγγαράκι μου λαμπρό</em> (στο «Φεγγα-ρά-κι»: από το «γα» στο «ρά»).<br>• <strong>Μεγάλη έκτη:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Οκτάβα:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ Καθ. 5η</button>
           </div>
@@ -2510,10 +2510,10 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Kitara (6 kieltä: E – A – D – G – H – E):</strong> <em>”<strong>E</strong>eva <strong>A</strong>ntoi <strong>D</strong>elfiinille <strong>G</strong>rahamleipää <strong>H</strong>unajalla <strong>E</strong>ilen”</em>.</li>
-          <li><strong>Bassokitara ja kontrabasso (4 kieltä: E – A – D – G):</strong> <em>”<strong>E</strong>eva <strong>A</strong>ntoi <strong>D</strong>elfiinille <strong>G</strong>rahamleipää”</em> – samat kuin kitaran neljä matalinta kieltä, puhtain kvartein.</li>
+          <li><strong>Bassokitara ja kontrabasso (4 kieltä: E – A – D – G):</strong> <em>”<strong>E</strong>eva <strong>A</strong>ntoi <strong>D</strong>elfiinille <strong>G</strong>rahamleipää”</em> – oktaavin matalammalla kuin kitaran neljä matalinta kieltä, puhtain kvartein.</li>
           <li><strong>Viulu (4 kieltä: G – D – A – E):</strong> <em>”<strong>G</strong>orilla <strong>D</strong>ippasi <strong>A</strong>nanaksen <strong>E</strong>tikkaan”</em> – nousevin puhtain kvintein!</li>
           <li><strong>Alttoviulu ja sello (4 kieltä: C – G – D – A):</strong> <em>”<strong>C</strong>ecilian <strong>G</strong>orilla <strong>D</strong>ippasi <strong>A</strong>nanaksen”</em> – nousevia puhtaita kvinttejä C:stä alkaen.</li>
-          <li><strong>Ukulele (G – C – E – A):</strong> <em>”<strong>G</strong>orilla ja <strong>C</strong>ecilia <strong>E</strong>tsivät <strong>A</strong>nanasta”</em> – perinteisesti viritys tarkistetaan korvakuulolta englanninkielisellä säkeellä <em>”My Dog Has Fleas”</em>!</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>”<strong>G</strong>orilla ja <strong>C</strong>ecilia <strong>E</strong>tsivät <strong>A</strong>nanasta”</em> – perinteisesti viritys tarkistetaan korvakuulolta englanninkielisellä säkeellä <em>”My Dog Has Fleas”</em>! Poikkeus sääntöön: G-kieli on viritetty korkeaksi, matalin kieli on C.</li>
         </ul>
 
         <h3>4. Intervallien lauluankkurit (kuunneltavissa)</h3>
@@ -2545,7 +2545,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Puhdas kvintti (7 ps), suuri seksti (9 ps) ja oktaavi (12 ps)</strong>
-              <span>• <strong>Puhdas kvintti:</strong> <em>Tähtien sota (pääteema)</em> tai <em>Tuiki, tuiki, tähtönen</em>.<br>• <strong>Suuri seksti:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktaavi:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+              <span>• <strong>Puhdas kvintti:</strong> <em>Tähtien sota (pääteema)</em> tai <em>Tuiki, tuiki, tähtönen</em> (ensimmäisestä ”tuiki”-sanasta toiseen).<br>• <strong>Suuri seksti:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktaavi:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ Kvintti</button>
           </div>
@@ -2648,15 +2648,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Violão e guitarra (6 cordas: Mi – Lá – Ré – Sol – Si – Mi):</strong> <em>“<strong>Mi</strong>nha <strong>la</strong>sanha <strong>re</strong>cheada <strong>so</strong>brou, <strong>si</strong>m, <strong>Mi</strong>la!”</em></li>
-          <li><strong>Baixo &amp; contrabaixo (4 cordas: Mi – Lá – Ré – Sol):</strong> <em>“<strong>Mi</strong>nha <strong>la</strong>sanha <strong>re</strong>cheada <strong>so</strong>brou”</em>. São as mesmas quatro cordas mais graves do violão, afinadas em quartas justas.</li>
+          <li><strong>Baixo &amp; contrabaixo (4 cordas: Mi – Lá – Ré – Sol):</strong> <em>“<strong>Mi</strong>nha <strong>la</strong>sanha <strong>re</strong>cheada <strong>so</strong>brou”</em>. São as quatro cordas mais graves do violão uma oitava abaixo, afinadas em quartas justas.</li>
           <li><strong>Violino (4 cordas: Sol – Ré – Lá – Mi):</strong> <em>“<strong>So</strong>fia <strong>re</strong>ga <strong>la</strong>ranjas e <strong>mi</strong>lho”</em>. Afinação em quintas justas ascendentes!</li>
           <li><strong>Viola &amp; violoncelo (4 cordas: Dó – Sol – Ré – Lá):</strong> <em>“<strong>Do</strong>is <strong>so</strong>brinhos <strong>re</strong>partem <strong>la</strong>ranjas”</em>. Quintas justas ascendentes a partir de Dó.</li>
-          <li><strong>Ukulele (Sol – Dó – Mi – Lá):</strong> <em>“<strong>So</strong>rvete <strong>do</strong>ce <strong>mi</strong>stura <strong>la</strong>ranja”</em>. Nos Estados Unidos, confere-se a afinação de ouvido com a melodia <em>“My Dog Has Fleas”</em>!</li>
+          <li><strong>Ukulele (Sol – Dó – Mi – Lá):</strong> <em>“<strong>So</strong>rvete <strong>do</strong>ce <strong>mi</strong>stura <strong>la</strong>ranja”</em>. Nos Estados Unidos, confere-se a afinação de ouvido com a melodia <em>“My Dog Has Fleas”</em>! A exceção à regra: a corda Sol é afinada aguda, e a mais grave é a Dó.</li>
         </ul>
 
         <h3>4. Músicas-âncora para intervalos (com áudio)</h3>
         <p>
-          Ligue cada intervalo às duas primeiras notas de uma música que você já sabe de cor:
+          Ligue cada intervalo ao começo de uma música que você já sabe de cor:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -2683,7 +2683,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>5ª justa (7 st), 6ª maior (9 st) &amp; oitava (12 st)</strong>
-              <span>• <strong>5ª justa:</strong> <em>Star Wars (tema principal)</em> ou <em>Brilha, brilha, estrelinha</em>.<br>• <strong>6ª maior:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oitava:</strong> <em>Over the Rainbow</em>.</span>
+              <span>• <strong>5ª justa:</strong> <em>Star Wars (tema principal)</em> ou <em>Brilha, brilha, estrelinha</em> (do primeiro “brilha” ao segundo).<br>• <strong>6ª maior:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oitava:</strong> <em>Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ 5J</button>
           </div>
@@ -2788,15 +2788,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>ギター（6本：E – A – D – G – B – E）：</strong><em>「<strong>ミ</strong>・<strong>ラ</strong>・<strong>レ</strong>・<strong>ソ</strong>・<strong>シ</strong>・<strong>ミ</strong>」</em>（英語の音名では<em><strong>E</strong>・<strong>A</strong>・<strong>D</strong>・<strong>G</strong>・<strong>B</strong>・<strong>E</strong></em>）。第6弦から第1弦の順です。</li>
-          <li><strong>エレキベースとコントラバス（4本：E – A – D – G）：</strong><em>「<strong>ミ</strong>・<strong>ラ</strong>・<strong>レ</strong>・<strong>ソ</strong>」</em>。ギターの低いほうの4本と同じ音名で、完全4度ずつです。</li>
+          <li><strong>エレキベースとコントラバス（4本：E – A – D – G）：</strong><em>「<strong>ミ</strong>・<strong>ラ</strong>・<strong>レ</strong>・<strong>ソ</strong>」</em>。ギターの低いほうの4本と同じ音名で1オクターブ低く、完全4度ずつです。</li>
           <li><strong>ヴァイオリン（4本：G – D – A – E）：</strong><em>「<strong>ソ</strong>・<strong>レ</strong>・<strong>ラ</strong>・<strong>ミ</strong>」</em>。完全5度ずつ上がります！</li>
           <li><strong>ヴィオラとチェロ（4本：C – G – D – A）：</strong><em>「<strong>ド</strong>・<strong>ソ</strong>・<strong>レ</strong>・<strong>ラ</strong>」</em>。Cから、完全5度ずつ上がります。</li>
-          <li><strong>ウクレレ（G – C – E – A）：</strong><em>「<strong>ソ</strong>・<strong>ド</strong>・<strong>ミ</strong>・<strong>ラ</strong>」</em>。英語圏では、<em>「My Dog Has Fleas」</em>という短い節で調弦を確かめます！</li>
+          <li><strong>ウクレレ（G – C – E – A）：</strong><em>「<strong>ソ</strong>・<strong>ド</strong>・<strong>ミ</strong>・<strong>ラ</strong>」</em>。英語圏では、<em>「My Dog Has Fleas」</em>という短い節で調弦を確かめます！ この楽器だけは例外で、G弦は高く調弦され、いちばん低い弦はCです。</li>
         </ul>
 
         <h3>4. 曲で覚える音程（音つき）</h3>
         <p>
-          それぞれの音程を、よく知っている曲の最初の2音と結びつけましょう：
+          それぞれの音程を、よく知っている曲の出だしと結びつけましょう：
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -2823,7 +2823,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>完全5度（半音7つ）、長6度（半音9つ）、オクターブ（半音12個）</strong>
-              <span>• <strong>完全5度：</strong><em>「スター・ウォーズ」のテーマ</em>または<em>「きらきら星」</em>。<br>• <strong>長6度：</strong><em>「マイ・ボニー」</em>。<br>• <strong>オクターブ：</strong><em>「虹の彼方に」</em>。</span>
+              <span>• <strong>完全5度：</strong><em>「スター・ウォーズ」のテーマ</em>または<em>「きらきら星」</em>（2音目から3音目）。<br>• <strong>長6度：</strong><em>「マイ・ボニー」</em>。<br>• <strong>オクターブ：</strong><em>「虹の彼方に」</em>。</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
           </div>
@@ -2932,15 +2932,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>기타 (6줄: E – A – D – G – B – E):</strong> <em>“<strong>미 라 레 솔 시 미</strong>”</em>. 맨 굵은 줄과 맨 가는 줄이 모두 ‘미’예요.</li>
-          <li><strong>베이스 기타와 콘트라베이스 (4줄: E – A – D – G):</strong> <em>“<strong>미 라 레 솔</strong>”</em>. 기타의 낮은 네 줄과 똑같아요(모두 완전4도씩 위로).</li>
+          <li><strong>베이스 기타와 콘트라베이스 (4줄: E – A – D – G):</strong> <em>“<strong>미 라 레 솔</strong>”</em>. 기타의 낮은 네 줄보다 한 옥타브 낮아요(모두 완전4도씩 위로).</li>
           <li><strong>바이올린 (4줄: G – D – A – E):</strong> <em>“<strong>솔 레 라 미</strong>”</em>. ‘파도<strong>솔레라미</strong>시’ 안에 그대로 들어 있어요. 완전5도씩 위로 올라가요!</li>
           <li><strong>비올라와 첼로 (4줄: C – G – D – A):</strong> <em>“<strong>도 솔 레 라</strong>”</em>. 이것도 ‘파<strong>도솔레라</strong>미시’ 안에 있어요(C부터 완전5도씩 위로).</li>
-          <li><strong>우쿨렐레 (4줄, C 조율: G – C – E – A):</strong> <em>“<strong>솔 도 미 라</strong>”</em>. 영어권에서는 <em>“My Dog Has Fleas”</em>라는 짧은 가락으로 조율을 확인해요!</li>
+          <li><strong>우쿨렐레 (4줄, C 조율: G – C – E – A):</strong> <em>“<strong>솔 도 미 라</strong>”</em>. 영어권에서는 <em>“My Dog Has Fleas”</em>라는 짧은 가락으로 조율을 확인해요! 우쿨렐레는 예외예요. G줄은 높게 조율하고, 가장 낮은 줄은 C예요.</li>
         </ul>
 
         <h3>4. 노래 첫머리로 음정 바로 알아듣기</h3>
         <p>
-          귀에 가장 좋은 암기법은 첫 두 음이 바로 그 음정인 익숙한 멜로디예요. 음정을 눌러 바로 들어 보세요:
+          귀에 가장 좋은 암기법은 첫머리에 바로 그 음정이 나오는 익숙한 멜로디예요. 음정을 눌러 바로 들어 보세요:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -2967,7 +2967,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>완전5도 (반음 7개), 장6도 (반음 9개), 옥타브 (반음 12개)</strong>
-              <span>• <strong>완전5도:</strong> <em>“스타워즈” 메인 테마</em> 또는 <em>“작은 별”</em>.<br>• <strong>장6도:</strong> <em>“My Bonnie”</em>.<br>• <strong>옥타브:</strong> <em>“Over the Rainbow”</em>.</span>
+              <span>• <strong>완전5도:</strong> <em>“스타워즈” 메인 테마</em> 또는 <em>“작은 별”</em>(‘반짝’에서 다음 ‘반짝’으로).<br>• <strong>장6도:</strong> <em>“My Bonnie”</em>.<br>• <strong>옥타브:</strong> <em>“Over the Rainbow”</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ 완전5도</button>
           </div>
@@ -3078,7 +3078,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>A 3 kulcs támpontja (G-, F- és C-kulcs)</strong>
-              <span>• <strong>Violinkulcs = G-kulcs:</strong> a csigavonal a 2. vonalat (<strong>g'</strong>) öleli körül.<br>• <strong>Basszuskulcs = F-kulcs:</strong> a két pont a 4. vonalat (<strong>f</strong>) fogja közre. <em>Átszámítási trükk:</em> a basszuskulcsban minden hang neve <strong>két fokkal (egy terccel) magasabb</strong>, mint ugyanazon a helyen a violinkulcsban (legalsó vonal: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altkulcs = C-kulcs:</strong> a középső bemélyedés pontosan a 3. vonalra mutat = ez az <strong>egyvonalas C (c')</strong>!</span>
+              <span>• <strong>Violinkulcs = G-kulcs:</strong> a csigavonal a 2. vonalat (<strong>g'</strong>) öleli körül.<br>• <strong>Basszuskulcs = F-kulcs:</strong> a két pont a 4. vonalat (<strong>f</strong>) fogja közre. <em>Átszámítási trükk:</em> a basszuskulcsban minden hang neve <strong>két fokkal (egy terccel) magasabb</strong>, mint ugyanazon a helyen a violinkulcsban (legalsó vonal: <strong>e'</strong> → <strong>G</strong>)!<br>• <strong>Altkulcs = C-kulcs:</strong> a középső bemélyedés pontosan a 3. vonalra mutat = ez az <strong>egyvonalas C (c')</strong>!</span>
             </div>
           </div>
         </div>
@@ -3089,15 +3089,15 @@ registerArticle({
         </p>
         <ul class="article-steps-list">
           <li><strong>Gitár (6 húr: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>z <strong>A</strong> <strong>D</strong>allam <strong>G</strong>itáron <strong>H</strong>angzik <strong>E</strong>l.”</em></li>
-          <li><strong>Basszusgitár és nagybőgő (4 húr: E – A – D – G):</strong> <em>„<strong>E</strong>z <strong>A</strong> <strong>D</strong>allam <strong>G</strong>ördül.”</em> – ugyanaz, mint a gitár négy mély húrja (csupa tiszta kvart felfelé).</li>
+          <li><strong>Basszusgitár és nagybőgő (4 húr: E – A – D – G):</strong> <em>„<strong>E</strong>z <strong>A</strong> <strong>D</strong>allam <strong>G</strong>ördül.”</em> – egy oktávval mélyebb, mint a gitár négy mély húrja (csupa tiszta kvart felfelé).</li>
           <li><strong>Hegedű (4 húr: G – D – A – E):</strong> <em>„<strong>G</strong>yere, <strong>D</strong>alolj <strong>A</strong>z <strong>E</strong>rdőben!”</em> – pontosan a kvintkör első négy lépése tiszta kvintekkel felfelé!</li>
           <li><strong>Brácsa és cselló (4 húr: C – G – D – A):</strong> <em>„<strong>C</strong>ica <strong>G</strong>ombolyagot <strong>D</strong>obál <strong>A</strong>lattam.”</em> – ugyancsak tiszta kvintek felfelé, C-től.</li>
-          <li><strong>Ukulele (4 húr C-hangolásban: G – C – E – A):</strong> <em>„<strong>G</strong>yors <strong>C</strong>ica <strong>E</strong>ste <strong>A</strong>lszik.”</em> – és a négy üres húr hangzása pontosan illik a <em>„My Dog Has Fleas”</em> dallamára!</li>
+          <li><strong>Ukulele (4 húr C-hangolásban: G – C – E – A):</strong> <em>„<strong>G</strong>yors <strong>C</strong>ica <strong>E</strong>ste <strong>A</strong>lszik.”</em> – és a négy üres húr hangzása pontosan illik a <em>„My Dog Has Fleas”</em> dallamára! Kivétel a szabály alól: a G-húr magasra van hangolva, a legmélyebb húr a C.</li>
         </ul>
 
         <h3>4. Hangközök felismerése dalkezdetekről</h3>
         <p>
-          A hallásod legerősebb kapaszkodói azok az ismert dallamok, amelyeknek az első két hangja éppen a keresett hangközt adja. Koppints egy hangközre, és azonnal meghallgathatod:
+          A hallásod legerősebb kapaszkodói azok az ismert dallamok, amelyeknek az elején éppen a keresett hangköz szerepel. Koppints egy hangközre, és azonnal meghallgathatod:
         </p>
         <div class="song-cheat-grid">
           <div class="song-cheat-row">
@@ -3124,7 +3124,7 @@ registerArticle({
           <div class="song-cheat-row">
             <div>
               <strong>Kvint (7 félhang), szext (9 félhang) és oktáv (12 félhang)</strong>
-              <span>• <strong>Kvint:</strong> <em>Ábécédé, rajtam kezdé</em> vagy <em>Star Wars (főtéma)</em>.<br>• <strong>Nagy szext (9 félhang):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktáv (12 félhang):</strong> <em>Over the Rainbow</em>.</span>
+              <span>• <strong>Kvint:</strong> <em>Ábécédé, rajtam kezdé</em> (a „bé” és a „cé” között) vagy <em>Star Wars (főtéma)</em>.<br>• <strong>Nagy szext (9 félhang):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktáv (12 félhang):</strong> <em>Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ Kvint</button>
           </div>
