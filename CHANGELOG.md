@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- A page for teachers at lauscher.app/teachers (German: lauscher.app/lehrkraefte): three ready-made homework tasks for the D1 exam, grade 6 and choir with link and QR code, your own homework in three steps, privacy in five sentences to pass on to your school, and answers to common classroom questions. You also find it in “About Lauscher” under “For teachers”.
 - The Android download page now shows six swipeable examples with full-size screenshots, light and dark themes, and portrait and landscape layouts.
 - “Tutti Frutti”, a Pride theme with berry tones and fine rainbow borders, available next to Metal in light and dark mode from day one.
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.

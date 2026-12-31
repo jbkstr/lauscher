@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Codex · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 31.12.2026, Claude 1 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 31.12.2026 | Claude 1 | Seite für Lehrkräfte unter `/lehrkraefte` und `/teachers` (DE und EN): drei fertige Hausaufgaben mit QR-Code, Anleitung, Datenschutz in fünf Sätzen. Eintrag „Für Lehrkräfte“ im Über-Fenster in allen 21 Sprachen. | [247](https://github.com/jbkstr/lauscher/pull/247) |
 | 31.12.2026 | Codex | Sechs wischbare Motive auf `/android` mit Großansicht, Themes und Lauschebär in DE und EN. | [246](https://github.com/jbkstr/lauscher/pull/246) |
 | 31.12.2026 | Claude 1 | „Gerade knifflig“ in zwei Teilen: vier Aufgaben nur mit dem verwechselten Paar (zählen nicht für „Sitzt sicher“), dann vier mit der ganzen Stufe. Gilt in Übungen mit der Pille „Auswahl“, in allen 21 Sprachen (`getFocusDrillPairKeys`). | [245](https://github.com/jbkstr/lauscher/pull/245) |
 | 31.12.2026 | Claude 1 | Einsteiger-Tour in der Einführung gekürzt, in allen 21 Sprachen: „Die Bausteine der Musik“ mit je zwei Klängen zum Vergleichen (`js/welcome-blocks.js`, Lazy-Modul), erste Übung per Tipp wählen, drei kurze Tipps. | [244](https://github.com/jbkstr/lauscher/pull/244) |
 | 31.12.2026 | Claude 1 | Erster Besuch in Chrome: Die CSP kommt aus einem Skript statt aus einem festen `<meta>`, damit Chrome alle Skripte gleichzeitig lädt. Die Sprachliste der Einführung steht fest in `index.html` und reagiert sofort. | [243](https://github.com/jbkstr/lauscher/pull/243) |
-| 31.12.2026 | Codex | Pride-Theme „Tutti Frutti“ neben Metal frei wählbar, mit hellen und dunklen Farben in allen 21 Sprachen. | [#242](https://github.com/jbkstr/lauscher/pull/242) |
 
 ## Gerade in Arbeit
 
@@ -38,7 +38,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: „Tonleitern bilden“ anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: ersten Klang und „Die Bausteine der Musik“ in der Einführung frisch installiert anhören. Einführung, Begrüßung nach einer langen Pause und „Drei leichte Aufgaben“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
-- [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 

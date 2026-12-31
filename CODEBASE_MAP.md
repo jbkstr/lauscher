@@ -113,14 +113,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–437` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (5678 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (5692 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L717), `#viewCategory` (L1045), `#viewPaths` (L1052), `#viewPathDetail` (L1055), `#viewCategoryHelp` (L1062), `#viewExamSetup` (L1069), `#viewTools` (L1076), `#viewKnowledge` (L1225), `#viewKnowledgeDetail` (L1674), `#viewSpace` (L1681), `#viewExercise` (L1906), `#viewExamResult` (L2196), `#viewWarmup` (L2203), `#viewMetronome` (L2304), `#viewTuner` (L2439), `#viewFreeplay` (L2527), `#viewFretboard` (L2629), `#viewCircle` (L2807), `#viewCapo` (L2814), `#viewNashville` (L2821), `#viewDrone` (L2842), `#viewTranspose` (L2941), `#viewPianoGuide` (L2948)
 - **Modals:** `#exerciseTutorialBackdrop` (L2174), `#mixerBackdrop` (L3174), `#settingsBackdrop` (L3325), `#breakReminderBackdrop` (L4269), `#pathDayEndBackdrop` (L4285), `#majorMinorBreakBackdrop` (L4304), `#pathMarksBackdrop` (L4321), `#innerHearingBackdrop` (L4332), `#listeningAidBackdrop` (L4361), `#themeUnlockBackdrop` (L4396), `#homeworkShareBackdrop` (L4415), `#lessonCardBackdrop` (L4469), `#homeworkStartBackdrop` (L4486), `#settingsReceiveBackdrop` (L4514), `#whySoundBackdrop` (L4538), `#hearingComparisonBackdrop` (L4558), `#dailyRoundBackdrop` (L4599), `#explorerPinBackdrop` (L4709), `#accountSheetBackdrop` (L4749), `#profileImportBackdrop` (L5032), `#appInstallBackdrop` (L5084), `#aboutBackdrop` (L5115)
   - **`#settingsBackdrop` Unter-Sektionen:** `Lautstärke & Klang` (L3346), `Entdecker-Modus` (L3381), `Übungen & Lernhilfen` (L3403), `Pausen` (L3510), `Geräte & Timing` (L3550), `Sprache & Schreibweise` (L3581), `Optik & Farbschema` (L3637), `App & Daten` (L3874), `sub:share-settings` (L3955), `sub:paste-link` (L3974), `sub:explorer-pin` (L3989), `sub:distance-help` (L4010), `sub:local-reminder` (L4033), `sub:tap-latency` (L4074), `sub:midi` (L4092), `sub:language` (L4155), `sub:color-vision` (L4183)
   - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4814), `#mixBuilderCatalogPanel` (L4839)
-  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5317), `#aboutHelpPane` (L5330), `#aboutWhatsNewPane` (L5436)
-- **Kern-Anker:** `#startupSplash` (L172), `#welcomeOnboarding` (L189), `#exerciseModuleCard` (L1933), `#bottomNav` (L3104), `#a11yAnnouncer` (L5450)
+  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5331), `#aboutHelpPane` (L5344), `#aboutWhatsNewPane` (L5450)
+- **Kern-Anker:** `#startupSplash` (L172), `#welcomeOnboarding` (L189), `#exerciseModuleCard` (L1933), `#bottomNav` (L3104), `#a11yAnnouncer` (L5464)
 - **Skript-Ladeliste:** ab `L184` (205 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
@@ -156,7 +156,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/interval-help.js`** (1253 Z.): `syncIntervalHelpSettingsUI` (L69), `syncIntervalHelpChipUI` (L258), `buildIntervalAnchorMarkerSvgMarkup` (L293), `buildIntervalArcSvgMarkup` (L306), `buildIntervalMiniKeyboardSVG` (L346), `buildIntervalMiniFretboardSVG` (L522), `renderStageIntervalVisual` (L658)
 - **`js/tempo-display.js`** (124 Z.): `isTempoBpmDisplayEnabled` (L14), `getTempoStepWord` (L22), `syncTempoPopoverUI` (L59), `syncExerciseTempoUI` (L68), `syncWarmupTempoUI` (L79), `syncTempoDisplaySettingsUI` (L95), `initTempoDisplayControls` (L118)
 - **`js/notation-terms.js`** (1355 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L755)
-- **`js/navigation.js`** (3374 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L85), `openAboutHelp` (L129), `closeAboutHelp` (L142), `closeAboutWhatsNew` (L150), `closeAboutSubPane` (L158), `openTunerView` (L294)
+- **`js/navigation.js`** (3394 Z.): `stopWaveAnimation` (L7), `renderAboutModalContent` (L85), `openAboutHelp` (L129), `closeAboutHelp` (L142), `closeAboutWhatsNew` (L150), `closeAboutSubPane` (L158), `openTunerView` (L294)
 - **`js/home-staff.js`** (153 Z.): `observeHomeStaffWidth` (L31), `homeStaffProgress` (L45), `refreshHomeStaff` (L51), `updateHomeStaffProgress` (L55), `nextHomeStaffMotif` (L77), `homeStaffHeight` (L82), `renderHomeStaff` (L89)
 - **`js/a11y-focus.js`** (277 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L258), `initA11yFocus` (L271)
 - **`js/knowledge-ui.js`** (3955 Z.): `buildKnowledgeSearchSnippet` (L214), `initKnowledgeSearch` (L500), `renderKnowledgeHub` (L525), `renderKnowledgeRefIntervals` (L622), `renderKnowledgeRefChords` (L706), `renderKnowledgeRefCadences` (L767), `renderKnowledgeRefPhysics` (L831)
@@ -271,7 +271,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/homework.js`** (1475 Z.): `generateQrMatrix` (L283), `renderQrCodeSvg` (L390), `buildHomeworkPayloadFromCurrentExercise` (L514), `buildHomeworkPayloadFromMix` (L554), `buildHomeworkPayloadFromSavedExercise` (L569), `buildHomeworkShareUrl` (L746), `renderHomeworkCardChips` (L855)
 - **`js/lesson-card.js`** (244 Z.): `noteLessonAnswer` (L20), `buildLessonCard` (L75), `loadLessonCard` (L102), `buildLessonCardHtml` (L133), `renderLessonCardInSummary` (L154), `syncLessonSaveButton` (L163), `renderHomeLessonRow` (L199)
 - **`js/web-move.js`** (176 Z.): `getWebMoveRole` (L23), `startWebMoveWaiting` (L35), `startWebMove` (L84), `handleWebMoveMessageOnOldSite` (L96), `saveWebMoveBackup` (L117), `handleWebMoveMessageOnNewSite` (L138), `initWebMove` (L159)
-- **`js/app-install.js`** (547 Z.): `loadAppInstallChoice` (L87), `noteAppInstallPractice` (L120), `renderAppInstallAsk` (L181), `renderAppInstallGuide` (L272), `openAppInstallModal` (L304), `openAppInstallGuide` (L327), `openAndroidAppPage` (L333)
+- **`js/app-install.js`** (541 Z.): `loadAppInstallChoice` (L87), `noteAppInstallPractice` (L120), `renderAppInstallAsk` (L181), `renderAppInstallGuide` (L272), `openAppInstallModal` (L304), `openAppInstallGuide` (L327), `openAndroidAppPage` (L333)
 - **`js/explorer.js`** (741 Z.): `applyExplorerCategoryNodeFilter` (L187), `syncExplorerHomeCardTexts` (L255), `syncExplorerModeUI` (L266), `saveExplorerPinHash` (L466), `syncExplorerPinDots` (L484), `openExplorerPinModal` (L504), `closeExplorerPinModalToReturn` (L556)
 - **`js/settings-share.js`** (681 Z.): `pickCopy` (L261), `applySharedSettings` (L284), `renderSharedSettingsList` (L349), `renderSettingsReceiveModal` (L377), `openSettingsReceiveModal` (L399), `closeSettingsReceiveModal` (L413), `startSettingsShareDraft` (L447)
 - **`js/knowledge-bridge.js`** (653 Z.): `buildWhySoundIntervalCard` (L164), `buildWhySoundChordCard` (L197), `buildWhySoundModeCard` (L231), `buildWhySoundCadenceCard` (L255), `buildWhySoundCadenceEndingCard` (L320), `buildWhySoundCard` (L360), `syncWhySoundButton` (L395)

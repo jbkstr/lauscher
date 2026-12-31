@@ -54,6 +54,12 @@ Die Pflicht-Build-Schritte stehen in [AGENTS.md](../../AGENTS.md); hier die Hint
 - **Hält sich selbst aktuell, nie von Hand ändern:** Bei jedem Lauf nimmt [scripts/android-release.py](../../scripts/android-release.py) die veröffentlichte APK mit der höchsten Build-Nummer aus den GitHub-Releases, prüft ihre Prüfsumme und schreibt Version, Datum, Größe und Adresse in die ausgelieferte `release.js`. Die Fassung im Repo dient nur der lokalen Vorschau. Ein neues oder gelöschtes Release startet `deploy.yml` über [android-release.yml](../../.github/workflows/android-release.yml) neu.
 - **Download:** `/android/lauscher-VERSION-buildN-release.apk`, immer die neueste unter `/android/lauscher.apk`. Cloudflare nimmt höchstens 25 MiB je Datei an, deshalb liegt die APK in Teilen dort und [apk-download.js](../../.github/cloudflare/apk-download.js) setzt sie zusammen (einziger Server-Code). Der Service Worker lässt `/android/…` durch, das Attribut `download` am Knopf hilft Browsern mit einem älteren Service Worker.
 
+## Seite für Lehrkräfte (lauscher.app/lehrkraefte, /teachers)
+
+- `teachers.html` und `teachers-page/`, aufgebaut wie die Android-Seite: DE + EN direkt im HTML, eigene Einträge in `_redirects` und `_headers`, nie im Cache. Ohne `?lang=` entscheidet die Adresse über die Sprache.
+- Die drei fertigen Hausaufgaben sind gewöhnliche `#hw=`-Links (`<a class="… try" data-task="…">`). Der Hinweis steht im Link und im Text. Nach einer Änderung `node scripts/build-teachers-page.js` (QR-Codes), die Suite `teachers-page` prüft beides.
+- Ändern sich Teilen-Fenster, Karte „Für deine Stunde“, Entdecker-Stufen oder Datenschutz (`legal.js`), Bilder und Sätze dort mitziehen.
+
 ## Repository auf privat stellen
 
 Die Workflows laufen ohne Änderung weiter. Vorher erledigen und wissen:

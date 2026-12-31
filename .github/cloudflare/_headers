@@ -5,5 +5,9 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /android
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/lehrkraefte
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/teachers
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /*.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
