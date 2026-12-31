@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-fe8841f30db5";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-4026f0d60671";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -199,7 +199,7 @@ const PRECACHE_KEYS = {
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=d2655c0c0a44",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
-  "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=2feba1b6554a",
+  "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=63a133690aa1",
   "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
@@ -240,7 +240,7 @@ const PRECACHE_KEYS = {
   "./js/categories-progress.js": "./js/categories-progress.js?h=7af572f298c0",
   "./js/categories-notation.js": "./js/categories-notation.js?h=83251bee25cb",
   "./js/categories-intervals.js": "./js/categories-intervals.js?h=4f0bcd351dd3",
-  "./js/categories.js": "./js/categories.js?h=ca6cd2b6eab0",
+  "./js/categories.js": "./js/categories.js?h=333051703944",
   "./js/categories-quickmix.js": "./js/categories-quickmix.js?h=ef63c528b539",
   "./js/generators.js": "./js/generators.js?h=f651ae88fca3",
   "./js/notation-intervals.js": "./js/notation-intervals.js?h=d90e22cfad97",

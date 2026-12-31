@@ -2234,7 +2234,7 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
     <div class="subpage-section">
       <h3 class="subpage-section-title">${tr("2. Programm starten", "2. Start Routine")}</h3>
       <p class="subpage-section-desc">${tr("Geführtes Atem-, Sirenen- & Stimmtraining mit Live-Kurve, Klavier-/Chor-Begleitung und Halbton-Steuerung", "Guided breath, siren & vocal training with live curve, piano/choir accompaniment & semitone control")}</p>
-      <div class="subpage-nodes-grid">
+      <div class="subpage-nodes-grid category-main-list">
         ${WARMUP_PRESETS.map(p => `
           <button class="subpage-node-btn" type="button" data-launch-warmup="${p.id}">
             ${renderCategoryTypeTile("warmup", p.id, `<div class="node-circle ${p.circle}">${p.badge}</div>`)}
@@ -2425,6 +2425,8 @@ function openCategoryPage(categoryKey, options = {}) {
     builder(container, activeSection, categoryKey);
   }
   renderCategoryLevelTiles(container);
+  // Die erste Übungsliste bleibt auch mit vorgeschalteter Tonart- oder Stimmlagenwahl die Hauptkarte.
+  container.querySelector(".category-types-list:not(.category-footer-card), .subpage-nodes-grid")?.classList.add("category-main-list");
 
   appendCategoryPageFooter(container, categoryKey);
   syncCategoryDetailsUI();

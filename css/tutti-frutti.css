@@ -43,6 +43,9 @@
 ) {
   background: var(--tutti-bloom);
   color: var(--tutti-berry);
+}
+
+:root[data-theme="tuttifrutti"] #dailyRoundBackdrop :is(.btn-secondary-action, #dailyRoundEncoreBtn) {
   border-color: var(--border-soft);
 }
 
@@ -126,8 +129,7 @@
       .home-action-group, .central-stage, .exam-result-emblem,
       .tools-hub-section:first-child .tools-card-group, .k-hub-section:first-child .k-card-group,
       #knowledgeDetailContent > .knowledge-card:first-child, .cof-lab-card,
-      #categoryPageContent > .cat-group:first-of-type .category-types-list,
-      #categoryPageContent > .subpage-section:first-child > .subpage-nodes-grid,
+      .knowledge-detail-content > .article-body:first-child, .category-main-list,
       #examSetupContent .exam-setup-section:first-of-type .exam-card-group,
       .freeplay-stage-card, .fb-stage-card, .drone-hero-card, .transpose-hero-card, .nns-card:first-child
     ) {
@@ -138,8 +140,7 @@
       .home-action-group, .central-stage, .exam-result-emblem,
       .tools-hub-section:first-child .tools-card-group, .k-hub-section:first-child .k-card-group,
       #knowledgeDetailContent > .knowledge-card:first-child, .cof-lab-card,
-      #categoryPageContent > .cat-group:first-of-type .category-types-list,
-      #categoryPageContent > .subpage-section:first-child > .subpage-nodes-grid,
+      .knowledge-detail-content > .article-body:first-child, .category-main-list,
       #examSetupContent .exam-setup-section:first-of-type .exam-card-group,
       .freeplay-stage-card, .fb-stage-card, .drone-hero-card, .transpose-hero-card, .nns-card:first-child
     )::before {
