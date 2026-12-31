@@ -18,6 +18,7 @@
 
 ## Gerade in Arbeit
 
+- **Fachprüfung der Musik-Inhalte** (Claude 2, Zweig `claude/project-thread-iy490u`): Klang, Notenbild, Bewertung und Auswahl der Übungen sind korrigiert und getestet. Es fehlen die Übersetzungen der geänderten Texte und die Browserprüfung. Danach folgt ein zweiter Zweig mit den Korrekturen an Texten und Wissensartikeln.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
