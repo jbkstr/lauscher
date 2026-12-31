@@ -914,6 +914,33 @@ module.exports = t => {
     assert.equal(sb.launchHomeFirstPathStep(), false);
   });
 
+  t.test("Startseite: Die leichtesten Stufen heißen auch nach der ersten Übung wie am ersten Tag", ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    const text = id => sb.document.getElementById(id).textContent;
+    const show = settings => {
+      Object.assign(state.settings, settings);
+      sb.renderHomeProfileGreeting();
+      return [text("quickStartKicker"), text("quickStartTitle"), text("quickStartSub")];
+    };
+    state.currentView = "home";
+    sb.setActiveLearningPathId("songs-by-ear");
+    sb.markPracticeStarted();
+    const entry = getLex("CHORD_ENTRY_LEVEL");
+    const majorMinor = ["Weiter mit", "Dur oder Moll?", "Klingt es hell oder weich?"];
+    assert.deepEqual(show({ mode: "chord-arp-up", chordDifficulty: entry }), majorMinor);
+    assert.equal(text("homePathSub"), "Etappe 1 von 5", "der Schritt steht nicht doppelt da");
+
+    // Beim Üben von etwas anderem nennt die Pfadzeile den Schritt, ebenfalls ohne Fachwörter
+    assert.deepEqual(show({ mode: "cadence", difficulty: 3 }).slice(0, 2), ["Weiter mit", "Kadenzen"]);
+    assert.equal(text("homePathSub"), "Etappe 1 von 5 · Weiter: Dur oder Moll?");
+
+    // Ab der nächsten Stufe und mit eigener Tonart gilt der gewohnte Name
+    assert.equal(show({ mode: "chord-arp-up", chordDifficulty: 1 })[1], "Akkorde");
+    assert.equal(show({ mode: "notation-treble", notationDifficulty: 1, notationKeyMode: "none" })[1], "Erste Noten lesen");
+    assert.notEqual(show({ notationKeyMode: Object.keys(getLex("NOTATION_KEY_POOLS"))[0] })[1], "Erste Noten lesen");
+  });
+
   function setupHomeResume(ctx) {
     const state = ctx.resetAppState();
     const views = [];

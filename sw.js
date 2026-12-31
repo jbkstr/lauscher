@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.69.0-beta-b88-8c09311e5d18";
+const CACHE_NAME = "lauscher-0.69.0-beta-b88-2268b3b7614b";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -229,7 +229,7 @@ const PRECACHE_KEYS = {
   "./js/achievements.js": "./js/achievements.js?h=30ace3d2b603",
   "./js/practice-stats.js": "./js/practice-stats.js?h=78826988206b",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=4d5976be23f7",
-  "./js/state.js": "./js/state.js?h=ca18f95b4497",
+  "./js/state.js": "./js/state.js?h=1fef13e26b38",
   "./js/notation.js": "./js/notation.js?h=8a8a9d7273d2",
   "./js/notation-theory.js": "./js/notation-theory.js?h=96fc2092e361",
   "./js/modulation.js": "./js/modulation.js?h=42f5ba651cac",
@@ -328,7 +328,7 @@ const PRECACHE_KEYS = {
   "./js/welcome-music.js": "./js/welcome-music.js?h=db7ec09c4ae4",
   "./js/daily-round.js": "./js/daily-round.js?h=9ff739450702",
   "./js/practice-mix.js": "./js/practice-mix.js?h=95cad326c5a0",
-  "./js/learning-paths.js": "./js/learning-paths.js?h=382f5528689f",
+  "./js/learning-paths.js": "./js/learning-paths.js?h=8d476dbcfde4",
   "./js/path-check.js": "./js/path-check.js?h=c76b6fc77b85",
   "./js/path-marks.js": "./js/path-marks.js?h=dfe6365849bd",
   "./js/reminders.js": "./js/reminders.js?h=08db0311b515",
