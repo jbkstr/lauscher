@@ -88,7 +88,7 @@ module.exports = (t) => {
     assert.equal(nameOf(8, "harm_minor"), "Gis Ais H Cis Dis E Fisis Gis", "heißt wie die Tonart gis-Moll");
     // Doppelvorzeichen nur dort, wo die Tonart selbst eines hat: der Leitton in gis-Moll
     const doubles = scales.filter(task => task.scaleNoteNames.some(n => Math.abs(parseName(n, "de").acc) > 1)).map(task => task.scaleTitle);
-    assert.deepEqual(doubles.sort(), ["Gis Harm. Moll", "Gis Melodisch Moll"]);
+    assert.deepEqual(doubles.sort(), ["gis-Moll harmonisch", "gis-Moll melodisch"]);
   });
 
   t.test("„Akkorde greifen“: Terz, Quinte und Septime je zwei Stammtöne höher, Kachel, Text und gespielte Töne gleich", (ctx) => {
