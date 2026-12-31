@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- “Tutti Frutti”, a Pride theme with berry tones and fine rainbow borders, available next to Metal in light and dark mode from day one.
 - “What’s New” in “About Lauscher”: a short, plain-language summary of the last five releases in German and English, updated with every release.
 
 ## 0.69.0-beta (Build 88) – 2026-12-30

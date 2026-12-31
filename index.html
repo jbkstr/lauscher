@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="css/account-categories-hubs.css">
   <link rel="stylesheet" href="css/tablature.css">
   <link rel="stylesheet" href="css/color-vision.css">
+  <link rel="stylesheet" href="css/tutti-frutti.css">
   <link rel="stylesheet" href="css/exercise-fit-touch.css">
   <link rel="stylesheet" href="css/forced-colors.css">
   <script>
@@ -77,7 +78,7 @@
         else if (lang === "ko") document.title = "Lauscher • 조금 더 귀 기울여 들어요.";
         // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
-        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");
+        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "tuttifrutti" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");
         var isCustomTheme = (prefs.theme === "custom_1" || prefs.theme === "custom_2" || prefs.theme === "custom_3");
         var theme = (isBuiltInTheme || isCustomTheme) ? prefs.theme : "waldlichtung";
         if (prefs && prefs.explorerMode === true && theme === "metal") {
@@ -133,6 +134,7 @@
             abenddaemmerung: { light: "#F7F4F8", dark: "#22202A" },
             ambient: { light: "#F4F5F7", dark: "#16181C" },
             metal: { light: "#090A0D", dark: "#090A0D" },
+            tuttifrutti: { light: "#F5EEF1", dark: "#211822" },
             konzertsaal: { light: "#F7EEE1", dark: "#1C070D" },
             mitternacht: { light: "#0A0F1F", dark: "#0A0F1F" },
             analogstudio: { light: "#D9DBDC", dark: "#23262A" },
@@ -3698,6 +3700,22 @@
                     </div>
                     <div class="theme-info">
                       <span class="theme-name" data-i18n="settings.themeMetal">Metal</span>
+                      <span class="theme-status"></span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="tuttifrutti">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#F5EEF1;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#70335F;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#EFDCE6;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#E2DBF4;"></span>
+                      </div>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeTuttiFrutti">Tutti Frutti</span>
                       <span class="theme-status"></span>
                     </div>
                   </button>

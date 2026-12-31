@@ -72,7 +72,7 @@ from stylesheets import stylesheet_paths
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-DEFAULT_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal",
+DEFAULT_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "tuttifrutti",
                   "konzertsaal", "mitternacht", "analogstudio", "klangkosmos",
                   "cvd-protan", "cvd-deutan", "cvd-tritan", "cvd-achromat"]
 DEFAULT_DARK_ONLY = ["metal", "mitternacht", "klangkosmos"]

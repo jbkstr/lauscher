@@ -120,6 +120,7 @@ THEME_LABELS = {
     "abenddaemmerung": {"de": "Jazz", "en": "Jazz"},
     "ambient": {"de": "Ambient", "en": "Ambient"},
     "metal": {"de": "Metal", "en": "Metal"},
+    "tuttifrutti": {"de": "Tutti Frutti", "en": "Tutti Frutti"},
     "konzertsaal": {"de": "Konzertsaal", "en": "Concert Hall"},
     "mitternacht": {"de": "Mitternacht", "en": "Midnight"},
     "analogstudio": {"de": "Analogstudio", "en": "Analog Studio"},

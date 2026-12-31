@@ -616,6 +616,57 @@
   --tactile-edge: rgba(35, 39, 47, 0.13);
 }
 
+/* Tutti Frutti (Hell) */
+:root[data-theme="tuttifrutti"] {
+  --bg-base: #F5EEF1;
+  --surface-white: #FFFDFC;
+  --surface-warm: #F2E7EC;
+  --surface-hover: #EBDFE6;
+
+  --raccoon-dark: #39243A;
+  --icon-ink: #321E32;
+  --raccoon-mid: #61465B;
+  --raccoon-muted: #70586B;
+  --tint-subtle: rgba(105, 54, 77, 0.07);
+  --tint-subtle-soft: rgba(103, 54, 87, 0.05);
+  --border-soft: rgba(83, 42, 72, 0.10);
+  --border-strong: rgba(89, 51, 81, 0.22);
+
+  --tutti-berry: #70335F;
+  --tutti-bloom: #EFDCE6;
+  --tutti-petal: #FFF6FA;
+  --btn-primary-bg: var(--tutti-berry);
+  --btn-primary-fg: #FFFAF6;
+  --dot-idle-bg: #DCCBD5;
+
+  --sage: #C3E3DA;
+  --sage-strong: #245949;
+  --sage-soft: #E5F4ED;
+  --peach: #F4D2CC;
+  --peach-strong: #8E3943;
+  --peach-soft: #FFEDEB;
+  --lilac: #E2DBF4;
+  --lilac-strong: #51417C;
+  --lilac-soft: #F1EDFC;
+
+  --status-ok: #368562;
+  --status-warn: #BB641A;
+  --status-err: #C74F60;
+  --status-ok-text: #1E644F;
+  --status-warn-text: #924C15;
+  --status-err-text: #983843;
+
+  --shadow-card: 0 4px 16px rgba(99, 52, 82, 0.05);
+  --shadow-float: 0 9px 24px rgba(84, 52, 76, 0.13);
+  --tactile-edge: rgba(83, 42, 72, 0.13);
+  --backdrop-scrim: rgba(41, 16, 44, 0.40);
+  --tutti-wash:
+    radial-gradient(ellipse at 100% 20%, rgba(234, 221, 236, 0.60), transparent 58%),
+    radial-gradient(ellipse at 0% 40%, rgba(255, 228, 220, 0.66), transparent 55%);
+  --tutti-pride-ink: #D74868, #EB8242, #E9BC38, #37A777, #467FCE, #9857BC;
+  --tutti-pride-opacity: 0.8;
+}
+
 /* Bonus-Theme (Hell – Matinee): Konzertsaal „Samt & Rampenlicht“
    Champagnerfarbene Vorhangfalten, Bordeaux als Primär-Signatur mit goldener Schrift, Gold & Flaschengrün daneben. */
 :root[data-theme="konzertsaal"] {
@@ -956,6 +1007,57 @@
   --status-ok-text: var(--status-ok);
   --status-warn-text: var(--status-warn);
   --status-err-text: #EA8888;
+}
+
+/* Tutti Frutti (Dunkel) */
+:root[data-theme="tuttifrutti"][data-appearance="dark"] {
+  --bg-base: #211822;
+  --surface-white: #322535;
+  --surface-warm: #3B2B3C;
+  --surface-hover: #50384E;
+
+  --raccoon-dark: #FFF1F4;
+  --icon-ink: #FFF5EE;
+  --raccoon-mid: #E3CFDC;
+  --raccoon-muted: #D1BDCC;
+  --tint-subtle: rgba(246, 206, 223, 0.10);
+  --tint-subtle-soft: rgba(235, 209, 227, 0.07);
+  --border-soft: rgba(252, 211, 228, 0.12);
+  --border-strong: rgba(252, 211, 228, 0.26);
+
+  --tutti-berry: #EDB3D2;
+  --tutti-bloom: #54344C;
+  --tutti-petal: #41293B;
+  --btn-primary-bg: var(--tutti-berry);
+  --btn-primary-fg: #381B32;
+  --dot-idle-bg: #644D62;
+
+  --sage: #2E524B;
+  --sage-strong: #A1E2CA;
+  --sage-soft: #223E37;
+  --peach: #68383E;
+  --peach-strong: #FFCCCC;
+  --peach-soft: #462A33;
+  --lilac: #4C3B64;
+  --lilac-strong: #E1D3FC;
+  --lilac-soft: #352840;
+
+  --status-ok: #69CBA7;
+  --status-warn: #F6A65C;
+  --status-err: #FA8696;
+  --status-ok-text: #99E5C4;
+  --status-warn-text: #FFC584;
+  --status-err-text: #FFAAB3;
+
+  --shadow-card: 0 5px 16px rgba(18, 7, 19, 0.20);
+  --shadow-float: 0 9px 24px rgba(19, 10, 19, 0.25);
+  --tactile-edge: rgba(252, 211, 228, 0.16);
+  --backdrop-scrim: rgba(16, 9, 21, 0.65);
+  --tutti-wash:
+    radial-gradient(ellipse at 100% 20%, rgba(66, 39, 75, 0.51), transparent 56%),
+    radial-gradient(ellipse at 0% 35%, rgba(86, 39, 56, 0.42), transparent 56%);
+  --tutti-pride-ink: #FF748E, #FFA354, #F7D365, #61D1A3, #76AAFF, #C891F6;
+  --tutti-pride-opacity: 0.77;
 }
 
 /* Bonus-Theme (Dunkel – Gala): Konzertsaal „Samt & Rampenlicht“
