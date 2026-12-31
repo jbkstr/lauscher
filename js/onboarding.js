@@ -39,6 +39,7 @@ const WELCOME_FIRST_EXERCISE = { mode: "interval-chords", chordDifficulty: CHORD
 
 const _welcomeOnboardingState = {
   currentStep: 0,
+  noInstrument: false,         // „Kein Instrument“ angetippt: Leer allein heißt noch keine Antwort
   start: null,                 // Antwort auf „Wie möchtest du anfangen?“: "new", "child", "known" oder noch keine
   keptFocuses: null,           // Schwerpunkte und Lernpfade der anderen Antworten (chooseWelcomeStart)
   keptPaths: {},
@@ -259,6 +260,7 @@ function renderWelcomeProfileStep() {
       const set = new Set(state.profile.instruments || []);
       if (set.has(inst)) set.delete(inst);
       else set.add(inst);
+      _welcomeOnboardingState.noInstrument = false;
       state.profile.instruments = PROFILE_INSTRUMENT_OPTIONS.filter(i => set.has(i));
       saveUserProfile(state.profile);
       renderProfileAccountView();
@@ -268,7 +270,7 @@ function renderWelcomeProfileStep() {
     instWrap.appendChild(btn);
   });
 
-  const hasNone = (p.instruments || []).length === 0;
+  const hasNone = _welcomeOnboardingState.noInstrument && !p.instruments?.length;
   const noneBtn = document.createElement("button");
   noneBtn.type = "button";
   noneBtn.className = `k-filter-pill${hasNone ? " active" : ""}`;
@@ -277,6 +279,7 @@ function renderWelcomeProfileStep() {
   noneBtn.textContent = tr("Kein Instrument", "No instrument");
   noneBtn.addEventListener("click", () => {
     if (!state.profile) state.profile = createDefaultProfile();
+    _welcomeOnboardingState.noInstrument = true;
     state.profile.instruments = [];
     saveUserProfile(state.profile);
     renderProfileAccountView();
@@ -786,6 +789,7 @@ function openFirstRunOnboarding() {
   // Nach einer Hausaufgabe vor dem Einrichten steht die Sprache schon fest
   const startStep = state.settings.onboardingDone === false && state.profile?.hasPracticed === true ? 1 : 0;
   _welcomeOnboardingState.currentStep = startStep;
+  _welcomeOnboardingState.noInstrument = false;
   _welcomeOnboardingState.start = null;
   _welcomeOnboardingState.keptFocuses = null;
   _welcomeOnboardingState.keptPaths = {};

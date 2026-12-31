@@ -23,6 +23,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - A new version no longer reloads the home screen while you are looking at it. It arrives while the app is in the background or the next time you open it.
 
 **Fixed**
+- “Do you play an instrument?” no longer has the piano preselected. Without an answer, Lauscher assumes no instrument, so the bass clef stays optional in the learning paths. Existing profiles keep their choice.
 - Each welcome step now starts at the top. If you had scrolled down before, the next step used to open with its heading cut off.
 - If you picked a learning path and a different first exercise in the welcome tour, the home screen ignored the exercise. There is now only one choice.
 - Opening or reloading the web app offline while a new version was waiting could leave the page empty.

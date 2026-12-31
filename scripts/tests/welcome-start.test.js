@@ -130,6 +130,32 @@ module.exports = (t) => {
     });
   });
 
+  t.test("Instrumentenfrage: Nichts ist vorausgewählt, „Kein Instrument“ gilt erst nach einem Tipp", { tier: "fast" }, (ctx) => {
+    withWizard(ctx, ({ goTo, state }) => {
+      const pills = new Map();
+      const wrap = sb.document.getElementById("welcomeInstrumentsGroup");
+      wrap.appendChild = btn => { pills.set(btn.dataset.welcomeInst, btn); };
+      const active = () => [...pills].filter(([, btn]) => / active$/.test(btn.className)).map(([key]) => key);
+      const tap = key => pills.get(key).listeners.click.forEach(fn => fn());
+      state.profile = sb.createDefaultProfile();
+      ["renderProfileAccountView", "renderHomeProfileGreeting"].forEach(name => { sb[name] = () => {}; });
+      const create = sb.document.createElement;
+      sb.document.createElement = () => ({ dataset: {}, listeners: { click: [] }, setAttribute: () => {}, addEventListener(type, fn) { this.listeners[type].push(fn); } });
+      try {
+        goTo("welcomeStepProfile");
+        assert.deepEqual([active(), [...state.profile.instruments]], [[], []]);
+        tap("none");
+        assert.deepEqual(active(), ["none"]);
+        tap("Gitarre");
+        assert.deepEqual([active(), [...state.profile.instruments]], [["Gitarre"], ["Gitarre"]]);
+        tap("Gitarre");
+        assert.deepEqual(active(), []);
+      } finally {
+        sb.document.createElement = create;
+      }
+    });
+  });
+
   t.test("Bilder im Assistenten: Jede Antwort und jedes Ziel hat eine Zeichnung", { tier: "fast" }, () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const inHtml = [...html.matchAll(/data-welcome-art="([^"]+)"/g)].map(match => match[1]);

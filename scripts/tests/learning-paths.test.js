@@ -265,6 +265,7 @@ module.exports = t => {
 
   t.test("Lernpfad-Meilensteine: Pflichtschritte und rückwirkende Freischaltung aller Pfade", ctx => {
     const { profile } = ctx.resetAppState();
+    profile.instruments = ["Klavier"]; // mit Bassschlüssel als Pflicht (requiredFor)
     for (const step of steps("theory-ear-1").filter(s => s.optional)) seedStep(profile, step);
     assert.equal(sb.countCompletedLearningPathStages(), 0);
     assert.equal(sb.countCompletedLearningPaths(), 0);
@@ -290,6 +291,7 @@ module.exports = t => {
   t.test("Lernpfad-Meilensteine: Artikel, Übung und Prüfung lösen sofort und einmalig aus", { practiceStats: true }, ctx => {
     const state = ctx.resetAppState();
     const profile = state.profile;
+    profile.instruments = ["Klavier"]; // mit Bassschlüssel als Pflicht (requiredFor)
     ctx.dom();
     sb.switchView = () => {};
     sb.openExamResultView = () => {};
