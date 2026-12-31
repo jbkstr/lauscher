@@ -591,6 +591,28 @@ module.exports = (t) => {
     }
     assert.deepStrictEqual(issues, [], "Partikel fest wählen:\n  " + issues.join("\n  "));
   });
+
+  t.test("Keine Übersetzung ohne Verwendung: Texte stehen im Code, Schlüssel in index.html oder im Code", { tier: "fast", isolate: false }, () => {
+    // Erst zur Laufzeit zusammengesetzt („…Explorer“ in js/explorer.js, „mixer.toneHint.“ in js/state.js) oder nur im Android-Widget
+    const BUILT_KEYS = /^(home\.\w+Explorer|mixer\.toneHint\.\w+|settings\.appearanceHint)$/;
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+    // Ab jedem Anführungszeichen lesen, auch ab schließenden: liefert ein paar Texte zu viel, aber keinen zu wenig
+    const inCode = new Set();
+    for (const rel of [...codeFiles(), "legal.js", "i18n/tables.js", "i18n/achievements.js", "i18n/notation-terms.js"]) {
+      const src = read(rel);
+      for (const { index } of src.matchAll(/["'`]/g)) inCode.add(readStringLiteral(src, index)?.value);
+    }
+    const html = read("index.html");
+    const unused = [];
+    for (const { rel, kind, data } of loadI18nSources()) {
+      if (kind !== "phrases" && kind !== "static") continue;
+      for (const key of Object.keys(data)) {
+        if (inCode.has(key) || (kind === "static" && (html.includes(`="${key}"`) || BUILT_KEYS.test(key)))) continue;
+        unused.push(`${rel}: ${key}`);
+      }
+    }
+    assert.deepStrictEqual(unused, [], "Ungenutzte Übersetzungen in allen Sprachen löschen:\n  " + unused.join("\n  "));
+  });
 };
 
 module.exports.scanTranslations = scanTranslations;
