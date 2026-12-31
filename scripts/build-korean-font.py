@@ -9,7 +9,7 @@ Die Silbenblöcke bleiben auch in kleinen Größen gut lesbar.
     Bausteinen zusammengesetzt, deshalb bleiben die Dateien trotzdem klein. Lateinische Buchstaben, Ziffern, Satz-
     und Musikzeichen kommen weiter aus Lauscher Sans. css/tokens-themes.css bindet die Dateien über
     `unicode-range` unter demselben Familiennamen ein, der Browser lädt sie erst bei koreanischem Text.
-  - „LauscherSansKR-Name-*“ enthält nur 한국어. So braucht die Sprachauswahl in anderen Sprachen nicht die
+  - „LauscherSansKR-Name-*“ enthält nur Name und Motto der Sprache. So braucht die Sprachauswahl in anderen Sprachen nicht die
     vollen Dateien.
   - Zwei Schnitte (Regular und Bold), vertikale Metriken wie Lauscher Sans, damit Zeilen beim Schriftwechsel
     nicht springen.
@@ -31,7 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FAMILY_NAME = "Lauscher Sans KR"
 OUT_DIR = ROOT / "css/fonts/LauscherSansKR"
 TEXT_FILES = ("i18n/dist/lang-ko.js", "knowledge/dist/knowledge-ko.js")
-LANGUAGE_NAME = "한국어"
+# Name und Motto aus APP_LANGUAGES (i18n.js), wie in der Sprachliste beim ersten Start
+PICKER_TEXT = "한국어조금더귀기울여들어요"
 STYLES = {"Regular": "R", "Bold": "B"}
 # Verhältnis zur Geviertgröße wie in scripts/build-font.py (2376 / -922 bei 2048 UPEM)
 ASCENT, DESCENT = 2376 / 2048, -922 / 2048
@@ -94,7 +95,7 @@ def main():
         missing = "".join(chr(cp) for cp in sorted(needed - covered))
         if missing:
             raise SystemExit(f"Fehler: NanumSquareRound {style} fehlen Zeichen aus den App-Texten: {missing}")
-        build(src, OUT_DIR / f"LauscherSansKR-Name-{style}.woff2", style, [ord(char) for char in LANGUAGE_NAME])
+        build(src, OUT_DIR / f"LauscherSansKR-Name-{style}.woff2", style, [ord(char) for char in PICKER_TEXT])
 
     header = (
         "Lauscher Sans KR — Customized derivative for Lauscher (2026)\n"
