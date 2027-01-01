@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.73.0-beta-b92-bf4a62e55589";
+const CACHE_NAME = "lauscher-0.73.0-beta-b92-09c5d56c8e50";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -199,7 +199,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=d73fa260b9db",
+  "./index.html": "./index.html?h=eb66b66db754",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=9e76c9c0f133",
   "./privacy.html": "./privacy.html?h=13232da4c36a",
@@ -218,7 +218,7 @@ const PRECACHE_KEYS = {
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=918ca3569803",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=18f02af0aa4d",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
@@ -242,7 +242,7 @@ const PRECACHE_KEYS = {
   "./js/catalogs.js": "./js/catalogs.js?h=7e12931a263f",
   "./js/profile-schema.js": "./js/profile-schema.js?h=51bb5e0f24f8",
   "./js/instrument-mix.js": "./js/instrument-mix.js?h=f161d764b482",
-  "./js/achievements.js": "./js/achievements.js?h=30ace3d2b603",
+  "./js/achievements.js": "./js/achievements.js?h=a50f480c5050",
   "./js/practice-stats.js": "./js/practice-stats.js?h=17e5c75be672",
   "./js/profile-merge.js": "./js/profile-merge.js?h=2b13420e963d",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=b4fc4e88f17a",
@@ -257,7 +257,7 @@ const PRECACHE_KEYS = {
   "./js/navigation.js": "./js/navigation.js?h=66e22031afd9",
   "./js/lazy-modules.js": "./js/lazy-modules.js?h=4e27af6b39c1",
   "./js/about-window.js": "./js/about-window.js?h=273f93614bb7",
-  "./js/home-staff.js": "./js/home-staff.js?h=969eb2af1616",
+  "./js/home-staff.js": "./js/home-staff.js?h=ef9a93a9cc28",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=de9ab8d5676d",
   "./js/categories-notation.js": "./js/categories-notation.js?h=ed3a9a819706",

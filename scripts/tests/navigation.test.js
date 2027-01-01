@@ -81,7 +81,7 @@ module.exports = (t) => {
 
   t.suite("navigation");
 
-  const staffState = ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver",
+  const staffState = ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver", "homeStaffArrival",
     "homeStaffTimer", "homeStaffElapsed", "homeStaffVisibilityObserver", "homeStaffInView", "homeStaffUnits", "homeStaffMidnight"];
 
   t.test("Startseite: Motive wechseln nur beim Blättern, Impuls endet und berücksichtigt reduzierte Bewegung",
@@ -216,6 +216,91 @@ module.exports = (t) => {
       } finally {
         sb.ResizeObserver = original;
       }
+    });
+
+  t.test("Startseite: ein Lichtimpuls für neue Noten, auch nach mehreren Schwellen und einer Pause",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom } = setupDom(ctx);
+      sb.performance = { now: () => ctx.clock.now() };
+      sb.window.matchMedia = () => ({ matches: false });
+      sb.storePracticeStatsChoice(true);
+      const stats = state.profile.achievements.stats;
+      const notes = dom.el("heroStaffNotes").children;
+      const halos = dom.el("heroStaffHalos").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      for (let i = 0; i < 3; i++) halos.push(createStubElement());
+      const alpha = el => Number(el.getAttribute("opacity"));
+      const light = dom.el("heroStaffLight");
+      const sweep = dom.el("heroStaffSweep");
+      getLex("homeStaffVisibilityObserver = {}");
+      getLex("homeStaffInView = false");
+      state.currentView = "exercise";
+      sb.addPracticeDaySeconds(stats, 59);
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.addPracticeDaySeconds(stats, 1);
+      timers.advance(5000);
+      state.currentView = "home";
+      sb.renderHomeStaff();
+      assert.equal(alpha(notes[1]), 0);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      getLex("homeStaffInView = true");
+      sb.refreshHomeStaff();
+      timers.advance(400);
+      assert.equal(alpha(sweep), 0);
+      timers.advance(650);
+      assert.ok(alpha(sweep) > 0);
+      assert.equal(alpha(notes[1]), 0);
+      timers.advance(950);
+      assert.ok(alpha(notes[1]) > 0.45 && alpha(notes[1]) < 0.55);
+      assert.match(notes[1].getAttribute("transform"), /scale\(0\./);
+      assert.ok(alpha(halos[0]) > 0.9);
+      sb.clearHomeStaffAnimation();
+      timers.advance(5000);
+      sb.refreshHomeStaff();
+      assert.ok(alpha(notes[1]) > 0.45 && alpha(notes[1]) < 0.55);
+      timers.advance(1000);
+      assert.equal(alpha(notes[1]), 1);
+      assert.ok(alpha(halos[0]) > 0 && alpha(halos[0]) < 1);
+      timers.advance(1100);
+      assert.equal(alpha(light), 0);
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.refreshHomeStaff();
+      assert.equal(alpha(light), 0);
+      assert.equal(alpha(notes[1]), 1);
+      state.currentView = "exercise";
+      sb.addPracticeDaySeconds(stats, 240);
+      sb.addPracticeDaySeconds(stats, 600);
+      state.currentView = "home";
+      sb.refreshHomeStaff();
+      timers.advance(1600);
+      assert.equal(alpha(notes[1]), 1);
+      assert.ok(alpha(notes[2]) > 0);
+      assert.equal(alpha(notes[3]), 0);
+      timers.advance(3000);
+      assert.equal(alpha(light), 0);
+      assert.ok(notes.every(note => alpha(note) === 1));
+    });
+
+  t.test("Startseite: keine Lichtimpulse nach Import, bei reduzierter Bewegung oder ohne Fortschrittshinweise",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, dom } = setupDom(ctx);
+      state.currentView = "home";
+      sb.storePracticeStatsChoice(true);
+      const stats = state.profile.achievements.stats;
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      stats.practiceDaySeconds[sb.getLocalDateKey()] = 60;
+      sb.renderHomeStaff();
+      assert.equal(notes[1].getAttribute("opacity"), "1");
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.window.matchMedia = () => ({ matches: true });
+      sb.addPracticeDaySeconds(stats, 240);
+      assert.equal(notes[2].getAttribute("opacity"), "1");
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.window.matchMedia = () => ({ matches: false });
+      state.profile.showProgressHints = false;
+      sb.addPracticeDaySeconds(stats, 600);
+      assert.equal(getLex("homeStaffArrival"), null);
     });
 
   t.test("Notenzahl: aktive Minuten heute, keine alten Daten bei ausgeschalteter Statistik, Wechsel um Mitternacht",
