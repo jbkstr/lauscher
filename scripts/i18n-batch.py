@@ -62,6 +62,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/knowledge-figures.js": "i18n/phrases-tools.js",
     "js/knowledge-figures-chords.js": "i18n/phrases-tools.js",
     "js/knowledge-figures-scales.js": "i18n/phrases-tools.js",
+    "js/knowledge-figures-keys.js": "i18n/phrases-tools.js",
     "js/drone.js": "i18n/phrases-tools.js",
     "js/nashville.js": "i18n/phrases-tools.js",
     "js/capo.js": "i18n/phrases-tools.js",

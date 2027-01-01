@@ -730,11 +730,68 @@ function renderInstrumentModuleHTML(refKey) {
   return introCard + itemCards + extraCard + (refKey === "plucked" ? renderTablatureLinkCard() : "") + linksCard;
 }
 
-/**
- * Gründlicher Atlas aller 12 Tonzentren für das Modul „Tonarten & Quintenzirkel“
- */
-function renderKeysReferenceHTML(circleFilter = "all") {
-  return resolveLocalizedKnowledgeRender("keys", circleFilter);
+function getLocalizedKeysReferenceCopy() {
+  return pickLocalizedKnowledgeData("keysReferenceCopy");
+}
+
+function getLocalizedCircleReferenceCopy() {
+  return pickLocalizedKnowledgeData("circleReferenceCopy");
+}
+
+/** Kopf einer Karte in „Tonarten“ und „Quintenzirkel“: Etikett, Stichwort und Überschrift */
+function renderKeysCardHeadHTML(copy, section, tone) {
+  return `
+    <div class="k-card-top-row">
+      <span class="k-card-tag tag-${tone}">${copy[`${section}Tag`]}</span>
+      <span class="k-ratio-chip">${copy[`${section}Chip`]}</span>
+    </div>
+    <h4>${copy[`${section}Title`]}</h4>
+    ${copy[`${section}Lead`] ? `<p>${copy[`${section}Lead`]}</p>` : ""}`;
+}
+
+/** Wissensmodul „Tonarten“. Grafiken: js/knowledge-figures-keys.js */
+function renderKeysReferenceHTML() {
+  const copy = getLocalizedKeysReferenceCopy();
+  return `
+    <div class="knowledge-list">
+      <article class="knowledge-card">
+        ${renderKeysCardHeadHTML(copy, "sec1", "peach")}
+        <h5>${copy.sec1WhyTitle}</h5>
+        <p>${copy.sec1WhyText}</p>
+        ${renderKnowledgeFigureHTML("key-scale")}
+      </article>
+
+      <article class="knowledge-card">
+        ${renderKeysCardHeadHTML(copy, "sec2", "sage")}
+        ${renderKnowledgeFigureHTML("key-scope")}
+        <div class="k-sibling-bar">
+          <span>${copy.sec2Jump}</span>
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">${copy.sec2JumpBtn}</button>
+        </div>
+      </article>
+
+      <article class="knowledge-card">
+        ${renderKeysCardHeadHTML(copy, "sec3", "lilac")}
+        ${renderKnowledgeFigureHTML("key-atlas")}
+      </article>
+
+      <article class="knowledge-card">
+        ${renderKeysCardHeadHTML(copy, "sec4", "peach")}
+        ${renderKnowledgeFigureHTML("key-minor-forms")}
+      </article>
+
+      <article class="knowledge-card">
+        ${renderKeysCardHeadHTML(copy, "sec5", "sage")}
+        ${renderKnowledgeFigureHTML("key-relations")}
+      </article>
+
+      <article class="knowledge-card">
+        ${renderKeysCardHeadHTML(copy, "sec6", "lilac")}
+        ${renderKnowledgeFigureHTML("key-transposing")}
+        <p>${copy.sec6Color}</p>
+      </article>
+    </div>
+  `;
 }
 
 function renderSingAndPlayReferenceHTML() {
@@ -929,8 +986,45 @@ function getCircleScaleAndChords(entry, ringMode = "major") {
   return { disp, baseMidi, bassBase, scaleMidis, scaleLabels, chords };
 }
 
+/** Wissensmodul „Quintenzirkel“. Grafiken: js/knowledge-figures-keys.js */
 function renderCircleOfFifthsTheoryHTML() {
-  return resolveLocalizedKnowledgeRender("circleOfFifthsTheory");
+  const copy = getLocalizedCircleReferenceCopy();
+  return `
+    <article class="knowledge-card">
+      ${renderKeysCardHeadHTML(copy, "sec1", "sage")}
+      ${renderKnowledgeFigureHTML("circle-steps")}
+      <p>${copy.sec1Close}</p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach"><h5>${copy.memoRightTitle}</h5><p>${copy.memoRightText}</p></div>
+        <div class="k-compare-box is-lilac"><h5>${copy.memoLeftTitle}</h5><p>${copy.memoLeftText}</p></div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      ${renderKeysCardHeadHTML(copy, "sec2", "peach")}
+      ${renderKnowledgeFigureHTML("circle-block")}
+    </article>
+
+    <article class="knowledge-card">
+      ${renderKeysCardHeadHTML(copy, "sec3", "lilac")}
+      ${renderKnowledgeFigureHTML("circle-paths")}
+    </article>
+
+    <article class="knowledge-card">
+      ${renderKeysCardHeadHTML(copy, "sec4", "sage")}
+      ${renderKnowledgeFigureHTML("circle-distance")}
+    </article>
+
+    <article class="knowledge-card">
+      ${renderKeysCardHeadHTML(copy, "sec5", "peach")}
+      <ul class="article-steps-list">
+        ${copy.sec5Steps.map(step => `<li>${step}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row">
+        <button type="button" class="btn-tool" data-open-tool="circle">${copy.sec5ToolBtn}</button>
+      </div>
+    </article>
+  `;
 }
 
 function circleLocalizer() {

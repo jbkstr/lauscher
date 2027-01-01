@@ -51,10 +51,12 @@ function extractRefBodyTextForSearch(refKey) {
       return getLocalizedCadenceEncyclopedia().map(c => `${c.tag} ${c.formula} ${c.name} ${c.whyItWorks} ${(c.songs || []).join(" ")}`).join(" ");
     }
     if (refKey === "keys" && typeof renderKeysReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderKeysReferenceHTML("all"));
+      const html = renderKeysReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "circle-of-fifths" && typeof renderCircleOfFifthsReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderCircleOfFifthsReferenceHTML());
+      const html = renderCircleOfFifthsReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "melody" && typeof renderMelodyReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderMelodyReferenceHTML());
@@ -859,16 +861,8 @@ function renderKnowledgeRefKeys(container) {
   state.knowledgeTitle = tr("Tonarten & Vorzeichen", "Keys & Signatures");
   state.knowledgeSub = tr("12 Tonarten, Vorzeichen, Parallelen & Moll-Varianten", "12 keys, key signatures, parallel/relative minor & minor forms");
 
-  const renderKeyCards = (filter = "all") => {
-    container.innerHTML = renderKeysReferenceHTML(filter);
-    bindKnowledgeAudioButtons(container);
-    container.querySelectorAll("[data-kfilter]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        renderKeyCards(pill.dataset.kfilter);
-      });
-    });
-  };
-  renderKeyCards("all");
+  container.innerHTML = renderKeysReferenceHTML();
+  bindKnowledgeAudioButtons(container);
 }
 
 function renderKnowledgeRefCircleOfFifths(container) {
@@ -1246,7 +1240,7 @@ function openKnowledgeRefImpl(refKey, options = {}) {
   if (!container) return;
   if (typeof isKnowledgeBaseLoaded === "function" && !isKnowledgeBaseLoaded()) {
     if (!options.refreshOnly) {
-      state.knowledgeReturnView = options.returnView || (state.currentView === "circle" ? "circle" : "knowledge");
+      state.knowledgeReturnView = options.returnView || (state.currentView === "circle" && state.circleReturnView !== "knowledge-detail" ? "circle" : "knowledge");
     }
     state.activeKnowledgeDetail = { kind: "ref", key: refKey };
     if (typeof ensureKnowledgeLanguageLoaded === "function") {
@@ -1263,7 +1257,7 @@ function openKnowledgeRefImpl(refKey, options = {}) {
   if (typeof stopRhythmWheel === "function") stopRhythmWheel();
 
   if (!options.refreshOnly) {
-    state.knowledgeReturnView = options.returnView || (state.currentView === "circle" ? "circle" : "knowledge");
+    state.knowledgeReturnView = options.returnView || (state.currentView === "circle" && state.circleReturnView !== "knowledge-detail" ? "circle" : "knowledge");
   }
   state.activeKnowledgeDetail = { kind: "ref", key: refKey };
   if (!options.refreshOnly && refKey && typeof recordAchievementEvent === "function") {
@@ -1675,7 +1669,9 @@ function bindKnowledgeNavAndToolButtons(rootEl) {
       const target = btn.dataset.openTool;
       if (!target) return;
       if (typeof audioEngine !== "undefined") audioEngine.stopPlayback();
-      if (typeof switchView === "function") switchView(target);
+      // Wer vom Zirkel-Werkzeug kam, liefe mit „Zurück“ sonst im Kreis
+      if (target === "circle") openCircleOfFifthsView(state.knowledgeReturnView === "circle" ? "tools" : "knowledge-detail");
+      else if (typeof switchView === "function") switchView(target);
     });
   });
 }
