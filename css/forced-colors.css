@@ -275,6 +275,33 @@
     .k-flow-trail span.is-playing {
       outline: 3px solid var(--hc-accent) !important;
     }
+    /* Klang: Kurven und Linien in Tinte, Flächen nur als Umriss, Hervorgehobenes im Akzent */
+    :is(.kf-trace, .kf-guide, .kf-pointer, .kf-spike, .kf-range, .kf-head, .kf-lens) {
+      stroke: var(--hc-ink) !important;
+    }
+    :is(.kf-fill, .kf-zone, .kf-range, .kf-head, .kf-lens) {
+      fill: var(--hc-paper) !important;
+    }
+    :is(.kf-dot, .kf-node) {
+      fill: var(--hc-ink) !important;
+    }
+    .kf-zone {
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-zone:is(.is-active, .is-tendency) {
+      stroke: var(--hc-accent) !important;
+      stroke-width: 3 !important;
+    }
+    .kf-fill.is-beats {
+      fill: var(--hc-ink) !important;
+    }
+    .kf-level {
+      fill: var(--hc-ink) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-level:is(.is-overtone, .is-removed) {
+      fill: var(--hc-paper) !important;
+    }
     .k-figure-dot,
     .k-figure-table.is-extensions .is-target {
       border: 2px solid var(--hc-ink) !important;

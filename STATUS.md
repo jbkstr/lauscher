@@ -17,7 +17,6 @@
 
 ## Gerade in Arbeit
 
-- **Theorie-Module mit mehr Bild und weniger Text** (Claude 2): „Akkorde“ ist das freigegebene Muster und live (`js/knowledge-figures.js`, Regeln in `--topic knowledge-figures`). Die Gruppen laufen getrennt, jede in eigenem Zweig und eigener Datei `js/knowledge-figures-<thema>.js`. A Töne und Skalen: Intervalle, Solfège, Modi (live) · B Tonarten: Tonarten, Quintenzirkel (live) · C Folgen und Linien: Kadenzen, Melodie, Kontrapunkt (live) · D Rhythmus und Noten: Rhythmus, Notenschrift, Vortragszeichen, Tabulatur (live) · E Klang: Physik, Intonation, Produktion · F Stimme und Satz: Gesang, Singen & Spielen, Arrangieren (alle 21 Sprachen, Zweig `claude/project-thread-ibe0l5`, Pull Request offen)
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

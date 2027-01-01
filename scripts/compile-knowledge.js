@@ -18,6 +18,7 @@ const dataKeys = {
   RHYTHM_REFERENCE_COPY: "rhythmReferenceCopy",
   NOTATION_REFERENCE_COPY: "notationReferenceCopy",
   PRODUCTION_REFERENCE_COPY: "productionReferenceCopy",
+  PHYSICS_REFERENCE_COPY: "physicsReferenceCopy",
   MELODY_REFERENCE_COPY: "melodyReferenceCopy",
   COUNTERPOINT_REFERENCE_COPY: "counterpointReferenceCopy",
   INTONATION_REFERENCE_COPY: "intonationReferenceCopy",

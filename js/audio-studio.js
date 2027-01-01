@@ -258,6 +258,7 @@ Object.assign(AudioEngine.prototype, {
 
     const entry = this.createNoiseChain(dest, freqHz, qVal, (!isCutFilter && mode === "boost-only") ? gainDb : 0);
     const { src, hpFilter, lpFilter, eqFilter, fadeGain } = entry;
+    if (filterType === "highshelf") eqFilter.type = "highshelf";
     this.activeDemoNodes.push(entry);
 
     const startAt = this.getAudioTime() + 0.025;
