@@ -10,13 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Claude 1 | „Profil laden“ kann zwei Profile zusammenführen, in allen 21 Sprachen (`js/profile-merge.js`, Regeln in `--topic data-storage#profil-import-sicherung`). Übezeit zählt über Geräte zusammen und nicht doppelt. | [285](https://github.com/jbkstr/lauscher/pull/285) |
 | 31.12.2026 | Claude 1 | Code-Umbau in 17 Schritten abgeschlossen, für Nutzer ändert sich nichts: große Dateien geteilt, Doppeltes zusammengelegt, `app.js` in benannte Start-Abschnitte gegliedert (Dateikarte: `--topic architecture`). `check-project.py` meldet ungenutzte Namen, `check-moves.py` weist reines Verschieben nach, die Suite `saved-data` hält IDs, geteilte Links und alte Profile fest, jeder Pull Request prüft den App-Start im Browser (`browser-check.py --start`). | [266](https://github.com/jbkstr/lauscher/pull/266) und folgende |
 | 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Die kleine Sexte in „Intonation“, Stufe 4, klingt jetzt über Grundton, kleiner Terz und Oktave, damit die Schwebung hörbar ist. | [265](https://github.com/jbkstr/lauscher/pull/265) |
-| 31.12.2026 | Codex | Barrierefreiheit: Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung. | [264](https://github.com/jbkstr/lauscher/pull/264) |
 
 ## Gerade in Arbeit
 
-- **Lauscher auf mehreren Geräten, Schritt 1** (Claude 1, Zweig `claude/project-thread-voswcc`): „Profil laden“ kann zwei Profile zusammenführen (`js/profile-merge.js`, Regeln in `--topic data-storage#profil-import-sicherung`). Fertig in allen 21 Sprachen. Schritt 2 ist gewünscht, aber noch nicht begonnen: freiwilliger, verschlüsselter Abgleich per Code über Cloudflare, mit neuem Abschnitt im Datenschutz und Eintrag in DECISIONS.md.
+- **Lauscher auf mehreren Geräten, Schritt 2** (Claude 1, gewünscht, noch nicht begonnen): freiwilliger, verschlüsselter Abgleich per Code über Cloudflare, mit neuem Abschnitt im Datenschutz und Eintrag in DECISIONS.md. Er baut auf `mergeProfiles` auf.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
