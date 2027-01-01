@@ -10,9 +10,9 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Claude 1 | Ein neues Gerät lässt sich schon im Onboarding verbinden: unauffälliger Link nach der Sprachwahl und im Profil-Schritt, dazu ein Hinweis auf den QR-Code im Fenster „Geräte abgleichen“. In allen 21 Sprachen. In den Apps mit dem nächsten Release. | [297](https://github.com/jbkstr/lauscher/pull/297) |
 | 01.01.2027 | Claude 1 | Geräte gleichen sich regelmäßig ab: etwa alle fünf Minuten, solange Lauscher offen und ruhig ist, nie mitten in einer Übung. Schalter „Automatisch abgleichen“ je Gerät, in allen 21 Sprachen (`--topic data-storage#abgleich-zwischen-geraeten`). In den Apps mit 0.73. | [293](https://github.com/jbkstr/lauscher/pull/293) |
 | 01.01.2027 | Claude 1 | Geteilte Links öffnen, wo man es möchte: in der Android-App per Schalter App oder Browser, im Browser auf Android Knopf „In der App öffnen“ (`js/shared-links.js`, `--topic native-apps#geteilte-links`). Im Web live. In den Apps mit 0.73. | [292](https://github.com/jbkstr/lauscher/pull/292) |
-| 01.01.2027 | Claude 1 | Release 0.72.0-beta: „Geräte abgleichen“ auch in der Android-App. Android- und iOS-Projekt synchronisiert, Abgleich zwischen Emulator und Simulator ohne Fehler. Neue Regel: Web, Android und iOS sind gleichwertig ([DECISIONS.md](DECISIONS.md) Nr. 13). | [291](https://github.com/jbkstr/lauscher/pull/291) |
 | 01.01.2027 | Claude 1 | „Geräte abgleichen“ auf lauscher.app und mit 0.72 in den installierten Apps (PR 290): freiwillig, verschlüsselt, per Code, in allen 21 Sprachen (`js/device-sync.js`, `js/sync-merge.js`, Regeln in `--topic data-storage#abgleich-zwischen-geraeten`, Gründe in DECISIONS.md Nr. 15). Läuft live, Ablage in der EU. | [287](https://github.com/jbkstr/lauscher/pull/287) |
 
 ## Gerade in Arbeit

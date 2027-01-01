@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Already using Lauscher on another device? You can now connect a new one right during setup, just after choosing your language. Enter the code from your other device and your progress is there, without answering the setup questions.
+
 ## 0.73.0-beta (Build 92) – 2027-01-01
 
 **Added**

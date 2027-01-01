@@ -3714,7 +3714,7 @@ html.is-pinch-zoomed .view-container {
     margin-top: 0.45rem;
   }
 
-  #welcomeStepFirstSound > .welcome-nav-row {
+  #welcomeStepFirstSound > :is(.welcome-nav-row, .welcome-returning) {
     grid-column: 1 / -1;
   }
 
