@@ -27,9 +27,9 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 - **Vortragszeichen** (`js/knowledge-figures-marks.js`): `buildFigureToneTraceSVG` zeichnet Tonhöhe, Dauer und Lautstärke aus denselben Ereignissen, die `playNotationTermDemo` spielt. Neue Begriffe im Katalog erscheinen von selbst in der letzten Reihe ihrer Gruppe.
 - **Griffbrett** (`js/knowledge-figures-tablature.js`): `buildTabNeckSVG` (hohe Saite oben wie im Tab, Kapo, hervorgehobene Saite), `buildTabSignCurveSVG` (Tonhöhenverlauf aus `planTabHits`).
 - **Auswahlformen:** `variant` `triple`, `quad`, `pairs` (feste Spalten), `words` (Wörter verschiedener Länge), `ladder` (Lautstärkeleiter) in `css/knowledge-figures-notation.css`.
-- **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen) und `.is-recipe` (Bauplan-Raster) und `.is-names` (Vergleich mit breiter erster Spalte).
+- **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen), `.is-recipe` (Bauplan-Raster) und `.is-names` (Vergleich mit breiter erster Spalte).
 - **Ton:** `playKnowledgeChord` und `playKnowledgeChordSequence` (js/knowledge-demos.js). `onStep` meldet den hörbaren Schritt für die Hervorhebung.
 - **Farben:** Grundton Salbei, Terz Pfirsich, Quinte Flieder, Septime dunkel, Farbton umrandet, überall gleich und nie ohne Zahl oder Tonnamen. Tonnamen über `formatFigureToneName`, damit H/B und Es/E♭ der Einstellung folgen.
 - **Neues Thema:** eigene Datei `js/knowledge-figures-<thema>.js`, Platzhalter in `index.html`, Eintrag in `LAZY_MODULE_SPECS` und dort in den `deps` von `knowledge-ui`, dazu `text-smoke-scope.py`, `i18n-batch.py` und `scripts/tests/lib/suites.js`. Neue allgemeine Bausteine in `js/knowledge-figures.js`, ihre SVG-Klassen auch in `css/forced-colors.css`.
 - **Suche:** In `extractRefBodyTextForSearch` `collectKnowledgeFigureCaptions(html)` anhängen, sonst findet sie nur den Startzustand.
-- **Test:** In `knowledge-figures.test.js` oder `knowledge-figures-<thema>.test.js` prüfen, dass Bild, Klang und Text dieselben Töne nennen.
+- **Test:** Je Thema eine eigene Datei `scripts/tests/knowledge-figures-<thema>.test.js` mit Suite (Vorlage `knowledge-figures.test.js`). Prüfen, dass Bild, Klang und Text dieselben Töne nennen.

@@ -234,7 +234,8 @@ function buildFigureKeyboardSVG({ low, high, tones = [], brackets = [], moves = 
     const x2 = centerX(to) - 3;
     const y = top - 30 - level * 24;
     const mid = (x1 + x2) / 2;
-    const w = label.length * 6.4 + 6;
+    // Japanische und koreanische Schriftzeichen sind fast doppelt so breit
+    const w = [...label].reduce((sum, char) => sum + (char >= "\u3000" ? 11.5 : 6.4), 6);
     return `<path class="kf-line" d="M${n(x1)} ${y + 9}v-9H${n(x2)}v9"/>` +
       `<rect class="kf-line-gap" x="${n(mid - w / 2)}" y="${y - 7}" width="${n(w)}" height="14"/>` +
       `<text class="kf-line-text" x="${n(mid)}" y="${y + 4}">${escapeHtml(label)}</text>`;
