@@ -90,9 +90,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–909` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
-## `css/knowledge-figures.css` (799 Zeilen)
+## `css/knowledge-figures.css` (798 Zeilen)
 
-- `L1–799` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
+- `L1–798` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
 
 ## `css/knowledge-figures-notation.css` (364 Zeilen)
 
