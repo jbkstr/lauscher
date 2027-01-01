@@ -437,7 +437,7 @@ module.exports = (t) => {
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
-    for (const page of ["/", "/*.html", "/android", "/entdecken", "/lehrkraefte", "/teachers"]) {
+    for (const page of ["/", "/en", "/*.html", "/android", "/entdecken", "/lehrkraefte", "/teachers"]) {
       const rule = headers.split("\n").findIndex(line => line === page);
       assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
     }
@@ -446,19 +446,35 @@ module.exports = (t) => {
 
   t.test("Suche und Teilen: Sitemap, Vorschaubild und Beschreibungen passen zu den Seiten", { tier: "fast" }, () => {
     const dir = path.join(ROOT, ".github/cloudflare");
-    const pages = { "": "index.html", entdecken: "discover.html", lehrkraefte: "teachers.html", android: "android.html" };
-    const addresses = [...fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    assert.deepEqual(addresses.sort(), Object.keys(pages).map(page => `https://lauscher.app/${page}`).sort());
-    assert.match(fs.readFileSync(path.join(dir, "robots.txt"), "utf8"), /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
-    for (const [page, file] of Object.entries(pages)) {
-      const html = read(file);
-      const value = (attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
-      assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
-      assert.equal(value("property", "og:url"), `https://lauscher.app/${page}`, `${file}: og:url`);
-      assert.equal(value("property", "og:title"), html.match(/<title>([^<]+)</)[1], `${file}: og:title`);
-      assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
-      assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
-      assert.equal(value("property", "og:image"), "https://lauscher.app/share-preview.jpg", `${file}: og:image`);
+    const { execFileSync } = require("child_process");
+    const site = fs.mkdtempSync(path.join(require("os").tmpdir(), "lauscher-site-"));
+    const german = { "": "index.html", entdecken: "discover.html", lehrkraefte: "teachers.html", android: "android.html" };
+    const english = { en: "en.html", teachers: "teachers-en.html" };
+    try {
+      for (const file of Object.values(german)) fs.copyFileSync(path.join(ROOT, file), path.join(site, file));
+      execFileSync("python3", [path.join(ROOT, "scripts/build-english-pages.py"), "--site", site]);
+      const addresses = [...fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+      assert.deepEqual(addresses.sort(), Object.keys({ ...german, ...english }).map(page => `https://lauscher.app/${page}`).sort());
+      assert.match(fs.readFileSync(path.join(dir, "robots.txt"), "utf8"), /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
+      const redirects = fs.readFileSync(path.join(dir, "_redirects"), "utf8");
+      for (const [page, file] of Object.entries({ ...german, ...english })) {
+        const html = fs.readFileSync(path.join(site, file), "utf8");
+        const value = (attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
+        assert.ok(redirects.includes(`/${page} /${file} 200\n`), `${file}: Adresse fehlt in _redirects`);
+        assert.ok(html.includes(`<html lang="${page in english ? "en" : "de"}">`), `${file}: lang`);
+        assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
+        assert.equal(value("property", "og:url"), `https://lauscher.app/${page}`, `${file}: og:url`);
+        assert.equal(value("property", "og:title"), html.match(/<title>([^<]+)</)[1], `${file}: og:title`);
+        assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
+        assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
+        assert.equal(value("property", "og:image"), "https://lauscher.app/share-preview.jpg", `${file}: og:image`);
+      }
+      // Die App setzt den Titel selbst noch einmal, Google liest beide
+      for (const [file, lang] of [["index.html", "de"], ["en.html", "en"]]) {
+        assert.ok(fs.readFileSync(path.join(site, file), "utf8").includes(`<title>${t.sb.getStaticI18nText("app.title", lang)}</title>`), `${file}: Titel weicht von app.title ab`);
+      }
+    } finally {
+      fs.rmSync(site, { recursive: true, force: true });
     }
     const deploy = read(".github/workflows/deploy.yml");
     for (const file of ["robots.txt", "sitemap.xml", "share-preview.jpg"]) {

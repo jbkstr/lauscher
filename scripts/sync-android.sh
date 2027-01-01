@@ -548,7 +548,7 @@ if s_new != s:
 PYEOF
 
   # Geteilte Links (js/shared-links.js). Eigene Aliase, damit SharedLinksPlugin nur die Web-Links abschalten kann.
-  # Nur die reine Startadresse: /android, /entdecken, /lehrkraefte und /index.html bleiben immer im Browser
+  # Nur die Startadresse auf Deutsch und Englisch: /android, /entdecken, /lehrkraefte und /index.html bleiben immer im Browser
   python3 - "$MANIFEST" <<'PYEOF'
 import re, sys
 path = sys.argv[1]
@@ -564,6 +564,7 @@ block = """        <!-- LAUSCHER_SHARED_LINKS v1 -->
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="lauscher.app" android:path="/" />
+                <data android:path="/en" />
             </intent-filter>
         </activity-alias>
         <activity-alias

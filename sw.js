@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-845b4f255e08";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-615c37061a5a";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -202,7 +202,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=71873d90e0fd",
+  "./index.html": "./index.html?h=d912bd9d0014",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=9e76c9c0f133",
   "./privacy.html": "./privacy.html?h=13232da4c36a",
@@ -242,7 +242,7 @@ const PRECACHE_KEYS = {
   "./knowledge.js": "./knowledge.js?h=00cfe5d65bb1",
   "./version.js": "./version.js?h=579c46ad0729",
   "./js/music-utils.js": "./js/music-utils.js?h=13cf291401c0",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=974a57a8a41c",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=5eeaae8d7b39",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=7e12931a263f",
@@ -262,7 +262,7 @@ const PRECACHE_KEYS = {
   "./js/notation-terms.js": "./js/notation-terms.js?h=39b1f23e4e08",
   "./js/navigation.js": "./js/navigation.js?h=66e22031afd9",
   "./js/lazy-modules.js": "./js/lazy-modules.js?h=ef2c5338ca19",
-  "./js/about-window.js": "./js/about-window.js?h=273f93614bb7",
+  "./js/about-window.js": "./js/about-window.js?h=3ee86bf4f0e1",
   "./js/home-staff.js": "./js/home-staff.js?h=8e98de927765",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=de9ab8d5676d",
@@ -367,15 +367,15 @@ const PRECACHE_KEYS = {
   "./js/reminders.js": "./js/reminders.js?h=08db0311b515",
   "./js/home-return.js": "./js/home-return.js?h=d5db5f8773c4",
   "./js/android-widgets.js": "./js/android-widgets.js?h=82a704d8fb14",
-  "./js/homework.js": "./js/homework.js?h=10ddda83c852",
+  "./js/homework.js": "./js/homework.js?h=732797e9ec5e",
   "./js/lesson-card.js": "./js/lesson-card.js?h=fb8685415cb8",
   "./js/web-move.js": "./js/web-move.js?h=ba6006210a6b",
   "./js/app-install.js": "./js/app-install.js?h=708eb4681ee1",
   "./js/explorer.js": "./js/explorer.js?h=d3cbf5734850",
   "./js/sync-merge.js": "./js/sync-merge.js?h=194449bf0a93",
-  "./js/device-sync.js": "./js/device-sync.js?h=6b43d45d01cb",
+  "./js/device-sync.js": "./js/device-sync.js?h=d043c6e5f6f2",
   "./js/settings-share.js": "./js/settings-share.js?h=5e92fb262de1",
-  "./js/shared-links.js": "./js/shared-links.js?h=99493f58053a",
+  "./js/shared-links.js": "./js/shared-links.js?h=50c7836f9691",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=cfc1d2a5e965",
   "./js/why-sound.js": "./js/why-sound.js?h=0e7bd9128ac5",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",

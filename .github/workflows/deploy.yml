@@ -122,6 +122,7 @@ jobs:
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           # Für Suchmaschinen und die Vorschau beim Teilen, nur auf lauscher.app
           cp .github/cloudflare/robots.txt .github/cloudflare/sitemap.xml .github/cloudflare/share-preview.jpg _site/
+          python3 scripts/build-english-pages.py --site _site
           cp -R _apk/android _site/android
           # Damit Android geteilte Links an die installierte App geben darf (js/shared-links.js)
           mkdir -p _site/.well-known
@@ -167,12 +168,14 @@ jobs:
             done
             # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
             # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
-            for page in "" index.html privacy.html android entdecken lehrkraefte teachers; do
+            for page in "" en index.html privacy.html android entdecken lehrkraefte teachers; do
               source="${page:-index.html}"
               case "$page" in
                 android) source=android.html ;;
                 entdecken) source=discover.html ;;
-                lehrkraefte|teachers) source=teachers.html ;;
+                en) source=en.html ;;
+                lehrkraefte) source=teachers.html ;;
+                teachers) source=teachers-en.html ;;
               esac
               curl -fsS --compressed --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
                 { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics, Bot Fight Mode und JavaScript Detections ausschalten."; return 1; }

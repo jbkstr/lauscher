@@ -25,6 +25,9 @@
   <title>Lauscher • Gehörbildung und Musiktheorie üben</title>
   <meta name="description" content="Trainiere dein Gehör mit Lauschebär: Intervalle, Akkorde, Rhythmus und Notenlesen. Kostenlos, ohne Anmeldung, Werbung und Tracker, direkt im Browser.">
   <link rel="canonical" href="https://lauscher.app/">
+  <link rel="alternate" hreflang="de" href="https://lauscher.app/">
+  <link rel="alternate" hreflang="en" href="https://lauscher.app/en">
+  <link rel="alternate" hreflang="x-default" href="https://lauscher.app/en">
   <!-- Vorschau beim Teilen und Name in der Suche. Das Bild liegt nur auf lauscher.app (.github/cloudflare/) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lauscher">
@@ -82,7 +85,7 @@
         if (prefs && prefs.explorerMode === true) {
           document.documentElement.setAttribute("data-explorer-mode", "1");
         }
-        var lang = (prefs.language === "ar" || prefs.language === "cs" || prefs.language === "da" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fi" || prefs.language === "fr" || prefs.language === "hu" || prefs.language === "it" || prefs.language === "ja" || prefs.language === "ko" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "pt" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
+        var lang = (prefs.language === "ar" || prefs.language === "cs" || prefs.language === "da" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fi" || prefs.language === "fr" || prefs.language === "hu" || prefs.language === "it" || prefs.language === "ja" || prefs.language === "ko" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "pt" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : (!raw && !hasProfileRaw && location.pathname === "/en") ? "en" : "de"; // getFirstVisitLanguage, js/themes-mascot.js
         document.documentElement.lang = (lang === "no") ? "nb" : (lang === "pt") ? "pt-BR" : lang;
         document.documentElement.dir = (lang === "ur" || lang === "ar") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);

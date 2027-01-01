@@ -12,7 +12,7 @@
 const SHARED_LINK_SCHEME = "lauscher";
 const SHARED_LINK_ANDROID_PACKAGE = "de.jbkstr.lauscher";
 const SHARED_LINK_IOS_BUTTON_ENABLED = false; // einschalten, sobald die iOS-App im App Store ist
-const SHARED_LINK_URL_RE = /^(?:https:\/\/lauscher\.app\/?|lauscher:\/\/open\/?)(#[^#]*)$/i;
+const SHARED_LINK_URL_RE = /^(?:https:\/\/lauscher\.app(?:\/(?:en)?)?|lauscher:\/\/open\/?)(#[^#]*)$/i;
 
 let _sharedLinksReady = false;   // Start abgeschlossen: Links öffnen sofort, vorher warten sie
 let _sharedLinksBusy = false;

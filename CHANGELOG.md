@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Lauscher is easier to find and to share. The page title now says what the app is for, search engines get a description and a sitemap, and links sent in a messenger show a preview picture with Lauschebär.
+- Lauscher now has an English address: `lauscher.app/en`. On a first visit, the app starts in English there. If you don’t use Lauscher in German, the links you share point to this address, so messengers show an English preview. Your own language setting always comes first.
 
 ## 0.74.0-beta (Build 93) – 2027-01-01
 

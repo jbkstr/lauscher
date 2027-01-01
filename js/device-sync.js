@@ -62,7 +62,8 @@ function formatDeviceSyncCode(code) {
 }
 
 function getDeviceSyncLink(code) {
-  return `${getHomeworkShareBaseUrl()}#sync=${formatDeviceSyncCode(code)}`;
+  // Immer die Startadresse ohne „en“: Ältere Android-Apps öffnen nur diese, und eine Vorschau braucht der Code nicht
+  return `${getHomeworkShareBaseUrl().replace(/\/en$/, "/")}#sync=${formatDeviceSyncCode(code)}`;
 }
 
 function readDeviceSyncState() {

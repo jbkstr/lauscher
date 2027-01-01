@@ -1611,16 +1611,21 @@ function isFirstRunOnboardingNeeded() {
   }
 }
 
+/** Sprache beim allerersten Besuch: auf lauscher.app/en Englisch, sonst Deutsch. Genauso im ersten Skript von index.html */
+function getFirstVisitLanguage() {
+  return typeof window !== "undefined" && window.location?.pathname === "/en" ? "en" : "de";
+}
+
 function loadVisualPrefs() {
   try {
     if (typeof localStorage === "undefined") {
-      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
+      return { appearance: "system", theme: "waldlichtung", language: getFirstVisitLanguage(), autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
     }
     const raw = localStorage.getItem(VISUAL_PREFS_STORAGE_KEY);
     if (!raw) {
       const hasProfile = Boolean(localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY));
       // Ohne gespeicherte Wahl folgt Hell/Dunkel dem Gerät
-      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
+      return { appearance: "system", theme: "waldlichtung", language: hasProfile ? "de" : getFirstVisitLanguage(), autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
     }
     const parsed = JSON.parse(raw);
     const pinHash = typeof parsed?.explorerPinHash === "string" && /^v1:[0-9a-f]{16}$/.test(parsed.explorerPinHash)
@@ -1640,7 +1645,7 @@ function loadVisualPrefs() {
       explorerPinHash: pinHash
     };
   } catch (_err) {
-    return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
+    return { appearance: "system", theme: "waldlichtung", language: getFirstVisitLanguage(), autoNextAfterCorrect: true, playCorrectAnswerAudio: true, playWrongAnswerCompare: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
   }
 }
 

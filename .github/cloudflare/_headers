@@ -5,6 +5,8 @@
 # Cookie (cf_clearance, ein Jahr) in „/“ an, obwohl der Bot Fight Mode im Dashboard als aus angezeigt wurde. Die Komprimierung (rund 70 statt 420 KB) spart nur etwa 0,25 s.
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /android
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /lehrkraefte
