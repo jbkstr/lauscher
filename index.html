@@ -6,6 +6,8 @@
        manipulierte Theme-Werte wie url(https://…)). 'unsafe-inline' bleibt nötig: Inline-Skripte im <head>,
        das Mobile-Bundle (alles inline) und Capacitors eingefügtes Bridge-Skript. data: für Maskottchen,
        eingebettete Fonts im Bundle und den stummen iOS-Entsperr-Ton; blob: für den Profil-Download.
+       connect-src: nur die installierten Apps (https://localhost, capacitor://localhost) dürfen zusätzlich lauscher.app
+       erreichen, für den freiwilligen Abgleich zwischen Geräten (js/device-sync.js).
        manifest-src data: für das Manifest in den Theme-Farben (applyFirefoxThemeManifest, js/app-install.js).
        Als erstes Skript statt als festes <meta>: Steht die CSP als <meta> im HTML, lädt Chrome die über 100 Skripte
        der Seite nicht mehr voraus, sondern eins nach dem anderen (erster Besuch 15 s statt 3 s). Gilt genauso streng.
@@ -13,8 +15,9 @@
   <script>
     (function () {
       var csp = document.createElement("meta");
+      var inApp = location.host === "localhost" && location.protocol !== "http:";
       csp.httpEquiv = "Content-Security-Policy";
-      csp.content = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'";
+      csp.content = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'" + (inApp ? " https://lauscher.app" : "") + "; worker-src 'self'; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'";
       document.head.appendChild(csp);
     })();
   </script>

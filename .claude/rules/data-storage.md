@@ -44,7 +44,7 @@ paths:
 
 ## Abgleich zwischen Geräten (js/sync-merge.js, js/device-sync.js)
 
-- **Nur lauscher.app** (und localhost), standardmäßig aus, `DEVICE_SYNC_ENABLED`. Entscheidung und Gründe: DECISIONS.md Nr. 15.
+- **lauscher.app und installierte Apps** (dazu localhost), nicht die alte Adresse. Standardmäßig aus, `DEVICE_SYNC_ENABLED`. Die Apps rufen `https://lauscher.app/sync/…` auf (`getDeviceSyncUrl`): Dafür gehören CSP (erstes Skript in index.html) und `APP_ORIGINS` auf dem Server zusammen. Entscheidung und Gründe: DECISIONS.md Nr. 15.
 - **Neue Profilfelder** mit Fortschritt oder eigenen Inhalten in `mergeProfiles` **und** in `SYNC_SHARED_FIELDS` (ein Wert), `SYNC_SHARED_MAPS` (Schlüssel → Wert) oder `SYNC_GROWING_FIELDS` (nur Ja oder Höchstwert) eintragen, Listen in `SYNC_LISTS`. Was fehlt, bleibt je Gerät. Dazu Abschnitt 4 im Datenschutz (legal.js) ergänzen. Ändert sich der Aufbau, `SYNC_PAYLOAD_VERSION` erhöhen. Ein höheres Profilschema pausiert ältere Fassungen von selbst.
 - **Drei-Wege-Vergleich:** `base` sind Prüfsummen des letzten gemeinsamen Stands. Was sich nur auf einer Seite geändert hat, gilt, auch ein Löschen. Listen zählen nach Inhalt. Was auf einem Gerät keinen Platz hat, bleibt in der Ablage.
 - **Statistik löschen** erhöht `statsEpoch` (`noteDeviceSyncStatsReset`) und gilt damit für alle Geräte. Mit ausgeschalteter Statistik reicht ein Gerät die der anderen unverändert weiter.

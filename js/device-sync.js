@@ -1,5 +1,6 @@
 /**
- * Lauscher • Freiwilliger Abgleich zwischen Geräten (Konto → Lokal & Privat → „Geräte abgleichen“), nur auf lauscher.app
+ * Lauscher • Freiwilliger Abgleich zwischen Geräten (Konto → Lokal & Privat → „Geräte abgleichen“),
+ *   auf lauscher.app und in den installierten Apps. Alle nutzen dieselbe Ablage auf lauscher.app.
  * - Kein Konto: Ein zufälliger Code (120 Bit) verbindet die Geräte. Aus ihm entstehen der Schlüssel und der Name der Ablage.
  *   Der Code verlässt das Gerät nur, wenn man ihn selbst weitergibt. Der Server kennt weder Code noch Schlüssel.
  * - Übertragen wird immer der ganze gemeinsame Stand (js/sync-merge.js), gepackt und mit AES-GCM verschlüsselt.
@@ -32,9 +33,9 @@ let _deviceSyncPanel = { showCode: false, showEnd: false, fromUrl: false, busy: 
 
 // ---------- Code & Speicher ----------
 function isDeviceSyncAvailable() {
-  if (!DEVICE_SYNC_ENABLED || typeof window === "undefined" || isRunningInNativeApp()) return false;
+  if (!DEVICE_SYNC_ENABLED || typeof window === "undefined") return false;
   const local = ["localhost", "127.0.0.1"].includes(window.location?.hostname);
-  return (getWebMoveRole() === "new" || local)
+  return (getWebMoveRole() === "new" || local || isRunningInNativeApp())
     && Boolean(window.crypto?.subtle) && typeof CompressionStream === "function" && typeof fetch === "function";
 }
 
@@ -145,12 +146,17 @@ async function decryptSharedState(block, { key, channel }) {
 }
 
 // ---------- Server ----------
+/** Die Apps laufen unter eigener Adresse und brauchen die ganze. CSP dafür: erstes Skript in index.html. */
+function getDeviceSyncUrl(channel) {
+  return `${isRunningInNativeApp() ? WEB_MOVE_NEW_ORIGIN : ""}/sync/${channel}`;
+}
+
 /** Antwort { status, revision, block }, status 0 ohne Verbindung. Die Adresse enthält nur den Kanal, nie den Code. */
 async function requestDeviceSync(method, channel, { revision = null, block = null } = {}) {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), DEVICE_SYNC_TIMEOUT_MS);
   try {
-    const response = await fetch(`/sync/${channel}`, {
+    const response = await fetch(getDeviceSyncUrl(channel), {
       method,
       cache: "no-store",
       credentials: "omit",

@@ -451,7 +451,15 @@ module.exports = (t) => {
     const first = html.slice(0, html.indexOf("</script>"));
     assert.ok(!/<link\b/.test(first) && (first.match(/<script/g) || []).length === 1, "CSP muss vor allem anderen stehen");
     assert.match(first, /httpEquiv = "Content-Security-Policy"/);
-    assert.match(first, /content = "default-src 'self'; script-src 'self' 'unsafe-inline'; [^"]*connect-src 'self'; [^"]*object-src 'none'; base-uri 'self'; form-action 'self'"/);
+    assert.match(first, /content = "default-src 'self'; script-src 'self' 'unsafe-inline'; [^"]*connect-src 'self'" \+ \(inApp \? " https:\/\/lauscher\.app" : ""\) \+ "; [^"]*object-src 'none'; base-uri 'self'; form-action 'self'"/);
+    // Nach außen dürfen nur die installierten Apps, und nur zur Ablage für den Abgleich
+    const policyAt = href => {
+      const metas = [];
+      new Function("document", "location", first.slice(first.indexOf("<script>") + 8))({ createElement: () => ({}), head: { appendChild: meta => metas.push(meta) } }, new URL(href));
+      return metas[0].content.match(/connect-src ([^;]*);/)[1];
+    };
+    for (const app of ["https://localhost/", "capacitor://localhost/"]) assert.equal(policyAt(app), "'self' https://lauscher.app", app);
+    for (const web of ["https://lauscher.app/", "https://jbkstr.github.io/lauscher/", "http://localhost/", "http://localhost:8000/", "https://localhost:8443/"]) assert.equal(policyAt(web), "'self'", web);
     assert.match(first, /document\.head\.appendChild\(csp\)/);
   });
 
