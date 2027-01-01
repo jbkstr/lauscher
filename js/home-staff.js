@@ -1,8 +1,9 @@
-// Startseite: drei gemeinsame Notenlinien und eine kurze Welle beim Blättern.
+// Startseite: drei sanft fließende Notenlinien und ein Impuls beim Blättern.
 "use strict";
 
 const HOME_STAFF_ENABLED = true;
-const HOME_STAFF_WAVE_MS = 1800;
+const HOME_STAFF_WAVE_MS = 2200;
+const HOME_STAFF_IDLE_MS = 50;
 const HOME_STAFF_MINUTES = [1, 5, 15];
 // Handy: 360 SVG-Einheiten, auf die volle Breite skaliert. Ab 380 px wächst nicht
 // die Zeichnung, sondern das Notensystem: gleiche Noten, mehr Linie und Abstand.
@@ -23,10 +24,37 @@ const HOME_STAFF_MOTIFS = [
 const HOME_STAFF_GLYPHS = { e: "#heroEighth", q: "#heroQuarter", h: "#heroHalf" };
 let homeStaffMotif = null;
 let homeStaffFrame = 0;
+let homeStaffTimer = 0;
+let homeStaffElapsed = 0;
+let homeStaffInView = false;
+let homeStaffVisibilityObserver = null;
 let homeStaffHeights = null;
 let homeStaffMidnight = null;
 let homeStaffUnits = HOME_STAFF_UNITS;
 let homeStaffObserver = null;
+
+function clearHomeStaffAnimation() {
+  if (homeStaffFrame) cancelAnimationFrame(homeStaffFrame);
+  if (homeStaffTimer) clearTimeout(homeStaffTimer);
+  homeStaffFrame = homeStaffTimer = 0;
+}
+
+function observeHomeStaffVisibility(staff) {
+  if (homeStaffVisibilityObserver || typeof IntersectionObserver !== "function") return;
+  const shell = staff.closest(".app-shell");
+  function syncMotion() {
+    clearHomeStaffAnimation();
+    if (homeStaffInView && !shell?.inert) refreshHomeStaff();
+  }
+  homeStaffVisibilityObserver = new IntersectionObserver(entries => {
+    homeStaffInView = entries[entries.length - 1].isIntersecting;
+    syncMotion();
+  });
+  homeStaffVisibilityObserver.observe(staff);
+  // Dialoge und Einführung verdecken die Startseite ohne Scrollen.
+  if (shell) new MutationObserver(syncMotion).observe(shell, { attributeFilter: ["inert"] });
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncMotion);
+}
 
 function observeHomeStaffWidth(staff) {
   if (homeStaffObserver || typeof ResizeObserver !== "function") return;
@@ -79,11 +107,16 @@ function nextHomeStaffMotif(previous) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
-function homeStaffHeight(motif, x) {
+function homeStaffHeight(motif, x, elapsed) {
   // Am Bären weiter ausschwingen. Unter der Blase bleibt Platz für die Hälse.
   const lead = Math.max(0, 1 - x / 160);
   const phase = 2 * Math.PI * (x - motif.crest) / motif.span;
-  return 106 - 35 * lead * lead - (4 + 8 * lead) * Math.cos(phase);
+  // Zwei verschieden lange Wellen laufen vom Bären aus. Zusammen bleiben sie
+  // im bisherigen Höhenbereich. Ohne Bewegung gilt die ursprüngliche Kurve.
+  const wave = elapsed === null ? Math.cos(phase)
+    : 0.78 * Math.cos(phase - 2 * Math.PI * elapsed / 20000)
+    + 0.22 * Math.cos(phase / 1.6 - 2 * Math.PI * elapsed / 37000);
+  return 106 - 35 * lead * lead - (4 + 8 * lead) * wave;
 }
 
 function renderHomeStaff(advance = false) {
@@ -95,6 +128,7 @@ function renderHomeStaff(advance = false) {
   const rtl = document.documentElement.dir === "rtl";
   const staff = document.getElementById("heroStaff");
   observeHomeStaffWidth(staff);
+  observeHomeStaffVisibility(staff);
   const units = homeStaffUnits;
   staff.setAttribute("viewBox", "0 0 " + units + " 120");
   const last = Math.ceil(units / 20);
@@ -102,25 +136,37 @@ function renderHomeStaff(advance = false) {
   const noteStep = Math.max(40, 20 * Math.floor((units - 240) / 60));
   const progressCount = updateHomeStaffProgress(staff);
   const count = progressCount ?? motif.count;
-  if (homeStaffFrame) cancelAnimationFrame(homeStaffFrame);
-  homeStaffFrame = 0;
+  clearHomeStaffAnimation();
+  const active = !document.hidden && state.currentView === "home" && !prefersReducedMotion()
+    && !staff.closest?.("[inert]");
+  const flowing = active && homeStaffInView;
   // Auch bei schnellem Weitertippen vom gerade sichtbaren Bild ausgehen.
   const from = homeStaffHeights;
-  const target = Array.from({ length: last + 1 }, (_, i) => homeStaffHeight(motif, i * 20));
+  const pulse = advance && active && from?.length === last + 1 && (flowing || !homeStaffVisibilityObserver);
+  const heights = new Array(last + 1);
   const opacity = Array.from(notes, note => Number(note.getAttribute("opacity")));
+  let notesSettled = false;
   for (let i = 0; i < notes.length; i++) {
     notes[i].setAttribute("href", HOME_STAFF_GLYPHS[motif.notes[i]]);
   }
 
   function draw(t) {
     const mix = t * t * (3 - 2 * t);
-    const amplitude = 3 * Math.sin(Math.PI * t);
-    homeStaffHeights = t === 1 ? target : target.map((end, i) => {
-      const distance = (i * 20 - units * t) / 46;
-      return from[i] + mix * (end - from[i]) - amplitude * Math.exp(-distance * distance / 2);
-    });
+    const pulseStrength = Math.sin(Math.PI * t) ** 2;
+    for (let i = 0; i <= last; i++) {
+      const x = i * 20;
+      const end = homeStaffHeight(motif, x, flowing ? homeStaffElapsed : null);
+      heights[i] = end;
+      if (t < 1) {
+        const distance = (x - units * t) / Math.max(46, units * 0.09);
+        const base = from[i] + mix * (end - from[i]);
+        // Auch bei wiederholtem Tippen Platz für die Notenhälse unter der Blase lassen.
+        const lift = Math.min(5, Math.max(0, base - 100));
+        heights[i] = base - lift * pulseStrength * Math.exp(-distance * distance / 2);
+      }
+    }
+    homeStaffHeights = heights;
     // Glatte quadratische Bögen. Alle drei Linien nutzen denselben Pfad.
-    const heights = homeStaffHeights;
     let path = "M0 " + heights[0].toFixed(2);
     for (let i = 1; i < heights.length - 1; i++) {
       const x = i * 20;
@@ -129,25 +175,33 @@ function renderHomeStaff(advance = false) {
       path += " Q" + x + " " + y.toFixed(2) + " " + (x + 10) + " " + mid.toFixed(2);
     }
     curve.setAttribute("d", path + " T" + (last * 20 + 10) + " " + heights[last].toFixed(2));
-    for (let i = 0; i < notes.length; i++) {
+    for (let i = 0; i < (notesSettled ? count : notes.length); i++) {
       const x = 180 + i * noteStep;
-      const alpha = opacity[i] * (1 - mix) + (i < count ? mix : 0);
-      notes[i].setAttribute("opacity", alpha);
-      if (!alpha) continue;
+      if (!notesSettled) {
+        const alpha = opacity[i] * (1 - mix) + (i < count ? mix : 0);
+        notes[i].setAttribute("opacity", alpha);
+        if (!alpha) continue;
+      }
       notes[i].setAttribute("transform", "translate(" + x + " " + heights[x / 20].toFixed(2) + ")" + (rtl ? " scale(-1 1)" : ""));
     }
+    notesSettled = t === 1;
   }
 
-  if (!advance || !from || prefersReducedMotion()) {
+  if (!flowing && !pulse) {
     draw(1);
     return;
   }
   const start = performance.now();
+  let lastDraw = start;
   function step(now) {
-    const stop = document.hidden || state.currentView !== "home" || prefersReducedMotion();
-    const t = stop ? 1 : Math.max(0, Math.min(1, (now - start) / HOME_STAFF_WAVE_MS));
+    homeStaffFrame = homeStaffTimer = 0;
+    if (document.hidden || state.currentView !== "home") return;
+    const t = pulse ? Math.max(0, Math.min(1, (now - start) / HOME_STAFF_WAVE_MS)) : 1;
+    homeStaffElapsed += Math.max(0, now - lastDraw);
+    lastDraw = now;
     draw(t);
-    homeStaffFrame = t < 1 ? requestAnimationFrame(step) : 0;
+    if (t < 1) homeStaffFrame = requestAnimationFrame(step);
+    else if (flowing) homeStaffTimer = setTimeout(() => step(performance.now()), HOME_STAFF_IDLE_MS);
   }
-  homeStaffFrame = requestAnimationFrame(step);
+  step(start);
 }

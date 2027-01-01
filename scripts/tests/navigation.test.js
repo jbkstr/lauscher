@@ -81,8 +81,11 @@ module.exports = (t) => {
 
   t.suite("navigation");
 
-  t.test("Startseite: Motive wechseln nur beim Blättern, Welle endet und berücksichtigt reduzierte Bewegung",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver"] }, ctx => {
+  const staffState = ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver",
+    "homeStaffTimer", "homeStaffElapsed", "homeStaffVisibilityObserver", "homeStaffInView", "homeStaffUnits", "homeStaffMidnight"];
+
+  t.test("Startseite: Motive wechseln nur beim Blättern, Impuls endet und berücksichtigt reduzierte Bewegung",
+    { tier: "fast", lex: staffState }, ctx => {
       const { state, dom } = setupDom(ctx);
       state.currentView = "home";
       const notes = dom.el("heroStaffNotes").children;
@@ -101,7 +104,7 @@ module.exports = (t) => {
       step(sb.performance.now() + 900);
       const middle = path();
       assert.notEqual(middle, initial);
-      step(sb.performance.now() + 2000);
+      step(sb.performance.now() + 2300);
       assert.notEqual(path(), middle);
       assert.notEqual(path(), initial);
       assert.equal(getLex("homeStaffFrame"), 0);
@@ -114,8 +117,71 @@ module.exports = (t) => {
       assert.match(notes[0].getAttribute("transform"), /scale\(-1 1\)/);
     });
 
+  t.test("Startseite: Noten fließen am selben Platz weiter, Impulse und Sichtbarkeit steuern nur einen Taktgeber",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom, shell } = setupDom(ctx);
+      state.currentView = "home";
+      sb.performance = { now: () => ctx.clock.now() };
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const path = () => dom.el("heroStaffCurve").getAttribute("d");
+      const position = () => notes[0].getAttribute("transform").match(/translate\((\d+) ([\d.]+)/);
+      let show, changeMotion, changeInert;
+      const motion = { matches: false, addEventListener(type, fn) { changeMotion = fn; } };
+      sb.window.matchMedia = () => motion;
+      dom.el("heroStaff").closest = selector => selector === ".app-shell" || shell.inert ? shell : null;
+      sb.IntersectionObserver = class { constructor(fn) { show = value => fn([{ isIntersecting: value }]); } observe() {} };
+      sb.MutationObserver = class { constructor(fn) { changeInert = fn; } observe() {} };
+      sb.renderHomeStaff();
+      show(true);
+      const start = path();
+      const [, x, y] = position();
+      const motif = getLex("homeStaffMotif");
+      timers.advance(5000);
+      assert.notEqual(path(), start);
+      assert.equal(position()[1], x);
+      assert.notEqual(position()[2], y);
+      assert.equal(getLex("homeStaffMotif"), motif);
+      sb.renderHomeStaff(true);
+      timers.advance(800);
+      const during = path();
+      sb.renderHomeStaff(true);
+      assert.equal(path(), during, "erneutes Tippen setzt am sichtbaren Bild an");
+      timers.advance(2300);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      const after = path();
+      timers.advance(500);
+      assert.notEqual(path(), after);
+      show(false);
+      const paused = path();
+      timers.advance(3000);
+      assert.equal(path(), paused);
+      assert.equal(getLex("homeStaffTimer"), 0);
+      show(true);
+      assert.equal(path(), paused);
+      shell.inert = true;
+      changeInert();
+      assert.equal(getLex("homeStaffTimer"), 0);
+      shell.inert = false;
+      changeInert();
+      sb.renderHomeStaff(true);
+      motion.matches = true;
+      changeMotion();
+      assert.equal(getLex("homeStaffFrame"), 0);
+      assert.equal(getLex("homeStaffTimer"), 0);
+      const still = path();
+      timers.advance(1000);
+      assert.equal(path(), still);
+      motion.matches = false;
+      changeMotion();
+      assert.ok(getLex("homeStaffTimer"));
+      state.currentView = "tools";
+      timers.advance(100);
+      assert.equal(getLex("homeStaffTimer"), 0);
+    });
+
   t.test("Startseite: Notenlinien füllen breite Ansichten, das Handy bleibt bei 360 Einheiten",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffUnits", "homeStaffObserver"] }, ctx => {
+    { tier: "fast", lex: staffState }, ctx => {
       const { state, dom } = setupDom(ctx);
       state.currentView = "home";
       const notes = dom.el("heroStaffNotes").children;
@@ -153,7 +219,7 @@ module.exports = (t) => {
     });
 
   t.test("Notenzahl: aktive Minuten heute, keine alten Daten bei ausgeschalteter Statistik, Wechsel um Mitternacht",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffMidnight", "homeStaffObserver"] }, ctx => {
+    { tier: "fast", lex: staffState }, ctx => {
       const { state, dom, timers } = setupDom(ctx);
       state.currentView = "home";
       state.profile.showProgressHints = true;

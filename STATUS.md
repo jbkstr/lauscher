@@ -13,10 +13,10 @@
 | 01.01.2027 | Claude 1 | Ein neues Gerät lässt sich schon im Onboarding verbinden: unauffälliger Link nach der Sprachwahl und im Profil-Schritt, dazu ein Hinweis auf den QR-Code im Fenster „Geräte abgleichen“. In allen 21 Sprachen. In den Apps mit dem nächsten Release. | [297](https://github.com/jbkstr/lauscher/pull/297) |
 | 01.01.2027 | Claude 1 | Geräte gleichen sich regelmäßig ab: etwa alle fünf Minuten, solange Lauscher offen und ruhig ist, nie mitten in einer Übung. Schalter „Automatisch abgleichen“ je Gerät, in allen 21 Sprachen (`--topic data-storage#abgleich-zwischen-geraeten`). In den Apps mit 0.73. | [293](https://github.com/jbkstr/lauscher/pull/293) |
 | 01.01.2027 | Claude 1 | Geteilte Links öffnen, wo man es möchte: in der Android-App per Schalter App oder Browser, im Browser auf Android Knopf „In der App öffnen“ (`js/shared-links.js`, `--topic native-apps#geteilte-links`). Im Web live. In den Apps mit 0.73. | [292](https://github.com/jbkstr/lauscher/pull/292) |
-| 01.01.2027 | Claude 1 | „Geräte abgleichen“ auf lauscher.app und mit 0.72 in den installierten Apps (PR 290): freiwillig, verschlüsselt, per Code, in allen 21 Sprachen (`js/device-sync.js`, `js/sync-merge.js`, Regeln in `--topic data-storage#abgleich-zwischen-geraeten`, Gründe in DECISIONS.md Nr. 15). Läuft live, Ablage in der EU. | [287](https://github.com/jbkstr/lauscher/pull/287) |
 
 ## Gerade in Arbeit
 
+- **Notenlinien auf der Startseite** (`codex/startseite-wellen`): Zwei langsame Wellen und ein ausklingender Impuls beim Blättern. Pausen bei verdeckter Grafik und reduzierter Bewegung. Logik, Layout und A11y in Chrome geprüft. Freigabe und Sichtprüfung am Gerät offen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
