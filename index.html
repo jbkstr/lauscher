@@ -1855,6 +1855,15 @@
             <span class="account-row-title" data-i18n="space.importBtn">Profil laden</span>
             <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
           </button>
+          <!-- Nur auf lauscher.app sichtbar (js/device-sync.js) -->
+          <button id="deviceSyncRow" type="button" class="account-row account-row-action hidden" data-account-sheet-open="sync">
+            <span class="account-row-tile tile-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg></span>
+            <span class="account-row-text">
+              <span id="deviceSyncRowTitle" class="account-row-title" data-i18n="sync.title">Geräte abgleichen</span>
+              <span id="deviceSyncRowSub" class="account-row-sub"></span>
+            </span>
+            <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
           <button id="resetProfileBtn" type="button" class="account-row account-row-action is-danger">
             <span class="account-row-tile tile-danger" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg></span>
             <span id="resetProfileBtnLabel" class="account-row-title" data-i18n="space.resetBtn">Profil zurücksetzen</span>
@@ -4959,8 +4968,8 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
               </span>
               <div class="account-privacy-info-copy">
-                <strong class="account-privacy-info-title" data-i18n="space.privacyInfoLocalTitle">100 % lokal auf deinem Gerät</strong>
-                <p class="account-privacy-info-text" data-i18n="space.privacyInfoLocalBody">Kein Konto, kein eigener Server, kein Tracking – Lauscher speichert Profil, Übungsstand und Einstellungen lokal auf deinem Gerät (Geräte-Backups oder eigene Sicherungen ausgenommen). Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.</p>
+                <strong class="account-privacy-info-title" data-i18n="space.privacyInfoLocalTitle">Auf deinem Gerät</strong>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoLocalBody">Kein Konto, kein Tracking: Lauscher speichert Profil, Übungsstand und Einstellungen auf deinem Gerät (Geräte-Backups und eigene Sicherungen ausgenommen). Nur wenn du „Geräte abgleichen“ einschaltest, liegt dein Stand zusätzlich verschlüsselt auf einem Server. Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.</p>
               </div>
             </div>
             <div class="account-privacy-info-row">
@@ -4993,6 +5002,84 @@
           </div>
           <div class="account-sheet-actions">
             <button id="privacyInfoCloseBtn" type="button" class="btn-primary-action account-action-main" data-account-sheet-close="1" data-i18n="space.privacyInfoDoneBtn">Verstanden</button>
+          </div>
+        </div>
+
+        <!-- 8. Geräte abgleichen (js/device-sync.js) -->
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="sync">
+          <div id="deviceSyncOff" class="device-sync-view">
+            <p class="device-sync-intro" data-i18n="sync.intro">Übe am Handy weiter, wo du am Computer aufgehört hast, ganz ohne Konto. Dein Stand liegt dafür verschlüsselt auf einem Server. Lesen können ihn nur deine Geräte.</p>
+            <div class="account-card device-sync-card">
+              <p class="device-sync-label" data-i18n="sync.startLabel">Erstes Gerät</p>
+              <p class="device-sync-hint" data-i18n="sync.startHint">Starte auf dem Gerät, auf dem du bisher geübt hast. Danach bekommst du einen Code für die anderen.</p>
+              <button type="button" id="deviceSyncStartBtn" class="btn-primary-action" data-i18n="sync.startBtn">Abgleich starten</button>
+              <p id="deviceSyncOffStatus" class="device-sync-hint hidden" role="status"></p>
+            </div>
+            <form id="deviceSyncJoinForm" class="account-card device-sync-card" novalidate>
+              <label class="device-sync-label" for="deviceSyncCodeInput" data-i18n="sync.joinLabel">Weiteres Gerät: Code eingeben</label>
+              <textarea id="deviceSyncCodeInput" class="account-input device-sync-code-input" rows="2" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" aria-describedby="deviceSyncJoinHint deviceSyncJoinStatus"></textarea>
+              <p id="deviceSyncJoinStatus" class="shared-link-status hidden" role="alert"></p>
+              <p id="deviceSyncJoinHint" class="device-sync-hint" data-i18n="sync.joinHint">Dein Fortschritt auf diesem Gerät bleibt und kommt dazu. Name, Instrumente und Ziele kommen vom anderen Gerät.</p>
+              <div id="deviceSyncAppHint" class="shared-settings-app-hint hidden">
+                <p data-i18n="sync.appHint">Hast du Lauscher als App installiert? Dann kopiere den Code und füge ihn dort ein: Konto → „Geräte abgleichen“.</p>
+                <button type="button" id="deviceSyncHintCopyBtn" class="btn-tool" data-i18n="sync.copyCodeBtn">Code kopieren</button>
+              </div>
+              <button type="submit" id="deviceSyncJoinBtn" class="btn-secondary-action" data-i18n="sync.joinBtn">Gerät verbinden</button>
+            </form>
+            <div class="account-privacy-info-card">
+              <div class="account-privacy-info-row">
+                <span class="account-row-tile tile-peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg></span>
+                <div class="account-privacy-info-copy">
+                  <strong class="account-privacy-info-title" data-i18n="sync.whatTitle">Was die Geräte teilen</strong>
+                  <p class="account-privacy-info-text" data-i18n="sync.whatBody">Name, Instrumente, Ziele, Lernfortschritt, Prüfungen, Meilensteine, Mixe, gemerkte Übungen und eigene Themes. Die Übungsstatistik nur von Geräten, auf denen sie eingeschaltet ist. Farben, Klang und App-Einstellungen bleiben je Gerät.</p>
+                </div>
+              </div>
+              <div class="account-privacy-info-row">
+                <span class="account-row-tile tile-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+                <div class="account-privacy-info-copy">
+                  <strong class="account-privacy-info-title" data-i18n="sync.lockTitle">Nur für deine Geräte lesbar</strong>
+                  <p class="account-privacy-info-text" data-i18n="sync.lockBody">Lauscher verschlüsselt alles auf deinem Gerät, bevor es auf den Server bei Cloudflare kommt. Lesen können es nur Geräte mit deinem Code.</p>
+                </div>
+              </div>
+              <div class="account-privacy-info-row">
+                <span class="account-row-tile tile-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v4.8l3 1.7"/></svg></span>
+                <div class="account-privacy-info-copy">
+                  <strong class="account-privacy-info-title" data-i18n="sync.endTitle">Jederzeit beenden</strong>
+                  <p class="account-privacy-info-text" data-i18n="sync.endBody">Beim Beenden löschst du die Daten auf dem Server. Ohne Abgleich verschwinden sie nach 12 Monaten von selbst. Auf deinen Geräten bleibt alles erhalten.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="deviceSyncOn" class="device-sync-view hidden">
+            <div class="account-card device-sync-card">
+              <p id="deviceSyncStatus" class="device-sync-label" role="status"></p>
+              <p id="deviceSyncProblem" class="shared-link-status hidden" role="alert"></p>
+              <p class="device-sync-hint" data-i18n="sync.autoHint">Lauscher gleicht beim Öffnen und nach dem Üben von selbst ab.</p>
+              <button type="button" id="deviceSyncNowBtn" class="btn-secondary-action" data-i18n="sync.nowBtn">Jetzt abgleichen</button>
+            </div>
+            <div class="account-card device-sync-card">
+              <p class="device-sync-label" data-i18n="sync.addLabel">Weiteres Gerät verbinden</p>
+              <p class="device-sync-hint" data-i18n="sync.addHint">Öffne Lauscher auf dem anderen Gerät und tippe auf Konto → „Geräte abgleichen“. Gib dort den Code ein oder scanne den QR-Code mit der Kamera.</p>
+              <button type="button" id="deviceSyncShowCodeBtn" class="btn-primary-action" aria-expanded="false" aria-controls="deviceSyncCodeBox">Code zeigen</button>
+              <div id="deviceSyncCodeBox" class="device-sync-code-box hidden">
+                <p id="deviceSyncCode" class="device-sync-code" dir="ltr" tabindex="-1"></p>
+                <div class="homework-qr-frame"><div id="deviceSyncQr" class="homework-qr-wrap"></div></div>
+                <div class="device-sync-btn-row">
+                  <button type="button" id="deviceSyncCopyCodeBtn" class="btn-tool" data-i18n="sync.copyCodeBtn">Code kopieren</button>
+                  <button type="button" id="deviceSyncCopyLinkBtn" class="btn-tool" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+                </div>
+                <p class="device-sync-hint" data-i18n="sync.secretHint">Der Code ist wie ein Schlüssel: Wer ihn hat, kann deinen Stand lesen und ändern. Gib ihn nur auf deinen eigenen Geräten ein.</p>
+              </div>
+            </div>
+            <div class="account-card device-sync-card">
+              <button type="button" id="deviceSyncEndBtn" class="btn-tool" aria-expanded="false" aria-controls="deviceSyncEndBox" data-i18n="sync.endBtn">Abgleich beenden …</button>
+              <div id="deviceSyncEndBox" class="device-sync-code-box hidden">
+                <p class="device-sync-hint" data-i18n="sync.endHint">Dein Stand bleibt auf jedem Gerät erhalten. Hast du ein Gerät verloren, beende überall und starte danach mit einem neuen Code.</p>
+                <button type="button" id="deviceSyncEndHereBtn" class="btn-tool" data-i18n="sync.endHereBtn">Nur dieses Gerät trennen</button>
+                <button type="button" id="deviceSyncEndAllBtn" class="btn-tool account-btn-danger" data-i18n="sync.endAllBtn">Überall beenden und Daten auf dem Server löschen</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -5434,7 +5521,7 @@
                 <span class="about-help-step badge-peach" aria-hidden="true">5</span>
                 <h3 class="about-help-card-title" data-i18n="about.helpLocalTitle">Privat, offline &amp; Profil sichern</h3>
               </div>
-              <p class="about-help-text" data-i18n="about.helpLocalDesc">Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät und werden nicht an den Entwickler geschickt. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.</p>
+              <p class="about-help-text" data-i18n="about.helpLocalDesc">Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät. Im Konto kannst du sie als Datei sichern und auf einem anderen Gerät laden. Auf lauscher.app kannst du deine Geräte auf Wunsch auch verschlüsselt abgleichen, der Entwickler kann die Daten nicht lesen.</p>
             </article>
 
             <div class="about-help-note">
@@ -5698,6 +5785,8 @@
   <script src="js/web-move.js"></script>
   <script src="js/app-install.js"></script>
   <script src="js/explorer.js"></script>
+  <script src="js/sync-merge.js"></script>
+  <script src="js/device-sync.js"></script>
   <script src="js/settings-share.js"></script>
   <script src="js/knowledge-bridge.js"></script>
   <script src="js/why-sound.js"></script>

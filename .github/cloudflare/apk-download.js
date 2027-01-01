@@ -1,7 +1,7 @@
 // Lauscher • Liefert die Android-APK unter lauscher.app/android/<Dateiname>.apk aus.
-// Der einzige Server-Code von Lauscher: Cloudflare nimmt je Datei höchstens 25 MiB an, die APK ist größer. Sie liegt deshalb
+// Cloudflare nimmt je Datei höchstens 25 MiB an, die APK ist größer. Sie liegt deshalb
 // in Teilen neben der Website (scripts/android-release.py) und wird hier beim Herunterladen wieder zusammengesetzt.
-// Läuft nur für /android/*.apk und für Adressen, die es nicht gibt (wrangler.jsonc). Speichert und protokolliert nichts.
+// Einstieg: worker.js. Speichert und protokolliert nichts.
 const DOWNLOAD_PATH = /^\/android\/[^/]+\.apk$/;
 
 async function pipeParts(parts, env, base, writable) {

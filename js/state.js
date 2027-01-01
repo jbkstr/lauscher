@@ -1209,6 +1209,7 @@ function refreshLanguageDependentUI(lang) {
     renderWelcomeHomeworkStep();
   }
   refreshSharedSettingsUI();
+  renderDeviceSync();
   renderHomeQuickMixBar();
   state.updateQuickStartLabel();
   if (typeof renderKnowledgeHub === "function") renderKnowledgeHub();

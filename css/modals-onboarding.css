@@ -1370,10 +1370,11 @@
   color: var(--status-err-text);
 }
 
-/* Bestätigungsfenster „Profil laden“, „Über Lauscher“ & Eltern-PIN-Modal müssen auch über dem Willkommens-Assistenten (z-index 210) liegen */
+/* Bestätigungsfenster „Profil laden“, „Über Lauscher“, Eltern-PIN & „Geräte abgleichen“ müssen auch über dem Willkommens-Assistenten (z-index 210) liegen */
 #profileImportBackdrop,
 #aboutBackdrop,
-#explorerPinBackdrop {
+#explorerPinBackdrop,
+#accountSheetBackdrop[data-sheet="sync"] {
   z-index: 230;
 }
 

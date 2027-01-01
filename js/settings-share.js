@@ -622,6 +622,13 @@ function setPasteLinkStatus(statusEl, inputEl, text) {
 /** Liest das Feld und öffnet den Link. onHomework: abweichender Weg für Übungen (im Assistenten erst nach dem Einrichten). */
 function submitPastedLink(inputEl, statusEl, { onHomework = openHomeworkStartModal } = {}) {
   if (!inputEl) return false;
+  const syncCode = isDeviceSyncAvailable() ? readDeviceSyncCode(inputEl.value) : "";
+  if (syncCode) {
+    setPasteLinkStatus(statusEl, inputEl, "");
+    inputEl.value = "";
+    openDeviceSyncWithCode(syncCode);
+    return true;
+  }
   const payload = parseSharedLinkText(inputEl.value);
   if (!payload) {
     setPasteLinkStatus(statusEl, inputEl, inputEl.value.trim()

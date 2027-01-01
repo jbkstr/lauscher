@@ -1220,7 +1220,7 @@ function shouldAutoOpenProfileEdit(profile) {
 // Ein Fenster für alles, was früher in den Konto-Karten aufklappte: Profil bearbeiten, Meilenstein-Sammlung,
 // Prüfungsverlauf, neuer Mix und Farb-Editor. Die Inhalte bleiben dauerhaft im DOM (IDs unverändert),
 // sichtbar ist nur das Panel der geöffneten Art.
-const ACCOUNT_SHEET_KINDS = ["profile", "achievements", "day", "exams", "mix", "theme", "privacy"];
+const ACCOUNT_SHEET_KINDS = ["profile", "achievements", "day", "exams", "mix", "theme", "privacy", "sync"];
 // Titel des Blatts = bereits übersetzter Text aus dem Konto (keine eigenen Übersetzungen nötig)
 const ACCOUNT_SHEET_TITLE_SOURCES = {
   profile: "#spaceProfileEditBtn span",
@@ -1228,7 +1228,8 @@ const ACCOUNT_SHEET_TITLE_SOURCES = {
   exams: "#spaceExamHistoryHeading",
   mix: "#mixNewRowTitle",
   theme: "#spaceThemesHeading",
-  privacy: "#spaceBackupHeading"
+  privacy: "#spaceBackupHeading",
+  sync: "#deviceSyncRowTitle"
 };
 let _accountSheetKind = null;
 
@@ -1291,6 +1292,7 @@ function openAccountSheet(kind) {
     setModalVisibility("accountSheet");
     pushAppHistory("accountSheet");
   }
+  if (kind === "sync") renderDeviceSync();
   // Erst nach dem Einblenden zurückscrollen (ausgeblendet merkt sich der Browser die alte Position)
   const body = backdrop.querySelector(".account-sheet-body");
   if (body) body.scrollTop = 0;
@@ -1312,6 +1314,7 @@ function handleAccountSheetHidden() {
   if (!_accountSheetKind) return;
   const kind = _accountSheetKind;
   _accountSheetKind = null;
+  if (kind === "sync") resetDeviceSyncPanel();
   if (state.customThemeEditor?.open && typeof closeCustomThemeEditor === "function") {
     closeCustomThemeEditor(true);
   }
@@ -1820,6 +1823,8 @@ function resetUserProfile() {
   clearAppInstallChoice();
   const hadStatsOn = isPracticeStatsEnabled();
   storePracticeStatsChoice(false);
+  // Sonst käme der alte Stand mit dem nächsten Abgleich zurück
+  const wasSynced = leaveDeviceSync();
   saveUserProfile(state.profile, { forceOverwrite: true });
   if (state.customThemeEditor) state.customThemeEditor.open = false;
   if (CUSTOM_THEME_SLOT_IDS.includes(state.settings.theme)) {
@@ -1844,9 +1849,12 @@ function resetUserProfile() {
   disarmProfileResetConfirm();
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
-  setSpaceBackupStatus(hadStatsOn
-    ? tr("Lokales Profil auf Standardwerte zurückgesetzt. Die Übungsstatistik ist jetzt ausgeschaltet.", "Local profile reset to defaults. Practice statistics are now turned off.")
-    : tr("Lokales Profil auf Standardwerte zurückgesetzt.", "Local profile reset to defaults."));
+  setSpaceBackupStatus([
+    hadStatsOn
+      ? tr("Lokales Profil auf Standardwerte zurückgesetzt. Die Übungsstatistik ist jetzt ausgeschaltet.", "Local profile reset to defaults. Practice statistics are now turned off.")
+      : tr("Lokales Profil auf Standardwerte zurückgesetzt.", "Local profile reset to defaults."),
+    wasSynced ? tr("Dieses Gerät ist jetzt vom Abgleich getrennt.", "This device is now disconnected from sync.") : ""
+  ].filter(Boolean).join(" "));
 }
 
 // App-Reset: zweistufig. Der eigentliche Lösch-Knopf liegt unterhalb (andere Stelle)
@@ -2020,6 +2028,7 @@ function performFullAppReset() {
   clearLessonCard();
   clearAppInstallChoice();
   forgetPracticeStatsChoice();
+  leaveDeviceSync();
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();
   }

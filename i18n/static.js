@@ -7917,50 +7917,12 @@ registerColocatedStatic({
     hu: "Tudnivalók: helyi és privát"
   },
   "space.privacyInfoLocalTitle": {
-    de: "100 % lokal auf deinem Gerät",
-    en: "100% local on your device",
-    fr: "100 % local sur ton appareil",
-    es: "100 % local en tu dispositivo",
-    it: "100 % locale sul tuo dispositivo",
-    pl: "W 100 % lokalnie na Twoim urządzeniu",
-    cs: "100 % lokálně ve tvém zařízení",
-    uk: "100 % локально на твоєму пристрої",
-    ur: "آپ کی ڈیوائس پر 100% مقامی",
-    tr: "Cihazında %100 yerel",
-    ar: "محلي بنسبة 100% على جهازك",
-    nl: "100 % lokaal op je apparaat",
-    sv: "100\u00a0% lokalt på din enhet",
-    da: "100 % lokalt på din enhed",
-    no: "100 % lokalt på enheten din",
-    el: "100\u00a0% τοπικά στη συσκευή σου",
-    fi: "100\u00a0% paikallisesti laitteellasi",
-    pt: "100% local no seu aparelho",
-    ja: "データはすべて端末の中に",
-    ko: "100% 이 기기에만 저장",
-    hu: "100%-ban helyben, az eszközödön"
+    de: "Auf deinem Gerät",
+    en: "On your device"
   },
   "space.privacyInfoLocalBody": {
-    de: "Kein Konto, kein eigener Server, kein Tracking – Lauscher speichert Profil, Übungsstand und Einstellungen lokal auf deinem Gerät (Geräte-Backups oder eigene Sicherungen ausgenommen). Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.",
-    en: "No account, no own server, no tracking — Lauscher stores your profile, practice progress and settings locally on your device (excluding device backups or backups you share). Microphone input is only analyzed live and never saved as audio.",
-    fr: "Aucun compte, aucun serveur propre, aucun pistage : Lauscher enregistre ton profil, ta progression et tes réglages localement sur ton appareil (hors sauvegardes de l’appareil ou fichiers que tu partages). Le micro est analysé en direct et n’est jamais enregistré en audio.",
-    es: "Sin cuenta, sin servidor propio y sin rastreo: Lauscher guarda tu perfil, tu progreso y tus ajustes localmente en tu dispositivo (salvo copias del dispositivo o copias que compartas). El micrófono se analiza en directo y nunca se guarda como audio.",
-    it: "Nessun account, nessun server proprio, nessun tracciamento: Lauscher salva profilo, progressi e impostazioni localmente sul tuo dispositivo (esclusi eventuali backup del dispositivo o copie condivise). Il microfono viene analizzato solo dal vivo e mai salvato come audio.",
-    pl: "Bez konta, własnego serwera i śledzenia — Lauscher zapisuje Twój profil, postępy i ustawienia lokalnie na tym urządzeniu (z wyjątkiem kopii zapasowych urządzenia lub udostępnionych przez Ciebie kopii). Dźwięk z mikrofonu jest analizowany na żywo i nigdy nie jest zapisywany jako nagranie.",
-    cs: "Žádný účet, žádný vlastní server, žádné sledování – Lauscher ukládá profil, postup i nastavení jen ve tvém zařízení (kromě záloh zařízení nebo vlastních záloh). Vstup z mikrofonu se vyhodnocuje jen živě a jako zvuk se neukládá.",
-    uk: "Без облікового запису, власного сервера й стеження — Lauscher зберігає твій профіль, прогрес і налаштування локально на пристрої (окрім резервних копій пристрою чи файлів, якими ти ділишся). Мікрофон аналізується лише наживо й ніколи не зберігається як аудіо.",
-    ur: "کوئی اکاؤنٹ نہیں، کوئی ذاتی سرور نہیں، کوئی ٹریکنگ نہیں — Lauscher آپ کا پروفائل، مشق کی پیش رفت اور ترتیبات مقامی طور پر آپ کی ڈیوائس پر محفوظ کرتا ہے (ڈیوائس بیک اپ یا شیئر کی گئی کاپیوں کے علاوہ)۔ مائیکروفون کی آواز صرف لائیو پرکھی جاتی ہے اور کبھی آڈیو کے طور پر محفوظ نہیں کی جاتی۔",
-    tr: "Hesap yok, kendi sunucumuz yok, takip yok — Lauscher profilini, alıştırma ilerlemeni ve ayarlarını cihazında yerel olarak saklar (cihaz yedekleri veya paylaştığın yedekler hariç). Mikrofon girişi yalnızca canlı olarak analiz edilir ve asla ses olarak kaydedilmez.",
-    ar: "بلا حساب وبلا خادم خاص وبلا تتبّع — يحفظ Lauscher ملفك الشخصي وتقدمك وإعداداتك محليًا على جهازك (باستثناء النسخ الاحتياطية للجهاز أو النسخ التي تشاركها). يُحلَّل صوت الميكروفون مباشرةً ولا يُحفظ أبدًا كملف صوتي.",
-    nl: "Geen account, geen eigen server, geen tracking — Lauscher slaat je profiel, oefenvoortgang en instellingen lokaal op je apparaat op (apparaatback-ups of eigen back-ups uitgezonderd). Microfooninvoer wordt alleen live geanalyseerd en nooit als audio opgeslagen.",
-    sv: "Inget konto, ingen egen server, ingen spårning. Lauscher sparar din profil, dina framsteg och dina inställningar lokalt på enheten (undantaget enhetens säkerhetskopior eller kopior du själv delar). Mikrofonen analyseras bara direkt och sparas aldrig som ljud.",
-    da: "Ingen konto, ingen egen server, ingen sporing – Lauscher gemmer profil, øvestatus og indstillinger lokalt på din enhed (bortset fra enhedens sikkerhedskopier eller egne eksporter). Mikrofoninput analyseres kun direkte og gemmes aldrig som lyd.",
-    no: "Ingen konto, ingen egen server, ingen sporing – Lauscher lagrer profil, øvingsstatus og innstillinger lokalt på enheten din (bortsett fra enhetens sikkerhetskopier eller egne eksporter). Mikrofoninndata analyseres bare direkte og lagres aldri som lyd.",
-    el: "Χωρίς λογαριασμό, χωρίς δικό μας διακομιστή, χωρίς παρακολούθηση. Ο Lauscher αποθηκεύει το προφίλ, την πρόοδο και τις ρυθμίσεις σου τοπικά στη συσκευή (εξαιρούνται αντίγραφα της συσκευής ή όσα μοιράζεσαι εσύ). Το μικρόφωνο αναλύεται μόνο ζωντανά και ποτέ δεν αποθηκεύεται ως ήχος.",
-    fi: "Ei tiliä, ei omaa palvelinta, ei seurantaa – Lauscher tallentaa profiilisi, edistymisesi ja asetuksesi vain omalle laitteellesi (lukuun ottamatta laitteen varmuuskopioita ja itse jakamiasi varmuuskopioita). Mikrofonin signaali analysoidaan vain reaaliajassa, eikä sitä koskaan tallenneta äänenä.",
-    pt: "Sem conta, sem servidor próprio, sem rastreamento: o Lauscher guarda perfil, progresso e ajustes localmente no seu aparelho (com exceção de backups do aparelho ou de backups que você compartilhar). O som do microfone só é analisado ao vivo e nunca é gravado.",
-    ja: "アカウント、独自サーバー、トラッキングはありません。プロフィール、練習の記録、設定は端末の中だけに保存されます（端末のバックアップや、自分で共有したバックアップは除きます）。マイクの音はその場で解析するだけで、録音として保存することはありません。",
-    ko: "계정도, 자체 서버도, 추적도 없어요. Lauscher는 프로필, 연습 진도, 설정을 이 기기에만 저장해요(기기 백업이나 직접 만든 백업은 제외). 마이크 입력은 실시간으로 분석만 하고 소리로 저장하지 않아요.",
-    hu: "Nincs fiók, nincs saját szerver, nincs követés – a Lauscher a profilodat, a haladásodat és a beállításaidat helyben, az eszközödön tárolja (az eszköz biztonsági mentései és a saját mentéseid kivételével). A mikrofon jelét csak élőben értékeli ki, hangként nem menti el."
+    de: "Kein Konto, kein Tracking: Lauscher speichert Profil, Übungsstand und Einstellungen auf deinem Gerät (Geräte-Backups und eigene Sicherungen ausgenommen). Nur wenn du „Geräte abgleichen“ einschaltest, liegt dein Stand zusätzlich verschlüsselt auf einem Server. Mikrofon-Eingaben werden nur live ausgewertet und nicht als Ton gespeichert.",
+    en: "No account, no tracking: Lauscher stores your profile, progress and settings on your device (except for device backups and your own backups). Only if you turn on “Sync devices” is your progress also stored encrypted on a server. Microphone input is only analyzed live and is not saved as audio."
   },
   "space.privacyInfoBackupTitle": {
     de: "Was „Profil sichern“ enthält",
@@ -8237,6 +8199,106 @@ registerColocatedStatic({
     ja: "共有…",
     ko: "공유 …",
     hu: "Megosztás …"
+  },
+  "sync.title": {
+    de: "Geräte abgleichen",
+    en: "Sync devices"
+  },
+  "sync.intro": {
+    de: "Übe am Handy weiter, wo du am Computer aufgehört hast, ganz ohne Konto. Dein Stand liegt dafür verschlüsselt auf einem Server. Lesen können ihn nur deine Geräte.",
+    en: "Carry on practicing on your phone where you left off on your computer, without an account. Your progress is stored encrypted on a server for this. Only your devices can read it."
+  },
+  "sync.startLabel": {
+    de: "Erstes Gerät",
+    en: "First device"
+  },
+  "sync.startHint": {
+    de: "Starte auf dem Gerät, auf dem du bisher geübt hast. Danach bekommst du einen Code für die anderen.",
+    en: "Start on the device you have been practicing on. You then get a code for the others."
+  },
+  "sync.startBtn": {
+    de: "Abgleich starten",
+    en: "Start syncing"
+  },
+  "sync.joinLabel": {
+    de: "Weiteres Gerät: Code eingeben",
+    en: "Another device: enter the code"
+  },
+  "sync.joinHint": {
+    de: "Dein Fortschritt auf diesem Gerät bleibt und kommt dazu. Name, Instrumente und Ziele kommen vom anderen Gerät.",
+    en: "Your progress on this device stays and is added. Name, instruments and goals come from the other device."
+  },
+  "sync.appHint": {
+    de: "Hast du Lauscher als App installiert? Dann kopiere den Code und füge ihn dort ein: Konto → „Geräte abgleichen“.",
+    en: "Have you installed Lauscher as an app? Then copy the code and paste it there: Account → “Sync devices”."
+  },
+  "sync.copyCodeBtn": {
+    de: "Code kopieren",
+    en: "Copy code"
+  },
+  "sync.joinBtn": {
+    de: "Gerät verbinden",
+    en: "Connect device"
+  },
+  "sync.whatTitle": {
+    de: "Was die Geräte teilen",
+    en: "What your devices share"
+  },
+  "sync.whatBody": {
+    de: "Name, Instrumente, Ziele, Lernfortschritt, Prüfungen, Meilensteine, Mixe, gemerkte Übungen und eigene Themes. Die Übungsstatistik nur von Geräten, auf denen sie eingeschaltet ist. Farben, Klang und App-Einstellungen bleiben je Gerät.",
+    en: "Name, instruments, goals, learning progress, exams, milestones, mixes, saved exercises and custom themes. Practice statistics only from devices where they are turned on. Colors, sound and app settings stay separate on each device."
+  },
+  "sync.lockTitle": {
+    de: "Nur für deine Geräte lesbar",
+    en: "Only your devices can read it"
+  },
+  "sync.lockBody": {
+    de: "Lauscher verschlüsselt alles auf deinem Gerät, bevor es auf den Server bei Cloudflare kommt. Lesen können es nur Geräte mit deinem Code.",
+    en: "Lauscher encrypts everything on your device before it reaches the server at Cloudflare. Only devices with your code can read it."
+  },
+  "sync.endTitle": {
+    de: "Jederzeit beenden",
+    en: "Stop at any time"
+  },
+  "sync.endBody": {
+    de: "Beim Beenden löschst du die Daten auf dem Server. Ohne Abgleich verschwinden sie nach 12 Monaten von selbst. Auf deinen Geräten bleibt alles erhalten.",
+    en: "When you end sync, you delete the data on the server. If nothing is synced, it disappears by itself after 12 months. Everything stays on your devices."
+  },
+  "sync.autoHint": {
+    de: "Lauscher gleicht beim Öffnen und nach dem Üben von selbst ab.",
+    en: "Lauscher syncs by itself when you open it and after you practice."
+  },
+  "sync.nowBtn": {
+    de: "Jetzt abgleichen",
+    en: "Sync now"
+  },
+  "sync.addLabel": {
+    de: "Weiteres Gerät verbinden",
+    en: "Connect another device"
+  },
+  "sync.addHint": {
+    de: "Öffne Lauscher auf dem anderen Gerät und tippe auf Konto → „Geräte abgleichen“. Gib dort den Code ein oder scanne den QR-Code mit der Kamera.",
+    en: "Open Lauscher on the other device and tap Account → “Sync devices”. Enter the code there, or scan the QR code with the camera."
+  },
+  "sync.secretHint": {
+    de: "Der Code ist wie ein Schlüssel: Wer ihn hat, kann deinen Stand lesen und ändern. Gib ihn nur auf deinen eigenen Geräten ein.",
+    en: "The code works like a key: anyone who has it can read and change your progress. Only enter it on your own devices."
+  },
+  "sync.endBtn": {
+    de: "Abgleich beenden …",
+    en: "End sync …"
+  },
+  "sync.endHint": {
+    de: "Dein Stand bleibt auf jedem Gerät erhalten. Hast du ein Gerät verloren, beende überall und starte danach mit einem neuen Code.",
+    en: "Your progress stays on every device. If you have lost a device, end sync everywhere and then start again with a new code."
+  },
+  "sync.endHereBtn": {
+    de: "Nur dieses Gerät trennen",
+    en: "Disconnect this device only"
+  },
+  "sync.endAllBtn": {
+    de: "Überall beenden und Daten auf dem Server löschen",
+    en: "End everywhere and delete the data on the server"
   },
   "space.importBtn": {
     de: "Profil laden",
@@ -15139,27 +15201,8 @@ registerColocatedStatic({
     hu: "Privát, offline és profilmentés"
   },
   "about.helpLocalDesc": {
-    de: "Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät und werden nicht an den Entwickler geschickt. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.",
-    en: "Lauscher needs no sign-in and also works offline once it has loaded. Your profile and results are stored on your device and are not sent to the developer. In My Account you can export your profile as a file anytime and load it on another device.",
-    fr: "Lauscher ne demande aucune inscription et fonctionne aussi hors ligne après le premier chargement. Ton profil et tes résultats se trouvent sur ton appareil et ne sont pas envoyés au développeur. Dans Mon compte, tu peux exporter ton profil en fichier à tout moment et le recharger sur un autre appareil.",
-    es: "Lauscher no necesita registro y, tras la primera carga, también funciona sin conexión. Tu perfil y tus resultados se guardan en tu dispositivo y no se envían al desarrollador. En Mi cuenta puedes exportar tu perfil como archivo cuando quieras y cargarlo en otro dispositivo.",
-    it: "Lauscher non richiede registrazione e, dopo il primo caricamento, funziona anche offline. Il tuo profilo e i tuoi risultati si trovano sul tuo dispositivo e non vengono inviati allo sviluppatore. In Il mio account puoi esportare il profilo in un file quando vuoi e ricaricarlo su un altro dispositivo.",
-    pl: "Lauscher nie wymaga logowania i po pierwszym wczytaniu działa także offline. Twój profil i wyniki są zapisane na Twoim urządzeniu i nie są wysyłane do twórcy aplikacji. W zakładce Mój profil możesz w każdej chwili zapisać profil do pliku i wczytać go na innym urządzeniu.",
-    cs: "Lauscher nepotřebuje přihlášení a po prvním načtení funguje i offline. Tvůj profil a výsledky jsou uložené ve tvém zařízení a neposílají se vývojáři. V profilu si můžeš kdykoli uložit zálohu do souboru a načíst ji na jiném zařízení.",
-    uk: "Lauscher не потребує реєстрації та після першого завантаження працює й офлайн. Твій профіль і результати зберігаються на твоєму пристрої й не надсилаються розробнику. У «Мій профіль» можна будь-коли зберегти профіль у файл і завантажити на іншому пристрої.",
-    ur: "Lauscher کو سائن اِن کی ضرورت نہیں اور پہلی بار لوڈ ہونے کے بعد یہ آف لائن بھی چلتا ہے۔ آپ کا پروفائل اور نتائج آپ کے آلے پر محفوظ رہتے ہیں اور ڈیولپر کو نہیں بھیجے جاتے۔ میرا اکاؤنٹ میں آپ کسی بھی وقت اپنا پروفائل فائل کے طور پر محفوظ کر کے دوسرے آلے پر لوڈ کر سکتے ہیں۔",
-    tr: "Lauscher için oturum açman gerekmez; ilk yüklemeden sonra çevrimdışı da çalışır. Profilin ve sonuçların cihazında saklanır ve geliştiriciye gönderilmez. Hesabım bölümünden profilini istediğin zaman dosya olarak yedekleyip başka bir cihaza aktarabilirsin.",
-    ar: "لا يحتاج Lauscher إلى تسجيل دخول، ويعمل أيضًا دون اتصال بعد التحميل الأول. ملفك الشخصي ونتائجك محفوظة على جهازك ولا تُرسَل إلى المطوّر. من «حسابي» يمكنك حفظ ملفك كملف في أي وقت واستعادته على جهاز آخر.",
-    nl: "Lauscher vereist geen aanmelding en werkt na de eerste keer laden ook offline. Je profiel en resultaten blijven op jouw apparaat staan en worden niet naar de ontwikkelaar gestuurd. In Mijn account kun je je profiel op elk moment als bestand opslaan en op een ander apparaat weer laden.",
-    sv: "Lauscher kräver ingen inloggning och fungerar även offline när appen väl har laddats. Din profil och dina resultat sparas på din enhet och skickas inte till utvecklaren. Under Mitt konto kan du när som helst exportera din profil som en fil och läsa in den på en annan enhet.",
-    da: "Du kan bruge Lauscher uden login og uden internet, når appen er indlæst første gang. Din profil og dine resultater gemmes på din enhed og sendes ikke til udvikleren. Under Min konto kan du eksportere profilen som en fil og indlæse den på en anden enhed.",
-    no: "Lauscher trenger ingen innlogging og fungerer også uten nett etter første innlasting. Profilen og resultatene dine ligger lokalt på enheten din og sendes ikke til utvikleren. Under Min konto kan du når som helst eksportere profilen din som en fil og laste den inn på en annen enhet.",
-    el: "Ο Lauscher δεν χρειάζεται σύνδεση με λογαριασμό και, αφού φορτώσει, λειτουργεί και εκτός σύνδεσης. Το προφίλ και τα αποτελέσματά σου αποθηκεύονται στη συσκευή σου και δεν στέλνονται στον δημιουργό. Στον λογαριασμό σου μπορείς ανά πάσα στιγμή να αποθηκεύσεις το προφίλ ως αρχείο και να το φορτώσεις σε άλλη συσκευή.",
-    fi: "Lauscher ei vaadi kirjautumista ja toimii kerran ladattuna myös ilman verkkoyhteyttä. Profiilisi ja tuloksesi tallennetaan laitteellesi, eikä niitä lähetetä kehittäjälle. Oma profiili -osiossa voit milloin tahansa viedä profiilisi tiedostoon ja ladata sen toisella laitteella.",
-    pt: "O Lauscher não exige cadastro e, depois de carregado, também funciona offline. Seu perfil e seus resultados ficam no seu aparelho e não são enviados ao desenvolvedor. Em Minha conta, você pode salvar seu perfil como arquivo a qualquer momento e carregá-lo em outro aparelho.",
-    ja: "Lauscherはログイン不要で、一度読み込めばオフラインでも使えます。プロフィールと結果は端末に保存され、開発者に送られることはありません。マイページから、いつでもプロフィールをファイルに書き出し、別の端末で読み込めます。",
-    ko: "Lauscher는 가입이 필요 없고, 처음 한 번 불러온 뒤에는 오프라인에서도 작동해요. 프로필과 결과는 이 기기에 저장되고 개발자에게 전송되지 않아요. 마이페이지에서 언제든 프로필을 파일로 백업하고 다른 기기에서 불러올 수 있어요.",
-    hu: "A Lauscherhez nem kell bejelentkezni, és az első betöltés után offline is működik. A profilod és az eredményeid az eszközödön vannak, a fejlesztőhöz nem jutnak el. A profilodban bármikor fájlba mentheted az adataidat, és egy másik eszközön újra betöltheted őket."
+    de: "Lauscher braucht keine Anmeldung und funktioniert nach dem ersten Laden auch offline. Dein Profil und deine Ergebnisse liegen auf deinem Gerät. Im Konto kannst du sie als Datei sichern und auf einem anderen Gerät laden. Auf lauscher.app kannst du deine Geräte auf Wunsch auch verschlüsselt abgleichen, der Entwickler kann die Daten nicht lesen.",
+    en: "Lauscher needs no sign-in and also works offline once it has loaded. Your profile and results are stored on your device. In My Account you can save them as a file and load them on another device. On lauscher.app you can also choose to sync your devices with encryption. The developer cannot read the data."
   },
   "about.helpTipTitle": {
     de: "Tipp für den Alltag",

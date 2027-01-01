@@ -259,6 +259,11 @@ const SUITES = {
     title: "Zwei Profile zusammenführen: nichts verloren, nichts doppelt gezählt",
     files: ["js/profile-merge.js", "js/profile-backup.js", "js/profile-schema.js", "js/achievements.js", "js/practice-stats.js", "js/practice-mix.js"]
   },
+  "device-sync": {
+    title: "Abgleich zwischen Geräten: Zusammenführen, Löschen, Verschlüsselung & Ablage auf dem Server",
+    files: ["js/device-sync.js", "js/sync-merge.js", "js/profile-merge.js", "js/profile-backup.js", "js/profile-schema.js", "js/practice-stats.js",
+      ".github/cloudflare/device-sync.js", ".github/cloudflare/worker.js"]
+  },
   "practice-stats": {
     title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
     files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/profile-backup.js", "js/themes-mascot.js",

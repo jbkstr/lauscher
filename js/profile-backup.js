@@ -545,6 +545,7 @@ function prepareProfileImport(rawText) {
  * werden alle vorherigen Schlüssel und der In-Memory-Zustand vollständig wiederhergestellt.
  * prepared.merge: mit dem Profil dieses Geräts zusammenführen (js/profile-merge.js) statt es zu ersetzen.
  * Darstellung, Sprache und Erinnerungen bleiben dann, wie sie sind.
+ * prepared.ready: profile ist schon das fertige Ergebnis (js/device-sync.js).
  */
 function commitProfileImport(prepared) {
   if (!prepared?.ok || !prepared.profile) return { ok: false, error: "invalid" };
@@ -602,8 +603,10 @@ function commitProfileImport(prepared) {
   const reminders = prepared.merge ? null : prepared.reminders;
   // Die Übungsstatistik einer Sicherung kommt nur mit, wenn sie hier eingeschaltet ist oder ausdrücklich gewählt wurde.
   // An der Entscheidung dieses Geräts ändert ein Import nie etwas
-  if (!isPracticeStatsEnabled() && !prepared.includeStats) stripPracticeStats(next);
-  if (prepared.merge) {
+  if (!isPracticeStatsEnabled() && !prepared.includeStats && !prepared.ready) stripPracticeStats(next);
+  if (prepared.ready) {
+    // Abgleich zwischen Geräten: mergeSharedState hat das eigene Profil schon eingerechnet
+  } else if (prepared.merge) {
     // Auch die gerade eingestellten Stufen dieses Geräts bleiben
     const own = prevProfile?.hasPracticed && !state.exam?.active
       ? { ...prevProfile, practice: snapshotPracticeSettings() }
@@ -735,6 +738,8 @@ function reportProfileImportError(code) {
 function finishProfileImport(prepared) {
   const result = commitProfileImport(prepared);
   if (result.ok) {
+    // „Ersetzen“ heißt: Nur die Sicherung zählt. Der Abgleich würde den alten Stand gleich wieder dazumischen
+    const wasSynced = !prepared.merge && leaveDeviceSync();
     if (prepared.fromRescueCopy) {
       clearProfileRescueCopy();
       renderProfileRescueHint();
@@ -746,6 +751,8 @@ function finishProfileImport(prepared) {
         "Zusammengeführt. Einige Mixe, Übungen oder eigene Themes hatten keinen Platz mehr.",
         "Merged. There was no room left for some mixes, exercises or custom themes."
       ), "success", 7000);
+    } else if (wasSynced) {
+      showAppToast(tr("Profil geladen. Dieses Gerät ist jetzt vom Abgleich getrennt.", "Profile loaded. This device is now disconnected from sync."), "success", 6000);
     } else {
       showAppToast(`✓ ${prepared.merge ? tr("Profile zusammengeführt", "Profiles merged") : tr("Profil geladen", "Profile loaded")}`, "success");
     }

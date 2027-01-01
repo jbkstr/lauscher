@@ -738,7 +738,8 @@
     "lauschebaer_tap_latency_v1": true,
     "lauschebaer_visual_prefs_v1": true,
     "lauscher_pwa_reload_at_v1": true,
-    "lauscher_pwa_updated_v1": true
+    "lauscher_pwa_updated_v1": true,
+    "lauschebaer_device_sync_v1": true
   },
   "modes": {
     "cadence": ["cadence","difficulty",null],

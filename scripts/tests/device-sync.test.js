@@ -1,0 +1,404 @@
+/**
+ * Abgleich zwischen Geräten (js/device-sync.js, js/sync-merge.js) gegen den echten Server-Code aus .github/cloudflare.
+ * Jedes „Gerät“ hat einen eigenen Speicher, dazwischen liegt nur, was die Ablage bekommt: verschlüsselte Blöcke.
+ */
+"use strict";
+
+const path = require("path");
+const { pathToFileURL } = require("url");
+
+module.exports = (t) => {
+  const { assert, sb, getLex, ROOT } = t;
+  const plain = value => JSON.parse(JSON.stringify(value));
+  const DAY = "2026-03-17";
+  const SYNC_KEY = getLex("DEVICE_SYNC_STORAGE_KEY");
+
+  /** Nach jedem Test setzt die Isolation die Sandbox zurück */
+  const stub = (name, value) => { sb[name] = value; };
+
+  t.suite("device-sync");
+
+  /** Ablage wie auf lauscher.app: je Kanal ein SyncChannel mit eigenem Speicher */
+  async function createServer() {
+    const { default: worker, SyncChannel } = await import(pathToFileURL(path.join(ROOT, ".github/cloudflare/worker.js")).href);
+    const channels = new Map();
+    const createStorage = () => {
+      const data = new Map();
+      let alarm = null;
+      return {
+        data,
+        get: async key => data.get(key),
+        put: async entries => { Object.entries(entries).forEach(([k, v]) => data.set(k, v)); },
+        deleteAll: async () => data.clear(),
+        getAlarm: async () => alarm,
+        setAlarm: async ts => { alarm = ts; },
+        deleteAlarm: async () => { alarm = null; }
+      };
+    };
+    const namespace = {
+      idFromName: name => name,
+      get(name) {
+        if (!channels.has(name)) channels.set(name, createStorage());
+        const channel = new SyncChannel({ storage: channels.get(name) });
+        return { fetch: request => channel.fetch(request), alarm: () => channel.alarm() };
+      }
+    };
+    const places = [];
+    const env = { SYNC_CHANNELS: { jurisdiction: place => { places.push(place); return namespace; } }, ASSETS: { fetch: async () => new Response("Seite", { status: 404 }) } };
+    const server = {
+      online: true,
+      requests: [],
+      channels,
+      places,
+      namespace,
+      /** Läuft vor dem nächsten PUT, um ein anderes Gerät dazwischen zu schieben */
+      beforePut: null,
+      async fetch(url, options = {}) {
+        if (!server.online) throw new TypeError("offline");
+        const method = options.method || "GET";
+        if (method === "PUT" && server.beforePut) {
+          const hook = server.beforePut;
+          server.beforePut = null;
+          await hook();
+        }
+        server.requests.push(`${method} ${url}`);
+        const headers = { ...options.headers, ...(options.body ? { "Content-Length": String(options.body.length) } : {}) };
+        return worker.fetch(new Request(new URL(url, "https://lauscher.app"), { method, headers, body: options.body ? Uint8Array.from(options.body) : undefined }), env, {});
+      }
+    };
+    return server;
+  }
+
+  /** use(name) macht ein Gerät aktiv, sync(name) gleicht es ab */
+  async function createDevices(ctx, names) {
+    const server = await createServer();
+    const state = ctx.resetAppState();
+    const globals = { crypto: globalThis.crypto, CompressionStream, DecompressionStream, Blob, Response, TextDecoder, AbortController,
+      Uint8Array, fetch: (...args) => server.fetch(...args), isDeviceSyncAvailable: () => true };
+    for (const [key, value] of Object.entries(globals)) stub(key, value);
+    const keys = [getLex("PERSONAL_PROFILE_STORAGE_KEY"), SYNC_KEY, getLex("PRACTICE_STATS_STORAGE_KEY")];
+    const stored = Object.fromEntries(names.map(n => [n, [null, null, "on"]]));
+    let active = null;
+    const save = () => {
+      if (active) stored[active] = keys.map(key => sb.localStorage.getItem(key));
+    };
+    const d = {
+      state,
+      server,
+      use(name) {
+        save();
+        active = name;
+        sb.notePersistedProfileRaw(null);
+        keys.forEach((key, i) => stored[name][i] === null ? sb.localStorage.removeItem(key) : sb.localStorage.setItem(key, stored[name][i]));
+        state.profile = sb.loadUserProfile();
+        return state.profile;
+      },
+      change(name, fn) {
+        const profile = d.use(name);
+        fn(profile);
+        assert.ok(sb.saveUserProfile(state.profile));
+      },
+      practise(name, tasks) {
+        d.change(name, profile => {
+          const s = profile.achievements.stats;
+          const ts = Date.parse(`${DAY}T12:00:00`);
+          sb.addPracticeDayCount(s, tasks, ts);
+          sb.addPracticeDaySeconds(s, tasks * 10, ts);
+          sb.addPracticeDay(s, ts);
+          s.solvedCount += tasks;
+        });
+      },
+      count: name => d.use(name).achievements.stats.practiceDayCounts[DAY] || 0,
+      async start(name) {
+        d.use(name);
+        const done = await sb.runDeviceSync({ manual: true, create: true, sync: { code: sb.createDeviceSyncCode(), revision: 0, statsEpoch: 0, base: null } });
+        assert.equal(done.result, "ok");
+        d.code = sb.readDeviceSyncState().code;
+      },
+      async join(name, code = d.code) {
+        d.use(name);
+        return sb.runDeviceSync({ manual: true, sync: { code, revision: 0, statsEpoch: 0, base: null } });
+      },
+      async sync(name, expected = "ok") {
+        d.use(name);
+        const done = await sb.runDeviceSync();
+        assert.equal(done.result, expected, name);
+      },
+      puts: () => server.requests.filter(r => r.startsWith("PUT")).length
+    };
+    return d;
+  }
+
+  const addMix = (id, title) => profile => profile.mixes.push(sb.sanitizeMixEntry({ id, title, updatedAt: 1000, steps: [{ mode: "solfege", level: 1, limitType: "tasks", limitValue: 5 }] }));
+  const mixTitles = profile => plain(profile.mixes).map(m => m.title).filter(title => !["Morgen-Warmup", "Intervall-Fokus", "Timing & Blindflug"].includes(title)).sort();
+
+  t.test("Code: Eingabe, Link und ganze Nachricht, verwechselte Zeichen, Müll", { tier: "fast" }, () => {
+    stub("crypto", globalThis.crypto);
+    const code = sb.createDeviceSyncCode();
+    assert.match(code, /^[0-9A-HJKMNP-TV-Z]{24}$/);
+    assert.notEqual(code, sb.createDeviceSyncCode());
+    const shown = sb.formatDeviceSyncCode(code);
+    assert.match(shown, /^(?:[0-9A-Z]{4}-){5}[0-9A-Z]{4}$/);
+    for (const text of [code, shown, shown.toLowerCase(), ` ${code.replace(/(.{4})/g, "$1 ")}`, `Hier: ${sb.getDeviceSyncLink(code)} bis gleich`]) {
+      assert.equal(sb.readDeviceSyncCode(text), code, text);
+    }
+    assert.equal(sb.readDeviceSyncCode("OIL0-0000-0000-0000-0000-0000"), "011000000000000000000000");
+    for (const text of ["", "abc", `${code}X`, "U".repeat(24), "https://lauscher.app/#set=c=e1", null]) assert.equal(sb.readDeviceSyncCode(text), "", String(text));
+    assert.ok(sb.renderQrCodeSvg(sb.getDeviceSyncLink(code)).startsWith("<svg"));
+  });
+
+  t.test("Zwei Geräte: alles kommt an, nichts doppelt, und ohne Änderung wird nichts geschrieben", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    d.practise("handy", 10);
+    d.change("handy", profile => { profile.name = "Alex"; profile.instruments = ["Gitarre"]; profile.levelStats["solfege:1"] = [20, 1023, 20500, 2, 1, 0, 20530, 0]; addMix("mix_a", "Vom Handy")(profile); });
+    d.practise("tablet", 15);
+    d.change("tablet", addMix("mix_b", "Vom Tablet"));
+    await d.start("handy");
+    assert.equal((await d.join("tablet")).result, "ok");
+    assert.equal(d.count("tablet"), 25);
+    assert.equal(d.state.profile.name, "Alex", "Name vom ersten Gerät");
+    assert.deepEqual(plain(d.state.profile.levelStats["solfege:1"]).slice(0, 5), [20, 1023, 20500, 2, 1]);
+    assert.deepEqual(mixTitles(d.state.profile), ["Vom Handy", "Vom Tablet"]);
+    await d.sync("handy");
+    assert.equal(d.count("handy"), 25);
+    assert.deepEqual(mixTitles(d.state.profile), ["Vom Handy", "Vom Tablet"]);
+    const puts = d.puts();
+    for (const name of ["tablet", "handy", "tablet", "handy"]) await d.sync(name);
+    assert.equal(d.puts(), puts, "kein Hin und Her");
+    d.practise("handy", 1);
+    d.practise("tablet", 2);
+    for (const name of ["handy", "tablet", "handy"]) await d.sync(name);
+    assert.deepEqual([d.count("handy"), d.count("tablet")], [28, 28]);
+    assert.ok(d.server.places.every(place => place === "eu"));
+  });
+
+  t.test("Löschen und Ändern gilt überall, auch bei Themes, Stufen und Prüfungen", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    const theme = sb.sanitizeCustomThemeEntry({ name: "Blau", colors: { bgBase: "#102030" }, updatedAt: 1000 }, 0);
+    d.change("handy", profile => {
+      addMix("mix_a", "Alt")(profile);
+      addMix("mix_b", "Bleibt")(profile);
+      profile.customThemes[0] = theme;
+      profile.levelStats["solfege:1"] = [20, 1023, 20500, 2, 1, 0, 20530, 0];
+      profile.examHistory = sb.sanitizeExamHistoryArray([{ id: "exam_1", categoryKey: Object.keys(getLex("EXAM_CATEGORY_LEVELS"))[0], completedAt: 1000, percent: 90 }]);
+    });
+    assert.equal(d.state.profile.examHistory.length, 1);
+    await d.start("handy");
+    await d.join("tablet");
+    assert.deepEqual([d.state.profile.examHistory.length, d.state.profile.customThemes.filter(Boolean).length], [1, 1]);
+
+    d.change("tablet", profile => {
+      const mix = profile.mixes.find(m => m.title === "Alt");
+      Object.assign(mix, { title: "Neu", updatedAt: 2000 });
+      profile.customThemes = [null, null, null];
+      profile.examHistory = [];
+      delete profile.levelStats["solfege:1"];
+      profile.weeklyGoalDays = 3;
+    });
+    await d.sync("tablet");
+    await d.sync("handy");
+    assert.deepEqual(mixTitles(d.state.profile), ["Bleibt", "Neu"]);
+    assert.deepEqual([d.state.profile.examHistory.length, d.state.profile.customThemes.filter(Boolean).length, d.state.profile.weeklyGoalDays], [0, 0, 3]);
+    assert.equal(d.state.profile.levelStats["solfege:1"], undefined, "zurückgesetzte Stufe kommt nicht wieder");
+
+    // Gleichzeitig: hier gelöscht, dort geändert → die Änderung bleibt
+    d.change("handy", profile => { profile.mixes = profile.mixes.filter(m => m.title !== "Bleibt"); });
+    d.change("tablet", profile => { Object.assign(profile.mixes.find(m => m.title === "Bleibt"), { title: "Geändert", updatedAt: 3000 }); });
+    for (const name of ["handy", "tablet", "handy"]) await d.sync(name);
+    assert.deepEqual(mixTitles(d.use("handy")), ["Geändert", "Neu"]);
+    assert.deepEqual(mixTitles(d.use("tablet")), ["Geändert", "Neu"]);
+  });
+
+  t.test("Volle Listen: Was auf einem Gerät keinen Platz hat, bleibt für die anderen erhalten", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    const max = getLex("MIXES_MAX");
+    for (const name of ["handy", "tablet"]) {
+      d.change(name, profile => {
+        profile.mixes = [];
+        for (let i = 0; i < max; i++) addMix(`mix_${name}_${i}`, `${name} ${i}`)(profile);
+      });
+    }
+    await d.start("handy");
+    assert.equal((await d.join("tablet")).skipped, max);
+    for (const name of ["handy", "tablet", "handy"]) await d.sync(name);
+    assert.ok(mixTitles(d.use("handy")).every(title => title.startsWith("handy")));
+    assert.equal(d.state.profile.mixes.length, max);
+    d.change("handy", profile => { profile.mixes.pop(); });
+    await d.sync("handy");
+    assert.equal(d.use("tablet").mixes.length, max);
+    assert.equal(mixTitles(d.use("handy")).filter(title => title.startsWith("tablet")).length, 1, "frei gewordener Platz wird gefüllt");
+  });
+
+  t.test("Übungsstatistik: ausgeschaltet bleibt ausgeschaltet, Löschen gilt überall, „Rückgängig“ auch", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    d.practise("handy", 10);
+    d.change("handy", profile => { profile.levelStats["solfege:1"] = [200, 1023, 20500, 9, 1, 0, 20530, 0]; });
+    await d.start("handy");
+    d.use("tablet");
+    sb.storePracticeStatsChoice(false);
+    await d.join("tablet");
+    assert.equal(sb.hasStoredPracticeStats(d.state.profile), false);
+    d.change("tablet", profile => { profile.levelStats["solfege:1"][1] = 511; });
+    await d.sync("tablet");
+    await d.sync("handy");
+    assert.equal(d.count("handy"), 10, "die Statistik der anderen bleibt in der Ablage");
+    assert.deepEqual(plain(d.state.profile.levelStats["solfege:1"]).slice(0, 2), [200, 511]);
+
+    d.use("tablet");
+    sb.storePracticeStatsChoice(true);
+    await d.sync("tablet");
+    assert.equal(d.count("tablet"), 10);
+    let undo = null;
+    stub("showUndoToast", (_msg, onUndo) => { undo = onUndo; });
+    d.use("handy");
+    assert.ok(sb.deletePracticeStats());
+    await d.sync("handy");
+    await d.sync("tablet");
+    assert.equal(d.count("tablet"), 0, "auch auf dem anderen Gerät gelöscht");
+    d.practise("tablet", 3);
+    await d.sync("tablet");
+    await d.sync("handy");
+    assert.equal(d.count("handy"), 3);
+    d.use("handy");
+    assert.ok(sb.deletePracticeStats());
+    undo();
+    await d.sync("handy");
+    await d.sync("tablet");
+    assert.deepEqual([d.count("handy"), d.count("tablet")], [3, 3]);
+  });
+
+  t.test("Während einer Übung wird Fremdes nicht übernommen, Eigenes aber abgegeben", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    await d.start("handy");
+    await d.join("tablet");
+    d.state.currentView = "exercise";
+    d.practise("handy", 4);
+    await d.sync("handy");
+    d.practise("handy", 1);
+    await d.sync("handy");
+    d.change("tablet", addMix("mix_t", "Vom Tablet"));
+    await d.sync("tablet", "busy");
+    d.state.currentView = "home";
+    await d.sync("tablet");
+    assert.equal(d.count("tablet"), 5);
+    assert.deepEqual(mixTitles(d.state.profile), ["Vom Tablet"]);
+  });
+
+  t.test("Gleichzeitiges Schreiben und Ausfälle verlieren nichts", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    await d.start("handy");
+    await d.join("tablet");
+    // Das Tablet schreibt genau zwischen Holen und Abgeben des Handys: sein Block ersetzt den bekannten Stand
+    d.change("handy", addMix("mix_h", "Vom Handy"));
+    const handyState = sb.localStorage.getItem(SYNC_KEY);
+    const channel = [...d.server.channels.values()][0];
+    d.change("tablet", addMix("mix_t", "Vom Tablet"));
+    await d.sync("tablet");
+    const [block, revision] = [channel.data.get("block"), channel.data.get("revision")];
+    d.server.beforePut = async () => { channel.data.set("block", block); channel.data.set("revision", revision + 1); };
+    await d.sync("handy");
+    assert.notEqual(sb.localStorage.getItem(SYNC_KEY), handyState);
+    assert.deepEqual(mixTitles(d.state.profile), ["Vom Handy", "Vom Tablet"]);
+
+    d.server.online = false;
+    d.change("handy", addMix("mix_o", "Offline"));
+    await d.sync("handy", "offline");
+    assert.ok(sb.readDeviceSyncState(), "bleibt verbunden");
+    d.server.online = true;
+    // Antwort ohne die Angabe der Ablage (z. B. Fehlerseite): Der Abgleich gilt nicht als beendet
+    stub("fetch", async () => new Response("Not found", { status: 404 }));
+    await d.sync("handy", "offline");
+    assert.ok(sb.readDeviceSyncState());
+    sb.fetch = (...args) => d.server.fetch(...args);
+    await d.sync("handy");
+    await d.sync("tablet");
+    assert.deepEqual(mixTitles(d.state.profile), ["Offline", "Vom Handy", "Vom Tablet"]);
+  });
+
+  t.test("Die Ablage sieht nur Verschlüsseltes, Verändertes und Neueres wird nicht übernommen", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    d.change("handy", profile => { profile.name = "Geheimname"; });
+    await d.start("handy");
+    const [[name, storage]] = [...d.server.channels];
+    const seen = Buffer.from(storage.data.get("block")).toString("latin1") + name + d.server.requests.join();
+    for (const secret of ["Geheimname", "profile", d.code, sb.formatDeviceSyncCode(d.code)]) assert.ok(!seen.includes(secret), secret);
+    assert.match(name, /^[A-Za-z0-9_-]{22}$/);
+
+    const other = sb.createDeviceSyncCode();
+    assert.equal((await d.join("tablet", other)).result, "unknown");
+    assert.equal(sb.readDeviceSyncState(), null);
+    const good = storage.data.get("block");
+    const bad = new Uint8Array(good.slice(0));
+    bad[bad.length - 1] ^= 1;
+    storage.data.set("block", bad);
+    assert.equal((await d.join("tablet")).result, "invalid");
+    const newer = new Uint8Array(good.slice(0));
+    newer[0] = 2;
+    storage.data.set("block", newer);
+    assert.equal((await d.join("tablet")).result, "newer");
+    storage.data.set("block", good);
+    assert.equal((await d.join("tablet")).result, "ok");
+    assert.equal(d.state.profile.name, "Geheimname");
+    assert.equal(sb.parseSharedState(JSON.stringify({ version: 1, schemaVersion: 999, profile: {}, lists: {} })).error, "newer");
+    for (const junk of ["", "[]", "{}", "{\"profile\":1}"]) assert.equal(sb.parseSharedState(junk).error, "invalid", junk);
+  });
+
+  t.test("Beenden: überall löscht die Ablage, andere Geräte behalten ihren Stand und schreiben nichts zurück", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    d.change("handy", addMix("mix_a", "Bleibt"));
+    await d.start("handy");
+    await d.join("tablet");
+    await sb.endDeviceSyncEverywhere();
+    assert.equal(sb.readDeviceSyncState(), null);
+    const storage = [...d.server.channels.values()][0];
+    assert.equal(storage.data.size, 0);
+    d.change("handy", addMix("mix_b", "Später"));
+    await d.sync("handy", "ended");
+    assert.equal(sb.readDeviceSyncState(), null);
+    assert.equal(storage.data.size, 0);
+    assert.deepEqual(mixTitles(d.state.profile), ["Bleibt", "Später"]);
+
+    // Nach der Frist löscht sich der Kanal selbst
+    await d.start("handy");
+    const [name, fresh] = [...d.server.channels].pop();
+    const days = (await fresh.getAlarm() - Date.now()) / 86400000;
+    assert.ok(days > 364 && days <= 365, `Frist ${days} Tage`);
+    await d.server.namespace.get(name).alarm();
+    assert.equal(fresh.data.size, 0);
+  });
+
+  t.test("„Ersetzen“ und Zurücksetzen trennen das Gerät, sonst käme der alte Stand zurück", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy"]);
+    d.change("handy", addMix("mix_a", "Alt"));
+    const backup = sb.exportUserProfileJSON();
+    assert.ok(!backup.includes("lauschebaer_device_sync"));
+    await d.start("handy");
+    assert.ok(!sb.exportUserProfileJSON().includes(d.code), "Code steht in keiner Sicherung");
+    const merging = sb.prepareProfileImport(backup);
+    merging.merge = true;
+    sb.finishProfileImport(merging);
+    assert.ok(sb.readDeviceSyncState());
+    sb.finishProfileImport(sb.prepareProfileImport(backup));
+    assert.equal(sb.readDeviceSyncState(), null);
+    await d.start("handy");
+    sb.resetUserProfile();
+    assert.equal(sb.readDeviceSyncState(), null);
+  });
+
+  t.test("Server: ungültige Anfragen", { tier: "fast" }, async () => {
+    const server = await createServer();
+    const url = "/sync/abcdefghijklmnopqrstuv";
+    const status = async (target, options) => (await server.fetch(target, options)).status;
+    const put = (revision, body = new Uint8Array(3)) => ({ method: "PUT", headers: revision === null ? {} : { "Sync-Revision": revision }, body });
+    assert.equal(await status(url), 404);
+    assert.equal(await status(url, put("1")), 404, "gelöschte Kanäle entstehen nicht neu");
+    assert.equal(await status(url, put(null)), 400);
+    assert.equal(await status(url, put("x")), 400);
+    assert.equal(await status(url, { method: "PUT", headers: { "Sync-Revision": "0" } }), 400);
+    assert.equal(await status(url, put("0", new Uint8Array(1024 * 1024 + 1))), 413);
+    assert.equal(await status(url, put("0")), 201);
+    assert.equal(await status(url, put("0")), 409);
+    assert.equal(await status(url, { method: "POST" }), 405);
+    for (const path of ["/sync/", "/sync/kurz", `${url}/x`, "/sync/../index.html"]) assert.equal(await status(path), 404, path);
+  });
+};

@@ -1,6 +1,6 @@
 # Lauscher (Projekt Lauschebär)
 
-Mit dem Nutzer Deutsch sprechen. Gehörbildung & Musiktheorie mit Waschbär „Lauschebär“, rein lokal ohne Backend, Login oder Tracker.
+Mit dem Nutzer Deutsch sprechen. Gehörbildung & Musiktheorie mit Waschbär „Lauschebär“, lokal ohne Login oder Tracker. Einziger Server-Code: APK-Download und der freiwillige, verschlüsselte Geräte-Abgleich ([DECISIONS.md](DECISIONS.md) Nr. 14, 15).
 
 ## Schwerpunkt: die Web-App auf lauscher.app
 

@@ -10,9 +10,9 @@ Detailregeln stehen in `.claude/rules/*.md` (`python3 scripts/context.py --topic
 - **Warum:** Maximale Langlebigkeit, Offline-First-Betrieb (PWA, iOS/Android-WebView, lokale Einzeldatei), null Dependency-Churn und direkte Prüfbarkeit im Browser ohne Bundler-Zwang.
 - **Konsequenz:** Globale Skripte mit `"use strict"` (erste 25 Z.), explizite Ladereihenfolge in `index.html`, keine `import`/`export`-Syntax, keine externen CDNs. Statisch gewächt durch `guards-architecture.test.js`.
 
-## 2. Strenge CSP & rein lokal ohne Backend, Login oder Tracker
+## 2. Strenge CSP & lokal ohne Login oder Tracker
 - **Warum:** Datenschutz und volle Offline-Fähigkeit sind Kernversprechen der App; `eval`, `new Function` und Blob-Worker erhöhen Angriffsfläche und brechen strenge CSPs.
-- **Konsequenz:** CSP erlaubt nur `self` + `data:`/`blob:`. Kein Netzwerkzugriff zur Laufzeit, keine Telemetrie, keine Accounts. Einzige Ausnahme beim Server-Code: der Download der Android-APK (Nr. 14).
+- **Konsequenz:** CSP erlaubt nur `self` + `data:`/`blob:`. Kein Netzwerkzugriff zur Laufzeit, keine Telemetrie, keine Accounts. Zwei Ausnahmen beim Server-Code: der Download der Android-APK (Nr. 14) und der freiwillige, verschlüsselte Abgleich zwischen Geräten (Nr. 15).
 
 ## 3. `EXERCISE_MODE_REGISTRY` & `registerExerciseMode()` statt zentraler `if/switch`-Ketten
 - **Warum:** 40+ Übungsmodi über `generators.js`, `playback.js`, `exercises.js`, `tutorial.js` & `practice-insights.js` zu verteilen, erzeugt Merge-Konflikte und vergessene Sonderfälle.
@@ -61,3 +61,7 @@ Detailregeln stehen in `.claude/rules/*.md` (`python3 scripts/context.py --topic
 ## 14. Die Android-APK kommt von lauscher.app, zusammengesetzt aus Teilen
 - **Warum:** GitHub-Releases sind bei einem privaten Repo für Besucher nicht erreichbar, und Cloudflare nimmt je Datei höchstens 25 MiB an (APK: rund 29 MB).
 - **Konsequenz:** `deploy.yml` holt bei jedem Lauf die neueste APK aus den GitHub-Releases, `scripts/android-release.py` teilt sie, `.github/cloudflare/apk-download.js` setzt sie beim Download zusammen. Dieser Server-Code bleibt auf `/android/*.apk` beschränkt, speichert und protokolliert nichts (`guards-architecture`).
+
+## 15. Abgleich zwischen Geräten: verschlüsselt, freiwillig, ohne Konto
+- **Warum:** Wer am Handy und am Computer übt, will einen gemeinsamen Stand. Ein Konto oder lesbare Daten auf einem Server hätten das Datenschutz-Versprechen gebrochen, und eine direkte Verbindung der Geräte klappt nur, wenn beide gleichzeitig offen sind.
+- **Konsequenz:** Ein Zufallscode (120 Bit) ersetzt das Konto. Die Geräte verschlüsseln selbst, der Server (`.github/cloudflare/device-sync.js`) kennt nur Blöcke. Durable Objects statt KV oder D1: Sie schreiben sofort sichtbar und geprüft nach Fassung, entstehen beim Hochladen ohne Handarbeit und lassen sich auf die EU festlegen. Zusammengeführt wird auf den Geräten gegen Prüfsummen des letzten gemeinsamen Stands, damit Gelöschtes weg bleibt, ohne das Profilschema um Löschvermerke zu erweitern. Verlorener Code heißt: Daten auf dem Server sind für niemanden lesbar, die Geräte behalten ihren Stand. Nur auf lauscher.app, native Apps und die alte Adresse haben eine andere Herkunft.

@@ -1082,6 +1082,7 @@ function initSharedFeatures() {
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   initLessonCard();
   initWebMove();
+  initDeviceSync();
   initAppInstall();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
   if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();

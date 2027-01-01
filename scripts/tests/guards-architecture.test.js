@@ -423,10 +423,17 @@ module.exports = (t) => {
     const config = JSON.parse(fs.readFileSync(path.join(dir, "wrangler.jsonc"), "utf8").replace(/^\s*\/\/.*$/gm, ""));
     // Umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben
     assert.strictEqual(config.assets.html_handling, "none");
-    // Einziger Server-Code: setzt die Android-APK zusammen und liest dafür nur die eigenen Dateien
-    assert.deepEqual([config.main, config.assets.run_worker_first], ["apk-download.js", ["/android/*.apk"]], "Server-Code nur für die Android-APK");
-    const worker = fs.readFileSync(path.join(dir, config.main), "utf8");
-    assert.ok(!/(?<!ASSETS\.)\bfetch\((?!request, env, ctx\))|console\.|cookie/i.test(worker), "apk-download.js ruft nichts Fremdes ab und protokolliert nichts");
+    // Server-Code nur für die Android-APK (liest nur eigene Dateien) und den Abgleich (bewahrt nur verschlüsselte Blöcke auf)
+    assert.deepEqual([config.main, config.assets.run_worker_first], ["worker.js", ["/android/*.apk", "/sync/*"]], "Server-Code nur für APK und Abgleich");
+    assert.strictEqual(config.observability.enabled, false, "Der Server protokolliert nichts");
+    for (const file of [config.main, "apk-download.js", "device-sync.js"]) {
+      const worker = fs.readFileSync(path.join(dir, file), "utf8").replace(/^\s*\/\/.*$/gm, "");
+      assert.ok(!/(?<![\w.)])fetch\((?!request\b)|console\.|cookie|CF-Connecting-IP|request\.cf\b/i.test(worker), `${file} ruft nichts Fremdes ab und protokolliert nichts`);
+    }
+    // Ein geänderter oder gelöschter Eintrag würde beim nächsten Merge alle abgeglichenen Daten löschen
+    assert.deepEqual(config.migrations[0], { tag: "sync-1", new_sqlite_classes: ["SyncChannel"] });
+    assert.ok(!/deleted_classes|renamed_classes/.test(JSON.stringify(config)));
+    assert.match(fs.readFileSync(path.join(dir, "device-sync.js"), "utf8"), /\.jurisdiction\("eu"\)/, "Ablage in der EU, wie im Datenschutz versprochen");
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");

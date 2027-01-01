@@ -931,6 +931,17 @@
     modal("settings-share:link", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(sharedSettings));
     modal("settings-share:receive", "modals", "settingsReceiveBackdrop", () => w.openSettingsReceiveModal(sharedSettings, { fromUrl: true }));
 
+    // Verbunden, mit sichtbarem Code und geöffnetem „Abgleich beenden“. Der Code ist erfunden, es geht nichts ins Netz
+    modal("device-sync:connected", "account", "accountSheetBackdrop", () => {
+      const key = "lauschebaer_device_sync_v1";
+      w.localStorage.setItem(key, JSON.stringify({ code: "0123456789ABCDEFGHJKMNPQ", revision: 1, statsEpoch: 0, lastAt: Date.now() - 2 * 86400000 }));
+      w.openAccountSheet("sync");
+      ["deviceSyncShowCodeBtn", "deviceSyncEndBtn"].forEach((id) => {
+        if (d.getElementById(id)?.getAttribute("aria-expanded") === "false") d.getElementById(id).click();
+      });
+      w.localStorage.removeItem(key);
+    });
+
     modal("homework-share:assignment", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(homework));
     const lessonCard = { homework: w.sanitizeHomeworkPayload({ ...homework, title: "J. S. Bach, BWV 846" }), done: 10, firstTry: 6, tricky: [
       { scope: "interval-melodic", keys: ["M3", "P4"], count: 2 }, { scope: "interval-melodic", keys: ["m2", "M2"], count: 1 }] };
