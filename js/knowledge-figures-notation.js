@@ -70,7 +70,19 @@ function getFigureClefName(clef) {
 }
 
 function getFigureClefOptions(clefs) {
-  const names = { treble: tr("Violin", "Treble"), bass: tr("Bass", "Bass"), alto: tr("Alt", "Alto"), tenor: tr("Tenor", "Tenor") };
+  // „Bass“, „Alt“, „Tenor“ sind sonst Stimmlagen: wo der Schlüssel anders heißt, steht hier sein Name
+  const names = {
+    treble: tr("Violin", "Treble"),
+    bass: tr("Bass", "Bass", {
+      fr: "Fa", es: "Fa", pt: "Fá", da: "F", no: "F", fi: "F", pl: "Basowy", cs: "Basový", tr: "Fa", uk: "Басовий", el: "Φα", ar: "فا", ja: "ヘ音", ko: "낮은"
+    }),
+    alto: tr("Alt", "Alto", {
+      fr: "Ut 3", es: "Do 3.ª", pt: "Dó 3ª", pl: "Altowy", cs: "Altový", uk: "Альтовий"
+    }),
+    tenor: tr("Tenor", "Tenor", {
+      fr: "Ut 4", es: "Do 4.ª", pt: "Dó 4ª", pl: "Tenorowy", cs: "Tenorový", uk: "Теноровий"
+    })
+  };
   return clefs.map(clef => ({ value: clef, label: names[clef] }));
 }
 

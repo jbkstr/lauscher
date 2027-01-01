@@ -210,7 +210,7 @@ registerKnowledgeFigure("rhythm-values", {
         };
       })
     }),
-    label: tf("Vier Schläge, darin {n} gleich lange Töne: {name}", "Four beats with {n} equally long notes: {name}", {
+    label: tf("Vier Schläge. {name}, Anzahl der Töne: {n}", "Four beats. {name}, number of notes: {n}", {
       n: 4 * RHYTHM_FIGURE_VALUES[value], name: getRhythmValueName(value)
     })
   }),
