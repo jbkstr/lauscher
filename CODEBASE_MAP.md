@@ -90,9 +90,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–935` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
-## `css/knowledge-figures.css` (462 Zeilen)
+## `css/knowledge-figures.css` (463 Zeilen)
 
-- `L1–462` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
+- `L1–463` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
 
 ## `css/color-vision.css` (674 Zeilen)
 
@@ -138,7 +138,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/audio-demos.js`** (1266 Z.): –
 - **`js/audio-studio.js`** (1335 Z.): `CLOSING_MUSIC_TRACKS` (L15), `evenOutSwell` (L25), `CLOSING_MUSIC_PERC_LEVELS` (L35)
 - **`i18n.js`** (1106 Z.): `registerColocatedStatic` (L277), `registerColocatedQuotes` (L293), `registerColocatedTables` (L311), `registerColocatedPhrases` (L332), `applyFrenchTypography` (L352), `applyKoreanTypography` (L398), `applyLanguageTypographyDeep` (L417)
-- **`knowledge.js`** (2015 Z.): `registerKnowledgeBundle` (L9), `loadSingleKnowledgeLangScript` (L36), `pickLocalizedKnowledgeData` (L108), `renderRelatedArticleLink` (L124), `renderMusicalFormDemo` (L131), `renderMusicalFormArticle` (L144), `renderMusicHistoryArticle` (L194)
+- **`knowledge.js`** (2026 Z.): `registerKnowledgeBundle` (L9), `loadSingleKnowledgeLangScript` (L36), `pickLocalizedKnowledgeData` (L108), `renderRelatedArticleLink` (L124), `renderMusicalFormDemo` (L131), `renderMusicalFormArticle` (L144), `renderMusicHistoryArticle` (L194)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (1005 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L992)
 - **`js/whats-new.js`** (144 Z.): `LAUSCHER_WHATS_NEW_MAX_RELEASES` (L17), `LAUSCHER_WHATS_NEW_RELEASES` (L19), `formatWhatsNewDate` (L100), `getWhatsNewData` (L125)
@@ -172,7 +172,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/knowledge-figures-sound.js`** (168 Z.): `buildFigureCurvePath` (L43), `buildFigureFreqAxis` (L56), `buildFigureBeatsSVG` (L71), `buildFigureCentScaleSVG` (L93), `buildFigureFilterSVG` (L132), `startKnowledgeFigureSound` (L148), `playKnowledgeFreqSteps` (L156)
 - **`js/knowledge-figures-physics.js`** (327 Z.): `getLocalizedPhysicsReferenceCopy` (L29), `buildPhysicsAirSVG` (L36), `formatPhysicsLength` (L57), `getPhysicsWaveShape` (L99), `buildPhysicsSpectrumSVG` (L109), `getPhysicsOvertones` (L184), `buildPhysicsStringSVG` (L188)
 - **`js/knowledge-figures-intonation.js`** (325 Z.): `shiftIntonationHz` (L24), `getIntonationOffsetCents` (L26), `splitFigureButtonLabel` (L31), `playIntonationCueAt` (L36), `playKnowledgeIntonationDemo` (L45), `buildIntonationOffsetsSVG` (L146), `buildIntonationPartialsSVG` (L206)
-- **`js/knowledge-figures-production.js`** (423 Z.): `buildProductionMapSVG` (L47), `buildProductionPanSVG` (L131), `playKnowledgeProductionDemo` (L154), `buildProductionDepthSVG` (L249), `buildProductionRatioSVG` (L310), `playProductionGroove` (L326), `buildProductionAttackSVG` (L364)
+- **`js/knowledge-figures-production.js`** (767 Z.): `buildProductionMapSVG` (L47), `buildProductionChannelsSVG` (L141), `playProductionChannels` (L195), `playProductionPhaseDemo` (L256), `buildProductionSpeaker` (L278), `buildProductionHead` (L283), `buildProductionTriangleSVG` (L288)
 - **`js/knowledge-ui.js`** (1873 Z.): `buildKnowledgeSearchSnippet` (L218), `initKnowledgeSearch` (L504), `renderKnowledgeHub` (L529), `renderKnowledgeRefIntervals` (L626), `renderKnowledgeRefChords` (L710), `renderKnowledgeRefCadences` (L760), `renderKnowledgeRefPhysics` (L824)
 - **`js/rhythm-wheel.js`** (870 Z.): `getRhythmWheelCurrentLang` (L209), `getRhythmWheelDefaultLabelMode` (L214), `buildRhythmWheelNotationSvg` (L255), `renderRhythmWheelSvg` (L394), `renderRhythmWheelInfoStrip` (L511), `startRhythmWheel` (L684), `stopRhythmWheel` (L719)
 - **`js/categories-progress.js`** (1330 Z.): `renderNodeRefreshHint` (L586), `closeCategoryProgressResetPopover` (L1002), `renderCategoryProgressResetDropdown` (L1022), `closeCategoryProgressResetDropdown` (L1047), `renderCategoryProgressResetPopover` (L1078), `syncCategoryProgressResetButton` (L1117), `openCategoryProgressResetPopover` (L1144)

@@ -85,6 +85,45 @@ module.exports = t => {
     near(sb.getProductionAttackCurve(40)[178].output, -15, 0.2);
   });
 
+  t.test("Mono, Stereo und Surround: Bild, Ton und Text nennen dieselben Werte", { tier: "fast" }, ctx => {
+    useLang(ctx, "de");
+    const copy = sb.getLocalizedProductionReferenceCopy();
+    const plain = text => text.replace(/\u00A0/g, " ");
+    const times = Array.from({ length: 50 }, (_, i) => i / 50);
+    const waves = getLex("PRODUCTION_CHANNEL_WAVES");
+    const channels = kind => sb.getProductionChannels(kind);
+    times.forEach(time => {
+      assert.equal(channels("mono").left(time), channels("mono").right(time));
+      near((channels("phase").left(time) + channels("phase").right(time)) / 2, waves.middle(time), 1e-9);
+      const wideSec = time * 1.7;
+      const [left, right] = sb.getProductionPhaseSample(wideSec);
+      const [monoLeft, monoRight] = sb.getProductionPhaseSample(wideSec + getLex("PRODUCTION_PHASE_SEC"));
+      assert.equal(monoLeft, monoRight);
+      near(monoLeft, (left + right) / 2, 1e-6);
+    });
+    assert.ok(times.some(time => Math.abs(channels("stereo").left(time) - channels("stereo").right(time)) > 0.3));
+
+    const center = sb.getProductionTriangle(0);
+    near(center.left, 2, 1e-9);
+    near(center.right, 2, 1e-9);
+    near(center.delayMs, 0, 1e-9);
+    const side = sb.getProductionTriangle(getLex("PRODUCTION_SPOTS").left.offset);
+    near(side.right - side.left, 0.5, 0.03, "rund 50 cm");
+    near(side.delayMs, 1.4, 0.05, "etwa 1,4 ms");
+    assert.ok(side.levelDb < -1.5 && side.levelDb > -3);
+    assert.ok(/50 cm/.test(plain(copy.sec3SpotCaptions.left)) && /1,4 ms/.test(plain(copy.sec3SpotCaptions.left)));
+
+    // Die Zahlen im Namen zählen die Lautsprecher: Ohrhöhe . Subwoofer . oben
+    for (const [format, speakers] of Object.entries(getLex("PRODUCTION_SURROUNDS"))) {
+      const [ear, sub, top = 0] = format.split(".").map(Number);
+      const list = Array.from(speakers);
+      assert.equal(list.filter(([, angle, up]) => angle !== null && !up).length, ear, format);
+      assert.equal(list.filter(([, angle]) => angle === null).length, sub, format);
+      assert.equal(list.filter(([, , up]) => up).length, top, format);
+      for (const [name, angle] of list.filter(([, a]) => a)) assert.ok(list.some(([, other]) => other === -angle), `${format} ${name} ohne Gegenstück`);
+    }
+  });
+
   t.test("Jeder Tipp spielt ein Hörbeispiel, ohne Fehler und ohne Warten", { tier: "fast" }, ctx => {
     useLang(ctx, "de");
     const silent = ["inton-traps", "prod-loudness", "phys-fifths"];
@@ -99,7 +138,7 @@ module.exports = t => {
     for (const [page, words] of Object.entries({
       physics: ["Sägezahn", "Hörgrenze", "Alphorn-Fa", "Rauigkeit", "Magengrube"],
       intonation: ["Leittöne", "Tremolo", "Bundstäbchen", "Lagenwechsel", "Flirren"],
-      production: ["Matsch-Zone", "Kuhschwanz", "Maskierung", "Pre-Delay", "Limiter", "Sibilanz", "Gegenmelodien"]
+      production: ["Matsch-Zone", "Kuhschwanz", "Maskierung", "Pre-Delay", "Limiter", "Sibilanz", "Gegenmelodien", "Gegenphasig", "Sweetspot", "Dolby Atmos"]
     })) {
       const text = sb.extractRefBodyTextForSearch(page);
       for (const word of words) assert.ok(text.includes(word), `${page}: ${word}`);

@@ -1460,9 +1460,20 @@ function renderProductionReferenceHTML() {
     <!-- 3. Stereobild & Panorama -->
     <article class="knowledge-card">
       ${renderSoundCardHeadHTML("lilac", copy.sec3Tag, copy.sec3Chip, copy.sec3Title)}
+      <h5>${copy.sec3MonoTitle}</h5>
+      <p>${copy.sec3MonoLead}</p>
+      ${renderKnowledgeFigureHTML("prod-channels")}
+      <p>${copy.sec3Note}</p>
+      <h5>${copy.sec3TriangleTitle}</h5>
+      <p>${copy.sec3TriangleLead}</p>
+      ${renderKnowledgeFigureHTML("prod-triangle")}
+      <h5>${copy.sec3PanTitle}</h5>
       <p>${copy.sec3Lead}</p>
       ${renderKnowledgeFigureHTML("prod-pan")}
-      <p>${copy.sec3Note}</p>
+      <h5>${copy.sec3SurroundTitle}</h5>
+      <p>${copy.sec3SurroundLead}</p>
+      ${renderKnowledgeFigureHTML("prod-surround")}
+      <p>${copy.sec3Binaural}</p>
     </article>
 
     <!-- 4. Tiefenstaffelung -->

@@ -1047,6 +1047,182 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     ko: "<strong>패닝</strong>으로 악기를 맨 왼쪽(<code>L 100%</code>), 가운데(<code>C 0%</code>), 맨 오른쪽(<code>R 100%</code>) 사이에 놓아요. 헤드폰이나 스피커 두 개로 들으면 차이가 가장 잘 들려요:",
     hu: "A <strong>panorámában</strong> a hangszereket a teljesen bal (<code>L 100%</code>), a közép (<code>C 0%</code>) és a teljesen jobb (<code>R 100%</code>) között osztjuk el. A különbséget fejhallgatóval vagy két hangszóróval hallod a legjobban:"
   }),
+  sec3MonoTitle: text({
+    "de": "Mono und Stereo",
+    "en": "Mono and stereo"
+  }),
+  sec3MonoLead: text({
+    "de": "<strong>Mono</strong> hat einen Kanal, <strong>Stereo</strong> zwei: links und rechts. Das Bild zeigt beide Kanäle und darunter, was ein einzelner Mono-Lautsprecher daraus macht (L + R):",
+    "en": "<strong>Mono</strong> has one channel, <strong>stereo</strong> has two: left and right. The picture shows both channels and, below them, what a single mono speaker makes of them (L + R):"
+  }),
+  sec3ChannelsLabel: text({
+    "de": "Kanäle",
+    "en": "Channels"
+  }),
+  sec3Channels: {
+    "mono": text({
+      "de": "Mono",
+      "en": "Mono"
+    }),
+    "stereo": text({
+      "de": "Stereo",
+      "en": "Stereo"
+    }),
+    "phase": text({
+      "de": "Gegenphasig",
+      "en": "Out of phase"
+    })
+  },
+  sec3ChannelArias: {
+    "mono": text({
+      "de": "Linker und rechter Kanal sind gleich, die Mono-Summe auch",
+      "en": "The left and right channels are identical, and so is the mono sum"
+    }),
+    "stereo": text({
+      "de": "Links die Gitarre, rechts das Klavier, in der Mono-Summe beide zusammen",
+      "en": "Guitar on the left, piano on the right, both together in the mono sum"
+    }),
+    "phase": text({
+      "de": "Die schnelle Schwingung läuft rechts genau umgekehrt wie links und fehlt in der Mono-Summe",
+      "en": "The fast vibration on the right is the exact reverse of the left and is missing from the mono sum"
+    })
+  },
+  sec3ChannelCaptions: {
+    "mono": text({
+      "de": "<strong>Mono:</strong> Beide Seiten bekommen genau dasselbe. Gitarre und Klavier sitzen am selben Fleck in der Mitte, egal wie viele Lautsprecher spielen.",
+      "en": "<strong>Mono:</strong> Both sides get exactly the same signal. Guitar and piano sit in the same spot in the middle, no matter how many speakers are playing."
+    }),
+    "stereo": text({
+      "de": "<strong>Stereo:</strong> Links kommt die Gitarre, rechts das Klavier. Aus solchen Unterschieden baut dein Gehirn ein Bild mit Breite. In Mono bleiben beide hörbar, nur ihr Platz geht verloren.",
+      "en": "<strong>Stereo:</strong> The guitar comes from the left, the piano from the right. Your brain builds a wide image from such differences. In mono you still hear both, only their position is lost."
+    }),
+    "phase": text({
+      "de": "<strong>Gegenphasig:</strong> Die breite Fläche schwingt rechts genau umgekehrt wie links. Du hörst sie erst in Stereo, dann in Mono: Dort hebt sie sich auf, nur der tiefe Ton aus der Mitte bleibt.",
+      "en": "<strong>Out of phase:</strong> The wide pad on the right is the exact reverse of the left. You hear it in stereo first, then in mono: there it cancels out, and only the low note in the middle remains."
+    })
+  },
+  sec3TriangleTitle: text({
+    "de": "Das Stereo-Dreieck",
+    "en": "The stereo triangle"
+  }),
+  sec3TriangleLead: text({
+    "de": "Zwei Lautsprecher und dein Kopf bilden ein gleichseitiges Dreieck. Kommt ein Klang gleich laut und gleichzeitig aus beiden, hörst du ihn genau dazwischen, obwohl dort nichts steht: die <strong>Phantommitte</strong>.",
+    "en": "Two speakers and your head form an equilateral triangle. If a sound comes from both equally loud and at the same time, you hear it right between them, although nothing is there: the <strong>phantom center</strong>."
+  }),
+  sec3SpotLabel: text({
+    "de": "Hörplatz",
+    "en": "Listening position"
+  }),
+  sec3Spots: {
+    "center": text({
+      "de": "Im Dreieck",
+      "en": "In the triangle"
+    }),
+    "left": text({
+      "de": "Zu weit links",
+      "en": "Too far left"
+    }),
+    "headphones": text({
+      "de": "Kopfhörer",
+      "en": "Headphones"
+    })
+  },
+  sec3Phantom: text({
+    "de": "Hier hörst du die Mitte",
+    "en": "You hear the center here"
+  }),
+  sec3InHead: text({
+    "de": "Das Klangbild sitzt im Kopf",
+    "en": "The image sits inside your head"
+  }),
+  sec3SpotArias: {
+    "center": text({
+      "de": "Zwei Lautsprecher und der Hörplatz im gleichseitigen Dreieck, die Mitte klingt genau dazwischen",
+      "en": "Two speakers and the listener in an equilateral triangle, the center sounds right between them"
+    }),
+    "left": text({
+      "de": "Der Hörplatz liegt links von der Mitte, der Klang wandert zum linken Lautsprecher",
+      "en": "The listener sits left of center, the sound moves toward the left speaker"
+    }),
+    "headphones": text({
+      "de": "Kopf mit Kopfhörern, der Klang liegt auf einer Linie zwischen den Ohren",
+      "en": "Head with headphones, the sound lies on a line between the ears"
+    })
+  },
+  sec3SpotCaptions: {
+    "center": text({
+      "de": "<strong>Sweetspot:</strong> Alle drei Seiten sind gleich lang, die Lautsprecher zeigen zu dir und die Hochtöner sind auf Ohrhöhe. Gesang und Bass stehen fest in der Mitte.",
+      "en": "<strong>Sweet spot:</strong> All three sides are equally long, the speakers point at you and the tweeters are at ear height. Vocals and bass stay firmly in the center."
+    }),
+    "left": text({
+      "de": "<strong>Daneben:</strong> Der linke Lautsprecher ist rund 50 cm näher. Sein Klang kommt etwa 1,4 ms früher und etwas lauter an, deshalb rutscht die Mitte nach links. Du hörst erst den Platz im Dreieck, dann diesen, am deutlichsten mit Kopfhörern.",
+      "en": "<strong>Off-center:</strong> The left speaker is about 50 cm (20 in) closer. Its sound arrives about 1.4 ms earlier and slightly louder, so the center slides to the left. You hear the spot in the triangle first, then this one, most clearly on headphones."
+    }),
+    "headphones": text({
+      "de": "<strong>Kopfhörer:</strong> Kein Dreieck, jedes Ohr hört nur seinen eigenen Kanal. Links und rechts wirken weiter auseinander, und alles sitzt eher im Kopf als vor dir. Prüfe einen Mix deshalb auf beidem.",
+      "en": "<strong>Headphones:</strong> No triangle, each ear hears only its own channel. Left and right seem farther apart, and everything sits inside your head instead of in front of you. So check a mix on both."
+    })
+  },
+  sec3PanTitle: text({
+    "de": "Panorama",
+    "en": "Panning"
+  }),
+  sec3SurroundTitle: text({
+    "de": "Surround: Klang von allen Seiten",
+    "en": "Surround: sound from all sides"
+  }),
+  sec3SurroundLead: text({
+    "de": "Surround stellt weitere Lautsprecher um dich herum auf. Die Zahlen zählen sie: <strong>7.1.4</strong> heißt sieben auf Ohrhöhe, ein Subwoofer und vier oben. Mit Kopfhörern hörst du das Klopfen reihum aus jeder Richtung:",
+    "en": "Surround places more speakers around you. The numbers count them: <strong>7.1.4</strong> means seven at ear height, one subwoofer and four overhead. On headphones you hear the tapping from each direction in turn:"
+  }),
+  sec3FormatLabel: text({
+    "de": "Lautsprecher-Aufbau",
+    "en": "Speaker layout"
+  }),
+  sec3Front: text({
+    "de": "vorn ↑",
+    "en": "front ↑"
+  }),
+  sec3FormatArias: {
+    "2.0": text({
+      "de": "Zwei Lautsprecher vorn, links und rechts",
+      "en": "Two speakers in front, left and right"
+    }),
+    "5.1": text({
+      "de": "Drei Lautsprecher vorn, zwei seitlich hinten, dazu ein Subwoofer",
+      "en": "Three speakers in front, two to the sides and slightly behind, plus a subwoofer"
+    }),
+    "7.1": text({
+      "de": "Drei Lautsprecher vorn, zwei neben dir, zwei hinter dir, dazu ein Subwoofer",
+      "en": "Three speakers in front, two beside you, two behind you, plus a subwoofer"
+    }),
+    "7.1.4": text({
+      "de": "Wie 7.1, dazu vier Lautsprecher über dir",
+      "en": "Like 7.1, plus four speakers above you"
+    })
+  },
+  sec3FormatCaptions: {
+    "2.0": text({
+      "de": "<strong>2.0 (Stereo):</strong> Zwei Lautsprecher, je 30° links und rechts der Mitte. Alles spielt sich vor dir ab.",
+      "en": "<strong>2.0 (stereo):</strong> Two speakers, 30° to the left and right of center. Everything happens in front of you."
+    }),
+    "5.1": text({
+      "de": "<strong>5.1:</strong> Der Center (C) hält Stimmen in der Mitte, auch abseits vom Sweetspot. Ls und Rs stehen bei rund 110° und bringen Raum und Effekte. Der Subwoofer (LFE) überträgt nur Tiefes bis etwa 120 Hz und zählt deshalb als „.1“.",
+      "en": "<strong>5.1:</strong> The center (C) keeps voices in the middle, even away from the sweet spot. Ls and Rs stand at about 110° and add space and effects. The subwoofer (LFE) only carries lows up to about 120 Hz, so it counts as “.1”."
+    }),
+    "7.1": text({
+      "de": "<strong>7.1:</strong> Die hinteren Kanäle teilen sich auf: Ls und Rs neben dir, Lb und Rb hinter dir. Geräusche wandern dadurch gleichmäßiger um dich herum.",
+      "en": "<strong>7.1:</strong> The surround channels split up: Ls and Rs beside you, Lb and Rb behind you. Sounds move around you more smoothly."
+    }),
+    "7.1.4": text({
+      "de": "<strong>7.1.4:</strong> Vier Lautsprecher oben bringen Höhe dazu. Formate wie Dolby Atmos können Klänge außerdem als <em>Objekt</em> mit einem Ort im Raum speichern. Die Anlage rechnet dann aus, welche Lautsprecher ihn spielen.",
+      "en": "<strong>7.1.4:</strong> Four speakers overhead add height. Formats like Dolby Atmos can also store sounds as <em>objects</em> with a position in the room. The system then works out which speakers play them."
+    })
+  },
+  sec3Binaural: text({
+    "de": "<strong>Surround mit Kopfhörern:</strong> Filter ahmen nach, wie Kopf und Ohrmuscheln einen Klang je nach Richtung verändern. Das heißt <em>binaural</em>, und so entsteht auch dieses Hörbeispiel. Vorn und hinten lassen sich dabei leicht verwechseln, denn jeder Kopf hört etwas anders.",
+    "en": "<strong>Surround on headphones:</strong> Filters imitate how your head and outer ears change a sound depending on its direction. This is called <em>binaural</em>, and it is how this example is made. Front and back are easy to confuse, because every head hears a little differently."
+  }),
   sec3ModeLabel: text({
     "de": "Mix",
     "en": "Mix"

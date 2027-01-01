@@ -87,7 +87,7 @@ const LAZY_MODULE_SPECS = {
     check: () => typeof INTONATION_RATIOS !== "undefined"
   },
   "knowledge-figures-production": {
-    deps: ["knowledge-figures-sound", "knowledge-demos"],
+    deps: ["knowledge-figures-sound", "knowledge-figures-physics", "knowledge-demos"],
     check: () => typeof PRODUCTION_FILTERS !== "undefined"
   },
   "knowledge-ui": {

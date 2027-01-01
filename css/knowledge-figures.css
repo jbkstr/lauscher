@@ -359,6 +359,7 @@
 }
 
 .kf-curve.is-third { stroke: var(--peach-strong); }
+.kf-curve.is-sum { stroke: var(--raccoon-dark); }
 .kf-curve.is-echo { opacity: 0.45; }
 .kf-curve.is-dashed { stroke-dasharray: 7 4; }
 
