@@ -304,8 +304,8 @@ function closeAboutLegal() {
 }
 
 // ---------- Über-Fenster: Aktionen ----------
-// Eigenes Postfach bei Proton Mail, getrennt von der privaten Adresse (Anbieter steht in der Datenschutzerklärung).
-const LAUSCHER_CONTACT_EMAIL = "lauscher-app@proton.me";
+// Adresse der eigenen Domain, Postfach bei Proton Mail (Anbieter steht in der Datenschutzerklärung).
+const LAUSCHER_CONTACT_EMAIL = "info@lauscher.app";
 // „App bewerten“ erst einblenden, wenn Lauscher in den App-Stores ist (dann Store-Link in handleAboutAction ergänzen).
 const ABOUT_RATE_ENABLED = false;
 // Freiwillige Unterstützung (Ko-fi). Bei späterer Store-Einreichung prüfen, ob externe Links zulässig sind.

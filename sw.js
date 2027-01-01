@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.70.0-beta-b89-53efe87774dd";
+const CACHE_NAME = "lauscher-0.70.0-beta-b89-b15a8f633da5";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -198,8 +198,8 @@ const PRECACHE_URLS = [
 const PRECACHE_KEYS = {
   "./index.html": "./index.html?h=519ef70d8276",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
-  "./imprint.html": "./imprint.html?h=ac0a9fbf51be",
-  "./privacy.html": "./privacy.html?h=f2bdab9785bd",
+  "./imprint.html": "./imprint.html?h=9e76c9c0f133",
+  "./privacy.html": "./privacy.html?h=13232da4c36a",
   "./terms.html": "./terms.html?h=5b5995bed517",
   "./licenses.html": "./licenses.html?h=e9182058bfa0",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=5dc06d573926",
@@ -253,7 +253,7 @@ const PRECACHE_KEYS = {
   "./js/notation-terms.js": "./js/notation-terms.js?h=83cefb808380",
   "./js/navigation.js": "./js/navigation.js?h=f8b35541508e",
   "./js/lazy-modules.js": "./js/lazy-modules.js?h=4e27af6b39c1",
-  "./js/about-window.js": "./js/about-window.js?h=6e5b7910bc97",
+  "./js/about-window.js": "./js/about-window.js?h=cc8e71fd6b2d",
   "./js/home-staff.js": "./js/home-staff.js?h=233e34a1aa1f",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=de9ab8d5676d",
@@ -433,7 +433,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=4190f08291e0",
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=2bc88b348282",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=f0fa614e9a78",
-  "./legal.js": "./legal.js?h=624f5d78d708",
+  "./legal.js": "./legal.js?h=15d902b8e772",
   "./js/whats-new.js": "./js/whats-new.js?h=debf15922eed&v=2",
   "./js/knowledge-demos.js": "./js/knowledge-demos.js?h=da4e7ec1620a&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=d7223453072b&v=2",
