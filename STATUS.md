@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Claude 1 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 01.01.2027, Claude 1 · veröffentlicht ist `0.70.0-beta` (Build 89), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -17,6 +17,7 @@
 
 ## Gerade in Arbeit
 
+- **Kontaktadresse `info@lauscher.app`** (Claude 1, Zweig `claude/project-thread-gww2an`): Alle Stellen sind umgestellt. Erst mergen, wenn die Adresse nachweislich E-Mails empfängt und sendet. Beim Merge das Datum „Stand“ in `legal.js` (Impressum, Datenschutz, Nutzungsbedingungen, DE+EN) auf den Tag setzen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

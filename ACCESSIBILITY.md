@@ -45,7 +45,7 @@ Automated checks only find some barriers, so reports from everyday use help a lo
 
 ### Reporting a barrier
 
-- **By email:** [lauscher-app@proton.me](mailto:lauscher-app@proton.me). In the app, go to "About Lauscher" → "Message the Developer / Contact".
+- **By email:** [info@lauscher.app](mailto:info@lauscher.app). In the app, go to "About Lauscher" → "Message the Developer / Contact".
 - **On GitHub:** [open an issue](https://github.com/jbkstr/lauscher/issues/new). Issues are public, so please use email for anything personal.
 
 It helps to know what you wanted to do, what happened instead, and which device, browser or assistive technology you use. All of this is optional. You don't need to share screenshots or say anything about your health or a disability.
@@ -95,7 +95,7 @@ Automatische Prüfungen finden nur einen Teil der Barrieren. Rückmeldungen aus 
 
 ### Barrieren melden
 
-- **Per E-Mail:** [lauscher-app@proton.me](mailto:lauscher-app@proton.me). In der App geht das über „Über Lauscher“ → „Nachricht an den Entwickler / Kontakt“.
+- **Per E-Mail:** [info@lauscher.app](mailto:info@lauscher.app). In der App geht das über „Über Lauscher“ → „Nachricht an den Entwickler / Kontakt“.
 - **Auf GitHub:** [eine Meldung schreiben](https://github.com/jbkstr/lauscher/issues/new). Meldungen sind öffentlich, nimm für Persönliches bitte die E-Mail.
 
 Hilfreich ist, was du tun wolltest, was stattdessen passiert ist und welches Gerät, welchen Browser oder welches Hilfsmittel du benutzt. Alles davon ist freiwillig. Du musst weder Bildschirmfotos schicken noch etwas über deine Gesundheit oder eine Behinderung sagen.
