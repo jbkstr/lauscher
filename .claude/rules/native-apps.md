@@ -12,7 +12,17 @@ paths:
 
 # Android- & iOS-App (Capacitor), MIDI & Erinnerungen
 
-**Zurückgestellt:** Hauptprodukt ist die Web-App auf `lauscher.app` ([AGENTS.md](../../AGENTS.md)). Play Store und iOS-Release ruhen, die Android-APK erscheint nur per Release. Deshalb kein Sync nach Web-Änderungen, sondern nur für ein Android-Release (`scripts/sync-android.sh --no-open --skip-build` nach erfolgreichem Build) oder auf Auftrag (`python3 scripts/finish.py --sync-only` für Android und iOS). Beim Ändern gemeinsamer Dateien die nativen Zweige nicht entfernen.
+**Gleichwertig:** Alle Funktionen sollen im Browser, vom Home-Bildschirm und in den Apps für Android und iOS laufen ([AGENTS.md](../../AGENTS.md)). Zurückgestellt ist nur die Veröffentlichung in Play Store und App Store. Synchronisiert werden bei jedem Release beide Projekte (`python3 scripts/finish.py --sync-only` nach erfolgreichem Build) oder auf Auftrag.
+
+## Unterschiede zwischen den Plattformen
+
+Was heute nicht überall läuft. Neue Lücken hier eintragen, geschlossene streichen:
+
+- **Übe-Erinnerungen:** nur in den Apps. Im Browser bräuchten sie einen Server, der Nachrichten verschickt.
+- **Vibration bei Antworten:** nur in den Apps. Chrome auf Android könnte sie auch, Safari auf dem iPhone nicht.
+- **Widgets:** nur Android-App. Für iOS fehlen sie noch, im Browser gibt es sie nicht.
+- **MIDI-Instrumente:** Android-App und Browser mit Web MIDI. Auf dem iPhone kann Safari es nicht, in der iOS-App ist es eingebaut, aber nicht mit einem Instrument geprüft.
+- **Geteilte Links** (Hausaufgaben, Einstellungen, Abgleich) öffnen immer den Browser. In den Apps kommen sie über „Link einfügen“ oder den Code an.
 
 ## Projekte & Sync
 

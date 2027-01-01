@@ -18,6 +18,20 @@ const LAUSCHER_WHATS_NEW_MAX_RELEASES = 5;
 
 const LAUSCHER_WHATS_NEW_RELEASES = [
   {
+    version: "0.72.0-beta",
+    date: "2027-01-01",
+    de: [
+      "„Geräte abgleichen“ gibt es jetzt auch in der Android-App: Übe in der App und mach am Computer auf lauscher.app weiter. Du findest es unter Konto → Lokal & Privat.",
+      "So verbindest du Geräte: Starte den Abgleich auf dem Gerät mit deinem bisherigen Stand und gib den Code auf den anderen ein. Der Fortschritt von beiden bleibt erhalten.",
+      "Freiwillig und verschlüsselt: Die App verbindet sich nur dann mit lauscher.app, wenn du den Abgleich einschaltest. Lesen können die Daten nur deine Geräte."
+    ],
+    en: [
+      "“Sync devices” is now in the Android app, too: practice in the app and carry on at lauscher.app on your computer. You find it under Account → Local & Private.",
+      "How to connect devices: start syncing on the device that has your progress, then enter the code on the others. Progress from both is kept.",
+      "Optional and encrypted: the app only connects to lauscher.app if you turn on syncing. Only your devices can read the data."
+    ]
+  },
+  {
     version: "0.71.0-beta",
     date: "2027-01-01",
     de: [
@@ -83,24 +97,6 @@ const LAUSCHER_WHATS_NEW_RELEASES = [
       "Voluntary listening comparisons for major/minor and fourths/fifths, plus a new listening lesson for your first four intervals.",
       "“Listen Only” now works without looking at the screen (with audible answers and screen wake lock), and automatic comparison after mistakes is on by default.",
       "Learning paths now explain visually how checkmarks work and pick up right where you left off."
-    ]
-  },
-  {
-    version: "0.67.0-beta",
-    date: "2026-12-28",
-    de: [
-      "„Wechselndes Instrument“ unter Lautstärke spielt jede Aufgabe abwechselnd mit Klavier, Gitarre, Streichern, Blechbläsern oder Stimme; deine Instrumentenwahl bleibt beim Neustart erhalten.",
-      "Schnelltests in Lernpfaden lassen dich bekannte Übungen einer Stufe abkürzen; bereits gemeisterte höhere Stufen zählen nun automatisch für leichtere mit.",
-      "Neuer Wissensartikel zur Kodály-Methode mit Hörbeispielen, Handzeichen und Rhythmussilben.",
-      "Neuer Hörvergleich nach Fehlern in den Einstellungen sowie eine größere Anzeige im Modus „Heute nur hören“.",
-      "Einheitliche Übungsnamen in der gesamten App und eine übersichtlichere Tagesübersicht im Übe-Kalender."
-    ],
-    en: [
-      "“Rotating Instrument” under Volume alternates each task across piano, guitar, strings, brass, and voice; your instrument selection is now saved across restarts.",
-      "Quick tests in learning paths let you check off exercises you already know, and mastering a higher level now counts toward lower levels too.",
-      "New Knowledge article on the Kodály Method with audio examples, hand signs, and rhythm syllables.",
-      "New “Play comparison after mistakes” setting and larger sound labels in “Just listening today”.",
-      "Consistent exercise names throughout the app and a cleaner day overview in the practice calendar."
     ]
   }
 ];

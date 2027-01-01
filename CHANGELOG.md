@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.72.0-beta (Build 91) – 2027-01-01
 
 **Added**
 - Sync devices in the installed apps: “Sync devices” under Account → Local & Private now also works in the Android and iOS apps, so the app on your phone and lauscher.app on your computer share the same progress. As before, it is optional, off by default and encrypted on your devices.

@@ -50,13 +50,13 @@ Detailregeln stehen in `.claude/rules/*.md` (`python3 scripts/context.py --topic
 - **Warum:** Hand-Edits werden beim nächsten Build still überschrieben oder erzeugen schwer auffindbare Drift zwischen Quelle und Artefakt.
 - **Konsequenz:** `sw.js`, `i18n/dist/*`, `knowledge/dist/*`, `lauscher-mobile.html`, `samples/*-bundle.js` und `CODEBASE_MAP.md` nur über die Build-Skripte (`finish.py`) erzeugen. Claude Code blockiert Hand-Edits zusätzlich per `PreToolUse`-Hook (`.claude/settings.json`).
 
-## 12. Native-Sync nur fürs Android-Release & Release-APK baut immer der Nutzer
-- **Warum:** Hauptprodukt ist die Web-App (Nr. 13), Syncen ohne Release bringt niemandem etwas; Release-Keystore und APK-Signierung gehören strikt in Nutzerhand.
-- **Konsequenz:** Sync nur in Teil A eines Android-Releases oder auf Auftrag. Im Release-Prozess ([RELEASING.md](RELEASING.md)) stoppt die KI nach Teil A; der Nutzer baut die signierte APK (Teil B), danach folgt Teil C.
+## 12. Native-Sync bei jedem Release & Release-APK baut immer der Nutzer
+- **Warum:** Zwischen zwei Releases bringt ein Sync niemandem etwas; Release-Keystore und APK-Signierung gehören strikt in Nutzerhand.
+- **Konsequenz:** Sync in Teil A eines Releases oder auf Auftrag, immer für Android und iOS, damit beide Projekte denselben Stand haben. Im Release-Prozess ([RELEASING.md](RELEASING.md)) stoppt die KI nach Teil A; der Nutzer baut die signierte APK (Teil B), danach folgt Teil C.
 
-## 13. Hauptprodukt ist die Web-App auf lauscher.app
-- **Warum:** Seit dem Umzug auf `lauscher.app` (Dezember 2026) erreicht die Web-App alle Geräte ohne Store, ist mit jedem Merge aktuell und lässt sich auf den Home-Bildschirm legen. Play Store und iOS-Release sind deshalb zurückgestellt, nicht gestrichen.
-- **Konsequenz:** Neues zuerst für Browser und Home-Bildschirm-App bauen und dort prüfen. Nativer Code bleibt lauffähig, wird aber nicht ausgebaut. Die Android-APK bleibt ein Zusatzangebot unter `lauscher.app/android`.
+## 13. Web-App, Android-App und iOS-App sind gleichwertig
+- **Warum:** Seit dem Umzug auf `lauscher.app` (Dezember 2026) erreicht die Web-App alle Geräte ohne Store und ist mit jedem Merge aktuell. Play Store und App Store sind deshalb zurückgestellt. Daraus war zuerst abgeleitet worden, die Apps nicht mehr auszubauen. Der Nutzer hat das am 01.01.2027 richtiggestellt: Alle Funktionen sollen überall laufen.
+- **Konsequenz:** Zurückgestellt ist nur die Veröffentlichung in den Stores. Neues entsteht für alle Plattformen zugleich. Was technisch nur auf einer geht, steht in [native-apps.md](.claude/rules/native-apps.md) unter „Unterschiede zwischen den Plattformen“.
 
 ## 14. Die Android-APK kommt von lauscher.app, zusammengesetzt aus Teilen
 - **Warum:** GitHub-Releases sind bei einem privaten Repo für Besucher nicht erreichbar, und Cloudflare nimmt je Datei höchstens 25 MiB an (APK: rund 29 MB).
