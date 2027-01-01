@@ -16,7 +16,8 @@ const TAB_READ_SKIPPED_MS = 1800;
 const TAB_READ_TAP_GUARD_MS = 250;  // Doppeltipp auf die richtige Antwort überspringt nichts
 
 const TAB_READ_LEVELS = Object.freeze({
-  1: Object.freeze({ frets: Object.freeze([0, 3]), asks: "string" }),
+  // Nur leere Saiten: So heißt der Ton wie die Saite, und wer den Ton nennt, liegt nicht daneben
+  1: Object.freeze({ frets: Object.freeze([0, 0]), asks: "string" }),
   2: Object.freeze({ frets: Object.freeze([0, 3]), asks: "note", naturals: true }),
   3: Object.freeze({ frets: Object.freeze([0, 4]), asks: "note", naturals: false }),
   4: Object.freeze({ frets: Object.freeze([5, 12]), asks: "note", naturals: true })
@@ -245,7 +246,7 @@ function renderTabReadPanel(ex) {
   const beats = ex.tabQueue.map((place, i) => ({ notes: [place], state: i ? "dim" : ex.tabMark }));
   const strings = TAB_INSTRUMENTS[ex.instrument].strings.length;
   const names = isStringTask ? null : getTabStringNames(ex.instrument);
-  const shared = { strings, names, bar: false, label: describeTabReadPlace(ex) };
+  const shared = { strings, names, bar: false, label: describeTabReadPlace(ex), markString: isStringTask ? ex.tabQueue[0].s : null };
   const mark = { ok: " is-correct", err: " is-wrong" }[ex.tabMark] || "";
   grid.className = "bars-grid is-notation";
   // Beide Fassungen liegen bereit, CSS zeigt eine davon. So passt das Bild auch nach dem Drehen des Geräts.
@@ -275,12 +276,15 @@ function renderTabReadStage(ex) {
 }
 
 function renderTabReadExercise({ ex }) {
-  const [from, to] = getTabReadConfig(ex.level).frets;
+  const { frets: [from, to], asks } = getTabReadConfig(ex.level);
+  const isStringTask = asks === "string";
   document.getElementById("moduleTitleText").textContent = tr("Tabs lesen", "Reading tabs");
-  document.getElementById("targetBarBadge").textContent = tf("Stufe {lvl} • Bund {from}–{to}", "Level {lvl} • Frets {from}–{to}", { lvl: ex.level, from, to });
-  document.getElementById("inputPromptText").textContent = getFirstStepText(ex, "prompt") ?? (getTabReadConfig(ex.level).asks === "string"
-    ? tr("Saite der ersten Zahl:", "String of the first number:")
-    : tr("Ton der ersten Zahl:", "Note of the first number:"));
+  document.getElementById("targetBarBadge").textContent = isStringTask
+    ? tf("Stufe {lvl} • {lbl}", "Level {lvl} • {lbl}", { lvl: ex.level, lbl: tr("Leere Saiten", "Open strings") })
+    : tf("Stufe {lvl} • Bund {from}–{to}", "Level {lvl} • Frets {from}–{to}", { lvl: ex.level, from, to });
+  document.getElementById("inputPromptText").textContent = isStringTask
+    ? FIRST_STEP_TEXTS.tab.prompt()
+    : tr("Ton der ersten Zahl:", "Note of the first number:");
   renderTabReadPanel(ex);
   bindTabReadKeys();
   prefetchTabInstrumentStem(ex.instrument);
@@ -501,7 +505,7 @@ const TAB_READ_TUTORIAL = {
   buildCuratedExample(baseEx) {
     const level = baseEx?.level || 1;
     const instrument = baseEx?.instrument || getTabInstrument();
-    return { ...buildTabReadExercise(level, fillTabReadQueue([{ s: 2, f: level < 4 ? 2 : 7 }], level, instrument), instrument), isTutorialDemo: true };
+    return { ...buildTabReadExercise(level, fillTabReadQueue([{ s: 2, f: { 1: 0, 4: 7 }[level] ?? 2 }], level, instrument), instrument), isTutorialDemo: true };
   },
   guided: {
     get mode() { return state.currentExercise?.isTabKeyboard ? "keyboard" : "choice"; },

@@ -35,9 +35,9 @@ module.exports = t => {
     return state.currentExercise;
   }
 
-  t.test("Stufen haben 24, 17, 30 und 30 Griffstellen, jede mit genau einer richtigen Antwort", { tier: "fast" }, ctx => {
+  t.test("Stufen haben 6, 17, 30 und 30 Griffstellen, jede mit genau einer richtigen Antwort", { tier: "fast" }, ctx => {
     ctx.resetAppState();
-    assert.deepEqual(LEVELS.map(lvl => sb.getTabReadPlaces(lvl).length), [24, 17, 30, 30]);
+    assert.deepEqual(LEVELS.map(lvl => sb.getTabReadPlaces(lvl).length), [6, 17, 30, 30]);
     for (const level of LEVELS) {
       const places = Array.from(sb.getTabReadPlaces(level));
       assert.equal(new Set(places.map(idOf)).size, places.length);
@@ -97,7 +97,7 @@ module.exports = t => {
   });
 
   t.test("Ein Fehler kommt an Platz 3 bis 5 der Reihe wieder, in Stufe 1 als Saite", ctx => {
-    for (const [level, place, wrong, right] of [[1, { s: 3, f: 1 }, "2", "3"], [2, { s: 2, f: 2 }, "0", "4"]]) {
+    for (const [level, place, wrong, right] of [[1, { s: 3, f: 0 }, "2", "3"], [2, { s: 2, f: 2 }, "0", "4"]]) {
       const { state } = setup(ctx, level);
       const others = level === 1 ? [0, 1, 0, 1, 0].map(s => ({ s, f: 0 })) : [0, 1, 0, 1, 0].map(s => ({ s, f: 0 }));
       const ex = useQueue(state, level, [place, ...others]);
@@ -136,14 +136,21 @@ module.exports = t => {
         if (level === 1) {
           assert.equal(spoken, `Linie ${6 - place.s} von oben, Zahl ${place.f}`);
           assert.ok(!/Saite/.test(spoken));
+          // Leere Saite: Der Ton, der klingt, heißt wie die gesuchte Saite
+          assert.equal(sb.getTabReadNoteName(place), sb.getTabReadStringName(place.s).toUpperCase());
         } else {
           assert.ok(!sb.getTabReadHint(ex).includes(` ${ex.targetItem.short}.`), sb.getTabReadHint(ex));
         }
         assert.ok(sb.explainTabReadPlace(ex).length > 10);
       }
     }
+    const markedLines = () => [...new Set(Array.from(sb.document.getElementById("barsGrid").innerHTML.matchAll(/<line class="is-marked"[^>]* y1="([\d.]+)"/g), m => m[1]))];
+    const first = setup(ctx, 1).state.currentExercise;
+    sb.renderTabReadPanel(first);
+    assert.equal(markedLines().length, 2, "je Fassung genau eine Linie markiert");
     const { state } = setup(ctx, 4);
     sb.renderTabReadPanel(state.currentExercise);
+    assert.equal(markedLines().length, 0, "ab Stufe 2 ist der Ton gefragt, keine Linie");
     const panel = sb.document.getElementById("barsGrid").innerHTML;
     assert.deepEqual(checkMarkup(panel, "Reihe"), []);
     assert.equal((panel.match(/class="tab-digit"/g) || []).length, 6 + 4);

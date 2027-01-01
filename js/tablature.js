@@ -90,6 +90,7 @@ function getTabPictureMetrics(beats, { strings, gap, digit, rhythm = false, numb
  *   rhythm (Hälse und Balken unter den Linien, Halbe und Ganze eingekreist), numbers (Schläge unten durchzählen),
  *   clef („TAB“), bar (Schlussstrich), lead/tail (Luft vor der ersten/nach der letzten Zahl),
  *   slots (Plätze je Zeile, damit mehrere Zeilen gleich weit laufen), firstBeat (Zählung über Zeilen hinweg),
+ *   markString (diese Linie hervorheben, Index wie s),
  *   label (Vorlesetext; ohne ihn ist das Bild für Bildschirmleser ausgeblendet)
  */
 function buildTabSVG(beats, options = {}) {
@@ -186,9 +187,10 @@ function buildTabSVG(beats, options = {}) {
   let lines = "";
   for (let s = 0; s < strings; s++) {
     const y = n(lineY(s));
+    const mark = s === options.markString ? ` class="is-marked"` : "";
     let from = x0;
     cuts[s].sort((a, b) => a[0] - b[0]).concat([[x1, x1]]).forEach(([a, b]) => {
-      if (a > from) lines += `<line x1="${n(from)}" y1="${y}" x2="${n(a)}" y2="${y}"/>`;
+      if (a > from) lines += `<line${mark} x1="${n(from)}" y1="${y}" x2="${n(a)}" y2="${y}"/>`;
       from = Math.max(from, b);
     });
   }

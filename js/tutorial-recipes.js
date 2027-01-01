@@ -3075,7 +3075,7 @@ const FIRST_STEP_RECIPES = {
     guided: {
       mode: "choice",
       skipListen: true,
-      actTitle: ex => tf("Die erste Zahl steht auf Saite {n}", "The first number is on string {n}", { n: ex.targetItem.short }),
+      actTitle: ex => tf("Die markierte Saite ist {n}", "The highlighted string is {n}", { n: ex.targetItem.short }),
       actText: () => tr("Tippe unten auf die leuchtende Antwort.", "Tap the glowing answer below."),
       doneTitle: () => tr("Genau so geht’s", "That’s how it works"),
       doneText: () => tr("Danach rückt die nächste Zahl nach vorn.", "Then the next number moves up.")
