@@ -77,10 +77,12 @@ function extractRefBodyTextForSearch(refKey) {
     }
     if (refKey === "tablature") return stripKnowledgeHtmlToText(renderTablatureReferenceHTML());
     if (refKey === "vocals" && typeof renderVocalsReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderVocalsReferenceHTML());
+      const html = renderVocalsReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "sing-and-play" && typeof renderSingAndPlayReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderSingAndPlayReferenceHTML());
+      const html = renderSingAndPlayReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "intonation" && typeof renderIntonationReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderIntonationReferenceHTML());
@@ -92,7 +94,8 @@ function extractRefBodyTextForSearch(refKey) {
       return stripKnowledgeHtmlToText(renderProductionReferenceHTML());
     }
     if (refKey === "arranging" && typeof renderArrangingReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderArrangingReferenceHTML());
+      const html = renderArrangingReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "rhythm-instruments" && typeof getLocalizedRhythmInstrumentsData === "function") {
       return getLocalizedRhythmInstrumentsData().map(i => `${i.name} ${i.origin || ""} ${i.desc || ""}`).join(" ");
