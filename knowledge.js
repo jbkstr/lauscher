@@ -1218,157 +1218,102 @@ function getLocalizedChordsReferenceCopy() {
   return pickLocalizedKnowledgeData("chordsReferenceCopy");
 }
 
-function renderChordLexiconCardsHTML(familyFilter = "all") {
-  const all = getLocalizedChordsEncyclopedia();
+/** Text zu einem Akkord des Lexikons. Töne, Aufbau in Halbtönen und Stufen zeigt die Klaviatur daneben. */
+function renderChordLexiconTextHTML(entry) {
   const copy = getLocalizedChordsReferenceCopy();
-  const filtered = familyFilter === "all"
-    ? all
-    : all.filter(ch => ch.family === familyFilter);
-
-  return filtered.map(ch => `
-    <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag ${ch.tagClass}">${ch.badge}</span>
-        <span class="k-ratio-chip" dir="ltr">${ch.formula}</span>
-      </div>
-      <h4>${ch.name}</h4>
-      <div class="k-meta-box">
-        <div><strong>${copy.lblNotesC}</strong> <code dir="ltr">${ch.notesC}</code></div>
-        <div><strong>${copy.lblStructure}</strong> ${ch.structure}</div>
-      </div>
-      <p><strong>${copy.lblCharacter}</strong> ${ch.character}</p>
-      <p><strong>${copy.lblUsage}</strong> ${ch.usage}</p>
-      <div class="k-btn-row">
-        <button type="button" class="btn-tool" data-play-chord-offsets="${ch.offsets.join(",")}" data-chord-bass="${ch.bassMidi}" data-chord-play-mode="block">${copy.btnBlock}</button>
-        <button type="button" class="btn-tool" data-play-chord-offsets="${ch.offsets.join(",")}" data-chord-bass="none" data-chord-play-mode="arp-up">${copy.btnArpUp}</button>
-        <button type="button" class="btn-tool" data-play-chord-offsets="${ch.offsets.join(",")}" data-chord-bass="none" data-chord-play-mode="arp-down">${copy.btnArpDown}</button>
-      </div>
-    </article>
-  `).join("");
+  return `
+    <span class="k-figure-heading">${entry.name}</span>
+    <span class="k-figure-meta">${entry.structure}</span>
+    <p><strong>${copy.lblCharacter}</strong> ${entry.character}</p>
+    <p><strong>${copy.lblUsage}</strong> ${entry.usage}</p>
+  `;
 }
 
-function renderChordsReferenceHTML(familyFilter = "all") {
+// Zwei Oktaven übereinander: 9, 11 und 13 stehen genau über 2, 4 und 6
+function renderChordExtensionTableHTML(copy) {
+  const row = (label, first) => `
+    <tr>
+      <th scope="row">${label}</th>
+      ${[0, 1, 2, 3, 4, 5, 6].map(i => `<td${[1, 3, 5].includes(i) ? ` class="${first === 1 ? "is-source" : "is-target"}"` : ""}>${first + i}</td>`).join("")}
+    </tr>`;
+  return `<table class="k-figure-table is-extensions" dir="ltr"><tbody>${row(copy.sec5ExtHigh, 8)}${row(copy.sec5ExtLow, 1)}</tbody></table>`;
+}
+
+const CHORD_RECIPE_COLUMNS = Object.freeze(["1", "2", "3", "5", "♭7", "7", "9"]);
+const CHORD_RECIPES = Object.freeze([
+  { symbol: "Csus2", degrees: ["1", "2", "5"], sound: "48:60,62,67" },
+  { symbol: "Cadd9", degrees: ["1", "3", "5", "9"], sound: "48:60,64,67,74" },
+  { symbol: "C9", degrees: ["1", "3", "5", "♭7", "9"], sound: "48:60,64,67,70,74" },
+  { symbol: "Cmaj9", degrees: ["1", "3", "5", "7", "9"], sound: "48:60,64,67,71,74" }
+]);
+
+function renderChordRecipeTableHTML() {
+  return `
+    <table class="k-figure-table is-recipe" dir="ltr">
+      <thead><tr><td></td>${CHORD_RECIPE_COLUMNS.map(col => `<th scope="col">${col}</th>`).join("")}</tr></thead>
+      <tbody>${CHORD_RECIPES.map(({ symbol, degrees, sound }) => `
+        <tr>
+          <th scope="row"><button type="button" class="btn-tool" data-play-chord-seq="${sound}">▶ ${symbol}</button></th>
+          ${CHORD_RECIPE_COLUMNS.map(col => `<td>${degrees.includes(col) ? `<span class="k-figure-dot">${col}</span>` : ""}</td>`).join("")}
+        </tr>`).join("")}</tbody>
+    </table>`;
+}
+
+function renderChordsReferenceHTML() {
   const copy = getLocalizedChordsReferenceCopy();
-  const all = getLocalizedChordsEncyclopedia();
-  const countBy = fam => all.filter(c => c.family === fam).length;
+  const head = (tone, tag, chip, title, chipAttr = "") => `
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-${tone}">${tag}</span>
+          <span class="k-ratio-chip"${chipAttr}>${chip}</span>
+        </div>
+        <h4>${title}</h4>`;
 
   return `
     <div class="knowledge-list">
       <!-- 1. Grundprinzip: Terzschichtung -->
       <article class="knowledge-card">
-        <div class="k-card-top-row">
-          <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
-          <span class="k-ratio-chip">${copy.sec1Chip}</span>
-        </div>
-        <h4>${copy.sec1Title}</h4>
+        ${head("peach", copy.sec1Tag, copy.sec1Chip, copy.sec1Title)}
         <p>${copy.sec1Lead}</p>
-        <div class="k-compare-grid">
-          <div class="k-compare-box is-peach">
-            <h5>${copy.sec1MajorTitle}</h5>
-            <p>${copy.sec1MajorText}</p>
-          </div>
-          <div class="k-compare-box is-sage">
-            <h5>${copy.sec1MinorTitle}</h5>
-            <p>${copy.sec1MinorText}</p>
-          </div>
-        </div>
-        <div class="k-btn-row" style="margin-top:0.5rem;">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,7" data-chord-bass="48" data-chord-play-mode="build">${copy.sec1BtnBuildMaj}</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7" data-chord-bass="48" data-chord-play-mode="build">${copy.sec1BtnBuildMin}</button>
-          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|48:60,63,67|48:60,64,67" data-step-ms="1050">${copy.sec1BtnCompare}</button>
-        </div>
+        ${renderKnowledgeFigureHTML("chord-build")}
+        <p>${copy.sec1After}</p>
       </article>
 
-      <!-- 2. Filterbares Akkord-Lexikon -->
-      <article class="knowledge-card chord-lexicon-heading">
-        <div class="k-card-top-row">
-          <span class="k-card-tag tag-sage">${copy.lexTag}</span>
-          <span class="k-ratio-chip">${copy.lexChip}</span>
-        </div>
-        <h4>${copy.lexTitle}</h4>
+      <!-- 2. Akkord-Lexikon -->
+      <article class="knowledge-card">
+        ${head("sage", copy.lexTag, copy.lexChip, copy.lexTitle)}
         <p>${copy.lexIntro}</p>
-        <div class="k-filter-row" aria-label="${copy.filterAria}" style="margin-top:0.45rem;">
-          <button type="button" class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" aria-pressed="${familyFilter === "all"}" data-chfilter="all">${copy.filterAll} (${all.length})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "triad" ? "active" : ""}" aria-pressed="${familyFilter === "triad"}" data-chfilter="triad">${copy.filterTriad} (${countBy("triad")})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "sus" ? "active" : ""}" aria-pressed="${familyFilter === "sus"}" data-chfilter="sus">${copy.filterSus} (${countBy("sus")})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "seventh" ? "active" : ""}" aria-pressed="${familyFilter === "seventh"}" data-chfilter="seventh">${copy.filterSeventh} (${countBy("seventh")})</button>
-          <button type="button" class="k-filter-pill ${familyFilter === "extended" ? "active" : ""}" aria-pressed="${familyFilter === "extended"}" data-chfilter="extended">${copy.filterExtended} (${countBy("extended")})</button>
-        </div>
+        ${renderKnowledgeFigureHTML("chord-lexicon")}
       </article>
-
-      <div class="knowledge-list" id="chordsRefCards">
-        ${renderChordLexiconCardsHTML(familyFilter)}
-      </div>
 
       <!-- 3. Akkordumkehrungen & Slash-Chords -->
       <article class="knowledge-card">
-        <div class="k-card-top-row">
-          <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
-          <span class="k-ratio-chip" dir="ltr">${copy.sec3Chip}</span>
-        </div>
-        <h4>${copy.sec3Title}</h4>
+        ${head("lilac", copy.sec3Tag, copy.sec3Chip, copy.sec3Title, ' dir="ltr"')}
         <p>${copy.sec3Lead}</p>
-        <ul class="article-steps-list">
-          ${copy.sec3Steps.map(step => `<li>${step}</li>`).join("")}
-        </ul>
-        <div class="k-btn-row" style="margin-top:0.5rem;">
-          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,7" data-chord-bass="48" data-chord-play-mode="block">${copy.sec3BtnRoot}</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="4,7,12" data-chord-bass="52" data-chord-play-mode="block">${copy.sec3BtnInv1}</button>
-          <button type="button" class="btn-tool" data-play-chord-offsets="7,12,16" data-chord-bass="55" data-chord-play-mode="block">${copy.sec3BtnInv2}</button>
-          <button type="button" class="btn-tool" data-play-chord-seq="53:59,62,67|52:60,64,67" data-step-ms="1050">${copy.sec3BtnInv3}</button>
-          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|47:59,62,67|45:60,64,69|43:60,64,67|41:60,65,69" data-step-ms="860">${copy.sec3BtnWalkdown}</button>
-        </div>
+        ${renderKnowledgeFigureHTML("chord-inversions")}
+        <p>${copy.sec3Slash}</p>
+        <h5>${copy.sec3WalkTitle}</h5>
+        ${renderKnowledgeFigureHTML("chord-walkdown")}
       </article>
 
       <!-- 4. Diatonische Stufenakkorde -->
       <article class="knowledge-card">
-        <div class="k-card-top-row">
-          <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
-          <span class="k-ratio-chip">${copy.sec4Chip}</span>
-        </div>
-        <h4>${copy.sec4Title}</h4>
+        ${head("peach", copy.sec4Tag, copy.sec4Chip, copy.sec4Title)}
         <p>${copy.sec4Lead}</p>
-        <p style="margin-top:0.35rem;margin-bottom:0.15rem;"><strong>${copy.sec4MajorLabel}</strong></p>
-        <div class="chord-degree-strip">
-          ${copy.sec4MajorDegrees.map(d => `
-            <button type="button" class="chord-degree-btn ${d.cls}" data-play-chord-seq="${d.seq}">
-              <span class="chord-deg-roman" dir="ltr">${d.roman}</span>
-              <span class="chord-deg-name" dir="ltr">${d.name}</span>
-              <span class="chord-deg-sub">${d.sub}</span>
-            </button>
-          `).join("")}
-        </div>
-        <p style="margin-top:0.65rem;margin-bottom:0.15rem;"><strong>${copy.sec4MinorLabel}</strong></p>
-        <div class="chord-degree-strip">
-          ${copy.sec4MinorDegrees.map(d => `
-            <button type="button" class="chord-degree-btn ${d.cls}" data-play-chord-seq="${d.seq}">
-              <span class="chord-deg-roman" dir="ltr">${d.roman}</span>
-              <span class="chord-deg-name" dir="ltr">${d.name}</span>
-              <span class="chord-deg-sub">${d.sub}</span>
-            </button>
-          `).join("")}
-        </div>
-        <div class="k-btn-row" style="margin-top:0.6rem;">
-          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|50:62,65,69|52:64,67,71|53:65,69,72|55:67,71,74|57:69,72,76|59:71,74,77|60:72,76,79" data-step-ms="720">${copy.sec4BtnMajScale}</button>
-          <button type="button" class="btn-tool" data-play-chord-seq="45:57,60,64|47:59,62,65|48:60,64,67|50:62,65,69|52:64,67,71|53:65,69,72|55:67,71,74|57:69,72,76" data-step-ms="720">${copy.sec4BtnMinScale}</button>
-        </div>
+        ${renderKnowledgeFigureHTML("chord-degrees")}
       </article>
 
       <!-- 5. Optionstöne, Voicings & Stimmführung -->
       <article class="knowledge-card">
-        <div class="k-card-top-row">
-          <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
-          <span class="k-ratio-chip" dir="ltr">${copy.sec5Chip}</span>
-        </div>
-        <h4>${copy.sec5Title}</h4>
-        <ul class="k-physics-list">
-          ${copy.sec5Items.map(item => `<li>${item}</li>`).join("")}
-        </ul>
-        <div class="k-btn-row" style="margin-top:0.5rem;">
-          <button type="button" class="btn-tool" data-play-chord-seq="48:60,62,67|48:60,64,67,74|48:60,64,67,71,74" data-step-ms="1150">${copy.sec5BtnCompare9}</button>
-          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|45:57,60,64|41:53,57,60|43:55,59,62|48:60,64,67" data-step-ms="820">${copy.sec5BtnJumpy}</button>
-          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|45:60,64,69|41:60,65,69|43:59,62,67|48:60,64,67" data-step-ms="820">${copy.sec5BtnSmooth}</button>
-        </div>
+        ${head("sage", copy.sec5Tag, copy.sec5Chip, copy.sec5Title, ' dir="ltr"')}
+        <h5>${copy.sec5ExtTitle}</h5>
+        <p>${copy.sec5ExtText}</p>
+        ${renderChordExtensionTableHTML(copy)}
+        <h5>${copy.sec5MixTitle}</h5>
+        <p>${copy.sec5MixText}</p>
+        ${renderChordRecipeTableHTML()}
+        <p>${copy.sec5Guide}</p>
+        <h5>${copy.sec5VoiceTitle}</h5>
+        ${renderKnowledgeFigureHTML("chord-voice-leading")}
       </article>
 
       <!-- 6. Lead-Sheet-Spickzettel: Akkordsymbole lesen -->

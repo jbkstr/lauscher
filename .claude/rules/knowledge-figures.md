@@ -1,0 +1,30 @@
+---
+paths:
+  - "js/knowledge-figures*.js"
+  - "css/knowledge-figures.css"
+  - "knowledge/copy/*.js"
+  - "knowledge/references/*.js"
+---
+# Grafiken im Wissen
+
+Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Modul „Akkorde“ (`renderChordsReferenceHTML`, [js/knowledge-figures-chords.js](../../js/knowledge-figures-chords.js)).
+
+## Umbau eines Moduls
+
+- **Was das Bild zeigt, steht nicht noch einmal im Text.** Der Absatz nennt die Idee in ein bis drei Sätzen, das Bild den Aufbau, die Bildunterschrift die eine Sache, auf die man achten soll. Nachschlagelisten zeigen eine Auswahl und einen Eintrag statt aller Karten untereinander.
+- **Fachliche Aussagen nicht streichen**, ohne dass Bild oder Bildunterschrift sie übernehmen. Die Texte sind fachlich geprüft (PR 262 und 265): alte und neue Fassung Satz für Satz vergleichen.
+- **Interaktiv nur, wenn der Vergleich etwas erklärt** (Dur gegen Moll, Springen gegen kurze Wege). Sonst ein stehendes Bild. Ein Tipp zeigt und spielt das Gewählte zugleich.
+- **Nüchtern:** keine Figuren, Gesichter, Konfetti oder Metaphern im Bild. Bewegung nur, wenn sie etwas zeigt (ein Ton wandert), und nie bei reduzierter Bewegung.
+- Geänderte Texte in `knowledge/copy/` nur mit `de` und `en` stehen lassen, damit `knowledge-batch.py` sie für die übrigen Sprachen als offen meldet.
+
+## Bausteine
+
+- **Rahmen:** `registerKnowledgeFigure(id, def)` und `${renderKnowledgeFigureHTML(id)}` im Renderer. Auswahl, Bild, Bildunterschrift, Hörknöpfe, Ansage, Fokus und wandernde Marken laufen von selbst, die Felder von `def` stehen in [js/knowledge-figures.js](../../js/knowledge-figures.js). `bindKnowledgeAudioButtons` bindet die Grafiken mit.
+- **Klaviatur:** `buildFigureKeyboardSVG` mit Tönen, Klammern (`buildFigureStackBrackets`: Halbtöne) und Wanderpfeilen. Tonumfang innerhalb einer Grafik gleich lassen, damit man vergleichen kann.
+- **Stimmenlinien:** `buildFigureVoiceLinesSVG` für Stimmführung, Basslinien, Melodien und Kontrapunkt. Liegende Töne sind breite Linien.
+- **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen) und `.is-recipe` (Bauplan-Raster).
+- **Ton:** `playKnowledgeChord` und `playKnowledgeChordSequence` (js/knowledge-demos.js). `onStep` meldet den hörbaren Schritt für die Hervorhebung.
+- **Farben:** Grundton Salbei, Terz Pfirsich, Quinte Flieder, Septime dunkel, Farbton umrandet, überall gleich und nie ohne Zahl oder Tonnamen. Tonnamen über `formatFigureToneName`, damit H/B und Es/E♭ der Einstellung folgen.
+- **Neues Thema:** eigene Datei `js/knowledge-figures-<thema>.js`, Platzhalter in `index.html`, Eintrag in `LAZY_MODULE_SPECS` und dort in den `deps` von `knowledge-ui`, dazu `text-smoke-scope.py`, `i18n-batch.py` und `scripts/tests/lib/suites.js`. Neue allgemeine Bausteine in `js/knowledge-figures.js`, ihre SVG-Klassen auch in `css/forced-colors.css`.
+- **Suche:** In `extractRefBodyTextForSearch` `collectKnowledgeFigureCaptions(html)` anhängen, sonst findet sie nur den Startzustand.
+- **Test:** Je Thema eine eigene Datei `scripts/tests/knowledge-figures-<thema>.test.js` mit Suite (Vorlage `knowledge-figures.test.js`). Prüfen, dass Bild, Klang und Text dieselben Töne nennen.
