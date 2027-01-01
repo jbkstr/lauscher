@@ -5,12 +5,22 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
-- Open shared links where you want: in the Android app, a new switch under Settings → App & Data decides whether homework, settings and device sync links open in the app or in your browser. If a link opens in the browser on Android, its card now has an “Open in the app” button.
-- Devices now sync regularly: while Lauscher is open, it picks up changes from your other devices about every five minutes, never in the middle of an exercise, an exam or while you type. A new switch “Sync automatically” under Account → Local & Private → “Sync devices” turns this off for each device, then it only syncs when you tap “Sync now”.
+- With practice statistics and progress hints enabled, a warm ripple reveals new notes on the home screen after 1, 5 and 15 minutes of active practice each day. With reduced motion, the notes appear immediately.
+- Already using Lauscher on another device? You can now connect a new one right during setup, just after choosing your language. Enter the code from your other device and your progress is there, without answering the setup questions.
+
+**Changed**
+- The staff on the home screen flows gently behind Lauschebär. A faint reflection occasionally passes over the lines and notes. Tap for a new thought to send a stronger ripple along the lines. Concert Hall adds broader, slower waves and a champagne sheen. Analog Studio adds a subtle pulse, a soft echo on tap and an amber reflection. Reduced motion keeps the staff still.
+- In Midnight Jazz, the lines swing gently under a honey-coloured reflection. In Sound Cosmos, an aurora glides across the drifting lines and new notes glow first in ice blue, then in gold.
 
 **Improved**
 - The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
 - The “Cadences”, “Melody” and “Counterpoint” theory pages now show their ideas as pictures you can tap and hear. See where a cadence builds and releases tension, follow the voices of 19 chord progressions, watch a motif change shape, and compare the four kinds of motion, the five species, canon and fugue voice by voice.
+
+## 0.73.0-beta (Build 92) – 2027-01-01
+
+**Added**
+- Open shared links where you want: in the Android app, a new switch under Settings → App & Data decides whether homework, settings and device sync links open in the app or in your browser. If a link opens in the browser on Android, its card now has an “Open in the app” button.
+- Devices now sync regularly: while Lauscher is open, it picks up changes from your other devices about every five minutes, never in the middle of an exercise, an exam or while you type. A new switch “Sync automatically” under Account → Local & Private → “Sync devices” turns this off for each device, then it only syncs when you tap “Sync now”.
 
 ## 0.72.0-beta (Build 91) – 2027-01-01
 

@@ -1419,7 +1419,7 @@ registerData("COUNTERPOINT_REFERENCE_COPY", {
     "es": "5. Imitación, Canon y Fuga",
     "it": "5. Imitazione, Canone e Fuga",
     "nl": "5. Imitatie, canon & fuga",
-    "da": "5. Imitation, kanon & fuge",
+    "da": "5. Imitation, kanon & fuga",
     "no": "5. Imitasjon, kanon & fuge",
     "pl": "5. Imitacja, Kanon i Fuga",
     "cs": "5. Imitace, kánon a fuga",
