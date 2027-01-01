@@ -28,4 +28,4 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 - **Farben:** Grundton Salbei, Terz Pfirsich, Quinte Flieder, Septime dunkel, Farbton umrandet, überall gleich und nie ohne Zahl oder Tonnamen. Tonnamen über `formatFigureToneName`, damit H/B und Es/E♭ der Einstellung folgen.
 - **Neues Thema:** eigene Datei `js/knowledge-figures-<thema>.js`, Platzhalter in `index.html`, Eintrag in `LAZY_MODULE_SPECS` und dort in den `deps` von `knowledge-ui`, dazu `text-smoke-scope.py`, `i18n-batch.py` und `scripts/tests/lib/suites.js`. Neue allgemeine Bausteine in `js/knowledge-figures.js`, ihre SVG-Klassen auch in `css/forced-colors.css`.
 - **Suche:** In `extractRefBodyTextForSearch` `collectKnowledgeFigureCaptions(html)` anhängen, sonst findet sie nur den Startzustand.
-- **Test:** In `knowledge-figures.test.js` prüfen, dass Bild, Klang und Text dieselben Töne nennen.
+- **Test:** Je Thema eine eigene Datei `scripts/tests/knowledge-figures-<thema>.test.js` mit Suite (Vorlage `knowledge-figures.test.js`). Prüfen, dass Bild, Klang und Text dieselben Töne nennen.
