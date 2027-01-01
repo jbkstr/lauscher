@@ -10,6 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Claude 1 | Neue Kontaktadresse `info@lauscher.app` in App, Rechtstexten, Seite für Lehrkräfte und Erklärung zur Barrierefreiheit. Installierte Android-Apps zeigen bis zum nächsten Release die alte Adresse, das Postfach bleibt dafür bestehen. | – |
 | 31.12.2026 | Claude 1 | Code-Umbau in 17 Schritten abgeschlossen, für Nutzer ändert sich nichts: große Dateien geteilt, Doppeltes zusammengelegt, `app.js` in benannte Start-Abschnitte gegliedert (Dateikarte: `--topic architecture`). `check-project.py` meldet ungenutzte Namen, `check-moves.py` weist reines Verschieben nach, die Suite `saved-data` hält IDs, geteilte Links und alte Profile fest, jeder Pull Request prüft den App-Start im Browser (`browser-check.py --start`). | [266](https://github.com/jbkstr/lauscher/pull/266) und folgende |
 | 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Die kleine Sexte in „Intonation“, Stufe 4, klingt jetzt über Grundton, kleiner Terz und Oktave, damit die Schwebung hörbar ist. | [265](https://github.com/jbkstr/lauscher/pull/265) |
 | 31.12.2026 | Codex | Barrierefreiheit: Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung. | [264](https://github.com/jbkstr/lauscher/pull/264) |
@@ -17,7 +18,6 @@
 
 ## Gerade in Arbeit
 
-- **Kontaktadresse `info@lauscher.app`** (Claude 1, Zweig `claude/project-thread-gww2an`): Alle Stellen sind umgestellt. Erst mergen, wenn die Adresse nachweislich E-Mails empfängt und sendet. Beim Merge das Datum „Stand“ in `legal.js` (Impressum, Datenschutz, Nutzungsbedingungen, DE+EN) auf den Tag setzen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
