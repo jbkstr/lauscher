@@ -50,6 +50,8 @@ paths:
 - **Statistik löschen** erhöht `statsEpoch` (`noteDeviceSyncStatsReset`) und gilt damit für alle Geräte. Mit ausgeschalteter Statistik reicht ein Gerät die der anderen unverändert weiter.
 - **Profil ersetzen oder zurücksetzen** trennt das Gerät (`leaveDeviceSync`), sonst käme der alte Stand zurück. Neue Wege dieser Art müssen das auch tun.
 - **Übernommen wird nur in Ruhe** (`canApplyDeviceSync`): nicht in Übung, Prüfung, Editor, offenem Fenster, bei laufendem Ton oder „Rückgängig“.
+- **Von selbst** läuft der Abgleich beim Öffnen, bei der Rückkehr, beim Verlassen, eine Minute nach eigenen Änderungen und sonst alle fünf Minuten (`pollDeviceSync`), nur sichtbar und nur, wenn `canApplyDeviceSync` es erlaubt. Neue Ansichten mit laufender Aufgabe dort eintragen. Liegt Fremdes bereit und darf nicht herein (`busy`), fragt die App nicht erneut an (`isDeviceSyncHeld`). Tippen, Scrollen und ein Textfeld mit Fokus verschieben das Übernehmen, Ansicht, Scrollstand und Fokus bleiben. Schalter `auto` je Gerät, aus: nur „Jetzt abgleichen“.
+- **Anfragen** kosten beim Gratis-Tarif von Cloudflare (100.000 am Tag für alle zusammen): höchstens 12 je Stunde und offenem, ruhigem Gerät. Takt nicht ohne Rechnung verkürzen.
 - **Beendet** gilt der Abgleich nur, wenn der Server mit 404 **und** `Sync-Revision` antwortet. Jede andere Störung heißt „offline“.
 - Code und Zustand (`lauschebaer_device_sync_v1`) stehen in keiner Sicherung, keinem Protokoll und nicht in der Adresse (`captureDeviceSyncLink` bereinigt sie sofort).
 

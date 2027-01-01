@@ -5085,8 +5085,14 @@
             <div class="account-card device-sync-card">
               <p id="deviceSyncStatus" class="device-sync-label" role="status"></p>
               <p id="deviceSyncProblem" class="shared-link-status hidden" role="alert"></p>
-              <p class="device-sync-hint" data-i18n="sync.autoHint">Lauscher gleicht beim Öffnen und nach dem Üben von selbst ab.</p>
               <button type="button" id="deviceSyncNowBtn" class="btn-secondary-action" data-i18n="sync.nowBtn">Jetzt abgleichen</button>
+              <div class="device-sync-switch-row">
+                <div>
+                  <p id="deviceSyncAutoLabel" class="device-sync-label" data-i18n="sync.autoTitle">Automatisch abgleichen</p>
+                  <p id="deviceSyncAutoSub" class="device-sync-hint" data-i18n="sync.autoSub">Beim Öffnen, nach dem Üben und etwa alle fünf Minuten, solange Lauscher offen ist. Nie mitten in einer Übung.</p>
+                </div>
+                <button type="button" id="deviceSyncAutoSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="deviceSyncAutoLabel" aria-describedby="deviceSyncAutoSub"></button>
+              </div>
             </div>
             <div class="account-card device-sync-card">
               <p class="device-sync-label" data-i18n="sync.addLabel">Weiteres Gerät verbinden</p>

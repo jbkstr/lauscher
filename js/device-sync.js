@@ -4,14 +4,15 @@
  * - Kein Konto: Ein zufälliger Code (120 Bit) verbindet die Geräte. Aus ihm entstehen der Schlüssel und der Name der Ablage.
  *   Der Code verlässt das Gerät nur, wenn man ihn selbst weitergibt. Der Server kennt weder Code noch Schlüssel.
  * - Übertragen wird immer der ganze gemeinsame Stand (js/sync-merge.js), gepackt und mit AES-GCM verschlüsselt.
- * - Zeitpunkte: beim Öffnen und Zurückkehren, beim Verlassen und beim Üben höchstens einmal pro Minute.
- * - Fremde Änderungen übernimmt die App nur, wenn gerade nichts läuft. Bis dahin ruht der Abgleich.
+ * - Zeitpunkte: beim Öffnen und Zurückkehren, beim Verlassen, beim Üben höchstens einmal pro Minute und sonst etwa alle
+ *   fünf Minuten, solange die App zu sehen ist. „Automatisch abgleichen“ aus: nur noch „Jetzt abgleichen“.
+ * - Fremde Änderungen übernimmt die App nur, wenn gerade nichts läuft und niemand tippt oder scrollt. Bis dahin ruht der Abgleich.
  * - Server-Seite: .github/cloudflare/device-sync.js
  */
 "use strict";
 
 const DEVICE_SYNC_ENABLED = true;
-const DEVICE_SYNC_STORAGE_KEY = "lauschebaer_device_sync_v1"; // { code, revision, statsEpoch, base, mark, lastAt }
+const DEVICE_SYNC_STORAGE_KEY = "lauschebaer_device_sync_v1"; // { code, revision, statsEpoch, base, mark, lastAt, auto } – auto fehlt: eingeschaltet
 const DEVICE_SYNC_HASH_RE = /#sync=([0-9A-Za-z-]{24,40})/;
 // Ohne I, L, O und U: Beim Abtippen verwechselt man sie mit 1, 0 und V
 const DEVICE_SYNC_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -21,10 +22,15 @@ const DEVICE_SYNC_MAX_BYTES = 1024 * 1024;
 const DEVICE_SYNC_TIMEOUT_MS = 20000;
 const DEVICE_SYNC_CHANGE_DELAY_MS = 60000;
 const DEVICE_SYNC_RETURN_GAP_MS = 30000;
+const DEVICE_SYNC_POLL_MS = 5 * 60000;     // Jede Anfrage zählt beim Gratis-Tarif des Servers: nicht beliebig verkürzen
+const DEVICE_SYNC_POLL_CHECK_MS = 60000;
+const DEVICE_SYNC_HELD_CHECK_MS = 10000;   // wartet etwas Geholtes, nur hier nachsehen, ohne Anfrage
+const DEVICE_SYNC_CALM_MS = 1500;
 
 let _deviceSyncRun = null;        // laufender Abgleich (Promise)
 let _deviceSyncTimer = null;
 let _deviceSyncLastTry = 0;
+let _deviceSyncLastInput = 0;     // letzte Berührung, Taste oder Scrollbewegung
 let _deviceSyncKeys = null;       // { code, channel, key }
 let _deviceSyncRemote = null;     // zuletzt gesehener gemeinsamer Stand: { code, revision, shared }
 let _deviceSyncProblem = "";      // Ergebnis des letzten Versuchs, wenn er nicht geklappt hat
@@ -68,9 +74,10 @@ function readDeviceSyncState() {
   }
 }
 
-function writeDeviceSyncState(sync) {
+/** Der Schalter kann sich während eines Abgleichs ändern. Deshalb zählt immer, was gerade gespeichert ist. */
+function writeDeviceSyncState(sync, { auto = readDeviceSyncState()?.auto } = {}) {
   try {
-    localStorage.setItem(DEVICE_SYNC_STORAGE_KEY, JSON.stringify(sync));
+    localStorage.setItem(DEVICE_SYNC_STORAGE_KEY, JSON.stringify({ ...sync, auto }));
     return true;
   } catch (_err) {
     return false;
@@ -79,6 +86,21 @@ function writeDeviceSyncState(sync) {
 
 function isDeviceSyncOn() {
   return isDeviceSyncAvailable() && readDeviceSyncState() !== null;
+}
+
+/** Gleicht dieses Gerät von selbst ab? Gilt je Gerät, nach dem Verbinden eingeschaltet. */
+function isDeviceSyncAuto() {
+  return isDeviceSyncOn() && readDeviceSyncState().auto !== false;
+}
+
+function setDeviceSyncAuto(on) {
+  const sync = readDeviceSyncState();
+  if (!sync) return;
+  clearTimeout(_deviceSyncTimer);
+  _deviceSyncTimer = null;
+  if (!writeDeviceSyncState(sync, { auto: on })) _deviceSyncProblem = "storage";
+  else if (on) runDeviceSync();
+  renderDeviceSync();
 }
 
 /** Trennt nur dieses Gerät. Rückgabe: War es verbunden? */
@@ -180,16 +202,51 @@ async function requestDeviceSync(method, channel, { revision = null, block = nul
 }
 
 // ---------- Ablauf ----------
-/** Fremde Änderungen ersetzen das Profil im Speicher. Das darf keine Übung, Prüfung, Bearbeitung oder „Rückgängig“ treffen. */
+/** Fremde Änderungen ersetzen das Profil im Speicher. Das darf keine Übung, Prüfung, Bearbeitung oder „Rückgängig“ treffen.
+ *  Auch ein angehaltenes Einsingen gilt noch als Übung. */
 function canApplyDeviceSync(manual) {
   if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active || state.customThemeEditor?.open) return false;
-  if (state.currentView === "exercise" || _openMixMenuId) return false;
+  if (["exercise", "warmup"].includes(state.currentView) || _openMixMenuId) return false;
   const modal = getOpenModalName();
   if (modal && !isDeviceSyncSheetOpen()) return false;
   if (manual) return true;
   const toast = document.getElementById("appToast");
   if (toast?.classList.contains("is-visible") && toast.classList.contains("has-action")) return false;
-  return !isWelcomeOnboardingOpen() && !hasActiveRegisteredSession();
+  return !isWelcomeOnboardingOpen() && !hasActiveRegisteredSession() && isDeviceSyncCalm();
+}
+
+function noteDeviceSyncInput(event) {
+  // Eine Maus, die nur über die Seite fährt, stört nicht. Ein gezogener Regler schon
+  if (event.type !== "pointermove" || event.buttons) _deviceSyncLastInput = Date.now();
+}
+
+/** Kein Tippen, Ziehen, Scrollen oder Schreiben: Dann kann die Ansicht neu entstehen, ohne dass etwas verloren geht. */
+function isDeviceSyncCalm() {
+  if (document.hidden) return true;
+  const typing = document.activeElement?.matches?.("textarea, select, [contenteditable], input:not([type='checkbox'], [type='radio'], [type='range'], [type='button'])");
+  return !typing && Date.now() - _deviceSyncLastInput >= DEVICE_SYNC_CALM_MS;
+}
+
+/** Gerade wird noch getippt oder gescrollt: kurz warten, statt den geholten Stand gleich wieder wegzuwerfen. */
+async function waitForDeviceSyncCalm() {
+  for (let i = 0; i < 16 && !isDeviceSyncCalm(); i++) await new Promise(resolve => setTimeout(resolve, 500));
+}
+
+/** Auf dem Server liegt etwas, das hier gerade nicht hineindarf. Erneutes Holen würde daran nichts ändern. */
+function isDeviceSyncHeld() {
+  return _deviceSyncProblem === "busy" && !canApplyDeviceSync(false);
+}
+
+/** Die Ansicht entsteht beim Übernehmen teils neu. Rückgabe: setzt den Fokus wieder auf dasselbe Bedienelement (Tastatur, Screenreader). */
+function keepDeviceSyncFocus() {
+  const el = document.activeElement;
+  const view = el?.closest?.("main");
+  if (!view) return () => {};
+  const keyOf = node => [node.id, node.className, node.getAttribute("aria-label"), node.textContent].join("|");
+  const key = keyOf(el);
+  return () => {
+    if (!el.isConnected) [...view.querySelectorAll(el.tagName)].find(node => keyOf(node) === key)?.focus({ preventScroll: true });
+  };
 }
 
 /** Holt den gemeinsamen Stand, wenn er sich geändert hat: { shared, revision } oder { error } */
@@ -217,6 +274,7 @@ async function performDeviceSync(sync, { manual = false, create = false } = {}) 
   for (let attempt = 0; attempt < 4; attempt++) {
     const pulled = create ? { shared: null, revision: 0 } : await pullSharedState(current, keys);
     if (pulled.error) return { result: pulled.error };
+    if (!manual && pulled.shared && pulled.revision !== current.revision) await waitForDeviceSyncCalm();
     // Während des Wartens getrennt, neu verbunden oder die Statistik gelöscht?
     const stored = readDeviceSyncState();
     if (current.revision > 0) {
@@ -234,7 +292,9 @@ async function performDeviceSync(sync, { manual = false, create = false } = {}) 
     const merged = mergeSharedState(state.profile, pulled.shared, { base: current.base, statsEpoch: current.statsEpoch, statsOn });
     if (merged.changedHere) {
       if (!canApplyDeviceSync(manual)) return { result: "busy" };
+      const restoreFocus = keepDeviceSyncFocus();
       if (!commitProfileImport({ ok: true, merge: true, ready: true, profile: merged.profile }).ok) return { result: "storage" };
+      restoreFocus();
     }
     skipped = merged.skipped;
     current = {
@@ -295,15 +355,22 @@ function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
 
 /** Nach jedem Speichern aufgerufen (js/profile-schema.js): sammelt Änderungen, statt jede einzeln zu schicken. */
 function scheduleDeviceSync() {
-  if (_deviceSyncTimer || _deviceSyncRun || !isDeviceSyncOn()) return;
+  if (_deviceSyncTimer || _deviceSyncRun || !isDeviceSyncAuto()) return;
   _deviceSyncTimer = setTimeout(() => {
     _deviceSyncTimer = null;
-    runDeviceSync();
-  }, DEVICE_SYNC_CHANGE_DELAY_MS);
+    if (isDeviceSyncHeld()) scheduleDeviceSync();
+    else runDeviceSync();
+  }, _deviceSyncProblem === "busy" ? DEVICE_SYNC_HELD_CHECK_MS : DEVICE_SYNC_CHANGE_DELAY_MS);
+}
+
+/** Holt, was andere Geräte abgegeben haben, auch wenn hier nichts passiert. Fragt nur an, wenn es gleich übernommen werden kann. */
+function pollDeviceSync() {
+  if (document.hidden || _deviceSyncRun || Date.now() - _deviceSyncLastTry < DEVICE_SYNC_POLL_MS) return;
+  if (isDeviceSyncAuto() && canApplyDeviceSync(false)) runDeviceSync();
 }
 
 function handleDeviceSyncVisibility() {
-  if (!isDeviceSyncOn()) return;
+  if (!isDeviceSyncAuto() || isDeviceSyncHeld()) return;
   if (document.hidden) {
     // Wartet etwas, gleich abgeben: Danach hält das Handy die App vielleicht an
     if (_deviceSyncTimer) runDeviceSync();
@@ -462,6 +529,7 @@ function getDeviceSyncProblemText(problem) {
     case "invalid":
       return tr("Die Daten auf dem Server lassen sich nicht lesen. Beende den Abgleich überall und starte ihn neu.", "The data on the server cannot be read. End sync everywhere and start it again.");
     default:
+      if (readDeviceSyncState()?.auto === false) return tr("Keine Verbindung zum Server. Versuche es später noch einmal.", "No connection to the server. Try again later.");
       return tr("Keine Verbindung zum Server. Lauscher versucht es später noch einmal.", "No connection to the server. Lauscher will try again later.");
   }
 }
@@ -521,6 +589,7 @@ function renderDeviceSync() {
   if (!sync) return;
 
   setText("deviceSyncStatus", getDeviceSyncStatusText(sync));
+  document.getElementById("deviceSyncAutoSwitch")?.setAttribute("aria-checked", String(sync.auto !== false));
   setText("deviceSyncProblem", working ? "" : getDeviceSyncProblemText(_deviceSyncProblem));
   const { showCode, showEnd } = _deviceSyncPanel;
   document.getElementById("deviceSyncCodeBox")?.classList.toggle("hidden", !showCode);
@@ -563,6 +632,7 @@ function initDeviceSync() {
   };
   onClick("deviceSyncStartBtn", () => requestDeviceSyncPermission(startDeviceSync));
   onClick("deviceSyncNowBtn", () => runDeviceSync({ manual: true }));
+  onClick("deviceSyncAutoSwitch", () => setDeviceSyncAuto(readDeviceSyncState()?.auto === false));
   onClick("deviceSyncShowCodeBtn", toggle("showCode"));
   onClick("deviceSyncEndBtn", toggle("showEnd"));
   onClick("deviceSyncEndHereBtn", endDeviceSyncHere);
@@ -591,6 +661,9 @@ function initDeviceSync() {
   window.addEventListener("hashchange", () => {
     if (captureDeviceSyncLink()) openPendingDeviceSync();
   });
+  ["pointerdown", "pointermove", "pointerup", "keydown", "wheel", "scroll"]
+    .forEach(type => document.addEventListener(type, noteDeviceSyncInput, { capture: true, passive: true }));
+  setInterval(pollDeviceSync, DEVICE_SYNC_POLL_CHECK_MS);
   // Erst wenn die Startseite steht, der Abgleich hat es nie eilig
-  if (isDeviceSyncOn()) setTimeout(() => runDeviceSync(), 2500);
+  if (isDeviceSyncAuto()) setTimeout(() => runDeviceSync(), 2500);
 }

@@ -2030,6 +2030,18 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
 }
 
+.device-sync-switch-row {
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.device-sync-switch-row .device-sync-hint {
+  margin-top: 0.2rem;
+}
+
 .device-sync-card > button,
 .device-sync-code-box > button {
   width: 100%;

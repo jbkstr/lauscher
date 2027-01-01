@@ -284,6 +284,53 @@ module.exports = (t) => {
     assert.deepEqual(mixTitles(d.state.profile), ["Vom Tablet"]);
   });
 
+  t.test("Regelmäßig: holt Fremdes von selbst, fragt beim Üben gar nicht erst an und lässt sich abschalten", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy", "tablet"]);
+    await d.start("handy");
+    await d.join("tablet");
+    const requests = () => d.server.requests.length;
+    const poll = async ({ due = true } = {}) => {
+      getLex(`_deviceSyncLastTry = ${due ? 0 : Date.now()}; pollDeviceSync()`);
+      await getLex("_deviceSyncRun");
+    };
+    const addFromPhone = async id => {
+      d.change("handy", addMix(id, id));
+      await d.sync("handy");
+      d.use("tablet");
+    };
+
+    await addFromPhone("mix_a");
+    let before = requests();
+    await poll({ due: false });
+    assert.equal(requests(), before, "erst nach fünf Minuten wieder");
+    for (const view of ["exercise", "warmup"]) {
+      d.state.currentView = view;
+      await poll();
+      assert.equal(requests(), before, view);
+    }
+    d.state.currentView = "home";
+    await poll();
+    assert.equal(requests(), before + 1);
+    assert.deepEqual(mixTitles(d.state.profile), ["mix_a"]);
+
+    // Der Schalter gilt auch nach einem Abgleich von Hand weiter und lässt sich wieder einschalten
+    await addFromPhone("mix_b");
+    sb.setDeviceSyncAuto(false);
+    before = requests();
+    await poll();
+    assert.ok(sb.saveUserProfile(d.state.profile));
+    assert.equal(getLex("_deviceSyncTimer"), null);
+    assert.equal(requests(), before);
+    assert.equal((await sb.runDeviceSync({ manual: true })).result, "ok");
+    assert.equal(mixTitles(d.state.profile).length, 2);
+    assert.equal(sb.readDeviceSyncState().auto, false);
+    await addFromPhone("mix_c");
+    sb.setDeviceSyncAuto(true);
+    await getLex("_deviceSyncRun");
+    assert.equal(sb.isDeviceSyncAuto(), true);
+    assert.equal(mixTitles(d.state.profile).length, 3);
+  });
+
   t.test("Gleichzeitiges Schreiben und Ausfälle verlieren nichts", { tier: "fast" }, async (ctx) => {
     const d = await createDevices(ctx, ["handy", "tablet"]);
     await d.start("handy");
