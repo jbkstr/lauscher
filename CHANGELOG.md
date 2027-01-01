@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Changed**
 - The staff on the home screen flows gently behind Lauschebär. A faint reflection occasionally passes over the lines and notes. Tap for a new thought to send a stronger ripple along the lines. Concert Hall adds broader, slower waves and a champagne sheen. Analog Studio adds a subtle pulse, a soft echo on tap and an amber reflection. Reduced motion keeps the staff still.
+- In Midnight Jazz, the lines swing gently under a honey-coloured reflection. In Sound Cosmos, an aurora glides across the drifting lines and new notes glow first in ice blue, then in gold.
 
 ## 0.73.0-beta (Build 92) – 2027-01-01
 
