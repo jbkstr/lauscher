@@ -17,6 +17,7 @@
 
 ## Gerade in Arbeit
 
+- **Theorie-Module mit mehr Bild und weniger Text** (Claude 2, Zweig `claude/project-thread-yo0mjh`): „Akkorde“ ist als Muster umgebaut (DE+EN, `js/knowledge-figures.js`, Regeln in `--topic knowledge-figures`). Offen: Freigabe des Stils durch Jens, danach die übrigen Gruppen, jede in eigener Datei `js/knowledge-figures-<thema>.js`, und die Übersetzung in 19 Sprachen. Gruppen: A Töne und Skalen: Intervalle, Solfège, Modi · B Tonarten: Tonarten, Quintenzirkel · C Folgen und Linien: Kadenzen, Melodie, Kontrapunkt · D Rhythmus und Noten: Rhythmus, Notenschrift, Vortragszeichen, Tabulatur · E Klang: Physik, Intonation, Produktion · F Stimme und Satz: Gesang, Singen & Spielen, Arrangieren
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
@@ -55,8 +56,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 **Übersetzungen**
 
-- [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα
-- [ ] Japanisch, Koreanisch und Ungarisch: Durchsicht durch jemanden mit der jeweiligen Muttersprache, vor allem Musikbegriffe, Zitate und Merksprüche
+- [ ] Griechisch: Durchsicht durch jemanden mit Griechisch als Muttersprache, vor allem Merksprüche und Fachbegriffe wie διακρότημα, ισοκράτης und παρενθετική δεσπόζουσα. Ebenso Japanisch, Koreanisch und Ungarisch, vor allem Musikbegriffe, Zitate und Merksprüche
 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 

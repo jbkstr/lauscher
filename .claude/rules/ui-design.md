@@ -21,6 +21,7 @@ paths:
   - "js/learning-paths.js"
   - "js/knowledge-ui.js"
   - "js/knowledge-demos.js"
+  - "js/knowledge-figures*.js"
   - "js/knowledge-bridge.js"
   - "js/why-sound.js"
   - "js/exam.js"
