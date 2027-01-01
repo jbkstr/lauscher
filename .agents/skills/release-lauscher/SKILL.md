@@ -8,7 +8,7 @@ description: >-
 
 # Release-Ablauf (Lauscher)
 
-Verbindliche Referenz ist [RELEASING.md](../../../RELEASING.md) – vor dem Start kurz gegenlesen. Ein Release bringt eine neue Android-APK, die Web-App auf `lauscher.app` geht ohnehin mit jedem Merge live. Play Store und iOS sind zurückgestellt. Die KI baut **nie** selbst die signierte APK und fasst den Release-Keystore nicht an.
+Verbindliche Referenz ist [RELEASING.md](../../../RELEASING.md) – vor dem Start kurz gegenlesen. Ein Release bringt eine neue Android-APK, die Web-App auf `lauscher.app` geht ohnehin mit jedem Merge live. Das iOS-Projekt wird mit synchronisiert, die Stores sind zurückgestellt. Die KI baut **nie** selbst die signierte APK und fasst den Release-Keystore nicht an.
 
 ## Teil A – Release vorbereiten (KI)
 
@@ -37,7 +37,7 @@ Verbindliche Referenz ist [RELEASING.md](../../../RELEASING.md) – vor dem Star
    - `samples.sh pull` **ohne** `--if-missing` (sonst veraltete Klänge in der APK).
    - Bei rotem `check-project.py`: stoppen & klären (kein Release mit roten Checks).
    - `python3 scripts/test-scope.py` prüfen: Wurden seit dem letzten Tag Audio-Dateien geändert, zusätzlich `python3 scripts/audio-audit.py --check` (Chrome) ausführen und Auffälligkeiten melden.
-   - Danach Android-Sync: `scripts/sync-android.sh --no-open --skip-build` (iOS nur auf Auftrag).
+   - Danach Android- und iOS-Sync: `python3 scripts/finish.py --sync-only`.
 
 5. **Release-Commit & Übergabe (Stopp vor Teil B)**
    - Nur Repo-Dateien committen (nie APKs, Samples, `lauscher-mobile.html` oder `docs/`): `Release <version> (Build N)`. Noch **nicht** pushen.

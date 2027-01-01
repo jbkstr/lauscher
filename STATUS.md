@@ -1,6 +1,6 @@
 # Aktueller Stand
 
-Übergabe zwischen allen, die an Lauscher arbeiten: Claude 1 und Claude 2 (zwei Accounts) sowie Gemini. Chats und Projektdateien der anderen sind nicht sichtbar, diese Datei schon. **Schwerpunkt:** die Web-App auf [lauscher.app](https://lauscher.app), im Browser und vom Home-Bildschirm. Play Store und iOS-Release sind zurückgestellt ([AGENTS.md](AGENTS.md)).
+Übergabe zwischen allen, die an Lauscher arbeiten: Claude 1 und Claude 2 (zwei Accounts) sowie Gemini. Chats und Projektdateien der anderen sind nicht sichtbar, diese Datei schon. **Gleichwertig:** Alle Funktionen sollen auf [lauscher.app](https://lauscher.app), in der Android-App und in der iOS-App laufen. Zurückgestellt ist nur die Veröffentlichung in den Stores ([AGENTS.md](AGENTS.md)).
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
@@ -10,13 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 01.01.2027 | Claude 1 | „Geräte abgleichen“ auf lauscher.app: freiwillig, verschlüsselt, per Code, in allen 21 Sprachen (`js/device-sync.js`, `js/sync-merge.js`, Regeln in `--topic data-storage#abgleich-zwischen-geraeten`, Gründe in DECISIONS.md Nr. 15). Läuft live, Ablage in der EU. | [287](https://github.com/jbkstr/lauscher/pull/287) |
+| 01.01.2027 | Claude 1 | „Geräte abgleichen“ auf lauscher.app und mit 0.72 in den installierten Apps (PR 290): freiwillig, verschlüsselt, per Code, in allen 21 Sprachen (`js/device-sync.js`, `js/sync-merge.js`, Regeln in `--topic data-storage#abgleich-zwischen-geraeten`, Gründe in DECISIONS.md Nr. 15). Läuft live, Ablage in der EU. | [287](https://github.com/jbkstr/lauscher/pull/287) |
 | 01.01.2027 | Claude 1 | „Profil laden“ kann zwei Profile zusammenführen, in allen 21 Sprachen (`js/profile-merge.js`, Regeln in `--topic data-storage#profil-import-sicherung`). Übezeit zählt über Geräte zusammen und nicht doppelt. | [285](https://github.com/jbkstr/lauscher/pull/285) |
 | 01.01.2027 | Claude 1 | Neue Kontaktadresse `info@lauscher.app` in App, Rechtstexten, Seite für Lehrkräfte und Erklärung zur Barrierefreiheit. Installierte Android-Apps zeigen bis zum nächsten Release die alte Adresse, das Postfach bleibt dafür bestehen. | [286](https://github.com/jbkstr/lauscher/pull/286) |
 
 ## Gerade in Arbeit
 
-- **Geräte abgleichen in den installierten Apps** (Claude 1, Zweig `claude/project-thread-voswcc`): CSP und Server lassen die Android- und iOS-App zu. Im Browser gegen den Server geprüft. Offen: ein Android-Release, denn 0.71 zeigt den Abgleich nicht, danach der Gerätetest unten.
+- **Release 0.72.0-beta** (Claude 1, Zweig `claude/project-thread-voswcc`): bringt „Geräte abgleichen“ in die Android-App. Offen: Sync am Mac, signierte APK durch den Nutzer, dann Pull Request und GitHub-Release ([RELEASING.md](RELEASING.md)).
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
@@ -67,7 +67,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 ## Fahrplan und Ideen
 
 - **Zeigen:** Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie). Offen sind kurze Showcase-Videos mit echtem App-Ton.
-- **Zurückgestellt (Play Store, iOS-Release):** Store-Grafiken, MIDI per USB und Bluetooth in der iPhone- und iPad-App (dafür werden Tester mit Gerät gesucht).
+- **Apps gleichziehen** (`--topic native-apps#unterschiede-zwischen-den-plattformen`): Widgets für iOS, geteilte Links direkt in der App öffnen, Vibration im Browser auf Android. MIDI in der iPhone- und iPad-App mit Instrument prüfen (Tester gesucht). Store-Grafiken sind zurückgestellt.
 - **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell

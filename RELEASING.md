@@ -3,13 +3,13 @@
 Verbindliche Schritt-für-Schritt-Anleitung, nach der Claude, Gemini & Co. ein Lauscher-Release erstellen.
 Mit dem Nutzer wird **Deutsch** gesprochen. Grundregeln und Hintergründe stehen in [AGENTS.md](AGENTS.md).
 
-**Was ein Release ist:** Die Web-App auf `https://lauscher.app` braucht keins, sie geht mit jedem Merge nach `main` live. Ein Release vergibt eine neue Versionsnummer und veröffentlicht die Android-APK. Die Downloadseite `lauscher.app/android` übernimmt sie danach von selbst. Play Store und iOS-Release sind zurückgestellt, iOS kommt hier nur auf ausdrücklichen Auftrag dazu.
+**Was ein Release ist:** Die Web-App auf `https://lauscher.app` braucht keins, sie geht mit jedem Merge nach `main` live. Ein Release vergibt eine neue Versionsnummer und veröffentlicht die Android-APK. Die Downloadseite `lauscher.app/android` übernimmt sie danach von selbst. Das iOS-Projekt bekommt denselben Stand, damit beide Apps gleichwertig bleiben. Veröffentlicht wird es noch nicht, Play Store und App Store sind zurückgestellt.
 
 ## Aufgabenteilung
 
 | Wer | Was |
 |---|---|
-| KI | Teil A: Release vorbereiten (Prüfen, Version hochzählen, Bundle, Android-Sync, Release-Commit) |
+| KI | Teil A: Release vorbereiten (Prüfen, Version hochzählen, Bundle, Android- und iOS-Sync, Release-Commit) |
 | Nutzer | Teil B: signierte APK in Android Studio bauen |
 | KI | Teil C: Pull Request nach `main`, Tag, GitHub-Release mit APK |
 
@@ -43,9 +43,8 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    ```bash
    scripts/samples.sh pull
    python3 scripts/finish.py --tier=deep --force
-   scripts/sync-android.sh --no-open --skip-build
+   python3 scripts/finish.py --sync-only   # Android und iOS
    ```
-   (Nur wenn der Nutzer auch iOS will: stattdessen `python3 scripts/finish.py --sync-only`.)
    `samples.sh pull` **ohne** `--if-missing`, sonst landen veraltete Klänge in der APK.
    `finish.py --tier=deep --force` baut `i18n/dist/*`, `knowledge/dist/*`, `sw.js` und `lauscher-mobile.html` und führt `check-project.py --strict --tier=deep` aus (~20 s Tests inkl. Tiefen-Fuzzing, Suite-Unabhängigkeit, Zeitzonen-Matrix und Tuner-Sweeps).
    Schlägt der Projekt-Check fehl: anhalten, Fehler beheben oder dem Nutzer melden. Kein Release mit roten Checks.
@@ -58,7 +57,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    ```
    Noch **nicht** pushen.
 8. **An den Nutzer übergeben**, z. B.:
-   > Release 0.20.0-beta (Build N) ist vorbereitet und nach `~/Documents/lauscher-android` synchronisiert.
+   > Release 0.20.0-beta (Build N) ist vorbereitet und nach `~/Documents/lauscher-android` und `~/Documents/lauscher-ios` synchronisiert.
    > Bitte jetzt in Android Studio: Build → Generate Signed App Bundle / APK → APK → release.
    > Die Datei heißt `lauscher-0.20.0-beta-buildN-release.apk`. Sag mir Bescheid, wenn sie fertig ist.
 
