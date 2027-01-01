@@ -27,7 +27,7 @@ const NOTATION_FIGURE_PIANO = Object.freeze({ low: 21, high: 108 });
  *   low/high:    tiefster und höchster Platz, damit Bilder beim Wechsel gleich hoch bleiben
  *   lineNumbers: nummeriert die Linien am rechten Rand, markedStep hebt eine Linie hervor
  */
-function buildFigureStaffSVG({ clef, keySignatureId = "none", notes, low = -2, high = 10, lineNumbers = false, markedStep = null }) {
+function buildFigureNotationStaffSVG({ clef, keySignatureId = "none", notes, low = -2, high = 10, lineNumbers = false, markedStep = null }) {
   const right = KFIG_WIDTH - (lineNumbers ? 18 : 4);
   const signature = clef ? getNotationKeySignatureSteps(clef, keySignatureId) : [];
   const first = clef ? 78 + signature.length * 11 : 44;
@@ -48,7 +48,7 @@ function buildFigureStaffSVG({ clef, keySignatureId = "none", notes, low = -2, h
       `<circle class="kf-staff-halo${note.role ? ` is-${note.role}` : ""}" cx="${x}" cy="${y}" r="11"/>${buildNotationNoteGlyph(item, x).html}</g></g>` +
       (note.label ? `<text class="kf-staff-label" x="${x}" y="${labelY}">${escapeHtml(note.label)}</text>` : "") + "</g>";
   }).join("");
-  return `<svg class="kf-svg kf-staff" viewBox="0 ${top} ${KFIG_WIDTH} ${labelY + 6 - top}" aria-hidden="true" focusable="false">` +
+  return `<svg class="kf-svg kf-notation-staff" viewBox="0 ${top} ${KFIG_WIDTH} ${labelY + 6 - top}" aria-hidden="true" focusable="false">` +
     `${lines}${clef ? getNotationClefGlyphSVG(clef, 20, 1, 1) : ""}${keys}${marks}</svg>`;
 }
 
@@ -109,7 +109,7 @@ registerKnowledgeFigure("notation-why-clef", {
     const notes = getNotationWhyClefNotes(clef);
     const isOpen = clef === "none";
     return {
-      html: buildFigureStaffSVG({
+      html: buildFigureNotationStaffSVG({
         clef: isOpen ? null : clef, notes, low: 0, high: 8, lineNumbers: true, markedStep: isOpen ? null : NOTATION_CLEFS[clef].anchorStep
       }),
       label: isOpen
@@ -220,7 +220,7 @@ registerKnowledgeFigure("notation-clefs", {
   stage: ({ clef, view }) => {
     const notes = getNotationClefNotes(clef, view);
     return {
-      html: buildFigureStaffSVG({ clef, notes, markedStep: NOTATION_CLEFS[clef].anchorStep }),
+      html: buildFigureNotationStaffSVG({ clef, notes, markedStep: NOTATION_CLEFS[clef].anchorStep }),
       label: describeFigureStaff(getFigureClefName(clef), notes)
     };
   },
@@ -246,7 +246,7 @@ registerKnowledgeFigure("notation-ledger", {
   controls: () => [{ key: "clef", label: tr("Notenschlüssel", "Clef"), options: getFigureClefOptions(["treble", "bass"]) }],
   stage: ({ clef }) => {
     const notes = getNotationLedgerNotes(clef);
-    return { html: buildFigureStaffSVG({ clef, notes, low: -6, high: 14 }), label: describeFigureStaff(getFigureClefName(clef), notes) };
+    return { html: buildFigureNotationStaffSVG({ clef, notes, low: -6, high: 14 }), label: describeFigureStaff(getFigureClefName(clef), notes) };
   },
   caption: ({ clef }) => getLocalizedNotationReferenceCopy().sec4Caption
     .replace("{buoys}", getNotationLedgerNotes(clef).filter(note => note.role).map(note => `<strong>${note.label}</strong>`).join(", ")),
@@ -267,7 +267,7 @@ registerKnowledgeFigure("notation-distance", {
   }],
   stage: ({ kind }) => {
     const notes = NOTATION_FIGURE_DISTANCES[kind].map(step => getFigureStaffNote("treble", step));
-    return { html: buildFigureStaffSVG({ clef: "treble", notes, low: 0, high: 8 }), label: describeFigureStaff(getFigureClefName("treble"), notes) };
+    return { html: buildFigureNotationStaffSVG({ clef: "treble", notes, low: 0, high: 8 }), label: describeFigureStaff(getFigureClefName("treble"), notes) };
   },
   caption: ({ kind }) => getLocalizedNotationReferenceCopy().sec4DistCaptions[kind],
   actions: getFigureListenAction,
@@ -301,7 +301,7 @@ registerKnowledgeFigure("notation-accidentals", {
     const isSame = kind === "both";
     const name = isSame ? `${from.name} = ${to.name}` : to.name;
     return {
-      html: buildFigureStaffSVG({ clef: "treble", notes, low: 0, high: 8 }) + buildFigureKeyboardSVG({
+      html: buildFigureNotationStaffSVG({ clef: "treble", notes, low: 0, high: 8 }) + buildFigureKeyboardSVG({
         low: 60, high: 71, rows: 1,
         tones: [{ midi: to.midi, name, role: "third", id: "key", step: false }],
         moves: isSame ? [] : [{ from: from.midi, to: to.midi, ghost: true }]
@@ -338,7 +338,7 @@ registerKnowledgeFigure("notation-key-signature", {
   stage: ({ key }) => {
     const notes = getNotationKeySignatureNotes(key);
     return {
-      html: buildFigureStaffSVG({ clef: "treble", keySignatureId: key, notes, low: 0, high: 8 }),
+      html: buildFigureNotationStaffSVG({ clef: "treble", keySignatureId: key, notes, low: 0, high: 8 }),
       label: describeFigureStaff(getFigureClefName("treble"), notes)
     };
   },

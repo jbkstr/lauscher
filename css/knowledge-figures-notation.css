@@ -183,7 +183,7 @@ g[data-kf-step].is-playing :is(.kf-hit, .kf-note-bar, .kf-tone-bar, .kf-loud-bar
 .kf-note-bar ~ .kf-glyph-line { stroke: var(--icon-ink); }
 
 /* ---------- Notenzeile ---------- */
-.kf-staff { color: var(--raccoon-dark); }
+.kf-notation-staff { color: var(--raccoon-dark); }
 
 .kf-staff-line {
   stroke: var(--raccoon-mid);

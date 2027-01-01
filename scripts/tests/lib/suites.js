@@ -367,6 +367,10 @@ const SUITES = {
     title: "Grafiken im Wissen – Klaviatur, Stimmenlinien, Auswahl: Bild, Ton und Text stimmen überein",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-chords.js", "js/knowledge-demos.js", "js/music-utils.js", "knowledge.js", "knowledge/chords.js", "knowledge/copy/chords.js"]
   },
+  "knowledge-figures-keys": {
+    title: "Grafiken zu Tonarten und Quintenzirkel – Namen, Töne, Notenbild, gemeinsame Töne und Wege im Zirkel",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-keys.js", "js/notation.js", "js/notation-theory.js", "js/music-utils.js", "knowledge.js", "knowledge/keys.js", "knowledge/copy/keys.js", "knowledge/copy/circle.js"]
+  },
   "knowledge-figures-notation": {
     title: "Grafiken im Wissen zu Rhythmus, Notenschrift, Vortragszeichen und Tabulatur: Bild, Ton und Text stimmen überein",
     files: [
