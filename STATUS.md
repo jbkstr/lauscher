@@ -16,7 +16,7 @@
 
 ## Gerade in Arbeit
 
-- **Geteilte Links öffnen, wo man es möchte** (Claude 1, Zweig `claude/project-thread-voswcc`): In der Android-App per Schalter App oder Browser, im Browser auf Android Knopf „In der App öffnen“ (`js/shared-links.js`, `--topic native-apps#geteilte-links`). In Emulator und Simulator geprüft. Offen: 19 Übersetzungen, Pull Request, danach ein Release (erst Web live, dann APK, sonst bestätigt Android die Adresse nicht).
+- **Geteilte Links öffnen, wo man es möchte** (Claude 1, Zweig `claude/project-thread-voswcc`): In der Android-App per Schalter App oder Browser, im Browser auf Android Knopf „In der App öffnen“ (`js/shared-links.js`, `--topic native-apps#geteilte-links`). In allen 21 Sprachen, in Emulator und Simulator geprüft. Offen: ein Release (erst Web live, dann APK, sonst bestätigt Android die Adresse nicht).
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
