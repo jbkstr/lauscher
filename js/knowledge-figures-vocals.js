@@ -194,10 +194,21 @@ registerKnowledgeFigure("voice-path", {
   caption: ({ part }) => getLocalizedVocalsReferenceCopy().pathCaptions[part]
 });
 
+/** Beschriftung neben einer Zeichnung. Passt sie nicht bis zum Bildrand, bricht sie am Leerzeichen in zwei Zeilen um. */
+function buildVoiceSideLabel(text, x, y, side) {
+  const width = side === "end" ? x : KFIG_WIDTH - x;
+  const gap = text.indexOf(" ");
+  const lines = gap > 0 && fitFigureFontSize(text, width) < 11.5 ? [text.slice(0, gap), text.slice(gap + 1)] : [text];
+  return lines.map((line, i) => {
+    const size = fitFigureFontSize(line, width);
+    return `<text class="kf-label is-${side}" x="${x}" y="${y + i * 12}"${size < 11.5 ? ` style="font-size:${size}px"` : ""}>${escapeHtml(line)}</text>`;
+  }).join("");
+}
+
 function buildVoicePathSVG(part, labels) {
   const area = (id, tone, d) => `<path class="kf-area${part === id ? ` is-${tone} is-active` : ""}" d="${d}"/>`;
   const label = (text, x, y, side, lineX, lineY) =>
-    `<path class="kf-line" d="M${side === "end" ? x + 3 : x - 3} ${y - 4}L${lineX} ${lineY}"/><text class="kf-label is-${side}" x="${x}" y="${y}">${escapeHtml(text)}</text>`;
+    `<path class="kf-line" d="M${side === "end" ? x + 3 : x - 3} ${y - 4}L${lineX} ${lineY}"/>${buildVoiceSideLabel(text, x, y, side)}`;
   return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} 262" aria-hidden="true" focusable="false">` +
     // Nasenraum und Vokaltrakt: Rachen senkrecht, Mundraum waagerecht, dazwischen Gaumen und Zunge
     area("tract", "lilac", "M150 52C150 30 164 18 186 18H226C234 18 238 22 238 28V38H188C178 38 174 42 173 52Z") +
@@ -366,7 +377,7 @@ function buildVoiceRegisterSVG(register, labels) {
     `<g>${half}</g><g transform="translate(${KFIG_WIDTH} 0) scale(-1 1)">${half.replaceAll("kf-fold-", "kf-fold-l-")}</g>` +
     `<path class="kf-stroke" d="M${mid} 116V96M${mid - 4} 100L${mid} 96L${mid + 4} 100"/>` +
     `<text class="kf-label is-start" x="${mid + 9}" y="113">${escapeHtml(labels.air)}</text>` +
-    `<text class="kf-label is-start" x="${mid + 86}" y="42">${escapeHtml(labels.fold)}</text>` +
+    `${buildVoiceSideLabel(labels.fold, mid + 86, 42, "start")}` +
     `<rect class="kf-area is-peach${register === "mix" ? " is-active" : ""}" x="${px(0.44)}" y="140" width="${px(0.12)}" height="62" rx="6"${register === "mix" ? "" : ' style="fill-opacity:0.5"'}/>` +
     bar(0, register === "belt" ? 0.8 : 0.56, 146, "sage", labels.chest, register === "chest" || register === "belt") +
     bar(0.44, 1, 174, "lilac", labels.head, register === "head") +

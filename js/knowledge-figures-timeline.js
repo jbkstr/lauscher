@@ -7,9 +7,9 @@ const FIGURE_LANE_GAP = 7;
 const FIGURE_MIX_GAIN = 1.6;
 const FIGURE_PERC_LEVELS = Object.freeze({ kick: 0, snare: 0.5, hat: 1, shaker: 1, timpani: 0.3, wood_accent: 0.5, accent: 0.5, tick: 0.5 });
 
-/** Setzt {name} ein. Die Vorlagen stehen in knowledge/copy/ und damit in jeder Sprache. */
+/** Setzt {name} ein, danach koreanische Partikeln und ungarische Artikel. Die Vorlagen stehen in knowledge/copy/. */
 function fillFigureText(template, values) {
-  return template.replace(/\{(\w+)\}/g, (match, key) => key in values ? values[key] : match);
+  return resolveSentenceForms(template.replace(/\{(\w+)\}/g, (match, key) => key in values ? values[key] : match));
 }
 
 /** Schriftgröße, mit der ein Wort in die Breite passt. Chinesisch-japanische und koreanische Zeichen sind breiter. */
