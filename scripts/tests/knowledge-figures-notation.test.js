@@ -129,6 +129,14 @@ module.exports = t => {
     }
   });
 
+  t.test("Ablauf: kurze Beschriftungen bleiben in jeder Sprache eindeutig", ctx => {
+    for (const lang of Object.keys(getLex("APP_LANGUAGES"))) {
+      useLang(ctx, lang, "intl");
+      const labels = list(figure("marks-flow").controls()[0].options).map(option => option.label);
+      assert.equal(new Set(labels).size, 6, `${lang}: ${labels.join(" | ")}`);
+    }
+  });
+
   t.test("Vortragszeichen: ohne Suche Grafiken, mit Suche Karten zu den Treffern", { tier: "fast" }, ctx => {
     useLang(ctx, "de");
     const browse = sb.renderNotationSymbolsReferenceHTML("all", "");

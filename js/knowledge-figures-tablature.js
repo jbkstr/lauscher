@@ -123,6 +123,7 @@ registerKnowledgeFigure("tab-numbers", {
     return [{
       key: "kind",
       label: tr("Was im Tab steht", "What the tab shows"),
+      variant: "words",
       options: [
         { value: "three", label: "3" }, { value: "open", label: "0" }, { value: "muted", label: "x" },
         { value: "row", label: copy.sec1BtnSeq }, { value: "stack", label: copy.sec1BtnAll }

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.72.0-beta-b91-c09b1c35d683";
+const CACHE_NAME = "lauscher-0.72.0-beta-b91-927f36e3ff8f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -218,11 +218,11 @@ const PRECACHE_KEYS = {
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=71142734a6a3",
   "./css/tablature.css": "./css/tablature.css?h=9ab438c49b81",
   "./css/knowledge-figures.css": "./css/knowledge-figures.css?h=9ca84c13e9fc",
-  "./css/knowledge-figures-notation.css": "./css/knowledge-figures-notation.css?h=2c23a6fbe6eb",
+  "./css/knowledge-figures-notation.css": "./css/knowledge-figures-notation.css?h=620f263ca0c5",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=b6880c81ec4e",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=373e06dea1f4",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
@@ -450,8 +450,8 @@ const RUNTIME_CACHE_KEYS = {
   "./js/knowledge-figures-chords.js": "./js/knowledge-figures-chords.js?h=8f802705a714&v=2",
   "./js/knowledge-figures-rhythm.js": "./js/knowledge-figures-rhythm.js?h=f592106252f6&v=2",
   "./js/knowledge-figures-notation.js": "./js/knowledge-figures-notation.js?h=3f318b49af87&v=2",
-  "./js/knowledge-figures-marks.js": "./js/knowledge-figures-marks.js?h=09233c8f9477&v=2",
-  "./js/knowledge-figures-tablature.js": "./js/knowledge-figures-tablature.js?h=e458a5d8e6c9&v=2",
+  "./js/knowledge-figures-marks.js": "./js/knowledge-figures-marks.js?h=25ef5d2e62a8&v=2",
+  "./js/knowledge-figures-tablature.js": "./js/knowledge-figures-tablature.js?h=4e9c38664a20&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=7a7c09108bc6&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",

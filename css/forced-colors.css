@@ -181,6 +181,9 @@
       stroke: var(--hc-accent) !important;
       stroke-width: 4 !important;
     }
+    [data-flow-part].is-playing rect {
+      fill: var(--hc-paper) !important;
+    }
     .k-flow-trail span.is-playing {
       outline: 3px solid var(--hc-accent) !important;
     }

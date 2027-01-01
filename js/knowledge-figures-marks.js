@@ -149,7 +149,8 @@ registerKnowledgeFigure("marks-flow", {
     key: "scenario",
     label: getNotationRefUIText("secNavigation"),
     variant: "pairs",
-    options: NOTATION_FLOW_SCENARIOS.map(({ id }) => ({ value: id, label: getNotationFlowText(id).title }))
+    // Ohne die Abkürzung in Klammern, sie steht im Bild
+    options: NOTATION_FLOW_SCENARIOS.map(({ id }) => ({ value: id, label: getNotationFlowText(id).title.replace(/\s*[(（][^)）]*[)）]$/, "") }))
   }],
   stage: ({ scenario, pos }) => {
     const order = getMarkFlowOrder(scenario);

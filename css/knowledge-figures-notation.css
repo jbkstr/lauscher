@@ -22,7 +22,13 @@
 
 .k-figure-group:is(.is-words, .is-ladder) > .k-figure-group-label { flex: 0 0 100%; }
 
+.is-pairs > .k-figure-option {
+  padding-inline: 0.15rem;
+  font-size: 0.74rem;
+}
+
 .is-words > .k-figure-option {
+  min-width: 44px;
   padding-inline: 0.65rem;
   background: var(--surface-white);
   color: var(--raccoon-dark);
@@ -55,7 +61,6 @@
   height: var(--kf-level, 6px);
   border-radius: 3px 3px 0 0;
   background: currentColor;
-  opacity: 0.75;
 }
 
 .is-ladder > .is-level-2 { --kf-level: 11px; }
@@ -78,14 +83,12 @@
 .kf-bar-line {
   fill: none;
   stroke: var(--raccoon-muted);
-  stroke-width: 1;
-  opacity: 0.55;
+  stroke-width: 0.6;
 }
 
 .kf-bar-line {
   stroke: var(--raccoon-dark);
   stroke-width: 1.6;
-  opacity: 1;
 }
 
 .kf-svg .kf-row-label {
