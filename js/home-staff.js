@@ -4,6 +4,7 @@
 const HOME_STAFF_ENABLED = true;
 const HOME_STAFF_WAVE_MS = 2200;
 const HOME_STAFF_IDLE_MS = 50;
+const HOME_STAFF_REFLECTION_MS = 6000;
 const HOME_STAFF_MINUTES = [1, 5, 15];
 // Handy: 360 SVG-Einheiten, auf die volle Breite skaliert. Ab 380 px wächst nicht
 // die Zeichnung, sondern das Notensystem: gleiche Noten, mehr Linie und Abstand.
@@ -33,6 +34,8 @@ let homeStaffMidnight = null;
 let homeStaffUnits = HOME_STAFF_UNITS;
 let homeStaffObserver = null;
 let homeStaffArrival = null;
+let homeStaffReflectionMs = null;
+let homeStaffScrollUntil = 0;
 
 function clearHomeStaffAnimation() {
   if (homeStaffFrame) cancelAnimationFrame(homeStaffFrame);
@@ -52,9 +55,34 @@ function observeHomeStaffVisibility(staff) {
     syncMotion();
   });
   homeStaffVisibilityObserver.observe(staff);
+  document.getElementById("viewHome").addEventListener("scroll", () => {
+    homeStaffScrollUntil = performance.now() + 250;
+  }, { passive: true });
   // Dialoge und Einführung verdecken die Startseite ohne Scrollen.
   if (shell) new MutationObserver(syncMotion).observe(shell, { attributeFilter: ["inert"] });
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncMotion);
+}
+
+// Negative Zeit = Wartezeit. Nur die sichtbare, ruhige Grundbewegung zählt.
+// Die Maske hellt die vorhandene Zeichnung auf, ohne ihre Form zu verändern.
+function deferHomeStaffReflection() {
+  homeStaffReflectionMs = -(60000 + Math.random() * 30000);
+  document.getElementById("heroStaffReflection").setAttribute("display", "none");
+}
+
+function stepHomeStaffReflection(now, delta, units) {
+  if (now < homeStaffScrollUntil) return;
+  if (homeStaffReflectionMs === null) homeStaffReflectionMs = -(12000 + Math.random() * 8000);
+  homeStaffReflectionMs += delta;
+  if (homeStaffReflectionMs < 0) return;
+  if (homeStaffReflectionMs >= HOME_STAFF_REFLECTION_MS) {
+    deferHomeStaffReflection();
+    return;
+  }
+  const radius = Math.max(84, units * 0.18);
+  const x = (units + 2 * radius) * homeStaffReflectionMs / HOME_STAFF_REFLECTION_MS - radius;
+  document.getElementById("heroStaffWindow").setAttribute("transform", "translate(" + x + " 0) scale(" + radius + " 1)");
+  if (homeStaffReflectionMs <= delta) document.getElementById("heroStaffReflection").removeAttribute("display");
 }
 
 function observeHomeStaffWidth(staff) {
@@ -196,6 +224,12 @@ function renderHomeStaff(advance = false) {
   const count = progressCount ?? motif.count;
   clearHomeStaffAnimation();
   const reduced = prefersReducedMotion();
+  if (reduced) {
+    homeStaffReflectionMs = null;
+    document.getElementById("heroStaffReflection").setAttribute("display", "none");
+  } else if (advance || homeStaffArrival) {
+    deferHomeStaffReflection();
+  }
   const active = !document.hidden && state.currentView === "home" && !reduced
     && !staff.closest?.("[inert]");
   const flowing = active && homeStaffInView;
@@ -276,6 +310,7 @@ function renderHomeStaff(advance = false) {
     const delta = Math.max(0, now - lastDraw);
     homeStaffElapsed += delta;
     if (homeStaffArrival) homeStaffArrival.elapsed += delta;
+    else if (flowing && t === 1) stepHomeStaffReflection(now, delta, units);
     lastDraw = now;
     draw(t);
     if (t < 1 || homeStaffArrival) homeStaffFrame = requestAnimationFrame(step);
