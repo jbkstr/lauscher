@@ -192,9 +192,10 @@ function isFigureBlackKey(midi) {
  *   tones:    [{ midi, name, degree, role, id }] – Marke auf der Taste, degree steht darüber
  *   brackets: [{ from, to, label, level }] – Abstand zwischen zwei Tasten, level 1 = zweite Reihe darüber
  *   moves:    [{ from, to, ghost }] – Bogen mit Pfeil, ghost zeichnet die verlassene Taste gestrichelt nach
+ *   steps:    [{ from, to, label, strong }] – kleiner Bogen zwischen Nachbartönen, auch wo eine Klammer zu schmal wäre
  *   rows:     Platz für Klammerreihen über den Tasten (0–2), damit Bilder beim Wechsel gleich hoch bleiben
  */
-function buildFigureKeyboardSVG({ low, high, tones = [], brackets = [], moves = [], rows = 1 }) {
+function buildFigureKeyboardSVG({ low, high, tones = [], brackets = [], moves = [], steps = [], rows = 1 }) {
   const whites = [];
   const blacks = [];
   for (let m = low; m <= high; m++) (isFigureBlackKey(m) ? blacks : whites).push(m);
@@ -248,7 +249,16 @@ function buildFigureKeyboardSVG({ low, high, tones = [], brackets = [], moves = 
       (ghost ? `<circle class="kf-ghost" cx="${n(x1)}" cy="${gy}" r="11"/>` : "");
   }).join("");
 
-  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${top + whiteH + 1}" aria-hidden="true" focusable="false">${keys}${lines}${arcs}${marks}</svg>`;
+  const hops = steps.map(({ from, to, label, strong }) => {
+    const x1 = centerX(from) + 1.5;
+    const x2 = centerX(to) - 1.5;
+    const y = top - 20;
+    const mid = n((x1 + x2) / 2);
+    return `<path class="kf-line${strong ? " is-strong" : ""}" d="M${n(x1)} ${y}Q${mid} ${y - 14} ${n(x2)} ${y}"/>` +
+      `<text class="kf-line-text${strong ? " is-strong" : ""}" x="${mid}" y="${y - 11}">${escapeHtml(label)}</text>`;
+  }).join("");
+
+  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${top + whiteH + 1}" aria-hidden="true" focusable="false">${keys}${lines}${arcs}${hops}${marks}</svg>`;
 }
 
 /** Klammern zwischen benachbarten Tönen mit ihrem Abstand in Halbtönen. */
