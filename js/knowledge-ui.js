@@ -40,7 +40,8 @@ function extractRefBodyTextForSearch(refKey) {
       return getLocalizedIntervalEncyclopedia().map(i => `${i.symbol} ${i.name} ${i.mood} ${i.physics} ${i.songsAsc} ${i.songsDesc}`).join(" ");
     }
     if (refKey === "chords" && typeof renderChordsReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderChordsReferenceHTML("all"));
+      const html = renderChordsReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "cadences" && typeof getLocalizedCadenceEncyclopedia === "function") {
       return getLocalizedCadenceEncyclopedia().map(c => `${c.tag} ${c.formula} ${c.name} ${c.whyItWorks} ${(c.songs || []).join(" ")}`).join(" ");
@@ -749,19 +750,8 @@ function renderKnowledgeRefChords(container) {
     }
   );
 
-  container.innerHTML = typeof renderChordsReferenceHTML === "function" ? renderChordsReferenceHTML("all") : "";
+  container.innerHTML = typeof renderChordsReferenceHTML === "function" ? renderChordsReferenceHTML() : "";
   bindKnowledgeAudioButtons(container);
-
-  container.querySelectorAll("[data-chfilter]").forEach(pill => {
-    pill.addEventListener("click", () => {
-      container.querySelectorAll("[data-chfilter]").forEach(p => setToggleActive(p, p === pill));
-      const listEl = document.getElementById("chordsRefCards");
-      if (listEl && typeof renderChordLexiconCardsHTML === "function") {
-        listEl.innerHTML = renderChordLexiconCardsHTML(pill.dataset.chfilter || "all");
-        bindKnowledgeAudioButtons(listEl);
-      }
-    });
-  });
 }
 
 function renderKnowledgeRefCadences(container) {
