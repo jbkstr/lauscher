@@ -48,14 +48,17 @@ function buildFigureCadence(rootMidi, minor = false) {
 
 // ---------- Texte ----------
 
-/** Setzt Tonnamen und Zahlen in einen Text aus knowledge/copy ein. In Urdu und Arabisch bleiben sie von links nach rechts. */
+/**
+ * Setzt Tonnamen und Zahlen in einen Text aus knowledge/copy ein. In Urdu und Arabisch bleiben sie von links nach rechts,
+ * Koreanisch und Ungarisch bekommen danach die passenden Partikeln und Artikel.
+ */
 function fillKeyFigureText(text, values) {
   const rtl = ["ur", "ar"].includes(getAppLanguage());
-  return text.replace(/\{(\w+)\}/g, (all, name) => {
+  return resolveSentenceForms(text.replace(/\{(\w+)\}/g, (all, name) => {
     const value = values[name];
     if (value === undefined) return all;
     return rtl ? `\u2066${value}\u2069` : String(value);
-  });
+  }));
 }
 
 /** Tonnamen für Texte, dazu beliebige weitere Werte: f = F, fis = Fis/F♯ … wie in der Einstellung geschrieben */
