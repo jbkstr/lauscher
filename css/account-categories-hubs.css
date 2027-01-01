@@ -1991,6 +1991,97 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
 }
 
+/* Geräte abgleichen (js/device-sync.js) */
+.device-sync-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.device-sync-view.hidden,
+.device-sync-code-box.hidden {
+  display: none;
+}
+
+.device-sync-intro,
+.device-sync-label,
+.device-sync-hint,
+.device-sync-code {
+  margin: 0;
+}
+
+.device-sync-intro {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--raccoon-dark);
+}
+
+.device-sync-label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--raccoon-dark);
+}
+
+.device-sync-hint {
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.46;
+  color: var(--raccoon-mid);
+}
+
+.device-sync-card > button,
+.device-sync-code-box > button {
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.device-sync-card button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.device-sync-code-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Gruppen aus vier Zeichen brechen nur an den Bindestrichen um */
+.device-sync-code {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--raccoon-dark);
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.device-sync-code-input {
+  resize: none;
+  text-align: center;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.device-sync-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.device-sync-btn-row .btn-tool {
+  flex: 1 1 auto;
+  min-height: 44px;
+  justify-content: center;
+}
+
 #accountSheetBackdrop .account-profile-card .account-label {
   font-size: 0.82rem;
   font-weight: 700;

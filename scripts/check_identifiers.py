@@ -55,7 +55,7 @@ KNOWN_GLOBALS = {
     "MutationObserver", "ResizeObserver", "PerformanceObserver", "IntersectionObserver", "FileReader", "Blob", "File", "URL",
     "URLSearchParams", "Image", "Audio", "Event", "CustomEvent", "KeyboardEvent", "PointerEvent",
     "MouseEvent", "TouchEvent", "HTMLElement", "Element", "Node", "NodeList", "DOMParser", "XMLSerializer",
-    "TextEncoder", "TextDecoder", "Notification", "AbortController", "Headers", "Request", "Response",
+    "TextEncoder", "TextDecoder", "Notification", "AbortController", "CompressionStream", "DecompressionStream", "Headers", "Request", "Response",
     "Worker", "Path2D", "DOMRect", "DOMMatrix", "CSS", "FontFace", "ClipboardItem", "BroadcastChannel",
     "caches", "indexedDB", "visualViewport", "devicePixelRatio", "innerWidth", "innerHeight", "Capacitor",
     "importScripts", "clients", "registration", "skipWaiting",

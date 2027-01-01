@@ -1720,6 +1720,7 @@ function saveUserProfile(profile, options = null) {
     syncNativeStorageMirror();
     if (typeof scheduleLocalRemindersContentRefresh === "function") scheduleLocalRemindersContentRefresh();
     if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync();
+    if (typeof scheduleDeviceSync === "function") scheduleDeviceSync(); // lädt erst nach dieser Datei
   } catch (_cacheErr) {}
   return true;
 }

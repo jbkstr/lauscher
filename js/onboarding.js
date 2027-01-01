@@ -765,6 +765,7 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
     }
     openPendingAppInstallGuide();
     openPendingDiscoverTarget();
+    openPendingDeviceSync();
   }, exitDuration);
 }
 
@@ -780,6 +781,7 @@ function selectWelcomeLanguage(lang, clickedBtn) {
   renderWelcomeProfileStep();
   renderWelcomeFocusStep();
   goToWelcomeStep(1);
+  openPendingDeviceSync();
 }
 
 function openFirstRunOnboarding() {
@@ -906,6 +908,7 @@ function openPendingDiscoverTarget() {
 
 function initStartupSplash() {
   captureDiscoverTarget(window.location?.hash);
+  captureDeviceSyncLink();
   hydrateMascotStaticSlots();
   if (typeof capturePendingHomeworkFromLocation === "function") {
     capturePendingHomeworkFromLocation();
@@ -955,6 +958,10 @@ function initStartupSplash() {
       return;
     }
     openPendingAppInstallGuide();
+    if (openPendingDeviceSync()) {
+      splash?.classList.add("splash-out", "splash-hidden");
+      return;
+    }
     if (!splash) return;
 
     splash.classList.remove("splash-out");

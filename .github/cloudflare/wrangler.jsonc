@@ -6,13 +6,18 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "lauscher.app", "custom_domain": true }],
-  // Setzt nur die Android-APK zusammen, alle anderen Dateien liefert Cloudflare ohne Server-Code aus
-  "main": "apk-download.js",
+  // Setzt die Android-APK zusammen und bewahrt verschlüsselte Blöcke für den Abgleich zwischen Geräten auf.
+  // Alle anderen Dateien liefert Cloudflare ohne Server-Code aus
+  "main": "worker.js",
+  // Cloudflare legt die Ablage beim Hochladen selbst an. Einträge hier nie ändern oder löschen, nur neue anhängen:
+  // Ein „deleted_classes“ würde alle gespeicherten Blöcke löschen
+  "durable_objects": { "bindings": [{ "name": "SYNC_CHANNELS", "class_name": "SyncChannel" }] },
+  "migrations": [{ "tag": "sync-1", "new_sqlite_classes": ["SyncChannel"] }],
   "observability": { "enabled": false },
   "assets": {
     "directory": "../../_site",
     "binding": "ASSETS",
-    "run_worker_first": ["/android/*.apk"],
+    "run_worker_first": ["/android/*.apk", "/sync/*"],
     // Dateien unter ihrem echten Namen ausliefern. Die Voreinstellung leitet /index.html und /privacy.html um,
     // und umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben (die App bliebe leer).
     "html_handling": "none",

@@ -77,6 +77,7 @@ function setPracticeStatsEnabled(enabled) {
     showAppToast(tr("Einschalten ging nicht: Auf diesem Gerät lässt sich gerade nichts speichern.", "Could not turn it on: nothing can be saved on this device right now."), "error");
   }
   refreshPracticeStatsViews();
+  scheduleDeviceSync();
   return isPracticeStatsEnabled();
 }
 
@@ -158,10 +159,14 @@ function deletePracticeStats() {
   const rescueCopy = stripPracticeStatsFromRescueCopy();
   discardPendingPracticeTime();
   savePracticeStatsChange();
-  showUndoToast(tr("Übungsstatistik gelöscht.", "Practice statistics deleted."), () => {
+  const message = noteDeviceSyncStatsReset()
+    ? tr("Übungsstatistik gelöscht, beim nächsten Abgleich auch auf deinen anderen Geräten.", "Practice statistics deleted, at the next sync also on your other devices.")
+    : tr("Übungsstatistik gelöscht.", "Practice statistics deleted.");
+  showUndoToast(message, () => {
     // Inzwischen anderes Profil geladen oder zurückgesetzt: nichts hineinmischen
     if (state.profile !== profile) return;
     restorePracticeStats(profile, before);
+    noteDeviceSyncStatsReset();
     if (rescueCopy) {
       try { localStorage.setItem(PROFILE_RESCUE_STORAGE_KEY, rescueCopy); } catch (_err) {}
     }

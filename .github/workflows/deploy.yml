@@ -175,10 +175,19 @@ jobs:
             curl -fsS --max-time 120 "https://lauscher.app/android/$file" -o live && echo "$sha  live" | sha256sum --check --status ||
               { problem="Die APK $file lässt sich auf lauscher.app nicht laden oder ist beschädigt."; return 1; }
           }
+          # Abgleich zwischen Geräten: einen Probe-Block anlegen, zurücklesen und wieder löschen
+          check_sync() {
+            local url="https://lauscher.app/sync/$(head -c 64 /dev/urandom | base64 -w0 | tr -dc 'A-Za-z0-9' | head -c 22)"
+            head -c 200 /dev/urandom > probe
+            curl -fsS --max-time 20 -X PUT -H "Sync-Revision: 0" --data-binary @probe "$url" &&
+              curl -fsS --max-time 20 "$url" -o live && cmp -s live probe &&
+              curl -fsS --max-time 20 -X DELETE "$url" ||
+              { problem="Der Abgleich zwischen Geräten (lauscher.app/sync) antwortet nicht richtig."; return 1; }
+          }
           # Direkt nach dem Hochladen antworten einzelne Cloudflare-Server noch mit der vorigen Fassung. Deshalb alles wiederholen,
           # auch wenn ein Teil schon stimmt
           for try in $(seq 12); do
-            if check; then
+            if check && check_sync; then
               echo "✓ lauscher.app zeigt den neuen Stand unverändert, die APK $file lässt sich laden."
               exit 0
             fi

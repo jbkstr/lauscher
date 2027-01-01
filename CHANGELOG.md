@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Use Lauscher on more than one device: when you load a backup, you can now merge it with the profile on this device. Levels, exams, milestones, mixes, saved exercises, metronome presets and custom themes from both are kept, and your settings stay as they are. Practice time and solved tasks from different devices add up, and loading the same backup again never counts anything twice. “Replace” works as before.
+- Sync devices on lauscher.app: keep your progress the same on your phone, tablet and computer without an account. Start under Account → Local & Private → “Sync devices” and connect the others with a code or QR code. Your devices encrypt everything themselves, so nobody else can read it. Syncing is optional and off by default. You can end it at any time, which deletes the data on the server.
 
 **Improved**
 - New contact address: messages to the developer now go to `info@lauscher.app`. It is updated in “About Lauscher”, the legal notice, privacy policy, terms of use, the page for teachers and the accessibility statement.

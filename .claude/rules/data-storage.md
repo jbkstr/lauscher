@@ -3,6 +3,9 @@ paths:
   - "js/profile.js"
   - "js/profile-backup.js"
   - "js/profile-merge.js"
+  - "js/sync-merge.js"
+  - "js/device-sync.js"
+  - ".github/cloudflare/device-sync.js"
   - "js/custom-theme-editor.js"
   - "js/state.js"
   - "js/catalogs.js"
@@ -38,6 +41,17 @@ paths:
   - **Übungsstatistik ohne Doppelzählung:** `profile.practiceShares` (`{ id, devices }`) hält fest, welcher Teil der Summen von welchem anderen Gerät stammt, der eigene Anteil ist der Rest. Je Gerät gilt das Maximum, über die Geräte die Summe. Die Kennung entsteht erst bei der ersten Sicherung und wird nach „Ersetzen“ neu vergeben. `base` ist alles von vor Schema 35. Neue Summenfelder in `sanitizePracticeShare`, `combinePracticeShares` und `getPracticeTotals` aufnehmen.
 - **Umzug nach lauscher.app** (js/web-move.js): Browser speichern je Adresse getrennt. „Fortschritt mitnehmen“ (`#homeMoveNotice`, nur auf `jbkstr.github.io`) öffnet die neue Adresse mit `#umzug` und übergibt die normale Sicherung per `postMessage`, nie über die Adresse. Beide Seiten prüfen `origin` und `source`, übernommen wird erst nach `#profileImportBackdrop`. Installierte Web-Apps gehen über die Sicherungsdatei. `WEB_MOVE_NOTICE_ENABLED` zeigt den Hinweis allen, sonst nur zum Testen über `…/lauscher/#umzug`.
 - **Sicherung auf Mobilgeräten:** In der App funktionieren Browser-Downloads nicht. In der **iOS-App** (`isNativeIOSProfileApp()`) öffnet „Profil sichern“ (ebenso die Sicherung einer beschädigten Kopie) direkt das System-Teilen-Menü (`shareProfileBackup` über `CACHE` + `@capacitor/share`, dort z. B. „In Dateien sichern“), ohne `#spaceBackupExportChooser` und ohne Schreiben in den privaten App-Ordner (`DOCUMENTS`). In der Android-App und in Browsern mit Web Share öffnet „Profil sichern“ weiterhin die Auswahl `#spaceBackupExportChooser`: **Lokal speichern** (`saveProfileBackupLocally`, Android: `@capacitor/filesystem` nach `Dokumente/Lauscher/`, Rückfall `EXTERNAL`; Browser: Download) oder **Teilen** (`shareProfileBackup`, `@capacitor/share` bzw. Web Share; die Datei im App-Cache löscht `cleanupSharedProfileBackups` nach einer Stunde beim nächsten Start oder Zurückkehren, der App-Reset sofort). Am Desktop direkt Download. Rückmeldung über `setSpaceBackupStatus` plus `showAppToast`.
+
+## Abgleich zwischen Geräten (js/sync-merge.js, js/device-sync.js)
+
+- **Nur lauscher.app** (und localhost), standardmäßig aus, `DEVICE_SYNC_ENABLED`. Entscheidung und Gründe: DECISIONS.md Nr. 15.
+- **Neue Profilfelder** mit Fortschritt oder eigenen Inhalten in `mergeProfiles` **und** in `SYNC_SHARED_FIELDS` (ein Wert), `SYNC_SHARED_MAPS` (Schlüssel → Wert) oder `SYNC_GROWING_FIELDS` (nur Ja oder Höchstwert) eintragen, Listen in `SYNC_LISTS`. Was fehlt, bleibt je Gerät. Dazu Abschnitt 4 im Datenschutz (legal.js) ergänzen. Ändert sich der Aufbau, `SYNC_PAYLOAD_VERSION` erhöhen. Ein höheres Profilschema pausiert ältere Fassungen von selbst.
+- **Drei-Wege-Vergleich:** `base` sind Prüfsummen des letzten gemeinsamen Stands. Was sich nur auf einer Seite geändert hat, gilt, auch ein Löschen. Listen zählen nach Inhalt. Was auf einem Gerät keinen Platz hat, bleibt in der Ablage.
+- **Statistik löschen** erhöht `statsEpoch` (`noteDeviceSyncStatsReset`) und gilt damit für alle Geräte. Mit ausgeschalteter Statistik reicht ein Gerät die der anderen unverändert weiter.
+- **Profil ersetzen oder zurücksetzen** trennt das Gerät (`leaveDeviceSync`), sonst käme der alte Stand zurück. Neue Wege dieser Art müssen das auch tun.
+- **Übernommen wird nur in Ruhe** (`canApplyDeviceSync`): nicht in Übung, Prüfung, Editor, offenem Fenster, bei laufendem Ton oder „Rückgängig“.
+- **Beendet** gilt der Abgleich nur, wenn der Server mit 404 **und** `Sync-Revision` antwortet. Jede andere Störung heißt „offline“.
+- Code und Zustand (`lauschebaer_device_sync_v1`) stehen in keiner Sicherung, keinem Protokoll und nicht in der Adresse (`captureDeviceSyncLink` bereinigt sie sofort).
 
 ## Erststart & Willkommens-Assistent
 
