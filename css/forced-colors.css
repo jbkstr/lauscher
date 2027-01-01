@@ -124,6 +124,43 @@
     .comping-key.is-playing:is(.is-right, .is-left) text {
       fill: var(--hc-on-accent) !important;
     }
+    /* Grafiken im Wissen: Töne mit Umriss und Namen, klingende gefüllt, liegende Stimmen bleiben breit */
+    .kf-key {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-black:not([class*="is-"]) {
+      fill: var(--hc-ink) !important;
+    }
+    .kf-mark {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+      stroke-width: 2.5 !important;
+    }
+    .kf-svg text {
+      fill: var(--hc-ink) !important;
+    }
+    :is(.kf-line, .kf-ghost, .kf-voice) {
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-line-gap {
+      fill: var(--hc-paper) !important;
+    }
+    .kf-column.is-playing {
+      fill: none !important;
+      stroke: var(--hc-accent) !important;
+      stroke-width: 3 !important;
+    }
+    [data-kf-tone].is-playing .kf-mark {
+      fill: var(--hc-accent) !important;
+    }
+    [data-kf-tone].is-playing .kf-mark-text {
+      fill: var(--hc-on-accent) !important;
+    }
+    .k-figure-dot,
+    .k-figure-table.is-extensions .is-target {
+      border: 2px solid var(--hc-ink) !important;
+    }
     .comping-hit.is-playing {
       forced-color-adjust: none !important;
       background: var(--hc-accent) !important;

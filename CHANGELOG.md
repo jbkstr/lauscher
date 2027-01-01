@@ -7,6 +7,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Open shared links where you want: in the Android app, a new switch under Settings → App & Data decides whether homework, settings and device sync links open in the app or in your browser. If a link opens in the browser on Android, its card now has an “Open in the app” button.
 
+**Improved**
+- The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
+
 ## 0.72.0-beta (Build 91) – 2027-01-01
 
 **Added**
