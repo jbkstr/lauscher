@@ -157,6 +157,30 @@
     [data-kf-tone].is-playing .kf-mark-text {
       fill: var(--hc-on-accent) !important;
     }
+    /* Klang: Kurven und Linien in Tinte, Flächen nur als Umriss, Hervorgehobenes im Akzent */
+    :is(.kf-curve, .kf-grid, .kf-pointer, .kf-spike, .kf-range, .kf-head, .kf-lens) {
+      stroke: var(--hc-ink) !important;
+    }
+    :is(.kf-band, .kf-zone, .kf-range, .kf-head, .kf-lens) {
+      fill: var(--hc-paper) !important;
+    }
+    :is(.kf-dot, .kf-node) {
+      fill: var(--hc-ink) !important;
+    }
+    .kf-zone {
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-zone:is(.is-active, .is-tendency) {
+      stroke: var(--hc-accent) !important;
+      stroke-width: 3 !important;
+    }
+    .kf-bar {
+      fill: var(--hc-ink) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-bar:is(.is-overtone, .is-removed) {
+      fill: var(--hc-paper) !important;
+    }
     .k-figure-dot,
     .k-figure-table.is-extensions .is-target {
       border: 2px solid var(--hc-ink) !important;

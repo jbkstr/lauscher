@@ -50,28 +50,39 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     hu: "A frekvenciaspektrum: hol van otthon az egyes hangszer"
   }),
   sec1Lead: text({
-    "de": "Unser Gehör erfasst ungefähr <strong>20 Hz bis 20 kHz</strong> – aber wir nehmen Tonhöhen und Frequenzen <strong>logarithmisch in Oktaven</strong> wahr: Eine Verdopplung der Frequenz (z. B. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) klingt jeweils nach einem gleich großen Schritt nach oben. Genau deshalb nutzen EQ-Trainings <strong>Rosa Rauschen (Pink Noise)</strong>: Es verteilt exakt gleich viel Energie auf jede Oktave. Tippe auf jedes Band, um die Anhebung im Rauschen oder den reinen Referenzton zu hören:",
-    "en": "Human hearing spans roughly <strong>20 Hz to 20 kHz</strong> — and we perceive pitch and frequencies <strong>logarithmically in octaves</strong>: every doubling (e.g. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) sounds like an equal step up. That is why EQ trainers use <strong>pink noise</strong>: it carries equal energy per octave. Tap any band to hear its EQ boost in pink noise or its pure reference tone:",
-    "fr": "L’oreille humaine perçoit environ <strong>20 Hz à 20 kHz</strong>, mais de manière <strong>logarithmique par octaves</strong> : chaque doublement (ex. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) sonne comme un pas égal vers l’aigu. C’est pourquoi l’entraînement EQ utilise le <strong>bruit rose</strong>, qui répartit exactement la même énergie par octave. Touche chaque bande pour entendre l’EQ A/B ou le son pur :",
-    "es": "El oído humano capta aproximadamente de <strong>20 Hz a 20 kHz</strong>, pero percibe alturas y frecuencias de forma <strong>logarítmica por octavas</strong>: cada duplicación (p. ej. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) suena como un paso igual hacia arriba. Por eso el entrenamiento de EQ usa <strong>ruido rosa</strong>, que reparte la misma energía por octava. Pulsa cada banda para oír el EQ A/B o el tono puro:",
-    "it": "L’orecchio umano percepisce circa da <strong>20 Hz a 20 kHz</strong>, ma in modo <strong>logaritmico per ottave</strong>: ogni raddoppio (es. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) suona come un passo uguale verso l’alto. Per questo gli esercizi EQ usano il <strong>rumore rosa</strong>, che distribuisce la stessa energia in ogni ottava. Tocca una banda per ascoltare l’EQ A/B o il tono puro:",
-    "nl": "Het menselijk gehoor omvat ongeveer <strong>20 Hz tot 20 kHz</strong> — en we nemen toonhoogte en frequenties <strong>logaritmisch in octaven</strong> waar: elke verdubbeling (bijv. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) klinkt als een even grote stap omhoog. Daarom gebruiken EQ-trainingen <strong>roze ruis</strong>: dat verdeelt precies evenveel energie over elk octaaf. Tik op een band om de EQ-boost in roze ruis of de zuivere referentietoon te horen:",
-    "da": "Menneskeøret spænder omtrent fra <strong>20 Hz til 20 kHz</strong> – og vi opfatter tonehøjde og frekvenser <strong>logaritmisk i oktaver</strong>: hver dobling (f.eks. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) lyder som et lige stort trin opad. Derfor bruger EQ-trænere <strong>rosa støj</strong>: den har ens energi per oktav. Tryk på et bånd for at høre EQ-forhøjelsen i rosa støj eller ren referencetone:",
-    "no": "Menneskeøret spenner omtrent fra <strong>20 Hz til 20 kHz</strong> – og vi oppfatter tonehøyde og frekvenser <strong>logaritmisk i oktaver</strong>: hver dobling (f.eks. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) låter som et like stort steg oppover. Derfor bruker EQ-trenere <strong>rosa støy</strong>: den har lik energi per oktav. Trykk på et bånd for å høre EQ-hevingen i rosa støy eller ren referansetone:",
-    "pl": "Ludzki słuch obejmuje mniej więcej <strong>20 Hz do 20 kHz</strong>, ale wysokość i częstotliwości odbieramy <strong>logarytmicznie w oktawach</strong>: każde podwojenie (np. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) brzmi jak równy krok w górę. Dlatego trening EQ wykorzystuje <strong>szum różowy</strong>, który daje równą energię na każdą oktawę. Kliknij pasmo, aby usłyszeć porównanie EQ A/B lub czysty ton:",
-    "cs": "Náš sluch zachytí přibližně <strong>20 Hz až 20 kHz</strong> – výšky tónů a frekvence ale vnímáme <strong>logaritmicky po oktávách</strong>: zdvojnásobení frekvence (např. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) zní pokaždé jako stejně velký krok nahoru. Právě proto se při tréninku EQ používá <strong>růžový šum (pink noise)</strong>: každé oktávě dává přesně stejné množství energie. Klepni na kterékoli pásmo a poslechni si jeho zesílení v šumu nebo čistý referenční tón:",
-    "tr": "İnsan kulağı yaklaşık <strong>20 Hz ile 20 kHz</strong> arasını duyar ve frekansları <strong>oktavlar halinde logaritmik</strong> algılar: her iki katına çıkış (örn. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) eşit bir adım gibi duyulur. EQ egzersizlerinin <strong>pembe gürültü (pink noise)</strong> kullanma nedeni budur; her oktava eşit enerji dağıtır. Her banda dokunup EQ A/B veya saf referans tonu dinle:",
-    "uk": "Людський слух охоплює приблизно <strong>20 Гц – 20 кГц</strong>, але ми сприймаємо частоти <strong>логарифмічно по октавах</strong>: кожне подвоєння (напр. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) звучить як рівний крок угору. Саме тому тренажери EQ використовують <strong>рожевий шум</strong> — він дає однакову енергію на кожну октаву. Натисніть на смугу, щоб почути EQ A/B або чистий тон:",
-    "ur": "انسانی کان تقریباً <strong dir=\"ltr\">20 Hz – 20 kHz</strong> تک سنتا ہے، اور ہم فریکوئنسیز کو <strong>آکٹیوز میں لاگرتھمک</strong> محسوس کرتے ہیں: ہر دگنا ہونا (مثلاً <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) برابر قدم لگتا ہے۔ اسی لیے ای کیو مشقیں <strong>پنک نوائز</strong> استعمال کرتی ہیں جو ہر آکٹیو میں برابر توانائی دیتا ہے۔ ہر بینڈ پر ٹیپ کر کے EQ A/B یا خالص ٹون سنیں:",
-    "ar": "يلتقط سمع الإنسان نحو <strong dir=\"ltr\">20 Hz – 20 kHz</strong>، ويدرك الترددات <strong>لوغاريتمياً بالأوكتافات</strong>: كل مضاعفة (مثل <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) تُسمع كخطوة متساوية نحو الأعلى. لذلك تستخدم تدريبات المعادل <strong>الضوضاء الوردية (Pink Noise)</strong> لأنها توزّع طاقة متساوية لكل أوكتاف. المس أي نطاق لسماع مقارنة EQ A/B أو النغمة النقية:",
-    sv: "Människans hörsel sträcker sig från ungefär <strong>20 Hz till 20 kHz</strong>, och vi uppfattar tonhöjd och frekvenser <strong>logaritmiskt i oktaver</strong>: varje fördubbling (t.ex. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) låter som ett lika stort steg uppåt. Därför använder EQ-övningar <strong>rosa brus</strong>, som har lika mycket energi i varje oktav. Tryck på ett band för att höra höjningen i rosa brus eller den rena referenstonen:",
-    el: "Η ανθρώπινη ακοή καλύπτει περίπου <strong>20 Hz έως 20 kHz</strong> και αντιλαμβανόμαστε ύψος και συχνότητες <strong>λογαριθμικά, σε οκτάβες</strong>: κάθε διπλασιασμός (π.χ. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) ακούγεται σαν ίσο βήμα προς τα πάνω. Γι’ αυτό οι ασκήσεις EQ χρησιμοποιούν <strong>ροζ θόρυβο</strong>: έχει ίση ενέργεια σε κάθε οκτάβα. Πάτησε μια ζώνη για να ακούσεις την ενίσχυση EQ στον ροζ θόρυβο ή τον καθαρό τόνο αναφοράς:",
-    fi: "Ihmisen kuulo kattaa noin <strong>20 Hz – 20 kHz</strong> – ja kuulemme sävelkorkeuden ja taajuudet <strong>logaritmisesti, oktaaveina</strong>: jokainen kaksinkertaistuminen (esim. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) kuulostaa yhtä suurelta askeleelta ylöspäin. Siksi EQ-harjoituksissa käytetään <strong>vaaleanpunaista kohinaa</strong>: siinä on yhtä paljon energiaa jokaisessa oktaavissa. Napauta kaistaa, niin kuulet sen EQ-korostuksen vaaleanpunaisessa kohinassa tai puhtaana siniäänenä:",
-    pt: "O ouvido humano alcança cerca de <strong>20 Hz a 20 kHz</strong>, e percebemos altura e frequências <strong>de forma logarítmica, em oitavas</strong>: cada duplicação (por exemplo, <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) soa como um passo igual para cima. Por isso, treinos de EQ usam <strong>ruído rosa</strong>: ele tem a mesma energia em cada oitava. Toque em uma faixa para ouvir o reforço de EQ no ruído rosa ou o tom puro de referência:",
-    ja: "人の耳に聞こえるのは、およそ<strong>20 Hz〜20 kHz</strong>です。音の高さや周波数は<strong>オクターブごと、対数的に</strong>感じられ、2倍になるたびに（<code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>など）、同じ幅だけ上がったように聞こえます。だからEQの練習には<strong>ピンクノイズ</strong>を使います。どのオクターブにも同じ量のエネルギーがあるからです。帯域をタップして、ピンクノイズのEQブーストか、純粋な基準の音を聴いてみましょう：",
-    ko: "우리 귀는 대략 <strong>20 Hz에서 20 kHz</strong>까지 들어요. 하지만 음높이와 주파수는 <strong>로그 척도로, 옥타브 단위로</strong> 느껴요. 주파수가 두 배가 될 때마다(예: <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) 똑같은 크기의 한 걸음으로 들려요. 그래서 EQ 연습에서는 <strong>핑크 노이즈</strong>를 써요. 옥타브마다 꼭 같은 에너지가 들어 있거든요. 대역을 눌러 노이즈에서 키운 소리나 순수한 기준음을 들어 보세요:",
-    hu: "A hallásunk nagyjából <strong>20 Hz és 20 kHz</strong> között működik – de a hangmagasságot és a frekvenciát <strong>logaritmikusan, oktávokban</strong> érzékeljük: a frekvencia megduplázása (pl. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) mindig ugyanakkora lépésnek hallatszik felfelé. Éppen ezért használ az EQ-gyakorlat <strong>rózsazajt (pink noise)</strong>: ez pontosan ugyanannyi energiát oszt minden oktávra. Koppints egy sávra, hogy meghallgasd a kiemelést a zajban vagy a tiszta referenciahangot:"
+    "de": "Wir hören ungefähr <strong>20 Hz bis 20 kHz</strong>, und zwar in <strong>Oktaven</strong>: Jede Verdopplung (<code>125 → 250 → 500 Hz</code>) klingt wie ein gleich großer Schritt. Deshalb ist im Bild jede Oktave gleich breit. Die Balken zeigen die Grundtöne, die gestrichelten Linien ihre Obertöne. Tippe auf ein Band, dann wird es im <strong>Rosa Rauschen</strong> angehoben. Das verteilt gleich viel Energie auf jede Oktave und eignet sich darum zum EQ-Üben.",
+    "en": "We hear roughly <strong>20 Hz to 20 kHz</strong>, and we hear it in <strong>octaves</strong>: every doubling (<code>125 → 250 → 500 Hz</code>) sounds like an equal step. That is why every octave is equally wide in the picture. Bars show the fundamentals, dashed lines their overtones. Tap a band to boost it within <strong>pink noise</strong>, which carries equal energy per octave and is therefore ideal for EQ practice."
   }),
+  sec1BandLabel: text({
+    "de": "Frequenzband",
+    "en": "Frequency band"
+  }),
+  sec1Aria: text({
+    "de": "Frequenzachse mit Instrumenten, hervorgehoben: {band}",
+    "en": "Frequency axis with instruments, highlighted: {band}"
+  }),
+  sec1Sources: {
+    "bass": text({
+      "de": "E-Bass",
+      "en": "Bass"
+    }),
+    "guitar": text({
+      "de": "E-Gitarre",
+      "en": "Guitar"
+    }),
+    "voice": text({
+      "de": "Gesang",
+      "en": "Voice"
+    }),
+    "violin": text({
+      "de": "Geige",
+      "en": "Violin"
+    }),
+    "piano": text({
+      "de": "Klavier",
+      "en": "Piano"
+    })
+  },
   btnEqAb: "▶ EQ A/B",
   btnTone: text({
     "de": "▶ Ton",
@@ -684,30 +695,45 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     hu: "A 4 szűrőforma és az „előbb takaríts, aztán színezz” szabálya"
   }),
   sec2Lead: text({
-    "de": "Ein <strong>Equalizer</strong> ist im Grunde ein feinfühliger Lautstärkeregler für einzelne Frequenzbereiche. Wer die vier Grundformen kennt, hört Eingriffe sofort gezielt heraus:",
-    "en": "An <strong>equalizer</strong> is essentially a precise volume control for specific frequency regions. Once you know the four basic shapes, you can hear every move immediately:",
-    "fr": "Un <strong>égaliseur</strong> est un réglage de volume ciblé par bande de fréquences. Connaître ses quatre formes de base permet d’entendre instantanément chaque correction :",
-    "es": "Un <strong>ecualizador</strong> es un control de volumen selectivo por zonas de frecuencia. Conocer sus cuatro formas básicas te permite oír cada ajuste al instante:",
-    "it": "Un <strong>equalizzatore</strong> è un controllo di volume mirato per singole fasce di frequenza. Conoscere le quattro forme di base ti fa riconoscere subito ogni intervento:",
-    "nl": "Een <strong>equalizer</strong> is in feite een nauwkeurige volumeregelaar voor specifieke frequentiegebieden. Als je de vier basisvormen kent, hoor je elke ingreep meteen terug:",
-    "da": "En <strong>equalizer</strong> er i bund og grund en præcis lydstyrkekontrol for bestemte frekvensområder. Når du kender de fire grundformer, hører du hvert greb umiddelbart:",
-    "no": "En <strong>equalizer</strong> er i bunn og grunn en presis volumkontroll for bestemte frekvensområder. Når du kjenner de fire grunnformene, hører du hvert grep umiddelbart:",
-    "pl": "<strong>Korektor (EQ)</strong> to precyzyjny suwak głośności dla wybranych pasm częstotliwości. Znając cztery podstawowe kształty, natychmiast usłyszysz każdy ruch:",
-    "cs": "<strong>Ekvalizér</strong> je v podstatě citlivý regulátor hlasitosti pro jednotlivá frekvenční pásma. Kdo zná čtyři základní tvary, uslyší zásahy hned cíleně:",
-    "tr": "<strong>Ekolayzer</strong>, belirli frekans bölgeleri için hassas bir ses seviyesi kontrolüdür. Dört temel şekli bilince her dokunuşu anında duyarsın:",
-    "uk": "<strong>Еквалайзер</strong> — це точний регулятор гучності для окремих частотних ділянок. Знаючи чотири базові форми, ви одразу розпізнаєте будь-яку корекцію:",
-    "ur": "<strong>ایکولائزر</strong> دراصل مختلف فریکوئنسی حصوں کے لیے باریک والیوم کنٹرول ہے۔ چار بنیادی شکلیں جان لیں تو ہر تبدیلی فوراً سنائی دیتی ہے:",
-    "ar": "<strong>المعادل (EQ)</strong> هو أداة تحكم دقيقة في مستوى الصوت لمناطق ترددية محددة. معرفة الأشكال الأربعة الأساسية تجعلك تسمع كل تعديل فوراً:",
-    sv: "En <strong>equalizer</strong> är egentligen en exakt volymkontroll för bestämda frekvensområden. Kan du de fyra grundformerna hör du varje ingrepp direkt:",
-    el: "Το <strong>equalizer</strong> είναι ουσιαστικά ένα ρυθμιστικό έντασης για συγκεκριμένες περιοχές συχνοτήτων. Όταν ξέρεις τα τέσσερα βασικά σχήματα, ακούς αμέσως κάθε κίνηση:",
-    fi: "<strong>Taajuuskorjain</strong> on oikeastaan tarkka voimakkuussäädin tietyille taajuusalueille. Kun tunnet neljä perusmuotoa, kuulet jokaisen säädön heti:",
-    pt: "Um <strong>equalizador</strong> é, no fundo, um controle de volume preciso para certas faixas de frequência. Quem conhece as quatro formas básicas ouve cada ajuste na hora:",
-    ja: "<strong>イコライザー</strong>は、特定の周波数帯のための精密な音量つまみです。4つの基本の形を知れば、どんな操作もすぐに聴き取れます。",
-    ko: "<strong>이퀄라이저</strong>는 간단히 말해 주파수 영역마다 있는 섬세한 음량 조절기예요. 기본 모양 네 가지를 알면 무엇을 바꿨는지 바로 골라 들을 수 있어요:",
-    hu: "Az <strong>equalizer</strong> alapjában véve egy finom hangerőszabályzó az egyes frekvenciatartományokhoz. Aki ismeri a négy alapformát, azonnal célzottan meghallja a beavatkozásokat:"
+    "de": "Ein <strong>Equalizer</strong> ist ein Lautstärkeregler für einzelne Frequenzbereiche. Über der Nulllinie wird es lauter, darunter leiser. In jedem Hörbeispiel kommt erst das Original, dann der Filter:",
+    "en": "An <strong>equalizer</strong> is a volume control for specific frequency regions. Above the zero line it gets louder, below it quieter. Each example plays the original first, then the filter:"
   }),
-  sec2Items: [
-    text({
+  sec2FilterLabel: text({
+    "de": "Filterform",
+    "en": "Filter shape"
+  }),
+  sec2Aria: text({
+    "de": "Filterkurve: {name}",
+    "en": "Filter curve: {name}"
+  }),
+  sec2Names: {
+    "lowcut": text({
+      "de": "Low-Cut",
+      "en": "Low-Cut"
+    }),
+    "highcut": text({
+      "de": "High-Cut",
+      "en": "High-Cut"
+    }),
+    "wide-q": text({
+      "de": "Glocke breit",
+      "en": "Wide bell"
+    }),
+    "narrow-q": text({
+      "de": "Glocke schmal",
+      "en": "Narrow bell"
+    }),
+    "cut-mid": text({
+      "de": "Absenken",
+      "en": "Cut"
+    }),
+    "shelf": text({
+      "de": "Shelf",
+      "en": "Shelf"
+    })
+  },
+  sec2Captions: {
+    "lowcut": text({
       "de": "<strong>Low-Cut (High-Pass-Filter):</strong> Schneidet alles unterhalb einer Grenzfrequenz weg. Der wichtigste Aufräum-Filter im Mix – entfernt Griffgeräusche, Trittschall und Bass-Müll von Gesang, Gitarren, Streichern und Becken.",
       "en": "<strong>Low-Cut (High-Pass Filter):</strong> Removes everything below a cutoff frequency. The #1 cleanup tool in mixing — strips handling rumble and low-end clutter from vocals, guitars, strings and cymbals.",
       "fr": "<strong>Coupe-bas (Passe-haut / Low-Cut) :</strong> Supprime tout sous une fréquence de coupure. Outil n° 1 de nettoyage : enlève les bruits de pas et le grave inutile des voix, guitares, cordes et cymbales.",
@@ -730,7 +756,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       ko: "<strong>로우컷 (하이패스 필터):</strong> 정한 주파수보다 낮은 것을 모두 잘라 내요. 믹스에서 가장 중요한 정리 필터예요. 노래, 기타, 현악기, 심벌에서 만지는 소리, 발소리, 쓸데없는 저음을 없애요.",
       hu: "<strong>Low-cut (felüláteresztő szűrő):</strong> levág mindent egy határfrekvencia alatt. A keverés legfontosabb takarítószűrője – eltávolítja a fogászajt, a lépészajt és a basszusszemetet az énekről, a gitárokról, a vonósokról és a cintányérokról."
     }),
-    text({
+    "highcut": text({
       "de": "<strong>High-Cut (Low-Pass-Filter):</strong> Dämpft alles oberhalb einer Grenzfrequenz. Macht grelle Spuren weicher oder schiebt Hintergrund-Flächen dezent nach hinten.",
       "en": "<strong>High-Cut (Low-Pass Filter):</strong> Softens everything above a cutoff frequency. Tames harsh tracks or gently tucks background pads farther back.",
       "fr": "<strong>Coupe-haut (Passe-bas / High-Cut) :</strong> Atténue tout au-dessus d’une fréquence. Adoucit les pistes agressives ou repousse discrètement une nappe à l’arrière-plan.",
@@ -753,53 +779,15 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       ko: "<strong>하이컷 (로우패스 필터):</strong> 정한 주파수보다 높은 것을 모두 줄여요. 쏘는 트랙을 부드럽게 하거나 배경 패드를 은은하게 뒤로 보내요.",
       hu: "<strong>High-cut (aluláteresztő szűrő):</strong> tompít mindent egy határfrekvencia fölött. Lágyabbá teszi az éles sávokat, vagy finoman hátrébb tolja a háttérszőnyegeket."
     }),
-    text({
-      "de": "<strong>Bell / Glockenfilter &amp; Q-Faktor:</strong> Hebt oder senkt rund um eine gewählte Frequenz. Der <strong>Q-Faktor</strong> bestimmt die Breite: Ein <em>kleines Q</em> (z. B. <code>0,7</code>) formt breit und musikalisch; ein <em>hohes Q</em> (z. B. <code>4–6</code>) arbeitet schmal und chirurgisch gegen einzelne Störfrequenzen.",
-      "en": "<strong>Bell Filter &amp; Q Factor:</strong> Boosts or cuts around one chosen frequency. The <strong>Q factor</strong> sets the width: a <em>low Q</em> (e.g. <code>0.7</code>) shapes broadly and musically; a <em>high Q</em> (e.g. <code>4–6</code>) works narrowly and surgically on specific resonances.",
-      "fr": "<strong>Filtre en cloche (Bell) &amp; Facteur Q :</strong> Monte ou baisse autour d’une fréquence précise. Un <em>Q faible</em> (ex. <code>0,7</code>) sculpte largement et musicalement ; un <em>Q élevé</em> (ex. <code>4–6</code>) cible chirurgicalement une résonance gênante.",
-      "es": "<strong>Filtro de campana (Bell) y Factor Q:</strong> Sube o baja alrededor de una frecuencia. Un <em>Q bajo</em> (p. ej. <code>0,7</code>) moldea de forma amplia y musical; un <em>Q alto</em> (p. ej. <code>4–6</code>) actúa de forma estrecha y quirúrgica sobre resonancias molestas.",
-      "it": "<strong>Filtro a campana (Bell) e Fattore Q:</strong> Alza o abbassa attorno a una frequenza scelta. Un <em>Q basso</em> (es. <code>0,7</code>) modella in modo ampio e musicale; un <em>Q alto</em> (es. <code>4–6</code>) interviene in modo stretto e chirurgico su singole risonanze.",
-      "nl": "<strong>Bell-filter &amp; Q-factor:</strong> Versterkt of verzwakt rond een gekozen frequentie. De <strong>Q-factor</strong> bepaalt de breedte: een <em>lage Q</em> (bijv. <code>0.7</code>) vormt breed en muzikaal; een <em>hoge Q</em> (bijv. <code>4–6</code>) werkt smal en chirurgisch tegen specifieke resonanties.",
-      "da": "<strong>Klokkefilter (Bell) &amp; Q-faktor:</strong> Hæver eller dæmper rundt én valgt frekvens. <strong>Q-faktoren</strong> styrer bredden: <em>lav Q</em> (f.eks. <code>0,7</code>) former bredt og musikalsk; <em>høj Q</em> (f.eks. <code>4–6</code>) arbejder smalt og kirurgisk på bestemte resonanser.",
-      "no": "<strong>Klokkefilter (Bell) &amp; Q-faktor:</strong> Hever eller demper rundt én valgt frekvens. <strong>Q-faktoren</strong> styrer bredden: <em>lav Q</em> (f.eks. <code>0,7</code>) former bredt og musikalsk; <em>høy Q</em> (f.eks. <code>4–6</code>) jobber smalt og kirurgisk på bestemte resonanser.",
-      "pl": "<strong>Filtr dzwonowy (Bell) i Dobroć Q:</strong> Podbija lub podcina wokół wybranej częstotliwości. <em>Niskie Q</em> (np. <code>0,7</code>) działa szeroko i muzykalnie; <em>wysokie Q</em> (np. <code>4–6</code>) usuwa wąsko i chirurgicznie pojedyncze rezonanse.",
-      "cs": "<strong>Bell / zvonový filtr a činitel Q:</strong> Zesiluje nebo zeslabuje okolí zvolené frekvence. <strong>Činitel Q</strong> určuje šířku: <em>malé Q</em> (např. <code>0,7</code>) tvaruje široce a hudebně; <em>vysoké Q</em> (např. <code>4–6</code>) pracuje úzce a chirurgicky proti jednotlivým rušivým frekvencím.",
-      "tr": "<strong>Çan Filtre (Bell) &amp; Q Faktörü:</strong> Seçilen bir frekans çevresini yükseltir veya indirir. <em>Düşük Q</em> (örn. <code>0,7</code>) geniş ve müzikal şekillendirir; <em>yüksek Q</em> (örn. <code>4–6</code>) dar ve cerrahi olarak tek bir rezonansı hedefler.",
-      "uk": "<strong>Дзвоноподібний фільтр (Bell) і Q-фактор:</strong> Піднімає або опускає область навколо обраної частоти. <em>Низьке Q</em> (напр. <code>0.7</code>) формує широко й музично; <em>високе Q</em> (напр. <code>4–6</code>) працює вузько й хірургічно проти окремих резонансів.",
-      "ur": "<strong>بیل فلٹر اور Q فیکٹر:</strong> کسی منتخب فریکوئنسی کے آس پاس بڑھاتا یا گھٹاتا ہے۔ <em>کم Q</em> (مثلاً <code>0.7</code>) چوڑا اور سُریلا اثر دیتا ہے؛ <em>زیادہ Q</em> (مثلاً <code>4–6</code>) باریک اور سرجیکل انداز میں کھٹکنے والی گونج ہٹاتا ہے۔",
-      "ar": "<strong>فلتر الجرس (Bell) ومعامل Q:</strong> يرفع أو يخفض حول تردد مختار. <em>معامل Q صغير</em> (مثل <code>0.7</code>) يشكّل باتساع وموسيقية؛ <em>معامل Q كبير</em> (مثل <code>4–6</code>) يعمل بضيق ودقة جراحية لإزالة رنين مزعج.",
-      sv: "<strong>Klockfilter (bell) &amp; Q-värde:</strong> Höjer eller sänker runt en vald frekvens. <strong>Q-värdet</strong> bestämmer bredden: ett <em>lågt Q</em> (t.ex. <code>0,7</code>) formar brett och musikaliskt, ett <em>högt Q</em> (t.ex. <code>4–6</code>) arbetar smalt och kirurgiskt på enskilda resonanser.",
-      el: "<strong>Φίλτρο bell και συντελεστής Q:</strong> Ενισχύει ή κόβει γύρω από μια συχνότητα που διαλέγεις. Ο <strong>συντελεστής Q</strong> ορίζει το πλάτος: <em>μικρό Q</em> (π.χ. <code>0,7</code>) δουλεύει πλατιά και μουσικά, <em>μεγάλο Q</em> (π.χ. <code>4–6</code>) στενά και χειρουργικά πάνω σε συγκεκριμένους συντονισμούς.",
-      fi: "<strong>Kellosuodin ja Q-arvo:</strong> Korostaa tai leikkaa valitun taajuuden ympäriltä. <strong>Q-arvo</strong> määrää leveyden: <em>pieni Q</em> (esim. <code>0,7</code>) muotoilee leveästi ja musikaalisesti; <em>suuri Q</em> (esim. <code>4–6</code>) vaikuttaa kapeasti ja kirurgisesti yksittäisiin resonansseihin.",
-      pt: "<strong>Filtro bell &amp; fator Q:</strong> reforça ou corta em torno de uma frequência escolhida. O <strong>fator Q</strong> define a largura: um <em>Q baixo</em> (por exemplo, <code>0,7</code>) atua de forma larga e musical; um <em>Q alto</em> (por exemplo, <code>4–6</code>) atua de forma estreita e cirúrgica em ressonâncias específicas.",
-      ja: "<strong>ベル型フィルターとQ幅：</strong>選んだ周波数のまわりを、持ち上げたり抑えたりします。<strong>Q</strong>が幅を決めます。<em>低いQ</em>（<code>0.7</code>など）は広く音楽的に、<em>高いQ</em>（<code>4〜6</code>など）は狭く、特定の共鳴だけに働きます。",
-      ko: "<strong>벨 필터와 Q값:</strong> 고른 주파수 둘레를 키우거나 줄여요. <strong>Q값</strong>이 폭을 정해요. <em>작은 Q</em>(예: <code>0.7</code>)는 넓고 음악적으로, <em>큰 Q</em>(예: <code>4–6</code>)는 좁고 수술하듯 거슬리는 주파수 하나를 다뤄요.",
-      hu: "<strong>Bell / harangszűrő és Q-tényező:</strong> egy kiválasztott frekvencia körül emel ki vagy vág. A <strong>Q-tényező</strong> határozza meg a szélességet: a <em>kis Q</em> (pl. <code>0,7</code>) szélesen és zeneien formál; a <em>nagy Q</em> (pl. <code>4–6</code>) keskenyen és sebészi pontossággal dolgozik egyes zavaró frekvenciák ellen."
+    "wide-q": text({
+      "de": "<strong>Glockenfilter (Bell), kleines Q:</strong> Hebt oder senkt rund um eine gewählte Frequenz. Der <strong>Q-Faktor</strong> bestimmt die Breite. Ein kleines Q (hier <code>0,75</code>) formt breit und musikalisch.",
+      "en": "<strong>Bell filter, low Q:</strong> Boosts or cuts around one chosen frequency. The <strong>Q factor</strong> sets the width. A low Q (here <code>0.75</code>) shapes broadly and musically."
     }),
-    text({
-      "de": "<strong>Low- &amp; High-Shelf (Kuhschwanz):</strong> Hebt oder senkt den kompletten Bass- oder Höhenbereich gleichmäßig wie ein sanftes Plateau (z. B. +2 dB „Air“-Shelf ab 10 kHz).",
-      "en": "<strong>Low &amp; High Shelf:</strong> Lifts or lowers the entire bass or treble end smoothly like a plateau (e.g. a +2 dB “air” shelf above 10 kHz).",
-      "fr": "<strong>Plateau (Low / High Shelf) :</strong> Relève ou abaisse tout le bas ou tout le haut du spectre de façon homogène (ex. +2 dB d’« air » dès 10 kHz).",
-      "es": "<strong>Estante (Low / High Shelf):</strong> Eleva o atenúa todo el extremo grave o agudo de manera uniforme (p. ej. +2 dB de «aire» desde 10 kHz).",
-      "it": "<strong>Low e High Shelf:</strong> Solleva o abbassa in modo uniforme tutta la gamma grave o acuta (es. +2 dB di «aria» sopra i 10 kHz).",
-      "nl": "<strong>Low &amp; high shelf:</strong> Verhoogt of verlaagt het volledige laag of hoog gelijkmatig als een plateau (bijv. een ‘air’-shelf van +2 dB vanaf 10 kHz).",
-      "da": "<strong>Low- &amp; High-Shelf:</strong> Løfter eller sænker hele bas- eller diskantenden jævnt som et plateau (f.eks. +2 dB »luft«-shelf over 10 kHz).",
-      "no": "<strong>Low- &amp; High-Shelf:</strong> Løfter eller senker hele bass- eller diskantenden jevnt som et platå (f.eks. +2 dB «luft»-shelf over 10 kHz).",
-      "pl": "<strong>Półka (Low / High Shelf):</strong> Równomiernie podnosi lub obniża cały dół albo górę pasma (np. +2 dB «powietrza» powyżej 10 kHz).",
-      "cs": "<strong>Low-shelf a high-shelf (policový filtr):</strong> Zesiluje nebo zeslabuje celou oblast basů nebo výšek rovnoměrně jako mírná náhorní plošina (např. shelf „vzduchu“ +2 dB od 10 kHz).",
-      "tr": "<strong>Raf Filtresi (Low / High Shelf):</strong> Tüm bas veya tiz ucunu bir plato gibi dengeli biçimde yükseltir ya da indirir (örn. 10 kHz üstüne +2 dB «hava»).",
-      "uk": "<strong>Шельф (Low / High Shelf):</strong> Плавно піднімає або опускає весь низ чи верх спектра (напр. +2 dB «повітря» від 10 кГц).",
-      "ur": "<strong>لو اور ہائی شیلف:</strong> پورے باس یا پورے ٹریبل سرے کو ہموار انداز میں اوپر یا نیچے کرتا ہے (مثلاً 10 kHz سے اوپر +2 dB «ایئر» شیلف)۔",
-      "ar": "<strong>الرف (Low / High Shelf):</strong> يرفع أو يخفض كامل الطرف المنخفض أو المرتفع بسلاسة كهضبة (مثل +2 dB «هواء» فوق 10 kHz).",
-      sv: "<strong>Low &amp; high shelf (hyllfilter):</strong> Höjer eller sänker hela bas- eller diskantområdet jämnt som en platå (t.ex. en ”luft”-höjning på +2 dB från 10 kHz).",
-      el: "<strong>Low shelf και high shelf:</strong> Ανεβάζει ή κατεβάζει ομαλά όλα τα μπάσα ή όλα τα πρίμα, σαν οροπέδιο (π.χ. ένα shelf «αέρα» +2 dB πάνω από τα 10 kHz).",
-      fi: "<strong>Ala- ja ylähyllysuodin:</strong> Nostaa tai laskee koko basso- tai diskanttialuetta tasaisesti kuin tasankoa (esim. +2 dB:n ”ilmahylly” 10 kHz:n yläpuolella).",
-      pt: "<strong>Low shelf &amp; high shelf:</strong> sobe ou desce toda a região grave ou aguda como um platô (por exemplo, um shelf de “ar” de +2 dB acima de 10 kHz).",
-      ja: "<strong>ローシェルフとハイシェルフ：</strong>低域や高域の全体を、台地のようになめらかに上げ下げします（たとえば10 kHzより上を＋2 dB上げて「空気感」を出す）。",
-      ko: "<strong>로우 셸프와 하이 셸프:</strong> 저음 전체나 고음 전체를 완만한 고원처럼 고르게 키우거나 줄여요(예: 10 kHz부터 +2 dB ‘에어’ 셸프).",
-      hu: "<strong>Low és high shelf (polcszűrő):</strong> az egész mély vagy magas tartományt egyenletesen emeli vagy csökkenti, mint egy szelíd fennsík (pl. +2 dB „air” polc 10 kHz-től)."
+    "narrow-q": text({
+      "de": "<strong>Glockenfilter (Bell), hohes Q:</strong> Ein hohes Q (hier <code>4,6</code>) arbeitet schmal und gezielt, etwa gegen eine einzelne Störfrequenz.",
+      "en": "<strong>Bell filter, high Q:</strong> A high Q (here <code>4.6</code>) works narrowly and precisely, for example on a single resonance."
     }),
-    text({
+    "cut-mid": text({
       "de": "<strong>Cut before Boost &amp; Maskierung:</strong> Wenn zwei Instrumente um denselben Bereich kämpfen (z. B. Kick und Bass bei 80–120 Hz), klingt sanftes <em>Absenken</em> auf der Nebenrolle fast immer sauberer als endloses Hochdrehen der Hauptrolle.",
       "en": "<strong>Cut Before Boost &amp; Masking:</strong> When two instruments fight for the same band (e.g. kick and bass around 80–120 Hz), gently <em>cutting</em> the supporting part almost always sounds cleaner than endlessly boosting the lead.",
       "fr": "<strong>Couper avant de booster &amp; Masquage :</strong> Si deux instruments luttent sur la même zone (ex. grosse caisse et basse vers 80–120 Hz), <em>creuser</em> légèrement le rôle secondaire sonne presque toujours plus propre que de pousser sans cesse le rôle principal.",
@@ -821,123 +809,152 @@ registerData("PRODUCTION_REFERENCE_COPY", {
       ja: "<strong>ブーストの前にカット、そしてマスキング：</strong>2つの楽器が同じ帯域を取り合うとき（80〜120 Hzのキックとベースなど）は、主役を延々と持ち上げるより、脇役をそっと<em>抑える</em>ほうが、たいていずっとすっきり聞こえます。",
       ko: "<strong>부스트보다 컷 먼저, 그리고 마스킹:</strong> 두 악기가 같은 영역을 두고 다툴 때(예: 80–120 Hz의 킥과 베이스)는 주인공을 끝없이 키우기보다 조연을 살짝 <em>줄이는</em> 쪽이 거의 언제나 더 깨끗해요.",
       hu: "<strong>Előbb vágj, aztán emelj – és az elfedés:</strong> ha két hangszer ugyanazért a tartományért harcol (pl. a lábdob és a basszus 80–120 Hz között), a mellékszereplő finom <em>csökkentése</em> szinte mindig tisztább, mint a főszereplő végtelen felhúzása."
+    }),
+    "shelf": text({
+      "de": "<strong>Low- &amp; High-Shelf (Kuhschwanz):</strong> Hebt oder senkt den kompletten Bass- oder Höhenbereich gleichmäßig wie ein sanftes Plateau (z. B. +2 dB „Air“-Shelf ab 10 kHz).",
+      "en": "<strong>Low &amp; High Shelf:</strong> Lifts or lowers the entire bass or treble end smoothly like a plateau (e.g. a +2 dB “air” shelf above 10 kHz).",
+      "fr": "<strong>Plateau (Low / High Shelf) :</strong> Relève ou abaisse tout le bas ou tout le haut du spectre de façon homogène (ex. +2 dB d’« air » dès 10 kHz).",
+      "es": "<strong>Estante (Low / High Shelf):</strong> Eleva o atenúa todo el extremo grave o agudo de manera uniforme (p. ej. +2 dB de «aire» desde 10 kHz).",
+      "it": "<strong>Low e High Shelf:</strong> Solleva o abbassa in modo uniforme tutta la gamma grave o acuta (es. +2 dB di «aria» sopra i 10 kHz).",
+      "nl": "<strong>Low &amp; high shelf:</strong> Verhoogt of verlaagt het volledige laag of hoog gelijkmatig als een plateau (bijv. een ‘air’-shelf van +2 dB vanaf 10 kHz).",
+      "da": "<strong>Low- &amp; High-Shelf:</strong> Løfter eller sænker hele bas- eller diskantenden jævnt som et plateau (f.eks. +2 dB »luft«-shelf over 10 kHz).",
+      "no": "<strong>Low- &amp; High-Shelf:</strong> Løfter eller senker hele bass- eller diskantenden jevnt som et platå (f.eks. +2 dB «luft»-shelf over 10 kHz).",
+      "pl": "<strong>Półka (Low / High Shelf):</strong> Równomiernie podnosi lub obniża cały dół albo górę pasma (np. +2 dB «powietrza» powyżej 10 kHz).",
+      "cs": "<strong>Low-shelf a high-shelf (policový filtr):</strong> Zesiluje nebo zeslabuje celou oblast basů nebo výšek rovnoměrně jako mírná náhorní plošina (např. shelf „vzduchu“ +2 dB od 10 kHz).",
+      "tr": "<strong>Raf Filtresi (Low / High Shelf):</strong> Tüm bas veya tiz ucunu bir plato gibi dengeli biçimde yükseltir ya da indirir (örn. 10 kHz üstüne +2 dB «hava»).",
+      "uk": "<strong>Шельф (Low / High Shelf):</strong> Плавно піднімає або опускає весь низ чи верх спектра (напр. +2 dB «повітря» від 10 кГц).",
+      "ur": "<strong>لو اور ہائی شیلف:</strong> پورے باس یا پورے ٹریبل سرے کو ہموار انداز میں اوپر یا نیچے کرتا ہے (مثلاً 10 kHz سے اوپر +2 dB «ایئر» شیلف)۔",
+      "ar": "<strong>الرف (Low / High Shelf):</strong> يرفع أو يخفض كامل الطرف المنخفض أو المرتفع بسلاسة كهضبة (مثل +2 dB «هواء» فوق 10 kHz).",
+      sv: "<strong>Low &amp; high shelf (hyllfilter):</strong> Höjer eller sänker hela bas- eller diskantområdet jämnt som en platå (t.ex. en ”luft”-höjning på +2 dB från 10 kHz).",
+      el: "<strong>Low shelf και high shelf:</strong> Ανεβάζει ή κατεβάζει ομαλά όλα τα μπάσα ή όλα τα πρίμα, σαν οροπέδιο (π.χ. ένα shelf «αέρα» +2 dB πάνω από τα 10 kHz).",
+      fi: "<strong>Ala- ja ylähyllysuodin:</strong> Nostaa tai laskee koko basso- tai diskanttialuetta tasaisesti kuin tasankoa (esim. +2 dB:n ”ilmahylly” 10 kHz:n yläpuolella).",
+      pt: "<strong>Low shelf &amp; high shelf:</strong> sobe ou desce toda a região grave ou aguda como um platô (por exemplo, um shelf de “ar” de +2 dB acima de 10 kHz).",
+      ja: "<strong>ローシェルフとハイシェルフ：</strong>低域や高域の全体を、台地のようになめらかに上げ下げします（たとえば10 kHzより上を＋2 dB上げて「空気感」を出す）。",
+      ko: "<strong>로우 셸프와 하이 셸프:</strong> 저음 전체나 고음 전체를 완만한 고원처럼 고르게 키우거나 줄여요(예: 10 kHz부터 +2 dB ‘에어’ 셸프).",
+      hu: "<strong>Low és high shelf (polcszűrő):</strong> az egész mély vagy magas tartományt egyenletesen emeli vagy csökkenti, mint egy szelíd fennsík (pl. +2 dB „air” polc 10 kHz-től)."
     })
-  ],
-  sec2BtnLowcut: text({
-    "de": "▶ A/B: Low-Cut (380 Hz)",
-    "en": "▶ A/B: Low-Cut (380 Hz)",
-    "fr": "▶ A/B : Coupe-bas (380 Hz)",
-    "es": "▶ A/B: Low-Cut (380 Hz)",
-    "it": "▶ A/B: Low-Cut (380 Hz)",
-    "nl": "▶ A/B: Low-cut (380 Hz)",
-    "da": "▶ A/B: Low-Cut (380 Hz)",
-    "no": "▶ A/B: Low-Cut (380 Hz)",
-    "pl": "▶ A/B: Low-Cut (380 Hz)",
-    "cs": "▶ A/B: Low-cut (380 Hz)",
-    "tr": "▶ A/B: Low-Cut (380 Hz)",
-    "uk": "▶ A/B: Low-Cut (380 Hz)",
-    "ur": "▶ A/B: Low-Cut (380 Hz)",
-    "ar": "▶ A/B: Low-Cut (380 Hz)",
-    sv: "▶ A/B: Low cut (380 Hz)",
-    el: "▶ A/B: Low-cut (380 Hz)",
-    fi: "▶ A/B: low cut (380 Hz)",
-    pt: "▶ A/B: low-cut (380 Hz)",
-    ja: "▶ A/B：ローカット（380 Hz）",
-    ko: "▶ A/B: 로우컷 (380 Hz)",
-    hu: "▶ A/B: low-cut (380 Hz)"
-  }),
-  sec2BtnHighcut: text({
-    "de": "▶ A/B: High-Cut (1,15 kHz)",
-    "en": "▶ A/B: High-Cut (1.15 kHz)",
-    "fr": "▶ A/B : Coupe-haut (1,15 kHz)",
-    "es": "▶ A/B: High-Cut (1,15 kHz)",
-    "it": "▶ A/B: High-Cut (1,15 kHz)",
-    "nl": "▶ A/B: High-cut (1,15 kHz)",
-    "da": "▶ A/B: High-Cut (1,15 kHz)",
-    "no": "▶ A/B: High-Cut (1,15 kHz)",
-    "pl": "▶ A/B: High-Cut (1,15 kHz)",
-    "cs": "▶ A/B: High-cut (1,15 kHz)",
-    "tr": "▶ A/B: High-Cut (1,15 kHz)",
-    "uk": "▶ A/B: High-Cut (1.15 kHz)",
-    "ur": "▶ A/B: High-Cut (1.15 kHz)",
-    "ar": "▶ A/B: High-Cut (1.15 kHz)",
-    sv: "▶ A/B: High cut (1,15 kHz)",
-    el: "▶ A/B: High-cut (1,15 kHz)",
-    fi: "▶ A/B: high cut (1,15 kHz)",
-    pt: "▶ A/B: high-cut (1,15 kHz)",
-    ja: "▶ A/B：ハイカット（1.15 kHz）",
-    ko: "▶ A/B: 하이컷 (1.15 kHz)",
-    hu: "▶ A/B: high-cut (1,15 kHz)"
-  }),
-  sec2BtnWideQ: text({
-    "de": "▶ A/B: Breiter Q (0,75)",
-    "en": "▶ A/B: Wide Q (0.75)",
-    "fr": "▶ A/B : Q large (0,75)",
-    "es": "▶ A/B: Q ancho (0,75)",
-    "it": "▶ A/B: Q ampio (0,75)",
-    "nl": "▶ A/B: Brede Q (0,75)",
-    "da": "▶ A/B: Bred Q (0,75)",
-    "no": "▶ A/B: Bred Q (0,75)",
-    "pl": "▶ A/B: Szerokie Q (0,75)",
-    "cs": "▶ A/B: Široké Q (0,75)",
-    "tr": "▶ A/B: Geniş Q (0,75)",
-    "uk": "▶ A/B: Широке Q (0.75)",
-    "ur": "▶ A/B: چوڑا Q (0.75)",
-    "ar": "▶ A/B: معامل Q واسع (0.75)",
-    sv: "▶ A/B: Brett Q (0,75)",
-    el: "▶ A/B: Πλατύ Q (0,75)",
-    fi: "▶ A/B: leveä Q (0,75)",
-    pt: "▶ A/B: Q largo (0,75)",
-    ja: "▶ A/B：広いQ（0.75）",
-    ko: "▶ A/B: 넓은 Q (0.75)",
-    hu: "▶ A/B: széles Q (0,75)"
-  }),
-  sec2BtnNarrowQ: text({
-    "de": "▶ A/B: Schmaler Q (4,6)",
-    "en": "▶ A/B: Narrow Q (4.6)",
-    "fr": "▶ A/B : Q étroit (4,6)",
-    "es": "▶ A/B: Q estrecho (4,6)",
-    "it": "▶ A/B: Q stretto (4,6)",
-    "nl": "▶ A/B: Smalle Q (4,6)",
-    "da": "▶ A/B: Smal Q (4,6)",
-    "no": "▶ A/B: Smal Q (4,6)",
-    "pl": "▶ A/B: Wąskie Q (4,6)",
-    "cs": "▶ A/B: Úzké Q (4,6)",
-    "tr": "▶ A/B: Dar Q (4,6)",
-    "uk": "▶ A/B: Вузьке Q (4.6)",
-    "ur": "▶ A/B: تنگ Q (4.6)",
-    "ar": "▶ A/B: معامل Q ضيق (4.6)",
-    sv: "▶ A/B: Smalt Q (4,6)",
-    el: "▶ A/B: Στενό Q (4,6)",
-    fi: "▶ A/B: kapea Q (4,6)",
-    pt: "▶ A/B: Q estreito (4,6)",
-    ja: "▶ A/B：狭いQ（4.6）",
-    ko: "▶ A/B: 좁은 Q (4.6)",
-    hu: "▶ A/B: keskeny Q (4,6)"
-  }),
-  sec2BtnCutMid: text({
-    "de": "▶ A/B: Mitten-Cut (−11 dB bei 500 Hz)",
-    "en": "▶ A/B: Mid Cut (−11 dB at 500 Hz)",
-    "fr": "▶ A/B : Creux médium (−11 dB à 500 Hz)",
-    "es": "▶ A/B: Corte medio (−11 dB en 500 Hz)",
-    "it": "▶ A/B: Taglio medi (−11 dB a 500 Hz)",
-    "nl": "▶ A/B: Midden-cut (−11 dB bij 500 Hz)",
-    "da": "▶ A/B: Mellemtonedæmp (−11 dB ved 500 Hz)",
-    "no": "▶ A/B: Mellomtonedemp (−11 dB ved 500 Hz)",
-    "pl": "▶ A/B: Podcięcie środka (−11 dB przy 500 Hz)",
-    "cs": "▶ A/B: Zeslabené středy (−11 dB na 500 Hz)",
-    "tr": "▶ A/B: Orta Kesim (500 Hz’de −11 dB)",
-    "uk": "▶ A/B: Виріз середини (−11 dB на 500 Hz)",
-    "ur": "▶ A/B: درمیانی کٹ (−11 dB @ 500 Hz)",
-    "ar": "▶ A/B: خفض الوسط (−11 dB عند 500 Hz)",
-    sv: "▶ A/B: Sänkt mellanregister (−11 dB vid 500 Hz)",
-    el: "▶ A/B: Κόψιμο στις μεσαίες (−11 dB στα 500 Hz)",
-    fi: "▶ A/B: keskialueen leikkaus (−11 dB, 500 Hz)",
-    pt: "▶ A/B: corte de médios (−11 dB em 500 Hz)",
-    ja: "▶ A/B：中域のカット（500 Hzで−11 dB）",
-    ko: "▶ A/B: 중음 컷 (500 Hz에서 −11 dB)",
-    hu: "▶ A/B: középvágás (−11 dB 500 Hz-en)"
-  }),
+  },
+  sec2Btns: {
+    "lowcut": text({
+      "de": "▶ A/B: Low-Cut (380 Hz)",
+      "en": "▶ A/B: Low-Cut (380 Hz)",
+      "fr": "▶ A/B : Coupe-bas (380 Hz)",
+      "es": "▶ A/B: Low-Cut (380 Hz)",
+      "it": "▶ A/B: Low-Cut (380 Hz)",
+      "nl": "▶ A/B: Low-cut (380 Hz)",
+      "da": "▶ A/B: Low-Cut (380 Hz)",
+      "no": "▶ A/B: Low-Cut (380 Hz)",
+      "pl": "▶ A/B: Low-Cut (380 Hz)",
+      "cs": "▶ A/B: Low-cut (380 Hz)",
+      "tr": "▶ A/B: Low-Cut (380 Hz)",
+      "uk": "▶ A/B: Low-Cut (380 Hz)",
+      "ur": "▶ A/B: Low-Cut (380 Hz)",
+      "ar": "▶ A/B: Low-Cut (380 Hz)",
+      sv: "▶ A/B: Low cut (380 Hz)",
+      el: "▶ A/B: Low-cut (380 Hz)",
+      fi: "▶ A/B: low cut (380 Hz)",
+      pt: "▶ A/B: low-cut (380 Hz)",
+      ja: "▶ A/B：ローカット（380 Hz）",
+      ko: "▶ A/B: 로우컷 (380 Hz)",
+      hu: "▶ A/B: low-cut (380 Hz)"
+    }),
+    "highcut": text({
+      "de": "▶ A/B: High-Cut (1,15 kHz)",
+      "en": "▶ A/B: High-Cut (1.15 kHz)",
+      "fr": "▶ A/B : Coupe-haut (1,15 kHz)",
+      "es": "▶ A/B: High-Cut (1,15 kHz)",
+      "it": "▶ A/B: High-Cut (1,15 kHz)",
+      "nl": "▶ A/B: High-cut (1,15 kHz)",
+      "da": "▶ A/B: High-Cut (1,15 kHz)",
+      "no": "▶ A/B: High-Cut (1,15 kHz)",
+      "pl": "▶ A/B: High-Cut (1,15 kHz)",
+      "cs": "▶ A/B: High-cut (1,15 kHz)",
+      "tr": "▶ A/B: High-Cut (1,15 kHz)",
+      "uk": "▶ A/B: High-Cut (1.15 kHz)",
+      "ur": "▶ A/B: High-Cut (1.15 kHz)",
+      "ar": "▶ A/B: High-Cut (1.15 kHz)",
+      sv: "▶ A/B: High cut (1,15 kHz)",
+      el: "▶ A/B: High-cut (1,15 kHz)",
+      fi: "▶ A/B: high cut (1,15 kHz)",
+      pt: "▶ A/B: high-cut (1,15 kHz)",
+      ja: "▶ A/B：ハイカット（1.15 kHz）",
+      ko: "▶ A/B: 하이컷 (1.15 kHz)",
+      hu: "▶ A/B: high-cut (1,15 kHz)"
+    }),
+    "wide-q": text({
+      "de": "▶ A/B: Breiter Q (0,75)",
+      "en": "▶ A/B: Wide Q (0.75)",
+      "fr": "▶ A/B : Q large (0,75)",
+      "es": "▶ A/B: Q ancho (0,75)",
+      "it": "▶ A/B: Q ampio (0,75)",
+      "nl": "▶ A/B: Brede Q (0,75)",
+      "da": "▶ A/B: Bred Q (0,75)",
+      "no": "▶ A/B: Bred Q (0,75)",
+      "pl": "▶ A/B: Szerokie Q (0,75)",
+      "cs": "▶ A/B: Široké Q (0,75)",
+      "tr": "▶ A/B: Geniş Q (0,75)",
+      "uk": "▶ A/B: Широке Q (0.75)",
+      "ur": "▶ A/B: چوڑا Q (0.75)",
+      "ar": "▶ A/B: معامل Q واسع (0.75)",
+      sv: "▶ A/B: Brett Q (0,75)",
+      el: "▶ A/B: Πλατύ Q (0,75)",
+      fi: "▶ A/B: leveä Q (0,75)",
+      pt: "▶ A/B: Q largo (0,75)",
+      ja: "▶ A/B：広いQ（0.75）",
+      ko: "▶ A/B: 넓은 Q (0.75)",
+      hu: "▶ A/B: széles Q (0,75)"
+    }),
+    "narrow-q": text({
+      "de": "▶ A/B: Schmaler Q (4,6)",
+      "en": "▶ A/B: Narrow Q (4.6)",
+      "fr": "▶ A/B : Q étroit (4,6)",
+      "es": "▶ A/B: Q estrecho (4,6)",
+      "it": "▶ A/B: Q stretto (4,6)",
+      "nl": "▶ A/B: Smalle Q (4,6)",
+      "da": "▶ A/B: Smal Q (4,6)",
+      "no": "▶ A/B: Smal Q (4,6)",
+      "pl": "▶ A/B: Wąskie Q (4,6)",
+      "cs": "▶ A/B: Úzké Q (4,6)",
+      "tr": "▶ A/B: Dar Q (4,6)",
+      "uk": "▶ A/B: Вузьке Q (4.6)",
+      "ur": "▶ A/B: تنگ Q (4.6)",
+      "ar": "▶ A/B: معامل Q ضيق (4.6)",
+      sv: "▶ A/B: Smalt Q (4,6)",
+      el: "▶ A/B: Στενό Q (4,6)",
+      fi: "▶ A/B: kapea Q (4,6)",
+      pt: "▶ A/B: Q estreito (4,6)",
+      ja: "▶ A/B：狭いQ（4.6）",
+      ko: "▶ A/B: 좁은 Q (4.6)",
+      hu: "▶ A/B: keskeny Q (4,6)"
+    }),
+    "cut-mid": text({
+      "de": "▶ A/B: Mitten-Cut (−11 dB bei 500 Hz)",
+      "en": "▶ A/B: Mid Cut (−11 dB at 500 Hz)",
+      "fr": "▶ A/B : Creux médium (−11 dB à 500 Hz)",
+      "es": "▶ A/B: Corte medio (−11 dB en 500 Hz)",
+      "it": "▶ A/B: Taglio medi (−11 dB a 500 Hz)",
+      "nl": "▶ A/B: Midden-cut (−11 dB bij 500 Hz)",
+      "da": "▶ A/B: Mellemtonedæmp (−11 dB ved 500 Hz)",
+      "no": "▶ A/B: Mellomtonedemp (−11 dB ved 500 Hz)",
+      "pl": "▶ A/B: Podcięcie środka (−11 dB przy 500 Hz)",
+      "cs": "▶ A/B: Zeslabené středy (−11 dB na 500 Hz)",
+      "tr": "▶ A/B: Orta Kesim (500 Hz’de −11 dB)",
+      "uk": "▶ A/B: Виріз середини (−11 dB на 500 Hz)",
+      "ur": "▶ A/B: درمیانی کٹ (−11 dB @ 500 Hz)",
+      "ar": "▶ A/B: خفض الوسط (−11 dB عند 500 Hz)",
+      sv: "▶ A/B: Sänkt mellanregister (−11 dB vid 500 Hz)",
+      el: "▶ A/B: Κόψιμο στις μεσαίες (−11 dB στα 500 Hz)",
+      fi: "▶ A/B: keskialueen leikkaus (−11 dB, 500 Hz)",
+      pt: "▶ A/B: corte de médios (−11 dB em 500 Hz)",
+      ja: "▶ A/B：中域のカット（500 Hzで−11 dB）",
+      ko: "▶ A/B: 중음 컷 (500 Hz에서 −11 dB)",
+      hu: "▶ A/B: középvágás (−11 dB 500 Hz-en)"
+    }),
+    "shelf": text({
+      "de": "▶ A/B: High-Shelf (+8 dB ab 5 kHz)",
+      "en": "▶ A/B: High Shelf (+8 dB from 5 kHz)"
+    })
+  },
   sec3Tag: text({
     "de": "3. Stereobild & Panorama",
     "en": "3. Stereo Image & Panning",
@@ -1029,6 +1046,64 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     ja: "<strong>パンニング</strong>では、楽器を左端（<code>L 100%</code>）から中央（<code>C 0%</code>）、右端（<code>R 100%</code>）まで、自由な位置に置けます。ヘッドホンかステレオスピーカーで、広がりを聴いてみましょう：",
     ko: "<strong>패닝</strong>으로 악기를 맨 왼쪽(<code>L 100%</code>), 가운데(<code>C 0%</code>), 맨 오른쪽(<code>R 100%</code>) 사이에 놓아요. 헤드폰이나 스피커 두 개로 들으면 차이가 가장 잘 들려요:",
     hu: "A <strong>panorámában</strong> a hangszereket a teljesen bal (<code>L 100%</code>), a közép (<code>C 0%</code>) és a teljesen jobb (<code>R 100%</code>) között osztjuk el. A különbséget fejhallgatóval vagy két hangszóróval hallod a legjobban:"
+  }),
+  sec3ModeLabel: text({
+    "de": "Mix",
+    "en": "Mix"
+  }),
+  sec3You: text({
+    "de": "Du",
+    "en": "You"
+  }),
+  sec3Modes: {
+    "mono": text({
+      "de": "Alles Mitte",
+      "en": "All centered"
+    }),
+    "stereo": text({
+      "de": "Breit verteilt",
+      "en": "Spread wide"
+    }),
+    "sweep": text({
+      "de": "Panorama-Fahrt",
+      "en": "Pan sweep"
+    })
+  },
+  sec3Sources: {
+    "drums": text({
+      "de": "Kick & Snare",
+      "en": "Kick & Snare"
+    }),
+    "bass": text({
+      "de": "Bass",
+      "en": "Bass"
+    }),
+    "guitar": text({
+      "de": "Gitarre",
+      "en": "Guitar"
+    }),
+    "piano": text({
+      "de": "Klavier",
+      "en": "Piano"
+    })
+  },
+  sec3Arias: {
+    "mono": text({
+      "de": "Alle Instrumente liegen in der Mitte",
+      "en": "All instruments sit in the center"
+    }),
+    "stereo": text({
+      "de": "Kick, Snare und Bass in der Mitte, Gitarre links, Klavier rechts",
+      "en": "Kick, snare and bass in the center, guitar left, piano right"
+    }),
+    "sweep": text({
+      "de": "Das Klavier wandert von links über die Mitte nach rechts",
+      "en": "The piano moves from left through center to right"
+    })
+  },
+  sec3SweepCaption: text({
+    "de": "<strong>Panorama-Regler (Pan):</strong> Derselbe Akkord kommt erst von links, dann aus der Mitte, dann von rechts.",
+    "en": "<strong>Pan control:</strong> The same chord comes from the left, then the center, then the right."
   }),
   sec3LeftTitle: text({
     "de": "Was in die Mitte (Center) gehört",
@@ -1145,75 +1220,6 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     ko: "<strong>모노에서도 괜찮은지 확인하기:</strong> 클럽 장비, 블루투스 스피커, 휴대폰은 왼쪽과 오른쪽을 흔히 <em>모노</em>로 합쳐요. 아주 넓은 효과가 모노에서 갑자기 텅 비거나 얇게 들리면 위상이 서로 지워지고 있는 거예요.",
     hu: "<strong>Ellenőrizd a monó kompatibilitást:</strong> a klubhangosítás, a Bluetooth-hangszórók és a telefonok a bal és a jobb oldalt gyakran <em>monóvá</em> keverik össze. Ha egy rendkívül széles effekt monóban hirtelen üreges vagy vékony lesz, a fázisrészek kioltják egymást."
   }),
-  sec3BtnMono: text({
-    "de": "▶ 1. Enger Mono-Mix (alles Mitte)",
-    "en": "▶ 1. Narrow Mono Mix (all centered)",
-    "fr": "▶ 1. Mix mono serré (tout au centre)",
-    "es": "▶ 1. Mezcla mono estrecha (todo al centro)",
-    "it": "▶ 1. Mix mono stretto (tutto al centro)",
-    "nl": "▶ 1. Smalle monomix (alles in het midden)",
-    "da": "▶ 1. Smal monomix (alt i midten)",
-    "no": "▶ 1. Smal monomiks (alt i midten)",
-    "pl": "▶ 1. Wąski miks mono (wszystko w środku)",
-    "cs": "▶ 1. Úzký mono mix (všechno uprostřed)",
-    "tr": "▶ 1. Dar Mono Miks (her şey merkezde)",
-    "uk": "▶ 1. Вузький моно-мікс (усе в центрі)",
-    "ur": "▶ 1. تنگ مونو مکس (سب درمیان میں)",
-    "ar": "▶ 1. مكس مونو ضيق (الكل في الوسط)",
-    sv: "▶ 1. Smal monomix (allt i mitten)",
-    el: "▶ 1. Στενή μονοφωνική μίξη (όλα στο κέντρο)",
-    fi: "▶ 1. Kapea monomiksi (kaikki keskellä)",
-    pt: "▶ 1. Mix mono estreita (tudo no centro)",
-    ja: "▶ 1. 狭いモノラルミックス（すべて中央）",
-    ko: "▶ 1. 좁은 모노 믹스 (모두 가운데)",
-    hu: "▶ 1. Szűk monó keverék (minden középen)"
-  }),
-  sec3BtnStereo: text({
-    "de": "▶ 2. Breiter Stereo-Mix (Gitarre L · Klavier R)",
-    "en": "▶ 2. Wide Stereo Mix (Guitar L · Piano R)",
-    "fr": "▶ 2. Mix stéréo large (Guitare G · Piano D)",
-    "es": "▶ 2. Mezcla estéreo abierta (Guitarra I · Piano D)",
-    "it": "▶ 2. Mix stereo ampio (Chitarra S · Piano D)",
-    "nl": "▶ 2. Brede stereomix (gitaar L · piano R)",
-    "da": "▶ 2. Bred stereomix (Guitar V · Klaver H)",
-    "no": "▶ 2. Bred stereomiks (Gitar V · Piano H)",
-    "pl": "▶ 2. Szeroki miks stereo (Gitara L · Pianino P)",
-    "cs": "▶ 2. Široký stereo mix (kytara L · klavír P)",
-    "tr": "▶ 2. Geniş Stereo Miks (Gitar Sol · Piyano Sağ)",
-    "uk": "▶ 2. Широкий стерео-мікс (Гітара Л · Піаніно П)",
-    "ur": "▶ 2. کھلا اسٹیریو مکس (گٹار بائیں · پیانو دائیں)",
-    "ar": "▶ 2. مكس ستيريو واسع (جيتار يسار · بيانو يمين)",
-    sv: "▶ 2. Bred stereomix (gitarr V · piano H)",
-    el: "▶ 2. Πλατιά στερεοφωνική μίξη (κιθάρα L · πιάνο R)",
-    fi: "▶ 2. Leveä stereomiksi (kitara V · piano O)",
-    pt: "▶ 2. Mix estéreo larga (guitarra L · piano R)",
-    ja: "▶ 2. 広いステレオミックス（ギター左 · ピアノ右）",
-    ko: "▶ 2. 넓은 스테레오 믹스 (기타 L · 피아노 R)",
-    hu: "▶ 2. Széles sztereó keverék (gitár L · zongora R)"
-  }),
-  sec3BtnPanSweep: text({
-    "de": "▶ 3. Panorama-Fahrt (Links → Mitte → Rechts)",
-    "en": "▶ 3. Pan Sweep (Left → Center → Right)",
-    "fr": "▶ 3. Balayage panoramique (G → Centre → D)",
-    "es": "▶ 3. Barrido panorámico (Izq. → Centro → Der.)",
-    "it": "▶ 3. Corsa panoramica (Sinistra → Centro → Destra)",
-    "nl": "▶ 3. Panoramabeweging (links → midden → rechts)",
-    "da": "▶ 3. Panoreringsbevægelse (Venstre → Midten → Højre)",
-    "no": "▶ 3. Panoreringssveip (Venstre → Midten → Høyre)",
-    "pl": "▶ 3. Przejazd panoramy (Lewo → Środek → Prawo)",
-    "cs": "▶ 3. Jízda panoramatem (vlevo → střed → vpravo)",
-    "tr": "▶ 3. Panorama Gezintisi (Sol → Merkez → Sağ)",
-    "uk": "▶ 3. Рух панорами (Ліво → Центр → Право)",
-    "ur": "▶ 3. پیننگ سفر (بائیں ← درمیان ← دائیں)",
-    "ar": "▶ 3. حركة بانوراما (يسار ← وسط ← يمين)",
-    sv: "▶ 3. Panorering (vänster → mitten → höger)",
-    el: "▶ 3. Διαδρομή στο πανόραμα (Αριστερά → Κέντρο → Δεξιά)",
-    fi: "▶ 3. Panoroinnin liuku (vasen → keskellä → oikea)",
-    pt: "▶ 3. Varredura de pan (esquerda → centro → direita)",
-    ja: "▶ 3. パンの移動（左 → 中央 → 右）",
-    ko: "▶ 3. 패닝 움직임 (왼쪽 → 가운데 → 오른쪽)",
-    hu: "▶ 3. Panorámamozgás (bal → közép → jobb)"
-  }),
   sec4Tag: text({
     "de": "4. Tiefenstaffelung (Nah & Fern)",
     "en": "4. Front-to-Back Depth",
@@ -1284,145 +1290,63 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     hu: "A harmadik dimenzió: mi áll elöl, és mi lebeg a háttérben"
   }),
   sec4Lead: text({
-    "de": "Ein lebendiger Mix hat drei Achsen: <strong>Höhe</strong> (Frequenzen), <strong>Breite</strong> (Panorama) und <strong>Tiefe</strong> (vorne ↔ hinten). Unser Gehirn misst Entfernung im Raum anhand von drei einfachen Hinweisen:",
-    "en": "A vivid mix has three axes: <strong>height</strong> (frequencies), <strong>width</strong> (panning) and <strong>depth</strong> (front ↔ back). Our brain judges distance from three simple cues:",
-    "fr": "Un mix vivant joue sur trois axes : <strong>hauteur</strong> (fréquences), <strong>largeur</strong> (panoramique) et <strong>profondeur</strong> (devant ↔ derrière). Le cerveau juge la distance grâce à trois indices :",
-    "es": "Una mezcla viva tiene tres ejes: <strong>altura</strong> (frecuencias), <strong>anchura</strong> (paneo) y <strong>profundidad</strong> (delante ↔ detrás). Nuestro cerebro calcula la distancia con tres pistas:",
-    "it": "Un mix vivo lavora su tre assi: <strong>altezza</strong> (frequenze), <strong>larghezza</strong> (panning) e <strong>profondità</strong> (davanti ↔ dietro). Il cervello stima la distanza da tre segnali:",
-    "nl": "Een levendige mix heeft drie assen: <strong>hoogte</strong> (frequenties), <strong>breedte</strong> (panning) en <strong>diepte</strong> (voor ↔ achter). Onze hersenen schatten afstand in aan de hand van drie eenvoudige aanwijzingen:",
-    "da": "En levende mix har tre akser: <strong>højde</strong> (frekvenser), <strong>bredde</strong> (panorering) og <strong>dybde</strong> (foran ↔ bag). Hjernen vurderer afstand ud fra tre enkle signaler:",
-    "no": "En levende miks har tre akser: <strong>høyde</strong> (frekvenser), <strong>bredde</strong> (panorering) og <strong>dybde</strong> (foran ↔ bak). Hjernen vurderer avstand ut fra tre enkle signaler:",
-    "pl": "Żywy miks ma trzy osie: <strong>wysokość</strong> (częstotliwości), <strong>szerokość</strong> (panorama) i <strong>głębię</strong> (przód ↔ tył). Mózg ocenia odległość po trzech wskazówkach:",
-    "cs": "Živý mix má tři osy: <strong>výšku</strong> (frekvence), <strong>šířku</strong> (panorama) a <strong>hloubku</strong> (vpředu ↔ vzadu). Náš mozek odhaduje vzdálenost v prostoru podle tří jednoduchých vodítek:",
-    "tr": "Canlı bir miksin üç ekseni vardır: <strong>yükseklik</strong> (frekanslar), <strong>genişlik</strong> (panlama) ve <strong>derinlik</strong> (ön ↔ arka). Beynimiz mesafeyi üç basit ipucuyla ölçer:",
-    "uk": "Живий мікс має три осі: <strong>висоту</strong> (частоти), <strong>ширину</strong> (панораму) і <strong>глибину</strong> (спереду ↔ позаду). Мозок оцінює відстань за трьома ознаками:",
-    "ur": "جاندار مکس کے تین رُخ ہوتے ہیں: <strong>اونچائی</strong> (فریکوئنسیز)، <strong>چوڑائی</strong> (پیننگ) اور <strong>گہرائی</strong> (آگے ↔ پیچھے)۔ دماغ تین سادہ اشاروں سے فاصلہ ناپتا ہے:",
-    "ar": "يمتلك المكس الحيّ ثلاثة محاور: <strong>الارتفاع</strong> (الترددات)، <strong>العرض</strong> (البانوراما) و<strong>العمق</strong> (أمام ↔ خلف). يقدّر الدماغ المسافة بثلاث إشارات بسيطة:",
-    sv: "En levande mix har tre axlar: <strong>höjd</strong> (frekvenser), <strong>bredd</strong> (panorering) och <strong>djup</strong> (framme ↔ bak). Hjärnan bedömer avstånd med hjälp av tre enkla ledtrådar:",
-    el: "Μια ζωντανή μίξη έχει τρεις άξονες: <strong>ύψος</strong> (συχνότητες), <strong>πλάτος</strong> (πανόραμα) και <strong>βάθος</strong> (μπροστά ↔ πίσω). Το μυαλό μας κρίνει την απόσταση από τρία απλά σημάδια:",
-    fi: "Elävässä miksissä on kolme akselia: <strong>korkeus</strong> (taajuudet), <strong>leveys</strong> (panorointi) ja <strong>syvyys</strong> (edessä ↔ takana). Aivomme arvioivat etäisyyttä kolmen yksinkertaisen vihjeen avulla:",
-    pt: "Uma mix viva tem três eixos: <strong>altura</strong> (frequências), <strong>largura</strong> (panorama) e <strong>profundidade</strong> (frente ↔ fundo). Nosso cérebro avalia a distância por três pistas simples:",
-    ja: "立体的なミックスには3つの軸があります。<strong>高さ</strong>（周波数）、<strong>広がり</strong>（パンニング）、<strong>奥行き</strong>（手前 ↔ 奥）です。脳は、3つの単純な手がかりから距離を判断します。",
-    ko: "살아 있는 믹스에는 축이 세 개 있어요. <strong>높이</strong>(주파수), <strong>폭</strong>(패닝), <strong>깊이</strong>(앞 ↔ 뒤)예요. 뇌는 간단한 단서 세 가지로 거리를 재요:",
-    hu: "Egy élő keveréknek három tengelye van: <strong>magasság</strong> (frekvenciák), <strong>szélesség</strong> (panoráma) és <strong>mélység</strong> (elöl ↔ hátul). Az agyunk a térbeli távolságot három egyszerű jelből méri fel:"
+    "de": "Ein Mix hat drei Achsen: <strong>Höhe</strong> (Frequenzen), <strong>Breite</strong> (Panorama) und <strong>Tiefe</strong> (vorn bis hinten). Die Entfernung erkennt das Gehirn vor allem daran, wie viel Schall direkt ankommt und wie viel als Hall. Das Bild zeigt beides nach einem kurzen Klang:",
+    "en": "A mix has three axes: <strong>height</strong> (frequencies), <strong>width</strong> (panning) and <strong>depth</strong> (front to back). The brain judges distance mainly by how much sound arrives directly and how much as reverb. The picture shows both after a short sound:"
   }),
-  sec4Steps: [
-    text({
-      "de": "<strong>1. Trocken vs. Hall (Dry/Wet):</strong> Je mehr direkter, trockener Schall ankommt, desto näher steht der Musiker vor dir. Viel Hall (<em>Reverb</em>) schiebt ein Signal sofort weiter in den Raum zurück.",
-      "en": "<strong>1. Dry vs. Wet (Reverb):</strong> The more direct, dry sound arrives, the closer the player feels. Heavy <em>reverb</em> immediately pushes a sound farther back into the room.",
-      "fr": "<strong>1. Sec vs Réverbéré (Dry/Wet) :</strong> Plus le son direct domine, plus le musicien semble proche. Une forte <em>réverbération</em> recule aussitôt l’instrument dans l’espace.",
-      "es": "<strong>1. Seco vs Reverb (Dry/Wet):</strong> Cuanto más sonido directo llega, más cerca se siente el músico. Mucha <em>reverb</em> empuja al instante la pista hacia el fondo de la sala.",
-      "it": "<strong>1. Asciutto vs Riverberato (Dry/Wet):</strong> Più suono diretto arriva, più il musicista sembra vicino. Molto <em>riverbero</em> spinge subito il suono indietro nella sala.",
-      "nl": "<strong>1. Droog vs. galm (dry/wet):</strong> Hoe meer direct, droog geluid er aankomt, hoe dichterbij de muzikant klinkt. Veel galm (<em>reverb</em>) duwt een geluid meteen verder naar achteren in de ruimte.",
-      "da": "<strong>1. Tørt vs. vådt (rumklang):</strong> Jo mere direkte, tør lyd som kommer frem, desto nærmere opleves udøveren. Meget <em>rumklang</em> skubber straks lyden længere bag i rummet.",
-      "no": "<strong>1. Tørt vs. vått (romklang):</strong> Jo mer direkte, tørr lyd som kommer frem, desto nærmere oppleves utøveren. Mye <em>romklang</em> skyver straks lyden lenger bak i rommet.",
-      "pl": "<strong>1. Suchy vs Pogłos (Dry/Wet):</strong> Im więcej bezpośredniego, suchego dźwięku, tym bliżej wydaje się muzyk. Dużo <em>pogłosu (reverb)</em> od razu odsuwa źródło w głąb przestrzeni.",
-      "cs": "<strong>1. Suchý zvuk vs. dozvuk (dry/wet):</strong> Čím víc přímého, suchého zvuku k tobě dorazí, tím blíž zdroj zvuku stojí. Hodně dozvuku (<em>reverb</em>) signál hned posune dál do prostoru.",
-      "tr": "<strong>1. Kuru vs Yankılı (Dry/Wet):</strong> Doğrudan gelen kuru ses ne kadar fazlaysa müzisyen o kadar yakın hissedilir. Yoğun <em>reverb</em> sesi hemen odanın gerisine iter.",
-      "uk": "<strong>1. Сухий vs Реверберація (Dry/Wet):</strong> Що більше прямого сухого сигналу, то ближчим здається музикант. Велика кількість <em>реверберації</em> миттєво відсуває звук углиб простору.",
-      "ur": "<strong>1. خشک بمقابلہ ریورب (Dry/Wet):</strong> جتنی براہِ راست خشک آواز پہنچے، ساز اتنا قریب لگتا ہے۔ زیادہ <em>ریورب</em> آواز کو فوراً پیچھے کمرے میں دھکیل دیتا ہے۔",
-      "ar": "<strong>1. جاف مقابل الصدى (Dry/Wet):</strong> كلما زاد الصوت المباشر الجاف، بدا العازف أقرب إليك. وكثرة <em>الصدى (Reverb)</em> تدفع الصوت فوراً إلى عمق الغرفة.",
-      sv: "<strong>1. Torrt eller vått (reverb):</strong> Ju mer direkt, torrt ljud, desto närmare känns musikern. Mycket <em>reverb</em> flyttar genast ljudet längre bak i rummet.",
-      el: "<strong>1. Στεγνός ή με αντήχηση:</strong> Όσο περισσότερος άμεσος, στεγνός ήχος φτάνει, τόσο πιο κοντά μοιάζει το όργανο. Η πολλή <em>αντήχηση</em> σπρώχνει αμέσως έναν ήχο πίσω στον χώρο.",
-      fi: "<strong>1. Kuiva ja märkä (kaiku):</strong> Mitä enemmän suoraa, kuivaa ääntä kuuluu, sitä lähempänä soittaja tuntuu olevan. Runsas <em>kaiku</em> työntää äänen heti kauemmas tilaan.",
-      pt: "<strong>1. Som seco ou com reverb (dry/wet):</strong> quanto mais som direto e seco chega, mais perto parece quem toca. Um <em>reverb</em> forte empurra o som na hora para o fundo da sala.",
-      ja: "<strong>1. ドライとウェット（リバーブ）：</strong>直接届くドライな音が多いほど、演奏者が近くに感じられます。<em>リバーブ</em>を多くかけると、音はすぐに空間の奥へ下がります。",
-      ko: "<strong>1. 드라이와 리버브 (Dry/Wet):</strong> 직접 오는 드라이한 소리가 많을수록 연주자가 가까이 있는 것처럼 들려요. <em>리버브</em>가 많으면 소리가 바로 뒤로 물러나요.",
-      hu: "<strong>1. Száraz vagy zengő (dry/wet):</strong> minél több közvetlen, száraz hang érkezik, annál közelebb áll előtted a zenész. A sok zengés (<em>reverb</em>) azonnal hátrébb tolja a jelet a térben."
+  sec4DepthLabel: text({
+    "de": "Entfernung",
+    "en": "Distance"
+  }),
+  sec4Direct: text({
+    "de": "Direktschall",
+    "en": "Direct sound"
+  }),
+  sec4Tail: text({
+    "de": "Hall",
+    "en": "Reverb"
+  }),
+  sec4Names: {
+    "near": text({
+      "de": "Nah",
+      "en": "Close"
     }),
-    text({
-      "de": "<strong>2. Helligkeit (Höhen-Dämpfung):</strong> Luft schluckt auf Distanz hohe Frequenzen. Ein höhenreiches Signal wirkt nah; ein leicht abgedunkeltes Signal (High-Cut) wirkt entfernter.",
-      "en": "<strong>2. Brightness (High-Frequency Roll-Off):</strong> Air absorbs high frequencies over distance. A bright sound feels close; a gently darkened sound (high-cut) feels farther away.",
-      "fr": "<strong>2. Clarté des aigus :</strong> L’air absorbe les hautes fréquences avec la distance. Un timbre brillant paraît proche ; un timbre légèrement assombri (coupe-haut) semble plus lointain.",
-      "es": "<strong>2. Brillo (atenuación de agudos):</strong> El aire absorbe agudos con la distancia. Un sonido brillante se percibe cerca; uno algo más oscuro (high-cut) se siente más lejano.",
-      "it": "<strong>2. Luminosità (attenuazione acuti):</strong> L’aria assorbe gli acuti con la distanza. Un suono brillante appare vicino; uno leggermente scuro (high-cut) appare più distante.",
-      "nl": "<strong>2. Helderheid (demping van het hoog):</strong> Lucht absorbeert hoge frequenties over afstand. Een helder geluid klinkt dichtbij; een iets gedempter geluid (high-cut) klinkt verder weg.",
-      "da": "<strong>2. Klarhed (diskanttab):</strong> Luft dæmper høje frekvenser over afstand. En lys lyd føles nær; en forsigtig mørkere lyd (high-cut) føles længere væk.",
-      "no": "<strong>2. Klarhet (diskanttap):</strong> Luft demper høye frekvenser over avstand. En lys lyd føles nær; en forsiktig mørkere lyd (high-cut) føles lenger unna.",
-      "pl": "<strong>2. Jasność (tłumienie góry):</strong> Powietrze pochłania wysokie tony na dystansie. Jasny dźwięk brzmi blisko, a lekko przyciemniony (high-cut) wydaje się dalszy.",
-      "cs": "<strong>2. Jas (útlum výšek):</strong> Vzduch na dálku pohlcuje vysoké frekvence. Signál bohatý na výšky působí blízko, lehce ztemnělý signál (high-cut) působí vzdáleněji.",
-      "tr": "<strong>2. Parlaklık (Tiz kaybı):</strong> Hava mesafe arttıkça tizleri emer. Parlak bir ses yakın, hafif koyulaştırılmış (high-cut) bir ses uzak algılanır.",
-      "uk": "<strong>2. Яскравість (затухання верхів):</strong> Повітря поглинає високі частоти на відстані. Яскравий звук здається близьким, а трохи притемнений (high-cut) — дальшим.",
-      "ur": "<strong>2. چمک (اونچی آواز کی کمی):</strong> ہوا فاصلے کے ساتھ باریک تیز آوازیں جذب کر لیتی ہے۔ روشن آواز قریب اور ہلکی مدھم (high-cut) آواز دور لگتی ہے۔",
-      "ar": "<strong>2. السطوع (تخميد المرتفعات):</strong> يمتصّ الهواء الترددات العالية مع المسافة. الصوت اللامع يبدو قريباً، بينما يبدو الصوت الداكن قليلاً (High-Cut) أبعد.",
-      sv: "<strong>2. Ljushet (diskanten avtar):</strong> Luft slukar höga frekvenser på avstånd. Ett ljust ljud känns nära, ett försiktigt mörkare ljud (high cut) längre bort.",
-      el: "<strong>2. Φωτεινότητα (απώλεια πρίμων):</strong> Ο αέρας απορροφά με την απόσταση τις ψηλές συχνότητες. Ένας λαμπερός ήχος μοιάζει κοντινός, ένας ελαφρά σκούρος (high-cut) πιο μακρινός.",
-      fi: "<strong>2. Kirkkaus (diskantin vaimeneminen):</strong> Ilma vaimentaa korkeita taajuuksia matkan varrella. Kirkas ääni tuntuu läheiseltä, kevyesti tummennettu (high cut) kaukaisemmalta.",
-      pt: "<strong>2. Brilho (queda dos agudos):</strong> com a distância, o ar absorve as frequências agudas. Um som brilhante parece perto; um som levemente escurecido (high-cut) parece mais longe.",
-      ja: "<strong>2. 明るさ（高域の減り方）：</strong>空気は、距離が長いほど高い周波数を吸収します。明るい音は近くに、少し暗くした音（ハイカット）は遠くに感じられます。",
-      ko: "<strong>2. 밝기 (고음의 줄어듦):</strong> 멀어지면 공기가 높은 주파수를 삼켜요. 고음이 많은 소리는 가깝게, 살짝 어두운 소리(하이컷)는 멀게 들려요.",
-      hu: "<strong>2. Világosság (a magasak csillapítása):</strong> a levegő távolról elnyeli a magas frekvenciákat. A magasakban gazdag jel közelinek hat; az enyhén sötétített (high-cut) jel távolabbinak."
+    "far": text({
+      "de": "Fern",
+      "en": "Distant"
     }),
-    text({
-      "de": "<strong>3. Pre-Delay &amp; Delay statt Dauer-Hall:</strong> Ein kurzes <em>Pre-Delay</em> (20–50 ms vor der Hallfahne) lässt Gesang trotz Raumgefühl klar vorne stehen. Rhythmische <em>Delays</em> (Echos) erzeugen oft mehr Tiefe bei deutlich weniger Matsch als große Hallfahnen.",
-      "en": "<strong>3. Pre-Delay &amp; Delay Instead of Endless Reverb:</strong> A short <em>pre-delay</em> (20–50 ms before the reverb tail) keeps vocals upfront while adding space. Rhythmic <em>delays</em> often create cleaner depth than huge reverb washes.",
-      "fr": "<strong>3. Pre-Delay &amp; Delay plutôt qu’un bain de réverbe :</strong> Un court <em>pre-delay</em> (20–50 ms avant la queue de réverbe) garde la voix bien devant. Un <em>delay</em> rythmé crée souvent plus de relief avec moins de brouillard qu’une grande réverbe.",
-      "es": "<strong>3. Pre-Delay y Delay en lugar de reverb excesiva:</strong> Un <em>pre-delay</em> breve (20–50 ms antes de la cola) mantiene la voz delante con sensación de espacio. Los <em>delays</em> rítmicos suelen dar profundidad con menos barro.",
-      "it": "<strong>3. Pre-Delay e Delay al posto del riverbero eccessivo:</strong> Un breve <em>pre-delay</em> (20–50 ms prima della coda) lascia la voce chiara davanti. I <em>delay</em> ritmici creano spesso più profondità con meno confusione.",
-      "nl": "<strong>3. Pre-delay &amp; delay in plaats van eindeloze galm:</strong> Een korte <em>pre-delay</em> (20–50 ms vóór de galmstaart) houdt zang duidelijk vooraan terwijl het toch ruimte geeft. Ritmische <em>delays</em> zorgen vaak voor zuiverdere diepte dan enorme galmdekens.",
-      "da": "<strong>3. Pre-delay &amp; delay i stedet for endeløs klang:</strong> En kort <em>pre-delay</em> (20–50 ms før klanghalen) holder vokalen fremme samtidig som den får rum. Rytmisk <em>delay</em> skaber ofte renere dybde end store klangtæpper.",
-      "no": "<strong>3. Pre-delay &amp; delay i stedet for endeløs klang:</strong> En kort <em>pre-delay</em> (20–50 ms før klanghalen) holder vokalen fremme samtidig som den får rom. Rytmisk <em>delay</em> skaper ofte renere dybde enn store klangtepper.",
-      "pl": "<strong>3. Pre-Delay i Delay zamiast nadmiaru pogłosu:</strong> Krótki <em>pre-delay</em> (20–50 ms przed ogonem pogłosu) utrzymuje wokal wyraźnie z przodu. Rytmiczny <em>delay</em> często daje głębię bez zamulania miksu.",
-      "cs": "<strong>3. Pre-delay a delay místo stálého dozvuku:</strong> Krátký <em>pre-delay</em> (20–50 ms před dozvukem) nechá zpěv i s pocitem prostoru stát jasně vpředu. Rytmické <em>delaye</em> (ozvěny) často vytvoří víc hloubky a mnohem méně bláta než dlouhé dozvuky.",
-      "tr": "<strong>3. Pre-Delay &amp; Delay:</strong> Yankı kuyruğundan önce kısa bir <em>pre-delay</em> (20–50 ms) vokali önde tutar. Ritmik <em>delay</em> (eko) çoğu zaman büyük yankılardan daha temiz bir derinlik sağlar.",
-      "uk": "<strong>3. Pre-Delay і Ділей замість зайвого ревербу:</strong> Короткий <em>pre-delay</em> (20–50 мс перед хвостом) лишає вокал попереду. Ритмічний <em>ділей</em> часто дає чистішу глибину з меншим замулюванням.",
-      "ur": "<strong>3. پری-ڈیلے اور ڈیلے:</strong> ریورب سے پہلے مختصر <em>پری-ڈیلے</em> (20–50 ms) آواز کو آگے واضح رکھتا ہے۔ تال کے ساتھ <em>ڈیلے</em> (گونج) اکثر بڑے ریورب کے مقابلے میں صاف گہرائی دیتا ہے۔",
-      "ar": "<strong>3. Pre-Delay وDelay بدل الصدى المفرط:</strong> تأخير مبدئي قصير <em>Pre-Delay</em> (20–50 ms قبل ذيل الصدى) يُبقي الغناء واضحاً في المقدمة. وغالباً ما يمنح <em>التأخير الإيقاعي (Delay)</em> عمقاً أنظف من الصدى الكثيف.",
-      sv: "<strong>3. Pre-delay &amp; delay i stället för oändligt reverb:</strong> En kort <em>pre-delay</em> (20–50 ms före efterklangen) håller sången längst fram men ger ändå rymd. Rytmiska <em>delays</em> ger ofta renare djup än stora reverbmoln.",
-      el: "<strong>3. Pre-delay και delay αντί για ατέλειωτη αντήχηση:</strong> Ένα σύντομο <em>pre-delay</em> (20–50 ms πριν από την ουρά της αντήχησης) κρατά τη φωνή μπροστά και δίνει χώρο. Τα ρυθμικά <em>delay</em> φτιάχνουν συχνά πιο καθαρό βάθος από μια τεράστια αντήχηση.",
-      fi: "<strong>3. Esiviive ja viive loputtoman kaiun sijaan:</strong> Lyhyt <em>esiviive</em> (20–50 ms ennen kaikua) pitää laulun edessä ja lisää silti tilaa. Rytmiset <em>viiveet</em> luovat usein selkeämpää syvyyttä kuin valtavat kaikupilvet.",
-      pt: "<strong>3. Pre-delay &amp; delay em vez de reverb sem fim:</strong> um <em>pre-delay</em> curto (20–50 ms antes da cauda do reverb) mantém a voz na frente e ainda assim cria espaço. <em>Delays</em> rítmicos costumam dar uma profundidade mais limpa que reverbs enormes.",
-      ja: "<strong>3. 延々と続くリバーブの代わりに、プリディレイとディレイ：</strong>短い<em>プリディレイ</em>（残響の前の20〜50 ms）で、歌を手前に残したまま空間を加えられます。リズムに合わせた<em>ディレイ</em>のほうが、大きなリバーブよりすっきりした奥行きになることもよくあります。",
-      ko: "<strong>3. 끝없는 리버브 대신 프리딜레이와 딜레이:</strong> 짧은 <em>프리딜레이</em>(잔향이 시작되기 전 20–50 ms)가 있으면 공간감이 있어도 노래가 또렷하게 앞에 서 있어요. 리듬에 맞춘 <em>딜레이</em>(메아리)는 긴 잔향보다 훨씬 덜 뭉개지면서 더 깊은 느낌을 줄 때가 많아요.",
-      hu: "<strong>3. Pre-delay és delay az állandó zengés helyett:</strong> egy rövid <em>pre-delay</em> (20–50 ms a lecsengés előtt) térérzet mellett is tisztán elöl tartja az éneket. A ritmikus <em>delay</em> (visszhang) gyakran több mélységet ad, jóval kevesebb sárral, mint a hosszú lecsengés."
+    "space": text({
+      "de": "Vorn mit Raum",
+      "en": "Upfront with space"
     })
-  ],
-  sec4BtnDry: text({
-    "de": "▶ Nah & direkt (trocken, vorn im Mix)",
-    "en": "▶ Close & Direct (dry, upfront)",
-    "fr": "▶ Proche & direct (sec, devant)",
-    "es": "▶ Cerca y directo (seco, al frente)",
-    "it": "▶ Vicino e diretto (asciutto, davanti)",
-    "nl": "▶ Dichtbij & direct (droog, vooraan in de mix)",
-    "da": "▶ Nær & direkte (tør, langt fremme)",
-    "no": "▶ Nær & direkte (tørr, langt fremme)",
-    "pl": "▶ Blisko i bezpośrednio (sucho, z przodu)",
-    "cs": "▶ Blízko a přímo (suché, v mixu vpředu)",
-    "tr": "▶ Yakın & doğrudan (kuru, önde)",
-    "uk": "▶ Близько й прямо (сухо, попереду)",
-    "ur": "▶ قریب اور براہِ راست (خشک، آگے)",
-    "ar": "▶ قريب ومباشر (جاف في المقدمة)",
-    sv: "▶ Nära & direkt (torrt, långt fram i mixen)",
-    el: "▶ Κοντά και άμεσα (στεγνά, μπροστά)",
-    fi: "▶ Lähellä ja suoraan (kuiva, edessä)",
-    pt: "▶ Perto e direto (seco, na frente)",
-    ja: "▶ 近くて直接的（ドライ、手前）",
-    ko: "▶ 가깝고 직접적으로 (드라이, 믹스 앞쪽)",
-    hu: "▶ Közeli és közvetlen (száraz, elöl a keverékben)"
-  }),
-  sec4BtnWet: text({
-    "de": "▶ Fern & weich (leiser, viel Raumhall)",
-    "en": "▶ Distant & Soft (quieter, lush reverb)",
-    "fr": "▶ Lointain & doux (plus bas, grande réverbe)",
-    "es": "▶ Lejos y suave (más bajo, mucha reverb)",
-    "it": "▶ Lontano e morbido (più basso, molto riverbero)",
-    "nl": "▶ Veraf & zacht (stiller, veel ruimtelijke galm)",
-    "da": "▶ Fjern & blød (lavere, fyldig rumklang)",
-    "no": "▶ Fjern & myk (lavere, fyldig romklang)",
-    "pl": "▶ Daleko i miękko (ciszej, duży pogłos)",
-    "cs": "▶ Daleko a měkce (tišší, hodně dozvuku)",
-    "tr": "▶ Uzak & yumuşak (daha kısık, bol yankı)",
-    "uk": "▶ Далеко й м’яко (тихіше, багато ревербу)",
-    "ur": "▶ دور اور نرم (ہلکا، زیادہ ریورب)",
-    "ar": "▶ بعيد وناعم (أخفض مع صدى غني)",
-    sv: "▶ Långt bort & mjukt (svagare, mycket efterklang)",
-    el: "▶ Μακριά και απαλά (πιο σιγά, πλούσια αντήχηση)",
-    fi: "▶ Kaukana ja pehmeästi (hiljaisempi, runsas kaiku)",
-    pt: "▶ Longe e suave (mais baixo, reverb generoso)",
-    ja: "▶ 遠くてやわらか（小さめ、豊かなリバーブ）",
-    ko: "▶ 멀고 부드럽게 (더 작게, 리버브 많이)",
-    hu: "▶ Távoli és lágy (halkabb, sok térzengés)"
-  }),
+  },
+  sec4Arias: {
+    "near": text({
+      "de": "Starker Direktschall ohne Hall",
+      "en": "Strong direct sound without reverb"
+    }),
+    "far": text({
+      "de": "Schwacher Direktschall, danach viel langer Hall",
+      "en": "Weak direct sound followed by a lot of long reverb"
+    }),
+    "space": text({
+      "de": "Starker Direktschall, 40 Millisekunden Pause, dann Hall",
+      "en": "Strong direct sound, a gap of 40 milliseconds, then reverb"
+    })
+  },
+  sec4Captions: {
+    "near": text({
+      "de": "<strong>Nah (trocken, dry):</strong> Der direkte Schall überwiegt, die Höhen sind klar. Das Klavier steht direkt vor dir.",
+      "en": "<strong>Close (dry):</strong> Direct sound dominates and the highs are clear. The piano is right in front of you."
+    }),
+    "far": text({
+      "de": "<strong>Fern (viel Hall, wet):</strong> Wenig Direktschall, viel Raum. Dazu etwas weniger Höhen, denn Luft schluckt sie auf Distanz. Ein sanfter High-Cut schiebt ein Signal also zusätzlich nach hinten.",
+      "en": "<strong>Distant (wet):</strong> Little direct sound, lots of room. Slightly fewer highs as well, because air absorbs them over distance. A gentle high-cut therefore pushes a sound even farther back."
+    }),
+    "space": text({
+      "de": "<strong>Pre-Delay:</strong> 20 bis 50 ms Pause vor dem Hall halten Gesang oder Klavier vorn, obwohl Raum zu hören ist. Auch rhythmische <em>Delays</em> (Echos) schaffen Tiefe, oft mit weniger Matsch als lange Hallfahnen.",
+      "en": "<strong>Pre-delay:</strong> A gap of 20 to 50 ms before the reverb keeps vocals or piano upfront even though you hear a room. Rhythmic <em>delays</em> (echoes) also create depth, often with less mud than long reverb tails."
+    })
+  },
   sec5Tag: text({
     "de": "5. Dynamik, Kompressor & Headroom",
     "en": "5. Dynamics, Compression & Headroom",
@@ -1493,203 +1417,139 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     ko: "<strong>다이내믹</strong>은 작은 부분과 큰 부분의 차이예요. <strong>컴프레서</strong>는 번개처럼 빠른 자동 음량 조절기 같아요. 튀는 큰 소리를 부드럽게 잡아서 작은 부분이 더 잘 들리게 해 줘요:",
     hu: "A <strong>dinamika</strong> a halk és a hangos részek közötti különbség. A <strong>kompresszor</strong> olyan, mint egy villámgyors, önműködő hangerőszabályzó: finoman elkapja a hangos csúcsokat, hogy a halk részletek jobban hallhatók maradjanak:"
   }),
-  sec5Facts: [
-    {
-      title: text({
-        "de": "Threshold (Schwelle)",
-        "en": "Threshold",
-        "fr": "Threshold (Seuil)",
-        "es": "Threshold (Umbral)",
-        "it": "Threshold (Soglia)",
-        "nl": "Threshold (drempel)",
-        "da": "Threshold (tærskel)",
-        "no": "Threshold (terskel)",
-        "pl": "Threshold (Próg)",
-        "cs": "Threshold (práh)",
-        "tr": "Threshold (Eşik)",
-        "uk": "Threshold (Поріг)",
-        "ur": "Threshold (حد)",
-        "ar": "Threshold (العتبة)",
-        sv: "Threshold (tröskel)",
-        el: "Threshold (κατώφλι)",
-        fi: "Threshold (kynnys)",
-        pt: "Threshold (limiar)",
-        ja: "スレッショルド",
-        ko: "스레숄드 (기준값)",
-        hu: "Threshold (küszöb)"
-      }),
-      text: text({
-        "de": "Ab welchem Pegel (z. B. −18 dBFS) der Kompressor überhaupt eingreift. Alles darunter bleibt unberührt.",
-        "en": "The level (e.g. −18 dBFS) where the compressor starts acting. Anything quieter passes untouched.",
-        "fr": "Niveau (ex. −18 dBFS) à partir duquel le compresseur agit. En dessous, le signal reste intact.",
-        "es": "Nivel (p. ej. −18 dBFS) a partir del cual actúa el compresor. Lo más suave pasa intacto.",
-        "it": "Il livello (es. −18 dBFS) oltre il quale il compressore interviene. Ciò che sta sotto passa intatto.",
-        "nl": "Het niveau (bijv. −18 dBFS) waarop de compressor begint in te grijpen. Alles wat zachter is, blijft onaangeroerd.",
-        "da": "Det niveau, hvor kompressoren begynder at arbejde (f.eks. −18 dBFS). Svagere signaler passerer uændret.",
-        "no": "Nivået (f.eks. −18 dBFS) der kompressoren begynner å jobbe. Alt som er svakere passerer urørt.",
-        "pl": "Poziom (np. −18 dBFS), powyżej którego kompresor zaczyna działać. Wszystko poniżej pozostaje nietknięte.",
-        "cs": "Od jaké úrovně signálu (např. −18 dBFS) kompresor vůbec zasahuje. Všechno pod ní zůstává beze změny.",
-        "tr": "Kompresörün devreye girdiği seviye (örn. −18 dBFS). Bunun altındaki seslere dokunulmaz.",
-        "uk": "Рівень (напр. −18 dBFS), з якого компресор починає працювати. Усе тихіше проходить без змін.",
-        "ur": "وہ سطح (مثلاً <span dir=\"ltr\">−18 dBFS</span>) جس کے اوپر کمپریسر کام شروع کرتا ہے۔ نیچے کی آواز بے اثر گزرتی ہے۔",
-        "ar": "المستوى (مثل <span dir=\"ltr\">−18 dBFS</span>) الذي يبدأ عنده الضاغط بالعمل؛ كل ما دونه يمرّ بلا تغيير.",
-        sv: "Nivån (t.ex. −18 dBFS) där kompressorn börjar arbeta. Allt som är svagare lämnas orört.",
-        el: "Η στάθμη (π.χ. −18 dBFS) από την οποία αρχίζει να δουλεύει ο συμπιεστής. Ό,τι είναι πιο σιγά περνά ανέπαφο.",
-        fi: "Taso (esim. −18 dBFS), josta kompressori alkaa toimia. Kaikki hiljaisempi kulkee läpi koskemattomana.",
-        pt: "O nível (por exemplo, −18 dBFS) a partir do qual o compressor age. O que estiver abaixo passa sem mudança.",
-        ja: "コンプレッサーが働き始める音量です（−18 dBFSなど）。それより小さい音は、そのまま通ります。",
-        ko: "컴프레서가 작동하기 시작하는 크기예요(예: −18 dBFS). 그보다 작은 소리는 건드리지 않아요.",
-        hu: "Milyen jelszinttől (pl. −18 dBFS) avatkozik be egyáltalán a kompresszor. Ami alatta van, érintetlen marad."
-      })
-    },
-    {
-      title: text({
-        "de": "Ratio (Verhältnis)",
-        "en": "Ratio",
-        "fr": "Ratio (Taux)",
-        "es": "Ratio (Relación)",
-        "it": "Ratio (Rapporto)",
-        "nl": "Ratio (verhouding)",
-        "da": "Ratio (forhold)",
-        "no": "Ratio (forhold)",
-        "pl": "Ratio (Proporcja)",
-        "cs": "Ratio (poměr)",
-        "tr": "Ratio (Oran)",
-        "uk": "Ratio (Співвідношення)",
-        "ur": "Ratio (تناسب)",
-        "ar": "Ratio (النسبة)",
-        sv: "Ratio (förhållande)",
-        el: "Ratio (αναλογία)",
-        fi: "Ratio (suhde)",
-        pt: "Ratio (razão)",
-        ja: "レシオ（比率）",
-        ko: "레시오 (비율)",
-        hu: "Ratio (arány)"
-      }),
-      text: text({
-        "de": "Wie stark Pegel über der Schwelle gedrückt werden: <code>2:1</code> ist sanft, <code>4:1</code> straff, ab <code>10:1</code> spricht man von einem Limiter.",
-        "en": "How strongly peaks above threshold are reduced: <code>2:1</code> is gentle, <code>4:1</code> firm, and <code>10:1+</code> behaves like a limiter.",
-        "fr": "Force de réduction au-dessus du seuil : <code>2:1</code> doux, <code>4:1</code> ferme, à partir de <code>10:1</code> on parle de limiteur.",
-        "es": "Intensidad de reducción sobre el umbral: <code>2:1</code> suave, <code>4:1</code> firme; a partir de <code>10:1</code> actúa como limitador.",
-        "it": "Quanto riduce oltre la soglia: <code>2:1</code> morbido, <code>4:1</code> deciso, da <code>10:1</code> in su agisce come limiter.",
-        "nl": "Hoe sterk pieken boven de drempel worden teruggedrukt: <code>2:1</code> is mild, <code>4:1</code> stevig, en <code>10:1+</code> werkt als een limiter.",
-        "da": "Hvor kraftig topper over terskelen dæmpes: <code>2:1</code> er blødt, <code>4:1</code> tydelig, og <code>10:1+</code> opfører sig som en limiter.",
-        "no": "Hvor kraftig topper over terskelen dempes: <code>2:1</code> er mykt, <code>4:1</code> tydelig, og <code>10:1+</code> oppfører seg som en limiter.",
-        "pl": "Jak mocno ściska sygnał ponad progiem: <code>2:1</code> łagodnie, <code>4:1</code> zdecydowanie, od <code>10:1</code> działa jak limiter.",
-        "cs": "Jak silně se stlačí úrovně nad prahem: <code>2:1</code> je jemné, <code>4:1</code> pevné, od <code>10:1</code> se mluví o limiteru.",
-        "tr": "Eşik üstünün ne kadar sıkıştırılacağı: <code>2:1</code> yumuşak, <code>4:1</code> sıkı, <code>10:1</code> ve üzeri limiter gibi davranır.",
-        "uk": "Наскільки сильно стискаються піки над порогом: <code>2:1</code> м’яко, <code>4:1</code> щільно, від <code>10:1</code> діє як лімітер.",
-        "ur": "حد سے اوپر کتنا دباؤ ڈالنا ہے: <code>2:1</code> نرم، <code>4:1</code> مضبوط، اور <code>10:1</code> سے اوپر لمیٹر بن جاتا ہے۔",
-        "ar": "شدة الضغط فوق العتبة: <code>2:1</code> لطيف، <code>4:1</code> متماسك، ومن <code>10:1</code> فأكثر يعمل كمحدّد (Limiter).",
-        sv: "Hur mycket toppar över tröskeln dämpas: <code>2:1</code> är mjukt, <code>4:1</code> tydligt och <code>10:1+</code> fungerar som en limiter.",
-        el: "Πόσο μειώνονται οι κορυφές πάνω από το κατώφλι: <code>2:1</code> είναι απαλό, <code>4:1</code> αισθητό και <code>10:1+</code> λειτουργεί σαν limiter.",
-        fi: "Kuinka voimakkaasti kynnyksen ylittäviä huippuja vaimennetaan: <code>2:1</code> on lempeä, <code>4:1</code> napakka ja <code>10:1+</code> toimii kuin limitteri.",
-        pt: "A intensidade da redução dos picos acima do threshold: <code>2:1</code> é suave, <code>4:1</code> é firme e <code>10:1+</code> age como um limiter.",
-        ja: "スレッショルドを超えた分を、どのくらい強く抑えるかです。<code>2:1</code>はやさしく、<code>4:1</code>はしっかり、<code>10:1以上</code>はリミッターのように働きます。",
-        ko: "기준값을 넘은 소리를 얼마나 세게 누를지 정해요. <code>2:1</code>은 부드럽고 <code>4:1</code>은 단단해요. <code>10:1</code>부터는 리미터라고 불러요.",
-        hu: "Mennyire nyomja le a küszöb fölötti jelszintet: a <code>2:1</code> szelíd, a <code>4:1</code> feszes, <code>10:1</code>-től limiterről beszélünk."
-      })
-    },
-    {
-      title: text({
-        "de": "Attack (Ansprechzeit)",
-        "en": "Attack",
-        "fr": "Attack (Attaque)",
-        "es": "Attack (Ataque)",
-        "it": "Attack (Attacco)",
-        "nl": "Attack (aanspreektijd)",
-        "da": "Attack",
-        "no": "Attack",
-        "pl": "Attack (Atak)",
-        "cs": "Attack (doba náběhu)",
-        "tr": "Attack (Saldırı)",
-        "uk": "Attack (Атака)",
-        "ur": "Attack (رفتارِ گرفت)",
-        "ar": "Attack (زمن الاستجابة)",
-        sv: "Attack (ansatstid)",
-        el: "Attack (χρόνος απόκρισης)",
-        fi: "Attack (tarttumisaika)",
-        pt: "Attack (ataque)",
-        ja: "アタック（反応の速さ）",
-        ko: "어택 (반응 시간)",
-        hu: "Attack (felfutási idő)"
-      }),
-      text: text({
-        "de": "Wie schnell er zupackt: <em>Schnell</em> (1–5 ms) glättet harte Spitzen; <em>langsam</em> (20–40 ms) lässt den ersten Anschlag (Punch) durch.",
-        "en": "How fast it grabs: <em>fast</em> (1–5 ms) smooths sharp transients; <em>slow</em> (20–40 ms) lets the initial punch come through.",
-        "fr": "Rapidité d’action : <em>rapide</em> (1–5 ms) lisse les crêtes ; <em>lente</em> (20–40 ms) laisse passer l’impact initial (punch).",
-        "es": "Rapidez de reacción: <em>rápido</em> (1–5 ms) suaviza picos; <em>lento</em> (20–40 ms) deja pasar el golpe inicial (punch).",
-        "it": "Rapidità di presa: <em>veloce</em> (1–5 ms) smussa i picchi; <em>lento</em> (20–40 ms) lascia passare il colpo iniziale (punch).",
-        "nl": "Hoe snel hij ingrijpt: <em>snel</em> (1–5 ms) vlakt scherpe pieken af; <em>langzaam</em> (20–40 ms) laat de eerste aanslag (punch) door.",
-        "da": "Hvor hurtigt den griber ind: <em>hurtig</em> (1–5 ms) glatter ud skarpe transienter; <em>langsom</em> (20–40 ms) slipper det første anslag gennem.",
-        "no": "Hvor raskt den griper inn: <em>rask</em> (1–5 ms) glatter ut skarpe transienter; <em>langsom</em> (20–40 ms) slipper det første anslaget gjennom.",
-        "pl": "Szybkość reakcji: <em>szybki</em> (1–5 ms) wygładza ostre szczyty; <em>wolny</em> (20–40 ms) przepuszcza pierwszy cios (punch).",
-        "cs": "Jak rychle kompresor zabere: <em>rychle</em> (1–5 ms) vyhladí tvrdé špičky; <em>pomalu</em> (20–40 ms) propustí první úder (punch).",
-        "tr": "Tepki hızı: <em>hızlı</em> (1–5 ms) sert zirveleri törpüler; <em>yavaş</em> (20–40 ms) ilk vuruşu (punch) geçirir.",
-        "uk": "Швидкість спрацювання: <em>швидка</em> (1–5 мс) згладжує різкі піки; <em>повільна</em> (20–40 мс) пропускає перший удар (панч).",
-        "ur": "کتنی جلدی پکڑے: <em>تیز</em> (1–5 ms) نوکدار چوٹیاں ہموار کرتا ہے؛ <em>آہستہ</em> (20–40 ms) پہلا پنچ گزرنے دیتا ہے۔",
-        "ar": "سرعة الإمساك: <em>سريع</em> (1–5 ms) ينعّم القمم الحادة؛ <em>بطيء</em> (20–40 ms) يسمح بمرور الضربة الأولى (Punch).",
-        sv: "Hur snabbt den griper in: <em>snabbt</em> (1–5 ms) jämnar ut vassa transienter, <em>långsamt</em> (20–40 ms) släpper igenom den första smällen.",
-        el: "Πόσο γρήγορα πιάνει: <em>γρήγορο</em> (1–5 ms) λειαίνει τις απότομες κορυφές, <em>αργό</em> (20–40 ms) αφήνει να περάσει το πρώτο χτύπημα.",
-        fi: "Kuinka nopeasti kompressori tarttuu: <em>nopea</em> (1–5 ms) tasoittaa terävät alut; <em>hidas</em> (20–40 ms) päästää ensimmäisen iskun läpi.",
-        pt: "A rapidez com que ele age: <em>rápido</em> (1–5 ms) alisa transientes afiados; <em>lento</em> (20–40 ms) deixa passar o punch inicial.",
-        ja: "どのくらい速く働くかです。<em>速い</em>（1〜5 ms）と鋭い立ち上がりがなめらかになり、<em>遅い</em>（20〜40 ms）と最初の一打が抜けてきます。",
-        ko: "얼마나 빨리 잡는지예요. <em>빠르게</em>(1–5 ms) 하면 딱딱한 피크가 매끈해지고, <em>느리게</em>(20–40 ms) 하면 첫 어택(펀치)이 살아남아요.",
-        hu: "Milyen gyorsan kap el: a <em>gyors</em> (1–5 ms) elsimítja a kemény csúcsokat; a <em>lassú</em> (20–40 ms) átengedi az első ütést (punch)."
-      })
-    },
-    {
-      title: text({
-        "de": "Release (Abklingzeit)",
-        "en": "Release",
-        "fr": "Release (Relâchement)",
-        "es": "Release (Relajación)",
-        "it": "Release (Rilascio)",
-        "nl": "Release (hersteltijd)",
-        "da": "Release",
-        "no": "Release",
-        "pl": "Release (Powrót)",
-        "cs": "Release (doba doběhu)",
-        "tr": "Release (Bırakma)",
-        "uk": "Release (Відновлення)",
-        "ur": "Release (رہائی)",
-        "ar": "Release (زمن التحرير)",
-        sv: "Release (återgångstid)",
-        el: "Release (χρόνος επαναφοράς)",
-        fi: "Release (vapautumisaika)",
-        pt: "Release (liberação)",
-        ja: "リリース（戻る速さ）",
-        ko: "릴리스 (풀리는 시간)",
-        hu: "Release (elengedési idő)"
-      }),
-      text: text({
-        "de": "Wie schnell der Pegel wieder normal wird – am musikalischsten im Groove des Songtempos.",
-        "en": "How quickly gain returns to normal — most musical when timed to breathe with the song’s groove.",
-        "fr": "Vitesse de retour au niveau normal — idéale lorsqu’elle respire au tempo du morceau.",
-        "es": "Velocidad con que vuelve al nivel normal — resulta más musical siguiendo el pulso del tema.",
-        "it": "Velocità di ritorno al livello normale — più musicale quando respira col groove del brano.",
-        "nl": "Hoe snel het volume weer normaal wordt — het meest muzikaal als dit meeademt op de groove van het nummer.",
-        "da": "Hvor hurtigt niveauet vender tilbage til normalt – mest musikalsk når den trækker vejret i takt med sangens groove.",
-        "no": "Hvor raskt nivået vender tilbake til normalt – mest musikalsk når den puster i takt med låtens groove.",
-        "pl": "Jak szybko poziom wraca do normy — najmuzykalniej, gdy oddycha w rytmie utworu.",
-        "cs": "Jak rychle se úroveň vrátí k normálu – nejhudebněji v groovu podle tempa písně.",
-        "tr": "Seviyenin normale dönüş hızı — şarkının ritmiyle nefes aldığında en müzikal sonucu verir.",
-        "uk": "Як швидко рівень повертається до норми — наймузикальніше в ритмі пісні.",
-        "ur": "کتنی جلدی واپس نارمل ہو — گانے کے گروو کے ساتھ سانس لے تو سب سے زیادہ فطری لگتا ہے۔",
-        "ar": "سرعة عودة الصوت لوضعه الطبيعي — يكون أكثر موسيقية حين يتنفس مع إيقاع الأغنية.",
-        sv: "Hur snabbt nivån återgår till det normala. Mest musikaliskt när den andas i takt med låtens groove.",
-        el: "Πόσο γρήγορα η στάθμη γυρίζει στο κανονικό. Πιο μουσικό ακούγεται όταν ανασαίνει με το γκρουβ του τραγουδιού.",
-        fi: "Kuinka nopeasti voimakkuus palaa normaaliksi – musikaalisinta on, kun se hengittää kappaleen grooven tahdissa.",
-        pt: "A rapidez com que o volume volta ao normal. Soa mais musical quando respira no groove da música.",
-        ja: "元の音量に戻る速さです。曲のグルーヴに合わせて息をするように戻ると、いちばん音楽的に聞こえます。",
-        ko: "크기가 얼마나 빨리 원래대로 돌아오는지예요. 노래의 빠르기와 그루브에 맞출 때 가장 음악적이에요.",
-        hu: "Milyen gyorsan tér vissza a jelszint a szokásoshoz – akkor a legzeneibb, ha a dal tempójának groove-jához igazodik."
-      })
-    }
-  ],
+  sec5RatioLead: text({
+    "de": "Die kräftige Linie ist der <strong>Threshold</strong> (Schwelle, hier −18 dBFS). Alles darunter bleibt unberührt. Die <strong>Ratio</strong> (Verhältnis) bestimmt, wie stark Spitzen darüber gedrückt werden:",
+    "en": "The bold line is the <strong>threshold</strong> (here −18 dBFS). Anything below it passes untouched. The <strong>ratio</strong> sets how strongly peaks above it are reduced:"
+  }),
+  sec5RatioNames: {
+    "1": text({
+      "de": "aus",
+      "en": "off"
+    }),
+    "2": text({
+      "de": "sanft",
+      "en": "gentle"
+    }),
+    "4": text({
+      "de": "straff",
+      "en": "firm"
+    }),
+    "10": text({
+      "de": "Limiter",
+      "en": "limiter"
+    })
+  },
+  sec5RatioAria: text({
+    "de": "Zehn Schläge mit Ratio {ratio}: Was über der Schwelle liegt, wird kleiner",
+    "en": "Ten hits at ratio {ratio}: whatever exceeds the threshold shrinks"
+  }),
+  sec5RatioCaptions: {
+    "1": text({
+      "de": "<strong>1:1:</strong> Der Kompressor greift nicht ein. Laute Schläge ragen weit heraus.",
+      "en": "<strong>1:1:</strong> The compressor does nothing. Loud hits stick out far."
+    }),
+    "2": text({
+      "de": "<strong>2:1:</strong> Eine Spitze 12 dB über der Schwelle bleibt nur noch 6 dB darüber.",
+      "en": "<strong>2:1:</strong> A peak 12 dB above the threshold ends up only 6 dB above it."
+    }),
+    "4": text({
+      "de": "<strong>4:1:</strong> Aus 12 dB über der Schwelle werden 3 dB. Die Schläge rücken zusammen, leise Details treten hervor.",
+      "en": "<strong>4:1:</strong> 12 dB above the threshold become 3 dB. The hits move closer together and quiet details come forward."
+    }),
+    "10": text({
+      "de": "<strong>Ab 10:1</strong> spricht man von einem Limiter: Über der Schwelle kommt fast nichts mehr durch.",
+      "en": "<strong>From 10:1</strong> it behaves like a limiter: almost nothing gets past the threshold."
+    })
+  },
+  sec5AttackLead: text({
+    "de": "Der Kompressor regelt nicht sofort. Der <strong>Attack</strong> (Ansprechzeit) entscheidet, was mit dem ersten Anschlag passiert. Gestrichelt: der Klang ohne Kompressor.",
+    "en": "The compressor does not react instantly. The <strong>attack</strong> time decides what happens to the initial hit. Dashed: the sound without the compressor."
+  }),
+  sec5Input: text({
+    "de": "ohne Kompressor",
+    "en": "no compressor"
+  }),
+  sec5AttackNames: {
+    "fast": text({
+      "de": "Schnell",
+      "en": "Fast"
+    }),
+    "slow": text({
+      "de": "Langsam",
+      "en": "Slow"
+    })
+  },
+  sec5AttackArias: {
+    "fast": text({
+      "de": "Schneller Attack: Der Pegel fällt sofort auf den gedrückten Wert",
+      "en": "Fast attack: the level drops to the reduced value at once"
+    }),
+    "slow": text({
+      "de": "Langsamer Attack: Am Anfang steht eine Spitze, dann fällt der Pegel ab",
+      "en": "Slow attack: a peak at the start, then the level falls"
+    })
+  },
+  sec5AttackCaptions: {
+    "fast": text({
+      "de": "<strong>Schnell (1–5 ms):</strong> Harte Spitzen werden sofort geglättet.",
+      "en": "<strong>Fast (1–5 ms):</strong> Sharp transients are smoothed at once."
+    }),
+    "slow": text({
+      "de": "<strong>Langsam (20–40 ms):</strong> Der erste Anschlag (Punch) kommt durch, erst dann greift der Kompressor zu.",
+      "en": "<strong>Slow (20–40 ms):</strong> The initial punch comes through before the compressor clamps down."
+    })
+  },
+  sec5Release: {
+    title: text({
+      "de": "Release (Abklingzeit)",
+      "en": "Release",
+      "fr": "Release (Relâchement)",
+      "es": "Release (Relajación)",
+      "it": "Release (Rilascio)",
+      "nl": "Release (hersteltijd)",
+      "da": "Release",
+      "no": "Release",
+      "pl": "Release (Powrót)",
+      "cs": "Release (doba doběhu)",
+      "tr": "Release (Bırakma)",
+      "uk": "Release (Відновлення)",
+      "ur": "Release (رہائی)",
+      "ar": "Release (زمن التحرير)",
+      sv: "Release (återgångstid)",
+      el: "Release (χρόνος επαναφοράς)",
+      fi: "Release (vapautumisaika)",
+      pt: "Release (liberação)",
+      ja: "リリース（戻る速さ）",
+      ko: "릴리스 (풀리는 시간)",
+      hu: "Release (elengedési idő)"
+    }),
+    text: text({
+      "de": "Wie schnell der Pegel wieder normal wird – am musikalischsten im Groove des Songtempos.",
+      "en": "How quickly gain returns to normal — most musical when timed to breathe with the song’s groove.",
+      "fr": "Vitesse de retour au niveau normal — idéale lorsqu’elle respire au tempo du morceau.",
+      "es": "Velocidad con que vuelve al nivel normal — resulta más musical siguiendo el pulso del tema.",
+      "it": "Velocità di ritorno al livello normale — più musicale quando respira col groove del brano.",
+      "nl": "Hoe snel het volume weer normaal wordt — het meest muzikaal als dit meeademt op de groove van het nummer.",
+      "da": "Hvor hurtigt niveauet vender tilbage til normalt – mest musikalsk når den trækker vejret i takt med sangens groove.",
+      "no": "Hvor raskt nivået vender tilbake til normalt – mest musikalsk når den puster i takt med låtens groove.",
+      "pl": "Jak szybko poziom wraca do normy — najmuzykalniej, gdy oddycha w rytmie utworu.",
+      "cs": "Jak rychle se úroveň vrátí k normálu – nejhudebněji v groovu podle tempa písně.",
+      "tr": "Seviyenin normale dönüş hızı — şarkının ritmiyle nefes aldığında en müzikal sonucu verir.",
+      "uk": "Як швидко рівень повертається до норми — наймузикальніше в ритмі пісні.",
+      "ur": "کتنی جلدی واپس نارمل ہو — گانے کے گروو کے ساتھ سانس لے تو سب سے زیادہ فطری لگتا ہے۔",
+      "ar": "سرعة عودة الصوت لوضعه الطبيعي — يكون أكثر موسيقية حين يتنفس مع إيقاع الأغنية.",
+      sv: "Hur snabbt nivån återgår till det normala. Mest musikaliskt när den andas i takt med låtens groove.",
+      el: "Πόσο γρήγορα η στάθμη γυρίζει στο κανονικό. Πιο μουσικό ακούγεται όταν ανασαίνει με το γκρουβ του τραγουδιού.",
+      fi: "Kuinka nopeasti voimakkuus palaa normaaliksi – musikaalisinta on, kun se hengittää kappaleen grooven tahdissa.",
+      pt: "A rapidez com que o volume volta ao normal. Soa mais musical quando respira no groove da música.",
+      ja: "元の音量に戻る速さです。曲のグルーヴに合わせて息をするように戻ると、いちばん音楽的に聞こえます。",
+      ko: "크기가 얼마나 빨리 원래대로 돌아오는지예요. 노래의 빠르기와 그루브에 맞출 때 가장 음악적이에요.",
+      hu: "Milyen gyorsan tér vissza a jelszint a szokásoshoz – akkor a legzeneibb, ha a dal tempójának groove-jához igazodik."
+    })
+  },
   sec5Headroom: text({
-    "de": "<strong>Headroom &amp; digitales Clipping (<code>0 dBFS</code>):</strong> In der digitalen Welt ist <code>0 dBFS</code> die harte Decke – alles darüber verzerrt hart (Clipping). Lass beim Mischen rund <code>6 dB</code> Reserve (Headroom) auf der Summe; erst ein sauber eingestellter <strong>Limiter</strong> am Schluss hebt die Gesamtlautheit sicher an.",
-    "en": "<strong>Headroom &amp; Digital Clipping (<code>0 dBFS</code>):</strong> In digital audio, <code>0 dBFS</code> is an absolute ceiling — anything above distorts harshly (clipping). Leave around <code>6 dB</code> of headroom while mixing; only a clean <strong>limiter</strong> at the end raises final loudness safely.",
+    "de": "<strong>Headroom &amp; digitales Clipping (<code>0 dBFS</code>):</strong> In der digitalen Welt ist <code>0 dBFS</code> die harte Decke – alles darüber verzerrt hart (Clipping). Lass beim Mischen rund <code>6 dB</code> Reserve (Headroom) auf der Summe; erst ein sauber eingestellter <strong>Limiter</strong> am Schluss hebt die Gesamtlautheit sicher an.",
+    "en": "<strong>Headroom &amp; Digital Clipping (<code>0 dBFS</code>):</strong> In digital audio, <code>0 dBFS</code> is an absolute ceiling — anything above distorts harshly (clipping). Leave around <code>6 dB</code> of headroom while mixing; only a clean <strong>limiter</strong> at the end raises final loudness safely.",
     "fr": "<strong>Headroom &amp; saturation numérique (<code>0 dBFS</code>) :</strong> En numérique, <code>0 dBFS</code> est un plafond absolu — au-delà, le signal écrête durement (clipping). Garde environ <code>6 dB</code> de marge au mixage ; seul un <strong>limiteur</strong> propre en fin de chaîne monte le volume final sans danger.",
     "es": "<strong>Headroom y recorte digital (<code>0 dBFS</code>):</strong> En audio digital <code>0 dBFS</code> es el techo duro: por encima distorsiona bruscamente (clipping). Deja alrededor de <code>6 dB</code> de margen al mezclar y usa un <strong>limitador</strong> limpio al final.",
     "it": "<strong>Headroom e clipping digitale (<code>0 dBFS</code>):</strong> Nel digitale <code>0 dBFS</code> è un tetto rigido oltre il quale il segnale distorce duramente. Mantieni circa <code>6 dB</code> di margine durante il mix e affida il volume finale a un <strong>limiter</strong> pulito.",
@@ -1779,30 +1639,27 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     ko: "작게 듣는 것이 귀와 믹스를 지켜 주는 까닭",
     hu: "Miért védi a füledet és a keveréseidet a halk hallgatás"
   }),
+  sec6Lead: text({
+    "de": "Je lauter Musik läuft, desto stärker nimmt das Ohr Bässe und Höhen wahr (Kurven gleicher Lautstärke, Fletcher-Munson, ISO 226). Deshalb klingt „1 dB lauter“ beim A/B-Vergleich fast immer besser. Gleiche die Lautstärke vorher an.",
+    "en": "The louder music plays, the more bass and treble the ear perceives (equal-loudness contours, Fletcher-Munson, ISO 226). That is why “1 dB louder” almost always wins an A/B comparison. Match the levels first."
+  }),
+  sec6Loud: text({
+    "de": "laut",
+    "en": "loud"
+  }),
+  sec6Soft: text({
+    "de": "leise",
+    "en": "quiet"
+  }),
+  sec6Aria: text({
+    "de": "Empfindlichkeit des Ohrs über der Frequenz: Bei leiser Musik fällt der Bass viel stärker ab als bei lauter",
+    "en": "Sensitivity of the ear over frequency: with quiet music the bass drops off much more than with loud music"
+  }),
+  sec6CurveCaption: text({
+    "de": "So empfindlich ist das Ohr im Vergleich zu 1 kHz. Bei leiser Musik (40 phon) fehlen bei 100 Hz rund 24 dB, bei lauter (80 phon) nur etwa halb so viel. Am besten hört es zwischen 2 und 5 kHz.",
+    "en": "Sensitivity of the ear compared with 1 kHz. With quiet music (40 phon) about 24 dB are missing at 100 Hz, with loud music (80 phon) only about half as much. It is most sensitive between 2 and 5 kHz."
+  }),
   sec6Steps: [
-    text({
-      "de": "<strong>Die Lautheits-Falle (Kurven gleicher Lautstärke, Fletcher-Munson / ISO 226):</strong> Bei höherer Lautstärke nimmt das menschliche Ohr Bässe und Höhen automatisch stärker wahr. Deshalb klingt „1 dB lauter“ beim A/B-Test fast immer besser – gleiche die Lautstärke beim Vergleichen also immer an!",
-      "en": "<strong>The Loudness Trap (Fletcher-Munson Curve):</strong> At higher volumes, human ears automatically perceive more bass and treble. That is why “1 dB louder” almost always fools us into thinking it sounds better — always level-match A/B comparisons!",
-      "fr": "<strong>Le piège du volume (courbe de Fletcher-Munson) :</strong> Plus c’est fort, plus l’oreille perçoit naturellement les graves et les aigus. Un son « +1 dB plus fort » paraît presque toujours meilleur : égalise donc toujours les niveaux en A/B !",
-      "es": "<strong>La trampa del volumen (curva Fletcher-Munson):</strong> A mayor volumen el oído percibe automáticamente más graves y agudos. Por eso «+1 dB más fuerte» engaña en pruebas A/B: ¡iguala siempre el volumen al comparar!",
-      "it": "<strong>La trappola del volume (curva di Fletcher-Munson):</strong> A volumi più alti l’orecchio percepisce automaticamente più bassi e acuti. Per questo «+1 dB più forte» sembra quasi sempre migliore: pareggia sempre i volumi nei confronti A/B!",
-      "nl": "<strong>De luidheidsval (Fletcher-Munson-curve):</strong> Op hoger volume nemen menselijke oren automatisch meer bas en hoog waar. Daarom klinkt “1 dB harder” bij een A/B-vergelijking bijna altijd beter — stem het volume bij het vergelijken dus altijd op elkaar af!",
-      "da": "<strong>Lydstyrkefælden (Fletcher-Munson-kurven):</strong> Ved højere lydstyrke opfatter menneskeøret automatisk mere bas og diskant. Derfor lurer »1 dB højere« os næsten altid til at tro at det lyder bedre – udlign altid lydstyrken i A/B-sammenligninger!",
-      "no": "<strong>Volumfellen (Fletcher-Munson-kurven):</strong> Ved høyere volum oppfatter menneskeøret automatisk mer bass og diskant. Derfor lurer «1 dB høyere» oss nesten alltid til å tro at det låter bedre – utlign alltid volumet i A/B-sammenligninger!",
-      "pl": "<strong>Pułapka głośności (krzywa Fletchera-Munsona):</strong> Głośniej oznacza dla ucha automatycznie więcej basu i góry. Dlatego «+1 dB głośniej» niemal zawsze wydaje się lepsze — przy porównaniach A/B zawsze wyrównuj głośność!",
-      "cs": "<strong>Past hlasitosti (křivky stejné hlasitosti, Fletcher-Munson / ISO 226):</strong> Při vyšší hlasitosti vnímá lidské ucho basy a výšky automaticky silněji. Proto „o 1 dB hlasitější“ zní v testu A/B skoro vždy lépe – při srovnávání tedy hlasitost vždy vyrovnej!",
-      "tr": "<strong>Ses Yüksekliği Tuzağı (Fletcher-Munson Eğrisi):</strong> Ses açıldıkça insan kulağı bas ve tizleri otomatik olarak daha güçlü algılar. Bu yüzden «+1 dB daha yüksek» her zaman daha iyi sanılır — A/B karşılaştırmalarında seviyeyi mutlaka eşitle!",
-      "uk": "<strong>Пастка гучності (криві Флетчера–Менсона):</strong> На більшій гучності вухо автоматично чує більше басу й верхів. Тому «+1 dB голосніше» майже завжди здається кращим — завжди вирівнюйте рівень у A/B-тестах!",
-      "ur": "<strong>اونچی آواز کا دھوکا (فلیچر-منسن اثر):</strong> زیادہ والیوم پر کان خود بخود باس اور ٹریبل زیادہ محسوس کرتا ہے۔ اس لیے «+1 dB تیز» ہمیشہ بہتر لگتا ہے — A/B موازنے میں والیوم ہمیشہ برابر رکھیں!",
-      "ar": "<strong>فخّ العلوّ (منحنى فليتشر-مانسون):</strong> عند ارتفاع الصوت تلتقط الأذن الباص والمرتفعات بقوة أكبر تلقائياً. لذلك يخدعنا «+1 dB أعلى» ويبدو أفضل — ساوى مستوى الصوت دائماً عند مقارنة A/B!",
-      sv: "<strong>Volymfällan (Fletcher–Munson-kurvan):</strong> Vid högre volym uppfattar örat automatiskt mer bas och diskant. Därför lurar ”1 dB starkare” oss nästan alltid att tro att det låter bättre. Jämför alltid A/B med samma volym!",
-      el: "<strong>Η παγίδα της έντασης (καμπύλη Fletcher-Munson):</strong> Σε μεγαλύτερη ένταση το αυτί ακούει αυτόματα περισσότερα μπάσα και πρίμα. Γι’ αυτό το «1 dB πιο δυνατά» σχεδόν πάντα μας ξεγελά ότι ακούγεται καλύτερα. Κάνε συγκρίσεις A/B πάντα στην ίδια ένταση!",
-      fi: "<strong>Voimakkuuden harha (Fletcher-Munson-käyrä):</strong> Kun ääni on voimakkaampi, ihmiskorva kuulee automaattisesti enemmän bassoa ja diskanttia. Siksi ”1 dB voimakkaampi” kuulostaa lähes aina paremmalta – säädä A/B-vertailussa voimakkuudet aina samoiksi!",
-      pt: "<strong>A armadilha do volume (curva de Fletcher-Munson):</strong> em volume mais alto, o ouvido percebe automaticamente mais graves e agudos. Por isso, “1 dB mais alto” quase sempre nos engana e parece melhor. Compare A/B sempre com o mesmo volume!",
-      ja: "<strong>音量の落とし穴（フレッチャー・マンソン曲線）：</strong>音量が大きいと、耳は低音と高音を自然に多く感じます。だから「1 dB大きい」だけで、ほとんどいつも「こちらのほうがいい」と錯覚します。A/Bで比べるときは、必ず音量をそろえましょう！",
-      ko: "<strong>크기의 함정 (등청감 곡선, 플레처–먼슨 / ISO 226):</strong> 소리가 커지면 사람의 귀는 저음과 고음을 저절로 더 크게 느껴요. 그래서 A/B 비교에서 ‘1 dB 더 큰’ 쪽이 거의 언제나 더 좋게 들려요. 비교할 때는 꼭 크기를 맞추세요!",
-      hu: "<strong>A hangosságcsapda (azonos hangosságú görbék, Fletcher–Munson / ISO 226):</strong> nagyobb hangerőnél az emberi fül önkéntelenül erősebben érzékeli a mélyeket és a magasakat. Ezért az A/B tesztben az „1 dB-lel hangosabb” szinte mindig jobbnak tűnik – összehasonlításkor tehát mindig egyenlítsd ki a hangerőt!"
-    }),
     text({
       "de": "<strong>Leise gegenhören:</strong> Drehe den Mix kurz auf Zimmerlautstärke herunter. Bleiben Gesang, Snare und Hauptmelodie klar verständlich, stimmt die Balance.",
       "en": "<strong>Check at Low Volume:</strong> Turn the mix down to quiet conversation level. If vocals, snare and main melody still read clearly, your balance works.",

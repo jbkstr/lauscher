@@ -12,6 +12,7 @@ const dataKeys = {
   CHORDS_ENCYCLOPEDIA: "chordsEncyclopedia",
   CHORDS_REFERENCE_COPY: "chordsReferenceCopy",
   PRODUCTION_REFERENCE_COPY: "productionReferenceCopy",
+  PHYSICS_REFERENCE_COPY: "physicsReferenceCopy",
   MELODY_REFERENCE_COPY: "melodyReferenceCopy",
   COUNTERPOINT_REFERENCE_COPY: "counterpointReferenceCopy",
   INTONATION_REFERENCE_COPY: "intonationReferenceCopy",

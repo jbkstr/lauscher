@@ -72,27 +72,16 @@ registerData("INTONATION_REFERENCE_COPY", {
     hu: "Több, mint „helyes vagy hibás” – a pontos eltalálás művészete"
   }),
   sec1Lead: text({
-    "de": "<strong>Intonation</strong> bedeutet, einen Ton nicht nur ungefähr, sondern im Klangzusammenhang exakt sauber zu treffen – bezogen auf einen Grundton, einen Akkord oder das Ensemble. Feine Abweichungen messen Musiker:innen in <strong>Cent</strong>: 100 Cent sind genau ein Halbton, 1.200 Cent eine Oktave.",
-    "en": "<strong>Intonation</strong> means landing squarely on a pitch in musical context — relative to a root, a chord or an ensemble, not just in isolation. Musicians measure fine pitch offsets in <strong>cents</strong>: 100 cents equal one semitone, and 1,200 cents equal one octave.",
-    "fr": "L’<strong>intonation</strong> consiste à atteindre une hauteur exactement juste dans son contexte musical — par rapport à une tonique, un accord ou un ensemble, et non de façon isolée. Les musiciens mesurent ces micro-écarts en <strong>cents</strong> : 100 cents valent un demi-ton, 1 200 cents une octave.",
-    "es": "La <strong>entonación</strong> consiste en afinar una nota con precisión dentro de su contexto musical — respecto a una tónica, un acorde o un conjunto, no de forma aislada. Estas microdesviaciones se miden en <strong>cents</strong>: 100 cents equivalen a un semitono y 1.200 cents a una octava.",
-    "it": "L’<strong>intonazione</strong> consiste nel centrare con precisione una nota nel contesto musicale — rispetto a una tonica, a un accordo o all’ensemble, non in isolamento. Le micro-variazioni si misurano in <strong>cent</strong>: 100 cent equivalgono a un semitono, 1.200 cent a un’ottava.",
-    "nl": "<strong>Intonatie</strong> betekent dat je een toon in zijn muzikale context precies zuiver raakt – ten opzichte van een grondtoon, een akkoord of het ensemble, en niet alleen op zichzelf. Fijne toonhoogteverschillen meten muzikanten in <strong>cent</strong>: 100 cent is precies één halve toon en 1.200 cent is één octaaf.",
-    "da": "<strong>Intonation</strong> handler om, hvor præcist du rammer tonen i forhold til det, du hører omkring dig. Syng f.eks. den samme tone som en anden i koret. Små forskelle i tonehøjde måles i <strong>cent</strong>. En ligesvævende halvtone er 100 cent, og en oktav er 1.200 cent.",
-    "no": "<strong>Intonasjon</strong> betyr å lande rent på en tone i musikalsk sammenheng – i forhold til en grunntone, en akkord eller et ensemble, ikke bare alene. Musikere måler små tonehøydeavvik i <strong>cent</strong>: 100 cent tilsvarer én halvtone, og 1 200 cent tilsvarer én oktav.",
-    "pl": "<strong>Intonacja</strong> to precyzyjne trafienie w wysokość dźwięku w kontekście muzycznym – względem prymy, akordu lub zespołu, a nie w próżni. Drobne odchylenia mierzy się w <strong>centach</strong>: 100 centów to dokładnie jeden półton, a 1200 centów to oktawa.",
-    "cs": "<strong>Intonace</strong> znamená trefit tón nejen přibližně, ale v souvislosti s ostatním zvukem přesně čistě – vůči základnímu tónu, akordu nebo souboru. Jemné odchylky se v hudbě měří v <strong>centech</strong>: 100 centů je přesně jeden půltón, 1 200 centů je oktáva.",
-    "tr": "<strong>Entonasyon</strong>, bir notayı tek başına değil müzikal bağlam içinde — temel sese, akora veya topluluğa göre — tertemiz tutturmak demektir. İnce perde sapmaları <strong>cent</strong> ile ölçülür: 100 cent bir yarım sese, 1.200 cent bir oktava eşittir.",
-    "uk": "<strong>Інтонація</strong> — це точне потрапляння у висоту звука в музичному контексті: відносно тоніки, акорду чи ансамблю, а не ізольовано. Мікровідхилення музиканти вимірюють у <strong>центах</strong>: 100 центів дорівнюють одному півтону, а 1 200 центів — октаві.",
-    "ur": "<strong>انٹونیشن</strong> کا مطلب ہے کسی سُر کو تنہا نہیں بلکہ موسیقی کے سیاق میں — بنیادی سُر، کورڈ یا گروپ کے ساتھ — بالکل صاف لگانا۔ سُر کے باریک فرق کو <strong>سینٹس</strong> میں ناپا جاتا ہے: <span dir=\"ltr\">100 cents</span> ایک نیم سُر اور <span dir=\"ltr\">1,200 cents</span> ایک آکٹیو کے برابر ہوتے ہیں۔",
-    "ar": "يعني <strong>التنغيم</strong> إصابة النغمة بنقاء داخل السياق الموسيقي — نسبةً إلى نغمة أساس أو تآلف أو فرقة، لا بمعزل عنها. يقيس الموسيقيون الانحرافات الدقيقة بوحدة <strong>السنت</strong>: <span dir=\"ltr\">100 cents</span> تساوي نصف بُعد، و<span dir=\"ltr\">1,200 cents</span> تساوي أوكتافاً كاملاً.",
-    sv: "<strong>Intonation</strong> betyder att träffa en tonhöjd exakt i sitt musikaliska sammanhang: i förhållande till en grundton, ett ackord eller en ensemble och inte bara för sig. Musiker mäter små avvikelser i <strong>cent</strong>: 100 cent är en halvton och 1 200 cent är en oktav.",
-    el: "<strong>Τονική ακρίβεια</strong> σημαίνει να πετυχαίνεις τη νότα ακριβώς μέσα στο μουσικό περιβάλλον: σε σχέση με μια θεμέλιο, μια συγχορδία ή ένα σύνολο, όχι μόνο απομονωμένα. Τις πολύ μικρές αποκλίσεις τις μετράμε σε <strong>σεντς</strong>: 100 σεντς είναι ένα ημιτόνιο και 1.200 σεντς μια οκτάβα.",
-    fi: "<strong>Intonaatio</strong> tarkoittaa osumista säveleen täsmälleen oikein musiikillisessa yhteydessä – suhteessa perussäveleen, sointuun tai yhtyeeseen, ei vain yksinään. Muusikot mittaavat pieniä poikkeamia <strong>sentteinä</strong>: 100 senttiä on yksi puolisävelaskel ja 1 200 senttiä yksi oktaavi.",
-    pt: "<strong>Afinar</strong> é acertar bem a altura no contexto musical: em relação a uma tônica, a um acorde ou ao conjunto, e não só isoladamente. Pequenos desvios são medidos em <strong>cents</strong>: 100 cents são um semitom, e 1.200 cents, uma oitava.",
-    ja: "<strong>イントネーション</strong>とは、音楽の中で音の高さを正確に捉えることです。単独の音としてだけでなく、根音、和音、合奏とのつながりの中で合わせます。細かな高さのずれは<strong>セント</strong>で測ります。100セントが半音1つ、1,200セントが1オクターブです。",
-    ko: "<strong>인토네이션</strong>은 음을 대강 맞추는 것이 아니라, 으뜸음이나 화음, 합주의 울림 속에서 정확히 맞추는 거예요. 작은 차이는 <strong>센트</strong>로 재요. 100센트가 꼭 반음 하나, 1,200센트가 한 옥타브예요.",
-    hu: "Az <strong>intonáció</strong> azt jelenti, hogy egy hangot nemcsak nagyjából, hanem az együtthangzásban pontosan tisztán találunk el – egy alaphanghoz, egy akkordhoz vagy az együtteshez képest. A finom eltéréseket a zenészek <strong>centben</strong> mérik: 100 cent pontosan egy félhang, 1200 cent egy oktáv."
+    "de": "<strong>Intonation</strong> heißt, einen Ton im Zusammenhang genau zu treffen: bezogen auf einen Grundton, einen Akkord oder das Ensemble. Feine Abweichungen misst man in <strong>Cent</strong>. 100 Cent sind ein Halbton, 1.200 Cent eine Oktave. 25 Cent sehen auf der Skala klein aus, sind aber deutlich zu hören:",
+    "en": "<strong>Intonation</strong> means landing squarely on a pitch in context: relative to a root, a chord or the ensemble. Fine offsets are measured in <strong>cents</strong>. 100 cents make one semitone, 1,200 cents one octave. 25 cents look small on the scale but are clearly audible:"
+  }),
+  sec1ScaleLabel: text({
+    "de": "Zielton",
+    "en": "Target note"
+  }),
+  sec1CleanCaption: text({
+    "de": "<strong>Sauber (0 Cent)</strong><br>Der Ton verschmilzt mit dem Bezugston. Nichts reibt, nichts pulsiert.",
+    "en": "<strong>In tune (0 cents)</strong><br>The note blends with the reference. No friction, no pulsing."
   }),
   sec1LeftTitle: text({
     "de": "Zu tief (flat, − Cent)",
@@ -325,27 +314,20 @@ registerData("INTONATION_REFERENCE_COPY", {
     hu: "Miért érzi a fül „hullámzásnak” a hamisságot"
   }),
   sec2Lead: text({
-    "de": "Sind zwei Töne minimal gegeneinander verstimmt, verstärken und schwächen sich ihre Schallwellen abwechselnd – ein rhythmisches Pulsieren entsteht: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird das Wogen langsamer und verschwindet schließlich ganz. Wie schnell, hängt auch von der Tonhöhe ab: Bei a¹ (440 Hz) ergeben 30 Cent etwa 8 Schwebungen pro Sekunde, 10 Cent etwa 2,5 – eine Oktave tiefer nur halb so viele.",
-    "en": "When two pitches are slightly out of tune, their sound waves alternately reinforce and cancel each other, creating a rhythmic pulsing called <strong>beating</strong>. The further apart they are, the faster the flutter. As the note slides into tune, the waves slow down and vanish into a steady glow. How fast also depends on pitch: at A4 (440 Hz), 30 cents give about 8 beats per second and 10 cents about 2.5 — an octave lower, only half as many.",
-    "fr": "Lorsque deux notes sont légèrement désaccordées, leurs ondes se renforcent et s’annulent tour à tour, créant une pulsation rythmique appelée <strong>battement</strong>. Plus l’écart est grand, plus le tremblement est rapide. Quand la note rejoint le point juste, le battement ralentit puis disparaît dans une lumière stable. La vitesse dépend aussi de la hauteur : au La4 (440 Hz), 30 cents donnent environ 8 battements par seconde et 10 cents environ 2,5 — une octave plus bas, deux fois moins.",
-    "es": "Cuando dos notas están ligeramente desafinadas, sus ondas se refuerzan y se cancelan de forma alterna, produciendo un pulso rítmico llamado <strong>batimiento</strong>. Cuanto mayor es el desvío, más rápido es el temblor. Al acercarse al punto exacto, el pulso se frena hasta desaparecer en una calma luminosa. La velocidad depende también de la altura: en La4 (440 Hz), 30 cents dan unos 8 batimientos por segundo y 10 cents unos 2,5; una octava más abajo, la mitad.",
-    "it": "Quando due note sono leggermente scordate, le loro onde sonore si rafforzano e si annullano a vicenda, creando una pulsazione ritmica chiamata <strong>battimento</strong>. Più ampio è lo scarto, più rapido è lo sfarfallio. Quando la nota raggiunge il punto esatto, il battimento rallenta e svanisce in una calma luminosa. La velocità dipende anche dall’altezza: sul La4 (440 Hz) 30 cent danno circa 8 battimenti al secondo e 10 cent circa 2,5; un’ottava sotto, la metà.",
-    "nl": "Wanneer twee tonen heel licht ten opzichte van elkaar ontstemd zijn, versterken en verzwakken hun geluidsgolven elkaar om de beurt – zo ontstaat een ritmisch pulseren dat we <strong>zweving</strong> noemen. Hoe groter het verschil, hoe sneller het trillen. Schuift de toon naar de zuivere plek, dan wordt het golven langzamer en verdwijnt het uiteindelijk helemaal. Hoe snel hangt ook af van de toonhoogte: bij A4 (440 Hz) geven 30 cent ongeveer 8 zwevingen per seconde en 10 cent ongeveer 2,5 – een octaaf lager slechts half zoveel.",
-    "da": "Når to toner med næsten samme frekvens klinger samtidig, bliver lyden skiftevis kraftigere og svagere. Det kaldes <strong>svævning</strong>. Ved 440 og 442 Hz hører du to svævninger i sekundet. Det samme gælder ved 440 og 438 Hz. Hastigheden alene fortæller altså ikke, hvilken tone der er højest. Hæv den ene tone en smule. Bliver svævningerne langsommere, nærmer tonerne sig hinanden.",
-    "no": "Når to toner er litt ute av stemming, forsterker og utligner lydbølgene hverandre vekselvis og skaper en rytmisk pulsering kalt <strong>svevning</strong>. Jo lenger unna de er, desto raskere blaffrer det. Når tonen glir på plass, roer bølgene seg og forsvinner i en jevn glød. Hvor raskt avhenger også av tonehøyden: ved a¹ (440 Hz) gir 30 cent omtrent 8 svevninger i sekundet og 10 cent omtrent 2,5 – én oktav lavere bare halvparten så mange.",
-    "pl": "Gdy dwa dźwięki są minimalnie rozstrojone, ich fale na przemian się wzmacniają i znoszą, tworząc rytmiczne pulsowanie zwane <strong>dudnieniem</strong>. Im większy błąd, tym szybsze migotanie. Gdy dźwięk zbliża się do czystego miejsca, falowanie zwalnia i znika w spokojnym rezonansie. Tempo zależy też od wysokości: przy a¹ (440 Hz) 30 centów daje ok. 8 dudnień na sekundę, a 10 centów ok. 2,5 – oktawę niżej tylko połowę.",
-    "cs": "Když jsou dva tóny vůči sobě nepatrně rozladěné, jejich zvukové vlny se střídavě zesilují a zeslabují – vzniká rytmické pulsování: <strong>rázy</strong>. Čím větší odchylka, tím rychlejší chvění. Když se tón přiblíží k čistému místu, vlnění se zpomaluje, až nakonec úplně zmizí. Rychlost závisí i na výšce tónu: u a¹ (440 Hz) dá 30 centů asi 8 rázů za sekundu, 10 centů asi 2,5 – o oktávu níž jen polovinu.",
-    "tr": "İki ses birbirine göre azıcık akortsuz olduğunda ses dalgaları sırayla birbirini güçlendirir ve zayıflatır; buna <strong>vurum (beating)</strong> denir. Sapma büyüdükçe titreşim hızlanır. Nota temiz noktaya yaklaştıkça dalgalanma yavaşlar ve dingin bir parıltıda kaybolur. Hız perdeye de bağlıdır: La4'te (440 Hz) 30 sent saniyede yaklaşık 8, 10 sent yaklaşık 2,5 vurum verir; bir oktav peste bunun yarısı.",
-    "uk": "Коли два звуки трохи розстроєні один відносно одного, їхні хвилі почергово підсилюються і гасять одна одну — виникає ритмічна пульсація, яку називають <strong>биттям</strong>. Чим більше відхилення, тим швидше мерехтіння. Коли звук стає на чисте місце, хвилі сповільнюються і зникають у спокійному резонансі. Швидкість залежить і від висоти: на A4 (440 Гц) 30 центів дають близько 8 биттів за секунду, 10 центів – близько 2,5, а октавою нижче – удвічі менше.",
-    "ur": "جب دو سُر آپس میں ذرا سے بے سُرے ہوں تو ان کی موجیں باری باری ایک دوسرے کو تیز اور مدہم کرتی ہیں — اس تال دار تھرتھراہٹ کو <strong>بیٹنگ (دھڑکن)</strong> کہتے ہیں۔ فرق جتنا زیادہ ہو، کپکپاہٹ اتنی ہی تیز ہوتی ہے۔ سُر کے عین درست جگہ پہنچتے ہی لہرانا سست ہو کر پُرسکون چمک میں غائب ہو جاتا ہے۔ رفتار سُر کی بلندی پر بھی منحصر ہے: A4 (440 Hz) پر 30 سینٹ تقریباً 8 دھڑکنیں فی سیکنڈ اور 10 سینٹ تقریباً 2.5 دیتے ہیں — ایک آکٹیو نیچے اس کا آدھا۔",
-    "ar": "عندما تنحرف نغمتان قليلاً إحداهما عن الأخرى، تتعزّز موجتاهما وتضعفان بالتناوب، فيظهر نبض إيقاعي يُعرف بـ <strong>النبضات (Beating)</strong>. كلّما زاد الانحراف تسارع الارتجاف؛ وحين تستقرّ النغمة في مكانها الصحيح يبطؤ التموّج حتى يختفي في صفاء هادئ. وتتوقف السرعة أيضاً على الطبقة: عند A4 (440 Hz) يعطي انحراف 30 سنتاً نحو 8 نبضات في الثانية، و10 سنتات نحو 2.5 — وفي الأوكتاف الأدنى نصف ذلك.",
-    sv: "När två toner är lite ostämda mot varandra förstärker och släcker ljudvågorna varandra omväxlande. Då uppstår en rytmisk pulsering som kallas <strong>svävning</strong>. Ju längre ifrån varandra tonerna ligger, desto snabbare vibrerar det. Närmar sig tonen rätt läge blir vågorna långsammare och försvinner i en lugn klang. Hastigheten beror också på tonhöjden: vid a¹ (440 Hz) ger 30 cent ungefär 8 svävningar i sekunden och 10 cent ungefär 2,5. En oktav lägre är det bara hälften så många.",
-    el: "Όταν δύο νότες είναι ελαφρά ξεκούρδιστες μεταξύ τους, τα ηχητικά κύματα πότε ενισχύονται και πότε αλληλοαναιρούνται. Έτσι γεννιέται ένας ρυθμικός παλμός, το <strong>διακρότημα</strong>. Όσο πιο μακριά βρίσκονται, τόσο πιο γρήγορα τρέμει ο ήχος. Όσο πλησιάζει η νότα στο σωστό ύψος, τα κύματα αργούν και χάνονται σε μια ήρεμη λάμψη. Η ταχύτητα εξαρτάται και από το ύψος: στη λα4 (440 Hz), 30 σεντς δίνουν περίπου 8 διακροτήματα το δευτερόλεπτο και 10 σεντς περίπου 2,5. Μία οκτάβα πιο κάτω είναι τα μισά.",
-    fi: "Kun kaksi säveltä on hieman eri vireessä, niiden ääniaallot vuoroin vahvistavat ja vaimentavat toisiaan. Syntyy rytmistä sykintää, jota kutsutaan <strong>huojunnaksi</strong>. Mitä kauempana sävelet ovat toisistaan, sitä nopeampaa se on. Kun sävel liukuu vireeseen, aallot hidastuvat ja katoavat tasaiseen hohteeseen. Nopeus riippuu myös sävelkorkeudesta: yksiviivaisen A:n (440 Hz) kohdalla 30 senttiä tuottaa noin 8 huojahdusta sekunnissa ja 10 senttiä noin 2,5 – oktaavia alempana vain puolet siitä.",
-    pt: "Quando duas notas estão levemente desafinadas entre si, suas ondas sonoras ora se reforçam, ora se cancelam, criando uma pulsação rítmica chamada <strong>batimento</strong>. Quanto maior a distância, mais rápida a ondulação. Conforme a nota entra na afinação, as ondas ficam mais lentas e somem em um brilho estável. A velocidade também depende da altura: em A4 (440 Hz), 30 cents dão cerca de 8 batimentos por segundo e 10 cents, cerca de 2,5. Uma oitava abaixo, só a metade.",
-    ja: "2つの音の高さが少しずれていると、音の波が強め合ったり打ち消し合ったりして、規則的な脈打ちが生まれます。これが<strong>うなり</strong>です。ずれが大きいほど、うなりは速くなります。音が合ってくると、うなりはゆっくりになり、やがて安定した響きに変わります。速さは音の高さによっても違います。A4（440 Hz）では30セントのずれで1秒に約8回、10セントで約2.5回。1オクターブ低いと、その半分になります。",
-    ko: "두 음이 아주 조금 어긋나면 음파가 번갈아 서로 커지게도 하고 작아지게도 해요. 그래서 규칙적으로 울렁이는 <strong>맥놀이</strong>가 생겨요. 차이가 클수록 빠르게 떨려요. 음이 깨끗한 자리에 가까워지면 울렁임이 느려지다가 마침내 사라져요. 얼마나 빠른지는 음높이에도 달려 있어요. A4(440 Hz)에서 30센트는 1초에 약 8번, 10센트는 약 2.5번이에요. 한 옥타브 아래에서는 절반이에요.",
-    hu: "Ha két hang egy egészen kicsit eltér egymástól, a hanghullámaik felváltva erősítik és gyengítik egymást – ritmikus lüktetés keletkezik: ez a <strong>lebegés</strong>. Minél nagyobb a távolság, annál gyorsabb a vibrálás. Ahogy a hang a tiszta helyére kerül, a hullámzás lelassul, végül teljesen eltűnik. A sebesség a hangmagasságtól is függ: az a¹ hangnál (440 Hz) 30 cent másodpercenként kb. 8 lebegést ad, 10 cent kb. 2,5-öt – egy oktávval mélyebben csak feleannyit."
+    "de": "Sind zwei Töne minimal gegeneinander verstimmt, wird ihr Klang abwechselnd lauter und leiser: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird es langsamer und verschwindet. So sieht eine Sekunde beim Kammerton A4 aus:",
+    "en": "When two pitches are slightly out of tune, their sound swells and fades in turn: this is <strong>beating</strong>. The further apart they are, the faster the flutter. As the note slides into tune, it slows down and vanishes. This is one second at concert pitch A4:"
+  }),
+  sec2ScaleLabel: text({
+    "de": "Verstimmung",
+    "en": "Detuning"
+  }),
+  sec2Rate: text({
+    "de": "Bei {hz} Hz sind das etwa {n} Schwebungen pro Sekunde.",
+    "en": "At {hz} Hz this gives about {n} beats per second."
+  }),
+  sec2After: text({
+    "de": "Die Zahl hängt auch von der Tonhöhe ab: Eine Oktave tiefer sind es beim selben Cent-Abstand nur halb so viele.",
+    "en": "The number also depends on pitch: an octave lower, the same offset in cents gives only half as many."
   }),
   sec2Facts: [
     {
@@ -541,75 +523,6 @@ registerData("INTONATION_REFERENCE_COPY", {
       })
     }
   ],
-  sec2BtnFast: text({
-    "de": "▶ Starkes Flirren (+30 ct)",
-    "en": "▶ Fast flutter (+30 ct)",
-    "fr": "▶ Battement rapide (+30 ct)",
-    "es": "▶ Batimiento rápido (+30 ct)",
-    "it": "▶ Battimento rapido (+30 ct)",
-    "nl": "▶ Snelle trilling (+30 ct)",
-    "da": "▶ Hurtig blafren (+30 ct)",
-    "no": "▶ Rask blaffring (+30 ct)",
-    "pl": "▶ Szybkie dudnienie (+30 ct)",
-    "cs": "▶ Silné chvění (+30 ct)",
-    "tr": "▶ Hızlı vurum (+30 ct)",
-    "uk": "▶ Швидке биття (+30 ct)",
-    "ur": "▶ تیز دھڑکن (<span dir=\"ltr\">+30 ct</span>)",
-    "ar": "▶ نبض سريع (<span dir=\"ltr\">+30 ct</span>)",
-    sv: "▶ Snabbt vibrerande (+30 ct)",
-    el: "▶ Γρήγορο τρέμουλο (+30 ct)",
-    fi: "▶ Nopea värinä (+30 ct)",
-    pt: "▶ Ondulação rápida (+30 ct)",
-    ja: "▶ 速いうなり（+30セント）",
-    ko: "▶ 빠른 떨림 (+30 ct)",
-    hu: "▶ Erős vibrálás (+30 ct)"
-  }),
-  sec2BtnSlow: text({
-    "de": "▶ Langsames Wogen (+10 ct)",
-    "en": "▶ Slow wobble (+10 ct)",
-    "fr": "▶ Ondulation lente (+10 ct)",
-    "es": "▶ Vaivén lento (+10 ct)",
-    "it": "▶ Ondeggiamento lento (+10 ct)",
-    "nl": "▶ Langzaam golven (+10 ct)",
-    "da": "▶ Langsom svævning (+10 ct)",
-    "no": "▶ Langsom svevning (+10 ct)",
-    "pl": "▶ Wolne falowanie (+10 ct)",
-    "cs": "▶ Pomalé vlnění (+10 ct)",
-    "tr": "▶ Yavaş dalgalanma (+10 ct)",
-    "uk": "▶ Повільне коливання (+10 ct)",
-    "ur": "▶ سست لہر (<span dir=\"ltr\">+10 ct</span>)",
-    "ar": "▶ تموّج بطيء (<span dir=\"ltr\">+10 ct</span>)",
-    sv: "▶ Långsamt böljande (+10 ct)",
-    el: "▶ Αργός κυματισμός (+10 ct)",
-    fi: "▶ Hidas aaltoilu (+10 ct)",
-    pt: "▶ Ondas lentas (+10 ct)",
-    ja: "▶ ゆっくりしたうなり（+10セント）",
-    ko: "▶ 느린 일렁임 (+10 ct)",
-    hu: "▶ Lassú hullámzás (+10 ct)"
-  }),
-  sec2BtnLocked: text({
-    "de": "▶ Eingerastet (0 ct)",
-    "en": "▶ Locked in (0 ct)",
-    "fr": "▶ Verrouillé (0 ct)",
-    "es": "▶ Encajado (0 ct)",
-    "it": "▶ Agganciato (0 ct)",
-    "nl": "▶ Op zijn plek (0 ct)",
-    "da": "▶ På plads (0 ct)",
-    "no": "▶ På plass (0 ct)",
-    "pl": "▶ Czysto w punkt (0 ct)",
-    "cs": "▶ Zapadlo (0 ct)",
-    "tr": "▶ Yerine oturmuş (0 ct)",
-    "uk": "▶ Чисто на місці (0 ct)",
-    "ur": "▶ بالکل صاف (<span dir=\"ltr\">0 ct</span>)",
-    "ar": "▶ مستقر تماماً (<span dir=\"ltr\">0 ct</span>)",
-    sv: "▶ På plats (0 ct)",
-    el: "▶ Κλειδωμένα (0 ct)",
-    fi: "▶ Lukittunut (0 ct)",
-    pt: "▶ Encaixado (0 ct)",
-    ja: "▶ ぴったり（0セント）",
-    ko: "▶ 딱 맞음 (0 ct)",
-    hu: "▶ A helyén (0 ct)"
-  }),
   sec3Tag: text({
     "de": "3. Reine vs. gleichstufige Stimmung",
     "en": "3. Just vs. Equal Temperament",
@@ -680,27 +593,56 @@ registerData("INTONATION_REFERENCE_COPY", {
     hu: "Az akkordban a „tiszta” mást jelent, mint a zongorán"
   }),
   sec3Lead: text({
-    "de": "Ein Klavier nutzt die <strong>gleichstufige Stimmung</strong> (jeder Halbton genau 100 Cent), damit alle 24 Tonarten gleichermaßen funktionieren. Stimmen, Streicher und Bläser können jeden Ton flexibel anpassen und stimmen Akkorde <strong>rein</strong>, sodass sich die Obertöne ohne Schwebung treffen:",
-    "en": "A piano uses <strong>equal temperament</strong> (every semitone is exactly 100 cents) so all 24 keys work equally well. Voices, strings and wind instruments can adjust every note live and tune chords in <strong>just intonation</strong> so the overtones align without beating:",
-    "fr": "Un piano utilise le <strong>tempérament égal</strong> (chaque demi-ton fait exactement 100 cents) afin que les 24 tonalités fonctionnent pareillement. Voix, cordes et vents peuvent ajuster chaque note en direct et accorder les accords en <strong>intonation juste</strong> pour aligner les harmoniques sans battements :",
-    "es": "El piano usa el <strong>temperamento igual</strong> (cada semitono mide exactamente 100 cents) para que las 24 tonalidades funcionen igual. Voces, cuerdas y vientos ajustan cada nota en directo y afinan acordes en <strong>entonación justa</strong> para que los armónicos coincidan sin batimientos:",
-    "it": "Il pianoforte usa il <strong>temperamento equabile</strong> (ogni semitono misura esattamente 100 cent) così tutte le 24 tonalità funzionano allo stesso modo. Voci, archi e fiati possono modellare ogni nota in tempo reale e accordare gli accordi in <strong>intonazione giusta</strong>, allineando gli armonici senza battimenti:",
-    "nl": "Een piano gebruikt de <strong>gelijkzwevende stemming</strong> (elke halve toon is precies 100 cent), zodat alle 24 toonsoorten even goed werken. Stemmen, strijkers en blazers kunnen elke noot flexibel bijsturen en stemmen akkoorden in <strong>reine stemming</strong>, zodat de boventonen zonder zweving samenvallen:",
-    "da": "I <strong>ligesvævende stemning</strong> er oktaven delt i tolv lige store halvtoner. Sådan stemmer man normalt et klaver. I <strong>ren stemning</strong> danner tonernes frekvenser enkle talforhold. Lyt til den store terts i en durakkord. Hvordan ændrer klangen sig, når tertsen sænkes en smule?",
-    "no": "Et piano bruker <strong>likesvevende stemming</strong> (hver halvtone er nøyaktig 100 cent) så alle 24 tonearter fungerer like godt. Stemmer, strykere og blåsere kan justere hver tone underveis og stemme akkorder i <strong>ren stemming</strong> så overtonene faller sammen uten svevning:",
-    "pl": "Fortepian korzysta ze <strong>stroju równomiernie temperowanego</strong> (każdy półton ma równo 100 centów), dzięki czemu wszystkie 24 tonacje działają jednakowo. Głosy, smyczki i dęte mogą korygować każdy dźwięk na żywo i stroić akordy <strong>czysto</strong>, aby alikwoty spotkały się bez dudnień:",
-    "cs": "Klavír používá <strong>rovnoměrně temperované ladění</strong> (každý půltón přesně 100 centů), aby všech 24 tónin fungovalo stejně dobře. Hlasy, smyčce a dechy mohou každý tón pružně přizpůsobit a akordy ladí <strong>čistě</strong>, takže se vyšší harmonické tóny potkávají bez rázů:",
-    "tr": "Piyano, 24 tonun tamamının eşit çalışması için <strong>eşit tampereman</strong> kullanır (her yarım ses tam 100 cent). İnsan sesi, yaylılar ve nefesliler her notayı anlık ayarlayabilir; akorları doğuşkanların vurumsuz örtüştüğü <strong>doğal (saf) entonasyonla</strong> tınlatır:",
-    "uk": "Фортепіано використовує <strong>рівномірно темперований стрій</strong> (кожний півтон рівно 100 центів), щоб усі 24 тональності звучали однаково. Голоси, струнні й духові можуть гнучко підлаштовувати кожен звук і будують акорди в <strong>чистому строї</strong>, де обертони збігаються без биття:",
-    "ur": "پیانو <strong>مساوی ٹیمپرامینٹ</strong> استعمال کرتا ہے (ہر نیم سُر پورا <span dir=\"ltr\">100 cents</span>) تاکہ تمام 24 سکیلز یکساں چلیں۔ آواز، تار والے اور پھونک والے ساز ہر سُر کو براہِ راست سنوار سکتے ہیں اور کورڈز کو <strong>خالص انٹونیشن</strong> میں بجاتے ہیں تاکہ اوورٹونز بغیر دھڑکن کے مل جائیں:",
-    "ar": "يعتمد البيانو <strong>التعديل المتساوي</strong> (كل نصف بُعد يساوي <span dir=\"ltr\">100 cents</span> تماماً) لتعمل السلالم الـ 24 بالتساوي. أمّا الصوت البشري والوتريات وآلات النفخ فتستطيع تعديل كل نغمة حيّاً وضبط التآلفات بـ <strong>الضبط الخالص</strong> حتى تتطابق التوافقيات بلا نبضات:",
-    sv: "Ett piano är <strong>liksvävande</strong> stämt (varje halvton är exakt 100 cent), så att alla 24 tonarter fungerar lika bra. Röster, stråkar och blåsare kan justera varje ton i stunden och stämma ackord i <strong>ren stämning</strong>, så att övertonerna möts utan svävningar:",
-    el: "Το πιάνο έχει <strong>συγκερασμένο κούρδισμα</strong> (κάθε ημιτόνιο είναι ακριβώς 100 σεντς), ώστε να λειτουργούν εξίσου καλά και οι 24 τονικότητες. Οι φωνές, τα έγχορδα και τα πνευστά μπορούν να διορθώνουν κάθε νότα ζωντανά και να κουρδίζουν τις συγχορδίες σε <strong>φυσικό κούρδισμα</strong>, ώστε οι αρμονικοί να ταιριάζουν χωρίς διακροτήματα:",
-    fi: "Piano on <strong>tasavireinen</strong> (jokainen puolisävelaskel on täsmälleen 100 senttiä), jotta kaikki 24 sävellajia toimivat yhtä hyvin. Laulajat, jousisoittajat ja puhaltajat voivat säätää jokaista säveltä soiton aikana ja virittää soinnut <strong>puhtaiksi</strong>, jolloin yläsävelet osuvat yhteen ilman huojuntaa:",
-    pt: "O piano usa o <strong>temperamento igual</strong> (cada semitom tem exatamente 100 cents), para que as 24 tonalidades funcionem igualmente bem. Vozes, cordas e sopros podem ajustar cada nota ao vivo e afinar acordes em <strong>afinação pura</strong>, de modo que os harmônicos se alinhem sem batimentos:",
-    ja: "ピアノは<strong>平均律</strong>（どの半音もちょうど100セント）なので、24の調すべてが同じように使えます。声、弦楽器、管楽器は、音を1つずつその場で調整できるので、倍音がうなりなく重なるよう、和音を<strong>純正律</strong>に合わせられます。",
-    ko: "피아노는 <strong>평균율</strong>을 써요(반음이 모두 꼭 100센트). 그래야 24개 조가 모두 똑같이 통해요. 목소리, 현악기, 관악기는 음을 자유롭게 조절할 수 있어서 화음을 <strong>순정</strong>으로 맞춰요. 그러면 배음이 맥놀이 없이 만나요:",
-    hu: "A zongora <strong>egyenletes hangolást</strong> használ (minden félhang pontosan 100 cent), hogy mind a 24 hangnem egyformán működjön. Az énekhang, a vonósok és a fúvósok minden hangot rugalmasan igazíthatnak, és az akkordokat <strong>tisztán</strong> intonálják, így a felhangok lebegés nélkül találkoznak:"
+    "de": "Ein Klavier nutzt die <strong>gleichstufige Stimmung</strong>: Jeder Halbton misst genau 100 Cent, damit alle 24 Tonarten gleich gut funktionieren. Stimmen, Streicher und Bläser können jeden Ton anpassen und stimmen Akkorde <strong>rein</strong>. So weit liegen reine Intervalle neben dem Klavier:",
+    "en": "A piano uses <strong>equal temperament</strong>: every semitone is exactly 100 cents, so all 24 keys work equally well. Voices, strings and winds can adjust every note and tune chords in <strong>just intonation</strong>. This is how far pure intervals sit from the piano:"
+  }),
+  sec3IntervalLabel: text({
+    "de": "Intervall",
+    "en": "Interval"
+  }),
+  sec3Piano: text({
+    "de": "Klavier",
+    "en": "Piano"
+  }),
+  sec3Pure: text({
+    "de": "Rein",
+    "en": "Pure"
+  }),
+  sec3OffsetAria: text({
+    "de": "Abweichung reiner Intervalle vom Klavier. {list}",
+    "en": "Offset of pure intervals from the piano. {list}"
+  }),
+  sec3BtnCompare: text({
+    "de": "▶ Erst Klavier, dann rein",
+    "en": "▶ First piano, then pure"
+  }),
+  sec3PartialsTitle: text({
+    "de": "Warum die reine Terz einrastet",
+    "en": "Why the Pure Third Locks In"
+  }),
+  sec3PartialsLead: text({
+    "de": "In jedem Ton klingen Obertöne mit, hier als nummerierte Teiltöne. Ob C und E schweben, entscheidet sich dort, wo der 5. Teilton von C auf den 4. Teilton von E trifft:",
+    "en": "Every note carries overtones, shown here as numbered partials. Whether C and E beat is decided where the 5th partial of C meets the 4th partial of E:"
+  }),
+  sec3TuningLabel: text({
+    "de": "Stimmung der Terz",
+    "en": "Tuning of the third"
+  }),
+  sec3PureAria: text({
+    "de": "Reine Terz: 5. Teilton von C und 4. Teilton von E fallen zusammen",
+    "en": "Pure third: the 5th partial of C and the 4th partial of E coincide"
+  }),
+  sec3EqualAria: text({
+    "de": "Klavierterz: 5. Teilton von C und 4. Teilton von E liegen knapp nebeneinander",
+    "en": "Piano third: the 5th partial of C and the 4th partial of E sit just apart"
+  }),
+  sec3PureCaption: text({
+    "de": "<strong>Rein:</strong> Beide Teiltöne liegen genau auf {c} Hz. Sie verschmelzen, nichts schwebt.",
+    "en": "<strong>Pure:</strong> both partials land exactly on {c} Hz. They fuse and nothing beats."
+  }),
+  sec3EqualCaption: text({
+    "de": "<strong>Klavier:</strong> {c} gegen {e} Hz. Die Lücke von rund {n} Hz hörst du als schnelles Flirren, etwa {n}-mal pro Sekunde.",
+    "en": "<strong>Piano:</strong> {c} against {e} Hz. You hear the gap of about {n} Hz as a fast flutter, roughly {n} times per second."
   }),
   sec3Ratios: [
     {
@@ -923,52 +865,6 @@ registerData("INTONATION_REFERENCE_COPY", {
     ko: "<strong>연습할 때 중요한 점:</strong> 그래서 인토네이션 연습에서는 지속음이나 화음에 <em>순정으로</em> 맞은 것을 ‘정확’으로 봐요. 현악기, 관악기, 합창이 실제로 맞추는 방법과 똑같아요.",
     hu: "<strong>Fontos a gyakorlathoz:</strong> az intonációs gyakorlatban ezért a bordunhoz vagy az akkordhoz <em>tisztán hangolt</em> hang számít „tisztának” – pontosan úgy, ahogy a vonósok, a fúvósok és a kórusok a gyakorlatban intonálnak."
   }),
-  sec3BtnThirdEt: text({
-    "de": "▶ Dur-Terz gleichstufig (+14 ct)",
-    "en": "▶ Equal-tempered major 3rd (+14 ct)",
-    "fr": "▶ Tierce majeure tempérée (+14 ct)",
-    "es": "▶ 3.ª mayor temperada (+14 ct)",
-    "it": "▶ 3.ª maggiore equabile (+14 ct)",
-    "nl": "▶ Grote terts gelijkzwevend (+14 ct)",
-    "da": "▶ Ligesvævende stor terts (+14 ct)",
-    "no": "▶ Likesvevende stor ters (+14 ct)",
-    "pl": "▶ Tercja wielka temperowana (+14 ct)",
-    "cs": "▶ Velká tercie temperovaně (+14 ct)",
-    "tr": "▶ Eşit tampereman büyük 3’lü (+14 ct)",
-    "uk": "▶ Велика терція темперована (+14 ct)",
-    "ur": "▶ مساوی بڑا تیسرا (<span dir=\"ltr\">+14 ct</span>)",
-    "ar": "▶ ثالثة كبيرة بالتعديل المتساوي (<span dir=\"ltr\">+14 ct</span>)",
-    sv: "▶ Durters liksvävande (+14 ct)",
-    el: "▶ Μεγάλη τρίτη συγκερασμένη (+14 ct)",
-    fi: "▶ Suuri terssi tasavireisenä (+14 ct)",
-    pt: "▶ 3ª maior no temperamento igual (+14 ct)",
-    ja: "▶ 平均律の長3度（+14セント）",
-    ko: "▶ 평균율 장3도 (+14 ct)",
-    hu: "▶ Dúr terc, egyenletes (+14 ct)"
-  }),
-  sec3BtnThirdJust: text({
-    "de": "▶ Dur-Terz rein (5 : 4)",
-    "en": "▶ Just major 3rd (5 : 4)",
-    "fr": "▶ Tierce majeure juste (5 : 4)",
-    "es": "▶ 3.ª mayor justa (5 : 4)",
-    "it": "▶ 3.ª maggiore giusta (5 : 4)",
-    "nl": "▶ Grote terts rein (5 : 4)",
-    "da": "▶ Ren stor terts (5 : 4)",
-    "no": "▶ Ren stor ters (5 : 4)",
-    "pl": "▶ Tercja wielka czysta (5 : 4)",
-    "cs": "▶ Velká tercie čistě (5 : 4)",
-    "tr": "▶ Doğal büyük 3’lü (5 : 4)",
-    "uk": "▶ Велика терція чиста (5 : 4)",
-    "ur": "▶ خالص بڑا تیسرا (<span dir=\"ltr\">5 : 4</span>)",
-    "ar": "▶ ثالثة كبيرة خالصة (<span dir=\"ltr\">5 : 4</span>)",
-    sv: "▶ Durters ren (5 : 4)",
-    el: "▶ Μεγάλη τρίτη φυσική (5 : 4)",
-    fi: "▶ Suuri terssi puhtaana (5 : 4)",
-    pt: "▶ 3ª maior pura (5 : 4)",
-    ja: "▶ 純正な長3度（5 : 4）",
-    ko: "▶ 순정 장3도 (5 : 4)",
-    hu: "▶ Dúr terc, tiszta (5:4)"
-  }),
   sec3BtnChordCompare: text({
     "de": "▶ Dur-Akkord: gleichstufig → rein",
     "en": "▶ Major chord: equal → just",
@@ -1084,54 +980,38 @@ registerData("INTONATION_REFERENCE_COPY", {
     ko: "좋은 인토네이션은 고정되어 있지 않아요. 연주자는 늘 <strong>세로</strong>(화음) 듣기와 <strong>가로</strong>(멜로디) 듣기 사이에서 균형을 잡아요:",
     hu: "A jó intonáció nem merev – a zenélők folyton egyensúlyoznak a <strong>függőleges</strong> (akkordbeli) és a <strong>vízszintes</strong> (dallami) hallás között:"
   }),
-  sec4Items: [
-    text({
-      "de": "<strong>Akkord-Terzen (vertikal):</strong> In liegenden Dur-Akkorden die große Terz leicht entspannen (−14 ct), in Moll-Akkorden die kleine Terz sanft anheben (+16 ct), bis das Flirren verschwindet.",
-      "en": "<strong>Chord thirds (vertical):</strong> Relax major thirds slightly (−14 ct) in sustained major chords and lift minor thirds gently (+16 ct) in minor chords until the flutter disappears.",
-      "fr": "<strong>Tierces d’accord (vertical) :</strong> Détendre légèrement la tierce majeure (−14 ct) dans un accord majeur tenu, et relever doucement la tierce mineure (+16 ct) en mineur jusqu’à ce que le battement cesse.",
-      "es": "<strong>Terceras de acorde (vertical):</strong> Relaja un poco la tercera mayor (−14 ct) en acordes mayores sostenidos y eleva suavemente la tercera menor (+16 ct) en menores hasta que el batimiento desaparezca.",
-      "it": "<strong>Terze dell’accordo (verticale):</strong> Rilassa leggermente la terza maggiore (−14 ct) negli accordi maggiori tenuti e sostieni leggermente la terza minore (+16 ct) nei minori finché i battimenti spariscono.",
-      "nl": "<strong>Akkoordtertsen (verticaal):</strong> Ontspan in aangehouden majeurakkoorden de grote terts iets (−14 ct) en til in mineurakkoorden de kleine terts licht op (+16 ct), totdat de trilling verdwijnt.",
-      "da": "<strong>Tertsen i en akkord:</strong> Hold grundtonen, og prøv at stemme tertsen rent. Tag udgangspunkt i den ligesvævende terts. Sænk den store terts ca. 14 cent i dur, og hæv den lille terts ca. 16 cent i mol.",
-      "no": "<strong>Akkordterser (vertikalt):</strong> Slapp av litt på store terser (−14 ct) i liggende durakkorder og løft små terser varsomt (+16 ct) i mollakkorder til svevningen forsvinner.",
-      "pl": "<strong>Tercje akordowe (pionowo):</strong> W trzymanych akordach durowych delikatnie obniż tercję wielką (−14 ct), a w molowych lekko podnieś tercję małą (+16 ct), aż znikną dudnienia.",
-      "cs": "<strong>Tercie v akordu (vertikálně):</strong> V držených durových akordech velkou tercii lehce uvolni (−14 ct), v mollových akordech malou tercii jemně zvedni (+16 ct), až chvění zmizí.",
-      "tr": "<strong>Akor üçlüleri (dikey):</strong> Uzun majör akorlarda büyük üçlüyü hafifçe gevşet (−14 ct), minör akorlarda küçük üçlüyü nazikçe yükselt (+16 ct); dalgalanma kaybolana kadar dinle.",
-      "uk": "<strong>Акордові терції (вертикально):</strong> У витриманих мажорних акордах злегка розслабляй велику терцію (−14 ct), а в мінорних м’яко піднімай малу (+16 ct), доки не зникне биття.",
-      "ur": "<strong>کورڈ کے تیسرے سُر (عمودی):</strong> ٹھہرے ہوئے میجر کورڈ میں بڑے تیسرے کو ہلکا سا نیچا (<span dir=\"ltr\">−14 ct</span>) اور مائنر کورڈ میں چھوٹے تیسرے کو نرمی سے اونچا (<span dir=\"ltr\">+16 ct</span>) رکھیں یہاں تک کہ تھرتھراہٹ ختم ہو جائے۔",
-      "ar": "<strong>ثالثات التآلف (عمودياً):</strong> أرخِ الثالثة الكبيرة قليلاً (<span dir=\"ltr\">−14 ct</span>) في التآلف الكبير الممتد، وارفع الثالثة الصغيرة بلطف (<span dir=\"ltr\">+16 ct</span>) في الصغير حتى تختفي النبضات.",
-      sv: "<strong>Tersen i ackordet (vertikalt):</strong> Sänk stora terser lite (−14 ct) i liggande durackord och höj små terser försiktigt (+16 ct) i mollackord, tills vibrerandet försvinner.",
-      el: "<strong>Τρίτες της συγχορδίας (κάθετα):</strong> Σε κρατημένες μείζονες συγχορδίες χαλάρωσε λίγο τη μεγάλη τρίτη (−14 ct) και σε ελάσσονες ανέβασε απαλά τη μικρή (+16 ct), ώσπου να χαθεί το τρέμουλο.",
-      fi: "<strong>Sointujen terssit (pystysuora):</strong> Laske pitkien duurisointujen suurta terssiä hieman (−14 ct) ja nosta mollisointujen pientä terssiä kevyesti (+16 ct), kunnes värinä katoaa.",
-      pt: "<strong>Terças do acorde (vertical):</strong> em acordes sustentados, relaxe um pouco as terças maiores (−14 ct) e eleve de leve as terças menores (+16 ct), até a ondulação sumir.",
-      ja: "<strong>和音の第3音（縦）：</strong>のばした長三和音では長3度を少し低め（−14セント）に、短三和音では短3度を少し高め（+16セント）にすると、うなりが消えます。",
-      ko: "<strong>화음의 3음 (세로):</strong> 길게 울리는 장화음에서는 장3도 음을 살짝 낮추고(−14 ct), 단화음에서는 단3도 음을 부드럽게 올려요(+16 ct). 떨림이 사라질 때까지요.",
-      hu: "<strong>Akkordtercek (függőlegesen):</strong> kitartott dúr akkordokban kissé lazítsd a nagy tercet (−14 ct), moll akkordokban emeld meg finoman a kis tercet (+16 ct), amíg a vibrálás el nem tűnik."
+  sec4RoleLabel: text({
+    "de": "Rolle des Tons",
+    "en": "Role of the note"
+  }),
+  sec4Roles: {
+    "major": text({
+      "de": "Dur-Terz",
+      "en": "Major third"
     }),
-    text({
-      "de": "<strong>Leittöne (horizontal):</strong> In einer Melodie zieht der Leitton (z. B. H vor C) oft ein Stück nach oben zum Zielton – das erhöht die melodische Spannung.",
-      "en": "<strong>Leading tones (horizontal):</strong> In melodic lines, the leading tone (e.g. B moving to C) often leans slightly upward into its target note for expressive pull.",
-      "fr": "<strong>Sensibles (horizontal) :</strong> Dans une mélodie, la sensible (par ex. Si vers Do) tire souvent un peu vers le haut pour renforcer l’attraction mélodique.",
-      "es": "<strong>Sensibles (horizontal):</strong> En una melodía, la sensible (p. ej. Si hacia Do) suele inclinarse ligeramente hacia arriba para aumentar la atracción hacia la tónica.",
-      "it": "<strong>Sensibili (orizzontale):</strong> In una melodia la sensibile (es. Si verso Do) tende spesso un po’ verso l’alto, aumentando l’attrazione verso la nota d’arrivo.",
-      "nl": "<strong>Leidtonen (horizontaal):</strong> In een melodie neigt de leidtoon (bijv. B naar C) vaak iets omhoog naar zijn doeltoon voor extra melodische spanning.",
-      "da": "<strong>Ledetonen i en melodi:</strong> Syng H og derefter C i c-dur. Mærk, hvordan ledetonen H leder videre op til grundtonen C.",
-      "no": "<strong>Ledetoner (horisontalt):</strong> I melodilinjer lener ledetonen (f.eks. H på vei til C) seg ofte ørlite oppover mot måltonen for uttrykksfullt drag.",
-      "pl": "<strong>Dźwięki prowadzące (poziomo):</strong> W melodii dźwięk prowadzący (np. H przed C) często lekko ciąży w górę ku tonice, wzmacniając napięcie melodyczne.",
-      "cs": "<strong>Citlivé tóny (horizontálně):</strong> V melodii citlivý tón (např. H před C) často táhne o kousek nahoru k cílovému tónu – zvyšuje to melodické napětí.",
-      "tr": "<strong>Yeden sesler (yatay):</strong> Melodi içinde yeden ses (ör. Do’ya giden Si) çoğu zaman hedef sese doğru hafifçe yukarı çekilir — bu melodik çekimi güçlendirir.",
-      "uk": "<strong>Ввідні тони (горизонтально):</strong> У мелодії ввідний тон (наприклад, Сі перед До) часто тяжіє трохи вгору до цільового звука — це підсилює мелодичну напругу.",
-      "ur": "<strong>لیڈنگ ٹونز (افقی):</strong> دھن میں ساتواں سُر (مثلاً <span dir=\"ltr\">C</span> سے پہلے <span dir=\"ltr\">B</span>) اکثر ہلکا سا اوپر کی طرف کھنچتا ہے تاکہ منزل کے سُر کی کشش بڑھے۔",
-      "ar": "<strong>النغمات الحسّاسة (أفقياً):</strong> في اللحن غالباً ما تميل النغمة الحسّاسة (مثل سي نحو دو) قليلاً إلى الأعلى لزيادة التجاذب نحو نغمة القرار.",
-      sv: "<strong>Ledtoner (horisontellt):</strong> I melodilinjer får ledtonen (t.ex. B på väg till C) gärna luta sig lite uppåt mot sin målton för att öka draget.",
-      el: "<strong>Προσαγωγέας (οριζόντια):</strong> Στη μελωδία ο προσαγωγέας (π.χ. σι προς ντο) γέρνει συχνά ελάχιστα προς τα πάνω, προς τη νότα που τον περιμένει, για πιο εκφραστική έλξη.",
-      fi: "<strong>Johtosävelet (vaakasuora):</strong> Melodiassa johtosävel (esim. H ennen C:tä) nojaa usein hieman ylöspäin kohti kohdesäveltään, mikä lisää ilmeikästä vetoa.",
-      pt: "<strong>Sensíveis (horizontal):</strong> em linhas melódicas, a sensível (por exemplo, Si indo para Dó) costuma ficar um pouquinho mais alta, inclinada para a nota de chegada, para aumentar a atração.",
-      ja: "<strong>導音（横）：</strong>旋律の中では、導音（Cへ進むBなど）を目標の音へ少し寄せて高めにとると、表情豊かな引力が生まれます。",
-      ko: "<strong>이끎음 (가로):</strong> 멜로디에서 이끎음(예: C 앞의 B)은 흔히 목표 음 쪽으로 조금 올라가요. 그러면 멜로디의 긴장이 커져요.",
-      hu: "<strong>Vezetőhangok (vízszintesen):</strong> egy dallamban a vezetőhang (pl. H a C előtt) gyakran kissé felfelé húz a célhanghoz – ez növeli a dallami feszültséget."
+    "minor": text({
+      "de": "Moll-Terz",
+      "en": "Minor third"
     }),
-    text({
+    "anchor": text({
+      "de": "Grundton & Quinte",
+      "en": "Root & fifth"
+    }),
+    "leading": text({
+      "de": "Leitton",
+      "en": "Leading tone"
+    })
+  },
+  sec4Captions: {
+    "major": text({
+      "de": "<strong>Große Terz im Dur-Akkord:</strong> Leicht entspannen, 14 Cent tiefer als am Klavier, bis das Flirren verschwindet.",
+      "en": "<strong>Major third in a major chord:</strong> Relax it slightly, 14 cents below the piano, until the flutter disappears."
+    }),
+    "minor": text({
+      "de": "<strong>Kleine Terz im Moll-Akkord:</strong> Sanft anheben, 16 Cent höher als am Klavier, bis der Klang ruhig steht.",
+      "en": "<strong>Minor third in a minor chord:</strong> Lift it gently, 16 cents above the piano, until the sound is still."
+    }),
+    "anchor": text({
       "de": "<strong>Grundton &amp; Quinte als Anker:</strong> Bass und Quinte tragen das Fundament. Stehen sie ruhig, finden Terzen und Sexten fast von selbst ihren Platz.",
       "en": "<strong>Root &amp; fifth as anchors:</strong> Bass and fifth build the harmonic floor. When they sit rock-solid, thirds and sixths slot in almost automatically.",
       "fr": "<strong>Tonique &amp; quinte comme ancres :</strong> Basse et quinte forment le socle. Quand elles sont stables, tierces et sixtes trouvent leur place presque seules.",
@@ -1154,30 +1034,53 @@ registerData("INTONATION_REFERENCE_COPY", {
       ko: "<strong>기준이 되는 근음과 5음:</strong> 베이스와 5음이 바탕을 받쳐요. 이 둘이 고요하면 3도와 6도는 거의 저절로 제자리를 찾아요.",
       hu: "<strong>Alaphang és kvint mint támpont:</strong> a basszus és a kvint tartja az alapot. Ha ezek nyugodtan állnak, a tercek és a szextek szinte maguktól megtalálják a helyüket."
     }),
-    text({
-      "de": "<strong>Lautstärke &amp; Lage:</strong> Beim Lauterwerden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören.",
-      "en": "<strong>Volume &amp; register:</strong> Crescendos and high notes easily push voices and instruments sharp — stay physically relaxed and listen downward toward the bass.",
-      "fr": "<strong>Volume &amp; registre :</strong> Dans les crescendos ou l’aigu, beaucoup de voix et d’instruments montent trop haut — rester détendu et écouter vers la basse.",
-      "es": "<strong>Volumen y registro:</strong> Al crecer en intensidad o subir al agudo es fácil quedarse alto — mantén el cuerpo suelto y escucha hacia el bajo.",
-      "it": "<strong>Volume e registro:</strong> Nei crescendo o nell’acuto voci e strumenti tendono a crescere — resta morbido e ascolta verso il basso.",
-      "nl": "<strong>Volume &amp; register:</strong> Bij crescendo's en in hoge registers gaan stemmen en instrumenten al snel te hoog klinken — blijf ontspannen en luister omlaag naar de bas.",
-      "da": "<strong>Lydstyrke og tonehøjde:</strong> Syng en lang tone mod en bordun. Syng gradvist kraftigere og så svagere igen. Kan du holde tonehøjden stabil?",
-      "no": "<strong>Lydstyrke &amp; leie:</strong> Crescendoer og høye toner dytter lett stemmer og instrumenter for høyt – hold kroppen avspent og lytt nedover mot bassen.",
-      "pl": "<strong>Głośność i rejestr:</strong> W crescendo i wysokich dźwiękach łatwo pójść za wysoko – zachowaj swobodę i słuchaj w dół ku basowi.",
-      "cs": "<strong>Hlasitost a poloha:</strong> Při zesilování nebo ve vysokých polohách se mnoho hlasů a nástrojů posouvá nahoru – vědomě zůstaň v uvolnění a poslouchej směrem dolů.",
-      "tr": "<strong>Gürlük ve bölge:</strong> Ses yükseldikçe veya tizlere çıkıldıkça tizleşme eğilimi artar — rahat kal ve aşağıya, basa doğru dinle.",
-      "uk": "<strong>Гучність і регістр:</strong> На крещендо або у високих нотах голоси й інструменти легко завищують — залишайся вільним і слухай униз, до басу.",
-      "ur": "<strong>آواز کی بلندی اور رجسٹر:</strong> تیز آواز یا اونچے سُروں میں اکثر پِچ اوپر چڑھ جاتی ہے — جسم کو پُرسکون رکھیں اور نیچے بیس کی طرف سنیں۔",
-      "ar": "<strong>الشدّة والطبقة:</strong> عند تصاعد الصوت أو في الطبقات العالية تميل الأصوات والآلات للارتفاع — حافظ على الاسترخاء واستمع نحو الباص.",
-      sv: "<strong>Styrka &amp; läge:</strong> Vid crescendon och höga toner glider röster och instrument lätt för högt. Håll kroppen avslappnad och lyssna nedåt mot basen.",
-      el: "<strong>Ένταση και περιοχή:</strong> Τα crescendo και οι ψηλές νότες σπρώχνουν εύκολα φωνές και όργανα προς τα πάνω. Μείνε χαλαρά και άκου προς τα κάτω, προς το μπάσο.",
-      fi: "<strong>Voimakkuus ja korkeus:</strong> Crescendo ja korkeat sävelet nostavat helposti laulajan tai soittimen ylävireiseksi – pysy rentona ja kuuntele alaspäin bassoa.",
-      pt: "<strong>Volume &amp; registro:</strong> crescendos e notas agudas facilmente puxam vozes e instrumentos para cima. Mantenha o corpo solto e ouça para baixo, na direção do baixo.",
-      ja: "<strong>音量と音域：</strong>クレシェンドや高い音では、声も楽器も高くなりがちです。体の力を抜いて、バスのほうへ耳を向けましょう。",
-      ko: "<strong>크기와 음역:</strong> 소리가 커지거나 높은 음역으로 가면 많은 목소리와 악기가 위로 올라가요. 일부러 힘을 빼고 아래쪽 소리를 들으세요.",
-      hu: "<strong>Hangerő és fekvés:</strong> hangosodáskor vagy magas fekvésben sok hang és hangszer felfelé csúszik – maradj tudatosan laza, és hallgass lefelé."
+    "leading": text({
+      "de": "<strong>Leittöne (horizontal):</strong> In einer Melodie zieht der Leitton (z. B. H vor C) oft ein Stück nach oben zum Zielton – das erhöht die melodische Spannung.",
+      "en": "<strong>Leading tones (horizontal):</strong> In melodic lines, the leading tone (e.g. B moving to C) often leans slightly upward into its target note for expressive pull.",
+      "fr": "<strong>Sensibles (horizontal) :</strong> Dans une mélodie, la sensible (par ex. Si vers Do) tire souvent un peu vers le haut pour renforcer l’attraction mélodique.",
+      "es": "<strong>Sensibles (horizontal):</strong> En una melodía, la sensible (p. ej. Si hacia Do) suele inclinarse ligeramente hacia arriba para aumentar la atracción hacia la tónica.",
+      "it": "<strong>Sensibili (orizzontale):</strong> In una melodia la sensibile (es. Si verso Do) tende spesso un po’ verso l’alto, aumentando l’attrazione verso la nota d’arrivo.",
+      "nl": "<strong>Leidtonen (horizontaal):</strong> In een melodie neigt de leidtoon (bijv. B naar C) vaak iets omhoog naar zijn doeltoon voor extra melodische spanning.",
+      "da": "<strong>Ledetonen i en melodi:</strong> Syng H og derefter C i c-dur. Mærk, hvordan ledetonen H leder videre op til grundtonen C.",
+      "no": "<strong>Ledetoner (horisontalt):</strong> I melodilinjer lener ledetonen (f.eks. H på vei til C) seg ofte ørlite oppover mot måltonen for uttrykksfullt drag.",
+      "pl": "<strong>Dźwięki prowadzące (poziomo):</strong> W melodii dźwięk prowadzący (np. H przed C) często lekko ciąży w górę ku tonice, wzmacniając napięcie melodyczne.",
+      "cs": "<strong>Citlivé tóny (horizontálně):</strong> V melodii citlivý tón (např. H před C) často táhne o kousek nahoru k cílovému tónu – zvyšuje to melodické napětí.",
+      "tr": "<strong>Yeden sesler (yatay):</strong> Melodi içinde yeden ses (ör. Do’ya giden Si) çoğu zaman hedef sese doğru hafifçe yukarı çekilir — bu melodik çekimi güçlendirir.",
+      "uk": "<strong>Ввідні тони (горизонтально):</strong> У мелодії ввідний тон (наприклад, Сі перед До) часто тяжіє трохи вгору до цільового звука — це підсилює мелодичну напругу.",
+      "ur": "<strong>لیڈنگ ٹونز (افقی):</strong> دھن میں ساتواں سُر (مثلاً <span dir=\"ltr\">C</span> سے پہلے <span dir=\"ltr\">B</span>) اکثر ہلکا سا اوپر کی طرف کھنچتا ہے تاکہ منزل کے سُر کی کشش بڑھے۔",
+      "ar": "<strong>النغمات الحسّاسة (أفقياً):</strong> في اللحن غالباً ما تميل النغمة الحسّاسة (مثل سي نحو دو) قليلاً إلى الأعلى لزيادة التجاذب نحو نغمة القرار.",
+      sv: "<strong>Ledtoner (horisontellt):</strong> I melodilinjer får ledtonen (t.ex. B på väg till C) gärna luta sig lite uppåt mot sin målton för att öka draget.",
+      el: "<strong>Προσαγωγέας (οριζόντια):</strong> Στη μελωδία ο προσαγωγέας (π.χ. σι προς ντο) γέρνει συχνά ελάχιστα προς τα πάνω, προς τη νότα που τον περιμένει, για πιο εκφραστική έλξη.",
+      fi: "<strong>Johtosävelet (vaakasuora):</strong> Melodiassa johtosävel (esim. H ennen C:tä) nojaa usein hieman ylöspäin kohti kohdesäveltään, mikä lisää ilmeikästä vetoa.",
+      pt: "<strong>Sensíveis (horizontal):</strong> em linhas melódicas, a sensível (por exemplo, Si indo para Dó) costuma ficar um pouquinho mais alta, inclinada para a nota de chegada, para aumentar a atração.",
+      ja: "<strong>導音（横）：</strong>旋律の中では、導音（Cへ進むBなど）を目標の音へ少し寄せて高めにとると、表情豊かな引力が生まれます。",
+      ko: "<strong>이끎음 (가로):</strong> 멜로디에서 이끎음(예: C 앞의 B)은 흔히 목표 음 쪽으로 조금 올라가요. 그러면 멜로디의 긴장이 커져요.",
+      hu: "<strong>Vezetőhangok (vízszintesen):</strong> egy dallamban a vezetőhang (pl. H a C előtt) gyakran kissé felfelé húz a célhanghoz – ez növeli a dallami feszültséget."
     })
-  ],
+  },
+  sec4After: text({
+    "de": "<strong>Lautstärke &amp; Lage:</strong> Beim Lauterwerden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören.",
+    "en": "<strong>Volume &amp; register:</strong> Crescendos and high notes easily push voices and instruments sharp — stay physically relaxed and listen downward toward the bass.",
+    "fr": "<strong>Volume &amp; registre :</strong> Dans les crescendos ou l’aigu, beaucoup de voix et d’instruments montent trop haut — rester détendu et écouter vers la basse.",
+    "es": "<strong>Volumen y registro:</strong> Al crecer en intensidad o subir al agudo es fácil quedarse alto — mantén el cuerpo suelto y escucha hacia el bajo.",
+    "it": "<strong>Volume e registro:</strong> Nei crescendo o nell’acuto voci e strumenti tendono a crescere — resta morbido e ascolta verso il basso.",
+    "nl": "<strong>Volume &amp; register:</strong> Bij crescendo's en in hoge registers gaan stemmen en instrumenten al snel te hoog klinken — blijf ontspannen en luister omlaag naar de bas.",
+    "da": "<strong>Lydstyrke og tonehøjde:</strong> Syng en lang tone mod en bordun. Syng gradvist kraftigere og så svagere igen. Kan du holde tonehøjden stabil?",
+    "no": "<strong>Lydstyrke &amp; leie:</strong> Crescendoer og høye toner dytter lett stemmer og instrumenter for høyt – hold kroppen avspent og lytt nedover mot bassen.",
+    "pl": "<strong>Głośność i rejestr:</strong> W crescendo i wysokich dźwiękach łatwo pójść za wysoko – zachowaj swobodę i słuchaj w dół ku basowi.",
+    "cs": "<strong>Hlasitost a poloha:</strong> Při zesilování nebo ve vysokých polohách se mnoho hlasů a nástrojů posouvá nahoru – vědomě zůstaň v uvolnění a poslouchej směrem dolů.",
+    "tr": "<strong>Gürlük ve bölge:</strong> Ses yükseldikçe veya tizlere çıkıldıkça tizleşme eğilimi artar — rahat kal ve aşağıya, basa doğru dinle.",
+    "uk": "<strong>Гучність і регістр:</strong> На крещендо або у високих нотах голоси й інструменти легко завищують — залишайся вільним і слухай униз, до басу.",
+    "ur": "<strong>آواز کی بلندی اور رجسٹر:</strong> تیز آواز یا اونچے سُروں میں اکثر پِچ اوپر چڑھ جاتی ہے — جسم کو پُرسکون رکھیں اور نیچے بیس کی طرف سنیں۔",
+    "ar": "<strong>الشدّة والطبقة:</strong> عند تصاعد الصوت أو في الطبقات العالية تميل الأصوات والآلات للارتفاع — حافظ على الاسترخاء واستمع نحو الباص.",
+    sv: "<strong>Styrka &amp; läge:</strong> Vid crescendon och höga toner glider röster och instrument lätt för högt. Håll kroppen avslappnad och lyssna nedåt mot basen.",
+    el: "<strong>Ένταση και περιοχή:</strong> Τα crescendo και οι ψηλές νότες σπρώχνουν εύκολα φωνές και όργανα προς τα πάνω. Μείνε χαλαρά και άκου προς τα κάτω, προς το μπάσο.",
+    fi: "<strong>Voimakkuus ja korkeus:</strong> Crescendo ja korkeat sävelet nostavat helposti laulajan tai soittimen ylävireiseksi – pysy rentona ja kuuntele alaspäin bassoa.",
+    pt: "<strong>Volume &amp; registro:</strong> crescendos e notas agudas facilmente puxam vozes e instrumentos para cima. Mantenha o corpo solto e ouça para baixo, na direção do baixo.",
+    ja: "<strong>音量と音域：</strong>クレシェンドや高い音では、声も楽器も高くなりがちです。体の力を抜いて、バスのほうへ耳を向けましょう。",
+    ko: "<strong>크기와 음역:</strong> 소리가 커지거나 높은 음역으로 가면 많은 목소리와 악기가 위로 올라가요. 일부러 힘을 빼고 아래쪽 소리를 들으세요.",
+    hu: "<strong>Hangerő és fekvés:</strong> hangosodáskor vagy magas fekvésben sok hang és hangszer felfelé csúszik – maradj tudatosan laza, és hallgass lefelé."
+  }),
   sec4BtnChordSharp: text({
     "de": "▶ Dur-Akkord: Terz zu hoch (+18 ct über rein)",
     "en": "▶ Major chord: 3rd too sharp (+18 ct over just)",
@@ -1200,52 +1103,6 @@ registerData("INTONATION_REFERENCE_COPY", {
     ja: "▶ 長三和音：第3音が高すぎる（純正より+18セント）",
     ko: "▶ 장화음: 3음이 너무 높음 (순정보다 +18 ct)",
     hu: "▶ Dúr akkord: túl magas terc (+18 ct a tiszta fölött)"
-  }),
-  sec4BtnChordJust: text({
-    "de": "▶ Dur-Akkord: rein gestimmt",
-    "en": "▶ Major chord: justly tuned",
-    "fr": "▶ Accord majeur : accordage juste",
-    "es": "▶ Acorde mayor: afinación justa",
-    "it": "▶ Accordo maggiore: intonazione giusta",
-    "nl": "▶ Majeurakkoord: rein gestemd",
-    "da": "▶ Durakkord: rent stemt",
-    "no": "▶ Durakkord: rent stemt",
-    "pl": "▶ Akord durowy: strój czysty",
-    "cs": "▶ Durový akord: čistě naladěný",
-    "tr": "▶ Majör akor: doğal akort",
-    "uk": "▶ Мажорний акорд: чистий стрій",
-    "ur": "▶ میجر کورڈ: خالص سُر",
-    "ar": "▶ تآلف كبير: ضبط خالص",
-    sv: "▶ Durackord: rent stämt",
-    el: "▶ Μείζονα συγχορδία: φυσικό κούρδισμα",
-    fi: "▶ Duurisointu: puhtaaksi viritetty",
-    pt: "▶ Acorde maior: afinação pura",
-    ja: "▶ 長三和音：純正",
-    ko: "▶ 장화음: 순정 조율",
-    hu: "▶ Dúr akkord: tisztán hangolva"
-  }),
-  sec4BtnMinorJust: text({
-    "de": "▶ Moll-Akkord: rein gestimmt",
-    "en": "▶ Minor chord: justly tuned",
-    "fr": "▶ Accord mineur : accordage juste",
-    "es": "▶ Acorde menor: afinación justa",
-    "it": "▶ Accordo minore: intonazione giusta",
-    "nl": "▶ Mineurakkoord: rein gestemd",
-    "da": "▶ Molakkord: rent stemt",
-    "no": "▶ Mollakkord: rent stemt",
-    "pl": "▶ Akord molowy: strój czysty",
-    "cs": "▶ Mollový akord: čistě naladěný",
-    "tr": "▶ Minör akor: doğal akort",
-    "uk": "▶ Мінорний акорд: чистий стрій",
-    "ur": "▶ مائنر کورڈ: خالص سُر",
-    "ar": "▶ تآلف صغير: ضبط خالص",
-    sv: "▶ Mollackord: rent stämt",
-    el: "▶ Ελάσσονα συγχορδία: φυσικό κούρδισμα",
-    fi: "▶ Mollisointu: puhtaaksi viritetty",
-    pt: "▶ Acorde menor: afinação pura",
-    ja: "▶ 短三和音：純正",
-    ko: "▶ 단화음: 순정 조율",
-    hu: "▶ Moll akkord: tisztán hangolva"
   }),
   sec5Tag: text({
     "de": "5. Typische Fallen in der Praxis",
@@ -1339,6 +1196,42 @@ registerData("INTONATION_REFERENCE_COPY", {
     ko: "악기마다 고유한 인토네이션의 함정이 있어요. 알고 있으면 귀로 재빨리 고칠 수 있어요:",
     hu: "Minden hangszernek megvannak a maga intonációs csapdái – aki ismeri őket, hallás után villámgyorsan javít:"
   }),
+  sec5GroupLabel: text({
+    "de": "Instrumentengruppe",
+    "en": "Instrument group"
+  }),
+  sec5Groups: [
+    text({
+      "de": "Gesang",
+      "en": "Voice"
+    }),
+    text({
+      "de": "Streicher",
+      "en": "Strings"
+    }),
+    text({
+      "de": "Bläser",
+      "en": "Winds"
+    }),
+    text({
+      "de": "Gitarre",
+      "en": "Guitar"
+    })
+  ],
+  sec5Scale: [
+    text({
+      "de": "zu tief",
+      "en": "too low"
+    }),
+    text({
+      "de": "sauber",
+      "en": "in tune"
+    }),
+    text({
+      "de": "zu hoch",
+      "en": "too high"
+    })
+  ],
   sec5Tips: [
     {
       name: text({

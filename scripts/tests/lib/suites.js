@@ -367,6 +367,10 @@ const SUITES = {
     title: "Grafiken im Wissen – Klaviatur, Stimmenlinien, Auswahl: Bild, Ton und Text stimmen überein",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-chords.js", "js/knowledge-demos.js", "js/music-utils.js", "knowledge.js", "knowledge/chords.js", "knowledge/copy/chords.js"]
   },
+  "knowledge-figures-sound": {
+    title: "Grafiken im Wissen zu Physik, Intonation und Produktion: Zahlen in Bild, Ton und Text stimmen überein",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-sound.js", "js/knowledge-figures-physics.js", "js/knowledge-figures-intonation.js", "js/knowledge-figures-production.js", "js/audio-studio.js", "js/studio-comp.js", "js/intonation.js", "knowledge.js", "knowledge/overtones.js", "knowledge/copy/physics.js", "knowledge/copy/intonation.js", "knowledge/copy/production.js"]
+  },
   "piano-comping": {
     title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
     files: ["js/piano-comping.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]

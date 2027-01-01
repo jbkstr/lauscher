@@ -74,8 +74,25 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures"],
     check: () => typeof CHORD_LEXICON_SYMBOLS !== "undefined"
   },
+  "knowledge-figures-sound": {
+    deps: ["knowledge-figures"],
+    check: () => typeof buildFigureBeatsSVG === "function"
+  },
+  "knowledge-figures-physics": {
+    deps: ["knowledge-figures-sound", "knowledge-demos"],
+    check: () => typeof PHYSICS_SPECTRUM_PROFILES !== "undefined"
+  },
+  "knowledge-figures-intonation": {
+    deps: ["knowledge-figures-sound", "knowledge-demos"],
+    check: () => typeof INTONATION_RATIOS !== "undefined"
+  },
+  "knowledge-figures-production": {
+    deps: ["knowledge-figures-sound", "knowledge-demos"],
+    check: () => typeof PRODUCTION_FILTERS !== "undefined"
+  },
   "knowledge-ui": {
-    deps: ["knowledge-demos", "knowledge-figures-chords"],
+    deps: ["knowledge-demos", "knowledge-figures-chords", "knowledge-figures-physics", "knowledge-figures-intonation",
+      "knowledge-figures-production"],
     check: () => typeof renderKnowledgeHub === "function"
   },
   "custom-theme-editor": {

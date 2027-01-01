@@ -347,3 +347,104 @@
   .is-degrees > .k-figure-option { padding-inline: 0; }
   .is-degrees > .k-figure-option small { font-size: 0.62rem; }
 }
+
+/* ---------- SVG: Klang (js/knowledge-figures-sound.js) ----------
+   Kurven Salbei, Vergleich und Abgesenktes Pfirsich. Flächen hell, Linien in der kräftigen Farbe. */
+.kf-curve {
+  fill: none;
+  stroke: var(--sage-strong);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kf-curve.is-third { stroke: var(--peach-strong); }
+.kf-curve.is-echo { opacity: 0.45; }
+.kf-curve.is-dashed { stroke-dasharray: 7 4; }
+
+.kf-band { fill: var(--sage); }
+.kf-band.is-third { fill: var(--peach); }
+
+.kf-grid {
+  fill: none;
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.kf-grid.is-zero { stroke-dasharray: none; }
+
+.kf-pointer {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 2;
+}
+
+.kf-dot { fill: var(--raccoon-mid); }
+
+.kf-line-text.is-strong { fill: var(--raccoon-dark); }
+.kf-line-text.is-root { fill: var(--sage-strong); }
+.kf-line-text.is-third { fill: var(--peach-strong); }
+.kf-svg .is-small { font-size: 11.5px; }
+
+.kf-bar.is-fundamental,
+.kf-node { fill: var(--sage-strong); }
+.kf-bar.is-overtone { fill: var(--peach-strong); }
+.kf-bar.is-zero { fill: var(--raccoon-muted); }
+.kf-node.is-end { fill: var(--raccoon-dark); }
+
+.kf-bar.is-removed {
+  fill: none;
+  stroke: var(--peach-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+}
+
+.kf-zone.is-active,
+.kf-zone.is-tendency { fill: var(--peach); }
+.kf-zone.is-idle,
+.kf-zone.is-row,
+.kf-zone.is-stage { fill: var(--surface-warm); }
+
+.kf-range {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-mid);
+  stroke-width: 1.2;
+}
+
+.kf-range-text {
+  fill: var(--raccoon-dark);
+  font-size: 11px;
+}
+
+.kf-head {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.5;
+}
+
+.kf-lens {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-muted);
+  stroke-width: 1.5;
+}
+
+.kf-spike {
+  fill: none;
+  stroke: var(--sage-strong);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.kf-spike.is-direct { stroke-width: 7; }
+.kf-spike.is-third { stroke: var(--peach-strong); }
+
+.kf-spike.is-tail {
+  stroke: var(--peach-strong);
+  stroke-width: 2.5;
+}
+
+.kf-spike.is-both {
+  stroke: var(--raccoon-dark);
+  stroke-width: 7;
+}

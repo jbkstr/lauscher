@@ -2234,8 +2234,8 @@ runTest("Schema 4 → 5: Frühere Maskottchen-Accessoires werden bereinigt", () 
 suite("knowledge");
 runTest("Wissensmodul Intonation: Renderer, direkter Übungs-Link & Entdecker-Modus", () => {
   const html = sb.renderIntonationReferenceHTML();
-  assert.ok(html.includes('data-play-intonation-demo="flat-25"'), "Intonations-Kapitel braucht Hörbeispiele");
-  assert.ok(html.includes('data-play-intonation-demo="chord-compare"'), "Intonations-Kapitel braucht Akkord-Vergleich");
+  assert.ok(html.includes('data-k-figure="inton-cents"'), "Intonations-Kapitel braucht Hörbeispiele");
+  assert.ok(html.includes('data-kf-play="chord"'), "Intonations-Kapitel braucht Akkord-Vergleich");
   assert.ok(html.includes('data-open-article-link="art-temperament"'), "Intonations-Kapitel verlinkt auf den Stimmungs-Artikel");
 
   const refTarget = getLex("KNOWLEDGE_REF_TRAIN_CATEGORY").intonation;

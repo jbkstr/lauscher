@@ -114,13 +114,6 @@ module.exports = (t) => {
       assert.equal(article.title, format(raw.title));
       assert.equal(article.render(), format(raw.render()));
       assert.equal(ctx.renderVocalsReferenceHTML(), format(packs[lang].renderers.vocals()));
-      // Die Hörbeispiele brauchen auch nach der Übersetzung ihre HTML-Attribute.
-      const physics = ctx.renderPhysicsReferenceHTML();
-      for (const preset of ["piano", "guitar", "strings"]) {
-        const button = physics.match(new RegExp('<button [^>]*data-spec-preset="' + preset + '"[^>]*>'))?.[0];
-        assert.ok(button?.includes('class="k-filter-pill"'), lang + ": " + preset);
-        assert.ok(button.includes('data-play-inst') && button.includes('data-notes="C4"'), lang + ": " + preset);
-      }
       if (lang === "fr") {
         ctx.registerKnowledgeBundle("fr", { data: { probe: "« Bonjour ! »" } });
         assert.equal(ctx.pickLocalizedKnowledgeData("probe"), "«\u202fBonjour\u202f!\u202f»");

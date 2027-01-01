@@ -798,11 +798,6 @@
   border-radius: 999px;
 }
 
-.overtone-btn.is-blue {
-  background-color: var(--lilac-soft);
-  border-color: var(--lilac);
-}
-
 @media (max-width: 440px) {
   .physics-fact-grid,
   .k-compare-grid {

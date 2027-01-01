@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
+- The theory pages “Physics & Sound”, “Intonation” and “Production & Mixing” also show more and say less. See how air moves for low, high, soft and loud tones, step through the partials of a vibrating string, watch beats slow down as a note gets in tune, find out why a pure third locks in, and compare filter curves, panorama, reverb, ratio and attack before you hear them.
 
 ## 0.72.0-beta (Build 91) – 2027-01-01
 

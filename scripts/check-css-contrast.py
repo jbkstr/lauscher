@@ -202,7 +202,7 @@ OPACITY_EXEMPT = {
     # Kurzer Zustand
     ".metro-tap-circle.is-beat-muted": "Aufblitzen unter 0,3 s je Schlag",
     # Grafik und Zierde ohne Schrift
-    ".freq-spec-fill": "Balken im Frequenzspektrum",
+    ".kf-curve.is-echo": "Gegenschwingung der Saite, Kurve ohne Schrift",
     ".inst-range-mid-tick": "Teilstrich",
     ".cat-chevron": "Zierpfeil ›",
     ".notation-staff-line": "Notenlinie",

@@ -258,11 +258,86 @@ function renderMusicalGenresArticle(copy) {
     </div>`;
 }
 
-/**
- * Erklärtexte und Teilton-Daten für das vertiefte Modul „Physik & Klang“
- */
+/** Kopf einer Wissenskarte: Abschnitt, Stichwort und Titel. */
+function renderSoundCardHeadHTML(tone, tag, chip, title, chipAttr = "") {
+  return `
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-${tone}">${tag}</span>
+        <span class="k-ratio-chip"${chipAttr}>${chip}</span>
+      </div>
+      <h4>${title}</h4>`;
+}
+
+// =========================================================================
+// WISSENSMODUL: PHYSIK & KLANG
+// =========================================================================
+const PHYSICS_WAVE_LAB_RATIOS = Object.freeze([["2,1", 12], ["3,2", 7], ["4,3", 5], ["5,4", 4], ["6,5", 3], ["5,3", 9], ["45,32", 6], ["16,15", 1]]);
+
 function renderPhysicsReferenceHTML() {
-  return resolveLocalizedKnowledgeRender("physics");
+  const copy = pickLocalizedKnowledgeData("physicsReferenceCopy");
+  return `
+    <!-- 1. Schall und Sinuskurve -->
+    <article class="knowledge-card">
+      ${renderSoundCardHeadHTML("sage", copy.sec1Tag, copy.sec1Chip, copy.sec1Title)}
+      <p>${copy.sec1Lead}</p>
+      ${renderKnowledgeFigureHTML("phys-wave")}
+      <p>${copy.sec1After}</p>
+    </article>
+
+    <!-- 2. Klangfarbe und Frequenzspektrum -->
+    <article class="knowledge-card">
+      ${renderSoundCardHeadHTML("peach", copy.sec2Tag, copy.sec2Chip, copy.sec2Title)}
+      <p>${copy.sec2Lead}</p>
+      ${renderKnowledgeFigureHTML("phys-spectrum")}
+      <h5>${copy.sec2BandsTitle}</h5>
+      <p>${copy.sec2BandsLead}</p>
+      ${renderKnowledgeFigureHTML("phys-bands")}
+    </article>
+
+    <!-- 3. Interaktives 3-Spur-Wellenlabor -->
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec3Tag}</span>
+        <button type="button" id="toggleWavePauseBtn" class="k-ratio-btn">${copy.sec3Pause}</button>
+      </div>
+      <h4>${copy.sec3Title}</h4>
+      <p>${copy.sec3Lead}</p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${getLocalizedPhysicsWaveExplanation("2,1")}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        ${PHYSICS_WAVE_LAB_RATIOS.map(([ratio, semi], i) =>
+          `<button type="button" class="k-filter-pill${i ? "" : " active"}" aria-pressed="${!i}" data-wave-ratio="${ratio}" data-wave-semi="${semi}">${copy.ratioNames[i]}</button>`).join("")}
+      </div>
+    </div>
+
+    <!-- 4. Stehende Wellen & Obertonreihe (1-12) -->
+    <article class="knowledge-card">
+      ${renderSoundCardHeadHTML("peach", copy.sec4Tag, copy.sec4Chip, copy.sec4Title)}
+      <p>${copy.sec4Lead}</p>
+      ${renderKnowledgeFigureHTML("phys-overtones")}
+      <p>${copy.sec4Major}</p>
+    </article>
+
+    <!-- 5. Schwebung (Beats) -->
+    <article class="knowledge-card">
+      ${renderSoundCardHeadHTML("lilac", copy.sec5Tag, copy.sec5Chip, copy.sec5Title)}
+      <p>${copy.sec5Lead}</p>
+      ${renderKnowledgeFigureHTML("phys-beats")}
+    </article>
+
+    <!-- 6. Reine und gleichstufige Stimmung -->
+    <article class="knowledge-card">
+      ${renderSoundCardHeadHTML("peach", copy.sec6Tag, copy.sec6Chip, copy.sec6Title)}
+      <p>${copy.sec6Lead}</p>
+      ${renderKnowledgeFigureHTML("phys-fifths")}
+      <p>${copy.sec6After}</p>
+      ${renderKnowledgeFigureHTML("phys-third")}
+    </article>
+  `;
 }
 
 function renderRhythmReferenceHTML() {
@@ -1370,122 +1445,49 @@ function renderProductionReferenceHTML() {
   return `
     <!-- 1. Frequenz-Landkarte -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
-        <span class="k-ratio-chip" dir="ltr">${copy.sec1Chip}</span>
-      </div>
-      <h4>${copy.sec1Title}</h4>
+      ${renderSoundCardHeadHTML("peach", copy.sec1Tag, copy.sec1Chip, copy.sec1Title, ' dir="ltr"')}
       <p>${copy.sec1Lead}</p>
-      <div class="prod-band-grid">
-        ${copy.bands.map(b => `
-          <div class="prod-band-card">
-            <div class="prod-band-head">
-              <span class="prod-band-hz">${b.title}</span>
-              <span class="prod-band-range" dir="ltr">${b.range}</span>
-            </div>
-            <p class="prod-band-desc">${b.desc}</p>
-            <div class="prod-band-actions">
-              <button type="button" class="btn-tool" data-play-eq-noise="${b.hz}">${copy.btnEqAb}</button>
-              <button type="button" class="btn-tool" data-play-prod-tone="${b.hz}">${copy.btnTone}</button>
-            </div>
-          </div>
-        `).join("")}
-      </div>
+      ${renderKnowledgeFigureHTML("prod-map")}
     </article>
 
     <!-- 2. Equalizer (EQ) verstehen -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
-        <span class="k-ratio-chip">${copy.sec2Chip}</span>
-      </div>
-      <h4>${copy.sec2Title}</h4>
+      ${renderSoundCardHeadHTML("sage", copy.sec2Tag, copy.sec2Chip, copy.sec2Title)}
       <p>${copy.sec2Lead}</p>
-      <ul class="k-physics-list">
-        ${copy.sec2Items.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-prod-filter="lowcut">${copy.sec2BtnLowcut}</button>
-        <button type="button" class="btn-tool" data-play-prod-filter="highcut">${copy.sec2BtnHighcut}</button>
-        <button type="button" class="btn-tool" data-play-prod-filter="wide-q">${copy.sec2BtnWideQ}</button>
-        <button type="button" class="btn-tool" data-play-prod-filter="narrow-q">${copy.sec2BtnNarrowQ}</button>
-        <button type="button" class="btn-tool" data-play-prod-filter="cut-mid">${copy.sec2BtnCutMid}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("prod-eq")}
     </article>
 
     <!-- 3. Stereobild & Panorama -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
-        <span class="k-ratio-chip">${copy.sec3Chip}</span>
-      </div>
-      <h4>${copy.sec3Title}</h4>
+      ${renderSoundCardHeadHTML("lilac", copy.sec3Tag, copy.sec3Chip, copy.sec3Title)}
       <p>${copy.sec3Lead}</p>
-      <div class="k-compare-grid">
-        <div class="k-compare-box is-sage">
-          <h5>${copy.sec3LeftTitle}</h5>
-          <p>${copy.sec3LeftText}</p>
-        </div>
-        <div class="k-compare-box is-peach">
-          <h5>${copy.sec3RightTitle}</h5>
-          <p>${copy.sec3RightText}</p>
-        </div>
-      </div>
-      <div class="k-meta-box" style="margin-top:0.5rem;">
-        <div>${copy.sec3Note}</div>
-      </div>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-prod-demo="mono-mix">${copy.sec3BtnMono}</button>
-        <button type="button" class="btn-tool" data-play-prod-demo="stereo-mix">${copy.sec3BtnStereo}</button>
-        <button type="button" class="btn-tool" data-play-prod-demo="pan-sweep">${copy.sec3BtnPanSweep}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("prod-pan")}
+      <p>${copy.sec3Note}</p>
     </article>
 
     <!-- 4. Tiefenstaffelung -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
-        <span class="k-ratio-chip">${copy.sec4Chip}</span>
-      </div>
-      <h4>${copy.sec4Title}</h4>
+      ${renderSoundCardHeadHTML("peach", copy.sec4Tag, copy.sec4Chip, copy.sec4Title)}
       <p>${copy.sec4Lead}</p>
-      <ul class="article-steps-list">
-        ${copy.sec4Steps.map(step => `<li>${step}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-prod-demo="depth-dry">${copy.sec4BtnDry}</button>
-        <button type="button" class="btn-tool" data-play-prod-demo="depth-wet">${copy.sec4BtnWet}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("prod-depth")}
     </article>
 
     <!-- 5. Dynamik, Kompressor & Headroom -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
-        <span class="k-ratio-chip" dir="ltr">${copy.sec5Chip}</span>
-      </div>
-      <h4>${copy.sec5Title}</h4>
+      ${renderSoundCardHeadHTML("sage", copy.sec5Tag, copy.sec5Chip, copy.sec5Title, ' dir="ltr"')}
       <p>${copy.sec5Lead}</p>
-      <div class="physics-fact-grid">
-        ${copy.sec5Facts.map(f => `
-          <div class="physics-fact-item">
-            <strong>${f.title}</strong>
-            ${f.text}
-          </div>
-        `).join("")}
-      </div>
-      <div class="k-meta-box" style="margin-top:0.55rem;">
-        <div>${copy.sec5Headroom}</div>
-      </div>
+      <p>${copy.sec5RatioLead}</p>
+      ${renderKnowledgeFigureHTML("prod-ratio")}
+      <p>${copy.sec5AttackLead}</p>
+      ${renderKnowledgeFigureHTML("prod-attack")}
+      <p>${copy.sec5Headroom}</p>
     </article>
 
     <!-- 6. Abhör-Praxis, Gehörschutz & Querverweise -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">${copy.sec6Tag}</span>
-        <span class="k-ratio-chip">${copy.sec6Chip}</span>
-      </div>
-      <h4>${copy.sec6Title}</h4>
+      ${renderSoundCardHeadHTML("lilac", copy.sec6Tag, copy.sec6Chip, copy.sec6Title)}
+      <p>${copy.sec6Lead}</p>
+      ${renderKnowledgeFigureHTML("prod-loudness")}
       <ul class="article-steps-list">
         ${copy.sec6Steps.map(step => `<li>${step}</li>`).join("")}
       </ul>
@@ -1952,115 +1954,43 @@ function renderIntonationReferenceHTML() {
   return `
     <!-- 1. Was ist Intonation? -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
-        <span class="k-ratio-chip">${copy.sec1Chip}</span>
-      </div>
-      <h4>${copy.sec1Title}</h4>
+      ${renderSoundCardHeadHTML("peach", copy.sec1Tag, copy.sec1Chip, copy.sec1Title)}
       <p>${copy.sec1Lead}</p>
-      <div class="k-compare-grid">
-        <div class="k-compare-box is-sage">
-          <h5>${copy.sec1LeftTitle}</h5>
-          <p>${copy.sec1LeftText}</p>
-        </div>
-        <div class="k-compare-box is-peach">
-          <h5>${copy.sec1RightTitle}</h5>
-          <p>${copy.sec1RightText}</p>
-        </div>
-      </div>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-intonation-demo="flat-25">${copy.sec1BtnFlat}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="clean-unison">${copy.sec1BtnClean}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="sharp-25">${copy.sec1BtnSharp}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("inton-cents")}
     </article>
 
     <!-- 2. Schwebungen hören -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
-        <span class="k-ratio-chip">${copy.sec2Chip}</span>
-      </div>
-      <h4>${copy.sec2Title}</h4>
+      ${renderSoundCardHeadHTML("sage", copy.sec2Tag, copy.sec2Chip, copy.sec2Title)}
       <p>${copy.sec2Lead}</p>
-      <div class="physics-fact-grid">
-        ${copy.sec2Facts.map(f => `
-          <div class="physics-fact-item">
-            <strong>${f.name}</strong>
-            ${f.desc}
-          </div>
-        `).join("")}
-      </div>
-      <div class="k-btn-row" style="margin-top:0.55rem;">
-        <button type="button" class="btn-tool" data-play-intonation-demo="beat-30">${copy.sec2BtnFast}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="beat-10">${copy.sec2BtnSlow}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="beat-0">${copy.sec2BtnLocked}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("inton-beats")}
+      <p>${copy.sec2After}</p>
     </article>
 
     <!-- 3. Reine vs. gleichstufige Stimmung -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
-        <span class="k-ratio-chip">${copy.sec3Chip}</span>
-      </div>
-      <h4>${copy.sec3Title}</h4>
+      ${renderSoundCardHeadHTML("lilac", copy.sec3Tag, copy.sec3Chip, copy.sec3Title)}
       <p>${copy.sec3Lead}</p>
-      <div class="prod-band-grid">
-        ${copy.sec3Ratios.map(r => `
-          <div class="prod-band-card">
-            <div class="prod-band-head">
-              <span class="prod-band-hz">${r.name}</span>
-              <span class="prod-band-range" dir="ltr">${r.offset}</span>
-            </div>
-            <p class="prod-band-desc">${r.desc}</p>
-          </div>
-        `).join("")}
-      </div>
-      <div class="k-meta-box" style="margin-top:0.55rem;">
-        <div>${copy.sec3Note}</div>
-      </div>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-intonation-demo="m3-et">${copy.sec3BtnThirdEt}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="m3-just">${copy.sec3BtnThirdJust}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="chord-compare">${copy.sec3BtnChordCompare}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("inton-pure")}
+      <h5>${copy.sec3PartialsTitle}</h5>
+      <p>${copy.sec3PartialsLead}</p>
+      ${renderKnowledgeFigureHTML("inton-partials")}
+      <p>${copy.sec3Note}</p>
     </article>
 
     <!-- 4. Intonation im Zusammenklang -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
-        <span class="k-ratio-chip">${copy.sec4Chip}</span>
-      </div>
-      <h4>${copy.sec4Title}</h4>
+      ${renderSoundCardHeadHTML("peach", copy.sec4Tag, copy.sec4Chip, copy.sec4Title)}
       <p>${copy.sec4Lead}</p>
-      <ul class="k-physics-list">
-        ${copy.sec4Items.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-intonation-demo="chord-sharp">${copy.sec4BtnChordSharp}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="chord-just">${copy.sec4BtnChordJust}</button>
-        <button type="button" class="btn-tool" data-play-intonation-demo="minor-chord-just">${copy.sec4BtnMinorJust}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("inton-role")}
+      <p>${copy.sec4After}</p>
     </article>
 
     <!-- 5. Typische Fallen in der Praxis -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
-        <span class="k-ratio-chip">${copy.sec5Chip}</span>
-      </div>
-      <h4>${copy.sec5Title}</h4>
+      ${renderSoundCardHeadHTML("sage", copy.sec5Tag, copy.sec5Chip, copy.sec5Title)}
       <p>${copy.sec5Lead}</p>
-      <div class="physics-fact-grid">
-        ${copy.sec5Tips.map(t => `
-          <div class="physics-fact-item">
-            <strong>${t.name}</strong>
-            ${t.desc}
-          </div>
-        `).join("")}
-      </div>
+      ${renderKnowledgeFigureHTML("inton-traps")}
     </article>
 
     <!-- 6. Übe-Kompass für feine Ohren -->
