@@ -7396,27 +7396,6 @@ registerColocatedPhrases({
     ko: "무작위 마디",
     hu: "Véletlen ütem"
   },
-  "{f} in C-Dur anhören": {
-    fr: "Écouter {f} en Do majeur",
-    es: "Escuchar {f} en Do mayor",
-    it: "Ascolta {f} in Do maggiore",
-    pl: "Posłuchaj {f} w C-dur",
-    cs: "Poslechnout {f} v C dur",
-    uk: "Послухати {f} у До мажорі",
-    ur: "C میجر میں {f} سنیں",
-    tr: "Do Majörde {f} dinle",
-    ar: "استماع إلى {f} في C كبير",
-    nl: "Beluister {f} in C-majeur",
-    sv: "Lyssna på {f} i C-dur",
-    da: "Hør {f} i c-dur",
-    no: "Hør {f} i C-dur",
-    el: "Άκου {f} σε Ντο μείζονα",
-    fi: "Kuuntele {f} C-duurissa",
-    pt: "Ouvir {f} em Dó maior",
-    ja: "ハ長調で{f}を聴く",
-    ko: "다장조에서 {f} 듣기",
-    hu: "{f} meghallgatása C-dúrban"
-  },
   "Äolisch, Dorisch, Phrygisch &amp; Lokrisch": {
     fr: "Éolien, Dorien, Phrygien &amp; Locrien",
     es: "Eólico, dórico, frigio &amp; locrio",

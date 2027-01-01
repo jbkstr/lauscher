@@ -58,7 +58,7 @@ module.exports = t => {
   t.test("Lexikon: Wechsel der Gruppe wählt deren erste Folge, alle Folgen sind erreichbar", { tier: "fast" }, ctx => {
     useLang(ctx, "en", "intl");
     const figure = getLex("KNOWLEDGE_FIGURES")["cadence-lexicon"];
-    const seen = list(getLex("CADENCE_FIGURE_GROUPS")).flatMap(group => {
+    const seen = list(list(figure.controls(figure.initial()))[0].options).map(option => option.value).flatMap(group => {
       const figState = { ...figure.initial(), group };
       figure.select(figState, "group");
       const ids = list(list(figure.controls(figState))[1].options).map(option => option.value);

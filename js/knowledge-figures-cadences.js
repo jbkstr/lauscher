@@ -121,8 +121,6 @@ registerKnowledgeFigure("cadence-endings", {
 
 // ---------- 2. Lexikon: jede Folge mit ihren Stimmen ----------
 
-const CADENCE_FIGURE_GROUPS = Object.freeze(["classic", "pop", "epic", "jazz"]);
-
 /** Legende zur kräftigen Linie, z. B. „Kräftige Linie: Bass C – G – A – F“ */
 function describeCadenceFocus(id) {
   const { focus } = CADENCE_FIGURE_VOICES[id];

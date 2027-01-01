@@ -331,10 +331,9 @@
 .kf-voice.is-step { stroke: var(--raccoon-muted); }
 .kf-voice.is-leap { stroke-width: 5; }
 
-.kf-band { opacity: 0.55; }
-.kf-band.is-root { fill: var(--sage); }
-.kf-band.is-third { fill: var(--peach); }
-.kf-band.is-fifth { fill: var(--lilac); }
+.kf-band.is-root { fill: var(--sage); fill: color-mix(in srgb, var(--sage) 55%, var(--surface-warm)); }
+.kf-band.is-third { fill: var(--peach); fill: color-mix(in srgb, var(--peach) 55%, var(--surface-warm)); }
+.kf-band.is-fifth { fill: var(--lilac); fill: color-mix(in srgb, var(--lilac) 55%, var(--surface-warm)); }
 
 .kf-bar {
   stroke: var(--raccoon-muted);

@@ -326,8 +326,8 @@ registerData("MELODY_REFERENCE_COPY", {
     hu: "A zene írásjelei: miért ugyanolyan fontos a szünet, mint a hang"
   }),
   sec3Lead: text({
-    "de": "Ohne Pausen klingt eine Melodie wie ein Text ohne Punkt und Komma. Meist bilden 2 oder 4 Takte eine <strong>Phrase</strong>. Zwei Phrasen verhalten sich oft wie <strong>Frage (Vordersatz)</strong> und <strong>Antwort (Nachsatz)</strong>.",
-    "en": "Without rests, a melody sounds like a text with no periods or commas. Usually 2 or 4 bars form a <strong>phrase</strong>. Two phrases often behave like a <strong>question (antecedent)</strong> and an <strong>answer (consequent)</strong>."
+    "de": "Ohne Pausen klingt eine Melodie wie ein Text ohne Punkt und Komma. Meist bilden 2 oder 4 Takte eine <strong>Phrase</strong>. Zwei Phrasen verhalten sich oft wie <strong>Frage (Vordersatz)</strong> und <strong>Antwort (Nachsatz)</strong>.",
+    "en": "Without rests, a melody sounds like a text with no periods or commas. Usually 2 or 4 bars form a <strong>phrase</strong>. Two phrases often behave like a <strong>question (antecedent)</strong> and an <strong>answer (consequent)</strong>."
   }),
   sec3BtnQuestion: text({
     "de": "▶ Frage",
@@ -1069,8 +1069,8 @@ registerData("MELODY_REFERENCE_COPY", {
       "en": "<strong>1. Contour first:</strong> Where does the line rise, fall or leap? Single notes come later."
     }),
     text({
-      "de": "<strong>2. Start und Ziel:</strong> Auf welcher Stufe (<code>Do, Mi, Sol …</code>) beginnt die Phrase nach der Referenzkadenz, und wo landet sie?",
-      "en": "<strong>2. Start and goal:</strong> After the reference cadence, on which degree (<code>Do, Mi, Sol …</code>) does the phrase begin, and where does it land?"
+      "de": "<strong>2. Start und Ziel:</strong> Auf welcher Stufe (<code>Do, Mi, Sol …</code>) beginnt die Phrase nach der Referenzkadenz, und wo landet sie?",
+      "en": "<strong>2. Start and goal:</strong> After the reference cadence, on which degree (<code>Do, Mi, Sol …</code>) does the phrase begin, and where does it land?"
     }),
     text({
       "de": "<strong>3. Rhythmus vom Ton trennen:</strong> Erst das Muster klopfen oder sprechen, dann die Tonhöhen einfüllen.",

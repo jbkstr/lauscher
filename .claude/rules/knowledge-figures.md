@@ -21,7 +21,8 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 
 - **Rahmen:** `registerKnowledgeFigure(id, def)` und `${renderKnowledgeFigureHTML(id)}` im Renderer. Auswahl, Bild, Bildunterschrift, Hörknöpfe, Ansage, Fokus und wandernde Marken laufen von selbst, die Felder von `def` stehen in [js/knowledge-figures.js](../../js/knowledge-figures.js). `bindKnowledgeAudioButtons` bindet die Grafiken mit.
 - **Klaviatur:** `buildFigureKeyboardSVG` mit Tönen, Klammern (`buildFigureStackBrackets`: Halbtöne) und Wanderpfeilen. Tonumfang innerhalb einer Grafik gleich lassen, damit man vergleichen kann.
-- **Stimmenlinien:** `buildFigureVoiceLinesSVG` für Stimmführung, Basslinien, Melodien und Kontrapunkt. Liegende Töne sind breite Linien.
+- **Stimmenlinien:** `buildFigureVoiceLinesSVG` für Stimmführung, Basslinien, Melodien und Kontrapunkt. Liegende Töne sind breite Linien. `column.sub` setzt eine zweite Beschriftungszeile, `tone.focus` hebt eine Linie hervor (Muster `cadence-lexicon`).
+- **Melodielinien:** `registerLineFigure` in [js/knowledge-figures-lines.js](../../js/knowledge-figures-lines.js) für eine oder mehrere Stimmen mit Tondauern. Die Höhe folgt den Tonstufen, damit parallele Terzen auch parallel aussehen.
 - **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen) und `.is-recipe` (Bauplan-Raster).
 - **Ton:** `playKnowledgeChord` und `playKnowledgeChordSequence` (js/knowledge-demos.js). `onStep` meldet den hörbaren Schritt für die Hervorhebung.
 - **Farben:** Grundton Salbei, Terz Pfirsich, Quinte Flieder, Septime dunkel, Farbton umrandet, überall gleich und nie ohne Zahl oder Tonnamen. Tonnamen über `formatFigureToneName`, damit H/B und Es/E♭ der Einstellung folgen.

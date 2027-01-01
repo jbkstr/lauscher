@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
+- The “Cadences”, “Melody” and “Counterpoint” theory pages now show their ideas as pictures you can tap and hear. See where a cadence builds and releases tension, follow the voices of 19 chord progressions, watch a motif change shape, and compare the four kinds of motion, the five species, canon and fugue voice by voice.
 
 ## 0.72.0-beta (Build 91) – 2027-01-01
 
