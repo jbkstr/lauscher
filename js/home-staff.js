@@ -2,9 +2,10 @@
 "use strict";
 
 const HOME_STAFF_ENABLED = true;
-const HOME_STAFF_WAVE_MS = 2200;
 const HOME_STAFF_IDLE_MS = 50;
-const HOME_STAFF_REFLECTION_MS = 6000;
+const HOME_STAFF_STANDARD = { span: 1, primaryMs: 20000, secondaryMs: 37000, tapMs: 2200, reflectionMs: 6000 };
+const HOME_STAFF_CONCERT = { span: 1.4, primaryMs: 28000, secondaryMs: 47000, tapMs: 3000, reflectionMs: 8000 };
+const HOME_STAFF_STUDIO = { span: 0.8, primaryMs: 16000, secondaryMs: 29000, tapMs: 2000, reflectionMs: 5000 };
 const HOME_STAFF_MINUTES = [1, 5, 15];
 // Handy: 360 SVG-Einheiten, auf die volle Breite skaliert. Ab 380 px wächst nicht
 // die Zeichnung, sondern das Notensystem: gleiche Noten, mehr Linie und Abstand.
@@ -37,6 +38,12 @@ let homeStaffArrival = null;
 let homeStaffReflectionMs = null;
 let homeStaffScrollUntil = 0;
 
+function homeStaffMotion(theme) {
+  if (theme === "konzertsaal") return HOME_STAFF_CONCERT;
+  if (theme === "analogstudio") return HOME_STAFF_STUDIO;
+  return HOME_STAFF_STANDARD;
+}
+
 function clearHomeStaffAnimation() {
   if (homeStaffFrame) cancelAnimationFrame(homeStaffFrame);
   if (homeStaffTimer) clearTimeout(homeStaffTimer);
@@ -59,7 +66,11 @@ function observeHomeStaffVisibility(staff) {
     homeStaffScrollUntil = performance.now() + 250;
   }, { passive: true });
   // Dialoge und Einführung verdecken die Startseite ohne Scrollen.
-  if (shell) new MutationObserver(syncMotion).observe(shell, { attributeFilter: ["inert"] });
+  if (shell) {
+    const observer = new MutationObserver(syncMotion);
+    observer.observe(shell, { attributeFilter: ["inert"] });
+    observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  }
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncMotion);
 }
 
@@ -70,17 +81,17 @@ function deferHomeStaffReflection() {
   document.getElementById("heroStaffReflection").setAttribute("display", "none");
 }
 
-function stepHomeStaffReflection(now, delta, units) {
+function stepHomeStaffReflection(now, delta, units, motion) {
   if (now < homeStaffScrollUntil) return;
   if (homeStaffReflectionMs === null) homeStaffReflectionMs = -(12000 + Math.random() * 8000);
   homeStaffReflectionMs += delta;
   if (homeStaffReflectionMs < 0) return;
-  if (homeStaffReflectionMs >= HOME_STAFF_REFLECTION_MS) {
+  if (homeStaffReflectionMs >= motion.reflectionMs) {
     deferHomeStaffReflection();
     return;
   }
   const radius = Math.max(84, units * 0.18);
-  const x = (units + 2 * radius) * homeStaffReflectionMs / HOME_STAFF_REFLECTION_MS - radius;
+  const x = (units + 2 * radius) * homeStaffReflectionMs / motion.reflectionMs - radius;
   document.getElementById("heroStaffWindow").setAttribute("transform", "translate(" + x + " 0) scale(" + radius + " 1)");
   if (homeStaffReflectionMs <= delta) document.getElementById("heroStaffReflection").removeAttribute("display");
 }
@@ -157,24 +168,62 @@ function nextHomeStaffMotif(previous) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
 
-function homeStaffHeight(motif, x, elapsed) {
+// Zeit und Ausschlag einmal pro Bild für alle Stützpunkte bestimmen.
+function homeStaffWave(motion, elapsed) {
+  let amplitude = 1;
+  if (motion === HOME_STAFF_CONCERT) {
+    // Rubato: rund sechs Prozent Temposchwankung, ohne dauerhaften Versatz.
+    elapsed += 125 * Math.sin(2 * Math.PI * elapsed / 13000);
+    amplitude = 1.06;
+  } else if (motion === HOME_STAFF_STUDIO) {
+    // 72 BPM, unter den Noten höchstens 0,1 SVG-Einheiten je Richtung.
+    amplitude += 0.025 * Math.sin(2 * Math.PI * elapsed * 72 / 60000);
+  }
+  return {
+    span: motion.span, amplitude,
+    primary: 2 * Math.PI * elapsed / motion.primaryMs,
+    secondary: 2 * Math.PI * elapsed / motion.secondaryMs
+  };
+}
+
+function homeStaffHeight(motif, x, wave) {
   // Am Bären weiter ausschwingen. Unter der Blase bleibt Platz für die Hälse.
   const lead = Math.max(0, 1 - x / 160);
-  const phase = 2 * Math.PI * (x - motif.crest) / motif.span;
-  // Zwei verschieden lange Wellen laufen vom Bären aus. Zusammen bleiben sie
-  // im bisherigen Höhenbereich. Ohne Bewegung gilt die ursprüngliche Kurve.
-  const wave = elapsed === null ? Math.cos(phase)
-    : 0.78 * Math.cos(phase - 2 * Math.PI * elapsed / 20000)
-    + 0.22 * Math.cos(phase / 1.6 - 2 * Math.PI * elapsed / 37000);
-  return 106 - 35 * lead * lead - (4 + 8 * lead) * wave;
+  const phase = 2 * Math.PI * (x - motif.crest) / (motif.span * (wave?.span ?? 1));
+  // Ohne Bewegung gilt für alle Designs die ursprüngliche Kurve.
+  const displacement = wave ? wave.amplitude * (0.78 * Math.cos(phase - wave.primary)
+    + 0.22 * Math.cos(phase / 1.6 - wave.secondary)) : Math.cos(phase);
+  return 106 - 35 * lead * lead - (4 + 8 * lead) * displacement;
+}
+
+function homeStaffRipple(center, spread, strength) {
+  return x => strength * Math.exp(-0.5 * ((x - center) / spread) ** 2);
+}
+
+// Im Studio folgt nach 440 ms ein schwächeres Echo. Beide Impulse
+// klingen innerhalb des Tippfensters vollständig ab.
+function homeStaffTap(motion, units, t) {
+  const width = Math.max(46, units * 0.09);
+  const studio = motion === HOME_STAFF_STUDIO;
+  const spread = width * (studio ? 0.75 : motion === HOME_STAFF_CONCERT ? 1.35 : 1);
+  function ripple(progress, weight) {
+    const strength = weight * Math.sin(Math.PI * progress) ** 2;
+    return homeStaffRipple(units * progress, spread, strength);
+  }
+  const main = ripple(studio ? Math.min(1, t / 0.78) : t, 1);
+  if (!studio || t <= 0.22) return main;
+  const echo = ripple((t - 0.22) / 0.78, 0.22);
+  return x => main(x) + echo(x);
 }
 
 // Nach 0,5 s läuft ein Licht über die Linien. Es erreicht die erste neue
 // Note bei 1,5 s. Weitere neue Noten nimmt dieselbe Welle auf ihrem Weg mit.
-function createHomeStaffLight(arrival, noteStep) {
+function createHomeStaffLight(arrival, noteStep, motion) {
   const firstX = 180 + arrival.first * noteStep;
   const lastX = 180 + arrival.last * noteStep;
   const speed = firstX / 1000;
+  const growthMs = motion === HOME_STAFF_CONCERT ? 1300 : 1000;
+  const lamp = motion === HOME_STAFF_STUDIO;
   const beam = document.getElementById("heroStaffBeam");
   const sweep = document.getElementById("heroStaffSweep");
   const halos = document.getElementById("heroStaffHalos").children;
@@ -191,16 +240,16 @@ function createHomeStaffLight(arrival, noteStep) {
       const strength = ease(travel / 400) * (1 - ease(sinceLast / 600));
       beam.setAttribute("gradientTransform", "translate(" + x + " 0)");
       sweep.setAttribute("opacity", strength);
-      return { x, strength, done: sinceLast >= 2500 };
+      return { x, strength, done: sinceLast >= growthMs + 1500 };
     },
     noteGrowth(i, x, y) {
       if (i < arrival.first || i > arrival.last) return 1;
       const age = arrival.elapsed - 500 - x / speed;
-      const glow = ease((age + 150) / 650) * (1 - ease((age - 1000) / 1500));
+      const glow = ease((age + 150) / (lamp ? 1050 : 650)) * (1 - ease((age - growthMs) / 1500));
       const halo = halos[i - 1];
       halo.setAttribute("opacity", glow);
       halo.setAttribute("transform", "translate(" + x + " " + y + ")");
-      return ease(age / 1000);
+      return ease(age / growthMs);
     }
   };
 }
@@ -213,6 +262,9 @@ function renderHomeStaff(advance = false) {
   const notes = document.getElementById("heroStaffNotes").children;
   const rtl = document.documentElement.dir === "rtl";
   const staff = document.getElementById("heroStaff");
+  const motion = homeStaffMotion(document.documentElement.dataset.theme);
+  document.getElementById("heroStaffWindow").setAttribute("fill",
+    motion === HOME_STAFF_STUDIO ? "url(#heroStaffTrail)" : "url(#heroStaffBand)");
   observeHomeStaffWidth(staff);
   observeHomeStaffVisibility(staff);
   const units = homeStaffUnits;
@@ -239,7 +291,7 @@ function renderHomeStaff(advance = false) {
   }
   const light = document.getElementById("heroStaffLight");
   light.setAttribute("opacity", homeStaffArrival ? 1 : 0);
-  let effect = homeStaffArrival && createHomeStaffLight(homeStaffArrival, noteStep);
+  let effect = homeStaffArrival && createHomeStaffLight(homeStaffArrival, noteStep, motion);
   // Auch bei schnellem Weitertippen vom gerade sichtbaren Bild ausgehen.
   const from = homeStaffHeights;
   const pulse = advance && active && from?.length === last + 1 && (flowing || !homeStaffVisibilityObserver);
@@ -253,18 +305,18 @@ function renderHomeStaff(advance = false) {
   function draw(t) {
     const beam = effect?.draw();
     const mix = t * t * (3 - 2 * t);
-    const pulseStrength = Math.sin(Math.PI * t) ** 2;
+    const wave = flowing ? homeStaffWave(motion, homeStaffElapsed) : null;
+    const ripple = t < 1 ? homeStaffTap(motion, units, t)
+      : beam?.strength ? homeStaffRipple(beam.x, Math.max(46, units * 0.09), beam.strength) : null;
     for (let i = 0; i <= last; i++) {
       const x = i * 20;
-      const end = homeStaffHeight(motif, x, flowing ? homeStaffElapsed : null);
+      const end = homeStaffHeight(motif, x, wave);
       heights[i] = end;
-      if (t < 1 || beam?.strength) {
-        const distance = (x - (beam ? beam.x : units * t)) / Math.max(46, units * 0.09);
-        const strength = beam ? beam.strength : pulseStrength;
+      if (ripple) {
         const base = beam ? end : from[i] + mix * (end - from[i]);
         // Auch bei wiederholtem Tippen Platz für die Notenhälse unter der Blase lassen.
         const lift = Math.min(5, Math.max(0, base - 100));
-        heights[i] = base - lift * strength * Math.exp(-distance * distance / 2);
+        heights[i] = base - lift * ripple(x);
       }
     }
     homeStaffHeights = heights;
@@ -306,11 +358,11 @@ function renderHomeStaff(advance = false) {
   function step(now) {
     homeStaffFrame = homeStaffTimer = 0;
     if (document.hidden || state.currentView !== "home") return;
-    const t = pulse ? Math.max(0, Math.min(1, (now - start) / HOME_STAFF_WAVE_MS)) : 1;
+    const t = pulse ? Math.max(0, Math.min(1, (now - start) / motion.tapMs)) : 1;
     const delta = Math.max(0, now - lastDraw);
     homeStaffElapsed += delta;
     if (homeStaffArrival) homeStaffArrival.elapsed += delta;
-    else if (flowing && t === 1) stepHomeStaffReflection(now, delta, units);
+    else if (flowing && t === 1) stepHomeStaffReflection(now, delta, units, motion);
     lastDraw = now;
     draw(t);
     if (t < 1 || homeStaffArrival) homeStaffFrame = requestAnimationFrame(step);

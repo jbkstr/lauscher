@@ -10,10 +10,10 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Codex | Die Notenlinien der Startseite bekommen im Konzertsaal längere Bögen und Champagnerlicht, im Analog-Studio einen leichten Puls, ein Echo beim Antippen und bernsteinfarbenes Licht. In den Apps mit dem nächsten Release. | [301](https://github.com/jbkstr/lauscher/pull/301) |
 | 01.01.2027 | Codex | Ein dezenter Lichtreflex wandert gelegentlich über die Notenlinien der Startseite. Er pausiert beim Scrollen und entfällt bei reduzierter Bewegung oder Hochkontrast. In den Apps mit dem nächsten Release. | [300](https://github.com/jbkstr/lauscher/pull/300) |
 | 01.01.2027 | Codex | Nach 1, 5 und 15 Übungsminuten erscheinen neue Noten auf der Startseite mit einem einmaligen Lichtimpuls, sofern Statistik und Fortschrittshinweise aktiv sind. Bei reduzierter Bewegung erscheinen sie sofort. In den Apps mit dem nächsten Release. | [299](https://github.com/jbkstr/lauscher/pull/299) |
 | 01.01.2027 | Codex | Die Notenlinien auf der Startseite fließen sanft und schwingen beim nächsten Gedanken kurz stärker. Bei reduzierter Bewegung bleiben sie still. In den Apps mit dem nächsten Release. | [298](https://github.com/jbkstr/lauscher/pull/298) |
-| 01.01.2027 | Claude 1 | Ein neues Gerät lässt sich schon im Onboarding verbinden: unauffälliger Link nach der Sprachwahl und im Profil-Schritt, dazu ein Hinweis auf den QR-Code im Fenster „Geräte abgleichen“. In allen 21 Sprachen. In den Apps mit dem nächsten Release. | [297](https://github.com/jbkstr/lauscher/pull/297) |
 
 ## Gerade in Arbeit
 
