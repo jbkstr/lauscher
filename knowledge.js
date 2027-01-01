@@ -809,6 +809,57 @@ function getLocalizedCadenceEncyclopedia() {
   return pickLocalizedKnowledgeData("cadenceEncyclopedia") || [];
 }
 
+function getLocalizedCadencesReferenceCopy() {
+  return pickLocalizedKnowledgeData("cadencesReferenceCopy");
+}
+
+/** Kopf einer Wissenskarte: Marke, Zusatz und Überschrift */
+function renderKnowledgeCardHead(tone, copy, section) {
+  return `
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-${tone}">${copy[`${section}Tag`]}</span>
+        <span class="k-ratio-chip">${copy[`${section}Chip`]}</span>
+      </div>
+      <h4>${copy[`${section}Title`]}</h4>`;
+}
+
+/** Text zu einer Akkordfolge des Lexikons. Akkorde und Stimmen zeigt das Bild darüber. */
+function renderCadenceLexiconTextHTML(entry) {
+  const text = entry.whyItWorks
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.*?)\*/g, "<em>$1</em>");
+  return `
+    <span class="k-figure-heading">${entry.name}</span>
+    <span class="k-figure-meta">${entry.tag}</span>
+    <p>${text}</p>
+    <p><strong>${tr("Bekannte Song-Beispiele:", "Classic Song Examples:")}</strong></p>
+    <ul class="k-physics-list">${entry.songs.map(song => `<li>${song}</li>`).join("")}</ul>`;
+}
+
+function renderCadencesReferenceHTML() {
+  const copy = getLocalizedCadencesReferenceCopy();
+  const count = getLocalizedCadenceEncyclopedia().length;
+  return `
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("sage", copy, "sec1")}
+      <p>${copy.sec1Lead}</p>
+      ${renderKnowledgeFigureHTML("cadence-endings")}
+    </article>
+
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("peach", { ...copy, sec2Chip: copy.sec2Chip.replace("{n}", count) }, "sec2")}
+      <p>${copy.sec2Lead}</p>
+      ${renderKnowledgeFigureHTML("cadence-lexicon")}
+    </article>
+
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("lilac", copy, "sec3")}
+      <p>${copy.sec3Lead}</p>
+      ${renderKnowledgeFigureHTML("cadence-loop")}
+    </article>
+  `;
+}
+
 function getLocalizedSolfegeSteps() {
   return pickLocalizedKnowledgeData("solfegeSteps") || [];
 }
@@ -1593,115 +1644,48 @@ function renderMelodyReferenceHTML() {
   return `
     <!-- 1. Schritt, Sprung & Kontur -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
-        <span class="k-ratio-chip">${copy.sec1Chip}</span>
-      </div>
-      <h4>${copy.sec1Title}</h4>
+      ${renderKnowledgeCardHead("peach", copy, "sec1")}
       <p>${copy.sec1Lead}</p>
-      <div class="k-compare-grid">
-        <div class="k-compare-box is-sage">
-          <h5>${copy.sec1LeftTitle}</h5>
-          <p>${copy.sec1LeftText}</p>
-        </div>
-        <div class="k-compare-box is-peach">
-          <h5>${copy.sec1RightTitle}</h5>
-          <p>${copy.sec1RightText}</p>
-        </div>
-      </div>
-      <div class="k-meta-box" style="margin-top:0.5rem;">
-        <div>${copy.sec1Contours}</div>
-      </div>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-melody-demo="stepwise">${copy.sec1BtnStepwise}</button>
-        <button type="button" class="btn-tool" data-play-melody-demo="jumpy">${copy.sec1BtnJumpy}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("melody-steps")}
+      <h5>${copy.sec1ShapeTitle}</h5>
+      ${renderKnowledgeFigureHTML("melody-contours")}
     </article>
 
     <!-- 2. Motiv, Variation & Sequenz -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
-        <span class="k-ratio-chip">${copy.sec2Chip}</span>
-      </div>
-      <h4>${copy.sec2Title}</h4>
+      ${renderKnowledgeCardHead("sage", copy, "sec2")}
       <p>${copy.sec2Lead}</p>
-      <ul class="k-physics-list">
-        ${copy.sec2Items.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-melody-demo="sequence">${copy.sec2BtnSeq}</button>
-        <button type="button" class="btn-tool" data-play-melody-demo="motif-var">${copy.sec2BtnVar}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("melody-motif")}
     </article>
 
     <!-- 3. Phrasierung & Frage–Antwort -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
-        <span class="k-ratio-chip">${copy.sec3Chip}</span>
-      </div>
-      <h4>${copy.sec3Title}</h4>
+      ${renderKnowledgeCardHead("lilac", copy, "sec3")}
       <p>${copy.sec3Lead}</p>
-      <ul class="article-steps-list">
-        ${copy.sec3Steps.map(step => `<li>${step}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-melody-demo="question">${copy.sec3BtnQuestion}</button>
-        <button type="button" class="btn-tool" data-play-melody-demo="answer">${copy.sec3BtnAnswer}</button>
-        <button type="button" class="btn-tool" data-play-melody-demo="period">${copy.sec3BtnPeriod}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("melody-period")}
     </article>
 
     <!-- 4. Akkordtöne vs. Spannungstöne -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
-        <span class="k-ratio-chip">${copy.sec4Chip}</span>
-      </div>
-      <h4>${copy.sec4Title}</h4>
+      ${renderKnowledgeCardHead("peach", copy, "sec4")}
       <p>${copy.sec4Lead}</p>
-      <ul class="k-physics-list">
-        ${copy.sec4Items.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-melody-demo="chord-tones">${copy.sec4BtnChordTones}</button>
-        <button type="button" class="btn-tool" data-play-melody-demo="passing-appog">${copy.sec4BtnPassing}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("melody-chord-tones")}
     </article>
 
     <!-- 5. Songformen & Spannungsbogen -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
-        <span class="k-ratio-chip">${copy.sec5Chip}</span>
-      </div>
-      <h4>${copy.sec5Title}</h4>
+      ${renderKnowledgeCardHead("sage", copy, "sec5")}
       <p>${copy.sec5Lead}</p>
-      <div class="prod-band-grid">
-        ${copy.sec5Parts.map(p => `
-          <div class="prod-band-card">
-            <div class="prod-band-head">
-              <span class="prod-band-hz">${p.name}</span>
-              <span class="prod-band-range">${p.role}</span>
-            </div>
-            <p class="prod-band-desc">${p.desc}</p>
-          </div>
-        `).join("")}
-      </div>
-      <div class="k-meta-box" style="margin-top:0.55rem;">
-        <div>${copy.sec5Note}</div>
-      </div>
-      <button type="button" class="btn-tool" data-open-article-link="art-musical-form">${escapeHtml(copy.sec5FormLink)} →</button>
+      ${renderKnowledgeFigureHTML("melody-song")}
+      <h5>${copy.sec5AabaTitle}</h5>
+      <div class="k-figure-form" dir="ltr" aria-hidden="true">${["A", "A", "B", "A"].map(part => `<span${part === "B" ? ' class="is-contrast"' : ""}>${part}</span>`).join("")}</div>
+      <p>${copy.sec5Note}</p>
+      <button type="button" class="btn-tool" data-open-article-link="art-musical-form">${escapeHtml(copy.sec5FormLink)} →</button>
     </article>
 
     <!-- 6. Gehörbildungs-Kompass & Querverweise -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">${copy.sec6Tag}</span>
-        <span class="k-ratio-chip">${copy.sec6Chip}</span>
-      </div>
-      <h4>${copy.sec6Title}</h4>
+      ${renderKnowledgeCardHead("lilac", copy, "sec6")}
       <ul class="article-steps-list">
         ${copy.sec6Steps.map(step => `<li>${step}</li>`).join("")}
       </ul>
@@ -1893,122 +1877,47 @@ function renderCounterpointReferenceHTML() {
   return `
     <!-- 1. Was ist Kontrapunkt? -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">${copy.sec1Tag}</span>
-        <span class="k-ratio-chip">${copy.sec1Chip}</span>
-      </div>
-      <h4>${copy.sec1Title}</h4>
+      ${renderKnowledgeCardHead("lilac", copy, "sec1")}
       <p>${copy.sec1Lead}</p>
-      <div class="k-compare-grid">
-        <div class="k-compare-box is-sage">
-          <h5>${copy.sec1LeftTitle}</h5>
-          <p>${copy.sec1LeftText}</p>
-        </div>
-        <div class="k-compare-box is-peach">
-          <h5>${copy.sec1RightTitle}</h5>
-          <p>${copy.sec1RightText}</p>
-        </div>
-      </div>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="homophony">${copy.sec1BtnHomo}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="polyphony">${copy.sec1BtnPoly}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("cp-texture")}
     </article>
 
     <!-- 2. Die 4 Stimmbewegungen -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
-        <span class="k-ratio-chip">${copy.sec2Chip}</span>
-      </div>
-      <h4>${copy.sec2Title}</h4>
+      ${renderKnowledgeCardHead("sage", copy, "sec2")}
       <p>${copy.sec2Lead}</p>
-      <div class="physics-fact-grid">
-        ${copy.sec2Motions.map(m => `
-          <div class="physics-fact-item">
-            <strong>${m.name}</strong>
-            ${m.desc}
-          </div>
-        `).join("")}
-      </div>
-      <div class="k-btn-row" style="margin-top:0.55rem;">
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-contrary">${copy.sec2BtnContrary}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-oblique">${copy.sec2BtnOblique}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-parallel">${copy.sec2BtnParallel}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-similar">${copy.sec2BtnSimilar}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("cp-motion")}
     </article>
 
     <!-- 3. Konsonanz & Parallelen-Verbot -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec3Tag}</span>
-        <span class="k-ratio-chip">${copy.sec3Chip}</span>
-      </div>
-      <h4>${copy.sec3Title}</h4>
+      ${renderKnowledgeCardHead("peach", copy, "sec3")}
       <p>${copy.sec3Lead}</p>
-      <ul class="k-physics-list">
-        ${copy.sec3Items.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="parallel-fifths">${copy.sec3BtnParFifths}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="contrary-thirds">${copy.sec3BtnContraryThirds}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("cp-parallels")}
+      <h5>${copy.sec3OvertoneTitle}</h5>
+      <p>${copy.sec3OvertoneText}</p>
+      ${renderKnowledgeFigureHTML("cp-overtones")}
     </article>
 
     <!-- 4. Die 5 Gattungen nach Fux -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">${copy.sec4Tag}</span>
-        <span class="k-ratio-chip">${copy.sec4Chip}</span>
-      </div>
-      <h4>${copy.sec4Title}</h4>
+      ${renderKnowledgeCardHead("lilac", copy, "sec4")}
       <p>${copy.sec4Lead}</p>
-      <div class="prod-band-grid">
-        ${copy.sec4Species.map(s => `
-          <div class="prod-band-card">
-            <div class="prod-band-head">
-              <span class="prod-band-hz">${s.name}</span>
-              <span class="prod-band-range">${s.role}</span>
-            </div>
-            <p class="prod-band-desc">${s.desc}</p>
-          </div>
-        `).join("")}
-      </div>
-      <div class="k-meta-box" style="margin-top:0.55rem;">
-        <div>${copy.sec4Note}</div>
-      </div>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="species-1">${copy.sec4BtnSp1}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="species-2">${copy.sec4BtnSp2}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="species-4">${copy.sec4BtnSp4}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("cp-species")}
     </article>
 
     <!-- 5. Imitation, Kanon & Fuge -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
-        <span class="k-ratio-chip">${copy.sec5Chip}</span>
-      </div>
-      <h4>${copy.sec5Title}</h4>
+      ${renderKnowledgeCardHead("sage", copy, "sec5")}
       <p>${copy.sec5Lead}</p>
-      <ul class="k-physics-list">
-        ${copy.sec5Items.map(item => `<li>${item}</li>`).join("")}
-      </ul>
-      <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="canon">${copy.sec5BtnCanon}</button>
-        <button type="button" class="btn-tool" data-play-counterpoint-demo="inversion">${copy.sec5BtnInversion}</button>
-      </div>
+      ${renderKnowledgeFigureHTML("cp-imitation")}
+      <h5>${copy.sec5TransformTitle}</h5>
+      ${renderKnowledgeFigureHTML("cp-transform")}
     </article>
 
     <!-- 6. Kontrapunkt heute & Hör-Kompass -->
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">${copy.sec6Tag}</span>
-        <span class="k-ratio-chip">${copy.sec6Chip}</span>
-      </div>
-      <h4>${copy.sec6Title}</h4>
+      ${renderKnowledgeCardHead("peach", copy, "sec6")}
       <p>${copy.sec6Lead}</p>
       <ul class="article-steps-list">
         ${copy.sec6Steps.map(step => `<li>${step}</li>`).join("")}

@@ -367,6 +367,14 @@ const SUITES = {
     title: "Grafiken im Wissen – Klaviatur, Stimmenlinien, Auswahl: Bild, Ton und Text stimmen überein",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-chords.js", "js/knowledge-demos.js", "js/music-utils.js", "knowledge.js", "knowledge/chords.js", "knowledge/copy/chords.js"]
   },
+  "knowledge-figures-cadences": {
+    title: "Grafiken im Wissen „Kadenzen“ – Stimmen, Akkorde und Texte stimmen überein",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-cadences.js", "js/notation.js", "js/music-utils.js", "knowledge.js", "knowledge/cadences.js", "knowledge/copy/cadences.js"]
+  },
+  "knowledge-figures-lines": {
+    title: "Grafiken im Wissen „Melodie“ und „Kontrapunkt“ – Linien, Satzregeln und Obertöne stimmen",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-lines.js", "js/knowledge-figures-cadences.js", "js/music-utils.js", "knowledge.js", "knowledge/intervals.js", "knowledge/copy/melody.js", "knowledge/copy/counterpoint.js"]
+  },
   "knowledge-figures-scales": {
     title: "Grafiken zu Intervallen, Solfège und Modi – Bild, Ton und Text stimmen überein",
     files: ["js/knowledge-figures-scales.js", "js/knowledge-figures.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge/intervals.js", "knowledge/solfege.js", "knowledge/solfege-minor.js", "knowledge/modes.js", "knowledge/copy/intervals.js", "knowledge/copy/solfege.js", "knowledge/copy/modes.js"]

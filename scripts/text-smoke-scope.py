@@ -60,7 +60,7 @@ JS_GROUPS = {
     "app-install": ["modals"],
     "settings-share": ["settings", "modals", "welcome"],
     "knowledge-demos": ["knowledge-detail", "tools"],
-    **dict.fromkeys(["knowledge-figures", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-keys"], ["knowledge-detail"]),
+    **dict.fromkeys(["knowledge-figures", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences", "knowledge-figures-lines", "knowledge-figures-keys"], ["knowledge-detail"]),
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],
     "why-sound": ["exercise"],

@@ -142,8 +142,25 @@
     .kf-svg text {
       fill: var(--hc-ink) !important;
     }
-    :is(.kf-line, .kf-ghost, .kf-voice, .kf-wave, .kf-route) {
+    :is(.kf-line, .kf-ghost, .kf-voice, .kf-wave, .kf-route, .kf-lane, .kf-bar, .kf-dissonance, .kf-shared, .kf-block) {
       stroke: var(--hc-ink) !important;
+    }
+    :is(.kf-band, .kf-shared, .kf-block) {
+      fill: none !important;
+    }
+    .kf-band,
+    .kf-block.is-on {
+      stroke: var(--hc-ink) !important;
+      stroke-width: 3 !important;
+    }
+    .kf-band {
+      stroke-width: 1 !important;
+    }
+    .k-figure-form > span {
+      border: 1px solid var(--hc-ink) !important;
+    }
+    .k-figure-form > .is-contrast {
+      border-width: 3px !important;
     }
     .kf-stair {
       fill: var(--hc-paper) !important;
