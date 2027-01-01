@@ -16,7 +16,7 @@
 
 ## Gerade in Arbeit
 
-- **Geräte abgleichen in den installierten Apps** (Claude 1, Zweig `claude/project-thread-voswcc`): CSP und Server lassen die Android- und iOS-App zu. Fertig und im Browser gegen den Server geprüft. Offen: Freigabe, Merge, danach ein Android-Release, denn 0.71 zeigt den Abgleich nicht.
+- **Geräte abgleichen in den installierten Apps** (Claude 1, Zweig `claude/project-thread-voswcc`): CSP und Server lassen die Android- und iOS-App zu. Im Browser gegen den Server geprüft. Offen: ein Android-Release, denn 0.71 zeigt den Abgleich nicht, danach der Gerätetest unten.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
