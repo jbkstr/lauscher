@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.73.0-beta-b92-09c5d56c8e50";
+const CACHE_NAME = "lauscher-0.73.0-beta-b92-0ea27978aac0";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -199,14 +199,14 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=eb66b66db754",
+  "./index.html": "./index.html?h=254480be125e",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=9e76c9c0f133",
   "./privacy.html": "./privacy.html?h=13232da4c36a",
   "./terms.html": "./terms.html?h=5b5995bed517",
   "./licenses.html": "./licenses.html?h=e9182058bfa0",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=5dc06d573926",
-  "./css/base-nav-views.css": "./css/base-nav-views.css?h=e0db2ebb3702",
+  "./css/base-nav-views.css": "./css/base-nav-views.css?h=d345fa47615c",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=51dac80b3f4d",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=f7b14bfd3026",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=8e3688a705f4",
@@ -218,7 +218,7 @@ const PRECACHE_KEYS = {
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=18f02af0aa4d",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=0576974cedd3",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
@@ -257,7 +257,7 @@ const PRECACHE_KEYS = {
   "./js/navigation.js": "./js/navigation.js?h=66e22031afd9",
   "./js/lazy-modules.js": "./js/lazy-modules.js?h=4e27af6b39c1",
   "./js/about-window.js": "./js/about-window.js?h=273f93614bb7",
-  "./js/home-staff.js": "./js/home-staff.js?h=ef9a93a9cc28",
+  "./js/home-staff.js": "./js/home-staff.js?h=1a28bbd219ad",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=de9ab8d5676d",
   "./js/categories-notation.js": "./js/categories-notation.js?h=ed3a9a819706",

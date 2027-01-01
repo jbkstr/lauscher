@@ -82,6 +82,7 @@ module.exports = (t) => {
   t.suite("navigation");
 
   const staffState = ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver", "homeStaffArrival",
+    "homeStaffReflectionMs", "homeStaffScrollUntil",
     "homeStaffTimer", "homeStaffElapsed", "homeStaffVisibilityObserver", "homeStaffInView", "homeStaffUnits", "homeStaffMidnight"];
 
   t.test("Startseite: Motive wechseln nur beim Blättern, Impuls endet und berücksichtigt reduzierte Bewegung",
@@ -180,6 +181,57 @@ module.exports = (t) => {
       assert.equal(getLex("homeStaffTimer"), 0);
     });
 
+  t.test("Startseite: Lichtreflex zählt sichtbare Ruhezeit, pausiert beim Scrollen und weicht dem Tippimpuls",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom } = setupDom(ctx);
+      state.currentView = "home";
+      sb.performance = { now: () => ctx.clock.now() };
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const reflection = dom.el("heroStaffReflection");
+      reflection.setAttribute("display", "none");
+      const visible = () => reflection.getAttribute("display") !== "none";
+      const position = () => dom.el("heroStaffWindow").getAttribute("transform");
+      const elapsed = () => getLex("homeStaffReflectionMs");
+      let scroll, show;
+      dom.el("viewHome").addEventListener = (name, fn) => { if (name === "scroll") scroll = fn; };
+      dom.el("heroStaff").closest = () => null;
+      sb.IntersectionObserver = class { constructor(fn) { show = value => fn([{ isIntersecting: value }]); } observe() {} };
+      sb.window.matchMedia = () => ({ matches: false, addEventListener() {} });
+      getLex("homeStaffReflectionMs = null");
+      sb.renderHomeStaff();
+      show(true);
+      const wait = -elapsed();
+      assert.ok(wait >= 12000 && wait <= 20000);
+      timers.advance(11500);
+      assert.ok(!visible());
+      show(false);
+      timers.advance(90000);
+      assert.equal(elapsed(), 11500 - wait);
+      show(true);
+      timers.advance(Math.ceil(wait) - 11500 + 3000);
+      assert.ok(visible());
+      const halfway = position();
+      scroll();
+      timers.advance(200);
+      assert.equal(position(), halfway);
+      timers.advance(300);
+      assert.notEqual(position(), halfway);
+      assert.equal(getLex("homeStaffFrame"), 0, "kein zusätzlicher Animationslauf");
+      timers.advance(2800);
+      assert.ok(!visible());
+      assert.ok(-elapsed() >= 59800 && -elapsed() <= 90000);
+      timers.advance(Math.ceil(-elapsed()) + 2900);
+      assert.ok(visible());
+      sb.renderHomeStaff(true);
+      assert.ok(!visible());
+      assert.ok(-elapsed() >= 60000 && -elapsed() <= 90000);
+      sb.window.matchMedia = () => ({ matches: true });
+      sb.renderHomeStaff();
+      assert.equal(elapsed(), null);
+      assert.ok(!visible());
+    });
+
   t.test("Startseite: Notenlinien füllen breite Ansichten, das Handy bleibt bei 360 Einheiten",
     { tier: "fast", lex: staffState }, ctx => {
       const { state, dom } = setupDom(ctx);
@@ -245,7 +297,12 @@ module.exports = (t) => {
       assert.equal(getLex("homeStaffFrame"), 0);
       getLex("homeStaffInView = true");
       sb.refreshHomeStaff();
+      const reflection = dom.el("heroStaffReflection");
+      const wait = -getLex("homeStaffReflectionMs");
+      assert.ok(wait >= 60000 && wait <= 90000);
       timers.advance(400);
+      assert.equal(getLex("homeStaffReflectionMs"), -wait);
+      assert.equal(reflection.getAttribute("display"), "none");
       assert.equal(alpha(sweep), 0);
       timers.advance(650);
       assert.ok(alpha(sweep) > 0);

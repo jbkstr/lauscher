@@ -713,6 +713,16 @@
                 <stop offset=".65" stop-color="var(--sage-strong)" stop-opacity=".45"/>
                 <stop offset="1" stop-color="var(--sage-strong)" stop-opacity="0"/>
               </linearGradient>
+              <linearGradient id="heroStaffBand">
+                <stop stop-color="white" stop-opacity="0"/>
+                <stop offset=".2" stop-color="white" stop-opacity=".23"/>
+                <stop offset=".5" stop-color="white"/>
+                <stop offset=".8" stop-color="white" stop-opacity=".23"/>
+                <stop offset="1" stop-color="white" stop-opacity="0"/>
+              </linearGradient>
+              <mask id="heroStaffMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+                <rect id="heroStaffWindow" x="-1" width="2" height="120" fill="url(#heroStaffBand)"/>
+              </mask>
               <linearGradient id="heroStaffBeam" gradientUnits="userSpaceOnUse" x1="-74" x2="46">
                 <stop stop-color="#f4ae39" stop-opacity="0"/>
                 <stop offset=".54" stop-color="#efac39" stop-opacity=".85"/>
@@ -753,6 +763,10 @@
             </g>
             <g id="heroStaffNotes" fill="var(--peach-strong)">
               <use/><use/><use/><use/>
+            </g>
+            <g id="heroStaffReflection" display="none" mask="url(#heroStaffMask)" aria-hidden="true">
+              <use href="#heroStaffLines" stroke="url(#heroStaffInk)" stroke-width="1.7" opacity=".55"/>
+              <use href="#heroStaffNotes" opacity=".32"/>
             </g>
           </svg>
           <button id="heroMascotBtn" type="button" class="hero-mascot-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle" aria-label="Tippe für einen neuen Gedanken" data-i18n-aria="home.refreshQuoteTitle">

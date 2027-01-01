@@ -662,6 +662,16 @@ main.lazy-view-pending > :not(.lazy-view-status) {
   transform: scaleX(-1);
 }
 
+/* Der Reflex übernimmt die Linien- und Notenfarben des jeweiligen Designs. */
+#heroStaffReflection {
+  filter: brightness(1.65);
+}
+
+:root[data-appearance="dark"] #heroStaffReflection {
+  filter: brightness(1.25);
+  opacity: 0.75;
+}
+
 .hero-mascot-btn {
   position: relative;
   flex: none;

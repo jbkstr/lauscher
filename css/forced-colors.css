@@ -20,7 +20,7 @@
     }
 
     /* --- 1. SVG & Canvas --- */
-    #heroStaffLight { display: none !important; }
+    #heroStaffLight, #heroStaffReflection { display: none !important; }
 
     svg,
     canvas {
