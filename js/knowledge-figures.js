@@ -10,7 +10,7 @@ const KFIG_MOVE_MS = 320;
  * Meldet eine Grafik an. def:
  *   initial()              Startzustand, z. B. { quality: "maj" }
  *   stageFirst             true = Bild über der Auswahl, wenn sie so hoch ist, dass das Bild sonst aus dem Blick rutscht
- *   controls(state)        Auswahlgruppen: [{ key, label, options: [{ value, label, sub, name, cls }], variant }]
+ *   controls(state)        Auswahlgruppen: [{ key, label, options: [{ value, label, sub, name, cls, icon }], variant }], icon = SVG über dem Wort
  *   stage(state)           { html, label } – Bild und seine Beschreibung für Screenreader
  *   caption(state)         HTML unter dem Bild, wird beim Wechsel vorgelesen
  *   actions(state)         Hörknöpfe: [{ id, label }]
@@ -71,7 +71,7 @@ function renderKnowledgeFigureControls(def, figState, part = "controls") {
         const isOn = String(figState[group.key]) === String(opt.value);
         return `<button type="button" class="k-figure-option${opt.cls ? ` ${opt.cls}` : ""}${isOn ? " active" : ""}" aria-pressed="${isOn}"` +
           ` data-kf-key="${group.key}" data-kf-value="${escapeHtml(String(opt.value))}"${opt.name ? ` aria-label="${escapeHtml(opt.name)}"` : ""}>` +
-          `<span${opt.ltr ? ' dir="ltr"' : ""}>${escapeHtml(opt.label)}</span>${opt.sub ? `<small dir="ltr">${escapeHtml(opt.sub)}</small>` : ""}</button>`;
+          `${opt.icon || ""}<span${opt.ltr ? ' dir="ltr"' : ""}>${escapeHtml(opt.label)}</span>${opt.sub ? `<small dir="ltr">${escapeHtml(opt.sub)}</small>` : ""}</button>`;
       }).join("")}
     </div>
   `).join("");

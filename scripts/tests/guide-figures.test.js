@@ -15,7 +15,7 @@ module.exports = t => {
     return state;
   };
   const plain = html => html.replace(/<[^>]+>/g, "");
-  const QUIZZES = ["guide-interval-quiz", "guide-cadence-quiz", "guide-tab-quiz", "guide-chord-quiz", "guide-solfege-quiz", "guide-mode-quiz"];
+  const QUIZZES = ["guide-interval-quiz", "guide-cadence-quiz", "guide-tab-quiz", "guide-chord-quiz", "guide-solfege-quiz", "guide-mode-quiz", "guide-melody-quiz", "guide-rhythm-quiz"];
 
   t.suite("guide-figures");
 
@@ -166,6 +166,62 @@ module.exports = t => {
     assert.equal(list(sb.getGuideModeVampSymbols("dorian")).join(" "), "i IV");
   });
 
+  t.test("Melodie und Rhythmus: Töne, Takte und Stufen sind die der Übung", { tier: "fast" }, ctx => {
+    useLang(ctx, "de");
+    // Jede Antwort klingt anders, beim Fehlerhören weicht genau der gewählte Ton ab
+    const phrase = (task, answer) => list(sb.getGuideMelodyPhrase(task, answer));
+    for (const [task, answers] of Object.entries({ pitch: ["Do", "Re", "Mi", "Fa"], value: list(getLex("MELODY_RHYTHM_ORDER")), error: ["1", "2", "3", "4"] })) {
+      assert.equal(new Set(answers.map(answer => JSON.stringify(phrase(task, answer)))).size, answers.length, task);
+    }
+    assert.equal(phrase("value", "dottedQuarter").reduce((sum, { beats }) => sum + beats, 0), 4);
+    for (let n = 1; n <= 4; n++) {
+      const midis = phrase("error", String(n)).map(note => note.midi);
+      assert.deepEqual(midis.slice(0, 4).flatMap((midi, i) => midi === midis[i + 4] ? [] : [i + 1]), [n]);
+    }
+    const levels = list(sb.getExerciseModeSpec("melody").levels);
+    assert.equal(list(sb.getLocalizedCategoryHelpGuide("melody").levels.texts).length, levels.length);
+    levels.forEach((range, i) => {
+      const allowed = list(getLex("MELODY_RANGE_CONFIG")[range].semitones);
+      const { notes } = sb.getGuideMelodyLevel(i + 1);
+      assert.ok(list(notes).every(note => allowed.includes(note.midi - 60)), range);
+    });
+    // Zwölf Schläge ergeben in jeder Antwort ganze Takte
+    const tasks = getLex("GUIDE_RHYTHM_TASKS");
+    for (const meter of list(tasks.meter.choices)) assert.equal(getLex("GUIDE_RHYTHM_METER_BEATS") % getLex("RHYTHM_METERS")[meter].beats, 0, meter);
+    const spec = { meter: "rhythm-meter", dictation: "rhythm-dictation", tap: "rhythm-tap", groove: "rhythm-groove" };
+    const texts = sb.getLocalizedCategoryHelpGuide("rhythm").levels.texts;
+    for (const [kind, count] of Object.entries(getLex("GUIDE_RHYTHM_LEVELS"))) {
+      assert.equal(count, list(sb.getExerciseModeSpec(spec[kind]).levels).length, kind);
+      assert.equal(list(texts[kind]).length, count, kind);
+      for (let level = 1; level <= count; level++) {
+        const tiles = list(sb.getGuideRhythmTiles(kind, level)).map(tile => tile.key);
+        if (kind === "meter") assert.deepEqual(tiles, list(getLex("RHYTHM_METER_LEVELS")[level]));
+        if (kind === "dictation") assert.deepEqual(tiles, list(getLex("RHYTHM_DICTATION_LEVELS")[level]));
+        if (kind === "tap") assert.deepEqual(tiles, list(getLex("RHYTHM_TAP_LEVELS")[level].cells));
+        const samples = list(sb.getGuideRhythmSamples(kind, level));
+        assert.ok(samples.length && samples.every(({ events, lenMs }) => list(events).every(([ms]) => ms >= 0 && ms < lenMs)), `${kind} ${level}`);
+      }
+    }
+    for (const [level, ms] of Object.entries(getLex("GUIDE_RHYTHM_TIMING_MS"))) assert.match(texts.groove[level - 1], new RegExp(`${ms} Millisekunden`));
+    // Der Zeitstrahl zeigt jede Bewertung, und die gleichen wie die Übung
+    assert.deepEqual(list(sb.getGuideTapMarks()).map(tap => tap.status), ["exact", "close", "missed", "extra", "exact"]);
+  });
+
+  t.test("Singen: Phasen, Tonumfänge und Programme kommen aus der Übung", { tier: "fast" }, ctx => {
+    useLang(ctx, "de");
+    const catalog = getLex("WARMUP_STEP_CATALOG");
+    for (const phase of list(getLex("WARMUP_PHASES"))) assert.equal(catalog[getLex("GUIDE_WARMUP_STEPS")[phase.id]].phaseId, phase.id);
+    for (const [id, range] of Object.entries(getLex("WARMUP_VOICE_RANGES"))) {
+      const [low, high] = list(sb.getGuideWarmupRange(id));
+      assert.equal(low, range.baseMidi, id);
+      assert.ok(high > low + 12, id);
+    }
+    const listed = list(getLex("GUIDE_LAYOUTS").warmup()).flatMap(block => list(block.list || []));
+    assert.deepEqual(listed.map(item => item.section), list(getLex("WARMUP_PRESETS")).map(preset => preset.id));
+    // Programme mit einer Zeitangabe im Namen dauern auch so lange
+    for (const [id, minutes] of [["quick-3min", 3], ["full-5min", 5]]) assert.equal(sb.getGuideWarmupProgram(id).minutes, minutes, id);
+  });
+
   t.test("Stufentexte nennen nur Akkorde, die neu dazukommen, und „Tabs lesen“ zeigt auf dem Bass vier Saiten", { tier: "fast" }, ctx => {
     const state = useLang(ctx, "de");
     for (const tonality of ["major", "minor"]) {
@@ -192,7 +248,7 @@ module.exports = t => {
     try {
       for (const lang of ["de", "en"]) {
         useLang(ctx, lang);
-        for (const category of ["interval", "cadence", "chords", "solfege", "modes"]) {
+        for (const category of ["interval", "cadence", "chords", "solfege", "modes", "melody", "rhythm"]) {
           let tiles = [];
           sb.renderCategoryTypeMenu = (container, key, items) => { tiles = list(items); };
           getLex("CATEGORY_PAGE_BUILDERS")[category](sb.document.createElement("div"), null, category);
@@ -206,7 +262,8 @@ module.exports = t => {
           }
           // Was die Probe-Aufgabe schon zeigt, steht nicht noch einmal in der Liste
           const inQuiz = { interval: ["interval", "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"], cadence: ["major-last", "major-random", "major-endings", "modulation"],
-            chords: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"], solfege: ["major"], modes: ["modes-scale", "modes-char", "modes-cadence"] }[category];
+            chords: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"], solfege: ["major"], modes: ["modes-scale", "modes-char", "modes-cadence"],
+            melody: ["steady", "dictation", "phrase-errors"], rhythm: ["rhythm-meter", "rhythm-dictation", "rhythm-groove"] }[category];
           const missing = tiles.map(tile => tile.id).filter(id => !inQuiz.includes(id) && !listed.some(item => item.section === id));
           assert.deepEqual(missing, [], `${lang} ${category}`);
         }

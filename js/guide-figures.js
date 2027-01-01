@@ -11,7 +11,9 @@ const GUIDE_BUTTON_ICONS = Object.freeze({
   sound: `<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>`,
   loop: `<path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>`,
   headphones: `<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>`,
-  mic: `<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>`
+  mic: `<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>`,
+  next: `<path d="m3 5 8 7-8 7zM12 5l8 7-8 7z"/>`,
+  again: `<path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/>`
 });
 
 // Farbe und Zeichen wie am echten Knopf. compare steht für das Paar „Deine Wahl“ und „Gesucht“.
@@ -30,7 +32,18 @@ const GUIDE_BUTTONS = Object.freeze({
   hearNote: { tone: "dark", icon: "sound" },
   noteSound: { tone: "sage", icon: "sound" },
   compare: { tone: "plain", icon: "sound" },
+  pulse: { tone: "sage" },
+  beatPulse: { tone: "sage", icon: "dot" },
+  replayBeat: { tone: "peach", icon: "sound" },
+  click: { tone: "sage", icon: "dot" },
+  playPattern: { tone: "peach", icon: "sound" },
+  tempo: { tone: "lilac" },
+  voiceRange: { tone: "sage" },
+  warmupSound: { tone: "peach" },
+  semitone: { tone: "plain" },
+  again: { tone: "plain", icon: "again" },
   loop: { tone: "plain", icon: "loop" },
+  autoNext: { tone: "plain", icon: "next" },
   listenOnly: { tone: "plain", icon: "headphones" }
 });
 
@@ -79,6 +92,11 @@ function fillGuideText(text, values) {
   return String(text || "").replace(/\{([^{}]+)\}/g, (match, key) => values[key] ?? match);
 }
 
+/** {Mi} im Text wird zur Silbe der gewählten Sprache */
+function getGuideSyllables(tonality) {
+  return Object.fromEntries(["Do", "Re", "Mi", "Me", "Fa", "Sol", "La", "Le", "Ti", "Te"].map(key => [key, `<strong><bdi>${getSolfegeSyllableName(key, tonality)}</bdi></strong>`]));
+}
+
 // ---------- Bausteine ----------
 
 const GUIDE_ROUND = value => Number(value.toFixed(1));
@@ -108,21 +126,27 @@ function buildGuideBarsSVG({ symbols, hidden, solved, rowLabels = [] }) {
     }).join("") + "</svg>";
 }
 
+/** Setzt ein Notenbild der Übung (SVG mit width und height) mittig an eine Stelle */
+function placeGuideGlyph(svg, x, y) {
+  const [, w, h] = svg.match(/width="([\d.]+)" height="([\d.]+)"/);
+  return svg.replace("<svg ", `<svg x="${GUIDE_ROUND(x - w / 2)}" y="${GUIDE_ROUND(y - h / 2)}" `);
+}
+
 /**
  * Auswahl einer Stufe als Kacheln, neue gefüllt.
- *   tiles: [{ symbol, sub, isNew }], columns = Kacheln je Reihe
+ *   tiles: [{ symbol, sub, isNew, glyph }], columns = Kacheln je Reihe, glyph = Notenbild (SVG) statt symbol
  */
 function buildGuideTilesSVG(tiles, columns = 4) {
   const boxW = KFIG_WIDTH / columns;
-  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${Math.ceil(tiles.length / columns) * 58}" aria-hidden="true" focusable="false">${tiles.map(({ symbol, sub, isNew }, i) => {
+  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${Math.ceil(tiles.length / columns) * 58}" aria-hidden="true" focusable="false">${tiles.map(({ symbol, sub, isNew, glyph }, i) => {
     const x = GUIDE_ROUND((i % columns) * boxW + 3);
     const y = Math.floor(i / columns) * 58 + 2;
     const mid = GUIDE_ROUND(x + boxW / 2 - 3);
     const on = isNew ? " is-on" : "";
     // Lange Namen wie „Mixolydisch“ kleiner statt über den Rand
-    const size = symbol.length > boxW / 11 ? "is-tiny" : "is-small";
+    const size = symbol?.length > boxW / 11 ? "is-tiny" : "is-small";
     return `<g data-kf-step="${i}"><rect class="kf-block${on}" x="${x}" y="${y}" width="${GUIDE_ROUND(boxW - 6)}" height="50" rx="12"/>` +
-      `<text class="kf-symbol ${size}${on}" x="${mid}" y="${y + 24}">${escapeHtml(symbol)}</text>` +
+      (glyph ? `<g class="guide-glyph${on}">${placeGuideGlyph(glyph, mid, y + 18)}</g>` : `<text class="kf-symbol ${size}${on}" x="${mid}" y="${y + 24}">${escapeHtml(symbol)}</text>`) +
       `<text class="kf-line-text${on}" x="${mid}" y="${y + 41}">${escapeHtml(sub)}</text></g>`;
   }).join("")}</svg>`;
 }
@@ -140,9 +164,11 @@ function playGuideBars(bars, stepMs, mark) {
 /**
  * Spielt Töne und Akkorde nach Zeitplan.
  *   steps: [{ ms, midis, dur, bass, kind, step }] – kind "cadence" klingt wie ein Akkord der Übung, step = Stelle im Bild (sonst −1)
+ *   clicks: [[ms, Instrument]] – Schläge dazu, etwa ein Vorzähler
  */
-function playGuideSteps(steps, endMs, mark) {
+function playGuideSteps(steps, endMs, mark, clicks = []) {
   const { currentId, baseAt } = startKnowledgePlayback();
+  if (clicks.length) audioEngine.playRhythmSequence(clicks, baseAt);
   steps.forEach(({ ms, midis, dur, bass = null, kind = "interval" }) => {
     audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== currentId) return;
@@ -159,7 +185,7 @@ function playGuideSteps(steps, endMs, mark) {
  * Kleine Probe-Aufgabe mit demselben Ablauf wie in der Übung: hören, antworten, vergleichen. Nichts wird gewertet
  * oder gespeichert.
  *   tasks()     [{ value, label, right }] – right ist die richtige Antwort
- *   answers(t)  [{ value, label, sub, name }] – name ausgeschrieben, für {answer} und Screenreader
+ *   answers(t)  [{ value, label, sub, name, icon }] – icon = Notenbild als SVG, name ausgeschrieben, für {answer} und Screenreader
  *   copy()      { [Aufgabe]: { ask, solved } } und wrong, darin {answer}
  *   stage(s)    Bild zu { task, answer, solved }
  *   play(s, mark) spielt { task, answer, isWrong, solved }: die Aufgabe, nach einer falschen Antwort deren Klang

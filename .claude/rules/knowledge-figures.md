@@ -55,4 +55,5 @@ Die Seiten „So funktioniert’s“ (`knowledge/guides/`, `#viewCategoryHelp`) 
 - **Stufen** kommen aus den Funktionen der Übung (`getIntervalPoolForLevel`, `getCadencePoolForLevel`, `getTabReadPlaces`), nie aus einer eigenen Liste.
 - **Übungsliste:** Name wie auf der Kachel, ein kurzer Satz. Was die Probe-Aufgabe zeigt, steht nicht noch einmal da.
 - **Knöpfe** sehen aus wie in der Übung (`GUIDE_BUTTONS`), ihre Texte stehen gemeinsam in `knowledge/copy/guides.js`, je höchstens sechs Wörter.
+- **Singen** hat keine Probe-Aufgabe: Phasen, Tonumfänge und Programme samt Dauer kommen aus [js/warmup.js](../../js/warmup.js).
 - **Test:** `scripts/tests/guide-figures.test.js`, neue Anleitungen dort in die Listen aufnehmen.

@@ -163,13 +163,16 @@
     #viewCategoryHelp .kf-block.is-on {
       fill: var(--hc-ink) !important;
     }
-    #viewCategoryHelp .kf-svg text.is-on {
+    #viewCategoryHelp .kf-svg text.is-on:not(.kf-note-bar-text) {
       fill: var(--hc-paper) !important;
     }
     [data-kf-step].is-playing > .kf-block,
     [data-kf-step].is-playing > .kf-mark {
       stroke: var(--hc-accent) !important;
       stroke-width: 4 !important;
+    }
+    :is(.guide-breath-line, .guide-siren, .guide-beat, .guide-tap-ring) {
+      stroke: var(--hc-ink) !important;
     }
     .guide-list-icon,
     .guide-button {

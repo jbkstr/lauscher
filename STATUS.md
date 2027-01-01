@@ -16,7 +16,7 @@
 
 ## Gerade in Arbeit
 
-- **Anleitungen „So funktioniert’s“** (Claude 1, Zweig `claude/project-thread-olkan6`): weniger Text, dafür Probe-Aufgaben und Grafiken. Stil freigegeben. Fertig auf DE+EN: Intervalle, Kadenzen, „Tabs lesen“, Akkorde, Modi, Solfège. Offen: die übrigen 10 in Gruppen (Melodie, Rhythmus, Aufwärmen · Notation, fünf Tabulatur-Übungen · Produktion), danach 19 Sprachen. Regeln: `--topic knowledge-figures#anleitungen`.
+- **Anleitungen „So funktioniert’s“** (Claude 1, Zweig `claude/project-thread-olkan6`): weniger Text, dafür Probe-Aufgaben und Grafiken. Stil freigegeben. Fertig auf DE+EN: Intervalle, Kadenzen, „Tabs lesen“, Akkorde, Modi, Solfège, Melodie, Rhythmus, Singen. Offen: Notation, fünf Tabulatur-Übungen, Produktion, danach 19 Sprachen. Regeln: `--topic knowledge-figures#anleitungen`.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

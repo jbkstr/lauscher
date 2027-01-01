@@ -11,11 +11,6 @@ const GUIDE_SOLFEGE_TASKS = Object.freeze({
   minor: { right: "Me", tonality: "minor", choices: ["Do", "Re", "Me", "Fa"] }
 });
 
-/** {Mi} im Text wird zur Silbe der gewählten Sprache */
-function getGuideSyllables(tonality) {
-  return Object.fromEntries(["Do", "Re", "Mi", "Me", "Fa", "Sol", "La", "Le", "Ti", "Te"].map(key => [key, `<strong><bdi>${getSolfegeSyllableName(key, tonality)}</bdi></strong>`]));
-}
-
 function getGuideSolfegeStep(task) {
   const { right, tonality } = GUIDE_SOLFEGE_TASKS[task];
   return getSolfegeFigureEntries(tonality).find(entry => entry.syllable === right);

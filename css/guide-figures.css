@@ -180,3 +180,69 @@
 /* Treppe der Solfège-Aufgabe: Stufen der anderen Hälfte treten zurück */
 .kf-mark.is-off { fill: none; stroke: none; }
 .kf-mark-text.is-off { fill: var(--raccoon-muted); }
+
+/* ---------- Melodie und Rhythmus ---------- */
+.is-answers > .k-figure-option:has(svg) {
+  padding-inline: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.is-answers > .k-figure-option svg { display: block; margin: 0 auto 2px; }
+
+.guide-glyph { color: var(--raccoon-dark); }
+.guide-glyph.is-on { color: var(--icon-ink); }
+
+.kf-svg .guide-note-question {
+  fill: currentColor;
+  font-size: 17px;
+}
+
+.kf-notation-staff .melody-staff-note.is-pending { opacity: 0.5; }
+
+.melody-staff-note.is-playing {
+  color: var(--sage-strong);
+  opacity: 1;
+}
+
+.guide-beat {
+  fill: none;
+  stroke: var(--raccoon-muted);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+
+/* Zeitstrahl nach dem Klopfen, Farben wie in der Übung */
+.guide-tap {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  color: var(--status-err-text);
+}
+
+.guide-tap.is-exact { color: var(--sage-strong); }
+.guide-tap.is-close { color: var(--peach-strong); }
+.guide-tap:is(.is-exact, .is-close) > circle:not(.guide-tap-ring) { fill: currentColor; }
+
+.guide-tap-ring {
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.5;
+}
+
+/* ---------- Singen ---------- */
+/* Wie auf der Auswahlseite: Chor-Mitte allein, darunter die vier Stimmlagen */
+.is-words > .k-figure-option.is-wide { flex-basis: 100%; }
+
+.guide-breath-area { fill: var(--sage-soft); }
+
+.guide-breath-line,
+.guide-siren {
+  fill: none;
+  stroke: var(--sage-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.is-playing > .guide-breath-area { fill: var(--sage); }
+.guide-siren { stroke: var(--lilac-strong); }

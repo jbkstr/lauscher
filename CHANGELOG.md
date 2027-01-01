@@ -8,7 +8,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The 34 knowledge articles now also have their own pages in German and English, at `lauscher.app/wissen` and `lauscher.app/knowledge`, so search engines can find them and you can share a single article. Tap a listening example to open the same spot in Lauscher, or go straight to the matching exercise. In the app, the articles stay where they are and still work offline.
 
 **Improved**
-- “How it works” is now something you try instead of something you read. For intervals, chords, cadences, solfège, modes and “Reading tabs”, a small sample task lets you listen, answer and compare. Pictures show what each level adds, and the buttons look just like they do in the exercise.
+- “How it works” is now something you try instead of something you read. For intervals, chords, cadences, melody, solfège, rhythm, modes and “Reading tabs”, a small sample task lets you listen, answer and compare. Pictures show what each level adds, and the buttons look just like they do in the exercise. The singing guide lets you hear the four warmup phases and compare the vocal ranges.
 - Lauscher is easier to find and to share. The page title now says what the app is for, search engines get a description and a sitemap, and links sent in a messenger show a preview picture with Lauschebär.
 - Each language now has its own address, such as `lauscher.app/en` or `lauscher.app/fr`. On a first visit, the app starts in that language, and links you share show a preview in yours. Your own language setting always comes first.
 

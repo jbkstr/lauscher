@@ -6,6 +6,10 @@ registerData("GUIDE_COPY", {
     try: text({ "de": "Probier es aus", "en": "Try it out" }),
     levels: text({ "de": "Was mit den Stufen dazukommt", "en": "What each level adds" }),
     symbols: text({ "de": "Die Kürzel auf den Kacheln", "en": "The symbols on the tiles" }),
+    taps: text({ "de": "Nach dem Klopfen: dein Zeitstrahl", "en": "After tapping: your timeline" }),
+    phases: text({ "de": "Die vier Phasen", "en": "The four phases" }),
+    range: text({ "de": "Welcher Tonumfang passt?", "en": "Which range fits?" }),
+    programs: text({ "de": "Die Programme", "en": "The programs" }),
     more: text({ "de": "Weitere Übungen", "en": "More exercises" }),
     buttons: text({ "de": "Knöpfe in der Übung", "en": "Buttons in the exercise" })
   },
@@ -72,9 +76,53 @@ registerData("GUIDE_COPY", {
       name: text({ "de": "Deine Wahl / Gesucht", "en": "Your pick / Target" }),
       text: text({ "de": "Nach einem Fehler beide vergleichen", "en": "Compare both after a mistake" })
     },
+    pulse: {
+      name: text({ "de": "Puls: An", "en": "Pulse: On" }),
+      text: text({ "de": "Klick unter der Melodie, an oder aus", "en": "Click under the melody, on or off" })
+    },
+    beatPulse: {
+      name: text({ "de": "Metronom (1–4)", "en": "Metronome (1–4)" }),
+      text: text({ "de": "Grundschlag noch einmal hören", "en": "Hear the basic beat again" })
+    },
+    replayBeat: {
+      name: text({ "de": "Schlag nochmal", "en": "Replay Beat" }),
+      text: text({ "de": "Nur den gesuchten Schlag hören", "en": "Hear just the beat in question" })
+    },
+    click: {
+      name: text({ "de": "Klick: An", "en": "Click: On" }),
+      text: text({ "de": "Metronom beim Klopfen, an oder aus", "en": "Metronome while tapping, on or off" })
+    },
+    playPattern: {
+      name: text({ "de": "Vorspielen", "en": "Play Pattern" }),
+      text: text({ "de": "Rhythmus vor dem Klopfen hören", "en": "Hear the rhythm before you tap" })
+    },
+    tempo: {
+      name: text({ "de": "90 BPM", "en": "90 BPM" }),
+      text: text({ "de": "Tempo langsamer oder schneller stellen", "en": "Make the tempo slower or faster" })
+    },
+    voiceRange: {
+      name: text({ "de": "Chor-Mitte", "en": "Choir Mid" }),
+      text: text({ "de": "Tonumfang wechseln", "en": "Change the vocal range" })
+    },
+    warmupSound: {
+      name: text({ "de": "Klavier + Stimme", "en": "Piano + Voice" }),
+      text: text({ "de": "Klavier, Stimme oder beides hören", "en": "Hear piano, voice or both" })
+    },
+    semitone: {
+      name: text({ "de": "−1 / +1 Halbton", "en": "−1 / +1 Semitone" }),
+      text: text({ "de": "Alles tiefer oder höher setzen", "en": "Move everything lower or higher" })
+    },
+    again: {
+      name: text({ "de": "Nochmal", "en": "Replay" }),
+      text: text({ "de": "Diese Runde wiederholen", "en": "Repeat this round" })
+    },
     loop: {
       name: text({ "de": "Schleife", "en": "Loop" }),
       text: text({ "de": "Aufgabe wiederholen, bis du ausschaltest", "en": "Repeat the task until you turn it off" })
+    },
+    autoNext: {
+      name: text({ "de": "Automatisch weiter", "en": "Auto-advance" }),
+      text: text({ "de": "Nächste Aufgabe startet von selbst", "en": "The next task starts by itself" })
     },
     listenOnly: {
       name: text({ "de": "Nur hören", "en": "Listen Only" }),

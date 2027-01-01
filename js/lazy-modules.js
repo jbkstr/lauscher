@@ -154,6 +154,14 @@ const LAZY_MODULE_SPECS = {
     deps: ["guide-figures", "knowledge-figures-scales"],
     check: () => typeof GUIDE_MODE_TASKS !== "undefined"
   },
+  "guide-figures-rhythm": {
+    deps: ["guide-figures", "knowledge-figures-rhythm"],
+    check: () => typeof GUIDE_RHYTHM_TASKS !== "undefined"
+  },
+  "guide-figures-warmup": {
+    deps: ["guide-figures", "knowledge-figures-rhythm", "warmup"],
+    check: () => typeof GUIDE_WARMUP_STEPS !== "undefined"
+  },
   "guide-figures-tablature": {
     deps: ["guide-figures"],
     check: () => typeof GUIDE_TAB_TASKS !== "undefined"
