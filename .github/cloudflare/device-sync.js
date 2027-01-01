@@ -3,11 +3,14 @@
 // Ein Kanal = ein Durable Object in der EU mit genau einem Block. Es gibt keine Liste der Kanäle, kein Konto und kein Protokoll.
 // - Sync-Revision: Anfrage nennt den Stand, den das Gerät kennt (0 = neu anlegen), Antwort den aktuellen (0 = es gibt keinen).
 //   Nur an dieser Angabe erkennt die App, dass ein Abgleich wirklich beendet ist und nicht bloß der Server fehlt.
+// - Die installierten Apps rufen von einer eigenen Herkunft aus an (APP_ORIGINS), der Browser verlangt dafür CORS-Angaben.
 // - Nach RETENTION_DAYS ohne Abruf löscht sich der Kanal selbst.
 const SYNC_PATH = /^\/sync\/([A-Za-z0-9_-]{22})$/;
 const MAX_BYTES = 1024 * 1024;
 const RETENTION_DAYS = 365;
 const DAY_MS = 24 * 60 * 60 * 1000;
+// So heißen die Seiten in den Capacitor-Apps: Android, iOS
+const APP_ORIGINS = ["https://localhost", "capacitor://localhost"];
 
 function reply(status, body = null, revision = null) {
   const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -65,9 +68,31 @@ export class SyncChannel {
   }
 }
 
+/** Nur die eigenen Apps dürfen aus einer anderen Herkunft lesen und schreiben */
+function allowApp(request, response) {
+  const origin = request.headers.get("Origin");
+  if (!APP_ORIGINS.includes(origin)) return response;
+  const allowed = new Response(response.body, response);
+  allowed.headers.set("Access-Control-Allow-Origin", origin);
+  allowed.headers.set("Access-Control-Expose-Headers", "Sync-Revision");
+  allowed.headers.set("Vary", "Origin");
+  if (request.method === "OPTIONS") {
+    allowed.headers.set("Access-Control-Allow-Methods", "GET, PUT, DELETE");
+    allowed.headers.set("Access-Control-Allow-Headers", "Sync-Revision, Content-Type");
+    allowed.headers.set("Access-Control-Max-Age", "86400");
+  }
+  return allowed;
+}
+
 export async function handleSync(request, env) {
+  return allowApp(request, await answer(request, env));
+}
+
+async function answer(request, env) {
   const channel = new URL(request.url).pathname.match(SYNC_PATH)?.[1];
   if (!channel) return reply(404);
+  // Vorab-Anfrage des Browsers, nur für die Apps
+  if (request.method === "OPTIONS" && APP_ORIGINS.includes(request.headers.get("Origin"))) return reply(204);
   if (!["GET", "PUT", "DELETE"].includes(request.method)) return reply(405);
   if (request.method === "PUT") {
     const length = Number(request.headers.get("Content-Length"));

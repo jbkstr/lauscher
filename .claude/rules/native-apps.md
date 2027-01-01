@@ -27,6 +27,8 @@ paths:
 - **Android-Rückkehr in die App:** Nach längerer Zeit im Hintergrund zeichnet die WebView manchmal erst nach einer Berührung wieder. [scripts/android/WebViewWakeGuard.java](../../scripts/android/WebViewWakeGuard.java) stößt das Zeichnen in `MainActivity.onResume()` mehrfach an. Bis zum ersten Bild ist der Fensterhintergrund zu sehen: `lauscher_window_background` (`app_window_colors.xml` in `values/` und `values-night/`, gleich `--bg-base` der Waldlichtung), vom Sync-Skript ins Theme `AppTheme.NoActionBar` eingetragen. Nicht per `setBackgroundColor` am Fenster setzen, `SystemBars` überschreibt das aus dem Theme.
 - Versionsnummern: `sync-android.sh` schreibt `versionName`/`versionCode` in `android/app/build.gradle` (plus APK-Dateiname, Marker `LAUSCHER_APK_NAMING`), `sync-ios.sh` schreibt `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` in `ios/App/App.xcodeproj/project.pbxproj`.
 
+- **Abgleich zwischen Geräten** ist die einzige Verbindung der Apps nach außen. Der Server erlaubt genau `https://localhost` (Android) und `capacitor://localhost` (iOS). `androidScheme`, `iosScheme` oder `hostname` in `capacitor.config.json` deshalb nicht ändern, sonst wären auch alle gespeicherten Daten weg.
+
 ## Brücke & Plugins
 
 - `initCapacitorNativeBridge()` (js/navigation.js, aufgerufen aus app.js) fängt die Android-Zurück-Taste ab (`handleNativeBackButton`: Onboarding → Modal → Popover → Prüfungs-Abbruch → zurück navigieren → App beenden) und stoppt Audio, wenn die App in den Hintergrund geht. **Neue Pillen-Fenster** in `PILL_POPOVER_PAIRS` eintragen (daraus lesen `hasOpenTransientPopover()` und `closeTransientPopovers()`), andere Popover-Zustände direkt in `hasOpenTransientPopover()`. Ohne Capacitor (Browser) ist die Brücke inaktiv.

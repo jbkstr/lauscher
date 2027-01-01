@@ -4,19 +4,19 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 01.01.2027, Claude 1 · veröffentlicht ist `0.70.0-beta` (Build 89), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 01.01.2027, Claude 1 · veröffentlicht ist `0.71.0-beta` (Build 90), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Claude 1 | „Geräte abgleichen“ auf lauscher.app: freiwillig, verschlüsselt, per Code, in allen 21 Sprachen (`js/device-sync.js`, `js/sync-merge.js`, Regeln in `--topic data-storage#abgleich-zwischen-geraeten`, Gründe in DECISIONS.md Nr. 15). Läuft live, Ablage in der EU. | [287](https://github.com/jbkstr/lauscher/pull/287) |
 | 01.01.2027 | Claude 1 | „Profil laden“ kann zwei Profile zusammenführen, in allen 21 Sprachen (`js/profile-merge.js`, Regeln in `--topic data-storage#profil-import-sicherung`). Übezeit zählt über Geräte zusammen und nicht doppelt. | [285](https://github.com/jbkstr/lauscher/pull/285) |
 | 01.01.2027 | Claude 1 | Neue Kontaktadresse `info@lauscher.app` in App, Rechtstexten, Seite für Lehrkräfte und Erklärung zur Barrierefreiheit. Installierte Android-Apps zeigen bis zum nächsten Release die alte Adresse, das Postfach bleibt dafür bestehen. | [286](https://github.com/jbkstr/lauscher/pull/286) |
-| 31.12.2026 | Claude 1 | Code-Umbau in 17 Schritten abgeschlossen, für Nutzer ändert sich nichts: große Dateien geteilt, Doppeltes zusammengelegt, `app.js` in benannte Start-Abschnitte gegliedert (Dateikarte: `--topic architecture`). `check-project.py` meldet ungenutzte Namen, `check-moves.py` weist reines Verschieben nach, die Suite `saved-data` hält IDs, geteilte Links und alte Profile fest, jeder Pull Request prüft den App-Start im Browser (`browser-check.py --start`). | [266](https://github.com/jbkstr/lauscher/pull/266) und folgende |
 
 ## Gerade in Arbeit
 
-- **Lauscher auf mehreren Geräten, Schritt 2** (Claude 1, Zweig `claude/project-thread-voswcc`): freiwilliger, verschlüsselter Abgleich per Code über Cloudflare. Fertig in allen 21 Sprachen: Server, App, Datenschutz, Tests. Offen: Freigabe, Merge. Danach im Deploy-Lauf ansehen, ob Cloudflare die Ablage anlegt (Recht des Tokens, `jurisdiction("eu")`).
+- **Geräte abgleichen in den installierten Apps** (Claude 1, Zweig `claude/project-thread-voswcc`): CSP und Server lassen die Android- und iOS-App zu. Fertig und im Browser gegen den Server geprüft. Offen: Freigabe, Merge, danach ein Android-Release, denn 0.71 zeigt den Abgleich nicht.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
@@ -41,7 +41,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes
 - [ ] iPhone und Android: Kombi-Prüfung Leistungsfach mit „Wie in der echten Prüfung“: ein Diktat ganz anhören (Bildschirm bleibt an), einmal stoppen und weiterhören, mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). Danach „Geräte abgleichen“ zwischen Handy und Computer: Code eintippen, QR-Code scannen, auf dem iPhone Code in die App vom Home-Bildschirm einfügen. Üben, App verlassen, auf dem anderen Gerät öffnen. Blatt mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). Danach „Geräte abgleichen“ zwischen Handy und Computer: Code eintippen, QR-Code scannen, auf dem iPhone Code in die App vom Home-Bildschirm einfügen. Nach dem nächsten Release auch Android-App ↔ lauscher.app. Üben, App verlassen, auf dem anderen Gerät öffnen. Blatt mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 

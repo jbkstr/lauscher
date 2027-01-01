@@ -385,6 +385,37 @@ module.exports = (t) => {
     assert.equal(sb.readDeviceSyncState(), null);
   });
 
+  t.test("Installierte Apps: volle Adresse, und der Server antwortet nur ihnen über die Herkunft hinweg", { tier: "fast" }, async (ctx) => {
+    const channel = "abcdefghijklmnopqrstuv";
+    assert.equal(sb.getDeviceSyncUrl(channel), `/sync/${channel}`);
+    const d = await createDevices(ctx, ["app", "browser"]);
+    sb.window.Capacitor = { isNativePlatform: () => true };
+    try {
+      assert.equal(sb.isDeviceSyncAvailable(), true);
+      assert.equal(sb.getDeviceSyncUrl(channel), `https://lauscher.app/sync/${channel}`);
+      await d.start("app");
+      assert.match(d.server.requests.at(-1), /^PUT https:\/\/lauscher\.app\/sync\/[\w-]{22}$/);
+    } finally {
+      delete sb.window.Capacitor;
+    }
+    await d.join("browser");
+
+    const ask = (origin, method, headers = {}) => d.server.fetch(`/sync/${channel}`, { method, headers: { ...(origin ? { Origin: origin } : {}), ...headers } });
+    for (const origin of ["https://localhost", "capacitor://localhost"]) {
+      const preflight = await ask(origin, "OPTIONS", { "Access-Control-Request-Method": "PUT", "Access-Control-Request-Headers": "sync-revision" });
+      assert.equal(preflight.status, 204);
+      assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), origin);
+      assert.match(preflight.headers.get("Access-Control-Allow-Methods"), /PUT/);
+      assert.match(preflight.headers.get("Access-Control-Allow-Headers"), /Sync-Revision/);
+      const missing = await ask(origin, "GET");
+      assert.deepEqual([missing.status, missing.headers.get("Access-Control-Allow-Origin"), missing.headers.get("Access-Control-Expose-Headers"), missing.headers.get("Sync-Revision")], [404, origin, "Sync-Revision", "0"]);
+    }
+    for (const origin of ["", "https://example.org", "http://localhost:8000", "https://localhost:8443", "null"]) {
+      assert.equal((await ask(origin, "OPTIONS")).status, 405, origin);
+      assert.equal((await ask(origin, "GET")).headers.has("Access-Control-Allow-Origin"), false, origin);
+    }
+  });
+
   t.test("Server: ungültige Anfragen", { tier: "fast" }, async () => {
     const server = await createServer();
     const url = "/sync/abcdefghijklmnopqrstuv";

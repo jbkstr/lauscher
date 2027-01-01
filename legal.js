@@ -277,7 +277,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Laden:</strong> Beim Import liest die App nur die von dir ausgewählte Datei. Du entscheidest, ob sie dein Profil ersetzt oder mit ihm zusammengeführt wird. Beides geschieht auf deinem Gerät. Das Laden schaltet die Übungsstatistik nicht ein. Ist sie auf deinem Gerät ausgeschaltet, übernimmt die App eine Statistik aus der Sicherung nur, wenn du das beim Laden auswählst.</li>
 </ul>
 <p>Die Sicherungsdatei ist <strong>nicht verschlüsselt</strong>. Bewahre sie deshalb so auf, wie du es für deinen Namen und deine Einstellungen für angemessen hältst.</p>
-<p id="device-sync"><strong>Abgleich zwischen deinen Geräten (freiwillig, nur Web-Version auf lauscher.app).</strong> Unter <strong>Konto → Lokal &amp; Privat → „Geräte abgleichen“</strong> kannst du deinen Stand auf mehreren Geräten gleich halten. Der Abgleich ist ausgeschaltet, bis du ihn startest oder ein Gerät mit einem Code verbindest. Ist im Entdecker-Modus eine Eltern-PIN eingerichtet, fragt die App vorher danach.</p>
+<p id="device-sync"><strong>Abgleich zwischen deinen Geräten (freiwillig, auf lauscher.app und in den Apps für Android und iOS).</strong> Unter <strong>Konto → Lokal &amp; Privat → „Geräte abgleichen“</strong> kannst du deinen Stand auf mehreren Geräten gleich halten. Der Abgleich ist ausgeschaltet, bis du ihn startest oder ein Gerät mit einem Code verbindest. Ist im Entdecker-Modus eine Eltern-PIN eingerichtet, fragt die App vorher danach.</p>
 <ul>
   <li><strong>Was abgeglichen wird:</strong> Name, Rolle, Instrumente, Schwerpunkte, Ziele, Lernpfad, Übungsstand, Prüfungsergebnisse, Hörvergleiche, Meilensteine, gesehene Hinweise, Übe-Mixe, gemerkte Übungen, Metronom-Profile und eigene Farbschemata. Die Übungsstatistik gibt nur ein Gerät ab, auf dem sie eingeschaltet ist. Nicht dabei sind Darstellung, Sprache, Klang- und App-Einstellungen, Übe-Erinnerungen und die Eltern-PIN.</li>
   <li><strong>Verschlüsselung:</strong> Dein Gerät erzeugt einen zufälligen Code und daraus einen Schlüssel. Es verschlüsselt den Stand, bevor es ihn überträgt. Code und Schlüssel schickt Lauscher nicht an den Server. Ich und der Hosting-Anbieter können den Inhalt deshalb nicht lesen. Wer deinen Code kennt, kann den Stand lesen, ändern und löschen. Gib ihn nur auf deinen eigenen Geräten ein.</li>
@@ -329,11 +329,11 @@ const LAUSCHER_LEGAL_DOCS = {
     <tr><td>Start nach dem Einschalten des Geräts, Gerät kurz aktiv halten</td><td>Geplante Übe-Erinnerungen nach einem Neustart des Geräts wieder einrichten und anzeigen</td><td>wird nicht abgefragt; nur für die Übe-Erinnerung</td></tr>
     <tr><td>Speicher (nur bis Android 10)</td><td>Profil-Sicherung im Ordner „Dokumente/Lauscher“</td><td>nur beim lokalen Speichern einer Sicherung</td></tr>
     <tr><td>Audio-Einstellungen</td><td>Klangausgabe und Mikrofon-Betrieb für Stimmgerät und Singübungen einrichten</td><td>wird nicht abgefragt</td></tr>
-    <tr><td>Internet</td><td>Standard-Berechtigung des verwendeten App-Rahmens (Capacitor); Lauscher nutzt sie nicht, um Daten zu senden oder Inhalte nachzuladen</td><td>wird nicht abgefragt</td></tr>
+    <tr><td>Internet</td><td>Freiwilliger Abgleich zwischen deinen Geräten über lauscher.app (Abschnitt 4); Inhalte lädt die App nicht nach</td><td>nur wenn du den Abgleich einschaltest, ohne zusätzliche Abfrage</td></tr>
   </tbody>
 </table></div>
 <p>Die iOS-App (auch auf iPad und Apple-Silicon-Macs) fragt bei Bedarf nach der Mikrofonfreigabe, wenn du das Stimmgerät oder eine Singübung startest, nach der Erlaubnis für Benachrichtigungen, wenn du die Übe-Erinnerung einschaltest, sowie nach der Bluetooth-Freigabe, wenn du in den MIDI-Einstellungen nach einem kabellosen Bluetooth-MIDI-Instrument suchst (gespielte Töne werden nicht aufgezeichnet oder übertragen; USB-MIDI funktioniert ohne zusätzliche Abfrage). Den Standort nutzt sie nicht.</p>
-<p>Beim Üben senden die installierten Apps weder Ton noch Lernprofil an mich.</p>
+<p>Beim Üben senden die installierten Apps weder Ton noch Lernprofil an mich. Eine Verbindung zu lauscher.app bauen sie nur auf, wenn du den Abgleich zwischen deinen Geräten nutzt. Dabei verarbeitet Cloudflare deine Verbindungsdaten (Abschnitte 4 und 6).</p>
 
 <h3>8. Wie Lauscher Aufgaben auswählt</h3>
 <p>Lauscher wertet deinen Lernstand auf deinem Gerät aus und lässt dich zum Beispiel schwierige Aufgaben häufiger üben. Diese Auswahl hat keine rechtlichen oder ähnlich erheblichen Folgen für dich (Art. 22 DSGVO). Ich verkaufe keine Daten und erstelle keine Werbeprofile. Die App enthält keine Werbe-, Analyse- oder Tracking-Bibliotheken.</p>
@@ -457,7 +457,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Load:</strong> When importing, the app only reads the file you select. You decide whether it replaces your profile or is merged with it. Both happen on your device. Loading a backup does not turn on the practice statistics. If they are turned off on your device, the app adopts statistics from the backup only if you choose this when loading.</li>
 </ul>
 <p>The backup file is <strong>not encrypted</strong>, so keep it in a place you consider appropriate for your name and settings.</p>
-<p id="device-sync"><strong>Syncing between your devices (optional, only in the web version at lauscher.app).</strong> Under <strong>Account → Local &amp; Private → “Sync devices”</strong> you can keep your progress the same on several devices. Syncing is off until you start it or connect a device with a code. If a parent PIN is set up in Explorer Mode, the app asks for it first.</p>
+<p id="device-sync"><strong>Syncing between your devices (optional, at lauscher.app and in the Android and iOS apps).</strong> Under <strong>Account → Local &amp; Private → “Sync devices”</strong> you can keep your progress the same on several devices. Syncing is off until you start it or connect a device with a code. If a parent PIN is set up in Explorer Mode, the app asks for it first.</p>
 <ul>
   <li><strong>What is synced:</strong> name, role, instruments, focus areas, goals, learning path, practice progress, exam results, listening comparisons, milestones, hints already seen, practice mixes, saved exercises, metronome profiles and custom color themes. A device only contributes practice statistics if they are turned on there. Appearance, language, sound and app settings, practice reminders and the parent PIN are not included.</li>
   <li><strong>Encryption:</strong> Your device creates a random code and derives a key from it. It encrypts your progress before sending it. Lauscher does not send the code or the key to the server. This means that neither I nor the hosting provider can read the content. Anyone who knows your code can read, change and delete it. Only enter it on your own devices.</li>
@@ -509,11 +509,11 @@ const LAUSCHER_LEGAL_DOCS = {
     <tr><td>Run at startup, keep device awake briefly</td><td>Setting up scheduled practice reminders again after the device restarts, and showing them</td><td>not requested; only for the practice reminder</td></tr>
     <tr><td>Storage (up to Android 10 only)</td><td>Saving a profile backup to “Documents/Lauscher”</td><td>only when you save a backup locally</td></tr>
     <tr><td>Audio settings</td><td>Setting up sound output and microphone operation for the tuner and the singing exercises</td><td>not requested</td></tr>
-    <tr><td>Internet</td><td>Default permission of the app framework used (Capacitor); Lauscher does not use it to send data or load content</td><td>not requested</td></tr>
+    <tr><td>Internet</td><td>Optional syncing between your devices via lauscher.app (section 4); the app does not load content from the internet</td><td>only when you turn on syncing, without a separate prompt</td></tr>
   </tbody>
 </table></div>
 <p>The iOS app (including on iPad and Apple Silicon Macs) requests microphone access if needed when you start the tuner or a singing exercise, permission for notifications when you turn on practice reminders, and Bluetooth access only when you search for a wireless Bluetooth MIDI instrument in MIDI settings (played notes are never recorded or transmitted; USB MIDI works without an extra prompt). It does not use location.</p>
-<p>When you practice, the installed apps send me neither audio nor your learning profile.</p>
+<p>When you practice, the installed apps send me neither audio nor your learning profile. They only connect to lauscher.app if you use syncing between your devices. Cloudflare then processes your connection data (sections 4 and 6).</p>
 
 <h3>8. How Lauscher selects tasks</h3>
 <p>Lauscher uses your progress on your device to give you more practice with tasks you find difficult. This selection has no legal or similarly significant effects on you (Art. 22 GDPR). I do not sell data or create advertising profiles. The app contains no advertising, analytics or tracking libraries.</p>
