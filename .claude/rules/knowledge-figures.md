@@ -22,6 +22,8 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 - **Rahmen:** `registerKnowledgeFigure(id, def)` und `${renderKnowledgeFigureHTML(id)}` im Renderer. Auswahl, Bild, Bildunterschrift, Hörknöpfe, Ansage, Fokus und wandernde Marken laufen von selbst, die Felder von `def` stehen in [js/knowledge-figures.js](../../js/knowledge-figures.js). `bindKnowledgeAudioButtons` bindet die Grafiken mit.
 - **Klaviatur:** `buildFigureKeyboardSVG` mit Tönen, Klammern (`buildFigureStackBrackets`: Halbtöne) und Wanderpfeilen. Tonumfang innerhalb einer Grafik gleich lassen, damit man vergleichen kann.
 - **Stimmenlinien:** `buildFigureVoiceLinesSVG` für Stimmführung, Basslinien, Melodien und Kontrapunkt. Liegende Töne sind breite Linien.
+- **Tonarten** (`js/knowledge-figures-keys.js`): `getFigureKey(pos)` liefert Namen, Vorzeichen und Grundtöne nach dem Platz im Zirkel (−6 bis 6). `buildFigureCircleSVG` (Zirkel mit Feldern und Wegen), `buildFigureStaffSVG` (Notenzeile) und `buildFigureSharedTones` (gemeinsame Töne) sind auch anderswo nutzbar. Ein durch ein Vorzeichen veränderter Ton ist dunkel (`is-altered`).
+- **Tonnamen im Text:** `{fis}` in `knowledge/copy/keys.js` und `circle.js` füllt `fillKeyFigureText` in der eingestellten Schreibweise.
 - **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen) und `.is-recipe` (Bauplan-Raster).
 - **Ton:** `playKnowledgeChord` und `playKnowledgeChordSequence` (js/knowledge-demos.js). `onStep` meldet den hörbaren Schritt für die Hervorhebung.
 - **Farben:** Grundton Salbei, Terz Pfirsich, Quinte Flieder, Septime dunkel, Farbton umrandet, überall gleich und nie ohne Zahl oder Tonnamen. Tonnamen über `formatFigureToneName`, damit H/B und Es/E♭ der Einstellung folgen.
