@@ -11,6 +11,8 @@ const dataKeys = {
   CADENCE_ENCYCLOPEDIA: "cadenceEncyclopedia",
   CHORDS_ENCYCLOPEDIA: "chordsEncyclopedia",
   CHORDS_REFERENCE_COPY: "chordsReferenceCopy",
+  RHYTHM_REFERENCE_COPY: "rhythmReferenceCopy",
+  NOTATION_REFERENCE_COPY: "notationReferenceCopy",
   PRODUCTION_REFERENCE_COPY: "productionReferenceCopy",
   MELODY_REFERENCE_COPY: "melodyReferenceCopy",
   COUNTERPOINT_REFERENCE_COPY: "counterpointReferenceCopy",

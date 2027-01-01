@@ -5953,11 +5953,7 @@ button.account-row:focus-visible {
 #viewKnowledgeDetail .overtone-btn,
 #viewKnowledgeDetail .chord-degree-btn,
 #viewKnowledgeDetail .nts-card,
-#viewKnowledgeDetail .nts-flow-card,
 #viewKnowledgeDetail .nts-svg-box,
-#viewKnowledgeDetail .nts-flow-svg-box,
-#viewKnowledgeDetail .nts-ladder-step,
-#viewKnowledgeDetail .nts-tempo-chip-btn,
 #viewKnowledgeDetail .k-sibling-bar,
 #viewCategoryHelp .article-highlight-box,
 #viewCategoryHelp .k-meta-box,
@@ -5976,7 +5972,6 @@ button.account-row:focus-visible {
 #viewKnowledgeDetail .chord-symbol-row,
 #viewKnowledgeDetail .prod-band-card,
 #viewKnowledgeDetail .nts-card,
-#viewKnowledgeDetail .nts-flow-card,
 #viewCategoryHelp .article-highlight-box {
   border-radius: var(--radius-md);
   padding: 0.75rem 0.88rem;
@@ -5986,9 +5981,6 @@ button.account-row:focus-visible {
 #viewKnowledgeDetail .chord-symbol-row,
 #viewKnowledgeDetail .prod-band-card,
 #viewKnowledgeDetail .nts-card,
-#viewKnowledgeDetail .nts-flow-card,
-#viewKnowledgeDetail .nts-ladder-step,
-#viewKnowledgeDetail .nts-tempo-chip-btn,
 #viewKnowledgeDetail .k-sibling-bar {
   background: var(--bg-base);
 }

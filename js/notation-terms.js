@@ -35,9 +35,9 @@ const NOTATION_TERMS_CATALOG = [
   { id: "adagio",      group: "tempo", level: 2, term: "Adagio",        abbr: "Adagio",  svgKey: "adagio",      canBeSymbolChoice: false, audioDemo: "tempo-adagio",   bpmHint: "60–72 BPM",   confusables: ["largo", "andante", "moderato", "ritardando"] },
   { id: "andante",     group: "tempo", level: 2, term: "Andante",       abbr: "Andante", svgKey: "andante",     canBeSymbolChoice: false, audioDemo: "tempo-andante",  bpmHint: "76–96 BPM",   confusables: ["adagio", "moderato", "allegretto", "largo"] },
   { id: "moderato",    group: "tempo", level: 2, term: "Moderato",      abbr: "Moderato",svgKey: "moderato",    canBeSymbolChoice: false, audioDemo: "tempo-moderato", bpmHint: "98–116 BPM",  confusables: ["andante", "allegretto", "allegro", "adagio"] },
-  { id: "allegretto",  group: "tempo", level: 2, term: "Allegretto",    abbr: "Allegretto", svgKey: "allegretto", canBeSymbolChoice: false, audioDemo: null,           bpmHint: "112–124 BPM", confusables: ["allegro", "moderato", "andante", "vivace"] },
+  { id: "allegretto",  group: "tempo", level: 2, term: "Allegretto",    abbr: "Allegretto", svgKey: "allegretto", canBeSymbolChoice: false, audioDemo: "tempo-allegretto",           bpmHint: "112–124 BPM", confusables: ["allegro", "moderato", "andante", "vivace"] },
   { id: "allegro",     group: "tempo", level: 2, term: "Allegro",       abbr: "Allegro", svgKey: "allegro",     canBeSymbolChoice: false, audioDemo: "tempo-allegro",  bpmHint: "120–152 BPM", confusables: ["allegretto", "vivace", "presto", "moderato"] },
-  { id: "vivace",      group: "tempo", level: 2, term: "Vivace",        abbr: "Vivace",  svgKey: "vivace",      canBeSymbolChoice: false, audioDemo: null,             bpmHint: "148–172 BPM", confusables: ["allegro", "presto", "allegretto", "scherzando"] },
+  { id: "vivace",      group: "tempo", level: 2, term: "Vivace",        abbr: "Vivace",  svgKey: "vivace",      canBeSymbolChoice: false, audioDemo: "tempo-vivace",             bpmHint: "148–172 BPM", confusables: ["allegro", "presto", "allegretto", "scherzando"] },
   { id: "presto",      group: "tempo", level: 2, term: "Presto",        abbr: "Presto",  svgKey: "presto",      canBeSymbolChoice: false, audioDemo: "tempo-presto",   bpmHint: "168–200 BPM", confusables: ["vivace", "allegro", "largo", "accelerando"] },
   { id: "ritardando",  group: "tempo", level: 2, term: "Ritardando / Rallentando", abbr: "rit. / rall.", svgKey: "ritardando", canBeSymbolChoice: true, audioDemo: "tempo-rit", confusables: ["accelerando", "a-tempo", "meno-mosso", "fermata"] },
   { id: "accelerando", group: "tempo", level: 2, term: "Accelerando",   abbr: "accel.",  svgKey: "accelerando", canBeSymbolChoice: true,  audioDemo: "tempo-accel",    confusables: ["ritardando", "piu-mosso", "a-tempo", "rubato"] },
@@ -619,8 +619,10 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
   };
 
   const drawBox = (x, w, label, tint = "currentColor", tintOpacity = 0.08) => `
-    <rect x="${x + 6}" y="42" width="${w - 12}" height="26" rx="7" fill="${tint}" fill-opacity="${tintOpacity}" stroke="${tint}" stroke-opacity="0.34" stroke-width="1.2"/>
-    <text x="${x + w / 2}" y="60" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="15.5" font-weight="700" fill="currentColor">${label}</text>
+    <g data-flow-part="${label}">
+      <rect x="${x + 6}" y="42" width="${w - 12}" height="26" rx="7" fill="${tint}" fill-opacity="${tintOpacity}" stroke="${tint}" stroke-opacity="0.34" stroke-width="1.2"/>
+      <text x="${x + w / 2}" y="60" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="15.5" font-weight="700" fill="currentColor">${label}</text>
+    </g>
   `;
 
   const barline = (x) => `<line x1="${x}" y1="40" x2="${x}" y2="70" stroke="currentColor" stroke-width="1.35" opacity="0.55"/>`;
@@ -757,7 +759,269 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
 // HÖRBEISPIELE NUR FÜR DAS WISSENSMODUL (WebAudio, iOS-sicher)
 // =========================================================================
 
-function playNotationTermDemo(demoId) {
+/**
+ * Töne eines Hörbeispiels: [{ notes, t, dur, vel, legato, staccato }], Zeiten in Sekunden.
+ * Auch die Bilder im Wissen entstehen daraus (js/knowledge-figures-marks.js), sie zeigen also genau, was klingt.
+ */
+function getNotationTermDemoEvents(demoId) {
+  let events = [];
+  const playSeq = list => { events = list; };
+  const playTempoPhrase = (bpm) => {
+    const step = 60 / bpm;
+    const melody = ["C4", "D4", "E4", "G4", "C5"];
+    playSeq(melody.map((n, i) => ({
+      notes: n,
+      t: i * step,
+      dur: i === melody.length - 1 ? step * 1.45 : step * 0.92,
+      vel: i === 0 || i === melody.length - 1 ? 0.78 : 0.66,
+      legato: "melody"
+    })));
+  };
+
+  switch (demoId) {
+    // --- Dynamik ---
+    case "dyn-scale": {
+      const vels = [0.14, 0.28, 0.44, 0.62, 0.82, 1.0];
+      playSeq(vels.map((v, i) => ({
+        notes: ["C4", "E4", "G4"],
+        t: i * 0.52,
+        dur: 0.46,
+        vel: v
+      })));
+      break;
+    }
+    case "dyn-ppp": playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.2, vel: 0.11 }]); break;
+    case "dyn-pp":  playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.15, vel: 0.18 }]); break;
+    case "dyn-p":   playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.30 }]); break;
+    case "dyn-mp":  playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.46 }]); break;
+    case "dyn-mf":  playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.64 }]); break;
+    case "dyn-f":   playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.84 }]); break;
+    case "dyn-ff":  playSeq([{ notes: ["C4", "E4", "G4", "C5"], t: 0, dur: 1.2, vel: 0.96 }]); break;
+    case "dyn-fff": playSeq([{ notes: ["C3", "C4", "E4", "G4", "C5"], t: 0, dur: 1.3, vel: 1.0 }]); break;
+    case "dyn-cresc": {
+      const notes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
+      playSeq(notes.map((n, i) => ({
+        notes: n, t: i * 0.28, dur: 0.32, vel: 0.16 + (i / (notes.length - 1)) * 0.84, legato: "melody"
+      })));
+      break;
+    }
+    case "dyn-decresc": {
+      const notes = ["C5", "B4", "A4", "G4", "F4", "E4", "D4", "C4"];
+      playSeq(notes.map((n, i) => ({
+        notes: n, t: i * 0.28, dur: 0.32, vel: 1.0 - (i / (notes.length - 1)) * 0.84, legato: "melody"
+      })));
+      break;
+    }
+    case "dyn-sfz":
+      playSeq([
+        { notes: "C4", t: 0.0, dur: 0.34, vel: 0.34 },
+        { notes: "D4", t: 0.38, dur: 0.34, vel: 0.34 },
+        { notes: ["E4", "G4", "C5"], t: 0.76, dur: 0.55, vel: 1.0 },
+        { notes: "D4", t: 1.36, dur: 0.34, vel: 0.34 },
+        { notes: "C4", t: 1.74, dur: 0.55, vel: 0.34 }
+      ]);
+      break;
+    case "dyn-fp":
+      playSeq([
+        { notes: ["C4", "E4", "G4"], t: 0.0, dur: 0.36, vel: 0.98 },
+        { notes: "E4", t: 0.42, dur: 0.35, vel: 0.24, legato: "melody" },
+        { notes: "F4", t: 0.78, dur: 0.35, vel: 0.24, legato: "melody" },
+        { notes: "G4", t: 1.14, dur: 0.65, vel: 0.24, legato: "melody" }
+      ]);
+      break;
+    case "dyn-subito-p":
+      playSeq([
+        { notes: ["C4", "E4", "G4"], t: 0.0, dur: 0.34, vel: 0.92 },
+        { notes: ["D4", "F4", "A4"], t: 0.38, dur: 0.34, vel: 0.95 },
+        { notes: ["E4", "G4", "C5"], t: 0.76, dur: 0.42, vel: 0.98 },
+        { notes: "G4", t: 1.28, dur: 0.42, vel: 0.18, legato: "melody" },
+        { notes: "E4", t: 1.72, dur: 0.42, vel: 0.17, legato: "melody" },
+        { notes: "C4", t: 2.16, dur: 0.72, vel: 0.16, legato: "melody" }
+      ]);
+      break;
+    case "dyn-morendo": {
+      const seq = [
+        { notes: "G4", t: 0.0,  dur: 0.46, vel: 0.52 },
+        { notes: "F4", t: 0.48, dur: 0.52, vel: 0.38 },
+        { notes: "E4", t: 1.04, dur: 0.62, vel: 0.26 },
+        { notes: "D4", t: 1.72, dur: 0.74, vel: 0.17 },
+        { notes: "C4", t: 2.52, dur: 1.05, vel: 0.11 }
+      ];
+      playSeq(seq.map(s => ({ ...s, legato: "melody" })));
+      break;
+    }
+
+    // --- Tempo & Agogik ---
+    case "tempo-largo":    playTempoPhrase(52); break;
+    case "tempo-adagio":   playTempoPhrase(66); break;
+    case "tempo-andante":  playTempoPhrase(86); break;
+    case "tempo-moderato": playTempoPhrase(108); break;
+    case "tempo-allegretto": playTempoPhrase(118); break;
+    case "tempo-allegro":  playTempoPhrase(138); break;
+    case "tempo-vivace":   playTempoPhrase(160); break;
+    case "tempo-presto":   playTempoPhrase(182); break;
+    case "tempo-rit":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.30, vel: 0.72, legato: "melody" },
+        { notes: "D4", t: 0.30, dur: 0.34, vel: 0.70, legato: "melody" },
+        { notes: "E4", t: 0.64, dur: 0.42, vel: 0.68, legato: "melody" },
+        { notes: "F4", t: 1.06, dur: 0.54, vel: 0.64, legato: "melody" },
+        { notes: "G4", t: 1.60, dur: 0.70, vel: 0.60, legato: "melody" },
+        { notes: "C5", t: 2.30, dur: 1.10, vel: 0.62, legato: "melody" }
+      ]);
+      break;
+    case "tempo-accel":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.62, vel: 0.62, legato: "melody" },
+        { notes: "D4", t: 0.62, dur: 0.50, vel: 0.66, legato: "melody" },
+        { notes: "E4", t: 1.12, dur: 0.40, vel: 0.72, legato: "melody" },
+        { notes: "F4", t: 1.52, dur: 0.32, vel: 0.76, legato: "melody" },
+        { notes: "G4", t: 1.84, dur: 0.25, vel: 0.82, legato: "melody" },
+        { notes: "A4", t: 2.09, dur: 0.20, vel: 0.86, legato: "melody" },
+        { notes: "C5", t: 2.29, dur: 0.65, vel: 0.92, legato: "melody" }
+      ]);
+      break;
+    case "tempo-fermata":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.38, vel: 0.70, legato: "melody" },
+        { notes: "E4", t: 0.40, dur: 0.38, vel: 0.72, legato: "melody" },
+        { notes: "G4", t: 0.80, dur: 1.65, vel: 0.82, legato: "melody" },
+        { notes: "C5", t: 2.55, dur: 0.85, vel: 0.76, legato: "melody" }
+      ]);
+      break;
+
+    // --- Artikulation & Verzierungen ---
+    case "art-staccato":
+      // Etwa der halbe Notenwert
+      playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
+        notes: n, t: i * 0.38, dur: 0.18, vel: 0.74, staccato: true
+      })));
+      break;
+    case "art-staccatissimo":
+      // Dieselbe Tonfolge wie beim Staccato, jeder Ton nur halb so lang
+      playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
+        notes: n, t: i * 0.38, dur: 0.07, vel: 0.86, staccato: true
+      })));
+      break;
+    case "art-tenuto":
+      playSeq(["C4", "D4", "E4", "G4"].map((n, i) => ({
+        notes: n, t: i * 0.56, dur: 0.54, vel: 0.78, legato: "melody"
+      })));
+      break;
+    case "art-accent":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.36, vel: 1.00 },
+        { notes: "D4", t: 0.40, dur: 0.36, vel: 0.38 },
+        { notes: "E4", t: 0.80, dur: 0.36, vel: 0.38 },
+        { notes: "G4", t: 1.20, dur: 0.42, vel: 1.00 },
+        { notes: "F4", t: 1.66, dur: 0.36, vel: 0.38 },
+        { notes: "E4", t: 2.06, dur: 0.52, vel: 0.42 }
+      ]);
+      break;
+    case "art-marcato":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.24, vel: 1.00 },
+        { notes: "E4", t: 0.36, dur: 0.24, vel: 1.00 },
+        { notes: "G4", t: 0.72, dur: 0.24, vel: 1.00 },
+        { notes: "C5", t: 1.08, dur: 0.55, vel: 1.00 }
+      ]);
+      break;
+    case "art-legato":
+      playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
+        notes: n, t: i * 0.42, dur: 0.52, vel: 0.68, legato: "melody"
+      })));
+      break;
+    case "art-tie":
+      // Ein langer gebundener Ton (2+2 Schläge = 1 durchklingender Ton)
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.42, vel: 0.66, legato: "melody" },
+        { notes: "E4", t: 0.44, dur: 1.65, vel: 0.76, legato: "melody" },
+        { notes: "G4", t: 2.15, dur: 0.65, vel: 0.68, legato: "melody" }
+      ]);
+      break;
+    case "orn-trill": {
+      const trillNotes = ["E4", "F4", "E4", "F4", "E4", "F4", "E4", "F4", "E4", "D4", "E4"];
+      playSeq(trillNotes.map((n, i) => ({
+        notes: n,
+        t: i * 0.11,
+        dur: i === trillNotes.length - 1 ? 0.75 : 0.14,
+        vel: i === trillNotes.length - 1 ? 0.78 : 0.68,
+        legato: "melody"
+      })));
+      break;
+    }
+    case "orn-mordent":
+      playSeq([
+        { notes: "G4",  t: 0.00, dur: 0.14, vel: 0.76, legato: "melody" },
+        { notes: "F#4", t: 0.11, dur: 0.14, vel: 0.66, legato: "melody" },
+        { notes: "G4",  t: 0.22, dur: 0.95, vel: 0.78, legato: "melody" }
+      ]);
+      break;
+    case "orn-turn":
+      playSeq([
+        { notes: "A4",  t: 0.00, dur: 0.16, vel: 0.72, legato: "melody" },
+        { notes: "G4",  t: 0.14, dur: 0.16, vel: 0.72, legato: "melody" },
+        { notes: "F#4", t: 0.28, dur: 0.16, vel: 0.70, legato: "melody" },
+        { notes: "G4",  t: 0.42, dur: 0.95, vel: 0.80, legato: "melody" }
+      ]);
+      break;
+    case "orn-grace":
+      playSeq([
+        { notes: "F#4", t: 0.00, dur: 0.14, vel: 0.62, legato: "melody" },
+        { notes: "G4",  t: 0.09, dur: 0.95, vel: 0.84, legato: "melody" }
+      ]);
+      break;
+    case "orn-arpeggio":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 1.25, vel: 0.72 },
+        { notes: "E4", t: 0.09, dur: 1.16, vel: 0.74 },
+        { notes: "G4", t: 0.18, dur: 1.07, vel: 0.76 },
+        { notes: "C5", t: 0.27, dur: 0.98, vel: 0.82 }
+      ]);
+      break;
+    case "orn-glissando": {
+      const run = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
+      playSeq(run.map((n, i) => ({
+        notes: n, t: i * 0.075, dur: i === run.length - 1 ? 0.85 : 0.18, vel: 0.64 + i * 0.03, legato: "melody"
+      })));
+      break;
+    }
+    case "orn-tremolo": {
+      // Wie im Bild: ein einziger Ton, schnell wiederholt
+      const notes = Array.from({ length: 14 }, () => "G4");
+      playSeq(notes.map((n, i) => ({
+        notes: n, t: i * 0.095, dur: i === notes.length - 1 ? 0.5 : 0.14, vel: 0.66
+      })));
+      break;
+    }
+    case "play-8va":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.30, vel: 0.68, legato: "melody" },
+        { notes: "E4", t: 0.30, dur: 0.30, vel: 0.68, legato: "melody" },
+        { notes: "G4", t: 0.60, dur: 0.42, vel: 0.72, legato: "melody" },
+        { notes: "C5", t: 1.22, dur: 0.30, vel: 0.76, legato: "melody" },
+        { notes: "E5", t: 1.52, dur: 0.30, vel: 0.76, legato: "melody" },
+        { notes: "G5", t: 1.82, dur: 0.60, vel: 0.80, legato: "melody" }
+      ]);
+      break;
+    case "play-8vb":
+      playSeq([
+        { notes: "C4", t: 0.00, dur: 0.30, vel: 0.72, legato: "melody" },
+        { notes: "E4", t: 0.30, dur: 0.30, vel: 0.72, legato: "melody" },
+        { notes: "G4", t: 0.60, dur: 0.42, vel: 0.74, legato: "melody" },
+        { notes: "C3", t: 1.22, dur: 0.30, vel: 0.76, legato: "melody" },
+        { notes: "E3", t: 1.52, dur: 0.30, vel: 0.76, legato: "melody" },
+        { notes: "G3", t: 1.82, dur: 0.60, vel: 0.80, legato: "melody" }
+      ]);
+      break;
+    default:
+      break;
+  }
+  return events;
+}
+
+/** onStep(i) folgt den hörbaren Anschlägen, gleichzeitige Töne sind einer. −1 am Ende oder bei Abbruch. */
+function playNotationTermDemo(demoId, onStep = null) {
   if (!demoId || typeof audioEngine === "undefined") return;
   if (typeof prepareAudioNonBlocking === "function") {
     prepareAudioNonBlocking();
@@ -766,271 +1030,25 @@ function playNotationTermDemo(demoId) {
     if (!audioEngine?.isInitialized || !audioEngine?.rawCtx) return;
     audioEngine.stopPlayback();
     const base = (audioEngine.rawCtx.currentTime || 0) + 0.05;
-    const playSeq = (events) => {
-      events.forEach(ev => {
-        audioEngine.playStep(
-          Array.isArray(ev.notes) ? ev.notes : [ev.notes],
-          ev.dur || 0.45,
-          ev.bass || null,
-          ev.mode || "interval",
-          {
-            atTime: base + (ev.t || 0),
-            velocity: ev.vel !== undefined ? ev.vel : 0.72,
-            legato: ev.legato !== undefined ? ev.legato : false,
-            staccato: Boolean(ev.staccato)
-          }
-        );
-      });
-    };
-
-    const playTempoPhrase = (bpm) => {
-      const step = 60 / bpm;
-      const melody = ["C4", "D4", "E4", "G4", "C5"];
-      playSeq(melody.map((n, i) => ({
-        notes: n,
-        t: i * step,
-        dur: i === melody.length - 1 ? step * 1.45 : step * 0.92,
-        vel: i === 0 || i === melody.length - 1 ? 0.78 : 0.66,
-        legato: "melody"
-      })));
-    };
-
-    switch (demoId) {
-      // --- Dynamik ---
-      case "dyn-scale": {
-        const vels = [0.14, 0.28, 0.44, 0.62, 0.82, 1.0];
-        playSeq(vels.map((v, i) => ({
-          notes: ["C4", "E4", "G4"],
-          t: i * 0.52,
-          dur: 0.46,
-          vel: v
-        })));
-        break;
-      }
-      case "dyn-ppp": playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.2, vel: 0.11 }]); break;
-      case "dyn-pp":  playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.15, vel: 0.18 }]); break;
-      case "dyn-p":   playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.30 }]); break;
-      case "dyn-mp":  playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.46 }]); break;
-      case "dyn-mf":  playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.64 }]); break;
-      case "dyn-f":   playSeq([{ notes: ["C4", "E4", "G4"], t: 0, dur: 1.1, vel: 0.84 }]); break;
-      case "dyn-ff":  playSeq([{ notes: ["C4", "E4", "G4", "C5"], t: 0, dur: 1.2, vel: 0.96 }]); break;
-      case "dyn-fff": playSeq([{ notes: ["C3", "C4", "E4", "G4", "C5"], t: 0, dur: 1.3, vel: 1.0 }]); break;
-      case "dyn-cresc": {
-        const notes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
-        playSeq(notes.map((n, i) => ({
-          notes: n, t: i * 0.28, dur: 0.32, vel: 0.16 + (i / (notes.length - 1)) * 0.84, legato: "melody"
-        })));
-        break;
-      }
-      case "dyn-decresc": {
-        const notes = ["C5", "B4", "A4", "G4", "F4", "E4", "D4", "C4"];
-        playSeq(notes.map((n, i) => ({
-          notes: n, t: i * 0.28, dur: 0.32, vel: 1.0 - (i / (notes.length - 1)) * 0.84, legato: "melody"
-        })));
-        break;
-      }
-      case "dyn-sfz":
-        playSeq([
-          { notes: "C4", t: 0.0, dur: 0.34, vel: 0.34 },
-          { notes: "D4", t: 0.38, dur: 0.34, vel: 0.34 },
-          { notes: ["E4", "G4", "C5"], t: 0.76, dur: 0.55, vel: 1.0 },
-          { notes: "D4", t: 1.36, dur: 0.34, vel: 0.34 },
-          { notes: "C4", t: 1.74, dur: 0.55, vel: 0.34 }
-        ]);
-        break;
-      case "dyn-fp":
-        playSeq([
-          { notes: ["C4", "E4", "G4"], t: 0.0, dur: 0.36, vel: 0.98 },
-          { notes: "E4", t: 0.42, dur: 0.35, vel: 0.24, legato: "melody" },
-          { notes: "F4", t: 0.78, dur: 0.35, vel: 0.24, legato: "melody" },
-          { notes: "G4", t: 1.14, dur: 0.65, vel: 0.24, legato: "melody" }
-        ]);
-        break;
-      case "dyn-subito-p":
-        playSeq([
-          { notes: ["C4", "E4", "G4"], t: 0.0, dur: 0.34, vel: 0.92 },
-          { notes: ["D4", "F4", "A4"], t: 0.38, dur: 0.34, vel: 0.95 },
-          { notes: ["E4", "G4", "C5"], t: 0.76, dur: 0.42, vel: 0.98 },
-          { notes: "G4", t: 1.28, dur: 0.42, vel: 0.18, legato: "melody" },
-          { notes: "E4", t: 1.72, dur: 0.42, vel: 0.17, legato: "melody" },
-          { notes: "C4", t: 2.16, dur: 0.72, vel: 0.16, legato: "melody" }
-        ]);
-        break;
-      case "dyn-morendo": {
-        const seq = [
-          { notes: "G4", t: 0.0,  dur: 0.46, vel: 0.52 },
-          { notes: "F4", t: 0.48, dur: 0.52, vel: 0.38 },
-          { notes: "E4", t: 1.04, dur: 0.62, vel: 0.26 },
-          { notes: "D4", t: 1.72, dur: 0.74, vel: 0.17 },
-          { notes: "C4", t: 2.52, dur: 1.05, vel: 0.11 }
-        ];
-        playSeq(seq.map(s => ({ ...s, legato: "melody" })));
-        break;
-      }
-
-      // --- Tempo & Agogik ---
-      case "tempo-largo":    playTempoPhrase(52); break;
-      case "tempo-adagio":   playTempoPhrase(66); break;
-      case "tempo-andante":  playTempoPhrase(86); break;
-      case "tempo-moderato": playTempoPhrase(108); break;
-      case "tempo-allegro":  playTempoPhrase(138); break;
-      case "tempo-presto":   playTempoPhrase(182); break;
-      case "tempo-rit":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.30, vel: 0.72, legato: "melody" },
-          { notes: "D4", t: 0.30, dur: 0.34, vel: 0.70, legato: "melody" },
-          { notes: "E4", t: 0.64, dur: 0.42, vel: 0.68, legato: "melody" },
-          { notes: "F4", t: 1.06, dur: 0.54, vel: 0.64, legato: "melody" },
-          { notes: "G4", t: 1.60, dur: 0.70, vel: 0.60, legato: "melody" },
-          { notes: "C5", t: 2.30, dur: 1.10, vel: 0.62, legato: "melody" }
-        ]);
-        break;
-      case "tempo-accel":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.62, vel: 0.62, legato: "melody" },
-          { notes: "D4", t: 0.62, dur: 0.50, vel: 0.66, legato: "melody" },
-          { notes: "E4", t: 1.12, dur: 0.40, vel: 0.72, legato: "melody" },
-          { notes: "F4", t: 1.52, dur: 0.32, vel: 0.76, legato: "melody" },
-          { notes: "G4", t: 1.84, dur: 0.25, vel: 0.82, legato: "melody" },
-          { notes: "A4", t: 2.09, dur: 0.20, vel: 0.86, legato: "melody" },
-          { notes: "C5", t: 2.29, dur: 0.65, vel: 0.92, legato: "melody" }
-        ]);
-        break;
-      case "tempo-fermata":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.38, vel: 0.70, legato: "melody" },
-          { notes: "E4", t: 0.40, dur: 0.38, vel: 0.72, legato: "melody" },
-          { notes: "G4", t: 0.80, dur: 1.65, vel: 0.82, legato: "melody" },
-          { notes: "C5", t: 2.55, dur: 0.85, vel: 0.76, legato: "melody" }
-        ]);
-        break;
-
-      // --- Artikulation & Verzierungen ---
-      case "art-staccato":
-        // Etwa der halbe Notenwert
-        playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
-          notes: n, t: i * 0.38, dur: 0.18, vel: 0.74, staccato: true
-        })));
-        break;
-      case "art-staccatissimo":
-        // Dieselbe Tonfolge wie beim Staccato, jeder Ton nur halb so lang
-        playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
-          notes: n, t: i * 0.38, dur: 0.07, vel: 0.86, staccato: true
-        })));
-        break;
-      case "art-tenuto":
-        playSeq(["C4", "D4", "E4", "G4"].map((n, i) => ({
-          notes: n, t: i * 0.56, dur: 0.54, vel: 0.78, legato: "melody"
-        })));
-        break;
-      case "art-accent":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.36, vel: 1.00 },
-          { notes: "D4", t: 0.40, dur: 0.36, vel: 0.38 },
-          { notes: "E4", t: 0.80, dur: 0.36, vel: 0.38 },
-          { notes: "G4", t: 1.20, dur: 0.42, vel: 1.00 },
-          { notes: "F4", t: 1.66, dur: 0.36, vel: 0.38 },
-          { notes: "E4", t: 2.06, dur: 0.52, vel: 0.42 }
-        ]);
-        break;
-      case "art-marcato":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.24, vel: 1.00 },
-          { notes: "E4", t: 0.36, dur: 0.24, vel: 1.00 },
-          { notes: "G4", t: 0.72, dur: 0.24, vel: 1.00 },
-          { notes: "C5", t: 1.08, dur: 0.55, vel: 1.00 }
-        ]);
-        break;
-      case "art-legato":
-        playSeq(["C4", "D4", "E4", "F4", "G4"].map((n, i) => ({
-          notes: n, t: i * 0.42, dur: 0.52, vel: 0.68, legato: "melody"
-        })));
-        break;
-      case "art-tie":
-        // Ein langer gebundener Ton (2+2 Schläge = 1 durchklingender Ton)
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.42, vel: 0.66, legato: "melody" },
-          { notes: "E4", t: 0.44, dur: 1.65, vel: 0.76, legato: "melody" },
-          { notes: "G4", t: 2.15, dur: 0.65, vel: 0.68, legato: "melody" }
-        ]);
-        break;
-      case "orn-trill": {
-        const trillNotes = ["E4", "F4", "E4", "F4", "E4", "F4", "E4", "F4", "E4", "D4", "E4"];
-        playSeq(trillNotes.map((n, i) => ({
-          notes: n,
-          t: i * 0.11,
-          dur: i === trillNotes.length - 1 ? 0.75 : 0.14,
-          vel: i === trillNotes.length - 1 ? 0.78 : 0.68,
-          legato: "melody"
-        })));
-        break;
-      }
-      case "orn-mordent":
-        playSeq([
-          { notes: "G4",  t: 0.00, dur: 0.14, vel: 0.76, legato: "melody" },
-          { notes: "F#4", t: 0.11, dur: 0.14, vel: 0.66, legato: "melody" },
-          { notes: "G4",  t: 0.22, dur: 0.95, vel: 0.78, legato: "melody" }
-        ]);
-        break;
-      case "orn-turn":
-        playSeq([
-          { notes: "A4",  t: 0.00, dur: 0.16, vel: 0.72, legato: "melody" },
-          { notes: "G4",  t: 0.14, dur: 0.16, vel: 0.72, legato: "melody" },
-          { notes: "F#4", t: 0.28, dur: 0.16, vel: 0.70, legato: "melody" },
-          { notes: "G4",  t: 0.42, dur: 0.95, vel: 0.80, legato: "melody" }
-        ]);
-        break;
-      case "orn-grace":
-        playSeq([
-          { notes: "F#4", t: 0.00, dur: 0.14, vel: 0.62, legato: "melody" },
-          { notes: "G4",  t: 0.09, dur: 0.95, vel: 0.84, legato: "melody" }
-        ]);
-        break;
-      case "orn-arpeggio":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 1.25, vel: 0.72 },
-          { notes: "E4", t: 0.09, dur: 1.16, vel: 0.74 },
-          { notes: "G4", t: 0.18, dur: 1.07, vel: 0.76 },
-          { notes: "C5", t: 0.27, dur: 0.98, vel: 0.82 }
-        ]);
-        break;
-      case "orn-glissando": {
-        const run = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
-        playSeq(run.map((n, i) => ({
-          notes: n, t: i * 0.075, dur: i === run.length - 1 ? 0.85 : 0.18, vel: 0.64 + i * 0.03, legato: "melody"
-        })));
-        break;
-      }
-      case "orn-tremolo": {
-        // Wie im Bild: ein einziger Ton, schnell wiederholt
-        const notes = Array.from({ length: 14 }, () => "G4");
-        playSeq(notes.map((n, i) => ({
-          notes: n, t: i * 0.095, dur: i === notes.length - 1 ? 0.5 : 0.14, vel: 0.66
-        })));
-        break;
-      }
-      case "play-8va":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.30, vel: 0.68, legato: "melody" },
-          { notes: "E4", t: 0.30, dur: 0.30, vel: 0.68, legato: "melody" },
-          { notes: "G4", t: 0.60, dur: 0.42, vel: 0.72, legato: "melody" },
-          { notes: "C5", t: 1.22, dur: 0.30, vel: 0.76, legato: "melody" },
-          { notes: "E5", t: 1.52, dur: 0.30, vel: 0.76, legato: "melody" },
-          { notes: "G5", t: 1.82, dur: 0.60, vel: 0.80, legato: "melody" }
-        ]);
-        break;
-      case "play-8vb":
-        playSeq([
-          { notes: "C4", t: 0.00, dur: 0.30, vel: 0.72, legato: "melody" },
-          { notes: "E4", t: 0.30, dur: 0.30, vel: 0.72, legato: "melody" },
-          { notes: "G4", t: 0.60, dur: 0.42, vel: 0.74, legato: "melody" },
-          { notes: "C3", t: 1.22, dur: 0.30, vel: 0.76, legato: "melody" },
-          { notes: "E3", t: 1.52, dur: 0.30, vel: 0.76, legato: "melody" },
-          { notes: "G3", t: 1.82, dur: 0.60, vel: 0.80, legato: "melody" }
-        ]);
-        break;
-      default:
-        break;
+    const events = getNotationTermDemoEvents(demoId);
+    events.forEach(ev => {
+      audioEngine.playStep(
+        Array.isArray(ev.notes) ? ev.notes : [ev.notes],
+        ev.dur || 0.45,
+        ev.bass || null,
+        ev.mode || "interval",
+        {
+          atTime: base + (ev.t || 0),
+          velocity: ev.vel !== undefined ? ev.vel : 0.72,
+          legato: ev.legato !== undefined ? ev.legato : false,
+          staccato: Boolean(ev.staccato)
+        }
+      );
+    });
+    if (onStep && events.length) {
+      const times = [...new Set(events.map(ev => (ev.t || 0) * 1000))];
+      const last = events[events.length - 1];
+      followKnowledgeSteps(onStep, audioEngine.playbackId, base, times, (last.t + last.dur) * 1000);
     }
   };
 
@@ -1093,30 +1111,13 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
     `;
   };
 
-  const showDynamicsLadder = !hasSearch && (activeFilter === "all" || activeFilter === "dynamics");
-  const showTempoSpectrum = !hasSearch && (activeFilter === "all" || activeFilter === "tempo");
-  const showFlowGuide = !hasSearch && (activeFilter === "all" || activeFilter === "navigation");
-
-  const dynLadderSteps = [
-    { id: "ppp", h: 18, demo: "dyn-ppp" },
-    { id: "pp",  h: 26, demo: "dyn-pp" },
-    { id: "p",   h: 36, demo: "dyn-p" },
-    { id: "mp",  h: 48, demo: "dyn-mp" },
-    { id: "mf",  h: 62, demo: "dyn-mf" },
-    { id: "f",   h: 76, demo: "dyn-f" },
-    { id: "ff",  h: 88, demo: "dyn-ff" },
-    { id: "fff", h: 100, demo: "dyn-fff" }
-  ];
-
-  const tempoSpectrumSteps = [
-    { id: "largo",    label: "Largo",    bpm: "40–60",   demo: "tempo-largo" },
-    { id: "adagio",   label: "Adagio",   bpm: "60–72",   demo: "tempo-adagio" },
-    { id: "andante",  label: "Andante",  bpm: "76–96",   demo: "tempo-andante" },
-    { id: "moderato", label: "Moderato", bpm: "98–116",  demo: "tempo-moderato" },
-    { id: "allegro",  label: "Allegro",  bpm: "120–152", demo: "tempo-allegro" },
-    { id: "presto",   label: "Presto",   bpm: "168–200", demo: "tempo-presto" }
-  ];
-
+  // Ohne Suche ein Bild je Gruppe zum Durchtippen, mit Suche die Treffer als Karten
+  const groupTitles = {
+    dynamics: esc(getNotationRefUIText("dynScaleTitle")),
+    tempo: esc(getNotationRefUIText("tempoScaleTitle")),
+    articulation: esc(tr("Kurz, lang, betont oder verziert", "Short, long, accented or ornamented")),
+    navigation: esc(getNotationRefUIText("flowGuideTitle"))
+  };
   const groupedSectionsHtml = NOTATION_TERMS_GROUPS.map(grp => {
     const items = NOTATION_TERMS_CATALOG.filter(e => e.group === grp.id && matchesItem(e));
     if (items.length === 0) return "";
@@ -1126,9 +1127,11 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
           <span class="k-card-tag ${grp.tagClass}">${esc(getNotationRefUIText(grp.uiKey))}</span>
           <span class="k-ratio-chip">${esc(getNotationRefUIText("groupCount").replace("{n}", String(items.length)))}</span>
         </div>
-        <div class="nts-grid">
-          ${items.map(renderTermCard).join("")}
-        </div>
+        ${hasSearch ? `<div class="nts-grid">${items.map(renderTermCard).join("")}</div>` : `
+          <h4>${groupTitles[grp.id]}</h4>
+          ${grp.id === "navigation" ? renderKnowledgeFigureHTML("marks-flow") : ""}
+          ${renderKnowledgeFigureHTML(`marks-${grp.id}`)}
+        `}
       </article>
     `;
   }).join("");
@@ -1164,72 +1167,6 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
     </div>
 
     <div id="ntsKnowledgeResultsWrap">
-      ${showDynamicsLadder ? `
-        <article class="knowledge-card">
-          <div class="k-card-top-row">
-            <span class="k-card-tag tag-peach">${esc(getNotationRefUIText("dynScaleTag"))}</span>
-            <span class="k-ratio-chip" dir="ltr">ppp → fff</span>
-          </div>
-          <h4>${esc(getNotationRefUIText("dynScaleTitle"))}</h4>
-          <div class="nts-dynamics-ladder" dir="ltr">
-            ${dynLadderSteps.map(st => `
-              <button type="button" class="nts-ladder-step" data-nts-demo="${st.demo}" title="${esc(getNotationTermText(st.id).short)}">
-                <span class="nts-ladder-bar-wrap"><span class="nts-ladder-bar" style="height:${st.h}%"></span></span>
-                <span class="nts-ladder-sym">${st.id}</span>
-              </button>
-            `).join("")}
-          </div>
-          <div class="k-btn-row" style="margin-top:0.55rem;">
-            <button type="button" class="btn-tool" data-nts-demo="dyn-scale">${esc(getNotationRefUIText("dynScaleBtn"))}</button>
-          </div>
-        </article>
-      ` : ""}
-
-      ${showTempoSpectrum ? `
-        <article class="knowledge-card">
-          <div class="k-card-top-row">
-            <span class="k-card-tag tag-sage">${esc(getNotationRefUIText("tempoScaleTag"))}</span>
-            <span class="k-ratio-chip" dir="ltr">40 – 200 BPM</span>
-          </div>
-          <h4>${esc(getNotationRefUIText("tempoScaleTitle"))}</h4>
-          <div class="nts-tempo-strip">
-            ${tempoSpectrumSteps.map(st => `
-              <button type="button" class="nts-tempo-chip-btn" data-nts-demo="${st.demo}">
-                <span class="nts-tempo-name">${st.label}</span>
-                <span class="nts-tempo-bpm" dir="ltr">${st.bpm} BPM</span>
-                <span class="nts-tempo-play">▶</span>
-              </button>
-            `).join("")}
-          </div>
-        </article>
-      ` : ""}
-
-      ${showFlowGuide ? `
-        <article class="knowledge-card">
-          <div class="k-card-top-row">
-            <span class="k-card-tag tag-peach">${esc(getNotationRefUIText("flowGuideTag"))}</span>
-            <span class="k-ratio-chip" dir="ltr">|: :| • D.C. • D.S. • Coda</span>
-          </div>
-          <h4>${esc(getNotationRefUIText("flowGuideTitle"))}</h4>
-          <div class="nts-flow-list">
-            ${NOTATION_FLOW_SCENARIOS.map(sc => {
-              const txt = getNotationFlowText(sc.id);
-              return `
-                <div class="nts-flow-card">
-                  <h5>${esc(txt.title)}</h5>
-                  <div class="nts-flow-svg-box" dir="ltr">${buildNotationFlowDiagramSVG(sc.id)}</div>
-                  <div class="nts-flow-order-row">
-                    <span class="nts-flow-order-lbl">${esc(getNotationRefUIText("flowOrderLabel"))}</span>
-                    <span class="nts-flow-order-val" dir="ltr">${esc(sc.correctOrder)}</span>
-                  </div>
-                  <p class="nts-flow-desc">${esc(txt.desc)}</p>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </article>
-      ` : ""}
-
       ${hasAnyMatches ? groupedSectionsHtml : `
         <article class="knowledge-card nts-empty-card">
           <p>${esc(getNotationRefUIText("noResults"))}</p>
@@ -1240,6 +1177,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
 }
 
 function bindNotationSymbolsDemoButtons(root) {
+  if (root && typeof bindKnowledgeFigures === "function") bindKnowledgeFigures(root);
   root?.querySelectorAll("[data-nts-demo]").forEach(btn => {
     btn.addEventListener("click", () => {
       playNotationTermDemo(btn.dataset.ntsDemo);

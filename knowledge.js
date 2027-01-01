@@ -265,8 +265,61 @@ function renderPhysicsReferenceHTML() {
   return resolveLocalizedKnowledgeRender("physics");
 }
 
+/** Kopf einer Wissenskarte mit Abschnitt, Stichwort und Überschrift aus copy.secNTag, secNChip und secNTitle. */
+function renderKnowledgeCardHeadHTML(copy, sec, tone, chipAttr = "") {
+  return `
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-${tone}">${copy[`sec${sec}Tag`]}</span>
+          <span class="k-ratio-chip"${chipAttr}>${copy[`sec${sec}Chip`]}</span>
+        </div>
+        <h4>${copy[`sec${sec}Title`]}</h4>`;
+}
+
+function getLocalizedRhythmReferenceCopy() {
+  return pickLocalizedKnowledgeData("rhythmReferenceCopy");
+}
+
 function renderRhythmReferenceHTML() {
-  return resolveLocalizedKnowledgeRender("rhythm");
+  const copy = getLocalizedRhythmReferenceCopy();
+  return `
+      <!-- 1. Puls & Taktarten -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 1, "peach")}
+        <p>${copy.sec1Lead}</p>
+        ${renderKnowledgeFigureHTML("rhythm-meter")}
+      </article>
+
+      <!-- 2. Notenwerte & Punktierung -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 2, "sage")}
+        <p>${copy.sec2Lead}</p>
+        ${renderKnowledgeFigureHTML("rhythm-values")}
+        <h5>${copy.sec2DotTitle}</h5>
+        ${renderKnowledgeFigureHTML("rhythm-dot")}
+      </article>
+
+      <!-- 3. Das Rhythmus-Rad (interaktiv) -->
+      <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+        ${renderKnowledgeCardHeadHTML(copy, 3, "lilac")}
+        <p>${copy.sec3Lead}</p>
+        <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+      </article>
+
+      <!-- 4. Backbeat, Synkope & Swing -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 4, "peach")}
+        <p>${copy.sec4Lead}</p>
+        ${renderKnowledgeFigureHTML("rhythm-groove")}
+      </article>
+
+      <!-- 5. Polyrhythmik -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 5, "sage")}
+        <p>${copy.sec5Lead}</p>
+        ${renderKnowledgeFigureHTML("rhythm-poly")}
+        <p>${copy.sec5After}</p>
+      </article>
+  `;
 }
 
 function getInstrumentTagTone(tagClass) {
@@ -1199,8 +1252,82 @@ function renderCircleOfFifthsReferenceHTML() {
   `;
 }
 
+function getLocalizedNotationReferenceCopy() {
+  return pickLocalizedKnowledgeData("notationReferenceCopy");
+}
+
+// H und B heißen nicht überall gleich: dieselben zwei Tasten in drei Schreibweisen
+const NOTATION_HB_NAMES = Object.freeze([["H", "B"], ["B", "B♭"], ["si", "si♭"]]);
+
 function renderNotationReferenceHTML() {
-  return resolveLocalizedKnowledgeRender("notation");
+  const copy = getLocalizedNotationReferenceCopy();
+  const octaveStaff = (clef, steps, title, notes) => `
+          <div class="notation-knowledge-card">
+            <strong>${title}</strong>
+            ${buildNotationKnowledgeStaffSVG(clef, steps, { width: 260, noteSpacing: 56, showLabels: true, labelDual: true })}
+            <div class="k-btn-row">${notes.map(octave =>
+              `<button type="button" class="btn-tool" data-play-solo-note="C${octave}" dir="ltr">▶ ${formatNotationOctaveName("C", 0, octave)}</button>`).join("")}</div>
+          </div>`;
+  return `
+      <!-- 1. Aufbau des 5-Linien-Systems -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 1, "peach")}
+        <p>${copy.sec1Lead}</p>
+        ${renderKnowledgeFigureHTML("notation-why-clef")}
+      </article>
+
+      <!-- 2. Notennamen & Oktaven -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 2, "sage", ' dir="ltr"')}
+        <p>${copy.sec2Lead}</p>
+        ${renderKnowledgeFigureHTML("notation-octaves")}
+        <h5>${copy.sec2StaffTitle}</h5>
+        <div class="notation-knowledge-grid">${
+          octaveStaff("bass", [-4, 3, 10], copy.sec2BassTitle, [2, 3, 4])}${
+          octaveStaff("treble", [-2, 5, 12], copy.sec2TrebleTitle, [4, 5, 6])}
+        </div>
+        <div class="k-meta-box">${copy.sec2Notes.map(note => `<div>${note}</div>`).join("")}</div>
+      </article>
+
+      <!-- 3. Notenschlüssel -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 3, "lilac")}
+        <p>${copy.sec3Lead}</p>
+        ${renderKnowledgeFigureHTML("notation-clefs")}
+        <p>${copy.sec3Octave}</p>
+      </article>
+
+      <!-- 4. Hilfslinien -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 4, "peach")}
+        <p>${copy.sec4Lead}</p>
+        ${renderKnowledgeFigureHTML("notation-ledger")}
+        <h5>${copy.sec4DistTitle}</h5>
+        ${renderKnowledgeFigureHTML("notation-distance")}
+      </article>
+
+      <!-- 5. Vorzeichen & Schreibweisen -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 5, "sage")}
+        <p>${copy.sec5Lead}</p>
+        ${renderKnowledgeFigureHTML("notation-accidentals")}
+        <h5>${copy.sec5NamesTitle}</h5>
+        <p>${copy.sec5NamesText}</p>
+        <table class="k-figure-table is-names">
+          <thead><tr><td></td><th scope="col">${copy.sec5NamesWhite}</th><th scope="col">${copy.sec5NamesBlack}</th></tr></thead>
+          <tbody>${NOTATION_HB_NAMES.map((names, i) => `
+            <tr><th scope="row">${copy.sec5NamesLangs[i]}</th>${names.map(name => `<td dir="ltr">${name}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </article>
+
+      <!-- 6. Generalvorzeichen -->
+      <article class="knowledge-card">
+        ${renderKnowledgeCardHeadHTML(copy, 6, "peach")}
+        <p>${copy.sec6Lead}</p>
+        ${renderKnowledgeFigureHTML("notation-key-signature")}
+      </article>
+  `;
 }
 
 function renderArrangingReferenceHTML() {
@@ -1640,7 +1767,6 @@ const TABLATURE_EXAMPLES = (() => {
   const one = (s, f, dur = 12, more = {}) => ({ notes: [{ s, f }], dur, ...more });
   const eighths = 6;
   const half = 24;
-  const bar = stops => stops.map(f => ({ notes: [0, 1, 2].map(s => ({ s, f })) }));
   return {
     // C-Dur: fünf einzelne Töne, danach alle zusammen
     chord: {
@@ -1657,7 +1783,6 @@ const TABLATURE_EXAMPLES = (() => {
     legend: { rhythm: true, beats: [one(2, 2), one(2, 2, eighths), one(2, 2, eighths), one(2, 2, half), one(2, 2, 48)] },
     rhythmA: { bpm: 96, rhythm: true, beats: [one(1, 0), one(1, 3), one(2, 0, eighths), one(2, 2, eighths), one(2, 0)] },
     rhythmB: { bpm: 96, rhythm: true, beats: [one(1, 0, eighths), one(1, 3, eighths), one(2, 0, eighths), one(2, 2, eighths), one(2, 0, half)] },
-    dropD: { beats: bar([0, 3, 5]) },
     // Artikel „Stimmt dieser Tab?“: Riff ear-3-01 aus js/tab-phrases.js, einmal mit falschem drittem Ton
     checkPlayed: { rhythm: true, beats: [one(1, 0), one(2, 0, eighths), one(1, 3, eighths), one(0, 3), one(1, 0)] },
     checkWritten: { rhythm: true, beats: [one(1, 0), one(2, 0, eighths), one(1, 2, eighths), one(0, 3), one(1, 0)] },
@@ -1705,95 +1830,86 @@ function buildTablatureExampleSVG(key, options = {}) {
   });
 }
 
+// Was eine Schreibweise zeigt: 1 = ja, 0 = nein, 0.5 = manchmal. Zeilen wie copy.sec3Table
+const TABLATURE_COMPARISON = Object.freeze([[1, 1, 0], [1, 0, 1], [0.5, 0, 1], [0, 0, 1], [0, 0, 1]]);
+
+function renderTablatureComparisonTableHTML(copy) {
+  const cell = value => value === 0.5 ? copy.sec3Often
+    : `<span aria-hidden="true">${value ? "✓" : "–"}</span><span class="visually-hidden">${value ? tr("Ja", "Yes") : tr("Nein", "No")}</span>`;
+  return `
+      <table class="k-figure-table is-names">
+        <thead><tr><td></td>${[copy.sec3TabTitle, copy.sec3GripTitle, copy.sec3NotesTitle].map(name => `<th scope="col">${name}</th>`).join("")}</tr></thead>
+        <tbody>${TABLATURE_COMPARISON.map((row, i) => `
+          <tr><th scope="row">${copy.sec3Table[i]}</th>${row.map(value => `<td${value === 1 ? ' class="is-yes"' : ""}>${cell(value)}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+      </table>`;
+}
+
 function renderTablatureReferenceHTML() {
   const copy = getLocalizedTablatureReferenceCopy();
-  const guitarNames = getTabStringNames("guitar");
-  const withNames = html => html.replaceAll("{h}", guitarNames[4]);
-
-  const tab = buildTablatureExampleSVG;
-  const play = (key, label, range = "", hiddenName = "") =>
-    `<button type="button" class="btn-tool" data-play-tab="${key}"${range ? ` data-tab-range="${range}"` : ""}>▶ <span class="demo-action">${label}</span>${hiddenName}</button>`;
+  const withNames = html => html.replaceAll("{h}", getTabStringNames("guitar")[4]);
   const figure = (picture, title, text, buttons = "") => `
       <div class="notation-knowledge-card tab-example">
         ${picture}
         <h5>${title}</h5>
-        ${text ? `<p>${withNames(text)}</p>` : ""}
+        ${text ? `<p>${text}</p>` : ""}
         ${buttons ? `<div class="k-btn-row">${buttons}</div>` : ""}
       </div>`;
   const list = items => `<ul class="k-physics-list">${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
   const card = (nr, tone, body) => `
     <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-${tone}">${copy[`sec${nr}Tag`]}</span>
-        <span class="k-ratio-chip">${copy[`sec${nr}Chip`]}</span>
-      </div>
-      <h4>${copy[`sec${nr}Title`]}</h4>
+      ${renderKnowledgeCardHeadHTML(copy, nr, tone)}
       <p>${withNames(copy[`sec${nr}Lead`])}</p>
       ${body}
     </article>`;
 
-  // Kleiner Tab-Ausschnitt mit allen sechs Linien, damit die Lage der Saite stimmt
-  const signs = [
-    ["hammer", "Hammer-on", "5h7", copy.sec5Hammer],
-    ["pull", "Pull-off", "7p5", copy.sec5Pull],
-    ["slide", "Slide", "5/7 · 7\\5", copy.sec5Slide],
-    ["bend", "Bending", "7b8", copy.sec5Bend],
-    ["vibrato", "Vibrato", "7~", copy.sec5Vibrato],
-    ["palm", "Palm Mute", "PM---", copy.sec5Palm],
-    ["mute", copy.sec5MuteName, "x", copy.sec5Mute]
-  ].map(([key, name, ascii, text]) => `
-        <div class="notation-knowledge-card tab-sign-card tab-example">
-          ${buildTabSVG(TABLATURE_EXAMPLES.signs[key].beats, { width: 150, gap: 9, digit: 14, clef: false, bar: false, lead: 26, tail: 52 })}
-          <h5>${name} <code dir="ltr">${ascii}</code></h5>
-          <p>${text}</p>
-          <div class="k-btn-row">${play(`signs.${key}`, tr("Anhören", "Listen"), "", `<span class="visually-hidden">: ${name}</span>`)}</div>
-        </div>`).join("");
-
   // a-Moll in Noten: für Gitarre eine Oktave höher geschrieben, als es klingt (a, e', a', c'', e'')
   const notesSvg = buildNotationKnowledgeStaffSVG("treble", [-4, 0, 3, 5, 7], { width: 340, showLabels: true });
+  const playMinor = `<button type="button" class="btn-tool" data-play-tab="minor">▶ <span class="demo-action">${copy.sec3Btn}</span></button>`;
   const fretboardLabel = getInstrumentToolLinkLabel({ type: "tool", target: "fretboard" });
   const tunerLabel = getInstrumentToolLinkLabel({ type: "tool", target: "tuner" });
   const capoLabel = getInstrumentToolLinkLabel({ type: "tool", target: "capo" });
-  const dropDNames = [guitarNames[2], ...guitarNames.slice(1)];
 
   return [
     card(1, "peach", `
+      ${renderKnowledgeFigureHTML("tab-strings")}
       <div class="k-meta-box"><div>${copy.sec1Memory}</div></div>
-      ${figure(tab("chord"), copy.sec1FigTitle, copy.sec1FigText, play("chord", copy.sec1BtnSeq, "0-5") + play("chord", copy.sec1BtnAll, "5-6"))}
       ${list(copy.sec1Points)}`),
     card(2, "sage", `
-      ${list(copy.sec2Points)}
-      ${figure(tab("riff"), copy.sec2FigTitle, copy.sec2FigText, play("riff", copy.sec2Btn))}`),
+      ${renderKnowledgeFigureHTML("tab-numbers")}
+      <h5>${copy.sec2FigTitle}</h5>
+      ${renderKnowledgeFigureHTML("tab-riff")}`),
     card(3, "lilac", `
       <div class="notation-knowledge-grid">
-        ${figure(tab("minor"), copy.sec3TabTitle, copy.sec3TabText, play("minor", copy.sec3Btn))}
+        ${figure(buildTablatureExampleSVG("minor"), copy.sec3TabTitle, "", playMinor)}
         ${figure(buildTabGripSVG([-1, 0, 2, 2, 1, 0], copy.sec3GripLabel), copy.sec3GripTitle, copy.sec3GripText)}
-        ${figure(notesSvg, copy.sec3NotesTitle, copy.sec3NotesText)}
+        ${figure(notesSvg, copy.sec3NotesTitle, "")}
       </div>
+      ${renderTablatureComparisonTableHTML(copy)}
       <p>${copy.sec3Tool}</p>
       <div class="k-btn-row"><button type="button" class="btn-tool" data-open-tool="fretboard">${fretboardLabel}</button></div>`),
     card(4, "peach", `
-      ${list(copy.sec4Points)}
-      ${figure(tab("legend"), copy.sec4LegendTitle, copy.sec4LegendText)}
-      <div class="notation-knowledge-grid">
-        ${figure(tab("rhythmA"), copy.sec4ATitle, copy.sec4AText, play("rhythmA", copy.sec4ABtn))}
-        ${figure(tab("rhythmB"), copy.sec4BTitle, copy.sec4BText, play("rhythmB", copy.sec4BBtn))}
-      </div>
+      ${renderKnowledgeFigureHTML("tab-rhythm")}
+      ${list(copy.sec4Points.slice(1))}
+      <h5>${copy.sec4LegendTitle}</h5>
+      ${renderKnowledgeFigureHTML("tab-legend")}
       <div class="k-meta-box"><div>${copy.sec4Tip}</div></div>
       <div class="k-btn-row"><button type="button" class="btn-tool" data-open-article-link="art-check-tabs">${copy.sec4Article}</button></div>`),
     card(5, "sage", `
-      <div class="tab-sign-grid">${signs}
-      </div>
+      ${renderKnowledgeFigureHTML("tab-signs")}
       <div class="k-meta-box"><div>${copy.sec5Note}</div></div>`),
     card(6, "lilac", `
-      ${figure(tab("dropD", { names: dropDNames }), copy.sec6FigTitle, copy.sec6FigText)}
-      ${list(copy.sec6Points)}
+      <h5>${copy.sec6TuningTitle}</h5>
+      ${renderKnowledgeFigureHTML("tab-tuning")}
+      <h5>${copy.sec6CapoTitle}</h5>
+      ${renderKnowledgeFigureHTML("tab-capo")}
       <div class="k-btn-row">
         <button type="button" class="btn-tool" data-open-tuner>${tunerLabel}</button>
         <button type="button" class="btn-tool" data-open-capo-tool data-explorer-hide="1">${capoLabel}</button>
       </div>`),
     card(7, "peach", `
-      ${figure(tab("bass"), copy.sec7FigTitle, copy.sec7FigText, play("bass", copy.sec7Btn))}
+      <h5>${copy.sec7FigTitle}</h5>
+      ${renderKnowledgeFigureHTML("tab-bass")}
       ${list(copy.sec7Points)}`)
   ].join("");
 }

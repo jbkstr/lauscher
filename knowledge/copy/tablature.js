@@ -1,5 +1,6 @@
 // Lauscher • Wissen – copy/tablature
-// {h} = Name der zweithöchsten Saite nach Notensystem-Einstellung (H oder B). Beispiele und Bilder: renderTablatureReferenceHTML (knowledge.js)
+// {h} = Name der zweithöchsten Saite nach Notensystem-Einstellung (H oder B). Seite: renderTablatureReferenceHTML (knowledge.js)
+// Grafiken: js/knowledge-figures-tablature.js. {name} und {n} = Name und Nummer der gewählten Saite
 "use strict";
 
 registerData("TABLATURE_REFERENCE_COPY", {
@@ -118,51 +119,17 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ko: "<strong>기억하는 그림:</strong> 기타를 무릎 위에 눕히고 줄이 천장을 보게 하세요. 내 쪽에서 보면 높은 e줄이 가장 멀리, 곧 위쪽에 있어요. 타브와 똑같아요.",
     hu: "<strong>Így jegyezd meg:</strong> fektesd a gitárt laposan az öledbe, a húrok a plafon felé néznek. Tőled nézve most a magas e-húr van a legtávolabb, tehát felül, pontosan úgy, mint a tabban."
   }),
-  sec1FigTitle: text({
-    "de": "C-Dur-Akkord: erst Ton für Ton, dann zusammen",
-    "en": "C major chord: note by note, then together",
-    "fr": "Accord de Do majeur : d’abord note par note, puis ensemble",
-    "es": "Acorde de Do mayor: primero nota a nota, luego junto",
-    "it": "Accordo di Do maggiore: prima nota per nota, poi insieme",
-    "nl": "C-majeurakkoord: eerst noot voor noot, dan samen",
-    "da": "C-durakkord: tone for tone, derefter sammen",
-    "no": "C-durakkord: tone for tone, deretter sammen",
-    "pl": "Akord C-dur: najpierw dźwięk po dźwięku, potem razem",
-    "cs": "Akord C dur: nejdřív tón po tónu, potom dohromady",
-    "tr": "Do majör akoru: önce tek tek, sonra birlikte",
-    "uk": "Акорд До мажор: спершу по одному звуку, потім разом",
-    "ur": "C میجر کورڈ: پہلے ایک ایک سُر، پھر ایک ساتھ",
-    "ar": "تآلف C كبير: نغمة نغمة أولًا، ثم معًا",
-    sv: "C-durackord: först ton för ton, sedan tillsammans",
-    el: "Συγχορδία C: νότα νότα και μετά όλες μαζί",
-    fi: "C-duurisointu: sävel kerrallaan, sitten yhdessä",
-    pt: "Acorde de Dó maior: nota por nota e depois junto",
-    ja: "Cメジャーコード：1音ずつ、次に同時に",
-    ko: "C 메이저 코드: 먼저 한 음씩, 그다음 함께",
-    hu: "C-dúr akkord: előbb hangonként, aztán együtt"
+  sec1Line: text({
+    de: "Saite {n}, die <strong>{name}-Saite</strong>, ist im Tab die {n}. Linie von oben.",
+    en: "String {n}, the <strong>{name} string</strong>, is line {n} from the top in the tab."
   }),
-  sec1FigText: text({
-    "de": "Von links: A-Saite im 3. Bund, D-Saite im 2. Bund, G-Saite leer, {h}-Saite im 1. Bund, hohe e-Saite leer. Ganz rechts klingen alle fünf gleichzeitig.",
-    "en": "From the left: A string at fret 3, D string at fret 2, open G string, {h} string at fret 1, open high e string. On the far right, all five sound at once.",
-    "fr": "De gauche à droite : corde A à la case 3, corde D à la case 2, corde G à vide, corde {h} à la case 1, corde e aiguë à vide. Tout à droite, les cinq sonnent en même temps.",
-    "es": "Desde la izquierda: cuerda A en el traste 3, cuerda D en el traste 2, cuerda G al aire, cuerda {h} en el traste 1, cuerda e aguda al aire. A la derecha del todo suenan las cinco a la vez.",
-    "it": "Da sinistra: corda A al tasto 3, corda D al tasto 2, corda G a vuoto, corda {h} al tasto 1, corda e acuta a vuoto. All’estrema destra suonano tutte e cinque insieme.",
-    "nl": "Van links naar rechts: A-snaar op fret 3, D-snaar op fret 2, losse G-snaar, {h}-snaar op fret 1, losse hoge e-snaar. Helemaal rechts klinken alle vijf tegelijk.",
-    "da": "Fra venstre: A-strengen på 3. bånd, D-strengen på 2. bånd, løs G-streng, {h}-strengen på 1. bånd, løs lys e-streng. Helt til højre klinger alle fem samtidig.",
-    "no": "Fra venstre: A-strengen på 3. bånd, D-strengen på 2. bånd, løs G-streng, {h}-strengen på 1. bånd, løs lys e-streng. Helt til høyre klinger alle fem samtidig.",
-    "pl": "Od lewej: struna A na 3. progu, struna D na 2. progu, pusta struna G, struna {h} na 1. progu, pusta wysoka struna e. Po prawej stronie wszystkie pięć brzmi jednocześnie.",
-    "cs": "Zleva: struna A na 3. pražci, struna D na 2. pražci, struna G prázdná, struna {h} na 1. pražci, vysoká struna e prázdná. Úplně vpravo zní všech pět současně.",
-    "tr": "Soldan: A teli 3. perde, D teli 2. perde, G teli boş, {h} teli 1. perde, tiz e teli boş. En sağda beşi aynı anda tınlar.",
-    "uk": "Зліва направо: струна A на 3-му ладу, струна D на 2-му ладу, відкрита струна G, струна {h} на 1-му ладу, відкрита висока струна e. Праворуч усі п’ять звучать одночасно.",
-    "ur": "بائیں سے: A تار فریٹ 3 پر، D تار فریٹ 2 پر، G تار کھلا، {h} تار فریٹ 1 پر، اونچا e تار کھلا۔ بالکل دائیں طرف پانچوں ایک ساتھ بجتے ہیں۔",
-    "ar": "من اليسار: وتر A عند الحاجز 3، وتر D عند الحاجز 2، وتر G مفتوح، وتر {h} عند الحاجز 1، وتر e الحاد مفتوح. في أقصى اليمين ترنّ الخمسة معًا.",
-    sv: "Från vänster: A-strängen på band 3, D-strängen på band 2, lös G-sträng, {h}-strängen på band 1, lös ljus e-sträng. Längst till höger klingar alla fem samtidigt.",
-    el: "Από αριστερά: χορδή λα στο τάστο 3, χορδή ρε στο τάστο 2, ανοιχτή χορδή σολ, χορδή {h} στο τάστο 1, ανοιχτή ψηλή χορδή μι. Τέρμα δεξιά ηχούν και οι πέντε μαζί.",
-    fi: "Vasemmalta: A-kieli nauhalla 3, D-kieli nauhalla 2, vapaa G-kieli, {h}-kieli nauhalla 1, vapaa korkea e-kieli. Aivan oikealla kaikki viisi soivat yhtä aikaa.",
-    pt: "Da esquerda para a direita: corda Lá (A) na casa 3, corda Ré (D) na casa 2, corda Sol (G) solta, corda Si ({h}) na casa 1, corda Mi aguda (e) solta. No fim, à direita, as cinco soam ao mesmo tempo.",
-    ja: "左から：A弦の3フレット、D弦の2フレット、G弦の開放弦、{h}弦の1フレット、高いe弦の開放弦。右端では、5つすべてが同時に鳴ります。",
-    ko: "왼쪽부터 A줄 3프렛, D줄 2프렛, G줄 개방현, {h}줄 1프렛, 높은 e줄 개방현이에요. 맨 오른쪽에서는 다섯 음이 동시에 울려요.",
-    hu: "Balról: A-húr a 3. bundon, D-húr a 2. bundon, üres G-húr, {h}-húr az 1. bundon, üres magas e-húr. Jobb szélen mind az öt egyszerre szól."
+  sec1Low: text({
+    de: "Sie ist die dickste und klingt am tiefsten.",
+    en: "It is the thickest and sounds lowest."
+  }),
+  sec1High: text({
+    de: "Sie ist die dünnste und klingt am höchsten.",
+    en: "It is the thinnest and sounds highest."
   }),
   sec1BtnSeq: text({
     "de": "Nacheinander",
@@ -513,29 +480,6 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ko: "이렇게 시작해요. A줄 개방현 두 번, A줄 3프렛, D줄 개방현. 끝에서는 두 줄이 동시에 울려요. 표시가 지금 어디인지 보여 줘요.",
     hu: "Így kezdődik: kétszer üres A-húr, A-húr a 3. bundon, üres D-húr. A végén két húr szól egyszerre. A jelölés mutatja, hol tartasz."
   }),
-  sec2Btn: text({
-    "de": "Riff anhören",
-    "en": "Play the riff",
-    "fr": "Écouter le riff",
-    "es": "Escuchar el riff",
-    "it": "Ascolta il riff",
-    "nl": "Riff beluisteren",
-    "da": "Spil riffet",
-    "no": "Spill riffet",
-    "pl": "Posłuchaj riffu",
-    "cs": "Poslechnout riff",
-    "tr": "Riffi dinle",
-    "uk": "Слухати риф",
-    "ur": "رِف سنیں",
-    "ar": "استمع إلى اللحن",
-    sv: "Lyssna på riffet",
-    el: "Άκου το ριφ",
-    fi: "Kuuntele riffi",
-    pt: "Ouvir o riff",
-    ja: "リフを再生",
-    ko: "리프 듣기",
-    hu: "Riff meghallgatása"
-  }),
   sec3Tag: text({
     "de": "3. Tab, Griffbild oder Noten?",
     "en": "3. Tab, Chord Diagram or Notes?",
@@ -674,29 +618,6 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ko: "타브",
     hu: "Tab"
   }),
-  sec3TabText: text({
-    "de": "<strong>Zeigt</strong> Saite, Bund und Reihenfolge. <strong>Es fehlen</strong> die Tonnamen und oft der Rhythmus.",
-    "en": "<strong>Shows</strong> string, fret and order. <strong>Missing:</strong> the note names and often the rhythm.",
-    "fr": "<strong>Montre</strong> la corde, la case et l’ordre. <strong>Il manque</strong> le nom des notes et souvent le rythme.",
-    "es": "<strong>Muestra</strong> cuerda, traste y orden. <strong>Faltan</strong> los nombres de las notas y a menudo el ritmo.",
-    "it": "<strong>Mostra</strong> corda, tasto e ordine. <strong>Mancano</strong> i nomi delle note e spesso il ritmo.",
-    "nl": "<strong>Toont</strong> snaar, fret en volgorde. <strong>Ontbrekend:</strong> de nootnamen en vaak het ritme.",
-    "da": "<strong>Viser</strong> streng, bånd og rækkefølge. <strong>Mangler:</strong> tonenavnene og ofte rytmen.",
-    "no": "<strong>Viser</strong> streng, bånd og rekkefølge. <strong>Mangler:</strong> tonenavnene og ofte rytmen.",
-    "pl": "<strong>Pokazuje</strong> strunę, próg i kolejność. <strong>Brakuje</strong> nazw dźwięków i często rytmu.",
-    "cs": "<strong>Ukazuje</strong> strunu, pražec a pořadí. <strong>Chybí</strong> názvy tónů a často i rytmus.",
-    "tr": "<strong>Gösterir:</strong> tel, perde ve sıra. <strong>Eksik olan:</strong> nota adları ve çoğu zaman ritim.",
-    "uk": "<strong>Показує</strong> струну, лад і порядок. <strong>Бракує</strong> назв звуків і часто ритму.",
-    "ur": "<strong>دکھاتا ہے:</strong> تار، فریٹ اور ترتیب۔ <strong>کمی:</strong> سُروں کے نام اور اکثر تال۔",
-    "ar": "<strong>يعرض</strong> الوتر والحاجز والترتيب. <strong>ينقصه</strong> أسماء النغمات والإيقاع غالبًا.",
-    sv: "<strong>Visar</strong> sträng, band och ordning. <strong>Saknas:</strong> tonernas namn och ofta rytmen.",
-    el: "<strong>Δείχνει</strong> χορδή, τάστο και σειρά. <strong>Λείπουν:</strong> τα ονόματα των νοτών και συχνά ο ρυθμός.",
-    fi: "<strong>Näyttää</strong> kielen, nauhan ja järjestyksen. <strong>Puuttuu:</strong> sävelten nimet ja usein rytmi.",
-    pt: "<strong>Mostra</strong> corda, casa e ordem. <strong>Falta:</strong> o nome das notas e, muitas vezes, o ritmo.",
-    ja: "<strong>わかること：</strong>弦、フレット、順番。<strong>わからないこと：</strong>音の名前と、多くの場合はリズム。",
-    ko: "<strong>보여 주는 것:</strong> 줄, 프렛, 순서. <strong>없는 것:</strong> 음이름, 그리고 흔히 리듬.",
-    hu: "<strong>Megmutatja</strong> a húrt, a bundot és a sorrendet. <strong>Hiányoznak</strong> a hangnevek és gyakran a ritmus is."
-  }),
   sec3GripTitle: text({
     "de": "Griffbild",
     "en": "Chord diagram",
@@ -744,27 +665,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     hu: "Az a-moll akkorddiagramja a mély E-húrtól: nem játsszuk, üres, 2. bund, 2. bund, 1. bund, üres"
   }),
   sec3GripText: text({
-    "de": "<strong>Zeigt</strong> den ganzen Griff. Die Saiten stehen senkrecht, die tiefe E-Saite links, x heißt nicht spielen. <strong>Es fehlen</strong> Reihenfolge und Rhythmus.",
-    "en": "<strong>Shows</strong> the whole shape. The strings run vertically with the low E string on the left, and x means do not play. <strong>Missing:</strong> order and rhythm.",
-    "fr": "<strong>Montre</strong> toute la position. Les cordes sont verticales, la corde E grave à gauche, et x signifie ne pas jouer. <strong>Il manque</strong> l’ordre et le rythme.",
-    "es": "<strong>Muestra</strong> la posición completa. Las cuerdas van en vertical, la cuerda E grave a la izquierda, y x significa no tocar. <strong>Faltan</strong> el orden y el ritmo.",
-    "it": "<strong>Mostra</strong> l’intera posizione. Le corde sono verticali, la corda E grave a sinistra, e x significa non suonare. <strong>Mancano</strong> l’ordine e il ritmo.",
-    "nl": "<strong>Toont</strong> de hele greep. De snaren lopen verticaal met de lage E-snaar links, en x betekent niet spelen. <strong>Ontbrekend:</strong> volgorde en ritme.",
-    "da": "<strong>Viser</strong> hele grebet. Strengene går lodret med den dybe E-streng til venstre, og x betyder ikke spil. <strong>Mangler:</strong> rækkefølge og rytme.",
-    "no": "<strong>Viser</strong> hele grepet. Strengene går loddrett med den dype E-strengen til venstre, og x betyr ikke spill. <strong>Mangler:</strong> rekkefølge og rytme.",
-    "pl": "<strong>Pokazuje</strong> cały chwyt. Struny biegną pionowo, niska struna E jest po lewej, a x znaczy: nie grać. <strong>Brakuje</strong> kolejności i rytmu.",
-    "cs": "<strong>Ukazuje</strong> celý hmat. Struny stojí svisle, hluboká struna E je vlevo, x znamená nehrát. <strong>Chybí</strong> pořadí a rytmus.",
-    "tr": "<strong>Gösterir:</strong> akorun tamamı. Teller dikey durur, pes E teli soldadır, x çalma demektir. <strong>Eksik olan:</strong> sıra ve ritim.",
-    "uk": "<strong>Показує</strong> весь акорд на грифі. Струни йдуть вертикально, низька струна E ліворуч, x означає не грати. <strong>Бракує</strong> порядку й ритму.",
-    "ur": "<strong>دکھاتا ہے:</strong> پوری پکڑ۔ تار عمودی ہیں، نیچا E تار بائیں طرف ہے، اور x کا مطلب ہے نہ بجائیں۔ <strong>کمی:</strong> ترتیب اور تال۔",
-    "ar": "<strong>يعرض</strong> المسكة كاملة. الأوتار عمودية، ووتر E الغليظ على اليسار، وx تعني لا تعزف. <strong>ينقصه</strong> الترتيب والإيقاع.",
-    sv: "<strong>Visar</strong> hela greppet. Strängarna går lodrätt med den mörka E-strängen till vänster, och x betyder spela inte. <strong>Saknas:</strong> ordning och rytm.",
-    el: "<strong>Δείχνει</strong> ολόκληρο το σχήμα. Οι χορδές είναι κάθετες, αριστερά η χαμηλή μι, και το x σημαίνει ότι δεν παίζεται. <strong>Λείπουν:</strong> σειρά και ρυθμός.",
-    fi: "<strong>Näyttää</strong> koko otteen. Kielet ovat pystysuorassa, matala E-kieli vasemmalla, ja x tarkoittaa, ettei kieltä soiteta. <strong>Puuttuu:</strong> järjestys ja rytmi.",
-    pt: "<strong>Mostra</strong> a posição completa. As cordas ficam na vertical, com a corda Mi grave à esquerda, e x significa não tocar. <strong>Falta:</strong> ordem e ritmo.",
-    ja: "<strong>わかること：</strong>押さえる形の全体。弦は縦に並び、左端が低いE弦、xは「弾かない」です。<strong>わからないこと：</strong>順番とリズム。",
-    ko: "<strong>보여 주는 것:</strong> 손 모양 전체. 줄은 세로로 서 있고 낮은 E줄이 왼쪽이에요. x는 치지 말라는 뜻이에요. <strong>없는 것:</strong> 순서와 리듬.",
-    hu: "<strong>Megmutatja</strong> az egész fogást. A húrok függőlegesek, a mély E-húr bal oldalt van, az x jelentése: nem játsszuk. <strong>Hiányzik</strong> a sorrend és a ritmus."
+    de: "Die Saiten stehen senkrecht, die tiefe E-Saite links. x heißt: nicht spielen.",
+    en: "The strings run vertically, with the low E string on the left. x means do not play."
   }),
   sec3NotesTitle: text({
     "de": "Noten",
@@ -789,28 +691,16 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ko: "악보",
     hu: "Hangok"
   }),
-  sec3NotesText: text({
-    "de": "<strong>Zeigen</strong> Tonhöhe und Dauer, für jedes Instrument. <strong>Es fehlt,</strong> auf welcher Saite du den Ton spielst.",
-    "en": "<strong>Show</strong> pitch and length, for any instrument. <strong>Missing:</strong> which string to play the note on.",
-    "fr": "<strong>Montrent</strong> la hauteur et la durée, pour tout instrument. <strong>Il manque</strong> la corde sur laquelle jouer la note.",
-    "es": "<strong>Muestran</strong> altura y duración, para cualquier instrumento. <strong>Falta</strong> en qué cuerda tocar la nota.",
-    "it": "<strong>Mostrano</strong> altezza e durata, per qualsiasi strumento. <strong>Manca</strong> la corda su cui suonare la nota.",
-    "nl": "<strong>Tonen</strong> toonhoogte en duur, voor elk instrument. <strong>Ontbrekend:</strong> op welke snaar je de noot speelt.",
-    "da": "<strong>Viser</strong> tonehøjde og længde, for ethvert instrument. <strong>Mangler:</strong> hvilken streng tonen skal spilles på.",
-    "no": "<strong>Viser</strong> tonehøyde og lengde, for ethvert instrument. <strong>Mangler:</strong> hvilken streng tonen skal spilles på.",
-    "pl": "<strong>Pokazują</strong> wysokość i długość dźwięku, dla każdego instrumentu. <strong>Brakuje</strong> informacji, na której strunie go zagrać.",
-    "cs": "<strong>Ukazují</strong> výšku a délku tónu pro každý nástroj. <strong>Chybí,</strong> na které struně tón zahrát.",
-    "tr": "<strong>Gösterir:</strong> her çalgı için ses yüksekliği ve süre. <strong>Eksik olan:</strong> sesi hangi telde çalacağın.",
-    "uk": "<strong>Показують</strong> висоту й тривалість для будь-якого інструмента. <strong>Бракує</strong> вказівки, на якій струні грати звук.",
-    "ur": "<strong>دکھاتے ہیں:</strong> ہر ساز کے لیے سُر کی اونچائی اور دورانیہ۔ <strong>کمی:</strong> سُر کس تار پر بجانا ہے۔",
-    "ar": "<strong>تعرض</strong> طبقة النغمة ومدتها لأي آلة. <strong>ينقصها</strong> على أي وتر تعزف النغمة.",
-    sv: "<strong>Visar</strong> tonhöjd och längd, för alla instrument. <strong>Saknas:</strong> vilken sträng du spelar tonen på.",
-    el: "<strong>Δείχνουν</strong> ύψος και διάρκεια, για κάθε όργανο. <strong>Λείπει:</strong> σε ποια χορδή παίζεις τη νότα.",
-    fi: "<strong>Näyttävät</strong> sävelkorkeuden ja keston mille tahansa soittimelle. <strong>Puuttuu:</strong> millä kielellä sävel soitetaan.",
-    pt: "<strong>Mostra</strong> altura e duração, para qualquer instrumento. <strong>Falta:</strong> em qual corda tocar a nota.",
-    ja: "<strong>わかること：</strong>音の高さと長さ。どの楽器でも使えます。<strong>わからないこと：</strong>どの弦で弾くか。",
-    ko: "<strong>보여 주는 것:</strong> 음높이와 길이. 어떤 악기에나 통해요. <strong>없는 것:</strong> 어느 줄에서 연주하는지.",
-    hu: "<strong>Megmutatja</strong> a hangmagasságot és az időtartamot, minden hangszerre. <strong>Hiányzik belőle,</strong> melyik húron játszd a hangot."
+  sec3Table: [
+    text({ de: "Saite und Bund", en: "String and fret" }),
+    text({ de: "Reihenfolge der Töne", en: "Order of the notes" }),
+    text({ de: "Dauer der Töne", en: "Length of the notes" }),
+    text({ de: "Welcher Ton es ist", en: "Which note it is" }),
+    text({ de: "Für jedes Instrument", en: "For any instrument" })
+  ],
+  sec3Often: text({
+    de: "oft nicht",
+    en: "often not"
   }),
   sec3Tool: text({
     "de": "Im Griffbrett siehst du jeden Griff auch als Tab. Tippe dort auf „Als Tab“.",
@@ -905,27 +795,8 @@ registerData("TABLATURE_REFERENCE_COPY", {
     hu: "Ugyanazok a számok, más ritmus"
   }),
   sec4Lead: text({
-    "de": "Die Zahlen sagen dir, was du greifst, aber nicht, wie lange es klingt. Dafür findest du drei Lösungen:",
-    "en": "The numbers tell you what to play, but not how long it lasts. You will come across three solutions:",
-    "fr": "Les chiffres te disent quoi jouer, mais pas combien de temps. Tu rencontreras trois solutions :",
-    "es": "Los números te dicen qué tocar, pero no cuánto dura. Encontrarás tres soluciones:",
-    "it": "I numeri ti dicono cosa suonare, ma non per quanto tempo. Troverai tre soluzioni:",
-    "nl": "De cijfers vertellen je wat je moet indrukken, maar niet hoe lang het klinkt. Daarvoor kom je drie oplossingen tegen:",
-    "da": "Tallene fortæller hvad du skal spille, men ikke hvor længe det varer. Du møder tre løsninger:",
-    "no": "Tallene forteller hva du skal spille, men ikke hvor lenge det varer. Du møter tre løsninger:",
-    "pl": "Liczby mówią, co zagrać, ale nie, jak długo ma to brzmieć. Spotkasz trzy rozwiązania:",
-    "cs": "Čísla ti říkají, co stisknout, ale ne, jak dlouho to zní. Najdeš pro to tři řešení:",
-    "tr": "Sayılar neyi çalacağını söyler ama ne kadar süreceğini söylemez. Bunun için üç çözüm görürsün:",
-    "uk": "Цифри кажуть, що грати, але не як довго це звучить. Для цього є три рішення:",
-    "ur": "اعداد بتاتے ہیں کہ کیا بجانا ہے، مگر یہ نہیں کہ کتنی دیر۔ اس کے تین حل ملتے ہیں:",
-    "ar": "تخبرك الأرقام ماذا تعزف، لا كم يدوم الصوت. ستجد لذلك ثلاثة حلول:",
-    sv: "Siffrorna talar om vad du ska spela, men inte hur länge det ska klinga. Du möter tre lösningar:",
-    el: "Οι αριθμοί σου λένε τι παίζεις, αλλά όχι πόσο κρατά. Θα συναντήσεις τρεις λύσεις:",
-    fi: "Luvut kertovat, mitä soitat, mutta eivät, kuinka kauan. Kohtaat kolme ratkaisua:",
-    pt: "Os números dizem o que tocar, mas não quanto tempo dura. Você vai encontrar três soluções:",
-    ja: "数字は何を弾くかを示しますが、どのくらいのばすかは示しません。書き方には3通りあります。",
-    ko: "숫자는 무엇을 누르는지 알려 주지만 얼마나 오래 울리는지는 알려 주지 않아요. 해결 방법은 세 가지예요:",
-    hu: "A számok megmondják, mit fogj le, de azt nem, meddig szóljon. Erre háromféle megoldással találkozol:"
+    de: "Die Zahlen sagen dir, was du greifst, aber nicht, wie lange es klingt. Dieselben fünf Zahlen können deshalb ganz verschieden klingen.",
+    en: "The numbers tell you what to play, but not how long it lasts. So the same five numbers can sound completely different."
   }),
   sec4Points: [
     text({
@@ -1090,29 +961,6 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ko: "4분음표 두 개, 8분음표 두 개, 4분음표 한 개.",
     hu: "Két negyed, két nyolcad, egy negyed."
   }),
-  sec4ABtn: text({
-    "de": "Rhythmus A anhören",
-    "en": "Play rhythm A",
-    "fr": "Écouter le rythme A",
-    "es": "Escuchar el ritmo A",
-    "it": "Ascolta il ritmo A",
-    "nl": "Ritme A beluisteren",
-    "da": "Spil rytme A",
-    "no": "Spill rytme A",
-    "pl": "Posłuchaj rytmu A",
-    "cs": "Poslechnout rytmus A",
-    "tr": "Ritim A’yı dinle",
-    "uk": "Слухати ритм A",
-    "ur": "تال A سنیں",
-    "ar": "استمع إلى الإيقاع A",
-    sv: "Lyssna på rytm A",
-    el: "Άκου τον ρυθμό A",
-    fi: "Kuuntele rytmi A",
-    pt: "Ouvir o ritmo A",
-    ja: "リズムAを再生",
-    ko: "리듬 A 듣기",
-    hu: "A ritmus meghallgatása"
-  }),
   sec4BTitle: text({
     "de": "Rhythmus B",
     "en": "Rhythm B",
@@ -1158,29 +1006,6 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ja: "8分音符4つ、そのあと2分音符。",
     ko: "8분음표 네 개, 그다음 2분음표 한 개.",
     hu: "Négy nyolcad, aztán egy félkotta."
-  }),
-  sec4BBtn: text({
-    "de": "Rhythmus B anhören",
-    "en": "Play rhythm B",
-    "fr": "Écouter le rythme B",
-    "es": "Escuchar el ritmo B",
-    "it": "Ascolta il ritmo B",
-    "nl": "Ritme B beluisteren",
-    "da": "Spil rytme B",
-    "no": "Spill rytme B",
-    "pl": "Posłuchaj rytmu B",
-    "cs": "Poslechnout rytmus B",
-    "tr": "Ritim B’yi dinle",
-    "uk": "Слухати ритм B",
-    "ur": "تال B سنیں",
-    "ar": "استمع إلى الإيقاع B",
-    sv: "Lyssna på rytm B",
-    el: "Άκου τον ρυθμό B",
-    fi: "Kuuntele rytmi B",
-    pt: "Ouvir o ritmo B",
-    ja: "リズムBを再生",
-    ko: "리듬 B 듣기",
-    hu: "B ritmus meghallgatása"
   }),
   sec4Tip: text({
     "de": "<strong>Tipp:</strong> Erst hören, dann spielen. Hast du den Klang im Ohr, musst du dem Tab nur noch die Griffe entnehmen.",
@@ -1619,7 +1444,6 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ko: "아무 말이 없으면 <strong>표준 조율</strong>이에요. 낮은 줄부터 E A D G {h} e예요. 다른 조율이나 카포는 대개 타브의 맨 앞에 적혀 있어요.",
     hu: "Ha semmi sincs odaírva, a <strong>normál hangolás</strong> érvényes, mélytől magasig: E A D G {h} e. Az ettől eltérő hangolás vagy a kápó többnyire a tab elején szerepel."
   }),
-  sec6FigTitle: "Drop D",
   sec6FigText: text({
     "de": "Die tiefe E-Saite wird einen Ganzton tiefer auf D gestimmt. So greifst du kräftige Akkorde auf den drei tiefen Saiten mit nur einem Finger.",
     "en": "The low E string is tuned down a whole step to D. You can then play powerful chords on the three lowest strings with just one finger.",
@@ -1642,6 +1466,26 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ja: "低いE弦を全音下げてDにします。いちばん低い3本の弦のパワーコードを、指1本で弾けるようになります。",
     ko: "낮은 E줄을 온음 낮춰 D로 맞춰요. 그러면 낮은 세 줄에서 힘찬 코드를 손가락 하나로 잡을 수 있어요.",
     hu: "A mély E-húrt egy egészhanggal mélyebbre, D-re hangoljuk. Így a három mély húron egyetlen ujjal is erőteljes akkordokat foghatsz."
+  }),
+  sec6Same: text({
+    de: "Es klingt genau wie der Griff in Standardstimmung.",
+    en: "It sounds exactly like the shape in standard tuning."
+  }),
+  sec6Standard: text({
+    de: "Dieser kräftige Akkord braucht in Standardstimmung zwei verschiedene Bünde, also mehrere Finger.",
+    en: "In standard tuning, this powerful chord needs two different frets, so more than one finger."
+  }),
+  sec6TuningTitle: text({
+    de: "Derselbe Klang, anders gestimmt",
+    en: "Same sound, different tuning"
+  }),
+  sec6CapoTitle: text({
+    de: "Dasselbe Riff mit Kapodaster",
+    en: "The same riff with a capo"
+  }),
+  sec6NoCapo: text({
+    de: "Ohne Kapo zählen die Bünde vom Sattel am Kopf der Gitarre aus, die 0 ist die ganze Saite.",
+    en: "Without a capo, the frets count from the nut at the head of the guitar, and 0 is the whole string."
   }),
   sec6Points: [
     text({
@@ -1828,29 +1672,6 @@ registerData("TABLATURE_REFERENCE_COPY", {
     ja: "スマートフォンでは、ヘッドホンを使うと低い音がよく聞こえます。",
     ko: "휴대폰에서는 낮은 음이 헤드폰으로 더 잘 들려요.",
     hu: "Telefonon a mély hangokat fejhallgatóval jobban hallod."
-  }),
-  sec7Btn: text({
-    "de": "Basslauf anhören",
-    "en": "Play the bass line",
-    "fr": "Écouter la ligne de basse",
-    "es": "Escuchar la línea de bajo",
-    "it": "Ascolta la linea di basso",
-    "nl": "Baslijn afspelen",
-    "da": "Spil baslinjen",
-    "no": "Spill basslinjen",
-    "pl": "Posłuchaj linii basu",
-    "cs": "Poslechnout basový běh",
-    "tr": "Bas yürüyüşünü dinle",
-    "uk": "Слухати басову лінію",
-    "ur": "بیس لائن سنیں",
-    "ar": "استمع إلى خط الباص",
-    sv: "Lyssna på basgången",
-    el: "Άκου τη γραμμή του μπάσου",
-    fi: "Kuuntele bassokuljetus",
-    pt: "Ouvir a linha de baixo",
-    ja: "ベースラインを再生",
-    ko: "베이스 라인 듣기",
-    hu: "Basszusmenet meghallgatása"
   }),
   sec7Points: [
     text({

@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
+- The theory pages on rhythm, notation, expression marks and tablature explain more with pictures and less with text. Compare meters, note values and grooves on a beat grid, switch between four clefs, find every octave on the keyboard, see what each of 75 expression marks does to pitch, length and volume, follow repeats and jumps as they play, and read tabs next to a fretboard with playing techniques, drop D tuning and capo.
 
 ## 0.72.0-beta (Build 91) – 2027-01-01
 

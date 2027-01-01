@@ -74,8 +74,27 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures"],
     check: () => typeof CHORD_LEXICON_SYMBOLS !== "undefined"
   },
+  "knowledge-figures-rhythm": {
+    deps: ["knowledge-figures"],
+    check: () => typeof RHYTHM_FIGURE_METERS !== "undefined"
+  },
+  "knowledge-figures-notation": {
+    deps: ["knowledge-figures-rhythm"],
+    check: () => typeof NOTATION_FIGURE_LINES !== "undefined"
+  },
+  "knowledge-figures-marks": {
+    deps: ["knowledge-figures"],
+    check: () => typeof MARK_FIGURE_ROWS !== "undefined"
+  },
+  "knowledge-figures-tablature": {
+    deps: ["knowledge-figures-rhythm"],
+    check: () => typeof TAB_FIGURE_SIGNS !== "undefined"
+  },
   "knowledge-ui": {
-    deps: ["knowledge-demos", "knowledge-figures-chords"],
+    deps: [
+      "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-rhythm", "knowledge-figures-notation",
+      "knowledge-figures-marks", "knowledge-figures-tablature"
+    ],
     check: () => typeof renderKnowledgeHub === "function"
   },
   "custom-theme-editor": {

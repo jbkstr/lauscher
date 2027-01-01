@@ -66,16 +66,13 @@ function extractRefBodyTextForSearch(refKey) {
     if (refKey === "counterpoint" && typeof renderCounterpointReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderCounterpointReferenceHTML());
     }
-    if (refKey === "rhythm" && typeof renderRhythmReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderRhythmReferenceHTML());
+    if (["rhythm", "notation", "notation-symbols", "tablature"].includes(refKey)) {
+      const html = refKey === "rhythm" ? renderRhythmReferenceHTML()
+        : refKey === "notation" ? renderNotationReferenceHTML()
+        : refKey === "tablature" ? renderTablatureReferenceHTML()
+        : renderNotationSymbolsReferenceHTML("all", "");
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
-    if (refKey === "notation" && typeof renderNotationReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderNotationReferenceHTML());
-    }
-    if (refKey === "notation-symbols" && typeof renderNotationSymbolsReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderNotationSymbolsReferenceHTML());
-    }
-    if (refKey === "tablature") return stripKnowledgeHtmlToText(renderTablatureReferenceHTML());
     if (refKey === "vocals" && typeof renderVocalsReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderVocalsReferenceHTML());
     }
