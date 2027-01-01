@@ -20,6 +20,12 @@ const RHYTHM_FIGURE_POLY_MS = 1800;
 
 // ---------- Baustein: Taktraster ----------
 
+/** Geschätzte Breite einer Zeilenbeschriftung; japanische und koreanische Zeichen sind fast doppelt so breit. */
+function getFigureRowLabelWidth(label) {
+  const width = [...label].reduce((sum, char) => sum + (/[\u1100-\u11ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(char) ? 11.5 : 6.5), 6);
+  return Math.min(128, width);
+}
+
 /**
  * Zeitraster: eine Zeile je Instrument oder Stimme, die Zeit läuft von links nach rechts.
  *   beats:  Länge in Schlägen, an jedem Schlag steht eine dünne Linie (ohne Linien: beatLines = false)
@@ -31,7 +37,7 @@ const RHYTHM_FIGURE_POLY_MS = 1800;
  */
 function buildFigureBeatGridSVG({ beats, rows, groups = [], counts = [], barLines = [], beatLines = true, rowH = 26, edge = 13 }) {
   const n = value => Number(value.toFixed(1));
-  const labelW = Math.max(0, ...rows.map(row => row.glyph ? 46 : row.label ? Math.min(96, row.label.length * 6.5 + 6) : 0));
+  const labelW = Math.max(0, ...rows.map(row => row.glyph ? 46 : row.label ? getFigureRowLabelWidth(row.label) : 0));
   const left = labelW + edge;
   const x = at => left + at / beats * (KFIG_WIDTH - left - edge);
   const top = groups.length ? 26 : 4;
@@ -184,7 +190,12 @@ function getRhythmValueCounts(value) {
 function getRhythmValueName(value) {
   return {
     whole: tr("Ganze", "Whole note"), half: tr("Halbe", "Half note"), quarter: tr("Viertel", "Quarter note"),
-    eighth: tr("Achtel", "Eighth note"), triplet: tr("Triole", "Triplet"), sixteenth: tr("Sechzehntel", "16th")
+    eighth: tr("Achtel", "Eighth note"), triplet: tr("Triole", "Triplet"),
+    // Der Schlüssel steht sonst für die Mehrzahl (Übung), hier wie die anderen Namen in der Einzahl
+    sixteenth: tr("Sechzehntel", "16th", {
+      fr: "Double croche", es: "Semicorchea", it: "Semicroma", pt: "Semicolcheia", nl: "Zestiende", da: "Sekstendedel", no: "Sekstendedel", sv: "Sextondel",
+      fi: "16-osa", pl: "Szesnastka", cs: "Šestnáctina", hu: "Tizenhatod", tr: "Onaltılık", uk: "Шістнадцята", el: "Δέκατο έκτο", ur: "سولہواں", ar: "ذات السنّين"
+    })
   }[value];
 }
 

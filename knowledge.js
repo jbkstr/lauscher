@@ -1837,7 +1837,7 @@ function renderTablatureComparisonTableHTML(copy) {
   const cell = value => value === 0.5 ? copy.sec3Often
     : `<span aria-hidden="true">${value ? "✓" : "–"}</span><span class="visually-hidden">${value ? tr("Ja", "Yes") : tr("Nein", "No")}</span>`;
   return `
-      <table class="k-figure-table is-names">
+      <table class="k-figure-table is-names is-compare">
         <thead><tr><td></td>${[copy.sec3TabTitle, copy.sec3GripTitle, copy.sec3NotesTitle].map(name => `<th scope="col">${name}</th>`).join("")}</tr></thead>
         <tbody>${TABLATURE_COMPARISON.map((row, i) => `
           <tr><th scope="row">${copy.sec3Table[i]}</th>${row.map(value => `<td${value === 1 ? ' class="is-yes"' : ""}>${cell(value)}</td>`).join("")}</tr>`).join("")}

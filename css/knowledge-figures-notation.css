@@ -340,6 +340,9 @@ g[data-kf-step].is-playing :is(.kf-hit, .kf-note-bar, .kf-tone-bar, .kf-loud-bar
 
 /* ---------- Vergleichstabelle ---------- */
 .k-figure-table.is-names :is(th[scope="row"], thead td) { width: 42%; }
+/* Drei Spaltennamen nebeneinander: „Ταμπλατούρα“ muss bei 360 px in eine Zeile passen */
+.k-figure-table.is-compare :is(th[scope="row"], thead td) { width: 27%; }
+.k-figure-table.is-compare th { padding-inline: 0; font-size: 0.68rem; }
 
 .k-figure-table.is-names th[scope="row"] {
   color: var(--raccoon-dark);
@@ -356,3 +359,6 @@ g[data-kf-step].is-playing :is(.kf-hit, .kf-note-bar, .kf-tone-bar, .kf-loud-bar
   background: var(--sage);
   color: var(--icon-ink);
 }
+
+/* Kurze Gleichungen wie „c' = C4“ nicht in der Mitte umbrechen */
+#viewKnowledgeDetail code { white-space: nowrap; }
