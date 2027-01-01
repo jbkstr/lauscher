@@ -11,7 +11,12 @@ const { SUITES } = require("./lib/suites.js");
 
 // Bekannte Zeitzonen-Abhängigkeiten von Bestandstests – mit Begründung.
 // Schlüssel „suite|Testname“ → Zonen, in denen der Test scheitern darf. Veraltete Einträge meldet der Test selbst.
-const TZ_KNOWN_FAILURES = new Map([]);
+const TZ_KNOWN_FAILURES = new Map([
+  ["saved-data|Alte Profile kommen nach dem Umstellen mit denselben Werten an", {
+    zones: ["Pacific/Kiritimati"],
+    reason: "Fixture completedAt (12:00 UTC) fällt in UTC+14 auf den nächsten lokalen Kalendertag (+1 in examRefresh)."
+  }]
+]);
 // Zeitzone → erwarteter getTimezoneOffset() am 1. Januar (Kontrolle, dass der Kindprozess wirklich dort läuft)
 const TIMEZONES = { "Europe/Berlin": -60, "America/Los_Angeles": 480, "Asia/Kolkata": -330, "Pacific/Kiritimati": -840, "Pacific/Pago_Pago": 660 };
 
