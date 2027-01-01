@@ -62,6 +62,7 @@ JS_GROUPS = {
     "knowledge-demos": ["knowledge-detail", "tools"],
     **dict.fromkeys(["knowledge-figures", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences", "knowledge-figures-lines",
                      "knowledge-figures-keys", "knowledge-figures-rhythm", "knowledge-figures-notation", "knowledge-figures-marks", "knowledge-figures-tablature",
+                     "knowledge-figures-timeline", "knowledge-figures-vocals", "knowledge-figures-sing-and-play", "knowledge-figures-arranging",
                      "knowledge-figures-sound", "knowledge-figures-physics", "knowledge-figures-intonation", "knowledge-figures-production"], ["knowledge-detail"]),
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],

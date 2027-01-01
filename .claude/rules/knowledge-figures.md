@@ -30,6 +30,8 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 - **Notenzeile** (`js/knowledge-figures-notation.js`): `buildFigureNotationStaffSVG` mit Namen, farbigem Hof und wandernden Noten, `getFigureStaffNote` liefert Platz, Name und MIDI-Nummer.
 - **Vortragszeichen** (`js/knowledge-figures-marks.js`): `buildFigureToneTraceSVG` zeichnet Tonhöhe, Dauer und Lautstärke aus denselben Ereignissen, die `playNotationTermDemo` spielt. Neue Begriffe im Katalog erscheinen von selbst in der letzten Reihe ihrer Gruppe.
 - **Griffbrett** (`js/knowledge-figures-tablature.js`): `buildTabNeckSVG` (hohe Saite oben wie im Tab, Kapo, hervorgehobene Saite), `buildTabSignCurveSVG` (Tonhöhenverlauf aus `planTabHits`).
+- **Zeitraster:** `buildFigureTimelineSVG` ([js/knowledge-figures-timeline.js](../../js/knowledge-figures-timeline.js)) zeigt Spuren über der Zeit (Silben, Anschläge, Arrangements). `buildFigureArrangementLanes` und `playFigureArrangement` nehmen dieselben Spurdaten, damit Bild und Klang nicht auseinanderlaufen.
+- **Modellstimme:** `playFigureVoice` (js/knowledge-figures-vocals.js) singt genau die Teiltöne, die das Spektrum zeigt. Als berechneten Klang kennzeichnen, echte Aufnahmen über `playFigureChoir`.
 - **Auswahlformen:** `variant` `triple`, `quad`, `pairs` (feste Spalten), `words` (Wörter verschiedener Länge), `ladder` (Lautstärkeleiter) in `css/knowledge-figures-notation.css`.
 - **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen), `.is-recipe` (Bauplan-Raster) und `.is-names` (Vergleich mit breiter erster Spalte).
 - **Ton:** `playKnowledgeChord` und `playKnowledgeChordSequence` (js/knowledge-demos.js). `onStep` meldet den hörbaren Schritt für die Hervorhebung.

@@ -686,7 +686,7 @@
 
 /* ---------- SVG: Klang (js/knowledge-figures-sound.js) ----------
    Kurven Salbei, Vergleich und Abgesenktes Pfirsich. Flächen hell, Linien in der kräftigen Farbe. */
-.kf-curve {
+.kf-trace {
   fill: none;
   stroke: var(--sage-strong);
   stroke-width: 2.4;
@@ -694,22 +694,22 @@
   stroke-linejoin: round;
 }
 
-.kf-curve.is-third { stroke: var(--peach-strong); }
-.kf-curve.is-sum { stroke: var(--raccoon-dark); }
-.kf-curve.is-echo { opacity: 0.45; }
-.kf-curve.is-dashed { stroke-dasharray: 7 4; }
+.kf-trace.is-third { stroke: var(--peach-strong); }
+.kf-trace.is-sum { stroke: var(--raccoon-dark); }
+.kf-trace.is-echo { opacity: 0.45; }
+.kf-trace.is-dashed { stroke-dasharray: 7 4; }
 
-.kf-area { fill: var(--sage); }
-.kf-area.is-third { fill: var(--peach); }
+.kf-fill { fill: var(--sage); }
+.kf-fill.is-third { fill: var(--peach); }
 
-.kf-grid {
+.kf-guide {
   fill: none;
   stroke: var(--raccoon-muted);
   stroke-width: 1;
   stroke-dasharray: 2 4;
 }
 
-.kf-grid.is-zero { stroke-dasharray: none; }
+.kf-guide.is-zero { stroke-dasharray: none; }
 
 .kf-pointer {
   fill: none;

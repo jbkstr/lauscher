@@ -49,7 +49,7 @@ function buildPhysicsAirSVG(hz, loudness) {
   const path = buildFigureCurvePath(t => Math.sin(KFIG_TWO_PI * waves * t), { y: v => mid - v * loudness * 36, steps: 320 });
   const peak = KFIG_WIDTH / waves / 4;
   const next = peak + KFIG_WIDTH / waves;
-  return wrapFigureSVG(184, dots + kfLine(0, mid, KFIG_WIDTH, mid, "kf-grid") + `<path class="kf-curve is-root" d="${path}"/>` +
+  return wrapFigureSVG(184, dots + kfLine(0, mid, KFIG_WIDTH, mid, "kf-guide") + `<path class="kf-trace is-root" d="${path}"/>` +
     `<path class="kf-line" d="M${kfNum(peak)} 160v6H${kfNum(next)}v-6"/>` +
     kfText((peak + next) / 2, 181, formatPhysicsLength(PHYSICS_SOUND_SPEED / hz)));
 }
@@ -117,8 +117,8 @@ function buildPhysicsSpectrumSVG(sound) {
     return `<rect class="kf-level${part ? i ? " is-overtone" : " is-fundamental" : " is-zero"}" x="${kfNum(x)}" y="${kfNum(212 - h)}" width="${colW - 8}" height="${kfNum(h)}" rx="3"/>` +
       kfText(x + colW / 2 - 4, 227, `${i + 1}×`);
   }).join("");
-  return wrapFigureSVG(232, kfText(0, 12, copy.specWaveLabel, "kf-line-text", "start") + kfLine(0, 52, KFIG_WIDTH, 52, "kf-grid") +
-    `<path class="kf-curve is-root" d="${path}"/>` + kfText(0, 106, copy.specBarsLabel, "kf-line-text", "start") + bars);
+  return wrapFigureSVG(232, kfText(0, 12, copy.specWaveLabel, "kf-line-text", "start") + kfLine(0, 52, KFIG_WIDTH, 52, "kf-guide") +
+    `<path class="kf-trace is-root" d="${path}"/>` + kfText(0, 106, copy.specBarsLabel, "kf-line-text", "start") + bars);
 }
 
 registerKnowledgeFigure("phys-spectrum", {
@@ -194,8 +194,8 @@ function buildPhysicsStringSVG(partial) {
   const down = buildFigureCurvePath(shape, { x: left, width, y: v => mid + v * 32 });
   const nodes = Array.from({ length: partial + 1 }, (_, i) =>
     `<circle class="kf-node${i % partial ? "" : " is-end"}" cx="${kfNum(left + i / partial * width)}" cy="${mid}" r="${i % partial ? 4 : 6}"/>`).join("");
-  return wrapFigureSVG(92, kfLine(left, mid, left + width, mid, "kf-grid") + `<path class="kf-curve is-root" d="${up}"/>` +
-    `<path class="kf-curve is-root is-echo" d="${down}"/>${nodes}`);
+  return wrapFigureSVG(92, kfLine(left, mid, left + width, mid, "kf-guide") + `<path class="kf-trace is-root" d="${up}"/>` +
+    `<path class="kf-trace is-root is-echo" d="${down}"/>${nodes}`);
 }
 
 registerKnowledgeFigure("phys-overtones", {
@@ -273,7 +273,7 @@ registerKnowledgeFigure("phys-fifths", {
     const marks = chain.map(({ cents, name }, i) => `<circle class="kf-mark is-third" cx="${x(i)}" cy="${kfNum(y(cents))}" r="5.5"/>` +
       kfText(x(i), base + 18, name, "kf-degree is-small")).join("");
     return {
-      html: wrapFigureSVG(156, kfLine(x(0), base, x(12) + 10, base, "kf-curve is-root") + kfLine(x(0), base, x(12), y(last.cents), "kf-voice") + marks +
+      html: wrapFigureSVG(156, kfLine(x(0), base, x(12) + 10, base, "kf-trace is-root") + kfLine(x(0), base, x(12), y(last.cents), "kf-voice") + marks +
         `<path class="kf-line" d="M${x(12) + 10} ${kfNum(y(last.cents))}h6V${base}h-6"/>` +
         kfText(KFIG_WIDTH, y(last.cents) - 8, formatFigureCents(last.cents), "kf-degree", "end") +
         kfText(x(3), y(18), copy.fifthsPure, "kf-line-text is-third") + kfText(x(9), base - 8, copy.fifthsPiano, "kf-line-text is-root")),

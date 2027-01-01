@@ -207,7 +207,7 @@ function buildIntonationPartialsSVG(tuning) {
   const { c, e, c5, e4 } = getIntonationThirdPartials(tuning);
   const left = 24;
   const x = hz => left + hz / (c * 6.2) * (KFIG_WIDTH - left);
-  const row = (base, count, hit, y, role, name) => kfText(8, y + 5, name, "kf-degree") + kfLine(left, y, KFIG_WIDTH, y, "kf-grid") +
+  const row = (base, count, hit, y, role, name) => kfText(8, y + 5, name, "kf-degree") + kfLine(left, y, KFIG_WIDTH, y, "kf-guide") +
     Array.from({ length: count }, (_, i) => `<circle class="kf-mark is-${role}" cx="${kfNum(x(base * (i + 1)))}" cy="${y}" r="${i + 1 === hit ? 11 : 9}"/>` +
       kfText(x(base * (i + 1)), y + 4, i + 1, `kf-mark-text is-${role} is-small`)).join("");
   const names = [formatFigureToneName(60, 0), formatFigureToneName(64, 2)];
@@ -217,7 +217,7 @@ function buildIntonationPartialsSVG(tuning) {
   const pure = tuning === "pure";
   const spike = (hz, role) => kfLine(zoom(hz), box.y + 30, zoom(hz), box.y + box.h - 8, `kf-spike is-${role}`);
   const diff = pure ? "" : `<path class="kf-line" d="M${kfNum(zoom(c5))} ${box.y + 24}v-5H${kfNum(zoom(e4))}v5"/>`;
-  const lens = kfLine(x(c5) - 12, 78, box.x, box.y + 6, "kf-grid") + kfLine(x(c5) + 12, 78, box.x + box.w, box.y + 6, "kf-grid") +
+  const lens = kfLine(x(c5) - 12, 78, box.x, box.y + 6, "kf-guide") + kfLine(x(c5) + 12, 78, box.x + box.w, box.y + 6, "kf-guide") +
     `<rect class="kf-lens" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="10"/>` + diff +
     kfText(box.x + box.w / 2, box.y + 15, pure ? `${formatFigureNumber(c5)} Hz` : `${formatFigureNumber(e4 - c5)} Hz`, "kf-degree is-small") +
     (pure ? spike(c5, "both") : spike(c5, "root") + spike(e4, "third") +

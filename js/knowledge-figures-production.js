@@ -143,9 +143,9 @@ function buildProductionChannelsSVG(kind, step) {
   const sum = t => (left(t) + right(t)) / 2;
   const lanes = [["L", left, "is-root", 34], ["R", right, "is-third", 94], ["L + R", sum, "is-sum", 164]];
   const box = step < 0 ? "" : `<rect class="kf-zone is-row" x="1" y="${step ? 132 : 2}" width="${KFIG_WIDTH - 2}" height="${step ? 64 : 124}" rx="8"/>`;
-  return wrapFigureSVG(198, box + kfLine(8, 129, KFIG_WIDTH - 8, 129, "kf-grid") + lanes.map(([name, fn, cls, mid]) =>
-    kfText(8, mid + 4, name, "kf-degree", "start") + kfLine(48, mid, KFIG_WIDTH - 8, mid, "kf-grid") +
-    `<path class="kf-curve ${cls}" d="${buildFigureCurvePath(fn, { x: 48, width: KFIG_WIDTH - 56, steps: 420, y: v => mid - v * 26 })}"/>`).join(""));
+  return wrapFigureSVG(198, box + kfLine(8, 129, KFIG_WIDTH - 8, 129, "kf-guide") + lanes.map(([name, fn, cls, mid]) =>
+    kfText(8, mid + 4, name, "kf-degree", "start") + kfLine(48, mid, KFIG_WIDTH - 8, mid, "kf-guide") +
+    `<path class="kf-trace ${cls}" d="${buildFigureCurvePath(fn, { x: 48, width: KFIG_WIDTH - 56, steps: 420, y: v => mid - v * 26 })}"/>`).join(""));
 }
 
 registerKnowledgeFigure("prod-channels", {
@@ -310,8 +310,8 @@ function buildProductionTriangleSVG(spot) {
   const phantomX = offset ? xL + 34 : mid;
   const sideLabel = (x, value, dir) => kfText((x + head.x) / 2 + dir * (offset && dir > 0 ? 20 : 12), (top + head.y) / 2 + 6, meters(value), "kf-line-text is-strong", dir < 0 ? "end" : "start");
   return wrapFigureSVG(232,
-    (offset ? `<path class="kf-grid" d="M${kfNum(xL)} ${top}L${mid} ${kfNum(head.y)}L${kfNum(xR)} ${top}"/>` : "") +
-    kfLine(xL, top, xR, top, "kf-ghost") + kfLine(xL, top, head.x, head.y, "kf-curve is-root") + kfLine(xR, top, head.x, head.y, "kf-curve is-third") +
+    (offset ? `<path class="kf-guide" d="M${kfNum(xL)} ${top}L${mid} ${kfNum(head.y)}L${kfNum(xR)} ${top}"/>` : "") +
+    kfLine(xL, top, xR, top, "kf-ghost") + kfLine(xL, top, head.x, head.y, "kf-trace is-root") + kfLine(xR, top, head.x, head.y, "kf-trace is-third") +
     buildProductionSpeaker(xL, top, aim(xL), "L") + buildProductionSpeaker(xR, top, aim(xR), "R") +
     `<g data-kf-tone="phantom" data-x="${kfNum(phantomX)}" data-y="${top}"><g><circle class="kf-mark is-fifth" cx="${kfNum(phantomX)}" cy="${top}" r="9"/></g></g>` +
     kfText(offset ? phantomX - 10 : mid, 16, copy.sec3Phantom) +
@@ -383,8 +383,8 @@ function buildProductionPanSVG(mode, step) {
       pill("piano", names.piano, x(PRODUCTION_PANS[mode].piano), mode === "mono" ? 126 : 62, "fifth");
   const ear = side => `<circle class="kf-head" cx="${center + side * 15}" cy="176" r="4"/>`;
   return wrapFigureSVG(196, `<rect class="kf-zone is-stage" x="1" y="1" width="${KFIG_WIDTH - 2}" height="144" rx="12"/>` +
-    kfLine(center, 8, center, 138, "kf-grid") + kfText(12, 138, "L", "kf-degree", "start") + kfText(KFIG_WIDTH - 12, 138, "R", "kf-degree", "end") +
-    kfLine(20, 146, center - 20, 172, "kf-grid") + kfLine(KFIG_WIDTH - 20, 146, center + 20, 172, "kf-grid") + marks +
+    kfLine(center, 8, center, 138, "kf-guide") + kfText(12, 138, "L", "kf-degree", "start") + kfText(KFIG_WIDTH - 12, 138, "R", "kf-degree", "end") +
+    kfLine(20, 146, center - 20, 172, "kf-guide") + kfLine(KFIG_WIDTH - 20, 146, center + 20, 172, "kf-guide") + marks +
     `${ear(-1)}${ear(1)}<circle class="kf-head" cx="${center}" cy="176" r="13"/>` + kfText(center, 180, copy.sec3You, "kf-range-text"));
 }
 
@@ -511,7 +511,7 @@ function buildProductionSurroundSVG(format) {
     return `<g data-kf-step="${i}" data-kf-tone="${name}${angle}-${up}" data-x="${kfNum(x)}" data-y="${kfNum(y)}"><g>${shape}` +
       kfText(x, y + 4, name, `kf-mark-text is-${isLfe ? "seventh" : up ? "fifth" : Math.abs(angle) > 60 ? "third" : "root"}`) + "</g></g>";
   }).join("");
-  return wrapFigureSVG(236, `<circle class="kf-grid" cx="${mid}" cy="${cy}" r="${radius}"/>` + kfText(KFIG_WIDTH - 4, 16, copy.sec3Front, "kf-line-text", "end") +
+  return wrapFigureSVG(236, `<circle class="kf-guide" cx="${mid}" cy="${cy}" r="${radius}"/>` + kfText(KFIG_WIDTH - 4, 16, copy.sec3Front, "kf-line-text", "end") +
     buildProductionHead(mid, cy) + marks);
 }
 
@@ -664,7 +664,7 @@ function buildProductionRatioSVG(ratio) {
       block(out, PRODUCTION_THRESHOLD_DB, "kf-level is-overtone") + block(db, out, "kf-level is-removed");
   }).join("");
   const level = (db, cls) => kfLine(44, y(db), KFIG_WIDTH, y(db), cls) + kfText(40, y(db) + 4, db ? `−${-db}` : "0", "kf-line-text", "end");
-  return wrapFigureSVG(146, level(0, "kf-line") + level(-6, "kf-grid") + bars + level(PRODUCTION_THRESHOLD_DB, "kf-pointer") + kfLine(44, base, KFIG_WIDTH, base, "kf-grid") +
+  return wrapFigureSVG(146, level(0, "kf-line") + level(-6, "kf-guide") + bars + level(PRODUCTION_THRESHOLD_DB, "kf-pointer") + kfLine(44, base, KFIG_WIDTH, base, "kf-guide") +
     kfText(40, base + 4, "dBFS", "kf-line-text", "end"));
 }
 
@@ -716,7 +716,7 @@ function buildProductionAttackSVG(attackMs) {
   const x = ms => ms / 300 * KFIG_WIDTH;
   return wrapFigureSVG(166, kfLine(0, y(PRODUCTION_THRESHOLD_DB), KFIG_WIDTH, y(PRODUCTION_THRESHOLD_DB), "kf-pointer") +
     kfText(KFIG_WIDTH, y(PRODUCTION_THRESHOLD_DB) - 6, "Threshold", "kf-line-text", "end") +
-    `<path class="kf-ghost" d="${input}"/><path class="kf-area is-root" d="${output}L${KFIG_WIDTH} 136L0 136Z"/><path class="kf-curve is-root" d="${output}"/>` +
+    `<path class="kf-ghost" d="${input}"/><path class="kf-fill is-root" d="${output}L${KFIG_WIDTH} 136L0 136Z"/><path class="kf-trace is-root" d="${output}"/>` +
     kfText(x(44), 14, copy.sec5Input, "kf-line-text", "start") +
     `<path class="kf-line" d="M${x(40)} 142v5H${x(180)}v-5M${x(184)} 142v5H${x(296)}v-5"/>` +
     kfText(x(110), 160, "Attack") + kfText(x(240), 160, "Release"));
@@ -756,10 +756,10 @@ registerKnowledgeFigure("prod-loudness", {
     const y = db => 18 - db * 2;
     const path = phon => PRODUCTION_LOUDNESS[phon].map((db, i) =>
       `${i ? "L" : "M"}${kfNum(getFigureFreqX(PRODUCTION_LOUDNESS_HZ[i]))} ${kfNum(y(db))}`).join("");
-    const grid = [-20, -40].map(db => kfLine(0, y(db), KFIG_WIDTH, y(db), "kf-grid") + kfText(getFigureFreqX(2600), y(db) - 4, `−${-db} dB`)).join("");
+    const grid = [-20, -40].map(db => kfLine(0, y(db), KFIG_WIDTH, y(db), "kf-guide") + kfText(getFigureFreqX(2600), y(db) - 4, `−${-db} dB`)).join("");
     return {
-      html: wrapFigureSVG(164, buildFigureFreqAxis(6, 144) + kfLine(0, y(0), KFIG_WIDTH, y(0), "kf-grid is-zero") + grid +
-        `<path class="kf-curve is-root" d="${path(80)}"/><path class="kf-curve is-third is-dashed" d="${path(40)}"/>` +
+      html: wrapFigureSVG(164, buildFigureFreqAxis(6, 144) + kfLine(0, y(0), KFIG_WIDTH, y(0), "kf-guide is-zero") + grid +
+        `<path class="kf-trace is-root" d="${path(80)}"/><path class="kf-trace is-third is-dashed" d="${path(40)}"/>` +
         kfText(getFigureFreqX(31), y(-18), copy.sec6Loud, "kf-line-text is-root") + kfText(getFigureFreqX(210), y(-32), copy.sec6Soft, "kf-line-text is-third")),
       label: copy.sec6Aria
     };

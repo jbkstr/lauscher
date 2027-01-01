@@ -1032,45 +1032,6 @@ function playKnowledgeHarmonicCustomDemo(type) {
     seq.forEach((s, i) => {
       audioEngine.registerTimer(() => audioEngine.playStep(s.notes, 1.0, s.bass, "cadence"), i * 950);
     });
-  } else if (type === "sp-drone") {
-    audioEngine.playStep(["C3", "G3"], 3.8, "C2", "cadence");
-    const mel = ["E4", "G4", "A4", "G4", "E4", "C4"];
-    mel.forEach((n, idx) => {
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep([n], idx === mel.length - 1 ? 1.0 : 0.45, null, "cadence");
-      }, 500 + idx * 520);
-    });
-  } else if (type === "sp-syncopation") {
-    const beatMs = 620;
-    const clickEvts = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [
-      i * beatMs,
-      i % 4 === 0 ? "accent" : "tick",
-      i % 4 === 0 ? 0.9 : 0.65
-    ]);
-    audioEngine.playRhythmSequence(clickEvts);
-    // Gesangseinsatz bewusst vorgezogen auf "und" (zwischen den Schlägen)
-    [
-      { ms: Math.round(beatMs * 3.5), notes: ["E4"], dur: 0.35 },
-      { ms: Math.round(beatMs * 4.5), notes: ["G4"], dur: 0.45 },
-      { ms: Math.round(beatMs * 5.5), notes: ["F4"], dur: 0.35 },
-      { ms: Math.round(beatMs * 6.0), notes: ["E4"], dur: 0.65 }
-    ].forEach(step => {
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep(step.notes, step.dur, null, "cadence");
-      }, step.ms);
-    });
-  } else if (type === "sp-poly") {
-    const prog = [
-      { bass: "C2", top: ["G4"] },
-      { bass: "F2", top: ["G4"] },
-      { bass: "G2", top: ["G4"] },
-      { bass: "C2", top: ["G4"] }
-    ];
-    prog.forEach((s, idx) => {
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep(s.top, 0.85, s.bass, "cadence");
-      }, idx * 920);
-    });
   } else if (type === "talk-dense") {
     audioEngine.playStep(["C3", "D3", "E3", "G3", "A3"], 1.55, "C3", "cadence");
   } else if (type === "talk-open") {
@@ -1101,81 +1062,6 @@ function playKnowledgeHarmonicCustomDemo(type) {
     audioEngine.registerTimer(() => {
       audioEngine.playStep(["C4", "G4", "D5"], 1.95, null, "cadence");
     }, 1250);
-  } else if (type === "arr-sketch") {
-    // Nackte Skizze: nur einzelne Melodie + trockener Grundton
-    const steps = [
-      { ms: 0,    notes: ["E4"], bass: "C2", dur: 0.75 },
-      { ms: 850,  notes: ["G4"], bass: null, dur: 0.75 },
-      { ms: 1700, notes: ["A4"], bass: "F2", dur: 0.75 },
-      { ms: 2550, notes: ["G4"], bass: "G2", dur: 1.15 }
-    ];
-    steps.forEach(s => {
-      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "interval"), s.ms);
-    });
-  } else if (type === "arr-full-layers") {
-    // Volles 4-Schichten-Arrangement: Groove + Bass + Harmonie-Polster + Melodie & Antwort-Fill
-    const grooveEvts = [
-      [0, "kick", 0.85], [425, "hat", 0.45], [850, "snare", 0.78], [1275, "hat", 0.45],
-      [1700, "kick", 0.85], [2125, "hat", 0.45], [2550, "snare", 0.8], [2975, "hat", 0.5]
-    ];
-    audioEngine.playRhythmSequence(grooveEvts);
-    const steps = [
-      { ms: 0,    notes: ["G3", "C4", "E4", "E5"], bass: "C2", dur: 0.82 },
-      { ms: 850,  notes: ["G3", "B3", "D4", "G5"], bass: "E2", dur: 0.82 },
-      { ms: 1700, notes: ["A3", "C4", "F4", "A5"], bass: "F2", dur: 0.82 },
-      { ms: 2550, notes: ["G3", "C4", "D4", "G5"], bass: "G2", dur: 0.52 },
-      { ms: 3000, notes: ["G3", "B3", "D4", "F5"], bass: null, dur: 0.65 }
-    ];
-    steps.forEach(s => {
-      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-    });
-  } else if (type === "arr-voicing-muddy") {
-    // Matschiges Voicing: enge Terzen tief im Bassregister (C2-E2-G2-B2-C3)
-    audioEngine.playStep(["C2", "E2", "G2", "B2", "C3"], 1.9, "C2", "cadence");
-  } else if (type === "arr-voicing-open") {
-    // Offenes Studio-Voicing: Oktave/Quinte unten, warme Terz & Septime luftig oben (C2-G2-E3-B3-D4-G4)
-    audioEngine.playStep(["G3", "E4", "B4", "D5", "G5"], 2.1, "C2", "cadence");
-  } else if (type === "arr-call-response") {
-    // Call & Response: Melodie ruft (Takt 1), Begleit-Lick antwortet in der Gesangspause (Takt 2)
-    [
-      { ms: 0,    notes: ["E5"], bass: "C3", dur: 0.42 },
-      { ms: 440,  notes: ["G5"], bass: null, dur: 0.42 },
-      { ms: 880,  notes: ["A5"], bass: "F2", dur: 0.85 },
-      // Antwort-Lick in der tieferen Lage während die Hauptstimme pausiert:
-      { ms: 1850, notes: ["C4", "E4"], bass: null, dur: 0.32 },
-      { ms: 2200, notes: ["D4", "F4"], bass: null, dur: 0.32 },
-      { ms: 2550, notes: ["E4", "G4"], bass: "C3", dur: 0.95 }
-    ].forEach(s => {
-      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-    });
-  } else if (type === "arr-counterpoint") {
-    // Gegenläufiger Kontrapunkt: Obere Melodie steigt (C5 -> D5 -> E5 -> G5), untere Gegenstimme fällt (E4 -> D4 -> C4 -> B3)
-    [
-      { ms: 0,    notes: ["E4", "C5"], bass: "C3", dur: 0.72 },
-      { ms: 780,  notes: ["D4", "D5"], bass: "B2", dur: 0.72 },
-      { ms: 1560, notes: ["C4", "E5"], bass: "A2", dur: 0.72 },
-      { ms: 2340, notes: ["B3", "G5"], bass: "G2", dur: 1.15 }
-    ].forEach(s => {
-      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-    });
-  } else if (type === "arr-reharm-plain") {
-    // Dieselbe Melodie (E5 - D5 - C5) über schlichten Grunddreiklängen (C - G - C)
-    [
-      { ms: 0,    notes: ["G3", "C4", "E5"], bass: "C3", dur: 0.9 },
-      { ms: 980,  notes: ["G3", "B3", "D5"], bass: "G2", dur: 0.9 },
-      { ms: 1960, notes: ["E3", "G3", "C5"], bass: "C3", dur: 1.35 }
-    ].forEach(s => {
-      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-    });
-  } else if (type === "arr-reharm-cinema") {
-    // Exakt dieselbe Melodie (E5 - D5 - C5) über cineastischer Reharmonisation (Fmaj7 - Fm6 - Am9)
-    [
-      { ms: 0,    notes: ["A3", "C4", "E4", "E5"], bass: "F2", dur: 0.95 },
-      { ms: 1020, notes: ["Ab3", "C4", "D4", "D5"], bass: "F2", dur: 0.95 },
-      { ms: 2040, notes: ["G3", "B3", "E4", "C5"], bass: "A2", dur: 1.45 }
-    ].forEach(s => {
-      audioEngine.registerTimer(() => audioEngine.playStep(s.notes, s.dur, s.bass, "cadence"), s.ms);
-    });
   }
 }
 
