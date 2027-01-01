@@ -1660,6 +1660,7 @@ function initAudioInterruptionHandling() {
       if (typeof onHearingComparisonForeground === "function") onHearingComparisonForeground();
       refreshHomeStaff();
     } else if (document.visibilityState === "hidden") {
+      clearHomeStaffAnimation();
       interruptHearingComparison();
       // Mikrofon der Singübungen überall schließen (der Tuner stoppt in js/tuner.js selbst)
       closeSingMatchMicUnattended();
