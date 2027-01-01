@@ -386,8 +386,6 @@ function handleAudioSessionInterrupted(ctxState) {
 
 /** Erste Ansicht: gemerkten Übungsstand übernehmen, Sprache und Texte setzen, Start-Aufgabe vorbereiten. */
 function showFirstView() {
-  // Gemerkten Übungsstand (Übung, Stufen, Optionen) übernehmen – erst hier sind alle Kataloge geladen
-  applyPracticeProgressToSettings();
   initExerciseFitObserver();
   initAnswerFeedbackAnnouncer();
   if (typeof initGlassRanges === "function") {
@@ -829,7 +827,7 @@ function handleRepeatToneButton() {
 // Transport-Steuerung in der Übung
 function initTransportControls() {
   initSuccessEcho();
-  initTabEar();
+  whenExerciseScriptsReady(() => initTabEar());
   initStageMoments();
   syncAnswerSoundToggleUI();
   document.getElementById("answerSoundToggleBtn")?.addEventListener("click", () => {
@@ -1935,7 +1933,7 @@ function initGlobalKeys() {
 }
 
 // Start der App. Die Reihenfolge zählt: Erst die erste Ansicht, dann die Bedienung, zuletzt die Bereiche mit eigener Datei.
-document.addEventListener("DOMContentLoaded", () => {
+function startApp() {
   showFirstView();
   initActivityTracking();
   initProfileControls();
@@ -1969,4 +1967,15 @@ document.addEventListener("DOMContentLoaded", () => {
   initAppearanceSettings();
   initTilePulse();
   initGlobalKeys();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Gemerkten Übungsstand (Übung, Stufen, Optionen) übernehmen – erst hier sind alle Kataloge geladen
+  applyPracticeProgressToSettings();
+  if (needsExerciseScriptsAtStart()) {
+    loadExerciseScripts().then(startApp);
+    return;
+  }
+  startApp();
+  loadExerciseScripts();
 });

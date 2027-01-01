@@ -48,7 +48,7 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 
 ## Anleitungen
 
-Die Seiten „So funktioniert’s“ (`knowledge/guides/`, `#viewCategoryHelp`) erklären eine Übung durch Ausprobieren statt durch Text. Umgestellt sind die Schlüssel in `GUIDE_FIGURE_MODULES` ([js/categories.js](../../js/categories.js)), die übrigen zeigen noch ihre `sections`.
+Die Seiten „So funktioniert’s“ (`knowledge/guides/`, `#viewCategoryHelp`) erklären eine Übung durch Ausprobieren statt durch Text. Welche Anleitung welches Skript lädt, steht in `GUIDE_FIGURE_MODULES` ([js/categories.js](../../js/categories.js)).
 
 - **Aufbau** (`registerGuideLayout`, [js/guide-figures.js](../../js/guide-figures.js)): ein Satz Einleitung, „Probier es aus“, „Was mit den Stufen dazukommt“, bei Bedarf „Weitere Übungen“, „Knöpfe in der Übung“. Höchstens eine weitere Grafik, wenn die Übung eigene Zeichen hat.
 - **Probe-Aufgabe** (`registerGuideQuiz`): hören, antworten, vergleichen, mit den Antworten der ersten Stufe. Nichts wird gewertet oder gespeichert. Das Bild verrät die Lösung erst nach der richtigen Antwort, auch im Vorlesetext.
@@ -58,4 +58,5 @@ Die Seiten „So funktioniert’s“ (`knowledge/guides/`, `#viewCategoryHelp`) 
 - **Singen** hat keine Probe-Aufgabe: Phasen, Tonumfänge und Programme samt Dauer kommen aus [js/warmup.js](../../js/warmup.js).
 - **Tabulatur** (`js/guide-figures-tab-exercises.js`): Rückmeldungen nach einer falschen Antwort kommen aus der Übung (`explainTabEarChoice`, `explainTabChordChoice`, `explainTabPlaceGrip`). Ton- und Phrasenbeispiele folgen Gitarre oder Bass, Akkorde zeigen immer die Gitarre. Läuft der Tab im Bild mit, bekommt das Griffbrett `steps: false`.
 - **Notation:** Übungen stehen in den Gruppen der Auswahlseite (`NOTATION_MENU_GROUPS`, `label` im Aufbau).
+- **Produktion** (`js/guide-figures-production.js`): Alle Beispiele spielt `playStudioMix` mit den Werten der Übungen (`STUDIO_*`, `SOUNDSTAGE_*`), die Wellenformen rechnet `getGuideCompCurve` aus denselben Kompressor-Einstellungen. Neue Stufen einer Übung auch in `GUIDE_MIX_EXERCISES` und in den Texten ergänzen.
 - **Test:** `scripts/tests/guide-figures.test.js`, neue Anleitungen dort in die Listen aufnehmen.

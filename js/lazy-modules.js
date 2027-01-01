@@ -174,6 +174,10 @@ const LAZY_MODULE_SPECS = {
     deps: ["guide-figures", "knowledge-figures-notation"],
     check: () => typeof GUIDE_NOTATION_TASKS !== "undefined"
   },
+  "guide-figures-production": {
+    deps: ["guide-figures", "knowledge-figures-sound"],
+    check: () => typeof GUIDE_MIX_TASKS !== "undefined"
+  },
   "knowledge-ui": {
     deps: [
       "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences",
@@ -392,3 +396,175 @@ function prefetchLazyModuleOnIdle(key) {
     setTimeout(run, 1500);
   }
 }
+
+// ---------- Übungs-Skripte: gleich nach dem Start ----------
+// Platzhalter in index.html: script[type="text/plain"][data-lazy-group="exercises"][data-lazy-src="PFAD"]
+// Startseite und Einführung brauchen diese Dateien nicht. Sie laden direkt danach von selbst, in der Reihenfolge von index.html.
+// Ein Tipp, der früher kommt, wartet so lange und wird dann nachgeholt: Kein Aufrufer muss wissen, dass etwas fehlt.
+// Im Mobile-Bundle und in den Logik-Tests sind die Dateien schon da, dann gilt alles sofort als geladen.
+
+const EXERCISE_SCRIPTS_SELECTOR = 'script[data-lazy-group="exercises"][data-lazy-src]';
+const EXERCISE_SCRIPTS_RETRY_MS = Object.freeze([1000, 3000, 8000]);
+const EXERCISE_WAIT_NOTICE_MS = 600;
+// Diese Klicks brauchen keine Übung: Sprachwahl, Startbildschirm und Links auf andere Seiten
+const EXERCISE_WAIT_EXEMPT_SELECTOR = '[data-welcome-lang], #startupSplash, a[href]:not([href^="#"])';
+
+let _exerciseScriptsDone = false;
+let _exerciseScriptsLoad = null;
+const _exerciseScriptsCallbacks = [];
+let _heldExerciseClick = null;
+
+function areExerciseScriptsReady() {
+  if (!_exerciseScriptsDone && document.readyState !== "loading" && !document.querySelector(EXERCISE_SCRIPTS_SELECTOR)) {
+    _exerciseScriptsDone = true;
+  }
+  return _exerciseScriptsDone;
+}
+
+/** Ruft fn auf, sobald die Übungs-Skripte da sind. Sind sie es schon, sofort. */
+function whenExerciseScriptsReady(fn) {
+  if (areExerciseScriptsReady()) fn();
+  else _exerciseScriptsCallbacks.push(fn);
+}
+
+let _exerciseScriptsTry = 0;
+
+/** Holt eine Datei, ohne sie auszuführen. Ergebnis: true, wenn sie da ist. */
+function preloadExerciseScript(src) {
+  return new Promise((resolve) => {
+    const link = document.createElement("link");
+    if (!link.relList?.supports?.("preload")) {
+      resolve(true); // Dann lädt sie erst beim Ausführen
+      return;
+    }
+    link.rel = "preload";
+    link.as = "script";
+    link.href = src;
+    link.onload = () => resolve(true);
+    link.onerror = () => {
+      link.remove();
+      resolve(false);
+    };
+    document.head.appendChild(link);
+  });
+}
+
+/**
+ * Ergebnis: die Adresse, unter der die Datei da ist, sonst null. Jeder neue Versuch braucht eine eigene Adresse: Chrome merkt
+ * sich ein gescheitertes Vorladen und meldet dieselbe Adresse bis zum Neuladen der Seite als Fehler, ohne das Netz zu fragen.
+ */
+async function preloadExerciseScriptWithRetry(src) {
+  const first = _exerciseScriptsTry ? `${src}?retry=${_exerciseScriptsTry}` : src;
+  if (await preloadExerciseScript(first)) return first;
+  for (const delay of EXERCISE_SCRIPTS_RETRY_MS) {
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    _exerciseScriptsTry += 1;
+    const url = `${src}?retry=${_exerciseScriptsTry}`;
+    if (await preloadExerciseScript(url)) return url;
+  }
+  return null;
+}
+
+/** async = false: Der Browser hält die Reihenfolge ein, auch wenn alle auf einmal eingefügt werden. */
+function runExerciseScript(src) {
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.async = false;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    script.src = src;
+    document.head.appendChild(script);
+  });
+}
+
+/**
+ * Holt erst alle Dateien und führt sie dann zusammen in der Reihenfolge von index.html aus. So läuft nie eine Datei, deren
+ * Vorgängerin fehlt. Fehlt eine auch nach den Wiederholungen, läuft keine, und der nächste Tipp versucht es neu.
+ * Alle zusammen statt einzeln nacheinander: Sonst kostet jede Datei einen Bildwechsel, auf dem Handy fast eine Sekunde.
+ * Ergebnis: true, wenn alles geladen ist.
+ */
+function loadExerciseScripts() {
+  if (areExerciseScriptsReady()) return Promise.resolve(true);
+  if (_exerciseScriptsLoad) return _exerciseScriptsLoad;
+  _exerciseScriptsLoad = (async () => {
+    const placeholders = [...document.querySelectorAll(EXERCISE_SCRIPTS_SELECTOR)];
+    const sources = placeholders.map((el) => el.getAttribute("data-lazy-src"));
+    const fetched = await Promise.all(sources.map(preloadExerciseScriptWithRetry));
+    if (fetched.includes(null)) {
+      _exerciseScriptsTry += 1;
+      return false;
+    }
+    const ran = await Promise.all(fetched.map(runExerciseScript));
+    // Schon ausgeführte Dateien dürfen kein zweites Mal laufen (const), nur fehlende bleiben als Platzhalter stehen
+    placeholders.forEach((el, i) => { if (ran[i]) el.remove(); });
+    if (ran.includes(false)) {
+      _exerciseScriptsTry += 1;
+      return false;
+    }
+    _exerciseScriptsDone = true;
+    _exerciseScriptsCallbacks.splice(0).forEach((fn) => {
+      try {
+        fn();
+      } catch (err) {
+        console.warn("Übungs-Skripte, Nachstart:", err);
+      }
+    });
+    return true;
+  })().finally(() => {
+    _exerciseScriptsLoad = null;
+  });
+  return _exerciseScriptsLoad;
+}
+
+/**
+ * Muss der Start auf die Übungs-Skripte warten? Ja, wenn er gleich in eine Übung oder einen geteilten Link führt oder die
+ * zuletzt geübte Art in einer dieser Dateien steckt. Alle anderen sehen die Startseite früher.
+ */
+function needsExerciseScriptsAtStart() {
+  if (areExerciseScriptsReady()) return false;
+  if (window.Capacitor || window.location.hash || window.location.search) return true;
+  try {
+    if (sessionStorage.getItem(EXAM_SESSION_STORAGE_KEY)) return true;
+  } catch (_) {}
+  if (typeof getExerciseModeHandler(state.settings.mode, "generate") !== "function") return true;
+  try {
+    // Beschreibung der obersten Zeile auf der Startseite (updateQuickStartLabel in js/state.js)
+    const step = getHomeFirstPathStep()?.step;
+    if (step) getLearningPathStepSub(step);
+    state.getModeSummaryText(false);
+    return false;
+  } catch (_) {
+    return true;
+  }
+}
+
+function holdClickForExerciseScripts(event) {
+  if (areExerciseScriptsReady()) return;
+  const target = event.target;
+  if (!target?.closest || target.closest(EXERCISE_WAIT_EXEMPT_SELECTOR)) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  // Nur dieser echte Tipp darf auf dem iPhone den Ton freigeben, der nachgeholte nicht mehr
+  if (typeof unlockWebAudioSync === "function") unlockWebAudioSync();
+  const isFirst = !_heldExerciseClick;
+  // Bei mehreren Tipps zählt der letzte. Ein Symbol im Knopf (SVG) hat kein click(), dann das Element darum herum
+  _heldExerciseClick = typeof target.click === "function" ? target : target.closest("svg")?.parentElement;
+  if (!isFirst) return;
+  const notice = setTimeout(() => {
+    if (typeof showAppToast === "function") showAppToast(tr("Ansicht wird geladen…", "Loading view…"));
+  }, EXERCISE_WAIT_NOTICE_MS);
+  const parsed = document.readyState === "loading"
+    ? new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve, { once: true }))
+    : Promise.resolve();
+  parsed.then(loadExerciseScripts).then((ok) => new Promise((resolve) => {
+    setTimeout(() => resolve(ok), 0); // Wartet der Start selbst auf die Skripte (app.js), ist er jetzt durch
+  })).then((ok) => {
+    clearTimeout(notice);
+    const held = _heldExerciseClick;
+    _heldExerciseClick = null;
+    if (!ok) showAppToast(tr("Die Ansicht konnte nicht geladen werden.", "This view could not be loaded."), "error");
+    else if (held?.isConnected) held.click();
+  });
+}
+
+if (typeof window !== "undefined") window.addEventListener?.("click", holdClickForExerciseScripts, true);

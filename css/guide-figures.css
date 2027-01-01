@@ -38,6 +38,13 @@
   .k-figure-group.is-answers:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Fünf Bänder oder Plätze von links nach rechts in einer Reihe, wie in der Übung */
+.k-figure-group.is-answers:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.is-answers:has(> :nth-child(5):last-child) > .k-figure-option { padding-inline: 0; font-size: 0.8rem; }
+@media (max-width: 359px) {
+  .k-figure-group.is-answers:has(> :nth-child(5):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 .k-figure-group.is-answers.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* „✓ Saite 5 (A), 3. Bund“ bleibt so auf dem Handy meist einzeilig */
 .is-answers.is-pairs > .k-figure-option { padding-inline: 0.25rem; font-size: 0.8rem; }
@@ -257,3 +264,14 @@
 
 .is-playing > .guide-breath-area { fill: var(--sage); }
 .guide-siren { stroke: var(--lilac-strong); }
+
+/* ---------- Produktion & Mixing (js/guide-figures-production.js) ---------- */
+.guide-stage-range {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 20;
+}
+
+.kf-zone.is-target { fill: var(--sage); }
+.kf-row-title.is-centered { text-anchor: middle; }
+[data-kf-step].is-playing > .kf-trace { stroke-width: 4.5; opacity: 1; }

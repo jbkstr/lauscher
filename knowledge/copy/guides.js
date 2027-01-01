@@ -190,6 +190,26 @@ registerData("GUIDE_COPY", {
       name: text({ "de": "Überspringen", "en": "Skip" }),
       text: text({ "de": "Lösung zeigen und weitergehen", "en": "Show the answer and move on" })
     },
+    refTone: {
+      name: text({ "de": "Ref: 1 kHz", "en": "Ref: 1 kHz" }),
+      text: text({ "de": "Fester Ton zum Vergleichen", "en": "A fixed tone to compare with" })
+    },
+    neutral: {
+      name: text({ "de": "Neutral hören", "en": "Hear Neutral" }),
+      text: text({ "de": "Den Klang ohne Effekt hören", "en": "Hear the sound without the effect" })
+    },
+    reference: {
+      name: text({ "de": "Referenz (0 dB)", "en": "Reference (0 dB)" }),
+      text: text({ "de": "Den richtig abgestimmten Mix hören", "en": "Hear the correctly balanced mix" })
+    },
+    stereoCheck: {
+      name: text({ "de": "L / R Test", "en": "L / R Check" }),
+      text: text({ "de": "Prüfen, ob die Kopfhörer richtig sitzen", "en": "Check headphone left and right" })
+    },
+    soloMix: {
+      name: text({ "de": "Solo", "en": "Solo" }),
+      text: text({ "de": "Nach der Lösung ein Instrument allein", "en": "After solving, hear one instrument alone" })
+    },
     listenOnly: {
       name: text({ "de": "Nur hören", "en": "Listen Only" }),
       text: text({ "de": "Aufgaben mit Lösung, ganz ohne Tippen", "en": "Tasks with answers, no tapping" })

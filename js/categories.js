@@ -2622,7 +2622,8 @@ const GUIDE_FIGURE_MODULES = Object.freeze({
   solfege: "guide-figures-scales", modes: "guide-figures-scales", tablature: "guide-figures-tablature",
   melody: "guide-figures-rhythm", rhythm: "guide-figures-rhythm", warmup: "guide-figures-warmup",
   "tablature-ear": "guide-figures-tab-exercises", "tablature-symbols": "guide-figures-tab-exercises", "tablature-chords": "guide-figures-tab-exercises",
-  "tablature-place": "guide-figures-tab-exercises", "tablature-dictation": "guide-figures-tab-exercises", notation: "guide-figures-notation"
+  "tablature-place": "guide-figures-tab-exercises", "tablature-dictation": "guide-figures-tab-exercises", notation: "guide-figures-notation",
+  production: "guide-figures-production"
 });
 
 /**
@@ -2666,7 +2667,7 @@ function openCategoryHelpPage(categoryKey, options = {}) {
       <span class="k-card-tag ${guide.tagClass}">${guide.tag}</span>
       <h2>${guide.title}</h2>
       <p class="article-lead">${guide.lead}</p>
-      ${figureModule && isLazyModuleLoaded(figureModule) ? renderGuideBodyHTML(guideKey) : guide.sections || ""}
+      ${figureModule && isLazyModuleLoaded(figureModule) ? renderGuideBodyHTML(guideKey) : ""}
     </div>
     <div class="category-help-footer">
       <button id="closeCategoryHelpBtn" class="category-help-btn" type="button">
@@ -2676,9 +2677,6 @@ function openCategoryHelpPage(categoryKey, options = {}) {
   `;
 
   if (figureModule && typeof bindKnowledgeFigures === "function") bindKnowledgeFigures(container);
-
-  // Zeilen für das andere Instrument weglassen, etwa die Saiten der Gitarre beim Bass
-  if (isTablature) container.querySelectorAll(`[data-tab-instrument]:not([data-tab-instrument="${getTabInstrument()}"])`).forEach(el => el.remove());
 
   document.getElementById("closeCategoryHelpBtn")?.addEventListener("click", () => {
     navigateBackFromUI();

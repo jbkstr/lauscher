@@ -16,7 +16,7 @@ module.exports = t => {
   };
   const plain = html => html.replace(/<[^>]+>/g, "");
   const QUIZZES = ["guide-interval-quiz", "guide-cadence-quiz", "guide-tab-quiz", "guide-chord-quiz", "guide-solfege-quiz", "guide-mode-quiz", "guide-melody-quiz", "guide-rhythm-quiz",
-    "guide-tab-ear-quiz", "guide-tab-sign-quiz", "guide-tab-chord-quiz", "guide-tab-place-quiz", "guide-tab-dictation-quiz", "guide-notation-quiz"];
+    "guide-tab-ear-quiz", "guide-tab-sign-quiz", "guide-tab-chord-quiz", "guide-tab-place-quiz", "guide-tab-dictation-quiz", "guide-notation-quiz", "guide-mix-quiz"];
 
   t.suite("guide-figures");
 
@@ -39,11 +39,12 @@ module.exports = t => {
     }
   });
 
-  t.test("Anleitungen haben entweder einen Aufbau mit Grafiken oder Abschnitte als Text", { tier: "fast" }, ctx => {
+  t.test("Jede Anleitung hat einen Aufbau mit Grafiken, keine alten Abschnitte", { tier: "fast" }, ctx => {
     useLang(ctx, "de");
     const layouts = getLex("GUIDE_LAYOUTS");
     for (const key of Object.keys(sb.CATEGORY_HELP_GUIDES || getLex("CATEGORY_HELP_GUIDES"))) {
-      assert.equal(Boolean(sb.getLocalizedCategoryHelpGuide(key).sections), !layouts[key], key);
+      assert.ok(layouts[key], key);
+      assert.ok(!sb.getLocalizedCategoryHelpGuide(key).sections, key);
     }
   });
 
@@ -320,12 +321,53 @@ module.exports = t => {
     assert.match(solved("chord", "min"), /Em/);
   });
 
+  t.test("Produktion: jede Übung zeigt alle Stufen der App, Bild und Klang nutzen dieselben Werte", { tier: "fast" }, ctx => {
+    useLang(ctx, "de");
+    const def = figures()["guide-mix-levels"];
+    const copy = sb.getLocalizedCategoryHelpGuide("production");
+    const exercises = getLex("GUIDE_MIX_EXERCISES");
+    let tiles = [];
+    const original = sb.renderCategoryTypeMenu;
+    try {
+      sb.renderCategoryTypeMenu = (container, key, items) => { tiles = list(items); };
+      getLex("CATEGORY_PAGE_BUILDERS").production(sb.document.createElement("div"), null, "production");
+    } finally {
+      sb.renderCategoryTypeMenu = original;
+    }
+    assert.deepEqual(Object.keys(exercises).sort(), tiles.map(tile => tile.id).sort());
+    for (const { id, meta } of tiles) {
+      const count = exercises[id].levels();
+      assert.equal(count, parseInt(meta, 10), id);
+      assert.equal(list(copy.levels[id]).length, count, id);
+      for (let level = 1; level <= count; level++) {
+        const figState = { exercise: id, level: String(level) };
+        const { html, label } = def.stage(figState);
+        assert.deepEqual(checkMarkup(html, `${id} ${level}`), []);
+        assert.ok(!/undefined|NaN/.test(html + label + def.caption(figState)), `${id} ${level}`);
+        assert.ok(!/\{/.test(def.caption(figState)), `${id} ${level}`);
+      }
+    }
+    // Neue Bänder und Plätze je Stufe
+    const fresh = (levels, level) => list(sb.getGuideMixBands(levels, level)).filter(({ isNew }) => isNew).map(({ key }) => key);
+    const tones = getLex("PROD_TONE_LEVELS");
+    assert.deepEqual(fresh(tones, 2), ["63", "500", "8000"]);
+    assert.ok(fresh(tones, 3).includes("12000"));
+    assert.deepEqual(fresh(getLex("PROD_EQ_NOISE_LEVELS"), 2), ["63", "8000"]);
+    assert.deepEqual(fresh(getLex("STUDIO_EQ_MIX_LEVELS"), 3), ["500", "8000"]);
+    // Der Text spricht bei Stufe 2 von 1 kHz: Dort klingt die Absenkung
+    assert.equal(getLex("GUIDE_MIX_EQ_EXAMPLES")[2][0], "1000");
+    // Der Kompressor ebnet ein: Der Abstand zwischen lautem und leisem Schlag schrumpft mit der Stärke
+    const spread = key => { const curve = list(sb.getGuideCompCurve(key)); return Math.max(...curve) / curve[770]; };
+    assert.ok(spread("off") > spread("medium") && spread("medium") > spread("heavy"));
+    assert.ok(spread("slow") > spread("fast"), "langsames Attack lässt den Anschlag stehen");
+  });
+
   t.test("Übungen heißen wie ihre Kacheln, und keine fehlt", { tier: "fast" }, ctx => {
     const original = sb.renderCategoryTypeMenu;
     try {
       for (const lang of ["de", "en"]) {
         useLang(ctx, lang);
-        for (const category of ["interval", "cadence", "chords", "solfege", "modes", "melody", "rhythm", "notation"]) {
+        for (const category of ["interval", "cadence", "chords", "solfege", "modes", "melody", "rhythm", "notation", "production"]) {
           let tiles = [];
           sb.renderCategoryTypeMenu = (container, key, items) => { tiles = list(items); };
           getLex("CATEGORY_PAGE_BUILDERS")[category](sb.document.createElement("div"), null, category);
@@ -342,7 +384,8 @@ module.exports = t => {
             chords: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"], solfege: ["major"], modes: ["modes-scale", "modes-char", "modes-cadence"],
             melody: ["steady", "dictation", "phrase-errors"], rhythm: ["rhythm-meter", "rhythm-dictation", "rhythm-groove"],
             // Die vier Schlüssel stehen bei den Stufen, der Rest in der Probe-Aufgabe
-            notation: ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-keys", "notation-intervals", "notation-chords"] }[category];
+            notation: ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-keys", "notation-intervals", "notation-chords"],
+            production: ["prod-eq-mix", "prod-soundstage", "prod-reverb", "prod-comp"] }[category];
           const missing = tiles.map(tile => tile.id).filter(id => !inQuiz.includes(id) && !listed.some(item => item.section === id));
           assert.deepEqual(missing, [], `${lang} ${category}`);
         }

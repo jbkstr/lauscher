@@ -62,6 +62,11 @@ const GUIDE_BUTTONS = Object.freeze({
   deleteNote: { tone: "plain", icon: "erase" },
   keySignature: { tone: "lilac" },
   skip: { tone: "plain", icon: "skip" },
+  refTone: { tone: "sage", icon: "dot" },
+  neutral: { tone: "sage", icon: "dot" },
+  reference: { tone: "sage", icon: "dot" },
+  stereoCheck: { tone: "sage", icon: "dot" },
+  soloMix: { tone: "plain" },
   listenOnly: { tone: "plain", icon: "headphones" }
 });
 
