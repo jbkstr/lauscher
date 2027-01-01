@@ -218,7 +218,7 @@ module.exports = (t) => {
 
   t.test("Eigene Themes: freier Platz, gleicher Name, voll", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
-    const theme = (name, page, updatedAt = 5) => ({ name, colors: { page }, updatedAt });
+    const theme = (name, bgBase, updatedAt = 5) => ({ name, colors: { bgBase }, updatedAt });
     const withThemes = (...list) => ({ ...sb.createDefaultProfile(), customThemes: [0, 1, 2].map(i => list[i] || null) });
     const merge = (a, b) => {
       const res = sb.mergeProfiles(a, b);
@@ -226,6 +226,9 @@ module.exports = (t) => {
     };
     assert.deepEqual(merge(withThemes(theme("Meer", "#aaccee")), withThemes(theme("Wald", "#aaccaa"))), [["Meer", "Wald", null], 0]);
     assert.deepEqual(merge(withThemes(theme("Meer", "#aaccee")), withThemes(theme("Meer", "#aaccee"))), [["Meer", null, null], 0]);
+    for (const name of ["Eigenes Theme 1", "1. saját téma"]) {
+      assert.deepEqual(merge(withThemes(theme(name, "#aaccee")), withThemes(theme(name, "#aaccaa", 9))), [[name, name, null], 0], "Vorgabe-Name: beide bleiben");
+    }
     assert.deepEqual(merge(withThemes(theme("A", "#aaccee"), theme("B", "#aaccee"), theme("C", "#aaccee")), withThemes(theme("D", "#aaccaa"))),
       [["A", "B", "C"], 1]);
   });

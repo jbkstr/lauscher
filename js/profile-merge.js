@@ -232,7 +232,7 @@ function mergeEntryLists(own, incoming, max, isDefault = () => false) {
 function mergeCustomThemes(own, incoming) {
   const out = own.slice();
   let skipped = 0;
-  const isNamed = theme => !/[1-3]$/.test(theme.name); // die Vorgabe endet in jeder Sprache mit dem Platz
+  const isNamed = theme => !/^[1-3]\b|[1-3]$/.test(theme.name); // die Vorgabe beginnt oder endet in jeder Sprache mit dem Platz
   for (const theme of incoming.filter(Boolean)) {
     const colors = JSON.stringify(theme.colors);
     if (out.some(t => t && t.name === theme.name && JSON.stringify(t.colors) === colors)) continue;
