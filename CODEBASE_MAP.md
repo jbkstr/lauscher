@@ -86,9 +86,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5259–6939` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
 - `L6940–8209` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
-## `css/tablature.css` (909 Zeilen)
+## `css/tablature.css` (915 Zeilen)
 
-- `L1–909` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
+- `L1–915` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
 ## `css/knowledge-figures.css` (685 Zeilen)
 
@@ -229,7 +229,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/jazz-phrases.js`** (2336 Z.): `buildJazzPhraseAccompanimentChord` (L514), `buildJazzPhraseExerciseFromSpec` (L699), `generateJazzPhraseExercise` (L826), `playJazzPhrase` (L891), `playJazzPhraseStartNote` (L936), `playJazzPhraseArticleExample` (L949), `evaluateJazzPhraseDraft` (L1246)
 - **`js/notation-two-voice.js`** (2204 Z.): `buildTwoVoiceEmptyFixedGrid` (L613), `generateTwoVoiceDictationExercise` (L705), `syncTwoVoiceUI` (L748), `switchTwoVoiceActiveVoice` (L755), `handleTwoVoicePlaybackStatus` (L1310), `playTwoVoicePassage` (L1320), `playTwoVoiceActiveVoiceHelp` (L1352)
 - **`js/cadence-dictation.js`** (2102 Z.): `evaluateCadenceDictationSymbol` (L321), `evaluateCadenceDictationVoicePositions` (L369), `evaluateCadenceDictation` (L431), `pickCadenceDictationTemplate` (L567), `generateCadenceDictationExercise` (L638), `syncCadenceDictationEditorCursor` (L649), `handleCadenceDictationPlaybackStatus` (L1009)
-- **`js/tab-read.js`** (541 Z.): `buildTabReadExercise` (L121), `generateTabReadExercise` (L134), `renderTabReadPanel` (L241), `renderTabReadStage` (L268), `renderTabReadExercise` (L277), `renderTabReadAnswer` (L289), `playTabReadNote` (L332)
+- **`js/tab-read.js`** (545 Z.): `buildTabReadExercise` (L122), `generateTabReadExercise` (L135), `renderTabReadPanel` (L242), `renderTabReadStage` (L269), `renderTabReadExercise` (L278), `renderTabReadAnswer` (L293), `playTabReadNote` (L336)
 - **`js/tab-phrases.js`** (314 Z.): `parseTabPhrase` (L19), `getTabPhrase` (L120), `getTabPhrasesForLevel` (L125), `getTabBeatMidi` (L136), `getTabSoundKey` (L142), `applyTabErrors` (L246), `pickTabOptionSet` (L297)
 - **`js/tab-ear.js`** (597 Z.): `pickTabEarMistake` (L49), `buildTabEarExercise` (L56), `generateTabEarExercise` (L87), `buildTabEarPicture` (L176), `renderTabEarCards` (L187), `renderTabEarNoteButtons` (L208), `renderTabEarAnswer` (L219)
 - **`js/tab-symbols.js`** (862 Z.): `pickTabSymbolChoices` (L280), `buildTabSymbolsExercise` (L293), `buildTabSymbolsEarExercise` (L307), `generateTabSymbolsExercise` (L328), `buildTabSymbolPicture` (L401), `buildTabSymbolCode` (L410), `renderTabSymbolsPanel` (L416)
@@ -262,7 +262,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/midi-play.js`** (1855 Z.): `evaluateMidiIntervalAttempt` (L39), `evaluateMidiChordAttempt` (L66), `evaluateMidiScaleStep` (L81), `evaluateMidiScaleExamRun` (L148), `syncMidiDirChip` (L308), `playMidiPlayPrompt` (L321), `playMidiPlaySolution` (L341)
 - **`js/haptics.js`** (74 Z.): `HAPTICS_STORAGE_KEY` (L4), `cancelExerciseHaptics` (L8), `playLightImpact` (L13), `setExerciseHaptics` (L21), `initExerciseHaptics` (L31), `canPlayExerciseHaptics` (L45), `playExerciseHaptics` (L54)
 - **`js/freeplay.js`** (1415 Z.): `renderFreeplayMiniStaff` (L543), `playFreeplayNotes` (L695), `playFreeplayArpeggio` (L722), `syncFreeplayKeyboardRangeUI` (L872), `renderFreeplayKeyboard` (L925), `handleFreeplayKeyDown` (L1080), `handleFreeplayKeyUp` (L1117)
-- **`js/tablature.js`** (541 Z.): `buildTabSVG` (L95), `buildTabRhythm` (L214), `buildTabSign` (L241), `buildTabGripSVG` (L299), `buildTabBendCurve` (L358), `buildTabPitch` (L369), `playTab` (L488)
+- **`js/tablature.js`** (543 Z.): `buildTabSVG` (L96), `buildTabRhythm` (L216), `buildTabSign` (L243), `buildTabGripSVG` (L301), `buildTabBendCurve` (L360), `buildTabPitch` (L371), `playTab` (L490)
 - **`js/fretboard.js`** (1941 Z.): `generateGuitarChordVoicings` (L498), `playFretboardSingleNote` (L820), `playFretboardFrets` (L829), `playFretboardScaleRun` (L900), `playFretboardScaleCompanionChord` (L923), `loadFretboardChordVoicings` (L939), `renderFretboardTuningDropdowns` (L968)
 - **`js/nashville.js`** (581 Z.): `getNashvilleState` (L92), `buildNnsChordNoteNames` (L187), `stopNashvillePlayback` (L205), `playNnsSingleToken` (L219), `renderNashvilleDiagramSVG` (L254), `buildNnsChevronSvg` (L359), `renderNashvilleView` (L363)
 - **`js/capo.js`** (269 Z.): `getCapoState` (L13), `bindCapoOutsideClickCloser` (L33), `closeCapoDropdowns` (L43), `renderCapoView` (L57), `bindCapoViewEvents` (L199)

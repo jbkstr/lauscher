@@ -56,9 +56,9 @@ module.exports = t => {
     assert.equal(sb.sanitizePracticeProgress({ tabInstrument: "banjo" }).tabInstrument, undefined);
   });
 
-  t.test("Lesen: 16, 11, 20 und 20 Griffstellen, jede mit genau einer richtigen Antwort", { tier: "fast" }, ctx => {
+  t.test("Lesen: 4, 11, 20 und 20 Griffstellen, jede mit genau einer richtigen Antwort", { tier: "fast" }, ctx => {
     ctx.resetAppState();
-    assert.deepEqual(LEVELS.map(level => sb.getTabReadPlaces(level, "bass").length), [16, 11, 20, 20]);
+    assert.deepEqual(LEVELS.map(level => sb.getTabReadPlaces(level, "bass").length), [4, 11, 20, 20]);
     for (const level of LEVELS) {
       for (const place of Array.from(sb.getTabReadPlaces(level, "bass"))) {
         const ex = sb.buildTabReadExercise(level, [place], "bass");

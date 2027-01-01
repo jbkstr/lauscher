@@ -57,7 +57,7 @@ const FIRST_STEP_TEXTS = {
     solvedMain: ex => ex.targetItem?.shortName || ""
   },
   tab: {
-    prompt: () => tr("Auf welcher Saite steht die erste Zahl?", "Which string is the first number on?")
+    prompt: () => tr("Wie heißt die markierte Saite?", "What is the highlighted string called?")
   }
 };
 

@@ -33,6 +33,12 @@
   stroke-width: 1;
 }
 
+/* Gefragte Saite: dicker und farbig, nie nur als Farbe */
+.tab-lines .is-marked {
+  stroke: var(--lilac-strong);
+  stroke-width: 3;
+}
+
 .tab-bar {
   fill: none;
   stroke: var(--raccoon-dark);
