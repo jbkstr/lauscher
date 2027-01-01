@@ -146,7 +146,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/audio-demos.js`** (1266 Z.): –
 - **`js/audio-studio.js`** (1334 Z.): `CLOSING_MUSIC_TRACKS` (L15), `evenOutSwell` (L25), `CLOSING_MUSIC_PERC_LEVELS` (L35)
 - **`i18n.js`** (1106 Z.): `registerColocatedStatic` (L277), `registerColocatedQuotes` (L293), `registerColocatedTables` (L311), `registerColocatedPhrases` (L332), `applyFrenchTypography` (L352), `applyKoreanTypography` (L398), `applyLanguageTypographyDeep` (L417)
-- **`knowledge.js`** (2354 Z.): `registerKnowledgeBundle` (L9), `loadSingleKnowledgeLangScript` (L36), `pickLocalizedKnowledgeData` (L108), `renderRelatedArticleLink` (L124), `renderMusicalFormDemo` (L131), `renderMusicalFormArticle` (L144), `renderMusicHistoryArticle` (L194)
+- **`knowledge.js`** (2344 Z.): `registerKnowledgeBundle` (L9), `loadSingleKnowledgeLangScript` (L36), `pickLocalizedKnowledgeData` (L108), `renderRelatedArticleLink` (L124), `renderMusicalFormDemo` (L131), `renderMusicalFormArticle` (L144), `renderMusicHistoryArticle` (L194)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (1005 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L992)
 - **`js/whats-new.js`** (144 Z.): `LAUSCHER_WHATS_NEW_MAX_RELEASES` (L17), `LAUSCHER_WHATS_NEW_RELEASES` (L19), `formatWhatsNewDate` (L100), `getWhatsNewData` (L125)

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.73.0-beta-b92-324e54f66eb5";
+const CACHE_NAME = "lauscher-0.73.0-beta-b92-0b5550bf36a1";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -239,7 +239,7 @@ const PRECACHE_KEYS = {
   "./i18n.js": "./i18n.js?h=176349948d0a",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=2ed774d6e679",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=f3b3813c21e8",
-  "./knowledge.js": "./knowledge.js?h=13c5eb79772a",
+  "./knowledge.js": "./knowledge.js?h=ab6d2ab8e707",
   "./version.js": "./version.js?h=840cc7927460",
   "./js/music-utils.js": "./js/music-utils.js?h=13cf291401c0",
   "./js/themes-mascot.js": "./js/themes-mascot.js?h=974a57a8a41c",
@@ -426,7 +426,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=226f28f5648c",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=69da51d98cb9",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=b38a29f8eb29",
-  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=528bfa083efe",
+  "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=8647d04e4b4e",
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=846b5503d072",
   "./knowledge/dist/knowledge-it.js": "./knowledge/dist/knowledge-it.js?h=7f885b1d0cc0",
   "./knowledge/dist/knowledge-nl.js": "./knowledge/dist/knowledge-nl.js?h=62e081613a81",
@@ -453,7 +453,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/knowledge-figures-cadences.js": "./js/knowledge-figures-cadences.js?h=a9a70bcfe185&v=2",
   "./js/knowledge-figures-lines.js": "./js/knowledge-figures-lines.js?h=d44071e44bc2&v=2",
   "./js/knowledge-figures-scales.js": "./js/knowledge-figures-scales.js?h=9f2bd2c8a08a&v=2",
-  "./js/knowledge-figures-keys.js": "./js/knowledge-figures-keys.js?h=13da2afc15eb&v=2",
+  "./js/knowledge-figures-keys.js": "./js/knowledge-figures-keys.js?h=418cd1333c47&v=2",
   "./js/knowledge-figures-rhythm.js": "./js/knowledge-figures-rhythm.js?h=1d65a8dc184a&v=2",
   "./js/knowledge-figures-notation.js": "./js/knowledge-figures-notation.js?h=5e8336236ca1&v=2",
   "./js/knowledge-figures-marks.js": "./js/knowledge-figures-marks.js?h=25ef5d2e62a8&v=2",

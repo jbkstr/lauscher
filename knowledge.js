@@ -484,22 +484,12 @@ function getLocalizedVocalsReferenceCopy() {
   return pickLocalizedKnowledgeData("vocalsReferenceCopy");
 }
 
-/** Kopf einer Karte im Wissen: Thema, Stichwort und Titel */
-function renderKnowledgeCardHead(tone, tag, chip, title) {
-  return `
-      <div class="k-card-top-row">
-        <span class="k-card-tag tag-${tone}">${tag}</span>
-        <span class="k-ratio-chip">${chip}</span>
-      </div>
-      <h4>${title}</h4>`;
-}
-
 function renderVocalsReferenceHTML() {
   const copy = getLocalizedVocalsReferenceCopy();
   return `
     <!-- 1. Wie die Stimme funktioniert -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("lilac", copy.sec1Tag, copy.sec1Chip, copy.sec1Title)}
+      ${renderKnowledgeCardHead("lilac", copy, "sec1")}
       <p>${copy.sec1Lead}</p>
       ${renderKnowledgeFigureHTML("voice-path")}
       <h5>${copy.vowelTitle}</h5>
@@ -513,7 +503,7 @@ function renderVocalsReferenceHTML() {
 
     <!-- 2. Register und Techniken -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("peach", copy.sec2Tag, copy.sec2Chip, copy.sec2Title)}
+      ${renderKnowledgeCardHead("peach", copy, "sec2")}
       <p>${copy.sec2Lead}</p>
       ${renderKnowledgeFigureHTML("voice-registers")}
       <h5>${copy.vibratoTitle}</h5>
@@ -525,7 +515,7 @@ function renderVocalsReferenceHTML() {
 
     <!-- 3. Chorsatz und Stimmfächer -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("sage", copy.sec3Tag, copy.sec3Chip, copy.sec3Title)}
+      ${renderKnowledgeCardHead("sage", copy, "sec3")}
       <p>${copy.sec3Lead}</p>
       ${renderKnowledgeFigureHTML("voice-ranges")}
       <p>${copy.sec3After}</p>
@@ -533,7 +523,7 @@ function renderVocalsReferenceHTML() {
 
     <!-- 4. Reine Stimmung -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("lilac", copy.sec4Tag, copy.sec4Chip, copy.sec4Title)}
+      ${renderKnowledgeCardHead("lilac", copy, "sec4")}
       <p>${copy.sec4Lead}</p>
       ${renderKnowledgeFigureHTML("voice-tuning")}
       <div class="k-btn-row">
@@ -916,7 +906,7 @@ function renderSingAndPlayReferenceHTML() {
   return `
     <!-- 1. Warum es anfangs stolpert -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("lilac", copy.sec1Tag, copy.sec1Chip, copy.sec1Title)}
+      ${renderKnowledgeCardHead("lilac", copy, "sec1")}
       <p>${copy.sec1Lead}</p>
       ${renderKnowledgeFigureHTML("sp-load")}
       <p>${copy.sec1After}</p>
@@ -924,14 +914,14 @@ function renderSingAndPlayReferenceHTML() {
 
     <!-- 2. Fünf Übeschritte -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("sage", copy.sec2Tag, copy.sec2Chip, copy.sec2Title)}
+      ${renderKnowledgeCardHead("sage", copy, "sec2")}
       <p>${copy.sec2Lead}</p>
       ${renderKnowledgeFigureHTML("sp-steps")}
     </article>
 
     <!-- 3. Übungen -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("peach", copy.sec3Tag, copy.sec3Chip, copy.sec3Title)}
+      ${renderKnowledgeCardHead("peach", copy, "sec3")}
       <p>${copy.sec3Lead}</p>
       ${renderKnowledgeFigureHTML("sp-drills")}
       <p>${copy.sec3After}</p>
@@ -939,7 +929,7 @@ function renderSingAndPlayReferenceHTML() {
 
     <!-- 4. Gitarre, Klavier und Stimme -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("lilac", copy.sec4Tag, copy.sec4Chip, copy.sec4Title)}
+      ${renderKnowledgeCardHead("lilac", copy, "sec4")}
       <h5>${copy.swingTitle}</h5>
       ${renderKnowledgeFigureHTML("sp-swing")}
       <h5>${copy.layerTitle}</h5>
@@ -1574,7 +1564,7 @@ function renderArrangingReferenceHTML() {
   return `
     <!-- 1. Was ist Arrangieren? -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("sage", copy.sec1Tag, copy.sec1Chip, copy.sec1Title)}
+      ${renderKnowledgeCardHead("sage", copy, "sec1")}
       <p>${copy.sec1Lead}</p>
       ${renderKnowledgeFigureHTML("arr-styles")}
       <p>${copy.sec1After}</p>
@@ -1582,7 +1572,7 @@ function renderArrangingReferenceHTML() {
 
     <!-- 2. Form und Spannungsbogen -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("peach", copy.sec2Tag, copy.sec2Chip, copy.sec2Title)}
+      ${renderKnowledgeCardHead("peach", copy, "sec2")}
       <p>${copy.sec2Lead}</p>
       ${renderKnowledgeFigureHTML("arr-form")}
       <p>${copy.sec2After}</p>
@@ -1590,14 +1580,14 @@ function renderArrangingReferenceHTML() {
 
     <!-- 3. Vier Schichten -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("lilac", copy.sec3Tag, copy.sec3Chip, copy.sec3Title)}
+      ${renderKnowledgeCardHead("lilac", copy, "sec3")}
       <p>${copy.sec3Lead}</p>
       ${renderKnowledgeFigureHTML("arr-layers")}
     </article>
 
     <!-- 4. Register und Voicings -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("sage", copy.sec4Tag, copy.sec4Chip, copy.sec4Title)}
+      ${renderKnowledgeCardHead("sage", copy, "sec4")}
       <p>${copy.sec4Lead}</p>
       ${renderKnowledgeFigureHTML("arr-register")}
       <h5>${copy.dropTitle}</h5>
@@ -1607,13 +1597,13 @@ function renderArrangingReferenceHTML() {
 
     <!-- 5. Spannung und Dialog -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("peach", copy.sec5Tag, copy.sec5Chip, copy.sec5Title)}
+      ${renderKnowledgeCardHead("peach", copy, "sec5")}
       ${renderKnowledgeFigureHTML("arr-dialog")}
     </article>
 
     <!-- 6. Reharmonisation und Praxis-Check -->
     <article class="knowledge-card">
-      ${renderKnowledgeCardHead("lilac", copy.sec6Tag, copy.sec6Chip, copy.sec6Title)}
+      ${renderKnowledgeCardHead("lilac", copy, "sec6")}
       <p>${copy.sec6Lead}</p>
       ${renderKnowledgeFigureHTML("arr-reharm")}
       <h5>${copy.checkTitle}</h5>

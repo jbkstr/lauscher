@@ -95,7 +95,7 @@ function playKeyFigureNotes(midis, { stepMs = 330, onStep = null } = {}) {
 
 // ---------- Baustein: Tonleiter auf der Klaviatur ----------
 
-function formatFigureStepSize(semitones) {
+function formatKeyStepSize(semitones) {
   return { 1: "½", 2: "1", 3: "1½" }[semitones];
 }
 
@@ -108,9 +108,9 @@ function buildFigureScale({ tones: raw, low, high }) {
   return {
     html: buildFigureKeyboardSVG({
       low, high, tones, rows: 1,
-      steps: sizes.map((size, i) => ({ from: tones[i].midi, to: tones[i + 1].midi, label: formatFigureStepSize(size), strong: size !== 2 }))
+      steps: sizes.map((size, i) => ({ from: tones[i].midi, to: tones[i + 1].midi, label: formatKeyStepSize(size), strong: size !== 2 }))
     }),
-    label: `${describeFigureKeyboard(tones)}. ${tf("Abstände: {steps}", "Steps: {steps}", { steps: sizes.map(formatFigureStepSize).join(" – ") })}`
+    label: `${describeFigureKeyboard(tones)}. ${tf("Abstände: {steps}", "Steps: {steps}", { steps: sizes.map(formatKeyStepSize).join(" – ") })}`
   };
 }
 

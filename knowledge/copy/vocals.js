@@ -2838,7 +2838,7 @@ registerData("VOCALS_REFERENCE_COPY", {
   tuningPiano: text({
     "de": "Wie am Klavier",
     "en": "Like a piano",
-    "fr": "Au piano",
+    "fr": "Comme au piano",
     "es": "Como el piano",
     "it": "Come al pianoforte",
     "nl": "Zoals de piano",
@@ -2861,7 +2861,7 @@ registerData("VOCALS_REFERENCE_COPY", {
   tuningChoir: text({
     "de": "Rein wie im Chor",
     "en": "Pure, like a choir",
-    "fr": "Chœur, pur",
+    "fr": "Pur, comme un chœur",
     "es": "Pura, como un coro",
     "it": "Pura, come in coro",
     "nl": "Rein, zoals een koor",

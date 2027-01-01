@@ -215,6 +215,13 @@ module.exports = (t) => {
     assert.deepStrictEqual(problems, [], "Übersetzte Instrumentendaten weichen ab:\n  " + problems.join("\n  "));
   });
 
+  // Zwei gleichnamige globale Funktionen überschreiben einander ohne Fehlermeldung, etwa nach dem Mischen zweier Zweige.
+  t.test("Wissen: jede globale Funktion gibt es nur einmal", { tier: "fast", isolate: false }, () => {
+    const files = ["knowledge.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(name => /^knowledge-.*\.js$/.test(name)).map(name => `js/${name}`)];
+    const names = files.flatMap(file => [...read(file).matchAll(/^(?:async )?function (\w+)/gm)].map(match => match[1]));
+    assert.deepStrictEqual(names.filter((name, i) => names.indexOf(name) !== i), [], "doppelte Funktionsnamen");
+  });
+
   t.test("Artikel: Reihenfolge, Gruppen und Artikelliste decken sich exakt", { tier: "fast", isolate: false }, () => {
     const ids = getLex("KNOWLEDGE_ARTICLES").map(a => a.id);
     assert.strictEqual(new Set(ids).size, ids.length, "doppelte Artikel-IDs");
