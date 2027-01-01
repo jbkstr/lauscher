@@ -415,7 +415,10 @@
   border-radius: 50%;
 }
 
-.k-figure-legend .is-root { background: var(--sage-strong); }
+.k-figure-legend .is-root {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
 
 /* ---------- Tabellen: Zahlenreihen und Bauplan-Raster ---------- */
 .k-figure-table {

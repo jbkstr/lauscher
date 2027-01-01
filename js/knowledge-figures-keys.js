@@ -345,7 +345,7 @@ registerKnowledgeFigure("key-atlas", {
       key: "pos", label, showLabel: true, variant: "keys",
       options: list.map(pos => {
         const key = getFigureKey(pos);
-        return { value: pos, label: key.tonic, sub: key.count, name: `${key.major} ${key.count}`, ltr: true };
+        return { value: pos, label: key.tonic, sub: key.count, name: nameWithVisibleText(`${key.tonic} ${key.count}`, key.major), ltr: true };
       })
     }));
   },
@@ -526,7 +526,7 @@ registerKnowledgeFigure("circle-steps", {
     const copy = getLocalizedCircleReferenceCopy();
     const options = list => list.map(pos => {
       const key = getFigureKey(pos);
-      return { value: pos, label: key.tonic, sub: key.count, name: `${key.major} ${key.count}`, ltr: true };
+      return { value: pos, label: key.tonic, sub: key.count, name: nameWithVisibleText(`${key.tonic} ${key.count}`, key.major), ltr: true };
     });
     return [
       { key: "pos", label: copy.stepsRight, showLabel: true, variant: "keys", options: options([0, 1, 2, 3, 4, 5, 6]) },
@@ -684,7 +684,7 @@ registerKnowledgeFigure("circle-distance", {
   initial: () => ({ distance: 1 }),
   controls: () => [{
     key: "distance", label: getLocalizedCircleReferenceCopy().distanceAria,
-    options: [1, 2, 3, 4, 5, 6].map(pos => ({ value: pos, label: String(pos), sub: getFigureKey(pos).tonic, name: `${pos}: ${getFigureKey(pos).major}` }))
+    options: [1, 2, 3, 4, 5, 6].map(pos => ({ value: pos, label: String(pos), sub: getFigureKey(pos).tonic, name: nameWithVisibleText(`${pos} ${getFigureKey(pos).tonic}`, getFigureKey(pos).major) }))
   }],
   stage: ({ distance }) => buildFigureSharedTones(...getCircleDistancePair(distance)),
   caption: ({ distance }) => {

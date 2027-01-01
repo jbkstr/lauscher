@@ -34,8 +34,8 @@ registerData("CIRCLE_REFERENCE_COPY", {
   }),
   btnRound: text({ de: "▶ Einmal rundherum", en: "▶ Once around" }),
   sec1Close: text({
-    de: "Nach zwölf Quinten bist du wieder am Anfang. Genau genommen schließt sich der Kreis nur in der <strong>gleichstufigen Stimmung</strong>: Zwölf reine Quinten sind rund 23,46 Cent höher als sieben Oktaven (<strong>pythagoreisches Komma</strong>). Heute ist dieser kleine Rest auf alle zwölf Quinten verteilt.",
-    en: "After twelve fifths you are back where you started. Strictly speaking, the circle only closes in <strong>equal temperament</strong>: twelve pure fifths end up about 23.46 cents higher than seven octaves (the <strong>Pythagorean comma</strong>). Today this small remainder is spread across all twelve fifths."
+    de: "Nach zwölf Quinten bist du wieder am Anfang. Genau genommen schließt sich der Kreis nur in der <strong>gleichstufigen Stimmung</strong>: Zwölf reine Quinten sind rund 23,46 Cent höher als sieben Oktaven (<strong>pythagoreisches Komma</strong>). Heute ist dieser kleine Rest auf alle zwölf Quinten verteilt.",
+    en: "After twelve fifths you are back where you started. Strictly speaking, the circle only closes in <strong>equal temperament</strong>: twelve pure fifths end up about 23.46 cents higher than seven octaves (the <strong>Pythagorean comma</strong>). Today this small remainder is spread across all twelve fifths."
   }),
   memoRightTitle: text({ de: "Rechts herum (♯)", en: "Clockwise (♯)" }),
   memoRightText: text({
