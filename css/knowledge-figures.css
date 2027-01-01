@@ -448,3 +448,15 @@
   stroke: var(--raccoon-dark);
   stroke-width: 7;
 }
+
+/* Kacheln ohne einzelne Reste in der letzten Reihe: 9 Frequenzbänder, 12 Teiltöne */
+:is([data-k-figure="prod-map"], [data-k-figure="phys-overtones"]) .is-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (min-width: 380px) {
+  [data-k-figure="phys-overtones"] .is-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 640px) {
+  [data-k-figure="prod-map"] .is-tiles { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  [data-k-figure="phys-overtones"] .is-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

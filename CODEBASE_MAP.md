@@ -90,9 +90,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–935` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
-## `css/knowledge-figures.css` (450 Zeilen)
+## `css/knowledge-figures.css` (462 Zeilen)
 
-- `L1–450` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
+- `L1–462` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
 
 ## `css/color-vision.css` (674 Zeilen)
 
@@ -113,9 +113,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4663–4726` SUCHFELDER: GLASPILLE MIT LUPE
 - `L4727–5102` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
-## `css/forced-colors.css` (498 Zeilen)
+## `css/forced-colors.css` (501 Zeilen)
 
-- `L1–498` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–501` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5838 Zeilen) – Views, Modals & Haupt-Container
 
