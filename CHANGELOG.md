@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- New contact address: messages to the developer now go to `info@lauscher.app`. It is updated in “About Lauscher”, the legal notice, privacy policy, terms of use, the page for teachers and the accessibility statement.
+
 ## 0.70.0-beta (Build 89) – 2027-01-01
 
 **Added**

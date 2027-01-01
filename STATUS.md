@@ -4,12 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 31.12.2026, Claude 1 · veröffentlicht ist `0.69.0-beta` (Build 88), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 01.01.2027, Claude 1 · veröffentlicht ist `0.70.0-beta` (Build 89), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Claude 1 | Neue Kontaktadresse `info@lauscher.app` in App, Rechtstexten, Seite für Lehrkräfte und Erklärung zur Barrierefreiheit. Installierte Android-Apps zeigen bis zum nächsten Release die alte Adresse, das Postfach bleibt dafür bestehen. | [286](https://github.com/jbkstr/lauscher/pull/286) |
 | 31.12.2026 | Claude 1 | Code-Umbau in 17 Schritten abgeschlossen, für Nutzer ändert sich nichts: große Dateien geteilt, Doppeltes zusammengelegt, `app.js` in benannte Start-Abschnitte gegliedert (Dateikarte: `--topic architecture`). `check-project.py` meldet ungenutzte Namen, `check-moves.py` weist reines Verschieben nach, die Suite `saved-data` hält IDs, geteilte Links und alte Profile fest, jeder Pull Request prüft den App-Start im Browser (`browser-check.py --start`). | [266](https://github.com/jbkstr/lauscher/pull/266) und folgende |
 | 31.12.2026 | Claude 2 | Fachprüfung, Teil Texte: rund 100 Punkte in Übungen, Prüfungen, Werkzeugen und Wissensartikeln berichtigt, Tonnamen überall nach der Einstellung, in allen 21 Sprachen. Die kleine Sexte in „Intonation“, Stufe 4, klingt jetzt über Grundton, kleiner Terz und Oktave, damit die Schwebung hörbar ist. | [265](https://github.com/jbkstr/lauscher/pull/265) |
 | 31.12.2026 | Codex | Barrierefreiheit: Zoomlayout, Notenansagen in 21 Sprachen, größere Tippflächen und lesbare Beschriftungen auf schmalen Bildschirmen. Offen ist die Geräteprüfung. | [264](https://github.com/jbkstr/lauscher/pull/264) |

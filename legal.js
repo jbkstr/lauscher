@@ -139,7 +139,7 @@ const LAUSCHER_LEGAL_DOCS = {
   imprint: {
     de: {
       title: "Impressum",
-      updated: "Stand: 30.12.2026",
+      updated: "Stand: 01.01.2027",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Dieses Impressum gilt für <strong>Lauscher</strong> (Web-Version unter <a href="https://lauscher.app/" target="_blank" rel="noopener">lauscher.app</a> und <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, Android-App und, sobald verfügbar, iOS-App).</p>
@@ -149,7 +149,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Ich entwickle Lauscher als privates, nicht kommerzielles Hobbyprojekt. Die App ist kostenlos und werbefrei.</p>
 
 <h3>Kontakt</h3>
-<p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+<p>E-Mail: <a href="mailto:info@lauscher.app">info@lauscher.app</a></p>
 
 <h3>Urheberrecht &amp; Lizenzen</h3>
 <p>Inhalte, Texte, Grafiken, Gestaltung und Programmcode dieser App unterliegen dem Urheberrecht. Hinweise zu verwendeten Open-Source-Komponenten, Schriften und Klang-Samples findest du unter <a href="https://lauscher.app/licenses.html" data-legal-nav="licenses">Lizenzen</a>.</p>
@@ -163,7 +163,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Legal Notice (Imprint)",
-      updated: "Last updated: 30 Dec 2026",
+      updated: "Last updated: 1 Jan 2027",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "The German version is legally binding; this English version is provided for convenience.",
       html: `
@@ -174,7 +174,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>I develop Lauscher as a personal, non-commercial hobby project. The app is free to use and has no ads.</p>
 
 <h3>Contact</h3>
-<p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+<p>Email: <a href="mailto:info@lauscher.app">info@lauscher.app</a></p>
 
 <h3>Copyright &amp; Licenses</h3>
 <p>Content, texts, artwork, design and source code of this app are protected by copyright. Information on open-source components, fonts and audio samples used can be found under <a href="https://lauscher.app/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>.</p>
@@ -191,7 +191,7 @@ const LAUSCHER_LEGAL_DOCS = {
   privacy: {
     de: {
       title: "Datenschutzerklärung",
-      updated: "Stand: 31.12.2026",
+      updated: "Stand: 01.01.2027",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Web-Version unter <a href="https://lauscher.app/" target="_blank" rel="noopener">lauscher.app</a> und <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, die Android-App und, sobald sie verfügbar ist, die iOS-App. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
@@ -207,7 +207,7 @@ const LAUSCHER_LEGAL_DOCS = {
 
 <h3>1. Verantwortlicher</h3>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
-<p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+<p>E-Mail: <a href="mailto:info@lauscher.app">info@lauscher.app</a></p>
 
 <h3>2. Lokale Daten auf deinem Gerät</h3>
 <p><strong>Überblick</strong></p>
@@ -337,7 +337,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Eine Bildschirmsperre hilft, die Daten auf deinem Gerät zu schützen. Die Web-Version wird ausschließlich über eine verschlüsselte HTTPS-Verbindung ausgeliefert.</p>
 
 <h3>11. Deine Rechte</h3>
-<p>Wenn ich personenbezogene Daten von dir verarbeite, hast du unter den gesetzlichen Voraussetzungen folgende Rechte. Du kannst dich dafür an <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a> wenden.</p>
+<p>Wenn ich personenbezogene Daten von dir verarbeite, hast du unter den gesetzlichen Voraussetzungen folgende Rechte. Du kannst dich dafür an <a href="mailto:info@lauscher.app">info@lauscher.app</a> wenden.</p>
 <ul>
   <li>Auskunft (Art. 15 DSGVO)</li>
   <li>Berichtigung (Art. 16 DSGVO)</li>
@@ -350,7 +350,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), z. B. bei der für mich zuständigen Behörde: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
 
 <h3>Dein Widerspruchsrecht nach Art. 21 DSGVO</h3>
-<p>Wenn ich Daten aufgrund berechtigter Interessen verarbeite, etwa zur sicheren Bereitstellung der Website oder zur Bearbeitung allgemeiner Anfragen, kannst du aus Gründen deiner besonderen Situation jederzeit widersprechen. Schreibe dazu zum Beispiel an <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a>.</p>
+<p>Wenn ich Daten aufgrund berechtigter Interessen verarbeite, etwa zur sicheren Bereitstellung der Website oder zur Bearbeitung allgemeiner Anfragen, kannst du aus Gründen deiner besonderen Situation jederzeit widersprechen. Schreibe dazu zum Beispiel an <a href="mailto:info@lauscher.app">info@lauscher.app</a>.</p>
 <p>Ich beende dann diese Verarbeitung, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder ich benötige die Daten, um Rechtsansprüche geltend zu machen, auszuüben oder zu verteidigen.</p>
 
 <h3>12. Änderungen dieser Datenschutzerklärung</h3>
@@ -359,7 +359,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Privacy Policy",
-      updated: "Last updated: 31 December 2026",
+      updated: "Last updated: 1 January 2027",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -376,7 +376,7 @@ const LAUSCHER_LEGAL_DOCS = {
 
 <h3>1. Controller</h3>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
-<p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+<p>Email: <a href="mailto:info@lauscher.app">info@lauscher.app</a></p>
 
 <h3>2. Local data on your device</h3>
 <p><strong>Overview</strong></p>
@@ -506,7 +506,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>A screen lock helps protect the data on your device. The web version is served exclusively over an encrypted HTTPS connection.</p>
 
 <h3>11. Your rights</h3>
-<p>When I process your personal data, you have the following rights subject to the applicable legal conditions. You can contact me at <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a> to exercise them.</p>
+<p>When I process your personal data, you have the following rights subject to the applicable legal conditions. You can contact me at <a href="mailto:info@lauscher.app">info@lauscher.app</a> to exercise them.</p>
 <ul>
   <li>Access (Art. 15 GDPR)</li>
   <li>Rectification (Art. 16 GDPR)</li>
@@ -519,7 +519,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the authority responsible for me: the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, Germany.</p>
 
 <h3>Your right to object under Art. 21 GDPR</h3>
-<p>When I process data based on legitimate interests, for example to provide the website securely or handle general inquiries, you can object at any time on grounds relating to your particular situation. You can do this by emailing <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a>.</p>
+<p>When I process data based on legitimate interests, for example to provide the website securely or handle general inquiries, you can object at any time on grounds relating to your particular situation. You can do this by emailing <a href="mailto:info@lauscher.app">info@lauscher.app</a>.</p>
 <p>I will stop that processing unless I can demonstrate compelling legitimate grounds that override your interests, rights and freedoms or I need the data to establish, exercise or defend legal claims.</p>
 
 <h3>12. Changes to this privacy policy</h3>
@@ -530,7 +530,7 @@ const LAUSCHER_LEGAL_DOCS = {
   terms: {
     de: {
       title: "Nutzungsbedingungen",
-      updated: "Stand: 30.12.2026",
+      updated: "Stand: 01.01.2027",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Hier steht, wie du die App <strong>Lauscher</strong> nutzen darfst und was du von ihr erwarten kannst. Diese Nutzungsbedingungen gelten für die Web-Version unter <a href="https://lauscher.app/" target="_blank" rel="noopener">lauscher.app</a> und <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (auch als Einzeldatei „lauscher-mobile.html“), die Android-App und, sobald verfügbar, die iOS-App.</p>
@@ -547,7 +547,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <h3>1. Anbieter und Bezug</h3>
 <p>Anbieter von Lauscher ist:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
-<p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+<p>E-Mail: <a href="mailto:info@lauscher.app">info@lauscher.app</a></p>
 <p>Lauscher läuft als Web-App im Browser. Die Android-App gibt es zusätzlich als APK-Datei (Abschnitt 7). In App-Stores gibt es Lauscher derzeit nicht.</p>
 
 <h3>2. Was Lauscher bietet</h3>
@@ -614,7 +614,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Terms of Use",
-      updated: "Last updated: 30 December 2026",
+      updated: "Last updated: 1 January 2027",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -632,7 +632,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <h3>1. Provider and availability</h3>
 <p>Lauscher is provided by:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
-<p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
+<p>Email: <a href="mailto:info@lauscher.app">info@lauscher.app</a></p>
 <p>Lauscher runs as a web app in your browser. The Android app is also available as an APK file (section 7). Lauscher is currently not available in app stores.</p>
 
 <h3>2. What Lauscher offers</h3>
