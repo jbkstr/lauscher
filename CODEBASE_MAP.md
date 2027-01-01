@@ -90,9 +90,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–935` TABULATUR: Tab-Bild (js/tablature.js) & Streifen im Griffbrett
 
-## `css/knowledge-figures.css` (490 Zeilen)
+## `css/knowledge-figures.css` (493 Zeilen)
 
-- `L1–490` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
+- `L1–493` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
 
 ## `css/color-vision.css` (674 Zeilen)
 
@@ -167,7 +167,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/home-staff.js`** (153 Z.): `observeHomeStaffWidth` (L31), `homeStaffProgress` (L45), `refreshHomeStaff` (L51), `updateHomeStaffProgress` (L55), `nextHomeStaffMotif` (L77), `homeStaffHeight` (L82), `renderHomeStaff` (L89)
 - **`js/a11y-focus.js`** (277 Z.): `syncPageIdentity` (L58), `openPopupList` (L165), `closePopupList` (L172), `handlePopupListKeys` (L178), `closePopupListAfterTab` (L212), `initKeyShortcutsSetting` (L258), `initA11yFocus` (L271)
 - **`js/knowledge-demos.js`** (2076 Z.): `buildMusicalFormSteps` (L26), `buildBluesFormSteps` (L46), `buildMusicHistorySteps` (L63), `buildMusicalGenreSteps` (L132), `buildSongIntervalSteps` (L196), `buildFindingKeySteps` (L223), `buildKodalyDemoSteps` (L244)
-- **`js/knowledge-figures.js`** (312 Z.): `registerKnowledgeFigure` (L22), `renderKnowledgeFigureHTML` (L26), `renderKnowledgeFigureControls` (L56), `renderKnowledgeFigureActions` (L70), `buildFigureChordTones` (L175), `buildFigureKeyboardSVG` (L198), `buildFigureStackBrackets` (L265)
+- **`js/knowledge-figures.js`** (313 Z.): `registerKnowledgeFigure` (L22), `renderKnowledgeFigureHTML` (L26), `renderKnowledgeFigureControls` (L56), `renderKnowledgeFigureActions` (L70), `buildFigureChordTones` (L175), `buildFigureKeyboardSVG` (L198), `buildFigureStackBrackets` (L266)
 - **`js/knowledge-figures-chords.js`** (256 Z.): `CHORD_FIGURE_TRIADS` (L5), `CHORD_LEXICON_SYMBOLS` (L13), `CHORD_FIGURE_INVERSIONS` (L19), `getChordFigureDegrees` (L36), `formatFigureSlash` (L41), `getChordLexiconEntry` (L83), `getChordVoiceLeadingColumns` (L222)
 - **`js/knowledge-figures-keys.js`** (702 Z.): `getFigureKey` (L16), `buildFigureCadence` (L43), `playKeyFigureNotes` (L73), `buildFigureScale` (L100), `buildFigureStaffSVG` (L123), `buildFigureSharedTones` (L168), `buildFigureCircleSVG` (L214)
 - **`js/knowledge-ui.js`** (1902 Z.): `buildKnowledgeSearchSnippet` (L217), `initKnowledgeSearch` (L503), `renderKnowledgeHub` (L528), `renderKnowledgeRefIntervals` (L625), `renderKnowledgeRefChords` (L709), `renderKnowledgeRefCadences` (L759), `renderKnowledgeRefPhysics` (L823)
