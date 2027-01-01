@@ -277,6 +277,11 @@
           <button type="button" id="welcomeFirstSoundBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
           <button type="button" id="welcomeFirstSoundNextBtn" class="btn-secondary-action welcome-next-btn" data-welcome-nav="next" data-i18n="ex.skipLabel">Überspringen</button>
         </div>
+
+        <!-- Wer schon ein Gerät hat, soll die Fragen gar nicht erst beantworten -->
+        <div class="welcome-returning">
+          <button type="button" class="welcome-legal-link hidden" data-welcome-sync data-i18n="welcome.syncBtn">Lauscher schon auf einem anderen Gerät?</button>
+        </div>
       </div>
 
       <!-- Name und Instrument -->
@@ -302,6 +307,7 @@
 
         <!-- Nur für Rückkehrer und geteilte Links, deshalb unter den Fragen -->
         <div class="welcome-returning">
+          <button type="button" class="welcome-legal-link hidden" data-welcome-sync data-i18n="sync.joinBtn">Gerät verbinden</button>
           <button type="button" id="welcomeRestoreBtn" class="welcome-legal-link" data-i18n="welcome.restoreBtn">Sicherung laden</button>
           <button type="button" id="welcomePasteLinkBtn" class="welcome-legal-link" aria-expanded="false" aria-controls="welcomePasteLinkForm" data-i18n="welcome.pasteLinkBtn">Link einfügen</button>
           <p id="welcomeRestoreStatus" class="welcome-restore-status hidden" role="alert"></p>
@@ -5035,8 +5041,9 @@
         <!-- 8. Geräte abgleichen (js/device-sync.js) -->
         <div class="account-sheet-panel hidden" data-account-sheet-panel="sync">
           <div id="deviceSyncOff" class="device-sync-view">
-            <p class="device-sync-intro" data-i18n="sync.intro">Übe am Handy weiter, wo du am Computer aufgehört hast, ganz ohne Konto. Dein Stand liegt dafür verschlüsselt auf einem Server. Lesen können ihn nur deine Geräte.</p>
-            <div class="account-card device-sync-card">
+            <p id="deviceSyncWelcomeHint" class="device-sync-intro hidden" data-i18n="sync.welcomeHint">Hol dir deinen Lernstand hierher. Den Code findest du auf dem anderen Gerät unter Konto → „Geräte abgleichen“. Läuft dort noch kein Abgleich, starte ihn zuerst.</p>
+            <p id="deviceSyncIntro" class="device-sync-intro" data-i18n="sync.intro">Übe am Handy weiter, wo du am Computer aufgehört hast, ganz ohne Konto. Dein Stand liegt dafür verschlüsselt auf einem Server. Lesen können ihn nur deine Geräte.</p>
+            <div id="deviceSyncStartCard" class="account-card device-sync-card">
               <p class="device-sync-label" data-i18n="sync.startLabel">Erstes Gerät</p>
               <p class="device-sync-hint" data-i18n="sync.startHint">Starte auf dem Gerät, auf dem du bisher geübt hast. Danach bekommst du einen Code für die anderen.</p>
               <button type="button" id="deviceSyncStartBtn" class="btn-primary-action" data-i18n="sync.startBtn">Abgleich starten</button>

@@ -375,6 +375,13 @@ function bindWelcomeOnboardingControls() {
     setWelcomeRestoreStatus("");
     if (typeof openProfileBackupFilePicker === "function") openProfileBackupFilePicker();
   });
+  overlay.querySelectorAll("[data-welcome-sync]").forEach(btn => {
+    btn.classList.toggle("hidden", !isDeviceSyncAvailable());
+    btn.addEventListener("click", () => {
+      stopWelcomeSounds();
+      openAccountSheet("sync");
+    });
+  });
   document.getElementById("welcomePasteLinkBtn")?.addEventListener("click", (e) => {
     const form = document.getElementById("welcomePasteLinkForm");
     const open = Boolean(form?.classList.contains("hidden"));

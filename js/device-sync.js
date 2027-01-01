@@ -585,6 +585,12 @@ function renderDeviceSync() {
     show: _deviceSyncPanel.fromUrl && !sync,
     hash: `#sync=${document.getElementById("deviceSyncCodeInput")?.value || ""}`
   });
+  // Im Willkommens-Assistenten gibt es hier noch keinen Stand: nur verbinden, nicht starten
+  const inWelcome = isWelcomeOnboardingOpen();
+  document.getElementById("deviceSyncWelcomeHint")?.classList.toggle("hidden", !inWelcome || _deviceSyncPanel.fromUrl);
+  document.getElementById("deviceSyncIntro")?.classList.toggle("hidden", inWelcome && !_deviceSyncPanel.fromUrl);
+  document.getElementById("deviceSyncCodeInput")?.setAttribute("aria-describedby", `${inWelcome ? "deviceSyncWelcomeHint" : "deviceSyncJoinHint"} deviceSyncJoinStatus`);
+  ["deviceSyncStartCard", "deviceSyncJoinHint"].forEach(id => document.getElementById(id)?.classList.toggle("hidden", inWelcome));
   setText("deviceSyncOffStatus", working ? tr("Gleicht ab …", "Syncing …") : getDeviceSyncProblemText(_deviceSyncProblem));
   if (!sync) return;
 
