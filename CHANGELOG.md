@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.71.0-beta (Build 90) – 2027-01-01
 
 **Added**
 - Use Lauscher on more than one device: when you load a backup, you can now merge it with the profile on this device. Levels, exams, milestones, mixes, saved exercises, metronome presets and custom themes from both are kept, and your settings stay as they are. Practice time and solved tasks from different devices add up, and loading the same backup again never counts anything twice. “Replace” works as before.
