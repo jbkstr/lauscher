@@ -6,6 +6,8 @@ const HOME_STAFF_IDLE_MS = 50;
 const HOME_STAFF_STANDARD = { span: 1, primaryMs: 20000, secondaryMs: 37000, tapMs: 2200, reflectionMs: 6000 };
 const HOME_STAFF_CONCERT = { span: 1.4, primaryMs: 28000, secondaryMs: 47000, tapMs: 3000, reflectionMs: 8000 };
 const HOME_STAFF_STUDIO = { span: 0.8, primaryMs: 16000, secondaryMs: 29000, tapMs: 2000, reflectionMs: 5000 };
+const HOME_STAFF_JAZZ = { span: 1.15, primaryMs: 23000, secondaryMs: 41000, tapMs: 2700, reflectionMs: 7000 };
+const HOME_STAFF_COSMOS = { span: 1.6, primaryMs: 34000, secondaryMs: 53000, tapMs: 4000, reflectionMs: 10000 };
 const HOME_STAFF_MINUTES = [1, 5, 15];
 // Handy: 360 SVG-Einheiten, auf die volle Breite skaliert. Ab 380 px wächst nicht
 // die Zeichnung, sondern das Notensystem: gleiche Noten, mehr Linie und Abstand.
@@ -41,6 +43,8 @@ let homeStaffScrollUntil = 0;
 function homeStaffMotion(theme) {
   if (theme === "konzertsaal") return HOME_STAFF_CONCERT;
   if (theme === "analogstudio") return HOME_STAFF_STUDIO;
+  if (theme === "mitternacht") return HOME_STAFF_JAZZ;
+  if (theme === "klangkosmos") return HOME_STAFF_COSMOS;
   return HOME_STAFF_STANDARD;
 }
 
@@ -81,6 +85,13 @@ function deferHomeStaffReflection() {
   document.getElementById("heroStaffReflection").setAttribute("display", "none");
 }
 
+// Ein längerer, entspannter Zug und ein kürzerer Schub. Nach 3,5 s
+// stimmt die Zeit wieder exakt, der Reflex durchläuft zwei solche Bögen.
+function homeStaffSwing(ms) {
+  const phase = 2 * Math.PI * ms / 3500;
+  return ms + 23 * (Math.sin(phase) + 0.18 * Math.sin(2 * phase));
+}
+
 function stepHomeStaffReflection(now, delta, units, motion) {
   if (now < homeStaffScrollUntil) return;
   if (homeStaffReflectionMs === null) homeStaffReflectionMs = -(12000 + Math.random() * 8000);
@@ -90,8 +101,9 @@ function stepHomeStaffReflection(now, delta, units, motion) {
     deferHomeStaffReflection();
     return;
   }
-  const radius = Math.max(84, units * 0.18);
-  const x = (units + 2 * radius) * homeStaffReflectionMs / motion.reflectionMs - radius;
+  const radius = Math.max(84, units * 0.18) * (motion === HOME_STAFF_COSMOS ? 1.45 : 1);
+  const ms = motion === HOME_STAFF_JAZZ ? homeStaffSwing(homeStaffReflectionMs) : homeStaffReflectionMs;
+  const x = (units + 2 * radius) * ms / motion.reflectionMs - radius;
   document.getElementById("heroStaffWindow").setAttribute("transform", "translate(" + x + " 0) scale(" + radius + " 1)");
   if (homeStaffReflectionMs <= delta) document.getElementById("heroStaffReflection").removeAttribute("display");
 }
@@ -178,6 +190,10 @@ function homeStaffWave(motion, elapsed) {
   } else if (motion === HOME_STAFF_STUDIO) {
     // 72 BPM, unter den Noten höchstens 0,1 SVG-Einheiten je Richtung.
     amplitude += 0.025 * Math.sin(2 * Math.PI * elapsed * 72 / 60000);
+  } else if (motion === HOME_STAFF_JAZZ) {
+    elapsed = homeStaffSwing(elapsed);
+  } else if (motion === HOME_STAFF_COSMOS) {
+    amplitude = 0.94 + 0.14 * Math.sin(2 * Math.PI * elapsed / 80000);
   }
   return {
     span: motion.span, amplitude,
@@ -200,20 +216,26 @@ function homeStaffRipple(center, spread, strength) {
   return x => strength * Math.exp(-0.5 * ((x - center) / spread) ** 2);
 }
 
-// Im Studio folgt nach 440 ms ein schwächeres Echo. Beide Impulse
-// klingen innerhalb des Tippfensters vollständig ab.
 function homeStaffTap(motion, units, t) {
   const width = Math.max(46, units * 0.09);
-  const studio = motion === HOME_STAFF_STUDIO;
-  const spread = width * (studio ? 0.75 : motion === HOME_STAFF_CONCERT ? 1.35 : 1);
-  function ripple(progress, weight) {
+  function ripple(progress, weight, spread) {
+    progress = Math.max(0, Math.min(1, progress));
     const strength = weight * Math.sin(Math.PI * progress) ** 2;
-    return homeStaffRipple(units * progress, spread, strength);
+    return homeStaffRipple(units * progress, width * spread, strength);
   }
-  const main = ripple(studio ? Math.min(1, t / 0.78) : t, 1);
-  if (!studio || t <= 0.22) return main;
-  const echo = ripple((t - 0.22) / 0.78, 0.22);
-  return x => main(x) + echo(x);
+  if (motion === HOME_STAFF_JAZZ) {
+    const long = ripple(t / 0.68, 0.9, 1.12);
+    const short = ripple((t - 0.58) / 0.42, 0.42, 0.9);
+    return x => long(x) + short(x);
+  }
+  if (motion === HOME_STAFF_COSMOS) return ripple(t, 0.82, 1.65);
+  if (motion === HOME_STAFF_STUDIO) {
+    // Nach 440 ms folgt ein schwächeres Echo.
+    const main = ripple(t / 0.78, 1, 0.75);
+    const echo = ripple((t - 0.22) / 0.78, 0.22, 0.75);
+    return x => main(x) + echo(x);
+  }
+  return ripple(t, 1, motion === HOME_STAFF_CONCERT ? 1.35 : 1);
 }
 
 // Nach 0,5 s läuft ein Licht über die Linien. Es erreicht die erste neue
@@ -228,6 +250,8 @@ function createHomeStaffLight(arrival, noteStep, motion) {
   const sweep = document.getElementById("heroStaffSweep");
   const halos = document.getElementById("heroStaffHalos").children;
   for (const halo of halos) halo.setAttribute("opacity", 0);
+  const coolHalos = document.getElementById("heroStaffCoolHalos").children;
+  for (const halo of coolHalos) halo.setAttribute("opacity", 0);
   const ease = t => {
     t = Math.max(0, Math.min(1, t));
     return t * t * (3 - 2 * t);
@@ -245,10 +269,18 @@ function createHomeStaffLight(arrival, noteStep, motion) {
     noteGrowth(i, x, y) {
       if (i < arrival.first || i > arrival.last) return 1;
       const age = arrival.elapsed - 500 - x / speed;
-      const glow = ease((age + 150) / (lamp ? 1050 : 650)) * (1 - ease((age - growthMs) / 1500));
+      const delay = motion === HOME_STAFF_JAZZ ? 200 : 0;
+      const glow = ease((age + 150 - delay) / (lamp ? 1050 : 650)) * (1 - ease((age - growthMs) / 1500));
+      const position = "translate(" + x + " " + y + ")";
+      // Bei mehreren neuen Noten wechselt jede im eigenen Tempo von Eisblau zu Gold.
+      const cool = motion === HOME_STAFF_COSMOS ? 1 - ease((age - 250) / 950) : 0;
+      if (motion === HOME_STAFF_COSMOS) {
+        coolHalos[i - 1].setAttribute("opacity", glow * cool);
+        coolHalos[i - 1].setAttribute("transform", position);
+      }
       const halo = halos[i - 1];
-      halo.setAttribute("opacity", glow);
-      halo.setAttribute("transform", "translate(" + x + " " + y + ")");
+      halo.setAttribute("opacity", glow * (1 - cool));
+      halo.setAttribute("transform", position);
       return ease(age / growthMs);
     }
   };
@@ -263,6 +295,9 @@ function renderHomeStaff(advance = false) {
   const rtl = document.documentElement.dir === "rtl";
   const staff = document.getElementById("heroStaff");
   const motion = homeStaffMotion(document.documentElement.dataset.theme);
+  const ink = motion === HOME_STAFF_COSMOS ? "heroStaffAurora"
+    : motion === HOME_STAFF_JAZZ ? "heroStaffHoney" : "heroStaffInk";
+  document.getElementById("heroStaffReflectionLines").setAttribute("stroke", "url(#" + ink + ")");
   document.getElementById("heroStaffWindow").setAttribute("fill",
     motion === HOME_STAFF_STUDIO ? "url(#heroStaffTrail)" : "url(#heroStaffBand)");
   observeHomeStaffWidth(staff);

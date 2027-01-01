@@ -713,6 +713,16 @@
                 <stop offset=".65" stop-color="var(--sage-strong)" stop-opacity=".45"/>
                 <stop offset="1" stop-color="var(--sage-strong)" stop-opacity="0"/>
               </linearGradient>
+              <linearGradient id="heroStaffHoney">
+                <stop stop-color="#bc7346"/>
+                <stop offset=".54" stop-color="var(--jazz-amber)"/>
+                <stop offset="1" stop-color="#db8e53"/>
+              </linearGradient>
+              <linearGradient id="heroStaffAurora">
+                <stop offset=".2" stop-color="var(--cosmos-aurora)"/>
+                <stop offset=".55" stop-color="#8fc4ff"/>
+                <stop offset=".9" stop-color="#b9a0ff"/>
+              </linearGradient>
               <linearGradient id="heroStaffBand">
                 <stop stop-color="white" stop-opacity="0"/>
                 <stop offset=".2" stop-color="white" stop-opacity=".23"/>
@@ -743,6 +753,12 @@
                 <stop offset="1" stop-color="#fbb336" stop-opacity="0"/>
               </radialGradient>
               <ellipse id="heroStaffHalo" cy="-4" rx="18" ry="16" fill="url(#heroStaffGlow)"/>
+              <radialGradient id="heroStaffIce">
+                <stop stop-color="#c1fafb" stop-opacity=".68"/>
+                <stop offset=".48" stop-color="#78caff" stop-opacity=".43"/>
+                <stop offset="1" stop-color="#ad91ff" stop-opacity="0"/>
+              </radialGradient>
+              <ellipse id="heroStaffCoolHalo" cy="-4" rx="21" ry="17" fill="url(#heroStaffIce)"/>
               <path id="heroStaffCurve"/>
               <g id="heroStaffLines" stroke-linecap="round">
                 <use href="#heroStaffCurve" y="-5"/>
@@ -765,6 +781,9 @@
             <use href="#heroStaffLines" stroke="url(#heroStaffInk)" stroke-width="1.15"/>
             <g id="heroStaffLight" opacity="0" aria-hidden="true">
               <use id="heroStaffSweep" href="#heroStaffLines" stroke="url(#heroStaffBeam)" stroke-width="1.7"/>
+              <g id="heroStaffCoolHalos">
+                <use href="#heroStaffCoolHalo"/><use href="#heroStaffCoolHalo"/><use href="#heroStaffCoolHalo"/>
+              </g>
               <g id="heroStaffHalos">
                 <use href="#heroStaffHalo"/><use href="#heroStaffHalo"/><use href="#heroStaffHalo"/>
               </g>
@@ -773,7 +792,7 @@
               <use/><use/><use/><use/>
             </g>
             <g id="heroStaffReflection" display="none" mask="url(#heroStaffMask)" aria-hidden="true">
-              <use href="#heroStaffLines" stroke="url(#heroStaffInk)" stroke-width="1.7" opacity=".55"/>
+              <use id="heroStaffReflectionLines" href="#heroStaffLines" stroke="url(#heroStaffInk)" stroke-width="1.7" opacity=".55"/>
               <use href="#heroStaffNotes" opacity=".32"/>
             </g>
           </svg>

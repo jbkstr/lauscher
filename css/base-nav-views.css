@@ -700,8 +700,26 @@ main.lazy-view-pending > :not(.lazy-view-status) {
 :root[data-theme="analogstudio"] #heroStaffGlow stop:nth-child(2) { stop-color: #ff9638; }
 :root[data-theme="analogstudio"] #heroStaffGlow stop:last-child { stop-color: #ed681c; }
 
+:root[data-theme="mitternacht"] #heroStaffReflection {
+  filter: brightness(1.08);
+}
+:root[data-theme="mitternacht"] #heroStaffGlow stop:first-child { stop-color: #ffe4a3; }
+:root[data-theme="mitternacht"] #heroStaffGlow stop:nth-child(2) { stop-color: #d69948; }
+:root[data-theme="mitternacht"] #heroStaffGlow stop:last-child { stop-color: #aa613c; }
+
+/* Das Polarlicht wandert nur mit dem Reflex über die Linien. */
+:root[data-theme="klangkosmos"] #heroStaffReflection {
+  filter: brightness(1.12) drop-shadow(0 0 2px rgb(143 196 255 / 55%));
+}
+:root[data-theme="klangkosmos"] #heroStaffReflectionLines { stroke-width: 1.95; }
+:root[data-theme="klangkosmos"] #heroStaffBeam stop { stop-color: #8fc4ff; }
+:root[data-theme="klangkosmos"] #heroStaffBeam stop:nth-child(3) { stop-color: var(--cosmos-aurora); }
+:root[data-theme="klangkosmos"] #heroStaffGlow stop:first-child { stop-color: #fff1be; }
+:root[data-theme="klangkosmos"] #heroStaffGlow stop:nth-child(2) { stop-color: var(--lilac-strong); }
+:root[data-theme="klangkosmos"] #heroStaffGlow stop:last-child { stop-color: #f0ad51; }
+
 /* Die hellen Notenköpfe sollen auch im stärksten Schimmer erkennbar bleiben. */
-:root[data-appearance="dark"]:is([data-theme="konzertsaal"], [data-theme="analogstudio"]) #heroStaffGlow stop:first-child {
+:root[data-appearance="dark"]:is([data-theme="konzertsaal"], [data-theme="analogstudio"], [data-theme="mitternacht"], [data-theme="klangkosmos"]) #heroStaffGlow stop:first-child {
   stop-opacity: .55;
 }
 

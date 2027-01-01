@@ -232,13 +232,15 @@ module.exports = (t) => {
       assert.ok(!visible());
     });
 
-  t.test("Startseite: Konzertsaal und Studio haben eigene Wellen, alle anderen Designs behalten die Originalkurve",
+  t.test("Startseite: Eigene Wellen für die vier Bonusdesigns, sonst bleibt die Originalkurve",
     { tier: "fast" }, () => {
       const standard = sb.homeStaffMotion("waldlichtung");
       const concert = sb.homeStaffMotion("konzertsaal");
       const studio = sb.homeStaffMotion("analogstudio");
       for (const id of getLex("ALL_VALID_THEMES")) {
-        if (id !== "konzertsaal" && id !== "analogstudio") assert.equal(sb.homeStaffMotion(id), standard, id);
+        if (!["konzertsaal", "analogstudio", "mitternacht", "klangkosmos"].includes(id)) {
+          assert.equal(sb.homeStaffMotion(id), standard, id);
+        }
       }
       const motif = { span: 220, crest: 135 };
       for (const ms of [0, 1750, 12400, 48000]) {
@@ -261,6 +263,28 @@ module.exports = (t) => {
       assert.ok(sb.homeStaffTap(concert, 360, 0.5)(240) > sb.homeStaffTap(standard, 360, 0.5)(240));
     });
 
+  t.test("Startseite: Jazz gleitet im Swing, der Klangkosmos hebt und senkt sich über 80 Sekunden",
+    { tier: "fast" }, () => {
+      const jazz = sb.homeStaffMotion("mitternacht");
+      const cosmos = sb.homeStaffMotion("klangkosmos");
+      assert.equal(jazz.span, 1.15);
+      assert.equal(cosmos.span, 1.6);
+      assert.ok(sb.homeStaffSwing(875) > 875 && sb.homeStaffSwing(2625) < 2625);
+      assert.equal(sb.homeStaffSwing(7000), 7000);
+      for (let ms = 50; ms <= 7000; ms += 50) {
+        const step = sb.homeStaffSwing(ms) - sb.homeStaffSwing(ms - 50);
+        assert.ok(step > 47 && step < 53, "Swing bleibt innerhalb von 6 %");
+        assert.equal(sb.homeStaffWave(jazz, ms).amplitude, 1);
+      }
+      const center = t => sb.homeStaffTap(jazz, 360, t)(180);
+      assert.ok(center(0.34) > 0.85 && center(0.61) < 0.05);
+      assert.ok(center(0.79) > 0.4 && center(0.79) < 0.5);
+      assert.ok(sb.homeStaffWave(cosmos, 20000).amplitude > 1.07);
+      assert.ok(sb.homeStaffWave(cosmos, 60000).amplitude < 0.81);
+      assert.equal(sb.homeStaffWave(cosmos, 80000).amplitude, sb.homeStaffWave(cosmos, 0).amplitude);
+      assert.ok(sb.homeStaffTap(cosmos, 360, 0.5)(260) > 0.4);
+    });
+
   t.test("Startseite: Reflex, Tipp und Fortschrittsnote folgen dem Design und stoppen bei reduzierter Bewegung",
     { tier: "fast", lex: staffState }, ctx => {
       const { state, timers, dom } = setupDom(ctx);
@@ -275,8 +299,12 @@ module.exports = (t) => {
       for (let i = 0; i < 4; i++) notes.push(createStubElement());
       const halos = dom.el("heroStaffHalos").children;
       for (let i = 0; i < 3; i++) halos.push(createStubElement());
-      for (const [theme, tap, duration, band] of [
-        ["konzertsaal", 3000, 8000, "Band"], ["analogstudio", 2000, 5000, "Trail"], ["waldlichtung", 2200, 6000, "Band"]
+      const cool = dom.el("heroStaffCoolHalos").children;
+      for (let i = 0; i < 3; i++) cool.push(createStubElement());
+      for (const [theme, tap, duration, band, ink] of [
+        ["konzertsaal", 3000, 8000, "Band", "Ink"], ["analogstudio", 2000, 5000, "Trail", "Ink"],
+        ["mitternacht", 2700, 7000, "Band", "Honey"], ["klangkosmos", 4000, 10000, "Band", "Aurora"],
+        ["waldlichtung", 2200, 6000, "Band", "Ink"]
       ]) {
         sb.document.documentElement.dataset.theme = theme;
         motion.matches = false;
@@ -285,6 +313,7 @@ module.exports = (t) => {
         getLex("homeStaffReflectionMs = -100");
         sb.refreshHomeStaff();
         assert.equal(dom.el("heroStaffWindow").getAttribute("fill"), "url(#heroStaff" + band + ")");
+        assert.equal(dom.el("heroStaffReflectionLines").getAttribute("stroke"), "url(#heroStaff" + ink + ")");
         timers.advance(duration);
         assert.equal(dom.el("heroStaffReflection").getAttribute("display"), null);
         timers.advance(150);
@@ -299,7 +328,15 @@ module.exports = (t) => {
         const opacity = Number(notes[1].getAttribute("opacity"));
         assert.ok(theme === "konzertsaal" ? opacity < 0.4 : opacity === 0.5);
         const glow = Number(halos[0].getAttribute("opacity"));
-        assert.ok(theme === "analogstudio" ? glow < 0.8 : glow === 1);
+        if (theme === "klangkosmos") {
+          assert.ok(glow < 0.2 && Number(cool[0].getAttribute("opacity")) > 0.8);
+          timers.advance(800);
+          assert.equal(Number(cool[0].getAttribute("opacity")), 0);
+          assert.ok(Number(halos[0].getAttribute("opacity")) > 0.8);
+        } else {
+          assert.equal(Number(cool[0].getAttribute("opacity")), 0);
+          assert.ok(["analogstudio", "mitternacht"].includes(theme) ? glow > 0 && glow < 0.8 : glow === 1);
+        }
         motion.matches = true;
         sb.refreshHomeStaff();
         assert.equal(getLex("homeStaffFrame"), 0);
@@ -307,6 +344,26 @@ module.exports = (t) => {
         assert.equal(notes[1].getAttribute("opacity"), "1");
         assert.equal(dom.el("heroStaffLight").getAttribute("opacity"), "0");
       }
+    });
+
+  t.test("Klangkosmos: Mehrere neue Noten wechseln nacheinander von Eisblau zu Sternengold",
+    { tier: "fast" }, ctx => {
+      const { dom } = setupDom(ctx);
+      const gold = dom.el("heroStaffHalos").children;
+      const ice = dom.el("heroStaffCoolHalos").children;
+      for (let i = 0; i < 3; i++) {
+        gold.push(createStubElement());
+        ice.push(createStubElement());
+      }
+      const arrival = { first: 1, last: 3, elapsed: 2450 };
+      const light = sb.createHomeStaffLight(arrival, 100, sb.homeStaffMotion("klangkosmos"));
+      for (let i = 1; i <= 3; i++) light.noteGrowth(i, 180 + i * 100, 106);
+      const opacity = el => Number(el.getAttribute("opacity"));
+      assert.ok(opacity(gold[0]) > opacity(ice[0]));
+      assert.ok(opacity(gold[1]) < opacity(ice[1]));
+      assert.equal(opacity(gold[2]), 0);
+      assert.ok(opacity(ice[2]) > 0);
+      assert.equal(ice[2].getAttribute("transform"), gold[2].getAttribute("transform"));
     });
 
   t.test("Startseite: Notenlinien füllen breite Ansichten, das Handy bleibt bei 360 Einheiten",
