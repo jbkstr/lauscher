@@ -81,8 +81,12 @@ module.exports = (t) => {
 
   t.suite("navigation");
 
-  t.test("Startseite: Motive wechseln nur beim Blättern, Welle endet und berücksichtigt reduzierte Bewegung",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver"] }, ctx => {
+  const staffState = ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffObserver", "homeStaffArrival",
+    "homeStaffReflectionMs", "homeStaffScrollUntil",
+    "homeStaffTimer", "homeStaffElapsed", "homeStaffVisibilityObserver", "homeStaffInView", "homeStaffUnits", "homeStaffMidnight"];
+
+  t.test("Startseite: Motive wechseln nur beim Blättern, Impuls endet und berücksichtigt reduzierte Bewegung",
+    { tier: "fast", lex: staffState }, ctx => {
       const { state, dom } = setupDom(ctx);
       state.currentView = "home";
       const notes = dom.el("heroStaffNotes").children;
@@ -101,7 +105,7 @@ module.exports = (t) => {
       step(sb.performance.now() + 900);
       const middle = path();
       assert.notEqual(middle, initial);
-      step(sb.performance.now() + 2000);
+      step(sb.performance.now() + 2300);
       assert.notEqual(path(), middle);
       assert.notEqual(path(), initial);
       assert.equal(getLex("homeStaffFrame"), 0);
@@ -114,8 +118,256 @@ module.exports = (t) => {
       assert.match(notes[0].getAttribute("transform"), /scale\(-1 1\)/);
     });
 
+  t.test("Startseite: Noten fließen am selben Platz weiter, Impulse und Sichtbarkeit steuern nur einen Taktgeber",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom, shell } = setupDom(ctx);
+      state.currentView = "home";
+      sb.performance = { now: () => ctx.clock.now() };
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const path = () => dom.el("heroStaffCurve").getAttribute("d");
+      const position = () => notes[0].getAttribute("transform").match(/translate\((\d+) ([\d.]+)/);
+      let show, changeMotion, changeInert;
+      const motion = { matches: false, addEventListener(type, fn) { changeMotion = fn; } };
+      sb.window.matchMedia = () => motion;
+      dom.el("heroStaff").closest = selector => selector === ".app-shell" || shell.inert ? shell : null;
+      sb.IntersectionObserver = class { constructor(fn) { show = value => fn([{ isIntersecting: value }]); } observe() {} };
+      sb.MutationObserver = class { constructor(fn) { changeInert = fn; } observe() {} };
+      sb.renderHomeStaff();
+      show(true);
+      const start = path();
+      const [, x, y] = position();
+      const motif = getLex("homeStaffMotif");
+      timers.advance(5000);
+      assert.notEqual(path(), start);
+      assert.equal(position()[1], x);
+      assert.notEqual(position()[2], y);
+      assert.equal(getLex("homeStaffMotif"), motif);
+      sb.renderHomeStaff(true);
+      timers.advance(800);
+      const during = path();
+      sb.renderHomeStaff(true);
+      assert.equal(path(), during, "erneutes Tippen setzt am sichtbaren Bild an");
+      timers.advance(2300);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      const after = path();
+      timers.advance(500);
+      assert.notEqual(path(), after);
+      show(false);
+      const paused = path();
+      timers.advance(3000);
+      assert.equal(path(), paused);
+      assert.equal(getLex("homeStaffTimer"), 0);
+      show(true);
+      assert.equal(path(), paused);
+      shell.inert = true;
+      changeInert();
+      assert.equal(getLex("homeStaffTimer"), 0);
+      shell.inert = false;
+      changeInert();
+      sb.renderHomeStaff(true);
+      motion.matches = true;
+      changeMotion();
+      assert.equal(getLex("homeStaffFrame"), 0);
+      assert.equal(getLex("homeStaffTimer"), 0);
+      const still = path();
+      timers.advance(1000);
+      assert.equal(path(), still);
+      motion.matches = false;
+      changeMotion();
+      assert.ok(getLex("homeStaffTimer"));
+      state.currentView = "tools";
+      timers.advance(100);
+      assert.equal(getLex("homeStaffTimer"), 0);
+    });
+
+  t.test("Startseite: Lichtreflex zählt sichtbare Ruhezeit, pausiert beim Scrollen und weicht dem Tippimpuls",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom } = setupDom(ctx);
+      state.currentView = "home";
+      sb.performance = { now: () => ctx.clock.now() };
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const reflection = dom.el("heroStaffReflection");
+      reflection.setAttribute("display", "none");
+      const visible = () => reflection.getAttribute("display") !== "none";
+      const position = () => dom.el("heroStaffWindow").getAttribute("transform");
+      const elapsed = () => getLex("homeStaffReflectionMs");
+      let scroll, show;
+      dom.el("viewHome").addEventListener = (name, fn) => { if (name === "scroll") scroll = fn; };
+      dom.el("heroStaff").closest = () => null;
+      sb.IntersectionObserver = class { constructor(fn) { show = value => fn([{ isIntersecting: value }]); } observe() {} };
+      sb.window.matchMedia = () => ({ matches: false, addEventListener() {} });
+      getLex("homeStaffReflectionMs = null");
+      sb.renderHomeStaff();
+      show(true);
+      const wait = -elapsed();
+      assert.ok(wait >= 12000 && wait <= 20000);
+      timers.advance(11500);
+      assert.ok(!visible());
+      show(false);
+      timers.advance(90000);
+      assert.equal(elapsed(), 11500 - wait);
+      show(true);
+      timers.advance(Math.ceil(wait) - 11500 + 3000);
+      assert.ok(visible());
+      const halfway = position();
+      scroll();
+      timers.advance(200);
+      assert.equal(position(), halfway);
+      timers.advance(300);
+      assert.notEqual(position(), halfway);
+      assert.equal(getLex("homeStaffFrame"), 0, "kein zusätzlicher Animationslauf");
+      timers.advance(2800);
+      assert.ok(!visible());
+      assert.ok(-elapsed() >= 59800 && -elapsed() <= 90000);
+      timers.advance(Math.ceil(-elapsed()) + 2900);
+      assert.ok(visible());
+      sb.renderHomeStaff(true);
+      assert.ok(!visible());
+      assert.ok(-elapsed() >= 60000 && -elapsed() <= 90000);
+      sb.window.matchMedia = () => ({ matches: true });
+      sb.renderHomeStaff();
+      assert.equal(elapsed(), null);
+      assert.ok(!visible());
+    });
+
+  t.test("Startseite: Eigene Wellen für die vier Bonusdesigns, sonst bleibt die Originalkurve",
+    { tier: "fast" }, () => {
+      const standard = sb.homeStaffMotion("waldlichtung");
+      const concert = sb.homeStaffMotion("konzertsaal");
+      const studio = sb.homeStaffMotion("analogstudio");
+      for (const id of getLex("ALL_VALID_THEMES")) {
+        if (!["konzertsaal", "analogstudio", "mitternacht", "klangkosmos"].includes(id)) {
+          assert.equal(sb.homeStaffMotion(id), standard, id);
+        }
+      }
+      const motif = { span: 220, crest: 135 };
+      for (const ms of [0, 1750, 12400, 48000]) {
+        const phase = 2 * Math.PI * (220 - motif.crest) / motif.span;
+        const original = 106 - 4 * (0.78 * Math.cos(phase - 2 * Math.PI * ms / 20000)
+          + 0.22 * Math.cos(phase / 1.6 - 2 * Math.PI * ms / 37000));
+        assert.equal(sb.homeStaffHeight(motif, 220, sb.homeStaffWave(standard, ms)), original);
+      }
+      const beat = 60000 / 72;
+      assert.equal(sb.homeStaffWave(studio, beat / 4).amplitude, 1.025);
+      assert.equal(sb.homeStaffWave(studio, 3 * beat / 4).amplitude, 0.975);
+      assert.equal(sb.homeStaffWave(studio, 5 * beat / 4).amplitude, 1.025);
+      assert.equal(sb.homeStaffWave(studio, 0).span, 0.8);
+      assert.equal(sb.homeStaffWave(concert, 0).span, 1.4);
+      assert.ok(sb.homeStaffWave(concert, 3250).primary > 2 * Math.PI * 3250 / 28000);
+      assert.ok(sb.homeStaffWave(concert, 9750).primary < 2 * Math.PI * 9750 / 28000);
+      const echo = sb.homeStaffTap(studio, 360, 0.61);
+      assert.ok(echo(180) > 0.20 && echo(180) < 0.25);
+      assert.ok(echo(180) > echo(220) && echo(180) < echo(280));
+      assert.ok(sb.homeStaffTap(concert, 360, 0.5)(240) > sb.homeStaffTap(standard, 360, 0.5)(240));
+    });
+
+  t.test("Startseite: Jazz gleitet im Swing, der Klangkosmos hebt und senkt sich über 80 Sekunden",
+    { tier: "fast" }, () => {
+      const jazz = sb.homeStaffMotion("mitternacht");
+      const cosmos = sb.homeStaffMotion("klangkosmos");
+      assert.equal(jazz.span, 1.15);
+      assert.equal(cosmos.span, 1.6);
+      assert.ok(sb.homeStaffSwing(875) > 875 && sb.homeStaffSwing(2625) < 2625);
+      assert.equal(sb.homeStaffSwing(7000), 7000);
+      for (let ms = 50; ms <= 7000; ms += 50) {
+        const step = sb.homeStaffSwing(ms) - sb.homeStaffSwing(ms - 50);
+        assert.ok(step > 47 && step < 53, "Swing bleibt innerhalb von 6 %");
+        assert.equal(sb.homeStaffWave(jazz, ms).amplitude, 1);
+      }
+      const center = t => sb.homeStaffTap(jazz, 360, t)(180);
+      assert.ok(center(0.34) > 0.85 && center(0.61) < 0.05);
+      assert.ok(center(0.79) > 0.4 && center(0.79) < 0.5);
+      assert.ok(sb.homeStaffWave(cosmos, 20000).amplitude > 1.07);
+      assert.ok(sb.homeStaffWave(cosmos, 60000).amplitude < 0.81);
+      assert.equal(sb.homeStaffWave(cosmos, 80000).amplitude, sb.homeStaffWave(cosmos, 0).amplitude);
+      assert.ok(sb.homeStaffTap(cosmos, 360, 0.5)(260) > 0.4);
+    });
+
+  t.test("Startseite: Reflex, Tipp und Fortschrittsnote folgen dem Design und stoppen bei reduzierter Bewegung",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom } = setupDom(ctx);
+      state.currentView = "home";
+      sb.performance = { now: () => ctx.clock.now() };
+      const motion = { matches: false };
+      sb.window.matchMedia = () => motion;
+      sb.storePracticeStatsChoice(true);
+      getLex("homeStaffVisibilityObserver = {}");
+      getLex("homeStaffInView = true");
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const halos = dom.el("heroStaffHalos").children;
+      for (let i = 0; i < 3; i++) halos.push(createStubElement());
+      const cool = dom.el("heroStaffCoolHalos").children;
+      for (let i = 0; i < 3; i++) cool.push(createStubElement());
+      for (const [theme, tap, duration, band, ink] of [
+        ["konzertsaal", 3000, 8000, "Band", "Ink"], ["analogstudio", 2000, 5000, "Trail", "Ink"],
+        ["mitternacht", 2700, 7000, "Band", "Honey"], ["klangkosmos", 4000, 10000, "Band", "Aurora"],
+        ["waldlichtung", 2200, 6000, "Band", "Ink"]
+      ]) {
+        sb.document.documentElement.dataset.theme = theme;
+        motion.matches = false;
+        const stats = state.profile.achievements.stats;
+        stats.practiceDaySeconds[sb.getLocalDateKey()] = 0;
+        getLex("homeStaffReflectionMs = -100");
+        sb.refreshHomeStaff();
+        assert.equal(dom.el("heroStaffWindow").getAttribute("fill"), "url(#heroStaff" + band + ")");
+        assert.equal(dom.el("heroStaffReflectionLines").getAttribute("stroke"), "url(#heroStaff" + ink + ")");
+        timers.advance(duration);
+        assert.equal(dom.el("heroStaffReflection").getAttribute("display"), null);
+        timers.advance(150);
+        assert.equal(dom.el("heroStaffReflection").getAttribute("display"), "none");
+        sb.renderHomeStaff(true);
+        timers.advance(tap - 50);
+        assert.ok(getLex("homeStaffFrame"));
+        timers.advance(100);
+        assert.equal(getLex("homeStaffFrame"), 0);
+        sb.addPracticeDaySeconds(stats, 60);
+        timers.advance(2000);
+        const opacity = Number(notes[1].getAttribute("opacity"));
+        assert.ok(theme === "konzertsaal" ? opacity < 0.4 : opacity === 0.5);
+        const glow = Number(halos[0].getAttribute("opacity"));
+        if (theme === "klangkosmos") {
+          assert.ok(glow < 0.2 && Number(cool[0].getAttribute("opacity")) > 0.8);
+          timers.advance(800);
+          assert.equal(Number(cool[0].getAttribute("opacity")), 0);
+          assert.ok(Number(halos[0].getAttribute("opacity")) > 0.8);
+        } else {
+          assert.equal(Number(cool[0].getAttribute("opacity")), 0);
+          assert.ok(["analogstudio", "mitternacht"].includes(theme) ? glow > 0 && glow < 0.8 : glow === 1);
+        }
+        motion.matches = true;
+        sb.refreshHomeStaff();
+        assert.equal(getLex("homeStaffFrame"), 0);
+        assert.equal(getLex("homeStaffTimer"), 0);
+        assert.equal(notes[1].getAttribute("opacity"), "1");
+        assert.equal(dom.el("heroStaffLight").getAttribute("opacity"), "0");
+      }
+    });
+
+  t.test("Klangkosmos: Mehrere neue Noten wechseln nacheinander von Eisblau zu Sternengold",
+    { tier: "fast" }, ctx => {
+      const { dom } = setupDom(ctx);
+      const gold = dom.el("heroStaffHalos").children;
+      const ice = dom.el("heroStaffCoolHalos").children;
+      for (let i = 0; i < 3; i++) {
+        gold.push(createStubElement());
+        ice.push(createStubElement());
+      }
+      const arrival = { first: 1, last: 3, elapsed: 2450 };
+      const light = sb.createHomeStaffLight(arrival, 100, sb.homeStaffMotion("klangkosmos"));
+      for (let i = 1; i <= 3; i++) light.noteGrowth(i, 180 + i * 100, 106);
+      const opacity = el => Number(el.getAttribute("opacity"));
+      assert.ok(opacity(gold[0]) > opacity(ice[0]));
+      assert.ok(opacity(gold[1]) < opacity(ice[1]));
+      assert.equal(opacity(gold[2]), 0);
+      assert.ok(opacity(ice[2]) > 0);
+      assert.equal(ice[2].getAttribute("transform"), gold[2].getAttribute("transform"));
+    });
+
   t.test("Startseite: Notenlinien füllen breite Ansichten, das Handy bleibt bei 360 Einheiten",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffUnits", "homeStaffObserver"] }, ctx => {
+    { tier: "fast", lex: staffState }, ctx => {
       const { state, dom } = setupDom(ctx);
       state.currentView = "home";
       const notes = dom.el("heroStaffNotes").children;
@@ -152,8 +404,98 @@ module.exports = (t) => {
       }
     });
 
+  t.test("Startseite: ein Lichtimpuls für neue Noten, auch nach mehreren Schwellen und einer Pause",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom } = setupDom(ctx);
+      sb.performance = { now: () => ctx.clock.now() };
+      sb.window.matchMedia = () => ({ matches: false });
+      sb.storePracticeStatsChoice(true);
+      const stats = state.profile.achievements.stats;
+      const notes = dom.el("heroStaffNotes").children;
+      const halos = dom.el("heroStaffHalos").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      for (let i = 0; i < 3; i++) halos.push(createStubElement());
+      const alpha = el => Number(el.getAttribute("opacity"));
+      const light = dom.el("heroStaffLight");
+      const sweep = dom.el("heroStaffSweep");
+      getLex("homeStaffVisibilityObserver = {}");
+      getLex("homeStaffInView = false");
+      state.currentView = "exercise";
+      sb.addPracticeDaySeconds(stats, 59);
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.addPracticeDaySeconds(stats, 1);
+      timers.advance(5000);
+      state.currentView = "home";
+      sb.renderHomeStaff();
+      assert.equal(alpha(notes[1]), 0);
+      assert.equal(getLex("homeStaffFrame"), 0);
+      getLex("homeStaffInView = true");
+      sb.refreshHomeStaff();
+      const reflection = dom.el("heroStaffReflection");
+      const wait = -getLex("homeStaffReflectionMs");
+      assert.ok(wait >= 60000 && wait <= 90000);
+      timers.advance(400);
+      assert.equal(getLex("homeStaffReflectionMs"), -wait);
+      assert.equal(reflection.getAttribute("display"), "none");
+      assert.equal(alpha(sweep), 0);
+      timers.advance(650);
+      assert.ok(alpha(sweep) > 0);
+      assert.equal(alpha(notes[1]), 0);
+      timers.advance(950);
+      assert.ok(alpha(notes[1]) > 0.45 && alpha(notes[1]) < 0.55);
+      assert.match(notes[1].getAttribute("transform"), /scale\(0\./);
+      assert.ok(alpha(halos[0]) > 0.9);
+      sb.clearHomeStaffAnimation();
+      timers.advance(5000);
+      sb.refreshHomeStaff();
+      assert.ok(alpha(notes[1]) > 0.45 && alpha(notes[1]) < 0.55);
+      timers.advance(1000);
+      assert.equal(alpha(notes[1]), 1);
+      assert.ok(alpha(halos[0]) > 0 && alpha(halos[0]) < 1);
+      timers.advance(1100);
+      assert.equal(alpha(light), 0);
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.refreshHomeStaff();
+      assert.equal(alpha(light), 0);
+      assert.equal(alpha(notes[1]), 1);
+      state.currentView = "exercise";
+      sb.addPracticeDaySeconds(stats, 240);
+      sb.addPracticeDaySeconds(stats, 600);
+      state.currentView = "home";
+      sb.refreshHomeStaff();
+      timers.advance(1600);
+      assert.equal(alpha(notes[1]), 1);
+      assert.ok(alpha(notes[2]) > 0);
+      assert.equal(alpha(notes[3]), 0);
+      timers.advance(3000);
+      assert.equal(alpha(light), 0);
+      assert.ok(notes.every(note => alpha(note) === 1));
+    });
+
+  t.test("Startseite: keine Lichtimpulse nach Import, bei reduzierter Bewegung oder ohne Fortschrittshinweise",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, dom } = setupDom(ctx);
+      state.currentView = "home";
+      sb.storePracticeStatsChoice(true);
+      const stats = state.profile.achievements.stats;
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      stats.practiceDaySeconds[sb.getLocalDateKey()] = 60;
+      sb.renderHomeStaff();
+      assert.equal(notes[1].getAttribute("opacity"), "1");
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.window.matchMedia = () => ({ matches: true });
+      sb.addPracticeDaySeconds(stats, 240);
+      assert.equal(notes[2].getAttribute("opacity"), "1");
+      assert.equal(getLex("homeStaffArrival"), null);
+      sb.window.matchMedia = () => ({ matches: false });
+      state.profile.showProgressHints = false;
+      sb.addPracticeDaySeconds(stats, 600);
+      assert.equal(getLex("homeStaffArrival"), null);
+    });
+
   t.test("Notenzahl: aktive Minuten heute, keine alten Daten bei ausgeschalteter Statistik, Wechsel um Mitternacht",
-    { tier: "fast", lex: ["homeStaffMotif", "homeStaffFrame", "homeStaffHeights", "homeStaffMidnight", "homeStaffObserver"] }, ctx => {
+    { tier: "fast", lex: staffState }, ctx => {
       const { state, dom, timers } = setupDom(ctx);
       state.currentView = "home";
       state.profile.showProgressHints = true;
