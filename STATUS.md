@@ -4,12 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 01.01.2027, Claude 1 · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 01.01.2027, Claude 2 · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Claude 2 | Startseite beim ersten Besuch schneller: 45 Übungs-Skripte laden erst danach, frühe Tipps werden nachgeholt, der Lauschebär erscheint früher, nichts verrutscht mehr. In den Apps mit dem nächsten Release. | [313](https://github.com/jbkstr/lauscher/pull/313) |
 | 01.01.2027 | Claude 1 | Alle 34 Wissensartikel haben eigene Seiten auf Deutsch und Englisch (`lauscher.app/wissen`, `/knowledge`), erzeugt aus den Texten der App. Hörbeispiele und die passende Übung öffnen sich von dort in Lauscher. Die Apps öffnen solche Links ab dem nächsten Release. | [312](https://github.com/jbkstr/lauscher/pull/312) |
 | 01.01.2027 | Claude 1 | Jede Sprache hat eine eigene Adresse (`lauscher.app/en`, `/fr` …) mit Titel, Beschreibung und Link-Vorschau in dieser Sprache. Geteilte Links nutzen sie, die Sitemap entsteht bei jeder Veröffentlichung neu. Android-Apps bis 0.74.0 öffnen diese Links zuerst im Browser, ab dem nächsten Release in der App. | [311](https://github.com/jbkstr/lauscher/pull/311) |
 | 01.01.2027 | Claude 1 | Besser zu finden und zu teilen: Titel mit „Gehörbildung“, Beschreibung für Suchmaschinen, Sitemap und Vorschaubild für geteilte Links. | [310](https://github.com/jbkstr/lauscher/pull/310) |
@@ -23,6 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Gerät (in der Web-App auf lauscher.app, am Handy vom Home-Bildschirm)
 
+- [ ] iPhone und Android: direkt nach dem Öffnen auf „Loslegen“ tippen, auch beim ersten Besuch mit schwachem Netz. Die Übung öffnet sich, und der erste Ton kommt
 - [ ] iPhone und Android: nach einem Merge öffnen, in den Hintergrund legen und zurückkehren sowie ganz schließen und neu öffnen. Die neue Fassung kommt ohne Neuladen vor den Augen, auch im Flugmodus startet die App. Auf dem iPhone auch in Safari ohne alte Daten: eine Minute offen lassen, Flugmodus an, neu öffnen, Klänge und Wissen sind da
 - [ ] `/entdecken` auf iPhone und Android mit VoiceOver und TalkBack testen, Klang und synchrone Anzeige prüfen.
 - [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen. Unter Windows in Firefox der Anleitung folgen und prüfen, ob der Fortschritt im eigenen Fenster da ist
@@ -47,7 +49,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offene Punkte
 
-Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A19 und B1 bis B12.
+Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A19 und B1 bis B12. Bewusst nicht geändert: A12, die Kürzel der Intervalle.
 
 **Größere Änderungen**
 
@@ -60,8 +62,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 
 - [ ] Notenansagen und Wechsel zur nächsten Aufgabe mit VoiceOver und TalkBack am Gerät prüfen, vollständige Durchsicht aller Ansichten noch offen. Schriftgröße in den nativen Apps zurückgestellt.
-
-**Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
 ## Fahrplan und Ideen
 

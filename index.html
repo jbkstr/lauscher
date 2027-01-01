@@ -47,6 +47,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v3.png">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v3.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v3.png">
+  <!-- Vor den Schriften: Der Lauschebär ist das größte Bild der ersten Ansicht, sonst wartet er auf 400 KB Schrift -->
+  <link rel="preload" href="samples/mascot-splash-bundle.js" as="script">
+  <link rel="preload" href="js/mascot-fx.js" as="script">
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -5702,7 +5705,7 @@
   <script src="js/phrasing.js"></script>
   <script src="js/audio-voices.js"></script>
   <script src="audio.js"></script>
-  <script src="js/audio-demos.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/audio-demos.js"></script>
   <script src="js/audio-studio.js"></script>
   <script src="i18n.js"></script>
   <script src="i18n/dist/lang-de.js"></script>
@@ -5816,8 +5819,8 @@
   <script src="js/notation-intervals.js"></script>
   <script src="js/entry-editor.js"></script>
   <script src="js/notation-entry.js"></script>
-  <script src="js/notation-chord-entry.js"></script>
-  <script src="js/notation-scale-entry.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-chord-entry.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-scale-entry.js"></script>
   <script src="js/first-steps.js"></script>
   <script src="js/exercises.js"></script>
   <script src="js/melody-staff.js"></script>
@@ -5830,34 +5833,34 @@
   <script src="js/rhythm-tap.js"></script>
   <script src="js/listen-only.js"></script>
   <script src="js/musical-moments.js"></script>
-  <script src="js/musical-moments-harmony.js"></script>
-  <script src="js/musical-moments-melody.js"></script>
-  <script src="js/musical-moments-rhythm.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-harmony.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-melody.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-rhythm.js"></script>
   <script src="js/stage-moments.js"></script>
-  <script src="js/musical-moments-mastery.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-mastery.js"></script>
   <script type="text/plain" data-lazy-module="inner-hearing" data-lazy-src="js/inner-hearing.js"></script>
   <script type="text/plain" data-lazy-module="interval-lesson" data-lazy-src="js/interval-lesson.js"></script>
   <script type="text/plain" data-lazy-module="tutorial-recipes" data-lazy-src="js/tutorial-recipes.js"></script>
-  <script src="js/notation-melody-entry.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-melody-entry.js"></script>
   <script src="js/notation-rhythm-entry.js"></script>
-  <script src="js/notation-melody-dictation.js"></script>
-  <script src="js/voice-dictation.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-melody-dictation.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/voice-dictation.js"></script>
   <script src="js/jazz-harmony.js"></script>
   <script src="js/jazz-voicings.js"></script>
-  <script src="js/jazz-progressions.js"></script>
-  <script src="js/melody-chords.js"></script>
-  <script src="js/voice-listening.js"></script>
-  <script src="js/jazz-phrases.js"></script>
-  <script src="js/notation-two-voice.js"></script>
-  <script src="js/cadence-dictation.js"></script>
-  <script src="js/tab-read.js"></script>
-  <script src="js/tab-phrases.js"></script>
-  <script src="js/tab-ear.js"></script>
-  <script src="js/tab-symbols.js"></script>
-  <script src="js/tab-chords.js"></script>
-  <script src="js/tab-input.js"></script>
-  <script src="js/tab-place.js"></script>
-  <script src="js/tab-dictation.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/jazz-progressions.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/melody-chords.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/voice-listening.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/jazz-phrases.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-two-voice.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/cadence-dictation.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-read.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-phrases.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-ear.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-symbols.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-chords.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-input.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-place.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-dictation.js"></script>
   <script src="js/tutorial.js"></script>
   <script src="js/profile-dropdowns.js"></script>
   <script src="js/profile.js"></script>
@@ -5869,34 +5872,34 @@
   <script type="text/plain" data-lazy-module="tuner" data-lazy-src="js/tuner.js"></script>
   <script src="js/pitch-capture.js"></script>
   <script src="js/sing-match.js"></script>
-  <script src="js/sing-melody.js"></script>
-  <script src="js/aural.js"></script>
-  <script src="js/sing-voice.js"></script>
-  <script src="js/sing-sight.js"></script>
-  <script src="js/soundstage.js"></script>
-  <script src="js/studio-shared.js"></script>
-  <script src="js/studio-eq.js"></script>
-  <script src="js/studio-balance.js"></script>
-  <script src="js/studio-reverb.js"></script>
-  <script src="js/studio-comp.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/sing-melody.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/aural.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/sing-voice.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/sing-sight.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/soundstage.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-shared.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-eq.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-balance.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-reverb.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-comp.js"></script>
   <script src="js/midi.js"></script>
-  <script src="js/midi-play.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/midi-play.js"></script>
   <script src="js/haptics.js"></script>
   <script type="text/plain" data-lazy-module="freeplay" data-lazy-src="js/freeplay.js"></script>
-  <script src="js/tablature.js"></script>
-  <script src="js/fretboard.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tablature.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/fretboard.js"></script>
   <script type="text/plain" data-lazy-module="nashville" data-lazy-src="js/nashville.js"></script>
   <script type="text/plain" data-lazy-module="capo" data-lazy-src="js/capo.js"></script>
   <script type="text/plain" data-lazy-module="drone" data-lazy-src="js/drone.js"></script>
   <script src="js/intonation.js"></script>
   <script type="text/plain" data-lazy-module="transpose" data-lazy-src="js/transpose.js"></script>
   <script type="text/plain" data-lazy-module="piano-guide" data-lazy-src="js/piano-guide.js"></script>
-  <script src="js/piano-comping.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/piano-comping.js"></script>
   <script src="js/welcome-first-sound.js"></script>
   <!-- Hörbeispiele für „Hörst du den Unterschied?“, laden erst in der Einführung (goToWelcomeStep) -->
   <script type="text/plain" data-lazy-module="welcome-blocks" data-lazy-src="js/welcome-blocks.js"></script>
   <script src="js/onboarding.js"></script>
-  <script src="js/exam-setup.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/exam-setup.js"></script>
   <script src="js/exam.js"></script>
   <script type="text/plain" data-lazy-module="exam-review" data-lazy-src="js/exam-review.js"></script>
   <script src="js/hearing-comparison.js"></script>
@@ -5906,11 +5909,11 @@
   <script src="js/answer-selection.js"></script>
   <script src="js/musical-encore.js"></script>
   <script src="js/ending-quiz.js"></script>
-  <script src="js/closing-music-score.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/closing-music-score.js"></script>
   <script src="js/closing-music-performance.js"></script>
-  <script src="js/closing-music.js"></script>
-  <script src="js/listening-pause-score.js"></script>
-  <script src="js/listening-pause-performance.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/closing-music.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/listening-pause-score.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/listening-pause-performance.js"></script>
   <script src="js/screen-wake.js"></script>
   <script src="js/listening-pause.js"></script>
   <script src="js/welcome-music.js"></script>
@@ -5918,7 +5921,7 @@
   <script src="js/practice-mix.js"></script>
   <script src="js/learning-paths.js"></script>
   <script src="js/path-check.js"></script>
-  <script src="js/path-marks.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/path-marks.js"></script>
   <script src="js/reminders.js"></script>
   <script src="js/home-return.js"></script>
   <script src="js/android-widgets.js"></script>
@@ -5932,7 +5935,7 @@
   <script src="js/settings-share.js"></script>
   <script src="js/shared-links.js"></script>
   <script src="js/knowledge-bridge.js"></script>
-  <script src="js/why-sound.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/why-sound.js"></script>
 
 </body>
 </html>
