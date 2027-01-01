@@ -1941,10 +1941,6 @@ main.lazy-view-pending > :not(.lazy-view-status) {
   letter-spacing: 0.04em;
 }
 
-.k-card-tag.is-interval-tag {
-  text-transform: none;
-}
-
 .tag-sage { background-color: var(--sage); color: var(--raccoon-dark); }
 .tag-peach { background-color: var(--peach); color: var(--raccoon-dark); }
 .tag-lilac { background-color: var(--lilac); color: var(--raccoon-dark); }

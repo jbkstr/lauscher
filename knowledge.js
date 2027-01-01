@@ -730,13 +730,6 @@ function renderInstrumentModuleHTML(refKey) {
   return introCard + itemCards + extraCard + (refKey === "plucked" ? renderTablatureLinkCard() : "") + linksCard;
 }
 
-/**
- * Nachschlagewerk: Die 7 Kirchentonarten (Modi) sortiert nach Helligkeit + Moll-Varianten
- */
-function renderModesReferenceHTML(familyFilter = "all") {
-  return resolveLocalizedKnowledgeRender("modes", familyFilter);
-}
-
 function getLocalizedKeysReferenceCopy() {
   return pickLocalizedKnowledgeData("keysReferenceCopy");
 }
@@ -810,10 +803,6 @@ function getLocalizedIntervalEncyclopedia() {
   if (!Array.isArray(list)) return [];
   if (typeof formatIntervalSymbol !== "function") return list;
   return list.map(item => ({ ...item, symbol: formatIntervalSymbol(item.symbol || item.key) }));
-}
-
-function getLocalizedIntervalNamingGuideHTML() {
-  return resolveLocalizedKnowledgeRender("intervalNamingGuide");
 }
 
 function getLocalizedCadenceEncyclopedia() {

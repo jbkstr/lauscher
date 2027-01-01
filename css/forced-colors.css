@@ -142,7 +142,7 @@
     .kf-svg text {
       fill: var(--hc-ink) !important;
     }
-    :is(.kf-line, .kf-ghost, .kf-voice, .kf-lane, .kf-bar, .kf-dissonance, .kf-shared, .kf-block) {
+    :is(.kf-line, .kf-ghost, .kf-voice, .kf-wave, .kf-route, .kf-lane, .kf-bar, .kf-dissonance, .kf-shared, .kf-block) {
       stroke: var(--hc-ink) !important;
     }
     :is(.kf-band, .kf-shared, .kf-block) {
@@ -161,6 +161,16 @@
     }
     .k-figure-form > .is-contrast {
       border-width: 3px !important;
+    }
+    .kf-stair {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-meet {
+      fill: var(--hc-ink) !important;
+    }
+    .k-figure-table.is-scheme .is-active td {
+      border: 2px solid var(--hc-ink) !important;
     }
     .kf-line-gap {
       fill: var(--hc-paper) !important;

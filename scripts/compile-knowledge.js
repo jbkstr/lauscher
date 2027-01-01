@@ -8,6 +8,7 @@ const { langs, files, cardCount } = JSON.parse(fs.readFileSync(0, "utf8"));
 const sources = files.map(file => new vm.Script(fs.readFileSync(file, "utf8"), { filename: file }));
 const dataKeys = {
   INTERVAL_ENCYCLOPEDIA: "intervalEncyclopedia",
+  INTERVALS_REFERENCE_COPY: "intervalsReferenceCopy",
   CADENCE_ENCYCLOPEDIA: "cadenceEncyclopedia",
   CADENCES_REFERENCE_COPY: "cadencesReferenceCopy",
   CHORDS_ENCYCLOPEDIA: "chordsEncyclopedia",
@@ -19,6 +20,7 @@ const dataKeys = {
   COUNTERPOINT_REFERENCE_COPY: "counterpointReferenceCopy",
   INTONATION_REFERENCE_COPY: "intonationReferenceCopy",
   TABLATURE_REFERENCE_COPY: "tablatureReferenceCopy",
+  SOLFEGE_REFERENCE_COPY: "solfegeReferenceCopy",
   SOLFEGE_STEPS: "solfegeSteps",
   SOLFEGE_STEPS_MINOR: "solfegeStepsMinor",
   KNOWLEDGE_ARTICLES: "knowledgeArticles",
@@ -28,6 +30,7 @@ const dataKeys = {
   RHYTHM_INSTRUMENTS_DATA: "rhythmInstruments",
   INSTRUMENT_MODULES_DATA: "instrumentModules",
   MODES_ENCYCLOPEDIA: "modesEncyclopedia",
+  MODES_REFERENCE_COPY: "modesReferenceCopy",
   KEYS_CIRCLE_DATA: "keysCircleData"
 };
 
