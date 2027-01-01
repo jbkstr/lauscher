@@ -17,12 +17,14 @@
 
 ## Gerade in Arbeit
 
+- **Schneller Start, zweiter Teil** (Claude 2, Zweig `claude/project-thread-1px5uh`): 45 Übungs-Skripte laden erst nach der Startseite, der Lauschebär erscheint früher, beim Start verrutscht nichts mehr. Fertig und in Chromium geprüft, es fehlt nur das Ja von Jens zum Pull Request.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
 
 ## Offen am Gerät (in der Web-App auf lauscher.app, am Handy vom Home-Bildschirm)
 
+- [ ] iPhone und Android: direkt nach dem Öffnen auf „Loslegen“ tippen, auch beim ersten Besuch mit schwachem Netz. Die Übung öffnet sich, und der erste Ton kommt
 - [ ] iPhone und Android: nach einem Merge öffnen, in den Hintergrund legen und zurückkehren sowie ganz schließen und neu öffnen. Die neue Fassung kommt ohne Neuladen vor den Augen, auch im Flugmodus startet die App. Auf dem iPhone auch in Safari ohne alte Daten: eine Minute offen lassen, Flugmodus an, neu öffnen, Klänge und Wissen sind da
 - [ ] `/entdecken` auf iPhone und Android mit VoiceOver und TalkBack testen, Klang und synchrone Anzeige prüfen.
 - [ ] Anleitung „Zum Home-Bildschirm“ noch auf dem iPad, in Chrome und auf einem iPhone mit iOS 26 durchspielen (iOS 27 im Simulator und Firefox auf Mac und Android sind geprüft). APK über `lauscher.app/android` laden und installieren, auch auf einem Samsung. Galerie und Großansicht mit VoiceOver und TalkBack prüfen. Unter Windows in Firefox der Anleitung folgen und prüfen, ob der Fortschritt im eigenen Fenster da ist
@@ -47,7 +49,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offene Punkte
 
-Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A19 und B1 bis B12.
+Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A19 und B1 bis B12. Bewusst nicht geändert: A12, die Kürzel der Intervalle.
 
 **Größere Änderungen**
 
@@ -60,8 +62,6 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 **Barrierefreiheit** (aus [ACCESSIBILITY.md](ACCESSIBILITY.md), dort nach dem Beheben streichen)
 
 - [ ] Notenansagen und Wechsel zur nächsten Aufgabe mit VoiceOver und TalkBack am Gerät prüfen, vollständige Durchsicht aller Ansichten noch offen. Schriftgröße in den nativen Apps zurückgestellt.
-
-**Bewusst nicht geändert:** A12, die Kürzel der Intervalle.
 
 ## Fahrplan und Ideen
 

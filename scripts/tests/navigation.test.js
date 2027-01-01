@@ -1801,4 +1801,111 @@ module.exports = (t) => {
       sb.document.removeEventListener = origRemove;
     }
   });
+
+  // Übungs-Skripte, die erst nach dem Start laden (js/lazy-modules.js)
+  const GROUP_RE = /<script\b[^>]*\sdata-lazy-group="exercises"[^>]*\sdata-lazy-src="([^"]+)"/g;
+  const readRoot = (rel) => t.fs.readFileSync(t.path.join(t.ROOT, rel), "utf8");
+  const settle = async () => { for (let i = 0; i < 30; i += 1) await Promise.resolve(); };
+
+  /** App ohne Übungs-Skripte. Das Nachladen läuft über nachgebildete Platzhalter, respond(art, adresse) entscheidet über Erfolg. */
+  function coldApp(respond = () => true) {
+    const app = t.loadAppSandbox({ lazyModules: [], exerciseScripts: false });
+    const log = [];
+    const timers = [];
+    let holders = ["js/a.js", "js/b.js"].map((src) => {
+      const el = { getAttribute: () => src, remove: () => { holders = holders.filter((other) => other !== el); } };
+      return el;
+    });
+    app.document.querySelectorAll = (sel) => (sel.includes("data-lazy-group") ? holders : []);
+    app.document.querySelector = (sel) => (sel.includes("data-lazy-group") ? holders[0] || null : null);
+    app.document.createElement = (tag) => ({ tag, relList: { supports: () => true }, remove() {} });
+    app.document.head.appendChild = (el) => {
+      const url = el.src || el.href;
+      log.push(`${el.tag} ${url}`);
+      if (el.tag === "script") assert.equal(el.async, false, "ohne async = false ist die Reihenfolge offen");
+      Promise.resolve().then(() => (respond(el.tag, url) ? el.onload() : el.onerror()));
+    };
+    app.setTimeout = (fn, ms) => { timers.push({ fn, ms }); return timers.length; };
+    app.clearTimeout = (id) => { if (timers[id - 1]) timers[id - 1].fn = () => {}; };
+    const runTimers = async (max = Infinity) => {
+      for (let i = 0; i < 20; i += 1) {
+        await settle();
+        timers.splice(0).forEach((timer) => { if (timer.ms <= max) timer.fn(); else timers.push(timer); });
+      }
+    };
+    return { app, log, runTimers, run: (code) => t.vm.runInContext(code, app) };
+  }
+
+  t.test("Übungs-Skripte: App lädt ohne sie, und offline gehören sie zur App-Hülle", { tier: "fast" }, () => {
+    const group = [...readRoot("index.html").matchAll(GROUP_RE)].map((m) => m[1]);
+    assert.ok(group.length > 30, "Gruppe in index.html nicht gefunden");
+    const sw = readRoot("sw.js");
+    const precache = sw.slice(sw.indexOf("const PRECACHE_URLS"), sw.indexOf("];", sw.indexOf("const PRECACHE_URLS")));
+    group.forEach((src) => assert.ok(precache.includes(`"./${src}"`), `${src} fehlt im Precache, die Übung ginge offline nicht`));
+    // Braucht eine sofort geladene Datei schon beim Laden etwas aus der Gruppe, bricht das hier ab
+    const { app, run } = coldApp();
+    assert.equal(app.areExerciseScriptsReady(), false);
+    assert.equal(typeof run("getExerciseModeHandler(state.settings.mode, 'generate')"), "function", "Standard-Übung muss sofort da sein");
+  });
+
+  t.test("Übungs-Skripte: Start wartet nur bei Link, App, laufender Prüfung oder später Übungsart", { tier: "fast" }, () => {
+    const { app, run } = coldApp();
+    assert.equal(app.needsExerciseScriptsAtStart(), false);
+    app.window.location.hash = "#hw=m=cadence&l=1";
+    assert.equal(app.needsExerciseScriptsAtStart(), true);
+    app.window.location.hash = "";
+    app.window.Capacitor = {};
+    assert.equal(app.needsExerciseScriptsAtStart(), true);
+    delete app.window.Capacitor;
+    app.sessionStorage.setItem(run("EXAM_SESSION_STORAGE_KEY"), "{}");
+    assert.equal(app.needsExerciseScriptsAtStart(), true);
+    app.sessionStorage.removeItem(run("EXAM_SESSION_STORAGE_KEY"));
+    const late = run("Object.keys(EXERCISE_MODE_REGISTRY).find((mode) => typeof getExerciseModeHandler(mode, 'generate') !== 'function')");
+    assert.ok(late);
+    run(`state.settings.mode = ${JSON.stringify(late)}`);
+    assert.equal(app.needsExerciseScriptsAtStart(), true);
+  });
+
+  t.test("Übungs-Skripte: erst alle holen, dann in Reihenfolge ausführen; neuer Versuch unter neuer Adresse", { tier: "fast" }, async () => {
+    let fails = 1;
+    const { app, log, runTimers } = coldApp((tag, url) => !(tag === "link" && url.startsWith("js/a.js") && fails-- > 0));
+    let called = 0;
+    app.whenExerciseScriptsReady(() => { called += 1; });
+    const load = app.loadExerciseScripts();
+    assert.equal(app.loadExerciseScripts(), load, "zweiter Aufruf lädt nicht doppelt");
+    await runTimers();
+    assert.equal(await load, true);
+    assert.deepEqual(log, ["link js/a.js", "link js/b.js", "link js/a.js?retry=1", "script js/a.js?retry=1", "script js/b.js"]);
+    assert.equal(called, 1);
+    assert.equal(app.areExerciseScriptsReady(), true);
+  });
+
+  t.test("Übungs-Skripte: früher Tipp gibt den Ton frei, wartet und wird nachgeholt, auch auf einem Symbol", { tier: "fast" }, async () => {
+    let online = false;
+    const { app, runTimers } = coldApp(() => online);
+    let unlocked = 0;
+    const toasts = [];
+    app.unlockWebAudioSync = () => { unlocked += 1; };
+    app.showAppToast = (text, variant) => toasts.push(variant || "info");
+    const clicks = [];
+    const button = (name) => ({ isConnected: true, closest: () => null, click: () => clicks.push(name) });
+    const tap = (target) => {
+      const ev = { target, stopped: false, preventDefault() {}, stopImmediatePropagation() { ev.stopped = true; } };
+      app.holdClickForExerciseScripts(ev);
+      return ev.stopped;
+    };
+    assert.equal(tap({ closest: () => ({}) }), false, "Sprachwahl und Links gehen sofort durch");
+    assert.equal(tap(button("erster")), true);
+    await runTimers();
+    assert.deepEqual(toasts, ["info", "error"], "ohne Netz kommt eine Meldung statt Stille");
+    assert.deepEqual(clicks, []);
+    online = true;
+    tap(button("zweiter"));
+    const owner = button("Knopf um das Symbol");
+    tap({ isConnected: true, closest: (sel) => (sel === "svg" ? { parentElement: owner } : null) });
+    await runTimers();
+    assert.deepEqual(clicks, ["Knopf um das Symbol"], "der letzte Tipp zählt");
+    assert.equal(unlocked, 3);
+    assert.equal(tap(button("danach")), false);
+  });
 };

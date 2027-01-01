@@ -25,6 +25,8 @@ STYLESHEET_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"
 SCRIPT_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 # Kleine Maskottchen-Posen: laden erst nach dem Start, gehören offline aber zur App-Hülle
 PRECACHED_LAZY_SCRIPTS = {"samples/mascot-bundle.js"}
+# Übungs-Skripte (js/lazy-modules.js): ebenso, sie laden bei jedem Start gleich nach der Startseite
+LAZY_GROUP_SCRIPT_RE = re.compile(r'<script\b[^>]*\sdata-lazy-group="[^"]+"[^>]*\sdata-lazy-src="([^"]+)"[^>]*></script>')
 LAZY_SCRIPT_RE = re.compile(r'<script\b[^>]*\sdata-lazy-src="([^"]+)"[^>]*></script>')
 PRELOAD_FONT_RE = re.compile(r'<link\b[^>]*\brel="preload"[^>]*\bhref="([^"]+\.(?:woff2|ttf))(?:\?[^"]*)?"[^>]*>')
 VERSION_NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
@@ -134,7 +136,7 @@ def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
     lazy_scripts = {
         m for m in LAZY_SCRIPT_RE.findall(html)
         if not re.match(r"^(https?:|//|data:)", m, re.I)
-    } - PRECACHED_LAZY_SCRIPTS
+    } - PRECACHED_LAZY_SCRIPTS - set(LAZY_GROUP_SCRIPT_RE.findall(html))
     preloaded_fonts = {
         m for m in PRELOAD_FONT_RE.findall(html)
         if not re.match(r"^(https?:|//|data:)", m, re.I)

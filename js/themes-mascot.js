@@ -475,6 +475,9 @@ function renderSplashMascotInto(host) {
     host.innerHTML = `<img class="splash-mascot-img" src="${uri}" alt="" draggable="false">`;
     return true;
   }
+  // Steht die Pose schon da (Inline-Skript in index.html), bleibt sie: Ein neues Bild würde die Einblendung wiederholen
+  const shown = host.querySelector?.("img.splash-mascot-img");
+  if (shown && shown.getAttribute("src") === pose.src) return true;
   host.classList.remove("is-lowres");
   host.innerHTML = `<img class="splash-mascot-img" src="${pose.src}" alt="" draggable="false">`;
   renderSplashMascotFx(host, pose.wave);

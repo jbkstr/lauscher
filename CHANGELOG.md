@@ -8,6 +8,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The 34 knowledge articles now also have their own pages in German and English, at `lauscher.app/wissen` and `lauscher.app/knowledge`, so search engines can find them and you can share a single article. Tap a listening example to open the same spot in Lauscher, or go straight to the matching exercise. In the app, the articles stay where they are and still work offline.
 
 **Improved**
+- Lauscher opens faster in the browser. Lauschebär appears sooner on slow connections, and setup and the home screen are ready earlier on a first visit. Files only needed for exercises load right afterwards. If you tap before they arrive, Lauscher remembers the tap and carries on.
 - Lauscher is easier to find and to share. The page title now says what the app is for, search engines get a description and a sitemap, and links sent in a messenger show a preview picture with Lauschebär.
 - Each language now has its own address, such as `lauscher.app/en` or `lauscher.app/fr`. On a first visit, the app starts in that language, and links you share show a preview in yours. Your own language setting always comes first.
 
