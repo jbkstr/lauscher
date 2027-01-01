@@ -585,6 +585,10 @@ function renderDeviceSync() {
     show: _deviceSyncPanel.fromUrl && !sync,
     hash: `#sync=${document.getElementById("deviceSyncCodeInput")?.value || ""}`
   });
+  // Der QR-Code enthält den Link. Auf iPhone & iPad öffnet die Kamera ihn nie in der App oder vom Home-Bildschirm
+  const opensInSafari = isIOSLikeDevice() && (isRunningInNativeApp() || isStandaloneWebApp());
+  document.getElementById("deviceSyncScanHint")?.classList.toggle("hidden", _deviceSyncPanel.fromUrl || opensInSafari);
+  document.getElementById("deviceSyncScanIosHint")?.classList.toggle("hidden", _deviceSyncPanel.fromUrl || !opensInSafari);
   // Im Willkommens-Assistenten gibt es hier noch keinen Stand: nur verbinden, nicht starten
   const inWelcome = isWelcomeOnboardingOpen();
   document.getElementById("deviceSyncWelcomeHint")?.classList.toggle("hidden", !inWelcome || _deviceSyncPanel.fromUrl);

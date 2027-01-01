@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.73.0-beta-b92-73ce1d302b76";
+const CACHE_NAME = "lauscher-0.73.0-beta-b92-e194c620e215";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -199,7 +199,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=37de184de32f",
+  "./index.html": "./index.html?h=d73fa260b9db",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=9e76c9c0f133",
   "./privacy.html": "./privacy.html?h=13232da4c36a",
@@ -231,8 +231,8 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=2ea05a974356",
   "./i18n.js": "./i18n.js?h=176349948d0a",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=82f9e9774c8a",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=7a7d4f9f109e",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=63f7b83367a0",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=1c525e80ae91",
   "./knowledge.js": "./knowledge.js?h=6cb9dd7351ad",
   "./version.js": "./version.js?h=840cc7927460",
   "./js/music-utils.js": "./js/music-utils.js?h=13cf291401c0",
@@ -367,7 +367,7 @@ const PRECACHE_KEYS = {
   "./js/app-install.js": "./js/app-install.js?h=708eb4681ee1",
   "./js/explorer.js": "./js/explorer.js?h=d3cbf5734850",
   "./js/sync-merge.js": "./js/sync-merge.js?h=194449bf0a93",
-  "./js/device-sync.js": "./js/device-sync.js?h=c4690e3c8c04",
+  "./js/device-sync.js": "./js/device-sync.js?h=6b43d45d01cb",
   "./js/settings-share.js": "./js/settings-share.js?h=5e92fb262de1",
   "./js/shared-links.js": "./js/shared-links.js?h=99493f58053a",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=cfc1d2a5e965",
