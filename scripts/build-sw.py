@@ -39,7 +39,8 @@ ANDROID_PAGE_DIR = "android-page"
 # Seite für Lehrkräfte (/lehrkraefte und /teachers): ebenso
 TEACHERS_PAGE = "teachers.html"
 TEACHERS_PAGE_DIR = "teachers-page"
-ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html")
+ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html",
+                "./robots.txt", "./sitemap.xml", "./share-preview.jpg")
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
