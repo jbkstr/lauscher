@@ -378,6 +378,8 @@
 /* Helligkeits-Raster der Modi: Namen links, gesenkte und erhöhte Stufen als Punkt */
 .k-figure-table.is-brightness th[scope="row"] { width: 7.2rem; }
 .k-figure-table.is-brightness td { color: var(--raccoon-mid); }
+/* Längste Namen: „Міксолідійський“ und „ミクソリディア“ bei 360 px */
+#viewKnowledgeDetail .k-figure-table.is-brightness .btn-tool { padding-inline: 0.2rem; font-size: 0.76rem; }
 .k-figure-dot.is-lowered { background: var(--lilac-strong); }
 .k-figure-dot.is-raised { background: var(--peach-strong); }
 
