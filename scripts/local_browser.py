@@ -3,6 +3,7 @@ import importlib.util
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.request
@@ -106,7 +107,9 @@ def browser(chrome=None, *, warnings=False, a11y=False, engine='chrome', delay=0
     if getattr(os, 'geteuid', lambda: 1)() == 0:
         flags.append('--no-sandbox')  # Als root (Cloud-Container) startet Chrome sonst nicht
     with static_server(delay=delay) as (server, url):
-        with tempfile.TemporaryDirectory(prefix='lauscher_check_', ignore_cleanup_errors=True) as profile:
+        # ignore_cleanup_errors gibt es erst ab Python 3.10 (System-Python auf macOS ist oft 3.9)
+        temp_kw = {'ignore_cleanup_errors': True} if sys.version_info >= (3, 10) else {}
+        with tempfile.TemporaryDirectory(prefix='lauscher_check_', **temp_kw) as profile:
             debug = capture.get_free_port()
             proc = subprocess.Popen([chrome, *flags, '--headless=new', '--mute-audio',
                 f'--user-data-dir={profile}', f'--remote-debugging-port={debug}',
