@@ -427,8 +427,8 @@ registerKnowledgeFigure("cp-overtones", {
     const { upper, lower, shared, upperCount } = getSharedOvertones(interval);
     const x = f => Number((44 + (f - 1) * 39).toFixed(1));
     const isShared = (row, k) => shared.some(pair => pair[row] === k);
-    const row = (count, y, pos, which, name) => `<line class="kf-lane" x1="28" y1="${y}" x2="${KFIG_WIDTH}" y2="${y}"/>` +
-      `<text class="kf-degree" x="11" y="${y + 5}">${escapeHtml(name)}</text>` +
+    const row = (count, y, pos, which, name) => `<line class="kf-lane" x1="30" y1="${y}" x2="${KFIG_WIDTH}" y2="${y}"/>` +
+      `<text class="kf-degree" x="14" y="${y + 5}">${escapeHtml(name)}</text>` +
       Array.from({ length: count }, (_, i) => {
         const cls = isShared(which, i + 1) ? "is-root" : "is-voice";
         return `<circle class="kf-mark ${cls}" cx="${x(pos(i + 1))}" cy="${y}" r="10"/><text class="kf-mark-text ${cls}" x="${x(pos(i + 1))}" y="${y + 4}">${i + 1}</text>`;

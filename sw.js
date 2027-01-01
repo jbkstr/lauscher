@@ -447,7 +447,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/knowledge-figures.js": "./js/knowledge-figures.js?h=844e19815cb1&v=2",
   "./js/knowledge-figures-chords.js": "./js/knowledge-figures-chords.js?h=8f802705a714&v=2",
   "./js/knowledge-figures-cadences.js": "./js/knowledge-figures-cadences.js?h=a9a70bcfe185&v=2",
-  "./js/knowledge-figures-lines.js": "./js/knowledge-figures-lines.js?h=55c98ba44454&v=2",
+  "./js/knowledge-figures-lines.js": "./js/knowledge-figures-lines.js?h=d44071e44bc2&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=04633ccf029c&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",
