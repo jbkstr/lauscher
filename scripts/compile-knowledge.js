@@ -15,6 +15,8 @@ const dataKeys = {
   CHORDS_REFERENCE_COPY: "chordsReferenceCopy",
   KEYS_REFERENCE_COPY: "keysReferenceCopy",
   CIRCLE_REFERENCE_COPY: "circleReferenceCopy",
+  RHYTHM_REFERENCE_COPY: "rhythmReferenceCopy",
+  NOTATION_REFERENCE_COPY: "notationReferenceCopy",
   PRODUCTION_REFERENCE_COPY: "productionReferenceCopy",
   MELODY_REFERENCE_COPY: "melodyReferenceCopy",
   COUNTERPOINT_REFERENCE_COPY: "counterpointReferenceCopy",

@@ -1,7 +1,7 @@
 ---
 paths:
   - "js/knowledge-figures*.js"
-  - "css/knowledge-figures.css"
+  - "css/knowledge-figures*.css"
   - "knowledge/copy/*.js"
   - "knowledge/references/*.js"
 ---
@@ -26,7 +26,12 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 - **Nur für Töne und Skalen** ([js/knowledge-figures-scales.js](../../js/knowledge-figures-scales.js)): `buildFigureWavePairSVG` (zwei Töne als Schwingung, Treffpunkte der Wellenberge), `buildFigureScaleStairsSVG` (Tonleiter als Treppe mit Weg), `buildFigureStepBrackets` (Ganz- und Halbtonschritte über der Klaviatur), Helligkeits-Raster der Modi.
 - **Tonarten** (`js/knowledge-figures-keys.js`): `getFigureKey(pos)` liefert Namen, Vorzeichen und Grundtöne nach dem Platz im Zirkel (−6 bis 6). `buildFigureCircleSVG` (Zirkel mit Feldern und Wegen), `buildFigureStaffSVG` (Notenzeile) und `buildFigureSharedTones` (gemeinsame Töne) sind auch anderswo nutzbar. Ein durch ein Vorzeichen veränderter Ton ist dunkel (`is-altered`).
 - **Tonnamen im Text:** `{fis}` in `knowledge/copy/keys.js` und `circle.js` füllt `fillKeyFigureText` in der eingestellten Schreibweise.
-- **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen) und `.is-recipe` (Bauplan-Raster).
+- **Rhythmus** (`js/knowledge-figures-rhythm.js`): `buildFigureBeatGridSVG` (Taktraster mit Schlägen, Dauerbalken, Gruppenklammern, Zählzeiten), `buildFigureNoteValueGlyph`, `playFigureRhythm` für Schlagmuster samt Hervorhebung.
+- **Notenzeile** (`js/knowledge-figures-notation.js`): `buildFigureNotationStaffSVG` mit Namen, farbigem Hof und wandernden Noten, `getFigureStaffNote` liefert Platz, Name und MIDI-Nummer.
+- **Vortragszeichen** (`js/knowledge-figures-marks.js`): `buildFigureToneTraceSVG` zeichnet Tonhöhe, Dauer und Lautstärke aus denselben Ereignissen, die `playNotationTermDemo` spielt. Neue Begriffe im Katalog erscheinen von selbst in der letzten Reihe ihrer Gruppe.
+- **Griffbrett** (`js/knowledge-figures-tablature.js`): `buildTabNeckSVG` (hohe Saite oben wie im Tab, Kapo, hervorgehobene Saite), `buildTabSignCurveSVG` (Tonhöhenverlauf aus `planTabHits`).
+- **Auswahlformen:** `variant` `triple`, `quad`, `pairs` (feste Spalten), `words` (Wörter verschiedener Länge), `ladder` (Lautstärkeleiter) in `css/knowledge-figures-notation.css`.
+- **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen), `.is-recipe` (Bauplan-Raster) und `.is-names` (Vergleich mit breiter erster Spalte).
 - **Ton:** `playKnowledgeChord` und `playKnowledgeChordSequence` (js/knowledge-demos.js). `onStep` meldet den hörbaren Schritt für die Hervorhebung.
 - **Farben:** Grundton Salbei, Terz Pfirsich, Quinte Flieder, Septime dunkel, Farbton umrandet, überall gleich und nie ohne Zahl oder Tonnamen. Tonnamen über `formatFigureToneName`, damit H/B und Es/E♭ der Einstellung folgen.
 - **Neues Thema:** eigene Datei `js/knowledge-figures-<thema>.js`, Platzhalter in `index.html`, Eintrag in `LAZY_MODULE_SPECS` und dort in den `deps` von `knowledge-ui`, dazu `text-smoke-scope.py`, `i18n-batch.py` und `scripts/tests/lib/suites.js`. Neue allgemeine Bausteine in `js/knowledge-figures.js`, ihre SVG-Klassen auch in `css/forced-colors.css`.

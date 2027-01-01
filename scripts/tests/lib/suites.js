@@ -383,6 +383,14 @@ const SUITES = {
     title: "Grafiken zu Tonarten und Quintenzirkel – Namen, Töne, Notenbild, gemeinsame Töne und Wege im Zirkel",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-keys.js", "js/notation.js", "js/notation-theory.js", "js/music-utils.js", "knowledge.js", "knowledge/keys.js", "knowledge/copy/keys.js", "knowledge/copy/circle.js"]
   },
+  "knowledge-figures-notation": {
+    title: "Grafiken im Wissen zu Rhythmus, Notenschrift, Vortragszeichen und Tabulatur: Bild, Ton und Text stimmen überein",
+    files: [
+      "js/knowledge-figures-rhythm.js", "js/knowledge-figures-notation.js", "js/knowledge-figures-marks.js", "js/knowledge-figures-tablature.js",
+      "js/knowledge-figures.js", "js/notation-terms.js", "js/notation.js", "js/tablature.js", "knowledge.js", "knowledge/shared/rhythm.js",
+      "knowledge/copy/rhythm.js", "knowledge/copy/notation.js", "knowledge/copy/tablature.js"
+    ]
+  },
   "piano-comping": {
     title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
     files: ["js/piano-comping.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]

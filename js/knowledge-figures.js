@@ -44,12 +44,18 @@ function collectKnowledgeFigureCaptions(pageHtml) {
   return [...pageHtml.matchAll(/data-k-figure="([^"]+)"/g)].flatMap(([, id]) => {
     const def = KNOWLEDGE_FIGURES[id];
     if (!def?.caption) return [];
-    const first = def.initial?.() || {};
-    return (def.controls?.(first) || []).flatMap(group => group.options.map(opt => {
-      const figState = { ...first, [group.key]: opt.value };
-      def.select?.(figState, group.key);
-      return def.caption(figState);
-    }));
+    // Auch Kombinationen mehrerer Auswahlreihen, z. B. Bassschlüssel und Zwischenräume
+    let states = [def.initial?.() || {}];
+    const groups = def.controls?.(states[0]) || [];
+    [...new Set(groups.map(group => group.key))].forEach(key => {
+      const values = groups.filter(group => group.key === key).flatMap(group => group.options.map(opt => opt.value));
+      states = states.flatMap(figState => values.map(value => {
+        const next = { ...figState, [key]: value };
+        def.select?.(next, key);
+        return next;
+      }));
+    });
+    return [...new Set(states.map(figState => def.caption(figState)))];
   }).join(" ");
 }
 

@@ -287,19 +287,16 @@ module.exports = (t) => {
     assert.deepStrictEqual(checkMarkup(rhythm, "Rhythmusfehler"), []);
   });
 
-  t.test("Wissensmodul: sieben Karten, kein offener Platzhalter, jeder Hörknopf hat ein Beispiel, höchstens 10 kB Text je Sprache", { tier: "fast" }, (ctx) => {
+  t.test("Wissensmodul: sieben Karten, kein offener Platzhalter, jede Karte hat etwas zu hören, höchstens 10 kB Text je Sprache", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
-    const known = getLex("TABLATURE_EXAMPLES");
     for (const lang of ["de", "en"]) {
       state.settings.language = lang;
       const html = sb.renderTablatureReferenceHTML();
       assert.strictEqual(html.match(/<article /g).length, 7, lang);
       assert.ok(!/undefined|\{h\}/.test(html), lang);
       const cards = html.split("<article ").slice(1);
-      assert.strictEqual(cards.filter(c => c.includes("data-play-tab=")).length, 6, lang);
-      for (const [, key] of html.matchAll(/data-play-tab="([^"]+)"/g)) assert.ok(key.split(".").reduce((group, part) => group[part], known)?.bpm, key);
-      const signs = [...html.matchAll(/data-play-tab="signs\.[^"]+">(.*?)<\/button>/g)].map(([, label]) => label);
-      assert.deepStrictEqual([signs.length, new Set(signs).size], [7, 7], `${lang}: Jeder Hörknopf nennt sein Zeichen`);
+      assert.ok(cards.every(c => c.includes("data-k-figure=") || c.includes("data-play-tab=")), lang);
+      for (const [, key] of html.matchAll(/data-play-tab="([^"]+)"/g)) assert.ok(getLex("TABLATURE_EXAMPLES")[key]?.bpm, key);
       assert.ok(Buffer.byteLength(JSON.stringify(sb.getLocalizedTablatureReferenceCopy())) <= 10000, lang);
     }
   });
