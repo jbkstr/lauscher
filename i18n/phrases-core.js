@@ -29304,5 +29304,26 @@ registerColocatedPhrases({
     cs: "Nepovedlo se to. Zkus to znovu.",
     ko: "잘되지 않았어요. 다시 시도해 보세요.",
     hu: "Nem sikerült. Próbáld újra."
+  },
+  "Keine Verbindung zum Server. Versuche es später noch einmal.": {
+    fr: "Pas de connexion au serveur. Réessaie plus tard.",
+    es: "Sin conexión con el servidor. Vuelve a intentarlo más tarde.",
+    it: "Nessuna connessione al server. Riprova più tardi.",
+    nl: "Geen verbinding met de server. Probeer het later nog eens.",
+    da: "Ingen forbindelse til serveren. Prøv igen senere.",
+    no: "Ingen forbindelse med serveren. Prøv igjen senere.",
+    pl: "Brak połączenia z serwerem. Spróbuj ponownie później.",
+    uk: "Немає з’єднання із сервером. Спробуй ще раз пізніше.",
+    ur: "سرور سے رابطہ نہیں ہے۔ بعد میں دوبارہ کوشش کرو۔",
+    tr: "Sunucuya bağlanılamıyor. Daha sonra yeniden dene.",
+    ar: "لا يوجد اتصال بالخادم. حاول مرة أخرى لاحقًا.",
+    sv: "Ingen anslutning till servern. Försök igen senare.",
+    el: "Δεν υπάρχει σύνδεση με τον διακομιστή. Δοκίμασε ξανά αργότερα.",
+    fi: "Ei yhteyttä palvelimeen. Yritä myöhemmin uudelleen.",
+    pt: "Sem conexão com o servidor. Tente de novo mais tarde.",
+    ja: "サーバーに接続できません。あとでもう一度試してください。",
+    cs: "Bez spojení se serverem. Zkus to později znovu.",
+    ko: "서버에 연결할 수 없어요. 나중에 다시 시도해 보세요.",
+    hu: "Nincs kapcsolat a szerverrel. Próbáld újra később."
   }
 });
