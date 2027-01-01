@@ -75,7 +75,7 @@ registerKnowledgeFigure("arr-styles", {
   initial: () => ({ style: "ballad" }),
   controls: () => {
     const copy = getLocalizedArrangingReferenceCopy();
-    return [{ key: "style", label: copy.styleAria, options: Object.entries(copy.styleOptions).map(([value, label]) => ({ value, label })) }];
+    return [{ key: "style", variant: "pairs", label: copy.styleAria, options: Object.entries(copy.styleOptions).map(([value, label]) => ({ value, label })) }];
   },
   stage: ({ style }) => {
     const song = getArrangingStyle(style);
@@ -181,7 +181,7 @@ registerKnowledgeFigure("arr-layers", {
   initial: () => ({ layer: 0 }),
   controls: () => {
     const copy = getLocalizedArrangingReferenceCopy();
-    return [{ key: "layer", label: copy.layerAria, options: copy.layerOptions.map((label, value) => ({ value, label })) }];
+    return [{ key: "layer", variant: "pairs", label: copy.layerAria, options: copy.layerOptions.map((label, value) => ({ value, label })) }];
   },
   stage: ({ layer }) => {
     const song = getArrangingLayers(Number(layer));
@@ -341,7 +341,7 @@ registerKnowledgeFigure("arr-dialog", {
   initial: () => ({ kind: "call" }),
   controls: () => {
     const copy = getLocalizedArrangingReferenceCopy();
-    return [{ key: "kind", label: copy.dialogAria, options: Object.entries(copy.dialogOptions).map(([value, label]) => ({ value, label })) }];
+    return [{ key: "kind", variant: "pairs", label: copy.dialogAria, options: Object.entries(copy.dialogOptions).map(([value, label]) => ({ value, label })) }];
   },
   stage: ({ kind }) => {
     const song = buildArrangingDialog(kind);

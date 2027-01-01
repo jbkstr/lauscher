@@ -191,12 +191,12 @@ registerData("SING_AND_PLAY_REFERENCE_COPY", {
   drillOptions: {
     count: text({ "de": "1 Zählen", "en": "1 Count" }),
     anchor: text({ "de": "2 Nur die 1", "en": "2 Beat 1 only" }),
-    drone: text({ "de": "3 Bordun", "en": "3 Drone" }),
+    open: text({ "de": "3 Bordun", "en": "3 Drone", "cs": "3 Bordun" }),
     early: text({ "de": "4 Vorziehen", "en": "4 Come in early" }),
     hold: text({ "de": "5 Ton halten", "en": "5 Hold a note" })
   },
   laneChords: text({ "de": "Akkorde", "en": "Chords" }),
-  laneDrone: text({ "de": "Instrument ({notes})", "en": "Instrument ({notes})" }),
+  laneOpen: text({ "de": "Instrument ({notes})", "en": "Instrument ({notes})" }),
   lanePulse: text({ "de": "Puls", "en": "Pulse" }),
   laneBass: text({ "de": "Bass", "en": "Bass" }),
   drillStage: {
@@ -208,9 +208,10 @@ registerData("SING_AND_PLAY_REFERENCE_COPY", {
       "de": "Vier Takte mit je einem Akkord auf der 1, darüber eine freie Melodie",
       "en": "Four bars with one chord on each beat 1 and a free melody above"
     }),
-    drone: text({
+    open: text({
       "de": "Ein liegender Zweiklang, darüber bewegt sich die Melodie auf und ab",
-      "en": "A sustained two-note drone with a melody moving up and down above it"
+      "en": "A sustained two-note drone with a melody moving up and down above it",
+      "cs": "Držený dvojzvuk (bordun), nad ním se melodie pohybuje nahoru a dolů"
     }),
     early: text({
       "de": "Der Puls läuft in Vierteln, der Akkord wechselt auf der 1, die Stimme beginnt jeweils einen halben Schlag davor",
@@ -230,13 +231,13 @@ registerData("SING_AND_PLAY_REFERENCE_COPY", {
       "de": "Schlag jeden Akkord nur einmal auf der 1 an und singe frei über dem Nachklang. So bleibt Raum für Ausdruck, Atem und saubere Akkordwechsel.",
       "en": "Play each chord only once on beat 1 and sing freely over the ringing sound. This leaves room for expression, breath and clean chord changes."
     }),
-    drone: text({
+    open: text({
       "de": "Halte nur Grundton und Quinte und singe darüber eine kleine Melodie oder einzelne Intervalle. Das festigt die Stimme, ohne dass ein Griffwechsel ablenkt.",
       "en": "Hold just the root and fifth and sing a short melody or single intervals above. This steadies your voice without chord changes to distract you."
     }),
     early: text({
-      "de": "In Pop und Soul kommt die Stimme oft einen halben Schlag <em>vor</em> der 1, auf <code dir=\"ltr\">4 +</code>. Der Akkord wechselt erst auf der 1. Klopfe Viertel und singe nur Phrasen, die auf „und“ beginnen.",
-      "en": "In pop and soul the voice often comes in half a beat <em>before</em> beat 1, on <code dir=\"ltr\">4 +</code>. The chord only changes on beat 1. Tap quarter notes and sing only phrases that start on “and”."
+      "de": "In Pop und Soul kommt die Stimme oft einen halben Schlag <em>vor</em> der 1, auf <code dir=\"ltr\">4+</code>. Der Akkord wechselt erst auf der 1. Klopfe Viertel und singe nur Phrasen, die auf „und“ beginnen.",
+      "en": "In pop and soul the voice often comes in half a beat <em>before</em> beat 1, on <code dir=\"ltr\">4+</code>. The chord only changes on beat 1. Tap quarter notes and sing only phrases that start on “and”."
     }),
     hold: text({
       "de": "Der Bass wandert, deine Stimme bleibt auf {note}. Über {clash} reibt der Ton kurz als None: Halte genau diese Spannung. Danach umgekehrt: einen Akkord halten und Tonleitern darüber singen.",

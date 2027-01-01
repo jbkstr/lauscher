@@ -4,6 +4,7 @@
 
 const FIGURE_LANE_LABEL_H = 15;
 const FIGURE_LANE_GAP = 7;
+const FIGURE_MIX_GAIN = 1.6;
 const FIGURE_PERC_LEVELS = Object.freeze({ kick: 0, snare: 0.5, hat: 1, shaker: 1, timpani: 0.3, wood_accent: 0.5, accent: 0.5, tick: 0.5 });
 
 /** Setzt {name} ein. Die Vorlagen stehen in knowledge/copy/ und damit in jeder Sprache. */
@@ -22,18 +23,21 @@ function fitFigureFontSize(text, width, max = 11.5) {
  *   beats:  Länge in Schlägen, bar: Schläge je Takt, step: Schläge je Hervorhebung beim Spielen
  *   counts: "beat" = 1 2 3 4, "half" = 1 + 2 + …, null = ohne Zählzeiten. heads = eigene Spaltentitel [{ at, len, text }]
  *   lanes:  [{ label, labelEnd, height, dim, events }] – labelEnd = Name am rechten Rand
+ *   minHeight: gleiche Bildhöhe für alle Auswahlen, die Spuren teilen sich den Platz
  *   events: [{ at, len, text, tone, level }] – tone: lead | ground | pad | fill | ghost | breath, level: 0 unten bis 1 oben
  *           [{ at, arrow: "down" | "up", air }] – Anschlag, air = Hand schwingt am Ton vorbei
  *   links:  [{ at, from, to }] – senkrechte Verbindung zwischen zwei Spuren (Treffpunkt)
  */
-function buildFigureTimelineSVG({ beats, bar = 4, step = 1, counts = "beat", heads = [], lanes, links = [], eventH = 16 }) {
+function buildFigureTimelineSVG({ beats, bar = 4, step = 1, counts = "beat", heads = [], lanes, links = [], eventH = 16, minHeight = 0 }) {
   const n = value => Number(value.toFixed(1));
   const x = beat => beat / beats * KFIG_WIDTH;
   const top = counts || heads.length ? 18 : 4;
   let y = top;
+  const natural = lanes.reduce((sum, lane) => sum + FIGURE_LANE_LABEL_H + (lane.height || 22) + FIGURE_LANE_GAP, top) - FIGURE_LANE_GAP + 3;
+  const extra = Math.max(0, minHeight - natural) / lanes.length;
   const placed = lanes.map(lane => {
     const body = y + FIGURE_LANE_LABEL_H;
-    const height = lane.height || 22;
+    const height = (lane.height || 22) + extra;
     y = body + height + FIGURE_LANE_GAP;
     return { ...lane, labelY: body - 4, body, height };
   });
@@ -104,7 +108,8 @@ function playFigureArrangement({ bpm, beats, tracks }, mark = null, { step = 1, 
   const currentId = audioEngine.playbackId;
   const baseAt = audioEngine.getAudioTime() + Math.max(0.06, audioEngine.getScheduleLookaheadSec?.() || 0.045);
   const beatMs = 60000 / bpm;
-  const audible = tracks.filter(track => !track.dim && track.stem);
+  // Der Soundstage-Mix ist leiser abgestimmt als die einzelnen Akkorde daneben
+  const audible = tracks.filter(track => !track.dim && track.stem).map(track => ({ ...track, gain: track.gain * FIGURE_MIX_GAIN }));
   audioEngine.playSoundstageMix?.({ bpm, durationSec: beats * beatMs / 1000, tracks: audible });
   const times = Array.from({ length: Math.round(beats / step) }, (_, i) => i * step * beatMs);
   followKnowledgeSteps(mark && (index => mark(index < 0 ? -1 : index % columns)), currentId, baseAt, times, beats * beatMs + 200);

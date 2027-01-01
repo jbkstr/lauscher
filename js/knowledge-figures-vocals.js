@@ -6,8 +6,8 @@
 // Richtwerte einer Männerstimme in Hz, F1 bis F5
 const VOICE_FIGURE_VOWELS = Object.freeze({
   raw: null,
-  u: [300, 870, 2240, 3300, 4200],
-  o: [430, 850, 2400, 3300, 4200],
+  u: [320, 800, 2240, 3300, 4200],
+  o: [500, 1000, 2400, 3300, 4200],
   a: [750, 1200, 2500, 3400, 4300],
   e: [400, 2050, 2600, 3500, 4300],
   i: [270, 2290, 3010, 3600, 4400]
@@ -268,7 +268,7 @@ function getFigureOrchestraDb(hz) {
 }
 
 function getFigureRingVoiceDb(hz, ring) {
-  return -14 - 5 * Math.log2(Math.max(hz, 200) / 200) + getFigureTractDb(hz, ring ? VOICE_FIGURE_RING : VOICE_FIGURE_PLAIN);
+  return -18 - 2 * Math.log2(Math.max(hz, 200) / 200) + getFigureTractDb(hz, ring ? VOICE_FIGURE_RING : VOICE_FIGURE_PLAIN);
 }
 
 registerKnowledgeFigure("voice-ring", {
@@ -290,7 +290,7 @@ registerKnowledgeFigure("voice-ring", {
         `<path class="kf-area is-lilac" d="M${curve(getFigureOrchestraDb)}L${KFIG_WIDTH} 132L0 132Z" style="fill-opacity:0.75"/>` +
         `<path class="kf-curve" d="M${voice}"/><path class="kf-line" d="M0 132H${KFIG_WIDTH}"/>` +
         `<text class="kf-on-color is-start" x="12" y="122">${escapeHtml(copy.ringOrchestra)}</text>` +
-        `<text class="kf-label is-start" x="${x(3350)}" y="${ring === "on" ? 62 : 122}">${escapeHtml(copy.ringVoice)}</text>` +
+        `<text class="kf-label is-start" x="${x(ring === "on" ? 3350 : 1400)}" y="${ring === "on" ? 62 : 78}">${escapeHtml(copy.ringVoice)}</text>` +
         [1000, 2000, 3000].map(hz => `<text class="kf-note" x="${x(hz)}" y="147">${hz / 1000}</text>`).join("") +
         `<text class="kf-note is-end" x="${KFIG_WIDTH}" y="147">4 kHz</text></svg>`,
       label: ring === "on" ? copy.ringStageOn : copy.ringStageOff
@@ -322,7 +322,7 @@ registerKnowledgeFigure("voice-registers", {
   controls: () => {
     const copy = getLocalizedVocalsReferenceCopy();
     return [{
-      key: "register", label: copy.registerAria,
+      key: "register", variant: "pairs", label: copy.registerAria,
       options: Object.keys(VOICE_FIGURE_REGISTERS).map(value => ({ value, label: copy.registerOptions[value] }))
     }];
   },

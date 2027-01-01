@@ -3,6 +3,17 @@
    js/knowledge-figures-timeline.js, -vocals.js, -sing-and-play.js, -arranging.js.
    Rahmen, Klaviatur und Grundfarben: css/knowledge-figures.css. Jede Farbe steht neben einer Beschriftung.
    ========================================== */
+/* Vier Auswahlen mit langen Namen: zwei Reihen zu zweit statt eines einzelnen Rests */
+.k-figure-group.is-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Stimmfächer: „Mezzosopran“ und „Countertenor“ brauchen breitere Kacheln */
+[data-k-figure="voice-ranges"] .k-figure-group.is-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(5.8rem, 1fr));
+}
+
 .kf-grid {
   fill: none;
   stroke: var(--border-soft);
@@ -39,6 +50,14 @@
   text-anchor: end;
 }
 
+/* Spurnamen bleiben lesbar, wo sie einen Taktstrich kreuzen */
+.kf-svg .kf-lane-label {
+  paint-order: stroke;
+  stroke: var(--bg-base);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
 .kf-svg .kf-note {
   fill: var(--raccoon-mid);
   font-size: 10.5px;
@@ -63,7 +82,9 @@
 
 .kf-event-text:is(.is-ghost, .is-breath) { fill: var(--raccoon-dark); }
 
-.is-dim { opacity: 0.28; }
+/* Spur, die noch nicht mitspielt */
+.is-dim .kf-event { fill: var(--border-soft); }
+.kf-svg .is-dim .kf-lane-label { fill: var(--raccoon-mid); }
 
 .kf-stroke {
   fill: none;

@@ -1,7 +1,7 @@
 ---
 paths:
   - "js/knowledge-figures*.js"
-  - "css/knowledge-figures.css"
+  - "css/knowledge-figures*.css"
   - "knowledge/copy/*.js"
   - "knowledge/references/*.js"
 ---
@@ -22,6 +22,9 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 - **Rahmen:** `registerKnowledgeFigure(id, def)` und `${renderKnowledgeFigureHTML(id)}` im Renderer. Auswahl, Bild, Bildunterschrift, Hörknöpfe, Ansage, Fokus und wandernde Marken laufen von selbst, die Felder von `def` stehen in [js/knowledge-figures.js](../../js/knowledge-figures.js). `bindKnowledgeAudioButtons` bindet die Grafiken mit.
 - **Klaviatur:** `buildFigureKeyboardSVG` mit Tönen, Klammern (`buildFigureStackBrackets`: Halbtöne) und Wanderpfeilen. Tonumfang innerhalb einer Grafik gleich lassen, damit man vergleichen kann.
 - **Stimmenlinien:** `buildFigureVoiceLinesSVG` für Stimmführung, Basslinien, Melodien und Kontrapunkt. Liegende Töne sind breite Linien.
+- **Zeitraster:** `buildFigureTimelineSVG` ([js/knowledge-figures-timeline.js](../../js/knowledge-figures-timeline.js)) zeigt Spuren über der Zeit (Silben, Anschläge, Arrangements). `buildFigureArrangementLanes` und `playFigureArrangement` nehmen dieselben Spurdaten, damit Bild und Klang nicht auseinanderlaufen.
+- **Modellstimme:** `playFigureVoice` (js/knowledge-figures-vocals.js) singt genau die Teiltöne, die das Spektrum zeigt. Als berechneten Klang kennzeichnen, echte Aufnahmen über `playFigureChoir`.
+- **Vier lange Auswahlen:** `variant: "pairs"` setzt sie zu zweit statt mit einem einzelnen Rest in Reihe zwei.
 - **Tabellen:** `.k-figure-table` mit `.is-extensions` (Zahlenreihen) und `.is-recipe` (Bauplan-Raster).
 - **Ton:** `playKnowledgeChord` und `playKnowledgeChordSequence` (js/knowledge-demos.js). `onStep` meldet den hörbaren Schritt für die Hervorhebung.
 - **Farben:** Grundton Salbei, Terz Pfirsich, Quinte Flieder, Septime dunkel, Farbton umrandet, überall gleich und nie ohne Zahl oder Tonnamen. Tonnamen über `formatFigureToneName`, damit H/B und Es/E♭ der Einstellung folgen.

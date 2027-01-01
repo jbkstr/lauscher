@@ -15,7 +15,7 @@ const SING_PLAY_GUITAR = Object.freeze({
 const SING_PLAY_PIANO = Object.freeze({ C: "E3 G3 C4", G: "D3 G3 B3", Am: "E3 A3 C4", F: "F3 A3 C4" });
 const SING_PLAY_ROOTS = Object.freeze({ C: "C2", G: "G2", Am: "A2", F: "F2" });
 // Obergrenze der bequemen Lage im Bild zur Tonart
-const SING_PLAY_COMFORT = Object.freeze({ low: 59, high: 69 });
+const SING_PLAY_COMFORT = Object.freeze({ low: 61, high: 69 });
 
 function getSingPlayLine() {
   return getLocalizedSingAndPlayReferenceCopy().syllables;
@@ -71,10 +71,10 @@ registerKnowledgeFigure("sp-load", {
       return html;
     }).join("");
     const over = x > full
-      ? `<rect class="kf-event is-ghost" x="${full}" y="24" width="${(x - full + 3).toFixed(1)}" height="50" rx="4"/><text class="kf-label is-end" x="${KFIG_WIDTH}" y="88">${escapeHtml(copy.loadOver)}</text>` : "";
+      ? `<path class="kf-curve is-strong" d="M${full} 78V84H${(x - 1).toFixed(1)}V78"/><text class="kf-label is-end" x="${KFIG_WIDTH}" y="99">${escapeHtml(copy.loadOver)}</text>` : "";
     return {
-      html: `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} 92" aria-hidden="true" focusable="false"><path class="kf-line" d="M1 22V16H${full}V22"/>` +
-        `<text class="kf-note is-start" x="2" y="10">${escapeHtml(copy.loadLimit)}</text>${parts}<path class="kf-curve" d="M${full} 20V78"/>${over}</svg>`,
+      html: `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} 103" aria-hidden="true" focusable="false"><path class="kf-line" d="M1 22V16H${full}V22"/>` +
+        `<text class="kf-note is-start" x="2" y="10">${escapeHtml(copy.loadLimit)}</text>${parts}<path class="kf-curve" d="M${full} 16V29${x > full ? `M${full} 69V78` : ""}"/>${over}</svg>`,
       label: copy.loadStage[load]
     };
   },
@@ -183,12 +183,12 @@ function buildSingPlayDrill(drill) {
       }
     };
   }
-  if (drill === "drone") {
+  if (drill === "open") {
     const melody = [["E4", 1, 1], ["G4", 2, 1], ["A4", 3, 1], ["G4", 4, 1], ["E4", 5, 1], ["C4", 6, 1.8]];
     const pair = `${note(48, 0)} + ${note(55, 4)}`;
     return {
-      picture: { beats: 8, lanes: [{ label: copy.laneVoice, height: 40, events: contour(melody) }, { label: fillFigureText(copy.laneDrone, { notes: pair }), height: 18, events: [block(pair, 0, 8)] }] },
-      sound: { bpm: 100, beats: 8, tracks: [{ id: "drone", stem: "strings", gain: 0.6, events: figureNoteEvents([["C3 G3", 0, 7.8]], 0.6) }, singPlayVoiceTrack(melody)] }
+      picture: { beats: 8, lanes: [{ label: copy.laneVoice, height: 40, events: contour(melody) }, { label: fillFigureText(copy.laneOpen, { notes: pair }), height: 18, events: [block(pair, 0, 8)] }] },
+      sound: { bpm: 100, beats: 8, tracks: [{ id: "bourdon", stem: "strings", gain: 0.6, events: figureNoteEvents([["C3 G3", 0, 7.8]], 0.6) }, singPlayVoiceTrack(melody)] }
     };
   }
   if (drill === "early") {
@@ -238,7 +238,7 @@ registerKnowledgeFigure("sp-drills", {
     return [{ key: "drill", label: copy.drillAria, options: Object.entries(copy.drillOptions).map(([value, label]) => ({ value, label })) }];
   },
   stage: ({ drill }) => ({
-    html: buildFigureTimelineSVG(buildSingPlayDrill(drill).picture),
+    html: buildFigureTimelineSVG({ ...buildSingPlayDrill(drill).picture, minHeight: 138 }),
     label: fillFigureText(getLocalizedSingAndPlayReferenceCopy().drillStage[drill], getSingPlayDrillNames())
   }),
   caption: ({ drill }) => fillFigureText(getLocalizedSingAndPlayReferenceCopy().drillCaptions[drill], getSingPlayDrillNames()),
@@ -327,18 +327,18 @@ registerKnowledgeFigure("sp-key", {
   stage: ({ key }) => {
     const copy = getLocalizedSingAndPlayReferenceCopy();
     const tones = getSingPlayKeyTones(key);
-    const y = midi => 20 + (72 - midi) * 8;
+    const y = midi => 14 + (71 - midi) * 12;
     const x = i => 32 + i * 53;
-    const zoneTop = y(SING_PLAY_COMFORT.high) - 11;
+    const zoneTop = y(SING_PLAY_COMFORT.high) - 12;
     const isOut = tone => tone.midi > SING_PLAY_COMFORT.high;
     const out = tones.filter(isOut).map(tone => tone.name);
     return {
-      html: `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} 138" aria-hidden="true" focusable="false">` +
-        `<rect class="kf-area is-sage" x="1" y="${zoneTop}" width="${KFIG_WIDTH - 2}" height="${y(SING_PLAY_COMFORT.low) + 11 - zoneTop}" rx="8" style="fill-opacity:0.5"/>` +
-        `<text class="kf-label is-end" x="${KFIG_WIDTH - 8}" y="126">${escapeHtml(copy.keyZone)}</text>` +
+      html: `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} 150" aria-hidden="true" focusable="false">` +
+        `<rect class="kf-area is-sage" x="1" y="${zoneTop}" width="${KFIG_WIDTH - 2}" height="${y(SING_PLAY_COMFORT.low) + 12 - zoneTop}" rx="8" style="fill-opacity:0.5"/>` +
+        `<text class="kf-label is-end" x="${KFIG_WIDTH - 8}" y="138">${escapeHtml(copy.keyZone)}</text>` +
         `<path class="kf-curve is-soft" d="M${tones.map((tone, i) => `${x(i)} ${y(tone.midi)}`).join("L")}"/>` +
         tones.map((tone, i) => `<g data-kf-step="${i}" data-kf-tone="${i}" data-x="${x(i)}" data-y="${y(tone.midi)}"><g>` +
-          `<rect class="kf-mark is-${isOut(tone) ? "third" : "voice"}" x="${x(i) - 13}" y="${y(tone.midi) - 11}" width="26" height="22" rx="11"/>` +
+          `<rect class="kf-mark is-${isOut(tone) ? "third" : "voice"}" x="${x(i) - 13}" y="${y(tone.midi) - 10}" width="26" height="20" rx="10"/>` +
           `<text class="kf-mark-text is-${isOut(tone) ? "third" : "voice"}" x="${x(i)}" y="${y(tone.midi) + 4}">${escapeHtml(tone.name)}</text></g></g>`).join("") + "</svg>",
       label: fillFigureText(copy.keyStage, { notes: tones.map(tone => tone.name).join(" "), out: out.join(", ") || copy.keyNone })
     };
