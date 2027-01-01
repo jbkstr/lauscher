@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.73.0-beta-b92-98421f668fec";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-e71a0a1899f9";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -240,7 +240,7 @@ const PRECACHE_KEYS = {
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=2ed774d6e679",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=f3b3813c21e8",
   "./knowledge.js": "./knowledge.js?h=00cfe5d65bb1",
-  "./version.js": "./version.js?h=840cc7927460",
+  "./version.js": "./version.js?h=579c46ad0729",
   "./js/music-utils.js": "./js/music-utils.js?h=13cf291401c0",
   "./js/themes-mascot.js": "./js/themes-mascot.js?h=974a57a8a41c",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
@@ -446,7 +446,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=329231c89d36",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=98ce2134f570",
   "./legal.js": "./legal.js?h=47f503c59acb",
-  "./js/whats-new.js": "./js/whats-new.js?h=ebf3a8536338&v=2",
+  "./js/whats-new.js": "./js/whats-new.js?h=a98f57c80dcc&v=2",
   "./js/knowledge-demos.js": "./js/knowledge-demos.js?h=dda3f55f0063&v=2",
   "./js/knowledge-figures.js": "./js/knowledge-figures.js?h=f602aeb49036&v=2",
   "./js/knowledge-figures-chords.js": "./js/knowledge-figures-chords.js?h=8f802705a714&v=2",
