@@ -44,12 +44,18 @@ function collectKnowledgeFigureCaptions(pageHtml) {
   return [...pageHtml.matchAll(/data-k-figure="([^"]+)"/g)].flatMap(([, id]) => {
     const def = KNOWLEDGE_FIGURES[id];
     if (!def?.caption) return [];
-    const first = def.initial?.() || {};
-    return (def.controls?.(first) || []).flatMap(group => group.options.map(opt => {
-      const figState = { ...first, [group.key]: opt.value };
-      def.select?.(figState, group.key);
-      return def.caption(figState);
-    }));
+    // Auch Kombinationen mehrerer Auswahlreihen, z. B. Bassschlüssel und Zwischenräume
+    let states = [def.initial?.() || {}];
+    const groups = def.controls?.(states[0]) || [];
+    [...new Set(groups.map(group => group.key))].forEach(key => {
+      const values = groups.filter(group => group.key === key).flatMap(group => group.options.map(opt => opt.value));
+      states = states.flatMap(figState => values.map(value => {
+        const next = { ...figState, [key]: value };
+        def.select?.(next, key);
+        return next;
+      }));
+    });
+    return [...new Set(states.map(figState => def.caption(figState)))];
   }).join(" ");
 }
 
@@ -192,9 +198,10 @@ function isFigureBlackKey(midi) {
  *   tones:    [{ midi, name, degree, role, id }] – Marke auf der Taste, degree steht darüber
  *   brackets: [{ from, to, label, level }] – Abstand zwischen zwei Tasten, level 1 = zweite Reihe darüber
  *   moves:    [{ from, to, ghost }] – Bogen mit Pfeil, ghost zeichnet die verlassene Taste gestrichelt nach
+ *   steps:    [{ from, to, label, strong }] – kleiner Bogen zwischen Nachbartönen, auch wo eine Klammer zu schmal wäre
  *   rows:     Platz für Klammerreihen über den Tasten (0–2), damit Bilder beim Wechsel gleich hoch bleiben
  */
-function buildFigureKeyboardSVG({ low, high, tones = [], brackets = [], moves = [], rows = 1 }) {
+function buildFigureKeyboardSVG({ low, high, tones = [], brackets = [], moves = [], steps = [], rows = 1 }) {
   const whites = [];
   const blacks = [];
   for (let m = low; m <= high; m++) (isFigureBlackKey(m) ? blacks : whites).push(m);
@@ -249,7 +256,16 @@ function buildFigureKeyboardSVG({ low, high, tones = [], brackets = [], moves = 
       (ghost ? `<circle class="kf-ghost" cx="${n(x1)}" cy="${gy}" r="11"/>` : "");
   }).join("");
 
-  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${top + whiteH + 1}" aria-hidden="true" focusable="false">${keys}${lines}${arcs}${marks}</svg>`;
+  const hops = steps.map(({ from, to, label, strong }) => {
+    const x1 = centerX(from) + 1.5;
+    const x2 = centerX(to) - 1.5;
+    const y = top - 20;
+    const mid = n((x1 + x2) / 2);
+    return `<path class="kf-line${strong ? " is-strong" : ""}" d="M${n(x1)} ${y}Q${mid} ${y - 14} ${n(x2)} ${y}"/>` +
+      `<text class="kf-line-text${strong ? " is-strong" : ""}" x="${mid}" y="${y - 11}">${escapeHtml(label)}</text>`;
+  }).join("");
+
+  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${top + whiteH + 1}" aria-hidden="true" focusable="false">${keys}${lines}${arcs}${hops}${marks}</svg>`;
 }
 
 /** Klammern zwischen benachbarten Tönen mit ihrem Abstand in Halbtönen. */
@@ -273,7 +289,8 @@ function describeFigureKeyboard(tones) {
 /**
  * Mehrere Stimmen über eine Akkordfolge: eine Spalte je Akkord, höhere Töne weiter oben. Liegende Töne erscheinen als
  * breites Band, Bewegungen als Linie.
- *   columns: [{ label, tones: [{ midi, name }] }] – Ton i gehört in jeder Spalte zur selben Stimme
+ *   columns: [{ label, sub, tones: [{ midi, name, role, focus }] }] – Ton i gehört in jeder Spalte zur selben Stimme, role färbt ihn,
+ *             sub = zweite Zeile unter dem Namen, focus = Stimme hervorheben, die übrigen treten zurück
  *   low/high: Tonumfang, für Vergleiche in beiden Bildern gleich wählen
  */
 function buildFigureVoiceLinesSVG({ columns, low, high, stepH = 7 }) {
@@ -281,19 +298,23 @@ function buildFigureVoiceLinesSVG({ columns, low, high, stepH = 7 }) {
   const x = col => Number(((col + 0.5) * colW).toFixed(1));
   const y = midi => 16 + (high - midi) * stepH;
   const bottom = y(low) + 16;
+  const height = bottom + (columns.some(column => column.sub) ? 40 : 24);
+  const hasFocus = columns.some(column => column.tones.some(tone => tone.focus));
+  const tier = tone => hasFocus ? (tone.focus ? " is-focus" : " is-quiet") : "";
   const bands = columns.map((_, col) =>
-    `<rect class="kf-column" data-kf-step="${col}" x="${(col * colW + 2).toFixed(1)}" y="0" width="${(colW - 4).toFixed(1)}" height="${bottom + 24}" rx="8"/>`).join("");
+    `<rect class="kf-column" data-kf-step="${col}" x="${(col * colW + 2).toFixed(1)}" y="0" width="${(colW - 4).toFixed(1)}" height="${height}" rx="8"/>`).join("");
   const lines = columns.slice(1).map((column, col) => column.tones.map((tone, voice) => {
     const from = columns[col].tones[voice].midi;
-    return `<path class="kf-voice${from === tone.midi ? " is-held" : ""}" d="M${x(col)} ${y(from)}L${x(col + 1)} ${y(tone.midi)}"/>`;
+    return `<path class="kf-voice${from === tone.midi ? " is-held" : ""}${tier(tone)}" d="M${x(col)} ${y(from)}L${x(col + 1)} ${y(tone.midi)}"/>`;
   }).join("")).join("");
   const marks = columns.map((column, col) => column.tones.map((tone, voice) => {
     const w = Math.max(20, tone.name.length * 7 + 8);
     return `<g data-kf-tone="${col}-${voice}" data-x="${x(col)}" data-y="${y(tone.midi)}"><g>` +
-      `<rect class="kf-mark is-voice" x="${x(col) - w / 2}" y="${y(tone.midi) - 9}" width="${w}" height="18" rx="9"/>` +
-      `<text class="kf-mark-text is-voice" x="${x(col)}" y="${y(tone.midi) + 4}">${escapeHtml(tone.name)}</text></g></g>`;
-  }).join("") + `<text class="kf-degree" x="${x(col)}" y="${bottom + 16}">${escapeHtml(column.label)}</text>`).join("");
-  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${bottom + 24}" aria-hidden="true" focusable="false">${bands}${lines}${marks}</svg>`;
+      `<rect class="kf-mark is-${tone.role || "voice"}${tier(tone)}" x="${x(col) - w / 2}" y="${y(tone.midi) - 9}" width="${w}" height="18" rx="9"/>` +
+      `<text class="kf-mark-text is-${tone.role || "voice"}${tier(tone)}" x="${x(col)}" y="${y(tone.midi) + 4}">${escapeHtml(tone.name)}</text></g></g>`;
+  }).join("") + `<text class="kf-degree" x="${x(col)}" y="${bottom + 16}">${escapeHtml(column.label)}</text>` +
+    (column.sub ? `<text class="kf-line-text" x="${x(col)}" y="${bottom + 32}">${escapeHtml(column.sub)}</text>` : "")).join("");
+  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${height}" aria-hidden="true" focusable="false">${bands}${lines}${marks}</svg>`;
 }
 
 /** Summe aller Wege in Halbtönen, als Zahl zum Vergleich zweier Stimmführungen. */

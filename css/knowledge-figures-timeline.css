@@ -3,11 +3,6 @@
    js/knowledge-figures-timeline.js, -vocals.js, -sing-and-play.js, -arranging.js.
    Rahmen, Klaviatur und Grundfarben: css/knowledge-figures.css. Jede Farbe steht neben einer Beschriftung.
    ========================================== */
-/* Vier Auswahlen mit langen Namen: zwei Reihen zu zweit statt eines einzelnen Rests */
-.k-figure-group.is-pairs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 
 /* Rohsignal über den fünf Vokalen, damit auch „I“ breit genug zum Tippen ist */
 [data-k-figure="voice-vowels"] .k-figure-group {

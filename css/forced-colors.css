@@ -142,8 +142,35 @@
     .kf-svg text {
       fill: var(--hc-ink) !important;
     }
-    :is(.kf-line, .kf-ghost, .kf-voice) {
+    :is(.kf-line, .kf-ghost, .kf-voice, .kf-wave, .kf-route, .kf-lane, .kf-bar, .kf-dissonance, .kf-shared, .kf-block) {
       stroke: var(--hc-ink) !important;
+    }
+    :is(.kf-band, .kf-shared, .kf-block) {
+      fill: none !important;
+    }
+    .kf-band,
+    .kf-block.is-on {
+      stroke: var(--hc-ink) !important;
+      stroke-width: 3 !important;
+    }
+    .kf-band {
+      stroke-width: 1 !important;
+    }
+    .k-figure-form > span {
+      border: 1px solid var(--hc-ink) !important;
+    }
+    .k-figure-form > .is-contrast {
+      border-width: 3px !important;
+    }
+    .kf-stair {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-meet {
+      fill: var(--hc-ink) !important;
+    }
+    .k-figure-table.is-scheme .is-active td {
+      border: 2px solid var(--hc-ink) !important;
     }
     .kf-line-gap {
       fill: var(--hc-paper) !important;
@@ -185,6 +212,68 @@
     }
     [data-kf-tone].is-playing .kf-mark-text {
       fill: var(--hc-on-accent) !important;
+    }
+    :is(.kf-staff, .kf-note-head, .kf-note-whole, .kf-note-stem) {
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-note-whole {
+      fill: var(--hc-paper) !important;
+    }
+    .kf-note.is-playing :is(.kf-note-head, .kf-note-stem) {
+      fill: var(--hc-accent) !important;
+      stroke: var(--hc-accent) !important;
+    }
+    :is(.kf-halo, .kf-scope) {
+      fill: none !important;
+      stroke: var(--hc-accent) !important;
+      stroke-width: 2 !important;
+    }
+    .kf-wedge .kf-wedge-area {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-wedge:is(.is-near, .is-root) .kf-wedge-area {
+      stroke-width: 3 !important;
+    }
+    .kf-wedge.is-root .kf-wedge-area {
+      fill: var(--hc-accent) !important;
+    }
+    .kf-wedge.is-root text {
+      fill: var(--hc-on-accent) !important;
+    }
+    .kf-wedge-glow.is-playing {
+      stroke: var(--hc-accent) !important;
+      stroke-width: 6 !important;
+    }
+    /* Taktraster, Notenzeile, Tonbild und Griffbrett: Flächen mit Umriss, betonte und klingende gefüllt */
+    :is(.kf-hit, .kf-note-bar, .kf-tone-bar, .kf-neck, .kf-neck-dot.is-open) {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    :is(.kf-hit.is-strong, .kf-hit.is-accent, .kf-note-bar.is-accent, .kf-loud-bar, .kf-glyph-head:not(.is-open), .kf-neck-capo, .kf-neck-dot:not(.is-open)) {
+      fill: var(--hc-ink) !important;
+    }
+    .kf-svg :is(.kf-hit-text.is-strong, .kf-hit-text.is-accent, .kf-note-bar-text.is-accent) {
+      fill: var(--hc-paper) !important;
+    }
+    :is(.kf-beat-line, .kf-bar-line, .kf-glyph-line, .kf-glyph-beam, .kf-glyph-head.is-open, .kf-staff-line, .kf-neck-nut, .kf-neck-string, .kf-neck-muted, .kf-pitch) {
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-staff-halo:is(.is-root, .is-third) {
+      fill: none !important;
+      stroke: var(--hc-ink) !important;
+    }
+    [data-kf-step].is-playing :is(.kf-hit, .kf-note-bar, .kf-tone-bar, .kf-loud-bar, .kf-staff-halo, .kf-neck-ring),
+    :is(.kf-staff-line, .kf-neck-string).is-marked,
+    [data-flow-part].is-playing rect {
+      stroke: var(--hc-accent) !important;
+      stroke-width: 4 !important;
+    }
+    [data-flow-part].is-playing rect {
+      fill: var(--hc-paper) !important;
+    }
+    .k-flow-trail span.is-playing {
+      outline: 3px solid var(--hc-accent) !important;
     }
     .k-figure-dot,
     .k-figure-table.is-extensions .is-target {

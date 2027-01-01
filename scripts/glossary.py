@@ -517,6 +517,7 @@ def format_glossary_text(
 _NORMALIZE_STRIP_RE = re.compile("[\u0307\u064b-\u065f\u0670\u200b-\u200f\u2060-\u2069\u00ad]")
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+_STRING_RE = re.compile(r'"(?:[^"\\]|\\.)*"')
 _WORD_CHAR_RE = re.compile(r"\w")
 
 
@@ -752,6 +753,8 @@ def audit_app_texts(root: Path = ROOT, langs: Optional[Iterable[str]] = None) ->
     for key, entry in terms.items():
         by_german.setdefault(_label((entry.get("translations") or {}).get("de", "")), []).append(key)
     source_keys_cache: dict[str, Optional[list[str]]] = {}
+    english_file = root / "knowledge" / "dist" / "knowledge-en.js"
+    english = set(_STRING_RE.findall(english_file.read_text(encoding="utf-8"))) if english_file.is_file() else set()
 
     for lang in selected:
         pack = _load_pack(dist / f"lang-{lang}.js")
@@ -760,7 +763,11 @@ def audit_app_texts(root: Path = ROOT, langs: Optional[Iterable[str]] = None) ->
             texts += list(inline.keys() if lang == "de" else inline.values())
         knowledge = root / "knowledge" / "dist" / f"knowledge-{lang}.js"
         if knowledge.is_file():
-            texts += [line for line in knowledge.read_text(encoding="utf-8").splitlines() if line.strip()]
+            code = knowledge.read_text(encoding="utf-8")
+            if lang not in ("de", "en"):
+                # Offene Übersetzungen stehen dort auf Englisch, die meldet knowledge-batch.py
+                code = _STRING_RE.sub(lambda m: '""' if m.group() in english else m.group(), code)
+            texts += [line for line in code.splitlines() if line.strip()]
         texts += inline_by_lang.get(lang, ())
         profile = known.get(lang) or {}
         rules = [(bad, "Sprachprofil", profile.get("allow") or ()) for bad in profile.get("avoid") or []]

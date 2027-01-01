@@ -114,6 +114,15 @@
 .is-degrees > .k-figure-option.is-minor { background: var(--sage); }
 .is-degrees > .k-figure-option.is-dim { background: var(--lilac); }
 
+/* Silben: ohne Farbe, die Treppe darunter trägt sie */
+.is-degrees > .k-figure-option.is-plain {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+}
+
+/* Ganze Wörter statt Symbole */
+.k-figure-group.is-tiles:has(> .is-wide) { grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); }
+
 .is-tiles > .k-figure-option.active,
 :root[data-appearance="dark"] .is-tiles > .k-figure-option.active,
 .is-degrees > .k-figure-option.active,
@@ -142,6 +151,14 @@
 
 .k-figure-caption p {
   margin: 0.4rem 0 0;
+}
+
+.k-figure-more summary {
+  min-height: 44px;
+  padding: 0.75rem 0;
+  color: var(--raccoon-dark);
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .k-figure-heading {
@@ -270,10 +287,307 @@
   stroke-width: 7;
 }
 
+/* ---------- SVG: Schwingungen und Tonleiter-Treppe (js/knowledge-figures-scales.js) ---------- */
+.kf-waves { margin-top: 0.5rem; }
+
+.kf-wave {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.kf-wave.is-root { stroke: var(--sage-strong); }
+.kf-wave.is-third { stroke: var(--peach-strong); }
+.kf-wave.is-fifth { stroke: var(--lilac-strong); }
+.kf-meet { fill: var(--raccoon-dark); }
+.kf-stair { fill: var(--surface-warm); }
+.kf-stair.is-path { fill: var(--surface-hover); }
+
+.kf-route {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kf-mark.is-chosen {
+  stroke: var(--raccoon-dark);
+  stroke-width: 3;
+}
+
 /* Klingender Ton beim Ton-für-Ton-Spielen */
 [data-kf-tone].is-playing .kf-mark {
   stroke: var(--raccoon-dark);
   stroke-width: 3.5;
+}
+
+/* Eine Stimme hervorheben, die übrigen treten zurück */
+.kf-voice.is-quiet { stroke: var(--raccoon-muted); stroke-width: 1.5; }
+.kf-voice.is-held.is-quiet { stroke: var(--sage); stroke-width: 7; }
+.kf-voice.is-focus { stroke-width: 4; }
+.kf-voice.is-held.is-focus { stroke: var(--peach-strong); stroke-width: 7; }
+.kf-mark.is-quiet { stroke: var(--raccoon-muted); }
+.kf-mark.is-focus { fill: var(--peach-strong); stroke: var(--surface-white); }
+.kf-mark-text.is-focus { fill: var(--on-strong-accent); }
+
+/* ---------- Kadenzen, Melodie und Kontrapunkt (js/knowledge-figures-cadences.js, -lines.js) ---------- */
+/* Akkordfolgen als Kacheln: zwei Spalten, damit auch acht Stufen hineinpassen */
+.k-figure-group.is-formulas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr));
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+
+.is-formulas > .k-figure-option {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+}
+
+.is-formulas > .k-figure-option.active,
+:root[data-appearance="dark"] .is-formulas > .k-figure-option.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+.kf-lane {
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.kf-svg .kf-lane-text {
+  fill: var(--raccoon-mid);
+  font-size: 11.5px;
+  text-anchor: start;
+}
+
+.kf-ghost.is-open { fill: var(--bg-base); }
+.kf-degree.is-quiet { fill: var(--raccoon-mid); }
+
+/* Zwei Linien: oben Pfirsich, unten Salbei. Begleitakkorde bleiben blass */
+.kf-mark.is-upper { fill: var(--peach); stroke: var(--peach-strong); }
+.kf-mark.is-lower { fill: var(--sage); stroke: var(--sage-strong); }
+.kf-mark.is-block { fill: var(--surface-warm); stroke: var(--raccoon-muted); }
+.kf-mark-text:is(.is-upper, .is-lower) { fill: var(--icon-ink); }
+.kf-mark-text.is-block { fill: var(--raccoon-dark); }
+.kf-voice.is-lower { stroke: var(--sage-strong); }
+.kf-voice.is-step { stroke: var(--raccoon-muted); }
+.kf-voice.is-leap { stroke-width: 5; }
+
+.kf-band.is-root { fill: var(--sage); fill: color-mix(in srgb, var(--sage) 55%, var(--surface-warm)); }
+.kf-band.is-third { fill: var(--peach); fill: color-mix(in srgb, var(--peach) 55%, var(--surface-warm)); }
+.kf-band.is-fifth { fill: var(--lilac); fill: color-mix(in srgb, var(--lilac) 55%, var(--surface-warm)); }
+
+.kf-bar {
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.kf-number {
+  fill: var(--raccoon-dark);
+  font-size: 11.5px;
+}
+
+.kf-dissonance {
+  fill: none;
+  stroke: var(--peach-strong);
+  stroke-width: 2;
+}
+
+/* Gemeinsame Obertöne: die Kapsel verbindet beide Reihen */
+.kf-shared {
+  fill: var(--sage);
+  stroke: var(--sage-strong);
+  stroke-width: 1.5;
+}
+
+.kf-block {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.kf-block.is-on {
+  fill: var(--sage);
+  stroke: var(--sage-strong);
+  stroke-width: 2;
+}
+
+.kf-svg .kf-vertical {
+  fill: var(--raccoon-mid);
+  font-size: 11.5px;
+  text-anchor: start;
+}
+
+.kf-svg .kf-vertical.is-on { fill: var(--icon-ink); }
+
+/* Form als Kästen: gleiche Teile gleich, der Kontrast abgesetzt */
+.k-figure-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.k-figure-form > span {
+  padding: 0.55rem 0;
+  border-radius: var(--radius-sm);
+  background: var(--sage);
+  color: var(--icon-ink);
+  font-weight: 800;
+  text-align: center;
+}
+
+.k-figure-form > .is-contrast { background: var(--peach); }
+
+/* ---------- Tonarten und Quintenzirkel (js/knowledge-figures-keys.js) ----------
+   Durch ein Vorzeichen veränderte Töne sind dunkel, Grundton und Tonika Salbei wie überall */
+.kf-white.is-altered { fill: var(--surface-warm); }
+.kf-mark.is-altered { fill: var(--raccoon-dark); }
+.kf-mark-text.is-altered { fill: var(--surface-white); }
+
+.kf-line.is-strong {
+  stroke: var(--raccoon-dark);
+  stroke-width: 2.25;
+}
+
+.kf-line-text.is-strong { fill: var(--raccoon-dark); }
+
+.kf-row-title {
+  fill: var(--raccoon-dark);
+  font-size: 12.5px;
+}
+
+.kf-svg .kf-row-title { text-anchor: start; }
+.kf-svg .kf-row-title.is-end { text-anchor: end; }
+
+.kf-staff {
+  fill: none;
+  stroke: var(--raccoon-muted);
+  stroke-width: 1.2;
+}
+
+.kf-ink { color: var(--raccoon-dark); }
+.kf-halo { fill: var(--peach); }
+.kf-scope { fill: var(--peach); }
+
+.kf-note-head,
+.kf-note-whole,
+.kf-note-stem {
+  fill: var(--raccoon-dark);
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.5;
+}
+
+.kf-note-whole {
+  fill: var(--sage);
+  stroke-width: 2.5;
+}
+
+.kf-note.is-playing :is(.kf-note-head, .kf-note-stem) {
+  fill: var(--sage-strong);
+  stroke: var(--sage-strong);
+}
+
+.kf-wedge-area {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+:root[data-appearance="dark"] .kf-wedge-area { fill: var(--surface-hover); }
+
+.kf-wedge[data-kf-key] { cursor: pointer; }
+.kf-wedge.is-inner .kf-wedge-area { fill: var(--surface-warm); }
+.kf-wedge.is-near .kf-wedge-area { fill: var(--sage); }
+.kf-wedge.is-root .kf-wedge-area { fill: var(--sage-strong); }
+
+.kf-wedge-name {
+  fill: var(--raccoon-dark);
+  font-size: 13px;
+}
+
+.kf-wedge-tag {
+  fill: var(--raccoon-mid);
+  font-size: 11px;
+}
+
+.kf-wedge.is-inner .kf-wedge-name { font-size: 12px; }
+.kf-wedge.is-dim text { fill: var(--raccoon-mid); }
+.kf-wedge.is-near text { fill: var(--icon-ink); }
+.kf-wedge.is-root text { fill: var(--on-strong-accent); }
+
+.kf-wedge-glow {
+  fill: none;
+  pointer-events: none;
+}
+
+.kf-wedge-glow.is-playing {
+  stroke: var(--raccoon-dark);
+  stroke-width: 4;
+}
+
+/* Auswahl: sieben Tonarten nebeneinander wie auf der Klaviatur von links nach rechts, sonst zwei oder drei je Reihe */
+.k-figure-group.is-keys {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+  background: none;
+}
+
+.is-keys > .k-figure-option {
+  padding-inline: 0.1rem;
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+}
+
+.is-keys > .k-figure-option.active,
+:root[data-appearance="dark"] .is-keys > .k-figure-option.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+.is-thirds > .k-figure-option { flex-basis: 30%; }
+.is-halves > .k-figure-option { flex-basis: 45%; }
+
+/* „Einmal rundherum“ wechselt den Text im Takt, der Knopf darunter soll dabei stehen bleiben */
+[data-k-figure="circle-steps"] .k-figure-caption { min-height: 4.5rem; }
+
+.k-figure-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+  color: var(--raccoon-mid);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.k-figure-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.k-figure-legend i {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1.5px solid var(--raccoon-dark);
+  border-radius: 50%;
+}
+
+.k-figure-legend .is-root {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
 }
 
 /* ---------- Tabellen: Zahlenreihen und Bauplan-Raster ---------- */
@@ -326,6 +640,28 @@
 .k-figure-table.is-recipe tbody td {
   border-radius: var(--radius-sm);
   background: var(--bg-base);
+}
+
+/* Helligkeits-Raster der Modi: Namen links, gesenkte und erhöhte Stufen als Punkt */
+.k-figure-table.is-brightness th[scope="row"] { width: 7.2rem; }
+.k-figure-table.is-brightness td { color: var(--raccoon-mid); }
+/* Längste Namen: „Міксолідійський“ und „ミクソリディア“ bei 360 px */
+#viewKnowledgeDetail .k-figure-table.is-brightness .btn-tool { padding-inline: 0.2rem; font-size: 0.76rem; }
+.k-figure-dot.is-lowered { background: var(--lilac-strong); }
+.k-figure-dot.is-raised { background: var(--peach-strong); }
+
+.k-figure-table.is-scheme tbody td {
+  height: 2.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+}
+
+.k-figure-table.is-scheme thead td { width: 6.6rem; }
+
+.k-figure-table.is-scheme .is-active td {
+  background: var(--sage);
+  color: var(--icon-ink);
+  font-weight: 800;
 }
 
 .k-figure-dot {
