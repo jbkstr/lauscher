@@ -66,6 +66,14 @@ Die Pflicht-Build-Schritte stehen in [AGENTS.md](../../AGENTS.md); hier die Hint
 - Die drei fertigen Hausaufgaben sind gewöhnliche `#hw=`-Links (`<a class="… try" data-task="…">`). Der Hinweis steht im Link und im Text. Nach einer Änderung `node scripts/build-teachers-page.js` (QR-Codes), die Suite `teachers-page` prüft beides.
 - Ändern sich Teilen-Fenster, Karte „Für deine Stunde“, Entdecker-Stufen oder Datenschutz (`legal.js`), Bilder und Sätze dort mitziehen.
 
+## Wissensseiten (lauscher.app/wissen, /knowledge)
+
+- Jeder Wissensartikel hat eine deutsche und eine englische Seite, dazu zwei Übersichten. `deploy.yml` erzeugt sie mit [scripts/build-knowledge-pages.js](../../scripts/build-knowledge-pages.js) aus `knowledge/articles`, im Repo liegen sie nicht. Textänderungen an Artikeln gelten so für App und Seite. Aussehen in `knowledge-pages/page.css`: Braucht ein Artikel eine neue Klasse oder Abbildung, dort ergänzen.
+- `knowledge-pages/pages.json` legt je Artikel Adresse und wahlweise einen Titel für Suchmaschinen fest (sonst gilt der Artikeltitel). Veröffentlichte Adressen nicht mehr ändern, sonst laufen Links und Suchtreffer ins Leere. Neuer Artikel ohne Eintrag: Der Bau und die Suite `knowledge-pages` schlagen fehl.
+- Die Seiten haben kein JavaScript und spielen keine Klänge. Hörknöpfe werden zu `#go=`-Links (`captureGoTarget` in `js/onboarding.js`), die die App beim selben Beispiel öffnen. Beim ersten Besuch ohne Assistenten, er kommt beim nächsten Start. Nur feste Ziele: `article`, `practice` (Übung aus `KNOWLEDGE_ARTICLE_TRAIN_CATEGORY`), `ref`, `tool`.
+- Service Worker: `KNOWLEDGE_PAGES` in `build-sw.py`, immer aus dem Netz, offline erscheint die App. `_headers` nutzt Muster (`/wissen/:page`), weil Cloudflare dort höchstens 100 Regeln erlaubt.
+- Vorschau: `_redirects` und `_headers` in einen leeren Ordner kopieren und `node scripts/build-knowledge-pages.js --site ORDNER`, für Schriften und Bilder die Dateien aus `collect_assets()` dazulegen.
+
 ## Repository auf privat stellen
 
 Die Workflows laufen ohne Änderung weiter. Vorher erledigen und wissen:

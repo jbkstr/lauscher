@@ -1,5 +1,5 @@
 /**
- * Lauscher • Geteilte Links dort öffnen, wo man es möchte (Hausaufgaben, Einstellungen, Lernpfade, Geräte-Abgleich)
+ * Lauscher • Geteilte Links dort öffnen, wo man es möchte (Hausaufgaben, Einstellungen, Lernpfade, Geräte-Abgleich, Wissensseiten)
  * - Android-App: Der Schalter „Geteilte Links in der App öffnen“ bestimmt, ob Android Links auf lauscher.app an die App gibt
  *   oder an den Browser (scripts/android/SharedLinksPlugin.java). Gespeichert ist das in Android, nicht im Profil.
  * - Browser auf Android: Die Karte zum Link bietet zusätzlich „In der App öffnen“ an, ohne App führt der Knopf zur Downloadseite.
@@ -46,12 +46,26 @@ function renderSharedLinkAppHint(boxId, { show = false, hash = "" } = {}) {
 /** Der Teil ab „#“, wenn die Adresse ein Lauscher-Link ist, sonst "" */
 function readSharedLinkHash(url) {
   const hash = String(url || "").slice(0, 4000).match(SHARED_LINK_URL_RE)?.[1] || "";
-  return /^#(?:hw|mix|set|sync)=/.test(hash) ? hash : "";
+  return /^#(?:hw|mix|set|sync|go)=/.test(hash) ? hash : "";
+}
+
+/** Link von einer Wissensseite (js/onboarding.js): öffnet nur eine Ansicht, deshalb ohne Karte */
+function openGoLinkFromSystem(hash) {
+  if (!captureGoTarget(hash)) return false;
+  if (!_sharedLinksReady) return true;
+  if (state.exam?.active) {
+    showAppToast(tr("Beende zuerst die laufende Prüfung.", "Finish the current exam first."), "error");
+    return openPendingGoTarget();
+  }
+  document.getElementById("startupSplash")?._activeDismissFn?.();
+  skipOnboardingForGoTarget();
+  return openPendingGoTarget();
 }
 
 function openSharedLinkFromSystem(url) {
   const hash = readSharedLinkHash(url);
   if (!hash) return false;
+  if (hash.startsWith("#go=")) return openGoLinkFromSystem(hash);
   const syncCode = hash.startsWith("#sync=") && isDeviceSyncAvailable() ? readDeviceSyncCode(hash) : "";
   const payload = syncCode ? null : parseHomeworkHash(hash);
   if (!syncCode && !payload) return false;

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-2e21a021be73";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-bc483e1b945f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -202,7 +202,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=e4a04d332ac0",
+  "./index.html": "./index.html?h=e45472c033ab",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=9e76c9c0f133",
   "./privacy.html": "./privacy.html?h=13232da4c36a",
@@ -341,7 +341,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=322f303d8731",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=cf66cf93f2cc",
+  "./js/onboarding.js": "./js/onboarding.js?h=f904baed7d77",
   "./js/exam-setup.js": "./js/exam-setup.js?h=1e7c1705cae9",
   "./js/exam.js": "./js/exam.js?h=263f0f963a5b",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -375,7 +375,7 @@ const PRECACHE_KEYS = {
   "./js/sync-merge.js": "./js/sync-merge.js?h=194449bf0a93",
   "./js/device-sync.js": "./js/device-sync.js?h=9d57c2a9c36a",
   "./js/settings-share.js": "./js/settings-share.js?h=5e92fb262de1",
-  "./js/shared-links.js": "./js/shared-links.js?h=ebef606bedca",
+  "./js/shared-links.js": "./js/shared-links.js?h=6f45cd359d70",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=cfc1d2a5e965",
   "./js/why-sound.js": "./js/why-sound.js?h=0e7bd9128ac5",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",
@@ -466,7 +466,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/knowledge-figures-physics.js": "./js/knowledge-figures-physics.js?h=ff8564aaf810&v=2",
   "./js/knowledge-figures-intonation.js": "./js/knowledge-figures-intonation.js?h=c9befbacd4c3&v=2",
   "./js/knowledge-figures-production.js": "./js/knowledge-figures-production.js?h=9a85887fce02&v=2",
-  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=067f4b6c2932&v=2",
+  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=8a11ddb3eba7&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=6d1839684044&v=2",
@@ -512,6 +512,9 @@ const RUNTIME_KEY_BY_HREF = new Map(
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
 const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg"].map((url) => new URL(url, self.location).href));
+// Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
+const KNOWLEDGE_PAGE_HREFS = ["./wissen", "./knowledge"].map((url) => new URL(url, self.location).href);
+const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL("./android/", self.location).href;
 
@@ -646,7 +649,7 @@ self.addEventListener("fetch", (event) => {
   if (hrefNoQuery.startsWith(DOWNLOADS_HREF)) return;
 
   if (request.mode === "navigate") {
-    if (ONLINE_PAGE_HREFS.has(hrefNoQuery)) {
+    if (isOnlinePage(hrefNoQuery)) {
       event.respondWith(fetch(request).catch(async () => {
         const precache = await caches.open(PRECACHE_CACHE_NAME);
         return (await precache.match(PRECACHE_KEYS["./index.html"])) || Response.error();

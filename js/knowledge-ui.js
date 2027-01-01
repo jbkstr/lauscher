@@ -1288,7 +1288,21 @@ function openKnowledgeArticleImpl(articleId, options = {}) {
   }
   if (!options.refreshOnly) {
     switchView("knowledge-detail");
+    if (Number.isInteger(options.example)) showArticleExample(container, options.example);
   }
+}
+
+/** Von einer Wissensseite (/wissen/…) geöffnet: das dort angetippte Hörbeispiel zeigen, gezählt ab 0 */
+function showArticleExample(container, index) {
+  const isPlayButton = btn => Object.keys(btn.dataset).some(key => key.startsWith("play"));
+  const button = [...container.querySelectorAll("button")].filter(isPlayButton)[index];
+  if (!button) return;
+  button.closest("details")?.setAttribute("open", "");
+  // Erst nach dem Ansichtswechsel, der an den Anfang scrollt
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    button.scrollIntoView({ block: "center" });
+    button.focus({ preventScroll: true });
+  }));
 }
 
 function renderCircleOfFifthsView() {

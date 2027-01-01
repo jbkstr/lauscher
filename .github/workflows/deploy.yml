@@ -122,7 +122,8 @@ jobs:
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           # Für Suchmaschinen und die Vorschau beim Teilen, nur auf lauscher.app
           cp .github/cloudflare/robots.txt .github/cloudflare/share-preview.jpg _site/
-          # Startadressen je Sprache (/en, /fr …) und sitemap.xml mit allen Seiten
+          # Wissensartikel als Seiten (/wissen/…, /knowledge/…), danach Startadressen je Sprache (/en, /fr …) und sitemap.xml mit allen Seiten
+          node scripts/build-knowledge-pages.js --site _site
           python3 scripts/build-language-pages.py --site _site
           cp -R _apk/android _site/android
           # Damit Android geteilte Links an die installierte App geben darf (js/shared-links.js)
@@ -169,12 +170,12 @@ jobs:
             done
             # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
             # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
-            for page in "" $(python3 scripts/build-language-pages.py --list) index.html privacy.html android entdecken lehrkraefte teachers; do
+            for page in "" $(python3 scripts/build-language-pages.py --list) index.html privacy.html android entdecken lehrkraefte teachers wissen wissen/wo-ist-die-eins knowledge knowledge/find-beat-one; do
               source="${page:-index.html}"
               case "$page" in
                 android) source=android.html ;;
                 entdecken) source=discover.html ;;
-                ??) source="$page.html" ;;
+                ??|wissen*|knowledge*) source="$page.html" ;;
                 lehrkraefte) source=teachers.html ;;
                 teachers) source=teachers-en.html ;;
               esac

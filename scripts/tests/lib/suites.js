@@ -190,6 +190,10 @@ const SUITES = {
     title: "Web-Version als App: Frage nach dem Üben, Anleitung je Browser, Eintrag im Über",
     files: ["js/app-install.js"]
   },
+  "knowledge-pages": {
+    title: "Wissensseiten: Seiten je Artikel, Links in die App und deren Ziele",
+    files: ["knowledge/articles/*", "knowledge-pages/*", "scripts/build-knowledge-pages.js", "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/onboarding.js", "js/shared-links.js"]
+  },
   "teachers-page": {
     title: "Seite für Lehrkräfte: fertige Links, QR-Codes, Bilder und Auslieferung",
     files: ["teachers.html", "teachers-page/*", "scripts/build-teachers-page.js", "js/homework.js", "js/explorer.js"]

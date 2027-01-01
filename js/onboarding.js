@@ -922,8 +922,65 @@ function openPendingDiscoverTarget() {
   return true;
 }
 
+// Links von den Wissensseiten lauscher.app/wissen und /knowledge (scripts/build-knowledge-pages.js). Jeder wird einmal eingelöst:
+// #go=article/<Artikel>[/<Hörbeispiel>], #go=practice/<Artikel>, #go=ref/<Nachschlagewerk>, #go=tool/<Werkzeug>
+const GO_TARGET_RE = /^#go=(article|practice|ref|tool)\/([a-z0-9-]{2,60})(?:\/(\d{1,2}))?$/;
+const GO_TOOLS = Object.freeze({
+  tuner: () => openTunerView(), nashville: () => openNashvilleView(), capo: () => openCapoView(), "piano-guide": () => openPianoGuideView()
+});
+let pendingGoTarget = null;
+
+function parseGoTarget(hash) {
+  const [, kind, id, example] = String(hash || "").match(GO_TARGET_RE) || [];
+  const isKnown = {
+    article: () => id.startsWith("art-"),
+    practice: () => Object.hasOwn(KNOWLEDGE_ARTICLE_TRAIN_CATEGORY, id),
+    ref: () => id === "circle-of-fifths" || Object.hasOwn(KNOWLEDGE_REF_TRAIN_CATEGORY, id),
+    tool: () => Object.hasOwn(GO_TOOLS, id)
+  }[kind];
+  return isKnown?.() ? { kind, id, example: example === undefined ? null : Number(example) } : null;
+}
+
+function captureGoTarget(hash) {
+  const target = parseGoTarget(hash);
+  if (!target) return false;
+  pendingGoTarget = target;
+  return true;
+}
+
+/**
+ * Wer zum ersten Mal kommt, will den Artikel und keine Fragen. Wie nach einer Hausaufgabe (launchWelcomeHomework) bleibt
+ * `onboardingDone` false: Der Assistent kommt beim nächsten Start.
+ */
+function skipOnboardingForGoTarget() {
+  if (!pendingGoTarget || !isFirstRunOnboardingNeeded()) return;
+  clearWelcomeOnboardingTimers();
+  stopWelcomeSounds();
+  fadeOutWelcomeMusic();
+  document.documentElement.removeAttribute("data-first-run");
+  document.getElementById("welcomeOnboarding")?.classList.add("hidden");
+  setWelcomeOnboardingBackgroundInert(false);
+  state.settings.onboardingDone = false;
+  setLanguagePreference(state.settings.language);
+}
+
+function openPendingGoTarget() {
+  const target = pendingGoTarget;
+  pendingGoTarget = null;
+  if (!target || state.exam?.active) return false;
+  if (target.kind === "article") openKnowledgeArticle(target.id, { example: target.example });
+  else if (target.kind === "ref") openKnowledgeRef(target.id);
+  else if (target.kind === "tool") GO_TOOLS[target.id]();
+  else {
+    const { category, sectionId } = resolveTrainEarTarget(KNOWLEDGE_ARTICLE_TRAIN_CATEGORY[target.id]);
+    openTrainEarCategory(category, sectionId);
+  }
+  return true;
+}
+
 function initStartupSplash() {
   captureDiscoverTarget(window.location?.hash);
+  if (captureGoTarget(window.location?.hash)) clearWebMoveHash();
   captureDeviceSyncLink();
   hydrateMascotStaticSlots();
   if (typeof capturePendingHomeworkFromLocation === "function") {
@@ -934,7 +991,8 @@ function initStartupSplash() {
 
   const continueAfterRestoreCheck = () => {
     markSharedLinksReady();
-    if (isFirstRunOnboardingNeeded() && welcome) {
+    skipOnboardingForGoTarget();
+    if (isFirstRunOnboardingNeeded() && welcome && !pendingGoTarget) {
       if (splash) {
         splash.classList.add("splash-out");
         splash.classList.add("splash-hidden");
@@ -974,6 +1032,8 @@ function initStartupSplash() {
       splash?.classList.add("splash-out", "splash-hidden");
       return;
     }
+    // Der Startbildschirm bleibt, bis der Artikel geladen ist
+    openPendingGoTarget();
     openPendingAppInstallGuide();
     if (openPendingDeviceSync()) {
       splash?.classList.add("splash-out", "splash-hidden");

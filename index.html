@@ -76,7 +76,8 @@
         var prefs = raw ? JSON.parse(raw) : {};
         var hasProfileRaw = false;
         try { hasProfileRaw = Boolean(localStorage.getItem("lauschebaer_profile_v1")); } catch (_pErr) {}
-        if ((!raw && !hasProfileRaw) || (prefs && prefs.onboardingDone === false)) {
+        // Links von den Wissensseiten öffnen auch beim ersten Besuch gleich den Artikel (captureGoTarget, js/onboarding.js)
+        if (((!raw && !hasProfileRaw) || (prefs && prefs.onboardingDone === false)) && location.hash.indexOf("#go=") !== 0) {
           document.documentElement.setAttribute("data-first-run", "1");
         }
         if (prefs && prefs.explorerMode === true) {
