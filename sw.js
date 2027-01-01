@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.72.0-beta-b91-12f32688687f";
+const CACHE_NAME = "lauscher-0.72.0-beta-b91-2a4c17dedb0f";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -218,11 +218,11 @@ const PRECACHE_KEYS = {
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b315aeb94f7f",
   "./css/tablature.css": "./css/tablature.css?h=1bd71f734f50",
   "./css/knowledge-figures.css": "./css/knowledge-figures.css?h=9ca84c13e9fc",
-  "./css/knowledge-figures-timeline.css": "./css/knowledge-figures-timeline.css?h=1a6a27acd360",
+  "./css/knowledge-figures-timeline.css": "./css/knowledge-figures-timeline.css?h=c1f2daf9cc19",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=e023518d5a90",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=e021faab079f",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",

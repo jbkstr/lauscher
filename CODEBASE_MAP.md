@@ -94,9 +94,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–349` GRAFIKEN IM WISSEN (js/knowledge-figures.js)
 
-## `css/knowledge-figures-timeline.css` (153 Zeilen)
+## `css/knowledge-figures-timeline.css` (163 Zeilen)
 
-- `L1–153` GRAFIKEN IM WISSEN: ZEITRASTER, STIMME UND REGISTER
+- `L1–163` GRAFIKEN IM WISSEN: ZEITRASTER, STIMME UND REGISTER
 
 ## `css/color-vision.css` (674 Zeilen)
 
@@ -117,9 +117,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4663–4726` SUCHFELDER: GLASPILLE MIT LUPE
 - `L4727–5102` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
-## `css/forced-colors.css` (494 Zeilen)
+## `css/forced-colors.css` (501 Zeilen)
 
-- `L1–494` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–501` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5839 Zeilen) – Views, Modals & Haupt-Container
 

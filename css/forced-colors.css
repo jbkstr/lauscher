@@ -155,6 +155,13 @@
       fill: var(--hc-paper) !important;
       stroke: var(--hc-ink) !important;
     }
+    .kf-event:not(:has(+ .kf-event-text)) {
+      fill: var(--hc-ink) !important;
+    }
+    :is(.kf-event.is-ghost, .kf-event.is-breath, .is-dim .kf-event) {
+      fill: none !important;
+      stroke-dasharray: 3 2.5 !important;
+    }
     .kf-area.is-active {
       stroke: var(--hc-accent) !important;
       stroke-width: 3 !important;

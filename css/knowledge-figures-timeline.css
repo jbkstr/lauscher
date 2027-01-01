@@ -9,6 +9,16 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Rohsignal über den fünf Vokalen, damit auch „I“ breit genug zum Tippen ist */
+[data-k-figure="voice-vowels"] .k-figure-group {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+[data-k-figure="voice-vowels"] .k-figure-option:first-child {
+  grid-column: 1 / -1;
+}
+
 /* Stimmfächer: „Mezzosopran“ und „Countertenor“ brauchen breitere Kacheln */
 [data-k-figure="voice-ranges"] .k-figure-group.is-tiles {
   grid-template-columns: repeat(auto-fill, minmax(5.8rem, 1fr));
