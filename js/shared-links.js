@@ -57,8 +57,7 @@ function openSharedLinkFromSystem(url) {
   if (!syncCode && !payload) return false;
 
   // Vor dem Ende des Starts und vor der Sprachwahl gilt derselbe Weg wie für Links in der Adresse
-  const welcomeOpen = isWelcomeOnboardingOpen();
-  if (!_sharedLinksReady || (syncCode && welcomeOpen)) {
+  if (!_sharedLinksReady || (syncCode && isWelcomeLanguageStepOpen())) {
     if (syncCode) keepDeviceSyncCodeForLater(syncCode);
     else keepHomeworkForLater(payload);
     return true;
@@ -69,7 +68,7 @@ function openSharedLinkFromSystem(url) {
   }
   document.getElementById("startupSplash")?._activeDismissFn?.();
   if (syncCode) openDeviceSyncWithCode(syncCode);
-  else if (welcomeOpen && !isSharedSettingsPayload(payload)) offerHomeworkInWelcome(payload);
+  else if (isWelcomeOnboardingOpen() && !isSharedSettingsPayload(payload)) offerHomeworkInWelcome(payload);
   else openHomeworkStartModal(payload);
   return true;
 }

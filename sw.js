@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.72.0-beta-b91-104c45a081bf";
+const CACHE_NAME = "lauscher-0.72.0-beta-b91-73093d47f1c6";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -335,7 +335,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=322f303d8731",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=a6cff16715b9",
+  "./js/onboarding.js": "./js/onboarding.js?h=b84ad3230f44",
   "./js/exam-setup.js": "./js/exam-setup.js?h=1e7c1705cae9",
   "./js/exam.js": "./js/exam.js?h=263f0f963a5b",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -369,7 +369,7 @@ const PRECACHE_KEYS = {
   "./js/sync-merge.js": "./js/sync-merge.js?h=194449bf0a93",
   "./js/device-sync.js": "./js/device-sync.js?h=86f712ad40b1",
   "./js/settings-share.js": "./js/settings-share.js?h=5e92fb262de1",
-  "./js/shared-links.js": "./js/shared-links.js?h=6c5947003e95",
+  "./js/shared-links.js": "./js/shared-links.js?h=99493f58053a",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=cfc1d2a5e965",
   "./js/why-sound.js": "./js/why-sound.js?h=0e7bd9128ac5",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",

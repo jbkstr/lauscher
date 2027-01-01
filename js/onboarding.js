@@ -825,7 +825,14 @@ function openFirstRunOnboarding() {
   // Wer die Liste schon per Tastatur bedient, behält seinen Platz
   if (!document.activeElement?.closest?.("#welcomeLangList")) focusWelcomeStep(getActiveWelcomeWizardSteps()[startStep]);
   if (earlyLanguageBtn?.dataset?.welcomeLang && startStep === 0) selectWelcomeLanguage(earlyLanguageBtn.dataset.welcomeLang, earlyLanguageBtn);
+  // Ohne Sprachwahl gibt es keinen späteren Schritt, der einen Abgleich-Link aufnimmt
+  if (startStep > 0) openPendingDeviceSync();
   return true;
+}
+
+/** Steht im Assistenten noch die Sprachwahl an? Erst danach öffnet sich ein Abgleich-Link. */
+function isWelcomeLanguageStepOpen() {
+  return isWelcomeOnboardingOpen() && _welcomeOnboardingState.currentStep === 0;
 }
 
 function applyRestoredNativeAppState() {

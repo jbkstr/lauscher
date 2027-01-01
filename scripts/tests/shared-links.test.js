@@ -45,8 +45,10 @@ module.exports = (t) => {
     const state = ctx.resetAppState();
     const calls = [];
     let welcome = false;
+    let languageOpen = false;
     sb.isDeviceSyncAvailable = () => true;
     sb.isWelcomeOnboardingOpen = () => welcome;
+    sb.isWelcomeLanguageStepOpen = () => welcome && languageOpen;
     sb.keepDeviceSyncCodeForLater = code => calls.push(["sync später", code]);
     sb.keepHomeworkForLater = hw => calls.push(["Übung später", hw.mode]);
     sb.openDeviceSyncWithCode = code => calls.push(["sync", code]);
@@ -66,6 +68,8 @@ module.exports = (t) => {
     assert.deepStrictEqual(last("https://lauscher.app/#hw=m=gibtsnicht"), []);
     welcome = true;
     assert.deepStrictEqual(last(hw), [["Assistent", "interval-melodic"]]);
+    assert.deepStrictEqual(last(sync), [["sync", code]], "nach der Sprachwahl geht das Blatt gleich auf");
+    languageOpen = true;
     assert.deepStrictEqual(last(sync), [["sync später", code]]);
     welcome = false;
     state.exam = { active: true };
