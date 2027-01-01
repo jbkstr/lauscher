@@ -61,6 +61,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/piano-comping.js": "i18n/phrases-tools.js",
     "js/knowledge-figures.js": "i18n/phrases-tools.js",
     "js/knowledge-figures-chords.js": "i18n/phrases-tools.js",
+    "js/knowledge-figures-scales.js": "i18n/phrases-tools.js",
     "js/knowledge-figures-keys.js": "i18n/phrases-tools.js",
     "js/knowledge-figures-rhythm.js": "i18n/phrases-tools.js",
     "js/knowledge-figures-notation.js": "i18n/phrases-tools.js",

@@ -5666,27 +5666,6 @@ button.account-row:focus-visible {
   gap: 0.35rem 0.5rem;
 }
 
-/* Modi & Tonleitern: Schrittfolge steht immer komplett in einer Zeile unter ihrer Überschrift */
-.knowledge-card .k-step-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.08rem;
-}
-
-.k-step-formula {
-  display: block;
-  max-width: 100%;
-  white-space: nowrap;
-  font-family: inherit;
-  font-size: min(0.84rem, 3.8vw);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--raccoon-dark);
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
 .k-nowrap {
   white-space: nowrap;
 }
@@ -5935,7 +5914,6 @@ button.account-row:focus-visible {
 
 /* Innere Info-, Vergleichs- & Labor-Boxen: Flächenkontrast statt doppelter 1-px-Rahmen */
 #viewKnowledgeDetail .k-meta-box,
-#viewKnowledgeDetail .k-ratio-explain-box,
 #viewKnowledgeDetail .article-highlight-box,
 #viewKnowledgeDetail .k-compare-box,
 #viewKnowledgeDetail .physics-fact-item,
@@ -5962,7 +5940,6 @@ button.account-row:focus-visible {
 }
 
 #viewKnowledgeDetail .k-meta-box,
-#viewKnowledgeDetail .k-ratio-explain-box,
 #viewKnowledgeDetail .article-highlight-box,
 #viewKnowledgeDetail .k-compare-box,
 #viewKnowledgeDetail .physics-fact-item,
@@ -5983,12 +5960,6 @@ button.account-row:focus-visible {
 #viewKnowledgeDetail .nts-card,
 #viewKnowledgeDetail .k-sibling-bar {
   background: var(--bg-base);
-}
-
-#viewKnowledgeDetail .k-ratio-explain-box {
-  font-size: 0.76rem;
-  color: var(--raccoon-dark);
-  line-height: 1.4;
 }
 
 #viewKnowledgeDetail .k-meta-box,
@@ -6014,7 +5985,6 @@ button.account-row:focus-visible {
 }
 
 #viewKnowledgeDetail .article-highlight-box,
-#viewKnowledgeDetail .k-ratio-explain-box,
 #viewCategoryHelp .article-highlight-box {
   background: var(--sage-soft);
 }

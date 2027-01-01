@@ -74,6 +74,10 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures"],
     check: () => typeof CHORD_LEXICON_SYMBOLS !== "undefined"
   },
+  "knowledge-figures-scales": {
+    deps: ["knowledge-figures"],
+    check: () => typeof SCALE_FIGURE_INTERVALS !== "undefined"
+  },
   "knowledge-figures-keys": {
     deps: ["knowledge-figures"],
     check: () => typeof getFigureKey === "function"
@@ -96,8 +100,8 @@ const LAZY_MODULE_SPECS = {
   },
   "knowledge-ui": {
     deps: [
-      "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-keys", "knowledge-figures-rhythm", "knowledge-figures-notation",
-      "knowledge-figures-marks", "knowledge-figures-tablature"
+      "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-keys",
+      "knowledge-figures-rhythm", "knowledge-figures-notation", "knowledge-figures-marks", "knowledge-figures-tablature"
     ],
     check: () => typeof renderKnowledgeHub === "function"
   },
