@@ -339,6 +339,15 @@
     welcome("first-sound-right", "welcomeStepFirstSound", () => Object.assign(B.welcomeFirstSound, firstSound, { answer: "up" }));
     welcome("first-sound-wrong", "welcomeStepFirstSound", () => Object.assign(B.welcomeFirstSound, firstSound, { target: "down", answer: "up" }));
     welcome("profile", "welcomeStepProfile");
+    // Das Blatt liegt über dem Assistenten, gemessen wird nur das Blatt
+    welcome("device-sync", "welcomeStepFirstSound");
+    const syncInWelcome = screens.at(-1);
+    const openWelcome = syncInWelcome.open;
+    syncInWelcome.open = async function () {
+      await openWelcome.call(this);
+      w.openAccountSheet("sync");
+      return modalRoots(d, "accountSheetBackdrop");
+    };
     welcome("start", "welcomeStepFocus");
     welcome("start-new", "welcomeStepFocus", () => w.chooseWelcomeStart("new"));
     welcome("start-known", "welcomeStepFocus", () => w.chooseWelcomeStart("known"));

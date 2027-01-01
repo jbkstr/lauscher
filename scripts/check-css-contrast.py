@@ -202,6 +202,7 @@ OPACITY_EXEMPT = {
     # Kurzer Zustand
     ".metro-tap-circle.is-beat-muted": "Aufblitzen unter 0,3 s je Schlag",
     # Grafik und Zierde ohne Schrift
+    "#heroStaffReflection": "Nur der dekorative Lichtreflex über den Notenlinien (SVG, aria-hidden)",
     ".freq-spec-fill": "Balken im Frequenzspektrum",
     ".inst-range-mid-tick": "Teilstrich",
     ".cat-chevron": "Zierpfeil ›",
