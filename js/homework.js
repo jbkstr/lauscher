@@ -737,7 +737,8 @@ function getHomeworkShareBaseUrl() {
   if (isNative || (proto !== "https:" && proto !== "http:") || isLocal || getWebMoveRole() === "old") {
     return fallback;
   }
-  return `${window.location.origin}${window.location.pathname}`;
+  // Ohne „index.html“: Nur die reine Startadresse kann Android in der App öffnen (js/shared-links.js)
+  return `${window.location.origin}${window.location.pathname.replace(/index\.html$/, "")}`;
 }
 
 function buildHomeworkShareUrl(payload) {
@@ -1315,6 +1316,8 @@ function openHomeworkStartModal(hw, { fromUrl = false } = {}) {
       : ((typeof getStaticI18nText === "function" ? getStaticI18nText("homework.saveExerciseBtn") : "") || tr("Übung merken", "Save exercise"));
   }
 
+  renderSharedLinkAppHint("homeworkStartAppHint", { show: fromUrl, hash: encodeHomeworkHash(clean) });
+
   const prevModal = getOpenModalName();
   setModalVisibility("homeworkStart");
   if (prevModal) replaceAppHistory("homeworkStart");
@@ -1440,6 +1443,7 @@ function initHomeworkControls() {
       closeActiveModal();
     }
   });
+  document.getElementById("homeworkStartCopyBtn")?.addEventListener("click", () => copyReceivedSettingsLink(_activeHomeworkStartData));
   document.getElementById("homeworkStartSaveMixBtn")?.addEventListener("click", (e) => {
     if (!_activeHomeworkStartData) return;
     if (isHomeworkPathPayload(_activeHomeworkStartData)) {

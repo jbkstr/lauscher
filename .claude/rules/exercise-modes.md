@@ -115,7 +115,7 @@ Die Kurz-Checkliste für neue Modi steht in [architecture.md](architecture.md). 
 - `SHARED_SETTINGS_FIELDS` legt Kürzel und Werte fest. Kürzel nie umbenennen oder neu vergeben, sie stehen in verschickten Links. Neue Einstellung: dort, in `readCurrentSharedSettings`, `applySharedSettings` und `SHARED_PROFILE_KEYS`/`SHARED_APP_SETTING_KEYS` (Rückgängig) ergänzen. Der längste Link bleibt bei höchstens 213 Byte (Test).
 - Nie in den Link: Name, PIN, Übungsstand, Ergebnisse, Statistik, Sprache, Farbschema, Geräte-Einstellungen. Was fehlt, bleibt beim Empfänger unverändert.
 - Übernehmen immer erst nach der Karte `#settingsReceiveBackdrop` (nennt nur Änderungen, Eltern-PIN davor, `showUndoToast` danach). Beim ersten Start zeigt der Willkommens-Assistent stattdessen `welcomeStepShared` und lässt Profil und Einstieg aus.
-- „Link einfügen“ (`parseSharedLinkText`) nimmt auch Hausaufgaben und ganze Nachrichten, weil gescannte Links im Browser statt in der installierten App landen.
+- „Link einfügen“ (`parseSharedLinkText`) nimmt auch Hausaufgaben und ganze Nachrichten. Gebraucht wird es vor allem in der Web-App vom Home-Bildschirm auf dem iPhone, in der kein Link von selbst ankommt. Links in den Apps öffnen: js/shared-links.js, `--topic native-apps#geteilte-links`.
 - Öffnet sich eine Karte aus der Adresse, wird der Hash sofort geleert. Sonst öffnet `history.back()` sie beim Schließen erneut.
 
 ## Tutorials (js/tutorial.js, js/tutorial-recipes.js)

@@ -334,6 +334,7 @@ const LAUSCHER_LEGAL_DOCS = {
 </table></div>
 <p>Die iOS-App (auch auf iPad und Apple-Silicon-Macs) fragt bei Bedarf nach der Mikrofonfreigabe, wenn du das Stimmgerät oder eine Singübung startest, nach der Erlaubnis für Benachrichtigungen, wenn du die Übe-Erinnerung einschaltest, sowie nach der Bluetooth-Freigabe, wenn du in den MIDI-Einstellungen nach einem kabellosen Bluetooth-MIDI-Instrument suchst (gespielte Töne werden nicht aufgezeichnet oder übertragen; USB-MIDI funktioniert ohne zusätzliche Abfrage). Den Standort nutzt sie nicht.</p>
 <p>Beim Üben senden die installierten Apps weder Ton noch Lernprofil an mich. Eine Verbindung zu lauscher.app bauen sie nur auf, wenn du den Abgleich zwischen deinen Geräten nutzt. Dabei verarbeitet Cloudflare deine Verbindungsdaten (Abschnitte 4 und 6).</p>
+<p><strong>Geteilte Links in der Android-App.</strong> Damit geteilte Links direkt in der App öffnen können, prüft Android selbst, etwa bei der Installation, ob App und Website zusammengehören. Dafür wird eine öffentliche Datei auf lauscher.app abgerufen, möglicherweise über Dienste von Google. Dein Lernprofil und die Inhalte deiner Links gehören nicht dazu. In den Einstellungen wählst du, ob Links in der App oder im Browser öffnen.</p>
 
 <h3>8. Wie Lauscher Aufgaben auswählt</h3>
 <p>Lauscher wertet deinen Lernstand auf deinem Gerät aus und lässt dich zum Beispiel schwierige Aufgaben häufiger üben. Diese Auswahl hat keine rechtlichen oder ähnlich erheblichen Folgen für dich (Art. 22 DSGVO). Ich verkaufe keine Daten und erstelle keine Werbeprofile. Die App enthält keine Werbe-, Analyse- oder Tracking-Bibliotheken.</p>
@@ -514,6 +515,7 @@ const LAUSCHER_LEGAL_DOCS = {
 </table></div>
 <p>The iOS app (including on iPad and Apple Silicon Macs) requests microphone access if needed when you start the tuner or a singing exercise, permission for notifications when you turn on practice reminders, and Bluetooth access only when you search for a wireless Bluetooth MIDI instrument in MIDI settings (played notes are never recorded or transmitted; USB MIDI works without an extra prompt). It does not use location.</p>
 <p>When you practice, the installed apps send me neither audio nor your learning profile. They only connect to lauscher.app if you use syncing between your devices. Cloudflare then processes your connection data (sections 4 and 6).</p>
+<p><strong>Shared links in the Android app.</strong> So that shared links can open directly in the app, Android itself checks, for example during installation, whether the app and the website belong together. For this, a public file on lauscher.app is requested, possibly through Google services. Your learning profile and the contents of your links are not part of this. In the settings you choose whether links open in the app or in the browser.</p>
 
 <h3>8. How Lauscher selects tasks</h3>
 <p>Lauscher uses your progress on your device to give you more practice with tasks you find difficult. This selection has no legal or similarly significant effects on you (Art. 22 GDPR). I do not sell data or create advertising profiles. The app contains no advertising, analytics or tracking libraries.</p>

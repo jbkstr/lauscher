@@ -18749,6 +18749,22 @@ registerColocatedStatic({
     ko: "적용",
     hu: "Átvétel"
   },
+  "sharedLinks.openHint": {
+    de: "Hast du die Lauscher-App? Dann kannst du den Link auch dort öffnen.",
+    en: "Do you have the Lauscher app? Then you can open the link there, too."
+  },
+  "sharedLinks.openBtn": {
+    de: "In der App öffnen",
+    en: "Open in the app"
+  },
+  "settings.sharedLinksTitle": {
+    de: "Geteilte Links in der App öffnen",
+    en: "Open shared links in the app"
+  },
+  "settings.sharedLinksSub": {
+    de: "Hausaufgaben, Einstellungen und Geräte-Abgleich. Ausgeschaltet öffnet sie dein Browser.",
+    en: "Homework, settings and device sync. When off, they open in your browser."
+  },
   "settingsReceive.appHint": {
     de: "Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.",
     en: "Do you have Lauscher installed as an app? Then copy the link and paste it there: Settings → “Paste link”.",

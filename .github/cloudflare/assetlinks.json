@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.jbkstr.lauscher",
+      "sha256_cert_fingerprints": [
+        "58:B1:CA:4E:A5:A0:25:5B:F7:B5:45:44:89:F9:44:9A:DD:F1:8F:3A:99:58:84:90:E1:DE:FE:B0:38:66:D8:13"
+      ]
+    }
+  }
+]

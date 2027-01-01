@@ -306,6 +306,8 @@ updates = {
         "UIInterfaceOrientationLandscapeRight",
     ],
     "ITSAppUsesNonExemptEncryption": False,
+    # Geteilte Links aus „In der App öffnen“ (js/shared-links.js)
+    "CFBundleURLTypes": [{"CFBundleURLName": "de.jbkstr.lauscher", "CFBundleURLSchemes": ["lauscher"]}],
 }
 
 for key, value in updates.items():
@@ -316,7 +318,7 @@ for key, value in updates.items():
 if changed:
     with plist_path.open("wb") as f:
         plistlib.dump(data, f, sort_keys=False)
-    print("  → Info.plist aktualisiert (StatusBarAppearance, Mikrofon- & Bluetooth-MIDI-Hinweis, Hoch-/Querformat)")
+    print("  → Info.plist aktualisiert (StatusBarAppearance, Mikrofon- & Bluetooth-MIDI-Hinweis, Hoch-/Querformat, lauscher://-Links)")
 PYEOF
 fi
 

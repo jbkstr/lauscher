@@ -698,7 +698,8 @@ function openTeachersPage() {
 
 function openWebVersionPage() {
   const a = document.createElement("a");
-  a.href = LAUSCHER_WEB_URL;
+  // Mit Dateiname: Die reine Startadresse gibt Android an die App zurück (js/shared-links.js)
+  a.href = `${LAUSCHER_WEB_URL}index.html`;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
   document.body?.appendChild?.(a);

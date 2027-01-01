@@ -397,6 +397,7 @@ function bindWelcomeOnboardingControls() {
   document.getElementById("welcomeSharedCopyBtn")?.addEventListener("click", () => {
     copyReceivedSettingsLink(_welcomeOnboardingState.shared?.payload);
   });
+  document.getElementById("welcomeHomeworkCopyBtn")?.addEventListener("click", () => copyReceivedSettingsLink(_welcomeOnboardingState.homework));
   document.getElementById("welcomeHomeworkLaunchBtn")?.addEventListener("click", launchWelcomeHomework);
   document.getElementById("welcomeHomeworkLaterBtn")?.addEventListener("click", postponeWelcomeHomework);
   ["welcomeStartNewBtn", "welcomeStartChildBtn", "welcomeStartKnownBtn"].forEach(id => {
@@ -584,7 +585,7 @@ function renderWelcomeSharedStep() {
     titleEl.classList.toggle("hidden", !shared.payload.title);
   }
   renderSharedSettingsList(document.getElementById("welcomeSharedList"), shared.payload.values, { baseline: shared.baseline, firstRun: true });
-  document.getElementById("welcomeSharedAppHint")?.classList.toggle("hidden", !shared.fromUrl || !shouldShowInstalledAppHint());
+  renderSharedLinkAppHint("welcomeSharedAppHint", { show: shared.fromUrl, hash: encodeHomeworkHash(shared.payload) });
 }
 
 function acceptWelcomeSharedSettings() {
@@ -647,6 +648,7 @@ function renderWelcomeHomeworkStep() {
   setText("welcomeHomeworkModeTitle", getHomeworkSummaryTitle(hw));
   renderHomeworkCardChips(document.getElementById("welcomeHomeworkChips"), hw);
   renderHomeworkNote("welcomeHomeworkNote", "welcomeHomeworkNoteText", hw);
+  renderSharedLinkAppHint("welcomeHomeworkAppHint", { show: true, hash: encodeHomeworkHash(hw) });
   const mascot = document.getElementById("welcomeHomeworkMascot");
   if (mascot) mascot.innerHTML = getMascotSVG("happy", { slot: "homework" });
 }
@@ -917,6 +919,7 @@ function initStartupSplash() {
   const welcome = document.getElementById("welcomeOnboarding");
 
   const continueAfterRestoreCheck = () => {
+    markSharedLinksReady();
     if (isFirstRunOnboardingNeeded() && welcome) {
       if (splash) {
         splash.classList.add("splash-out");

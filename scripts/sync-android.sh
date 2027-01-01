@@ -546,6 +546,47 @@ if s_new != s:
     open(path, "w", encoding="utf-8").write(s_new)
     print("  → Android-Widget-Receiver im AndroidManifest aktualisiert")
 PYEOF
+
+  # Geteilte Links (js/shared-links.js). Eigene Aliase, damit SharedLinksPlugin nur die Web-Links abschalten kann.
+  # Nur die reine Startadresse: /android, /entdecken, /lehrkraefte und /index.html bleiben immer im Browser
+  python3 - "$MANIFEST" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+block = """        <!-- LAUSCHER_SHARED_LINKS v1 -->
+        <activity-alias
+            android:name="de.jbkstr.lauscher.WebLinkActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="lauscher.app" android:path="/" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="de.jbkstr.lauscher.AppLinkActivity"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="lauscher" android:host="open" />
+            </intent-filter>
+        </activity-alias>
+        <!-- LAUSCHER_SHARED_LINKS_END -->"""
+pattern = re.compile(r'[ \t]*<!-- LAUSCHER_SHARED_LINKS v\d+ -->.*?<!-- LAUSCHER_SHARED_LINKS_END -->', re.DOTALL)
+if pattern.search(s):
+    s_new = pattern.sub(lambda _m: block, s, count=1)
+else:
+    s_new = re.sub(r"[ \t]*</application>", lambda _m: block + "\n    </application>", s, count=1)
+if s_new != s:
+    open(path, "w", encoding="utf-8").write(s_new)
+    print("  → Empfang geteilter Links im AndroidManifest eingetragen")
+PYEOF
 fi
 
 # Version aus version.js → versionName / versionCode in android/app/build.gradle
@@ -596,6 +637,7 @@ ANDROID_JAVA_DIR="$TARGET_DIR/android/app/src/main/java/de/jbkstr/lauscher"
 RAW_PLUGIN_SRC="$REPO_ROOT/scripts/android/RawAudioTunerPlugin.java"
 MIDI_PLUGIN_SRC="$REPO_ROOT/scripts/android/MidiInputPlugin.java"
 WAKE_GUARD_SRC="$REPO_ROOT/scripts/android/WebViewWakeGuard.java"
+SHARED_LINKS_SRC="$REPO_ROOT/scripts/android/SharedLinksPlugin.java"
 WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"
 WIDGETS_RES_DIR="$REPO_ROOT/scripts/android/res"
 if [ -d "$ANDROID_JAVA_DIR" ]; then
@@ -606,6 +648,7 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
     cp "$MIDI_PLUGIN_SRC" "$ANDROID_JAVA_DIR/MidiInputPlugin.java"
   fi
   cp "$WAKE_GUARD_SRC" "$ANDROID_JAVA_DIR/WebViewWakeGuard.java"
+  cp "$SHARED_LINKS_SRC" "$ANDROID_JAVA_DIR/SharedLinksPlugin.java"
   if [ -d "$WIDGETS_JAVA_DIR" ]; then
     for JAVA_FILE in "$WIDGETS_JAVA_DIR"/*.java; do
       [ -f "$JAVA_FILE" ] || continue
@@ -614,7 +657,7 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
   fi
   MAIN_ACTIVITY="$ANDROID_JAVA_DIR/MainActivity.java"
   # Marker LAUSCHER_MAIN_ACTIVITY: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden
-  if [ -f "$MAIN_ACTIVITY" ] && ! grep -q "LAUSCHER_MAIN_ACTIVITY v3" "$MAIN_ACTIVITY"; then
+  if [ -f "$MAIN_ACTIVITY" ] && ! grep -q "LAUSCHER_MAIN_ACTIVITY v4" "$MAIN_ACTIVITY"; then
     cat > "$MAIN_ACTIVITY" <<'EOF'
 package de.jbkstr.lauscher;
 
@@ -624,7 +667,7 @@ import android.webkit.WebView;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 
-// LAUSCHER_MAIN_ACTIVITY v3: von scripts/sync-android.sh geschrieben
+// LAUSCHER_MAIN_ACTIVITY v4: von scripts/sync-android.sh geschrieben
 public class MainActivity extends BridgeActivity {
     private WebViewWakeGuard wakeGuard;
 
@@ -633,6 +676,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RawAudioTunerPlugin.class);
         registerPlugin(MidiInputPlugin.class);
         registerPlugin(LauscherWidgetsPlugin.class);
+        registerPlugin(SharedLinksPlugin.class);
+        SharedLinksPlugin.dropStaleLink(getIntent(), savedInstanceState);
         super.onCreate(savedInstanceState);
         lockWebViewTextZoom();
         LauscherWidgetsPlugin.dispatchFromIntent(getIntent());

@@ -84,7 +84,8 @@ function reportWebMoveNotReached() {
 function startWebMove() {
   _webMoveDelivered = false;
   // Ohne noopener: Der neue Tab meldet sich über window.opener
-  _webMoveTarget = window.open(`${WEB_MOVE_NEW_ORIGIN}/${WEB_MOVE_HASH}`, "lauscherWebMove");
+  // Mit Dateiname: Die reine Startadresse kann Android statt im neuen Tab in der installierten App öffnen (js/shared-links.js)
+  _webMoveTarget = window.open(`${WEB_MOVE_NEW_ORIGIN}/index.html${WEB_MOVE_HASH}`, "lauscherWebMove");
   if (!_webMoveTarget) {
     reportWebMoveNotReached();
     return;

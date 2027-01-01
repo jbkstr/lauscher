@@ -60,7 +60,7 @@ module.exports = (t) => {
       listeners.message(ready);
       assert.strictEqual(popup.sent.length, 0, "ohne Tipp keine Übergabe");
       clicks.homeMoveBtn();
-      assert.deepStrictEqual(opened, [`${NEW}/#umzug`]);
+      assert.deepStrictEqual(opened, [`${NEW}/index.html#umzug`]);
       listeners.message({ ...ready, origin: "https://example.com" });
       listeners.message({ ...ready, source: fakeWindow() });
       listeners.message({ ...ready, data: null });
