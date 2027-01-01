@@ -18,6 +18,20 @@ const LAUSCHER_WHATS_NEW_MAX_RELEASES = 5;
 
 const LAUSCHER_WHATS_NEW_RELEASES = [
   {
+    version: "0.73.0-beta",
+    date: "2027-01-01",
+    de: [
+      "Verbundene Geräte gleichen sich jetzt regelmäßig ab: etwa alle fünf Minuten, solange Lauscher offen ist. Nie mitten in einer Übung oder Prüfung.",
+      "Lieber selbst entscheiden? Schalte „Automatisch abgleichen“ aus: Konto → Lokal & Privat → „Geräte abgleichen“. Dann gleicht dieses Gerät nur ab, wenn du auf „Jetzt abgleichen“ tippst.",
+      "Geteilte Links öffnen sich, wo du möchtest: In der Android-App wählst du unter Einstellungen → App & Daten, ob Hausaufgaben, Einstellungen und Abgleich-Links in der App oder im Browser aufgehen."
+    ],
+    en: [
+      "Connected devices now sync regularly: about every five minutes while Lauscher is open. Never in the middle of an exercise or exam.",
+      "Prefer to decide for yourself? Turn off “Sync automatically” under Account → Local & Private → “Sync devices”. This device then only syncs when you tap “Sync now”.",
+      "Shared links open where you want: in the Android app, choose under Settings → App & Data whether homework, settings and sync links open in the app or in your browser."
+    ]
+  },
+  {
     version: "0.72.0-beta",
     date: "2027-01-01",
     de: [
@@ -79,24 +93,6 @@ const LAUSCHER_WHATS_NEW_RELEASES = [
       "New “Answers” chip across many listening exercises: practice only the answers you choose or your recent mix-ups — also offered right after a mistake.",
       "“Listen a little longer” after your first day in a learning path, gentler starts for melodic intervals, and new own-song and reading-music steps in learning paths.",
       "Refreshed app icon and redesigned bonus themes (“Concert Hall” in velvet and gold, “Analog Studio” in brushed metal)."
-    ]
-  },
-  {
-    version: "0.68.0-beta",
-    date: "2026-12-30",
-    de: [
-      "Neue Übungen: „Welcher Akkord passt?“ (Kadenzen), „Tonleitern bilden“ (Noten) und „Stell dir die Quinte vor“ fürs innere Hören ohne Mikrofon.",
-      "Sanfter Einstieg und Wiedereinstieg: Beim ersten Start beginnt alles mit einem Klang; nach einer längeren Pause begrüßt dich Lauschebär mit drei leichten Aufgaben ohne Druck.",
-      "Freiwillige Hörhilfen für Dur/Moll und Quarte/Quinte sowie eine neue Hörlektion für deine ersten vier Intervalle.",
-      "„Nur hören“ klappt jetzt komplett ohne Hinsehen (mit klingender Lösung und aktivem Bildschirm), und der automatische Hörvergleich nach Fehlern ist standardmäßig an.",
-      "Lernpfade zeigen jetzt anschaulich, wie Häkchen entstehen, und machen beim Weiterüben genau dort weiter, wo du aufgehört hast."
-    ],
-    en: [
-      "New exercises: “Which chord fits?” (Cadences), “Writing scales” (Notation), and “Imagine the fifth” for inner hearing without a microphone.",
-      "Gentle start and return: first launch begins with a sound right away, and after a longer break Lauschebär welcomes you back with three easy, no-pressure tasks.",
-      "Voluntary listening comparisons for major/minor and fourths/fifths, plus a new listening lesson for your first four intervals.",
-      "“Listen Only” now works without looking at the screen (with audible answers and screen wake lock), and automatic comparison after mistakes is on by default.",
-      "Learning paths now explain visually how checkmarks work and pick up right where you left off."
     ]
   }
 ];
