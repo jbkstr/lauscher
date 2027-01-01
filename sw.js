@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-e71a0a1899f9";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-845b4f255e08";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -202,7 +202,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=ba6fa51324cb",
+  "./index.html": "./index.html?h=71873d90e0fd",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=9e76c9c0f133",
   "./privacy.html": "./privacy.html?h=13232da4c36a",
@@ -237,8 +237,8 @@ const PRECACHE_KEYS = {
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=183367ab84cc",
   "./i18n.js": "./i18n.js?h=176349948d0a",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=2ed774d6e679",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=f3b3813c21e8",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=70ca5e331453",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=fac9886cef54",
   "./knowledge.js": "./knowledge.js?h=00cfe5d65bb1",
   "./version.js": "./version.js?h=579c46ad0729",
   "./js/music-utils.js": "./js/music-utils.js?h=13cf291401c0",
@@ -511,7 +511,7 @@ const RUNTIME_KEY_BY_HREF = new Map(
 );
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
-const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html"].map((url) => new URL(url, self.location).href));
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg"].map((url) => new URL(url, self.location).href));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL("./android/", self.location).href;
 

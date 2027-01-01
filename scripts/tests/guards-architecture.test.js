@@ -444,6 +444,28 @@ module.exports = (t) => {
     assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
   });
 
+  t.test("Suche und Teilen: Sitemap, Vorschaubild und Beschreibungen passen zu den Seiten", { tier: "fast" }, () => {
+    const dir = path.join(ROOT, ".github/cloudflare");
+    const pages = { "": "index.html", entdecken: "discover.html", lehrkraefte: "teachers.html", android: "android.html" };
+    const addresses = [...fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    assert.deepEqual(addresses.sort(), Object.keys(pages).map(page => `https://lauscher.app/${page}`).sort());
+    assert.match(fs.readFileSync(path.join(dir, "robots.txt"), "utf8"), /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
+    for (const [page, file] of Object.entries(pages)) {
+      const html = read(file);
+      const value = (attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
+      assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
+      assert.equal(value("property", "og:url"), `https://lauscher.app/${page}`, `${file}: og:url`);
+      assert.equal(value("property", "og:title"), html.match(/<title>([^<]+)</)[1], `${file}: og:title`);
+      assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
+      assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
+      assert.equal(value("property", "og:image"), "https://lauscher.app/share-preview.jpg", `${file}: og:image`);
+    }
+    const deploy = read(".github/workflows/deploy.yml");
+    for (const file of ["robots.txt", "sitemap.xml", "share-preview.jpg"]) {
+      assert.ok(fs.existsSync(path.join(dir, file)) && deploy.includes(`.github/cloudflare/${file} `), `${file} geht nicht online`);
+    }
+  });
+
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {
     const html = read("index.html").replace(/<!--[\s\S]*?-->/g, "");
     // Ein festes <meta> mit CSP schaltet Chromes Vorausladen ab: Alle Skripte laden dann einzeln nacheinander

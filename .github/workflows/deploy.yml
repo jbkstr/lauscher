@@ -120,6 +120,8 @@ jobs:
         run: |
           set -euo pipefail
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
+          # Für Suchmaschinen und die Vorschau beim Teilen, nur auf lauscher.app
+          cp .github/cloudflare/robots.txt .github/cloudflare/sitemap.xml .github/cloudflare/share-preview.jpg _site/
           cp -R _apk/android _site/android
           # Damit Android geteilte Links an die installierte App geben darf (js/shared-links.js)
           mkdir -p _site/.well-known
@@ -159,7 +161,7 @@ jobs:
           check() {
             local page source
             # release.js mitprüfen: Nach einem Android-Release ändert sich nur diese Datei
-            for page in sw.js android-page/release.js .well-known/assetlinks.json; do
+            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml share-preview.jpg; do
               curl -fsS --max-time 20 "https://lauscher.app/$page" -o live && cmp -s live "_site/$page" ||
                 { problem="lauscher.app/$page zeigt den neuen Stand nicht."; return 1; }
             done

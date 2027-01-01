@@ -5,8 +5,8 @@
 
 registerColocatedStatic({
   "app.title": {
-    de: "Lauscher • Genauer hinhören.",
-    en: "Lauscher • Listen a little closer.",
+    de: "Lauscher • Gehörbildung und Musiktheorie üben",
+    en: "Lauscher • Practice ear training and music theory",
     fr: "Lauscher • Écouter d’un peu plus près.",
     es: "Lauscher • Escucha un poco más de cerca.",
     it: "Lauscher • Ascolta un po’ più da vicino.",
