@@ -82,30 +82,32 @@
         if (prefs && prefs.explorerMode === true) {
           document.documentElement.setAttribute("data-explorer-mode", "1");
         }
-        var lang = (prefs.language === "ar" || prefs.language === "cs" || prefs.language === "da" || prefs.language === "el" || prefs.language === "en" || prefs.language === "es" || prefs.language === "fi" || prefs.language === "fr" || prefs.language === "hu" || prefs.language === "it" || prefs.language === "ja" || prefs.language === "ko" || prefs.language === "nl" || prefs.language === "no" || prefs.language === "pl" || prefs.language === "pt" || prefs.language === "sv" || prefs.language === "tr" || prefs.language === "uk" || prefs.language === "ur") ? prefs.language : "de";
+        // Erster Besuch: lauscher.app/fr startet auf Französisch usw. (getFirstVisitLanguage, js/themes-mascot.js)
+        var want = raw || hasProfileRaw ? prefs.language : location.pathname.slice(1);
+        var lang = (want === "ar" || want === "cs" || want === "da" || want === "el" || want === "en" || want === "es" || want === "fi" || want === "fr" || want === "hu" || want === "it" || want === "ja" || want === "ko" || want === "nl" || want === "no" || want === "pl" || want === "pt" || want === "sv" || want === "tr" || want === "uk" || want === "ur") ? want : "de";
         document.documentElement.lang = (lang === "no") ? "nb" : (lang === "pt") ? "pt-BR" : lang;
         document.documentElement.dir = (lang === "ur" || lang === "ar") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);
         if (lang === "en") document.title = "Lauscher • Practice ear training and music theory";
-        else if (lang === "es") document.title = "Lauscher • Escucha un poco más de cerca.";
-        else if (lang === "fr") document.title = "Lauscher • Écouter d’un peu plus près.";
-        else if (lang === "it") document.title = "Lauscher • Ascolta un po’ più da vicino.";
-        else if (lang === "nl") document.title = "Lauscher • Luister iets aandachtiger.";
-        else if (lang === "da") document.title = "Lauscher • Lyt lidt nærmere.";
-        else if (lang === "no") document.title = "Lauscher • Lytt litt nøyere.";
-        else if (lang === "pl") document.title = "Lauscher • Wsłuchaj się uważniej.";
-        else if (lang === "cs") document.title = "Lauscher • Poslouchej o kousek pozorněji.";
-        else if (lang === "hu") document.title = "Lauscher • Fülelj egy kicsit jobban.";
-        else if (lang === "tr") document.title = "Lauscher • Biraz daha dikkatli dinle.";
-        else if (lang === "uk") document.title = "Lauscher • Прислухайся трохи уважніше.";
-        else if (lang === "ur") document.title = "Lauscher • ذرا غور سے سنیں۔";
-        else if (lang === "ar") document.title = "Lauscher • استمع بتركيز أكبر.";
-        else if (lang === "sv") document.title = "Lauscher • Lyssna lite noggrannare.";
-        else if (lang === "el") document.title = "Lauscher • Άκου λίγο πιο προσεκτικά.";
-        else if (lang === "fi") document.title = "Lauscher • Kuuntele hieman tarkemmin.";
-        else if (lang === "pt") document.title = "Lauscher • Ouça com um pouco mais de atenção.";
-        else if (lang === "ja") document.title = "Lauscher • もう少し、耳をすませて。";
-        else if (lang === "ko") document.title = "Lauscher • 조금 더 귀 기울여 들어요.";
+        else if (lang === "es") document.title = "Lauscher • Entrenamiento auditivo y teoría musical";
+        else if (lang === "fr") document.title = "Lauscher • Formation de l’oreille et théorie musicale";
+        else if (lang === "it") document.title = "Lauscher • Allenamento dell’orecchio e teoria musicale";
+        else if (lang === "nl") document.title = "Lauscher • Gehoortraining en muziektheorie";
+        else if (lang === "da") document.title = "Lauscher • Hørelære og musikteori";
+        else if (lang === "no") document.title = "Lauscher • Hørelære og musikkteori";
+        else if (lang === "pl") document.title = "Lauscher • Kształcenie słuchu i teoria muzyki";
+        else if (lang === "cs") document.title = "Lauscher • Sluchová výchova a hudební teorie";
+        else if (lang === "hu") document.title = "Lauscher • Hallásfejlesztés és zeneelmélet";
+        else if (lang === "tr") document.title = "Lauscher • Kulak eğitimi ve müzik teorisi";
+        else if (lang === "uk") document.title = "Lauscher • Тренування слуху та теорія музики";
+        else if (lang === "ur") document.title = "Lauscher • کان کی تربیت اور میوزک تھیوری";
+        else if (lang === "ar") document.title = "Lauscher • تدريب الأذن الموسيقية ونظريات الموسيقى";
+        else if (lang === "sv") document.title = "Lauscher • Gehörsträning och musikteori";
+        else if (lang === "el") document.title = "Lauscher • Εξάσκηση της ακοής και θεωρία της μουσικής";
+        else if (lang === "fi") document.title = "Lauscher • Sävelkorvan harjoittelu ja musiikin teoria";
+        else if (lang === "pt") document.title = "Lauscher • Percepção musical e teoria da música";
+        else if (lang === "ja") document.title = "Lauscher • 音感トレーニングと音楽理論";
+        else if (lang === "ko") document.title = "Lauscher • 음감 훈련과 음악 이론";
         // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
         var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "tuttifrutti" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos" || prefs.theme === "cvd-protan" || prefs.theme === "cvd-deutan" || prefs.theme === "cvd-tritan" || prefs.theme === "cvd-achromat");

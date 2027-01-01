@@ -34,6 +34,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
 4. **Release-Schalter & Übersetzungen prüfen**
    - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer je Dokument (`imprint`, `privacy`, `terms`) fragen, ob es `true` bleiben soll.
    - `python3 scripts/i18n-batch.py status` und `python3 scripts/knowledge-batch.py status` ausführen: Falls noch Übersetzungen in den 19 Zielsprachen fehlen, **den Nutzer fragen**, ob sie jetzt per `scripts/i18n-batch.py` bzw. `scripts/knowledge-batch.py` (idealerweise über ein Flash-Modell) ergänzt werden sollen. Für ein Release müssen alle 19 Sprachen komplett sein (`check-project.py --strict` blockiert Lücken).
+   - **Sitemap und Link-Vorschau:** `https://lauscher.app/sitemap.xml` nie von Hand pflegen, `deploy.yml` erzeugt sie bei jedem Merge aus `_redirects` neu ([scripts/build-language-pages.py](scripts/build-language-pages.py)). Kam seit dem letzten Release etwas dazu, prüfen: Jede neue öffentliche Seite braucht eine Zeile in `.github/cloudflare/_redirects`, jede neue Sprache einen Eintrag in `i18n/start-pages.json`. Geänderte Titel oder Beschreibungen in allen Sprachen nachziehen.
 5. **Version hochzählen** (nur per Skript, nie von Hand in `version.js`):
    ```bash
    python3 scripts/bump-version.py --name 0.20.0-beta
@@ -102,6 +103,7 @@ Android Studio legt sie unter `~/Documents/lauscher-android/android/app/release/
 6. **Kontrolle & Abschluss**
    - `gh release view v0.20.0-beta` (Asset muss gelistet sein).
    - Das Release startet `deploy.yml` neu, damit `lauscher.app/android` die neue APK bekommt: `gh run list --workflow deploy.yml --limit 1` muss grün sein (der Lauf lädt die APK zur Probe und vergleicht die Prüfsumme). Startet er nicht: `gh workflow run deploy.yml --ref main`.
+   - Sitemap kontrollieren: `curl -s https://lauscher.app/sitemap.xml | grep -c '<loc>'` nennt die Zahl der Seiten (Startseite, je Sprache eine Adresse, Einzelseiten). In der Google Search Console ist sie schon eingereicht, Google ruft sie selbst wieder ab. Nur für ganz neue Seiten lohnt es sich, dass der Nutzer dort „Indexierung beantragen“ wählt.
    - Auf `https://lauscher.app/android` die Version kontrollieren und dem Nutzer diesen Link nennen.
 
 ## Nie tun

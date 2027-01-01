@@ -32,10 +32,10 @@ module.exports = (t) => {
   });
 
   t.test("Empfang: nur Lauscher-Adressen mit einem bekannten Link", { tier: "fast" }, () => {
-    for (const ok of ["https://lauscher.app/#set=v=1", "https://lauscher.app#set=v=1", "lauscher://open#set=v=1", "lauscher://open/#set=v=1"]) {
+    for (const ok of ["https://lauscher.app/#set=v=1", "https://lauscher.app#set=v=1", "https://lauscher.app/en#set=v=1", "https://lauscher.app/fr#set=v=1", "lauscher://open#set=v=1", "lauscher://open/#set=v=1"]) {
       assert.strictEqual(sb.readSharedLinkHash(ok), "#set=v=1", ok);
     }
-    for (const bad of ["https://lauscher.app/", "https://lauscher.app/#app", "https://lauscher.app.example/#hw=m=x", "https://lauscher.app/android#hw=m=x",
+    for (const bad of ["https://lauscher.app/", "https://lauscher.app/#app", "https://lauscher.app.example/#hw=m=x", "https://lauscher.app/android#hw=m=x", "https://lauscher.app/entdecken#hw=m=x",
       "lauscher://else#hw=m=x", "javascript:alert(1)#hw=m=x", "", undefined]) {
       assert.strictEqual(sb.readSharedLinkHash(bad), "", String(bad));
     }
@@ -76,11 +76,33 @@ module.exports = (t) => {
     assert.deepStrictEqual(last(hw), [["Hinweis", "error"]]);
   });
 
-  t.test("Adressen: geteilte Links ohne index.html, Wege in den Browser mit", { tier: "fast" }, () => {
+  t.test("Adressen: geteilte Links ohne index.html, Wege in den Browser mit", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
     const saved = sb.window.location;
     try {
       sb.window.location = { protocol: "https:", hostname: "lauscher.app", origin: "https://lauscher.app", pathname: "/index.html" };
       assert.strictEqual(sb.getHomeworkShareBaseUrl(), "https://lauscher.app/");
+      // Messenger lesen nur die Adresse: Jede Sprache teilt ihre eigene, damit die Vorschau passt
+      const lang = state.settings.language;
+      try {
+        for (const code of ["en", "fr", "ar"]) {
+          state.settings.language = code;
+          for (const pathname of ["/", "/en"]) {
+            sb.window.location.pathname = pathname;
+            assert.strictEqual(sb.getHomeworkShareBaseUrl(), `https://lauscher.app/${code}`);
+          }
+        }
+        assert.ok(sb.getDeviceSyncLink(SYNC_CODE.replace(/-/g, "")).startsWith("https://lauscher.app/#sync="), "ältere Android-Apps öffnen nur die Startadresse");
+        for (const [pathname, lang] of [["/fr", "fr"], ["/en", "en"], ["/", "de"], ["/index.html", "de"], ["/entdecken", "de"]]) {
+          sb.window.location.pathname = pathname;
+          assert.strictEqual(sb.getFirstVisitLanguage(), lang, pathname);
+        }
+        sb.window.location.pathname = "/en";
+        state.settings.language = "de";
+        assert.strictEqual(sb.getHomeworkShareBaseUrl(), "https://lauscher.app/", "auf Deutsch auch von /en aus");
+      } finally {
+        state.settings.language = lang;
+      }
     } finally {
       sb.window.location = saved;
     }
@@ -103,6 +125,7 @@ module.exports = (t) => {
       execFileSync("python3", ["-c", "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])", file]);
       assert.strictEqual(once.match(/<activity-alias/g).length, 2);
       assert.ok(once.includes('android:scheme="https" android:host="lauscher.app" android:path="/"'));
+      assert.ok(once.includes('<data android:pathPattern="/.." />'));
       assert.ok(once.indexOf(".MainActivity") < once.indexOf("<activity-alias"), "das Ziel muss vor dem Alias stehen");
       const plugin = read("scripts/android/SharedLinksPlugin.java");
       assert.ok(once.includes(`android:name="${plugin.match(/WEB_LINK_ALIAS = "([^"]+)"/)[1]}"`));

@@ -52,8 +52,8 @@ module.exports = (t) => {
     const redirects = read(".github/cloudflare/_redirects");
     const headers = read(".github/cloudflare/_headers");
     const worker = read("sw.js");
-    for (const page of ["lehrkraefte", "teachers"]) {
-      assert.ok(redirects.includes(`\n/${page} /teachers.html 200`), page);
+    for (const [page, file] of [["lehrkraefte", "teachers.html"], ["teachers", "teachers-en.html"]]) {
+      assert.ok(redirects.includes(`\n/${page} /${file} 200`), page);
       assert.ok(headers.includes(`\n/${page}\n`), page);
       assert.ok(worker.includes(`"./${page}"`), page);
     }

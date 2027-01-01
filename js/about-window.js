@@ -541,8 +541,12 @@ async function copyContactAddressToClipboard() {
 
 // ---------- Über-Fenster: Lauscher teilen ----------
 const LAUSCHER_WEB_URL = "https://lauscher.app/";
-// Die Webversion läuft auf jedem Gerät sofort, ohne App-Store und Installation.
-const LAUSCHER_SHARE_URL = LAUSCHER_WEB_URL;
+
+/** Adresse zum Weitergeben, je Sprache eine eigene (/en, /fr …): Messenger zeigen dazu Titel und Text der Seite (scripts/build-language-pages.py) */
+function getLauscherShareUrl() {
+  const lang = getAppLanguage();
+  return lang === "de" ? LAUSCHER_WEB_URL : `${LAUSCHER_WEB_URL}${lang}`;
+}
 
 function getShareLauscherText() {
   return tr(
@@ -595,18 +599,18 @@ async function shareLauscherApp() {
   const sharePlugin = getCapacitorNativePlugin("Share");
   try {
     if (sharePlugin) {
-      await sharePlugin.share({ title, text, url: LAUSCHER_SHARE_URL, dialogTitle: tr("Lauscher teilen", "Share Lauscher", { fr: "Partager Lauscher", es: "Compartir Lauscher", it: "Condividi Lauscher", nl: "Lauscher delen", da: "Del Lauscher", no: "Del Lauscher", pl: "Udostępnij Lauscher", cs: "Sdílet Lauscher", tr: "Lauscher'ı paylaş", uk: "Поділитися Lauscher", ur: "Lauscher شیئر کریں", ar: "مشاركة Lauscher", sv: "Dela Lauscher", el: "Μοιράσου τον Lauscher", fi: "Jaa Lauscher", pt: "Compartilhar o Lauscher", ja: "Lauscherを共有", ko: "Lauscher 공유하기", hu: "A Lauscher megosztása" }) });
+      await sharePlugin.share({ title, text, url: getLauscherShareUrl(), dialogTitle: tr("Lauscher teilen", "Share Lauscher", { fr: "Partager Lauscher", es: "Compartir Lauscher", it: "Condividi Lauscher", nl: "Lauscher delen", da: "Del Lauscher", no: "Del Lauscher", pl: "Udostępnij Lauscher", cs: "Sdílet Lauscher", tr: "Lauscher'ı paylaş", uk: "Поділитися Lauscher", ur: "Lauscher شیئر کریں", ar: "مشاركة Lauscher", sv: "Dela Lauscher", el: "Μοιράσου τον Lauscher", fi: "Jaa Lauscher", pt: "Compartilhar o Lauscher", ja: "Lauscherを共有", ko: "Lauscher 공유하기", hu: "A Lauscher megosztása" }) });
       return;
     }
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      await navigator.share({ title, text, url: LAUSCHER_SHARE_URL });
+      await navigator.share({ title, text, url: getLauscherShareUrl() });
       return;
     }
   } catch (err) {
     if (isShareCancelError(err)) return; // Nutzer hat das Teilen-Menü geschlossen
   }
   // Kein Teilen-Menü (z. B. Desktop-Browser): Link kopieren und anzeigen
-  const copied = await copyTextToClipboard(LAUSCHER_SHARE_URL);
+  const copied = await copyTextToClipboard(getLauscherShareUrl());
   if (copied) {
     showAppToast(`✓ ${tr("Link zu Lauscher kopiert", "Link to Lauscher copied", { fr: "Lien vers Lauscher copié", es: "Enlace a Lauscher copiado", it: "Link di Lauscher copiato", nl: "Link naar Lauscher gekopieerd", da: "Link til Lauscher kopieret", no: "Lenke til Lauscher kopiert", pl: "Skopiowano link do Lauscher", cs: "Odkaz na Lauscher zkopírován", tr: "Lauscher bağlantısı kopyalandı", uk: "Посилання на Lauscher скопійовано", ur: "Lauscher کا لنک کاپی ہو گیا", ar: "تم نسخ رابط Lauscher", sv: "Länken till Lauscher har kopierats", el: "Ο σύνδεσμος για τον Lauscher αντιγράφηκε", fi: "Linkki Lauscheriin kopioitu", pt: "Link do Lauscher copiado", ja: "Lauscherへのリンクをコピーしました", ko: "Lauscher 링크를 복사했어요", hu: "A Lauscher linkje a vágólapra másolva" })}`, "success");
   }
@@ -635,10 +639,10 @@ async function shareLauscherApp() {
         hu: "Az eszközöd itt nem kínál megosztási ablakot. Küldd tovább közvetlenül a linket, vagy másold ki:"
       }
     ),
-    value: LAUSCHER_SHARE_URL,
+    value: getLauscherShareUrl(),
     kind: "link"
   });
-  renderAboutShareTargets(text, LAUSCHER_SHARE_URL);
+  renderAboutShareTargets(text, getLauscherShareUrl());
 }
 
 // ---------- Über-Fenster: Lauscher unterstützen (Ko-fi) ----------
