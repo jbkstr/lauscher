@@ -480,8 +480,58 @@ function renderRhythmInstrumentsHTML(filterCat = "all") {
 /**
  * Ausführliches Wissensmodul: Gesang & menschliche Stimme
  */
+function getLocalizedVocalsReferenceCopy() {
+  return pickLocalizedKnowledgeData("vocalsReferenceCopy");
+}
+
 function renderVocalsReferenceHTML() {
-  return resolveLocalizedKnowledgeRender("vocals");
+  const copy = getLocalizedVocalsReferenceCopy();
+  return `
+    <!-- 1. Wie die Stimme funktioniert -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("lilac", copy, "sec1")}
+      <p>${copy.sec1Lead}</p>
+      ${renderKnowledgeFigureHTML("voice-path")}
+      <h5>${copy.vowelTitle}</h5>
+      ${renderKnowledgeFigureHTML("voice-vowels")}
+      <h5>${copy.ringTitle}</h5>
+      ${renderKnowledgeFigureHTML("voice-ring")}
+      <div class="k-btn-row">
+        <button type="button" class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">${copy.btnChoir}</button>
+      </div>
+    </article>
+
+    <!-- 2. Register und Techniken -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("peach", copy, "sec2")}
+      <p>${copy.sec2Lead}</p>
+      ${renderKnowledgeFigureHTML("voice-registers")}
+      <h5>${copy.vibratoTitle}</h5>
+      ${renderKnowledgeFigureHTML("voice-vibrato")}
+      <h5>${copy.overtoneTitle}</h5>
+      ${renderKnowledgeFigureHTML("voice-overtones")}
+      <p>${copy.scat}</p>
+    </article>
+
+    <!-- 3. Chorsatz und Stimmfächer -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("sage", copy, "sec3")}
+      <p>${copy.sec3Lead}</p>
+      ${renderKnowledgeFigureHTML("voice-ranges")}
+      <p>${copy.sec3After}</p>
+    </article>
+
+    <!-- 4. Reine Stimmung -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("lilac", copy, "sec4")}
+      <p>${copy.sec4Lead}</p>
+      ${renderKnowledgeFigureHTML("voice-tuning")}
+      <div class="k-btn-row">
+        <button type="button" class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">${copy.sec4BtnBuild}</button>
+        <button type="button" class="btn-tool" data-open-warmup="true">${copy.sec4BtnWarmup}</button>
+      </div>
+    </article>
+  `;
 }
 
 /** Randmarken der Umfangslinien, in derselben Oktavschreibweise wie die Texte der Sprache */
@@ -847,8 +897,49 @@ function renderKeysReferenceHTML() {
   `;
 }
 
+function getLocalizedSingAndPlayReferenceCopy() {
+  return pickLocalizedKnowledgeData("singAndPlayReferenceCopy");
+}
+
 function renderSingAndPlayReferenceHTML() {
-  return resolveLocalizedKnowledgeRender("singAndPlay");
+  const copy = getLocalizedSingAndPlayReferenceCopy();
+  return `
+    <!-- 1. Warum es anfangs stolpert -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("lilac", copy, "sec1")}
+      <p>${copy.sec1Lead}</p>
+      ${renderKnowledgeFigureHTML("sp-load")}
+      <p>${copy.sec1After}</p>
+    </article>
+
+    <!-- 2. Fünf Übeschritte -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("sage", copy, "sec2")}
+      <p>${copy.sec2Lead}</p>
+      ${renderKnowledgeFigureHTML("sp-steps")}
+    </article>
+
+    <!-- 3. Übungen -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("peach", copy, "sec3")}
+      <p>${copy.sec3Lead}</p>
+      ${renderKnowledgeFigureHTML("sp-drills")}
+      <p>${copy.sec3After}</p>
+    </article>
+
+    <!-- 4. Gitarre, Klavier und Stimme -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("lilac", copy, "sec4")}
+      <h5>${copy.swingTitle}</h5>
+      ${renderKnowledgeFigureHTML("sp-swing")}
+      <h5>${copy.layerTitle}</h5>
+      ${renderKnowledgeFigureHTML("sp-layers")}
+      <h5>${copy.keyTitle}</h5>
+      ${renderKnowledgeFigureHTML("sp-key")}
+      <p>${copy.sec4Breath}</p>
+      <p class="k-tip">${copy.sec4Tip}</p>
+    </article>
+  `;
 }
 
 function getLocalizedIntervalEncyclopedia() {
@@ -1464,8 +1555,68 @@ function renderNotationReferenceHTML() {
   `;
 }
 
+function getLocalizedArrangingReferenceCopy() {
+  return pickLocalizedKnowledgeData("arrangingReferenceCopy");
+}
+
 function renderArrangingReferenceHTML() {
-  return resolveLocalizedKnowledgeRender("arranging");
+  const copy = getLocalizedArrangingReferenceCopy();
+  return `
+    <!-- 1. Was ist Arrangieren? -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("sage", copy, "sec1")}
+      <p>${copy.sec1Lead}</p>
+      ${renderKnowledgeFigureHTML("arr-styles")}
+      <p>${copy.sec1After}</p>
+    </article>
+
+    <!-- 2. Form und Spannungsbogen -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("peach", copy, "sec2")}
+      <p>${copy.sec2Lead}</p>
+      ${renderKnowledgeFigureHTML("arr-form")}
+      <p>${copy.sec2After}</p>
+    </article>
+
+    <!-- 3. Vier Schichten -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("lilac", copy, "sec3")}
+      <p>${copy.sec3Lead}</p>
+      ${renderKnowledgeFigureHTML("arr-layers")}
+    </article>
+
+    <!-- 4. Register und Voicings -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("sage", copy, "sec4")}
+      <p>${copy.sec4Lead}</p>
+      ${renderKnowledgeFigureHTML("arr-register")}
+      <h5>${copy.dropTitle}</h5>
+      ${renderKnowledgeFigureHTML("arr-drop2")}
+      <p>${copy.sec4After}</p>
+    </article>
+
+    <!-- 5. Spannung und Dialog -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("peach", copy, "sec5")}
+      ${renderKnowledgeFigureHTML("arr-dialog")}
+    </article>
+
+    <!-- 6. Reharmonisation und Praxis-Check -->
+    <article class="knowledge-card">
+      ${renderKnowledgeCardHead("lilac", copy, "sec6")}
+      <p>${copy.sec6Lead}</p>
+      ${renderKnowledgeFigureHTML("arr-reharm")}
+      <h5>${copy.checkTitle}</h5>
+      <ul class="article-steps-list">
+        ${copy.checks.map(item => `<li>${item.replace("{c}", getArrangingLimitName())}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">${copy.sec6JumpEnsembles}</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">${copy.sec6JumpCadences}</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">${copy.sec6JumpPhysics}</button>
+      </div>
+    </article>
+  `;
 }
 
 // =========================================================================

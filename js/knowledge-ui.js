@@ -77,10 +77,12 @@ function extractRefBodyTextForSearch(refKey) {
       return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "vocals" && typeof renderVocalsReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderVocalsReferenceHTML());
+      const html = renderVocalsReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "sing-and-play" && typeof renderSingAndPlayReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderSingAndPlayReferenceHTML());
+      const html = renderSingAndPlayReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "intonation" && typeof renderIntonationReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderIntonationReferenceHTML());
@@ -92,7 +94,8 @@ function extractRefBodyTextForSearch(refKey) {
       return stripKnowledgeHtmlToText(renderProductionReferenceHTML());
     }
     if (refKey === "arranging" && typeof renderArrangingReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderArrangingReferenceHTML());
+      const html = renderArrangingReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "rhythm-instruments" && typeof getLocalizedRhythmInstrumentsData === "function") {
       return getLocalizedRhythmInstrumentsData().map(i => `${i.name} ${i.origin || ""} ${i.desc || ""}`).join(" ");
@@ -793,6 +796,7 @@ function renderKnowledgeRefVocals(container) {
 
   container.innerHTML = `<div class="knowledge-list">${renderVocalsReferenceHTML()}</div>`;
   bindKnowledgeAudioButtons(container);
+  audioEngine?.prefetchSoundstageStems?.(["voice"]);
 }
 
 function renderKnowledgeRefModes(container) {
@@ -827,6 +831,7 @@ function renderKnowledgeRefSingAndPlay(container) {
 
   container.innerHTML = `<div class="knowledge-list">${renderSingAndPlayReferenceHTML()}</div>`;
   bindKnowledgeAudioButtons(container);
+  audioEngine?.prefetchSoundstageStems?.(["piano", "guitar", "strings", "voice"]);
 }
 
 function renderKnowledgeRefNotation(container) {
@@ -1131,6 +1136,7 @@ function renderKnowledgeRefArranging(container) {
   const html = typeof renderArrangingReferenceHTML === "function" ? renderArrangingReferenceHTML() : "";
   container.innerHTML = `<div class="knowledge-list">${html}</div>`;
   bindKnowledgeAudioButtons(container);
+  audioEngine?.prefetchSoundstageStems?.();
 }
 
 function renderKnowledgeRefInstrumentModule(container, refKey) {

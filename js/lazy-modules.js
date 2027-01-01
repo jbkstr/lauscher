@@ -74,6 +74,22 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures"],
     check: () => typeof CHORD_LEXICON_SYMBOLS !== "undefined"
   },
+  "knowledge-figures-timeline": {
+    deps: ["knowledge-figures"],
+    check: () => typeof buildFigureTimelineSVG === "function"
+  },
+  "knowledge-figures-vocals": {
+    deps: ["knowledge-figures-timeline"],
+    check: () => typeof buildVoicePathSVG === "function"
+  },
+  "knowledge-figures-sing-and-play": {
+    deps: ["knowledge-figures-timeline"],
+    check: () => typeof SING_PLAY_SYLLABLES !== "undefined"
+  },
+  "knowledge-figures-arranging": {
+    deps: ["knowledge-figures-timeline"],
+    check: () => typeof ARRANGING_STYLES !== "undefined"
+  },
   "knowledge-figures-cadences": {
     deps: ["knowledge-figures"],
     check: () => typeof CADENCE_FIGURE_VOICES !== "undefined"
@@ -110,7 +126,8 @@ const LAZY_MODULE_SPECS = {
     deps: [
       "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences",
       "knowledge-figures-lines", "knowledge-figures-keys", "knowledge-figures-rhythm", "knowledge-figures-notation",
-      "knowledge-figures-marks", "knowledge-figures-tablature"
+      "knowledge-figures-marks", "knowledge-figures-tablature", "knowledge-figures-vocals", "knowledge-figures-sing-and-play",
+      "knowledge-figures-arranging"
     ],
     check: () => typeof renderKnowledgeHub === "function"
   },

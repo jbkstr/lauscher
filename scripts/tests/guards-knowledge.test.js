@@ -96,7 +96,7 @@ module.exports = (t) => {
       const file = `knowledge/dist/knowledge-${lang}.js`;
       ctx.state.settings.language = lang;
       assert.equal(ctx.getLocalizedKnowledgeArticles()[0].title, packs.en.data.knowledgeArticles[0].title);
-      assert.equal(ctx.renderVocalsReferenceHTML(), packs.en.renderers.vocals());
+      assert.equal(ctx.renderPhysicsReferenceHTML(), packs.en.renderers.physics());
       assert.equal(ctx.ensureKnowledgeLanguageLoaded(lang, l => done.push(l)), true);
       assert.equal(ctx.ensureKnowledgeLanguageLoaded(lang), true);
       assert.equal(requested.length, 1);
@@ -113,7 +113,7 @@ module.exports = (t) => {
       const format = s => ctx.applyLanguageTypographyDeep(s, lang);
       assert.equal(article.title, format(raw.title));
       assert.equal(article.render(), format(raw.render()));
-      assert.equal(ctx.renderVocalsReferenceHTML(), format(packs[lang].renderers.vocals()));
+      assert.equal(ctx.renderPhysicsReferenceHTML(), format(packs[lang].renderers.physics()));
       // Die Hörbeispiele brauchen auch nach der Übersetzung ihre HTML-Attribute.
       const physics = ctx.renderPhysicsReferenceHTML();
       for (const preset of ["piano", "guitar", "strings"]) {
@@ -213,6 +213,13 @@ module.exports = (t) => {
     }
     assert.ok(compared > 0, "keine übersetzten Instrumentendaten geladen (mind. EN erwartet)");
     assert.deepStrictEqual(problems, [], "Übersetzte Instrumentendaten weichen ab:\n  " + problems.join("\n  "));
+  });
+
+  // Zwei gleichnamige globale Funktionen überschreiben einander ohne Fehlermeldung, etwa nach dem Mischen zweier Zweige.
+  t.test("Wissen: jede globale Funktion gibt es nur einmal", { tier: "fast", isolate: false }, () => {
+    const files = ["knowledge.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(name => /^knowledge-.*\.js$/.test(name)).map(name => `js/${name}`)];
+    const names = files.flatMap(file => [...read(file).matchAll(/^(?:async )?function (\w+)/gm)].map(match => match[1]));
+    assert.deepStrictEqual(names.filter((name, i) => names.indexOf(name) !== i), [], "doppelte Funktionsnamen");
   });
 
   t.test("Artikel: Reihenfolge, Gruppen und Artikelliste decken sich exakt", { tier: "fast", isolate: false }, () => {
