@@ -2404,7 +2404,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "el": "Εσύ",
     "fi": "Sinä",
     "pt": "Você",
-    "ja": "聴く人",
+    "ja": "自分",
     "cs": "Ty",
     "ko": "나",
     "hu": "Te"
@@ -3832,7 +3832,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "el": "δυνατά",
     "fi": "kova",
     "pt": "forte",
-    "ja": "大きい音",
+    "ja": "大きい",
     "cs": "hlasitě",
     "ko": "크게",
     "hu": "hangos"
@@ -3855,7 +3855,7 @@ registerData("PRODUCTION_REFERENCE_COPY", {
     "el": "σιγά",
     "fi": "hiljainen",
     "pt": "fraco",
-    "ja": "小さい音",
+    "ja": "小さい",
     "cs": "tiše",
     "ko": "작게",
     "hu": "halk"

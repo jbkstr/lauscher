@@ -370,7 +370,8 @@ function buildProductionPanSVG(mode, step) {
   const center = KFIG_WIDTH / 2;
   const x = pan => center + pan * 118;
   const pill = (id, name, px, y, role) => {
-    const w = name.length * 7.4 + 18;
+    // Japanische, chinesische und koreanische Zeichen sind fast doppelt so breit.
+    const w = [...name].reduce((sum, char) => sum + (char.charCodeAt(0) > 0x2e80 ? 12.5 : 7.4), 18);
     return `<g data-kf-tone="${id}" data-x="${kfNum(px)}" data-y="${y}"><g><rect class="kf-mark is-${role}" x="${kfNum(px - w / 2)}" y="${y - 13}" width="${kfNum(w)}" height="26" rx="13"/>` +
       kfText(px, y + 4, name, `kf-mark-text is-${role}`) + "</g></g>";
   };
