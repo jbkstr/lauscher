@@ -8606,28 +8606,13 @@ registerColocatedStatic({
     ko: "모든 기기에서 끝내면 서버의 데이터가 삭제돼요. 동기화하지 않으면 12개월 뒤에 저절로 사라져요. 기기에는 모두 그대로 남아요.",
     hu: "Ha mindenhol befejezed, törlöd a szerveren lévő adatokat. Szinkronizálás nélkül 12 hónap után maguktól eltűnnek. Az eszközeiden minden megmarad."
   },
-  "sync.autoHint": {
-    de: "Lauscher gleicht beim Öffnen und nach dem Üben von selbst ab.",
-    en: "Lauscher syncs by itself when you open it and after you practice.",
-    fr: "Lauscher se synchronise tout seul à l’ouverture et après la pratique.",
-    es: "Lauscher se sincroniza solo al abrirlo y después de practicar.",
-    it: "Lauscher si sincronizza da solo all’apertura e dopo la pratica.",
-    nl: "Lauscher synchroniseert vanzelf bij het openen en na het oefenen.",
-    da: "Lauscher synkroniserer selv, når du åbner appen, og efter du har øvet.",
-    no: "Lauscher synkroniserer av seg selv når du åpner appen og etter at du har øvd.",
-    pl: "Lauscher synchronizuje się sam po otwarciu i po ćwiczeniu.",
-    uk: "Lauscher синхронізується сам під час відкриття та після занять.",
-    ur: "Lauscher کھلنے پر اور مشق کے بعد خود ہی ہم آہنگ ہو جاتا ہے۔",
-    tr: "Lauscher açılışta ve çalışmandan sonra kendiliğinden eşitlenir.",
-    ar: "يُزامن Lauscher تلقائيًا عند فتحه وبعد التمرّن.",
-    sv: "Lauscher synkar av sig själv när du öppnar appen och efter att du har övat.",
-    el: "Ο Lauscher συγχρονίζεται μόνος του όταν ανοίγει και μετά την εξάσκηση.",
-    fi: "Lauscher synkronoi itsestään, kun avaat sen ja kun olet harjoitellut.",
-    pt: "O Lauscher sincroniza sozinho ao abrir e depois do estudo.",
-    ja: "Lauscherは、開いたときと練習のあとに自動で同期します。",
-    cs: "Lauscher se synchronizuje sám při otevření a po cvičení.",
-    ko: "Lauscher는 열 때와 연습한 뒤에 알아서 동기화해요.",
-    hu: "A Lauscher megnyitáskor és gyakorlás után magától szinkronizál."
+  "sync.autoTitle": {
+    de: "Automatisch abgleichen",
+    en: "Sync automatically"
+  },
+  "sync.autoSub": {
+    de: "Beim Öffnen, nach dem Üben und etwa alle fünf Minuten, solange Lauscher offen ist. Nie mitten in einer Übung.",
+    en: "When you open Lauscher, after you practice and about every five minutes while it is open. Never in the middle of an exercise."
   },
   "sync.nowBtn": {
     de: "Jetzt abgleichen",

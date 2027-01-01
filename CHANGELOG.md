@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Added**
 - Open shared links where you want: in the Android app, a new switch under Settings → App & Data decides whether homework, settings and device sync links open in the app or in your browser. If a link opens in the browser on Android, its card now has an “Open in the app” button.
+- Devices now sync regularly: while Lauscher is open, it picks up changes from your other devices about every five minutes, never in the middle of an exercise, an exam or while you type. A new switch “Sync automatically” under Account → Local & Private → “Sync devices” turns this off for each device, then it only syncs when you tap “Sync now”.
 
 ## 0.72.0-beta (Build 91) – 2027-01-01
 
