@@ -75,7 +75,7 @@ function buildFigureBeatsSVG(hz) {
   const steps = Math.max(120, Math.round(hz * 24));
   const upper = buildFigureCurvePath(env, { x: 4, width: KFIG_WIDTH - 8, steps, y: v => mid - 1 - v * amp });
   const lower = buildFigureCurvePath(t => env(1 - t), { x: KFIG_WIDTH - 4, width: 8 - KFIG_WIDTH, steps, y: v => mid + 1 + v * amp });
-  return wrapFigureSVG(118, `<path class="kf-band is-root" d="${upper}${lower.replace("M", "L")}Z"/>` +
+  return wrapFigureSVG(118, `<path class="kf-band is-root is-beats" d="${upper}${lower.replace("M", "L")}Z"/>` +
     `<path class="kf-line" d="M4 104v-6H${KFIG_WIDTH - 4}v6"/>` +
     `<rect class="kf-line-gap" x="${KFIG_WIDTH / 2 - 34}" y="90" width="68" height="16"/>` +
     kfText(KFIG_WIDTH / 2, 102, tr("1 Sekunde", "1 second")));

@@ -20,7 +20,8 @@ module.exports = t => {
     useLang(ctx, "de");
     const copy = sb.getLocalizedPhysicsReferenceCopy();
     assert.deepEqual([220, 440].map(hz => sb.formatPhysicsLength(343 / hz)), ["1,56 m", "78 cm"]);
-    assert.ok(copy.waveCaptions["220"].includes("1,56 m") && copy.waveCaptions["440"].includes("78 cm"));
+    const plain = key => copy.waveCaptions[key].replace(/\u00A0/g, " ");
+    assert.ok(plain("220").includes("1,56 m") && plain("440").includes("78 cm"));
     near(343 / 65.41, 5.24, 0.01);
     near(1200 * Math.log2(getLex("PHYSICS_COMMA_RATIO")), 23.46, 0.01);
     near(sb.getPhysicsFifthChain()[12].cents, 23.46, 0.01);

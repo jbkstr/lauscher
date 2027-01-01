@@ -843,11 +843,11 @@ registerData("PHYSICS_REFERENCE_COPY", {
       "en": "This pure third sits about 14 cents lower than on a piano."
     }),
     "7": text({
-      "de": "Der Ton liegt <em>zwischen</em> zwei Klaviertasten, rund 31 Cent unter dem B♭.",
+      "de": "Der Ton liegt <em>zwischen</em> zwei Klaviertasten, rund 31 Cent unter dem B.",
       "en": "It falls <em>between</em> two piano keys, about 31 cents below B♭."
     }),
     "11": text({
-      "de": "Das „Alphorn-Fa“ liegt fast genau <em>zwischen</em> zwei Klaviertasten, F und F♯.",
+      "de": "Das „Alphorn-Fa“ liegt fast genau <em>zwischen</em> zwei Klaviertasten, F und Fis.",
       "en": "The “Alphorn Fa” falls almost exactly <em>between</em> two piano keys, F and F♯."
     })
   },

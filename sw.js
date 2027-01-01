@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.72.0-beta-b91-6a0422c74504";
+const CACHE_NAME = "lauscher-0.72.0-beta-b91-fc25be7a1e0a";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -220,7 +220,7 @@ const PRECACHE_KEYS = {
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=4f6a3984f022",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=f28cf386213e",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
@@ -420,7 +420,7 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=cb18635b2805",
   "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=141d86030547",
   "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=782483fbe18e",
-  "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=53c88966532a",
+  "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=60aa32bc7e01",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=f5e6b53c6438",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=099e7c0862b9",
   "./knowledge/dist/knowledge-es.js": "./knowledge/dist/knowledge-es.js?h=8adccdf6b649",
@@ -446,8 +446,8 @@ const RUNTIME_CACHE_KEYS = {
   "./js/knowledge-demos.js": "./js/knowledge-demos.js?h=6cf544b76faa&v=2",
   "./js/knowledge-figures.js": "./js/knowledge-figures.js?h=4ba9a6d7fb4a&v=2",
   "./js/knowledge-figures-chords.js": "./js/knowledge-figures-chords.js?h=8f802705a714&v=2",
-  "./js/knowledge-figures-sound.js": "./js/knowledge-figures-sound.js?h=ca0f384fbc78&v=2",
-  "./js/knowledge-figures-physics.js": "./js/knowledge-figures-physics.js?h=b78a9e070758&v=2",
+  "./js/knowledge-figures-sound.js": "./js/knowledge-figures-sound.js?h=6474c70749fa&v=2",
+  "./js/knowledge-figures-physics.js": "./js/knowledge-figures-physics.js?h=1edede0ad084&v=2",
   "./js/knowledge-figures-intonation.js": "./js/knowledge-figures-intonation.js?h=591771980ba6&v=2",
   "./js/knowledge-figures-production.js": "./js/knowledge-figures-production.js?h=57a0e131cfb4&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=3564892ec627&v=2",

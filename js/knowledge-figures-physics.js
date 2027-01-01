@@ -216,9 +216,9 @@ registerKnowledgeFigure("phys-overtones", {
   }),
   caption: ({ partial }) => {
     const copy = getLocalizedPhysicsReferenceCopy();
-    const { num, note, freq } = getPhysicsOvertones()[partial - 1];
+    const { num, note, ratio, freq } = getPhysicsOvertones()[partial - 1];
     const text = num === 1 ? copy.partialFirst : copy.partialCaption;
-    return text.replace(/\{n\}/g, num).replace("{note}", note).replace("{hz}", formatFigureNumber(freq)) +
+    return text.replace(/\{n\}/g, num).replace("{note}", num === 1 ? note : `${note} (${ratio.split(" · ")[1]})`).replace("{hz}", formatFigureNumber(freq)) +
       (copy.partialNotes[num] ? ` ${copy.partialNotes[num]}` : "");
   },
   actions: () => {
