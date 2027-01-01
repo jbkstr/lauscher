@@ -16,7 +16,7 @@
 
 ## Gerade in Arbeit
 
-- **Release 0.72.0-beta** (Claude 1, Zweig `claude/project-thread-voswcc`): bringt „Geräte abgleichen“ in die Android-App. Offen: Sync am Mac, signierte APK durch den Nutzer, dann Pull Request und GitHub-Release ([RELEASING.md](RELEASING.md)).
+- **Release 0.72.0-beta** (Claude 1, Zweig `claude/project-thread-voswcc`): bringt „Geräte abgleichen“ in die Android-App. Abgleich zwischen Android-Emulator und iOS-Simulator ohne Fehler, beide App-Projekte synchronisiert. Offen: signierte APK durch den Nutzer, dann Pull Request und GitHub-Release ([RELEASING.md](RELEASING.md)).
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
