@@ -10,13 +10,13 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 01.01.2027 | Codex | Ein dezenter Lichtreflex wandert gelegentlich über die Notenlinien der Startseite. Er pausiert beim Scrollen und entfällt bei reduzierter Bewegung oder Hochkontrast. In den Apps mit dem nächsten Release. | [300](https://github.com/jbkstr/lauscher/pull/300) |
 | 01.01.2027 | Codex | Nach 1, 5 und 15 Übungsminuten erscheinen neue Noten auf der Startseite mit einem einmaligen Lichtimpuls, sofern Statistik und Fortschrittshinweise aktiv sind. Bei reduzierter Bewegung erscheinen sie sofort. In den Apps mit dem nächsten Release. | [299](https://github.com/jbkstr/lauscher/pull/299) |
 | 01.01.2027 | Codex | Die Notenlinien auf der Startseite fließen sanft und schwingen beim nächsten Gedanken kurz stärker. Bei reduzierter Bewegung bleiben sie still. In den Apps mit dem nächsten Release. | [298](https://github.com/jbkstr/lauscher/pull/298) |
 | 01.01.2027 | Claude 1 | Ein neues Gerät lässt sich schon im Onboarding verbinden: unauffälliger Link nach der Sprachwahl und im Profil-Schritt, dazu ein Hinweis auf den QR-Code im Fenster „Geräte abgleichen“. In allen 21 Sprachen. In den Apps mit dem nächsten Release. | [297](https://github.com/jbkstr/lauscher/pull/297) |
 
 ## Gerade in Arbeit
 
-- **Lichtreflex auf der Startseite** (`codex/startseite-lichtreflex`): Dezente Aufhellung der Linien und Noten mit zufälligen Pausen. Zeitsteuerung, Layout und A11y in Chrome geprüft. Freigabe und Gerätetest offen.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
