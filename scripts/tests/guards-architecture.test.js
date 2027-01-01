@@ -437,49 +437,59 @@ module.exports = (t) => {
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
-    for (const page of ["/", "/en", "/*.html", "/android", "/entdecken", "/lehrkraefte", "/teachers"]) {
+    for (const page of ["/", "/*.html", "/android", "/entdecken", "/lehrkraefte", "/teachers"]) {
       const rule = headers.split("\n").findIndex(line => line === page);
       assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
     }
     assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
   });
 
-  t.test("Suche und Teilen: Sitemap, Vorschaubild und Beschreibungen passen zu den Seiten", { tier: "fast" }, () => {
-    const dir = path.join(ROOT, ".github/cloudflare");
+  t.test("Suche und Teilen: je Sprache eine Startadresse, Sitemap, Vorschau und Beschreibungen passen zusammen", { tier: "fast" }, () => {
     const { execFileSync } = require("child_process");
+    const dir = path.join(ROOT, ".github/cloudflare");
     const site = fs.mkdtempSync(path.join(require("os").tmpdir(), "lauscher-site-"));
-    const german = { "": "index.html", entdecken: "discover.html", lehrkraefte: "teachers.html", android: "android.html" };
-    const english = { en: "en.html", teachers: "teachers-en.html" };
     try {
-      for (const file of Object.values(german)) fs.copyFileSync(path.join(ROOT, file), path.join(site, file));
-      execFileSync("python3", [path.join(ROOT, "scripts/build-english-pages.py"), "--site", site]);
-      const addresses = [...fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-      assert.deepEqual(addresses.sort(), Object.keys({ ...german, ...english }).map(page => `https://lauscher.app/${page}`).sort());
-      assert.match(fs.readFileSync(path.join(dir, "robots.txt"), "utf8"), /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
-      const redirects = fs.readFileSync(path.join(dir, "_redirects"), "utf8");
-      for (const [page, file] of Object.entries({ ...german, ...english })) {
-        const html = fs.readFileSync(path.join(site, file), "utf8");
+      for (const file of ["index.html", "discover.html", "teachers.html", "android.html"]) fs.copyFileSync(path.join(ROOT, file), path.join(site, file));
+      for (const file of ["_redirects", "_headers"]) fs.copyFileSync(path.join(dir, file), path.join(site, file));
+      execFileSync("python3", [path.join(ROOT, "scripts/build-language-pages.py"), "--site", site]);
+      const out = file => fs.readFileSync(path.join(site, file), "utf8");
+      const index = read("index.html");
+      const texts = JSON.parse(read("i18n/start-pages.json")).app;
+      const languages = [...require("vm").runInContext("Object.keys(APP_LANGUAGES)", t.sb)].filter(lang => lang !== "de" && t.sb.isLanguageAvailable(lang));
+      assert.deepEqual(Object.keys(texts).sort(), languages.sort(), "i18n/start-pages.json: Sprache fehlt");
+
+      const pages = Object.fromEntries([...out("_redirects").matchAll(/^\/(\S*) \/(\S+\.html) 200$/gm)].map(m => [m[1], m[2]]));
+      const addresses = [...out("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+      assert.deepEqual(addresses.sort(), ["", "android", "entdecken", "lehrkraefte", "teachers", ...languages].map(page => `https://lauscher.app/${page}`).sort());
+      execFileSync("python3", ["-c", "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])", path.join(site, "sitemap.xml")]);
+      for (const [page, file] of Object.entries(pages)) {
+        const html = out(file);
         const value = (attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
-        assert.ok(redirects.includes(`/${page} /${file} 200\n`), `${file}: Adresse fehlt in _redirects`);
-        assert.ok(html.includes(`<html lang="${page in english ? "en" : "de"}">`), `${file}: lang`);
+        const lang = page === "teachers" ? "en" : languages.includes(page) ? page : "de";
+        assert.ok(html.includes(`<html lang="${t.sb.getLanguageConfig(lang).htmlLang}"`), `${file}: lang`);
+        assert.equal(/<html [^>]*dir="rtl"/.test(html), t.sb.getLanguageConfig(lang).dir === "rtl", `${file}: dir`);
         assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
         assert.equal(value("property", "og:url"), `https://lauscher.app/${page}`, `${file}: og:url`);
-        assert.equal(value("property", "og:title"), html.match(/<title>([^<]+)</)[1], `${file}: og:title`);
+        const title = html.match(/<title>([^<]+)</)[1];
+        assert.equal(value("property", "og:title"), title, `${file}: og:title`);
         assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
         assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
         assert.equal(value("property", "og:image"), "https://lauscher.app/share-preview.jpg", `${file}: og:image`);
-      }
-      // Die App setzt den Titel selbst noch einmal, Google liest beide
-      for (const [file, lang] of [["index.html", "de"], ["en.html", "en"]]) {
-        assert.ok(fs.readFileSync(path.join(site, file), "utf8").includes(`<title>${t.sb.getStaticI18nText("app.title", lang)}</title>`), `${file}: Titel weicht von app.title ab`);
+        assert.ok(new RegExp(`^/${page}\\n\\s+Cache-Control:.*\\bno-transform\\b`, "m").test(out("_headers")), `${file}: no-transform`);
+        if (page !== "" && !languages.includes(page)) continue;
+        // Die App setzt den Titel selbst noch einmal: im Kopf von index.html und mit app.title
+        assert.equal(t.sb.getStaticI18nText("app.title", lang), title, `${lang}: app.title`);
+        if (lang !== "de") assert.ok(index.includes(`(lang === "${lang}") document.title = "${title}"`), `${lang}: Titel im Kopf von index.html`);
       }
     } finally {
       fs.rmSync(site, { recursive: true, force: true });
     }
+    assert.match(fs.readFileSync(path.join(dir, "robots.txt"), "utf8"), /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
     const deploy = read(".github/workflows/deploy.yml");
-    for (const file of ["robots.txt", "sitemap.xml", "share-preview.jpg"]) {
+    for (const file of ["robots.txt", "share-preview.jpg"]) {
       assert.ok(fs.existsSync(path.join(dir, file)) && deploy.includes(`.github/cloudflare/${file} `), `${file} geht nicht online`);
     }
+    assert.ok(deploy.includes("build-language-pages.py --site _site"));
   });
 
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {

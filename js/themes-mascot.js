@@ -1611,9 +1611,9 @@ function isFirstRunOnboardingNeeded() {
   }
 }
 
-/** Sprache beim allerersten Besuch: auf lauscher.app/en Englisch, sonst Deutsch. Genauso im ersten Skript von index.html */
+/** Sprache beim allerersten Besuch: auf lauscher.app/en Englisch, auf /fr Französisch usw., sonst Deutsch. Genauso im Kopf von index.html */
 function getFirstVisitLanguage() {
-  return typeof window !== "undefined" && window.location?.pathname === "/en" ? "en" : "de";
+  return typeof window !== "undefined" ? normalizeAppLanguage(window.location?.pathname?.slice(1)) : "de";
 }
 
 function loadVisualPrefs() {

@@ -1,0 +1,133 @@
+{
+  "hinweis": "Titel, Beschreibung und Bildtext der Startadressen je Sprache (lauscher.app/en, /fr …). scripts/build-language-pages.py baut daraus die Seiten. Der Titel muss zu „app.title“ in i18n/static.js passen. Deutsch steht direkt im HTML.",
+  "app": {
+    "en": {
+      "locale": "en_US",
+      "title": "Lauscher • Practice ear training and music theory",
+      "description": "Train your ear with Lauschebär: intervals, chords, rhythm and sight-reading. Free, no sign-up, no ads, no trackers, right in your browser.",
+      "imageAlt": "A raccoon cups a hand to one ear. Next to it: Lauscher."
+    },
+    "fr": {
+      "locale": "fr_FR",
+      "title": "Lauscher • Formation de l’oreille et théorie musicale",
+      "description": "Entraîne ton oreille avec Lauschebär : intervalles, accords, rythme et lecture de notes. Gratuit, sans inscription, sans publicité ni pistage, directement dans le navigateur.",
+      "imageAlt": "Un raton laveur tend l’oreille, la main derrière l’oreille. À côté : Lauscher."
+    },
+    "es": {
+      "locale": "es_ES",
+      "title": "Lauscher • Entrenamiento auditivo y teoría musical",
+      "description": "Entrena tu oído con Lauschebär: intervalos, acordes, ritmo y lectura de notas. Gratis, sin registro, sin anuncios ni rastreo, directamente en el navegador.",
+      "imageAlt": "Un mapache se lleva la mano a la oreja para escuchar. Al lado: Lauscher."
+    },
+    "it": {
+      "locale": "it_IT",
+      "title": "Lauscher • Allenamento dell’orecchio e teoria musicale",
+      "description": "Allena il tuo orecchio con Lauschebär: intervalli, accordi, ritmo e lettura delle note. Gratis, senza registrazione, pubblicità o tracciamento, direttamente nel browser.",
+      "imageAlt": "Un procione tiene la mano all’orecchio per ascoltare. Accanto: Lauscher."
+    },
+    "nl": {
+      "locale": "nl_NL",
+      "title": "Lauscher • Gehoortraining en muziektheorie",
+      "description": "Train je gehoor met Lauschebär: intervallen, akkoorden, ritme en noten lezen. Gratis, zonder aanmelding, reclame of tracking, gewoon in je browser.",
+      "imageAlt": "Een wasbeer houdt een hand achter het oor. Daarnaast staat: Lauscher."
+    },
+    "da": {
+      "locale": "da_DK",
+      "title": "Lauscher • Hørelære og musikteori",
+      "description": "Træn dit gehør med Lauschebär: intervaller, akkorder, rytme og nodelæsning. Gratis, uden tilmelding, reklame eller sporing, direkte i browseren.",
+      "imageAlt": "En vaskebjørn holder hånden bag øret. Ved siden af står der: Lauscher."
+    },
+    "no": {
+      "locale": "nb_NO",
+      "title": "Lauscher • Hørelære og musikkteori",
+      "description": "Tren gehøret med Lauschebär: intervaller, akkorder, rytme og notelesing. Gratis, uten registrering, reklame eller sporing, rett i nettleseren.",
+      "imageAlt": "En vaskebjørn holder hånden bak øret. Ved siden av står det: Lauscher."
+    },
+    "pl": {
+      "locale": "pl_PL",
+      "title": "Lauscher • Kształcenie słuchu i teoria muzyki",
+      "description": "Ćwicz słuch z Lauschebärem: interwały, akordy, rytm i czytanie nut. Za darmo, bez rejestracji, reklam i śledzenia, od razu w przeglądarce.",
+      "imageAlt": "Szop pracz nasłuchuje z łapką przy uchu. Obok napis: Lauscher."
+    },
+    "cs": {
+      "locale": "cs_CZ",
+      "title": "Lauscher • Sluchová výchova a hudební teorie",
+      "description": "Trénuj hudební sluch s Lauschebärem: intervaly, akordy, rytmus a čtení not. Zdarma, bez registrace, reklam a sledování, rovnou v prohlížeči.",
+      "imageAlt": "Mýval naslouchá s tlapkou u ucha. Vedle stojí: Lauscher."
+    },
+    "hu": {
+      "locale": "hu_HU",
+      "title": "Lauscher • Hallásfejlesztés és zeneelmélet",
+      "description": "Fejleszd a hallásodat Lauschebärrel: hangközök, akkordok, ritmus és kottaolvasás. Ingyen, regisztráció, reklám és követés nélkül, közvetlenül a böngészőben.",
+      "imageAlt": "Egy mosómedve a füléhez tartja a mancsát. Mellette ez áll: Lauscher."
+    },
+    "sv": {
+      "locale": "sv_SE",
+      "title": "Lauscher • Gehörsträning och musikteori",
+      "description": "Träna gehöret med Lauschebär: intervall, ackord, rytm och notläsning. Gratis, utan registrering, reklam eller spårning, direkt i webbläsaren.",
+      "imageAlt": "En tvättbjörn håller handen bakom örat. Bredvid står det: Lauscher."
+    },
+    "tr": {
+      "locale": "tr_TR",
+      "title": "Lauscher • Kulak eğitimi ve müzik teorisi",
+      "description": "Lauschebär ile kulağını eğit: aralıklar, akorlar, ritim ve nota okuma. Ücretsiz, kayıt, reklam ve izleme olmadan, doğrudan tarayıcında.",
+      "imageAlt": "Bir rakun elini kulağına götürmüş dinliyor. Yanında: Lauscher."
+    },
+    "el": {
+      "locale": "el_GR",
+      "title": "Lauscher • Εξάσκηση της ακοής και θεωρία της μουσικής",
+      "description": "Εξάσκησε την ακοή σου με τον Lauschebär: διαστήματα, συγχορδίες, ρυθμός και ανάγνωση νοτών. Δωρεάν, χωρίς εγγραφή, διαφημίσεις και παρακολούθηση, κατευθείαν στο πρόγραμμα περιήγησης.",
+      "imageAlt": "Ένα ρακούν ακούει με το χέρι στο αυτί. Δίπλα γράφει: Lauscher."
+    },
+    "fi": {
+      "locale": "fi_FI",
+      "title": "Lauscher • Sävelkorvan harjoittelu ja musiikin teoria",
+      "description": "Harjoita sävelkorvaasi Lauschebärin kanssa: intervallit, soinnut, rytmi ja nuotinluku. Ilmaiseksi, ilman rekisteröitymistä, mainoksia tai seurantaa, suoraan selaimessa.",
+      "imageAlt": "Pesukarhu kuuntelee käsi korvan takana. Vieressä lukee: Lauscher."
+    },
+    "pt": {
+      "locale": "pt_BR",
+      "title": "Lauscher • Percepção musical e teoria da música",
+      "description": "Treine a percepção musical com o Lauschebär: intervalos, acordes, ritmo e leitura de partituras. Grátis, sem cadastro, sem anúncios nem rastreamento, direto no navegador.",
+      "imageAlt": "Um guaxinim escuta com a mão na orelha. Ao lado: Lauscher."
+    },
+    "ja": {
+      "locale": "ja_JP",
+      "title": "Lauscher • 音感トレーニングと音楽理論",
+      "description": "音程、コード、リズム、読譜をLauschebärと一緒に練習できます。無料で、登録も広告もトラッキングもなく、ブラウザですぐに使えます。",
+      "imageAlt": "耳に手を当てるアライグマ。横に「Lauscher」の文字。"
+    },
+    "ko": {
+      "locale": "ko_KR",
+      "title": "Lauscher • 음감 훈련과 음악 이론",
+      "description": "Lauschebär와 함께 음정, 코드, 리듬, 악보 읽기를 연습해 보세요. 무료이고 가입도 광고도 추적도 없이 브라우저에서 바로 쓸 수 있어요.",
+      "imageAlt": "귀에 손을 대고 듣는 라쿤. 옆에 Lauscher라고 쓰여 있어요."
+    },
+    "uk": {
+      "locale": "uk_UA",
+      "title": "Lauscher • Тренування слуху та теорія музики",
+      "description": "Тренування слуху разом із Lauschebär: інтервали, акорди, ритм і читання нот. Безкоштовно, без реєстрації, реклами й відстеження, просто в браузері.",
+      "imageAlt": "Єнот прислухається, приклавши лапу до вуха. Поруч напис: Lauscher."
+    },
+    "ur": {
+      "locale": "ur_PK",
+      "title": "Lauscher • کان کی تربیت اور میوزک تھیوری",
+      "description": "لاؤشے بیئر کے ساتھ سماعت کی مشق: انٹرولز، کورڈز، ردھم اور نوٹ پڑھنا۔ مفت، بغیر رجسٹریشن، اشتہارات اور ٹریکنگ کے، براہِ راست براؤزر میں۔",
+      "imageAlt": "ایک ریکون کان پر ہاتھ رکھ کر سن رہا ہے۔ ساتھ لکھا ہے: Lauscher۔"
+    },
+    "ar": {
+      "locale": "ar_AR",
+      "title": "Lauscher • تدريب الأذن الموسيقية ونظريات الموسيقى",
+      "description": "درّب أذنك مع لاوشيبر: المسافات والتآلفات والإيقاع وقراءة النوتة. مجانًا وبلا تسجيل أو إعلانات أو تتبّع، مباشرةً في المتصفح.",
+      "imageAlt": "راكون يضع يده على أذنه ليستمع. وبجانبه كلمة Lauscher."
+    }
+  },
+  "teachers": {
+    "en": {
+      "locale": "en_US",
+      "title": "Lauscher for teachers",
+      "description": "Ear training homework by link or QR code: three ready-made tasks, a short guide and the privacy facts in five sentences.",
+      "imageAlt": "A raccoon cups a hand to one ear. Next to it: Lauscher."
+    }
+  }
+}

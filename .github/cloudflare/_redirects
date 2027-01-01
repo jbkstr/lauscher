@@ -1,8 +1,6 @@
 # Ohne automatische HTML-Behandlung kennt Cloudflare keine Startseite: „/“ zeigt index.html, die Adresse bleibt.
 / /index.html 200
-# Dieselbe App mit englischen Angaben für Suche und Link-Vorschau (scripts/build-english-pages.py)
-/en /en.html 200
-/en/ /en 301
+# Die Startadressen der übrigen Sprachen (/en, /fr …) ergänzt scripts/build-language-pages.py
 # Downloadseite für Android unter kurzer Adresse
 /android /android.html 200
 /entdecken /discover.html 200

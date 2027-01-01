@@ -10,8 +10,8 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 01.01.2027 | Claude 1 | Englische Adresse `lauscher.app/en` mit englischem Titel, Beschreibung und Link-Vorschau. Wer Lauscher nicht auf Deutsch nutzt, teilt Links mit dieser Adresse. `/teachers` hat ebenfalls einen englischen Kopf. Android-Apps bis 0.74.0 öffnen `/en`-Links im Browser, ab dem nächsten Release in der App. | – |
-| 01.01.2027 | Claude 1 | Besser zu finden und zu teilen: Titel mit „Gehörbildung“, Beschreibung für Suchmaschinen, Sitemap und Vorschaubild für geteilte Links. Die Titel der übrigen 19 Sprachen zeigen weiter den Slogan. | [310](https://github.com/jbkstr/lauscher/pull/310) |
+| 01.01.2027 | Claude 1 | Jede Sprache hat eine eigene Adresse (`lauscher.app/en`, `/fr` …) mit Titel, Beschreibung und Link-Vorschau in dieser Sprache. Geteilte Links nutzen sie, die Sitemap entsteht bei jeder Veröffentlichung neu. Android-Apps bis 0.74.0 öffnen diese Links zuerst im Browser, ab dem nächsten Release in der App. | – |
+| 01.01.2027 | Claude 1 | Besser zu finden und zu teilen: Titel mit „Gehörbildung“, Beschreibung für Suchmaschinen, Sitemap und Vorschaubild für geteilte Links. | [310](https://github.com/jbkstr/lauscher/pull/310) |
 | 01.01.2027 | Claude 1 | „Tabs lesen“ Stufe 1 fragt nach der hervorgehobenen Saite und zeigt nur noch leere Saiten, so heißt der Ton immer wie die Saite. Gegriffene Töne ab Stufe 2. In den Apps mit dem nächsten Release. | [308](https://github.com/jbkstr/lauscher/pull/308) |
 | 01.01.2027 | Codex | Die Notenlinien der Startseite schwingen im Mitternachts-Jazz mit leichtem Swing und warmem Honiglicht. Im Klangkosmos wandert ein Polarlicht über die Linien und neue Noten wechseln von Eisblau zu Sternengold. In den Apps mit dem nächsten Release. | [302](https://github.com/jbkstr/lauscher/pull/302) |
 
@@ -65,7 +65,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## Fahrplan und Ideen
 
-- **Gefunden werden:** Wissensartikel als eigene Seiten auf Deutsch und Englisch (`/wissen/…`). Weitere Sprachen könnten eigene Startadressen wie `/en` bekommen.
+- **Gefunden werden:** Wissensartikel als eigene Seiten auf Deutsch und Englisch (`/wissen/…`).
 - **Zeigen:** Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie). Offen sind kurze Showcase-Videos mit echtem App-Ton.
 - **Apps gleichziehen** (`--topic native-apps#unterschiede-zwischen-den-plattformen`): Widgets für iOS, Vibration im Browser auf Android. MIDI in der iPhone- und iPad-App mit Instrument prüfen (Tester gesucht). Store-Grafiken sind zurückgestellt.
 - **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.

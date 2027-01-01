@@ -541,11 +541,11 @@ async function copyContactAddressToClipboard() {
 
 // ---------- Über-Fenster: Lauscher teilen ----------
 const LAUSCHER_WEB_URL = "https://lauscher.app/";
-const LAUSCHER_WEB_URL_EN = `${LAUSCHER_WEB_URL}en`; // dieselbe App, für Suche und Link-Vorschau auf Englisch (scripts/build-english-pages.py)
 
-/** Adresse zum Weitergeben. Messenger zeigen dazu Titel und Text der Seite: auf Deutsch, für alle anderen Sprachen auf Englisch */
+/** Adresse zum Weitergeben, je Sprache eine eigene (/en, /fr …): Messenger zeigen dazu Titel und Text der Seite (scripts/build-language-pages.py) */
 function getLauscherShareUrl() {
-  return getAppLanguage() === "de" ? LAUSCHER_WEB_URL : LAUSCHER_WEB_URL_EN;
+  const lang = getAppLanguage();
+  return lang === "de" ? LAUSCHER_WEB_URL : `${LAUSCHER_WEB_URL}${lang}`;
 }
 
 function getShareLauscherText() {
