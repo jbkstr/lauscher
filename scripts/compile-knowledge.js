@@ -10,6 +10,7 @@ const dataKeys = {
   INTERVAL_ENCYCLOPEDIA: "intervalEncyclopedia",
   INTERVALS_REFERENCE_COPY: "intervalsReferenceCopy",
   CADENCE_ENCYCLOPEDIA: "cadenceEncyclopedia",
+  CADENCES_REFERENCE_COPY: "cadencesReferenceCopy",
   CHORDS_ENCYCLOPEDIA: "chordsEncyclopedia",
   CHORDS_REFERENCE_COPY: "chordsReferenceCopy",
   KEYS_REFERENCE_COPY: "keysReferenceCopy",
