@@ -1,0 +1,167 @@
+/* ==========================================
+   ANLEITUNGEN „SO FUNKTIONIERT’S“ (js/guide-figures.js, #viewCategoryHelp)
+   Probe-Aufgaben, Stufenleiste, Übungsliste und Knopf-Legende. Rahmen und Farben: css/knowledge-figures.css.
+   ========================================== */
+
+/* ---------- Auswahl ---------- */
+.k-figure-group.is-levels {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.is-levels > .k-figure-option { flex: 1 1 0; }
+.is-levels > .k-figure-group-label { padding-inline: 0.5rem 0.35rem; }
+
+/* Die Frage steht wie in der Übung über den Antworten. Platz für zwei Zeilen, damit die Kacheln kaum springen */
+.k-figure-caption:has(+ .k-figure-answers) { min-height: 3em; }
+
+/* Antworten sehen aus wie die Kacheln der Übung */
+.k-figure-group.is-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.4rem, 1fr));
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+
+/* Vier Kacheln nebeneinander oder zwei mal zwei, nie drei und eine. Ganze Wörter wie „Plagalschluss“ stehen zu zweit */
+@media (max-width: 359px) {
+  .k-figure-group.is-answers:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.k-figure-group.is-answers.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Sechs Saiten in zwei Dreierreihen wie in der Übung */
+.k-figure-group.is-answers:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.is-answers > .k-figure-option {
+  min-height: 50px;
+  border: 1.5px solid transparent;
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font-size: 0.92rem;
+}
+
+:root[data-appearance="dark"] .is-answers > .k-figure-option { background: var(--surface-hover); }
+
+.is-answers > .k-figure-option.is-right {
+  border-color: var(--sage-strong);
+  background: var(--sage-soft);
+}
+
+.is-answers > .k-figure-option.is-wrong {
+  border-color: var(--peach-strong);
+  background: var(--peach-soft);
+}
+
+/* ---------- Bilder ---------- */
+.kf-svg .kf-mark-text.is-big { font-size: 15px; }
+.kf-svg .is-start { text-anchor: start; }
+
+.kf-mark.is-ask,
+.kf-block.is-ask {
+  fill: var(--peach-soft);
+  stroke: var(--peach-strong);
+  stroke-width: 1.5;
+}
+
+.kf-mark-text.is-ask,
+.kf-symbol.is-ask { fill: var(--peach-strong); }
+
+.kf-symbol {
+  fill: var(--raccoon-dark);
+  font-size: 27px;
+}
+
+.kf-svg .kf-symbol.is-bar { font-size: 19px; }
+.kf-svg .kf-symbol.is-small { font-size: 16px; }
+
+/* Auf dem gefüllten Salbei der neuen Akkorde */
+.kf-symbol.is-on,
+.kf-line-text.is-on { fill: var(--icon-ink); }
+
+[data-kf-step].is-playing > .kf-block {
+  stroke: var(--raccoon-dark);
+  stroke-width: 3;
+}
+
+[data-kf-step].is-playing > .kf-mark {
+  stroke: var(--raccoon-dark);
+  stroke-width: 3;
+}
+
+/* ---------- Liste der Übungen ---------- */
+#viewCategoryHelp :is(.guide-list, .guide-buttons) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--raccoon-mid);
+  font-size: 0.84rem;
+  line-height: 1.42;
+}
+
+.guide-list li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.guide-list strong {
+  display: block;
+  color: var(--raccoon-dark);
+  font-size: 0.9rem;
+}
+
+.guide-list-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+  color: var(--icon-ink);
+}
+
+.guide-list-icon.is-peach { background: var(--peach); }
+.guide-list-icon.is-sage { background: var(--sage); }
+.guide-list-icon.is-lilac { background: var(--lilac); }
+
+.guide-list-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- Legende: links der Knopf, wie er in der Übung aussieht ---------- */
+.guide-buttons li {
+  display: grid;
+  grid-template-columns: minmax(0, 9.2rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.guide-button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+.guide-button svg {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.guide-button.is-sage { background: var(--sage-soft); color: var(--sage-strong); }
+.guide-button.is-peach { background: var(--peach-soft); color: var(--peach-strong); }
+.guide-button.is-dark { background: var(--btn-primary-bg); color: var(--btn-primary-fg); }

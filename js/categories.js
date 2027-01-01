@@ -2616,6 +2616,11 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
   return map[categoryKey] || null;
 }
 
+// Anleitungen mit Grafiken (js/guide-figures.js) und ihr Skript. Die übrigen zeigen ihre sections aus knowledge/guides/.
+const GUIDE_FIGURE_MODULES = Object.freeze({
+  interval: "guide-figures-harmony", cadence: "guide-figures-harmony", tablature: "guide-figures-tablature"
+});
+
 /**
  * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf.
  * Die Tabulatur-Seite hat als einzige Unterseite eigene Anleitungen, je eine je Übung.
@@ -2633,6 +2638,14 @@ function openCategoryHelpPage(categoryKey, options = {}) {
   const isTablature = state.activeCategorySection === "tab-read";
   const tablatureGuides = { "tab-read": "tablature", "tab-ear": "tablature-ear", "tab-symbols": "tablature-symbols", "tab-chords": "tablature-chords", "tab-place": "tablature-place", "tab-dictation": "tablature-dictation" };
   const guideKey = isTablature ? tablatureGuides[getTablaturePageMode()] : categoryKey;
+  const figureModule = GUIDE_FIGURE_MODULES[guideKey];
+  if (figureModule && !options.figuresTried && !isLazyModuleLoaded(figureModule)) {
+    const gen = options.refreshOnly ? _lazyViewLoadGen : ++_lazyViewLoadGen;
+    ensureLazyModuleLoaded(figureModule).then(() => {
+      if (_lazyViewLoadGen === gen) openCategoryHelpPage(categoryKey, { ...options, figuresTried: true });
+    });
+    return;
+  }
   const guide = typeof getLocalizedCategoryHelpGuide === "function"
     ? getLocalizedCategoryHelpGuide(guideKey)
     : (typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[guideKey] : null);
@@ -2649,7 +2662,7 @@ function openCategoryHelpPage(categoryKey, options = {}) {
       <span class="k-card-tag ${guide.tagClass}">${guide.tag}</span>
       <h2>${guide.title}</h2>
       <p class="article-lead">${guide.lead}</p>
-      ${guide.sections}
+      ${figureModule && isLazyModuleLoaded(figureModule) ? renderGuideBodyHTML(guideKey) : guide.sections || ""}
     </div>
     <div class="category-help-footer">
       <button id="closeCategoryHelpBtn" class="category-help-btn" type="button">
@@ -2657,6 +2670,8 @@ function openCategoryHelpPage(categoryKey, options = {}) {
       </button>${knowledgeRefBtnHtml}
     </div>
   `;
+
+  if (figureModule && typeof bindKnowledgeFigures === "function") bindKnowledgeFigures(container);
 
   // Zeilen für das andere Instrument weglassen, etwa die Saiten der Gitarre beim Bass
   if (isTablature) container.querySelectorAll(`[data-tab-instrument]:not([data-tab-instrument="${getTabInstrument()}"])`).forEach(el => el.remove());

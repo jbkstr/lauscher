@@ -14,6 +14,8 @@ const KFIG_MOVE_MS = 320;
  *   stage(state)           { html, label } – Bild und seine Beschreibung für Screenreader
  *   caption(state)         HTML unter dem Bild, wird beim Wechsel vorgelesen
  *   actions(state)         Hörknöpfe: [{ id, label }]
+ *   answers(state)         optional: Antworten einer Probe-Aufgabe, Aufbau wie controls. Dann stehen die Hörknöpfe unter dem
+ *                          Bild, darunter die Frage (caption) und die Antworten
  *   select(state, key)     optional: passt den Zustand nach einem Tipp an
  *   play(state, id, mark)  spielt den Hörknopf oder nach einer Auswahl (id = null) das Gewählte. mark(i) hebt
  *                          data-kf-step="i" im Bild hervor, −1 löscht die Hervorhebung. Als vierter Wert kommt
@@ -30,11 +32,13 @@ function renderKnowledgeFigureHTML(id) {
   const stage = def.stage(figState);
   const controlsHtml = `<div class="k-figure-controls">${renderKnowledgeFigureControls(def, figState)}</div>`;
   const stageHtml = `<div class="k-figure-stage" role="img" aria-label="${escapeHtml(stage.label)}">${stage.html}</div>`;
+  const captionHtml = `<figcaption class="k-figure-caption" aria-live="polite">${def.caption?.(figState) || ""}</figcaption>`;
+  const actionsHtml = `<div class="k-btn-row k-figure-actions">${renderKnowledgeFigureActions(def, figState)}</div>`;
+  const answersHtml = def.answers ? `<div class="k-figure-answers">${renderKnowledgeFigureControls(def, figState, "answers")}</div>` : "";
   return `
     <figure class="k-figure" data-k-figure="${id}">
       ${def.stageFirst ? stageHtml + controlsHtml : controlsHtml + stageHtml}
-      <figcaption class="k-figure-caption" aria-live="polite">${def.caption?.(figState) || ""}</figcaption>
-      <div class="k-btn-row k-figure-actions">${renderKnowledgeFigureActions(def, figState)}</div>
+      ${answersHtml ? actionsHtml + captionHtml + answersHtml : captionHtml + actionsHtml}
     </figure>
   `;
 }
@@ -59,8 +63,8 @@ function collectKnowledgeFigureCaptions(pageHtml) {
   }).join(" ");
 }
 
-function renderKnowledgeFigureControls(def, figState) {
-  return (def.controls?.(figState) || []).map(group => `
+function renderKnowledgeFigureControls(def, figState, part = "controls") {
+  return (def[part]?.(figState) || []).map(group => `
     <div class="k-figure-group${group.variant ? ` is-${group.variant}` : ""}" role="group" aria-label="${escapeHtml(group.label)}">
       ${group.showLabel ? `<span class="k-figure-group-label" aria-hidden="true">${escapeHtml(group.label)}</span>` : ""}
       ${group.options.map(opt => {
@@ -86,12 +90,14 @@ function bindKnowledgeFigures(rootEl) {
     const figState = def.initial?.() || {};
     const controls = figure.querySelector(".k-figure-controls");
     const actions = figure.querySelector(".k-figure-actions");
+    const answers = figure.querySelector(".k-figure-answers");
     const mark = step => markKnowledgeFigureStep(figure, step);
 
     const caption = figure.querySelector(".k-figure-caption");
     const redraw = () => {
       updateFigurePart(controls, renderKnowledgeFigureControls(def, figState));
       updateFigurePart(actions, renderKnowledgeFigureActions(def, figState));
+      if (answers) updateFigurePart(answers, renderKnowledgeFigureControls(def, figState, "answers"));
       updateKnowledgeFigureStage(figure, def.stage(figState));
       caption.innerHTML = def.caption?.(figState) || "";
     };

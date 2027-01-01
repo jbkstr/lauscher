@@ -33,6 +33,7 @@ const dataKeys = {
   PHYSICS_WAVE_EXPLANATIONS: "physicsWaveExplanations",
   PHYSICS_OVERTONES: "physicsOvertones",
   CATEGORY_HELP_GUIDES: "categoryHelpGuides",
+  GUIDE_COPY: "guideCopy",
   RHYTHM_INSTRUMENTS_DATA: "rhythmInstruments",
   INSTRUMENT_MODULES_DATA: "instrumentModules",
   MODES_ENCYCLOPEDIA: "modesEncyclopedia",

@@ -371,6 +371,13 @@ const SUITES = {
     title: "Grafiken im Wissen – Klaviatur, Stimmenlinien, Auswahl: Bild, Ton und Text stimmen überein",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-chords.js", "js/knowledge-demos.js", "js/music-utils.js", "knowledge.js", "knowledge/chords.js", "knowledge/copy/chords.js"]
   },
+  "guide-figures": {
+    title: "Anleitungen „So funktioniert’s“ – Probe-Aufgaben, Stufen und Übungsnamen stimmen mit App und Text überein",
+    files: [
+      "js/guide-figures.js", "js/guide-figures-harmony.js", "js/guide-figures-tablature.js", "js/knowledge-figures.js", "js/categories.js", "js/categories-intervals.js",
+      "js/generators.js", "js/tab-read.js", "knowledge.js", "knowledge/copy/guides.js", "knowledge/guides/*.js"
+    ]
+  },
   "knowledge-figures-cadences": {
     title: "Grafiken im Wissen „Kadenzen“ – Stimmen, Akkorde und Texte stimmen überein",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-cadences.js", "js/notation.js", "js/music-utils.js", "knowledge.js", "knowledge/cadences.js", "knowledge/copy/cadences.js"]

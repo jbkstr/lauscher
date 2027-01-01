@@ -2,6 +2,10 @@
 paths:
   - "js/knowledge-figures*.js"
   - "css/knowledge-figures*.css"
+  - "js/guide-figures*.js"
+  - "css/guide-figures.css"
+  - "knowledge/guides/*.js"
+  - "knowledge/copy/guides.js"
   - "knowledge/copy/*.js"
   - "knowledge/references/*.js"
 ---
@@ -41,3 +45,14 @@ Ziel: weniger Text, mehr Bild, ohne dass Inhalt verloren geht. Muster ist das Mo
 - **Neues Thema:** eigene Datei `js/knowledge-figures-<thema>.js`, Platzhalter in `index.html`, Eintrag in `LAZY_MODULE_SPECS` und dort in den `deps` von `knowledge-ui`, dazu `text-smoke-scope.py`, `i18n-batch.py` und `scripts/tests/lib/suites.js`. Neue allgemeine Bausteine in `js/knowledge-figures.js`, ihre SVG-Klassen auch in `css/forced-colors.css`.
 - **Suche:** In `extractRefBodyTextForSearch` `collectKnowledgeFigureCaptions(html)` anhängen, sonst findet sie nur den Startzustand.
 - **Test:** Je Thema eine eigene Datei `scripts/tests/knowledge-figures-<thema>.test.js` mit Suite (Vorlage `knowledge-figures.test.js`). Prüfen, dass Bild, Klang und Text dieselben Töne nennen.
+
+## Anleitungen
+
+Die Seiten „So funktioniert’s“ (`knowledge/guides/`, `#viewCategoryHelp`) erklären eine Übung durch Ausprobieren statt durch Text. Umgestellt sind die Schlüssel in `GUIDE_FIGURE_MODULES` ([js/categories.js](../../js/categories.js)), die übrigen zeigen noch ihre `sections`.
+
+- **Aufbau** (`registerGuideLayout`, [js/guide-figures.js](../../js/guide-figures.js)): ein Satz Einleitung, „Probier es aus“, „Was mit den Stufen dazukommt“, bei Bedarf „Weitere Übungen“, „Knöpfe in der Übung“. Höchstens eine weitere Grafik, wenn die Übung eigene Zeichen hat.
+- **Probe-Aufgabe** (`registerGuideQuiz`): hören, antworten, vergleichen, mit den Antworten der ersten Stufe. Nichts wird gewertet oder gespeichert. Das Bild verrät die Lösung erst nach der richtigen Antwort, auch im Vorlesetext.
+- **Stufen** kommen aus den Funktionen der Übung (`getIntervalPoolForLevel`, `getCadencePoolForLevel`, `getTabReadPlaces`), nie aus einer eigenen Liste.
+- **Übungsliste:** Name wie auf der Kachel, ein kurzer Satz. Was die Probe-Aufgabe zeigt, steht nicht noch einmal da.
+- **Knöpfe** sehen aus wie in der Übung (`GUIDE_BUTTONS`), ihre Texte stehen gemeinsam in `knowledge/copy/guides.js`, je höchstens sechs Wörter.
+- **Test:** `scripts/tests/guide-figures.test.js`, neue Anleitungen dort in die Listen aufnehmen.

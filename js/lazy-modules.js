@@ -138,6 +138,18 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures-rhythm"],
     check: () => typeof TAB_FIGURE_SIGNS !== "undefined"
   },
+  "guide-figures": {
+    deps: ["knowledge-figures", "knowledge-demos"],
+    check: () => typeof registerGuideLayout === "function"
+  },
+  "guide-figures-harmony": {
+    deps: ["guide-figures", "knowledge-figures-scales"],
+    check: () => typeof GUIDE_INTERVAL_TASKS !== "undefined"
+  },
+  "guide-figures-tablature": {
+    deps: ["guide-figures"],
+    check: () => typeof GUIDE_TAB_TASKS !== "undefined"
+  },
   "knowledge-ui": {
     deps: [
       "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences",

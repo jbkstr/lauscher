@@ -1997,6 +1997,8 @@
           }
           // Die Kacheln des Wissens-Hubs entstehen erst mit dem nachgeladenen Modul
           await w.ensureLazyModuleLoaded?.("knowledge-ui");
+          // Ohne diese Skripte stünde auf den Anleitungen beim Messen noch die vorige Ansicht
+          await w.ensureLazyModulesLoaded?.(["guide-figures-harmony", "guide-figures-tablature"]);
           screens = buildScreens(w, opts);
           report.plan = { langs, groups: [...new Set(screens.map((s) => s.group))], viewports: opts.viewports.map((v) => v.join("×")), screens: screens.map((s) => s.id) };
           report.total = opts.viewports.length * langs.length * screens.length;

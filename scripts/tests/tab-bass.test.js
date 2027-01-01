@@ -287,7 +287,7 @@ module.exports = t => {
     const fs = require("fs");
     const path = require("path");
     const languages = ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko", "hu"];
-    for (const [file, bass, guitar] of [["11-tablature.js", 2, 2], ["12-tablature-ear.js", 1, 0]]) {
+    for (const [file, bass, guitar] of [["12-tablature-ear.js", 1, 0]]) {
       const source = fs.readFileSync(path.join(__dirname, "../../knowledge/guides", file), "utf8");
       const blocks = source.split(/^ {4}([a-z]{2}): `$/m);
       const texts = {};

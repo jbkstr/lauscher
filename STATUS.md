@@ -13,10 +13,10 @@
 | 01.01.2027 | Claude 1 | Alle 34 Wissensartikel haben eigene Seiten auf Deutsch und Englisch (`lauscher.app/wissen`, `/knowledge`), erzeugt aus den Texten der App. Hörbeispiele und die passende Übung öffnen sich von dort in Lauscher. Die Apps öffnen solche Links ab dem nächsten Release. | [312](https://github.com/jbkstr/lauscher/pull/312) |
 | 01.01.2027 | Claude 1 | Jede Sprache hat eine eigene Adresse (`lauscher.app/en`, `/fr` …) mit Titel, Beschreibung und Link-Vorschau in dieser Sprache. Geteilte Links nutzen sie, die Sitemap entsteht bei jeder Veröffentlichung neu. Android-Apps bis 0.74.0 öffnen diese Links zuerst im Browser, ab dem nächsten Release in der App. | [311](https://github.com/jbkstr/lauscher/pull/311) |
 | 01.01.2027 | Claude 1 | Besser zu finden und zu teilen: Titel mit „Gehörbildung“, Beschreibung für Suchmaschinen, Sitemap und Vorschaubild für geteilte Links. | [310](https://github.com/jbkstr/lauscher/pull/310) |
-| 01.01.2027 | Claude 1 | „Tabs lesen“ Stufe 1 fragt nach der hervorgehobenen Saite und zeigt nur noch leere Saiten, so heißt der Ton immer wie die Saite. Gegriffene Töne ab Stufe 2. In den Apps mit dem nächsten Release. | [308](https://github.com/jbkstr/lauscher/pull/308) |
 
 ## Gerade in Arbeit
 
+- **Anleitungen „So funktioniert’s“** (Claude 1, Zweig `claude/project-thread-olkan6`): weniger Text, dafür Probe-Aufgaben und Grafiken. Fertig auf DE+EN: Intervalle, Kadenzen, „Tabs lesen“. Offen: die übrigen 13 in Gruppen (Akkorde, Modi, Solfège · Melodie, Rhythmus, Aufwärmen · Notation, fünf Tabulatur-Übungen · Produktion), danach 19 Sprachen. Regeln: `--topic knowledge-figures#anleitungen`.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
