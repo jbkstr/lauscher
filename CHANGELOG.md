@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.74.0-beta (Build 93) – 2027-01-01
 
 **Added**
 - With practice statistics and progress hints enabled, a warm ripple reveals new notes on the home screen after 1, 5 and 15 minutes of active practice each day. With reduced motion, the notes appear immediately.

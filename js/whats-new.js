@@ -18,6 +18,24 @@ const LAUSCHER_WHATS_NEW_MAX_RELEASES = 5;
 
 const LAUSCHER_WHATS_NEW_RELEASES = [
   {
+    version: "0.74.0-beta",
+    date: "2027-01-01",
+    de: [
+      "Theorie mit Grafiken statt langer Texte: Fast alle Wissens-Module zeigen dir jetzt interaktive Bilder zum Antippen und Anhören – von Intervallen, Akkorden und Tonleitern über Rhythmus und Notenschrift bis zu Gesang, Physik und Mixing.",
+      "Neu in „Produktion & Mixing“: Mono und Stereo im Vergleich, das Stereodreieck mit Sweet Spot und Surround von 5.1 bis 7.1.4 – mit Kopfhörern aus jeder Richtung hörbar.",
+      "Geräte schon beim Start verbinden: Wer Lauscher bereits auf einem anderen Gerät nutzt, kann den Code direkt nach der Sprachwahl eingeben und die Einrichtungsfragen überspringen.",
+      "Lebendigere Startseite: Die Notenlinien fließen sanft mit dezentem Lichtreflex und eigenen Effekten für Konzertsaal, Analog-Studio, Mitternachts-Jazz und Klangkosmos. Nach 1, 5 und 15 Übungsminuten erscheinen neue Noten mit einem kurzen Lichtimpuls.",
+      "Klarerer Einstieg bei „Tabs lesen“: Stufe 1 zeigt nur leere Saiten (immer 0), markiert die gesuchte Linie und fragt direkt nach ihrem Namen. Gegriffene Töne starten ab Stufe 2."
+    ],
+    en: [
+      "Theory with pictures instead of long text: almost every knowledge module now explains ideas through interactive graphics you can tap and hear — from intervals, chords and scales to rhythm, notation, singing, physics and mixing.",
+      "New in “Production & Mixing”: mono and stereo side by side, the stereo triangle with its sweet spot, and surround from 5.1 to 7.1.4 you can hear from every direction on headphones.",
+      "Connect devices right during setup: if you already use Lauscher on another device, enter its code right after choosing your language to bring your progress along without answering the setup questions.",
+      "A livelier home screen: the staff gently flows with a subtle reflection and dedicated looks for Concert Hall, Analog Studio, Midnight Jazz and Sound Cosmos. After 1, 5 and 15 minutes of practice, new notes appear with a brief pulse of light.",
+      "Clearer start in “Reading tabs”: level 1 uses open strings only (every number is 0), highlights the string in question and asks directly for its name. Fretted notes begin at level 2."
+    ]
+  },
+  {
     version: "0.73.0-beta",
     date: "2027-01-01",
     de: [
@@ -75,24 +93,6 @@ const LAUSCHER_WHATS_NEW_RELEASES = [
       "Simpler welcome steps and first exercises with illustrated listening cards, faster startup, and a focused two-answer comparison at the start of “Tricky right now”.",
       "New Pride theme “Tutti Frutti” (light and dark from day one) plus accessibility improvements for high zoom, screen-reader note descriptions, and larger touch targets.",
       "Major accuracy and offline polish: better-tuned choir voice, more precise explanations, song examples and note names in all 21 languages, and reliable offline use right from the first visit."
-    ]
-  },
-  {
-    version: "0.69.0-beta",
-    date: "2026-12-30",
-    de: [
-      "Lauscher als App unter lauscher.app: Schritt-für-Schritt-Anleitung für den Home-Bildschirm (mit Fortschritt-Übernahme) und neue Android-Downloadseite unter lauscher.app/android.",
-      "Hausaufgaben mit Umfang („10 Aufgaben“ oder „5 Min.“), eigenem Hinweis und der neuen Karte „Für deine Stunde“ als kurze Übersicht für den Unterricht.",
-      "Neue Pille „Auswahl“ in vielen Hörübungen: gezielt nur ausgewählte Antworten oder deine letzten Verwechslungen üben – auch direkt nach einem Fehler.",
-      "„Noch nachhören“ nach dem ersten Übetag im Lernpfad, sanfterer Einstieg bei melodischen Intervallen und neue Schritte für eigene Songs und Notenlesen in Lernpfaden.",
-      "Neues App-Icon sowie überarbeitete Bonus-Themes („Konzertsaal“ in Samt und Gold, „Analog-Studio“ in gebürstetem Metall)."
-    ],
-    en: [
-      "Lauscher as an app at lauscher.app: browser-specific guide for adding it to your home screen (including bringing your progress along) and a new Android download page at lauscher.app/android.",
-      "Homework now supports an amount (“10 tasks” or “5 min”), a short note, and the new “For your lesson” summary card.",
-      "New “Answers” chip across many listening exercises: practice only the answers you choose or your recent mix-ups — also offered right after a mistake.",
-      "“Listen a little longer” after your first day in a learning path, gentler starts for melodic intervals, and new own-song and reading-music steps in learning paths.",
-      "Refreshed app icon and redesigned bonus themes (“Concert Hall” in velvet and gold, “Analog Studio” in brushed metal)."
     ]
   }
 ];
