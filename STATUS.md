@@ -16,7 +16,7 @@
 
 ## Gerade in Arbeit
 
-- **Lauscher auf mehreren Geräten, Schritt 2** (Claude 1, Zweig `claude/project-thread-voswcc`): freiwilliger, verschlüsselter Abgleich per Code über Cloudflare. Fertig in Deutsch und Englisch: Server, App, Datenschutz, Tests. Offen: 19 Übersetzungen, Freigabe, Merge. Danach im Deploy-Lauf ansehen, ob Cloudflare die Ablage anlegt (Recht des Tokens, `jurisdiction("eu")`).
+- **Lauscher auf mehreren Geräten, Schritt 2** (Claude 1, Zweig `claude/project-thread-voswcc`): freiwilliger, verschlüsselter Abgleich per Code über Cloudflare. Fertig in allen 21 Sprachen: Server, App, Datenschutz, Tests. Offen: Freigabe, Merge. Danach im Deploy-Lauf ansehen, ob Cloudflare die Ablage anlegt (Recht des Tokens, `jurisdiction("eu")`).
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
