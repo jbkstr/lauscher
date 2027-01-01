@@ -375,6 +375,10 @@ const SUITES = {
     title: "Grafiken im Wissen „Melodie“ und „Kontrapunkt“ – Linien, Satzregeln und Obertöne stimmen",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-lines.js", "js/knowledge-figures-cadences.js", "js/music-utils.js", "knowledge.js", "knowledge/intervals.js", "knowledge/copy/melody.js", "knowledge/copy/counterpoint.js"]
   },
+  "knowledge-figures-keys": {
+    title: "Grafiken zu Tonarten und Quintenzirkel – Namen, Töne, Notenbild, gemeinsame Töne und Wege im Zirkel",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-keys.js", "js/notation.js", "js/notation-theory.js", "js/music-utils.js", "knowledge.js", "knowledge/keys.js", "knowledge/copy/keys.js", "knowledge/copy/circle.js"]
+  },
   "piano-comping": {
     title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
     files: ["js/piano-comping.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]

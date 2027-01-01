@@ -82,8 +82,12 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures-cadences"],
     check: () => typeof parseFigureLine === "function"
   },
+  "knowledge-figures-keys": {
+    deps: ["knowledge-figures"],
+    check: () => typeof getFigureKey === "function"
+  },
   "knowledge-ui": {
-    deps: ["knowledge-demos", "knowledge-figures-chords", "knowledge-figures-cadences", "knowledge-figures-lines"],
+    deps: ["knowledge-demos", "knowledge-figures-chords", "knowledge-figures-cadences", "knowledge-figures-lines", "knowledge-figures-keys"],
     check: () => typeof renderKnowledgeHub === "function"
   },
   "custom-theme-editor": {

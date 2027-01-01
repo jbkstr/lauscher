@@ -399,6 +399,150 @@
 
 .k-figure-form > .is-contrast { background: var(--peach); }
 
+/* ---------- Tonarten und Quintenzirkel (js/knowledge-figures-keys.js) ----------
+   Durch ein Vorzeichen veränderte Töne sind dunkel, Grundton und Tonika Salbei wie überall */
+.kf-white.is-altered { fill: var(--surface-warm); }
+.kf-mark.is-altered { fill: var(--raccoon-dark); }
+.kf-mark-text.is-altered { fill: var(--surface-white); }
+
+.kf-line.is-strong {
+  stroke: var(--raccoon-dark);
+  stroke-width: 2.25;
+}
+
+.kf-line-text.is-strong { fill: var(--raccoon-dark); }
+
+.kf-row-title {
+  fill: var(--raccoon-dark);
+  font-size: 12.5px;
+}
+
+.kf-svg .kf-row-title { text-anchor: start; }
+.kf-svg .kf-row-title.is-end { text-anchor: end; }
+
+.kf-staff {
+  fill: none;
+  stroke: var(--raccoon-muted);
+  stroke-width: 1.2;
+}
+
+.kf-ink { color: var(--raccoon-dark); }
+.kf-halo { fill: var(--peach); }
+.kf-scope { fill: var(--peach); }
+
+.kf-note-head,
+.kf-note-whole,
+.kf-note-stem {
+  fill: var(--raccoon-dark);
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.5;
+}
+
+.kf-note-whole {
+  fill: var(--sage);
+  stroke-width: 2.5;
+}
+
+.kf-note.is-playing :is(.kf-note-head, .kf-note-stem) {
+  fill: var(--sage-strong);
+  stroke: var(--sage-strong);
+}
+
+.kf-wedge-area {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+:root[data-appearance="dark"] .kf-wedge-area { fill: var(--surface-hover); }
+
+.kf-wedge[data-kf-key] { cursor: pointer; }
+.kf-wedge.is-inner .kf-wedge-area { fill: var(--surface-warm); }
+.kf-wedge.is-near .kf-wedge-area { fill: var(--sage); }
+.kf-wedge.is-root .kf-wedge-area { fill: var(--sage-strong); }
+
+.kf-wedge-name {
+  fill: var(--raccoon-dark);
+  font-size: 13px;
+}
+
+.kf-wedge-tag {
+  fill: var(--raccoon-mid);
+  font-size: 11px;
+}
+
+.kf-wedge.is-inner .kf-wedge-name { font-size: 12px; }
+.kf-wedge.is-dim text { fill: var(--raccoon-mid); }
+.kf-wedge.is-near text { fill: var(--icon-ink); }
+.kf-wedge.is-root text { fill: var(--on-strong-accent); }
+
+.kf-wedge-glow {
+  fill: none;
+  pointer-events: none;
+}
+
+.kf-wedge-glow.is-playing {
+  stroke: var(--raccoon-dark);
+  stroke-width: 4;
+}
+
+/* Auswahl: sieben Tonarten nebeneinander wie auf der Klaviatur von links nach rechts, sonst zwei oder drei je Reihe */
+.k-figure-group.is-keys {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+  background: none;
+}
+
+.is-keys > .k-figure-option {
+  padding-inline: 0.1rem;
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+}
+
+.is-keys > .k-figure-option.active,
+:root[data-appearance="dark"] .is-keys > .k-figure-option.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+.is-thirds > .k-figure-option { flex-basis: 30%; }
+.is-halves > .k-figure-option { flex-basis: 45%; }
+
+/* „Einmal rundherum“ wechselt den Text im Takt, der Knopf darunter soll dabei stehen bleiben */
+[data-k-figure="circle-steps"] .k-figure-caption { min-height: 4.5rem; }
+
+.k-figure-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+  color: var(--raccoon-mid);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.k-figure-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.k-figure-legend i {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1.5px solid var(--raccoon-dark);
+  border-radius: 50%;
+}
+
+.k-figure-legend .is-root {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
 /* ---------- Tabellen: Zahlenreihen und Bauplan-Raster ---------- */
 .k-figure-table {
   width: 100%;

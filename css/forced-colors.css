@@ -176,6 +176,38 @@
     [data-kf-tone].is-playing .kf-mark-text {
       fill: var(--hc-on-accent) !important;
     }
+    :is(.kf-staff, .kf-note-head, .kf-note-whole, .kf-note-stem) {
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-note-whole {
+      fill: var(--hc-paper) !important;
+    }
+    .kf-note.is-playing :is(.kf-note-head, .kf-note-stem) {
+      fill: var(--hc-accent) !important;
+      stroke: var(--hc-accent) !important;
+    }
+    :is(.kf-halo, .kf-scope) {
+      fill: none !important;
+      stroke: var(--hc-accent) !important;
+      stroke-width: 2 !important;
+    }
+    .kf-wedge .kf-wedge-area {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-wedge:is(.is-near, .is-root) .kf-wedge-area {
+      stroke-width: 3 !important;
+    }
+    .kf-wedge.is-root .kf-wedge-area {
+      fill: var(--hc-accent) !important;
+    }
+    .kf-wedge.is-root text {
+      fill: var(--hc-on-accent) !important;
+    }
+    .kf-wedge-glow.is-playing {
+      stroke: var(--hc-accent) !important;
+      stroke-width: 6 !important;
+    }
     .k-figure-dot,
     .k-figure-table.is-extensions .is-target {
       border: 2px solid var(--hc-ink) !important;
