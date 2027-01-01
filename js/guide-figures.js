@@ -20,6 +20,12 @@ const GUIDE_BUTTONS = Object.freeze({
   start: { tone: "sage", icon: "dot" },
   replayChord: { tone: "peach", icon: "sound" },
   bassNote: { tone: "peach", icon: "sound" },
+  root: { tone: "sage", icon: "dot" },
+  anchorFifth: { tone: "sage", icon: "dot" },
+  rootPad: { tone: "sage" },
+  keyChord: { tone: "lilac" },
+  tonicDo: { tone: "sage", icon: "dot" },
+  replayTone: { tone: "peach", icon: "sound" },
   singAlong: { tone: "sage", icon: "mic" },
   hearNote: { tone: "dark", icon: "sound" },
   noteSound: { tone: "sage", icon: "sound" },
@@ -63,7 +69,7 @@ function renderGuideButtonsHTML(keys) {
   return `<ul class="guide-buttons">${keys.map(key => {
     const { tone, icon } = GUIDE_BUTTONS[key];
     const { name, text } = copy[key];
-    const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${GUIDE_BUTTON_ICONS[icon]}</svg>`;
+    const svg = !icon ? "" : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${GUIDE_BUTTON_ICONS[icon]}</svg>`;
     return `<li><strong class="guide-button is-${tone}">${svg}<span>${escapeHtml(name)}</span></strong><span>${text}</span></li>`;
   }).join("")}</ul>`;
 }
@@ -73,6 +79,82 @@ function fillGuideText(text, values) {
   return String(text || "").replace(/\{([^{}]+)\}/g, (match, key) => values[key] ?? match);
 }
 
+// ---------- Bausteine ----------
+
+const GUIDE_ROUND = value => Number(value.toFixed(1));
+
+/** Benannter Ton als Pille, role "ask" ist der gesuchte. Ohne h so groß wie in der Intervall-Anleitung. */
+function buildGuidePill({ id, step, x, y, text, role, w = 52, h = 34 }) {
+  const isSmall = h < 24;
+  return `<g data-kf-tone="${id}" data-x="${GUIDE_ROUND(x)}" data-y="${GUIDE_ROUND(y)}"${step === undefined ? "" : ` data-kf-step="${step}"`}><g>` +
+    `<rect class="kf-mark is-${role}" x="${GUIDE_ROUND(x - w / 2)}" y="${GUIDE_ROUND(y - h / 2)}" width="${w}" height="${h}" rx="${h / 2}"/>` +
+    `<text class="kf-mark-text is-${role}${isSmall ? "" : " is-big"}" x="${GUIDE_ROUND(x)}" y="${GUIDE_ROUND(y + (isSmall ? 4 : 5.5))}">${escapeHtml(text)}</text></g></g>`;
+}
+
+/** Takte als Felder wie in der Übung, verdeckte tragen ein Fragezeichen */
+function buildGuideBarsSVG({ symbols, hidden, solved, rowLabels = [] }) {
+  const boxW = KFIG_WIDTH / 4;
+  const labelH = rowLabels.length ? 20 : 0;
+  const rowH = 54 + labelH;
+  const rows = Math.ceil(symbols.length / 4);
+  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${rows * rowH + (rows - 1) * 6}" aria-hidden="true" focusable="false">` +
+    rowLabels.map((label, row) => `<text class="kf-degree is-start" x="4" y="${row * (rowH + 6) + 13}">${escapeHtml(label)}</text>`).join("") +
+    symbols.map((symbol, i) => {
+      const x = GUIDE_ROUND((i % 4) * boxW + 3);
+      const y = Math.floor(i / 4) * (rowH + 6) + labelH;
+      const cls = !hidden.includes(i) ? "" : solved ? " is-on" : " is-ask";
+      return `<g data-kf-step="${i}"><rect class="kf-block${cls}" x="${x}" y="${y + 1}" width="${GUIDE_ROUND(boxW - 6)}" height="52" rx="12"/>` +
+        `<text class="kf-symbol is-bar${cls}" x="${GUIDE_ROUND(x + boxW / 2 - 3)}" y="${y + 34}">${escapeHtml(symbol)}</text></g>`;
+    }).join("") + "</svg>";
+}
+
+/**
+ * Auswahl einer Stufe als Kacheln, neue gefüllt.
+ *   tiles: [{ symbol, sub, isNew }], columns = Kacheln je Reihe
+ */
+function buildGuideTilesSVG(tiles, columns = 4) {
+  const boxW = KFIG_WIDTH / columns;
+  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${Math.ceil(tiles.length / columns) * 58}" aria-hidden="true" focusable="false">${tiles.map(({ symbol, sub, isNew }, i) => {
+    const x = GUIDE_ROUND((i % columns) * boxW + 3);
+    const y = Math.floor(i / columns) * 58 + 2;
+    const mid = GUIDE_ROUND(x + boxW / 2 - 3);
+    const on = isNew ? " is-on" : "";
+    // Lange Namen wie „Mixolydisch“ kleiner statt über den Rand
+    const size = symbol.length > boxW / 11 ? "is-tiny" : "is-small";
+    return `<g data-kf-step="${i}"><rect class="kf-block${on}" x="${x}" y="${y}" width="${GUIDE_ROUND(boxW - 6)}" height="50" rx="12"/>` +
+      `<text class="kf-symbol ${size}${on}" x="${mid}" y="${y + 24}">${escapeHtml(symbol)}</text>` +
+      `<text class="kf-line-text${on}" x="${mid}" y="${y + 41}">${escapeHtml(sub)}</text></g>`;
+  }).join("")}</svg>`;
+}
+
+/** Kacheln mit der Angabe, was gegenüber den früheren Stufen neu ist. pools: Auswahl je Stufe, aufsteigend */
+function markGuideNewKeys(pools, index) {
+  const known = new Set(pools.slice(0, index).flat());
+  return pools[index].map(key => ({ key, isNew: !known.has(key) }));
+}
+
+function playGuideBars(bars, stepMs, mark) {
+  playKnowledgeChordSequence(bars.map(({ bassNote, chordNotes }) => `${noteToMidi(bassNote)}:${chordNotes.map(noteToMidi).join(",")}`).join("|"), stepMs, mark);
+}
+
+/**
+ * Spielt Töne und Akkorde nach Zeitplan.
+ *   steps: [{ ms, midis, dur, bass, kind, step }] – kind "cadence" klingt wie ein Akkord der Übung, step = Stelle im Bild (sonst −1)
+ */
+function playGuideSteps(steps, endMs, mark) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  steps.forEach(({ ms, midis, dur, bass = null, kind = "interval" }) => {
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep(midis.map(midiToNote), dur, bass === null ? null : midiToNote(bass), kind,
+        { atTime: baseAt + ms / 1000, legato: kind === "cadence" ? "chord" : "melody" });
+    }, Math.max(0, ms - 85));
+  });
+  followKnowledgeSteps(i => mark(i < 0 ? -1 : steps[i].step ?? -1), currentId, baseAt, steps.map(({ ms }) => ms), endMs);
+}
+
+// ---------- Probe-Aufgabe ----------
+
 /**
  * Kleine Probe-Aufgabe mit demselben Ablauf wie in der Übung: hören, antworten, vergleichen. Nichts wird gewertet
  * oder gespeichert.
@@ -80,7 +162,7 @@ function fillGuideText(text, values) {
  *   answers(t)  [{ value, label, sub, name }] – name ausgeschrieben, für {answer} und Screenreader
  *   copy()      { [Aufgabe]: { ask, solved } } und wrong, darin {answer}
  *   stage(s)    Bild zu { task, answer, solved }
- *   play(s, mark) spielt die Aufgabe, nach einer falschen Antwort deren Klang
+ *   play(s, mark) spielt { task, answer, isWrong, solved }: die Aufgabe, nach einer falschen Antwort deren Klang
  *   wrong(s, answer) optional: eigener Satz nach einer falschen Antwort
  *   hasLongAnswers(t) optional: ganze Wörter als Antwort, dann stehen je zwei nebeneinander
  *   values()    optional: Werte für {name} in den Texten
@@ -119,7 +201,7 @@ function registerGuideQuiz(id, quiz) {
     // Der Hörknopf spielt immer die Aufgabe, ein Tipp auf eine falsche Antwort deren Klang
     play: (figState, action, mark) => {
       const isWrong = !action && figState.answer !== null && !view(figState).solved;
-      quiz.play({ task: figState.task, answer: isWrong ? figState.answer : taskOf(figState).right, isWrong }, mark);
+      quiz.play({ task: figState.task, answer: isWrong ? figState.answer : taskOf(figState).right, isWrong, solved: view(figState).solved }, mark);
     }
   });
 }

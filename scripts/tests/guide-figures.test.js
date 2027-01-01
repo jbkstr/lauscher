@@ -15,7 +15,7 @@ module.exports = t => {
     return state;
   };
   const plain = html => html.replace(/<[^>]+>/g, "");
-  const QUIZZES = ["guide-interval-quiz", "guide-cadence-quiz", "guide-tab-quiz"];
+  const QUIZZES = ["guide-interval-quiz", "guide-cadence-quiz", "guide-tab-quiz", "guide-chord-quiz", "guide-solfege-quiz", "guide-mode-quiz"];
 
   t.suite("guide-figures");
 
@@ -129,6 +129,43 @@ module.exports = t => {
     }
   });
 
+  t.test("Akkorde, Solfège und Modi: Bild, Klang und Auswahl sind die der Übung", { tier: "fast" }, ctx => {
+    useLang(ctx, "de");
+    const names = (task, answer) => list(sb.getGuideChordTones(task, answer)).map(tone => tone.name).join(" ");
+    assert.deepEqual([names("up", "min"), names("down", "maj"), names("together", "dim"), names("inversion", "inv1")], ["C Es G", "C E G", "C Es Ges", "E G C"]);
+    const pools = getLex("CHORD_LEVEL_POOLS");
+    for (const [level, pool] of Object.entries({ entry: getLex("CHORD_ENTRY_LEVEL"), 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 })) {
+      const types = list(sb.getGuideChordTypes(level));
+      assert.deepEqual(types.map(type => type.key), list(pools[pool]), level);
+      assert.ok(types.some(type => type.isNew), `Akkordtypen ${level}`);
+    }
+    for (const [level, cfg] of Object.entries(getLex("CHORD_INVERSION_LEVELS"))) {
+      const columns = list(sb.getGuideInversionColumns(level));
+      assert.equal(columns.length, cfg.choices.length);
+      const bass = columns.map(col => col.tones[0].midi);
+      assert.deepEqual(bass, [...bass].sort((a, b) => a - b), `Stufe ${level}: der Bass steigt`);
+      if (level === "5") for (const { tones } of columns) assert.equal(list(tones).filter(tone => tone.name === tones[0].name).length, 2, "enge Lage verdoppelt den Basston");
+    }
+    for (const [task, { right, tonality, choices }] of Object.entries(getLex("GUIDE_SOLFEGE_TASKS"))) {
+      assert.ok(choices.includes(right));
+      const steps = list(sb.getSolfegeScaleSteps(tonality));
+      for (const choice of choices) assert.ok(steps.some(step => step.syllable === choice.replace("_high", "")), `${task} ${choice}`);
+    }
+    const solfege = (tonality, level) => list(sb.getGuideSolfegeLevel({ tonality, level }).tones).map(tone => tone.name).join(" ");
+    assert.equal(solfege("major", "1"), "Do Re Mi Fa");
+    assert.equal(solfege("minor", "2"), "Sol Le Te Do");
+    assert.equal(solfege("harmonic", "1"), "Do Re Me Fa Sol Le Ti Do");
+    const kinds = { scale: "MODE_SCALE_LEVELS", char: "MODE_CHAR_LEVELS", vamp: "MODE_CADENCE_LEVELS" };
+    for (const [kind, name] of Object.entries(kinds)) {
+      for (const [level, { choices }] of Object.entries(getLex(name))) {
+        assert.deepEqual(list(sb.getGuideModeLevel(kind, level)).map(tile => tile.key), list(choices), `${kind} ${level}`);
+      }
+    }
+    // Jeder Ton der kurzen Wendung liegt in der gezeigten Leiter, sonst bliebe die Hervorhebung stehen
+    for (const mode of Object.keys(getLex("MODES_TRAINING_DATA"))) assert.ok(list(sb.getGuideModeSteps("char", mode)).every(step => step.step >= 0), mode);
+    assert.equal(list(sb.getGuideModeVampSymbols("dorian")).join(" "), "i IV");
+  });
+
   t.test("Stufentexte nennen nur Akkorde, die neu dazukommen, und „Tabs lesen“ zeigt auf dem Bass vier Saiten", { tier: "fast" }, ctx => {
     const state = useLang(ctx, "de");
     for (const tonality of ["major", "minor"]) {
@@ -155,20 +192,21 @@ module.exports = t => {
     try {
       for (const lang of ["de", "en"]) {
         useLang(ctx, lang);
-        for (const category of ["interval", "cadence"]) {
+        for (const category of ["interval", "cadence", "chords", "solfege", "modes"]) {
           let tiles = [];
           sb.renderCategoryTypeMenu = (container, key, items) => { tiles = list(items); };
           getLex("CATEGORY_PAGE_BUILDERS")[category](sb.document.createElement("div"), null, category);
-          assert.ok(tiles.length > 3, `${lang} ${category}: keine Kacheln`);
+          assert.ok(tiles.length > 2, `${lang} ${category}: keine Kacheln`);
           const listed = list(getLex("GUIDE_LAYOUTS")[category]()).flatMap(block => list(block.list || []));
           for (const item of listed) {
             const tile = tiles.find(entry => entry.id === item.section);
             assert.ok(tile, `${category} ${item.section}: keine solche Kachel`);
-            assert.ok(tile.title.startsWith(item.name), `${lang} ${item.section}: „${item.name}“ statt „${tile.title}“`);
+            assert.ok((tile.plainTitle || tile.title).startsWith(item.name), `${lang} ${item.section}: „${item.name}“ statt „${tile.title}“`);
             assert.ok(item.text, `${lang} ${item.section}: Text fehlt`);
           }
           // Was die Probe-Aufgabe schon zeigt, steht nicht noch einmal in der Liste
-          const inQuiz = { interval: ["interval", "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"], cadence: ["major-last", "major-random", "major-endings", "modulation"] }[category];
+          const inQuiz = { interval: ["interval", "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"], cadence: ["major-last", "major-random", "major-endings", "modulation"],
+            chords: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"], solfege: ["major"], modes: ["modes-scale", "modes-char", "modes-cadence"] }[category];
           const missing = tiles.map(tile => tile.id).filter(id => !inQuiz.includes(id) && !listed.some(item => item.section === id));
           assert.deepEqual(missing, [], `${lang} ${category}`);
         }

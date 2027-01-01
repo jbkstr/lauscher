@@ -32,6 +32,30 @@ registerData("GUIDE_COPY", {
       name: text({ "de": "Basston hören", "en": "Hear Bass Note" }),
       text: text({ "de": "Nur den tiefsten Ton hören", "en": "Hear just the lowest note" })
     },
+    root: {
+      name: text({ "de": "Grundton", "en": "Root" }),
+      text: text({ "de": "Grundton der Aufgabe hören", "en": "Hear the root of the task" })
+    },
+    anchorFifth: {
+      name: text({ "de": "Anker-Quinte", "en": "Anchor Fifth" }),
+      text: text({ "de": "Grundton und Quinte noch einmal hören", "en": "Hear the root and fifth again" })
+    },
+    rootPad: {
+      name: text({ "de": "Grundton-Fläche: An", "en": "Root Pad: On" }),
+      text: text({ "de": "Streicher unter der Aufgabe, an oder aus", "en": "Strings under the task, on or off" })
+    },
+    keyChord: {
+      name: text({ "de": "C-Dur", "en": "C Major" }),
+      text: text({ "de": "Grundakkord der Tonart hören", "en": "Hear the home chord of the key" })
+    },
+    tonicDo: {
+      name: text({ "de": "Tonika (Do)", "en": "Tonic (Do)" }),
+      text: text({ "de": "Ersten Ton der Tonart hören", "en": "Hear the first note of the key" })
+    },
+    replayTone: {
+      name: text({ "de": "Ton nochmal", "en": "Replay Tone" }),
+      text: text({ "de": "Nur den gesuchten Ton hören", "en": "Hear just the note in question" })
+    },
     singAlong: {
       name: text({ "de": "Mitsingen", "en": "Sing along" }),
       text: text({ "de": "Pause zum Summen einschalten", "en": "Turn on a pause for humming" })

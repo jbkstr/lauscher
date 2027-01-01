@@ -10,7 +10,16 @@
 }
 
 .is-levels > .k-figure-option { flex: 1 1 0; }
+.is-levels > .k-figure-option.is-wide { flex: 0 0 auto; }
 .is-levels > .k-figure-group-label { padding-inline: 0.5rem 0.35rem; }
+
+/* Acht Stufen wären auf dem Handy zu schmal zum Tippen */
+@media (max-width: 430px) {
+  .k-figure-group.is-levels:has(> :nth-child(8)) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 
 /* Die Frage steht wie in der Übung über den Antworten. Platz für zwei Zeilen, damit die Kacheln kaum springen */
 .k-figure-caption:has(+ .k-figure-answers) { min-height: 3em; }
@@ -75,6 +84,7 @@
 
 .kf-svg .kf-symbol.is-bar { font-size: 19px; }
 .kf-svg .kf-symbol.is-small { font-size: 16px; }
+.kf-svg .kf-symbol.is-tiny { font-size: 13px; }
 
 /* Auf dem gefüllten Salbei der neuen Akkorde */
 .kf-symbol.is-on,
@@ -163,5 +173,10 @@
 }
 
 .guide-button.is-sage { background: var(--sage-soft); color: var(--sage-strong); }
+.guide-button.is-lilac { background: var(--lilac-soft); color: var(--lilac-strong); }
 .guide-button.is-peach { background: var(--peach-soft); color: var(--peach-strong); }
 .guide-button.is-dark { background: var(--btn-primary-bg); color: var(--btn-primary-fg); }
+
+/* Treppe der Solfège-Aufgabe: Stufen der anderen Hälfte treten zurück */
+.kf-mark.is-off { fill: none; stroke: none; }
+.kf-mark-text.is-off { fill: var(--raccoon-muted); }

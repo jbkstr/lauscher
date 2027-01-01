@@ -2618,7 +2618,8 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
 
 // Anleitungen mit Grafiken (js/guide-figures.js) und ihr Skript. Die übrigen zeigen ihre sections aus knowledge/guides/.
 const GUIDE_FIGURE_MODULES = Object.freeze({
-  interval: "guide-figures-harmony", cadence: "guide-figures-harmony", tablature: "guide-figures-tablature"
+  interval: "guide-figures-harmony", cadence: "guide-figures-harmony", chords: "guide-figures-chords",
+  solfege: "guide-figures-scales", modes: "guide-figures-scales", tablature: "guide-figures-tablature"
 });
 
 /**

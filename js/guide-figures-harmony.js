@@ -3,8 +3,6 @@
 // Auswahl je Stufe aus js/generators.js, damit Bild und Übung nicht auseinanderlaufen.
 "use strict";
 
-const GUIDE_ROUND = value => Number(value.toFixed(1));
-
 // ---------- Intervalle: Probe-Aufgabe ----------
 
 const GUIDE_INTERVAL_CHOICES = Object.freeze(["P1", "M3", "P5", "P8"]); // wie in Stufe 1
@@ -34,9 +32,6 @@ function buildGuideIntervalSVG(task, solved) {
   const targetY = startY - dir * (task === "pad" ? 32 + semitones * 4 : semitones * 7.2);
   const x1 = { together: 165, pad: 165 }[task] ?? 84;
   const x2 = { together: 165, pad: 200 }[task] ?? 246;
-  const pill = (id, step, x, y, text, role) => `<g data-kf-tone="${id}" data-x="${x}" data-y="${GUIDE_ROUND(y)}" data-kf-step="${step}"><g>` +
-    `<rect class="kf-mark is-${role}" x="${x - 26}" y="${GUIDE_ROUND(y - 17)}" width="52" height="34" rx="17"/>` +
-    `<text class="kf-mark-text is-${role} is-big" x="${x}" y="${GUIDE_ROUND(y + 5.5)}">${escapeHtml(text)}</text></g></g>`;
   const isStacked = x1 === x2;
   const line = isStacked || task === "pad"
     ? `<path class="kf-ghost" d="M${x2} ${startY - dir * 19}V${GUIDE_ROUND(targetY + dir * 19)}"/>`
@@ -48,8 +43,8 @@ function buildGuideIntervalSVG(task, solved) {
     : `<text class="kf-degree" x="165" y="${GUIDE_ROUND(midY - dir * 27 + 4)}">${label}</text>`;
   const pad = task === "pad" ? `<rect class="kf-band is-root" x="8" y="${startY - 17}" width="${KFIG_WIDTH - 16}" height="34" rx="17"/>` : "";
   return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${height}" aria-hidden="true" focusable="false">${pad}${line}${labelSvg}` +
-    pill("start", 0, task === "pad" ? 44 : x1, startY, startName, "root") +
-    pill("target", 1, x2, targetY, solved ? targetName : "?", solved ? getFigureToneRole(right.slice(1)) : "ask") + "</svg>";
+    buildGuidePill({ id: "start", step: 0, x: task === "pad" ? 44 : x1, y: startY, text: startName, role: "root" }) +
+    buildGuidePill({ id: "target", step: 1, x: x2, y: targetY, text: solved ? targetName : "?", role: solved ? getFigureToneRole(right.slice(1)) : "ask" }) + "</svg>";
 }
 
 function playGuideInterval({ task, answer }, mark) {
@@ -223,27 +218,6 @@ function getGuideKeyName(id) {
   return getKeyDisplayName(GUIDE_CADENCE_KEYS[id].code, GUIDE_CADENCE_KEYS[id].tonality);
 }
 
-/** Takte als Felder wie in der Übung, verdeckte tragen ein Fragezeichen */
-function buildGuideBarsSVG({ symbols, hidden, solved, rowLabels = [] }) {
-  const boxW = KFIG_WIDTH / 4;
-  const labelH = rowLabels.length ? 20 : 0;
-  const rowH = 54 + labelH;
-  const rows = Math.ceil(symbols.length / 4);
-  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${rows * rowH + (rows - 1) * 6}" aria-hidden="true" focusable="false">` +
-    rowLabels.map((label, row) => `<text class="kf-degree is-start" x="4" y="${row * (rowH + 6) + 13}">${escapeHtml(label)}</text>`).join("") +
-    symbols.map((symbol, i) => {
-      const x = GUIDE_ROUND((i % 4) * boxW + 3);
-      const y = Math.floor(i / 4) * (rowH + 6) + labelH;
-      const cls = !hidden.includes(i) ? "" : solved ? " is-on" : " is-ask";
-      return `<g data-kf-step="${i}"><rect class="kf-block${cls}" x="${x}" y="${y + 1}" width="${GUIDE_ROUND(boxW - 6)}" height="52" rx="12"/>` +
-        `<text class="kf-symbol is-bar${cls}" x="${GUIDE_ROUND(x + boxW / 2 - 3)}" y="${y + 34}">${escapeHtml(symbol)}</text></g>`;
-    }).join("") + "</svg>";
-}
-
-function playGuideBars(bars, stepMs, mark) {
-  playKnowledgeChordSequence(bars.map(({ bassNote, chordNotes }) => `${noteToMidi(bassNote)}:${chordNotes.map(noteToMidi).join(",")}`).join("|"), stepMs, mark);
-}
-
 registerGuideQuiz("guide-cadence-quiz", {
   hasLongAnswers: task => task === "ending",
   tasks: () => {
@@ -311,16 +285,8 @@ registerKnowledgeFigure("guide-cadence-levels", {
   }],
   stage: figState => {
     const chords = getGuideCadenceLevel(figState);
-    const boxW = KFIG_WIDTH / 4;
     return {
-      html: `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${Math.ceil(chords.length / 4) * 58}" aria-hidden="true" focusable="false">${chords.map((chord, i) => {
-        const x = GUIDE_ROUND((i % 4) * boxW + 3);
-        const y = Math.floor(i / 4) * 58 + 2;
-        const mid = GUIDE_ROUND(x + boxW / 2 - 3);
-        return `<g data-kf-step="${i}"><rect class="kf-block${chord.isNew ? " is-on" : ""}" x="${x}" y="${y}" width="${GUIDE_ROUND(boxW - 6)}" height="50" rx="12"/>` +
-          `<text class="kf-symbol is-small${chord.isNew ? " is-on" : ""}" x="${mid}" y="${y + 24}">${escapeHtml(chord.symbol)}</text>` +
-          `<text class="kf-line-text${chord.isNew ? " is-on" : ""}" x="${mid}" y="${y + 41}">${escapeHtml(chord.chord)}</text></g>`;
-      }).join("")}</svg>`,
+      html: buildGuideTilesSVG(chords.map(({ symbol, chord, isNew }) => ({ symbol, sub: chord, isNew }))),
       label: chords.map(chord => `${chord.symbol} (${chord.chord})`).join(", ")
     };
   },
