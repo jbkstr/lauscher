@@ -713,7 +713,24 @@
                 <stop offset=".65" stop-color="var(--sage-strong)" stop-opacity=".45"/>
                 <stop offset="1" stop-color="var(--sage-strong)" stop-opacity="0"/>
               </linearGradient>
+              <linearGradient id="heroStaffBeam" gradientUnits="userSpaceOnUse" x1="-74" x2="46">
+                <stop stop-color="#f4ae39" stop-opacity="0"/>
+                <stop offset=".54" stop-color="#efac39" stop-opacity=".85"/>
+                <stop offset=".65" stop-color="#ffdc81"/>
+                <stop offset="1" stop-color="#ffcf60" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="heroStaffGlow">
+                <stop stop-color="#ffdc80" stop-opacity=".94"/>
+                <stop offset=".5" stop-color="#ffbd43" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#fbb336" stop-opacity="0"/>
+              </radialGradient>
+              <ellipse id="heroStaffHalo" cy="-4" rx="18" ry="16" fill="url(#heroStaffGlow)"/>
               <path id="heroStaffCurve"/>
+              <g id="heroStaffLines" stroke-linecap="round">
+                <use href="#heroStaffCurve" y="-5"/>
+                <use href="#heroStaffCurve"/>
+                <use href="#heroStaffCurve" y="5"/>
+              </g>
               <g id="heroQuarter">
                 <ellipse rx="4.3" ry="3" transform="rotate(-27)"/>
                 <path d="M2.9 0v-15h1.6V0Z"/>
@@ -727,10 +744,12 @@
                 <path d="M2.9 0v-15h1.6V0Z"/>
               </g>
             </defs>
-            <g stroke="url(#heroStaffInk)" stroke-linecap="round" stroke-width="1.15">
-              <use href="#heroStaffCurve" y="-5"/>
-              <use href="#heroStaffCurve"/>
-              <use href="#heroStaffCurve" y="5"/>
+            <use href="#heroStaffLines" stroke="url(#heroStaffInk)" stroke-width="1.15"/>
+            <g id="heroStaffLight" opacity="0" aria-hidden="true">
+              <use id="heroStaffSweep" href="#heroStaffLines" stroke="url(#heroStaffBeam)" stroke-width="1.7"/>
+              <g id="heroStaffHalos">
+                <use href="#heroStaffHalo"/><use href="#heroStaffHalo"/><use href="#heroStaffHalo"/>
+              </g>
             </g>
             <g id="heroStaffNotes" fill="var(--peach-strong)">
               <use/><use/><use/><use/>

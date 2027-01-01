@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- With practice statistics and progress hints enabled, a warm ripple reveals new notes on the home screen after 1, 5 and 15 minutes of active practice each day. With reduced motion, the notes appear immediately.
 - Already using Lauscher on another device? You can now connect a new one right during setup, just after choosing your language. Enter the code from your other device and your progress is there, without answering the setup questions.
 
 **Changed**
