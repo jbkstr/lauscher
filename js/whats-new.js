@@ -18,6 +18,20 @@ const LAUSCHER_WHATS_NEW_MAX_RELEASES = 5;
 
 const LAUSCHER_WHATS_NEW_RELEASES = [
   {
+    version: "0.71.0-beta",
+    date: "2027-01-01",
+    de: [
+      "Sicherungen zusammenführen: Beim Laden eines Profils kannst du zwei Geräte verbinden. Fortschritte, Prüfungen, Meilensteine und eigene Themes bleiben von beiden erhalten, ohne dass etwas doppelt zählt.",
+      "Geräte abgleichen auf lauscher.app: Über Konto → Lokal & Privat → „Geräte abgleichen“ hältst du deinen Lernstand per Code oder QR-Code auf Handy, Tablet und Computer synchron – freiwillig, ohne Konto und verschlüsselt.",
+      "Neue Kontaktadresse: Nachrichten an den Entwickler gehen jetzt an info@lauscher.app (auch in Impressum, Datenschutz, Nutzungsbedingungen, Seite für Lehrkräfte und Barrierefreiheit)."
+    ],
+    en: [
+      "Merge backups: when you load a backup, you can now combine it with the profile on this device. Progress, exams, milestones, and custom themes from both are kept without counting anything twice.",
+      "Sync devices on lauscher.app: under Account → Local & Private → “Sync devices”, keep your progress in sync across phone, tablet, and computer with a code or QR code — optional, account-free, and encrypted.",
+      "New contact address: messages to the developer now go to info@lauscher.app (updated in the legal notice, privacy policy, terms of use, teacher page, and accessibility statement)."
+    ]
+  },
+  {
     version: "0.70.0-beta",
     date: "2027-01-01",
     de: [
@@ -87,20 +101,6 @@ const LAUSCHER_WHATS_NEW_RELEASES = [
       "New Knowledge article on the Kodály Method with audio examples, hand signs, and rhythm syllables.",
       "New “Play comparison after mistakes” setting and larger sound labels in “Just listening today”.",
       "Consistent exercise names throughout the app and a cleaner day overview in the practice calendar."
-    ]
-  },
-  {
-    version: "0.66.0-beta",
-    date: "2026-12-28",
-    de: [
-      "Sieben neue Sprachen: Dänisch, Finnisch, Brasilianisches Portugiesisch, Tschechisch, Ungarisch, Japanisch und Koreanisch – samt Musikbegriffen, Eselsbrücken und eigenen Schriften.",
-      "Größere Tippflächen in kompakten Übungsansichten und übersichtlichere Lautstärkeregler beim Bordun.",
-      "Korrekturen bei Akkordnamen (Niederländisch), Hörbeispielen im Tonarten-Atlas und beim Wechsel zurück zur Android-App."
-    ],
-    en: [
-      "Seven new languages: Danish, Finnish, Brazilian Portuguese, Czech, Hungarian, Japanese, and Korean — complete with local music terms, mnemonics, and dedicated typefaces.",
-      "Larger touch targets in compact exercise layouts and cleaner interval volume controls in the Drone tool.",
-      "Fixes for chord names in Dutch, audio examples in the key atlas, and returning cleanly to the Android app."
     ]
   }
 ];
