@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.70.0-beta (Build 89) – 2027-01-01
 
 **Added**
 - Dictation as in a real exam: in the combined exams “Advanced School” and “College Foundations”, the replay limit now has a third choice. You hear everything first, then each bar three times, then everything once more, with a bar of rest to write in between. There are no extra replays. “Stop” only pauses, and the screen stays on while it plays.
