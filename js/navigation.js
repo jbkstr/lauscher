@@ -1196,6 +1196,7 @@ function initCapacitorNativeBridge() {
   // Laufende Audio-Sessions beim Wechseln der App pausieren/stoppen und Systemleiste abgleichen
   capApp.addListener("appStateChange", ({ isActive } = {}) => {
     if (isActive === false) {
+      clearHomeStaffAnimation();
       if (typeof syncNativeStorageMirror === "function") syncNativeStorageMirror(true);
       if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
       if (typeof scheduleAndroidWidgetSync === "function") scheduleAndroidWidgetSync({ immediate: true });
@@ -2181,6 +2182,7 @@ function switchView(targetView, options = {}) {
   }
 
   if (targetView === "home") {
+    refreshHomeStaff();
     renderHomeProfileGreeting();
     renderHomeQuickMixBar();
     scheduleAppInstallPrompt();
