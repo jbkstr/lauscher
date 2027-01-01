@@ -20,6 +20,8 @@
     }
 
     /* --- 1. SVG & Canvas --- */
+    #heroStaffLight, #heroStaffReflection { display: none !important; }
+
     svg,
     canvas {
       --bg-base: var(--hc-paper) !important;
