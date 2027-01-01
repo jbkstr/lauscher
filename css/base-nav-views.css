@@ -672,6 +672,39 @@ main.lazy-view-pending > :not(.lazy-view-status) {
   opacity: 0.75;
 }
 
+/* Champagnerlicht und Bernstein bleiben auf den Linien. Die Noten behalten
+   ihre Designfarbe, nur neu erspielte Noten bekommen einen warmen Schein. */
+:root:is([data-theme="konzertsaal"], [data-theme="analogstudio"]) #heroStaffReflection {
+  filter: brightness(1.18);
+}
+
+:root[data-theme="konzertsaal"] #heroStaffReflection > use:first-child {
+  stroke: #c49a58;
+  stroke-opacity: .48;
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] #heroStaffReflection > use:first-child {
+  stroke: var(--concert-gold-text);
+}
+
+:root[data-theme="konzertsaal"] #heroStaffGlow stop:first-child { stop-color: #ffe8ac; }
+:root[data-theme="konzertsaal"] #heroStaffGlow stop:nth-child(2) { stop-color: #edb04e; }
+:root[data-theme="konzertsaal"] #heroStaffGlow stop:last-child { stop-color: #d09338; }
+
+:root[data-theme="analogstudio"] #heroStaffReflection > use:first-child {
+  stroke: #e28b38;
+  stroke-opacity: .5;
+}
+
+:root[data-theme="analogstudio"] #heroStaffGlow stop:first-child { stop-color: #ffcd80; }
+:root[data-theme="analogstudio"] #heroStaffGlow stop:nth-child(2) { stop-color: #ff9638; }
+:root[data-theme="analogstudio"] #heroStaffGlow stop:last-child { stop-color: #ed681c; }
+
+/* Die hellen Notenköpfe sollen auch im stärksten Schimmer erkennbar bleiben. */
+:root[data-appearance="dark"]:is([data-theme="konzertsaal"], [data-theme="analogstudio"]) #heroStaffGlow stop:first-child {
+  stop-opacity: .55;
+}
+
 .hero-mascot-btn {
   position: relative;
   flex: none;

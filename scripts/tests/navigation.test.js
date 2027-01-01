@@ -232,6 +232,83 @@ module.exports = (t) => {
       assert.ok(!visible());
     });
 
+  t.test("Startseite: Konzertsaal und Studio haben eigene Wellen, alle anderen Designs behalten die Originalkurve",
+    { tier: "fast" }, () => {
+      const standard = sb.homeStaffMotion("waldlichtung");
+      const concert = sb.homeStaffMotion("konzertsaal");
+      const studio = sb.homeStaffMotion("analogstudio");
+      for (const id of getLex("ALL_VALID_THEMES")) {
+        if (id !== "konzertsaal" && id !== "analogstudio") assert.equal(sb.homeStaffMotion(id), standard, id);
+      }
+      const motif = { span: 220, crest: 135 };
+      for (const ms of [0, 1750, 12400, 48000]) {
+        const phase = 2 * Math.PI * (220 - motif.crest) / motif.span;
+        const original = 106 - 4 * (0.78 * Math.cos(phase - 2 * Math.PI * ms / 20000)
+          + 0.22 * Math.cos(phase / 1.6 - 2 * Math.PI * ms / 37000));
+        assert.equal(sb.homeStaffHeight(motif, 220, sb.homeStaffWave(standard, ms)), original);
+      }
+      const beat = 60000 / 72;
+      assert.equal(sb.homeStaffWave(studio, beat / 4).amplitude, 1.025);
+      assert.equal(sb.homeStaffWave(studio, 3 * beat / 4).amplitude, 0.975);
+      assert.equal(sb.homeStaffWave(studio, 5 * beat / 4).amplitude, 1.025);
+      assert.equal(sb.homeStaffWave(studio, 0).span, 0.8);
+      assert.equal(sb.homeStaffWave(concert, 0).span, 1.4);
+      assert.ok(sb.homeStaffWave(concert, 3250).primary > 2 * Math.PI * 3250 / 28000);
+      assert.ok(sb.homeStaffWave(concert, 9750).primary < 2 * Math.PI * 9750 / 28000);
+      const echo = sb.homeStaffTap(studio, 360, 0.61);
+      assert.ok(echo(180) > 0.20 && echo(180) < 0.25);
+      assert.ok(echo(180) > echo(220) && echo(180) < echo(280));
+      assert.ok(sb.homeStaffTap(concert, 360, 0.5)(240) > sb.homeStaffTap(standard, 360, 0.5)(240));
+    });
+
+  t.test("Startseite: Reflex, Tipp und Fortschrittsnote folgen dem Design und stoppen bei reduzierter Bewegung",
+    { tier: "fast", lex: staffState }, ctx => {
+      const { state, timers, dom } = setupDom(ctx);
+      state.currentView = "home";
+      sb.performance = { now: () => ctx.clock.now() };
+      const motion = { matches: false };
+      sb.window.matchMedia = () => motion;
+      sb.storePracticeStatsChoice(true);
+      getLex("homeStaffVisibilityObserver = {}");
+      getLex("homeStaffInView = true");
+      const notes = dom.el("heroStaffNotes").children;
+      for (let i = 0; i < 4; i++) notes.push(createStubElement());
+      const halos = dom.el("heroStaffHalos").children;
+      for (let i = 0; i < 3; i++) halos.push(createStubElement());
+      for (const [theme, tap, duration, band] of [
+        ["konzertsaal", 3000, 8000, "Band"], ["analogstudio", 2000, 5000, "Trail"], ["waldlichtung", 2200, 6000, "Band"]
+      ]) {
+        sb.document.documentElement.dataset.theme = theme;
+        motion.matches = false;
+        const stats = state.profile.achievements.stats;
+        stats.practiceDaySeconds[sb.getLocalDateKey()] = 0;
+        getLex("homeStaffReflectionMs = -100");
+        sb.refreshHomeStaff();
+        assert.equal(dom.el("heroStaffWindow").getAttribute("fill"), "url(#heroStaff" + band + ")");
+        timers.advance(duration);
+        assert.equal(dom.el("heroStaffReflection").getAttribute("display"), null);
+        timers.advance(150);
+        assert.equal(dom.el("heroStaffReflection").getAttribute("display"), "none");
+        sb.renderHomeStaff(true);
+        timers.advance(tap - 50);
+        assert.ok(getLex("homeStaffFrame"));
+        timers.advance(100);
+        assert.equal(getLex("homeStaffFrame"), 0);
+        sb.addPracticeDaySeconds(stats, 60);
+        timers.advance(2000);
+        const opacity = Number(notes[1].getAttribute("opacity"));
+        assert.ok(theme === "konzertsaal" ? opacity < 0.4 : opacity === 0.5);
+        const glow = Number(halos[0].getAttribute("opacity"));
+        assert.ok(theme === "analogstudio" ? glow < 0.8 : glow === 1);
+        motion.matches = true;
+        sb.refreshHomeStaff();
+        assert.equal(getLex("homeStaffFrame"), 0);
+        assert.equal(getLex("homeStaffTimer"), 0);
+        assert.equal(notes[1].getAttribute("opacity"), "1");
+        assert.equal(dom.el("heroStaffLight").getAttribute("opacity"), "0");
+      }
+    });
+
   t.test("Startseite: Notenlinien füllen breite Ansichten, das Handy bleibt bei 360 Einheiten",
     { tier: "fast", lex: staffState }, ctx => {
       const { state, dom } = setupDom(ctx);
