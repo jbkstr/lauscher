@@ -2620,7 +2620,9 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
 const GUIDE_FIGURE_MODULES = Object.freeze({
   interval: "guide-figures-harmony", cadence: "guide-figures-harmony", chords: "guide-figures-chords",
   solfege: "guide-figures-scales", modes: "guide-figures-scales", tablature: "guide-figures-tablature",
-  melody: "guide-figures-rhythm", rhythm: "guide-figures-rhythm", warmup: "guide-figures-warmup"
+  melody: "guide-figures-rhythm", rhythm: "guide-figures-rhythm", warmup: "guide-figures-warmup",
+  "tablature-ear": "guide-figures-tab-exercises", "tablature-symbols": "guide-figures-tab-exercises", "tablature-chords": "guide-figures-tab-exercises",
+  "tablature-place": "guide-figures-tab-exercises", "tablature-dictation": "guide-figures-tab-exercises", notation: "guide-figures-notation"
 });
 
 /**

@@ -1,5 +1,6 @@
 // Lauscher – Anleitungen zur Tabulatur: Probe-Aufgabe und Stufen auf dem Griffbrett.
 // Aufbau und Probe-Aufgaben: js/guide-figures.js. Texte: knowledge/guides/11-tablature.js. Griffstellen je Stufe: js/tab-read.js.
+// Die fünf weiteren Tabulatur-Übungen: js/guide-figures-tab-exercises.js.
 "use strict";
 
 // Saite von der tiefsten gezählt: Auf Gitarre und Bass ist 1 die A-Saite und 2 die D-Saite
@@ -22,9 +23,10 @@ function getGuideTabNoteName({ s, f }) {
 /**
  * Griffbrett mit beschrifteten Punkten, hohe Saite oben wie im Tab.
  *   from/to: erster und letzter Bund, bei from = 0 mit leeren Saiten links vom Sattel
- *   dots:    [{ s, f, text, quiet }] – quiet = Zwischenschritt oder veränderter Ton
+ *   dots:    [{ s, f, text, quiet, role }] – quiet = Zwischenschritt oder veränderter Ton, role setzt die Farbe direkt
+ *   steps:   false, wenn im Bild darüber schon ein Tab mitläuft und die Punkte nicht dessen Schläge sind
  */
-function buildGuideNeckSVG({ names, from, to, dots, marked = -1 }) {
+function buildGuideNeckSVG({ names, from, to, dots, marked = -1, steps = true }) {
   const left = from ? 24 : 58;
   const right = KFIG_WIDTH - 2;
   const first = Math.max(1, from);
@@ -39,10 +41,10 @@ function buildGuideNeckSVG({ names, from, to, dots, marked = -1 }) {
     `<path class="kf-beat-line" d="M${GUIDE_ROUND(left + (i + 1) * fretW)} ${top - 9}V${bottom + 9}"/><text class="kf-line-text" x="${x(first + i)}" y="${bottom + 25}">${first + i}</text>`).join("");
   const strings = names.map((name, s) => `<path class="kf-neck-string${s === marked ? " is-marked" : ""}" d="M${from ? left : 22} ${y(s)}H${right}" stroke-width="${GUIDE_ROUND(2.6 - s * (1.8 / (names.length - 1)))}"/>` +
     `<text class="kf-row-label" x="2" y="${y(s) + 4}">${escapeHtml(name)}</text>`).join("");
-  const marks = dots.map(({ s, f, text, quiet }, i) => {
+  const marks = dots.map(({ s, f, text, quiet, role: ownRole }, i) => {
     const w = Math.max(20, text.length * 7.5 + 8);
-    const role = quiet ? "color" : f ? "seventh" : "root";
-    return `<g data-kf-step="${i}"><rect class="kf-mark is-${role}" x="${GUIDE_ROUND(x(f) - w / 2)}" y="${y(s) - 9.5}" width="${w}" height="19" rx="9.5"/>` +
+    const role = ownRole || (quiet ? "color" : f ? "seventh" : "root");
+    return `<g${steps ? ` data-kf-step="${i}"` : ""}><rect class="kf-mark is-${role}" x="${GUIDE_ROUND(x(f) - w / 2)}" y="${y(s) - 9.5}" width="${w}" height="19" rx="9.5"/>` +
       `<text class="kf-mark-text is-${role}" x="${x(f)}" y="${y(s) + 4}">${escapeHtml(text)}</text></g>`;
   }).join("");
   return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${bottom + 30}" aria-hidden="true" focusable="false">` +

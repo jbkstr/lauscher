@@ -9,10 +9,20 @@ registerData("GUIDE_COPY", {
     taps: text({ "de": "Nach dem Klopfen: dein Zeitstrahl", "en": "After tapping: your timeline" }),
     phases: text({ "de": "Die vier Phasen", "en": "The four phases" }),
     range: text({ "de": "Welcher Tonumfang passt?", "en": "Which range fits?" }),
+    grips: text({ "de": "Wann ein Griff zählt", "en": "When a shape counts" }),
     programs: text({ "de": "Die Programme", "en": "The programs" }),
     more: text({ "de": "Weitere Übungen", "en": "More exercises" }),
     buttons: text({ "de": "Knöpfe in der Übung", "en": "Buttons in the exercise" })
   },
+  level: text({ "de": "Stufe", "en": "Level" }),
+  bassNote: text({
+    "de": "Setz am besten Kopfhörer auf. Aus dem Handylautsprecher kommen tiefe Basstöne nur leise.",
+    "en": "Headphones are best here. Phone speakers play low bass notes only quietly."
+  }),
+  keyboardNote: text({
+    "de": "Am Computer bewegen dich die Pfeiltasten über das Griffbrett. Enter setzt den Ton, Entf löscht ihn.",
+    "en": "On a computer, the arrow keys move you around the fretboard. Enter places the note, Delete removes it."
+  }),
   quizTask: text({ "de": "Aufgabe", "en": "Task" }),
   quizAnswer: text({ "de": "Deine Antwort", "en": "Your answer" }),
   quizWrong: text({
@@ -123,6 +133,62 @@ registerData("GUIDE_COPY", {
     autoNext: {
       name: text({ "de": "Automatisch weiter", "en": "Auto-advance" }),
       text: text({ "de": "Nächste Aufgabe startet von selbst", "en": "The next task starts by itself" })
+    },
+    startNote: {
+      name: text({ "de": "Startton", "en": "Starting Note" }),
+      text: text({ "de": "Nur den ersten Ton hören", "en": "Hear only the first note" })
+    },
+    phrase: {
+      name: text({ "de": "Phrase", "en": "Phrase" }),
+      text: text({ "de": "Ganze Phrase noch einmal hören", "en": "Hear the whole phrase again" })
+    },
+    asWritten: {
+      name: text({ "de": "Wie im Tab / Gespielt", "en": "As written / As played" }),
+      text: text({ "de": "Stufe 4: Tab und Klang vergleichen", "en": "Level 4: compare tab and sound" })
+    },
+    hint: {
+      name: text({ "de": "Hinweis", "en": "Hint" }),
+      text: text({ "de": "Tipp zum Zeichen, ohne Lösung", "en": "A tip without the answer" })
+    },
+    hearChord: {
+      name: text({ "de": "Akkord anhören", "en": "Hear chord" }),
+      text: text({ "de": "Griff vor der Antwort hören", "en": "Hear the shape before you answer" })
+    },
+    muteString: {
+      name: text({ "de": "X", "en": "X" }),
+      text: text({ "de": "Zweiter Tipp: Saite bleibt stumm", "en": "Second tap: string stays silent" })
+    },
+    clearBoard: {
+      name: text({ "de": "Leeren", "en": "Clear" }),
+      text: text({ "de": "Griffbrett ganz leeren", "en": "Clear the whole fretboard" })
+    },
+    targetSound: {
+      name: text({ "de": "Gesucht", "en": "Target" }),
+      text: text({ "de": "Hören, wie der Akkord klingt", "en": "Hear how the chord sounds" })
+    },
+    check: {
+      name: text({ "de": "Prüfen", "en": "Check" }),
+      text: text({ "de": "Erst jetzt wird gewertet", "en": "Nothing counts until you tap it" })
+    },
+    hearPhrase: {
+      name: text({ "de": "Phrase anhören", "en": "Hear phrase" }),
+      text: text({ "de": "So oft hören, wie du magst", "en": "Listen as often as you like" })
+    },
+    ownTab: {
+      name: text({ "de": "Mein Tab", "en": "My tab" }),
+      text: text({ "de": "Hören, was du geschrieben hast", "en": "Hear what you have written" })
+    },
+    deleteNote: {
+      name: text({ "de": "Löschen", "en": "Delete" }),
+      text: text({ "de": "Ton wieder wegnehmen", "en": "Take a note away again" })
+    },
+    keySignature: {
+      name: text({ "de": "Tonart", "en": "Key" }),
+      text: text({ "de": "Vorzeichen am Zeilenanfang wählen", "en": "Choose the key signature" })
+    },
+    skip: {
+      name: text({ "de": "Überspringen", "en": "Skip" }),
+      text: text({ "de": "Lösung zeigen und weitergehen", "en": "Show the answer and move on" })
     },
     listenOnly: {
       name: text({ "de": "Nur hören", "en": "Listen Only" }),

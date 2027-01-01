@@ -80,6 +80,8 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/guide-figures-rhythm.js": "i18n/phrases-tools.js",
     "js/guide-figures-warmup.js": "i18n/phrases-tools.js",
     "js/guide-figures-tablature.js": "i18n/phrases-tools.js",
+    "js/guide-figures-tab-exercises.js": "i18n/phrases-tools.js",
+    "js/guide-figures-notation.js": "i18n/phrases-tools.js",
     "js/drone.js": "i18n/phrases-tools.js",
     "js/nashville.js": "i18n/phrases-tools.js",
     "js/capo.js": "i18n/phrases-tools.js",

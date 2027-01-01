@@ -56,4 +56,6 @@ Die Seiten „So funktioniert’s“ (`knowledge/guides/`, `#viewCategoryHelp`) 
 - **Übungsliste:** Name wie auf der Kachel, ein kurzer Satz. Was die Probe-Aufgabe zeigt, steht nicht noch einmal da.
 - **Knöpfe** sehen aus wie in der Übung (`GUIDE_BUTTONS`), ihre Texte stehen gemeinsam in `knowledge/copy/guides.js`, je höchstens sechs Wörter.
 - **Singen** hat keine Probe-Aufgabe: Phasen, Tonumfänge und Programme samt Dauer kommen aus [js/warmup.js](../../js/warmup.js).
+- **Tabulatur** (`js/guide-figures-tab-exercises.js`): Rückmeldungen nach einer falschen Antwort kommen aus der Übung (`explainTabEarChoice`, `explainTabChordChoice`, `explainTabPlaceGrip`). Ton- und Phrasenbeispiele folgen Gitarre oder Bass, Akkorde zeigen immer die Gitarre. Läuft der Tab im Bild mit, bekommt das Griffbrett `steps: false`.
+- **Notation:** Übungen stehen in den Gruppen der Auswahlseite (`NOTATION_MENU_GROUPS`, `label` im Aufbau).
 - **Test:** `scripts/tests/guide-figures.test.js`, neue Anleitungen dort in die Listen aufnehmen.

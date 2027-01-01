@@ -39,6 +39,8 @@
 }
 
 .k-figure-group.is-answers.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* „✓ Saite 5 (A), 3. Bund“ bleibt so auf dem Handy meist einzeilig */
+.is-answers.is-pairs > .k-figure-option { padding-inline: 0.25rem; font-size: 0.8rem; }
 
 /* Sechs Saiten in zwei Dreierreihen wie in der Übung */
 .k-figure-group.is-answers:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -112,6 +114,15 @@
   font-size: 0.84rem;
   line-height: 1.42;
 }
+
+/* Gruppe innerhalb einer langen Übungsliste */
+#viewCategoryHelp .guide-list-label {
+  margin: 1rem 0 0.6rem;
+  color: var(--raccoon-mid);
+  font-size: 0.82rem;
+}
+
+#viewCategoryHelp h3 + .guide-list-label { margin-top: 0; }
 
 .guide-list li {
   display: grid;

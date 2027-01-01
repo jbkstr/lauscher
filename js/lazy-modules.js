@@ -166,6 +166,14 @@ const LAZY_MODULE_SPECS = {
     deps: ["guide-figures"],
     check: () => typeof GUIDE_TAB_TASKS !== "undefined"
   },
+  "guide-figures-tab-exercises": {
+    deps: ["guide-figures-tablature", "knowledge-figures-tablature"],
+    check: () => typeof GUIDE_TAB_EAR_TASKS !== "undefined"
+  },
+  "guide-figures-notation": {
+    deps: ["guide-figures", "knowledge-figures-notation"],
+    check: () => typeof GUIDE_NOTATION_TASKS !== "undefined"
+  },
   "knowledge-ui": {
     deps: [
       "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences",

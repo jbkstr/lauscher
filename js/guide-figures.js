@@ -12,6 +12,10 @@ const GUIDE_BUTTON_ICONS = Object.freeze({
   loop: `<path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>`,
   headphones: `<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>`,
   mic: `<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>`,
+  play: `<path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/>`,
+  bulb: `<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>`,
+  erase: `<path d="M21 5H9l-6 7 6 7h12z"/><path d="m12 9.5 5 5m0-5-5 5"/>`,
+  skip: `<path d="M5 4v16l11-8z"/><path d="M19 5v14"/>`,
   next: `<path d="m3 5 8 7-8 7zM12 5l8 7-8 7z"/>`,
   again: `<path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/>`
 });
@@ -44,13 +48,27 @@ const GUIDE_BUTTONS = Object.freeze({
   again: { tone: "plain", icon: "again" },
   loop: { tone: "plain", icon: "loop" },
   autoNext: { tone: "plain", icon: "next" },
+  startNote: { tone: "sage", icon: "dot" },
+  phrase: { tone: "peach", icon: "sound" },
+  asWritten: { tone: "plain", icon: "sound" },
+  hint: { tone: "dark", icon: "bulb" },
+  hearChord: { tone: "dark", icon: "play" },
+  muteString: { tone: "plain" },
+  clearBoard: { tone: "plain" },
+  targetSound: { tone: "plain", icon: "play" },
+  check: { tone: "dark" },
+  hearPhrase: { tone: "dark", icon: "play" },
+  ownTab: { tone: "plain", icon: "play" },
+  deleteNote: { tone: "plain", icon: "erase" },
+  keySignature: { tone: "lilac" },
+  skip: { tone: "plain", icon: "skip" },
   listenOnly: { tone: "plain", icon: "headphones" }
 });
 
 /**
  * Meldet den Aufbau einer Anleitung an. blocks: () => Abschnitte von oben nach unten, je einer von
  *   { heading, figure, note }   Grafik aus KNOWLEDGE_FIGURES, note = Absatz darunter
- *   { heading, list }           Übungen: [{ category, section, name, text }], Zeichen wie auf der Auswahlseite
+ *   { heading, label, list }    Übungen: [{ category, section, name, text }], Zeichen wie auf der Auswahlseite. label = Gruppe
  *   { heading, buttons, note }  Schlüssel aus GUIDE_BUTTONS
  * heading ist ein Schlüssel aus GUIDE_COPY.headings. Welche Anleitung welches Skript lädt, steht in
  * GUIDE_FIGURE_MODULES (js/categories.js).
@@ -61,8 +79,9 @@ function registerGuideLayout(guideKey, blocks) {
 
 function renderGuideBodyHTML(guideKey) {
   const { headings } = getLocalizedGuideCopy();
-  return GUIDE_LAYOUTS[guideKey]().map(({ heading, figure, list, buttons, note }) =>
+  return GUIDE_LAYOUTS[guideKey]().map(({ heading, label, figure, list, buttons, note }) =>
     (heading ? `<h3>${headings[heading]}</h3>` : "") +
+    (label ? `<h4 class="guide-list-label">${escapeHtml(label)}</h4>` : "") +
     (figure ? renderKnowledgeFigureHTML(figure) : "") +
     (list ? renderGuideListHTML(list) : "") +
     (buttons ? renderGuideButtonsHTML(buttons) : "") +

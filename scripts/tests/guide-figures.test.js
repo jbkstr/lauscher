@@ -15,7 +15,8 @@ module.exports = t => {
     return state;
   };
   const plain = html => html.replace(/<[^>]+>/g, "");
-  const QUIZZES = ["guide-interval-quiz", "guide-cadence-quiz", "guide-tab-quiz", "guide-chord-quiz", "guide-solfege-quiz", "guide-mode-quiz", "guide-melody-quiz", "guide-rhythm-quiz"];
+  const QUIZZES = ["guide-interval-quiz", "guide-cadence-quiz", "guide-tab-quiz", "guide-chord-quiz", "guide-solfege-quiz", "guide-mode-quiz", "guide-melody-quiz", "guide-rhythm-quiz",
+    "guide-tab-ear-quiz", "guide-tab-sign-quiz", "guide-tab-chord-quiz", "guide-tab-place-quiz", "guide-tab-dictation-quiz", "guide-notation-quiz"];
 
   t.suite("guide-figures");
 
@@ -243,12 +244,88 @@ module.exports = t => {
     }
   });
 
+  t.test("Tabulatur-Übungen: Phrasen, Zeichen, Griffe und Wertung kommen aus der Übung, für Gitarre und Bass", { tier: "fast" }, ctx => {
+    const state = useLang(ctx, "de");
+    const copy = key => sb.getLocalizedCategoryHelpGuide(key);
+    const headphones = key => plain(sb.renderGuideBodyHTML(key)).includes("Kopfhörer");
+    for (const instrument of ["guitar", "bass"]) {
+      state.settings.tabInstrument = instrument;
+      const strings = instrument === "bass" ? 4 : 6;
+      const options = list(sb.getGuideTabEarOptions());
+      assert.deepEqual(options.map(option => list(option.errors).length > 0), [true, false, true], instrument);
+      assert.equal(new Set(options.map(({ beats }) => list(sb.getTabSteps(beats)).join())).size, 3, `${instrument}: drei verschiedene Verläufe`);
+      assert.equal(sb.getGuideTabEarError().mistake.marks[0], Number(getLex("GUIDE_TAB_EAR_TASKS").error.right) - 1);
+      // Alle Stellen liegen auf Saiten, die es gibt
+      const places = id => list(figures()[id].controls(figures()[id].initial())[0].options).flatMap(({ value: task }) => list(figures()[id].answers({ task, answer: null })[0].options).map(({ value }) => Number(value[0])));
+      assert.ok(places("guide-tab-dictation-quiz").every(s => s < strings), instrument);
+      assert.equal(headphones("tablature-ear"), instrument === "bass");
+      assert.equal(headphones("tablature-dictation"), instrument === "bass");
+      const dictation = (task, answer) => plain(figures()["guide-tab-dictation-quiz"].caption({ task, answer }));
+      assert.match(dictation("next", "2-3"), /F, das ist zu tief/);
+      assert.match(dictation("next", "3-2"), /A, das ist zu hoch/);
+      for (const level of ["1", "2"]) {
+        const { from, dots } = sb.getGuideTabPlaceLevel(level);
+        assert.ok(list(dots).length && list(dots).every(({ f }) => f >= from && f < from + 5), `${instrument} Stufe ${level}`);
+      }
+    }
+    state.settings.tabInstrument = "guitar";
+    for (const [key, mode] of Object.entries({ "tablature-ear": "tab-ear", "tablature-chords": "tab-chords", "tablature-place": "tab-place", "tablature-dictation": "tab-dictation" })) {
+      assert.equal(list(copy(key).levels).length, list(sb.getExerciseModeSpec(mode).levels).length, key);
+    }
+    const twin = getLex("GUIDE_TAB_DICTATION_TASKS").twin;
+    assert.equal(sb.getTabDictationMidi(sb.parseTabInputKey(twin.right)), sb.getTabDictationMidi({ s: 4, f: 0 }), "gleich hoch");
+    // Jedes Zeichen der Übung lässt sich antippen, stumme haben keinen Hörknopf
+    const signs = figures()["guide-tab-sign-levels"];
+    const shown = ["1", "2"].flatMap(level => list(signs.controls({ ...signs.initial(), level })[1].options).map(({ value, label }) => {
+      // Internet-Form auf dem Knopf, „let ring“ ohne Strichlinie
+      for (const form of list(getLex("TAB_SYMBOL_CATALOG")[value].web)) assert.ok(label.includes(form.replace("ring---", "ring")), `${value}: ${label}`);
+      const figState = { ...signs.initial(), level, [`sign${level}`]: value };
+      assert.equal(list(signs.actions(figState)).length > 0, Boolean(getLex("TAB_SYMBOL_BPM")[value]), value);
+      assert.ok(plain(signs.caption(figState)).startsWith(getLex("TAB_SYMBOL_CATALOG")[value].name()), value);
+      return value;
+    }));
+    assert.deepEqual([...shown].sort(), Object.keys(getLex("TAB_SYMBOL_CATALOG")).sort());
+    const byEar = ["run", "down", "tone"].flatMap(group => list(sb.getGuideTabEarSigns(group)).map(sign => sign.key));
+    assert.deepEqual([...byEar].sort(), Object.keys(getLex("TAB_SYMBOL_EAR_OPTIONS")).sort());
+    // Griffe: C-Dur mit drei Saiten zählt, die übrigen scheitern aus dem Grund, der dabeisteht
+    const verdicts = Object.fromEntries(Object.entries(getLex("GUIDE_TAB_GRIPS")).map(([id, frets]) => [id, sb.checkTabPlaceGrip("0:maj", frets).kind]));
+    assert.deepEqual(verdicts, { full: "ok", few: "ok", bass: "bass", foreign: "foreign", missing: "missing" });
+    const { key, given, places: spots } = getLex("GUIDE_TAB_PLACE_TASKS").chord;
+    assert.deepEqual(list(spots).filter(([s, f]) => sb.checkTabPlaceGrip(key, list(given).map((g, i) => i === s ? f : g)).kind === "ok").map(String), ["3,2"]);
+    const fifth = list(sb.getGuideTabPlaceLevel("4").dots).some(dot => dot.text === "G");
+    assert.ok(!fifth, "C7 ohne Quinte, wie der Text sagt");
+    assert.equal(list(sb.getGuideTabChordLevel("4").words).map(word => word.text).join(" "), "F G A5");
+  });
+
+  t.test("Notation: neue Noten je Stufe und Antworten passen zum Notenbild", { tier: "fast" }, ctx => {
+    useLang(ctx, "de");
+    const levels = getLex("NOTATION_LEVELS");
+    for (const clef of ["treble", "bass", "alto", "tenor"]) {
+      const steps = level => list(sb.getGuideNotationLevelNotes(clef, level)).map(note => note.step);
+      const all = [1, 2, 3].flatMap(steps);
+      assert.deepEqual([...all].sort((a, b) => a - b), Array.from({ length: levels[3].maxStep - levels[3].minStep + 1 }, (_, i) => levels[3].minStep + i), clef);
+      for (const note of list(sb.getGuideNotationLevelNotes(clef, 4))) {
+        const { letter } = sb.getNotationNoteFromStaffStep(clef, note.step);
+        assert.ok(getLex(note.accidental > 0 ? "NOTATION_SHARP_ELIGIBLE" : "NOTATION_FLAT_ELIGIBLE").has(letter), `${clef} ${note.label}`);
+      }
+    }
+    assert.equal(list(sb.getLocalizedCategoryHelpGuide("notation").levels).length, Object.keys(levels).length);
+    const midis = task => list(sb.getGuideNotationNotes(task, true)).map(note => note.midi);
+    assert.equal(midis("interval")[4] - midis("interval")[0], sb.getLocalizedIntervalDef("P5").semitones);
+    assert.deepEqual(midis("chord").slice(1).map(midi => midi - 64), [0, 3, 7]);
+    const solved = (task, answer) => plain(figures()["guide-notation-quiz"].caption({ task, answer }));
+    assert.match(solved("note", "5"), /G – A – H – C/);
+    assert.match(solved("key", "sharp"), /Fis\. Das Kreuz gilt für jedes F/);
+    assert.match(solved("interval", "P5"), /G, A, H, C, D/);
+    assert.match(solved("chord", "min"), /Em/);
+  });
+
   t.test("Übungen heißen wie ihre Kacheln, und keine fehlt", { tier: "fast" }, ctx => {
     const original = sb.renderCategoryTypeMenu;
     try {
       for (const lang of ["de", "en"]) {
         useLang(ctx, lang);
-        for (const category of ["interval", "cadence", "chords", "solfege", "modes", "melody", "rhythm"]) {
+        for (const category of ["interval", "cadence", "chords", "solfege", "modes", "melody", "rhythm", "notation"]) {
           let tiles = [];
           sb.renderCategoryTypeMenu = (container, key, items) => { tiles = list(items); };
           getLex("CATEGORY_PAGE_BUILDERS")[category](sb.document.createElement("div"), null, category);
@@ -263,7 +340,9 @@ module.exports = t => {
           // Was die Probe-Aufgabe schon zeigt, steht nicht noch einmal in der Liste
           const inQuiz = { interval: ["interval", "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"], cadence: ["major-last", "major-random", "major-endings", "modulation"],
             chords: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"], solfege: ["major"], modes: ["modes-scale", "modes-char", "modes-cadence"],
-            melody: ["steady", "dictation", "phrase-errors"], rhythm: ["rhythm-meter", "rhythm-dictation", "rhythm-groove"] }[category];
+            melody: ["steady", "dictation", "phrase-errors"], rhythm: ["rhythm-meter", "rhythm-dictation", "rhythm-groove"],
+            // Die vier Schlüssel stehen bei den Stufen, der Rest in der Probe-Aufgabe
+            notation: ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-keys", "notation-intervals", "notation-chords"] }[category];
           const missing = tiles.map(tile => tile.id).filter(id => !inQuiz.includes(id) && !listed.some(item => item.section === id));
           assert.deepEqual(missing, [], `${lang} ${category}`);
         }
