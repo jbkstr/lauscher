@@ -1035,15 +1035,15 @@ registerData("CIRCLE_REFERENCE_COPY", {
     "tr": "<strong>Tam karşıda</strong> triton, yani çemberdeki en büyük uzaklık vardır. Yeni ton {key} olunca karşıtlık en yüksektir. İki majör tonun her zaman en az iki ortak sesi vardır.",
     "uk": "<strong>Точно навпроти</strong> лежить тритон, найбільша відстань на колі. Перехід у {key} дає найсильніший контраст. Дві мажорні тональності завжди мають щонайменше два спільні звуки.",
     "ur": "<strong>بالکل سامنے</strong> ٹرائی ٹون ہے، دائرے کا سب سے بڑا فاصلہ۔ {key} میں جانا سب سے زیادہ تضاد دیتا ہے۔ دو میجر کلیدوں میں ہمیشہ کم از کم دو سُر مشترک ہوتے ہیں۔",
-    "ar": "<strong>في الجهة المقابلة تماماً</strong> يقع التريتون، أبعد مسافة في الدائرة. الانتقال إلى {key} يعطي أقصى تباين. لكل مقامين كبيرين نغمتان مشتركتان على الأقل.",
+    "ar": "<strong>في الجهة المقابلة تماماً</strong> يقع الترايتون، أبعد مسافة في الدائرة. الانتقال إلى {key} يعطي أقصى تباين. لكل مقامين كبيرين نغمتان مشتركتان على الأقل.",
     "sv": "<strong>Mitt emot</strong> ligger tritonus, det största avståndet i cirkeln. Bytet till {key} ger maximal kontrast. Två durtonarter har alltid minst två gemensamma toner.",
     "el": "<strong>Ακριβώς απέναντι</strong> βρίσκεται το τρίτονο, η μεγαλύτερη απόσταση στον κύκλο. Η αλλαγή σε {key} δίνει τη μέγιστη αντίθεση. Δύο μείζονες τονικότητες έχουν πάντα τουλάχιστον δύο κοινές νότες.",
     "fi": "<strong>Suoraan vastapäätä</strong> on tritonus, ympyrän suurin etäisyys. Vaihto sävellajiin {key} tuo suurimman mahdollisen kontrastin. Kahdella duurisävellajilla on aina vähintään kaksi yhteistä säveltä.",
     "pt": "<strong>Bem em frente</strong> fica o trítono, a maior distância do círculo. Mudar para {key} dá o máximo de contraste. Duas tonalidades maiores sempre têm pelo menos duas notas em comum.",
-    "ja": "<strong>ちょうど反対側</strong>は三全音の関係で、五度圏でいちばん遠い距離です。{key}へ移ると、対比が最大になります。2つの長調には、必ず2つ以上の共通の音があります。",
+    "ja": "<strong>ちょうど反対側</strong>はトライトーンの関係で、五度圏でいちばん遠い距離です。{key}へ移ると、対比が最大になります。2つの長調には、必ず2つ以上の共通の音があります。",
     "cs": "<strong>Přesně naproti</strong> leží tritón, největší vzdálenost v kruhu. Přechod do tóniny {key} působí jako největší kontrast. Dvě durové tóniny mají vždy aspoň dva společné tóny.",
-    "ko": "<strong>바로 맞은편</strong>은 세온음 관계로, 5도권에서 가장 먼 거리예요. {key}로 옮기면 대비가 가장 커요. 두 장조에는 언제나 공통음이 두 개 이상 있어요.",
-    "hu": "<strong>Pontosan szemben</strong> van a tritonus, a kör legnagyobb távolsága. Itt a legnagyobb a kontraszt, az új hangnem: {key}. Két dúr hangnemnek mindig van legalább két közös hangja."
+    "ko": "<strong>바로 맞은편</strong>은 트라이톤 관계로, 5도권에서 가장 먼 거리예요. {key}로 옮기면 대비가 가장 커요. 두 장조에는 언제나 공통음이 두 개 이상 있어요.",
+    "hu": "<strong>Pontosan szemben</strong> van a tritónusz, a kör legnagyobb távolsága. Itt a legnagyobb a kontraszt, az új hangnem: {key}. Két dúr hangnemnek mindig van legalább két közös hangja."
   }),
   btnChange: text({
     "de": "▶ Wechsel anhören",
