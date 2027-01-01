@@ -559,11 +559,14 @@
         return modalRoots(d, "settingsBackdrop");
       });
     }
-    withPracticeStats("practice-stats:import", "account", { choice: "off", stats: true }, () => {
-      w.switchView("space");
-      w.openProfileImportConfirm(w.prepareProfileImport(w.exportUserProfileJSON()));
-      return modalRoots(d, "profileImportBackdrop");
-    });
+    for (const mode of ["merge", "replace"]) {
+      withPracticeStats(`practice-stats:import-${mode}`, "account", { choice: "off", stats: true }, () => {
+        w.switchView("space");
+        w.openProfileImportConfirm(w.prepareProfileImport(w.exportUserProfileJSON()));
+        w.setProfileImportMode(mode === "merge");
+        return modalRoots(d, "profileImportBackdrop");
+      });
+    }
 
     modal("settings", "settings", "settingsBackdrop", () => w.openSettingsModal());
     [...new Set([...d.querySelectorAll("[data-settings-sub-open]")].map((el) => el.dataset.settingsSubOpen))]

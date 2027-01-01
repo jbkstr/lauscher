@@ -1122,7 +1122,8 @@ function saveMixFromEditor({ andStart = false } = {}) {
   const entry = sanitizeMixEntry({
     id,
     title: rawTitle || fallbackTitle,
-    steps
+    steps,
+    updatedAt: Date.now()
   });
   if (!entry) return null;
 
@@ -1135,7 +1136,7 @@ function saveMixFromEditor({ andStart = false } = {}) {
     next[editIdx] = entry;
     state.profile.mixes = next;
   } else {
-    state.profile.mixes = [entry, ...existing].slice(0, 16);
+    state.profile.mixes = [entry, ...existing].slice(0, MIXES_MAX);
   }
   saveUserProfile(state.profile);
   if (typeof renderProfileMixes === "function") renderProfileMixes();

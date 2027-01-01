@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Use Lauscher on more than one device: when you load a backup, you can now merge it with the profile on this device. Levels, exams, milestones, mixes, saved exercises, metronome presets and custom themes from both are kept, and your settings stay as they are. Practice time and solved tasks from different devices add up, and loading the same backup again never counts anything twice. “Replace” works as before.
+
 **Improved**
 - New contact address: messages to the developer now go to `info@lauscher.app`. It is updated in “About Lauscher”, the legal notice, privacy policy, terms of use, the page for teachers and the accessibility statement.
 

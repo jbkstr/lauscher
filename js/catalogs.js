@@ -824,6 +824,8 @@ function isMidiPlayMode(mode) {
 }
 
 const SAVED_EXERCISES_MAX = 24;
+const MIXES_MAX = 16;
+const METRONOME_PROFILES_MAX = 16;
 const MIX_MAX_STEPS = 8;
 const MIX_STEP_DEFAULT_TASKS = 5;
 const MIX_STEP_DEFAULT_MINUTES = 2;

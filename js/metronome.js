@@ -789,7 +789,7 @@ function saveCurrentMetronomeProfile(nameOverride = null) {
     sound: getMetronomeSoundProfile()
   }, state.profile.metronomeProfiles.length);
 
-  state.profile.metronomeProfiles = [newEntry, ...state.profile.metronomeProfiles].slice(0, 16);
+  state.profile.metronomeProfiles = [newEntry, ...state.profile.metronomeProfiles].slice(0, METRONOME_PROFILES_MAX);
   state.metronome.activeProfileId = newEntry.id;
   if (inputEl && nameOverride === null) inputEl.value = "";
   saveUserProfile(state.profile);

@@ -4999,7 +4999,7 @@
     </div>
   </div>
 
-  <!-- Profil laden: Bestätigung vor dem Ersetzen aller lokalen Daten (js/profile.js, openProfileImportConfirm) -->
+  <!-- Profil laden: zusammenführen oder alle lokalen Daten ersetzen (js/profile-backup.js, openProfileImportConfirm) -->
   <div id="profileImportBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="profileImportHeading" aria-describedby="profileImportIntro">
     <div class="modal-dialog profile-import-dialog">
       <div class="modal-header">
@@ -5007,7 +5007,7 @@
         <button id="closeProfileImportBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
       </div>
       <div class="modal-body profile-import-body">
-        <p id="profileImportIntro" class="profile-import-intro profile-import-replace-only" data-i18n="profileImport.intro">Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.</p>
+        <p id="profileImportIntro" class="profile-import-intro profile-import-choice-only" data-i18n="profileImport.modeIntro">Wie möchtest du die Sicherung laden?</p>
         <!-- aus dem Willkommens-Assistenten (.is-welcome): es gibt noch kein Profil, das ersetzt würde -->
         <p id="profileImportIntroWelcome" class="profile-import-intro profile-import-welcome-only" data-i18n="profileImport.introWelcome">Lauscher übernimmt diese Sicherung mit Übungsstand, Prüfungen und Meilensteinen – die Einrichtung entfällt.</p>
         <div class="profile-import-card">
@@ -5033,6 +5033,22 @@
             </div>
           </dl>
         </div>
+        <div id="profileImportModes" class="profile-import-modes profile-import-choice-only" role="radiogroup" aria-labelledby="profileImportIntro">
+          <label class="profile-import-mode">
+            <input id="profileImportModeMerge" type="radio" name="profileImportMode" value="merge" aria-describedby="profileImportMergeHint">
+            <span class="profile-import-mode-copy">
+              <strong data-i18n="profileImport.mergeTitle">Zusammenführen</strong>
+              <span id="profileImportMergeHint" class="profile-import-note" data-i18n="profileImport.mergeHint">Der Fortschritt beider Profile bleibt erhalten. Deine Einstellungen auf diesem Gerät ändern sich nicht.</span>
+            </span>
+          </label>
+          <label class="profile-import-mode">
+            <input id="profileImportModeReplace" type="radio" name="profileImportMode" value="replace" aria-describedby="profileImportReplaceHint">
+            <span class="profile-import-mode-copy">
+              <strong data-i18n="profileImport.replaceTitle">Ersetzen</strong>
+              <span id="profileImportReplaceHint" class="profile-import-note" data-i18n="profileImport.intro">Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.</span>
+            </span>
+          </label>
+        </div>
         <p id="profileImportNewerHint" class="profile-import-note is-warn hidden" data-i18n="profileImport.newerHint">Diese Sicherung stammt aus einer neueren Lauscher-Version. Was diese Version noch nicht kennt, wird nicht übernommen.</p>
         <!-- Nur wenn die Sicherung eine Übungsstatistik enthält und sie auf diesem Gerät ausgeschaltet ist -->
         <div id="profileImportStatsRow" class="profile-import-stats-row hidden">
@@ -5045,7 +5061,7 @@
         <p class="profile-import-note profile-import-replace-only" data-i18n="profileImport.tip">Tipp: Sichere vorher dein aktuelles Profil, wenn du es behalten möchtest.</p>
         <div class="profile-import-actions">
           <button id="profileImportCancelBtn" type="button" class="btn-secondary-action" data-i18n="profileImport.cancelBtn">Abbrechen</button>
-          <button id="profileImportConfirmBtn" type="button" class="btn-primary-action"><span class="profile-import-replace-only" data-i18n="profileImport.confirmBtn">Laden &amp; ersetzen</span><span class="profile-import-welcome-only" data-i18n="welcome.restoreBtn">Sicherung laden</span></button>
+          <button id="profileImportConfirmBtn" type="button" class="btn-primary-action"><span class="profile-import-replace-only" data-i18n="profileImport.confirmBtn">Laden &amp; ersetzen</span><span class="profile-import-merge-only" data-i18n="profileImport.mergeTitle">Zusammenführen</span><span class="profile-import-welcome-only" data-i18n="welcome.restoreBtn">Sicherung laden</span></button>
         </div>
       </div>
     </div>
@@ -5541,6 +5557,7 @@
   <script src="js/instrument-mix.js"></script>
   <script src="js/achievements.js"></script>
   <script src="js/practice-stats.js"></script>
+  <script src="js/profile-merge.js"></script>
   <script src="js/tuner-dsp.js"></script>
   <script src="js/state.js"></script>
   <script src="js/notation.js"></script>

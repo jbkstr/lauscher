@@ -24,6 +24,8 @@ function exportUserProfileJSON() {
   if (typeof snapshotPracticeSettings === "function" && !state.exam?.active) {
     cleanProf.practice = snapshotPracticeSettings();
   }
+  // Woher die Übungsstatistik stammt, damit beim Zusammenführen nichts doppelt zählt (js/profile-merge.js)
+  cleanProf.practiceShares = buildPracticeSharesForExport(state.profile);
   // Version 2: komplette Sicherung für den Gerätewechsel. profile enthält Profil, Übungsstand (practice),
   // Prüfungsverlauf (examHistory), Hörvergleiche und Meilensteine (achievements); display die Darstellung;
   // reminders die lokalen Übe-Erinnerungen (Tage, Uhrzeit, Aktiv-Status).
@@ -541,6 +543,8 @@ function prepareProfileImport(rawText) {
  * Übernimmt eine mit prepareProfileImport geprüfte Sicherung atomar über alle drei localStorage-Schlüssel
  * (Profil, Custom-Themes-Cache, Darstellungs-Einstellungen). Schlägt einer der Schreibvorgänge fehl,
  * werden alle vorherigen Schlüssel und der In-Memory-Zustand vollständig wiederhergestellt.
+ * prepared.merge: mit dem Profil dieses Geräts zusammenführen (js/profile-merge.js) statt es zu ersetzen.
+ * Darstellung, Sprache und Erinnerungen bleiben dann, wie sie sind.
  */
 function commitProfileImport(prepared) {
   if (!prepared?.ok || !prepared.profile) return { ok: false, error: "invalid" };
@@ -592,10 +596,22 @@ function commitProfileImport(prepared) {
     try { applyThemeAndAppearance(); } catch (_) {}
   };
 
-  const next = prepared.profile;
+  let next = prepared.profile;
+  let skipped = 0;
+  const display = prepared.merge ? null : prepared.display;
+  const reminders = prepared.merge ? null : prepared.reminders;
   // Die Übungsstatistik einer Sicherung kommt nur mit, wenn sie hier eingeschaltet ist oder ausdrücklich gewählt wurde.
   // An der Entscheidung dieses Geräts ändert ein Import nie etwas
   if (!isPracticeStatsEnabled() && !prepared.includeStats) stripPracticeStats(next);
+  if (prepared.merge) {
+    // Auch die gerade eingestellten Stufen dieses Geräts bleiben
+    const own = prevProfile?.hasPracticed && !state.exam?.active
+      ? { ...prevProfile, practice: snapshotPracticeSettings() }
+      : prevProfile;
+    ({ profile: next, skipped } = mergeProfiles(own, next));
+  } else {
+    adoptPracticeShares(next);
+  }
   let hasPractice = false;
   try {
     if (typeof localStorage === "undefined") {
@@ -618,8 +634,8 @@ function commitProfileImport(prepared) {
       [PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify(builtProfile.persisted)],
       [CUSTOM_THEMES_STORAGE_KEY, JSON.stringify(renderCache)]
     ];
-    if (prepared.display) {
-      const resolvedDisplay = resolveImportedDisplayPrefs(prepared.display);
+    if (display) {
+      const resolvedDisplay = resolveImportedDisplayPrefs(display);
       const visualPayload = buildVisualPrefsPayload(
         resolvedDisplay.appearance,
         resolvedDisplay.theme,
@@ -633,8 +649,8 @@ function commitProfileImport(prepared) {
       );
       writes.push([VISUAL_PREFS_STORAGE_KEY, JSON.stringify(visualPayload)]);
     }
-    if (prepared.reminders && typeof REMINDER_PREFS_STORAGE_KEY === "string") {
-      writes.push([REMINDER_PREFS_STORAGE_KEY, JSON.stringify(prepared.reminders)]);
+    if (reminders && typeof REMINDER_PREFS_STORAGE_KEY === "string") {
+      writes.push([REMINDER_PREFS_STORAGE_KEY, JSON.stringify(reminders)]);
     }
 
     for (const [key, serialized] of writes) {
@@ -655,7 +671,7 @@ function commitProfileImport(prepared) {
   try {
     if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
     if (hasPractice) applyPracticeProgressToSettings(next.practice);
-    if (prepared.display) applyImportedDisplayPrefs(prepared.display);
+    if (display) applyImportedDisplayPrefs(display);
     if (state.customThemeEditor) state.customThemeEditor.open = false;
     applyThemeAndAppearance();
     applyProfileDisplayChanges();
@@ -674,8 +690,8 @@ function commitProfileImport(prepared) {
     applyInstrumentMixFromProfile();
     resetBreakReminderTimer();
     syncBreakReminderControls();
-    if (prepared.reminders && typeof applyImportedReminderPrefs === "function") {
-      applyImportedReminderPrefs(prepared.reminders);
+    if (reminders && typeof applyImportedReminderPrefs === "function") {
+      applyImportedReminderPrefs(reminders);
     } else if (typeof refreshLocalRemindersContentIfEnabled === "function") {
       refreshLocalRemindersContentIfEnabled();
     }
@@ -685,7 +701,7 @@ function commitProfileImport(prepared) {
   }
   // Android: Spiegel-Datei sofort schreiben, damit ein frisch geladenes Profil nicht verloren geht
   if (typeof syncNativeStorageMirror === "function") syncNativeStorageMirror(true);
-  return { ok: true };
+  return { ok: true, skipped };
 }
 
 function getProfileImportErrorText(code) {
@@ -725,7 +741,14 @@ function finishProfileImport(prepared) {
     }
     // Kurz & kompakt wie alle Bestätigungen; die Statuszeile darunter wird geleert statt doppelt zu melden
     setSpaceBackupStatus("", false, { toast: false });
-    showAppToast(`✓ ${tr("Profil geladen", "Profile loaded")}`, "success");
+    if (result.skipped) {
+      showAppToast(tr(
+        "Zusammengeführt. Einige Mixe, Übungen oder eigene Themes hatten keinen Platz mehr.",
+        "Merged. There was no room left for some mixes, exercises or custom themes."
+      ), "success", 7000);
+    } else {
+      showAppToast(`✓ ${prepared.merge ? tr("Profile zusammengeführt", "Profiles merged") : tr("Profil geladen", "Profile loaded")}`, "success");
+    }
     // Sicherung im Willkommens-Assistenten geladen (z. B. nach Neuinstallation): Einrichtung ist damit erledigt
     if (typeof finishWelcomeOnboardingAfterRestore === "function") finishWelcomeOnboardingAfterRestore();
     if (prepared.fromWebMove) confirmWebMoveDone(); // js/web-move.js
@@ -794,9 +817,20 @@ function openProfileImportConfirm(prepared) {
   const fromWelcome = typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen();
   backdrop.classList.toggle("is-welcome", fromWelcome);
   backdrop.setAttribute("aria-describedby", fromWelcome ? "profileImportIntroWelcome" : "profileImportIntro");
+  // Ohne eigenen Stand gibt es nichts zusammenzuführen, und die Kopie eines beschädigten Profils soll dessen Stand zurückholen
+  setProfileImportMode(!fromWelcome && !prepared.fromRescueCopy && hasProfileDataToMerge());
   _pendingProfileImport = prepared;
   setModalVisibility("profileImport");
   return true;
+}
+
+/** „Zusammenführen“ oder „Ersetzen“ im Lade-Fenster wählen */
+function setProfileImportMode(merge) {
+  const mergeInput = document.getElementById("profileImportModeMerge");
+  const replaceInput = document.getElementById("profileImportModeReplace");
+  if (mergeInput) mergeInput.checked = merge;
+  if (replaceInput) replaceInput.checked = !merge;
+  document.getElementById("profileImportBackdrop")?.classList.toggle("is-merge", merge);
 }
 
 /** Wird von setModalVisibility aufgerufen, sobald das Fenster auf irgendeinem Weg schließt. */
@@ -813,6 +847,7 @@ function confirmPendingProfileImport() {
   // Doppeltipp: der zweite Tipp findet nichts mehr vor
   if (!prepared) return;
   prepared.includeStats = document.getElementById("profileImportStatsSwitch")?.getAttribute("aria-checked") === "true";
+  prepared.merge = Boolean(document.getElementById("profileImportModeMerge")?.checked);
   finishProfileImport(prepared);
 }
 
@@ -867,6 +902,7 @@ function initProfileImportModal() {
   const backdrop = document.getElementById("profileImportBackdrop");
   if (!backdrop) return;
   document.getElementById("profileImportConfirmBtn")?.addEventListener("click", confirmPendingProfileImport);
+  document.getElementById("profileImportModes")?.addEventListener("change", (e) => setProfileImportMode(e.target.value === "merge"));
   document.getElementById("profileImportCancelBtn")?.addEventListener("click", cancelPendingProfileImport);
   document.getElementById("closeProfileImportBtn")?.addEventListener("click", cancelPendingProfileImport);
   backdrop.addEventListener("click", (e) => {

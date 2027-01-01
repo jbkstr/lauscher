@@ -33,7 +33,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 
 - `music-utils.js`: einzige Quelle für Tonnamen (`NOTE_NAMES`, `GERMAN_*`, `INTL_*`), `normalizePitchClass`, `midiToFreq`/`freqToMidi`, `midiToNote`/`noteToMidi`, `midiToGermanNote`, `formatPitchClassDisplay` – neue Tonnamen-Logik hier statt eigener Arrays. HTML immer über `escapeHtml()` escapen.
 - `themes-mascot.js`: Maskottchen-Varianten/Bundles, Themes, Visual-Prefs & Custom-Theme-Kontrast.
-- `catalogs.js`: Musik-Kataloge, Prüfungen, **`EXERCISE_MODE_REGISTRY`**, Metronom-Werte. `profile-schema.js`: Profil anlegen, prüfen, umstellen (`PROFILE_SCHEMA_VERSION`), laden & speichern.
+- `catalogs.js`: Musik-Kataloge, Prüfungen, **`EXERCISE_MODE_REGISTRY`**, Metronom-Werte. `profile-schema.js`: Profil anlegen, prüfen, umstellen (`PROFILE_SCHEMA_VERSION`), laden & speichern. `profile-merge.js`: zwei Profile zusammenführen.
 - `instrument-mix.js`: Klangwahl (Mix-Presets im Profil) und wechselndes Instrument je Aufgabe (`getPlaybackMixer`).
 - `state.js`: `AppState`, `state`, `audioEngine`, Theme-/Sprach-/Settings-Sync, `applyPracticeProgressToSettings`.
 - `session-registry.js`: zentrale Audio- & Sitzungs-Registry (`registerAudioSession`, `stopRegisteredAudioSessions`, `hasActiveRegisteredSession`, `getRegisteredAudioSessions`) für Hintergrund-Stopp und PWA-Update-Sperre.

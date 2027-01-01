@@ -1422,7 +1422,10 @@
 }
 
 #profileImportBackdrop:not(.is-welcome) .profile-import-welcome-only,
-#profileImportBackdrop.is-welcome .profile-import-replace-only {
+#profileImportBackdrop.is-welcome .profile-import-choice-only,
+#profileImportBackdrop.is-welcome .profile-import-replace-only,
+#profileImportBackdrop.is-merge .profile-import-replace-only,
+#profileImportBackdrop:not(.is-merge) .profile-import-merge-only {
   display: none;
 }
 
