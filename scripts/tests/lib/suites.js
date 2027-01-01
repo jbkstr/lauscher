@@ -255,6 +255,10 @@ const SUITES = {
     title: "Profil, Sicherung, Migrationen & Speicherfehler",
     files: ["js/profile.js", "js/profile-dropdowns.js", "js/profile-backup.js", "js/catalogs.js", "js/profile-schema.js", "js/hearing-comparison-storage.js", "js/state.js"]
   },
+  "profile-merge": {
+    title: "Zwei Profile zusammenführen: nichts verloren, nichts doppelt gezählt",
+    files: ["js/profile-merge.js", "js/profile-backup.js", "js/profile-schema.js", "js/achievements.js", "js/practice-stats.js", "js/practice-mix.js"]
+  },
   "practice-stats": {
     title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
     files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/profile-backup.js", "js/themes-mascot.js",

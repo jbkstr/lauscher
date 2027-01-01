@@ -4391,7 +4391,7 @@ html.is-pinch-zoomed .view-container {
 
 .profile-import-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(min-content, 1fr));
   gap: 0.45rem;
   margin: 0;
 }
@@ -4436,6 +4436,44 @@ html.is-pinch-zoomed .view-container {
   border: 1px solid var(--status-warn);
   color: var(--status-warn-text);
   font-weight: 700;
+}
+
+.profile-import-modes {
+  display: flex;
+  flex-direction: column;
+  border-block: 1px solid var(--border-soft);
+}
+
+.profile-import-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  cursor: pointer;
+}
+
+.profile-import-mode + .profile-import-mode {
+  border-top: 1px solid var(--border-soft);
+}
+
+.profile-import-mode input[type="radio"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--sage-strong);
+  cursor: pointer;
+}
+
+.profile-import-mode-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--raccoon-dark);
 }
 
 .profile-import-stats-row {

@@ -8307,6 +8307,22 @@ registerColocatedStatic({
     ko: "이 백업에서 연습 진도, 테스트, 업적을 가져와요. 초기 설정은 건너뛰어요.",
     hu: "A Lauscher átveszi ezt a mentést a haladással, a vizsgákkal és a mérföldkövekkel együtt – a beállítás lépései elmaradnak."
   },
+  "profileImport.modeIntro": {
+    de: "Wie möchtest du die Sicherung laden?",
+    en: "How would you like to load the backup?"
+  },
+  "profileImport.mergeTitle": {
+    de: "Zusammenführen",
+    en: "Merge"
+  },
+  "profileImport.mergeHint": {
+    de: "Der Fortschritt beider Profile bleibt erhalten. Deine Einstellungen auf diesem Gerät ändern sich nicht.",
+    en: "Progress from both profiles is kept. Your settings on this device don’t change."
+  },
+  "profileImport.replaceTitle": {
+    de: "Ersetzen",
+    en: "Replace"
+  },
   "profileImport.intro": {
     de: "Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.",
     en: "The backup replaces your current profile on this device – including practice progress, exams and milestones.",

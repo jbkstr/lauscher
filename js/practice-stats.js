@@ -129,6 +129,7 @@ function stripPracticeStats(profile) {
       stats[field] = Math.min(goal, Number(stats[field]) || 0);
     }
   }
+  if (profile) profile.practiceShares = createEmptyPracticeShares();
   for (const rec of Object.values(profile?.levelStats || {})) {
     if (!Array.isArray(rec)) continue;
     rec[0] = Math.min(LEVEL_STATS_COUNT_GOAL, rec[0]);
@@ -152,7 +153,7 @@ function stripPracticeStatsFromRescueCopy() {
 function deletePracticeStats() {
   const profile = state?.profile;
   if (!hasStoredPracticeStats(profile)) return false;
-  const before = JSON.parse(JSON.stringify({ stats: profile.achievements.stats, levelStats: profile.levelStats || {} }));
+  const before = JSON.parse(JSON.stringify({ stats: profile.achievements.stats, levelStats: profile.levelStats || {}, practiceShares: profile.practiceShares }));
   stripPracticeStats(profile);
   const rescueCopy = stripPracticeStatsFromRescueCopy();
   discardPendingPracticeTime();
@@ -173,6 +174,7 @@ function deletePracticeStats() {
 function restorePracticeStats(profile, before) {
   const stats = profile.achievements.stats;
   PRACTICE_STATS_FIELDS.forEach(field => { stats[field] = before.stats[field]; });
+  profile.practiceShares = sanitizePracticeShares(before.practiceShares);
   for (const field of Object.keys(SKILL_COUNTER_GOALS)) {
     stats[field] = Math.max(Number(stats[field]) || 0, Number(before.stats[field]) || 0);
   }

@@ -421,7 +421,8 @@ function sanitizeDroneMix(raw) {
 // 30 = eigene Stufe für „Welcher Akkord passt?“, 31 = begrüßte Pause (achievements.stats.returnGreetedFor).
 // 32 = Konzertsaal braucht 10 statt 5 Meilensteine (achievements.keptThemes),
 // 33 = Analog-Studio braucht 3 Produktions-Meilensteine statt 20 beliebiger (achievements.keptThemes).
-const PROFILE_SCHEMA_VERSION = 34;
+// 35 = Herkunft der Übungsstatistik (practiceShares, js/profile-merge.js), damit Zusammenführen nichts doppelt zählt.
+const PROFILE_SCHEMA_VERSION = 35;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -682,6 +683,10 @@ function migrateUserProfileSchema(raw, options = {}) {
     }
     version = 34;
   }
+  if (version < 35) {
+    out.practiceShares = createBasePracticeShares(out);
+    version = 35;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -777,7 +782,8 @@ function createDefaultProfile() {
     reviewWeights: {},
     reviewConfusions: {},
     levelStats: {},
-    pathChecks: {}
+    pathChecks: {},
+    practiceShares: createEmptyPracticeShares()
   };
 }
 
@@ -1294,7 +1300,9 @@ function sanitizeMixEntry(raw, fallbackIdx = 0) {
   return {
     id: idStr || `mix_${Date.now()}_${fallbackIdx}`,
     title: titleStr,
-    steps
+    steps,
+    // Zeitpunkt der letzten Änderung im Mix-Editor: Beim Zusammenführen zweier Profile gilt die spätere Fassung
+    ...(Number.isFinite(raw.updatedAt) && raw.updatedAt > 0 ? { updatedAt: Math.round(raw.updatedAt) } : {})
   };
 }
 
@@ -1343,7 +1351,7 @@ function sanitizeUserProfile(raw) {
 
   let mixes = def.mixes;
   if (Array.isArray(raw.mixes)) {
-    mixes = raw.mixes.map((m, idx) => sanitizeMixEntry(m, idx)).filter(Boolean).slice(0, 16);
+    mixes = raw.mixes.map((m, idx) => sanitizeMixEntry(m, idx)).filter(Boolean).slice(0, MIXES_MAX);
   }
 
   let metronomeProfiles = def.metronomeProfiles;
@@ -1351,7 +1359,7 @@ function sanitizeUserProfile(raw) {
     metronomeProfiles = raw.metronomeProfiles
       .map((mp, idx) => sanitizeMetronomeProfileEntry(mp, idx))
       .filter(Boolean)
-      .slice(0, 16);
+      .slice(0, METRONOME_PROFILES_MAX);
   }
 
   const customThemes = Array.isArray(raw.customThemes)
@@ -1443,7 +1451,8 @@ function sanitizeUserProfile(raw) {
     reviewWeights: sanitizeReviewWeights(raw.reviewWeights),
     reviewConfusions: sanitizeReviewConfusions(raw.reviewConfusions),
     levelStats: sanitizeLevelStats(raw.levelStats),
-    pathChecks: sanitizePathChecks(raw.pathChecks)
+    pathChecks: sanitizePathChecks(raw.pathChecks),
+    practiceShares: sanitizePracticeShares(raw.practiceShares)
   };
 }
 
@@ -1583,7 +1592,7 @@ function mergeExternalProfileChanges(localProfile, remoteProfile) {
           practiceDays: Array.from(daySet).sort(),
           practiceDayCounts: mergeDayMap(lAStats.practiceDayCounts, rAStats.practiceDayCounts),
           practiceDaySeconds: mergeDayMap(lAStats.practiceDaySeconds, rAStats.practiceDaySeconds),
-          totalSolved: Math.max(Number(lAStats.totalSolved) || 0, Number(rAStats.totalSolved) || 0),
+          solvedCount: Math.max(Number(lAStats.solvedCount) || 0, Number(rAStats.solvedCount) || 0),
           bestPracticeDaySeconds: Math.max(Number(lAStats.bestPracticeDaySeconds) || 0, Number(rAStats.bestPracticeDaySeconds) || 0)
         }
       })
@@ -1593,13 +1602,22 @@ function mergeExternalProfileChanges(localProfile, remoteProfile) {
   const seenExamIds = new Set((merged.examHistory || []).map(e => e?.id).filter(Boolean));
   const extraExams = (remote.examHistory || []).filter(e => e?.id && !seenExamIds.has(e.id));
   if (extraExams.length) {
-    merged.examHistory = sanitizeExamHistoryArray([...(merged.examHistory || []), ...extraExams]);
+    // Neueste zuerst, damit beim Kürzen die ältesten herausfallen
+    merged.examHistory = sanitizeExamHistoryArray([...(merged.examHistory || []), ...extraExams]
+      .sort((a, b) => b.completedAt - a.completedAt));
   }
 
   // 4) Gesehene Tutorials (Vereinigungsmenge)
   if (Array.isArray(remote.seenTutorials) && remote.seenTutorials.length) {
     merged.seenTutorials = Array.from(new Set([...(remote.seenTutorials || []), ...(merged.seenTutorials || [])])).slice(-SEEN_TUTORIALS_MAX);
   }
+
+  // 5) Anteile anderer Geräte: Hat der andere Tab eine Sicherung geladen, gehören sie zu den Summen von oben
+  for (const [id, share] of Object.entries(remote.practiceShares.devices)) {
+    const known = merged.practiceShares.devices[id];
+    merged.practiceShares.devices[id] = known ? combinePracticeShares(known, share, Math.max) : share;
+  }
+  merged.practiceShares.id ||= remote.practiceShares.id;
 
   return merged;
 }
