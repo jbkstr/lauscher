@@ -77,22 +77,28 @@ function extractRefBodyTextForSearch(refKey) {
       return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "vocals" && typeof renderVocalsReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderVocalsReferenceHTML());
+      const html = renderVocalsReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "sing-and-play" && typeof renderSingAndPlayReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderSingAndPlayReferenceHTML());
+      const html = renderSingAndPlayReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "intonation" && typeof renderIntonationReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderIntonationReferenceHTML());
+      const html = renderIntonationReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "physics" && typeof renderPhysicsReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderPhysicsReferenceHTML());
+      const html = renderPhysicsReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "production" && typeof renderProductionReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderProductionReferenceHTML());
+      const html = renderProductionReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "arranging" && typeof renderArrangingReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderArrangingReferenceHTML());
+      const html = renderArrangingReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "rhythm-instruments" && typeof getLocalizedRhythmInstrumentsData === "function") {
       return getLocalizedRhythmInstrumentsData().map(i => `${i.name} ${i.origin || ""} ${i.desc || ""}`).join(" ");
@@ -688,7 +694,6 @@ function renderKnowledgeRefPhysics(container) {
   container.innerHTML = renderPhysicsReferenceHTML();
 
   bindKnowledgeAudioButtons(container);
-  initPhysicsSpectrumExplorer(container);
   state.wavePaused = false;
   // Wellen-Labor startet erst nach dem Ansichtswechsel (siehe Ende der Funktion)
 
@@ -793,6 +798,7 @@ function renderKnowledgeRefVocals(container) {
 
   container.innerHTML = `<div class="knowledge-list">${renderVocalsReferenceHTML()}</div>`;
   bindKnowledgeAudioButtons(container);
+  audioEngine?.prefetchSoundstageStems?.(["voice"]);
 }
 
 function renderKnowledgeRefModes(container) {
@@ -827,6 +833,7 @@ function renderKnowledgeRefSingAndPlay(container) {
 
   container.innerHTML = `<div class="knowledge-list">${renderSingAndPlayReferenceHTML()}</div>`;
   bindKnowledgeAudioButtons(container);
+  audioEngine?.prefetchSoundstageStems?.(["piano", "guitar", "strings", "voice"]);
 }
 
 function renderKnowledgeRefNotation(container) {
@@ -1131,6 +1138,7 @@ function renderKnowledgeRefArranging(container) {
   const html = typeof renderArrangingReferenceHTML === "function" ? renderArrangingReferenceHTML() : "";
   container.innerHTML = `<div class="knowledge-list">${html}</div>`;
   bindKnowledgeAudioButtons(container);
+  audioEngine?.prefetchSoundstageStems?.();
 }
 
 function renderKnowledgeRefInstrumentModule(container, refKey) {
@@ -1494,41 +1502,6 @@ function initWaveVisualizer(num, den) {
     state.waveResizeObserver.observe(canvas);
   }
   draw();
-}
-
-const PHYSICS_SPECTRUM_PROFILES = {
-  sine:    [100, 0,  0,  0,  0,  0,  0,  0,  0,  0],
-  piano:   [100, 58, 38, 28, 22, 14, 9,  6,  4,  2],
-  guitar:  [86,  82, 68, 45, 36, 32, 24, 18, 12, 8],
-  strings: [92,  72, 64, 54, 46, 40, 34, 28, 22, 18]
-};
-
-function initPhysicsSpectrumExplorer(rootEl) {
-  if (!rootEl) return;
-  const bars = Array.from(rootEl.querySelectorAll("[data-spec-bar]"));
-  const captionEl = rootEl.querySelector("#freqSpecCaption");
-  const btns = Array.from(rootEl.querySelectorAll("[data-spec-preset]"));
-  if (!bars.length || !btns.length) return;
-
-  const applyPreset = (btn) => {
-    const key = btn.dataset.specPreset || "sine";
-    const profile = PHYSICS_SPECTRUM_PROFILES[key] || PHYSICS_SPECTRUM_PROFILES.sine;
-    btns.forEach(b => setToggleActive(b, b === btn));
-    bars.forEach((bar, idx) => {
-      const pct = Math.max(0, Math.min(100, profile[idx] ?? 0));
-      bar.style.height = `${Math.max(3, pct)}%`;
-      bar.classList.toggle("is-zero", pct === 0);
-    });
-    if (captionEl && btn.dataset.specDesc) {
-      captionEl.innerHTML = btn.dataset.specDesc;
-    }
-  };
-
-  btns.forEach(btn => {
-    btn.addEventListener("click", () => applyPreset(btn));
-  });
-  const initialBtn = btns.find(b => b.classList.contains("active")) || btns[0];
-  if (initialBtn) applyPreset(initialBtn);
 }
 
 /**

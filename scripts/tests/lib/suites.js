@@ -391,6 +391,22 @@ const SUITES = {
       "knowledge/copy/rhythm.js", "knowledge/copy/notation.js", "knowledge/copy/tablature.js"
     ]
   },
+  "knowledge-figures-vocals": {
+    title: "Grafiken im Wissen „Gesang“ – Modellklang, Obertöne, Stimmfächer und Chorstimmung: Bild, Ton und Text stimmen überein",
+    files: ["js/knowledge-figures-vocals.js", "js/knowledge-figures.js", "knowledge.js", "knowledge/copy/vocals.js"]
+  },
+  "knowledge-figures-sing-and-play": {
+    title: "Grafiken im Wissen „Singen & Spielen“ – Zeitraster, Übeschritte, Übungen und Tonart: Bild, Ton und Text stimmen überein",
+    files: ["js/knowledge-figures-sing-and-play.js", "js/knowledge-figures-timeline.js", "js/knowledge-figures.js", "knowledge.js", "knowledge/copy/sing-and-play.js"]
+  },
+  "knowledge-figures-arranging": {
+    title: "Grafiken im Wissen „Arrangieren“ – Spuren, Spannungsbogen, Register und Reharmonisation: Bild, Ton und Text stimmen überein",
+    files: ["js/knowledge-figures-arranging.js", "js/knowledge-figures-timeline.js", "js/knowledge-figures.js", "knowledge.js", "knowledge/copy/arranging.js"]
+  },
+  "knowledge-figures-sound": {
+    title: "Grafiken im Wissen zu Physik, Intonation und Produktion: Zahlen in Bild, Ton und Text stimmen überein",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-sound.js", "js/knowledge-figures-physics.js", "js/knowledge-figures-intonation.js", "js/knowledge-figures-production.js", "js/audio-studio.js", "js/studio-comp.js", "js/intonation.js", "knowledge.js", "knowledge/overtones.js", "knowledge/copy/physics.js", "knowledge/copy/intonation.js", "knowledge/copy/production.js"]
+  },
   "piano-comping": {
     title: "Artikel „Klavier: vom Akkordblatt zum Song“ – Griffe, Muster, Bilder, Hörknöpfe und Wiedergabe",
     files: ["js/piano-comping.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge.js", "knowledge/articles/24-piano-comping.js"]
