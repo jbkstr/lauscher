@@ -1,0 +1,78 @@
+// Wissensartikel als Seiten (/wissen/…, /knowledge/…, scripts/build-knowledge-pages.js): Jeder Artikel hat beide Seiten,
+// und jeder Link darauf führt zu einer vorhandenen Seite oder zu einem Ziel, das die App kennt.
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { buildPages } = require("../build-knowledge-pages.js");
+
+const ROOT = path.join(__dirname, "../..");
+
+module.exports = (t) => {
+  const { assert, sb } = t;
+  t.suite("knowledge-pages");
+  const pages = buildPages();
+  const addresses = new Set(pages.map(page => `/${page.address}`));
+  const articles = sb.getLocalizedKnowledgeArticles();
+
+  t.test("Wissensseiten: je Artikel eine deutsche und eine englische Seite, dazu zwei Übersichten mit allen Artikeln", { tier: "fast" }, () => {
+    assert.equal(addresses.size, pages.length, "Adresse doppelt vergeben");
+    for (const folder of ["wissen", "knowledge"]) {
+      const list = pages.filter(page => page.address.startsWith(`${folder}/`));
+      assert.equal(list.length, articles.length);
+      const hub = pages.find(page => page.address === folder).html;
+      for (const { address } of list) {
+        assert.match(address, /^\w+\/[a-z0-9]+(-[a-z0-9]+)*$/, address);
+        assert.ok(hub.includes(`href="/${address}"`), `${folder}: ${address} fehlt in der Übersicht`);
+      }
+    }
+    assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/pages.json"), "utf8"))).sort(), [...articles].map(a => a.id).sort());
+  });
+
+  t.test("Wissensseiten: alle Links führen zu einer Seite oder zu einem Ziel, das die App kennt", { tier: "fast" }, () => {
+    const playCount = Object.fromEntries([...articles].map(a => [a.id, (a.render().match(/<button\b[^>]*\sdata-play-/g) || []).length]));
+    for (const { address, html } of pages) {
+      const english = address.startsWith("knowledge");
+      assert.ok(!/<button|<script(?! type="application\/ld\+json")/.test(html), `${address}: Knöpfe und Skripte gibt es hier nicht`);
+      assert.ok(!/G\/H/.test(html) || !english, `${address}: deutscher Notenname`);
+      for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+        const [target, hash] = href.split("#");
+        if (hash) {
+          assert.equal(target, english ? "/en" : "/", `${address}: ${href}`);
+          const go = sb.parseGoTarget(`#${hash}`);
+          assert.ok(go, `${address}: Die App kennt ${href} nicht`);
+          if (go.kind === "article") assert.ok(go.id in playCount && (go.example === null || go.example < playCount[go.id]), `${address}: ${href}`);
+        } else if (/^\/(wissen|knowledge)/.test(target)) assert.ok(addresses.has(target), `${address}: ${href} gibt es nicht`);
+        else assert.ok(["/", "/en", "/android"].includes(target) || fs.existsSync(path.join(ROOT, target.split("?")[0])), `${address}: ${href}`);
+      }
+      const other = html.match(new RegExp(`hreflang="${english ? "de" : "en"}" href="https://lauscher\\.app(/[^"]+)"`))[1];
+      assert.ok(pages.find(page => `/${page.address}` === other).html.includes(`hreflang="${english ? "en" : "de"}" href="https://lauscher.app/${address}"`), `${address}: Sprachen verweisen nicht aufeinander`);
+    }
+  });
+
+  t.test("Links von den Wissensseiten: nur bekannte Ziele, einmalig, nie während einer Prüfung", { tier: "fast" }, ctx => {
+    const state = ctx.resetAppState();
+    const opened = [];
+    sb.openKnowledgeArticle = (id, options) => opened.push(["article", id, options.example]);
+    sb.openKnowledgeRef = id => opened.push(["ref", id]);
+    sb.openTrainEarCategory = (category, sectionId) => opened.push(["practice", category, sectionId]);
+    sb.openTunerView = () => opened.push(["tuner"]);
+    const open = hash => { opened.length = 0; const ok = sb.captureGoTarget(hash) && sb.openPendingGoTarget(); return ok ? JSON.parse(JSON.stringify(opened[0])) : false; };
+    assert.deepEqual(open("#go=article/art-downbeat"), ["article", "art-downbeat", null]);
+    assert.deepEqual(open("#go=article/art-downbeat/3"), ["article", "art-downbeat", 3]);
+    assert.deepEqual(open("#go=practice/art-downbeat"), ["practice", "rhythm", "rhythm-meter"]);
+    assert.deepEqual(open("#go=ref/circle-of-fifths"), ["ref", "circle-of-fifths"]);
+    assert.deepEqual(open("#go=tool/tuner"), ["tuner"]);
+    assert.equal(sb.openPendingGoTarget(), false, "nur einmal");
+    for (const bad of ["", null, "#go=", "#go=article/xyz", "#go=article/art-downbeat/x", "#go=practice/constructor", "#go=ref/__proto__", "#go=tool/settings", "#go=tool/tuner&x=1"]) {
+      assert.equal(open(bad), false, String(bad));
+    }
+    sb.markSharedLinksReady();
+    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/en#go=tool/tuner"), true, "auch in den Apps");
+    state.exam = { active: true };
+    sb.showAppToast = () => {};
+    opened.length = 0;
+    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/#go=tool/tuner"), false);
+    assert.deepEqual(opened, []);
+  });
+};

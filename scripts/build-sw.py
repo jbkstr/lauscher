@@ -41,6 +41,7 @@ TEACHERS_PAGE = "teachers.html"
 TEACHERS_PAGE_DIR = "teachers-page"
 ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html",
                 "./robots.txt", "./sitemap.xml", "./share-preview.jpg")
+KNOWLEDGE_PAGES = ("./wissen", "./knowledge")  # samt allen Seiten darunter (scripts/build-knowledge-pages.js)
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
@@ -203,6 +204,9 @@ const RUNTIME_KEY_BY_HREF = new Map(
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
 const ONLINE_PAGE_HREFS = new Set(__ONLINE_PAGES__.map((url) => new URL(url, self.location).href));
+// Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
+const KNOWLEDGE_PAGE_HREFS = __KNOWLEDGE_PAGES__.map((url) => new URL(url, self.location).href);
+const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL(__DOWNLOADS__, self.location).href;
 
@@ -337,7 +341,7 @@ self.addEventListener("fetch", (event) => {
   if (hrefNoQuery.startsWith(DOWNLOADS_HREF)) return;
 
   if (request.mode === "navigate") {
-    if (ONLINE_PAGE_HREFS.has(hrefNoQuery)) {
+    if (isOnlinePage(hrefNoQuery)) {
       event.respondWith(fetch(request).catch(async () => {
         const precache = await caches.open(PRECACHE_CACHE_NAME);
         return (await precache.match(PRECACHE_KEYS["./index.html"])) || Response.error();
@@ -393,6 +397,7 @@ def render_sw(cache_name: str, core_rels: list[str], precache_keys: dict[str, st
     return (SW_TEMPLATE
             .replace("__CACHE_NAME__", json.dumps(cache_name))
             .replace("__ONLINE_PAGES__", json.dumps(ONLINE_PAGES))
+            .replace("__KNOWLEDGE_PAGES__", json.dumps(KNOWLEDGE_PAGES))
             .replace("__DOWNLOADS__", json.dumps(ANDROID_DOWNLOADS))
             .replace("__PRECACHE_URLS__", json.dumps(urls, indent=2, ensure_ascii=False))
             .replace("__PRECACHE_KEYS__", json.dumps(precache_keys, indent=2, ensure_ascii=False))

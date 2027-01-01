@@ -437,7 +437,7 @@ module.exports = (t) => {
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
-    for (const page of ["/", "/*.html", "/android", "/entdecken", "/lehrkraefte", "/teachers"]) {
+    for (const page of ["/", "/*.html", "/android", "/entdecken", "/lehrkraefte", "/teachers", "/wissen", "/wissen/:page", "/knowledge", "/knowledge/:page"]) {
       const rule = headers.split("\n").findIndex(line => line === page);
       assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
     }
@@ -451,6 +451,7 @@ module.exports = (t) => {
     try {
       for (const file of ["index.html", "discover.html", "teachers.html", "android.html"]) fs.copyFileSync(path.join(ROOT, file), path.join(site, file));
       for (const file of ["_redirects", "_headers"]) fs.copyFileSync(path.join(dir, file), path.join(site, file));
+      execFileSync("node", [path.join(ROOT, "scripts/build-knowledge-pages.js"), "--site", site]);
       execFileSync("python3", [path.join(ROOT, "scripts/build-language-pages.py"), "--site", site]);
       const out = file => fs.readFileSync(path.join(site, file), "utf8");
       const index = read("index.html");
@@ -460,12 +461,15 @@ module.exports = (t) => {
 
       const pages = Object.fromEntries([...out("_redirects").matchAll(/^\/(\S*) \/(\S+\.html) 200$/gm)].map(m => [m[1], m[2]]));
       const addresses = [...out("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-      assert.deepEqual(addresses.sort(), ["", "android", "entdecken", "lehrkraefte", "teachers", ...languages].map(page => `https://lauscher.app/${page}`).sort());
+      // Inhalt und Links der Wissensseiten prüft die Suite knowledge-pages
+      const articles = Object.keys(pages).filter(page => /^(wissen|knowledge)(\/|$)/.test(page));
+      assert.equal(articles.length, 2 * t.sb.getLocalizedKnowledgeArticles().length + 2);
+      assert.deepEqual(addresses.sort(), ["", "android", "entdecken", "lehrkraefte", "teachers", ...articles, ...languages].map(page => `https://lauscher.app/${page}`).sort());
       execFileSync("python3", ["-c", "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])", path.join(site, "sitemap.xml")]);
       for (const [page, file] of Object.entries(pages)) {
         const html = out(file);
         const value = (attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
-        const lang = page === "teachers" ? "en" : languages.includes(page) ? page : "de";
+        const lang = page === "teachers" || page.startsWith("knowledge") ? "en" : languages.includes(page) ? page : "de";
         assert.ok(html.includes(`<html lang="${t.sb.getLanguageConfig(lang).htmlLang}"`), `${file}: lang`);
         assert.equal(/<html [^>]*dir="rtl"/.test(html), t.sb.getLanguageConfig(lang).dir === "rtl", `${file}: dir`);
         assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
@@ -475,7 +479,7 @@ module.exports = (t) => {
         assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
         assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
         assert.equal(value("property", "og:image"), "https://lauscher.app/share-preview.jpg", `${file}: og:image`);
-        assert.ok(new RegExp(`^/${page}\\n\\s+Cache-Control:.*\\bno-transform\\b`, "m").test(out("_headers")), `${file}: no-transform`);
+        assert.ok(new RegExp(`^/${page.replace(/\/.*/, "/:page")}\\n\\s+Cache-Control:.*\\bno-transform\\b`, "m").test(out("_headers")), `${file}: no-transform`);
         if (page !== "" && !languages.includes(page)) continue;
         // Die App setzt den Titel selbst noch einmal: im Kopf von index.html und mit app.title
         assert.equal(t.sb.getStaticI18nText("app.title", lang), title, `${lang}: app.title`);
@@ -489,7 +493,9 @@ module.exports = (t) => {
     for (const file of ["robots.txt", "share-preview.jpg"]) {
       assert.ok(fs.existsSync(path.join(dir, file)) && deploy.includes(`.github/cloudflare/${file} `), `${file} geht nicht online`);
     }
-    assert.ok(deploy.includes("build-language-pages.py --site _site"));
+    assert.ok(deploy.includes("build-knowledge-pages.js --site _site"));
+    assert.ok(deploy.indexOf("build-knowledge-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
+    assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \["\.\/wissen", "\.\/knowledge"\]/, "Der Service Worker zeigt sonst die App statt der Seite");
   });
 
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {
