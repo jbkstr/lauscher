@@ -114,7 +114,7 @@ function buildPhysicsSpectrumSVG(sound) {
   const bars = PHYSICS_SPECTRUM_PROFILES[sound].map((part, i) => {
     const h = Math.max(part * 0.92, 2);
     const x = i * colW + 4;
-    return `<rect class="kf-bar${part ? i ? " is-overtone" : " is-fundamental" : " is-zero"}" x="${kfNum(x)}" y="${kfNum(212 - h)}" width="${colW - 8}" height="${kfNum(h)}" rx="3"/>` +
+    return `<rect class="kf-level${part ? i ? " is-overtone" : " is-fundamental" : " is-zero"}" x="${kfNum(x)}" y="${kfNum(212 - h)}" width="${colW - 8}" height="${kfNum(h)}" rx="3"/>` +
       kfText(x + colW / 2 - 4, 227, `${i + 1}×`);
   }).join("");
   return wrapFigureSVG(232, kfText(0, 12, copy.specWaveLabel, "kf-line-text", "start") + kfLine(0, 52, KFIG_WIDTH, 52, "kf-grid") +

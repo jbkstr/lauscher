@@ -339,33 +339,6 @@
   color: var(--raccoon-dark);
 }
 
-.mode-spectrum-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.25rem;
-}
-
-.mode-spec-chip {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.26rem 0.58rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--surface-warm);
-  color: var(--raccoon-dark);
-  border: 1px solid var(--border-soft);
-}
-
-.mode-spec-chip.is-bright {
-  background-color: var(--peach-soft);
-  color: var(--peach-strong);
-}
-
-.mode-spec-chip.is-dark {
-  background-color: var(--lilac-soft);
-  color: var(--lilac-strong);
-}
-
 /* Wissensmodul Akkorde: klickbare Stufenakkord-Leiste & Symbol-Übersicht */
 .chord-degree-strip {
   display: grid;

@@ -660,8 +660,8 @@ function buildProductionRatioSVG(ratio) {
     const out = compressProductionDb(db, ratio);
     const block = (from, to, cls) => from - to < 0.05 ? "" :
       `<rect class="${cls}" x="${x}" y="${kfNum(y(from))}" width="20" height="${kfNum(y(to) - y(from))}" rx="2"/>`;
-    return block(Math.min(out, PRODUCTION_THRESHOLD_DB), -34, "kf-bar is-fundamental") +
-      block(out, PRODUCTION_THRESHOLD_DB, "kf-bar is-overtone") + block(db, out, "kf-bar is-removed");
+    return block(Math.min(out, PRODUCTION_THRESHOLD_DB), -34, "kf-level is-fundamental") +
+      block(out, PRODUCTION_THRESHOLD_DB, "kf-level is-overtone") + block(db, out, "kf-level is-removed");
   }).join("");
   const level = (db, cls) => kfLine(44, y(db), KFIG_WIDTH, y(db), cls) + kfText(40, y(db) + 4, db ? `−${-db}` : "0", "kf-line-text", "end");
   return wrapFigureSVG(146, level(0, "kf-line") + level(-6, "kf-grid") + bars + level(PRODUCTION_THRESHOLD_DB, "kf-pointer") + kfLine(44, base, KFIG_WIDTH, base, "kf-grid") +
@@ -716,7 +716,7 @@ function buildProductionAttackSVG(attackMs) {
   const x = ms => ms / 300 * KFIG_WIDTH;
   return wrapFigureSVG(166, kfLine(0, y(PRODUCTION_THRESHOLD_DB), KFIG_WIDTH, y(PRODUCTION_THRESHOLD_DB), "kf-pointer") +
     kfText(KFIG_WIDTH, y(PRODUCTION_THRESHOLD_DB) - 6, "Threshold", "kf-line-text", "end") +
-    `<path class="kf-ghost" d="${input}"/><path class="kf-band is-root" d="${output}L${KFIG_WIDTH} 136L0 136Z"/><path class="kf-curve is-root" d="${output}"/>` +
+    `<path class="kf-ghost" d="${input}"/><path class="kf-area is-root" d="${output}L${KFIG_WIDTH} 136L0 136Z"/><path class="kf-curve is-root" d="${output}"/>` +
     kfText(x(44), 14, copy.sec5Input, "kf-line-text", "start") +
     `<path class="kf-line" d="M${x(40)} 142v5H${x(180)}v-5M${x(184)} 142v5H${x(296)}v-5"/>` +
     kfText(x(110), 160, "Attack") + kfText(x(240), 160, "Release"));

@@ -6301,9 +6301,6 @@ const NOTATION_REF_UI_I18N = {
     ko: "음표 머리는 음높이와 리듬을 보여 줘요. 셈여림, 빠르기, 아티큘레이션, 연주 순서 기호가 있어야 비로소 얼마나 크게, 얼마나 빠르게, 얼마나 이어서, 어떤 순서로 연주하는지 알 수 있어요. 대부분의 용어는 이탈리아어에서 왔고 전 세계 악보에서 똑같이 쓰여요.",
     hu: "A kottafejek a hangmagasságot és a ritmust mutatják – a dinamika, a tempó, az artikuláció és a sorrendet jelölő jelek árulják el, milyen hangosan, gyorsan, kötve vagy milyen sorrendben szóljon a zene. A legtöbb fogalom történetileg az olaszból ered, és a világ minden partitúrájában érvényes."
   },
-  dynScaleTag: {
-    de: "1. Dynamik-Leiter", en: "1. Dynamics Ladder", fr: "1. Échelle des nuances", es: "1. Escala dinámica", it: "1. Scala dinamica", nl: "1. Dynamiekladder", da: "1. Dynamikstige", no: "1. Dynamikkstige", pl: "1. Skala dynamiki", cs: "1. Žebříček dynamiky", uk: "1. Шкала динаміки", ur: "1. آواز کی سیڑھی", tr: "1. Gürlük Merdiveni", ar: "1. سلم الشدة الصوتية", sv: "1. Dynamikskala", el: "1. Κλίμακα δυναμικής", fi: "1. Dynamiikan portaat", pt: "1. Escada da dinâmica", ja: "1. 強弱の階段", ko: "1. 셈여림 계단", hu: "1. Dinamikai létra"
-  },
   dynScaleTitle: {
     de: "Von flüsterleise (ppp) bis Klanggewalt (fff)",
     en: "From whisper-quiet (ppp) to full power (fff)",
@@ -6350,34 +6347,28 @@ const NOTATION_REF_UI_I18N = {
     ko: "▶ 셈여림 계단 (pp → ff) 듣기",
     hu: "▶ Dinamikai létra (pp → ff) meghallgatása"
   },
-  tempoScaleTag: {
-    de: "2. Tempo-Spektrum", en: "2. Tempo Spectrum", fr: "2. Spectre des tempos", es: "2. Espectro de tempo", it: "2. Spettro dei tempi", nl: "2. Tempospectrum", da: "2. Fra langsomt til hurtigt", no: "2. Tempospekter", pl: "2. Spektrum temp", cs: "2. Spektrum temp", uk: "2. Спектр темпів", ur: "2. رفتار کا پیمانہ", tr: "2. Tempo Yelpazesi", ar: "2. طيف السرعات الإيقاعية", sv: "2. Tempospektrum", el: "2. Φάσμα τέμπο", fi: "2. Tempojen kirjo", pt: "2. Espectro dos andamentos", ja: "2. 速度の幅", ko: "2. 빠르기의 범위", hu: "2. Tempóskála"
-  },
   tempoScaleTitle: {
-    de: "Dieselbe Melodie in 6 klassischen Grundtempi",
-    en: "The same melody across 6 classic base tempi",
-    fr: "La même mélodie dans 6 tempos classiques",
-    es: "La misma melodía en 6 tempos clásicos",
-    it: "La stessa melodia in 6 tempi classici",
-    nl: "Dezelfde melodie in 6 klassieke basistempo’s",
-    da: "Den samme melodi i 6 klassiske grundtempoer",
-    no: "Den samme melodien i 6 klassiske grunntempoer",
-    pl: "Ta sama melodia w 6 klasycznych tempach",
-    cs: "Stejná melodie v 6 klasických základních tempech",
-    uk: "Одна мелодія у 6 класичних темпах",
-    ur: "ایک ہی دھن 6 کلاسیکی رفتاروں میں",
-    tr: "Aynı melodi 6 klasik temel tempoda",
-    ar: "اللحن نفسه في 6 سرعات كلاسيكية أساسية",
-    sv: "Samma melodi i 6 klassiska grundtempon",
-    el: "Η ίδια μελωδία σε 6 κλασικά βασικά τέμπι",
-    fi: "Sama melodia kuudessa klassisessa perustempossa",
-    pt: "A mesma melodia em 6 andamentos clássicos",
-    ja: "同じメロディを、6つの代表的な速さで",
-    ko: "같은 멜로디를 대표적인 기본 빠르기 6가지로",
-    hu: "Ugyanaz a dallam 6 klasszikus alaptempóban"
-  },
-  flowGuideTag: {
-    de: "4. Navigieren im Notenblatt", en: "4. Navigating a Score", fr: "4. Naviguer dans la partition", es: "4. Navegar por la partitura", it: "4. Orientarsi nello spartito", nl: "4. Navigeren in de bladmuziek", da: "4. Finde frem i et nodebillede", no: "4. Finne fram i et notebilde", pl: "4. Nawigacja w nutach", cs: "4. Orientace v notách", uk: "4. Навігація в партитурі", ur: "4. نوٹیشن میں راستہ", tr: "4. Nota Sayfasında Yol Bulma", ar: "4. التنقل في المدونة الموسيقية", sv: "4. Hitta rätt i noterna", el: "4. Πλοήγηση στην παρτιτούρα", fi: "4. Näin luovit nuotissa", pt: "4. Navegar pela partitura", ja: "4. 楽譜の進み方", ko: "4. 악보에서 길 찾기", hu: "4. Tájékozódás a kottában"
+    de: "Dieselbe Melodie in 8 klassischen Grundtempi",
+    en: "The same melody across 8 classic base tempi",
+    fr: "La même mélodie dans 8 tempos classiques",
+    es: "La misma melodía en 8 tempos clásicos",
+    it: "La stessa melodia in 8 tempi classici",
+    nl: "Dezelfde melodie in 8 klassieke basistempo’s",
+    da: "Den samme melodi i 8 klassiske grundtempoer",
+    no: "Den samme melodien i 8 klassiske grunntempoer",
+    pl: "Ta sama melodia w 8 klasycznych tempach",
+    cs: "Stejná melodie v 8 klasických základních tempech",
+    uk: "Одна мелодія у 8 класичних темпах",
+    ur: "ایک ہی دھن 8 کلاسیکی رفتاروں میں",
+    tr: "Aynı melodi 8 klasik temel tempoda",
+    ar: "اللحن نفسه في 8 سرعات كلاسيكية أساسية",
+    sv: "Samma melodi i 8 klassiska grundtempon",
+    el: "Η ίδια μελωδία σε 8 κλασικά βασικά τέμπι",
+    fi: "Sama melodia kahdeksassa klassisessa perustempossa",
+    pt: "A mesma melodia em 8 andamentos clássicos",
+    ja: "同じメロディを、8つの代表的な速さで",
+    ko: "같은 멜로디를 대표적인 기본 빠르기 8가지로",
+    hu: "Ugyanaz a dallam 8 klasszikus alaptempóban"
   },
   flowGuideTitle: {
     de: "So funktionieren Wiederholungen, Volten, Segno & Coda",

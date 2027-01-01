@@ -29,7 +29,7 @@ for (const file of files) {
 }
 
 const references = [
-  "Physics", "Rhythm", "Vocals", "Modes", "Keys", "SingAndPlay", "CircleOfFifths",
+  "Physics", "Rhythm", "Vocals", "Keys", "SingAndPlay", "CircleOfFifths",
   "Notation", "Arranging", "Chords", "Production", "Melody", "Counterpoint", "Intonation", "Tablature"
 ];
 for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko", "hu"]) {
@@ -39,7 +39,6 @@ for (const lang of ["de", "en", "fr", "es", "it", "nl", "da", "no", "pl", "tr", 
   for (const key of Object.keys(data.CATEGORY_HELP_GUIDES)) pages["guide-" + key] = app.getLocalizedCategoryHelpGuide(key);
   for (const key of Object.keys(data.INSTRUMENT_MODULES_DATA)) pages["instrument-" + key] = app.renderInstrumentModuleHTML(key);
   for (const name of references) pages[name] = app["render" + name + "ReferenceHTML"]();
-  pages.intervals = app.getLocalizedIntervalNamingGuideHTML();
   pages.rhythmInstruments = app.renderRhythmInstrumentsHTML();
   for (let i = 0; i < 12; i++) {
     pages["circle-" + i] = app.renderCircleOfFifthsToolHTML(i, i % 2 ? "minor" : "major", ["chords", "modulation", "signatures"][i % 3]);

@@ -90,9 +90,44 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures-sound", "knowledge-figures-physics", "knowledge-demos"],
     check: () => typeof PRODUCTION_FILTERS !== "undefined"
   },
+  "knowledge-figures-cadences": {
+    deps: ["knowledge-figures"],
+    check: () => typeof CADENCE_FIGURE_VOICES !== "undefined"
+  },
+  "knowledge-figures-lines": {
+    deps: ["knowledge-figures-cadences"],
+    check: () => typeof parseFigureLine === "function"
+  },
+  "knowledge-figures-scales": {
+    deps: ["knowledge-figures"],
+    check: () => typeof SCALE_FIGURE_INTERVALS !== "undefined"
+  },
+  "knowledge-figures-keys": {
+    deps: ["knowledge-figures"],
+    check: () => typeof getFigureKey === "function"
+  },
+  "knowledge-figures-rhythm": {
+    deps: ["knowledge-figures"],
+    check: () => typeof RHYTHM_FIGURE_METERS !== "undefined"
+  },
+  "knowledge-figures-notation": {
+    deps: ["knowledge-figures-rhythm"],
+    check: () => typeof NOTATION_FIGURE_LINES !== "undefined"
+  },
+  "knowledge-figures-marks": {
+    deps: ["knowledge-figures"],
+    check: () => typeof MARK_FIGURE_ROWS !== "undefined"
+  },
+  "knowledge-figures-tablature": {
+    deps: ["knowledge-figures-rhythm"],
+    check: () => typeof TAB_FIGURE_SIGNS !== "undefined"
+  },
   "knowledge-ui": {
-    deps: ["knowledge-demos", "knowledge-figures-chords", "knowledge-figures-physics", "knowledge-figures-intonation",
-      "knowledge-figures-production"],
+    deps: [
+      "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences",
+      "knowledge-figures-lines", "knowledge-figures-keys", "knowledge-figures-rhythm", "knowledge-figures-notation",
+      "knowledge-figures-marks", "knowledge-figures-tablature", "knowledge-figures-physics", "knowledge-figures-intonation", "knowledge-figures-production"
+    ],
     check: () => typeof renderKnowledgeHub === "function"
   },
   "custom-theme-editor": {

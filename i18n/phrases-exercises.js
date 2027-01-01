@@ -65383,5 +65383,26 @@ registerColocatedPhrases({
     cs: "Závorka: {notes}",
     ko: "괄호: {notes}",
     hu: "Kapocs: {notes}"
+  },
+  "Kurz, lang, betont oder verziert": {
+    fr: "Court, long, accentué ou orné",
+    es: "Corto, largo, acentuado o adornado",
+    it: "Breve, lungo, accentato o ornato",
+    nl: "Kort, lang, geaccentueerd of versierd",
+    da: "Kort, lang, betonet eller forsiret",
+    no: "Kort, lang, betont eller utsmykket",
+    pl: "Krótko, długo, z akcentem lub ozdobnie",
+    uk: "Коротко, довго, з акцентом чи з прикрасами",
+    ur: "مختصر، طویل، زور دار یا آراستہ",
+    tr: "Kısa, uzun, vurgulu veya süslü",
+    ar: "قصير، طويل، مشدّد أو مزخرف",
+    sv: "Kort, långt, betonat eller utsmyckat",
+    el: "Σύντομα, μακριά, τονισμένα ή στολισμένα",
+    fi: "Lyhyt, pitkä, korostettu tai koristeltu",
+    pt: "Curto, longo, acentuado ou ornamentado",
+    ja: "短く、長く、強調して、装飾して",
+    cs: "Krátce, dlouze, s důrazem nebo ozdobně",
+    ko: "짧게, 길게, 강하게, 꾸며서",
+    hu: "Rövid, hosszú, hangsúlyos vagy díszített"
   }
 });

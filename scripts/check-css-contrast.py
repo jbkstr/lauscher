@@ -203,6 +203,7 @@ OPACITY_EXEMPT = {
     ".metro-tap-circle.is-beat-muted": "Aufblitzen unter 0,3 s je Schlag",
     # Grafik und Zierde ohne Schrift
     ".kf-curve.is-echo": "Gegenschwingung der Saite, Kurve ohne Schrift",
+    "#heroStaffReflection": "Nur der dekorative Lichtreflex über den Notenlinien (SVG, aria-hidden)",
     ".inst-range-mid-tick": "Teilstrich",
     ".cat-chevron": "Zierpfeil ›",
     ".notation-staff-line": "Notenlinie",
@@ -236,7 +237,6 @@ OPACITY_EXEMPT = {
     ".melody-dict-bar-bg": "Taktfläche (SVG-Rechteck)",
     ".tv-system-brace": "Akkoladenstrich",
     ".cd-col-highlight": "Spaltenmarkierung (SVG)",
-    ".nts-tempo-play": "▶ als Icon",
     ".fb-string-wire": "Saite (Linie)",
     ".piano-key-inactive .piano-note-hint": "inaktiv: Tonname auf einer Taste außerhalb der Tonleiter",
     ".node-progress-mark": "Haken-Icon (SVG)",

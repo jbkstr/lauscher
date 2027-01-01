@@ -367,6 +367,30 @@ const SUITES = {
     title: "Grafiken im Wissen – Klaviatur, Stimmenlinien, Auswahl: Bild, Ton und Text stimmen überein",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-chords.js", "js/knowledge-demos.js", "js/music-utils.js", "knowledge.js", "knowledge/chords.js", "knowledge/copy/chords.js"]
   },
+  "knowledge-figures-cadences": {
+    title: "Grafiken im Wissen „Kadenzen“ – Stimmen, Akkorde und Texte stimmen überein",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-cadences.js", "js/notation.js", "js/music-utils.js", "knowledge.js", "knowledge/cadences.js", "knowledge/copy/cadences.js"]
+  },
+  "knowledge-figures-lines": {
+    title: "Grafiken im Wissen „Melodie“ und „Kontrapunkt“ – Linien, Satzregeln und Obertöne stimmen",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-lines.js", "js/knowledge-figures-cadences.js", "js/music-utils.js", "knowledge.js", "knowledge/intervals.js", "knowledge/copy/melody.js", "knowledge/copy/counterpoint.js"]
+  },
+  "knowledge-figures-scales": {
+    title: "Grafiken zu Intervallen, Solfège und Modi – Bild, Ton und Text stimmen überein",
+    files: ["js/knowledge-figures-scales.js", "js/knowledge-figures.js", "js/knowledge-demos.js", "js/knowledge-ui.js", "js/music-utils.js", "knowledge/intervals.js", "knowledge/solfege.js", "knowledge/solfege-minor.js", "knowledge/modes.js", "knowledge/copy/intervals.js", "knowledge/copy/solfege.js", "knowledge/copy/modes.js"]
+  },
+  "knowledge-figures-keys": {
+    title: "Grafiken zu Tonarten und Quintenzirkel – Namen, Töne, Notenbild, gemeinsame Töne und Wege im Zirkel",
+    files: ["js/knowledge-figures.js", "js/knowledge-figures-keys.js", "js/notation.js", "js/notation-theory.js", "js/music-utils.js", "knowledge.js", "knowledge/keys.js", "knowledge/copy/keys.js", "knowledge/copy/circle.js"]
+  },
+  "knowledge-figures-notation": {
+    title: "Grafiken im Wissen zu Rhythmus, Notenschrift, Vortragszeichen und Tabulatur: Bild, Ton und Text stimmen überein",
+    files: [
+      "js/knowledge-figures-rhythm.js", "js/knowledge-figures-notation.js", "js/knowledge-figures-marks.js", "js/knowledge-figures-tablature.js",
+      "js/knowledge-figures.js", "js/notation-terms.js", "js/notation.js", "js/tablature.js", "knowledge.js", "knowledge/shared/rhythm.js",
+      "knowledge/copy/rhythm.js", "knowledge/copy/notation.js", "knowledge/copy/tablature.js"
+    ]
+  },
   "knowledge-figures-sound": {
     title: "Grafiken im Wissen zu Physik, Intonation und Produktion: Zahlen in Bild, Ton und Text stimmen überein",
     files: ["js/knowledge-figures.js", "js/knowledge-figures-sound.js", "js/knowledge-figures-physics.js", "js/knowledge-figures-intonation.js", "js/knowledge-figures-production.js", "js/audio-studio.js", "js/studio-comp.js", "js/intonation.js", "knowledge.js", "knowledge/overtones.js", "knowledge/copy/physics.js", "knowledge/copy/intonation.js", "knowledge/copy/production.js"]

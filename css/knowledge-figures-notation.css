@@ -1,0 +1,364 @@
+/* ==========================================
+   GRAFIKEN IM WISSEN: RHYTHMUS, NOTENSCHRIFT, VORTRAGSZEICHEN, TABULATUR
+   (js/knowledge-figures-rhythm.js, -notation.js, -marks.js, -tablature.js)
+   Rahmen, Auswahl und Klaviatur stehen in css/knowledge-figures.css, das Tab-Bild in css/tablature.css.
+   ========================================== */
+
+/* ---------- Auswahl ---------- */
+.k-figure-group:is(.is-triple, .is-quad, .is-pairs) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.k-figure-group.is-quad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.k-figure-group.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Wörter verschiedener Länge: jede Schaltfläche so breit wie ihr Wort */
+.k-figure-group.is-words {
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+
+.k-figure-group:is(.is-words, .is-ladder) > .k-figure-group-label { flex: 0 0 100%; }
+
+.is-pairs > .k-figure-option {
+  padding-inline: 0.15rem;
+  font-size: 0.74rem;
+}
+
+.is-words > .k-figure-option {
+  min-width: 44px;
+  padding-inline: 0.65rem;
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+}
+
+/* Lautstärkeleiter: acht Stufen, der Balken wächst mit */
+.k-figure-group.is-ladder {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+  background: none;
+}
+
+.is-ladder > .k-figure-option {
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 78px;
+  padding-inline: 0.1rem;
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font-style: italic;
+}
+
+.is-ladder > .k-figure-option::before {
+  content: "";
+  width: 60%;
+  max-width: 22px;
+  height: var(--kf-level, 6px);
+  border-radius: 3px 3px 0 0;
+  background: currentColor;
+}
+
+.is-ladder > .is-level-2 { --kf-level: 11px; }
+.is-ladder > .is-level-3 { --kf-level: 16px; }
+.is-ladder > .is-level-4 { --kf-level: 21px; }
+.is-ladder > .is-level-5 { --kf-level: 26px; }
+.is-ladder > .is-level-6 { --kf-level: 31px; }
+.is-ladder > .is-level-7 { --kf-level: 36px; }
+.is-ladder > .is-level-8 { --kf-level: 41px; }
+
+:is(.is-words, .is-ladder) > .k-figure-option.active,
+:root[data-appearance="dark"] :is(.is-words, .is-ladder) > .k-figure-option.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+/* ---------- Taktraster ---------- */
+.kf-beat-line,
+.kf-bar-line {
+  fill: none;
+  stroke: var(--raccoon-muted);
+  stroke-width: 0.6;
+}
+
+.kf-bar-line {
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.6;
+}
+
+.kf-svg .kf-row-label {
+  fill: var(--raccoon-mid);
+  font-size: 11.5px;
+  text-anchor: start;
+}
+
+.kf-note-bar {
+  fill: var(--surface-warm);
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.kf-note-bar.is-on,
+.kf-note-bar.is-accent {
+  fill: var(--peach);
+  stroke: var(--peach-strong);
+}
+
+.kf-note-bar.is-plain {
+  fill: var(--sage);
+  stroke: var(--sage-strong);
+}
+
+.kf-svg .kf-note-bar-text {
+  fill: var(--icon-ink);
+  font-size: 11.5px;
+}
+
+.kf-hit {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-mid);
+  stroke-width: 1.5;
+}
+
+.kf-hit.is-strong,
+.kf-hit.is-accent {
+  fill: var(--peach-strong);
+  stroke: var(--peach-strong);
+}
+
+.kf-hit.is-medium {
+  fill: var(--peach);
+  stroke: var(--peach-strong);
+}
+
+.kf-hit.is-plain { fill: var(--surface-warm); }
+
+.kf-svg .kf-hit-text {
+  fill: var(--raccoon-dark);
+  font-size: 11.5px;
+}
+
+.kf-svg .kf-hit-text:is(.is-strong, .is-accent) { fill: var(--on-strong-accent); }
+.kf-svg .kf-hit-text.is-medium { fill: var(--icon-ink); }
+
+g[data-kf-step].is-playing :is(.kf-hit, .kf-note-bar, .kf-tone-bar, .kf-loud-bar) {
+  stroke: var(--raccoon-dark);
+  stroke-width: 3;
+}
+
+.kf-glyph-head { fill: var(--raccoon-dark); }
+
+.kf-glyph-head.is-open {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.7;
+}
+
+.kf-glyph-line,
+.kf-glyph-beam {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.kf-glyph-beam {
+  stroke-width: 3;
+  stroke-linecap: butt;
+}
+
+.kf-svg .kf-glyph-text {
+  fill: var(--raccoon-dark);
+  font-size: 9.5px;
+}
+
+/* Noten auf farbigen Balken */
+.kf-note-bar + .kf-glyph-head,
+.kf-note-bar ~ .kf-glyph-head:not(.is-open) { fill: var(--icon-ink); }
+.kf-note-bar ~ .kf-glyph-line { stroke: var(--icon-ink); }
+
+/* ---------- Notenzeile ---------- */
+.kf-notation-staff { color: var(--raccoon-dark); }
+
+.kf-staff-line {
+  stroke: var(--raccoon-mid);
+  stroke-width: 1.2;
+}
+
+.kf-staff-line.is-marked {
+  stroke: var(--sage-strong);
+  stroke-width: 3.5;
+}
+
+.kf-staff-halo { fill: none; }
+.kf-staff-halo.is-root { fill: var(--sage); }
+.kf-staff-halo.is-third { fill: var(--peach); }
+
+[data-kf-step].is-playing .kf-staff-halo {
+  stroke: var(--raccoon-dark);
+  stroke-width: 2.5;
+}
+
+.kf-svg .kf-staff-label {
+  fill: var(--raccoon-dark);
+  font-size: 13px;
+}
+
+.kf-svg .kf-key-name {
+  fill: var(--raccoon-dark);
+  font-size: 13px;
+}
+
+.kf-white.is-root + .kf-key-name { fill: var(--icon-ink); }
+
+/* ---------- Vortragszeichen ---------- */
+.k-figure-symbol {
+  display: grid;
+  place-items: center;
+  height: 92px;
+  margin-bottom: 0.4rem;
+  color: var(--raccoon-dark);
+}
+
+.k-figure-symbol svg {
+  width: auto;
+  max-width: 100%;
+  height: 92px;
+}
+
+.kf-svg .kf-row-label.is-lane { font-size: 10.5px; }
+
+.kf-tone-bar {
+  fill: var(--sage);
+  stroke: var(--sage-strong);
+  stroke-width: 1;
+}
+
+.kf-loud-bar { fill: var(--peach-strong); }
+
+.k-figure-stage .notation-flow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--raccoon-dark);
+}
+
+[data-flow-part].is-playing rect {
+  fill: var(--peach);
+  fill-opacity: 1;
+  stroke: var(--peach-strong);
+  stroke-opacity: 1;
+  stroke-width: 2.4;
+}
+
+[data-flow-part].is-playing text { fill: var(--icon-ink); }
+
+/* Gespielte Reihenfolge, der klingende Abschnitt ist gefüllt */
+.k-flow-trail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 0.5rem;
+}
+
+.k-flow-trail span {
+  min-width: 2rem;
+  padding: 0.2rem 0.4rem;
+  border: 1.5px solid var(--raccoon-muted);
+  border-radius: var(--radius-sm);
+  color: var(--raccoon-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.k-flow-trail span.is-playing {
+  border-color: var(--peach-strong);
+  background: var(--peach);
+  color: var(--icon-ink);
+}
+
+/* ---------- Griffbrett und Spielzeichen ---------- */
+.k-figure-stage .tab-staff-svg + .kf-svg { margin-top: 0.6rem; }
+
+.kf-neck { fill: var(--surface-warm); }
+
+.kf-neck-nut {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 4;
+}
+
+.kf-neck-string {
+  fill: none;
+  stroke: var(--raccoon-mid);
+}
+
+.kf-neck-string.is-marked {
+  stroke: var(--peach-strong);
+  stroke-width: 4;
+}
+.kf-neck-capo { fill: var(--raccoon-dark); }
+.kf-neck-dot { fill: var(--raccoon-dark); }
+
+.kf-neck-dot.is-open {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-dark);
+  stroke-width: 2;
+}
+
+.kf-neck-ring {
+  fill: none;
+  stroke: none;
+}
+
+[data-kf-step].is-playing .kf-neck-ring {
+  stroke: var(--sage-strong);
+  stroke-width: 3.5;
+}
+
+.kf-neck-muted {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.kf-pitch {
+  fill: none;
+  stroke: var(--sage-strong);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Vergleichstabelle ---------- */
+.k-figure-table.is-names :is(th[scope="row"], thead td) { width: 42%; }
+/* Drei Spaltennamen nebeneinander: „Ταμπλατούρα“ muss bei 360 px in eine Zeile passen */
+.k-figure-table.is-compare :is(th[scope="row"], thead td) { width: 27%; }
+.k-figure-table.is-compare th { padding-inline: 0; font-size: 0.68rem; }
+
+.k-figure-table.is-names th[scope="row"] {
+  color: var(--raccoon-dark);
+  text-align: start;
+}
+
+.k-figure-table.is-names td:not(:empty) {
+  height: 2.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+}
+
+.k-figure-table.is-names td.is-yes {
+  background: var(--sage);
+  color: var(--icon-ink);
+}
+
+/* Kurze Gleichungen wie „c' = C4“ nicht in der Mitte umbrechen */
+#viewKnowledgeDetail code { white-space: nowrap; }

@@ -512,83 +512,6 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
         followKnowledgeDemo(btn, currentId, baseAt, demo.durationMs, demo.beatMs, demo.offset);
       } else if (kind.startsWith("song-interval-")) {
         playSteps(buildSongIntervalSteps(kind.slice("song-interval-".length)));
-      } else if (kind === "stepwise") {
-        // Bogen-Kontur: Stufenweise + gezielter Quartsprung (E->A) + ruhiger Ausgleich abwärts
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 0.38, bass: "C3" },
-          { ms: 340,  notes: ["D4"], dur: 0.38 },
-          { ms: 680,  notes: ["E4"], dur: 0.42 },
-          { ms: 1060, notes: ["A4"], dur: 0.62, bass: "F2" },
-          { ms: 1640, notes: ["G4"], dur: 0.38, bass: "C3" },
-          { ms: 1980, notes: ["F4"], dur: 0.38 },
-          { ms: 2320, notes: ["E4"], dur: 0.38 },
-          { ms: 2660, notes: ["D4"], dur: 0.42, bass: "G2" },
-          { ms: 3060, notes: ["C4"], dur: 1.05, bass: "C3" }
-        ]);
-      } else if (kind === "jumpy") {
-        // Kontrast: Nur unruhige, weite Sprünge ohne stufenweisen Ausgleich
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 0.36, bass: "C3" },
-          { ms: 350,  notes: ["B4"], dur: 0.36 },
-          { ms: 700,  notes: ["D4"], dur: 0.36 },
-          { ms: 1050, notes: ["A4"], dur: 0.36 },
-          { ms: 1400, notes: ["F4"], dur: 0.36 },
-          { ms: 1750, notes: ["C5"], dur: 0.36 },
-          { ms: 2100, notes: ["E4"], dur: 0.36 },
-          { ms: 2450, notes: ["B4"], dur: 0.85 }
-        ]);
-      } else if (kind === "sequence") {
-        // Motiv-Sequenz: 3-Ton-Figur klettert stufenweise aufwärts
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 0.28, bass: "C3" },
-          { ms: 260,  notes: ["D4"], dur: 0.28 },
-          { ms: 520,  notes: ["E4"], dur: 0.56 },
-          { ms: 1120, notes: ["D4"], dur: 0.28, bass: "D3" },
-          { ms: 1380, notes: ["E4"], dur: 0.28 },
-          { ms: 1640, notes: ["F4"], dur: 0.56 },
-          { ms: 2240, notes: ["E4"], dur: 0.28, bass: "E3" },
-          { ms: 2500, notes: ["F4"], dur: 0.28 },
-          { ms: 2760, notes: ["G4"], dur: 0.62, bass: "G2" },
-          { ms: 3420, notes: ["C5"], dur: 1.05, bass: "C3" }
-        ]);
-      } else if (kind === "motif-var") {
-        // Gleiche Töne (C–E–G–E), erst gerade, dann rhythmisch variiert
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 0.42, bass: "C3" },
-          { ms: 420,  notes: ["E4"], dur: 0.42 },
-          { ms: 840,  notes: ["G4"], dur: 0.42 },
-          { ms: 1260, notes: ["E4"], dur: 0.55 },
-          // Variation: punktiert & synkopiert
-          { ms: 2050, notes: ["C4"], dur: 0.62, bass: "C3" },
-          { ms: 2650, notes: ["E4"], dur: 0.24 },
-          { ms: 2880, notes: ["G4"], dur: 0.48, bass: "G2" },
-          { ms: 3350, notes: ["E4"], dur: 0.34 },
-          { ms: 3680, notes: ["C4"], dur: 0.95, bass: "C3" }
-        ]);
-      } else if (kind === "question") {
-        // Offene Frage (Halbschluss auf Dominante G / Ton D)
-        playSteps([
-          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 0.8, bass: "C3", mode: "cadence" },
-          { ms: 0,    notes: ["E5"], dur: 0.38 },
-          { ms: 380,  notes: ["F5"], dur: 0.38 },
-          { ms: 760,  notes: ["G5"], dur: 0.55, bass: "C3" },
-          { ms: 1320, notes: ["F5"], dur: 0.38 },
-          { ms: 1700, notes: ["E5"], dur: 0.38 },
-          { ms: 2080, notes: ["G3", "B3", "D4"], dur: 1.2, bass: "G2", mode: "cadence" },
-          { ms: 2080, notes: ["D5"], dur: 1.15 }
-        ]);
-      } else if (kind === "answer") {
-        // Geschlossene Antwort (Ganzschluss auf Tonika C)
-        playSteps([
-          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 0.8, bass: "C3", mode: "cadence" },
-          { ms: 0,    notes: ["E5"], dur: 0.38 },
-          { ms: 380,  notes: ["F5"], dur: 0.38 },
-          { ms: 760,  notes: ["G5"], dur: 0.52 },
-          { ms: 1280, notes: ["F5"], dur: 0.36, bass: "F2" },
-          { ms: 1640, notes: ["D5"], dur: 0.42, bass: "G2" },
-          { ms: 2080, notes: ["C4", "E4", "G4"], dur: 1.3, bass: "C3", mode: "cadence" },
-          { ms: 2080, notes: ["C5"], dur: 1.25 }
-        ]);
       } else if (kind === "period") {
         // Komplette Frage–Antwort-Periode (Vordersatz auf V, Pause, Nachsatz auf I)
         playSteps([
@@ -621,34 +544,6 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
           { ms: 4080, notes: ["E4"], dur: 0.34, bass: "G2" },
           { ms: 4420, notes: ["D4"], dur: 0.34 },
           { ms: 4760, notes: ["C4"], dur: 1.25, bass: "C3" }
-        ]);
-      } else if (kind === "chord-tones") {
-        // Reine Akkordtöne über C-Dur (stabil, aber schlicht)
-        playSteps([
-          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 1.9, bass: "C3", mode: "cadence" },
-          { ms: 0,    notes: ["C5"], dur: 0.48 },
-          { ms: 480,  notes: ["E5"], dur: 0.48 },
-          { ms: 960,  notes: ["G5"], dur: 0.48 },
-          { ms: 1440, notes: ["E5"], dur: 0.48 },
-          { ms: 1920, notes: ["C4", "E4", "G4"], dur: 1.1, bass: "C3", mode: "cadence" },
-          { ms: 1920, notes: ["C5"], dur: 1.05 }
-        ]);
-      } else if (kind === "passing-appog") {
-        // Mit Durchgangstönen & ausdrucksstarkem Vorhalt (A -> G über C-Dur, F -> E)
-        playSteps([
-          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 1.5, bass: "C3", mode: "cadence" },
-          { ms: 0,    notes: ["C5"], dur: 0.32 },
-          { ms: 320,  notes: ["D5"], dur: 0.32 },
-          { ms: 640,  notes: ["E5"], dur: 0.36 },
-          { ms: 1000, notes: ["F5"], dur: 0.32 },
-          { ms: 1320, notes: ["C4", "E4", "G4"], dur: 1.15, bass: "C3", mode: "cadence" },
-          { ms: 1320, notes: ["A5"], dur: 0.55 },
-          { ms: 1860, notes: ["G5"], dur: 0.58 },
-          { ms: 2480, notes: ["G3", "B3", "D4"], dur: 0.85, bass: "G2", mode: "cadence" },
-          { ms: 2480, notes: ["F5"], dur: 0.42 },
-          { ms: 2900, notes: ["D5"], dur: 0.42 },
-          { ms: 3340, notes: ["C4", "E4", "G4"], dur: 1.2, bass: "C3", mode: "cadence" },
-          { ms: 3340, notes: ["C5"], dur: 1.15 }
         ]);
       } else if (kind === "earworm-hook") {
         // Eingängige Schleife: klares Motiv (E-G-A-G), wiederholt mit markantem Quartsprung (G -> C5) und ruhiger Rückkehr
@@ -721,248 +616,100 @@ function bindKnowledgeTabAndMelodyButtons(rootEl) {
   });
 }
 
-function bindKnowledgeCounterpointButtons(rootEl) {
-  // Kontrapunkt- & Stimmführungs-Hörbeispiele im Wissensmodul Kontrapunkt
-  rootEl.querySelectorAll("[data-play-counterpoint-demo]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const kind = btn.dataset.playCounterpointDemo;
-      const currentId = audioEngine.playbackId;
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+/** Kadenz, Stufe, Auflösung zur Tonika. onStep meldet die Stelle im Auflösungsweg (0 = die Stufe selbst). */
+function playKnowledgeSolfegeStep({ semitones, resolvePath, isMinor = false, onStep = null }) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  const cadenceDegrees = isMinor ? ["i", "VI", "iv", "V"] : ["I", "vi", "IV", "V"];
 
-      const playSteps = (steps) => {
-        steps.forEach((s, idx) => {
-          audioEngine.registerTimer(() => {
-            if (audioEngine.playbackId !== currentId) return;
-            audioEngine.playStep(s.notes, s.dur, s.bass || null, s.mode || "interval", {
-              phrase: sequencePhrasing("example", idx, steps.length),
-              atTime: baseAt + s.ms / 1000,
-              legato: s.mode === "cadence" ? "chord" : "melody"
-            });
-          }, Math.max(0, s.ms - 85));
-        });
-      };
+  const beatSec = 60 / (state.settings.bpm || 90);
+  const chordSec = beatSec * 1.45;
+  const chordStepMs = Math.round(chordSec * 1000);
+  const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
 
-      if (kind === "homophony") {
-        // Homophonie: Eine Melodie oben über ruhigen Akkordblöcken
-        playSteps([
-          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 0.92, bass: "C3", mode: "cadence" },
-          { ms: 0,    notes: ["E5"], dur: 0.45 },
-          { ms: 480,  notes: ["F5"], dur: 0.45 },
-          { ms: 960,  notes: ["G3", "B3", "D4"], dur: 0.92, bass: "G2", mode: "cadence" },
-          { ms: 960,  notes: ["G5"], dur: 0.45 },
-          { ms: 1440, notes: ["D5"], dur: 0.45 },
-          { ms: 1920, notes: ["C4", "E4", "G4"], dur: 0.92, bass: "C3", mode: "cadence" },
-          { ms: 1920, notes: ["E5"], dur: 0.45 },
-          { ms: 2400, notes: ["D5"], dur: 0.45 },
-          { ms: 2880, notes: ["C4", "E4", "G4"], dur: 1.25, bass: "C3", mode: "cadence" },
-          { ms: 2880, notes: ["C5"], dur: 1.2 }
-        ]);
-      } else if (kind === "polyphony") {
-        // Kontrapunkt: Zwei rhythmisch & melodisch eigenständige Stimmen im Dialog (mit Clausula vera)
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 0.74 },
-          { ms: 0,    notes: ["E5"], dur: 0.36 },
-          { ms: 380,  notes: ["G5"], dur: 0.36 },
-          { ms: 760,  notes: ["D4"], dur: 0.36 },
-          { ms: 760,  notes: ["F5"], dur: 0.74 },
-          { ms: 1140, notes: ["A3"], dur: 0.36 },
-          { ms: 1520, notes: ["B3"], dur: 0.74 },
-          { ms: 1520, notes: ["D5"], dur: 0.36 },
-          { ms: 1900, notes: ["G5"], dur: 0.36 },
-          { ms: 2280, notes: ["C4"], dur: 0.36 },
-          { ms: 2280, notes: ["E5"], dur: 0.36 },
-          { ms: 2660, notes: ["D4"], dur: 0.36 },
-          { ms: 2660, notes: ["B4"], dur: 0.36 },
-          { ms: 3040, notes: ["C4", "C5"], dur: 1.2 }
-        ]);
-      } else if (kind === "motion-contrary") {
-        // Gegenbewegung: Stimmen fächern auseinander und schließen sich wieder
-        playSteps([
-          { ms: 0,    notes: ["E4", "C5"], dur: 0.6 },
-          { ms: 620,  notes: ["D4", "D5"], dur: 0.6 },
-          { ms: 1240, notes: ["C4", "E5"], dur: 0.6 },
-          { ms: 1860, notes: ["D4", "D5"], dur: 0.6 },
-          { ms: 2480, notes: ["E4", "C5"], dur: 1.05 }
-        ]);
-      } else if (kind === "motion-oblique") {
-        // Seitenbewegung: Untere Stimme ruht auf C4, obere bewegt sich frei darüber
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 3.15 },
-          { ms: 0,    notes: ["E4"], dur: 0.56 },
-          { ms: 580,  notes: ["G4"], dur: 0.56 },
-          { ms: 1160, notes: ["A4"], dur: 0.56 },
-          { ms: 1740, notes: ["G4"], dur: 0.56 },
-          { ms: 2320, notes: ["E4"], dur: 0.95 }
-        ]);
-      } else if (kind === "motion-parallel") {
-        // Parallelbewegung: Warme Terzen laufen im gleichen Abstand
-        playSteps([
-          { ms: 0,    notes: ["C4", "E4"], dur: 0.5 },
-          { ms: 520,  notes: ["D4", "F4"], dur: 0.5 },
-          { ms: 1040, notes: ["E4", "G4"], dur: 0.5 },
-          { ms: 1560, notes: ["F4", "A4"], dur: 0.5 },
-          { ms: 2080, notes: ["E4", "G4"], dur: 0.5 },
-          { ms: 2600, notes: ["D4", "F4"], dur: 0.5 },
-          { ms: 3120, notes: ["C4", "E4"], dur: 1.0 }
-        ]);
-      } else if (kind === "motion-similar") {
-        // Gerade Bewegung: Beide Stimmen in gleicher Richtung, aber wechselndes Intervall (Terz <-> Sexte)
-        playSteps([
-          { ms: 0,    notes: ["C4", "E4"], dur: 0.64 },
-          { ms: 660,  notes: ["D4", "B4"], dur: 0.64 },
-          { ms: 1320, notes: ["C4", "E4"], dur: 0.64 },
-          { ms: 1980, notes: ["E4", "C5"], dur: 0.64 },
-          { ms: 2640, notes: ["C4", "E4"], dur: 1.05 }
-        ]);
-      } else if (kind === "parallel-fifths") {
-        // Parallele Quinten: Stimmen verschmelzen akustisch zu einem Block
-        playSteps([
-          { ms: 0,    notes: ["C4", "G4"], dur: 0.5 },
-          { ms: 520,  notes: ["D4", "A4"], dur: 0.5 },
-          { ms: 1040, notes: ["E4", "B4"], dur: 0.5 },
-          { ms: 1560, notes: ["F4", "C5"], dur: 0.5 },
-          { ms: 2080, notes: ["E4", "B4"], dur: 0.5 },
-          { ms: 2600, notes: ["D4", "A4"], dur: 0.5 },
-          { ms: 3120, notes: ["C4", "G4"], dur: 1.0 }
-        ]);
-      } else if (kind === "contrary-thirds") {
-        // Kontrast über derselben Unterstimme: durchgehende Gegenbewegung in Dezimen, Sexten & Terzen hält beide Linien klar
-        playSteps([
-          { ms: 0,    notes: ["C4", "E5"], dur: 0.5 },
-          { ms: 520,  notes: ["D4", "D5"], dur: 0.5 },
-          { ms: 1040, notes: ["E4", "C5"], dur: 0.5 },
-          { ms: 1560, notes: ["F4", "A4"], dur: 0.5 },
-          { ms: 2080, notes: ["E4", "C5"], dur: 0.5 },
-          { ms: 2600, notes: ["D4", "D5"], dur: 0.5 },
-          { ms: 3120, notes: ["C4", "E5"], dur: 1.05 }
-        ]);
-      } else if (kind === "species-1") {
-        // 1. Gattung (1:1) über Cantus firmus C-D-E-F-D-C
-        playSteps([
-          { ms: 0,    notes: ["C4", "G4"], dur: 0.78 },
-          { ms: 820,  notes: ["D4", "F4"], dur: 0.78 },
-          { ms: 1640, notes: ["E4", "G4"], dur: 0.78 },
-          { ms: 2460, notes: ["F4", "A4"], dur: 0.78 },
-          { ms: 3280, notes: ["D4", "B4"], dur: 0.78 },
-          { ms: 4100, notes: ["C4", "C5"], dur: 1.15 }
-        ]);
-      } else if (kind === "species-2") {
-        // 2. Gattung (2:1 mit Durchgangstönen) über demselben Cantus firmus C-D-E-F-D-C
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 0.8 },
-          { ms: 0,    notes: ["C5"], dur: 0.39 },
-          { ms: 410,  notes: ["B4"], dur: 0.39 },
-          { ms: 820,  notes: ["D4"], dur: 0.8 },
-          { ms: 820,  notes: ["A4"], dur: 0.39 },
-          { ms: 1230, notes: ["B4"], dur: 0.39 },
-          { ms: 1640, notes: ["E4"], dur: 0.8 },
-          { ms: 1640, notes: ["C5"], dur: 0.39 },
-          { ms: 2050, notes: ["B4"], dur: 0.39 },
-          { ms: 2460, notes: ["F4"], dur: 0.8 },
-          { ms: 2460, notes: ["A4"], dur: 0.39 },
-          { ms: 2870, notes: ["C5"], dur: 0.39 },
-          { ms: 3280, notes: ["D4"], dur: 0.8 },
-          // Vorletzter Takt als ganze Note (bei Fux erlaubt) – vermeidet den Tritonussprung F4 → B4
-          { ms: 3280, notes: ["B4"], dur: 0.8 },
-          { ms: 4100, notes: ["C4", "C5"], dur: 1.15 }
-        ]);
-      } else if (kind === "species-4") {
-        // 4. Gattung: Klassische 7-6-Vorhaltskette (Synkopen) über absteigendem Bass G3-F3-E3-D3-C3
-        playSteps([
-          { ms: 0,    notes: ["G3"], dur: 0.88 },
-          { ms: 0,    notes: ["G4"], dur: 0.42 },
-          { ms: 450,  notes: ["E4"], dur: 0.88 }, // vorbereitet (M6), hängt in Takt 2 als M7-Vorhalt!
-          { ms: 900,  notes: ["F3"], dur: 0.88 },
-          { ms: 1350, notes: ["D4"], dur: 0.88 }, // löst auf (M6), hängt in Takt 3 als m7-Vorhalt!
-          { ms: 1800, notes: ["E3"], dur: 0.88 },
-          { ms: 2250, notes: ["C4"], dur: 0.88 }, // löst auf (m6), hängt in Takt 4 als m7-Vorhalt!
-          { ms: 2700, notes: ["D3"], dur: 0.88 },
-          { ms: 3150, notes: ["B3"], dur: 0.44 }, // löst in Leitton (M6) auf
-          { ms: 3600, notes: ["C3", "C4"], dur: 1.25 }
-        ]);
-      } else if (kind === "canon") {
-        // Zweistimmiger Kanon in der Oktave (Stimme 2 folgt nach 4 Schlägen exakt)
-        playSteps([
-          { ms: 0,    notes: ["C5"], dur: 0.34 },
-          { ms: 360,  notes: ["D5"], dur: 0.34 },
-          { ms: 720,  notes: ["E5"], dur: 0.34 },
-          { ms: 1080, notes: ["C5"], dur: 0.34 },
-          // Einsatz Stimme 2 auf C4
-          { ms: 1440, notes: ["C4", "E5"], dur: 0.34 },
-          { ms: 1800, notes: ["D4", "F5"], dur: 0.34 },
-          { ms: 2160, notes: ["E4"], dur: 0.34 },
-          { ms: 2160, notes: ["G5"], dur: 0.7 },
-          { ms: 2520, notes: ["C4"], dur: 0.34 },
-          { ms: 2880, notes: ["E4", "C5"], dur: 0.34 },
-          { ms: 3240, notes: ["F4", "D5"], dur: 0.34 },
-          { ms: 3600, notes: ["G4"], dur: 0.7 },
-          { ms: 3600, notes: ["D5"], dur: 0.34 },
-          { ms: 3960, notes: ["B4"], dur: 0.34 },
-          { ms: 4320, notes: ["C4", "C5"], dur: 1.15 }
-        ]);
-      } else if (kind === "inversion") {
-        // Thema allein (C4-E4-D4-F4-E4-C4), dann zusammen mit seiner exakten Spiegelung (G5-E5-F5-D5-E5-G5)
-        playSteps([
-          { ms: 0,    notes: ["C4"], dur: 0.28 },
-          { ms: 300,  notes: ["E4"], dur: 0.28 },
-          { ms: 600,  notes: ["D4"], dur: 0.28 },
-          { ms: 900,  notes: ["F4"], dur: 0.28 },
-          { ms: 1200, notes: ["E4"], dur: 0.28 },
-          { ms: 1500, notes: ["C4"], dur: 0.45 },
-          // Jetzt Original + exaktes Spiegelbild gleichzeitig im Kontrapunkt:
-          { ms: 2250, notes: ["C4", "G5"], dur: 0.38 },
-          { ms: 2650, notes: ["E4", "E5"], dur: 0.38 },
-          { ms: 3050, notes: ["D4", "F5"], dur: 0.38 },
-          { ms: 3450, notes: ["F4", "D5"], dur: 0.38 },
-          { ms: 3850, notes: ["E4", "E5"], dur: 0.38 },
-          { ms: 4250, notes: ["C4", "G5"], dur: 1.05 }
-        ]);
-      }
-    });
+  // 1. Kadenz I - vi - IV - V
+  cadenceDegrees.forEach((degKey, idx) => {
+    const delayMs = idx * chordStepMs;
+    const isLastChord = idx === cadenceDegrees.length - 1;
+    audioEngine.registerTimer(() => {
+      const n = buildChordNotes(60, HARMONIC_DATA.degrees[degKey]);
+      audioEngine.playStep(n.chordNotes, chordSec * (isLastChord ? 0.98 : 1.06), n.bassNote, "cadence", {
+        atTime: baseAt + delayMs / 1000,
+        phrase: sequencePhrasing("cadence", idx, cadenceDegrees.length),
+        legato: "chord"
+      });
+    }, Math.max(0, delayMs - 85));
   });
+
+  // 2. Nach deutlicher Pause: der jeweilige Solfège-Ton
+  const toneStartMs = cadenceDegrees.length * chordStepMs + pauseAfterCadenceMs;
+  audioEngine.registerTimer(() => {
+    audioEngine.playStep([midiToNote(60 + semitones)], 1.08, null, "interval", {
+      atTime: baseAt + toneStartMs / 1000,
+      legato: false
+    });
+  }, Math.max(0, toneStartMs - 85));
+
+  // 3. Nach kurzer Pause: Ruhige stufenweise Auflösung zur Tonika (Do-Fa abwärts, Sol-Ti aufwärts)
+  const resolveStartMs = toneStartMs + 1450;
+  const resolveStepSec = beatSec * 0.92;
+  const resolveStepMs = Math.round(resolveStepSec * 1000);
+  resolvePath.forEach((stepSemi, idx) => {
+    const delayMs = resolveStartMs + idx * resolveStepMs;
+    const isLast = idx === resolvePath.length - 1;
+    audioEngine.registerTimer(() => {
+      audioEngine.playStep([midiToNote(60 + stepSemi)], isLast ? 1.2 : resolveStepSec * 1.06, null, "interval", {
+        atTime: baseAt + delayMs / 1000,
+        legato: "melody"
+      });
+    }, Math.max(0, delayMs - 85));
+  });
+  followKnowledgeSteps(onStep && (i => onStep(Math.max(i < 0 ? -1 : 0, i - 1))), currentId, baseAt,
+    [toneStartMs, ...resolvePath.map((_, idx) => resolveStartMs + idx * resolveStepMs)],
+    resolveStartMs + resolvePath.length * resolveStepMs + 500);
+}
+
+function startKnowledgePlayback() {
+  prepareAudioNonBlocking();
+  if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+  audioEngine.stopPlayback();
+  return {
+    currentId: audioEngine.playbackId,
+    baseAt: audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045)
+  };
+}
+
+function playKnowledgePair(first, second) {
+  const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  audioEngine.playStep([first], 0.64, null, "interval", intervalNoteOptions(first, second, 0, baseAt));
+  audioEngine.registerTimer(() => {
+    audioEngine.playStep([second], 1.0, null, "interval", intervalNoteOptions(first, second, 1, baseAt + .6));
+  }, 515);
+}
+
+/** Intervall über lowMidi: "asc", "desc" oder "harm" (gleichzeitig). onStep meldet 0 = unterer, 1 = oberer Ton. */
+function playKnowledgeInterval(semitones, mode = "asc", { lowMidi = 60, onStep = null } = {}) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  const low = midiToNote(lowMidi);
+  const high = midiToNote(lowMidi + semitones);
+  if (mode === "harm") {
+    audioEngine.playStep([low, high], 1.3, null, "interval-harmonic");
+    return;
+  }
+  const isDown = mode === "desc";
+  playKnowledgePair(isDown ? high : low, isDown ? low : high);
+  followKnowledgeSteps(onStep && (i => onStep(i < 0 || !isDown ? i : 1 - i)), currentId, baseAt, [0, 600], 1500);
 }
 
 function bindKnowledgeIntervalAndNoteButtons(rootEl) {
-  function playPair(first, second) {
-    const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-    audioEngine.playStep([first], 0.64, null, "interval", intervalNoteOptions(first, second, 0, baseAt));
-    audioEngine.registerTimer(() => {
-      audioEngine.playStep([second], 1.0, null, "interval", intervalNoteOptions(first, second, 1, baseAt + .6));
-    }, 515);
-  }
-
-  rootEl.querySelectorAll("[data-play-int-asc]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const semi = parseInt(btn.dataset.playIntAsc, 10);
-      playPair("C4", midiToNote(60 + semi));
+  [["[data-play-int-asc]", "playIntAsc", "asc"], ["[data-play-int-desc]", "playIntDesc", "desc"], ["[data-play-int-harm]", "playIntHarm", "harm"]]
+    .forEach(([selector, key, mode]) => {
+      rootEl.querySelectorAll(selector).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const semi = parseInt(btn.dataset[key], 10);
+          playKnowledgeInterval(semi, mode, { lowMidi: mode === "desc" ? 72 - semi : 60 });
+        });
+      });
     });
-  });
-
-  rootEl.querySelectorAll("[data-play-int-desc]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const semi = parseInt(btn.dataset.playIntDesc, 10);
-      playPair("C5", midiToNote(72 - semi));
-    });
-  });
-
-  rootEl.querySelectorAll("[data-play-int-harm]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const semi = parseInt(btn.dataset.playIntHarm, 10);
-      audioEngine.playStep(["C4", midiToNote(60 + semi)], 1.3, null, "interval-harmonic");
-    });
-  });
 
   rootEl.querySelectorAll("[data-play-interval-mel]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -971,7 +718,7 @@ function bindKnowledgeIntervalAndNoteButtons(rootEl) {
       audioEngine.stopPlayback();
       const def = HARMONIC_DATA.intervals[btn.dataset.playIntervalMel];
       if (!def) return;
-      playPair("C4", midiToNote(60 + def.semitones));
+      playKnowledgePair("C4", midiToNote(60 + def.semitones));
     });
   });
 
@@ -1080,59 +827,11 @@ function bindKnowledgeIntervalAndNoteButtons(rootEl) {
   // Funktionales Solfège-Hörbeispiel im Wissens-Modul (gekoppelt an die aktuelle Tempovorgabe state.settings.bpm):
   // 1. Ruhige Kadenz (I - vi - IV - V) -> 2. Deutliche Pause -> 3. Gesuchter Ton -> 4. Pause -> 5. Ruhige Auflösung zur Tonika
   rootEl.querySelectorAll("[data-play-solfege-functional]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-
-      const semi = parseInt(btn.dataset.playSolfegeFunctional, 10);
-      const resolvePath = btn.dataset.resolvePath.split(",").map(Number);
-      const cadenceDegrees = btn.dataset.solfegeTonality === "minor" ? ["i", "VI", "iv", "V"] : ["I", "vi", "IV", "V"];
-
-      const beatSec = 60 / (state.settings.bpm || 90);
-      const chordSec = beatSec * 1.45;
-      const chordStepMs = Math.round(chordSec * 1000);
-      const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-
-      // 1. Kadenz I - vi - IV - V
-      cadenceDegrees.forEach((degKey, idx) => {
-        const delayMs = idx * chordStepMs;
-        const isLastChord = idx === cadenceDegrees.length - 1;
-        audioEngine.registerTimer(() => {
-          const n = buildChordNotes(60, HARMONIC_DATA.degrees[degKey]);
-          audioEngine.playStep(n.chordNotes, chordSec * (isLastChord ? 0.98 : 1.06), n.bassNote, "cadence", {
-            atTime: baseAt + delayMs / 1000,
-            phrase: sequencePhrasing("cadence", idx, cadenceDegrees.length),
-            legato: "chord"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
-
-      // 2. Nach deutlicher Pause: der jeweilige Solfège-Ton
-      const toneStartMs = cadenceDegrees.length * chordStepMs + pauseAfterCadenceMs;
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep([midiToNote(60 + semi)], 1.08, null, "interval", {
-          atTime: baseAt + toneStartMs / 1000,
-          legato: false
-        });
-      }, Math.max(0, toneStartMs - 85));
-
-      // 3. Nach kurzer Pause: Ruhige stufenweise Auflösung zur Tonika (Do-Fa abwärts, Sol-Ti aufwärts)
-      const resolveStartMs = toneStartMs + 1450;
-      const resolveStepSec = beatSec * 0.92;
-      const resolveStepMs = Math.round(resolveStepSec * 1000);
-      resolvePath.forEach((stepSemi, idx) => {
-        const delayMs = resolveStartMs + idx * resolveStepMs;
-        const isLast = idx === resolvePath.length - 1;
-        audioEngine.registerTimer(() => {
-          audioEngine.playStep([midiToNote(60 + stepSemi)], isLast ? 1.2 : resolveStepSec * 1.06, null, "interval", {
-            atTime: baseAt + delayMs / 1000,
-            legato: "melody"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
-    });
+    btn.addEventListener("click", () => playKnowledgeSolfegeStep({
+      resolvePath: btn.dataset.resolvePath.split(",").map(Number),
+      semitones: parseInt(btn.dataset.playSolfegeFunctional, 10),
+      isMinor: btn.dataset.solfegeTonality === "minor"
+    }));
   });
 }
 
@@ -1613,6 +1312,46 @@ function playKnowledgeChordSequence(sequence, customStepMs = 0, onStep = null) {
   followKnowledgeSteps(onStep, currentId, baseAt, rawSteps.map((_, idx) => idx * stepMs), rawSteps.length * stepMs + 300);
 }
 
+function parseKnowledgeNoteList(text) {
+  return String(text || "").split(",").map(s => s.trim()).filter(Boolean);
+}
+
+/** Tonleiter aufwärts über liegendem Basston. bassNote = null spielt ohne Bass. */
+function playKnowledgeScale(notes, { bassNote = "C3", onStep = null } = {}) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  if (bassNote) audioEngine.playStep([], 3.0, bassNote, "cadence", { atTime: baseAt, legato: false });
+  notes.forEach((n, idx) => {
+    const delayMs = idx * 320;
+    const isLast = idx === notes.length - 1;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep([n], isLast ? 1.0 : 0.35, null, "interval", {
+        atTime: baseAt + delayMs / 1000,
+        phrase: sequencePhrasing("scale", idx, notes.length),
+        legato: "melody"
+      });
+    }, Math.max(0, delayMs - 85));
+  });
+  followKnowledgeSteps(onStep, currentId, baseAt, notes.map((_, idx) => idx * 320), notes.length * 320 + 700);
+}
+
+function playKnowledgeModeVamp(modeObj) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  const chords = modeObj?.vampChords || [];
+  chords.forEach((ch, idx) => {
+    const delayMs = idx * 920;
+    const isLast = idx === chords.length - 1;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep(ch.slice(1), isLast ? 1.05 : 0.98, ch[0], "cadence", {
+        atTime: baseAt + delayMs / 1000,
+        phrase: sequencePhrasing("cadence", idx, chords.length),
+        legato: "chord"
+      });
+    }, Math.max(0, delayMs - 85));
+  });
+}
+
 function bindKnowledgeHarmonyAndModeButtons(rootEl) {
   // Charakter-Wendung eines Modus über liegendem Grundton (wie „Charakterton & Klangfarbe“)
   rootEl.querySelectorAll("[data-play-mode-turn]").forEach(btn => {
@@ -1667,60 +1406,16 @@ function bindKnowledgeHarmonyAndModeButtons(rootEl) {
     });
   });
 
+  const findMode = id => typeof MODES_ENCYCLOPEDIA !== "undefined" ? MODES_ENCYCLOPEDIA.find(m => m.id === id) : null;
   rootEl.querySelectorAll("[data-play-mode-scale]").forEach(btn => {
     btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const modeObj = typeof MODES_ENCYCLOPEDIA !== "undefined"
-        ? MODES_ENCYCLOPEDIA.find(m => m.id === btn.dataset.playModeScale)
-        : null;
-      if (!modeObj) return;
-      const notes = modeObj.notes.split(",").map(s => s.trim()).filter(Boolean);
-      const currentId = audioEngine.playbackId;
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      audioEngine.playStep([], 3.0, "C3", "cadence", { atTime: baseAt, legato: false });
-      notes.forEach((n, idx) => {
-        const delayMs = idx * 320;
-        const isLast = idx === notes.length - 1;
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== currentId) return;
-          audioEngine.playStep([n], isLast ? 1.0 : 0.35, null, "interval", {
-            atTime: baseAt + delayMs / 1000,
-            phrase: sequencePhrasing("scale", idx, notes.length),
-            legato: "melody"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
+      const notes = parseKnowledgeNoteList(findMode(btn.dataset.playModeScale)?.notes);
+      if (notes.length) playKnowledgeScale(notes);
     });
   });
 
   rootEl.querySelectorAll("[data-play-mode-vamp]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const modeObj = typeof MODES_ENCYCLOPEDIA !== "undefined"
-        ? MODES_ENCYCLOPEDIA.find(m => m.id === btn.dataset.playModeVamp)
-        : null;
-      if (!modeObj?.vampChords?.length) return;
-      const currentId = audioEngine.playbackId;
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      modeObj.vampChords.forEach((ch, idx) => {
-        const delayMs = idx * 920;
-        const isLast = idx === modeObj.vampChords.length - 1;
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== currentId) return;
-          const bassNote = ch[0];
-          const upper = ch.slice(1);
-          audioEngine.playStep(upper, isLast ? 1.05 : 0.98, bassNote, "cadence", {
-            atTime: baseAt + delayMs / 1000,
-            phrase: sequencePhrasing("cadence", idx, modeObj.vampChords.length),
-            legato: "chord"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
-    });
+    btn.addEventListener("click", () => playKnowledgeModeVamp(findMode(btn.dataset.playModeVamp)));
   });
 
   rootEl.querySelectorAll("[data-play-key-cadence]").forEach(btn => {
@@ -1878,7 +1573,6 @@ function bindKnowledgeAudioButtons(rootEl) {
   bindKnowledgeNavAndToolButtons(rootEl);
   bindKnowledgeProductionAudioButtons(rootEl);
   bindKnowledgeTabAndMelodyButtons(rootEl);
-  bindKnowledgeCounterpointButtons(rootEl);
   bindKnowledgeIntervalAndNoteButtons(rootEl);
   bindKnowledgeCustomDemoButtons(rootEl);
   bindKnowledgeHarmonyAndModeButtons(rootEl);

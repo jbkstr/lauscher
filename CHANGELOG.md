@@ -4,8 +4,20 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- With practice statistics and progress hints enabled, a warm ripple reveals new notes on the home screen after 1, 5 and 15 minutes of active practice each day. With reduced motion, the notes appear immediately.
+- Already using Lauscher on another device? You can now connect a new one right during setup, just after choosing your language. Enter the code from your other device and your progress is there, without answering the setup questions.
+
+**Changed**
+- The staff on the home screen flows gently behind Lauschebär. A faint reflection occasionally passes over the lines and notes. Tap for a new thought to send a stronger ripple along the lines. Concert Hall adds broader, slower waves and a champagne sheen. Analog Studio adds a subtle pulse, a soft echo on tap and an amber reflection. Reduced motion keeps the staff still.
+- In Midnight Jazz, the lines swing gently under a honey-coloured reflection. In Sound Cosmos, an aurora glides across the drifting lines and new notes glow first in ice blue, then in gold.
+
 **Improved**
+- The theory pages “Intervals”, “Solfège & Scale Degrees” and “Modes & Scales” explain more with pictures and less with text. See both notes of an interval vibrate and where their peaks meet, pair every interval with its inversion, follow each scale degree home on a staircase, move Do to another key, watch one note after another sink from Lydian to Locrian and hear modal chord loops with a moving or a held bass.
 - The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
+- The “Cadences”, “Melody” and “Counterpoint” theory pages now show their ideas as pictures you can tap and hear. See where a cadence builds and releases tension, follow the voices of 19 chord progressions, watch a motif change shape, and compare the four kinds of motion, the five species, canon and fugue voice by voice.
+- The “Keys & Signatures” and “Circle of Fifths” theory pages now explain through ten interactive pictures. See why a scale needs sharps or flats, how far an accidental reaches, how a signature reveals its key, how the three minor scales differ and how many notes two keys share. Walk around the circle step by step, slide the block of six chords from key to key and follow progressions as paths.
+- The theory pages on rhythm, notation, expression marks and tablature explain more with pictures and less with text. Compare meters, note values and grooves on a beat grid, switch between four clefs, find every octave on the keyboard, see what each of 75 expression marks does to pitch, length and volume, follow repeats and jumps as they play, and read tabs next to a fretboard with playing techniques, drop D tuning and capo.
 - The theory pages “Physics & Sound”, “Intonation” and “Production & Mixing” also show more and say less. See how air moves for low, high, soft and loud tones, step through the partials of a vibrating string, watch beats slow down as a note gets in tune, find out why a pure third locks in, and compare filter curves, panorama, reverb, ratio and attack before you hear them. New in “Production & Mixing”: mono and stereo side by side, the stereo triangle with its sweet spot, and surround from 5.1 to 7.1.4, which you can hear in every direction on headphones.
 
 ## 0.73.0-beta (Build 92) – 2027-01-01
