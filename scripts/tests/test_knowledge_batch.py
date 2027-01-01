@@ -20,6 +20,7 @@ def _minimal_knowledge_fixture() -> str:
         "SOLFEGE_STEPS", "SOLFEGE_STEPS_MINOR", "PHYSICS_WAVE_EXPLANATIONS",
         "PHYSICS_OVERTONES", "RHYTHM_INSTRUMENTS_DATA", "INSTRUMENT_MODULES_DATA",
         "MODES_ENCYCLOPEDIA", "KEYS_CIRCLE_DATA",
+        "INTERVALS_REFERENCE_COPY", "SOLFEGE_REFERENCE_COPY", "MODES_REFERENCE_COPY",
     ]
     lines = ['"use strict";']
     for name in data_keys:

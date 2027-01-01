@@ -731,13 +731,6 @@ function renderInstrumentModuleHTML(refKey) {
 }
 
 /**
- * Nachschlagewerk: Die 7 Kirchentonarten (Modi) sortiert nach Helligkeit + Moll-Varianten
- */
-function renderModesReferenceHTML(familyFilter = "all") {
-  return resolveLocalizedKnowledgeRender("modes", familyFilter);
-}
-
-/**
  * Gründlicher Atlas aller 12 Tonzentren für das Modul „Tonarten & Quintenzirkel“
  */
 function renderKeysReferenceHTML(circleFilter = "all") {
@@ -753,10 +746,6 @@ function getLocalizedIntervalEncyclopedia() {
   if (!Array.isArray(list)) return [];
   if (typeof formatIntervalSymbol !== "function") return list;
   return list.map(item => ({ ...item, symbol: formatIntervalSymbol(item.symbol || item.key) }));
-}
-
-function getLocalizedIntervalNamingGuideHTML() {
-  return resolveLocalizedKnowledgeRender("intervalNamingGuide");
 }
 
 function getLocalizedCadenceEncyclopedia() {

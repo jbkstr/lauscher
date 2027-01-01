@@ -140,8 +140,18 @@
     .kf-svg text {
       fill: var(--hc-ink) !important;
     }
-    :is(.kf-line, .kf-ghost, .kf-voice) {
+    :is(.kf-line, .kf-ghost, .kf-voice, .kf-wave, .kf-route) {
       stroke: var(--hc-ink) !important;
+    }
+    .kf-stair {
+      fill: var(--hc-paper) !important;
+      stroke: var(--hc-ink) !important;
+    }
+    .kf-meet {
+      fill: var(--hc-ink) !important;
+    }
+    .k-figure-table.is-scheme .is-active td {
+      border: 2px solid var(--hc-ink) !important;
     }
     .kf-line-gap {
       fill: var(--hc-paper) !important;

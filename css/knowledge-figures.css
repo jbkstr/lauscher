@@ -114,6 +114,15 @@
 .is-degrees > .k-figure-option.is-minor { background: var(--sage); }
 .is-degrees > .k-figure-option.is-dim { background: var(--lilac); }
 
+/* Silben: ohne Farbe, die Treppe darunter trägt sie */
+.is-degrees > .k-figure-option.is-plain {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+}
+
+/* Ganze Wörter statt Symbole */
+.k-figure-group.is-tiles:has(> .is-wide) { grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); }
+
 .is-tiles > .k-figure-option.active,
 :root[data-appearance="dark"] .is-tiles > .k-figure-option.active,
 .is-degrees > .k-figure-option.active,
@@ -142,6 +151,14 @@
 
 .k-figure-caption p {
   margin: 0.4rem 0 0;
+}
+
+.k-figure-more summary {
+  min-height: 44px;
+  padding: 0.75rem 0;
+  color: var(--raccoon-dark);
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .k-figure-heading {
@@ -270,6 +287,36 @@
   stroke-width: 7;
 }
 
+/* ---------- SVG: Schwingungen und Tonleiter-Treppe (js/knowledge-figures-scales.js) ---------- */
+.kf-waves { margin-top: 0.5rem; }
+
+.kf-wave {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.kf-wave.is-root { stroke: var(--sage-strong); }
+.kf-wave.is-third { stroke: var(--peach-strong); }
+.kf-wave.is-fifth { stroke: var(--lilac-strong); }
+.kf-meet { fill: var(--raccoon-dark); }
+.kf-stair { fill: var(--surface-warm); }
+.kf-stair.is-path { fill: var(--surface-hover); }
+
+.kf-route {
+  fill: none;
+  stroke: var(--raccoon-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kf-mark.is-chosen {
+  stroke: var(--raccoon-dark);
+  stroke-width: 3;
+}
+
 /* Klingender Ton beim Ton-für-Ton-Spielen */
 [data-kf-tone].is-playing .kf-mark {
   stroke: var(--raccoon-dark);
@@ -326,6 +373,26 @@
 .k-figure-table.is-recipe tbody td {
   border-radius: var(--radius-sm);
   background: var(--bg-base);
+}
+
+/* Helligkeits-Raster der Modi: Namen links, gesenkte und erhöhte Stufen als Punkt */
+.k-figure-table.is-brightness th[scope="row"] { width: 7.2rem; }
+.k-figure-table.is-brightness td { color: var(--raccoon-mid); }
+.k-figure-dot.is-lowered { background: var(--lilac-strong); }
+.k-figure-dot.is-raised { background: var(--peach-strong); }
+
+.k-figure-table.is-scheme tbody td {
+  height: 2.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+}
+
+.k-figure-table.is-scheme thead td { width: 6.6rem; }
+
+.k-figure-table.is-scheme .is-active td {
+  background: var(--sage);
+  color: var(--icon-ink);
+  font-weight: 800;
 }
 
 .k-figure-dot {

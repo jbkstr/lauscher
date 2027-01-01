@@ -1114,44 +1114,100 @@ function bindKnowledgeCounterpointButtons(rootEl) {
   });
 }
 
-function bindKnowledgeIntervalAndNoteButtons(rootEl) {
-  function playPair(first, second) {
-    const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-    audioEngine.playStep([first], 0.64, null, "interval", intervalNoteOptions(first, second, 0, baseAt));
+/** Kadenz, Stufe, Auflösung zur Tonika. onStep meldet die Stelle im Auflösungsweg (0 = die Stufe selbst). */
+function playKnowledgeSolfegeStep({ semitones, resolvePath, isMinor = false, onStep = null }) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  const cadenceDegrees = isMinor ? ["i", "VI", "iv", "V"] : ["I", "vi", "IV", "V"];
+
+  const beatSec = 60 / (state.settings.bpm || 90);
+  const chordSec = beatSec * 1.45;
+  const chordStepMs = Math.round(chordSec * 1000);
+  const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
+
+  // 1. Kadenz I - vi - IV - V
+  cadenceDegrees.forEach((degKey, idx) => {
+    const delayMs = idx * chordStepMs;
+    const isLastChord = idx === cadenceDegrees.length - 1;
     audioEngine.registerTimer(() => {
-      audioEngine.playStep([second], 1.0, null, "interval", intervalNoteOptions(first, second, 1, baseAt + .6));
-    }, 515);
+      const n = buildChordNotes(60, HARMONIC_DATA.degrees[degKey]);
+      audioEngine.playStep(n.chordNotes, chordSec * (isLastChord ? 0.98 : 1.06), n.bassNote, "cadence", {
+        atTime: baseAt + delayMs / 1000,
+        phrase: sequencePhrasing("cadence", idx, cadenceDegrees.length),
+        legato: "chord"
+      });
+    }, Math.max(0, delayMs - 85));
+  });
+
+  // 2. Nach deutlicher Pause: der jeweilige Solfège-Ton
+  const toneStartMs = cadenceDegrees.length * chordStepMs + pauseAfterCadenceMs;
+  audioEngine.registerTimer(() => {
+    audioEngine.playStep([midiToNote(60 + semitones)], 1.08, null, "interval", {
+      atTime: baseAt + toneStartMs / 1000,
+      legato: false
+    });
+  }, Math.max(0, toneStartMs - 85));
+
+  // 3. Nach kurzer Pause: Ruhige stufenweise Auflösung zur Tonika (Do-Fa abwärts, Sol-Ti aufwärts)
+  const resolveStartMs = toneStartMs + 1450;
+  const resolveStepSec = beatSec * 0.92;
+  const resolveStepMs = Math.round(resolveStepSec * 1000);
+  resolvePath.forEach((stepSemi, idx) => {
+    const delayMs = resolveStartMs + idx * resolveStepMs;
+    const isLast = idx === resolvePath.length - 1;
+    audioEngine.registerTimer(() => {
+      audioEngine.playStep([midiToNote(60 + stepSemi)], isLast ? 1.2 : resolveStepSec * 1.06, null, "interval", {
+        atTime: baseAt + delayMs / 1000,
+        legato: "melody"
+      });
+    }, Math.max(0, delayMs - 85));
+  });
+  followKnowledgeSteps(onStep && (i => onStep(Math.max(i < 0 ? -1 : 0, i - 1))), currentId, baseAt,
+    [toneStartMs, ...resolvePath.map((_, idx) => resolveStartMs + idx * resolveStepMs)],
+    resolveStartMs + resolvePath.length * resolveStepMs + 500);
+}
+
+function startKnowledgePlayback() {
+  prepareAudioNonBlocking();
+  if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+  audioEngine.stopPlayback();
+  return {
+    currentId: audioEngine.playbackId,
+    baseAt: audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045)
+  };
+}
+
+function playKnowledgePair(first, second) {
+  const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  audioEngine.playStep([first], 0.64, null, "interval", intervalNoteOptions(first, second, 0, baseAt));
+  audioEngine.registerTimer(() => {
+    audioEngine.playStep([second], 1.0, null, "interval", intervalNoteOptions(first, second, 1, baseAt + .6));
+  }, 515);
+}
+
+/** Intervall über lowMidi: "asc", "desc" oder "harm" (gleichzeitig). onStep meldet 0 = unterer, 1 = oberer Ton. */
+function playKnowledgeInterval(semitones, mode = "asc", { lowMidi = 60, onStep = null } = {}) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  const low = midiToNote(lowMidi);
+  const high = midiToNote(lowMidi + semitones);
+  if (mode === "harm") {
+    audioEngine.playStep([low, high], 1.3, null, "interval-harmonic");
+    return;
   }
+  const isDown = mode === "desc";
+  playKnowledgePair(isDown ? high : low, isDown ? low : high);
+  followKnowledgeSteps(onStep && (i => onStep(i < 0 || !isDown ? i : 1 - i)), currentId, baseAt, [0, 600], 1500);
+}
 
-  rootEl.querySelectorAll("[data-play-int-asc]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const semi = parseInt(btn.dataset.playIntAsc, 10);
-      playPair("C4", midiToNote(60 + semi));
+function bindKnowledgeIntervalAndNoteButtons(rootEl) {
+  [["[data-play-int-asc]", "playIntAsc", "asc"], ["[data-play-int-desc]", "playIntDesc", "desc"], ["[data-play-int-harm]", "playIntHarm", "harm"]]
+    .forEach(([selector, key, mode]) => {
+      rootEl.querySelectorAll(selector).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const semi = parseInt(btn.dataset[key], 10);
+          playKnowledgeInterval(semi, mode, { lowMidi: mode === "desc" ? 72 - semi : 60 });
+        });
+      });
     });
-  });
-
-  rootEl.querySelectorAll("[data-play-int-desc]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const semi = parseInt(btn.dataset.playIntDesc, 10);
-      playPair("C5", midiToNote(72 - semi));
-    });
-  });
-
-  rootEl.querySelectorAll("[data-play-int-harm]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const semi = parseInt(btn.dataset.playIntHarm, 10);
-      audioEngine.playStep(["C4", midiToNote(60 + semi)], 1.3, null, "interval-harmonic");
-    });
-  });
 
   rootEl.querySelectorAll("[data-play-interval-mel]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1160,7 +1216,7 @@ function bindKnowledgeIntervalAndNoteButtons(rootEl) {
       audioEngine.stopPlayback();
       const def = HARMONIC_DATA.intervals[btn.dataset.playIntervalMel];
       if (!def) return;
-      playPair("C4", midiToNote(60 + def.semitones));
+      playKnowledgePair("C4", midiToNote(60 + def.semitones));
     });
   });
 
@@ -1269,59 +1325,11 @@ function bindKnowledgeIntervalAndNoteButtons(rootEl) {
   // Funktionales Solfège-Hörbeispiel im Wissens-Modul (gekoppelt an die aktuelle Tempovorgabe state.settings.bpm):
   // 1. Ruhige Kadenz (I - vi - IV - V) -> 2. Deutliche Pause -> 3. Gesuchter Ton -> 4. Pause -> 5. Ruhige Auflösung zur Tonika
   rootEl.querySelectorAll("[data-play-solfege-functional]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-
-      const semi = parseInt(btn.dataset.playSolfegeFunctional, 10);
-      const resolvePath = btn.dataset.resolvePath.split(",").map(Number);
-      const cadenceDegrees = btn.dataset.solfegeTonality === "minor" ? ["i", "VI", "iv", "V"] : ["I", "vi", "IV", "V"];
-
-      const beatSec = 60 / (state.settings.bpm || 90);
-      const chordSec = beatSec * 1.45;
-      const chordStepMs = Math.round(chordSec * 1000);
-      const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-
-      // 1. Kadenz I - vi - IV - V
-      cadenceDegrees.forEach((degKey, idx) => {
-        const delayMs = idx * chordStepMs;
-        const isLastChord = idx === cadenceDegrees.length - 1;
-        audioEngine.registerTimer(() => {
-          const n = buildChordNotes(60, HARMONIC_DATA.degrees[degKey]);
-          audioEngine.playStep(n.chordNotes, chordSec * (isLastChord ? 0.98 : 1.06), n.bassNote, "cadence", {
-            atTime: baseAt + delayMs / 1000,
-            phrase: sequencePhrasing("cadence", idx, cadenceDegrees.length),
-            legato: "chord"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
-
-      // 2. Nach deutlicher Pause: der jeweilige Solfège-Ton
-      const toneStartMs = cadenceDegrees.length * chordStepMs + pauseAfterCadenceMs;
-      audioEngine.registerTimer(() => {
-        audioEngine.playStep([midiToNote(60 + semi)], 1.08, null, "interval", {
-          atTime: baseAt + toneStartMs / 1000,
-          legato: false
-        });
-      }, Math.max(0, toneStartMs - 85));
-
-      // 3. Nach kurzer Pause: Ruhige stufenweise Auflösung zur Tonika (Do-Fa abwärts, Sol-Ti aufwärts)
-      const resolveStartMs = toneStartMs + 1450;
-      const resolveStepSec = beatSec * 0.92;
-      const resolveStepMs = Math.round(resolveStepSec * 1000);
-      resolvePath.forEach((stepSemi, idx) => {
-        const delayMs = resolveStartMs + idx * resolveStepMs;
-        const isLast = idx === resolvePath.length - 1;
-        audioEngine.registerTimer(() => {
-          audioEngine.playStep([midiToNote(60 + stepSemi)], isLast ? 1.2 : resolveStepSec * 1.06, null, "interval", {
-            atTime: baseAt + delayMs / 1000,
-            legato: "melody"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
-    });
+    btn.addEventListener("click", () => playKnowledgeSolfegeStep({
+      resolvePath: btn.dataset.resolvePath.split(",").map(Number),
+      semitones: parseInt(btn.dataset.playSolfegeFunctional, 10),
+      isMinor: btn.dataset.solfegeTonality === "minor"
+    }));
   });
 }
 
@@ -1802,6 +1810,46 @@ function playKnowledgeChordSequence(sequence, customStepMs = 0, onStep = null) {
   followKnowledgeSteps(onStep, currentId, baseAt, rawSteps.map((_, idx) => idx * stepMs), rawSteps.length * stepMs + 300);
 }
 
+function parseKnowledgeNoteList(text) {
+  return String(text || "").split(",").map(s => s.trim()).filter(Boolean);
+}
+
+/** Tonleiter aufwärts über liegendem Basston. bassNote = null spielt ohne Bass. */
+function playKnowledgeScale(notes, { bassNote = "C3", onStep = null } = {}) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  if (bassNote) audioEngine.playStep([], 3.0, bassNote, "cadence", { atTime: baseAt, legato: false });
+  notes.forEach((n, idx) => {
+    const delayMs = idx * 320;
+    const isLast = idx === notes.length - 1;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep([n], isLast ? 1.0 : 0.35, null, "interval", {
+        atTime: baseAt + delayMs / 1000,
+        phrase: sequencePhrasing("scale", idx, notes.length),
+        legato: "melody"
+      });
+    }, Math.max(0, delayMs - 85));
+  });
+  followKnowledgeSteps(onStep, currentId, baseAt, notes.map((_, idx) => idx * 320), notes.length * 320 + 700);
+}
+
+function playKnowledgeModeVamp(modeObj) {
+  const { currentId, baseAt } = startKnowledgePlayback();
+  const chords = modeObj?.vampChords || [];
+  chords.forEach((ch, idx) => {
+    const delayMs = idx * 920;
+    const isLast = idx === chords.length - 1;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep(ch.slice(1), isLast ? 1.05 : 0.98, ch[0], "cadence", {
+        atTime: baseAt + delayMs / 1000,
+        phrase: sequencePhrasing("cadence", idx, chords.length),
+        legato: "chord"
+      });
+    }, Math.max(0, delayMs - 85));
+  });
+}
+
 function bindKnowledgeHarmonyAndModeButtons(rootEl) {
   // Charakter-Wendung eines Modus über liegendem Grundton (wie „Charakterton & Klangfarbe“)
   rootEl.querySelectorAll("[data-play-mode-turn]").forEach(btn => {
@@ -1856,60 +1904,16 @@ function bindKnowledgeHarmonyAndModeButtons(rootEl) {
     });
   });
 
+  const findMode = id => typeof MODES_ENCYCLOPEDIA !== "undefined" ? MODES_ENCYCLOPEDIA.find(m => m.id === id) : null;
   rootEl.querySelectorAll("[data-play-mode-scale]").forEach(btn => {
     btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const modeObj = typeof MODES_ENCYCLOPEDIA !== "undefined"
-        ? MODES_ENCYCLOPEDIA.find(m => m.id === btn.dataset.playModeScale)
-        : null;
-      if (!modeObj) return;
-      const notes = modeObj.notes.split(",").map(s => s.trim()).filter(Boolean);
-      const currentId = audioEngine.playbackId;
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      audioEngine.playStep([], 3.0, "C3", "cadence", { atTime: baseAt, legato: false });
-      notes.forEach((n, idx) => {
-        const delayMs = idx * 320;
-        const isLast = idx === notes.length - 1;
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== currentId) return;
-          audioEngine.playStep([n], isLast ? 1.0 : 0.35, null, "interval", {
-            atTime: baseAt + delayMs / 1000,
-            phrase: sequencePhrasing("scale", idx, notes.length),
-            legato: "melody"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
+      const notes = parseKnowledgeNoteList(findMode(btn.dataset.playModeScale)?.notes);
+      if (notes.length) playKnowledgeScale(notes);
     });
   });
 
   rootEl.querySelectorAll("[data-play-mode-vamp]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      prepareAudioNonBlocking();
-      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
-      audioEngine.stopPlayback();
-      const modeObj = typeof MODES_ENCYCLOPEDIA !== "undefined"
-        ? MODES_ENCYCLOPEDIA.find(m => m.id === btn.dataset.playModeVamp)
-        : null;
-      if (!modeObj?.vampChords?.length) return;
-      const currentId = audioEngine.playbackId;
-      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      modeObj.vampChords.forEach((ch, idx) => {
-        const delayMs = idx * 920;
-        const isLast = idx === modeObj.vampChords.length - 1;
-        audioEngine.registerTimer(() => {
-          if (audioEngine.playbackId !== currentId) return;
-          const bassNote = ch[0];
-          const upper = ch.slice(1);
-          audioEngine.playStep(upper, isLast ? 1.05 : 0.98, bassNote, "cadence", {
-            atTime: baseAt + delayMs / 1000,
-            phrase: sequencePhrasing("cadence", idx, modeObj.vampChords.length),
-            legato: "chord"
-          });
-        }, Math.max(0, delayMs - 85));
-      });
-    });
+    btn.addEventListener("click", () => playKnowledgeModeVamp(findMode(btn.dataset.playModeVamp)));
   });
 
   rootEl.querySelectorAll("[data-play-key-cadence]").forEach(btn => {

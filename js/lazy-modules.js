@@ -74,8 +74,12 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures"],
     check: () => typeof CHORD_LEXICON_SYMBOLS !== "undefined"
   },
+  "knowledge-figures-scales": {
+    deps: ["knowledge-figures"],
+    check: () => typeof SCALE_FIGURE_INTERVALS !== "undefined"
+  },
   "knowledge-ui": {
-    deps: ["knowledge-demos", "knowledge-figures-chords"],
+    deps: ["knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales"],
     check: () => typeof renderKnowledgeHub === "function"
   },
   "custom-theme-editor": {

@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Devices now sync regularly: while Lauscher is open, it picks up changes from your other devices about every five minutes, never in the middle of an exercise, an exam or while you type. A new switch “Sync automatically” under Account → Local & Private → “Sync devices” turns this off for each device, then it only syncs when you tap “Sync now”.
 
 **Improved**
+- The theory pages “Intervals”, “Solfège & Scale Degrees” and “Modes & Scales” explain more with pictures and less with text. See both notes of an interval vibrate and where their peaks meet, pair every interval with its inversion, follow each scale degree home on a staircase, move Do to another key, watch one note after another sink from Lydian to Locrian and hear modal chord loops with a moving or a held bass.
 - The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
 
 ## 0.72.0-beta (Build 91) – 2027-01-01
