@@ -272,7 +272,8 @@ function describeFigureKeyboard(tones) {
 /**
  * Mehrere Stimmen über eine Akkordfolge: eine Spalte je Akkord, höhere Töne weiter oben. Liegende Töne erscheinen als
  * breites Band, Bewegungen als Linie.
- *   columns: [{ label, tones: [{ midi, name }] }] – Ton i gehört in jeder Spalte zur selben Stimme
+ *   columns: [{ label, sub, tones: [{ midi, name, focus }] }] – Ton i gehört in jeder Spalte zur selben Stimme,
+ *             sub = zweite Zeile unter dem Namen, focus = Stimme hervorheben, die übrigen treten zurück
  *   low/high: Tonumfang, für Vergleiche in beiden Bildern gleich wählen
  */
 function buildFigureVoiceLinesSVG({ columns, low, high, stepH = 7 }) {
@@ -280,19 +281,23 @@ function buildFigureVoiceLinesSVG({ columns, low, high, stepH = 7 }) {
   const x = col => Number(((col + 0.5) * colW).toFixed(1));
   const y = midi => 16 + (high - midi) * stepH;
   const bottom = y(low) + 16;
+  const height = bottom + (columns.some(column => column.sub) ? 40 : 24);
+  const hasFocus = columns.some(column => column.tones.some(tone => tone.focus));
+  const tier = tone => hasFocus ? (tone.focus ? " is-focus" : " is-quiet") : "";
   const bands = columns.map((_, col) =>
-    `<rect class="kf-column" data-kf-step="${col}" x="${(col * colW + 2).toFixed(1)}" y="0" width="${(colW - 4).toFixed(1)}" height="${bottom + 24}" rx="8"/>`).join("");
+    `<rect class="kf-column" data-kf-step="${col}" x="${(col * colW + 2).toFixed(1)}" y="0" width="${(colW - 4).toFixed(1)}" height="${height}" rx="8"/>`).join("");
   const lines = columns.slice(1).map((column, col) => column.tones.map((tone, voice) => {
     const from = columns[col].tones[voice].midi;
-    return `<path class="kf-voice${from === tone.midi ? " is-held" : ""}" d="M${x(col)} ${y(from)}L${x(col + 1)} ${y(tone.midi)}"/>`;
+    return `<path class="kf-voice${from === tone.midi ? " is-held" : ""}${tier(tone)}" d="M${x(col)} ${y(from)}L${x(col + 1)} ${y(tone.midi)}"/>`;
   }).join("")).join("");
   const marks = columns.map((column, col) => column.tones.map((tone, voice) => {
     const w = Math.max(20, tone.name.length * 7 + 8);
     return `<g data-kf-tone="${col}-${voice}" data-x="${x(col)}" data-y="${y(tone.midi)}"><g>` +
-      `<rect class="kf-mark is-voice" x="${x(col) - w / 2}" y="${y(tone.midi) - 9}" width="${w}" height="18" rx="9"/>` +
-      `<text class="kf-mark-text is-voice" x="${x(col)}" y="${y(tone.midi) + 4}">${escapeHtml(tone.name)}</text></g></g>`;
-  }).join("") + `<text class="kf-degree" x="${x(col)}" y="${bottom + 16}">${escapeHtml(column.label)}</text>`).join("");
-  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${bottom + 24}" aria-hidden="true" focusable="false">${bands}${lines}${marks}</svg>`;
+      `<rect class="kf-mark is-voice${tier(tone)}" x="${x(col) - w / 2}" y="${y(tone.midi) - 9}" width="${w}" height="18" rx="9"/>` +
+      `<text class="kf-mark-text is-voice${tier(tone)}" x="${x(col)}" y="${y(tone.midi) + 4}">${escapeHtml(tone.name)}</text></g></g>`;
+  }).join("") + `<text class="kf-degree" x="${x(col)}" y="${bottom + 16}">${escapeHtml(column.label)}</text>` +
+    (column.sub ? `<text class="kf-line-text" x="${x(col)}" y="${bottom + 32}">${escapeHtml(column.sub)}</text>` : "")).join("");
+  return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} ${height}" aria-hidden="true" focusable="false">${bands}${lines}${marks}</svg>`;
 }
 
 /** Summe aller Wege in Halbtönen, als Zahl zum Vergleich zweier Stimmführungen. */

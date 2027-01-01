@@ -276,6 +276,130 @@
   stroke-width: 3.5;
 }
 
+/* Eine Stimme hervorheben, die übrigen treten zurück */
+.kf-voice.is-quiet { stroke: var(--raccoon-muted); stroke-width: 1.5; }
+.kf-voice.is-held.is-quiet { stroke: var(--sage); stroke-width: 7; }
+.kf-voice.is-focus { stroke-width: 4; }
+.kf-voice.is-held.is-focus { stroke: var(--peach-strong); stroke-width: 7; }
+.kf-mark.is-quiet { stroke: var(--raccoon-muted); }
+.kf-mark.is-focus { fill: var(--peach-strong); stroke: var(--surface-white); }
+.kf-mark-text.is-focus { fill: var(--on-strong-accent); }
+
+/* ---------- Kadenzen, Melodie und Kontrapunkt (js/knowledge-figures-cadences.js, -lines.js) ---------- */
+/* Akkordfolgen als Kacheln: zwei Spalten, damit auch acht Stufen hineinpassen */
+.k-figure-group.is-formulas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr));
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+
+.is-formulas > .k-figure-option {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+}
+
+.is-formulas > .k-figure-option.active,
+:root[data-appearance="dark"] .is-formulas > .k-figure-option.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+.kf-lane {
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.kf-svg .kf-lane-text {
+  fill: var(--raccoon-mid);
+  font-size: 11.5px;
+  text-anchor: start;
+}
+
+.kf-ghost.is-open { fill: var(--bg-base); }
+.kf-degree.is-quiet { fill: var(--raccoon-mid); }
+
+/* Zwei Linien: oben Pfirsich, unten Salbei. Begleitakkorde bleiben blass */
+.kf-mark.is-upper { fill: var(--peach); stroke: var(--peach-strong); }
+.kf-mark.is-lower { fill: var(--sage); stroke: var(--sage-strong); }
+.kf-mark.is-block { fill: var(--surface-warm); stroke: var(--raccoon-muted); }
+.kf-mark-text:is(.is-upper, .is-lower) { fill: var(--icon-ink); }
+.kf-mark-text.is-block { fill: var(--raccoon-dark); }
+.kf-voice.is-lower { stroke: var(--sage-strong); }
+.kf-voice.is-step { stroke: var(--raccoon-muted); }
+.kf-voice.is-leap { stroke-width: 5; }
+
+.kf-band { opacity: 0.55; }
+.kf-band.is-root { fill: var(--sage); }
+.kf-band.is-third { fill: var(--peach); }
+.kf-band.is-fifth { fill: var(--lilac); }
+
+.kf-bar {
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.kf-number {
+  fill: var(--raccoon-dark);
+  font-size: 11.5px;
+}
+
+.kf-dissonance {
+  fill: none;
+  stroke: var(--peach-strong);
+  stroke-width: 2;
+}
+
+/* Gemeinsame Obertöne: die Kapsel verbindet beide Reihen */
+.kf-shared {
+  fill: var(--sage);
+  stroke: var(--sage-strong);
+  stroke-width: 1.5;
+}
+
+.kf-block {
+  fill: var(--surface-white);
+  stroke: var(--raccoon-muted);
+  stroke-width: 1;
+}
+
+.kf-block.is-on {
+  fill: var(--sage);
+  stroke: var(--sage-strong);
+  stroke-width: 2;
+}
+
+.kf-svg .kf-vertical {
+  fill: var(--raccoon-mid);
+  font-size: 11.5px;
+  text-anchor: start;
+}
+
+.kf-svg .kf-vertical.is-on { fill: var(--icon-ink); }
+
+/* Form als Kästen: gleiche Teile gleich, der Kontrast abgesetzt */
+.k-figure-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.k-figure-form > span {
+  padding: 0.55rem 0;
+  border-radius: var(--radius-sm);
+  background: var(--sage);
+  color: var(--icon-ink);
+  font-weight: 800;
+  text-align: center;
+}
+
+.k-figure-form > .is-contrast { background: var(--peach); }
+
 /* ---------- Tabellen: Zahlenreihen und Bauplan-Raster ---------- */
 .k-figure-table {
   width: 100%;

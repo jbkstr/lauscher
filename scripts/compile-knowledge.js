@@ -9,6 +9,7 @@ const sources = files.map(file => new vm.Script(fs.readFileSync(file, "utf8"), {
 const dataKeys = {
   INTERVAL_ENCYCLOPEDIA: "intervalEncyclopedia",
   CADENCE_ENCYCLOPEDIA: "cadenceEncyclopedia",
+  CADENCES_REFERENCE_COPY: "cadencesReferenceCopy",
   CHORDS_ENCYCLOPEDIA: "chordsEncyclopedia",
   CHORDS_REFERENCE_COPY: "chordsReferenceCopy",
   PRODUCTION_REFERENCE_COPY: "productionReferenceCopy",

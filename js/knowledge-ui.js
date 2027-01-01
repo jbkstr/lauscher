@@ -43,8 +43,11 @@ function extractRefBodyTextForSearch(refKey) {
       const html = renderChordsReferenceHTML();
       return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
-    if (refKey === "cadences" && typeof getLocalizedCadenceEncyclopedia === "function") {
-      return getLocalizedCadenceEncyclopedia().map(c => `${c.tag} ${c.formula} ${c.name} ${c.whyItWorks} ${(c.songs || []).join(" ")}`).join(" ");
+    if (refKey === "cadences" && typeof renderCadencesReferenceHTML === "function") {
+      const html = renderCadencesReferenceHTML();
+      // Die Bildunterschriften kennen nur die erste Gruppe, das Lexikon soll aber ganz gefunden werden
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html)) + " " +
+        getLocalizedCadenceEncyclopedia().map(c => `${c.tag} ${c.formula} ${c.name} ${c.whyItWorks} ${(c.songs || []).join(" ")}`).join(" ");
     }
     if (refKey === "solfege" && typeof getLocalizedSolfegeSteps === "function") {
       const maj = getLocalizedSolfegeSteps() || [];
@@ -61,10 +64,12 @@ function extractRefBodyTextForSearch(refKey) {
       return stripKnowledgeHtmlToText(renderCircleOfFifthsReferenceHTML());
     }
     if (refKey === "melody" && typeof renderMelodyReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderMelodyReferenceHTML());
+      const html = renderMelodyReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "counterpoint" && typeof renderCounterpointReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderCounterpointReferenceHTML());
+      const html = renderCounterpointReferenceHTML();
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html));
     }
     if (refKey === "rhythm" && typeof renderRhythmReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderRhythmReferenceHTML());
@@ -755,67 +760,10 @@ function renderKnowledgeRefChords(container) {
 }
 
 function renderKnowledgeRefCadences(container) {
-  const cadList = getLocalizedCadenceEncyclopedia();
   state.knowledgeTitle = tr("Kadenzen & Harmonien", "Cadences & Harmonies");
   state.knowledgeSub = tr("Wie Akkordfolgen Geschichten erzählen", "How chord progressions tell musical stories");
-
-  container.innerHTML = `
-    <div class="k-filter-row">
-      <button class="k-filter-pill active" data-cfilter="all" aria-pressed="true">${tr("Alle", "All")} (${cadList.length})</button>
-      <button class="k-filter-pill" data-cfilter="classic" aria-pressed="false">${tr("Basis &amp; Klassisch", "Core &amp; Classic")}</button>
-      <button class="k-filter-pill" data-cfilter="pop" aria-pressed="false">${tr("Pop &amp; Evergreen", "Pop &amp; Classics")}</button>
-      <button class="k-filter-pill" data-cfilter="epic" aria-pressed="false">${tr("Film &amp; Epik", "Film &amp; Cinematic")}</button>
-      <button class="k-filter-pill" data-cfilter="jazz" aria-pressed="false">${tr("Jazz &amp; Blues", "Jazz &amp; Blues")}</button>
-    </div>
-    <div class="knowledge-list" id="cadenceRefCards"></div>
-  `;
-
-  function renderCadenceCards(filterCat) {
-    const list = document.getElementById("cadenceRefCards");
-    if (!list) return;
-    const items = getLocalizedCadenceEncyclopedia();
-    const filtered = filterCat === "all"
-      ? items
-      : items.filter(c => c.category === filterCat);
-
-    list.innerHTML = filtered.map(cad => {
-      const formattedText = cad.whyItWorks
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.*?)\*/g, "<em>$1</em>");
-      const stepAttr = cad.stepMs ? ` data-step-ms="${cad.stepMs}"` : "";
-      const durAttr = cad.chordDur ? ` data-chord-dur="${cad.chordDur}"` : "";
-      return `
-        <article class="knowledge-card">
-          <div class="k-card-top-row">
-            <span class="k-card-tag ${cad.tagClass}">${cad.tag}</span>
-            <span class="k-ratio-chip">${cad.formula}</span>
-          </div>
-          <h4>${cad.name}</h4>
-          <p>${formattedText}</p>
-          <div class="k-song-ref">
-            <strong>${tr("Bekannte Song-Beispiele:", "Classic Song Examples:")}</strong>
-            <ul class="k-physics-list" style="margin-top:0.25rem;">
-              ${cad.songs.map(s => `<li>${s}</li>`).join("")}
-            </ul>
-          </div>
-          <div class="k-btn-row">
-            <button class="btn-tool" data-play-progression="${cad.bars.join(",")}"${stepAttr}${durAttr}>▶ ${tf("{f} in C-Dur anhören", "Hear {f} in C Major", { f: cad.formula })}</button>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    bindKnowledgeAudioButtons(list);
-  }
-
-  renderCadenceCards("all");
-
-  container.querySelectorAll("[data-cfilter]").forEach(pill => {
-    pill.addEventListener("click", () => {
-      container.querySelectorAll("[data-cfilter]").forEach(p => setToggleActive(p, p === pill));
-      renderCadenceCards(pill.dataset.cfilter);
-    });
-  });
+  container.innerHTML = `<div class="knowledge-list">${renderCadencesReferenceHTML()}</div>`;
+  bindKnowledgeAudioButtons(container);
 }
 
 function renderKnowledgeRefPhysics(container) {

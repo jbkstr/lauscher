@@ -74,8 +74,16 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures"],
     check: () => typeof CHORD_LEXICON_SYMBOLS !== "undefined"
   },
+  "knowledge-figures-cadences": {
+    deps: ["knowledge-figures"],
+    check: () => typeof CADENCE_FIGURE_VOICES !== "undefined"
+  },
+  "knowledge-figures-lines": {
+    deps: ["knowledge-figures-cadences"],
+    check: () => typeof parseFigureLine === "function"
+  },
   "knowledge-ui": {
-    deps: ["knowledge-demos", "knowledge-figures-chords"],
+    deps: ["knowledge-demos", "knowledge-figures-chords", "knowledge-figures-cadences", "knowledge-figures-lines"],
     check: () => typeof renderKnowledgeHub === "function"
   },
   "custom-theme-editor": {

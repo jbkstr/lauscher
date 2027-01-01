@@ -14,7 +14,7 @@ from knowledge_sources import LANGS  # noqa: E402
 def _minimal_knowledge_fixture() -> str:
     """Deckt alle Pflicht-Tabellen und Renderer von compile-knowledge.js minimal ab, ohne die 94 Produktivdateien zu kopieren."""
     data_keys = [
-        "INTERVAL_ENCYCLOPEDIA", "CADENCE_ENCYCLOPEDIA", "CHORDS_ENCYCLOPEDIA",
+        "INTERVAL_ENCYCLOPEDIA", "CADENCE_ENCYCLOPEDIA", "CADENCES_REFERENCE_COPY", "CHORDS_ENCYCLOPEDIA",
         "CHORDS_REFERENCE_COPY", "PRODUCTION_REFERENCE_COPY", "MELODY_REFERENCE_COPY",
         "COUNTERPOINT_REFERENCE_COPY", "INTONATION_REFERENCE_COPY", "TABLATURE_REFERENCE_COPY",
         "SOLFEGE_STEPS", "SOLFEGE_STEPS_MINOR", "PHYSICS_WAVE_EXPLANATIONS",
