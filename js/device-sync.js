@@ -414,6 +414,11 @@ function captureDeviceSyncLink() {
   return true;
 }
 
+/** Link in der App angekommen, bevor der Start oder die Sprachwahl fertig ist */
+function keepDeviceSyncCodeForLater(code) {
+  _deviceSyncPendingCode = code;
+}
+
 function openPendingDeviceSync() {
   if (!_deviceSyncPendingCode) return false;
   const code = _deviceSyncPendingCode;
@@ -508,7 +513,10 @@ function renderDeviceSync() {
   // aria-disabled statt disabled: Der Fokus bleibt während des Wartens auf dem Knopf
   ["deviceSyncStartBtn", "deviceSyncJoinBtn", "deviceSyncNowBtn", "deviceSyncEndAllBtn", "deviceSyncEndHereBtn"]
     .forEach(id => document.getElementById(id)?.setAttribute("aria-disabled", String(working)));
-  document.getElementById("deviceSyncAppHint")?.classList.toggle("hidden", !_deviceSyncPanel.fromUrl || !shouldShowInstalledAppHint());
+  renderSharedLinkAppHint("deviceSyncAppHint", {
+    show: _deviceSyncPanel.fromUrl && !sync,
+    hash: `#sync=${document.getElementById("deviceSyncCodeInput")?.value || ""}`
+  });
   setText("deviceSyncOffStatus", working ? tr("Gleicht ab …", "Syncing …") : getDeviceSyncProblemText(_deviceSyncProblem));
   if (!sync) return;
 
@@ -533,6 +541,7 @@ function resetDeviceSyncPanel() {
   const input = document.getElementById("deviceSyncCodeInput");
   if (input) input.value = "";
   setDeviceSyncJoinStatus("");
+  renderSharedLinkAppHint("deviceSyncAppHint");
   renderDeviceSync();
   // Verborgen steht der Code auch nicht im Dokument
   ["deviceSyncCode", "deviceSyncQr"].forEach(id => document.getElementById(id)?.replaceChildren());
@@ -566,7 +575,10 @@ function initDeviceSync() {
     if (document.getElementById("deviceSyncJoinBtn")?.getAttribute("aria-disabled") !== "true") submitDeviceSyncCode();
   });
   const codeInput = document.getElementById("deviceSyncCodeInput");
-  codeInput?.addEventListener("input", () => setDeviceSyncJoinStatus(""));
+  codeInput?.addEventListener("input", () => {
+    setDeviceSyncJoinStatus("");
+    renderDeviceSync(); // „In der App öffnen“ gibt den Code aus dem Feld weiter
+  });
   // Zweizeilig, damit der ganze Code zu sehen ist. Enter schickt trotzdem ab
   codeInput?.addEventListener("keydown", event => {
     if (event.key !== "Enter" || event.isComposing) return;

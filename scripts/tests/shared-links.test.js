@@ -1,0 +1,120 @@
+// Geteilte Links (js/shared-links.js): Knopf „In der App öffnen“ im Browser, Empfang in den Apps und Einträge im Android-Projekt.
+"use strict";
+
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { execFileSync } = require("child_process");
+
+module.exports = (t) => {
+  const { assert, sb, ROOT } = t;
+  const read = rel => fs.readFileSync(path.join(ROOT, rel), "utf8");
+  const SYNC_CODE = "0123-4567-89AB-CDEF-GHJK-MNPQ";
+  t.suite("shared-links");
+
+  t.test("Knopf im Browser: auf Android mit Ausweg zur Downloadseite, sonst bleibt „Link kopieren“", { tier: "fast" }, () => {
+    let platform = "android";
+    let embedded = false;
+    sb.getAppInstallPlatform = () => platform;
+    sb.isEmbeddedBrowser = () => embedded;
+    const hash = "#hw=m=interval-melodic&l=2&t=F%C3%BCr+dich%3B+Intent";
+    const url = sb.getOpenInAppUrl(hash);
+    // Android trennt am letzten „#“: davor steht die Adresse samt Link, danach das Ziel
+    const cut = url.lastIndexOf("#");
+    assert.strictEqual(url.slice(0, cut), `intent://open${hash}`);
+    assert.strictEqual(url.slice(cut), "#Intent;scheme=lauscher;package=de.jbkstr.lauscher;S.browser_fallback_url=https%3A%2F%2Flauscher.app%2Fandroid;end");
+    assert.strictEqual(sb.readSharedLinkHash(url.slice(0, cut).replace("intent:", "lauscher:")), hash, "die App liest denselben Link");
+    for (const bad of ["", "#app", "#umzug", null]) assert.strictEqual(sb.getOpenInAppUrl(bad), "");
+    embedded = true;
+    assert.strictEqual(sb.getOpenInAppUrl(hash), "");
+    embedded = false;
+    for (platform of ["ios", "desktop", null]) assert.strictEqual(sb.getOpenInAppUrl(hash), "", String(platform));
+  });
+
+  t.test("Empfang: nur Lauscher-Adressen mit einem bekannten Link", { tier: "fast" }, () => {
+    for (const ok of ["https://lauscher.app/#set=v=1", "https://lauscher.app#set=v=1", "lauscher://open#set=v=1", "lauscher://open/#set=v=1"]) {
+      assert.strictEqual(sb.readSharedLinkHash(ok), "#set=v=1", ok);
+    }
+    for (const bad of ["https://lauscher.app/", "https://lauscher.app/#app", "https://lauscher.app.example/#hw=m=x", "https://lauscher.app/android#hw=m=x",
+      "lauscher://else#hw=m=x", "javascript:alert(1)#hw=m=x", "", undefined]) {
+      assert.strictEqual(sb.readSharedLinkHash(bad), "", String(bad));
+    }
+  });
+
+  t.test("Empfang: während des Starts wartet der Link, danach öffnet er seine Karte, eine Prüfung geht vor", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const calls = [];
+    let welcome = false;
+    let languageOpen = false;
+    sb.isDeviceSyncAvailable = () => true;
+    sb.isWelcomeOnboardingOpen = () => welcome;
+    sb.isWelcomeLanguageStepOpen = () => welcome && languageOpen;
+    sb.keepDeviceSyncCodeForLater = code => calls.push(["sync später", code]);
+    sb.keepHomeworkForLater = hw => calls.push(["Übung später", hw.mode]);
+    sb.openDeviceSyncWithCode = code => calls.push(["sync", code]);
+    sb.openHomeworkStartModal = hw => calls.push(["Karte", hw.mode || hw.kind]);
+    sb.offerHomeworkInWelcome = hw => calls.push(["Assistent", hw.mode]);
+    sb.showAppToast = (_text, kind) => calls.push(["Hinweis", kind]);
+    const code = SYNC_CODE.replace(/-/g, "");
+    const hw = "https://lauscher.app/#hw=m=interval-melodic&l=1";
+    const sync = `lauscher://open#sync=${SYNC_CODE}`;
+    const last = url => { calls.length = 0; sb.openSharedLinkFromSystem(url); return JSON.parse(JSON.stringify(calls)); };
+
+    assert.deepStrictEqual(last(hw), [["Übung später", "interval-melodic"]]);
+    assert.deepStrictEqual(last(sync), [["sync später", code]]);
+    sb.markSharedLinksReady();
+    assert.deepStrictEqual(last(hw), [["Karte", "interval-melodic"]]);
+    assert.deepStrictEqual(last(sync), [["sync", code]]);
+    assert.deepStrictEqual(last("https://lauscher.app/#hw=m=gibtsnicht"), []);
+    welcome = true;
+    assert.deepStrictEqual(last(hw), [["Assistent", "interval-melodic"]]);
+    assert.deepStrictEqual(last(sync), [["sync", code]], "nach der Sprachwahl geht das Blatt gleich auf");
+    languageOpen = true;
+    assert.deepStrictEqual(last(sync), [["sync später", code]]);
+    welcome = false;
+    state.exam = { active: true };
+    assert.deepStrictEqual(last(hw), [["Hinweis", "error"]]);
+  });
+
+  t.test("Adressen: geteilte Links ohne index.html, Wege in den Browser mit", { tier: "fast" }, () => {
+    const saved = sb.window.location;
+    try {
+      sb.window.location = { protocol: "https:", hostname: "lauscher.app", origin: "https://lauscher.app", pathname: "/index.html" };
+      assert.strictEqual(sb.getHomeworkShareBaseUrl(), "https://lauscher.app/");
+    } finally {
+      sb.window.location = saved;
+    }
+    // Die reine Startadresse gäbe Android an die App zurück
+    assert.match(read("js/web-move.js"), /window\.open\(`\$\{WEB_MOVE_NEW_ORIGIN\}\/index\.html\$\{WEB_MOVE_HASH\}`/);
+    assert.match(read("js/about-window.js"), /a\.href = `\$\{LAUSCHER_WEB_URL\}index\.html`/);
+  });
+
+  t.test("Android-Projekt: Aliase nur einmal, nur die Startadresse, abschaltbar getrennt vom App-Link", { tier: "fast" }, () => {
+    const sync = read("scripts/sync-android.sh");
+    const script = [...sync.matchAll(/python3 - "\$MANIFEST" <<'PYEOF'\n([\s\S]*?)\nPYEOF\n/g)].map(m => m[1]).find(s => s.includes("LAUSCHER_SHARED_LINKS"));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lauscher-links-"));
+    try {
+      const file = path.join(dir, "AndroidManifest.xml");
+      fs.writeFileSync(file, '<manifest xmlns:android="x">\n    <application>\n        <activity android:name=".MainActivity" />\n    </application>\n</manifest>\n');
+      execFileSync("python3", ["-", file], { input: script });
+      const once = fs.readFileSync(file, "utf8");
+      execFileSync("python3", ["-", file], { input: script });
+      assert.strictEqual(fs.readFileSync(file, "utf8"), once, "zweiter Lauf ändert nichts");
+      execFileSync("python3", ["-c", "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])", file]);
+      assert.strictEqual(once.match(/<activity-alias/g).length, 2);
+      assert.ok(once.includes('android:scheme="https" android:host="lauscher.app" android:path="/"'));
+      assert.ok(once.indexOf(".MainActivity") < once.indexOf("<activity-alias"), "das Ziel muss vor dem Alias stehen");
+      const plugin = read("scripts/android/SharedLinksPlugin.java");
+      assert.ok(once.includes(`android:name="${plugin.match(/WEB_LINK_ALIAS = "([^"]+)"/)[1]}"`));
+      assert.ok(plugin.includes('@CapacitorPlugin(name = "LauscherSharedLinks")'));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+    assert.ok(sync.includes("registerPlugin(SharedLinksPlugin.class);"));
+    assert.ok(sync.includes('cp "$SHARED_LINKS_SRC" "$ANDROID_JAVA_DIR/SharedLinksPlugin.java"'));
+    assert.ok(read("scripts/sync-ios.sh").includes('"CFBundleURLSchemes": ["lauscher"]'));
+    const [link] = JSON.parse(read(".github/cloudflare/assetlinks.json"));
+    assert.strictEqual(link.target.package_name, "de.jbkstr.lauscher");
+    assert.match(link.target.sha256_cert_fingerprints[0], /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+  });
+};

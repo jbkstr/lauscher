@@ -367,6 +367,7 @@ function shouldShowInstalledAppHint() {
   return Boolean(window.matchMedia?.("(pointer: coarse)")?.matches);
 }
 
+/** Auch für Hausaufgaben (js/homework.js, js/onboarding.js) */
 async function copyReceivedSettingsLink(payload) {
   if (!payload) return;
   const copied = await copyTextToClipboard(buildHomeworkShareUrl(payload));
@@ -393,7 +394,7 @@ function renderSettingsReceiveModal() {
   document.getElementById("settingsReceiveApplyBtn")?.classList.toggle("hidden", !count);
   const cancelBtn = document.getElementById("settingsReceiveCancelBtn");
   if (cancelBtn) cancelBtn.textContent = count ? tr("Nicht übernehmen", "Don’t apply") : tr("Fertig", "Done");
-  document.getElementById("settingsReceiveAppHint")?.classList.toggle("hidden", !fromUrl || !shouldShowInstalledAppHint());
+  renderSharedLinkAppHint("settingsReceiveAppHint", { show: fromUrl, hash: encodeHomeworkHash(payload) });
 }
 
 function openSettingsReceiveModal(rawPayload, { fromUrl = false } = {}) {

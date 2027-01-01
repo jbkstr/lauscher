@@ -2372,6 +2372,18 @@ html.is-pinch-zoomed .view-container {
   line-height: 1.42;
 }
 
+.shared-settings-app-hint .btn-tool:not(.hidden) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.homework-start-actions + .shared-settings-app-hint {
+  margin-top: 0.75rem;
+}
+
 .welcome-step > .shared-settings-app-hint {
   margin-top: 0.75rem;
 }

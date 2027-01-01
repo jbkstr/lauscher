@@ -177,6 +177,11 @@ const SUITES = {
     title: "Hausaufgaben- & Mix-Links, QR-Code, Karte für die Stunde",
     files: ["js/homework.js", "js/lesson-card.js"]
   },
+  "shared-links": {
+    title: "Geteilte Links: in der App oder im Browser öffnen, Empfang & Android-Manifest",
+    files: ["js/shared-links.js", "js/homework.js", "js/settings-share.js", "js/device-sync.js", "js/app-install.js", "js/onboarding.js",
+      "scripts/android/SharedLinksPlugin.java", "scripts/sync-android.sh", "scripts/sync-ios.sh", ".github/cloudflare/assetlinks.json"]
+  },
   "web-move": {
     title: "Umzug der Web-App: Fortschritt an die neue Adresse übergeben",
     files: ["js/web-move.js", "js/profile-backup.js"]

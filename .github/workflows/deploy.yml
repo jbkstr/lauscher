@@ -121,6 +121,9 @@ jobs:
           set -euo pipefail
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           cp -R _apk/android _site/android
+          # Damit Android geteilte Links an die installierte App geben darf (js/shared-links.js)
+          mkdir -p _site/.well-known
+          cp .github/cloudflare/assetlinks.json _site/.well-known/
 
       - uses: actions/setup-node@v6
         with:
@@ -156,7 +159,7 @@ jobs:
           check() {
             local page source
             # release.js mitprüfen: Nach einem Android-Release ändert sich nur diese Datei
-            for page in sw.js android-page/release.js; do
+            for page in sw.js android-page/release.js .well-known/assetlinks.json; do
               curl -fsS --max-time 20 "https://lauscher.app/$page" -o live && cmp -s live "_site/$page" ||
                 { problem="lauscher.app/$page zeigt den neuen Stand nicht."; return 1; }
             done

@@ -1699,6 +1699,7 @@ function initFeatures() {
   if (typeof initHomeReturn === "function") initHomeReturn();
   if (typeof initLearningPaths === "function") initLearningPaths();
   initExerciseHaptics();
+  initSharedLinks();
   if (typeof initLocalReminders === "function") initLocalReminders();
   applyThemeAndAppearance();
   if (typeof initAndroidWidgets === "function") initAndroidWidgets();

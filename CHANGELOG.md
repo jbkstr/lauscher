@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Open shared links where you want: in the Android app, a new switch under Settings → App & Data decides whether homework, settings and device sync links open in the app or in your browser. If a link opens in the browser on Android, its card now has an “Open in the app” button.
+
 ## 0.72.0-beta (Build 91) – 2027-01-01
 
 **Added**

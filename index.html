@@ -376,8 +376,10 @@
           <dl id="welcomeSharedList" class="shared-settings-list"></dl>
         </div>
         <div id="welcomeSharedAppHint" class="shared-settings-app-hint hidden">
-          <p data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
-          <button type="button" id="welcomeSharedCopyBtn" class="btn-tool" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+          <p data-app-hint="copy" data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="welcomeSharedCopyBtn" class="btn-tool" data-app-hint="copy" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+          <p data-app-hint="open" class="hidden" data-i18n="sharedLinks.openHint">Hast du die Lauscher-App? Dann kannst du den Link auch dort öffnen.</p>
+          <a class="btn-tool hidden" data-app-hint="open" data-i18n="sharedLinks.openBtn">In der App öffnen</a>
         </div>
         <div class="welcome-nav-row">
           <button type="button" id="welcomeSharedDeclineBtn" class="btn-tool welcome-back-btn" data-i18n="welcome.sharedDeclineBtn">Selbst einrichten</button>
@@ -401,6 +403,12 @@
         <div class="homework-start-actions">
           <button type="button" id="welcomeHomeworkLaunchBtn" class="btn-primary-action homework-launch-btn" data-i18n="homework.startLaunchBtn">▶ Loslegen</button>
           <button type="button" id="welcomeHomeworkLaterBtn" class="theme-unlock-later" data-i18n="welcome.homeworkLaterBtn">Erst Lauscher einrichten</button>
+        </div>
+        <div id="welcomeHomeworkAppHint" class="shared-settings-app-hint hidden">
+          <p data-app-hint="copy" data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="welcomeHomeworkCopyBtn" class="btn-tool" data-app-hint="copy" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+          <p data-app-hint="open" class="hidden" data-i18n="sharedLinks.openHint">Hast du die Lauscher-App? Dann kannst du den Link auch dort öffnen.</p>
+          <a class="btn-tool hidden" data-app-hint="open" data-i18n="sharedLinks.openBtn">In der App öffnen</a>
         </div>
       </div>
 
@@ -3877,6 +3885,14 @@
                 </div>
                 <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </button>
+              <!-- Nur in der Android-App (js/shared-links.js) -->
+              <div id="sharedLinksRow" class="settings-row settings-switch-row hidden">
+                <div class="settings-row-txt">
+                  <b id="sharedLinksLabel" data-i18n="settings.sharedLinksTitle">Geteilte Links in der App öffnen</b>
+                  <span id="sharedLinksSub" data-i18n="settings.sharedLinksSub">Hausaufgaben, Einstellungen und Geräte-Abgleich. Ausgeschaltet öffnet sie dein Browser.</span>
+                </div>
+                <button type="button" id="sharedLinksSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="sharedLinksLabel" aria-describedby="sharedLinksSub"></button>
+              </div>
               <button id="settingsManageMixesBtn" class="settings-row settings-row-compact settings-row-btn" type="button">
                 <span class="settings-tile t-sage" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17.5" cy="15.5" r="3"/></svg>
@@ -4489,6 +4505,12 @@
           <button id="homeworkStartSaveMixBtn" type="button" class="btn-secondary-action" data-i18n="homework.saveExerciseBtn">Übung merken</button>
           <button id="homeworkStartLaterBtn" type="button" class="theme-unlock-later" data-i18n="homework.laterBtn">Später</button>
         </div>
+        <div id="homeworkStartAppHint" class="shared-settings-app-hint hidden">
+          <p data-app-hint="copy" data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="homeworkStartCopyBtn" class="btn-tool" data-app-hint="copy" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+          <p data-app-hint="open" class="hidden" data-i18n="sharedLinks.openHint">Hast du die Lauscher-App? Dann kannst du den Link auch dort öffnen.</p>
+          <a class="btn-tool hidden" data-app-hint="open" data-i18n="sharedLinks.openBtn">In der App öffnen</a>
+        </div>
       </div>
     </div>
   </div>
@@ -4506,8 +4528,10 @@
         <dl id="settingsReceiveList" class="shared-settings-list"></dl>
         <p id="settingsReceiveNote" class="homework-modal-intro" data-i18n="settingsReceive.note">Dein Name, dein Übungsstand und deine Ergebnisse bleiben, wie sie sind.</p>
         <div id="settingsReceiveAppHint" class="shared-settings-app-hint hidden">
-          <p data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
-          <button type="button" id="settingsReceiveCopyBtn" class="btn-tool" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+          <p data-app-hint="copy" data-i18n="settingsReceive.appHint">Hast du Lauscher als App installiert? Dann kopiere den Link und füge ihn dort ein: Einstellungen → „Link einfügen“.</p>
+          <button type="button" id="settingsReceiveCopyBtn" class="btn-tool" data-app-hint="copy" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+          <p data-app-hint="open" class="hidden" data-i18n="sharedLinks.openHint">Hast du die Lauscher-App? Dann kannst du den Link auch dort öffnen.</p>
+          <a class="btn-tool hidden" data-app-hint="open" data-i18n="sharedLinks.openBtn">In der App öffnen</a>
         </div>
         <div class="homework-start-actions">
           <button id="settingsReceiveApplyBtn" type="button" class="btn-primary-action" data-i18n="settingsReceive.applyBtn">Übernehmen</button>
@@ -5024,8 +5048,10 @@
               <p id="deviceSyncJoinStatus" class="shared-link-status hidden" role="alert"></p>
               <p id="deviceSyncJoinHint" class="device-sync-hint" data-i18n="sync.joinHint">Dein Fortschritt auf diesem Gerät bleibt und kommt dazu. Name, Instrumente und Ziele kommen vom anderen Gerät.</p>
               <div id="deviceSyncAppHint" class="shared-settings-app-hint hidden">
-                <p data-i18n="sync.appHint">Hast du Lauscher als App installiert? Dann kopiere den Code und füge ihn dort ein: Konto → „Geräte abgleichen“.</p>
-                <button type="button" id="deviceSyncHintCopyBtn" class="btn-tool" data-i18n="sync.copyCodeBtn">Code kopieren</button>
+                <p data-app-hint="copy" data-i18n="sync.appHint">Hast du Lauscher als App installiert? Dann kopiere den Code und füge ihn dort ein: Konto → „Geräte abgleichen“.</p>
+                <button type="button" id="deviceSyncHintCopyBtn" class="btn-tool" data-app-hint="copy" data-i18n="sync.copyCodeBtn">Code kopieren</button>
+                <p data-app-hint="open" class="hidden" data-i18n="sharedLinks.openHint">Hast du die Lauscher-App? Dann kannst du den Link auch dort öffnen.</p>
+                <a class="btn-tool hidden" data-app-hint="open" data-i18n="sharedLinks.openBtn">In der App öffnen</a>
               </div>
               <button type="submit" id="deviceSyncJoinBtn" class="btn-secondary-action" data-i18n="sync.joinBtn">Gerät verbinden</button>
             </form>
@@ -5791,6 +5817,7 @@
   <script src="js/sync-merge.js"></script>
   <script src="js/device-sync.js"></script>
   <script src="js/settings-share.js"></script>
+  <script src="js/shared-links.js"></script>
   <script src="js/knowledge-bridge.js"></script>
   <script src="js/why-sound.js"></script>
 

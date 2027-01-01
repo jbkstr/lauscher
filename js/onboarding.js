@@ -397,6 +397,7 @@ function bindWelcomeOnboardingControls() {
   document.getElementById("welcomeSharedCopyBtn")?.addEventListener("click", () => {
     copyReceivedSettingsLink(_welcomeOnboardingState.shared?.payload);
   });
+  document.getElementById("welcomeHomeworkCopyBtn")?.addEventListener("click", () => copyReceivedSettingsLink(_welcomeOnboardingState.homework));
   document.getElementById("welcomeHomeworkLaunchBtn")?.addEventListener("click", launchWelcomeHomework);
   document.getElementById("welcomeHomeworkLaterBtn")?.addEventListener("click", postponeWelcomeHomework);
   ["welcomeStartNewBtn", "welcomeStartChildBtn", "welcomeStartKnownBtn"].forEach(id => {
@@ -584,7 +585,7 @@ function renderWelcomeSharedStep() {
     titleEl.classList.toggle("hidden", !shared.payload.title);
   }
   renderSharedSettingsList(document.getElementById("welcomeSharedList"), shared.payload.values, { baseline: shared.baseline, firstRun: true });
-  document.getElementById("welcomeSharedAppHint")?.classList.toggle("hidden", !shared.fromUrl || !shouldShowInstalledAppHint());
+  renderSharedLinkAppHint("welcomeSharedAppHint", { show: shared.fromUrl, hash: encodeHomeworkHash(shared.payload) });
 }
 
 function acceptWelcomeSharedSettings() {
@@ -647,6 +648,7 @@ function renderWelcomeHomeworkStep() {
   setText("welcomeHomeworkModeTitle", getHomeworkSummaryTitle(hw));
   renderHomeworkCardChips(document.getElementById("welcomeHomeworkChips"), hw);
   renderHomeworkNote("welcomeHomeworkNote", "welcomeHomeworkNoteText", hw);
+  renderSharedLinkAppHint("welcomeHomeworkAppHint", { show: true, hash: encodeHomeworkHash(hw) });
   const mascot = document.getElementById("welcomeHomeworkMascot");
   if (mascot) mascot.innerHTML = getMascotSVG("happy", { slot: "homework" });
 }
@@ -823,7 +825,14 @@ function openFirstRunOnboarding() {
   // Wer die Liste schon per Tastatur bedient, behält seinen Platz
   if (!document.activeElement?.closest?.("#welcomeLangList")) focusWelcomeStep(getActiveWelcomeWizardSteps()[startStep]);
   if (earlyLanguageBtn?.dataset?.welcomeLang && startStep === 0) selectWelcomeLanguage(earlyLanguageBtn.dataset.welcomeLang, earlyLanguageBtn);
+  // Ohne Sprachwahl gibt es keinen späteren Schritt, der einen Abgleich-Link aufnimmt
+  if (startStep > 0) openPendingDeviceSync();
   return true;
+}
+
+/** Steht im Assistenten noch die Sprachwahl an? Erst danach öffnet sich ein Abgleich-Link. */
+function isWelcomeLanguageStepOpen() {
+  return isWelcomeOnboardingOpen() && _welcomeOnboardingState.currentStep === 0;
 }
 
 function applyRestoredNativeAppState() {
@@ -917,6 +926,7 @@ function initStartupSplash() {
   const welcome = document.getElementById("welcomeOnboarding");
 
   const continueAfterRestoreCheck = () => {
+    markSharedLinksReady();
     if (isFirstRunOnboardingNeeded() && welcome) {
       if (splash) {
         splash.classList.add("splash-out");
