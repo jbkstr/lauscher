@@ -477,7 +477,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/guide-figures-tablature.js": "./js/guide-figures-tablature.js?h=b1200940c218&v=2",
   "./js/guide-figures-tab-exercises.js": "./js/guide-figures-tab-exercises.js?h=66db93b62faa&v=2",
   "./js/guide-figures-notation.js": "./js/guide-figures-notation.js?h=ae0dc2f8f6b2&v=2",
-  "./js/guide-figures-production.js": "./js/guide-figures-production.js?h=c1708b142a57&v=2",
+  "./js/guide-figures-production.js": "./js/guide-figures-production.js?h=e98ab6d8ca55&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=8a11ddb3eba7&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",

@@ -357,7 +357,7 @@ module.exports = t => {
     // Der Text spricht bei Stufe 2 von 1 kHz: Dort klingt die Absenkung
     assert.equal(getLex("GUIDE_MIX_EQ_EXAMPLES")[2][0], "1000");
     // Der Kompressor ebnet ein: Der Abstand zwischen lautem und leisem Schlag schrumpft mit der Stärke
-    const spread = key => { const curve = list(sb.getGuideCompCurve(key)); return Math.max(...curve) / curve[770]; };
+    const spread = key => { const curve = list(sb.getGuideCompCurve(key)); return Math.max(...curve) / curve[742]; };
     assert.ok(spread("off") > spread("medium") && spread("medium") > spread("heavy"));
     assert.ok(spread("slow") > spread("fast"), "langsames Attack lässt den Anschlag stehen");
   });

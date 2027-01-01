@@ -8,11 +8,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The 34 knowledge articles now also have their own pages in German and English, at `lauscher.app/wissen` and `lauscher.app/knowledge`, so search engines can find them and you can share a single article. Tap a listening example to open the same spot in Lauscher, or go straight to the matching exercise. In the app, the articles stay where they are and still work offline.
 
 **Improved**
-<<<<<<< HEAD
 - “How it works” is now something you try instead of something you read. For intervals, chords, cadences, melody, solfège, rhythm, modes, notation, production and all tablature exercises, a small sample task lets you listen, answer and compare. Pictures show what each level adds, and the buttons look just like they do in the exercise. The singing guide lets you hear the four warmup phases and compare the vocal ranges, and every playing symbol in the tablature guide can be tapped and heard, as far as it makes a sound of its own.
-=======
 - Lauscher opens faster in the browser. Lauschebär appears sooner on slow connections, and setup and the home screen are ready earlier on a first visit. Files only needed for exercises load right afterwards. If you tap before they arrive, Lauscher remembers the tap and carries on.
->>>>>>> origin/main
 - Lauscher is easier to find and to share. The page title now says what the app is for, search engines get a description and a sitemap, and links sent in a messenger show a preview picture with Lauschebär.
 - Each language now has its own address, such as `lauscher.app/en` or `lauscher.app/fr`. On a first visit, the app starts in that language, and links you share show a preview in yours. Your own language setting always comes first.
 

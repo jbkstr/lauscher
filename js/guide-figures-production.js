@@ -171,7 +171,7 @@ function getGuideCompCurve(key, ms = 1000) {
     return Math.pow(10, (input - reduction) / 20);
   });
   const loudness = Math.sqrt(out.reduce((sum, level) => sum + level * level, 0) / ms);
-  return out.map(level => level / loudness);
+  return out.slice(28).map(level => level / loudness); // ohne die Stille vor dem ersten Schlag
 }
 
 /** Wellenform je Fassung nebeneinander. items: [{ key, text, sub, isOn }], key null = noch offen */
