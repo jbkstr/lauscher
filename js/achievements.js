@@ -1112,7 +1112,11 @@ function addPracticeDaySeconds(stats, seconds, ts = Date.now()) {
     stats.practiceDaySeconds = {};
   }
   const secs = stats.practiceDaySeconds;
-  secs[key] = Math.min(PRACTICE_DAY_SECONDS_MAX, (Number(secs[key]) || 0) + n);
+  const before = Number(secs[key]) || 0;
+  secs[key] = Math.min(PRACTICE_DAY_SECONDS_MAX, before + n);
+  if (stats === state.profile?.achievements?.stats) {
+    queueHomeStaffArrival(key, before, secs[key]);
+  }
   const keys = Object.keys(secs);
   if (keys.length > PRACTICE_DAY_SECONDS_MAX_DAYS) {
     keys.sort().slice(0, keys.length - PRACTICE_DAY_SECONDS_MAX_DAYS).forEach(k => { delete secs[k]; });

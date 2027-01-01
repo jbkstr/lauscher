@@ -29293,7 +29293,7 @@ registerColocatedPhrases({
     no: "Ingen forbindelse med serveren. Prøv igjen senere.",
     pl: "Brak połączenia z serwerem. Spróbuj ponownie później.",
     uk: "Немає з’єднання із сервером. Спробуй ще раз пізніше.",
-    ur: "سرور سے رابطہ نہیں ہے۔ بعد میں دوبارہ کوشش کرو۔",
+    ur: "سرور سے رابطہ نہیں ہے۔ بعد میں دوبارہ کوشش کریں۔",
     tr: "Sunucuya bağlanılamıyor. Daha sonra yeniden dene.",
     ar: "لا يوجد اتصال بالخادم. حاول مرة أخرى لاحقًا.",
     sv: "Ingen anslutning till servern. Försök igen senare.",
