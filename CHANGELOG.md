@@ -8,13 +8,13 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - With practice statistics and progress hints enabled, a warm ripple reveals new notes on the home screen after 1, 5 and 15 minutes of active practice each day. With reduced motion, the notes appear immediately.
 - Already using Lauscher on another device? You can now connect a new one right during setup, just after choosing your language. Enter the code from your other device and your progress is there, without answering the setup questions.
 
-**Improved**
-- The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
-- The “Keys & Signatures” and “Circle of Fifths” theory pages now explain through ten interactive pictures. See why a scale needs sharps or flats, how far an accidental reaches, how a signature reveals its key, how the three minor scales differ and how many notes two keys share. Walk around the circle step by step, slide the block of six chords from key to key and follow progressions as paths.
-
 **Changed**
 - The staff on the home screen flows gently behind Lauschebär. A faint reflection occasionally passes over the lines and notes. Tap for a new thought to send a stronger ripple along the lines. Concert Hall adds broader, slower waves and a champagne sheen. Analog Studio adds a subtle pulse, a soft echo on tap and an amber reflection. Reduced motion keeps the staff still.
 - In Midnight Jazz, the lines swing gently under a honey-coloured reflection. In Sound Cosmos, an aurora glides across the drifting lines and new notes glow first in ice blue, then in gold.
+
+**Improved**
+- The “Chords” theory page explains more with pictures and less with text. Tap to compare how major, minor, diminished and augmented triads are stacked, look up 19 chord types on a keyboard, watch a note move to the top in each inversion, see the chords of a key and compare leaps with smooth voice leading. Every picture can be heard.
+- The “Keys & Signatures” and “Circle of Fifths” theory pages now explain through ten interactive pictures. See why a scale needs sharps or flats, how far an accidental reaches, how a signature reveals its key, how the three minor scales differ and how many notes two keys share. Walk around the circle step by step, slide the block of six chords from key to key and follow progressions as paths.
 
 ## 0.73.0-beta (Build 92) – 2027-01-01
 
