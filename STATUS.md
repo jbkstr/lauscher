@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 01.01.2027 | Claude 1 | „Tabs lesen“ Stufe 1 fragt nach der hervorgehobenen Saite und zeigt nur noch leere Saiten, so heißt der Ton immer wie die Saite. Gegriffene Töne ab Stufe 2. In den Apps mit dem nächsten Release. | offen |
+| 01.01.2027 | Claude 1 | „Tabs lesen“ Stufe 1 fragt nach der hervorgehobenen Saite und zeigt nur noch leere Saiten, so heißt der Ton immer wie die Saite. Gegriffene Töne ab Stufe 2. In den Apps mit dem nächsten Release. | [308](https://github.com/jbkstr/lauscher/pull/308) |
 | 01.01.2027 | Codex | Die Notenlinien der Startseite schwingen im Mitternachts-Jazz mit leichtem Swing und warmem Honiglicht. Im Klangkosmos wandert ein Polarlicht über die Linien und neue Noten wechseln von Eisblau zu Sternengold. In den Apps mit dem nächsten Release. | [302](https://github.com/jbkstr/lauscher/pull/302) |
 | 01.01.2027 | Codex | Die Notenlinien der Startseite bekommen im Konzertsaal längere Bögen und Champagnerlicht, im Analog-Studio einen leichten Puls, ein Echo beim Antippen und bernsteinfarbenes Licht. In den Apps mit dem nächsten Release. | [301](https://github.com/jbkstr/lauscher/pull/301) |
 | 01.01.2027 | Codex | Ein dezenter Lichtreflex wandert gelegentlich über die Notenlinien der Startseite. Er pausiert beim Scrollen und entfällt bei reduzierter Bewegung oder Hochkontrast. In den Apps mit dem nächsten Release. | [300](https://github.com/jbkstr/lauscher/pull/300) |
