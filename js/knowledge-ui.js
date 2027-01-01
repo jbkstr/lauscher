@@ -36,8 +36,12 @@ function stripKnowledgeHtmlToText(html) {
 
 function extractRefBodyTextForSearch(refKey) {
   try {
-    if (refKey === "intervals" && typeof getLocalizedIntervalEncyclopedia === "function") {
-      return getLocalizedIntervalEncyclopedia().map(i => `${i.symbol} ${i.name} ${i.mood} ${i.physics} ${i.songsAsc} ${i.songsDesc}`).join(" ");
+    const scalesPage = { intervals: renderIntervalsReferenceHTML, solfege: renderSolfegeReferenceHTML, modes: renderModesReferenceHTML }[refKey];
+    if (scalesPage) {
+      const html = scalesPage();
+      // Moll-Stufen erscheinen erst nach zwei Tipps und fehlen deshalb in den gesammelten Bildunterschriften
+      const minorSteps = refKey === "solfege" ? getLocalizedSolfegeMinorSteps().map(s => `${s.character} ${s.desc}`).join(" ") : "";
+      return stripKnowledgeHtmlToText(html + collectKnowledgeFigureCaptions(html) + minorSteps);
     }
     if (refKey === "chords" && typeof renderChordsReferenceHTML === "function") {
       const html = renderChordsReferenceHTML();
@@ -45,14 +49,6 @@ function extractRefBodyTextForSearch(refKey) {
     }
     if (refKey === "cadences" && typeof getLocalizedCadenceEncyclopedia === "function") {
       return getLocalizedCadenceEncyclopedia().map(c => `${c.tag} ${c.formula} ${c.name} ${c.whyItWorks} ${(c.songs || []).join(" ")}`).join(" ");
-    }
-    if (refKey === "solfege" && typeof getLocalizedSolfegeSteps === "function") {
-      const maj = getLocalizedSolfegeSteps() || [];
-      const min = typeof getLocalizedSolfegeMinorSteps === "function" ? (getLocalizedSolfegeMinorSteps() || []) : [];
-      return [...maj, ...min].map((s, i) => `${getSolfegeSyllableName(s.syllable, i < maj.length ? "major" : "minor")} ${s.name} ${s.character || ""} ${s.feel || ""}`).join(" ");
-    }
-    if (refKey === "modes" && typeof renderModesReferenceHTML === "function") {
-      return stripKnowledgeHtmlToText(renderModesReferenceHTML("all"));
     }
     if (refKey === "keys" && typeof renderKeysReferenceHTML === "function") {
       const html = renderKeysReferenceHTML();
@@ -618,92 +614,12 @@ function mountKnowledgeDetailsToggles() {
 /**
  * Öffnet eine der Referenz- oder Instrumentenkunde-Unterseiten im Wissens-Bereich
  */
-// Solfège & Tonstufen: zuletzt gewählte Tonart (Dur/Moll) für diese Sitzung
-let knowledgeSolfegeTonality = "major";
-
 // ---------- Detail-Renderer für openKnowledgeRef (je Wissensmodul eine eigene Funktion) ----------
 function renderKnowledgeRefIntervals(container) {
   state.knowledgeTitle = tr("Intervalle", "Intervals");
-  state.knowledgeSub = tr(
-    "Tippe auf „Frequenz“, um das Verhältnis einfach zu erklären",
-    "Tap any ratio badge to see how the frequency proportion works"
-  );
-
-  container.innerHTML = `
-    ${typeof getLocalizedIntervalNamingGuideHTML === "function" ? getLocalizedIntervalNamingGuideHTML() : ""}
-    <div class="k-filter-row" id="intervalRefFilterRow">
-      <button class="k-filter-pill active" data-ifilter="all" aria-pressed="true">${tr("Alle (15)", "All (15)")}</button>
-      <button class="k-filter-pill" data-ifilter="pure" aria-pressed="false">${tr("Rein & Stabil", "Pure & Stable")}</button>
-      <button class="k-filter-pill" data-ifilter="major" aria-pressed="false">${tr("Dur & Hell", "Major & Bright")}</button>
-      <button class="k-filter-pill" data-ifilter="minor" aria-pressed="false">${tr("Moll & Warm", "Minor & Warm")}</button>
-      <button class="k-filter-pill" data-ifilter="tension" aria-pressed="false">${tr("Spannung & Reibung", "Tension & Grit")}</button>
-    </div>
-    <div class="knowledge-list" id="intervalRefCards"></div>
-  `;
-
-  function renderIntervalCards(filterCat) {
-    const list = document.getElementById("intervalRefCards");
-    if (!list) return;
-    const items = getLocalizedIntervalEncyclopedia();
-    const filtered = filterCat === "all"
-      ? items
-      : items.filter(item => item.category === filterCat);
-
-    list.innerHTML = filtered.map((item, idx) => {
-      const tagClass = item.category === "pure" ? "tag-sage"
-        : (item.category === "minor" ? "tag-lilac" : "tag-peach");
-      const semiText = item.semitones === 1 ? tr("1 Halbton", "1 Semitone") : tf("{n} Halbtöne", "{n} Semitones", { n: item.semitones });
-      const symLabel = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(item.symbol) : item.symbol;
-      return `
-        <article class="knowledge-card">
-          <div class="k-card-top-row">
-            <span class="k-card-tag is-interval-tag ${tagClass}">${symLabel} • ${semiText}</span>
-            <button class="k-ratio-btn" data-toggle-ratio="${idx}" aria-expanded="false" title="${item.ratioExplain}">
-              <span>ⓘ ${tr("Frequenz", "Ratio")} ${item.ratio}</span>
-            </button>
-          </div>
-          <div id="ratioExplainBox_${idx}" class="k-ratio-explain-box hidden">
-            <strong>${tf("Was bedeutet {ratio}?", "What does {ratio} mean?", { ratio: item.ratio })}</strong><br>
-            ${item.ratioExplain}
-          </div>
-          <h4>${item.name}</h4>
-          <p><strong>${tr("Stimmung & Charakter:", "Character & Feel:")}</strong> ${item.mood}</p>
-          <p><strong>${tr("Physik:", "Acoustics:")}</strong> ${item.physics}</p>
-          <div class="k-meta-box">
-            <div><strong>${tr("Aufwärts:", "Ascending:")}</strong> ${item.songsAsc}</div>
-            <div><strong>${tr("Abwärts:", "Descending:")}</strong> ${item.songsDesc}</div>
-          </div>
-          <div class="k-btn-row">
-            <button class="btn-tool" data-play-int-asc="${item.semitones}">▶ ${tr("Aufwärts", "Ascending")}</button>
-            <button class="btn-tool" data-play-int-desc="${item.semitones}">▶ ${tr("Abwärts", "Descending")}</button>
-            <button class="btn-tool" data-play-int-harm="${item.semitones}">▶ ${tr("Gleichzeitig", "Harmonic")}</button>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    list.querySelectorAll("[data-toggle-ratio]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const box = document.getElementById(`ratioExplainBox_${btn.dataset.toggleRatio}`);
-        if (box) {
-          const isHidden = box.classList.toggle("hidden");
-          btn.classList.toggle("active", !isHidden);
-          btn.setAttribute("aria-expanded", String(!isHidden));
-        }
-      });
-    });
-
-    bindKnowledgeAudioButtons(list);
-  }
-
-  renderIntervalCards("all");
-
-  container.querySelectorAll("[data-ifilter]").forEach(pill => {
-    pill.addEventListener("click", () => {
-      container.querySelectorAll("[data-ifilter]").forEach(p => setToggleActive(p, p === pill));
-      renderIntervalCards(pill.dataset.ifilter);
-    });
-  });
+  state.knowledgeSub = getIntervalsReferenceCopy().sub;
+  container.innerHTML = renderIntervalsReferenceHTML();
+  bindKnowledgeAudioButtons(container);
 }
 
 function renderKnowledgeRefChords(container) {
@@ -869,141 +785,9 @@ function renderKnowledgeRefPhysics(container) {
 
 function renderKnowledgeRefSolfege(container) {
   state.knowledgeTitle = tr("Solfège & Tonstufen", "Solfège & Scale Degrees");
-
-  // Dur & Moll: Moll nutzt wie die Solfège-Übungen Do-basiertes Solfège (Me, Le, Te) und die Moll-Kadenz i – VI – iv – V
-  const renderSolfegeCards = (tonality = "major") => {
-    const isMinor = tonality === "minor";
-    state.knowledgeSub = isMinor
-      ? tr("Moll-Kadenz (i–VI–iv–V) + Stufe + Auflösung zur Tonika", "Minor cadence (i–VI–iv–V) + scale degree + resolution to tonic", {
-        fr: "Cadence mineure (i–VI–iv–V) + degré + résolution vers la tonique",
-        es: "Cadencia menor (i–VI–iv–V) + grado + resolución a la tónica",
-        it: "Cadenza minore (i–VI–iv–V) + grado + risoluzione alla tonica", nl: "Mineurcadens (i–VI–iv–V) + trap + oplossing naar de tonica",
-        da: "Molkadence (i–VI–iv–V) + trin + opløsning til tonika",
-        no: "Mollkadens (i–VI–iv–V) + trinn + oppløsning til tonika",
-        pl: "Kadencja molowa (i–VI–iv–V) + stopień + rozwiązanie do toniki",
-        cs: "Mollová kadence (i–VI–iv–V) + stupeň + rozvod do tóniky",
-        tr: "Minör kadans (i–VI–iv–V) + derece + toniğe çözülme",
-        uk: "Мінорна каденція (i–VI–iv–V) + ступінь + розв’язання до тоніки",
-        ur: "مائنر کیڈنس (i–VI–iv–V) + درجہ + ٹانک کی طرف حل",
-        ar: "قفلة صغيرة (i–VI–iv–V) + درجة + حلّ إلى القرار",
-        sv: "Mollkadens (i–VI–iv–V) + skalsteg + upplösning till tonikan",
-        el: "Πτώση σε ελάσσονα (i–VI–iv–V) + βαθμίδα + λύση στην τονική",
-        fi: "Mollikadenssi (i–VI–iv–V) + asteikon sävel + purkaus toonikaan",
-        pt: "Cadência menor (i–VI–iv–V) + grau + resolução na tônica",
-        ja: "短調のカデンツ（i–VI–iv–V）＋音階の音＋主音への解決",
-        ko: "단조 종지 (i–VI–iv–V) + 음도 + 으뜸음으로 해결",
-        hu: "Moll kadencia (i–VI–iv–V) + fok + oldás a tonikára"
-      })
-      : tr("Kadenz (I–vi–IV–V) + Stufe + Auflösung zur Tonika", "Cadence (I–vi–IV–V) + scale degree + resolution to tonic");
-    knowledgeSolfegeTonality = isMinor ? "minor" : "major";
-    if (state.currentView === "knowledge-detail") state.updateHeaderSubtext();
-
-    const steps = isMinor ? getLocalizedSolfegeMinorSteps() : getLocalizedSolfegeSteps();
-    const sylName = step => getSolfegeSyllableName(step.syllable, isMinor ? "minor" : "major");
-    const introHtml = isMinor
-      ? `
-        <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38;">
-          ${tr(
-            "Jedes Beispiel spielt zuerst eine Moll-Kadenz (<strong>i – VI – iv – V</strong>), damit dein Ohr das Moll-Zuhause kennt. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts über Le und Te!",
-            "Each example opens with a minor cadence (<strong>i – VI – iv – V</strong>) so your ear knows its minor home. After a short pause, you hear the scale degree followed by its <strong>resolution back to Do</strong> — downward from <em>Do–Fa</em> and upward from <em>Sol</em> through Le and Te!",
-            {
-              fr: "Chaque exemple commence par une cadence mineure (<strong>i – VI – iv – V</strong>) pour que ton oreille connaisse sa maison mineure. Après une pause, tu entends le degré puis sa <strong>résolution vers la tonique (Do)</strong> : vers le bas de <em>Do à Fa</em>, vers le haut à partir de <em>Sol</em> par Le et Te !",
-              es: "Cada ejemplo empieza con una cadencia menor (<strong>i – VI – iv – V</strong>) para que tu oído conozca su hogar menor. Tras una pausa oyes el grado y después su <strong>resolución a la tónica (Do)</strong>: hacia abajo de <em>Do a Fa</em>, hacia arriba desde <em>Sol</em> pasando por Le y Te.",
-              it: "Ogni esempio inizia con una cadenza minore (<strong>i – VI – iv – V</strong>), così il tuo orecchio conosce la sua casa minore. Dopo una pausa senti il grado e poi la sua <strong>risoluzione alla tonica (Do)</strong>: verso il basso da <em>Do a Fa</em>, verso l’alto da <em>Sol</em> passando per Le e Te!", nl: "Elk voorbeeld begint met een mineurcadens (<strong>i – VI – iv – V</strong>) zodat je oor zijn thuis in mineur kent. Na een pauze hoor je de trap en daarna de <strong>oplossing naar de tonica (Do)</strong>: omlaag van <em>Do naar Fa</em>, omhoog vanaf <em>Sol</em> via Le en Te!",
-              da: "Lyt til molkadencen <strong>i – VI – iv – V</strong>, og forestil dig grundtonen Do. Efter pausen hører du et trin og derefter <strong>vejen tilbage til Do</strong>. Fra <em>Re, Me og Fa</em> går du nedad, fra <em>Sol, Le og Te</em> opad. Hører du Do, gentager du tonen.",
-              no: "Hvert eksempel begynner med en mollkadens (<strong>i – VI – iv – V</strong>) slik at øret ditt kjenner sitt hjem i moll. Etter en pause hører du trinnet og deretter <strong>oppløsningen til tonika (Do)</strong>: nedover fra <em>Do til Fa</em>, oppover fra <em>Sol</em> via Le og Te!",
-              pl: "Każdy przykład zaczyna się kadencją molową (<strong>i – VI – iv – V</strong>), aby twoje ucho poznało molowy dom. Po pauzie słyszysz dany stopień, a potem jego <strong>rozwiązanie do toniki (Do)</strong>: w dół od <em>Do do Fa</em>, w górę od <em>Sol</em> przez Le i Te!",
-              cs: "Každá ukázka nejdřív zahraje mollovou kadenci (<strong>i – VI – iv – V</strong>), aby tvůj sluch poznal, kde je v moll doma. Po pauze uslyšíš daný stupeň – a po něm jeho <strong>rozvod do tóniky (Do)</strong>: od <em>Do po Fa</em> dolů, od <em>Sol</em> nahoru přes Le a Te!",
-              tr: "Her örnek önce bir minör kadansla (<strong>i – VI – iv – V</strong>) başlar; böylece kulağın minör yuvasını tanır. Kısa bir aradan sonra dereceyi ve ardından <strong>toniğe (Do) çözülmesini</strong> duyarsın: <em>Do–Fa</em> arası aşağı, <em>Sol</em>’den itibaren Le ve Te üzerinden yukarı!",
-              uk: "Кожен приклад починається з мінорної каденції (<strong>i – VI – iv – V</strong>), щоб твій слух знав мінорний дім. Після паузи ти чуєш ступінь, а потім його <strong>розв’язання до тоніки (Do)</strong>: униз від <em>Do до Fa</em>, угору від <em>Sol</em> через Le і Te!",
-              ur: "ہر مثال پہلے ایک مائنر کیڈنس (<strong>i – VI – iv – V</strong>) بجاتی ہے تاکہ آپ کا کان مائنر گھر کو پہچان لے۔ وقفے کے بعد آپ متعلقہ درجہ اور پھر اس کا <strong>ٹانک (Do) کی طرف حل</strong> سنتے ہیں: <em>Do سے Fa</em> تک نیچے، <em>Sol</em> سے Le اور Te کے راستے اوپر!",
-              ar: "يبدأ كل مثال بقفلة صغيرة (<strong>i – VI – iv – V</strong>) لتتعرّف أذنك على البيت الصغير. بعد وقفة تسمع الدرجة ثم <strong>حلّها إلى القرار (Do)</strong>: هبوطًا من <em>Do إلى Fa</em>، وصعودًا من <em>Sol</em> عبر Le وTe!",
-              sv: "Varje exempel börjar med en mollkadens (<strong>i – VI – iv – V</strong>) så att örat vet var det är hemma i moll. Efter en kort paus hör du skalsteget och sedan dess <strong>upplösning tillbaka till Do</strong> – nedåt från <em>Do–Fa</em> och uppåt från <em>Sol</em> via Le och Te!",
-              el: "Κάθε παράδειγμα ξεκινά με μια πτώση σε ελάσσονα (<strong>i – VI – iv – V</strong>), για να γνωρίσει το αυτί σου το ελάσσονα σπίτι του. Μετά από μια μικρή παύση ακούς τη βαθμίδα και έπειτα τη <strong>λύση της πίσω στο Do</strong>: από <em>Do–Fa</em> προς τα κάτω και από <em>Sol</em> προς τα πάνω, μέσω Le και Te!",
-              fi: "Jokainen esimerkki alkaa mollikadenssilla (<strong>i – VI – iv – V</strong>), jotta korvasi löytää mollin kodin. Lyhyen tauon jälkeen kuulet asteikon sävelen ja sitten sen <strong>purkauksen takaisin do-säveleen</strong> – sävelistä <em>Do–Fa</em> alaspäin ja sävelestä <em>Sol</em> ylöspäin Len ja Ten kautta!",
-              pt: "Cada exemplo começa com uma cadência menor (<strong>i – VI – iv – V</strong>), para o ouvido saber onde é a sua casa em menor. Depois de uma pequena pausa, você ouve o grau e em seguida a <strong>resolução de volta ao Do</strong>: descendo de <em>Do–Fa</em> e subindo a partir de <em>Sol</em> por Le e Te!",
-              ja: "どの例も、まず短調のカデンツ（<strong>i – VI – iv – V</strong>）が鳴り、短調の「家」が耳に定まります。短い間のあとに音階の音が鳴り、続けて<strong>主音のラへ解決</strong>します。<em>ラ〜レ</em>からは下へ、<em>ミ</em>からはファとソを通って上へ向かいます。",
-              ko: "모든 예시는 먼저 단조 종지(<strong>i – VI – iv – V</strong>)로 시작해서 귀에 단조의 ‘집’을 알려 줘요. 잠깐 쉰 뒤 음계의 한 음이 울리고, 이어서 <strong>으뜸음 라로 해결</strong>돼요. <em>라~레</em>에서는 아래로, <em>미</em>부터는 파와 솔을 지나 위로 올라가요.",
-              hu: "Minden példa moll kadenciával kezdődik (<strong>i – VI – iv – V</strong>), hogy a füled ismerje a moll otthonát. Egy szünet után hallod az adott fokot, majd <strong>az oldását a tonikára (lá)</strong>: <em>lá-tól ré-ig</em> lefelé, <em>mi-től</em> felfelé, a fá és a szó érintésével!"
-            }
-          )}
-        </p>
-        <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38; margin-top:0.35rem;">
-          ${tr(
-            "Wie in den Solfège-Übungen nutzt Lauscher in Moll <strong>Do-basiertes Solfège</strong>: Der Grundton heißt immer Do, die drei erniedrigten Stufen heißen <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) und <strong>Te</strong> (♭7).",
-            "Just like the solfège exercises, Lauscher uses <strong>Do-based solfège</strong> in minor: the root is always Do, and the three lowered degrees are called <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) and <strong>Te</strong> (♭7).",
-            {
-              fr: "Comme dans les exercices de solfège, Lauscher utilise en mineur un <strong>solfège basé sur Do</strong> : la tonique s’appelle toujours Do, et les trois degrés abaissés s’appellent <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) et <strong>Te</strong> (♭7).",
-              es: "Igual que en los ejercicios de solfeo, Lauscher usa en menor un <strong>solfeo basado en Do</strong>: la tónica siempre se llama Do, y los tres grados rebajados se llaman <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) y <strong>Te</strong> (♭7).",
-              it: "Come negli esercizi di solfeggio, in minore Lauscher usa un <strong>solfeggio basato su Do</strong>: la tonica si chiama sempre Do e i tre gradi abbassati si chiamano <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) e <strong>Te</strong> (♭7).", nl: "Net als bij de solfège-oefeningen gebruikt Lauscher in mineur een <strong>solfège op basis van Do</strong>: de grondtoon heet altijd Do en de drie verlaagde trappen heten <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) en <strong>Te</strong> (♭7).",
-              da: "Præcis som i solfège-øvelserne bruger Lauscher i mol en <strong>Do-baseret solfège</strong>: grundtonen hedder altid Do, og de tre sænkede trin hedder <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) og <strong>Te</strong> (♭7).",
-              no: "Akkurat som i solfège-øvelsene bruker Lauscher i moll en <strong>Do-basert solfège</strong>: grunntonen heter alltid Do, og de tre senkede trinnene heter <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) og <strong>Te</strong> (♭7).",
-              pl: "Tak jak w ćwiczeniach solfeżowych, Lauscher używa w molu <strong>solfeżu opartego na Do</strong>: tonika zawsze nazywa się Do, a trzy obniżone stopnie to <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) i <strong>Te</strong> (♭7).",
-              cs: "Stejně jako ve cvičeních solmizace používá Lauscher v moll <strong>solmizaci se základem Do</strong>: základní tón se vždy jmenuje Do a tři snížené stupně se jmenují <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) a <strong>Te</strong> (♭7).",
-              tr: "Solfej alıştırmalarında olduğu gibi Lauscher minörde <strong>Do tabanlı solfej</strong> kullanır: Tonik her zaman Do’dur, pesleştirilmiş üç derece ise <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) ve <strong>Te</strong> (♭7) adını alır.",
-              uk: "Як і у вправах сольфеджіо, Lauscher у мінорі використовує <strong>сольфеджіо від Do</strong>: тоніка завжди називається Do, а три знижені ступені — <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) і <strong>Te</strong> (♭7).",
-              ur: "سولفیج مشقوں کی طرح Lauscher مائنر میں <strong>Do پر مبنی سولفیج</strong> استعمال کرتا ہے: بنیادی سُر ہمیشہ Do کہلاتا ہے، اور تین نیچے کیے گئے درجے <strong>Me</strong> (♭3)، <strong>Le</strong> (♭6) اور <strong>Te</strong> (♭7) کہلاتے ہیں۔",
-              ar: "كما في تمارين الصولفيج، يستخدم Lauscher في السلم الصغير <strong>صولفيج قائمًا على Do</strong>: يُسمّى القرار دائمًا Do، وتُسمّى الدرجات الثلاث المخفّضة <strong>Me</strong> (♭3) و<strong>Le</strong> (♭6) و<strong>Te</strong> (♭7).",
-              sv: "Precis som i solfègeövningarna använder Lauscher <strong>do-baserad solfège</strong> i moll: grundtonen är alltid Do, och de tre sänkta stegen heter <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) och <strong>Te</strong> (♭7).",
-              el: "Όπως και στις ασκήσεις σολφέζ, ο Lauscher χρησιμοποιεί στην ελάσσονα <strong>σολφέζ με βάση το Do</strong>: η θεμέλιος είναι πάντα Do και οι τρεις χαμηλωμένες βαθμίδες λέγονται <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) και <strong>Te</strong> (♭7).",
-              fi: "Kuten solmisaatioharjoituksissa, Lauscher käyttää mollissakin <strong>do-pohjaista solmisaatiota</strong>: perussävel on aina Do, ja kolmen alennetun asteen nimet ovat <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) ja <strong>Te</strong> (♭7).",
-              pt: "Assim como nos exercícios de solfejo, o Lauscher usa em menor o <strong>solfejo com Do como tônica</strong>: a tônica é sempre Do, e os três graus abaixados se chamam <strong>Me</strong> (♭3), <strong>Le</strong> (♭6) e <strong>Te</strong> (♭7).",
-              ja: "日本の音楽の授業と同じように、短調では<strong>主音を「ラ」</strong>と読みます。長調と同じ階名をそのまま使うので、第3音は<strong>ド</strong>（♭3）、第6音は<strong>ファ</strong>（♭6）、第7音は<strong>ソ</strong>（♭7）です。和声短音階の導音はソ♯になります。",
-              ko: "한국의 음악 수업에서처럼 단조에서는 <strong>으뜸음을 ‘라’</strong>로 읽어요. 장조와 같은 계이름을 그대로 쓰기 때문에 제3음은 <strong>도</strong>(♭3), 제6음은 <strong>파</strong>(♭6), 제7음은 <strong>솔</strong>(♭7)이 돼요. 화성단음계의 이끎음은 솔♯이에요.",
-              hu: "A magyar szolfézsórákhoz hasonlóan mollban az <strong>alaphang a lá</strong>: ugyanazokat a szótagokat használod, mint dúrban. Így a III. fok <strong>dó</strong> (♭3), a VI. fok <strong>fá</strong> (♭6), a VII. fok <strong>szó</strong> (♭7). Összhangzatos mollban a vezetőhang <strong>szi</strong>."
-            }
-          )}
-        </p>`
-      : `
-        <p style="font-size:0.77rem; color:var(--raccoon-dark); line-height:1.38;">
-          ${tr(
-            "Jedes Beispiel spielt zuerst eine Kadenz (<strong>I – vi – IV – V</strong>), damit dein Ohr weiß, wo „zu Hause“ ist. Nach einer Pause hörst du die jeweilige Stufe – und danach ihre natürliche <strong>Auflösung zur Tonika (Do)</strong>: Von <em>Do bis Fa</em> abwärts, ab <em>Sol</em> aufwärts!",
-            "Each example opens with a cadence (<strong>I – vi – IV – V</strong>) to anchor your ear in the key. After a short pause, you hear the scale degree followed by its natural <strong>resolution back to Do</strong> — downward from <em>Do–Fa</em> and upward from <em>Sol–Ti</em>!"
-          )}
-        </p>`;
-
-    container.innerHTML = `
-      <div class="k-filter-row" role="group" aria-label="${escapeHtml(tr("Dur", "Major"))} / ${escapeHtml(tr("Moll", "Minor"))}">
-        <button type="button" class="k-filter-pill ${isMinor ? "" : "active"}" data-solf-tonality="major" aria-pressed="${!isMinor}">${escapeHtml(tr("Dur", "Major"))} <span dir="ltr">(${getSolfegeSyllableName("Do", "major")} – ${getSolfegeSyllableName("Ti", "major")})</span></button>
-        <button type="button" class="k-filter-pill ${isMinor ? "active" : ""}" data-solf-tonality="minor" aria-pressed="${isMinor}">${escapeHtml(tr("Moll", "Minor"))} <span dir="ltr">(${getSolfegeSyllableName("Do", "minor")} – ${getSolfegeSyllableName("Te", "minor")})</span></button>
-      </div>
-      <div class="article-highlight-box" style="margin-bottom:0.2rem;">
-        <h4>${tr("So funktionieren die Hörbeispiele hier:", "How these audio examples work:")}</h4>
-        ${introHtml}
-      </div>
-      <div class="knowledge-list">
-        ${steps.map(step => `
-          <article class="knowledge-card">
-            <div class="k-card-top-row">
-              <span class="k-card-tag tag-${step.color}">${step.degree}</span>
-              <span class="k-ratio-chip">${sylName(step)}</span>
-            </div>
-            <h4>${sylName(step)} – ${step.character}</h4>
-            <p>${step.desc}</p>
-            <div class="k-song-ref">
-              <strong>${tr("Auflösungsweg:", "Resolution path:")}</strong> ${step.resolveDesc}
-            </div>
-            <div class="k-btn-row">
-              <button class="btn-tool" data-play-solfege-functional="${step.semitones}" data-resolve-path="${step.resolvePath.join(",")}" data-solfege-tonality="${isMinor ? "minor" : "major"}">
-                ▶ ${tf("Kadenz + „{s}“ + Auflösung hören", "Cadence + “{s}” + Resolution", { s: sylName(step) })}
-              </button>
-            </div>
-          </article>
-        `).join("")}
-      </div>
-    `;
-
-    bindKnowledgeAudioButtons(container);
-    container.querySelectorAll("[data-solf-tonality]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        const next = pill.dataset.solfTonality === "minor" ? "minor" : "major";
-        if (next === tonality) return;
-        if (typeof stopPlayback === "function") stopPlayback();
-        renderSolfegeCards(next);
-      });
-    });
-  };
-  renderSolfegeCards(knowledgeSolfegeTonality);
+  state.knowledgeSub = getSolfegeReferenceCopy().sub;
+  container.innerHTML = renderSolfegeReferenceHTML();
+  bindKnowledgeAudioButtons(container);
 }
 
 function renderKnowledgeRefRhythm(container) {
@@ -1069,17 +853,8 @@ function renderKnowledgeRefVocals(container) {
 function renderKnowledgeRefModes(container) {
   state.knowledgeTitle = tr("Modi & Tonleitern", "Modes & Scales");
   state.knowledgeSub = tr("Kirchentonarten, Charaktertöne & musikalische Funktion", "Church modes, color notes & musical function");
-
-  const renderModeCards = (filter = "all") => {
-    container.innerHTML = renderModesReferenceHTML(filter);
-    bindKnowledgeAudioButtons(container);
-    container.querySelectorAll("[data-mfilter]").forEach(pill => {
-      pill.addEventListener("click", () => {
-        renderModeCards(pill.dataset.mfilter);
-      });
-    });
-  };
-  renderModeCards("all");
+  container.innerHTML = renderModesReferenceHTML();
+  bindKnowledgeAudioButtons(container);
 }
 
 function renderKnowledgeRefKeys(container) {
