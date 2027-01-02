@@ -75,31 +75,40 @@ def git_lastmod(*rel_paths: str) -> str:
 
 
 def load_article_meta() -> tuple[dict[str, str], list[list[tuple[str, str]]]]:
-    """Liest Änderungsdaten und DE/EN-Alternate-Paare aus knowledge-pages/pages.json."""
+    """Liest Änderungsdaten und 21-sprachige Alternate-Gruppen aus knowledge-pages/pages.json + locales.json."""
     path = ROOT / "knowledge-pages" / "pages.json"
-    if not path.is_file():
+    locales_path = ROOT / "knowledge-pages" / "locales.json"
+    if not path.is_file() or not locales_path.is_file():
         return {}, []
     data = json.loads(path.read_text(encoding="utf-8"))
+    locales = json.loads(locales_path.read_text(encoding="utf-8"))
     lastmods: dict[str, str] = {}
-    pairs: list[list[tuple[str, str]]] = []
+    groups: list[list[tuple[str, str]]] = []
     latest = ""
     for entry in data.values():
         mod = entry.get("modified", "")
         if mod and mod > latest:
             latest = mod
-        de_slug = entry.get("de", [None])[0]
         en_slug = entry.get("en", [None])[0]
-        if de_slug and mod:
-            lastmods[f"wissen/{de_slug}"] = mod
-        if en_slug and mod:
-            lastmods[f"en/knowledge/{en_slug}"] = mod
-        if de_slug and en_slug:
-            pairs.append([("de", f"wissen/{de_slug}"), ("en", f"en/knowledge/{en_slug}"), ("x-default", f"en/knowledge/{en_slug}")])
-    if latest:
-        lastmods["wissen"] = latest
-        lastmods["en/knowledge"] = latest
-    pairs.insert(0, [("de", "wissen"), ("en", "en/knowledge"), ("x-default", "en/knowledge")])
-    return lastmods, pairs
+        if not en_slug:
+            continue
+        group: list[tuple[str, str]] = []
+        for code, cfg in locales.items():
+            slug = (entry.get(code) or [en_slug])[0]
+            addr = f"{cfg['folder']}/{slug}"
+            if mod:
+                lastmods[addr] = mod
+            group.append((cfg["htmlLang"], addr))
+        group.append(("x-default", f"{locales['en']['folder']}/{en_slug}"))
+        groups.append(group)
+    hub_group: list[tuple[str, str]] = []
+    for code, cfg in locales.items():
+        if latest:
+            lastmods[cfg["folder"]] = latest
+        hub_group.append((cfg["htmlLang"], cfg["folder"]))
+    hub_group.append(("x-default", locales["en"]["folder"]))
+    groups.insert(0, hub_group)
+    return lastmods, groups
 
 
 def read_android_release(site: Path) -> dict | None:
@@ -314,10 +323,11 @@ def localize_welcome_screen(html: str, lang: str, text: dict[str, str], source: 
         f'<p id="welcomeIntroDesc" class="welcome-intro-desc">{html_lib.escape(desc)}</p>',
         source,
     )
+    site_links = EN_SITE_LINKS.replace('href="/en/knowledge" data-site-link="en/knowledge"', f'href="/{lang}/knowledge" data-site-link="{lang}/knowledge"')
     html = sub_once(
         html,
         r'[ \t]*<nav id="welcomeSiteLinks"[\s\S]*?</nav>',
-        EN_SITE_LINKS,
+        site_links,
         source,
     )
     # Passende Sprache in #welcomeLangList nach oben ziehen und optisch hervorheben
@@ -696,7 +706,7 @@ def build_site(site: Path) -> None:
     for page in pages:
         if not page:
             continue
-        if page.startswith("wissen/") or page.startswith("en/knowledge/"):
+        if page.startswith("wissen/") or re.match(r"^[a-z]{2}/knowledge/", page):
             prefix = page.rsplit("/", 1)[0]
             rule = f"/{prefix}/:page/ /{prefix}/:page 301\n"
             if rule not in dynamic_prefixes:

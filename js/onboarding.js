@@ -820,7 +820,7 @@ function syncWelcomeIntroAndLinks() {
   const base = inApp ? (typeof LAUSCHER_WEB_URL === "string" ? LAUSCHER_WEB_URL : "https://lauscher.app/") : "/";
   const paths = lang === "de"
     ? ["wissen", "entdecken", "lehrkraefte", "android", "imprint.html", "privacy.html"]
-    : ["en/knowledge", "en/discover", "en/teachers", "en/android", "imprint.html?lang=en", "privacy.html?lang=en"];
+    : [`${lang}/knowledge`, "en/discover", "en/teachers", "en/android", "en/imprint", "en/privacy"];
   nav.querySelectorAll("a[data-site-link]").forEach((a, i) => {
     const rel = paths[i] || a.dataset.siteLink;
     a.dataset.siteLink = rel;

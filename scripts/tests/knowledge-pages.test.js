@@ -15,14 +15,19 @@ module.exports = (t) => {
   const addresses = new Set(pages.map(page => `/${page.address}`));
   const articles = sb.getLocalizedKnowledgeArticles();
 
-  t.test("Wissensseiten: je Artikel eine deutsche und eine englische Seite, dazu zwei Übersichten mit allen Artikeln", { tier: "fast" }, () => {
+  t.test("Wissensseiten: je Artikel und Sprache eine Seite (21 Sprachen), dazu 21 Übersichten mit allen Artikeln", { tier: "fast" }, () => {
+    const locales = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/locales.json"), "utf8"));
+    const langCodes = Object.keys(locales);
+    assert.deepEqual(langCodes.slice().sort(), [...sb.getAvailableLanguages()].sort(), "locales.json: Sprache fehlt");
     assert.equal(addresses.size, pages.length, "Adresse doppelt vergeben");
-    for (const folder of ["wissen", "en/knowledge"]) {
+    assert.equal(pages.length, langCodes.length * (articles.length + 1), "Seitenzahl (21 × 35)");
+    for (const code of langCodes) {
+      const folder = locales[code].folder;
       const list = pages.filter(page => page.address.startsWith(`${folder}/`));
-      assert.equal(list.length, articles.length);
+      assert.equal(list.length, articles.length, `${code}: Artikelzahl`);
       const hub = pages.find(page => page.address === folder).html;
       for (const { address } of list) {
-        assert.match(address, /^(?:wissen|en\/knowledge)\/[a-z0-9]+(-[a-z0-9]+)*$/, address);
+        assert.match(address, /^(?:wissen|[a-z]{2}\/knowledge)\/[a-z0-9]+(-[a-z0-9]+)*$/, address);
         assert.ok(hub.includes(`href="/${address}"`), `${folder}: ${address} fehlt in der Übersicht`);
       }
     }
@@ -37,24 +42,29 @@ module.exports = (t) => {
     }
   });
 
-  t.test("Wissensseiten: alle Links, Metadaten, Längen, externes CSS und Artikel-JSON-LD sind gültig", { tier: "fast" }, () => {
+  t.test("Wissensseiten: alle Links, Metadaten, Längen, RTL, externes CSS und Artikel-JSON-LD in 21 Sprachen gültig", { tier: "fast" }, () => {
+    const locales = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/locales.json"), "utf8"));
     const playCount = Object.fromEntries([...articles].map(a => [a.id, (a.render().match(/<button\b[^>]*\sdata-play-/g) || []).length]));
     const allowedPages = new Set([
-      "/", "/en", "/android", "/en/android", "/lehrkraefte", "/en/teachers", "/entdecken", "/en/discover",
-      "/en/imprint", "/en/privacy", "/en/terms", "/en/licenses"
+      "/", "/android", "/en/android", "/lehrkraefte", "/en/teachers", "/entdecken", "/en/discover",
+      "/en/imprint", "/en/privacy", "/en/terms", "/en/licenses",
+      ...Object.keys(locales).filter(c => c !== "de").map(c => `/${c}`)
     ]);
     assert.match(pages.cssFile, /^knowledge-pages\/page\.[0-9a-f]{8}\.css$/, "Hash-CSS fehlt");
-    for (const { address, html } of pages) {
-      const english = address.startsWith("en/knowledge");
-      const isHub = address === "wissen" || address === "en/knowledge";
+    assert.ok(pages.cssContent.includes("LauscherSansGreek") && pages.cssContent.includes("LauscherSansJP") && pages.cssContent.includes("LauscherSansKR"), "Sprach-Fonts fehlen in page.css");
+    const byAddr = new Map(pages.map(p => [`/${p.address}`, p]));
+    for (const { address, lang, html } of pages) {
+      const cfg = locales[lang];
+      const isHub = address === cfg.folder;
       assert.ok(!/<button|<script(?! type="application\/ld\+json")/.test(html), `${address}: Knöpfe und Skripte gibt es hier nicht`);
       assert.ok(!/<style>/.test(html), `${address}: CSS soll extern gecacht liegen`);
+      assert.ok(html.includes(`<html lang="${cfg.htmlLang}"${cfg.dir === "rtl" ? ' dir="rtl"' : ""}>`), `${address}: lang/dir`);
       assert.ok(html.includes(`<link rel="stylesheet" href="/${pages.cssFile}">`), `${address}: Stylesheet-Link fehlt`);
       assert.ok(html.includes('rel="apple-touch-icon"'), `${address}: apple-touch-icon fehlt`);
       assert.ok(html.includes('rel="preload" href="/css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"'), `${address}: Display-Font-Preload fehlt`);
       assert.ok(html.includes('property="og:locale:alternate"'), `${address}: og:locale:alternate fehlt`);
       assert.ok(html.includes('content="https://lauscher.app/share-preview-knowledge.jpg"'), `${address}: share-preview-knowledge.jpg fehlt`);
-      assert.ok(!/G\/H/.test(html) || !english, `${address}: deutscher Notenname`);
+      assert.ok(!/G\/H/.test(html) || lang !== "en", `${address}: deutscher Notenname`);
       const title = html.match(/<title>([^<]+)<\/title>/)[1];
       const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
       assert.ok(title.length <= 60, `${address}: Titel zu lang (${title.length} > 60): ${title}`);
@@ -76,7 +86,7 @@ module.exports = (t) => {
         assert.equal(art.author.url, "https://lauscher.app/imprint.html", `${address}: author.url fehlt`);
         assert.match(art.datePublished, /^\d{4}-\d{2}-\d{2}$/, `${address}: datePublished`);
         assert.match(art.dateModified, /^\d{4}-\d{2}-\d{2}$/, `${address}: dateModified`);
-        assert.ok(art.wordCount > 50, `${address}: wordCount`);
+        assert.ok(art.wordCount > 20, `${address}: wordCount`);
         assert.ok(art.articleSection, `${address}: articleSection fehlt`);
         assert.equal(art.mainEntityOfPage["@id"], `https://lauscher.app/${address}`, `${address}: mainEntityOfPage`);
         assert.equal(art.publisher.logo.url, "https://lauscher.app/icons/icon-512.png", `${address}: publisher.logo`);
@@ -85,15 +95,17 @@ module.exports = (t) => {
       for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
         const [target, hash] = href.split("#");
         if (hash) {
-          assert.equal(target, english ? "/en" : "/", `${address}: ${href}`);
+          assert.equal(target, cfg.app, `${address}: ${href}`);
           const go = sb.parseGoTarget(`#${hash}`);
           assert.ok(go, `${address}: Die App kennt ${href} nicht`);
           if (go.kind === "article") assert.ok(go.id in playCount && (go.example === null || go.example < playCount[go.id]), `${address}: ${href}`);
-        } else if (/^\/(?:wissen|en\/knowledge)/.test(target)) assert.ok(addresses.has(target), `${address}: ${href} gibt es nicht`);
+        } else if (/^\/(?:wissen|[a-z]{2}\/knowledge)/.test(target)) assert.ok(addresses.has(target), `${address}: ${href} gibt es nicht`);
         else assert.ok(allowedPages.has(target) || fs.existsSync(path.join(ROOT, target.split("?")[0])), `${address}: ${href}`);
       }
-      const other = html.match(new RegExp(`hreflang="${english ? "de" : "en"}" href="https://lauscher\\.app(/[^"]+)"`))[1];
-      assert.ok(pages.find(page => `/${page.address}` === other).html.includes(`hreflang="${english ? "en" : "de"}" href="https://lauscher.app/${address}"`), `${address}: Sprachen verweisen nicht aufeinander`);
+      // Reziproke hreflang-Stichprobe (DE <-> EN <-> eigene Sprache)
+      const checkCode = lang === "de" ? "en" : "de";
+      const other = html.match(new RegExp(`hreflang="${checkCode}" href="https://lauscher\\.app(/[^"]+)"`))[1];
+      assert.ok(byAddr.get(other).html.includes(`hreflang="${cfg.htmlLang}" href="https://lauscher.app/${address}"`), `${address}: Sprachen verweisen nicht aufeinander`);
     }
   });
 

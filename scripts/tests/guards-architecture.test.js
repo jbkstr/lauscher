@@ -438,7 +438,7 @@ module.exports = (t) => {
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
-    for (const page of ["/", "/*.html", "/404.html", "/android", "/entdecken", "/lehrkraefte", "/wissen", "/wissen/:page", "/en/:page", "/en/knowledge/:page"]) {
+    for (const page of ["/", "/*.html", "/404.html", "/android", "/entdecken", "/lehrkraefte", "/wissen", "/wissen/:page", "/en/:page", "/:lang/knowledge", "/:lang/knowledge/:page"]) {
       const rule = headers.split("\n").findIndex(line => line === page);
       assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
     }
@@ -486,9 +486,9 @@ module.exports = (t) => {
       const addresses = [...sitemapOut.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
       const legalDe = ["imprint.html", "privacy.html", "terms.html", "licenses.html"];
       const legalEn = ["en/imprint", "en/privacy", "en/terms", "en/licenses"];
-      // Inhalt und Links der Wissensseiten prüft die Suite knowledge-pages
-      const articles = Object.keys(pages).filter(page => /^(?:wissen|en\/knowledge)(\/|$)/.test(page));
-      assert.equal(articles.length, 2 * t.sb.getLocalizedKnowledgeArticles().length + 2);
+      // Inhalt und Links der Wissensseiten (alle 21 Sprachen) prüft die Suite knowledge-pages
+      const articles = Object.keys(pages).filter(page => /^(?:wissen|[a-z]{2}\/knowledge)(\/|$)/.test(page));
+      assert.equal(articles.length, (languages.length + 1) * (t.sb.getLocalizedKnowledgeArticles().length + 1));
       assert.deepEqual(
         addresses.sort(),
         ["", "android", "en/android", "entdecken", "en/discover", "lehrkraefte", "en/teachers", ...legalDe, ...legalEn, ...articles, ...languages].map(page => `https://lauscher.app/${page}`).sort()
@@ -513,20 +513,26 @@ module.exports = (t) => {
       assert.ok(headerRules.length <= 100, `Cloudflare _headers überschreitet 100 Regeln (${headerRules.length})`);
       execFileSync("python3", ["-c", "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])", path.join(site, "sitemap.xml")]);
       const headerMatches = page => {
-        const candidates = [page, page.replace(/\/[^/]+$/, "/:page")];
+        const candidates = [
+          page,
+          page.replace(/\/[^/]+$/, "/:page"),
+          page.replace(/^[a-z]{2}\/knowledge$/, ":lang/knowledge"),
+          page.replace(/^[a-z]{2}\/knowledge\/[^/]+$/, ":lang/knowledge/:page"),
+        ];
         return candidates.some(cand => new RegExp(`^/${cand.replace(/[.+?^${}()|[\]\\]/g, "\\$&")}\\n\\s+Cache-Control:.*\\bno-transform\\b`, "m").test(out("_headers")));
       };
       const expectedOgImage = page => {
         if (["lehrkraefte", "en/teachers"].includes(page)) return "https://lauscher.app/share-preview-teachers.jpg";
         if (["android", "en/android"].includes(page)) return "https://lauscher.app/share-preview-android.jpg";
         if (["entdecken", "en/discover"].includes(page)) return "https://lauscher.app/share-preview-discover.jpg";
-        if (/^(?:wissen|en\/knowledge)(?:\/|$)/.test(page)) return "https://lauscher.app/share-preview-knowledge.jpg";
+        if (/^(?:wissen|[a-z]{2}\/knowledge)(?:\/|$)/.test(page)) return "https://lauscher.app/share-preview-knowledge.jpg";
         return "https://lauscher.app/share-preview.jpg";
       };
       for (const [page, file] of Object.entries(pages)) {
         const html = out(file);
         const value = (attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
-        const lang = page.startsWith("en/") ? "en" : languages.includes(page) ? page : "de";
+        const prefixLang = page.match(/^([a-z]{2})\//)?.[1];
+        const lang = prefixLang && languages.includes(prefixLang) ? prefixLang : languages.includes(page) ? page : "de";
         assert.ok(html.includes(`<html lang="${t.sb.getLanguageConfig(lang).htmlLang}"`), `${file}: lang`);
         assert.equal(/<html [^>]*dir="rtl"/.test(html), t.sb.getLanguageConfig(lang).dir === "rtl", `${file}: dir`);
         assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
@@ -595,7 +601,7 @@ module.exports = (t) => {
     assert.ok(deploy.includes(".github/cloudflare/share-preview*.jpg"), "share-preview*.jpg geht nicht online");
     assert.ok(deploy.includes("build-knowledge-pages.js --site _site"));
     assert.ok(deploy.indexOf("build-knowledge-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
-    assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \["\.\/wissen", "\.\/knowledge", "\.\/en\/knowledge"\]/, "Der Service Worker zeigt sonst die App statt der Seite");
+    assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \[[^\]]*"\.\/wissen"[^\]]*"\.\/knowledge"[^\]]*"\.\/en\/knowledge"[^\]]*"\.\/ar\/knowledge"/, "Der Service Worker zeigt sonst die App statt der Seite");
   });
 
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {

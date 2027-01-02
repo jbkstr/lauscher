@@ -20,15 +20,17 @@
   X-Robots-Tag: noindex
 /android/*.part*
   X-Robots-Tag: noindex
-# Wissensartikel (scripts/build-knowledge-pages.js) und englische Unterseiten (/en/android, /en/teachers, /en/discover, /en/knowledge).
-# „:page“ meint genau einen Abschnitt, /knowledge/dist/… bleibt komprimiert.
+# Wissensartikel in allen 21 Sprachen (scripts/build-knowledge-pages.js) und englische Unterseiten (/en/android, /en/teachers, /en/discover, /en/imprint …).
+# „:lang“ und „:page“ meinen jeweils genau einen Abschnitt, /knowledge/dist/… bleibt komprimiert.
 /wissen
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /wissen/:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /en/:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/en/knowledge/:page
+/:lang/knowledge
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/:lang/knowledge/:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 # Statische Assets für die öffentlichen Nicht-SW-Seiten: 7 Tage im Browser-Cache (ohne no-transform, damit Kompression greift)
 /css/fonts/*
