@@ -195,4 +195,89 @@ module.exports = (t) => {
       assert.deepEqual(asked.slice(4), ["strings"]);
     });
   });
+
+  t.test("N-07: iOS-LRU entlädt älteste ungenutzte Stems, schützt Klavier & aktive Stimmen und lädt bei Rotation neu", { tier: "fast" }, ctx => {
+    const engine = getLex("new AudioEngine()");
+    const disconnected = [];
+    const makeNode = name => ({ disconnect() { disconnected.push(name); } });
+    for (const key of ["piano", "guitar", "strings", "brass"]) {
+      engine.sampledStems[key] = true;
+      engine[`${key}FallbackSynth`] = { fallback: key };
+      engine[key] = { activeVoices: [], releaseAll() {}, velocityLayerStore: { samples: { p: [1] }, loading: {} } };
+      engine.markStemUsed(key);
+    }
+    engine.demoGains.guitar = makeNode("demoGain:guitar");
+    engine.demoReverbSends.guitar = makeNode("demoRev:guitar");
+    engine.demoSamplers.guitar = { activeVoices: [], releaseAll() {} };
+    engine.stemLevels = { piano: 0.9, guitar: 0, strings: 0.7, brass: 0, voice: 0, bass: 0 };
+    sb.window.EARLAB_SAMPLE_PACKS = { guitar: { notes: { C4: "x" }, velocityLayers: { p: { notes: { C4: "y" } } } } };
+
+    // strings ist im Mixer aktiv, brass ist geschützt → nur guitar wird entladen, piano bleibt immer
+    const evicted = plain(engine.evictUnusedSampledStems({ maxNonPiano: 1, protectedStems: ["brass"], force: true }));
+    assert.deepEqual(evicted, ["guitar"]);
+    assert.equal(engine.sampledStems.piano, true);
+    assert.equal(engine.sampledStems.strings, true);
+    assert.equal(engine.sampledStems.brass, true);
+    assert.equal(engine.sampledStems.guitar, false);
+    assert.deepEqual(plain(engine.guitar), { fallback: "guitar" });
+    assert.equal("guitar" in sb.window.EARLAB_SAMPLE_PACKS, false);
+    assert.deepEqual(disconnected.sort(), ["demoGain:guitar", "demoRev:guitar"]);
+
+    // Was Raumklang, Studio-Mix, Hörpause oder Schlussmusik gerade braucht, bleibt zusammen geladen, bis etwas anderes dran ist
+    const band = ["guitar", "strings", "brass", "bass"];
+    const mixEngine = getLex("new AudioEngine()");
+    mixEngine.stemLevels = { piano: 0.9 };
+    mixEngine.prefetchStem = stem => {
+      mixEngine.sampledStems[stem] = true;
+      mixEngine.markStemUsed(stem);
+      mixEngine.evictUnusedSampledStems({ protectedStems: [stem], force: true });
+    };
+    mixEngine.sampledStems.piano = true;
+    mixEngine.sampledStems.voice = true;
+    mixEngine.prefetchClosingMusic(["piano", ...band, "perc"], []);
+    assert.equal(mixEngine.isClosingMusicReady(["piano", ...band]), true, "alle Instrumente des Stücks sind zugleich bereit");
+    assert.equal(mixEngine.sampledStems.voice, false, "ungenutzte weichen");
+    mixEngine.prefetchSoundstageStems(["piano", "voice"]);
+    assert.deepEqual(band.filter(stem => mixEngine.sampledStems[stem]), ["bass"], "danach gilt wieder die Obergrenze");
+
+    // Laufende Stimmen schützen einen Stem vor Entladung
+    engine.brass.activeVoices = [{}];
+    assert.deepEqual(plain(engine.evictUnusedSampledStems({ maxNonPiano: 0, force: true })), []);
+
+    // Entladener Stem wird in der Rotation nach einem vollen Durchlauf wieder angefordert
+    withRotation(ctx, ["piano", "strings", "brass", "voice"], () => {
+      const asked = [];
+      audioEngine.graphBuilt = true;
+      audioEngine.prefetchStem = stem => asked.push(stem);
+      sb.loadNextRotationStem(Date.now());
+      assert.deepEqual(asked, ["guitar"]);
+      audioEngine.sampledStems.guitar = true;
+      sb.noteInstrumentRotationStemEvicted("guitar");
+      audioEngine.sampledStems.guitar = false;
+      sb.loadNextRotationStem(Date.now() + 20000);
+      assert.deepEqual(asked, ["guitar", "guitar"]);
+    });
+
+    // Studio-Bus trennt Filter- & Breiten-Nodes sauber und Studio-Hall-IRs lassen sich freigeben
+    const studioNodes = [];
+    const stubNode = (name) => ({
+      gain: { value: 0, cancelScheduledValues() {}, setTargetAtTime() {} },
+      frequency: { value: 0 }, Q: { value: 0 }, pan: { value: 0 },
+      connect() {}, disconnect() { studioNodes.push(name); }
+    });
+    engine.rawCtx = {
+      currentTime: 0,
+      createGain: () => stubNode("gain"),
+      createStereoPanner: () => stubNode("panner"),
+      createBiquadFilter: () => stubNode("filter"),
+      createChannelSplitter: () => stubNode("splitter"),
+      createChannelMerger: () => stubNode("merger")
+    };
+    engine.masterGain = stubNode("master");
+    const bus = engine.createSoundstageTrackBus(0, 0.8, 0, { width: 0.5, filterHz: 4000 });
+    assert.equal(bus.extraNodes.length, 7, "1 Filter + Splitter + Merger + 4 Share-Gains");
+    engine.studioReverbIRs = { rawCtx: engine.rawCtx, buffers: { room: {} } };
+    assert.equal(engine.releaseStudioReverbIRs(), true);
+    assert.equal(engine.studioReverbIRs, null);
+  });
 };

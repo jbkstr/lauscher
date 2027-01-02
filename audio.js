@@ -68,6 +68,9 @@ class AudioEngine {
     this.stemLevels = { piano: 0.90, guitar: 0, strings: 0, brass: 0, voice: 0, bass: 0 };
     this.stemTrims = {}; // Lautheitsausgleich je Instrument, ohne Einfluss auf den Headroom (setMixerGains)
     this.stemLoadingPromises = {};
+    this.stemLastUsedAt = {};
+    this.maxConstrainedNonPianoStems = 2;
+    this.groupStems = new Set(); // zuletzt gemeinsam angeforderte Instrumente, siehe prefetchSoundstageStems
 
     this.piano = null;
     this.pianoFallbackSynth = null;
@@ -711,10 +714,20 @@ class AudioEngine {
    * Töne als AudioBuffer vor; die Strings (zusammen ~13 MB, im JS-Heap doppelt so viel) braucht niemand mehr.
    * Jeder Pack wird pro Seitenaufruf nur einmal decodiert (sampledStems / store.samples verhindern Wiederholungen).
    */
-  releasePackSourceStrings(pack) {
-    if (pack && pack.notes && typeof pack.notes === "object") {
+  releasePackSourceStrings(pack, { includeVelocityLayers = false } = {}) {
+    if (!pack || typeof pack !== "object") return;
+    if (pack.notes && typeof pack.notes === "object") {
       pack.notes = {};
       pack.notesReleased = true;
+    }
+    if (includeVelocityLayers && pack.velocityLayers && typeof pack.velocityLayers === "object") {
+      Object.values(pack.velocityLayers).forEach(layer => {
+        if (layer && typeof layer === "object" && layer.notes && typeof layer.notes === "object") {
+          layer.notes = {};
+          layer.notesReleased = true;
+        }
+      });
+      pack.velocityLayers = {};
     }
   }
 
@@ -850,6 +863,7 @@ class AudioEngine {
 
         this[stemKey] = decoded.sampler;
         this.sampledStems[stemKey] = true;
+        this.markStemUsed(stemKey);
         this.stemGainMultipliers[stemKey] = cfg.sampledMult;
 
         const currentLevel = Number.isFinite(this.stemLevels[stemKey])
@@ -912,6 +926,10 @@ class AudioEngine {
           this.demoPiano = demoSampler;
           this.demoPianoBufferMap = decoded.bufferMap;
           this.demoPianoVelocityLayerStore = velocityLayerStore;
+        } else if (shouldDeferInactiveStemDecode()) {
+          // N-07: Auf iOS / Geräten mit wenig RAM ungenutzte Stems per LRU entladen,
+          // damit „Wechselndes Instrument“ oder Studio-Mix nicht alle PCM-Puffer zugleich halten.
+          this.evictUnusedSampledStems({ protectedStems: [stemKey] });
         }
       } catch (stemErr) {
         console.warn(`Sample-Pack "${stemKey}" konnte nicht decodiert werden, nutze Synth-Fallback:`, stemErr);
@@ -975,6 +993,92 @@ class AudioEngine {
     return store;
   }
 
+  markStemUsed(stemKey) {
+    if (!stemKey || !SAMPLED_STEM_CONFIG[stemKey]) return;
+    this.stemLastUsedAt[stemKey] = (this._stemUseClock = (this._stemUseClock || 0) + 1);
+  }
+
+  /**
+   * Entlädt einen decodierten Nicht-Klavier-Stem samt Demo-Bus, Velocity-Layern und Bundle-Cache,
+   * damit der Arbeitsspeicher (v. a. iOS-WebKit, N-07) frei wird. Bei erneutem Bedarf lädt das
+   * Bundle direkt aus dem lokalen Cache (SW / App-Paket) nach.
+   */
+  unloadSampledStem(stemKey, { allowWithoutPlaceholder = false } = {}) {
+    if (!stemKey || stemKey === "piano" || !this.sampledStems[stemKey]) return false;
+    if (!allowWithoutPlaceholder && !hasSamplePackBundlePlaceholder(stemKey)) return false;
+    const cfg = SAMPLED_STEM_CONFIG[stemKey];
+    if (!cfg) return false;
+    const sampler = this[stemKey];
+    const demoSampler = this.demoSamplers?.[cfg.demoStyle];
+    if ((sampler?.activeVoices?.length || 0) > 0 || (demoSampler?.activeVoices?.length || 0) > 0) {
+      return false;
+    }
+
+    try { sampler?.releaseAll?.(); } catch (_) {}
+    try { demoSampler?.releaseAll?.(); } catch (_) {}
+    if (sampler?.velocityLayerStore) {
+      sampler.velocityLayerStore.samples = {};
+      sampler.velocityLayerStore.loading = {};
+    }
+    const fallback = this[`${stemKey}FallbackSynth`];
+    if (fallback) this[stemKey] = fallback;
+    this.sampledStems[stemKey] = false;
+    this.stemGainMultipliers[stemKey] = cfg.fallbackMult;
+
+    safeDisconnectAudioNode(this.demoGains?.[cfg.demoStyle]);
+    safeDisconnectAudioNode(this.demoReverbSends?.[stemKey]);
+    delete this.demoGains[cfg.demoStyle];
+    delete this.demoSamplers[cfg.demoStyle];
+    delete this.demoReverbSends[stemKey];
+
+    const packs = typeof window !== "undefined" ? window.EARLAB_SAMPLE_PACKS : null;
+    if (packs?.[stemKey]) {
+      this.releasePackSourceStrings(packs[stemKey], { includeVelocityLayers: true });
+    }
+    releaseSamplePackBundle(stemKey);
+    if (typeof noteInstrumentRotationStemEvicted === "function") {
+      noteInstrumentRotationStemEvicted(stemKey);
+    }
+    return true;
+  }
+
+  /**
+   * Hält auf Geräten mit knappem Speicher (iOS / Low-RAM) höchstens maxNonPiano zusätzliche
+   * Stems neben dem Klavier im RAM; aktive Mixer-Spuren, laufende Stimmen, geschützte und gemeinsam angeforderte Stems bleiben.
+   */
+  evictUnusedSampledStems({ maxNonPiano = this.maxConstrainedNonPianoStems, protectedStems = null, force = false } = {}) {
+    if (!force && !shouldDeferInactiveStemDecode()) return [];
+    const cap = Math.max(0, Number.isFinite(Number(maxNonPiano)) ? Number(maxNonPiano) : 2);
+    const keepSet = new Set(Array.isArray(protectedStems) ? protectedStems : []);
+    const loadedNonPiano = Object.keys(SAMPLED_STEM_CONFIG).filter(
+      key => key !== "piano" && this.sampledStems[key]
+    );
+    if (loadedNonPiano.length <= cap) return [];
+
+    const candidates = loadedNonPiano
+      .filter(key => {
+        if (keepSet.has(key) || this.groupStems.has(key)) return false;
+        if ((this.stemLevels?.[key] || 0) > 0.005) return false;
+        if (this.stemLoadingPromises?.[key]) return false;
+        const cfg = SAMPLED_STEM_CONFIG[key];
+        if ((this[key]?.activeVoices?.length || 0) > 0) return false;
+        if ((this.demoSamplers?.[cfg.demoStyle]?.activeVoices?.length || 0) > 0) return false;
+        return true;
+      })
+      .sort((a, b) => (this.stemLastUsedAt[a] || 0) - (this.stemLastUsedAt[b] || 0));
+
+    const evicted = [];
+    let remaining = loadedNonPiano.length;
+    for (const key of candidates) {
+      if (remaining <= cap) break;
+      if (this.unloadSampledStem(key, { allowWithoutPlaceholder: force })) {
+        evicted.push(key);
+        remaining -= 1;
+      }
+    }
+    return evicted;
+  }
+
   /**
    * Lädt die Samples eines Instruments vorab, z. B. beim Öffnen einer Ansicht, die es sicher braucht.
    */
@@ -984,7 +1088,12 @@ class AudioEngine {
   }
 
   prioritizeStemDecode(stemKey) {
-    if (!stemKey || this.sampledStems[stemKey] || this.stemLoadingPromises[stemKey]) return;
+    if (!stemKey) return;
+    if (this.sampledStems[stemKey]) {
+      this.markStemUsed(stemKey);
+      return;
+    }
+    if (this.stemLoadingPromises[stemKey]) return;
     const packs = typeof window !== "undefined" ? window.EARLAB_SAMPLE_PACKS : null;
     const cfg = SAMPLED_STEM_CONFIG[stemKey];
     if (!cfg) return;
@@ -1194,8 +1303,11 @@ class AudioEngine {
           smoothSetAudioParam(gainNode.gain, level * this.stemGainMultipliers[stemKey] * (this.stemTrims[stemKey] ?? 1), this.rawCtx, 0.04);
         }
         // Wird ein noch nicht fertig geladener Stem aufgedreht, sofort bevorzugt decodieren
-        if (level > 0.005 && this.graphBuilt && !this.sampledStems[stemKey]) {
-          this.prioritizeStemDecode(stemKey);
+        if (level > 0.005) {
+          this.markStemUsed(stemKey);
+          if (this.graphBuilt && !this.sampledStems[stemKey]) {
+            this.prioritizeStemDecode(stemKey);
+          }
         }
       }
     });
@@ -2317,8 +2429,8 @@ function ensureSamplePackBundleLoaded(key) {
       const ok = Boolean(window.EARLAB_SAMPLE_PACKS[key]);
       if (!ok) {
         delete _samplePackBundleLoads[key];
-        script.remove?.();
       }
+      script.remove?.();
       resolve(ok);
     };
     script.onerror = () => {
@@ -2333,6 +2445,14 @@ function ensureSamplePackBundleLoaded(key) {
   });
   _samplePackBundleLoads[key] = entry;
   return entry.promise;
+}
+
+function releaseSamplePackBundle(key) {
+  if (!key) return;
+  delete _samplePackBundleLoads[key];
+  if (typeof window !== "undefined" && window.EARLAB_SAMPLE_PACKS) {
+    delete window.EARLAB_SAMPLE_PACKS[key];
+  }
 }
 
 /**

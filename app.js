@@ -1865,6 +1865,7 @@ function initAudioPreload() {
 function initPostLoadDownloads() {
   const startMascotChain = () => {
     const startHdMascot = () => {
+      if (navigator.connection?.saveData === true) return;
       const runHd = () => {
         if (typeof loadMascotHdBundle === "function") loadMascotHdBundle();
       };
@@ -1926,6 +1927,10 @@ function initAudioInterruptionHandling() {
         // iOS-Safari/Home-Bildschirm-App: WebAudio wird im Hintergrund unterbrochen → Sitzungen sauber stoppen
         // (die Android-App erledigt das über appStateChange in initCapacitorNativeBridge)
         if (typeof stopAllAudioSessionsForBackground === "function") stopAllAudioSessionsForBackground();
+      }
+      if (typeof shouldDeferInactiveStemDecode === "function" && shouldDeferInactiveStemDecode()) {
+        audioEngine?.evictUnusedSampledStems?.({ maxNonPiano: 1 });
+        audioEngine?.releaseStudioReverbIRs?.();
       }
     }
   });

@@ -323,6 +323,7 @@ Object.assign(AudioEngine.prototype, {
     } catch (_) {}
     setTimeout(() => {
       safeDisconnectAudioNode(entry.monoInput);
+      (entry.extraNodes || []).forEach(node => safeDisconnectAudioNode(node));
       safeDisconnectAudioNode(entry.panner);
       safeDisconnectAudioNode(entry.outGain);
       safeDisconnectAudioNode(entry.revSend);
@@ -358,6 +359,7 @@ Object.assign(AudioEngine.prototype, {
     const outGain = rawCtx.createGain();
     outGain.gain.value = Math.max(0.01, Math.min(maxGain, Number(gainVal) || 0.8));
 
+    const extraNodes = [];
     let source = monoInput;
     if (filterHz > 0) {
       const filter = rawCtx.createBiquadFilter();
@@ -366,17 +368,20 @@ Object.assign(AudioEngine.prototype, {
       filter.Q.value = 0.7;
       source.connect(filter);
       source = filter;
+      extraNodes.push(filter);
     }
     if (width > 0 && width < 1) {
       // Seitenanteil verringern: Jede Seite bekommt einen Teil der anderen dazu
       const splitter = rawCtx.createChannelSplitter(2);
       const merger = rawCtx.createChannelMerger(2);
       source.connect(splitter);
+      extraNodes.push(splitter, merger);
       [[0, 0], [1, 1], [0, 1], [1, 0]].forEach(([from, to]) => {
         const share = rawCtx.createGain();
         share.gain.value = (from === to ? 1 + width : 1 - width) / 2;
         splitter.connect(share, from);
         share.connect(merger, 0, to);
+        extraNodes.push(share);
       });
       source = merger;
     }
@@ -396,7 +401,7 @@ Object.assign(AudioEngine.prototype, {
       revSend.connect(this.stemReverbBusGain);
     }
 
-    const entry = { soundstageBus: true, monoInput, panner, outGain, revSend };
+    const entry = { soundstageBus: true, monoInput, extraNodes, panner, outGain, revSend };
     this.activeDemoNodes.push(entry);
     if (revSend) this.syncReverbReturnState();
     return entry;
@@ -404,6 +409,8 @@ Object.assign(AudioEngine.prototype, {
 
   prefetchSoundstageStems(stems = ["piano", "guitar", "bass", "strings", "brass", "voice"]) {
     if (typeof this.prefetchStem !== "function") return;
+    // Auf dem iPhone würden sich die Instrumente eines Stücks sonst beim Laden gegenseitig verdrängen (evictUnusedSampledStems)
+    this.groupStems = new Set(Array.isArray(stems) ? stems : []);
     (Array.isArray(stems) ? stems : []).forEach(stemKey => {
       if (SAMPLED_STEM_CONFIG[stemKey]) {
         try { this.prefetchStem(stemKey); } catch (_) {}
@@ -528,6 +535,13 @@ Object.assign(AudioEngine.prototype, {
     };
     this.studioReverbIRs = { rawCtx: this.rawCtx, buffers };
     return buffers;
+  },
+
+  releaseStudioReverbIRs() {
+    if (this.activeStudioMixSession) return false;
+    if (!this.studioReverbIRs) return false;
+    this.studioReverbIRs = null;
+    return true;
   },
 
   stopStudioMixSession(session = this.activeStudioMixSession) {
@@ -1021,6 +1035,7 @@ Object.assign(AudioEngine.prototype, {
         ? this[note.inst].getEvenGains?.(note.midi, note.dur + note.releaseSec, note.skipSec) : null;
       const swell = even ? evenOutSwell(note.swell, even.map(gain => gain ** note.even)) : note.swell;
       let out = tone;
+      buses[note.inst].extraNodes.push(tone);
       if (swell) {
         // Bogen und Stimme schwellen innerhalb des Tons
         out = rawCtx.createGain();
@@ -1029,6 +1044,7 @@ Object.assign(AudioEngine.prototype, {
           else out.gain.setValueAtTime(value, at + sec);
         });
         tone.connect(out);
+        buses[note.inst].extraNodes.push(out);
       }
       out.connect(buses[note.inst].monoInput);
       if (note.inst === "perc") {

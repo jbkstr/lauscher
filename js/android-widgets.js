@@ -731,7 +731,10 @@ function initAndroidWidgets() {
     _androidWidgetListenerBound = true;
     try {
       plugin.addListener("widgetAction", (event) => {
-        if (event && event.target) openAndroidWidgetTarget(event.target);
+        if (!event || !event.target) return;
+        const open = () => openAndroidWidgetTarget(event.target);
+        if (typeof whenExerciseScriptsReady === "function") whenExerciseScriptsReady(open);
+        else open();
       });
     } catch (_) {
       // Listener optional
@@ -743,7 +746,10 @@ function initAndroidWidgets() {
     try {
       Promise.resolve(plugin.consumePendingAction())
         .then((res) => {
-          if (res && res.target) openAndroidWidgetTarget(res.target);
+          if (!res || !res.target) return;
+          const open = () => openAndroidWidgetTarget(res.target);
+          if (typeof whenExerciseScriptsReady === "function") whenExerciseScriptsReady(open);
+          else open();
         })
         .catch(() => {});
     } catch (_) {

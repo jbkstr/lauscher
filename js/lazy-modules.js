@@ -386,11 +386,8 @@ function ensureLazyModuleLoaded(key) {
 
 async function ensureLazyModulesLoaded(keys) {
   if (!Array.isArray(keys) || !keys.length) return true;
-  for (const key of keys) {
-    const ok = await ensureLazyModuleLoaded(key);
-    if (!ok) return false;
-  }
-  return true;
+  const results = await Promise.all(keys.map((key) => ensureLazyModuleLoaded(key)));
+  return results.every(Boolean);
 }
 
 function prefetchLazyModuleOnIdle(key) {
@@ -529,7 +526,7 @@ function loadExerciseScripts() {
  */
 function needsExerciseScriptsAtStart() {
   if (areExerciseScriptsReady()) return false;
-  if (window.Capacitor || window.location.hash || window.location.search) return true;
+  if (window.location.hash || window.location.search) return true;
   try {
     if (sessionStorage.getItem(EXAM_SESSION_STORAGE_KEY)) return true;
   } catch (_) {}

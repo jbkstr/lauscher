@@ -1853,15 +1853,15 @@ module.exports = (t) => {
     ["settings", "about", "accountSheet", "dailyRound", null].forEach((name) => run(`setModalVisibility(${JSON.stringify(name)})`));
   });
 
-  t.test("Übungs-Skripte: Start wartet nur bei Link, App, laufender Prüfung oder später Übungsart", { tier: "fast" }, () => {
+  t.test("Übungs-Skripte: Start wartet nur bei Link, laufender Prüfung oder später Übungsart (auch in der nativen App sofort)", { tier: "fast" }, () => {
     const { app, run } = coldApp();
     assert.equal(app.needsExerciseScriptsAtStart(), false);
+    app.window.Capacitor = {};
+    assert.equal(app.needsExerciseScriptsAtStart(), false, "native App darf beim normalen Start nicht auf alle Übungs-Skripte warten");
+    delete app.window.Capacitor;
     app.window.location.hash = "#hw=m=cadence&l=1";
     assert.equal(app.needsExerciseScriptsAtStart(), true);
     app.window.location.hash = "";
-    app.window.Capacitor = {};
-    assert.equal(app.needsExerciseScriptsAtStart(), true);
-    delete app.window.Capacitor;
     app.sessionStorage.setItem(run("EXAM_SESSION_STORAGE_KEY"), "{}");
     assert.equal(app.needsExerciseScriptsAtStart(), true);
     app.sessionStorage.removeItem(run("EXAM_SESSION_STORAGE_KEY"));
@@ -1869,6 +1869,39 @@ module.exports = (t) => {
     assert.ok(late);
     run(`state.settings.mode = ${JSON.stringify(late)}`);
     assert.equal(app.needsExerciseScriptsAtStart(), true);
+  });
+
+  t.test("Lazy-Module: Geschwister-Abhängigkeiten laden parallel statt seriell", { tier: "fast" }, async () => {
+    const { app, run } = coldApp();
+    const pending = [];
+    const loaded = new Set();
+    app.document.querySelector = (sel) => {
+      const m = /data-lazy-module="([^"]+)"/.exec(sel);
+      return m ? { getAttribute: () => `js/${m[1]}.js` } : null;
+    };
+    app.document.createElement = () => ({ src: "", async: false, remove() {} });
+    app.document.head.appendChild = (node) => { pending.push(node); };
+    run(`
+      LAZY_MODULE_SPECS._pBase = { check: () => globalThis.__pBase === true };
+      LAZY_MODULE_SPECS._pA = { deps: ["_pBase"], check: () => globalThis.__pA === true };
+      LAZY_MODULE_SPECS._pB = { deps: ["_pBase"], check: () => globalThis.__pB === true };
+      LAZY_MODULE_SPECS._pRoot = { deps: ["_pA", "_pB"], check: () => globalThis.__pRoot === true };
+    `);
+    const p = app.ensureLazyModuleLoaded("_pRoot");
+    await Promise.resolve();
+    assert.deepEqual(pending.map(n => n.src), ["js/_pBase.js"], "erst gemeinsame Basis laden");
+    app.__pBase = true;
+    pending.splice(0).forEach(n => n.onload());
+    await new Promise(r => setTimeout(r, 0));
+    assert.deepEqual(pending.map(n => n.src).sort(), ["js/_pA.js", "js/_pB.js"], "Geschwister laden parallel");
+    app.__pA = true;
+    app.__pB = true;
+    pending.splice(0).forEach(n => n.onload());
+    await new Promise(r => setTimeout(r, 0));
+    assert.deepEqual(pending.map(n => n.src), ["js/_pRoot.js"]);
+    app.__pRoot = true;
+    pending.splice(0).forEach(n => n.onload());
+    assert.equal(await p, true);
   });
 
   t.test("Übungs-Skripte: erst alle holen, dann in Reihenfolge ausführen; neuer Versuch unter neuer Adresse", { tier: "fast" }, async () => {
