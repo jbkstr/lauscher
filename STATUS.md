@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | Firefox: Scrollen in Fenstern (Einstellungen, Über, Konto) ruckelt nicht mehr. Der Weichzeichner liegt dort auf eigener Ebene (`.modal-backdrop::before` in `css/modals-onboarding.css`, nur Firefox). Betrifft die Apps nicht. | [334](https://github.com/jbkstr/lauscher/pull/334) |
 | 02.01.2027 | Claude 2 | Web, Android und iOS angeglichen: Schnellzugriffe am App-Symbol, Bildschirm bleibt bei Metronom, Rhythmus-Rad, Bordun, Einsingen und Stimmgerät an, Vibration im Browser auf Android, `Permissions-Policy`. iOS-App: kein Geräte-Backup, Rohmikrofon fürs Stimmgerät, Startbild, Berechtigungstexte in allen Sprachen. In den Apps mit dem nächsten Release. | [333](https://github.com/jbkstr/lauscher/pull/333) |
 | 02.01.2027 | Claude 1 | Wissen „Modi & Tonleitern“ und „Akkorde“: Die gespielte Stufe behält ihre Farbe für Dur, Moll oder vermindert und bekommt einen Ring (`.is-degrees` in `css/knowledge-figures.css`). In den Apps mit dem nächsten Release. | [332](https://github.com/jbkstr/lauscher/pull/332) |
 | 02.01.2027 | Gemini | Weniger Arbeitsspeicher auf iPhone und iPad (N-07): ungenutzte Instrumente und Studio-Hall werden entladen und bei Bedarf neu geladen, Klänge nach dem Stoppen ganz abgebaut, kein großes Maskottchen im Datensparmodus. Die Apps warten beim Start nicht mehr auf alle Übungen, „Wissen“ lädt parallel. In den Apps mit dem nächsten Release. | [330](https://github.com/jbkstr/lauscher/pull/330) |
 | 02.01.2027 | Claude 1 | Fehlerpaket: Mikrofonstart auf dem iPhone, abgeschnittene Töne in Hörproben, Klänge nach kurzem Offline, Geräte-Abgleich (Änderungen während eines Abgleichs, überall beenden), mehrere offene Tabs (Update, Zurücksetzen), Seite mit allen 75 Notenzeichen, Sitemap-Datum und Schriftlizenzen. In den Apps mit dem nächsten Release. | [331](https://github.com/jbkstr/lauscher/pull/331) |
-| 02.01.2027 | Claude 1 | „Rhythmus nachklopfen“: Nach einem Fehler stehen auf Stufe 1 und 2 Merkwörter („Brot“, „Ap-fel“) über den Noten, auf Deutsch und Englisch (`RHYTHM_CUE_WORDS`). Der Pfeil in „Akkord-Arpeggio (Aufwärts ↗)“ steht nie mehr allein in einer Zeile. In den Apps mit dem nächsten Release. | [329](https://github.com/jbkstr/lauscher/pull/329) |
 
 ## Gerade in Arbeit
 
@@ -24,6 +24,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 
 ## Offen am Gerät (in der Web-App auf lauscher.app, am Handy vom Home-Bildschirm)
 
+- [ ] Mac, Firefox: in „Einstellungen“ und „Über Lauscher“ scrollen, auch im Mitternachts-Jazz. Es läuft so flüssig wie ohne Fenster
 - [ ] iPhone und Android: direkt nach dem Öffnen auf „Loslegen“ tippen, auch beim ersten Besuch mit schwachem Netz. Die Übung öffnet sich, und der erste Ton kommt
 - [ ] iPhone und Android: nach einem Merge öffnen, in den Hintergrund legen und zurückkehren sowie ganz schließen und neu öffnen. Die neue Fassung kommt ohne Neuladen vor den Augen, auch im Flugmodus startet die App. Auf dem iPhone auch in Safari ohne alte Daten: eine Minute offen lassen, Flugmodus an, neu öffnen, Klänge und Wissen sind da
 - [ ] `/entdecken` auf iPhone und Android mit VoiceOver und TalkBack testen, Klang und synchrone Anzeige prüfen.
