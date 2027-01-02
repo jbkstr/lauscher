@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -18,6 +18,7 @@
 
 ## Gerade in Arbeit
 
+- **QR-Code scannen im Geräte-Abgleich** (Claude 1, Zweig `claude/project-thread-voswcc`): fertig in DE+EN samt Datenschutz und Sync-Skripten, offen sind Übersetzungen und PR.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
@@ -43,7 +44,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes
 - [ ] iPhone und Android: Kombi-Prüfung Leistungsfach mit „Wie in der echten Prüfung“: ein Diktat ganz anhören (Bildschirm bleibt an), einmal stoppen und weiterhören, mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). „Geräte abgleichen“ ist zwischen den Geräten und Systemen geprüft, offen sind: QR-Code scannen, auf dem iPhone Code in die App vom Home-Bildschirm einfügen, Blatt mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). „Geräte abgleichen“ ist zwischen den Geräten und Systemen geprüft, offen sind: „QR-Code scannen“ mit echter Kamera (im Browser, vom Home-Bildschirm und in den Apps, auch nach abgelehnter Freigabe), Blatt mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft). „Feedback geben“ auf beiden antippen: Das E-Mail-Programm öffnet sich mit Betreff, Fragen und Infozeile, auch vom Home-Bildschirm
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 

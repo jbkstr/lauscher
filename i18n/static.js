@@ -8353,29 +8353,6 @@ registerColocatedStatic({
     ko: "동기화 시작",
     hu: "Szinkronizálás indítása"
   },
-  "sync.joinLabel": {
-    de: "Weiteres Gerät: Code eingeben",
-    en: "Another device: enter the code",
-    fr: "Autre appareil : saisir le code",
-    es: "Otro dispositivo: introducir código",
-    it: "Altro dispositivo: inserisci il codice",
-    nl: "Ander apparaat: code invoeren",
-    da: "En enhed mere: indtast kode",
-    no: "En enhet til: skriv inn kode",
-    pl: "Kolejne urządzenie: wpisz kod",
-    uk: "Ще один пристрій: введи код",
-    ur: "ایک اور ڈیوائس: کوڈ درج کریں",
-    tr: "Başka cihaz: kodu gir",
-    ar: "جهاز آخر: أدخل الرمز",
-    sv: "En enhet till: ange koden",
-    el: "Άλλη συσκευή: γράψε τον κωδικό",
-    fi: "Toinen laite: anna koodi",
-    pt: "Outro aparelho: digitar o código",
-    ja: "別の端末：コードを入力",
-    cs: "Další zařízení: zadat kód",
-    ko: "다른 기기: 코드 입력",
-    hu: "További eszköz: kód megadása"
-  },
   "sync.joinHint": {
     de: "Dein Fortschritt auf diesem Gerät bleibt und kommt dazu. Name, Instrumente und Ziele kommen vom anderen Gerät.",
     en: "Your progress on this device stays and is added. Name, instruments and goals come from the other device.",
@@ -8606,6 +8583,22 @@ registerColocatedStatic({
     ko: "모든 기기에서 끝내면 서버의 데이터가 삭제돼요. 동기화하지 않으면 12개월 뒤에 저절로 사라져요. 기기에는 모두 그대로 남아요.",
     hu: "Ha mindenhol befejezed, törlöd a szerveren lévő adatokat. Szinkronizálás nélkül 12 hónap után maguktól eltűnnek. Az eszközeiden minden megmarad."
   },
+  "sync.joinTitle": {
+    de: "Weiteres Gerät",
+    en: "Another device"
+  },
+  "sync.scanBtn": {
+    de: "QR-Code scannen",
+    en: "Scan QR code"
+  },
+  "sync.scanFrameHint": {
+    de: "Halte die Kamera auf den QR-Code des anderen Geräts.",
+    en: "Point the camera at the QR code on your other device."
+  },
+  "sync.scanStopBtn": {
+    de: "Scannen beenden",
+    en: "Stop scanning"
+  },
   "sync.scanHint": {
     de: "Oder scanne den QR-Code auf dem anderen Gerät mit der Kamera-App und öffne den Link.",
     en: "Or scan the QR code on your other device with the camera app and open the link.",
@@ -8628,29 +8621,6 @@ registerColocatedStatic({
     cs: "Nebo naskenuj QR kód na druhém zařízení aplikací fotoaparátu a otevři odkaz.",
     ko: "또는 다른 기기의 QR 코드를 카메라 앱으로 스캔하고 링크를 여세요.",
     hu: "Vagy olvasd be a másik eszközön lévő QR-kódot a kameraalkalmazással, és nyisd meg a linket."
-  },
-  "sync.scanIosHint": {
-    de: "Oder scanne den QR-Code auf dem anderen Gerät mit der Kamera-App. Er öffnet sich in Safari: Kopiere dort den Code und füge ihn hier ein.",
-    en: "Or scan the QR code on your other device with the camera app. It opens in Safari: copy the code there and paste it here.",
-    fr: "Ou scanne le code QR de l’autre appareil avec l’appareil photo. Il s’ouvre dans Safari : copie le code là-bas et colle-le ici.",
-    es: "O escanea el código QR del otro dispositivo con la app de la cámara. Se abre en Safari: copia allí el código y pégalo aquí.",
-    it: "Oppure scansiona il codice QR sull’altro dispositivo con l’app Fotocamera. Si apre in Safari: copia lì il codice e incollalo qui.",
-    nl: "Of scan de QR-code op het andere apparaat met de camera-app. Hij opent in Safari: kopieer daar de code en plak hem hier.",
-    da: "Eller scan QR-koden på den anden enhed med kameraappen. Den åbner i Safari: Kopiér koden der, og sæt den ind her.",
-    no: "Eller skann QR-koden på den andre enheten med kameraappen. Den åpnes i Safari: Kopier koden der, og lim den inn her.",
-    pl: "Możesz też zeskanować kod QR z drugiego urządzenia aplikacją aparatu. Otworzy się w Safari: skopiuj tam kod i wklej go tutaj.",
-    uk: "Або відскануй QR-код на іншому пристрої застосунком камери. Він відкриється в Safari: скопіюй там код і встав його тут.",
-    ur: "یا دوسری ڈیوائس پر موجود QR کوڈ کو کیمرا ایپ سے اسکین کریں۔ یہ Safari میں کھلے گا: وہاں کوڈ کاپی کریں اور یہاں پیسٹ کریں۔",
-    tr: "Ya da diğer cihazdaki QR kodu kamera uygulamasıyla tara. Safari’de açılır: Kodu orada kopyala ve buraya yapıştır.",
-    ar: "أو امسح رمز QR على الجهاز الآخر بتطبيق الكاميرا. يُفتح في Safari: انسخ الرمز هناك والصقه هنا.",
-    sv: "Eller skanna QR-koden på den andra enheten med kameraappen. Den öppnas i Safari: Kopiera koden där och klistra in den här.",
-    el: "Ή σάρωσε τον κωδικό QR στην άλλη συσκευή με την εφαρμογή της κάμερας. Ανοίγει στο Safari: αντίγραψε εκεί τον κωδικό και επικόλλησέ τον εδώ.",
-    fi: "Tai skannaa toisella laitteella näkyvä QR-koodi kamerasovelluksella. Se avautuu Safarissa: kopioi koodi siellä ja liitä se tähän.",
-    pt: "Ou escaneie o código QR do outro aparelho com o app da câmera. Ele abre no Safari: copie o código lá e cole aqui.",
-    ja: "または、もう一方の端末のQRコードをカメラアプリで読み取ってください。Safariで開くので、そこでコードをコピーして、ここに貼り付けます。",
-    cs: "Nebo naskenuj QR kód na druhém zařízení aplikací fotoaparátu. Otevře se v Safari: tam kód zkopíruj a vlož ho sem.",
-    ko: "또는 다른 기기의 QR 코드를 카메라 앱으로 스캔하세요. Safari에서 열리면 거기서 코드를 복사해 여기에 붙여 넣으세요.",
-    hu: "Vagy olvasd be a másik eszközön lévő QR-kódot a kameraalkalmazással. A Safariban nyílik meg: másold ki ott a kódot, és illeszd be ide."
   },
   "sync.welcomeHint": {
     de: "Hol dir deinen Lernstand hierher. Den Code findest du auf dem anderen Gerät unter Konto → „Geräte abgleichen“. Läuft dort noch kein Abgleich, starte ihn zuerst.",
@@ -8791,27 +8761,8 @@ registerColocatedStatic({
     hu: "További eszköz csatlakoztatása"
   },
   "sync.addHint": {
-    de: "Öffne Lauscher auf dem anderen Gerät und tippe auf Konto → „Geräte abgleichen“. Gib dort den Code ein oder scanne den QR-Code mit der Kamera.",
-    en: "Open Lauscher on the other device and tap Account → “Sync devices”. Enter the code there, or scan the QR code with the camera.",
-    fr: "Ouvre Lauscher sur l’autre appareil et touche Mon compte → « Synchroniser les appareils ». Saisis-y le code ou scanne le code QR avec l’appareil photo.",
-    es: "Abre Lauscher en el otro dispositivo y toca Mi cuenta → «Sincronizar dispositivos». Introduce allí el código o escanea el código QR con la cámara.",
-    it: "Apri Lauscher sull’altro dispositivo e tocca Il mio account → «Sincronizza dispositivi». Inserisci lì il codice o scansiona il codice QR con la fotocamera.",
-    nl: "Open Lauscher op het andere apparaat en tik op Mijn account → ‘Apparaten synchroniseren’. Voer daar de code in of scan de QR-code met de camera.",
-    da: "Åbn Lauscher på den anden enhed, og tryk på Min konto → »Synkroniser enheder«. Indtast koden der, eller scan QR-koden med kameraet.",
-    no: "Åpne Lauscher på den andre enheten, og trykk på Min konto → «Synkroniser enheter». Skriv inn koden der, eller skann QR-koden med kameraet.",
-    pl: "Otwórz Lauscher na drugim urządzeniu i dotknij Mój profil → „Synchronizuj urządzenia”. Wpisz tam kod lub zeskanuj kod QR aparatem.",
-    uk: "Відкрий Lauscher на іншому пристрої й торкнися Мій профіль → «Синхронізувати пристрої». Введи там код або відскануй QR-код камерою.",
-    ur: "دوسری ڈیوائس پر Lauscher کھولیں اور میرا اکاؤنٹ ← «ڈیوائسز ہم آہنگ کریں» پر ٹیپ کریں۔ وہاں کوڈ درج کریں یا کیمرے سے QR کوڈ اسکین کریں۔",
-    tr: "Lauscher’ı diğer cihazda aç ve Hesabım → “Cihazları eşitle” seçeneğine dokun. Kodu orada gir veya QR kodu kamerayla tara.",
-    ar: "افتح Lauscher على الجهاز الآخر واضغط على حسابي ← «مزامنة الأجهزة». أدخل الرمز هناك أو امسح رمز QR بالكاميرا.",
-    sv: "Öppna Lauscher på den andra enheten och tryck på Mitt konto → ”Synka enheter”. Ange koden där eller skanna QR-koden med kameran.",
-    el: "Άνοιξε τον Lauscher στην άλλη συσκευή και πάτησε Ο λογαριασμός μου → «Συγχρονισμός συσκευών». Γράψε εκεί τον κωδικό ή σάρωσε τον κωδικό QR με την κάμερα.",
-    fi: "Avaa Lauscher toisella laitteella ja napauta Oma profiili → ”Synkronoi laitteet”. Anna koodi siellä tai skannaa QR-koodi kameralla.",
-    pt: "Abra o Lauscher no outro aparelho e toque em Minha conta → “Sincronizar aparelhos”. Digite o código ali ou escaneie o código QR com a câmera.",
-    ja: "もう一方の端末でLauscherを開き、マイページ→「端末を同期」をタップします。そこでコードを入力するか、カメラでQRコードを読み取ってください。",
-    cs: "Otevři Lauscher na druhém zařízení a klepni na Můj profil → „Synchronizovat zařízení“. Zadej tam kód nebo naskenuj QR kód fotoaparátem.",
-    ko: "다른 기기에서 Lauscher를 열고 마이페이지 → “기기 동기화”를 누르세요. 거기서 코드를 입력하거나 카메라로 QR 코드를 스캔하세요.",
-    hu: "Nyisd meg a Lauschert a másik eszközön, és koppints ide: Profilom → „Eszközök szinkronizálása”. Írd be ott a kódot, vagy olvasd be a QR-kódot a kamerával."
+    de: "Öffne Lauscher auf dem anderen Gerät und tippe auf Konto → „Geräte abgleichen“. Tippe dort auf „QR-Code scannen“ oder gib den Code ein.",
+    en: "Open Lauscher on the other device and tap Account → “Sync devices”. Tap “Scan QR code” there or enter the code."
   },
   "sync.secretHint": {
     de: "Der Code ist wie ein Schlüssel: Wer ihn hat, kann deinen Stand lesen und ändern. Gib ihn nur auf deinen eigenen Geräten ein.",

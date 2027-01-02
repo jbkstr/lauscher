@@ -274,7 +274,7 @@ const SUITES = {
   },
   "device-sync": {
     title: "Abgleich zwischen Geräten: Zusammenführen, Löschen, Verschlüsselung & Ablage auf dem Server",
-    files: ["js/device-sync.js", "js/sync-merge.js", "js/profile-merge.js", "js/profile-backup.js", "js/profile-schema.js", "js/practice-stats.js",
+    files: ["js/device-sync.js", "js/qr-scanner.js", "js/jsqr.js", "js/sync-merge.js", "js/profile-merge.js", "js/profile-backup.js", "js/profile-schema.js", "js/practice-stats.js",
       ".github/cloudflare/device-sync.js", ".github/cloudflare/worker.js"]
   },
   "practice-stats": {

@@ -297,6 +297,7 @@ changed = False
 updates = {
     "UIViewControllerBasedStatusBarAppearance": True,
     "NSMicrophoneUsageDescription": "Lauscher nutzt das Mikrofon ausschließlich lokal auf dem Gerät für das Stimmgerät und Mitsing-Übungen. Es wird nichts aufgenommen oder übertragen.",
+    "NSCameraUsageDescription": "Lauscher nutzt die Kamera nur, um den QR-Code für den Abgleich deiner Geräte zu lesen. Die Bilder bleiben auf dem Gerät und werden nicht gespeichert.",
     "NSBluetoothAlwaysUsageDescription": "Lauscher nutzt Bluetooth ausschließlich lokal auf dem Gerät, um kabellose Bluetooth-MIDI-Instrumente (Keyboards und Digitalpianos) zu verbinden. Es werden keine Daten übertragen.",
     "UISupportedInterfaceOrientations": [
         "UIInterfaceOrientationPortrait",

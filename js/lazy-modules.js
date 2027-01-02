@@ -12,6 +12,13 @@ const LAZY_MODULE_SPECS = {
   "whats-new": {
     check: () => typeof getWhatsNewData === "function"
   },
+  "qr-decoder": {
+    check: () => typeof jsQR === "function"
+  },
+  "qr-scanner": {
+    deps: ["qr-decoder"],
+    check: () => typeof startQrScan === "function"
+  },
   "welcome-blocks": {
     check: () => typeof playWelcomeBlock === "function"
   },

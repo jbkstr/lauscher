@@ -5166,11 +5166,21 @@
               <p id="deviceSyncOffStatus" class="device-sync-hint hidden" role="status"></p>
             </div>
             <form id="deviceSyncJoinForm" class="account-card device-sync-card" novalidate>
-              <label class="device-sync-label" for="deviceSyncCodeInput" data-i18n="sync.joinLabel">Weiteres Gerät: Code eingeben</label>
+              <p id="deviceSyncJoinTitle" class="device-sync-label" data-i18n="sync.joinTitle">Weiteres Gerät</p>
+              <button type="button" id="deviceSyncScanBtn" class="btn-primary-action device-sync-scan-btn hidden" aria-expanded="false" aria-controls="deviceSyncScanBox">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 14v2"/></svg>
+                <span data-i18n="sync.scanBtn">QR-Code scannen</span>
+              </button>
+              <div id="deviceSyncScanBox" class="device-sync-scan-box hidden">
+                <div class="device-sync-scan-view"><video id="deviceSyncVideo" playsinline muted aria-hidden="true"></video></div>
+                <p class="device-sync-hint" data-i18n="sync.scanFrameHint">Halte die Kamera auf den QR-Code des anderen Geräts.</p>
+                <button type="button" id="deviceSyncScanStopBtn" class="btn-tool" data-i18n="sync.scanStopBtn">Scannen beenden</button>
+              </div>
+              <p id="deviceSyncScanStatus" class="shared-link-status hidden" role="alert"></p>
+              <label id="deviceSyncCodeLabel" class="device-sync-label" for="deviceSyncCodeInput"></label>
               <textarea id="deviceSyncCodeInput" class="account-input device-sync-code-input" rows="2" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" aria-describedby="deviceSyncJoinHint deviceSyncJoinStatus"></textarea>
               <p id="deviceSyncJoinStatus" class="shared-link-status hidden" role="alert"></p>
               <p id="deviceSyncScanHint" class="device-sync-hint" data-i18n="sync.scanHint">Oder scanne den QR-Code auf dem anderen Gerät mit der Kamera-App und öffne den Link.</p>
-              <p id="deviceSyncScanIosHint" class="device-sync-hint hidden" data-i18n="sync.scanIosHint">Oder scanne den QR-Code auf dem anderen Gerät mit der Kamera-App. Er öffnet sich in Safari: Kopiere dort den Code und füge ihn hier ein.</p>
               <p id="deviceSyncJoinHint" class="device-sync-hint" data-i18n="sync.joinHint">Dein Fortschritt auf diesem Gerät bleibt und kommt dazu. Name, Instrumente und Ziele kommen vom anderen Gerät.</p>
               <div id="deviceSyncAppHint" class="shared-settings-app-hint hidden">
                 <p data-app-hint="copy" data-i18n="sync.appHint">Hast du Lauscher als App installiert? Dann kopiere den Code und füge ihn dort ein: Konto → „Geräte abgleichen“.</p>
@@ -5220,7 +5230,7 @@
             </div>
             <div class="account-card device-sync-card">
               <p class="device-sync-label" data-i18n="sync.addLabel">Weiteres Gerät verbinden</p>
-              <p class="device-sync-hint" data-i18n="sync.addHint">Öffne Lauscher auf dem anderen Gerät und tippe auf Konto → „Geräte abgleichen“. Gib dort den Code ein oder scanne den QR-Code mit der Kamera.</p>
+              <p class="device-sync-hint" data-i18n="sync.addHint">Öffne Lauscher auf dem anderen Gerät und tippe auf Konto → „Geräte abgleichen“. Tippe dort auf „QR-Code scannen“ oder gib den Code ein.</p>
               <button type="button" id="deviceSyncShowCodeBtn" class="btn-primary-action" aria-expanded="false" aria-controls="deviceSyncCodeBox">Code zeigen</button>
               <div id="deviceSyncCodeBox" class="device-sync-code-box hidden">
                 <p id="deviceSyncCode" class="device-sync-code" dir="ltr" tabindex="-1"></p>
@@ -5998,6 +6008,9 @@
   <script type="text/plain" data-lazy-module="piano-guide" data-lazy-src="js/piano-guide.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/piano-comping.js"></script>
   <script defer src="js/welcome-first-sound.js"></script>
+  <!-- QR-Code scannen in „Geräte abgleichen“, laden erst beim Scannen -->
+  <script type="text/plain" data-lazy-module="qr-decoder" data-lazy-src="js/jsqr.js"></script>
+  <script type="text/plain" data-lazy-module="qr-scanner" data-lazy-src="js/qr-scanner.js"></script>
   <!-- Hörbeispiele für „Hörst du den Unterschied?“, laden erst in der Einführung (goToWelcomeStep) -->
   <script type="text/plain" data-lazy-module="welcome-blocks" data-lazy-src="js/welcome-blocks.js"></script>
   <script defer src="js/onboarding.js"></script>
@@ -6013,7 +6026,7 @@
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/ending-quiz.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/closing-music-score.js"></script>
   <script defer src="js/closing-music-performance.js"></script>
-  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/closing-music.js"></script>
+  <script defer src="js/closing-music.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/listening-pause-score.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/listening-pause-performance.js"></script>
   <script defer src="js/screen-wake.js"></script>
