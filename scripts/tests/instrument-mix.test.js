@@ -186,10 +186,13 @@ module.exports = (t) => {
       assert.deepEqual([next(), next(), next(), next()].sort(), ["guitar", "guitar", "piano", "piano"]);
       assert.deepEqual(asked, ["guitar", "strings"]);
       // Kommt eine Aufnahme nicht an, blockiert sie die übrigen nicht
-      sb.loadNextRotationStem(Date.now() + 20000);
-      sb.loadNextRotationStem(Date.now() + 60000);
-      sb.loadNextRotationStem(Date.now() + 120000);
+      sb.loadNextRotationStem(ctx.clock.now() + 20000);
+      sb.loadNextRotationStem(ctx.clock.now() + 60000);
+      sb.loadNextRotationStem(ctx.clock.now() + 120000);
       assert.deepEqual(asked, ["guitar", "strings", "brass", "voice"]);
+      // … und bekommt später einen neuen Versuch, z. B. nach kurzem Offline
+      sb.loadNextRotationStem(ctx.clock.now() + 200000);
+      assert.deepEqual(asked.slice(4), ["strings"]);
     });
   });
 };

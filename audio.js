@@ -14,6 +14,9 @@
 
 "use strict";
 
+const PERCUSSION_RETRY_MS = 30000;
+const DEMO_REVERB_TAIL_SEC = 2.6; // Hörprobe „Hall“: Ausklang des Tons und des Halls (bis 1,65 s)
+
 /**
  * EarLab Audio Engine (100 % native Web Audio API)
  */
@@ -106,6 +109,8 @@ class AudioEngine {
     this.percSampleRawCtx = null;
     this.percSampleGain = null;
     this.percUsingSamples = false;
+    this.percLoadPromise = null;
+    this.percRetryAt = 0; // frühester neuer Versuch, 0 = die erste Ladung ist noch nicht durch
 
     this.pinkNoiseBuffer = null;
     this.whiteNoiseBuffer = null;
@@ -308,7 +313,9 @@ class AudioEngine {
     if (this.activeDroneSession && (droneTimbre === "strings" || droneTimbre === "tanpura")) {
       return true;
     }
-    if (Array.isArray(this.activeDemoNodes) && this.activeDemoNodes.some(n => n && n.soundstageBus && n.revSend && !n.stopped)) {
+    // Auch im Raum „Trocken“: Klangbühne und die Hörprobe „Hall“ handeln selbst vom Hall
+    if (Array.isArray(this.activeDemoNodes)
+        && this.activeDemoNodes.some(n => n && (n.opensReverb || (n.soundstageBus && n.revSend && !n.stopped)))) {
       return true;
     }
     return false;
@@ -318,6 +325,11 @@ class AudioEngine {
     if (!this.pianoReverbReturn?.gain || !this.rawCtx) return;
     const target = this.hasAnyActiveReverb() ? 0.55 : 0;
     smoothSetAudioParam(this.pianoReverbReturn.gain, target, this.rawCtx, 0.06);
+  }
+
+  /** Aufräumen erst nach dem Ausklang: Der Klang kann weit nach diesem Aufruf beginnen (atTime in Ensemble-Beispielen). */
+  getDemoCleanupMs(startAt, soundSec) {
+    return Math.round((Math.max(0, startAt - this.getAudioTime()) + soundSec) * 1000);
   }
 
   buildAudioGraphSync(initialMaster = 0.85, initialMuted = false, initialMixer = null) {
@@ -1003,27 +1015,6 @@ class AudioEngine {
         if ((levelMap[stemKey] || 0) > 0.005) prioritySet.add(stemKey);
       });
 
-      const loadPercussionPack = async () => {
-        await waitForSamplePackBundle("percussion");
-        if (!packs.percussion || this.percUsingSamples) return;
-        try {
-          const decodedPerc = await this.decodeSamplePackBuffers(packs.percussion, false, false);
-          if (decodedPerc && Object.keys(decodedPerc.bufferMap).length > 0) {
-            this.percSampleRawCtx = decodedPerc.rawCtx;
-            this.percSampleGain = decodedPerc.rawCtx.createGain();
-            this.percSampleGain.gain.value = 1.0;
-            this.percSampleGain.connect(this.masterGain);
-            this.percSamples = decodedPerc.bufferMap;
-            this.percUsingSamples = true;
-            this.releasePackSourceStrings(packs.percussion);
-          }
-        } catch (percErr) {
-          console.warn("Percussion-Sample-Pack konnte nicht decodiert werden, nutze Synth-Fallback:", percErr);
-          this.percSamples = {};
-          this.percUsingSamples = false;
-        }
-      };
-
       const priorityEntries = allEntries.filter(([stemKey]) => prioritySet.has(stemKey));
       const wave2Entries = allEntries.filter(([stemKey]) => !prioritySet.has(stemKey));
 
@@ -1041,7 +1032,7 @@ class AudioEngine {
           await waitForSamplePackBundle("piano");
           await this.loadSingleSampledStem(pianoEntry[0], pianoEntry[1], packs, levelMap, false);
         }
-        await loadPercussionPack();
+        await this.loadPercussionSamples();
         for (const [stemKey, cfg] of priorityEntries) {
           if (stemKey === "piano") continue;
           await waitForSamplePackBundle(stemKey);
@@ -1072,6 +1063,40 @@ class AudioEngine {
       this.wave1SamplesReady = true;
       console.warn("Sample-Packs konnten nicht geladen werden, nutze Synth-Fallback:", err);
     }
+  }
+
+  /**
+   * Lädt die Schlagzeug-Aufnahmen. Fehlte beim Start das Netz, versucht es der nächste Schlag erneut (triggerPercussion),
+   * höchstens alle PERCUSSION_RETRY_MS. Sonst bliebe es bis zum Neuladen beim Ersatzklang.
+   */
+  loadPercussionSamples() {
+    if (this.percUsingSamples) return Promise.resolve();
+    if (this.percLoadPromise) return this.percLoadPromise;
+    this.percLoadPromise = (async () => {
+      try {
+        await waitForSamplePackBundle("percussion");
+        const pack = typeof window !== "undefined" ? window.EARLAB_SAMPLE_PACKS?.percussion : null;
+        if (!pack) return;
+        const decodedPerc = await this.decodeSamplePackBuffers(pack, false, false);
+        if (decodedPerc && Object.keys(decodedPerc.bufferMap).length > 0) {
+          this.percSampleRawCtx = decodedPerc.rawCtx;
+          this.percSampleGain = decodedPerc.rawCtx.createGain();
+          this.percSampleGain.gain.value = 1.0;
+          this.percSampleGain.connect(this.masterGain);
+          this.percSamples = decodedPerc.bufferMap;
+          this.percUsingSamples = true;
+          this.releasePackSourceStrings(pack);
+        }
+      } catch (percErr) {
+        console.warn("Percussion-Sample-Pack konnte nicht decodiert werden, nutze Synth-Fallback:", percErr);
+        this.percSamples = {};
+        this.percUsingSamples = false;
+      } finally {
+        this.percLoadPromise = null;
+        this.percRetryAt = Date.now() + PERCUSSION_RETRY_MS;
+      }
+    })();
+    return this.percLoadPromise;
   }
 
   setMasterVolume(val, isMuted) {
@@ -1304,7 +1329,7 @@ class AudioEngine {
     piano.triggerAttackRelease(midis, 1.2, at, 0.43, { humanize: false });
     const voices = piano.activeVoices;
     if (voices.length !== 3) {
-      piano.stopAll?.();
+      piano.releaseAll();
       return null;
     }
     return { startAt: voices[0].startAt, endAt: Math.max(...voices.map(v => v.fadeOutEnd)) };
@@ -1330,7 +1355,7 @@ class AudioEngine {
     piano.triggerAttackRelease([midis[1]], 0.95, at + 0.65, 0.43, { humanize: false });
     const voices = piano.activeVoices;
     if (voices.length !== 2) {
-      piano.stopAll?.();
+      piano.releaseAll();
       return null;
     }
     return { startAt: voices[0].startAt, endAt: Math.max(...voices.map(v => v.fadeOutEnd)) };
@@ -1370,12 +1395,13 @@ class AudioEngine {
 
     const entry = { nativeSynth: tempSynth, gain: tempGain };
     this.activeDemoNodes.push(entry);
-    tempSynth.triggerAttackRelease(freqs, dur, atTime ?? (this.getAudioTime() + this.getScheduleLookaheadSec()), 1.0);
+    const startAt = atTime ?? (this.getAudioTime() + this.getScheduleLookaheadSec());
+    tempSynth.triggerAttackRelease(freqs, dur, startAt, 1.0);
 
     setTimeout(() => {
       safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
-    }, (dur + 0.65) * 1000);
+    }, this.getDemoCleanupMs(startAt, dur + 0.65));
   }
 
   /**
@@ -1409,7 +1435,7 @@ class AudioEngine {
       "sul-tasto":       { base: "guitar",  mono: false, lowpassHz: 1550, peakHz: 280,  peakQ: 1.1, peakDb: 2.6, gain: 0.78, reverbSend: 0.24, attackSec: 0.012 },
       "sul-ponticello":  { base: "guitar",  mono: false, highpassHz: 240, highshelfHz: 2400, highshelfDb: 5.0, gain: 0.70, reverbSend: 0.20 },
       "fx-dry":          { base: "guitar",  mono: false, gain: 0.76, reverbSend: 0.0 },
-      "fx-reverb":       { base: "guitar",  mono: false, gain: 0.68, reverbSend: 0.74 },
+      "fx-reverb":       { base: "guitar",  mono: false, gain: 0.68, reverbSend: 0.74, opensReverb: true },
       "fx-delay":        { base: "guitar",  mono: false, delay: true, gain: 0.68, reverbSend: 0.16 },
       // Spieltechniken im Tab (playTab), vom Nutzer nach Hörprobe gewählt
       "guitar-palm":     { base: "guitar",  mono: false, lowpassHz: 420, lowpassQ: 0.7, peakHz: 130, peakQ: 1, peakDb: 6, gain: 0.82, reverbSend: 0.28 },
@@ -1469,7 +1495,7 @@ class AudioEngine {
         setTimeout(() => {
           chain?.stopChain?.();
           this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
-        }, (hits * tremStepSec + 0.85) * 1000);
+        }, this.getDemoCleanupMs(baseAt, hits * tremStepSec + 0.85));
         return;
       }
 
@@ -1510,8 +1536,10 @@ class AudioEngine {
         baseEnv.gainMult = (Number.isFinite(envOverride?.gainMult) ? envOverride.gainMult : 1) * safeGainScale;
       }
 
-      const entry = { demoSampler, stopChain: chain?.stopChain || null };
+      const opensReverb = Boolean(shapedProfile?.opensReverb);
+      const entry = { demoSampler, stopChain: chain?.stopChain || null, opensReverb };
       this.activeDemoNodes.push(entry);
+      if (opensReverb) this.syncReverbReturnState();
 
       // Nur musikalische Beispiele. Zeit, Hüllkurve und Effekte der
       // Spieltechnik-, Vergleichs- und Referenzklänge bleiben unverändert.
@@ -1554,7 +1582,8 @@ class AudioEngine {
       setTimeout(() => {
         chain?.stopChain?.();
         this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
-      }, (totalWindowSec + 1.15) * 1000);
+        if (opensReverb) this.syncReverbReturnState();
+      }, this.getDemoCleanupMs(baseAt, totalWindowSec + (opensReverb ? DEMO_REVERB_TAIL_SEC : 1.15)));
       return;
     }
 
@@ -1621,7 +1650,7 @@ class AudioEngine {
     setTimeout(() => {
       safeDisconnectAudioNode(tempGain);
       this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
-    }, (totalWindowSec + 0.95) * 1000);
+    }, this.getDemoCleanupMs(baseAt, totalWindowSec + 0.95));
   }
 
   /**
@@ -1701,11 +1730,11 @@ class AudioEngine {
       env.connect(this.masterGain);
       nodes.push(env);
 
-      if (this.reverbSend && revAmt > 0.001) {
+      if (this.pianoReverbDamp && revAmt > 0.001) {
         const revGain = rawCtx.createGain();
         revGain.gain.setValueAtTime(revAmt, tHit);
         env.connect(revGain);
-        revGain.connect(this.reverbSend);
+        revGain.connect(this.pianoReverbDamp);
         nodes.push(revGain);
       }
 
@@ -1720,7 +1749,7 @@ class AudioEngine {
     }
 
     const totalWindowSec = (hits - 1) * stepSec + decaySec;
-    cleanupTimer = setTimeout(() => cleanup(false), Math.max(120, Math.round((totalWindowSec + 0.25) * 1000)));
+    cleanupTimer = setTimeout(() => cleanup(false), Math.max(120, this.getDemoCleanupMs(baseAt, totalWindowSec + 0.25)));
   }
 
   /**
@@ -2178,6 +2207,7 @@ class AudioEngine {
       : (now + 0.015);
     const vel = Math.max(0.05, Math.min(1, Number.isFinite(velocity) ? velocity : 1));
 
+    if (!this.percUsingSamples && this.percRetryAt && Date.now() >= this.percRetryAt) this.loadPercussionSamples();
     if (this.percUsingSamples) {
       const sampleTable = {
         kick:           { key: "kick",    gain: 0.92, rate: 1.0 },
@@ -2251,6 +2281,7 @@ const audioEngine = new AudioEngine();
 // Im Mobile-Bundle sind alle Samples eingebettet, dann gibt es keine Platzhalter.
 // ---------------------------------------------------------------------------
 const _samplePackBundleLoads = {};
+const _samplePackBundleTries = {}; // je Paket: bisher gescheiterte Versuche
 if (typeof window !== "undefined") {
   window.EARLAB_SAMPLE_PACKS = window.EARLAB_SAMPLE_PACKS || {};
 }
@@ -2277,7 +2308,9 @@ function ensureSamplePackBundleLoaded(key) {
   const entry = { pending: true, promise: null };
   entry.promise = new Promise(resolve => {
     const script = document.createElement("script");
-    script.src = src;
+    // Chrome merkt sich ein gescheitertes Vorladen: Ein neuer Versuch braucht eine eigene Adresse (wie js/lazy-modules.js)
+    const tries = _samplePackBundleTries[key] || 0;
+    script.src = tries ? `${src}?retry=${tries}` : src;
     script.async = true;
     script.onload = () => {
       entry.pending = false;
@@ -2291,6 +2324,7 @@ function ensureSamplePackBundleLoaded(key) {
     script.onerror = () => {
       entry.pending = false;
       delete _samplePackBundleLoads[key];
+      _samplePackBundleTries[key] = tries + 1;
       script.remove?.();
       console.warn(`Sample-Bundle "${key}" konnte nicht geladen werden, nutze Synth-Fallback.`);
       resolve(false);

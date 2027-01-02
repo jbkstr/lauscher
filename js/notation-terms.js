@@ -1069,7 +1069,8 @@ function playNotationTermDemo(demoId, onStep = null) {
 let _ntsKnowledgeFilter = "all";
 let _ntsKnowledgeSearch = "";
 
-function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, searchQuery = _ntsKnowledgeSearch) {
+/** allCards: alle Zeichen als Karten statt der Bilder zum Durchtippen (Seite im Web, scripts/build-content-pages.js) */
+function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, searchQuery = _ntsKnowledgeSearch, { allCards = false } = {}) {
   const activeFilter = ["all", "dynamics", "tempo", "articulation", "navigation"].includes(filterGroup) ? filterGroup : "all";
   const query = String(searchQuery || "").trim().toLowerCase();
   const hasSearch = query.length > 0;
@@ -1085,6 +1086,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
     return haystack.includes(query);
   };
 
+  const termTag = allCards ? "h4" : "h5";
   const renderTermCard = (entry) => {
     const t = getNotationTermText(entry.id);
     return `
@@ -1092,7 +1094,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
         <div class="nts-card-top">
           <div class="nts-svg-box" dir="ltr">${buildNotationSymbolSVG(entry.svgKey)}</div>
           <div class="nts-card-head">
-            <h5 class="nts-card-term">${esc(getNotationTermTitle(entry))}</h5>
+            <${termTag} class="nts-card-term">${esc(getNotationTermTitle(entry))}</${termTag}>
             <div class="nts-card-meta-row">
               <span class="nts-abbr-chip" dir="ltr">${esc(entry.abbr)}</span>
               ${entry.bpmHint ? `<span class="nts-bpm-chip" dir="ltr">${esc(entry.bpmHint)}</span>` : ""}
@@ -1127,7 +1129,8 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
           <span class="k-card-tag ${grp.tagClass}">${esc(getNotationRefUIText(grp.uiKey))}</span>
           <span class="k-ratio-chip">${esc(getNotationRefUIText("groupCount").replace("{n}", String(items.length)))}</span>
         </div>
-        ${hasSearch ? `<div class="nts-grid">${items.map(renderTermCard).join("")}</div>` : `
+        ${allCards ? `<h3>${groupTitles[grp.id]}</h3>` : ""}
+        ${hasSearch || allCards ? `<div class="nts-grid">${items.map(renderTermCard).join("")}</div>` : `
           <h4>${groupTitles[grp.id]}</h4>
           ${grp.id === "navigation" ? renderKnowledgeFigureHTML("marks-flow") : ""}
           ${renderKnowledgeFigureHTML(`marks-${grp.id}`)}
@@ -1152,7 +1155,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
       </div>
     </article>
 
-    <div class="nts-toolbar">
+    ${allCards ? "" : `<div class="nts-toolbar">
       <div class="nts-filter-row" role="group">
         <button type="button" class="k-filter-pill${activeFilter === "all" ? " active" : ""}" data-nts-filter="all" aria-pressed="${activeFilter === "all"}">${esc(getNotationRefUIText("filterAll"))}</button>
         ${NOTATION_TERMS_GROUPS.map(grp => `
@@ -1164,7 +1167,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
         <input type="search" id="ntsKnowledgeSearchInput" class="nts-search-input" aria-label="${esc(getNotationRefUIText("searchPlaceholder"))}" value="${esc(searchQuery || "")}" placeholder="${esc(getNotationRefUIText("searchPlaceholder"))}" autocomplete="off" spellcheck="false">
         ${hasSearch ? `<button type="button" class="knowledge-search-clear" data-nts-clear-search="1" aria-label="${esc(getNotationRefUIText("searchClear"))}">×</button>` : ""}
       </div>
-    </div>
+    </div>`}
 
     <div id="ntsKnowledgeResultsWrap">
       ${hasAnyMatches ? groupedSectionsHtml : `

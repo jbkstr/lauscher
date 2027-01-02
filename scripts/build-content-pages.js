@@ -368,6 +368,8 @@ ${group.ids.map(id => {
         const box = { innerHTML: "", appendChild() {}, querySelectorAll: () => [], querySelector: () => null, addEventListener() {} };
         if (renderers[refKey]) renderers[refKey](box);
         else app.renderKnowledgeRefInstrumentModule(box, refKey);
+        // In der App tippt man die Zeichen durch, hier stehen alle als Karten
+        if (entry.isGlossary) box.innerHTML = `<div class="knowledge-list">${app.renderNotationSymbolsReferenceHTML("all", "", { allCards: true })}</div>`;
         const body = sanitizeRefHtml(box.innerHTML, refKey, lang, maps);
         const trainTarget = app.resolveTrainEarTarget(refTrainMap[refKey]);
         const exerciseLabel = trainTarget ? app.getTrainEarTargetLabel(trainTarget.category, trainTarget.sectionId) : "";

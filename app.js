@@ -378,6 +378,11 @@ function initPwaServiceWorker() {
     _pwaUpdateState.listenersBound = true;
     _pwaUpdateState.hadControllerAtBoot = Boolean(navigator.serviceWorker.controller);
 
+    // Eine wartende Fassung fragt verdeckte Fenster, bevor sie alle neu lädt (SKIP_WAITING mit onlyIfHidden, build-sw.py)
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      if (event.data?.type === "CAN_RELOAD") event.ports?.[0]?.postMessage(canApplyPwaUpdateNow());
+    });
+
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!_pwaUpdateState.hadControllerAtBoot || _pwaUpdateState.reloadInFlight) return;
       _pwaUpdateState.reloadInFlight = true;
@@ -528,10 +533,17 @@ function armAudioUnlockListeners() {
  * Reagiert auf AudioContext-Zustandswechsel ("interrupted" / "suspended"), z. B. durch Siri,
  * Wecker, CallKit-Anrufbanner oder Bluetooth-Wechsel bei sichtbarer Seite. Bei "interrupted"
  * werden laufende Dauer- und Mikrofon-Sitzungen sauber gestoppt, damit die UI nicht „aktiv aber
- * stumm/taub“ hängen bleibt.
+ * stumm/taub“ hängen bleibt. Ausnahme: Startet gerade das Mikrofon, kommt die Unterbrechung auf iOS vom Wechsel der
+ * AudioSession. Der Start weckt den Context dann selbst wieder und meldet einen Fehler, wenn das nicht gelingt.
  */
+function isMicrophoneStarting() {
+  return (typeof _tuner !== "undefined" && Boolean(_tuner.starting))
+    || (typeof isPitchCaptureStarting === "function" && isPitchCaptureStarting());
+}
+
 function handleAudioSessionInterrupted(ctxState) {
   if (ctxState === "interrupted") {
+    if (isMicrophoneStarting()) return;
     if (typeof stopAllAudioSessionsForBackground === "function") {
       stopAllAudioSessionsForBackground({ reason: "interrupted" });
     } else if (typeof stopRegisteredAudioSessions === "function") {

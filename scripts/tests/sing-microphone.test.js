@@ -96,6 +96,55 @@ module.exports = (t) => {
     }
   };
 
+  t.test("Native Aufnahme: Nachzügler der vorigen Sitzung beenden die neue nicht", { tier: "fast" }, async ctx => {
+    ctx.useFakeTimers();
+    const starts = [];
+    const reads = [];
+    let stops = 0;
+    sb.getNativeRawAudioTunerPlugin = () => ({
+      start: () => new Promise(resolve => starts.push(() => resolve({ sampleRate: 48000, bufferSize: 4096 }))),
+      readBuffer: () => new Promise(resolve => reads.push(resolve)),
+      stop: async () => { stops++; }
+    });
+    const capture = getLex("_pitchCapture");
+    // Abgebrochener Start, direkt danach ein neuer
+    const first = sb.startPitchCapture();
+    await flush();
+    sb.stopPitchCapture();
+    const second = sb.startPitchCapture();
+    await flush();
+    starts[0]();
+    assert.equal((await first).reason, "cancelled");
+    assert.equal(stops, 0, "der alte Start darf die neue Aufnahme nicht beenden");
+    starts[1]();
+    assert.equal((await second).ok, true);
+    // Späte Antwort „läuft nicht mehr“ der vorigen Aufnahme
+    sb.pitchCaptureTick();
+    sb.stopPitchCapture();
+    const third = sb.startPitchCapture();
+    await flush();
+    starts[2]();
+    await third;
+    sb.pitchCaptureTick();
+    reads[0]({ running: false });
+    await flush();
+    assert.deepEqual([capture.running, capture.nativePending], [true, true]);
+    let reason = "";
+    sb.setPitchCaptureStoppedListener(r => { reason = r; });
+    reads[1]({ running: false });
+    await flush();
+    assert.deepEqual([capture.running, reason], [false, "native-stopped"]);
+    sb.setPitchCaptureStoppedListener(null);
+    // Bricht niemand neu an, schließt der abgebrochene Start das Mikrofon selbst
+    stops = 0;
+    const last = sb.startPitchCapture();
+    await flush();
+    sb.stopPitchCapture();
+    starts[3]();
+    await last;
+    assert.equal(stops, 1);
+  });
+
   for (const [name, run] of Object.entries(endings)) {
     t.test(`Mikrofon schließt nach der Pause von selbst: ${name}`, { tier: "fast" }, async ctx => {
       const env = setup(ctx);

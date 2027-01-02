@@ -333,6 +333,52 @@ module.exports = (t) => {
     assert.equal(mixTitles(d.state.profile).length, 3);
   });
 
+  t.test("Was während eines Abgleichs gespeichert wird, geht danach auch mit", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy"]);
+    stub("setTimeout", () => 7); // Kennung eines Timers, der hier nie abläuft
+    await d.start("handy");
+    const changeDuringPut = id => {
+      d.change("handy", addMix(`${id}_1`, `${id} 1`));
+      d.server.beforePut = async () => { addMix(`${id}_2`, `${id} 2`)(d.state.profile); sb.saveUserProfile(d.state.profile); };
+    };
+    changeDuringPut("mix_a");
+    assert.equal((await sb.runDeviceSync()).result, "ok");
+    assert.ok(getLex("_deviceSyncTimer"), "sichtbar: gleich wieder vorgemerkt");
+    assert.equal((await sb.runDeviceSync()).result, "ok");
+    assert.equal(getLex("_deviceSyncTimer"), null, "nichts mehr offen");
+
+    changeDuringPut("mix_b");
+    const before = d.puts();
+    sb.document.hidden = true;
+    await sb.runDeviceSync();
+    await getLex("_deviceSyncRun");
+    sb.document.hidden = false;
+    assert.equal(d.puts(), before + 2, "im Hintergrund sofort, der Timer liefe dort vielleicht nie ab");
+    assert.equal(getLex("_deviceSyncRun"), null);
+  });
+
+  t.test("Überall beenden: ein Abgleich im selben Moment meldet keinen fremden Abbruch", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy"]);
+    const toasts = [];
+    stub("showAppToast", (_text, kind) => { toasts.push(kind); });
+    await d.start("handy");
+    const ending = sb.endDeviceSyncEverywhere();
+    const meanwhile = sb.runDeviceSync();
+    await ending;
+    assert.equal((await meanwhile).result, "off");
+    assert.deepEqual(toasts, ["success"]);
+    assert.equal(sb.readDeviceSyncState(), null);
+    assert.equal(getLex("_deviceSyncRun"), null);
+  });
+
+  t.test("Zu groß für den Server heißt „zu groß“, nicht „offline“", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy"]);
+    await d.start("handy");
+    d.change("handy", addMix("mix_a", "Neu"));
+    sb.fetch = async (url, options) => options.method === "PUT" ? new Response(null, { status: 413 }) : d.server.fetch(url, options);
+    assert.equal((await sb.runDeviceSync()).result, "too-large");
+  });
+
   t.test("Gleichzeitiges Schreiben und Ausfälle verlieren nichts", { tier: "fast" }, async (ctx) => {
     const d = await createDevices(ctx, ["handy", "tablet"]);
     await d.start("handy");
@@ -476,6 +522,15 @@ module.exports = (t) => {
     assert.equal(await status(url, put("x")), 400);
     assert.equal(await status(url, { method: "PUT", headers: { "Sync-Revision": "0" } }), 400);
     assert.equal(await status(url, put("0", new Uint8Array(1024 * 1024 + 1))), 413);
+    // Ohne Content-Length (Übertragung in Stücken) gelten dieselben Grenzen
+    const chunked = size => server.namespace.get("abcdefghijklmnopqrstuv").fetch(new Request(`https://lauscher.app${url}`, {
+      method: "PUT", headers: { "Sync-Revision": "0" }, duplex: "half",
+      body: new Blob([new Uint8Array(size)]).stream()
+    }));
+    assert.equal((await chunked(1024 * 1024 + 1)).status, 413);
+    assert.equal((await chunked(0)).status, 400);
+    assert.equal((await chunked(3)).status, 201);
+    assert.equal(await status(url, { method: "DELETE" }), 204);
     assert.equal(await status(url, put("0")), 201);
     assert.equal(await status(url, put("0")), 409);
     assert.equal(await status(url, { method: "POST" }), 405);

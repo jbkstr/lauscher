@@ -91,6 +91,23 @@ module.exports = (t) => {
     }
   });
 
+  t.test("iOS: Der Wechsel zur Aufnahme bricht den eigenen Mikrofonstart nicht ab, eine spätere Unterbrechung schon", { tier: "fast" }, async () => {
+    let stops = 0;
+    sb.stopAllAudioSessionsForBackground = () => { stops++; };
+    const capture = getLex("_pitchCapture");
+    capture.startPromise = Promise.resolve();
+    sb.handleAudioSessionInterrupted("interrupted");
+    assert.equal(stops, 0, "Singübung startet gerade");
+    capture.startPromise = null;
+    sb.handleAudioSessionInterrupted("interrupted");
+    assert.equal(stops, 1);
+    const tuner = getLex("_tuner");
+    tuner.starting = true;
+    sb.handleAudioSessionInterrupted("interrupted");
+    tuner.starting = false;
+    assert.equal(stops, 1, "Tuner startet gerade");
+  });
+
   t.test("Session-Registry: stopClosingMusic-Rückruf und pauseWarmupSession({ keepPlayback: false }) bleiben erhalten", { tier: "fast" }, () => {
     const origStopClosing = sb.stopClosingMusic;
     const origPauseWarmup = sb.pauseWarmupSession;

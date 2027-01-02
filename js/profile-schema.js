@@ -1669,6 +1669,11 @@ function runWithoutProfilePersist(fn) {
   }
 }
 
+/** Bis zum Neuladen der Seite nichts mehr speichern (handleExternalAppReset) */
+function suspendProfilePersistUntilReload() {
+  _profilePersistSuspendDepth += 1;
+}
+
 function buildPersistedUserProfile(profile) {
   const sanitized = sanitizeUserProfile(profile);
   const compactThemes = sanitized.customThemes.map(t => t ? {

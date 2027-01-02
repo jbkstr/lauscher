@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.75.0-beta-b95-c8642d6b5805";
+const CACHE_NAME = "lauscher-0.75.0-beta-b95-31977991208d";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -236,7 +236,7 @@ const PRECACHE_KEYS = {
   "./js/session-registry.js": "./js/session-registry.js?h=84e21c6355f4",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
   "./js/audio-voices.js": "./js/audio-voices.js?h=3e028673fcff",
-  "./audio.js": "./audio.js?h=1bb0a080e5fe",
+  "./audio.js": "./audio.js?h=467908ff881d",
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=183367ab84cc",
   "./i18n.js": "./i18n.js?h=3cc3a1006180",
@@ -249,8 +249,8 @@ const PRECACHE_KEYS = {
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=7e12931a263f",
-  "./js/profile-schema.js": "./js/profile-schema.js?h=8cdf558bc564",
-  "./js/instrument-mix.js": "./js/instrument-mix.js?h=f161d764b482",
+  "./js/profile-schema.js": "./js/profile-schema.js?h=93f33ca697b5",
+  "./js/instrument-mix.js": "./js/instrument-mix.js?h=b1cc6256637f",
   "./js/achievements.js": "./js/achievements.js?h=a50f480c5050",
   "./js/practice-stats.js": "./js/practice-stats.js?h=17e5c75be672",
   "./js/profile-merge.js": "./js/profile-merge.js?h=b67766e2b640",
@@ -262,7 +262,7 @@ const PRECACHE_KEYS = {
   "./js/phrase-listening.js": "./js/phrase-listening.js?h=4884c289f5fb",
   "./js/interval-help.js": "./js/interval-help.js?h=32cabd2edbc4",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
-  "./js/notation-terms.js": "./js/notation-terms.js?h=39b1f23e4e08",
+  "./js/notation-terms.js": "./js/notation-terms.js?h=77c95c1f74b7",
   "./js/navigation.js": "./js/navigation.js?h=501bd97b008d",
   "./js/lazy-modules.js": "./js/lazy-modules.js?h=22206c149c7c",
   "./js/about-window.js": "./js/about-window.js?h=aac83ac11550",
@@ -322,10 +322,10 @@ const PRECACHE_KEYS = {
   "./js/tutorial.js": "./js/tutorial.js?h=c7ae28dd795d",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
   "./js/profile.js": "./js/profile.js?h=d5841bd24357",
-  "./js/profile-backup.js": "./js/profile-backup.js?h=8261b9cc36c0",
-  "./app.js": "./app.js?h=45f70f6f05f3",
-  "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
-  "./js/sing-match.js": "./js/sing-match.js?h=3df5d35eb057",
+  "./js/profile-backup.js": "./js/profile-backup.js?h=c787cae480b1",
+  "./app.js": "./app.js?h=e43edd136d70",
+  "./js/pitch-capture.js": "./js/pitch-capture.js?h=7f1801dd82bc",
+  "./js/sing-match.js": "./js/sing-match.js?h=6b4820a4e977",
   "./js/sing-melody.js": "./js/sing-melody.js?h=f0c90207d8a8",
   "./js/aural.js": "./js/aural.js?h=7ad1aff4c0d3",
   "./js/sing-voice.js": "./js/sing-voice.js?h=9f3f5131bb9d",
@@ -376,7 +376,7 @@ const PRECACHE_KEYS = {
   "./js/app-install.js": "./js/app-install.js?h=7eff52bdd01a",
   "./js/explorer.js": "./js/explorer.js?h=d3cbf5734850",
   "./js/sync-merge.js": "./js/sync-merge.js?h=681ad9d426d9",
-  "./js/device-sync.js": "./js/device-sync.js?h=ae24817d4058",
+  "./js/device-sync.js": "./js/device-sync.js?h=759827fd97da",
   "./js/pull-refresh.js": "./js/pull-refresh.js?h=a59e021c7b34",
   "./js/settings-share.js": "./js/settings-share.js?h=5e92fb262de1",
   "./js/shared-links.js": "./js/shared-links.js?h=6f45cd359d70",
@@ -490,7 +490,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=24bcc95a020d&v=2",
   "./js/warmup.js": "./js/warmup.js?h=fd5fe76e0005&v=2",
   "./js/metronome.js": "./js/metronome.js?h=15c8ebd89d92&v=2",
-  "./js/tuner.js": "./js/tuner.js?h=92ef0c62b2a2&v=2",
+  "./js/tuner.js": "./js/tuner.js?h=7516ea9138a9&v=2",
   "./js/freeplay.js": "./js/freeplay.js?h=d9f64658c05e&v=2",
   "./js/nashville.js": "./js/nashville.js?h=d0d4b679b38e&v=2",
   "./js/capo.js": "./js/capo.js?h=bac24eda82df&v=2",
@@ -553,7 +553,11 @@ const RUNTIME_KEY_BY_HREF = new Map(
 const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses", "./404.html", "./robots.txt", "./sitemap.xml", "./llms.txt", "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg", "./share-preview-discover.jpg", "./share-preview-knowledge.jpg"].map((url) => new URL(url, self.location).href));
 // Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
 const KNOWLEDGE_PAGE_HREFS = ["./wissen", "./knowledge", "./nachschlagewerk", "./en/reference", "./werkzeuge", "./en/tools", "./ueben", "./en/practice", "./en/knowledge", "./fr/knowledge", "./es/knowledge", "./it/knowledge", "./nl/knowledge", "./da/knowledge", "./no/knowledge", "./pl/knowledge", "./cs/knowledge", "./hu/knowledge", "./sv/knowledge", "./tr/knowledge", "./el/knowledge", "./fi/knowledge", "./pt/knowledge", "./ja/knowledge", "./ko/knowledge", "./uk/knowledge", "./ur/knowledge", "./ar/knowledge"].map((url) => new URL(url, self.location).href);
-const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
+// Mit Schrägstrich am Ende (/lehrkraefte/) leitet erst der Server um, deshalb auch diese Adressen dorthin lassen
+const isOnlinePage = (address) => {
+  const href = address.replace(/\/+$/, "");
+  return ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
+};
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL("./android/", self.location).href;
 
@@ -598,14 +602,38 @@ self.addEventListener("install", (event) => {
   })());
 });
 
+const RELOAD_ANSWER_MS = 1000;
+
+/** Fragt ein Fenster (app.js, CAN_RELOAD). Ohne Antwort ist es eingefroren oder noch auf einer Fassung ohne diese Frage: kein Grund zu warten */
+function canReloadWindow(client) {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(true), RELOAD_ANSWER_MS);
+    channel.port1.onmessage = (answer) => {
+      clearTimeout(timer);
+      resolve(answer.data !== false);
+    };
+    client.postMessage({ type: "CAN_RELOAD" }, [channel.port2]);
+  });
+}
+
+async function hasVisibleWindow() {
+  const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  return windows.some((client) => client.visibilityState === "visible");
+}
+
 self.addEventListener("message", (event) => {
   if (!event.data) return;
   if (event.data.type === "SKIP_WAITING") {
     // Mit onlyIfHidden (tryActivatePendingPwaUpdate, app.js) nie aktivieren, solange irgendein Fenster sichtbar ist
     event.waitUntil((async () => {
       if (event.data.onlyIfHidden) {
+        if (await hasVisibleWindow()) return;
         const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-        if (windows.some((client) => client.visibilityState === "visible")) return;
+        // Alle Fenster laden neu: Steckt ein anderes mitten in Übung, Prüfung oder Bearbeitung, wartet die neue Fassung weiter
+        const others = windows.filter((client) => client.id !== event.source?.id);
+        if (!(await Promise.all(others.map(canReloadWindow))).every(Boolean)) return;
+        if (others.length && await hasVisibleWindow()) return;
       }
       await self.skipWaiting();
     })());

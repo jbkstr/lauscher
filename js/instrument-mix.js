@@ -108,11 +108,12 @@ const INSTRUMENT_ROTATION_MODES = Object.freeze([
   "cadence", "cadence-minor", "modulation", "cadence-endings", "cadence-endings-minor"
 ]);
 const INSTRUMENT_ROTATION_LOAD_WAIT_MS = 15000;
+const INSTRUMENT_ROTATION_RETRY_MS = 180000; // z. B. nach kurzem Offline
 
 let instrumentRotationBag = [];
 let lastInstrumentRotationStem = null;
 let instrumentRotationLoad = null; // { stem, at }: Aufnahmen laden nacheinander
-const instrumentRotationRequested = new Set();
+const instrumentRotationRequested = new Map(); // Instrument → Zeitpunkt der letzten Anforderung
 
 /** Ohne hörbares Akkordinstrument blieben Übungen stumm (der Bass allein spielt nur Basstöne). */
 function isInstrumentMixAudible(mix) {
@@ -200,10 +201,11 @@ function loadNextRotationStem(now = Date.now()) {
   if (!audioEngine.graphBuilt) return;
   if (instrumentRotationLoad && !ready(instrumentRotationLoad.stem)
     && now - instrumentRotationLoad.at < INSTRUMENT_ROTATION_LOAD_WAIT_MS) return;
-  const stem = INSTRUMENT_ROTATION_STEMS.find(key => !ready(key) && !instrumentRotationRequested.has(key));
+  const stem = INSTRUMENT_ROTATION_STEMS.find(key => !ready(key) && !instrumentRotationRequested.has(key))
+    || INSTRUMENT_ROTATION_STEMS.find(key => !ready(key) && now - instrumentRotationRequested.get(key) >= INSTRUMENT_ROTATION_RETRY_MS);
   instrumentRotationLoad = stem ? { stem, at: now } : null;
   if (!stem) return;
-  instrumentRotationRequested.add(stem);
+  instrumentRotationRequested.set(stem, now);
   audioEngine.prefetchStem(stem);
 }
 

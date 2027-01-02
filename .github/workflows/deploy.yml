@@ -30,6 +30,9 @@ jobs:
       - name: Quellcode holen
         uses: actions/checkout@v7
         with:
+          # Ganzer Verlauf ohne alte Dateiinhalte: Die Sitemap nennt das echte Änderungsdatum jeder Seite (git log)
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Samples aus privatem Repo holen
@@ -72,8 +75,10 @@ jobs:
           spec.loader.exec_module(mod)
 
           rels = list(mod.collect_assets(root))
-          for extra in ("sw.js", "css/fonts/LauscherSans/OFL.txt", "css/fonts/LauscherSansGreek/OFL.txt", "css/fonts/LauscherDisplay/OFL.txt"):
-              if (root / extra).is_file() and extra not in rels:
+          # Die Schriftlizenz (OFL) muss mit jeder Schrift mitgehen
+          licenses = sorted(p.relative_to(root).as_posix() for p in root.glob("css/fonts/*/OFL.txt"))
+          for extra in ("sw.js", *licenses):
+              if extra not in rels:
                   rels.append(extra)
 
           for rel in rels:

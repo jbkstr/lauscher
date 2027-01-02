@@ -1564,7 +1564,10 @@ async function startTunerSession() {
       try {
         const info = await nativePlugin.start();
         if (isStartCancelled()) {
-          try { nativePlugin.stop?.()?.catch?.(() => {}); } catch (_) {}
+          // Läuft schon ein neuer Start (hier oder in einer Singübung), gehört die Aufnahme ihm
+          const newerStart = gen !== _tuner.startGen && (_tuner.starting || _tuner.running);
+          const singing = typeof _pitchCapture !== "undefined" && (_pitchCapture.running || isPitchCaptureStarting());
+          if (!newerStart && !singing) try { nativePlugin.stop?.()?.catch?.(() => {}); } catch (_) {}
           return;
         }
         const sr = Number(info?.sampleRate) || 48000;
@@ -1682,6 +1685,10 @@ async function startTunerSession() {
     });
     state.tunerStream = stream;
     pendingStream = null;
+    // Bluetooth-Mikrofon weg oder vom System beendet: nicht mit taubem Mikrofon weiterlaufen
+    stream.getTracks().forEach(track => track.addEventListener?.("ended", () => {
+      if (_tuner.stream === stream) stopTunerSession();
+    }, { once: true }));
     setTunerBluetoothNotice(bluetoothMic);
     readTunerColors();
     requestTunerWakeLock();
@@ -2099,7 +2106,9 @@ function pollNativeTunerFrame(ctx) {
   const snapFlat = ctx.flat;
   const snapSingle = ctx.isSingle;
   const snapTargetMidi = ctx.targetMidi;
+  const gen = _tuner.startGen;
   plugin.readBuffer({ lastSeq: _tuner.nativeSeq }).then(frame => {
+    if (gen !== _tuner.startGen) return; // späte Antwort der vorigen Aufnahme
     _tuner.nativePending = false;
     if (!_tuner.running || !_tuner.nativeActive) return;
     if (frame && frame.running === false) {
@@ -2128,7 +2137,7 @@ function pollNativeTunerFrame(ctx) {
     loopCtx.now = performance.now();
     analyzeTunerBuffer(signal, sr, _tuner.freqBuf, loopCtx);
   }).catch(() => {
-    _tuner.nativePending = false;
+    if (gen === _tuner.startGen) _tuner.nativePending = false;
   });
 }
 
