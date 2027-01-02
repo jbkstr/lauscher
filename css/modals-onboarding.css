@@ -17,6 +17,21 @@
   z-index: 100;
 }
 
+/* Nur Firefox: Liegt der Weichzeichner am Fenster selbst, rechnet Firefox ihn beim Scrollen in jedem Bild neu.
+   Auf eigener Ebene bleibt er stehen. Nicht für alle: WebKit zeichnet so einen hellen Saum um den Dialog. */
+@supports (-moz-appearance: none) {
+  .modal-backdrop {
+    backdrop-filter: none;
+  }
+  .modal-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: blur(4px);
+  }
+}
+
 .modal-dialog {
   background-color: var(--bg-base);
   border: 1px solid var(--border-strong);

@@ -20,6 +20,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “Rhythm Tap-Back”: after a round with mistakes on levels 1 and 2, word cues such as “Drum” and “Cof-fee” appear above the notes and stay there for your next try, so you can say them as you tap (German and English for now).
 
 **Fixed**
+- Firefox: scrolling in windows such as the settings or “About Lauscher” no longer stutters. The blurred background looks the same as before.
 - Knowledge, “Modes & Scales” and “Chords”: the scale degree you play keeps its color for major, minor or diminished and gets a clear ring, instead of every degree turning the same dark (or, in dark mode, green) color.
 - On narrow phones, the arrow in names such as “Chord Arpeggio (Ascending ↗)” no longer slips onto a line of its own.
 - iPhone and iPad: starting the microphone for singing exercises or the tuner can no longer cancel itself. If a Bluetooth microphone disconnects, listening now ends properly instead of going on silently. In the Android app, leaving and restarting quickly no longer stops the new recording.
