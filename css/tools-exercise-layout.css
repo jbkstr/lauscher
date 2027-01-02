@@ -4861,8 +4861,10 @@
   font-size: 0.52rem;
 }
 
-/* Töne außerhalb der gewählten Lage: hohl statt durchsichtig, damit der Tonname lesbar bleibt */
-.fb-nut-btn.is-dimmed {
+/* Töne außerhalb der gewählten Lage oder (is-off-run) der gerade laufenden Tonleiter: hohl statt durchsichtig,
+   damit der Tonname lesbar bleibt */
+.fb-nut-btn.is-dimmed,
+.fb-nut-btn.is-off-run {
   background-color: var(--fb-nut-bg);
   border-color: var(--border-strong);
   color: var(--raccoon-mid);
@@ -4870,8 +4872,8 @@
   transform: scale(0.84);
 }
 
-.fb-nut-btn.is-root.is-dimmed,
-.fb-dot.is-root.is-dimmed {
+.fb-nut-btn.is-root:is(.is-dimmed, .is-off-run),
+.fb-dot.is-root:is(.is-dimmed, .is-off-run) {
   border-color: var(--fb-root-bg);
 }
 
@@ -4954,7 +4956,7 @@
   color: var(--fb-char-fg);
 }
 
-.fb-dot.is-dimmed {
+.fb-dot:is(.is-dimmed, .is-off-run) {
   background-color: var(--fb-board-bg);
   border-color: var(--border-strong);
   color: var(--raccoon-mid);

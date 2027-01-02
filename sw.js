@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-deac2ea10a65";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-4b432fbde793";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -215,7 +215,7 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=51dac80b3f4d",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=0e177b71b397",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=3aeb9e2bc599",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=13f61eb14e78",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=ee2e1a59a6d4",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=05978444d51a",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=c1ad33b983b4",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b5704d45e6ff",
@@ -227,7 +227,7 @@ const PRECACHE_KEYS = {
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=b935cbb0414d",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=cc8241a6ae37",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=29ffb54b3224",
@@ -339,7 +339,7 @@ const PRECACHE_KEYS = {
   "./js/midi-play.js": "./js/midi-play.js?h=571737af50a4",
   "./js/haptics.js": "./js/haptics.js?h=25b192306914",
   "./js/tablature.js": "./js/tablature.js?h=b0c2ff33a5c9",
-  "./js/fretboard.js": "./js/fretboard.js?h=b1f21fb5e9c6",
+  "./js/fretboard.js": "./js/fretboard.js?h=2e6e0eeb581e",
   "./js/intonation.js": "./js/intonation.js?h=322f303d8731",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
