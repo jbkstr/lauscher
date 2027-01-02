@@ -194,6 +194,10 @@ const SUITES = {
     title: "Wissensseiten: Seiten je Artikel, Links in die App und deren Ziele",
     files: ["knowledge/articles/*", "knowledge-pages/*", "scripts/build-knowledge-pages.js", "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/onboarding.js", "js/shared-links.js"]
   },
+  "content-pages": {
+    title: "Nachschlagewerk, Werkzeuge & Übungsseiten: 96 DE/EN-Seiten, JSON-LD, hreflang & Ziele",
+    files: ["knowledge-pages/*", "scripts/build-content-pages.js", "js/knowledge-ui.js", "js/onboarding.js"]
+  },
   "teachers-page": {
     title: "Seite für Lehrkräfte: fertige Links, QR-Codes, Bilder und Auslieferung",
     files: ["teachers.html", "teachers-page/*", "scripts/build-teachers-page.js", "js/homework.js", "js/explorer.js"]

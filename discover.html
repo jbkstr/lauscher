@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="icons/favicon-32-v3.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v3.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v3.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v3.png">
+  <link rel="preload" href="css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://lauscher.app/entdecken">
   <link rel="alternate" hreflang="de" href="https://lauscher.app/entdecken">
   <link rel="alternate" hreflang="en" href="https://lauscher.app/en/discover">
@@ -17,11 +21,13 @@
   <meta property="og:description" content="Vergleiche Klänge, Rhythmen und Instrumente. Sechs kurze Hörbeispiele zum Ausprobieren mit Lauschebär.">
   <meta property="og:url" content="https://lauscher.app/entdecken">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="https://lauscher.app/share-preview.jpg">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://lauscher.app/share-preview-discover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Der Waschbär Lauschebär hält die Hand ans Ohr. Daneben steht: Lauscher.">
+  <meta property="og:image:alt" content="Der Waschbär Lauschebär mit Klangbalken. Daneben steht: Lauscher.">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Lauscher entdecken · Sechs Hörvergleiche","url":"https://lauscher.app/entdecken","inLanguage":"de","description":"Vergleiche Klänge, Rhythmen und Instrumente. Sechs kurze Hörbeispiele zum Ausprobieren mit Lauschebär."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lauscher","item":"https://lauscher.app/"},{"@type":"ListItem","position":2,"name":"Entdecken","item":"https://lauscher.app/entdecken"}]},{"@type":"ItemList","name":"Alle sechs Hörvergleiche","itemListElement":[{"@type":"ListItem","position":1,"name":"Akkorde: Welches Ende klingt für dich fertig?","url":"https://lauscher.app/entdecken#cadence"},{"@type":"ListItem","position":2,"name":"Rhythmus: Wo fehlt ein Schlag?","url":"https://lauscher.app/entdecken#rhythm"},{"@type":"ListItem","position":3,"name":"Klavier: Wohin geht der letzte Ton?","url":"https://lauscher.app/entdecken#piano"},{"@type":"ListItem","position":4,"name":"Gitarre: Erkennst du den Griff wieder?","url":"https://lauscher.app/entdecken#guitar"},{"@type":"ListItem","position":5,"name":"Studio: Wo hörst du den Bass deutlicher?","url":"https://lauscher.app/entdecken#studio"},{"@type":"ListItem","position":6,"name":"Dein Klang: Welcher Klang passt zu dir?","url":"https://lauscher.app/entdecken#sound"}]}]}</script>
   <link rel="stylesheet" href="discover-page/discover.css">
   <script defer src="discover-page/discover.js"></script>
 </head>
@@ -35,12 +41,13 @@
     <a class="app" href="./" data-app-link><span class="de">Zur Web-App</span><span class="en" lang="en">Open app</span></a>
   </header>
   <main>
+    <h1 class="page-title"><span class="de">Lauscher entdecken · Sechs Hörvergleiche</span><span class="en" lang="en">Discover Lauscher · Six listening comparisons</span></h1>
     <noscript><p class="noscript-note">Zum Anhören bitte JavaScript einschalten. Please enable JavaScript to play the examples.</p></noscript>
     <div class="panel">
       <article>
         <div class="copy">
           <div class="head"><span id="counter"><span class="de">1 / 6 · Akkorde · Folk</span><span class="en" lang="en">1 / 6 · Chords · Folk</span></span><span class="steps" aria-hidden="true"></span></div>
-          <h1 tabindex="-1" aria-live="polite" aria-atomic="true"><span class="de">Welches Ende klingt für dich fertig?</span><span class="en" lang="en">Which ending sounds complete?</span></h1>
+          <h2 id="question" tabindex="-1" aria-live="polite" aria-atomic="true"><span class="de">Welches Ende klingt für dich fertig?</span><span class="en" lang="en">Which ending sounds complete?</span></h2>
           <p id="prompt"><span class="de">Hör erst A, dann B. Bei welcher Folge erwartest du noch einen Akkord?</span><span class="en" lang="en">Listen to A, then B. Which one leaves you waiting for another chord?</span></p>
           <div id="pair">
             <button type="button"><span class="play" aria-hidden="true"></span><span><b><span class="de">Beispiel A</span><span class="en" lang="en">Example A</span></b><small><span class="de">4,2 Sek.</span><span class="en" lang="en">4.2 sec</span></small></span></button>

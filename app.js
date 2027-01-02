@@ -1661,7 +1661,7 @@ function initAudioInterruptionHandling() {
       clearHomeStaffAnimation();
       interruptHearingComparison();
       // Mikrofon der Singübungen überall schließen (der Tuner stoppt in js/tuner.js selbst)
-      closeSingMatchMicUnattended();
+      if (typeof closeSingMatchMicUnattended === "function") closeSingMatchMicUnattended();
       if (typeof onMidiAppBackground === "function") onMidiAppBackground();
       if (isIOSLikeDevice() && !window.Capacitor?.isNativePlatform?.()) {
         // iOS-Safari/Home-Bildschirm-App: WebAudio wird im Hintergrund unterbrochen → Sitzungen sauber stoppen

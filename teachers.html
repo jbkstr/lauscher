@@ -6,23 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v3.png">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v3.png">
-  <title>Lauscher für Lehrkräfte</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v3.png">
+  <link rel="preload" href="css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Lauscher für Lehrkräfte · Gehörbildung als Hausaufgabe</title>
   <meta name="description" content="Gehörbildung als Hausaufgabe per Link oder QR-Code: drei fertige Aufgaben, eine kurze Anleitung und der Datenschutz in fünf Sätzen.">
   <link rel="canonical" href="https://lauscher.app/lehrkraefte">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lauscher">
-  <meta property="og:title" content="Lauscher für Lehrkräfte">
+  <meta property="og:title" content="Lauscher für Lehrkräfte · Gehörbildung als Hausaufgabe">
   <meta property="og:description" content="Gehörbildung als Hausaufgabe per Link oder QR-Code: drei fertige Aufgaben, eine kurze Anleitung und der Datenschutz in fünf Sätzen.">
   <meta property="og:url" content="https://lauscher.app/lehrkraefte">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="https://lauscher.app/share-preview.jpg">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://lauscher.app/share-preview-teachers.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Der Waschbär Lauschebär hält die Hand ans Ohr. Daneben steht: Lauscher.">
+  <meta property="og:image:alt" content="Der Waschbär Lauschebär beim Lesen. Daneben steht: Lauscher, QR und Link.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="de" href="https://lauscher.app/lehrkraefte">
   <link rel="alternate" hreflang="en" href="https://lauscher.app/en/teachers">
   <link rel="alternate" hreflang="x-default" href="https://lauscher.app/en/teachers">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Lauscher für Lehrkräfte · Gehörbildung als Hausaufgabe","url":"https://lauscher.app/lehrkraefte","inLanguage":"de","description":"Gehörbildung als Hausaufgabe per Link oder QR-Code: drei fertige Aufgaben, eine kurze Anleitung und der Datenschutz in fünf Sätzen."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lauscher","item":"https://lauscher.app/"},{"@type":"ListItem","position":2,"name":"Für Lehrkräfte","item":"https://lauscher.app/lehrkraefte"}]},{"@type":"HowTo","name":"Eigene Gehörbildungs-Hausaufgabe in drei Schritten erstellen","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"name":"Übung öffnen","text":"Such in Lauscher die Übung und Stufe aus, die zu deiner Stunde passen. Tipp dann oben auf das QR-Zeichen."},{"@type":"HowToStep","position":2,"name":"Umfang und Hinweis wählen","text":"Wähle zum Beispiel 10 Aufgaben und einen kurzen Hinweis, lass den QR-Code scannen oder schick den Link."},{"@type":"HowToStep","position":3,"name":"In der Stunde nachfragen","text":"Nach der letzten Aufgabe zeigt Lauscher, was auf Anhieb richtig war und was noch knifflig ist."}]},{"@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Was sehen Schülerinnen und Schüler beim ersten Mal?","acceptedAnswer":{"@type":"Answer","text":"Sie wählen ihre Sprache, danach kommt gleich die Hausaufgabe. Installieren müssen sie nichts, der Browser reicht."}},{"@type":"Question","name":"Lauscher ist schon als App installiert. Und jetzt?","acceptedAnswer":{"@type":"Answer","text":"Ein gescannter Link öffnet meist den Browser, und die Hausaufgabe klappt auch dort. Wer lieber in der App übt, kopiert den Link und öffnet ihn dort unter „Einstellungen“, „Link einfügen“."}},{"@type":"Question","name":"Sehe ich, wer geübt hat?","acceptedAnswer":{"@type":"Answer","text":"Nein. Lauscher schickt dir keine Ergebnisse. Du siehst nur, was dir jemand auf dem eigenen Gerät zeigt."}},{"@type":"Question","name":"Und wenn nur ein Gerät im Raum ist?","acceptedAnswer":{"@type":"Answer","text":"Schließ es an einen Lautsprecher an und spiel die Aufgaben für alle ab. Die Gruppe antwortet per Handzeichen, du tippst die Antwort an."}},{"@type":"Question","name":"Geht es auch ohne WLAN?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn Lauscher auf dem Gerät vorher einmal mit Internet geöffnet war und fertig geladen hat."}},{"@type":"Question","name":"Gibt es etwas für jüngere Kinder?","acceptedAnswer":{"@type":"Answer","text":"Im Entdecker-Modus zeigt Lauscher nur leichtere Übungen. Du kannst ihn per Link für alle einrichten: „Einstellungen“, „Einstellungen teilen“."}}]}]}</script>
   <!-- Seite für Lehrkräfte (lauscher.app/lehrkraefte und /en/teachers). Der Service Worker speichert sie bewusst nicht (scripts/build-sw.py).
        Deutsch und Englisch stehen nebeneinander im HTML (.de / .en), damit die Seite auch ohne JavaScript lesbar ist.
        Die fertigen Hausaufgaben sind normale #hw=-Links. Nach jeder Änderung daran: node scripts/build-teachers-page.js (QR-Codes). -->
@@ -365,7 +370,7 @@
       function setLang(lang) {
         var en = lang === "en";
         root.lang = lang;
-        document.title = en ? "Lauscher for teachers" : "Lauscher für Lehrkräfte";
+        document.title = en ? "Lauscher for teachers · Ear training homework" : "Lauscher für Lehrkräfte · Gehörbildung als Hausaufgabe";
         document.querySelectorAll(".langs a").forEach(function (a) {
           if (a.dataset.lang === lang) a.setAttribute("aria-current", "true");
           else a.removeAttribute("aria-current");

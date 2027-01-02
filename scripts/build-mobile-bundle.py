@@ -39,7 +39,7 @@ DATA_URI_MIME = {
 
 PRELOAD_FONT_RE = re.compile(r'^[ \t]*<link rel="preload" href="[^"]+" as="font"[^>]*>[ \t]*\n', re.M)
 PWA_LINK_RE = re.compile(r'^[ \t]*<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>[ \t]*\n', re.M)
-STYLESHEET_RE = re.compile(r'^([ \t]*)<link rel="stylesheet" href="([^"]+)">[ \t]*$', re.M)
+STYLESHEET_RE = re.compile(r'^([ \t]*)<link rel="stylesheet" href="([^"]+)"(?: media="print" data-lazy-css)?>[ \t]*$', re.M)
 SCRIPT_RE = re.compile(r'^([ \t]*)<script src="([^"]+)"></script>[ \t]*$', re.M)
 # Nachladbare Wissens-Sprachen (<script type="text/plain" data-lazy-src="…">): im Bundle direkt einbetten,
 # denn die Einzeldatei soll ohne Nachladen komplett offline laufen.

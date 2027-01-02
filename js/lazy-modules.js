@@ -567,4 +567,18 @@ function holdClickForExerciseScripts(event) {
   });
 }
 
-if (typeof window !== "undefined") window.addEventListener?.("click", holdClickForExerciseScripts, true);
+function activateLazyStylesheets() {
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+  document.querySelectorAll('link[rel="stylesheet"][data-lazy-css]').forEach((link) => {
+    if (link.media !== "all") link.media = "all";
+  });
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener?.("click", holdClickForExerciseScripts, true);
+  if (document.readyState === "loading") {
+    document.addEventListener?.("DOMContentLoaded", activateLazyStylesheets, { once: true });
+  } else {
+    activateLazyStylesheets();
+  }
+}
