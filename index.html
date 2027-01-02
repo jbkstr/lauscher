@@ -747,6 +747,22 @@
          ===================================================== -->
     <div class="views-stage">
 
+    <!-- Pull-to-Refresh-Indikator für übergreifende Ansichten (js/pull-refresh.js) -->
+    <div id="pullRefreshIndicator" class="ptr-indicator" aria-hidden="true">
+      <div class="ptr-pill">
+        <span class="ptr-icon" aria-hidden="true">
+          <svg class="ptr-svg" viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <circle class="ptr-track" cx="14" cy="14" r="10.5"/>
+            <circle class="ptr-arc" cx="14" cy="14" r="10.5"/>
+            <path class="ptr-arrow" d="M14 9.2v9.1m0 0-3.3-3.3M14 18.3l3.3-3.3"/>
+            <path class="ptr-check" d="M9.4 14.4 12.6 17.6 18.8 11.1"/>
+            <path class="ptr-dot" d="M14 9.6v5.2M14 18.3h.01"/>
+          </svg>
+        </span>
+        <span id="pullRefreshLabel" class="ptr-label"></span>
+      </div>
+    </div>
+
     <!-- =====================================================
          ANSICHT 1: STARTSEITE (#viewHome) – Aufgeräumter Hub
          ===================================================== -->
@@ -5223,7 +5239,7 @@
               <div class="device-sync-switch-row">
                 <div>
                   <p id="deviceSyncAutoLabel" class="device-sync-label" data-i18n="sync.autoTitle">Automatisch abgleichen</p>
-                  <p id="deviceSyncAutoSub" class="device-sync-hint" data-i18n="sync.autoSub">Beim Öffnen, nach dem Üben und etwa alle fünf Minuten, solange Lauscher offen ist. Nie mitten in einer Übung.</p>
+                  <p id="deviceSyncAutoSub" class="device-sync-hint" data-i18n="sync.autoSub">Beim Öffnen, nach dem Üben und etwa alle zehn Minuten, solange Lauscher offen ist. Nie mitten in einer Übung.</p>
                 </div>
                 <button type="button" id="deviceSyncAutoSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="deviceSyncAutoLabel" aria-describedby="deviceSyncAutoSub"></button>
               </div>
@@ -6047,6 +6063,7 @@
   <script defer src="js/explorer.js"></script>
   <script defer src="js/sync-merge.js"></script>
   <script defer src="js/device-sync.js"></script>
+  <script defer src="js/pull-refresh.js"></script>
   <script defer src="js/settings-share.js"></script>
   <script defer src="js/shared-links.js"></script>
   <script defer src="js/knowledge-bridge.js"></script>

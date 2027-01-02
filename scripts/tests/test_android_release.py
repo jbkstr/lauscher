@@ -62,7 +62,7 @@ class PublishTest(unittest.TestCase):
         self.assertIn(hashlib.sha256(data).hexdigest(), text)
         self.assertIn('url: "https://lauscher.app/android/lauscher-0.99.0-beta-build123-release.apk"\n};', text)
         info = json.loads((self.out / "android/apk.json").read_text(encoding="utf-8"))
-        self.assertEqual((info["bytes"], len(info["parts"])), (10, 3))
+        self.assertEqual((info["version"], info["build"], info["bytes"], len(info["parts"])), ("0.99.0-beta", 123, 10, 3))
         self.assertEqual(b"".join((self.out / "android" / part).read_bytes() for part in info["parts"]), data)
 
     def test_rejects_damaged_download(self):

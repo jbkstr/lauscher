@@ -114,7 +114,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 ## `css/tutti-frutti.css` (167 Zeilen)
 
 
-## `css/exercise-fit-touch.css` (5102 Zeilen)
+## `css/exercise-fit-touch.css` (5406 Zeilen)
 
 - `L2–1204` ÜBUNGEN: TABLET-/WEB-STICKER, STUDIO-BAND-ÜBUNGEN & GLAS-KAPSEL
 - `L1205–1330` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
@@ -124,21 +124,22 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4556–4603` KOPFZEILE: INHALT LÄUFT WEICH AUS
 - `L4604–4662` UMSCHALTER: AUSWAHL ALS GLASPILLE
 - `L4663–4726` SUCHFELDER: GLASPILLE MIT LUPE
-- `L4727–5102` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L4727–5103` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
+- `L5104–5406` PULL-TO-REFRESH (js/pull-refresh.js)
 
-## `css/forced-colors.css` (650 Zeilen)
+## `css/forced-colors.css` (678 Zeilen)
 
-- `L1–650` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–678` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
-## `index.html` (6056 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (6073 Zeilen) – Views, Modals & Haupt-Container
 
-- **Views:** `#viewHome` (L753), `#viewCategory` (L1141), `#viewPaths` (L1148), `#viewPathDetail` (L1151), `#viewCategoryHelp` (L1158), `#viewExamSetup` (L1165), `#viewTools` (L1172), `#viewKnowledge` (L1321), `#viewKnowledgeDetail` (L1770), `#viewSpace` (L1777), `#viewExercise` (L2011), `#viewExamResult` (L2301), `#viewWarmup` (L2308), `#viewMetronome` (L2409), `#viewTuner` (L2544), `#viewFreeplay` (L2632), `#viewFretboard` (L2734), `#viewCircle` (L2912), `#viewCapo` (L2919), `#viewNashville` (L2926), `#viewDrone` (L2947), `#viewTranspose` (L3046), `#viewPianoGuide` (L3053)
-- **Modals:** `#exerciseTutorialBackdrop` (L2279), `#mixerBackdrop` (L3279), `#settingsBackdrop` (L3430), `#breakReminderBackdrop` (L4390), `#pathDayEndBackdrop` (L4406), `#majorMinorBreakBackdrop` (L4425), `#pathMarksBackdrop` (L4442), `#innerHearingBackdrop` (L4453), `#listeningAidBackdrop` (L4482), `#themeUnlockBackdrop` (L4517), `#homeworkShareBackdrop` (L4536), `#lessonCardBackdrop` (L4590), `#homeworkStartBackdrop` (L4607), `#settingsReceiveBackdrop` (L4641), `#whySoundBackdrop` (L4667), `#hearingComparisonBackdrop` (L4687), `#dailyRoundBackdrop` (L4728), `#explorerPinBackdrop` (L4838), `#accountSheetBackdrop` (L4878), `#profileImportBackdrop` (L5260), `#appInstallBackdrop` (L5328), `#aboutBackdrop` (L5359)
-  - **`#settingsBackdrop` Unter-Sektionen:** `Lautstärke & Klang` (L3451), `Entdecker-Modus` (L3486), `Übungen & Lernhilfen` (L3508), `Pausen` (L3615), `Geräte & Timing` (L3655), `Sprache & Schreibweise` (L3686), `Optik & Farbschema` (L3742), `App & Daten` (L3979), `sub:share-settings` (L4076), `sub:paste-link` (L4095), `sub:explorer-pin` (L4110), `sub:distance-help` (L4131), `sub:local-reminder` (L4154), `sub:tap-latency` (L4195), `sub:midi` (L4213), `sub:language` (L4276), `sub:color-vision` (L4304)
-  - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4943), `#mixBuilderCatalogPanel` (L4968), `#deviceSyncJoinForm` (L5168)
-  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5597), `#aboutHelpPane` (L5610), `#aboutFeedbackPane` (L5716), `#aboutWhatsNewPane` (L5764)
-- **Kern-Anker:** `#startupSplash` (L204), `#welcomeOnboarding` (L221), `#exerciseModuleCard` (L2038), `#bottomNav` (L3209), `#a11yAnnouncer` (L5778)
-- **Skript-Ladeliste:** ab `L216` (252 `<script>`-Tags)
+- **Views:** `#viewHome` (L769), `#viewCategory` (L1157), `#viewPaths` (L1164), `#viewPathDetail` (L1167), `#viewCategoryHelp` (L1174), `#viewExamSetup` (L1181), `#viewTools` (L1188), `#viewKnowledge` (L1337), `#viewKnowledgeDetail` (L1786), `#viewSpace` (L1793), `#viewExercise` (L2027), `#viewExamResult` (L2317), `#viewWarmup` (L2324), `#viewMetronome` (L2425), `#viewTuner` (L2560), `#viewFreeplay` (L2648), `#viewFretboard` (L2750), `#viewCircle` (L2928), `#viewCapo` (L2935), `#viewNashville` (L2942), `#viewDrone` (L2963), `#viewTranspose` (L3062), `#viewPianoGuide` (L3069)
+- **Modals:** `#exerciseTutorialBackdrop` (L2295), `#mixerBackdrop` (L3295), `#settingsBackdrop` (L3446), `#breakReminderBackdrop` (L4406), `#pathDayEndBackdrop` (L4422), `#majorMinorBreakBackdrop` (L4441), `#pathMarksBackdrop` (L4458), `#innerHearingBackdrop` (L4469), `#listeningAidBackdrop` (L4498), `#themeUnlockBackdrop` (L4533), `#homeworkShareBackdrop` (L4552), `#lessonCardBackdrop` (L4606), `#homeworkStartBackdrop` (L4623), `#settingsReceiveBackdrop` (L4657), `#whySoundBackdrop` (L4683), `#hearingComparisonBackdrop` (L4703), `#dailyRoundBackdrop` (L4744), `#explorerPinBackdrop` (L4854), `#accountSheetBackdrop` (L4894), `#profileImportBackdrop` (L5276), `#appInstallBackdrop` (L5344), `#aboutBackdrop` (L5375)
+  - **`#settingsBackdrop` Unter-Sektionen:** `Lautstärke & Klang` (L3467), `Entdecker-Modus` (L3502), `Übungen & Lernhilfen` (L3524), `Pausen` (L3631), `Geräte & Timing` (L3671), `Sprache & Schreibweise` (L3702), `Optik & Farbschema` (L3758), `App & Daten` (L3995), `sub:share-settings` (L4092), `sub:paste-link` (L4111), `sub:explorer-pin` (L4126), `sub:distance-help` (L4147), `sub:local-reminder` (L4170), `sub:tap-latency` (L4211), `sub:midi` (L4229), `sub:language` (L4292), `sub:color-vision` (L4320)
+  - **`#accountSheetBackdrop` Unter-Sektionen:** `#mixCreatorForm` (L4959), `#mixBuilderCatalogPanel` (L4984), `#deviceSyncJoinForm` (L5184)
+  - **`#aboutBackdrop` Unter-Sektionen:** `#aboutLegalPane` (L5613), `#aboutHelpPane` (L5626), `#aboutFeedbackPane` (L5732), `#aboutWhatsNewPane` (L5780)
+- **Kern-Anker:** `#startupSplash` (L204), `#welcomeOnboarding` (L221), `#exerciseModuleCard` (L2054), `#bottomNav` (L3225), `#a11yAnnouncer` (L5794)
+- **Skript-Ladeliste:** ab `L216` (253 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
@@ -174,7 +175,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/interval-help.js`** (1254 Z.): `syncIntervalHelpSettingsUI` (L69), `syncIntervalHelpChipUI` (L258), `buildIntervalAnchorMarkerSvgMarkup` (L293), `buildIntervalArcSvgMarkup` (L306), `buildIntervalMiniKeyboardSVG` (L346), `buildIntervalMiniFretboardSVG` (L522), `renderStageIntervalVisual` (L658)
 - **`js/tempo-display.js`** (124 Z.): `isTempoBpmDisplayEnabled` (L14), `getTempoStepWord` (L22), `syncTempoPopoverUI` (L59), `syncExerciseTempoUI` (L68), `syncWarmupTempoUI` (L79), `syncTempoDisplaySettingsUI` (L95), `initTempoDisplayControls` (L118)
 - **`js/notation-terms.js`** (1302 Z.): `pickNotationTermLang` (L162), `buildNotationMiniStaffLinesSVG` (L222), `buildSegnoGlyphInner` (L231), `buildCodaGlyphInner` (L245), `buildNotationSymbolSVG` (L255), `buildNotationFlowDiagramSVG` (L607), `playNotationTermDemo` (L1024)
-- **`js/navigation.js`** (2374 Z.): `stopWaveAnimation` (L7), `openTunerView` (L85), `openMetronomeView` (L90), `openFreeplayView` (L96), `openPianoGuideView` (L102), `openDroneView` (L110), `openCapoView` (L118)
+- **`js/navigation.js`** (2375 Z.): `stopWaveAnimation` (L7), `openTunerView` (L85), `openMetronomeView` (L90), `openFreeplayView` (L96), `openPianoGuideView` (L102), `openDroneView` (L110), `openCapoView` (L118)
 - **`js/lazy-modules.js`** (601 Z.): `isLazyModuleLoaded` (L228), `runLazyModuleInitOnce` (L235), `clearLazyViewStatus` (L253), `loadViewModule` (L259), `renderLazyViewAfterLoad` (L293), `ensureLazyModuleLoaded` (L333), `loadExerciseScripts` (L493)
 - **`js/about-window.js`** (891 Z.): `renderAboutModalContent` (L4), `openAboutSubPane` (L67), `openAboutHelp` (L77), `closeAboutHelp` (L81), `closeAboutWhatsNew` (L89), `openAboutFeedback` (L97), `closeAboutFeedback` (L103)
 - **`js/home-staff.js`** (407 Z.): `homeStaffMotion` (L43), `clearHomeStaffAnimation` (L51), `observeHomeStaffVisibility` (L57), `deferHomeStaffReflection` (L83), `homeStaffSwing` (L90), `stepHomeStaffReflection` (L95), `renderHomeStaff` (L289)
@@ -269,7 +270,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/profile.js`** (2095 Z.): `renderVolumePercent` (L43), `syncMixerSliders` (L51), `applyModeAndLevelFromConfig` (L213), `openQuickMixSettingsFromHome` (L327), `renderHomeQuickMixBar` (L334), `syncHomeQuickMixToggle` (L456), `syncHomeFocusHighlights` (L483)
 - **`js/custom-theme-editor.js`** (833 Z.): `renderCustomThemeStorageHint` (L34), `renderCustomThemeSlots` (L48), `renderSettingsCustomThemes` (L91), `applyCustomThemeDraftPreview` (L131), `renderCustomThemeMiniPreview` (L146), `renderCustomThemeContrastReport` (L186), `syncActiveRoleDrawer` (L313)
 - **`js/profile-backup.js`** (1059 Z.): `exportUserProfileJSON` (L14), `applyImportedDisplayPrefs` (L109), `initStoragePersistence` (L163), `buildVerifiedProfileBackupJSON` (L250), `saveProfileBackupLocally` (L280), `saveProfileBackupLocallyNow` (L284), `exportUserProfileBackup` (L429)
-- **`app.js`** (2100 Z.): `initPwaServiceWorker` (L198), `initKeyboardFocusVisibility` (L315), `handleAudioSessionInterrupted` (L383), `initActivityTracking` (L454), `initProfileControls` (L480), `initBackupControls` (L560), `initHomeAndTabControls` (L615)
+- **`app.js`** (2252 Z.): `initPwaServiceWorker` (L348), `initKeyboardFocusVisibility` (L465), `handleAudioSessionInterrupted` (L533), `initActivityTracking` (L604), `initProfileControls` (L630), `initBackupControls` (L710), `initHomeAndTabControls` (L765)
 - **`js/warmup.js`** (2018 Z.): `syncWarmupBreathLegendActive` (L751), `renderWarmupBreathLegend` (L759), `stopWarmupBreathPhaseTimer` (L839), `startWarmupBreathPhaseTimer` (L846), `stopWarmupSirenAnimation` (L866), `renderWarmupSirenStage` (L889), `startWarmupSirenAnimation` (L946)
 - **`js/metronome.js`** (1071 Z.): `syncMetronomeTransportUI` (L104), `startMetronome` (L313), `stopMetronome` (L344), `openMetronomeBpmEditor` (L369), `closeMetronomeBpmEditor` (L380), `renderMetronomeBpmUI` (L451), `handleMetronomeTap` (L509)
 - **`js/tuner.js`** (2544 Z.): `applyTunerBandpass` (L131), `buildTunerGauge` (L744), `renderTunerBadges` (L1076), `renderTunerReadout` (L1111), `renderTunerStrings` (L1172), `renderTunerContextRow` (L1202), `syncTunerDisplayModeUI` (L1243)
@@ -335,7 +336,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/app-install.js`** (548 Z.): `loadAppInstallChoice` (L89), `noteAppInstallPractice` (L122), `renderAppInstallAsk` (L183), `renderAppInstallGuide` (L279), `openAppInstallModal` (L311), `openAppInstallGuide` (L334), `openAndroidAppPage` (L340)
 - **`js/explorer.js`** (718 Z.): `applyExplorerCategoryNodeFilter` (L187), `syncExplorerHomeCardTexts` (L254), `syncExplorerModeUI` (L265), `saveExplorerPinHash` (L453), `syncExplorerPinDots` (L471), `openExplorerPinModal` (L491), `closeExplorerPinModalToReturn` (L543)
 - **`js/sync-merge.js`** (323 Z.): `stableStringify` (L42), `getSyncHash` (L50), `isSyncDefaultEntry` (L66), `readSyncList` (L73), `getSyncMaps` (L87), `setSyncMapEntry` (L93), `applyOneSidedChanges` (L194)
-- **`js/device-sync.js`** (762 Z.): `noteDeviceSyncStatsReset` (L123), `noteDeviceSyncInput` (L220), `performDeviceSync` (L272), `handleDeviceSyncVisibility` (L374), `startDeviceSync` (L397), `startDeviceSyncScan` (L447), `stopDeviceSyncScan` (L495)
+- **`js/device-sync.js`** (763 Z.): `noteDeviceSyncStatsReset` (L124), `noteDeviceSyncInput` (L221), `performDeviceSync` (L273), `handleDeviceSyncVisibility` (L375), `startDeviceSync` (L398), `startDeviceSyncScan` (L448), `stopDeviceSyncScan` (L496)
+- **`js/pull-refresh.js`** (839 Z.): `isPullToRefreshView` (L63), `computePullRefreshOffset` (L68), `normalizeWheelDeltaY` (L74), `parseAndroidApkReleaseInfo` (L83), `openAndroidDownloadPage` (L118), `applyPullRefreshViewTransform` (L321), `initPullToRefresh` (L668)
 - **`js/settings-share.js`** (689 Z.): `pickCopy` (L261), `applySharedSettings` (L284), `renderSharedSettingsList` (L349), `renderSettingsReceiveModal` (L378), `openSettingsReceiveModal` (L400), `closeSettingsReceiveModal` (L414), `startSettingsShareDraft` (L448)
 - **`js/shared-links.js`** (141 Z.): `getOpenInAppUrl` (L22), `renderSharedLinkAppHint` (L33), `readSharedLinkHash` (L47), `openGoLinkFromSystem` (L53), `openSharedLinkFromSystem` (L65), `renderSharedLinksSwitch` (L96), `initSharedLinks` (L133)
 - **`js/knowledge-bridge.js`** (702 Z.): `buildWhySoundIntervalCard` (L175), `buildWhySoundChordCard` (L209), `buildWhySoundModeCard` (L243), `buildWhySoundCadenceCard` (L323), `buildWhySoundCadenceEndingCard` (L369), `buildWhySoundCard` (L409), `syncWhySoundButton` (L444)

@@ -4,8 +4,9 @@
  * - Kein Konto: Ein zufälliger Code (120 Bit) verbindet die Geräte. Aus ihm entstehen der Schlüssel und der Name der Ablage.
  *   Der Code verlässt das Gerät nur, wenn man ihn selbst weitergibt. Der Server kennt weder Code noch Schlüssel.
  * - Übertragen wird immer der ganze gemeinsame Stand (js/sync-merge.js), gepackt und mit AES-GCM verschlüsselt.
- * - Zeitpunkte: beim Öffnen und Zurückkehren, beim Verlassen, beim Üben höchstens einmal pro Minute und sonst etwa alle
- *   fünf Minuten, solange die App zu sehen ist. „Automatisch abgleichen“ aus: nur noch „Jetzt abgleichen“.
+ * - Zeitpunkte: beim Öffnen und Zurückkehren, beim Verlassen, beim Üben höchstens einmal pro Minute, beim Herunterziehen
+ *   am oberen Rand und sonst etwa alle zehn Minuten, solange die App zu sehen ist. „Automatisch abgleichen“ aus: nur noch
+ *   manuell („Jetzt abgleichen“ oder Herunterziehen).
  * - Fremde Änderungen übernimmt die App nur, wenn gerade nichts läuft und niemand tippt oder scrollt. Bis dahin ruht der Abgleich.
  * - Server-Seite: .github/cloudflare/device-sync.js
  */
@@ -22,7 +23,7 @@ const DEVICE_SYNC_MAX_BYTES = 1024 * 1024;
 const DEVICE_SYNC_TIMEOUT_MS = 20000;
 const DEVICE_SYNC_CHANGE_DELAY_MS = 60000;
 const DEVICE_SYNC_RETURN_GAP_MS = 30000;
-const DEVICE_SYNC_POLL_MS = 5 * 60000;     // Jede Anfrage zählt beim Gratis-Tarif des Servers: nicht beliebig verkürzen
+const DEVICE_SYNC_POLL_MS = 10 * 60000;    // Jede Anfrage zählt beim Gratis-Tarif des Servers: nicht beliebig verkürzen
 const DEVICE_SYNC_POLL_CHECK_MS = 60000;
 const DEVICE_SYNC_HELD_CHECK_MS = 10000;   // wartet etwas Geholtes, nur hier nachsehen, ohne Anfrage
 const DEVICE_SYNC_CALM_MS = 1500;
