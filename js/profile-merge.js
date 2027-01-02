@@ -323,6 +323,7 @@ function mergeProfiles(localRaw, remoteRaw) {
   }
   // Was hier noch leer ist, kommt aus der Sicherung
   merged.name = local.name || remote.name;
+  merged.dailyRoundNewLevel = local.dailyRoundNewLevel || remote.dailyRoundNewLevel;
   merged.singVoiceRange = local.singVoiceRange || remote.singVoiceRange;
   if (!local.learningPath.activeId) merged.learningPath = remote.learningPath;
   if (!local.hasPracticed) merged.practice = remote.practice;

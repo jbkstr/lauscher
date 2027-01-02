@@ -264,6 +264,68 @@ module.exports = (t) => {
     return state;
   };
 
+  t.test("Beim Neuen bleiben: dieselbe Stufe bis 20 gelöste Aufgaben, nie doppelt in der Runde", ctx => {
+    const solved = (n, bits = 0xFFFFF) => [n, bits, 20000, 1, 0, 0, 0, 0];
+    const state = setupClosing(ctx, { "interval-melodic:1": solved(6), "chord-arp-up:1": solved(6) });
+    const dayBackup = sb.getLevelStatsDay;
+    let day = 20001;
+    sb.getLevelStatsDay = () => day;
+    const newLevels = (days = 7) => new Set(Array.from({ length: days }, (_, i) => {
+      day = 20001 + i;
+      return sb.buildDailyRoundPlan(12).blocks.find(b => b.kind === "impulse")?.nodeKey;
+    }));
+    try {
+      assert.ok(newLevels().size > 1, "ohne gemerkte Stufe wechselt das Neue");
+      state.profile.dailyRoundNewLevel = "chord-arp-up:1";
+      for (const bits of [0xFFFFF, 0]) { // läuft gut (sonst Aufwärmen) und läuft schlecht (sonst Feinschliff)
+        for (const n of [1, 6, 19]) {
+          state.profile.levelStats["chord-arp-up:1"] = solved(n, bits);
+          assert.deepEqual([...newLevels()], ["chord-arp-up:1"], `${n} gelöst`);
+          for (const length of [6, 12, 21]) {
+            const { blocks } = sb.buildDailyRoundPlan(length);
+            assert.equal(blocks.filter(b => b.nodeKey === "chord-arp-up:1").length, 1);
+            assert.equal(blocks.reduce((sum, b) => sum + b.quota, 0), length);
+          }
+        }
+      }
+      // Auch wenn die Stufe gerade selbst eingestellt ist und sonst nichts geübt wurde
+      state.profile.levelStats = { "chord-arp-up:1": solved(6) };
+      Object.assign(state.settings, { mode: "chord-arp-up", chordDifficulty: 1 });
+      assert.equal(planOf(12).kinds, "impulse");
+      // 20 gelöst, zurückgesetzt, anderer Schwerpunkt: weiter wie bisher
+      const open = () => sb.getDailyRoundStayTarget()?.nodeKey;
+      assert.equal(open(), "chord-arp-up:1");
+      Object.assign(state.profile, { focuses: ["rhythm"], focus: "rhythm" });
+      assert.equal(open(), undefined);
+      Object.assign(state.profile, { focuses: ["allround"], focus: "allround" });
+      state.profile.levelStats["chord-arp-up:1"] = solved(20);
+      assert.equal(open(), undefined);
+      assert.ok(newLevels().size > 1, "nach 20 Aufgaben wechselt das Neue wieder");
+      state.profile.levelStats = {};
+      assert.equal(open(), undefined);
+    } finally { sb.getLevelStatsDay = dayBackup; }
+  });
+
+  t.test("Beim Neuen bleiben: gemerkt wird die gelöste Stufe, ganz übersprungen kommt etwas anderes", ctx => {
+    const state = setupClosing(ctx, {});
+    state.exam = null;
+    const play = (results, kind = "impulse") => {
+      const block = { kind, mode: "chord-arp-up", level: 1, nodeKey: "chord-arp-up:1", quota: 9 };
+      state.dailyRound = { active: true, plan: { length: 21, blocks: [block] }, blockIdx: 0, results: {},
+        done: 0, doneInBlock: 0, solved: 0, firstTry: 0, blockStats: [{ done: 0, firstTry: 0 }] };
+      for (const ok of results) sb.countDailyRoundTask({ dailyRoundTask: true }, { solved: ok === "1" });
+      return state.profile.dailyRoundNewLevel;
+    };
+    try {
+      assert.equal(play("11", "warmup"), "", "nur der neue Teil zählt");
+      assert.equal(play("-1-"), "chord-arp-up:1");
+      assert.equal(play("--", "polish"), "chord-arp-up:1");
+      assert.equal(sb.sanitizeUserProfile(state.profile).dailyRoundNewLevel, "chord-arp-up:1");
+      assert.equal(play("--"), "");
+      assert.equal(sb.sanitizeUserProfile({ dailyRoundNewLevel: "<b>" }).dailyRoundNewLevel, "");
+    } finally { state.dailyRound = null; }
+  });
+
   t.test("Ausklang: Aufteilung in allen Längen, mit und ohne Auffrischen", ctx => {
     const day = sb.getLevelStatsDay();
     setupClosing(ctx, { "chord-arp-up:1": secure(day - 1), "solfege:1": secure(day - 3), "interval-melodic:5": weak(day - 1) });

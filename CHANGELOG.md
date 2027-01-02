@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Changed**
 - “Sync devices”: background polling while the app stays open now runs every ten minutes instead of every five minutes, saving requests while pull-to-refresh lets you sync on demand anytime.
+- Daily round: without a learning path, “Something new” now stays with the same new level until you have solved 20 tasks there, instead of usually moving on the next day. If you skip that whole part, the next round picks a different new level. With a learning path, nothing changes.
 
 **Improved**
 - SEO polish: linked `/nachschlagewerk`, `/werkzeuge`, `/ueben` (and `/en/reference`, `/en/tools`, `/en/practice`) directly from the start pages; eliminated all 34 truncated `…` page titles across DE, EN and 14 further languages (fixing `&amp;` length counting and adding concise localized search titles in `knowledge-pages/pages.json`); rendered the full drums & percussion reference cards statically on `/nachschlagewerk/schlagwerk-und-percussion` and `/en/reference/drums-and-percussion`; and added generated `/llms.txt` plus automated post-deploy IndexNow pings for Bing, DuckDuckGo, Ecosia and ChatGPT Search.
