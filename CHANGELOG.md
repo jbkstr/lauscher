@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
+- Security headers on `lauscher.app`: added `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security` (1 year, `includeSubDomains`, `preload`), `Cross-Origin-Opener-Policy: same-origin` (exempting `/index.html` so cross-origin progress transfer from the legacy address via `window.opener` keeps working) and an HTTP `Content-Security-Policy` header including `frame-ancestors 'none'`.
 - Setup, “What would you like to learn?”: the notes now sit centred between the headphones and inside the magnifying glass.
 
 ## 0.74.1-beta (Build 94) – 2027-01-02
